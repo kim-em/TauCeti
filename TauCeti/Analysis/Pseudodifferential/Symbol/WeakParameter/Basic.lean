@@ -17,88 +17,96 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly parameter-dependent symbols
 
-The resolvent `(A - λ)⁻¹` of a classical elliptic operator `A` of order `d` is approximated by
-pseudodifferential operators whose symbols depend holomorphically on the spectral parameter `λ`.
-For second-order differential operators the strongly parameter-dependent class
-`TauCeti.ParameterSymbol`, in which `λ` counts as two frequency orders, is available. For a general
-classical operator it is not: the homogeneous terms of its symbol are only smooth away from
-`ξ = 0`, so the resolvent symbol is not jointly smooth in `ξ` and the rescaled parameter at
-`ξ = 0`. Grubb and Seeley replaced the joint estimates by a weaker condition, phrased in the
-reciprocal parameter `r = 1 / λ`: the symbol must be holomorphic in `r`, and each derivative in `r`
-may cost `d` frequency orders, uniformly as `r` ranges over a sector (including `r → 0`, that is
-`λ → ∞`).
+The resolvent $`(A - \lambda)^{-1}` of a classical elliptic operator $`A` of order $`d` is
+approximated by pseudodifferential operators whose symbols depend holomorphically on the spectral
+parameter $`\lambda`. For second-order differential operators the strongly parameter-dependent class
+{name}`TauCeti.ParameterSymbol`, in which $`\lambda` counts as two frequency orders, is available.
+For a general classical operator it is not: the homogeneous terms of its symbol are only smooth away
+from $`\xi = 0`, so the resolvent symbol is not jointly smooth in $`\xi` and the rescaled parameter
+at $`\xi = 0`. Grubb and Seeley replaced the joint estimates by a weaker condition, phrased in the
+reciprocal parameter $`r = 1 / \lambda`: the symbol must be holomorphic in $`r`, and each derivative
+in $`r` may cost $`d` frequency orders, uniformly as $`r` ranges over a sector (including
+$`r \to 0`, that is $`\lambda \to \infty`).
 
-For an open set `R ⊆ ℂ` of reciprocal parameters, an anisotropy `d` and a frequency order `m`,
-`TauCeti.WeakParameterSymbol n R V W d m` is the class of maps `a(x, ξ, r)` with values in
-`V →L[ℂ] W`, infinitely complex differentiable (holomorphic) in `r ∈ R`, such that for every `j`
-the `j`-th complex derivative `∂_r^j a(·, ·, r)` is a symbol of order `m + d j`, with estimates
-uniform in `r ∈ R`:
+For an open set $`R \subseteq \mathbb{C}` of reciprocal parameters, an anisotropy $`d` and a
+frequency order $`m`, {forward}`TauCeti.WeakParameterSymbol` with parameters $`n`, $`R`, $`V`, $`W`,
+$`d`, $`m` is the class of maps $`a(x, \xi, r)` with values in continuous $`\mathbb{C}`-linear maps
+from $`V` to $`W`, infinitely complex differentiable (holomorphic) in $`r \in R`, such that for
+every $`j` the $`j`-th complex derivative $`\partial_r^j a(\cdot, \cdot, r)` is a symbol of order
+$`m + d j`, with estimates uniform in $`r \in R`:
 
-`‖∂ₓ^α ∂_ξ^β ∂_r^j a(x, ξ, r)‖ ≤ C ⟨ξ⟩ ^ (m + d j - |β|)` for `x` in a compact set, all `ξ` and
-all `r ∈ R`.
+$`\|\partial_x^\alpha \partial_\xi^\beta \partial_r^j a(x, \xi, r)\| \le C \langle\xi\rangle^{m + d j - |\beta|}`
+for $`x` in a compact set, all $`\xi` and all $`r \in R`.
 
-The symbol at the spectral parameter `λ` is `a(x, ξ, λ⁻¹)`. This is the class of parameter order
-`0`; Grubb and Seeley obtain the classes of other parameter orders `δ` from it by multiplying with
-`λ ^ δ`, which this file does not do.
+The symbol at the spectral parameter $`\lambda` is $`a(x, \xi, \lambda^{-1})`. This is the class of
+parameter order $`0`; Grubb and Seeley obtain the classes of other parameter orders $`\delta` from
+it by multiplying with $`\lambda^\delta`, which this file does not do.
 
 ## Main results
 
-* `TauCeti.WeakParameterSymbol.toSymbol`, `TauCeti.WeakParameterSymbol.iteratedDerivSymbol`: the
-  value at `r ∈ R` is a symbol of order `m`, and its `j`-th derivative in `r` one of order
-  `m + d j`, both `ℂ`-linear in the weakly parameter-dependent symbol;
-  `TauCeti.WeakParameterSymbol.bddAbove_seminorm_iteratedDerivSymbol` and
-  `TauCeti.WeakParameterSymbol.exists_bound_iteratedDerivSymbol` say that the seminorms and the
-  estimates on compact sets of the latter are bounded uniformly in `r`.
-  `TauCeti.WeakParameterSymbol.eval` is the value at an arbitrary `r`, zero for `r ∉ R`, with
-  estimates uniform in `r ∈ ℂ` (`TauCeti.WeakParameterSymbol.exists_bound_eval`).
-* `TauCeti.WeakParameterSymbol.inclusion`: the class grows with `m` and with `d`, and it is a
-  complex vector space.
-* `TauCeti.WeakParameterSymbol.ofSymbol`: a symbol independent of the parameter is weakly
+* {forward}`TauCeti.WeakParameterSymbol.toSymbol`,
+  {forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol`: the value at $`r \in R` is a symbol of
+  order $`m`, and its $`j`-th derivative in $`r` one of order $`m + d j`, both $`\mathbb{C}`-linear
+  in the weakly parameter-dependent symbol;
+  {forward}`TauCeti.WeakParameterSymbol.bddAbove_seminorm_iteratedDerivSymbol` and
+  {forward}`TauCeti.WeakParameterSymbol.exists_bound_iteratedDerivSymbol` say that the seminorms and
+  the estimates on compact sets of the latter are bounded uniformly in $`r`.
+  {forward}`TauCeti.WeakParameterSymbol.eval` is the value at an arbitrary $`r`, zero for
+  $`r \notin R`, with estimates uniform in $`r \in \mathbb{C}`
+  ({forward}`TauCeti.WeakParameterSymbol.exists_bound_eval`).
+* {forward}`TauCeti.WeakParameterSymbol.inclusion`: the class grows with $`m` and with $`d`, and it
+  is a complex vector space.
+* {forward}`TauCeti.WeakParameterSymbol.ofSymbol`: a symbol independent of the parameter is weakly
   parameter-dependent for every anisotropy; its higher parameter derivatives vanish.
-* `TauCeti.WeakParameterSymbol.ofIteratedDerivSymbol`,
-  `TauCeti.WeakParameterSymbol.ofIteratedDerivSymbolOn`: conversely, a family holomorphic on `R`
-  whose parameter derivatives are symbols of order `m + d j` with seminorms bounded uniformly in
-  `r` is weakly parameter-dependent (the second extends a family on `R` by zero).
-* `TauCeti.WeakParameterSymbol.ofParameter`: for `d ≥ 0`, an operator-valued function of the
-  parameter alone, holomorphic with bounded derivatives on `R`, is a symbol of order `0`.
-* `TauCeti.WeakParameterSymbol.comp`: the pointwise composition `b ∘ a` of symbols `b` of order
-  `m'` and `a` of order `m` has order `m' + m`. Its parameter derivatives are given by Leibniz's
-  rule in `r` (`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_comp`, from
-  `ContinuousLinearMap.iteratedDeriv_of_bilinear` applied to `ContinuousLinearMap.compL`), each
-  term `∂_r^i b ∘ ∂_r^(j - i) a` having order `m' + d i + m + d (j - i) = m' + m + d j`.
-  Composition is bilinear, commutes with the order inclusions and is associative.
-* `TauCeti.WeakParameterSymbol.shiftedLaplacianNormalizedResolvent`: on a sector
-  `Re r ≤ c ‖r‖`, `c < 1`, of reciprocal parameters, the normalized resolvent symbol
-  `(1 - r (1 + ‖ξ‖²))⁻¹` of `1 - Δ` has frequency order `0` and anisotropy `2`. Its `j`-th
-  derivative in `r` is `j! (1 + ‖ξ‖²) ^ j (1 - r (1 + ‖ξ‖²)) ^ (-(j + 1))`
-  (`TauCeti.WeakParameterSymbol.iteratedDeriv_coefficient_shiftedLaplacianNormalizedResolvent`).
-  At the spectral parameter `λ` it is `-λ` times the resolvent symbol `((1 + ‖ξ‖²) - λ)⁻¹` of the
-  strongly parameter-dependent calculus
-  (`TauCeti.WeakParameterSymbol.coefficient_shiftedLaplacianNormalizedResolvent_inv_eq_neg_smul`).
+* {forward}`TauCeti.WeakParameterSymbol.ofIteratedDerivSymbol`,
+  {forward}`TauCeti.WeakParameterSymbol.ofIteratedDerivSymbolOn`: conversely, a family holomorphic
+  on $`R` whose parameter derivatives are symbols of order $`m + d j` with seminorms bounded
+  uniformly in $`r` is weakly parameter-dependent (the second extends a family on $`R` by zero).
+* {forward}`TauCeti.WeakParameterSymbol.ofParameter`: for $`d \ge 0`, an operator-valued function of
+  the parameter alone, holomorphic with bounded derivatives on $`R`, is a symbol of order $`0`.
+* {forward}`TauCeti.WeakParameterSymbol.comp`: the pointwise composition $`b \circ a` of symbols
+  $`b` of order $`m'` and $`a` of order $`m` has order $`m' + m`. Its parameter derivatives are
+  given by Leibniz's rule in $`r` ({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_comp`,
+  from {name}`ContinuousLinearMap.iteratedDeriv_of_bilinear` applied to
+  {name}`ContinuousLinearMap.compL`), each term $`\partial_r^i b \circ \partial_r^{j - i} a` having
+  order $`m' + d i + m + d (j - i) = m' + m + d j`. Composition is bilinear, commutes with the order
+  inclusions and is associative.
+* {forward}`TauCeti.WeakParameterSymbol.shiftedLaplacianNormalizedResolvent`: on a sector
+  $`\operatorname{Re} r \le c \|r\|`, $`c < 1`, of reciprocal parameters, the normalized resolvent
+  symbol $`(1 - r (1 + \|\xi\|^2))^{-1}` of $`1 - \Delta` has frequency order $`0` and anisotropy
+  $`2`. Its $`j`-th derivative in $`r` is $`j! (1 + \|\xi\|^2)^j (1 - r (1 + \|\xi\|^2))^{-(j + 1)}`
+  ({forward}`TauCeti.WeakParameterSymbol.iteratedDeriv_coefficient_shiftedLaplacianNormalizedResolvent`).
+  At the spectral parameter $`\lambda` it is $`-\lambda` times the resolvent symbol
+  $`((1 + \|\xi\|^2) - \lambda)^{-1}` of the strongly parameter-dependent calculus
+  ({forward}`TauCeti.WeakParameterSymbol.coefficient_shiftedLaplacianNormalizedResolvent_inv_eq_neg_smul`).
 
 ## Implementation notes
 
-The coefficient is set to `0` outside `R`, so a symbol is determined by its values on `R`
-(`TauCeti.WeakParameterSymbol.ext_of_mem`). Holomorphy is stated as infinite complex
-differentiability on the open set `R`, which is what the algebraic operations use; for complete
-coefficient spaces it is equivalent to complex differentiability on `R`.
+The coefficient is set to $`0` outside $`R`, so a symbol is determined by its values on $`R`
+({forward}`TauCeti.WeakParameterSymbol.ext_of_mem`). Holomorphy is stated as infinite complex
+differentiability on the open set $`R`, which is what the algebraic operations use; for complete
+coefficient spaces it is equivalent to complex differentiability on $`R`.
 
-The order-zero estimates for `(1 - r (1 + ‖ξ‖²))⁻¹` are proved at one frequency `ξ` at a time.
-With `t = ⟨ξ⟩`, the function `v ↦ 1 - r (1 + ‖ξ + t v‖²)` has derivatives at `0` bounded by a
-multiple of `1 + ‖r‖ t²`, while on the sector its modulus is at least a multiple of that
-quantity; the uniform estimate for reciprocals `TauCeti.exists_norm_iteratedFDeriv_inv_le_div`
-then bounds the derivatives of its inverse at `0` independently of `r` and `ξ`. Undoing the dilation
-by `t` gives the symbol estimates of order `0`.
+The order-zero estimates for $`(1 - r (1 + \|\xi\|^2))^{-1}` are proved at one frequency $`\xi` at a
+time. With $`t = \langle\xi\rangle`, the function $`v \mapsto 1 - r (1 + \|\xi + t v\|^2)` has
+derivatives at $`0` bounded by a multiple of $`1 + \|r\| t^2`, while on the sector its modulus is at
+least a multiple of that quantity; the uniform estimate for reciprocals
+{name}`TauCeti.exists_norm_iteratedFDeriv_inv_le_div` then bounds the derivatives of its inverse at
+$`0` independently of $`r` and $`\xi`. Undoing the dilation by $`t` gives the symbol estimates of
+order $`0`.
 
 ## References
 
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* G. Grubb and L. Hansen, *Complex powers of resolvents of pseudodifferential operators*,
+* G. Grubb and L. Hansen, _Complex powers of resolvents of pseudodifferential operators_,
   Comm. Partial Differential Equations 27 (2002), Definition 2.1.
 -/
 
@@ -113,17 +121,19 @@ namespace TauCeti
 
 variable (n : ℕ)
 
-/-- The class of weakly parameter-dependent symbols of frequency order `m` and anisotropy `d` on
-an open set `R` of reciprocal spectral parameters `r = 1 / λ`: maps `a(x, ξ, r)` with values in
-`V →L[ℂ] W`, infinitely complex differentiable in `r ∈ R` and set to `0` for `r ∉ R`, such that
-for every `j` the `j`-th complex derivative in `r` is smooth in `(x, ξ)` and satisfies, on every
-compact set `K` of positions, the symbol estimates of order `m + d j` uniformly in `r ∈ R`:
-`‖∂ₓ^α ∂_ξ^β ∂_r^j a(x, ξ, r)‖ ≤ C ⟨ξ⟩ ^ (m + d j - |β|)` for `x ∈ K`, all `ξ` and all `r ∈ R`. -/
+/-- The class of weakly parameter-dependent symbols of frequency order {lean}`m` and anisotropy
+{lean}`d` on an open set {lean}`R` of reciprocal spectral parameters $`r = 1 / \lambda`: maps
+$`a(x, \xi, r)` with values in {lean}`V →L[ℂ] W`, infinitely complex differentiable in $`r \in R`
+and set to $`0` for $`r \notin R`, such that for every $`j` the $`j`-th complex derivative in $`r`
+is smooth in $`(x, \xi)` and satisfies, on every compact set $`K` of positions, the symbol estimates
+of order $`m + d j` uniformly in $`r \in R`:
+$`\|\partial_x^\alpha \partial_\xi^\beta \partial_r^j a(x, \xi, r)\| \le C \langle\xi\rangle^{m + d j - |\beta|}`
+for $`x \in K`, all $`\xi` and all $`r \in R`. -/
 @[ext]
 structure WeakParameterSymbol (R : TopologicalSpace.Opens ℂ) (V W : Type*) [NormedAddCommGroup V]
     [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] (d m : ℝ) where
-  /-- The coefficient `a(x, ξ, r)` at the position `x`, the frequency `ξ` and the reciprocal
-  spectral parameter `r`, set to `0` for `r ∉ R`. -/
+  /-- The coefficient $`a(x, \xi, r)` at the position $`x`, the frequency $`\xi` and the reciprocal
+  spectral parameter $`r`, set to $`0` for $`r \notin R`. -/
   coefficient : CoordinateSpace n × CoordinateSpace n → ℂ → V →L[ℂ] W
   contDiffOn_coefficient : ∀ p, ContDiffOn ℂ ∞ (coefficient p) R
   coefficient_of_notMem : ∀ p, ∀ r ∉ R, coefficient p r = 0
@@ -143,7 +153,7 @@ theorem coefficient_injective : Function.Injective
     (coefficient : WeakParameterSymbol n R V W d m → CoordinateSpace n × CoordinateSpace n → _) :=
   fun _ _ h => WeakParameterSymbol.ext h
 
-/-- A weakly parameter-dependent symbol is determined by its values at parameters in `R`. -/
+/-- A weakly parameter-dependent symbol is determined by its values at parameters in {lean}`R`. -/
 theorem ext_of_mem {a b : WeakParameterSymbol n R V W d m}
     (h : ∀ p, ∀ r ∈ R, a.coefficient p r = b.coefficient p r) : a = b := by
   ext1
@@ -152,17 +162,18 @@ theorem ext_of_mem {a b : WeakParameterSymbol n R V W d m}
   · exact h p r hr
   · rw [a.coefficient_of_notMem p r hr, b.coefficient_of_notMem p r hr]
 
-/-- The coefficient is infinitely complex differentiable in the parameter at every point of `R`. -/
+/-- The coefficient is infinitely complex differentiable in the parameter at every point of
+{lean}`R`. -/
 theorem contDiffAt_coefficient (a : WeakParameterSymbol n R V W d m) (p) {r : ℂ} (hr : r ∈ R)
     {N : ℕ} : ContDiffAt ℂ N (a.coefficient p) r :=
   ((a.contDiffOn_coefficient p).contDiffAt (R.isOpen.mem_nhds hr)).of_le (mod_cast le_top)
 
-/-- The coefficient is holomorphic in the parameter on `R`. -/
+/-- The coefficient is holomorphic in the parameter on {lean}`R`. -/
 theorem differentiableOn_coefficient (a : WeakParameterSymbol n R V W d m) (p) :
     DifferentiableOn ℂ (a.coefficient p) R :=
   (a.contDiffOn_coefficient p).differentiableOn (by simp)
 
-/-- At every parameter `r ∈ R`, the coefficient is smooth in the point `(x, ξ)`. -/
+/-- At every parameter $`r \in R`, the coefficient is smooth in the point $`(x, \xi)`. -/
 theorem contDiff_coefficient_apply (a : WeakParameterSymbol n R V W d m) {r : ℂ} (hr : r ∈ R) :
     ContDiff ℝ ∞ fun p ↦ a.coefficient p r := by
   simpa using a.contDiff_iteratedDeriv 0 r hr
@@ -285,7 +296,7 @@ end Module
 
 /-! ### Values and parameter derivatives as ordinary symbols -/
 
-/-- The `j`-th derivative in the parameter at `r ∈ R`, a symbol of order `m + d j`. -/
+/-- The {lean}`j`-th derivative in the parameter at $`r \in R`, a symbol of order $`m + d j`. -/
 def iteratedDerivSymbol (a : WeakParameterSymbol n R V W d m) (j : ℕ) {r : ℂ} (hr : r ∈ R) :
     Symbol n V W (m + d * j) where
   coefficient p := iteratedDeriv j (a.coefficient p) r
@@ -326,7 +337,7 @@ theorem iteratedDerivSymbol_sub (a b : WeakParameterSymbol n R V W d m) (j : ℕ
     (a - b).iteratedDerivSymbol j hr = a.iteratedDerivSymbol j hr - b.iteratedDerivSymbol j hr := by
   rw [sub_eq_add_neg, iteratedDerivSymbol_add, iteratedDerivSymbol_neg, ← sub_eq_add_neg]
 
-/-- The value at `r ∈ R`, a symbol of order `m`. -/
+/-- The value at $`r \in R`, a symbol of order {lean}`m`. -/
 def toSymbol (a : WeakParameterSymbol n R V W d m) {r : ℂ} (hr : r ∈ R) : Symbol n V W m where
   coefficient p := a.coefficient p r
   contDiff_coefficient := a.contDiff_coefficient_apply hr
@@ -373,8 +384,8 @@ theorem toSymbol_sum {ι : Type*} (s : Finset ι) (a : ι → WeakParameterSymbo
   map_sum (⟨⟨fun a ↦ a.toSymbol hr, toSymbol_zero hr⟩, fun a b ↦ toSymbol_add a b hr⟩ :
     WeakParameterSymbol n R V W d m →+ _) a s
 
-/-- **Uniform estimates.** Every seminorm of the `j`-th parameter derivative is bounded uniformly
-in the parameter `r ∈ R`. -/
+/-- *Uniform estimates.* Every seminorm of the {lean}`j`-th parameter derivative is bounded
+uniformly in the parameter $`r \in R`. -/
 theorem bddAbove_seminorm_iteratedDerivSymbol (a : WeakParameterSymbol n R V W d m) (j : ℕ)
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     BddAbove (range fun r : R => Symbol.seminorm K α β (a.iteratedDerivSymbol j r.property)) := by
@@ -383,9 +394,9 @@ theorem bddAbove_seminorm_iteratedDerivSymbol (a : WeakParameterSymbol n R V W d
   rintro _ ⟨r, rfl⟩
   exact Symbol.seminorm_le_bound K α β _ hC fun x hx ξ => hCb x hx ξ r r.property
 
-/-- **Uniform estimates on compact sets.** The `j`-th parameter derivatives
-`∂_r^j a(·, ·, r)`, `r ∈ R`, form a family of symbols of order `m + d j` whose estimates on a
-compact set `K` of positions hold with constants independent of `r`. -/
+/-- *Uniform estimates on compact sets.* The {lean}`j`-th parameter derivatives
+$`\partial_r^j a(\cdot, \cdot, r)`, $`r \in R`, form a family of symbols of order $`m + d j` whose
+estimates on a compact set {lean}`K` of positions hold with constants independent of $`r`. -/
 theorem exists_bound_iteratedDerivSymbol (a : WeakParameterSymbol n R V W d m) (j : ℕ)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ r : R, ∀ x ∈ K, ∀ ξ,
@@ -395,8 +406,8 @@ theorem exists_bound_iteratedDerivSymbol (a : WeakParameterSymbol n R V W d m) (
     simpa only [← funext (coefficient_iteratedDerivSymbol a j r.property)] using
       hC.2 x hx ξ r r.property⟩
 
-/-- **Uniform estimates for the values.** Every seminorm of the value at `r` is bounded uniformly
-in the parameter `r ∈ R`. -/
+/-- *Uniform estimates for the values.* Every seminorm of the value at $`r` is bounded uniformly
+in the parameter $`r \in R`. -/
 theorem bddAbove_seminorm_toSymbol (a : WeakParameterSymbol n R V W d m)
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     BddAbove (range fun r : R => Symbol.seminorm K α β (a.toSymbol r.property)) := by
@@ -407,11 +418,12 @@ theorem bddAbove_seminorm_toSymbol (a : WeakParameterSymbol n R V W d m)
   exact Symbol.seminorm_le_bound K α β _ hC fun x hx ξ => by
     simpa [hcoef] using hCb x hx ξ r r.property
 
-/-- The value at an arbitrary parameter `r`, a symbol of order `m`: the value `a.toSymbol hr` for
-`r ∈ R` and `0` otherwise. Its coefficient is `a(·, ·, r)` at every `r`
-(`TauCeti.WeakParameterSymbol.coefficient_eval`), since the coefficient vanishes off `R`. Unlike
-`TauCeti.WeakParameterSymbol.toSymbol` it needs no proof that `r ∈ R`, so it can be integrated
-against the parameter. -/
+/-- The value at an arbitrary parameter {lean}`r`, a symbol of order {lean}`m`: the value
+{name}`TauCeti.WeakParameterSymbol.toSymbol` applied to $`a` and the proof $`hr` of $`r \in R` for
+$`r \in R` and $`0` otherwise. Its coefficient is $`a(\cdot, \cdot, r)` at every {lean}`r`
+({forward}`TauCeti.WeakParameterSymbol.coefficient_eval`), since the coefficient vanishes off
+{lean}`R`. Unlike {name}`TauCeti.WeakParameterSymbol.toSymbol` it needs no proof that $`r \in R`, so
+it can be integrated against the parameter. -/
 def eval (a : WeakParameterSymbol n R V W d m) (r : ℂ) : Symbol n V W m where
   coefficient p := a.coefficient p r
   contDiff_coefficient := by
@@ -440,8 +452,8 @@ theorem eval_of_notMem (a : WeakParameterSymbol n R V W d m) {r : ℂ} (hr : r �
     a.eval r = 0 :=
   Symbol.ext (funext fun p => a.coefficient_of_notMem p r hr)
 
-/-- If `a` vanishes at the positions outside a compact set, for every frequency and parameter, then
-so do its values. -/
+/-- If {lean}`a` vanishes at the positions outside a compact set, for every frequency and parameter,
+then so do its values. -/
 theorem hasCompactSpatialSupport_eval (a : WeakParameterSymbol n R V W d m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (ha : ∀ x ∉ K, ∀ ξ r, a.coefficient (x, ξ) r = 0) (r : ℂ) :
@@ -477,9 +489,9 @@ theorem eval_sum {ι : Type*} (s : Finset ι) (a : ι → WeakParameterSymbol n 
   map_sum (⟨⟨fun a ↦ a.eval r, eval_zero r⟩, fun a b ↦ eval_add a b r⟩ :
     WeakParameterSymbol n R V W d m →+ _) a s
 
-/-- **Uniform estimates for the values at all parameters.** On a compact set `K` of positions, the
-estimates of the values `a(·, ·, r)` hold with constants independent of `r ∈ ℂ`; off `R` the values
-vanish. -/
+/-- *Uniform estimates for the values at all parameters.* On a compact set {lean}`K` of positions,
+the estimates of the values $`a(\cdot, \cdot, r)` hold with constants independent of
+$`r \in \mathbb{C}`; off {lean}`R` the values vanish. -/
 theorem exists_bound_eval (a : WeakParameterSymbol n R V W d m) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ r : ℂ, ∀ x ∈ K, ∀ ξ,
@@ -495,9 +507,9 @@ theorem exists_bound_eval (a : WeakParameterSymbol n R V W d m) {K : Set (Coordi
 
 /-! ### Order inclusions -/
 
-/-- A weakly parameter-dependent symbol of frequency order `m` and anisotropy `d` has every
-frequency order `m' ≥ m` and every anisotropy `d' ≥ d`, since the parameter derivatives have
-nonnegative order. -/
+/-- A weakly parameter-dependent symbol of frequency order {lean}`m` and anisotropy {lean}`d` has
+every frequency order $`m' \ge m` and every anisotropy $`d' \ge d`, since the parameter derivatives
+have nonnegative order. -/
 def inclusion (hm : m ≤ m') (hd : d ≤ d') :
     WeakParameterSymbol n R V W d m →ₗ[ℂ] WeakParameterSymbol n R V W d' m' where
   toFun a :=
@@ -540,8 +552,9 @@ theorem inclusion_injective (hm : m ≤ m') (hd : d ≤ d') :
 
 /-! ### Parameter-independent symbols -/
 
-/-- A symbol `b` of order `m` that does not depend on the parameter is weakly parameter-dependent
-of frequency order `m`, for every anisotropy `d`: its parameter derivatives vanish. -/
+/-- A symbol {lean}`b` of order {lean}`m` that does not depend on the parameter is weakly
+parameter-dependent of frequency order {lean}`m`, for every anisotropy {lean}`d`: its parameter
+derivatives vanish. -/
 def ofSymbol (b : Symbol n V W m) : WeakParameterSymbol n R V W d m where
   coefficient p := (R : Set ℂ).indicator fun _ => b.coefficient p
   contDiffOn_coefficient p :=
@@ -607,9 +620,10 @@ variable (b : CoordinateSpace n × CoordinateSpace n → ℂ → V →L[ℂ] W)
   (hbound : ∀ (j : ℕ) (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)),
     ∃ C, ∀ r (hr : r ∈ R), Symbol.seminorm K α β (s j r hr) ≤ C)
 
-/-- A family `b`, holomorphic in the parameter on `R` and vanishing outside `R`, whose derivatives
-`∂_r^j b(·, ·, r)` are the coefficients of symbols `s j r` of order `m + d j` with seminorms bounded
-uniformly in `r ∈ R`, is a weakly parameter-dependent symbol. -/
+/-- A family {lean}`b`, holomorphic in the parameter on {lean}`R` and vanishing outside {lean}`R`,
+whose derivatives $`\partial_r^j b(\cdot, \cdot, r)` are the coefficients of symbols $`s(j, r)` of
+order $`m + d j` with seminorms bounded uniformly in $`r \in R`, is a weakly parameter-dependent
+symbol. -/
 def ofIteratedDerivSymbol : WeakParameterSymbol n R V W d m where
   coefficient := b
   contDiffOn_coefficient := hb
@@ -646,10 +660,12 @@ variable (g : CoordinateSpace n × CoordinateSpace n → ℂ → V →L[ℂ] W)
   (hbound : ∀ (j : ℕ) (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)),
     ∃ C, ∀ r (hr : r ∈ R), Symbol.seminorm K α β (s j r hr) ≤ C)
 
-/-- A family `g`, holomorphic in the parameter on `R`, whose derivatives `∂_r^j g(·, ·, r)` are
-the coefficients of symbols `s j r` of order `m + d j` with seminorms bounded uniformly in `r ∈ R`,
-gives a weakly parameter-dependent symbol, equal to `g` on `R` and extended by zero outside `R`.
-Unlike `TauCeti.WeakParameterSymbol.ofIteratedDerivSymbol`, `g` need not vanish outside `R`. -/
+/-- A family {lean}`g`, holomorphic in the parameter on {lean}`R`, whose derivatives
+$`\partial_r^j g(\cdot, \cdot, r)` are the coefficients of symbols $`s(j, r)` of order $`m + d j`
+with seminorms bounded uniformly in $`r \in R`, gives a weakly parameter-dependent symbol, equal to
+{lean}`g` on {lean}`R` and extended by zero outside {lean}`R`. Unlike
+{name}`TauCeti.WeakParameterSymbol.ofIteratedDerivSymbol`, {lean}`g` need not vanish outside
+{lean}`R`. -/
 def ofIteratedDerivSymbolOn : WeakParameterSymbol n R V W d m :=
   ofIteratedDerivSymbol (fun p ↦ (R : Set ℂ).indicator (g p))
     (fun p ↦ (hg p).congr fun _ hr ↦ indicator_of_mem hr _)
@@ -673,10 +689,10 @@ end OfIteratedDerivSymbolOn
 
 section OfParameter
 
-/-- A function `g` of the parameter alone, holomorphic on `R` with every derivative bounded on
-`R`, as a weakly parameter-dependent symbol of frequency order `0`, for an anisotropy `d ≥ 0`:
-its coefficient is `g(r)` for every position and frequency. Its parameter derivatives are the
-constant symbols `∂_r^j g(r)` of order `0 ≤ d j`. -/
+/-- A function {lean}`g` of the parameter alone, holomorphic on {lean}`R` with every derivative
+bounded on {lean}`R`, as a weakly parameter-dependent symbol of frequency order $`0`, for an
+anisotropy $`d \ge 0`: its coefficient is $`g(r)` for every position and frequency. Its parameter
+derivatives are the constant symbols $`\partial_r^j g(r)` of order $`0 \le d j`. -/
 def ofParameter (hd : 0 ≤ d) (g : ℂ → V →L[ℂ] W) (hg : ContDiffOn ℂ ∞ g R)
     (hbound : ∀ j : ℕ, ∃ C, ∀ r ∈ R, ‖iteratedDeriv j g r‖ ≤ C) :
     WeakParameterSymbol n R V W d 0 :=
@@ -709,28 +725,28 @@ section Comp
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U]
 
-/-- For `i ≤ j`, `m' + d i + (m + d (j - i)) = m' + m + d j`: the order of the term
-`∂_r^i b ∘ ∂_r^(j - i) a` of Leibniz's rule is `m' + m + d j`. -/
+/-- For $`i \le j`, $`m' + d i + (m + d (j - i)) = m' + m + d j`: the order of the term
+$`\partial_r^i b \circ \partial_r^{j - i} a` of Leibniz's rule is $`m' + m + d j`. -/
 theorem add_mul_add_add_mul_sub_eq {j : ℕ} (i : Fin (j + 1)) :
     m' + d * i + (m + d * ↑(j - i : ℕ)) = m' + m + d * j := by
   rw [Nat.cast_sub i.is_le]
   ring
 
-/-- Every seminorm of the parameter derivatives is bounded uniformly in `r ∈ R`, in the form used
-by `TauCeti.Symbol.exists_seminorm_comp_le`. -/
+/-- Every seminorm of the parameter derivatives is bounded uniformly in $`r \in R`, in the form used
+by {name}`TauCeti.Symbol.exists_seminorm_comp_le`. -/
 private theorem exists_seminorm_iteratedDerivSymbol_le (a : WeakParameterSymbol n R V W d m)
     (j : ℕ) (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     ∃ C, ∀ r : R, Symbol.seminorm K α β (a.iteratedDerivSymbol j r.property) ≤ C := by
   obtain ⟨C, hC⟩ := a.bddAbove_seminorm_iteratedDerivSymbol j K α β
   exact ⟨C, fun r ↦ hC ⟨r, rfl⟩⟩
 
-/-- **Composition.** The pointwise composition `(x, ξ, r) ↦ b(x, ξ, r) ∘ a(x, ξ, r)` of weakly
-parameter-dependent symbols `b` of frequency order `m'` and `a` of frequency order `m` has
-frequency order `m' + m`. By Leibniz's rule in `r`
-(`ContinuousLinearMap.iteratedDeriv_of_bilinear`,
-`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_comp`) its `j`-th parameter derivative is a sum
-of the compositions `∂_r^i b ∘ ∂_r^(j - i) a`, each of order
-`m' + d i + m + d (j - i) = m' + m + d j`. -/
+/-- *Composition.* The pointwise composition $`(x, \xi, r) \mapsto b(x, \xi, r) \circ a(x, \xi, r)`
+of weakly parameter-dependent symbols {lean}`b` of frequency order {lean}`m'` and {lean}`a` of
+frequency order {lean}`m` has frequency order $`m' + m`. By Leibniz's rule in $`r`
+({name}`ContinuousLinearMap.iteratedDeriv_of_bilinear`,
+{forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_comp`) its $`j`-th parameter derivative is
+a sum of the compositions $`\partial_r^i b \circ \partial_r^{j - i} a`, each of order
+$`m' + d i + m + d (j - i) = m' + m + d j`. -/
 def comp (b : WeakParameterSymbol n R W U d m') (a : WeakParameterSymbol n R V W d m) :
     WeakParameterSymbol n R V U d (m' + m) :=
   ofIteratedDerivSymbol (fun p r ↦ (b.coefficient p r).comp (a.coefficient p r))
@@ -773,9 +789,9 @@ theorem toSymbol_comp (b : WeakParameterSymbol n R W U d m') (a : WeakParameterS
     {r : ℂ} (hr : r ∈ R) : (b.comp a).toSymbol hr = (b.toSymbol hr).comp (a.toSymbol hr) :=
   Symbol.ext (funext fun _ ↦ by simp)
 
-/-- **Leibniz's rule for the parameter derivatives of a composition**, as symbols: the `j`-th
-parameter derivative of `b ∘ a` is the sum of the compositions
-`(j choose i) ∂_r^i b ∘ ∂_r^(j - i) a`, each of order `m' + m + d j`. -/
+/-- *Leibniz's rule for the parameter derivatives of a composition*, as symbols: the {lean}`j`-th
+parameter derivative of $`b \circ a` is the sum of the compositions
+$`\binom{j}{i} \partial_r^i b \circ \partial_r^{j - i} a`, each of order $`m' + m + d j`. -/
 @[simp]
 theorem iteratedDerivSymbol_comp (b : WeakParameterSymbol n R W U d m')
     (a : WeakParameterSymbol n R V W d m) (j : ℕ) {r : ℂ} (hr : r ∈ R) :
@@ -857,7 +873,7 @@ theorem comp_inclusion (h : m ≤ m'') (b : WeakParameterSymbol n R W U d m')
   simp
 
 /-- Composition of weakly parameter-dependent symbols is associative, up to the identification of
-the orders `(m'' + m') + m = m'' + (m' + m)`. -/
+the orders $`(m'' + m') + m = m'' + (m' + m)`. -/
 theorem comp_assoc {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℂ U']
     (c : WeakParameterSymbol n R U U' d m'') (b : WeakParameterSymbol n R W U d m')
     (a : WeakParameterSymbol n R V W d m) :
@@ -865,8 +881,8 @@ theorem comp_assoc {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℂ U']
   ext p r
   simp [ContinuousLinearMap.comp_assoc]
 
-/-- A weakly parameter-dependent symbol `ψ(x) B(r, x, ξ)`, cut off on the output by `ψ`, vanishes
-at the positions outside the support of `ψ`, at every `r ∈ ℂ`. -/
+/-- A weakly parameter-dependent symbol $`\psi(x) B(r, x, \xi)`, cut off on the output by {lean}`ψ`,
+vanishes at the positions outside the support of {lean}`ψ`, at every $`r \in \mathbb{C}`. -/
 theorem coefficient_ofSymbol_ofSpatial_comp_eq_zero_of_notMem_tsupport
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (B : WeakParameterSymbol n R V W d m)
     {x : CoordinateSpace n} (hx : x ∉ tsupport ψ) (ξ : CoordinateSpace n) (r : ℂ) :
@@ -876,9 +892,9 @@ theorem coefficient_ofSymbol_ofSpatial_comp_eq_zero_of_notMem_tsupport
   · simp [hr, image_eq_zero_of_notMem_tsupport hx]
   · exact coefficient_of_notMem _ _ _ hr
 
-/-- For a compactly supported cutoff `ψ`, the values at every `r ∈ ℂ` of the weakly
-parameter-dependent symbol `ψ(x) B(r, x, ξ)`, cut off on the output by `ψ`, have compact spatial
-support. -/
+/-- For a compactly supported cutoff {lean}`ψ`, the values at every $`r \in \mathbb{C}` of the
+weakly parameter-dependent symbol $`\psi(x) B(r, x, \xi)`, cut off on the output by {lean}`ψ`, have
+compact spatial support. -/
 theorem hasCompactSpatialSupport_eval_ofSymbol_ofSpatial_comp
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
     (B : WeakParameterSymbol n R V W d m) (r : ℂ) :
@@ -889,7 +905,7 @@ theorem hasCompactSpatialSupport_eval_ofSymbol_ofSpatial_comp
 
 end Comp
 
-/-! ### The normalized resolvent of `1 - Δ` -/
+/-! ### The normalized resolvent of $`1 - \Delta` -/
 
 private theorem one_sub_mul_ne_zero {c : ℝ} (hc : c < 1) {r : ℂ} (hr : r.re ≤ c * ‖r‖) {t : ℝ}
     (ht : 0 ≤ t) : 1 - r * t ≠ 0 := by
@@ -900,8 +916,8 @@ private theorem one_sub_mul_ne_zero {c : ℝ} (hc : c < 1) {r : ℂ} (hr : r.re 
     mul_pos (by linarith [max_lt hc (show (-1 : ℝ) < 1 by norm_num)]) (by positivity)
   linarith
 
-/-- The complex weight `1 + ‖ξ‖²`, the symbol of `1 - Δ`, satisfies the symbol estimates of
-order `2`. -/
+/-- The complex weight $`1 + \|\xi\|^2`, the symbol of $`1 - \Delta`, satisfies the symbol estimates
+of order $`2`. -/
 private theorem exists_norm_iteratedFDeriv_weight_le (i : ℕ) : ∃ C, ∀ ξ : CoordinateSpace n,
     ‖iteratedFDeriv ℝ i (fun ξ : CoordinateSpace n => ((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ)) ξ‖ ≤
       C * (1 + ‖ξ‖ ^ 2) ^ ((2 - i : ℝ) / 2) := by
@@ -920,10 +936,11 @@ private theorem contDiff_weight :
     ContDiff ℝ ∞ fun ξ : CoordinateSpace n => ((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ) :=
   Complex.ofRealCLM.contDiff.comp (contDiff_const.add (contDiff_norm_sq ℝ))
 
-/-- **The dilated symbol of `1 - r (1 - Δ)`.** With `t = ⟨ξ⟩`, the derivatives at `0` of
-`v ↦ 1 - r (1 + ‖ξ + t v‖²)` are at most `(1 + |C|) (1 + ‖r‖ (1 + ‖ξ‖²))`, where `C` is a
-constant in the symbol estimate of order `2` for `1 + ‖ξ‖²`: dilating by `t` turns each frequency
-derivative into a factor `t`, which the gain of `1 + ‖ξ‖²` in that derivative compensates. -/
+/-- *The dilated symbol of $`1 - r (1 - \Delta)`.* With $`t = \langle\xi\rangle`, the derivatives at
+$`0` of $`v \mapsto 1 - r (1 + \|\xi + t v\|^2)` are at most
+$`(1 + |C|) (1 + \|r\| (1 + \|\xi\|^2))`, where {lean}`C` is a constant in the symbol estimate of
+order $`2` for $`1 + \|\xi\|^2`: dilating by $`t` turns each frequency derivative into a factor
+$`t`, which the gain of $`1 + \|\xi\|^2` in that derivative compensates. -/
 private theorem norm_iteratedFDeriv_one_sub_mul_weight_dilate_le (j : ℕ) {C : ℝ}
     (hC : ∀ ξ : CoordinateSpace n,
       ‖iteratedFDeriv ℝ j (fun ξ : CoordinateSpace n => ((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ)) ξ‖ ≤
@@ -973,12 +990,13 @@ private theorem norm_iteratedFDeriv_one_sub_mul_weight_dilate_le (j : ℕ) {C : 
   have : 0 ≤ ‖r‖ * (1 + ‖ξ‖ ^ 2) := by positivity
   nlinarith [abs_nonneg C]
 
-/-- **Order-zero estimates for the normalized resolvent, uniformly on the sector.** The
-derivatives of `ξ ↦ (1 - r (1 + ‖ξ‖²))⁻¹` satisfy the symbol estimates of order `0` with
-constants independent of `r` in the sector `Re r ≤ c ‖r‖`. At a frequency `ξ`, dilating by
-`t = ⟨ξ⟩` gives a function whose derivatives at `0` are of the size `σ = 1 + ‖r‖ ⟨ξ⟩²` of the
-function itself there, so its inverse has derivatives of size `1 / σ ≤ 1`
-(`TauCeti.exists_norm_iteratedFDeriv_inv_le_div`); undoing the dilation costs `t ^ (-k)`. -/
+/-- *Order-zero estimates for the normalized resolvent, uniformly on the sector.* The derivatives of
+$`\xi \mapsto (1 - r (1 + \|\xi\|^2))^{-1}` satisfy the symbol estimates of order $`0` with
+constants independent of $`r` in the sector $`\operatorname{Re} r \le c \|r\|`. At a frequency
+$`\xi`, dilating by $`t = \langle\xi\rangle` gives a function whose derivatives at $`0` are of the
+size $`\sigma = 1 + \|r\| \langle\xi\rangle^2` of the function itself there, so its inverse has
+derivatives of size $`1 / \sigma \le 1` ({name}`TauCeti.exists_norm_iteratedFDeriv_inv_le_div`);
+undoing the dilation costs $`t^{-k}`. -/
 private theorem exists_norm_iteratedFDeriv_inv_one_sub_mul_weight_le {c : ℝ} (hc : c < 1)
     (k : ℕ) : ∃ C, ∀ r : {r : ℂ // r.re ≤ c * ‖r‖}, ∀ ξ : CoordinateSpace n,
       ‖iteratedFDeriv ℝ k
@@ -1024,8 +1042,9 @@ private theorem exists_norm_iteratedFDeriv_inv_one_sub_mul_weight_le {c : ℝ} (
         rw [div_eq_mul_inv, ← Real.rpow_neg hu.le]
         ring_nf
 
-/-- The `j`-th parameter derivative of `(1 - r u)⁻¹ • id` on an open set of parameters:
-`∂_r^j (1 - r u)⁻¹ = j! u ^ j ((1 - r u)⁻¹) ^ (j + 1)` (Mathlib's `iter_deriv_inv_linear`). -/
+/-- The {lean}`j`-th parameter derivative of $`(1 - r u)^{-1} \cdot id` on an open set of
+parameters: $`\partial_r^j (1 - r u)^{-1} = j! u^j ((1 - r u)^{-1})^{j + 1}` (Mathlib's
+{name}`iter_deriv_inv_linear`). -/
 private theorem iteratedDeriv_indicator_inv_one_sub_mul_smul (u : ℂ) (j : ℕ) {r : ℂ} (hr : r ∈ R)
     (hu : 1 - r * u ≠ 0) :
     iteratedDeriv j ((R : Set ℂ).indicator fun r => (1 - r * u)⁻¹ • ContinuousLinearMap.id ℂ V)
@@ -1044,8 +1063,9 @@ private theorem iteratedDeriv_indicator_inv_one_sub_mul_smul (u : ℂ) (j : ℕ)
     ← inv_pow, show -u * r + 1 = 1 - r * u by ring, neg_pow u j]
   linear_combination (j ! * u ^ j * ((1 - r * u)⁻¹) ^ (j + 1) : ℂ) * h1
 
-/-- The `j`-th parameter derivative of the normalized resolvent of `1 - Δ`, at a parameter `r ∈ R`
-in the sector `Re r ≤ c ‖r‖`, as a function of `(x, ξ)`. -/
+/-- The {lean}`j`-th parameter derivative of the normalized resolvent of $`1 - \Delta`, at a
+parameter $`r \in R` in the sector $`\operatorname{Re} r \le c \|r\|`, as a function of $`(x, \xi)`.
+-/
 private theorem iteratedDeriv_indicator_inv_one_sub_mul_weight_smul {c : ℝ} (hc : c < 1) (j : ℕ)
     {r : ℂ} (hr : r ∈ R) (hrc : r.re ≤ c * ‖r‖) :
     (fun p : CoordinateSpace n × CoordinateSpace n => iteratedDeriv j ((R : Set ℂ).indicator
@@ -1055,8 +1075,9 @@ private theorem iteratedDeriv_indicator_inv_one_sub_mul_weight_smul {c : ℝ} (h
   funext fun p => iteratedDeriv_indicator_inv_one_sub_mul_smul _ j hr
     (one_sub_mul_ne_zero hc hrc (by positivity : (0 : ℝ) ≤ 1 + ‖p.2‖ ^ 2))
 
-/-- The `j`-th parameter derivative `j! (1 + ‖ξ‖²) ^ j ((1 - r (1 + ‖ξ‖²))⁻¹) ^ (j + 1)` of the
-normalized resolvent is smooth in `ξ` for `r` in the sector. -/
+/-- The {lean}`j`-th parameter derivative
+$`j! (1 + \|\xi\|^2)^j ((1 - r (1 + \|\xi\|^2))^{-1})^{j + 1}` of the normalized resolvent is smooth
+in $`\xi` for {lean}`r` in the sector. -/
 private theorem contDiff_resolventDeriv {c : ℝ} (hc : c < 1) {r : ℂ} (hr : r.re ≤ c * ‖r‖)
     (j : ℕ) : ContDiff ℝ ∞ fun ξ : CoordinateSpace n => (j ! : ℂ) *
       (((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ) ^ j * ((1 - r * ((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹) ^ (j + 1)) :=
@@ -1064,9 +1085,9 @@ private theorem contDiff_resolventDeriv {c : ℝ} (hc : c < 1) {r : ℂ} (hr : r
     (((contDiff_const.sub (contDiff_const.mul (contDiff_weight (n := n)))).inv fun ξ =>
       one_sub_mul_ne_zero hc hr (by positivity : (0 : ℝ) ≤ 1 + ‖ξ‖ ^ 2)).pow (j + 1)))
 
-/-- **Symbol estimates for the parameter derivatives of the normalized resolvent.** The function
-`ξ ↦ j! (1 + ‖ξ‖²) ^ j ((1 - r (1 + ‖ξ‖²))⁻¹) ^ (j + 1)` satisfies the symbol estimates of order
-`2 j`, uniformly in `r` in the sector `Re r ≤ c ‖r‖`. -/
+/-- *Symbol estimates for the parameter derivatives of the normalized resolvent.* The function
+$`\xi \mapsto j! (1 + \|\xi\|^2)^j ((1 - r (1 + \|\xi\|^2))^{-1})^{j + 1}` satisfies the symbol
+estimates of order $`2 j`, uniformly in $`r` in the sector $`\operatorname{Re} r \le c \|r\|`. -/
 private theorem exists_norm_iteratedFDeriv_resolventDeriv_le {c : ℝ} (hc : c < 1) (j k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ r : {r : ℂ // r.re ≤ c * ‖r‖}, ∀ ξ : CoordinateSpace n,
       ‖iteratedFDeriv ℝ k (fun ξ : CoordinateSpace n => (j ! : ℂ) *
@@ -1109,9 +1130,10 @@ private theorem exists_norm_iteratedFDeriv_resolventDeriv_le {c : ℝ} (hc : c <
   gcongr
   exact le_abs_self _
 
-/-- **Mixed derivatives of the parameter derivatives of the normalized resolvent.** The
-position-independent coefficient `(x, ξ) ↦ j! (1 + ‖ξ‖²) ^ j ((1 - r (1 + ‖ξ‖²))⁻¹) ^ (j + 1) • id`
-satisfies the symbol estimates of order `2 j`, uniformly in `r` in the sector. -/
+/-- *Mixed derivatives of the parameter derivatives of the normalized resolvent.* The
+position-independent coefficient
+$`(x, \xi) \mapsto j! (1 + \|\xi\|^2)^j ((1 - r (1 + \|\xi\|^2))^{-1})^{j + 1} \cdot \operatorname{id}`
+satisfies the symbol estimates of order $`2 j`, uniformly in $`r` in the sector. -/
 private theorem exists_norm_mixedDeriv_resolventDeriv_le {c : ℝ} (hc : c < 1) (j : ℕ)
     (β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ r : ℂ, r.re ≤ c * ‖r‖ → ∀ (α : List (Fin n)) (x ξ : CoordinateSpace n),
@@ -1135,11 +1157,12 @@ private theorem exists_norm_mixedDeriv_resolventDeriv_le {c : ℝ} (hc : c < 1) 
     positivity
 
 variable (V) in
-/-- The **normalized resolvent symbol of `1 - Δ`**, `(1 - r (1 + ‖ξ‖²))⁻¹ • id`, on an open set `R`
-of reciprocal parameters inside a sector `Re r ≤ c ‖r‖`, `c < 1`. At the spectral parameter
-`λ = r⁻¹` it is `λ (λ - (1 + ‖ξ‖²))⁻¹`. It is weakly parameter-dependent of frequency order `0`
-and anisotropy `2`: its `j`-th derivative in `r` is
-`j! (1 + ‖ξ‖²) ^ j (1 - r (1 + ‖ξ‖²)) ^ (-(j + 1))`, of order `2 j` uniformly in `r`. -/
+/-- The *normalized resolvent symbol of $`1 - \Delta`*,
+$`(1 - r (1 + \|\xi\|^2))^{-1} \cdot \operatorname{id}`, on an open set {lean}`R` of reciprocal
+parameters inside a sector $`\operatorname{Re} r \le c \|r\|`, $`c < 1`. At the spectral parameter
+$`\lambda = r^{-1}` it is $`\lambda (\lambda - (1 + \|\xi\|^2))^{-1}`. It is weakly
+parameter-dependent of frequency order $`0` and anisotropy $`2`: its $`j`-th derivative in $`r` is
+$`j! (1 + \|\xi\|^2)^j (1 - r (1 + \|\xi\|^2))^{-(j + 1)}`, of order $`2 j` uniformly in $`r`. -/
 def shiftedLaplacianNormalizedResolvent {c : ℝ} (hc : c < 1) (hR : ∀ r ∈ R, r.re ≤ c * ‖r‖) :
     WeakParameterSymbol n R V V 2 0 where
   coefficient p := (R : Set ℂ).indicator fun r =>
@@ -1171,7 +1194,8 @@ theorem coefficient_shiftedLaplacianNormalizedResolvent (x ξ : CoordinateSpace 
     (1 - r * ((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹ • ContinuousLinearMap.id ℂ V
 
 /-- The parameter derivatives of the normalized resolvent symbol:
-`∂_r^j (1 - r (1 + ‖ξ‖²))⁻¹ = j! (1 + ‖ξ‖²) ^ j ((1 - r (1 + ‖ξ‖²))⁻¹) ^ (j + 1)`. -/
+$`\partial_r^j (1 - r (1 + \|\xi\|^2))^{-1} = j! (1 + \|\xi\|^2)^j ((1 - r (1 + \|\xi\|^2))^{-1})^{j + 1}`.
+-/
 theorem iteratedDeriv_coefficient_shiftedLaplacianNormalizedResolvent (j : ℕ)
     (x ξ : CoordinateSpace n) {r : ℂ} (hr : r ∈ R) :
     iteratedDeriv j ((shiftedLaplacianNormalizedResolvent V hc hR).coefficient (x, ξ)) r =
@@ -1179,8 +1203,9 @@ theorem iteratedDeriv_coefficient_shiftedLaplacianNormalizedResolvent (j : ℕ)
         ((1 - r * ((1 + ‖ξ‖ ^ 2 : ℝ) : ℂ))⁻¹) ^ (j + 1))) • ContinuousLinearMap.id ℂ V :=
   congrFun (iteratedDeriv_indicator_inv_one_sub_mul_weight_smul hc j hr (hR r hr)) (x, ξ)
 
-/-- At the spectral parameter `λ ≠ 0` with `λ⁻¹ ∈ R`, the normalized resolvent symbol is
-`-λ ((1 + ‖ξ‖²) - λ)⁻¹`, that is `-λ` times the resolvent symbol of `1 - Δ`. -/
+/-- At the spectral parameter $`\lambda \ne 0` with $`\lambda^{-1} \in R`, the normalized resolvent
+symbol is $`-\lambda ((1 + \|\xi\|^2) - \lambda)^{-1}`, that is $`-\lambda` times the resolvent
+symbol of $`1 - \Delta`. -/
 theorem coefficient_shiftedLaplacianNormalizedResolvent_inv (x ξ : CoordinateSpace n) {μ : ℂ}
     (hμ : μ⁻¹ ∈ R) (hμ0 : μ ≠ 0) :
     (shiftedLaplacianNormalizedResolvent V hc hR).coefficient (x, ξ) μ⁻¹ =
@@ -1193,9 +1218,10 @@ theorem coefficient_shiftedLaplacianNormalizedResolvent_inv (x ξ : CoordinateSp
   congr 1
   ring
 
-/-- **Comparison with the strongly parameter-dependent calculus.** At a spectral parameter
-`λ ∈ Λ` with `λ⁻¹ ∈ R`, the normalized resolvent symbol is `-λ` times the resolvent symbol
-`((1 + ‖ξ‖²) - λ)⁻¹`, the inverse of the strongly parameter-dependent symbol of `1 - Δ - λ`. -/
+/-- *Comparison with the strongly parameter-dependent calculus.* At a spectral parameter
+$`\lambda \in \Lambda` with $`\lambda^{-1} \in R`, the normalized resolvent symbol is $`-\lambda`
+times the resolvent symbol $`((1 + \|\xi\|^2) - \lambda)^{-1}`, the inverse of the strongly
+parameter-dependent symbol of $`1 - \Delta - \lambda`. -/
 theorem coefficient_shiftedLaplacianNormalizedResolvent_inv_eq_neg_smul [CompleteSpace V]
     {Λ : TopologicalSpace.Opens ℂ}
     (h : (ParameterSymbol.shiftedLaplacian V 1 : ParameterSymbol n Λ V V 2).IsElliptic)

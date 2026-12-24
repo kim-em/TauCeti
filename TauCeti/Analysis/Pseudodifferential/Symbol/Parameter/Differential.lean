@@ -9,46 +9,53 @@ public import TauCeti.Analysis.Pseudodifferential.DifferentialSymbol
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Evaluation
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Homogeneous
 import TauCeti.Analysis.Pseudodifferential.Symbol.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators minus a spectral parameter
 
-Let `P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator on `ℝⁿ` with smooth coefficients. Its
-resolvent `(P - z)⁻¹` is approximated by pseudodifferential operators whose symbols are strongly
-parameter-dependent (`TauCeti.ParameterSymbol`). This file shows that the symbol `p(x, ξ) - z` of
-`P - z` belongs to that class, and that it is elliptic with parameter when `P` has order `2` and
-is of Laplace type. Then `TauCeti.ParameterSymbol.inverse` gives a resolvent symbol of order `-2`,
-and `TauCeti.ParameterSymbol.leftInverseTerms` and `TauCeti.ParameterSymbol.rightInverseTerms`
-give the terms of Seeley's parametrix of `P - z`.
+Let $`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator on $`\mathbb{R}^n` with
+smooth coefficients. Its resolvent $`(P - z)^{-1}` is approximated by pseudodifferential operators
+whose symbols are strongly parameter-dependent ({name}`TauCeti.ParameterSymbol`). This file shows
+that the symbol $`p(x, \xi) - z` of $`P - z` belongs to that class, and that it is elliptic with
+parameter when $`P` has order $`2` and is of Laplace type. Then
+{name}`TauCeti.ParameterSymbol.inverse` gives a resolvent symbol of order $`-2`, and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Parametrix")}`TauCeti.ParameterSymbol.leftInverseTerms`
+and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Parametrix")}`TauCeti.ParameterSymbol.rightInverseTerms`
+give the terms of Seeley's parametrix of $`P - z`.
 
 ## Main results
 
-* `TauCeti.ParameterSymbol.ofDifferentialSymbol`: the polynomial symbol
-  `TauCeti.differentialSymbol s v b` of a differential operator of order at most `m` with smooth
-  coefficients is a parameter-dependent symbol of order `m`, independent of `z`. An ordinary
-  symbol of order `m` need not be one, since the class asks its frequency derivatives of order
-  above `m` to decay in `z` as well; those of a polynomial of degree at most `m` vanish.
-* `TauCeti.ParameterSymbol.isQuasiHomogeneous_ofDifferentialSymbol`: the symbol of summands all of
-  order `d` is quasi-homogeneous of degree `d`.
-* `TauCeti.ParameterSymbol.coordinateDeriv_ofDifferentialSymbol_sub_spectralParameter_eq_zero`:
-  the symbol of `P - z`, for `P` of order at most `2`, is a polynomial of degree at most `2` in the
-  frequency, so the composition expansion with it as left factor stops after three terms.
-* `TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter`:
-  **parameter-ellipticity of `P - z`**. If the principal part of `P` has the real scalar symbol
-  `q(x, ξ) • id` with `q(x, ξ) ≥ μ ‖ξ‖²`, `μ > 0`, and the coefficients of order at most `1` are
-  bounded, then for every `c < 1` there is `R` such that `p(x, ξ) - z` is elliptic with parameter
-  on every open set of spectral parameters in the sector `Re z ≤ c ‖z‖` and outside the ball of
-  radius `R`. This covers `-∑ g^{jk}(x) ∂ⱼ ∂ₖ + ∑ βʲ(x) ∂ⱼ + γ(x)` with real `g` uniformly
-  positive definite and matrix-valued `β`, `γ` bounded.
+* {forward}`TauCeti.ParameterSymbol.ofDifferentialSymbol`: the polynomial symbol
+  $`\operatorname{differentialSymbol}(s, v, b)` of a differential operator of order at most $`m`
+  with smooth coefficients is a parameter-dependent symbol of order $`m`, independent of $`z`. An
+  ordinary symbol of order $`m` need not be one, since the class asks its frequency derivatives of
+  order above $`m` to decay in $`z` as well; those of a polynomial of degree at most $`m` vanish.
+* {forward}`TauCeti.ParameterSymbol.isQuasiHomogeneous_ofDifferentialSymbol`: the symbol of summands
+  all of order $`d` is quasi-homogeneous of degree $`d`.
+* {forward}`TauCeti.ParameterSymbol.coordinateDeriv_ofDifferentialSymbol_sub_spectralParameter_eq_zero`:
+  the symbol of $`P - z`, for $`P` of order at most $`2`, is a polynomial of degree at most $`2` in
+  the frequency, so the composition expansion with it as left factor stops after three terms.
+* {forward}`TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter`:
+  *parameter-ellipticity of $`P - z`*. If the principal part of $`P` has the real scalar symbol
+  $`q(x, \xi) \cdot id` with $`q(x, \xi) \ge \mu \|\xi\|^2`, $`\mu > 0`, and the coefficients of
+  order at most $`1` are bounded, then for every $`c < 1` there is $`R` such that $`p(x, \xi) - z`
+  is elliptic with parameter on every open set of spectral parameters in the sector
+  $`\operatorname{Re} z \le c \|z\|` and outside the ball of radius $`R`. This covers
+  $`-\sum g^{jk}(x) \partial_j \partial_k + \sum \beta^j(x) \partial_j + \gamma(x)` with real $`g`
+  uniformly positive definite and matrix-valued $`\beta`, $`\gamma` bounded.
 
 The bounds are uniform in the position because a symbol elliptic with parameter is invertible at
-every position: the terms of order at most `1` are absorbed by the principal part only where they
+every position: the terms of order at most $`1` are absorbed by the principal part only where they
 are bounded independently of the position.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -65,11 +72,11 @@ namespace ParameterSymbol
 variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCommGroup V]
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {ι : Type*} {k : ι → ℕ}
 
-/-- The symbol of the differential operator `u ↦ ∑ i ∈ s, bᵢ(x) (∂^{vᵢ} u)(x)` with smooth
-coefficients `bᵢ`, where the summand `i` has order `k i ≤ m`, as a parameter-dependent symbol of
-order `m` that does not depend on the spectral parameter. Its coefficient is the polynomial
-`TauCeti.differentialSymbol s v b`
-(`TauCeti.ParameterSymbol.coefficient_ofDifferentialSymbol`). -/
+/-- The symbol of the differential operator $`u \mapsto \sum_{i \in s} b_i(x) (\partial^{v_i} u)(x)`
+with smooth coefficients $`b_i`, where the summand $`i` has order $`k i \le m`, as a
+parameter-dependent symbol of order {lean}`m` that does not depend on the spectral parameter. Its
+coefficient is the polynomial {lean}`TauCeti.differentialSymbol s v b`
+({forward}`TauCeti.ParameterSymbol.coefficient_ofDifferentialSymbol`). -/
 def ofDifferentialSymbol (m : ℕ) (s : Finset ι) (v : ∀ i, Fin (k i) → CoordinateSpace n)
     (b : ι → CoordinateSpace n → V →L[ℂ] W) (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i))
     (hk : ∀ i ∈ s, k i ≤ m) : ParameterSymbol n Λ V W m :=
@@ -95,9 +102,9 @@ theorem coefficient_ofDifferentialSymbol (m : ℕ) (s : Finset ι)
   rw [Finset.sum_attach s fun i => differentialSymbol {i} v b (x, ξ), differentialSymbol_def]
   exact Finset.sum_congr rfl fun i _ => differentialSymbol_singleton i v b (x, ξ)
 
-/-- The symbol of a differential operator whose summands all have order `d` is quasi-homogeneous
-of degree `d`: it is a homogeneous polynomial of degree `d` in the frequency, independent of the
-spectral parameter. -/
+/-- The symbol of a differential operator whose summands all have order {lean}`d` is
+quasi-homogeneous of degree {lean}`d`: it is a homogeneous polynomial of degree {lean}`d` in the
+frequency, independent of the spectral parameter. -/
 theorem isQuasiHomogeneous_ofDifferentialSymbol (m : ℕ) (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] W)
     (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ m) {d : ℕ} (hd : ∀ i ∈ s, k i = d) :
@@ -118,9 +125,9 @@ theorem ofDifferentialSymbol_filter_add_ofDifferentialSymbol_filter_not (m : ℕ
     simp only [coefficient_add, Pi.add_apply, coefficient_ofDifferentialSymbol _ _ _ _ _ _ x ξ hz,
       differentialSymbol_def, Finset.sum_filter_add_sum_filter_not]
 
-/-- **The symbol of `P - z` is polynomial in the frequency.** For a differential operator `P` of
-order at most `2`, the frequency derivatives of the symbol `p(x, ξ) - z` of `P - z` along every word
-of length greater than `2` vanish. -/
+/-- *The symbol of $`P - z` is polynomial in the frequency.* For a differential operator $`P` of
+order at most $`2`, the frequency derivatives of the symbol $`p(x, \xi) - z` of $`P - z` along every
+word of length greater than $`2` vanish. -/
 theorem coordinateDeriv_ofDifferentialSymbol_sub_spectralParameter_eq_zero
     {Λ : TopologicalSpace.Opens ℂ} (s : Finset ι) (v : ∀ i, Fin (k i) → CoordinateSpace n)
     (b : ι → CoordinateSpace n → V →L[ℂ] V) (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i))
@@ -142,9 +149,10 @@ theorem coordinateDeriv_ofDifferentialSymbol_sub_spectralParameter_eq_zero
   simpa [mixedDeriv_def] using mixedDeriv_nil_differentialSymbol_eq_zero v b (β := w)
     (fun i hi => (hk i hi).trans_lt hw) x η
 
-/-- **The symbol of `P - z` quantizes to `P - z`.** For a differential operator
-`P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` of order at most `2` and a spectral parameter `z ∈ Λ`, the
-quantization of the symbol `p(x, ξ) - z` at `z` is `P - z` on Schwartz functions. -/
+/-- *The symbol of $`P - z` quantizes to $`P - z`.* For a differential operator
+$`P = \sum_{i \in s} b_i(x) \partial^{v_i}` of order at most $`2` and a spectral parameter
+$`z \in \Lambda`, the quantization of the symbol $`p(x, \xi) - z` at {lean}`z` is $`P - z` on
+Schwartz functions. -/
 theorem quantizeSchwartzValue_toSymbol_ofDifferentialSymbol_sub_spectralParameter
     [CompleteSpace V] {Λ : TopologicalSpace.Opens ℂ} (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)
@@ -167,9 +175,10 @@ theorem quantizeSchwartzValue_toSymbol_ofDifferentialSymbol_sub_spectralParamete
 
 /-! ### Operators of Laplace type -/
 
-/-- A symbol `q • id` of order `2` with real `q ≥ μ ‖ξ‖²`, minus `z`, is invertible at spectral
-parameters with `Re z ≤ c ‖z‖` and `‖z‖ ≥ 1`, with inverse bounded by `κ⁻¹ w⁻²` for the constant
-`κ` of `TauCeti.ParameterSymbol.isInvertible_ofReal_sub_smul_id_and_norm_inverse_le`. -/
+/-- A symbol $`q \cdot id` of order $`2` with real $`q \ge \mu \|\xi\|^2`, minus {lean}`z`, is
+invertible at spectral parameters with $`\operatorname{Re} z \le c \|z\|` and $`\|z\| \ge 1`, with
+inverse bounded by $`\kappa^{-1} w^{-2}` for the constant $`\kappa` of
+{name}`TauCeti.ParameterSymbol.isInvertible_ofReal_sub_smul_id_and_norm_inverse_le`. -/
 private theorem isInvertible_sub_spectralParameter_and_norm_inverse_le
     {a : ParameterSymbol n Λ V V 2} {μ c : ℝ} (hμ : 0 < μ) (hc : c < 1)
     (ha : ∀ x ξ, ∀ z ∈ Λ, ∃ q : ℝ, μ * ‖ξ‖ ^ 2 ≤ q ∧
@@ -184,8 +193,8 @@ private theorem isInvertible_sub_spectralParameter_and_norm_inverse_le
   exact isInvertible_ofReal_sub_smul_id_and_norm_inverse_le V hμ hc one_pos hq (hΛ z hz).1
     (by linarith [(hΛ z hz).2])
 
-/-- The symbol of the summands of order at most `1`, with coefficients bounded by `B`, is at most
-`D w` for `D = B ∑ᵢ ∏ⱼ ‖vᵢⱼ‖`. -/
+/-- The symbol of the summands of order at most $`1`, with coefficients bounded by {lean}`B`, is at
+most $`D w` for $`D = B \sum_i \prod_j \|v_{ij}\|`. -/
 private theorem norm_differentialSymbol_le_mul_parameterWeight {s : Finset ι}
     {v : ∀ i, Fin (k i) → CoordinateSpace n} {b : ι → CoordinateSpace n → V →L[ℂ] W} {B : ℝ}
     (hk : ∀ i ∈ s, k i ≤ 1) (hb : ∀ i ∈ s, ∀ x, ‖b i x‖ ≤ B) (x ξ : CoordinateSpace n) (z : ℂ) :
@@ -205,12 +214,13 @@ private theorem norm_differentialSymbol_le_mul_parameterWeight {s : Finset ι}
           (mul_nonneg (parameterWeight_pos ξ z).le hv)
     _ = _ := by ring
 
-/-- **Parameter-ellipticity of operators of Laplace type.** Let
-`P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator of order `2` with smooth coefficients whose
-principal symbol is real scalar and uniformly positive, `q(x, ξ) • id` with
-`q(x, ξ) ≥ μ ‖ξ‖²` and `μ > 0`, and whose coefficients of order at most `1` are bounded by `B`.
-Then for every `c < 1` there is `R` such that the symbol `p(x, ξ) - z` of `P - z` is elliptic
-with parameter on every open set `Λ` of spectral parameters with `Re z ≤ c ‖z‖` and `R ≤ ‖z‖`. -/
+/-- *Parameter-ellipticity of operators of Laplace type.* Let
+$`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator of order $`2` with smooth
+coefficients whose principal symbol is real scalar and uniformly positive, $`q(x, \xi) \cdot id`
+with $`q(x, \xi) \ge \mu \|\xi\|^2` and $`\mu > 0`, and whose coefficients of order at most $`1` are
+bounded by {lean}`B`. Then for every $`c < 1` there is $`R` such that the symbol $`p(x, \xi) - z` of
+$`P - z` is elliptic with parameter on every open set $`\Lambda` of spectral parameters with
+$`\operatorname{Re} z \le c \|z\|` and $`R \le \|z\|`. -/
 theorem exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter [CompleteSpace V]
     (s : Finset ι) (v : ∀ i, Fin (k i) → CoordinateSpace n)
     (b : ι → CoordinateSpace n → V →L[ℂ] V) (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i))

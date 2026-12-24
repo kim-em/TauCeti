@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds for the parameter dilations
 
-The estimates of a strongly parameter-dependent symbol (`TauCeti.ParameterSymbol`) are stated for
-the dilated derivatives `TauCeti.parameterIteratedFDeriv`, in which every direction is dilated by
-the weight `w = 1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` under `TauCeti.parameterDilation`: the position direction
-is fixed, the frequency direction is scaled by `w` and the spectral parameter direction by `w ^ 2`.
-This file bounds these dilations by ordinary norms.
+The estimates of a strongly parameter-dependent symbol ({name}`TauCeti.ParameterSymbol`) are stated
+for the dilated derivatives {name}`TauCeti.parameterIteratedFDeriv`, in which every direction is
+dilated by the weight $`w = 1 + \|\xi\| + \|z\|^{1 / 2}` under {name}`TauCeti.parameterDilation`:
+the position direction is fixed, the frequency direction is scaled by $`w` and the spectral
+parameter direction by $`w^2`. This file bounds these dilations by ordinary norms.
 
 ## Main declarations
 
-* `TauCeti.norm_parameterDilation_le`: for `t ≥ 1` the dilation by `t` has norm at most `t ^ 2`.
-* `TauCeti.norm_parameterIteratedFDeriv_le`: the dilated derivative of order `k` is at most the
-  ordinary one times `w ^ (2 k)`.
+* {forward}`TauCeti.norm_parameterDilation_le`: for $`t \ge 1` the dilation by $`t` has norm at most
+  $`t^2`.
+* {forward}`TauCeti.norm_parameterIteratedFDeriv_le`: the dilated derivative of order $`k` is at
+  most the ordinary one times $`w^{2 k}`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -36,8 +40,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- For `t ≥ 1`, the dilation by `t` has norm at most `t ^ 2`: it scales the spectral parameter
-direction by `t ^ 2`, the frequency direction by `t` and fixes the position direction. -/
+/-- For $`t \ge 1`, the dilation by {lean}`t` has norm at most $`t^2`: it scales the spectral
+parameter direction by $`t^2`, the frequency direction by {lean}`t` and fixes the position
+direction. -/
 theorem norm_parameterDilation_le {t : ℝ} (ht : 1 ≤ t) : ‖parameterDilation n t‖ ≤ t ^ 2 := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
   have h₁ : ‖v.1.1‖ ≤ ‖v‖ := (norm_fst_le v.1).trans (norm_fst_le v)
@@ -52,8 +57,9 @@ theorem norm_parameterDilation_le {t : ℝ} (ht : 1 ≤ t) : ‖parameterDilatio
   · rw [norm_smul, Real.norm_of_nonneg (sq_nonneg t)]
     exact mul_le_mul_of_nonneg_left h₃ (sq_nonneg t)
 
-/-- The dilated derivative is at most the ordinary derivative times `w ^ (2 k)`, for the weight
-`w = parameterWeight ξ z ≥ 1`: each of the `k` directions is dilated by at most `w ^ 2`. -/
+/-- The dilated derivative is at most the ordinary derivative times $`w^{2 k}`, for the weight
+$`w = \operatorname{parameterWeight}(\xi, z) \ge 1`: each of the {lean}`k` directions is dilated by
+at most $`w^2`. -/
 theorem norm_parameterIteratedFDeriv_le {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (k : ℕ) (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A) (x ξ : CoordinateSpace n)
     (z : ℂ) : ‖parameterIteratedFDeriv k f ((x, ξ), z)‖ ≤

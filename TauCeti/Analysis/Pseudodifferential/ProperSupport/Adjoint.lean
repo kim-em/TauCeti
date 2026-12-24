@@ -12,57 +12,63 @@ import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint symbol of a properly supported pseudodifferential operator
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with values in operators between complex Hilbert spaces,
-whose quantization `Op(a)` has kernel supported within distance `R` of the diagonal
-(`TauCeti.Symbol.HasNearDiagonalKernel a R`). No estimate uniform in the position and no compact
-spatial support is assumed. The formal adjoint `Op(a)*` of `Op(a)` on test functions
-(`TauCeti.Symbol.adjointTestFunctionCLM`) is the right quantization
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with values in operators between complex
+Hilbert spaces, whose quantization $`\operatorname{Op}(a)` has kernel supported within distance $`R`
+of the diagonal ({name}`TauCeti.Symbol.HasNearDiagonalKernel` of $`a` and $`R`). No estimate uniform
+in the position and no compact spatial support is assumed. The formal adjoint
+$`\operatorname{Op}(a)^*` of $`\operatorname{Op}(a)` on test functions
+({name}`TauCeti.Symbol.adjointTestFunctionCLM`) is the right quantization
 
-`Op(a)* φ (x) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(y, ξ)† φ(y) dy dξ`
+$`\operatorname{Op}(a)^* \varphi(x) = (2\pi)^{-n} \iint e^{i \langle x - y, \xi\rangle} a(y, \xi)^\dagger \varphi(y)\, dy\, d\xi`
 
-of the pointwise adjoint `a(y, ξ)†`. This file shows that it is again a left quantization, of a
-symbol of order `m`, the **adjoint symbol** `a*` (`TauCeti.Symbol.properAdjoint`):
+of the pointwise adjoint $`a(y, \xi)^\dagger`. This file shows that it is again a left quantization,
+of a symbol of order $`m`, the *adjoint symbol* $`a^*` ({forward}`TauCeti.Symbol.properAdjoint`):
 
-`∫ ⟪Op(a) u, φ⟫ = ∫ ⟪u, Op(a*) φ⟫` for all test functions `u` and `φ`.
+$`\int \langle \operatorname{Op}(a) u, \varphi\rangle = \int \langle u, \operatorname{Op}(a^*) \varphi\rangle`
+for all test functions $`u` and $`\varphi`.
 
-The kernel of the right quantization is supported within distance `R` of the diagonal, so it does
-not change when it is cut off by `χ(x - y)` for a cutoff `χ` equal to `1` near the closed ball of
-radius `R`. The cut-off right quantization has an amplitude with proper input support, hence a left
-symbol (`TauCeti.Amplitude.ofRightCutoff`), and that left symbol is `a*`
-(`TauCeti.Symbol.properAdjoint_eq_leftSymbol_ofRightCutoff`). Its expansion is the adjoint
+The kernel of the right quantization is supported within distance $`R` of the diagonal, so it does
+not change when it is cut off by $`\chi(x - y)` for a cutoff $`\chi` equal to $`1` near the closed
+ball of radius $`R`. The cut-off right quantization has an amplitude with proper input support,
+hence a left symbol ({name}`TauCeti.Amplitude.ofRightCutoff`), and that left symbol is $`a^*`
+({forward}`TauCeti.Symbol.properAdjoint_eq_leftSymbol_ofRightCutoff`). Its expansion is the adjoint
 expansion of the compactly supported case,
 
-`a* ∼ ∑ₖ ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†`,
+$`a^* \sim \sum_k \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`,
 
-with remainders of order `m - N` (`TauCeti.Symbol.isAsymptoticSum_properAdjoint`). For a classical
-symbol `a`, the adjoint symbol is classical with principal symbol `a_m†`
-(`TauCeti.ClassicalSymbol.properAdjoint`).
+with remainders of order $`m - N` ({forward}`TauCeti.Symbol.isAsymptoticSum_properAdjoint`). For a
+classical symbol $`a`, the adjoint symbol is classical with principal symbol $`a_m^\dagger`
+({forward}`TauCeti.ClassicalSymbol.properAdjoint`).
 
 The adjoint symbol is determined by its defining identity
-(`TauCeti.Symbol.eq_properAdjoint_iff`). Consequently it does not depend on the radius `R`, it is
-again properly supported, with kernel within every distance larger than `R` of the diagonal
-(`TauCeti.Symbol.HasNearDiagonalKernel.properAdjoint`), taking adjoint symbols is an involution
-(`TauCeti.Symbol.properAdjoint_properAdjoint`), the adjoint of a smoothing symbol is smoothing
-(`TauCeti.Symbol.IsSmoothing.properAdjoint`), and for a symbol that also has compact spatial
-support it is the adjoint symbol `TauCeti.Symbol.adjoint` given by Fourier transforms of the
-position slices (`TauCeti.Symbol.properAdjoint_eq_adjoint`).
+({forward}`TauCeti.Symbol.eq_properAdjoint_iff`). Consequently it does not depend on the radius
+$`R`, it is again properly supported, with kernel within every distance larger than $`R` of the
+diagonal ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.properAdjoint`), taking adjoint symbols is
+an involution ({forward}`TauCeti.Symbol.properAdjoint_properAdjoint`), the adjoint of a smoothing
+symbol is smoothing ({forward}`TauCeti.Symbol.IsSmoothing.properAdjoint`), and for a symbol that
+also has compact spatial support it is the adjoint symbol {name}`TauCeti.Symbol.adjoint` given by
+Fourier transforms of the position slices ({forward}`TauCeti.Symbol.properAdjoint_eq_adjoint`).
 
 ## Explicit adjoints of properly cut-off symbols
 
-For an arbitrary local symbol `a` of real order `m`, `TauCeti.Symbol.adjointKernelCutoff a χ hχ`
-is the left symbol of the proper-input amplitude `conj(χ(y-x)) a(y,ξ)†`. Its quantization is the
-actual native continuous adjoint of `kernelCutoff χ a` on compactly supported smooth tests, also
-between each compact stage `K` and its closed `R`-thickening. Coefficient Hilbert spaces may have
-zero or infinite dimension, and no uniform position estimates on `a` are assumed.
+For an arbitrary local symbol $`a` of real order $`m`, {forward}`TauCeti.Symbol.adjointKernelCutoff`
+applied to a, the cutoff χ and its hypothesis hχ is the left symbol of the proper-input amplitude
+$`\overline{\chi(y-x)}\, a(y,\xi)^\dagger`. Its quantization is the actual native continuous adjoint
+of $`\operatorname{kernelCutoff}(\chi, a)` on compactly supported smooth tests, also between each
+compact stage $`K` and its closed $`R`-thickening. Coefficient Hilbert spaces may have zero or
+infinite dimension, and no uniform position estimates on $`a` are assumed.
 
 All truncation remainders are the native amplitude remainders. A cutoff equal to one near zero
 gives their complete expansion; equality with the adjoint of an already local original operator
 uses a cutoff equal to one on its entire propagation ball. Spatial pairings use the original
-Euclidean volume and the angular frequency `ξ = 2πζ`.
+Euclidean volume and the angular frequency $`\xi = 2\pi\zeta`.
 
 The proof uses rapid Fourier decay of the compact proper-input slices before frequency
 Fubini. It never treats the arbitrary-order oscillatory kernel as an absolutely integrable
@@ -70,32 +76,38 @@ triple integral.
 
 ## Main declarations
 
-* `TauCeti.Symbol.properAdjoint a ha`: the adjoint symbol of a symbol `a` with kernel near the
-  diagonal; its quantization is the formal adjoint `TauCeti.Symbol.adjointTestFunctionCLM`
-  (`TauCeti.Symbol.quantizeTestFunctionCLM_properAdjoint`), and the formal adjoint of its
-  quantization is `Op(a)` (`TauCeti.Symbol.adjointTestFunctionCLM_properAdjoint`).
-* `TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM_properAdjoint`: the adjoint identity.
-* `TauCeti.Symbol.properAdjoint_eq_leftSymbol_ofRightCutoff`: the formula as the left symbol of the
-  right quantization of `a†` cut off near the diagonal.
-* `TauCeti.Symbol.isAsymptoticSum_properAdjoint`: the adjoint expansion.
-* `TauCeti.Symbol.quantizeDistribution_properAdjoint_apply`: on distributions, the adjoint symbol
-  `a*` of a scalar symbol acts as the transpose of `Op(a)`, `Op(a*) T (φ) = T (conj (Op(a) φ))`.
-* `TauCeti.Symbol.quantizeDistribution_properAdjoint_eq_smulLeftCLM`: if `Op(a') = φ Op(c*) ψ` on
-  test functions, then the adjoint of `a'` acts on distributions by `ψ Op(c) (φ ·)`.
-* `TauCeti.ClassicalSymbol.properAdjoint`: the adjoint of a properly supported classical symbol,
-  with `TauCeti.ClassicalSymbol.principal_properAdjoint` and
-  `TauCeti.ClassicalSymbol.isElliptic_properAdjoint_iff`.
-* `TauCeti.Symbol.adjointKernelCutoff a χ hχ`: the explicit adjoint symbol of a properly cut-off
-  symbol, identified with `TauCeti.Symbol.properAdjoint` by
-  `TauCeti.Symbol.properAdjoint_kernelCutoff_eq`, with
-  `TauCeti.Symbol.adjointTestFunctionCLM_kernelCutoff` and
-  `TauCeti.Symbol.isAsymptoticSum_adjointKernelCutoff`.
+* {forward}`TauCeti.Symbol.properAdjoint` of a and ha: the adjoint symbol of a symbol $`a` with
+  kernel near the diagonal; its quantization is the formal adjoint
+  {name}`TauCeti.Symbol.adjointTestFunctionCLM`
+  ({forward}`TauCeti.Symbol.quantizeTestFunctionCLM_properAdjoint`), and the formal adjoint of its
+  quantization is $`\operatorname{Op}(a)`
+  ({forward}`TauCeti.Symbol.adjointTestFunctionCLM_properAdjoint`).
+* {forward}`TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM_properAdjoint`: the adjoint
+  identity.
+* {forward}`TauCeti.Symbol.properAdjoint_eq_leftSymbol_ofRightCutoff`: the formula as the left
+  symbol of the right quantization of $`a^\dagger` cut off near the diagonal.
+* {forward}`TauCeti.Symbol.isAsymptoticSum_properAdjoint`: the adjoint expansion.
+* {forward}`TauCeti.Symbol.quantizeDistribution_properAdjoint_apply`: on distributions, the adjoint
+  symbol $`a^*` of a scalar symbol acts as the transpose of $`\operatorname{Op}(a)`,
+  $`\operatorname{Op}(a^*) T(\varphi) = T(\overline{\operatorname{Op}(a) \varphi})`.
+* {forward}`TauCeti.Symbol.quantizeDistribution_properAdjoint_eq_smulLeftCLM`: if
+  $`\operatorname{Op}(a') = \varphi \operatorname{Op}(c^*) \psi` on test functions, then the adjoint
+  of $`a'` acts on distributions by $`\psi \operatorname{Op}(c) (\varphi \cdot)`.
+* {forward}`TauCeti.ClassicalSymbol.properAdjoint`: the adjoint of a properly supported classical
+  symbol, with {forward}`TauCeti.ClassicalSymbol.principal_properAdjoint` and
+  {forward}`TauCeti.ClassicalSymbol.isElliptic_properAdjoint_iff`.
+* {forward}`TauCeti.Symbol.adjointKernelCutoff`, applied to a symbol $`a`, a cutoff $`\chi` and
+  a proof that $`\chi` has compact support: the explicit adjoint symbol of a properly cut-off
+  symbol, identified with {forward}`TauCeti.Symbol.properAdjoint` by
+  {forward}`TauCeti.Symbol.properAdjoint_kernelCutoff_eq`, with
+  {forward}`TauCeti.Symbol.adjointTestFunctionCLM_kernelCutoff` and
+  {forward}`TauCeti.Symbol.isAsymptoticSum_adjointKernelCutoff`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.21)–(1.28) and (2.3).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -115,8 +127,9 @@ namespace Amplitude
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {m : ℝ}
 
-/-- The terms of the expansion of the left symbol of the right quantization of the pointwise
-adjoint `a(y, ξ)†` are the terms `((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†` of the adjoint
+/-- The terms of the expansion of the left symbol of the right quantization of the pointwise adjoint
+$`a(y, \xi)^\dagger` are the terms
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger` of the adjoint
 expansion. -/
 theorem leftTerm_ofRight_map_adjointRealCLM (a : Symbol n V W m) (k : ℕ) :
     (ofRight (a.map adjointRealCLM)).leftTerm k = a.adjointTerm k := by
@@ -137,9 +150,10 @@ section RightCutoff
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {m R : ℝ}
 
-/-- If `χ` vanishes outside the ball of radius `R` about the origin, the right quantization of `b`
-with kernel cut off by `χ(x - y)`, the quantization of the left symbol of the amplitude
-`χ(x - y) b(y, ξ)`, has kernel supported within distance `R` of the diagonal. -/
+/-- If {lean}`χ` vanishes outside the ball of radius {lean}`R` about the origin, the right
+quantization of {lean}`b` with kernel cut off by $`\chi(x - y)`, the quantization of the left symbol
+of the amplitude $`\chi(x - y) b(y, \xi)`, has kernel supported within distance {lean}`R` of the
+diagonal. -/
 theorem hasNearDiagonalKernel_leftSymbol_ofRightCutoff {χ : CoordinateSpace n → ℂ}
     (hχ : ContDiff ℝ ∞ χ) (hχs : HasCompactSupport χ) (hχR : Function.support χ ⊆ Metric.ball 0 R)
     (b : Symbol n V W m) :
@@ -172,8 +186,8 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
 
 section Auxiliary
 
-/-- For `0 ≤ r < r'`, a smooth complex cutoff equal to `1` near the closed ball of radius `r` about
-the origin and vanishing outside the ball of radius `r'`. -/
+/-- For $`0 \le r < r'`, a smooth complex cutoff equal to $`1` near the closed ball of radius
+{lean}`r` about the origin and vanishing outside the ball of radius {lean}`r'`. -/
 private theorem exists_cutoff_ball {r r' : ℝ} (hr : 0 ≤ r) (hrr' : r < r') :
     ∃ χ : CoordinateSpace n → ℂ, ContDiff ℝ ∞ χ ∧ HasCompactSupport χ ∧
       χ =ᶠ[𝓝ˢ (Metric.closedBall 0 r)] 1 ∧ Function.support χ ⊆ Metric.ball 0 r' := by
@@ -188,10 +202,10 @@ private theorem exists_cutoff_ball {r r' : ℝ} (hr : 0 ≤ r) (hrr' : r < r') :
   rw [← b.support_eq]
   exact Function.support_comp_subset Complex.ofReal_zero _ hz
 
-/-- For a cutoff `χ` equal to `1` near the closed ball of radius `r ≥ max R 0`, the right
-quantization of the pointwise adjoint `a(y, ξ)†` cut off by `χ(x - y)` is the formal adjoint of
-`Op(a)`: the part of the kernel removed by the cutoff vanishes, since the kernel of the formal
-adjoint lies within distance `R` of the diagonal. -/
+/-- For a cutoff {lean}`χ` equal to $`1` near the closed ball of radius {lean}`r ≥ max R 0`, the
+right quantization of the pointwise adjoint $`a(y, \xi)^\dagger` cut off by $`\chi(x - y)` is the
+formal adjoint of $`\operatorname{Op}(a)`: the part of the kernel removed by the cutoff vanishes,
+since the kernel of the formal adjoint lies within distance {lean}`R` of the diagonal. -/
 private theorem quantizeSchwartzValue_leftSymbol_ofRightCutoff_eq
     (ha : a.HasNearDiagonalKernel R) {χ : CoordinateSpace n → ℂ} (hχ : ContDiff ℝ ∞ χ)
     (hχs : HasCompactSupport χ) {r : ℝ} (hRr : R ≤ r) (hr : 0 ≤ r)
@@ -235,8 +249,8 @@ private theorem quantizeSchwartzValue_leftSymbol_ofRightCutoff_eq
   rw [map_sub, sub_apply, sub_eq_zero] at h0
   rw [hψ, h0]
 
-/-- The formal adjoint of `Op(a)` is the quantization of a symbol of order `m`, the left symbol of
-the right quantization of `a†` cut off near the diagonal. -/
+/-- The formal adjoint of $`\operatorname{Op}(a)` is the quantization of a symbol of order
+{lean}`m`, the left symbol of the right quantization of $`a^\dagger` cut off near the diagonal. -/
 private theorem HasNearDiagonalKernel.exists_quantizeSchwartzValue_eq
     (ha : a.HasNearDiagonalKernel R) :
     ∃ c : Symbol n W V m, ∀ (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), W)) (x : CoordinateSpace n),
@@ -252,21 +266,21 @@ end Auxiliary
 
 section ProperAdjoint
 
-/-- **The adjoint symbol of a properly supported operator.** For a symbol `a` of order `m` whose
-quantization has kernel supported within distance `R` of the diagonal, the symbol `a*` of order
-`m` whose quantization is the formal adjoint of `Op(a)` on test functions
-(`TauCeti.Symbol.quantizeSchwartzValue_properAdjoint`), so that
-`∫ ⟪Op(a) u, φ⟫ = ∫ ⟪u, Op(a*) φ⟫`
-(`TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM_properAdjoint`). It is unique
-(`TauCeti.Symbol.eq_properAdjoint_iff`), and it is the left symbol of the right quantization of the
-pointwise adjoint `a(y, ξ)†` cut off near the diagonal
-(`TauCeti.Symbol.properAdjoint_eq_leftSymbol_ofRightCutoff`). -/
+/-- *The adjoint symbol of a properly supported operator.* For a symbol {lean}`a` of order {lean}`m`
+whose quantization has kernel supported within distance {lean}`R` of the diagonal, the symbol $`a^*`
+of order {lean}`m` whose quantization is the formal adjoint of $`\operatorname{Op}(a)` on test
+functions ({forward}`TauCeti.Symbol.quantizeSchwartzValue_properAdjoint`), so that
+$`\int \langle \operatorname{Op}(a) u, \varphi\rangle = \int \langle u, \operatorname{Op}(a^*) \varphi\rangle`
+({forward}`TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM_properAdjoint`). It is unique
+({forward}`TauCeti.Symbol.eq_properAdjoint_iff`), and it is the left symbol of the right
+quantization of the pointwise adjoint $`a(y, \xi)^\dagger` cut off near the diagonal
+({forward}`TauCeti.Symbol.properAdjoint_eq_leftSymbol_ofRightCutoff`). -/
 def properAdjoint (a : Symbol n V W m) (ha : a.HasNearDiagonalKernel R) : Symbol n W V m :=
   ha.exists_quantizeSchwartzValue_eq.choose
 
-/-- The quantization of the adjoint symbol `a*` is the formal adjoint of `Op(a)`:
-`Op(a*) φ (x) = ∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ a(y, 2πζ)† φ(y)) (ζ) dζ`
-(`TauCeti.Symbol.adjointTestFunctionCLM_apply`). -/
+/-- The quantization of the adjoint symbol $`a^*` is the formal adjoint of $`\operatorname{Op}(a)`:
+$`\operatorname{Op}(a^*) \varphi(x) = \int e^{2\pi i \langle \zeta, x\rangle} \mathcal{F}(y \mapsto a(y, 2\pi\zeta)^\dagger \varphi(y))(\zeta)\, d\zeta`
+({name}`TauCeti.Symbol.adjointTestFunctionCLM_apply`). -/
 @[simp]
 theorem quantizeSchwartzValue_properAdjoint (ha : a.HasNearDiagonalKernel R)
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), W)) (x : CoordinateSpace n) :
@@ -275,8 +289,9 @@ theorem quantizeSchwartzValue_properAdjoint (ha : a.HasNearDiagonalKernel R)
       adjointTestFunctionCLM ha φ x :=
   ha.exists_quantizeSchwartzValue_eq.choose_spec φ x
 
-/-- **The adjoint identity.** `∫ ⟪Op(a) u, φ⟫ = ∫ ⟪u, Op(a*) φ⟫` for all test functions `u` and
-`φ`. -/
+/-- *The adjoint identity.*
+$`\int \langle \operatorname{Op}(a) u, \varphi\rangle = \int \langle u, \operatorname{Op}(a^*) \varphi\rangle`
+for all test functions {lean}`u` and {lean}`φ`. -/
 theorem integral_inner_quantizeTestFunctionCLM_properAdjoint (ha : a.HasNearDiagonalKernel R)
     (u : 𝓓((⊤ : Opens (CoordinateSpace n)), V)) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), W)) :
     ∫ x, inner ℂ (quantizeTestFunctionCLM ha u x) (φ x) =
@@ -285,8 +300,10 @@ theorem integral_inner_quantizeTestFunctionCLM_properAdjoint (ha : a.HasNearDiag
   simp only [quantizeSchwartzValue_properAdjoint]
   exact integral_inner_quantizeTestFunctionCLM ha u φ
 
-/-- **Uniqueness of the adjoint symbol.** A symbol `c` is the adjoint symbol of `a` exactly when
-`∫ ⟪Op(a) u, φ⟫ = ∫ ⟪u, Op(c) φ⟫` for all test functions `u` and `φ`. -/
+/-- *Uniqueness of the adjoint symbol.* A symbol {lean}`c` is the adjoint symbol of {lean}`a`
+exactly when
+$`\int \langle \operatorname{Op}(a) u, \varphi\rangle = \int \langle u, \operatorname{Op}(c) \varphi\rangle`
+for all test functions $`u` and $`\varphi`. -/
 theorem eq_properAdjoint_iff (ha : a.HasNearDiagonalKernel R) {c : Symbol n W V m} :
     c = properAdjoint a ha ↔ ∀ (u : 𝓓((⊤ : Opens (CoordinateSpace n)), V))
       (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), W)),
@@ -308,8 +325,9 @@ theorem properAdjoint_congr {R' : ℝ} (ha : a.HasNearDiagonalKernel R)
       rw [quantizeSchwartzValue_properAdjoint, quantizeSchwartzValue_properAdjoint,
         adjointTestFunctionCLM_apply, adjointTestFunctionCLM_apply]
 
-/-- **The adjoint of a smoothing symbol is smoothing**: for a properly supported smoothing symbol
-`a`, the adjoint symbol `a*` (whose quantization is the formal adjoint of `Op(a)`) is smoothing. -/
+/-- *The adjoint of a smoothing symbol is smoothing*: for a properly supported smoothing symbol
+{lean}`a`, the adjoint symbol $`a^*` (whose quantization is the formal adjoint of
+$`\operatorname{Op}(a)`) is smoothing. -/
 theorem IsSmoothing.properAdjoint (ha : a.HasNearDiagonalKernel R) (has : a.IsSmoothing) :
     (properAdjoint a ha).IsSmoothing := isSmoothing_iff.2 fun m' ↦ by
   obtain ⟨b, hb⟩ := isSmoothing_iff.1 has m'
@@ -320,10 +338,10 @@ theorem IsSmoothing.properAdjoint (ha : a.HasNearDiagonalKernel R) (has : a.IsSm
   rw [quantizeSchwartzValue_properAdjoint, quantizeSchwartzValue_properAdjoint,
     adjointTestFunctionCLM_apply, adjointTestFunctionCLM_apply, hb]
 
-/-- **The formula for the adjoint symbol.** For a smooth compactly supported cutoff `χ` equal to
-`1` near the closed ball of radius `R`, the adjoint symbol `a*` is the left symbol of the amplitude
-`χ(x - y) a(y, ξ)†`: the right quantization of the pointwise adjoint with kernel cut off by
-`χ(x - y)`. -/
+/-- *The formula for the adjoint symbol.* For a smooth compactly supported cutoff {lean}`χ` equal to
+$`1` near the closed ball of radius {lean}`R`, the adjoint symbol $`a^*` is the left symbol of the
+amplitude $`\chi(x - y)\, a(y, \xi)^\dagger`: the right quantization of the pointwise adjoint with
+kernel cut off by $`\chi(x - y)`. -/
 theorem properAdjoint_eq_leftSymbol_ofRightCutoff (ha : a.HasNearDiagonalKernel R)
     {χ : CoordinateSpace n → ℂ} (hχ : ContDiff ℝ ∞ χ) (hχs : HasCompactSupport χ)
     (hχ₁ : χ =ᶠ[𝓝ˢ (Metric.closedBall 0 R)] 1) :
@@ -349,8 +367,8 @@ theorem properAdjoint_zero (ha : (0 : Symbol n V W m).HasNearDiagonalKernel R) :
       rw [quantizeSchwartzValue_properAdjoint, adjointTestFunctionCLM_apply]
       simp [quantizeSchwartzValue_zero_left, Real.fourier_eq]
 
-/-- **The adjoint symbol is properly supported**: its kernel is supported within every distance
-`R' > R` of the diagonal. -/
+/-- *The adjoint symbol is properly supported*: its kernel is supported within every distance
+$`R' > R` of the diagonal. -/
 theorem HasNearDiagonalKernel.properAdjoint (ha : a.HasNearDiagonalKernel R) {R' : ℝ}
     (hR : R < R') : (properAdjoint a ha).HasNearDiagonalKernel R' := by
   rcases le_or_gt R' 0 with hR' | hR'
@@ -366,14 +384,14 @@ theorem HasNearDiagonalKernel.properAdjoint (ha : a.HasNearDiagonalKernel R) {R'
       properAdjoint_eq_leftSymbol_ofRightCutoff _ hχ hχs hχ₁]
     exact hasNearDiagonalKernel_leftSymbol_ofRightCutoff hχ hχs hχR _
 
-/-- **The adjoint symbol quantizes to the formal adjoint**: as operators on test functions,
-`Op(a*) = Op(a)*`. -/
+/-- *The adjoint symbol quantizes to the formal adjoint*: as operators on test functions,
+$`\operatorname{Op}(a^*) = \operatorname{Op}(a)^*`. -/
 theorem quantizeTestFunctionCLM_properAdjoint (ha : a.HasNearDiagonalKernel R) {R' : ℝ}
     (hR : R < R') : quantizeTestFunctionCLM (ha.properAdjoint hR) = adjointTestFunctionCLM ha :=
   ContinuousLinearMap.ext fun φ ↦ TestFunction.ext fun x ↦ by
     rw [quantizeTestFunctionCLM_apply, quantizeSchwartzValue_properAdjoint]
 
-/-- **The adjoint is an involution**: the adjoint symbol of `a*` is `a`. -/
+/-- *The adjoint is an involution*: the adjoint symbol of $`a^*` is {lean}`a`. -/
 theorem properAdjoint_properAdjoint (ha : a.HasNearDiagonalKernel R) {R' : ℝ} (hR : R < R') :
     properAdjoint (properAdjoint a ha) (ha.properAdjoint hR) = a := by
   refine ((eq_properAdjoint_iff (ha.properAdjoint hR)).2 fun u φ ↦ ?_).symm
@@ -383,15 +401,16 @@ theorem properAdjoint_properAdjoint (ha : a.HasNearDiagonalKernel R) {R' : ℝ} 
   simp only [inner_conj_symm, quantizeTestFunctionCLM_apply] at h ⊢
   exact h.symm
 
-/-- **The formal adjoint of `Op(a*)` is `Op(a)`**, as operators on test functions. -/
+/-- *The formal adjoint of $`\operatorname{Op}(a^*)` is $`\operatorname{Op}(a)`*, as operators on
+test functions. -/
 theorem adjointTestFunctionCLM_properAdjoint (ha : a.HasNearDiagonalKernel R) {R' : ℝ}
     (hR : R < R') : adjointTestFunctionCLM (ha.properAdjoint hR) = quantizeTestFunctionCLM ha :=
   ContinuousLinearMap.ext fun φ ↦ TestFunction.ext fun x ↦ by
     rw [← quantizeSchwartzValue_properAdjoint, properAdjoint_properAdjoint ha hR,
       quantizeTestFunctionCLM_apply]
 
-/-- **Compactly supported symbols.** If `a` also has compact spatial support, its adjoint symbol is
-the adjoint symbol `TauCeti.Symbol.adjoint` given by the Fourier transforms of the position
+/-- *Compactly supported symbols.* If {lean}`a` also has compact spatial support, its adjoint symbol
+is the adjoint symbol {name}`TauCeti.Symbol.adjoint` given by the Fourier transforms of the position
 slices. -/
 theorem properAdjoint_eq_adjoint (ha : a.HasNearDiagonalKernel R)
     (ha' : a.HasCompactSpatialSupport) : properAdjoint a ha = adjoint a ha' :=
@@ -401,9 +420,10 @@ theorem properAdjoint_eq_adjoint (ha : a.HasNearDiagonalKernel R)
         (u.hasCompactSupport.toSchwartzMap u.contDiff)
         (φ.hasCompactSupport.toSchwartzMap φ.contDiff)).symm
 
-/-- **The adjoint expansion.** The adjoint symbol is an asymptotic sum of the terms
-`adjointTerm a k = ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†` of order `m - k`: for every `N`,
-`a* - ∑_{k < N} adjointTerm a k` is a symbol of order `m - N`. -/
+/-- *The adjoint expansion.* The adjoint symbol is an asymptotic sum of the terms
+$`\operatorname{adjointTerm}(a, k) = \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`
+of order $`m - k`: for every {lean}`N`, $`a^* - \sum_{k < N} \operatorname{adjointTerm}(a, k)` is a
+symbol of order $`m - N`. -/
 theorem isAsymptoticSum_properAdjoint (ha : a.HasNearDiagonalKernel R) :
     (inclusion (by simp) (properAdjoint a ha) :
       Symbol n W V (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum a.adjointTerm := by
@@ -421,9 +441,10 @@ end ProperAdjoint
 
 section Transpose
 
-/-- **`Op(a*)` on distributions is the transpose of `Op(a)`.** The quantization on distributions of
-the adjoint symbol `a*` (`TauCeti.Symbol.properAdjoint`) of a scalar symbol `a` pairs a real test
-function `φ` with `T` as `T` with the complex conjugate of `Op(a) φ`. -/
+/-- *$`\operatorname{Op}(a^*)` on distributions is the transpose of $`\operatorname{Op}(a)`.* The
+quantization on distributions of the adjoint symbol $`a^*` ({name}`TauCeti.Symbol.properAdjoint`) of
+a scalar symbol {lean}`a` pairs a real test function {lean}`φ` with {lean}`T` as {lean}`T` with the
+complex conjugate of $`\operatorname{Op}(a) \varphi`. -/
 theorem quantizeDistribution_properAdjoint_apply {a : Symbol n ℂ ℂ m}
     (ha : a.HasNearDiagonalKernel R) {R' : ℝ} (hR : R < R')
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) :
@@ -439,8 +460,10 @@ theorem quantizeDistribution_properAdjoint_apply {a : Symbol n ℂ ℂ m}
   rw [quantizeDistribution_apply,
     ← quantizeTestFunctionCLM_properAdjoint (ha.properAdjoint hR) (lt_add_one R'), h]
 
-/-- **The adjoint of a localized adjoint.** If `Op(a') = φ₁ Op(c*) ψ₁` on test functions, then on
-distributions the adjoint `a'*` of `a'` acts by `Op(a'*) U = ψ₁ Op(c) (φ₁ U)`. -/
+/-- *The adjoint of a localized adjoint.* If
+$`\operatorname{Op}(a') = \varphi_1 \operatorname{Op}(c^*) \psi_1` on test functions, then on
+distributions the adjoint $`a'^*` of {lean}`a'` acts by
+$`\operatorname{Op}(a'^*) U = \psi_1 \operatorname{Op}(c) (\varphi_1 U)`. -/
 theorem quantizeDistribution_properAdjoint_eq_smulLeftCLM [FiniteDimensional ℂ V]
     [FiniteDimensional ℂ W] {m' : ℝ} {a' : Symbol n V W m} {c : Symbol n W V m'} {R' ε r : ℝ}
     (ha' : a'.HasNearDiagonalKernel R) (hR : R < R') (hc : c.HasNearDiagonalKernel ε)
@@ -471,11 +494,12 @@ namespace ClassicalSymbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {m R : ℝ}
 
-/-- **The adjoint of a properly supported classical symbol is classical.** For a classical symbol
-`a` of order `m` between complex Hilbert spaces whose quantization has kernel supported within
-distance `R` of the diagonal, the adjoint symbol `a*` (`TauCeti.Symbol.properAdjoint`), whose
-quantization is the formal adjoint of `Op(a)`, is a classical symbol of order `m`. Its homogeneous
-terms are the formal adjoint `adjointTerms a.term` of the expansion of `a`. -/
+/-- *The adjoint of a properly supported classical symbol is classical.* For a classical symbol
+{lean}`a` of order {lean}`m` between complex Hilbert spaces whose quantization has kernel supported
+within distance {lean}`R` of the diagonal, the adjoint symbol $`a^*`
+({name}`TauCeti.Symbol.properAdjoint`), whose quantization is the formal adjoint of
+$`\operatorname{Op}(a)`, is a classical symbol of order {lean}`m`. Its homogeneous terms are the
+formal adjoint {lean}`adjointTerms a.term` of the expansion of {lean}`a`. -/
 def properAdjoint (a : ClassicalSymbol n V W m) (ha : a.toSymbol.HasNearDiagonalKernel R) :
     ClassicalSymbol n W V m where
   toSymbol := a.toSymbol.properAdjoint ha
@@ -493,7 +517,7 @@ theorem toSymbol_properAdjoint : (a.properAdjoint ha).toSymbol = a.toSymbol.prop
 theorem term_properAdjoint (j : ℕ) : (a.properAdjoint ha).term j = adjointTerms a.term j :=
   (rfl)
 
-/-- **The principal symbol of the adjoint** is the pointwise adjoint `a_m†` of the principal
+/-- *The principal symbol of the adjoint* is the pointwise adjoint $`a_m^\dagger` of the principal
 symbol. -/
 @[simp]
 theorem principal_properAdjoint : (a.properAdjoint ha).principal = a.principal.adjoint := by
@@ -501,7 +525,7 @@ theorem principal_properAdjoint : (a.properAdjoint ha).principal = a.principal.a
   funext z
   simp
 
-/-- **The adjoint of an elliptic symbol is elliptic**, and conversely. -/
+/-- *The adjoint of an elliptic symbol is elliptic*, and conversely. -/
 @[simp]
 theorem isElliptic_properAdjoint_iff : (a.properAdjoint ha).IsElliptic ↔ a.IsElliptic := by
   rw [isElliptic_def, isElliptic_def, principal_properAdjoint,
@@ -1004,7 +1028,7 @@ theorem isAsymptoticSum_adjointKernelCutoff (a : Symbol n V W m)
     (SchwartzMap.hasCompactSupport_conjnegCLM hχ) (SchwartzMap.conjnegCLM_eventually_one hχ₁)
     (a.map ContinuousLinearMap.adjointRealCLM)
 
-/-- All truncation remainders are the native proper-input amplitude remainders of order `m - N`. -/
+/-- All truncation remainders are the native proper-input amplitude remainders of order $`m - N`. -/
 theorem adjointKernelCutoff_eq_sum_leftTerm_add_leftRemainder (a : Symbol n V W m)
     (χ : 𝓢(CoordinateSpace n, ℂ)) (hχ : HasCompactSupport χ)
     (hχ₁ : ⇑χ =ᶠ[𝓝 0] 1) (N : ℕ) :
@@ -1023,7 +1047,7 @@ theorem adjointKernelCutoff_eq_sum_leftTerm_add_leftRemainder (a : Symbol n V W 
       (SchwartzMap.conjnegCLM_eventually_one hχ₁)
     (a.map ContinuousLinearMap.adjointRealCLM) N
 
-/-- The first remainder has order `m - 1` under only the exact normalization `χ 0 = 1`. -/
+/-- The first remainder has order $`m - 1` under only the exact normalization {lean}`χ 0 = 1`. -/
 theorem adjointKernelCutoff_eq_add_leftRemainder_one (a : Symbol n V W m)
     (χ : 𝓢(CoordinateSpace n, ℂ)) (hχ : HasCompactSupport χ) (hχ₀ : χ 0 = 1) :
     adjointKernelCutoff a χ hχ = a.map ContinuousLinearMap.adjointRealCLM +
@@ -1089,7 +1113,7 @@ theorem properAdjoint_kernelCutoff_eq {χ : 𝓢(CoordinateSpace n, ℂ)}
   simpa only [quantizeTestFunctionCLM_apply] using
     integral_inner_quantizeTestFunctionCLM_adjointKernelCutoff hχ hχR a u v
 
-/-- The quantization of the explicit adjoint symbol equals `adjointTestFunctionCLM`
+/-- The quantization of the explicit adjoint symbol equals {name}`adjointTestFunctionCLM`
 of the kernel-cutoff operator. -/
 theorem adjointTestFunctionCLM_kernelCutoff {χ : 𝓢(CoordinateSpace n, ℂ)}
     (hχ : HasCompactSupport χ) (hχR : Function.support χ ⊆ Metric.ball 0 R)

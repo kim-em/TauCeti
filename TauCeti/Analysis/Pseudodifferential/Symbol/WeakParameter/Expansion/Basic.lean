@@ -6,80 +6,87 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.NegativePower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent parametrix of an expansion in the weakly parametric calculus
 
-Seeley's construction of the negative powers `A^{-σ}`, `0 < σ < 1`, of a positive elliptic operator
-`A` of order `d` integrates a parametrix of the normalized resolvent `(1 - r A)⁻¹`, `r = 1 / λ`,
-along the negative real axis of spectral parameters
-(`TauCeti.WeakParameterSymbol.balakrishnanIntegral`). Read in a chart, the symbol of `A` is
-classical: it has an expansion `p + a₀ + a₁ + ⋯` into a principal part `p`, homogeneous of degree
-`d` at large frequencies, and terms `aₗ` homogeneous of degree `d - (l + 1)`. The formal
-parametrix of `1 - r p'` for a single symbol `p'`
-(`TauCeti.WeakParameterSymbol.rightNormalizedResolventTerms`) has quasi-homogeneous terms, and hence
-a classical Balakrishnan integral, only when `p'` itself is homogeneous at large frequencies
-(`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_rightNormalizedResolventTerms`): the
-lower-order terms of a classical symbol break this. Moreover `p'` must be parameter-elliptic on all
+Seeley's construction of the negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, of a positive
+elliptic operator $`A` of order $`d` integrates a parametrix of the normalized resolvent
+$`(1 - r A)^{-1}`, $`r = 1 / \lambda`, along the negative real axis of spectral parameters
+({name}`TauCeti.WeakParameterSymbol.balakrishnanIntegral`). Read in a chart, the symbol of $`A` is
+classical: it has an expansion $`p + a_0 + a_1 + \cdots` into a principal part $`p`, homogeneous of
+degree $`d` at large frequencies, and terms $`a_l` homogeneous of degree $`d - (l + 1)`. The formal
+parametrix of $`1 - r p'` for a single symbol $`p'`
+({name}`TauCeti.WeakParameterSymbol.rightNormalizedResolventTerms`) has quasi-homogeneous terms, and
+hence a classical Balakrishnan integral, only when $`p'` itself is homogeneous at large frequencies
+({name}`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_rightNormalizedResolventTerms`): the
+lower-order terms of a classical symbol break this. Moreover $`p'` must be parameter-elliptic on all
 of the negative real axis, which the lower-order terms can prevent at low frequencies, as for
-`‖ξ‖ ^ 2 - 5`.
+$`\|\xi\|^2 - 5`.
 
-As in Seeley's construction, this file builds instead the formal parametrices of the *expansion*
-`(1 - r p, -r a₀, -r a₁, …)` (`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`,
-`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`). Only the leading term is
-inverted, by the normalized resolvent `q₀ = (1 - r p)⁻¹`, so only `p` has to be parameter-elliptic,
-and the lower-order terms enter the recursion through their composition terms with the earlier
-terms: on the right
+As in Seeley's construction, this file builds instead the formal parametrices of the _expansion_
+$`(1 - r p, -r a_0, -r a_1, \ldots)`
+({forward}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`,
+{forward}`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`). Only the leading term
+is inverted, by the normalized resolvent $`q_0 = (1 - r p)^{-1}`, so only $`p` has to be
+parameter-elliptic, and the lower-order terms enter the recursion through their composition terms
+with the earlier terms: on the right
 
-`q_{N+1} = r (1 - r p)⁻¹ ∘ ∑_{j ≤ N} (sharpTerm p qⱼ (N + 1 - j) +`
-`  ∑_{l ≤ N - j} sharpTerm aₗ qⱼ (N - j - l))`,
+$`q_{N+1} = r (1 - r p)^{-1} \circ \sum_{j \le N} (\operatorname{sharpTerm}(p, q_j, N + 1 - j) +`
+$`\sum_{l \le N - j} \operatorname{sharpTerm}(a_l, q_j, N - j - l))`,
 
-where the composition term of `aₗ` with `qⱼ` of index `k` has total degree `j + (l + 1) + k`. The
-terms `qⱼ` are weakly parameter-dependent symbols of frequency order `-j`, and:
+where the composition term of $`a_l` with $`q_j` of index $`k` has total degree $`j + (l + 1) + k`.
+The terms $`q_j` are weakly parameter-dependent symbols of frequency order $`-j`, and:
 
-* for `a = 0` they are the terms of the parametrix of `1 - r p`
-  (`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms_zero_right`);
-* if `p` and the `aₗ` are homogeneous of their degrees above a radius `ρ`, then `qⱼ` is
-  quasi-homogeneous of degree `-j` above every larger radius
-  (`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_expansionRightNormalizedResolventTerms`);
+* for $`a = 0` they are the terms of the parametrix of $`1 - r p`
+  ({forward}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms_zero_right`);
+* if $`p` and the $`a_l` are homogeneous of their degrees above a radius $`\rho`, then $`q_j` is
+  quasi-homogeneous of degree $`-j` above every larger radius
+  ({forward}`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_expansionRightNormalizedResolventTerms`);
 * they decay in the parameter
-  (`TauCeti.WeakParameterSymbol.hasParameterDecay_expansionRightNormalizedResolventTerms`), so that
-  they have asymptotic sums with decaying remainders
-  (`exists_isDecayingAsymptoticSum_expansionRightNormalizedResolventTerms`);
-* the Balakrishnan integral of such an asymptotic sum is a classical symbol of order `-d σ` whose
-  homogeneous terms are the integrals of the `qⱼ` at large frequencies and whose principal symbol
-  is the integral of the normalized resolvent of `p`, which is `p ^ (-σ)` where `p` is strictly
-  positive
-  (`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight`).
+  ({forward}`TauCeti.WeakParameterSymbol.hasParameterDecay_expansionRightNormalizedResolventTerms`),
+  so that they have asymptotic sums with decaying remainders
+  ({forward (full := TauCeti.WeakParameterSymbol.exists_isDecayingAsymptoticSum_expansionRightNormalizedResolventTerms)}`exists_isDecayingAsymptoticSum_expansionRightNormalizedResolventTerms`);
+* the Balakrishnan integral of such an asymptotic sum is a classical symbol of order $`-d \sigma`
+  whose homogeneous terms are the integrals of the $`q_j` at large frequencies and whose principal
+  symbol is the integral of the normalized resolvent of $`p`, which is $`p^{-\sigma}` where $`p` is
+  strictly positive
+  ({forward (full := TauCeti.WeakParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight)}`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight`).
 
 The left parametrix has the same properties, with the factors of the compositions exchanged. The
 terms solve the formal composition equations of the expansion, and their truncations and asymptotic
-sums are parametrices of the symbol `1 - r (p + a₀ + a₁ + ⋯)`
-(`TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Parametrix`). These are the
-weakly parametric counterparts of the formal inverses of expansions of the strongly parametric
-calculus, `TauCeti.ParameterSymbol.expansionRightInverseTerms` and
-`TauCeti.ParameterSymbol.expansionLeftInverseTerms`. The comparison of the quantized parametrices
-with the resolvent of an operator is not made here.
+sums are parametrices of the symbol $`1 - r (p + a_0 + a_1 + \cdots)`
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Parametrix`).
+These are the weakly parametric counterparts of the formal inverses of expansions of the strongly
+parametric calculus,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Parametrix")}`TauCeti.ParameterSymbol.expansionRightInverseTerms`
+and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Parametrix")}`TauCeti.ParameterSymbol.expansionLeftInverseTerms`.
+The comparison of the quantized parametrices with the resolvent of an operator is not made here.
 
 ## Main declarations
 
-* `TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`,
-  `TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`: the terms of the formal
-  right and left parametrices of the expansion `1 - r (p + a₀ + a₁ + ⋯)`.
-* `TauCeti.WeakParameterSymbol.expansionRightSharpTermSum`,
-  `TauCeti.WeakParameterSymbol.expansionLeftSharpTermSum`: the composition terms of a given total
-  degree of the expansion with the earlier terms, which the recursions compose with the resolvent.
-* `exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight`,
-  `exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionLeft`: the
-  Balakrishnan integrals of the full parametrices are classical.
+* {forward}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`,
+  {forward}`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`: the terms of the
+  formal right and left parametrices of the expansion $`1 - r (p + a_0 + a_1 + \cdots)`.
+* {forward}`TauCeti.WeakParameterSymbol.expansionRightSharpTermSum`,
+  {forward}`TauCeti.WeakParameterSymbol.expansionLeftSharpTermSum`: the composition terms of a given
+  total degree of the expansion with the earlier terms, which the recursions compose with the
+  resolvent.
+* {forward (full := TauCeti.WeakParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight)}`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight`,
+  {forward (full := TauCeti.WeakParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionLeft)}`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionLeft`:
+  the Balakrishnan integrals of the full parametrices are classical.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§9 and 11.
 -/
 
@@ -100,14 +107,14 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V : Type*} [NormedAddCommGr
 
 section Right
 
-/-- The orders of the summands with `p` in the recursion for the right parametrix. -/
+/-- The orders of the summands with $`p` in the recursion for the right parametrix. -/
 private theorem expansionRight_order_le (N : ℕ) (j : Fin (N + 1)) :
     d + -(((j : ℕ) : ℝ)) - ((N + 1 - j : ℕ) : ℝ) ≤ d - ((N + 1 : ℕ) : ℝ) := by
   rw [Nat.cast_sub j.isLt.le]
   push_cast
   linarith
 
-/-- The orders of the summands with the lower-order terms `aₗ` in the recursion for the right
+/-- The orders of the summands with the lower-order terms $`a_l` in the recursion for the right
 parametrix. -/
 private theorem expansionRight_order_le' (N : ℕ) (j : Fin (N + 1)) (l : Fin (N + 1 - j)) :
     d - (((l : ℕ) + 1 : ℕ) : ℝ) + -(((j : ℕ) : ℝ)) - ((N - j - l : ℕ) : ℝ) ≤
@@ -118,14 +125,15 @@ private theorem expansionRight_order_le' (N : ℕ) (j : Fin (N + 1)) (l : Fin (N
   push_cast
   linarith
 
-/-- The composition terms of total degree `N + 1` of the expansion `(p, a₀, a₁, …)`, of orders
-`d - (l + 1)` for `p = a₋₁` and `aₗ`, with symbols `qⱼ` of frequency orders `-j`, `j ≤ N`:
+/-- The composition terms of total degree $`N + 1` of the expansion $`(p, a_0, a_1, \ldots)`, of
+orders $`d - (l + 1)` for $`p = a_{-1}` and $`a_l`, with symbols $`q_j` of frequency orders $`-j`,
+$`j \le N`:
 
-`∑_{j ≤ N} (sharpTerm p qⱼ (N + 1 - j) + ∑_{l ≤ N - j} sharpTerm aₗ qⱼ (N - j - l))`,
+$`\sum_{j \le N} (\operatorname{sharpTerm}(p, q_j, N + 1 - j) + \sum_{l \le N - j} \operatorname{sharpTerm}(a_l, q_j, N - j - l))`,
 
-a weakly parameter-dependent symbol of frequency order `d - (N + 1)`. The recursion for the formal
+a weakly parameter-dependent symbol of frequency order $`d - (N + 1)`. The recursion for the formal
 right parametrix of an expansion composes it with the resolvent
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`). -/
+({forward}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`). -/
 def expansionRightSharpTermSum (p : Symbol n V V d)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) (N : ℕ)
     (t : (j : Fin (N + 1)) → WeakParameterSymbol n R V V d (-((j : ℕ) : ℝ))) :
@@ -135,8 +143,8 @@ def expansionRightSharpTermSum (p : Symbol n V V d)
     ∑ l : Fin (N + 1 - j), inclusion (expansionRight_order_le' N j l) le_rfl
       ((ofSymbol (a l) : WeakParameterSymbol n R V V d _).sharpTerm (t j) (N - j - l)))
 
-/-- The coefficients of the composition terms of total degree `N + 1` of an expansion with the
-first `N + 1` terms of a sequence of symbols `qⱼ` of frequency orders `-j`. -/
+/-- The coefficients of the composition terms of total degree $`N + 1` of an expansion with the
+first $`N + 1` terms of a sequence of symbols $`q_j` of frequency orders $`-j`. -/
 theorem coefficient_expansionRightSharpTermSum (p : Symbol n V V d)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) (N : ℕ)
     (t : (j : ℕ) → WeakParameterSymbol n R V V d (-(j : ℝ)))
@@ -155,19 +163,20 @@ theorem coefficient_expansionRightSharpTermSum (p : Symbol n V V d)
   exact Fin.sum_univ_eq_sum_range (fun l ↦ ((ofSymbol (a l) :
     WeakParameterSymbol n R V V d _).sharpTerm (t j) (N - j - l)).coefficient q r) _
 
-/-- The terms `q₀, q₁, …` of the formal right parametrix of `1 - r (p + a₀ + a₁ + ⋯)`, for a
-parameter-elliptic symbol `p` of order `d` and symbols `aₗ` of orders `d - (l + 1)`, with `qⱼ`
-weakly parameter-dependent of frequency order `-j` and anisotropy `d`: `q₀ = (1 - r p)⁻¹` is the
-normalized resolvent of the leading term, and
+/-- The terms $`q_0, q_1, \ldots` of the formal right parametrix of
+$`1 - r (p + a_0 + a_1 + \cdots)`, for a parameter-elliptic symbol {lean}`p` of order {lean}`d` and
+symbols $`a_l` of orders $`d - (l + 1)`, with $`q_j` weakly parameter-dependent of frequency order
+$`-j` and anisotropy {lean}`d`: $`q_0 = (1 - r p)^{-1}` is the normalized resolvent of the leading
+term, and
 
-`q_{N+1} = r (1 - r p)⁻¹ ∘ ∑_{j ≤ N} (sharpTerm p qⱼ (N + 1 - j) +`
-`  ∑_{l ≤ N - j} sharpTerm aₗ qⱼ (N - j - l))`,
+$`q_{N+1} = r (1 - r p)^{-1} \circ \sum_{j \le N} (\operatorname{sharpTerm}(p, q_j, N + 1 - j) +`
+$`\sum_{l \le N - j} \operatorname{sharpTerm}(a_l, q_j, N - j - l))`,
 
-the first factor being the resolvent of frequency order `-d`. They solve the formal composition
-equations of the expansion `(1 - r p, -r a₀, -r a₁, …)`
-(`TauCeti.WeakParameterSymbol.sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms`).
-For `a = 0` they are the terms of the formal right parametrix of `1 - r p`
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms_zero_right`). -/
+the first factor being the resolvent of frequency order $`-d`. They solve the formal composition
+equations of the expansion $`(1 - r p, -r a_0, -r a_1, \ldots)`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Parametrix")}`TauCeti.WeakParameterSymbol.sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms`).
+For $`a = 0` they are the terms of the formal right parametrix of $`1 - r p`
+({forward}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms_zero_right`). -/
 def expansionRightNormalizedResolventTerms (p : Symbol n V V d) (hp : p.IsParameterElliptic R)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) :
     (N : ℕ) → WeakParameterSymbol n R V V d (-(N : ℝ))
@@ -201,8 +210,8 @@ theorem coefficient_expansionRightNormalizedResolventTerms_succ (N : ℕ)
   rw [expansionRightNormalizedResolventTerms]
   simp only [coefficient_inclusion, coefficient_comp, coefficient_expansionRightSharpTermSum]
 
-/-- **The right parametrix of a one-term expansion.** Without lower-order terms, the formal right
-parametrix of the expansion `1 - r (p + 0 + 0 + ⋯)` is that of `1 - r p`. -/
+/-- *The right parametrix of a one-term expansion.* Without lower-order terms, the formal right
+parametrix of the expansion $`1 - r (p + 0 + 0 + \cdots)` is that of $`1 - r p`. -/
 theorem expansionRightNormalizedResolventTerms_zero_right :
     expansionRightNormalizedResolventTerms p hp (fun _ ↦ 0) =
       rightNormalizedResolventTerms p hp := by
@@ -219,10 +228,10 @@ theorem expansionRightNormalizedResolventTerms_zero_right :
   rw [ih j (by simpa [Nat.lt_succ_iff] using hj)]
   simp
 
-/-- **Quasi-homogeneity of the right parametrix of an expansion.** If `p` is homogeneous of
-degree `d` and each `aₗ` of degree `d - (l + 1)` above the radius `ρ`, the term `qₖ` of the formal
-right parametrix of `1 - r (p + a₀ + a₁ + ⋯)` is quasi-homogeneous of degree `-k` above every
-larger radius `ρ'`. -/
+/-- *Quasi-homogeneity of the right parametrix of an expansion.* If {lean}`p` is homogeneous of
+degree {lean}`d` and each $`a_l` of degree $`d - (l + 1)` above the radius {lean}`ρ`, the term
+$`q_k` of the formal right parametrix of $`1 - r (p + a_0 + a_1 + \cdots)` is quasi-homogeneous of
+degree $`-k` above every larger radius {lean}`ρ'`. -/
 theorem isQuasiHomogeneousAbove_expansionRightNormalizedResolventTerms {ρ ρ' : ℝ}
     (hpd : p.IsHomogeneousAbove d ρ) (had : ∀ l, (a l).IsHomogeneousAbove (d - ((l + 1 : ℕ) : ℝ)) ρ)
     (hρ : ρ < ρ') (k : ℕ) :
@@ -248,8 +257,8 @@ theorem isQuasiHomogeneousAbove_expansionRightNormalizedResolventTerms {ρ ρ' :
         hρ₂ _).inclusion _).congr_degree
           (by rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring)
 
-/-- The composition terms of total degree `N + 1` of an expansion with symbols `qⱼ` decay in the
-parameter if the `qⱼ` do. -/
+/-- The composition terms of total degree $`N + 1` of an expansion with symbols $`q_j` decay in the
+parameter if the $`q_j` do. -/
 theorem hasParameterDecay_expansionRightSharpTermSum (p : Symbol n V V d)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) (N : ℕ)
     {t : (j : Fin (N + 1)) → WeakParameterSymbol n R V V d (-((j : ℕ) : ℝ))}
@@ -260,9 +269,9 @@ theorem hasParameterDecay_expansionRightSharpTermSum (p : Symbol n V V d)
     (HasParameterDecay.sum _ fun l _ ↦ ((ht j).sharpTerm_right _ _).inclusion _)
 
 variable (hp a) in
-/-- **The terms of the right parametrix of an expansion decay in the parameter.** Every term `qⱼ`
-of the formal right parametrix of `1 - r (p + a₀ + a₁ + ⋯)` decays in the parameter: `r qⱼ` is
-weakly parameter-dependent of order `-j - d`. -/
+/-- *The terms of the right parametrix of an expansion decay in the parameter.* Every term $`q_j` of
+the formal right parametrix of $`1 - r (p + a_0 + a_1 + \cdots)` decays in the parameter: $`r q_j`
+is weakly parameter-dependent of order $`-j - d`. -/
 theorem hasParameterDecay_expansionRightNormalizedResolventTerms (N : ℕ) :
     (expansionRightNormalizedResolventTerms p hp a N).HasParameterDecay := by
   induction N using Nat.strong_induction_on with
@@ -274,9 +283,9 @@ theorem hasParameterDecay_expansionRightNormalizedResolventTerms (N : ℕ) :
     exact ((hasParameterDecay_expansionRightSharpTermSum p a N fun j ↦ ih j j.isLt).comp_right
       (resolvent p hp)).inclusion _
 
-/-- **The full right parametrix of an expansion.** The terms of the formal right parametrix of
-`1 - r (p + a₀ + a₁ + ⋯)` have an asymptotic sum `b ∼ ∑ⱼ qⱼ` whose remainders decay in the
-parameter, so that its Balakrishnan integral is defined. -/
+/-- *The full right parametrix of an expansion.* The terms of the formal right parametrix of
+$`1 - r (p + a_0 + a_1 + \cdots)` have an asymptotic sum $`b \sim \sum_j q_j` whose remainders decay
+in the parameter, so that its Balakrishnan integral is defined. -/
 theorem exists_isDecayingAsymptoticSum_expansionRightNormalizedResolventTerms :
     ∃ b : WeakParameterSymbol n R V V d (-((0 : ℕ) : ℝ)),
       b.IsDecayingAsymptoticSum (expansionRightNormalizedResolventTerms p hp a) :=
@@ -290,14 +299,14 @@ end Right
 
 section Left
 
-/-- The orders of the summands with `p` in the recursion for the left parametrix. -/
+/-- The orders of the summands with $`p` in the recursion for the left parametrix. -/
 private theorem expansionLeft_order_le (N : ℕ) (j : Fin (N + 1)) :
     -(((j : ℕ) : ℝ)) + d - ((N + 1 - j : ℕ) : ℝ) ≤ d - ((N + 1 : ℕ) : ℝ) := by
   rw [Nat.cast_sub j.isLt.le]
   push_cast
   linarith
 
-/-- The orders of the summands with the lower-order terms `aₗ` in the recursion for the left
+/-- The orders of the summands with the lower-order terms $`a_l` in the recursion for the left
 parametrix. -/
 private theorem expansionLeft_order_le' (N : ℕ) (j : Fin (N + 1)) (l : Fin (N + 1 - j)) :
     -(((j : ℕ) : ℝ)) + (d - (((l : ℕ) + 1 : ℕ) : ℝ)) - ((N - j - l : ℕ) : ℝ) ≤
@@ -308,14 +317,15 @@ private theorem expansionLeft_order_le' (N : ℕ) (j : Fin (N + 1)) (l : Fin (N 
   push_cast
   linarith
 
-/-- The composition terms of total degree `N + 1` of symbols `qⱼ` of frequency orders `-j`,
-`j ≤ N`, with the expansion `(p, a₀, a₁, …)`, of orders `d - (l + 1)` for `p = a₋₁` and `aₗ`:
+/-- The composition terms of total degree $`N + 1` of symbols $`q_j` of frequency orders $`-j`,
+$`j \le N`, with the expansion $`(p, a_0, a_1, \ldots)`, of orders $`d - (l + 1)` for $`p = a_{-1}`
+and $`a_l`:
 
-`∑_{j ≤ N} (sharpTerm qⱼ p (N + 1 - j) + ∑_{l ≤ N - j} sharpTerm qⱼ aₗ (N - j - l))`,
+$`\sum_{j \le N} (\operatorname{sharpTerm}(q_j, p, N + 1 - j) + \sum_{l \le N - j} \operatorname{sharpTerm}(q_j, a_l, N - j - l))`,
 
-a weakly parameter-dependent symbol of frequency order `d - (N + 1)`. The recursion for the formal
+a weakly parameter-dependent symbol of frequency order $`d - (N + 1)`. The recursion for the formal
 left parametrix of an expansion composes it with the resolvent
-(`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`). -/
+({forward}`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`). -/
 def expansionLeftSharpTermSum (p : Symbol n V V d)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) (N : ℕ)
     (t : (j : Fin (N + 1)) → WeakParameterSymbol n R V V d (-((j : ℕ) : ℝ))) :
@@ -325,8 +335,8 @@ def expansionLeftSharpTermSum (p : Symbol n V V d)
     ∑ l : Fin (N + 1 - j), inclusion (expansionLeft_order_le' N j l) le_rfl
       ((t j).sharpTerm (ofSymbol (a l) : WeakParameterSymbol n R V V d _) (N - j - l)))
 
-/-- The coefficients of the composition terms of total degree `N + 1` of the first `N + 1` terms
-of a sequence of symbols `qⱼ` of frequency orders `-j` with an expansion. -/
+/-- The coefficients of the composition terms of total degree $`N + 1` of the first $`N + 1` terms
+of a sequence of symbols $`q_j` of frequency orders $`-j` with an expansion. -/
 theorem coefficient_expansionLeftSharpTermSum (p : Symbol n V V d)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) (N : ℕ)
     (t : (j : ℕ) → WeakParameterSymbol n R V V d (-(j : ℝ)))
@@ -345,19 +355,20 @@ theorem coefficient_expansionLeftSharpTermSum (p : Symbol n V V d)
   exact Fin.sum_univ_eq_sum_range (fun l ↦ ((t j).sharpTerm
     (ofSymbol (a l) : WeakParameterSymbol n R V V d _) (N - j - l)).coefficient q r) _
 
-/-- The terms `q₀, q₁, …` of the formal left parametrix of `1 - r (p + a₀ + a₁ + ⋯)`, for a
-parameter-elliptic symbol `p` of order `d` and symbols `aₗ` of orders `d - (l + 1)`, with `qⱼ`
-weakly parameter-dependent of frequency order `-j` and anisotropy `d`: `q₀ = (1 - r p)⁻¹` is the
-normalized resolvent of the leading term, and
+/-- The terms $`q_0, q_1, \ldots` of the formal left parametrix of
+$`1 - r (p + a_0 + a_1 + \cdots)`, for a parameter-elliptic symbol {lean}`p` of order {lean}`d` and
+symbols $`a_l` of orders $`d - (l + 1)`, with $`q_j` weakly parameter-dependent of frequency order
+$`-j` and anisotropy {lean}`d`: $`q_0 = (1 - r p)^{-1}` is the normalized resolvent of the leading
+term, and
 
-`q_{N+1} = (∑_{j ≤ N} (sharpTerm qⱼ p (N + 1 - j) +`
-`  ∑_{l ≤ N - j} sharpTerm qⱼ aₗ (N - j - l))) ∘ r (1 - r p)⁻¹`,
+$`q_{N+1} = (\sum_{j \le N} (\operatorname{sharpTerm}(q_j, p, N + 1 - j) +`
+$`\sum_{l \le N - j} \operatorname{sharpTerm}(q_j, a_l, N - j - l))) \circ r (1 - r p)^{-1}`,
 
-the last factor being the resolvent of frequency order `-d`. They solve the formal composition
-equations with the expansion `(1 - r p, -r a₀, -r a₁, …)`
-(`TauCeti.WeakParameterSymbol.sum_coefficient_sharpTerm_expansionLeftNormalizedResolventTerms`).
-For `a = 0` they are the terms of the formal left parametrix of `1 - r p`
-(`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms_zero_right`). -/
+the last factor being the resolvent of frequency order $`-d`. They solve the formal composition
+equations with the expansion $`(1 - r p, -r a_0, -r a_1, \ldots)`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Parametrix")}`TauCeti.WeakParameterSymbol.sum_coefficient_sharpTerm_expansionLeftNormalizedResolventTerms`).
+For $`a = 0` they are the terms of the formal left parametrix of $`1 - r p`
+({forward}`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms_zero_right`). -/
 def expansionLeftNormalizedResolventTerms (p : Symbol n V V d) (hp : p.IsParameterElliptic R)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) :
     (N : ℕ) → WeakParameterSymbol n R V V d (-(N : ℝ))
@@ -392,8 +403,8 @@ theorem coefficient_expansionLeftNormalizedResolventTerms_succ (N : ℕ)
   rw [expansionLeftNormalizedResolventTerms]
   simp only [coefficient_inclusion, coefficient_comp, coefficient_expansionLeftSharpTermSum]
 
-/-- **The left parametrix of a one-term expansion.** Without lower-order terms, the formal left
-parametrix of the expansion `1 - r (p + 0 + 0 + ⋯)` is that of `1 - r p`. -/
+/-- *The left parametrix of a one-term expansion.* Without lower-order terms, the formal left
+parametrix of the expansion $`1 - r (p + 0 + 0 + \cdots)` is that of $`1 - r p`. -/
 theorem expansionLeftNormalizedResolventTerms_zero_right :
     expansionLeftNormalizedResolventTerms p hp (fun _ ↦ 0) =
       leftNormalizedResolventTerms p hp := by
@@ -410,10 +421,10 @@ theorem expansionLeftNormalizedResolventTerms_zero_right :
   rw [ih j (by simpa [Nat.lt_succ_iff] using hj)]
   simp
 
-/-- **Quasi-homogeneity of the left parametrix of an expansion.** If `p` is homogeneous of
-degree `d` and each `aₗ` of degree `d - (l + 1)` above the radius `ρ`, the term `qₖ` of the formal
-left parametrix of `1 - r (p + a₀ + a₁ + ⋯)` is quasi-homogeneous of degree `-k` above every larger
-radius `ρ'`. -/
+/-- *Quasi-homogeneity of the left parametrix of an expansion.* If {lean}`p` is homogeneous of
+degree {lean}`d` and each $`a_l` of degree $`d - (l + 1)` above the radius {lean}`ρ`, the term
+$`q_k` of the formal left parametrix of $`1 - r (p + a_0 + a_1 + \cdots)` is quasi-homogeneous of
+degree $`-k` above every larger radius {lean}`ρ'`. -/
 theorem isQuasiHomogeneousAbove_expansionLeftNormalizedResolventTerms {ρ ρ' : ℝ}
     (hpd : p.IsHomogeneousAbove d ρ) (had : ∀ l, (a l).IsHomogeneousAbove (d - ((l + 1 : ℕ) : ℝ)) ρ)
     (hρ : ρ < ρ') (k : ℕ) :
@@ -440,9 +451,9 @@ theorem isQuasiHomogeneousAbove_expansionLeftNormalizedResolventTerms {ρ ρ' : 
           (by rw [Nat.cast_sub (by omega), Nat.cast_sub (by omega)]; push_cast; ring)
 
 variable (hp a) in
-/-- **The terms of the left parametrix of an expansion decay in the parameter.** Every term `qⱼ`
-of the formal left parametrix of `1 - r (p + a₀ + a₁ + ⋯)` decays in the parameter: `r qⱼ` is
-weakly parameter-dependent of order `-j - d`. -/
+/-- *The terms of the left parametrix of an expansion decay in the parameter.* Every term $`q_j` of
+the formal left parametrix of $`1 - r (p + a_0 + a_1 + \cdots)` decays in the parameter: $`r q_j` is
+weakly parameter-dependent of order $`-j - d`. -/
 theorem hasParameterDecay_expansionLeftNormalizedResolventTerms (N : ℕ) :
     (expansionLeftNormalizedResolventTerms p hp a N).HasParameterDecay := by
   induction N using Nat.strong_induction_on with
@@ -455,9 +466,9 @@ theorem hasParameterDecay_expansionLeftNormalizedResolventTerms (N : ℕ) :
     exact (((ih j j.isLt).sharpTerm_left _ _).inclusion _).add
       (HasParameterDecay.sum _ fun l _ ↦ ((ih j j.isLt).sharpTerm_left _ _).inclusion _)
 
-/-- **The full left parametrix of an expansion.** The terms of the formal left parametrix of
-`1 - r (p + a₀ + a₁ + ⋯)` have an asymptotic sum `b ∼ ∑ⱼ qⱼ` whose remainders decay in the
-parameter, so that its Balakrishnan integral is defined. -/
+/-- *The full left parametrix of an expansion.* The terms of the formal left parametrix of
+$`1 - r (p + a_0 + a_1 + \cdots)` have an asymptotic sum $`b \sim \sum_j q_j` whose remainders decay
+in the parameter, so that its Balakrishnan integral is defined. -/
 theorem exists_isDecayingAsymptoticSum_expansionLeftNormalizedResolventTerms :
     ∃ b : WeakParameterSymbol n R V V d (-((0 : ℕ) : ℝ)),
       b.IsDecayingAsymptoticSum (expansionLeftNormalizedResolventTerms p hp a) :=
@@ -476,26 +487,27 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteS
   {p : Symbol n V V d} {hp : p.IsParameterElliptic R}
   {a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))} {ρ : ℝ}
 
-/-- **Seeley's symbol of the negative power of an expansion is classical.** Let `p` be a symbol
-of order `d` with values in the operators on a complex Hilbert space, parameter-elliptic on a set
-of reciprocal parameters containing the open negative real axis and homogeneous of degree `d`
-above the radius `ρ`, let `aₗ` be symbols of orders `d - (l + 1)`, each homogeneous of its degree
-above `ρ`, and let `0 < σ < 1`. For every asymptotic sum `b ∼ ∑ⱼ qⱼ` of the terms of the formal
-right parametrix of `1 - r (p + a₀ + a₁ + ⋯)` whose remainders decay in the parameter (such sums
-exist, `exists_isDecayingAsymptoticSum_expansionRightNormalizedResolventTerms`), the Balakrishnan
-integral of `b` is a classical symbol of order `-d σ`:
+/-- *Seeley's symbol of the negative power of an expansion is classical.* Let {lean}`p` be a symbol
+of order {lean}`d` with values in the operators on a complex Hilbert space, parameter-elliptic on a
+set of reciprocal parameters containing the open negative real axis and homogeneous of degree
+{lean}`d` above the radius {lean}`ρ`, let $`a_l` be symbols of orders $`d - (l + 1)`, each
+homogeneous of its degree above {lean}`ρ`, and let $`0 < \sigma < 1`. For every asymptotic sum
+$`b \sim \sum_j q_j` of the terms of the formal right parametrix of
+$`1 - r (p + a_0 + a_1 + \cdots)` whose remainders decay in the parameter (such sums exist,
+{name}`exists_isDecayingAsymptoticSum_expansionRightNormalizedResolventTerms`), the Balakrishnan
+integral of {lean}`b` is a classical symbol of order $`-d \sigma`:
 
-* its homogeneous term of degree `-d σ - j` is the Balakrishnan integral of `qⱼ` at frequencies of
-  norm at least any radius larger than `ρ`;
-* its principal symbol at every nonzero frequency of norm at least `ρ` is the Balakrishnan
-  integral of the normalized resolvent of `p`, which is `p(x, ξ) ^ (-σ)` where `p(x, ξ)` is
-  strictly positive, and `T A ^ (-σ) T⁻¹` where `p(x, ξ) = T A T⁻¹` for a strictly positive `A`
-  read through an isomorphism `T` of Hilbert spaces
-  (`coefficient_balakrishnanIntegral_normalizedResolvent_eq_conjContinuousAlgEquiv_rpow`).
+* its homogeneous term of degree $`-d \sigma - j` is the Balakrishnan integral of $`q_j` at
+  frequencies of norm at least any radius larger than {lean}`ρ`;
+* its principal symbol at every nonzero frequency of norm at least {lean}`ρ` is the Balakrishnan
+  integral of the normalized resolvent of {lean}`p`, which is $`p(x, \xi)^{-\sigma}` where
+  $`p(x, \xi)` is strictly positive, and $`T A^{-\sigma} T^{-1}` where $`p(x, \xi) = T A T^{-1}` for
+  a strictly positive $`A` read through an isomorphism $`T` of Hilbert spaces
+  ({name}`coefficient_balakrishnanIntegral_normalizedResolvent_eq_conjContinuousAlgEquiv_rpow`).
 
-This applies to a classical symbol `p + a₀ + a₁ + ⋯` with principal part `p`, whose lower-order
-terms make the terms of the formal parametrix of `1 - r (p + a₀ + a₁ + ⋯)` itself, read as a single
-symbol, fail to be quasi-homogeneous. -/
+This applies to a classical symbol $`p + a_0 + a_1 + \cdots` with principal part {lean}`p`, whose
+lower-order terms make the terms of the formal parametrix of $`1 - r (p + a_0 + a_1 + \cdots)`
+itself, read as a single symbol, fail to be quasi-homogeneous. -/
 theorem exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight
     (hpd : p.IsHomogeneousAbove d ρ)
     (had : ∀ l, (a l).IsHomogeneousAbove (d - ((l + 1 : ℕ) : ℝ)) ρ)
@@ -516,14 +528,14 @@ theorem exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_e
     (funext fun q ↦ funext fun r ↦ coefficient_expansionRightNormalizedResolventTerms_zero q r)
     hpd hb
 
-/-- **Seeley's symbol of the negative power of an expansion is classical (left parametrix).** The
+/-- *Seeley's symbol of the negative power of an expansion is classical (left parametrix).* The
 counterpart of
-`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight` for an
-asymptotic sum `b ∼ ∑ⱼ qⱼ`, with remainders decaying in the parameter, of the terms of the
-formal left parametrix of `1 - r (p + a₀ + a₁ + ⋯)`: the Balakrishnan integral of `b` is a
-classical symbol of order `-d σ`, with homogeneous terms the integrals of the `qⱼ` at large
-frequencies and principal symbol the integral of the normalized resolvent of `p`, which is
-`p(x, ξ) ^ (-σ)` where `p(x, ξ)` is strictly positive. -/
+{name}`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight` for an
+asymptotic sum $`b \sim \sum_j q_j`, with remainders decaying in the parameter, of the terms of the
+formal left parametrix of $`1 - r (p + a_0 + a_1 + \cdots)`: the Balakrishnan integral of {lean}`b`
+is a classical symbol of order $`-d \sigma`, with homogeneous terms the integrals of the $`q_j` at
+large frequencies and principal symbol the integral of the normalized resolvent of {lean}`p`, which
+is $`p(x, \xi)^{-\sigma}` where $`p(x, \xi)` is strictly positive. -/
 theorem exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionLeft
     (hpd : p.IsHomogeneousAbove d ρ)
     (had : ∀ l, (a l).IsHomogeneousAbove (d - ((l + 1 : ℕ) : ℝ)) ρ)

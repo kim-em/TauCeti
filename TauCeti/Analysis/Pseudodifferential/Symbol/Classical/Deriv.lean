@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
 
+set_option doc.verso true
+
 /-!
 # Spatial and frequency derivatives of classical symbols
 
@@ -15,11 +17,11 @@ lowers it by one. In each case the homogeneous expansion is obtained by differen
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5
   and Proposition 18.1.3.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.17) and (4.1)–(4.6).
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2, §2.9, Lemma 2.5.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2, §2.9, Lemma 2.5.
 -/
 
 public section
@@ -37,9 +39,9 @@ namespace ClassicalSymbol
 
 section Deriv
 
-/-- The spatial derivative `∂_{x_j} a` of a classical symbol of order `m`: a classical symbol of
-order `m`, whose homogeneous terms are the spatial derivatives `∂_{x_j} a_{m-k}` of those of
-`a`. -/
+/-- The spatial derivative $`\partial_{x_j} a` of a classical symbol of order {lean}`m`: a classical
+symbol of order {lean}`m`, whose homogeneous terms are the spatial derivatives
+$`\partial_{x_j} a_{m-k}` of those of $`a`. -/
 def spatialDeriv (j : Fin n) : ClassicalSymbol n V W m →ₗ[ℂ] ClassicalSymbol n V W m where
   toFun a :=
     { toSymbol := Symbol.spatialDeriv j a.toSymbol
@@ -63,15 +65,15 @@ theorem term_spatialDeriv (j : Fin n) (a : ClassicalSymbol n V W m) (k : ℕ) :
     (spatialDeriv j a).term k = (a.term k).spatialDeriv (EuclideanSpace.single j 1) :=
   (rfl)
 
-/-- The principal symbol of `∂_{x_j} a` is the spatial derivative of the principal symbol of
-`a`. -/
+/-- The principal symbol of $`\partial_{x_j} a` is the spatial derivative of the principal symbol of
+{lean}`a`. -/
 @[simp]
 theorem principal_spatialDeriv (j : Fin n) (a : ClassicalSymbol n V W m) :
     (spatialDeriv j a).principal = a.principal.spatialDeriv (EuclideanSpace.single j 1) :=
   HomogeneousSymbol.ext_of_ne_zero fun x ξ _ => by simp
 
-/-- The remainder of the frequency derivative of a classical symbol after `N` terms has order
-`m - 1 - N`. -/
+/-- The remainder of the frequency derivative of a classical symbol after {lean}`N` terms has order
+$`m - 1 - N`. -/
 private theorem exists_remainder_frequencyDeriv (a : ClassicalSymbol n V W m) (j : Fin n)
     (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) :
     ∃ r : Symbol n V W (m - 1 - N), ∀ p, r.coefficient p =
@@ -94,9 +96,9 @@ private theorem exists_remainder_frequencyDeriv (a : ClassicalSymbol n V W m) (j
     Finset.sum_sub_distrib, coefficient_cutoffSymbol]
   abel
 
-/-- The frequency derivative `∂_{ξ_j} a` of a classical symbol of order `m`: a classical symbol of
-order `m - 1`, whose homogeneous terms are the frequency derivatives `∂_{ξ_j} a_{m-k}` of those of
-`a`. -/
+/-- The frequency derivative $`\partial_{\xi_j} a` of a classical symbol of order {lean}`m`: a
+classical symbol of order $`m - 1`, whose homogeneous terms are the frequency derivatives
+$`\partial_{\xi_j} a_{m-k}` of those of $`a`. -/
 def frequencyDeriv (j : Fin n) : ClassicalSymbol n V W m →ₗ[ℂ] ClassicalSymbol n V W (m - 1) where
   toFun a :=
     { toSymbol := Symbol.frequencyDeriv j a.toSymbol
@@ -117,8 +119,8 @@ theorem term_frequencyDeriv (j : Fin n) (a : ClassicalSymbol n V W m) (k : ℕ) 
       ((a.term k).frequencyDeriv (EuclideanSpace.single j 1)).castDegree (by ring) :=
   (rfl)
 
-/-- The principal symbol of `∂_{ξ_j} a` is the frequency derivative of the principal symbol of
-`a`. -/
+/-- The principal symbol of $`\partial_{\xi_j} a` is the frequency derivative of the principal
+symbol of {lean}`a`. -/
 @[simp]
 theorem principal_frequencyDeriv (j : Fin n) (a : ClassicalSymbol n V W m) :
     (frequencyDeriv j a).principal = a.principal.frequencyDeriv (EuclideanSpace.single j 1) :=

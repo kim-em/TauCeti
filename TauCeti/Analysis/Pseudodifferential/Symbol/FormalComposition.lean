@@ -6,37 +6,47 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal composition of homogeneous symbol expansions
 
 The symbol of the composition of two pseudodifferential operators with classical symbols
-`b ∼ ∑ᵢ b_{m'-i}` and `a ∼ ∑ⱼ a_{m-j}` has the expansion
-`b # a ∼ ∑_α ((1/i)^|α| / α!) ∂_ξ^α b ∂_x^α a`, whose homogeneous term of degree `m' + m - k`
-collects `∂_ξ^α b_{m'-i} ∘ ∂_x^α a_{m-j}` over `i + j + |α| = k`. This file sets up this formal
-composition of expansions.
+$`b \sim \sum_i b_{m'-i}` and $`a \sim \sum_j a_{m-j}` has the expansion
+$`b \# a \sim \sum_\alpha \frac{(1/i)^{|\alpha|}}{\alpha!} \partial_\xi^\alpha b \, \partial_x^\alpha a`,
+whose homogeneous term of degree $`m' + m - k` collects
+$`\partial_\xi^\alpha b_{m'-i} \circ \partial_x^\alpha a_{m-j}` over $`i + j + |\alpha| = k`. This
+file sets up this formal composition of expansions.
 
-* `TauCeti.HomogeneousSymbol.sharpTerm k b a`: the homogeneous symbol
-  `((-i)ᵏ / k!) ∑_{|w| = k} ∂_ξ^w b ∘ ∂_x^w a` of degree `m' + m - k`, summed over the words `w` of
-  length `k` in the coordinate directions (`HomogeneousSymbol.coefficient_sharpTerm`). Summing over
-  words rather than multi-indices, `1 / k!` replaces `1 / α!`.
-* `TauCeti.ClassicalSymbol.sharpTerms q p`: the homogeneous terms
-  `cₖ = ∑_{i + j + r = k} sharpTerm r qᵢ pⱼ` of the formal composition of two expansions. Its
-  leading term is the pointwise composition `q₀ ∘ p₀` (`ClassicalSymbol.sharpTerms_zero`); unlike
-  the terms `ClassicalSymbol.compTerms` of the pointwise composition, the lower order terms involve
-  derivatives of the factors.
+* {forward}`TauCeti.HomogeneousSymbol.sharpTerm` $`k` $`b` $`a`: the homogeneous symbol
+  $`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_\xi^w b \circ \partial_x^w a` of degree $`m' + m - k`,
+  summed over the words $`w` of length $`k` in the coordinate directions
+  ({forward (full := TauCeti.HomogeneousSymbol.coefficient_sharpTerm)}`HomogeneousSymbol.coefficient_sharpTerm`).
+  Summing over words rather than multi-indices, $`1 / k!` replaces $`1 / \alpha!`.
+* {forward}`TauCeti.ClassicalSymbol.sharpTerms` $`q` $`p`: the homogeneous terms
+  $`c_k = \sum_{i + j + r = k} \operatorname{sharpTerm}(r, q_i, p_j)` of the formal composition of
+  two expansions. Its leading term is the pointwise composition $`q_0 \circ p_0`
+  ({forward (full := TauCeti.ClassicalSymbol.sharpTerms_zero)}`ClassicalSymbol.sharpTerms_zero`);
+  unlike the terms {name (full := TauCeti.ClassicalSymbol.compTerms)}`ClassicalSymbol.compTerms` of
+  the pointwise composition, the lower order terms involve derivatives of the factors.
 
-Everything here is a statement about homogeneous terms. That `sharpTerms` gives the expansion of
-the symbol of the composed operators is the composition theorem of the symbol calculus: for
-classical symbols `a` and `b`, with `b` of compact spatial support, the composition symbol
-`TauCeti.ClassicalSymbol.sharp`, whose quantization is `Op(a) ∘ Op(b)`, is classical with the terms
-`sharpTerms a.term b.term` (`TauCeti.ClassicalSymbol.term_sharp`).
+Everything here is a statement about homogeneous terms. That
+{forward (full := TauCeti.ClassicalSymbol.sharpTerms)}`sharpTerms` gives the expansion of the symbol
+of the composed operators is the composition theorem of the symbol calculus: for classical symbols
+$`a` and $`b`, with $`b` of compact spatial support, the composition symbol
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Classical")}`TauCeti.ClassicalSymbol.sharp`,
+whose quantization is $`\operatorname{Op}(a) \circ \operatorname{Op}(b)`, is classical with the
+terms
+{forward_lean (ns := TauCeti.ClassicalSymbol)}`sharpTerms (term a) (term b)`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Classical")}`TauCeti.ClassicalSymbol.term_sharp`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (2.5)–(2.7).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -52,11 +62,11 @@ variable {n : ℕ} {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [N
 
 namespace HomogeneousSymbol
 
-/-- The homogeneous symbol `((-i)ᵏ / k!) ∑_{|w| = k} ∂_ξ^w b ∘ ∂_x^w a` of degree `m' + m - k`,
-the part of the formal composition `b # a` with `k` derivatives on each factor. It is defined by
-the recursion `sharpTerm 0 b a = b ∘ a` and
-`sharpTerm (k + 1) b a = (-i / (k + 1)) ∑ⱼ sharpTerm k (∂_{ξⱼ} b) (∂_{xⱼ} a)`; the closed form is
-`TauCeti.HomogeneousSymbol.coefficient_sharpTerm`. -/
+/-- The homogeneous symbol $`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_\xi^w b \circ \partial_x^w a`
+of degree $`m' + m - k`, the part of the formal composition $`b \# a` with {lean}`k` derivatives on
+each factor. It is defined by the recursion $`\operatorname{sharpTerm}(0, b, a) = b \circ a` and
+$`\operatorname{sharpTerm}(k + 1, b, a) = \frac{-i}{k + 1} \sum_j \operatorname{sharpTerm}(k, \partial_{\xi_j} b, \partial_{x_j} a)`;
+the closed form is {forward}`TauCeti.HomogeneousSymbol.coefficient_sharpTerm`. -/
 def sharpTerm : (k : ℕ) → {m' : ℝ} →
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W U m' →
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m →
@@ -100,7 +110,8 @@ theorem coefficient_sharpTerm_zero (p : CoordinateSpace n × CoordinateSpace n) 
   simp [sharpTerm_zero]
 
 /-- At a nonzero frequency, a frequency derivative along a word of the frequency derivative
-`∂_{ξ_j} b` is the frequency derivative of `b` along the word extended by `j`. -/
+$`\partial_{\xi_j} b` is the frequency derivative of {lean}`b` along the word extended by {lean}`j`.
+-/
 private theorem coordinateDeriv_frequencyDeriv (w : List (Fin n)) (j : Fin n)
     {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     coordinateDeriv w
@@ -112,7 +123,7 @@ private theorem coordinateDeriv_frequencyDeriv (w : List (Fin n)) (j : Fin n)
   simp [coefficient_frequencyDeriv _ _ hη, coordinateDeriv_cons]
 
 /-- A spatial derivative along a word of the spatial derivative
-`∂_{x_j} a` is the spatial derivative of `a` along the word extended by `j`. -/
+$`\partial_{x_j} a` is the spatial derivative of {lean}`a` along the word extended by {lean}`j`. -/
 private theorem coordinateDeriv_spatialDeriv (w : List (Fin n)) (j : Fin n)
     {x ξ : CoordinateSpace n} :
     coordinateDeriv w
@@ -123,9 +134,9 @@ private theorem coordinateDeriv_spatialDeriv (w : List (Fin n)) (j : Fin n)
   funext y
   simp [coefficient_spatialDeriv _ _, coordinateDeriv_cons]
 
-/-- **Closed form of the composition terms.** At a nonzero frequency, `sharpTerm k b a` is
-`((-i)ᵏ / k!) ∑_{|w| = k} ∂_ξ^w b ∘ ∂_x^w a`, the sum over the words `w` of length `k` in the
-coordinate directions. -/
+/-- *Closed form of the composition terms.* At a nonzero frequency, {lean}`sharpTerm k b a` is
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} \partial_\xi^w b \circ \partial_x^w a`, the sum over the words
+$`w` of length {lean}`k` in the coordinate directions. -/
 theorem coefficient_sharpTerm (k : ℕ) {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     (sharpTerm k b a).coefficient (x, ξ) =
       ((-Complex.I) ^ k / k.factorial : ℂ) • ∑ w : Fin k → Fin n,
@@ -157,9 +168,10 @@ section SharpTerms
 
 variable {m' : ℝ}
 
-/-- The homogeneous terms `cₖ = ∑_{i + j + r = k} ((-i)ʳ / r!) ∑_{|w| = r} ∂_ξ^w qᵢ ∘ ∂_x^w pⱼ`
-of the formal composition `q # p` of two expansions, with the terms `qᵢ` of degree `m' - i` and
-`pⱼ` of degree `m - j`. The term `cₖ` has degree `m' + m - k`. -/
+/-- The homogeneous terms
+$`c_k = \sum_{i + j + r = k} \frac{(-i)^r}{r!} \sum_{|w| = r} \partial_\xi^w q_i \circ \partial_x^w p_j`
+of the formal composition $`q \# p` of two expansions, with the terms $`q_i` of degree $`m' - i` and
+$`p_j` of degree $`m - j`. The term $`c_k` has degree $`m' + m - k`. -/
 def sharpTerms
     (q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W U (m' - i))
     (p : (j : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j))
@@ -172,7 +184,8 @@ def sharpTerms
 variable (q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W U (m' - i))
   (p : (j : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j))
 
-/-- The coefficient of `cₖ` is `∑_{i + j ≤ k} sharpTerm (k - i - j) qᵢ pⱼ`. -/
+/-- The coefficient of $`c_k` is
+$`\sum_{i + j \le k} \operatorname{sharpTerm}(k - i - j, q_i, p_j)`. -/
 theorem coefficient_sharpTerms (k : ℕ) (z : CoordinateSpace n × CoordinateSpace n) :
     (sharpTerms q p k).coefficient z =
       ∑ i ∈ range (k + 1), ∑ j ∈ range (k + 1),
@@ -186,7 +199,9 @@ theorem coefficient_sharpTerms_zero (z : CoordinateSpace n × CoordinateSpace n)
     (sharpTerms q p 0).coefficient z = (q 0).coefficient z ∘L (p 0).coefficient z := by
   simp [coefficient_sharpTerms]
 
-/-- The term `c₁ = q₀ ∘ p₁ + q₁ ∘ p₀ - i ∑ⱼ ∂_{ξⱼ} q₀ ∘ ∂_{xⱼ} p₀` of the formal composition. -/
+/-- The term
+$`c_1 = q_0 \circ p_1 + q_1 \circ p_0 - i \sum_j \partial_{\xi_j} q_0 \circ \partial_{x_j} p_0` of
+the formal composition. -/
 theorem coefficient_sharpTerms_one (z : CoordinateSpace n × CoordinateSpace n) :
     (sharpTerms q p 1).coefficient z =
       (q 0).coefficient z ∘L (p 1).coefficient z + (q 1).coefficient z ∘L (p 0).coefficient z -
@@ -201,8 +216,8 @@ theorem sharpTerms_zero : sharpTerms q p 0 = compTerms q p 0 := by
   funext z
   simp
 
-/-- The term `c_{k+1}` of the formal composition is `q_{k+1} ∘ p₀` plus terms involving only
-`q₀, …, qₖ`. -/
+/-- The term $`c_{k+1}` of the formal composition is $`q_{k+1} \circ p_0` plus terms involving only
+$`q_0, \ldots, q_k`. -/
 theorem coefficient_sharpTerms_succ (k : ℕ) (z : CoordinateSpace n × CoordinateSpace n) :
     (sharpTerms q p (k + 1)).coefficient z =
       (q (k + 1)).coefficient z ∘L (p 0).coefficient z +
@@ -215,8 +230,8 @@ theorem coefficient_sharpTerms_succ (k : ℕ) (z : CoordinateSpace n × Coordina
     coefficient_congr_index (fun r ↦ sharpTerm r (q (k + 1)) (p 0)) (show k + 1 - (k + 1 + 0) = 0
       by omega), coefficient_sharpTerm_zero]
 
-/-- The term `c_{k+1}` of the formal composition is `q₀ ∘ p_{k+1}` plus terms involving only
-`p₀, …, pₖ`. -/
+/-- The term $`c_{k+1}` of the formal composition is $`q_0 \circ p_{k+1}` plus terms involving only
+$`p_0, \ldots, p_k`. -/
 theorem coefficient_sharpTerms_succ' (k : ℕ) (z : CoordinateSpace n × CoordinateSpace n) :
     (sharpTerms q p (k + 1)).coefficient z =
       (q 0).coefficient z ∘L (p (k + 1)).coefficient z +

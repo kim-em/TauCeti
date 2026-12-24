@@ -9,25 +9,29 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Deriv
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Elliptic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shifted Laplacian and its resolvent symbol
 
-For `s ≥ 0`, the symbol `((s + ‖ξ‖²) - z) • id` of the family `s - Δ - z` on `V`-valued functions
-is a strongly parameter-dependent symbol of order `2` (`TauCeti.ParameterSymbol.shiftedLaplacian`).
-It is elliptic with parameter on every sector `Re z ≤ c ‖z‖`, `c < 1`, where `s + ‖z‖` is bounded
-below by a positive constant (`TauCeti.ParameterSymbol.isElliptic_shiftedLaplacian`), and also on
-every half plane `Re z ≤ s - δ`, `δ > 0`, which for `δ < s` contains the closed negative real axis
-(`TauCeti.ParameterSymbol.isElliptic_shiftedLaplacian_of_re_le`). Hence its pointwise inverse
-`((s + ‖ξ‖²) - z)⁻¹ • id` has order `-2`
-(`TauCeti.ParameterSymbol.coefficient_inverse_shiftedLaplacian`). For `s = 0` it is the principal
-resolvent symbol `(‖ξ‖² - z)⁻¹`, which keeps its low-frequency values: at `ξ = 0` it is `1` for
-`z = -1` and `1 / 2` for `z = -2`.
+For $`s \ge 0`, the symbol $`((s + \|\xi\|^2) - z) \cdot \operatorname{id}` of the family
+$`s - \Delta - z` on $`V`-valued functions is a strongly parameter-dependent symbol of order $`2`
+({forward}`TauCeti.ParameterSymbol.shiftedLaplacian`). It is elliptic with parameter on every sector
+$`\operatorname{Re} z \le c \|z\|`, $`c < 1`, where $`s + \|z\|` is bounded below by a positive
+constant ({forward}`TauCeti.ParameterSymbol.isElliptic_shiftedLaplacian`), and also on every half
+plane $`\operatorname{Re} z \le s - \delta`, $`\delta > 0`, which for $`\delta < s` contains the
+closed negative real axis ({forward}`TauCeti.ParameterSymbol.isElliptic_shiftedLaplacian_of_re_le`).
+Hence its pointwise inverse $`((s + \|\xi\|^2) - z)^{-1} \cdot \operatorname{id}` has order $`-2`
+({forward}`TauCeti.ParameterSymbol.coefficient_inverse_shiftedLaplacian`). For $`s = 0` it is the
+principal resolvent symbol $`(\|\xi\|^2 - z)^{-1}`, which keeps its low-frequency values: at
+$`\xi = 0` it is $`1` for $`z = -1` and $`1 / 2` for $`z = -2`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -47,8 +51,10 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V : Type*} [NormedAddCommG
 
 open scoped Classical in
 variable (V) in
-/-- The parameter-dependent symbol `((s + ‖ξ‖²) - z) • id` of order `2` of the family `s - Δ - z`
-acting on `V`-valued functions, where `Δ` is the Euclidean Laplacian. -/
+/-- The parameter-dependent symbol $`((s + \|\xi\|^2) - z) \cdot \operatorname{id}` of order $`2` of
+the family $`s - \Delta - z` acting on {lean}`V`-valued functions, where $`\Delta` is the Euclidean
+Laplacian.
+-/
 def shiftedLaplacian (s : ℝ) : ParameterSymbol n Λ V V 2 where
   coefficient p := if p.2 ∈ Λ then
     (((s + ‖p.1.2‖ ^ 2 : ℝ) : ℂ) - p.2) • ContinuousLinearMap.id ℂ V else 0
@@ -86,11 +92,12 @@ theorem coefficient_shiftedLaplacian (s : ℝ) (x ξ : CoordinateSpace n) {z : �
       (((s + ‖ξ‖ ^ 2 : ℝ) : ℂ) - z) • ContinuousLinearMap.id ℂ V :=
   by simp [shiftedLaplacian, hz]
 
-/-- **Parameter-ellipticity of the shifted Laplacian.** For `0 ≤ s`, the symbol of `s - Δ - z`
-is elliptic with parameter on every open set `Λ` of spectral parameters in a sector
-`Re z ≤ c ‖z‖`, `c < 1`, around the negative real axis, on which moreover `δ ≤ s + ‖z‖` for some
-`δ > 0`. The last condition holds for every such sector when `s > 0` and for its part outside
-the ball of radius `δ` about `0` when `s = 0`. -/
+/-- *Parameter-ellipticity of the shifted Laplacian.* For $`0 \le s`, the symbol of
+$`s - \Delta - z` is elliptic with parameter on every open set {lean}`Λ` of spectral parameters in a
+sector $`\operatorname{Re} z \le c \|z\|`, $`c < 1`, around the negative real axis, on which
+moreover $`\delta \le s + \|z\|` for some $`\delta > 0`. The last condition holds for every such
+sector when $`s > 0` and for its part outside the ball of radius {lean}`δ` about $`0` when $`s = 0`.
+-/
 theorem isElliptic_shiftedLaplacian {s c δ : ℝ} (hs : 0 ≤ s) (hc : c < 1) (hδ : 0 < δ)
     (hΛ : ∀ z ∈ Λ, z.re ≤ c * ‖z‖ ∧ δ ≤ s + ‖z‖) :
     (shiftedLaplacian V s : ParameterSymbol n Λ V V 2).IsElliptic := by
@@ -104,11 +111,11 @@ theorem isElliptic_shiftedLaplacian {s c δ : ℝ} (hs : 0 ≤ s) (hc : c < 1) (
   · rw [coefficient_shiftedLaplacian s x ξ hz]
     exact (h x ξ hz).2
 
-/-- **Parameter-ellipticity of the shifted Laplacian near the negative real axis.** For `δ > 0`,
-the symbol of `s - Δ - z` is elliptic with parameter on every open set `Λ` of spectral parameters
-in the half plane `Re z ≤ s - δ`. Unlike the sectors of
-`TauCeti.ParameterSymbol.isElliptic_shiftedLaplacian`, such a set may contain `0` when `δ < s`,
-and so a neighbourhood of the closed negative real axis. -/
+/-- *Parameter-ellipticity of the shifted Laplacian near the negative real axis.* For $`\delta > 0`,
+the symbol of $`s - \Delta - z` is elliptic with parameter on every open set {lean}`Λ` of spectral
+parameters in the half plane $`\operatorname{Re} z \le s - \delta`. Unlike the sectors of
+{name}`TauCeti.ParameterSymbol.isElliptic_shiftedLaplacian`, such a set may contain $`0` when
+$`\delta < s`, and so a neighbourhood of the closed negative real axis. -/
 theorem isElliptic_shiftedLaplacian_of_re_le {s δ : ℝ} (hδ : 0 < δ)
     (hΛ : ∀ z ∈ Λ, z.re ≤ s - δ) :
     (shiftedLaplacian V s : ParameterSymbol n Λ V V 2).IsElliptic := by
@@ -132,8 +139,9 @@ theorem isElliptic_shiftedLaplacian_of_re_le {s δ : ℝ} (hδ : 0 < δ)
     simpa using parameterWeight_rpow_le_mul_parameterWeight_add_rpow ξ (z - (s - δ : ℝ))
       ((s - δ : ℝ) : ℂ) (by norm_num : (-2 : ℝ) ≤ 0)
 
-/-- The coefficient of the resolvent symbol: the inverse of the symbol of `s - Δ - z` is
-`((s + ‖ξ‖²) - z)⁻¹ • id`, a parameter-dependent symbol of order `-2`. -/
+/-- The coefficient of the resolvent symbol: the inverse of the symbol of $`s - \Delta - z` is
+$`((s + \|\xi\|^2) - z)^{-1} \cdot \operatorname{id}`, a parameter-dependent symbol of order $`-2`.
+-/
 theorem coefficient_inverse_shiftedLaplacian [CompleteSpace V] {s : ℝ}
     (h : (shiftedLaplacian V s : ParameterSymbol n Λ V V 2).IsElliptic) (x ξ : CoordinateSpace n)
     {z : ℂ} (hz : z ∈ Λ) :
@@ -142,7 +150,7 @@ theorem coefficient_inverse_shiftedLaplacian [CompleteSpace V] {s : ℝ}
   rw [coefficient_inverse, coefficient_shiftedLaplacian s x ξ hz,
     ContinuousLinearMap.inverse_smul, ContinuousLinearMap.inverse_id]
 
-/-- The symbol of `s - Δ - z` does not depend on the position. -/
+/-- The symbol of $`s - \Delta - z` does not depend on the position. -/
 @[simp]
 theorem spatialDeriv_shiftedLaplacian (s : ℝ) (v : CoordinateSpace n) :
     (shiftedLaplacian V s : ParameterSymbol n Λ V V 2).spatialDeriv v = 0 :=

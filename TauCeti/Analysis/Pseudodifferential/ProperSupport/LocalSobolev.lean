@@ -11,61 +11,68 @@ public import TauCeti.Analysis.Pseudodifferential.ProperSupport.Distribution
 public import TauCeti.Analysis.Pseudodifferential.TemperedDistribution
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Distribution.WaveFrontSet.Sobolev.Tempered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properly supported pseudodifferential operators on distributions: calculus and local regularity
 
-Let `a` be a scalar symbol of order `m` on `ℝⁿ` whose quantization has kernel supported within
-distance `R` of the diagonal (`TauCeti.Symbol.HasNearDiagonalKernel a R`). No estimate uniform in
-the position is assumed. Such an operator acts on every distribution `T ∈ 𝓓'(ℝⁿ)` by
-transposition (`TauCeti.Symbol.quantizeDistribution`). This file relates that action to the rest
-of the calculus and proves that it loses at most `m` orders of local Sobolev regularity.
+Let $`a` be a scalar symbol of order $`m` on $`\mathbb{R}^n` whose quantization has kernel supported
+within distance $`R` of the diagonal ({name}`TauCeti.Symbol.HasNearDiagonalKernel` for $`a` and
+$`R`). No estimate uniform in the position is assumed. Such an operator acts on every distribution
+$`T \in \mathcal{D}'(\mathbb{R}^n)` by transposition ({name}`TauCeti.Symbol.quantizeDistribution`).
+This file relates that action to the rest of the calculus and proves that it loses at most $`m`
+orders of local Sobolev regularity.
 
-* **Composition.** `Op(a.properSharp ha b) = Op(a) ∘ Op(b)` on `𝓓'(ℝⁿ)` for properly supported
-  `a` and `b` (`TauCeti.Symbol.quantizeDistribution_properSharp`), with no compact spatial
-  support.
-* **Agreement with the tempered extension.** If `a` agrees with a symbol `b` uniform in the
-  position at the positions of an open set `U`, then on a tempered distribution `u` the
-  distribution `Op(a) u` agrees on `U` with the tempered distribution
-  `Op(b) u = u ∘ Op(b)ᵗ` of `TauCeti.Symbol.quantizeTempered`
-  (`TauCeti.Symbol.isVanishingOn_quantizeDistribution_toDistribution_sub`). For `a` itself
-  uniform the two extensions of `Op(a)` agree
-  (`TauCeti.Symbol.quantizeDistribution_toDistribution`).
-* **Local Sobolev regularity.** `Op(a)` maps a tempered distribution in `H^s` to a distribution
-  that is `H^{s - m}` near every point
-  (`TauCeti.Symbol.isLocallySobolevAt_quantizeDistribution_toDistribution`). More generally, if `T`
-  is `H^s` near every point of the closed ball of radius `R` about `x`, then `Op(a) T` is
-  `H^{s - m}` near `x`
-  (`TauCeti.Symbol.isLocallySobolevAt_quantizeDistribution`). Hence the `H^{s - m}` singular support
-  of `Op(a) T` lies in the closed `R`-neighbourhood of the `H^s` singular support of `T`, and the
-  same holds for the singular supports
-  (`TauCeti.Symbol.sobolevSingularSupport_quantizeDistribution_subset_cthickening`,
-  `TauCeti.Symbol.singularSupport_quantizeDistribution_subset_cthickening`). So `Op(a)` maps
-  `H^s_loc(ℝⁿ)` to `H^{s - m}_loc(ℝⁿ)`
-  (`TauCeti.Symbol.sobolevSingularSupport_quantizeDistribution_eq_empty`), and
-  a smoothing symbol maps every distribution to one that is smooth near every point
-  (`TauCeti.Symbol.IsSmoothing.singularSupport_quantizeDistribution_eq_empty`).
+* *Composition.* $`\operatorname{Op}(a \sharp b) = \operatorname{Op}(a) \circ \operatorname{Op}(b)`
+  on $`\mathcal{D}'(\mathbb{R}^n)` for properly supported $`a` and $`b`
+  ({forward}`TauCeti.Symbol.quantizeDistribution_properSharp`), with no compact spatial support.
+* *Agreement with the tempered extension.* If $`a` agrees with a symbol $`b` uniform in the position
+  at the positions of an open set $`U`, then on a tempered distribution $`u` the distribution
+  $`\operatorname{Op}(a) u` agrees on $`U` with the tempered distribution
+  $`\operatorname{Op}(b) u = u \circ \operatorname{Op}(b)^t` of
+  {name}`TauCeti.Symbol.quantizeTempered`
+  ({forward}`TauCeti.Symbol.isVanishingOn_quantizeDistribution_toDistribution_sub`). For $`a` itself
+  uniform the two extensions of $`\operatorname{Op}(a)` agree
+  ({forward}`TauCeti.Symbol.quantizeDistribution_toDistribution`).
+* *Local Sobolev regularity.* $`\operatorname{Op}(a)` maps a tempered distribution in $`H^s` to a
+  distribution that is $`H^{s - m}` near every point
+  ({forward}`TauCeti.Symbol.isLocallySobolevAt_quantizeDistribution_toDistribution`). More
+  generally, if $`T` is $`H^s` near every point of the closed ball of radius $`R` about $`x`, then
+  $`\operatorname{Op}(a) T` is $`H^{s - m}` near $`x`
+  ({forward}`TauCeti.Symbol.isLocallySobolevAt_quantizeDistribution`). Hence the $`H^{s - m}`
+  singular support of $`\operatorname{Op}(a) T` lies in the closed $`R`-neighbourhood of the $`H^s`
+  singular support of $`T`, and the same holds for the singular supports
+  ({forward}`TauCeti.Symbol.sobolevSingularSupport_quantizeDistribution_subset_cthickening`,
+  {forward}`TauCeti.Symbol.singularSupport_quantizeDistribution_subset_cthickening`). So
+  $`\operatorname{Op}(a)` maps $`H^s_{\mathrm{loc}}(\mathbb{R}^n)` to
+  $`H^{s - m}_{\mathrm{loc}}(\mathbb{R}^n)`
+  ({forward}`TauCeti.Symbol.sobolevSingularSupport_quantizeDistribution_eq_empty`), and a smoothing
+  symbol maps every distribution to one that is smooth near every point
+  ({forward}`TauCeti.Symbol.IsSmoothing.singularSupport_quantizeDistribution_eq_empty`).
 
 ## Proof of the local regularity
 
-Let `T` be `H^s` near every point of `closedBall x R`, for `R > 0`. Then `T` is `H^s` near every
-point of a larger ball `closedBall x (R + δ)`, and a cutoff `χ` equal to `1` near that ball makes
-the tempered distribution `S = χ T` an element of `H^s`
-(`Distribution.memSobolev_cutoffTempered_of_forall_isLocallySobolevAt`). Split
-`Op(a) T = Op(a) S + Op(a) (T - S)`.
+Let $`T` be $`H^s` near every point of $`\operatorname{closedBall}(x, R)`, for $`R > 0`. Then $`T`
+is $`H^s` near every point of a larger ball $`\operatorname{closedBall}(x, R + \delta)`, and a
+cutoff $`\chi` equal to $`1` near that ball makes the tempered distribution $`S = \chi T` an element
+of $`H^s` ({name}`Distribution.memSobolev_cutoffTempered_of_forall_isLocallySobolevAt`). Split
+$`\operatorname{Op}(a) T = \operatorname{Op}(a) S + \operatorname{Op}(a) (T - S)`.
 
-* `T - S` vanishes on the ball of radius `R + δ` about `x`, so `Op(a) (T - S)` vanishes near `x`,
-  since `Op(a)` enlarges supports by at most `R`
-  (`TauCeti.Symbol.dsupport_quantizeDistribution_subset`).
-* Near `x`, the symbol `a` agrees with the symbol `θ a` of compact spatial support, for a cutoff `θ`
-  equal to `1` near `x`. By the agreement with the tempered extension, `Op(a) S` agrees near `x`
-  with `Op(θ a) S`, which lies in `H^{s - m}` (`TauCeti.Symbol.memSobolev_quantizeTempered`).
+* $`T - S` vanishes on the ball of radius $`R + \delta` about $`x`, so
+  $`\operatorname{Op}(a) (T - S)` vanishes near $`x`, since $`\operatorname{Op}(a)` enlarges
+  supports by at most $`R` ({name}`TauCeti.Symbol.dsupport_quantizeDistribution_subset`).
+* Near $`x`, the symbol $`a` agrees with the symbol $`\theta a` of compact spatial support, for a
+  cutoff $`\theta` equal to $`1` near $`x`. By the agreement with the tempered extension,
+  $`\operatorname{Op}(a) S` agrees near $`x` with $`\operatorname{Op}(\theta a) S`, which lies in
+  $`H^{s - m}` ({name}`TauCeti.Symbol.memSobolev_quantizeTempered`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §1 and
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §1 and
   (3.31) (Sobolev mapping after compact localization).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (properly
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (properly
   supported operators on distributions and their composition).
 -/
 
@@ -87,12 +94,13 @@ variable {n : ℕ} {m m' R R' R'' : ℝ} {a : Symbol n ℂ ℂ m}
 
 section Composition
 
-/-- **Properly supported operators compose on distributions.** For symbols `a` and `b` whose
-quantizations have kernels supported near the diagonal, the composition symbol
-`TauCeti.Symbol.properSharp` of `a` and `b` quantizes to `Op(a) ∘ Op(b)` on all distributions. No
-compact spatial support is assumed. The near-diagonal kernel condition on `a` is the hypothesis
-of `TauCeti.Symbol.properSharp`, and the kernel of the composition is supported within the sum of
-the two distances (`TauCeti.Symbol.HasNearDiagonalKernel.properSharp`). -/
+/-- *Properly supported operators compose on distributions.* For symbols {lean}`a` and {lean}`b`
+whose quantizations have kernels supported near the diagonal, the composition symbol
+{name}`TauCeti.Symbol.properSharp` of {lean}`a` and {lean}`b` quantizes to
+$`\operatorname{Op}(a) \circ \operatorname{Op}(b)` on all distributions. No compact spatial support
+is assumed. The near-diagonal kernel condition on {lean}`a` is the hypothesis of
+{name}`TauCeti.Symbol.properSharp`, and the kernel of the composition is supported within the sum of
+the two distances ({name}`TauCeti.Symbol.HasNearDiagonalKernel.properSharp`). -/
 theorem quantizeDistribution_properSharp {b : Symbol n ℂ ℂ m'}
     (ha : a.HasNearDiagonalKernel R) (hb : b.HasNearDiagonalKernel R')
     (hc : HasNearDiagonalKernel
@@ -115,10 +123,10 @@ end Composition
 
 section Tempered
 
-/-- **Agreement with the tempered extension.** Let `a` agree, at the positions of a set `U`, with a
-symbol `b` whose estimates are uniform in the position. Then on every tempered distribution `u`,
-the distribution `Op(a) u` agrees on `U` with the tempered distribution `Op(b) u`
-(`TauCeti.Symbol.quantizeTempered`). -/
+/-- *Agreement with the tempered extension.* Let {lean}`a` agree, at the positions of a set
+{lean}`U`, with a symbol {lean}`b` whose estimates are uniform in the position. Then on every
+tempered distribution {lean}`u`, the distribution $`\operatorname{Op}(a) u` agrees on {lean}`U` with
+the tempered distribution $`\operatorname{Op}(b) u` ({name}`TauCeti.Symbol.quantizeTempered`). -/
 theorem isVanishingOn_quantizeDistribution_toDistribution_sub (ha : a.HasNearDiagonalKernel R)
     {b : Symbol n ℂ ℂ m'} (hb : b.IsUniform) {U : Set (CoordinateSpace n)}
     (hab : ∀ x ∈ U, ∀ ξ, a.coefficient (x, ξ) = b.coefficient (x, ξ))
@@ -147,10 +155,10 @@ theorem isVanishingOn_quantizeDistribution_toDistribution_sub (ha : a.HasNearDia
   rw [sub_apply, sub_eq_zero, quantizeDistribution_apply_eq_complexPairing,
     complexPairing_toDistribution, toDistribution_apply, quantizeTempered_apply_apply, ht]
 
-/-- **The distribution and tempered extensions of `Op(a)` agree.** For a symbol `a` whose estimates
-are uniform in the position and whose quantization has kernel supported near the diagonal, `Op(a)`
-on the distribution of a tempered distribution `u` is the distribution of the tempered distribution
-`Op(a) u`. -/
+/-- *The distribution and tempered extensions of $`\operatorname{Op}(a)` agree.* For a symbol
+{lean}`a` whose estimates are uniform in the position and whose quantization has kernel supported
+near the diagonal, $`\operatorname{Op}(a)` on the distribution of a tempered distribution {lean}`u`
+is the distribution of the tempered distribution $`\operatorname{Op}(a) u`. -/
 theorem quantizeDistribution_toDistribution (ha : a.HasNearDiagonalKernel R) (ha' : a.IsUniform)
     (u : 𝓢'(CoordinateSpace n, ℂ)) :
     quantizeDistribution ha (toDistribution ⊤ u) = toDistribution ⊤ (quantizeTempered ℂ a ha' u) :=
@@ -164,8 +172,8 @@ end Tempered
 
 section Sobolev
 
-/-- If a distribution `D` vanishes on the ball of radius `r > R` about `x`, then `Op(a) D` vanishes
-near `x`. -/
+/-- If a distribution {lean}`D` vanishes on the ball of radius $`r > R` about {lean}`x`, then
+$`\operatorname{Op}(a) D` vanishes near {lean}`x`. -/
 private theorem notMem_dsupport_quantizeDistribution (ha : a.HasNearDiagonalKernel R)
     {D : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)} {x : CoordinateSpace n} {r : ℝ} (hR : 0 < r)
     (hRr : R < r) (hD : IsVanishingOn D (ball x r)) :
@@ -176,8 +184,8 @@ private theorem notMem_dsupport_quantizeDistribution (ha : a.HasNearDiagonalKern
   obtain ⟨y, hy, hxy⟩ := mem_thickening_iff.1 (cthickening_subset_thickening' hR hRr _ h)
   exact hy (mem_ball'.2 hxy)
 
-/-- **Sobolev mapping on tempered distributions.** `Op(a)` maps the distribution of a tempered
-distribution `S ∈ H^s` to a distribution that is `H^{s - m}` near every point. -/
+/-- *Sobolev mapping on tempered distributions.* $`\operatorname{Op}(a)` maps the distribution of a
+tempered distribution $`S \in H^s` to a distribution that is $`H^{s - m}` near every point. -/
 theorem isLocallySobolevAt_quantizeDistribution_toDistribution (ha : a.HasNearDiagonalKernel R)
     {s : ℝ} {S : 𝓢'(CoordinateSpace n, ℂ)} (hS : S.MemSobolev s 2) (x : CoordinateSpace n) :
     (quantizeDistribution ha (toDistribution ⊤ S)).IsLocallySobolevAt (s - m) x := by
@@ -204,8 +212,8 @@ theorem isLocallySobolevAt_quantizeDistribution_toDistribution (ha : a.HasNearDi
     (quantizeDistribution ha (toDistribution ⊤ S))]
   exact hbS.add (isLocallySobolevAt_of_notMem_dsupport (Opens.mem_top x) hxD _)
 
-/-- **Local Sobolev regularity.** If `T` is `H^s` near every point of the closed ball of radius `R`
-about `x`, then `Op(a) T` is `H^{s - m}` near `x`. -/
+/-- *Local Sobolev regularity.* If {lean}`T` is $`H^s` near every point of the closed ball of radius
+{lean}`R` about {lean}`x`, then $`\operatorname{Op}(a) T` is $`H^{s - m}` near {lean}`x`. -/
 theorem isLocallySobolevAt_quantizeDistribution (ha : a.HasNearDiagonalKernel R)
     {T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)} {s : ℝ} {x : CoordinateSpace n}
     (hT : ∀ y ∈ closedBall x R, T.IsLocallySobolevAt s y) :
@@ -236,8 +244,9 @@ theorem isLocallySobolevAt_quantizeDistribution (ha : a.HasNearDiagonalKernel R)
   exact (isLocallySobolevAt_quantizeDistribution_toDistribution ha hS x).add
     (isLocallySobolevAt_of_notMem_dsupport (Opens.mem_top x) hxD _)
 
-/-- **The `H^s` singular support under a properly supported operator.** The `H^{s - m}` singular
-support of `Op(a) T` lies in the closed `R`-neighbourhood of the `H^s` singular support of `T`. -/
+/-- *The $`H^s` singular support under a properly supported operator.* The $`H^{s - m}` singular
+support of $`\operatorname{Op}(a) T` lies in the closed {lean}`R`-neighbourhood of the $`H^s`
+singular support of {lean}`T`. -/
 theorem sobolevSingularSupport_quantizeDistribution_subset_cthickening
     (ha : a.HasNearDiagonalKernel R) (s : ℝ) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) :
     (quantizeDistribution ha T).sobolevSingularSupport (s - m) ⊆
@@ -248,16 +257,18 @@ theorem sobolevSingularSupport_quantizeDistribution_subset_cthickening
       (notMem_sobolevSingularSupport_iff (Opens.mem_top y)).1 fun hys ↦ hxc
         (mem_cthickening_of_dist_le x y R _ hys (mem_closedBall'.1 hy))))
 
-/-- **`Op(a)` maps `H^s_loc` to `H^{s - m}_loc`.** If `T` is `H^s` near every point, then `Op(a) T`
-is `H^{s - m}` near every point. -/
+/-- *$`\operatorname{Op}(a)` maps $`H^s_{\mathrm{loc}}` to $`H^{s - m}_{\mathrm{loc}}`.* If
+{lean}`T` is $`H^s` near every point, then $`\operatorname{Op}(a) T` is $`H^{s - m}` near every
+point. -/
 theorem sobolevSingularSupport_quantizeDistribution_eq_empty (ha : a.HasNearDiagonalKernel R)
     {s : ℝ} {T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)} (hT : T.sobolevSingularSupport s = ∅) :
     (quantizeDistribution ha T).sobolevSingularSupport (s - m) = ∅ :=
   subset_empty_iff.1 <| by
     simpa [hT] using sobolevSingularSupport_quantizeDistribution_subset_cthickening ha s T
 
-/-- **The singular support under a properly supported operator.** The singular support of
-`Op(a) T` lies in the closed `R`-neighbourhood of the singular support of `T`. -/
+/-- *The singular support under a properly supported operator.* The singular support of
+$`\operatorname{Op}(a) T` lies in the closed {lean}`R`-neighbourhood of the singular support of
+{lean}`T`. -/
 theorem singularSupport_quantizeDistribution_subset_cthickening
     (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) :
@@ -273,9 +284,9 @@ theorem singularSupport_quantizeDistribution_subset_cthickening
         (mem_closedBall'.1 hz)
   simpa using h
 
-/-- **Smoothing operators regularize distributions.** For a smoothing symbol `a` whose quantization
-has kernel supported near the diagonal, `Op(a) T` is smooth near every point for every
-distribution `T`: its singular support is empty. -/
+/-- *Smoothing operators regularize distributions.* For a smoothing symbol {lean}`a` whose
+quantization has kernel supported near the diagonal, $`\operatorname{Op}(a) T` is smooth near every
+point for every distribution {lean}`T`: its singular support is empty. -/
 theorem IsSmoothing.singularSupport_quantizeDistribution_eq_empty (ha : a.HasNearDiagonalKernel R)
     (ha' : a.IsSmoothing) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) :
     (quantizeDistribution ha T).singularSupport = ∅ := by

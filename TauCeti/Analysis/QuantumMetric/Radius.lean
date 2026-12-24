@@ -8,36 +8,44 @@ module
 public import Mathlib.Topology.EMetricSpace.Diam
 public import TauCeti.Analysis.Normed.Order.ScalarQuotient
 public import TauCeti.Analysis.QuantumMetric.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radius of the state space
 
-Let `L` be an extended Lipschitz seminorm for the order unit `e` of an order-unit space `E`, and
-let `q : E → E ⧸ ℝ ∙ e` be the quotient map. The diameter of the state space for the state
-distance of `L` is twice the supremum of the quotient norms `‖q a‖` over the unit ball of `L`:
-the radius of the state space, half its diameter, measures how far the unit ball of `L` reaches
-in the quotient norm. Equivalently, for `r : ℝ≥0∞` the diameter is at most `2 * r` exactly when
-`‖q a‖ ≤ r * L a` for every `a`. These estimates turn bounds on the state distance into norm
-bounds on the quotient and back, and they are the first step towards Rieffel's criterion for
-the state distance to metrize the weak-star topology.
+Let $`L` be an extended Lipschitz seminorm for the order unit $`e` of an order-unit space $`E`, and
+let $`q : E \to E / \mathbb{R} \cdot e` be the quotient map. The diameter of the state space for the
+state distance of $`L` is twice the supremum of the quotient norms $`\|q a\|` over the unit ball of
+$`L`: the radius of the state space, half its diameter, measures how far the unit ball of $`L`
+reaches in the quotient norm. Equivalently, for $`r : \mathbb{R}\ge0\infty` the diameter is at most
+$`2 \cdot r` exactly when $`\|q(a)\| \le r \cdot L(a)` for every $`a`. These estimates turn bounds
+on the state distance into norm bounds on the quotient and back, and they are the first step towards
+Rieffel's criterion for the state distance to metrize the weak-star topology.
 
-The state distance is the explicit extended metric `ExtendedLipschitzSeminorm.stateEMetricSpace`
-on `OrderUnit.stateSpace e`, which is not an instance; the diameter is Mathlib's `Metric.ediam`
-of the whole state space for it.
+The state distance is the explicit extended metric
+{name (full := TauCeti.ExtendedLipschitzSeminorm.stateEMetricSpace)}`ExtendedLipschitzSeminorm.stateEMetricSpace`
+on {name (full := TauCeti.OrderUnit.stateSpace)}`OrderUnit.stateSpace` of $`e`, which is not an
+instance; the diameter is Mathlib's {name}`Metric.ediam` of the whole state space for it.
 
 ## Main statements
 
-* `ediam_eq_two_mul_iSup_enorm_quotient_mk`: the diameter of the state space is
-  `2 * ⨆ (a) (_ : L a ≤ 1), ‖q a‖ₑ`.
-* `ediam_le_two_mul_iff`: the diameter is at most `2 * r` exactly when `‖q a‖ₑ ≤ r * L a` for
-  every `a`; `ediam_le_two_mul_coe_iff` is the finite form on the finite domain of `L`.
-* `ediam_eq_zero_iff`: the diameter vanishes exactly when `E` is the line spanned by `e`.
-* `enorm_le_ediam_of_mem_centeredUnitBall`: elements of the unit ball of `L` on which a fixed
-  state vanishes have norm at most the diameter.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.ediam_eq_two_mul_iSup_enorm_quotient_mk)}`ediam_eq_two_mul_iSup_enorm_quotient_mk`:
+  the diameter of the state space is $`2 \cdot \sup_{a,\ L(a) \le 1} \|q(a)\|_{\mathrm{e}}`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.ediam_le_two_mul_iff)}`ediam_le_two_mul_iff`:
+  the diameter is at most $`2 \cdot r` exactly when $`\|q(a)\|_{\mathrm{e}} \le r \cdot L(a)` for
+  every $`a`;
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.ediam_le_two_mul_coe_iff)}`ediam_le_two_mul_coe_iff`
+  is the finite form on the finite domain of $`L`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.ediam_eq_zero_iff)}`ediam_eq_zero_iff`: the
+  diameter vanishes exactly when $`E` is the line spanned by $`e`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.enorm_le_ediam_of_mem_centeredUnitBall)}`enorm_le_ediam_of_mem_centeredUnitBall`:
+  elements of the unit ball of $`L` on which a fixed state vanishes have norm at most the diameter.
 
 ## References
 
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), 559–600, Proposition 2.2.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), 559–600, Proposition 2.2.
 -/
 
 public section
@@ -52,8 +60,8 @@ section Topological
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {e : E}
   (L : ExtendedLipschitzSeminorm e)
 
-/-- The **centered unit ball** of `L` at a functional `φ`: the elements `a` with `L a ≤ 1` and
-`φ a = 0`. -/
+/-- The *centered unit ball* of {lean}`L` at a functional {lean}`φ`: the elements $`a` with
+$`L a \le 1` and $`\varphi a = 0`. -/
 def centeredUnitBall (φ : WeakDual ℝ E) : Set E :=
   {a | L a ≤ 1 ∧ φ a = 0}
 
@@ -64,7 +72,7 @@ theorem mem_centeredUnitBall {φ : WeakDual ℝ E} {a : E} :
 
 variable [Preorder E]
 
-/-- The diameter of the state space for the state distance of `L`, as a supremum of state
+/-- The diameter of the state space for the state distance of {lean}`L`, as a supremum of state
 distances. -/
 theorem ediam_eq_iSup_stateEDist :
     letI := L.stateEMetricSpace
@@ -100,8 +108,8 @@ private theorem exists_edist_eq_two_mul_enorm_quotient_mk (he : IsOrderUnitNorm 
   rw [edist_dist, Real.dist_eq, hφψ, two_mul_enorm_quotient_mk_eq_ofReal,
     abs_of_nonneg (by positivity)]
 
-/-- **The radius identity.** The diameter of the state space for the state distance of `L` is
-twice the supremum of the quotient norms modulo the order unit over the unit ball of `L`. -/
+/-- *The radius identity.* The diameter of the state space for the state distance of {lean}`L` is
+twice the supremum of the quotient norms modulo the order unit over the unit ball of {lean}`L`. -/
 theorem ediam_eq_two_mul_iSup_enorm_quotient_mk (he : IsOrderUnitNorm e) :
     letI := L.stateEMetricSpace
     ediam (univ : Set (OrderUnit.stateSpace e)) =
@@ -126,9 +134,9 @@ theorem ediam_eq_two_mul_iSup_enorm_quotient_mk (he : IsOrderUnitNorm e) :
           le_iSup₂ (f := fun φ ψ : OrderUnit.stateSpace e => L.stateEDist φ ψ)
             ⟨φ, hφ⟩ ⟨ψ, hψ⟩
 
-/-- **The radius bound.** The diameter of the state space for the state distance of `L` is at
-most `2 * r` exactly when `‖q a‖ ≤ r * L a` for every `a`, where `q` is the quotient map modulo
-the order unit, with the convention `0 * ∞ = 0`. -/
+/-- *The radius bound.* The diameter of the state space for the state distance of {lean}`L` is at
+most $`2 \cdot r` exactly when $`\|q(a)\| \le r \cdot L(a)` for every $`a`, where $`q` is the
+quotient map modulo the order unit, with the convention $`0 \cdot \infty = 0`. -/
 theorem ediam_le_two_mul_iff (he : IsOrderUnitNorm e) (r : ℝ≥0∞) :
     (letI := L.stateEMetricSpace
     ediam (univ : Set (OrderUnit.stateSpace e)) ≤ 2 * r) ↔
@@ -146,9 +154,10 @@ theorem ediam_le_two_mul_iff (he : IsOrderUnitNorm e) (r : ℝ≥0∞) :
     gcongr
     exact iSup₂_le fun a ha => (h a).trans (mul_le_of_le_one_right' ha)
 
-/-- **The radius bound on the finite domain.** For finite `r`, the diameter of the state space for
-the state distance of `L` is at most `2 * r` exactly when `‖q a‖ ≤ r * L a` for every `a` of
-finite seminorm, where `q` is the quotient map modulo the order unit. -/
+/-- *The radius bound on the finite domain.* For finite {lean}`r`, the diameter of the state space
+for the state distance of {lean}`L` is at most $`2 \cdot r` exactly when
+$`\|q(a)\| \le r \cdot L(a)` for every $`a` of finite seminorm, where $`q` is the quotient map
+modulo the order unit. -/
 theorem ediam_le_two_mul_coe_iff (he : IsOrderUnitNorm e) (r : ℝ≥0) :
     (letI := L.stateEMetricSpace
     ediam (univ : Set (OrderUnit.stateSpace e)) ≤ 2 * r) ↔
@@ -167,7 +176,7 @@ theorem ediam_le_two_mul_coe_iff (he : IsOrderUnitNorm e) (r : ℝ≥0) :
           exact ENNReal.ofReal_le_ofReal (h ⟨a, hmem⟩)
       _ ≤ r := mul_le_of_le_one_right' ha
 
-/-- **Radius zero.** The diameter of the state space for the state distance of `L` vanishes
+/-- *Radius zero.* The diameter of the state space for the state distance of {lean}`L` vanishes
 exactly when the order unit spans the whole space. -/
 theorem ediam_eq_zero_iff (he : IsOrderUnitNorm e) :
     (letI := L.stateEMetricSpace
@@ -180,8 +189,8 @@ theorem ediam_eq_zero_iff (he : IsOrderUnitNorm e) :
   · rw [ediam_eq_iSup_stateEDist, ← nonpos_iff_eq_zero]
     exact iSup₂_le fun φ ψ => by rw [hs φ.property ψ.property, stateEDist_self]
 
-/-- The centered unit ball of `L` at a state lies in the closed ball of radius the diameter of the
-state space for the state distance of `L`. -/
+/-- The centered unit ball of {lean}`L` at a state lies in the closed ball of radius the diameter of
+the state space for the state distance of {lean}`L`. -/
 theorem enorm_le_ediam_of_mem_centeredUnitBall (he : IsOrderUnitNorm e) {φ : WeakDual ℝ E}
     (hφ : φ ∈ OrderUnit.stateSpace e) {a : E} (ha : a ∈ L.centeredUnitBall φ) :
     letI := L.stateEMetricSpace

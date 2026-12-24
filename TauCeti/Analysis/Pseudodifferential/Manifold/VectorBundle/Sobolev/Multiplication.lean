@@ -7,51 +7,57 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by smooth families of functions on the Sobolev scale of a vector bundle
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E` a smooth complex vector bundle over `M` with
-finite-dimensional model fibre `V`, with the Sobolev spaces `H^s(M; E)` of chart and frame data
-(`TauCeti.sectionChartSobolevSpace`): chart cutoffs `ψᵢ` in charts `eᵢ` whose readings `ψᵢ ∘ eᵢ` on
-`M` add up to `1`, and frame cutoffs `ρᵢ` equal to `1` on `eᵢ⁻¹(supp ψᵢ)`. Multiplication of
-sections by a complex-valued smooth function `g` is a classical pseudodifferential operator of
-order `0` (`TauCeti.smul_mem_sectionClassicalPseudodifferentialOperators`), so it extends to a
-bounded operator `H^s(M; E) → H^q(M; E)` for `q ≤ s` (`TauCeti.sectionChartSobolevExtension`),
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E` a smooth complex vector bundle over $`M`
+with finite-dimensional model fibre $`V`, with the Sobolev spaces $`H^s(M; E)` of chart and frame
+data ({name}`TauCeti.sectionChartSobolevSpace`): chart cutoffs $`\psi_i` in charts $`e_i` whose
+readings $`\psi_i \circ e_i` on $`M` add up to $`1`, and frame cutoffs $`\rho_i` equal to $`1` on
+$`e_i^{-1}(\operatorname{supp}(\psi_i))`. Multiplication of sections by a complex-valued smooth
+function $`g` is a classical pseudodifferential operator of order $`0`
+({name}`TauCeti.smul_mem_sectionClassicalPseudodifferentialOperators`), so it extends to a bounded
+operator $`H^s(M; E) \to H^q(M; E)` for $`q \le s` ({name}`TauCeti.sectionChartSobolevExtension`),
 from the Sobolev spaces of such source data to those of any target data. This file shows that the
-extension depends continuously on `g` in the operator norm, along families `g p` jointly smooth in
-a parameter `p` of a real normed space and the point of `M`
-(`TauCeti.continuous_sectionChartSobolevExtension_smul_id`). This is the bundle form of
-`TauCeti.continuous_chartSobolevExtension_mulLeft`.
+extension depends continuously on $`g` in the operator norm, along families $`g(p)` jointly smooth
+in a parameter $`p` of a real normed space and the point of $`M`
+({forward}`TauCeti.continuous_sectionChartSobolevExtension_smul_id`). This is the bundle form of
+{name}`TauCeti.continuous_chartSobolevExtension_mulLeft`.
 
-Such multiplications arise when the reference density of the `L²` pairing changes: for a nowhere
-vanishing `g`, multiplication by `g` is a unitary from `L²(E, |g|² μ)` to `L²(E, μ)`, and its
-continuity on the Sobolev scale along a family `g p` is what transports statements for a fixed
+Such multiplications arise when the reference density of the $`L^2` pairing changes: for a nowhere
+vanishing $`g`, multiplication by $`g` is a unitary from $`L^2(E, |g|^2 \mu)` to $`L^2(E, \mu)`, and
+its continuity on the Sobolev scale along a family $`g(p)` is what transports statements for a fixed
 density to a family of densities.
 
 ## The argument
 
-Write `Ψᵢ = ψᵢ ∘ eᵢ` for the chart cutoffs read on `M`, which add up to `1`, and let `ρᵢ` be the
-frame cutoffs, equal to `1` where `Ψᵢ ≠ 0`. In the cut-off frames `ρᵢ tᵢ⁻¹ b_k`, with coefficients
-`ρᵢ b_k*(tᵢ u)`, a section `u` satisfies `Ψᵢ u = ∑ₖ Ψᵢ ρᵢ b_k*(tᵢ u) · ρᵢ tᵢ⁻¹ b_k`
-(`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`), so
+Write $`\Psi_i = \psi_i \circ e_i` for the chart cutoffs read on $`M`, which add up to $`1`, and let
+$`\rho_i` be the frame cutoffs, equal to $`1` where $`\Psi_i \ne 0`. In the cut-off frames
+$`\rho_i t_i^{-1} b_k`, with coefficients $`\rho_i(b_k)\cdot(t_i(u))`, a section $`u` satisfies
+$`\Psi_i u = \sum_k \Psi_i \rho_i b_k^*(t_i(u)) \cdot \rho_i t_i^{-1} b_k`
+({name}`Bundle.Trivialization.smul_eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`), so
 
-`g u = ∑ᵢ ∑ₖ (g Ψᵢ) ρᵢ b_k*(tᵢ u) · ρᵢ tᵢ⁻¹ b_k`.
+$`g u = \sum_i \sum_k (g \Psi_i) \rho_i b_k^*(t_i(u)) \cdot \rho_i t_i^{-1} b_k`.
 
-Each term is the scalar multiplication by `g Ψᵢ` tensored with a cut-off frame. The functions
-`g_p Ψᵢ` are again jointly smooth in `p` and the point of `M`, so the scalar multiplications are
-continuous in `p` on the Sobolev scale of `M`, and tensoring with cut-off frames keeps them
+Each term is the scalar multiplication by $`g \Psi_i` tensored with a cut-off frame. The functions
+$`g_p \Psi_i` are again jointly smooth in $`p` and the point of $`M`, so the scalar multiplications
+are continuous in $`p` on the Sobolev scale of $`M`, and tensoring with cut-off frames keeps them
 continuous
-(`TauCeti.continuous_sectionChartSobolevExtension_toSpanSingleton_comp_comp_cutoffFrameCoeff`).
+({name}`TauCeti.continuous_sectionChartSobolevExtension_toSpanSingleton_comp_comp_cutoffFrameCoeff`).
 
 ## Main results
 
-* `TauCeti.continuous_sectionChartSobolevExtension_smul_id`: for a family `g p` of complex-valued
-  smooth functions jointly smooth in `p` and the point of `M`, the extensions
-  `H^s(M; E) → H^q(M; E)`, `q ≤ s`, of the multiplications by `g p` depend continuously on `p` in
-  the operator norm.
-* `TauCeti.sectionChartSobolevExtension_smul_comp_smul_id`: the extension of `s ↦ f P (g s)` is
-  the extension of `P` between the extensions of the multiplications by `g` and `f`.
+* {forward}`TauCeti.continuous_sectionChartSobolevExtension_smul_id`: for a family $`g(p)` of
+  complex-valued smooth functions jointly smooth in $`p` and the point of $`M`, the extensions
+  $`H^s(M; E) \to H^q(M; E)`, $`q \le s`, of the multiplications by $`g(p)` depend continuously on
+  $`p` in the operator norm.
+* {forward}`TauCeti.sectionChartSobolevExtension_smul_comp_smul_id`: the extension of
+  $`s \mapsto f P(g s)` is the extension of $`P` between the extensions of the multiplications by
+  $`g` and $`f`.
 -/
 
 public section
@@ -82,9 +88,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ V}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- Multiplication of sections by `g` is the sum over the charts `eᵢ` and the basis vectors `b_k` of
-the multiplications of the frame coefficients `ρᵢ b_k*(tᵢ u)` by `g Ψᵢ`, tensored with the cut-off
-frame sections `ρᵢ tᵢ⁻¹ b_k`, where `Ψᵢ = ψᵢ ∘ eᵢ` add up to `1` and `ρᵢ = 1` on `eᵢ⁻¹(supp ψᵢ)`. -/
+/-- Multiplication of sections by {lean}`g` is the sum over the charts $`e_i` and the basis vectors
+$`b_k` of the multiplications of the frame coefficients $`\rho_i(b_k)\cdot(t_i(u))` by $`g \Psi_i`,
+tensored with the cut-off frame sections $`\rho_i t_i^{-1} b_k`, where $`\Psi_i = \psi_i \circ e_i`
+add up to $`1` and $`\rho_i = 1` on $`e_i^{-1}(\operatorname{supp}(\psi_i))`. -/
 private theorem smul_id_eq_sum (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -113,13 +120,13 @@ private theorem smul_id_eq_sum (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) 
     LinearMap.restrictScalars_apply, LinearMap.toSpanSingleton_apply, LinearMap.mulLeft_apply,
     Finset.smul_sum, ContMDiffSection.smul_apply_of_normedAlgebra, mul_smul]
 
-/-- **Multiplication by a smooth family of functions is continuous on the Sobolev scale of a
-bundle.** Let `g p` be complex-valued smooth functions on `M`, depending on a parameter `p` of a
-real normed space, jointly smooth in `p` and the point of `M`. For source chart and frame data for
-`E` whose chart cutoffs `ψᵢ ∘ eᵢ` add up to `1` and whose frame cutoffs `ρᵢ` equal `1` on
-`eᵢ⁻¹(supp ψᵢ)`, and for any target chart and frame data, the extensions
-`H^s(M; E) → H^q(M; E)`, `q ≤ s`, of the multiplications of sections by `g p` depend continuously
-on `p` in the operator norm. -/
+/-- *Multiplication by a smooth family of functions is continuous on the Sobolev scale of a bundle.*
+Let $`g(p)` be complex-valued smooth functions on {lean}`M`, depending on a parameter $`p` of a real
+normed space, jointly smooth in $`p` and the point of {lean}`M`. For source chart and frame data for
+{lean}`E` whose chart cutoffs $`\psi_i \circ e_i` add up to $`1` and whose frame cutoffs $`\rho_i`
+equal $`1` on $`e_i^{-1}(\operatorname{supp}(\psi_i))`, and for any target chart and frame data, the
+extensions $`H^s(M; E) \to H^q(M; E)`, $`q \le s`, of the multiplications of sections by $`g(p)`
+depend continuously on $`p` in the operator norm. -/
 theorem continuous_sectionChartSobolevExtension_smul_id {P : Type*} [NormedAddCommGroup P]
     [NormedSpace ℝ P] {g : P → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
     (hg : ContMDiff (𝓘(ℝ, P).prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, ℂ) ∞
@@ -150,12 +157,13 @@ theorem continuous_sectionChartSobolevExtension_smul_id {P : Type*} [NormedAddCo
     (continuous_chartSobolevExtension_mulLeft hgΨ hψ hq) (t i) (ρ i) (hρ i)
     (b.coord k).toContinuousLinearMap ((t i).cutoffFrameSection (ρ i) (hρ i) (b k))
 
-/-- **Multiplications on both sides of an operator on the Sobolev scale.** For a classical
-pseudodifferential operator `P` of order `m` on sections of `E` and complex-valued smooth functions
-`f` and `g`, the extension of `s ↦ f P (g s)` to `H^r(M; E) → H^{r - m}(M; E)` is the extension of
-`P` between the extensions of the multiplications by `g` on `H^r(M; E)` and by `f` on
-`H^{r - m}(M; E)`. Here both the source and the target chart and frame data have chart cutoffs
-`ψᵢ ∘ eᵢ` adding up to `1` and frame cutoffs `ρᵢ` equal to `1` on `eᵢ⁻¹(supp ψᵢ)`. -/
+/-- *Multiplications on both sides of an operator on the Sobolev scale.* For a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` on sections of {lean}`E` and complex-valued
+smooth functions {lean}`f` and {lean}`g`, the extension of $`s \mapsto f P(g s)` to
+$`H^r(M; E) \to H^{r - m}(M; E)` is the extension of {lean}`P` between the extensions of the
+multiplications by {lean}`g` on $`H^r(M; E)` and by {lean}`f` on $`H^{r - m}(M; E)`. Here both the
+source and the target chart and frame data have chart cutoffs $`\psi_i \circ e_i` adding up to $`1`
+and frame cutoffs $`\rho_i` equal to $`1` on $`e_i^{-1}(\operatorname{supp}(\psi_i))`. -/
 theorem sectionChartSobolevExtension_smul_comp_smul_id
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯} {m : ℝ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)

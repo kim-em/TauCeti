@@ -14,97 +14,109 @@ import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Coordinates
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators with smooth kernels between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over `M`
-with model fibres `V` and `W`, and let `μ` be a measure on `M` with a smooth density in every
-chart. A **kernel** from `E` to `F` assigns to each pair of points `(x, y)` a continuous linear
-map `K(x, y) : E_y → F_x`; an operator `P : Γ(E) → Γ(F)` is the integral operator of `K` when
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector bundles
+over $`M` with model fibres $`V` and $`W`, and let $`\mu` be a measure on $`M` with a smooth density
+in every chart. A *kernel* from $`E` to $`F` assigns to each pair of points $`(x, y)` a continuous
+linear map $`K(x, y) : E_y \to F_x`; an operator $`P : \Gamma(E) \to \Gamma(F)` is the integral
+operator of $`K` when
 
-`P s (x) = ∫ K(x, y) (s y) dμ(y)`
+$`P(s)(x) = \int K(x, y)(s(y)) \, d\mu(y)`
 
-for every smooth section `s`. The fibres of `F` carry no norm, so the integral is read weakly: for
-every continuous linear functional `φ` on `F_x`,
+for every smooth section $`s`. The fibres of $`F` carry no norm, so the integral is read weakly: for
+every continuous linear functional $`\varphi` on $`F_x`,
 
-`φ (P s x) = ∫ φ (K(x, y) (s y)) dμ(y)`.
+$`\varphi(P(s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)`.
 
-This determines `P s x`, since continuous linear functionals separate the points of a fibre
-(`TauCeti.separatingDual_fiber`). The kernel is **smooth** when it is smooth in trivializations:
-for trivializations `t` of `E` and `t'` of `F` in their atlases and every `v` in the model fibre of
-`E`, the map `(x, y) ↦ t'ₓ (K(x, y) (t_y⁻¹ v))` is smooth on the product of their base sets. For a
-finite-dimensional model fibre this is smoothness of the matrix `t'ₓ ∘ K(x, y) ∘ t_y⁻¹`.
+This determines $`P(s)(x)`, since continuous linear functionals separate the points of a fibre
+({name}`TauCeti.separatingDual_fiber`). The kernel is *smooth* when it is smooth in trivializations:
+for trivializations $`t` of $`E` and $`t'` of $`F` in their atlases and every $`v` in the model
+fibre of $`E`, the map $`(x, y) \mapsto t'_x (K(x, y) (t_y^{-1} v))` is smooth on the product of
+their base sets. For a finite-dimensional model fibre this is smoothness of the matrix
+$`t'_x \circ K(x, y) \circ t_y^{-1}`.
 
-This file shows that the integral operators with smooth compactly supported kernels are operators
-of order `-∞` between the bundles (`TauCeti.sectionSmoothingPseudodifferentialOperators`), and
-that conversely every operator of order `-∞` between bundles with finite-dimensional fibres, once
-localized by compactly supported cutoffs, is of this form, on any manifold of positive dimension,
-as in Hörmander (III, §18.1). On a compact manifold the cutoffs can be `1`. These are the bundle
-versions of `TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral`,
-`TauCeti.exists_contMDiff_forall_mul_apply_mul_eq_integral_of_hasCompactSupport` and
-`TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_exists_apply_eq_integral` for
+This file shows that the integral operators with smooth compactly supported kernels are operators of
+order $`-\infty` between the bundles ({name}`TauCeti.sectionSmoothingPseudodifferentialOperators`),
+and that conversely every operator of order $`-\infty` between bundles with finite-dimensional
+fibres, once localized by compactly supported cutoffs, is of this form, on any manifold of positive
+dimension, as in Hörmander (III, §18.1). On a compact manifold the cutoffs can be $`1`. These are
+the bundle versions of
+{name}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral`,
+{name}`TauCeti.exists_contMDiff_forall_mul_apply_mul_eq_integral_of_hasCompactSupport` and
+{name}`TauCeti.mem_smoothingPseudodifferentialOperators_iff_forall_exists_apply_eq_integral` for
 operators on functions. Integral operators with smooth kernels are the remainders of the
 pseudodifferential calculus between bundles, and the finite-rank operators of elliptic theory, such
 as the projections onto spans of finitely many smooth sections, can be written in this form.
 
-* `TauCeti.isSectionProperlySupported_of_forall_apply_eq_integral`: an operator with a compactly
-  supported kernel is properly supported. If `K` vanishes off a compact set `C ⊆ M × M`, the
-  outputs are supported in the first projection of `C`, and the operator only sees its input on
-  the second projection. No smoothness and no density are needed here.
-* `TauCeti.sectionEntry_apply_eq_integral`: the matrix entry `f ↦ χ ℓ(t' (P (f ψ t⁻¹ v)))` of an
-  integral operator (`TauCeti.sectionEntry`) is the scalar integral operator with kernel
-  `χ(x) ψ(y) ℓ(t'ₓ (K(x, y) (t_y⁻¹ v)))`, a smooth compactly supported function on `M × M` when `K`
-  is smooth and compactly supported.
-* `TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_integral`:
-  **an operator with a smooth compactly supported kernel has order `-∞`.** Its entries are scalar
-  integral operators with smooth compactly supported kernels, hence of order `-∞` on `M`, and an
-  operator between bundles has order `-∞` exactly when it is properly supported and all its
-  entries do (`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_sectionEntry`).
-* `TauCeti.exists_forall_smul_apply_smul_eq_integral_of_hasCompactSupport`: **conversely, an
-  operator `P` of order `-∞` between compactly supported smooth cutoffs `f` and `g` has a smooth
-  compactly supported kernel**, on a manifold of positive dimension that need not be compact, for a
-  measure, finite on compact sets, with smooth nonvanishing chart densities. Finitely many cut-off
-  frames `ψᵢ tᵢ⁻¹ bⱼ` of `E` and `ψ'ₖ t'ₖ⁻¹ b'ₗ` of `F`, with coefficients `ρᵢ bⱼ*(tᵢ ·)` and
-  `ρ'ₖ b'ₗ*(t'ₖ ·)`, expand the sections of `E` on the support of `g` and those of `F` on the
-  support of `f` (`IsCompact.exists_sum_sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`). The
-  entries `Qᵢⱼₖₗ` of `P` in these frames have order `-∞`, so `u ↦ f · Qᵢⱼₖₗ (g u)` has a smooth
-  compactly supported kernel `kᵢⱼₖₗ` by the scalar theorem, and
-  `K(x, y) = ∑ ρᵢ(y) ψ'ₖ(x) kᵢⱼₖₗ(x, y) bⱼ*(tᵢ ·) t'ₖ⁻¹ b'ₗ`. Each term is smooth in any pair of
-  trivializations, because the coordinate changes are smooth on the overlaps of the base sets and
-  the cutoffs vanish off them.
-* `TauCeti.exists_forall_apply_eq_integral_of_mem_sectionSmoothingPseudodifferentialOperators`:
-  on a compact manifold of positive dimension, an operator of order `-∞` has a smooth kernel; the
-  case `f = g = 1` of the previous statement.
-* `TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_forall_exists_apply_eq_integral`:
-  the operators of order `-∞` between bundles are exactly the properly supported operators `P` all
-  of whose localizations `s ↦ f · P (g s)`, by compactly supported smooth functions `f` and `g`,
-  have smooth compactly supported kernels. The converse direction holds entrywise: the entries of
-  `s ↦ f · P (g s)` are the localizations of the entries of `P`
-  (`TauCeti.sectionEntry_smul_comp_smul`), and order `-∞` on functions is decided by such
-  localizations (`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport`).
-* `TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_exists_forall_apply_eq_integral`:
-  on a compact manifold, the operators of order `-∞` are the integral operators with smooth
+* {forward}`TauCeti.isSectionProperlySupported_of_forall_apply_eq_integral`: an operator with a
+  compactly supported kernel is properly supported. If $`K` vanishes off a compact set
+  $`C \subseteq M \times M`, the outputs are supported in the first projection of $`C`, and the
+  operator only sees its input on the second projection. No smoothness and no density are needed
+  here.
+* {forward}`TauCeti.sectionEntry_apply_eq_integral`: the matrix entry
+  $`f \mapsto \chi \, \ell(t'(P(f \psi t^{-1} v)))` of an integral operator
+  ({name}`TauCeti.sectionEntry`) is the scalar integral operator with kernel
+  $`\chi(x) \psi(y) \mathcal{l}(t'_x (K(x, y) (t_y^{-1} v)))`, a smooth compactly supported function
+  on $`M \times M` when $`K` is smooth and compactly supported.
+* {forward}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_integral`:
+  *an operator with a smooth compactly supported kernel has order $`-\infty`.* Its entries are
+  scalar integral operators with smooth compactly supported kernels, hence of order $`-\infty` on
+  $`M`, and an operator between bundles has order $`-\infty` exactly when it is properly supported
+  and all its entries do
+  ({name}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_sectionEntry`).
+* {forward}`TauCeti.exists_forall_smul_apply_smul_eq_integral_of_hasCompactSupport`: *conversely, an
+  operator $`P` of order $`-\infty` between compactly supported smooth cutoffs $`f` and $`g` has a
+  smooth compactly supported kernel*, on a manifold of positive dimension that need not be compact,
+  for a measure, finite on compact sets, with smooth nonvanishing chart densities. Finitely many
+  cut-off frames $`\psi_i t_i^{-1} b_j` of $`E` and $`\psi'_k {t'_k}^{-1} b'_l` of $`F`, with
+  coefficients $`\rho_i(b_j)\cdot(t_i \cdot)` and $`\rho'_k(b'_l)\cdot(t'_k \cdot)`, expand the
+  sections of $`E` on the support of $`g` and those of $`F` on the support of $`f`
+  ({name}`IsCompact.exists_sum_sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`). The entries
+  $`Q_{ijkl}` of $`P` in these frames have order $`-\infty`, so $`u \mapsto f \cdot Q_{ijkl}(g u)`
+  has a smooth compactly supported kernel $`k_{ijkl}` by the scalar theorem, and
+  $`K(x, y) = \sum \rho_i(y) \psi'_k(x) k_{ijkl}(x, y) b_j^*(t_i \cdot) {t'_k}^{-1} b'_l`. Each term
+  is smooth in any pair of trivializations, because the coordinate changes are smooth on the
+  overlaps of the base sets and the cutoffs vanish off them.
+* {forward}`TauCeti.exists_forall_apply_eq_integral_of_mem_sectionSmoothingPseudodifferentialOperators`:
+  on a compact manifold of positive dimension, an operator of order $`-\infty` has a smooth kernel;
+  the case $`f = g = 1` of the previous statement.
+* {forward}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_forall_exists_apply_eq_integral`:
+  the operators of order $`-\infty` between bundles are exactly the properly supported operators
+  $`P` all of whose localizations $`s \mapsto f \cdot P(g s)`, by compactly supported smooth
+  functions $`f` and $`g`, have smooth compactly supported kernels. The converse direction holds
+  entrywise: the entries of $`s \mapsto f \cdot P(g s)` are the localizations of the entries of $`P`
+  ({name}`TauCeti.sectionEntry_smul_comp_smul`), and order $`-\infty` on functions is decided by
+  such localizations
+  ({name}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_hasCompactSupport`).
+* {forward}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_exists_forall_apply_eq_integral`:
+  on a compact manifold, the operators of order $`-\infty` are the integral operators with smooth
   kernels.
-* `TauCeti.sectionSmoothKernelOperator`: the integral operator of a kernel `K` that is smooth in
-  trivializations and vanishes off a compact set, against a measure finite on compact sets, as a
-  linear map from the smooth sections of `E` to those of `F`, for a finite-dimensional model fibre
-  of `E` and a complete model fibre of `F`. Its value at `x` is the vector of `F_x` with coordinates
-  `∫ tₓ (K(x, y) (s y)) dμ(y)` in the preferred trivialization `t` of `F` at `x`, so that every
-  continuous linear map `L` from `F_x` to a Banach space takes it to `∫ L (K(x, y) (s y)) dμ(y)`
-  (`TauCeti.sectionSmoothKernelOperator_apply`). These values form a smooth section: near a point
-  the integrand is smooth in `(x, y)`, read in the trivialization of `E` at `y`, and vanishes for
-  `y` off a compact set. With smooth chart densities the operator has order `-∞`
-  (`TauCeti.sectionSmoothKernelOperator_mem_sectionSmoothingPseudodifferentialOperators`), and
-  every operator whose values are given weakly by these integrals is equal to it
-  (`TauCeti.eq_sectionSmoothKernelOperator_of_forall_apply_eq_integral`). This is the bundle form
-  of `TauCeti.smoothKernelOperator`.
+* {forward}`TauCeti.sectionSmoothKernelOperator`: the integral operator of a kernel $`K` that is
+  smooth in trivializations and vanishes off a compact set, against a measure finite on compact
+  sets, as a linear map from the smooth sections of $`E` to those of $`F`, for a finite-dimensional
+  model fibre of $`E` and a complete model fibre of $`F`. Its value at $`x` is the vector of $`F_x`
+  with coordinates $`\int t_x(K(x, y)(s(y))) \, d\mu(y)` in the preferred trivialization $`t` of
+  $`F` at $`x`, so that every continuous linear map $`L` from $`F_x` to a Banach space takes it to
+  $`\int L(K(x, y)(s(y))) \, d\mu(y)` ({forward}`TauCeti.sectionSmoothKernelOperator_apply`). These
+  values form a smooth section: near a point the integrand is smooth in $`(x, y)`, read in the
+  trivialization of $`E` at $`y`, and vanishes for $`y` off a compact set. With smooth chart
+  densities the operator has order $`-\infty`
+  ({forward}`TauCeti.sectionSmoothKernelOperator_mem_sectionSmoothingPseudodifferentialOperators`),
+  and every operator whose values are given weakly by these integrals is equal to it
+  ({forward}`TauCeti.eq_sectionSmoothKernelOperator_of_forall_apply_eq_integral`). This is the
+  bundle form of {name}`TauCeti.smoothKernelOperator`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (the operators
-  of order `-∞` are those with smooth kernels).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (the operators
+  of order $`-\infty` are those with smooth kernels).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -128,10 +140,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [MeasurableSpace M] {μ : Measure M} {K : ∀ x y : M, E y →L[ℂ] F x}
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
 
-/-- **Operators with compactly supported kernels between bundles are properly supported.** If
-`φ (P s x) = ∫ φ (K(x, y) (s y)) dμ(y)` for every continuous linear functional `φ` on `F_x`, for a
-kernel `K` vanishing off a compact set `C ⊆ M × M`, then `P s` is supported in the first projection
-of `C`, and `P s` vanishes as soon as `s` vanishes on the second projection. -/
+/-- *Operators with compactly supported kernels between bundles are properly supported.* If
+$`\varphi(P(s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)` for every continuous linear functional
+$`\varphi` on $`F_x`, for a kernel {lean}`K` vanishing off a compact set $`C \subseteq M \times M`,
+then $`P(s)` is supported in the first projection of $`C`, and $`P(s)` vanishes as soon as $`s`
+vanishes on the second projection. -/
 theorem isSectionProperlySupported_of_forall_apply_eq_integral
     (hKc : ∃ C : Set (M × M), IsCompact C ∧ ∀ x y, (x, y) ∉ C → K x y = 0)
     (hP : ∀ s x (φ : F x →L[ℂ] ℂ), φ (P s x) = ∫ y, φ (K x y (s y)) ∂μ) :
@@ -170,9 +183,9 @@ omit [T2Space M] [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [∀ x, Module
   [VectorBundle ℝ W F] [MeasurableSpace M] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
 include hψ hχ in
-/-- The kernel `(x, y) ↦ χ(x) ψ(y) ℓ(t'ₓ (K(x, y) (t_y⁻¹ v)))` of a matrix entry of an integral
-operator between bundles is smooth on `M × M` when `K` is smooth in the trivializations `t` and
-`t'`. -/
+/-- The kernel $`(x, y) \mapsto \chi(x) \psi(y) \mathcal{l}(t'_x (K(x, y) (t_y^{-1} v)))` of a
+matrix entry of an integral operator between bundles is smooth on $`M \times M` when {lean}`K` is
+smooth in the trivializations {lean}`t` and {lean}`t'`. -/
 private theorem contMDiff_entryKernel
     (hK : ContMDiffOn (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, W) ∞
       (fun p : M × M ↦ t'.continuousLinearMapAt ℂ p.1 (K p.1 p.2 (t.symmL ℂ p.2 v)))
@@ -188,10 +201,11 @@ private theorem contMDiff_entryKernel
     ((tsupport_snd_smul_fst_subset ψ χ).trans (prod_mono hχ hψ))
 
 omit [T2Space M] in
-/-- **The entries of an integral operator between bundles.** If `P` is the integral operator of a
-kernel `K`, in the sense that `φ (P s x) = ∫ φ (K(x, y) (s y)) dμ(y)` for every continuous linear
-functional `φ` on `F_x`, then its matrix entry `f ↦ χ ℓ(t' (P (f ψ t⁻¹ v)))` is the scalar integral
-operator with kernel `χ(x) ψ(y) ℓ(t'ₓ (K(x, y) (t_y⁻¹ v)))`. -/
+/-- *The entries of an integral operator between bundles.* If {lean}`P` is the integral operator of
+a kernel {lean}`K`, in the sense that $`\varphi(P(s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)`
+for every continuous linear functional $`\varphi` on $`F_x`, then its matrix entry
+$`f \mapsto \chi \, \ell(t'(P(f \psi t^{-1} v)))` is the scalar integral operator with kernel
+$`\chi(x) \psi(y) \mathcal{l}(t'_x (K(x, y) (t_y^{-1} v)))`. -/
 theorem sectionEntry_apply_eq_integral
     (hP : ∀ s x (φ : F x →L[ℂ] ℂ), φ (P s x) = ∫ y, φ (K x y (s y)) ∂μ)
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) (x : M) :
@@ -213,22 +227,23 @@ omit [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [∀ x, Module ℝ (F x)] 
   [MeasurableSpace M] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
 /-- The kernel of a matrix entry of an integral operator between bundles has compact support when
-`K` vanishes off a compact set. -/
+{lean}`K` vanishes off a compact set. -/
 private theorem hasCompactSupport_entryKernel {C : Set (M × M)} (hC : IsCompact C)
     (hK : ∀ x y, (x, y) ∉ C → K x y = 0) :
     HasCompactSupport fun p : M × M ↦
       (ψ p.2 • χ p.1) • ℓ (t'.continuousLinearMapAt ℂ p.1 (K p.1 p.2 (t.symmL ℂ p.2 v))) :=
   HasCompactSupport.intro hC fun p hp ↦ by simp [hK p.1 p.2 hp]
 
-/-- **Operators with smooth kernels between bundles have order `-∞`.** Let `μ` be a measure on `M`
-with a smooth density `ρ` in every chart `e` of the maximal atlas, in the sense that
-`∫ f dμ = ∫_{e.target} ρ(y) f(e⁻¹ y) dy` for continuous compactly supported functions `f`
-supported in the chart source. Let `K(x, y) : E_y → F_x` be a kernel that vanishes off a compact
-subset of `M × M` and is smooth in trivializations: for trivializations `t` of `E` and `t'` of `F`
-in their atlases and every `v`, `(x, y) ↦ t'ₓ (K(x, y) (t_y⁻¹ v))` is smooth on the product of their
-base sets. If
-`P` is the integral operator of `K`, that is, `φ (P s x) = ∫ φ (K(x, y) (s y)) dμ(y)` for every
-smooth section `s` and every continuous linear functional `φ` on `F_x`, then `P` has order `-∞`. -/
+/-- *Operators with smooth kernels between bundles have order $`-\infty`.* Let {lean}`μ` be a
+measure on {lean}`M` with a smooth density $`\rho` in every chart $`e` of the maximal atlas, in the
+sense that $`\int f \, d\mu = \int_{\operatorname{target}(e)} \rho(y) f(e^{-1}(y)) \, dy` for
+continuous compactly supported functions $`f` supported in the chart source. Let
+$`K(x, y) : E_y \to F_x` be a kernel that vanishes off a compact subset of $`M \times M` and is
+smooth in trivializations: for trivializations {lean}`t` of {lean}`E` and $`t'` of {lean}`F` in
+their atlases and every $`v`, $`(x, y) \mapsto t'_x (K(x, y) (t_y^{-1} v))` is smooth on the product
+of their base sets. If {lean}`P` is the integral operator of {lean}`K`, that is,
+$`\varphi(P(s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)` for every smooth section $`s` and every
+continuous linear functional $`\varphi` on $`F_x`, then {lean}`P` has order $`-\infty`. -/
 theorem mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_integral
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
       e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M →
@@ -253,15 +268,16 @@ theorem mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_integ
     (hasCompactSupport_entryKernel t ψ v t' χ ℓ hC hKC)
     (sectionEntry_apply_eq_integral t ψ hψ v t' χ hχ ℓ hP)
 
-/-! ### Operators of order `-∞` have smooth kernels -/
+/-! ### Operators of order $`-\infty` have smooth kernels -/
 
 section Kernel
 
 omit [T2Space M] [MeasurableSpace M] in
 include hψ hχ in
-/-- A term `(x, y) ↦ ψ(y) χ(x) k(x, y) ℓ(t_y e) t'ₓ⁻¹ w` of the kernel of an operator of order
-`-∞`, read in trivializations `T` of `E` and `T'` of `F`, is smooth on the product of their base
-sets, for a smooth function `k` on `M × M`. -/
+/-- A term $`(x, y) \mapsto \psi(y) \chi(x) k(x, y) \ell(t_y e) {t'_x}^{-1} w` of the kernel of an
+operator of order $`-\infty`, read in trivializations {lean}`T` of {lean}`E` and {lean}`T'` of
+{lean}`F`, is smooth on the product of their base sets, for a smooth function {lean}`k` on
+$`M \times M`. -/
 private theorem contMDiffOn_frameKernelTerm (T : Trivialization V (π V E))
     [MemTrivializationAtlas T] (T' : Trivialization W (π W F)) [MemTrivializationAtlas T']
     (v : V) {k : M × M → ℂ}
@@ -310,10 +326,12 @@ variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] {ι κ : Type*} [Fi
   (hψ' : ∀ k, tsupport (ψ' k) ⊆ (trivializationAt W F (c' k)).baseSet)
   (kk : ι → Fin (Module.finrank ℂ V) → κ → Fin (Module.finrank ℂ W) → M × M → ℂ)
 
-/-- The kernel `(x, y) ↦ ∑ ρᵢ(y) ψ'ₖ(x) kᵢⱼₖₗ(x, y) bⱼ*(tᵢ ·) t'ₖ⁻¹ b'ₗ` assembled from scalar
-kernels `kᵢⱼₖₗ` and cut-off frames, for bases `(bⱼ)` of `V` and `(b'ₗ)` of `W` and the preferred
-trivializations `tᵢ` of `E` at `cᵢ` and `t'ₖ` of `F` at `c'ₖ`. It is read through the preferred
-trivialization of `F` at `x`, so that it is a continuous linear map `E_y → F_x`. -/
+/-- The kernel
+$`(x, y) \mapsto \sum \rho_i(y) \psi'_k(x) k_{ijkl}(x, y) b_j^*(t_i \cdot) {t'_k}^{-1} b'_l`
+assembled from scalar kernels $`k_{ijkl}` and cut-off frames, for bases $`(b_j)` of {lean}`V` and
+$`(b'_l)` of {lean}`W` and the preferred trivializations $`t_i` of {lean}`E` at $`c_i` and $`t'_k`
+of {lean}`F` at $`c'_k`. It is read through the preferred trivialization of {lean}`F` at {lean}`x`,
+so that it is a continuous linear map $`E_y \to F_x`. -/
 private noncomputable def frameKernel (x y : M) : E y →L[ℂ] F x :=
   ((trivializationAt W F x).symmL ℂ x).comp (∑ k, ∑ l, ∑ i, ∑ j,
     ((ρ i y • ψ' k x) • kk i j k l (x, y)) •
@@ -375,8 +393,8 @@ omit [T2Space M] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
 include hρ in
 /-- The integral of the kernel assembled from smooth compactly supported scalar kernels against a
-smooth section `s`, paired with a functional `φ`, splits into the integrals of the scalar kernels
-against the cut-off frame coefficients of `s`. -/
+smooth section {lean}`s`, paired with a functional {lean}`φ`, splits into the integrals of the
+scalar kernels against the cut-off frame coefficients of {lean}`s`. -/
 private theorem integral_frameKernel [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
     (hkk : ∀ i j k l,
       ContMDiff (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, ℂ) ∞ (kk i j k l))
@@ -418,16 +436,17 @@ private theorem integral_frameKernel [OpensMeasurableSpace M] [IsFiniteMeasureOn
 
 end FrameKernel
 
-/-- **An operator of order `-∞` between bundles, between compactly supported cutoffs, has a smooth
-kernel.** Let `M` be a manifold modelled on `ℝⁿ`, `n ≠ 0`, not necessarily compact, let `E` and
-`F` have finite-dimensional fibres, and let `μ` be a measure on `M`, finite on compact sets, with a
-smooth nonvanishing density in every chart. If `P : Γ(E) → Γ(F)` has order `-∞` and `f`, `g` are
-compactly supported smooth functions, then `s ↦ f · P (g s)` is the integral operator of a kernel
-`K(x, y) : E_y → F_x` which vanishes off a compact subset of `M × M` and is smooth in
-trivializations: `φ (f(x) P (g s) (x)) = ∫ φ (K(x, y) (s y)) dμ(y)` for every smooth section `s`
-and every continuous linear functional `φ` on `F_x`, and `(x, y) ↦ t'ₓ (K(x, y) (t_y⁻¹ v))` is
-smooth on the product of the base sets of trivializations `t` of `E` and `t'` of `F` in their
-atlases. -/
+/-- *An operator of order $`-\infty` between bundles, between compactly supported cutoffs, has a
+smooth kernel.* Let {lean}`M` be a manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, not necessarily
+compact, let {lean}`E` and {lean}`F` have finite-dimensional fibres, and let {lean}`μ` be a measure
+on {lean}`M`, finite on compact sets, with a smooth nonvanishing density in every chart. If
+$`P : \Gamma(E) \to \Gamma(F)` has order $`-\infty` and {lean}`f`, {lean}`g` are compactly supported
+smooth functions, then $`s \mapsto f \cdot P(g s)` is the integral operator of a kernel
+$`K(x, y) : E_y \to F_x` which vanishes off a compact subset of $`M \times M` and is smooth in
+trivializations: $`\varphi(f(x) P(g s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)` for every
+smooth section $`s` and every continuous linear functional $`\varphi` on $`F_x`, and
+$`(x, y) \mapsto t'_x (K(x, y) (t_y^{-1} v))` is smooth on the product of the base sets of
+trivializations $`t` of {lean}`E` and $`t'` of {lean}`F` in their atlases. -/
 theorem exists_forall_smul_apply_smul_eq_integral_of_hasCompactSupport
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [NeZero n] [OpensMeasurableSpace M]
     [IsFiniteMeasureOnCompacts μ] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
@@ -495,13 +514,15 @@ theorem exists_forall_smul_apply_smul_eq_integral_of_hasCompactSupport
   rw [← sectionEntry_apply_eq_cutoffFrameCoeff]
   ring
 
-/-- **Operators of order `-∞` between bundles on a compact manifold have smooth kernels.** Let `M`
-be compact of positive dimension, let `E` and `F` have finite-dimensional fibres, and let `μ` be a
-measure on `M` with a smooth nonvanishing density in every chart. Every operator `P : Γ(E) → Γ(F)`
-of order `-∞` is the integral operator of a kernel `K(x, y) : E_y → F_x` which is smooth in
-trivializations: `φ (P s x) = ∫ φ (K(x, y) (s y)) dμ(y)` for every smooth section `s` and every
-continuous linear functional `φ` on `F_x`, and `(x, y) ↦ t'ₓ (K(x, y) (t_y⁻¹ v))` is smooth on the
-product of the base sets of trivializations `t` of `E` and `t'` of `F` in their atlases. -/
+/-- *Operators of order $`-\infty` between bundles on a compact manifold have smooth kernels.* Let
+{lean}`M` be compact of positive dimension, let {lean}`E` and {lean}`F` have finite-dimensional
+fibres, and let {lean}`μ` be a measure on {lean}`M` with a smooth nonvanishing density in every
+chart. Every operator $`P : \Gamma(E) \to \Gamma(F)` of order $`-\infty` is the integral operator of
+a kernel $`K(x, y) : E_y \to F_x` which is smooth in trivializations:
+$`\varphi(P(s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)` for every smooth section $`s` and every
+continuous linear functional $`\varphi` on $`F_x`, and $`(x, y) \mapsto t'_x (K(x, y) (t_y^{-1} v))`
+is smooth on the product of the base sets of trivializations $`t` of {lean}`E` and $`t'` of
+{lean}`F` in their atlases. -/
 theorem exists_forall_apply_eq_integral_of_mem_sectionSmoothingPseudodifferentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [NeZero n] [OpensMeasurableSpace M]
     [IsFiniteMeasureOnCompacts μ] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
@@ -523,13 +544,14 @@ theorem exists_forall_apply_eq_integral_of_mem_sectionSmoothingPseudodifferentia
     (f := 1) (g := 1) (.of_compactSpace _) (.of_compactSpace _)
   exact ⟨K, hK, fun s x φ ↦ by simpa using hKs s x φ⟩
 
-/-- **The operators of order `-∞` between bundles are the properly supported operators with smooth
-kernels.** Let `M` be a manifold modelled on `ℝⁿ`, `n ≠ 0`, not necessarily compact, let `E` and
-`F` have finite-dimensional fibres, and let `μ` be a measure on `M`, finite on compact sets, with a
-smooth nonvanishing density in every chart. An operator `P : Γ(E) → Γ(F)` has order `-∞` exactly
-when it is properly supported and, for all compactly supported smooth functions `f` and `g`, the
-operator `s ↦ f · P (g s)` is the integral operator of a kernel `K(x, y) : E_y → F_x` which
-vanishes off a compact subset of `M × M` and is smooth in trivializations. -/
+/-- *The operators of order $`-\infty` between bundles are the properly supported operators with
+smooth kernels.* Let {lean}`M` be a manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, not
+necessarily compact, let {lean}`E` and {lean}`F` have finite-dimensional fibres, and let {lean}`μ`
+be a measure on {lean}`M`, finite on compact sets, with a smooth nonvanishing density in every
+chart. An operator $`P : \Gamma(E) \to \Gamma(F)` has order $`-\infty` exactly when it is properly
+supported and, for all compactly supported smooth functions $`f` and $`g`, the operator
+$`s \mapsto f \cdot P(g s)` is the integral operator of a kernel $`K(x, y) : E_y \to F_x` which
+vanishes off a compact subset of $`M \times M` and is smooth in trivializations. -/
 theorem mem_sectionSmoothingPseudodifferentialOperators_iff_forall_exists_apply_eq_integral
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [NeZero n] [OpensMeasurableSpace M]
     [IsFiniteMeasureOnCompacts μ] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
@@ -564,12 +586,13 @@ theorem mem_sectionSmoothingPseudodifferentialOperators_iff_forall_exists_apply_
     t ψ hψ v t' χ hχ ℓ
   simpa using hKs s x φ
 
-/-- **On a compact manifold, the operators of order `-∞` between bundles are the integral operators
-with smooth kernels.** Let `M` be compact of positive dimension, let `E` and `F` have
-finite-dimensional fibres, and let `μ` be a measure on `M` with a smooth nonvanishing density in
-every chart. An operator `P : Γ(E) → Γ(F)` has order `-∞` exactly when there is a kernel
-`K(x, y) : E_y → F_x`, smooth in trivializations, with `φ (P s x) = ∫ φ (K(x, y) (s y)) dμ(y)` for
-every smooth section `s` and every continuous linear functional `φ` on `F_x`. -/
+/-- *On a compact manifold, the operators of order $`-\infty` between bundles are the integral
+operators with smooth kernels.* Let {lean}`M` be compact of positive dimension, let {lean}`E` and
+{lean}`F` have finite-dimensional fibres, and let {lean}`μ` be a measure on {lean}`M` with a smooth
+nonvanishing density in every chart. An operator $`P : \Gamma(E) \to \Gamma(F)` has order $`-\infty`
+exactly when there is a kernel $`K(x, y) : E_y \to F_x`, smooth in trivializations, with
+$`\varphi(P(s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)` for every smooth section $`s` and every
+continuous linear functional $`\varphi` on $`F_x`. -/
 theorem mem_sectionSmoothingPseudodifferentialOperators_iff_exists_forall_apply_eq_integral
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpace M] [NeZero n] [OpensMeasurableSpace M]
     [IsFiniteMeasureOnCompacts μ] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
@@ -601,9 +624,9 @@ variable [FiniteDimensional ℂ V]
 omit [T2Space M] [MeasurableSpace M] [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E]
   [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- A kernel smooth in trivializations, applied to a smooth section `s` and read in a
-trivialization `t'` of `F`, is smooth near every point `(x₀, y₀)` with `x₀` in the base set of
-`t'`. -/
+/-- A kernel smooth in trivializations, applied to a smooth section {lean}`s` and read in a
+trivialization {lean}`t'` of {lean}`F`, is smooth near every point $`(x_0, y_0)` with {lean}`x₀` in
+the base set of {lean}`t'`. -/
 private theorem contMDiffAt_continuousLinearMapAt_kernel_apply
     (hK : ∀ (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
       (t' : Trivialization W (π W F)) [MemTrivializationAtlas t'] (v : V),
@@ -639,7 +662,8 @@ omit [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [∀ x, Module ℝ (F x)] 
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
 /-- Against a measure finite on compact sets, a kernel smooth in trivializations and vanishing off a
-compact set, applied to a smooth section and read in a trivialization of `F`, is integrable. -/
+compact set, applied to a smooth section and read in a trivialization of {lean}`F`, is integrable.
+-/
 private theorem integrable_continuousLinearMapAt_kernel_apply
     (hK : ∀ (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
       (t' : Trivialization W (π W F)) [MemTrivializationAtlas t'] (v : V),
@@ -657,8 +681,9 @@ private theorem integrable_continuousLinearMapAt_kernel_apply
   refine HasCompactSupport.intro (hC.image continuous_snd) fun y hy ↦ ?_
   rw [hKC x y fun h ↦ hy ⟨_, h, rfl⟩, zero_apply, map_zero]
 
-/-- The value at `x` of the integral operator of `K` on `s`: the vector of `F_x` whose coordinates
-in the preferred trivialization of `F` at `x` are `∫ tₓ (K(x, y) (s y)) dμ(y)`. -/
+/-- The value at {lean}`x` of the integral operator of {lean}`K` on {lean}`s`: the vector of $`F_x`
+whose coordinates in the preferred trivialization of {lean}`F` at {lean}`x` are
+$`\int t_x(K(x, y)(s(y))) \, d\mu(y)`. -/
 private noncomputable def kernelIntegral (μ : Measure M) (K : ∀ x y : M, E y →L[ℂ] F x)
     (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (x : M) : F x :=
   (trivializationAt W F x).symmL ℂ x
@@ -667,8 +692,8 @@ private noncomputable def kernelIntegral (μ : Measure M) (K : ∀ x y : M, E y 
 omit [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- A continuous linear map `L` on `F_x` takes the value of the integral operator to
-`∫ L (K(x, y) (s y)) dμ(y)`. -/
+/-- A continuous linear map {lean}`L` on $`F_x` takes the value of the integral operator to
+$`\int L(K(x, y)(s(y))) \, d\mu(y)`. -/
 private theorem map_kernelIntegral [CompleteSpace W]
     (hK : ∀ (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
       (t' : Trivialization W (π W F)) [MemTrivializationAtlas t'] (v : V),
@@ -690,7 +715,8 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 omit [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- The values of the integral operator of `K` on `s` form a smooth section of `F`. -/
+/-- The values of the integral operator of {lean}`K` on {lean}`s` form a smooth section of
+{lean}`F`. -/
 private theorem contMDiff_kernelIntegral [CompleteSpace W]
     (hK : ∀ (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
       (t' : Trivialization W (π W F)) [MemTrivializationAtlas t'] (v : V),
@@ -720,14 +746,15 @@ private theorem contMDiff_kernelIntegral [CompleteSpace W]
 
 variable [CompleteSpace W]
 
-/-- **The integral operator of a smooth kernel between bundles.** For a measure `μ` that is finite
-on compact sets and a kernel `K(x, y) : E_y → F_x` that vanishes off a compact subset of `M × M`
-and is smooth in trivializations, the operator `s ↦ (x ↦ ∫ K(x, y) (s y) dμ(y))` from the smooth
-sections of `E` to those of `F`. The fibres of `F` carry no norm, so the integral is read weakly
-(`TauCeti.sectionSmoothKernelOperator_apply`): `L (P s x) = ∫ L (K(x, y) (s y)) dμ(y)` for every
-continuous linear map `L` from `F_x` to a Banach space. When `μ` has smooth chart densities the
-operator has order `-∞`
-(`TauCeti.sectionSmoothKernelOperator_mem_sectionSmoothingPseudodifferentialOperators`). -/
+/-- *The integral operator of a smooth kernel between bundles.* For a measure {lean}`μ` that is
+finite on compact sets and a kernel $`K(x, y) : E_y \to F_x` that vanishes off a compact subset of
+$`M \times M` and is smooth in trivializations, the operator
+$`s \mapsto (x \mapsto \int K(x, y)(s(y)) \, d\mu(y))` from the smooth sections of {lean}`E` to
+those of {lean}`F`. The fibres of {lean}`F` carry no norm, so the integral is read weakly
+({forward}`TauCeti.sectionSmoothKernelOperator_apply`):
+$`L(P(s)(x)) = \int L(K(x, y)(s(y))) \, d\mu(y)` for every continuous linear map $`L` from $`F_x` to
+a Banach space. When {lean}`μ` has smooth chart densities the operator has order $`-\infty`
+({forward}`TauCeti.sectionSmoothKernelOperator_mem_sectionSmoothingPseudodifferentialOperators`). -/
 noncomputable def sectionSmoothKernelOperator (μ : Measure M) [IsFiniteMeasureOnCompacts μ]
     (K : ∀ x y : M, E y →L[ℂ] F x)
     (hK : ∀ (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -754,7 +781,8 @@ noncomputable def sectionSmoothKernelOperator (μ : Measure M) [IsFiniteMeasureO
 omit [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
 /-- The value of the integral operator of a smooth kernel, read through any continuous linear map
-`L` from the fibre `F_x` to a Banach space: `L (P s x) = ∫ L (K(x, y) (s y)) dμ(y)`. -/
+{lean}`L` from the fibre $`F_x` to a Banach space: $`L(P(s)(x)) = \int L(K(x, y)(s(y))) \, d\mu(y)`.
+-/
 @[simp]
 theorem sectionSmoothKernelOperator_apply (μ : Measure M) [IsFiniteMeasureOnCompacts μ]
     (K : ∀ x y : M, E y →L[ℂ] F x)
@@ -771,9 +799,10 @@ theorem sectionSmoothKernelOperator_apply (μ : Measure M) [IsFiniteMeasureOnCom
 
 omit [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- An operator whose values are given weakly by the integrals of a smooth kernel `K`, in the sense
-`φ (P s x) = ∫ φ (K(x, y) (s y)) dμ(y)` for every continuous linear functional `φ` on `F_x`, is the
-integral operator of `K`: continuous linear functionals separate the points of a fibre. -/
+/-- An operator whose values are given weakly by the integrals of a smooth kernel {lean}`K`, in the
+sense $`\varphi(P(s)(x)) = \int \varphi(K(x, y)(s(y))) \, d\mu(y)` for every continuous linear
+functional $`\varphi` on $`F_x`, is the integral operator of {lean}`K`: continuous linear
+functionals separate the points of a fibre. -/
 theorem eq_sectionSmoothKernelOperator_of_forall_apply_eq_integral (μ : Measure M)
     [IsFiniteMeasureOnCompacts μ] (K : ∀ x y : M, E y →L[ℂ] F x)
     (hK : ∀ (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -790,8 +819,8 @@ theorem eq_sectionSmoothKernelOperator_of_forall_apply_eq_integral (μ : Measure
   refine (SeparatingDual.eq_iff_forall_dual_eq (R := ℂ)).2 fun φ ↦ ?_
   rw [hP, sectionSmoothKernelOperator_apply]
 
-/-- **The integral operator of a smooth kernel between bundles has order `-∞`**, for a measure
-`μ`, finite on compact sets, with a smooth density in every chart. -/
+/-- *The integral operator of a smooth kernel between bundles has order $`-\infty`*, for a measure
+{lean}`μ`, finite on compact sets, with a smooth density in every chart. -/
 theorem sectionSmoothKernelOperator_mem_sectionSmoothingPseudodifferentialOperators
     (μ : Measure M) [IsFiniteMeasureOnCompacts μ]
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),

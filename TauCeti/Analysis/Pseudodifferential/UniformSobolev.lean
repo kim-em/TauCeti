@@ -11,59 +11,66 @@ public import TauCeti.Analysis.Pseudodifferential.Sobolev
 public import TauCeti.Analysis.Sobolev.BesselPotential.Extension
 import TauCeti.Analysis.Pseudodifferential.Frequency.BesselConjugation
 import TauCeti.Analysis.Pseudodifferential.L2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev mapping of uniform symbols
 
-Let `a` be a symbol of order `m` on `ℝⁿ` whose estimates
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{α,β} ⟨ξ⟩^(m - |β|)` hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`). This file proves that its left quantization `Op(a)` extends from
-Schwartz functions to a bounded operator `H^s(ℝⁿ; V) → H^{s - m}(ℝⁿ; W)` between
-Bessel-potential spaces for every real `s`, for complex Hilbert fibres of any dimension
-(`TauCeti.Symbol.exists_quantizeUniformSobolevHilbert`) and for finite-dimensional normed fibres
-(`TauCeti.Symbol.exists_quantizeUniformSobolev`). In contrast to
-`TauCeti.Symbol.exists_quantizeSobolev`, no compact spatial support is assumed; the case
-`s = m = 0` is the Calderón–Vaillancourt theorem `TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`.
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` whose estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{\alpha,\beta} \langle\xi\rangle^{m - |\beta|}`
+hold uniformly in the position ({name}`TauCeti.Symbol.IsUniform`). This file proves that its left
+quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a bounded operator
+$`H^s(\mathbb{R}^n; V) \to H^{s - m}(\mathbb{R}^n; W)` between Bessel-potential spaces for every
+real $`s`, for complex Hilbert fibres of any dimension
+({forward}`TauCeti.Symbol.exists_quantizeUniformSobolevHilbert`) and for finite-dimensional normed
+fibres ({forward}`TauCeti.Symbol.exists_quantizeUniformSobolev`). In contrast to
+{name}`TauCeti.Symbol.exists_quantizeSobolev`, no compact spatial support is assumed; the case
+$`s = m = 0` is the Calderón–Vaillancourt theorem
+{name}`TauCeti.Symbol.exists_quantizeUniformOrderZeroLp`.
 
 ## Composing with Bessel multipliers
 
-Write `J^t` for Mathlib's Bessel multiplier, the Fourier multiplier `(1 + ‖ζ‖²) ^ (t / 2)`, which
-is an isometry `H^s → H^{s - t}`; it is the quantization of the uniform symbol
-`⟨ξ / 2π⟩ ^ t` of order `t` (`TauCeti.Symbol.besselPotential`,
-`TauCeti.Symbol.quantizeUniformCLM_besselPotential`). Conjugating `Op(a)` by Bessel multipliers via
-`TauCeti.Symbol.besselConjugate` reduces the order to `0`
-(`TauCeti.Symbol.quantizeUniformCLM_besselConjugate_fourierMultiplierCLM`,
-`TauCeti.Symbol.IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq`), so
+Write $`J^t` for Mathlib's Bessel multiplier, the Fourier multiplier $`(1 + \|\zeta\|^2)^{t / 2}`,
+which is an isometry $`H^s \to H^{s - t}`; it is the quantization of the uniform symbol
+$`\langle\xi / 2\pi\rangle^t` of order $`t` ({name}`TauCeti.Symbol.besselPotential`,
+{name}`TauCeti.Symbol.quantizeUniformCLM_besselPotential`). Conjugating $`\operatorname{Op}(a)` by
+Bessel multipliers via {name}`TauCeti.Symbol.besselConjugate` reduces the order to $`0`
+({name}`TauCeti.Symbol.quantizeUniformCLM_besselConjugate_fourierMultiplierCLM`,
+{name}`TauCeti.Symbol.IsUniform.exists_besselMultiplier_comp_quantizeUniformCLM_eq`), so
 
-`Op(a) = J^{-(s - m)} ∘ Op(a.besselConjugate ha s) ∘ J^s`,
+$`\operatorname{Op}(a) = J^{-(s - m)} \circ \operatorname{Op}(\operatorname{besselConjugate}(a, ha, s)) \circ J^s`,
 
-where the middle factor is a uniform symbol of order `0`, bounded on `L²` by Calderón–Vaillancourt,
-and the outer factors are the isometries `H^s → L²` and `L² → H^{s - m}`.
+where the middle factor is a uniform symbol of order $`0`, bounded on $`L^2` by
+Calderón–Vaillancourt, and the outer factors are the isometries $`H^s \to L^2` and
+$`L^2 \to H^{s - m}`.
 
 ## Main results
 
-* `TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_zero`: the Calderón–Vaillancourt
-  theorem in the form `SchwartzMap.HasSobolevExtension` of an operator `L² → L²`.
-* `TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM` and
-  `TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension_two`: Sobolev mapping
-  `H^s → H^{s - m}` (`p = 2`) for uniform symbols and every real `s`, for complex Hilbert fibres.
-* `TauCeti.Symbol.IsUniformlySmoothing.hasSobolevExtension_quantizeUniformCLM`: uniformly smoothing
-  symbols gain every number of derivatives.
-* `TauCeti.Symbol.exists_quantizeUniformSobolevHilbert`: Sobolev mapping for complex Hilbert fibres
-  acting on tempered distributions.
-* `IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional`,
-  `TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_of_finiteDimensional`,
-  `TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension_two_of_finiteDimensional`,
-  `TauCeti.Symbol.exists_quantizeUniformSobolev`: Sobolev estimates and extensions for
+* {forward}`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_zero`: the Calderón–Vaillancourt
+  theorem in the form {name}`SchwartzMap.HasSobolevExtension` of an operator $`L^2 \to L^2`.
+* {forward}`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM` and
+  {forward}`TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension_two`: Sobolev mapping
+  $`H^s \to H^{s - m}` ($`p = 2`) for uniform symbols and every real $`s`, for complex Hilbert
+  fibres.
+* {forward}`TauCeti.Symbol.IsUniformlySmoothing.hasSobolevExtension_quantizeUniformCLM`: uniformly
+  smoothing symbols gain every number of derivatives.
+* {forward}`TauCeti.Symbol.exists_quantizeUniformSobolevHilbert`: Sobolev mapping for complex
+  Hilbert fibres acting on tempered distributions.
+* {forward (full := TauCeti.Symbol.IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional)}`IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional`,
+  {forward}`TauCeti.Symbol.hasSobolevExtension_quantizeUniformCLM_of_finiteDimensional`,
+  {forward}`TauCeti.Symbol.IsUniform.hasBesselPotentialSpaceExtension_two_of_finiteDimensional`,
+  {forward}`TauCeti.Symbol.exists_quantizeUniformSobolev`: Sobolev estimates and extensions for
   finite-dimensional complex normed fibres.
-* `TauCeti.Symbol.norm_toBesselPotentialSpaceCLM_zero_quantizeUniformCLM_ofSpatial_le` and
-  `TauCeti.Symbol.norm_quantizeSobolev_ofSpatial_le`: explicit `Lᵖ` / `L²` norm bounds for
-  multiplication symbols `f(x)`.
+* {forward}`TauCeti.Symbol.norm_toBesselPotentialSpaceCLM_zero_quantizeUniformCLM_ofSpatial_le` and
+  {forward}`TauCeti.Symbol.norm_quantizeSobolev_ofSpatial_le`: explicit $`L^p` / $`L^2` norm bounds
+  for multiplication symbols $`f(x)`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.13.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.13.
 -/
 
 public section
@@ -112,8 +119,8 @@ section Extension
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {s r : ℝ}
 
-/-- **Calderón–Vaillancourt.** The quantization of a uniform symbol of order at most `0` extends
-to a bounded operator on `H⁰ = L²`. -/
+/-- *Calderón–Vaillancourt.* The quantization of a uniform symbol of order at most $`0` extends
+to a bounded operator on $`H^0 = L^2`. -/
 theorem hasSobolevExtension_quantizeUniformCLM_zero {b : Symbol n V W m}
     (hb : b.IsUniform) (hm : m ≤ 0) :
     SchwartzMap.HasSobolevExtension (quantizeUniformCLM b hb) 0 0 := by
@@ -131,16 +138,17 @@ theorem hasSobolevExtension_quantizeUniformCLM_zero {b : Symbol n V W m}
   filter_upwards [(quantizeUniformCLM b hb u).coeFn_toLp two_ne_zero] with x hx
   rw [hx, coefficient_inclusion, quantizeUniformCLM_apply]
 
-/-- **Sobolev mapping of uniform symbols**, in composable form, for complex Hilbert fibres. Uniform
-symbols of order `m` quantize to bounded operators `H^s → H^{s - m}` for every real `s`. -/
+/-- *Sobolev mapping of uniform symbols*, in composable form, for complex Hilbert fibres. Uniform
+symbols of order {lean}`m` quantize to bounded operators $`H^s \to H^{s - m}` for every real
+{lean}`s`. -/
 theorem hasSobolevExtension_quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform) (s : ℝ) :
     SchwartzMap.HasSobolevExtension (quantizeUniformCLM a ha) s (s - m) :=
   let ⟨C, hC0, hC⟩ := (ha.besselConjugate s).exists_eLpNorm_quantizeSchwartzValue_le
   SchwartzMap.hasSobolevExtension_iff_exists_norm_le.mpr
     ⟨C, hC0, norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_besselConjugate ha s hC0 hC⟩
 
-/-- Every uniform symbol between complex Hilbert spaces has the `H^s` (`p = 2`) extension property
-`HasBesselPotentialSpaceExtension`, without needing compact spatial support. -/
+/-- Every uniform symbol between complex Hilbert spaces has the $`H^s` ($`p = 2`) extension property
+{name}`HasBesselPotentialSpaceExtension`, without needing compact spatial support. -/
 theorem IsUniform.hasBesselPotentialSpaceExtension_two {a : Symbol n V W m} (ha : a.IsUniform) :
     a.HasBesselPotentialSpaceExtension ha 2 :=
   hasBesselPotentialSpaceExtension_iff.2 fun s u ↦ by
@@ -149,9 +157,9 @@ theorem IsUniform.hasBesselPotentialSpaceExtension_two {a : Symbol n V W m} (ha 
     exact quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM_of_norm_le ha
       ENNReal.ofNat_ne_top hC u
 
-/-- **Uniformly smoothing symbols gain every number of derivatives.** For complex Hilbert fibres,
-the quantization of a uniformly smoothing symbol extends to a bounded operator `H^t → H^s` for all
-real `t` and `s`. -/
+/-- *Uniformly smoothing symbols gain every number of derivatives.* For complex Hilbert fibres, the
+quantization of a uniformly smoothing symbol extends to a bounded operator $`H^t \to H^s` for all
+real {lean}`t` and {lean}`s`. -/
 theorem IsUniformlySmoothing.hasSobolevExtension_quantizeUniformCLM {r : Symbol n V W m}
     (hr : r.IsUniformlySmoothing) (t s : ℝ) :
     SchwartzMap.HasSobolevExtension (quantizeUniformCLM r hr.isUniform) t s := by
@@ -159,10 +167,11 @@ theorem IsUniformlySmoothing.hasSobolevExtension_quantizeUniformCLM {r : Symbol 
   rw [quantizeUniformCLM_congr hr.isUniform hr' hrr'.symm]
   simpa using Symbol.hasSobolevExtension_quantizeUniformCLM r' hr' t
 
-/-- **Sobolev mapping of uniform symbols**, for complex Hilbert fibres. Let `a` be a symbol of
-order `m` whose estimates are uniform in the position. For every real `s`, the quantization
-`Op(a)` extends from Schwartz functions to a bounded operator `H^s(ℝⁿ; V) → H^{s - m}(ℝⁿ; W)`.
-No compact spatial support and no finite dimension is needed. -/
+/-- *Sobolev mapping of uniform symbols*, for complex Hilbert fibres. Let {lean}`a` be a symbol of
+order {lean}`m` whose estimates are uniform in the position. For every real {lean}`s`, the
+quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a bounded operator
+$`H^s(\mathbb{R}^n; V) \to H^{s - m}(\mathbb{R}^n; W)`. No compact spatial support and no finite
+dimension is needed. -/
 theorem exists_quantizeUniformSobolevHilbert (a : Symbol n V W m) (ha : a.IsUniform) (s : ℝ) :
     ∃ T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{s - m}(CoordinateSpace n, W),
       ∀ (u : 𝓢(CoordinateSpace n, V)) (φ : 𝓢(CoordinateSpace n, ℂ)),
@@ -184,10 +193,10 @@ section Multiplication
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
 
-/-- **Multiplication is bounded on `Lᵖ` by the supremum.** For a smooth `f` of the position with
-bounded derivatives, multiplication by `f`, the quantization `Op(f)`
-(`TauCeti.Symbol.quantizeUniformCLM_ofSpatial_apply`), satisfies
-`‖f u‖_{Lᵖ} ≤ (sup_x ‖f(x)‖) ‖u‖_{Lᵖ}` on Schwartz functions. -/
+/-- *Multiplication is bounded on $`L^p` by the supremum.* For a smooth {lean}`f` of the position
+with bounded derivatives, multiplication by {lean}`f`, the quantization $`\operatorname{Op}(f)`
+({name}`TauCeti.Symbol.quantizeUniformCLM_ofSpatial_apply`), satisfies
+$`\|f u\|_{L^p} \le (\sup_x \|f(x)\|) \|u\|_{L^p}` on Schwartz functions. -/
 theorem norm_toBesselPotentialSpaceCLM_zero_quantizeUniformCLM_ofSpatial_le
     {f : CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f) (ha : (ofSpatial f hf).IsUniform)
     (p : ENNReal) [Fact (1 ≤ p)] (u : 𝓢(CoordinateSpace n, V)) :
@@ -214,9 +223,10 @@ section MultiplicationL2
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **Multiplication operators on `L²`.** For a compactly supported smooth
-`f : ℝⁿ → (V →L[ℂ] W)` with `‖f x‖ ≤ C` everywhere, the quantization of the symbol `f(x)` of
-order `0`, as an operator `H^0 → H^0`, has norm at most `C`. -/
+/-- *Multiplication operators on $`L^2`.* For a compactly supported smooth $`f` from $`\mathbb{R}^n`
+to the continuous $`\mathbb{C}`-linear maps from $`V` to $`W` with $`\|f x\| \le C` everywhere, the
+quantization of the symbol $`f(x)` of order $`0`, as an operator $`H^0 \to H^0`, has norm at most
+{lean}`C`. -/
 theorem norm_quantizeSobolev_ofSpatial_le {f : CoordinateSpace n → V →L[ℂ] W}
     (hf : ContDiff ℝ ∞ f) (h : (ofSpatial f hf).HasCompactSpatialSupport) {C : ℝ}
     (hC : ∀ x, ‖f x‖ ≤ C) :
@@ -250,8 +260,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W]
 
-/-- **Sobolev estimate on Schwartz functions** for finite-dimensional complex normed fibres:
-`‖Op(a) u‖_{H^{s - m}} ≤ C ‖u‖_{H^s}`. -/
+/-- *Sobolev estimate on Schwartz functions* for finite-dimensional complex normed fibres:
+$`\|\operatorname{Op}(a) u\|_{H^{s - m}} \le C \|u\|_{H^s}`. -/
 theorem IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional
     {a : Symbol n V W m} (ha : a.IsUniform) (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
@@ -261,16 +271,16 @@ theorem IsUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of
     (ha.besselConjugate s).exists_eLpNorm_quantizeSchwartzValue_le_of_finiteDimensional
   ⟨C, hC0, norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_besselConjugate ha s hC0 hC⟩
 
-/-- Uniform symbols of order `m` between finite-dimensional complex normed fibres quantize to
-bounded operators `H^s → H^{s - m}` (`HasSobolevExtension`). -/
+/-- Uniform symbols of order {lean}`m` between finite-dimensional complex normed fibres quantize to
+bounded operators $`H^s \to H^{s - m}` ({name}`SchwartzMap.HasSobolevExtension`). -/
 theorem hasSobolevExtension_quantizeUniformCLM_of_finiteDimensional (a : Symbol n V W m)
     (ha : a.IsUniform) (s : ℝ) :
     SchwartzMap.HasSobolevExtension (quantizeUniformCLM a ha) s (s - m) :=
   SchwartzMap.hasSobolevExtension_iff_exists_norm_le.mpr
     (ha.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional s)
 
-/-- Every uniform symbol between finite-dimensional complex normed spaces has the `H^s`
-(`p = 2`) extension property `HasBesselPotentialSpaceExtension`, without needing compact spatial
+/-- Every uniform symbol between finite-dimensional complex normed spaces has the $`H^s` ($`p = 2`)
+extension property {name}`HasBesselPotentialSpaceExtension`, without needing compact spatial
 support. -/
 theorem IsUniform.hasBesselPotentialSpaceExtension_two_of_finiteDimensional {a : Symbol n V W m}
     (ha : a.IsUniform) : a.HasBesselPotentialSpaceExtension ha 2 :=
@@ -280,10 +290,11 @@ theorem IsUniform.hasBesselPotentialSpaceExtension_two_of_finiteDimensional {a :
     exact quantizeUniformBesselPotentialSpace_toBesselPotentialSpaceCLM_of_norm_le ha
       ENNReal.ofNat_ne_top hC u
 
-/-- **Sobolev mapping of uniform symbols.** Let `a` be a symbol of order `m` whose estimates are
-uniform in the position, between finite-dimensional complex normed spaces. For every real `s`,
-the quantization `Op(a)` extends from Schwartz functions to a bounded operator
-`H^s(ℝⁿ; V) → H^{s - m}(ℝⁿ; W)`. No compact spatial support is needed. -/
+/-- *Sobolev mapping of uniform symbols.* Let {lean}`a` be a symbol of order {lean}`m` whose
+estimates are uniform in the position, between finite-dimensional complex normed spaces. For every
+real {lean}`s`, the quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a
+bounded operator $`H^s(\mathbb{R}^n; V) \to H^{s - m}(\mathbb{R}^n; W)`. No compact spatial support
+is needed. -/
 theorem exists_quantizeUniformSobolev (a : Symbol n V W m) (ha : a.IsUniform) (s : ℝ) :
     ∃ T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{s - m}(CoordinateSpace n, W),
       ∀ (u : 𝓢(CoordinateSpace n, V)) (φ : 𝓢(CoordinateSpace n, ℂ)),

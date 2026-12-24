@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Topology
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Parametric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the symbols of multiplication operators
 
-For a smooth function `f` on `ℝⁿ`, the symbol `ofSpatial f` of multiplication by `f`
-(`TauCeti.Symbol.ofSpatial`) has order `0` and does not depend on the frequency. Its seminorm
-`p_{K,α,β}` vanishes when it involves a frequency derivative, and is otherwise the supremum of
-`‖∂^α f‖` on the compact set `K`; in either case it is at most any bound of `‖∂^α f‖` on `K`
-(`TauCeti.Symbol.seminorm_ofSpatial_le`). So a family of smooth functions `f y` whose derivatives
-`∂^α (f y) (x)` are jointly continuous in the parameter `y` and the position `x` has symbols
-`ofSpatial (f y)` depending continuously on `y`
-(`TauCeti.Symbol.continuous_ofSpatial`): on a compact set of positions, the derivatives of `f y`
-converge uniformly to those of `f y₀` as `y → y₀` (`IsCompact.mem_uniformity_of_prod`). This
-applies in particular to families that are jointly smooth in a parameter of a real normed space and
-the position (`TauCeti.Symbol.continuous_ofSpatial_of_contDiff`), such as the readings in a chart
-of a smooth family of functions on a manifold.
+For a smooth function $`f` on $`\mathbb{R}^n`, the symbol $`\operatorname{ofSpatial}(f)` of
+multiplication by $`f` ({name}`TauCeti.Symbol.ofSpatial`) has order $`0` and does not depend on the
+frequency. Its seminorm $`p_{K,\alpha,\beta}` vanishes when it involves a frequency derivative, and
+is otherwise the supremum of $`\|\partial^\alpha f\|` on the compact set $`K`; in either case it is
+at most any bound of $`\|\partial^\alpha f\|` on $`K`
+({forward}`TauCeti.Symbol.seminorm_ofSpatial_le`). So a family of smooth functions $`f(y)` whose
+derivatives $`\partial^\alpha (f(y))(x)` are jointly continuous in the parameter $`y` and the
+position $`x` has symbols $`\operatorname{ofSpatial}(f(y))` depending continuously on $`y`
+({forward}`TauCeti.Symbol.continuous_ofSpatial`): on a compact set of positions, the derivatives of
+$`f(y)` converge uniformly to those of $`f y_0` as $`y \to y_0`
+({name}`IsCompact.mem_uniformity_of_prod`). This applies in particular to families that are jointly
+smooth in a parameter of a real normed space and the position
+({forward}`TauCeti.Symbol.continuous_ofSpatial_of_contDiff`), such as the readings in a chart of a
+smooth family of functions on a manifold.
 
 ## Main results
 
-* `TauCeti.Symbol.seminorm_ofSpatial_le`: the seminorms of `ofSpatial f` are bounded by the
-  derivatives of `f` on the compact set.
-* `TauCeti.Symbol.continuous_ofSpatial`: continuity of `y ↦ ofSpatial (f y)` for jointly
-  continuous derivatives.
-* `TauCeti.Symbol.continuous_ofSpatial_of_contDiff`: continuity of `p ↦ ofSpatial (f p)` for a
-  jointly smooth family.
+* {forward}`TauCeti.Symbol.seminorm_ofSpatial_le`: the seminorms of $`\operatorname{ofSpatial}(f)`
+  are bounded by the derivatives of $`f` on the compact set.
+* {forward}`TauCeti.Symbol.continuous_ofSpatial`: continuity of
+  $`y \mapsto \operatorname{ofSpatial}(f(y))` for jointly continuous derivatives.
+* {forward}`TauCeti.Symbol.continuous_ofSpatial_of_contDiff`: continuity of
+  $`p \mapsto \operatorname{ofSpatial}(f(p))` for a jointly smooth family.
 -/
 
 public section
@@ -48,9 +53,9 @@ namespace Symbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- The seminorm `p_{K,α,β}` of the symbol `ofSpatial f` of multiplication by `f` is at most any
-bound `C ≥ 0` of the derivative `∂^α f` on `K`. For `β ≠ []` this holds because the frequency
-derivatives of `ofSpatial f` vanish. -/
+/-- The seminorm $`p_{K,\alpha,\beta}` of the symbol {lean}`ofSpatial f` of multiplication by
+{lean}`f` is at most any bound $`C \ge 0` of the derivative $`\partial^\alpha f` on {lean}`K`. For
+$`\beta \ne []` this holds because the frequency derivatives of {lean}`ofSpatial f` vanish. -/
 theorem seminorm_ofSpatial_le (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f)
     (K : Compacts (CoordinateSpace n)) (α β : List (Fin n)) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ x ∈ K, ‖coordinateDeriv α f x‖ ≤ C) :
@@ -62,10 +67,11 @@ theorem seminorm_ofSpatial_le (f : CoordinateSpace n → V →L[ℂ] W) (hf : Co
   · rw [mixedDeriv_comp_fst f α hβ, norm_zero]
     exact mul_nonneg hC (rpow_weight_pos ξ _).le
 
-/-- **Continuity of the symbols of multiplication operators.** Let `f y`, for `y` in a topological
-space, be smooth functions on `ℝⁿ` whose derivatives `∂^α (f y) (x)` depend jointly continuously on
-`(y, x)`. Then the symbols `ofSpatial (f y)` of multiplication by `f y` depend continuously on `y`:
-on a compact set the derivatives of `f y` converge uniformly to those of `f y₀`. -/
+/-- *Continuity of the symbols of multiplication operators.* Let $`f(y)`, for $`y` in a topological
+space, be smooth functions on $`\mathbb{R}^n` whose derivatives $`\partial^\alpha (f(y))(x)` depend
+jointly continuously on $`(y, x)`. Then the symbols $`\operatorname{ofSpatial}(f(y))` of
+multiplication by $`f(y)` depend continuously on $`y`: on a compact set the derivatives of $`f(y)`
+converge uniformly to those of $`f y_0`. -/
 theorem continuous_ofSpatial {X : Type*} [TopologicalSpace X]
     {f : X → CoordinateSpace n → V →L[ℂ] W} (hf : ∀ y, ContDiff ℝ ∞ (f y))
     (hcont : ∀ α : List (Fin n),
@@ -87,9 +93,9 @@ theorem continuous_ofSpatial {X : Type*} [TopologicalSpace X]
     ← dist_eq_norm]
   exact (hvK y hy x hx).le
 
-/-- **Continuity of the symbols of smooth families of multiplication operators.** If `f` is jointly
-smooth in the parameter, taken in a real normed space, and the position, then the symbols
-`ofSpatial (f p)` of multiplication by `f p` depend continuously on `p`. -/
+/-- *Continuity of the symbols of smooth families of multiplication operators.* If {lean}`f` is
+jointly smooth in the parameter, taken in a real normed space, and the position, then the symbols
+$`\operatorname{ofSpatial}(f(p))` of multiplication by $`f(p)` depend continuously on $`p`. -/
 theorem continuous_ofSpatial_of_contDiff {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {f : P → CoordinateSpace n → V →L[ℂ] W}
     (hf : ContDiff ℝ ∞ fun q : P × CoordinateSpace n ↦ f q.1 q.2) :

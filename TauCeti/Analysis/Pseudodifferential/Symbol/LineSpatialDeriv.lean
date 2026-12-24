@@ -6,17 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial derivatives of symbols in a direction
 
-The coordinate spatial derivatives `∂_{x_j}` of a symbol (`TauCeti.Symbol.spatialDeriv`) combine
-into the spatial derivative in an arbitrary direction `v`,
-`∂_{x, v} a = ∑ⱼ vⱼ ∂_{x_j} a` (`TauCeti.Symbol.lineSpatialDeriv`). It is a symbol of the same
-order, whose coefficient at `(x, ξ)` is the derivative of `y ↦ a(y, ξ)` at `x` in the direction
-`v` (`TauCeti.Symbol.coefficient_lineSpatialDeriv`); along a basis vector it is `∂_{x_j} a`
-(`TauCeti.Symbol.lineSpatialDeriv_single`). It preserves estimates uniform in the
-position (`TauCeti.Symbol.IsUniform.lineSpatialDeriv`).
+The coordinate spatial derivatives $`\partial_{x_j}` of a symbol
+({name}`TauCeti.Symbol.spatialDeriv`) combine into the spatial derivative in an arbitrary direction
+$`v`, $`\partial_{x, v} a = \sum_j v_j \partial_{x_j} a`
+({forward}`TauCeti.Symbol.lineSpatialDeriv`). It is a symbol of the same order, whose coefficient at
+$`(x, \xi)` is the derivative of $`y \mapsto a(y, \xi)` at $`x` in the direction $`v`
+({forward}`TauCeti.Symbol.coefficient_lineSpatialDeriv`); along a basis vector it is
+$`\partial_{x_j} a` ({forward}`TauCeti.Symbol.lineSpatialDeriv_single`). It preserves estimates
+uniform in the position ({forward}`TauCeti.Symbol.IsUniform.lineSpatialDeriv`).
 -/
 
 public section
@@ -30,8 +34,8 @@ namespace Symbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ}
 
-/-- The spatial derivative `∂_{x, v} a = ∑ⱼ vⱼ ∂_{x_j} a` of a symbol in the direction `v`, again
-a symbol of order `m`. -/
+/-- The spatial derivative $`\partial_{x, v} a = \sum_j v_j \partial_{x_j} a` of a symbol in the
+direction {lean}`v`, again a symbol of order {lean}`m`. -/
 def lineSpatialDeriv (v : CoordinateSpace n) : Symbol n V W m →ₗ[ℂ] Symbol n V W m :=
   ∑ j, ((v j : ℝ) : ℂ) • spatialDeriv j
 
@@ -39,7 +43,8 @@ theorem lineSpatialDeriv_apply (v : CoordinateSpace n) (a : Symbol n V W m) :
     lineSpatialDeriv v a = ∑ j, ((v j : ℝ) : ℂ) • spatialDeriv j a := by
   simp only [lineSpatialDeriv, LinearMap.sum_apply, LinearMap.smul_apply]
 
-/-- `∂_{x, v} a (x, ξ)` is the derivative of `y ↦ a(y, ξ)` at `x` in the direction `v`. -/
+/-- $`\partial_{x, v} a(x, \xi)` is the derivative of $`y \mapsto a(y, \xi)` at {lean}`x` in the
+direction {lean}`v`. -/
 @[simp]
 theorem coefficient_lineSpatialDeriv (v : CoordinateSpace n) (a : Symbol n V W m)
     (x ξ : CoordinateSpace n) :
@@ -50,7 +55,8 @@ theorem coefficient_lineSpatialDeriv (v : CoordinateSpace n) (a : Symbol n V W m
   simp only [map_sum, map_smul, EuclideanSpace.basisFun_repr, EuclideanSpace.basisFun_apply,
     fderiv_coefficient_single, Complex.coe_smul]
 
-/-- Along the `j`-th basis vector `eⱼ`, `∂_{x, eⱼ} a` is the coordinate derivative `∂_{x_j} a`. -/
+/-- Along the {lean}`j`-th basis vector $`e_j`, $`\partial_{x, e_j} a` is the coordinate derivative
+$`\partial_{x_j} a`. -/
 @[simp]
 theorem lineSpatialDeriv_single (j : Fin n) (a : Symbol n V W m) :
     lineSpatialDeriv (EuclideanSpace.single j 1) a = spatialDeriv j a := by

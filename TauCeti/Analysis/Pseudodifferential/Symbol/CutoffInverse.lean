@@ -10,61 +10,69 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Basic
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cut-off inverse of a symbol
 
-Let `a ∈ S^m_{1,0}` be a symbol of order `m` whose values `a(x, ξ) : V →L[ℂ] W` are invertible at
-all large frequencies `|R| ≤ ‖ξ‖`, with the inverse bound `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` there (the
-constant `C` may depend on a compact set of positions). Such a symbol is elliptic in the sense of
-the full-symbol calculus. For a frequency cutoff `χ`, the function
+Let $`a \in S^m_{1,0}` be a symbol of order $`m` whose values $`a(x, \xi)`, continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`, are invertible at all large frequencies
+$`|R| \le \|\xi\|`, with the inverse bound $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` there
+(the constant $`C` may depend on a compact set of positions). Such a symbol is elliptic in the sense
+of the full-symbol calculus. For a frequency cutoff $`\chi`, the function
 
-`b(x, ξ) = χ(ξ / R) a(x, ξ)⁻¹`
+$`b(x, \xi) = \chi(\xi / R) a(x, \xi)^{-1}`
 
-is then a symbol of order `-m` (`TauCeti.Symbol.cutoffInverse`): every mixed derivative satisfies
-`‖∂_x^α ∂_ξ^β b(x, ξ)‖ ≤ C ⟨ξ⟩^(-m - |β|)`. For every `R`, it inverts `a` up to the error
-`1 - χ(ξ / R)`:
+is then a symbol of order $`-m` ({forward}`TauCeti.Symbol.cutoffInverse`): every mixed derivative
+satisfies
+$`\|\partial_x^\alpha \partial_\xi^\beta b(x, \xi)\| \le C \langle\xi\rangle^{-m - |\beta|}`. For
+every $`R`, it inverts $`a` up to the error $`1 - \chi(\xi / R)`:
 
-`a(x, ξ) b(x, ξ) = χ(ξ / R) · id`, `b(x, ξ) a(x, ξ) = χ(ξ / R) · id`
+$`a(x, \xi) b(x, \xi) = \chi(\xi / R) \cdot id`, $`b(x, \xi) a(x, \xi) = \chi(\xi / R) \cdot id`
 
-(`TauCeti.Symbol.coefficient_comp_coefficient_cutoffInverse`,
-`TauCeti.Symbol.coefficient_cutoffInverse_comp_coefficient`). For `R ≠ 0` this error has compact
-frequency support, and `b` is the pointwise inverse once `‖ξ‖ ≥ 2|R|`
-(`TauCeti.Symbol.coefficient_cutoffInverse_of_two_mul_abs_le`); for `R = 0` the cutoff
-`χ(ξ / 0) = χ(0)` vanishes, so `b = 0`. If `a` satisfies uniform estimates and the inverse bound
-holds with a constant independent of the position, `b` satisfies uniform estimates as well
-(`TauCeti.Symbol.IsUniform.cutoffInverse`). This is the first step of the construction of a
-parametrix of an elliptic operator: `b` is the leading term of its symbol.
+({forward}`TauCeti.Symbol.coefficient_comp_coefficient_cutoffInverse`,
+{forward}`TauCeti.Symbol.coefficient_cutoffInverse_comp_coefficient`). For $`R \ne 0` this error has
+compact frequency support, and $`b` is the pointwise inverse once $`\|\xi\| \ge 2|R|`
+({forward}`TauCeti.Symbol.coefficient_cutoffInverse_of_two_mul_abs_le`); for $`R = 0` the cutoff
+$`\chi(\xi / 0) = \chi(0)` vanishes, so $`b = 0`. If $`a` satisfies uniform estimates and the
+inverse bound holds with a constant independent of the position, $`b` satisfies uniform estimates as
+well ({forward}`TauCeti.Symbol.IsUniform.cutoffInverse`). This is the first step of the construction
+of a parametrix of an elliptic operator: $`b` is the leading term of its symbol.
 
-The same estimates invert a symbol on any set `S` of points `(x, ξ)` on which it is elliptic
-(`TauCeti.Symbol.IsEllipticOn`: invertible, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` for positions in
-each compact set). Ellipticity on `S` passes to the closure of `S`
-(`TauCeti.Symbol.IsEllipticOn.closure`), and for a symbol `r` of order `μ` vanishing outside `S`,
-the products `r(x, ξ) a(x, ξ)⁻¹` and `a(x, ξ)⁻¹ r(x, ξ)` are symbols of order `μ - m`
-(`TauCeti.Symbol.compInverse`, `TauCeti.Symbol.inverseComp`), with `(r a⁻¹) a = r` and
-`a (a⁻¹ r) = r` at every point. These are the inverses used for microlocal parametrices, where `a`
-is only elliptic on a conic set of frequencies.
+The same estimates invert a symbol on any set $`S` of points $`(x, \xi)` on which it is elliptic
+({forward}`TauCeti.Symbol.IsEllipticOn`: invertible, with
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` for positions in each compact set). Ellipticity
+on $`S` passes to the closure of $`S` ({forward}`TauCeti.Symbol.IsEllipticOn.closure`), and for a
+symbol $`r` of order $`\mu` vanishing outside $`S`, the products $`r(x, \xi) a(x, \xi)^{-1}` and
+$`a(x, \xi)^{-1} r(x, \xi)` are symbols of order $`\mu - m` ({forward}`TauCeti.Symbol.compInverse`,
+{forward}`TauCeti.Symbol.inverseComp`), with $`(r a^{-1}) a = r` and $`a (a^{-1} r) = r` at every
+point. These are the inverses used for microlocal parametrices, where $`a` is only elliptic on a
+conic set of frequencies.
 
-If `a(x, ξ)` is invertible at every point, with the same inverse bound at large frequencies, no
+If $`a(x, \xi)` is invertible at every point, with the same inverse bound at large frequencies, no
 cutoff is needed: the inverse bound extends to the remaining compact set of frequencies by
-continuity, and the same estimates make the pointwise inverse `a(x, ξ)⁻¹` itself a symbol of order
-`-m` (`TauCeti.Symbol.inverse`), such as `(1 + ⟨ξ⟩)⁻¹` of order `-1`.
+continuity, and the same estimates make the pointwise inverse $`a(x, \xi)^{-1}` itself a symbol of
+order $`-m` ({forward}`TauCeti.Symbol.inverse`), such as $`(1 + \langle\xi\rangle)^{-1}` of order
+$`-1`.
 
 ## Implementation notes
 
-The derivative estimates rest on the formula `∂(a⁻¹) = -a⁻¹ (∂a) a⁻¹`
-(`DifferentiableAt.fderiv_clm_inverse`). Applied repeatedly, it writes every derivative of `a⁻¹`
-as a sum of products of `a⁻¹` with derivatives of `a`. Each product has the order `-m - |β|` by
-the Leibniz rule. The inverse is only smooth on the open set where `a` is invertible, so the proof
-runs an induction on the number of derivatives, using the iterated directional derivatives
-`TauCeti.iteratedFDerivAlong` in `ℝⁿ × ℝⁿ` along arbitrary words of position and frequency
-directions (`TauCeti.mixedDirection`) and their calculus on open sets.
-For smooth functions these are the mixed derivatives `TauCeti.mixedDeriv` of the symbol estimates
-(`TauCeti.iteratedFDerivAlong_map_mixedDirection`).
+The derivative estimates rest on the formula $`\partial(a^{-1}) = -a^{-1} (\partial a) a^{-1}`
+({name}`DifferentiableAt.fderiv_clm_inverse`). Applied repeatedly, it writes every derivative of
+$`a^{-1}` as a sum of products of $`a^{-1}` with derivatives of $`a`. Each product has the order
+$`-m - |\beta|` by the Leibniz rule. The inverse is only smooth on the open set where $`a` is
+invertible, so the proof runs an induction on the number of derivatives, using the iterated
+directional derivatives {name}`TauCeti.iteratedFDerivAlong` in $`\mathbb{R}^n \times \mathbb{R}^n`
+along arbitrary words of position and frequency directions ({name}`TauCeti.mixedDirection`) and
+their calculus on open sets. For smooth functions these are the mixed derivatives
+{name}`TauCeti.mixedDeriv` of the symbol estimates
+({name}`TauCeti.iteratedFDerivAlong_map_mixedDirection`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.1)–(4.6).
 -/
 
@@ -83,14 +91,16 @@ section Bounds
 
 /-! ### Symbol estimates along words, and the Leibniz rule
 
-A word `w : List (Fin n ⊕ Fin n)` of position letters `Sum.inl j` and frequency letters
-`Sum.inr j` names the iterated directional derivative `iteratedFDerivAlong ℝ (w.map mixedDirection)`
-on `ℝⁿ × ℝⁿ`; each frequency letter lowers the order of a symbol estimate by one. -/
+A word $`w`, of type {lean}`List (Fin n ⊕ Fin n)`, of position letters {forward_lean}`Sum.inl j`
+and frequency letters {forward_lean}`Sum.inr j` names the iterated directional derivative
+{name}`TauCeti.iteratedFDerivAlong` on $`\mathbb{R}^n \times \mathbb{R}^n` along the directions
+{lean}`fun w : List (Fin n ⊕ Fin n) => w.map mixedDirection` at $`w`; each
+frequency letter lowers the order of a symbol estimate by one. -/
 
 /-- The frequency letters of a word, in order. -/
 private def freqLetters (w : List (Fin n ⊕ Fin n)) : List (Fin n) := w.filterMap Sum.getRight?
 
-/-- The order lost by a derivative along a letter: `1` for a frequency direction, `0` for a
+/-- The order lost by a derivative along a letter: $`1` for a frequency direction, $`0` for a
 position direction. -/
 private def letterOrder : Fin n ⊕ Fin n → ℝ :=
   Sum.elim (fun _ => 0) fun _ => 1
@@ -102,8 +112,8 @@ private theorem length_freqLetters_append_singleton (w : List (Fin n ⊕ Fin n))
 
 variable {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
 
-/-- The symbol estimates of order `μ` on a set `S`, for all iterated directional derivatives
-along words of length at most `k`. -/
+/-- The symbol estimates of order {lean}`μ` on a set {lean}`S`, for all iterated directional
+derivatives along words of length at most {lean}`k`. -/
 private def WordBounds (S : Set (CoordinateSpace n × CoordinateSpace n)) (μ : ℝ) (k : ℕ)
     (f : CoordinateSpace n × CoordinateSpace n → A) : Prop :=
   ∀ w : List (Fin n ⊕ Fin n), w.length ≤ k → ∃ C, ∀ p ∈ S,
@@ -129,8 +139,9 @@ private theorem WordBounds.fderiv_apply (h : WordBounds S μ (k + 1) f) (l : Fin
   rw [e, ← iteratedFDerivAlong_append, ← List.map_singleton, ← List.map_append]
   exact hC p hp
 
-/-- The symbol estimates of a smooth function, stated with mixed derivatives at the positions of
-a set `T`, give its estimates along all words on every set of points with position in `T`. -/
+/-- The symbol estimates of a smooth function, stated with mixed derivatives at the positions of a
+set {lean}`T`, give its estimates along all words on every set of points with position in {lean}`T`.
+-/
 private theorem wordBounds_of_mixedDeriv (hf : ContDiff ℝ ∞ f) {T : Set (CoordinateSpace n)}
     (hb : ∀ α β : List (Fin n), ∃ C, ∀ x ∈ T, ∀ ξ,
       ‖mixedDeriv α β f x ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ ((μ - β.length) / 2))
@@ -172,7 +183,8 @@ private theorem wordBounds_bilinear_nil (B : A₁ →L[ℝ] A₂ →L[ℝ] A)
   exact h
 
 /-- The Leibniz rule for symbol estimates: a bilinear expression in two functions smooth near
-`S`, satisfying estimates of orders `μ` and `ν` on `S`, satisfies estimates of order `μ + ν`. -/
+{lean}`S`, satisfying estimates of orders {lean}`μ` and {lean}`ν` on {lean}`S`, satisfies estimates
+of order $`\mu + \nu`. -/
 private theorem WordBounds.bilinear (B : A₁ →L[ℝ] A₂ →L[ℝ] A)
     {U : Set (CoordinateSpace n × CoordinateSpace n)} (hU : IsOpen U) (hSU : S ⊆ U)
     {f₁ : CoordinateSpace n × CoordinateSpace n → A₁}
@@ -234,7 +246,7 @@ section Cutoff
 
 /-! ### The rescaled frequency cutoff -/
 
-/-- If `‖ξ / R‖ ≥ 1`, then `|R| ≤ ‖ξ‖`. -/
+/-- If $`\|\xi / R\| \ge 1`, then $`|R| \le \|\xi\|`. -/
 private theorem abs_le_norm_of_one_le_norm_inv_smul {R : ℝ} {ξ : CoordinateSpace n}
     (h : 1 ≤ ‖R⁻¹ • ξ‖) : |R| ≤ ‖ξ‖ := by
   rcases eq_or_ne R 0 with rfl | hR
@@ -244,7 +256,7 @@ private theorem abs_le_norm_of_one_le_norm_inv_smul {R : ℝ} {ξ : CoordinateSp
 
 variable (χ : FrequencyCutoff (CoordinateSpace n)) (R : ℝ)
 
-/-- The rescaled cutoff `χ(ξ / R)` vanishes at the frequencies `‖ξ‖ < |R|`. -/
+/-- The rescaled cutoff $`\chi(\xi / R)` vanishes at the frequencies $`\|\xi\| < |R|`. -/
 private theorem cutoff_eq_zero_of_norm_lt_abs {ξ : CoordinateSpace n} (h : ‖ξ‖ < |R|) :
     χ (R⁻¹ • ξ) = 0 :=
   χ.apply_eq_zero_of_norm_le_one <| le_of_not_gt fun h' =>
@@ -273,9 +285,9 @@ private theorem contDiffOn_inverse (a : Symbol n V W m) :
     ContDiffOn ℝ ∞ (fun p => (a.coefficient p).inverse) {p | (a.coefficient p).IsInvertible} :=
   a.contDiff_coefficient.contDiffOn.clm_inverse fun _ hp => hp
 
-/-- The pointwise inverse of a symbol of order `m`, on a set `S` of points with position in `T`,
-satisfies the estimates of order `-m` along all words, provided the inverse exists on `S` and
-satisfies the estimate of order `-m` itself there. -/
+/-- The pointwise inverse of a symbol of order {lean}`m`, on a set {lean}`S` of points with position
+in {lean}`T`, satisfies the estimates of order $`-m` along all words, provided the inverse exists on
+{lean}`S` and satisfies the estimate of order $`-m` itself there. -/
 private theorem wordBounds_inverse (a : Symbol n V W m) {T : Set (CoordinateSpace n)}
     {S : Set (CoordinateSpace n × CoordinateSpace n)} (hST : ∀ p ∈ S, p.1 ∈ T)
     (ha : ∀ α β : List (Fin n), ∃ C, ∀ x ∈ T, ∀ ξ,
@@ -346,8 +358,8 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddComm
   [NormedSpace ℝ G] (B : F →L[ℝ] (W →L[ℂ] V) →L[ℝ] G) (a : Symbol n V W m)
   {S : Set (CoordinateSpace n × CoordinateSpace n)} {f : CoordinateSpace n × CoordinateSpace n → F}
 
-/-- A bilinear expression `B (f p) a(p)⁻¹` is smooth if `f` is smooth and vanishes outside a closed
-set on which `a` is invertible. -/
+/-- A bilinear expression $`B (f p) a(p)^{-1}` is smooth if {lean}`f` is smooth and vanishes outside
+a closed set on which {lean}`a` is invertible. -/
 private theorem contDiff_bilinear_inverse (hf : ContDiff ℝ ∞ f) (hS : IsClosed S)
     (hfS : ∀ p ∉ S, f p = 0) (hinv : ∀ p ∈ S, (a.coefficient p).IsInvertible) :
     ContDiff ℝ ∞ fun p => B (f p) (a.coefficient p).inverse := by
@@ -359,9 +371,11 @@ private theorem contDiff_bilinear_inverse (hf : ContDiff ℝ ∞ f) (hS : IsClos
     filter_upwards [hS.isOpen_compl.mem_nhds hp] with q hq
     simp [hfS q hq]
 
-/-- The estimates of `B (f p) a(p)⁻¹` at the positions of a set `T`, from the estimates of order
-`μ` of `f` and of order `m` of `a` there, if `f` vanishes outside a closed set `S` on which `a` is
-invertible, with `‖a(p)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` at the points of `S` with position in `T`. -/
+/-- The estimates of $`B (f p) a(p)^{-1}` at the positions of a set {lean}`T`, from the estimates of
+order {lean}`μ` of {lean}`f` and of order {lean}`m` of {lean}`a` there, if {lean}`f` vanishes
+outside a closed set {lean}`S` on which {lean}`a` is invertible, with
+$`\|a(p)^{-1}\| \le C \langle\xi\rangle^{-m}` at the points of {lean}`S` with position in {lean}`T`.
+-/
 private theorem exists_bound_bilinear_inverse {μ : ℝ} (hf : ContDiff ℝ ∞ f) (hS : IsClosed S)
     (hfS : ∀ p ∉ S, f p = 0) (hinv : ∀ p ∈ S, (a.coefficient p).IsInvertible)
     {T : Set (CoordinateSpace n)} (hfT : ∀ α β : List (Fin n), ∃ C, ∀ x ∈ T, ∀ ξ,
@@ -400,7 +414,7 @@ private theorem exists_bound_bilinear_inverse {μ : ℝ} (hf : ContDiff ℝ ∞ 
 end ClosedSet
 
 /-- The cut-off inverse is smooth: it vanishes outside the closed set of frequencies
-`|R| ≤ ‖ξ‖`, on which the symbol is invertible. -/
+$`|R| \le \|\xi\|`, on which the symbol is invertible. -/
 private theorem contDiff_cutoffInverse (a : Symbol n V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) (R : ℝ)
     (hinv : ∀ x ξ, |R| ≤ ‖ξ‖ → (a.coefficient (x, ξ)).IsInvertible) :
@@ -410,8 +424,8 @@ private theorem contDiff_cutoffInverse (a : Symbol n V W m)
       (χ.contDiff_comp_inv_smul_snd R) (isClosed_le continuous_const continuous_snd.norm)
       (fun p hp => cutoff_eq_zero_of_norm_lt_abs χ R (not_le.1 hp)) fun p hp => hinv p.1 p.2 hp
 
-/-- The estimates of the cut-off inverse at the positions of a set `T`, from those of the symbol
-and of its inverse there. -/
+/-- The estimates of the cut-off inverse at the positions of a set {lean}`T`, from those of the
+symbol and of its inverse there. -/
 private theorem exists_bound_cutoffInverse (a : Symbol n V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) (R : ℝ)
     (hinv : ∀ x ξ, |R| ≤ ‖ξ‖ → (a.coefficient (x, ξ)).IsInvertible) {T : Set (CoordinateSpace n)}
@@ -429,9 +443,10 @@ private theorem exists_bound_cutoffInverse (a : Symbol n V W m)
       (fun α β => (χ.exists_bound_mixedDeriv_comp_inv_smul_snd R α β).imp fun _ h x _ ξ => h x ξ)
       ha (hC.imp fun _ h p hp hpT => h p.1 hpT p.2 hp) α β
 
-/-- The cut-off inverse `χ(ξ / R) a(x, ξ)⁻¹` of a symbol `a` of order `m` that is invertible at
-all frequencies `|R| ≤ ‖ξ‖`, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` there for a constant `C` depending on
-a compact set of positions. It is a symbol of order `-m`, inverse to `a` wherever `χ(ξ / R) = 1`.
+/-- The cut-off inverse $`\chi(\xi / R) a(x, \xi)^{-1}` of a symbol {lean}`a` of order {lean}`m`
+that is invertible at all frequencies $`|R| \le \|\xi\|`, with
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` there for a constant $`C` depending on a compact
+set of positions. It is a symbol of order $`-m`, inverse to {lean}`a` wherever $`\chi(\xi / R) = 1`.
 -/
 def cutoffInverse (a : Symbol n V W m) (χ : FrequencyCutoff (CoordinateSpace n)) (R : ℝ)
     (hinv : ∀ x ξ, |R| ≤ ‖ξ‖ → (a.coefficient (x, ξ)).IsInvertible)
@@ -453,7 +468,8 @@ theorem coefficient_cutoffInverse (p : CoordinateSpace n × CoordinateSpace n) :
     (a.cutoffInverse χ R hinv hbound).coefficient p =
       χ (R⁻¹ • p.2) • (a.coefficient p).inverse := (rfl)
 
-/-- The symbol composed with its cut-off inverse is the cutoff `χ(ξ / R)` times the identity. -/
+/-- The symbol composed with its cut-off inverse is the cutoff $`\chi(\xi / R)` times the identity.
+-/
 theorem coefficient_comp_coefficient_cutoffInverse (x ξ : CoordinateSpace n) :
     (a.coefficient (x, ξ)).comp ((a.cutoffInverse χ R hinv hbound).coefficient (x, ξ)) =
       χ (R⁻¹ • ξ) • ContinuousLinearMap.id ℂ W := by
@@ -461,7 +477,8 @@ theorem coefficient_comp_coefficient_cutoffInverse (x ξ : CoordinateSpace n) :
   · simp [χ.apply_eq_zero_of_norm_le_one hξ]
   · simp [(hinv x ξ (abs_le_norm_of_one_le_norm_inv_smul hξ.le)).self_comp_inverse]
 
-/-- The cut-off inverse composed with the symbol is the cutoff `χ(ξ / R)` times the identity. -/
+/-- The cut-off inverse composed with the symbol is the cutoff $`\chi(\xi / R)` times the identity.
+-/
 theorem coefficient_cutoffInverse_comp_coefficient (x ξ : CoordinateSpace n) :
     ((a.cutoffInverse χ R hinv hbound).coefficient (x, ξ)).comp (a.coefficient (x, ξ)) =
       χ (R⁻¹ • ξ) • ContinuousLinearMap.id ℂ V := by
@@ -469,8 +486,8 @@ theorem coefficient_cutoffInverse_comp_coefficient (x ξ : CoordinateSpace n) :
   · simp [χ.apply_eq_zero_of_norm_le_one hξ]
   · simp [(hinv x ξ (abs_le_norm_of_one_le_norm_inv_smul hξ.le)).inverse_comp_self]
 
-/-- For a nonzero radius `R`, at frequencies `‖ξ‖ ≥ 2 |R|` the cut-off inverse is the pointwise
-inverse of the symbol. -/
+/-- For a nonzero radius {lean}`R`, at frequencies $`\|\xi\| \ge 2 |R|` the cut-off inverse is the
+pointwise inverse of the symbol. -/
 theorem coefficient_cutoffInverse_of_two_mul_abs_le (hR : R ≠ 0) {ξ : CoordinateSpace n}
     (hξ : 2 * |R| ≤ ‖ξ‖) (x : CoordinateSpace n) :
     (a.cutoffInverse χ R hinv hbound).coefficient (x, ξ) = (a.coefficient (x, ξ)).inverse := by
@@ -479,7 +496,7 @@ theorem coefficient_cutoffInverse_of_two_mul_abs_le (hR : R ≠ 0) {ξ : Coordin
     linarith
   simp [χ.apply_eq_one_of_two_le_norm h]
 
-/-- If the symbol satisfies uniform estimates and its inverse satisfies the order `-m` bound with
+/-- If the symbol satisfies uniform estimates and its inverse satisfies the order $`-m` bound with
 a constant independent of the position, the cut-off inverse satisfies uniform estimates. -/
 theorem IsUniform.cutoffInverse {a : Symbol n V W m} (ha : a.IsUniform)
     (χ : FrequencyCutoff (CoordinateSpace n)) (R : ℝ)
@@ -505,8 +522,9 @@ private theorem contDiff_inverse (a : Symbol n V W m) (hinv : ∀ p, (a.coeffici
   contDiff_iff_contDiffAt.2 fun p => a.contDiff_coefficient.contDiffAt.clm_inverse (hinv p)
 
 /-- The estimates of the pointwise inverse of a symbol that is invertible at every point, at the
-positions of a compact set. On the compact set `K × closedBall 0 |R|` the continuous inverse is
-bounded, so the inverse bound at frequencies `|R| ≤ ‖ξ‖` extends to all frequencies. -/
+positions of a compact set. On the compact set
+{lean}`K ×ˢ Metric.closedBall (0 : CoordinateSpace n) |R|` the continuous inverse is bounded, so the
+inverse bound at frequencies $`|R| \le \|\xi\|` extends to all frequencies. -/
 private theorem exists_bound_inverse (a : Symbol n V W m)
     (hinv : ∀ p, (a.coefficient p).IsInvertible) (R : ℝ) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K)
@@ -543,13 +561,14 @@ private theorem exists_bound_inverse (a : Symbol n V W m)
       (fun α β => (e.exists_bound K hK α β).imp fun _ h => h.2)
       (fun α β => (a.exists_bound K hK α β).imp fun _ h => h.2) hC' α β
 
-/-- The pointwise inverse `a(x, ξ)⁻¹` of a symbol `a` of order `m` that is invertible at every
-point, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` at the frequencies `|R| ≤ ‖ξ‖` for a constant `C` depending
-on a compact set of positions. It is a symbol of order `-m`, a two-sided inverse of `a` at every
-point (`TauCeti.Symbol.coefficient_comp_coefficient_inverse`,
-`TauCeti.Symbol.coefficient_inverse_comp_coefficient`). Its hypotheses are those of
-`TauCeti.Symbol.cutoffInverse` together with invertibility at low frequencies, and it involves no
-cutoff. -/
+/-- The pointwise inverse $`a(x, \xi)^{-1}` of a symbol {lean}`a` of order {lean}`m` that is
+invertible at every point, with $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` at the
+frequencies $`|R| \le \|\xi\|` for a constant $`C` depending on a compact set of positions. It is a
+symbol of order $`-m`, a two-sided inverse of {lean}`a` at every point
+({forward}`TauCeti.Symbol.coefficient_comp_coefficient_inverse`,
+{forward}`TauCeti.Symbol.coefficient_inverse_comp_coefficient`). Its hypotheses are those of
+{name}`TauCeti.Symbol.cutoffInverse` together with invertibility at low frequencies, and it involves
+no cutoff. -/
 def inverse (a : Symbol n V W m) (hinv : ∀ p, (a.coefficient p).IsInvertible) (R : ℝ)
     (hbound : ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ C, ∀ x ∈ K, ∀ ξ, |R| ≤ ‖ξ‖ →
       ‖(a.coefficient (x, ξ)).inverse‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (-m / 2)) :
@@ -582,19 +601,22 @@ end Inverse
 
 /-! ### Inverses on a set of points
 
-A symbol `a` need not be invertible at all large frequencies to be inverted where it matters. If
-`a` is elliptic on a set `S` of points `(x, ξ)`, invertible there with the inverse bound of order
-`-m`, then it is elliptic on the closure of `S` (`TauCeti.Symbol.IsEllipticOn.closure`), and
-composing a symbol `r` that vanishes outside `S` with the pointwise inverse of `a`, on either side,
-gives a symbol (`TauCeti.Symbol.compInverse`, `TauCeti.Symbol.inverseComp`): `r a⁻¹` and `a⁻¹ r`
-vanish near every point outside the closure of `S`, and are smooth near every point of the closure
-since invertibility is an open condition. These are the inverses from which microlocal parametrices
-are built, `S` being a conic set of large frequencies over a compact set of positions. -/
+A symbol $`a` need not be invertible at all large frequencies to be inverted where it matters. If
+$`a` is elliptic on a set $`S` of points $`(x, \xi)`, invertible there with the inverse bound of
+order $`-m`, then it is elliptic on the closure of $`S`
+({forward}`TauCeti.Symbol.IsEllipticOn.closure`), and composing a symbol $`r` that vanishes outside
+$`S` with the pointwise inverse of $`a`, on either side, gives a symbol
+({forward}`TauCeti.Symbol.compInverse`, {forward}`TauCeti.Symbol.inverseComp`): $`r a^{-1}` and
+$`a^{-1} r` vanish near every point outside the closure of $`S`, and are smooth near every point of
+the closure since invertibility is an open condition. These are the inverses from which microlocal
+parametrices are built, $`S` being a conic set of large frequencies over a compact set of positions.
+-/
 
 omit [CompleteSpace V] in
-/-- A symbol `a` of order `m` is *elliptic on* a set `S` of points `(x, ξ)` if its value `a(x, ξ)`
-is invertible at every point of `S`, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)` at the points of `S` whose
-position lies in a compact set `K`, for a constant `C` depending on `K`. -/
+/-- A symbol {lean}`a` of order {lean}`m` is _elliptic on_ a set {lean}`S` of points $`(x, \xi)` if
+its value $`a(x, \xi)` is invertible at every point of {lean}`S`, with
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` at the points of {lean}`S` whose position lies in
+a compact set $`K`, for a constant $`C` depending on $`K`. -/
 def IsEllipticOn (a : Symbol n V W m) (S : Set (CoordinateSpace n × CoordinateSpace n)) : Prop :=
   ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ C : ℝ, ∀ p ∈ S, p.1 ∈ K →
     (a.coefficient p).IsInvertible ∧ ‖(a.coefficient p).inverse‖ ≤ C * (1 + ‖p.2‖ ^ 2) ^ (-m / 2)
@@ -609,7 +631,7 @@ theorem isEllipticOn_iff {a : Symbol n V W m} :
   Iff.rfl
 
 omit [CompleteSpace V] in
-/-- The value of a symbol elliptic on `S` is invertible at every point of `S`. -/
+/-- The value of a symbol elliptic on {lean}`S` is invertible at every point of {lean}`S`. -/
 theorem IsEllipticOn.isInvertible {a : Symbol n V W m} (ha : a.IsEllipticOn S) {p}
     (hp : p ∈ S) : (a.coefficient p).IsInvertible := by
   obtain ⟨C, hC⟩ := ha {p.1} isCompact_singleton
@@ -622,17 +644,18 @@ theorem IsEllipticOn.mono {a : Symbol n V W m} (ha : a.IsEllipticOn S)
   fun K hK => (ha K hK).imp fun _ hC p hp hpK => hC p (h hp) hpK
 
 omit [CompleteSpace V] in
-/-- A symbol of the same order which agrees on `S` with a symbol elliptic on `S` is elliptic on
-`S`. -/
+/-- A symbol of the same order which agrees on {lean}`S` with a symbol elliptic on {lean}`S` is
+elliptic on {lean}`S`. -/
 theorem IsEllipticOn.congr {a : Symbol n V W m} (ha : a.IsEllipticOn S) {m' : ℝ}
     {b : Symbol n V W m'} (hm : m' = m) (h : ∀ p ∈ S, b.coefficient p = a.coefficient p) :
     b.IsEllipticOn S := by
   subst hm
   exact fun K hK => (ha K hK).imp fun _ hC p hp hpK => h p hp ▸ hC p hp hpK
 
-/-- **Ellipticity passes to the closure.** A symbol elliptic on a set `S` is elliptic on its
-closure: near a limit point `p` of `S`, the values of `a` are invertible with inverses bounded by a
-multiple of `⟨ξ⟩^(-m)`, so `a(p)` is a small perturbation of such a value. -/
+/-- *Ellipticity passes to the closure.* A symbol elliptic on a set {lean}`S` is elliptic on its
+closure: near a limit point $`p` of {lean}`S`, the values of {lean}`a` are invertible with inverses
+bounded by a multiple of $`\langle\xi\rangle^{-m}`, so $`a(p)` is a small perturbation of such a
+value. -/
 theorem IsEllipticOn.closure {a : Symbol n V W m} (ha : a.IsEllipticOn S) :
     a.IsEllipticOn (closure S) := by
   intro K hK
@@ -668,7 +691,7 @@ theorem IsEllipticOn.closure {a : Symbol n V W m} (ha : a.IsEllipticOn S) :
   nlinarith [mul_nonneg hC0 hwp.le]
 
 omit [CompleteSpace V] in
-/-- A symbol of order `0` that is the identity on a set `S` is elliptic on `S`. -/
+/-- A symbol of order $`0` that is the identity on a set {lean}`S` is elliptic on {lean}`S`. -/
 theorem isEllipticOn_of_coefficient_eq_id {c : Symbol n V V 0}
     (hc : ∀ p ∈ S, c.coefficient p = ContinuousLinearMap.id ℂ V) : c.IsEllipticOn S :=
   isEllipticOn_iff.2 fun _ _ ↦ ⟨1, fun p hp _ ↦ by
@@ -678,8 +701,9 @@ theorem isEllipticOn_of_coefficient_eq_id {c : Symbol n V V 0}
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] {μ : ℝ}
 
-/-- The symbol `r(x, ξ) a(x, ξ)⁻¹` of order `μ - m`, for a symbol `r` of order `μ` vanishing
-outside a set `S` on which the symbol `a` of order `m` is elliptic. Outside `S` it is `0`. -/
+/-- The symbol $`r(x, \xi) a(x, \xi)^{-1}` of order $`\mu - m`, for a symbol {lean}`r` of order
+{lean}`μ` vanishing outside a set {lean}`S` on which the symbol {lean}`a` of order {lean}`m` is
+elliptic. Outside {lean}`S` it is $`0`. -/
 def compInverse (r : Symbol n V U μ) (a : Symbol n V W m) (hr : ∀ p ∉ S, r.coefficient p = 0)
     (ha : a.IsEllipticOn S) : Symbol n W U (μ + -m) where
   coefficient p := (r.coefficient p).comp (a.coefficient p).inverse
@@ -693,8 +717,9 @@ def compInverse (r : Symbol n V U μ) (a : Symbol n V W m) (hr : ∀ p ∉ S, r.
     (fun α β => (a.exists_bound K hK α β).imp fun _ h => h.2)
     ((ha.closure K hK).imp fun _ h p hp hpK => (h p hp hpK).2)
 
-/-- The symbol `a(x, ξ)⁻¹ r(x, ξ)` of order `μ - m`, for a symbol `r` of order `μ` vanishing
-outside a set `S` on which the symbol `a` of order `m` is elliptic. Outside `S` it is `0`. -/
+/-- The symbol $`a(x, \xi)^{-1} r(x, \xi)` of order $`\mu - m`, for a symbol {lean}`r` of order
+{lean}`μ` vanishing outside a set {lean}`S` on which the symbol {lean}`a` of order {lean}`m` is
+elliptic. Outside {lean}`S` it is $`0`. -/
 def inverseComp (a : Symbol n V W m) (r : Symbol n U W μ) (hr : ∀ p ∉ S, r.coefficient p = 0)
     (ha : a.IsEllipticOn S) : Symbol n U V (-m + μ) where
   coefficient p := (a.coefficient p).inverse.comp (r.coefficient p)
@@ -722,12 +747,13 @@ theorem coefficient_compInverse (p : CoordinateSpace n × CoordinateSpace n) :
     (r.compInverse a hr ha).coefficient p = (r.coefficient p).comp (a.coefficient p).inverse :=
   (rfl)
 
-/-- The composition `r a⁻¹` vanishes outside `S`. -/
+/-- The composition $`r a^{-1}` vanishes outside {lean}`S`. -/
 theorem coefficient_compInverse_of_notMem {p : CoordinateSpace n × CoordinateSpace n}
     (hp : p ∉ S) : (r.compInverse a hr ha).coefficient p = 0 := by
   simp [hr p hp]
 
-/-- **`r a⁻¹` inverts `a` on the left up to `r`**: `(r a⁻¹) a = r` at every point. -/
+/-- *$`r a^{-1}` inverts {lean}`a` on the left up to {lean}`r`*: $`(r a^{-1}) a = r` at every point.
+-/
 theorem coefficient_compInverse_comp_coefficient (p : CoordinateSpace n × CoordinateSpace n) :
     ((r.compInverse a hr ha).coefficient p).comp (a.coefficient p) = r.coefficient p := by
   by_cases hp : p ∈ S
@@ -746,12 +772,13 @@ theorem coefficient_inverseComp (p : CoordinateSpace n × CoordinateSpace n) :
     (a.inverseComp r hr ha).coefficient p = (a.coefficient p).inverse.comp (r.coefficient p) :=
   (rfl)
 
-/-- The composition `a⁻¹ r` vanishes outside `S`. -/
+/-- The composition $`a^{-1} r` vanishes outside {lean}`S`. -/
 theorem coefficient_inverseComp_of_notMem {p : CoordinateSpace n × CoordinateSpace n}
     (hp : p ∉ S) : (a.inverseComp r hr ha).coefficient p = 0 := by
   simp [hr p hp]
 
-/-- **`a⁻¹ r` inverts `a` on the right up to `r`**: `a (a⁻¹ r) = r` at every point. -/
+/-- *$`a^{-1} r` inverts {lean}`a` on the right up to {lean}`r`*: $`a (a^{-1} r) = r` at every
+point. -/
 theorem coefficient_comp_coefficient_inverseComp (p : CoordinateSpace n × CoordinateSpace n) :
     (a.coefficient p).comp ((a.inverseComp r hr ha).coefficient p) = r.coefficient p := by
   by_cases hp : p ∈ S

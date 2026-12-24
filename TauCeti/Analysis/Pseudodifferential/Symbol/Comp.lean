@@ -7,31 +7,38 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise composition of symbols
 
-This file defines the pointwise composition `TauCeti.Symbol.comp` of symbols of orders `m'` and `m`,
-giving a symbol of order `m' + m` (for matrices, the matrix product).
+This file defines the pointwise composition {forward}`TauCeti.Symbol.comp` of symbols of orders
+$`m'` and $`m`, giving a symbol of order $`m' + m` (for matrices, the matrix product).
 
-By the Leibniz rule `ContinuousLinearMap.mixedDeriv_of_bilinear`, `∂_x^α ∂_ξ^β (b ∘ a)` is a sum
-of terms `∂_x^{α₁} ∂_ξ^{β₁} b ∘ ∂_x^{α₂} ∂_ξ^{β₂} a`, each of size
-`⟨ξ⟩^(m' - |β₁|) ⟨ξ⟩^(m - |β₂|) = ⟨ξ⟩^(m' + m - |β|)`. This estimate holds for every continuous
-bilinear map (`ContinuousLinearMap.norm_mixedDeriv_le_of_bilinear`) and specializes to composition
-(`TauCeti.Symbol.norm_mixedDeriv_comp_le`).
+By the Leibniz rule {name}`ContinuousLinearMap.mixedDeriv_of_bilinear`,
+$`\partial_x^\alpha \partial_\xi^\beta (b \circ a)` is a sum of terms
+$`\partial_x^{\alpha_1} \partial_\xi^{\beta_1} b \circ \partial_x^{\alpha_2} \partial_\xi^{\beta_2} a`,
+each of size
+$`\langle\xi\rangle^{m' - |\beta_1|} \langle\xi\rangle^{m - |\beta_2|} = \langle\xi\rangle^{m' + m - |\beta|}`.
+This estimate holds for every continuous bilinear map
+({forward}`ContinuousLinearMap.norm_mixedDeriv_le_of_bilinear`) and specializes to composition
+({forward}`TauCeti.Symbol.norm_mixedDeriv_comp_le`).
 
 Composition is bilinear and associative, has the constant identity symbol as two-sided identity
-(`TauCeti.Symbol.const_id_comp`, `TauCeti.Symbol.comp_const_id`), preserves uniform estimates
-(`TauCeti.Symbol.IsUniform.comp`) and compact spatial support of either factor
-(`TauCeti.Symbol.HasCompactSpatialSupport.comp_right`,
-`TauCeti.Symbol.HasCompactSpatialSupport.comp_left`), and obeys the Leibniz rule for spatial and
-frequency derivatives (`TauCeti.Symbol.spatialDeriv_comp`, `TauCeti.Symbol.frequencyDeriv_comp`).
+({forward}`TauCeti.Symbol.const_id_comp`, {forward}`TauCeti.Symbol.comp_const_id`), preserves
+uniform estimates ({forward}`TauCeti.Symbol.IsUniform.comp`) and compact spatial support of either
+factor ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.comp_right`,
+{forward}`TauCeti.Symbol.HasCompactSpatialSupport.comp_left`), and obeys the Leibniz rule for
+spatial and frequency derivatives ({forward}`TauCeti.Symbol.spatialDeriv_comp`,
+{forward}`TauCeti.Symbol.frequencyDeriv_comp`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.1.
 -/
 
 public section
@@ -47,12 +54,13 @@ namespace Symbol
 variable {n : ℕ} {V W U : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] [NormedAddCommGroup U] [NormedSpace ℂ U] {m m' m'' : ℝ}
 
-/-- The **Leibniz estimate** for a continuous bilinear map `B`: bounds `C s t ⟨ξ⟩^(μ - |t|)` and
-`D s t ⟨ξ⟩^(ν - |t|)` on the mixed derivatives of `f` and `g` at `(x, ξ)` of total length at most
-`|α| + |β|` bound the mixed derivative `∂_x^α ∂_ξ^β` of `p ↦ B (f p) (g p)` by `‖B‖` times a
-constant times `⟨ξ⟩^(μ + ν - |β|)`. The constant sums `C s₁ t₁ * D s₂ t₂` over all splittings of
-`α` into `s₁, s₂` and of `β` into `t₁, t₂`, as in the Leibniz rule
-`ContinuousLinearMap.mixedDeriv_of_bilinear`. -/
+/-- The *Leibniz estimate* for a continuous bilinear map {lean}`B`: bounds
+$`C s t \langle\xi\rangle^{\mu - |t|}` and $`D s t \langle\xi\rangle^{\nu - |t|}` on the mixed
+derivatives of {lean}`f` and {lean}`g` at $`(x, \xi)` of total length at most $`|\alpha| + |\beta|`
+bound the mixed derivative $`\partial_x^\alpha \partial_\xi^\beta` of {lean}`fun p => B (f p) (g p)`
+by $`\|B\|` times a constant times $`\langle\xi\rangle^{\mu + \nu - |\beta|}`. The constant sums
+$`C(s_1, t_1) \cdot D(s_2, t_2)` over all splittings of {lean}`α` into $`s_1, s_2` and of {lean}`β`
+into $`t_1, t_2`, as in the Leibniz rule {name}`ContinuousLinearMap.mixedDeriv_of_bilinear`. -/
 theorem _root_.ContinuousLinearMap.norm_mixedDeriv_le_of_bilinear {F G H : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] (B : F →L[ℝ] G →L[ℝ] H)
@@ -97,7 +105,7 @@ theorem _root_.ContinuousLinearMap.norm_mixedDeriv_le_of_bilinear {F G H : Type*
         rw [hw]
         ring
 
-/-- The constant in `norm_mixedDeriv_comp_le` is nonnegative. -/
+/-- The constant in {forward}`norm_mixedDeriv_comp_le` is nonnegative. -/
 private theorem comp_bound_nonneg {C D : List (Fin n) → List (Fin n) → ℝ}
     (hC : ∀ s t, 0 ≤ C s t) (hD : ∀ s t, 0 ≤ D s t) (α β : List (Fin n)) :
     0 ≤ (β.sublists'.revzip.map fun t =>
@@ -108,12 +116,14 @@ private theorem comp_bound_nonneg {C D : List (Fin n) → List (Fin n) → ℝ}
       obtain ⟨s, -, rfl⟩ := List.mem_map.1 h'
       exact mul_nonneg (hC _ _) (hD _ _)
 
-/-- The product estimate behind `TauCeti.Symbol.comp`: bounds `C s t ⟨ξ⟩^(m' - |t|)` and
-`D s t ⟨ξ⟩^(m - |t|)` on all mixed derivatives of `b` and `a` at `(x, ξ)` bound the mixed
-derivative `∂_x^α ∂_ξ^β` of `b ∘ a` by a constant times `⟨ξ⟩^(m' + m - |β|)`. The constant sums
-`C s₁ t₁ * D s₂ t₂` over all splittings of `α` into `s₁, s₂` and of `β` into `t₁, t₂`, as in the
-Leibniz rule. This is `ContinuousLinearMap.norm_mixedDeriv_le_of_bilinear` for composition, whose
-norm is at most `1`. -/
+/-- The product estimate behind {forward}`TauCeti.Symbol.comp`: bounds
+$`C s t \langle\xi\rangle^{m' - |t|}` and $`D s t \langle\xi\rangle^{m - |t|}` on all mixed
+derivatives of {lean}`b` and {lean}`a` at $`(x, \xi)` bound the mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta` of $`b \circ a` by a constant times
+$`\langle\xi\rangle^{m' + m - |\beta|}`. The constant sums $`C(s_1, t_1) \cdot D(s_2, t_2)` over all
+splittings of {lean}`α` into $`s_1, s_2` and of {lean}`β` into $`t_1, t_2`, as in the Leibniz rule.
+This is {name}`ContinuousLinearMap.norm_mixedDeriv_le_of_bilinear` for composition, whose norm is at
+most $`1`. -/
 theorem norm_mixedDeriv_comp_le {b : CoordinateSpace n × CoordinateSpace n → W →L[ℂ] U}
     {a : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W} (hb : ContDiff ℝ ∞ b)
     (ha : ContDiff ℝ ∞ a) {x ξ : CoordinateSpace n} {C D : List (Fin n) → List (Fin n) → ℝ}
@@ -137,8 +147,9 @@ theorem norm_mixedDeriv_comp_le {b : CoordinateSpace n × CoordinateSpace n → 
     (fun s t _ => hD s t)).trans ?_
   exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_left hS hB) (by positivity)
 
-/-- The pointwise composition `(x, ξ) ↦ b(x, ξ) ∘ a(x, ξ)` of symbols of orders `m'` and `m` is a
-symbol of order `m' + m`. For matrix-valued symbols this is the matrix product. -/
+/-- The pointwise composition $`(x, \xi) \mapsto b(x, \xi) \circ a(x, \xi)` of symbols of orders
+{lean}`m'` and {lean}`m` is a symbol of order $`m' + m`. For matrix-valued symbols this is the
+matrix product. -/
 def comp (b : Symbol n W U m') (a : Symbol n V W m) : Symbol n V U (m' + m) where
   coefficient p := (b.coefficient p).comp (a.coefficient p)
   contDiff_coefficient :=
@@ -230,7 +241,7 @@ theorem comp_inclusion (h : m ≤ m'') (b : Symbol n W U m') (a : Symbol n V W m
   simp only [coefficient_comp, coefficient_inclusion]
 
 /-- Composition of symbols is associative, up to the identification of the orders
-`(m'' + m') + m = m'' + (m' + m)`. -/
+$`(m'' + m') + m = m'' + (m' + m)`. -/
 theorem comp_assoc {U' : Type*} [NormedAddCommGroup U'] [NormedSpace ℂ U'] (c : Symbol n U U' m'')
     (b : Symbol n W U m') (a : Symbol n V W m) :
     (c.comp b).comp a = inclusion (add_assoc m'' m' m).ge (c.comp (b.comp a)) := by
@@ -262,7 +273,7 @@ theorem HasCompactSpatialSupport.comp_left {a : Symbol n V W m}
   obtain ⟨K, hK, hKa⟩ := hasCompactSpatialSupport_iff.1 ha
   exact hasCompactSpatialSupport_iff.2 ⟨K, hK, fun x hx ξ => by simp [hKa x hx ξ]⟩
 
-/-- The constant symbol `id` is a left identity for composition. -/
+/-- The constant symbol {name}`id` is a left identity for composition. -/
 @[simp]
 theorem const_id_comp (a : Symbol n V W m) :
     (const (ContinuousLinearMap.id ℂ W)).comp a = inclusion (zero_add m).ge a := by
@@ -270,7 +281,7 @@ theorem const_id_comp (a : Symbol n V W m) :
   funext p
   simp
 
-/-- The constant symbol `id` is a right identity for composition. -/
+/-- The constant symbol {name}`id` is a right identity for composition. -/
 @[simp]
 theorem comp_const_id (b : Symbol n W U m') :
     b.comp (const (ContinuousLinearMap.id ℂ W)) = inclusion (add_zero m').ge b := by
@@ -289,9 +300,9 @@ theorem spatialDeriv_comp (j : Fin n) (b : Symbol n W U m') (a : Symbol n V W m)
       ((b.contDiff_coefficient.comp (contDiff_prodMk_left ξ)).of_le (by simp))
       ((a.contDiff_coefficient.comp (contDiff_prodMk_left ξ)).of_le (by simp)) j x
 
-/-- The Leibniz rule for a frequency derivative of a composition. The orders `m' - 1 + m` and
-`m' + (m - 1)` of the two terms are identified with the order `m' + m - 1` of the left side
-through `Symbol.inclusion`. -/
+/-- The Leibniz rule for a frequency derivative of a composition. The orders $`m' - 1 + m` and
+$`m' + (m - 1)` of the two terms are identified with the order $`m' + m - 1` of the left side
+through {name}`Symbol.inclusion`. -/
 theorem frequencyDeriv_comp (j : Fin n) (b : Symbol n W U m') (a : Symbol n V W m) :
     frequencyDeriv j (b.comp a) =
       inclusion (by linarith) ((frequencyDeriv j b).comp a) +

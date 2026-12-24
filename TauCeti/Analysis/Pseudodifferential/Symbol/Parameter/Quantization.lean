@@ -10,55 +10,61 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Contour
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Sobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantization of contour integrals of parameter-dependent symbols
 
-Let `a` be a parameter-dependent symbol of order `m` (`TauCeti.ParameterSymbol`), `γ` a path in its
-set of spectral parameters going to infinity at least linearly and `g` a weight with
-`‖g t‖ ≤ C (|t| ^ σ + (1 + |t|) ^ σ)`, where `-1 < σ` and `m + 2 σ + 2 < 0`. The contour integral
-`c(x, ξ) = ∫ g(t) a(x, ξ, γ(t)) dt` is a symbol of order `m + 2 σ + 2`
-(`TauCeti.ParameterSymbol.contourIntegral`). This file shows that its quantization is the integral
-of the quantizations along the path:
+Let $`a` be a parameter-dependent symbol of order $`m` ({name}`TauCeti.ParameterSymbol`), $`\gamma`
+a path in its set of spectral parameters going to infinity at least linearly and $`g` a weight with
+$`\|g t\| \le C (|t|^{\sigma} + (1 + |t|)^{\sigma})`, where $`-1 < \sigma` and
+$`m + 2 \sigma + 2 < 0`. The contour integral $`c(x, \xi) = \int g(t) a(x, \xi, \gamma(t)) \, dt` is
+a symbol of order $`m + 2 \sigma + 2` ({name}`TauCeti.ParameterSymbol.contourIntegral`). This file
+shows that its quantization is the integral of the quantizations along the path:
 
-`Op(c) = ∫ g(t) Op(a(γ t)) dt`.
+$`\operatorname{Op}(c) = \int g(t) \operatorname{Op}(a(\gamma(t))) \, dt`.
 
-This is how Seeley's construction of the complex powers of an elliptic operator `A` passes from
-symbols to operators: the power `A^{-σ}` is an integral of the resolvents `(A - λ)⁻¹` along a
-contour, these are quantizations of a resolvent parametrix `b(λ)` up to remainders decaying in `λ`,
-and the integral of the quantizations `Op(b(λ))` is the quantization of the contour integral of
-`b`.
+This is how Seeley's construction of the complex powers of an elliptic operator $`A` passes from
+symbols to operators: the power $`A^{-\sigma}` is an integral of the resolvents
+$`(A - \lambda)^{-1}` along a contour, these are quantizations of a resolvent parametrix
+$`b(\lambda)` up to remainders decaying in $`\lambda`, and the integral of the quantizations
+$`\operatorname{Op}(b(\lambda))` is the quantization of the contour integral of $`b`.
 
-* On a Schwartz function `u`, at each position `x`, the identity
-  `Op(c) u (x) = ∫ g(t) Op(a(γ t)) u (x) dt` holds with an integrable right side
-  (`TauCeti.ParameterSymbol.quantizeSchwartzValue_contourIntegral`,
-  `TauCeti.ParameterSymbol.integrable_smul_quantizeSchwartzValue_toSymbol`). This is the
+* On a Schwartz function $`u`, at each position $`x`, the identity
+  $`\operatorname{Op}(c) u (x) = \int g(t) \operatorname{Op}(a(\gamma(t))) u (x) \, dt` holds with
+  an integrable right side
+  ({forward}`TauCeti.ParameterSymbol.quantizeSchwartzValue_contourIntegral`,
+  {forward}`TauCeti.ParameterSymbol.integrable_smul_quantizeSchwartzValue_toSymbol`). This is the
   exchange of quantization and a parameter integral with an integrable majorant
-  (`TauCeti.quantizeSchwartzValue_integral_of_integrable_bound`): the coefficients
-  `g(t) a(x, ξ, γ(t))` are dominated by `G(t)` with `G` integrable, uniformly in the frequency,
-  because a symbol of order `m ≤ 0` has size at most a multiple of `(1 + ‖z‖ ^ (1 / 2)) ^ m` at the
-  spectral parameter `z`
-  (`TauCeti.ParameterSymbol.exists_integrable_norm_mul_one_add_sqrt_rpow_le`).
-* If `a` vanishes at the positions outside a compact set `K`, the same holds after pairing with an
-  integrable function `φ` of the position
-  (`TauCeti.ParameterSymbol.integral_smul_quantizeSchwartzValue_contourIntegral`); this is the
-  identity of tempered distributions on Schwartz input.
-* For such `a`, between Sobolev spaces of Hilbert-space-valued functions, the identity holds as a
-  Bochner integral of bounded operators `H^s → H^{s - m'}` for every order `m'` with
-  `m + 2 σ + 2 < m' ≤ 0` (`TauCeti.ParameterSymbol.quantizeSobolev_contourIntegral`). The operators
-  `Op(a(γ t))` depend continuously on `t` in operator norm, because `z ↦ a(z)` is continuous into
-  the symbols of order `m' > m` (`TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol`), and
-  their norms are at most `C (1 + ‖γ t‖ ^ (1 / 2)) ^ (m - m')`
-  (`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_inclusion_toSymbol_le`), which is
-  integrable against `g` since `m + 2 σ + 2 < m'`. At the order `m' = m + 2 σ + 2` of the contour
-  integral itself, this bound against the weight `|t| ^ σ` decays only like `|t| ^ (-1)`, which is
-  not integrable.
+  ({name}`TauCeti.quantizeSchwartzValue_integral_of_integrable_bound`): the coefficients
+  $`g(t) a(x, \xi, \gamma(t))` are dominated by $`G(t)` with $`G` integrable, uniformly in the
+  frequency, because a symbol of order $`m \le 0` has size at most a multiple of
+  $`(1 + \|z\|^{1 / 2})^m` at the spectral parameter $`z`
+  ({name}`TauCeti.ParameterSymbol.exists_integrable_norm_mul_one_add_sqrt_rpow_le`).
+* If $`a` vanishes at the positions outside a compact set $`K`, the same holds after pairing with an
+  integrable function $`\varphi` of the position
+  ({forward}`TauCeti.ParameterSymbol.integral_smul_quantizeSchwartzValue_contourIntegral`); this is
+  the identity of tempered distributions on Schwartz input.
+* For such $`a`, between Sobolev spaces of Hilbert-space-valued functions, the identity holds as a
+  Bochner integral of bounded operators $`H^s \to H^{s - m'}` for every order $`m'` with
+  $`m + 2 \sigma + 2 < m' \le 0`
+  ({forward}`TauCeti.ParameterSymbol.quantizeSobolev_contourIntegral`). The operators
+  $`\operatorname{Op}(a(\gamma t))` depend continuously on $`t` in operator norm, because
+  $`z \mapsto a(z)` is continuous into the symbols of order $`m' > m`
+  ({name}`TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol`), and their norms are at most
+  $`C (1 + \|\gamma t\|^{1 / 2})^{m - m'}`
+  ({name}`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_inclusion_toSymbol_le`), which is
+  integrable against $`g` since $`m + 2 \sigma + 2 < m'`. At the order $`m' = m + 2 \sigma + 2` of
+  the contour integral itself, this bound against the weight $`|t|^{\sigma}` decays only like
+  $`|t|^{-1}`, which is not integrable.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§10–11.
 -/
 
@@ -85,7 +91,7 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCom
   (hm : m + 2 * σ + 2 < 0)
 
 include hγΛ hγc hgσ hσ hm in
-/-- The integrand `g(t) a(x, ξ, γ(t))` of a contour integral is bounded, uniformly in the
+/-- The integrand $`g(t) a(x, \xi, \gamma(t))` of a contour integral is bounded, uniformly in the
 positions of a compact set and in the frequency, by an integrable function of the time. -/
 private theorem exists_integrable_norm_mul_norm_coefficient_le {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) :
@@ -107,8 +113,8 @@ private theorem exists_integrable_norm_mul_norm_coefficient_le {K : Set (Coordin
     _ ≤ D * G t := mul_le_mul_of_nonneg_left (hGb t) hD0
 
 include hγ hγΛ in
-/-- The coefficient of `a` along the path, at positions and frequencies depending continuously on
-a parameter, is continuous. -/
+/-- The coefficient of {lean}`a` along the path, at positions and frequencies depending continuously
+on a parameter, is continuous. -/
 private theorem continuous_coefficient_comp {X : Type*} [TopologicalSpace X]
     {q : X → CoordinateSpace n × CoordinateSpace n} (hq : Continuous q) {τ : X → ℝ}
     (hτ : Continuous τ) :
@@ -117,8 +123,8 @@ private theorem continuous_coefficient_comp {X : Type*} [TopologicalSpace X]
     fun _ ↦ ⟨mem_univ _, hγΛ _⟩
 
 include hγ hγΛ hg in
-/-- The weighted coefficients `g(t) a((x, ξ), γ(t))` along the path are jointly measurable in the
-time and the frequency. -/
+/-- The weighted coefficients $`g(t) a((x, \xi), \gamma(t))` along the path are jointly measurable
+in the time and the frequency. -/
 private theorem aestronglyMeasurable_smul_coefficient (x : CoordinateSpace n) :
     AEStronglyMeasurable (fun p : ℝ × CoordinateSpace n ↦ g p.1 • a.coefficient ((x, p.2), γ p.1))
       (volume.prod volume) :=
@@ -128,7 +134,7 @@ private theorem aestronglyMeasurable_smul_coefficient (x : CoordinateSpace n) :
 
 variable (u : 𝓢(CoordinateSpace n, V))
 
-/-- The weighted symbol at `γ t` quantizes to the weighted quantization. -/
+/-- The weighted symbol at {lean}`γ t` quantizes to the weighted quantization. -/
 private theorem quantizeSchwartzValue_smul_coefficient (t : ℝ) (y : CoordinateSpace n) :
     quantizeSchwartzValue (fun p ↦ g t • a.coefficient (p, γ t)) u y =
       g t • quantizeSchwartzValue (a.toSymbol (γ t)).coefficient u y := by
@@ -140,8 +146,8 @@ private theorem quantizeSchwartzValue_smul_coefficient (t : ℝ) (y : Coordinate
 variable (x : CoordinateSpace n)
 
 include hγ hγΛ hg hγc hgσ hσ hm in
-/-- **The integrand is integrable.** For a Schwartz function `u` and a position `x`, the
-quantizations of the symbols along the path, weighted by `g`, are integrable in the time. -/
+/-- *The integrand is integrable.* For a Schwartz function {lean}`u` and a position {lean}`x`, the
+quantizations of the symbols along the path, weighted by {lean}`g`, are integrable in the time. -/
 theorem integrable_smul_quantizeSchwartzValue_toSymbol :
     Integrable fun t ↦ g t • quantizeSchwartzValue (a.toSymbol (γ t)).coefficient u x := by
   obtain ⟨G, hG, -, hGb⟩ := a.exists_integrable_norm_mul_norm_coefficient_le hγΛ hγc hgσ hσ hm
@@ -152,11 +158,13 @@ theorem integrable_smul_quantizeSchwartzValue_toSymbol :
       (a.aestronglyMeasurable_smul_coefficient hγ hγΛ hg x) hG fun t ξ ↦ by
         simpa [norm_smul] using hGb t x rfl ξ
 
-/-- **Quantization of a contour integral, on Schwartz functions.** For a Schwartz function `u` and
-a position `x`, the quantization of the contour integral `∫ g(t) a(·, ·, γ(t)) dt` is the integral
-of the quantizations of the symbols along the path:
+/-- *Quantization of a contour integral, on Schwartz functions.* For a Schwartz function {lean}`u`
+and a position {lean}`x`, the quantization of the contour integral
+$`\int g(t) a(\cdot, \cdot, \gamma(t)) \, dt` is the integral of the quantizations of the symbols
+along the path:
 
-`Op(∫ g(t) a(γ t) dt) u (x) = ∫ g(t) Op(a(γ t)) u (x) dt`. -/
+$`\operatorname{Op}\left(\int g(t) a(\gamma(t)) \, dt\right) u (x) = \int g(t) \operatorname{Op}(a(\gamma(t))) u (x) \, dt`.
+-/
 theorem quantizeSchwartzValue_contourIntegral :
     quantizeSchwartzValue (a.contourIntegral hγ hγΛ hg hγc hgσ hσ hm).coefficient u x =
       ∫ t, g t • quantizeSchwartzValue (a.toSymbol (γ t)).coefficient u x := by
@@ -171,9 +179,9 @@ theorem quantizeSchwartzValue_contourIntegral :
   simp only [a.quantizeSchwartzValue_smul_coefficient u]
 
 include hγΛ hγc hgσ hσ hm in
-/-- If `a` vanishes at the positions outside a compact set, the weighted quantizations
-`g(t) Op(a(γ t)) u (y)` are bounded, uniformly in the position, by an integrable function of the
-time. -/
+/-- If {lean}`a` vanishes at the positions outside a compact set, the weighted quantizations
+$`g(t) \operatorname{Op}(a(\gamma t)) u (y)` are bounded, uniformly in the position, by an
+integrable function of the time. -/
 private theorem exists_integrable_norm_smul_quantizeSchwartzValue_le {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (ha : ∀ x ∉ K, ∀ ξ z, a.coefficient ((x, ξ), z) = 0) :
     ∃ G : ℝ → ℝ, Integrable G ∧ ∀ t y,
@@ -192,8 +200,8 @@ private theorem exists_integrable_norm_smul_quantizeSchwartzValue_le {K : Set (C
     exact mul_nonneg (hG0 t) (integral_nonneg fun _ ↦ by positivity)
 
 include hγ hγΛ hg in
-/-- The weighted quantizations `g(t) Op(a(γ t)) u (y)` are jointly measurable in the position and
-the time, as integrals in the frequency of a jointly measurable integrand. -/
+/-- The weighted quantizations $`g(t) \operatorname{Op}(a(\gamma t)) u (y)` are jointly measurable
+in the position and the time, as integrals in the frequency of a jointly measurable integrand. -/
 private theorem aestronglyMeasurable_smul_quantizeSchwartzValue_toSymbol :
     AEStronglyMeasurable (fun p : CoordinateSpace n × ℝ ↦
       g p.2 • quantizeSchwartzValue (a.toSymbol (γ p.2)).coefficient u p.1)
@@ -214,12 +222,13 @@ private theorem aestronglyMeasurable_smul_quantizeSchwartzValue_toSymbol :
     rw [← a.quantizeSchwartzValue_smul_coefficient u, quantizeSchwartzValue_def])
 
 include hγ hγΛ hg hγc hgσ hσ hm in
-/-- **Quantization of a contour integral, against a test function.** If `a` vanishes at the
-positions outside a compact set, then for a Schwartz function `u` and an integrable function `φ`,
+/-- *Quantization of a contour integral, against a test function.* If {lean}`a` vanishes at the
+positions outside a compact set, then for a Schwartz function {lean}`u` and an integrable function
+{lean}`φ`,
 
-`∫ φ(x) Op(∫ g(t) a(γ t) dt) u (x) dx = ∫ g(t) ∫ φ(x) Op(a(γ t)) u (x) dx dt`.
+$`\int \varphi(x) \operatorname{Op}\left(\int g(t) a(\gamma(t)) \, dt\right) u (x) \, dx = \int g(t) \int \varphi(x) \operatorname{Op}(a(\gamma(t))) u (x) \, dx \, dt`.
 
-For a Schwartz function `φ` both sides are pairings of tempered distributions. -/
+For a Schwartz function {lean}`φ` both sides are pairings of tempered distributions. -/
 theorem integral_smul_quantizeSchwartzValue_contourIntegral {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (ha : ∀ x ∉ K, ∀ ξ z, a.coefficient ((x, ξ), z) = 0)
     {φ : CoordinateSpace n → ℂ} (hφ : Integrable φ) :
@@ -265,10 +274,12 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCom
   (ha : ∀ x ∉ K, ∀ ξ z, a.coefficient ((x, ξ), z) = 0) (s : ℝ)
 
 include hγ hγΛ hg hγc hgσ hσ hm' hm'0 in
-/-- **The quantized integrand is Bochner integrable.** If `a` vanishes at the positions outside a
-compact set `K` and `m + 2 σ + 2 < m' ≤ 0`, the operators `g(t) Op(a(γ t)) : H^s → H^{s - m'}`
-are integrable in operator norm. They depend continuously on `t`, and their norms are at most
-`C ‖g t‖ (1 + ‖γ t‖ ^ (1 / 2)) ^ (m - m')`, which is integrable since `m + 2 σ + 2 < m'`. -/
+/-- *The quantized integrand is Bochner integrable.* If {lean}`a` vanishes at the positions outside
+a compact set {lean}`K` and $`m + 2 \sigma + 2 < m' \le 0`, the operators
+$`g(t) \operatorname{Op}(a(\gamma t)) : H^s \to H^{s - m'}` are integrable in operator norm. They
+depend continuously on $`t`, and their norms are at most
+$`C \|g t\| (1 + \|\gamma t\|^{1 / 2})^{m - m'}`, which is integrable since
+$`m + 2 \sigma + 2 < m'`. -/
 theorem integrable_smul_quantizeSobolev_toSymbol :
     Integrable fun t ↦ g t •
       (Symbol.inclusion (m' := m') (by linarith) (a.toSymbol (γ t))).quantizeSobolev
@@ -296,12 +307,14 @@ theorem integrable_smul_quantizeSobolev_toSymbol :
     _ ≤ C * G t := mul_le_mul_of_nonneg_left (hGb t) hC0
 
 include hγ hγΛ hg hγc hgσ hσ hm' hm'0 in
-/-- **Quantization of a contour integral, on Sobolev spaces.** Let `a` vanish at the positions
-outside a compact set `K`, and let `m + 2 σ + 2 < m' ≤ 0`. As bounded operators
-`H^s → H^{s - m'}`, the quantization of the contour integral `∫ g(t) a(·, ·, γ(t)) dt` is the
-Bochner integral of the quantizations of the symbols along the path:
+/-- *Quantization of a contour integral, on Sobolev spaces.* Let {lean}`a` vanish at the positions
+outside a compact set {lean}`K`, and let $`m + 2 \sigma + 2 < m' \le 0`. As bounded operators
+$`H^s \to H^{s - m'}`, the quantization of the contour integral
+$`\int g(t) a(\cdot, \cdot, \gamma(t)) \, dt` is the Bochner integral of the quantizations of the
+symbols along the path:
 
-`Op(∫ g(t) a(γ t) dt) = ∫ g(t) Op(a(γ t)) dt`. -/
+$`\operatorname{Op}\left(\int g(t) a(\gamma(t)) \, dt\right) = \int g(t) \operatorname{Op}(a(\gamma(t))) \, dt`.
+-/
 theorem quantizeSobolev_contourIntegral :
     (Symbol.inclusion hm'.le (a.contourIntegral hγ hγΛ hg hγc hgσ hσ hm)).quantizeSobolev
         ((a.hasCompactSpatialSupport_contourIntegral hγ hγΛ hg hγc hgσ hσ hm K.isCompact

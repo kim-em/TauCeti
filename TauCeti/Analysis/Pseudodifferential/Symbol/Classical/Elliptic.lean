@@ -10,42 +10,47 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Comp
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Map
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Elliptic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ellipticity of classical symbols at large frequencies
 
 A classical symbol is elliptic when its principal symbol is invertible at every nonzero
-frequency. Its inverse principal symbol is homogeneous of degree `-m` and is determined uniquely
+frequency. Its inverse principal symbol is homogeneous of degree $`-m` and is determined uniquely
 by the two inverse identities.
 
-The principal symbol `a_m` of a classical symbol `a` of order `m` governs the full symbol at large
-frequencies: `a(x, ξ) - a_m(x, ξ)` has order `m - 1`. This file reads invertibility of `a_m` off
-invertibility of the full symbol with the inverse bound `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`
-(`TauCeti.Symbol.IsEllipticOn`), and conversely, both globally and microlocally.
+The principal symbol $`a_m` of a classical symbol $`a` of order $`m` governs the full symbol at
+large frequencies: $`a(x, \xi) - a_m(x, \xi)` has order $`m - 1`. This file reads invertibility of
+$`a_m` off invertibility of the full symbol with the inverse bound
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}` ({name}`TauCeti.Symbol.IsEllipticOn`), and
+conversely, both globally and microlocally.
 
-* `TauCeti.ClassicalSymbol.isElliptic_iff_forall_isCompact`: `a` is elliptic, that is `a_m(x, ξ)`
-  is invertible at every nonzero frequency, exactly when on every compact set of positions the full
-  symbol is invertible with the inverse bound at all large frequencies.
-* `TauCeti.ClassicalSymbol.exists_isEllipticOn_of_isInvertible_coefficient_principal`: **microlocal
-  ellipticity.** If `a_m(x₀, ξ₀)` is invertible at one point with `ξ₀ ≠ 0`, then the full symbol is
-  invertible with the inverse bound at the points `(x, ξ)` with `x` near `x₀`, `ξ` in an open cone
-  around `ξ₀` and `‖ξ‖` large. Since `a_m` is continuous away from `ξ = 0` and homogeneous, it is
-  invertible with `‖a_m(x, ξ)⁻¹‖ ≤ B ‖ξ‖^(-m)` on such a conic neighbourhood
-  (`TauCeti.HomogeneousSymbol.exists_isInvertible_and_norm_inverse_le_rpow`), and the full symbol
-  is a small perturbation of it there.
-* `TauCeti.ClassicalSymbol.isInvertible_coefficient_principal_of_isEllipticOn`: the converse,
-  along the ray through `ξ₀`
-  (`TauCeti.ClassicalSymbol.isInvertible_coefficient_principal_of_eventually`).
+* {forward}`TauCeti.ClassicalSymbol.isElliptic_iff_forall_isCompact`: $`a` is elliptic, that is
+  $`a_m(x, \xi)` is invertible at every nonzero frequency, exactly when on every compact set of
+  positions the full symbol is invertible with the inverse bound at all large frequencies.
+* {forward}`TauCeti.ClassicalSymbol.exists_isEllipticOn_of_isInvertible_coefficient_principal`:
+  *microlocal ellipticity.* If $`a_m(x_0, \xi_0)` is invertible at one point with $`\xi_0 \ne 0`,
+  then the full symbol is invertible with the inverse bound at the points $`(x, \xi)` with $`x` near
+  $`x_0`, $`\xi` in an open cone around $`\xi_0` and $`\|\xi\|` large. Since $`a_m` is continuous
+  away from $`\xi = 0` and homogeneous, it is invertible with
+  $`\|a_m(x, \xi)^{-1}\| \le B \|\xi\|^{-m}` on such a conic neighbourhood
+  ({name}`TauCeti.HomogeneousSymbol.exists_isInvertible_and_norm_inverse_le_rpow`), and the full
+  symbol is a small perturbation of it there.
+* {forward}`TauCeti.ClassicalSymbol.isInvertible_coefficient_principal_of_isEllipticOn`: the
+  converse, along the ray through $`\xi_0`
+  ({forward}`TauCeti.ClassicalSymbol.isInvertible_coefficient_principal_of_eventually`).
 
-Together these say that the characteristic set of a classical symbol is the set of nonzero
-covectors at which its principal symbol is not invertible
-(`TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`).
+Together these say that the characteristic set of a classical symbol is the set of nonzero covectors
+at which its principal symbol is not invertible
+({name (scope := "TauCeti.Analysis.Pseudodifferential.CharacteristicSet")}`TauCeti.ClassicalSymbol.mem_characteristicSet_toSymbol_iff`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (classical
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (classical
   symbols, their principal symbols and the characteristic set).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.1)–(4.6).
 -/
 
@@ -70,13 +75,13 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
 section Elliptic
 
-/-- A classical symbol is *elliptic* if its principal symbol is: its value at every position and
+/-- A classical symbol is _elliptic_ if its principal symbol is: its value at every position and
 every nonzero frequency is an invertible continuous linear map. -/
 def IsElliptic (a : ClassicalSymbol n V W m) : Prop :=
   a.principal.IsElliptic
 
 /-- Ellipticity of a classical symbol is ellipticity of its principal symbol, whose pointwise
-inverse is then `HomogeneousSymbol.inverse`. -/
+inverse is then {name}`HomogeneousSymbol.inverse`. -/
 theorem isElliptic_def {a : ClassicalSymbol n V W m} : a.IsElliptic ↔ a.principal.IsElliptic :=
   Iff.rfl
 
@@ -86,8 +91,8 @@ theorem isElliptic_iff {a : ClassicalSymbol n V W m} :
     a.IsElliptic ↔ ∀ x ξ, ξ ≠ 0 → (a.principal.coefficient (x, ξ)).IsInvertible :=
   HomogeneousSymbol.isElliptic_iff
 
-/-- The classical symbol `χ(ξ) a(x, ξ)` of a single homogeneous term is elliptic exactly when the
-term is. -/
+/-- The classical symbol $`\chi(\xi) a(x, \xi)` of a single homogeneous term is elliptic exactly
+when the term is. -/
 @[simp]
 theorem isElliptic_ofHomogeneous_iff (χ : FrequencyCutoff (CoordinateSpace n))
     {a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m} :
@@ -114,15 +119,15 @@ theorem isElliptic_iff_bijective [CompleteSpace V] [CompleteSpace W]
     a.IsElliptic ↔ ∀ x ξ, ξ ≠ 0 → Function.Bijective (a.principal.coefficient (x, ξ)) :=
   HomogeneousSymbol.isElliptic_iff_bijective
 
-/-- Adding a classical symbol with vanishing principal symbol, that is, of order `m - 1`
-(`TauCeti.ClassicalSymbol.principal_eq_zero_iff`), does not change ellipticity. -/
+/-- Adding a classical symbol with vanishing principal symbol, that is, of order $`m - 1`
+({name}`TauCeti.ClassicalSymbol.principal_eq_zero_iff`), does not change ellipticity. -/
 theorem isElliptic_add_iff {a b : ClassicalSymbol n V W m} (hb : b.principal = 0) :
     (a + b).IsElliptic ↔ a.IsElliptic := by
   rw [isElliptic_def, principal_add, hb, add_zero, isElliptic_def]
 
-/-- **The inverse principal symbol.** The principal symbol `a_m` of an elliptic classical symbol of
-order `m` has a unique two-sided inverse at every nonzero frequency that is a homogeneous symbol of
-degree `-m`, namely `TauCeti.HomogeneousSymbol.inverse`. -/
+/-- *The inverse principal symbol.* The principal symbol $`a_m` of an elliptic classical symbol of
+order {lean}`m` has a unique two-sided inverse at every nonzero frequency that is a homogeneous
+symbol of degree $`-m`, namely {name}`TauCeti.HomogeneousSymbol.inverse`. -/
 theorem existsUnique_inversePrincipalSymbol [CompleteSpace V] {a : ClassicalSymbol n V W m}
     (ha : a.IsElliptic) :
     ∃! b : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W V (-m),
@@ -137,12 +142,13 @@ theorem existsUnique_inversePrincipalSymbol [CompleteSpace V] {a : ClassicalSymb
 
 variable [CompleteSpace V]
 
-/-- **Invertibility at large frequencies from the principal symbol.** Let `K` be a compact set of
-positions and `Γ` a set of frequencies such that the principal symbol `a_m(x, ξ)` of a classical
-symbol of order `m` is invertible for `x ∈ K`, `ξ ∈ Γ` and `‖ξ‖ ≥ 2`, with
-`‖a_m(x, ξ)⁻¹‖ ≤ C₀ ⟨ξ⟩^(-m)`. Then the full symbol `a(x, ξ)` is invertible for `x ∈ K` and `ξ ∈ Γ`
-of norm at least some radius `R`, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`. Nothing is assumed at positions
-outside `K` or at frequencies outside `Γ`. -/
+/-- *Invertibility at large frequencies from the principal symbol.* Let {lean}`K` be a compact set
+of positions and {lean}`Γ` a set of frequencies such that the principal symbol $`a_m(x, \xi)` of a
+classical symbol of order {lean}`m` is invertible for $`x \in K`, $`\xi \in \Gamma` and
+$`\|\xi\| \ge 2`, with $`\|a_m(x, \xi)^{-1}\| \le C_0 \langle\xi\rangle^{-m}`. Then the full symbol
+$`a(x, \xi)` is invertible for $`x \in K` and $`\xi \in \Gamma` of norm at least some radius $`R`,
+with $`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`. Nothing is assumed at positions outside
+{lean}`K` or at frequencies outside {lean}`Γ`. -/
 theorem exists_isInvertible_and_norm_inverse_le_of_principal {a : ClassicalSymbol n V W m}
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) {Γ : Set (CoordinateSpace n)} {C₀ : ℝ}
     (h : ∀ x ∈ K, ∀ ξ ∈ Γ, 2 ≤ ‖ξ‖ → (a.principal.coefficient (x, ξ)).IsInvertible ∧
@@ -155,9 +161,10 @@ theorem exists_isInvertible_and_norm_inverse_le_of_principal {a : ClassicalSymbo
   exact (h x hx ξ hξΓ h2).1.isInvertible_and_norm_inverse_le_of_norm_sub_le_rpow_weight
     (by positivity) (le_max_right _ _) hξ (h x hx ξ hξΓ h2).2 (hC₁ x hx ξ h2)
 
-/-- **Invertibility of an elliptic symbol at large frequencies.** On every compact set `K` of
-positions, the full symbol `a(x, ξ)` of an elliptic classical symbol of order `m` is invertible at
-all frequencies of norm at least some radius `R`, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`. -/
+/-- *Invertibility of an elliptic symbol at large frequencies.* On every compact set {lean}`K` of
+positions, the full symbol $`a(x, \xi)` of an elliptic classical symbol of order {lean}`m` is
+invertible at all frequencies of norm at least some radius $`R`, with
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`. -/
 theorem IsElliptic.exists_isInvertible_and_norm_inverse_le {a : ClassicalSymbol n V W m}
     (ha : a.IsElliptic) {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ R C : ℝ, ∀ x ∈ K, ∀ ξ, R ≤ ‖ξ‖ → (a.toSymbol.coefficient (x, ξ)).IsInvertible ∧
@@ -174,18 +181,18 @@ theorem IsElliptic.exists_isInvertible_and_norm_inverse_le {a : ClassicalSymbol 
         HomogeneousSymbol.coefficient_inverse] at hM⟩
   exact ⟨R, C, fun x hx ξ ↦ hRC x hx ξ (Set.mem_univ ξ)⟩
 
-/-- **Ellipticity on compact sets of positions.** On every compact set `K` of positions, an
-elliptic classical symbol is elliptic at the frequencies of norm at least some radius `R`, in the
-sense of `TauCeti.Symbol.IsEllipticOn`. -/
+/-- *Ellipticity on compact sets of positions.* On every compact set {lean}`K` of positions, an
+elliptic classical symbol is elliptic at the frequencies of norm at least some radius $`R`, in the
+sense of {name}`TauCeti.Symbol.IsEllipticOn`. -/
 theorem IsElliptic.exists_isEllipticOn {a : ClassicalSymbol n V W m} (ha : a.IsElliptic)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ R, a.toSymbol.IsEllipticOn {p | p.1 ∈ K ∧ R ≤ ‖p.2‖} := by
   obtain ⟨R, C, hC⟩ := ha.exists_isInvertible_and_norm_inverse_le hK
   exact ⟨R, Symbol.isEllipticOn_iff.2 fun _ _ ↦ ⟨C, fun p hp _ ↦ hC p.1 hp.1 p.2 hp.2⟩⟩
 
-/-- **Elliptic symbols with coefficients constant off a compact set.** An elliptic classical
-symbol whose full symbol at every position outside a compact set `K` is its full symbol at some
-position of `K` is elliptic above a radius independent of the position. -/
+/-- *Elliptic symbols with coefficients constant off a compact set.* An elliptic classical symbol
+whose full symbol at every position outside a compact set {lean}`K` is its full symbol at some
+position of {lean}`K` is elliptic above a radius independent of the position. -/
 theorem IsElliptic.exists_isEllipticAbove {a : ClassicalSymbol n V W m} (ha : a.IsElliptic)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (hKa : ∀ x ∉ K, ∃ y ∈ K, ∀ ξ, a.toSymbol.coefficient (x, ξ) = a.toSymbol.coefficient (y, ξ)) :
@@ -198,8 +205,9 @@ theorem IsElliptic.exists_isEllipticAbove {a : ClassicalSymbol n V W m} (ha : a.
     rw [hxy ξ]
     exact hRC y hy ξ hξ
 
-/-- **The principal symbol along an elliptic ray.** If `ξ ≠ 0` and, for all large `t`, `a(x, t ξ)`
-is invertible with `‖a(x, t ξ)⁻¹‖ ≤ C ⟨t ξ⟩^(-m)`, then `a_m(x, ξ)` is invertible. -/
+/-- *The principal symbol along an elliptic ray.* If $`\xi \ne 0` and, for all large $`t`,
+$`a(x, t \xi)` is invertible with $`\|a(x, t \xi)^{-1}\| \le C \langle t \xi\rangle^{-m}`, then
+$`a_m(x, \xi)` is invertible. -/
 theorem isInvertible_coefficient_principal_of_eventually {a : ClassicalSymbol n V W m}
     {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) {C : ℝ}
     (h : ∀ᶠ t : ℝ in atTop, (a.toSymbol.coefficient (x, t • ξ)).IsInvertible ∧
@@ -224,7 +232,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
 
 variable (a : ClassicalSymbol n V W m)
 
-/-- The pointwise adjoint `a†` is elliptic exactly when `a` is. -/
+/-- The pointwise adjoint {lean}`a.pointwiseAdjoint` (written $`a^\dagger`) is elliptic exactly when
+{lean}`a` is. -/
 @[simp]
 theorem isElliptic_pointwiseAdjoint_iff : a.pointwiseAdjoint.IsElliptic ↔ a.IsElliptic := by
   rw [isElliptic_def, principal_pointwiseAdjoint, HomogeneousSymbol.isElliptic_adjoint_iff,
@@ -239,9 +248,9 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Com
 
 /-! ### Global ellipticity -/
 
-/-- **Ellipticity from invertibility at large frequencies.** If at every position `x` the full
-symbol `a(x, ξ)` is invertible at all frequencies of norm at least some `R`, with
-`‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`, then the classical symbol is elliptic. -/
+/-- *Ellipticity from invertibility at large frequencies.* If at every position {lean}`x` the full
+symbol $`a(x, \xi)` is invertible at all frequencies of norm at least some $`R`, with
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`, then the classical symbol is elliptic. -/
 theorem isElliptic_of_forall_exists_norm_inverse_le {a : ClassicalSymbol n V W m}
     (h : ∀ x, ∃ R C : ℝ, ∀ ξ, R ≤ ‖ξ‖ → (a.toSymbol.coefficient (x, ξ)).IsInvertible ∧
       ‖(a.toSymbol.coefficient (x, ξ)).inverse‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (-m / 2)) :
@@ -251,9 +260,10 @@ theorem isElliptic_of_forall_exists_norm_inverse_le {a : ClassicalSymbol n V W m
   filter_upwards [eventually_gt_atTop 0, eventually_ge_atTop (R / ‖ξ‖)] with t ht htR
   exact hRC _ (by rwa [norm_smul, Real.norm_of_nonneg ht.le, ← div_le_iff₀ (norm_pos_iff.2 hξ)])
 
-/-- **Ellipticity as invertibility at large frequencies.** A classical symbol of order `m` is
-elliptic exactly when, on every compact set of positions, its full symbol `a(x, ξ)` is invertible
-at all frequencies of norm at least some radius `R`, with `‖a(x, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`. -/
+/-- *Ellipticity as invertibility at large frequencies.* A classical symbol of order {lean}`m` is
+elliptic exactly when, on every compact set of positions, its full symbol $`a(x, \xi)` is invertible
+at all frequencies of norm at least some radius $`R`, with
+$`\|a(x, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`. -/
 theorem isElliptic_iff_forall_isCompact {a : ClassicalSymbol n V W m} :
     a.IsElliptic ↔ ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ R C : ℝ, ∀ x ∈ K, ∀ ξ,
       R ≤ ‖ξ‖ → (a.toSymbol.coefficient (x, ξ)).IsInvertible ∧
@@ -264,10 +274,11 @@ theorem isElliptic_iff_forall_isCompact {a : ClassicalSymbol n V W m} :
 
 /-! ### Microlocal ellipticity -/
 
-/-- **Microlocal ellipticity from the principal symbol.** If the principal symbol of a classical
-symbol of order `m` is invertible at `(x₀, ξ₀)` with `ξ₀ ≠ 0`, then the symbol is elliptic
-(`TauCeti.Symbol.IsEllipticOn`) at the points `(x, ξ)` with `x` in a neighbourhood `U` of `x₀`,
-`ξ` in an open cone `Γ` containing `ξ₀` and `‖ξ‖` at least some radius. -/
+/-- *Microlocal ellipticity from the principal symbol.* If the principal symbol of a classical
+symbol of order {lean}`m` is invertible at $`(x_0, \xi_0)` with $`\xi_0 \ne 0`, then the symbol is
+elliptic ({name}`TauCeti.Symbol.IsEllipticOn`) at the points $`(x, \xi)` with $`x` in a
+neighbourhood $`U` of {lean}`x₀`, $`\xi` in an open cone $`\Gamma` containing {lean}`ξ₀` and
+$`\|\xi\|` at least some radius. -/
 theorem exists_isEllipticOn_of_isInvertible_coefficient_principal {a : ClassicalSymbol n V W m}
     {x₀ ξ₀ : CoordinateSpace n} (hξ₀ : ξ₀ ≠ 0)
     (ha : (a.principal.coefficient (x₀, ξ₀)).IsInvertible) :
@@ -293,10 +304,12 @@ theorem exists_isEllipticOn_of_isInvertible_coefficient_principal {a : Classical
   exact ⟨Metric.closedBall x₀ δ, Metric.closedBall_mem_nhds x₀ hδ, Γ, hΓ, hξ₀Γ, hcone, R,
     Symbol.isEllipticOn_iff.2 fun _ _ ↦ ⟨C, fun p hp _ ↦ hRC p.1 hp.1 p.2 hp.2.1 hp.2.2⟩⟩
 
-/-- **The principal symbol where the symbol is microlocally elliptic.** If a classical symbol of
-order `m` is elliptic (`TauCeti.Symbol.IsEllipticOn`) at the points `(x, ξ)` with `x ∈ U`, `ξ ∈ Γ`
-and `‖ξ‖ ≥ R`, then its principal symbol is invertible at every `(x₀, ξ₀)` with `x₀ ∈ U` and
-`ξ₀ ≠ 0` whose ray `{t ξ₀ | t > 0}` lies in `Γ`. -/
+/-- *The principal symbol where the symbol is microlocally elliptic.* If a classical symbol of order
+{lean}`m` is elliptic ({name}`TauCeti.Symbol.IsEllipticOn`) at the points $`(x, \xi)` with
+$`x \in U`, $`\xi \in \Gamma` and $`\|\xi\| \ge R`, then its principal symbol is invertible at every
+$`(x_0, \xi_0)` with $`x_0 \in U` and $`\xi_0 \ne 0` whose ray $`\{t \xi_0 \mid t > 0\}` lies in
+{lean}`Γ`.
+-/
 theorem isInvertible_coefficient_principal_of_isEllipticOn {a : ClassicalSymbol n V W m}
     {x₀ ξ₀ : CoordinateSpace n} (hξ₀ : ξ₀ ≠ 0) {U Γ : Set (CoordinateSpace n)} (hx₀ : x₀ ∈ U)
     (hray : ∀ t : ℝ, 0 < t → t • ξ₀ ∈ Γ) {R : ℝ}

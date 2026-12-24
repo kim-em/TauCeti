@@ -12,86 +12,95 @@ public import TauCeti.Analysis.Normed.Module.Seminorm.WeightedSup
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Map
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
 import TauCeti.Analysis.LocallyConvex.WithSeminorms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The topology of the symbol classes `S^m_{1,0}`
+# The topology of the symbol classes $`S^m_{1,0}`
 
-For a compact set `K` of positions and words `α`, `β` of coordinate indices, the seminorm
-`TauCeti.Symbol.seminorm K α β a` of a symbol `a` of order `m` is the best constant `C` in the
-estimate
+For a compact set $`K` of positions and words $`\alpha`, $`\beta` of coordinate indices, the
+seminorm $`\operatorname{seminorm}_{K,\alpha,\beta}(a)` of a symbol $`a` of order $`m` is the best
+constant $`C` in the estimate
 
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)` for `x ∈ K` and all `ξ`,
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}` for
+$`x \in K` and all $`\xi`,
 
-which the definition of `TauCeti.Symbol` asserts to be finite. These seminorms make
-`TauCeti.Symbol n V W m` a locally convex topological vector space over `ℂ`; it is Hausdorff and,
-since the closed balls of integer radius already define the same topology
-(`TauCeti.Symbol.withSeminorms_closedBall`), first countable. Convergence in this topology is
-convergence of all mixed derivatives, uniformly for positions in compact sets after division by
-the weight `⟨ξ⟩^(m - |β|)`. Continuity of a parameter family `t ↦ a_t` of symbols, as used for
-continuous symbol homotopies and parametric asymptotic sums, is continuity into this space.
+which the definition of {name}`TauCeti.Symbol` asserts to be finite. These seminorms make the
+symbols {name}`TauCeti.Symbol` of order $`m` in $`n` variables with values in the maps from $`V` to
+$`W` a locally convex topological vector space over $`\mathbb{C}`; it is Hausdorff and, since the
+closed balls of integer radius already define the same topology
+({forward}`TauCeti.Symbol.withSeminorms_closedBall`), first countable. Convergence in this topology
+is convergence of all mixed derivatives, uniformly for positions in compact sets after division by
+the weight $`\langle\xi\rangle^{m - |\beta|}`. Continuity of a parameter family $`t \mapsto a_t` of
+symbols, as used for continuous symbol homotopies and parametric asymptotic sums, is continuity into
+this space.
 
 The main results are:
 
-* `TauCeti.Symbol.le_seminorm`, `TauCeti.Symbol.seminorm_le_iff`: the seminorm is the best
-  constant of the estimate;
-* `TauCeti.Symbol.withSeminorms`: the topology on `TauCeti.Symbol n V W m` is the one induced by
-  the family `TauCeti.Symbol.seminormFamily` of all these seminorms;
-* `TauCeti.Symbol.seminorm_le_of_coefficient_eq_zero`: a symbol vanishing at large frequencies
-  has, in every order, seminorms bounded by those in its own order;
-* `TauCeti.Symbol.continuous_of_coefficient_eq_zero`: hence re-reading the values of a continuous
-  linear map, all vanishing at large frequencies, in another order keeps it continuous, and
-  `TauCeti.Symbol.continuous_of_coefficient_eq_of_coefficient_eq_zero` does the same for a
-  continuous family;
-* `TauCeti.Symbol.continuous_inclusion`, `TauCeti.Symbol.continuous_frequencyDeriv`,
-  `TauCeti.Symbol.continuous_spatialDeriv`: order inclusions and derivatives are continuous, with
-  the exact seminorm identities `TauCeti.Symbol.seminorm_frequencyDeriv` and
-  `TauCeti.Symbol.seminorm_spatialDeriv`;
-* `TauCeti.Symbol.seminorm_map_le`, `TauCeti.Symbol.continuous_map`: the image `a ↦ a.map Φ`
-  under a continuous linear map `Φ` of the coefficients, such as the passage to a scalar entry
-  (`TauCeti.Symbol.entryMap`), multiplies each seminorm by at most `C` when `‖Φ T‖ ≤ C ‖T‖`, so it
-  is continuous;
-* `TauCeti.Symbol.inclusionCLM`, `TauCeti.Symbol.frequencyDerivCLM`,
-  `TauCeti.Symbol.spatialDerivCLM`: these operations as continuous linear maps;
-* `TauCeti.Symbol.mixedDerivCLM`, `TauCeti.Symbol.continuous_mixedDeriv`: every mixed derivative
-  at a point is a continuous linear function of the symbol;
-* `TauCeti.Symbol.continuous_of_seminorm_sub_le`: a family of symbols is continuous when the
-  seminorms of its differences are dominated by seminorms of the differences of a continuous
+* {forward}`TauCeti.Symbol.le_seminorm`, {forward}`TauCeti.Symbol.seminorm_le_iff`: the seminorm is
+  the best constant of the estimate;
+* {forward}`TauCeti.Symbol.withSeminorms`: the topology on the symbols {name}`TauCeti.Symbol` of
+  order $`m` in $`n` variables with values in the maps from $`V` to $`W` is the one induced by the
+  family {forward}`TauCeti.Symbol.seminormFamily` of all these seminorms;
+* {forward}`TauCeti.Symbol.seminorm_le_of_coefficient_eq_zero`: a symbol vanishing at large
+  frequencies has, in every order, seminorms bounded by those in its own order;
+* {forward}`TauCeti.Symbol.continuous_of_coefficient_eq_zero`: hence re-reading the values of a
+  continuous linear map, all vanishing at large frequencies, in another order keeps it continuous,
+  and {forward}`TauCeti.Symbol.continuous_of_coefficient_eq_of_coefficient_eq_zero` does the same
+  for a continuous family;
+* {forward}`TauCeti.Symbol.continuous_inclusion`,
+  {forward}`TauCeti.Symbol.continuous_frequencyDeriv`,
+  {forward}`TauCeti.Symbol.continuous_spatialDeriv`: order inclusions and derivatives are
+  continuous, with the exact seminorm identities {forward}`TauCeti.Symbol.seminorm_frequencyDeriv`
+  and {forward}`TauCeti.Symbol.seminorm_spatialDeriv`;
+* {forward}`TauCeti.Symbol.seminorm_map_le`, {forward}`TauCeti.Symbol.continuous_map`: the image
+  $`a \mapsto \operatorname{map}(\Phi)(a)` under a continuous linear map $`\Phi` of the
+  coefficients, such as the passage to a scalar entry ({name}`TauCeti.Symbol.entryMap`), multiplies
+  each seminorm by at most $`C` when $`\|\Phi T\| \le C \|T\|`, so it is continuous;
+* {forward}`TauCeti.Symbol.inclusionCLM`, {forward}`TauCeti.Symbol.frequencyDerivCLM`,
+  {forward}`TauCeti.Symbol.spatialDerivCLM`: these operations as continuous linear maps;
+* {forward}`TauCeti.Symbol.mixedDerivCLM`, {forward}`TauCeti.Symbol.continuous_mixedDeriv`: every
+  mixed derivative at a point is a continuous linear function of the symbol;
+* {forward}`TauCeti.Symbol.continuous_of_seminorm_sub_le`: a family of symbols is continuous when
+  the seminorms of its differences are dominated by seminorms of the differences of a continuous
   family;
-* `TauCeti.Symbol.tendsto_inclusion_of_eventually_bound`: symbols of order `m` with eventually
-  uniform estimates converge in every larger order `m' > m` once they converge at bounded
-  frequencies;
-* `TauCeti.Symbol.tendsto_inclusion_of_continuousAt_mixedDeriv`: a parameter family of symbols of
-  order `m` with jointly continuous mixed derivatives and locally uniform estimates converges in
-  the symbols of every order `m' > m`;
-* `TauCeti.Symbol.isUniform_iff_bddAbove_seminorm`: a symbol is uniform exactly when its seminorms
-  are bounded independently of the compact set.
-* `TauCeti.Symbol.seminorm_comp_le`: the Leibniz estimate bounding the seminorms of a composition
-  `b ∘ a` by sums of products of seminorms of `b` and `a`, so that compositions of families with
-  uniformly bounded seminorms have uniformly bounded seminorms
-  (`TauCeti.Symbol.exists_seminorm_comp_le`), and composition on the left with a fixed symbol
-  preserves bounds by finitely many seminorms
-  (`TauCeti.Symbol.exists_seminorm_comp_le_sum_seminorm`);
-* `TauCeti.Symbol.continuous_comp`: composition of symbols is jointly continuous, so the
-  composition of two continuous parameter families is continuous (`Continuous.symbol_comp`);
-  with one factor fixed it is a continuous linear map (`TauCeti.Symbol.compLeftCLM`,
-  `TauCeti.Symbol.compRightCLM`);
-* `TauCeti.Symbol.continuous_smulLeft`: multiplication by a smooth function of the position, the
-  composition with a fixed symbol of order `0`, is continuous.
+* {forward}`TauCeti.Symbol.tendsto_inclusion_of_eventually_bound`: symbols of order $`m` with
+  eventually uniform estimates converge in every larger order $`m' > m` once they converge at
+  bounded frequencies;
+* {forward}`TauCeti.Symbol.tendsto_inclusion_of_continuousAt_mixedDeriv`: a parameter family of
+  symbols of order $`m` with jointly continuous mixed derivatives and locally uniform estimates
+  converges in the symbols of every order $`m' > m`;
+* {forward}`TauCeti.Symbol.isUniform_iff_bddAbove_seminorm`: a symbol is uniform exactly when its
+  seminorms are bounded independently of the compact set.
+* {forward}`TauCeti.Symbol.seminorm_comp_le`: the Leibniz estimate bounding the seminorms of a
+  composition $`b \circ a` by sums of products of seminorms of $`b` and $`a`, so that compositions
+  of families with uniformly bounded seminorms have uniformly bounded seminorms
+  ({forward}`TauCeti.Symbol.exists_seminorm_comp_le`), and composition on the left with a fixed
+  symbol preserves bounds by finitely many seminorms
+  ({forward}`TauCeti.Symbol.exists_seminorm_comp_le_sum_seminorm`);
+* {forward}`TauCeti.Symbol.continuous_comp`: composition of symbols is jointly continuous, so the
+  composition of two continuous parameter families is continuous
+  ({forward}`Continuous.symbol_comp`); with one factor fixed it is a continuous linear map
+  ({forward}`TauCeti.Symbol.compLeftCLM`, {forward}`TauCeti.Symbol.compRightCLM`);
+* {forward}`TauCeti.Symbol.continuous_smulLeft`: multiplication by a smooth function of the
+  position, the composition with a fixed symbol of order $`0`, is continuous.
 
-On a nonempty compact set, the constant symbol `T` has seminorm `‖T‖` without derivatives; with
-any derivative its seminorms vanish (`TauCeti.Symbol.seminorm_const_nil_nil`,
-`TauCeti.Symbol.seminorm_const_eq_zero`). On every compact set its seminorms are at most `‖T‖`
-(`TauCeti.Symbol.seminorm_const_le`).
+On a nonempty compact set, the constant symbol $`T` has seminorm $`\|T\|` without derivatives; with
+any derivative its seminorms vanish ({forward}`TauCeti.Symbol.seminorm_const_nil_nil`,
+{forward}`TauCeti.Symbol.seminorm_const_eq_zero`). On every compact set its seminorms are at most
+$`\|T\|` ({forward}`TauCeti.Symbol.seminorm_const_le`).
 
-The seminorms are the best constants `Seminorm.weightedSup` of these weighted estimates, as for
-Mathlib's seminorms of the Schwartz space (`SchwartzMap.seminorm`).
+The seminorms are the best constants {name}`Seminorm.weightedSup` of these weighted estimates, as
+for Mathlib's seminorms of the Schwartz space
+({name (scope := "Mathlib.Analysis.Distribution.SchwartzSpace.Basic")}`SchwartzMap.seminorm`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, Definition 7.8.1:
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, Definition 7.8.1:
   symbol classes with constants depending on a compact set of positions, whose best constants
   are the seminorms used here.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15).
 -/
 
@@ -110,29 +119,35 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 
 section Seminorm
 
-/-- The mixed derivative `a ↦ ∂_x^α ∂_ξ^β a(x, ξ)` at a fixed point, as a linear map. -/
+/-- The mixed derivative $`a \mapsto \partial_x^\alpha \partial_\xi^\beta a(x, \xi)` at a fixed
+point, as a linear map. -/
 private def mixedDerivLinearMap (α β : List (Fin n)) (x ξ : CoordinateSpace n) :
     Symbol n V W m →ₗ[ℂ] V →L[ℂ] W where
   toFun a := mixedDeriv α β a.coefficient x ξ
   map_add' a b := mixedDeriv_add a.contDiff_coefficient b.contDiff_coefficient α β x ξ
   map_smul' c _ := mixedDeriv_const_smul c α β x ξ
 
-/-- The seminorm `p_{K,α,β}` on the symbols of order `m`: the best constant `C` in the estimate
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)` for all positions `x ∈ K` and all frequencies `ξ`,
-where `⟨ξ⟩^t = (1 + ‖ξ‖²)^(t/2)`. -/
+/-- The seminorm $`p_{K,\alpha,\beta}` on the symbols of order {lean}`m`: the best constant $`C` in
+the estimate
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}` for all
+positions $`x \in K` and all frequencies $`\xi`, where
+$`\langle\xi\rangle^t = (1 + \|\xi\|^2)^{t/2}`. -/
 protected def seminorm (K : Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     Seminorm ℂ (Symbol n V W m) :=
   Seminorm.weightedSup (fun i : K × CoordinateSpace n => mixedDerivLinearMap α β i.1 i.2)
     (fun i => (1 + ‖i.2‖ ^ 2) ^ ((m - β.length) / 2)) (fun i => rpow_weight_pos i.2 _)
 
-/-- Every symbol satisfies the weighted estimates defining `Symbol.seminorm K α β`. -/
+/-- Every symbol satisfies the weighted estimates defining
+{lean}`(Symbol.seminorm K α β : Seminorm ℂ (Symbol n V W m))`. -/
 private theorem exists_bound_mixedDerivLinearMap (K : Compacts (CoordinateSpace n))
     (α β : List (Fin n)) (a : Symbol n V W m) :
     ∃ C, ∀ i : K × CoordinateSpace n,
       ‖mixedDerivLinearMap α β i.1 i.2 a‖ ≤ C * (1 + ‖i.2‖ ^ 2) ^ ((m - β.length) / 2) :=
   let ⟨C, _, h⟩ := a.exists_bound K K.isCompact α β; ⟨C, fun i => h i.1 i.1.property i.2⟩
 
-/-- The seminorm `p_{K,α,β}(a)` bounds `‖∂_x^α ∂_ξ^β a(x, ξ)‖ / ⟨ξ⟩^(m - |β|)` for `x ∈ K`. -/
+/-- The seminorm $`p_{K,\alpha,\beta}(a)` bounds
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| / \langle\xi\rangle^{m - |\beta|}` for
+$`x \in K`. -/
 theorem le_seminorm (K : Compacts (CoordinateSpace n)) (α β : List (Fin n))
     (a : Symbol n V W m) {x : CoordinateSpace n} (hx : x ∈ K) (ξ : CoordinateSpace n) :
     ‖mixedDeriv α β a.coefficient x ξ‖ ≤
@@ -140,7 +155,8 @@ theorem le_seminorm (K : Compacts (CoordinateSpace n)) (α β : List (Fin n))
   Seminorm.norm_le_weightedSup (fun i : K × CoordinateSpace n => mixedDerivLinearMap α β i.1 i.2)
     _ _ (exists_bound_mixedDerivLinearMap K α β) a (⟨x, hx⟩, ξ)
 
-/-- A constant in the estimate of `∂_x^α ∂_ξ^β a` on `K` bounds the seminorm `p_{K,α,β}(a)`. -/
+/-- A constant in the estimate of $`\partial_x^\alpha \partial_\xi^\beta a` on {lean}`K` bounds the
+seminorm $`p_{K,\alpha,\beta}(a)`. -/
 theorem seminorm_le_bound (K : Compacts (CoordinateSpace n)) (α β : List (Fin n))
     (a : Symbol n V W m) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ x ∈ K, ∀ ξ,
@@ -148,8 +164,8 @@ theorem seminorm_le_bound (K : Compacts (CoordinateSpace n)) (α β : List (Fin 
     Symbol.seminorm K α β a ≤ C :=
   Seminorm.weightedSup_le _ _ _ hC fun i => h i.1 i.1.property i.2
 
-/-- The seminorm `p_{K,α,β}(a)` is at most `C ≥ 0` exactly when `C` is a constant in the estimate
-of `∂_x^α ∂_ξ^β a` on `K`. -/
+/-- The seminorm $`p_{K,\alpha,\beta}(a)` is at most $`C \ge 0` exactly when {lean}`C` is a constant
+in the estimate of $`\partial_x^\alpha \partial_\xi^\beta a` on {lean}`K`. -/
 theorem seminorm_le_iff {K : Compacts (CoordinateSpace n)} {α β : List (Fin n)}
     {a : Symbol n V W m} {C : ℝ} (hC : 0 ≤ C) :
     Symbol.seminorm K α β a ≤ C ↔ ∀ x ∈ K, ∀ ξ,
@@ -157,7 +173,7 @@ theorem seminorm_le_iff {K : Compacts (CoordinateSpace n)} {α β : List (Fin n)
   refine ⟨fun h x hx ξ => (le_seminorm K α β a hx ξ).trans ?_, seminorm_le_bound K α β a hC⟩
   exact mul_le_mul_of_nonneg_right h (rpow_weight_pos ξ _).le
 
-/-- The seminorm `p_{K,[],[]}(a)` bounds `‖a(x, ξ)‖ / ⟨ξ⟩^m` for `x ∈ K`. -/
+/-- The seminorm $`p_{K,[],[]}(a)` bounds $`\|a(x, \xi)\| / \langle\xi\rangle^m` for $`x \in K`. -/
 theorem norm_coefficient_le_seminorm (K : Compacts (CoordinateSpace n)) (a : Symbol n V W m)
     {x : CoordinateSpace n} (hx : x ∈ K) (ξ : CoordinateSpace n) :
     ‖a.coefficient (x, ξ)‖ ≤ Symbol.seminorm K [] [] a * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
@@ -168,7 +184,8 @@ theorem seminorm_mono {K L : Compacts (CoordinateSpace n)} (hKL : K ≤ L) (α �
     (a : Symbol n V W m) : Symbol.seminorm K α β a ≤ Symbol.seminorm L α β a :=
   seminorm_le_bound K α β a (apply_nonneg _ _) fun _ hx ξ => le_seminorm L α β a (hKL hx) ξ
 
-/-- Viewing a symbol of order `m` as one of order `m' ≥ m` does not increase its seminorms. -/
+/-- Viewing a symbol of order {lean}`m` as one of order $`m' \ge m` does not increase its seminorms.
+-/
 theorem seminorm_inclusion_le (h : m ≤ m') (K : Compacts (CoordinateSpace n))
     (α β : List (Fin n)) (a : Symbol n V W m) :
     Symbol.seminorm K α β (inclusion h a) ≤ Symbol.seminorm K α β a := by
@@ -179,8 +196,9 @@ theorem seminorm_inclusion_le (h : m ≤ m') (K : Compacts (CoordinateSpace n))
 
 variable {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W']
   [NormedSpace ℂ W'] in
-/-- If a continuous linear map `Φ` of the coefficient spaces satisfies `‖Φ T‖ ≤ C ‖T‖`, the
-seminorms of the image `a.map Φ` of a symbol are at most `C` times those of `a`. -/
+/-- If a continuous linear map {lean}`Φ` of the coefficient spaces satisfies
+$`\|\Phi T\| \le C \|T\|`, the seminorms of the image {lean}`a.map Φ` of a symbol are at most
+{lean}`C` times those of {lean}`a`. -/
 theorem seminorm_map_le {Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')} {C : ℝ} (hC : 0 ≤ C)
     (hΦ : ∀ T, ‖Φ T‖ ≤ C * ‖T‖) (K : Compacts (CoordinateSpace n)) (α β : List (Fin n))
     (a : Symbol n V W m) :
@@ -203,9 +221,10 @@ theorem bddAbove_seminorm_sub_inclusion {ι : Type*} (h : m ≤ m') {f : ι → 
   exact (map_sub_le_add _ _ _).trans (add_le_add (hM ⟨i, rfl⟩)
     ((seminorm_inclusion_le _ _ _ _ _).trans (hM' ⟨i, rfl⟩)))
 
-/-- **Seminorms of a symbol of bounded frequency support.** If the coefficient of a symbol `a` of
-order `m` vanishes at all frequencies of norm at least `R`, then the same coefficient, as a
-symbol `b` of any order `m'`, has seminorms `p_{K,α,β}(b) ≤ ⟨R⟩ ^ max (m - m') 0 p_{K,α,β}(a)`. -/
+/-- *Seminorms of a symbol of bounded frequency support.* If the coefficient of a symbol {lean}`a`
+of order {lean}`m` vanishes at all frequencies of norm at least {lean}`R`, then the same
+coefficient, as a symbol {lean}`b` of any order {lean}`m'`, has seminorms
+$`p_{K,\alpha,\beta}(b) \le \langle R\rangle^{\max(m - m', 0)} p_{K,\alpha,\beta}(a)`. -/
 theorem seminorm_le_of_coefficient_eq_zero {a : Symbol n V W m} {b : Symbol n V W m'}
     (hab : b.coefficient = a.coefficient) {R : ℝ}
     (ha : ∀ x ξ, R ≤ ‖ξ‖ → a.coefficient (x, ξ) = 0) (K : Compacts (CoordinateSpace n))
@@ -238,8 +257,8 @@ theorem seminorm_le_of_coefficient_eq_zero {a : Symbol n V W m} {b : Symbol n V 
           gcongr
       _ = _ := by ring
 
-/-- The seminorms of the frequency derivative `∂_{ξ_j} a` are seminorms of `a` with one more
-frequency derivative. -/
+/-- The seminorms of the frequency derivative $`\partial_{\xi_j} a` are seminorms of {lean}`a` with
+one more frequency derivative. -/
 @[simp]
 theorem seminorm_frequencyDeriv (j : Fin n) (K : Compacts (CoordinateSpace n))
     (α β : List (Fin n)) (a : Symbol n V W m) :
@@ -251,8 +270,8 @@ theorem seminorm_frequencyDeriv (j : Fin n) (K : Compacts (CoordinateSpace n))
   · rw [← mixedDeriv_frequencyDeriv, ← order_sub_one_sub_length m β j]
     exact le_seminorm K α β (frequencyDeriv j a) hx ξ
 
-/-- The seminorms of the spatial derivative `∂_{x_j} a` are seminorms of `a` with one more
-position derivative. -/
+/-- The seminorms of the spatial derivative $`\partial_{x_j} a` are seminorms of {lean}`a` with one
+more position derivative. -/
 @[simp]
 theorem seminorm_spatialDeriv (j : Fin n) (K : Compacts (CoordinateSpace n))
     (α β : List (Fin n)) (a : Symbol n V W m) :
@@ -264,7 +283,8 @@ theorem seminorm_spatialDeriv (j : Fin n) (K : Compacts (CoordinateSpace n))
   · rw [← mixedDeriv_spatialDeriv]
     exact le_seminorm K α β (spatialDeriv j a) hx ξ
 
-/-- On a nonempty compact set, the constant symbol `T` has seminorm `‖T‖` without derivatives. -/
+/-- On a nonempty compact set, the constant symbol {lean}`T` has seminorm $`\|T\|` without
+derivatives. -/
 @[simp]
 theorem seminorm_const_nil_nil {K : Compacts (CoordinateSpace n)}
     (hK : (K : Set (CoordinateSpace n)).Nonempty)
@@ -273,7 +293,7 @@ theorem seminorm_const_nil_nil {K : Compacts (CoordinateSpace n)}
   refine le_antisymm (seminorm_le_bound K [] [] _ (norm_nonneg T) fun y _ ξ => by simp) ?_
   simpa using norm_coefficient_le_seminorm K (const T : Symbol n V W 0) hx 0
 
-/-- Every seminorm of the constant symbol `T` involving a derivative vanishes. -/
+/-- Every seminorm of the constant symbol {lean}`T` involving a derivative vanishes. -/
 @[simp]
 theorem seminorm_const_eq_zero {α β : List (Fin n)} (h : α ≠ [] ∨ β ≠ [])
     (K : Compacts (CoordinateSpace n)) (T : V →L[ℂ] W) :
@@ -290,7 +310,7 @@ theorem seminorm_const_eq_zero {α β : List (Fin n)} (h : α ≠ [] ∨ β ≠ 
     · exact mixedDeriv_comp_fst (fun _ : CoordinateSpace n => T) α hβ x ξ
   rw [hd, norm_zero, zero_mul]
 
-/-- Every seminorm of the constant symbol `T` is at most `‖T‖`. -/
+/-- Every seminorm of the constant symbol {lean}`T` is at most $`\|T\|`. -/
 theorem seminorm_const_le (K : Compacts (CoordinateSpace n)) (α β : List (Fin n))
     (T : V →L[ℂ] W) : Symbol.seminorm K α β (const T : Symbol n V W 0) ≤ ‖T‖ := by
   by_cases h : α = [] ∧ β = []
@@ -300,7 +320,7 @@ theorem seminorm_const_le (K : Compacts (CoordinateSpace n)) (α β : List (Fin 
     exact norm_nonneg T
 
 /-- A symbol satisfies its estimates uniformly in the position exactly when each of its
-seminorms `p_{K,α,β}` is bounded independently of the compact set `K`. -/
+seminorms $`p_{K,\alpha,\beta}` is bounded independently of the compact set $`K`. -/
 theorem isUniform_iff_bddAbove_seminorm {a : Symbol n V W m} :
     a.IsUniform ↔ ∀ α β : List (Fin n), BddAbove (Set.range fun K => Symbol.seminorm K α β a) := by
   refine ⟨fun h α β => ?_, fun h => isUniform_iff.2 fun α β => ?_⟩
@@ -317,8 +337,8 @@ end Seminorm
 section Topology
 
 variable (n V W m) in
-/-- The family of all seminorms `p_{K,α,β}` on the symbols of order `m`, indexed by the compact
-sets `K` of positions and the words `α`, `β` of coordinate indices. -/
+/-- The family of all seminorms $`p_{K,\alpha,\beta}` on the symbols of order {lean}`m`, indexed by
+the compact sets $`K` of positions and the words $`\alpha`, $`\beta` of coordinate indices. -/
 def seminormFamily :
     SeminormFamily ℂ (Symbol n V W m)
       (Compacts (CoordinateSpace n) × List (Fin n) × List (Fin n)) :=
@@ -329,11 +349,11 @@ theorem seminormFamily_apply (K : Compacts (CoordinateSpace n)) (α β : List (F
     seminormFamily n V W m (K, α, β) = Symbol.seminorm K α β := (rfl)
 
 /-- The topology of the symbol class: the locally convex topology of the seminorms
-`p_{K,α,β}`. -/
+$`p_{K,\alpha,\beta}`. -/
 instance instTopologicalSpace : TopologicalSpace (Symbol n V W m) :=
   (seminormFamily n V W m).moduleFilterBasis.topology'
 
-/-- The topology of the symbol class is induced by the seminorms `p_{K,α,β}`. -/
+/-- The topology of the symbol class is induced by the seminorms $`p_{K,\alpha,\beta}`. -/
 theorem withSeminorms : WithSeminorms (seminormFamily n V W m) :=
   ⟨rfl⟩
 
@@ -355,7 +375,8 @@ instance instPolynormableSpace : PolynormableSpace ℂ (Symbol n V W m) :=
 instance instLocallyConvexSpace : LocallyConvexSpace ℝ (Symbol n V W m) :=
   withSeminorms.toLocallyConvexSpace
 
-/-- The symbol class is T1, hence Hausdorff: the seminorms `p_{K,α,β}` separate symbols. -/
+/-- The symbol class is T1, hence Hausdorff: the seminorms $`p_{K,\alpha,\beta}` separate symbols.
+-/
 instance instT1Space : T1Space (Symbol n V W m) := by
   refine withSeminorms.T1_of_separating fun a ha => ?_
   obtain ⟨⟨x, ξ⟩, hxξ⟩ : ∃ p, a.coefficient p ≠ 0 := by
@@ -365,8 +386,8 @@ instance instT1Space : T1Space (Symbol n V W m) := by
   have h := norm_coefficient_le_seminorm {x} a rfl ξ
   rwa [← seminormFamily_apply, h0, zero_mul] at h
 
-/-- The seminorms over the closed balls `closedBall 0 k` of natural radius `k` already induce the
-topology of the symbol class. -/
+/-- The seminorms over the closed balls $`\operatorname{closedBall}(0, k)` of natural radius $`k`
+already induce the topology of the symbol class. -/
 theorem withSeminorms_closedBall :
     WithSeminorms fun i : ℕ × List (Fin n) × List (Fin n) =>
       (Symbol.seminorm ⟨Metric.closedBall 0 i.1, isCompact_closedBall 0 i.1⟩ i.2.1 i.2.2 :
@@ -388,7 +409,7 @@ theorem continuous_inclusion (h : m ≤ m') :
     fun ⟨K, α, β⟩ => ⟨{(K, α, β)}, 1, fun a => by
       simpa using seminorm_inclusion_le h K α β a⟩
 
-/-- The order inclusion `inclusion h` as a continuous linear map. -/
+/-- The order inclusion $`\operatorname{inclusion}(h)` as a continuous linear map. -/
 def inclusionCLM (h : m ≤ m') : Symbol n V W m →L[ℂ] Symbol n V W m' where
   toLinearMap := inclusion h
   cont := continuous_inclusion h
@@ -398,8 +419,8 @@ theorem inclusionCLM_apply (h : m ≤ m') (a : Symbol n V W m) :
     inclusionCLM h a = inclusion h a := (rfl)
 
 open Filter in
-/-- The image `a ↦ a.map Φ` of symbols under a continuous linear map of the coefficients is
-continuous for the topology of the symbol class. -/
+/-- The image $`a \mapsto \operatorname{map}(\Phi)(a)` of symbols under a continuous linear map of
+the coefficients is continuous for the topology of the symbol class. -/
 @[fun_prop]
 theorem continuous_map {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V']
     [NormedAddCommGroup W'] [NormedSpace ℂ W'] (Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')) :
@@ -426,7 +447,7 @@ theorem continuous_frequencyDeriv (j : Fin n) :
   WithSeminorms.continuous_of_isBounded withSeminorms withSeminorms _
     fun ⟨K, α, β⟩ => ⟨{(K, α, β ++ [j])}, 1, fun a => by simp⟩
 
-/-- The frequency derivative `frequencyDeriv j` as a continuous linear map. -/
+/-- The frequency derivative $`\operatorname{frequencyDeriv}(j)` as a continuous linear map. -/
 def frequencyDerivCLM (j : Fin n) : Symbol n V W m →L[ℂ] Symbol n V W (m - 1) where
   toLinearMap := frequencyDeriv j
   cont := continuous_frequencyDeriv j
@@ -441,7 +462,7 @@ theorem continuous_spatialDeriv (j : Fin n) :
   WithSeminorms.continuous_of_isBounded withSeminorms withSeminorms _
     fun ⟨K, α, β⟩ => ⟨{(K, α ++ [j], β)}, 1, fun a => by simp⟩
 
-/-- The spatial derivative `spatialDeriv j` as a continuous linear map. -/
+/-- The spatial derivative $`\operatorname{spatialDeriv}(j)` as a continuous linear map. -/
 def spatialDerivCLM (j : Fin n) : Symbol n V W m →L[ℂ] Symbol n V W m where
   toLinearMap := spatialDeriv j
   cont := continuous_spatialDeriv j
@@ -451,8 +472,9 @@ theorem spatialDerivCLM_apply (j : Fin n) (a : Symbol n V W m) :
     spatialDerivCLM j a = spatialDeriv j a := (rfl)
 
 variable (n V W m) in
-/-- The mixed derivative `a ↦ ∂_x^α ∂_ξ^β a(x, ξ)` at a fixed point, as a continuous linear map
-on the symbols of order `m`; in particular the value `a ↦ a(x, ξ)` for `α = β = []`. -/
+/-- The mixed derivative $`a \mapsto \partial_x^\alpha \partial_\xi^\beta a(x, \xi)` at a fixed
+point, as a continuous linear map on the symbols of order {lean}`m`; in particular the value
+$`a \mapsto a(x, \xi)` for $`\alpha = \beta = []`. -/
 def mixedDerivCLM (α β : List (Fin n)) (x ξ : CoordinateSpace n) :
     Symbol n V W m →L[ℂ] V →L[ℂ] W :=
   { toLinearMap := mixedDerivLinearMap α β x ξ
@@ -465,16 +487,16 @@ def mixedDerivCLM (α β : List (Fin n)) (x ξ : CoordinateSpace n) :
 theorem mixedDerivCLM_apply (α β : List (Fin n)) (x ξ : CoordinateSpace n) (a : Symbol n V W m) :
     mixedDerivCLM n V W m α β x ξ a = mixedDeriv α β a.coefficient x ξ := (rfl)
 
-/-- Every mixed derivative `∂_x^α ∂_ξ^β a(x, ξ)` at a fixed point is a continuous function of the
-symbol `a`; in particular so is the value `a(x, ξ)`. -/
+/-- Every mixed derivative $`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)` at a fixed point is a
+continuous function of the symbol $`a`; in particular so is the value $`a(x, \xi)`. -/
 theorem continuous_mixedDeriv (α β : List (Fin n)) (x ξ : CoordinateSpace n) :
     Continuous fun a : Symbol n V W m => mixedDeriv α β a.coefficient x ξ :=
   (mixedDerivCLM n V W m α β x ξ).continuous
 
-/-- **Continuity in a different order.** A family `t ↦ f t` of symbols of order `m'` is continuous
-if each `f t` has the coefficient of `g t`, for a continuous family `g` of symbols of order `m`
-all vanishing at frequencies of norm at least `R`: for such symbols the seminorms of the two orders
-are comparable. -/
+/-- *Continuity in a different order.* A family $`t \mapsto f t` of symbols of order {lean}`m'` is
+continuous if each $`f(t)` has the coefficient of $`g(t)`, for a continuous family {lean}`g` of
+symbols of order {lean}`m` all vanishing at frequencies of norm at least {lean}`R`: for such symbols
+the seminorms of the two orders are comparable. -/
 theorem continuous_of_coefficient_eq_of_coefficient_eq_zero {X : Type*} [TopologicalSpace X]
     {f : X → Symbol n V W m'} {g : X → Symbol n V W m} (hg : Continuous g)
     (hfg : ∀ t, (f t).coefficient = (g t).coefficient) {R : ℝ}
@@ -484,18 +506,19 @@ theorem continuous_of_coefficient_eq_of_coefficient_eq_zero {X : Type*} [Topolog
       simpa using seminorm_le_of_coefficient_eq_zero (a := g t - g t₀) (by simp [hfg])
         (fun x ξ hξ ↦ by simp [hR t x ξ hξ, hR t₀ x ξ hξ]) K α β⟩
 
-/-- **Continuity in a different order.** A linear map `g` into the symbols of order `m'` is
-continuous if each `g e` has the coefficient of `L e`, for a continuous linear map `L` into the
-symbols of order `m` whose values all vanish at frequencies of norm at least `R`. -/
+/-- *Continuity in a different order.* A linear map {lean}`g` into the symbols of order {lean}`m'`
+is continuous if each $`g(e)` has the coefficient of $`L(e)`, for a continuous linear map {lean}`L`
+into the symbols of order {lean}`m` whose values all vanish at frequencies of norm at least
+{lean}`R`. -/
 theorem continuous_of_coefficient_eq_zero {E : Type*} [AddCommGroup E] [Module ℂ E]
     [TopologicalSpace E] (L : E →L[ℂ] Symbol n V W m)
     (g : E →ₗ[ℂ] Symbol n V W m') (hg : ∀ e, (g e).coefficient = (L e).coefficient) {R : ℝ}
     (hL : ∀ e x ξ, R ≤ ‖ξ‖ → (L e).coefficient (x, ξ) = 0) : Continuous g :=
   continuous_of_coefficient_eq_of_coefficient_eq_zero L.continuous hg hL
 
-/-- A family `t ↦ F t` of symbols is continuous if every seminorm of `F t - F t₀` is at most a
-constant times finitely many seminorms on one compact set `K` of `a t - a t₀`, for a continuous
-family `a` of symbols. -/
+/-- A family $`t \mapsto F t` of symbols is continuous if every seminorm of $`F t - F t_0` is at
+most a constant times finitely many seminorms on one compact set {lean}`K` of $`a t - a t_0`, for a
+continuous family {lean}`a` of symbols. -/
 theorem continuous_of_seminorm_sub_le {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V']
     [NormedAddCommGroup W'] [NormedSpace ℂ W'] {X : Type*} [TopologicalSpace X]
     {a : X → Symbol n V W m} (ha : Continuous a) (K : Compacts (CoordinateSpace n))
@@ -511,15 +534,17 @@ theorem continuous_of_seminorm_sub_le {V' W' : Type*} [NormedAddCommGroup V'] [N
       fun t t₀ ↦ by rw [Finset.sum_map]; exact hC t t₀⟩
 
 open Filter Topology ContDiff in
-/-- **Convergence in a larger order.** For `m < m'`, symbols `f i` of order `m` converge to a
-symbol `a` of order `m` in the topology of `S^{m'}` when, on each compact set `K` of positions,
+/-- *Convergence in a larger order.* For $`m < m'`, symbols $`f(i)` of order {lean}`m` converge to a
+symbol {lean}`a` of order {lean}`m` in the topology of $`S^{m'}` when, on each compact set $`K` of
+positions,
 
-* eventually along `l` the derivatives `∂ₓ^α ∂_ξ^β (f i)` satisfy the estimates of order `m` with
-  a constant independent of `i`, and
-* for each radius `ρ`, eventually along `l` they are `ε ⟨ξ⟩ ^ (m' - |β|)`-close to those of `a`
-  for the frequencies `‖ξ‖ ≤ ρ`.
+* eventually along {lean}`l` the derivatives $`\partial_x^\alpha \partial_\xi^\beta (f(i))` satisfy
+  the estimates of order {lean}`m` with a constant independent of $`i`, and
+* for each radius $`\rho`, eventually along {lean}`l` they are
+  $`\varepsilon \langle\xi\rangle^{m' - |\beta|}`-close to those of {lean}`a` for the frequencies
+  $`\|\xi\| \le \rho`.
 
-At large frequencies the order gap `m < m'` makes the difference small. -/
+At large frequencies the order gap $`m < m'` makes the difference small. -/
 theorem tendsto_inclusion_of_eventually_bound (h : m < m') {ι : Type*} {l : Filter ι}
     {f : ι → Symbol n V W m} {a : Symbol n V W m}
     (hbound : ∀ (K : Compacts (CoordinateSpace n)) (α β : List (Fin n)), ∃ C : ℝ,
@@ -568,9 +593,10 @@ open Filter Topology
 
 variable {Y : Type*} [TopologicalSpace Y] {b : Y → Symbol n V W m} {y₀ : Y}
 
-/-- **Bounded frequencies.** If a mixed derivative of `b y` is jointly continuous at every point
-`(y₀, x, ξ)`, then for `y` near `y₀` it is uniformly close to that of `b y₀` on a compact set of
-positions and a ball of frequencies, relative to the weight of any order `m'`. -/
+/-- *Bounded frequencies.* If a mixed derivative of $`b(y)` is jointly continuous at every point
+$`(y_0, x, \xi)`, then for $`y` near {lean}`y₀` it is uniformly close to that of {lean}`b y₀` on a
+compact set of positions and a ball of frequencies, relative to the weight of any order {lean}`m'`.
+-/
 private theorem eventually_norm_mixedDeriv_sub_le_of_norm_le {α β : List (Fin n)}
     (hcont : ∀ q : CoordinateSpace n × CoordinateSpace n,
       ContinuousAt (fun p : Y × (CoordinateSpace n × CoordinateSpace n) ↦
@@ -609,12 +635,13 @@ private theorem eventually_norm_mixedDeriv_sub_le_of_norm_le {α β : List (Fin 
   rw [heq, norm_smul, Real.norm_of_nonneg (hwpos ξ).le, mul_comm]
   exact mul_le_mul_of_nonneg_right hd.le (hwpos ξ).le
 
-/-- **Convergence in larger orders.** Let `b y` be symbols of order `m` depending on a parameter
-`y`. If every mixed derivative is jointly continuous in `y` and `(x, ξ)` at each point `(y₀, x, ξ)`,
-and the estimates of order `m` on each compact set of positions hold with one constant for all `y`
-near `y₀`, then `b y → b y₀` in the symbols of every order `m' > m`. At large frequencies the
-difference has order `m`, so it is small relative to `⟨ξ⟩ ^ m'`; at bounded frequencies the mixed
-derivatives are uniformly continuous on compact sets. The convergence may fail in order `m`. -/
+/-- *Convergence in larger orders.* Let $`b(y)` be symbols of order {lean}`m` depending on a
+parameter $`y`. If every mixed derivative is jointly continuous in $`y` and $`(x, \xi)` at each
+point $`(y_0, x, \xi)`, and the estimates of order {lean}`m` on each compact set of positions hold
+with one constant for all $`y` near {lean}`y₀`, then $`b y \to b y_0` in the symbols of every order
+$`m' > m`. At large frequencies the difference has order {lean}`m`, so it is small relative to
+$`\langle\xi\rangle^{m'}`; at bounded frequencies the mixed derivatives are uniformly continuous on
+compact sets. The convergence may fail in order {lean}`m`. -/
 theorem tendsto_inclusion_of_continuousAt_mixedDeriv (h : m < m')
     (hcont : ∀ (α β : List (Fin n)) (q : CoordinateSpace n × CoordinateSpace n),
       ContinuousAt (fun p : Y × (CoordinateSpace n × CoordinateSpace n) ↦
@@ -636,9 +663,9 @@ open Filter Topology
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U]
 
-/-- The Leibniz estimate for the seminorms of a composition: `p_{K,α,β}(b ∘ a)` is at most the sum,
-over the splittings of `α` and `β` into complementary subwords, of the products
-`p_{K,α₁,β₁}(b) p_{K,α₂,β₂}(a)`. -/
+/-- The Leibniz estimate for the seminorms of a composition: $`p_{K,\alpha,\beta}(b \circ a)` is at
+most the sum, over the splittings of {lean}`α` and {lean}`β` into complementary subwords, of the
+products $`p_{K,\alpha_1,\beta_1}(b) p_{K,\alpha_2,\beta_2}(a)`. -/
 theorem seminorm_comp_le (K : Compacts (CoordinateSpace n)) (α β : List (Fin n))
     (b : Symbol n W U m') (a : Symbol n V W m) :
     Symbol.seminorm K α β (b.comp a) ≤
@@ -655,8 +682,8 @@ theorem seminorm_comp_le (K : Compacts (CoordinateSpace n)) (α β : List (Fin n
     exact norm_mixedDeriv_comp_le b.contDiff_coefficient a.contDiff_coefficient
       (fun s t => le_seminorm K s t b hx ξ) (fun s t => le_seminorm K s t a hx ξ) α β
 
-/-- Seminorm bounds, uniform in the index, for the compositions `b i ∘ a i` of two families of
-symbols with uniformly bounded seminorms, by the Leibniz estimate `seminorm_comp_le`. -/
+/-- Seminorm bounds, uniform in the index, for the compositions $`b i \circ a i` of two families of
+symbols with uniformly bounded seminorms, by the Leibniz estimate {name}`seminorm_comp_le`. -/
 theorem exists_seminorm_comp_le {ι : Type*} (K : Compacts (CoordinateSpace n))
     {b : ι → Symbol n W U m'} {a : ι → Symbol n V W m}
     (hb : ∀ α β : List (Fin n), ∃ C, ∀ i, Symbol.seminorm K α β (b i) ≤ C)
@@ -671,10 +698,10 @@ theorem exists_seminorm_comp_le {ι : Type*} (K : Compacts (CoordinateSpace n))
   exact mul_le_mul (hCb _ _ i) (hCa _ _ i) (apply_nonneg _ _)
     ((apply_nonneg _ _).trans (hCb _ _ i))
 
-/-- A finite sum `∑ₑ cₑ Gₑ(i)` with nonnegative coefficients, over a list of indices `e`, of
-quantities `Gₑ(i)` each of which is at most a constant times finitely many seminorms on `K` of the
-symbols `a i`, uniformly in `i`, is itself at most a constant times finitely many seminorms on `K`
-of `a i`, uniformly in `i`. -/
+/-- A finite sum $`\sum_e c_e G_e(i)` with nonnegative coefficients, over a list of indices $`e`, of
+quantities $`G_e(i)` each of which is at most a constant times finitely many seminorms on {lean}`K`
+of the symbols $`a(i)`, uniformly in $`i`, is itself at most a constant times finitely many
+seminorms on {lean}`K` of $`a(i)`, uniformly in $`i`. -/
 theorem exists_listSum_le_sum_seminorm {ι κ E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [NormedAddCommGroup F] [NormedSpace ℂ F] {m₀ : ℝ} (K : Compacts (CoordinateSpace n))
     (a : ι → Symbol n E F m₀) (l : List κ) (c : κ → ℝ) (hc : ∀ e ∈ l, 0 ≤ c e) (G : κ → ι → ℝ)
@@ -702,10 +729,10 @@ theorem exists_listSum_le_sum_seminorm {ι κ E F : Type*} [NormedAddCommGroup E
       (mul_le_mul_of_nonneg_left ((hC i).trans (mul_le_mul_of_nonneg_left hs hC0)) hce)
       ((hD i).trans (mul_le_mul_of_nonneg_left ht hD0))
 
-/-- Composition on the left with a fixed symbol `b` preserves linear seminorm estimates: if every
-seminorm on `L` of `x i` is at most a constant times finitely many seminorms on `K` of `a i`,
-uniformly in `i`, then so is every seminorm on `L` of `b ∘ x i`, by the Leibniz estimate
-`seminorm_comp_le`. -/
+/-- Composition on the left with a fixed symbol {lean}`b` preserves linear seminorm estimates: if
+every seminorm on {lean}`L` of $`x(i)` is at most a constant times finitely many seminorms on
+{lean}`K` of $`a(i)`, uniformly in $`i`, then so is every seminorm on {lean}`L` of $`b \circ x i`,
+by the Leibniz estimate {name}`seminorm_comp_le`. -/
 theorem exists_seminorm_comp_le_sum_seminorm {ι E F : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [NormedAddCommGroup F] [NormedSpace ℂ F] {m₀ : ℝ}
     (K L : Compacts (CoordinateSpace n)) (b : Symbol n W U m') (x : ι → Symbol n V W m)
@@ -724,8 +751,8 @@ theorem exists_seminorm_comp_le_sum_seminorm {ι E F : Type*} [NormedAddCommGrou
       (fun s i ↦ Symbol.seminorm L s.2 t.2 (x i)) fun s _ ↦ hx s.2 t.2
   exact ⟨s, C, hC0, fun i ↦ (seminorm_comp_le L α β b (x i)).trans (by simpa using hC i)⟩
 
-/-- If all products `p_{K,α₁,β₁}(b_i) p_{K,α₂,β₂}(a_i)` tend to zero, then so does
-`p_{K,α,β}(b_i ∘ a_i)`, by the Leibniz estimate `seminorm_comp_le`. -/
+/-- If all products $`p_{K,\alpha_1,\beta_1}(b_i) p_{K,\alpha_2,\beta_2}(a_i)` tend to zero, then so
+does $`p_{K,\alpha,\beta}(b_i \circ a_i)`, by the Leibniz estimate {name}`seminorm_comp_le`. -/
 private theorem tendsto_seminorm_comp {ι : Type*} {l : Filter ι} (K : Compacts (CoordinateSpace n))
     (α β : List (Fin n)) {b : ι → Symbol n W U m'} {a : ι → Symbol n V W m}
     (h : ∀ s₁ t₁ s₂ t₂, Tendsto (fun i =>
@@ -770,7 +797,8 @@ theorem continuous_comp :
     exact (map_add_le_add _ _ _).trans (add_le_add_left (map_add_le_add _ _ _) _)
   simpa using (tendsto_order.1 key).2 ε hε
 
-/-- Composition on the left with a fixed symbol `b`, `a ↦ b ∘ a`, as a continuous linear map. -/
+/-- Composition on the left with a fixed symbol {lean}`b`, $`a \mapsto b \circ a`, as a continuous
+linear map. -/
 def compLeftCLM (b : Symbol n W U m') : Symbol n V W m →L[ℂ] Symbol n V U (m' + m) where
   toFun a := b.comp a
   map_add' := comp_add b
@@ -781,7 +809,8 @@ def compLeftCLM (b : Symbol n W U m') : Symbol n V W m →L[ℂ] Symbol n V U (m
 theorem compLeftCLM_apply (b : Symbol n W U m') (a : Symbol n V W m) :
     compLeftCLM b a = b.comp a := (rfl)
 
-/-- Composition on the right with a fixed symbol `a`, `b ↦ b ∘ a`, as a continuous linear map. -/
+/-- Composition on the right with a fixed symbol {lean}`a`, $`b \mapsto b \circ a`, as a continuous
+linear map. -/
 def compRightCLM (a : Symbol n V W m) : Symbol n W U m' →L[ℂ] Symbol n V U (m' + m) where
   toFun b := b.comp a
   map_add' b₁ b₂ := add_comp b₁ b₂ a
@@ -806,9 +835,9 @@ section SmulLeft
 
 open scoped ContDiff
 
-/-- Multiplication `a ↦ ψ(x) a(x, ξ)` by a smooth function `ψ` of the position
-(`TauCeti.Symbol.smulLeft`) is continuous: it is the composition with a fixed symbol of
-order `0`. -/
+/-- Multiplication $`a \mapsto \psi(x) a(x, \xi)` by a smooth function {lean}`ψ` of the position
+({name}`TauCeti.Symbol.smulLeft`) is continuous: it is the composition with a fixed symbol of
+order $`0`. -/
 @[continuity, fun_prop]
 theorem continuous_smulLeft {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ) :
     Continuous (smulLeft hψ : Symbol n V W m → Symbol n V W m) := by
@@ -821,8 +850,8 @@ theorem continuous_smulLeft {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ
   rw [h]
   fun_prop
 
-/-- Multiplying a family of symbols whose seminorms on `K` are bounded uniformly by a fixed smooth
-function of the position keeps every seminorm on `K` uniformly bounded. -/
+/-- Multiplying a family of symbols whose seminorms on {lean}`K` are bounded uniformly by a fixed
+smooth function of the position keeps every seminorm on {lean}`K` uniformly bounded. -/
 theorem bddAbove_seminorm_smulLeft {ι : Type*} {a : ι → Symbol n V W m}
     {K : Compacts (CoordinateSpace n)}
     (ha : ∀ α β, BddAbove (Set.range fun i ↦ Symbol.seminorm K α β (a i)))

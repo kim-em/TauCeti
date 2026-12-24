@@ -10,80 +10,89 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Topology
 import TauCeti.Analysis.Calculus.IteratedFDeriv.SpatialJets
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals of compact parameter families of symbols
 
-For a finite measure `μ` on a compact parameter space `Y`, `TauCeti.Symbol.integral` integrates
-the coefficients of a family of symbols of the same real order `m`. Every spatial jet must be
-jointly continuous in the parameter and the position-frequency variables. The symbol estimates
-on each compact set of positions must have constants independent of the parameter.
+For a finite measure $`\mu` on a compact parameter space $`Y`, {forward}`TauCeti.Symbol.integral`
+integrates the coefficients of a family of symbols of the same real order $`m`. Every spatial jet
+must be jointly continuous in the parameter and the position-frequency variables. The symbol
+estimates on each compact set of positions must have constants independent of the parameter.
 
 Mixed coordinate derivatives commute with this coefficient integral
-(`TauCeti.Symbol.mixedDeriv_integral_of_continuous_jets`), so a pointwise estimate with a
-constant `C` for every member gives the estimate with constant `μ.real Set.univ * C` for the
-integral (`TauCeti.Symbol.norm_mixedDeriv_integral_le`). If the seminorm `p_{K,α,β}` of every
-member of the family is at most `C ≥ 0`, the integral has that seminorm at most
-`μ.real Set.univ * C` (`TauCeti.Symbol.seminorm_integral_le`), as does any symbol whose
-coefficient is that pointwise integral (`TauCeti.Symbol.seminorm_le_of_coefficient_eq_integral`).
-For a probability measure, this is an average with seminorm at most `C`
-(`TauCeti.Symbol.seminorm_integral_le_of_probability`).
+({forward}`TauCeti.Symbol.mixedDeriv_integral_of_continuous_jets`), so a pointwise estimate with a
+constant $`C` for every member gives the estimate with constant $`\mu(Y) \cdot C` for the
+integral ({forward}`TauCeti.Symbol.norm_mixedDeriv_integral_le`). If the seminorm
+$`p_{K,\alpha,\beta}` of every member of the family is at most $`C \ge 0`, the integral has that
+seminorm at most $`\mu(Y) \cdot C` ({forward}`TauCeti.Symbol.seminorm_integral_le`), as does any
+symbol whose coefficient is that pointwise integral
+({forward}`TauCeti.Symbol.seminorm_le_of_coefficient_eq_integral`). For a probability measure, this
+is an average with seminorm at most $`C`
+({forward}`TauCeti.Symbol.seminorm_integral_le_of_probability`).
 
-Such a family need not be continuous into the symbols of order `m`, but it is continuous into the
-symbols of every order `m' > m` (`TauCeti.Symbol.continuous_inclusion_of_continuous_jets`). If all
-its members vanish at positions outside one compact set, so does the integral
-(`TauCeti.Symbol.hasCompactSpatialSupport_integral`).
+Such a family need not be continuous into the symbols of order $`m`, but it is continuous into the
+symbols of every order $`m' > m`
+({forward}`TauCeti.Symbol.continuous_inclusion_of_continuous_jets`). If all its members vanish at
+positions outside one compact set, so does the integral
+({forward}`TauCeti.Symbol.hasCompactSpatialSupport_integral`).
 
-Integration takes place in the coefficient operator space `V →L[ℂ] W`, with no
-finite-dimensionality assumption on `V` or `W`. The parameter space needs only a topology.
+Integration takes place in the coefficient operator space $`V \to_{L[\mathbb{C}]} W` of
+continuous $`\mathbb{C}`-linear maps, with no finite-dimensionality assumption on $`V` or $`W`.
+The parameter space needs only a topology.
 The position estimates remain local on compact sets, with the native weight
-`⟨ξ⟩^(m - |β|) = (1 + ‖ξ‖²)^((m - |β|)/2)`.
+$`\langle\xi\rangle^{m - |\beta|} = (1 + \|\xi\|^2)^{(m - |\beta|)/2}`.
 
-The integral commutes with addition and complex scalar multiplication and sends a zero
-family or a zero measure to the zero symbol. If `V →L[ℂ] W` is complete, a constant
-parameter family integrates to the total mass times its symbol, a probability average
-fixes that family, and a Dirac measure selects its symbol at the specified parameter.
-These normalization identities use completeness because Mathlib's Bochner integral in
-an incomplete target is defined to be zero. The algebra identities need no completeness.
+The integral commutes with addition and complex scalar multiplication and sends a zero family or a
+zero measure to the zero symbol. If the space of continuous $`\mathbb{C}`-linear maps from $`V` to
+$`W` is complete, a constant parameter family integrates to the total mass times its symbol, a
+probability average fixes that family, and a Dirac measure selects its symbol at the specified
+parameter. These normalization identities use completeness because Mathlib's Bochner integral in an
+incomplete target is defined to be zero. The algebra identities need no completeness.
 
 Averaging over a compact group must also preserve the classical class, which an estimate in the
-symbol seminorms of `S^m_{1,0}` alone does not give. `TauCeti.HomogeneousSymbol.integral`
-integrates a compact family of homogeneous symbols of degree `m` whose jets are jointly continuous
-away from the zero frequency; the result is homogeneous of degree `m`.
-`TauCeti.ClassicalSymbol.integral` integrates a compact family of classical symbols of order `m`
-whose full symbols have jointly continuous jets, whose homogeneous terms have jointly continuous
-jets away from the zero frequency, and whose remainders `a - ∑_{j<N} χ(ξ) a_{m-j}` after `N`
-terms have, for one frequency cutoff `χ`, seminorms bounded independently of the parameter for
-every `N`. The integral is classical of order `m`, its homogeneous terms are the integrals of the
-homogeneous terms (`TauCeti.ClassicalSymbol.term_integral`), so its principal symbol is the
-integral of the principal symbols (`TauCeti.ClassicalSymbol.principal_integral`), and a
-probability average keeps a principal symbol shared by the whole family
-(`TauCeti.ClassicalSymbol.principal_integral_of_forall_principal_eq`). For every cutoff its
+symbol seminorms of $`S^m_{1,0}` alone does not give. {forward}`TauCeti.HomogeneousSymbol.integral`
+integrates a compact family of homogeneous symbols of degree $`m` whose jets are jointly continuous
+away from the zero frequency; the result is homogeneous of degree $`m`.
+{forward}`TauCeti.ClassicalSymbol.integral` integrates a compact family of classical symbols of
+order $`m` whose full symbols have jointly continuous jets, whose homogeneous terms have jointly
+continuous jets away from the zero frequency, and whose remainders
+$`a - \sum_{j<N} \chi(\xi) a_{m-j}` after $`N` terms have, for one frequency cutoff $`\chi`,
+seminorms bounded independently of the parameter for every $`N`. The integral is classical of order
+$`m`, its homogeneous terms are the integrals of the homogeneous terms
+({forward}`TauCeti.ClassicalSymbol.term_integral`), so its principal symbol is the integral of the
+principal symbols ({forward}`TauCeti.ClassicalSymbol.principal_integral`), and a probability average
+keeps a principal symbol shared by the whole family
+({forward}`TauCeti.ClassicalSymbol.principal_integral_of_forall_principal_eq`). For every cutoff its
 remainders are the integrals of the remainders
-(`TauCeti.ClassicalSymbol.coefficient_remainder_integral`), and a parameter-uniform bound `C` on
-a remainder seminorm becomes `μ.real univ * C`
-(`TauCeti.ClassicalSymbol.seminorm_remainder_integral_le`), as it does for the full symbol
-(`TauCeti.ClassicalSymbol.seminorm_toSymbol_integral_le`). Seminorms bounded independently of the
-parameter give the estimates required by `TauCeti.Symbol.integral`
-(`TauCeti.Symbol.exists_bound_of_bddAbove_seminorm`). The jets of the remainders are
-jointly continuous because those of the cut-off terms `χ(ξ) a_{m-j}(x, ξ)` are, by the Leibniz
-rule (`TauCeti.continuousOn_spatial_jets_smul`).
+({forward}`TauCeti.ClassicalSymbol.coefficient_remainder_integral`), and a parameter-uniform bound
+$`C` on a remainder seminorm becomes $`\mu(Y) \cdot C`
+({forward}`TauCeti.ClassicalSymbol.seminorm_remainder_integral_le`), as it does for the full symbol
+({forward}`TauCeti.ClassicalSymbol.seminorm_toSymbol_integral_le`). Seminorms bounded independently
+of the parameter give the estimates required by {forward}`TauCeti.Symbol.integral`
+({forward}`TauCeti.Symbol.exists_bound_of_bddAbove_seminorm`). The jets of the remainders are
+jointly continuous because those of the cut-off terms $`\chi(\xi) a_{m-j}(x, \xi)` are, by the
+Leibniz rule ({name}`TauCeti.continuousOn_spatial_jets_smul`).
 
 ## References
 
-* Mathlib, `MeasureTheory/Integral/Bochner/Basic.lean`: the algebra and normalization
+* Mathlib, {module}`Mathlib.MeasureTheory.Integral.Bochner.Basic`: the algebra and normalization
   identities of the coefficient integral.
-  <https://github.com/leanprover-community/mathlib4>.
-* Lean-Atiyah-Singer, `AtiyahSinger/Analysis/CompactSymbolIntegral.lean`:
+  {url}`https://github.com/leanprover-community/mathlib4`.
+* Lean-Atiyah-Singer, [AtiyahSinger/Analysis/CompactSymbolIntegral.lean][LAS-CompactSymbolIntegral]:
   the source formalization of compact-parameter symbol integration.
-  <https://github.com/alpha-squared-labs/Lean-Atiyah-Singer>.
-* H. B. Lawson, Jr. and M.-L. Michelsohn, *Spin Geometry*, Chapter III,
+  {url}`https://github.com/alpha-squared-labs/Lean-Atiyah-Singer`.
+* H. B. Lawson, Jr. and M.-L. Michelsohn, _Spin Geometry_, Chapter III,
   proof of Theorem 9.7, p. 214: compact-group averaging of operator homotopies.
   The coefficient differentiation and seminorm estimates are supplementary
   analytic inputs in the source formalization.
-  <https://doi.org/10.1515/9781400883912>.
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+  {url}`https://doi.org/10.1515/9781400883912`.
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, (5.5)–(5.6), pp. 516–517: averaging pseudodifferential operators over a compact group.
+
+[LAS-CompactSymbolIntegral]: https://github.com/alpha-squared-labs/Lean-Atiyah-Singer/blob/09fc7bab3f9ff606901bde4b5a5580470da63a70/AtiyahSinger/Analysis/CompactSymbolIntegral.lean
 -/
 
 public section
@@ -96,7 +105,7 @@ open scoped ContDiff
 namespace TauCeti.Symbol
 
 /-- Seminorms of a family of symbols bounded independently of the parameter give the
-parameter-uniform estimates of `TauCeti.Symbol.integral`. -/
+parameter-uniform estimates of {forward}`TauCeti.Symbol.integral`. -/
 theorem exists_bound_of_bddAbove_seminorm {Y : Type*} {n : ℕ} {V W : Type*}
     [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
     (a : Y → Symbol n V W m)
@@ -152,9 +161,9 @@ theorem mixedDeriv_integral_of_continuous_jets (α β : List (Fin n))
   exact Filter.Eventually.of_forall fun y ↦
     (mixedDeriv_eq_iteratedFDeriv α β ((a y).contDiff_coefficient.of_le (by simp)) x ξ).symm
 
-/-- A symbol estimate at `(x, ξ)` with constant `C` for every member of a compact family with
-jointly continuous spatial jets gives the estimate with constant `μ.real univ * C` for the
-coefficient integral. -/
+/-- A symbol estimate at $`(x, \xi)` with constant {lean}`C` for every member of a compact family
+with jointly continuous spatial jets gives the estimate with constant {lean}`μ.real univ * C` for
+the coefficient integral. -/
 theorem norm_mixedDeriv_integral_le (α β : List (Fin n)) (x ξ : CoordinateSpace n)
     {C : ℝ} (hC : ∀ y, ‖mixedDeriv α β (a y).coefficient x ξ‖ ≤
       C * (1 + ‖ξ‖ ^ 2) ^ ((m - β.length) / 2)) :
@@ -164,8 +173,8 @@ theorem norm_mixedDeriv_integral_le (α β : List (Fin n)) (x ξ : CoordinateSpa
   exact (norm_integral_le_of_norm_le_const (Filter.Eventually.of_forall hC)).trans_eq (by ring)
 
 /-- A symbol whose coefficient is the pointwise integral of the coefficients of a compact family
-with jointly continuous spatial jets has seminorm at most `μ.real univ * C` whenever every member
-of the family has seminorm at most `C ≥ 0`. -/
+with jointly continuous spatial jets has seminorm at most {lean}`μ.real univ * C` whenever every
+member of the family has seminorm at most $`C \ge 0`. -/
 theorem seminorm_le_of_coefficient_eq_integral (b : Symbol n V W m)
     (hb : b.coefficient = fun p ↦ ∫ y, (a y).coefficient p ∂μ)
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) {C : ℝ}
@@ -198,7 +207,8 @@ theorem coefficient_integral (p : CoordinateSpace n × CoordinateSpace n) :
     (integral μ a hjets hbound).coefficient p = ∫ y, (a y).coefficient p ∂μ :=
   (rfl)
 
-/-- A parameter-uniform seminorm bound `C ≥ 0` becomes `μ.real univ * C` after integration. -/
+/-- A parameter-uniform seminorm bound $`C \ge 0` becomes {lean}`μ.real univ * C` after integration.
+-/
 theorem seminorm_integral_le (K : TopologicalSpace.Compacts (CoordinateSpace n))
     (α β : List (Fin n)) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ y, Symbol.seminorm K α β (a y) ≤ C) :
@@ -215,7 +225,7 @@ theorem seminorm_integral_le_of_probability [IsProbabilityMeasure μ]
 
 omit [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] in
 /-- The coefficients of a family of symbols with jointly continuous jets are jointly continuous in
-the parameter and in `(x, ξ)`: they are the degree-zero jets. -/
+the parameter and in $`(x, \xi)`: they are the degree-zero jets. -/
 theorem continuous_coefficient_of_continuous_jets :
     Continuous (fun p : Y × (CoordinateSpace n × CoordinateSpace n) ↦ (a p.1).coefficient p.2) := by
   simpa only [iteratedFDeriv_zero_apply] using (hjets 0).eval
@@ -234,10 +244,10 @@ private theorem continuous_mixedDeriv_of_continuous_jets (α β : List (Fin n)) 
 
 omit [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] in
 include hbound in
-/-- **Continuity in larger orders.** A family of symbols of order `m` whose jets are jointly
-continuous in the parameter and in `(x, ξ)`, and whose estimates on each compact set of positions
+/-- *Continuity in larger orders.* A family of symbols of order {lean}`m` whose jets are jointly
+continuous in the parameter and in $`(x, \xi)`, and whose estimates on each compact set of positions
 hold with constants independent of the parameter, is continuous into the symbols of every order
-`m' > m`. It need not be continuous into the symbols of order `m`. -/
+$`m' > m`. It need not be continuous into the symbols of order {lean}`m`. -/
 theorem continuous_inclusion_of_continuous_jets {m' : ℝ} (h : m < m') :
     Continuous fun y ↦ inclusion h.le (a y) :=
   continuous_iff_continuousAt.2 fun _ ↦ tendsto_inclusion_of_continuousAt_mixedDeriv h
@@ -458,9 +468,9 @@ variable (a : Y → HomogeneousSymbol X E V W m)
     (univ ×ˢ {p | p.2 ≠ 0}))
 
 include hjets in
-/-- A frequency cutoff `χ` times the members of the family gives a family whose jets are jointly
-continuous everywhere: away from the zero frequency by the Leibniz rule, and near it because `χ`
-vanishes there. -/
+/-- A frequency cutoff {lean}`χ` times the members of the family gives a family whose jets are
+jointly continuous everywhere: away from the zero frequency by the Leibniz rule, and near it because
+{lean}`χ` vanishes there. -/
 theorem continuous_iteratedFDeriv_smul_coefficient (χ : FrequencyCutoff E) (k : ℕ) :
     Continuous (fun p : Y × (X × E) ↦
       iteratedFDeriv ℝ k (fun q : X × E ↦ χ q.2 • (a p.1).coefficient q) p.2) := by
@@ -506,9 +516,9 @@ private theorem integrable_coefficient_family (p : X × E) :
   simp only [iteratedFDeriv_zero_apply] at he
   exact he.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
 
-/-- The integral `(x, ξ) ↦ ∫ a_y(x, ξ) dμ(y)` of a compact family of homogeneous symbols of degree
-`m` whose jets are jointly continuous in the parameter and in `(x, ξ)` away from the zero
-frequency. It is again homogeneous of degree `m`. -/
+/-- The integral $`(x, \xi) \mapsto \int a_y(x, \xi) \, d\mu(y)` of a compact family of homogeneous
+symbols of degree {lean}`m` whose jets are jointly continuous in the parameter and in $`(x, \xi)`
+away from the zero frequency. It is again homogeneous of degree {lean}`m`. -/
 def integral : HomogeneousSymbol X E V W m where
   coefficient p := ∫ y, (a y).coefficient p ∂μ
   zero_covector x := by simp
@@ -583,7 +593,8 @@ variable (a : Y → ClassicalSymbol n V W m)
 
 omit [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] in
 include hjets htjets in
-/-- The remainders of the family after `N` terms, for any cutoff, have jointly continuous jets. -/
+/-- The remainders of the family after {lean}`N` terms, for any cutoff, have jointly continuous
+jets. -/
 theorem continuous_iteratedFDeriv_remainder (χ : FrequencyCutoff (CoordinateSpace n))
     (N k : ℕ) :
     Continuous (fun p : Y × (CoordinateSpace n × CoordinateSpace n) ↦
@@ -637,7 +648,7 @@ private theorem integral_coefficient_remainder (χ : FrequencyCutoff (Coordinate
 omit [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y] in
 include hbound in
 /-- Seminorms of the remainders bounded independently of the parameter for one cutoff give the
-parameter-uniform estimates of `TauCeti.Symbol.integral` for the full symbols. -/
+parameter-uniform estimates of {name}`TauCeti.Symbol.integral` for the full symbols. -/
 theorem exists_bound_toSymbol (K : Set (CoordinateSpace n)) (hK : IsCompact K)
     (α β : List (Fin n)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y : Y, ∀ x ∈ K, ∀ ξ,
@@ -651,15 +662,15 @@ theorem exists_bound_toSymbol (K : Set (CoordinateSpace n)) (hK : IsCompact K)
   simpa [heq] using
     Symbol.exists_bound_of_bddAbove_seminorm (fun y ↦ (a y).remainder χ 0) (hχ 0) K hK α β
 
-/-- **Integration preserves classical symbols.** The integral of a compact family of classical
-symbols of order `m` is classical of order `m`, with homogeneous terms the integrals of the
-homogeneous terms. The full symbols must have jointly continuous jets, the homogeneous terms
-jointly continuous jets away from the zero frequency, and the remainders after `N` terms, for some
-frequency cutoff, seminorms bounded independently of the parameter for every `N`. Then the
+/-- *Integration preserves classical symbols.* The integral of a compact family of classical symbols
+of order {lean}`m` is classical of order {lean}`m`, with homogeneous terms the integrals of the
+homogeneous terms. The full symbols must have jointly continuous jets, the homogeneous terms jointly
+continuous jets away from the zero frequency, and the remainders after $`N` terms, for some
+frequency cutoff, seminorms bounded independently of the parameter for every $`N`. Then the
 remainders of the integral are the integrals of the remainders
-(`TauCeti.ClassicalSymbol.coefficient_remainder_integral`), and a parameter-uniform seminorm
-bound `C` on them becomes `μ.real univ * C`
-(`TauCeti.ClassicalSymbol.seminorm_remainder_integral_le`). -/
+({forward}`TauCeti.ClassicalSymbol.coefficient_remainder_integral`), and a parameter-uniform
+seminorm bound $`C` on them becomes $`\mu(Y) \cdot C`
+({forward}`TauCeti.ClassicalSymbol.seminorm_remainder_integral_le`). -/
 def integral : ClassicalSymbol n V W m where
   toSymbol := Symbol.integral μ (fun y ↦ (a y).toSymbol) hjets (exists_bound_toSymbol a hbound)
   term j := HomogeneousSymbol.integral μ (fun y ↦ (a y).term j) (htjets j)
@@ -685,8 +696,8 @@ theorem coefficient_toSymbol_integral (p : CoordinateSpace n × CoordinateSpace 
       ∫ y, (a y).toSymbol.coefficient p ∂μ := by
   rw [toSymbol_integral, Symbol.coefficient_integral]
 
-/-- A parameter-uniform seminorm bound `C ≥ 0` on the full symbols becomes `μ.real univ * C` for
-the full symbol of the integral. -/
+/-- A parameter-uniform seminorm bound $`C \ge 0` on the full symbols becomes
+{lean}`μ.real univ * C` for the full symbol of the integral. -/
 theorem seminorm_toSymbol_integral_le (K : Compacts (CoordinateSpace n)) (α β : List (Fin n))
     {C : ℝ} (hC : 0 ≤ C) (h : ∀ y, Symbol.seminorm K α β (a y).toSymbol ≤ C) :
     Symbol.seminorm K α β (integral μ a hjets htjets hbound).toSymbol ≤ μ.real univ * C :=
@@ -711,8 +722,8 @@ theorem principal_integral :
   ext p
   simp
 
-/-- **Averaging preserves an invariant principal symbol.** If every member of the family has
-principal symbol `h`, so does its average for a probability measure. -/
+/-- *Averaging preserves an invariant principal symbol.* If every member of the family has
+principal symbol {lean}`h`, so does its average for a probability measure. -/
 theorem principal_integral_of_forall_principal_eq [IsProbabilityMeasure μ]
     [CompleteSpace (V →L[ℂ] W)]
     {h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m}
@@ -722,8 +733,8 @@ theorem principal_integral_of_forall_principal_eq [IsProbabilityMeasure μ]
   ext p
   simp [h0]
 
-/-- The remainder of the integral of classical symbols after `N` terms, for any frequency cutoff,
-is the integral of the remainders. -/
+/-- The remainder of the integral of classical symbols after {lean}`N` terms, for any frequency
+cutoff, is the integral of the remainders. -/
 theorem coefficient_remainder_integral (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n) :
     ((integral μ a hjets htjets hbound).remainder χ N).coefficient p =
@@ -731,8 +742,8 @@ theorem coefficient_remainder_integral (χ : FrequencyCutoff (CoordinateSpace n)
   rw [coefficient_remainder, integral_coefficient_remainder μ a hjets htjets]
   simp
 
-/-- The remainder of the integral of classical symbols after `N` terms, for any frequency cutoff,
-is the symbol integral of the remainders, given parameter-uniform estimates on them. -/
+/-- The remainder of the integral of classical symbols after {lean}`N` terms, for any frequency
+cutoff, is the symbol integral of the remainders, given parameter-uniform estimates on them. -/
 theorem remainder_integral (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ)
     (hb : ∀ K : Set (CoordinateSpace n), IsCompact K → ∀ α β : List (Fin n),
       ∃ C : ℝ, 0 ≤ C ∧ ∀ y : Y, ∀ x ∈ K, ∀ ξ,
@@ -743,8 +754,8 @@ theorem remainder_integral (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ)
         (continuous_iteratedFDeriv_remainder a hjets htjets χ N) hb :=
   Symbol.ext (funext (coefficient_remainder_integral μ a hjets htjets hbound χ N))
 
-/-- A parameter-uniform seminorm bound `C ≥ 0` on the remainders after `N` terms becomes
-`μ.real univ * C` for the remainder of the integral. -/
+/-- A parameter-uniform seminorm bound $`C \ge 0` on the remainders after {lean}`N` terms becomes
+{lean}`μ.real univ * C` for the remainder of the integral. -/
 theorem seminorm_remainder_integral_le (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ)
     (K : Compacts (CoordinateSpace n)) (α β : List (Fin n)) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ y, Symbol.seminorm K α β ((a y).remainder χ N) ≤ C) :

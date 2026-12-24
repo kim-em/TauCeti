@@ -9,73 +9,82 @@ public import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 public import Mathlib.LinearAlgebra.Isomorphisms
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Homogeneous
 import TauCeti.Analysis.Pseudodifferential.Symbol.HighFrequency
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical symbols
 
-A *classical* (one-step polyhomogeneous) symbol of order `m` on `ℝⁿ` is a symbol `a ∈ S^m_{1,0}`
-with an asymptotic expansion `a ∼ ∑ⱼ χ(ξ) a_{m-j}(x, ξ)` into homogeneous terms: each `a_{m-j}`
-is smooth away from `ξ = 0` and positively homogeneous of degree `m - j` in `ξ`, `χ` is a frequency
-cutoff, and for every `N` the remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` is a symbol of order `m - N`.
-The leading term `a_m` is the principal symbol. Differential operators with smooth coefficients
-and their parametrices have classical symbols, and the principal symbol of a classical symbol is
-what ellipticity, the symbol calculus and index theory are phrased in.
+A _classical_ (one-step polyhomogeneous) symbol of order $`m` on $`\mathbb{R}^n` is a symbol
+$`a \in S^m_{1,0}` with an asymptotic expansion $`a \sim \sum_j \chi(\xi) a_{m-j}(x, \xi)` into
+homogeneous terms: each $`a_{m-j}` is smooth away from $`\xi = 0` and positively homogeneous of
+degree $`m - j` in $`\xi`, $`\chi` is a frequency cutoff, and for every $`N` the remainder
+$`a - \sum_{j<N} \chi(\xi) a_{m-j}` is a symbol of order $`m - N`. The leading term $`a_m` is the
+principal symbol. Differential operators with smooth coefficients and their parametrices have
+classical symbols, and the principal symbol of a classical symbol is what ellipticity, the symbol
+calculus and index theory are phrased in.
 
 The homogeneous terms enter the expansion through their cut-off terms
-`TauCeti.HomogeneousSymbol.cutoffSymbol χ a`, the symbols `χ(ξ) a(x, ξ)` of
-`TauCeti/Analysis/Pseudodifferential/Symbol/Homogeneous.lean`. This file defines the carrier
-`TauCeti.ClassicalSymbol n V W m` of classical symbols, with an actual remainder symbol
-`TauCeti.ClassicalSymbol.remainder χ N` of order `m - N` after `N` terms
-(`TauCeti.ClassicalSymbol.inclusion_remainder` states it as an identity of symbols of order `m`),
-and proves:
+{forward_lean (ns := TauCeti)}`HomogeneousSymbol.cutoffSymbol χ a`, the symbols
+$`\chi(\xi) a(x, \xi)` of {module}`TauCeti.Analysis.Pseudodifferential.Symbol.Homogeneous`. This
+file defines the carrier {forward}`TauCeti.ClassicalSymbol` with parameters $`n`, $`V`, $`W`, $`m`
+of classical symbols, with an actual remainder symbol
+{forward_lean (ns := TauCeti)}`ClassicalSymbol.remainder a χ N` of order $`m - N` after $`N` terms
+({forward}`TauCeti.ClassicalSymbol.inclusion_remainder` states it as an identity of symbols of
+order $`m`), and proves:
 
-* `TauCeti.ClassicalSymbol.exists_remainder`: the expansion holds for every frequency cutoff, not
-  only for the one used to define the symbol;
-* `TauCeti.ClassicalSymbol.term_eq_of_toSymbol_eq` and `TauCeti.ClassicalSymbol.ext`: the
-  homogeneous terms are determined by the symbol, so a classical symbol is determined by its full
-  symbol;
-* the classical symbols of order `m` form a complex vector space, termwise;
-* `TauCeti.ClassicalSymbol.principal`, the principal symbol, with
-  `TauCeti.ClassicalSymbol.exists_sub_cutoffSymbol_principal`: the full symbol and its cut-off
-  principal symbol differ by a symbol of order `m - 1`;
-* `TauCeti.ClassicalSymbol.tendsto_rpow_neg_smul_coefficient_smul`: at a nonzero frequency the
-  principal symbol is the high-frequency limit `σ(a)(x, ξ) = lim_{t → ∞} t ^ (-m) a(x, t ξ)`;
-* `TauCeti.ClassicalSymbol.principal_eq_zero_iff` and
-  `TauCeti.ClassicalSymbol.principal_surjective`: the principal symbol vanishes exactly on the
-  classical symbols of order `m - 1`, and every homogeneous symbol of degree `m` is a principal
-  symbol;
-* `TauCeti.ClassicalSymbol.isSmoothing_toSymbol_iff`: a classical symbol is smoothing exactly when
-  all of its homogeneous terms vanish; `TauCeti.ClassicalSymbol.ofIsSmoothing` makes every
-  smoothing symbol classical;
-* `TauCeti.ClassicalSymbol.termsLinearMap`: the homogeneous terms as a linear map, whose kernel
-  consists of the smoothing classical symbols (`TauCeti.ClassicalSymbol.mem_ker_termsLinearMap`);
-  `TauCeti.ClassicalSymbol.isSmoothing_toSymbol_sub_iff`: two classical symbols differ by a
+* {forward}`TauCeti.ClassicalSymbol.exists_remainder`: the expansion holds for every frequency
+  cutoff, not only for the one used to define the symbol;
+* {forward}`TauCeti.ClassicalSymbol.term_eq_of_toSymbol_eq` and
+  {forward}`TauCeti.ClassicalSymbol.ext`: the homogeneous terms are determined by the symbol, so a
+  classical symbol is determined by its full symbol;
+* the classical symbols of order $`m` form a complex vector space, termwise;
+* {forward}`TauCeti.ClassicalSymbol.principal`, the principal symbol, with
+  {forward}`TauCeti.ClassicalSymbol.exists_sub_cutoffSymbol_principal`: the full symbol and its
+  cut-off principal symbol differ by a symbol of order $`m - 1`;
+* {forward}`TauCeti.ClassicalSymbol.tendsto_rpow_neg_smul_coefficient_smul`: at a nonzero frequency
+  the principal symbol is the high-frequency limit
+  $`\sigma(a)(x, \xi) = \lim_{t \to \infty} t^{-m} a(x, t \xi)`;
+* {forward}`TauCeti.ClassicalSymbol.principal_eq_zero_iff` and
+  {forward}`TauCeti.ClassicalSymbol.principal_surjective`: the principal symbol vanishes exactly on
+  the classical symbols of order $`m - 1`, and every homogeneous symbol of degree $`m` is a
+  principal symbol;
+* {forward}`TauCeti.ClassicalSymbol.isSmoothing_toSymbol_iff`: a classical symbol is smoothing
+  exactly when all of its homogeneous terms vanish; {forward}`TauCeti.ClassicalSymbol.ofIsSmoothing`
+  makes every smoothing symbol classical;
+* {forward}`TauCeti.ClassicalSymbol.termsLinearMap`: the homogeneous terms as a linear map, whose
+  kernel consists of the smoothing classical symbols
+  ({forward}`TauCeti.ClassicalSymbol.mem_ker_termsLinearMap`);
+  {forward}`TauCeti.ClassicalSymbol.isSmoothing_toSymbol_sub_iff`: two classical symbols differ by a
   smoothing symbol exactly when their homogeneous terms agree;
-* `TauCeti.ClassicalSymbol.ofHomogeneous`: the classical symbol `χ(ξ) a(x, ξ)` of a single
-  homogeneous term, whose principal symbol is `a`;
-* `TauCeti.ClassicalSymbol.ofEqHomogeneous`: a symbol that agrees with a homogeneous symbol `h` at
-  all large frequencies is classical, with principal symbol `h` and no further terms; in
-  particular so is a coefficient that is smooth everywhere and homogeneous away from `ξ = 0`, such
-  as a homogeneous polynomial in `ξ` (`TauCeti.ClassicalSymbol.ofContDiffHomogeneous`) or a
-  smooth function of the position (`TauCeti.ClassicalSymbol.ofSpatial`);
-* `TauCeti.ClassicalSymbol.inclusion`: a classical symbol of order `m - k`, `k ∈ ℕ`, is classical
-  of order `m`, with `k` leading terms equal to zero;
-* `TauCeti.ClassicalSymbol.tail`: the remainder `a - χ(ξ) a_m` after the principal term, a
-  classical symbol of order `m - 1`;
-* the exact sequence `0 → S^{m-1}_cl → S^m_cl → H^m → 0`: the principal symbol is surjective
-  (`TauCeti.ClassicalSymbol.principal_surjective`), its kernel is the image of the classical
-  symbols of order `m - 1` (`TauCeti.ClassicalSymbol.principal_eq_zero_iff_exists_inclusion`,
-  `TauCeti.ClassicalSymbol.ker_principalLinearMap`), and
-  `TauCeti.ClassicalSymbol.principalEquiv` identifies the quotient by them with the homogeneous
-  symbols of degree `m`.
+* {forward}`TauCeti.ClassicalSymbol.ofHomogeneous`: the classical symbol $`\chi(\xi) a(x, \xi)` of a
+  single homogeneous term, whose principal symbol is $`a`;
+* {forward}`TauCeti.ClassicalSymbol.ofEqHomogeneous`: a symbol that agrees with a homogeneous symbol
+  $`h` at all large frequencies is classical, with principal symbol $`h` and no further terms; in
+  particular so is a coefficient that is smooth everywhere and homogeneous away from $`\xi = 0`,
+  such as a homogeneous polynomial in $`\xi`
+  ({forward}`TauCeti.ClassicalSymbol.ofContDiffHomogeneous`) or a smooth function of the position
+  ({forward}`TauCeti.ClassicalSymbol.ofSpatial`);
+* {forward}`TauCeti.ClassicalSymbol.inclusion`: a classical symbol of order $`m - k`,
+  $`k \in \mathbb{N}`, is classical of order $`m`, with $`k` leading terms equal to zero;
+* {forward}`TauCeti.ClassicalSymbol.tail`: the remainder $`a - \chi(\xi) a_m` after the principal
+  term, a classical symbol of order $`m - 1`;
+* the exact sequence $`0 \to S^{m-1}_{\mathrm{cl}} \to S^m_{\mathrm{cl}} \to H^m \to 0`: the
+  principal symbol is surjective ({forward}`TauCeti.ClassicalSymbol.principal_surjective`), its
+  kernel is the image of the classical symbols of order $`m - 1`
+  ({forward}`TauCeti.ClassicalSymbol.principal_eq_zero_iff_exists_inclusion`,
+  {forward}`TauCeti.ClassicalSymbol.ker_principalLinearMap`), and
+  {forward}`TauCeti.ClassicalSymbol.principalEquiv` identifies the quotient by them with the
+  homogeneous symbols of degree $`m`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5
   and Proposition 18.1.3.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.17) and (4.1)–(4.6).
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2, §2.9, Lemma 2.5.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2, §2.9, Lemma 2.5.
 -/
 
 public section
@@ -93,18 +102,20 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 open HomogeneousSymbol
 
 variable (n V W m) in
-/-- A classical symbol of order `m` on `ℝⁿ`: a symbol `a` of order `m` together with homogeneous
-terms `a_{m-j}` of degree `m - j` for `j = 0, 1, 2, …`, such that for some frequency cutoff `χ` and
-every `N`, the remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` is a symbol of order `m - N`. The expansion
-then holds for every cutoff (`TauCeti.ClassicalSymbol.exists_remainder`), and the terms are
-determined by the symbol (`TauCeti.ClassicalSymbol.ext`). -/
+/-- A classical symbol of order {lean}`m` on $`\mathbb{R}^n`: a symbol $`a` of order {lean}`m`
+together with homogeneous terms $`a_{m-j}` of degree $`m - j` for $`j = 0, 1, 2, \ldots`, such that
+for some frequency cutoff $`\chi` and every $`N`, the remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}`
+is a symbol of order $`m - N`. The expansion then holds for every cutoff
+({forward}`TauCeti.ClassicalSymbol.exists_remainder`), and the terms are determined by the symbol
+({forward}`TauCeti.ClassicalSymbol.ext`). -/
 structure ClassicalSymbol where
   /-- The full symbol. -/
   toSymbol : Symbol n V W m
-  /-- The homogeneous term `a_{m-j}` of degree `m - j`. -/
+  /-- The homogeneous term $`a_{m-j}` of degree $`m - j`. -/
   term : (j : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j)
-  /-- For some frequency cutoff `χ`, every remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` has order `m - N`;
-  use `TauCeti.ClassicalSymbol.exists_remainder` for an arbitrary cutoff. -/
+  /-- For some frequency cutoff $`\chi`, every remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` has
+  order $`m - N`; use {forward}`TauCeti.ClassicalSymbol.exists_remainder` for an arbitrary cutoff.
+-/
   exists_remainder' : ∃ χ : FrequencyCutoff (CoordinateSpace n), ∀ N : ℕ,
     ∃ r : Symbol n V W (m - N), ∀ p,
       r.coefficient p =
@@ -116,8 +127,9 @@ section Remainder
 
 variable (a : ClassicalSymbol n V W m) (χ : FrequencyCutoff (CoordinateSpace n))
 
-/-- **Independence of the cutoff.** For every frequency cutoff `χ` and every `N`, the remainder
-`a - ∑_{j<N} χ(ξ) a_{m-j}` of a classical symbol is a symbol of order `m - N`. -/
+/-- *Independence of the cutoff.* For every frequency cutoff {lean}`χ` and every {lean}`N`, the
+remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` of a classical symbol is a symbol of order $`m - N`.
+-/
 theorem exists_remainder (N : ℕ) :
     ∃ r : Symbol n V W (m - N), ∀ p, r.coefficient p =
       a.toSymbol.coefficient p - ∑ j ∈ Finset.range N, χ p.2 • (a.term j).coefficient p := by
@@ -132,8 +144,8 @@ theorem exists_remainder (N : ℕ) :
     hs, Symbol.coefficient_sub, Pi.sub_apply, coefficient_cutoffSymbol, Finset.sum_sub_distrib]
   abel
 
-/-- The remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` of a classical symbol after `N` terms, a symbol of
-order `m - N`. -/
+/-- The remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` of a classical symbol after {lean}`N` terms, a
+symbol of order $`m - N`. -/
 def remainder (N : ℕ) : Symbol n V W (m - N) :=
   (a.exists_remainder χ N).choose
 
@@ -143,8 +155,8 @@ theorem coefficient_remainder (N : ℕ) (p : CoordinateSpace n × CoordinateSpac
       a.toSymbol.coefficient p - ∑ j ∈ Finset.range N, χ p.2 • (a.term j).coefficient p :=
   (a.exists_remainder χ N).choose_spec p
 
-/-- The remainder after `N` terms, included in the symbols of order `m`, is the full symbol minus
-the first `N` cut-off terms. -/
+/-- The remainder after {lean}`N` terms, included in the symbols of order {lean}`m`, is the full
+symbol minus the first {lean}`N` cut-off terms. -/
 theorem inclusion_remainder (N : ℕ) :
     Symbol.inclusion (by simp) (a.remainder χ N) =
       a.toSymbol - ∑ k ∈ Finset.range N, Symbol.inclusion (by simp) (cutoffSymbol χ (a.term k)) :=
@@ -154,7 +166,7 @@ end Remainder
 
 section Uniqueness
 
-/-- **Uniqueness of the homogeneous terms.** Two classical symbols with the same full symbol have
+/-- *Uniqueness of the homogeneous terms.* Two classical symbols with the same full symbol have
 the same homogeneous terms. -/
 theorem term_eq_of_toSymbol_eq {a b : ClassicalSymbol n V W m} (h : a.toSymbol = b.toSymbol)
     (j : ℕ) : a.term j = b.term j := by
@@ -190,7 +202,7 @@ theorem toSymbol_injective :
 
 end Uniqueness
 
-/-! ### The vector space of classical symbols of order `m` -/
+/-! ### The vector space of classical symbols of order $`m` -/
 
 section Module
 
@@ -305,8 +317,8 @@ section Principal
 
 variable (a b : ClassicalSymbol n V W m)
 
-/-- The principal symbol of a classical symbol of order `m`: its leading homogeneous term `a_m`,
-of degree `m`. -/
+/-- The principal symbol of a classical symbol of order {lean}`m`: its leading homogeneous term
+$`a_m`, of degree {lean}`m`. -/
 def principal : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m :=
   (a.term 0).castDegree (by simp)
 
@@ -317,15 +329,15 @@ theorem principal_def : a.principal = (a.term 0).castDegree (by simp) :=
 theorem coefficient_principal : a.principal.coefficient = (a.term 0).coefficient :=
   coefficient_castDegree _ _
 
-/-- A classical symbol and its cut-off principal symbol differ by a symbol of order `m - 1`. -/
+/-- A classical symbol and its cut-off principal symbol differ by a symbol of order $`m - 1`. -/
 theorem exists_sub_cutoffSymbol_principal (χ : FrequencyCutoff (CoordinateSpace n)) :
     ∃ r : Symbol n V W (m - 1),
       r.coefficient = (a.toSymbol - cutoffSymbol χ a.principal).coefficient :=
   ⟨Symbol.inclusion (by simp) (a.remainder χ 1), funext fun p => by simp⟩
 
-/-- The full symbol of a classical symbol of order `m` and its principal symbol differ by
-`C ⟨ξ⟩^(m - 1)` at the frequencies of norm at least `2`, uniformly for positions in a compact
-set. -/
+/-- The full symbol of a classical symbol of order {lean}`m` and its principal symbol differ by
+$`C \langle\xi\rangle^{m - 1}` at the frequencies of norm at least $`2`, uniformly for positions in
+a compact set. -/
 theorem exists_norm_toSymbol_sub_principal_le {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C, ∀ x ∈ K, ∀ ξ, 2 ≤ ‖ξ‖ →
       ‖a.toSymbol.coefficient (x, ξ) - a.principal.coefficient (x, ξ)‖ ≤
@@ -337,8 +349,9 @@ theorem exists_norm_toSymbol_sub_principal_le {K : Set (CoordinateSpace n)} (hK 
   rw [Symbol.coefficient_sub, Pi.sub_apply, coefficient_cutoffSymbol_of_two_le_norm _ _ hξ] at h
   exact h ▸ hC x hx ξ
 
-/-- **The principal symbol is the high-frequency limit of the full symbol.** At a nonzero
-frequency `ξ`, `t ^ (-m) a(y, t ζ) → σ(a)(x, ξ)` as `t → ∞` and `(y, ζ) → (x, ξ)`. -/
+/-- *The principal symbol is the high-frequency limit of the full symbol.* At a nonzero frequency
+{lean}`ξ`, $`t^{-m} a(y, t \zeta) \to \sigma(a)(x, \xi)` as $`t \to \infty` and
+$`(y, \zeta) \to (x, \xi)`. -/
 theorem tendsto_rpow_neg_smul_coefficient_smul {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     Tendsto (fun p : ℝ × (CoordinateSpace n × CoordinateSpace n) ↦
         p.1 ^ (-m) • a.toSymbol.coefficient (p.2.1, p.1 • p.2.2))
@@ -372,8 +385,8 @@ theorem tendsto_rpow_neg_smul_coefficient_smul {x ξ : CoordinateSpace n} (hξ :
     (b.tendsto_rpow_neg_smul_coefficient_smul_zero (by linarith) hξ)).congr' heq
 
 variable {a b} in
-/-- Two classical symbols whose full symbols at the position `x` differ by a symbol of lower order
-have the same principal symbol at `x`. -/
+/-- Two classical symbols whose full symbols at the position {lean}`x` differ by a symbol of lower
+order have the same principal symbol at {lean}`x`. -/
 theorem coefficient_principal_eq_of_forall_coefficient_eq_add {m' : ℝ} (hm : m' < m)
     {t : Symbol n V W m'} {x : CoordinateSpace n}
     (h : ∀ η, a.toSymbol.coefficient (x, η) = b.toSymbol.coefficient (x, η) + t.coefficient (x, η))
@@ -452,8 +465,8 @@ theorem isSmoothing_toSymbol_iff (a : ClassicalSymbol n V W m) :
   · -- With vanishing terms the remainder after `N` terms is the symbol itself, of order `m - N`.
     exact ⟨a.remainder default N, funext fun p => by simp [ha]⟩
 
-/-- The classical symbol `χ(ξ) a(x, ξ)` of a single homogeneous term `a` of degree `m`: its
-principal symbol is `a` and its other homogeneous terms vanish. -/
+/-- The classical symbol $`\chi(\xi) a(x, \xi)` of a single homogeneous term {lean}`a` of degree
+{lean}`m`: its principal symbol is {lean}`a` and its other homogeneous terms vanish. -/
 def ofHomogeneous (χ : FrequencyCutoff (CoordinateSpace n))
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) :
     ClassicalSymbol n V W m where
@@ -492,10 +505,10 @@ end Examples
 
 section EqHomogeneous
 
-/-- A symbol `a` of order `m` that agrees with a homogeneous symbol `h` of degree `m` at all
-frequencies of norm at least some `R` is a classical symbol, with principal symbol `h`
-(`TauCeti.ClassicalSymbol.principal_ofEqHomogeneous`) and no further homogeneous terms. It is
-the cut-off term `χ(ξ) h(x, ξ)` plus a smoothing symbol. -/
+/-- A symbol {lean}`a` of order {lean}`m` that agrees with a homogeneous symbol {lean}`h` of degree
+{lean}`m` at all frequencies of norm at least some $`R` is a classical symbol, with principal symbol
+{lean}`h` ({forward}`TauCeti.ClassicalSymbol.principal_ofEqHomogeneous`) and no further homogeneous
+terms. It is the cut-off term $`\chi(\xi) h(x, \xi)` plus a smoothing symbol. -/
 def ofEqHomogeneous (a : Symbol n V W m)
     (h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
     (hah : ∃ R : ℝ, ∀ x ξ, R ≤ ‖ξ‖ → a.coefficient (x, ξ) = h.coefficient (x, ξ)) :
@@ -522,9 +535,10 @@ theorem principal_ofEqHomogeneous : (ofEqHomogeneous a h hah).principal = h := b
 theorem term_ofEqHomogeneous_succ (j : ℕ) : (ofEqHomogeneous a h hah).term (j + 1) = 0 := by
   simp [ofEqHomogeneous, term_ofIsSmoothing]
 
-/-- A coefficient `f` that is smooth on all of `ℝⁿ × ℝⁿ` and positively homogeneous of degree `m`
-in the frequency away from `ξ = 0` is a classical symbol of order `m`, whose principal symbol is
-`f` itself away from `ξ = 0` and whose other homogeneous terms vanish. -/
+/-- A coefficient {lean}`f` that is smooth on all of $`\mathbb{R}^n \times \mathbb{R}^n` and
+positively homogeneous of degree {lean}`m` in the frequency away from $`\xi = 0` is a classical
+symbol of order {lean}`m`, whose principal symbol is {lean}`f` itself away from $`\xi = 0` and whose
+other homogeneous terms vanish. -/
 def ofContDiffHomogeneous (f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (hf : ContDiff ℝ ∞ f)
     (hhom : ∀ x ξ, ξ ≠ 0 → ∀ t : ℝ, 0 < t → f (x, t • ξ) = t ^ m • f (x, ξ)) :
@@ -552,11 +566,11 @@ theorem term_ofContDiffHomogeneous_succ (j : ℕ) :
     (ofContDiffHomogeneous f hf hhom).term (j + 1) = 0 := by
   rw [ofContDiffHomogeneous, term_ofEqHomogeneous_succ]
 
-/-- A smooth function `f` of the position, the symbol of multiplication by `f`, is a classical
-symbol of order `0`: its full symbol is `TauCeti.Symbol.ofSpatial f`
-(`TauCeti.ClassicalSymbol.toSymbol_ofSpatial`), its principal symbol is `f(x)` at every nonzero
-frequency (`TauCeti.ClassicalSymbol.coefficient_principal_ofSpatial`), and its other homogeneous
-terms vanish. -/
+/-- A smooth function {lean}`f` of the position, the symbol of multiplication by {lean}`f`, is a
+classical symbol of order $`0`: its full symbol is {lean}`TauCeti.Symbol.ofSpatial f`
+({forward}`TauCeti.ClassicalSymbol.toSymbol_ofSpatial`), its principal symbol is $`f(x)` at every
+nonzero frequency ({forward}`TauCeti.ClassicalSymbol.coefficient_principal_ofSpatial`), and its
+other homogeneous terms vanish. -/
 def ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) :
     ClassicalSymbol n V W 0 :=
   ofContDiffHomogeneous (fun p ↦ f p.1) (hf.comp contDiff_fst) fun _ _ _ _ _ ↦ by simp
@@ -581,8 +595,8 @@ end EqHomogeneous
 
 section PrincipalKernel
 
-/-- The principal symbol of a classical symbol of order `m` vanishes exactly when its full symbol
-has order `m - 1`. -/
+/-- The principal symbol of a classical symbol of order {lean}`m` vanishes exactly when its full
+symbol has order $`m - 1`. -/
 theorem principal_eq_zero_iff {a : ClassicalSymbol n V W m} :
     a.principal = 0 ↔ ∃ r : Symbol n V W (m - 1), r.coefficient = a.toSymbol.coefficient := by
   obtain ⟨r', hr'⟩ := a.exists_sub_cutoffSymbol_principal default
@@ -596,8 +610,8 @@ theorem principal_eq_zero_iff {a : ClassicalSymbol n V W m} :
     refine eq_zero_of_coefficient_eq_cutoffSymbol default (m' := m - 1) (by linarith) (r - r') ?_
     rw [Symbol.coefficient_sub, hr, hr', Symbol.coefficient_sub, sub_sub_cancel]
 
-/-- Every homogeneous symbol of degree `m` is the principal symbol of a classical symbol of
-order `m`. -/
+/-- Every homogeneous symbol of degree {lean}`m` is the principal symbol of a classical symbol of
+order {lean}`m`. -/
 theorem principal_surjective :
     Function.Surjective (principal : ClassicalSymbol n V W m → _) :=
   fun a ↦ ⟨ofHomogeneous default a, principal_ofHomogeneous default a⟩
@@ -610,10 +624,10 @@ section Inclusion
 
 variable {m' : ℝ}
 
-/-- **Inclusion of orders.** A classical symbol of order `m' = m - k`, `k ∈ ℕ`, is a classical
-symbol of order `m` whose first `k` homogeneous terms vanish, followed by the terms of the original
-expansion. The steps of an expansion are integers, so orders with a non-integer difference are not
-comparable in the classical calculus. -/
+/-- *Inclusion of orders.* A classical symbol of order $`m' = m - k`, $`k \in \mathbb{N}`, is a
+classical symbol of order {lean}`m` whose first {lean}`k` homogeneous terms vanish, followed by the
+terms of the original expansion. The steps of an expansion are integers, so orders with a
+non-integer difference are not comparable in the classical calculus. -/
 def inclusion (k : ℕ) (hk : m' = m - k) :
     ClassicalSymbol n V W m' →ₗ[ℂ] ClassicalSymbol n V W m where
   toFun b :=
@@ -687,7 +701,8 @@ theorem inclusion_injective :
   ext (Symbol.inclusion_injective _ (congrArg toSymbol h))
 
 variable {k hk b} in
-/-- The principal symbol of `b` is the term of index `k` of its inclusion `inclusion k hk b`. -/
+/-- The principal symbol of {lean}`b` is the term of index {lean}`k` of its inclusion
+{lean}`inclusion k hk b`. -/
 theorem coefficient_principal_of_inclusion_eq {a : ClassicalSymbol n V W m}
     (h : inclusion k hk b = a) (z : CoordinateSpace n × CoordinateSpace n) :
     b.principal.coefficient z = (a.term k).coefficient z := by
@@ -703,9 +718,9 @@ section Tail
 
 variable (χ : FrequencyCutoff (CoordinateSpace n)) (a : ClassicalSymbol n V W m)
 
-/-- **Removing the leading term.** The remainder `a - χ(ξ) a_m` of a classical symbol of order `m`
-after its principal term, as a classical symbol of order `m - 1` with the homogeneous terms
-`a_{m-1}, a_{m-2}, …`. -/
+/-- *Removing the leading term.* The remainder $`a - \chi(\xi) a_m` of a classical symbol of order
+{lean}`m` after its principal term, as a classical symbol of order $`m - 1` with the homogeneous
+terms $`a_{m-1}, a_{m-2}, \ldots`. -/
 def tail : ClassicalSymbol n V W (m - 1) where
   toSymbol := Symbol.inclusion (le_of_eq (by simp)) (a.remainder χ 1)
   term j := (a.term (j + 1)).castDegree (by push_cast; ring)
@@ -727,7 +742,8 @@ theorem term_tail (j : ℕ) :
     (a.tail χ).term j = (a.term (j + 1)).castDegree (by push_cast; ring) :=
   (rfl)
 
-/-- A classical symbol is its cut-off principal term plus its tail, included back into order `m`. -/
+/-- A classical symbol is its cut-off principal term plus its tail, included back into order
+{lean}`m`. -/
 theorem inclusion_tail_add_ofHomogeneous :
     inclusion 1 (by simp) (a.tail χ) + ofHomogeneous χ a.principal = a :=
   ext <| Symbol.ext <| funext fun p => by simp
@@ -753,9 +769,10 @@ theorem coefficient_term_eq_zero_of_forall (k : ℕ) {m : ℝ} (a : ClassicalSym
 
 /-! ### The principal symbol sequence
 
-The principal symbol fits into the exact sequence `0 → S^{m-1}_cl → S^m_cl → H^m → 0`: it is
-surjective onto the homogeneous symbols of degree `m`, and its kernel is the image of the classical
-symbols of order `m - 1`. -/
+The principal symbol fits into the exact sequence
+$`0 \to S^{m-1}_{\mathrm{cl}} \to S^m_{\mathrm{cl}} \to H^m \to 0`: it is surjective onto the
+homogeneous symbols of degree $`m`, and its kernel is the image of the classical symbols of order
+$`m - 1`. -/
 
 section PrincipalSequence
 
@@ -772,8 +789,8 @@ def principalLinearMap :
 theorem principalLinearMap_apply (a : ClassicalSymbol n V W m) :
     principalLinearMap n V W m a = a.principal :=
   (rfl)
-/-- **The kernel of the principal symbol.** A classical symbol of order `m` has principal symbol
-zero exactly when it is a classical symbol of order `m - 1`. -/
+/-- *The kernel of the principal symbol.* A classical symbol of order {lean}`m` has principal symbol
+zero exactly when it is a classical symbol of order $`m - 1`. -/
 theorem principal_eq_zero_iff_exists_inclusion (a : ClassicalSymbol n V W m) :
     a.principal = 0 ↔ ∃ b : ClassicalSymbol n V W (m - 1), inclusion 1 (by simp) b = a := by
   refine ⟨fun h => ⟨a.tail default, ?_⟩, ?_⟩
@@ -783,8 +800,8 @@ theorem principal_eq_zero_iff_exists_inclusion (a : ClassicalSymbol n V W m) :
     exact principal_inclusion_succ b 0 (by simp)
 
 variable (n V W m) in
-/-- **The kernel of the principal symbol** is the image of the classical symbols of order
-`m - 1`. -/
+/-- *The kernel of the principal symbol* is the image of the classical symbols of order
+$`m - 1`. -/
 theorem ker_principalLinearMap :
     LinearMap.ker (principalLinearMap n V W m) =
       LinearMap.range (inclusion (n := n) (V := V) (W := W) (m' := m - 1) 1 (by simp)) := by
@@ -793,9 +810,9 @@ theorem ker_principalLinearMap :
     LinearMap.mem_range]
 
 variable (n V W m) in
-/-- The principal symbol identifies the quotient of the classical symbols of order `m` by the
-classical symbols of order `m - 1` (`TauCeti.ClassicalSymbol.ker_principalLinearMap`) with the
-homogeneous symbols of degree `m`. -/
+/-- The principal symbol identifies the quotient of the classical symbols of order {lean}`m` by the
+classical symbols of order $`m - 1` ({name}`TauCeti.ClassicalSymbol.ker_principalLinearMap`) with
+the homogeneous symbols of degree {lean}`m`. -/
 def principalEquiv :
     (ClassicalSymbol n V W m ⧸
         LinearMap.range (inclusion (n := n) (V := V) (W := W) (m' := m - 1) 1 (by simp))) ≃ₗ[ℂ]
@@ -815,8 +832,8 @@ end PrincipalSequence
 section Terms
 
 variable (n V W m) in
-/-- The homogeneous terms `(a_{m-j})ⱼ` of a classical symbol of order `m`, as a linear map to the
-sequences of homogeneous symbols of degrees `m - j`. -/
+/-- The homogeneous terms $`(a_{m-j})_j` of a classical symbol of order {lean}`m`, as a linear map
+to the sequences of homogeneous symbols of degrees $`m - j`. -/
 def termsLinearMap : ClassicalSymbol n V W m →ₗ[ℂ]
     ∀ j : ℕ, HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j) where
   toFun a := a.term
@@ -833,7 +850,7 @@ theorem mem_ker_termsLinearMap {a : ClassicalSymbol n V W m} :
   simp only [LinearMap.mem_ker, termsLinearMap_apply, isSmoothing_toSymbol_iff, funext_iff,
     Pi.zero_apply]
 
-/-- **Uniqueness modulo smoothing.** Two classical symbols of order `m` differ by a smoothing
+/-- *Uniqueness modulo smoothing.* Two classical symbols of order {lean}`m` differ by a smoothing
 symbol exactly when they have the same homogeneous terms. -/
 theorem isSmoothing_toSymbol_sub_iff {a b : ClassicalSymbol n V W m} :
     (a.toSymbol - b.toSymbol).IsSmoothing ↔ a.term = b.term := by

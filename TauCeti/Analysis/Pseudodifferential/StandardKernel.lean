@@ -8,63 +8,73 @@ module
 public import TauCeti.Analysis.Pseudodifferential.OffDiagonalKernel
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calderón–Zygmund estimates for the kernels of uniform symbols
 
-Let `a` be a symbol of order `m` on `ℝⁿ` whose estimates hold uniformly in the position
-(`TauCeti.Symbol.IsUniform`). Off the diagonal, the Schwartz kernel `K(x, y)` of its quantization
-is the smooth function `TauCeti.Symbol.offDiagonalKernel a`. This file proves that, when
-`m + n > 0`, it is a *standard kernel* of order `m + n`:
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` whose estimates hold uniformly in the position
+({name}`TauCeti.Symbol.IsUniform`). Off the diagonal, the Schwartz kernel $`K(x, y)` of its
+quantization is the smooth function {name}`TauCeti.Symbol.offDiagonalKernel` of $`a`. This file
+proves that, when $`m + n > 0`, it is a _standard kernel_ of order $`m + n`:
 
-* the size estimate `‖K(x, y)‖ ≤ C ‖x - y‖^(-(m + n))`;
-* for every `0 < δ < 1` the smoothness estimates
-  `‖K(x, y) - K(x, y')‖ ≤ C ‖y - y'‖^δ ‖x - y'‖^(-(m + n + δ))` when `2 ‖y - y'‖ < ‖x - y'‖`, and
-  `‖K(x, y) - K(x', y)‖ ≤ C ‖x - x'‖^δ ‖x' - y‖^(-(m + n + δ))` when `2 ‖x - x'‖ < ‖x' - y‖`.
+* the size estimate $`\|K(x, y)\| \le C \|x - y\|^{-(m + n)}`;
+* for every $`0 < \delta < 1` the smoothness estimates
+  $`\|K(x, y) - K(x, y')\| \le C \|y - y'\|^{\delta} \|x - y'\|^{-(m + n + \delta)}` when
+  $`2 \|y - y'\| < \|x - y'\|`, and
+  $`\|K(x, y) - K(x', y)\| \le C \|x - x'\|^{\delta} \|x' - y\|^{-(m + n + \delta)}` when
+  $`2 \|x - x'\| < \|x' - y\|`.
 
-For `m = 0` these are the estimates which the Calderón–Zygmund theorem
-(`ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`) asks of the kernel of an operator
-and of the kernel `(x, y) ↦ K(y, x)†` of its adjoint, and which, together with the `L²` bound of
-the Calderón–Vaillancourt theorem, give bounds in `Lᵖ` for `1 < p < ∞`. The estimates are uniform
-in the position, which is where `IsUniform` enters, and they hold for every exponent `δ < 1`; the
-Lipschitz case `δ = 1` is not proved here.
+For $`m = 0` these are the estimates which the Calderón–Zygmund theorem
+({name (scope := "TauCeti.MeasureTheory.Integral.CalderonZygmund.InnerProductSpace")}`ContinuousLinearMap.exists_eLpNorm_le_of_norm_sub_le_mul_rpow`)
+asks of the kernel of an operator and of the kernel $`(x, y) \mapsto K(y, x)^\dagger` of its
+adjoint, and which, together with the $`L^2` bound of the Calderón–Vaillancourt theorem, give bounds
+in $`L^p` for $`1 < p < \infty`. The estimates are uniform in the position, which is where
+{name (full := TauCeti.Symbol.IsUniform)}`IsUniform` enters, and they hold for every exponent
+$`\delta < 1`; the Lipschitz case $`\delta = 1` is not proved here.
 
 ## The argument
 
-The Littlewood–Paley pieces `aⱼ(x, ξ) = ψⱼ(ξ) a(x, ξ)` (`TauCeti.Symbol.littlewoodPaleyPiece`)
-have bounded frequency support, so their kernels `Kⱼ = TauCeti.quantizationKernel aⱼ` are
-absolutely convergent integrals. Off the diagonal the kernel of `a` is their sum
-(`TauCeti.Symbol.hasSum_quantizationKernel_littlewoodPaleyPiece`).
+The Littlewood–Paley pieces $`a_j(x, \xi) = \psi_j(\xi) a(x, \xi)`
+({name}`TauCeti.Symbol.littlewoodPaleyPiece`) have bounded frequency support, so their kernels
+$`K_j` = {name}`TauCeti.quantizationKernel` of $`a_j` are absolutely convergent integrals. Off the
+diagonal the kernel of $`a` is their sum
+({name}`TauCeti.Symbol.hasSum_quantizationKernel_littlewoodPaleyPiece`).
 
-The piece `aⱼ` lives at frequencies of size `2^j`, where it is of size `(2^j)^m` and each
-frequency derivative gains a factor `2^{-j}`. Integration by parts in the frequency
-(`TauCeti.Symbol.one_add_norm_div_pow_mul_norm_quantizationKernel_le`) gives, for every `N`,
+The piece $`a_j` lives at frequencies of size $`2^j`, where it is of size $`(2^j)^m` and each
+frequency derivative gains a factor $`2^{-j}`. Integration by parts in the frequency
+({name}`TauCeti.Symbol.one_add_norm_div_pow_mul_norm_quantizationKernel_le`) gives, for every $`N`,
 
-`‖Kⱼ(x, y)‖ ≤ C (2^j)^(m + n) (1 + 2^j ‖x - y‖)^(-N)`,
+$`\|K_j(x, y)\| \le C (2^j)^{m + n} (1 + 2^j \|x - y\|)^{-N}`,
 
 and the first frequency moment bounds the increments,
-`‖Kⱼ(x, y) - Kⱼ(x, y')‖ ≤ D (2^j)^(m + n + 1) ‖y - y'‖`, and similarly in the first variable.
-Summing the first bounds over `j` (`TauCeti.exists_tsum_rpow_mul_one_add_rpow_neg_le`) gives the
-size estimate. For the smoothness estimates each increment is at most the minimum `min(A, B)` of
-the two bounds, and `min(A, B) ≤ A^δ B^(1 - δ)` sums in the same way
-(`TauCeti.exists_norm_le_of_hasSum_of_le_of_le`).
+$`\|K_j(x, y) - K_j(x, y')\| \le D (2^j)^{m + n + 1} \|y - y'\|`, and similarly in the first
+variable. Summing the first bounds over $`j`
+({name}`TauCeti.exists_tsum_rpow_mul_one_add_rpow_neg_le`) gives the size estimate. For the
+smoothness estimates each increment is at most the minimum $`\min(A, B)` of the two bounds, and
+$`\min(A, B) \le A^{\delta} B^{1 - \delta}` sums in the same way
+({name}`TauCeti.exists_norm_le_of_hasSum_of_le_of_le`).
 
 ## Main results
 
-* `TauCeti.Symbol.IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_le`: the kernel
-  bounds of the pieces.
-* `TauCeti.Symbol.IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_sub_right_le` and
-  `TauCeti.Symbol.IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_sub_left_le`: the
-  increments of the piece kernels in each variable.
-* `TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_le`: the size estimate.
-* `TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_sub_right_le` and
-  `TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_sub_left_le`: the smoothness estimates.
+* {forward}`TauCeti.Symbol.IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_le`: the
+  kernel bounds of the pieces.
+* {forward}`TauCeti.Symbol.IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_sub_right_le`
+  and
+  {forward}`TauCeti.Symbol.IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_sub_left_le`:
+  the increments of the piece kernels in each variable.
+* {forward}`TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_le`: the size estimate.
+* {forward}`TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_sub_right_le` and
+  {forward}`TauCeti.Symbol.IsUniform.exists_norm_offDiagonalKernel_sub_left_le`: the smoothness
+  estimates.
 
 ## References
 
-* E. M. Stein, *Harmonic Analysis*, Princeton University Press, 1993, Chapter VI, §4.3
+* E. M. Stein, _Harmonic Analysis_, Princeton University Press, 1993, Chapter VI, §4.3
   (the kernel estimates of pseudodifferential operators, by dyadic decomposition).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3.
 -/
 
 public section
@@ -87,7 +97,8 @@ section Pieces
 
 variable (φ : ContDiffBump (0 : CoordinateSpace n))
 
-/-- On the frequency support of the `j`-th piece, `‖ξ‖ ≤ 2^j φ.rOut`. -/
+/-- On the frequency support of the {lean}`j`-th piece, $`\|\xi\| \le 2^j \cdot r_{\mathrm{out}}`
+(with {lean}`φ.rOut` the outer radius of {lean}`φ`). -/
 private theorem norm_mul_norm_coefficient_littlewoodPaleyPiece_le (a : Symbol n V W m) (j : ℕ)
     (x ξ : CoordinateSpace n) :
     ‖ξ‖ * ‖(a.littlewoodPaleyPiece φ j).coefficient (x, ξ)‖ ≤
@@ -109,7 +120,7 @@ private theorem integrable_norm_mul_norm_coefficient_littlewoodPaleyPiece (a : S
       exact norm_mul_norm_coefficient_littlewoodPaleyPiece_le φ a j x ξ)
 
 /-- The first frequency moments of the pieces of a uniform symbol:
-`∫ ‖ξ‖ ‖aⱼ(x, ξ)‖ dξ ≤ M (2^j)^(m + n + 1)`. -/
+$`\int \|\xi\| \|a_j(x, \xi)\| \, d\xi \le M (2^j)^{m + n + 1}`. -/
 private theorem IsUniform.exists_integral_norm_mul_norm_coefficient_littlewoodPaleyPiece_le
     {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ M, 0 ≤ M ∧ ∀ (j : ℕ) (x : CoordinateSpace n),
@@ -130,11 +141,11 @@ private theorem IsUniform.exists_integral_norm_mul_norm_coefficient_littlewoodPa
         rw [Real.rpow_add_one (by positivity)]
         ring
 
-/-- **Kernel bounds for the Littlewood–Paley pieces.** For a uniform symbol `a` of order `m` and
-every `N`, the kernels of the pieces satisfy
-`‖K_{aⱼ}(x, y)‖ ≤ C (2^j)^(m + n) (1 + 2^j ‖x - y‖)^(-N)`, uniformly in `j`, `x` and `y`: at
-distance `2^{-j}` from the diagonal the kernel has the size `(2^j)^(m + n)`, and it decays rapidly
-beyond. -/
+/-- *Kernel bounds for the Littlewood–Paley pieces.* For a uniform symbol {lean}`a` of order
+{lean}`m` and every {lean}`N`, the kernels of the pieces satisfy
+$`\|K_{a_j}(x, y)\| \le C (2^j)^{m + n} (1 + 2^j \|x - y\|)^{-N}`, uniformly in $`j`, $`x` and $`y`:
+at distance $`2^{-j}` from the diagonal the kernel has the size $`(2^j)^{m + n}`, and it decays
+rapidly beyond. -/
 theorem IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_le {a : Symbol n V W m}
     (ha : a.IsUniform) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ) (x y : CoordinateSpace n),
@@ -178,8 +189,8 @@ theorem IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_le {a : Sy
     _ ≤ 2 ^ N * (1 + √n ^ N) * ((2 * π) ^ n)⁻¹ * (A * t ^ (m + n)) := key
     _ = 2 ^ N * (1 + √n ^ N) * ((2 * π) ^ n)⁻¹ * A * t ^ (m + n) := by ring
 
-/-- **Increments of the piece kernels in the second variable.** For a uniform symbol `a` of order
-`m`, `‖K_{aⱼ}(x, y) - K_{aⱼ}(x, y')‖ ≤ D (2^j)^(m + n + 1) ‖y - y'‖`. -/
+/-- *Increments of the piece kernels in the second variable.* For a uniform symbol {lean}`a` of
+order {lean}`m`, $`\|K_{a_j}(x, y) - K_{a_j}(x, y')\| \le D (2^j)^{m + n + 1} \|y - y'\|`. -/
 theorem IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_sub_right_le
     {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ D, 0 ≤ D ∧ ∀ (j : ℕ) (x y y' : CoordinateSpace n),
@@ -198,7 +209,7 @@ theorem IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_sub_right_
         mul_le_mul_of_nonneg_left (hM j x) (by positivity)
     _ = ((2 * π) ^ n)⁻¹ * M * ((2 : ℝ) ^ j) ^ (m + n + 1) * ‖y - y'‖ := by ring
 
-/-- The position derivatives of the pieces of a uniform symbol are bounded by `G (2^j)^m`. -/
+/-- The position derivatives of the pieces of a uniform symbol are bounded by $`G (2^j)^m`. -/
 private theorem IsUniform.exists_norm_fderiv_coefficient_littlewoodPaleyPiece_le
     {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ G, 0 ≤ G ∧ ∀ (j : ℕ) (w ξ : CoordinateSpace n),
@@ -221,7 +232,7 @@ private theorem IsUniform.exists_norm_fderiv_coefficient_littlewoodPaleyPiece_le
     (Finset.single_le_sum (fun i _ ↦ hC0 i) (Finset.mem_univ i)) (by positivity))
 
 /-- The increments in the position of the pieces of a uniform symbol:
-`∫ ‖aⱼ(x, ξ) - aⱼ(x', ξ)‖ dξ ≤ G (2^j)^(m + n) ‖x - x'‖`. -/
+$`\int \|a_j(x, \xi) - a_j(x', \xi)\| \, d\xi \le G (2^j)^{m + n} \|x - x'\|`. -/
 private theorem IsUniform.exists_integral_norm_coefficient_littlewoodPaleyPiece_sub_le
     {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ G, 0 ≤ G ∧ ∀ (j : ℕ) (x x' : CoordinateSpace n),
@@ -247,8 +258,8 @@ private theorem IsUniform.exists_integral_norm_coefficient_littlewoodPaleyPiece_
     rw [a.coefficient_littlewoodPaleyPiece_eq_zero_of_le_norm φ x hξ',
       a.coefficient_littlewoodPaleyPiece_eq_zero_of_le_norm φ x' hξ', sub_self]
 
-/-- **Increments of the piece kernels in the first variable.** For a uniform symbol `a` of order
-`m`, `‖K_{aⱼ}(x, y) - K_{aⱼ}(x', y)‖ ≤ D (2^j)^(m + n + 1) ‖x - x'‖`. -/
+/-- *Increments of the piece kernels in the first variable.* For a uniform symbol {lean}`a` of order
+{lean}`m`, $`\|K_{a_j}(x, y) - K_{a_j}(x', y)\| \le D (2^j)^{m + n + 1} \|x - x'\|`. -/
 theorem IsUniform.exists_norm_quantizationKernel_littlewoodPaleyPiece_sub_left_le
     {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ D, 0 ≤ D ∧ ∀ (j : ℕ) (x x' y : CoordinateSpace n),
@@ -283,8 +294,9 @@ end Pieces
 /-- A fixed bump function, used to cut symbols into Littlewood–Paley pieces. -/
 private def standardBump : ContDiffBump (0 : CoordinateSpace n) := ⟨1, 2, one_pos, one_lt_two⟩
 
-/-- **The size estimate.** The kernel of a uniform symbol `a` of order `m` on `ℝⁿ` with
-`m + n > 0` satisfies `‖K(x, y)‖ ≤ C ‖x - y‖^(-(m + n))` off the diagonal. -/
+/-- *The size estimate.* The kernel of a uniform symbol {lean}`a` of order {lean}`m` on
+$`\mathbb{R}^n` with $`m + n > 0` satisfies $`\|K(x, y)\| \le C \|x - y\|^{-(m + n)}` off the
+diagonal. -/
 theorem IsUniform.exists_norm_offDiagonalKernel_le {a : Symbol n V W m} (ha : a.IsUniform)
     (hm : 0 < m + n) :
     ∃ C, 0 ≤ C ∧ ∀ x y : CoordinateSpace n, x ≠ y →
@@ -301,9 +313,9 @@ theorem IsUniform.exists_norm_offDiagonalKernel_le {a : Symbol n V W m} (ha : a.
   exact mul_le_mul_of_nonneg_left hle hC0
 
 /-- The common step of the two smoothness estimates. If the increments of the piece kernels
-between `(x, y)` and `(x', y')` are at most `D (2^j)^(m + n + 1) d`, and both points are at
-distance at least `r / 2` from the diagonal, then the increment of the kernel is at most
-`C d^δ r^(-(m + n + δ))`. -/
+between $`(x, y)` and $`(x', y')` are at most $`D (2^j)^{m + n + 1} d`, and both points are at
+distance at least $`r / 2` from the diagonal, then the increment of the kernel is at most
+$`C d^{\delta} r^{-(m + n + \delta)}`. -/
 private theorem IsUniform.exists_norm_offDiagonalKernel_sub_le_of_increment
     {a : Symbol n V W m} (ha : a.IsUniform) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1)
     (hm : 0 < m + n + δ) {D : ℝ} (hD0 : 0 ≤ D) :
@@ -336,10 +348,10 @@ private theorem IsUniform.exists_norm_offDiagonalKernel_sub_le_of_increment
   · rw [Real.div_rpow hr.le zero_le_two, Real.rpow_neg zero_le_two, div_inv_eq_mul]
     ring
 
-/-- **The smoothness estimate in the second variable.** The kernel of a uniform symbol `a` of
-order `m` on `ℝⁿ` satisfies, for `0 < δ < 1` with `m + n + δ > 0`,
-`‖K(x, y) - K(x, y')‖ ≤ C ‖y - y'‖^δ ‖x - y'‖^(-(m + n + δ))` whenever
-`2 ‖y - y'‖ < ‖x - y'‖`. -/
+/-- *The smoothness estimate in the second variable.* The kernel of a uniform symbol {lean}`a` of
+order {lean}`m` on $`\mathbb{R}^n` satisfies, for $`0 < \delta < 1` with $`m + n + \delta > 0`,
+$`\|K(x, y) - K(x, y')\| \le C \|y - y'\|^{\delta} \|x - y'\|^{-(m + n + \delta)}` whenever
+$`2 \|y - y'\| < \|x - y'\|`. -/
 theorem IsUniform.exists_norm_offDiagonalKernel_sub_right_le
     {a : Symbol n V W m} (ha : a.IsUniform) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1)
     (hm : 0 < m + n + δ) :
@@ -358,10 +370,10 @@ theorem IsUniform.exists_norm_offDiagonalKernel_sub_right_le
     linarith
   exact hC hd (by linarith) hxy (by linarith) fun j ↦ hD j x y y'
 
-/-- **The smoothness estimate in the first variable.** The kernel of a uniform symbol `a` of order
-`m` on `ℝⁿ` satisfies, for `0 < δ < 1` with `m + n + δ > 0`,
-`‖K(x, y) - K(x', y)‖ ≤ C ‖x - x'‖^δ ‖x' - y‖^(-(m + n + δ))` whenever
-`2 ‖x - x'‖ < ‖x' - y‖`. -/
+/-- *The smoothness estimate in the first variable.* The kernel of a uniform symbol {lean}`a` of
+order {lean}`m` on $`\mathbb{R}^n` satisfies, for $`0 < \delta < 1` with $`m + n + \delta > 0`,
+$`\|K(x, y) - K(x', y)\| \le C \|x - x'\|^{\delta} \|x' - y\|^{-(m + n + \delta)}` whenever
+$`2 \|x - x'\| < \|x' - y\|`. -/
 theorem IsUniform.exists_norm_offDiagonalKernel_sub_left_le
     {a : Symbol n V W m} (ha : a.IsUniform) {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1)
     (hm : 0 < m + n + δ) :

@@ -12,55 +12,63 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Continuit
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Analysis.Sobolev.BesselPotential.Schwartz
 import TauCeti.Analysis.SpecialFunctions.Integrals.SplitWeight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantization of Balakrishnan integrals of weakly parameter-dependent symbols
 
-Let `a(x, ξ, r)` be a weakly parameter-dependent symbol of frequency order `m` and anisotropy `d`
-(`TauCeti.WeakParameterSymbol`) that decays in the parameter
-(`TauCeti.WeakParameterSymbol.HasParameterDecay`), on a set `R` of reciprocal spectral parameters
-containing the open negative real axis, and let `0 < σ < 1`. Its Balakrishnan integral
+Let $`a(x, \xi, r)` be a weakly parameter-dependent symbol of frequency order $`m` and anisotropy
+$`d` ({name}`TauCeti.WeakParameterSymbol`) that decays in the parameter
+({name}`TauCeti.WeakParameterSymbol.HasParameterDecay`), on a set $`R` of reciprocal spectral
+parameters containing the open negative real axis, and let $`0 < \sigma < 1`. Its Balakrishnan
+integral
 
-`B_σ(a)(x, ξ) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) a(x, ξ, -t⁻¹) dt`
+$`B_\sigma(a)(x, \xi) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} a(x, \xi, -t^{-1}) \, dt`
 
-is a symbol of order `m - d σ` (`TauCeti.WeakParameterSymbol.balakrishnanIntegral`). This file shows
-that its quantization is the Balakrishnan integral of the quantizations:
+is a symbol of order $`m - d \sigma` ({name}`TauCeti.WeakParameterSymbol.balakrishnanIntegral`).
+This file shows that its quantization is the Balakrishnan integral of the quantizations:
 
-`Op(B_σ(a)) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) Op(a(-t⁻¹)) dt`.
+$`\operatorname{Op}(B_\sigma(a)) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \operatorname{Op}(a(-t^{-1})) \, dt`.
 
-At the point `λ = -t` of the negative real axis the reciprocal parameter is `r = -t⁻¹`, and the
-normalized resolvent `(1 - r A)⁻¹` of a strictly positive operator `A` is `t (A + t)⁻¹`. So for a
-parametrix `a` of the normalized resolvent of `A`, the right side is Balakrishnan's formula
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) (A + t)⁻¹ dt` with the resolvents replaced by the
-quantizations of the parametrix. This is the operator form of the Balakrishnan integral needed to
-compare the spectral powers of a classical elliptic operator with the quantizations of the
-Balakrishnan integrals of its weakly parametric resolvent parametrices.
+At the point $`\lambda = -t` of the negative real axis the reciprocal parameter is $`r = -t^{-1}`,
+and the normalized resolvent $`(1 - r A)^{-1}` of a strictly positive operator $`A` is
+$`t (A + t)^{-1}`. So for a parametrix $`a` of the normalized resolvent of $`A`, the right side is
+Balakrishnan's formula
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} (A + t)^{-1} \, dt` with the
+resolvents replaced by the quantizations of the parametrix. This is the operator form of the
+Balakrishnan integral needed to compare the spectral powers of a classical elliptic operator with
+the quantizations of the Balakrishnan integrals of its weakly parametric resolvent parametrices.
 
-* `TauCeti.WeakParameterSymbol.quantizeSchwartzValue_balakrishnanIntegral`: on a Schwartz function
-  `u`, at each position `x`,
-  `Op(B_σ(a)) u (x) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) Op(a(-t⁻¹)) u (x) dt`.
-  The coefficients `t ^ (-σ - 1) a(x, ξ, -t⁻¹)` are dominated by `G(t) ⟨ξ⟩ ^ max(m, m - d)` with
-  `G` integrable on `(0, ∞)`: near `t = 0` by the decay `‖a(x, ξ, -t⁻¹)‖ ≤ C t ⟨ξ⟩ ^ (m - d)`,
-  near `t = ∞` by the uniform bound `‖a(x, ξ, -t⁻¹)‖ ≤ C ⟨ξ⟩ ^ m`. So quantization and the
-  integral in `t` commute (`TauCeti.quantizeSchwartzValue_integral_of_integrable_bound`).
-* `TauCeti.WeakParameterSymbol.integral_smul_quantizeSchwartzValue_balakrishnanIntegral`: if `a`
-  vanishes at the positions outside a compact set, the same holds after pairing with an integrable
-  function of the position.
-* `TauCeti.WeakParameterSymbol.quantizeSobolev_balakrishnanIntegral`: for such `a`, between Sobolev
-  spaces of Hilbert-space-valued functions, the identity holds as a Bochner integral of bounded
-  operators `H^s → H^{s - m'}`, for every order `m'` with `m < m'` and `m - d ≤ m'`. The operators
-  `Op(a(-t⁻¹))` depend continuously on `t` in operator norm, since `r ↦ a(r)` is continuous into the
-  symbols of order `m' > m` (`TauCeti.WeakParameterSymbol.continuousOn_inclusion_eval`). Their norms
-  are bounded, and bounded by a multiple of `t` since `a = r⁻¹ (r a)` with `r a` of order
-  `m - d ≤ m'`; against the weight `t ^ (-σ - 1)` both bounds together are integrable
-  (`TauCeti.WeakParameterSymbol.integrableOn_smul_quantizeSobolev_eval`). This is the weakly
-  parametric counterpart of `TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral`.
+* {forward}`TauCeti.WeakParameterSymbol.quantizeSchwartzValue_balakrishnanIntegral`: on a Schwartz
+  function $`u`, at each position $`x`,
+  $`\operatorname{Op}(B_\sigma(a)) u (x) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \operatorname{Op}(a(-t^{-1})) u (x) \, dt`.
+  The coefficients $`t^{-\sigma - 1} a(x, \xi, -t^{-1})` are dominated by
+  $`G(t) \langle\xi\rangle^{\max(m, m - d)}` with $`G` integrable on $`(0, \infty)`: near $`t = 0`
+  by the decay $`\|a(x, \xi, -t^{-1})\| \le C t \langle\xi\rangle^{m - d}`, near $`t = \infty` by
+  the uniform bound $`\|a(x, \xi, -t^{-1})\| \le C \langle\xi\rangle^m`. So quantization and the
+  integral in $`t` commute ({name}`TauCeti.quantizeSchwartzValue_integral_of_integrable_bound`).
+* {forward}`TauCeti.WeakParameterSymbol.integral_smul_quantizeSchwartzValue_balakrishnanIntegral`:
+  if $`a` vanishes at the positions outside a compact set, the same holds after pairing with an
+  integrable function of the position.
+* {forward}`TauCeti.WeakParameterSymbol.quantizeSobolev_balakrishnanIntegral`: for such $`a`,
+  between Sobolev spaces of Hilbert-space-valued functions, the identity holds as a Bochner integral
+  of bounded operators $`H^s \to H^{s - m'}`, for every order $`m'` with $`m < m'` and
+  $`m - d \le m'`. The operators $`\operatorname{Op}(a(-t^{-1}))` depend continuously on $`t` in
+  operator norm, since $`r \mapsto a(r)` is continuous into the symbols of order $`m' > m`
+  ({name}`TauCeti.WeakParameterSymbol.continuousOn_inclusion_eval`). Their norms are bounded, and
+  bounded by a multiple of $`t` since $`a = r^{-1} (r a)` with $`r a` of order $`m - d \le m'`;
+  against the weight $`t^{-\sigma - 1}` both bounds together are integrable
+  ({forward}`TauCeti.WeakParameterSymbol.integrableOn_smul_quantizeSobolev_eval`). This is the
+  weakly parametric counterpart of
+  {name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Balakrishnan")}`TauCeti.ParameterSymbol.quantizeSobolev_balakrishnanIntegral`.
 
 ## References
 
 * A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by
   them*, Pacific J. Math. 10 (1960), 419–437.
-* G. Grubb and L. Hansen, *Complex powers of resolvents of pseudodifferential operators*,
+* G. Grubb and L. Hansen, _Complex powers of resolvents of pseudodifferential operators_,
   Comm. Partial Differential Equations 27 (2002), §4.
 -/
 
@@ -84,7 +92,8 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddComm
   (hR : ∀ t : ℝ, t < 0 → (t : ℂ) ∈ R) (hσ0 : 0 < σ) (hσ1 : σ < 1)
   {a : WeakParameterSymbol n R V W d m} (ha : a.HasParameterDecay)
 
-/-- The Balakrishnan integrand `t ^ (-σ - 1) a(·, ·, -t⁻¹)` for `t > 0`, extended by `0`. -/
+/-- The Balakrishnan integrand $`t^{-\sigma - 1} a(\cdot, \cdot, -t^{-1})` for $`t > 0`, extended by
+$`0`. -/
 private def integrand (a : WeakParameterSymbol n R V W d m) (σ t : ℝ) :
     CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W :=
   (Ioi (0 : ℝ)).indicator (fun t p ↦ t ^ (-σ - 1) • a.coefficient p (-(t : ℂ)⁻¹)) t
@@ -96,7 +105,7 @@ private theorem integrand_of_pos {t : ℝ} (ht : 0 < t) :
 private theorem integrand_of_nonpos {t : ℝ} (ht : t ≤ 0) : integrand a σ t = 0 :=
   indicator_of_notMem (not_lt.2 ht) _
 
-/-- For `t > 0` the integrand is `t ^ (-σ - 1)` times the value of `a` at `-t⁻¹`. -/
+/-- For $`t > 0` the integrand is $`t^{-\sigma - 1}` times the value of {lean}`a` at $`-t^{-1}`. -/
 private theorem integrand_eq_smul {t : ℝ} (ht : 0 < t) :
     integrand a σ t = ((t ^ (-σ - 1) : ℝ) : ℂ) • (a.eval (-(t : ℂ)⁻¹)).coefficient := by
   rw [integrand_of_pos ht]
@@ -104,7 +113,7 @@ private theorem integrand_eq_smul {t : ℝ} (ht : 0 < t) :
   simp [Complex.coe_smul]
 
 include hR in
-/-- The integrand `t ^ (-σ - 1) a(p, -t⁻¹)` is jointly continuous in `t > 0` and `p`. -/
+/-- The integrand $`t^{-\sigma - 1} a(p, -t^{-1})` is jointly continuous in $`t > 0` and $`p`. -/
 private theorem continuousOn_integrand :
     ContinuousOn (fun q : ℝ × (CoordinateSpace n × CoordinateSpace n) ↦ integrand a σ q.1 q.2)
       (Ioi 0 ×ˢ univ) := by
@@ -118,9 +127,10 @@ private theorem continuousOn_integrand :
     fun q hq ↦ Complex.ofReal_ne_zero.2 (ne_of_gt (mem_prod.1 hq).1)).neg
 
 include hσ0 hσ1 ha in
-/-- On a compact set of positions the integrand is dominated by `G(t) ⟨ξ⟩ ^ max(m, m - d)` with `G`
-integrable on `(0, ∞)`: by the decay `‖a(x, ξ, -t⁻¹)‖ ≤ C' t ⟨ξ⟩ ^ (m - d)` for small `t`, and by
-the uniform bound `‖a(x, ξ, -t⁻¹)‖ ≤ C ⟨ξ⟩ ^ m` for large `t`. -/
+/-- On a compact set of positions the integrand is dominated by
+$`G(t) \langle\xi\rangle^{\max(m, m - d)}` with $`G` integrable on $`(0, \infty)`: by the decay
+$`\|a(x, \xi, -t^{-1})\| \le C' t \langle\xi\rangle^{m - d}` for small $`t`, and by the uniform
+bound $`\|a(x, \xi, -t^{-1})\| \le C \langle\xi\rangle^m` for large $`t`. -/
 private theorem exists_integrable_norm_integrand_le {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) :
     ∃ G : ℝ → ℝ, Integrable G (volume.restrict (Ioi 0)) ∧ ∀ t, ∀ x ∈ K, ∀ ξ,
@@ -168,7 +178,7 @@ private theorem aestronglyMeasurable_integrand (x : CoordinateSpace n) :
       (measurableSet_Ioi.prod MeasurableSet.univ)
 
 include hσ0 hσ1 in
-/-- The Balakrishnan integral of `a` written with the extended integrand. -/
+/-- The Balakrishnan integral of {lean}`a` written with the extended integrand. -/
 private theorem coefficient_balakrishnanIntegral_eq :
     (balakrishnanIntegral hR hσ0 hσ1 ha).coefficient =
       ((Real.sin (Real.pi * σ) / Real.pi : ℝ) : ℂ) •
@@ -178,8 +188,8 @@ private theorem coefficient_balakrishnanIntegral_eq :
   congr 1
   exact setIntegral_congr_fun measurableSet_Ioi fun t ht ↦ by rw [integrand_of_pos ht]
 
-/-- The quantization of the Balakrishnan integral at `x`, as the integral of the quantizations of
-the extended integrand. -/
+/-- The quantization of the Balakrishnan integral at {lean}`x`, as the integral of the quantizations
+of the extended integrand. -/
 private theorem quantizeSchwartzValue_balakrishnanIntegral_eq_integral
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (balakrishnanIntegral hR hσ0 hσ1 ha).coefficient u x =
@@ -191,14 +201,15 @@ private theorem quantizeSchwartzValue_balakrishnanIntegral_eq_integral
     quantizeSchwartzValue_integral_of_integrable_bound _ (integrand a σ) u x
       (aestronglyMeasurable_integrand hR x) hG fun t ξ ↦ hGb t x (mem_singleton x) ξ]
 
-/-- **Quantization of a Balakrishnan integral, on Schwartz functions.** For a Schwartz function
-`u` and a position `x`,
+/-- *Quantization of a Balakrishnan integral, on Schwartz functions.* For a Schwartz function
+{lean}`u` and a position {lean}`x`,
 
-`Op(B_σ(a)) u (x) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) Op(a(-t⁻¹)) u (x) dt`,
+$`\operatorname{Op}(B_\sigma(a)) u (x) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \operatorname{Op}(a(-t^{-1})) u (x) \, dt`,
 
-where `B_σ(a)` is the Balakrishnan integral of `a`. For a parametrix `a` of the normalized resolvent
-`(1 - r A)⁻¹` of an operator `A`, the right side is Balakrishnan's formula for `A ^ (-σ)` with
-`t (A + t)⁻¹` replaced by the quantizations `Op(a(-t⁻¹))`. -/
+where $`B_{\sigma}(a)` is the Balakrishnan integral of {lean}`a`. For a parametrix {lean}`a` of the
+normalized resolvent $`(1 - r A)^{-1}` of an operator $`A`, the right side is Balakrishnan's formula
+for $`A^{-\sigma}` with $`t (A + t)^{-1}` replaced by the quantizations
+$`\operatorname{Op}(a(-t^{-1}))`. -/
 theorem quantizeSchwartzValue_balakrishnanIntegral (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
     quantizeSchwartzValue (balakrishnanIntegral hR hσ0 hσ1 ha).coefficient u x =
@@ -210,7 +221,7 @@ theorem quantizeSchwartzValue_balakrishnanIntegral (u : 𝓢(CoordinateSpace n, 
   rw [integrand_eq_smul ht, quantizeSchwartzValue_smul_left, Complex.coe_smul]
 
 include hσ0 hσ1 ha in
-/-- If `a` vanishes at the positions outside a compact set, the quantizations of the extended
+/-- If {lean}`a` vanishes at the positions outside a compact set, the quantizations of the extended
 integrand are bounded, uniformly in the position, by an integrable function of the parameter. -/
 private theorem exists_integrable_norm_quantizeSchwartzValue_integrand_le
     (u : 𝓢(CoordinateSpace n, V)) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
@@ -259,12 +270,13 @@ private theorem aestronglyMeasurable_quantizeSchwartzValue_integrand
         (hc.prodMk ((𝓕 u).continuous.comp continuous_snd).aestronglyMeasurable))
   exact h.integral_prod_right'.congr (.of_forall fun q ↦ by simp only [quantizeSchwartzValue_def])
 
-/-- **Quantization of a Balakrishnan integral, against a test function.** If `a` vanishes at the
-positions outside a compact set, then for a Schwartz function `u` and an integrable function `φ`,
+/-- *Quantization of a Balakrishnan integral, against a test function.* If {lean}`a` vanishes at the
+positions outside a compact set, then for a Schwartz function {lean}`u` and an integrable function
+{lean}`φ`,
 
-`∫ φ(x) Op(B_σ(a)) u (x) dx = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) ∫ φ(x) Op(a(-t⁻¹)) u (x) dx dt`.
+$`\int \varphi(x) \operatorname{Op}(B_\sigma(a)) u (x) \, dx = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \int \varphi(x) \operatorname{Op}(a(-t^{-1})) u (x) \, dx \, dt`.
 
-For a Schwartz function `φ` both sides are pairings of tempered distributions. -/
+For a Schwartz function {lean}`φ` both sides are pairings of tempered distributions. -/
 theorem integral_smul_quantizeSchwartzValue_balakrishnanIntegral (u : 𝓢(CoordinateSpace n, V))
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (haK : ∀ x ∉ K, ∀ ξ r, a.coefficient (x, ξ) r = 0) {φ : CoordinateSpace n → ℂ}
@@ -313,9 +325,9 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddComm
   (hR : ∀ t : ℝ, t < 0 → (t : ℂ) ∈ R) (hσ0 : 0 < σ) (hσ1 : σ < 1)
   {a : WeakParameterSymbol n R V W d m} (ha : a.HasParameterDecay)
 
-/-- If `c` vanishes at the positions outside a compact set `K`, the quantizations
-`Op(c(r)) : H^s → H^{s - m'}` of its values, viewed as symbols of an order `m' ≥ μ`, are bounded
-uniformly in the parameter `r`. -/
+/-- If {lean}`c` vanishes at the positions outside a compact set {lean}`K`, the quantizations
+$`\operatorname{Op}(c(r)) : H^s \to H^{s - m'}` of its values, viewed as symbols of an order
+$`m' \ge \mu`, are bounded uniformly in the parameter $`r`. -/
 private theorem exists_norm_quantizeSobolev_inclusion_eval_le {μ : ℝ}
     (c : WeakParameterSymbol n R V W d μ) (h : μ ≤ m') (K : TopologicalSpace.Compacts
     (CoordinateSpace n)) (hc : ∀ x ∉ K, ∀ ξ r, c.coefficient (x, ξ) r = 0) (s : ℝ) :
@@ -332,11 +344,11 @@ private theorem exists_norm_quantizeSobolev_inclusion_eval_le {μ : ℝ}
     (Symbol.seminorm_le_bound K α [] _ (hB0 α) fun x hx ξ ↦ hB α r x hx ξ)
 
 include hR hσ0 hσ1 ha in
-/-- **The quantized integrand is Bochner integrable.** If `a` vanishes at the positions outside a
-compact set `K`, `m < m'` and `m - d ≤ m'`, the operators
-`t ^ (-σ - 1) Op(a(-t⁻¹)) : H^s → H^{s - m'}` are integrable in operator norm on `(0, ∞)`. They
-depend continuously on `t`, and their norms are at most `C t ^ (-σ - 1)` and, by the decay in the
-parameter, at most `C' t ^ (-σ)`. -/
+/-- *The quantized integrand is Bochner integrable.* If {lean}`a` vanishes at the positions outside
+a compact set {lean}`K`, $`m < m'` and $`m - d \le m'`, the operators
+$`t^{-\sigma - 1} \operatorname{Op}(a(-t^{-1})) : H^s \to H^{s - m'}` are integrable in operator
+norm on $`(0, \infty)`. They depend continuously on $`t`, and their norms are at most
+$`C t^{-\sigma - 1}` and, by the decay in the parameter, at most $`C' t^{-\sigma}`. -/
 theorem integrableOn_smul_quantizeSobolev_eval (hm' : m < m') (hmd : m - d ≤ m')
     (K : TopologicalSpace.Compacts (CoordinateSpace n))
     (haK : ∀ x ∉ K, ∀ ξ r, a.coefficient (x, ξ) r = 0) (s : ℝ) :
@@ -382,16 +394,16 @@ theorem integrableOn_smul_quantizeSobolev_eval (hm' : m < m') (hmd : m - d ≤ m
           Real.norm_of_nonneg (le_of_lt ht)]
     _ ≤ t * C' := mul_le_mul_of_nonneg_left (hC' _) (le_of_lt ht)
 
-/-- **Quantization of a Balakrishnan integral, on Sobolev spaces.** Let `a` vanish at the positions
-outside a compact set `K`, and let `m < m'` and `m - d ≤ m'`. As bounded operators
-`H^s → H^{s - m'}`, the quantization of the Balakrishnan integral `B_σ(a)` of `a`, of order
-`m - d σ ≤ m'`, is
+/-- *Quantization of a Balakrishnan integral, on Sobolev spaces.* Let {lean}`a` vanish at the
+positions outside a compact set {lean}`K`, and let $`m < m'` and $`m - d \le m'`. As bounded
+operators $`H^s \to H^{s - m'}`, the quantization of the Balakrishnan integral $`B_{\sigma}(a)` of
+{lean}`a`, of order $`m - d \sigma \le m'`, is
 
-`Op(B_σ(a)) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) Op(a(-t⁻¹)) dt`,
+$`\operatorname{Op}(B_\sigma(a)) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \operatorname{Op}(a(-t^{-1})) \, dt`,
 
-a Bochner integral of operators. For a parametrix `a` of the normalized resolvent `(1 - r A)⁻¹` of
-an operator `A`, this is Balakrishnan's formula for `A ^ (-σ)` with `t (A + t)⁻¹` replaced by the
-operators `Op(a(-t⁻¹))`. -/
+a Bochner integral of operators. For a parametrix {lean}`a` of the normalized resolvent
+$`(1 - r A)^{-1}` of an operator $`A`, this is Balakrishnan's formula for $`A^{-\sigma}` with
+$`t (A + t)^{-1}` replaced by the operators $`\operatorname{Op}(a(-t^{-1}))`. -/
 theorem quantizeSobolev_balakrishnanIntegral (hm' : m < m') (hmd : m - d ≤ m')
     (K : TopologicalSpace.Compacts (CoordinateSpace n))
     (haK : ∀ x ∉ K, ∀ ξ r, a.coefficient (x, ξ) r = 0) (s : ℝ) :

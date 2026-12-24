@@ -7,30 +7,36 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Map
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Evaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of parameter-dependent symbols under linear maps of the coefficients
 
-The image `((x, ξ), z) ↦ Φ (a((x, ξ), z))` of a parameter-dependent symbol `a` of order `m` under a
-continuous linear map `Φ` of the coefficient spaces is a parameter-dependent symbol of the same
-order (`TauCeti.ParameterSymbol.map`, defined in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Basic` next to the other pointwise operations,
-whose order estimates it shares), the counterpart of `TauCeti.Symbol.map`. The main example is
-the scalar entry `a.map (Symbol.entryMap ℓ e)`, whose coefficient is `ℓ ∘ a((x, ξ), z) ∘ e` for a
-vector `e` and a functional `ℓ`: chart quantizations between vector bundles act entry by entry
-(`TauCeti.sectionChartSobolevQuantization`), so a parameter-dependent symbol with values in
-`V →L[ℂ] W` enters them through its entries.
+The image $`((x, \xi), z) \mapsto \Phi (a((x, \xi), z))` of a parameter-dependent symbol $`a` of
+order $`m` under a continuous linear map $`\Phi` of the coefficient spaces is a parameter-dependent
+symbol of the same order ({name}`TauCeti.ParameterSymbol.map`, defined in
+{module}`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Basic` next to the other pointwise
+operations, whose order estimates it shares), the counterpart of {name}`TauCeti.Symbol.map`. The
+main example is the scalar entry, the image of $`a` under {name}`TauCeti.Symbol.entryMap` of
+$`\mathcal{l}` and $`e`, whose coefficient is
+$`\mathcal{l} \circ a((x, \xi), z) \circ e` for a vector $`e` and a functional $`\mathcal{l}`: chart
+quantizations between vector bundles act entry by entry
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Sobolev")}`TauCeti.sectionChartSobolevQuantization`),
+so a parameter-dependent symbol with values in the continuous $`\mathbb{C}`-linear maps from $`V` to
+$`W` enters them through its entries.
 
 At each spectral parameter, the image is the image of the symbol at that parameter
-(`TauCeti.ParameterSymbol.toSymbol_map`).
+({forward}`TauCeti.ParameterSymbol.toSymbol_map`).
 
 ## Main results
 
-* `TauCeti.ParameterSymbol.coefficient_map_eq_zero_of_coefficient_eq_zero`: the image vanishes
-  wherever the symbol does.
-* `TauCeti.ParameterSymbol.map_inclusion`: the image commutes with raising the order.
-* `TauCeti.ParameterSymbol.toSymbol_map`: taking the symbol at a spectral parameter commutes with
-  the image.
+* {forward}`TauCeti.ParameterSymbol.coefficient_map_eq_zero_of_coefficient_eq_zero`: the image
+  vanishes wherever the symbol does.
+* {forward}`TauCeti.ParameterSymbol.map_inclusion`: the image commutes with raising the order.
+* {forward}`TauCeti.ParameterSymbol.toSymbol_map`: taking the symbol at a spectral parameter
+  commutes with the image.
 -/
 
 public section

@@ -8,57 +8,65 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Homogeneous
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Deriv
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Resolvent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-homogeneous weakly parameter-dependent symbols
 
-A weakly parameter-dependent symbol `a(x, ξ, r)` of anisotropy `d` (`TauCeti.WeakParameterSymbol`)
-depends on the reciprocal spectral parameter `r = 1 / λ`, which counts as `d` frequency orders. The
-natural dilations are therefore `(ξ, r) ↦ (t ξ, t ^ (-d) r)`, that is `(ξ, λ) ↦ (t ξ, t ^ d λ)`.
-If `p` is a symbol of order `d` homogeneous of degree `d` at large frequencies, as the principal
-part of a classical elliptic operator of order `d` cut off near `ξ = 0`, then
-`1 - (t ^ (-d) r) p(x, t ξ) = 1 - r p(x, ξ)` there. So the normalized resolvent `(1 - r p)⁻¹` is
-invariant under these dilations at large frequencies, and the resolvent `r (1 - r p)⁻¹` is
-multiplied by `t ^ (-d)`.
+A weakly parameter-dependent symbol $`a(x, \xi, r)` of anisotropy $`d`
+({name}`TauCeti.WeakParameterSymbol`) depends on the reciprocal spectral parameter
+$`r = 1 / \lambda`, which counts as $`d` frequency orders. The natural dilations are therefore
+$`(\xi, r) \mapsto (t \xi, t^{-d} r)`, that is $`(\xi, \lambda) \mapsto (t \xi, t^{d} \lambda)`. If
+$`p` is a symbol of order $`d` homogeneous of degree $`d` at large frequencies, as the principal
+part of a classical elliptic operator of order $`d` cut off near $`\xi = 0`, then
+$`1 - (t^{-d} r) p(x, t \xi) = 1 - r p(x, \xi)` there. So the normalized resolvent $`(1 - r p)^{-1}`
+is invariant under these dilations at large frequencies, and the resolvent $`r (1 - r p)^{-1}` is
+multiplied by $`t^{-d}`.
 
-This file records this *quasi-homogeneity at large frequencies*
-(`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove`) and its behaviour under the operations of
-the calculus. Along the negative real axis of spectral parameters, a dilation of `r` is a
-rescaling of the integration variable, so the Balakrishnan integral of a quasi-homogeneous symbol
-is homogeneous in the frequency
-(`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.isHomogeneousAbove_balakrishnanIntegral`),
+This file records this _quasi-homogeneity at large frequencies_
+({forward}`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove`) and its behaviour under the
+operations of the calculus. Along the negative real axis of spectral parameters, a dilation of $`r`
+is a rescaling of the integration variable, so the Balakrishnan integral of a quasi-homogeneous
+symbol is homogeneous in the frequency
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Balakrishnan")}`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.isHomogeneousAbove_balakrishnanIntegral`),
 and the integral of an expansion into quasi-homogeneous terms is a classical symbol
-(`TauCeti.WeakParameterSymbol.classicalBalakrishnanIntegral`): this is how the symbols of the
-negative powers of elliptic operators acquire their classical expansions.
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Balakrishnan")}`TauCeti.WeakParameterSymbol.classicalBalakrishnanIntegral`):
+this is how the symbols of the negative powers of elliptic operators acquire their classical
+expansions.
 
 This is the weakly parametric counterpart of the quasi-homogeneity of strongly parameter-dependent
-symbols, `TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove`
-(`TauCeti/Analysis/Pseudodifferential/Symbol/Parameter/Homogeneous.lean`), whose API it follows.
+symbols,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Homogeneous")}`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove`
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Homogeneous`), whose API it
+follows.
 
 ## Main declarations
 
-* `TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove a μ ρ`:
-  `a(x, t ξ, t ^ (-d) r) = t ^ μ a(x, ξ, r)` for `t ≥ 1` and `‖ξ‖ ≥ ρ`, whenever `r` and
-  `t ^ (-d) r` are reciprocal parameters.
+* {forward_lean}`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove a μ ρ`:
+  $`a(x, t \xi, t^{-d} r) = t^{\mu} a(x, \xi, r)` for $`t \ge 1` and $`\|\xi\| \ge \rho`, whenever
+  $`r` and $`t^{-d} r` are reciprocal parameters.
 * It is preserved by the linear operations, finite sums and the inclusions between frequency
   orders, and pointwise compositions add the degrees
-  (`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.comp`).
-* `TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.spatialDeriv`,
-  `TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.frequencyDeriv`: a position derivative keeps
-  the degree, and a frequency derivative lowers it by `1` above every larger radius.
-* `TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_ofSymbol`: a parameter-independent symbol
-  homogeneous of degree `μ` at large frequencies is quasi-homogeneous of degree `μ`.
-* `TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_normalizedResolvent`,
-  `TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_resolvent`: for `p` homogeneous of degree
-  `d` above `ρ`, the normalized resolvent `(1 - r p)⁻¹` and the resolvent `r (1 - r p)⁻¹` are
-  quasi-homogeneous of degrees `0` and `-d` above `ρ`.
+  ({forward}`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.comp`).
+* {forward}`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.spatialDeriv`,
+  {forward}`TauCeti.WeakParameterSymbol.IsQuasiHomogeneousAbove.frequencyDeriv`: a position
+  derivative keeps the degree, and a frequency derivative lowers it by $`1` above every larger
+  radius.
+* {forward}`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_ofSymbol`: a parameter-independent
+  symbol homogeneous of degree $`\mu` at large frequencies is quasi-homogeneous of degree $`\mu`.
+* {forward}`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_normalizedResolvent`,
+  {forward}`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_resolvent`: for $`p` homogeneous of
+  degree $`d` above $`\rho`, the normalized resolvent $`(1 - r p)^{-1}` and the resolvent
+  $`r (1 - r p)^{-1}` are quasi-homogeneous of degrees $`0` and $`-d` above $`\rho`.
 
 ## References
 
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1 (the weakly homogeneous terms
   of weakly parametric symbols).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §9 (quasi-homogeneity of the resolvent parametrix).
 -/
 
@@ -74,12 +82,13 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V W U : Type*} [NormedAddCo
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup U]
   [NormedSpace ℂ U] {d m m' μ μ' ρ ρ' : ℝ}
 
-/-- A weakly parameter-dependent symbol of anisotropy `d` is *quasi-homogeneous of degree `μ` above
-the radius `ρ`* if `a(x, t ξ, t ^ (-d) r) = t ^ μ a(x, ξ, r)` for every `t ≥ 1` and every frequency
-`ξ` of norm at least `ρ` such that both `r` and `t ^ (-d) r` lie in the set `R` of reciprocal
-parameters. In the spectral parameter `λ = r⁻¹` the dilation is `(ξ, λ) ↦ (t ξ, t ^ d λ)`, under
-which the normalized resolvent of a symbol homogeneous of degree `d` is invariant
-(`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_normalizedResolvent`). -/
+/-- A weakly parameter-dependent symbol of anisotropy {lean}`d` is *quasi-homogeneous of degree
+{lean}`μ` above the radius {lean}`ρ`* if $`a(x, t \xi, t^{-d} r) = t^{\mu} a(x, \xi, r)` for every
+$`t \ge 1` and every frequency $`\xi` of norm at least {lean}`ρ` such that both $`r` and $`t^{-d} r`
+lie in the set {lean}`R` of reciprocal parameters. In the spectral parameter $`\lambda = r^{-1}` the
+dilation is $`(\xi, \lambda) \mapsto (t \xi, t^{d} \lambda)`, under which the normalized resolvent
+of a symbol homogeneous of degree {lean}`d` is invariant
+({forward}`TauCeti.WeakParameterSymbol.isQuasiHomogeneousAbove_normalizedResolvent`). -/
 def IsQuasiHomogeneousAbove (a : WeakParameterSymbol n R V W d m) (μ ρ : ℝ) : Prop :=
   ∀ x ξ, ρ ≤ ‖ξ‖ → ∀ r ∈ R, ∀ t : ℝ, 1 ≤ t → ((t ^ d)⁻¹ : ℝ) • r ∈ R →
     a.coefficient (x, t • ξ) (((t ^ d)⁻¹ : ℝ) • r) = t ^ μ • a.coefficient (x, ξ) r
@@ -149,8 +158,8 @@ theorem IsQuasiHomogeneousAbove.inclusion {a : WeakParameterSymbol n R V W d m}
     (inclusion h le_rfl a).IsQuasiHomogeneousAbove μ ρ :=
   (isQuasiHomogeneousAbove_inclusion_iff h).2 ha
 
-/-- The pointwise composition of symbols quasi-homogeneous of degrees `μ'` and `μ` above the radius
-`ρ` is quasi-homogeneous of degree `μ' + μ` above `ρ`. -/
+/-- The pointwise composition of symbols quasi-homogeneous of degrees {lean}`μ'` and {lean}`μ` above
+the radius {lean}`ρ` is quasi-homogeneous of degree $`\mu' + \mu` above {lean}`ρ`. -/
 theorem IsQuasiHomogeneousAbove.comp {b : WeakParameterSymbol n R W U d m'}
     {a : WeakParameterSymbol n R V W d m} (hb : b.IsQuasiHomogeneousAbove μ' ρ)
     (ha : a.IsQuasiHomogeneousAbove μ ρ) : (b.comp a).IsQuasiHomogeneousAbove (μ' + μ) ρ :=
@@ -159,8 +168,8 @@ theorem IsQuasiHomogeneousAbove.comp {b : WeakParameterSymbol n R W U d m'}
       ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, smul_smul,
       Real.rpow_add (zero_lt_one.trans_le ht), mul_comm]
 
-/-- A parameter-independent symbol homogeneous of degree `μ` above the radius `ρ` is
-quasi-homogeneous of degree `μ` above `ρ`, for every anisotropy. -/
+/-- A parameter-independent symbol homogeneous of degree {lean}`μ` above the radius {lean}`ρ` is
+quasi-homogeneous of degree {lean}`μ` above {lean}`ρ`, for every anisotropy. -/
 theorem isQuasiHomogeneousAbove_ofSymbol {b : Symbol n V W m} (hb : b.IsHomogeneousAbove μ ρ) :
     (ofSymbol b : WeakParameterSymbol n R V W d m).IsQuasiHomogeneousAbove μ ρ :=
   fun x ξ hξ r hr t ht htr => by
@@ -171,8 +180,8 @@ section Deriv
 
 variable [CompleteSpace W]
 
-/-- A position derivative of a symbol quasi-homogeneous above the radius `ρ` is quasi-homogeneous
-of the same degree above `ρ`. -/
+/-- A position derivative of a symbol quasi-homogeneous above the radius {lean}`ρ` is
+quasi-homogeneous of the same degree above {lean}`ρ`. -/
 theorem IsQuasiHomogeneousAbove.spatialDeriv {a : WeakParameterSymbol n R V W d m}
     (ha : a.IsQuasiHomogeneousAbove μ ρ) (l : Fin n) :
     (spatialDeriv l a).IsQuasiHomogeneousAbove μ ρ := by
@@ -182,8 +191,8 @@ theorem IsQuasiHomogeneousAbove.spatialDeriv {a : WeakParameterSymbol n R V W d 
     funext fun y ↦ ha y ξ hξ r hr t ht htr
   simp only [coefficient_spatialDeriv, h, coordinateDeriv_const_smul, Pi.smul_apply]
 
-/-- A frequency derivative of a symbol quasi-homogeneous of degree `μ` above the radius `ρ` is
-quasi-homogeneous of degree `μ - 1` above every larger radius `ρ'`. -/
+/-- A frequency derivative of a symbol quasi-homogeneous of degree {lean}`μ` above the radius
+{lean}`ρ` is quasi-homogeneous of degree $`\mu - 1` above every larger radius {lean}`ρ'`. -/
 theorem IsQuasiHomogeneousAbove.frequencyDeriv {a : WeakParameterSymbol n R V W d m}
     (ha : a.IsQuasiHomogeneousAbove μ ρ) (hρ : ρ < ρ') (l : Fin n) :
     (frequencyDeriv l a).IsQuasiHomogeneousAbove (μ - 1) ρ' := by
@@ -215,8 +224,9 @@ section Resolvent
 
 variable {p : Symbol n V V d}
 
-/-- Dilating `r` by `t ^ (-d)` cancels the dilation of a symbol homogeneous of degree `d`:
-`1 - (t ^ (-d) r) p(x, t ξ) = 1 - r p(x, ξ)` for `t ≥ 1` and `‖ξ‖ ≥ ρ`. -/
+/-- Dilating {lean}`r` by $`t^{-d}` cancels the dilation of a symbol homogeneous of degree
+{lean}`d`: $`1 - (t^{-d} r) p(x, t \xi) = 1 - r p(x, \xi)` for $`t \ge 1` and $`\|\xi\| \ge \rho`.
+-/
 private theorem one_sub_smul_coefficient_smul (hpd : p.IsHomogeneousAbove d ρ)
     {x ξ : CoordinateSpace n} (hξ : ρ ≤ ‖ξ‖) (r : ℂ) {t : ℝ} (ht : 1 ≤ t) :
     1 - (((t ^ d)⁻¹ : ℝ) • r) • p.coefficient (x, t • ξ) = 1 - r • p.coefficient (x, ξ) := by
@@ -226,16 +236,16 @@ private theorem one_sub_smul_coefficient_smul (hpd : p.IsHomogeneousAbove d ρ)
 
 variable [CompleteSpace V] {hp : p.IsParameterElliptic R}
 
-/-- For a symbol `p` homogeneous of degree `d` above the radius `ρ`, the normalized resolvent
-`(1 - r p)⁻¹` is quasi-homogeneous of degree `0` above `ρ`. -/
+/-- For a symbol {lean}`p` homogeneous of degree {lean}`d` above the radius {lean}`ρ`, the
+normalized resolvent $`(1 - r p)^{-1}` is quasi-homogeneous of degree $`0` above {lean}`ρ`. -/
 theorem isQuasiHomogeneousAbove_normalizedResolvent (hpd : p.IsHomogeneousAbove d ρ) :
     (normalizedResolvent p hp).IsQuasiHomogeneousAbove 0 ρ :=
   fun x ξ hξ r hr t ht htr => by
     rw [coefficient_normalizedResolvent _ htr, coefficient_normalizedResolvent _ hr,
       one_sub_smul_coefficient_smul hpd hξ r ht, Real.rpow_zero, one_smul]
 
-/-- For a symbol `p` homogeneous of degree `d` above the radius `ρ`, the resolvent
-`r (1 - r p)⁻¹ = (λ - p)⁻¹` is quasi-homogeneous of degree `-d` above `ρ`. -/
+/-- For a symbol {lean}`p` homogeneous of degree {lean}`d` above the radius {lean}`ρ`, the resolvent
+$`r (1 - r p)^{-1} = (\lambda - p)^{-1}` is quasi-homogeneous of degree $`-d` above {lean}`ρ`. -/
 theorem isQuasiHomogeneousAbove_resolvent (hpd : p.IsHomogeneousAbove d ρ) :
     (resolvent p hp).IsQuasiHomogeneousAbove (-d) ρ :=
   fun x ξ hξ r hr t ht htr => by

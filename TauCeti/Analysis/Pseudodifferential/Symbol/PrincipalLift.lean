@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Topology
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous lifts of principal symbols
 
-Every homogeneous symbol `a` of degree `m` on `ℝⁿ` is the principal symbol of a classical symbol
-of order `m`, namely of its cut-off term `χ(ξ) a(x, ξ)` for a frequency cutoff `χ`
-(`TauCeti.ClassicalSymbol.ofHomogeneous`). The cut-off term depends continuously on `a` for the
-C^∞ topology on compact sets of positions times the unit sphere of frequencies
-(`TauCeti.HomogeneousSymbol.continuous_cutoffSymbol`). This file deduces that continuous families
-and homotopies of principal symbols lift to continuous families of full symbols, with a
-prescribed full symbol at one parameter value.
+Every homogeneous symbol $`a` of degree $`m` on $`\mathbb{R}^n` is the principal symbol of a
+classical symbol of order $`m`, namely of its cut-off term $`\chi(\xi) a(x, \xi)` for a frequency
+cutoff $`\chi` ({name}`TauCeti.ClassicalSymbol.ofHomogeneous`). The cut-off term depends
+continuously on $`a` for the C^∞ topology on compact sets of positions times the unit sphere of
+frequencies ({name}`TauCeti.HomogeneousSymbol.continuous_cutoffSymbol`). This file deduces that
+continuous families and homotopies of principal symbols lift to continuous families of full symbols,
+with a prescribed full symbol at one parameter value.
 
 ## Main results
 
-* `TauCeti.ClassicalSymbol.replacePrincipal`: the classical symbol `b + χ(ξ) (a - b_m)(x, ξ)`
-  obtained from `b` by replacing its principal symbol with `a`. It has principal symbol `a`, and
-  keeps the lower order terms and, for the same cutoff, the remainders after `N ≥ 1` terms.
-* `TauCeti.ClassicalSymbol.continuous_toSymbol_replacePrincipal`: the full symbol of the
-  classical symbol `TauCeti.ClassicalSymbol.replacePrincipal χ b a = b + χ(ξ) (a - b_m)(x, ξ)`,
-  obtained from `b` by replacing its principal symbol with `a`, depends continuously on `a`.
-* `TauCeti.ClassicalSymbol.exists_lift_of_continuous`: **continuous lifts with a prescribed
-  initial value.** A continuous family `t ↦ a_t` of homogeneous symbols of degree `m` is the
-  family of principal symbols of classical symbols `b_t` whose full symbols depend continuously
-  on `t`, with `b_{t₀}` any prescribed classical symbol with principal symbol `a_{t₀}`; for a
-  given cutoff `χ` their remainders after `N ≥ 1` terms do not depend on `t`.
+* {forward}`TauCeti.ClassicalSymbol.replacePrincipal`: the classical symbol
+  $`b + \chi(\xi) (a - b_m)(x, \xi)` obtained from $`b` by replacing its principal symbol with $`a`.
+  It has principal symbol $`a`, and keeps the lower order terms and, for the same cutoff, the
+  remainders after $`N \ge 1` terms.
+* {forward}`TauCeti.ClassicalSymbol.continuous_toSymbol_replacePrincipal`: the full symbol of the
+  classical symbol $`\operatorname{replacePrincipal}(\chi, b, a) = b + \chi(\xi) (a - b_m)(x, \xi)`,
+  obtained from $`b` by replacing its principal symbol with $`a`, depends continuously on $`a`.
+* {forward}`TauCeti.ClassicalSymbol.exists_lift_of_continuous`: *continuous lifts with a prescribed
+  initial value.* A continuous family $`t \mapsto a_t` of homogeneous symbols of degree $`m` is the
+  family of principal symbols of classical symbols $`b_t` whose full symbols depend continuously
+  on $`t`, with $`b_{t_0}` any prescribed classical symbol with principal symbol $`a_{t_0}`; for a
+  given cutoff $`\chi` their remainders after $`N \ge 1` terms do not depend on $`t`.
 
 ## References
 
-* R. B. Melrose, *Introduction to Microlocal Analysis*, §5.3, Proposition 5.2: the quantization of
+* R. B. Melrose, _Introduction to Microlocal Analysis_, §5.3, Proposition 5.2: the quantization of
   principal symbols by frequency cutoffs.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -61,8 +65,9 @@ section ReplacePrincipal
 
 variable (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
 
-/-- The classical symbol obtained from `b` by replacing its principal symbol with `a`:
-`b + χ(ξ) (a - b_m)(x, ξ)`. It has principal symbol `a` and the lower order terms of `b`. -/
+/-- The classical symbol obtained from {lean}`b` by replacing its principal symbol with {lean}`a`:
+$`b + \chi(\xi) (a - b_m)(x, \xi)`. It has principal symbol {lean}`a` and the lower order terms of
+{lean}`b`. -/
 def replacePrincipal : ClassicalSymbol n V W m :=
   b + ofHomogeneous χ (a - b.principal)
 
@@ -80,8 +85,8 @@ theorem term_replacePrincipal_succ (j : ℕ) :
     (b.replacePrincipal χ a).term (j + 1) = b.term (j + 1) := by
   simp [replacePrincipal]
 
-/-- Replacing the principal symbol does not change the remainders after `N ≥ 1` terms for the
-cutoff `χ` used in the replacement. -/
+/-- Replacing the principal symbol does not change the remainders after $`N \ge 1` terms for the
+cutoff {lean}`χ` used in the replacement. -/
 @[simp]
 theorem remainder_replacePrincipal_succ (N : ℕ) :
     (b.replacePrincipal χ a).remainder χ (N + 1) = b.remainder χ (N + 1) := by
@@ -102,7 +107,8 @@ end ReplacePrincipal
 
 /-! ### Continuous lifts of principal symbols -/
 
-/-- The full symbol of `b.replacePrincipal χ a` depends continuously on `a`. -/
+/-- The full symbol of {lean}`b.replacePrincipal χ`, evaluated at $`a`, depends continuously
+on $`a`. -/
 theorem continuous_toSymbol_replacePrincipal :
     Continuous fun a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m =>
       (b.replacePrincipal χ a).toSymbol := by
@@ -110,11 +116,11 @@ theorem continuous_toSymbol_replacePrincipal :
   exact continuous_const.add
     ((continuous_cutoffSymbol V W m χ).comp (continuous_id.sub continuous_const))
 
-/-- **Continuous lifts of principal symbols with a prescribed initial value.** Let `t ↦ a_t` be a
-continuous family of homogeneous symbols of degree `m`, and `b₀` a classical symbol whose principal
-symbol is `a_{t₀}`. Then there are classical symbols `b_t` with principal symbols `a_t`, full
-symbols depending continuously on `t`, and `b_{t₀} = b₀`; their lower order terms, and their
-remainders after `N ≥ 1` terms for the cutoff `χ`, are those of `b₀`. -/
+/-- *Continuous lifts of principal symbols with a prescribed initial value.* Let $`t \mapsto a_t` be
+a continuous family of homogeneous symbols of degree {lean}`m`, and {lean}`b₀` a classical symbol
+whose principal symbol is $`a_{t_0}`. Then there are classical symbols $`b_t` with principal symbols
+$`a_t`, full symbols depending continuously on $`t`, and $`b_{t_0} = b_0`; their lower order terms,
+and their remainders after $`N \ge 1` terms for the cutoff {lean}`χ`, are those of {lean}`b₀`. -/
 theorem exists_lift_of_continuous {T : Type*} [TopologicalSpace T]
     {a : T → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m} (ha : Continuous a)
     {t₀ : T} {b₀ : ClassicalSymbol n V W m} (hb₀ : b₀.principal = a t₀) :

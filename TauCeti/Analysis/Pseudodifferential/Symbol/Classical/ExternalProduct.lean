@@ -10,80 +10,86 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.ConicLift
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Map
 import TauCeti.Analysis.Pseudodifferential.FourierSchur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The small-cone cut-off external product of classical symbols
 
-Let `P` and `Q` be operators of order `m` on `ℝⁿ` and `ℝⁿ'` with full symbols `a` and `b`, and let
-`a'` and `b'` be full symbols of their formal adjoints `P*` and `Q*`. On a product `ℝᴺ`, with linear
-maps `P₁ : ℝᴺ → ℝⁿ` and `P₂ : ℝᴺ → ℝⁿ'` such as the two coordinate projections, the external
-product of `P` and `Q` is the block operator
+Let $`P` and $`Q` be operators of order $`m` on $`\mathbb{R}^n` and $`\mathbb{R}^{n'}` with full
+symbols $`a` and $`b`, and let $`a'` and $`b'` be full symbols of their formal adjoints $`P^*` and
+$`Q^*`. On a product $`\mathbb{R}^N`, with linear maps $`P_1 \colon \mathbb{R}^N \to \mathbb{R}^n`
+and $`P_2 \colon \mathbb{R}^N \to \mathbb{R}^{n'}` such as the two coordinate projections, the
+external product of $`P` and $`Q` is the block operator
 
-`[[P ⊗ 1, -(1 ⊗ Q*)], [1 ⊗ Q, P* ⊗ 1]] : (V₀ ⊗ W₀) ⊕ (V₁ ⊗ W₁) → (V₁ ⊗ W₀) ⊕ (V₀ ⊗ W₁)`,
+$`[[P \otimes 1, -(1 \otimes Q^*)], [1 \otimes Q, P^* \otimes 1]] : (V_0 \otimes W_0) \oplus (V_1 \otimes W_1) \to (V_1 \otimes W_0) \oplus (V_0 \otimes W_1)`,
 
-the even-to-odd part of the graded tensor product of `D_P = [[0, P*], [P, 0]]` and
-`D_Q = [[0, Q*], [Q, 0]]`. Its entries `a(P₁ x, P₁ ξ)`, `b(P₂ x, P₂ ξ)`, ... are not symbols on the
-product, since their frequency derivatives do not decay near the axes `P₁ ξ = 0` and `P₂ ξ = 0`.
-Cutting each of them off in a small cone around its axis (`TauCeti.ClassicalSymbol.conicLift`), with
-the same cutoff `c₁` for `a` and `a'` and the same cutoff `c₂` for `b` and `b'`, gives the classical
-symbol of order `m` on `ℝᴺ`
+the even-to-odd part of the graded tensor product of $`D_P = [[0, P^*], [P, 0]]` and
+$`D_Q = [[0, Q^*], [Q, 0]]`. Its entries $`a(P_1 x, P_1 \xi)`, $`b(P_2 x, P_2 \xi)`, ... are not
+symbols on the product, since their frequency derivatives do not decay near the axes $`P_1 \xi = 0`
+and $`P_2 \xi = 0`. Cutting each of them off in a small cone around its axis
+({name}`TauCeti.ClassicalSymbol.conicLift`), with the same cutoff $`c_1` for $`a` and $`a'` and the
+same cutoff $`c_2` for $`b` and $`b'`, gives the classical symbol of order $`m` on $`\mathbb{R}^N`
 
-`[[c₁ a ⊗ 1, -(1 ⊗ c₂ b')], [1 ⊗ c₂ b, c₁ a' ⊗ 1]]`
+$`[[c_1 a \otimes 1, -(1 \otimes c_2 b')], [1 \otimes c_2 b, c_1 a' \otimes 1]]`
 
-(`TauCeti.ClassicalSymbol.smallConeExternalProduct`), with values in the block operators with four
-independent entries (`ContinuousLinearMap.externalProductBlockOfEntries`). The entries are
-independent because the full symbol of a formal adjoint is not in general the pointwise adjoint of
-the full symbol.
+({forward}`TauCeti.ClassicalSymbol.smallConeExternalProduct`), with values in the block operators
+with four independent entries ({name}`ContinuousLinearMap.externalProductBlockOfEntries`). The
+entries are independent because the full symbol of a formal adjoint is not in general the pointwise
+adjoint of the full symbol.
 
 The homogeneous terms of the block are the blocks of the lifted homogeneous terms
-(`TauCeti.ClassicalSymbol.coefficient_term_smallConeExternalProduct`), and its principal symbol is
-the block of the lifted principal symbols
-(`TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct`). When the principal
-symbols of `a'` and `b'` are the pointwise adjoints of those of `a` and `b`, at covectors with
-`‖P₁ ξ‖² + ‖P₂ ξ‖² = ‖ξ‖²` the principal symbol of the block is the small-cone cut-off external
-product `A_ε` of the principal symbols of `a` and `b`, the homogeneous symbol
-`TauCeti.HomogeneousSymbol.smallConeExternalProduct` read through `(P₁, P₂)`
-(`TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct_of_adjoint`). So the
-block is elliptic when `a` and `b` are and `0 < |ε| ≤ 1`
-(`TauCeti.ClassicalSymbol.IsElliptic.smallConeExternalProduct`), and its principal symbol is
-then positive relative to the uncut block of the principal symbols of `a` and `b`
-(`ClassicalSymbol.IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProduct_pos`).
-Finally, the position derivatives of the difference between the uncut block and the block symbol
-are `O(ε ^ m ⟨ξ⟩ ^ m)` over compact sets of positions, uniformly in `ε` and `R`
-(`TauCeti.ClassicalSymbol.exists_norm_mixedDeriv_sub_smallConeExternalProduct_le`), the bounds
-the weighted Fourier–Schur estimate converts into operator bounds: after localization by a
-compactly supported cutoff `ψ`, the quantizations of the uncut block and of the block symbol are
-`O(ε ^ m)` apart as operators `H^s → H^{s - m}`, for every real `s`
-(`exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_smallConeExternalProduct_le`).
-For `m = 1` and `s = 1` this is the bound `C ε` from `H¹` to `L²`.
+({forward}`TauCeti.ClassicalSymbol.coefficient_term_smallConeExternalProduct`), and its principal
+symbol is the block of the lifted principal symbols
+({forward}`TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct`). When the
+principal symbols of $`a'` and $`b'` are the pointwise adjoints of those of $`a` and $`b`, at
+covectors with $`\|P_1 \xi\|^2 + \|P_2 \xi\|^2 = \|\xi\|^2` the principal symbol of the block is the
+small-cone cut-off external product $`A_{\varepsilon}` of the principal symbols of $`a` and $`b`,
+the homogeneous symbol {name}`TauCeti.HomogeneousSymbol.smallConeExternalProduct` read through
+$`(P_1, P_2)`
+({forward}`TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct_of_adjoint`). So
+the block is elliptic when $`a` and $`b` are and $`0 < |\varepsilon| \le 1`
+({forward}`TauCeti.ClassicalSymbol.IsElliptic.smallConeExternalProduct`), and its principal symbol
+is then positive relative to the uncut block of the principal symbols of $`a` and $`b`
+({forward (full := TauCeti.ClassicalSymbol.IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProduct_pos)}`ClassicalSymbol.IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProduct_pos`).
+Finally, the position derivatives of the difference between the uncut block and the block symbol are
+$`O(\varepsilon^m \langle\xi\rangle^m)` over compact sets of positions, uniformly in $`\varepsilon`
+and $`R`
+({forward}`TauCeti.ClassicalSymbol.exists_norm_mixedDeriv_sub_smallConeExternalProduct_le`), the
+bounds the weighted Fourier–Schur estimate converts into operator bounds: after localization by a
+compactly supported cutoff $`\psi`, the quantizations of the uncut block and of the block symbol are
+$`O(\varepsilon^m)` apart as operators $`H^s \to H^{s - m}`, for every real $`s`
+({forward (full := TauCeti.ClassicalSymbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_smallConeExternalProduct_le)}`exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_smallConeExternalProduct_le`).
+For $`m = 1` and $`s = 1` this is the bound $`C \varepsilon` from $`H^1` to $`L^2`.
 
 ## Main declarations
 
-* `TauCeti.ClassicalSymbol.smallConeExternalProduct`: the block of the lifts of `a`, `a'`, `b` and
-  `b'`, a classical symbol of order `m` on `ℝᴺ`.
-* `TauCeti.ClassicalSymbol.coefficient_toSymbol_smallConeExternalProduct`,
-  `TauCeti.ClassicalSymbol.coefficient_term_smallConeExternalProduct`,
-  `TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct`: its full symbol, its
-  homogeneous terms and its principal symbol, entry by entry.
-* `TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct_of_adjoint`: its
-  principal symbol is the small-cone cut-off external product of the principal symbols of `a` and
-  `b`.
-* `TauCeti.ClassicalSymbol.IsElliptic.smallConeExternalProduct`: it is elliptic when `a` and `b`
-  are.
-* `ClassicalSymbol.IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProduct_pos`:
+* {forward}`TauCeti.ClassicalSymbol.smallConeExternalProduct`: the block of the lifts of $`a`,
+  $`a'`, $`b` and $`b'`, a classical symbol of order $`m` on $`\mathbb{R}^N`.
+* {forward}`TauCeti.ClassicalSymbol.coefficient_toSymbol_smallConeExternalProduct`,
+  {forward}`TauCeti.ClassicalSymbol.coefficient_term_smallConeExternalProduct`,
+  {forward}`TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct`: its full
+  symbol, its homogeneous terms and its principal symbol, entry by entry.
+* {forward}`TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct_of_adjoint`: its
+  principal symbol is the small-cone cut-off external product of the principal symbols of $`a` and
+  $`b`.
+* {forward}`TauCeti.ClassicalSymbol.IsElliptic.smallConeExternalProduct`: it is elliptic when $`a`
+  and $`b` are.
+* {forward (full := TauCeti.ClassicalSymbol.IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProduct_pos)}`ClassicalSymbol.IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProduct_pos`:
   its principal symbol is then positive relative to the uncut block of the principal symbols.
-* `TauCeti.ClassicalSymbol.exists_norm_mixedDeriv_sub_smallConeExternalProduct_le`: it is close to
-  the uncut block in its position derivatives.
-* `exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_smallConeExternalProduct_le`:
-  after localization, its quantization is close to that of the uncut block from `H^s` to
-  `H^{s - m}`.
+* {forward}`TauCeti.ClassicalSymbol.exists_norm_mixedDeriv_sub_smallConeExternalProduct_le`: it is
+  close to the uncut block in its position derivatives.
+* {forward (full := TauCeti.ClassicalSymbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_smallConeExternalProduct_le)}`exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_smallConeExternalProduct_le`:
+  after localization, its quantization is close to that of the uncut block from $`H^s` to
+  $`H^{s - m}`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §2,
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §2,
   p. 490 (the external product of symbol complexes) and §9, pp. 526–530 (the external product of
   elliptic operators).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -108,33 +114,33 @@ section Entries
 /-- A complex-linear map as a real-linear map. The real structure on the target is fixed here, in a
 context where it can only be the restriction of the complex one: on the spaces of block operators
 between Hilbert sums of tensor products, instance search for it also finds the real action through
-the left tensor factor (`TensorProduct.leftModule`), for which the normed structure required by
-`TauCeti.ClassicalSymbol.map` is not found. -/
+the left tensor factor ({name}`TensorProduct.leftModule`), for which the normed structure required
+by {name}`TauCeti.ClassicalSymbol.map` is not found. -/
 private def toRealCLM {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F]
     [NormedSpace ℂ F] (L : E →L[ℂ] F) : E →L[ℝ] F :=
   L.restrictScalars ℝ
 
 variable (V₀ V₁ W₀ W₁)
 
-/-- The block `[[A ⊗ 1, 0], [0, 0]]` as a real-linear map of its upper left entry. -/
+/-- The block $`[[A \otimes 1, 0], [0, 0]]` as a real-linear map of its upper left entry. -/
 private def entryFstFst :=
   toRealCLM (E := V₀ →L[ℂ] V₁)
     (F := WithLp 2 ((V₀ ⊗[ℂ] W₀) × (V₁ ⊗[ℂ] W₁)) →L[ℂ] WithLp 2 ((V₁ ⊗[ℂ] W₀) × (V₀ ⊗[ℂ] W₁)))
     ((externalProductBlockOfEntriesL ℂ V₀ V₁ W₀ W₁).comp ((inl ℂ _ _).comp (inl ℂ _ _)))
 
-/-- The block `[[0, 0], [0, A' ⊗ 1]]` as a real-linear map of its lower right entry. -/
+/-- The block $`[[0, 0], [0, A' \otimes 1]]` as a real-linear map of its lower right entry. -/
 private def entrySndSnd :=
   toRealCLM (E := V₁ →L[ℂ] V₀)
     (F := WithLp 2 ((V₀ ⊗[ℂ] W₀) × (V₁ ⊗[ℂ] W₁)) →L[ℂ] WithLp 2 ((V₁ ⊗[ℂ] W₀) × (V₀ ⊗[ℂ] W₁)))
     ((externalProductBlockOfEntriesL ℂ V₀ V₁ W₀ W₁).comp ((inl ℂ _ _).comp (inr ℂ _ _)))
 
-/-- The block `[[0, 0], [1 ⊗ B, 0]]` as a real-linear map of its lower left entry. -/
+/-- The block $`[[0, 0], [1 \otimes B, 0]]` as a real-linear map of its lower left entry. -/
 private def entrySndFst :=
   toRealCLM (E := W₀ →L[ℂ] W₁)
     (F := WithLp 2 ((V₀ ⊗[ℂ] W₀) × (V₁ ⊗[ℂ] W₁)) →L[ℂ] WithLp 2 ((V₁ ⊗[ℂ] W₀) × (V₀ ⊗[ℂ] W₁)))
     ((externalProductBlockOfEntriesL ℂ V₀ V₁ W₀ W₁).comp ((inr ℂ _ _).comp (inl ℂ _ _)))
 
-/-- The block `[[0, -(1 ⊗ B')], [0, 0]]` as a real-linear map of its upper right entry. -/
+/-- The block $`[[0, -(1 \otimes B')], [0, 0]]` as a real-linear map of its upper right entry. -/
 private def entryFstSnd :=
   toRealCLM (E := W₁ →L[ℂ] W₀)
     (F := WithLp 2 ((V₀ ⊗[ℂ] W₀) × (V₁ ⊗[ℂ] W₁)) →L[ℂ] WithLp 2 ((V₁ ⊗[ℂ] W₀) × (V₀ ⊗[ℂ] W₁)))
@@ -160,16 +166,19 @@ variable (P₁ : CoordinateSpace N →L[ℝ] CoordinateSpace n)
   (P₂ : CoordinateSpace N →L[ℝ] CoordinateSpace n') (χ : ConicCutoff)
   (φ : FrequencyCutoff (CoordinateSpace N)) {ε R : ℝ}
 
-/-- **The small-cone cut-off external product of classical symbols.** For classical symbols `a`,
-`a'` of order `m` on `ℝⁿ` and `b`, `b'` of order `m` on `ℝⁿ'`, for instance the full symbols of
-operators `P`, `P*`, `Q` and `Q*`, and linear maps `P₁ : ℝᴺ → ℝⁿ` and `P₂ : ℝᴺ → ℝⁿ'`, the
-classical symbol of order `m` on `ℝᴺ` whose value at `(x, ξ)` is the block
+/-- *The small-cone cut-off external product of classical symbols.* For classical symbols {lean}`a`,
+{lean}`a'` of order {lean}`m` on $`\mathbb{R}^n` and {lean}`b`, {lean}`b'` of order {lean}`m` on
+$`\mathbb{R}^{n'}`, for instance the full symbols of operators $`P`, $`P^*`, $`Q` and $`Q^*`, and
+linear maps $`P_1 \colon \mathbb{R}^N \to \mathbb{R}^n` and
+$`P_2 \colon \mathbb{R}^N \to \mathbb{R}^{n'}`, the classical symbol of order {lean}`m` on
+$`\mathbb{R}^N` whose value at $`(x, \xi)` is the block
 
-`[[c₁ a ⊗ 1, -(1 ⊗ c₂ b')], [1 ⊗ c₂ b, c₁ a' ⊗ 1]] : (V₀ ⊗ W₀) ⊕ (V₁ ⊗ W₁) → (V₁ ⊗ W₀) ⊕ (V₀ ⊗ W₁)`
+$`[[c_1 a \otimes 1, -(1 \otimes c_2 b')], [1 \otimes c_2 b, c_1 a' \otimes 1]] : (V_0 \otimes W_0) \oplus (V_1 \otimes W_1) \to (V_1 \otimes W_0) \oplus (V_0 \otimes W_1)`
 
-of the lifts `c₁(ξ) a(P₁ x, P₁ ξ)`, `c₂(ξ) b(P₂ x, P₂ ξ)`, ... of the four symbols, each cut off
-near its axis with the cutoff `c_i = TauCeti.conicLiftCutoff P_i χ φ ε R`
-(`TauCeti.ClassicalSymbol.conicLift`), for `ε ≠ 0` and `R ≥ 1`. -/
+of the lifts $`c_1(\xi) a(P_1 x, P_1 \xi)`, $`c_2(\xi) b(P_2 x, P_2 \xi)`, ... of the four symbols,
+each cut off near its axis with the cutoff $`c_i` given by {name}`TauCeti.conicLiftCutoff` applied
+to $`P_i`, $`\chi`, $`\varphi`, $`\varepsilon` and $`R` ({name}`TauCeti.ClassicalSymbol.conicLift`),
+for $`\varepsilon \ne 0` and $`R \ge 1`. -/
 def smallConeExternalProduct (hε : ε ≠ 0) (hR : 1 ≤ R) (a : ClassicalSymbol n V₀ V₁ m)
     (a' : ClassicalSymbol n V₁ V₀ m) (b : ClassicalSymbol n' W₀ W₁ m)
     (b' : ClassicalSymbol n' W₁ W₀ m) :
@@ -226,12 +235,13 @@ section Principal
 
 variable [CompleteSpace V₀] [CompleteSpace V₁] [CompleteSpace W₀] [CompleteSpace W₁]
 
-/-- **The principal symbol of the block is the small-cone cut-off external product.** If the
-principal symbols of `a'` and `b'` are the pointwise adjoints of those of `a` and `b`, as for the
-full symbols of two operators `P`, `Q` and of their formal adjoints, then at every covector `ξ`
-with `‖P₁ ξ‖² + ‖P₂ ξ‖² = ‖ξ‖²` the principal symbol of the block is the small-cone cut-off
-external product `A_ε` (`TauCeti.HomogeneousSymbol.smallConeExternalProduct`) of the principal
-symbols of `a` and `b`, read at `((P₁ x, P₂ x), (P₁ ξ, P₂ ξ))`. -/
+/-- *The principal symbol of the block is the small-cone cut-off external product.* If the principal
+symbols of {lean}`a'` and {lean}`b'` are the pointwise adjoints of those of {lean}`a` and {lean}`b`,
+as for the full symbols of two operators $`P`, $`Q` and of their formal adjoints, then at every
+covector {lean}`ξ` with $`\|P_1 \xi\|^2 + \|P_2 \xi\|^2 = \|\xi\|^2` the principal symbol of the
+block is the small-cone cut-off external product $`A_{\varepsilon}`
+({name}`TauCeti.HomogeneousSymbol.smallConeExternalProduct`) of the principal symbols of {lean}`a`
+and {lean}`b`, read at {lean}`((P₁ x, P₂ x), (P₁ ξ, P₂ ξ))`. -/
 theorem coefficient_principal_smallConeExternalProduct_of_adjoint
     (ha : a'.principal = a.principal.adjoint) (hb : b'.principal = b.principal.adjoint)
     (x : CoordinateSpace N) {ξ : CoordinateSpace N}
@@ -245,17 +255,18 @@ theorem coefficient_principal_smallConeExternalProduct_of_adjoint
   simp only [HomogeneousSymbol.coefficient_adjoint, ← Complex.coe_smul,
     ContinuousLinearMap.adjoint.map_smulₛₗ, Complex.conj_ofReal, mul_comm (ε ^ 2)]
 
-/-- **The principal symbol of the block is positive relative to the uncut block.** If `a` and `b`
-are elliptic and the principal symbols of `a'` and `b'` are the pointwise adjoints of those of `a`
-and `b`, then at every nonzero covector `ξ` with `‖P₁ ξ‖² + ‖P₂ ξ‖² = ‖ξ‖²`, for `0 < |ε| ≤ 1`
-and every `w ≠ 0`,
+/-- *The principal symbol of the block is positive relative to the uncut block.* If {lean}`a` and
+{lean}`b` are elliptic and the principal symbols of {lean}`a'` and {lean}`b'` are the pointwise
+adjoints of those of {lean}`a` and {lean}`b`, then at every nonzero covector {lean}`ξ` with
+$`\|P_1 \xi\|^2 + \|P_2 \xi\|^2 = \|\xi\|^2`, for $`0 < |\varepsilon| \le 1` and every $`w \ne 0`,
 
-`0 < re ⟪A w, σ(x, ξ) w⟫`,
+$`0 < \operatorname{re} \langle A w, \sigma(x, \xi) w \rangle`,
 
-where `σ` is the principal symbol of the block and `A` the uncut external product block of the
-principal symbols `a (P₁ x, P₁ ξ)` and `b (P₂ x, P₂ ξ)`. This is
-`TauCeti.HomogeneousSymbol.IsElliptic.re_inner_externalProductBlock_smallConeExternalProduct_pos`
-through `TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct_of_adjoint`. -/
+where $`\sigma` is the principal symbol of the block and $`A` the uncut external product block of
+the principal symbols $`a(P_1 x, P_1 \xi)` and $`b(P_2 x, P_2 \xi)`. This is
+{name}`TauCeti.HomogeneousSymbol.IsElliptic.re_inner_externalProductBlock_smallConeExternalProduct_pos`
+through {name}`TauCeti.ClassicalSymbol.coefficient_principal_smallConeExternalProduct_of_adjoint`.
+-/
 theorem IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProduct_pos
     (ha : a.IsElliptic) (hb : b.IsElliptic) (ha' : a'.principal = a.principal.adjoint)
     (hb' : b'.principal = b.principal.adjoint) (hε1 : |ε| ≤ 1) (x : CoordinateSpace N)
@@ -275,10 +286,11 @@ theorem IsElliptic.re_inner_externalProductBlock_principal_smallConeExternalProd
 variable [FiniteDimensional ℂ V₀] [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ W₀]
   [FiniteDimensional ℂ W₁]
 
-/-- **The block of elliptic symbols is elliptic.** If `a` and `b` are elliptic between
-finite-dimensional fibres, the principal symbols of `a'` and `b'` are the pointwise adjoints of
-those of `a` and `b`, `‖P₁ ξ‖² + ‖P₂ ξ‖² = ‖ξ‖²` for every `ξ`, as for the two coordinate
-projections of an orthogonal splitting, and `0 < |ε| ≤ 1`, then the block is elliptic. -/
+/-- *The block of elliptic symbols is elliptic.* If {lean}`a` and {lean}`b` are elliptic between
+finite-dimensional fibres, the principal symbols of {lean}`a'` and {lean}`b'` are the pointwise
+adjoints of those of {lean}`a` and {lean}`b`, $`\|P_1 \xi\|^2 + \|P_2 \xi\|^2 = \|\xi\|^2` for every
+{lean}`ξ`, as for the two coordinate projections of an orthogonal splitting, and
+$`0 < |\varepsilon| \le 1`, then the block is elliptic. -/
 theorem IsElliptic.smallConeExternalProduct (ha : a.IsElliptic) (hb : b.IsElliptic)
     (ha' : a'.principal = a.principal.adjoint) (hb' : b'.principal = b.principal.adjoint)
     (hP : ∀ ξ, ‖P₁ ξ‖ ^ 2 + ‖P₂ ξ‖ ^ 2 = ‖ξ‖ ^ 2) (hε1 : |ε| ≤ 1) :
@@ -298,8 +310,8 @@ end Principal
 
 /-! ### Closeness to the uncut block -/
 
-/-- The difference `p(P x, P ξ) - c(ξ) p(P x, P ξ)` between a symbol read through `P` and its
-lift is smooth. -/
+/-- The difference $`p(P x, P \xi) - c(\xi) p(P x, P \xi)` between a symbol read through {lean}`P`
+and its lift is smooth. -/
 private theorem contDiff_coefficient_comp_sub_conicLift {k : ℕ} {U U' : Type*}
     [NormedAddCommGroup U] [NormedSpace ℂ U] [NormedAddCommGroup U'] [NormedSpace ℂ U']
     (P : CoordinateSpace N →L[ℝ] CoordinateSpace k) (p : Symbol k U U' m) :
@@ -308,8 +320,9 @@ private theorem contDiff_coefficient_comp_sub_conicLift {k : ℕ} {U U' : Type*}
   (p.contDiff_coefficient.comp (P.prodMap P).contDiff).sub
     (p.conicLift P χ φ hε hR).contDiff_coefficient
 
-/-- The mixed derivatives of a sum `Φ₁ ∘ f₁ + Φ₂ ∘ f₂ + Φ₃ ∘ f₃ + Φ₄ ∘ f₄` of images of smooth
-functions under continuous linear maps are bounded by `∑ ‖Φᵢ‖ ‖∂ fᵢ‖`. -/
+/-- The mixed derivatives of a sum
+$`\Phi_1 \circ f_1 + \Phi_2 \circ f_2 + \Phi_3 \circ f_3 + \Phi_4 \circ f_4` of images of smooth
+functions under continuous linear maps are bounded by $`\sum_i \|\Phi_i\| \, \|\partial f_i\|`. -/
 private theorem norm_mixedDeriv_comp_add_comp_add_comp_add_comp_le {A₁ A₂ A₃ A₄ B : Type*}
     [NormedAddCommGroup A₁] [NormedSpace ℝ A₁] [NormedAddCommGroup A₂] [NormedSpace ℝ A₂]
     [NormedAddCommGroup A₃] [NormedSpace ℝ A₃] [NormedAddCommGroup A₄] [NormedSpace ℝ A₄]
@@ -332,14 +345,14 @@ private theorem norm_mixedDeriv_comp_add_comp_add_comp_add_comp_le {A₁ A₂ A�
     (Φ₁.norm_mixedDeriv_comp_left_le hf₁ α β x ξ) (Φ₂.norm_mixedDeriv_comp_left_le hf₂ α β x ξ))
     (Φ₃.norm_mixedDeriv_comp_left_le hf₃ α β x ξ)) (Φ₄.norm_mixedDeriv_comp_left_le hf₄ α β x ξ))
 
-/-- **The block is close to the uncut block.** For `m ≥ 0` and a compact set `K` of positions,
-the position derivatives of the difference between the uncut block
+/-- *The block is close to the uncut block.* For $`m \ge 0` and a compact set {lean}`K` of
+positions, the position derivatives of the difference between the uncut block
 
-`[[a(P₁ x, P₁ ξ) ⊗ 1, -(1 ⊗ b'(P₂ x, P₂ ξ))], [1 ⊗ b(P₂ x, P₂ ξ), a'(P₁ x, P₁ ξ) ⊗ 1]]`
+$`[[a(P_1 x, P_1 \xi) \otimes 1, -(1 \otimes b'(P_2 x, P_2 \xi))], [1 \otimes b(P_2 x, P_2 \xi), a'(P_1 x, P_1 \xi) \otimes 1]]`
 
-and the block symbol are bounded by `C ε ^ m ⟨ξ⟩ ^ m` on `K`, uniformly in the cutoffs and in
-`0 < ε`, `R ≥ max 1 ε⁻¹`. As for each entry
-(`TauCeti.Symbol.exists_norm_mixedDeriv_sub_conicLift_le`), no frequency derivatives are
+and the block symbol are bounded by $`C \varepsilon^m \langle\xi\rangle^m` on {lean}`K`, uniformly
+in the cutoffs and in $`0 < \varepsilon`, $`R \ge \max 1 \varepsilon^{-1}`. As for each entry
+({name}`TauCeti.Symbol.exists_norm_mixedDeriv_sub_conicLift_le`), no frequency derivatives are
 controlled. -/
 theorem exists_norm_mixedDeriv_sub_smallConeExternalProduct_le (hm : 0 ≤ m)
     {K : Set (CoordinateSpace N)} (hK : IsCompact K) (α : List (Fin N)) :
@@ -401,7 +414,7 @@ open scoped SchwartzMap
 /-- The slices of a continuous function are almost everywhere strongly measurable. This is stated
 for a general normed target: on the spaces of block operators between Hilbert sums of tensor
 products, instance search for the metrizability of the target runs into the real action through the
-left tensor factor (`TensorProduct.leftModule`), as for `toRealCLM`, and times out. -/
+left tensor factor ({name}`TensorProduct.leftModule`), as for {name}`toRealCLM`, and times out. -/
 private theorem aestronglyMeasurable_slice {F : Type*} [NormedAddCommGroup F]
     {f : CoordinateSpace N × CoordinateSpace N → F} (hf : Continuous f) (x : CoordinateSpace N) :
     AEStronglyMeasurable fun ξ ↦ f (x, ξ) :=
@@ -422,23 +435,24 @@ private theorem contDiff_externalProductBlockOfEntries_coefficient :
     ((entrySndFst V₀ V₁ W₀ W₁).contDiff.comp h₃) |>.add
     ((entryFstSnd V₀ V₁ W₀ W₁).contDiff.comp h₄)
 
-/-- **The Sobolev estimate of the cutoff error of the block.** Let `a`, `a'` and `b`, `b'` be
-classical symbols of order `m ≥ 0` and `ψ` a smooth compactly supported function on `ℝᴺ`. For every
-real `s` there is a constant `C` such that
+/-- *The Sobolev estimate of the cutoff error of the block.* Let {lean}`a`, {lean}`a'` and
+{lean}`b`, {lean}`b'` be classical symbols of order $`m \ge 0` and {lean}`ψ` a smooth compactly
+supported function on $`\mathbb{R}^N`. For every real {lean}`s` there is a constant $`C` such that
 
-`‖ψ (Op(A) u - Op(A_ε) u)‖_{H^{s - m}} ≤ C ε ^ m ‖u‖_{H^s}`
+$`\|\psi (\operatorname{Op}(A) u - \operatorname{Op}(A_{\varepsilon}) u)\|_{H^{s - m}} \le C \varepsilon^m \|u\|_{H^s}`
 
-for every Schwartz function `u`, every conic cutoff `χ`, every frequency cutoff `φ`, and all
-`ε > 0` and `R ≥ max 1 ε⁻¹`. Here `A` is the uncut block
+for every Schwartz function $`u`, every conic cutoff $`\chi`, every frequency cutoff $`\varphi`, and
+all $`\varepsilon > 0` and $`R \ge \max 1 \varepsilon^{-1}`. Here $`A` is the uncut block
 
-`[[a(P₁ x, P₁ ξ) ⊗ 1, -(1 ⊗ b'(P₂ x, P₂ ξ))], [1 ⊗ b(P₂ x, P₂ ξ), a'(P₁ x, P₁ ξ) ⊗ 1]]`
+$`[[a(P_1 x, P_1 \xi) \otimes 1, -(1 \otimes b'(P_2 x, P_2 \xi))], [1 \otimes b(P_2 x, P_2 \xi), a'(P_1 x, P_1 \xi) \otimes 1]]`
 
-and `A_ε` is the block symbol `TauCeti.ClassicalSymbol.smallConeExternalProduct`. The Sobolev
-norms are the weighted `L²` norms of the Fourier transforms. So after localization in the position
-the difference of the quantizations of the uncut and the cut-off block is `O(ε ^ m)` in the operator
-norm `H^s → H^{s - m}`, uniformly in the cutoffs and in `R`; for `m > 0` the cut-off quantization
-converges to the uncut one as `ε → 0`. For operators of order `m = 1` and `s = 1` this is the bound
-`C ε` from `H¹` to `L²`. -/
+and $`A_{\varepsilon}` is the block symbol {name}`TauCeti.ClassicalSymbol.smallConeExternalProduct`.
+The Sobolev norms are the weighted $`L^2` norms of the Fourier transforms. So after localization in
+the position the difference of the quantizations of the uncut and the cut-off block is
+$`O(\varepsilon^m)` in the operator norm $`H^s \to H^{s - m}`, uniformly in the cutoffs and in $`R`;
+for $`m > 0` the cut-off quantization converges to the uncut one as $`\varepsilon \to 0`. For
+operators of order $`m = 1` and $`s = 1` this is the bound $`C \varepsilon` from $`H^1` to $`L^2`.
+-/
 theorem exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_smallConeExternalProduct_le
     (hm : 0 ≤ m) {ψ : CoordinateSpace N → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
     (s : ℝ) :

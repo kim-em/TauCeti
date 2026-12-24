@@ -11,117 +11,135 @@ import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Embedding
 import TauCeti.Analysis.Pseudodifferential.InteriorRegularity
 import TauCeti.Analysis.Pseudodifferential.ProperSupport.Besov
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior elliptic estimates for properly supported operators on distributions
 
-Let `a` be a scalar symbol of order `m` on `ℝⁿ` whose quantization has kernel supported within
-distance `R` of the diagonal (`TauCeti.Symbol.HasNearDiagonalKernel a R`), so that `Op(a)` acts on
-all distributions `T ∈ 𝓓'(ℝⁿ)` (`TauCeti.Symbol.quantizeDistribution`), and let `a` have a formal
-left parametrix `b`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `φ`, `ψ` and `χ` be test functions with `ψ = 1`
-near the support of `φ` and `χ = 1` on the closed `R`-neighbourhood of the support of `ψ`. This
-file proves the **interior elliptic estimate on distributions**: for `1 < p < ∞` and all real `r`
-and `s` there is a constant `C` with
+Let $`a` be a scalar symbol of order $`m` on $`\mathbb{R}^n` whose quantization has kernel supported
+within distance $`R` of the diagonal ({name}`TauCeti.Symbol.HasNearDiagonalKernel` of $`a` and
+$`R`), so that $`\operatorname{Op}(a)` acts on all distributions $`T \in \mathcal{D}'(\mathbb{R}^n)`
+({name}`TauCeti.Symbol.quantizeDistribution`), and let $`a` have a formal left parametrix $`b`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\varphi`, $`\psi` and $`\chi` be test
+functions with $`\psi = 1` near the support of $`\varphi` and $`\chi = 1` on the closed
+$`R`-neighbourhood of the support of $`\psi`. This file proves the *interior elliptic estimate on
+distributions*: for $`1 < p < \infty` and all real $`r` and $`s` there is a constant $`C` with
 
-`‖φ T‖_{H^{s + m,p}} ≤ C (‖ψ Op(a) T‖_{H^{s,p}} + ‖χ T‖_{H^{r,p}})`
+$`\|\varphi T\|_{H^{s + m,p}} \le C (\|\psi \operatorname{Op}(a) T\|_{H^{s,p}} + \|\chi T\|_{H^{r,p}})`
 
-for every distribution `T` with `χ T ∈ H^{r,p}` and `ψ Op(a) T ∈ H^{s,p}`
-(`exists_norm_le_of_toDistr_eq_cutoffTempered_quantizeDistribution` in the namespace
-`TauCeti.Symbol.HasNearDiagonalKernel`); under these hypotheses `φ T` does lie in `H^{s + m,p}`
-(`memSobolev_cutoffTempered_of_memSobolev_cutoffTempered_quantizeDistribution` in the same
-namespace). The constant depends on `a`, the cutoffs, `p`, `r` and `s`, not on `T`. The
-lower-order term is the `H^{r,p}` norm of `χ T` for any order `r` at which it is finite, and every
-cut-off distribution `χ T` lies in some `H^{r,p}`
-(`Distribution.exists_memSobolev_cutoffTempered_of_one_lt`). So `T` is an arbitrary
+for every distribution $`T` with $`\chi T \in H^{r,p}` and
+$`\psi \operatorname{Op}(a) T \in H^{s,p}`
+({forward (full := TauCeti.Symbol.HasNearDiagonalKernel.exists_norm_le_of_toDistr_eq_cutoffTempered_quantizeDistribution)}`exists_norm_le_of_toDistr_eq_cutoffTempered_quantizeDistribution`
+in the namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel`); under these hypotheses $`\varphi T`
+does lie in $`H^{s + m,p}`
+({forward (full := TauCeti.Symbol.HasNearDiagonalKernel.memSobolev_cutoffTempered_of_memSobolev_cutoffTempered_quantizeDistribution)}`memSobolev_cutoffTempered_of_memSobolev_cutoffTempered_quantizeDistribution`
+in the same namespace). The constant depends on $`a`, the cutoffs, $`p`, $`r` and $`s`, not on $`T`.
+The lower-order term is the $`H^{r,p}` norm of $`\chi T` for any order $`r` at which it is finite,
+and every cut-off distribution $`\chi T` lies in some $`H^{r,p}`
+({name}`Distribution.exists_memSobolev_cutoffTempered_of_one_lt`). So $`T` is an arbitrary
 distribution, with no a priori Sobolev regularity: this is the quantitative form of local elliptic
-regularity (`Distribution.IsLocallyMemSobolevAt.of_quantizeDistribution`). For `p = 2` it is the
-estimate on the Sobolev scale `H^s`.
+regularity
+({name (scope := "TauCeti.Analysis.Pseudodifferential.ProperSupport.BesselPotential")}`Distribution.IsLocallyMemSobolevAt.of_quantizeDistribution`).
+For $`p = 2` it is the estimate on the Sobolev scale $`H^s`.
 
-The estimate holds for **systems** as well
-(`exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution` in the namespace
-`TauCeti.Symbol.HasNearDiagonalKernel`). For a symbol `a` with values in `V →L[ℂ] W`, with `V` and
-`W` finite-dimensional complex inner product spaces, and a `V`-valued distribution `T`, the
-cut-off distributions are read in bases `(e_j)` of `V` and `(e'_k)` of `W` with dual bases
-`(c_j)` and `(c'_k)`: `u ∈ H^{r,p}(ℝⁿ; V)` has the coordinates `χ (c_j ∘ T)`,
-`f ∈ H^{s,p}(ℝⁿ; W)` the coordinates `ψ (c'_k ∘ Op(a) T)` and `v ∈ H^{s + m,p}(ℝⁿ; V)` the
-coordinates `φ (c_j ∘ T)`, and then `‖v‖ ≤ C (‖f‖ + ‖u‖)`. In a local frame an operator between
-vector bundles has such a symbol, so this is the interior estimate of an elliptic operator between
-bundles, read in a chart, on distributional sections. Every elliptic classical symbol has a formal
-left parametrix (`TauCeti.ClassicalSymbol.IsElliptic.exists_isAsymptoticSum_sharpTerm_left`),
-which gives the two estimates of the same names in the namespace
-`TauCeti.ClassicalSymbol.IsElliptic`.
+The estimate holds for *systems* as well
+({forward (full := TauCeti.Symbol.HasNearDiagonalKernel.exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution)}`exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`
+in the namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel`). For a symbol $`a` with values in the
+continuous $`\mathbb{C}`-linear maps from $`V` to $`W`, with $`V` and $`W` finite-dimensional
+complex inner product spaces, and a $`V`-valued distribution $`T`, the cut-off distributions are
+read in bases $`(e_j)` of $`V` and $`(e'_k)` of $`W` with dual bases $`(c_j)` and $`(c'_k)`:
+$`u \in H^{r,p}(\mathbb{R}^n; V)` has the coordinates $`\chi (c_j \circ T)`,
+$`f \in H^{s,p}(\mathbb{R}^n; W)` the coordinates $`\psi (c'_k \circ \operatorname{Op}(a) T)` and
+$`v \in H^{s + m,p}(\mathbb{R}^n; V)` the coordinates $`\varphi (c_j \circ T)`, and then
+$`\|v\| \le C (\|f\| + \|u\|)`. In a local frame an operator between vector bundles has such a
+symbol, so this is the interior estimate of an elliptic operator between bundles, read in a chart,
+on distributional sections. Every elliptic classical symbol has a formal left parametrix
+({name}`TauCeti.ClassicalSymbol.IsElliptic.exists_isAsymptoticSum_sharpTerm_left`), which gives the
+two estimates of the same names in the namespace {name}`TauCeti.ClassicalSymbol.IsElliptic`.
 
-The same estimate holds on the inhomogeneous **Besov scale** `B^s_{p,q}`, for all
-`1 ≤ p, q ≤ ∞` and a fixed Littlewood–Paley bump `β`: for all real `r` and `s` there is `C` with
+The same estimate holds on the inhomogeneous *Besov scale* $`B^s_{p,q}`, for all
+$`1 \le p, q \le \infty` and a fixed Littlewood–Paley bump $`\beta`: for all real $`r` and $`s`
+there is $`C` with
 
-`‖φ T‖_{B^{s + m}_{p,q}} ≤ C (‖ψ Op(a) T‖_{B^s_{p,q}} + ‖χ T‖_{B^r_{p,q}})`
+$`\|\varphi T\|_{B^{s + m}_{p,q}} \le C (\|\psi \operatorname{Op}(a) T\|_{B^s_{p,q}} + \|\chi T\|_{B^r_{p,q}})`
 
-for every scalar distribution `T` with `χ T ∈ B^r_{p,q}` and `ψ Op(a) T ∈ B^s_{p,q}`
-(`exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution` in the namespace
-`TauCeti.Symbol.HasNearDiagonalKernel`). Under the second hypothesis alone `φ T` lies in
-`B^{s + m}_{p,q}` (`memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution` in the
-same namespace, from `Distribution.IsLocallyMemBesovAt.of_quantizeDistribution`), and for `p > 1`
-every cut-off distribution `χ T` lies in some `B^r_{p,q}`
-(`Distribution.exists_memBesov_cutoffTempered`). For `p = q = ∞` this is the estimate on the
-Hölder–Zygmund scale `𝒞^s`, and at non-integer orders it is the **interior Schauder estimate**: for
-`0 < α < 1` and natural numbers `k`, `l` with `k + m = l`,
+for every scalar distribution $`T` with $`\chi T \in B^r_{p,q}` and
+$`\psi \operatorname{Op}(a) T \in B^s_{p,q}`
+({forward (full := TauCeti.Symbol.HasNearDiagonalKernel.exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution)}`exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution`
+in the namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel`). Under the second hypothesis alone
+$`\varphi T` lies in $`B^{s + m}_{p,q}`
+({forward (full := TauCeti.Symbol.HasNearDiagonalKernel.memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution)}`memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution`
+in the same namespace, from {name}`Distribution.IsLocallyMemBesovAt.of_quantizeDistribution`), and
+for $`p > 1` every cut-off distribution $`\chi T` lies in some $`B^r_{p,q}`
+({name}`Distribution.exists_memBesov_cutoffTempered`). For $`p = q = \infty` this is the estimate on
+the Hölder–Zygmund scale $`\mathcal{C}^s`, and at non-integer orders it is the *interior Schauder
+estimate*: for $`0 < \alpha < 1` and natural numbers $`k`, $`l` with $`k + m = l`,
 
-`‖φ T‖_{C^{l,α}} ≤ C (‖ψ Op(a) T‖_{C^{k,α}} + ‖χ T‖_{𝒞^r})`
+$`\|\varphi T\|_{C^{l,\alpha}} \le C (\|\psi \operatorname{Op}(a) T\|_{C^{k,\alpha}} + \|\chi T\|_{\mathcal{C}^r})`
 
-for every distribution `T` such that `ψ Op(a) T` and `φ T` are bounded Hölder functions of these
-classes (`TauCeti.CkHolderSpace`) and `χ T ∈ 𝒞^r`
-(`exists_norm_ckHolderSpace_le_of_toLpTop_eq_cutoffTempered_quantizeDistribution` in the same
-namespace), since `𝒞^{k + α}` is the space of such functions
-(`TauCeti.BesovSpace.ckHolderSpaceEquiv`). Both estimates hold for elliptic classical symbols, in
-the namespace `TauCeti.ClassicalSymbol.IsElliptic`.
+for every distribution $`T` such that $`\psi \operatorname{Op}(a) T` and $`\varphi T` are bounded
+Hölder functions of these classes ({name}`TauCeti.CkHolderSpace`) and $`\chi T \in \mathcal{C}^r`
+({forward_lean (ns := TauCeti.ClassicalSymbol.IsElliptic)}`exists_norm_ckHolderSpace_le_of_toLpTop_eq_cutoffTempered_quantizeDistribution`
+in the same namespace), since $`\mathcal{C}^{k + \alpha}` is the space of such functions
+({name}`TauCeti.BesovSpace.ckHolderSpaceEquiv`). Both estimates hold for elliptic classical symbols,
+in the namespace {name}`TauCeti.ClassicalSymbol.IsElliptic`.
 
-The Besov and Schauder estimates hold for **systems** as well, read in coordinates as on the
-`H^{s,p}` scale
-(`exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution` and
-`exists_norm_ckHolderSpace_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution` in the
-namespace `TauCeti.Symbol.HasNearDiagonalKernel`): for a symbol `a` with values in `V →L[ℂ] W` and a
-`V`-valued distribution `T`, if `u ∈ B^r_{p,q}(ℝⁿ; V)` has the coordinates `χ (c_j ∘ T)`,
-`f ∈ B^s_{p,q}(ℝⁿ; W)` the coordinates `ψ (c'_k ∘ Op(a) T)` and `v ∈ B^{s + m}_{p,q}(ℝⁿ; V)` the
-coordinates `φ (c_j ∘ T)`, then `‖v‖ ≤ C (‖f‖ + ‖u‖)`, and likewise for bounded Hölder maps
-`f : ℝⁿ → W` of class `C^{k,α}` and `v : ℝⁿ → V` of class `C^{l,α}`. In a local frame these are the
-interior Besov and Schauder estimates of an elliptic operator between vector bundles, read in a
-chart, on distributional sections. The scalar estimates are their case `V = W = ℂ`, and all of
-them hold for elliptic classical symbols, under the same names in the namespace
-`TauCeti.ClassicalSymbol.IsElliptic`.
+The Besov and Schauder estimates hold for *systems* as well, read in coordinates as on the
+$`H^{s,p}` scale
+({forward (full := TauCeti.Symbol.HasNearDiagonalKernel.exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution)}`exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`
+and
+{forward (full := TauCeti.Symbol.HasNearDiagonalKernel.exists_norm_ckHolderSpace_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution)}`exists_norm_ckHolderSpace_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`
+in the namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel`): for a symbol $`a` with values in the
+continuous $`\mathbb{C}`-linear maps from $`V` to $`W` and a $`V`-valued distribution $`T`, if
+$`u \in B^r_{p,q}(\mathbb{R}^n; V)` has the coordinates $`\chi (c_j \circ T)`,
+$`f \in B^s_{p,q}(\mathbb{R}^n; W)` the coordinates $`\psi (c'_k \circ \operatorname{Op}(a) T)` and
+$`v \in B^{s + m}_{p,q}(\mathbb{R}^n; V)` the coordinates $`\varphi (c_j \circ T)`, then
+$`\|v\| \le C (\|f\| + \|u\|)`, and likewise for bounded Hölder maps $`f : \mathbb{R}^n \to W` of
+class $`C^{k,\alpha}` and $`v : \mathbb{R}^n \to V` of class $`C^{l,\alpha}`. In a local frame these
+are the interior Besov and Schauder estimates of an elliptic operator between vector bundles, read
+in a chart, on distributional sections. The scalar estimates are their case $`V = W = \mathbb{C}`,
+and all of them hold for elliptic classical symbols, under the same names in the namespace
+{name}`TauCeti.ClassicalSymbol.IsElliptic`.
 
 ## The argument
 
 The cutoffs reduce the estimate to the interior estimate on the Bessel-potential spaces
-(`TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`), whose lower-order term may have any
-order `r`. The localized symbol `ψ a` has compact spatial support and agrees with `a` near the
-support of `φ`, and on the tempered distribution `χ T`
+({name}`TauCeti.Symbol.exists_norm_le_of_toDistr_eq_smulLeftCLM`), whose lower-order term may have
+any order $`r`. The localized symbol $`\psi a` has compact spatial support and agrees with $`a` near
+the support of $`\varphi`, and on the tempered distribution $`\chi T`
 
-`Op(ψ a) (χ T) = ψ Op(a) T` (`TauCeti.Symbol.quantizeTempered_cutoffTempered`),
-`φ (χ T) = φ T` (`Distribution.smulLeftCLM_cutoffTempered`),
+$`\operatorname{Op}(\psi a) (\chi T) = \psi \operatorname{Op}(a) T`
+({name}`TauCeti.Symbol.quantizeTempered_cutoffTempered`), $`\varphi (\chi T) = \varphi T`
+({name}`Distribution.smulLeftCLM_cutoffTempered`),
 
-since `Op(a)` is properly supported. So `u = χ T ∈ H^{r,p}` has `Op(ψ a) u = f` and `φ u = v`. For
-systems the first identity holds coordinate by coordinate: the component of `Op(ψ a) u` along a
-functional `ℓ` on `W` is a sum of scalar quantizations of the entries of `ψ a`
-(`TauCeti.Symbol.postcomp_toDistr_quantizeUniformBesselPotentialSpace`), the `H^{s,p}` form of
-`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`, so it is `ψ (ℓ ∘ Op(a) T)`
-(`TauCeti.Symbol.toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft`).
+since $`\operatorname{Op}(a)` is properly supported. So $`u = \chi T \in H^{r,p}` has
+$`\operatorname{Op}(\psi a) u = f` and $`\varphi u = v`. For systems the first identity holds
+coordinate by coordinate: the component of $`\operatorname{Op}(\psi a) u` along a functional
+$`\mathcal{l}` on $`W` is a sum of scalar quantizations of the entries of $`\psi a`
+({name}`TauCeti.Symbol.postcomp_toDistr_quantizeUniformBesselPotentialSpace`), the $`H^{s,p}` form
+of {name}`TauCeti.Symbol.postcomp_toDistr_quantizeSobolev`, so it is
+$`\psi (\mathcal{l} \circ \operatorname{Op}(a) T)`
+({name}`TauCeti.Symbol.toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft`).
 
-The same reduction gives the Besov estimate from the interior estimate for systems on Besov
-spaces (`TauCeti.Symbol.exists_norm_besov_le_of_toDistr_eq_quantizeSobolev`), applied to an element
-`w` of some `H^t(ℝⁿ; V)` with the coordinates `χ (c_j ∘ T)`
-(`Distribution.exists_toDistr_postcomp_coord_eq_cutoffTempered`): its constant does not depend on
-`t`, which depends on `T`. The Schauder estimate reads
-`ψ Op(a) T` in `𝒞^{k + α}` and `φ T` in `𝒞^{l + α} = 𝒞^{k + α + m}` through the bounded maps
-`TauCeti.BesovSpace.ofCkHolderSpace` and `TauCeti.BesovSpace.toCkHolderSpace`.
+The same reduction gives the Besov estimate from the interior estimate for systems on Besov spaces
+({name}`TauCeti.Symbol.exists_norm_besov_le_of_toDistr_eq_quantizeSobolev`), applied to an element
+$`w` of some $`H^t(\mathbb{R}^n; V)` with the coordinates $`\chi (c_j \circ T)`
+({name}`Distribution.exists_toDistr_postcomp_coord_eq_cutoffTempered`): its constant does not depend
+on $`t`, which depends on $`T`. The Schauder estimate reads $`\psi \operatorname{Op}(a) T` in
+$`\mathcal{C}^{k + \alpha}` and $`\varphi T` in
+$`\mathcal{C}^{l + \alpha} = \mathcal{C}^{k + \alpha + m}` through the bounded maps
+{name}`TauCeti.BesovSpace.ofCkHolderSpace` and {name}`TauCeti.BesovSpace.toCkHolderSpace`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.6)–(4.11) (local elliptic regularity and the interior estimate by the parametrix),
-  and Lecture II, (3.1)–(3.8) (the `H^{s,p}` estimates).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+  and Lecture II, (3.1)–(3.8) (the $`H^{s,p}` estimates).
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (3.32)–(3.34) (pseudodifferential operators on the Zygmund spaces).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -138,11 +156,13 @@ variable {n : ℕ} {m R : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-! ### Regularity -/
 
-/-- **Interior elliptic regularity on distributions, with cutoffs.** Let `1 < p < ∞`, let `Op(a)`
-have order `m` and kernel supported within distance `R` of the diagonal, and let `a` have a formal
-left parametrix `b`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near the support of the test function
-`φ`, and `χ = 1` on the closed `R`-neighbourhood of the support of `ψ`. If `χ T ∈ H^{r,p}` and
-`ψ Op(a) T ∈ H^{s,p}` for a distribution `T`, then `φ T ∈ H^{s + m,p}`. -/
+/-- *Interior elliptic regularity on distributions, with cutoffs.* Let $`1 < p < \infty`, let
+$`\operatorname{Op}(a)` have order {lean}`m` and kernel supported within distance {lean}`R` of the
+diagonal, and let {lean}`a` have a formal left parametrix {lean}`b`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\psi = 1` near the support of the test
+function {lean}`φ`, and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the support of
+{lean}`ψ`. If $`\chi T \in H^{r,p}` and $`\psi \operatorname{Op}(a) T \in H^{s,p}` for a
+distribution {lean}`T`, then $`\varphi T \in H^{s + m,p}`. -/
 theorem memSobolev_cutoffTempered_of_memSobolev_cutoffTempered_quantizeDistribution
     {a : Symbol n ℂ ℂ m} (ha : a.HasNearDiagonalKernel R) {b : Symbol n ℂ ℂ (-m)}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -168,17 +188,20 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {ι κ : Type*}
   {a : Symbol n V W m} {b : Symbol n W V (-m)}
 
-/-- **Interior elliptic estimate for systems on distributions.** Let `1 < p < ∞`, let `a` be a
-symbol of order `m` with values in `V →L[ℂ] W`, for finite-dimensional complex inner product spaces
-`V` and `W`, whose quantization has kernel supported within distance `R` of the diagonal, and let
-`a` have a formal left parametrix `b`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near the support of
-the test function `φ`, and `χ = 1` on the closed `R`-neighbourhood of the support of `ψ`, and let
-`(c_j)` and `(c'_k)` be the coordinate functionals of bases of `V` and `W`. For all real `r` and
-`s` there is a constant `C` such that for every `V`-valued distribution `T`, if `u ∈ H^{r,p}(ℝⁿ; V)`
-has the coordinates `χ (c_j ∘ T)`, `f ∈ H^{s,p}(ℝⁿ; W)` has the coordinates
-`ψ (c'_k ∘ Op(a) T)` and `v ∈ H^{s + m,p}(ℝⁿ; V)` has the coordinates `φ (c_j ∘ T)`, then
+/-- *Interior elliptic estimate for systems on distributions.* Let $`1 < p < \infty`, let {lean}`a`
+be a symbol of order {lean}`m` with values in {lean}`V →L[ℂ] W`, for finite-dimensional complex
+inner product spaces {lean}`V` and {lean}`W`, whose quantization has kernel supported within
+distance {lean}`R` of the diagonal, and let {lean}`a` have a formal left parametrix {lean}`b`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\psi = 1` near the support of the test
+function {lean}`φ`, and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the support of
+{lean}`ψ`, and let $`(c_j)` and $`(c'_k)` be the coordinate functionals of bases of {lean}`V` and
+{lean}`W`. For all real {lean}`r` and {lean}`s` there is a constant $`C` such that for every
+{lean}`V`-valued distribution $`T`, if $`u \in H^{r,p}(\mathbb{R}^n; V)` has the coordinates
+$`\chi (c_j \circ T)`, $`f \in H^{s,p}(\mathbb{R}^n; W)` has the coordinates
+$`\psi (c'_k \circ \operatorname{Op}(a) T)` and $`v \in H^{s + m,p}(\mathbb{R}^n; V)` has the
+coordinates $`\varphi (c_j \circ T)`, then
 
-`‖v‖ ≤ C (‖f‖ + ‖u‖)`. -/
+$`\|v\| \le C (\|f\| + \|u\|)`. -/
 theorem exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution
     (ha : a.HasNearDiagonalKernel R) (bV : Module.Basis ι ℂ V) (bW : Module.Basis κ ℂ W)
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -212,21 +235,23 @@ theorem exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution
 
 end Vector
 
-/-- **Interior elliptic estimate on distributions.** Let `1 < p < ∞`, let `Op(a)` have order `m`
-and kernel supported within distance `R` of the diagonal, and let `a` have a formal left parametrix
-`b`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near the support of the test function `φ`, and `χ = 1`
-on the closed `R`-neighbourhood of the support of `ψ`. For all real `r` and `s` there is a constant
-`C` with
+/-- *Interior elliptic estimate on distributions.* Let $`1 < p < \infty`, let
+$`\operatorname{Op}(a)` have order {lean}`m` and kernel supported within distance {lean}`R` of the
+diagonal, and let {lean}`a` have a formal left parametrix {lean}`b`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\psi = 1` near the support of the test
+function {lean}`φ`, and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the support of
+{lean}`ψ`. For all real {lean}`r` and {lean}`s` there is a constant $`C` with
 
-`‖φ T‖_{H^{s + m,p}} ≤ C (‖ψ Op(a) T‖_{H^{s,p}} + ‖χ T‖_{H^{r,p}})`
+$`\|\varphi T\|_{H^{s + m,p}} \le C (\|\psi \operatorname{Op}(a) T\|_{H^{s,p}} + \|\chi T\|_{H^{r,p}})`
 
-for every distribution `T` with `χ T ∈ H^{r,p}` and `ψ Op(a) T ∈ H^{s,p}`. Here `u`, `f` and `v`
-are the elements of `H^{r,p}`, `H^{s,p}` and `H^{s + m,p}` with the tempered distributions `χ T`,
-`ψ Op(a) T` and `φ T`; the last exists by
-`memSobolev_cutoffTempered_of_memSobolev_cutoffTempered_quantizeDistribution`. This is the scalar
-case of the estimate for systems,
-`exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`, both in the namespace
-`TauCeti.Symbol.HasNearDiagonalKernel`. -/
+for every distribution $`T` with $`\chi T \in H^{r,p}` and
+$`\psi \operatorname{Op}(a) T \in H^{s,p}`. Here $`u`, $`f` and $`v` are the elements of $`H^{r,p}`,
+$`H^{s,p}` and $`H^{s + m,p}` with the tempered distributions $`\chi T`,
+$`\psi \operatorname{Op}(a) T` and $`\varphi T`; the last exists by
+{name}`memSobolev_cutoffTempered_of_memSobolev_cutoffTempered_quantizeDistribution`. This is the
+scalar case of the estimate for systems,
+{name}`exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`, both in the
+namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel`. -/
 theorem exists_norm_le_of_toDistr_eq_cutoffTempered_quantizeDistribution {a : Symbol n ℂ ℂ m}
     (ha : a.HasNearDiagonalKernel R) {b : Symbol n ℂ ℂ (-m)}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -260,17 +285,20 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {ι κ : Type*}
   {a : Symbol n V W m} {b : Symbol n W V (-m)}
 
-/-- **Interior elliptic estimate for systems on distributions in Besov spaces.** Let
-`1 ≤ p, q ≤ ∞`, let `a` be a symbol of order `m` with values in `V →L[ℂ] W`, for
-finite-dimensional complex inner product spaces `V` and `W`, whose quantization has kernel
-supported within distance `R` of the diagonal, and let `a` have a formal left parametrix `b`,
-`1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near the support of the test function `φ`, and `χ = 1` on
-the closed `R`-neighbourhood of the support of `ψ`, and let `(c_j)` and `(c'_k)` be the coordinate
-functionals of bases of `V` and `W`. For all real `r` and `s` there is a constant `C` such that for
-every `V`-valued distribution `T`, if `u ∈ B^r_{p,q}(ℝⁿ; V)` has the coordinates `χ (c_j ∘ T)`,
-`f ∈ B^s_{p,q}(ℝⁿ; W)` has the coordinates `ψ (c'_k ∘ Op(a) T)` and `v ∈ B^{s + m}_{p,q}(ℝⁿ; V)`
-has the coordinates `φ (c_j ∘ T)`, then `‖v‖ ≤ C (‖f‖ + ‖u‖)`. For `p = q = ∞` this is the
-estimate on the Hölder–Zygmund scale. -/
+/-- *Interior elliptic estimate for systems on distributions in Besov spaces.* Let
+$`1 \le p, q \le \infty`, let {lean}`a` be a symbol of order {lean}`m` with values in
+{lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces {lean}`V` and {lean}`W`,
+whose quantization has kernel supported within distance {lean}`R` of the diagonal, and let {lean}`a`
+have a formal left parametrix {lean}`b`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let
+$`\psi = 1` near the support of the test function {lean}`φ`, and $`\chi = 1` on the closed
+{lean}`R`-neighbourhood of the support of {lean}`ψ`, and let $`(c_j)` and $`(c'_k)` be the
+coordinate functionals of bases of {lean}`V` and {lean}`W`. For all real {lean}`r` and {lean}`s`
+there is a constant $`C` such that for every {lean}`V`-valued distribution $`T`, if
+$`u \in B^r_{p,q}(\mathbb{R}^n; V)` has the coordinates $`\chi (c_j \circ T)`,
+$`f \in B^s_{p,q}(\mathbb{R}^n; W)` has the coordinates $`\psi (c'_k \circ \operatorname{Op}(a) T)`
+and $`v \in B^{s + m}_{p,q}(\mathbb{R}^n; V)` has the coordinates $`\varphi (c_j \circ T)`, then
+$`\|v\| \le C (\|f\| + \|u\|)`. For $`p = q = \infty` this is the estimate on the Hölder–Zygmund
+scale. -/
 theorem exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution
     (ha : a.HasNearDiagonalKernel R) (bV : Module.Basis ι ℂ V) (bW : Module.Basis κ ℂ W)
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -307,18 +335,22 @@ theorem exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistri
       postcomp_smulLeftCLM_toDistr bV T (forall_mem_tsupport_eq_one_of_cthickening
         (fun y ↦ hψ.self_of_nhdsSet y) hχ) w hw]
 
-/-- **Interior Schauder estimate for systems on distributions.** Let `a` be a symbol of order `m`
-with values in `V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, whose
-quantization has kernel supported within distance `R` of the diagonal, and let `a` have a formal
-left parametrix `b`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near the support of the test function
-`φ`, and `χ = 1` on the closed `R`-neighbourhood of the support of `ψ`, and let `(c_j)` and `(c'_i)`
-be the coordinate functionals of bases of `V` and `W`. Let `0 < α < 1` and let `k` and `l` be
-natural numbers with `k + m = l`. For every real `r` there is a constant `C` with
-`‖v‖_{C^{l,α}} ≤ C (‖f‖_{C^{k,α}} + ‖u‖_{𝒞^r})` for every `V`-valued distribution `T`, every
-`u ∈ 𝒞^r(ℝⁿ; V) = B^r_{∞,∞}(ℝⁿ; V)` with the coordinates `χ (c_j ∘ T)`, every bounded `C^k` map
-`f : ℝⁿ → W` with bounded derivatives through order `k` and `α`-Hölder `k`-th derivative whose
-coordinates are `ψ (c'_i ∘ Op(a) T)`, and every such map `v : ℝⁿ → V` of class `C^{l,α}` whose
-coordinates are `φ (c_j ∘ T)`. -/
+/-- *Interior Schauder estimate for systems on distributions.* Let {lean}`a` be a symbol of order
+{lean}`m` with values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces
+{lean}`V` and {lean}`W`, whose quantization has kernel supported within distance {lean}`R` of the
+diagonal, and let {lean}`a` have a formal left parametrix {lean}`b`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\psi = 1` near the support of the test
+function {lean}`φ`, and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the support of
+{lean}`ψ`, and let $`(c_j)` and $`(c'_i)` be the coordinate functionals of bases of {lean}`V` and
+{lean}`W`. Let $`0 < \alpha < 1` and let {lean}`k` and {lean}`l` be natural numbers with
+$`k + m = l`. For every real {lean}`r` there is a constant $`C` with
+$`\|v\|_{C^{l,\alpha}} \le C (\|f\|_{C^{k,\alpha}} + \|u\|_{\mathcal{C}^r})` for every
+{lean}`V`-valued distribution $`T`, every
+$`u \in \mathcal{C}^r(\mathbb{R}^n; V) = B^r_{\infty,\infty}(\mathbb{R}^n; V)` with the coordinates
+$`\chi (c_j \circ T)`, every bounded $`C^k` map $`f : \mathbb{R}^n \to W` with bounded derivatives
+through order {lean}`k` and {lean}`α`-Hölder {lean}`k`-th derivative whose coordinates are
+$`\psi (c'_i \circ \operatorname{Op}(a) T)`, and every such map $`v : \mathbb{R}^n \to V` of class
+$`C^{l,\alpha}` whose coordinates are $`\varphi (c_j \circ T)`. -/
 theorem exists_norm_ckHolderSpace_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution
     (ha : a.HasNearDiagonalKernel R) (bV : Module.Basis ι ℂ V) (bW : Module.Basis κ ℂ W)
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -372,11 +404,12 @@ end Vector
 
 variable {a : Symbol n ℂ ℂ m} {b : Symbol n ℂ ℂ (-m)}
 
-/-- **Interior elliptic regularity on distributions in Besov spaces, with cutoffs.** Let
-`1 ≤ p, q ≤ ∞`, let `Op(a)` have order `m` and kernel supported within distance `R` of the
-diagonal, and let `a` have a formal left parametrix `b`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near
-the support of the test function `φ`. If `ψ Op(a) T ∈ B^s_{p,q}` for a distribution `T`, then
-`φ T ∈ B^{s + m}_{p,q}`. No a priori regularity of `T` is assumed. -/
+/-- *Interior elliptic regularity on distributions in Besov spaces, with cutoffs.* Let
+$`1 \le p, q \le \infty`, let $`\operatorname{Op}(a)` have order {lean}`m` and kernel supported
+within distance {lean}`R` of the diagonal, and let {lean}`a` have a formal left parametrix
+{lean}`b`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\psi = 1` near the support of
+the test function {lean}`φ`. If $`\psi \operatorname{Op}(a) T \in B^s_{p,q}` for a distribution
+{lean}`T`, then $`\varphi T \in B^{s + m}_{p,q}`. No a priori regularity of {lean}`T` is assumed. -/
 theorem memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution
     (ha : a.HasNearDiagonalKernel R)
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -388,21 +421,24 @@ theorem memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution
     (isLocallyMemBesovAt_iff_exists_memBesov_cutoffTempered.2
       ⟨ψ, hψ.filter_mono (nhds_le_nhdsSet hy), hPT⟩).of_quantizeDistribution ha hab
 
-/-- **Interior elliptic estimate on distributions in Besov spaces.** Let `1 ≤ p, q ≤ ∞`, let `Op(a)`
-have order `m` and kernel supported within distance `R` of the diagonal, and let `a` have a formal
-left parametrix `b`, `1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near the support of the test function
-`φ`, and `χ = 1` on the closed `R`-neighbourhood of the support of `ψ`. For all real `r` and `s`
-there is a constant `C` with
+/-- *Interior elliptic estimate on distributions in Besov spaces.* Let $`1 \le p, q \le \infty`, let
+$`\operatorname{Op}(a)` have order {lean}`m` and kernel supported within distance {lean}`R` of the
+diagonal, and let {lean}`a` have a formal left parametrix {lean}`b`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\psi = 1` near the support of the test
+function {lean}`φ`, and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the support of
+{lean}`ψ`. For all real {lean}`r` and {lean}`s` there is a constant $`C` with
 
-`‖φ T‖_{B^{s + m}_{p,q}} ≤ C (‖ψ Op(a) T‖_{B^s_{p,q}} + ‖χ T‖_{B^r_{p,q}})`
+$`\|\varphi T\|_{B^{s + m}_{p,q}} \le C (\|\psi \operatorname{Op}(a) T\|_{B^s_{p,q}} + \|\chi T\|_{B^r_{p,q}})`
 
-for every distribution `T` with `χ T ∈ B^r_{p,q}` and `ψ Op(a) T ∈ B^s_{p,q}`. Here `u`, `f` and
-`v` are the elements of `B^r_{p,q}`, `B^s_{p,q}` and `B^{s + m}_{p,q}` with the tempered
-distributions `χ T`, `ψ Op(a) T` and `φ T`; the last exists by
-`memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution`. For `p = q = ∞` this is
-the estimate on the Hölder–Zygmund scale. This is the scalar case of the estimate for systems,
-`exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`, both in the
-namespace `TauCeti.Symbol.HasNearDiagonalKernel`. -/
+for every distribution $`T` with $`\chi T \in B^r_{p,q}` and
+$`\psi \operatorname{Op}(a) T \in B^s_{p,q}`. Here $`u`, $`f` and $`v` are the elements of
+$`B^r_{p,q}`, $`B^s_{p,q}` and $`B^{s + m}_{p,q}` with the tempered distributions $`\chi T`,
+$`\psi \operatorname{Op}(a) T` and $`\varphi T`; the last exists by
+{name}`memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution`. For
+$`p = q = \infty` this is the estimate on the Hölder–Zygmund scale. This is the scalar case of the
+estimate for systems,
+{name}`exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`, both in the
+namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel`. -/
 theorem exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution
     (ha : a.HasNearDiagonalKernel R)
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -424,23 +460,26 @@ theorem exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution
       LinearMap.toContinuousLinearMap_coe, BesovSpace.postcomp_id,
       ContinuousLinearMap.id_apply, mapCLM_restrictScalars_eq_smul, one_smul]
 
-/-- **Interior Schauder estimate on distributions.** Let `Op(a)` have order `m` and kernel
-supported within distance `R` of the diagonal, and let `a` have a formal left parametrix `b`,
-`1 ∼ ∑ₖ sharpTerm b a k`. Let `ψ = 1` near the support of the test function `φ`, and `χ = 1` on the
-closed `R`-neighbourhood of the support of `ψ`. Let `0 < α < 1` and let `k` and `l` be natural
-numbers with `k + m = l`. For every real `r` there is a constant `C` with
+/-- *Interior Schauder estimate on distributions.* Let $`\operatorname{Op}(a)` have order {lean}`m`
+and kernel supported within distance {lean}`R` of the diagonal, and let {lean}`a` have a formal left
+parametrix {lean}`b`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Let $`\psi = 1` near the
+support of the test function {lean}`φ`, and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the
+support of {lean}`ψ`. Let $`0 < \alpha < 1` and let {lean}`k` and {lean}`l` be natural numbers with
+$`k + m = l`. For every real {lean}`r` there is a constant $`C` with
 
-`‖φ T‖_{C^{l,α}} ≤ C (‖ψ Op(a) T‖_{C^{k,α}} + ‖χ T‖_{𝒞^r})`
+$`\|\varphi T\|_{C^{l,\alpha}} \le C (\|\psi \operatorname{Op}(a) T\|_{C^{k,\alpha}} + \|\chi T\|_{\mathcal{C}^r})`
 
-for every distribution `T` such that `χ T` lies in the Hölder–Zygmund space `𝒞^r = B^r_{∞,∞}`,
-`ψ Op(a) T` is (the distribution of) a bounded `C^k` function `f` with bounded derivatives through
-order `k` and `α`-Hölder `k`-th derivative, and `φ T` is such a function `v` of class `C^{l,α}`.
-Given `f`, such a `v` exists, since `φ T ∈ 𝒞^{l + α}`
-(`memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution`) and `𝒞^{l + α}` is the
-space of these functions (`TauCeti.BesovSpace.ckHolderSpaceEquiv`). This is the scalar case of the
-estimate for systems,
-`exists_norm_ckHolderSpace_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`, both in
-the namespace `TauCeti.Symbol.HasNearDiagonalKernel`. -/
+for every distribution $`T` such that $`\chi T` lies in the Hölder–Zygmund space
+$`\mathcal{C}^r = B^r_{\infty,\infty}`, $`\psi \operatorname{Op}(a) T` is (the distribution of) a
+bounded $`C^k` function $`f` with bounded derivatives through order {lean}`k` and {lean}`α`-Hölder
+{lean}`k`-th derivative, and $`\varphi T` is such a function $`v` of class $`C^{l,\alpha}`. Given
+$`f`, such a $`v` exists, since $`\varphi T \in \mathcal{C}^{l + \alpha}`
+({name}`memBesov_cutoffTempered_of_memBesov_cutoffTempered_quantizeDistribution`) and
+$`\mathcal{C}^{l + \alpha}` is the space of these functions
+({name}`TauCeti.BesovSpace.ckHolderSpaceEquiv`). This is the scalar case of the estimate for
+systems,
+{name}`exists_norm_ckHolderSpace_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution`, both
+in the namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel`. -/
 theorem exists_norm_ckHolderSpace_le_of_toLpTop_eq_cutoffTempered_quantizeDistribution
     (ha : a.HasNearDiagonalKernel R)
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -474,12 +513,13 @@ namespace TauCeti.ClassicalSymbol.IsElliptic
 variable {n : ℕ} {m R : ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {φ ψ χ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)}
 
-/-- **Interior elliptic estimate on distributions for elliptic classical symbols.** If the
-classical symbol `a` of order `m` is elliptic and `Op(a)` has kernel supported within distance `R`
-of the diagonal, then for `1 < p < ∞`, `ψ = 1` near the support of `φ` and `χ = 1` on the closed
-`R`-neighbourhood of the support of `ψ`,
-`‖φ T‖_{H^{s + m,p}} ≤ C (‖ψ Op(a) T‖_{H^{s,p}} + ‖χ T‖_{H^{r,p}})` for every distribution `T`,
-by the estimate of the same name in the namespace `TauCeti.Symbol.HasNearDiagonalKernel`. -/
+/-- *Interior elliptic estimate on distributions for elliptic classical symbols.* If the classical
+symbol {lean}`a` of order {lean}`m` is elliptic and $`\operatorname{Op}(a)` has kernel supported
+within distance {lean}`R` of the diagonal, then for $`1 < p < \infty`, $`\psi = 1` near the support
+of {lean}`φ` and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the support of {lean}`ψ`,
+$`\|\varphi T\|_{H^{s + m,p}} \le C (\|\psi \operatorname{Op}(a) T\|_{H^{s,p}} + \|\chi T\|_{H^{r,p}})`
+for every distribution $`T`, by the estimate of the same name in the namespace
+{name}`TauCeti.Symbol.HasNearDiagonalKernel`. -/
 theorem exists_norm_le_of_toDistr_eq_cutoffTempered_quantizeDistribution
     {a : ClassicalSymbol n ℂ ℂ m} (hell : a.IsElliptic) (ha : a.toSymbol.HasNearDiagonalKernel R)
     (hψ : ∀ᶠ y in 𝓝ˢ (tsupport φ), ψ y = 1) (hχ : ∀ y ∈ cthickening R (tsupport ψ), χ y = 1)
@@ -493,11 +533,11 @@ theorem exists_norm_le_of_toDistr_eq_cutoffTempered_quantizeDistribution
   let ⟨_, hab⟩ := hell.exists_isAsymptoticSum_sharpTerm_left
   ha.exists_norm_le_of_toDistr_eq_cutoffTempered_quantizeDistribution hab hψ hχ hp hp_top r s
 
-/-- **Interior elliptic estimate for elliptic classical systems on distributions.** If the
-matrix-valued classical symbol `a` of order `m` is elliptic and `Op(a)` has kernel supported within
-distance `R` of the diagonal, the estimate of the same name in the namespace
-`TauCeti.Symbol.HasNearDiagonalKernel` holds for every `V`-valued distribution `T`, read in
-coordinates of bases of `V` and `W`. -/
+/-- *Interior elliptic estimate for elliptic classical systems on distributions.* If the
+matrix-valued classical symbol {lean}`a` of order {lean}`m` is elliptic and $`\operatorname{Op}(a)`
+has kernel supported within distance {lean}`R` of the diagonal, the estimate of the same name in the
+namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel` holds for every {lean}`V`-valued distribution
+$`T`, read in coordinates of bases of {lean}`V` and {lean}`W`. -/
 theorem exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {ι κ : Type*} {a : ClassicalSymbol n V W m}
@@ -522,12 +562,14 @@ theorem exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution
   ha.exists_norm_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution bV bW hab hψ hχ hp
     hp_top r s
 
-/-- **Interior elliptic estimate on distributions in Besov spaces for elliptic classical
-symbols.** If the classical symbol `a` of order `m` is elliptic and `Op(a)` has kernel supported
-within distance `R` of the diagonal, then for `1 ≤ p, q ≤ ∞`, `ψ = 1` near the support of `φ` and
-`χ = 1` on the closed `R`-neighbourhood of the support of `ψ`,
-`‖φ T‖_{B^{s + m}_{p,q}} ≤ C (‖ψ Op(a) T‖_{B^s_{p,q}} + ‖χ T‖_{B^r_{p,q}})` for every distribution
-`T`, by the estimate of the same name in the namespace `TauCeti.Symbol.HasNearDiagonalKernel`. -/
+/-- *Interior elliptic estimate on distributions in Besov spaces for elliptic classical symbols.* If
+the classical symbol {lean}`a` of order {lean}`m` is elliptic and $`\operatorname{Op}(a)` has kernel
+supported within distance {lean}`R` of the diagonal, then for $`1 \le p, q \le \infty`, $`\psi = 1`
+near the support of {lean}`φ` and $`\chi = 1` on the closed {lean}`R`-neighbourhood of the support
+of {lean}`ψ`,
+$`\|\varphi T\|_{B^{s + m}_{p,q}} \le C (\|\psi \operatorname{Op}(a) T\|_{B^s_{p,q}} + \|\chi T\|_{B^r_{p,q}})`
+for every distribution $`T`, by the estimate of the same name in the namespace
+{name}`TauCeti.Symbol.HasNearDiagonalKernel`. -/
 theorem exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution
     {β : ContDiffBump (0 : CoordinateSpace n)} {q : ℝ≥0∞} [Fact (1 ≤ q)]
     {a : ClassicalSymbol n ℂ ℂ m} (hell : a.IsElliptic) (ha : a.toSymbol.HasNearDiagonalKernel R)
@@ -542,12 +584,14 @@ theorem exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution
   let ⟨_, hab⟩ := hell.exists_isAsymptoticSum_sharpTerm_left
   ha.exists_norm_besov_le_of_toDistr_eq_cutoffTempered_quantizeDistribution hab hψ hχ r s
 
-/-- **Interior Schauder estimate on distributions for elliptic classical symbols.** If the
-classical symbol `a` of order `m` is elliptic and `Op(a)` has kernel supported within distance `R`
-of the diagonal, then for `ψ = 1` near the support of `φ`, `χ = 1` on the closed
-`R`-neighbourhood of the support of `ψ`, `0 < α < 1` and natural numbers `k`, `l` with
-`k + m = l`, `‖φ T‖_{C^{l,α}} ≤ C (‖ψ Op(a) T‖_{C^{k,α}} + ‖χ T‖_{𝒞^r})` for every distribution
-`T`, by the estimate of the same name in the namespace `TauCeti.Symbol.HasNearDiagonalKernel`. -/
+/-- *Interior Schauder estimate on distributions for elliptic classical symbols.* If the classical
+symbol {lean}`a` of order {lean}`m` is elliptic and $`\operatorname{Op}(a)` has kernel supported
+within distance {lean}`R` of the diagonal, then for $`\psi = 1` near the support of {lean}`φ`,
+$`\chi = 1` on the closed {lean}`R`-neighbourhood of the support of {lean}`ψ`, $`0 < \alpha < 1` and
+natural numbers {lean}`k`, {lean}`l` with $`k + m = l`,
+$`\|\varphi T\|_{C^{l,\alpha}} \le C (\|\psi \operatorname{Op}(a) T\|_{C^{k,\alpha}} + \|\chi T\|_{\mathcal{C}^r})`
+for every distribution $`T`, by the estimate of the same name in the namespace
+{name}`TauCeti.Symbol.HasNearDiagonalKernel`. -/
 theorem exists_norm_ckHolderSpace_le_of_toLpTop_eq_cutoffTempered_quantizeDistribution
     {β : ContDiffBump (0 : CoordinateSpace n)} {a : ClassicalSymbol n ℂ ℂ m} (hell : a.IsElliptic)
     (ha : a.toSymbol.HasNearDiagonalKernel R) (hψ : ∀ᶠ y in 𝓝ˢ (tsupport φ), ψ y = 1)
@@ -565,11 +609,12 @@ theorem exists_norm_ckHolderSpace_le_of_toLpTop_eq_cutoffTempered_quantizeDistri
   ha.exists_norm_ckHolderSpace_le_of_toLpTop_eq_cutoffTempered_quantizeDistribution hab hψ hχ hα0
     hα1 hkl r
 
-/-- **Interior elliptic estimate for elliptic classical systems on distributions in Besov
-spaces.** If the matrix-valued classical symbol `a` of order `m` is elliptic and `Op(a)` has kernel
-supported within distance `R` of the diagonal, the estimate of the same name in the namespace
-`TauCeti.Symbol.HasNearDiagonalKernel` holds for every `V`-valued distribution `T`, read in
-coordinates of bases of `V` and `W`, for all `1 ≤ p, q ≤ ∞`. -/
+/-- *Interior elliptic estimate for elliptic classical systems on distributions in Besov spaces.* If
+the matrix-valued classical symbol {lean}`a` of order {lean}`m` is elliptic and
+$`\operatorname{Op}(a)` has kernel supported within distance {lean}`R` of the diagonal, the estimate
+of the same name in the namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel` holds for every
+{lean}`V`-valued distribution $`T`, read in coordinates of bases of {lean}`V` and {lean}`W`, for all
+$`1 \le p, q \le \infty`. -/
 theorem exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
     [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {ι κ : Type*}
@@ -593,12 +638,13 @@ theorem exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistri
   ha.exists_norm_besov_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution bV bW hab hψ
     hχ r s
 
-/-- **Interior Schauder estimate for elliptic classical systems on distributions.** If the
-matrix-valued classical symbol `a` of order `m` is elliptic and `Op(a)` has kernel supported within
-distance `R` of the diagonal, the estimate of the same name in the namespace
-`TauCeti.Symbol.HasNearDiagonalKernel` holds for every `V`-valued distribution `T`, read in
-coordinates of bases of `V` and `W`: for `0 < α < 1` and natural numbers `k`, `l` with
-`k + m = l`, `‖v‖_{C^{l,α}} ≤ C (‖f‖_{C^{k,α}} + ‖u‖_{𝒞^r})`. -/
+/-- *Interior Schauder estimate for elliptic classical systems on distributions.* If the
+matrix-valued classical symbol {lean}`a` of order {lean}`m` is elliptic and $`\operatorname{Op}(a)`
+has kernel supported within distance {lean}`R` of the diagonal, the estimate of the same name in the
+namespace {name}`TauCeti.Symbol.HasNearDiagonalKernel` holds for every {lean}`V`-valued distribution
+$`T`, read in coordinates of bases of {lean}`V` and {lean}`W`: for $`0 < \alpha < 1` and natural
+numbers {lean}`k`, {lean}`l` with $`k + m = l`,
+$`\|v\|_{C^{l,\alpha}} \le C (\|f\|_{C^{k,\alpha}} + \|u\|_{\mathcal{C}^r})`. -/
 theorem exists_norm_ckHolderSpace_le_of_forall_postcomp_eq_cutoffTempered_quantizeDistribution
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
     [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {ι κ : Type*}

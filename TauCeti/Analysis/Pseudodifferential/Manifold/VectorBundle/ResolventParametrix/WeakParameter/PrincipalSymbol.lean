@@ -12,67 +12,73 @@ import TauCeti.Analysis.InnerProductSpace.Positive.Basic
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Basic
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Symbol.Quantization
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart.Frequency
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of Seeley's chart description of a fractional power on a bundle
 
-Let `E` be a smooth complex vector bundle over a manifold `M` modelled on `ℝⁿ`, whose fibres carry
-Hermitian inner products, and let `P : Γ(E) → Γ(E)` be a classical pseudodifferential operator of
-order `d`. Seeley's construction of the negative powers `A^{-σ}`, `0 < σ < 1`, of a strictly
-positive realization `A` of `P` describes them, modulo smoothing operators, as a finite sum of
-chart quantizations `∑ᵢ θᵢ Op(cᵢ) φᵢ` between the bundles
-(`OpenPartialHomeomorph.sectionChartQuantization`), in charts `eᵢ` and frames `tᵢ` of `E`, with
-cutoffs `φᵢ` whose readings on `M` add up to `1`. There the chart symbol `aᵢ` of `P`, the symbol of
-the compression `u ↦ θᵢ · tᵢ (P (tᵢ⁻¹ ((θᵢ u) ∘ eᵢ))) ∘ eᵢ⁻¹`, is written `aᵢ = pᵢ + qᵢ` around
-a leading part `pᵢ`, homogeneous of degree `d` above a radius `ϱᵢ` and parameter-elliptic on a set
-`Rᵢ` of reciprocal parameters containing the open negative real axis, with `qᵢ` of lower order,
-and the classical symbols `cᵢ` of order `-d σ` produced by the Balakrishnan integrals of the chart
-parametrices
-(`TauCeti.exists_classicalSymbol_forall_integral_comp_sectionChartSobolevQuantization_comp_eq_sub`)
-have, at frequencies of norm at least `ϱᵢ`, the principal symbol `ψ₁ᵢ(x) B_σ(pᵢ)(x, ξ)`. Here
-`B_σ(pᵢ)` is the Balakrishnan integral of the normalized resolvent `(1 - r pᵢ)⁻¹`
-(`TauCeti.WeakParameterSymbol.balakrishnanIntegral`) and `ψ₁ᵢ` is a cutoff equal to `1` over the
-support of `φᵢ`.
+Let $`E` be a smooth complex vector bundle over a manifold $`M` modelled on $`\mathbb{R}^n`, whose
+fibres carry Hermitian inner products, and let $`P : \Gamma(E) \to \Gamma(E)` be a classical
+pseudodifferential operator of order $`d`. Seeley's construction of the negative powers
+$`A^{-\sigma}`, $`0 < \sigma < 1`, of a strictly positive realization $`A` of $`P` describes them,
+modulo smoothing operators, as a finite sum of chart quantizations
+$`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` between the bundles
+({name}`OpenPartialHomeomorph.sectionChartQuantization`), in charts $`e_i` and frames $`t_i` of
+$`E`, with cutoffs $`\varphi_i` whose readings on $`M` add up to $`1`. There the chart symbol $`a_i`
+of $`P`, the symbol of the compression
+$`u \mapsto \theta_i \cdot t_i (P (t_i^{-1} ((\theta_i u) \circ e_i))) \circ e_i^{-1}`, is written
+$`a_i = p_i + q_i` around a leading part $`p_i`, homogeneous of degree $`d` above a radius
+$`\varrho_i` and parameter-elliptic on a set $`R_i` of reciprocal parameters containing the open
+negative real axis, with $`q_i` of lower order, and the classical symbols $`c_i` of order
+$`-d \sigma` produced by the Balakrishnan integrals of the chart parametrices
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.WeakParameter.ClassicalPower")}`TauCeti.exists_classicalSymbol_forall_integral_comp_sectionChartSobolevQuantization_comp_eq_sub`)
+have, at frequencies of norm at least $`\varrho_i`, the principal symbol
+$`\psi_{1i}(x) B_{\sigma}(p_i)(x, \xi)`. Here $`B_{\sigma}(p_i)` is the Balakrishnan integral of the
+normalized resolvent $`(1 - r p_i)^{-1}` ({name}`TauCeti.WeakParameterSymbol.balakrishnanIntegral`)
+and $`\psi_{1i}` is a cutoff equal to $`1` over the support of $`\varphi_i`.
 
-This file computes the principal symbol of such a sum. Suppose that over the support of `φᵢ` the
-cutoff `θᵢ` is `1`, `aᵢ = pᵢ + qᵢ`, and the principal symbol of `cᵢ` is `B_σ(pᵢ)` at frequencies of
-norm at least `ϱᵢ`. Where the principal symbol `σ_d(P)(x, ξ)` is a positive and injective
-endomorphism of the fibre `E_x`, the sum then has principal symbol `σ_d(P)(x, ξ) ^ (-σ)` at `ξ`,
-the real power of the continuous functional calculus of `E_x` (`TauCeti.sectionSymbolRpow`)
-(`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_sectionSymbolRpow_neg`).
+This file computes the principal symbol of such a sum. Suppose that over the support of $`\varphi_i`
+the cutoff $`\theta_i` is $`1`, $`a_i = p_i + q_i`, and the principal symbol of $`c_i` is
+$`B_{\sigma}(p_i)` at frequencies of norm at least $`\varrho_i`. Where the principal symbol
+$`\sigma_d(P)(x, \xi)` is a positive and injective endomorphism of the fibre $`E_x`, the sum then
+has principal symbol $`\sigma_d(P)(x, \xi)^{-\sigma}` at $`\xi`, the real power of the continuous
+functional calculus of $`E_x` ({name}`TauCeti.sectionSymbolRpow`)
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_sectionSymbolRpow_neg`).
 
-The frames `tᵢ` need not be orthonormal, so the leading part `pᵢ(eᵢ x, η)`, which reads
-`σ_d(P)(x, ξ)` in the frame, `pᵢ(eᵢ x, η) = tᵢ σ_d(P)(x, ξ) tᵢ⁻¹`, is in general not self-adjoint
-on the model fibre. The Balakrishnan integral of its normalized resolvent is still the reading
-`tᵢ σ_d(P)(x, ξ) ^ (-σ) tᵢ⁻¹` of the power
-(`coefficient_balakrishnanIntegral_normalizedResolvent_eq_conjContinuousAlgEquiv_rpow` in the
-namespace `TauCeti.WeakParameterSymbol`), and the chart principal symbols read back through the
-frames all give `σ_d(P)(x, ξ) ^ (-σ)`
-(`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_of_forall_eq`). That the
-leading part reads `σ_d(P)` comes from the description of the principal symbol of `P` by its chart
-symbols (`TauCeti.coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol`), since `qᵢ` has
-lower order and `pᵢ` is homogeneous at large frequencies.
+The frames $`t_i` need not be orthonormal, so the leading part $`p_i(e_i x, \eta)`, which reads
+$`\sigma_d(P)(x, \xi)` in the frame, $`p_i(e_i x, \eta) = t_i \sigma_d(P)(x, \xi) t_i^{-1}`, is in
+general not self-adjoint on the model fibre. The Balakrishnan integral of its normalized resolvent
+is still the reading $`t_i \sigma_d(P)(x, \xi)^{-\sigma} t_i^{-1}` of the power
+({name (full := TauCeti.WeakParameterSymbol.coefficient_balakrishnanIntegral_normalizedResolvent_eq_conjContinuousAlgEquiv_rpow)}`coefficient_balakrishnanIntegral_normalizedResolvent_eq_conjContinuousAlgEquiv_rpow`
+in the namespace {name}`TauCeti.WeakParameterSymbol`), and the chart principal symbols read back
+through the frames all give $`\sigma_d(P)(x, \xi)^{-\sigma}`
+({name}`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_of_forall_eq`). That
+the leading part reads $`\sigma_d(P)` comes from the description of the principal symbol of $`P` by
+its chart symbols ({name}`TauCeti.coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol`),
+since $`q_i` has lower order and $`p_i` is homogeneous at large frequencies.
 
 This is the counterpart, for a positive non-scalar principal symbol and the fractional exponents
-`-σ`, `0 < σ < 1`, of the principal symbol of Seeley's chart description of the powers of an
-operator of Laplace type
-(`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`), whose
-principal symbol is a scalar. It supplies, for each `0 < σ < 1`, the principal symbol of the
-operator describing `A^{-σ}` once `A^{-σ}` agrees with such a sum modulo smoothing operators, which
-is the hypothesis of the passage from the fractional powers to all real powers
-(`TauCeti.sectionClassicalPrincipalSymbol_eq_sectionSymbolRpow_neg_of_negPow_of_forall_lt_one`).
+$`-\sigma`, $`0 < \sigma < 1`, of the principal symbol of Seeley's chart description of the powers
+of an operator of Laplace type
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.PrincipalSymbol")}`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`),
+whose principal symbol is a scalar. It supplies, for each $`0 < \sigma < 1`, the principal symbol of
+the operator describing $`A^{-\sigma}` once $`A^{-\sigma}` agrees with such a sum modulo smoothing
+operators, which is the hypothesis of the passage from the fractional powers to all real powers
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.Classical")}`TauCeti.sectionClassicalPrincipalSymbol_eq_sectionSymbolRpow_neg_of_negPow_of_forall_lt_one`).
 
 ## Main results
 
-* `TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_sectionSymbolRpow_neg`:
-  the chart quantization `∑ᵢ θᵢ Op(cᵢ) φᵢ` of Seeley's symbols has principal symbol
-  `σ_d(P)(x, ξ) ^ (-σ)`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_sectionSymbolRpow_neg`:
+  the chart quantization $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` of Seeley's symbols has
+  principal symbol $`\sigma_d(P)(x, \xi)^{-\sigma}`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§10–11.
 -/
 
@@ -107,11 +113,13 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {p : Symbol n V V d} {ϱ : ℝ} (hpd : p.IsHomogeneousAbove d ϱ)
 
 include ha hpd in
-/-- **The leading part of a chart symbol reads the principal symbol in the frame.** Let `a` be the
-symbol of the compression `u ↦ θ · t (P (t⁻¹ ((θ u) ∘ e))) ∘ e⁻¹` of `P` in the chart `e` and the
-frame `t`, and suppose that at the position `e x`, where `θ = 1`, `a = p + q` with `p` homogeneous
-of degree `d` above the radius `ϱ` and `q` of lower order. At a nonzero frequency `η` of norm at
-least `ϱ`, dual to the covector `ξ ∈ T*ₓM`, `p(e x, η) = tₓ σ_d(P)(x, ξ) tₓ⁻¹`. -/
+/-- *The leading part of a chart symbol reads the principal symbol in the frame.* Let {lean}`a` be
+the symbol of the compression
+$`u \mapsto \theta \cdot t (P (t^{-1} ((\theta u) \circ e))) \circ e^{-1}` of {lean}`P` in the chart
+{lean}`e` and the frame {lean}`t`, and suppose that at the position {lean}`e x`, where
+$`\theta = 1`, $`a = p + q` with {lean}`p` homogeneous of degree {lean}`d` above the radius
+{lean}`ϱ` and {lean}`q` of lower order. At a nonzero frequency $`\eta` of norm at least {lean}`ϱ`,
+dual to the covector $`\xi \in T^*_x M`, $`p(e x, \eta) = t_x \sigma_d(P)(x, \xi) t_x^{-1}`. -/
 private theorem coefficient_apply_eq_continuousLinearMapAt_sectionClassicalPrincipalSymbol
     (hP : P ∈ sectionClassicalPseudodifferentialOperators d) {k : ℝ} (hk : k < d)
     {q : Symbol n V V k} {x : M} (hx : x ∈ e.source) (hθx : θ (e x) = 1)
@@ -146,14 +154,14 @@ private theorem coefficient_apply_eq_continuousLinearMapAt_sectionClassicalPrinc
 
 open WeakParameterSymbol in
 include ha hpd in
-/-- **A chart symbol of Seeley's description at the principal level.** In the setting of
-`coefficient_apply_eq_continuousLinearMapAt_sectionClassicalPrincipalSymbol`, let `p` be moreover
-parameter-elliptic on a set `R` of reciprocal parameters containing the open negative real axis,
-and let `c` be a classical symbol whose principal symbol at the position `e x` and at nonzero
-frequencies of norm at least `ϱ` is the Balakrishnan integral of the normalized resolvent
-`(1 - r p)⁻¹`. If `σ_d(P)(x, ξ)` is positive and injective, then the principal symbol of `c` at the
-frequency `η` of `ξ`, read back through the frame and weighted by `θ(e x) = 1`, is
-`σ_d(P)(x, ξ) ^ (-σ)`. -/
+/-- *A chart symbol of Seeley's description at the principal level.* In the setting of
+{name}`coefficient_apply_eq_continuousLinearMapAt_sectionClassicalPrincipalSymbol`, let {lean}`p` be
+moreover parameter-elliptic on a set {lean}`R` of reciprocal parameters containing the open negative
+real axis, and let {lean}`c` be a classical symbol whose principal symbol at the position
+{lean}`e x` and at nonzero frequencies of norm at least {lean}`ϱ` is the Balakrishnan integral of
+the normalized resolvent $`(1 - r p)^{-1}`. If $`\sigma_d(P)(x, \xi)` is positive and injective,
+then the principal symbol of {lean}`c` at the frequency $`\eta` of {lean}`ξ`, read back through the
+frame and weighted by $`\theta(e x) = 1`, is $`\sigma_d(P)(x, \xi)^{-\sigma}`. -/
 private theorem smul_symm_coefficient_principal_apply_eq_sectionSymbolRpow
     (hP : P ∈ sectionClassicalPseudodifferentialOperators d) {R : Opens ℂ}
     (hRneg : ∀ τ : ℝ, τ < 0 → (τ : ℂ) ∈ R) (hp : p.IsParameterElliptic R)
@@ -202,23 +210,28 @@ end Chart
 /-! ### Sums over finitely many charts -/
 
 open scoped ComplexOrder in
-/-- **The principal symbol of Seeley's chart description of a fractional power.** Let `P` be a
-classical pseudodifferential operator of order `d` on the sections of `E`, `eᵢ` finitely many charts
-whose sources lie in the base sets of trivializations `tᵢ` of `E`, and `φᵢ` cutoffs in these charts
-whose readings on `M` add up to `1`. Let `aᵢ` be the symbol of the compression
-`u ↦ θᵢ · tᵢ (P (tᵢ⁻¹ ((θᵢ u) ∘ eᵢ))) ∘ eᵢ⁻¹` of `P`, and suppose that over the support of `φᵢ`,
-where the cutoff `θᵢ` is `1`, `aᵢ = pᵢ + qᵢ` with `qᵢ` of order less than `d`, where `pᵢ` is
-homogeneous of degree `d` above a radius `ϱᵢ` and parameter-elliptic on a set `Rᵢ` of reciprocal
-parameters containing the open negative real axis. Let `0 < σ < 1`, and let `cᵢ` be classical
-symbols of order `-d σ` whose principal symbols over the support of `φᵢ`, at nonzero frequencies of
-norm at least `ϱᵢ`, are the Balakrishnan integral of the normalized resolvent `(1 - r pᵢ)⁻¹`.
+/-- *The principal symbol of Seeley's chart description of a fractional power.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`d` on the sections of {lean}`E`, $`e_i`
+finitely many charts whose sources lie in the base sets of trivializations $`t_i` of {lean}`E`, and
+$`\varphi_i` cutoffs in these charts whose readings on {lean}`M` add up to $`1`. Let $`a_i` be the
+symbol of the compression
+$`u \mapsto \theta_i \cdot t_i (P (t_i^{-1} ((\theta_i u) \circ e_i))) \circ e_i^{-1}` of {lean}`P`,
+and suppose that over the support of $`\varphi_i`, where the cutoff $`\theta_i` is $`1`,
+$`a_i = p_i + q_i` with $`q_i` of order less than {lean}`d`, where $`p_i` is homogeneous of degree
+{lean}`d` above a radius $`\varrho_i` and parameter-elliptic on a set $`R_i` of reciprocal
+parameters containing the open negative real axis. Let $`0 < \sigma < 1`, and let $`c_i` be
+classical symbols of order $`-d \sigma` whose principal symbols over the support of $`\varphi_i`, at
+nonzero frequencies of norm at least $`\varrho_i`, are the Balakrishnan integral of the normalized
+resolvent $`(1 - r p_i)^{-1}`.
 
-Then at every covector `ξ ∈ T*ₓM` at which `σ_d(P)(x, ξ)` is a positive and injective endomorphism
-of `E_x`, the sum `∑ᵢ θᵢ Op(cᵢ) φᵢ` of the chart quantizations of the `cᵢ` has principal symbol
-`σ_d(P)(x, ξ) ^ (-σ)` of order `-d σ`, the real power of the continuous functional calculus of the
-fibre `E_x`. This is the counterpart, for a positive non-scalar principal symbol and fractional
-exponents `-σ`, of the Laplace-type theorem
-`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`. -/
+Then at every covector $`\xi \in T^*_x M` at which $`\sigma_d(P)(x, \xi)` is a positive and
+injective endomorphism of $`E_x`, the sum $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` of the
+chart quantizations of the $`c_i` has principal symbol $`\sigma_d(P)(x, \xi)^{-\sigma}` of order
+$`-d \sigma`, the real power of the continuous functional calculus of the fibre $`E_x`. This is the
+counterpart, for a positive non-scalar principal symbol and fractional exponents $`-\sigma`, of the
+Laplace-type theorem
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.PrincipalSymbol")}`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`.
+-/
 theorem sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_sectionSymbolRpow_neg
     (hP : P ∈ sectionClassicalPseudodifferentialOperators d) {ι : Type*} [Fintype ι]
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}

@@ -9,60 +9,68 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.SharpTerm
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Evaluation
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Parametrix
 import TauCeti.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncated parametrices of symbols elliptic with parameter
 
-Let `a((x, ξ), z)` be a strongly parameter-dependent symbol of order `m` (`TauCeti.ParameterSymbol`)
-which is elliptic with parameter, with no polynomial condition in the frequency. Its formal left
-and right parametrices `bⱼ` (`TauCeti.ParameterSymbol.leftInverseTerms`,
-`TauCeti.ParameterSymbol.rightInverseTerms`), with `bⱼ` of order `-m - j` and `b₀ = a⁻¹`, solve the
-formal composition equations order by order. This file shows that their truncations
-`Bₙ = ∑_{j < N} bⱼ` (`TauCeti.ParameterSymbol.leftParametrix`,
-`TauCeti.ParameterSymbol.rightParametrix`) invert `a` up to order `-min N K` in the first `K`
-terms of the composition expansion:
+Let $`a((x, \xi), z)` be a strongly parameter-dependent symbol of order $`m`
+({name}`TauCeti.ParameterSymbol`) which is elliptic with parameter, with no polynomial condition in
+the frequency. Its formal left and right parametrices $`b_j`
+({name}`TauCeti.ParameterSymbol.leftInverseTerms`,
+{name}`TauCeti.ParameterSymbol.rightInverseTerms`), with $`b_j` of order $`-m - j` and
+$`b_0 = a^{-1}`, solve the formal composition equations order by order. This file shows that their
+truncations $`B_n = \sum_{j < N} b_j` ({forward}`TauCeti.ParameterSymbol.leftParametrix`,
+{forward}`TauCeti.ParameterSymbol.rightParametrix`) invert $`a` up to order {forward_lean}`-min N K`
+in the first $`K` terms of the composition expansion:
 
-`∑_{k < K} sharpTerm Bₙ a k = 1 + r` and `∑_{k < K} sharpTerm a Bₙ k = 1 + r'`
+$`\sum_{k < K} \operatorname{sharpTerm}(B_n, a, k) = 1 + r` and
+$`\sum_{k < K} \operatorname{sharpTerm}(a, B_n, k) = 1 + r'`
 
-for parameter-dependent symbols `r`, `r'` of order `-min N K`
-(`TauCeti.ParameterSymbol.exists_sum_coefficient_sharpTerm_leftParametrix_eq_add`,
-`TauCeti.ParameterSymbol.exists_sum_coefficient_sharpTerm_rightParametrix_eq_add`). By the formal
-composition equations, the terms `sharpTerm bⱼ a k` with `j + k < min N K` add up to the identity;
-the remaining ones, with `j < N`, `k < K` and `j + k ≥ min N K`, have order `-(j + k) ≤ -min N K`
-and make up the remainder. Since `z` counts as two frequency orders, the remainder decays like
-`(1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (-min N K)`, also as `z → ∞` at a fixed frequency.
+for parameter-dependent symbols $`r`, $`r'` of order {forward_lean}`-min N K`
+({forward}`TauCeti.ParameterSymbol.exists_sum_coefficient_sharpTerm_leftParametrix_eq_add`,
+{forward}`TauCeti.ParameterSymbol.exists_sum_coefficient_sharpTerm_rightParametrix_eq_add`). By the
+formal composition equations, the terms $`\operatorname{sharpTerm}(b_j, a, k)` with
+$`j + k < \min(N, K)` add up to the identity; the remaining ones, with $`j < N`, $`k < K` and
+$`j + k \ge \min N K`, have order $`-(j + k) \le -\min N K` and make up the remainder. Since $`z`
+counts as two frequency orders, the remainder decays like
+$`(1 + \|\xi\| + \|z\|^{1 / 2})^{-\min N K}`, also as $`z \to \infty` at a fixed frequency.
 
-At every spectral parameter `z ∈ Λ` the parameter-dependent composition terms are the composition
-terms of the ordinary symbols (`TauCeti.ParameterSymbol.toSymbol_sharpTerm`), so these are
-parametrix identities in the ordinary symbol calculus whose remainders `r(z)` have order
-`-min N K` uniformly in `z`. For the symbol of `A - z`, with `A` an elliptic operator of order
-`2`, the right parametrix is the symbol-level approximation of the resolvent `(A - z)⁻¹` that
-enters the contour integrals defining the complex powers of `A`. If `a` has frequency degree less
-than `d`, the composition expansion of `a` with the right parametrix terminates after the terms
-`k < d`, and for `N ≥ 1` the identity `∑_{k < d} sharpTerm a Bₙ k = 1 + rₙ` with an explicit
-remainder of order `-N` is `TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`.
+At every spectral parameter $`z \in \Lambda` the parameter-dependent composition terms are the
+composition terms of the ordinary symbols ({forward}`TauCeti.ParameterSymbol.toSymbol_sharpTerm`),
+so these are parametrix identities in the ordinary symbol calculus whose remainders $`r(z)` have
+order {forward_lean}`-min N K` uniformly in $`z`. For the symbol of $`A - z`, with $`A` an elliptic
+operator of order $`2`, the right parametrix is the symbol-level approximation of the resolvent
+$`(A - z)^{-1}` that enters the contour integrals defining the complex powers of $`A`. If $`a` has
+frequency degree less than $`d`, the composition expansion of $`a` with the right parametrix
+terminates after the terms $`k < d`, and for $`N \ge 1` the identity
+$`\sum_{k < d} \operatorname{sharpTerm}(a, B_n, k) = 1 + r_n` with an explicit remainder of order
+$`-N` is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.OperatorParametrix")}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`.
 
-The same holds for an expansion `e ∼ ∑ᵢ eᵢ`, with `eᵢ` of order `m - i` and `e₀` elliptic with
-parameter, in place of the single symbol `a`. The truncation `Bₙ = ∑_{j < N} qⱼ`
-(`TauCeti.ParameterSymbol.expansionRightParametrix`) of its formal right inverse
-(`TauCeti.ParameterSymbol.expansionRightInverseTerms`) satisfies
+The same holds for an expansion $`e \sim \sum_i e_i`, with $`e_i` of order $`m - i` and $`e_0`
+elliptic with parameter, in place of the single symbol $`a`. The truncation
+$`B_n = \sum_{j < N} q_j` ({forward}`TauCeti.ParameterSymbol.expansionRightParametrix`) of its
+formal right inverse ({name}`TauCeti.ParameterSymbol.expansionRightInverseTerms`) satisfies
 
-`∑_{i < I} ∑_{k < K} sharpTerm eᵢ Bₙ k = 1 + r`
+$`\sum_{i < I} \sum_{k < K} \operatorname{sharpTerm}(e_i, B_n, k) = 1 + r`
 
-for a parameter-dependent symbol `r` of order `-min (min I K) N`
-(`TauCeti.ParameterSymbol.exists_sum_sum_coefficient_sharpTerm_expansionRightParametrix_eq_add`).
-For the cut-off expansion of the symbol of `A - z`, whose leading term is modified near
-`(ξ, z) = (0, 0)` to be elliptic with parameter on a neighbourhood of the closed negative real
-axis, `Bₙ` is the truncation of Seeley's resolvent parametrix. The composition terms used here are
-additive in the left factor (`TauCeti.ParameterSymbol.coefficient_sharpTerm_eq_add_left`,
-`TauCeti.ParameterSymbol.coefficient_sharpTerm_eq_sum_left`), as for ordinary symbols.
+for a parameter-dependent symbol $`r` of order {forward_lean}`-min (min I K) N`
+({forward}`TauCeti.ParameterSymbol.exists_sum_sum_coefficient_sharpTerm_expansionRightParametrix_eq_add`).
+For the cut-off expansion of the symbol of $`A - z`, whose leading term is modified near
+$`(\xi, z) = (0, 0)` to be elliptic with parameter on a neighbourhood of the closed negative real
+axis, $`B_n` is the truncation of Seeley's resolvent parametrix. The composition terms used here are
+additive in the left factor ({forward}`TauCeti.ParameterSymbol.coefficient_sharpTerm_eq_add_left`,
+{forward}`TauCeti.ParameterSymbol.coefficient_sharpTerm_eq_sum_left`), as for ordinary symbols.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.1)–(4.6).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9 and §11.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9 and §11.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -80,8 +88,8 @@ variable {n : ℕ} {Λ : Opens ℂ} {V W U : Type*} [NormedAddCommGroup V] [Norm
   [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup U] [NormedSpace ℂ U] {m m' : ℝ}
 
 /-- At every spectral parameter, the composition terms of parameter-dependent symbols are the
-composition terms `TauCeti.Symbol.sharpTerm` of their symbols at that parameter. Outside `Λ`
-both sides vanish. -/
+composition terms {name}`TauCeti.Symbol.sharpTerm` of their symbols at that parameter. Outside
+{lean}`Λ` both sides vanish. -/
 @[simp]
 theorem toSymbol_sharpTerm (b : ParameterSymbol n Λ W U m') (a : ParameterSymbol n Λ V W m)
     (k : ℕ) (z : ℂ) :
@@ -94,8 +102,9 @@ theorem toSymbol_sharpTerm (b : ParameterSymbol n Λ W U m') (a : ParameterSymbo
   · simp [Symbol.coefficient_sharpTerm, toSymbol_of_notMem _ hz, mixedDeriv_def, ← Pi.zero_def]
 
 /-- The orders of the composition terms in the remainders of the truncated parametrices: for a
-symbol `a` of order `m` and a parametrix term `bⱼ` of order `-m - j`, the terms `sharpTerm a bⱼ k`
-and `sharpTerm bⱼ a k` have order `-(j + k)`, which is at most `-L` for `k = L - j + l`. -/
+symbol $`a` of order {lean}`m` and a parametrix term $`b_j` of order $`-m - j`, the terms
+$`\operatorname{sharpTerm}(a, b_j, k)` and $`\operatorname{sharpTerm}(b_j, a, k)` have order
+$`-(j + k)`, which is at most $`-L` for $`k = L - j + l`. -/
 theorem sharpTerm_inverseTerms_order_le (L j l : ℕ) :
     m + (-m - j) - ((L - j + l : ℕ) : ℝ) ≤ -(L : ℝ) := by
   have : (L : ℝ) ≤ j + ((L - j + l : ℕ) : ℝ) := by
@@ -103,8 +112,9 @@ theorem sharpTerm_inverseTerms_order_le (L j l : ℕ) :
   linarith
 
 /-- The composition terms are additive in the first symbol, for symbols of possibly different
-orders: if `a₀ = a₁ + a₂` coefficientwise, then
-`sharpTerm a₀ b k = sharpTerm a₁ b k + sharpTerm a₂ b k` coefficientwise. -/
+orders: if $`a_0 = a_1 + a_2` coefficientwise, then
+$`\operatorname{sharpTerm}(a_0, b, k) = \operatorname{sharpTerm}(a_1, b, k) + \operatorname{sharpTerm}(a_2, b, k)`
+coefficientwise. -/
 theorem coefficient_sharpTerm_eq_add_left {μ₁ μ₂ : ℝ} {a₀ : ParameterSymbol n Λ W U m'}
     {a₁ : ParameterSymbol n Λ W U μ₁} {a₂ : ParameterSymbol n Λ W U μ₂}
     (h : a₀.coefficient = a₁.coefficient + a₂.coefficient) (b : ParameterSymbol n Λ V W m)
@@ -118,8 +128,9 @@ theorem coefficient_sharpTerm_eq_add_left {μ₁ μ₂ : ℝ} {a₀ : ParameterS
     (x, ξ)
   simpa only [← toSymbol_sharpTerm, coefficient_toSymbol, Pi.add_apply] using h'
 
-/-- The composition terms are linear in the first symbol, for symbols of possibly different
-orders: if `a₀ = ∑ᵢ cᵢ aᵢ` coefficientwise, then `sharpTerm a₀ b k = ∑ᵢ cᵢ sharpTerm aᵢ b k`
+/-- The composition terms are linear in the first symbol, for symbols of possibly different orders:
+if $`a_0 = \sum_i c_i a_i` coefficientwise, then
+$`\operatorname{sharpTerm}(a_0, b, k) = \sum_i c_i \operatorname{sharpTerm}(a_i, b, k)`
 coefficientwise. -/
 theorem coefficient_sharpTerm_eq_sum_left {ι : Type*} (s : Finset ι) (c : ι → ℂ) {μ : ι → ℝ}
     (a : (i : ι) → ParameterSymbol n Λ W U (μ i)) {a₀ : ParameterSymbol n Λ W U m'}
@@ -139,8 +150,9 @@ variable [CompleteSpace V] {a : ParameterSymbol n Λ V W m}
 /-! ### The truncated left parametrix -/
 
 variable (a) in
-/-- The sum `∑_{j < N} bⱼ` of the first `N` terms of the formal left parametrix of a symbol `a`
-of order `m` elliptic with parameter, a parameter-dependent symbol of order `-m`. -/
+/-- The sum $`\sum_{j < N} b_j` of the first {lean}`N` terms of the formal left parametrix of a
+symbol {lean}`a` of order {lean}`m` elliptic with parameter, a parameter-dependent symbol of order
+$`-m`. -/
 def leftParametrix (ha : a.IsElliptic) (N : ℕ) : ParameterSymbol n Λ W V (-m) :=
   ∑ j ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg j)) (a.leftInverseTerms ha j)
 
@@ -159,7 +171,7 @@ theorem coefficient_leftParametrix (ha : a.IsElliptic) (N : ℕ) :
   simp [leftParametrix, coefficient_sum]
 
 /-- The truncated left parametrix with at least one term is the inverse symbol up to a symbol of
-order `-m - 1`. -/
+order $`-m - 1`. -/
 theorem exists_coefficient_leftParametrix_eq_inverse_add (ha : a.IsElliptic) (N : ℕ) :
     ∃ d : ParameterSymbol n Λ W V (-m - 1),
       (a.leftParametrix ha (N + 1)).coefficient = (a.inverse ha).coefficient + d.coefficient := by
@@ -168,8 +180,8 @@ theorem exists_coefficient_leftParametrix_eq_inverse_add (ha : a.IsElliptic) (N 
   funext p
   simp [Finset.sum_range_succ', add_comm]
 
-/-- The composition terms of the truncated left parametrix with `a` are the sums of those of its
-terms. -/
+/-- The composition terms of the truncated left parametrix with {lean}`a` are the sums of those of
+its terms. -/
 theorem coefficient_sharpTerm_leftParametrix (ha : a.IsElliptic) (N k : ℕ)
     (x ξ : CoordinateSpace n) (z : ℂ) :
     ((a.leftParametrix ha N).sharpTerm a k).coefficient ((x, ξ), z) =
@@ -185,11 +197,13 @@ theorem coefficient_sharpTerm_leftParametrix (ha : a.IsElliptic) (N k : ℕ)
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [Pi.smul_apply, one_smul, ← toSymbol_sharpTerm _ _ _ z, coefficient_toSymbol]
 
-/-- **The truncated left parametrix with parameter.** Let `a` be elliptic with parameter. The
-first `K` composition terms of the sum `Bₙ = ∑_{j < N} bⱼ` of the first `N` terms of its formal
-left parametrix with `a` add up to the identity plus a parameter-dependent symbol `r` of order
-`-min N K`: `∑_{k < K} sharpTerm Bₙ a k = 1 + r`. At a spectral parameter `z ∈ Λ` this is an
-identity of ordinary symbols by `TauCeti.ParameterSymbol.toSymbol_sharpTerm`. -/
+/-- *The truncated left parametrix with parameter.* Let {lean}`a` be elliptic with parameter. The
+first {lean}`K` composition terms of the sum $`B_n = \sum_{j < N} b_j` of the first {lean}`N` terms
+of its formal left parametrix with {lean}`a` add up to the identity plus a parameter-dependent
+symbol $`r` of order {forward_lean}`-min N K`:
+$`\sum_{k < K} \operatorname{sharpTerm}(B_n, a, k) = 1 + r`. At a spectral parameter
+$`z \in \Lambda` this is an identity of ordinary symbols by
+{name}`TauCeti.ParameterSymbol.toSymbol_sharpTerm`. -/
 theorem exists_sum_coefficient_sharpTerm_leftParametrix_eq_add (ha : a.IsElliptic) (N K : ℕ) :
     ∃ r : ParameterSymbol n Λ V V (-(min N K : ℕ)), ∀ (x ξ : CoordinateSpace n) {z : ℂ}, z ∈ Λ →
       ∑ k ∈ range K, ((a.leftParametrix ha N).sharpTerm a k).coefficient ((x, ξ), z) =
@@ -213,8 +227,9 @@ theorem exists_sum_coefficient_sharpTerm_leftParametrix_eq_add (ha : a.IsEllipti
 /-! ### The truncated right parametrix -/
 
 variable (a) in
-/-- The sum `∑_{j < N} bⱼ` of the first `N` terms of the formal right parametrix of a symbol `a`
-of order `m` elliptic with parameter, a parameter-dependent symbol of order `-m`. -/
+/-- The sum $`\sum_{j < N} b_j` of the first {lean}`N` terms of the formal right parametrix of a
+symbol {lean}`a` of order {lean}`m` elliptic with parameter, a parameter-dependent symbol of order
+$`-m`. -/
 def rightParametrix (ha : a.IsElliptic) (N : ℕ) : ParameterSymbol n Λ W V (-m) :=
   ∑ j ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg j)) (a.rightInverseTerms ha j)
 
@@ -234,7 +249,7 @@ theorem coefficient_rightParametrix (ha : a.IsElliptic) (N : ℕ) :
   simp [rightParametrix, coefficient_sum]
 
 /-- The truncated right parametrix with at least one term is the inverse symbol up to a symbol of
-order `-m - 1`. -/
+order $`-m - 1`. -/
 theorem exists_coefficient_rightParametrix_eq_inverse_add (ha : a.IsElliptic) (N : ℕ) :
     ∃ d : ParameterSymbol n Λ W V (-m - 1),
       (a.rightParametrix ha (N + 1)).coefficient = (a.inverse ha).coefficient + d.coefficient := by
@@ -243,8 +258,8 @@ theorem exists_coefficient_rightParametrix_eq_inverse_add (ha : a.IsElliptic) (N
   funext p
   simp [Finset.sum_range_succ', add_comm]
 
-/-- The composition terms of `a` with the truncated right parametrix are the sums of those with
-its terms. -/
+/-- The composition terms of {lean}`a` with the truncated right parametrix are the sums of those
+with its terms. -/
 theorem coefficient_sharpTerm_rightParametrix (ha : a.IsElliptic) (N k : ℕ)
     (x ξ : CoordinateSpace n) (z : ℂ) :
     (a.sharpTerm (a.rightParametrix ha N) k).coefficient ((x, ξ), z) =
@@ -260,11 +275,13 @@ theorem coefficient_sharpTerm_rightParametrix (ha : a.IsElliptic) (N k : ℕ)
         refine Finset.sum_congr rfl fun j _ => ?_
         rw [Pi.smul_apply, one_smul, ← toSymbol_sharpTerm _ _ _ z, coefficient_toSymbol]
 
-/-- **The truncated right parametrix with parameter.** Let `a` be elliptic with parameter. The
-first `K` composition terms of `a` with the sum `Bₙ = ∑_{j < N} bⱼ` of the first `N` terms of its
-formal right parametrix add up to the identity plus a parameter-dependent symbol `r` of order
-`-min N K`: `∑_{k < K} sharpTerm a Bₙ k = 1 + r`. At a spectral parameter `z ∈ Λ` this is an
-identity of ordinary symbols by `TauCeti.ParameterSymbol.toSymbol_sharpTerm`. -/
+/-- *The truncated right parametrix with parameter.* Let {lean}`a` be elliptic with parameter. The
+first {lean}`K` composition terms of {lean}`a` with the sum $`B_n = \sum_{j < N} b_j` of the first
+{lean}`N` terms of its formal right parametrix add up to the identity plus a parameter-dependent
+symbol $`r` of order {forward_lean}`-min N K`:
+$`\sum_{k < K} \operatorname{sharpTerm}(a, B_n, k) = 1 + r`. At a spectral parameter
+$`z \in \Lambda` this is an identity of ordinary symbols by
+{name}`TauCeti.ParameterSymbol.toSymbol_sharpTerm`. -/
 theorem exists_sum_coefficient_sharpTerm_rightParametrix_eq_add (ha : a.IsElliptic) (N K : ℕ) :
     ∃ r : ParameterSymbol n Λ W W (-(min N K : ℕ)), ∀ (x ξ : CoordinateSpace n) {z : ℂ}, z ∈ Λ →
       ∑ k ∈ range K, (a.sharpTerm (a.rightParametrix ha N) k).coefficient ((x, ξ), z) =
@@ -291,11 +308,11 @@ section Expansion
 
 variable (e : (i : ℕ) → ParameterSymbol n Λ V W (m - i)) (he : (e 0).IsElliptic)
 
-/-- The sum `∑_{j < N} qⱼ` of the first `N` terms of the formal right inverse
-(`TauCeti.ParameterSymbol.expansionRightInverseTerms`) of an expansion `e ∼ ∑ᵢ eᵢ`, with `eᵢ` of
-order `m - i` and `e₀` elliptic with parameter, a parameter-dependent symbol of order `-m`. For the
-cut-off expansion of the symbol of `P - z`, with `P` a differential operator of order `2`, these
-are the truncations of Seeley's resolvent parametrix. -/
+/-- The sum $`\sum_{j < N} q_j` of the first {lean}`N` terms of the formal right inverse
+({name}`TauCeti.ParameterSymbol.expansionRightInverseTerms`) of an expansion $`e \sim \sum_i e_i`,
+with $`e_i` of order $`m - i` and $`e_0` elliptic with parameter, a parameter-dependent symbol of
+order $`-m`. For the cut-off expansion of the symbol of $`P - z`, with $`P` a differential operator
+of order $`2`, these are the truncations of Seeley's resolvent parametrix. -/
 def expansionRightParametrix (N : ℕ) : ParameterSymbol n Λ W V (-m) :=
   ∑ j ∈ range N, inclusion (sub_le_self _ (Nat.cast_nonneg j)) (expansionRightInverseTerms e he j)
 
@@ -320,8 +337,9 @@ theorem coefficient_sharpTerm_expansionRightParametrix {μ : ℝ} (c : Parameter
     one_smul] using h
 
 omit [CompleteSpace V] in
-/-- The terms of the formal composition `sharpTerms q p` below `N` are the composition terms
-`sharpTerm qᵢ pⱼ k` with `i + j + k < N`, summed over the box `i, j, k < N`. -/
+/-- The terms of the formal composition {lean}`sharpTerms q p` below {lean}`N` are the composition
+terms $`\operatorname{sharpTerm}(q_i, p_j, k)` with $`i + j + k < N`, summed over the box
+$`i, j, k < N`. -/
 private theorem sum_range_coefficient_sharpTerms {m'' : ℝ}
     (q : (i : ℕ) → ParameterSymbol n Λ W U (m' - i))
     (p : (j : ℕ) → ParameterSymbol n Λ V W (m'' - j)) (N : ℕ)
@@ -352,17 +370,18 @@ private theorem sum_range_coefficient_sharpTerms {m'' : ℝ}
   rw [h₁, h₂, Finset.sum_Ico_eq_sum_range]
   exact Finset.sum_congr rfl fun k _ => by rw [Nat.add_sub_cancel_left]
 
-/-- The order of the composition term `sharpTerm eᵢ qⱼ k` of a term of order `m - i` of an
-expansion with a term of order `-m - j` of its formal inverse is `-(i + j + k)`, at most `-N`
-when `N ≤ i + j + k`. -/
+/-- The order of the composition term $`\operatorname{sharpTerm}(e_i, q_j, k)` of a term of order
+$`m - i` of an expansion with a term of order $`-m - j` of its formal inverse is $`-(i + j + k)`, at
+most $`-N` when $`N \le i + j + k`. -/
 theorem sharpTerm_expansionInverseTerms_order_le {N i j k : ℕ} (h : N ≤ i + j + k) :
     m - i + (-m - j) - k ≤ -(N : ℝ) := by
   have : (N : ℝ) ≤ i + j + k := by exact_mod_cast h
   linarith
 
-/-- The composition terms `sharpTerm eᵢ qⱼ k` of the terms of an expansion with the terms of its
-formal right inverse, over `i < I`, `j < N`, `k < K` and `i + j + k < L` for
-`L = min (min I K) N`, add up to the identity for `L ≠ 0`, by the formal composition equations. -/
+/-- The composition terms $`\operatorname{sharpTerm}(e_i, q_j, k)` of the terms of an expansion with
+the terms of its formal right inverse, over $`i < I`, $`j < N`, $`k < K` and $`i + j + k < L` for
+$`L = \min(\min(I, K), N)`, add up to the identity for $`L \ne 0`, by the formal composition
+equations. -/
 private theorem sum_sum_sum_coefficient_sharpTerm_expansionRightInverseTerms_of_lt (I K N : ℕ)
     (x ξ : CoordinateSpace n) {z : ℂ} (hz : z ∈ Λ) :
     ∑ i ∈ range I, ∑ j ∈ range N, ∑ k ∈ range K,
@@ -394,13 +413,14 @@ private theorem sum_sum_sum_coefficient_sharpTerm_expansionRightInverseTerms_of_
         rw [hL', Finset.sum_range_succ']
         simp [coefficient_sharpTerms_expansionRightInverseTerms_zero e he x ξ hz]
 
-/-- **The truncated right parametrix of an expansion.** Let `e ∼ ∑ᵢ eᵢ` be an expansion, with
-`eᵢ` of order `m - i` and `e₀` elliptic with parameter. The composition terms `sharpTerm eᵢ Bₙ k`
-with `i < I` and `k < K` of the terms of `e` with the sum `Bₙ = ∑_{j < N} qⱼ` of the first `N`
-terms of its formal right inverse add up to the identity plus a parameter-dependent symbol `r` of
-order `-L`, `L = min (min I K) N`: by the formal composition equations, the terms
-`sharpTerm eᵢ qⱼ k` with `i + j + k < L` add up to the identity (for `L ≠ 0`), and the others have
-order `-(i + j + k) ≤ -L`. -/
+/-- *The truncated right parametrix of an expansion.* Let $`e \sim \sum_i e_i` be an expansion, with
+$`e_i` of order $`m - i` and $`e_0` elliptic with parameter. The composition terms
+$`\operatorname{sharpTerm}(e_i, B_n, k)` with $`i < I` and $`k < K` of the terms of {lean}`e` with
+the sum $`B_n = \sum_{j < N} q_j` of the first {lean}`N` terms of its formal right inverse add up to
+the identity plus a parameter-dependent symbol $`r` of order $`-L`, $`L = \min(\min(I, K), N)`: by
+the formal composition equations, the terms $`\operatorname{sharpTerm}(e_i, q_j, k)` with
+$`i + j + k < L` add up to the identity (for $`L \ne 0`), and the others have order
+$`-(i + j + k) \le -L`. -/
 theorem exists_sum_sum_coefficient_sharpTerm_expansionRightParametrix_eq_add (I K N : ℕ) :
     ∃ r : ParameterSymbol n Λ W W (-(min (min I K) N : ℕ)), ∀ (x ξ : CoordinateSpace n) {z : ℂ},
       z ∈ Λ → ∑ i ∈ range I, ∑ k ∈ range K,

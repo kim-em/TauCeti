@@ -12,66 +12,78 @@ public import TauCeti.Analysis.Pseudodifferential.StrictlyPositive
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.InnerProductSpace.OperatorIdentities
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar decomposition of an elliptic homogeneous symbol
 
-Let `a` be an elliptic homogeneous symbol of degree `m` from a finite-dimensional complex inner
-product space `V` to a complex Hilbert space `W`. At every nonzero frequency its value `a (x, ξ)`
-is invertible, so it has the polar decomposition `a (x, ξ) = U (x, ξ) |a (x, ξ)|` into a unitary
-map and a strictly positive operator, `|T| = √(T† T)` being the modulus of `T`
-(`ContinuousLinearMap.modulus`) and `U` its polar factor (`ContinuousLinearMap.polarFactor`). Both
-factors depend smoothly on `(x, ξ)` away from the zero frequency, because the square root is
-smooth on strictly positive operators in finite dimension, and both are positively homogeneous:
-`|a|` of degree `m` and `U` of degree `0`. So they are again homogeneous symbols,
-`HomogeneousSymbol.modulus` and `HomogeneousSymbol.polarFactor`, with `a = U ∘ |a|`.
+Let $`a` be an elliptic homogeneous symbol of degree $`m` from a finite-dimensional complex inner
+product space $`V` to a complex Hilbert space $`W`. At every nonzero frequency its value
+$`a (x, \xi)` is invertible, so it has the polar decomposition
+$`a (x, \xi) = U (x, \xi) |a (x, \xi)|` into a unitary map and a strictly positive operator,
+$`|T| = \sqrt{T^\dagger T}` being the modulus of $`T` ({name}`ContinuousLinearMap.modulus`) and $`U`
+its polar factor ({name}`ContinuousLinearMap.polarFactor`). Both factors depend smoothly on
+$`(x, \xi)` away from the zero frequency, because the square root is smooth on strictly positive
+operators in finite dimension, and both are positively homogeneous: $`|a|` of degree $`m` and $`U`
+of degree $`0`. So they are again homogeneous symbols,
+{forward (full := TauCeti.HomogeneousSymbol.modulus)}`HomogeneousSymbol.modulus` and
+{forward (full := TauCeti.HomogeneousSymbol.polarFactor)}`HomogeneousSymbol.polarFactor`, with
+$`a = U \circ |a|`.
 
-Replacing the modulus by the scalar `‖ξ‖ ^ m` gives the *normalized symbol*
-`HomogeneousSymbol.normalize a = ‖ξ‖ ^ m U` of the same degree, which satisfies
+Replacing the modulus by the scalar $`\|\xi\|^m` gives the _normalized symbol_
+{forward (full := TauCeti.HomogeneousSymbol.normalize)}`HomogeneousSymbol.normalize`,
+$`\operatorname{normalize}(a) = \|\xi\|^m U`, of the same degree, which satisfies
 
-`n† n = ‖ξ‖ ^ (2 m)` and `n n† = ‖ξ‖ ^ (2 m)`.
+$`n^\dagger n = \|\xi\|^{2m}` and $`n n^\dagger = \|\xi\|^{2m}`.
 
-For `m = 1` these are the normalizations `σ† σ = σ σ† = ‖ξ‖²` assumed of the two factors in the
-external product of symbols (`TauCeti/Analysis/Pseudodifferential/ExternalProduct.lean`): every
-elliptic principal symbol of order `1` is normalized this way without leaving its class. The
-straight line from `a` to its normalization stays elliptic, since
+For $`m = 1` these are the normalizations
+$`\sigma^\dagger \sigma = \sigma \sigma^\dagger = \|\xi\|^2` assumed of the two factors in the
+external product of symbols
+({module -checked}`TauCeti.Analysis.Pseudodifferential.ExternalProduct`): every elliptic principal
+symbol of order $`1` is normalized this way without leaving its class. The straight line from $`a`
+to its normalization stays elliptic, since
 
-`(1 - s) a + s ‖ξ‖ ^ m U = U ((1 - s) |a| + s ‖ξ‖ ^ m)`
+$`(1 - s) a + s \|\xi\|^m U = U ((1 - s) |a| + s \|\xi\|^m)`
 
-and the second factor is a strictly positive operator for `0 ≤ s ≤ 1`
-(`HomogeneousSymbol.isElliptic_lineMap_normalize`). Hence the straight line from `a` to its
-normalization, which only deforms the positive factor `|a|`, consists of elliptic homogeneous
-symbols of degree `m`.
+and the second factor is a strictly positive operator for $`0 \le s \le 1`
+({forward (full := TauCeti.HomogeneousSymbol.isElliptic_lineMap_normalize)}`HomogeneousSymbol.isElliptic_lineMap_normalize`).
+Hence the straight line from $`a` to its normalization, which only deforms the positive factor
+$`|a|`, consists of elliptic homogeneous symbols of degree $`m`.
 
 ## Main declarations
 
-* `TauCeti.HomogeneousSymbol.modulus`: the modulus `|a| = √(a† a)` of an elliptic symbol, a
-  homogeneous symbol of the same degree, strictly positive in the sense of
-  `HomogeneousSymbol.IsStrictlyPositive`
-  (`HomogeneousSymbol.IsElliptic.isStrictlyPositive_modulus`).
-* `TauCeti.HomogeneousSymbol.polarFactor`: its polar factor, of degree `0`, unitary at nonzero
-  frequencies and `0` at the zero frequency, with `HomogeneousSymbol.polarFactor_comp_modulus`:
-  `a = U ∘ |a|`.
-* `TauCeti.HomogeneousSymbol.normalize`: the normalized symbol `‖ξ‖ ^ m U`, with
-  `HomogeneousSymbol.coefficient_normalize`,
-  `HomogeneousSymbol.adjoint_comp_coefficient_normalize`, and
-  `HomogeneousSymbol.coefficient_normalize_comp_adjoint`.
-* `TauCeti.HomogeneousSymbol.isElliptic_lineMap_normalize`: the straight line from `a` to its
-  normalization consists of elliptic symbols.
-* `TauCeti.HomogeneousSymbol.coefficient_polarFactor_comp_of_mem_unitary`,
-  `TauCeti.HomogeneousSymbol.coefficient_normalize_comp_of_mem_unitary` and
-  `TauCeti.HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_mem_unitary`: unitaries
-  carrying `a (x, ξ)` to `a (x', ξ')` carry the polar factor, and when `‖ξ'‖ = ‖ξ‖` the
-  normalization and every point of the straight line to it, in the same way.
-* `TauCeti.HomogeneousSymbol.normalize_eq_self`: a symbol with `a† a = ‖ξ‖ ^ (2 m)` is its own
-  normalization; `TauCeti.HomogeneousSymbol.adjoint_normalize`: when `W` is also
-  finite-dimensional, normalization commutes with pointwise adjoints.
+* {forward}`TauCeti.HomogeneousSymbol.modulus`: the modulus $`|a| = \sqrt{a^\dagger a}` of an
+  elliptic symbol, a homogeneous symbol of the same degree, strictly positive in the sense of
+  {name (full := TauCeti.HomogeneousSymbol.IsStrictlyPositive)}`HomogeneousSymbol.IsStrictlyPositive`
+  ({forward (full := TauCeti.HomogeneousSymbol.IsElliptic.isStrictlyPositive_modulus)}`HomogeneousSymbol.IsElliptic.isStrictlyPositive_modulus`).
+* {forward}`TauCeti.HomogeneousSymbol.polarFactor`: its polar factor, of degree $`0`, unitary at
+  nonzero frequencies and $`0` at the zero frequency, with
+  {forward (full := TauCeti.HomogeneousSymbol.polarFactor_comp_modulus)}`HomogeneousSymbol.polarFactor_comp_modulus`:
+  $`a = U \circ |a|`.
+* {forward}`TauCeti.HomogeneousSymbol.normalize`: the normalized symbol $`\|\xi\|^m U`, with
+  {forward (full := TauCeti.HomogeneousSymbol.coefficient_normalize)}`HomogeneousSymbol.coefficient_normalize`,
+  {forward (full := TauCeti.HomogeneousSymbol.adjoint_comp_coefficient_normalize)}`HomogeneousSymbol.adjoint_comp_coefficient_normalize`,
+  and
+  {forward (full := TauCeti.HomogeneousSymbol.coefficient_normalize_comp_adjoint)}`HomogeneousSymbol.coefficient_normalize_comp_adjoint`.
+* {forward}`TauCeti.HomogeneousSymbol.isElliptic_lineMap_normalize`: the straight line from $`a` to
+  its normalization consists of elliptic symbols.
+* {forward}`TauCeti.HomogeneousSymbol.coefficient_polarFactor_comp_of_mem_unitary`,
+  {forward}`TauCeti.HomogeneousSymbol.coefficient_normalize_comp_of_mem_unitary` and
+  {forward}`TauCeti.HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_mem_unitary`: unitaries
+  carrying $`a (x, \xi)` to $`a (x', \xi')` carry the polar factor, and when $`\|\xi'\| = \|\xi\|`
+  the normalization and every point of the straight line to it, in the same way.
+* {forward}`TauCeti.HomogeneousSymbol.normalize_eq_self`: a symbol with
+  $`a^\dagger a = \|\xi\|^{2m}` is its own normalization;
+  {forward}`TauCeti.HomogeneousSymbol.adjoint_normalize`: when $`W` is also finite-dimensional,
+  normalization commutes with pointwise adjoints.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9.
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   ed., Academic Press (1980), Theorem VI.10.
 -/
 
@@ -95,16 +107,17 @@ variable {X E : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddComm
 
 section Modulus
 
-/-- Away from the zero frequency, the modulus `p ↦ |a p| = √(a p† a p)` of an elliptic symbol is
-smooth: there `a p† a p` is strictly positive, and the square root is smooth on strictly positive
-operators in finite dimension. -/
+/-- Away from the zero frequency, the modulus $`p \mapsto |a(p)| = \sqrt{a(p)^\dagger a(p)}` of an
+elliptic symbol is smooth: there $`a(p)^\dagger a(p)` is strictly positive, and the square root is
+smooth on strictly positive operators in finite dimension. -/
 theorem contDiffOn_modulus_coefficient (a : HomogeneousSymbol X E V W m) (ha : a.IsElliptic) :
     ContDiffOn ℝ ∞ (fun p ↦ (a.coefficient p).modulus) {p | p.2 ≠ 0} :=
   ContinuousLinearMap.contDiffOn_modulus.comp a.contDiffOn_coefficient fun p hp ↦
     (isElliptic_iff.mp ha p.1 p.2 hp).injective
 
-/-- The modulus `|a| = √(a† a)` of an elliptic homogeneous symbol `a` of degree `m`: the
-homogeneous symbol of degree `m` whose value is the modulus of the value of `a`. -/
+/-- The modulus $`|a| = \sqrt{a^\dagger a}` of an elliptic homogeneous symbol {lean}`a` of degree
+{lean}`m`: the homogeneous symbol of degree {lean}`m` whose value is the modulus of the value of
+{lean}`a`. -/
 noncomputable def modulus (a : HomogeneousSymbol X E V W m) (ha : a.IsElliptic) :
     HomogeneousSymbol X E V V m where
   coefficient p := (a.coefficient p).modulus
@@ -128,7 +141,7 @@ theorem isStrictlyPositive_coefficient_modulus {x : X} {ξ : E} (hξ : ξ ≠ 0)
   ContinuousLinearMap.isStrictlyPositive_modulus_of_isInvertible (isElliptic_iff.mp ha x ξ hξ)
 
 variable {a} in
-/-- The modulus `|a|` of an elliptic symbol is strictly positive. -/
+/-- The modulus $`|a|` of an elliptic symbol is strictly positive. -/
 theorem IsElliptic.isStrictlyPositive_modulus : (a.modulus ha).IsStrictlyPositive :=
   isStrictlyPositive_iff.mpr fun _ _ hξ ↦ a.isStrictlyPositive_coefficient_modulus ha hξ
 
@@ -142,7 +155,7 @@ theorem isElliptic_modulus : (a.modulus ha).IsElliptic := isElliptic_iff.mpr fun
 theorem adjoint_modulus : (a.modulus ha).adjoint = a.modulus ha := by
   ext1; funext p; simp
 
-/-- The square of the modulus is the Gram symbol: `|a| ∘ |a| = a† ∘ a`. -/
+/-- The square of the modulus is the Gram symbol: $`|a| \circ |a| = a^\dagger \circ a`. -/
 @[simp]
 theorem modulus_comp_modulus : (a.modulus ha).comp (a.modulus ha) = a.adjoint.comp a := by
   ext1; funext p; simp
@@ -153,9 +166,9 @@ end Modulus
 
 section PolarFactor
 
-/-- The polar factor `U` of an elliptic homogeneous symbol `a`: the homogeneous symbol of degree
-`0` whose value is the polar factor of the value of `a`. At nonzero frequencies it is unitary and
-equal to `a |a|⁻¹`; at the zero frequency it is `0`. -/
+/-- The polar factor $`U` of an elliptic homogeneous symbol {lean}`a`: the homogeneous symbol of
+degree $`0` whose value is the polar factor of the value of {lean}`a`. At nonzero frequencies it is
+unitary and equal to $`a |a|^{-1}`; at the zero frequency it is $`0`. -/
 noncomputable def polarFactor (a : HomogeneousSymbol X E V W m) (ha : a.IsElliptic) :
     HomogeneousSymbol X E V W 0 where
   coefficient p := (a.coefficient p).polarFactor
@@ -175,13 +188,14 @@ theorem coefficient_polarFactor (p : X × E) :
     (a.polarFactor ha).coefficient p = (a.coefficient p).polarFactor :=
   (rfl)
 
-/-- **Polar decomposition** of an elliptic symbol: `a = U ∘ |a|`. -/
+/-- *Polar decomposition* of an elliptic symbol: $`a = U \circ |a|`. -/
 @[simp]
 theorem polarFactor_comp_modulus :
     (a.polarFactor ha).comp (a.modulus ha) = a.castDegree (zero_add m).symm := by
   ext1; funext p; simp
 
-/-- At a nonzero frequency, the polar factor of an elliptic symbol is an isometry: `U† U = 1`. -/
+/-- At a nonzero frequency, the polar factor of an elliptic symbol is an isometry:
+$`U^\dagger U = 1`. -/
 theorem adjoint_comp_coefficient_polarFactor {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     ((a.polarFactor ha).coefficient (x, ξ)).adjoint ∘L (a.polarFactor ha).coefficient (x, ξ) =
       1 :=
@@ -189,7 +203,7 @@ theorem adjoint_comp_coefficient_polarFactor {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     (isElliptic_iff.mp ha x ξ hξ).injective
 
 /-- At a nonzero frequency, the polar factor of an elliptic symbol is a coisometry:
-`U U† = 1`. -/
+$`U U^\dagger = 1`. -/
 theorem coefficient_polarFactor_comp_adjoint {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     (a.polarFactor ha).coefficient (x, ξ) ∘L ((a.polarFactor ha).coefficient (x, ξ)).adjoint =
       1 :=
@@ -202,9 +216,9 @@ theorem isElliptic_polarFactor : (a.polarFactor ha).IsElliptic := isElliptic_iff
     (a.coefficient_polarFactor_comp_adjoint ha hξ)
     (a.adjoint_comp_coefficient_polarFactor ha hξ)
 
-/-- **The polar factor of an elliptic symbol is equivariant.** If unitaries `u` and `v` carry
-`a (x, ξ)` to `a (x', ξ')`, they carry the polar factor of `a` at `(x, ξ)` to its value at
-`(x', ξ')`. -/
+/-- *The polar factor of an elliptic symbol is equivariant.* If unitaries {lean}`u` and {lean}`v`
+carry $`a (x, \xi)` to $`a (x', \xi')`, they carry the polar factor of {lean}`a` at $`(x, \xi)` to
+its value at $`(x', \xi')`. -/
 theorem coefficient_polarFactor_comp_of_mem_unitary {u : V →L[ℂ] V} {v : W →L[ℂ] W}
     {x x' : X} {ξ ξ' : E} (hu : u ∈ unitary (V →L[ℂ] V)) (hv : v ∈ unitary (W →L[ℂ] W))
     (h : a.coefficient (x', ξ') ∘L u = v ∘L a.coefficient (x, ξ)) :
@@ -228,16 +242,16 @@ section CompleteSpace
 
 variable [CompleteSpace W] {m : ℝ}
 
-/-- The normalization `‖ξ‖ ^ m U` of an elliptic homogeneous symbol `a = U ∘ |a|` of degree `m`:
-its modulus is replaced by the scalar `‖ξ‖ ^ m`. It is a homogeneous symbol of degree `m` with
-`n† n = n n† = ‖ξ‖ ^ (2 m)` at nonzero frequencies. -/
+/-- The normalization $`\|\xi\|^m U` of an elliptic homogeneous symbol $`a = U \circ |a|` of degree
+{lean}`m`: its modulus is replaced by the scalar $`\|\xi\|^m`. It is a homogeneous symbol of degree
+{lean}`m` with $`n^\dagger n = n n^\dagger = \|\xi\|^{2m}` at nonzero frequencies. -/
 noncomputable def normalize (a : HomogeneousSymbol X E V W m) (ha : a.IsElliptic) :
     HomogeneousSymbol X E V W m :=
   ((normRpow X E W m).comp (a.polarFactor ha)).castDegree (add_zero m)
 
 variable (a : HomogeneousSymbol X E V W m) (ha : a.IsElliptic)
 
-/-- The value of the normalized symbol at `p = (x, ξ)` is `‖ξ‖ ^ m` times the polar factor. -/
+/-- The value of the normalized symbol at $`p = (x, \xi)` is $`\|\xi\|^m` times the polar factor. -/
 @[simp]
 theorem coefficient_normalize (p : X × E) :
     (a.normalize ha).coefficient p = ‖p.2‖ ^ m • (a.coefficient p).polarFactor := by
@@ -246,9 +260,9 @@ theorem coefficient_normalize (p : X × E) :
   · simp
   · simp [normalize, hξ]
 
-/-- **The normalization of an elliptic symbol is equivariant.** If `‖ξ'‖ = ‖ξ‖` and unitaries `u`
-and `v` carry `a (x, ξ)` to `a (x', ξ')`, they carry the normalization `‖ξ‖ ^ m U` of `a` at
-`(x, ξ)` to its value at `(x', ξ')`. -/
+/-- *The normalization of an elliptic symbol is equivariant.* If $`\|\xi'\| = \|\xi\|` and unitaries
+{lean}`u` and {lean}`v` carry $`a (x, \xi)` to $`a (x', \xi')`, they carry the normalization
+$`\|\xi\|^m U` of {lean}`a` at $`(x, \xi)` to its value at $`(x', \xi')`. -/
 theorem coefficient_normalize_comp_of_mem_unitary {u : V →L[ℂ] V} {v : W →L[ℂ] W} {x x' : X}
     {ξ ξ' : E} (hu : u ∈ unitary (V →L[ℂ] V)) (hv : v ∈ unitary (W →L[ℂ] W)) (hξ : ‖ξ'‖ = ‖ξ‖)
     (h : a.coefficient (x', ξ') ∘L u = v ∘L a.coefficient (x, ξ)) :
@@ -260,9 +274,9 @@ theorem coefficient_normalize_comp_of_mem_unitary {u : V →L[ℂ] V} {v : W →
   simpa using congr(‖ξ‖ ^ m •
     $(ContinuousLinearMap.polarFactor_comp_eq_comp_polarFactor_of_mem_unitary hu hv h) w)
 
-/-- **The straight line to the normalization is equivariant.** If `‖ξ'‖ = ‖ξ‖` and unitaries `u`
-and `v` carry `a (x, ξ)` to `a (x', ξ')`, then for every `s` they carry the value of
-`(1 - s) a + s ‖ξ‖ ^ m U` at `(x, ξ)` to its value at `(x', ξ')`. -/
+/-- *The straight line to the normalization is equivariant.* If $`\|\xi'\| = \|\xi\|` and unitaries
+{lean}`u` and {lean}`v` carry $`a (x, \xi)` to $`a (x', \xi')`, then for every {lean}`s` they carry
+the value of $`(1 - s) a + s \|\xi\|^m U` at $`(x, \xi)` to its value at $`(x', \xi')`. -/
 theorem coefficient_lineMap_normalize_comp_of_mem_unitary {u : V →L[ℂ] V} {v : W →L[ℂ] W}
     {x x' : X} {ξ ξ' : E} (hu : u ∈ unitary (V →L[ℂ] V)) (hv : v ∈ unitary (W →L[ℂ] W))
     (hξ : ‖ξ'‖ = ‖ξ‖) (h : a.coefficient (x', ξ') ∘L u = v ∘L a.coefficient (x, ξ)) (s : ℝ) :
@@ -273,7 +287,7 @@ theorem coefficient_lineMap_normalize_comp_of_mem_unitary {u : V →L[ℂ] V} {v
     ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, h,
     a.coefficient_normalize_comp_of_mem_unitary ha hu hv hξ h]
 
-/-- At a nonzero frequency the normalized symbol satisfies `n† n = ‖ξ‖ ^ (2 m)`. -/
+/-- At a nonzero frequency the normalized symbol satisfies $`n^\dagger n = \|\xi\|^{2m}`. -/
 theorem adjoint_comp_coefficient_normalize {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     ((a.normalize ha).coefficient (x, ξ)).adjoint ∘L (a.normalize ha).coefficient (x, ξ) =
       (((‖ξ‖ ^ m) ^ 2 : ℝ) : ℂ) • 1 := by
@@ -283,7 +297,7 @@ theorem adjoint_comp_coefficient_normalize {x : X} {ξ : E} (hξ : ξ ≠ 0) :
   rw [coefficient_normalize, ← Complex.coe_smul, ← mul_one ((‖ξ‖ ^ m) ^ 2)]
   exact ContinuousLinearMap.adjoint_ofReal_smul_comp_ofReal_smul h _
 
-/-- At a nonzero frequency the normalized symbol satisfies `n n† = ‖ξ‖ ^ (2 m)`. -/
+/-- At a nonzero frequency the normalized symbol satisfies $`n n^\dagger = \|\xi\|^{2m}`. -/
 theorem coefficient_normalize_comp_adjoint {x : X} {ξ : E} (hξ : ξ ≠ 0) :
     (a.normalize ha).coefficient (x, ξ) ∘L ((a.normalize ha).coefficient (x, ξ)).adjoint =
       (((‖ξ‖ ^ m) ^ 2 : ℝ) : ℂ) • 1 := by
@@ -293,8 +307,8 @@ theorem coefficient_normalize_comp_adjoint {x : X} {ξ : E} (hξ : ξ ≠ 0) :
   rw [coefficient_normalize, ← Complex.coe_smul, ← mul_one ((‖ξ‖ ^ m) ^ 2)]
   exact ContinuousLinearMap.ofReal_smul_comp_adjoint_ofReal_smul h _
 
-/-- **The straight line to the normalization is elliptic.** For `0 ≤ s ≤ 1`, the symbol
-`(1 - s) a + s ‖ξ‖ ^ m U = U ((1 - s) |a| + s ‖ξ‖ ^ m)` is elliptic, since the second factor is
+/-- *The straight line to the normalization is elliptic.* For $`0 \le s \le 1`, the symbol
+$`(1 - s) a + s \|\xi\|^m U = U ((1 - s) |a| + s \|\xi\|^m)` is elliptic, since the second factor is
 a strictly positive operator at every nonzero frequency. -/
 theorem isElliptic_lineMap_normalize {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
     (AffineMap.lineMap a (a.normalize ha) s).IsElliptic := by
@@ -310,8 +324,8 @@ theorem isElliptic_lineMap_normalize {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
 theorem isElliptic_normalize : (a.normalize ha).IsElliptic := by
   simpa using a.isElliptic_lineMap_normalize ha (s := 1) (by simp)
 
-/-- An elliptic symbol that already satisfies `a† a = ‖ξ‖ ^ (2 m)` at nonzero frequencies is its
-own normalization. -/
+/-- An elliptic symbol that already satisfies $`a^\dagger a = \|\xi\|^{2m}` at nonzero frequencies
+is its own normalization. -/
 theorem normalize_eq_self (h : ∀ x ξ, ξ ≠ 0 →
     (a.coefficient (x, ξ)).adjoint ∘L a.coefficient (x, ξ) = (((‖ξ‖ ^ m) ^ 2 : ℝ) : ℂ) • 1) :
     a.normalize ha = a := by
@@ -338,8 +352,9 @@ theorem normalize_eq_self (h : ∀ x ξ, ξ ≠ 0 →
 
 end CompleteSpace
 
-/-- When `W` is also finite-dimensional, normalization commutes with pointwise adjoints:
-`(‖ξ‖ ^ m U)† = ‖ξ‖ ^ m U†` is the normalization of `a†`, whose polar factor is `U†`. -/
+/-- When {lean}`W` is also finite-dimensional, normalization commutes with pointwise adjoints:
+$`(\|\xi\|^m U)^\dagger = \|\xi\|^m U^\dagger` is the normalization of {lean}`a.adjoint`, whose
+polar factor is $`U^\dagger`. -/
 theorem adjoint_normalize [FiniteDimensional ℂ W] {m : ℝ} (a : HomogeneousSymbol X E V W m)
     (ha : a.IsElliptic) :
     (a.normalize ha).adjoint = a.adjoint.normalize (isElliptic_adjoint_iff.mpr ha) := by

@@ -14,110 +14,125 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Pairing
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.IntegralPairing
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Complex
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes of pseudodifferential operators between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `μ` a measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`). Let `E`, `F`, `E'` and `F'` be smooth complex vector bundles
-of finite rank over `M`, with fibrewise complex-bilinear pairings `βE x : E x × E' x → ℂ` and
-`β x : F x × F' x → ℂ`, smooth on smooth sections. An operator `Q : Γ(F') → Γ(E')` is a
-**transpose** of `P : Γ(E) → Γ(F)` for these pairings and `μ` when
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`\mu` a measure on $`M` with a smooth
+positive density ({name}`TauCeti.HasSmoothPositiveDensity`). Let $`E`, $`F`, $`E'` and $`F'` be
+smooth complex vector bundles of finite rank over $`M`, with fibrewise complex-bilinear pairings
+$`\beta_E(x) : E(x) \times E'(x) \to \mathbb{C}` and $`\beta x : F x \times F' x \to \mathbb{C}`,
+smooth on smooth sections. An operator $`Q : \Gamma(F') \to \Gamma(E')` is a *transpose* of
+$`P : \Gamma(E) \to \Gamma(F)` for these pairings and $`\mu` when
 
-`∫ β (P u) v dμ = ∫ βE u (Q v) dμ`
+$`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu`
 
-for all compactly supported smooth sections `u` of `E` and `v` of `F'`. For the evaluation pairings
-of `E` and `F` with their dual bundles this is the usual transpose `Γ(F*) → Γ(E*)`, by which a
-pseudodifferential operator acts on distributional sections; for the trivial line bundle with the
-product pairing it is the scalar transpose of
-`TauCeti.Analysis.Pseudodifferential.Manifold.Transpose`. The pairings are complex-bilinear, not
-Hermitian.
+for all compactly supported smooth sections $`u` of $`E` and $`v` of $`F'`. For the evaluation
+pairings of $`E` and $`F` with their dual bundles this is the usual transpose
+$`\Gamma(F^*) \to \Gamma(E^*)`, by which a pseudodifferential operator acts on distributional
+sections; for the trivial line bundle with the product pairing it is the scalar transpose of
+{module}`TauCeti.Analysis.Pseudodifferential.Manifold.Transpose`. The pairings are complex-bilinear,
+not Hermitian.
 
-This file shows that if `βE` is nondegenerate, every `βE x` being a bijection of `E x` onto the
-functionals on `E' x`, then a properly supported transpose of a classical pseudodifferential
-operator `P` of order `m` from `E` to `F` (`TauCeti.sectionClassicalPseudodifferentialOperators`)
-is a classical pseudodifferential operator of order `m` from `F'` to `E'`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_eq`). Its principal
-symbol is the transpose of that of `P` at the opposite covector: for every covector `ξ ∈ T*ₓM`,
-`u ∈ E x` and `w ∈ F' x`,
+This file shows that if $`\beta_E` is nondegenerate, every $`\beta_E(x)` being a bijection of
+$`E(x)` onto the functionals on $`E'(x)`, then a properly supported transpose of a classical
+pseudodifferential operator $`P` of order $`m` from $`E` to $`F`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) is a classical pseudodifferential
+operator of order $`m` from $`F'` to $`E'`
+({forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_eq`). Its
+principal symbol is the transpose of that of $`P` at the opposite covector: for every covector
+$`\xi \in T^*_x M`, $`u \in E x` and $`w \in F' x`,
 
-`βE x u (σ_m(Q)(x, ξ) w) = β x (σ_m(P)(x, -ξ) u) w`
+$`\beta_E(x)(u, \sigma_m(Q)(x, \xi)(w)) = \beta(x)(\sigma_m(P)(x, -\xi)(u), w)`
 
-(`TauCeti.apply_sectionClassicalPrincipalSymbol_eq_of_forall_integral_eq`). This is the
-bundle form of the scalar `TauCeti.classicalPrincipalSymbol_eq_neg_of_forall_integral_mul_eq`.
+({forward}`TauCeti.apply_sectionClassicalPrincipalSymbol_eq_of_forall_integral_eq`). This is the
+bundle form of the scalar {name}`TauCeti.classicalPrincipalSymbol_eq_neg_of_forall_integral_mul_eq`.
 
-Transposes exist on every σ-compact manifold of positive dimension, compact or not, with `μ`
-finite on compact sets: every classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`
-has a transpose `Q : Γ(F') → Γ(E')`, a classical pseudodifferential operator of order `m`, for
-which the identity holds for all smooth sections `u` and compactly supported smooth sections `v`
-(`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_isCompact_integral_eq`).
+Transposes exist on every σ-compact manifold of positive dimension, compact or not, with $`\mu`
+finite on compact sets: every classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`
+of order $`m` has a transpose $`Q : \Gamma(F') \to \Gamma(E')`, a classical pseudodifferential
+operator of order $`m`, for which the identity holds for all smooth sections $`u` and compactly
+supported smooth sections $`v`
+({forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_isCompact_integral_eq`).
 This is the bundle form of
-`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_mul_eq`, in the
-namespace `TauCeti`.
-For properly supported `P` and `Q`, the identity on compactly supported `u` and `v` already gives
-it for all `u` (`TauCeti.integral_eq_of_forall_isCompact_integral_eq`).
+{name (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_mul_eq)}`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_mul_eq`,
+in the namespace TauCeti. For properly supported $`P` and $`Q`, the identity on compactly supported
+$`u` and $`v` already gives it for all $`u`
+({name}`TauCeti.integral_eq_of_forall_isCompact_integral_eq`).
 
-On a compact manifold, with `μ` finite, the identity holds for all smooth sections
-(`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_integral_eq`), the bundle
-form of `TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_mul_eq`. An
-operator `Q` satisfying the identity for all smooth sections is a transpose in the sense of
-`LinearMap.IsPairingTranspose`, so it is unique when `μ` is locally finite and positive on nonempty
-open sets and `βE` is nondegenerate (`LinearMap.IsPairingTranspose.unique`).
+On a compact manifold, with $`\mu` finite, the identity holds for all smooth sections
+({forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_integral_eq`), the
+bundle form of
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_integral_mul_eq`. An operator
+$`Q` satisfying the identity for all smooth sections is a transpose in the sense of
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Pairing")}`LinearMap.IsPairingTranspose`,
+so it is unique when $`\mu` is locally finite and positive on nonempty open sets and $`\beta_E` is
+nondegenerate
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Pairing")}`LinearMap.IsPairingTranspose.unique`).
 
-**Pseudodifferential operators on distributional sections.** On a σ-compact manifold, a
-classical pseudodifferential operator `Q : Γ(F') → Γ(E')` acts on continuous real-linear
-functionals `T` on the tests of `E'` by `T ↦ T ∘ Q`
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`). When `Q` is a transpose of `P`, tested
-against compactly supported sections of `F'`, this extends `P`: if `T` is integration against a
-smooth section `f` of `E`, `T φ = ∫ βE f φ dμ`, then `T ∘ Q` is integration against `P f`
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_apply_eq_integral`). Since every
+*Pseudodifferential operators on distributional sections.* On a σ-compact manifold, a classical
+pseudodifferential operator $`Q : \Gamma(F') \to \Gamma(E')` acts on continuous real-linear
+functionals $`T` on the tests of $`E'` by $`T \mapsto T \circ Q`
+({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`). When $`Q` is a transpose of $`P`,
+tested against compactly supported sections of $`F'`, this extends $`P`: if $`T` is integration
+against a smooth section $`f` of $`E`, $`T(\varphi) = \int \beta_E(f, \varphi)\, d\mu`, then
+$`T \circ Q` is integration against $`P(f)`
+({forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_apply_eq_integral`). Since every
 classical pseudodifferential operator has such a transpose, every one extends in this way from
-smooth sections of `E` to the continuous real-linear functionals on the tests of `E'`.
-For bundles whose fibres carry real inner products forming smooth Riemannian metrics, a smooth
-section `v` of `F` is the functional `φ ↦ ∫ ⟪v, φ⟫ dμ` on the tests of `F`
-(`TauCeti.BundleTest.integralInnerL`). If `Q : Γ(F) → Γ(E)` is a formal adjoint of `P` for `μ`
-and these metrics (`LinearMap.IsFormalAdjoint`), the transpose of `P` sends this functional to that
-of `Q v` (`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_integralInnerL`).
+smooth sections of $`E` to the continuous real-linear functionals on the tests of $`E'`. For bundles
+whose fibres carry real inner products forming smooth Riemannian metrics, a smooth section $`v` of
+$`F` is the functional $`\varphi \mapsto \int \langle v, \varphi \rangle\, d\mu` on the tests of
+$`F` ({name}`TauCeti.BundleTest.integralInnerL`). If $`Q : \Gamma(F) \to \Gamma(E)` is a formal
+adjoint of $`P` for $`\mu` and these metrics ({name}`LinearMap.IsFormalAdjoint`), the transpose of
+$`P` sends this functional to that of $`Q(v)`
+({forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_integralInnerL`).
 
 ## The argument
 
 The proof reduces to the scalar theorem
-`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_mul_eq`, in the same way as
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint` reduces formal adjoints
-between bundles to the scalar case. For a smooth section `s` of `E` and a compactly supported smooth
-section `σ` of `F'`, pairing with `σ` is, over the support of `σ`, a sum of cut-off frame
-coefficients of `F` with smooth coefficients, so `f ↦ β (P (f s)) σ` is a classical scalar
-operator of order `m`
-(`TauCeti.sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`). The
-transpose identity of `P` and `Q`, tested on `u s` and `v σ`, makes `g ↦ βE s (Q (g σ))` its scalar
-transpose. Over a compact set the nondegenerate pairing `βE` has dual frames, sections `r k` of `E`
-and `e k` of `E'` with `y = ∑ₖ βE (r k) y • e k` for the sections `y` of `E'`
-(`IsCompact.exists_sum_pairing_smul_eq`), so every matrix entry of `Q` is a sum of smooth multiples
-of such scalar transposes there
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoeff_eq_sum`).
+{name}`TauCeti.mem_classicalPseudodifferentialOperators_of_forall_integral_mul_eq`, in the same way
+as
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Adjoint")}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`
+reduces formal adjoints between bundles to the scalar case. For a smooth section $`s` of $`E` and a
+compactly supported smooth section $`\sigma` of $`F'`, pairing with $`\sigma` is, over the support
+of $`\sigma`, a sum of cut-off frame coefficients of $`F` with smooth coefficients, so
+$`f \mapsto \beta(P(f s), \sigma)` is a classical scalar operator of order $`m`
+({forward}`TauCeti.sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`).
+The transpose identity of $`P` and $`Q`, tested on $`u s` and $`v \sigma`, makes
+$`g \mapsto \beta_E(s, Q(g \sigma))` its scalar transpose. Over a compact set the nondegenerate
+pairing $`\beta_E` has dual frames, sections $`r(k)` of $`E` and $`e(k)` of $`E'` with
+$`y = \sum_k \beta_E(r(k), y) \cdot e(k)` for the sections $`y` of $`E'`
+({name}`IsCompact.exists_sum_pairing_smul_eq`), so every matrix entry of $`Q` is a sum of smooth
+multiples of such scalar transposes there
+({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoeff_eq_sum`).
 
-For the existence, take a locally finite partition of unity `gᵢ` in charts, with compact
-supports, and split `P` into the pieces `u ↦ gᵢ P (gⱼ u)`. Over the compact set `supp gⱼ`, take
-dual frames of `βE`, sections `r k` of `E` and `e k` of `E'` with
-`gⱼ u = ∑ₖ βE (gⱼ u) (e k) • r k` (`IsCompact.exists_sum_pairing_smul_eq`), and over `supp gᵢ` a
-cut-off frame expansion `gᵢ v = ∑ₚ cₚ(gᵢ v) • σₚ` of the sections of `F'`. Then
-`β (P (gⱼ u)) (gᵢ v) = ∑ₖ ∑ₚ Aₚₖ (βE (gⱼ u) (e k)) · cₚ(gᵢ v)` for the scalar operators
-`Aₚₖ f = β (P (f • r k)) σₚ`, which are classical of order `m`. With scalar transposes `Bₚₖ` of
-`Aₚₖ` (`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_mul_eq`,
-in the namespace `TauCeti`),
-`v ↦ gⱼ ∑ₖ ∑ₚ Bₚₖ (cₚ(gᵢ v)) • e k` is a transpose of the piece, with output in `supp gⱼ` and
-only depending on `v` over `supp gᵢ`. Proper support of `P` leaves only finitely many nonzero
-pieces near each compact set
-(`IsSectionProperlySupported.locallyFinite_setOf_mem_union_and_smul_comp_comp_smul_ne_zero`),
-so the locally finite sum `Q` of these transposes is properly supported
-(`TauCeti.isSectionProperlySupported_locallyFiniteSum`), and it is pseudodifferential of order `m`
-by the first result.
+For the existence, take a locally finite partition of unity $`g_i` in charts, with compact supports,
+and split $`P` into the pieces $`u \mapsto g_i P(g_j u)`. Over the compact set
+$`\operatorname{supp}(g_j)`, take dual frames of $`\beta_E`, sections $`r(k)` of $`E` and $`e(k)` of
+$`E'` with $`g_j u = \sum_k \beta_E(g_j u, e(k)) \cdot r(k)`
+({name}`IsCompact.exists_sum_pairing_smul_eq`), and over $`\operatorname{supp}(g_i)` a cut-off frame
+expansion $`g_i v = \sum_p c_p(g_i v) \cdot \sigma_p` of the sections of $`F'`. Then
+$`\beta(P(g_j u), g_i v) = \sum_k \sum_p A_{pk}(\beta_E(g_j u, e(k))) \cdot c_p(g_i v)` for the
+scalar operators $`A_{pk}(f) = \beta(P(f \cdot r(k)), \sigma_p)`, which are classical of order $`m`.
+With scalar transposes $`B_{pk}` of $`A_{pk}`
+({name (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_mul_eq)}`exists_mem_classicalPseudodifferentialOperators_forall_hasCompactSupport_integral_mul_eq`,
+in the namespace TauCeti), $`v \mapsto g_j \sum_k \sum_p B_{pk}(c_p(g_i v)) \cdot e(k)` is a
+transpose of the piece, with output in $`\operatorname{supp}(g_j)` and only depending on $`v` over
+$`\operatorname{supp}(g_i)`. Proper support of $`P` leaves only finitely many nonzero pieces near
+each compact set
+({name (full := TauCeti.IsSectionProperlySupported.locallyFinite_setOf_mem_union_and_smul_comp_comp_smul_ne_zero)}`IsSectionProperlySupported.locallyFinite_setOf_mem_union_and_smul_comp_comp_smul_ne_zero`),
+so the locally finite sum $`Q` of these transposes is properly supported
+({name}`TauCeti.isSectionProperlySupported_locallyFiniteSum`), and it is pseudodifferential of order
+$`m` by the first result.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 after
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 after
   Definition 18.1.20 (operators between sections of vector bundles and their transposes).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -151,8 +166,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Pairing the output of an operator with a section -/
 
-/-- Reading `P` along a section `s` of `E` and pairing the result with a compactly supported section
-`σ` of `F'`, `f ↦ β (P (f · s)) σ`, gives a classical pseudodifferential operator of order `m`. -/
+/-- Reading {lean}`P` along a section {lean}`s` of {lean}`E` and pairing the result with a compactly
+supported section {lean}`σ` of {lean}`F'`, $`f \mapsto \beta (P (f \cdot s)) \sigma`, gives a
+classical pseudodifferential operator of order {lean}`m`. -/
 theorem sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -164,9 +180,9 @@ theorem sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferential
     (φ := fun x ↦ (β x).flip (σ x)) (fun _ _ ↦ by simp) hσ fun x hx ↦ by
       simp [σ.eq_zero_of_notMem_tsupport hx]
 
-/-- The principal symbol at `ξ ∈ T*ₓM` of `f ↦ β (P (f · s)) σ`
-(`TauCeti.sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`) is
-`β x (σ_m(P)(x, ξ) (s x)) (σ x)`. -/
+/-- The principal symbol at $`\xi \in T^*_x M` of $`f \mapsto \beta (P (f \cdot s)) \sigma`
+({name}`TauCeti.sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`)
+is $`\beta x (\sigma_m(P)(x, \xi) (s x)) (\sigma x)`. -/
 theorem classicalPrincipalSymbol_sectionPairing_comp_comp_toSpanSingleton
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -201,7 +217,7 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [∀ x, Module 
   [∀ x, Module ℝ (E' x)] [VectorBundle ℝ V' E'] [VectorBundle ℂ V' E']
   [ContMDiffVectorBundle ∞ V' E' 𝓘(ℝ, CoordinateSpace n)] [MeasurableSpace M] in
 include hβE in
-/-- The pairing `βE` with its arguments exchanged is smooth on smooth sections. -/
+/-- The pairing {lean}`βE` with its arguments exchanged is smooth on smooth sections. -/
 private theorem contMDiff_flip (s' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯)
     (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     ContMDiff 𝓘(ℝ, CoordinateSpace n) 𝓘(ℝ, ℂ) ∞ fun x ↦ (βE x).flip (s' x) (s x) := by
@@ -212,8 +228,9 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ V' E' 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W' F' 𝓘(ℝ, CoordinateSpace n)] in
-/-- Pairing with sections turns the transpose identity of `P` and `Q` into a scalar one:
-`g ↦ βE s (Q (g · σ))` is a transpose of `f ↦ β (P (f · s)) σ` for `μ`. -/
+/-- Pairing with sections turns the transpose identity of {lean}`P` and {lean}`Q` into a scalar one:
+$`g \mapsto \beta_E(s, Q(g \cdot \sigma))` is a transpose of
+$`f \mapsto \beta (P (f \cdot s)) \sigma` for {lean}`μ`. -/
 private theorem integral_sectionPairing_comp_comp_toSpanSingleton_mul_eq
     (hPQ : ∀ (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
       (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯), IsCompact u.tsupport → IsCompact v.tsupport →
@@ -241,10 +258,12 @@ omit [ContMDiffVectorBundle ∞ V' E' 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W' F' 𝓘(ℝ, CoordinateSpace n)] in
 variable (hβ) in
 include hβ in
-/-- Reading `Q` along a compactly supported section `σ` of `F'` and pairing the result with a
-section `s` of `E`, `g ↦ βE s (Q (g · σ))`, gives a classical pseudodifferential operator of order
-`m`: it is a properly supported transpose of the operator `f ↦ β (P (f · s)) σ` of
-`TauCeti.sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`. -/
+/-- Reading {lean}`Q` along a compactly supported section {lean}`σ` of {lean}`F'` and pairing the
+result with a section {lean}`s` of {lean}`E`, $`g \mapsto \beta_E(s, Q(g \cdot \sigma))`, gives a
+classical pseudodifferential operator of order {lean}`m`: it is a properly supported transpose of
+the operator $`f \mapsto \beta (P (f \cdot s)) \sigma` of
+{name}`TauCeti.sectionPairing_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`.
+-/
 private theorem sectionPairing_comp_comp_toSpanSingleton_mem_of_forall_integral_eq
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
@@ -266,18 +285,20 @@ private theorem sectionPairing_comp_comp_toSpanSingleton_mem_of_forall_integral_
 
 variable (hβ hβE) in
 include hβ hβE in
-/-- **Transposes of pseudodifferential operators between vector bundles.** Let `E`, `F`, `E'` and
-`F'` be smooth complex vector bundles of finite rank over a manifold `M` modelled on `ℝⁿ`, with
-fibrewise complex-bilinear pairings `βE` of `E` with `E'` and `β` of `F` with `F'`, smooth on
-smooth sections, `βE` being nondegenerate: every `βE x` is a bijection of `E x` onto the functionals
-on `E' x`. Let `μ` be a measure on `M` with a smooth positive density
-(`TauCeti.HasSmoothPositiveDensity`). If `P : Γ(E) → Γ(F)` is a classical pseudodifferential
-operator of order `m` and `Q : Γ(F') → Γ(E')` is a properly supported transpose of `P`,
+/-- *Transposes of pseudodifferential operators between vector bundles.* Let {lean}`E`, {lean}`F`,
+{lean}`E'` and {lean}`F'` be smooth complex vector bundles of finite rank over a manifold {lean}`M`
+modelled on $`\mathbb{R}^n`, with fibrewise complex-bilinear pairings {lean}`βE` of {lean}`E` with
+{lean}`E'` and {lean}`β` of {lean}`F` with {lean}`F'`, smooth on smooth sections, {lean}`βE` being
+nondegenerate: every $`\beta_E(x)` is a bijection of $`E(x)` onto the functionals on $`E'(x)`. Let
+{lean}`μ` be a measure on {lean}`M` with a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity`). If $`P : \Gamma(E) \to \Gamma(F)` is a classical
+pseudodifferential operator of order {lean}`m` and $`Q : \Gamma(F') \to \Gamma(E')` is a properly
+supported transpose of {lean}`P`,
 
-`∫ β (P u) v dμ = ∫ βE u (Q v) dμ`
+$`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu`
 
-for all compactly supported smooth sections `u` of `E` and `v` of `F'`, then `Q` is a classical
-pseudodifferential operator of order `m`. -/
+for all compactly supported smooth sections $`u` of {lean}`E` and $`v` of {lean}`F'`, then {lean}`Q`
+is a classical pseudodifferential operator of order {lean}`m`. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_eq
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ V']
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
@@ -305,13 +326,13 @@ theorem mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_eq
 
 variable (hβ hβE) in
 include hβ hβE in
-/-- **The principal symbol of a transpose is the transpose of the principal symbol at the opposite
-covector.** Under the hypotheses of
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_eq`, if `Q` is a
-properly supported transpose of the classical pseudodifferential operator `P` of order `m`, then
-at every covector `ξ ∈ T*ₓM` the principal symbol `σ_m(Q)(x, ξ) : F' x → E' x` is the transpose
-of `σ_m(P)(x, -ξ) : E x → F x` for the pairings:
-`βE x u (σ_m(Q)(x, ξ) w) = β x (σ_m(P)(x, -ξ) u) w`. -/
+/-- *The principal symbol of a transpose is the transpose of the principal symbol at the opposite
+covector.* Under the hypotheses of
+{name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_eq`, if {lean}`Q`
+is a properly supported transpose of the classical pseudodifferential operator {lean}`P` of order
+{lean}`m`, then at every covector $`\xi \in T^*_x M` the principal symbol
+$`\sigma_m(Q)(x, \xi) : F' x \to E' x` is the transpose of $`\sigma_m(P)(x, -\xi) : E x \to F x` for
+the pairings: $`\beta_E(x)(u, \sigma_m(Q)(x, \xi)(w)) = \beta(x)(\sigma_m(P)(x, -\xi)(u), w)`. -/
 theorem apply_sectionClassicalPrincipalSymbol_eq_of_forall_integral_eq
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ V']
     [FiniteDimensional ℂ W'] (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
@@ -350,12 +371,14 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [ContMDiffVectorBundle ∞ V' E' 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W' F' 𝓘(ℝ, CoordinateSpace n)] in
 include hβE in
-/-- An operator assembled from scalar transposes is a transpose. Let `u` be a compactly supported
-section of `E` and `v` a section of `F'`, let `(r k, e k)` be sections of `E` and `E'` with
-`u = ∑ₖ βE u (e k) • r k`, let `v = ∑ₚ gₚ(v) • σₚ` with compactly supported coefficients `gₚ(v)`,
-and let `B p k` be a transpose for `μ` of the scalar operator `f ↦ β (P (f • r k)) σₚ` on compactly
-supported functions. Then `∫ β (P u) v dμ = ∫ βE u (Q v) dμ` for
-`Q v = ∑ₖ ∑ₚ B p k (gₚ(v)) • e k`. -/
+/-- An operator assembled from scalar transposes is a transpose. Let {lean}`u` be a compactly
+supported section of {lean}`E` and {lean}`v` a section of {lean}`F'`, let $`(r(k), e(k))` be
+sections of {lean}`E` and {lean}`E'` with $`u = \sum_k \beta_E(u, e(k)) \cdot r(k)`, let
+$`v = \sum_p g_p(v) \cdot \sigma_p` with compactly supported coefficients $`g_p(v)`, and let
+$`B(p, k)` be a transpose for {lean}`μ` of the scalar operator
+$`f \mapsto \beta(P(f \cdot r(k)), \sigma_p)` on compactly supported functions. Then
+$`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu` for
+$`Q(v) = \sum_k \sum_p B(p, k)(g_p(v)) \cdot e(k)`. -/
 private theorem integral_eq_integral_sum_sum [OpensMeasurableSpace M]
     [IsFiniteMeasureOnCompacts μ] {N : ℕ} {ι : Type*} [Fintype ι]
     (r : Fin N → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -414,15 +437,18 @@ variable [BorelSpace M] [IsFiniteMeasureOnCompacts μ]
 
 variable (hβ hβE) in
 include hβ hβE in
-/-- **Transposes of localized operators.** Let `g₁`, `g₂` and `h₁` be compactly supported smooth
-functions with `h₁ = 1` on the support of `g₁`. If `P` is a classical pseudodifferential operator
-of order `m` between bundles, then the operator `u ↦ g₁ P (g₂ u)` has a transpose `Q` on compactly
-supported sections whose outputs are supported in `supp g₂` and which only depends on `g₁ v`.
+/-- *Transposes of localized operators.* Let {lean}`g₁`, {lean}`g₂` and {lean}`h₁` be compactly
+supported smooth functions with $`h_1 = 1` on the support of {lean}`g₁`. If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m` between bundles, then the operator
+$`u \mapsto g_1 P(g_2 u)` has a transpose $`Q` on compactly supported sections whose outputs are
+supported in $`\operatorname{supp}(g_2)` and which only depends on $`g_1 v`.
 
-Over `supp g₂`, dual frames `(r k, e k)` of `βE` give `g₂ u = ∑ₖ βE (g₂ u) (e k) • r k`, and over
-`supp g₁` a cut-off frame expansion gives `g₁ v = ∑ₚ cₚ(g₁ v) • h₁ σₚ` with compactly supported
-sections `h₁ σₚ`. So `Q v = g₂ ∑ₖ ∑ₚ Bₚₖ (cₚ(g₁ v)) • e k` for scalar transposes `Bₚₖ` of the
-classical operators `f ↦ β (P (f • r k)) (h₁ σₚ)`. -/
+Over $`\operatorname{supp}(g_2)`, dual frames $`(r(k), e(k))` of {lean}`βE` give
+$`g_2 u = \sum_k \beta_E(g_2 u, e(k)) \cdot r(k)`, and over $`\operatorname{supp}(g_1)` a cut-off
+frame expansion gives $`g_1 v = \sum_p c_p(g_1 v) \cdot h_1 \sigma_p` with compactly supported
+sections $`h_1 \sigma_p`. So $`Q(v) = g_2 \sum_k \sum_p B_{pk}(c_p(g_1 v)) \cdot e(k)` for scalar
+transposes $`B_{pk}` of the classical operators $`f \mapsto \beta(P(f \cdot r(k)), h_1 \sigma_p)`.
+-/
 private theorem exists_forall_integral_smul_comp_comp_smul_eq [SigmaCompactSpace M] [NeZero n]
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ V']
     [FiniteDimensional ℂ W']
@@ -488,22 +514,24 @@ private theorem exists_forall_integral_smul_comp_comp_smul_eq [SigmaCompactSpace
 
 variable (hβ hβE) in
 include hβ hβE in
-/-- **Pseudodifferential operators between bundles on a σ-compact manifold have transposes.** Let
-`E`, `F`, `E'` and `F'` be smooth complex vector bundles of finite rank over a σ-compact manifold
-`M` modelled on `ℝⁿ` with `n ≠ 0`, compact or not, with fibrewise complex-bilinear pairings `βE` of
-`E` with `E'` and `β` of `F` with `F'`, smooth on smooth sections, `βE` being nondegenerate: every
-`βE x` is a bijection of `E x` onto the functionals on `E' x`. Let `μ` be a measure on `M`, finite
-on compact sets, with a smooth positive density. Every classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` has a transpose `Q : Γ(F') → Γ(E')`,
+/-- *Pseudodifferential operators between bundles on a σ-compact manifold have transposes.* Let
+{lean}`E`, {lean}`F`, {lean}`E'` and {lean}`F'` be smooth complex vector bundles of finite rank over
+a σ-compact manifold {lean}`M` modelled on $`\mathbb{R}^n` with $`n \ne 0`, compact or not, with
+fibrewise complex-bilinear pairings {lean}`βE` of {lean}`E` with {lean}`E'` and {lean}`β` of
+{lean}`F` with {lean}`F'`, smooth on smooth sections, {lean}`βE` being nondegenerate: every
+$`\beta_E(x)` is a bijection of $`E(x)` onto the functionals on $`E'(x)`. Let {lean}`μ` be a measure
+on {lean}`M`, finite on compact sets, with a smooth positive density. Every classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` has a transpose
+$`Q : \Gamma(F') \to \Gamma(E')`,
 
-`∫ β (P u) v dμ = ∫ βE u (Q v) dμ`
+$`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu`
 
-for all smooth sections `u` of `E` and compactly supported smooth sections `v` of `F'`, which is a
-classical pseudodifferential operator of order `m`, in particular properly supported. Its principal
-symbol is the transpose of that of `P` at the opposite covector
-(`TauCeti.apply_sectionClassicalPrincipalSymbol_eq_of_forall_integral_eq`), and through `Q` the
-operator `P` acts on distributional sections
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_apply_eq_integral`). -/
+for all smooth sections $`u` of {lean}`E` and compactly supported smooth sections $`v` of
+{lean}`F'`, which is a classical pseudodifferential operator of order {lean}`m`, in particular
+properly supported. Its principal symbol is the transpose of that of {lean}`P` at the opposite
+covector ({name}`TauCeti.apply_sectionClassicalPrincipalSymbol_eq_of_forall_integral_eq`), and
+through $`Q` the operator {lean}`P` acts on distributional sections
+({forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_apply_eq_integral`). -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_forall_isCompact_integral_eq
     [SigmaCompactSpace M] [NeZero n] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     [FiniteDimensional ℂ V'] [FiniteDimensional ℂ W']
@@ -544,22 +572,25 @@ end SigmaCompact
 
 variable (hβ hβE) in
 include hβ hβE in
-/-- **Pseudodifferential operators between bundles on a compact manifold have transposes.** Let
-`E`, `F`, `E'` and `F'` be smooth complex vector bundles of finite rank over a compact manifold `M`
-modelled on `ℝⁿ` with `n ≠ 0`, with fibrewise complex-bilinear pairings `βE` of `E` with `E'` and
-`β` of `F` with `F'`, smooth on smooth sections, `βE` being nondegenerate: every `βE x` is a
-bijection of `E x` onto the functionals on `E' x`. Let `μ` be a finite measure on `M` with a smooth
-positive density. Every classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` has a
-transpose `Q : Γ(F') → Γ(E')`,
+/-- *Pseudodifferential operators between bundles on a compact manifold have transposes.* Let
+{lean}`E`, {lean}`F`, {lean}`E'` and {lean}`F'` be smooth complex vector bundles of finite rank over
+a compact manifold {lean}`M` modelled on $`\mathbb{R}^n` with $`n \ne 0`, with fibrewise
+complex-bilinear pairings {lean}`βE` of {lean}`E` with {lean}`E'` and {lean}`β` of {lean}`F` with
+{lean}`F'`, smooth on smooth sections, {lean}`βE` being nondegenerate: every $`\beta_E(x)` is a
+bijection of $`E(x)` onto the functionals on $`E'(x)`. Let {lean}`μ` be a finite measure on
+{lean}`M` with a smooth positive density. Every classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` has a transpose $`Q : \Gamma(F') \to \Gamma(E')`,
 
-`∫ β (P u) v dμ = ∫ βE u (Q v) dμ`
+$`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu`
 
-for all smooth sections `u` of `E` and `v` of `F'`, which is a classical pseudodifferential operator
-of order `m`. It is unique (`LinearMap.IsPairingTranspose.unique`), and its
-principal symbol is the transpose of that of `P` at the opposite covector
-(`TauCeti.apply_sectionClassicalPrincipalSymbol_eq_of_forall_integral_eq`). This is the compact
-case of
-`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_isCompact_integral_eq`. -/
+for all smooth sections $`u` of {lean}`E` and $`v` of {lean}`F'`, which is a classical
+pseudodifferential operator of order {lean}`m`. It is unique
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialOperator.Transpose.Pairing")}`LinearMap.IsPairingTranspose.unique`),
+and its principal symbol is the transpose of that of {lean}`P` at the opposite covector
+({name}`TauCeti.apply_sectionClassicalPrincipalSymbol_eq_of_forall_integral_eq`). This is the
+compact case of
+{name}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_isCompact_integral_eq`.
+-/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_forall_integral_eq [CompactSpace M]
     [NeZero n] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [FiniteDimensional ℂ V']
     [FiniteDimensional ℂ W'] [BorelSpace M] [IsFiniteMeasure μ]
@@ -578,15 +609,16 @@ theorem exists_mem_sectionClassicalPseudodifferentialOperators_forall_integral_e
 
 omit [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **The transpose of a transpose extends the operator.** On a σ-compact manifold, let
-`Q : Γ(F') → Γ(E')` be a classical pseudodifferential operator which is a transpose of
-`P : Γ(E) → Γ(F)` for the pairings `βE` and `β` and the measure `μ`, tested against compactly
-supported sections of `F'`. If the continuous real-linear functional `T` on the bundle tests of
-`E'` is integration against a smooth section `f` of `E`, `T φ = ∫ βE f φ dμ`, then its image
-`T ∘ Q` under the transpose of `Q` (`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) is
-integration against `P f`. So `T ↦ T ∘ Q` extends `P` from smooth sections of `E`, read as
-functionals on the tests of `E'` through `βE` and `μ`, to all continuous real-linear functionals
-on the tests of `E'`. -/
+/-- *The transpose of a transpose extends the operator.* On a σ-compact manifold, let
+$`Q : \Gamma(F') \to \Gamma(E')` be a classical pseudodifferential operator which is a transpose of
+$`P : \Gamma(E) \to \Gamma(F)` for the pairings {lean}`βE` and {lean}`β` and the measure {lean}`μ`,
+tested against compactly supported sections of {lean}`F'`. If the continuous real-linear functional
+{lean}`T` on the bundle tests of {lean}`E'` is integration against a smooth section {lean}`f` of
+{lean}`E`, $`T(\varphi) = \int \beta_E(f, \varphi)\, d\mu`, then its image $`T \circ Q` under the
+transpose of {lean}`Q` ({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) is integration
+against {lean}`P f`. So $`T \mapsto T \circ Q` extends {lean}`P` from smooth sections of {lean}`E`,
+read as functionals on the tests of {lean}`E'` through {lean}`βE` and {lean}`μ`, to all continuous
+real-linear functionals on the tests of {lean}`E'`. -/
 theorem BundleTest.sectionPseudodifferentialDualCLM_apply_eq_integral [SigmaCompactSpace M]
     [FiniteDimensional ℂ V'] [FiniteDimensional ℂ W'] [∀ x, IsScalarTower ℝ ℂ (E' x)]
     [∀ x, IsScalarTower ℝ ℂ (F' x)] (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)
@@ -608,7 +640,7 @@ end TauCeti
 
 namespace TauCeti
 
-/-! ### Formal adjoints and the `L²` pairing -/
+/-! ### Formal adjoints and the $`L^2` pairing -/
 
 open scoped RealInnerProductSpace
 
@@ -630,9 +662,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯} {m : ℝ}
 
-/-- **The transpose of an operator extends its formal adjoint.** If `Q` is a formal adjoint of `P`
-for `μ` and the fibre metrics, the transpose by `P` of the `L²` pairing with a smooth section `v`
-of `F` is the `L²` pairing with `Q v`. -/
+/-- *The transpose of an operator extends its formal adjoint.* If {lean}`Q` is a formal adjoint of
+{lean}`P` for {lean}`μ` and the fibre metrics, the transpose by {lean}`P` of the $`L^2` pairing with
+a smooth section {lean}`v` of {lean}`F` is the $`L^2` pairing with {lean}`Q v`. -/
 theorem BundleTest.sectionPseudodifferentialDualCLM_integralInnerL
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ)

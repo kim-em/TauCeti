@@ -20,147 +20,165 @@ import TauCeti.Analysis.Pseudodifferential.FourierSchur
 import TauCeti.Analysis.Pseudodifferential.SchwartzMapping
 import TauCeti.Analysis.Sobolev.BesselPotential.Extension
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev mapping of pseudodifferential operators with compact spatial support
 
-Let `a` be a symbol of order `m` on `ℝⁿ` (`TauCeti.Symbol n V W m`) that vanishes for positions
-outside a compact set, with values in operators between complex Hilbert spaces `V` and `W`. Its
-left quantization `Op(a)`, defined on Schwartz functions by `TauCeti.quantizeSchwartzValue`, extends
-to a bounded operator `H^s(ℝⁿ; V) → H^{s - m}(ℝⁿ; W)` between Mathlib's Bessel-potential spaces,
-for every real `s` (`TauCeti.Symbol.quantizeSobolev`). The order `m` of the symbol is thus the
-number of derivatives `Op(a)` loses.
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` ({name}`TauCeti.Symbol` with parameters $`n`,
+$`V`, $`W` and $`m`) that vanishes for positions outside a compact set, with values in operators
+between complex Hilbert spaces $`V` and $`W`. Its left quantization $`\operatorname{Op}(a)`, defined
+on Schwartz functions by {name}`TauCeti.quantizeSchwartzValue`, extends to a bounded operator
+$`H^s(\mathbb{R}^n; V) \to H^{s - m}(\mathbb{R}^n; W)` between Mathlib's Bessel-potential spaces,
+for every real $`s` ({forward}`TauCeti.Symbol.quantizeSobolev`). The order $`m` of the symbol is
+thus the number of derivatives $`\operatorname{Op}(a)` loses.
 
-The same holds for finite-dimensional complex normed `V` and `W`, whose norms need not come from
-inner products (`TauCeti.Symbol.exists_quantizeSobolev`): isomorphisms with `ℂ^k` and `ℂ^l`
-induce isomorphisms of the Bessel-potential spaces (`BesselPotentialSpace.postcomp`) and
-conjugate `a` to a symbol between Hilbert spaces (`TauCeti.Symbol.map`).
+The same holds for finite-dimensional complex normed $`V` and $`W`, whose norms need not come from
+inner products ({forward}`TauCeti.Symbol.exists_quantizeSobolev`): isomorphisms with $`\mathbb{C}^k`
+and $`\mathbb{C}^l` induce isomorphisms of the Bessel-potential spaces
+({name}`BesselPotentialSpace.postcomp`) and conjugate $`a` to a symbol between Hilbert spaces
+({name}`TauCeti.Symbol.map`).
 
 ## The Fourier argument
 
-For a fixed frequency `ξ`, the position slice `x ↦ a(x, ξ)` is smooth with support in a fixed
-compact set, so its Fourier transform `â(η, ξ)` decays rapidly in `η`; the symbol estimates in
-the position give, for every `N`,
-`(1 + ‖η‖) ^ N ‖â(η, ξ)‖ ≤ C_N ⟨ξ⟩ ^ m`
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le`), where
-`⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`. Taking the Fourier transform of
-`Op(a) u (x) = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (𝓕 u ζ) dζ` in `x` gives the convolution-type formula
-`𝓕 (Op(a) u) ξ = ∫ â(ξ - ζ, 2πζ) (𝓕 u ζ) dζ`
-(`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`). Peetre's inequality
-`⟨ξ⟩ ^ (s - m) ≤ 2 ^ (|s - m| / 2) ⟨ξ - ζ⟩ ^ |s - m| ⟨ζ⟩ ^ (s - m)` turns this into the bound
-`⟨ξ⟩ ^ (s - m) ‖𝓕 (Op(a) u) ξ‖ ≤ C ∫ k(ξ - ζ) ⟨ζ⟩ ^ s ‖𝓕 u ζ‖ dζ` with an integrable kernel
-`k(η) = (1 + ‖η‖) ^ (|s - m| - N)`, `N > n + |s - m|`, and Schur's test bounds the right side in
-`L²`
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le`).
-These steps use only the continuity of `a`, its compact spatial support and the decay of `â`; they
-are proved for general coefficients in `TauCeti.Analysis.Pseudodifferential.FourierSchur`
-(`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay`).
-Since the `H^s` norm is the `L²` norm of `⟨ξ⟩ ^ s 𝓕 u`, this is the estimate
-`‖Op(a) u‖_{H^{s-m}} ≤ C ‖u‖_{H^s}` on Schwartz functions, and density of Schwartz functions in
-`H^s` gives the bounded extension.
+For a fixed frequency $`\xi`, the position slice $`x \mapsto a(x, \xi)` is smooth with support in a
+fixed compact set, so its Fourier transform $`\hat{a}(\eta, \xi)` decays rapidly in $`\eta`; the
+symbol estimates in the position give, for every $`N`,
+$`(1 + \|\eta\|)^N \|\hat{a}(\eta, \xi)\| \le C_N \langle\xi\rangle^m`
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le`),
+where $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`. Taking the Fourier transform of
+$`\operatorname{Op}(a) u(x) = \int \exp(2\pi i \langle \zeta, x \rangle) a(x, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`
+in $`x` gives the convolution-type formula
+$`\mathcal{F}(\operatorname{Op}(a) u)(\xi) = \int \hat{a}(\xi - \zeta, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`). Peetre's
+inequality
+$`\langle\xi\rangle^{s - m} \le 2^{|s - m| / 2} \langle\xi - \zeta\rangle^{|s - m|} \langle\zeta\rangle^{s - m}`
+turns this into the bound
+$`\langle\xi\rangle^{s - m} \|\mathcal{F}(\operatorname{Op}(a) u)(\xi)\| \le C \int k(\xi - \zeta) \langle\zeta\rangle^s \|\mathcal{F} u(\zeta)\| \, d\zeta`
+with an integrable kernel $`k(\eta) = (1 + \|\eta\|)^{|s - m| - N}`, $`N > n + |s - m|`, and Schur's
+test bounds the right side in $`L^2`
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le`).
+These steps use only the continuity of $`a`, its compact spatial support and the decay of
+{forward_lean}`â`; they are proved for general coefficients in
+{module}`TauCeti.Analysis.Pseudodifferential.FourierSchur`
+({name}`TauCeti.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le_of_decay`). Since the $`H^s`
+norm is the $`L^2` norm of $`\langle\xi\rangle^s \mathcal{F} u`, this is the estimate
+$`\|\operatorname{Op}(a) u\|_{H^{s-m}} \le C \|u\|_{H^s}` on Schwartz functions, and density of
+Schwartz functions in $`H^s` gives the bounded extension.
 
 ## Dependence on the symbol
 
-The constants depend on `a` only through finitely many seminorms `p_{K,α,[]}(a)` of its position
-derivatives on a compact set `K` outside which `a` vanishes; no frequency derivatives enter
-(`TauCeti.Symbol.exists_one_add_norm_pow_mul_norm_fourier_le_sum_seminorm`,
-`TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`). Since `Op(a)` is linear in `a`
-(`TauCeti.Symbol.quantizeSobolev_add`, `TauCeti.Symbol.quantizeSobolev_smul`), a continuous family
-of symbols vanishing outside a fixed compact set has quantizations that depend continuously on the
-parameter in the operator norm of `H^s → H^{s - m}` (`TauCeti.Symbol.continuous_quantizeSobolev`).
-This is the form in which the estimate is used for symbol homotopies and for parameter-dependent
-families of operators.
+The constants depend on $`a` only through finitely many seminorms $`p_{K,\alpha,[]}(a)` of its
+position derivatives on a compact set $`K` outside which $`a` vanishes; no frequency derivatives
+enter ({forward}`TauCeti.Symbol.exists_one_add_norm_pow_mul_norm_fourier_le_sum_seminorm`,
+{forward}`TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`). Since
+$`\operatorname{Op}(a)` is linear in $`a` ({forward}`TauCeti.Symbol.quantizeSobolev_add`,
+{forward}`TauCeti.Symbol.quantizeSobolev_smul`), a continuous family of symbols vanishing outside a
+fixed compact set has quantizations that depend continuously on the parameter in the operator norm
+of $`H^s \to H^{s - m}` ({forward}`TauCeti.Symbol.continuous_quantizeSobolev`). This is the form in
+which the estimate is used for symbol homotopies and for parameter-dependent families of operators.
 
 ## Main declarations
 
-* `TauCeti.Symbol.HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_fourier_slice_le`: rapid decay of the
-  Fourier transform in the position.
-* Further facts about the Fourier transform `â(η, ξ)` of the position slices: linearity in `a`
-  (`TauCeti.Symbol.HasCompactSpatialSupport.fourier_slice_add`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.fourier_slice_smul`), integrability in `η` and Fourier
-  inversion (`TauCeti.Symbol.HasCompactSpatialSupport.integrable_fourier_slice`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.fourierInv_fourier_slice`), joint continuity
-  (`TauCeti.Symbol.HasCompactSpatialSupport.continuous_fourier_slice`), differentiability in `ξ`
-  with the Fourier transform of `∂_ξ a` as derivative
-  (`TauCeti.Symbol.HasCompactSpatialSupport.hasFDerivAt_fourier_slice`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.coordinateDeriv_fourier_slice`), smoothness in `ξ`
-  with the symbol estimates `‖D_ξ^k â(η, ξ)‖ ≤ C ⟨ξ⟩ ^ (m - k) ⟨η⟩ ^ (-r)`
-  (`TauCeti.Symbol.HasCompactSpatialSupport.contDiff_fourier_slice`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_le`), the
-  same at the angular frequency `ξ = 2πζ`
-  (`TauCeti.Symbol.HasCompactSpatialSupport.contDiff_fourier_slice_smul`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.norm_iteratedFDeriv_fourier_slice_smul_le`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_smul_le`),
-  with constants given by a continuous seminorm of `a`, uniformly over the symbols vanishing
-  outside a fixed compact set (`TauCeti.Symbol.exists_norm_fourier_slice_le_seminorm`,
-  `TauCeti.Symbol.exists_norm_coordinateDeriv_fourier_slice_le_seminorm`,
-  `TauCeti.Symbol.exists_norm_iteratedFDeriv_fourier_slice_le_seminorm`), and
-  `(∂_{x_j} a)^(η, ξ) = 2πi ηⱼ â(η, ξ)`
-  (`TauCeti.Symbol.HasCompactSpatialSupport.fourier_spatialDeriv_slice`).
-* `TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`: the Fourier transform
-  of `Op(a) u`, a case of
-  `TauCeti.Symbol.HasCompactSpatialSupport.fourier_integral_fourierChar_smul_apply` for
-  `x ↦ ∫ exp(2πi ⟪ζ, x⟫) a(x, g ζ) (𝓕 u ζ) dζ` with a general frequency map `g`.
-* `TauCeti.Symbol.HasCompactSpatialSupport.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le`:
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_fourier_slice_le`: rapid decay of
+  the Fourier transform in the position.
+* Further facts about the Fourier transform $`\hat{a}(\eta, \xi)` of the position slices: linearity
+  in $`a` ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_slice_add`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_slice_smul`), integrability in $`\eta`
+  and Fourier inversion
+  ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.integrable_fourier_slice`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourierInv_fourier_slice`), joint continuity
+  ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.continuous_fourier_slice`), differentiability
+  in $`\xi` with the Fourier transform of $`\partial_\xi a` as derivative
+  ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.hasFDerivAt_fourier_slice`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.coordinateDeriv_fourier_slice`), smoothness in
+  $`\xi` with the symbol estimates
+  $`\|D_\xi^k \hat{a}(\eta, \xi)\| \le C \langle\xi\rangle^{m - k} \langle\eta\rangle^{-r}`
+  ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.contDiff_fourier_slice`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_le`),
+  the same at the angular frequency $`\xi = 2\pi\zeta`
+  ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.contDiff_fourier_slice_smul`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.norm_iteratedFDeriv_fourier_slice_smul_le`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_smul_le`),
+  with constants given by a continuous seminorm of $`a`, uniformly over the symbols vanishing
+  outside a fixed compact set ({forward}`TauCeti.Symbol.exists_norm_fourier_slice_le_seminorm`,
+  {forward}`TauCeti.Symbol.exists_norm_coordinateDeriv_fourier_slice_le_seminorm`,
+  {forward}`TauCeti.Symbol.exists_norm_iteratedFDeriv_fourier_slice_le_seminorm`), and
+  $`\widehat{\partial_{x_j} a}(\eta, \xi) = 2\pi i \eta_j \hat{a}(\eta, \xi)`
+  ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_spatialDeriv_slice`).
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`: the Fourier
+  transform of $`\operatorname{Op}(a) u`, a case of
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_integral_fourierChar_smul_apply` for
+  $`x \mapsto \int \exp(2\pi i \langle \zeta, x \rangle) a(x, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`
+  with a general frequency map $`g`.
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le`:
   the Sobolev estimate on Schwartz functions, on the Fourier side.
-* `TauCeti.Symbol.quantizeSobolev`: the bounded operator `H^s → H^{s - m}`, with
-  `TauCeti.Symbol.toDistr_quantizeSobolev_toBesselPotentialSpaceCLM_apply` and
-  `TauCeti.Symbol.HasCompactSpatialSupport.quantizeSobolev_toBesselPotentialSpaceCLM` identifying
-  its values on Schwartz functions.
-* `TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`: Sobolev
-  extensions of quantizations are compatible with isomorphisms of the fibres.
-* `TauCeti.Symbol.quantizeSobolev_map`: the symbol `L ∘ a ∘ K`, for constant maps `L` and `K` of
-  the fibres, quantizes to `L ∘ Op(a) ∘ K`.
-* `TauCeti.Symbol.postcomp_comp_quantizeSobolev`: the component `ℓ ∘ Op(a)` of a matrix-valued
-  quantization is `∑ⱼ Op(ℓ ∘ a ∘ e_j) ∘ c_j`.
-* `TauCeti.Symbol.postcomp_comp_quantizeSobolev_map_smulRight_id`: for a scalar symbol `c`, the
-  symbol `c Id_V` acts componentwise, `ℓ ∘ Op(c Id_V) = Op(c) ∘ ℓ`, and
-  `TauCeti.Symbol.postcomp_quantizeSobolev_map_smulRight_id` is its applied form.
-* `TauCeti.Symbol.exists_quantizeSobolev`: the mapping property for finite-dimensional normed
-  `V` and `W`.
-* `TauCeti.Symbol.exists_one_add_norm_pow_mul_norm_fourier_le_sum_seminorm`,
-  `TauCeti.Symbol.exists_norm_fourier_slice_le_sum_seminorm` and
-  `TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`: the decay of `â` and the operator
-  norm of `Op(a)` are bounded by finitely many seminorms of the position derivatives of `a`,
-  uniformly over the symbols vanishing outside a fixed compact set.
-  `TauCeti.Symbol.exists_forall_norm_quantizeSobolev_le` turns uniform seminorm bounds on a
-  family of such symbols into a uniform operator-norm bound, and
-  `TauCeti.Symbol.exists_norm_quantizeSobolev_ofSpatial_comp_le` does the same for a family of
-  symbols with uniformly bounded seminorms localized by a compactly supported `ψ`.
-* `TauCeti.Symbol.quantizeSobolev_add`, `TauCeti.Symbol.quantizeSobolev_smul`,
-  `TauCeti.Symbol.quantizeSobolev_sub`, `TauCeti.Symbol.toDistr_quantizeSobolev_sub_apply`:
-  linearity of `Op(a)` in the symbol.
-* `TauCeti.Symbol.toDistr_apply_eq_toDistr_quantizeSobolev`: every bounded operator `H^s → H^r`
-  agreeing with `Op(a)` on Schwartz functions gives the same tempered distributions as
-  `Op(a) : H^s → H^{s - m}`.
-* `TauCeti.Symbol.quantizeSobolev_inclusion`, `TauCeti.Symbol.quantizeSobolev_comp_inclusion`:
-  compatibility with the inclusions of symbol classes and of Bessel-potential spaces, so that the
-  tempered distribution `Op(a) u` depends neither on the order of the symbol nor on the space in
-  which `u` is considered (`TauCeti.Symbol.toDistr_quantizeSobolev_congr`).
-* `TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`: the symbol `ψ(x)` quantizes to the
-  multiplication by `ψ`.
-* `TauCeti.Symbol.continuous_quantizeSobolev`: continuity in operator norm along continuous
+* {forward}`TauCeti.Symbol.quantizeSobolev`: the bounded operator $`H^s \to H^{s - m}`, with
+  {forward}`TauCeti.Symbol.toDistr_quantizeSobolev_toBesselPotentialSpaceCLM_apply` and
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.quantizeSobolev_toBesselPotentialSpaceCLM`
+  identifying its values on Schwartz functions.
+* {forward}`TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`:
+  Sobolev extensions of quantizations are compatible with isomorphisms of the fibres.
+* {forward}`TauCeti.Symbol.quantizeSobolev_map`: the symbol $`L \circ a \circ K`, for constant maps
+  $`L` and $`K` of the fibres, quantizes to $`L \circ \operatorname{Op}(a) \circ K`.
+* {forward}`TauCeti.Symbol.postcomp_comp_quantizeSobolev`: the component
+  $`\mathcal{l} \circ \operatorname{Op}(a)` of a matrix-valued quantization is
+  $`\sum_j \operatorname{Op}(\ell \circ a \circ e_j) \circ c_j`.
+* {forward}`TauCeti.Symbol.postcomp_comp_quantizeSobolev_map_smulRight_id`: for a scalar symbol
+  $`c`, the symbol $`c \operatorname{Id}_V` acts componentwise,
+  $`\ell \circ \operatorname{Op}(c \operatorname{Id}_V) = \operatorname{Op}(c) \circ \ell`, and
+  {forward}`TauCeti.Symbol.postcomp_quantizeSobolev_map_smulRight_id` is its applied form.
+* {forward}`TauCeti.Symbol.exists_quantizeSobolev`: the mapping property for finite-dimensional
+  normed $`V` and $`W`.
+* {forward}`TauCeti.Symbol.exists_one_add_norm_pow_mul_norm_fourier_le_sum_seminorm`,
+  {forward}`TauCeti.Symbol.exists_norm_fourier_slice_le_sum_seminorm` and
+  {forward}`TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`: the decay of
+  {forward_lean}`â` and the operator norm of $`\operatorname{Op}(a)` are bounded by finitely many
+  seminorms of the position derivatives of $`a`, uniformly over the symbols vanishing outside a
+  fixed compact set. {forward}`TauCeti.Symbol.exists_forall_norm_quantizeSobolev_le` turns uniform
+  seminorm bounds on a family of such symbols into a uniform operator-norm bound, and
+  {forward}`TauCeti.Symbol.exists_norm_quantizeSobolev_ofSpatial_comp_le` does the same for a family
+  of symbols with uniformly bounded seminorms localized by a compactly supported $`\psi`.
+* {forward}`TauCeti.Symbol.quantizeSobolev_add`, {forward}`TauCeti.Symbol.quantizeSobolev_smul`,
+  {forward}`TauCeti.Symbol.quantizeSobolev_sub`,
+  {forward}`TauCeti.Symbol.toDistr_quantizeSobolev_sub_apply`: linearity of $`\operatorname{Op}(a)`
+  in the symbol.
+* {forward}`TauCeti.Symbol.toDistr_apply_eq_toDistr_quantizeSobolev`: every bounded operator
+  $`H^s \to H^r` agreeing with $`\operatorname{Op}(a)` on Schwartz functions gives the same tempered
+  distributions as $`\operatorname{Op}(a) : H^s \to H^{s - m}`.
+* {forward}`TauCeti.Symbol.quantizeSobolev_inclusion`,
+  {forward}`TauCeti.Symbol.quantizeSobolev_comp_inclusion`: compatibility with the inclusions of
+  symbol classes and of Bessel-potential spaces, so that the tempered distribution
+  $`\operatorname{Op}(a) u` depends neither on the order of the symbol nor on the space in which
+  $`u` is considered ({forward}`TauCeti.Symbol.toDistr_quantizeSobolev_congr`).
+* {forward}`TauCeti.Symbol.quantizeSobolev_ofSpatial_smul`: the symbol $`\psi(x)` quantizes to the
+  multiplication by $`\psi`.
+* {forward}`TauCeti.Symbol.continuous_quantizeSobolev`: continuity in operator norm along continuous
   families of symbols vanishing outside a fixed compact set.
-* `TauCeti.Symbol.toDistr_quantizeSobolev_congr`: the operators for different Sobolev orders `s`
-  and different symbol orders `m` agree, as maps of tempered distributions, on symbols with the same
-  coefficient.
-* `TauCeti.Symbol.toDistr_quantizeSobolev_ofSpatial_smul_id`: for a Schwartz function `φ` such
-  that the symbol `φ(x) id` has compact spatial support, for instance a compactly supported `φ`
-  (`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`), this symbol quantizes to
-  multiplication by `φ` (`BesselPotentialSpace.smulLeftCLM`).
-* `TauCeti.Symbol.IsSmoothing.exists_continuousLinearMap_toDistr_quantizeSobolev_eq`: a smoothing
-  symbol with compact spatial support quantizes, on every `H^t`, to a bounded operator
-  `H^r → H^s` for arbitrary orders `r` and `s`.
-* `TauCeti.Symbol.IsSmoothing.memSobolev_toDistr_quantizeSobolev`: such a symbol quantizes every
-  element of `H^s` into `H^t` for all real `s` and `t`.
-* `TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev`: `Op(a)` sends a tempered distribution in
-  `H^s` into `H^{s - m}`, whichever Bessel-potential space it is applied on.
+* {forward}`TauCeti.Symbol.toDistr_quantizeSobolev_congr`: the operators for different Sobolev
+  orders $`s` and different symbol orders $`m` agree, as maps of tempered distributions, on symbols
+  with the same coefficient.
+* {forward}`TauCeti.Symbol.toDistr_quantizeSobolev_ofSpatial_smul_id`: for a Schwartz function
+  $`\varphi` such that the symbol $`\varphi(x) id` has compact spatial support, for instance a
+  compactly supported $`\varphi`
+  ({forward}`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`), this symbol quantizes to
+  multiplication by $`\varphi` ({name}`BesselPotentialSpace.smulLeftCLM`).
+* {forward}`TauCeti.Symbol.IsSmoothing.exists_continuousLinearMap_toDistr_quantizeSobolev_eq`: a
+  smoothing symbol with compact spatial support quantizes, on every $`H^t`, to a bounded operator
+  $`H^r \to H^s` for arbitrary orders $`r` and $`s`.
+* {forward}`TauCeti.Symbol.IsSmoothing.memSobolev_toDistr_quantizeSobolev`: such a symbol quantizes
+  every element of $`H^s` into $`H^t` for all real $`s` and $`t`.
+* {forward}`TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev`: $`\operatorname{Op}(a)` sends a
+  tempered distribution in $`H^s` into $`H^{s - m}`, whichever Bessel-potential space it is applied
+  on.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (3.31).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.13.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (3.31).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.13.
 -/
 
 public section
@@ -184,8 +202,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddComm
 
 /-! ### Rapid decay of the Fourier transform in the position -/
 
-/-- The position slice `y ↦ a(y, ξ)` of a symbol with compact spatial support, as a Schwartz
-function. -/
+/-- The position slice $`y \mapsto a(y, \xi)` of a symbol with compact spatial support, as a
+Schwartz function. -/
 def HasCompactSpatialSupport.sliceSchwartz (ha : a.HasCompactSpatialSupport)
     (ξ : CoordinateSpace n) : 𝓢(CoordinateSpace n, V →L[ℂ] W) :=
   (ha.hasCompactSupport_slice ξ).toSchwartzMap (a.contDiff_coefficient_slice ξ)
@@ -223,22 +241,24 @@ theorem HasCompactSpatialSupport.fourier_slice_smul (ha : a.HasCompactSpatialSup
     ← ha.fourier_sliceSchwartz]
   rfl
 
-/-- The Fourier transform `η ↦ â(η, ξ)` of each position slice is integrable. -/
+/-- The Fourier transform $`\eta \mapsto \hat{a}(\eta, \xi)` of each position slice is integrable.
+-/
 theorem HasCompactSpatialSupport.integrable_fourier_slice (ha : a.HasCompactSpatialSupport)
     (ξ : CoordinateSpace n) : Integrable (𝓕 fun y ↦ a.coefficient (y, ξ)) := by
   rw [← ha.coe_sliceSchwartz, ← SchwartzMap.fourier_coe]
   exact (𝓕 (ha.sliceSchwartz ξ)).integrable
 
-/-- **Fourier inversion for the position slices**: `a(x, ξ) = ∫ exp(2πi ⟪η, x⟫) â(η, ξ) dη`. -/
+/-- *Fourier inversion for the position slices*:
+$`a(x, \xi) = \int \exp(2\pi i \langle \eta, x \rangle) \hat{a}(\eta, \xi) \, d\eta`. -/
 theorem HasCompactSpatialSupport.fourierInv_fourier_slice [CompleteSpace W]
     (ha : a.HasCompactSpatialSupport) (ξ : CoordinateSpace n) :
     𝓕⁻ (𝓕 fun y ↦ a.coefficient (y, ξ)) = fun y ↦ a.coefficient (y, ξ) := by
   rw [← ha.coe_sliceSchwartz, ← SchwartzMap.fourier_coe, ← SchwartzMap.fourierInv_coe,
     fourierInv_fourier_eq]
 
-/-- The Schwartz seminorms of the position slices of a symbol vanishing outside a compact set `K`
-grow at most like `⟨ξ⟩ ^ m`, with a constant given by the seminorms `p_{K,α,[]}(a)` of its
-position derivatives. -/
+/-- The Schwartz seminorms of the position slices of a symbol vanishing outside a compact set
+{lean}`K` grow at most like $`\langle\xi\rangle^m`, with a constant given by the seminorms
+$`p_{K,\alpha,[]}(a)` of its position derivatives. -/
 private theorem HasCompactSpatialSupport.seminorm_slice_le (ha : a.HasCompactSpatialSupport)
     {K : Compacts (CoordinateSpace n)} (haK : ∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0) {R : ℝ}
     (hR : 0 ≤ R) (hKR : ∀ x ∈ K, ‖x‖ ≤ R) (k l : ℕ) (ξ : CoordinateSpace n) :
@@ -269,8 +289,8 @@ private theorem HasCompactSpatialSupport.seminorm_slice_le (ha : a.HasCompactSpa
     rw [hzero, norm_zero, mul_zero]
     positivity
 
-/-- A sum of seminorms `p_{K,α,[]}` over the words `α` of a fixed length `l` is at most the sum
-over any finite set of words containing all of them. -/
+/-- A sum of seminorms $`p_{K,\alpha,[]}` over the words $`\alpha` of a fixed length {lean}`l` is at
+most the sum over any finite set of words containing all of them. -/
 private theorem sum_seminorm_ofFn_le (K : Compacts (CoordinateSpace n)) (a : Symbol n V W m)
     {l : ℕ} {t : Finset (List (Fin n))} (ht : ∀ r : Fin l → Fin n, List.ofFn r ∈ t) :
     ∑ r : Fin l → Fin n, Symbol.seminorm K (List.ofFn r) [] a ≤
@@ -279,12 +299,12 @@ private theorem sum_seminorm_ofFn_le (K : Compacts (CoordinateSpace n)) (a : Sym
     (fun α hα ↦ by obtain ⟨r, -, rfl⟩ := Finset.mem_image.1 hα; exact ht r)
     (fun _ _ ↦ le_rfl) fun _ _ _ ↦ apply_nonneg _ _
 
-/-- **Rapid decay of the Fourier transform in the position, uniformly in the symbol.** For a
-compact set `K` and every `N` there are finitely many words `α` and a constant `C` such that every
-symbol `a` of order `m` vanishing at positions outside `K` satisfies
-`(1 + ‖η‖) ^ N ‖â(η, ξ)‖ ≤ C (∑_α p_{K,α,[]}(a)) ⟨ξ⟩ ^ m`, where `â(η, ξ)` is the Fourier
-transform of the position slice `x ↦ a(x, ξ)` at `η`. Only position derivatives of `a` enter the
-constant. -/
+/-- *Rapid decay of the Fourier transform in the position, uniformly in the symbol.* For a compact
+set {lean}`K` and every {lean}`N` there are finitely many words $`\alpha` and a constant $`C` such
+that every symbol $`a` of order {lean}`m` vanishing at positions outside {lean}`K` satisfies
+$`(1 + \|\eta\|)^N \|\hat{a}(\eta, \xi)\| \le C \left(\sum_\alpha p_{K,\alpha,[]}(a)\right) \langle\xi\rangle^m`,
+where $`\hat{a}(\eta, \xi)` is the Fourier transform of the position slice $`x \mapsto a(x, \xi)` at
+$`\eta`. Only position derivatives of $`a` enter the constant. -/
 theorem exists_one_add_norm_pow_mul_norm_fourier_le_sum_seminorm
     (K : Compacts (CoordinateSpace n)) (N : ℕ) :
     ∃ (t : Finset (List (Fin n))) (C : ℝ), 0 ≤ C ∧ ∀ a : Symbol n V W m,
@@ -343,9 +363,11 @@ theorem exists_one_add_norm_pow_mul_norm_fourier_le_sum_seminorm
           c₁ * (∑ i ∈ s₁, max R 0 ^ i.1) * P * w) := by gcongr
     _ = 2 ^ N * D * P * w := by ring
 
-/-- **Rapid decay of the Fourier transform in the position.** For a symbol `a` of order `m` with
-compact spatial support and every `N`, the Fourier transform `â(η, ξ)` of the position slice
-`x ↦ a(x, ξ)` satisfies `(1 + ‖η‖) ^ N ‖â(η, ξ)‖ ≤ C ⟨ξ⟩ ^ m`, uniformly in `η` and `ξ`. -/
+/-- *Rapid decay of the Fourier transform in the position.* For a symbol {lean}`a` of order
+{lean}`m` with compact spatial support and every {lean}`N`, the Fourier transform
+$`\hat{a}(\eta, \xi)` of the position slice $`x \mapsto a(x, \xi)` satisfies
+$`(1 + \|\eta\|)^N \|\hat{a}(\eta, \xi)\| \le C \langle\xi\rangle^m`, uniformly in $`\eta` and
+$`\xi`. -/
 theorem HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le
     (ha : a.HasCompactSpatialSupport) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ η ξ : CoordinateSpace n,
@@ -356,9 +378,11 @@ theorem HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le
   exact ⟨C * ∑ α ∈ t, Symbol.seminorm ⟨K, hK⟩ α [] a,
     mul_nonneg hC (Finset.sum_nonneg fun _ _ ↦ apply_nonneg _ _), h a hKa⟩
 
-/-- **Rapid decay with seminorm constants.** For a compact set `K` and every `r` there are finitely
-many words `α` and a constant `C` such that every symbol `a` of order `m` vanishing at positions
-outside `K` satisfies `‖â(η, ξ)‖ ≤ C (∑_α p_{K,α,[]}(a)) ⟨ξ⟩ ^ m ⟨η⟩ ^ (-r)`. -/
+/-- *Rapid decay with seminorm constants.* For a compact set {lean}`K` and every {lean}`r` there are
+finitely many words $`\alpha` and a constant $`C` such that every symbol $`a` of order {lean}`m`
+vanishing at positions outside {lean}`K` satisfies
+$`\|\hat{a}(\eta, \xi)\| \le C \left(\sum_\alpha p_{K,\alpha,[]}(a)\right) \langle\xi\rangle^m \langle\eta\rangle^{-r}`.
+-/
 theorem exists_norm_fourier_slice_le_sum_seminorm (K : Compacts (CoordinateSpace n)) (r : ℝ) :
     ∃ (t : Finset (List (Fin n))) (C : ℝ), 0 ≤ C ∧ ∀ a : Symbol n V W m,
       (∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0) → ∀ η ξ : CoordinateSpace n,
@@ -379,9 +403,10 @@ theorem exists_norm_fourier_slice_le_sum_seminorm (K : Compacts (CoordinateSpace
     _ ≤ C * (∑ α ∈ t, Symbol.seminorm K α [] a) * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
       rw [mul_comm]; exact hC a haK η ξ
 
-/-- **Rapid decay, uniformly in the symbol.** For a compact set `K` and every `r` there is a
-continuous seminorm `q` on the symbols of order `m` such that every symbol `a` vanishing at
-positions outside `K` satisfies `‖â(η, ξ)‖ ≤ q(a) ⟨ξ⟩ ^ m ⟨η⟩ ^ (-r)`. -/
+/-- *Rapid decay, uniformly in the symbol.* For a compact set {lean}`K` and every {lean}`r` there is
+a continuous seminorm $`q` on the symbols of order {lean}`m` such that every symbol $`a` vanishing
+at positions outside {lean}`K` satisfies
+$`\|\hat{a}(\eta, \xi)\| \le q(a) \langle\xi\rangle^m \langle\eta\rangle^{-r}`. -/
 theorem exists_norm_fourier_slice_le_seminorm (K : Compacts (CoordinateSpace n)) (r : ℝ) :
     ∃ q : Seminorm ℂ (Symbol n V W m), Continuous q ∧ ∀ a : Symbol n V W m,
       (∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0) → ∀ η ξ : CoordinateSpace n,
@@ -401,8 +426,8 @@ theorem exists_norm_fourier_slice_le_seminorm (K : Compacts (CoordinateSpace n))
   rw [hq]
   exact hC a haK η ξ
 
-/-- **Rapid decay.** For every `r`, the Fourier transform of the position slice satisfies
-`‖â(η, ξ)‖ ≤ C ⟨ξ⟩ ^ m ⟨η⟩ ^ (-r)`. -/
+/-- *Rapid decay.* For every {lean}`r`, the Fourier transform of the position slice satisfies
+$`\|\hat{a}(\eta, \xi)\| \le C \langle\xi\rangle^m \langle\eta\rangle^{-r}`. -/
 theorem HasCompactSpatialSupport.exists_norm_fourier_slice_le (ha : a.HasCompactSpatialSupport)
     (r : ℝ) : ∃ C, 0 ≤ C ∧ ∀ η ξ : CoordinateSpace n,
       ‖𝓕 (fun y ↦ a.coefficient (y, ξ)) η‖ ≤
@@ -413,8 +438,8 @@ theorem HasCompactSpatialSupport.exists_norm_fourier_slice_le (ha : a.HasCompact
 
 /-! ### Regularity of the Fourier transform in the position -/
 
-/-- The Fourier transform `â(η, ξ)` of the position slice of a symbol with compact spatial support
-is jointly continuous in `η` and `ξ`. -/
+/-- The Fourier transform $`\hat{a}(\eta, \xi)` of the position slice of a symbol with compact
+spatial support is jointly continuous in $`\eta` and $`\xi`. -/
 theorem HasCompactSpatialSupport.continuous_fourier_slice (ha : a.HasCompactSpatialSupport) :
     Continuous fun q : CoordinateSpace n × CoordinateSpace n ↦
       𝓕 (fun y ↦ a.coefficient (y, q.2)) q.1 := by
@@ -422,8 +447,8 @@ theorem HasCompactSpatialSupport.continuous_fourier_slice (ha : a.HasCompactSpat
   simpa only [Real.fourier_eq, Circle.smul_def] using
     continuous_integral_fourierChar_smul a.contDiff_coefficient.continuous hK hKa
 
-/-- The Fourier transform in the position of the spatial derivative `∂_{x_j} a` is
-`2πi ηⱼ â(η, ξ)`. -/
+/-- The Fourier transform in the position of the spatial derivative $`\partial_{x_j} a` is
+$`2\pi i \eta_j \hat{a}(\eta, \xi)`. -/
 theorem HasCompactSpatialSupport.fourier_spatialDeriv_slice (ha : a.HasCompactSpatialSupport)
     (j : Fin n) (η ξ : CoordinateSpace n) :
     𝓕 (fun y ↦ (Symbol.spatialDeriv j a).coefficient (y, ξ)) η =
@@ -437,9 +462,9 @@ theorem HasCompactSpatialSupport.fourier_spatialDeriv_slice (ha : a.HasCompactSp
   rw [← hd, ← SchwartzMap.fourier_coe, SchwartzMap.fourier_lineDerivOp_apply,
     ha.fourier_sliceSchwartz]
 
-/-- **Differentiation in the frequency.** The Fourier transform `â(η, ξ)` of the position slice
-of a symbol with compact spatial support is differentiable in `ξ`, with the Fourier transform of
-the frequency derivative as derivative. -/
+/-- *Differentiation in the frequency.* The Fourier transform $`\hat{a}(\eta, \xi)` of the position
+slice of a symbol with compact spatial support is differentiable in $`\xi`, with the Fourier
+transform of the frequency derivative as derivative. -/
 theorem HasCompactSpatialSupport.hasFDerivAt_fourier_slice (ha : a.HasCompactSpatialSupport)
     (η ξ₀ : CoordinateSpace n) :
     HasFDerivAt (fun ξ ↦ 𝓕 (fun y ↦ a.coefficient (y, ξ)) η)
@@ -449,8 +474,8 @@ theorem HasCompactSpatialSupport.hasFDerivAt_fourier_slice (ha : a.HasCompactSpa
     hasFDerivAt_integral_fourierChar_smul (ξ₀ := ξ₀) (a.contDiff_coefficient.of_le (by simp)) hK
       (.of_forall fun ξ y hy ↦ hKa y hy ξ) η
 
-/-- The coordinate derivative `∂_{ξ_j} â(η, ξ)` is the Fourier transform of the position slice of
-the frequency derivative `∂_{ξ_j} a`. -/
+/-- The coordinate derivative $`\partial_{\xi_j} \hat{a}(\eta, \xi)` is the Fourier transform of the
+position slice of the frequency derivative $`\partial_{\xi_j} a`. -/
 theorem HasCompactSpatialSupport.coordinateDeriv_fourier_slice (ha : a.HasCompactSpatialSupport)
     (j : Fin n) (η ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun ξ ↦ 𝓕 (fun y ↦ a.coefficient (y, ξ)) η) ξ =
@@ -463,8 +488,8 @@ theorem HasCompactSpatialSupport.coordinateDeriv_fourier_slice (ha : a.HasCompac
   simp only [Circle.smul_def, coefficient_frequencyDeriv, coordinateDeriv_cons,
     coordinateDeriv_nil]
 
-/-- **Smoothness in the frequency.** The Fourier transform `â(η, ξ)` of the position slice of a
-symbol with compact spatial support is smooth in the frequency `ξ`. -/
+/-- *Smoothness in the frequency.* The Fourier transform $`\hat{a}(\eta, \xi)` of the position slice
+of a symbol with compact spatial support is smooth in the frequency $`\xi`. -/
 theorem HasCompactSpatialSupport.contDiff_fourier_slice (ha : a.HasCompactSpatialSupport)
     (η : CoordinateSpace n) :
     ContDiff ℝ ∞ fun ξ ↦ 𝓕 (fun y ↦ a.coefficient (y, ξ)) η := by
@@ -493,10 +518,11 @@ theorem HasCompactSpatialSupport.contDiff_fourier_slice (ha : a.HasCompactSpatia
         (ha.hasFDerivAt_fourier_slice η ξ).fderiv] at h
       simp [D, h, EuclideanSpace.proj, Finset.sum_apply]
 
-/-- **Frequency derivatives of `â`, uniformly in the symbol.** For a compact set `K`, a word `w`
-and every `r` there is a continuous seminorm `q` on the symbols of order `m` such that every symbol
-`a` vanishing at positions outside `K` satisfies
-`‖∂_ξ^w â(η, ξ)‖ ≤ q(a) ⟨ξ⟩ ^ (m - |w|) ⟨η⟩ ^ (-r)`. -/
+/-- *Frequency derivatives of {forward_lean}`â`, uniformly in the symbol.* For a compact set
+{lean}`K`, a word {lean}`w` and every {lean}`r` there is a continuous seminorm $`q` on the symbols
+of order {lean}`m` such that every symbol $`a` vanishing at positions outside {lean}`K` satisfies
+$`\|\partial_\xi^w \hat{a}(\eta, \xi)\| \le q(a) \langle\xi\rangle^{m - |w|} \langle\eta\rangle^{-r}`.
+-/
 theorem exists_norm_coordinateDeriv_fourier_slice_le_seminorm (K : Compacts (CoordinateSpace n))
     (w : List (Fin n)) (r : ℝ) :
     ∃ q : Seminorm ℂ (Symbol n V W m), Continuous q ∧ ∀ a : Symbol n V W m,
@@ -525,10 +551,11 @@ theorem exists_norm_coordinateDeriv_fourier_slice_le_seminorm (K : Compacts (Coo
     push_cast
     ring
 
-/-- **Fréchet derivatives of `â` in the frequency, uniformly in the symbol.** For a compact set
-`K` and every `k` and `r` there is a continuous seminorm `q` on the symbols of order `m` such that
-every symbol `a` vanishing at positions outside `K` satisfies
-`‖D_ξ^k â(η, ξ)‖ ≤ q(a) ⟨ξ⟩ ^ (m - k) ⟨η⟩ ^ (-r)`. -/
+/-- *Fréchet derivatives of {forward_lean}`â` in the frequency, uniformly in the symbol.* For a
+compact set {lean}`K` and every {lean}`k` and {lean}`r` there is a continuous seminorm $`q` on the
+symbols of order {lean}`m` such that every symbol $`a` vanishing at positions outside {lean}`K`
+satisfies
+$`\|D_\xi^k \hat{a}(\eta, \xi)\| \le q(a) \langle\xi\rangle^{m - k} \langle\eta\rangle^{-r}`. -/
 theorem exists_norm_iteratedFDeriv_fourier_slice_le_seminorm (K : Compacts (CoordinateSpace n))
     (k : ℕ) (r : ℝ) :
     ∃ q : Seminorm ℂ (Symbol n V W m), Continuous q ∧ ∀ a : Symbol n V W m,
@@ -546,8 +573,10 @@ theorem exists_norm_iteratedFDeriv_fourier_slice_le_seminorm (K : Compacts (Coor
   refine Finset.sum_le_sum fun w _ ↦ ?_
   simpa using hqa w a haK η ξ
 
-/-- **Fréchet derivatives of `â` in the frequency.** For a symbol `a` of order `m` with compact
-spatial support, `‖D_ξ^k â(η, ξ)‖ ≤ C ⟨ξ⟩ ^ (m - k) ⟨η⟩ ^ (-r)`, for every `k` and `r`. -/
+/-- *Fréchet derivatives of {forward_lean}`â` in the frequency.* For a symbol {lean}`a` of order
+{lean}`m` with compact spatial support,
+$`\|D_\xi^k \hat{a}(\eta, \xi)\| \le C \langle\xi\rangle^{m - k} \langle\eta\rangle^{-r}`, for every
+{lean}`k` and {lean}`r`. -/
 theorem HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_le
     (ha : a.HasCompactSpatialSupport) (k : ℕ) (r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ η ξ : CoordinateSpace n,
@@ -558,15 +587,16 @@ theorem HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_le
     exists_norm_iteratedFDeriv_fourier_slice_le_seminorm (V := V) (W := W) (m := m) ⟨K, hK⟩ k r
   exact ⟨q a, apply_nonneg _ _, hq a hKa⟩
 
-/-- The rescaled position-Fourier slice `ζ ↦ â(η, 2πζ)` is smooth. -/
+/-- The rescaled position-Fourier slice $`\zeta \mapsto \hat{a}(\eta, 2\pi\zeta)` is smooth. -/
 theorem HasCompactSpatialSupport.contDiff_fourier_slice_smul
     (ha : a.HasCompactSpatialSupport) (η : CoordinateSpace n) :
     ContDiff ℝ ∞ fun ζ : CoordinateSpace n ↦ 𝓕 (fun y ↦ a.coefficient (y, (2 * π) • ζ)) η :=
   (ha.contDiff_fourier_slice η).comp (contDiff_const_smul _)
 
-/-- The rescaled slice `ζ ↦ â(η, 2πζ)` inherits the derivative bounds of `ξ ↦ â(η, ξ)`: a bound
-`B ⟨ξ⟩ ^ (m - j) ⟨η⟩ ^ (-r)` on the `j`-th derivative gives
-`‖D^j‖ ≤ (2π) ^ j (2π) ^ |m - j| B ⟨ζ⟩ ^ (m - j) ⟨η⟩ ^ (-r)`. -/
+/-- The rescaled slice $`\zeta \mapsto \hat{a}(\eta, 2\pi\zeta)` inherits the derivative bounds of
+$`\xi \mapsto \hat{a}(\eta, \xi)`: a bound $`B \langle\xi\rangle^{m - j} \langle\eta\rangle^{-r}` on
+the {lean}`j`-th derivative gives
+$`\|D^j\| \le (2\pi)^j (2\pi)^{|m - j|} B \langle\zeta\rangle^{m - j} \langle\eta\rangle^{-r}`. -/
 theorem HasCompactSpatialSupport.norm_iteratedFDeriv_fourier_slice_smul_le
     (ha : a.HasCompactSpatialSupport) {j : ℕ} {r B : ℝ} (hB0 : 0 ≤ B)
     (hB : ∀ η ξ : CoordinateSpace n,
@@ -591,9 +621,11 @@ theorem HasCompactSpatialSupport.norm_iteratedFDeriv_fourier_slice_smul_le
           (1 + ‖η‖ ^ 2) ^ (-r / 2)) := by gcongr
     _ = _ := by ring
 
-/-- **Fréchet derivatives of the rescaled slice.** For a symbol `a` of order `m` with compact
-spatial support, the slice `ζ ↦ â(η, 2πζ)` at the angular frequency `2πζ` has derivatives
-`‖D^j â(η, 2πζ)‖ ≤ B ⟨ζ⟩ ^ (m - j) ⟨η⟩ ^ (-r)`, for every `j` and `r`. -/
+/-- *Fréchet derivatives of the rescaled slice.* For a symbol {lean}`a` of order {lean}`m` with
+compact spatial support, the slice $`\zeta \mapsto \hat{a}(\eta, 2\pi\zeta)` at the angular
+frequency $`2\pi\zeta` has derivatives
+$`\|D^j \hat{a}(\eta, 2\pi\zeta)\| \le B \langle\zeta\rangle^{m - j} \langle\eta\rangle^{-r}`, for
+every {lean}`j` and {lean}`r`. -/
 theorem HasCompactSpatialSupport.exists_norm_iteratedFDeriv_fourier_slice_smul_le
     (ha : a.HasCompactSpatialSupport) (j : ℕ) (r : ℝ) :
     ∃ B, 0 ≤ B ∧ ∀ η ζ : CoordinateSpace n,
@@ -612,12 +644,14 @@ section Quantization
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {a : Symbol n V W m}
 
-/-- **The Fourier transform of a quantization integral.** For a symbol `a` with compact spatial
-support and a continuous frequency map `g` such that `⟨g ζ⟩ ^ m ‖𝓕 u ζ‖` is integrable, the Fourier
-transform of `x ↦ ∫ exp(2πi ⟪ζ, x⟫) a(x, g ζ) (𝓕 u ζ) dζ` is `ξ ↦ ∫ â(ξ - ζ, g ζ) (𝓕 u ζ) dζ`,
-where `â(η, ξ)` is the Fourier transform of the position slice `x ↦ a(x, ξ)` at `η`. For
-`g ζ = 2πζ` this is the Fourier transform of the quantization
-(`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`). -/
+/-- *The Fourier transform of a quantization integral.* For a symbol {lean}`a` with compact spatial
+support and a continuous frequency map {lean}`g` such that
+$`\langle g \zeta\rangle^m \|\mathcal{F} u \zeta\|` is integrable, the Fourier transform of
+$`x \mapsto \int \exp(2\pi i \langle \zeta, x \rangle) a(x, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`
+is $`\xi \mapsto \int \hat{a}(\xi - \zeta, g(\zeta)) (\mathcal{F} u(\zeta)) \, d\zeta`, where
+$`\hat{a}(\eta, \xi)` is the Fourier transform of the position slice $`x \mapsto a(x, \xi)` at
+$`\eta`. For $`g(\zeta) = 2\pi\zeta` this is the Fourier transform of the quantization
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`). -/
 theorem HasCompactSpatialSupport.fourier_integral_fourierChar_smul_apply
     (ha : a.HasCompactSpatialSupport) (u : 𝓢(CoordinateSpace n, V))
     {g : CoordinateSpace n → CoordinateSpace n} (hg : Continuous g)
@@ -629,9 +663,11 @@ theorem HasCompactSpatialSupport.fourier_integral_fourierChar_smul_apply
   exact TauCeti.fourier_integral_fourierChar_smul_apply a.contDiff_coefficient.continuous hK hC hKa
     u hg hgu ξ
 
-/-- **The Fourier transform of the quantization.** For a symbol `a` with compact spatial support,
-`𝓕 (Op(a) u) ξ = ∫ â(ξ - ζ, 2πζ) (𝓕 u ζ) dζ`, where `â(η, ξ)` is the Fourier transform of the
-position slice `x ↦ a(x, ξ)` at `η`. -/
+/-- *The Fourier transform of the quantization.* For a symbol {lean}`a` with compact spatial
+support,
+$`\mathcal{F}(\operatorname{Op}(a) u)(\xi) = \int \hat{a}(\xi - \zeta, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`,
+where $`\hat{a}(\eta, \xi)` is the Fourier transform of the position slice $`x \mapsto a(x, \xi)` at
+$`\eta`. -/
 theorem HasCompactSpatialSupport.fourier_quantizeSchwartzValue (ha : a.HasCompactSpatialSupport)
     (u : 𝓢(CoordinateSpace n, V)) (ξ : CoordinateSpace n) :
     𝓕 (quantizeSchwartzValue a.coefficient u) ξ =
@@ -640,10 +676,11 @@ theorem HasCompactSpatialSupport.fourier_quantizeSchwartzValue (ha : a.HasCompac
   obtain ⟨C, -, hC⟩ := a.exists_bound_coefficient K hK
   exact TauCeti.fourier_quantizeSchwartzValue a.contDiff_coefficient.continuous hK hC hKa u ξ
 
-/-- **The Sobolev estimate on Schwartz functions.** For a symbol `a` of order `m` with compact
-spatial support and every real `s`, there is a constant `C` with
-`‖⟨ξ⟩ ^ (s - m) 𝓕 (Op(a) u)‖_{L²} ≤ C ‖⟨ξ⟩ ^ s 𝓕 u‖_{L²}` for every Schwartz function `u`, that
-is, `‖Op(a) u‖_{H^{s-m}} ≤ C ‖u‖_{H^s}`. -/
+/-- *The Sobolev estimate on Schwartz functions.* For a symbol {lean}`a` of order {lean}`m` with
+compact spatial support and every real {lean}`s`, there is a constant $`C` with
+$`\|\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(a) u)\|_{L^2} \le C \|\langle\xi\rangle^s \mathcal{F} u\|_{L^2}`
+for every Schwartz function $`u`, that is,
+$`\|\operatorname{Op}(a) u\|_{H^{s-m}} \le C \|u\|_{H^s}`. -/
 theorem HasCompactSpatialSupport.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le
     (ha : a.HasCompactSpatialSupport) (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ u : 𝓢(CoordinateSpace n, V),
@@ -659,8 +696,8 @@ theorem HasCompactSpatialSupport.exists_eLpNorm_smul_fourier_quantizeSchwartzVal
   exact ⟨C * C₀, mul_nonneg hC hC₀,
     h a.coefficient K C' C₀ a.contDiff_coefficient.continuous hK hC' hKa hdecay⟩
 
-/-- The symbol `φ(x) id` of multiplication by a compactly supported Schwartz function `φ` has
-compact spatial support. -/
+/-- The symbol $`\varphi(x) id` of multiplication by a compactly supported Schwartz function
+{lean}`φ` has compact spatial support. -/
 theorem hasCompactSpatialSupport_ofSpatial_smul_id {φ : 𝓢(CoordinateSpace n, ℂ)}
     (hφ : HasCompactSupport φ) :
     (ofSpatial (fun x ↦ φ x • ContinuousLinearMap.id ℂ V)
@@ -677,7 +714,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {a : Symbol n V W m}
 
 /-- The quantization of a symbol with compact spatial support, as a linear map from Schwartz
-functions to `L²`. -/
+functions to $`L^2`. -/
 private def HasCompactSpatialSupport.quantizeLp (ha : a.HasCompactSpatialSupport) :
     𝓢(CoordinateSpace n, V) →ₗ[ℂ] Lp W 2 (volume : Measure (CoordinateSpace n)) where
   toFun u := (ha.memLp_quantizeSchwartzValue u 2).toLp _
@@ -699,8 +736,9 @@ private theorem HasCompactSpatialSupport.quantizeLp_apply (ha : a.HasCompactSpat
   (rfl)
 
 omit [CompleteSpace V] in
-/-- The weighted Fourier transform of the quantization is the tempered distribution of the
-`L²` function `⟨ξ⟩ ^ r 𝓕 (Op(a) u)`, whenever the latter lies in `L²`. -/
+/-- The weighted Fourier transform of the quantization is the tempered distribution of the $`L^2`
+function $`\langle\xi\rangle^r \mathcal{F} (\operatorname{Op}(a) u)`, whenever the latter lies in
+$`L^2`. -/
 private theorem HasCompactSpatialSupport.smulLeftCLM_fourier_quantizeLp
     (ha : a.HasCompactSpatialSupport) (r : ℝ) (u : 𝓢(CoordinateSpace n, V))
     (hG : MemLp (fun ξ ↦ (((1 + ‖ξ‖ ^ 2) ^ (r / 2) : ℝ) : ℂ) •
@@ -735,8 +773,8 @@ private theorem HasCompactSpatialSupport.memSobolev_quantizeLp (ha : a.HasCompac
     (ha.memLp_smul_fourier_quantizeSchwartzValue s u)⟩
 
 omit [CompleteSpace V] in
-/-- The quantization of a symbol of order `m` with compact spatial support, as a linear map from
-Schwartz functions to `H^{s - m}`. -/
+/-- The quantization of a symbol of order {lean}`m` with compact spatial support, as a linear map
+from Schwartz functions to $`H^{s - m}`. -/
 private def HasCompactSpatialSupport.quantizeBessel (ha : a.HasCompactSpatialSupport) (s : ℝ) :
     𝓢(CoordinateSpace n, V) →ₗ[ℂ] H^{s - m}(CoordinateSpace n, W) where
   toFun u := (ha.memSobolev_quantizeLp s u).toBesselPotentialSpace
@@ -755,7 +793,7 @@ private theorem HasCompactSpatialSupport.toDistr_quantizeBessel (ha : a.HasCompa
     (ha.quantizeBessel s u).toDistr = (ha.quantizeLp u : 𝓢'(CoordinateSpace n, W)) :=
   MemSobolev.toBesselPotentialSpace_toDistr _
 
-/-- On Schwartz functions the quantization is bounded from `H^s` to `H^{s - m}`, with any
+/-- On Schwartz functions the quantization is bounded from $`H^s` to $`H^{s - m}`, with any
 constant of the Sobolev estimate on the Fourier side. -/
 private theorem HasCompactSpatialSupport.norm_quantizeBessel_le
     (ha : a.HasCompactSpatialSupport) (s : ℝ) {C : ℝ} (hC0 : 0 ≤ C)
@@ -781,20 +819,23 @@ private theorem HasCompactSpatialSupport.exists_norm_quantizeBessel_le
   obtain ⟨C, hC0, hC⟩ := ha.exists_eLpNorm_smul_fourier_quantizeSchwartzValue_le s
   exact ⟨C, ha.norm_quantizeBessel_le s hC0 hC⟩
 
-/-- **Sobolev mapping of pseudodifferential operators with compact spatial support.** The left
-quantization `Op(a)` of a symbol `a` of order `m` with compact spatial support extends from
-Schwartz functions to a bounded operator `H^s(ℝⁿ; V) → H^{s - m}(ℝⁿ; W)` between Bessel-potential
-spaces, for every real `s`. On a Schwartz function `u` it is the tempered distribution of the
-function `Op(a) u` (`TauCeti.Symbol.toDistr_quantizeSobolev_toBesselPotentialSpaceCLM_apply`), and
-it is the unique continuous linear map with this property
-(`BesselPotentialSpace.continuousLinearMap_ext`). -/
+/-- *Sobolev mapping of pseudodifferential operators with compact spatial support.* The left
+quantization $`\operatorname{Op}(a)` of a symbol {lean}`a` of order {lean}`m` with compact spatial
+support extends from Schwartz functions to a bounded operator
+$`H^s(\mathbb{R}^n; V) \to H^{s - m}(\mathbb{R}^n; W)` between Bessel-potential spaces, for every
+real {lean}`s`. On a Schwartz function $`u` it is the tempered distribution of the function
+$`\operatorname{Op}(a) u`
+({forward}`TauCeti.Symbol.toDistr_quantizeSobolev_toBesselPotentialSpaceCLM_apply`), and it is the
+unique continuous linear map with this property
+({name}`BesselPotentialSpace.continuousLinearMap_ext`). -/
 def quantizeSobolev (a : Symbol n V W m) (ha : a.HasCompactSpatialSupport) (s : ℝ) :
     H^{s}(CoordinateSpace n, V) →L[ℂ] H^{s - m}(CoordinateSpace n, W) :=
   (ha.quantizeBessel s).extendOfNorm
     (SchwartzMap.toBesselPotentialSpaceCLM (E := CoordinateSpace n) (F := V) s 2).toLinearMap
 
-/-- On a Schwartz function `u`, the operator `Op(a) : H^s → H^{s - m}` gives the tempered
-distribution of the function `Op(a) u = quantizeSchwartzValue a.coefficient u`. -/
+/-- On a Schwartz function {lean}`u`, the operator $`\operatorname{Op}(a) : H^s \to H^{s - m}` gives
+the tempered distribution of the function $`\operatorname{Op}(a) u` =
+{lean}`quantizeSchwartzValue a.coefficient u`. -/
 @[simp]
 theorem toDistr_quantizeSobolev_toBesselPotentialSpaceCLM_apply
     (ha : a.HasCompactSpatialSupport) (s : ℝ) (u : 𝓢(CoordinateSpace n, V))
@@ -811,8 +852,10 @@ theorem toDistr_quantizeSobolev_toBesselPotentialSpaceCLM_apply
   exact integral_congr_ae ((ha.memLp_quantizeSchwartzValue u 2).coeFn_toLp.mono fun x hx ↦ by
     simp only [hx])
 
-/-- On a Schwartz function `u`, the operator `Op(a) : H^s → H^{s - m}` gives the element of
-`H^{s - m}` defined by the Schwartz function `Op(a) u`, which has compact support. -/
+/-- On a Schwartz function {lean}`u`, the operator $`\operatorname{Op}(a) : H^s \to H^{s - m}` gives
+the element of $`H^{s - m}` defined by the Schwartz function $`\operatorname{Op}(a) u`, which has
+compact support.
+-/
 theorem HasCompactSpatialSupport.quantizeSobolev_toBesselPotentialSpaceCLM
     (ha : a.HasCompactSpatialSupport) (s : ℝ) (u : 𝓢(CoordinateSpace n, V)) :
     a.quantizeSobolev ha s (SchwartzMap.toBesselPotentialSpaceCLM s 2 u) =
@@ -823,8 +866,8 @@ theorem HasCompactSpatialSupport.quantizeSobolev_toBesselPotentialSpaceCLM
   ext φ
   simp
 
-/-- The operator norm of `Op(a) : H^s → H^{s - m}` is at most any constant of the Sobolev
-estimate on the Fourier side. -/
+/-- The operator norm of $`\operatorname{Op}(a) : H^s \to H^{s - m}` is at most any constant of the
+Sobolev estimate on the Fourier side. -/
 private theorem norm_quantizeSobolev_le_of_eLpNorm_le (ha : a.HasCompactSpatialSupport) (s : ℝ)
     {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ u : 𝓢(CoordinateSpace n, V),
@@ -837,10 +880,11 @@ private theorem norm_quantizeSobolev_le_of_eLpNorm_le (ha : a.HasCompactSpatialS
     (SchwartzMap.denseRange_toBesselPotentialSpaceCLM (p := 2) s ENNReal.ofNat_ne_top) hC0
     (ha.norm_quantizeBessel_le s hC0 hC)
 
-/-- **The operator norm is controlled by finitely many symbol seminorms.** For a compact set `K`
-and a real `s` there are finitely many words `α` and a constant `C` such that every symbol `a` of
-order `m` vanishing at positions outside `K` satisfies
-`‖Op(a)‖_{H^s → H^{s - m}} ≤ C ∑_α p_{K,α,[]}(a)`. Only position derivatives of `a` enter. -/
+/-- *The operator norm is controlled by finitely many symbol seminorms.* For a compact set {lean}`K`
+and a real {lean}`s` there are finitely many words $`\alpha` and a constant $`C` such that every
+symbol $`a` of order {lean}`m` vanishing at positions outside {lean}`K` satisfies
+$`\|\operatorname{Op}(a)\|_{H^s \to H^{s - m}} \le C \sum_\alpha p_{K,\alpha,[]}(a)`. Only position
+derivatives of $`a` enter. -/
 theorem exists_norm_quantizeSobolev_le_sum_seminorm (K : Compacts (CoordinateSpace n)) (s : ℝ) :
     ∃ (t : Finset (List (Fin n))) (C : ℝ), 0 ≤ C ∧
       ∀ (a : Symbol n V W m) (ha : a.HasCompactSpatialSupport),
@@ -857,9 +901,10 @@ theorem exists_norm_quantizeSobolev_le_sum_seminorm (K : Compacts (CoordinateSpa
   exact norm_quantizeSobolev_le_of_eLpNorm_le ha s (mul_nonneg hD (mul_nonneg hC hP))
     (hE a.coefficient K C' _ a.contDiff_coefficient.continuous K.isCompact hC' haK (h a haK))
 
-/-- **Uniform operator bounds.** If the symbols `a_y` of order `m` all vanish at positions
-outside a fixed compact set `K` and their seminorms `p_{K,α,[]}(a_y)` are bounded uniformly in
-`y`, the operators `Op(a_y) : H^s → H^{s - m}` are bounded uniformly in `y`. -/
+/-- *Uniform operator bounds.* If the symbols $`a_y` of order {lean}`m` all vanish at positions
+outside a fixed compact set {lean}`K` and their seminorms $`p_{K,\alpha,[]}(a_y)` are bounded
+uniformly in $`y`, the operators $`\operatorname{Op}(a_y) : H^s \to H^{s - m}` are bounded uniformly
+in $`y`. -/
 theorem exists_forall_norm_quantizeSobolev_le {Y : Type*} (a : Y → Symbol n V W m)
     {K : Compacts (CoordinateSpace n)} (haK : ∀ y, ∀ x ∉ K, ∀ ξ, (a y).coefficient (x, ξ) = 0)
     (ha : ∀ α, BddAbove (Set.range fun y ↦ Symbol.seminorm K α [] (a y))) (s : ℝ) :
@@ -871,10 +916,10 @@ theorem exists_forall_norm_quantizeSobolev_le {Y : Type*} (a : Y → Symbol n V 
   refine ⟨C * ∑ α ∈ t, B α, fun y ↦ (hop _ _ (haK y)).trans ?_⟩
   exact mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun α _ ↦ hB α ⟨y, rfl⟩) hC0
 
-/-- **Uniform Sobolev bounds for a bounded family of symbols.** Let `a i` be symbols of order `m`
-whose position-derivative seminorms `p_{K,α,[]}(a i)` on a compact set `K` are bounded uniformly
-in `i`. Then for every smooth `ψ` supported in `K`, the operators `Op(ψ a i) : H^s → H^{s - m}`
-have operator norms bounded uniformly in `i`. -/
+/-- *Uniform Sobolev bounds for a bounded family of symbols.* Let $`a(i)` be symbols of order
+{lean}`m` whose position-derivative seminorms $`p_{K,\alpha,[]}(a i)` on a compact set {lean}`K` are
+bounded uniformly in $`i`. Then for every smooth {lean}`ψ` supported in {lean}`K`, the operators
+$`\operatorname{Op}(\psi a i) : H^s \to H^{s - m}` have operator norms bounded uniformly in $`i`. -/
 theorem exists_norm_quantizeSobolev_smulLeft_le {ι : Type*} (K : Compacts (CoordinateSpace n))
     {a : ι → Symbol n V W m} (ha : ∀ α, BddAbove (Set.range fun i ↦ Symbol.seminorm K α [] (a i)))
     {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ) (hψK : tsupport ψ ⊆ K) (s : ℝ) :
@@ -900,10 +945,11 @@ theorem exists_norm_quantizeSobolev_smulLeft_le {ι : Type*} (K : Compacts (Coor
       (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun α _ ↦ hb α i) hC)⟩
   simp [image_eq_zero_of_notMem_tsupport fun h ↦ hx (hψK h)]
 
-/-- **Uniform Sobolev bounds for a localized bounded family of symbols.** Let `τ i` be symbols of
-order `m` each of whose seminorms is bounded uniformly in `i`, and `ψ` a compactly supported smooth
-real function of the position. Then the localized operators `Op(ψ τ i) : H^s → H^{s - m}` are
-bounded uniformly in `i`, for every `s`. -/
+/-- *Uniform Sobolev bounds for a localized bounded family of symbols.* Let $`\tau i` be symbols of
+order {lean}`m` each of whose seminorms is bounded uniformly in $`i`, and {lean}`ψ` a compactly
+supported smooth real function of the position. Then the localized operators
+$`\operatorname{Op}(\psi \tau i) : H^s \to H^{s - m}` are bounded uniformly in $`i`, for every
+{lean}`s`. -/
 theorem exists_norm_quantizeSobolev_ofSpatial_comp_le {ι : Type*} {τ : ι → Symbol n V W m}
     (hτ : ∀ (L : Compacts (CoordinateSpace n)) (α β : List (Fin n)),
       ∃ C, ∀ i, Symbol.seminorm L α β (τ i) ≤ C)
@@ -920,15 +966,15 @@ theorem exists_norm_quantizeSobolev_ofSpatial_comp_le {ι : Type*} {τ : ι → 
       ⟨D, by rintro _ ⟨i, rfl⟩; exact hD i⟩) s
   exact ⟨C, fun i _ ↦ hC i⟩
 
-/-- The operator `Op(a)` does not depend on the proof that `a` has compact spatial support, and
-equal symbols give equal operators. -/
+/-- The operator $`\operatorname{Op}(a)` does not depend on the proof that {lean}`a` has compact
+spatial support, and equal symbols give equal operators. -/
 private theorem quantizeSobolev_congr {b : Symbol n V W m} (hab : a = b)
     (ha : a.HasCompactSpatialSupport) (hb : b.HasCompactSpatialSupport) (s : ℝ) :
     a.quantizeSobolev ha s = b.quantizeSobolev hb s := by
   subst hab
   rfl
 
-/-- The operator `Op(a) : H^s → H^{s - m}` is additive in the symbol. -/
+/-- The operator $`\operatorname{Op}(a) : H^s \to H^{s - m}` is additive in the symbol. -/
 theorem quantizeSobolev_add {b : Symbol n V W m} (ha : a.HasCompactSpatialSupport)
     (hb : b.HasCompactSpatialSupport) (hab : (a + b).HasCompactSpatialSupport) (s : ℝ) :
     (a + b).quantizeSobolev hab s = a.quantizeSobolev ha s + b.quantizeSobolev hb s := by
@@ -946,7 +992,7 @@ theorem quantizeSobolev_add {b : Symbol n V W m} (ha : a.HasCompactSpatialSuppor
   dsimp only
   rw [coefficient_add, quantizeSchwartzValue_coefficient_add, smul_add]
 
-/-- The operator `Op(a) : H^s → H^{s - m}` is homogeneous in the symbol. -/
+/-- The operator $`\operatorname{Op}(a) : H^s \to H^{s - m}` is homogeneous in the symbol. -/
 theorem quantizeSobolev_smul (ha : a.HasCompactSpatialSupport) (c : ℂ)
     (hca : (c • a).HasCompactSpatialSupport) (s : ℝ) :
     (c • a).quantizeSobolev hca s = c • a.quantizeSobolev ha s := by
@@ -958,30 +1004,31 @@ theorem quantizeSobolev_smul (ha : a.HasCompactSpatialSupport) (c : ℂ)
     quantizeSchwartzValue_smul_left, smul_comm (φ _) c]
   exact integral_smul c _
 
-/-- The zero symbol quantizes to the zero operator `H^s → H^{s - m}`. -/
+/-- The zero symbol quantizes to the zero operator $`H^s \to H^{s - m}`. -/
 @[simp]
 theorem quantizeSobolev_zero (h : (0 : Symbol n V W m).HasCompactSpatialSupport) (s : ℝ) :
     (0 : Symbol n V W m).quantizeSobolev h s = 0 := by
   have h₀ := quantizeSobolev_add h h (by rwa [add_zero]) s
   rwa [quantizeSobolev_congr (add_zero 0) _ h s, left_eq_add] at h₀
 
-/-- The operator `Op(a) : H^s → H^{s - m}` takes the negated symbol to the negated operator. -/
+/-- The operator $`\operatorname{Op}(a) : H^s \to H^{s - m}` takes the negated symbol to the negated
+operator. -/
 theorem quantizeSobolev_neg (ha : a.HasCompactSpatialSupport)
     (hna : (-a).HasCompactSpatialSupport) (s : ℝ) :
     (-a).quantizeSobolev hna s = -a.quantizeSobolev ha s := by
   rw [quantizeSobolev_congr (neg_one_smul ℂ a).symm hna (ha.smul (-1)) s,
     quantizeSobolev_smul ha, neg_one_smul]
 
-/-- The operator `Op(a) : H^s → H^{s - m}` is additive in the symbol, so it takes differences of
-symbols to differences of operators. -/
+/-- The operator $`\operatorname{Op}(a) : H^s \to H^{s - m}` is additive in the symbol, so it takes
+differences of symbols to differences of operators. -/
 theorem quantizeSobolev_sub {b : Symbol n V W m} (ha : a.HasCompactSpatialSupport)
     (hb : b.HasCompactSpatialSupport) (hab : (a - b).HasCompactSpatialSupport) (s : ℝ) :
     (a - b).quantizeSobolev hab s = a.quantizeSobolev ha s - b.quantizeSobolev hb s := by
   rw [eq_sub_iff_add_eq, ← quantizeSobolev_add hab hb (by rwa [sub_add_cancel]) s]
   exact quantizeSobolev_congr (sub_add_cancel a b) _ _ s
 
-/-- The tempered distribution of `Op(a - b) u` is the difference of those of `Op(a) u` and
-`Op(b) u`. -/
+/-- The tempered distribution of $`\operatorname{Op}(a - b) u` is the difference of those of
+$`\operatorname{Op}(a) u` and $`\operatorname{Op}(b) u`. -/
 theorem toDistr_quantizeSobolev_sub_apply {b : Symbol n V W m} (ha : a.HasCompactSpatialSupport)
     (hb : b.HasCompactSpatialSupport) (hab : (a - b).HasCompactSpatialSupport) (s : ℝ)
     (u : H^{s}(CoordinateSpace n, V)) :
@@ -990,9 +1037,10 @@ theorem toDistr_quantizeSobolev_sub_apply {b : Symbol n V W m} (ha : a.HasCompac
   rw [quantizeSobolev_sub ha hb hab, _root_.sub_apply,
     BesselPotentialSpace.toDistr_sub]
 
-/-- **Continuity in the symbol.** If `t ↦ a t` is a continuous family of symbols of order `m`
-that all vanish at positions outside a fixed compact set `K`, then `t ↦ Op(a t)` is continuous
-into the bounded operators `H^s → H^{s - m}` with the operator norm. -/
+/-- *Continuity in the symbol.* If $`t \mapsto a t` is a continuous family of symbols of order
+{lean}`m` that all vanish at positions outside a fixed compact set {lean}`K`, then
+$`t \mapsto \operatorname{Op}(a t)` is continuous into the bounded operators $`H^s \to H^{s - m}`
+with the operator norm. -/
 theorem continuous_quantizeSobolev {X : Type*} [TopologicalSpace X] {a : X → Symbol n V W m}
     (hcont : Continuous a) {K : Compacts (CoordinateSpace n)}
     (haK : ∀ t, ∀ x ∉ K, ∀ ξ, (a t).coefficient (x, ξ) = 0) (s : ℝ) :
@@ -1015,10 +1063,11 @@ theorem continuous_quantizeSobolev {X : Type*} [TopologicalSpace X] {a : X → S
           (hcont.sub continuous_const)).tendsto' t₀ 0 (by simp)
     simpa using h.const_mul C
 
-/-- **Extensions of a quantization agree as distributions.** If a bounded operator
-`T : H^s(ℝⁿ; V) → H^r(ℝⁿ; W)` agrees on Schwartz functions with the quantization of a symbol `a`
-with compact spatial support, then `T u` and `Op(a) u ∈ H^{s - m}` are the same tempered
-distribution for every `u ∈ H^s`, whatever the target order `r`. -/
+/-- *Extensions of a quantization agree as distributions.* If a bounded operator
+$`T : H^s(\mathbb{R}^n; V) \to H^r(\mathbb{R}^n; W)` agrees on Schwartz functions with the
+quantization of a symbol {lean}`a` with compact spatial support, then {lean}`T u` and
+$`\operatorname{Op}(a) u \in H^{s - m}` are the same tempered distribution for every $`u \in H^s`,
+whatever the target order {lean}`r`. -/
 theorem toDistr_apply_eq_toDistr_quantizeSobolev (ha : a.HasCompactSpatialSupport) {s r : ℝ}
     {T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{r}(CoordinateSpace n, W)}
     (hT : ∀ (u : 𝓢(CoordinateSpace n, V)) (φ : 𝓢(CoordinateSpace n, ℂ)),
@@ -1038,10 +1087,11 @@ theorem toDistr_apply_eq_toDistr_quantizeSobolev (ha : a.HasCompactSpatialSuppor
   simpa only [ContinuousLinearMap.comp_apply, BesselPotentialSpace.toDistr_inclusion] using
     congrArg BesselPotentialSpace.toDistr (DFunLike.congr_fun h u)
 
-/-- **Compatibility of the Sobolev extensions.** The operator `Op(a) : H^s → H^{s - m}` only
-depends on the coefficient of `a` and on the tempered distribution of its argument: symbols `a`
-and `b` of orders `m` and `m'` with the same coefficient give the same tempered distribution on
-`u ∈ H^s` and `v ∈ H^t` whenever `u` and `v` have the same tempered distribution. -/
+/-- *Compatibility of the Sobolev extensions.* The operator
+$`\operatorname{Op}(a) : H^s \to H^{s - m}` only depends on the coefficient of {lean}`a` and on the
+tempered distribution of its argument: symbols {lean}`a` and {lean}`b` of orders {lean}`m` and
+{lean}`m'` with the same coefficient give the same tempered distribution on $`u \in H^s` and
+$`v \in H^t` whenever {lean}`u` and {lean}`v` have the same tempered distribution. -/
 theorem toDistr_quantizeSobolev_congr {m' : ℝ} {b : Symbol n V W m'}
     (hab : a.coefficient = b.coefficient) (ha : a.HasCompactSpatialSupport)
     (hb : b.HasCompactSpatialSupport) {s t : ℝ} {u : H^{s}(CoordinateSpace n, V)}
@@ -1056,10 +1106,10 @@ theorem toDistr_quantizeSobolev_congr {m' : ℝ} {b : Symbol n V W m'}
     ext φ
     simp [hab]
 
-/-- **Multiplication operators.** For a Schwartz function `φ` such that the symbol `φ(x) id` of
-order `0` has compact spatial support, for instance a compactly supported `φ`
-(`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`), this symbol quantizes to
-multiplication by `φ` on `H^s`. -/
+/-- *Multiplication operators.* For a Schwartz function {lean}`φ` such that the symbol
+$`\varphi(x) id` of order $`0` has compact spatial support, for instance a compactly supported
+{lean}`φ` ({name}`TauCeti.Symbol.hasCompactSpatialSupport_ofSpatial_smul_id`), this symbol quantizes
+to multiplication by {lean}`φ` on $`H^s`. -/
 theorem toDistr_quantizeSobolev_ofSpatial_smul_id (φ : 𝓢(CoordinateSpace n, ℂ))
     (h : (ofSpatial (fun x ↦ φ x • ContinuousLinearMap.id ℂ V)
       ((φ.smooth ⊤).smul contDiff_const)).HasCompactSpatialSupport)
@@ -1080,10 +1130,10 @@ theorem toDistr_quantizeSobolev_ofSpatial_smul_id (φ : 𝓢(CoordinateSpace n, 
     exact integral_congr_ae (.of_forall fun x ↦ smul_comm _ _ _)
   rw [key, ContinuousLinearMap.comp_apply, BesselPotentialSpace.toDistr_inclusion]
 
-/-- **Smoothing operators gain every number of derivatives.** A smoothing symbol `a` with
-compact spatial support quantizes to a bounded operator `T : H^r → H^s` for arbitrary real orders
-`r` and `s`: for every `v ∈ H^t` and `u ∈ H^r` with the same tempered distribution, `Op(a) v` and
-`T u` have the same tempered distribution. -/
+/-- *Smoothing operators gain every number of derivatives.* A smoothing symbol {lean}`a` with
+compact spatial support quantizes to a bounded operator $`T : H^r \to H^s` for arbitrary real orders
+{lean}`r` and {lean}`s`: for every $`v \in H^t` and $`u \in H^r` with the same tempered
+distribution, $`\operatorname{Op}(a) v` and $`T u` have the same tempered distribution. -/
 theorem IsSmoothing.exists_continuousLinearMap_toDistr_quantizeSobolev_eq (hsm : a.IsSmoothing)
     (ha : a.HasCompactSpatialSupport) (r s : ℝ) :
     ∃ T : H^{r}(CoordinateSpace n, V) →L[ℂ] H^{s}(CoordinateSpace n, W),
@@ -1096,8 +1146,9 @@ theorem IsSmoothing.exists_continuousLinearMap_toDistr_quantizeSobolev_eq (hsm :
   rw [ContinuousLinearMap.comp_apply, BesselPotentialSpace.toDistr_inclusion]
   exact toDistr_quantizeSobolev_congr hb.symm ha hbK huv
 
-/-- **Changing the order of the symbol.** Viewing a symbol of order `m` as a symbol of order
-`m' ≥ m` gives the operator `H^s → H^{s - m}` followed by the inclusion `H^{s - m} ⊆ H^{s - m'}`. -/
+/-- *Changing the order of the symbol.* Viewing a symbol of order {lean}`m` as a symbol of order
+$`m' \ge m` gives the operator $`H^s \to H^{s - m}` followed by the inclusion
+$`H^{s - m} \subseteq H^{s - m'}`. -/
 theorem quantizeSobolev_inclusion {m' : ℝ} (h : m ≤ m') (ha : a.HasCompactSpatialSupport)
     (ha' : (inclusion h a).HasCompactSpatialSupport) (s : ℝ) :
     (inclusion h a).quantizeSobolev ha' s =
@@ -1107,8 +1158,8 @@ theorem quantizeSobolev_inclusion {m' : ℝ} (h : m ≤ m') (ha : a.HasCompactSp
   ext φ
   simp [coefficient_inclusion]
 
-/-- **Changing the Sobolev order.** The operators `Op(a) : H^s → H^{s - m}` for the different
-orders `s` are compatible with the inclusions `H^s ⊆ H^r`. -/
+/-- *Changing the Sobolev order.* The operators $`\operatorname{Op}(a) : H^s \to H^{s - m}` for the
+different orders {lean}`s` are compatible with the inclusions $`H^s \subseteq H^r`. -/
 theorem quantizeSobolev_comp_inclusion (ha : a.HasCompactSpatialSupport) {r s : ℝ} (h : r ≤ s) :
     a.quantizeSobolev ha r ∘L BesselPotentialSpace.inclusion h =
       BesselPotentialSpace.inclusion (by linarith) ∘L a.quantizeSobolev ha s := by
@@ -1117,8 +1168,9 @@ theorem quantizeSobolev_comp_inclusion (ha : a.HasCompactSpatialSupport) {r s : 
   ext φ
   simp
 
-/-- **Multiplication operators.** The symbol `ψ(x)` of multiplication by a compactly supported
-Schwartz function `ψ` quantizes to the multiplication operator `u ↦ ψ u` on `H^s`. -/
+/-- *Multiplication operators.* The symbol $`\psi(x)` of multiplication by a compactly supported
+Schwartz function {lean}`ψ` quantizes to the multiplication operator $`u \mapsto \psi u` on $`H^s`.
+-/
 theorem quantizeSobolev_ofSpatial_smul {ψ : 𝓢(CoordinateSpace n, ℂ)} (hψ : ContDiff ℝ ∞
       fun x ↦ ψ x • ContinuousLinearMap.id ℂ V)
     (h : (ofSpatial (fun x ↦ ψ x • ContinuousLinearMap.id ℂ V) hψ).HasCompactSpatialSupport)
@@ -1135,8 +1187,9 @@ theorem quantizeSobolev_ofSpatial_smul {ψ : 𝓢(CoordinateSpace n, ℂ)} (hψ 
     smulLeftCLM_toTemperedDistributionCLM_eq, SchwartzMap.toTemperedDistributionCLM_apply_apply,
     SchwartzMap.smulLeftCLM_apply_apply ψ.hasTemperateGrowth]
 
-/-- **Smoothing operators gain every order of regularity.** For a smoothing symbol `a` with compact
-spatial support, the quantization `Op(a) u` of any `u ∈ H^s` lies in `H^t` for every real `t`. -/
+/-- *Smoothing operators gain every order of regularity.* For a smoothing symbol {lean}`a` with
+compact spatial support, the quantization $`\operatorname{Op}(a) u` of any $`u \in H^s` lies in
+$`H^t` for every real {lean}`t`. -/
 theorem IsSmoothing.memSobolev_toDistr_quantizeSobolev (ha : a.IsSmoothing)
     (hc : a.HasCompactSpatialSupport) (s t : ℝ) (u : H^{s}(CoordinateSpace n, V)) :
     MemSobolev t 2 (a.quantizeSobolev hc s u).toDistr := by
@@ -1146,20 +1199,22 @@ theorem IsSmoothing.memSobolev_toDistr_quantizeSobolev (ha : a.IsSmoothing)
   rw [toDistr_quantizeSobolev_congr hb.symm hc hbc (v := u) rfl]
   simpa only [sub_sub_cancel] using (b.quantizeSobolev hbc s u).memSobolev_toDistr
 
-/-- **A symbol of order `m` costs `m` derivatives at every Sobolev order.** If `u ∈ H^t` has a
-tempered distribution lying in `H^s`, then `Op(a) u ∈ H^{s - m}`, whatever the order `t` at which
-`Op(a)` is applied. -/
+/-- *A symbol of order {lean}`m` costs {lean}`m` derivatives at every Sobolev order.* If
+$`u \in H^t` has a tempered distribution lying in $`H^s`, then
+$`\operatorname{Op}(a) u \in H^{s - m}`, whatever the order {lean}`t` at which
+$`\operatorname{Op}(a)` is applied. -/
 theorem memSobolev_toDistr_quantizeSobolev (ha : a.HasCompactSpatialSupport) {s t : ℝ}
     {u : H^{t}(CoordinateSpace n, V)} (hu : MemSobolev s 2 u.toDistr) :
     MemSobolev (s - m) 2 (a.quantizeSobolev ha t u).toDistr := by
   rw [toDistr_quantizeSobolev_congr rfl ha ha hu.toBesselPotentialSpace_toDistr.symm]
   exact (a.quantizeSobolev ha s _).memSobolev_toDistr
 
-/-- **Composition with constant maps of the fibres.** Let `Φ` act on the coefficients by
-`T ↦ L ∘ T ∘ K` for continuous linear maps `L : W →L[ℂ] W'` and `K : V' →L[ℂ] V`. Then the
-quantization of the symbol `L ∘ a(x, ξ) ∘ K` is `L ∘ Op(a) ∘ K` as an operator
-`H^s(ℝⁿ; V') → H^{s - m}(ℝⁿ; W')`, where `L` and `K` act on the values
-(`BesselPotentialSpace.postcomp`). -/
+/-- *Composition with constant maps of the fibres.* Let {lean}`Φ` act on the coefficients by
+$`T \mapsto L \circ T \circ K` for continuous linear maps {lean}`L : W →L[ℂ] W'` and
+{lean}`K : V' →L[ℂ] V`. Then the quantization of the symbol $`L \circ a(x, \xi) \circ K` is
+$`L \circ \operatorname{Op}(a) \circ K` as an operator
+$`H^s(\mathbb{R}^n; V') \to H^{s - m}(\mathbb{R}^n; W')`, where {lean}`L` and {lean}`K` act on the
+values ({name}`BesselPotentialSpace.postcomp`). -/
 theorem quantizeSobolev_map {V' W' : Type*} [NormedAddCommGroup V'] [InnerProductSpace ℂ V']
     [CompleteSpace V'] [NormedAddCommGroup W'] [InnerProductSpace ℂ W'] [CompleteSpace W']
     (ha : a.HasCompactSpatialSupport) {Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')} (L : W →L[ℂ] W')
@@ -1180,10 +1235,11 @@ theorem quantizeSobolev_map {V' W' : Type*} [NormedAddCommGroup V'] [InnerProduc
     coefficient_map_eq_comp_comp L K hΦ]
   simp only [quantizeSchwartzValue_comp_comp, map_smul]
 
-/-- **Components of a matrix-valued quantization.** For a functional `ℓ` on `W` and a basis
-`(e_j)` of `V` with dual basis `(c_j)`, the component `ℓ ∘ Op(a)` of the quantization of a symbol
-`a` with values in `V →L[ℂ] W` is the sum over `j` of the scalar quantizations of the entries
-`ℓ ∘ a ∘ e_j`, applied to the coordinates `c_j v`. -/
+/-- *Components of a matrix-valued quantization.* For a functional {lean}`ℓ` on {lean}`W` and a
+basis $`(e_j)` of {lean}`V` with dual basis $`(c_j)`, the component
+$`\mathcal{l} \circ \operatorname{Op}(a)` of the quantization of a symbol {lean}`a` with values in
+{lean}`V →L[ℂ] W` is the sum over $`j` of the scalar quantizations of the entries
+$`\mathcal{l} \circ a \circ e_j`, applied to the coordinates $`c_j v`. -/
 theorem postcomp_comp_quantizeSobolev [FiniteDimensional ℂ V] (ha : a.HasCompactSpatialSupport)
     {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ V) (ℓ : W →L[ℂ] ℂ) (t : ℝ) :
     BesselPotentialSpace.postcomp _ _ 2 ℓ ∘L a.quantizeSobolev ha t =
@@ -1194,9 +1250,10 @@ theorem postcomp_comp_quantizeSobolev [FiniteDimensional ℂ V] (ha : a.HasCompa
     quantizeSobolev_map ha ℓ _ (entryMap_apply ℓ _), ← map_sum,
     BesselPotentialSpace.sum_postcomp_toSpanSingleton_coord]
 
-/-- **Scalar symbols act componentwise.** For a scalar symbol `c` with compact spatial support, the
-symbol `c(x, ξ) Id_V` with values in the endomorphisms of `V` quantizes to an operator commuting
-with every functional `ℓ` on `V`: `ℓ (Op(c Id_V) v) = Op(c) (ℓ v)`. -/
+/-- *Scalar symbols act componentwise.* For a scalar symbol {lean}`c` with compact spatial support,
+the symbol $`c(x, \xi) \operatorname{Id}_V` with values in the endomorphisms of {lean}`V` quantizes
+to an operator commuting with every functional {lean}`ℓ` on {lean}`V`:
+$`\ell(\operatorname{Op}(c \operatorname{Id}_V)(v)) = \operatorname{Op}(c)(\ell(v))`. -/
 theorem postcomp_comp_quantizeSobolev_map_smulRight_id {c : Symbol n ℂ ℂ m}
     (hc : c.HasCompactSpatialSupport) (ℓ : V →L[ℂ] ℂ) (s : ℝ) :
     BesselPotentialSpace.postcomp _ _ 2 ℓ ∘L
@@ -1221,9 +1278,10 @@ theorem postcomp_comp_quantizeSobolev_map_smulRight_id {c : Symbol n ℂ ℂ m}
   rw [h₁, h₂, BesselPotentialSpace.postcomp_id, BesselPotentialSpace.postcomp_id] at h₃
   simpa using h₃
 
-/-- **Scalar symbols act componentwise**, applied form of
-`TauCeti.Symbol.postcomp_comp_quantizeSobolev_map_smulRight_id`: `ℓ (Op(c Id_V) v) = Op(c) (ℓ v)`
-for a scalar symbol `c` with compact spatial support and every functional `ℓ` on `V`. -/
+/-- *Scalar symbols act componentwise*, applied form of
+{name}`TauCeti.Symbol.postcomp_comp_quantizeSobolev_map_smulRight_id`:
+$`\ell(\operatorname{Op}(c \operatorname{Id}_V)(v)) = \operatorname{Op}(c)(\ell(v))` for a scalar
+symbol {lean}`c` with compact spatial support and every functional {lean}`ℓ` on {lean}`V`. -/
 theorem postcomp_quantizeSobolev_map_smulRight_id {c : Symbol n ℂ ℂ m}
     (hc : c.HasCompactSpatialSupport) (ℓ : V →L[ℂ] ℂ) (s : ℝ) (v : H^{s}(CoordinateSpace n, V)) :
     BesselPotentialSpace.postcomp _ _ 2 ℓ
@@ -1241,11 +1299,11 @@ variable {V W V' W' : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Complet
   [NormedSpace ℂ V'] [CompleteSpace V'] [NormedAddCommGroup W'] [NormedSpace ℂ W']
   [CompleteSpace W']
 
-/-- **Change of fibres for Sobolev extensions of quantizations.** Let `e₁ : V ≃L[ℂ] V'` and
-`e₂ : W ≃L[ℂ] W'`, and let `T : H^s(ℝⁿ; V') → H^r(ℝⁿ; W')` agree on Schwartz functions with the
-quantization of the conjugated symbol `e₂ a e₁⁻¹`. Then `e₂⁻¹ ∘ T ∘ e₁ : H^s(ℝⁿ; V) → H^r(ℝⁿ; W)`
-agrees on Schwartz functions with the quantization of `a`
-(`TauCeti.quantizeSchwartzValue_arrowCongr`). -/
+/-- *Change of fibres for Sobolev extensions of quantizations.* Let {lean}`e₁ : V ≃L[ℂ] V'` and
+{lean}`e₂ : W ≃L[ℂ] W'`, and let $`T : H^s(\mathbb{R}^n; V') \to H^r(\mathbb{R}^n; W')` agree on
+Schwartz functions with the quantization of the conjugated symbol $`e_2 a e_1^{-1}`. Then
+$`e_2^{-1} \circ T \circ e_1 : H^s(\mathbb{R}^n; V) \to H^r(\mathbb{R}^n; W)` agrees on Schwartz
+functions with the quantization of {lean}`a` ({name}`TauCeti.quantizeSchwartzValue_arrowCongr`). -/
 theorem toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply
     (a : Symbol n V W m) (e₁ : V ≃L[ℂ] V') (e₂ : W ≃L[ℂ] W') {r s : ℝ}
     {T : H^{s}(CoordinateSpace n, V') →L[ℂ] H^{r}(CoordinateSpace n, W')}
@@ -1278,16 +1336,18 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W]
 
-/-- **Sobolev mapping of pseudodifferential operators with compact spatial support.** For a
-symbol `a` of order `m` with compact spatial support between finite-dimensional complex normed
-spaces and every real `s`, the quantization `Op(a)` extends from Schwartz functions to a bounded
-operator `H^s(ℝⁿ; V) → H^{s - m}(ℝⁿ; W)`.
+/-- *Sobolev mapping of pseudodifferential operators with compact spatial support.* For a symbol
+{lean}`a` of order {lean}`m` with compact spatial support between finite-dimensional complex normed
+spaces and every real {lean}`s`, the quantization $`\operatorname{Op}(a)` extends from Schwartz
+functions to a bounded operator $`H^s(\mathbb{R}^n; V) \to H^{s - m}(\mathbb{R}^n; W)`.
 
-The norms of `V` and `W` need not come from inner products: isomorphisms `e₁ : V ≃L[ℂ] ℂ^k`,
-`e₂ : W ≃L[ℂ] ℂ^l` induce isomorphisms of the Bessel-potential spaces
-(`BesselPotentialSpace.postcomp`), and the operator is `e₂⁻¹ ∘ Op(e₂ a e₁⁻¹) ∘ e₁` with the
-Hilbert-space operator `TauCeti.Symbol.quantizeSobolev`
-(`TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`). -/
+The norms of {lean}`V` and {lean}`W` need not come from inner products: isomorphisms a continuous
+$`\mathbb{C}`-linear equivalence $`e_1` from $`V` to $`\mathbb{C}^k`, a continuous
+$`\mathbb{C}`-linear equivalence $`e_2` from $`W` to $`\mathbb{C}^l` induce isomorphisms of the
+Bessel-potential spaces ({name}`BesselPotentialSpace.postcomp`), and the operator is
+$`e_2^{-1} \circ \operatorname{Op}(e_2 a e_1^{-1}) \circ e_1` with the Hilbert-space operator
+{name}`TauCeti.Symbol.quantizeSobolev`
+({name}`TauCeti.Symbol.toDistr_postcomp_comp_comp_postcomp_toBesselPotentialSpaceCLM_apply`). -/
 theorem exists_quantizeSobolev (a : Symbol n V W m) (ha : a.HasCompactSpatialSupport) (s : ℝ) :
     ∃ T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{s - m}(CoordinateSpace n, W),
       ∀ (u : 𝓢(CoordinateSpace n, V)) (φ : 𝓢(CoordinateSpace n, ℂ)),

@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise composition of classical symbols
 
 Pointwise composition adds the orders of two classical symbols. The homogeneous coefficient at
-degree drop `k` is the sum of the composites of coefficients at degree drops `i` and `k - i`.
+degree drop $`k` is the sum of the composites of coefficients at degree drops $`i` and $`k - i`.
 In particular, the principal symbol of a composite is the composite of its principal symbols.
 
-The remainders of a composite `b ∘ a` have the right order by induction on the number of terms:
-removing the leading term `χ(ξ) b₀` of `b` splits the remainder at large frequencies into
-`χ(ξ) b₀` composed with a remainder of `a` and a remainder of `(b - χ(ξ) b₀) ∘ a`
-(`TauCeti.ClassicalSymbol.coefficient_comp_sub_sum_compTerms_succ_of_two_le_norm`).
+The remainders of a composite $`b \circ a` have the right order by induction on the number of terms:
+removing the leading term $`\chi(\xi) b_0` of $`b` splits the remainder at large frequencies into
+$`\chi(\xi) b_0` composed with a remainder of $`a` and a remainder of $`(b - \chi(\xi) b_0) \circ a`
+({forward}`TauCeti.ClassicalSymbol.coefficient_comp_sub_sum_compTerms_succ_of_two_le_norm`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5
   and Proposition 18.1.3.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.17) and (4.1)–(4.6).
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2, §2.9, Lemma 2.5.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2, §2.9, Lemma 2.5.
 -/
 
 public section
@@ -45,9 +48,9 @@ section Comp
 
 variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] {m' : ℝ}
 
-/-- The homogeneous terms `cₖ = ∑_{i + j = k} qᵢ ∘ pⱼ` of the pointwise composition
-`(x, ξ) ↦ b(x, ξ) ∘ a(x, ξ)` of two classical symbols, with the terms `qᵢ` of degree `m' - i` and
-`pⱼ` of degree `m - j`. The term `cₖ` has degree `m' + m - k`. -/
+/-- The homogeneous terms $`c_k = \sum_{i + j = k} q_i \circ p_j` of the pointwise composition
+$`(x, \xi) \mapsto b(x, \xi) \circ a(x, \xi)` of two classical symbols, with the terms $`q_i` of
+degree $`m' - i` and $`p_j` of degree $`m - j`. The term $`c_k` has degree $`m' + m - k`. -/
 def compTerms
     (q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W U (m' - i))
     (p : (j : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j))
@@ -60,7 +63,7 @@ section CompTerms
 variable (q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W U (m' - i))
   (p : (j : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j))
 
-/-- The coefficient of `cₖ` is `∑_{i ≤ k} qᵢ ∘ pₖ₋ᵢ`. -/
+/-- The coefficient of $`c_k` is $`\sum_{i \le k} q_i \circ p_{k-i}`. -/
 theorem coefficient_compTerms (k : ℕ) (z : CoordinateSpace n × CoordinateSpace n) :
     (compTerms q p k).coefficient z =
       ∑ i ∈ Finset.range (k + 1), ((q i).coefficient z).comp ((p (k - i)).coefficient z) := by
@@ -73,7 +76,8 @@ theorem coefficient_compTerms_zero (z : CoordinateSpace n × CoordinateSpace n) 
     (compTerms q p 0).coefficient z = ((q 0).coefficient z).comp ((p 0).coefficient z) := by
   simp [coefficient_compTerms]
 
-/-- The recursion `cₖ₊₁ = q₀ ∘ pₖ₊₁ + ∑_{i + j = k} qᵢ₊₁ ∘ pⱼ` for the terms of a composition. -/
+/-- The recursion $`c_{k+1} = q_0 \circ p_{k+1} + \sum_{i + j = k} q_{i+1} \circ p_j` for the terms
+of a composition. -/
 theorem coefficient_compTerms_succ (k : ℕ) (z : CoordinateSpace n × CoordinateSpace n) :
     (compTerms q p (k + 1)).coefficient z =
       ((q 0).coefficient z).comp ((p (k + 1)).coefficient z) +
@@ -86,9 +90,10 @@ theorem coefficient_compTerms_succ (k : ℕ) (z : CoordinateSpace n × Coordinat
 
 end CompTerms
 
-/-- **Removing the leading term of the left factor.** At frequencies of norm at least `2`,
-`b ∘ a - ∑_{k ≤ N} χ cₖ = χ b₀ ∘ (a - ∑_{j ≤ N} χ aⱼ) + (b₁ ∘ a - ∑_{k < N} χ cₖ')`, where
-`b₁ = b - χ b₀` is the tail of `b`, of order `m' - 1`, and the `cₖ'` are the terms of `b₁ ∘ a`. -/
+/-- *Removing the leading term of the left factor.* At frequencies of norm at least $`2`,
+$`b \circ a - \sum_{k \le N} \chi c_k = \chi b_0 \circ (a - \sum_{j \le N} \chi a_j) + (b_1 \circ a - \sum_{k < N} \chi c_k')`,
+where $`b_1 = b - \chi b_0` is the tail of {lean}`b`, of order $`m' - 1`, and the $`c_k'` are the
+terms of $`b_1 \circ a`. -/
 theorem coefficient_comp_sub_sum_compTerms_succ_of_two_le_norm
     (χ : FrequencyCutoff (CoordinateSpace n)) (b : ClassicalSymbol n W U m')
     (a : ClassicalSymbol n V W m) (N : ℕ) {x ξ : CoordinateSpace n} (hξ : 2 ≤ ‖ξ‖) :
@@ -106,8 +111,8 @@ theorem coefficient_comp_sub_sum_compTerms_succ_of_two_le_norm
     Finset.sum_add_distrib]
   abel
 
-/-- The remainders of the pointwise composition of classical symbols after `N` terms have
-order `m' + m - N`. -/
+/-- The remainders of the pointwise composition of classical symbols after {lean}`N` terms have
+order $`m' + m - N`. -/
 private theorem exists_remainder_comp (χ : FrequencyCutoff (CoordinateSpace n))
     (a : ClassicalSymbol n V W m) (N : ℕ) :
     ∀ {m' : ℝ} (b : ClassicalSymbol n W U m'), ∃ r : Symbol n V U (m' + m - N), ∀ p,
@@ -137,11 +142,11 @@ private theorem exists_remainder_comp (χ : FrequencyCutoff (CoordinateSpace n))
       exact coefficient_comp_sub_sum_compTerms_succ_of_two_le_norm χ b a N hξ
     exact ⟨r, fun p => by simp [hr, Finset.sum_apply]⟩
 
-/-- **Pointwise composition.** The pointwise composition `(x, ξ) ↦ b(x, ξ) ∘ a(x, ξ)` of classical
-symbols of orders `m'` and `m` is a classical symbol of order `m' + m`, whose terms
-`cₖ = ∑_{i + j = k} bᵢ ∘ aⱼ` collect the products of the terms of total degree drop `k`. This is
-not the composition of the operators: the lower order terms of the symbol of a composition of
-operators also involve derivatives of the symbols. -/
+/-- *Pointwise composition.* The pointwise composition $`(x, \xi) \mapsto b(x, \xi) \circ a(x, \xi)`
+of classical symbols of orders {lean}`m'` and {lean}`m` is a classical symbol of order $`m' + m`,
+whose terms $`c_k = \sum_{i + j = k} b_i \circ a_j` collect the products of the terms of total
+degree drop $`k`. This is not the composition of the operators: the lower order terms of the symbol
+of a composition of operators also involve derivatives of the symbols. -/
 def comp (b : ClassicalSymbol n W U m') (a : ClassicalSymbol n V W m) :
     ClassicalSymbol n V U (m' + m) where
   toSymbol := b.toSymbol.comp a.toSymbol
@@ -182,7 +187,7 @@ theorem comp_zero : b.comp (0 : ClassicalSymbol n V W m) = 0 :=
 theorem zero_comp : (0 : ClassicalSymbol n W U m').comp a = 0 :=
   ext (Symbol.zero_comp _)
 
-/-- **The principal symbol is multiplicative** for the pointwise composition. -/
+/-- *The principal symbol is multiplicative* for the pointwise composition. -/
 @[simp]
 theorem principal_comp : (b.comp a).principal = b.principal.comp a.principal := by
   ext1

@@ -7,31 +7,39 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Deriv
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of weakly parameter-dependent symbols in the parameter
 
-A weakly parameter-dependent symbol `a(x, ξ, r)` (`TauCeti.WeakParameterSymbol`) is holomorphic in
-the reciprocal spectral parameter `r ∈ R`, and its derivative `∂_r a` is a symbol of order `m + d`
-with estimates uniform in `r`. By the mean value theorem, `a` is therefore Lipschitz in `r` along
-every segment in `R`, with a Lipschitz constant that costs `d` frequency orders:
+A weakly parameter-dependent symbol $`a(x, \xi, r)` ({name}`TauCeti.WeakParameterSymbol`) is
+holomorphic in the reciprocal spectral parameter $`r \in R`, and its derivative $`\partial_r a` is a
+symbol of order $`m + d` with estimates uniform in $`r`. By the mean value theorem, $`a` is
+therefore Lipschitz in $`r` along every segment in $`R`, with a Lipschitz constant that costs $`d`
+frequency orders:
 
-`‖∂ₓ^α ∂_ξ^β a(x, ξ, r) - ∂ₓ^α ∂_ξ^β a(x, ξ, r₀)‖ ≤ C ⟨ξ⟩ ^ (m + d - |β|) ‖r - r₀‖`
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi, r) - \partial_x^\alpha \partial_\xi^\beta a(x, \xi, r_0)\| \le C \langle\xi\rangle^{m + d - |\beta|} \|r - r_0\|`
 
-for `x` in a compact set (`TauCeti.WeakParameterSymbol.exists_norm_mixedDeriv_eval_sub_le`).
-Two consequences are recorded here.
+for $`x` in a compact set
+({forward}`TauCeti.WeakParameterSymbol.exists_norm_mixedDeriv_eval_sub_le`). Two consequences are
+recorded here.
 
-* `TauCeti.WeakParameterSymbol.continuousOn_coefficient`: the coefficient is jointly continuous in
-  `(x, ξ)` and `r ∈ R`, although no joint regularity is part of the definition of the class.
-* `TauCeti.WeakParameterSymbol.continuousOn_inclusion_eval`: for `m < m'`, the values
-  `a(·, ·, r)` (`TauCeti.WeakParameterSymbol.eval`), viewed as symbols of order `m'`, depend
-  continuously on `r ∈ R` in the topology of `S^{m'}`. At large frequencies the order gap
-  `m < m'` makes the difference small (`TauCeti.Symbol.tendsto_inclusion_of_eventually_bound`),
-  and at bounded frequencies the Lipschitz estimate does.
-  This is the counterpart of `TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol` for the
-  strongly parameter-dependent class. With `TauCeti.Symbol.continuous_quantizeSobolev` it makes
-  the quantizations `Op(a(r)) : H^s → H^{s - m'}` continuous in `r` in operator norm, which is
-  what integrating them against the parameter needs.
+* {forward}`TauCeti.WeakParameterSymbol.continuousOn_coefficient`: the coefficient is jointly
+  continuous in $`(x, \xi)` and $`r \in R`, although no joint regularity is part of the definition
+  of the class.
+* {forward}`TauCeti.WeakParameterSymbol.continuousOn_inclusion_eval`: for $`m < m'`, the values
+  $`a(\cdot, \cdot, r)` ({name}`TauCeti.WeakParameterSymbol.eval`), viewed as symbols of order
+  $`m'`, depend continuously on $`r \in R` in the topology of $`S^{m'}`. At large frequencies the
+  order gap $`m < m'` makes the difference small
+  ({name}`TauCeti.Symbol.tendsto_inclusion_of_eventually_bound`), and at bounded frequencies the
+  Lipschitz estimate does. This is the counterpart of
+  {name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Evaluation")}`TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol`
+  for the strongly parameter-dependent class. With
+  {name (scope := "TauCeti.Analysis.Pseudodifferential.Sobolev")}`TauCeti.Symbol.continuous_quantizeSobolev`
+  it makes the quantizations $`\operatorname{Op}(a(r)) : H^s \to H^{s - m'}` continuous in $`r` in
+  operator norm, which is what integrating them against the parameter needs.
 
 ## References
 
@@ -55,8 +63,8 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddComm
 
 /-! ### Lipschitz estimates in the parameter -/
 
-/-- The values of `a` are Lipschitz in the parameter along segments in `R`, with a constant
-`C ⟨ξ⟩ ^ (m + d)` on a compact set of positions. -/
+/-- The values of {lean}`a` are Lipschitz in the parameter along segments in {lean}`R`, with a
+constant $`C \langle\xi\rangle^{m + d}` on a compact set of positions. -/
 private theorem exists_norm_coefficient_sub_le (a : WeakParameterSymbol n R V W d m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ (ξ : CoordinateSpace n) (r₀ r : ℂ), segment ℝ r₀ r ⊆ R →
@@ -70,8 +78,8 @@ private theorem exists_norm_coefficient_sub_le (a : WeakParameterSymbol n R V W 
       (R.isOpen.mem_nhds (hseg hz))
   · simpa [mixedDeriv_nil_nil, iteratedDeriv_one] using hC x hx ξ z (hseg hz)
 
-/-- **Joint continuity.** The coefficient `a(x, ξ, r)` is jointly continuous in the point
-`(x, ξ)` and the parameter `r ∈ R`. -/
+/-- *Joint continuity.* The coefficient $`a(x, \xi, r)` is jointly continuous in the point
+$`(x, \xi)` and the parameter $`r \in R`. -/
 theorem continuousOn_coefficient (a : WeakParameterSymbol n R V W d m) :
     ContinuousOn (fun q : (CoordinateSpace n × CoordinateSpace n) × ℂ ↦ a.coefficient q.1 q.2)
       (univ ×ˢ R) := by
@@ -109,9 +117,10 @@ theorem continuousOn_coefficient (a : WeakParameterSymbol n R V W d m) :
 
 variable [CompleteSpace W]
 
-/-- **Lipschitz estimates.** On a compact set `K` of positions, the derivatives
-`∂ₓ^α ∂_ξ^β a(x, ξ, r)` are Lipschitz in the parameter along every segment in `R`, with a
-constant `C ⟨ξ⟩ ^ (m + d - |β|)`: one derivative in the parameter costs `d` frequency orders. -/
+/-- *Lipschitz estimates.* On a compact set {lean}`K` of positions, the derivatives
+$`\partial_x^\alpha \partial_\xi^\beta a(x, \xi, r)` are Lipschitz in the parameter along every
+segment in {lean}`R`, with a constant $`C \langle\xi\rangle^{m + d - |\beta|}`: one derivative in
+the parameter costs {lean}`d` frequency orders. -/
 theorem exists_norm_mixedDeriv_eval_sub_le (a : WeakParameterSymbol n R V W d m)
     (α β : List (Fin n)) {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ (ξ : CoordinateSpace n) (r₀ r : ℂ), segment ℝ r₀ r ⊆ R →
@@ -136,9 +145,11 @@ theorem exists_norm_mixedDeriv_eval_sub_le (a : WeakParameterSymbol n R V W d m)
     simp only [← Symbol.mixedDeriv_spatialDeriv, ← eval_spatialDeriv]
     exact hC x hx ξ r₀ r hseg
 
-/-- **Bounded frequencies.** Near a parameter `r₀ ∈ R`, the derivatives `∂ₓ^α ∂_ξ^β a(x, ξ, r)` and
-`∂ₓ^α ∂_ξ^β a(x, ξ, r₀)` differ by at most `ε ⟨ξ⟩ ^ (m' - |β|)` at the positions of a compact set
-and the frequencies of a ball, by the Lipschitz estimate. -/
+/-- *Bounded frequencies.* Near a parameter $`r_0 \in R`, the derivatives
+$`\partial_x^\alpha \partial_\xi^\beta a(x, \xi, r)` and
+$`\partial_x^\alpha \partial_\xi^\beta a(x, \xi, r_0)` differ by at most
+$`\varepsilon \langle\xi\rangle^{m' - |\beta|}` at the positions of a compact set and the
+frequencies of a ball, by the Lipschitz estimate. -/
 private theorem eventually_norm_mixedDeriv_eval_sub_le_of_norm_le
     (a : WeakParameterSymbol n R V W d m) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (α β : List (Fin n)) {r₀ : ℂ} (hr₀ : r₀ ∈ R) {ε : ℝ} (hε : 0 < ε) (ρ : ℝ) :
@@ -182,9 +193,9 @@ private theorem eventually_norm_mixedDeriv_eval_sub_le_of_norm_le
       rw [mul_div_assoc', div_le_iff₀ (by linarith)]
       nlinarith
 
-/-- **Continuity in the parameter.** For `m < m'`, the values `a(·, ·, r)` of a weakly
-parameter-dependent symbol of frequency order `m`, viewed as symbols of order `m'`, depend
-continuously on `r ∈ R` in the topology of `S^{m'}`. -/
+/-- *Continuity in the parameter.* For $`m < m'`, the values $`a(\cdot, \cdot, r)` of a weakly
+parameter-dependent symbol of frequency order {lean}`m`, viewed as symbols of order {lean}`m'`,
+depend continuously on $`r \in R` in the topology of $`S^{m'}`. -/
 theorem continuousOn_inclusion_eval (a : WeakParameterSymbol n R V W d m) (h : m < m') :
     ContinuousOn (fun r ↦ Symbol.inclusion h.le (a.eval r)) R := by
   intro r₀ hr₀

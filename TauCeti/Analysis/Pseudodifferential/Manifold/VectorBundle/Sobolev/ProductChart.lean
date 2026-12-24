@@ -9,67 +9,78 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQua
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 import TauCeti.Geometry.Manifold.VectorBundle.EuclideanProd
 import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classical approximations of `P ⊗ 1` and `1 ⊗ Q` in the Sobolev norms of `M × N`
+# Classical approximations of $`P \otimes 1` and $`1 \otimes Q` in the Sobolev norms of
+$`M \times N`
 
-Let `M` and `N` be manifolds modelled on `ℝⁿ` and `ℝⁿ'`, charted together on `ℝⁿ⁺ⁿ'` by the
-product charts `c = e.prodEuclidean e'` (`TauCeti.prodEuclideanChartedSpace`). Let `E₀`, `E₁` be
-smooth complex bundles over `M` and `F` one over `N`. A chart term `Op_e(a)` of an operator
-`P : Γ(E₀) → Γ(E₁)`, localized in a chart `e'` of `N` by a cutoff `θ`, acts on pure tensors by
-`s ⊠ u ↦ Op_e(a) s ⊠ θ u`. In the readings of the product chart `c`, this term is
-`O(ε ^ m)`-close to the chart quantization `Q_ε` in `c` of the lift of `a ⊗ 1` cut off near the
-axis of the first factor
-(`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_rTensor_le`).
-This file carries that comparison to the Sobolev spaces `H^r(M × N; E₀ ⊠ F)` of any chart and frame
-data of `M × N` (`TauCeti.sectionChartReading`; on the source side, with cutoffs adding up to `1`
-and frame cutoffs equal to `1` over them), and sums it over the charts of `P` and a partition of
-unity on `N`. The same is done for the chart terms `s ⊠ u ↦ θ s ⊠ Op_{e'}(b) u` of `1 ⊗ Q`.
+Let $`M` and $`N` be manifolds modelled on $`\mathbb{R}^n` and $`\mathbb{R}^{n'}`, charted together
+on $`\mathbb{R}^{n+n'}` by the product charts $`c`, the {name}`OpenPartialHomeomorph.prodEuclidean`
+of $`e` and $`e'` ({name}`TauCeti.prodEuclideanChartedSpace`). Let $`E_0`, $`E_1` be smooth complex
+bundles over $`M` and $`F` one over $`N`. A chart term $`\operatorname{Op}_e(a)` of an operator
+$`P : \Gamma(E_0) \to \Gamma(E_1)`, localized in a chart $`e'` of $`N` by a cutoff $`\theta`, acts
+on pure tensors by $`s \boxtimes u \mapsto \operatorname{Op}_e(a) s \boxtimes \theta u`. In the
+readings of the product chart $`c`, this term is $`O(\varepsilon^m)`-close to the chart quantization
+$`Q_{\varepsilon}` in $`c` of the lift of $`a \otimes 1` cut off near the axis of the first factor
+({name}`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_rTensor_le`).
+This file carries that comparison to the Sobolev spaces $`H^r(M \times N; E_0 \boxtimes F)` of any
+chart and frame data of $`M \times N` ({name}`TauCeti.sectionChartReading`; on the source side, with
+cutoffs adding up to $`1` and frame cutoffs equal to $`1` over them), and sums it over the charts of
+$`P` and a partition of unity on $`N`. The same is done for the chart terms
+$`s \boxtimes u \mapsto \theta s \boxtimes \operatorname{Op}_{e'}(b) u` of $`1 \otimes Q`.
 
-* **One chart term**
-  (`TauCeti.exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_rTensor_le`).
-  For `m ≥ 0` and charts `e`, `e'` whose sources lie in the base sets of the frames, there is `C`
-  such that for every pure tensor `σ = s ⊠ u`,
+* *One chart term*
+  ({forward}`TauCeti.exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_rTensor_le`).
+  For $`m \ge 0` and charts $`e`, $`e'` whose sources lie in the base sets of the frames, there is
+  $`C` such that for every pure tensor $`\sigma = s \boxtimes u`,
 
-  `‖Op_e(a) s ⊠ θ u - Q_ε σ‖_{H^{r - m}(M × N)} ≤ C ε ^ m ‖σ‖_{H^r(M × N)}`,
+  $`\|\operatorname{Op}_e(a) s \boxtimes \theta u - Q_{\varepsilon} \sigma\|_{H^{r - m}(M \times N)} \le C \varepsilon^m \|\sigma\|_{H^r(M \times N)}`,
 
-  uniformly in the conic cutoff, the frequency cutoff, `ε > 0` and `R ≥ max 1 ε⁻¹`.
-* **The sum over the charts**
-  (`TauCeti.exists_norm_sectionChartReading_sub_sum_sectionChartQuantization_conicLift_rTensor_le`).
-  Let `Op_{eᵢ}(aᵢ)` be finitely many chart quantizations and `θⱼ` cutoffs in charts `e'ⱼ` of `N`
-  whose pullbacks add up to `1`. Then the classical operator `Q_ε = ∑ᵢ ∑ⱼ Q_{ε,ij}` on `M × N`
-  satisfies the same estimate against `(∑ᵢ Op_{eᵢ}(aᵢ)) s ⊠ u`. On a compact `M` every classical
-  operator `P` is such a sum up to an operator of order `-∞`
-  (`exists_sub_sum_sectionChartQuantization_mem_sectionSmoothingPseudodifferentialOperators`),
-  with charts whose sources lie in the base sets of the frames, so this compares `P ⊗ 1` on pure
-  tensors `s ⊠ u`, modulo the order `-∞` remainder of `P` (not treated here), with a classical
-  operator on `M × N`.
-* **The second factor**
-  (`TauCeti.exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_lTensor_le`,
-  `TauCeti.exists_norm_sectionChartReading_sub_sum_sectionChartQuantization_conicLift_lTensor_le`).
-  The same two estimates hold for `θ s ⊠ Op_{e'}(b) u` and `s ⊠ (∑ᵢ Op_{e'ᵢ}(bᵢ)) u`, with the
-  lifts of `1 ⊗ b` cut off near the axis of the second factor and a partition of unity on `M`.
+  uniformly in the conic cutoff, the frequency cutoff, $`\varepsilon > 0` and
+  $`R \ge \max 1 \varepsilon^{-1}`.
+* *The sum over the charts*
+  ({forward}`TauCeti.exists_norm_sectionChartReading_sub_sum_sectionChartQuantization_conicLift_rTensor_le`).
+  Let $`\operatorname{Op}_{e_i}(a_i)` be finitely many chart quantizations and $`\theta_j` cutoffs
+  in charts $`e'_j` of $`N` whose pullbacks add up to $`1`. Then the classical operator
+  $`Q_{\varepsilon} = \sum_i \sum_j Q_{\varepsilon,ij}` on $`M \times N` satisfies the same estimate
+  against $`(\sum_i \operatorname{Op}_{e_i}(a_i)) s \boxtimes u`. On a compact $`M` every classical
+  operator $`P` is such a sum up to an operator of order $`-\infty`
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PatchedQuantization")}`TauCeti.exists_sub_sum_sectionChartQuantization_mem_sectionSmoothingPseudodifferentialOperators`),
+  with charts whose sources lie in the base sets of the frames, so this compares $`P \otimes 1` on
+  pure tensors $`s \boxtimes u`, modulo the order $`-\infty` remainder of $`P` (not treated here),
+  with a classical operator on $`M \times N`.
+* *The second factor*
+  ({forward}`TauCeti.exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_lTensor_le`,
+  {forward}`TauCeti.exists_norm_sectionChartReading_sub_sum_sectionChartQuantization_conicLift_lTensor_le`).
+  The same two estimates hold for $`\theta s \boxtimes \operatorname{Op}_{e'}(b) u` and
+  $`s \boxtimes (\sum_i \operatorname{Op}_{e'_i}(b_i)) u`, with the lifts of $`1 \otimes b` cut off
+  near the axis of the second factor and a partition of unity on $`M`.
 
-For `m = 1` and `r = 1` this is the bound `C ε ‖s ⊠ u‖_{H¹(M × N)}` on pure tensors `s ⊠ u` for
-the `L²(M × N)` norm of the difference between the chart terms of operators of order `1`, amplified
-to `M × N`, and classical operators of order `1` on `M × N`. Extending it from pure tensors to all
-of `H¹(M × N)` is not done here.
+For $`m = 1` and $`r = 1` this is the bound $`C \varepsilon \|s \boxtimes u\|_{H^1(M \times N)}` on
+pure tensors $`s \boxtimes u` for the $`L^2(M \times N)` norm of the difference between the chart
+terms of operators of order $`1`, amplified to $`M \times N`, and classical operators of order $`1`
+on $`M \times N`. Extending it from pure tensors to all of $`H^1(M \times N)` is not done here.
 
 Behind these is a transfer from one chart to the manifold
-(`TauCeti.exists_norm_sectionChartReading_le_of_eLpNorm_fourier_le`): a section `D` that lives where
-a cutoff `Ξ` in a chart `c` is `1` is the chart cut-off section of its reading through `Ξ`
-(`OpenPartialHomeomorph.eq_chartCutoffSection_sectionCutoffPushforwardSchwartz`), so a bound on the
-Fourier side of that reading by the reading of a section `σ` bounds the Sobolev norm of `D` on the
-manifold by that of `σ`. The comparisons in the chart are on the Fourier side, with values in
-projective tensor products, and are read in the `H^s` norms by
-`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_toReal_eLpNorm_smul_fourier` and
-`SchwartzMap.exists_toReal_eLpNorm_smul_fourier_le_norm_toBesselPotentialSpaceCLM`.
+({name}`TauCeti.exists_norm_sectionChartReading_le_of_eLpNorm_fourier_le`): a section $`D` that
+lives where a cutoff $`\Xi` in a chart $`c` is $`1` is the chart cut-off section of its reading
+through $`\Xi`
+({name}`OpenPartialHomeomorph.eq_chartCutoffSection_sectionCutoffPushforwardSchwartz`), so a bound
+on the Fourier side of that reading by the reading of a section $`\sigma` bounds the Sobolev norm of
+$`D` on the manifold by that of $`\sigma`. The comparisons in the chart are on the Fourier side,
+with values in projective tensor products, and are read in the $`H^s` norms by
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.FiniteDimensional")}`SchwartzMap.exists_norm_toBesselPotentialSpaceCLM_le_toReal_eLpNorm_smul_fourier`
+and
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.FiniteDimensional")}`SchwartzMap.exists_toReal_eLpNorm_smul_fourier_le_norm_toBesselPotentialSpaceCLM`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9,
-  pp. 526–530 (the operators `P ⊗ 1` and `1 ⊗ Q` on a product).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530 (the operators $`P \otimes 1` and $`1 \otimes Q` on a product).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -81,7 +92,7 @@ open scoped ContDiff Manifold TensorProduct Distributions SchwartzMap FourierTra
 
 namespace TauCeti
 
-/-! ### Chart terms of `P ⊗ 1` in the Sobolev norms of `M × N` -/
+/-! ### Chart terms of $`P \otimes 1` in the Sobolev norms of $`M \times N` -/
 
 section Fst
 
@@ -138,21 +149,25 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {t₁ : Trivialization V₁ (π V₁ E₁)} [MemTrivializationAtlas t₁]
   {τ : Trivialization G (π G F)} [MemTrivializationAtlas τ]
 
-/-- **One chart term of `P ⊗ 1` in the Sobolev norms of `M × N`.** Let `Op_e(a)` be the chart
-quantization of a symbol `a` of order `m ≥ 0` in a chart `e` of `M` and frames `t₀`, `t₁`, with
-cutoffs `φ`, `ψ`, and let `θ`, `θ'` be cutoffs in a chart `e'` of `N` with `θ' = 1` on the support
-of `θ`, where the sources of `e` and `e'` lie in the base sets of the frames `t₀`, `t₁` and `τ`.
-Let `Q_ε` be the chart quantization in the product chart `c = e.prodEuclidean e'`, with cutoffs
-`φ ⊠ θ` and `ψ ⊠ θ'`, of the lift of `a ⊗ 1` cut off near the axis of the first factor
-(`TauCeti.ClassicalSymbol.conicLift`), a classical operator `Γ(E₀ ⊠ F) → Γ(E₁ ⊠ F)` of order
-`m` on `M × N`. Read sections of `E₀ ⊠ F` and of `E₁ ⊠ F` with any chart and frame data of
-`M × N`, those of `E₀ ⊠ F` with cutoffs adding up to `1` and frame cutoffs equal to `1` over
-them. For every real `r` there is `C` such that, for every pure tensor `σ = s ⊠ u` and
-`σ' = Op_e(a) s ⊠ θ u`,
+/-- *One chart term of $`P \otimes 1` in the Sobolev norms of $`M \times N`.* Let
+$`\operatorname{Op}_e(a)` be the chart quantization of a symbol {lean}`a` of order $`m \ge 0` in a
+chart {lean}`e` of {lean}`M` and frames {lean}`t₀`, {lean}`t₁`, with cutoffs {lean}`φ`, {lean}`ψ`,
+and let {lean}`θ`, {lean}`θ'` be cutoffs in a chart {lean}`e'` of {lean}`N` with $`\theta' = 1` on
+the support of {lean}`θ`, where the sources of {lean}`e` and {lean}`e'` lie in the base sets of the
+frames {lean}`t₀`, {lean}`t₁` and {lean}`τ`. Let $`Q_{\varepsilon}` be the chart quantization in the
+product chart $`c`, the {name}`OpenPartialHomeomorph.prodEuclidean` of $`e` and $`e'`, with cutoffs
+$`\varphi \boxtimes \theta` and $`\psi \boxtimes \theta'`, of the lift of $`a \otimes 1` cut off
+near the axis of the first factor ({name}`TauCeti.ClassicalSymbol.conicLift`), a classical operator
+$`\Gamma(E_0 \boxtimes F) \to \Gamma(E_1 \boxtimes F)` of order {lean}`m` on $`M \times N`. Read
+sections of $`E_0 \boxtimes F` and of $`E_1 \boxtimes F` with any chart and frame data of
+$`M \times N`, those of $`E_0 \boxtimes F` with cutoffs adding up to $`1` and frame cutoffs equal to
+$`1` over them. For every real {lean}`r` there is $`C` such that, for every pure tensor
+$`\sigma = s \boxtimes u` and $`\sigma' = \operatorname{Op}_e(a) s \boxtimes \theta u`,
 
-`‖σ' - Q_ε σ‖_{H^{r - m}(M × N)} ≤ C ε ^ m ‖σ‖_{H^r(M × N)}`,
+$`\|\sigma' - Q_{\varepsilon} \sigma\|_{H^{r - m}(M \times N)} \le C \varepsilon^m \|\sigma\|_{H^r(M \times N)}`,
 
-uniformly in the conic cutoff, the frequency cutoff, `ε > 0` and `R ≥ max 1 ε⁻¹`. -/
+uniformly in the conic cutoff, the frequency cutoff, $`\varepsilon > 0` and
+$`R \ge \max 1 \varepsilon^{-1}`. -/
 theorem exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_rTensor_le
     (hm : 0 ≤ m) (hE₀ : e.source ⊆ t₀.baseSet) (hE₁ : e.source ⊆ t₁.baseSet)
     (hτ : e'.source ⊆ τ.baseSet) (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
@@ -220,20 +235,25 @@ theorem exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_r
       he _ _ _ _ _ _ a s fun h₀ ↦ h (by rw [h₀]; exact ExternalTensor.zero_tmul _),
     fun h₀ ↦ h (by rw [h₀, zero_smul]; exact ExternalTensor.tmul_zero _)⟩
 
-/-- **The chart terms of `P ⊗ 1` summed, in the Sobolev norms of `M × N`.** Let `Op_{eᵢ}(aᵢ)` be
-finitely many chart quantizations of symbols `aᵢ` of order `m ≥ 0` in charts `eᵢ` of `M` and
-frames `t₀ᵢ`, `t₁ᵢ`, and let `θⱼ` be cutoffs in charts `e'ⱼ` of `N` whose pullbacks add up to
-`1`, with `θ'ⱼ = 1` on the support of `θⱼ`, where the sources of the charts lie in the base sets of
-the frames. Let `Q_ε = ∑ᵢ ∑ⱼ Q_{ε,ij}` be the sum of the chart quantizations in the product charts
-`eᵢ.prodEuclidean e'ⱼ`, with cutoffs `φᵢ ⊠ θⱼ` and `ψᵢ ⊠ θ'ⱼ`, of the lifts of `aᵢ ⊗ 1` cut off
-near the axis of the first factor, a classical operator `Γ(E₀ ⊠ F) → Γ(E₁ ⊠ F)` of order `m` on
-`M × N`. Read sections of `E₀ ⊠ F` and of `E₁ ⊠ F` with any chart and frame data of `M × N`, those
-of `E₀ ⊠ F` with cutoffs adding up to `1` and frame cutoffs equal to `1` over them. For every real
-`r` there is `C` such that, for every pure tensor `σ = s ⊠ u` and `σ' = (∑ᵢ Op_{eᵢ}(aᵢ)) s ⊠ u`,
+/-- *The chart terms of $`P \otimes 1` summed, in the Sobolev norms of $`M \times N`.* Let
+$`\operatorname{Op}_{e_i}(a_i)` be finitely many chart quantizations of symbols $`a_i` of order
+$`m \ge 0` in charts $`e_i` of {lean}`M` and frames $`t_{0i}`, $`t_{1i}`, and let $`\theta_j` be
+cutoffs in charts $`e'_j` of {lean}`N` whose pullbacks add up to $`1`, with $`\theta'_j = 1` on the
+support of $`\theta_j`, where the sources of the charts lie in the base sets of the frames. Let
+$`Q_{\varepsilon} = \sum_i \sum_j Q_{\varepsilon,ij}` be the sum of the chart quantizations in the
+product charts the {name}`OpenPartialHomeomorph.prodEuclidean` of $`e_i` and $`e'_j`, with cutoffs
+$`\varphi_i \boxtimes \theta_j` and $`\psi_i \boxtimes \theta'_j`, of the lifts of $`a_i \otimes 1`
+cut off near the axis of the first factor, a classical operator
+$`\Gamma(E_0 \boxtimes F) \to \Gamma(E_1 \boxtimes F)` of order {lean}`m` on $`M \times N`. Read
+sections of $`E_0 \boxtimes F` and of $`E_1 \boxtimes F` with any chart and frame data of
+$`M \times N`, those of $`E_0 \boxtimes F` with cutoffs adding up to $`1` and frame cutoffs equal to
+$`1` over them. For every real {lean}`r` there is $`C` such that, for every pure tensor
+$`\sigma = s \boxtimes u` and $`\sigma' = (\sum_i \operatorname{Op}_{e_i}(a_i)) s \boxtimes u`,
 
-`‖σ' - Q_ε σ‖_{H^{r - m}(M × N)} ≤ C ε ^ m ‖σ‖_{H^r(M × N)}`,
+$`\|\sigma' - Q_{\varepsilon} \sigma\|_{H^{r - m}(M \times N)} \le C \varepsilon^m \|\sigma\|_{H^r(M \times N)}`,
 
-uniformly in the conic cutoff, the frequency cutoff, `ε > 0` and `R ≥ max 1 ε⁻¹`. -/
+uniformly in the conic cutoff, the frequency cutoff, $`\varepsilon > 0` and
+$`R \ge \max 1 \varepsilon^{-1}`. -/
 theorem exists_norm_sectionChartReading_sub_sum_sectionChartQuantization_conicLift_rTensor_le
     (hm : 0 ≤ m) {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -324,7 +344,7 @@ theorem exists_norm_sectionChartReading_sub_sum_sectionChartQuantization_conicLi
 
 end Fst
 
-/-! ### Chart terms of `1 ⊗ Q` in the Sobolev norms of `M × N` -/
+/-! ### Chart terms of $`1 \otimes Q` in the Sobolev norms of $`M \times N` -/
 
 section Snd
 
@@ -380,21 +400,26 @@ variable [VectorBundle ℝ (ProjectiveTensor ℂ V G₀) (ExternalTensor ℂ E F
   {τ₀ : Trivialization G₀ (π G₀ F₀)} [MemTrivializationAtlas τ₀]
   {τ₁ : Trivialization G₁ (π G₁ F₁)} [MemTrivializationAtlas τ₁]
 
-/-- **One chart term of `1 ⊗ Q` in the Sobolev norms of `M × N`.** Let `Op_{e'}(b)` be the chart
-quantization of a symbol `b` of order `m ≥ 0` in a chart `e'` of `N` and frames `τ₀`, `τ₁`, with
-cutoffs `φ`, `ψ`, and let `θ`, `θ'` be cutoffs in a chart `e` of `M` with `θ' = 1` on the support
-of `θ`, where the sources of `e` and `e'` lie in the base sets of the frames `t`, `τ₀` and `τ₁`.
-Let `Q_ε` be the chart quantization in the product chart `c = e.prodEuclidean e'`, with cutoffs
-`θ ⊠ φ` and `θ' ⊠ ψ`, of the lift of `1 ⊗ b` cut off near the axis of the second factor
-(`TauCeti.ClassicalSymbol.conicLift`), a classical operator `Γ(E ⊠ F₀) → Γ(E ⊠ F₁)` of order
-`m` on `M × N`. Read sections of `E ⊠ F₀` and of `E ⊠ F₁` with any chart and frame data of
-`M × N`, those of `E ⊠ F₀` with cutoffs adding up to `1` and frame cutoffs equal to `1` over
-them. For every real `r` there is `C` such that, for every pure tensor `σ = s ⊠ u` and
-`σ' = θ s ⊠ Op_{e'}(b) u`,
+/-- *One chart term of $`1 \otimes Q` in the Sobolev norms of $`M \times N`.* Let
+$`\operatorname{Op}_{e'}(b)` be the chart quantization of a symbol {lean}`b` of order $`m \ge 0` in
+a chart {lean}`e'` of {lean}`N` and frames {lean}`τ₀`, {lean}`τ₁`, with cutoffs {lean}`φ`,
+{lean}`ψ`, and let {lean}`θ`, {lean}`θ'` be cutoffs in a chart {lean}`e` of {lean}`M` with
+$`\theta' = 1` on the support of {lean}`θ`, where the sources of {lean}`e` and {lean}`e'` lie in the
+base sets of the frames {lean}`t`, {lean}`τ₀` and {lean}`τ₁`. Let $`Q_{\varepsilon}` be the chart
+quantization in the product chart $`c`, the {name}`OpenPartialHomeomorph.prodEuclidean` of $`e` and
+$`e'`, with cutoffs $`\theta \boxtimes \varphi` and $`\theta' \boxtimes \psi`, of the lift of
+$`1 \otimes b` cut off near the axis of the second factor
+({name}`TauCeti.ClassicalSymbol.conicLift`), a classical operator
+$`\Gamma(E \boxtimes F_0) \to \Gamma(E \boxtimes F_1)` of order {lean}`m` on $`M \times N`. Read
+sections of $`E \boxtimes F_0` and of $`E \boxtimes F_1` with any chart and frame data of
+$`M \times N`, those of $`E \boxtimes F_0` with cutoffs adding up to $`1` and frame cutoffs equal to
+$`1` over them. For every real {lean}`r` there is $`C` such that, for every pure tensor
+$`\sigma = s \boxtimes u` and $`\sigma' = \theta s \boxtimes \operatorname{Op}_{e'}(b) u`,
 
-`‖σ' - Q_ε σ‖_{H^{r - m}(M × N)} ≤ C ε ^ m ‖σ‖_{H^r(M × N)}`,
+$`\|\sigma' - Q_{\varepsilon} \sigma\|_{H^{r - m}(M \times N)} \le C \varepsilon^m \|\sigma\|_{H^r(M \times N)}`,
 
-uniformly in the conic cutoff, the frequency cutoff, `ε > 0` and `R ≥ max 1 ε⁻¹`. -/
+uniformly in the conic cutoff, the frequency cutoff, $`\varepsilon > 0` and
+$`R \ge \max 1 \varepsilon^{-1}`. -/
 theorem exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_lTensor_le
     (hm : 0 ≤ m) (hE : e.source ⊆ t.baseSet) (hτ₀ : e'.source ⊆ τ₀.baseSet)
     (hτ₁ : e'.source ⊆ τ₁.baseSet) (φ ψ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ))
@@ -461,20 +486,25 @@ theorem exists_norm_sectionChartReading_sub_sectionChartQuantization_conicLift_l
     OpenPartialHomeomorph.cutoffPullback_ne_zero_of_sectionChartQuantization_apply_ne_zero
       he' _ _ _ _ _ _ b u fun h₀ ↦ h (by rw [h₀]; exact ExternalTensor.tmul_zero _)⟩
 
-/-- **The chart terms of `1 ⊗ Q` summed, in the Sobolev norms of `M × N`.** Let `Op_{e'ᵢ}(bᵢ)` be
-finitely many chart quantizations of symbols `bᵢ` of order `m ≥ 0` in charts `e'ᵢ` of `N` and
-frames `τ₀ᵢ`, `τ₁ᵢ`, and let `θⱼ` be cutoffs in charts `eⱼ` of `M` whose pullbacks add up to `1`,
-with `θ'ⱼ = 1` on the support of `θⱼ`, where the sources of the charts lie in the base sets of the
-frames. Let `Q_ε = ∑ᵢ ∑ⱼ Q_{ε,ij}` be the sum of the chart quantizations in the product charts
-`eⱼ.prodEuclidean e'ᵢ`, with cutoffs `θⱼ ⊠ φᵢ` and `θ'ⱼ ⊠ ψᵢ`, of the lifts of `1 ⊗ bᵢ` cut off
-near the axis of the second factor, a classical operator `Γ(E ⊠ F₀) → Γ(E ⊠ F₁)` of order `m` on
-`M × N`. Read sections of `E ⊠ F₀` and of `E ⊠ F₁` with any chart and frame data of `M × N`, those
-of `E ⊠ F₀` with cutoffs adding up to `1` and frame cutoffs equal to `1` over them. For every real
-`r` there is `C` such that, for every pure tensor `σ = s ⊠ u` and `σ' = s ⊠ (∑ᵢ Op_{e'ᵢ}(bᵢ)) u`,
+/-- *The chart terms of $`1 \otimes Q` summed, in the Sobolev norms of $`M \times N`.* Let
+$`\operatorname{Op}_{e'_i}(b_i)` be finitely many chart quantizations of symbols $`b_i` of order
+$`m \ge 0` in charts $`e'_i` of {lean}`N` and frames $`\tau_{0i}`, $`\tau_{1i}`, and let $`\theta_j`
+be cutoffs in charts $`e_j` of {lean}`M` whose pullbacks add up to $`1`, with $`\theta'_j = 1` on
+the support of $`\theta_j`, where the sources of the charts lie in the base sets of the frames. Let
+$`Q_{\varepsilon} = \sum_i \sum_j Q_{\varepsilon,ij}` be the sum of the chart quantizations in the
+product charts the {name}`OpenPartialHomeomorph.prodEuclidean` of $`e_j` and $`e'_i`, with cutoffs
+$`\theta_j \boxtimes \varphi_i` and $`\theta'_j \boxtimes \psi_i`, of the lifts of $`1 \otimes b_i`
+cut off near the axis of the second factor, a classical operator
+$`\Gamma(E \boxtimes F_0) \to \Gamma(E \boxtimes F_1)` of order {lean}`m` on $`M \times N`. Read
+sections of $`E \boxtimes F_0` and of $`E \boxtimes F_1` with any chart and frame data of
+$`M \times N`, those of $`E \boxtimes F_0` with cutoffs adding up to $`1` and frame cutoffs equal to
+$`1` over them. For every real {lean}`r` there is $`C` such that, for every pure tensor
+$`\sigma = s \boxtimes u` and $`\sigma' = s \boxtimes (\sum_i \operatorname{Op}_{e'_i}(b_i)) u`,
 
-`‖σ' - Q_ε σ‖_{H^{r - m}(M × N)} ≤ C ε ^ m ‖σ‖_{H^r(M × N)}`,
+$`\|\sigma' - Q_{\varepsilon} \sigma\|_{H^{r - m}(M \times N)} \le C \varepsilon^m \|\sigma\|_{H^r(M \times N)}`,
 
-uniformly in the conic cutoff, the frequency cutoff, `ε > 0` and `R ≥ max 1 ε⁻¹`. -/
+uniformly in the conic cutoff, the frequency cutoff, $`\varepsilon > 0` and
+$`R \ge \max 1 \varepsilon^{-1}`. -/
 theorem exists_norm_sectionChartReading_sub_sum_sectionChartQuantization_conicLift_lTensor_le
     (hm : 0 ≤ m) {ι ι' : Type*} [Fintype ι] [Fintype ι']
     {e' : ι → OpenPartialHomeomorph N (CoordinateSpace n')}

@@ -13,67 +13,79 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Normed.Operator.CompactFamily
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Geometry.Manifold.Diffeomorph.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of symbols along diffeomorphisms
 
-A diffeomorphism `κ` of `ℝⁿ` acts on covectors: its *cotangent map* at `x` sends a covector `ξ` at
-`x` to the covector `η = (Dκ(x)ᵀ)⁻¹ ξ` at `κ x`, characterized by `⟪η, Dκ(x) v⟫ = ⟪ξ, v⟫` for every
-tangent vector `v`. In this file `(Dκ(x)ᵀ)⁻¹` appears as the adjoint of `D(κ⁻¹)(κ x)`. The
-*pullback* of a symbol `a(y, η)` along `κ` is its composition with the cotangent map,
+A diffeomorphism $`\kappa` of $`\mathbb{R}^n` acts on covectors: its _cotangent map_ at $`x` sends a
+covector $`\xi` at $`x` to the covector $`\eta = (D\kappa(x)^{T})^{-1} \xi` at $`\kappa x`,
+characterized by $`\langle \eta, D\kappa(x) v \rangle = \langle \xi, v \rangle` for every tangent
+vector $`v`. In this file $`(D\kappa(x)^{T})^{-1}` appears as the adjoint of
+$`D(\kappa^{-1})(\kappa x)`. The _pullback_ of a symbol $`a(y, \eta)` along $`\kappa` is its
+composition with the cotangent map,
 
-`κ^* a (x, ξ) = a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)`.
+$`\kappa^* a (x, \xi) = a(\kappa x, (D\kappa(x)^{T})^{-1} \xi)`.
 
-If `a` is the symbol of a pseudodifferential operator `P` acting on functions of `y = κ x`, then
-`κ^* a` is the leading part of the symbol of the transported operator `u ↦ P (u ∘ κ⁻¹) ∘ κ`, whose
-full symbol differs from it by terms of lower order (Hörmander, Theorem 18.1.17). This file shows
-that the pullback preserves each class of symbols in the calculus:
+If $`a` is the symbol of a pseudodifferential operator $`P` acting on functions of $`y = \kappa x`,
+then $`\kappa^* a` is the leading part of the symbol of the transported operator
+$`u \mapsto P (u \circ \kappa^{-1}) \circ \kappa`, whose full symbol differs from it by terms of
+lower order (Hörmander, Theorem 18.1.17). This file shows that the pullback preserves each class of
+symbols in the calculus:
 
-* `TauCeti.Symbol.pullback`: a symbol of order `m` pulls back to a symbol of order `m`, with no
-  assumption on the growth of the derivatives of `κ`, since symbol estimates are only required on
-  compact sets of positions. Pullback preserves compact spatial support and smoothing symbols,
-  commutes with the inclusions of orders and with pointwise composition, and is functorial
-  (`TauCeti.Symbol.pullback_refl`, `TauCeti.Symbol.pullback_trans`).
-* `TauCeti.HomogeneousSymbol.pullback`: a homogeneous symbol of degree `m` pulls back to one of
-  the same degree, along any diffeomorphism between complete real inner product spaces; it is
-  elliptic exactly when the original one is (`TauCeti.HomogeneousSymbol.isElliptic_pullback_iff`).
-* `TauCeti.ClassicalSymbol.pullback`: a classical symbol pulls back to a classical symbol whose
-  homogeneous terms are the pullbacks of its terms. In particular **the principal symbol transforms
-  by the cotangent map** (`TauCeti.ClassicalSymbol.principal_pullback`), and ellipticity is
-  invariant under changes of coordinates (`TauCeti.ClassicalSymbol.isElliptic_pullback_iff`).
-* `TauCeti.Symbol.continuous_pullback`, `TauCeti.Symbol.pullbackCLM`: the pullback of symbols is
-  continuous for the symbol topologies, so it maps families of symbols with uniformly bounded
-  seminorms, such as the values of a parameter-dependent symbol, to such families.
+* {forward}`TauCeti.Symbol.pullback`: a symbol of order $`m` pulls back to a symbol of order $`m`,
+  with no assumption on the growth of the derivatives of $`\kappa`, since symbol estimates are only
+  required on compact sets of positions. Pullback preserves compact spatial support and smoothing
+  symbols, commutes with the inclusions of orders and with pointwise composition, and is functorial
+  ({forward}`TauCeti.Symbol.pullback_refl`, {forward}`TauCeti.Symbol.pullback_trans`).
+* {forward}`TauCeti.HomogeneousSymbol.pullback`: a homogeneous symbol of degree $`m` pulls back to
+  one of the same degree, along any diffeomorphism between complete real inner product spaces; it is
+  elliptic exactly when the original one is
+  ({forward}`TauCeti.HomogeneousSymbol.isElliptic_pullback_iff`).
+* {forward}`TauCeti.ClassicalSymbol.pullback`: a classical symbol pulls back to a classical symbol
+  whose homogeneous terms are the pullbacks of its terms. In particular *the principal symbol
+  transforms by the cotangent map* ({forward}`TauCeti.ClassicalSymbol.principal_pullback`), and
+  ellipticity is invariant under changes of coordinates
+  ({forward}`TauCeti.ClassicalSymbol.isElliptic_pullback_iff`).
+* {forward}`TauCeti.Symbol.continuous_pullback`, {forward}`TauCeti.Symbol.pullbackCLM`: the pullback
+  of symbols is continuous for the symbol topologies, so it maps families of symbols with uniformly
+  bounded seminorms, such as the values of a parameter-dependent symbol, to such families.
 
 ## Proof outline
 
-Write `L(y)` for the cotangent map at `κ⁻¹ y`, so that `κ^* a (x, ξ) = a(κ x, L(κ x) ξ)`. With
-`η = L(y) ξ`, the chain rule expresses each coordinate derivative of `κ^* a` as the pullback of a
-symbol built from `a` with the order of the corresponding derivative of `a`:
+Write $`L(y)` for the cotangent map at $`\kappa^{-1} y`, so that
+$`\kappa^* a (x, \xi) = a(\kappa x, L(\kappa x) \xi)`. With $`\eta = L(y) \xi`, the chain rule
+expresses each coordinate derivative of $`\kappa^* a` as the pullback of a symbol built from $`a`
+with the order of the corresponding derivative of $`a`:
 
-* `∂_{ξ_j} (κ^* a) = κ^* (∑ₖ (L(y) e_j)ₖ ∂_{η_k} a)`, of order `m - 1`;
-* `∂_{x_j} (κ^* a) = κ^* (∑ᵢ vᵢ ∂_{y_i} a + ∑ₖ (DL(y)(v) L(y)⁻¹ η)ₖ ∂_{η_k} a)` with
-  `v = Dκ(κ⁻¹ y) e_j`, of order `m`: the factor `ηₖ` costs one order and `∂_{η_k}` gains it back.
+* $`\partial_{\xi_j} (\kappa^* a) = \kappa^* \left(\sum_k (L(y) e_j)_k \partial_{\eta_k} a\right)`,
+  of order $`m - 1`;
+* $`\partial_{x_j} (\kappa^* a) = \kappa^* \left(\sum_i v_i \partial_{y_i} a + \sum_k (DL(y)(v) L(y)^{-1} \eta)_k \partial_{\eta_k} a\right)`
+  with $`v = D\kappa(\kappa^{-1} y) e_j`, of order $`m`: the factor $`\eta_k` costs one order and
+  $`\partial_{\eta_k}` gains it back.
 
-The coefficients are smooth functions of `y`, which is why `κ` has to be a diffeomorphism. On a
-compact set of positions the cotangent map and its inverse are bounded, so `⟨L(κ x) ξ⟩` and `⟨ξ⟩`
-are comparable and `κ^* a` has size `C ⟨ξ⟩ ^ m`. An induction on the number of derivatives then
-gives every symbol estimate
-(`TauCeti.Symbol.exists_continuous_seminorm_mixedDeriv_le_of_deriv_eq`). The two derivative rules
-are continuous linear in `a`, and the size bound is a seminorm of `a` on the compact set `κ '' K`,
-so the induction produces constants that are continuous seminorms of `a`: this is the continuity
-of the pullback.
+The coefficients are smooth functions of $`y`, which is why $`\kappa` has to be a diffeomorphism. On
+a compact set of positions the cotangent map and its inverse are bounded, so
+$`\langle L(\kappa x) \xi\rangle` and $`\langle\xi\rangle` are comparable and $`\kappa^* a` has size
+$`C \langle\xi\rangle^m`. An induction on the number of derivatives then gives every symbol estimate
+({forward}`TauCeti.Symbol.exists_continuous_seminorm_mixedDeriv_le_of_deriv_eq`). The two derivative
+rules are continuous linear in $`a`, and the size bound is a seminorm of $`a` on the compact set
+$`\kappa '' K`, so the induction produces constants that are continuous seminorms of $`a`: this is
+the continuity of the pullback.
 
-For classical symbols the cut-off terms `χ(ξ) a_{m-j}(x, ξ)` pull back to
-`χ(L(κ x) ξ) a_{m-j}(κ x, L(κ x) ξ)`, which differ from the cut-off pulled back terms by symbols
-vanishing at all frequencies beyond a radius depending on the compact set of positions; these are
-smoothing (`TauCeti.Symbol.isSmoothing_of_forall_isCompact_coefficient_eq_zero`).
+For classical symbols the cut-off terms $`\chi(\xi) a_{m-j}(x, \xi)` pull back to
+$`\chi(L(\kappa x) \xi) a_{m-j}(\kappa x, L(\kappa x) \xi)`, which differ from the cut-off pulled
+back terms by symbols vanishing at all frequencies beyond a radius depending on the compact set of
+positions; these are smoothing
+({name}`TauCeti.Symbol.isSmoothing_of_forall_isCompact_coefficient_eq_zero`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1,
   Theorem 18.1.17.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, §8.
 -/
 
@@ -97,11 +109,12 @@ private theorem contDiff_apply_apply
     (v : CoordinateSpace n) (k : Fin n) : ContDiff ℝ ∞ fun y ↦ f y v k :=
   (contDiff_piLp 2).1 (hf.clm_apply contDiff_const) k
 
-/-- Multiplication `a ↦ ψ(x) a(x, ξ)` by a smooth function of the position
-(`TauCeti.Symbol.smulLeft`), as a continuous linear map. Its continuity is the public
-`TauCeti.Symbol.continuous_smulLeft`; the bundled map stays local to this file because a public
-`TauCeti.Symbol.smulLeftCLM` would shadow `TemperedDistribution.smulLeftCLM`, which many files
-use unqualified inside the `TauCeti.Symbol` namespace. -/
+/-- Multiplication $`a \mapsto \psi(x) a(x, \xi)` by a smooth function of the position
+({name}`TauCeti.Symbol.smulLeft`), as a continuous linear map. Its continuity is the public
+{name}`TauCeti.Symbol.continuous_smulLeft`; the bundled map stays local to this file because a
+public {name}`TauCeti.Symbol.smulLeftCLM` would shadow
+{name (scope := "TauCeti.Analysis.Sobolev.BesselPotential.Multiplication")}`TemperedDistribution.smulLeftCLM`,
+which many files use unqualified inside the {name}`TauCeti.Symbol` namespace. -/
 private def smulLeftCLM {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ) :
     Symbol n V W m →L[ℂ] Symbol n V W m where
   toFun := smulLeft hψ
@@ -113,8 +126,9 @@ private def smulLeftCLM {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞
 private theorem smulLeftCLM_apply {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     (a : Symbol n V W m) : smulLeftCLM hψ a = smulLeft hψ a := (rfl)
 
-/-- The derivative `∑ₖ (N(x) ξ)ₖ ∂_{ξₖ} a(x, ξ)` of a symbol in the frequency along `N(x) ξ`, for a
-smooth family `N(x)` of linear maps, a symbol of the order of `a`, continuous linear in `a`. -/
+/-- The derivative $`\sum_k (N(x) \xi)_k \partial_{\xi_k} a(x, \xi)` of a symbol in the frequency
+along $`N(x) \xi`, for a smooth family $`N(x)` of linear maps, a symbol of the order of $`a`,
+continuous linear in $`a`. -/
 private def eulerTerm (N : CoordinateSpace n → CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (hN : ContDiff ℝ ∞ N) : Symbol n V W m →L[ℂ] Symbol n V W m :=
   ∑ k, ∑ l, (smulLeftCLM
@@ -140,13 +154,13 @@ private theorem coefficient_eulerTerm
 
 /-! ### Symbol estimates from derivative rules -/
 
-/-- Let `F a` be a family of smooth functions of the position and the frequency, indexed by the
-symbols `a` of every order, whose coordinate derivatives are again members of the family:
-`∂_{x_j} (F a) = F (S j a)` and `∂_{ξ_j} (F a) = F (T j a)` for continuous linear maps `S j`, which
-keep the order, and `T j`, which lower it by one. Suppose that on every compact set of positions
-every member is bounded by `q a ⟨ξ⟩ ^ m` for a continuous seminorm `q` of the symbol `a`. Then
-every member satisfies all symbol estimates of its order, with constants that are continuous
-seminorms of `a`. -/
+/-- Let $`F(a)` be a family of smooth functions of the position and the frequency, indexed by the
+symbols $`a` of every order, whose coordinate derivatives are again members of the family:
+$`\partial_{x_j} (F(a)) = F(S(j, a))` and $`\partial_{\xi_j} (F(a)) = F(T(j, a))` for continuous
+linear maps $`S(j)`, which keep the order, and $`T(j)`, which lower it by one. Suppose that on every
+compact set of positions every member is bounded by $`q a \langle\xi\rangle^m` for a continuous
+seminorm $`q` of the symbol $`a`. Then every member satisfies all symbol estimates of its order,
+with constants that are continuous seminorms of $`a`. -/
 theorem exists_continuous_seminorm_mixedDeriv_le_of_deriv_eq
     (F : ∀ {m : ℝ}, Symbol n V W m → CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (S : ∀ {m : ℝ}, Fin n → Symbol n V W m →L[ℂ] Symbol n V W m)
@@ -203,7 +217,7 @@ variable (κ : CoordinateSpace n ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ
     CoordinateSpace n)
   {L Linv : CoordinateSpace n → CoordinateSpace n →L[ℝ] CoordinateSpace n}
 
-/-- The coefficient `a(κ x, L(κ x) ξ)`. -/
+/-- The coefficient $`a(\kappa x, L(\kappa x) \xi)`. -/
 private def coreCoeff (L : CoordinateSpace n → CoordinateSpace n →L[ℝ] CoordinateSpace n)
     (a : Symbol n V W m) (p : CoordinateSpace n × CoordinateSpace n) : V →L[ℂ] W :=
   a.coefficient (κ p.1, L (κ p.1) p.2)
@@ -213,9 +227,11 @@ private theorem contDiff_coreCoeff (hL : ContDiff ℝ ∞ L) (a : Symbol n V W m
   a.contDiff_coefficient.comp ((κ.contDiff.comp contDiff_fst).prodMk
     ((hL.comp (κ.contDiff.comp contDiff_fst)).clm_apply contDiff_snd))
 
-/-- The symbol whose coefficient composed with `(κ x, L(κ x) ξ)` is the position derivative
-`∂_{x_j}` of `a(κ x, L(κ x) ξ)`: with `y = κ x`, `η = L(y) ξ` and `v = Dκ(x) e_j`, it is
-`∑ᵢ vᵢ ∂_{y_i} a(y, η) + ∑ₖ (DL(y)(v) L(y)⁻¹ η)ₖ ∂_{η_k} a(y, η)`. -/
+/-- The symbol whose coefficient composed with $`(\kappa x, L(\kappa x) \xi)` is the position
+derivative $`\partial_{x_j}` of $`a(\kappa x, L(\kappa x) \xi)`: with $`y = \kappa x`,
+$`\eta = L(y) \xi` and $`v = D\kappa(x) e_j`, it is
+$`\sum_i v_i \partial_{y_i} a(y, \eta) + \sum_k (DL(y)(v) L(y)^{-1} \eta)_k \partial_{\eta_k} a(y, \eta)`.
+-/
 private def coreSpatial (hL : ContDiff ℝ ∞ L) (hLinv : ContDiff ℝ ∞ Linv) (j : Fin n) :
     Symbol n V W m →L[ℂ] Symbol n V W m :=
   ∑ i, (smulLeftCLM (Complex.ofRealCLM.contDiff.comp ((contDiff_piLp 2).1
@@ -225,8 +241,9 @@ private def coreSpatial (hL : ContDiff ℝ ∞ L) (hLinv : ContDiff ℝ ∞ Linv
       (Linv y)) (((hL.fderiv_right (m := ∞) le_rfl).clm_apply
         ((κ.contDiff_fderiv_comp_symm (m := ∞) le_rfl).clm_apply contDiff_const)).clm_comp hLinv)
 
-/-- The symbol whose coefficient composed with `(κ x, L(κ x) ξ)` is the frequency derivative
-`∂_{ξ_j}` of `a(κ x, L(κ x) ξ)`, namely `∑ₖ (L(y) e_j)ₖ ∂_{η_k} a(y, L(y) ξ)` at `y = κ x`. -/
+/-- The symbol whose coefficient composed with $`(\kappa x, L(\kappa x) \xi)` is the frequency
+derivative $`\partial_{\xi_j}` of $`a(\kappa x, L(\kappa x) \xi)`, namely
+$`\sum_k (L(y) e_j)_k \partial_{\eta_k} a(y, L(y) \xi)` at $`y = \kappa x`. -/
 private def coreFrequency (hL : ContDiff ℝ ∞ L) (j : Fin n) :
     Symbol n V W m →L[ℂ] Symbol n V W (m - 1) :=
   ∑ k, (smulLeftCLM
@@ -271,9 +288,10 @@ private theorem coordinateDeriv_coreCoeff_snd (hL : ContDiff ℝ ∞ L) (a : Sym
   rw [h.fderiv, ContinuousLinearMap.comp_apply, fderiv_apply_eq_sum_coordinateDeriv ha]
   simp [coreFrequency, ContinuousLinearMap.comp_apply, coefficient_sum, coefficient_frequencyDeriv]
 
-/-- On a compact set `K` of positions, `a(κ x, L(κ x) ξ)` is bounded by `C p(a) ⟨ξ⟩ ^ m`, for the
-seminorm `p = p_{κ K,[],[]}`: on the compact set `κ '' K` the norms of `L` and of its left inverse
-are bounded, so `⟨L(κ x) ξ⟩` and `⟨ξ⟩` are comparable. -/
+/-- On a compact set {lean}`K` of positions, $`a(\kappa x, L(\kappa x) \xi)` is bounded by
+$`C p(a) \langle\xi\rangle^m`, for the seminorm $`p = p_{\kappa K,[],[]}`: on the compact set
+$`\kappa '' K` the norms of {lean}`L` and of its left inverse are bounded, so
+$`\langle L(\kappa x) \xi\rangle` and $`\langle\xi\rangle` are comparable. -/
 private theorem exists_norm_coreCoeff_le (hL : ContDiff ℝ ∞ L) (hLinv : ContDiff ℝ ∞ Linv)
     (hLL : ∀ y, (Linv y).comp (L y) = ContinuousLinearMap.id ℝ _) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) :
@@ -301,8 +319,8 @@ private theorem exists_norm_coreCoeff_le (hL : ContDiff ℝ ∞ L) (hLinv : Cont
       ring
 
 variable (κ) in
-/-- The symbol estimates of `a(κ x, L(κ x) ξ)`, with constants that are continuous seminorms of
-`a`. -/
+/-- The symbol estimates of $`a(\kappa x, L(\kappa x) \xi)`, with constants that are continuous
+seminorms of $`a`. -/
 private theorem exists_seminorm_coreCoeff_le (hL : ContDiff ℝ ∞ L) (hLinv : ContDiff ℝ ∞ Linv)
     (hLL : ∀ y, (Linv y).comp (L y) = ContinuousLinearMap.id ℝ _) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (α β : List (Fin n)) :
@@ -314,8 +332,8 @@ private theorem exists_seminorm_coreCoeff_le (hL : ContDiff ℝ ∞ L) (hLinv : 
     (coordinateDeriv_coreCoeff_snd hL) (fun hK ↦ exists_norm_coreCoeff_le hL hLinv hLL hK) hK α β
 
 variable (κ) in
-/-- The symbol `a(κ x, L(κ x) ξ)` of order `m`, for a diffeomorphism `κ` and a smooth family of
-linear maps `L(y)` with a smooth family of left inverses. -/
+/-- The symbol $`a(\kappa x, L(\kappa x) \xi)` of order {lean}`m`, for a diffeomorphism {lean}`κ`
+and a smooth family of linear maps $`L(y)` with a smooth family of left inverses. -/
 private def pullbackCore (hL : ContDiff ℝ ∞ L) (hLinv : ContDiff ℝ ∞ Linv)
     (hLL : ∀ y, (Linv y).comp (L y) = ContinuousLinearMap.id ℝ _) (a : Symbol n V W m) :
     Symbol n V W m where
@@ -325,8 +343,8 @@ private def pullbackCore (hL : ContDiff ℝ ∞ L) (hLinv : ContDiff ℝ ∞ Lin
     have ⟨q, _, hq⟩ := exists_seminorm_coreCoeff_le κ hL hLinv hLL hK α β (V := V) (W := W) (m := m)
     ⟨q a, apply_nonneg q a, hq a⟩
 
-/-- The symbol estimates of `a(κ x, L(κ x) ξ)` hold with constants that are continuous seminorms
-of `a`. -/
+/-- The symbol estimates of $`a(\kappa x, L(\kappa x) \xi)` hold with constants that are continuous
+seminorms of $`a`. -/
 private theorem exists_seminorm_pullbackCore_le (hL : ContDiff ℝ ∞ L) (hLinv : ContDiff ℝ ∞ Linv)
     (hLL : ∀ y, (Linv y).comp (L y) = ContinuousLinearMap.id ℝ _)
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
@@ -345,16 +363,18 @@ section Pullback
 variable (κ : CoordinateSpace n ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯
   CoordinateSpace n)
 
-/-- **The pullback of a symbol along a diffeomorphism** `κ` of `ℝⁿ`: the symbol
-`(x, ξ) ↦ a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)` of the same order. It is `a` composed with the map of the cotangent
-bundle that `κ` induces, which sends a covector `ξ` at `x` to the covector `η` at `κ x` with
-`⟪η, Dκ(x) v⟫ = ⟪ξ, v⟫` for every tangent vector `v`. In the formula `(Dκ(x)ᵀ)⁻¹` is written as
-the adjoint of `D(κ⁻¹)(κ x)` (`TauCeti.Symbol.coefficient_pullback`).
+/-- *The pullback of a symbol along a diffeomorphism* {lean}`κ` of $`\mathbb{R}^n`: the symbol
+$`(x, \xi) \mapsto a(\kappa x, (D\kappa(x)^{T})^{-1} \xi)` of the same order. It is $`a` composed
+with the map of the cotangent bundle that {lean}`κ` induces, which sends a covector $`\xi` at $`x`
+to the covector $`\eta` at $`\kappa x` with
+$`\langle \eta, D\kappa(x) v \rangle = \langle \xi, v \rangle` for every tangent vector $`v`. In the
+formula $`(D\kappa(x)^{T})^{-1}` is written as the adjoint of $`D(\kappa^{-1})(\kappa x)`
+({forward}`TauCeti.Symbol.coefficient_pullback`).
 
-If `a` is the symbol of an operator `P` on functions of `y = κ x`, its pullback is the leading part
-of the symbol of the transported operator `u ↦ P (u ∘ κ⁻¹) ∘ κ`; the transformation rule of the
-principal symbol (`TauCeti.ClassicalSymbol.principal_pullback`) is the case of homogeneous
-terms. -/
+If $`a` is the symbol of an operator $`P` on functions of $`y = \kappa x`, its pullback is the
+leading part of the symbol of the transported operator
+$`u \mapsto P (u \circ \kappa^{-1}) \circ \kappa`; the transformation rule of the principal symbol
+({forward}`TauCeti.ClassicalSymbol.principal_pullback`) is the case of homogeneous terms. -/
 def pullback : Symbol n V W m →ₗ[ℂ] Symbol n V W m where
   toFun a := pullbackCore κ (κ.contDiff_adjoint_fderiv_symm le_rfl)
     (κ.contDiff_adjoint_fderiv_comp_symm le_rfl)
@@ -387,7 +407,8 @@ theorem pullback_refl (a : Symbol n V W m) :
     pullback (Diffeomorph.refl 𝓘(ℝ, CoordinateSpace n) (CoordinateSpace n) ∞) a = a :=
   Symbol.ext (funext fun _ ↦ by simp [Diffeomorph.coe_refl, ContinuousLinearMap.adjoint_id])
 
-/-- **Functoriality**: pulling back along `κ₂ ∘ κ₁` is pulling back along `κ₂`, then along `κ₁`. -/
+/-- *Functoriality*: pulling back along $`\kappa_2 \circ \kappa_1` is pulling back along {lean}`κ₂`,
+then along {lean}`κ₁`. -/
 @[simp]
 theorem pullback_trans
     (κ₁ κ₂ : CoordinateSpace n ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯
@@ -409,9 +430,9 @@ theorem IsSmoothing.pullback {a : Symbol n V W m} (ha : a.IsSmoothing) :
   obtain ⟨b, hb⟩ := isSmoothing_iff.1 ha m'
   exact ⟨Symbol.pullback κ b, funext fun _ ↦ by simp [hb]⟩
 
-/-- **The pullback is continuous** for the symbol topologies: every seminorm of `κ^* a` is at most
-a continuous seminorm of `a`, obtained by following the chain rule through the derivatives of
-`a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)`. -/
+/-- *The pullback is continuous* for the symbol topologies: every seminorm of $`\kappa^* a` is at
+most a continuous seminorm of $`a`, obtained by following the chain rule through the derivatives of
+$`a(\kappa x, (D\kappa(x)^{T})^{-1} \xi)`. -/
 theorem continuous_pullback : Continuous (pullback κ : Symbol n V W m → Symbol n V W m) := by
   refine WithSeminorms.continuous_of_continuous_comp withSeminorms (pullback κ)
     fun ⟨K, α, β⟩ ↦ ?_
@@ -424,8 +445,8 @@ theorem continuous_pullback : Continuous (pullback κ : Symbol n V W m → Symbo
   exact hqb a
 
 variable (κ) in
-/-- The pullback `a ↦ κ^* a` along a diffeomorphism `κ` (`TauCeti.Symbol.pullback`), as a
-continuous linear map. -/
+/-- The pullback $`a \mapsto \kappa^* a` along a diffeomorphism {lean}`κ`
+({name}`TauCeti.Symbol.pullback`), as a continuous linear map. -/
 def pullbackCLM : Symbol n V W m →L[ℂ] Symbol n V W m :=
   ⟨pullback κ, continuous_pullback⟩
 
@@ -444,10 +465,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Compl
   {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
   {m : ℝ} (κ : E ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, F)⟯ F)
 
-/-- **The pullback of a homogeneous symbol along a diffeomorphism** `κ`: the homogeneous symbol
-`(x, ξ) ↦ a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)` of the same degree, the composition of `a` with the map of the
-cotangent bundle induced by `κ`. Since this map is linear and injective on each fibre, it
-preserves homogeneity and the smoothness away from the zero covector. -/
+/-- *The pullback of a homogeneous symbol along a diffeomorphism* {lean}`κ`: the homogeneous symbol
+$`(x, \xi) \mapsto a(\kappa x, (D\kappa(x)^{T})^{-1} \xi)` of the same degree, the composition of
+$`a` with the map of the cotangent bundle induced by {lean}`κ`. Since this map is linear and
+injective on each fibre, it preserves homogeneity and the smoothness away from the zero covector. -/
 def pullback : HomogeneousSymbol F F V W m →ₗ[ℂ] HomogeneousSymbol E E V W m where
   toFun a :=
     { coefficient p :=
@@ -495,7 +516,7 @@ theorem pullback_trans (κ₁ : E ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, F)⟯ F) (κ�
     simp [Diffeomorph.coe_trans])
 
 /-- A homogeneous symbol is elliptic exactly when its pullback along a diffeomorphism is: the
-cotangent map of `κ` is a bijection of the nonzero covectors over each point. -/
+cotangent map of {lean}`κ` is a bijection of the nonzero covectors over each point. -/
 @[simp]
 theorem isElliptic_pullback_iff {a : HomogeneousSymbol F F V W m} :
     (pullback κ a).IsElliptic ↔ a.IsElliptic := by
@@ -518,9 +539,10 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
     CoordinateSpace n)
 
 open HomogeneousSymbol in
-/-- Pulling back a cut-off homogeneous term `χ(ξ) h(x, ξ)` along `κ` gives the cut-off pulled back
-term `χ(ξ) h(κ x, (Dκ(x)ᵀ)⁻¹ ξ)` up to a smoothing symbol: on a compact set of positions the
-cotangent map of `κ` is bounded below, so both cutoffs equal `1` at all large frequencies. -/
+/-- Pulling back a cut-off homogeneous term $`\chi(\xi) h(x, \xi)` along {lean}`κ` gives the cut-off
+pulled back term $`\chi(\xi) h(\kappa x, (D\kappa(x)^{T})^{-1} \xi)` up to a smoothing symbol: on a
+compact set of positions the cotangent map of {lean}`κ` is bounded below, so both cutoffs equal $`1`
+at all large frequencies. -/
 private theorem isSmoothing_pullback_cutoffSymbol_sub (χ : FrequencyCutoff (CoordinateSpace n))
     (h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) :
     (Symbol.pullback κ (cutoffSymbol χ h) -
@@ -538,10 +560,10 @@ private theorem isSmoothing_pullback_cutoffSymbol_sub (χ : FrequencyCutoff (Coo
   simp [Symbol.coefficient_sub, χ.apply_eq_one_of_two_le_norm h2ξ,
     χ.apply_eq_one_of_two_le_norm h2η, η]
 
-/-- **The pullback of a classical symbol along a diffeomorphism** `κ`: the full symbol
-`a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)` (`TauCeti.Symbol.pullback`) is classical, with homogeneous terms the
-pullbacks of the terms of `a`. Changing the cutoff `χ(ξ)` of the expansion to `χ((Dκ(x)ᵀ)⁻¹ ξ)`
-costs only smoothing symbols. -/
+/-- *The pullback of a classical symbol along a diffeomorphism* {lean}`κ`: the full symbol
+$`a(\kappa x, (D\kappa(x)^{T})^{-1} \xi)` ({name}`TauCeti.Symbol.pullback`) is classical, with
+homogeneous terms the pullbacks of the terms of $`a`. Changing the cutoff $`\chi(\xi)` of the
+expansion to $`\chi((D\kappa(x)^{T})^{-1} \xi)` costs only smoothing symbols. -/
 def pullback : ClassicalSymbol n V W m →ₗ[ℂ] ClassicalSymbol n V W m where
   toFun a :=
     { toSymbol := Symbol.pullback κ a.toSymbol
@@ -609,8 +631,8 @@ theorem pullback_ofIsSmoothing (a : Symbol n V W m) (ha : a.IsSmoothing) :
     pullback κ (ofIsSmoothing a ha) = ofIsSmoothing (Symbol.pullback κ a) ha.pullback :=
   ClassicalSymbol.ext (by simp)
 
-/-- **The principal symbol transforms by the cotangent map**: the principal symbol of the pullback
-of a classical symbol along `κ` is `σ(a)(κ x, (Dκ(x)ᵀ)⁻¹ ξ)`. -/
+/-- *The principal symbol transforms by the cotangent map*: the principal symbol of the pullback
+of a classical symbol along {lean}`κ` is $`\sigma(a)(\kappa x, (D\kappa(x)^{T})^{-1} \xi)`. -/
 @[simp]
 theorem principal_pullback (a : ClassicalSymbol n V W m) :
     (pullback κ a).principal = HomogeneousSymbol.pullback κ a.principal := by

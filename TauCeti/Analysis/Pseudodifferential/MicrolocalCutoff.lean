@@ -11,56 +11,66 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Normed.Module.Cone
 import TauCeti.Analysis.Normed.Module.Normalize
 import TauCeti.Topology.Constructions.SumProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal cutoffs
 
-A *microlocal cutoff* localizes a pseudodifferential operator near a set of positions and a cone
-of frequency directions. For smooth real functions `φ` of the position and `ψ` of the frequency,
-`TauCeti.HomogeneousSymbol.microlocalCutoff` is the homogeneous symbol of degree `0`
+A _microlocal cutoff_ localizes a pseudodifferential operator near a set of positions and a cone of
+frequency directions. For smooth real functions $`\varphi` of the position and $`\psi` of the
+frequency, {forward}`TauCeti.HomogeneousSymbol.microlocalCutoff` is the homogeneous symbol of degree
+$`0`
 
-`(x, ξ) ↦ φ(x) ψ(ξ / ‖ξ‖) • id`,
+$`(x, \xi) \mapsto \varphi(x) \psi(\xi / \|\xi\|) \cdot id`,
 
-which depends on the frequency only through its direction. Multiplied by a frequency cutoff `χ` it
-becomes the classical symbol of order `0` `χ(ξ) φ(x) ψ(ξ / ‖ξ‖) • id`
-(`TauCeti.ClassicalSymbol.ofHomogeneous`), whose principal symbol is `φ(x) ψ(ξ / ‖ξ‖) • id`.
+which depends on the frequency only through its direction. Multiplied by a frequency cutoff $`\chi`
+it becomes the classical symbol of order $`0` $`\chi(\xi) \varphi(x) \psi(\xi / \|\xi\|) \cdot id`
+({name}`TauCeti.ClassicalSymbol.ofHomogeneous`), whose principal symbol is
+$`\varphi(x) \psi(\xi / \|\xi\|) \cdot id`.
 
 Microlocal cutoffs exist for every microlocal region
-(`TauCeti.ClassicalSymbol.exists_microlocalCutoff`): given a compact set `K` inside an open set
-`U` of positions and a closed cone `F` inside an open cone `Γ` of frequencies, there is a
-classical symbol `c` of order `0` that is the identity near every point of `K × F` at frequencies
-of norm greater than `2`, whose principal symbol is the identity on `K × (F \ {0})`, and which
-vanishes outside `L × G` for a compact `L ⊆ U` and a closed cone `G` with `G \ {0} ⊆ Γ`. Since
-`L × G` is again a compact set of positions times a closed cone, cutoffs can be nested: a second
-cutoff can be chosen to be the identity near every point of `L × G` at frequencies of norm greater
-than `2`. Composed with a dilated frequency cutoff, a microlocal cutoff also vanishes below any
-given frequency radius (`TauCeti.Symbol.exists_microlocalCutoff_of_mem`).
+({forward}`TauCeti.ClassicalSymbol.exists_microlocalCutoff`): given a compact set $`K` inside an
+open set $`U` of positions and a closed cone $`F` inside an open cone $`\Gamma` of frequencies,
+there is a classical symbol $`c` of order $`0` that is the identity near every point of
+$`K \times F` at frequencies of norm greater than $`2`, whose principal symbol is the identity on
+$`K \times (F \setminus \{0\})`, and which vanishes outside $`L \times G` for a compact
+$`L \subseteq U` and a closed cone $`G` with $`G \setminus \{0\} \subseteq \Gamma`. Since
+$`L \times G` is again a compact set of positions times a closed cone, cutoffs can be nested: a
+second cutoff can be chosen to be the identity near every point of $`L \times G` at frequencies of
+norm greater than $`2`. Composed with a dilated frequency cutoff, a microlocal cutoff also vanishes
+below any given frequency radius ({forward}`TauCeti.Symbol.exists_microlocalCutoff_of_mem`).
 
-A cutoff that is the identity near the region where a symbol `b` lives does not change `b` at the
-level of operators, up to smoothing operators: `Op(c) Op(b)` and `Op(b) Op(c)` are `Op(b)` modulo
-an operator with smoothing symbol (`TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_left`,
-`TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_right`). Both rest on the microlocality of
-the composition symbol, `TauCeti.Symbol.isSmoothing_sharp_sub_comp_of_eventuallyEq`: wherever one
-of the factors is locally constant, all correction terms of the composition expansion vanish.
-These are the cutoffs and the cutoff identities with which a microlocal parametrix is turned into
-microlocal elliptic regularity, `WF(u) ⊆ WF(P u) ∪ Char(P)`.
+A cutoff that is the identity near the region where a symbol $`b` lives does not change $`b` at the
+level of operators, up to smoothing operators: $`\operatorname{Op}(c) \operatorname{Op}(b)` and
+$`\operatorname{Op}(b) \operatorname{Op}(c)` are $`\operatorname{Op}(b)` modulo an operator with
+smoothing symbol ({forward}`TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_left`,
+{forward}`TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_right`). Both rest on the
+microlocality of the composition symbol,
+{name}`TauCeti.Symbol.isSmoothing_sharp_sub_comp_of_eventuallyEq`: wherever one of the factors is
+locally constant, all correction terms of the composition expansion vanish. These are the cutoffs
+and the cutoff identities with which a microlocal parametrix is turned into microlocal elliptic
+regularity, $`\operatorname{WF}(u) \subseteq \operatorname{WF}(P u) \cup \operatorname{Char}(P)`.
 
 ## Main declarations
 
-* `TauCeti.HomogeneousSymbol.microlocalCutoff`: the homogeneous symbol `φ(x) ψ(ξ / ‖ξ‖) • id`.
-* `TauCeti.ClassicalSymbol.exists_microlocalCutoff`: existence of microlocal cutoffs, and
-  `TauCeti.Symbol.exists_microlocalCutoff`: cutoffs that also vanish below a given frequency radius.
-* `TauCeti.Symbol.exists_microlocalCutoff_of_mem`: microlocal cutoffs with compact spatial
+* {forward}`TauCeti.HomogeneousSymbol.microlocalCutoff`: the homogeneous symbol
+  $`\varphi(x) \psi(\xi / \|\xi\|) \cdot id`.
+* {forward}`TauCeti.ClassicalSymbol.exists_microlocalCutoff`: existence of microlocal cutoffs, and
+  {forward}`TauCeti.Symbol.exists_microlocalCutoff`: cutoffs that also vanish below a given
+  frequency radius.
+* {forward}`TauCeti.Symbol.exists_microlocalCutoff_of_mem`: microlocal cutoffs with compact spatial
   support around a point that vanish below a given frequency radius.
-* `TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_left`,
-  `TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_right`: `c # b` and `b # c` agree with
-  `b` modulo smoothing symbols when, at every large frequency, `b` vanishes or `c` is the identity
-  near the point.
+* {forward}`TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_left`,
+  {forward}`TauCeti.Symbol.isSmoothing_sharp_sub_of_eventuallyEq_id_right`: $`c \# b` and $`b \# c`
+  agree with $`b` modulo smoothing symbols when, at every large frequency, $`b` vanishes or $`c` is
+  the identity near the point.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §7.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §7.
 -/
 
 public section
@@ -78,8 +88,9 @@ variable {X E V : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCo
   [InnerProductSpace ℝ E] [NormedAddCommGroup V] [NormedSpace ℂ V] {φ : X → ℝ} {ψ : E → ℝ}
 
 variable (V) in
-/-- The **microlocal cutoff** `φ(x) ψ(ξ / ‖ξ‖) • id`: the homogeneous symbol of degree `0` that
-localizes in the position by `φ` and in the direction of the frequency by `ψ`. -/
+/-- The *microlocal cutoff* $`\varphi(x) \psi(\xi / \|\xi\|) \cdot id`: the homogeneous symbol of
+degree $`0` that localizes in the position by {lean}`φ` and in the direction of the frequency by
+{lean}`ψ`. -/
 def microlocalCutoff (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ) : HomogeneousSymbol X E V V 0 :=
   mk' (fun p ↦ (φ p.1 * ψ (NormedSpace.normalize p.2)) • ContinuousLinearMap.id ℂ V)
     (fun _ hp ↦ (((hφ.comp contDiff_fst).contDiffAt.mul
@@ -96,8 +107,8 @@ theorem coefficient_microlocalCutoff (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff
 
 variable {n : ℕ}
 
-/-- The cut-off term of a microlocal cutoff is `χ(ξ) φ(x) ψ(ξ / ‖ξ‖) • id` at every frequency,
-including `ξ = 0`, where both sides vanish. -/
+/-- The cut-off term of a microlocal cutoff is $`\chi(\xi) \varphi(x) \psi(\xi / \|\xi\|) \cdot id`
+at every frequency, including $`\xi = 0`, where both sides vanish. -/
 theorem coefficient_cutoffSymbol_microlocalCutoff (χ : FrequencyCutoff (CoordinateSpace n))
     {φ ψ : CoordinateSpace n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hψ : ContDiff ℝ ∞ ψ)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -108,7 +119,7 @@ theorem coefficient_cutoffSymbol_microlocalCutoff (χ : FrequencyCutoff (Coordin
   · simp
   · simp [coefficient_microlocalCutoff _ _ _ hξ, smul_smul, mul_assoc]
 
-/-- The cut-off term of a microlocal cutoff with compactly supported `φ` has compact spatial
+/-- The cut-off term of a microlocal cutoff with compactly supported {lean}`φ` has compact spatial
 support. -/
 theorem hasCompactSpatialSupport_cutoffSymbol_microlocalCutoff
     (χ : FrequencyCutoff (CoordinateSpace n)) {φ ψ : CoordinateSpace n → ℝ}
@@ -128,10 +139,11 @@ namespace Symbol
 
 variable {m : ℝ} {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- **A cutoff equal to the identity where `b` lives is a left identity for `b`.** Let `b` have
-compact spatial support, and let `c` be a symbol of order `0` such that at every `(x, ξ)` with
-`‖ξ‖ ≥ R` either `b` vanishes near `(x, ξ)` or `c` is the identity near `(x, ξ)`. Then
-`c # b - b` is smoothing: `Op(c) Op(b) = Op(b)` modulo a smoothing operator. -/
+/-- *A cutoff equal to the identity where {lean}`b` lives is a left identity for {lean}`b`.* Let
+{lean}`b` have compact spatial support, and let {lean}`c` be a symbol of order $`0` such that at
+every $`(x, \xi)` with $`\|\xi\| \ge R` either {lean}`b` vanishes near $`(x, \xi)` or {lean}`c` is
+the identity near $`(x, \xi)`. Then $`c \# b - b` is smoothing:
+$`\operatorname{Op}(c) \operatorname{Op}(b) = \operatorname{Op}(b)` modulo a smoothing operator. -/
 theorem isSmoothing_sharp_sub_of_eventuallyEq_id_left [CompleteSpace W] {c : Symbol n W W 0}
     {b : Symbol n V W m} (hb : b.HasCompactSpatialSupport) (R : ℝ)
     (h : ∀ x ξ, R ≤ ‖ξ‖ → b.coefficient =ᶠ[𝓝 (x, ξ)] (fun _ ↦ 0) ∨
@@ -146,10 +158,11 @@ theorem isSmoothing_sharp_sub_of_eventuallyEq_id_left [CompleteSpace W] {c : Sym
       · simp [hc.self_of_nhds]
   simpa using h₁.add h₂
 
-/-- **A cutoff equal to the identity where `b` lives is a right identity for `b`.** Let `c` be a
-symbol of order `0` with compact spatial support such that at every `(x, ξ)` with `‖ξ‖ ≥ R` either
-`b` vanishes near `(x, ξ)` or `c` is the identity near `(x, ξ)`. Then `b # c - b` is smoothing:
-`Op(b) Op(c) = Op(b)` modulo a smoothing operator. -/
+/-- *A cutoff equal to the identity where {lean}`b` lives is a right identity for {lean}`b`.* Let
+{lean}`c` be a symbol of order $`0` with compact spatial support such that at every $`(x, \xi)` with
+$`\|\xi\| \ge R` either {lean}`b` vanishes near $`(x, \xi)` or {lean}`c` is the identity near
+$`(x, \xi)`. Then $`b \# c - b` is smoothing:
+$`\operatorname{Op}(b) \operatorname{Op}(c) = \operatorname{Op}(b)` modulo a smoothing operator. -/
 theorem isSmoothing_sharp_sub_of_eventuallyEq_id_right [CompleteSpace V] [CompleteSpace W]
     {c : Symbol n V V 0} {b : Symbol n V W m} (hc : c.HasCompactSpatialSupport) (R : ℝ)
     (h : ∀ x ξ, R ≤ ‖ξ‖ → b.coefficient =ᶠ[𝓝 (x, ξ)] (fun _ ↦ 0) ∨
@@ -168,14 +181,16 @@ end Symbol
 
 namespace ClassicalSymbol
 
-/-- **Existence of microlocal cutoffs.** Let `K` be a compact set inside an open set `U` of
-positions, and `F` a closed cone inside an open cone `Γ` of frequencies, in the sense that every
-nonzero `ξ ∈ F` lies in `Γ`. There is a classical symbol `c` of order `0` such that
+/-- *Existence of microlocal cutoffs.* Let {lean}`K` be a compact set inside an open set {lean}`U`
+of positions, and {lean}`F` a closed cone inside an open cone {lean}`Γ` of frequencies, in the sense
+that every nonzero $`\xi \in F` lies in {lean}`Γ`. There is a classical symbol $`c` of order $`0`
+such that
 
-* `c` is the identity near every `(x, ξ) ∈ K × F` with `‖ξ‖ > 2`;
-* its principal symbol is the identity at every `(x, ξ) ∈ K × F` with `ξ ≠ 0`;
-* `c` has compact spatial support and vanishes unless `x ∈ L`, `ξ ∈ G` and `‖ξ‖ > 1`, for a
-  compact set `L ⊆ U` and a closed cone `G` whose nonzero elements lie in `Γ`. -/
+* $`c` is the identity near every $`(x, \xi) \in K \times F` with $`\|\xi\| > 2`;
+* its principal symbol is the identity at every $`(x, \xi) \in K \times F` with $`\xi \ne 0`;
+* $`c` has compact spatial support and vanishes unless $`x \in L`, $`\xi \in G` and $`\|\xi\| > 1`,
+  for a compact set $`L \subseteq U` and a closed cone $`G` whose nonzero elements lie in {lean}`Γ`.
+-/
 theorem exists_microlocalCutoff {K U F Γ : Set (CoordinateSpace n)} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U) (hF : IsClosed F) (hFcone : ∀ t : ℝ, 0 < t → ∀ ξ ∈ F, t • ξ ∈ F)
     (hΓ : IsOpen Γ) (hΓcone : ∀ t : ℝ, 0 < t → ∀ ξ ∈ Γ, t • ξ ∈ Γ)
@@ -242,14 +257,17 @@ end ClassicalSymbol
 
 namespace Symbol
 
-/-- **Microlocal cutoffs vanishing at small frequencies.** Let `K` be a compact set inside an open
-set `U` of positions, `F` a closed cone inside an open cone `Γ` of frequencies, and `R` a radius.
-There is a symbol `c` of order `0` that is the identity at every `(x, ξ) ∈ K × F` of large
-frequency, and vanishes unless `x ∈ U`, `ξ ∈ Γ` and `‖ξ‖ ≥ R`. It is the cutoff of
-`TauCeti.ClassicalSymbol.exists_microlocalCutoff`, cut off below the radius `R` by a frequency
-cutoff `χ(ξ / R)`; this makes it vanish outside a set `{x ∈ U, ξ ∈ Γ, ‖ξ‖ ≥ R}` on which a symbol
-is elliptic, as microlocal parametrix symbols require
-(`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`). -/
+/-- *Microlocal cutoffs vanishing at small frequencies.* Let {lean}`K` be a compact set inside an
+open set {lean}`U` of positions, {lean}`F` a closed cone inside an open cone {lean}`Γ` of
+frequencies, and {lean}`R` a radius. There is a symbol $`c` of order $`0` that is the identity at
+every $`(x, \xi) \in K \times F` of large frequency, and vanishes unless $`x \in U`,
+$`\xi \in \Gamma` and $`\|\xi\| \ge R`. It is the cutoff of
+{name}`TauCeti.ClassicalSymbol.exists_microlocalCutoff`, cut off below the radius {lean}`R` by a
+frequency cutoff $`\chi(\xi / R)`; this makes it vanish outside a set
+$`\{x \in U, \xi \in \Gamma, \|\xi\| \ge R\}` on which a symbol is elliptic, as microlocal
+parametrix symbols require
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Parametrix")}`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`).
+-/
 theorem exists_microlocalCutoff {K U F Γ : Set (CoordinateSpace n)}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hF : IsClosed F)
     (hFcone : ∀ r : ℝ, 0 < r → ∀ ξ ∈ F, r • ξ ∈ F) (hΓ : IsOpen Γ)
@@ -278,10 +296,11 @@ theorem exists_microlocalCutoff {K U F Γ : Set (CoordinateSpace n)}
 
 open Metric
 
-/-- **Microlocal cutoffs around a point.** For an open set `U` containing `x₀`, an open cone `Γ`
-containing `ξ₀` and a radius `R`, there is a symbol `c` of order `0` with compact spatial support
-that vanishes outside the points `(x, ξ)` with `x ∈ U`, `ξ ∈ Γ` and `‖ξ‖ ≥ R`, and is the identity
-at large frequencies over a neighbourhood of `x₀` and an open cone containing `ξ₀`. -/
+/-- *Microlocal cutoffs around a point.* For an open set {lean}`U` containing {lean}`x₀`, an open
+cone {lean}`Γ` containing {lean}`ξ₀` and a radius {lean}`R`, there is a symbol $`c` of order $`0`
+with compact spatial support that vanishes outside the points $`(x, \xi)` with $`x \in U`,
+$`\xi \in \Gamma` and $`\|\xi\| \ge R`, and is the identity at large frequencies over a
+neighbourhood of {lean}`x₀` and an open cone containing {lean}`ξ₀`. -/
 theorem exists_microlocalCutoff_of_mem {U Γ : Set (CoordinateSpace n)} {x₀ ξ₀ : CoordinateSpace n}
     (hU : IsOpen U) (hx₀ : x₀ ∈ U) (hΓ : IsOpen Γ) (hξ₀ : ξ₀ ∈ Γ)
     (hcone : ∀ t : ℝ, 0 < t → ∀ η ∈ Γ, t • η ∈ Γ) (R : ℝ) :

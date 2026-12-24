@@ -13,40 +13,47 @@ import TauCeti.Analysis.Distribution.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Distribution.TestFunction.Schwartz
 import TauCeti.Analysis.Distribution.TestFunction.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential operators as properly supported operators on distributions
 
-The classical symbol `TauCeti.ClassicalSymbol.ofDifferentialSymbol` of a differential operator
-`P u = ∑ i ∈ s, bᵢ(x) (∂^{vᵢ} u)(x)` on `ℝⁿ` with smooth coefficients quantizes to `P` itself on
-Schwartz functions (`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofDifferentialSymbol`). This
-file shows that its kernel is supported on the diagonal: `Op(a) u (x)` only depends on `u` near
-`x`, so the operator has kernel supported within distance `R` of the diagonal for all `R > 0`
-(`TauCeti.ClassicalSymbol.hasNearDiagonalKernel_toSymbol_ofDifferentialSymbol`). No bound on the
-coefficients uniform in the position is needed. On test functions the properly supported operator
-is again `P` (`TauCeti.ClassicalSymbol.quantizeTestFunctionCLM_ofDifferentialSymbol_apply`).
+The classical symbol {name}`TauCeti.ClassicalSymbol.ofDifferentialSymbol` of a differential operator
+$`P u = \sum_{i \in s} b_i(x) (\partial^{v_i} u)(x)` on $`\mathbb{R}^n` with smooth coefficients
+quantizes to $`P` itself on Schwartz functions
+({name}`TauCeti.ClassicalSymbol.quantizeSchwartzValue_ofDifferentialSymbol`). This file shows that
+its kernel is supported on the diagonal: $`\operatorname{Op}(a) u (x)` only depends on $`u` near
+$`x`, so the operator has kernel supported within distance $`R` of the diagonal for all $`R > 0`
+({forward}`TauCeti.ClassicalSymbol.hasNearDiagonalKernel_toSymbol_ofDifferentialSymbol`). No bound
+on the coefficients uniform in the position is needed. On test functions the properly supported
+operator is again $`P`
+({forward}`TauCeti.ClassicalSymbol.quantizeTestFunctionCLM_ofDifferentialSymbol_apply`).
 
-Differential operators are therefore properly supported, and act on all distributions on `ℝⁿ` by
-transposition (`TauCeti.Symbol.quantizeDistribution`). For an operator
-`P = ∑ i ∈ t, c i g i ∂^(m i)` with complex constants `c i`, smooth real coefficient functions
-`g i` and orders `k i`, the form in which differential operators act on distributions in
-`TauCeti.Analysis.Pseudodifferential.DistributionalRegularity`, this action is the
-distributional differential operator:
+Differential operators are therefore properly supported, and act on all distributions on
+$`\mathbb{R}^n` by transposition ({name}`TauCeti.Symbol.quantizeDistribution`). For an operator
+$`P = \sum_{i \in t} c(i) g(i) \partial^{m(i)}` with complex constants $`c(i)`, smooth real
+coefficient functions $`g(i)` and orders $`k(i)`, the form in which differential operators act on
+distributions in {module -checked}`TauCeti.Analysis.Pseudodifferential.DistributionalRegularity`,
+this action is the distributional differential operator:
 
-* `TauCeti.ClassicalSymbol.adjointTestFunctionCLM_ofDifferentialSymbol`: the formal adjoint of
-  `P` on test functions is `P* φ = ∑ i ∈ t, conj (c i) (-1) ^ k i ∂^(m i ∘ rev) (g i φ)`, by
-  `k i` integrations by parts
-  (`TestFunction.integral_bilinear_iteratedLineDerivOp_left_eq_neg_one_pow_smul_right`);
-* `TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol`: for every distribution
-  `T`, `Op(a) T = ∑ i ∈ t, c i g i ∂^(m i) T`, with the distributional derivatives of `T`.
+* {forward}`TauCeti.ClassicalSymbol.adjointTestFunctionCLM_ofDifferentialSymbol`: the formal adjoint
+  of $`P` on test functions is
+  $`P^* \varphi = \sum_{i \in t} \operatorname{conj}(c(i)) (-1)^{k(i)} \partial^{m(i) \circ \operatorname{rev}} (g(i) \varphi)`,
+  by $`k(i)` integrations by parts
+  ({name}`TestFunction.integral_bilinear_iteratedLineDerivOp_left_eq_neg_one_pow_smul_right`);
+* {forward}`TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol`: for every
+  distribution $`T`, $`\operatorname{Op}(a) T = \sum_{i \in t} c(i) g(i) \partial^{m(i)} T`, with
+  the distributional derivatives of $`T`.
 
 So the pseudodifferential action of a differential operator on distributions is exactly the
 differential operator, with no smoothing remainder.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §1.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -71,11 +78,11 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] W)
   (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ M)
 
-/-- **The kernel of a differential operator is supported on the diagonal.** The quantization of
-the classical symbol of a differential operator has kernel supported within distance `R` of the
-diagonal for every `R > 0` (it has arbitrarily small propagation: the value of `Op(a) u` at `x`
-only depends on the derivatives of `u` at `x`), so it acts on all distributions
-(`TauCeti.Symbol.quantizeDistribution`). -/
+/-- *The kernel of a differential operator is supported on the diagonal.* The quantization of the
+classical symbol of a differential operator has kernel supported within distance {lean}`R` of the
+diagonal for every $`R > 0` (it has arbitrarily small propagation: the value of
+$`\operatorname{Op}(a) u` at {lean}`x` only depends on the derivatives of {lean}`u` at {lean}`x`),
+so it acts on all distributions ({name}`TauCeti.Symbol.quantizeDistribution`). -/
 theorem hasNearDiagonalKernel_toSymbol_ofDifferentialSymbol {R : ℝ} (hR : 0 < R) :
     (ofDifferentialSymbol M s v b hb hk).toSymbol.HasNearDiagonalKernel R := by
   refine Symbol.hasNearDiagonalKernel_iff.2 fun u x hu ↦ ?_
@@ -87,9 +94,11 @@ theorem hasNearDiagonalKernel_toSymbol_ofDifferentialSymbol {R : ℝ} (hR : 0 < 
   rw [(h0.iteratedFDeriv ℝ (k i)).eq_of_nhds]
   simp
 
-/-- **Differential operators on test functions.** On a test function `u`, the quantization of the
-classical symbol of a differential operator is the differential operator,
-`Op(a) u = ∑ i ∈ s, bᵢ ∂^{vᵢ} u`, with the directional derivatives of the test function `u`. -/
+/-- *Differential operators on test functions.* On a test function {lean}`u`, the quantization of
+the classical symbol of a differential operator is the differential operator,
+$`\operatorname{Op}(a) u = \sum_{i \in s} b_i \partial^{v_i} u`, with the directional derivatives of
+the test function {lean}`u`.
+-/
 theorem quantizeTestFunctionCLM_ofDifferentialSymbol_apply {R : ℝ}
     (ha : (ofDifferentialSymbol M s v b hb hk).toSymbol.HasNearDiagonalKernel R)
     (u : 𝓓((⊤ : Opens (CoordinateSpace n)), V)) (x : CoordinateSpace n) :
@@ -111,14 +120,15 @@ variable {M : ℕ} {t : Finset ι} {m : ∀ i, Fin (k i) → CoordinateSpace n} 
   {g : ι → CoordinateSpace n → ℝ} {hk : ∀ i ∈ t, k i ≤ M}
   {hb : ∀ i ∈ t, ContDiff ℝ ∞ fun x ↦ (c i * g i x) • ContinuousLinearMap.id ℂ ℂ} {R : ℝ}
 
-/-- The real bilinear pairing `(z, w) ↦ conj z * w`, the inner product of `ℂ`. -/
+/-- The real bilinear pairing $`(z, w) \mapsto \operatorname{conj}(z) \cdot w`, the inner product of
+$`\mathbb{C}`. -/
 private def innerPairing : ℂ →L[ℝ] ℂ →L[ℝ] ℂ :=
   (ContinuousLinearMap.mul ℝ ℂ).comp conjCLE.toContinuousLinearMap
 
 private theorem innerPairing_apply (z w : ℂ) : innerPairing z w = starRingEnd ℂ z * w := by
   simp [innerPairing, mul_comm]
 
-/-- A pairing `x ↦ z ⟪f x, h x⟫` of two test functions is integrable. -/
+/-- A pairing $`x \mapsto z \langle f(x), h(x) \rangle` of two test functions is integrable. -/
 private theorem integrable_mul_innerPairing (f h : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ))
     (z : ℂ) : Integrable fun x ↦ z * innerPairing (f x) (h x) :=
   (continuous_const.mul (innerPairing.continuous₂.comp₂ f.continuous
@@ -126,7 +136,8 @@ private theorem integrable_mul_innerPairing (f h : 𝓓((⊤ : Opens (Coordinate
       (h.hasCompactSupport.mono' fun x hx ↦ subset_tsupport _ fun h0 ↦ hx (by simp [h0]))
 
 /-- The integration by parts behind the formal adjoint of a differential operator:
-`∫ ⟪P u, φ⟫ = ∫ ⟪u, ∑ i ∈ t, conj (c i) (-1) ^ k i ∂^(m i ∘ rev) (g i φ)⟫`. -/
+$`\int \langle P u, \varphi \rangle = \int \langle u, \sum_{i \in t} \operatorname{conj}(c(i)) (-1)^{k(i)} \partial^{m(i) \circ \operatorname{rev}} (g(i) \varphi) \rangle`.
+-/
 private theorem integral_inner_quantizeTestFunctionCLM_ofDifferentialSymbol
     (hg : ∀ i, ContDiff ℝ ∞ (g i))
     (ha : (ofDifferentialSymbol M t m (fun i x ↦ (c i * g i x) • ContinuousLinearMap.id ℂ ℂ) hb
@@ -162,9 +173,12 @@ private theorem integral_inner_quantizeTestFunctionCLM_ofDifferentialSymbol
   push_cast
   ring
 
-/-- **The formal adjoint of a differential operator.** For `P = ∑ i ∈ t, c i g i ∂^(m i)` with
-smooth real coefficients `g i`, the formal adjoint `Op(a)*` of the quantization of its classical
-symbol is `P* φ = ∑ i ∈ t, conj (c i) (-1) ^ k i ∂^(m i ∘ rev) (g i φ)` on test functions. -/
+/-- *The formal adjoint of a differential operator.* For
+$`P = \sum_{i \in t} c(i) g(i) \partial^{m(i)}` with smooth real coefficients $`g(i)`, the formal
+adjoint $`\operatorname{Op}(a)^*` of the quantization of its classical symbol is
+$`P^* \varphi = \sum_{i \in t} \operatorname{conj}(c(i)) (-1)^{k(i)} \partial^{m(i) \circ \operatorname{rev}} (g(i) \varphi)`
+on test functions.
+-/
 theorem adjointTestFunctionCLM_ofDifferentialSymbol (hg : ∀ i, ContDiff ℝ ∞ (g i))
     (ha : (ofDifferentialSymbol M t m (fun i x ↦ (c i * g i x) • ContinuousLinearMap.id ℂ ℂ) hb
       hk).toSymbol.HasNearDiagonalKernel R) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) :
@@ -187,10 +201,11 @@ theorem adjointTestFunctionCLM_ofDifferentialSymbol (hg : ∀ i, ContDiff ℝ �
       simpa only [Complex.real_smul] using h
   exact TestFunction.ext (congrFun ((A.continuous.ae_eq_iff_eq volume ψ.continuous).1 hae))
 
-/-- **Differential operators on distributions.** For `P = ∑ i ∈ t, c i g i ∂^(m i)` with smooth
-real coefficients `g i`, the action of the quantization of its classical symbol on a distribution
-`T` by transposition is the differential operator `P T = ∑ i ∈ t, c i g i ∂^(m i) T`, with the
-distributional derivatives of `T`. -/
+/-- *Differential operators on distributions.* For $`P = \sum_{i \in t} c(i) g(i) \partial^{m(i)}`
+with smooth real coefficients $`g(i)`, the action of the quantization of its classical symbol on a
+distribution {lean}`T` by transposition is the differential operator
+$`P T = \sum_{i \in t} c(i) g(i) \partial^{m(i)} T`, with the distributional derivatives of
+{lean}`T`. -/
 theorem quantizeDistribution_ofDifferentialSymbol (hg : ∀ i, ContDiff ℝ ∞ (g i))
     (ha : (ofDifferentialSymbol M t m (fun i x ↦ (c i * g i x) • ContinuousLinearMap.id ℂ ℂ) hb
       hk).toSymbol.HasNearDiagonalKernel R) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) :

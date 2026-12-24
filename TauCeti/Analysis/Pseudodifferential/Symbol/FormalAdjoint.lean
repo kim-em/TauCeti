@@ -7,36 +7,44 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.IteratedFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of homogeneous symbol expansions
 
-The adjoint symbol `a*` of a symbol `a` with values in operators between complex Hilbert spaces
-has the expansion `a* ∼ ∑ₖ ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†`, so for a classical symbol
-`a ∼ ∑ᵢ a_{m-i}` its homogeneous term of degree `m - j` collects
-`((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a_{m-j+k})†` over `k ≤ j`. This file sets up this formal
-adjoint of expansions.
+The adjoint symbol $`a^*` of a symbol $`a` with values in operators between complex Hilbert spaces
+has the expansion
+$`a^* \sim \sum_k \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`, so for
+a classical symbol $`a \sim \sum_i a_{m-i}` its homogeneous term of degree $`m - j` collects
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a_{m-j+k})^\dagger` over $`k \le j`.
+This file sets up this formal adjoint of expansions.
 
-* `TauCeti.HomogeneousSymbol.adjointTerm k a`: the homogeneous symbol
-  `((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†` of degree `m - k`
-  (`TauCeti.HomogeneousSymbol.coefficient_adjointTerm`), defined by the recursion of
-  `TauCeti.Symbol.adjointTerm`.
-* `TauCeti.ClassicalSymbol.adjointTerms`: the homogeneous terms
-  `cⱼ = ∑_{k ≤ j} adjointTerm k q_{j-k}` of the formal adjoint of an expansion `∑ᵢ qᵢ`. Its
-  leading term is the pointwise adjoint `q₀†` (`ClassicalSymbol.coefficient_adjointTerms_zero`)
-  and the next one is `q₁† - i ∑ⱼ (∂_{xⱼ} ∂_{ξⱼ} q₀)†`
-  (`ClassicalSymbol.coefficient_adjointTerms_one`).
+* {forward}`TauCeti.HomogeneousSymbol.adjointTerm` $`k` $`a`: the homogeneous symbol
+  $`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger` of degree $`m - k`
+  ({forward}`TauCeti.HomogeneousSymbol.coefficient_adjointTerm`), defined by the recursion of
+  {name (scope := "TauCeti.Analysis.Pseudodifferential.Adjoint.Expansion")}`TauCeti.Symbol.adjointTerm`.
+* {forward}`TauCeti.ClassicalSymbol.adjointTerms`: the homogeneous terms
+  $`c_j = \sum_{k \le j} \operatorname{adjointTerm}(k, q_{j-k})` of the formal adjoint of an
+  expansion $`\sum_i q_i`. Its leading term is the pointwise adjoint $`q_0^\dagger`
+  ({forward (full := TauCeti.ClassicalSymbol.coefficient_adjointTerms_zero)}`ClassicalSymbol.coefficient_adjointTerms_zero`)
+  and the next one is $`q_1^\dagger - i \sum_j (\partial_{x_j} \partial_{\xi_j} q_0)^\dagger`
+  ({forward (full := TauCeti.ClassicalSymbol.coefficient_adjointTerms_one)}`ClassicalSymbol.coefficient_adjointTerms_one`).
 
-Everything here is a statement about homogeneous terms. That `adjointTerms` gives the expansion of
-the adjoint symbol is the adjoint theorem of the symbol calculus: for a classical symbol `a` of
-compact spatial support, the adjoint symbol `TauCeti.ClassicalSymbol.adjoint`, whose quantization
-is the formal adjoint of `Op(a)`, is classical with the terms `adjointTerms a.term`
-(`TauCeti.ClassicalSymbol.term_adjoint`).
+Everything here is a statement about homogeneous terms. That
+{forward (full := TauCeti.ClassicalSymbol.adjointTerms)}`adjointTerms` gives the expansion of the
+adjoint symbol is the adjoint theorem of the symbol calculus: for a classical symbol $`a` of compact
+spatial support, the adjoint symbol
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Adjoint.Classical")}`TauCeti.ClassicalSymbol.adjoint`,
+whose quantization is the formal adjoint of $`\operatorname{Op}(a)`, is classical with the terms
+$`\operatorname{adjointTerms}(\operatorname{term}(a))`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Adjoint.Classical")}`TauCeti.ClassicalSymbol.term_adjoint`).
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.7.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.7.
 -/
 
 public section
@@ -54,11 +62,14 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V
 
 namespace HomogeneousSymbol
 
-/-- The homogeneous symbol `((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†` of degree `m - k`, the
-term of the formal adjoint of `a` with `k` position and `k` frequency derivatives. It is defined by
-the recursion of `TauCeti.Symbol.adjointTerm`: `adjointTerm 0 a = a†` and
-`adjointTerm (k + 1) a = (-i / (k + 1)) ∑ⱼ adjointTerm k (∂_{xⱼ} ∂_{ξⱼ} a)`; the closed form is
-`TauCeti.HomogeneousSymbol.coefficient_adjointTerm`. -/
+/-- The homogeneous symbol
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger` of degree $`m - k`, the
+term of the formal adjoint of $`a` with {lean}`k` position and {lean}`k` frequency derivatives. It
+is defined by the recursion of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Adjoint.Expansion")}`TauCeti.Symbol.adjointTerm`:
+$`\operatorname{adjointTerm}(0, a) = a^\dagger` and
+$`\operatorname{adjointTerm}(k + 1, a) = \frac{-i}{k + 1} \sum_j \operatorname{adjointTerm}(k, \partial_{x_j} \partial_{\xi_j} a)`;
+the closed form is {forward}`TauCeti.HomogeneousSymbol.coefficient_adjointTerm`. -/
 def adjointTerm : (k : ℕ) → {m : ℝ} →
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m →
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W V (m - k)
@@ -83,16 +94,17 @@ theorem coefficient_adjointTerm_zero (p : CoordinateSpace n × CoordinateSpace n
     (adjointTerm 0 a).coefficient p = ContinuousLinearMap.adjoint (a.coefficient p) := by
   simp [adjointTerm_zero]
 
-/-- Transporting the degree of `a` transports the degree of every term of its formal adjoint. -/
+/-- Transporting the degree of {lean}`a` transports the degree of every term of its formal adjoint.
+-/
 @[simp]
 theorem adjointTerm_castDegree {m' : ℝ} (h : m = m') (k : ℕ) :
     adjointTerm k (a.castDegree h) = (adjointTerm k a).castDegree (by rw [h]) := by
   subst h
   rw [castDegree_rfl, castDegree_rfl]
 
-/-- **Closed form of the adjoint terms.** At a nonzero frequency, `adjointTerm k a` is
-`((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w a)†`, the sum over the words `w` of length `k` in the
-coordinate directions. -/
+/-- *Closed form of the adjoint terms.* At a nonzero frequency, {lean}`adjointTerm k a` is
+$`\frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w a)^\dagger`, the sum over the words
+$`w` of length {lean}`k` in the coordinate directions. -/
 theorem coefficient_adjointTerm (k : ℕ) (x : CoordinateSpace n) {ξ : CoordinateSpace n}
     (hξ : ξ ≠ 0) :
     (adjointTerm k a).coefficient (x, ξ) = ((-Complex.I) ^ k / k.factorial : ℂ) •
@@ -125,9 +137,10 @@ section AdjointTerms
 
 variable {m : ℝ}
 
-/-- The homogeneous terms `cⱼ = ∑_{k ≤ j} ((-i)^k / k!) ∑_{|w| = k} (∂_x^w ∂_ξ^w q_{j-k})†` of the
-formal adjoint of an expansion `∑ᵢ qᵢ` with terms `qᵢ` of degree `m - i`. The term `cⱼ` has
-degree `m - j`. -/
+/-- The homogeneous terms
+$`c_j = \sum_{k \le j} \frac{(-i)^k}{k!} \sum_{|w| = k} (\partial_x^w \partial_\xi^w q_{j-k})^\dagger`
+of the formal adjoint of an expansion $`\sum_i q_i` with terms $`q_i` of degree $`m - i`. The term
+$`c_j` has degree $`m - j`. -/
 def adjointTerms
     (q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - i))
     (j : ℕ) : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W V (m - j) :=
@@ -138,7 +151,7 @@ def adjointTerms
 
 variable (q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - i))
 
-/-- The coefficient of `cⱼ` is `∑_{k ≤ j} adjointTerm k q_{j-k}`. -/
+/-- The coefficient of $`c_j` is $`\sum_{k \le j} \operatorname{adjointTerm}(k, q_{j-k})`. -/
 theorem coefficient_adjointTerms (j : ℕ) (z : CoordinateSpace n × CoordinateSpace n) :
     (adjointTerms q j).coefficient z =
       ∑ k ∈ range (j + 1), (adjointTerm k (q (j - k))).coefficient z := by
@@ -152,7 +165,8 @@ theorem coefficient_adjointTerms_zero (z : CoordinateSpace n × CoordinateSpace 
     (adjointTerms q 0).coefficient z = ContinuousLinearMap.adjoint ((q 0).coefficient z) := by
   simp [coefficient_adjointTerms]
 
-/-- The term `c₁ = q₁† - i ∑ⱼ (∂_{xⱼ} ∂_{ξⱼ} q₀)†` of the formal adjoint. -/
+/-- The term $`c_1 = q_1^\dagger - i \sum_j (\partial_{x_j} \partial_{\xi_j} q_0)^\dagger` of the
+formal adjoint. -/
 theorem coefficient_adjointTerms_one (z : CoordinateSpace n × CoordinateSpace n) :
     (adjointTerms q 1).coefficient z =
       ContinuousLinearMap.adjoint ((q 1).coefficient z) -

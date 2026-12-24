@@ -7,47 +7,51 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.ShiftedLaplacian
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasi-homogeneous parameter-dependent symbols
 
-The terms of Seeley's approximation of the resolvent `(A - z)⁻¹` of an elliptic differential
-operator `A` of order `2` are quasi-homogeneous, that is, jointly homogeneous in the frequency and
-the spectral parameter under the dilations `(ξ, z) ↦ (t ξ, t² z)`: the principal resolvent symbol
-`(‖ξ‖² - z)⁻¹` of the Euclidean Laplacian is quasi-homogeneous of degree `-2`. This file records
-this quasi-homogeneity for strongly parameter-dependent symbols (`TauCeti.ParameterSymbol`) and its
-behaviour under the operations of the symbol calculus.
+The terms of Seeley's approximation of the resolvent $`(A - z)^{-1}` of an elliptic differential
+operator $`A` of order $`2` are quasi-homogeneous, that is, jointly homogeneous in the frequency and
+the spectral parameter under the dilations $`(\xi, z) \mapsto (t \xi, t^2 z)`: the principal
+resolvent symbol $`(\|\xi\|^2 - z)^{-1}` of the Euclidean Laplacian is quasi-homogeneous of degree
+$`-2`. This file records this quasi-homogeneity for strongly parameter-dependent symbols
+({name}`TauCeti.ParameterSymbol`) and its behaviour under the operations of the symbol calculus.
 
-* `TauCeti.ParameterSymbol.IsQuasiHomogeneous a μ`: `a((x, t ξ), t² z) = t ^ μ a((x, ξ), z)` for
-  `t > 0` whenever `z` and `t² z` lie in `Λ` (`TauCeti.ParameterSymbol.isQuasiHomogeneous_iff`).
+* {forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneous` (of a symbol a and a degree μ):
+  $`a((x, t \xi), t^2 z) = t^{\mu} a((x, \xi), z)` for $`t > 0` whenever $`z` and $`t^2 z` lie in
+  $`\Lambda` ({forward}`TauCeti.ParameterSymbol.isQuasiHomogeneous_iff`).
 * It is preserved by sums, differences, scalar multiples and the inclusions between orders, and
-  pointwise compositions add the degrees (`TauCeti.ParameterSymbol.IsQuasiHomogeneous.comp`). The
-  inverse of a parameter-elliptic symbol negates the degree
-  (`TauCeti.ParameterSymbol.IsQuasiHomogeneous.inverse`).
-* A position derivative keeps the degree (`TauCeti.ParameterSymbol.IsQuasiHomogeneous.spatialDeriv`)
-  and a frequency derivative lowers it by one
-  (`TauCeti.ParameterSymbol.IsQuasiHomogeneous.frequencyDeriv`).
-* `TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove a μ R`: the same relation for `t ≥ 1` at
-  frequencies of norm at least `R` only. A smooth nonzero symbol of negative degree whose spectral
-  parameters contain `0` cannot be quasi-homogeneous near `(ξ, z) = (0, 0)`, so this is the form
-  taken by the terms of Seeley's resolvent parametrix once they are cut off near the origin. It is
-  implied by quasi-homogeneity
-  (`TauCeti.ParameterSymbol.IsQuasiHomogeneous.isQuasiHomogeneousAbove`) and preserved by the
-  linear operations, finite sums, the inclusions, pointwise composition and the inverse of a
-  parameter-elliptic symbol (`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.inverse`). A position
-  derivative keeps the degree and the radius
-  (`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.spatialDeriv`), and a frequency derivative
-  lowers the degree by one above every larger radius
-  (`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.frequencyDeriv`).
-* Examples: the quasi-homogeneous symbols `TauCeti.ParameterSymbol.ofQuasiHomogeneous`
-  (`TauCeti.ParameterSymbol.isQuasiHomogeneous_ofQuasiHomogeneous`), such as the spectral
-  parameter `z`, and the symbol `‖ξ‖² - z` of `-Δ - z`, of degree `2`
-  (`TauCeti.ParameterSymbol.isQuasiHomogeneous_shiftedLaplacian_zero`).
+  pointwise compositions add the degrees
+  ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneous.comp`). The inverse of a parameter-elliptic
+  symbol negates the degree ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneous.inverse`).
+* A position derivative keeps the degree
+  ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneous.spatialDeriv`) and a frequency derivative
+  lowers it by one ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneous.frequencyDeriv`).
+* {forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove` (of a symbol a, a degree μ and a radius
+  R): the same relation for $`t \ge 1` at frequencies of norm at least $`R` only. A smooth nonzero
+  symbol of negative degree whose spectral parameters contain $`0` cannot be quasi-homogeneous near
+  $`(\xi, z) = (0, 0)`, so this is the form taken by the terms of Seeley's resolvent parametrix once
+  they are cut off near the origin. It is implied by quasi-homogeneity
+  ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneous.isQuasiHomogeneousAbove`) and preserved by
+  the linear operations, finite sums, the inclusions, pointwise composition and the inverse of a
+  parameter-elliptic symbol ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.inverse`). A
+  position derivative keeps the degree and the radius
+  ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.spatialDeriv`), and a frequency
+  derivative lowers the degree by one above every larger radius
+  ({forward}`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.frequencyDeriv`).
+* Examples: the quasi-homogeneous symbols {name}`TauCeti.ParameterSymbol.ofQuasiHomogeneous`
+  ({forward}`TauCeti.ParameterSymbol.isQuasiHomogeneous_ofQuasiHomogeneous`), such as the spectral
+  parameter $`z`, and the symbol $`\|\xi\|^2 - z` of $`-\Delta - z`, of degree $`2`
+  ({forward}`TauCeti.ParameterSymbol.isQuasiHomogeneous_shiftedLaplacian_zero`).
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -66,12 +70,12 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W U : Type*} [NormedAddC
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup U]
   [NormedSpace ℂ U] {m m' : ℝ}
 
-/-- A parameter-dependent symbol is *quasi-homogeneous of degree `μ`* under the dilations
-`(ξ, z) ↦ (t ξ, t² z)` of the frequency and the spectral parameter if
-`a((x, t ξ), t² z) = t ^ μ a((x, ξ), z)` for every `t > 0` such that both `z` and `t² z` lie in
-`Λ` (`TauCeti.ParameterSymbol.isQuasiHomogeneous_iff`). Since the coefficients are only defined on
-`Λ`, which need not be closed under these dilations, nothing is required otherwise. The resolvent
-symbol `(‖ξ‖² - z)⁻¹` is quasi-homogeneous of degree `-2`. -/
+/-- A parameter-dependent symbol is _quasi-homogeneous of degree {lean}`μ`_ under the dilations
+$`(\xi, z) \mapsto (t \xi, t^2 z)` of the frequency and the spectral parameter if
+$`a((x, t \xi), t^2 z) = t^{\mu} a((x, \xi), z)` for every $`t > 0` such that both $`z` and $`t^2 z`
+lie in {lean}`Λ` ({forward}`TauCeti.ParameterSymbol.isQuasiHomogeneous_iff`). Since the coefficients
+are only defined on {lean}`Λ`, which need not be closed under these dilations, nothing is required
+otherwise. The resolvent symbol $`(\|\xi\|^2 - z)^{-1}` is quasi-homogeneous of degree $`-2`. -/
 def IsQuasiHomogeneous (a : ParameterSymbol n Λ V W m) (μ : ℝ) : Prop :=
   ∀ p : (CoordinateSpace n × CoordinateSpace n) × ℂ, p.2 ∈ Λ → ∀ t : ℝ, 0 < t →
     (parameterDilation n t p).2 ∈ Λ →
@@ -128,8 +132,8 @@ theorem IsQuasiHomogeneous.inclusion {a : ParameterSymbol n Λ V W m} (ha : a.Is
     (h : m ≤ m') : (inclusion h a).IsQuasiHomogeneous μ :=
   (isQuasiHomogeneous_inclusion_iff h).2 ha
 
-/-- The pointwise composition of quasi-homogeneous symbols of degrees `μ'` and `μ` is
-quasi-homogeneous of degree `μ' + μ`. -/
+/-- The pointwise composition of quasi-homogeneous symbols of degrees {lean}`μ'` and {lean}`μ` is
+quasi-homogeneous of degree $`\mu' + \mu`. -/
 theorem IsQuasiHomogeneous.comp {b : ParameterSymbol n Λ W U m'} {a : ParameterSymbol n Λ V W m}
     (hb : b.IsQuasiHomogeneous μ') (ha : a.IsQuasiHomogeneous μ) :
     (b.comp a).IsQuasiHomogeneous (μ' + μ) :=
@@ -138,8 +142,8 @@ theorem IsQuasiHomogeneous.comp {b : ParameterSymbol n Λ W U m'} {a : Parameter
       ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, smul_smul,
       Real.rpow_add ht, mul_comm]
 
-/-- The pointwise inverse of a parameter-elliptic symbol quasi-homogeneous of degree `μ` is
-quasi-homogeneous of degree `-μ`. -/
+/-- The pointwise inverse of a parameter-elliptic symbol quasi-homogeneous of degree {lean}`μ` is
+quasi-homogeneous of degree $`-\mu`. -/
 theorem IsQuasiHomogeneous.inverse [CompleteSpace V] {a : ParameterSymbol n Λ V W m}
     (ha : a.IsQuasiHomogeneous μ) (he : a.IsElliptic) : (a.inverse he).IsQuasiHomogeneous (-μ) :=
   fun p hp t ht htp => by
@@ -147,7 +151,7 @@ theorem IsQuasiHomogeneous.inverse [CompleteSpace V] {a : ParameterSymbol n Λ V
       ContinuousLinearMap.inverse_smul_of_isScalarTower, Real.rpow_neg ht.le]
 
 /-- Differentiating the homogeneity relation: the derivative at the dilated point along the dilated
-direction is `t ^ μ` times the derivative. -/
+direction is $`t^{\mu}` times the derivative. -/
 private theorem IsQuasiHomogeneous.fderiv_apply {a : ParameterSymbol n Λ V W m}
     (ha : a.IsQuasiHomogeneous μ) {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} (hp : p.2 ∈ Λ)
     {t : ℝ} (ht : 0 < t) (htp : (parameterDilation n t p).2 ∈ Λ)
@@ -176,8 +180,8 @@ theorem IsQuasiHomogeneous.spatialDeriv {a : ParameterSymbol n Λ V W m}
   rw [coefficient_spatialDeriv_eq_fderiv a v x _ htz, coefficient_spatialDeriv_eq_fderiv a v x ξ hz,
     h]
 
-/-- A frequency derivative of a quasi-homogeneous symbol of degree `μ` is quasi-homogeneous of
-degree `μ - 1`. -/
+/-- A frequency derivative of a quasi-homogeneous symbol of degree {lean}`μ` is quasi-homogeneous of
+degree $`\mu - 1`. -/
 theorem IsQuasiHomogeneous.frequencyDeriv {a : ParameterSymbol n Λ V W m}
     (ha : a.IsQuasiHomogeneous μ) (w : CoordinateSpace n) :
     (a.frequencyDeriv w).IsQuasiHomogeneous (μ - 1) := by
@@ -193,7 +197,8 @@ theorem IsQuasiHomogeneous.frequencyDeriv {a : ParameterSymbol n Λ V W m}
   beta_reduce
   rw [h, smul_smul, Real.rpow_sub_one ht.ne', mul_div_cancel₀ _ ht.ne']
 
-/-- A quasi-homogeneous function of degree `m` is a quasi-homogeneous symbol of degree `m`. -/
+/-- A quasi-homogeneous function of degree {lean}`m` is a quasi-homogeneous symbol of degree
+{lean}`m`. -/
 theorem isQuasiHomogeneous_ofQuasiHomogeneous
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f)
     (hhom : ∀ t : ℝ, 0 < t → ∀ p, f (parameterDilation n t p) = t ^ m • f p) :
@@ -202,16 +207,16 @@ theorem isQuasiHomogeneous_ofQuasiHomogeneous
     rw [coefficient_ofQuasiHomogeneous f hf hhom x _ htz,
       coefficient_ofQuasiHomogeneous f hf hhom x ξ hz, ← hhom t ht, parameterDilation_apply]
 
-/-- The spectral parameter is quasi-homogeneous of degree `2`. -/
+/-- The spectral parameter is quasi-homogeneous of degree $`2`. -/
 theorem isQuasiHomogeneous_spectralParameter :
     (spectralParameter V : ParameterSymbol n Λ V V 2).IsQuasiHomogeneous 2 :=
   isQuasiHomogeneous_iff.2 fun x ξ z hz t _ htz => by
     rw [coefficient_spectralParameter x _ htz, coefficient_spectralParameter x ξ hz, ← smul_assoc,
       Real.rpow_two]
 
-/-- The symbol `‖ξ‖² - z` of `-Δ - z` is quasi-homogeneous of degree `2` under
-`(ξ, z) ↦ (t ξ, t² z)`; hence so is its inverse, the principal resolvent symbol `(‖ξ‖² - z)⁻¹`, of
-degree `-2`. -/
+/-- The symbol $`\|\xi\|^2 - z` of $`-\Delta - z` is quasi-homogeneous of degree $`2` under
+$`(\xi, z) \mapsto (t \xi, t^2 z)`; hence so is its inverse, the principal resolvent symbol
+$`(\|\xi\|^2 - z)^{-1}`, of degree $`-2`. -/
 theorem isQuasiHomogeneous_shiftedLaplacian_zero :
     (shiftedLaplacian V 0 : ParameterSymbol n Λ V V 2).IsQuasiHomogeneous 2 := by
   refine isQuasiHomogeneous_iff.2 fun x ξ z hz t ht htz => ?_
@@ -225,15 +230,16 @@ theorem isQuasiHomogeneous_shiftedLaplacian_zero :
 
 /-! ### Quasi-homogeneity at large frequencies -/
 
-/-- A parameter-dependent symbol is *quasi-homogeneous of degree `μ` above the radius `R`* if
-`a((x, t ξ), t² z) = t ^ μ a((x, ξ), z)` for every `t ≥ 1` and every frequency `ξ` of norm at least
-`R` such that both `z` and `t² z` lie in `Λ`
-(`TauCeti.ParameterSymbol.isQuasiHomogeneousAbove_iff`).
-A nonzero quasi-homogeneous symbol of negative degree is singular at `(ξ, z) = (0, 0)`, so a smooth
-symbol whose set of spectral parameters contains `0` can only be quasi-homogeneous away from it;
-the terms of Seeley's resolvent parametrix are cut off near the origin in this way. Integrated along
-the spectral parameter, such symbols become homogeneous symbols at large frequencies
-(`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.isHomogeneousAbove_balakrishnanIntegral`). -/
+/-- A parameter-dependent symbol is _quasi-homogeneous of degree {lean}`μ` above the radius
+{lean}`R`_ if $`a((x, t \xi), t^2 z) = t^{\mu} a((x, \xi), z)` for every $`t \ge 1` and every
+frequency $`\xi` of norm at least {lean}`R` such that both $`z` and $`t^2 z` lie in {lean}`Λ`
+({forward}`TauCeti.ParameterSymbol.isQuasiHomogeneousAbove_iff`). A nonzero quasi-homogeneous symbol
+of negative degree is singular at $`(\xi, z) = (0, 0)`, so a smooth symbol whose set of spectral
+parameters contains $`0` can only be quasi-homogeneous away from it; the terms of Seeley's resolvent
+parametrix are cut off near the origin in this way. Integrated along the spectral parameter, such
+symbols become homogeneous symbols at large frequencies
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Balakrishnan")}`TauCeti.ParameterSymbol.IsQuasiHomogeneousAbove.isHomogeneousAbove_balakrishnanIntegral`).
+-/
 def IsQuasiHomogeneousAbove (a : ParameterSymbol n Λ V W m) (μ R : ℝ) : Prop :=
   ∀ x ξ, R ≤ ‖ξ‖ → ∀ z ∈ Λ, ∀ t : ℝ, 1 ≤ t → (t ^ 2 : ℝ) • z ∈ Λ →
     a.coefficient ((x, t • ξ), (t ^ 2 : ℝ) • z) = t ^ μ • a.coefficient ((x, ξ), z)
@@ -306,8 +312,8 @@ theorem IsQuasiHomogeneousAbove.inclusion {a : ParameterSymbol n Λ V W m}
     (inclusion h a).IsQuasiHomogeneousAbove μ R :=
   (isQuasiHomogeneousAbove_inclusion_iff h).2 ha
 
-/-- The pointwise composition of symbols quasi-homogeneous of degrees `μ'` and `μ` above the radius
-`R` is quasi-homogeneous of degree `μ' + μ` above `R`. -/
+/-- The pointwise composition of symbols quasi-homogeneous of degrees {lean}`μ'` and {lean}`μ` above
+the radius {lean}`R` is quasi-homogeneous of degree $`\mu' + \mu` above {lean}`R`. -/
 theorem IsQuasiHomogeneousAbove.comp {b : ParameterSymbol n Λ W U m'}
     {a : ParameterSymbol n Λ V W m} (hb : b.IsQuasiHomogeneousAbove μ' R)
     (ha : a.IsQuasiHomogeneousAbove μ R) : (b.comp a).IsQuasiHomogeneousAbove (μ' + μ) R :=
@@ -316,8 +322,8 @@ theorem IsQuasiHomogeneousAbove.comp {b : ParameterSymbol n Λ W U m'}
       ContinuousLinearMap.smul_comp, ContinuousLinearMap.comp_smul, smul_smul,
       Real.rpow_add (zero_lt_one.trans_le ht), mul_comm]
 
-/-- The pointwise inverse of a parameter-elliptic symbol quasi-homogeneous of degree `μ` above the
-radius `R` is quasi-homogeneous of degree `-μ` above `R`. -/
+/-- The pointwise inverse of a parameter-elliptic symbol quasi-homogeneous of degree {lean}`μ` above
+the radius {lean}`R` is quasi-homogeneous of degree $`-\mu` above {lean}`R`. -/
 theorem IsQuasiHomogeneousAbove.inverse [CompleteSpace V] {a : ParameterSymbol n Λ V W m}
     (ha : a.IsQuasiHomogeneousAbove μ R) (he : a.IsElliptic) :
     (a.inverse he).IsQuasiHomogeneousAbove (-μ) R :=
@@ -326,9 +332,9 @@ theorem IsQuasiHomogeneousAbove.inverse [CompleteSpace V] {a : ParameterSymbol n
       ContinuousLinearMap.inverse_smul_of_isScalarTower,
       Real.rpow_neg (zero_le_one.trans ht)]
 
-/-- Differentiating the relation of quasi-homogeneity above `R` along a line `s ↦ p + s • d` whose
-frequencies have norm at least `R` near `s = 0`: the derivative at the dilated point along the
-dilated direction is `t ^ μ` times the derivative. -/
+/-- Differentiating the relation of quasi-homogeneity above {lean}`R` along a line
+$`s \mapsto p + s \cdot d` whose frequencies have norm at least {lean}`R` near $`s = 0`: the
+derivative at the dilated point along the dilated direction is $`t^{\mu}` times the derivative. -/
 private theorem IsQuasiHomogeneousAbove.fderiv_apply {a : ParameterSymbol n Λ V W m}
     (ha : a.IsQuasiHomogeneousAbove μ R) {p d : (CoordinateSpace n × CoordinateSpace n) × ℂ}
     (hp : p.2 ∈ Λ) {t : ℝ} (ht : 1 ≤ t) (htp : (parameterDilation n t p).2 ∈ Λ)
@@ -359,8 +365,8 @@ private theorem IsQuasiHomogeneousAbove.fderiv_apply {a : ParameterSymbol n Λ V
     from parameterDilation_apply t _] at hDs ⊢
   exact ha _ _ hs _ hsΛ t ht hDs
 
-/-- A position derivative of a symbol quasi-homogeneous above the radius `R` is quasi-homogeneous
-of the same degree above `R`. -/
+/-- A position derivative of a symbol quasi-homogeneous above the radius {lean}`R` is
+quasi-homogeneous of the same degree above {lean}`R`. -/
 theorem IsQuasiHomogeneousAbove.spatialDeriv {a : ParameterSymbol n Λ V W m}
     (ha : a.IsQuasiHomogeneousAbove μ R) (v : CoordinateSpace n) :
     (a.spatialDeriv v).IsQuasiHomogeneousAbove μ R := by
@@ -371,8 +377,8 @@ theorem IsQuasiHomogeneousAbove.spatialDeriv {a : ParameterSymbol n Λ V W m}
   rw [coefficient_spatialDeriv_eq_fderiv a v x _ htz, coefficient_spatialDeriv_eq_fderiv a v x ξ hz,
     h]
 
-/-- A frequency derivative of a symbol quasi-homogeneous of degree `μ` above the radius `R` is
-quasi-homogeneous of degree `μ - 1` above every larger radius `R'`. -/
+/-- A frequency derivative of a symbol quasi-homogeneous of degree {lean}`μ` above the radius
+{lean}`R` is quasi-homogeneous of degree $`\mu - 1` above every larger radius {lean}`R'`. -/
 theorem IsQuasiHomogeneousAbove.frequencyDeriv {a : ParameterSymbol n Λ V W m}
     (ha : a.IsQuasiHomogeneousAbove μ R) (hR : R < R') (w : CoordinateSpace n) :
     (a.frequencyDeriv w).IsQuasiHomogeneousAbove (μ - 1) R' := by

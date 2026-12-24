@@ -11,60 +11,73 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Pseudodifferential.Frequency.Cutoff
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic summation of parameter-dependent symbols
 
-Let `m₀ ≥ m₁ ≥ ⋯` be real orders tending to `-∞` and let `aⱼ` be strongly parameter-dependent
-symbols of orders `mⱼ` (`TauCeti.ParameterSymbol`). This file constructs an *asymptotic sum*: a
-parameter-dependent symbol `b` of order `m₀` such that for every `N` the remainder
-`b - ∑_{j < N} aⱼ` is a parameter-dependent symbol of order `m_N`
-(`TauCeti.ParameterSymbol.IsAsymptoticSum`, `TauCeti.ParameterSymbol.exists_asymptoticSum`). The
-remainder estimates hold uniformly in the spectral parameter, which counts as two frequency orders.
-The asymptotic sum is unique modulo parameter-dependent smoothing symbols
-(`TauCeti.ParameterSymbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`).
+Let $`m_0 \ge m_1 \ge \cdots` be real orders tending to $`-\infty` and let $`a_j` be strongly
+parameter-dependent symbols of orders $`m_j` ({name}`TauCeti.ParameterSymbol`). This file constructs
+an _asymptotic sum_: a parameter-dependent symbol $`b` of order $`m_0` such that for every $`N` the
+remainder $`b - \sum_{j < N} a_j` is a parameter-dependent symbol of order $`m_N`
+({forward}`TauCeti.ParameterSymbol.IsAsymptoticSum`,
+{forward}`TauCeti.ParameterSymbol.exists_asymptoticSum`). The remainder estimates hold uniformly in
+the spectral parameter, which counts as two frequency orders. The asymptotic sum is unique modulo
+parameter-dependent smoothing symbols
+({forward}`TauCeti.ParameterSymbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`).
 
-Applied to the formal parametrix of a symbol `a` of order `m` that is elliptic with parameter
-(`TauCeti.ParameterSymbol.leftInverseTerms`, `TauCeti.ParameterSymbol.rightInverseTerms`), this
-gives a parameter-dependent symbol `b` of order `-m` with `b - ∑_{j < N} bⱼ` of order `-m - N`
-for every `N`. For the symbol of `A - z`, with `A` an elliptic differential operator, `b` is the
-symbol of Seeley's approximation of the resolvent `(A - z)⁻¹`.
+Applied to the formal parametrix of a symbol $`a` of order $`m` that is elliptic with parameter
+({name}`TauCeti.ParameterSymbol.leftInverseTerms`,
+{name}`TauCeti.ParameterSymbol.rightInverseTerms`), this gives a parameter-dependent symbol $`b` of
+order $`-m` with $`b - \sum_{j < N} b_j` of order $`-m - N` for every $`N`. For the symbol of
+$`A - z`, with $`A` an elliptic differential operator, $`b` is the symbol of Seeley's approximation
+of the resolvent $`(A - z)^{-1}`.
 
 ## The construction
 
-As in Borel's theorem, the sum is `b = ∑ⱼ ψ_{tⱼ} aⱼ` for cutoffs `ψₜ` and radii `tⱼ → ∞`, but the
-cutoffs are taken in the frequency and the spectral parameter jointly. For a frequency cutoff `χ`
-on `ℝⁿ × ℂ` (`TauCeti.FrequencyCutoff`), put `ψₜ((x, ξ), z) = χ(ξ / t, z / t²)`. Since the scaling
-`(ξ, z) ↦ (ξ / t, z / t²)` undoes the anisotropic dilations `(ξ, z) ↦ (t ξ, t² z)`, the dilated
-derivatives of `ψₜ` are bounded uniformly in `t ≥ 1`. The cutoff
-`ψₜ` vanishes where the weight `1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` is less than `t` and equals `1` where it
-exceeds `5 t`. Hence, for a symbol `a` of order `μ`, the products `ψₜ a` satisfy the estimates of
-order `μ + 1` with constants `C / t`, and `(ψₜ - 1) a` vanishes where the weight exceeds `5 t`, so
-it has every order. The radii are chosen so that the `j`-th term is at most `2^{-j}` in the
-estimates of order `mⱼ + 1` for the dilated derivatives of order at most `j` on the ball of radius
-`j`; since `mⱼ + 1 ≤ m_N` for large `j`, the tail of the series is summable in the estimates of
-order `m_N`. For each frequency and spectral parameter only finitely many terms are nonzero, so `b`
-is smooth. This adapts the construction of `TauCeti.Symbol.exists_asymptoticSum`, where the cutoffs
-depend on the frequency alone.
+As in Borel's theorem, the sum is $`b = \sum_j \psi_{t_j} a_j` for cutoffs $`\psi_t` and radii
+$`t_j \to \infty`, but the cutoffs are taken in the frequency and the spectral parameter jointly.
+For a frequency cutoff $`\chi` on $`\mathbb{R}^n \times \mathbb{C}`
+({name}`TauCeti.FrequencyCutoff`), put $`\psi_t((x, \xi), z) = \chi(\xi / t, z / t^2)`. Since the
+scaling $`(\xi, z) \mapsto (\xi / t, z / t^2)` undoes the anisotropic dilations
+$`(\xi, z) \mapsto (t \xi, t^2 z)`, the dilated derivatives of $`\psi_t` are bounded uniformly in
+$`t \ge 1`. The cutoff $`\psi_t` vanishes where the weight $`1 + \|\xi\| + \|z\|^{1 / 2}` is less
+than $`t` and equals $`1` where it exceeds $`5 t`. Hence, for a symbol $`a` of order $`\mu`, the
+products $`\psi_t a` satisfy the estimates of order $`\mu + 1` with constants $`C / t`, and
+$`(\psi_t - 1) a` vanishes where the weight exceeds $`5 t`, so it has every order. The radii are
+chosen so that the $`j`-th term is at most $`2^{-j}` in the estimates of order $`m_j + 1` for the
+dilated derivatives of order at most $`j` on the ball of radius $`j`; since $`m_j + 1 \le m_N` for
+large $`j`, the tail of the series is summable in the estimates of order $`m_N`. For each frequency
+and spectral parameter only finitely many terms are nonzero, so $`b` is smooth. This adapts the
+construction of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.AsymptoticSum")}`TauCeti.Symbol.exists_asymptoticSum`,
+where the cutoffs depend on the frequency alone.
 
 ## Main declarations
 
-* `TauCeti.ParameterSymbol.IsAsymptoticSum`: `b` is an asymptotic sum of the symbols `aⱼ`.
-* `TauCeti.ParameterSymbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`: asymptotic sums
-  are unique modulo smoothing symbols.
-* `TauCeti.ParameterSymbol.IsAsymptoticSum.add`, `.smul`, `.neg`, `.sub`: asymptotic sums are
-  compatible with the linear structure.
-* `TauCeti.ParameterSymbol.exists_asymptoticSum`: every sequence of parameter-dependent symbols of
-  orders decreasing to `-∞` has an asymptotic sum;
-  `TauCeti.ParameterSymbol.exists_asymptoticSum_sub_natCast` is the case of the orders `μ - j`.
-* `TauCeti.ParameterSymbol.IsElliptic.exists_isAsymptoticSum_leftInverseTerms`,
-  `TauCeti.ParameterSymbol.IsElliptic.exists_isAsymptoticSum_rightInverseTerms`: the left and
-  right parametrix symbols of a symbol elliptic with parameter.
+* {forward}`TauCeti.ParameterSymbol.IsAsymptoticSum`: $`b` is an asymptotic sum of the symbols
+  $`a_j`.
+* {forward}`TauCeti.ParameterSymbol.IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub`: asymptotic
+  sums are unique modulo smoothing symbols.
+* {forward}`TauCeti.ParameterSymbol.IsAsymptoticSum.add`,
+  {forward}`TauCeti.ParameterSymbol.IsAsymptoticSum.smul`,
+  {forward}`TauCeti.ParameterSymbol.IsAsymptoticSum.neg`,
+  {forward}`TauCeti.ParameterSymbol.IsAsymptoticSum.sub`: asymptotic sums are compatible with the
+  linear structure.
+* {forward}`TauCeti.ParameterSymbol.exists_asymptoticSum`: every sequence of parameter-dependent
+  symbols of orders decreasing to $`-\infty` has an asymptotic sum;
+  {forward}`TauCeti.ParameterSymbol.exists_asymptoticSum_sub_natCast` is the case of the orders
+  $`\mu - j`.
+* {forward}`TauCeti.ParameterSymbol.IsElliptic.exists_isAsymptoticSum_leftInverseTerms`,
+  {forward}`TauCeti.ParameterSymbol.IsElliptic.exists_isAsymptoticSum_rightInverseTerms`: the left
+  and right parametrix symbols of a symbol elliptic with parameter.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9 and §11.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9 and §11.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -84,11 +97,12 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCom
 
 /-! ### The anisotropic cutoffs -/
 
-/-- The frequency cutoff `χ` on `ℝⁿ × ℂ` whose anisotropic dilations are the cutoffs. -/
+/-- The frequency cutoff $`\chi` on $`\mathbb{R}^n \times \mathbb{C}` whose anisotropic dilations
+are the cutoffs. -/
 private def cutoffProfile : FrequencyCutoff (CoordinateSpace n × ℂ) :=
   default
 
-/-- The linear map `((x, ξ), z) ↦ (t⁻¹ ξ, t⁻² z)`. -/
+/-- The linear map $`((x, \xi), z) \mapsto (t^{-1} \xi, t^{-2} z)`. -/
 private def cutoffScaling (t : ℝ) :
     (CoordinateSpace n × CoordinateSpace n) × ℂ →L[ℝ] CoordinateSpace n × ℂ :=
   (t⁻¹ • (ContinuousLinearMap.snd ℝ (CoordinateSpace n) (CoordinateSpace n)).comp
@@ -99,7 +113,8 @@ private theorem cutoffScaling_apply (t : ℝ) (p : (CoordinateSpace n × Coordin
     cutoffScaling t p = (t⁻¹ • p.1.2, (t ^ 2)⁻¹ • p.2) :=
   (rfl)
 
-/-- The cutoff `ψₜ((x, ξ), z) = χ(ξ / t, z / t²)` in the frequency and the spectral parameter. -/
+/-- The cutoff $`\psi_t((x, \xi), z) = \chi(\xi / t, z / t^2)` in the frequency and the spectral
+parameter. -/
 private def parameterCutoff (t : ℝ) (p : (CoordinateSpace n × CoordinateSpace n) × ℂ) : ℝ :=
   cutoffProfile (cutoffScaling t p)
 
@@ -110,12 +125,12 @@ private theorem parameterCutoff_eq_comp (t : ℝ) :
 private theorem contDiff_parameterCutoff (t : ℝ) : ContDiff ℝ ∞ (parameterCutoff (n := n) t) :=
   cutoffProfile.contDiff.comp (cutoffScaling t).contDiff
 
-/-- The sup norm of the scaled point is `max (‖ξ‖ / t) (‖z‖ / t²)`. -/
+/-- The sup norm of the scaled point is $`\max (\|\xi\| / t) (\|z\| / t^2)`. -/
 private theorem norm_cutoffScaling {t : ℝ} (ht : 0 < t) (x ξ : CoordinateSpace n) (z : ℂ) :
     ‖cutoffScaling t ((x, ξ), z)‖ = max (t⁻¹ * ‖ξ‖) ((t ^ 2)⁻¹ * ‖z‖) := by
   simp [Prod.norm_def, norm_smul, abs_of_pos ht]
 
-/-- The cutoff vanishes near the points where the weight is less than `t`. -/
+/-- The cutoff vanishes near the points where the weight is less than {lean}`t`. -/
 private theorem parameterCutoff_eventuallyEq_zero {t : ℝ} (ht : 0 < t) {x ξ : CoordinateSpace n}
     {z : ℂ} (hw : parameterWeight ξ z < t) : parameterCutoff t =ᶠ[𝓝 ((x, ξ), z)] fun _ => 0 := by
   refine (cutoffScaling t).continuous.continuousAt.eventually
@@ -126,7 +141,7 @@ private theorem parameterCutoff_eventuallyEq_zero {t : ℝ} (ht : 0 < t) {x ξ :
     mul_one, mul_one]
   exact ⟨by linarith [Real.sqrt_nonneg ‖z‖], (Real.sqrt_lt' ht).1 hs⟩
 
-/-- The cutoff is `1` near the points where the weight exceeds `5 t`. -/
+/-- The cutoff is $`1` near the points where the weight exceeds $`5 t`. -/
 private theorem parameterCutoff_eventuallyEq_one {t : ℝ} (ht : 1 ≤ t) {x ξ : CoordinateSpace n}
     {z : ℂ} (hw : 5 * t < parameterWeight ξ z) :
     parameterCutoff t =ᶠ[𝓝 ((x, ξ), z)] fun _ => 1 := by
@@ -143,7 +158,7 @@ private theorem parameterCutoff_eventuallyEq_one {t : ℝ} (ht : 1 ≤ t) {x ξ 
   right
   nlinarith
 
-/-- The scaling undoes the dilation by the weight up to the factor `w / t`. -/
+/-- The scaling undoes the dilation by the weight up to the factor $`w / t`. -/
 private theorem norm_cutoffScaling_comp_parameterDilation_le {t w : ℝ} (ht : 0 < t) (hw : 0 ≤ w) :
     ‖(cutoffScaling (n := n) t).comp (parameterDilation n w)‖ ≤ t⁻¹ * w + (t⁻¹ * w) ^ 2 := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
@@ -159,8 +174,8 @@ private theorem norm_cutoffScaling_comp_parameterDilation_le {t w : ℝ} (ht : 0
       Real.norm_of_nonneg (sq_nonneg _)]
     nlinarith [norm_nonneg v, sq_nonneg (t⁻¹ * w)]
 
-/-- **The cutoffs are uniformly of order `0`**: the dilated derivatives of `ψₜ` are bounded
-uniformly in `t ≥ 1`. -/
+/-- *The cutoffs are uniformly of order $`0`*: the dilated derivatives of $`\psi_t` are bounded
+uniformly in $`t \ge 1`. -/
 private theorem exists_norm_parameterIteratedFDeriv_parameterCutoff_le (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ t, 1 ≤ t → ∀ p : (CoordinateSpace n × CoordinateSpace n) × ℂ,
       ‖parameterIteratedFDeriv k (parameterCutoff t) p‖ ≤ C := by
@@ -205,8 +220,8 @@ private theorem exists_norm_parameterIteratedFDeriv_parameterCutoff_le (k : ℕ)
 
 /-! ### Cut-off symbols -/
 
-/-- **The cut-off symbols `ψₜ a`** satisfy the estimates of the order of `a`, uniformly in
-`t ≥ 1`. -/
+/-- *The cut-off symbols $`\psi_t a`* satisfy the estimates of the order of {lean}`a`, uniformly in
+$`t \ge 1`. -/
 private theorem exists_norm_parameterIteratedFDeriv_cutoff_smul_le {m : ℝ}
     (a : ParameterSymbol n Λ V W m) {K : Set (CoordinateSpace n)} (hK : IsCompact K) (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ t, 1 ≤ t → ∀ i ≤ k, ∀ x ∈ K, ∀ ξ, ∀ z ∈ Λ,
@@ -227,7 +242,7 @@ private theorem exists_norm_parameterIteratedFDeriv_cutoff_smul_le {m : ℝ}
   simp only [ContinuousLinearMap.lsmul_apply] at key
   exact key.trans_eq (by ring)
 
-/-- `ψₜ f` vanishes near the points where the weight is less than `t`. -/
+/-- $`\psi_t f` vanishes near the points where the weight is less than {lean}`t`. -/
 private theorem parameterCutoff_smul_eventuallyEq_zero {t : ℝ} (ht : 0 < t)
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → V →L[ℂ] W) {x ξ : CoordinateSpace n}
     {z : ℂ} (hw : parameterWeight ξ z < t) :
@@ -235,7 +250,7 @@ private theorem parameterCutoff_smul_eventuallyEq_zero {t : ℝ} (ht : 0 < t)
   filter_upwards [parameterCutoff_eventuallyEq_zero ht hw] with p hp
   simp [hp]
 
-/-- `ψₜ f - f` vanishes near the points where the weight exceeds `5 t`. -/
+/-- $`\psi_t f - f` vanishes near the points where the weight exceeds $`5 t`. -/
 private theorem parameterCutoff_smul_sub_eventuallyEq_zero {t : ℝ} (ht : 1 ≤ t)
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → V →L[ℂ] W) {x ξ : CoordinateSpace n}
     {z : ℂ} (hw : 5 * t < parameterWeight ξ z) :
@@ -248,8 +263,8 @@ private theorem contDiffAt_parameterCutoff_smul {m : ℝ} (t : ℝ) (a : Paramet
     ContDiffAt ℝ ∞ (fun q => parameterCutoff t q • a.coefficient q) p :=
   (contDiff_parameterCutoff t).contDiffAt.smul (a.contDiffAt_coefficient hp)
 
-/-- The removed part `(ψₜ - 1) a` of a cut-off symbol vanishes where the weight exceeds `5 t`, so
-it satisfies the estimates of every order `μ'`. -/
+/-- The removed part $`(\psi_t - 1) a` of a cut-off symbol vanishes where the weight exceeds $`5 t`,
+so it satisfies the estimates of every order {lean}`μ'`. -/
 private theorem norm_parameterIteratedFDeriv_cutoff_smul_sub_le {m : ℝ} {t : ℝ} (ht : 1 ≤ t)
     (a : ParameterSymbol n Λ V W m) (k : ℕ) {x ξ : CoordinateSpace n} {z : ℂ} (hz : z ∈ Λ)
     {Cψ Ca : ℝ}
@@ -287,9 +302,9 @@ private theorem norm_parameterIteratedFDeriv_cutoff_smul_sub_le {m : ℝ} {t : �
 
 /-! ### The Borel sum -/
 
-/-- For each `j` there is a radius `t ≥ j + 1` making the cut-off symbol `ψₜ aⱼ` at most `2^{-j}` in
-the estimates of order `mⱼ + 1` for the dilated derivatives of order at most `j` on the ball of
-radius `j`. -/
+/-- For each {lean}`j` there is a radius $`t \ge j + 1` making the cut-off symbol $`\psi_t a_j` at
+most $`2^{-j}` in the estimates of order $`m_j + 1` for the dilated derivatives of order at most
+{lean}`j` on the ball of radius {lean}`j`. -/
 private theorem exists_radius {m : ℕ → ℝ} (a : ∀ j, ParameterSymbol n Λ V W (m j)) (j : ℕ) :
     ∃ t : ℝ, (j : ℝ) + 1 ≤ t ∧ ∀ i ≤ j, ∀ x ∈ Metric.closedBall (0 : CoordinateSpace n) j, ∀ ξ,
       ∀ z ∈ Λ, ‖parameterIteratedFDeriv i (fun p => parameterCutoff t p • (a j).coefficient p)
@@ -320,12 +335,13 @@ private theorem exists_radius {m : ℕ → ℝ} (a : ∀ j, ParameterSymbol n Λ
       ≤ (1 / 2) ^ j * parameterWeight ξ z * parameterWeight ξ z ^ m j := by gcongr
     _ = _ := by ring
 
-/-- The Borel sum `∑ⱼ ψ_{tⱼ} aⱼ`. -/
+/-- The Borel sum $`\sum_j \psi_{t_j} a_j`. -/
 private def borelSum {m : ℕ → ℝ} (t : ℕ → ℝ) (a : ∀ j, ParameterSymbol n Λ V W (m j))
     (p : (CoordinateSpace n × CoordinateSpace n) × ℂ) : V →L[ℂ] W :=
   ∑' j, parameterCutoff (t j) p • (a j).coefficient p
 
-/-- Where the weight is less than `J + 1`, only the first `J` terms of the Borel sum are nonzero. -/
+/-- Where the weight is less than $`J + 1`, only the first {lean}`J` terms of the Borel sum are
+nonzero. -/
 private theorem borelSum_eq_sum {m : ℕ → ℝ} {t : ℕ → ℝ} (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j)
     (a : ∀ j, ParameterSymbol n Λ V W (m j)) {J : ℕ}
     {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} (hp : parameterWeight p.1.2 p.2 < J + 1) :
@@ -349,8 +365,9 @@ private theorem borelSum_eventuallyEq {m : ℕ → ℝ} {t : ℕ → ℝ} (ht : 
   filter_upwards [hc.continuousAt.eventually (gt_mem_nhds hp)] with q hq
   exact borelSum_eq_sum ht a hq
 
-/-- The `j`-th term of the remainder `∑ⱼ ψ_{tⱼ} aⱼ - ∑_{j < N} aⱼ` of the Borel sum: the removed
-part `(ψ_{tⱼ} - 1) aⱼ` for `j < N`, and the cut-off symbol `ψ_{tⱼ} aⱼ` for `j ≥ N`. -/
+/-- The {lean}`j`-th term of the remainder $`\sum_j \psi_{t_j} a_j - \sum_{j < N} a_j` of the Borel
+sum: the removed part $`(\psi_{t_j} - 1) a_j` for $`j < N`, and the cut-off symbol $`\psi_{t_j} a_j`
+for $`j \ge N`. -/
 private def borelTerm {m : ℕ → ℝ} (t : ℕ → ℝ) (a : ∀ j, ParameterSymbol n Λ V W (m j)) (N j : ℕ)
     (q : (CoordinateSpace n × CoordinateSpace n) × ℂ) : V →L[ℂ] W :=
   parameterCutoff (t j) q • (a j).coefficient q - if j < N then (a j).coefficient q else 0
@@ -379,8 +396,8 @@ private theorem contDiffAt_borelTerm {m : ℕ → ℝ} (t : ℕ → ℝ)
   · rw [borelTerm_of_le t a hj]
     exact h₁
 
-/-- Where the weight is less than `J + 1`, `N ≤ J`, the remainder of the Borel sum is the sum of its
-first `J` terms. -/
+/-- Where the weight is less than $`J + 1`, $`N \le J`, the remainder of the Borel sum is the sum of
+its first {lean}`J` terms. -/
 private theorem borelSum_sub_eventuallyEq {m : ℕ → ℝ} {t : ℕ → ℝ}
     (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j) (a : ∀ j, ParameterSymbol n Λ V W (m j)) {N J : ℕ}
     (hNJ : N ≤ J)
@@ -395,8 +412,8 @@ private theorem borelSum_sub_eventuallyEq {m : ℕ → ℝ} {t : ℕ → ℝ}
   simp only [Finset.mem_filter, Finset.mem_range]
   omega
 
-/-- The terms of the Borel sum beyond an index `J₁` at which `mⱼ + 1 ≤ m_N`, `k ≤ j` and
-`‖x‖ ≤ j` hold are summable in the estimates of order `m_N`. -/
+/-- The terms of the Borel sum beyond an index {lean}`J₁` at which $`m_j + 1 \le m_N`, $`k \le j`
+and $`\|x\| \le j` hold are summable in the estimates of order $`m_N`. -/
 private theorem sum_norm_parameterIteratedFDeriv_borelTerm_Ico_le {m : ℕ → ℝ} {t : ℕ → ℝ}
     (a : ∀ j, ParameterSymbol n Λ V W (m j))
     (htb : ∀ j : ℕ, ∀ i ≤ j, ∀ x ∈ Metric.closedBall (0 : CoordinateSpace n) j, ∀ ξ, ∀ z ∈ Λ,
@@ -425,10 +442,11 @@ private theorem sum_norm_parameterIteratedFDeriv_borelTerm_Ico_le {m : ℕ → �
           (fun j hj => Finset.mem_range.2 (Finset.mem_Ico.1 hj).2)
           fun _ _ _ => by positivity).trans (sum_geometric_two_le J)
 
-/-- The remainder estimates of the Borel sum: `∑ⱼ ψ_{tⱼ} aⱼ - ∑_{j < N} aⱼ` satisfies the estimates
-of order `m_N`. Locally it is the finite sum of the removed parts `(ψ_{tⱼ} - 1) aⱼ`, `j < N`, which
-have every order, of the terms `ψ_{tⱼ} aⱼ` of order `mⱼ ≤ m_N` before an index `J₁`, and of the
-terms beyond `J₁`, which are at most `2^{-j}` in the estimates of order `mⱼ + 1 ≤ m_N`. -/
+/-- The remainder estimates of the Borel sum: $`\sum_j \psi_{t_j} a_j - \sum_{j < N} a_j` satisfies
+the estimates of order $`m_N`. Locally it is the finite sum of the removed parts
+$`(\psi_{t_j} - 1) a_j`, $`j < N`, which have every order, of the terms $`\psi_{t_j} a_j` of order
+$`m_j \le m_N` before an index $`J_1`, and of the terms beyond $`J_1`, which are at most $`2^{-j}`
+in the estimates of order $`m_j + 1 \le m_N`. -/
 private theorem exists_norm_parameterIteratedFDeriv_borelSum_sub_le {m : ℕ → ℝ} (hm : Antitone m)
     (hm' : Tendsto m atTop atBot) {t : ℕ → ℝ} (a : ∀ j, ParameterSymbol n Λ V W (m j))
     (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j)
@@ -486,8 +504,8 @@ private theorem exists_norm_parameterIteratedFDeriv_borelSum_sub_le {m : ℕ →
   calc _ ≤ _ := add_le_add (add_le_add h₁ h₂) h₃
     _ = _ := by ring
 
-/-- The remainder `∑ⱼ ψ_{tⱼ} aⱼ - ∑_{j < N} aⱼ` of the Borel sum, a parameter-dependent symbol of
-order `m_N`. -/
+/-- The remainder $`\sum_j \psi_{t_j} a_j - \sum_{j < N} a_j` of the Borel sum, a
+parameter-dependent symbol of order $`m_N`. -/
 private def borelRemainder {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m atTop atBot)
     {t : ℕ → ℝ} (a : ∀ j, ParameterSymbol n Λ V W (m j)) (ht : ∀ j : ℕ, (j : ℝ) + 1 ≤ t j)
     (htb : ∀ j : ℕ, ∀ i ≤ j, ∀ x ∈ Metric.closedBall (0 : CoordinateSpace n) j, ∀ ξ, ∀ z ∈ Λ,
@@ -511,9 +529,9 @@ private def borelRemainder {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m 
 
 /-! ### Asymptotic sums -/
 
-/-- A parameter-dependent symbol `b` of order `m₀` is an *asymptotic sum* `b ∼ ∑ⱼ aⱼ` of
-parameter-dependent symbols `aⱼ` of orders `mⱼ` if for every `N` the remainder `b - ∑_{j < N} aⱼ`
-is a parameter-dependent symbol of order `m_N`. -/
+/-- A parameter-dependent symbol {lean}`b` of order $`m_0` is an _asymptotic sum_
+$`b \sim \sum_j a_j` of parameter-dependent symbols $`a_j` of orders $`m_j` if for every $`N` the
+remainder $`b - \sum_{j < N} a_j` is a parameter-dependent symbol of order $`m_N`. -/
 def IsAsymptoticSum {m : ℕ → ℝ} (b : ParameterSymbol n Λ V W (m 0))
     (a : ∀ j, ParameterSymbol n Λ V W (m j)) : Prop :=
   ∀ N, ∃ r : ParameterSymbol n Λ V W (m N),
@@ -535,9 +553,9 @@ theorem IsAsymptoticSum.of_isSmoothing_sub {m : ℕ → ℝ} {a : ∀ j, Paramet
   rw [coefficient_add, hs, ← hr, coefficient_sub]
   abel
 
-/-- Asymptotic sums are unique modulo smoothing symbols: if `b` is an asymptotic sum of
-parameter-dependent symbols `aⱼ` whose orders tend to `-∞`, then `b'` is one exactly when `b' - b`
-is smoothing. -/
+/-- Asymptotic sums are unique modulo smoothing symbols: if {lean}`b` is an asymptotic sum of
+parameter-dependent symbols $`a_j` whose orders tend to $`-\infty`, then {lean}`b'` is one exactly
+when $`b' - b` is smoothing. -/
 theorem IsAsymptoticSum.isAsymptoticSum_iff_isSmoothing_sub {m : ℕ → ℝ}
     (hm' : Tendsto m atTop atBot) {a : ∀ j, ParameterSymbol n Λ V W (m j)}
     {b b' : ParameterSymbol n Λ V W (m 0)} (hb : b.IsAsymptoticSum a) :
@@ -557,15 +575,16 @@ theorem isAsymptoticSum_zero {m : ℕ → ℝ} :
       fun j => (0 : ParameterSymbol n Λ V W (m j)) :=
   fun _ => ⟨0, by simp⟩
 
-/-- A parameter-dependent symbol is an asymptotic sum of zero symbols whose orders tend to `-∞`
-exactly when it is smoothing. -/
+/-- A parameter-dependent symbol is an asymptotic sum of zero symbols whose orders tend to
+$`-\infty` exactly when it is smoothing. -/
 @[simp]
 theorem isAsymptoticSum_zero_iff_isSmoothing {m : ℕ → ℝ} (hm' : Tendsto m atTop atBot)
     {b : ParameterSymbol n Λ V W (m 0)} :
     b.IsAsymptoticSum (fun j => (0 : ParameterSymbol n Λ V W (m j))) ↔ b.IsSmoothing := by
   simpa only [sub_zero] using isAsymptoticSum_zero.isAsymptoticSum_iff_isSmoothing_sub hm' (b' := b)
 
-/-- Asymptotic sums add: if `b ∼ ∑ⱼ aⱼ` and `b' ∼ ∑ⱼ a'ⱼ`, then `b + b' ∼ ∑ⱼ (aⱼ + a'ⱼ)`. -/
+/-- Asymptotic sums add: if $`b \sim \sum_j a_j` and $`b' \sim \sum_j a'_j`, then
+$`b + b' \sim \sum_j (a_j + a'_j)`. -/
 theorem IsAsymptoticSum.add {m : ℕ → ℝ} {a a' : ∀ j, ParameterSymbol n Λ V W (m j)}
     {b b' : ParameterSymbol n Λ V W (m 0)} (hb : b.IsAsymptoticSum a)
     (hb' : b'.IsAsymptoticSum a') : (b + b').IsAsymptoticSum (a + a') := fun N => by
@@ -576,7 +595,7 @@ theorem IsAsymptoticSum.add {m : ℕ → ℝ} {a a' : ∀ j, ParameterSymbol n �
   simp only [Pi.add_apply, coefficient_add, Finset.sum_add_distrib]
   abel
 
-/-- Asymptotic sums scale: if `b ∼ ∑ⱼ aⱼ`, then `c • b ∼ ∑ⱼ c • aⱼ`. -/
+/-- Asymptotic sums scale: if $`b \sim \sum_j a_j`, then $`c \cdot b \sim \sum_j c \cdot a_j`. -/
 theorem IsAsymptoticSum.smul {m : ℕ → ℝ} {a : ∀ j, ParameterSymbol n Λ V W (m j)}
     {b : ParameterSymbol n Λ V W (m 0)} (hb : b.IsAsymptoticSum a) (c : ℂ) :
     (c • b).IsAsymptoticSum (c • a) := fun N => by
@@ -585,7 +604,7 @@ theorem IsAsymptoticSum.smul {m : ℕ → ℝ} {a : ∀ j, ParameterSymbol n Λ 
   rw [coefficient_smul, coefficient_smul, ← hr]
   simp only [Pi.smul_apply, coefficient_smul, ← Finset.smul_sum, smul_sub]
 
-/-- If `b ∼ ∑ⱼ aⱼ`, then `-b ∼ ∑ⱼ (-aⱼ)`. -/
+/-- If $`b \sim \sum_j a_j`, then $`-b \sim \sum_j (-a_j)`. -/
 theorem IsAsymptoticSum.neg {m : ℕ → ℝ} {a : ∀ j, ParameterSymbol n Λ V W (m j)}
     {b : ParameterSymbol n Λ V W (m 0)} (hb : b.IsAsymptoticSum a) :
     (-b).IsAsymptoticSum (-a) := by
@@ -597,18 +616,18 @@ theorem isAsymptoticSum_neg_iff {m : ℕ → ℝ} {a : ∀ j, ParameterSymbol n 
     {b : ParameterSymbol n Λ V W (m 0)} : (-b).IsAsymptoticSum (-a) ↔ b.IsAsymptoticSum a :=
   ⟨fun hb => by simpa only [neg_neg] using hb.neg, IsAsymptoticSum.neg⟩
 
-/-- Asymptotic sums subtract: if `b ∼ ∑ⱼ aⱼ` and `b' ∼ ∑ⱼ a'ⱼ`, then
-`b - b' ∼ ∑ⱼ (aⱼ - a'ⱼ)`. -/
+/-- Asymptotic sums subtract: if $`b \sim \sum_j a_j` and $`b' \sim \sum_j a'_j`, then
+$`b - b' \sim \sum_j (a_j - a'_j)`. -/
 theorem IsAsymptoticSum.sub {m : ℕ → ℝ} {a a' : ∀ j, ParameterSymbol n Λ V W (m j)}
     {b b' : ParameterSymbol n Λ V W (m 0)} (hb : b.IsAsymptoticSum a)
     (hb' : b'.IsAsymptoticSum a') : (b - b').IsAsymptoticSum (a - a') := by
   simpa only [sub_eq_add_neg] using hb.add hb'.neg
 
-/-- **Asymptotic summation of parameter-dependent symbols** (Borel). Let `m₀ ≥ m₁ ≥ ⋯` be real
-orders tending to `-∞`, and let `aⱼ` be parameter-dependent symbols of order `mⱼ`. Then there is a
-parameter-dependent symbol `b` of order `m₀` such that for every `N` the remainder
-`b - ∑_{j < N} aⱼ` is a parameter-dependent symbol of order `m_N`, with estimates uniform in the
-spectral parameter. -/
+/-- *Asymptotic summation of parameter-dependent symbols* (Borel). Let $`m_0 \ge m_1 \ge \cdots` be
+real orders tending to $`-\infty`, and let $`a_j` be parameter-dependent symbols of order $`m_j`.
+Then there is a parameter-dependent symbol $`b` of order $`m_0` such that for every $`N` the
+remainder $`b - \sum_{j < N} a_j` is a parameter-dependent symbol of order $`m_N`, with estimates
+uniform in the spectral parameter. -/
 theorem exists_asymptoticSum {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto m atTop atBot)
     (a : ∀ j, ParameterSymbol n Λ V W (m j)) : ∃ b : ParameterSymbol n Λ V W (m 0),
       b.IsAsymptoticSum a := by
@@ -617,8 +636,8 @@ theorem exists_asymptoticSum {m : ℕ → ℝ} (hm : Antitone m) (hm' : Tendsto 
   funext p
   simp [borelRemainder, Finset.sum_apply]
 
-/-- Asymptotic summation for the orders `μ - j`: parameter-dependent symbols `aⱼ` of orders `μ - j`
-have an asymptotic sum `b` of order `μ`. -/
+/-- Asymptotic summation for the orders $`\mu - j`: parameter-dependent symbols $`a_j` of orders
+$`\mu - j` have an asymptotic sum $`b` of order {lean}`μ`. -/
 theorem exists_asymptoticSum_sub_natCast {μ : ℝ} (a : ∀ j : ℕ, ParameterSymbol n Λ V W (μ - j)) :
     ∃ b : ParameterSymbol n Λ V W μ,
       IsAsymptoticSum (m := fun j : ℕ => μ - j) (inclusion (by simp) b) a := by
@@ -627,20 +646,22 @@ theorem exists_asymptoticSum_sub_natCast {μ : ℝ} (a : ∀ j : ℕ, ParameterS
       tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop) a
   exact ⟨inclusion (by simp) b, fun N => by simpa using hb N⟩
 
-/-- **The left parametrix symbol with parameter.** A symbol `a` of order `m` that is elliptic with
-parameter has a parameter-dependent symbol `b` of order `-m` with `b ∼ ∑ⱼ bⱼ` for the terms
-`bⱼ = a.leftInverseTerms ha j` of its formal left parametrix: `b - ∑_{j < N} bⱼ` has order
-`-m - N`. In particular `b` agrees with the inverse symbol `a⁻¹ = b₀` up to order `-m - 1`. -/
+/-- *The left parametrix symbol with parameter.* A symbol {lean}`a` of order {lean}`m` that is
+elliptic with parameter has a parameter-dependent symbol $`b` of order $`-m` with
+$`b \sim \sum_j b_j` for the terms $`b_j` = {lean}`a.leftInverseTerms ha` at $`j` of its formal left
+parametrix: $`b - \sum_{j < N} b_j` has order $`-m - N`. In particular $`b` agrees with the inverse
+symbol $`a^{-1} = b_0` up to order $`-m - 1`. -/
 theorem IsElliptic.exists_isAsymptoticSum_leftInverseTerms [CompleteSpace V] {m : ℝ}
     {a : ParameterSymbol n Λ V W m} (ha : a.IsElliptic) :
     ∃ b : ParameterSymbol n Λ W V (-m),
       IsAsymptoticSum (m := fun j : ℕ => -m - j) (inclusion (by simp) b) (a.leftInverseTerms ha) :=
   exists_asymptoticSum_sub_natCast _
 
-/-- **The right parametrix symbol with parameter.** A symbol `a` of order `m` that is elliptic with
-parameter has a parameter-dependent symbol `b` of order `-m` with `b ∼ ∑ⱼ bⱼ` for the terms
-`bⱼ = a.rightInverseTerms ha j` of its formal right parametrix: `b - ∑_{j < N} bⱼ` has order
-`-m - N`. In particular `b` agrees with the inverse symbol `a⁻¹ = b₀` up to order `-m - 1`. -/
+/-- *The right parametrix symbol with parameter.* A symbol {lean}`a` of order {lean}`m` that is
+elliptic with parameter has a parameter-dependent symbol $`b` of order $`-m` with
+$`b \sim \sum_j b_j` for the terms $`b_j` = {lean}`a.rightInverseTerms ha` at $`j` of its formal
+right parametrix: $`b - \sum_{j < N} b_j` has order $`-m - N`. In particular $`b` agrees with the
+inverse symbol $`a^{-1} = b_0` up to order $`-m - 1`. -/
 theorem IsElliptic.exists_isAsymptoticSum_rightInverseTerms [CompleteSpace V] {m : ℝ}
     {a : ParameterSymbol n Λ V W m} (ha : a.IsElliptic) :
     ∃ b : ParameterSymbol n Λ W V (-m),

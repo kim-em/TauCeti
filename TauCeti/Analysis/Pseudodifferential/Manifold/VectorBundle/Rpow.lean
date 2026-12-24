@@ -19,67 +19,76 @@ import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Gram
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers of positive principal symbols on a Hermitian bundle
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E` a smooth complex vector bundle over `M` with
-finite-dimensional model fibre `V`, whose fibres carry Hermitian inner products depending smoothly
-on the base point. A smooth positively homogeneous `Hom(E, E)`-valued symbol `s` of degree `m` on
-the cotangent bundle (`TauCeti.sectionHomogeneousCotangentSymbols`), such as the principal symbol
-of a classical pseudodifferential operator `Γ(E) → Γ(E)` of order `m`, assigns an endomorphism
-`s(x, ξ)` of `E_x` to every covector `ξ ∈ T*ₓM`. If `s(x, ξ)` is positive and injective at every
-nonzero covector, as for the principal symbol of a formally self-adjoint positive elliptic
-operator, its real powers `s(x, ξ) ^ z` by the continuous functional calculus of the Hilbert space
-`E_x` (`TauCeti.sectionSymbolRpow`) are again a smooth positively homogeneous symbol, of degree
-`m z` (`TauCeti.sectionSymbolRpow_mem_sectionHomogeneousCotangentSymbols`). In Seeley's theory of
-complex powers this is the principal symbol `σ(A) ^ z` of the power `A ^ z` of a positive elliptic
-operator `A` between bundles, and the symbol `σ(P) (σ(P)† σ(P)) ^ (-1 / 2)` normalizes an elliptic
-operator `P` to order `0`. It is the bundle counterpart of `TauCeti.HomogeneousSymbol.rpow`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E` a smooth complex vector bundle over $`M`
+with finite-dimensional model fibre $`V`, whose fibres carry Hermitian inner products depending
+smoothly on the base point. A smooth positively homogeneous $`\operatorname{Hom}(E, E)`-valued
+symbol $`s` of degree $`m` on the cotangent bundle
+({name}`TauCeti.sectionHomogeneousCotangentSymbols`), such as the principal symbol of a classical
+pseudodifferential operator $`\Gamma(E) \to \Gamma(E)` of order $`m`, assigns an endomorphism
+$`s(x, \xi)` of $`E_x` to every covector $`\xi \in T^*_x M`. If $`s(x, \xi)` is positive and
+injective at every nonzero covector, as for the principal symbol of a formally self-adjoint positive
+elliptic operator, its real powers $`s(x, \xi)^z` by the continuous functional calculus of the
+Hilbert space $`E_x` ({forward}`TauCeti.sectionSymbolRpow`) are again a smooth positively
+homogeneous symbol, of degree $`m z`
+({forward}`TauCeti.sectionSymbolRpow_mem_sectionHomogeneousCotangentSymbols`). In Seeley's theory of
+complex powers this is the principal symbol $`\sigma(A)^z` of the power $`A^z` of a positive
+elliptic operator $`A` between bundles, and the symbol
+$`\sigma(P) (\sigma(P)^\dagger \sigma(P))^{-1/2}` normalizes an elliptic operator $`P` to order
+$`0`. It is the bundle counterpart of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Rpow")}`TauCeti.HomogeneousSymbol.rpow`.
 
-Homogeneity is that of the real powers, `(c ^ m a) ^ z = c ^ (m z) a ^ z` for `c > 0`
-(`CFC.smul_rpow`). Smoothness is the substance: the readings of `s` in a frame of `E` are not
-self-adjoint matrices unless the frame is orthonormal, so their powers are not the readings of
-the powers of `s`. Near a point, read `s` in a local trivialization `t` of `E` through an
-identification of the model fibre with `ℂʳ`, giving `T : E_x ≃ ℂʳ`. With the Gram operator
-`G = (T⁻¹)† T⁻¹` of the frame, which depends smoothly on `x` since the metric does
-(`Bundle.Trivialization.exists_contMDiffOn_gram`),
+Homogeneity is that of the real powers, $`(c^m a)^z = c^{m z} a^z` for $`c > 0`
+({name}`CFC.smul_rpow`). Smoothness is the substance: the readings of $`s` in a frame of $`E` are
+not self-adjoint matrices unless the frame is orthonormal, so their powers are not the readings of
+the powers of $`s`. Near a point, read $`s` in a local trivialization $`t` of $`E` through an
+identification of the model fibre with $`\mathbb{C}^r`, giving $`T : E_x \simeq \mathbb{C}^r`. With
+the Gram operator $`G = (T^{-1})^\dagger T^{-1}` of the frame, which depends smoothly on $`x` since
+the metric does ({name}`Bundle.Trivialization.exists_contMDiffOn_gram`),
 
-`T s(x, ξ) ^ z T⁻¹ = G ^ (-1/2) (G ^ (1/2) (T s(x, ξ) T⁻¹) G ^ (-1/2)) ^ z G ^ (1/2)`
+$`T s(x, \xi)^z T^{-1} = G^{-1/2} (G^{1/2} (T s(x, \xi) T^{-1}) G^{-1/2})^z G^{1/2}`
 
-(`ContinuousLinearEquiv.comp_rpow_comp_symm`, with `G = ContinuousLinearEquiv.gram T.symm`),
-where the operator inside the power is strictly positive
-(`ContinuousLinearEquiv.isStrictlyPositive_rpow_mul_comp_mul_rpow`): it is `s(x, ξ)` read in the
-orthonormal frame `G ^ (1/2) T`. The real powers are smooth on the strictly positive
-operators of `ℂʳ` (`ContinuousLinearMap.contDiffOn_rpow`), and every factor depends smoothly on
-`(x, ξ)`; the readings in other trivializations differ by the smooth transition maps of `E`.
+({name}`ContinuousLinearEquiv.comp_rpow_comp_symm`, with $`G` given by
+{name}`ContinuousLinearEquiv.gram` of the inverse $`T^{-1}`), where the operator inside the power is
+strictly positive ({name}`ContinuousLinearEquiv.isStrictlyPositive_rpow_mul_comp_mul_rpow`): it is
+$`s(x, \xi)` read in the orthonormal frame $`G^{1/2} T`. The real powers are smooth on the strictly
+positive operators of $`\mathbb{C}^r` ({name}`ContinuousLinearMap.contDiffOn_rpow`), and every
+factor depends smoothly on $`(x, \xi)`; the readings in other trivializations differ by the smooth
+transition maps of $`E`.
 
 ## Main definitions
 
-* `TauCeti.sectionSymbolRpow V s z`: the fibrewise real power `s(x, ξ) ^ z` at nonzero covectors,
-  and `0` at the zero covector.
+* {forward}`TauCeti.sectionSymbolRpow` applied to $`V`, $`s` and $`z`: the fibrewise real power
+  $`s(x, \xi)^z` at nonzero covectors, and $`0` at the zero covector.
 
 ## Main results
 
-* `TauCeti.sectionSymbolRpow_mem_sectionHomogeneousCotangentSymbols`: the real powers of a smooth
-  homogeneous symbol of degree `m` that is positive and injective at nonzero covectors are smooth
-  homogeneous symbols of degree `m z`.
-* `TauCeti.sectionSymbolRpow_zero`, `TauCeti.sectionSymbolRpow_one`,
-  `TauCeti.sectionSymbolRpow_comp_sectionSymbolRpow`: `s ^ 0 = 1` and `s ^ 1 = s` at nonzero
-  covectors, and `s ^ z ∘ s ^ w = s ^ (z + w)`.
-* `TauCeti.sectionSymbolRpow_smul_covector`: the powers are positively homogeneous of degree `m z`.
-* `TauCeti.isPositive_sectionSymbolRpow`, `TauCeti.sectionSymbolRpow_injective`: the powers are
-  again positive and injective at nonzero covectors.
-* `TauCeti.sectionSymbolRpow_apply_of_apply_eq_smul`, `TauCeti.eq_sectionSymbolRpow_iff`: at a
-  nonzero covector `s(x, ξ) ^ z` acts by `μ ^ z` on the eigenvectors of `s(x, ξ)` with eigenvalue
-  `μ`, and this determines it.
+* {forward}`TauCeti.sectionSymbolRpow_mem_sectionHomogeneousCotangentSymbols`: the real powers of a
+  smooth homogeneous symbol of degree $`m` that is positive and injective at nonzero covectors are
+  smooth homogeneous symbols of degree $`m z`.
+* {forward}`TauCeti.sectionSymbolRpow_zero`, {forward}`TauCeti.sectionSymbolRpow_one`,
+  {forward}`TauCeti.sectionSymbolRpow_comp_sectionSymbolRpow`: $`s^0 = 1` and $`s^1 = s` at nonzero
+  covectors, and $`s^z \circ s^w = s^{z + w}`.
+* {forward}`TauCeti.sectionSymbolRpow_smul_covector`: the powers are positively homogeneous of
+  degree $`m z`.
+* {forward}`TauCeti.isPositive_sectionSymbolRpow`, {forward}`TauCeti.sectionSymbolRpow_injective`:
+  the powers are again positive and injective at nonzero covectors.
+* {forward}`TauCeti.sectionSymbolRpow_apply_of_apply_eq_smul`,
+  {forward}`TauCeti.eq_sectionSymbolRpow_iff`: at a nonzero covector $`s(x, \xi)^z` acts by $`\mu^z`
+  on the eigenvectors of $`s(x, \xi)` with eigenvalue $`\mu`, and this determines it.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307 (the principal symbol of `A ^ z` is
-  `σ(A) ^ z`).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307 (the principal symbol of $`A^z` is
+  $`\sigma(A)^z`).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11.
 -/
 
@@ -101,11 +110,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 /-! ### The fibrewise real powers -/
 
 variable (V s) in
-/-- The **real powers of a smooth homogeneous `Hom(E, E)`-valued symbol** `s`: at a nonzero
-covector `ξ ∈ T*ₓM`, the real power `s(x, ξ) ^ z` of the endomorphism `s(x, ξ)` of the
-finite-dimensional Hilbert space `E_x` by the continuous functional calculus, and `0` at the zero
-covector, the value of every homogeneous symbol there. When `s(x, ξ)` is not positive,
-`s(x, ξ) ^ z` is the junk value `0` of the functional calculus. -/
+/-- The *real powers of a smooth homogeneous $`\operatorname{Hom}(E, E)`-valued symbol* {lean}`s`:
+at a nonzero covector $`\xi \in T^*_x M`, the real power $`s(x, \xi)^z` of the endomorphism
+$`s(x, \xi)` of the finite-dimensional Hilbert space $`E_x` by the continuous functional calculus,
+and $`0` at the zero covector, the value of every homogeneous symbol there. When $`s(x, \xi)` is not
+positive, $`s(x, \xi)^z` is the junk value $`0` of the functional calculus. -/
 def sectionSymbolRpow (z : ℝ) (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     E x →ₗ[ℂ] E x :=
   haveI := VectorBundle.finiteDimensional ℂ V E x
@@ -147,7 +156,7 @@ theorem sectionSymbolRpow_one {x : M} {ξ : TangentSpace 𝓘(ℝ, CoordinateSpa
     LinearMap.coe_toContinuousLinearMap]
 
 /-- The real powers of a symbol are positive at every covector: real powers are nonnegative, and
-the junk value `0` is positive. -/
+the junk value $`0` is positive. -/
 theorem isPositive_sectionSymbolRpow (z : ℝ) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     (sectionSymbolRpow V s z x ξ).IsPositive := by
@@ -157,8 +166,8 @@ theorem isPositive_sectionSymbolRpow (z : ℝ) (x : M)
   rw [sectionSymbolRpow_of_ne_zero z hξ]
   exact (ContinuousLinearMap.nonneg_iff_isPositive.mp CFC.rpow_nonneg).toLinearMap
 
-/-- **Eigenvector action of the real powers.** If `s(x, ξ)` is positive at a nonzero covector `ξ`
-and `s(x, ξ) v = μ v`, then `s(x, ξ) ^ z v = μ ^ z v`. -/
+/-- *Eigenvector action of the real powers.* If $`s(x, \xi)` is positive at a nonzero covector
+{lean}`ξ` and $`s(x, \xi) v = \mu v`, then $`s(x, \xi)^z v = \mu^z v`. -/
 theorem sectionSymbolRpow_apply_of_apply_eq_smul (z : ℝ) {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) (hs : (s x ξ).IsPositive)
     {v : E x} {μ : ℝ} (hv : s x ξ v = (μ : ℂ) • v) :
@@ -171,10 +180,11 @@ theorem sectionSymbolRpow_apply_of_apply_eq_smul (z : ℝ) {x : M}
   exact ContinuousLinearMap.cfc_apply_of_apply_eq_smul _
     (by rwa [LinearMap.coe_toContinuousLinearMap']) (IsSelfAdjoint.of_nonneg h0)
 
-/-- **The real powers are determined by their action on eigenvectors.** At a nonzero covector `ξ`
-at which `s(x, ξ)` is positive, an endomorphism `L` of `E_x` is `s(x, ξ) ^ z` exactly when
-`L v = μ ^ z v` for every eigenvector `v` of `s(x, ξ)` with eigenvalue `μ`. The eigenvalues of
-the positive `s(x, ξ)` are nonnegative, so it suffices to test the nonnegative ones. -/
+/-- *The real powers are determined by their action on eigenvectors.* At a nonzero covector
+{lean}`ξ` at which $`s(x, \xi)` is positive, an endomorphism {lean}`L` of $`E_x` is $`s(x, \xi)^z`
+exactly when $`L v = \mu^z v` for every eigenvector $`v` of $`s(x, \xi)` with eigenvalue $`\mu`. The
+eigenvalues of the positive $`s(x, \xi)` are nonnegative, so it suffices to test the nonnegative
+ones. -/
 theorem eq_sectionSymbolRpow_iff (z : ℝ) {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) (hs : (s x ξ).IsPositive)
     {L : E x →ₗ[ℂ] E x} :
@@ -210,7 +220,7 @@ private theorem isStrictlyPositive_toContinuousLinearMap_sectionSymbolRpow (z : 
   rw [h]
   exact (isStrictlyPositive_toContinuousLinearMap hpos hξ).rpow _ z
 
-/-- **Powers add under composition**: `s ^ z ∘ s ^ w = s ^ (z + w)`. -/
+/-- *Powers add under composition*: $`s^z \circ s^w = s^{z + w}`. -/
 theorem sectionSymbolRpow_comp_sectionSymbolRpow (z w : ℝ) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     sectionSymbolRpow V s z x ξ ∘ₗ sectionSymbolRpow V s w x ξ =
@@ -233,9 +243,10 @@ theorem sectionSymbolRpow_injective (z : ℝ) {x : M}
 
 omit hpos
 
-/-- **Homogeneity of the powers.** The real powers of a smooth homogeneous symbol `s` of degree `m`
-satisfy `s(x, c ξ) ^ z = c ^ (m z) s(x, ξ) ^ z` for every `c > 0`, since
-`s(x, c ξ) = c ^ m s(x, ξ)`. Where `s(x, ξ)` is not positive, both sides are the junk value `0`. -/
+/-- *Homogeneity of the powers.* The real powers of a smooth homogeneous symbol {lean}`s` of degree
+{lean}`m` satisfy $`s(x, c \xi)^z = c^{m z} s(x, \xi)^z` for every $`c > 0`, since
+$`s(x, c \xi) = c^m s(x, \xi)`. Where $`s(x, \xi)` is not positive, both sides are the junk value
+$`0`. -/
 theorem sectionSymbolRpow_smul_covector [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E V E m) (z : ℝ) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) {c : ℝ} (hc : 0 < c) :
@@ -263,15 +274,17 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [VectorBund
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The matrix of the real powers in a frame.** Let `s` be a smooth homogeneous symbol that is
-positive and injective at nonzero covectors, `t` a trivialization of `E` in its atlas, `φ` a
-smooth cutoff supported in its base set and equal to `1` on a set `U`, and `L` an identification of
-the model fibre with `ℂʳ`. In a chart `e` of the maximal atlas there is a smooth family `C(y, η)`
-of operators on `ℂʳ` over the points of `e.target × {η ≠ 0}` lying over `U` which reads the real
-power `s(x, ξ) ^ z` in the frame `L ∘ t`, with `x = e⁻¹ y` and `ξ = ⟪η, ·⟫ ∘ de_x`.
+/-- *The matrix of the real powers in a frame.* Let {lean}`s` be a smooth homogeneous symbol that is
+positive and injective at nonzero covectors, {lean}`t` a trivialization of {lean}`E` in its atlas,
+{lean}`φ` a smooth cutoff supported in its base set and equal to $`1` on a set {lean}`U`, and
+{lean}`L` an identification of the model fibre with $`\mathbb{C}^r`. In a chart {lean}`e` of the
+maximal atlas there is a smooth family $`C(y, \eta)` of operators on $`\mathbb{C}^r` over the points
+of $`e.\operatorname{target} \times \{\eta \ne 0\}` lying over {lean}`U` which reads the real power
+$`s(x, \xi)^z` in the frame $`L \circ t`, with $`x = e^{-1} y` and
+$`\xi = \langle \eta, \cdot \rangle \circ de_x`.
 
-It is `G ^ (-1/2) (G ^ (1/2) B G ^ (-1/2)) ^ z G ^ (1/2)` for the matrix `B` of `s` and the Gram
-operator `G` of the frame (`ContinuousLinearEquiv.comp_rpow_comp_symm`), both smooth. -/
+It is $`G^{-1/2} (G^{1/2} B G^{-1/2})^z G^{1/2}` for the matrix $`B` of {lean}`s` and the Gram
+operator $`G` of the frame ({name}`ContinuousLinearEquiv.comp_rpow_comp_symm`), both smooth. -/
 private theorem exists_contDiffOn_rpow_frameMatrix
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E V E m)
     (hpos : ∀ x ξ, ξ ≠ 0 → (s x ξ).IsPositive ∧ Function.Injective (s x ξ))
@@ -340,13 +353,14 @@ private theorem exists_contDiffOn_rpow_frameMatrix
   rw [← h, sectionSymbolRpow_of_ne_zero z (hξ q hq)]
   simp [hTs, hTa]
 
-/-- **The real powers of a positive symbol are smooth homogeneous symbols.** Let `E` be a smooth
+/-- *The real powers of a positive symbol are smooth homogeneous symbols.* Let {lean}`E` be a smooth
 complex vector bundle whose fibres carry Hermitian inner products depending smoothly on the base
-point, that is, whose underlying real inner products make `E` a smooth Riemannian bundle. If a
-smooth positively homogeneous `Hom(E, E)`-valued symbol `s` of degree `m` is positive and injective
-at every nonzero covector, then for every real `z` its fibrewise real powers `s(x, ξ) ^ z` form a
-smooth positively homogeneous `Hom(E, E)`-valued symbol of degree `m z`. This is the bundle
-counterpart of `TauCeti.HomogeneousSymbol.rpow`. -/
+point, that is, whose underlying real inner products make {lean}`E` a smooth Riemannian bundle. If a
+smooth positively homogeneous $`\operatorname{Hom}(E, E)`-valued symbol {lean}`s` of degree
+{lean}`m` is positive and injective at every nonzero covector, then for every real {lean}`z` its
+fibrewise real powers $`s(x, \xi)^z` form a smooth positively homogeneous
+$`\operatorname{Hom}(E, E)`-valued symbol of degree $`m z`. This is the bundle counterpart of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Rpow")}`TauCeti.HomogeneousSymbol.rpow`. -/
 theorem sectionSymbolRpow_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E V E m)
     (hpos : ∀ x ξ, ξ ≠ 0 → (s x ξ).IsPositive ∧ Function.Injective (s x ξ))

@@ -7,14 +7,20 @@ module
 
 public import Mathlib.Topology.Semicontinuity.Basic
 public import TauCeti.Analysis.QuantumMetric.LipNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed Lip-norms
 
-The predicate `IsClosedLipNorm` strengthens `IsLipNorm` by requiring lower semicontinuity,
-equivalently norm-closed sublevel sets (`isClosedLipNorm_iff`). When the quotient by the scalar
-line is complete, `IsClosedLipNorm.isCompact_image_setOf_le_one` gives compactness of the
-quotient unit sublevel.
+The predicate {forward (full := TauCeti.ExtendedLipschitzSeminorm.IsClosedLipNorm)}`IsClosedLipNorm`
+strengthens {name (full := TauCeti.ExtendedLipschitzSeminorm.IsLipNorm)}`IsLipNorm` by requiring
+lower semicontinuity, equivalently norm-closed sublevel sets
+({forward (full := TauCeti.ExtendedLipschitzSeminorm.isClosedLipNorm_iff)}`isClosedLipNorm_iff`).
+When the quotient by the scalar line is complete,
+{forward (full := TauCeti.ExtendedLipschitzSeminorm.IsClosedLipNorm.isCompact_image_setOf_le_one)}`IsClosedLipNorm.isCompact_image_setOf_le_one`
+gives compactness of the quotient unit sublevel.
 -/
 
 public section
@@ -26,11 +32,11 @@ namespace TauCeti.ExtendedLipschitzSeminorm
 variable {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E] {e : E}
 
 /-- A Lip-norm is closed when it is lower semicontinuous in the topology of the norm
-(Rieffel, *Metrics on state spaces*, §4). -/
+(Rieffel, _Metrics on state spaces_, §4). -/
 def IsClosedLipNorm (L : ExtendedLipschitzSeminorm e) : Prop :=
   L.IsLipNorm ∧ LowerSemicontinuous ⇑L
 
-/-- Unfolding `IsClosedLipNorm` gives the Lip-norm and lower semicontinuity conditions. -/
+/-- Unfolding {name}`IsClosedLipNorm` gives the Lip-norm and lower semicontinuity conditions. -/
 theorem isClosedLipNorm_iff_isLipNorm_and_lowerSemicontinuous (L : ExtendedLipschitzSeminorm e) :
     L.IsClosedLipNorm ↔ L.IsLipNorm ∧ LowerSemicontinuous ⇑L := Iff.rfl
 

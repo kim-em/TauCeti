@@ -7,53 +7,59 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Basic
 import TauCeti.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated parametrices of an expansion in the weakly parametric calculus
 
-Let `p` be a symbol of order `d`, parameter-elliptic on an open set `R` of reciprocal spectral
-parameters `r = 1 / λ`, and `aₗ` symbols of orders `d - (l + 1)`, so that `p + a₀ + a₁ + ⋯` is an
-expansion such as that of a classical symbol with principal part `p`. The formal right and left
-parametrices `qⱼ` of the expansion `(1 - r p, -r a₀, -r a₁, …)`
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`,
-`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`) invert only the leading term
-`1 - r p` and take the lower-order terms into account through the recursion. This file proves that
-they are parametrices of the symbol `1 - r (p + a₀ + a₁ + ⋯)`.
+Let $`p` be a symbol of order $`d`, parameter-elliptic on an open set $`R` of reciprocal spectral
+parameters $`r = 1 / \lambda`, and $`a_l` symbols of orders $`d - (l + 1)`, so that
+$`p + a_0 + a_1 + \cdots` is an expansion such as that of a classical symbol with principal part
+$`p`. The formal right and left parametrices $`q_j` of the expansion
+$`(1 - r p, -r a_0, -r a_1, \ldots)`
+({name}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventTerms`,
+{name}`TauCeti.WeakParameterSymbol.expansionLeftNormalizedResolventTerms`) invert only the leading
+term $`1 - r p` and take the lower-order terms into account through the recursion. This file proves
+that they are parametrices of the symbol $`1 - r (p + a_0 + a_1 + \cdots)`.
 
-* **The formal equations.** At every `r ∈ R` the `qⱼ(r)` solve the formal composition equations
-  of the expansion: the composition terms `sharpTerm (1 - r p) qⱼ(r) k` with `j + k = N` and
-  `-r sharpTerm aₗ qⱼ(r) k` with `j + (l + 1) + k = N` add up to the identity for `N = 0` and to
-  `0` for `N ≥ 1`
-  (`TauCeti.WeakParameterSymbol.sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms`).
-* **The truncated parametrices.** Let `N, K ≥ 1`, and let `c` be a symbol with coefficient
-  `1 - r (p + a₀ + ⋯ + a_{K-2} + e)` for a symbol `e` of order `d - min N K`, for instance the
-  remainder of the expansion after `K - 1` lower-order terms. Then the truncation
-  `Bₙ = ∑_{j < N} qⱼ` satisfies `∑_{k < K} sharpTerm c Bₙ(r) k = 1 + r σ(r)`, with `σ` weakly
-  parameter-dependent of frequency order `d - min N K`
-  (`exists_sum_coefficient_sharpTerm_expansionRightNormalizedResolventParametrix_eq_add`). The
-  formal equations make the terms of total degree below `min N K` add up to the identity; the
-  other composition terms with `1 - r p` and with the `aₗ`, those with the `aₗ` for `l ≥ K - 1`
-  that `c` does not contain, and those with `e`, are all `r` times symbols of frequency order at
-  most `d - min N K`. In the right parametrix these symbols are composition terms of the
-  expansion with the decaying `qⱼ`, so `σ` decays in the parameter: `r σ(r)` is a weakly
-  parameter-dependent symbol of frequency order `-min N K`, bounded for large `r` too.
-* **The full parametrices.** An asymptotic sum `b ∼ ∑ⱼ qⱼ` satisfies
-  `∑_{k < K} sharpTerm c b(r) k = 1 + ρ(r) + r σ(r)` with `ρ` of frequency order `-K` and `σ` of
-  frequency order `d - K`; this is
-`exists_sum_coefficient_sharpTerm_eq_add_of_isAsymptoticSum_expansionRightNormalizedResolventTerms`.
+* *The formal equations.* At every $`r \in R` the $`q_j(r)` solve the formal composition equations
+  of the expansion: the composition terms $`\operatorname{sharpTerm}(1 - r p, q_j(r), k)` with
+  $`j + k = N` and $`-r \operatorname{sharpTerm}(a_l, q_j(r), k)` with $`j + (l + 1) + k = N` add up
+  to the identity for $`N = 0` and to $`0` for $`N \ge 1`
+  ({forward}`TauCeti.WeakParameterSymbol.sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms`).
+* *The truncated parametrices.* Let $`N, K \ge 1`, and let $`c` be a symbol with coefficient
+  $`1 - r (p + a_0 + \cdots + a_{K-2} + e)` for a symbol $`e` of order $`d - \min(N, K)`, for
+  instance the remainder of the expansion after $`K - 1` lower-order terms. Then the truncation
+  $`B_n = \sum_{j < N} q_j` satisfies
+  $`\sum_{k < K} \operatorname{sharpTerm}(c, B_n(r), k) = 1 + r \sigma(r)`, with $`\sigma` weakly
+  parameter-dependent of frequency order $`d - \min(N, K)`
+  ({forward (full := TauCeti.WeakParameterSymbol.exists_sum_coefficient_sharpTerm_expansionRightNormalizedResolventParametrix_eq_add)}`exists_sum_coefficient_sharpTerm_expansionRightNormalizedResolventParametrix_eq_add`).
+  The formal equations make the terms of total degree below $`\min(N, K)` add up to the identity;
+  the other composition terms with $`1 - r p` and with the $`a_l`, those with the $`a_l` for
+  $`l \ge K - 1` that $`c` does not contain, and those with $`e`, are all $`r` times symbols of
+  frequency order at most $`d - \min(N, K)`. In the right parametrix these symbols are composition
+  terms of the expansion with the decaying $`q_j`, so $`\sigma` decays in the parameter:
+  $`r \sigma(r)` is a weakly parameter-dependent symbol of frequency order {forward_lean}`-min N K`,
+  bounded for large $`r` too.
+* *The full parametrices.* An asymptotic sum $`b \sim \sum_j q_j` satisfies
+  $`\sum_{k < K} \operatorname{sharpTerm}(c, b(r), k) = 1 + \rho(r) + r \sigma(r)` with $`\rho` of
+  frequency order $`-K` and $`\sigma` of frequency order $`d - K`; this is
+  {forward (full := TauCeti.WeakParameterSymbol.exists_sum_coefficient_sharpTerm_eq_add_of_isAsymptoticSum_expansionRightNormalizedResolventTerms)}`exists_sum_coefficient_sharpTerm_eq_add_of_isAsymptoticSum_expansionRightNormalizedResolventTerms`.
 
-The remainders are stated with the factor `r` in front, since `c` itself grows like `‖r‖`. The left
-parametrix satisfies the same identities with the factors of the compositions exchanged. These are
-the counterparts for expansions of the parametrix identities of `1 - r p`
-(`exists_sum_coefficient_sharpTerm_rightNormalizedResolventParametrix_eq_add`).
+The remainders are stated with the factor $`r` in front, since $`c` itself grows like $`\|r\|`. The
+left parametrix satisfies the same identities with the factors of the compositions exchanged. These
+are the counterparts for expansions of the parametrix identities of $`1 - r p`
+({name (full := TauCeti.WeakParameterSymbol.exists_sum_coefficient_sharpTerm_rightNormalizedResolventParametrix_eq_add)}`exists_sum_coefficient_sharpTerm_rightNormalizedResolventParametrix_eq_add`).
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §9.
 -/
 
@@ -87,7 +93,7 @@ section Right
 variable {p : Symbol n V V d} {hp : p.IsParameterElliptic R}
   {a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))}
 
-/-- `(1 - r p) (r (1 - r p)⁻¹) X = r X`: the identity behind the recursion of the right
+/-- $`(1 - r p) (r (1 - r p)^{-1}) X = r X`: the identity behind the recursion of the right
 parametrix. -/
 private theorem coefficient_resolvent_comp_sub_eq {r : ℂ} (hr : r ∈ R)
     (q : CoordinateSpace n × CoordinateSpace n) (X : V →L[ℂ] V) :
@@ -97,13 +103,15 @@ private theorem coefficient_resolvent_comp_sub_eq {r : ℂ} (hr : r ∈ R)
     ← ContinuousLinearMap.smul_comp, ← ContinuousLinearMap.sub_comp,
     comp_coefficient_resolvent q hr, ContinuousLinearMap.smul_comp, ContinuousLinearMap.id_comp]
 
-/-- **The formal right parametrix of an expansion.** For a parameter-elliptic symbol `p` and a
-parameter `r ∈ R`, the values `qⱼ(r)` of the terms
-`qⱼ = expansionRightNormalizedResolventTerms p hp a j` solve the formal composition equations with
-the expansion `(1 - r p, -r a₀, -r a₁, …)`, of the orders `d, d - 1, d - 2, …`: the sum of the
-composition terms `sharpTerm (1 - r p) qⱼ(r) k` with `j + k = N` and
-`-r sharpTerm aₗ qⱼ(r) k` with `j + (l + 1) + k = N` is the identity for `N = 0` and vanishes for
-`N ≥ 1`. Here `1 - r p` contributes through the constant symbol `1` and through `p`. -/
+/-- *The formal right parametrix of an expansion.* For a parameter-elliptic symbol {lean}`p` and a
+parameter $`r \in R`, the values $`q_j(r)` of the terms
+$`q_j = \operatorname{expansionRightNormalizedResolventTerms}(p, hp, a, j)` solve the formal
+composition equations with the expansion $`(1 - r p, -r a_0, -r a_1, \ldots)`, of the orders
+$`d, d - 1, d - 2, \ldots`: the sum of the composition terms
+$`\operatorname{sharpTerm}(1 - r p, q_j(r), k)` with $`j + k = N` and
+$`-r \operatorname{sharpTerm}(a_l, q_j(r), k)` with $`j + (l + 1) + k = N` is the identity for
+$`N = 0` and vanishes for $`N \ge 1`. Here $`1 - r p` contributes through the constant symbol $`1`
+and through {lean}`p`. -/
 theorem sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms {r : ℂ} (hr : r ∈ R)
     (N : ℕ) (q : CoordinateSpace n × CoordinateSpace n) :
     ∑ j ∈ range (N + 1),
@@ -163,7 +171,7 @@ theorem sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms {r : �
 
 /-! ### The truncated right parametrix of an expansion -/
 
-/-- The orders of the summands of the remainder terms with the lower-order terms `aₗ`. -/
+/-- The orders of the summands of the remainder terms with the lower-order terms $`a_l`. -/
 private theorem expansionRightRemainder_order_le (j u : ℕ) (l : Fin (u + 1)) :
     d - (((l : ℕ) + 1 : ℕ) : ℝ) + -((j : ℕ) : ℝ) - ((u - l : ℕ) : ℝ) ≤
       d - ((j + (u + 1) : ℕ) : ℝ) := by
@@ -172,11 +180,13 @@ private theorem expansionRightRemainder_order_le (j u : ℕ) (l : Fin (u + 1)) :
   push_cast
   linarith
 
-/-- The weakly parameter-dependent symbols `σⱼᵤ` of frequency order `d - (j + u)` such that the
-formal composition terms of total degree `j + u` of the expansion `(1 - r p, -r a₀, -r a₁, …)` with
-the term `qⱼ(r)` of its formal right parametrix are `r σⱼᵤ(r)` for `j + u ≥ 1`:
-`-(sharpTerm p qⱼ u + ∑_{l < u} sharpTerm aₗ qⱼ (u - 1 - l))` for `u ≥ 1`, and for `u = 0` the sum
-`expansionRightSharpTermSum` that the recursion composes with the resolvent to obtain `qⱼ`. -/
+/-- The weakly parameter-dependent symbols $`\sigma_{ju}` of frequency order $`d - (j + u)` such
+that the formal composition terms of total degree $`j + u` of the expansion
+$`(1 - r p, -r a_0, -r a_1, \ldots)` with the term $`q_j(r)` of its formal right parametrix are
+$`r \sigma_{ju}(r)` for $`j + u \ge 1`:
+$`-\left(\operatorname{sharpTerm}(p, q_j, u) + \sum_{l < u} \operatorname{sharpTerm}(a_l, q_j, u - 1 - l)\right)`
+for $`u \ge 1`, and for $`u = 0` the sum {name}`expansionRightSharpTermSum` that the recursion
+composes with the resolvent to obtain $`q_j`. -/
 private def expansionRightRemainderTerms (p : Symbol n V V d) (hp : p.IsParameterElliptic R)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) :
     (j u : ℕ) → WeakParameterSymbol n R V V d (d - ((j + u : ℕ) : ℝ))
@@ -190,7 +200,7 @@ private def expansionRightRemainderTerms (p : Symbol n V V d) (hp : p.IsParamete
       (expansionRightSharpTermSum p a j fun i ↦ expansionRightNormalizedResolventTerms p hp a i)
   | 0, 0 => 0
 
-/-- The symbols `σⱼᵤ` decay in the parameter, since the terms `qⱼ` do. -/
+/-- The symbols $`\sigma_{ju}` decay in the parameter, since the terms $`q_j` do. -/
 private theorem hasParameterDecay_expansionRightRemainderTerms (j u : ℕ) :
     (expansionRightRemainderTerms p hp a j u).HasParameterDecay := by
   rcases u with _ | u
@@ -204,8 +214,8 @@ private theorem hasParameterDecay_expansionRightRemainderTerms (j u : ℕ) :
     exact ((hq.sharpTerm_right _ _).inclusion _ |>.add
       (HasParameterDecay.sum _ fun l _ ↦ (hq.sharpTerm_right _ _).inclusion _)).neg
 
-/-- For `j + u ≥ 1`, the formal composition terms of total degree `j + u` of the expansion
-`(1 - r p, -r a₀, -r a₁, …)` with `qⱼ(r)` add up to `r σⱼᵤ(r)`. -/
+/-- For $`j + u \ge 1`, the formal composition terms of total degree $`j + u` of the expansion
+$`(1 - r p, -r a_0, -r a_1, \ldots)` with $`q_j(r)` add up to $`r \sigma_{ju}(r)`. -/
 private theorem sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms_eq_smul {r : ℂ}
     (hr : r ∈ R) {j u : ℕ} (hju : j + u ≠ 0) (q : CoordinateSpace n × CoordinateSpace n) :
     ((Symbol.const (1 : V →L[ℂ] V)).sharpTerm
@@ -234,8 +244,9 @@ private theorem sum_coefficient_sharpTerm_expansionRightNormalizedResolventTerms
     exact congrFun (congrFun (coefficient_sharpTerm_congr_index _ _ (by omega)) q) r
 
 variable (p hp a) in
-/-- The sum `Bₙ = ∑_{j < N} qⱼ` of the first `N` terms of the formal right parametrix of the
-expansion `1 - r (p + a₀ + a₁ + ⋯)`, a weakly parameter-dependent symbol of frequency order `0`. -/
+/-- The sum $`B_n = \sum_{j < N} q_j` of the first {lean}`N` terms of the formal right parametrix of
+the expansion $`1 - r (p + a_0 + a_1 + \cdots)`, a weakly parameter-dependent symbol of frequency
+order $`0`. -/
 def expansionRightNormalizedResolventParametrix (N : ℕ) : WeakParameterSymbol n R V V d 0 :=
   ∑ j ∈ range N, inclusion (neg_nonpos.2 (Nat.cast_nonneg j)) le_rfl
     (expansionRightNormalizedResolventTerms p hp a j)
@@ -246,8 +257,8 @@ theorem coefficient_expansionRightNormalizedResolventParametrix (N : ℕ) :
       ∑ j ∈ range N, (expansionRightNormalizedResolventTerms p hp a j).coefficient := by
   simp [expansionRightNormalizedResolventParametrix, coefficient_sum]
 
-/-- **The truncated parametrix of a one-term expansion.** Without lower-order terms, the truncated
-right parametrix of the expansion `1 - r (p + 0 + 0 + ⋯)` is that of `1 - r p`. -/
+/-- *The truncated parametrix of a one-term expansion.* Without lower-order terms, the truncated
+right parametrix of the expansion $`1 - r (p + 0 + 0 + \cdots)` is that of $`1 - r p`. -/
 @[simp]
 theorem expansionRightNormalizedResolventParametrix_zero_right (N : ℕ) :
     expansionRightNormalizedResolventParametrix p hp (fun _ ↦ 0) N =
@@ -257,15 +268,15 @@ theorem expansionRightNormalizedResolventParametrix_zero_right (N : ℕ) :
     expansionRightNormalizedResolventTerms_zero_right,
     coefficient_rightNormalizedResolventParametrix]
 
-/-- The truncation `Bₙ = ∑_{j < N} qⱼ` of the formal right parametrix of an expansion decays in the
-parameter. -/
+/-- The truncation $`B_n = \sum_{j < N} q_j` of the formal right parametrix of an expansion decays
+in the parameter. -/
 theorem hasParameterDecay_expansionRightNormalizedResolventParametrix (N : ℕ) :
     (expansionRightNormalizedResolventParametrix p hp a N).HasParameterDecay :=
   HasParameterDecay.sum _ fun j _ ↦
     (hasParameterDecay_expansionRightNormalizedResolventTerms hp a j).inclusion _
 
-/-- At a parameter `r ∈ R`, the composition terms of a symbol `c` with the value of the truncated
-right parametrix of an expansion are the sums of those with the values of its terms. -/
+/-- At a parameter $`r \in R`, the composition terms of a symbol {lean}`c` with the value of the
+truncated right parametrix of an expansion are the sums of those with the values of its terms. -/
 theorem coefficient_sharpTerm_expansionRightNormalizedResolventParametrix {μ : ℝ} {r : ℂ}
     (hr : r ∈ R) (c : Symbol n V V μ) (N k : ℕ) (q : CoordinateSpace n × CoordinateSpace n) :
     (c.sharpTerm ((expansionRightNormalizedResolventParametrix p hp a N).toSymbol hr)
@@ -278,8 +289,9 @@ theorem coefficient_sharpTerm_expansionRightNormalizedResolventParametrix {μ : 
   simp
 
 omit [CompleteSpace V] in
-/-- The composition terms of a symbol `c` with coefficient `1 - r (p + ∑_{l < L} aₗ + e)` with any
-symbol `b` split into those of the constant `1`, of `p`, of the `aₗ` and of `e`. -/
+/-- The composition terms of a symbol {lean}`c` with coefficient $`1 - r (p + \sum_{l < L} a_l + e)`
+with any symbol {lean}`b` split into those of the constant $`1`, of {lean}`p`, of the $`a_l` and of
+{lean}`e`. -/
 private theorem coefficient_sharpTerm_of_coefficient_eq_one_sub_smul_add {μ μ' μ₁ : ℝ} {r : ℂ}
     {L : ℕ} {e : Symbol n V V μ₁} {c : Symbol n V V μ}
     (hc : c.coefficient = fun q ↦ 1 - r • (p.coefficient q +
@@ -316,8 +328,8 @@ private theorem coefficient_sharpTerm_of_coefficient_eq_one_sub_smul_add {μ μ'
   simp [sub_eq_add_neg]
   abel
 
-/-- The orders of the composition terms of the lower-order terms `aₗ` with `qⱼ` left over in the
-truncated right parametrix: their total degree is at least `K + 1`. -/
+/-- The orders of the composition terms of the lower-order terms $`a_l` with $`q_j` left over in the
+truncated right parametrix: their total degree is at least $`K + 1`. -/
 private theorem expansionRight_lower_order_le (N j l i : ℕ) {K : ℕ} :
     d - ((l + 1 : ℕ) : ℝ) + -((j : ℕ) : ℝ) - ((K - l + i : ℕ) : ℝ) ≤
       d - ((min N (K + 1) : ℕ) : ℝ) := by
@@ -326,26 +338,27 @@ private theorem expansionRight_lower_order_le (N j l i : ℕ) {K : ℕ} :
   push_cast at h ⊢
   linarith
 
-/-- The orders of the composition terms of a symbol `e` of order `d - M` with `qⱼ`. -/
+/-- The orders of the composition terms of a symbol $`e` of order $`d - M` with $`q_j`. -/
 private theorem expansionRight_remainder_order_le {M : ℝ} (j k : ℕ) :
     d - M + -((j : ℕ) : ℝ) - ((k : ℕ) : ℝ) ≤ d - M := by
   linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j), (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
 
-/-- **The truncated right parametrix of an expansion.** Let `p` be parameter-elliptic on `R`, let
-`aₗ` be symbols of orders `d - (l + 1)`, and `N, K ≥ 1`. For every symbol `e` of order
-`d - min N K`, there is a weakly parameter-dependent symbol `σ` of frequency order `d - min N K`
-such that at every parameter `r ∈ R` the first `K` composition terms of any symbol `c` with
-coefficient `1 - r (p + a₀ + ⋯ + a_{K-2} + e)` with the value `Bₙ(r)` of the sum
-`Bₙ = ∑_{j < N} qⱼ` of the first `N` terms of the formal right parametrix of the expansion add up
-to the identity plus `r σ(r)`:
+/-- *The truncated right parametrix of an expansion.* Let {lean}`p` be parameter-elliptic on
+{lean}`R`, let $`a_l` be symbols of orders $`d - (l + 1)`, and $`N, K \ge 1`. For every symbol
+{lean}`e` of order {lean}`d - min N K`, there is a weakly parameter-dependent symbol $`\sigma` of
+frequency order {lean}`d - min N K` such that at every parameter $`r \in R` the first {lean}`K`
+composition terms of any symbol $`c` with coefficient $`1 - r (p + a_0 + \cdots + a_{K-2} + e)` with
+the value $`B_n(r)` of the sum $`B_n = \sum_{j < N} q_j` of the first {lean}`N` terms of the formal
+right parametrix of the expansion add up to the identity plus $`r \sigma(r)`:
 
-`∑_{k < K} sharpTerm c Bₙ(r) k = 1 + r σ(r)`.
+$`\sum_{k < K} \operatorname{sharpTerm}(c, B_n(r), k) = 1 + r \sigma(r)`.
 
-For a symbol `p + a₀ + a₁ + ⋯` with this asymptotic expansion, such as a classical symbol with
-`p` its principal part, `e` is the remainder after `K - 1` lower-order terms. The remainder is
-stated with the factor `r` in front, since `c` itself grows like `‖r‖`. The symbol `σ` decays in
-the parameter (`TauCeti.WeakParameterSymbol.HasParameterDecay`), so that `r σ(r)` is a weakly
-parameter-dependent symbol of frequency order `-min N K`, bounded for all `r ∈ R`. -/
+For a symbol $`p + a_0 + a_1 + \cdots` with this asymptotic expansion, such as a classical symbol
+with {lean}`p` its principal part, {lean}`e` is the remainder after $`K - 1` lower-order terms. The
+remainder is stated with the factor $`r` in front, since $`c` itself grows like $`\|r\|`. The symbol
+$`\sigma` decays in the parameter ({name}`TauCeti.WeakParameterSymbol.HasParameterDecay`), so that
+$`r \sigma(r)` is a weakly parameter-dependent symbol of frequency order {forward_lean}`-min N K`,
+bounded for all $`r \in R`. -/
 theorem exists_sum_coefficient_sharpTerm_expansionRightNormalizedResolventParametrix_eq_add
     {N K : ℕ} (hN : N ≠ 0) (hK : K ≠ 0) (e : Symbol n V V (d - ((min N K : ℕ) : ℝ))) :
     ∃ σ : WeakParameterSymbol n R V V d (d - ((min N K : ℕ) : ℝ)), σ.HasParameterDecay ∧
@@ -414,15 +427,16 @@ theorem exists_sum_coefficient_sharpTerm_expansionRightNormalizedResolventParame
   simp only [coefficient_sub, Pi.sub_apply, smul_sub, smul_neg]
   abel
 
-/-- **A right parametrix of an expansion in the weakly parametric calculus.** Let `p` be
-parameter-elliptic on `R`, let `aₗ` be symbols of orders `d - (l + 1)`, and let `b` be an
-asymptotic sum of the terms `qⱼ` of the formal right parametrix of `1 - r (p + a₀ + a₁ + ⋯)`, a
-weakly parameter-dependent symbol of frequency order `0`. For every `K ≥ 1` and every symbol `e` of
-order `d - K` there are weakly parameter-dependent symbols `ρ` of frequency order `-K` and `σ` of
-frequency order `d - K` such that at every parameter `r ∈ R` the first `K` composition terms of any
-symbol `c` with coefficient `1 - r (p + a₀ + ⋯ + a_{K-2} + e)` with `b(r)` add up to
+/-- *A right parametrix of an expansion in the weakly parametric calculus.* Let {lean}`p` be
+parameter-elliptic on {lean}`R`, let $`a_l` be symbols of orders $`d - (l + 1)`, and let {lean}`b`
+be an asymptotic sum of the terms $`q_j` of the formal right parametrix of
+$`1 - r (p + a_0 + a_1 + \cdots)`, a weakly parameter-dependent symbol of frequency order $`0`. For
+every $`K \ge 1` and every symbol {lean}`e` of order $`d - K` there are weakly parameter-dependent
+symbols $`\rho` of frequency order $`-K` and $`\sigma` of frequency order $`d - K` such that at
+every parameter $`r \in R` the first {lean}`K` composition terms of any symbol $`c` with coefficient
+$`1 - r (p + a_0 + \cdots + a_{K-2} + e)` with $`b(r)` add up to
 
-`∑_{k < K} sharpTerm c b(r) k = 1 + ρ(r) + r σ(r)`. -/
+$`\sum_{k < K} \operatorname{sharpTerm}(c, b(r), k) = 1 + \rho(r) + r \sigma(r)`. -/
 theorem
   exists_sum_coefficient_sharpTerm_eq_add_of_isAsymptoticSum_expansionRightNormalizedResolventTerms
     {b : WeakParameterSymbol n R V V d (-((0 : ℕ) : ℝ))}
@@ -486,7 +500,7 @@ section Left
 variable {p : Symbol n V V d} {hp : p.IsParameterElliptic R}
   {a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))}
 
-/-- `X (r (1 - r p)⁻¹) (1 - r p) = r X`: the identity behind the recursion of the left
+/-- $`X (r (1 - r p)^{-1}) (1 - r p) = r X`: the identity behind the recursion of the left
 parametrix. -/
 private theorem comp_coefficient_resolvent_comp_sub_eq {r : ℂ} (hr : r ∈ R)
     (q : CoordinateSpace n × CoordinateSpace n) (X : V →L[ℂ] V) :
@@ -496,13 +510,15 @@ private theorem comp_coefficient_resolvent_comp_sub_eq {r : ℂ} (hr : r ∈ R)
     ContinuousLinearMap.comp_assoc, coefficient_resolvent_comp q hr,
     ContinuousLinearMap.comp_smul, ContinuousLinearMap.comp_id]
 
-/-- **The formal left parametrix of an expansion.** For a parameter-elliptic symbol `p` and a
-parameter `r ∈ R`, the values `qⱼ(r)` of the terms
-`qⱼ = expansionLeftNormalizedResolventTerms p hp a j` solve the formal composition equations with
-the expansion `(1 - r p, -r a₀, -r a₁, …)`, of the orders `d, d - 1, d - 2, …`: the sum of the
-composition terms `sharpTerm qⱼ(r) (1 - r p) k` with `j + k = N` and
-`-r sharpTerm qⱼ(r) aₗ k` with `j + (l + 1) + k = N` is the identity for `N = 0` and vanishes for
-`N ≥ 1`. Here `1 - r p` contributes through the constant symbol `1` and through `p`. -/
+/-- *The formal left parametrix of an expansion.* For a parameter-elliptic symbol {lean}`p` and a
+parameter $`r \in R`, the values $`q_j(r)` of the terms
+$`q_j = \operatorname{expansionLeftNormalizedResolventTerms}(p, hp, a, j)` solve the formal
+composition equations with the expansion $`(1 - r p, -r a_0, -r a_1, \ldots)`, of the orders
+$`d, d - 1, d - 2, \ldots`: the sum of the composition terms
+$`\operatorname{sharpTerm}(q_j(r), 1 - r p, k)` with $`j + k = N` and
+$`-r \operatorname{sharpTerm}(q_j(r), a_l, k)` with $`j + (l + 1) + k = N` is the identity for
+$`N = 0` and vanishes for $`N \ge 1`. Here $`1 - r p` contributes through the constant symbol $`1`
+and through {lean}`p`. -/
 theorem sum_coefficient_sharpTerm_expansionLeftNormalizedResolventTerms {r : ℂ} (hr : r ∈ R)
     (N : ℕ) (q : CoordinateSpace n × CoordinateSpace n) :
     ∑ j ∈ range (N + 1),
@@ -559,7 +575,7 @@ theorem sum_coefficient_sharpTerm_expansionLeftNormalizedResolventTerms {r : ℂ
 
 /-! ### The truncated left parametrix of an expansion -/
 
-/-- The orders of the summands of the remainder terms with the lower-order terms `aₗ`. -/
+/-- The orders of the summands of the remainder terms with the lower-order terms $`a_l`. -/
 private theorem expansionLeftRemainder_order_le (j u : ℕ) (l : Fin (u + 1)) :
     -((j : ℕ) : ℝ) + (d - (((l : ℕ) + 1 : ℕ) : ℝ)) - ((u - l : ℕ) : ℝ) ≤
       d - ((j + (u + 1) : ℕ) : ℝ) := by
@@ -568,11 +584,13 @@ private theorem expansionLeftRemainder_order_le (j u : ℕ) (l : Fin (u + 1)) :
   push_cast
   linarith
 
-/-- The weakly parameter-dependent symbols `σⱼᵤ` of frequency order `d - (j + u)` such that the
-formal composition terms of total degree `j + u` of the term `qⱼ(r)` of the formal left parametrix
-with the expansion `(1 - r p, -r a₀, -r a₁, …)` are `r σⱼᵤ(r)` for `j + u ≥ 1`:
-`-(sharpTerm qⱼ p u + ∑_{l < u} sharpTerm qⱼ aₗ (u - 1 - l))` for `u ≥ 1`, and for `u = 0` the sum
-`expansionLeftSharpTermSum` that the recursion composes with the resolvent to obtain `qⱼ`. -/
+/-- The weakly parameter-dependent symbols $`\sigma_{ju}` of frequency order $`d - (j + u)` such
+that the formal composition terms of total degree $`j + u` of the term $`q_j(r)` of the formal left
+parametrix with the expansion $`(1 - r p, -r a_0, -r a_1, \ldots)` are $`r \sigma_{ju}(r)` for
+$`j + u \ge 1`:
+$`-\left(\operatorname{sharpTerm}(q_j, p, u) + \sum_{l < u} \operatorname{sharpTerm}(q_j, a_l, u - 1 - l)\right)`
+for $`u \ge 1`, and for $`u = 0` the sum {name}`expansionLeftSharpTermSum` that the recursion
+composes with the resolvent to obtain $`q_j`. -/
 private def expansionLeftRemainderTerms (p : Symbol n V V d) (hp : p.IsParameterElliptic R)
     (a : (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ))) :
     (j u : ℕ) → WeakParameterSymbol n R V V d (d - ((j + u : ℕ) : ℝ))
@@ -586,8 +604,8 @@ private def expansionLeftRemainderTerms (p : Symbol n V V d) (hp : p.IsParameter
       (expansionLeftSharpTermSum p a j fun i ↦ expansionLeftNormalizedResolventTerms p hp a i)
   | 0, 0 => 0
 
-/-- For `j + u ≥ 1`, the formal composition terms of total degree `j + u` of `qⱼ(r)` with the
-expansion `(1 - r p, -r a₀, -r a₁, …)` add up to `r σⱼᵤ(r)`. -/
+/-- For $`j + u \ge 1`, the formal composition terms of total degree $`j + u` of $`q_j(r)` with the
+expansion $`(1 - r p, -r a_0, -r a_1, \ldots)` add up to $`r \sigma_{ju}(r)`. -/
 private theorem sum_coefficient_sharpTerm_expansionLeftNormalizedResolventTerms_eq_smul {r : ℂ}
     (hr : r ∈ R) {j u : ℕ} (hju : j + u ≠ 0) (q : CoordinateSpace n × CoordinateSpace n) :
     (((expansionLeftNormalizedResolventTerms p hp a j).toSymbol hr).sharpTerm
@@ -614,8 +632,9 @@ private theorem sum_coefficient_sharpTerm_expansionLeftNormalizedResolventTerms_
     exact congrFun (congrFun (coefficient_sharpTerm_congr_index _ _ (by omega)) q) r
 
 variable (p hp a) in
-/-- The sum `Bₙ = ∑_{j < N} qⱼ` of the first `N` terms of the formal left parametrix of the
-expansion `1 - r (p + a₀ + a₁ + ⋯)`, a weakly parameter-dependent symbol of frequency order `0`. -/
+/-- The sum $`B_n = \sum_{j < N} q_j` of the first {lean}`N` terms of the formal left parametrix of
+the expansion $`1 - r (p + a_0 + a_1 + \cdots)`, a weakly parameter-dependent symbol of frequency
+order $`0`. -/
 def expansionLeftNormalizedResolventParametrix (N : ℕ) : WeakParameterSymbol n R V V d 0 :=
   ∑ j ∈ range N, inclusion (neg_nonpos.2 (Nat.cast_nonneg j)) le_rfl
     (expansionLeftNormalizedResolventTerms p hp a j)
@@ -626,8 +645,8 @@ theorem coefficient_expansionLeftNormalizedResolventParametrix (N : ℕ) :
       ∑ j ∈ range N, (expansionLeftNormalizedResolventTerms p hp a j).coefficient := by
   simp [expansionLeftNormalizedResolventParametrix, coefficient_sum]
 
-/-- **The truncated left parametrix of a one-term expansion.** Without lower-order terms, the
-truncated left parametrix of the expansion `1 - r (p + 0 + 0 + ⋯)` is that of `1 - r p`. -/
+/-- *The truncated left parametrix of a one-term expansion.* Without lower-order terms, the
+truncated left parametrix of the expansion $`1 - r (p + 0 + 0 + \cdots)` is that of $`1 - r p`. -/
 @[simp]
 theorem expansionLeftNormalizedResolventParametrix_zero_right (N : ℕ) :
     expansionLeftNormalizedResolventParametrix p hp (fun _ ↦ 0) N =
@@ -637,15 +656,15 @@ theorem expansionLeftNormalizedResolventParametrix_zero_right (N : ℕ) :
     expansionLeftNormalizedResolventTerms_zero_right,
     coefficient_leftNormalizedResolventParametrix]
 
-/-- The truncation `Bₙ = ∑_{j < N} qⱼ` of the formal left parametrix of an expansion decays in the
-parameter. -/
+/-- The truncation $`B_n = \sum_{j < N} q_j` of the formal left parametrix of an expansion decays in
+the parameter. -/
 theorem hasParameterDecay_expansionLeftNormalizedResolventParametrix (N : ℕ) :
     (expansionLeftNormalizedResolventParametrix p hp a N).HasParameterDecay :=
   HasParameterDecay.sum _ fun j _ ↦
     (hasParameterDecay_expansionLeftNormalizedResolventTerms hp a j).inclusion _
 
-/-- At a parameter `r ∈ R`, the composition terms of the value of the truncated left parametrix
-of an expansion with a symbol `c` are the sums of those of the values of its terms. -/
+/-- At a parameter $`r \in R`, the composition terms of the value of the truncated left parametrix
+of an expansion with a symbol {lean}`c` are the sums of those of the values of its terms. -/
 theorem coefficient_sharpTerm_expansionLeftNormalizedResolventParametrix {μ : ℝ} {r : ℂ}
     (hr : r ∈ R) (c : Symbol n V V μ) (N k : ℕ) (q : CoordinateSpace n × CoordinateSpace n) :
     (((expansionLeftNormalizedResolventParametrix p hp a N).toSymbol hr).sharpTerm c
@@ -658,9 +677,9 @@ theorem coefficient_sharpTerm_expansionLeftNormalizedResolventParametrix {μ : �
   simp
 
 omit [CompleteSpace V] in
-/-- The composition terms of any symbol `b` with a symbol `c` with coefficient
-`1 - r (p + ∑_{l < L} aₗ + e)` split into those with the constant `1`, with `p`, with the `aₗ` and
-with `e`. -/
+/-- The composition terms of any symbol {lean}`b` with a symbol {lean}`c` with coefficient
+$`1 - r (p + \sum_{l < L} a_l + e)` split into those with the constant $`1`, with {lean}`p`, with
+the $`a_l` and with {lean}`e`. -/
 private theorem coefficient_sharpTerm_of_coefficient_eq_one_sub_smul_add_right {μ μ' μ₁ : ℝ}
     {r : ℂ} {L : ℕ} {e : Symbol n V V μ₁} {c : Symbol n V V μ}
     (hc : c.coefficient = fun q ↦ 1 - r • (p.coefficient q +
@@ -696,27 +715,27 @@ private theorem coefficient_sharpTerm_of_coefficient_eq_one_sub_smul_add_right {
   simp [sub_eq_add_neg]
   abel
 
-/-- The orders of the composition terms of `qⱼ` with the lower-order terms `aₗ` left over in the
-truncated left parametrix: their total degree is at least `K + 1`. -/
+/-- The orders of the composition terms of $`q_j` with the lower-order terms $`a_l` left over in the
+truncated left parametrix: their total degree is at least $`K + 1`. -/
 private theorem expansionLeft_lower_order_le (N j l i : ℕ) {K : ℕ} :
     -((j : ℕ) : ℝ) + (d - ((l + 1 : ℕ) : ℝ)) - ((K - l + i : ℕ) : ℝ) ≤
       d - ((min N (K + 1) : ℕ) : ℝ) := by
   linarith [expansionRight_lower_order_le (d := d) N j l i (K := K)]
 
-/-- The orders of the composition terms of `qⱼ` with a symbol `e` of order `d - M`. -/
+/-- The orders of the composition terms of $`q_j` with a symbol $`e` of order $`d - M`. -/
 private theorem expansionLeft_remainder_order_le {M : ℝ} (j k : ℕ) :
     -((j : ℕ) : ℝ) + (d - M) - ((k : ℕ) : ℝ) ≤ d - M := by
   linarith [(Nat.cast_nonneg j : (0 : ℝ) ≤ j), (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
 
-/-- **The truncated left parametrix of an expansion.** Let `p` be parameter-elliptic on `R`, let
-`aₗ` be symbols of orders `d - (l + 1)`, and `N, K ≥ 1`. For every symbol `e` of order
-`d - min N K`, there is a weakly parameter-dependent symbol `σ` of frequency order `d - min N K`
-such that at every parameter `r ∈ R` the first `K` composition terms of the value `Bₙ(r)` of the
-sum `Bₙ = ∑_{j < N} qⱼ` of the first `N` terms of the formal left parametrix of the expansion with
-any symbol `c` with coefficient `1 - r (p + a₀ + ⋯ + a_{K-2} + e)` add up to the identity plus
-`r σ(r)`:
+/-- *The truncated left parametrix of an expansion.* Let {lean}`p` be parameter-elliptic on
+{lean}`R`, let $`a_l` be symbols of orders $`d - (l + 1)`, and $`N, K \ge 1`. For every symbol
+{lean}`e` of order {lean}`d - min N K`, there is a weakly parameter-dependent symbol $`\sigma` of
+frequency order {lean}`d - min N K` such that at every parameter $`r \in R` the first {lean}`K`
+composition terms of the value $`B_n(r)` of the sum $`B_n = \sum_{j < N} q_j` of the first {lean}`N`
+terms of the formal left parametrix of the expansion with any symbol $`c` with coefficient
+$`1 - r (p + a_0 + \cdots + a_{K-2} + e)` add up to the identity plus $`r \sigma(r)`:
 
-`∑_{k < K} sharpTerm Bₙ(r) c k = 1 + r σ(r)`. -/
+$`\sum_{k < K} \operatorname{sharpTerm}(B_n(r), c, k) = 1 + r \sigma(r)`. -/
 theorem exists_sum_coefficient_sharpTerm_expansionLeftNormalizedResolventParametrix_eq_add
     {N K : ℕ} (hN : N ≠ 0) (hK : K ≠ 0) (e : Symbol n V V (d - ((min N K : ℕ) : ℝ))) :
     ∃ σ : WeakParameterSymbol n R V V d (d - ((min N K : ℕ) : ℝ)),
@@ -778,15 +797,16 @@ theorem exists_sum_coefficient_sharpTerm_expansionLeftNormalizedResolventParamet
   simp only [coefficient_sub, Pi.sub_apply, smul_sub, smul_neg]
   abel
 
-/-- **A left parametrix of an expansion in the weakly parametric calculus.** Let `p` be
-parameter-elliptic on `R`, let `aₗ` be symbols of orders `d - (l + 1)`, and let `b` be an
-asymptotic sum of the terms `qⱼ` of the formal left parametrix of `1 - r (p + a₀ + a₁ + ⋯)`, a
-weakly parameter-dependent symbol of frequency order `0`. For every `K ≥ 1` and every symbol `e` of
-order `d - K` there are weakly parameter-dependent symbols `ρ` of frequency order `-K` and `σ` of
-frequency order `d - K` such that at every parameter `r ∈ R` the first `K` composition terms of
-`b(r)` with any symbol `c` with coefficient `1 - r (p + a₀ + ⋯ + a_{K-2} + e)` add up to
+/-- *A left parametrix of an expansion in the weakly parametric calculus.* Let {lean}`p` be
+parameter-elliptic on {lean}`R`, let $`a_l` be symbols of orders $`d - (l + 1)`, and let {lean}`b`
+be an asymptotic sum of the terms $`q_j` of the formal left parametrix of
+$`1 - r (p + a_0 + a_1 + \cdots)`, a weakly parameter-dependent symbol of frequency order $`0`. For
+every $`K \ge 1` and every symbol {lean}`e` of order $`d - K` there are weakly parameter-dependent
+symbols $`\rho` of frequency order $`-K` and $`\sigma` of frequency order $`d - K` such that at
+every parameter $`r \in R` the first {lean}`K` composition terms of $`b(r)` with any symbol $`c`
+with coefficient $`1 - r (p + a_0 + \cdots + a_{K-2} + e)` add up to
 
-`∑_{k < K} sharpTerm b(r) c k = 1 + ρ(r) + r σ(r)`. -/
+$`\sum_{k < K} \operatorname{sharpTerm}(b(r), c, k) = 1 + \rho(r) + r \sigma(r)`. -/
 theorem
   exists_sum_coefficient_sharpTerm_eq_add_of_isAsymptoticSum_expansionLeftNormalizedResolventTerms
     {b : WeakParameterSymbol n R V V d (-((0 : ℕ) : ℝ))}

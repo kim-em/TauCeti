@@ -11,120 +11,135 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.BoundedSuppor
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Differential
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.SmulLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seeley's cut-off symbol of a Laplace-type operator minus a spectral parameter
 
-Let `P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator of order `2` on `ℝⁿ` of Laplace type:
-its principal symbol is `q(x, ξ) • id` with `q` real and `q(x, ξ) ≥ μ ‖ξ‖²`, `μ > 0`. Seeley's
-construction of the complex powers `P ^ (-σ)` integrates a parametrix of the resolvent
-`(P - z)⁻¹` along the negative real axis (`TauCeti.ParameterSymbol.balakrishnanIntegral`), so it
-needs the leading symbol `q(x, ξ) - z` to be elliptic with parameter
-(`TauCeti.ParameterSymbol.IsElliptic`) on a set of spectral parameters containing the closed
-negative real axis, including `z = 0`. This
-fails at `(ξ, z) = (0, 0)`, where `q(x, ξ) - z` vanishes, and no symbol that is quasi-homogeneous
-of degree `2` under `(ξ, z) ↦ (t ξ, t² z)` can avoid it. The remedy is to modify the leading symbol
-near the origin, jointly in the frequency and the spectral parameter.
+Let $`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator of order $`2` on
+$`\mathbb{R}^n` of Laplace type: its principal symbol is $`q(x, \xi) \cdot id` with $`q` real and
+$`q(x, \xi) \ge \mu \|\xi\|^2`, $`\mu > 0`. Seeley's construction of the complex powers
+$`P^{-\sigma}` integrates a parametrix of the resolvent $`(P - z)^{-1}` along the negative real axis
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`), so it needs the leading symbol
+$`q(x, \xi) - z` to be elliptic with parameter ({name}`TauCeti.ParameterSymbol.IsElliptic`) on a set
+of spectral parameters containing the closed negative real axis, including $`z = 0`. This fails at
+$`(\xi, z) = (0, 0)`, where $`q(x, \xi) - z` vanishes, and no symbol that is quasi-homogeneous of
+degree $`2` under $`(\xi, z) \mapsto (t \xi, t^2 z)` can avoid it. The remedy is to modify the
+leading symbol near the origin, jointly in the frequency and the spectral parameter.
 
-The modification is the *cutoff at the origin* `TauCeti.ParameterSymbol.originCutoff`, the symbol
-`ψ(ξ, z) • id` for a smooth `ψ` with values in `[0, 1]`, equal to `1` where `‖ξ‖ ≤ 1` and `‖z‖ ≤ 1`
-and to `0` where `‖ξ‖ ≥ 2` or `‖z‖ ≥ 2`. Its support is bounded in `(ξ, z)`, and such symbols are
-smoothing (`TauCeti.ParameterSymbol.isSmoothing_ofBoundedSupport`): they have every order, because
-the weight `1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` is bounded on their support. The corrected leading symbol
+The modification is the _cutoff at the origin_ {forward}`TauCeti.ParameterSymbol.originCutoff`, the
+symbol $`\psi(\xi, z) \cdot id` for a smooth $`\psi` with values in $`[0, 1]`, equal to $`1` where
+$`\|\xi\| \le 1` and $`\|z\| \le 1` and to $`0` where $`\|\xi\| \ge 2` or $`\|z\| \ge 2`. Its
+support is bounded in $`(\xi, z)`, and such symbols are smoothing
+({name}`TauCeti.ParameterSymbol.isSmoothing_ofBoundedSupport`): they have every order, because the
+weight $`1 + \|\xi\| + \|z\|^{1 / 2}` is bounded on their support. The corrected leading symbol
 
-`a₀((x, ξ), z) = q(x, ξ) - z + ψ(ξ, z)`
+$`a_0((x, \xi), z) = q(x, \xi) - z + \psi(\xi, z)`
 
 has the following properties.
 
 * It is elliptic with parameter on every open set of spectral parameters in a half plane
-  `Re z ≤ r₀` with `r₀ ≤ min (1 / 8) (μ / 4)`
-  (`TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff`). For
-  `0 < r₀ ≤ min (1 / 8) (μ / 4)` such a half plane contains a neighbourhood of the closed negative
-  real axis.
-* It is quasi-homogeneous of degree `2` above the radius `2`, since `ψ` vanishes there (the
-  theorem `isQuasiHomogeneousAbove_sub_spectralParameter_add_originCutoff` in the namespace
-  `TauCeti.ParameterSymbol.IsQuasiHomogeneous`). Along the negative real axis it is
-  `q(x, ξ) + t` at such frequencies.
-* Hence the Balakrishnan integral of its inverse is the power `q(x, ξ) ^ (-σ)` at frequencies
-  `‖ξ‖ ≥ 2`, for `0 < σ < 1` (the theorem
-  `coefficient_balakrishnanIntegral_inverse_sub_spectralParameter_add_originCutoff` in the
-  namespace `TauCeti.ParameterSymbol`): this is the principal symbol `σ(P) ^ (-σ)` of the negative
-  power.
+  $`\operatorname{Re} z \le r_0` with $`r_0 \le \min (1 / 8) (\mu / 4)`
+  ({forward}`TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff`). For
+  $`0 < r_0 \le \min (1 / 8) (\mu / 4)` such a half plane contains a neighbourhood of the closed
+  negative real axis.
+* It is quasi-homogeneous of degree $`2` above the radius $`2`, since $`\psi` vanishes there (the
+  theorem
+  {forward (full := TauCeti.ParameterSymbol.IsQuasiHomogeneous.isQuasiHomogeneousAbove_sub_spectralParameter_add_originCutoff)}`isQuasiHomogeneousAbove_sub_spectralParameter_add_originCutoff`
+  in the namespace {name}`TauCeti.ParameterSymbol.IsQuasiHomogeneous`). Along the negative real axis
+  it is $`q(x, \xi) + t` at such frequencies.
+* Hence the Balakrishnan integral of its inverse is the power $`q(x, \xi)^{-\sigma}` at frequencies
+  $`\|\xi\| \ge 2`, for $`0 < \sigma < 1` (the theorem
+  {forward (full := TauCeti.ParameterSymbol.coefficient_balakrishnanIntegral_inverse_sub_spectralParameter_add_originCutoff)}`coefficient_balakrishnanIntegral_inverse_sub_spectralParameter_add_originCutoff`
+  in the namespace {name}`TauCeti.ParameterSymbol`): this is the principal symbol
+  $`\sigma(P)^{-\sigma}` of the negative power.
 
-For a differential operator of Laplace type the symbol of `P - z` is then the sum
-`a₀ + a₁ + a₂ - ψ` (`TauCeti.ParameterSymbol.ofDifferentialSymbol_sub_spectralParameter_eq`), where
-`a₁` and `a₂` are the symbols of the summands of orders `1` and `0`, quasi-homogeneous of degrees
-`1` and `0` (`TauCeti.ParameterSymbol.isQuasiHomogeneous_ofDifferentialSymbol`), and the remainder
-`ψ` is smoothing. This is the cut-off expansion of `P - z` from which Seeley's resolvent parametrix
-is built: its leading term is elliptic with parameter on a neighbourhood of the negative real axis,
-and every term is quasi-homogeneous at large frequencies. The sequence `(a₀, a₁, a₂, 0, 0, …)` is
-`TauCeti.ParameterSymbol.cutoffExpansion`.
+For a differential operator of Laplace type the symbol of $`P - z` is then the sum
+$`a_0 + a_1 + a_2 - \psi`
+({forward}`TauCeti.ParameterSymbol.ofDifferentialSymbol_sub_spectralParameter_eq`), where $`a_1` and
+$`a_2` are the symbols of the summands of orders $`1` and $`0`, quasi-homogeneous of degrees $`1`
+and $`0` ({name}`TauCeti.ParameterSymbol.isQuasiHomogeneous_ofDifferentialSymbol`), and the
+remainder $`\psi` is smoothing. This is the cut-off expansion of $`P - z` from which Seeley's
+resolvent parametrix is built: its leading term is elliptic with parameter on a neighbourhood of the
+negative real axis, and every term is quasi-homogeneous at large frequencies. The sequence
+$`(a_0, a_1, a_2, 0, 0, \ldots)` is {forward}`TauCeti.ParameterSymbol.cutoffExpansion`.
 
-**Seeley's resolvent parametrix.** The formal right inverse `q₀, q₁, …` of the cut-off expansion
-(`TauCeti.ParameterSymbol.expansionRightInverseTerms`), with `qⱼ` of order `-2 - j`, gives
-Seeley's resolvent parametrix of `P - z` on all of `Λ`, including `z = 0`:
+*Seeley's resolvent parametrix.* The formal right inverse $`q_0, q_1, \ldots` of the cut-off
+expansion ({name}`TauCeti.ParameterSymbol.expansionRightInverseTerms`), with $`q_j` of order
+$`-2 - j`, gives Seeley's resolvent parametrix of $`P - z` on all of $`\Lambda`, including $`z = 0`:
 
-* its truncations `Bₙ = ∑_{j < N} qⱼ` invert the symbol of `P - z` from the right up to order `-N`,
-  `∑_{k < 3} sharpTerm (p - z) Bₙ k = 1 + rₙ`
-  (`exists_sum_coefficient_sharpTerm_expansionRightParametrix_cutoffExpansion_eq_add` in the
-  namespace `TauCeti.ParameterSymbol`), because `ψ` only contributes terms of arbitrarily low
-  order and the composition expansion with the polynomial `p - z` on the left stops after three
-  terms;
-* for `0 < σ < 1` there is an asymptotic sum `B ∼ ∑ⱼ qⱼ` whose Balakrishnan integral
-  `(sin (π σ) / π) ∫₀^∞ t ^ (-σ) B(-t) dt`, Seeley's candidate symbol for `P ^ (-σ)`, is a
-  classical symbol of order `-2 σ` whose principal symbol is `q(x, ξ) ^ (-σ) • id` at frequencies
-  `‖ξ‖ > 2`
-  (`TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`);
-* this classical symbol `c` describes the Balakrishnan integrals of all the truncations: for every
-  `N`, the integral of `Bₙ` is `c` up to a symbol of order `-N - 2 σ`, and the principal symbol of
-  `c` is `q(x, ξ) ^ (-σ) • id` at every nonzero frequency, both being homogeneous of degree `-2 σ`
-  (`exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub` in the
-  namespace `TauCeti.ParameterSymbol`). So the integral of `Bₙ` is classical of order `-2 σ` with
-  principal symbol `q ^ (-σ) • id` up to order `-N - 2 σ`, with the same `c` for every `N`;
-* the same holds for the truncations `ψ Bₙ` cut off by a smooth function `ψ` of the position, with
-  the classical symbol `ψ c`, of principal symbol `ψ(x) q(x, ξ) ^ (-σ) • id`, and remainders
-  vanishing where `ψ = 0`
-  (`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub` in the namespace
-  `TauCeti.ParameterSymbol`). These are the symbols of the negative powers in a chart.
+* its truncations $`B_n = \sum_{j < N} q_j` invert the symbol of $`P - z` from the right up to order
+  $`-N`, $`\sum_{k < 3} \operatorname{sharpTerm}(p - z, B_n, k) = 1 + r_n`
+  ({name}`TauCeti.ParameterSymbol.sharpTerm`)
+  ({forward (full := TauCeti.ParameterSymbol.exists_sum_coefficient_sharpTerm_expansionRightParametrix_cutoffExpansion_eq_add)}`exists_sum_coefficient_sharpTerm_expansionRightParametrix_cutoffExpansion_eq_add`
+  in the namespace {name}`TauCeti.ParameterSymbol`), because $`\psi` only contributes terms of
+  arbitrarily low order and the composition expansion with the polynomial $`p - z` on the left stops
+  after three terms;
+* for $`0 < \sigma < 1` there is an asymptotic sum $`B \sim \sum_j q_j` whose Balakrishnan integral
+  $`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B(-t) \, dt`, Seeley's candidate symbol
+  for $`P^{-\sigma}`, is a classical symbol of order $`-2 \sigma` whose principal symbol is
+  $`q(x, \xi)^{-\sigma} \cdot id` at frequencies $`\|\xi\| > 2`
+  ({forward}`TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`);
+* this classical symbol $`c` describes the Balakrishnan integrals of all the truncations: for every
+  $`N`, the integral of $`B_n` is $`c` up to a symbol of order $`-N - 2 \sigma`, and the principal
+  symbol of $`c` is $`q(x, \xi)^{-\sigma} \cdot id` at every nonzero frequency, both being
+  homogeneous of degree $`-2 \sigma`
+  ({forward (full := TauCeti.ParameterSymbol.exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub)}`exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub`
+  in the namespace {name}`TauCeti.ParameterSymbol`). So the integral of $`B_n` is classical of order
+  $`-2 \sigma` with principal symbol $`q^{-\sigma} \cdot id` up to order $`-N - 2 \sigma`, with the
+  same $`c` for every $`N`;
+* the same holds for the truncations $`\psi B_n` cut off by a smooth function $`\psi` of the
+  position, with the classical symbol $`\psi c`, of principal symbol
+  $`\psi(x) q(x, \xi)^{-\sigma} \cdot id`, and remainders vanishing where $`\psi = 0`
+  ({forward (full := TauCeti.ParameterSymbol.exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub)}`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub`
+  in the namespace {name}`TauCeti.ParameterSymbol`). These are the symbols of the negative powers in
+  a chart.
 
-The principal symbol `q(x, ξ) • id` is a positive scalar, so its powers need no functional
-calculus: the fibre `V` of the symbols is any complex Banach space, for instance `ℂ^ι` with its sup
-norm for the matrix-valued symbols of an operator on a vector bundle read in a frame.
+The principal symbol $`q(x, \xi) \cdot id` is a positive scalar, so its powers need no functional
+calculus: the fibre $`V` of the symbols is any complex Banach space, for instance
+$`\mathbb{C}^{\iota}` with its sup norm for the matrix-valued symbols of an operator on a vector
+bundle read in a frame.
 
-Comparing the quantization of this symbol with the spectral power of a realization of `P`, which
-needs the operator form of the parametrix identity with remainders bounded uniformly in `z`, is
+Comparing the quantization of this symbol with the spectral power of a realization of $`P`, which
+needs the operator form of the parametrix identity with remainders bounded uniformly in $`z`, is
 not done here.
 
 ## Main declarations
 
-* `TauCeti.ParameterSymbol.originCutoff`: the cutoff `ψ(ξ, z) • id` at the origin.
-* `TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff`,
-  `TauCeti.ParameterSymbol.isElliptic_ofDifferentialSymbol_sub_spectralParameter_add_originCutoff`:
+* {forward}`TauCeti.ParameterSymbol.originCutoff`: the cutoff $`\psi(\xi, z) \cdot id` at the
+  origin.
+* {forward}`TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff`,
+  {forward}`TauCeti.ParameterSymbol.isElliptic_ofDifferentialSymbol_sub_spectralParameter_add_originCutoff`:
   the corrected leading symbol of an operator of Laplace type is elliptic with parameter on half
-  planes `Re z ≤ r₀`.
-* `coefficient_balakrishnanIntegral_inverse_sub_spectralParameter_add_originCutoff`: the
-  Balakrishnan integral of its inverse is `q(x, ξ) ^ (-σ)` at large frequencies.
-* `TauCeti.ParameterSymbol.cutoffExpansion`: the cut-off expansion `(a₀, a₁, a₂, 0, …)` of `P - z`,
-  with `TauCeti.ParameterSymbol.sum_coefficient_cutoffExpansion`,
-  `TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero` and
-  `TauCeti.ParameterSymbol.isQuasiHomogeneousAbove_cutoffExpansion`.
-* `exists_sum_coefficient_sharpTerm_expansionRightParametrix_cutoffExpansion_eq_add` (namespace
-  `TauCeti.ParameterSymbol`): the truncated Seeley parametrix inverts `P - z` up to order `-N`.
-* `TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`: some
-  asymptotic sum of Seeley's resolvent parametrix has a Balakrishnan integral which is classical of
-  order `-2 σ`, with principal symbol `q ^ (-σ) • id`.
-* `exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub` (namespace
-  `TauCeti.ParameterSymbol`): one classical symbol of order `-2 σ`, with principal symbol
-  `q ^ (-σ) • id` at every nonzero frequency, is the Balakrishnan integral of every truncation `Bₙ`
-  up to order `-N - 2 σ`.
-* `exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub` (namespace
-  `TauCeti.ParameterSymbol`): the same for the truncations `ψ Bₙ` cut off in the position.
+  planes $`\operatorname{Re} z \le r_0`.
+* {forward (full := TauCeti.ParameterSymbol.coefficient_balakrishnanIntegral_inverse_sub_spectralParameter_add_originCutoff)}`coefficient_balakrishnanIntegral_inverse_sub_spectralParameter_add_originCutoff`:
+  the Balakrishnan integral of its inverse is $`q(x, \xi)^{-\sigma}` at large frequencies.
+* {forward}`TauCeti.ParameterSymbol.cutoffExpansion`: the cut-off expansion
+  $`(a_0, a_1, a_2, 0, \ldots)` of $`P - z`, with
+  {forward}`TauCeti.ParameterSymbol.sum_coefficient_cutoffExpansion`,
+  {forward}`TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero` and
+  {forward}`TauCeti.ParameterSymbol.isQuasiHomogeneousAbove_cutoffExpansion`.
+* {forward (full := TauCeti.ParameterSymbol.exists_sum_coefficient_sharpTerm_expansionRightParametrix_cutoffExpansion_eq_add)}`exists_sum_coefficient_sharpTerm_expansionRightParametrix_cutoffExpansion_eq_add`
+  (namespace {name}`TauCeti.ParameterSymbol`): the truncated Seeley parametrix inverts $`P - z` up
+  to order $`-N`.
+* {forward}`TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`:
+  some asymptotic sum of Seeley's resolvent parametrix has a Balakrishnan integral which is
+  classical of order $`-2 \sigma`, with principal symbol $`q^{-\sigma} \cdot id`.
+* {forward (full := TauCeti.ParameterSymbol.exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub)}`exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub`
+  (namespace {name}`TauCeti.ParameterSymbol`): one classical symbol of order $`-2 \sigma`, with
+  principal symbol $`q^{-\sigma} \cdot id` at every nonzero frequency, is the Balakrishnan integral
+  of every truncation $`B_n` up to order $`-N - 2 \sigma`.
+* {forward (full := TauCeti.ParameterSymbol.exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub)}`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub`
+  (namespace {name}`TauCeti.ParameterSymbol`): the same for the truncations $`\psi B_n` cut off in
+  the position.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §§9–11.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §§9–11.
 -/
 
 public section
@@ -143,8 +158,8 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCom
 
 /-! ### The cutoff at the origin -/
 
-/-- The profile `1 - χ(ξ, z)` of the cutoff at the origin, for the default frequency cutoff `χ` on
-`ℝⁿ × ℂ` with its sup norm. -/
+/-- The profile $`1 - \chi(\xi, z)` of the cutoff at the origin, for the default frequency cutoff
+$`\chi` on $`\mathbb{R}^n \times \mathbb{C}` with its sup norm. -/
 private theorem contDiff_originProfile :
     ContDiff ℝ ∞ fun p : (CoordinateSpace n × CoordinateSpace n) × ℂ =>
       1 - (default : FrequencyCutoff (CoordinateSpace n × ℂ)) (p.1.2, p.2) :=
@@ -152,13 +167,15 @@ private theorem contDiff_originProfile :
     ((contDiff_snd.comp contDiff_fst).prodMk contDiff_snd))
 
 variable (V) in
-/-- **The cutoff at the origin** `ψ(ξ, z) • id`, a smoothing parameter-dependent symbol. The
-scalar `ψ = 1 - χ`, for the default frequency cutoff `χ` on `ℝⁿ × ℂ` with its sup norm, is smooth
-with values in `[0, 1]`; it is `1` where `‖ξ‖ ≤ 1` and `‖z‖ ≤ 1`
-(`TauCeti.ParameterSymbol.coefficient_originCutoff_of_norm_le_one`) and `0` where `‖ξ‖ ≥ 2` or
-`‖z‖ ≥ 2` (`TauCeti.ParameterSymbol.coefficient_originCutoff_of_two_le_norm`). Added to the symbol
-`q(x, ξ) - z` of an operator of Laplace type minus a spectral parameter, it makes it elliptic with
-parameter near `(ξ, z) = (0, 0)`. -/
+/-- *The cutoff at the origin* $`\psi(\xi, z) \cdot id`, a smoothing parameter-dependent symbol. The
+scalar $`\psi = 1 - \chi`, for the default frequency cutoff $`\chi` on
+$`\mathbb{R}^n \times \mathbb{C}` with its sup norm, is smooth with values in $`[0, 1]`; it is $`1`
+where $`\|\xi\| \le 1` and $`\|z\| \le 1`
+({forward}`TauCeti.ParameterSymbol.coefficient_originCutoff_of_norm_le_one`) and $`0` where
+$`\|\xi\| \ge 2` or $`\|z\| \ge 2`
+({forward}`TauCeti.ParameterSymbol.coefficient_originCutoff_of_two_le_norm`). Added to the symbol
+$`q(x, \xi) - z` of an operator of Laplace type minus a spectral parameter, it makes it elliptic
+with parameter near $`(\xi, z) = (0, 0)`. -/
 def originCutoff : ParameterSymbol n Λ V V m :=
   ofBoundedSupport
     (fun p => (((1 - (default : FrequencyCutoff (CoordinateSpace n × ℂ)) (p.1.2, p.2) : ℝ) :
@@ -175,7 +192,7 @@ theorem coefficient_originCutoff (x ξ : CoordinateSpace n) {z : ℂ} (hz : z �
         ContinuousLinearMap.id ℂ V) :=
   coefficient_ofBoundedSupport _ _ _ _ x ξ hz
 
-/-- The cutoff at the origin is the identity where `‖ξ‖ ≤ 1` and `‖z‖ ≤ 1`. -/
+/-- The cutoff at the origin is the identity where $`\|\xi\| \le 1` and $`\|z\| \le 1`. -/
 theorem coefficient_originCutoff_of_norm_le_one (x : CoordinateSpace n) {ξ : CoordinateSpace n}
     {z : ℂ} (hξ : ‖ξ‖ ≤ 1) (hz : ‖z‖ ≤ 1) (hzΛ : z ∈ Λ) :
     (originCutoff V : ParameterSymbol n Λ V V m).coefficient ((x, ξ), z) =
@@ -183,7 +200,7 @@ theorem coefficient_originCutoff_of_norm_le_one (x : CoordinateSpace n) {ξ : Co
   rw [coefficient_originCutoff x ξ hzΛ, FrequencyCutoff.apply_eq_zero_of_norm_le_one _
     (by rw [Prod.norm_def]; exact max_le hξ hz), sub_zero, Complex.ofReal_one, one_smul]
 
-/-- The cutoff at the origin vanishes where `‖ξ‖ ≥ 2` or `‖z‖ ≥ 2`. -/
+/-- The cutoff at the origin vanishes where $`\|\xi\| \ge 2` or $`\|z\| \ge 2`. -/
 theorem coefficient_originCutoff_of_two_le_norm (x : CoordinateSpace n) {ξ : CoordinateSpace n}
     {z : ℂ} (h : 2 ≤ ‖ξ‖ ∨ 2 ≤ ‖z‖) :
     (originCutoff V : ParameterSymbol n Λ V V m).coefficient ((x, ξ), z) = 0 := by
@@ -192,8 +209,8 @@ theorem coefficient_originCutoff_of_two_le_norm (x : CoordinateSpace n) {ξ : Co
       (by rw [Prod.norm_def]; exact le_max_iff.2 h), sub_self, Complex.ofReal_zero, zero_smul]
   · exact (originCutoff V).coefficient_of_notMem _ hz
 
-/-- The value of the cutoff at the origin is a multiple `s • id` with `0 ≤ s ≤ 1`, and `s = 1` where
-`‖ξ‖ ≤ 1` and `‖z‖ ≤ 1`. -/
+/-- The value of the cutoff at the origin is a multiple $`s \cdot id` with $`0 \le s \le 1`, and
+$`s = 1` where $`\|\xi\| \le 1` and $`\|z\| \le 1`. -/
 theorem exists_coefficient_originCutoff_eq_smul (x ξ : CoordinateSpace n) {z : ℂ} (hz : z ∈ Λ) :
     ∃ s : ℝ, 0 ≤ s ∧ s ≤ 1 ∧ (‖ξ‖ ≤ 1 → ‖z‖ ≤ 1 → s = 1) ∧
       (originCutoff V : ParameterSymbol n Λ V V m).coefficient ((x, ξ), z) =
@@ -206,8 +223,8 @@ theorem exists_coefficient_originCutoff_eq_smul (x ξ : CoordinateSpace n) {z : 
 theorem isSmoothing_originCutoff : (originCutoff V : ParameterSymbol n Λ V V m).IsSmoothing :=
   isSmoothing_ofBoundedSupport _ _ _ _
 
-/-- The cutoff at the origin vanishes at frequencies of norm at least `2`, so it is
-quasi-homogeneous of every degree above the radius `2`. -/
+/-- The cutoff at the origin vanishes at frequencies of norm at least $`2`, so it is
+quasi-homogeneous of every degree above the radius $`2`. -/
 theorem isQuasiHomogeneousAbove_originCutoff (μ : ℝ) :
     (originCutoff V : ParameterSymbol n Λ V V m).IsQuasiHomogeneousAbove μ 2 := by
   refine isQuasiHomogeneousAbove_iff.2 fun x ξ hξ z _ t ht _ => ?_
@@ -220,10 +237,11 @@ theorem isQuasiHomogeneousAbove_originCutoff (μ : ℝ) :
 /-! ### Parameter-ellipticity of the corrected leading symbol -/
 
 /-- The pointwise estimate behind
-`TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff`: for
-`q ≥ μ ‖ξ‖²`, a cutoff value `0 ≤ s` equal to `1` where `‖ξ‖ ≤ 1` and `‖z‖ ≤ 1`, and `z` in the
-half plane `Re z ≤ r₀` with `8 r₀ ≤ 1` and `4 r₀ ≤ μ`, the modulus of `q + s - z` is at
-least `κ w²` for `w = 1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` and `κ = (12 (1 + μ⁻¹ + (min 1 μ)⁻¹))⁻¹`. -/
+{forward}`TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff`: for
+$`q \ge \mu \|\xi\|^2`, a cutoff value $`0 \le s` equal to $`1` where $`\|\xi\| \le 1` and
+$`\|z\| \le 1`, and {lean}`z` in the half plane $`\operatorname{Re} z \le r_0` with $`8 r_0 \le 1`
+and $`4 r_0 \le \mu`, the modulus of $`q + s - z` is at least $`\kappa w^2` for
+$`w = 1 + \|\xi\| + \|z\|^{1 / 2}` and $`\kappa = (12 (1 + \mu^{-1} + (\min 1 \mu)^{-1}))^{-1}`. -/
 private theorem mul_parameterWeight_sq_le_norm_ofReal_add_sub {q s μ r₀ : ℝ} (hμ : 0 < μ)
     {ξ : CoordinateSpace n} {z : ℂ} (hq : μ * ‖ξ‖ ^ 2 ≤ q) (hs : 0 ≤ s)
     (hs1 : ‖ξ‖ ≤ 1 → ‖z‖ ≤ 1 → s = 1) (h₁ : 8 * r₀ ≤ 1) (h₂ : 4 * r₀ ≤ μ)
@@ -256,14 +274,14 @@ private theorem mul_parameterWeight_sq_le_norm_ofReal_add_sub {q s μ r₀ : ℝ
     _ = (q + s + ‖z‖) / 4 := by field_simp; ring
     _ ≤ _ := hlow
 
-/-- **Parameter-ellipticity of the corrected leading symbol.** Let `a` be a symbol of order `2`
-whose value is `q(x, ξ) • id` with `q` real and `q(x, ξ) ≥ μ ‖ξ‖²`, `μ > 0`, as the principal
-symbol of an operator of Laplace type. Then `a - z + ψ`, corrected by the cutoff at the origin
-`ψ` (`TauCeti.ParameterSymbol.originCutoff`), is elliptic with parameter on every open set `Λ` of
-spectral parameters in a half plane `Re z ≤ r₀` with `8 r₀ ≤ 1` and `4 r₀ ≤ μ`. For
-`r₀ > 0` such a half plane contains a neighbourhood of the closed negative real axis, `0`
-included, unlike the sectors of
-`TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter`. -/
+/-- *Parameter-ellipticity of the corrected leading symbol.* Let {lean}`a` be a symbol of order $`2`
+whose value is $`q(x, \xi) \cdot id` with {lean}`q` real and $`q(x, \xi) \ge \mu \|\xi\|^2`,
+$`\mu > 0`, as the principal symbol of an operator of Laplace type. Then $`a - z + \psi`, corrected
+by the cutoff at the origin $`\psi` ({name}`TauCeti.ParameterSymbol.originCutoff`), is elliptic with
+parameter on every open set {lean}`Λ` of spectral parameters in a half plane
+$`\operatorname{Re} z \le r_0` with $`8 r_0 \le 1` and $`4 r_0 \le \mu`. For $`r_0 > 0` such a half
+plane contains a neighbourhood of the closed negative real axis, $`0` included, unlike the sectors
+of {name}`TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter`. -/
 theorem isElliptic_sub_spectralParameter_add_originCutoff {a : ParameterSymbol n Λ V V 2}
     {q : CoordinateSpace n × CoordinateSpace n → ℝ} {μ r₀ : ℝ} (hμ : 0 < μ)
     (hq : ∀ x ξ, μ * ‖ξ‖ ^ 2 ≤ q (x, ξ))
@@ -289,12 +307,12 @@ theorem isElliptic_sub_spectralParameter_add_originCutoff {a : ParameterSymbol n
       (mul_parameterWeight_sq_le_norm_ofReal_add_sub hμ (hq x ξ) hs hs1 h₁ h₂ (hΛ z hz))
   exact ⟨fun x ξ z hz => (key x ξ hz).1, fun K _ => ⟨κ⁻¹, fun x _ ξ z hz => (key x ξ hz).2⟩⟩
 
-/-- **Parameter-ellipticity of Seeley's corrected leading symbol of an operator of Laplace
-type.** Let `P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator of order `2` with smooth
-coefficients whose principal symbol is `q(x, ξ) • id` with `q` real and `q(x, ξ) ≥ μ ‖ξ‖²`,
-`μ > 0`. Then the principal symbol minus `z`, corrected by the cutoff at the origin, is elliptic
-with parameter on every open set `Λ` of spectral parameters in a half plane `Re z ≤ r₀` with
-`8 r₀ ≤ 1` and `4 r₀ ≤ μ`. -/
+/-- *Parameter-ellipticity of Seeley's corrected leading symbol of an operator of Laplace type.* Let
+$`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator of order $`2` with smooth
+coefficients whose principal symbol is $`q(x, \xi) \cdot id` with {lean}`q` real and
+$`q(x, \xi) \ge \mu \|\xi\|^2`, $`\mu > 0`. Then the principal symbol minus $`z`, corrected by the
+cutoff at the origin, is elliptic with parameter on every open set {lean}`Λ` of spectral parameters
+in a half plane $`\operatorname{Re} z \le r_0` with $`8 r_0 \le 1` and $`4 r_0 \le \mu`. -/
 theorem isElliptic_ofDifferentialSymbol_sub_spectralParameter_add_originCutoff {ι : Type*}
     {k : ι → ℕ} (s : Finset ι) (v : ∀ i, Fin (k i) → CoordinateSpace n)
     (b : ι → CoordinateSpace n → V →L[ℂ] V) (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i))
@@ -312,8 +330,8 @@ theorem isElliptic_ofDifferentialSymbol_sub_spectralParameter_add_originCutoff {
 
 /-! ### Quasi-homogeneity and the cut-off expansion -/
 
-/-- If `a` is quasi-homogeneous of degree `2`, the corrected leading symbol `a - z + ψ` is
-quasi-homogeneous of degree `2` above the radius `2`, where the cutoff `ψ` at the origin
+/-- If {lean}`a` is quasi-homogeneous of degree $`2`, the corrected leading symbol $`a - z + \psi`
+is quasi-homogeneous of degree $`2` above the radius $`2`, where the cutoff $`\psi` at the origin
 vanishes. -/
 theorem IsQuasiHomogeneous.isQuasiHomogeneousAbove_sub_spectralParameter_add_originCutoff
     {a : ParameterSymbol n Λ V V 2} (ha : a.IsQuasiHomogeneous 2) :
@@ -321,8 +339,8 @@ theorem IsQuasiHomogeneous.isQuasiHomogeneousAbove_sub_spectralParameter_add_ori
   ((ha.sub isQuasiHomogeneous_spectralParameter).isQuasiHomogeneousAbove 2).add
     (isQuasiHomogeneousAbove_originCutoff 2)
 
-/-- At frequencies of norm at least `2` the cutoff at the origin vanishes, so the corrected leading
-symbol is `a - z` there. -/
+/-- At frequencies of norm at least $`2` the cutoff at the origin vanishes, so the corrected leading
+symbol is $`a - z` there. -/
 theorem coefficient_sub_spectralParameter_add_originCutoff_of_two_le_norm
     {a : ParameterSymbol n Λ V V 2} (x : CoordinateSpace n) {ξ : CoordinateSpace n}
     (hξ : 2 ≤ ‖ξ‖) {z : ℂ} (hz : z ∈ Λ) :
@@ -332,15 +350,15 @@ theorem coefficient_sub_spectralParameter_add_originCutoff_of_two_le_norm
     coefficient_spectralParameter x ξ hz, coefficient_originCutoff_of_two_le_norm x (.inl hξ),
     add_zero]
 
-/-- **The cut-off expansion of `P - z`.** For a differential operator `P` of order `2` with smooth
-coefficients, the symbol of `P - z` is `a₀ + a₁ + a₂ - ψ`, where `a₀` is the principal symbol
-minus `z` corrected by the cutoff `ψ` at the origin, and `a₁`, `a₂` are the symbols of the
-summands of orders `1` and `0`. The leading term `a₀` is elliptic with parameter near the
+/-- *The cut-off expansion of $`P - z`.* For a differential operator $`P` of order $`2` with smooth
+coefficients, the symbol of $`P - z` is $`a_0 + a_1 + a_2 - \psi`, where $`a_0` is the principal
+symbol minus $`z` corrected by the cutoff $`\psi` at the origin, and $`a_1`, $`a_2` are the symbols
+of the summands of orders $`1` and $`0`. The leading term $`a_0` is elliptic with parameter near the
 negative real axis for an operator of Laplace type
-(`TauCeti.ParameterSymbol.isElliptic_ofDifferentialSymbol_sub_spectralParameter_add_originCutoff`)
-and quasi-homogeneous of degree `2` above the radius `2`, `a₁` and `a₂` are quasi-homogeneous of
-degrees `1` and `0` (`TauCeti.ParameterSymbol.isQuasiHomogeneous_ofDifferentialSymbol`), and `ψ`
-is smoothing (`TauCeti.ParameterSymbol.isSmoothing_originCutoff`). -/
+({name}`TauCeti.ParameterSymbol.isElliptic_ofDifferentialSymbol_sub_spectralParameter_add_originCutoff`)
+and quasi-homogeneous of degree $`2` above the radius $`2`, $`a_1` and $`a_2` are quasi-homogeneous
+of degrees $`1` and $`0` ({name}`TauCeti.ParameterSymbol.isQuasiHomogeneous_ofDifferentialSymbol`),
+and $`\psi` is smoothing ({name}`TauCeti.ParameterSymbol.isSmoothing_originCutoff`). -/
 theorem ofDifferentialSymbol_sub_spectralParameter_eq {ι : Type*} {k : ι → ℕ} (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)
     (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ 2) :
@@ -371,15 +389,16 @@ namespace ParameterSymbol
 variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V : Type*} [NormedAddCommGroup V]
   [NormedSpace ℂ V] [CompleteSpace V] {σ : ℝ}
 
-/-- **The principal symbol of a negative power of an operator of Laplace type.** Let `a` be a
-symbol of order `2` whose corrected leading symbol `a - z + ψ` is elliptic with parameter on a set
-`Λ` of spectral parameters containing the closed negative real axis, as
-`TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff` provides when the
-values of `a` are `q(x, ξ) • id` with `q(x, ξ) ≥ μ ‖ξ‖²`. Let `0 < σ < 1` (the hypothesis
-`-2 - 2 σ + 2 < 0`). At a frequency `‖ξ‖ ≥ 2` where `a((x, ξ), z) = q • id` with `q > 0`, the
-Balakrishnan integral of the inverse of `a - z + ψ` is the power `q ^ (-σ)`. For the principal
-symbol of an operator `P` of Laplace type this is the principal symbol `σ(P)(x, ξ) ^ (-σ)` of
-`P ^ (-σ)`, homogeneous of degree `-2 σ`. -/
+/-- *The principal symbol of a negative power of an operator of Laplace type.* Let {lean}`a` be a
+symbol of order $`2` whose corrected leading symbol $`a - z + \psi` is elliptic with parameter on a
+set {lean}`Λ` of spectral parameters containing the closed negative real axis, as
+{name}`TauCeti.ParameterSymbol.isElliptic_sub_spectralParameter_add_originCutoff` provides when the
+values of {lean}`a` are $`q(x, \xi) \cdot id` with $`q(x, \xi) \ge \mu \|\xi\|^2`. Let
+$`0 < \sigma < 1` (the hypothesis $`-2 - 2 \sigma + 2 < 0`). At a frequency $`\|\xi\| \ge 2` where
+$`a((x, \xi), z) = q \cdot id` with $`q > 0`, the Balakrishnan integral of the inverse of
+$`a - z + \psi` is the power $`q^{-\sigma}`. For the principal symbol of an operator $`P` of Laplace
+type this is the principal symbol $`\sigma(P)(x, \xi)^{-\sigma}` of $`P^{-\sigma}`, homogeneous of
+degree $`-2 \sigma`. -/
 theorem coefficient_balakrishnanIntegral_inverse_sub_spectralParameter_add_originCutoff
     (hΛ : ∀ t : ℝ, t ≤ 0 → (t : ℂ) ∈ Λ) (hσ : σ < 1) (hm : -2 - 2 * σ + 2 < 0)
     {a : ParameterSymbol n Λ V V 2} (h : (a - spectralParameter V + originCutoff V).IsElliptic)
@@ -408,15 +427,17 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V : Type*} [NormedAddCommG
   (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)
   (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ 2)
 
-/-- **The cut-off expansion of `P - z`.** For a differential operator `P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}`
-of order at most `2`, the sequence `(a₀, a₁, a₂, 0, 0, …)` of parameter-dependent symbols of
-orders `2 - j`. Here `a₀ = p₂ - z + ψ` is the principal symbol minus `z`, corrected by the cutoff
-at the origin `ψ` (`TauCeti.ParameterSymbol.originCutoff`), and `a₁`, `a₂` are the symbols of the
-summands of orders `1` and `0`. Its terms add up to the symbol of `P - z` plus `ψ`
-(`TauCeti.ParameterSymbol.sum_coefficient_cutoffExpansion`). For an operator of Laplace type its
-leading term is elliptic with parameter on a neighbourhood of the closed negative real axis
-(`TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero`), and every term is quasi-homogeneous
-above the radius `2` (`TauCeti.ParameterSymbol.isQuasiHomogeneousAbove_cutoffExpansion`). -/
+/-- *The cut-off expansion of $`P - z`.* For a differential operator
+$`P = \sum_{i \in s} b_i(x) \partial^{v_i}` of order at most $`2`, the sequence
+$`(a_0, a_1, a_2, 0, 0, \ldots)` of parameter-dependent symbols of orders $`2 - j`. Here
+$`a_0 = p_2 - z + \psi` is the principal symbol minus $`z`, corrected by the cutoff at the origin
+$`\psi` ({name}`TauCeti.ParameterSymbol.originCutoff`), and $`a_1`, $`a_2` are the symbols of the
+summands of orders $`1` and $`0`. Its terms add up to the symbol of $`P - z` plus $`\psi`
+({forward}`TauCeti.ParameterSymbol.sum_coefficient_cutoffExpansion`). For an operator of Laplace
+type its leading term is elliptic with parameter on a neighbourhood of the closed negative real axis
+({forward}`TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero`), and every term is
+quasi-homogeneous above the radius $`2`
+({forward}`TauCeti.ParameterSymbol.isQuasiHomogeneousAbove_cutoffExpansion`). -/
 def cutoffExpansion : (j : ℕ) → ParameterSymbol n Λ V V (2 - j)
   | 0 => inclusion (by simp) (ofDifferentialSymbol 2 {i ∈ s | k i = 2} v b
       (fun i hi => hb i (Finset.mem_filter.1 hi).1) (fun i hi => hk i (Finset.mem_filter.1 hi).1) -
@@ -455,15 +476,15 @@ theorem coefficient_cutoffExpansion_two :
 theorem cutoffExpansion_add_three (j : ℕ) : cutoffExpansion (Λ := Λ) s v b hb hk (j + 3) = 0 := by
   simp [cutoffExpansion]
 
-/-- The terms `a_j` of the cut-off expansion with `j ≥ 3` vanish. -/
+/-- The terms $`a_j` of the cut-off expansion with $`j \ge 3` vanish. -/
 theorem coefficient_cutoffExpansion_of_three_le {j : ℕ} (hj : 3 ≤ j) :
     (cutoffExpansion (Λ := Λ) s v b hb hk j).coefficient = 0 := by
   obtain ⟨j, rfl⟩ : ∃ j', j = j' + 3 := ⟨j - 3, by omega⟩
   simp
 
-/-- **The cut-off expansion adds up to `P - z` plus the cutoff.** For `N ≥ 3`, the first `N` terms
-of the cut-off expansion of `P - z` add up to the symbol of `P - z` plus the cutoff at the origin,
-taken at any order `m'`. -/
+/-- *The cut-off expansion adds up to $`P - z` plus the cutoff.* For $`N \ge 3`, the first {lean}`N`
+terms of the cut-off expansion of $`P - z` add up to the symbol of $`P - z` plus the cutoff at the
+origin, taken at any order {lean}`m'`. -/
 theorem sum_coefficient_cutoffExpansion {m' : ℝ} {N : ℕ} (hN : 3 ≤ N) :
     ∑ j ∈ Finset.range N, (cutoffExpansion (Λ := Λ) s v b hb hk j).coefficient =
       (ofDifferentialSymbol 2 s v b hb hk - spectralParameter V :
@@ -485,10 +506,11 @@ theorem sum_coefficient_cutoffExpansion {m' : ℝ} {N : ℕ} (hN : 3 ≤ N) :
   · have hz' : ((x, ξ), z).2 ∉ Λ := hz
     simp [Finset.sum_apply, coefficient_of_notMem _ _ hz']
 
-/-- **Parameter-ellipticity of the leading term of the cut-off expansion.** For an operator of
-Laplace type, whose principal symbol is `q(x, ξ) • id` with `q` real and `q(x, ξ) ≥ μ ‖ξ‖²`,
-`μ > 0`, the leading term of the cut-off expansion of `P - z` is elliptic with parameter on every
-open set `Λ` of spectral parameters in a half plane `Re z ≤ r₀` with `8 r₀ ≤ 1` and `4 r₀ ≤ μ`. -/
+/-- *Parameter-ellipticity of the leading term of the cut-off expansion.* For an operator of Laplace
+type, whose principal symbol is $`q(x, \xi) \cdot id` with {lean}`q` real and
+$`q(x, \xi) \ge \mu \|\xi\|^2`, $`\mu > 0`, the leading term of the cut-off expansion of $`P - z` is
+elliptic with parameter on every open set {lean}`Λ` of spectral parameters in a half plane
+$`\operatorname{Re} z \le r_0` with $`8 r_0 \le 1` and $`4 r_0 \le \mu`. -/
 theorem isElliptic_cutoffExpansion_zero {q : CoordinateSpace n × CoordinateSpace n → ℝ}
     {μ r₀ : ℝ} (hμ : 0 < μ) (hq : ∀ x ξ, μ * ‖ξ‖ ^ 2 ≤ q (x, ξ))
     (hprin : ∀ x ξ, differentialSymbol {i ∈ s | k i = 2} v b (x, ξ) =
@@ -500,8 +522,8 @@ theorem isElliptic_cutoffExpansion_zero {q : CoordinateSpace n × CoordinateSpac
   exact ⟨fun x ξ z hz => by simpa using h.isInvertible x ξ z hz,
     fun K hK => (h.exists_bound K hK).imp fun C hC x hx ξ z hz => by simpa using hC x hx ξ z hz⟩
 
-/-- **Quasi-homogeneity of the cut-off expansion.** The term `a_j` of the cut-off expansion of
-`P - z` is quasi-homogeneous of degree `2 - j` above the radius `2`, where the cutoff at the
+/-- *Quasi-homogeneity of the cut-off expansion.* The term $`a_j` of the cut-off expansion of
+$`P - z` is quasi-homogeneous of degree $`2 - j` above the radius $`2`, where the cutoff at the
 origin vanishes. -/
 theorem isQuasiHomogeneousAbove_cutoffExpansion (j : ℕ) :
     (cutoffExpansion (Λ := Λ) s v b hb hk j).IsQuasiHomogeneousAbove (2 - j) 2 := by
@@ -529,8 +551,8 @@ theorem isQuasiHomogeneousAbove_cutoffExpansion (j : ℕ) :
 variable [CompleteSpace V]
 
 omit [CompleteSpace V] in
-/-- The composition terms of the symbol of `P - z` with a symbol `B` are those of the first
-`M ≥ 3` terms of the cut-off expansion, minus those of the cutoff at the origin. -/
+/-- The composition terms of the symbol of $`P - z` with a symbol {lean}`B` are those of the first
+$`M \ge 3` terms of the cut-off expansion, minus those of the cutoff at the origin. -/
 private theorem coefficient_sharpTerm_sub_spectralParameter_eq_sum_sub {M : ℕ} (hM : 3 ≤ M)
     {m' μ : ℝ} (B : ParameterSymbol n Λ V V μ) (j : ℕ) :
     ((ofDifferentialSymbol 2 s v b hb hk - spectralParameter V :
@@ -550,18 +572,19 @@ private theorem coefficient_sharpTerm_sub_spectralParameter_eq_sum_sub {M : ℕ}
       (cutoffExpansion s v b hb hk) (by simp [E, coefficient_sum])]
   simp
 
-/-- **Seeley's resolvent parametrix of `P - z`.** Let `P` be a differential operator of order at
-most `2` whose cut-off expansion has a leading term elliptic with parameter, as for an operator
-of Laplace type on a neighbourhood of the closed negative real axis
-(`TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero`), and let `N : ℕ`. The sum
-`Bₙ = ∑_{j < N} qⱼ` of the first `N` terms of the formal right inverse of the cut-off expansion
-inverts the symbol of `P - z` from the right up to order `-N`: the three composition terms of the
-symbol of `P - z` with `Bₙ` add up to the identity plus a parameter-dependent symbol `r` of order
-`-N`. Since the symbol of `P - z` is polynomial of degree `2` in the frequency, these are all its
-composition terms with `Bₙ`. Unlike the truncated parametrix of the symbol of `P - z` itself
-(`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`), this holds at every
-spectral parameter of `Λ`, including `z = 0`, where the symbol of `P - z` is not elliptic with
-parameter: the cutoff at the origin only adds smoothing terms. -/
+/-- *Seeley's resolvent parametrix of $`P - z`.* Let $`P` be a differential operator of order at
+most $`2` whose cut-off expansion has a leading term elliptic with parameter, as for an operator of
+Laplace type on a neighbourhood of the closed negative real axis
+({name}`TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero`), and let $`N : \mathbb{N}`. The
+sum $`B_n = \sum_{j < N} q_j` of the first {lean}`N` terms of the formal right inverse of the
+cut-off expansion inverts the symbol of $`P - z` from the right up to order $`-N`: the three
+composition terms of the symbol of $`P - z` with $`B_n` add up to the identity plus a
+parameter-dependent symbol $`r` of order $`-N`. Since the symbol of $`P - z` is polynomial of degree
+$`2` in the frequency, these are all its composition terms with $`B_n`. Unlike the truncated
+parametrix of the symbol of $`P - z` itself
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.OperatorParametrix")}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`),
+this holds at every spectral parameter of {lean}`Λ`, including $`z = 0`, where the symbol of
+$`P - z` is not elliptic with parameter: the cutoff at the origin only adds smoothing terms. -/
 theorem exists_sum_coefficient_sharpTerm_expansionRightParametrix_cutoffExpansion_eq_add
     (he : (cutoffExpansion (Λ := Λ) s v b hb hk 0).IsElliptic) (N : ℕ) :
     ∃ r : ParameterSymbol n Λ V V (-(N : ℝ)), ∀ (x ξ : CoordinateSpace n) {z : ℂ}, z ∈ Λ →
@@ -614,16 +637,18 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V : Type*} [NormedAddCommG
   (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)
   (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ 2) {σ : ℝ}
 
-/-- **Seeley's symbol of a negative power of an operator of Laplace type is classical.** Let `P`
-be a differential operator of order at most `2` whose principal symbol is `q(x, ξ) • id` with `q`
-real and positive at nonzero frequencies, and whose cut-off expansion has a leading term elliptic
-with parameter on a set `Λ` of spectral parameters containing the closed negative real axis, as
-for an operator of Laplace type (`TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero`). Let
-`0 < σ < 1` (the hypothesis `-2 - 2 σ + 2 < 0`). Then there are an asymptotic sum `B` of the
-formal right inverse of the cut-off expansion of `P - z` (Seeley's resolvent symbol) and a
-classical symbol `c` of order `-2 σ` equal to the Balakrishnan integral
-`(sin (π σ) / π) ∫₀^∞ t ^ (-σ) B(-t) dt` of `B`. This `c` is Seeley's candidate symbol for
-`P ^ (-σ)`, with principal symbol `q(x, ξ) ^ (-σ) • id` at frequencies `‖ξ‖ > 2`. -/
+/-- *Seeley's symbol of a negative power of an operator of Laplace type is classical.* Let $`P` be a
+differential operator of order at most $`2` whose principal symbol is $`q(x, \xi) \cdot id` with
+{lean}`q` real and positive at nonzero frequencies, and whose cut-off expansion has a leading term
+elliptic with parameter on a set {lean}`Λ` of spectral parameters containing the closed negative
+real axis, as for an operator of Laplace type
+({name}`TauCeti.ParameterSymbol.isElliptic_cutoffExpansion_zero`). Let $`0 < \sigma < 1` (the
+hypothesis $`-2 - 2 \sigma + 2 < 0`). Then there are an asymptotic sum $`B` of the formal right
+inverse of the cut-off expansion of $`P - z` (Seeley's resolvent symbol) and a classical symbol $`c`
+of order $`-2 \sigma` equal to the Balakrishnan integral
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B(-t) \, dt` of $`B`. This $`c` is Seeley's
+candidate symbol for $`P^{-\sigma}`, with principal symbol $`q(x, \xi)^{-\sigma} \cdot id` at
+frequencies $`\|\xi\| > 2`. -/
 theorem exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion
     (hΛ : ∀ t : ℝ, t ≤ 0 → (t : ℂ) ∈ Λ) (hσ : σ < 1) (hm : -2 - 2 * σ + 2 < 0)
     (he : (cutoffExpansion (Λ := Λ) s v b hb hk 0).IsElliptic)
@@ -654,9 +679,10 @@ theorem exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion
     Complex.coe_smul, add_smul]
 
 omit [CompleteSpace V] in
-/-- The principal symbol `q(x, ξ) • id` of an operator of order `2` is homogeneous of degree `2` in
-the frequency, so a homogeneous term of degree `-2 σ` equal to `q(x, ξ) ^ (-σ) • id` at the
-frequencies `‖ξ‖ > 2` is equal to it at every nonzero frequency. -/
+/-- The principal symbol $`q(x, \xi) \cdot id` of an operator of order $`2` is homogeneous of degree
+$`2` in the frequency, so a homogeneous term of degree $`-2 \sigma` equal to
+$`q(x, \xi)^{-\sigma} \cdot id` at the frequencies $`\|\xi\| > 2` is equal to it at every nonzero
+frequency. -/
 private theorem coefficient_eq_rpow_smul_of_two_lt_norm
     {q : CoordinateSpace n × CoordinateSpace n → ℝ} (hq : ∀ x ξ, ξ ≠ 0 → 0 < q (x, ξ))
     (hprin : ∀ x ξ, differentialSymbol {i ∈ s | k i = 2} v b (x, ξ) =
@@ -695,15 +721,16 @@ private theorem coefficient_eq_rpow_smul_of_two_lt_norm
   have hne : t ^ (-2 - 2 * σ + 2) ≠ 0 := (Real.rpow_pos_of_pos ht _).ne'
   simpa [inv_smul_smul₀ hne] using (congrArg (fun A ↦ (t ^ (-2 - 2 * σ + 2))⁻¹ • A) h).symm
 
-/-- **The Balakrishnan integrals of Seeley's truncated parametrices are classical up to any
-order.** In the setting of
-`TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`, there is a
-classical symbol `c` of order `-2 σ`, with principal symbol `q(x, ξ) ^ (-σ) • id` at every nonzero
-frequency, such that for every `N` the Balakrishnan integral
-`(sin (π σ) / π) ∫₀^∞ t ^ (-σ) Bₙ(-t) dt` of the sum `Bₙ` of the first `N` terms of Seeley's
-resolvent parametrix of `P - z` (`TauCeti.ParameterSymbol.expansionRightParametrix` of
-`TauCeti.ParameterSymbol.cutoffExpansion`) is `c` up to a symbol of order `-N - 2 σ`, the same `c`
-serving every `N`. -/
+/-- *The Balakrishnan integrals of Seeley's truncated parametrices are classical up to any order.*
+In the setting of
+{name}`TauCeti.ParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_cutoffExpansion`, there
+is a classical symbol $`c` of order $`-2 \sigma`, with principal symbol
+$`q(x, \xi)^{-\sigma} \cdot id` at every nonzero frequency, such that for every $`N` the
+Balakrishnan integral $`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B_n(-t) \, dt` of the
+sum $`B_n` of the first $`N` terms of Seeley's resolvent parametrix of $`P - z`
+({name}`TauCeti.ParameterSymbol.expansionRightParametrix` of
+{name}`TauCeti.ParameterSymbol.cutoffExpansion`) is $`c` up to a symbol of order $`-N - 2 \sigma`,
+the same $`c` serving every $`N`. -/
 theorem exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub
     (hΛ : ∀ t : ℝ, t ≤ 0 → (t : ℂ) ∈ Λ) (hσ : σ < 1) (hm : -2 - 2 * σ + 2 < 0)
     (he : (cutoffExpansion (Λ := Λ) s v b hb hk 0).IsElliptic)
@@ -732,15 +759,16 @@ theorem exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParamet
   exact ⟨d, by rw [hBN, hd, hc]⟩
 
 
-/-- **Seeley's symbols of the negative powers, cut off in the position.** In the setting of
-`exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub` (namespace
-`TauCeti.ParameterSymbol`), let `ψ` be a smooth real function of the position. There is a classical
-symbol `c` of order `-2 σ`, vanishing at the positions where `ψ = 0`, with principal symbol
-`ψ(x) q(x, ξ) ^ (-σ) • id` at every nonzero frequency, such that for every `N` the Balakrishnan
-integral of `ψ Bₙ`, `ψ` times the sum of the first `N` terms of Seeley's resolvent parametrix of
-`P - z`, is `c` minus a symbol of order `-N - 2 σ` vanishing where `ψ = 0`. The same `c` serves
-every `N`. These are the symbols of the negative powers of an operator of Laplace type in a chart
-whose cutoff is `ψ`. -/
+/-- *Seeley's symbols of the negative powers, cut off in the position.* In the setting of
+{name}`exists_classicalSymbol_forall_balakrishnanIntegral_expansionRightParametrix_eq_sub`
+(namespace {name}`TauCeti.ParameterSymbol`), let {lean}`ψ` be a smooth real function of the
+position. There is a classical symbol $`c` of order $`-2 \sigma`, vanishing at the positions where
+$`\psi = 0`, with principal symbol $`\psi(x) q(x, \xi)^{-\sigma} \cdot id` at every nonzero
+frequency, such that for every $`N` the Balakrishnan integral of $`\psi B_n`, {lean}`ψ` times the
+sum of the first $`N` terms of Seeley's resolvent parametrix of $`P - z`, is $`c` minus a symbol of
+order $`-N - 2 \sigma` vanishing where $`\psi = 0`. The same $`c` serves every $`N`. These are the
+symbols of the negative powers of an operator of Laplace type in a chart whose cutoff is {lean}`ψ`.
+-/
 theorem exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub
     (hΛ : ∀ t : ℝ, t ≤ 0 → (t : ℂ) ∈ Λ) (hσ : σ < 1)
     (he : (cutoffExpansion (Λ := Λ) s v b hb hk 0).IsElliptic)

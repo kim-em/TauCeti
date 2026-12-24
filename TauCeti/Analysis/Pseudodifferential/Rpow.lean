@@ -10,44 +10,58 @@ public import TauCeti.Analysis.Pseudodifferential.PolarDecomposition
 public import TauCeti.Analysis.Pseudodifferential.StrictlyPositive
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real powers of strictly positive homogeneous symbols
 
-Let `a` be a strictly positive homogeneous symbol (`TauCeti.HomogeneousSymbol.IsStrictlyPositive`)
-of degree `m` with values in the endomorphisms of a complex Hilbert space `V`, such as the principal
-symbol of a positive elliptic operator.
+Let $`a` be a strictly positive homogeneous symbol
+({name}`TauCeti.HomogeneousSymbol.IsStrictlyPositive`) of degree $`m` with values in the
+endomorphisms of a complex Hilbert space $`V`, such as the principal symbol of a positive elliptic
+operator.
 
-When `V` is finite-dimensional, the real powers `a (x, ξ) ^ z` of the values, given by the
-continuous functional calculus, depend smoothly on `(x, ξ)` away from the zero frequency, and
-`(t ^ m • A) ^ z = t ^ (m z) • A ^ z` for `t > 0` makes them positively homogeneous of degree
-`m z`. So for every real `z` they form a homogeneous symbol `HomogeneousSymbol.rpow a ha z` of
-degree `m z`. In Seeley's theory of complex powers, this is the principal symbol `σ(A) ^ z` of the
-power `A ^ z` of a positive elliptic operator `A` of order `m`. The usual rules of real powers
-hold at the level of symbols:
+When $`V` is finite-dimensional, the real powers $`a (x, \xi)^z` of the values, given by the
+continuous functional calculus, depend smoothly on $`(x, \xi)` away from the zero frequency, and
+$`(t^m \cdot A)^z = t^{m z} \cdot A^z` for $`t > 0` makes them positively homogeneous of degree
+$`m z`. So for every real $`z` they form a homogeneous symbol $`a^z` of degree $`m z`,
+{forward (full := TauCeti.HomogeneousSymbol.rpow)}`HomogeneousSymbol.rpow` applied to $`a`, the
+proof of its strict positivity and $`z`. In Seeley's theory of complex powers, this is the
+principal symbol $`\sigma(A)^z` of the power $`A^z` of a positive elliptic operator $`A` of order
+$`m`. The usual rules of real powers hold at the level of symbols:
 
-* `HomogeneousSymbol.rpow_zero`, `HomogeneousSymbol.rpow_one`: `a ^ 0 = 1` and `a ^ 1 = a`;
-* `HomogeneousSymbol.rpow_comp_rpow`: `a ^ z ∘ a ^ w = a ^ (z + w)`;
-* `HomogeneousSymbol.rpow_rpow`: `(a ^ z) ^ w = a ^ (z w)`;
-* `HomogeneousSymbol.rpow_neg`, `HomogeneousSymbol.rpow_neg_one`: `a ^ (-z)` is the inverse of
-  `a ^ z`, and `a ^ (-1)` is the inverse of `a`;
-* `HomogeneousSymbol.smul_rpow`: `(c a) ^ z = c ^ z a ^ z` for `c > 0`;
-* `HomogeneousSymbol.normRpow_rpow`: `(‖ξ‖ ^ m) ^ z = ‖ξ‖ ^ (m z)`;
-* `HomogeneousSymbol.rpow_compPosition`: powers commute with restriction to positions;
-* `HomogeneousSymbol.modulus_eq_rpow`: the modulus `|a| = √(a† a)` of an elliptic symbol is the
-  power `(a† a) ^ (1 / 2)`.
+* {forward (full := TauCeti.HomogeneousSymbol.rpow_zero)}`HomogeneousSymbol.rpow_zero`,
+  {forward (full := TauCeti.HomogeneousSymbol.rpow_one)}`HomogeneousSymbol.rpow_one`: $`a^0 = 1` and
+  $`a^1 = a`;
+* {forward (full := TauCeti.HomogeneousSymbol.rpow_comp_rpow)}`HomogeneousSymbol.rpow_comp_rpow`:
+  $`a^z \circ a^w = a^{z + w}`;
+* {forward (full := TauCeti.HomogeneousSymbol.rpow_rpow)}`HomogeneousSymbol.rpow_rpow`:
+  $`(a^z)^w = a^{z w}`;
+* {forward (full := TauCeti.HomogeneousSymbol.rpow_neg)}`HomogeneousSymbol.rpow_neg`,
+  {forward (full := TauCeti.HomogeneousSymbol.rpow_neg_one)}`HomogeneousSymbol.rpow_neg_one`:
+  $`a^{-z}` is the inverse of $`a^z`, and $`a^{-1}` is the inverse of $`a`;
+* {forward (full := TauCeti.HomogeneousSymbol.smul_rpow)}`HomogeneousSymbol.smul_rpow`:
+  $`(c a)^z = c^z a^z` for $`c > 0`;
+* {forward (full := TauCeti.HomogeneousSymbol.normRpow_rpow)}`HomogeneousSymbol.normRpow_rpow`:
+  $`(\|\xi\|^m)^z = \|\xi\|^{m z}`;
+* {forward (full := TauCeti.HomogeneousSymbol.rpow_compPosition)}`HomogeneousSymbol.rpow_compPosition`:
+  powers commute with restriction to positions;
+* {forward (full := TauCeti.HomogeneousSymbol.modulus_eq_rpow)}`HomogeneousSymbol.modulus_eq_rpow`:
+  the modulus $`|a| = \sqrt{a^\dagger a}` of an elliptic symbol is the power
+  $`(a^\dagger a)^{1 / 2}`.
 
 Every power of a strictly positive symbol is again strictly positive
-(`HomogeneousSymbol.isStrictlyPositive_rpow`), hence elliptic, and pointwise self-adjoint. The
-modulus of an elliptic symbol is strictly positive
-(`HomogeneousSymbol.IsElliptic.isStrictlyPositive_modulus`, in
-`TauCeti.Analysis.Pseudodifferential.PolarDecomposition`), so it has real powers as well.
+({forward (full := TauCeti.HomogeneousSymbol.isStrictlyPositive_rpow)}`HomogeneousSymbol.isStrictlyPositive_rpow`),
+hence elliptic, and pointwise self-adjoint. The modulus of an elliptic symbol is strictly positive
+({name (full := TauCeti.HomogeneousSymbol.IsElliptic.isStrictlyPositive_modulus)}`HomogeneousSymbol.IsElliptic.isStrictlyPositive_modulus`,
+in {module}`TauCeti.Analysis.Pseudodifferential.PolarDecomposition`), so it has real powers as well.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
-  288–307 (the principal symbol of `A ^ z` is `σ(A) ^ z`).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
+  288–307 (the principal symbol of $`A^z` is $`\sigma(A)^z`).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§10–11.
 -/
 
@@ -70,18 +84,18 @@ section Rpow
 
 variable [FiniteDimensional ℂ V]
 
-/-- Away from the zero frequency, the real powers `a (x, ξ) ^ z` of the values of a strictly
-positive symbol depend smoothly on `(x, ξ)`. -/
+/-- Away from the zero frequency, the real powers $`a (x, \xi)^z` of the values of a strictly
+positive symbol depend smoothly on $`(x, \xi)`. -/
 theorem contDiffOn_rpow_coefficient (a : HomogeneousSymbol X E V V m)
     (ha : a.IsStrictlyPositive) (z : ℝ) :
     ContDiffOn ℝ ∞ (fun p ↦ a.coefficient p ^ z) {p | p.2 ≠ 0} :=
   ((ContinuousLinearMap.contDiffOn_rpow z).restrict_scalars ℝ).comp a.contDiffOn_coefficient
     fun p hp ↦ isStrictlyPositive_iff.mp ha p.1 p.2 hp
 
-/-- The real power `a ^ z` of a strictly positive homogeneous symbol `a` of degree `m`: the
-homogeneous symbol of degree `m z` whose value at a nonzero frequency is the real power, by the
-continuous functional calculus, of the value of `a`. Its value at the zero frequency is `0`, by the
-convention of `HomogeneousSymbol`. -/
+/-- The real power $`a^z` of a strictly positive homogeneous symbol {lean}`a` of degree {lean}`m`:
+the homogeneous symbol of degree $`m z` whose value at a nonzero frequency is the real power, by the
+continuous functional calculus, of the value of {lean}`a`. Its value at the zero frequency is $`0`,
+by the convention of {name}`HomogeneousSymbol`. -/
 noncomputable def rpow (a : HomogeneousSymbol X E V V m) (ha : a.IsStrictlyPositive) (z : ℝ) :
     HomogeneousSymbol X E V V (m * z) :=
   mk' (fun p ↦ a.coefficient p ^ z) (a.contDiffOn_rpow_coefficient ha z) fun x ξ hξ t ht ↦ by
@@ -123,21 +137,21 @@ theorem rpow_one : a.rpow ha 1 = a.castDegree (mul_one m).symm :=
   ext_of_ne_zero fun x ξ hξ ↦ by
     simp [hξ, CFC.rpow_one _ (isStrictlyPositive_iff.mp ha x ξ hξ).nonneg]
 
-/-- **Powers add under composition**: `a ^ z ∘ a ^ w = a ^ (z + w)`. -/
+/-- *Powers add under composition*: $`a^z \circ a^w = a^{z + w}`. -/
 theorem rpow_comp_rpow (z w : ℝ) :
     (a.rpow ha z).comp (a.rpow ha w) = (a.rpow ha (z + w)).castDegree (mul_add m z w) :=
   ext_of_ne_zero fun x ξ hξ ↦ by
     simp [hξ, CFC.rpow_add (isStrictlyPositive_iff.mp ha x ξ hξ).isUnit,
       ContinuousLinearMap.mul_def]
 
-/-- **Powers multiply under iteration**: `(a ^ z) ^ w = a ^ (z w)`. -/
+/-- *Powers multiply under iteration*: $`(a^z)^w = a^{z w}`. -/
 theorem rpow_rpow (z w : ℝ) :
     (a.rpow ha z).rpow (a.isStrictlyPositive_rpow ha z) w =
       (a.rpow ha (z * w)).castDegree (mul_assoc m z w).symm :=
   ext_of_ne_zero fun x ξ hξ ↦ by
     simp [hξ, CFC.rpow_rpow _ z w (isStrictlyPositive_iff.mp ha x ξ hξ)]
 
-/-- The power `a ^ (-z)` is the inverse of the power `a ^ z`. -/
+/-- The power $`a^{-z}` is the inverse of the power $`a^z`. -/
 theorem rpow_neg (z : ℝ) :
     a.rpow ha (-z) =
       ((a.rpow ha z).inverse (a.isElliptic_rpow ha z)).castDegree (mul_neg m z).symm :=
@@ -145,14 +159,14 @@ theorem rpow_neg (z : ℝ) :
     simp [hξ, ← ContinuousLinearMap.ringInverse_eq_inverse,
       CFC.inverse_rpow _ z (isStrictlyPositive_iff.mp ha x ξ hξ)]
 
-/-- The power `a ^ (-1)` is the inverse of `a`. -/
+/-- The power $`a^{-1}` is the inverse of {lean}`a`. -/
 theorem rpow_neg_one :
     a.rpow ha (-1) = (a.inverse ha.isElliptic).castDegree (mul_neg_one m).symm :=
   ext_of_ne_zero fun x ξ hξ ↦ by
     simp [hξ, ← ContinuousLinearMap.ringInverse_eq_inverse,
       CFC.inverse_eq_rpow_neg_one (isStrictlyPositive_iff.mp ha x ξ hξ)]
 
-/-- Powers of a positive multiple: `(c a) ^ z = c ^ z a ^ z` for `c > 0`. -/
+/-- Powers of a positive multiple: $`(c a)^z = c^z a^z` for $`c > 0`. -/
 theorem smul_rpow {c : ℝ} (hc : 0 < c) (z : ℝ) :
     (c • a).rpow (ha.smul hc) z = c ^ z • a.rpow ha z :=
   ext_of_ne_zero fun x ξ hξ ↦ by
@@ -171,7 +185,7 @@ section NormRpow
 
 variable (X V) {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℂ V]
 
-/-- The powers of `‖ξ‖ ^ m` are `(‖ξ‖ ^ m) ^ z = ‖ξ‖ ^ (m z)`. -/
+/-- The powers of $`\|\xi\|^m` are $`(\|\xi\|^m)^z = \|\xi\|^{m z}`. -/
 @[simp]
 theorem normRpow_rpow (m z : ℝ) :
     (normRpow X E V m).rpow (isStrictlyPositive_normRpow X V m) z = normRpow X E V (m * z) :=
@@ -182,8 +196,8 @@ theorem normRpow_rpow (m z : ℝ) :
 
 end NormRpow
 
-/-- The modulus `|a| = √(a† a)` of an elliptic symbol is the power `(a† a) ^ (1 / 2)` of its Gram
-symbol. -/
+/-- The modulus $`|a| = \sqrt{a^\dagger a}` of an elliptic symbol is the power
+$`(a^\dagger a)^{1 / 2}` of its Gram symbol. -/
 theorem modulus_eq_rpow [FiniteDimensional ℂ V] {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [CompleteSpace W] (a : HomogeneousSymbol X E V W m)
     (ha : a.IsElliptic) :

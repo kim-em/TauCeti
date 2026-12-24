@@ -12,69 +12,78 @@ import Mathlib.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompContinuousLinearEquiv
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly parameter-dependent symbols
 
-The resolvent `(A - z)⁻¹` of an elliptic differential operator `A` of order `2` is approximated by
-a pseudodifferential operator whose symbol depends on the spectral parameter `z`. Integrating such
-a family along a contour around the spectrum gives the complex powers of `A`, so the symbol
-estimates have to be uniform in `z`, with `z` counting as two frequency orders: for the Euclidean
-Laplacian, the resolvent symbol `(‖ξ‖² - z)⁻¹` is homogeneous of degree `-2` under
-`(ξ, z) ↦ (t ξ, t² z)`.
+The resolvent $`(A - z)^{-1}` of an elliptic differential operator $`A` of order $`2` is
+approximated by a pseudodifferential operator whose symbol depends on the spectral parameter $`z`.
+Integrating such a family along a contour around the spectrum gives the complex powers of $`A`, so
+the symbol estimates have to be uniform in $`z`, with $`z` counting as two frequency orders: for the
+Euclidean Laplacian, the resolvent symbol $`(\|\xi\|^2 - z)^{-1}` is homogeneous of degree $`-2`
+under $`(\xi, z) \mapsto (t \xi, t^2 z)`.
 
-For an open set `Λ ⊆ ℂ` of spectral parameters, `TauCeti.ParameterSymbol n Λ V W m` is the class
-of smooth maps `a((x, ξ), z)` on `ℝⁿ × ℝⁿ × Λ` with values in `V →L[ℂ] W` satisfying
+For an open set $`\Lambda \subseteq \mathbb{C}` of spectral parameters,
+$`\operatorname{ParameterSymbol}(n, \Lambda, V, W, m)` is the class of smooth maps $`a((x, \xi), z)`
+on $`\mathbb{R}^n \times \mathbb{R}^n \times \Lambda` with values in the continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W` satisfying
 
-`‖∂ₓ^α ∂_ξ^β ∂_z^γ a((x, ξ), z)‖ ≤ C (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (m - |β| - 2 |γ|)`
+$`\|\partial_x^\alpha \partial_\xi^\beta \partial_z^\gamma a((x, \xi), z)\| \le C (1 + \|\xi\| + \|z\|^{1 / 2})^{m - |\beta| - 2 |\gamma|}`
 
-for `x` in a compact set, all `ξ` and all `z ∈ Λ`, the `z`-derivatives being real derivatives.
-The estimates are stated as one bound for each `k` on the full `k`-th derivative, taken in the
-directions dilated by `TauCeti.parameterDilation` (`TauCeti.parameterIteratedFDeriv`). A closed
-sector of spectral parameters, as used for contour integrals, lies in a slightly larger open one.
+for $`x` in a compact set, all $`\xi` and all $`z \in \Lambda`, the $`z`-derivatives being real
+derivatives. The estimates are stated as one bound for each $`k` on the full $`k`-th derivative,
+taken in the directions dilated by {forward}`TauCeti.parameterDilation`
+({forward}`TauCeti.parameterIteratedFDeriv`). A closed sector of spectral parameters, as used for
+contour integrals, lies in a slightly larger open one.
 
 ## Main results
 
-* `TauCeti.parameterWeight_rpow_le_one_add_norm_sq_rpow`,
-  `TauCeti.parameterWeight_rpow_le_one_add_sqrt_rpow`,
-  `TauCeti.parameterWeight_rpow_le_mul_one_add_norm_sq_rpow`: the weight dominates
-  `⟨ξ⟩ = (1 + ‖ξ‖²) ^ (1 / 2)` and `1 + ‖z‖ ^ (1 / 2)`, and at a fixed spectral parameter it is at
-  most a multiple of `⟨ξ⟩`;
-* `TauCeti.parameterWeight_add_le`, `TauCeti.parameterWeight_rpow_le_mul_parameterWeight_add_rpow`:
-  shifting the spectral parameter by `u` changes the weight by at most the factor
-  `1 + ‖u‖ ^ (1 / 2)`;
-* `TauCeti.ParameterSymbol.inclusion`: the order inclusions, and the complex vector space
+* {forward}`TauCeti.parameterWeight_rpow_le_one_add_norm_sq_rpow`,
+  {forward}`TauCeti.parameterWeight_rpow_le_one_add_sqrt_rpow`,
+  {forward}`TauCeti.parameterWeight_rpow_le_mul_one_add_norm_sq_rpow`: the weight dominates
+  $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}` and $`1 + \|z\|^{1 / 2}`, and at a fixed spectral
+  parameter it is at most a multiple of $`\langle\xi\rangle`;
+* {forward}`TauCeti.parameterWeight_add_le`,
+  {forward}`TauCeti.parameterWeight_rpow_le_mul_parameterWeight_add_rpow`: shifting the spectral
+  parameter by $`u` changes the weight by at most the factor $`1 + \|u\|^{1 / 2}`;
+* {forward}`TauCeti.ParameterSymbol.inclusion`: the order inclusions, and the complex vector space
   structure of each class;
-* `TauCeti.ParameterSymbol.comp`: the pointwise composition of symbols of orders `m'` and `m` has
-  order `m' + m`;
-* `TauCeti.ParameterSymbol.map`: the image under a continuous linear map of the coefficient spaces
-  keeps the order;
-* `TauCeti.ParameterSymbol.ofSpatial`: a smooth function of the position alone has order `0`;
-* `TauCeti.ParameterSymbol.ofQuasiHomogeneous`: a smooth function on `ℝⁿ × ℝⁿ × ℂ` that is
-  quasi-homogeneous of degree `m`, `f((x, t ξ), t² z) = t ^ m f((x, ξ), z)` for `t > 0`, is a
-  symbol of order `m`; for instance the spectral parameter `z • id` has order `2`
-  (`TauCeti.ParameterSymbol.spectralParameter`).
+* {forward}`TauCeti.ParameterSymbol.comp`: the pointwise composition of symbols of orders $`m'` and
+  $`m` has order $`m' + m`;
+* {forward}`TauCeti.ParameterSymbol.map`: the image under a continuous linear map of the coefficient
+  spaces keeps the order;
+* {forward}`TauCeti.ParameterSymbol.ofSpatial`: a smooth function of the position alone has order
+  $`0`;
+* {forward}`TauCeti.ParameterSymbol.ofQuasiHomogeneous`: a smooth function on
+  $`\mathbb{R}^n \times \mathbb{R}^n \times \mathbb{C}` that is quasi-homogeneous of degree $`m`,
+  $`f((x, t \xi), t^2 z) = t^m f((x, \xi), z)` for $`t > 0`, is a symbol of order $`m`; for instance
+  the spectral parameter $`z \cdot id` has order $`2`
+  ({forward}`TauCeti.ParameterSymbol.spectralParameter`).
 
 Spatial and frequency derivatives are in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Deriv`, smoothing symbols in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Smoothing`, parameter-ellipticity and
-uniform inverse estimates in `TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Elliptic`, and
-the shifted Laplacian `s - Δ - z` in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.ShiftedLaplacian`.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Deriv`, smoothing symbols in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Smoothing`,
+parameter-ellipticity and uniform inverse estimates in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Elliptic`, and the shifted
+Laplacian $`s - \Delta - z` in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.ShiftedLaplacian`.
 
 ## Implementation notes
 
-The estimates are proved at one point `p = ((x, ξ), z)` at a time. Pulling a function back along
-`v ↦ p + parameterDilation n t v`, with `t` the weight at `p`, turns the dilated derivatives at
-`p` into ordinary iterated derivatives at `0`
-(`TauCeti.parameterIteratedFDeriv_eq_iteratedFDeriv_comp`), where the uniform Leibniz bound
-`TauCeti.exists_norm_iteratedFDeriv_bilinear_le` applies
-(`TauCeti.exists_norm_parameterIteratedFDeriv_bilinear_le`).
+The estimates are proved at one point $`p = ((x, \xi), z)` at a time. Pulling a function back along
+$`v \mapsto p + \operatorname{parameterDilation}(n, t, v)`, with $`t` the weight at $`p`, turns the
+dilated derivatives at $`p` into ordinary iterated derivatives at $`0`
+({forward}`TauCeti.parameterIteratedFDeriv_eq_iteratedFDeriv_comp`), where the uniform Leibniz bound
+{name}`TauCeti.exists_norm_iteratedFDeriv_bilinear_le` applies
+({forward}`TauCeti.exists_norm_parameterIteratedFDeriv_bilinear_le`).
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -91,9 +100,9 @@ variable {n : ℕ}
 
 /-! ### The weight and the dilations -/
 
-/-- The weight `1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` of a frequency `ξ` and a spectral parameter `z`. A
-spectral parameter counts as two frequency orders: `parameterWeight ξ z - 1` is positively
-homogeneous of degree one under `(ξ, z) ↦ (t ξ, t² z)`. -/
+/-- The weight $`1 + \|\xi\| + \|z\|^{1 / 2}` of a frequency {lean}`ξ` and a spectral parameter
+{lean}`z`. A spectral parameter counts as two frequency orders: {lean}`parameterWeight ξ z - 1` is
+positively homogeneous of degree one under $`(\xi, z) \mapsto (t \xi, t^2 z)`. -/
 def parameterWeight (ξ : CoordinateSpace n) (z : ℂ) : ℝ :=
   1 + ‖ξ‖ + Real.sqrt ‖z‖
 
@@ -124,7 +133,7 @@ theorem norm_le_parameterWeight_sq (ξ : CoordinateSpace n) (z : ℂ) :
   calc ‖z‖ = Real.sqrt ‖z‖ ^ 2 := (Real.sq_sqrt (norm_nonneg z)).symm
     _ ≤ parameterWeight ξ z ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg _) h 2
 
-/-- `⟨ξ⟩² = 1 + ‖ξ‖²` is at most the square of the parameter weight. -/
+/-- $`\langle\xi\rangle^2 = 1 + \|\xi\|^2` is at most the square of the parameter weight. -/
 theorem one_add_norm_sq_le_parameterWeight_sq (ξ : CoordinateSpace n) (z : ℂ) :
     1 + ‖ξ‖ ^ 2 ≤ parameterWeight ξ z ^ 2 := by
   have := Real.sqrt_nonneg ‖z‖
@@ -133,7 +142,7 @@ theorem one_add_norm_sq_le_parameterWeight_sq (ξ : CoordinateSpace n) (z : ℂ)
   nlinarith
 
 /-- For a nonpositive exponent the parameter weight is dominated by the frequency weight:
-`w ^ r ≤ ⟨ξ⟩ ^ r`. -/
+$`w^r \le \langle\xi\rangle^r`. -/
 theorem parameterWeight_rpow_le_one_add_norm_sq_rpow (ξ : CoordinateSpace n) (z : ℂ) {r : ℝ}
     (hr : r ≤ 0) : parameterWeight ξ z ^ r ≤ (1 + ‖ξ‖ ^ 2) ^ (r / 2) := by
   calc parameterWeight ξ z ^ r = (parameterWeight ξ z ^ 2) ^ (r / 2) :=
@@ -143,15 +152,15 @@ theorem parameterWeight_rpow_le_one_add_norm_sq_rpow (ξ : CoordinateSpace n) (z
           (by linarith)
 
 /-- For a nonpositive exponent the parameter weight is dominated by the weight of the spectral
-parameter: `w ^ r ≤ (1 + ‖z‖ ^ (1 / 2)) ^ r`. -/
+parameter: $`w^r \le (1 + \|z\|^{1 / 2})^r`. -/
 theorem parameterWeight_rpow_le_one_add_sqrt_rpow (ξ : CoordinateSpace n) (z : ℂ) {r : ℝ}
     (hr : r ≤ 0) : parameterWeight ξ z ^ r ≤ (1 + Real.sqrt ‖z‖) ^ r := by
   refine Real.rpow_le_rpow_of_nonpos (by positivity) ?_ hr
   rw [parameterWeight_def]
   linarith [norm_nonneg ξ]
 
-/-- At a fixed spectral parameter `z` the parameter weight is comparable to the frequency weight:
-`w ^ r ≤ (3 (1 + ‖z‖)) ^ (|r| / 2) ⟨ξ⟩ ^ r` for every real `r`. -/
+/-- At a fixed spectral parameter {lean}`z` the parameter weight is comparable to the frequency
+weight: $`w^r \le (3 (1 + \|z\|))^{|r| / 2} \langle\xi\rangle^r` for every real {lean}`r`. -/
 theorem parameterWeight_rpow_le_mul_one_add_norm_sq_rpow (ξ : CoordinateSpace n) (z : ℂ)
     (r : ℝ) :
     parameterWeight ξ z ^ r ≤ (3 * (1 + ‖z‖)) ^ (|r| / 2) * (1 + ‖ξ‖ ^ 2) ^ (r / 2) := by
@@ -172,8 +181,8 @@ theorem parameterWeight_rpow_le_mul_one_add_norm_sq_rpow (ξ : CoordinateSpace n
           Real.rpow_le_rpow (by positivity) hsq (by linarith)
       _ = _ := by rw [abs_of_nonneg hr, Real.mul_rpow (by positivity) (by positivity)]
 
-/-- Shifting the spectral parameter by `u` enlarges the parameter weight by at most the factor
-`1 + ‖u‖ ^ (1 / 2)`. -/
+/-- Shifting the spectral parameter by {lean}`u` enlarges the parameter weight by at most the factor
+$`1 + \|u\|^{1 / 2}`. -/
 theorem parameterWeight_add_le (ξ : CoordinateSpace n) (z u : ℂ) :
     parameterWeight ξ (z + u) ≤ (1 + Real.sqrt ‖u‖) * parameterWeight ξ z := by
   have hsq : Real.sqrt ‖z + u‖ ≤ Real.sqrt ‖z‖ + Real.sqrt ‖u‖ := by
@@ -185,8 +194,8 @@ theorem parameterWeight_add_le (ξ : CoordinateSpace n) (z u : ℂ) :
   rw [parameterWeight_def, parameterWeight_def]
   nlinarith [norm_nonneg ξ]
 
-/-- For a nonpositive exponent `r`, shifting the spectral parameter by `u` changes the power
-`w ^ r` of the parameter weight by at most the factor `(1 + ‖u‖ ^ (1 / 2)) ^ (-r)`. -/
+/-- For a nonpositive exponent {lean}`r`, shifting the spectral parameter by {lean}`u` changes the
+power $`w^r` of the parameter weight by at most the factor $`(1 + \|u\|^{1 / 2})^{-r}`. -/
 theorem parameterWeight_rpow_le_mul_parameterWeight_add_rpow (ξ : CoordinateSpace n) (z u : ℂ)
     {r : ℝ} (hr : r ≤ 0) :
     parameterWeight ξ z ^ r ≤ (1 + Real.sqrt ‖u‖) ^ (-r) * parameterWeight ξ (z + u) ^ r := by
@@ -200,8 +209,8 @@ theorem parameterWeight_rpow_le_mul_parameterWeight_add_rpow (ξ : CoordinateSpa
           (parameterWeight_add_le ξ z u) hr) (by positivity)
 
 variable (n) in
-/-- The anisotropic dilation `((y, η), μ) ↦ ((y, t η), t² μ)` of the position, frequency and
-spectral parameter directions. -/
+/-- The anisotropic dilation $`((y, \eta), \mu) \mapsto ((y, t \eta), t^2 \mu)` of the position,
+frequency and spectral parameter directions. -/
 def parameterDilation (t : ℝ) :
     (CoordinateSpace n × CoordinateSpace n) × ℂ →L[ℝ] (CoordinateSpace n × CoordinateSpace n) × ℂ :=
   ((ContinuousLinearMap.id ℝ (CoordinateSpace n)).prodMap
@@ -212,11 +221,13 @@ def parameterDilation (t : ℝ) :
 theorem parameterDilation_apply (t : ℝ) (v : (CoordinateSpace n × CoordinateSpace n) × ℂ) :
     parameterDilation n t v = ((v.1.1, t • v.1.2), (t ^ 2) • v.2) := (rfl)
 
-/-- The `k`-th derivative of `f` at `p = ((x, ξ), z)`, taken in the directions dilated by
-`parameterDilation n (parameterWeight ξ z)`: a frequency direction is scaled by the weight and the
-spectral parameter direction by its square. A bound `C * parameterWeight ξ z ^ m` on its norm
-amounts to the estimates `‖∂ₓ^α ∂_ξ^β ∂_z^γ f‖ ≤ C' * parameterWeight ξ z ^ (m - |β| - 2 |γ|)` for
-`|α| + |β| + |γ| = k`, with real derivatives `∂_z` in the spectral parameter. -/
+/-- The {lean}`k`-th derivative of {lean}`f` at $`p = ((x, \xi), z)`, taken in the directions
+dilated by {forward_lean}`parameterDilation n (parameterWeight ξ z)`: a frequency direction is
+scaled by the weight and the spectral parameter direction by its square. A bound
+{forward_lean}`C * parameterWeight ξ z ^ m` on its norm amounts to the estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta \partial_z^\gamma f\| \le C' \cdot \operatorname{parameterWeight}(\xi, z)^{m - |\beta| - 2 |\gamma|}`
+for $`|\alpha| + |\beta| + |\gamma| = k`, with real derivatives $`\partial_z` in the spectral
+parameter. -/
 def parameterIteratedFDeriv {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] (k : ℕ)
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A)
     (p : (CoordinateSpace n × CoordinateSpace n) × ℂ) :
@@ -224,8 +235,8 @@ def parameterIteratedFDeriv {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ 
   (iteratedFDeriv ℝ k f p).compContinuousLinearMap fun _ =>
     parameterDilation n (parameterWeight p.1.2 p.2)
 
-/-- The dilated derivative evaluated on directions `v`: the ordinary derivative evaluated on the
-dilated directions. -/
+/-- The dilated derivative evaluated on directions {lean}`v`: the ordinary derivative evaluated on
+the dilated directions. -/
 theorem parameterIteratedFDeriv_apply {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (k : ℕ) (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A)
     (p : (CoordinateSpace n × CoordinateSpace n) × ℂ)
@@ -234,7 +245,7 @@ theorem parameterIteratedFDeriv_apply {A : Type*} [NormedAddCommGroup A] [Normed
       iteratedFDeriv ℝ k f p fun i => parameterDilation n (parameterWeight p.1.2 p.2) (v i) := by
   simp only [parameterIteratedFDeriv, ContinuousMultilinearMap.compContinuousLinearMap_apply]
 
-/-- The dilated derivative of order `0` is the value of the function. -/
+/-- The dilated derivative of order $`0` is the value of the function. -/
 @[simp]
 theorem parameterIteratedFDeriv_zero_apply {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A)
@@ -245,9 +256,11 @@ theorem parameterIteratedFDeriv_zero_apply {A : Type*} [NormedAddCommGroup A] [N
 
 /-! ### Estimates
 
-The estimates below are proved at one point `p` at a time, by pulling the function back along the
-affine map `v ↦ p + parameterDilation n t v` with `t` the weight at `p`. This turns the dilated
-derivatives at `p` into ordinary iterated derivatives at `0`, to which the Leibniz rule applies. -/
+The estimates below are proved at one point $`p` at a time, by pulling the function back along the
+affine map $`v \mapsto p + \operatorname{parameterDilation}(n, t, v)` with $`t` the weight at $`p`.
+This turns the dilated derivatives at $`p` into ordinary iterated derivatives at $`0`, to which the
+Leibniz rule applies.
+-/
 
 section Estimates
 
@@ -255,7 +268,7 @@ variable {A X Y Z : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A] [NormedAdd
   [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup Z]
   [NormedSpace ℝ Z]
 
-/-- For `t ≠ 0`, the dilation is a linear equivalence, with inverse the dilation by `t⁻¹`. -/
+/-- For $`t \ne 0`, the dilation is a linear equivalence, with inverse the dilation by $`t^{-1}`. -/
 private def dilationEquiv (t : ℝ) (ht : t ≠ 0) :
     ((CoordinateSpace n × CoordinateSpace n) × ℂ) ≃L[ℝ]
       ((CoordinateSpace n × CoordinateSpace n) × ℂ) :=
@@ -271,8 +284,8 @@ private theorem iteratedFDeriv_comp_dilation (f : (CoordinateSpace n × Coordina
   rw [map_zero, iteratedFDeriv_comp_add_left, add_zero] at h
   exact h
 
-/-- The dilated derivative at `p` is the ordinary derivative at `0` of the pullback along
-`v ↦ p + parameterDilation n t v`, `t` the weight at `p`. -/
+/-- The dilated derivative at {lean}`p` is the ordinary derivative at $`0` of the pullback along
+$`v \mapsto p + \operatorname{parameterDilation}(n, t, v)`, $`t` the weight at {lean}`p`. -/
 theorem parameterIteratedFDeriv_eq_iteratedFDeriv_comp
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A)
     (p : (CoordinateSpace n × CoordinateSpace n) × ℂ) (k : ℕ) :
@@ -280,21 +293,21 @@ theorem parameterIteratedFDeriv_eq_iteratedFDeriv_comp
       (fun v => f (p + parameterDilation n (parameterWeight p.1.2 p.2) v)) 0 :=
   (iteratedFDeriv_comp_dilation f p (parameterWeight_pos _ _).ne' k).symm
 
-/-- The dilated derivative of order `0` has the norm of the value of the function. -/
+/-- The dilated derivative of order $`0` has the norm of the value of the function. -/
 @[simp]
 theorem norm_parameterIteratedFDeriv_zero (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A)
     (p : (CoordinateSpace n × CoordinateSpace n) × ℂ) :
     ‖parameterIteratedFDeriv 0 f p‖ = ‖f p‖ := by
   simp [parameterIteratedFDeriv_eq_iteratedFDeriv_comp, Prod.mk_zero_zero]
 
-/-- The dilated derivatives at `p` only depend on the function near `p`. -/
+/-- The dilated derivatives at {lean}`p` only depend on the function near {lean}`p`. -/
 theorem parameterIteratedFDeriv_congr {f g : (CoordinateSpace n × CoordinateSpace n) × ℂ → A}
     {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} (h : f =ᶠ[𝓝 p] g) (k : ℕ) :
     parameterIteratedFDeriv k f p = parameterIteratedFDeriv k g p := by
   unfold parameterIteratedFDeriv
   rw [(h.iteratedFDeriv (𝕜 := ℝ) k).eq_of_nhds]
 
-/-- The dilated derivatives of a function vanishing near `p` vanish at `p`. -/
+/-- The dilated derivatives of a function vanishing near {lean}`p` vanish at {lean}`p`. -/
 theorem parameterIteratedFDeriv_eq_zero_of_eventuallyEq_zero
     {f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A}
     {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} (h : f =ᶠ[𝓝 p] 0) (k : ℕ) :
@@ -302,7 +315,7 @@ theorem parameterIteratedFDeriv_eq_zero_of_eventuallyEq_zero
   rw [parameterIteratedFDeriv_congr h, parameterIteratedFDeriv_eq_iteratedFDeriv_comp]
   simp
 
-/-- The dilated derivatives of a finite sum of functions smooth at `p` are the sums of their
+/-- The dilated derivatives of a finite sum of functions smooth at {lean}`p` are the sums of their
 dilated derivatives. -/
 theorem parameterIteratedFDeriv_sum {ι : Type*} {s : Finset ι}
     {f : ι → (CoordinateSpace n × CoordinateSpace n) × ℂ → A}
@@ -313,8 +326,8 @@ theorem parameterIteratedFDeriv_sum {ι : Type*} {s : Finset ι}
   ext v
   simp [parameterIteratedFDeriv_apply, iteratedFDeriv_fun_sum_apply hf]
 
-/-- The dilated derivatives of a difference of functions smooth at `p` are the differences of their
-dilated derivatives. -/
+/-- The dilated derivatives of a difference of functions smooth at {lean}`p` are the differences of
+their dilated derivatives. -/
 theorem parameterIteratedFDeriv_sub {f g : (CoordinateSpace n × CoordinateSpace n) × ℂ → A}
     {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} {k : ℕ} (hf : ContDiffAt ℝ k f p)
     (hg : ContDiffAt ℝ k g p) :
@@ -323,7 +336,7 @@ theorem parameterIteratedFDeriv_sub {f g : (CoordinateSpace n × CoordinateSpace
   ext v
   simp [parameterIteratedFDeriv_apply, fun_iteratedFDeriv_sub_apply hf hg]
 
-/-- `TauCeti.parameterIteratedFDeriv_eq_iteratedFDeriv_comp` at a point given by its position,
+/-- {name}`TauCeti.parameterIteratedFDeriv_eq_iteratedFDeriv_comp` at a point given by its position,
 frequency and spectral parameter. -/
 theorem parameterIteratedFDeriv_mk_eq
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A) (x ξ : CoordinateSpace n) (z : ℂ)
@@ -331,7 +344,8 @@ theorem parameterIteratedFDeriv_mk_eq
       (fun v => f (((x, ξ), z) + parameterDilation n (parameterWeight ξ z) v)) 0 :=
   parameterIteratedFDeriv_eq_iteratedFDeriv_comp f _ k
 
-/-- The pullback of a function smooth on `univ ×ˢ Λ` is smooth on an open neighbourhood of `0`. -/
+/-- The pullback of a function smooth on {lean}`univ ×ˢ Λ` is smooth on an open neighbourhood of
+$`0`. -/
 theorem contDiffOn_comp_parameterDilation {Λ : Set ℂ} (hΛ : IsOpen Λ)
     {f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A} (hf : ContDiffOn ℝ ∞ f (univ ×ˢ Λ))
     {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} (hp : p.2 ∈ Λ) (t : ℝ) :
@@ -344,9 +358,10 @@ theorem contDiffOn_comp_parameterDilation {Λ : Set ℂ} (hΛ : IsOpen Λ)
   exact hf.comp (contDiff_const.add (parameterDilation n t).contDiff).contDiffOn
     (mapsTo_preimage _ _)
 
-/-- **Leibniz rule** for dilated derivatives: at a point `p` with `p.2 ∈ Λ`, if the dilated
-derivatives of order at most `k` of `f` and `g`, smooth on `univ ×ˢ Λ`, are bounded by `C` and `D`,
-those of `B (f ·) (g ·)` are bounded by `E * (C * D)`, with `E` depending only on `B` and `k`. -/
+/-- *Leibniz rule* for dilated derivatives: at a point $`p` with the spectral parameter of $`p` in
+$`\Lambda`, if the dilated derivatives of order at most {lean}`k` of $`f` and $`g`, smooth on
+{forward_lean}`univ ×ˢ Λ`, are bounded by $`C` and $`D`, those of $`B (f \cdot) (g \cdot)` are
+bounded by $`E \cdot (C \cdot D)`, with $`E` depending only on {lean}`B` and {lean}`k`. -/
 theorem exists_norm_parameterIteratedFDeriv_bilinear_le (B : X →L[ℝ] Y →L[ℝ] Z) (k : ℕ) :
     ∃ E : ℝ, 0 ≤ E ∧ ∀ {Λ : Set ℂ}, IsOpen Λ →
       ∀ (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → X)
@@ -369,9 +384,10 @@ theorem exists_norm_parameterIteratedFDeriv_bilinear_le (B : X →L[ℝ] Y →L[
   · rw [← parameterIteratedFDeriv_eq_iteratedFDeriv_comp]
     exact hD i hi
 
-/-- The estimates of order `m` for a function of positions, frequencies and spectral parameters in
-`Λ`: on every compact set of positions, `‖parameterIteratedFDeriv k f ((x, ξ), z)‖` is at most a
-constant times `parameterWeight ξ z ^ m`. -/
+/-- The estimates of order {lean}`m` for a function of positions, frequencies and spectral
+parameters in {lean}`Λ`: on every compact set of positions,
+$`\|\operatorname{parameterIteratedFDeriv}(k, f, ((x, \xi), z))\|` is at most a constant times
+{forward_lean}`parameterWeight ξ z ^ m`. -/
 private def Bounds (Λ : Set ℂ) (m : ℝ) (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A) :
     Prop :=
   ∀ K : Set (CoordinateSpace n), IsCompact K → ∀ k : ℕ, ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ∀ z ∈ Λ,
@@ -430,7 +446,7 @@ private theorem Bounds.comp_left (hΛ : IsOpen Λ) {A' : Type*} [NormedAddCommGr
   rw [mul_assoc]
   exact mul_le_mul_of_nonneg_left this (norm_nonneg L)
 
-/-- A smooth function of the position alone has order `0`: the dilations do not scale the position
+/-- A smooth function of the position alone has order $`0`: the dilations do not scale the position
 directions, so its dilated derivatives are its ordinary derivatives in the position. -/
 private theorem bounds_comp_fst_fst {g : CoordinateSpace n → A} (hg : ContDiff ℝ ∞ g) :
     Bounds Λ 0 (fun p : (CoordinateSpace n × CoordinateSpace n) × ℂ => g p.1.1) :=
@@ -458,9 +474,10 @@ private theorem bounds_comp_fst_fst {g : CoordinateSpace n → A} (hg : ContDiff
         rw [mul_one]
         exact (hC x hx).trans (le_max_left _ _)
 
-/-- A smooth function that is quasi-homogeneous of degree `m` has the estimates of order `m`: the
-dilated derivative at `p = ((x, ξ), z)` is `w ^ m` times the ordinary derivative at the point
-`parameterDilation n w⁻¹ p`, whose frequency and spectral parameter have norm at most `1`. -/
+/-- A smooth function that is quasi-homogeneous of degree {lean}`m` has the estimates of order
+{lean}`m`: the dilated derivative at $`p = ((x, \xi), z)` is $`w^m` times the ordinary derivative at
+the point {forward_lean}`parameterDilation n w⁻¹ p`, whose frequency and spectral parameter have
+norm at most $`1`. -/
 private theorem bounds_of_quasiHomogeneous (Λ : Set ℂ)
     (hf : ContDiff ℝ ∞ f)
     (hhom : ∀ t : ℝ, 0 < t → ∀ p, f (parameterDilation n t p) = t ^ m • f p) :
@@ -504,21 +521,23 @@ end Estimates
 /-! ### Strongly parameter-dependent symbols -/
 
 variable (n) in
-/-- The class of strongly parameter-dependent symbols of order `m` on `ℝⁿ × ℝⁿ × Λ`, for an open
-set `Λ ⊆ ℂ` of spectral parameters, with values in `V →L[ℂ] W`: maps `a((x, ξ), z)`, smooth in all
-variables on `ℝⁿ × ℝⁿ × Λ`, such that on every compact set `K` of positions, for every `k`,
+/-- The class of strongly parameter-dependent symbols of order {lean}`m` on
+$`\mathbb{R}^n \times \mathbb{R}^n \times \Lambda`, for an open set $`\Lambda \subseteq \mathbb{C}`
+of spectral parameters, with values in {lean}`V →L[ℂ] W`: maps $`a((x, \xi), z)`, smooth in all
+variables on $`\mathbb{R}^n \times \mathbb{R}^n \times \Lambda`, such that on every compact set $`K`
+of positions, for every $`k`,
 
-`‖parameterIteratedFDeriv k a ((x, ξ), z)‖ ≤ C * parameterWeight ξ z ^ m`
+$`\|\operatorname{parameterIteratedFDeriv}(k, a, ((x, \xi), z))\| \le C \cdot \operatorname{parameterWeight}(\xi, z)^m`
 
-for some `C`, all `x ∈ K`, all frequencies `ξ` and all `z ∈ Λ`. Equivalently,
-`‖∂ₓ^α ∂_ξ^β ∂_z^γ a((x, ξ), z)‖ ≤ C' (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (m - |β| - 2 |γ|)`: a frequency
-derivative gains one order and a derivative in the spectral parameter gains two. By convention the
-coefficient vanishes for spectral parameters outside `Λ`. -/
+for some $`C`, all $`x \in K`, all frequencies $`\xi` and all $`z \in \Lambda`. Equivalently,
+$`\|\partial_x^\alpha \partial_\xi^\beta \partial_z^\gamma a((x, \xi), z)\| \le C' (1 + \|\xi\| + \|z\|^{1 / 2})^{m - |\beta| - 2 |\gamma|}`:
+a frequency derivative gains one order and a derivative in the spectral parameter gains two. By
+convention the coefficient vanishes for spectral parameters outside {lean}`Λ`. -/
 @[ext]
 structure ParameterSymbol (Λ : TopologicalSpace.Opens ℂ) (V W : Type*) [NormedAddCommGroup V]
     [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] (m : ℝ) where
-  /-- The coefficient `a((x, ξ), z)` at the position `x`, the frequency `ξ` and the spectral
-  parameter `z`, set to `0` for `z ∉ Λ`. -/
+  /-- The coefficient $`a((x, \xi), z)` at the position $`x`, the frequency $`\xi` and the spectral
+  parameter $`z`, set to $`0` for $`z \notin \Lambda`. -/
   coefficient : (CoordinateSpace n × CoordinateSpace n) × ℂ → V →L[ℂ] W
   contDiffOn_coefficient : ContDiffOn ℝ ∞ coefficient (univ ×ˢ (Λ : Set ℂ))
   coefficient_of_notMem : ∀ p : (CoordinateSpace n × CoordinateSpace n) × ℂ, p.2 ∉ Λ →
@@ -536,7 +555,7 @@ theorem coefficient_injective : Function.Injective
     (coefficient : ParameterSymbol n Λ V W m → (CoordinateSpace n × CoordinateSpace n) × ℂ → _) :=
   fun _ _ h => ParameterSymbol.ext h
 
-/-- A parameter-dependent symbol is determined by its values at spectral parameters in `Λ`. -/
+/-- A parameter-dependent symbol is determined by its values at spectral parameters in {lean}`Λ`. -/
 theorem ext_of_mem {a b : ParameterSymbol n Λ V W m}
     (h : ∀ x ξ, ∀ z ∈ Λ, a.coefficient ((x, ξ), z) = b.coefficient ((x, ξ), z)) : a = b := by
   ext1
@@ -545,7 +564,7 @@ theorem ext_of_mem {a b : ParameterSymbol n Λ V W m}
   · exact h x ξ z hz
   · rw [a.coefficient_of_notMem _ hz, b.coefficient_of_notMem _ hz]
 
-/-- One constant serves for all dilated derivatives of order at most `k`. -/
+/-- One constant serves for all dilated derivatives of order at most {lean}`k`. -/
 theorem exists_bound_le (a : ParameterSymbol n Λ V W m) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (k : ℕ) : ∃ C : ℝ, 0 ≤ C ∧ ∀ i ≤ k, ∀ x ∈ K, ∀ ξ, ∀ z ∈ Λ,
       ‖parameterIteratedFDeriv i a.coefficient ((x, ξ), z)‖ ≤ C * parameterWeight ξ z ^ m := by
@@ -653,8 +672,8 @@ theorem coefficient_sum {ι : Type*} (s : Finset ι) (a : ι → ParameterSymbol
 
 end Module
 
-/-- A parameter-dependent symbol of order `m` has every order `m' ≥ m`, since the weight is at
-least `1`. -/
+/-- A parameter-dependent symbol of order {lean}`m` has every order $`m' \ge m`, since the weight is
+at least $`1`. -/
 def inclusion (h : m ≤ m') : ParameterSymbol n Λ V W m →ₗ[ℂ] ParameterSymbol n Λ V W m' where
   toFun a :=
     { coefficient := a.coefficient
@@ -672,8 +691,9 @@ theorem inclusion_injective (h : m ≤ m') :
     Function.Injective (inclusion (n := n) (Λ := Λ) (V := V) (W := W) h) :=
   fun _ _ hab => ParameterSymbol.ext (by simpa using congrArg ParameterSymbol.coefficient hab)
 
-/-- The pointwise composition `b((x, ξ), z) ∘ a((x, ξ), z)` of parameter-dependent symbols of
-orders `m'` and `m` has order `m' + m`. For matrix-valued symbols this is the matrix product. -/
+/-- The pointwise composition $`b((x, \xi), z) \circ a((x, \xi), z)` of parameter-dependent symbols
+of orders {lean}`m'` and {lean}`m` has order $`m' + m`. For matrix-valued symbols this is the matrix
+product. -/
 def comp (b : ParameterSymbol n Λ W U m') (a : ParameterSymbol n Λ V W m) :
     ParameterSymbol n Λ V U (m' + m) where
   coefficient p := (b.coefficient p).comp (a.coefficient p)
@@ -705,10 +725,13 @@ section Map
 variable {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W']
   [NormedSpace ℂ W']
 
-/-- The image `((x, ξ), z) ↦ Φ (a((x, ξ), z))` of a parameter-dependent symbol under a continuous
-linear map `Φ` of the coefficient spaces is a parameter-dependent symbol of the same order: its
-dilated derivatives are the images under `Φ` of those of `a`. For instance
-`a.map (Symbol.entryMap ℓ e)` is the scalar entry `ℓ ∘ a((x, ξ), z) ∘ e`. -/
+/-- The image $`((x, \xi), z) \mapsto \Phi (a((x, \xi), z))` of a parameter-dependent symbol under a
+continuous linear map {lean}`Φ` of the coefficient spaces is a parameter-dependent symbol of the
+same order: its dilated derivatives are the images under {lean}`Φ` of those of {lean}`a`. For
+instance, the image of {lean}`a` under
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Map")}`TauCeti.Symbol.entryMap`
+applied to $`\mathcal{l}` and $`e` is the scalar entry
+$`\mathcal{l} \circ a((x, \xi), z) \circ e`. -/
 def map (Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')) (a : ParameterSymbol n Λ V W m) :
     ParameterSymbol n Λ V' W' m where
   coefficient := Φ ∘ a.coefficient
@@ -725,9 +748,10 @@ theorem coefficient_map (Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')) (a : 
 end Map
 
 open scoped Classical in
-/-- A smooth function `f` of the position alone, as a parameter-dependent symbol of order `0`: its
-coefficient is `f(x)` at every frequency and every spectral parameter in `Λ`. Composing a symbol
-with it multiplies the symbol by `f`; it is the counterpart of `TauCeti.Symbol.ofSpatial`. -/
+/-- A smooth function {lean}`f` of the position alone, as a parameter-dependent symbol of order
+$`0`: its coefficient is $`f(x)` at every frequency and every spectral parameter in {lean}`Λ`.
+Composing a symbol with it multiplies the symbol by {lean}`f`; it is the counterpart of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Basic")}`TauCeti.Symbol.ofSpatial`. -/
 def ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) :
     ParameterSymbol n Λ V W 0 where
   coefficient p := if p.2 ∈ Λ then f p.1.1 else 0
@@ -747,14 +771,14 @@ theorem coefficient_ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : Co
   simp [ofSpatial, hz]
 
 /-- The coefficient of a parameter-dependent symbol is smooth at every point whose spectral
-parameter lies in `Λ`. -/
+parameter lies in {lean}`Λ`. -/
 theorem contDiffAt_coefficient (a : ParameterSymbol n Λ V W m)
     {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} (hp : p.2 ∈ Λ) :
     ContDiffAt ℝ ∞ a.coefficient p :=
   (a.contDiffOn_coefficient p ⟨mem_univ _, hp⟩).contDiffAt
     ((isOpen_univ.prod Λ.isOpen).mem_nhds ⟨mem_univ _, hp⟩)
 
-/-- The coefficient is differentiable at every point with spectral parameter in `Λ`. -/
+/-- The coefficient is differentiable at every point with spectral parameter in {lean}`Λ`. -/
 theorem differentiableAt_coefficient (a : ParameterSymbol n Λ V W m)
     {p : (CoordinateSpace n × CoordinateSpace n) × ℂ} (hp : p.2 ∈ Λ) :
     DifferentiableAt ℝ a.coefficient p :=
@@ -763,13 +787,14 @@ theorem differentiableAt_coefficient (a : ParameterSymbol n Λ V W m)
 /-! ### Quasi-homogeneous symbols -/
 
 open scoped Classical in
-/-- A smooth function `f((x, ξ), z)` that is quasi-homogeneous of degree `m`,
-`f((x, t ξ), t² z) = t ^ m f((x, ξ), z)` for `t > 0`, as a parameter-dependent symbol of order `m`
-on `Λ`. Examples are the spectral parameter `z` itself, of order `2`
-(`TauCeti.ParameterSymbol.spectralParameter`), and homogeneous polynomials of degree `m` in `ξ`
-with coefficients depending on the position, the single summands of the symbol of a differential
-operator; the symbol of a general differential operator is assembled from these in
-`TauCeti.ParameterSymbol.ofDifferentialSymbol`. -/
+/-- A smooth function $`f((x, \xi), z)` that is quasi-homogeneous of degree {lean}`m`,
+$`f((x, t \xi), t^2 z) = t^m f((x, \xi), z)` for $`t > 0`, as a parameter-dependent symbol of order
+{lean}`m` on {lean}`Λ`. Examples are the spectral parameter $`z` itself, of order $`2`
+({forward}`TauCeti.ParameterSymbol.spectralParameter`), and homogeneous polynomials of degree
+{lean}`m` in $`\xi` with coefficients depending on the position, the single summands of the symbol
+of a differential operator; the symbol of a general differential operator is assembled from these in
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Differential")}`TauCeti.ParameterSymbol.ofDifferentialSymbol`.
+-/
 def ofQuasiHomogeneous (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → V →L[ℂ] W)
     (hf : ContDiff ℝ ∞ f)
     (hhom : ∀ t : ℝ, 0 < t → ∀ p, f (parameterDilation n t p) = t ^ m • f p) :
@@ -795,7 +820,7 @@ theorem coefficient_ofQuasiHomogeneous
 /-! ### The spectral parameter -/
 
 variable (V) in
-/-- The spectral parameter `z • id` as a parameter-dependent symbol of order `2`: a spectral
+/-- The spectral parameter $`z \cdot id` as a parameter-dependent symbol of order $`2`: a spectral
 parameter counts as two frequency orders. -/
 def spectralParameter : ParameterSymbol n Λ V V 2 :=
   ofQuasiHomogeneous (fun p => p.2 • ContinuousLinearMap.id ℂ V)

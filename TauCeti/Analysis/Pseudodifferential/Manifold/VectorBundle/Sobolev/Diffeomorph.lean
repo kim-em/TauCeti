@@ -8,60 +8,65 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Semilinear
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundle maps covering diffeomorphisms acting on the Sobolev spaces of sections
 
-Let `Φ : M → N` be a diffeomorphism of manifolds modelled on `ℝⁿ`, and let `E → M` and `E' → N` be
-smooth complex vector bundles with finite-dimensional fibres. A map `A` from the smooth sections of
-`E'` to those of `E` *covers* `Φ` when
+Let $`\Phi : M \to N` be a diffeomorphism of manifolds modelled on $`\mathbb{R}^n`, and let
+$`E \to M` and $`E' \to N` be smooth complex vector bundles with finite-dimensional fibres. A map
+$`A` from the smooth sections of $`E'` to those of $`E` _covers_ $`\Phi` when
 
-`A (g s) = (g ∘ Φ) A s`
+$`A(g s) = (g \circ \Phi) A(s)`
 
-for every smooth complex-valued function `g` on `N`. For instance the pullback `s ↦ s ∘ Φ` of
-sections (`ContMDiffSection.pullback`, by
-`ContMDiffSection.pullback_smul_function_of_normedAlgebra`) covers `Φ`, and so does
-`s ↦ α ∘ s ∘ Φ` for every smooth bundle map `α : Φ^* E' → E`; a group acting on `M` and, by
-fibrewise linear maps, on `E` acts on the sections of `E` by such maps. This file shows that such
-maps act on the Sobolev spaces `H^s(M; E)` of chart and frame data
-(`TauCeti.sectionChartSobolevSpace`).
+for every smooth complex-valued function $`g` on $`N`. For instance the pullback
+$`s \mapsto s \circ \Phi` of sections ({name}`ContMDiffSection.pullback`, by
+{name}`ContMDiffSection.pullback_smul_function_of_normedAlgebra`) covers $`\Phi`, and so does
+$`s \mapsto \alpha \circ s \circ \Phi` for every smooth bundle map $`\alpha : \Phi^* E' \to E`; a
+group acting on $`M` and, by fibrewise linear maps, on $`E` acts on the sections of $`E` by such
+maps. This file shows that such maps act on the Sobolev spaces $`H^s(M; E)` of chart and frame data
+({name}`TauCeti.sectionChartSobolevSpace`).
 
-* **Transport of chart readings.** Chart and frame data of `E` transport along a diffeomorphism
-  `Ψ : N → M` to data of the pullback bundle `Ψ^* E`: the charts `Ψ ≫ eᵢ`, the same cutoffs `ψᵢ`,
-  the pulled-back trivializations and the functions `ρᵢ ∘ Ψ`. The chart readings of the pullback
-  `u ∘ Ψ` of a section in the transported data are those of `u`
-  (`Diffeomorph.sectionChartReading_pullback`, in
-  `TauCeti/Geometry/Manifold/VectorBundle/Sobolev/Completion/Pullback.lean`).
-* **The estimate.** If `A` covers `Φ`, then `u ↦ (A u) ∘ Φ⁻¹` is linear over the smooth functions on
-  `N`, so it is a pseudodifferential operator of order `0` from `E'` to `Φ⁻¹^* E`
-  (`TauCeti.mem_sectionClassicalPseudodifferentialOperators_zero_of_map_smul`). Its Sobolev estimate
-  (`TauCeti.exists_norm_sectionChartReading_apply_le`), read through the transported data, bounds
-  the chart readings of `A u` in any data of `E` by those of `u` in a chart partition of `E'`
-  (`TauCeti.exists_norm_sectionChartReading_apply_le_of_map_smul`).
-* **The action.** A linear equivalence `A` covering `Φ` therefore extends by continuity to an
-  isomorphism `H^s(N; E') ≃L H^s(M; E)` for every real `s`
-  (`LinearEquiv.sectionChartSobolevEquiv`), with inverse the extension of `A⁻¹`, which covers `Φ⁻¹`
-  (`LinearEquiv.sectionChartSobolevEquiv_symm`). These isomorphisms are functorial
-  (`LinearEquiv.sectionChartSobolevEquiv_trans`) and commute with the inclusions `H^s ⊆ H^r`
-  (`LinearEquiv.sectionChartSobolevInclusion_comp_sectionChartSobolevEquiv`).
-* **Intertwining operators.** If classical pseudodifferential operators `P` on `M` and `P'` on `N`
-  satisfy `P ∘ A = B ∘ P'` for equivalences `A`, `B` covering `Φ`, then their extensions
-  `H^s → H^q` satisfy the same relation with the actions of `A` and `B`
-  (`LinearEquiv.sectionChartSobolevExtension_comp_sectionChartSobolevEquiv`). In particular an
-  operator invariant under a group acting on a bundle has extensions commuting with the action on
+* *Transport of chart readings.* Chart and frame data of $`E` transport along a diffeomorphism
+  $`\Psi : N \to M` to data of the pullback bundle $`\Psi^* E`: the charts $`\Psi \gg e_i`, the same
+  cutoffs $`\psi_i`, the pulled-back trivializations and the functions $`\rho_i \circ \Psi`. The
+  chart readings of the pullback $`u \circ \Psi` of a section in the transported data are those of
+  $`u` ({name}`Diffeomorph.sectionChartReading_pullback`, in
+  {module}`TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion.Pullback`).
+* *The estimate.* If $`A` covers $`\Phi`, then $`u \mapsto (A u) \circ \Phi^{-1}` is linear over the
+  smooth functions on $`N`, so it is a pseudodifferential operator of order $`0` from $`E'` to
+  $`(\Phi^{-1})^* E`
+  ({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_zero_of_map_smul`). Its Sobolev
+  estimate ({name}`TauCeti.exists_norm_sectionChartReading_apply_le`), read through the transported
+  data, bounds the chart readings of $`A u` in any data of $`E` by those of $`u` in a chart
+  partition of $`E'` ({forward}`TauCeti.exists_norm_sectionChartReading_apply_le_of_map_smul`).
+* *The action.* A linear equivalence $`A` covering $`\Phi` therefore extends by continuity to an
+  isomorphism $`H^s(N; E') \simeq_L H^s(M; E)` for every real $`s`
+  ({forward}`LinearEquiv.sectionChartSobolevEquiv`), with inverse the extension of $`A^{-1}`, which
+  covers $`\Phi^{-1}` ({forward}`LinearEquiv.sectionChartSobolevEquiv_symm`). These isomorphisms are
+  functorial ({forward}`LinearEquiv.sectionChartSobolevEquiv_trans`) and commute with the inclusions
+  $`H^s \subseteq H^r`
+  ({forward}`LinearEquiv.sectionChartSobolevInclusion_comp_sectionChartSobolevEquiv`).
+* *Intertwining operators.* If classical pseudodifferential operators $`P` on $`M` and $`P'` on $`N`
+  satisfy $`P \circ A = B \circ P'` for equivalences $`A`, $`B` covering $`\Phi`, then their
+  extensions $`H^s \to H^q` satisfy the same relation with the actions of $`A` and $`B`
+  ({forward}`LinearEquiv.sectionChartSobolevExtension_comp_sectionChartSobolevEquiv`). In particular
+  an operator invariant under a group acting on a bundle has extensions commuting with the action on
   the Sobolev spaces.
 
 ## Main definitions
 
-* `LinearEquiv.sectionChartSobolevEquiv`: the isomorphism `H^s(N; E') ≃L H^s(M; E)` extending a
-  linear equivalence of smooth sections that covers a diffeomorphism `M → N`.
+* {forward}`LinearEquiv.sectionChartSobolevEquiv`: the isomorphism $`H^s(N; E') \simeq_L H^s(M; E)`
+  extending a linear equivalence of smooth sections that covers a diffeomorphism $`M \to N`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles over compact manifolds and their invariance under
   changes of charts and frames).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. **87** (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. *87* (1968),
   §5 (the action of a compact group on the Sobolev spaces of an equivariant bundle).
 -/
 
@@ -92,8 +97,8 @@ variable {Φ : M ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, Coordinate
   {A : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
 
 variable (Φ A) in
-/-- The operator `u ↦ (A u) ∘ Φ⁻¹` from the sections of `E'` to those of the pullback of `E` along
-`Φ⁻¹`, both bundles over `N`. -/
+/-- The operator $`u \mapsto (A u) \circ \Phi^{-1}` from the sections of {lean}`E'` to those of the
+pullback of {lean}`E` along $`\Phi^{-1}`, both bundles over {lean}`N`. -/
 private def pullbackSymmComp :
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ]
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, ContinuousMap.ofClass Φ.symm.toContMDiffMap *ᵖ E⟯ where
@@ -115,8 +120,8 @@ private theorem pullbackSymmComp_apply (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace
 
 variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ N] [T2Space N]
 
-/-- If `A (g u) = (g ∘ Φ) A u`, then `u ↦ (A u) ∘ Φ⁻¹` is linear over the smooth functions on
-`N`, so it is a pseudodifferential operator of order `0`. -/
+/-- If $`A(g u) = (g \circ \Phi) A(u)`, then $`u \mapsto (A u) \circ \Phi^{-1}` is linear over the
+smooth functions on {lean}`N`, so it is a pseudodifferential operator of order $`0`. -/
 private theorem pullbackSymmComp_mem
     (hA : ∀ (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), N; 𝓘(ℝ, ℂ), ℂ⟯) u,
       A (g • u) = Φ.compRightComplexAlgEquiv g • A u) :
@@ -141,16 +146,19 @@ variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ V']
   [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), N; ℝ⟯}
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ V'}
 
-/-- **Maps covering a diffeomorphism are bounded on the Sobolev scale.** Let `Φ : M → N` be a
-diffeomorphism and `A` a map from the smooth sections of a bundle `E'` over `N` to those of a
-bundle `E` over `M` with `A (g u) = (g ∘ Φ) A u` for every smooth function `g` on `N`, such as
-`u ↦ α ∘ u ∘ Φ` for a smooth bundle map `α : Φ^* E' → E`. Let `φⱼ` be cutoffs in charts `fⱼ` of `N`
-whose readings on `N` add up to `1`, with trivializations `t'ⱼ` of `E'` and functions `χⱼ`
-supported in their base sets and equal to `1` on `fⱼ⁻¹(supp φⱼ)`. For any finitely many cutoffs
-`ψᵢ` in charts `eᵢ` of `M`, trivializations `tᵢ` of `E` with cutoffs `ρᵢ`, and orders `q ≤ s`,
-there is a constant `C` such that every smooth section `u` of `E'` satisfies
+/-- *Maps covering a diffeomorphism are bounded on the Sobolev scale.* Let $`\Phi : M \to N` be a
+diffeomorphism and {lean}`A` a map from the smooth sections of a bundle {lean}`E'` over {lean}`N` to
+those of a bundle {lean}`E` over {lean}`M` with $`A(g u) = (g \circ \Phi) A(u)` for every smooth
+function $`g` on {lean}`N`, such as $`u \mapsto \alpha \circ u \circ \Phi` for a smooth bundle map
+$`\alpha : \Phi^* E' \to E`. Let $`\varphi_j` be cutoffs in charts $`f_j` of {lean}`N` whose
+readings on {lean}`N` add up to $`1`, with trivializations $`t'_j` of {lean}`E'` and functions
+$`\chi_j` supported in their base sets and equal to $`1` on
+$`f_j^{-1}(\operatorname{supp}(\varphi_j))`. For any finitely many cutoffs $`\psi_i` in charts
+$`e_i` of {lean}`M`, trivializations $`t_i` of {lean}`E` with cutoffs $`\rho_i`, and orders
+$`q \le s`, there is a constant $`C` such that every smooth section $`u` of {lean}`E'` satisfies
 
-`‖(ψᵢ · (ρᵢ b_k*(tᵢ (A u)) ∘ eᵢ⁻¹))ᵢₖ‖_{⨁ H^q} ≤ C ‖(φⱼ · (χⱼ b'ₗ*(t'ⱼ u) ∘ fⱼ⁻¹))ⱼₗ‖_{⨁ H^s}`. -/
+$`\|(\psi_i \cdot (\rho_i b_k^*(t_i(A u)) \circ e_i^{-1}))_{ik}\|_{\bigoplus H^q} \le C \|(\varphi_j \cdot (\chi_j b'^*_l(t'_j(u)) \circ f_j^{-1}))_{jl}\|_{\bigoplus H^s}`.
+-/
 theorem exists_norm_sectionChartReading_apply_le_of_map_smul
     (hA : ∀ (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), N; 𝓘(ℝ, ℂ), ℂ⟯) u,
       A (g • u) = Φ.compRightComplexAlgEquiv g • A u)
@@ -208,14 +216,15 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [IsManifold 𝓘(ℝ, C
   (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((f j).symm y) = 1)
 
 variable (A he ψ t ρ hρ b hf φ t' χ hχ b') in
-/-- **Maps covering a diffeomorphism act on the Sobolev spaces.** Let `Φ : M → N` be a
-diffeomorphism and `A` a linear equivalence from the smooth sections of a bundle `E'` over `N` to
-those of a bundle `E` over `M` with `A (g u) = (g ∘ Φ) A u` for the smooth functions `g` on `N`,
-such as `u ↦ α ∘ u ∘ Φ` for a smooth isomorphism of bundles `α : Φ^* E' → E`. For chart and frame
-data of `E` and `E'` whose cutoffs add up to `1` (so that `M` and `N` are compact), `A` extends
-by continuity to an isomorphism `H^s(N; E') ≃L H^s(M; E)` of the Sobolev spaces, for every real
-order `s`. Its inverse is the extension of `A⁻¹`
-(`LinearEquiv.sectionChartSobolevEquiv_symm`). -/
+/-- *Maps covering a diffeomorphism act on the Sobolev spaces.* Let $`\Phi : M \to N` be a
+diffeomorphism and {lean}`A` a linear equivalence from the smooth sections of a bundle {lean}`E'`
+over {lean}`N` to those of a bundle {lean}`E` over {lean}`M` with $`A(g u) = (g \circ \Phi) A(u)`
+for the smooth functions $`g` on {lean}`N`, such as $`u \mapsto \alpha \circ u \circ \Phi` for a
+smooth isomorphism of bundles $`\alpha : \Phi^* E' \to E`. For chart and frame data of {lean}`E` and
+{lean}`E'` whose cutoffs add up to $`1` (so that {lean}`M` and {lean}`N` are compact), {lean}`A`
+extends by continuity to an isomorphism $`H^s(N; E') \simeq_L H^s(M; E)` of the Sobolev spaces, for
+every real order {lean}`s`. Its inverse is the extension of $`A^{-1}`
+({forward}`LinearEquiv.sectionChartSobolevEquiv_symm`). -/
 def sectionChartSobolevEquiv (s : ℝ) :
     sectionChartSobolevSpace hf φ t' χ hχ b' s ≃L[ℂ] sectionChartSobolevSpace he ψ t ρ hρ b s :=
   A.extend (toSectionChartSobolevSpace hf φ t' χ hχ b' s)
@@ -230,7 +239,7 @@ def sectionChartSobolevEquiv (s : ℝ) :
         (hρ := hχ) (b := b') (A := A.symm.toLinearMap)
         (A.symm_map_smul_compRightComplexAlgEquiv hA) hψ hρψ le_rfl))
 
-/-- On smooth sections the action of `A` on the Sobolev spaces is `A`. -/
+/-- On smooth sections the action of {lean}`A` on the Sobolev spaces is {lean}`A`. -/
 @[simp]
 theorem sectionChartSobolevEquiv_toSectionChartSobolevSpace {s : ℝ}
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯) :
@@ -239,7 +248,7 @@ theorem sectionChartSobolevEquiv_toSectionChartSobolevSpace {s : ℝ}
       toSectionChartSobolevSpace he ψ t ρ hρ b s (A u) :=
   LinearEquiv.extend_eq _ _ _ _ _ _ _ u
 
-/-- The inverse of the action of `A` on the Sobolev spaces is the action of `A⁻¹`. -/
+/-- The inverse of the action of {lean}`A` on the Sobolev spaces is the action of $`A^{-1}`. -/
 @[simp]
 theorem sectionChartSobolevEquiv_symm {s : ℝ} :
     (A.sectionChartSobolevEquiv he ψ t ρ hρ b hf φ t' χ hχ b' hA hψ hρψ hφ hχφ s).symm =
@@ -250,11 +259,11 @@ theorem sectionChartSobolevEquiv_symm {s : ℝ} :
     sectionChartSobolevEquiv_toSectionChartSobolevSpace, ContinuousLinearEquiv.symm_apply_eq,
     sectionChartSobolevEquiv_toSectionChartSobolevSpace, apply_symm_apply]
 
-/-- **The identity acts as the change of chart and frame data.** The identity of the smooth
-sections of `E`, which covers the identity of `M`, acts from the Sobolev space of one choice of
-chart and frame data for `E` to that of another as the isomorphism
-`TauCeti.sectionChartSobolevSpaceCongr`. For the same data on both sides this is the identity
-(`LinearMap.rangeClosureCongr_self`). -/
+/-- *The identity acts as the change of chart and frame data.* The identity of the smooth sections
+of {lean}`E`, which covers the identity of {lean}`M`, acts from the Sobolev space of one choice of
+chart and frame data for {lean}`E` to that of another as the isomorphism
+{name}`TauCeti.sectionChartSobolevSpaceCongr`. For the same data on both sides this is the identity
+({name}`LinearMap.rangeClosureCongr_self`). -/
 @[simp]
 theorem sectionChartSobolevEquiv_refl {ι₂ κ₂ : Type*} [Fintype ι₂] [Fintype κ₂]
     {c : ι₂ → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -270,7 +279,7 @@ theorem sectionChartSobolevEquiv_refl {ι₂ κ₂ : Type*} [Fintype ι₂] [Fin
       sectionChartSobolevSpaceCongr hc θ r σ hσ d he ψ t ρ hρ b hθ hσθ hψ hρψ s :=
   ContinuousLinearEquiv.coe_injective (LinearMap.rangeClosure_ext _ fun u ↦ by simp)
 
-/-- **The action commutes with the inclusions** `H^s ⊆ H^r` for `r ≤ s`. -/
+/-- *The action commutes with the inclusions* $`H^s \subseteq H^r` for $`r \le s`. -/
 theorem sectionChartSobolevInclusion_comp_sectionChartSobolevEquiv {r s : ℝ} (h : r ≤ s) :
     sectionChartSobolevInclusion he ψ t ρ hρ b h ∘L
         (A.sectionChartSobolevEquiv he ψ t ρ hρ b hf φ t' χ hχ b' hA hψ hρψ hφ hχφ s :
@@ -280,8 +289,9 @@ theorem sectionChartSobolevInclusion_comp_sectionChartSobolevEquiv {r s : ℝ} (
         sectionChartSobolevInclusion hf φ t' χ hχ b' h :=
   LinearMap.rangeClosure_ext _ fun u ↦ by simp
 
-/-- **The action is functorial.** If `A` covers `Φ : M → N` and `B` covers `Ψ : L → M`, then acting
-on the Sobolev spaces by `A` and then by `B` is acting by `B ∘ A`, which covers `Φ ∘ Ψ`. -/
+/-- *The action is functorial.* If {lean}`A` covers $`\Phi : M \to N` and {lean}`B` covers
+$`\Psi : L \to M`, then acting on the Sobolev spaces by {lean}`A` and then by {lean}`B` is acting by
+$`B \circ A`, which covers $`\Phi \circ \Psi`. -/
 @[simp]
 theorem sectionChartSobolevEquiv_trans [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ L] [T2Space L]
     [FiniteDimensional ℂ V''] {ι₂ κ₂ : Type*} [Fintype ι₂] [Fintype κ₂]
@@ -333,13 +343,15 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
   {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯}
   {m : ℝ}
 
-/-- **Intertwined operators have intertwined extensions.** Let `P : Γ(E) → Γ(F)` on `M` and
-`P' : Γ(E') → Γ(F')` on `N` be classical pseudodifferential operators of order `m`, and let
-`A : Γ(E') ≃ Γ(E)` and `C : Γ(F') ≃ Γ(F)` cover a diffeomorphism `Φ : M → N`, with
-`P ∘ A = C ∘ P'`. Then the extensions `H^s → H^q`, `q ≤ s - m`, of `P` and `P'` satisfy the same
-relation with the actions of `A` and `C` on the Sobolev spaces. For `M = N`, `E' = E`, `F' = F`
-and `P' = P`, this says that the extension of an operator invariant under maps covering a
-diffeomorphism commutes with their action on the Sobolev spaces. -/
+/-- *Intertwined operators have intertwined extensions.* Let $`P : \Gamma(E) \to \Gamma(F)` on
+{lean}`M` and $`P' : \Gamma(E') \to \Gamma(F')` on {lean}`N` be classical pseudodifferential
+operators of order {lean}`m`, and let $`A : \Gamma(E') \simeq \Gamma(E)` and
+$`C : \Gamma(F') \simeq \Gamma(F)` cover a diffeomorphism $`\Phi : M \to N`, with
+$`P \circ A = C \circ P'`. Then the extensions $`H^s \to H^q`, $`q \le s - m`, of {lean}`P` and
+{lean}`P'` satisfy the same relation with the actions of {lean}`A` and {lean}`C` on the Sobolev
+spaces. For $`M = N`, $`E' = E`, $`F' = F` and $`P' = P`, this says that the extension of an
+operator invariant under maps covering a diffeomorphism commutes with their action on the Sobolev
+spaces. -/
 theorem sectionChartSobolevExtension_comp_sectionChartSobolevEquiv
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)

@@ -13,59 +13,68 @@ import TauCeti.Analysis.InnerProductSpace.FunctionalCalculusComparison
 import TauCeti.Analysis.InnerProductSpace.Positive.Similarity
 import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Gram
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adjoints and moduli of symbols between Hermitian bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres. The principal symbol of a classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` is a smooth positively homogeneous `Hom(E, F)`-valued symbol `s` of
-degree `m` on the cotangent bundle (`TauCeti.sectionHomogeneousCotangentSymbols`). This file
-develops the adjoint of such a symbol, which together with the fibrewise composites
-(`TauCeti.comp_mem_sectionHomogeneousCotangentSymbols`) builds the block symbols of external
-products of elliptic symbols, and the modulus `|s| = (s† s) ^ (1/2)` of the polar decomposition
-`s = U |s|` (`TauCeti.sectionSymbolPolarFactor_comp_operatorAbs`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres. The principal symbol of a classical pseudodifferential
+operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol $`s` of degree $`m` on the cotangent bundle
+({name}`TauCeti.sectionHomogeneousCotangentSymbols`). This file develops the adjoint of such a
+symbol, which together with the fibrewise composites
+({name}`TauCeti.comp_mem_sectionHomogeneousCotangentSymbols`) builds the block symbols of external
+products of elliptic symbols, and the modulus $`|s| = (s^\dagger s)^{1/2}` of the polar
+decomposition $`s = U |s|`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PolarDecomposition")}`TauCeti.sectionSymbolPolarFactor_comp_operatorAbs`).
 
-**Adjoints.** When the fibres of `E` and `F` carry Hermitian inner products depending smoothly on
-the base point, the fibrewise adjoints `s(x, ξ)† : F_x → E_x` (`TauCeti.sectionSymbolAdjoint`)
-reverse fibrewise composites and conjugate scalar factors
-(`TauCeti.sectionSymbolAdjoint_comp`, `TauCeti.sectionSymbolAdjoint_smul`), are carried along by
-the adjoints of fibre maps that carry `s` along (`TauCeti.apply_sectionSymbolAdjoint_apply`), so
-that the adjoint of a symbol invariant under fibrewise unitary maps is invariant, and form a smooth
-homogeneous `Hom(F, E)`-valued symbol of degree `m`
-(`TauCeti.sectionSymbolAdjoint_mem_sectionHomogeneousCotangentSymbols`). Here the frames are not
-orthonormal, so the matrix of `s(x, ξ)†` is not the adjoint of the matrix `B` of `s(x, ξ)`: it is
-`K_E⁻¹ B† K_F` for the Gram operators `K_E`, `K_F` of the frames, which depend smoothly on `x`.
+*Adjoints.* When the fibres of $`E` and $`F` carry Hermitian inner products depending smoothly on
+the base point, the fibrewise adjoints $`s(x, \xi)^\dagger : F_x \to E_x`
+({forward}`TauCeti.sectionSymbolAdjoint`) reverse fibrewise composites and conjugate scalar factors
+({forward}`TauCeti.sectionSymbolAdjoint_comp`, {forward}`TauCeti.sectionSymbolAdjoint_smul`), are
+carried along by the adjoints of fibre maps that carry $`s` along
+({forward}`TauCeti.apply_sectionSymbolAdjoint_apply`), so that the adjoint of a symbol invariant
+under fibrewise unitary maps is invariant, and form a smooth homogeneous
+$`\operatorname{Hom}(F, E)`-valued symbol of degree $`m`
+({forward}`TauCeti.sectionSymbolAdjoint_mem_sectionHomogeneousCotangentSymbols`). Here the frames
+are not orthonormal, so the matrix of $`s(x, \xi)^\dagger` is not the adjoint of the matrix $`B` of
+$`s(x, \xi)`: it is $`K_E^{-1} B^\dagger K_F` for the Gram operators $`K_E`, $`K_F` of the frames,
+which depend smoothly on $`x`.
 
-**The modulus.** If `s` is injective at every nonzero covector, the Gram symbol `s† s` is
-positive and injective there (`TauCeti.isPositive_and_injective_sectionSymbolAdjoint_comp_self`), so
-its real powers (`TauCeti.sectionSymbolRpow`) are smooth homogeneous symbols, `(s† s) ^ z` of
-degree `2 m z`
-(`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_mem_sectionHomogeneousCotangentSymbols`).
-The square root is the fibrewise modulus `|s(x, ξ)|` (`LinearMap.operatorAbs`) at nonzero covectors
-(`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_half_eq_operatorAbs`). So, when `s` is
-injective at nonzero covectors and the Hermitian structures are smooth, the square root
-`(s† s) ^ (1/2)` is a smooth homogeneous symbol of degree `m` that agrees with `|s(x, ξ)|` at
-nonzero covectors.
+*The modulus.* If $`s` is injective at every nonzero covector, the Gram symbol $`s^\dagger s` is
+positive and injective there
+({forward}`TauCeti.isPositive_and_injective_sectionSymbolAdjoint_comp_self`), so its real powers
+({name}`TauCeti.sectionSymbolRpow`) are smooth homogeneous symbols, $`(s^\dagger s)^z` of degree
+$`2 m z`
+({forward}`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_mem_sectionHomogeneousCotangentSymbols`).
+The square root is the fibrewise modulus $`|s(x, \xi)|` ({name}`LinearMap.operatorAbs`) at nonzero
+covectors ({forward}`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_half_eq_operatorAbs`).
+So, when $`s` is injective at nonzero covectors and the Hermitian structures are smooth, the square
+root $`(s^\dagger s)^{1/2}` is a smooth homogeneous symbol of degree $`m` that agrees with
+$`|s(x, \xi)|` at nonzero covectors.
 
 ## Main definitions
 
-* `TauCeti.sectionSymbolAdjoint V W s`: the fibrewise adjoint `s(x, ξ)†`.
+* {forward}`TauCeti.sectionSymbolAdjoint` applied to $`V`, $`W` and $`s`: the fibrewise adjoint
+  $`s(x, \xi)^\dagger`.
 
 ## Main results
 
-* `TauCeti.apply_sectionSymbolAdjoint_apply`: transport of fibrewise adjoints along adjoint pairs
-  of fibre maps.
-* `TauCeti.sectionSymbolAdjoint_mem_sectionHomogeneousCotangentSymbols`: adjoints of smooth
+* {forward}`TauCeti.apply_sectionSymbolAdjoint_apply`: transport of fibrewise adjoints along adjoint
+  pairs of fibre maps.
+* {forward}`TauCeti.sectionSymbolAdjoint_mem_sectionHomogeneousCotangentSymbols`: adjoints of smooth
   homogeneous symbols.
-* `TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_mem_sectionHomogeneousCotangentSymbols`:
-  the real powers of the Gram symbol `s† s` are smooth homogeneous symbols.
-* `TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_half_eq_operatorAbs`: the square root
-  of the Gram symbol is the modulus.
+* {forward}`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_mem_sectionHomogeneousCotangentSymbols`:
+  the real powers of the Gram symbol $`s^\dagger s` are smooth homogeneous symbols.
+* {forward}`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_half_eq_operatorAbs`: the
+  square root of the Gram symbol is the modulus.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §9 (the block symbol of an external product).
 -/
 
@@ -94,9 +103,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
   {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
 
 variable (V W s) in
-/-- The **fibrewise adjoint** of a `Hom(E, F)`-valued symbol `s` between bundles with Hermitian
-fibres: at a covector `ξ ∈ T*ₓM`, the adjoint `s(x, ξ)† : F_x → E_x` of `s(x, ξ)` for the inner
-products of the finite-dimensional fibres. -/
+/-- The *fibrewise adjoint* of a $`\operatorname{Hom}(E, F)`-valued symbol {lean}`s` between bundles
+with Hermitian fibres: at a covector $`\xi \in T^*_x M`, the adjoint
+$`s(x, \xi)^\dagger : F_x \to E_x` of $`s(x, \xi)` for the inner products of the finite-dimensional
+fibres. -/
 def sectionSymbolAdjoint (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     F x →ₗ[ℂ] E x :=
   haveI := VectorBundle.finiteDimensional ℂ V E x
@@ -112,7 +122,7 @@ theorem sectionSymbolAdjoint_eq (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateS
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
 /-- The defining property of the fibrewise adjoint, on the left of the inner product:
-`⟪s(x, ξ)† w, v⟫ = ⟪w, s(x, ξ) v⟫`. -/
+$`\langle s(x, \xi)^\dagger w, v \rangle = \langle w, s(x, \xi) v \rangle`. -/
 @[simp]
 theorem sectionSymbolAdjoint_inner_left (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) (v : E x) (w : F x) :
@@ -123,7 +133,7 @@ theorem sectionSymbolAdjoint_inner_left (x : M)
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
 /-- The defining property of the fibrewise adjoint, on the right of the inner product:
-`⟪v, s(x, ξ)† w⟫ = ⟪s(x, ξ) v, w⟫`. -/
+$`\langle v, s(x, \xi)^\dagger w \rangle = \langle s(x, \xi) v, w \rangle`. -/
 @[simp]
 theorem sectionSymbolAdjoint_inner_right (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) (v : E x) (w : F x) :
@@ -144,8 +154,8 @@ theorem sectionSymbolAdjoint_sectionSymbolAdjoint :
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
 /-- The fibrewise adjoint of a fibrewise composite is the reversed composite of the adjoints:
-`(s' s)† = s† s'†`. It is not a `simp` lemma, since the model fibre `W` of the intermediate bundle
-does not appear on the left. -/
+$`(s' s)^\dagger = s^\dagger s'^\dagger`. It is not a {tactic}`simp` lemma, since the model fibre
+{lean}`W` of the intermediate bundle does not appear on the left. -/
 theorem sectionSymbolAdjoint_comp {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U]
     [FiniteDimensional ℂ U] {G : M → Type*} [TopologicalSpace (TotalSpace U G)]
     [∀ x, NormedAddCommGroup (G x)] [∀ x, InnerProductSpace ℂ (G x)] [FiberBundle U G]
@@ -161,8 +171,8 @@ theorem sectionSymbolAdjoint_comp {U : Type*} [NormedAddCommGroup U] [NormedSpac
     LinearMap.adjoint_comp]
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The fibrewise adjoint of a scalar multiple `a s` of a symbol by a scalar function `a` is
-`conj a s†`. -/
+/-- The fibrewise adjoint of a scalar multiple $`a s` of a symbol by a scalar function {lean}`a` is
+$`\overline{a} s^\dagger`. -/
 @[simp]
 theorem sectionSymbolAdjoint_smul
     (a : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ) (x : M)
@@ -174,12 +184,15 @@ theorem sectionSymbolAdjoint_smul
   rw [sectionSymbolAdjoint_eq, sectionSymbolAdjoint_eq, map_smulₛₗ]
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Transport of fibrewise adjoints.** Let `ξ'` be a covector at `x'` and `ξ` one at `x`, and let
-linear maps `A : F_{x'} → F_x` and `B : E_x → E_{x'}` carry `s` at `ξ'` to `s` at `ξ`,
-`A ∘ s(x', ξ') ∘ B = s(x, ξ)`. Then their adjoints `A' = B†` and `B' = A†`, given through
-`⟪A' u, v⟫ = ⟪u, B v⟫` and `⟪B' w, z⟫ = ⟪w, A z⟫`, carry the adjoint `s†` at `ξ'` to `s†` at `ξ`:
-`A' ∘ s(x', ξ')† ∘ B' = s(x, ξ)†`. For unitary `A` and `B`, `A' = B⁻¹` and `B' = A⁻¹`, so the
-adjoint of a symbol invariant under fibrewise unitary maps is invariant. -/
+/-- *Transport of fibrewise adjoints.* Let {lean}`ξ'` be a covector at {lean}`x'` and {lean}`ξ` one
+at {lean}`x`, and let linear maps $`A : F_{x'} \to F_x` and $`B : E_x \to E_{x'}` carry {lean}`s` at
+{lean}`ξ'` to {lean}`s` at {lean}`ξ`, $`A \circ s(x', \xi') \circ B = s(x, \xi)`. Then their
+adjoints $`A' = B^\dagger` and $`B' = A^\dagger`, given through
+$`\langle A' u, v \rangle = \langle u, B v \rangle` and
+$`\langle B' w, z \rangle = \langle w, A z \rangle`, carry the adjoint $`s^\dagger` at {lean}`ξ'` to
+$`s^\dagger` at {lean}`ξ`: $`A' \circ s(x', \xi')^\dagger \circ B' = s(x, \xi)^\dagger`. For unitary
+{lean}`A` and {lean}`B`, $`A' = B^{-1}` and $`B' = A^{-1}`, so the adjoint of a symbol invariant
+under fibrewise unitary maps is invariant. -/
 theorem apply_sectionSymbolAdjoint_apply {x x' : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ}
     {ξ' : TangentSpace 𝓘(ℝ, CoordinateSpace n) x' →L[ℝ] ℝ} (A : F x' →ₗ[ℂ] F x)
@@ -199,10 +212,11 @@ variable [VectorBundle ℝ V E] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, Coordin
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [VectorBundle ℝ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **The matrix of the adjoint in a pair of frames.** At a point `x` of the base sets of
-trivializations `t'` of `E` and `t` of `F`, let `K_E`, `K_F` be the Gram operators of the frames
-`L_E ∘ t'ₓ` and `L_F ∘ tₓ`, with `K_E` invertible, and `A` the matrix `tₓ ∘ s(x, ξ) ∘ t'ₓ⁻¹` of
-`s(x, ξ)`. Then `s(x, ξ)†` reads `L_E⁻¹ K_E⁻¹ (L_F A L_E⁻¹)† K_F L_F` in these frames. -/
+/-- *The matrix of the adjoint in a pair of frames.* At a point {lean}`x` of the base sets of
+trivializations {lean}`t'` of {lean}`E` and {lean}`t` of {lean}`F`, let $`K_E`, $`K_F` be the Gram
+operators of the frames $`L_E \circ t'_x` and $`L_F \circ t_x`, with $`K_E` invertible, and
+{lean}`A` the matrix $`t_x \circ s(x, \xi) \circ t'^{-1}_x` of $`s(x, \xi)`. Then
+$`s(x, \xi)^\dagger` reads $`L_E^{-1} K_E^{-1} (L_F A L_E^{-1})^\dagger K_F L_F` in these frames. -/
 private theorem continuousLinearMapAt_sectionSymbolAdjoint_apply {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} [FiniteDimensional ℂ (E x)]
     [FiniteDimensional ℂ (F x)] {t : Trivialization W (π W F)} [MemTrivializationAtlas t]
@@ -229,13 +243,14 @@ private theorem continuousLinearMapAt_sectionSymbolAdjoint_apply {x : M}
     LinearMap.adjoint_inner_right, ContinuousLinearMap.adjoint_inner_right,
     ContinuousLinearEquiv.arrowCongr_apply, hA]
 
-/-- **The matrix of the adjoint near a point.** Near every point `x₀` and in every chart `e` of the
-maximal atlas, the adjoint of a smooth homogeneous symbol `s` has a smooth matrix in the preferred
-trivializations of `F` and `E` at `x₀`.
+/-- *The matrix of the adjoint near a point.* Near every point {lean}`x₀` and in every chart
+{lean}`e` of the maximal atlas, the adjoint of a smooth homogeneous symbol {lean}`s` has a smooth
+matrix in the preferred trivializations of {lean}`F` and {lean}`E` at {lean}`x₀`.
 
-In the frames `L_E ∘ t'ₓ` and `L_F ∘ tₓ` the matrix of `s(x, ξ)†` is `K_E⁻¹ B† K_F`, for the matrix
-`B` of `s(x, ξ)` and the Gram operators `K_E`, `K_F` of the frames, all smooth: the frames are not
-orthonormal, so `B†` alone is not the matrix of the adjoint. -/
+In the frames $`L_E \circ t'_x` and $`L_F \circ t_x` the matrix of $`s(x, \xi)^\dagger` is
+$`K_E^{-1} B^\dagger K_F`, for the matrix $`B` of $`s(x, \xi)` and the Gram operators $`K_E`, $`K_F`
+of the frames, all smooth: the frames are not orthonormal, so $`B^\dagger` alone is not the matrix
+of the adjoint. -/
 private theorem exists_contDiffOn_sectionSymbolAdjoint_frameMatrix
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -301,12 +316,14 @@ private theorem exists_contDiffOn_sectionSymbolAdjoint_frameMatrix
   simpa using (continuousLinearMapAt_sectionSymbolAdjoint_apply (hUb hq.1.2).1 (hUb hq.1.2).2 LE
     LF (hKEs _ (hUb hq.1.2).1) (hKFs _ (hUb hq.1.2).2) (hKEinv q hq) (hAs q hq.1.2) w).symm
 
-/-- **The adjoint of a smooth homogeneous symbol is a smooth homogeneous symbol.** Let `E` and `F`
-be smooth complex vector bundles whose fibres carry Hermitian inner products depending smoothly on
-the base point, that is, whose underlying real inner products make them smooth Riemannian
-bundles. If `s` is a smooth positively homogeneous `Hom(E, F)`-valued symbol of degree `m`, its
-fibrewise adjoints `s(x, ξ)†` form a smooth positively homogeneous `Hom(F, E)`-valued symbol of
-degree `m`. -/
+/-- *The adjoint of a smooth homogeneous symbol is a smooth homogeneous symbol.* Let {lean}`E` and
+{lean}`F` be smooth complex vector bundles whose fibres carry Hermitian inner products depending
+smoothly on the base point, that is, whose underlying real inner products make them smooth
+Riemannian bundles. If {lean}`s` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m`, its fibrewise adjoints
+$`s(x, \xi)^\dagger` form a smooth positively homogeneous $`\operatorname{Hom}(F, E)`-valued symbol
+of degree {lean}`m`.
+-/
 theorem sectionSymbolAdjoint_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -332,7 +349,9 @@ end Smooth
 /-! ### The Gram symbol and the modulus -/
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- Where `s(x, ξ)` is injective, the Gram symbol `s(x, ξ)† s(x, ξ)` is positive and injective. -/
+/-- Where $`s(x, \xi)` is injective, the Gram symbol $`s(x, \xi)^\dagger s(x, \xi)` is positive and
+injective.
+-/
 theorem isPositive_and_injective_sectionSymbolAdjoint_comp_self {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hinj : Function.Injective (s x ξ)) :
     (sectionSymbolAdjoint V W s x ξ ∘ₗ s x ξ).IsPositive ∧
@@ -343,8 +362,9 @@ theorem isPositive_and_injective_sectionSymbolAdjoint_comp_self {x : M}
   exact ⟨LinearMap.isPositive_adjoint_comp_self _, hinj⟩
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The modulus.** At a nonzero covector, the square root `(s† s) ^ (1/2)` of the Gram symbol is
-the modulus `|s(x, ξ)| = √(s(x, ξ)† s(x, ξ))` (`LinearMap.operatorAbs`). -/
+/-- *The modulus.* At a nonzero covector, the square root $`(s^\dagger s)^{1/2}` of the Gram symbol
+is the modulus $`|s(x, \xi)| = \sqrt{s(x, \xi)^\dagger s(x, \xi)}` ({name}`LinearMap.operatorAbs`).
+-/
 theorem sectionSymbolRpow_sectionSymbolAdjoint_comp_self_half_eq_operatorAbs {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     [FiniteDimensional ℂ (E x)] [FiniteDimensional ℂ (F x)] :
@@ -360,12 +380,13 @@ section Smooth
 variable [VectorBundle ℝ V E] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [VectorBundle ℝ W F] [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
 
-/-- **The powers of the Gram symbol are smooth homogeneous symbols.** Let `E` and `F` be smooth
-complex vector bundles with Hermitian fibres depending smoothly on the base point. If a smooth
-positively homogeneous `Hom(E, F)`-valued symbol `s` of degree `m` is injective at every nonzero
-covector, the real powers `(s† s) ^ z` of its Gram symbol form a smooth positively homogeneous
-`Hom(E, E)`-valued symbol of degree `2 m z`. For `z = 1/2` this is the modulus `|s|`
-(`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_half_eq_operatorAbs`). -/
+/-- *The powers of the Gram symbol are smooth homogeneous symbols.* Let {lean}`E` and {lean}`F` be
+smooth complex vector bundles with Hermitian fibres depending smoothly on the base point. If a
+smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbol {lean}`s` of degree
+{lean}`m` is injective at every nonzero covector, the real powers $`(s^\dagger s)^z` of its Gram
+symbol form a smooth positively homogeneous $`\operatorname{Hom}(E, E)`-valued symbol of degree
+$`2 m z`. For $`z = 1/2` this is the modulus $`|s|`
+({name}`TauCeti.sectionSymbolRpow_sectionSymbolAdjoint_comp_self_half_eq_operatorAbs`). -/
 theorem sectionSymbolRpow_sectionSymbolAdjoint_comp_self_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hinj : ∀ x ξ, ξ ≠ 0 → Function.Injective (s x ξ))

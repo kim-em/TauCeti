@@ -14,93 +14,101 @@ import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Green
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.PositivePower.PrincipalSymbol
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.PrincipalSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive powers of elliptic operators on bundles as classical pseudodifferential operators
 
-Let `M` be a compact manifold of positive dimension modelled on `ℝⁿ`, `μ` a finite measure on `M`
-with a smooth positive density, `E` a smooth complex vector bundle over `M` with
+Let $`M` be a compact manifold of positive dimension modelled on $`\mathbb{R}^n`, $`\mu` a finite
+measure on $`M` with a smooth positive density, $`E` a smooth complex vector bundle over $`M` with
 finite-dimensional model fibre whose fibres carry Hermitian inner products with continuous norms,
-and `P : Γ(E) → Γ(E)` an elliptic classical pseudodifferential operator of order `m > 0`. Read the
-Sobolev spaces `H^s(M; E)` through chart and frame data forming a partition, and suppose the
-realization `A` of `P` in `L²(E, μ)` with domain `H^m(M; E)`
-(`TauCeti.sectionChartSobolevRealization`) is self-adjoint, strictly positive and has compact
-resolvent. Every smooth section lies in the domain of each positive power `A^σ`
-(`LinearPMap.posPow`), and `A^σ` maps it to a smooth section
-(`exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp` in the namespace
-`TauCeti.IsSectionClassicalElliptic`), so `A^σ` acts on smooth sections.
+and $`P : \Gamma(E) \to \Gamma(E)` an elliptic classical pseudodifferential operator of order
+$`m > 0`. Read the Sobolev spaces $`H^s(M; E)` through chart and frame data forming a partition, and
+suppose the realization $`A` of $`P` in $`L^2(E, \mu)` with domain $`H^m(M; E)`
+({name}`TauCeti.sectionChartSobolevRealization`) is self-adjoint, strictly positive and has compact
+resolvent. Every smooth section lies in the domain of each positive power $`A^{\sigma}`
+({name}`LinearPMap.posPow`), and $`A^{\sigma}` maps it to a smooth section
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp)}`exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), so $`A^{\sigma}` acts on smooth
+sections.
 
-This file shows that `A^σ` is a classical pseudodifferential operator of order `m σ` on smooth
-sections as soon as it agrees with one modulo remainders gaining every order from `L²`: if `Q` is
-a classical pseudodifferential operator of order `m σ` and for every `s ≥ 0` there is a bounded
-operator `S : L²(E, μ) → H^s(M; E)` with `A^σ u = Q u - S u` for every smooth section `u`, then
-there is a classical pseudodifferential operator `T` of order `m σ` with `A^σ u = T u` for every
-smooth section `u`, and `T - Q` has order `-∞`
-(`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_of_eq_sub` in the namespace
-`TauCeti.IsSectionClassicalElliptic`).
+This file shows that $`A^{\sigma}` is a classical pseudodifferential operator of order $`m \sigma`
+on smooth sections as soon as it agrees with one modulo remainders gaining every order from $`L^2`:
+if $`Q` is a classical pseudodifferential operator of order $`m \sigma` and for every $`s \ge 0`
+there is a bounded operator $`S : L^2(E, \mu) \to H^s(M; E)` with $`A^{\sigma} u = Q u - S u` for
+every smooth section $`u`, then there is a classical pseudodifferential operator $`T` of order
+$`m \sigma` with $`A^{\sigma} u = T u` for every smooth section $`u`, and $`T - Q` has order
+$`-\infty`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_mem_sectionClassicalPseudodifferentialOperators_posPow_of_eq_sub)}`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_of_eq_sub`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
-**Operators of Laplace type.** Seeley's construction provides such a description for the
-complexification of a real differential operator `P` of order at most `2` on a real vector bundle
-`V` whose principal symbol is a negative scalar, such as `1 + ∇*∇`: for every `σ ≥ 0`,
-`A^σ = Op_χ(d) - S` on `H^{2 σ}(M; ℂ ⊗ V)`, with `Op_χ(d)` the chart quantization of classical
-symbols of order `2 σ` and `S` gaining every order from `L²`
-(`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`). On
-smooth sections of `ℂ ⊗ V`, `Op_χ(d)` is a sum of chart quantizations, a classical
-pseudodifferential operator. So for every real `σ ≥ 0` the power `A^σ` is a classical
-pseudodifferential operator of order `2 σ` on the smooth sections of `ℂ ⊗ V`
-(`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization` in
-the namespace `TauCeti`). For `P = 1 + ∇*∇` this makes `(1 + ∇*∇)^{1/2}`, the operator that
-normalizes elliptic operators to order `1`, a classical pseudodifferential operator of order `1`.
-This is the bundle form of
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`.
+*Operators of Laplace type.* Seeley's construction provides such a description for the
+complexification of a real differential operator $`P` of order at most $`2` on a real vector bundle
+$`V` whose principal symbol is a negative scalar, such as $`1 + \nabla\cdot\nabla`: for every
+$`\sigma \ge 0`, $`A^{\sigma} = \operatorname{Op}_{\chi}(d) - S` on
+$`H^{2 \sigma}(M; \mathbb{C} \otimes V)`, with $`\operatorname{Op}_{\chi}(d)` the chart quantization
+of classical symbols of order $`2 \sigma` and $`S` gaining every order from $`L^2`
+({name}`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`).
+On smooth sections of $`\mathbb{C} \otimes V`, $`\operatorname{Op}_{\chi}(d)` is a sum of chart
+quantizations, a classical pseudodifferential operator. So for every real $`\sigma \ge 0` the power
+$`A^{\sigma}` is a classical pseudodifferential operator of order $`2 \sigma` on the smooth sections
+of $`\mathbb{C} \otimes V`
+({forward (full := TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization)}`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization`
+in the namespace TauCeti). For $`P = 1 + \nabla\cdot\nabla` this makes
+$`(1 + \nabla\cdot\nabla)^{1/2}`, the operator that normalizes elliptic operators to order $`1`, a
+classical pseudodifferential operator of order $`1`. This is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`.
 
-**Principal symbols.** For such `P`, every operator `T` on smooth sections which is `A^σ` there has
-principal symbol of order `2 σ` equal to `(-r) ^ σ • id` at every nonzero covector `ξ ∈ T*ₓM` at
-which the geometric principal symbol of `P` is `r • id`
-(`sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRealization` in the
-namespace `TauCeti`): Seeley's description provides a classical `Q` with this principal symbol
-which is `A^σ` modulo remainders gaining every order from `L²`
-(`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_and_posPow_eq_sub`), and by the first
-result `T - Q` has order `-∞`. For an operator of Laplace type with constant `c` this is
-`c ^ σ ‖ξ‖ ^ (2 σ) • id`
-(`IsSectionLaplaceType.sectionClassicalPrincipalSymbol_eq_of_posPow_sectionChartSobolevRealization`
-in the namespace `TauCeti`); for `L = 1 + ∇*∇` and `s ≥ 0`, `L^{s/2}` is a classical operator of
-order `s` with principal symbol `‖ξ‖ ^ s • id`.
+*Principal symbols.* For such $`P`, every operator $`T` on smooth sections which is $`A^{\sigma}`
+there has principal symbol of order $`2 \sigma` equal to $`(-r)^{\sigma} \cdot id` at every nonzero
+covector $`\xi \in T^*_x M` at which the geometric principal symbol of $`P` is $`r \cdot id`
+({forward (full := TauCeti.sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRealization)}`sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRealization`
+in the namespace TauCeti): Seeley's description provides a classical $`Q` with this principal symbol
+which is $`A^{\sigma}` modulo remainders gaining every order from $`L^2`
+({name}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_and_posPow_eq_sub`), and by the first
+result $`T - Q` has order $`-\infty`. For an operator of Laplace type with constant $`c` this is
+$`c^{\sigma} \|\xi\|^{2 \sigma} \cdot id`
+({forward (full := TauCeti.IsSectionLaplaceType.sectionClassicalPrincipalSymbol_eq_of_posPow_sectionChartSobolevRealization)}`IsSectionLaplaceType.sectionClassicalPrincipalSymbol_eq_of_posPow_sectionChartSobolevRealization`
+in the namespace TauCeti); for $`L = 1 + \nabla\cdot\nabla` and $`s \ge 0`, $`L^{s/2}` is a
+classical operator of order $`s` with principal symbol $`\|\xi\|^s \cdot id`.
 
 ## The argument
 
-The inverse `G` of `P` on smooth sections, which is `A^{-1}` there, is a left inverse of `P`, so
-it is a classical pseudodifferential operator of order `-m`
-(`mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id` in the namespace
-`TauCeti.IsSectionClassicalElliptic`). The operator `T` on smooth sections given by `A^σ` commutes
-with `A^{-1}`: since `A^{-σ}` inverts `A^σ` and commutes with `A^{-1}`, both `T (G u)` and
-`A^{-1} (T u)` are sent by the injective `A^{-σ}` to `A^{-1} u`. Hence `T = P T G`. The remainder
-`T - Q` maps `L²(E, μ) = H⁰(M; E)` into every `H^s(M; E)`, so it has order `-∞` by
-`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`: conjugating by `P`
-and `G` moves the source space of the remainder down by `m` orders at a time. This is the bundle
-form of the argument of
-`TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator`.
+The inverse $`G` of $`P` on smooth sections, which is $`A^{-1}` there, is a left inverse of $`P`, so
+it is a classical pseudodifferential operator of order $`-m`
+({name (full := TauCeti.IsSectionClassicalElliptic.mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id)}`mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). The operator $`T` on smooth sections
+given by $`A^{\sigma}` commutes with $`A^{-1}`: since $`A^{-\sigma}` inverts $`A^{\sigma}` and
+commutes with $`A^{-1}`, both $`T(G(u))` and $`A^{-1} (T u)` are sent by the injective
+$`A^{-\sigma}` to $`A^{-1} u`. Hence $`T = P T G`. The remainder $`T - Q` maps
+$`L^2(E, \mu) = H^0(M; E)` into every $`H^s(M; E)`, so it has order $`-\infty` by
+{name}`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`: conjugating by
+$`P` and $`G` moves the source space of the remainder down by $`m` orders at a time. This is the
+bundle form of the argument of
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator`.
 
 ## Main results
 
-* `exists_mem_sectionClassicalPseudodifferentialOperators_posPow_of_eq_sub` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: a positive power that agrees with a classical operator of
-  order `m σ` modulo remainders gaining every order from `L²` is classical of order `m σ` on
-  smooth sections.
-* `exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization` in
-  the namespace `TauCeti`: the positive powers of an operator of Laplace type on a vector bundle
-  are classical of order `2 σ` on smooth sections.
-* `sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRealization` in the
-  namespace `TauCeti`: their principal symbol is `(-r) ^ σ • id`.
-* `IsSectionLaplaceType.sectionClassicalPrincipalSymbol_eq_of_posPow_sectionChartSobolevRealization`
-  in the namespace `TauCeti`: for an operator of Laplace type with constant `c`, it is
-  `c ^ σ ‖ξ‖ ^ (2 σ) • id`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_mem_sectionClassicalPseudodifferentialOperators_posPow_of_eq_sub)}`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_of_eq_sub`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: a positive power that agrees with a
+  classical operator of order $`m \sigma` modulo remainders gaining every order from $`L^2` is
+  classical of order $`m \sigma` on smooth sections.
+* {forward (full := TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization)}`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization`
+  in the namespace TauCeti: the positive powers of an operator of Laplace type on a vector bundle
+  are classical of order $`2 \sigma` on smooth sections.
+* {forward (full := TauCeti.sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRealization)}`sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRealization`
+  in the namespace TauCeti: their principal symbol is $`(-r)^{\sigma} \cdot id`.
+* {forward (full := TauCeti.IsSectionLaplaceType.sectionClassicalPrincipalSymbol_eq_of_posPow_sectionChartSobolevRealization)}`IsSectionLaplaceType.sectionClassicalPrincipalSymbol_eq_of_posPow_sectionChartSobolevRealization`
+  in the namespace TauCeti: for an operator of Laplace type with constant $`c`, it is
+  $`c^{\sigma} \|\xi\|^{2 \sigma} \cdot id`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers of an elliptic operator are classical).
 -/
 
@@ -148,8 +156,8 @@ include hpos hker
 
 namespace IsSectionClassicalElliptic
 
-/-- `A^σ` acts on smooth sections: they lie in its domain, and there is an operator `T` on smooth
-sections with `A^σ u = T u`. -/
+/-- $`A^{\sigma}` acts on smooth sections: they lie in its domain, and there is an operator $`T` on
+smooth sections with $`A^{\sigma} u = T u`. -/
 private theorem exists_linearMap_posPow_eq_toLp
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (σ : ℝ≥0) :
@@ -176,8 +184,8 @@ private theorem exists_linearMap_posPow_eq_toLp
   exact ⟨hdom, L.codLift _ (ContMDiffSection.toLp_injective 2 μ) hL,
     fun u ↦ (LinearMap.congr_fun (L.comp_codLift _ _ hL) u).symm⟩
 
-/-- **The inverse of `P` on smooth sections.** There is a classical pseudodifferential operator
-`G` of order `-m` which is `A^{-1}` on smooth sections. -/
+/-- *The inverse of {lean}`P` on smooth sections.* There is a classical pseudodifferential operator
+$`G` of order $`-m` which is $`A^{-1}` on smooth sections. -/
 private theorem exists_inverse [NeZero n]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -204,8 +212,9 @@ private theorem exists_inverse [NeZero n]
       rw [LinearMap.comp_apply, ← hG, hA1, LinearMap.id_apply]
   exact ⟨_, hPe.mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id hP hGP, hG⟩
 
-/-- **`A^σ` commutes with the inverse of `P` on smooth sections.** If `G` is `A^{-1}` on smooth
-sections, inverting `P` there, and `T` is `A^σ` on smooth sections, then `T = P T G`. -/
+/-- *$`A^{\sigma}` commutes with the inverse of {lean}`P` on smooth sections.* If {lean}`G` is
+$`A^{-1}` on smooth sections, inverting {lean}`P` there, and {lean}`T` is $`A^{\sigma}` on smooth
+sections, then $`T = P T G`. -/
 private theorem comp_comp_eq_of_posPow_eq_toLp {σ : ℝ≥0}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {G T : Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -230,15 +239,16 @@ private theorem comp_comp_eq_of_posPow_eq_toLp {σ : ℝ≥0}
     pow_apply_eq_of_contMDiffSectionToLp_eq_negPow_natCast hP hm.le hA h hpos hker 1
       (w := T (G u)) (u := T u) (by simpa only [Nat.cast_one] using hTG u)
 
-/-- **Positive powers agreeing with classical operators modulo smoothing remainders are
-classical.** On a compact manifold of positive dimension, let `P : Γ(E) → Γ(E)` be an elliptic
-classical pseudodifferential operator of order `m > 0` whose realization `A` in `L²(E, μ)` with
-domain `H^m(M; E)` is self-adjoint, strictly positive and has compact resolvent. Let `σ ≥ 0` and
-let `Q` be a classical pseudodifferential operator of order `m σ` such that for every `s ≥ 0`
-there is a bounded operator `S : L²(E, μ) → H^s(M; E)` with `A^σ u = Q u - S u` for every smooth
-section `u`. Then `A^σ` is a classical pseudodifferential operator of order `m σ` on smooth
-sections: there is a classical `T` of order `m σ` such that every smooth section `u` lies in the
-domain of `A^σ` with `A^σ u = T u`, and `T - Q` has order `-∞`. -/
+/-- *Positive powers agreeing with classical operators modulo smoothing remainders are classical.*
+On a compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(E)` be an elliptic
+classical pseudodifferential operator of order $`m > 0` whose realization $`A` in $`L^2(E, \mu)`
+with domain $`H^m(M; E)` is self-adjoint, strictly positive and has compact resolvent. Let
+$`\sigma \ge 0` and let {lean}`Q` be a classical pseudodifferential operator of order $`m \sigma`
+such that for every $`s \ge 0` there is a bounded operator $`S : L^2(E, \mu) \to H^s(M; E)` with
+$`A^{\sigma} u = Q u - S u` for every smooth section $`u`. Then $`A^{\sigma}` is a classical
+pseudodifferential operator of order $`m \sigma` on smooth sections: there is a classical $`T` of
+order $`m \sigma` such that every smooth section $`u` lies in the domain of $`A^{\sigma}` with
+$`A^{\sigma} u = T u`, and $`T - Q` has order $`-\infty`. -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_posPow_of_eq_sub [NeZero n]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) {σ : ℝ≥0}
@@ -308,9 +318,9 @@ section Cutoffs
 variable {n : ℕ} {M : Type*} [TopologicalSpace M] {γ : Type*}
   {e : γ → OpenPartialHomeomorph M (CoordinateSpace n)}
 
-/-- **Seeley's cutoffs.** If `ρᵢ = 1` near `eᵢ⁻¹(supp φᵢ)`, there are cutoffs `ψᵢ` equal to `1` near
-the support of `φᵢ` and `θᵢ` equal to `1` on the support of `ψᵢ` with `ρᵢ = 1` on
-`eᵢ⁻¹(supp θᵢ)`. -/
+/-- *Seeley's cutoffs.* If $`\rho_i = 1` near $`e_i^{-1}(\operatorname{supp}(\varphi_i))`, there are
+cutoffs $`\psi_i` equal to $`1` near the support of $`\varphi_i` and $`\theta_i` equal to $`1` on
+the support of $`\psi_i` with $`\rho_i = 1` on $`e_i^{-1}(\operatorname{supp}(\theta_i))`. -/
 private theorem exists_cutoffs {ρ : γ → M → ℝ}
     {φ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
     (hρφ : ∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ρ i ((e i).symm y) = 1) :
@@ -399,10 +409,12 @@ local notation "𝒜" => sectionChartSobolevRealization hμ he₀ φ₀ t₀ ρ�
   hρ₀φ₀ he₀ φ₀ t₀ ρ₀ hρ₀ b.complexification hφ₀ hρ₀φ₀ (ContMDiffSection.complexifyLinearMap P.val)
   (zero_le_two : (0 : ℝ) ≤ 2)
 
-/-- **Seeley's chart quantization on smooth sections.** Read in `L²(ℂ ⊗ V, μ)`, the chart
-quantization `Op_χ(d) : H^k(M; ℂ ⊗ V) → H⁰(M; ℂ ⊗ V)` of classical matrix symbols `dᵢ` of order
-`k`, applied to a smooth section `u`, is the class of the smooth section `∑ᵢ Op(dᵢ) u`, the sum of
-the chart quantizations (`OpenPartialHomeomorph.sectionChartQuantization`) of the `dᵢ`. -/
+/-- *Seeley's chart quantization on smooth sections.* Read in $`L^2(\mathbb{C} \otimes V, \mu)`, the
+chart quantization
+$`\operatorname{Op}_{\chi}(d) : H^k(M; \mathbb{C} \otimes V) \to H^0(M; \mathbb{C} \otimes V)` of
+classical matrix symbols $`d_i` of order {lean}`k`, applied to a smooth section {lean}`u`, is the
+class of the smooth section $`\sum_i \operatorname{Op}(d_i) u`, the sum of the chart quantizations
+({name}`OpenPartialHomeomorph.sectionChartQuantization`) of the $`d_i`. -/
 private theorem sectionChartSobolevToLpSection_sectionChartSobolevQuantization_toLp
     {φ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
     (hθt : ∀ i, (e i).symm '' tsupport (θ i) ⊆ ((t i).complexification).baseSet)
@@ -442,23 +454,28 @@ private theorem sectionChartSobolevToLpSection_sectionChartSobolevQuantization_t
 
 open IsSectionClassicalElliptic in
 include ht hρ in
-/-- **The positive powers of an operator of Laplace type on a vector bundle are classical
-pseudodifferential operators.** Let `V` be a real vector bundle over a compact manifold of positive
-dimension modelled on `ℝⁿ`, with a smooth Riemannian metric `g`, and let `P : Γ(V) → Γ(V)` be a
-real differential operator of order at most `2` whose geometric principal symbol is a negative
-scalar at every nonzero covector, such as an operator of Laplace type `1 + ∇*∇`. Give the fibres of
-`ℂ ⊗ V` the Hermitian metric of the complexification of `g`, let `μ` be a finite measure with a
-smooth positive density, and suppose that the realization `A` of the complexification of `P` in
-`L²(ℂ ⊗ V, μ)` with domain `H²(M; ℂ ⊗ V)` is self-adjoint, strictly positive and has compact
-resolvent. Then for every real `σ ≥ 0` there is a classical pseudodifferential operator `T` of
-order `2 σ` on the sections of `ℂ ⊗ V` which is `A^σ` on smooth sections: every smooth section `u`
-lies in the domain of `A^σ`, and `A^σ u = T u`.
+/-- *The positive powers of an operator of Laplace type on a vector bundle are classical
+pseudodifferential operators.* Let {lean}`V` be a real vector bundle over a compact manifold of
+positive dimension modelled on $`\mathbb{R}^n`, with a smooth Riemannian metric {lean}`g`, and let
+$`P : \Gamma(V) \to \Gamma(V)` be a real differential operator of order at most $`2` whose geometric
+principal symbol is a negative scalar at every nonzero covector, such as an operator of Laplace type
+$`1 + \nabla\cdot\nabla`. Give the fibres of $`\mathbb{C} \otimes V` the Hermitian metric of the
+complexification of {lean}`g`, let {lean}`μ` be a finite measure with a smooth positive density, and
+suppose that the realization $`A` of the complexification of {lean}`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)` with domain $`H^2(M; \mathbb{C} \otimes V)` is self-adjoint,
+strictly positive and has compact resolvent. Then for every real $`\sigma \ge 0` there is a
+classical pseudodifferential operator $`T` of order $`2 \sigma` on the sections of
+$`\mathbb{C} \otimes V` which is $`A^{\sigma}` on smooth sections: every smooth section $`u` lies in
+the domain of $`A^{\sigma}`, and $`A^{\sigma} u = T u`.
 
-The charts `eᵢ`, trivializations `tᵢ` and cutoffs `φᵢ`, `ρᵢ` enter Seeley's description of the
-powers (`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`):
-the `φᵢ` form a chart partition and `ρᵢ = 1` near `eᵢ⁻¹(supp φᵢ)`. The further cutoffs of that
-description are built in the proof. This is the bundle form of
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`. -/
+The charts $`e_i`, trivializations $`t_i` and cutoffs $`\varphi_i`, $`\rho_i` enter Seeley's
+description of the powers
+({name}`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`):
+the $`\varphi_i` form a chart partition and $`\rho_i = 1` near
+$`e_i^{-1}(\operatorname{supp}(\varphi_i))`. The further cutoffs of that description are built in
+the proof. This is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.exists_mem_classicalPseudodifferentialOperators_posPow_chartSobolevRealization`.
+-/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization
     [NeZero n]
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
@@ -520,19 +537,22 @@ theorem exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionCha
 
 open IsSectionClassicalElliptic in
 include ht hρ in
-/-- **The principal symbol of the positive powers of an operator of Laplace type on a bundle.**
-Let `P` be a real differential operator of order at most `2` on the sections of `V` whose geometric
-principal symbol is a negative scalar at every nonzero covector, let the charts, frames and cutoffs
-be as in the classicality of the powers (in the namespace `TauCeti`,
-`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization`), and
-suppose that the realization `A` of the complexification of `P` in `L²(ℂ ⊗ V, μ)` with domain
-`H²(M; ℂ ⊗ V)` is self-adjoint, strictly positive and has compact resolvent. Let `σ ≥ 0` and let
-`T` be an operator on the smooth sections of `ℂ ⊗ V` which is `A^σ` there: every smooth section `u`
-lies in the domain of `A^σ` and `A^σ u = T u`. Then at every nonzero covector `ξ ∈ T*ₓM` at which
-the geometric principal symbol of `P` is `r • id`, the principal symbol of order `2 σ` of `T` is
-`(-r) ^ σ • id`, the `σ`-th power of the principal symbol `-r • id` of the complexification of
-`P`. This is the bundle form of
-`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`. -/
+/-- *The principal symbol of the positive powers of an operator of Laplace type on a bundle.* Let
+{lean}`P` be a real differential operator of order at most $`2` on the sections of {lean}`V` whose
+geometric principal symbol is a negative scalar at every nonzero covector, let the charts, frames
+and cutoffs be as in the classicality of the powers (in the namespace TauCeti,
+{name}`exists_mem_sectionClassicalPseudodifferentialOperators_posPow_sectionChartSobolevRealization`),
+and suppose that the realization $`A` of the complexification of {lean}`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)` with domain $`H^2(M; \mathbb{C} \otimes V)` is self-adjoint,
+strictly positive and has compact resolvent. Let $`\sigma \ge 0` and let {lean}`T` be an operator on
+the smooth sections of $`\mathbb{C} \otimes V` which is $`A^{\sigma}` there: every smooth section
+$`u` lies in the domain of $`A^{\sigma}` and $`A^{\sigma} u = T u`. Then at every nonzero covector
+$`\xi \in T^*_x M` at which the geometric principal symbol of {lean}`P` is $`r \cdot id`, the
+principal symbol of order $`2 \sigma` of {lean}`T` is $`(-r)^{\sigma} \cdot id`, the {lean}`σ`-th
+power of the principal symbol $`-r \cdot id` of the complexification of {lean}`P`. This is the
+bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.classicalPrincipalSymbol_eq_rpow_of_posPow_chartSobolevRealization`.
+-/
 theorem sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRealization
     [NeZero n]
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
@@ -583,12 +603,15 @@ theorem sectionClassicalPrincipalSymbol_eq_rpow_of_posPow_sectionChartSobolevRea
 namespace IsSectionLaplaceType
 
 include ht hρ in
-/-- **The principal symbol of the positive powers of an operator of Laplace type on a bundle**, in
-terms of the metric. If `P` is of Laplace type with constant `c`, `σ(P)(ξ) = -c ‖ξ‖² • id`
-(`TauCeti.IsSectionLaplaceType`), then an operator `T` on the smooth sections of `ℂ ⊗ V` which is
-`A^σ` there has principal symbol `c ^ σ ‖ξ‖ ^ (2 σ) • id` of order `2 σ` at every nonzero covector
-`ξ ∈ T*ₓM`. For instance, if `A` is the realization of `L = 1 + ∇*∇` for a metric connection, then
-`L^{s/2}`, `s ≥ 0`, is classical of order `s` with principal symbol `‖ξ‖ ^ s • id`. -/
+/-- *The principal symbol of the positive powers of an operator of Laplace type on a bundle*, in
+terms of the metric. If {lean}`P` is of Laplace type with constant {lean}`c`,
+$`\sigma(P)(\xi) = -c \|\xi\|^2 \cdot id` ({name}`TauCeti.IsSectionLaplaceType`), then an operator
+{lean}`T` on the smooth sections of $`\mathbb{C} \otimes V` which is $`A^{\sigma}` there has
+principal symbol $`c^{\sigma} \|\xi\|^{2 \sigma} \cdot id` of order $`2 \sigma` at every nonzero
+covector $`\xi \in T^*_x M`. For instance, if $`A` is the realization of
+$`L = 1 + \nabla\cdot\nabla` for a metric connection, then $`L^{s/2}`, $`s \ge 0`, is classical of
+order $`s` with principal symbol $`\|\xi\|^s \cdot id`.
+-/
 theorem sectionClassicalPrincipalSymbol_eq_of_posPow_sectionChartSobolevRealization
     [NeZero n] [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)] {c : ℝ}
     (hL : IsSectionLaplaceType P c) {φ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}

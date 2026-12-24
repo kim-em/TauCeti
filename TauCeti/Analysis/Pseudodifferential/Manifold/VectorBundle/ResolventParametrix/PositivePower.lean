@@ -9,70 +9,81 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQua
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.NegativePower
 import TauCeti.Analysis.Pseudodifferential.Composition.Classical
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Sobolev.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive powers of an operator of Laplace type on a vector bundle
 
-Let `V` be a real vector bundle over a compact manifold `M` modelled on `ℝⁿ`, with a smooth
-Riemannian metric `g`, and let `P : Γ(V) → Γ(V)` be a real differential operator of order at most
-`2` whose geometric principal symbol is a negative scalar at every nonzero covector, such as an
-operator of Laplace type `1 + ∇*∇`. It acts on the sections of the complexification `ℂ ⊗ V` by
-complexification. Give the fibres of `ℂ ⊗ V` the Hermitian metric of the complexification of `g`,
-let `μ` be a finite measure on `M` with a smooth positive density, and let `A` be the realization of
-`P` in `L²(ℂ ⊗ V, μ)` with domain `H²(M; ℂ ⊗ V)` (`TauCeti.sectionChartSobolevRealization`),
-assumed self-adjoint, strictly positive and with compact resolvent. For every real `σ ≥ 0` this file
-shows that the positive power `A^σ`, whose domain contains `H^{2 σ}(M; ℂ ⊗ V)`, is patched from
-classical pseudodifferential operators of order `2 σ` in the charts, with principal symbols the
-powers `q ^ σ` of the principal symbol of `P`, modulo an operator mapping `H^{2 σ}(M; ℂ ⊗ V)` into
-every `H^{2 s}(M; ℂ ⊗ V)`
-(`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`):
+Let $`V` be a real vector bundle over a compact manifold $`M` modelled on $`\mathbb{R}^n`, with a
+smooth Riemannian metric $`g`, and let $`P : \Gamma(V) \to \Gamma(V)` be a real differential
+operator of order at most $`2` whose geometric principal symbol is a negative scalar at every
+nonzero covector, such as an operator of Laplace type $`1 + \nabla\cdot\nabla`. It acts on the
+sections of the complexification $`\mathbb{C} \otimes V` by complexification. Give the fibres of
+$`\mathbb{C} \otimes V` the Hermitian metric of the complexification of $`g`, let $`\mu` be a finite
+measure on $`M` with a smooth positive density, and let $`A` be the realization of $`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)` with domain $`H^2(M; \mathbb{C} \otimes V)`
+({name}`TauCeti.sectionChartSobolevRealization`), assumed self-adjoint, strictly positive and with
+compact resolvent. For every real $`\sigma \ge 0` this file shows that the positive power
+$`A^{\sigma}`, whose domain contains $`H^{2 \sigma}(M; \mathbb{C} \otimes V)`, is patched from
+classical pseudodifferential operators of order $`2 \sigma` in the charts, with principal symbols
+the powers $`q^{\sigma}` of the principal symbol of $`P`, modulo an operator mapping
+$`H^{2 \sigma}(M; \mathbb{C} \otimes V)` into every $`H^{2 s}(M; \mathbb{C} \otimes V)`
+({forward}`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`):
 
-`A^σ = ∑ᵢ θᵢ Op(dᵢ) φᵢ - S` on `H^{2 σ}(M; ℂ ⊗ V)`.
+$`A^{\sigma} = \sum_i \theta_i \operatorname{Op}(d_i) \varphi_i - S` on
+$`H^{2 \sigma}(M; \mathbb{C} \otimes V)`.
 
 It is the bundle form of
-`TauCeti.exists_posPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub` for
-functions, and it follows that proof. Write `σ = τ + k` with `0 ≤ τ < 1` and `k` a natural number.
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.PositivePower")}`TauCeti.exists_posPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`
+for functions, and it follows that proof. Write $`\sigma = \tau + k` with $`0 \le \tau < 1` and $`k`
+a natural number.
 
-**The powers `0 < σ < 1`.** By
-`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`,
-`A^{-(1 - σ)} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S'` with classical matrix symbols `cᵢ` of order `-2 (1 - σ)` and
-principal symbols `ψᵢ q ^ (-(1 - σ))`, vanishing outside the supports of cutoffs `ψᵢ` on which
-`θᵢ = 1`. Since `A^σ = A A^{-(1 - σ)}` (`LinearPMap.posPow_apply_eq_apply_negPow`), it remains to
-apply `P` to these chart quantizations.
+*The powers $`0 < \sigma < 1`.* By
+{name}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`,
+$`A^{-(1 - \sigma)} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S'` with classical matrix
+symbols $`c_i` of order $`-2 (1 - \sigma)` and principal symbols $`\psi_i q^{-(1 - \sigma)}`,
+vanishing outside the supports of cutoffs $`\psi_i` on which $`\theta_i = 1`. Since
+$`A^{\sigma} = A A^{-(1 - \sigma)}` ({name}`LinearPMap.posPow_apply_eq_apply_negPow`), it remains to
+apply $`P` to these chart quantizations.
 
-**The power `0`.** `A^0` is the identity, and so is the chart quantization `∑ᵢ θᵢ Op(ψᵢ) φᵢ` of the
-symbols `ψᵢ(x) • id` of order `0`
-(`TauCeti.sectionChartSobolevQuantization_map_eq_sectionChartSobolevInclusion`).
+*The power $`0`.* $`A^0` is the identity, and so is the chart quantization
+$`\sum_i \theta_i \operatorname{Op}(\psi_i) \varphi_i` of the symbols $`\psi_i(x) \cdot id` of order
+$`0` ({name}`TauCeti.sectionChartSobolevQuantization_map_eq_sectionChartSobolevInclusion`).
 
-**From `σ` to `σ + 1`.** On `H^{2 (σ + 1)}(M; ℂ ⊗ V)`, `A^σ = ∑ᵢ θᵢ Op(dᵢ) φᵢ - S` takes values in
-`H²(M; ℂ ⊗ V)`, the domain of `A`, and `A^{σ + 1} = A A^σ`
-(`LinearPMap.posPow_add_one_apply_eq_apply_posPow`). So again it remains to apply `P`.
+*From $`\sigma` to $`\sigma + 1`.* On $`H^{2 (\sigma + 1)}(M; \mathbb{C} \otimes V)`,
+$`A^{\sigma} = \sum_i \theta_i \operatorname{Op}(d_i) \varphi_i - S` takes values in
+$`H^2(M; \mathbb{C} \otimes V)`, the domain of $`A`, and $`A^{\sigma + 1} = A A^{\sigma}`
+({name}`LinearPMap.posPow_add_one_apply_eq_apply_posPow`). So again it remains to apply $`P`.
 
-**Composing with `P` in a chart.** Near the support of `ψᵢ`, `P` reads in the chart `eᵢ` and the
-frame `tᵢ` as the differential operator on `ℝⁿ` with matrix symbol `p'ᵢ`, a polynomial of degree `2`
-in the frequency whose summands of order `2` make up `qᵢ • id`. For a symbol `cᵢ` vanishing outside
-the support of `ψᵢ`, `P ∘ ∑ᵢ θᵢ Op(cᵢ) φᵢ` is the chart quantization of the compositions `p'ᵢ # cᵢ`
-(`TauCeti.sectionChartSobolevExtension_comp_sectionChartSobolevQuantization`). If `cᵢ` is classical
-of order `a` with principal symbol `ψᵢ qᵢ ^ r • id`, these are classical of order `a + 2`, with
-principal symbol `qᵢ ψᵢ qᵢ ^ r • id = ψᵢ qᵢ ^ (r + 1) • id`
-(`TauCeti.ClassicalSymbol.principal_sharp`).
-The two steps that use the realization `A` hold for any classical pseudodifferential operator of
-order `2` on a Hermitian bundle whose realization is self-adjoint, strictly positive and has compact
-resolvent; they are proved in that generality.
+*Composing with $`P` in a chart.* Near the support of $`\psi_i`, $`P` reads in the chart $`e_i` and
+the frame $`t_i` as the differential operator on $`\mathbb{R}^n` with matrix symbol $`p'_i`, a
+polynomial of degree $`2` in the frequency whose summands of order $`2` make up $`q_i \cdot id`. For
+a symbol $`c_i` vanishing outside the support of $`\psi_i`,
+$`P \circ \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` is the chart quantization of the
+compositions $`p'_i \# c_i`
+({name}`TauCeti.sectionChartSobolevExtension_comp_sectionChartSobolevQuantization`). If $`c_i` is
+classical of order $`a` with principal symbol $`\psi_i q_i^r \cdot id`, these are classical of order
+$`a + 2`, with principal symbol $`q_i \psi_i q_i^r \cdot id = \psi_i q_i^{r + 1} \cdot id`
+({name}`TauCeti.ClassicalSymbol.principal_sharp`). The two steps that use the realization $`A` hold
+for any classical pseudodifferential operator of order $`2` on a Hermitian bundle whose realization
+is self-adjoint, strictly positive and has compact resolvent; they are proved in that generality.
 
 ## Main results
 
-* `TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`: for
-  every `σ ≥ 0`, the positive power `A^σ` of an operator of Laplace type on a vector bundle is, on
-  `H^{2 σ}(M; ℂ ⊗ V)`, the chart quantization of classical matrix symbols of order `2 σ` with
-  principal symbol `ψᵢ qᵢ ^ σ • id`, modulo an operator mapping `H^{2 σ}(M; ℂ ⊗ V)` into every
-  `H^{2 s}(M; ℂ ⊗ V)`.
+* {forward}`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`:
+  for every $`\sigma \ge 0`, the positive power $`A^{\sigma}` of an operator of Laplace type on a
+  vector bundle is, on $`H^{2 \sigma}(M; \mathbb{C} \otimes V)`, the chart quantization of classical
+  matrix symbols of order $`2 \sigma` with principal symbol $`\psi_i q_i^{\sigma} \cdot id`, modulo
+  an operator mapping $`H^{2 \sigma}(M; \mathbb{C} \otimes V)` into every
+  $`H^{2 s}(M; \mathbb{C} \otimes V)`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers and their symbols).
 -/
 
@@ -111,12 +122,13 @@ variable {κ' : Type*} {k' : κ' → ℕ} {s' : Finset κ'} {v' : ∀ α, Fin (k
   (hk' : ∀ α ∈ s', k' α ≤ 2)
 
 omit [DecidableEq ι] in
-/-- **In one chart.** Let `p'` be the classical matrix symbol of a differential operator of order at
-most `2` on `ℝⁿ` whose summands of order `2` make up `q • id`, with `q (x, ξ) > 0` for `ξ ≠ 0`, and
-let `c` be a classical matrix symbol of order `a`, vanishing at the positions outside the support of
-`ψ`, with principal symbol `ψ(x) q(x, ξ) ^ r • id` at nonzero frequencies. Then the composition
-`p' # c` is a classical symbol `d` of order `a + 2`, vanishing at the positions outside the support
-of `ψ`, with principal symbol `ψ(x) q(x, ξ) ^ (r + 1) • id` at nonzero frequencies. -/
+/-- *In one chart.* Let $`p'` be the classical matrix symbol of a differential operator of order at
+most $`2` on $`\mathbb{R}^n` whose summands of order $`2` make up $`q \cdot id`, with
+$`q (x, \xi) > 0` for $`\xi \ne 0`, and let {lean}`c` be a classical matrix symbol of order
+{lean}`a`, vanishing at the positions outside the support of {lean}`ψ`, with principal symbol
+$`\psi(x) q(x, \xi)^r \cdot id` at nonzero frequencies. Then the composition $`p' \# c` is a
+classical symbol $`d` of order $`a + 2`, vanishing at the positions outside the support of
+{lean}`ψ`, with principal symbol $`\psi(x) q(x, \xi)^{r + 1} \cdot id` at nonzero frequencies. -/
 private theorem exists_classicalSymbol_coefficient_eq_sharp
     {q : CoordinateSpace n × CoordinateSpace n → ℝ}
     (hq : ∀ x ξ, ξ ≠ 0 → 0 < q (x, ξ))
@@ -198,10 +210,11 @@ local notation "𝒥[" h "]" => sectionChartSobolevToLpSection μ he₁ φ₁ t�
 local notation "𝒫[" s ", " q "]" => sectionChartSobolevExtension he₁ φ₁ t₁ ρ₁ hρ₁ b₁ he₁ φ₁ t₁ ρ₁
   hρ₁ b₁ Q s q
 
-/-- **Applying the realization to a difference.** Let `w ∈ H^r(M; E)` and `v ∈ H^s(M; E)`, with
-`r, s ≥ 2`, and suppose that the extension `H² → H⁰` of `Q` sends `w` to `u ∈ H^q(M; E)`. Then the
-element `w - v` of `H²(M; E)` lies in the domain of the realization `A` of `Q`, and
-`A (w - v) = u - Q v`, with the extension `Q : H^s(M; E) → H^{q'}(M; E)`, `q' ≤ s - 2`. -/
+/-- *Applying the realization to a difference.* Let $`w \in H^r(M; E)` and $`v \in H^s(M; E)`, with
+$`r, s \ge 2`, and suppose that the extension $`H^2 \to H^0` of {lean}`Q` sends {lean}`w` to
+$`u \in H^q(M; E)`. Then the element $`w - v` of $`H^2(M; E)` lies in the domain of the realization
+$`A` of {lean}`Q`, and $`A(w - v) = u - Q v`, with the extension $`Q : H^s(M; E) \to H^{q'}(M; E)`,
+$`q' \le s - 2`. -/
 private theorem sectionChartSobolevRealization_sub_eq
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators 2) {r s q q' : ℝ} (hr : 2 ≤ r)
     (hs : 2 ≤ s) (hq : 0 ≤ q) (hq' : 0 ≤ q') (hqs : q' ≤ s - 2) {w : ℋ[r]} {u : ℋ[q]}
@@ -216,12 +229,13 @@ private theorem sectionChartSobolevRealization_sub_eq
     hρ₁φ₁ Q zero_le_two hf, map_sub, map_sub, hw, hv, sectionChartSobolevToLpSection_apply,
     sectionChartSobolevToLpSection_apply]
 
-/-- **From the negative to the positive power.** Let `σ ≤ 1`, and suppose that
-`A^{-(1 - σ)} = T - S` on `L²(E, μ) = H⁰(M; E)`, for operators `T : H⁰(M; E) → H^{-a}(M; E)` and
-`S : L²(E, μ) → H^s(M; E)`, `s ≥ 2`. Let `T₁ : H^r(M; E) → H^{r - a}(M; E)`, `r - a ≥ 2`, agree with
-`T` on `H^r(M; E)`, and let `Q T₁ = U` for an operator `U : H^r(M; E) → H^q(M; E)`. Then every
-`x ∈ H^r(M; E)` lies in the domain of `A^σ`, and `A^σ x = U x - Q S x`: indeed `A^{-(1 - σ)} x`
-is `T₁ x - S x ∈ H²(M; E)`, and `A^σ = A A^{-(1 - σ)}`. -/
+/-- *From the negative to the positive power.* Let $`\sigma \le 1`, and suppose that
+$`A^{-(1 - \sigma)} = T - S` on $`L^2(E, \mu) = H^0(M; E)`, for operators
+$`T : H^0(M; E) \to H^{-a}(M; E)` and $`S : L^2(E, \mu) \to H^s(M; E)`, $`s \ge 2`. Let
+$`T_1 : H^r(M; E) \to H^{r - a}(M; E)`, $`r - a \ge 2`, agree with {lean}`T` on $`H^r(M; E)`, and
+let $`Q T_1 = U` for an operator $`U : H^r(M; E) \to H^q(M; E)`. Then every $`x \in H^r(M; E)` lies
+in the domain of $`A^{\sigma}`, and $`A^{\sigma} x = U x - Q S x`: indeed $`A^{-(1 - \sigma)} x` is
+$`T_1 x - S x \in H^2(M; E)`, and $`A^{\sigma} = A A^{-(1 - \sigma)}`. -/
 private theorem exists_posPow_eq_sub_of_negPow_eq_sub
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators 2) (hA : IsSelfAdjoint 𝒜₁)
     (h : (𝒜₁).HasCompactResolvent)
@@ -257,12 +271,13 @@ private theorem exists_posPow_eq_sub_of_negPow_eq_sub
   simp only [ContinuousLinearMap.comp_apply] at hUx
   exact ⟨hx, hpow.trans (sectionChartSobolevRealization_sub_eq hQ hra hs hq hq' hqs hUx _ hy)⟩
 
-/-- **From `σ` to `σ + 1`.** Suppose that every `x ∈ H^{r₀}(M; E)` lies in the domain of `A^σ`, with
-`A^σ x = T x - S x` for operators `T : H^{r₀}(M; E) → H^{q₀}(M; E)` and
-`S : L²(E, μ) → H^s(M; E)`, `s ≥ 2`. Let `T₁ : H^r(M; E) → H^{r₁}(M; E)`, `r ≥ r₀` and `r₁ ≥ 2`,
-agree with `T` on `H^r(M; E)`, and let `Q T₁ = U` for an operator `U : H^r(M; E) → H^q(M; E)`.
-Then every `x ∈ H^r(M; E)` lies in the domain of `A^{σ + 1}`, and `A^{σ + 1} x = U x - Q S x`:
-indeed `A^σ x = T₁ x - S x ∈ H²(M; E)`, and `A^{σ + 1} = A A^σ`. -/
+/-- *From {lean}`σ` to $`\sigma + 1`.* Suppose that every $`x \in H^{r_0}(M; E)` lies in the domain
+of $`A^{\sigma}`, with $`A^{\sigma} x = T x - S x` for operators
+$`T : H^{r_0}(M; E) \to H^{q_0}(M; E)` and $`S : L^2(E, \mu) \to H^s(M; E)`, $`s \ge 2`. Let
+$`T_1 : H^r(M; E) \to H^{r_1}(M; E)`, $`r \ge r_0` and $`r_1 \ge 2`, agree with {lean}`T` on
+$`H^r(M; E)`, and let $`Q T_1 = U` for an operator $`U : H^r(M; E) \to H^q(M; E)`. Then every
+$`x \in H^r(M; E)` lies in the domain of $`A^{\sigma + 1}`, and $`A^{\sigma + 1} x = U x - Q S x`:
+indeed $`A^{\sigma} x = T_1 x - S x \in H^2(M; E)`, and $`A^{\sigma + 1} = A A^{\sigma}`. -/
 private theorem exists_posPow_add_one_eq_sub
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators 2) {hA : IsSelfAdjoint 𝒜₁}
     {h : (𝒜₁).HasCompactResolvent}
@@ -295,8 +310,8 @@ private theorem exists_posPow_add_one_eq_sub
   simp only [ContinuousLinearMap.comp_apply] at hUx
   exact ⟨hx', hpow.trans (sectionChartSobolevRealization_sub_eq hQ hr₁ hs hq hq' hqs hUx _ hy)⟩
 
-/-- **The power `0`.** `A^0` is the identity: if `T : H^r(M; E) → H^q(M; E)` is the inclusion, then
-every `x ∈ H^r(M; E)` lies in the domain of `A^0`, and `A^0 x = T x`. -/
+/-- *The power $`0`.* $`A^0` is the identity: if $`T : H^r(M; E) \to H^q(M; E)` is the inclusion,
+then every $`x \in H^r(M; E)` lies in the domain of $`A^0`, and $`A^0 x = T x`. -/
 private theorem exists_posPow_zero_eq_sub {hA : IsSelfAdjoint 𝒜₁} {h : (𝒜₁).HasCompactResolvent}
     (hpos : ∀ u : (𝒜₁).domain, 0 ≤ RCLike.re (inner ℂ (𝒜₁ u) (u : LpSection ℂ W E 2 μ)))
     (hker : (𝒜₁).ker = ⊥) {r q s : ℝ} (hr : 0 ≤ r) (hq : 0 ≤ q) (hs : 0 ≤ s) (hqr : q ≤ r)
@@ -353,11 +368,13 @@ local notation "𝒬[" c ", " hc ", " r "]" => sectionChartSobolevQuantization h
   (Trivialization.subset_baseSet_complexification t hρ) c hc r
 
 include hφ₀ hρ₀φ₀ in
-/-- **`P` after a chart quantization, with the symbols of the compositions.** Let `cᵢ` be matrix
-symbols of order `a`, vanishing outside the supports of the `ψᵢ`, and `dᵢ` symbols of order
-`m' ≥ a + 2` with the coefficients of the compositions `p'ᵢ # cᵢ`. For `r - a ≥ 2` and `r ≥ m'`,
-the extension `H²(M; ℂ ⊗ V) → H⁰(M; ℂ ⊗ V)` of `P`, after the chart quantization of the `cᵢ` on
-`H^r(M; ℂ ⊗ V)`, is the chart quantization of the `dᵢ`. -/
+/-- *{lean}`P` after a chart quantization, with the symbols of the compositions.* Let $`c_i` be
+matrix symbols of order {lean}`a`, vanishing outside the supports of the $`\psi_i`, and $`d_i`
+symbols of order $`m' \ge a + 2` with the coefficients of the compositions $`p'_i \# c_i`. For
+$`r - a \ge 2` and $`r \ge m'`, the extension
+$`H^2(M; \mathbb{C} \otimes V) \to H^0(M; \mathbb{C} \otimes V)` of {lean}`P`, after the chart
+quantization of the $`c_i` on $`H^r(M; \mathbb{C} \otimes V)`, is the chart quantization of the
+$`d_i`. -/
 private theorem sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_eq
     (hθψ : ∀ i, ∀ x ∈ tsupport (ψ i), θ i x = 1)
     (hρθ : ∀ i, ∀ y ∈ tsupport (θ i), ρ i ((e i).symm y) = 1)
@@ -441,13 +458,16 @@ local notation "𝒥[" h "]" => sectionChartSobolevToLpSection μ he₀ φ₀ t�
 
 variable (P φ ψ θ) in
 /-- The conclusion of
-`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub` for the
-power `σ`: if the realization `A` is self-adjoint, strictly positive and has compact resolvent,
-then there are chart symbols `p'ᵢ` of `P` with principal symbols `qᵢ • id`, `qᵢ(x, ξ) ≥ μ' ‖ξ‖²`,
-and classical matrix symbols `dᵢ` of order `2 σ`, vanishing outside the supports of the `ψᵢ`, with
-principal symbols `ψᵢ(x) qᵢ(x, ξ) ^ σ • id` at nonzero frequencies, such that for every `s ≥ 0`
-there is a bounded operator `S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` with
-`A^σ x = ∑ᵢ θᵢ Op(dᵢ) φᵢ x - S x` for every `x ∈ H^{2 σ}(M; ℂ ⊗ V)`. -/
+{forward}`TauCeti.exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`
+for the power {lean}`σ`: if the realization $`A` is self-adjoint, strictly positive and has compact
+resolvent, then there are chart symbols $`p'_i` of {lean}`P` with principal symbols $`q_i \cdot id`,
+$`q_i(x, \xi) \ge \mu' \|\xi\|^2`, and classical matrix symbols $`d_i` of order $`2 \sigma`,
+vanishing outside the supports of the $`\psi_i`, with principal symbols
+$`\psi_i(x) q_i(x, \xi)^{\sigma} \cdot id` at nonzero frequencies, such that for every $`s \ge 0`
+there is a bounded operator
+$`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` with
+$`A^{\sigma} x = \sum_i \theta_i \operatorname{Op}(d_i) \varphi_i x - S x` for every
+$`x \in H^{2 \sigma}(M; \mathbb{C} \otimes V)`. -/
 private def PosPowChartQuantization (σ : ℝ≥0) : Prop :=
   withComplexifiedMetric F V n g in
   ∀ (hA : IsSelfAdjoint 𝒜) (h : (𝒜).HasCompactResolvent)
@@ -477,7 +497,7 @@ private def PosPowChartQuantization (σ : ℝ≥0) : Prop :=
             𝒥[(sub_self _).ge] (𝒬[fun i ↦ (d i).toSymbol.map Φ, hd, 2 * σ] x) -
               𝒥[(by positivity)] (S (𝒥[(by positivity)] x))
 
-/-- **The powers `0 < σ < 1`.** -/
+/-- *The powers $`0 < \sigma < 1`.* -/
 private theorem posPowChartQuantization_of_lt_one
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
       ∃ q : ℝ, q < 0 ∧ sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n)
@@ -530,8 +550,9 @@ private theorem posPowChartQuantization_of_lt_one
     hσ1.le (by rw [hcoe]; linarith) (by positivity) hra (sub_self _).ge
     (by push_cast; linarith [s.coe_nonneg]) (by positivity) (by push_cast; linarith) hS hT₁ hU⟩
 
-/-- **The power `0`.** `A^0` is the identity, the chart quantization of the symbols `ψᵢ(x) • id` of
-order `0`, whose principal symbols are `ψᵢ qᵢ ^ 0 • id`, with remainder `0`. -/
+/-- *The power $`0`.* $`A^0` is the identity, the chart quantization of the symbols
+$`\psi_i(x) \cdot id` of order $`0`, whose principal symbols are $`\psi_i q_i^0 \cdot id`, with
+remainder $`0`. -/
 private theorem posPowChartQuantization_zero
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
       ∃ q : ℝ, q < 0 ∧ sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n)
@@ -575,11 +596,13 @@ private theorem posPowChartQuantization_zero
     refine withComplexifiedMetric F V n g in ?_
     exact exists_posPow_zero_eq_sub hpos hker _ (sub_self _).ge (by positivity) _ hT x
 
-/-- **From `σ` to `σ + 1`.** If `A^σ` is, on `H^{2 σ}(M; ℂ ⊗ V)`, the chart quantization of
-classical symbols `dᵢ` of order `2 σ` with principal symbols `ψᵢ qᵢ ^ σ • id` modulo smoothing
-remainders, then `A^{σ + 1} = A A^σ` is, on `H^{2 (σ + 1)}(M; ℂ ⊗ V)`, the chart quantization of the
-classical symbols `p'ᵢ # dᵢ` of order `2 (σ + 1)` with principal symbols `ψᵢ qᵢ ^ (σ + 1) • id`,
-modulo the remainders `P S`. -/
+/-- *From {lean}`σ` to $`\sigma + 1`.* If $`A^{\sigma}` is, on
+$`H^{2 \sigma}(M; \mathbb{C} \otimes V)`, the chart quantization of classical symbols $`d_i` of
+order $`2 \sigma` with principal symbols $`\psi_i q_i^{\sigma} \cdot id` modulo smoothing
+remainders, then $`A^{\sigma + 1} = A A^{\sigma}` is, on
+$`H^{2 (\sigma + 1)}(M; \mathbb{C} \otimes V)`, the chart quantization of the classical symbols
+$`p'_i \# d_i` of order $`2 (\sigma + 1)` with principal symbols
+$`\psi_i q_i^{\sigma + 1} \cdot id`, modulo the remainders $`P S`. -/
 private theorem PosPowChartQuantization.add_one
     (hφψ : ∀ i, ∀ᶠ x in 𝓝ˢ (tsupport (φ i)), ψ i x = 1)
     (hθψ : ∀ i, ∀ x ∈ tsupport (ψ i), θ i x = 1)
@@ -626,8 +649,9 @@ private theorem PosPowChartQuantization.add_one
     (by positivity) (sub_self _).ge h2σ _ hra (sub_self _).ge
     (by push_cast; linarith [s.coe_nonneg]) (by positivity) (by push_cast; linarith) hS hT₁ hU⟩
 
-/-- **From `σ - ⌊σ⌋` to `σ`.** If the conclusion holds for the fractional part `σ - ⌊σ⌋` of `σ`,
-then raising the power by one `⌊σ⌋` times (`PosPowChartQuantization.add_one`) gives it for `σ`. -/
+/-- *From $`\sigma - \lfloor\sigma\rfloor` to {lean}`σ`.* If the conclusion holds for the fractional
+part $`\sigma - \lfloor\sigma\rfloor` of {lean}`σ`, then raising the power by one
+$`\lfloor\sigma\rfloor` times ({name}`PosPowChartQuantization.add_one`) gives it for {lean}`σ`. -/
 private theorem PosPowChartQuantization.of_tsub_floor
     (hφψ : ∀ i, ∀ᶠ x in 𝓝ˢ (tsupport (φ i)), ψ i x = 1)
     (hθψ : ∀ i, ∀ x ∈ tsupport (ψ i), θ i x = 1)
@@ -644,29 +668,37 @@ private theorem PosPowChartQuantization.of_tsub_floor
   have hσ : σ - ⌊σ⌋₊ + ⌊σ⌋₊ = σ := tsub_add_cancel_of_le (Nat.floor_le (zero_le : (0 : ℝ≥0) ≤ σ))
   exact hσ ▸ hk ⌊σ⌋₊
 
-/-- **The positive powers of an operator of Laplace type on a vector bundle are chart quantizations
-of classical symbols.** Let `P` be a real differential operator of order at most `2` on the
-sections of `V` whose geometric principal symbol is a negative scalar at every nonzero covector,
-such as `1 + ∇*∇`. Read the Sobolev spaces `H^r(M; ℂ ⊗ V)` through chart and frame data whose
-cutoffs add up to `1`, with the complexified basis `b_ℂ`, and let the realization `A` of the
-complexification of `P` in `L²(ℂ ⊗ V, μ)`, for the Hermitian metric of the complexification of `g`,
-be self-adjoint, strictly positive and with compact resolvent. Let `eᵢ` be charts over whose sources
-`V` has frames `tᵢ`, with cutoffs `φᵢ` adding up to `1`, `ψᵢ = 1` near the support of `φᵢ` and
-`θᵢ = 1` on that of `ψᵢ`, and `ρᵢ` supported in the base set of `tᵢ` and equal to `1` on
-`eᵢ⁻¹(supp θᵢ)`, and let `σ ≥ 0`. Then, with `qᵢ` the principal symbol of `P` read in the chart
-`eᵢ`, there are classical matrix symbols `dᵢ` of order `2 σ` on `ℂ^ι`, vanishing at the positions
-outside the support of `ψᵢ`, with principal symbol `ψᵢ(x) qᵢ(x, ξ) ^ σ • id` at every nonzero
-frequency, such that for every `s ≥ 0` there is a bounded operator
-`S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` with
+/-- *The positive powers of an operator of Laplace type on a vector bundle are chart quantizations
+of classical symbols.* Let {lean}`P` be a real differential operator of order at most $`2` on the
+sections of {lean}`V` whose geometric principal symbol is a negative scalar at every nonzero
+covector, such as $`1 + \nabla\cdot\nabla`. Read the Sobolev spaces $`H^r(M; \mathbb{C} \otimes V)`
+through chart and frame data whose cutoffs add up to $`1`, with the complexified basis
+$`b_{\mathbb{C}}`, and let the realization $`A` of the complexification of {lean}`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)`, for the Hermitian metric of the complexification of {lean}`g`, be
+self-adjoint, strictly positive and with compact resolvent. Let $`e_i` be charts over whose sources
+{lean}`V` has frames $`t_i`, with cutoffs $`\varphi_i` adding up to $`1`, $`\psi_i = 1` near the
+support of $`\varphi_i` and $`\theta_i = 1` on that of $`\psi_i`, and $`\rho_i` supported in the
+base set of $`t_i` and equal to $`1` on $`e_i^{-1}(\operatorname{supp}(\theta_i))`, and let
+$`\sigma \ge 0`. Then, with $`q_i` the principal symbol of {lean}`P` read in the chart $`e_i`, there
+are classical matrix symbols $`d_i` of order $`2 \sigma` on $`\mathbb{C}^{\iota}`, vanishing at the
+positions outside the support of $`\psi_i`, with principal symbol
+$`\psi_i(x) q_i(x, \xi)^{\sigma} \cdot id` at every nonzero frequency, such that for every
+$`s \ge 0` there is a bounded operator
+$`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` with
 
-`A^σ x = ∑ᵢ θᵢ Op(dᵢ) φᵢ x - S x`
+$`A^{\sigma} x = \sum_i \theta_i \operatorname{Op}(d_i) \varphi_i x - S x`
 
-for every `x ∈ H^{2 σ}(M; ℂ ⊗ V)`, read in `L²(ℂ ⊗ V, μ)`; in particular `x` lies in the domain of
-`A^σ`. Here `∑ᵢ θᵢ Op(dᵢ) φᵢ` is the chart quantization `H^{2 σ}(M; ℂ ⊗ V) → H⁰(M; ℂ ⊗ V)` of the
-`dᵢ`, the matrices on `ℂ^ι` acting on the model fibre through the coordinates along `b_ℂ`. The
-symbols `dᵢ` do not depend on `s`, so `A^σ - ∑ᵢ θᵢ Op(dᵢ) φᵢ` maps `H^{2 σ}(M; ℂ ⊗ V)` into every
-`H^{2 s}(M; ℂ ⊗ V)`. This is the bundle form of
-`TauCeti.exists_posPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`. -/
+for every $`x \in H^{2 \sigma}(M; \mathbb{C} \otimes V)`, read in $`L^2(\mathbb{C} \otimes V, \mu)`;
+in particular $`x` lies in the domain of $`A^{\sigma}`. Here
+$`\sum_i \theta_i \operatorname{Op}(d_i) \varphi_i` is the chart quantization
+$`H^{2 \sigma}(M; \mathbb{C} \otimes V) \to H^0(M; \mathbb{C} \otimes V)` of the $`d_i`, the
+matrices on $`\mathbb{C}^{\iota}` acting on the model fibre through the coordinates along
+$`b_{\mathbb{C}}`. The symbols $`d_i` do not depend on $`s`, so
+$`A^{\sigma} - \sum_i \theta_i \operatorname{Op}(d_i) \varphi_i` maps
+$`H^{2 \sigma}(M; \mathbb{C} \otimes V)` into every $`H^{2 s}(M; \mathbb{C} \otimes V)`. This is the
+bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.PositivePower")}`TauCeti.exists_posPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`.
+-/
 theorem exists_posPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
       ∃ q : ℝ, q < 0 ∧ sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n)

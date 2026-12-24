@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.PolarDecomposition
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariance of the polar decomposition of a homogeneous symbol
 
-Let a group `G` act on the data of an elliptic homogeneous symbol `a : V → W` on `X`, through maps
-`ρ g` of positions, maps `κ g` of frequencies and unitary representations `σV`, `σW` of the
-fibres. If `a` is equivariant,
+Let a group $`G` act on the data of an elliptic homogeneous symbol $`a : V \to W` on $`X`, through
+maps $`\rho g` of positions, maps $`\kappa g` of frequencies and unitary representations
+$`\sigma_V`, $`\sigma_W` of the fibres. If $`a` is equivariant,
 
-`a (ρ g x, κ g ξ) ∘ σV g = σW g ∘ a (x, ξ)`,
+$`a(\rho(g, x), \kappa(g, \xi)) \circ \sigma_V(g) = \sigma_W(g) \circ a(x, \xi)`,
 
-then so is its polar factor `U` (`HomogeneousSymbol.coefficient_polarFactor_comp_of_isUnitary`),
-and, when `κ` preserves norms, so is its normalization `‖ξ‖ ^ m U`
-(`HomogeneousSymbol.coefficient_normalize_comp_of_isUnitary`), as is every point
-`(1 - s) a + s ‖ξ‖ ^ m U` of the straight line from `a` to its normalization
-(`HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_isUnitary`). These are the group forms
-of the pointwise statements `HomogeneousSymbol.coefficient_polarFactor_comp_of_mem_unitary`,
-`HomogeneousSymbol.coefficient_normalize_comp_of_mem_unitary` and
-`HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_mem_unitary`.
+then so is its polar factor $`U`
+({forward (full := TauCeti.HomogeneousSymbol.coefficient_polarFactor_comp_of_isUnitary)}`HomogeneousSymbol.coefficient_polarFactor_comp_of_isUnitary`),
+and, when $`\kappa` preserves norms, so is its normalization $`\|\xi\|^m U`
+({forward (full := TauCeti.HomogeneousSymbol.coefficient_normalize_comp_of_isUnitary)}`HomogeneousSymbol.coefficient_normalize_comp_of_isUnitary`),
+as is every point $`(1 - s) a + s \|\xi\|^m U` of the straight line from $`a` to its normalization
+({forward (full := TauCeti.HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_isUnitary)}`HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_isUnitary`).
+These are the group forms of the pointwise statements
+{name (full := TauCeti.HomogeneousSymbol.coefficient_polarFactor_comp_of_mem_unitary)}`HomogeneousSymbol.coefficient_polarFactor_comp_of_mem_unitary`,
+{name (full := TauCeti.HomogeneousSymbol.coefficient_normalize_comp_of_mem_unitary)}`HomogeneousSymbol.coefficient_normalize_comp_of_mem_unitary`
+and
+{name (full := TauCeti.HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_mem_unitary)}`HomogeneousSymbol.coefficient_lineMap_normalize_comp_of_mem_unitary`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §9 (the product of two equivariant elliptic operators).
 -/
 
@@ -44,9 +50,9 @@ variable {G : Type*} [Group G] {X E : Type*} [NormedAddCommGroup X] [NormedSpace
   {m : ℝ} {ρ : ContRepresentation ℝ G X} {σV : ContRepresentation ℂ G V}
   {σW : ContRepresentation ℂ G W}
 
-/-- **The polar factor of an equivariant elliptic symbol is equivariant**, for a group `G` acting
-on positions by `ρ`, on frequencies by `κ` and on the fibres by unitary representations `σV`,
-`σW`. -/
+/-- *The polar factor of an equivariant elliptic symbol is equivariant*, for a group {lean}`G`
+acting on positions by {lean}`ρ`, on frequencies by {lean}`κ` and on the fibres by unitary
+representations {lean}`σV`, {lean}`σW`. -/
 theorem coefficient_polarFactor_comp_of_isUnitary [NormedSpace ℝ E]
     {κ : ContRepresentation ℝ G E} {a : HomogeneousSymbol X E V W m} (ha : a.IsElliptic)
     (hσV : σV.IsUnitary) (hσW : σW.IsUnitary)
@@ -57,9 +63,9 @@ theorem coefficient_polarFactor_comp_of_isUnitary [NormedSpace ℝ E]
   a.coefficient_polarFactor_comp_of_mem_unitary ha (hσV.mem_unitary g) (hσW.mem_unitary g)
     (h g x ξ)
 
-/-- **The normalization of an equivariant elliptic symbol is equivariant**, for a group `G` acting
-on positions by `ρ`, on frequencies by norm-preserving maps `κ` and on the fibres by unitary
-representations `σV`, `σW`. -/
+/-- *The normalization of an equivariant elliptic symbol is equivariant*, for a group {lean}`G`
+acting on positions by {lean}`ρ`, on frequencies by norm-preserving maps {lean}`κ` and on the fibres
+by unitary representations {lean}`σV`, {lean}`σW`. -/
 theorem coefficient_normalize_comp_of_isUnitary [InnerProductSpace ℝ E]
     {κ : ContRepresentation ℝ G E} {a : HomogeneousSymbol X E V W m} (ha : a.IsElliptic)
     (hκ : ∀ g ξ, ‖κ g ξ‖ = ‖ξ‖) (hσV : σV.IsUnitary) (hσW : σW.IsUnitary)
@@ -70,10 +76,10 @@ theorem coefficient_normalize_comp_of_isUnitary [InnerProductSpace ℝ E]
   a.coefficient_normalize_comp_of_mem_unitary ha (hσV.mem_unitary g) (hσW.mem_unitary g)
     (hκ g ξ) (h g x ξ)
 
-/-- **The straight line to the normalization of an equivariant elliptic symbol is equivariant**:
-for every `s`, so is `(1 - s) a + s ‖ξ‖ ^ m U`, for a group `G` acting on positions by `ρ`, on
-frequencies by norm-preserving maps `κ` and on the fibres by unitary representations `σV`,
-`σW`. -/
+/-- *The straight line to the normalization of an equivariant elliptic symbol is equivariant*: for
+every {lean}`s`, so is $`(1 - s) a + s \|\xi\|^m U`, for a group {lean}`G` acting on positions by
+{lean}`ρ`, on frequencies by norm-preserving maps {lean}`κ` and on the fibres by unitary
+representations {lean}`σV`, {lean}`σW`. -/
 theorem coefficient_lineMap_normalize_comp_of_isUnitary [InnerProductSpace ℝ E]
     {κ : ContRepresentation ℝ G E} {a : HomogeneousSymbol X E V W m} (ha : a.IsElliptic)
     (hκ : ∀ g ξ, ‖κ g ξ‖ = ‖ξ‖) (hσV : σV.IsUnitary) (hσW : σW.IsUnitary)

@@ -8,31 +8,40 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Map
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of weakly parameter-dependent symbols under linear maps of the coefficients
 
-The image `(x, ξ, r) ↦ Φ (a(x, ξ, r))` of a weakly parameter-dependent symbol `a` of frequency
-order `m` and anisotropy `d` under a complex-linear map `Φ` of the coefficient spaces is a weakly
-parameter-dependent symbol of the same orders (`TauCeti.WeakParameterSymbol.map`): it is still
-holomorphic in the reciprocal parameter `r`, and its parameter derivatives are the images under
-`Φ` of those of `a` (`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_map`). This is the
-counterpart of `TauCeti.Symbol.map` and `TauCeti.ParameterSymbol.map`; unlike those, `Φ` has to
-be complex-linear, so as to preserve holomorphy in `r`.
+The image $`(x, \xi, r) \mapsto \Phi (a(x, \xi, r))` of a weakly parameter-dependent symbol $`a` of
+frequency order $`m` and anisotropy $`d` under a complex-linear map $`\Phi` of the coefficient
+spaces is a weakly parameter-dependent symbol of the same orders
+({forward}`TauCeti.WeakParameterSymbol.map`): it is still holomorphic in the reciprocal parameter
+$`r`, and its parameter derivatives are the images under $`\Phi` of those of $`a`
+({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_map`). This is the counterpart of
+{name}`TauCeti.Symbol.map` and {name}`TauCeti.ParameterSymbol.map`; unlike those, $`\Phi` has to be
+complex-linear, so as to preserve holomorphy in $`r`.
 
-The main example is the scalar entry `a.map (Symbol.entryMapL ℓ e)`, whose coefficient is
-`ℓ ∘ a(x, ξ, r) ∘ e` for a vector `e` and a functional `ℓ`. Chart quantizations between vector
-bundles act entry by entry (`TauCeti.sectionChartSobolevQuantization`), so a weakly
-parameter-dependent symbol with values in `V →L[ℂ] W`, such as a resolvent parametrix of an
-elliptic operator on a vector bundle, enters them through its entries.
+The main example is the scalar entry, the image of $`a` under
+{name}`TauCeti.Symbol.entryMapL` of $`\mathcal{l}` and $`e`, whose coefficient is
+$`\mathcal{l} \circ a(x, \xi, r) \circ e` for a vector $`e` and a functional $`\mathcal{l}`. Chart
+quantizations between vector bundles act entry by entry
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Sobolev")}`TauCeti.sectionChartSobolevQuantization`),
+so a weakly parameter-dependent symbol with values in continuous $`\mathbb{C}`-linear maps from $`V`
+to $`W`, such as a resolvent parametrix of an elliptic operator on a vector bundle, enters them
+through its entries.
 
 ## Main results
 
-* `TauCeti.WeakParameterSymbol.map`: the image, with `coefficient_map`.
-* `TauCeti.WeakParameterSymbol.iteratedDerivSymbol_map`, `TauCeti.WeakParameterSymbol.toSymbol_map`,
-  `TauCeti.WeakParameterSymbol.eval_map`: parameter derivatives and values of the image are the
-  images of those of the symbol.
-* `TauCeti.WeakParameterSymbol.coefficient_map_eq_zero_of_coefficient_eq_zero`: the image
+* {forward}`TauCeti.WeakParameterSymbol.map`: the image, with
+  {forward (full := TauCeti.WeakParameterSymbol.coefficient_map)}`coefficient_map`.
+* {forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_map`,
+  {forward}`TauCeti.WeakParameterSymbol.toSymbol_map`,
+  {forward}`TauCeti.WeakParameterSymbol.eval_map`: parameter derivatives and values of the image are
+  the images of those of the symbol.
+* {forward}`TauCeti.WeakParameterSymbol.coefficient_map_eq_zero_of_coefficient_eq_zero`: the image
   vanishes wherever the symbol does.
 -/
 
@@ -48,10 +57,12 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V W V' W' : Type*} [NormedA
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup V']
   [NormedSpace ℂ V'] [NormedAddCommGroup W'] [NormedSpace ℂ W'] {d m : ℝ}
 
-/-- The image `(x, ξ, r) ↦ Φ (a(x, ξ, r))` of a weakly parameter-dependent symbol under a
-complex-linear map `Φ` of the coefficient spaces is a weakly parameter-dependent symbol of the
-same frequency order and anisotropy: its parameter derivatives are the images under `Φ` of those
-of `a`. For instance `a.map (Symbol.entryMapL ℓ e)` is the scalar entry `ℓ ∘ a(x, ξ, r) ∘ e`. -/
+/-- The image $`(x, \xi, r) \mapsto \Phi (a(x, \xi, r))` of a weakly parameter-dependent symbol
+under a complex-linear map {lean}`Φ` of the coefficient spaces is a weakly parameter-dependent
+symbol of the same frequency order and anisotropy: its parameter derivatives are the images under
+{lean}`Φ` of those of {lean}`a`. For instance the image of {lean}`a` under
+{name}`TauCeti.Symbol.entryMapL` of $`\mathcal{l}` and $`e` is the scalar entry
+$`\mathcal{l} \circ a(x, \xi, r) \circ e`. -/
 def map (Φ : (V →L[ℂ] W) →L[ℂ] (V' →L[ℂ] W')) (a : WeakParameterSymbol n R V W d m) :
     WeakParameterSymbol n R V' W' d m :=
   ofIteratedDerivSymbol (fun p r ↦ Φ (a.coefficient p r))
@@ -86,14 +97,15 @@ theorem iteratedDerivSymbol_map (Φ : (V →L[ℂ] W) →L[ℂ] (V' →L[ℂ] W'
     (a.map Φ).iteratedDerivSymbol j hr = (a.iteratedDerivSymbol j hr).map (Φ.restrictScalars ℝ) :=
   iteratedDerivSymbol_ofIteratedDerivSymbol ..
 
-/-- The value of the image at `r ∈ R` is the image of the value at `r`. -/
+/-- The value of the image at $`r \in R` is the image of the value at {lean}`r`. -/
 @[simp]
 theorem toSymbol_map (Φ : (V →L[ℂ] W) →L[ℂ] (V' →L[ℂ] W'))
     (a : WeakParameterSymbol n R V W d m) {r : ℂ} (hr : r ∈ R) :
     (a.map Φ).toSymbol hr = (a.toSymbol hr).map (Φ.restrictScalars ℝ) :=
   Symbol.ext (funext fun _ ↦ by simp)
 
-/-- The value of the image at an arbitrary parameter `r` is the image of the value at `r`. -/
+/-- The value of the image at an arbitrary parameter {lean}`r` is the image of the value at
+{lean}`r`. -/
 @[simp]
 theorem eval_map (Φ : (V →L[ℂ] W) →L[ℂ] (V' →L[ℂ] W')) (a : WeakParameterSymbol n R V W d m)
     (r : ℂ) : (a.map Φ).eval r = (a.eval r).map (Φ.restrictScalars ℝ) :=

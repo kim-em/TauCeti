@@ -8,52 +8,60 @@ module
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.Analysis.LocallyConvex.Basic
 public import Mathlib.Analysis.Normed.Module.Seminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extended Lipschitz seminorms
 
-Let `E` be a real topological vector space with a distinguished element `e`, typically an
-order-unit space with its order unit. An *extended Lipschitz seminorm* for `e` is a function
-`L : E → ℝ≥0∞` which is subadditive and absolutely homogeneous, `L (r • a) = ‖r‖ₑ * L a` (with
-`0 * ∞ = 0`), whose *finite domain* `{a | L a ≠ ∞}` is dense, and whose zero set is exactly the
-scalar line `ℝ ∙ e`. Such seminorms are the input to Rieffel's metrics on state spaces: the
-distance of two states `φ`, `ψ` is the supremum of `|φ a - ψ a|` over `L a ≤ 1`. The value `∞`
-records the elements outside the domain on which the seminorm is naturally finite, such as the
-non-Lipschitz functions in `C(X, ℝ)`.
+Let $`E` be a real topological vector space with a distinguished element $`e`, typically an
+order-unit space with its order unit. An _extended Lipschitz seminorm_ for $`e` is a function
+$`L : E \to \mathbb{R}\ge0\infty` which is subadditive and absolutely homogeneous,
+$`L(r \cdot a) = \|r\|_e \cdot L(a)` (with $`0 \cdot \infty = 0`), whose _finite domain_
+$`\{a \mid L(a) \ne \infty\}` is dense, and whose zero set is exactly the scalar line
+$`\mathbb{R} \cdot e`. Such seminorms are the input to Rieffel's metrics on state spaces: the
+distance of two states $`\varphi`, $`\psi` is the supremum of $`|\varphi a - \psi a|` over
+$`L a \le 1`. The value $`\infty` records the elements outside the domain on which the seminorm is
+naturally finite, such as the non-Lipschitz functions in $`C(X, \mathbb{R})`.
 
 ## Main definitions
 
-* `TauCeti.ExtendedLipschitzSeminorm e`: extended Lipschitz seminorms for `e`.
-* `TauCeti.ExtendedLipschitzSeminorm.domain`: the finite domain, a dense real submodule
-  containing `e`, and `TauCeti.ExtendedLipschitzSeminorm.toSeminorm`, the finite real seminorm
-  on it.
-* `TauCeti.ExtendedLipschitzSeminorm.ofSeminorm`: conversely, a real seminorm on a dense
-  submodule containing `e` with kernel `ℝ ∙ e`, extended by `∞` outside that submodule. The two
-  constructions are inverse to each other (`ofSeminorm_toSeminorm`, `domain_ofSeminorm`,
-  `toSeminorm_ofSeminorm`).
-* `TauCeti.ExtendedLipschitzSeminorm.smul`: rescaling by a nonzero `t : ℝ≥0`.
-* `TauCeti.ExtendedLipschitzSeminorm.sup`: the maximum of two extended Lipschitz seminorms whose
-  finite domains have dense intersection.
-* `TauCeti.ExtendedLipschitzSeminorm.comap`: pullback along a linear map, and
-  `TauCeti.ExtendedLipschitzSeminorm.comapEquiv`, transport along a continuous linear
+* {forward}`TauCeti.ExtendedLipschitzSeminorm` $`e`: extended Lipschitz seminorms for $`e`.
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.domain`: the finite domain, a dense real submodule
+  containing $`e`, and {forward}`TauCeti.ExtendedLipschitzSeminorm.toSeminorm`, the finite real
+  seminorm on it.
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.ofSeminorm`: conversely, a real seminorm on a dense
+  submodule containing $`e` with kernel $`\mathbb{R} \cdot e`, extended by $`\infty` outside that
+  submodule. The two constructions are inverse to each other
+  ({forward (full := TauCeti.ExtendedLipschitzSeminorm.ofSeminorm_toSeminorm)}`ofSeminorm_toSeminorm`,
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.domain_ofSeminorm)}`domain_ofSeminorm`,
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.toSeminorm_ofSeminorm)}`toSeminorm_ofSeminorm`).
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.smul`: rescaling by a nonzero $`t : \mathbb{R}\ge0`.
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.sup`: the maximum of two extended Lipschitz seminorms
+  whose finite domains have dense intersection.
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.comap`: pullback along a linear map, and
+  {forward}`TauCeti.ExtendedLipschitzSeminorm.comapEquiv`, transport along a continuous linear
   equivalence.
-* `TauCeti.ExtendedLipschitzSeminorm.restrict`: pullback along a submodule inclusion, when the
-  finite domain intersects the submodule densely, and the submodule contains `e`.
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.restrict`: pullback along a submodule inclusion, when
+  the finite domain intersects the submodule densely, and the submodule contains $`e`.
 
 ## Main statements
 
-* `TauCeti.ExtendedLipschitzSeminorm.map_add_of_eq_zero` and `map_add_smul_self`: an extended
-  Lipschitz seminorm is invariant under translation by its kernel, in particular by multiples of
-  `e`.
-* `TauCeti.ExtendedLipschitzSeminorm.convex_setOf_le` and `balanced_setOf_le`: its sublevel sets
-  are convex and balanced.
-* `TauCeti.ExtendedLipschitzSeminorm.preimage_image_mk_setOf_le`: every sublevel set is
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.map_add_of_eq_zero` and
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.map_add_smul_self)}`map_add_smul_self`: an
+  extended Lipschitz seminorm is invariant under translation by its kernel, in particular by
+  multiples of $`e`.
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.convex_setOf_le` and
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.balanced_setOf_le)}`balanced_setOf_le`: its
+  sublevel sets are convex and balanced.
+* {forward}`TauCeti.ExtendedLipschitzSeminorm.preimage_image_mk_setOf_le`: every sublevel set is
   saturated for the quotient by the scalar line.
 
 ## References
 
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), §2.
-* M. A. Rieffel, *Gromov–Hausdorff distance for quantum metric spaces*, Mem. Amer. Math. Soc.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), §2.
+* M. A. Rieffel, _Gromov–Hausdorff distance for quantum metric spaces_, Mem. Amer. Math. Soc.
   168 (2004), Definition 2.1.
 -/
 
@@ -65,11 +73,13 @@ namespace TauCeti
 
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 
-/-- An **extended Lipschitz seminorm** for `e : E` on a real topological vector space `E`: a
-subadditive, absolutely homogeneous function `L : E → ℝ≥0∞` whose finite domain
-`{a | L a ≠ ∞}` is dense and whose zero set is exactly the scalar line `ℝ ∙ e`. -/
+/-- An *extended Lipschitz seminorm* for $`e : E` on a real topological vector space {lean}`E`: a
+subadditive, absolutely homogeneous function $`L : E \to \mathbb{R}\ge0\infty` whose finite domain
+$`\{a \mid L(a) \ne \infty\}` is dense and whose zero set is exactly the scalar line
+$`\mathbb{R} \cdot e`. -/
 structure ExtendedLipschitzSeminorm (e : E) where
-  /-- The underlying `ℝ≥0∞`-valued function. Use the coercion to a function instead. -/
+  /-- The underlying $`\mathbb{R}\ge0\infty`-valued function. Use the coercion to a function
+  instead. -/
   toFun : E → ℝ≥0∞
   map_add_le' (a b : E) : toFun (a + b) ≤ toFun a + toFun b
   map_smul' (r : ℝ) (a : E) : toFun (r • a) = ‖r‖ₑ * toFun a
@@ -127,7 +137,7 @@ theorem map_add_of_eq_zero (hb : L b = 0) : L (a + b) = L a :=
   le_antisymm (by simpa [hb] using L.map_add_le a b)
     (by simpa [hb] using L.map_add_le (a + b) (-b))
 
-/-- **Scalar translation**: `L (a + r • e) = L a`. -/
+/-- *Scalar translation*: {lean}`L (a + r • e) = L a`. -/
 @[simp]
 theorem map_add_smul_self (a : E) (r : ℝ) : L (a + r • e) = L a :=
   L.map_add_of_eq_zero (L.map_smul_self r)
@@ -138,7 +148,8 @@ theorem map_sub_smul_self (a : E) (r : ℝ) : L (a - r • e) = L a := by
 
 /-! ### Sublevel sets -/
 
-/-- Every sublevel set of `L` is saturated for the quotient by the scalar line `ℝ ∙ e`. -/
+/-- Every sublevel set of {lean}`L` is saturated for the quotient by the scalar line
+$`\mathbb{R} \cdot e`. -/
 @[simp]
 theorem preimage_image_mk_setOf_le (r : ℝ≥0∞) :
     Submodule.Quotient.mk (p := ℝ ∙ e) ⁻¹'
@@ -183,7 +194,7 @@ theorem le_def : L ≤ M ↔ ∀ a, L a ≤ M a :=
 
 /-! ### The finite domain -/
 
-/-- The **finite domain** `{a | L a ≠ ∞}` of an extended Lipschitz seminorm, as a real
+/-- The *finite domain* {lean}`{a | L a ≠ ∞}` of an extended Lipschitz seminorm, as a real
 submodule. -/
 def domain : Submodule ℝ E where
   carrier := {a | L a ≠ ∞}
@@ -229,7 +240,7 @@ theorem ofReal_toSeminorm (a : L.domain) : ENNReal.ofReal (L.toSeminorm a) = L a
 theorem toSeminorm_eq_zero_iff (a : L.domain) : L.toSeminorm a = 0 ↔ (a : E) ∈ ℝ ∙ e := by
   simp [ENNReal.toReal_eq_zero_iff, L.mem_domain.1 a.property, L.eq_zero_iff]
 
-/-! ### Extension of a seminorm by `∞` -/
+/-! ### Extension of a seminorm by $`\infty` -/
 
 section OfSeminorm
 
@@ -237,7 +248,8 @@ omit [TopologicalSpace E]
 
 variable (D : Submodule ℝ E) (p : Seminorm ℝ D)
 
-/-- The extension of a seminorm `p` on a submodule `D` by `∞` outside `D`. -/
+/-- The extension of a seminorm {lean}`p` on a submodule {lean}`D` by $`\infty` outside {lean}`D`.
+-/
 private noncomputable def extendTop (a : E) : ℝ≥0∞ :=
   ⨅ h : a ∈ D, ENNReal.ofReal (p ⟨a, h⟩)
 
@@ -274,8 +286,9 @@ private theorem extendTop_smul (r : ℝ) (a : E) :
 
 end OfSeminorm
 
-/-- The extended Lipschitz seminorm obtained from a real seminorm `p` on a dense submodule `D`
-containing `e`, with kernel `ℝ ∙ e`, by setting it to `∞` outside `D`. -/
+/-- The extended Lipschitz seminorm obtained from a real seminorm {lean}`p` on a dense submodule
+{lean}`D` containing {lean}`e`, with kernel $`\mathbb{R} \cdot e`, by setting it to $`\infty`
+outside {lean}`D`. -/
 noncomputable def ofSeminorm (D : Submodule ℝ E) (p : Seminorm ℝ D) (he : e ∈ D)
     (hD : Dense (D : Set E)) (hp : ∀ a : D, p a = 0 ↔ (a : E) ∈ ℝ ∙ e) :
     ExtendedLipschitzSeminorm e where
@@ -313,8 +326,8 @@ theorem toSeminorm_ofSeminorm (a : (ofSeminorm D p he hD hp).domain) :
 
 end OfSeminorm
 
-/-- An extended Lipschitz seminorm is the extension by `∞` of its finite seminorm on its finite
-domain. -/
+/-- An extended Lipschitz seminorm is the extension by $`\infty` of its finite seminorm on its
+finite domain. -/
 @[simp]
 theorem ofSeminorm_toSeminorm :
     ofSeminorm L.domain L.toSeminorm L.self_mem_domain L.dense_domain L.toSeminorm_eq_zero_iff =
@@ -326,7 +339,8 @@ theorem ofSeminorm_toSeminorm :
 
 /-! ### Rescaling and maxima -/
 
-/-- The rescaling `t * L` of an extended Lipschitz seminorm by a nonzero `t : ℝ≥0`. -/
+/-- The rescaling $`t \cdot L` of an extended Lipschitz seminorm by a nonzero $`t : \mathbb{R}\ge0`.
+-/
 noncomputable def smul (t : ℝ≥0) (ht : t ≠ 0) : ExtendedLipschitzSeminorm e where
   toFun a := t * L a
   map_add_le' a b := by
@@ -371,7 +385,8 @@ protected theorem le_sup_left : L ≤ L.sup M h := fun a => le_max_left (L a) (M
 
 protected theorem le_sup_right : M ≤ L.sup M h := fun a => le_max_right (L a) (M a)
 
-/-- The maximum `L.sup M h` is the least extended Lipschitz seminorm above `L` and `M`. -/
+/-- The maximum {lean}`L.sup M h` is the least extended Lipschitz seminorm above {lean}`L` and
+{lean}`M`. -/
 protected theorem sup_le {N : ExtendedLipschitzSeminorm e} (hL : L ≤ N) (hM : M ≤ N) :
     L.sup M h ≤ N :=
   fun a => max_le (hL a) (hM a)
@@ -387,9 +402,10 @@ end Sup
 
 variable [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] {f : F}
 
-/-- The pullback `a ↦ L (T a)` of an extended Lipschitz seminorm along a linear map `T` sending
-`f` to `e`, provided the kernel of `T` lies in `ℝ ∙ f` and the finite domain pulls back to a
-dense set. For the inclusion of a subspace containing `e` this is the restriction of `L`. -/
+/-- The pullback {lean}`fun a ↦ L (T a)` of an extended Lipschitz seminorm along a linear map
+{lean}`T` sending {lean}`f` to {lean}`e`, provided the kernel of {lean}`T` lies in
+$`\mathbb{R} \cdot f` and the finite domain pulls back to a dense set. For the inclusion of a
+subspace containing {lean}`e` this is the restriction of {lean}`L`. -/
 def comap (T : F →ₗ[ℝ] E) (hT : T f = e) (hker : LinearMap.ker T ≤ ℝ ∙ f)
     (hdense : Dense (T ⁻¹' L.domain)) : ExtendedLipschitzSeminorm f where
   toFun a := L (T a)
@@ -416,7 +432,7 @@ theorem domain_comap (T : F →ₗ[ℝ] E) (hT : T f = e) (hker : LinearMap.ker 
   Submodule.ext fun _ => Iff.rfl
 
 /-- The transport of an extended Lipschitz seminorm along a continuous linear equivalence
-`T : F ≃L[ℝ] E` sending `f` to `e`. -/
+{lean}`T : F ≃L[ℝ] E` sending {lean}`f` to {lean}`e`. -/
 def comapEquiv (T : F ≃L[ℝ] E) (hT : T f = e) : ExtendedLipschitzSeminorm f :=
   L.comap (T : F →ₗ[ℝ] E) hT ((LinearMap.ker_eq_bot.2 T.injective).trans_le bot_le)
     (L.dense_domain.preimage T.toHomeomorph.isOpenMap)
@@ -426,22 +442,24 @@ theorem comapEquiv_apply (T : F ≃L[ℝ] E) (hT : T f = e) (a : F) :
     L.comapEquiv T hT a = L (T a) :=
   (rfl)
 
-/-- Restriction of `L` to a submodule `S` containing `e`, provided the intersection of its finite
-domain with `S` is dense in `S`. Density of `L.domain` in the ambient space does not suffice. -/
+/-- Restriction of {lean}`L` to a submodule {lean}`S` containing {lean}`e`, provided the
+intersection of its finite domain with {lean}`S` is dense in {lean}`S`. Density of {lean}`L.domain`
+in the ambient space does not suffice. -/
 def restrict {S : Submodule ℝ E} (he : e ∈ S)
     (hdense : Dense (↑(L.domain.comap S.subtype) : Set S)) :
     ExtendedLipschitzSeminorm (⟨e, he⟩ : S) :=
   L.comap S.subtype rfl ((Submodule.ker_subtype S).trans_le bot_le) hdense
 
-/-- The restriction of `L` to `S` takes the same value as `L` on each element of `S`. -/
+/-- The restriction of {lean}`L` to {lean}`S` takes the same value as {lean}`L` on each element of
+{lean}`S`. -/
 @[simp]
 theorem restrict_apply {S : Submodule ℝ E} (he : e ∈ S)
     (hdense : Dense (↑(L.domain.comap S.subtype) : Set S)) (a : S) :
     L.restrict he hdense a = L (a : E) := by
   apply comap_apply
 
-/-- The finite domain of the restriction of `L` to `S` is the preimage of `L.domain` under the
-submodule inclusion `S.subtype`. -/
+/-- The finite domain of the restriction of {lean}`L` to {lean}`S` is the preimage of
+{lean}`L.domain` under the submodule inclusion {lean}`S.subtype`. -/
 @[simp]
 theorem domain_restrict {S : Submodule ℝ E} (he : e ∈ S)
     (hdense : Dense (↑(L.domain.comap S.subtype) : Set S)) :

@@ -9,59 +9,75 @@ public import TauCeti.Analysis.Pseudodifferential.Quantization.Prod
 public import TauCeti.Analysis.Pseudodifferential.Symbol.ConicLift
 import TauCeti.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Analysis.Normed.Lp.ProdLp.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart operators of one factor in a product chart
 
-Let `Op(a)` be a chart operator on a factor `ℝⁿ` of a product chart `ℝⁿ × ℝⁿ'`, localized as
-`φ Op(a) ψ` by smooth compactly supported cutoffs, for instance a chart term of an operator `P` on
-the first factor of a product of manifolds. A product chart reads the product in one Euclidean
-space `ℝᴺ` through a linear isometry `e : ℝᴺ ≃ WithLp 2 (ℝⁿ × ℝⁿ')`, and the two factors are the
-coordinates `P₁ = fst ∘ e` and `P₂ = snd ∘ e`. In this chart the amplified operator `P ⊗ 1`,
-localized by a cutoff `θ` in the second factor, acts by
+Let $`\operatorname{Op}(a)` be a chart operator on a factor $`\mathbb{R}^n` of a product chart
+$`\mathbb{R}^n \times \mathbb{R}^{n'}`, localized as $`\varphi \operatorname{Op}(a) \psi` by smooth
+compactly supported cutoffs, for instance a chart term of an operator $`P` on the first factor of a
+product of manifolds. A product chart reads the product in one Euclidean space $`\mathbb{R}^N`
+through a linear isometry
+$`e : \mathbb{R}^N \simeq \operatorname{WithLp}(2, \mathbb{R}^n \times \mathbb{R}^{n'})`, and the
+two factors are the coordinates $`P_1 = \operatorname{fst} \circ e` and
+$`P_2 = \operatorname{snd} \circ e`. In this chart the amplified operator $`P \otimes 1`, localized
+by a cutoff $`\theta` in the second factor, acts by
 
-`u ↦ (z ↦ φ(x) θ(y) Op(a) (ψ v(·, y)) (x))`, where `(x, y) = e z` and `v = u ∘ e⁻¹`,
+$`u \mapsto (z \mapsto \varphi(x) \theta(y) \operatorname{Op}(a) (\psi v(\cdot, y)) (x))`, where
+$`(x, y) = e(z)` and $`v = u \circ e^{-1}`,
 
-that is, by `φ Op(a) ψ` in the first variable with the second as a parameter. This file writes it
-as a quantization on `ℝᴺ` and compares it with the quantization of the lift of `a` cut off near
-the axis `P₁ ζ = 0` (`TauCeti.Symbol.conicLift`), which, unlike the uncut lift `a(P₁ z, P₁ ζ)`,
-is a symbol on `ℝᴺ`.
+that is, by $`\varphi \operatorname{Op}(a) \psi` in the first variable with the second as a
+parameter. This file writes it as a quantization on $`\mathbb{R}^N` and compares it with the
+quantization of the lift of $`a` cut off near the axis $`P_1 \zeta = 0`
+({name}`TauCeti.Symbol.conicLift`), which, unlike the uncut lift $`a(P_1 z, P_1 \zeta)`, is a symbol
+on $`\mathbb{R}^N`.
 
-* **The chart decomposition is exact.** Let `θ'` be a second cutoff in the second factor, equal to
-  `1` on the support of `θ`, and `ρ(z) = ψ(x) θ'(y)` the input cutoff in both variables. Then
-  `Op(a ∘ (P₁ × P₁)) (ρ u) (z) = θ'(y) Op(a) (ψ v(·, y)) (x)`
-  (`Symbol.quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv_smulLeftCLM_mul`),
-  so the amplified operator is `(φ ⊗ θ) Op(a ∘ (P₁ × P₁)) ρ` exactly: since `θ θ' = θ`, the
-  complementary cutoff `1 - ρ` does not contribute.
-* **The cut-off lift is `O(ε ^ m)` close.** Hence the error of replacing the amplified operator by
-  `(φ ⊗ θ) Op(c a) ρ`, where `c a` is the cut-off lift, is
-  `(φ ⊗ θ) (Op(a ∘ (P₁ × P₁)) - Op(c a)) ρ`. For fixed spatial cutoffs `φ`, `ψ`, `θ`, `θ'` it is
-  bounded from `H^s` to `H^{s - m}` by `C ε ^ m`, uniformly in the conic cutoff, the frequency
-  cutoff, `ε > 0` and `R ≥ max 1 ε⁻¹`
-  (`Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_fstL_le`),
-  by the position estimates of the cutoff error and the boundedness of multiplication by `ρ` on
-  `H^s`, combined in
-  `Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_smulLeftCLM_le`.
-  For operators of order `m = 1` and `s = 1` this is the bound `C ε` from `H¹` to `L²`.
+* *The chart decomposition is exact.* Let $`\theta'` be a second cutoff in the second factor, equal
+  to $`1` on the support of $`\theta`, and $`\rho(z) = \psi(x) \theta'(y)` the input cutoff in both
+  variables. Then
+  $`\operatorname{Op}(a \circ (P_1 \times P_1)) (\rho u) (z) = \theta'(y) \operatorname{Op}(a) (\psi v(\cdot, y)) (x)`
+  ({forward (full := TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv_smulLeftCLM_mul)}`Symbol.quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv_smulLeftCLM_mul`),
+  so the amplified operator is
+  $`(\varphi \otimes \theta) \operatorname{Op}(a \circ (P_1 \times P_1)) \rho` exactly: since
+  $`\theta \theta' = \theta`, the complementary cutoff $`1 - \rho` does not contribute.
+* *The cut-off lift is $`O(\varepsilon^m)` close.* Hence the error of replacing the amplified
+  operator by $`(\varphi \otimes \theta) \operatorname{Op}(c a) \rho`, where $`c a` is the cut-off
+  lift, is
+  $`(\varphi \otimes \theta) (\operatorname{Op}(a \circ (P_1 \times P_1)) - \operatorname{Op}(c a)) \rho`.
+  For fixed spatial cutoffs $`\varphi`, $`\psi`, $`\theta`, $`\theta'` it is bounded from $`H^s` to
+  $`H^{s - m}` by $`C \varepsilon^m`, uniformly in the conic cutoff, the frequency cutoff,
+  $`\varepsilon > 0` and $`R \ge \max 1 \varepsilon^{-1}`
+  ({forward (full := TauCeti.Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_fstL_le)}`Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_fstL_le`),
+  by the position estimates of the cutoff error and the boundedness of multiplication by $`\rho` on
+  $`H^s`, combined in
+  {name (full := TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_smulLeftCLM_le)}`Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_smulLeftCLM_le`.
+  For operators of order $`m = 1` and $`s = 1` this is the bound $`C \varepsilon` from $`H^1` to
+  $`L^2`.
 
-The same holds for chart operators of the second factor, amplified to `1 ⊗ Q`
-(`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_sndL_comp_linearIsometryEquiv_smulLeftCLM_mul`,
-`TauCeti.Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_sndL_le`).
+The same holds for chart operators of the second factor, amplified to $`1 \otimes Q`
+({forward}`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_sndL_comp_linearIsometryEquiv_smulLeftCLM_mul`,
+{forward}`TauCeti.Symbol.exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_sndL_le`).
 These are the chart-by-chart comparisons of the external product of two elliptic operators with
-classical operators on the product, each of whose entries is a lift `P ⊗ 1` or `1 ⊗ Q`.
+classical operators on the product, each of whose entries is a lift $`P \otimes 1` or
+$`1 \otimes Q`.
 
-In any such coordinates `e` the uncut lift of a symbol along either factor acts on the slices of
-its input (`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv`,
-`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_sndL_comp_linearIsometryEquiv`). For
-`ℝᴺ = ℝ^{n + n'}` the product charts `TauCeti.prodEuclideanChartedSpace` use
-`EuclideanSpace.finAddEquivProd`, which is `WithLp.ofLp` after the linear isometry
-`EuclideanSpace.finAddLinearIsometryEquivProd`, a choice of `e`.
+In any such coordinates $`e` the uncut lift of a symbol along either factor acts on the slices of
+its input ({name}`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv`,
+{name}`TauCeti.Symbol.quantizeSchwartzValue_comp_prodMap_sndL_comp_linearIsometryEquiv`). For
+$`\mathbb{R}^N = \mathbb{R}^{n + n'}` the product charts
+{name (scope := "TauCeti.Geometry.Manifold.Instances.EuclideanProd")}`TauCeti.prodEuclideanChartedSpace`
+use {name}`EuclideanSpace.finAddEquivProd`, which is {name}`WithLp.ofLp` after the linear isometry
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Euclidean.Prod")}`EuclideanSpace.finAddLinearIsometryEquivProd`,
+a choice of $`e`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9,
-  pp. 526–530 (the operators `P ⊗ 1` and `1 ⊗ Q` on a product).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530 (the operators $`P \otimes 1` and $`1 \otimes Q` on a product).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -79,8 +95,8 @@ variable {N n n' : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
   (e : CoordinateSpace N ≃ₗᵢ[ℝ] WithLp 2 (CoordinateSpace n × CoordinateSpace n'))
 
-/-- A product `g(x) h(y)` of smooth compactly supported functions of the two factors, read in the
-coordinates `e`, is smooth with compact support. -/
+/-- A product $`g(x) h(y)` of smooth compactly supported functions of the two factors, read in the
+coordinates {lean}`e`, is smooth with compact support. -/
 private theorem contDiff_and_hasCompactSupport_mul {g : CoordinateSpace n → ℝ}
     {h : CoordinateSpace n' → ℝ} (hg : ContDiff ℝ ∞ g) (hgc : HasCompactSupport g)
     (hh : ContDiff ℝ ∞ h) (hhc : HasCompactSupport h) :
@@ -91,14 +107,17 @@ private theorem contDiff_and_hasCompactSupport_mul {g : CoordinateSpace n → �
 
 /-! ### Chart operators of the first factor -/
 
-/-- **The amplified chart operator of the first factor is a quantization on the product.** Let
-`e : ℝᴺ ≃ WithLp 2 (ℝⁿ × ℝⁿ')` be a linear isometry and `P₁ = fst ∘ e`, let `a` be a symbol on
-`ℝⁿ`, and let `ψ` on `ℝⁿ` and `θ'` on `ℝⁿ'` be smooth with compact support. For the input cutoff
-`ρ(z) = ψ(x) θ'(y)`, where `(x, y) = e z`,
+/-- *The amplified chart operator of the first factor is a quantization on the product.* Let
+$`e : \mathbb{R}^N \simeq \operatorname{WithLp}(2, \mathbb{R}^n \times \mathbb{R}^{n'})` be a linear
+isometry and $`P_1 = \operatorname{fst} \circ e`, let {lean}`a` be a symbol on $`\mathbb{R}^n`, and
+let {lean}`ψ` on $`\mathbb{R}^n` and {lean}`θ'` on $`\mathbb{R}^{n'}` be smooth with compact
+support. For the input cutoff $`\rho(z) = \psi(x) \theta'(y)`, where $`(x, y) = e(z)`,
 
-`Op(a ∘ (P₁ × P₁)) (ρ u) (z) = θ'(y) Op(a) (ψ v(·, y)) (x)`, with `v = u ∘ e⁻¹`.
+$`\operatorname{Op}(a \circ (P_1 \times P_1)) (\rho u) (z) = \theta'(y) \operatorname{Op}(a) (\psi v(\cdot, y)) (x)`,
+with $`v = u \circ e^{-1}`.
 
-So the quantization of the uncut lift, after the input cutoff `ρ`, is `Op(a) ψ ⊗ θ'`. -/
+So the quantization of the uncut lift, after the input cutoff $`\rho`, is
+$`\operatorname{Op}(a) \psi \otimes \theta'`. -/
 theorem quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv_smulLeftCLM_mul
     (a : Symbol n V W m)
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ)
@@ -128,22 +147,26 @@ theorem quantizeSchwartzValue_comp_prodMap_fstL_comp_linearIsometryEquiv_smulLef
       mul_smul, Complex.coe_smul]
   rw [hslice, quantizeSchwartzValue_smul_right]
 
-/-- **The cut-off lift approximates the amplified chart operator of the first factor.** Let
-`e : ℝᴺ ≃ WithLp 2 (ℝⁿ × ℝⁿ')` be a linear isometry and `P₁ = fst ∘ e`, let `a` be a symbol of
-order `m ≥ 0` on `ℝⁿ`, let `φ`, `ψ` on `ℝⁿ` and `θ`, `θ'` on `ℝⁿ'` be smooth with compact
-support, with `θ' = 1` on the support of `θ`, and write `ρ(z) = ψ(x) θ'(y)` with `(x, y) = e z`.
-For every real `s` there is a constant `C` such that the amplified chart operator
+/-- *The cut-off lift approximates the amplified chart operator of the first factor.* Let
+$`e : \mathbb{R}^N \simeq \operatorname{WithLp}(2, \mathbb{R}^n \times \mathbb{R}^{n'})` be a linear
+isometry and $`P_1 = \operatorname{fst} \circ e`, let {lean}`a` be a symbol of order $`m \ge 0` on
+$`\mathbb{R}^n`, let {lean}`φ`, {lean}`ψ` on $`\mathbb{R}^n` and {lean}`θ`, {lean}`θ'` on
+$`\mathbb{R}^{n'}` be smooth with compact support, with $`\theta' = 1` on the support of {lean}`θ`,
+and write $`\rho(z) = \psi(x) \theta'(y)` with $`(x, y) = e(z)`. For every real {lean}`s` there is a
+constant $`C` such that the amplified chart operator
 
-`T u (z) = φ(x) θ(y) Op(a) (ψ v(·, y)) (x)`, `v = u ∘ e⁻¹`,
+$`T u (z) = \varphi(x) \theta(y) \operatorname{Op}(a) (\psi v(\cdot, y)) (x)`,
+$`v = u \circ e^{-1}`,
 
-and the localized quantization `(φ ⊗ θ) Op(c a) ρ` of the cut-off lift `c a`
-(`TauCeti.Symbol.conicLift` along `P₁`) satisfy
+and the localized quantization $`(\varphi \otimes \theta) \operatorname{Op}(c a) \rho` of the
+cut-off lift $`c a` ({name}`TauCeti.Symbol.conicLift` along $`P_1`) satisfy
 
-`‖T u - (φ ⊗ θ) Op(c a) (ρ u)‖_{H^{s - m}} ≤ C ε ^ m ‖u‖_{H^s}`
+$`\|T u - (\varphi \otimes \theta) \operatorname{Op}(c a) (\rho u)\|_{H^{s - m}} \le C \varepsilon^m \|u\|_{H^s}`
 
-for every Schwartz function `u` on `ℝᴺ`, every conic cutoff, every frequency cutoff, and all
-`ε > 0` and `R ≥ max 1 ε⁻¹`. The Sobolev norms are the weighted `L²` norms of the Fourier
-transforms. For `m = 1` and `s = 1` this is the bound `C ε` from `H¹` to `L²`. -/
+for every Schwartz function $`u` on $`\mathbb{R}^N`, every conic cutoff, every frequency cutoff, and
+all $`\varepsilon > 0` and $`R \ge \max 1 \varepsilon^{-1}`. The Sobolev norms are the weighted
+$`L^2` norms of the Fourier transforms. For $`m = 1` and $`s = 1` this is the bound $`C \varepsilon`
+from $`H^1` to $`L^2`. -/
 theorem exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_fstL_le
     (hm : 0 ≤ m) (a : Symbol n V W m) {φ ψ : CoordinateSpace n → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) (hψ : ContDiff ℝ ∞ ψ)
@@ -192,14 +215,17 @@ theorem exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift
 
 /-! ### Chart operators of the second factor -/
 
-/-- **The amplified chart operator of the second factor is a quantization on the product.** Let
-`e : ℝᴺ ≃ WithLp 2 (ℝⁿ × ℝⁿ')` be a linear isometry and `P₂ = snd ∘ e`, let `b` be a symbol on
-`ℝⁿ'`, and let `θ'` on `ℝⁿ` and `ψ` on `ℝⁿ'` be smooth with compact support. For the input cutoff
-`ρ(z) = θ'(x) ψ(y)`, where `(x, y) = e z`,
+/-- *The amplified chart operator of the second factor is a quantization on the product.* Let
+$`e : \mathbb{R}^N \simeq \operatorname{WithLp}(2, \mathbb{R}^n \times \mathbb{R}^{n'})` be a linear
+isometry and $`P_2 = \operatorname{snd} \circ e`, let {lean}`b` be a symbol on $`\mathbb{R}^{n'}`,
+and let {lean}`θ'` on $`\mathbb{R}^n` and {lean}`ψ` on $`\mathbb{R}^{n'}` be smooth with compact
+support. For the input cutoff $`\rho(z) = \theta'(x) \psi(y)`, where $`(x, y) = e(z)`,
 
-`Op(b ∘ (P₂ × P₂)) (ρ u) (z) = θ'(x) Op(b) (ψ v(x, ·)) (y)`, with `v = u ∘ e⁻¹`.
+$`\operatorname{Op}(b \circ (P_2 \times P_2)) (\rho u) (z) = \theta'(x) \operatorname{Op}(b) (\psi v(x, \cdot)) (y)`,
+with $`v = u \circ e^{-1}`.
 
-So the quantization of the uncut lift, after the input cutoff `ρ`, is `θ' ⊗ Op(b) ψ`. -/
+So the quantization of the uncut lift, after the input cutoff $`\rho`, is
+$`\theta' \otimes \operatorname{Op}(b) \psi`. -/
 theorem quantizeSchwartzValue_comp_prodMap_sndL_comp_linearIsometryEquiv_smulLeftCLM_mul
     (b : Symbol n' V W m)
     {θ' : CoordinateSpace n → ℝ} (hθ' : ContDiff ℝ ∞ θ') (hθ'c : HasCompactSupport θ')
@@ -229,21 +255,24 @@ theorem quantizeSchwartzValue_comp_prodMap_sndL_comp_linearIsometryEquiv_smulLef
       Complex.coe_smul]
   rw [hslice, quantizeSchwartzValue_smul_right]
 
-/-- **The cut-off lift approximates the amplified chart operator of the second factor.** Let
-`e : ℝᴺ ≃ WithLp 2 (ℝⁿ × ℝⁿ')` be a linear isometry and `P₂ = snd ∘ e`, let `b` be a symbol of
-order `m ≥ 0` on `ℝⁿ'`, let `θ`, `θ'` on `ℝⁿ` and `φ`, `ψ` on `ℝⁿ'` be smooth with compact
-support, with `θ' = 1` on the support of `θ`, and write `ρ(z) = θ'(x) ψ(y)` with `(x, y) = e z`.
-For every real `s` there is a constant `C` such that the amplified chart operator
+/-- *The cut-off lift approximates the amplified chart operator of the second factor.* Let
+$`e : \mathbb{R}^N \simeq \operatorname{WithLp}(2, \mathbb{R}^n \times \mathbb{R}^{n'})` be a linear
+isometry and $`P_2 = \operatorname{snd} \circ e`, let {lean}`b` be a symbol of order $`m \ge 0` on
+$`\mathbb{R}^{n'}`, let {lean}`θ`, {lean}`θ'` on $`\mathbb{R}^n` and {lean}`φ`, {lean}`ψ` on
+$`\mathbb{R}^{n'}` be smooth with compact support, with $`\theta' = 1` on the support of {lean}`θ`,
+and write $`\rho(z) = \theta'(x) \psi(y)` with $`(x, y) = e(z)`. For every real {lean}`s` there is a
+constant $`C` such that the amplified chart operator
 
-`T u (z) = θ(x) φ(y) Op(b) (ψ v(x, ·)) (y)`, `v = u ∘ e⁻¹`,
+$`T u (z) = \theta(x) \varphi(y) \operatorname{Op}(b) (\psi v(x, \cdot)) (y)`,
+$`v = u \circ e^{-1}`,
 
-and the localized quantization `(θ ⊗ φ) Op(c b) ρ` of the cut-off lift `c b`
-(`TauCeti.Symbol.conicLift` along `P₂`) satisfy
+and the localized quantization $`(\theta \otimes \varphi) \operatorname{Op}(c b) \rho` of the
+cut-off lift $`c b` ({name}`TauCeti.Symbol.conicLift` along $`P_2`) satisfy
 
-`‖T u - (θ ⊗ φ) Op(c b) (ρ u)‖_{H^{s - m}} ≤ C ε ^ m ‖u‖_{H^s}`
+$`\|T u - (\theta \otimes \varphi) \operatorname{Op}(c b) (\rho u)\|_{H^{s - m}} \le C \varepsilon^m \|u\|_{H^s}`
 
-for every Schwartz function `u` on `ℝᴺ`, every conic cutoff, every frequency cutoff, and all
-`ε > 0` and `R ≥ max 1 ε⁻¹`. -/
+for every Schwartz function $`u` on $`\mathbb{R}^N`, every conic cutoff, every frequency cutoff, and
+all $`\varepsilon > 0` and $`R \ge \max 1 \varepsilon^{-1}`. -/
 theorem exists_eLpNorm_smul_fourier_mul_smul_quantizeSchwartzValue_sub_conicLift_sndL_le
     (hm : 0 ≤ m) (b : Symbol n' V W m) {θ θ' : CoordinateSpace n → ℝ}
     (hθ : ContDiff ℝ ∞ θ) (hθc : HasCompactSupport θ) (hθ' : ContDiff ℝ ∞ θ')

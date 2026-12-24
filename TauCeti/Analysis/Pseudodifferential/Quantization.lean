@@ -18,113 +18,134 @@ import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.Fourier.FourierCharDeriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kohn–Nirenberg quantization on Schwartz functions
 
-For a coefficient map `a : E × E → (V →L[ℂ] W)` of a position `x` and an angular frequency `ξ`,
-the left (Kohn–Nirenberg) quantization is formally
+For a coefficient map $`a` from $`E \times E` to the continuous $`\mathbb{C}`-linear maps from $`V`
+to $`W` of a position $`x` and an angular frequency $`\xi`, the left (Kohn–Nirenberg) quantization
+is formally
 
-`Op(a) u (x) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) u(y) dy dξ`.
+$`\operatorname{Op}(a) u (x) = (2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) a(x, \xi) u(y) \, dy \, d\xi`.
 
 As a double integral this need not converge absolutely. On Schwartz input it is the single
 Fourier integral
 
-`Op(a) u (x) = ∫ exp(2πi ⟪x, ζ⟫) a(x, 2πζ) (𝓕 u ζ) dζ`,
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle x, \zeta\rangle) a(x, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`,
 
-written with Mathlib's Fourier transform `𝓕`, whose phase is `exp(-2πi ⟪x, ζ⟫)`, after the change
-of frequency `ξ = 2πζ`, which converges absolutely at `x` whenever `ξ ↦ a(x, ξ)` is a.e. strongly
-measurable and of polynomial growth. This file defines `TauCeti.quantizeSchwartzValue` by this
-formula and proves its basic properties for such coefficients. Convergence, the bounds and
-continuity use only the size of `a`, so they apply to every symbol class `S^m` through the
-estimate `‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` with `⟨ξ⟩ = (1 + ‖ξ‖²) ^ (1 / 2)`.
+written with Mathlib's Fourier transform $`\mathcal{F}`, whose phase is
+$`\exp(-2\pi i \langle x, \zeta\rangle)`, after the change of frequency $`\xi = 2\pi\zeta`, which
+converges absolutely at $`x` whenever $`\xi \mapsto a(x, \xi)` is a.e. strongly measurable and of
+polynomial growth. This file defines {forward}`TauCeti.quantizeSchwartzValue` by this formula and
+proves its basic properties for such coefficients. Convergence, the bounds and continuity use only
+the size of $`a`, so they apply to every symbol class $`S^m` through the estimate
+$`\|a(x, \xi)\| \le C \langle\xi\rangle^m` with $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1/2}`.
 
-Differentiating under the integral sign, a derivative of `Op(a) u` in the position falls either
-on the input or on the position variable of the coefficient:
-`∂_h (Op(a) u) = Op(a) (∂_h u) + Op(∂ₓ a · h) u`. This needs the same growth bound for the
-position derivative `∂ₓ a`. Position derivatives of a symbol `a ∈ S^m` are again symbols of
-order `m` (`TauCeti.Symbol.spatialDeriv`), so iterating this rule shows that `Op(a) u` is smooth.
+Differentiating under the integral sign, a derivative of $`\operatorname{Op}(a) u` in the position
+falls either on the input or on the position variable of the coefficient:
+$`\partial_h (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\partial_h u) + \operatorname{Op}(\partial_x a \cdot h) u`.
+This needs the same growth bound for the position derivative $`\partial_x a`. Position derivatives
+of a symbol $`a \in S^m` are again symbols of order $`m` ({name}`TauCeti.Symbol.spatialDeriv`), so
+iterating this rule shows that $`\operatorname{Op}(a) u` is smooth.
 
-Dually, multiplying `Op(a) u` by a linear function falls either on the input or on the frequency
-variable of the coefficient: `⟪x, v⟫ Op(a) u (x) = Op(a) (⟪·, v⟫ u) (x) + i Op(∂_{ξ, v} a) u (x)`.
-This is an integration by parts in the frequency, since multiplication by `⟪x, v⟫` is a frequency
-derivative of the phase `exp(2πi ⟪ζ, x⟫)`, and multiplication of the input by `⟪·, v⟫` is a
-frequency derivative of its Fourier transform.
+Dually, multiplying $`\operatorname{Op}(a) u` by a linear function falls either on the input or on
+the frequency variable of the coefficient:
+$`\langle x, v\rangle \operatorname{Op}(a) u (x) = \operatorname{Op}(a) (\langle \cdot, v\rangle u) (x) + i \operatorname{Op}(\partial_{\xi, v} a) u (x)`.
+This is an integration by parts in the frequency, since multiplication by $`\langle x, v\rangle` is
+a frequency derivative of the phase $`\exp(2\pi i \langle \zeta, x\rangle)`, and multiplication of
+the input by $`\langle \cdot, v\rangle` is a frequency derivative of its Fourier transform.
 
 ## Main results
 
-* `TauCeti.quantizeSchwartzValue_eq_smul_integral`: the change-of-frequency equality with the
-  angular-frequency formula `(2π)⁻ⁿ ∫ exp(i ⟪x, ξ⟫) a(x, ξ) (∫ exp(-i ⟪y, ξ⟫) u(y) dy) dξ`.
-* `TauCeti.integrable_quantizeSchwartzValue_integrand` and
-  `TauCeti.norm_quantizeSchwartzValue_le`: absolute convergence and the pointwise bound
-  `‖Op(a) u (x)‖ ≤ C ∫ ⟨2πζ⟩ ^ m ‖𝓕 u ζ‖ dζ`.
-* `TauCeti.continuous_quantizeSchwartzValue`: `Op(a) u` is continuous for continuous `a` with
-  growth bounds locally uniform in `x`.
-* `TauCeti.integrable_quantizeSchwartzValue`: `Op(a) u` is integrable for continuous `a` that
-  vanishes at positions outside a compact set and has a growth bound there.
-* `TauCeti.quantizeSchwartzCLM`: for continuous `a` with growth bounds uniform in `x`, the
-  quantization is a continuous linear map from Schwartz space to bounded continuous functions.
-  `TauCeti.continuous_quantizeSchwartzValue_input` is the pointwise version: `u ↦ Op(a) u (x)`
-  is continuous when `ξ ↦ a(x, ξ)` is continuous with a growth bound at the single point `x`.
-* `TauCeti.quantizeSchwartzValue_id`, `TauCeti.quantizeSchwartzValue_comp_fst`,
-  `TauCeti.quantizeSchwartzValue_eq_fourierMultiplierCLM` and
-  `TauCeti.quantizeSchwartzValue_inner_eq_lineDerivOp`: the quantization of `1` is the
-  identity, a position-only coefficient acts by multiplication, a frequency-only coefficient
-  gives Mathlib's Fourier multiplier `SchwartzMap.fourierMultiplierCLM` rescaled by `2π`, and
-  `ξ ↦ ⟪ξ, v⟫` quantizes to `-i ∂_v`. In particular the differential symbol of `∂_v` is
-  `i ⟪ξ, v⟫`.
-* `TauCeti.quantizeSchwartzValue_arrowCongr`: the quantization is compatible with isomorphisms
-  `V ≃L[ℂ] V'` and `W ≃L[ℂ] W'` of the coefficient spaces.
-* `TauCeti.quantizeSchwartzValue_eq_integral_smul_fourierInv`: if the frequency slice of `a` at
-  `x` is a superposition `∫ exp(2πi ⟪η, x⟫) N_η(ζ) dη` of suitably decaying multipliers, then
-  `Op(a) u (x)` is the superposition `∫ exp(2πi ⟪η, x⟫) 𝓕⁻ (N_η 𝓕 u) (x) dη` of modulated Fourier
-  multipliers.
-* `TauCeti.Symbol.hasTemperateGrowth_coefficient_frequency` and
-  `TauCeti.Symbol.hasTemperateGrowth_coefficient_two_pi_smul`: the frequency slice `ξ ↦ a(x, ξ)`
-  of a symbol, and the angular-frequency slice `ζ ↦ a(x, 2πζ)` in the formula above, have
-  temperate growth.
-* `TauCeti.Symbol.continuous_quantizeSchwartzValue_coefficient` and
-  `TauCeti.Symbol.HasCompactSpatialSupport.memLp_quantizeSchwartzValue`: for a symbol
-  `a : TauCeti.Symbol n V W m`, `Op(a) u` is continuous, and if `a` has compact spatial support
-  then so does `Op(a) u`, which therefore lies in every `Lᵖ`.
-* `TauCeti.Symbol.quantizeSchwartzValue_ofSpatial` and
-  `TauCeti.Symbol.quantizeSchwartzValue_const`: the symbol `f(x)` quantizes to multiplication by
-  `f`, and a constant symbol `T` to `T`.
-* `TauCeti.Symbol.quantizeSchwartzValue_ofSpatial_comp`: composing a symbol on the left with a
-  smooth operator-valued function `f` of the position composes its quantization with `f`.
-* `TauCeti.Symbol.quantizeSchwartzValue_smulLeft`: multiplying a symbol by a smooth function `ψ`
-  of the position multiplies its quantization by `ψ`, `Op(ψ a) u = ψ Op(a) u`.
-* `TauCeti.Symbol.quantizeSchwartzValue_comp_comp`: quantizing `L ∘ a(x, ξ) ∘ K` for constant
-  maps `L` and `K` of the fibres gives `L ∘ Op(a) (K ∘ u)`.
-* `TauCeti.Symbol.quantizeSchwartzValue_postcompCLM_of_comp_eq`: if constant maps `K` and `L` of
-  the fibres intertwine `a` with a coefficient `b`, `b(x, ξ) ∘ K = L ∘ a(x, ξ)`, then
-  `Op(b) (K ∘ u) = L ∘ Op(a) u`.
-* `TauCeti.Symbol.quantizeSchwartzValue_map_singleEntryMap`: a scalar symbol placed into
-  `V →L[ℂ] W` by `w ∘ a(x, ξ) ∘ K` quantizes to `Op(a) (K ∘ u) • w`.
-* `TauCeti.differentiable_quantizeSchwartzValue` and
-  `TauCeti.fderiv_quantizeSchwartzValue_apply`: `Op(a) u` is differentiable for a `C¹`
-  coefficient whose values and position derivatives have growth bounds locally uniform in `x`,
-  with `∂_h (Op(a) u) = Op(a) (∂_h u) + Op(∂ₓ a · h) u`.
-* `TauCeti.Symbol.coordinateDeriv_quantizeSchwartzValue` and
-  `TauCeti.Symbol.contDiff_quantizeSchwartzValue`: for a symbol `a ∈ S^m`, the same rule
-  `∂_j (Op(a) u) = Op(a) (∂_j u) + Op(∂_{x_j} a) u` for coordinate derivatives, and smoothness
-  of `Op(a) u`.
-* `TauCeti.inner_smul_quantizeSchwartzValue` and
-  `TauCeti.Symbol.ofLp_smul_quantizeSchwartzValue`: `⟪x, v⟫ Op(a) u (x) = Op(a) (⟪·, v⟫ u) (x) +
-  i Op(∂_{ξ, v} a) u (x)` for a coefficient that is `C¹` in the frequency with polynomial growth
-  at `x`, and `x_j Op(a) u = Op(a) (x_j u) + i Op(∂_{ξ_j} a) u` for a symbol.
-* `TauCeti.quantizeSchwartzValue_smulLeftCLM_inner_sub`,
-  `TauCeti.Symbol.quantizeSchwartzValue_smulLeftCLM_norm_sub_pow`, and
-  `TauCeti.Symbol.quantizeSchwartzValue_eq_iterate_oneSubFrequencyLaplacian`: the same integration
-  by parts evaluated at `x`, `Op(a) (⟪x - ·, v⟫ u) (x) = i Op(∂_{ξ, v} a) u (x)`, its iterate
-  `Op(a) (‖x - ·‖^(2N) u) (x) = (-1)^N Op(Δ_ξ^N a) u (x)`, and the shifted version trading
-  `(1 - Δ_ξ)^N` against `(1 + ‖x - ·‖²)^(-N)`.
+* {forward}`TauCeti.quantizeSchwartzValue_eq_smul_integral`: the change-of-frequency equality with
+  the angular-frequency formula
+  $`(2\pi)^{-n} \int \exp(i \langle x, \xi\rangle) a(x, \xi) \left(\int \exp(-i \langle y, \xi\rangle) u(y) \, dy\right) d\xi`.
+* {forward}`TauCeti.integrable_quantizeSchwartzValue_integrand` and
+  {forward}`TauCeti.norm_quantizeSchwartzValue_le`: absolute convergence and the pointwise bound
+  $`\|\operatorname{Op}(a) u (x)\| \le C \int \langle 2\pi\zeta\rangle^m \|\mathcal{F} u(\zeta)\| \, d\zeta`.
+* {forward}`TauCeti.continuous_quantizeSchwartzValue`: $`\operatorname{Op}(a) u` is continuous for
+  continuous $`a` with growth bounds locally uniform in $`x`.
+* {forward}`TauCeti.integrable_quantizeSchwartzValue`: $`\operatorname{Op}(a) u` is integrable for
+  continuous $`a` that vanishes at positions outside a compact set and has a growth bound there.
+* {forward}`TauCeti.quantizeSchwartzCLM`: for continuous $`a` with growth bounds uniform in $`x`,
+  the quantization is a continuous linear map from Schwartz space to bounded continuous functions.
+  {forward}`TauCeti.continuous_quantizeSchwartzValue_input` is the pointwise version:
+  $`u \mapsto \operatorname{Op}(a) u (x)` is continuous when $`\xi \mapsto a(x, \xi)` is continuous
+  with a growth bound at the single point $`x`.
+* {forward}`TauCeti.quantizeSchwartzValue_id`, {forward}`TauCeti.quantizeSchwartzValue_comp_fst`,
+  {forward}`TauCeti.quantizeSchwartzValue_eq_fourierMultiplierCLM` and
+  {forward}`TauCeti.quantizeSchwartzValue_inner_eq_lineDerivOp`: the quantization of $`1` is the
+  identity, a position-only coefficient acts by multiplication, a frequency-only coefficient gives
+  Mathlib's Fourier multiplier {name}`SchwartzMap.fourierMultiplierCLM` rescaled by $`2\pi`, and
+  $`\xi \mapsto \langle \xi, v\rangle` quantizes to $`-i \partial_v`. In particular the differential
+  symbol of $`\partial_v` is $`i \langle \xi, v\rangle`.
+* {forward}`TauCeti.quantizeSchwartzValue_arrowCongr`: the quantization is compatible with
+  continuous $`\mathbb{C}`-linear isomorphisms $`V \to V'` and $`W \to W'` of the coefficient
+  spaces.
+* {forward}`TauCeti.quantizeSchwartzValue_eq_integral_smul_fourierInv`: if the frequency slice of
+  $`a` at $`x` is a superposition
+  $`\int \exp(2\pi i \langle \eta, x\rangle) N_{\eta}(\zeta) \, d\eta` of suitably decaying
+  multipliers, then $`\operatorname{Op}(a) u (x)` is the superposition
+  $`\int \exp(2\pi i \langle \eta, x\rangle) \mathcal{F}^{-1} (N_{\eta} \mathcal{F} u) (x) \, d\eta`
+  of modulated Fourier multipliers.
+* {forward}`TauCeti.Symbol.hasTemperateGrowth_coefficient_frequency` and
+  {forward}`TauCeti.Symbol.hasTemperateGrowth_coefficient_two_pi_smul`: the frequency slice
+  $`\xi \mapsto a(x, \xi)` of a symbol, and the angular-frequency slice
+  $`\zeta \mapsto a(x, 2\pi\zeta)` in the formula above, have temperate growth.
+* {forward}`TauCeti.Symbol.continuous_quantizeSchwartzValue_coefficient` and
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.memLp_quantizeSchwartzValue`: for a symbol $`a`
+  in {name}`TauCeti.Symbol` (with dimension $`n`, fibres $`V` and $`W`, and order $`m`),
+  $`\operatorname{Op}(a) u` is continuous, and if $`a` has compact spatial support then so does
+  $`\operatorname{Op}(a) u`, which therefore lies in every $`L^p`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_ofSpatial` and
+  {forward}`TauCeti.Symbol.quantizeSchwartzValue_const`: the symbol $`f(x)` quantizes to
+  multiplication by $`f`, and a constant symbol $`T` to $`T`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_ofSpatial_comp`: composing a symbol on the left
+  with a smooth operator-valued function $`f` of the position composes its quantization with $`f`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_smulLeft`: multiplying a symbol by a smooth
+  function $`\psi` of the position multiplies its quantization by $`\psi`,
+  $`\operatorname{Op}(\psi a) u = \psi \operatorname{Op}(a) u`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_comp_comp`: quantizing $`L \circ a(x, \xi) \circ K`
+  for constant maps $`L` and $`K` of the fibres gives $`L \circ \operatorname{Op}(a) (K \circ u)`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_postcompCLM_of_comp_eq`: if constant maps $`K` and
+  $`L` of the fibres intertwine $`a` with a coefficient $`b`,
+  $`b(x, \xi) \circ K = L \circ a(x, \xi)`, then
+  $`\operatorname{Op}(b) (K \circ u) = L \circ \operatorname{Op}(a) u`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_map_singleEntryMap`: a scalar symbol placed into
+  the continuous $`\mathbb{C}`-linear maps from $`V` to $`W` by $`w \circ a(x, \xi) \circ K`
+  quantizes to $`\operatorname{Op}(a) (K \circ u) \cdot w`.
+* {forward}`TauCeti.differentiable_quantizeSchwartzValue` and
+  {forward}`TauCeti.fderiv_quantizeSchwartzValue_apply`: $`\operatorname{Op}(a) u` is differentiable
+  for a $`C^1` coefficient whose values and position derivatives have growth bounds locally uniform
+  in $`x`, with
+  $`\partial_h (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\partial_h u) + \operatorname{Op}(\partial_x a \cdot h) u`.
+* {forward}`TauCeti.Symbol.coordinateDeriv_quantizeSchwartzValue` and
+  {forward}`TauCeti.Symbol.contDiff_quantizeSchwartzValue`: for a symbol $`a \in S^m`, the same rule
+  $`\partial_j (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\partial_j u) + \operatorname{Op}(\partial_{x_j} a) u`
+  for coordinate derivatives, and smoothness of $`\operatorname{Op}(a) u`.
+* {forward}`TauCeti.inner_smul_quantizeSchwartzValue` and
+  {forward}`TauCeti.Symbol.ofLp_smul_quantizeSchwartzValue`:
+  $`\langle x, v\rangle \operatorname{Op}(a) u (x) = \operatorname{Op}(a) (\langle \cdot, v\rangle u) (x) + i \operatorname{Op}(\partial_{\xi, v} a) u (x)`
+  for a coefficient that is $`C^1` in the frequency with polynomial growth at $`x`, and
+  $`x_j \operatorname{Op}(a) u = \operatorname{Op}(a) (x_j u) + i \operatorname{Op}(\partial_{\xi_j} a) u`
+  for a symbol.
+* {forward}`TauCeti.quantizeSchwartzValue_smulLeftCLM_inner_sub`,
+  {forward}`TauCeti.Symbol.quantizeSchwartzValue_smulLeftCLM_norm_sub_pow`, and
+  {forward}`TauCeti.Symbol.quantizeSchwartzValue_eq_iterate_oneSubFrequencyLaplacian`: the same
+  integration by parts evaluated at $`x`,
+  $`\operatorname{Op}(a) (\langle x - \cdot, v\rangle u) (x) = i \operatorname{Op}(\partial_{\xi, v} a) u (x)`,
+  its iterate
+  $`\operatorname{Op}(a) (\|x - \cdot\|^{2N} u) (x) = (-1)^N \operatorname{Op}(\Delta_{\xi}^N a) u (x)`,
+  and the shifted version trading $`(1 - \Delta_{\xi})^N` against $`(1 + \|x - \cdot\|^2)^{-N}`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.1)–(1.4).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -140,14 +161,14 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
   {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- The left (Kohn–Nirenberg) quantization of a coefficient map `a(x, ξ)` evaluated on a Schwartz
-function `u` at the point `x`:
+/-- The left (Kohn–Nirenberg) quantization of a coefficient map $`a(x, \xi)` evaluated on a Schwartz
+function {lean}`u` at the point {lean}`x`:
 
-`quantizeSchwartzValue a u x = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (𝓕 u ζ) dζ`.
+$`\operatorname{quantizeSchwartzValue}(a, u, x) = \int \exp(2\pi i \langle \zeta, x\rangle) a(x, 2\pi\zeta) (\mathcal{F} u(\zeta)) \, d\zeta`.
 
-The frequency `ξ` of `a` is angular, so the coefficient is evaluated at `2πζ`; see
-`quantizeSchwartzValue_eq_smul_integral` for the formula in the variable `ξ`. Integrability is a
-separate statement, `integrable_quantizeSchwartzValue_integrand`. -/
+The frequency $`\xi` of {lean}`a` is angular, so the coefficient is evaluated at $`2\pi\zeta`; see
+{forward}`quantizeSchwartzValue_eq_smul_integral` for the formula in the variable $`\xi`.
+Integrability is a separate statement, {forward}`integrable_quantizeSchwartzValue_integrand`. -/
 def quantizeSchwartzValue (a : E × E → V →L[ℂ] W) (u : 𝓢(E, V)) (x : E) : W :=
   ∫ ζ, 𝐞 ⟪ζ, x⟫ • a (x, (2 * π) • ζ) (𝓕 u ζ)
 
@@ -155,15 +176,15 @@ theorem quantizeSchwartzValue_def (a : E × E → V →L[ℂ] W) (u : 𝓢(E, V)
     quantizeSchwartzValue a u x = ∫ ζ, 𝐞 ⟪ζ, x⟫ • a (x, (2 * π) • ζ) (𝓕 u ζ) :=
   (rfl)
 
-/-- Into a space which is not complete, `quantizeSchwartzValue` vanishes because the Bochner
-integral defining it is `0`. -/
+/-- Into a space which is not complete, {name}`quantizeSchwartzValue` vanishes because the Bochner
+integral defining it is $`0`. -/
 theorem quantizeSchwartzValue_of_not_completeSpace (hW : ¬CompleteSpace W)
     (a : E × E → V →L[ℂ] W) (u : 𝓢(E, V)) :
     quantizeSchwartzValue a u = 0 :=
   funext fun x ↦ by simp [quantizeSchwartzValue_def, integral_of_not_completeSpace hW]
 
-/-- The quantization at `x` only depends on the frequency slice `ξ ↦ a (x, ξ)` of the coefficient
-at `x`. -/
+/-- The quantization at {lean}`x` only depends on the frequency slice $`\xi \mapsto a (x, \xi)` of
+the coefficient at {lean}`x`. -/
 theorem quantizeSchwartzValue_congr_left {a b : E × E → V →L[ℂ] W} {x : E}
     (h : ∀ ξ, a (x, ξ) = b (x, ξ)) (u : 𝓢(E, V)) :
     quantizeSchwartzValue a u x = quantizeSchwartzValue b u x := by
@@ -175,8 +196,10 @@ theorem quantizeSchwartzValue_eq_fourierInv (a : E × E → V →L[ℂ] W) (u : 
     quantizeSchwartzValue a u x = 𝓕⁻ (fun ζ ↦ a (x, (2 * π) • ζ) (𝓕 u ζ)) x := by
   rw [quantizeSchwartzValue_def, Real.fourierInv_eq]
 
-/-- **Change of frequency.** With `n = finrank ℝ E`, the quantization is the angular-frequency
-Kohn–Nirenberg integral `(2π)⁻ⁿ ∫ exp(i ⟪x, ξ⟫) a(x, ξ) (∫ exp(-i ⟪y, ξ⟫) u(y) dy) dξ`. -/
+/-- *Change of frequency.* With $`n = \operatorname{finrank}(\mathbb{R}, E)`, the quantization is
+the angular-frequency Kohn–Nirenberg integral
+$`(2\pi)^{-n} \int \exp(i \langle x, \xi\rangle) a(x, \xi) \left(\int \exp(-i \langle y, \xi\rangle) u(y) \, dy\right) d\xi`.
+-/
 theorem quantizeSchwartzValue_eq_smul_integral (a : E × E → V →L[ℂ] W)
     (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue a u x = ((2 * π) ^ finrank ℝ E)⁻¹ •
@@ -240,10 +263,11 @@ private lemma aestronglyMeasurable_integrand (hmeas : AEStronglyMeasurable (fun 
     ).aestronglyMeasurable.smul (isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable
       (hscale.prodMk f.continuous.aestronglyMeasurable))
 
-/-- **Absolute convergence.** If `ξ ↦ a(x, ξ)` is a.e. strongly measurable and
-`‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` at the point `x`, the quantization integrand at `x` is integrable
-against every Schwartz function on the frequency side; with `f = 𝓕 u` this is the integrand of
-`quantizeSchwartzValue a u x`. -/
+/-- *Absolute convergence.* If $`\xi \mapsto a(x, \xi)` is a.e. strongly measurable and
+$`\|a(x, \xi)\| \le C \langle\xi\rangle^m` at the point {lean}`x`, the quantization integrand at
+{lean}`x` is integrable against every Schwartz function on the frequency side; with
+$`f = \mathcal{F} u` this is the integrand of {name}`quantizeSchwartzValue` applied to {lean}`a`,
+$`u` and {lean}`x`. -/
 theorem integrable_quantizeSchwartzValue_integrand
     (hmeas : AEStronglyMeasurable (fun ξ ↦ a (x, ξ)))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (f : 𝓢(E, V)) :
@@ -251,8 +275,9 @@ theorem integrable_quantizeSchwartzValue_integrand
   ((Measure.integrable_pow_neg_integrablePower volume).const_mul _).mono'
     (aestronglyMeasurable_integrand hmeas f) (ae_of_all _ (norm_integrand_le_pow_neg hC f))
 
-/-- **Pointwise bound.** If `‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` at the point `x`, then
-`‖Op(a) u (x)‖ ≤ C ∫ ⟨2πζ⟩ ^ m ‖𝓕 u ζ‖ dζ`. -/
+/-- *Pointwise bound.* If $`\|a(x, \xi)\| \le C \langle\xi\rangle^m` at the point {lean}`x`, then
+$`\|\operatorname{Op}(a) u (x)\| \le C \int \langle 2\pi\zeta\rangle^m \|\mathcal{F} u(\zeta)\| \, d\zeta`.
+-/
 theorem norm_quantizeSchwartzValue_le (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
     (u : 𝓢(E, V)) :
     ‖quantizeSchwartzValue a u x‖ ≤
@@ -277,8 +302,8 @@ private lemma integral_integrand_smul (c : ℂ) (f : 𝓢(E, V)) :
   simp only [smul_apply, map_smul, smul_comm (𝐞 _) c]
   exact integral_smul c _
 
-/-- The quantization is additive in the input at every point `x` where `ξ ↦ a (x, ξ)` is a.e.
-strongly measurable and has a growth bound. -/
+/-- The quantization is additive in the input at every point {lean}`x` where
+$`\xi \mapsto a (x, \xi)` is a.e. strongly measurable and has a growth bound. -/
 theorem quantizeSchwartzValue_add_right (hmeas : AEStronglyMeasurable (fun ξ ↦ a (x, ξ)))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (u v : 𝓢(E, V)) :
     quantizeSchwartzValue a (u + v) x = quantizeSchwartzValue a u x + quantizeSchwartzValue a v x
@@ -299,8 +324,9 @@ theorem quantizeSchwartzValue_zero_right :
     quantizeSchwartzValue a (0 : 𝓢(E, V)) x = 0 := by
   simpa using quantizeSchwartzValue_smul_right (a := a) (x := x) 0 0
 
-/-- The quantization is additive in the coefficient at every point `x` where both `ξ ↦ a (x, ξ)`
-and `ξ ↦ b (x, ξ)` are a.e. strongly measurable and have growth bounds. -/
+/-- The quantization is additive in the coefficient at every point {lean}`x` where both
+$`\xi \mapsto a (x, \xi)` and $`\xi \mapsto b (x, \xi)` are a.e. strongly measurable and have growth
+bounds. -/
 theorem quantizeSchwartzValue_add_left {b : E × E → V →L[ℂ] W} {C' m' : ℝ}
     (hmeas : AEStronglyMeasurable (fun ξ ↦ a (x, ξ)))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -312,8 +338,9 @@ theorem quantizeSchwartzValue_add_left {b : E × E → V →L[ℂ] W} {C' m' : �
   exact integral_add (integrable_quantizeSchwartzValue_integrand hmeas hC _)
     (integrable_quantizeSchwartzValue_integrand hmeas' hC' _)
 
-/-- The quantization is subtractive in the coefficient at every point `x` where both
-`ξ ↦ a (x, ξ)` and `ξ ↦ b (x, ξ)` are a.e. strongly measurable and have growth bounds. -/
+/-- The quantization is subtractive in the coefficient at every point {lean}`x` where both
+$`\xi \mapsto a (x, \xi)` and $`\xi \mapsto b (x, \xi)` are a.e. strongly measurable and have growth
+bounds. -/
 theorem quantizeSchwartzValue_sub_left {b : E × E → V →L[ℂ] W} {C' m' : ℝ}
     (hmeas : AEStronglyMeasurable (fun ξ ↦ a (x, ξ)))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -339,8 +366,9 @@ theorem quantizeSchwartzValue_neg_left (a : E × E → V →L[ℂ] W) (u : 𝓢(
     quantizeSchwartzValue (-a) u x = -quantizeSchwartzValue a u x := by
   rw [← neg_one_smul ℂ a, quantizeSchwartzValue_smul_left, neg_one_smul]
 
-/-- Multiplying the coefficient by a function `ψ` of the position multiplies the quantization at
-`x` by `ψ x`: `Op(ψ(x) a) u (x) = ψ(x) Op(a) u (x)`. -/
+/-- Multiplying the coefficient by a function {lean}`ψ` of the position multiplies the quantization
+at {lean}`x` by {lean}`ψ x`:
+$`\operatorname{Op}(\psi(x) a) u (x) = \psi(x) \operatorname{Op}(a) u (x)`. -/
 theorem quantizeSchwartzValue_comp_fst_smul_left (ψ : E → ℂ) (a : E × E → V →L[ℂ] W)
     (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue (fun q ↦ ψ q.1 • a q) u x = ψ x • quantizeSchwartzValue a u x := by
@@ -359,7 +387,9 @@ section Continuity
 
 variable {a : E × E → V →L[ℂ] W} {m : ℝ}
 
-/-- The Fourier-side integral `x ↦ ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (f ζ) dζ` is continuous. -/
+/-- The Fourier-side integral
+$`x \mapsto \int \exp(2\pi i \langle \zeta, x\rangle) a(x, 2\pi\zeta) (f(\zeta)) \, d\zeta` is
+continuous. -/
 private lemma continuous_integral_integrand (ha : Continuous a)
     (hC : ∀ K : Set E, IsCompact K →
       ∃ C, ∀ x ∈ K, ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -381,9 +411,9 @@ private lemma continuous_integral_integrand (ha : Continuous a)
     (ae_of_all _ fun ζ ↦
       (hcont.comp (continuous_id.prodMk continuous_const)).continuousAt)
 
-/-- **Continuity.** For a continuous coefficient whose growth bound `‖a(x, ξ)‖ ≤ C_K ⟨ξ⟩ ^ m` is
-uniform for `x` in each compact set `K`, the quantization `Op(a) u` of a Schwartz function is
-continuous. -/
+/-- *Continuity.* For a continuous coefficient whose growth bound
+$`\|a(x, \xi)\| \le C_K \langle\xi\rangle^m` is uniform for $`x` in each compact set $`K`, the
+quantization $`\operatorname{Op}(a) u` of a Schwartz function is continuous. -/
 theorem continuous_quantizeSchwartzValue (ha : Continuous a)
     (hC : ∀ K : Set E, IsCompact K →
       ∃ C, ∀ x ∈ K, ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -391,16 +421,16 @@ theorem continuous_quantizeSchwartzValue (ha : Continuous a)
   simp only [funext (quantizeSchwartzValue_def a u)]
   exact continuous_integral_integrand ha hC (𝓕 u)
 
-/-- The quantization of a coefficient vanishing at positions outside a compact set `K` vanishes
-outside `K`. -/
+/-- The quantization of a coefficient vanishing at positions outside a compact set {lean}`K`
+vanishes outside {lean}`K`. -/
 theorem hasCompactSupport_quantizeSchwartzValue {K : Set E} (hK : IsCompact K)
     (hKa : ∀ x ∉ K, ∀ ξ, a (x, ξ) = 0) (u : 𝓢(E, V)) :
     HasCompactSupport (quantizeSchwartzValue a u) :=
   HasCompactSupport.intro hK fun x hx ↦ by simp [quantizeSchwartzValue_def, hKa x hx]
 
-/-- **Integrability.** The quantization of a continuous coefficient vanishing at positions outside
-a compact set `K`, with a growth bound `‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` on `K`, is integrable for every
-measure that is finite on compact sets. -/
+/-- *Integrability.* The quantization of a continuous coefficient vanishing at positions outside a
+compact set {lean}`K`, with a growth bound $`\|a(x, \xi)\| \le C \langle\xi\rangle^m` on {lean}`K`,
+is integrable for every measure that is finite on compact sets. -/
 theorem integrable_quantizeSchwartzValue {μ : Measure E} [IsFiniteMeasureOnCompacts μ]
     (ha : Continuous a) {K : Set E} (hK : IsCompact K) {C : ℝ}
     (hC : ∀ x ∈ K, ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -422,8 +452,9 @@ section Transport
 variable {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W']
   [NormedSpace ℂ W']
 
-/-- **Change of coefficient spaces.** For isomorphisms `e₁ : V ≃L[ℂ] V'` and `e₂ : W ≃L[ℂ] W'`,
-quantizing the conjugated coefficient `e₂ ∘ a(x, ξ) ∘ e₁⁻¹` on `e₁ ∘ u` gives `e₂ ∘ Op(a) u`. -/
+/-- *Change of coefficient spaces.* For isomorphisms {lean}`e₁ : V ≃L[ℂ] V'` and
+{lean}`e₂ : W ≃L[ℂ] W'`, quantizing the conjugated coefficient $`e_2 \circ a(x, \xi) \circ e_1^{-1}`
+on $`e_1 \circ u` gives $`e_2 \circ \operatorname{Op}(a) u`. -/
 theorem quantizeSchwartzValue_arrowCongr (e₁ : V ≃L[ℂ] V') (e₂ : W ≃L[ℂ] W')
     (a : E × E → V →L[ℂ] W) (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue (fun p ↦ e₁.arrowCongr e₂ (a p)) (u.postcompCLM (e₁ : V →L[ℂ] V')) x =
@@ -446,8 +477,8 @@ open ContinuousLinearMap
 
 variable {a : E × E → V →L[ℂ] W} {m : ℝ}
 
-/-- The derivative in the position `x` of the quantization integrand
-`x ↦ 𝐞 ⟪ζ, x⟫ • a (x, 2πζ) (f ζ)`. -/
+/-- The derivative in the position {lean}`x` of the quantization integrand
+$`x \mapsto \mathbf{e}(\langle \zeta, x\rangle) \cdot a(x, 2\pi\zeta)(f(\zeta))`. -/
 private def integrandFDeriv (a : E × E → V →L[ℂ] W) (f : 𝓢(E, V)) (x ζ : E) : E →L[ℝ] W :=
   (𝐞 ⟪ζ, x⟫ : ℂ) • ((apply ℂ W (f ζ)).restrictScalars ℝ ∘L
       fderiv ℝ (fun y ↦ a (y, (2 * π) • ζ)) x) +
@@ -478,8 +509,9 @@ private lemma hasFDerivAt_integrand (ha : ContDiff ℝ 1 a) (f : 𝓢(E, V)) (ζ
   exact hc.smul (((ContinuousLinearMap.apply ℂ W (f ζ)).restrictScalars ℝ).hasFDerivAt.comp x hg)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The derivative of the integrand is dominated by `⟨2πζ⟩ ^ (m + 1) ‖f ζ‖`: the derivative of
-the phase costs one power of the frequency. -/
+/-- The derivative of the integrand is dominated by
+$`\langle 2\pi\zeta\rangle^{m + 1} \|f(\zeta)\|`: the derivative of the phase costs one power of the
+frequency. -/
 private lemma norm_integrandFDeriv_le {x : E} {C C' : ℝ}
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
     (hC' : ∀ ξ, ‖fderiv ℝ (fun y ↦ a (y, ξ)) x‖ ≤ C' * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -555,9 +587,10 @@ private lemma hasFDerivAt_integral_integrand (ha : ContDiff ℝ 1 a)
     ((f.integrable_one_add_norm_smul_sq_rpow_mul_norm (2 * π) (m + 1)).const_mul _)
     (ae_of_all _ fun ζ x _ ↦ hasFDerivAt_integrand ha f ζ x)
 
-/-- **Differentiability.** For a `C¹` coefficient whose values and position derivatives have growth
-bounds `‖a(x, ξ)‖, ‖∂ₓ a(x, ξ)‖ ≤ C_K ⟨ξ⟩ ^ m` uniform for `x` in each compact set `K`, the
-quantization `Op(a) u` of a Schwartz function is differentiable. -/
+/-- *Differentiability.* For a $`C^1` coefficient whose values and position derivatives have growth
+bounds $`\|a(x, \xi)\|, \|\partial_x a(x, \xi)\| \le C_K \langle\xi\rangle^m` uniform for {lean}`x`
+in each compact set $`K`, the quantization $`\operatorname{Op}(a) u` of a Schwartz function is
+differentiable. -/
 theorem differentiable_quantizeSchwartzValue (ha : ContDiff ℝ 1 a)
     (hC : ∀ K : Set E, IsCompact K →
       ∃ C, ∀ x ∈ K, ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -567,8 +600,9 @@ theorem differentiable_quantizeSchwartzValue (ha : ContDiff ℝ 1 a)
   simp only [funext (quantizeSchwartzValue_def a u)]
   exact (hasFDerivAt_integral_integrand ha hC hC' (𝓕 u) x).differentiableAt
 
-/-- **Leibniz rule.** Under the hypotheses of `differentiable_quantizeSchwartzValue`, the
-derivative of `Op(a) u` in a direction `h` is `Op(a) (∂_h u) + Op(∂ₓ a · h) u`: the derivative
+/-- *Leibniz rule.* Under the hypotheses of {name}`differentiable_quantizeSchwartzValue`, the
+derivative of $`\operatorname{Op}(a) u` in a direction {lean}`h` is
+$`\operatorname{Op}(a) (\partial_h u) + \operatorname{Op}(\partial_x a \cdot h) u`: the derivative
 falls either on the input or on the position variable of the coefficient. -/
 theorem fderiv_quantizeSchwartzValue_apply (ha : ContDiff ℝ 1 a)
     (hC : ∀ K : Set E, IsCompact K →
@@ -616,8 +650,8 @@ section Weight
 variable {a : E × E → V →L[ℂ] W} {x : E} {C C' m m' : ℝ}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The line derivative in the direction `v` of the frequency-side integrand
-`ζ ↦ a(x, 2πζ) (f ζ)`. -/
+/-- The line derivative in the direction {lean}`v` of the frequency-side integrand
+$`\zeta \mapsto a(x, 2\pi\zeta)(f(\zeta))`. -/
 private lemma hasLineDerivAt_apply (ha : ContDiff ℝ 1 fun ξ ↦ a (x, ξ)) (f : 𝓢(E, V)) (v ζ : E) :
     HasLineDerivAt ℝ (fun ζ ↦ a (x, (2 * π) • ζ) (f ζ))
       ((2 * π) • fderiv ℝ (fun ξ ↦ a (x, ξ)) ((2 * π) • ζ) v (f ζ) +
@@ -634,8 +668,8 @@ private lemma hasLineDerivAt_apply (ha : ContDiff ℝ 1 fun ξ ↦ a (x, ξ)) (f
   · simp
   · simp [SchwartzMap.lineDerivOp_apply_eq_fderiv, add_comm]
 
-/-- The integration by parts behind `inner_smul_quantizeSchwartzValue`, before dividing by
-`-2πi`. -/
+/-- The integration by parts behind {forward}`inner_smul_quantizeSchwartzValue`, before dividing by
+$`-2\pi i`. -/
 private lemma integral_by_parts_quantizeSchwartzValue (ha : ContDiff ℝ 1 fun ξ ↦ a (x, ξ))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (v : E)
     (hC' : ∀ ξ, ‖fderiv ℝ (fun η ↦ a (x, η)) ξ v‖ ≤ C' * (1 + ‖ξ‖ ^ 2) ^ (m' / 2))
@@ -686,15 +720,16 @@ private lemma integral_by_parts_quantizeSchwartzValue (ha : ContDiff ℝ 1 fun �
     quantizeSchwartzValue_def, quantizeSchwartzValue_def, ← SchwartzMap.lineDerivOp_fourier_eq]
   exact hibp
 
-/-- **Multiplication by a linear function.** If `ξ ↦ a(x, ξ)` is `C¹`, and it and its frequency
-derivative in the direction `v` have polynomial growth, then
+/-- *Multiplication by a linear function.* If $`\xi \mapsto a(x, \xi)` is $`C^1`, and it and its
+frequency derivative in the direction {lean}`v` have polynomial growth, then
 
-`⟪x, v⟫ Op(a) u (x) = Op(a) (⟪·, v⟫ u) (x) + i Op(∂_{ξ, v} a) u (x)`,
+$`\langle x, v\rangle \operatorname{Op}(a) u (x) = \operatorname{Op}(a) (\langle \cdot, v\rangle u) (x) + i \operatorname{Op}(\partial_{\xi, v} a) u (x)`,
 
-where `∂_{ξ, v} a (x, ξ) = D_ξ a (x, ξ) v` is the derivative of the coefficient in the frequency.
-This is an integration by parts in the frequency: `⟪x, v⟫ exp(2πi ⟪ζ, x⟫)` is a multiple of the
-derivative of the phase in the direction `v`, and multiplication of the input by `⟪·, v⟫`
-corresponds to the derivative of its Fourier transform in the direction `v`. -/
+where $`\partial_{\xi, v} a (x, \xi) = D_{\xi} a (x, \xi) v` is the derivative of the coefficient in
+the frequency. This is an integration by parts in the frequency:
+$`\langle x, v\rangle \exp(2\pi i \langle \zeta, x\rangle)` is a multiple of the derivative of the
+phase in the direction {lean}`v`, and multiplication of the input by $`\langle \cdot, v\rangle`
+corresponds to the derivative of its Fourier transform in the direction {lean}`v`. -/
 theorem inner_smul_quantizeSchwartzValue (ha : ContDiff ℝ 1 fun ξ ↦ a (x, ξ))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (v : E)
     (hC' : ∀ ξ, ‖fderiv ℝ (fun η ↦ a (x, η)) ξ v‖ ≤ C' * (1 + ‖ξ‖ ^ 2) ^ (m' / 2))
@@ -720,11 +755,14 @@ theorem inner_smul_quantizeSchwartzValue (ha : ContDiff ℝ 1 fun ξ ↦ a (x, �
         linear_combination (norm := module) key
     _ = _ := by rw [smul_add, smul_smul]
 
-/-- **Multiplication by the displacement.** If `ξ ↦ a(x, ξ)` is `C¹`, and it and its frequency
-derivative `∂_{ξ, v} a` in the direction `v` have growth bounds at `x`, then multiplying the input
-by `⟪x - y, v⟫` and evaluating the quantization at `x` replaces `a` by `i ∂_{ξ, v} a`:
-`Op(a) (⟪x - ·, v⟫ u) (x) = i Op(∂_{ξ, v} a) u (x)`. In terms of `D = -i ∂`, the coefficient
-becomes `-D_{ξ, v} a`, as for the kernel in `TauCeti.inner_smul_quantizationKernel`. -/
+/-- *Multiplication by the displacement.* If $`\xi \mapsto a(x, \xi)` is $`C^1`, and it and its
+frequency derivative $`\partial_{\xi, v} a` in the direction {lean}`v` have growth bounds at
+{lean}`x`, then multiplying the input by $`\langle x - y, v\rangle` and evaluating the quantization
+at {lean}`x` replaces {lean}`a` by $`i \partial_{\xi, v} a`:
+$`\operatorname{Op}(a) (\langle x - \cdot, v\rangle u) (x) = i \operatorname{Op}(\partial_{\xi, v} a) u (x)`.
+In terms of $`D = -i \partial`, the coefficient becomes $`-D_{\xi, v} a`, as for the kernel in
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Kernel")}`TauCeti.inner_smul_quantizationKernel`.
+-/
 theorem quantizeSchwartzValue_smulLeftCLM_inner_sub (ha : ContDiff ℝ 1 fun ξ ↦ a (x, ξ))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (v : E)
     (hC' : ∀ ξ, ‖fderiv ℝ (fun η ↦ a (x, η)) ξ v‖ ≤ C' * (1 + ‖ξ‖ ^ 2) ^ (m' / 2))
@@ -755,8 +793,8 @@ variable {n : ℕ} {m : ℝ}
 
 /-! ### Temperate growth of the frequency slices of a symbol -/
 
-/-- The frequency slice `ξ ↦ a(x, ξ)` of a symbol at a single position `x` has temperate growth:
-its `k`-th derivative is bounded by `C ⟨ξ⟩ ^ (m - k)`. -/
+/-- The frequency slice $`\xi \mapsto a(x, \xi)` of a symbol at a single position {lean}`x` has
+temperate growth: its $`k`-th derivative is bounded by $`C \langle\xi\rangle^{m - k}`. -/
 theorem hasTemperateGrowth_coefficient_frequency (a : Symbol n V W m) (x : CoordinateSpace n) :
     (fun ξ ↦ a.coefficient (x, ξ)).HasTemperateGrowth := by
   refine .of_norm_iteratedFDeriv_le_one_add_norm_sq_rpow (m := m)
@@ -764,8 +802,8 @@ theorem hasTemperateGrowth_coefficient_frequency (a : Symbol n V W m) (x : Coord
   obtain ⟨G, -, hG⟩ := a.exists_norm_iteratedFDeriv_coordinateDeriv_le isCompact_singleton [] p
   exact ⟨G, fun ξ ↦ by simpa [coordinateDeriv_nil] using hG x rfl ξ⟩
 
-/-- The angular-frequency slice `ζ ↦ a(x, 2πζ)` of a symbol, at which `Op(a)` evaluates it, has
-temperate growth. -/
+/-- The angular-frequency slice $`\zeta \mapsto a(x, 2\pi\zeta)` of a symbol, at which
+$`\operatorname{Op}(a)` evaluates it, has temperate growth. -/
 theorem hasTemperateGrowth_coefficient_two_pi_smul (a : Symbol n V W m) (x : CoordinateSpace n) :
     (fun ζ : CoordinateSpace n ↦ a.coefficient (x, (2 * π) • ζ)).HasTemperateGrowth :=
   (a.hasTemperateGrowth_coefficient_frequency x).comp
@@ -776,8 +814,9 @@ theorem hasTemperateGrowth_coefficient_two_pi_smul (a : Symbol n V W m) (x : Coo
 private lemma contDiff_one_coefficient (a : Symbol n V W m) : ContDiff ℝ 1 a.coefficient :=
   a.contDiff_coefficient.of_le (by simp)
 
-/-- **Leibniz rule for symbols.** The coordinate derivative `∂_j` of the quantization of a symbol
-`a` is `Op(a) (∂_j u) + Op(∂_{x_j} a) u`. -/
+/-- *Leibniz rule for symbols.* The coordinate derivative $`\partial_j` of the quantization of a
+symbol {lean}`a` is $`\operatorname{Op}(a) (\partial_j u) + \operatorname{Op}(\partial_{x_j} a) u`.
+-/
 theorem coordinateDeriv_quantizeSchwartzValue (a : Symbol n V W m) (j : Fin n)
     (u : 𝓢(CoordinateSpace n, V)) :
     coordinateDeriv [j] (quantizeSchwartzValue a.coefficient u) =
@@ -790,8 +829,9 @@ theorem coordinateDeriv_quantizeSchwartzValue (a : Symbol n V W m) (j : Fin n)
     a.exists_bound_fderiv_coefficient, Pi.add_apply]
   simp only [fderiv_coefficient_single]
 
-/-- **Multiplication by a coordinate function.** For a symbol `a`, the coordinate function `x_j`
-times `Op(a) u` is `Op(a) (x_j u) + i Op(∂_{ξ_j} a) u`. -/
+/-- *Multiplication by a coordinate function.* For a symbol {lean}`a`, the coordinate function
+$`x_j` times $`\operatorname{Op}(a) u` is
+$`\operatorname{Op}(a) (x_j u) + i \operatorname{Op}(\partial_{\xi_j} a) u`. -/
 theorem ofLp_smul_quantizeSchwartzValue (a : Symbol n V W m) (j : Fin n)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     x j • quantizeSchwartzValue a.coefficient u x =
@@ -806,7 +846,8 @@ theorem ofLp_smul_quantizeSchwartzValue (a : Symbol n V W m) (j : Fin n)
     (fun ξ ↦ (a.fderiv_coefficient_slice_single j x ξ).symm ▸ hC' ξ) u
   simpa [EuclideanSpace.inner_single_right, fderiv_coefficient_slice_single] using h
 
-/-- **Smoothness.** The quantization `Op(a) u` of a Schwartz function by a symbol is smooth. -/
+/-- *Smoothness.* The quantization $`\operatorname{Op}(a) u` of a Schwartz function by a symbol is
+smooth. -/
 theorem contDiff_quantizeSchwartzValue (a : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V)) :
     ContDiff ℝ ∞ (quantizeSchwartzValue a.coefficient u) := by
   refine contDiff_infty.2 fun k ↦ ?_
@@ -845,7 +886,7 @@ open scoped BoundedContinuousFunction
 
 variable {a : E × E → V →L[ℂ] W}
 
-/-- The Fourier-side integral is bounded by a finite supremum of Schwartz seminorms of `f`,
+/-- The Fourier-side integral is bounded by a finite supremum of Schwartz seminorms of {lean}`f`,
 uniformly over every point where the same growth bound holds. -/
 private lemma norm_integral_integrand_le {x : E} {C m : ℝ}
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (f : 𝓢(E, V)) :
@@ -860,8 +901,9 @@ private lemma norm_integral_integrand_le {x : E} {C m : ℝ}
   rw [integral_const_mul]
   ring
 
-/-- The Fourier-side operator `f ↦ (x ↦ ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (f ζ) dζ)`, as a continuous
-linear map from Schwartz space to bounded continuous functions. -/
+/-- The Fourier-side operator
+$`f \mapsto (x \mapsto \int \exp(2\pi i \langle \zeta, x\rangle) a(x, 2\pi\zeta) (f(\zeta)) \, d\zeta)`,
+as a continuous linear map from Schwartz space to bounded continuous functions. -/
 private def fourierSideCLM (ha : Continuous a)
     (hbound : ∃ C m : ℝ, ∀ x ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) :
     𝓢(E, V) →L[ℂ] E →ᵇ W :=
@@ -890,9 +932,10 @@ private def fourierSideCLM (ha : Continuous a)
             (by positivity) (integral_nonneg fun _ ↦ by positivity))) (apply_nonneg _ _))).2
           fun x ↦ norm_integral_integrand_le (hC x) f⟩)
 
-/-- **Continuity in the Schwartz topology.** For a continuous coefficient with a growth bound
-`‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` uniform in `x`, the quantization `u ↦ Op(a) u` is a continuous linear map
-from Schwartz space to bounded continuous functions. -/
+/-- *Continuity in the Schwartz topology.* For a continuous coefficient with a growth bound
+$`\|a(x, \xi)\| \le C \langle\xi\rangle^m` uniform in $`x`, the quantization
+$`u \mapsto \operatorname{Op}(a) u` is a continuous linear map from Schwartz space to bounded
+continuous functions. -/
 def quantizeSchwartzCLM (ha : Continuous a)
     (hbound : ∃ C m : ℝ, ∀ x ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) :
     𝓢(E, V) →L[ℂ] E →ᵇ W :=
@@ -904,9 +947,10 @@ theorem quantizeSchwartzCLM_apply (ha : Continuous a)
     (x : E) : quantizeSchwartzCLM ha hbound u x = quantizeSchwartzValue a u x :=
   (rfl)
 
-/-- **Continuity in the input at a point.** If `ξ ↦ a(x, ξ)` is continuous with a growth bound
-`‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` at the point `x`, then `u ↦ Op(a) u (x)` is continuous on Schwartz
-space. No regularity in the position is needed. -/
+/-- *Continuity in the input at a point.* If $`\xi \mapsto a(x, \xi)` is continuous with a growth
+bound $`\|a(x, \xi)\| \le C \langle\xi\rangle^m` at the point {lean}`x`, then
+$`u \mapsto \operatorname{Op}(a) u (x)` is continuous on Schwartz space. No regularity in the
+position is needed. -/
 theorem continuous_quantizeSchwartzValue_input {x : E} (hcont : Continuous fun ξ ↦ a (x, ξ))
     {C m : ℝ} (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) :
     Continuous fun u : 𝓢(E, V) ↦ quantizeSchwartzValue a u x := by
@@ -926,7 +970,7 @@ section Examples
 variable [CompleteSpace V]
 
 /-- A coefficient depending only on the position quantizes to multiplication:
-`Op(b(x)) u = b u`. -/
+$`\operatorname{Op}(b(x)) u = b u`. -/
 theorem quantizeSchwartzValue_comp_fst [CompleteSpace W] (b : E → V →L[ℂ] W) (u : 𝓢(E, V))
     (x : E) :
     quantizeSchwartzValue (fun p ↦ b p.1) u x = b x (u x) := by
@@ -939,7 +983,7 @@ theorem quantizeSchwartzValue_comp_fst [CompleteSpace W] (b : E → V →L[ℂ] 
     _ = b x (u x) := by
         rw [← Real.fourierInv_eq, ← SchwartzMap.fourierInv_coe, fourierInv_fourier_eq]
 
-/-- The constant coefficient `1` quantizes to the identity: `Op(1) u = u`. -/
+/-- The constant coefficient $`1` quantizes to the identity: $`\operatorname{Op}(1) u = u`. -/
 @[simp]
 theorem quantizeSchwartzValue_id (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue (fun _ ↦ ContinuousLinearMap.id ℂ V) u x = u x :=
@@ -947,7 +991,7 @@ theorem quantizeSchwartzValue_id (u : 𝓢(E, V)) (x : E) :
 
 omit [CompleteSpace V] in
 /-- A scalar coefficient depending only on the frequency quantizes to Mathlib's Fourier multiplier
-with the frequency rescaled by `2π`. -/
+with the frequency rescaled by $`2\pi`. -/
 theorem quantizeSchwartzValue_eq_fourierMultiplierCLM {g : E → ℂ} (hg : g.HasTemperateGrowth)
     (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue (fun p ↦ g p.2 • ContinuousLinearMap.id ℂ V) u x =
@@ -957,8 +1001,9 @@ theorem quantizeSchwartzValue_eq_fourierMultiplierCLM {g : E → ℂ} (hg : g.Ha
     SchwartzMap.fourierInv_coe, Real.fourierInv_eq]
   simp [SchwartzMap.smulLeftCLM_apply_apply hg']
 
-/-- The coefficient `ξ ↦ ⟪ξ, v⟫` quantizes to `-i ∂_v`: the operator `D_v = -i ∂_v` has symbol
-`⟪ξ, v⟫`, so the differential symbol of `∂_v` is `i ⟪ξ, v⟫`. -/
+/-- The coefficient $`\xi \mapsto \langle \xi, v\rangle` quantizes to $`-i \partial_v`: the operator
+$`D_v = -i \partial_v` has symbol $`\langle \xi, v\rangle`, so the differential symbol of
+$`\partial_v` is $`i \langle \xi, v\rangle`. -/
 theorem quantizeSchwartzValue_inner_eq_lineDerivOp (v : E) (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue (fun p ↦ (⟪p.2, v⟫ : ℂ) • ContinuousLinearMap.id ℂ V) u x =
       -Complex.I • ∂_{v} u x := by
@@ -984,11 +1029,14 @@ section Superposition
 
 variable {a : E × E → V →L[ℂ] W} {N : E → E → V →L[ℂ] W} {g : E → ℝ} {x : E} {C M : ℝ}
 
-/-- **The superposition formula.** Suppose that the frequency slice of the coefficient at `x` is a
-superposition `a(x, 2πζ) = ∫ exp(2πi ⟪η, x⟫) N_η(ζ) dη` of multipliers `N_η(ζ)`, jointly continuous
-in `η` and `ζ` with `‖N_η(ζ)‖ ≤ C ⟨ζ⟩ ^ M g(η)` for an integrable `g`. Then the quantization at `x`
-is the superposition of the modulated Fourier multipliers:
-`Op(a) u (x) = ∫ exp(2πi ⟪η, x⟫) 𝓕⁻ (N_η 𝓕 u) (x) dη`. -/
+/-- *The superposition formula.* Suppose that the frequency slice of the coefficient at {lean}`x` is
+a superposition
+$`a(x, 2\pi\zeta) = \int \exp(2\pi i \langle \eta, x\rangle) N_{\eta}(\zeta) \, d\eta` of
+multipliers $`N_{\eta}(\zeta)`, jointly continuous in $`\eta` and $`\zeta` with
+$`\|N_{\eta}(\zeta)\| \le C \langle\zeta\rangle^M g(\eta)` for an integrable {lean}`g`. Then the
+quantization at {lean}`x` is the superposition of the modulated Fourier multipliers:
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle \eta, x\rangle) \mathcal{F}^{-1} (N_{\eta} \mathcal{F} u) (x) \, d\eta`.
+-/
 theorem quantizeSchwartzValue_eq_integral_smul_fourierInv
     (hN : Continuous fun q : E × E ↦ N q.1 q.2) (hg : Integrable g)
     (hC : ∀ η ζ, ‖N η ζ‖ ≤ C * (1 + ‖ζ‖ ^ 2) ^ (M / 2) * g η)
@@ -1033,13 +1081,14 @@ namespace Symbol
 
 variable {n : ℕ} {m : ℝ} {a : Symbol n V W m}
 
-/-- The quantization `Op(a) u` of a symbol on a Schwartz function is continuous. -/
+/-- The quantization $`\operatorname{Op}(a) u` of a symbol on a Schwartz function is continuous. -/
 theorem continuous_quantizeSchwartzValue_coefficient (a : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) : Continuous (quantizeSchwartzValue a.coefficient u) :=
   continuous_quantizeSchwartzValue a.contDiff_coefficient.continuous
     (fun K hK ↦ (a.exists_bound_coefficient K hK).imp fun _ hC ↦ hC.2) u
 
-/-- The quantization `Op(a) u` of a symbol on a Schwartz function is locally integrable. -/
+/-- The quantization $`\operatorname{Op}(a) u` of a symbol on a Schwartz function is locally
+integrable. -/
 theorem locallyIntegrable_quantizeSchwartzValue_coefficient (a : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) : LocallyIntegrable (quantizeSchwartzValue a.coefficient u) :=
   (a.continuous_quantizeSchwartzValue_coefficient u).locallyIntegrable
@@ -1090,8 +1139,9 @@ theorem quantizeSchwartzValue_sum_left {ι : Type*} (s : Finset ι) (a : ι → 
       quantizeSchwartzValue_coefficient_add, ih]
 
 open scoped ContDiff in
-/-- Composing a symbol on the left with a smooth operator-valued function `f` of the position
-before quantizing composes the quantization with `f`: `Op(f(x) a(x, ξ)) u = f (Op(a) u)`. -/
+/-- Composing a symbol on the left with a smooth operator-valued function {lean}`f` of the position
+before quantizing composes the quantization with {lean}`f`:
+$`\operatorname{Op}(f(x) a(x, \xi)) u = f (\operatorname{Op}(a) u)`. -/
 theorem quantizeSchwartzValue_ofSpatial_comp [CompleteSpace W] {U : Type*}
     [NormedAddCommGroup U] [NormedSpace ℂ U] [CompleteSpace U]
     {f : CoordinateSpace n → W →L[ℂ] U} (hf : ContDiff ℝ ∞ f) (a : Symbol n V W m)
@@ -1105,9 +1155,10 @@ theorem quantizeSchwartzValue_ofSpatial_comp [CompleteSpace W] {U : Type*}
   simp only [coefficient_comp, coefficient_ofSpatial, ContinuousLinearMap.comp_apply,
     Circle.smul_def, map_smul]
 
-/-- **Composition with constant maps of the fibres.** For continuous linear maps `L : W →L[ℂ] W'`
-and `K : V' →L[ℂ] V`, quantizing the coefficient `L ∘ a(x, ξ) ∘ K` on `u` gives `L` applied to the
-quantization of `a` on `K ∘ u`. -/
+/-- *Composition with constant maps of the fibres.* For continuous linear maps
+{lean}`L : W →L[ℂ] W'` and {lean}`K : V' →L[ℂ] V`, quantizing the coefficient
+$`L \circ a(x, \xi) \circ K` on {lean}`u` gives {lean}`L` applied to the quantization of {lean}`a`
+on $`K \circ u`. -/
 theorem quantizeSchwartzValue_comp_comp [CompleteSpace V] [CompleteSpace W] {V' W' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℂ V'] [CompleteSpace V'] [NormedAddCommGroup W']
     [NormedSpace ℂ W'] [CompleteSpace W'] (L : W →L[ℂ] W') (K : V' →L[ℂ] V) (a : Symbol n V W m)
@@ -1121,9 +1172,10 @@ theorem quantizeSchwartzValue_comp_comp [CompleteSpace V] [CompleteSpace W] {V' 
   simp only [ContinuousLinearMap.comp_apply, SchwartzMap.fourier_postcompCLM_apply,
     Circle.smul_def, map_smul]
 
-/-- **Quantization intertwines constant maps of the fibres.** Let `K : V →L[ℂ] V'` and
-`L : W →L[ℂ] W'` intertwine a symbol `a` with a coefficient `b`, `b(x, ξ) ∘ K = L ∘ a(x, ξ)`.
-Then `Op(b) (K ∘ u) = L ∘ Op(a) u`. -/
+/-- *Quantization intertwines constant maps of the fibres.* Let {lean}`K : V →L[ℂ] V'` and
+{lean}`L : W →L[ℂ] W'` intertwine a symbol {lean}`a` with a coefficient {lean}`b`,
+$`b(x, \xi) \circ K = L \circ a(x, \xi)`. Then
+$`\operatorname{Op}(b) (K \circ u) = L \circ \operatorname{Op}(a) u`. -/
 theorem quantizeSchwartzValue_postcompCLM_of_comp_eq [CompleteSpace V] [CompleteSpace W]
     {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [CompleteSpace V']
     [NormedAddCommGroup W'] [NormedSpace ℂ W'] [CompleteSpace W'] (a : Symbol n V W m)
@@ -1140,8 +1192,9 @@ theorem quantizeSchwartzValue_postcompCLM_of_comp_eq [CompleteSpace V] [Complete
   rw [SchwartzMap.fourier_postcompCLM_apply, ← ContinuousLinearMap.comp_apply (b _) K, h]
   simp only [ContinuousLinearMap.comp_apply, Circle.smul_def, map_smul]
 
-/-- Quantizing a scalar symbol placed into `V →L[ℂ] W` by `TauCeti.Symbol.singleEntryMap K w` on
-`u` gives the quantization of the scalar symbol on `K ∘ u`, times `w`. -/
+/-- Quantizing a scalar symbol placed into {lean}`V →L[ℂ] W` by
+{lean}`TauCeti.Symbol.singleEntryMap K w` on {lean}`u` gives the quantization of the scalar symbol
+on $`K \circ u`, times {lean}`w`. -/
 theorem quantizeSchwartzValue_map_singleEntryMap [CompleteSpace V] [CompleteSpace W]
     (a : Symbol n ℂ ℂ m) (K : V →L[ℂ] ℂ) (w : W) (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
@@ -1150,8 +1203,9 @@ theorem quantizeSchwartzValue_map_singleEntryMap [CompleteSpace V] [CompleteSpac
   rw [coefficient_map_eq_comp_comp _ K (singleEntryMap_apply K w),
     quantizeSchwartzValue_comp_comp, ContinuousLinearMap.toSpanSingleton_apply]
 
-/-- Quantizing the scalar entry `ℓ ∘ a ∘ v` of a symbol (`TauCeti.Symbol.entryMap ℓ v`) on a
-scalar Schwartz function `u` gives `ℓ` of the quantization of `a` on `u v`. -/
+/-- Quantizing the scalar entry $`\mathcal{l} \circ a \circ v` of a symbol
+({lean}`TauCeti.Symbol.entryMap ℓ v`) on a scalar Schwartz function {lean}`u` gives {lean}`ℓ` of the
+quantization of {lean}`a` on {lean}`u.postcompCLM (ContinuousLinearMap.toSpanSingleton ℂ v)`. -/
 theorem quantizeSchwartzValue_map_entryMap [CompleteSpace V] [CompleteSpace W]
     (a : Symbol n V W m) (ℓ : W →L[ℂ] ℂ) (v : V) (u : 𝓢(CoordinateSpace n, ℂ))
     (x : CoordinateSpace n) :
@@ -1160,10 +1214,11 @@ theorem quantizeSchwartzValue_map_entryMap [CompleteSpace V] [CompleteSpace W]
         (u.postcompCLM (ContinuousLinearMap.toSpanSingleton ℂ v)) x) := by
   rw [coefficient_map_eq_comp_comp ℓ _ (entryMap_apply ℓ v), quantizeSchwartzValue_comp_comp]
 
-/-- **Components of a matrix-valued quantization.** For a functional `ℓ` on `W` and a basis
-`(bᵢ)` of `V` with coordinate functionals `bᵢ*`, the component `ℓ (Op(a) u)` of the quantization
-of a symbol `a` with values in `V →L[ℂ] W` is the sum over `i` of the scalar quantizations of the
-entries `ℓ ∘ a ∘ bᵢ`, applied to the coordinates `bᵢ* ∘ u`. -/
+/-- *Components of a matrix-valued quantization.* For a functional {lean}`ℓ` on {lean}`W` and a
+basis $`(b_i)` of {lean}`V` with coordinate functionals $`b_i^*`, the component
+$`\mathcal{l} (\operatorname{Op}(a) u)` of the quantization of a symbol {lean}`a` with values in
+{lean}`V →L[ℂ] W` is the sum over $`i` of the scalar quantizations of the entries
+$`\mathcal{l} \circ a \circ b_i`, applied to the coordinates $`b_i^* \circ u`. -/
 theorem apply_quantizeSchwartzValue_eq_sum [FiniteDimensional ℂ V] [CompleteSpace W]
     (a : Symbol n V W m) {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ V) (ℓ : W →L[ℂ] ℂ)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
@@ -1178,10 +1233,11 @@ theorem apply_quantizeSchwartzValue_eq_sum [FiniteDimensional ℂ V] [CompleteSp
   conv_lhs => rw [hu, quantizeSchwartzValue_sum_right, map_sum]
   exact Finset.sum_congr rfl fun i _ ↦ (quantizeSchwartzValue_map_entryMap a ℓ (b i) _ x).symm
 
-/-- **Entries of a matrix symbol transported along a basis.** Transport a symbol `A` with values in
-matrices `ℂ^ι → ℂ^ι` to `W` by the coordinates along a basis `c` of `W`. Then the scalar
-quantizations of the entries of the transported symbol along `c`, applied to the components of `f`,
-add up to the components of the quantization of `A` on `f`. -/
+/-- *Entries of a matrix symbol transported along a basis.* Transport a symbol {lean}`A` with values
+in matrices $`\mathbb{C}^{\iota} \to \mathbb{C}^{\iota}` to {lean}`W` by the coordinates along a
+basis {lean}`c` of {lean}`W`. Then the scalar quantizations of the entries of the transported symbol
+along {lean}`c`, applied to the components of {lean}`f`, add up to the components of the
+quantization of {lean}`A` on {lean}`f`. -/
 theorem sum_quantizeSchwartzValue_map_entryMap_equivFunL [FiniteDimensional ℂ W] {ι : Type*}
     [Fintype ι] (c : Module.Basis ι ℂ W) (A : Symbol n (ι → ℂ) (ι → ℂ) m)
     (f : 𝓢(CoordinateSpace n, ι → ℂ)) (x : CoordinateSpace n) (l : ι) :
@@ -1204,8 +1260,9 @@ theorem sum_quantizeSchwartzValue_map_entryMap_equivFunL [FiniteDimensional ℂ 
   simp [hc]
 
 open scoped ContDiff in
-/-- **Multiplication by a smooth function of the position.** The quantization of the symbol
-`ψ(x) a(x, ξ)` is `ψ Op(a)`: `Op(ψ a) u (x) = ψ(x) Op(a) u (x)`. -/
+/-- *Multiplication by a smooth function of the position.* The quantization of the symbol
+$`\psi(x) a(x, \xi)` is $`\psi \operatorname{Op}(a)`:
+$`\operatorname{Op}(\psi a) u (x) = \psi(x) \operatorname{Op}(a) u (x)`. -/
 theorem quantizeSchwartzValue_smulLeft {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     (a : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (smulLeft hψ a).coefficient u x =
@@ -1214,7 +1271,9 @@ theorem quantizeSchwartzValue_smulLeft {ψ : CoordinateSpace n → ℂ} (hψ : C
     (quantizeSchwartzValue_comp_fst_smul_left ψ a.coefficient u x)
 
 open scoped ContDiff in
-/-- The symbol `f(x)` of multiplication by `f` quantizes to multiplication: `Op(f) u = f u`. -/
+/-- The symbol $`f(x)` of multiplication by {lean}`f` quantizes to multiplication:
+$`\operatorname{Op}(f) u = f u`.
+-/
 @[simp]
 theorem quantizeSchwartzValue_ofSpatial [CompleteSpace V] [CompleteSpace W]
     (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) (u : 𝓢(CoordinateSpace n, V))
@@ -1222,7 +1281,7 @@ theorem quantizeSchwartzValue_ofSpatial [CompleteSpace V] [CompleteSpace W]
     quantizeSchwartzValue (ofSpatial f hf).coefficient u x = f x (u x) := by
   rw [coefficient_ofSpatial_eq, quantizeSchwartzValue_comp_fst]
 
-/-- The constant symbol `T` quantizes to `T`: `Op(T) u = T u`. -/
+/-- The constant symbol {lean}`T` quantizes to {lean}`T`: $`\operatorname{Op}(T) u = T u`. -/
 @[simp]
 theorem quantizeSchwartzValue_const [CompleteSpace V] [CompleteSpace W] (T : V →L[ℂ] W)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
@@ -1230,8 +1289,8 @@ theorem quantizeSchwartzValue_const [CompleteSpace V] [CompleteSpace W] (T : V �
   rw [quantizeSchwartzValue_congr_left (b := (ofSpatial (fun _ ↦ T) contDiff_const).coefficient)
     (fun _ ↦ by simp) u, quantizeSchwartzValue_ofSpatial]
 
-/-- **Multiplication by a coordinate of the displacement.** Multiplying the input by
-`(x - y)_j` and evaluating the quantization at `x` replaces the symbol by `i ∂_{ξ_j} a`. -/
+/-- *Multiplication by a coordinate of the displacement.* Multiplying the input by $`(x - y)_j` and
+evaluating the quantization at {lean}`x` replaces the symbol by $`i \partial_{\xi_j} a`. -/
 theorem quantizeSchwartzValue_smulLeftCLM_coord_sub (a : Symbol n V W m) (j : Fin n)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue a.coefficient (SchwartzMap.smulLeftCLM V (fun y ↦ (x - y) j) u) x =
@@ -1247,8 +1306,8 @@ theorem quantizeSchwartzValue_smulLeftCLM_coord_sub (a : Symbol n V W m) (j : Fi
     (fun ξ ↦ (a.fderiv_coefficient_slice_single j x ξ).symm ▸ hC' ξ) u
   simpa only [hv, fderiv_coefficient_slice_single, Prod.mk.eta] using h
 
-/-- **Multiplication by the squared distance.** Multiplying the input by `‖x - y‖²` and
-evaluating the quantization at `x` replaces the symbol by `-Δ_ξ a`. -/
+/-- *Multiplication by the squared distance.* Multiplying the input by $`\|x - y\|^2` and
+evaluating the quantization at {lean}`x` replaces the symbol by $`-\Delta_{\xi} a`. -/
 theorem quantizeSchwartzValue_smulLeftCLM_norm_sub_sq (a : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue a.coefficient (SchwartzMap.smulLeftCLM V (fun y ↦ ‖x - y‖ ^ 2) u) x =
@@ -1269,8 +1328,8 @@ theorem quantizeSchwartzValue_smulLeftCLM_norm_sub_sq (a : Symbol n V W m)
     quantizeSchwartzValue_smulLeftCLM_coord_sub, coefficient_inclusion, smul_smul,
     Complex.I_mul_I, neg_one_smul]
 
-/-- **Multiplication by a power of the squared distance.** Multiplying the input by
-`‖x - y‖ ^ (2N)` and evaluating the quantization at `x` replaces the symbol by `(-Δ_ξ)^N a`. -/
+/-- *Multiplication by a power of the squared distance.* Multiplying the input by $`\|x - y\|^{2N}`
+and evaluating the quantization at {lean}`x` replaces the symbol by $`(-\Delta_{\xi})^N a`. -/
 theorem quantizeSchwartzValue_smulLeftCLM_norm_sub_pow (N : ℕ) (a : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue a.coefficient
@@ -1295,8 +1354,8 @@ theorem quantizeSchwartzValue_smulLeftCLM_norm_sub_pow (N : ℕ) (a : Symbol n V
       quantizeSchwartzValue_smulLeftCLM_norm_sub_sq, ih, hc, pow_succ, mul_smul, neg_one_smul,
       smul_neg]
 
-/-- Multiplying the input by `1 + ‖x - y‖²` and evaluating `Op(a)` at `x` replaces `a` by
-`(1 - Δ_ξ) a`. -/
+/-- Multiplying the input by $`1 + \|x - y\|^2` and evaluating $`\operatorname{Op}(a)` at {lean}`x`
+replaces {lean}`a` by $`(1 - \Delta_{\xi}) a`. -/
 theorem quantizeSchwartzValue_smulLeftCLM_one_add_norm_sub_sq (a : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue a.coefficient
@@ -1320,8 +1379,9 @@ theorem quantizeSchwartzValue_smulLeftCLM_one_add_norm_sub_sq (a : Symbol n V W 
     Symbol.quantizeSchwartzValue_coefficient_add a (-frequencyLaplacian a) u x, coefficient_neg,
     quantizeSchwartzValue_neg_left]
 
-/-- **Trading `(1 - Δ_ξ) ^ N` against `(1 + ‖x - y‖²) ^ (-N)`.** At `x`, `Op(a) u (x)` equals
-`Op((1 - Δ_ξ) ^ N a)` applied to `y ↦ (1 + ‖x - y‖²) ^ (-N) u(y)`. -/
+/-- *Trading $`(1 - \Delta_{\xi})^N` against $`(1 + \|x - y\|^2)^{-N}`.* At {lean}`x`,
+$`\operatorname{Op}(a) u (x)` equals $`\operatorname{Op}((1 - \Delta_{\xi})^N a)` applied to
+$`y \mapsto (1 + \|x - y\|^2)^{-N} u(y)`. -/
 theorem quantizeSchwartzValue_eq_iterate_oneSubFrequencyLaplacian (N : ℕ) (a : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue a.coefficient u x =

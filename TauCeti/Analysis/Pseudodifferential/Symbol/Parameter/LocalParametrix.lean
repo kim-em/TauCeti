@@ -9,72 +9,81 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Differential
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.OperatorParametrix
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Pseudodifferential.Symbol.Differential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local right parametrix of an operator of Laplace type minus a spectral parameter
 
-Let `P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator of order `2` on `ℝⁿ` with smooth
-coefficients, of Laplace type on an open set `U` only: at every `x ∈ U` its principal symbol is
-`q(x, ξ) • id` with `q(x, ξ) ≥ μ ‖ξ‖²` and `μ > 0`. This is how an operator of Laplace type on a
-manifold reads in a chart, once its coefficients, defined on the chart target, are extended
-smoothly to `ℝⁿ` (for example after multiplying them by a cutoff): ellipticity holds with a uniform
-constant only on compact subsets of the chart target. The parameter-dependent calculus needs more:
-the right parametrix `Bₙ(z)` of `P - z` (`TauCeti.ParameterSymbol.rightParametrix`) is defined for
-a symbol elliptic with parameter at every position, and
-`TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter` gives that
-ellipticity only when the principal symbol is positive at every `x ∈ ℝⁿ` and the coefficients of
-order at most `1` are bounded on `ℝⁿ`.
+Let $`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator of order $`2` on
+$`\mathbb{R}^n` with smooth coefficients, of Laplace type on an open set $`U` only: at every
+$`x \in U` its principal symbol is $`q(x, \xi) \cdot id` with $`q(x, \xi) \ge \mu \|\xi\|^2` and
+$`\mu > 0`. This is how an operator of Laplace type on a manifold reads in a chart, once its
+coefficients, defined on the chart target, are extended smoothly to $`\mathbb{R}^n` (for example
+after multiplying them by a cutoff): ellipticity holds with a uniform constant only on compact
+subsets of the chart target. The parameter-dependent calculus needs more: the right parametrix
+$`B_n(z)` of $`P - z` ({name}`TauCeti.ParameterSymbol.rightParametrix`) is defined for a symbol
+elliptic with parameter at every position, and
+{name}`TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter` gives
+that ellipticity only when the principal symbol is positive at every $`x \in \mathbb{R}^n` and the
+coefficients of order at most $`1` are bounded on $`\mathbb{R}^n`.
 
-This file removes those global hypotheses near a compact set `K ⊆ U`. Let `χ` be a smooth cutoff
-with values in `[0, 1]`, equal to `1` near `K` and compactly supported in `U`. The operator
+This file removes those global hypotheses near a compact set $`K \subseteq U`. Let $`\chi` be a
+smooth cutoff with values in $`[0, 1]`, equal to $`1` near $`K` and compactly supported in $`U`. The
+operator
 
-`P_χ = χ P - (1 - χ) Δ`,
+$`P_{\chi} = \chi P - (1 - \chi) \Delta`,
 
-the blend of `P` with the flat Laplacian `-Δ = -∑ⱼ ∂ⱼ²`, has principal symbol
-`(χ q + (1 - χ) ‖ξ‖²) • id ≥ min μ 1 ‖ξ‖²` at every position and lower order coefficients `χ bᵢ`
-bounded on `ℝⁿ`, and it agrees with `P` near `K`
-(`TauCeti.ParameterSymbol.exists_differentialSymbol_eq_smul_of_laplaceType`). So for every `c < 1`
-there is `R` such that on every open set `Λ` of spectral parameters with `Re z ≤ c ‖z‖` and
-`R ≤ ‖z‖` the symbol `a` of `P_χ - z` is elliptic with parameter, is a polynomial of degree `2` in
-the frequency, equals the symbol `p(x, ξ) - z` of `P - z` near `K`, and quantizes to `P - z` on
-Schwartz functions supported in `K`
-(`TauCeti.ParameterSymbol.exists_isElliptic_eq_sub_spectralParameter_of_laplaceType`).
+the blend of $`P` with the flat Laplacian $`-\Delta = -\sum_j \partial_j^2`, has principal symbol
+$`(\chi q + (1 - \chi) \|\xi\|^2) \cdot id \ge \min(\mu, 1) \|\xi\|^2` at every position and lower
+order coefficients $`\chi b_i` bounded on $`\mathbb{R}^n`, and it agrees with $`P` near $`K`
+({forward}`TauCeti.ParameterSymbol.exists_differentialSymbol_eq_smul_of_laplaceType`). So for every
+$`c < 1` there is $`R` such that on every open set $`\Lambda` of spectral parameters with
+$`\operatorname{Re} z \le c \|z\|` and $`R \le \|z\|` the symbol $`a` of $`P_{\chi} - z` is elliptic
+with parameter, is a polynomial of degree $`2` in the frequency, equals the symbol $`p(x, \xi) - z`
+of $`P - z` near $`K`, and quantizes to $`P - z` on Schwartz functions supported in $`K`
+({forward}`TauCeti.ParameterSymbol.exists_isElliptic_eq_sub_spectralParameter_of_laplaceType`).
 
-The right parametrix of `a` then inverts `P - z` near `K` up to a remainder of order `-N` bounded
-uniformly in `z`: for cutoffs `φ`, `ψ` with `ψ` compactly supported in `U` and equal to `1` near
-the support of `φ`, there are symbols `T(z)` of order `-N`, vanishing outside the support of `ψ`,
-with every seminorm bounded uniformly in `z ∈ Λ`, such that for every Schwartz function `u`
+The right parametrix of $`a` then inverts $`P - z` near $`K` up to a remainder of order $`-N`
+bounded uniformly in $`z`: for cutoffs $`\varphi`, $`\psi` with $`\psi` compactly supported in $`U`
+and equal to $`1` near the support of $`\varphi`, there are symbols $`T(z)` of order $`-N`,
+vanishing outside the support of $`\psi`, with every seminorm bounded uniformly in $`z \in \Lambda`,
+such that for every Schwartz function $`u`
 
-`(P - z) (ψ · Op(Bₙ(z)) (φ · u)) = φ · u + Op(T(z)) u`
+$`(P - z) (\psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot u)) = \varphi \cdot u + \operatorname{Op}(T(z)) u`
 
-(`ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType`), and the
-operators `Op(T(z)) : H^s → H^{s + N}` are bounded uniformly in `z ∈ Λ`
-(`ParameterSymbol.exists_norm_quantizeSobolev_le_and_rightParametrix_eq_add_of_laplaceType`).
-These identities only involve `P` near the support of `ψ`: the Laplace-type hypothesis is needed
-only on `U`, while the coefficients must be smooth on all of `ℝⁿ`. So they apply to the reading of
-an operator of Laplace type on a manifold in each chart of a finite atlas, with its coefficients
-extended smoothly to `ℝⁿ` and `φ` running over a partition of unity subordinate to the atlas.
-Summed over such an atlas, they give a right parametrix of the operator minus `z` with a remainder
-bounded uniformly in `z`, the input to the comparison of the resolvent with the parametrix in
-Seeley's construction of the complex powers: one chart is
-`TauCeti.exists_complexifyLinearMap_rightParametrix_sub_smul_eq_add` and the sum over a finite
-atlas is `TauCeti.exists_complexifyLinearMap_sum_rightParametrix_sub_smul_eq_add`.
+({forward (full := TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType)}`ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType`),
+and the operators $`\operatorname{Op}(T(z)) : H^s \to H^{s + N}` are bounded uniformly in
+$`z \in \Lambda`
+({forward (full := TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_le_and_rightParametrix_eq_add_of_laplaceType)}`ParameterSymbol.exists_norm_quantizeSobolev_le_and_rightParametrix_eq_add_of_laplaceType`).
+These identities only involve $`P` near the support of $`\psi`: the Laplace-type hypothesis is
+needed only on $`U`, while the coefficients must be smooth on all of $`\mathbb{R}^n`. So they apply
+to the reading of an operator of Laplace type on a manifold in each chart of a finite atlas, with
+its coefficients extended smoothly to $`\mathbb{R}^n` and $`\varphi` running over a partition of
+unity subordinate to the atlas. Summed over such an atlas, they give a right parametrix of the
+operator minus $`z` with a remainder bounded uniformly in $`z`, the input to the comparison of the
+resolvent with the parametrix in Seeley's construction of the complex powers: one chart is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic")}`TauCeti.exists_complexifyLinearMap_rightParametrix_sub_smul_eq_add`
+and the sum over a finite atlas is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic")}`TauCeti.exists_complexifyLinearMap_sum_rightParametrix_sub_smul_eq_add`.
 
 ## Main results
 
-* `TauCeti.ParameterSymbol.exists_differentialSymbol_eq_smul_of_laplaceType`: an operator of
-  Laplace type at every position of `ℝⁿ`, the blend `χ P - (1 - χ) Δ`, which is `P` near `K`.
-* `TauCeti.ParameterSymbol.exists_isElliptic_eq_sub_spectralParameter_of_laplaceType`: a symbol
-  elliptic with parameter which is the symbol of `P - z` near `K`.
-* `ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType`: the local
-  right parametrix of `P - z` with a cutoff on the input.
-* `ParameterSymbol.exists_norm_quantizeSobolev_le_and_rightParametrix_eq_add_of_laplaceType`:
-  its remainder operators are bounded `H^s → H^{s + N}` uniformly in `z`.
+* {forward}`TauCeti.ParameterSymbol.exists_differentialSymbol_eq_smul_of_laplaceType`: an operator
+  of Laplace type at every position of $`\mathbb{R}^n`, the blend $`\chi P - (1 - \chi) \Delta`,
+  which is $`P` near $`K`.
+* {forward}`TauCeti.ParameterSymbol.exists_isElliptic_eq_sub_spectralParameter_of_laplaceType`: a
+  symbol elliptic with parameter which is the symbol of $`P - z` near $`K`.
+* {forward (full := TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType)}`ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType`:
+  the local right parametrix of $`P - z` with a cutoff on the input.
+* {forward (full := TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_le_and_rightParametrix_eq_add_of_laplaceType)}`ParameterSymbol.exists_norm_quantizeSobolev_le_and_rightParametrix_eq_add_of_laplaceType`:
+  its remainder operators are bounded $`H^s \to H^{s + N}` uniformly in $`z`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9 and §11.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9 and §11.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -93,24 +102,25 @@ variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {ι : 
 
 /-! ### Blending with the flat Laplacian -/
 
-/-- The orders of the summands of the blend `χ P - (1 - χ) Δ`: those of `P`, and `2` for the `n`
-summands `-(1 - χ) ∂ⱼ²` of the flat Laplacian. -/
+/-- The orders of the summands of the blend $`\chi P - (1 - \chi) \Delta`: those of $`P`, and $`2`
+for the {lean}`n` summands $`-(1 - \chi) \partial_j^2` of the flat Laplacian. -/
 private abbrev blendOrder (n : ℕ) (k : ι → ℕ) : ι ⊕ Fin n → ℕ :=
   Sum.elim k fun _ => 2
 
-/-- The derivative directions of the summands of the blend `χ P - (1 - χ) Δ`. -/
+/-- The derivative directions of the summands of the blend $`\chi P - (1 - \chi) \Delta`. -/
 private def blendDirection (v : ∀ i, Fin (k i) → CoordinateSpace n) :
     ∀ i : ι ⊕ Fin n, Fin (blendOrder n k i) → CoordinateSpace n
   | .inl i => v i
   | .inr j => fun _ => EuclideanSpace.single j 1
 
-/-- The coefficients of the summands of the blend `χ P - (1 - χ) Δ`. -/
+/-- The coefficients of the summands of the blend $`\chi P - (1 - \chi) \Delta`. -/
 private def blendCoeff (χ : CoordinateSpace n → ℝ) (b : ι → CoordinateSpace n → V →L[ℂ] V) :
     ι ⊕ Fin n → CoordinateSpace n → V →L[ℂ] V :=
   Sum.elim (fun i x => (χ x : ℂ) • b i x)
     fun _ x => ((1 - χ x : ℝ) : ℂ) • -ContinuousLinearMap.id ℂ V
 
-/-- The symbol of the blend `χ P - (1 - χ) Δ` is `χ(x) p(x, ξ) + (1 - χ(x)) ‖ξ‖²`. -/
+/-- The symbol of the blend $`\chi P - (1 - \chi) \Delta` is
+$`\chi(x) p(x, \xi) + (1 - \chi(x)) \|\xi\|^2`. -/
 private theorem differentialSymbol_blend (χ : CoordinateSpace n → ℝ) (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)
     (x ξ : CoordinateSpace n) :
@@ -123,7 +133,7 @@ private theorem differentialSymbol_blend (χ : CoordinateSpace n → ℝ) (s : F
     ClassicalSymbol.differentialSymbol_negLaplacian, Complex.ofReal_mul, mul_smul,
     Complex.coe_smul (‖ξ‖ ^ 2)]
 
-/-- The top-order summands of the blend are those of `P` and the flat Laplacian. -/
+/-- The top-order summands of the blend are those of $`P` and the flat Laplacian. -/
 private theorem filter_disjSum_blendOrder (s : Finset ι) :
     {i ∈ s.disjSum (univ : Finset (Fin n)) | blendOrder n k i = 2} =
       ({i ∈ s | k i = 2}).disjSum univ := by
@@ -141,15 +151,15 @@ private theorem contDiff_blendCoeff (hχ : ContDiff ℝ ∞ χ) (hb : ∀ i ∈ 
   · exact (Complex.ofRealCLM.contDiff.comp hχ).smul (hb i (inl_mem_disjSum.1 hi))
   · exact (Complex.ofRealCLM.contDiff.comp (contDiff_const.sub hχ)).smul contDiff_const
 
-/-- The summands of the blend have order at most `2`. -/
+/-- The summands of the blend have order at most $`2`. -/
 private theorem blendOrder_le (hk : ∀ i ∈ s, k i ≤ 2) :
     ∀ i ∈ s.disjSum (univ : Finset (Fin n)), blendOrder n k i ≤ 2 := by
   rintro (i | j) hi
   exacts [hk i (inl_mem_disjSum.1 hi), le_rfl]
 
-/-- For a cutoff `χ` with values in `[0, 1]` supported in `U`, the blend `χ P - (1 - χ) Δ` of an
-operator `P` of Laplace type on `U` with constant `μ` is of Laplace type at every position, with
-constant `min μ 1`. -/
+/-- For a cutoff {lean}`χ` with values in $`[0, 1]` supported in {lean}`U`, the blend
+$`\chi P - (1 - \chi) \Delta` of an operator $`P` of Laplace type on {lean}`U` with constant
+{lean}`μ` is of Laplace type at every position, with constant {lean}`min μ 1`. -/
 private theorem exists_differentialSymbol_blend_eq_smul {U : Set (CoordinateSpace n)} {μ : ℝ}
     (hχ01 : ∀ x, 0 ≤ χ x ∧ χ x ≤ 1) (hχU : tsupport χ ⊆ U)
     (hprin : ∀ x ∈ U, ∀ ξ, ∃ q : ℝ, μ * ‖ξ‖ ^ 2 ≤ q ∧
@@ -171,8 +181,9 @@ private theorem exists_differentialSymbol_blend_eq_smul {U : Set (CoordinateSpac
     push_cast
     ring
 
-/-- On Schwartz functions supported in a set `K` where `χ = 1`, the blend acts as `P`: near `K`
-the blend is `P`, and away from `K` the input vanishes with all its derivatives. -/
+/-- On Schwartz functions supported in a set {lean}`K` where $`\chi = 1`, the blend acts as $`P`:
+near {lean}`K` the blend is $`P`, and away from {lean}`K` the input vanishes with all its
+derivatives. -/
 private theorem sum_blend_eq {K : Set (CoordinateSpace n)} (hχK : ∀ x ∈ K, χ x = 1)
     {u : 𝓢(CoordinateSpace n, V)} (hu : tsupport u ⊆ K) (x : CoordinateSpace n) :
     ∑ i ∈ s.disjSum (univ : Finset (Fin n)),
@@ -189,25 +200,27 @@ private theorem sum_blend_eq {K : Set (CoordinateSpace n)} (hχK : ∀ x ∈ K, 
 
 end Blend
 
-/-! ### An operator of Laplace type on `ℝⁿ` which is `P` near a compact set -/
+/-! ### An operator of Laplace type on $`\mathbb{R}^n` which is $`P` near a compact set -/
 
-/-- **An operator of Laplace type on `ℝⁿ` which is `P` near a compact set.** Let
-`P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator of order at most `2` with smooth
-coefficients which is of Laplace type on an open set `U`: at every `x ∈ U` its principal symbol is
-`q(x, ξ) • id` with `q(x, ξ) ≥ μ ‖ξ‖²`. Let `K ⊆ U` be compact. Then there is a differential
-operator `P' = ∑ i ∈ s', b'ᵢ(x) ∂^{v'ᵢ}` of order at most `2` with smooth coefficients which
+/-- *An operator of Laplace type on $`\mathbb{R}^n` which is $`P` near a compact set.* Let
+$`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator of order at most $`2` with
+smooth coefficients which is of Laplace type on an open set {lean}`U`: at every $`x \in U` its
+principal symbol is $`q(x, \xi) \cdot id` with $`q(x, \xi) \ge \mu \|\xi\|^2`. Let $`K \subseteq U`
+be compact. Then there is a differential operator $`P' = \sum_{i \in s'} b'_i(x) \partial^{v'_i}` of
+order at most $`2` with smooth coefficients which
 
-* is of Laplace type at every position: its principal symbol is `q'(x, ξ) • id` with
-  `q'(x, ξ) ≥ min μ 1 ‖ξ‖²` for all `x`;
-* has bounded coefficients of order at most `1`;
-* has the symbol of `P` at the positions near `K`; and
-* acts as `P` on the Schwartz functions supported in `K`.
+* is of Laplace type at every position: its principal symbol is $`q'(x, \xi) \cdot id` with
+  $`q'(x, \xi) \ge \min(\mu, 1) \|\xi\|^2` for all $`x`;
+* has bounded coefficients of order at most $`1`;
+* has the symbol of $`P` at the positions near {lean}`K`; and
+* acts as $`P` on the Schwartz functions supported in {lean}`K`.
 
-It is the blend `χ P - (1 - χ) Δ` of `P` with the flat Laplacian `-Δ = -∑ⱼ ∂ⱼ²`, for a cutoff `χ`
-with values in `[0, 1]`, equal to `1` near `K` and compactly supported in `U`: its summands are
-those of `P`, indexed by `s`, and the `n` summands `-(1 - χ) ∂ⱼ²`, indexed by `Fin n`. The global
-Laplace-type hypothesis of the parameter-dependent calculus then holds for `P'`, while the
-identities it gives only involve `P` near `K`. -/
+It is the blend $`\chi P - (1 - \chi) \Delta` of $`P` with the flat Laplacian
+$`-\Delta = -\sum_j \partial_j^2`, for a cutoff $`\chi` with values in $`[0, 1]`, equal to $`1` near
+{lean}`K` and compactly supported in {lean}`U`: its summands are those of $`P`, indexed by
+{lean}`s`, and the {lean}`n` summands $`-(1 - \chi) \partial_j^2`, indexed by {lean}`Fin n`. The
+global Laplace-type hypothesis of the parameter-dependent calculus then holds for $`P'`, while the
+identities it gives only involve $`P` near {lean}`K`. -/
 theorem exists_differentialSymbol_eq_smul_of_laplaceType (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)
     (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ 2) {U K : Set (CoordinateSpace n)}
@@ -251,23 +264,25 @@ theorem exists_differentialSymbol_eq_smul_of_laplaceType (s : Finset ι)
 
 /-! ### The local right parametrix -/
 
-/-- **A symbol elliptic with parameter which is the symbol of `P - z` near a compact set.** Let
-`P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator of order `2` with smooth coefficients which
-is of Laplace type on an open set `U`: at every `x ∈ U` its principal symbol is `q(x, ξ) • id` with
-`q(x, ξ) ≥ μ ‖ξ‖²` and `μ > 0`. Let `K ⊆ U` be compact and `c < 1`. Then there is `R` such that on
-every open set `Λ` of spectral parameters with `Re z ≤ c ‖z‖` and `R ≤ ‖z‖` there is a symbol `a`
-of order `2` which is
+/-- *A symbol elliptic with parameter which is the symbol of $`P - z` near a compact set.* Let
+$`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator of order $`2` with smooth
+coefficients which is of Laplace type on an open set {lean}`U`: at every $`x \in U` its principal
+symbol is $`q(x, \xi) \cdot id` with $`q(x, \xi) \ge \mu \|\xi\|^2` and $`\mu > 0`. Let
+$`K \subseteq U` be compact and $`c < 1`. Then there is $`R` such that on every open set $`\Lambda`
+of spectral parameters with $`\operatorname{Re} z \le c \|z\|` and $`R \le \|z\|` there is a symbol
+$`a` of order $`2` which is
 
 * elliptic with parameter,
-* a polynomial of degree `2` in the frequency: its frequency derivatives of order `3` vanish,
-* equal to the symbol `p(x, ξ) - z` of `P - z` at the positions `x` near `K`, and
-* quantized to `P - z` on the Schwartz functions supported in `K`.
+* a polynomial of degree $`2` in the frequency: its frequency derivatives of order $`3` vanish,
+* equal to the symbol $`p(x, \xi) - z` of $`P - z` at the positions $`x` near {lean}`K`, and
+* quantized to $`P - z` on the Schwartz functions supported in {lean}`K`.
 
-The symbol is that of `χ P - (1 - χ) Δ - z` for a cutoff `χ` equal to `1` near `K` and supported in
-`U`. Unlike `TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter`,
-the Laplace-type hypothesis is needed only on `U`, and no boundedness hypothesis on the coefficients
-of order at most `1` is needed; the coefficients must still be smooth on all of `ℝⁿ`, as for the
-reading of an operator on a manifold in a chart extended by a cutoff. -/
+The symbol is that of $`\chi P - (1 - \chi) \Delta - z` for a cutoff $`\chi` equal to $`1` near
+{lean}`K` and supported in {lean}`U`. Unlike
+{name}`TauCeti.ParameterSymbol.exists_isElliptic_ofDifferentialSymbol_sub_spectralParameter`, the
+Laplace-type hypothesis is needed only on {lean}`U`, and no boundedness hypothesis on the
+coefficients of order at most $`1` is needed; the coefficients must still be smooth on all of
+$`\mathbb{R}^n`, as for the reading of an operator on a manifold in a chart extended by a cutoff. -/
 theorem exists_isElliptic_eq_sub_spectralParameter_of_laplaceType [CompleteSpace V]
     (s : Finset ι) (v : ∀ i, Fin (k i) → CoordinateSpace n)
     (b : ι → CoordinateSpace n → V →L[ℂ] V) (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i))
@@ -298,27 +313,33 @@ theorem exists_isElliptic_eq_sub_spectralParameter_of_laplaceType [CompleteSpace
 
 variable [CompleteSpace V]
 
-/-- **The local right parametrix of an operator of Laplace type minus a spectral parameter.** Let
-`P = ∑ i ∈ s, bᵢ(x) ∂^{vᵢ}` be a differential operator of order `2` with smooth coefficients which
-is of Laplace type on an open set `U`, with principal symbol `q(x, ξ) • id`, `q(x, ξ) ≥ μ ‖ξ‖²`,
-at every `x ∈ U`. Let `φ`, `ψ` be compactly supported smooth functions with `ψ` supported in `U`
-and equal to `1` near the support of `φ`, let `c < 1` and `N ≠ 0`. Then there is `R` such that on
-every open set `Λ` of spectral parameters with `Re z ≤ c ‖z‖` and `R ≤ ‖z‖` there are
+/-- *The local right parametrix of an operator of Laplace type minus a spectral parameter.* Let
+$`P = \sum_{i \in s} b_i(x) \partial^{v_i}` be a differential operator of order $`2` with smooth
+coefficients which is of Laplace type on an open set {lean}`U`, with principal symbol
+$`q(x, \xi) \cdot id`, $`q(x, \xi) \ge \mu \|\xi\|^2`, at every $`x \in U`. Let {lean}`φ`, {lean}`ψ`
+be compactly supported smooth functions with {lean}`ψ` supported in {lean}`U` and equal to $`1` near
+the support of {lean}`φ`, let $`c < 1` and $`N \ne 0`. Then there is $`R` such that on every open
+set $`\Lambda` of spectral parameters with $`\operatorname{Re} z \le c \|z\|` and $`R \le \|z\|`
+there are
 
-* a symbol `a` elliptic with parameter, equal to the symbol `p(x, ξ) - z` of `P - z` near the
-  support of `ψ`, whose truncated right parametrix is `Bₙ = a.rightParametrix ha N`, and
-* symbols `T(z)` of order `-N`, vanishing outside the support of `ψ`, with every seminorm bounded
-  uniformly in `z ∈ Λ`,
+* a symbol $`a` elliptic with parameter, equal to the symbol $`p(x, \xi) - z` of $`P - z` near the
+  support of {lean}`ψ`, whose truncated right parametrix is $`B_n`, the truncation
+  {name}`TauCeti.ParameterSymbol.rightParametrix` of $`a` at order $`N` for its ellipticity
+  hypothesis ha, and
+* symbols $`T(z)` of order $`-N`, vanishing outside the support of {lean}`ψ`, with every seminorm
+  bounded uniformly in $`z \in \Lambda`,
 
-such that `(P - z) (ψ · Op(Bₙ(z)) (φ · u)) = φ · u + Op(T(z)) u` for every Schwartz function `u`:
-if `f = φ u` and `w = ψ · Op(Bₙ(z)) f`, then
+such that
+$`(P - z) (\psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot u)) = \varphi \cdot u + \operatorname{Op}(T(z)) u`
+for every Schwartz function $`u`: if $`f = \varphi u` and
+$`w = \psi \cdot \operatorname{Op}(B_n(z)) f`, then
 
-`∑ i ∈ s, bᵢ(x) (∂^{vᵢ} w)(x) - z w(x) = f(x) + Op(T(z)) u (x)`.
+$`\sum_{i \in s} b_i(x) (\partial^{v_i} w)(x) - z w(x) = f(x) + \operatorname{Op}(T(z)) u(x)`.
 
-This is `TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`, applied
-to `TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix` for the symbol of
-`TauCeti.ParameterSymbol.exists_isElliptic_eq_sub_spectralParameter_of_laplaceType`, with `P` in
-place of the quantization of that symbol. -/
+This is {name}`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`,
+applied to {name}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix` for the symbol
+of {name}`TauCeti.ParameterSymbol.exists_isElliptic_eq_sub_spectralParameter_of_laplaceType`, with
+$`P` in place of the quantization of that symbol. -/
 theorem exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)
     (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ 2) {U : Set (CoordinateSpace n)}
@@ -350,12 +371,15 @@ theorem exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType (s : 
   rw [← hop z hz w (tsupport_subset_of_eq_quantizeSchwartzValue_ofSpatial_comp hψ _ z hw) x]
   exact hT z hz u f w hf hw x
 
-/-- **The local right parametrix of an operator of Laplace type minus a spectral parameter, on
-Sobolev spaces.** In the identity `(P - z) (ψ · Op(Bₙ(z)) (φ · u)) = φ · u + Op(T(z)) u` of
-`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType`, the
-remainder symbols `T(z)`, which vanish outside the support of `ψ` and have seminorms bounded
-uniformly in `z ∈ Λ`, also give operators `Op(T(z)) : H^r → H^{r + N}` bounded uniformly in
-`z ∈ Λ`, for every `r`. -/
+/-- *The local right parametrix of an operator of Laplace type minus a spectral parameter, on
+Sobolev spaces.* In the identity
+$`(P - z) (\psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot u)) = \varphi \cdot u + \operatorname{Op}(T(z)) u`
+of
+{name}`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_rightParametrix_eq_add_of_laplaceType`,
+the remainder symbols $`T(z)`, which vanish outside the support of {lean}`ψ` and have seminorms
+bounded uniformly in $`z \in \Lambda`, also give operators
+$`\operatorname{Op}(T(z)) : H^r \to H^{r + N}` bounded uniformly in $`z \in \Lambda`, for every
+$`r`. -/
 theorem exists_norm_quantizeSobolev_le_and_rightParametrix_eq_add_of_laplaceType
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V] (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] V)

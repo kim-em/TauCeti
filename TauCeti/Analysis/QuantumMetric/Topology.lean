@@ -7,26 +7,32 @@ module
 
 public import TauCeti.Analysis.QuantumMetric.StateEDist
 public import TauCeti.Analysis.Normed.Order.StateSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the state distance
 
 An extended Lipschitz seminorm gives an extended metric on the states of an order-unit
-space. When the norm is the order-unit norm (`IsOrderUnitNorm e`), the metric topology is finer
+space. When the norm is the order-unit norm
+({name (full := TauCeti.IsOrderUnitNorm)}`IsOrderUnitNorm` $`e`), the metric topology is finer
 than the weak-star topology. The evaluation estimate gives convergence on the finite domain,
 and density and the common norm bound of states extend convergence to the whole space.
 
-`stateEMetricSpace` is an explicit structure, rather than an instance. The state space retains
-its inherited weak-star topology. Comparisons use the explicit topology of the metric. The filter
-theorem `tendsto_of_stateEDist_tendsto_zero` compares these topologies without changing instances.
-The converse requires the Lip-norm condition.
+{forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEMetricSpace)}`stateEMetricSpace` is an
+explicit structure, rather than an instance. The state space retains its inherited weak-star
+topology. Comparisons use the explicit topology of the metric. The filter theorem
+{forward (full := TauCeti.ExtendedLipschitzSeminorm.tendsto_of_stateEDist_tendsto_zero)}`tendsto_of_stateEDist_tendsto_zero`
+compares these topologies without changing instances. The converse requires the Lip-norm condition.
 
 Joint weak-star lower semicontinuity gives closed distance sublevels on the weak dual. Under
-`IsOrderUnitNorm e`, their fixed-center slices intersect the compact state space in compact sets.
+{name (full := TauCeti.IsOrderUnitNorm)}`IsOrderUnitNorm` $`e`, their fixed-center slices
+intersect the compact state space in compact sets.
 
 ## References
 
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), §2.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), §2.
 -/
 
 public section
@@ -43,13 +49,13 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {e : E
 
 variable [Preorder E]
 
-/-- The extended metric defined by `L` on the state space. This is deliberately not an
+/-- The extended metric defined by {lean}`L` on the state space. This is deliberately not an
 instance: its topology need not equal the inherited weak-star topology. -/
 @[instance_reducible]
 noncomputable def stateEMetricSpace : EMetricSpace (OrderUnit.stateSpace e) :=
   EMetricSpace.induced Subtype.val Subtype.val_injective L.weakDualEMetricSpace
 
-/-- Installing the state metric computes extended distance by `stateEDist`. -/
+/-- Installing the state metric computes extended distance by {name}`stateEDist`. -/
 @[simp]
 theorem edist_stateEMetricSpace (φ ψ : OrderUnit.stateSpace e) :
     @edist _ L.stateEMetricSpace.toEDist φ ψ = L.stateEDist φ ψ :=
@@ -80,8 +86,8 @@ theorem isCompact_stateSpace_inter_setOf_stateEDist_le (he : IsOrderUnitNorm e)
   exact (he.isCompact_stateSpace).inter_right
     ((L.isClosed_setOf_stateEDist_le r).preimage (continuous_id.prodMk continuous_const))
 
-/-- Under `IsOrderUnitNorm e`, convergence for the state distance implies weak-star convergence
-along any filter. -/
+/-- Under {lean}`IsOrderUnitNorm e`, convergence for the state distance implies weak-star
+convergence along any filter. -/
 theorem tendsto_of_stateEDist_tendsto_zero (he : IsOrderUnitNorm e) {ι : Type*} {l : Filter ι}
     {φ : ι → OrderUnit.stateSpace e} {ψ : OrderUnit.stateSpace e}
     (h : Tendsto (fun i => L.stateEDist (φ i) ψ) l (𝓝 0)) :
@@ -89,7 +95,7 @@ theorem tendsto_of_stateEDist_tendsto_zero (he : IsOrderUnitNorm e) {ι : Type*}
   tendsto_subtype_rng.2 <| L.tendsto_weakDual_of_stateEDist_tendsto_zero
     (.of_forall fun i => (he.norm_toStrongDual_of_mem_stateSpace (φ i).property).le) h
 
-/-- Under `IsOrderUnitNorm e`, the state metric topology is finer than the inherited
+/-- Under {lean}`IsOrderUnitNorm e`, the state metric topology is finer than the inherited
 weak-star topology. -/
 theorem stateEMetricSpace_toTopologicalSpace_le (he : IsOrderUnitNorm e) :
     L.stateEMetricSpace.toUniformSpace.toTopologicalSpace ≤

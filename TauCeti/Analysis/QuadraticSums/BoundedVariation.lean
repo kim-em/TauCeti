@@ -12,6 +12,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Bounded variation and quadratic increment sums
 
@@ -25,12 +27,12 @@ The metric-valued estimate uses only uniform continuity of one path, not continu
 bounded-variation path. On a compact interval, continuous paths are uniformly continuous.
 The real quadratic-sum comparison requires both paths to be uniformly continuous.
 
-The variation bound is Mathlib's `eVariationOn.sum_le_of_monotoneOn_Iic`, converted to real
+The variation bound is Mathlib's {name}`eVariationOn.sum_le_of_monotoneOn_Iic`, converted to real
 values only after finiteness has been established.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 
@@ -44,8 +46,8 @@ namespace BoundedVariationOn
 variable {α E F : Type*} [LinearOrder α] [PseudoMetricSpace E] [PseudoMetricSpace F]
   {f : α → E} {g : α → F} {s : Set α}
 
-/-- If every increment of `f` has size at most `ε`, the sum of the products of increment
-sizes is at most `ε` times the total variation of `g`. -/
+/-- If every increment of {lean}`f` has size at most {lean}`ε`, the sum of the products of increment
+sizes is at most {lean}`ε` times the total variation of {lean}`g`. -/
 theorem sum_dist_mul_dist_le (hg : BoundedVariationOn g s) {n : ℕ} {u : ℕ → α}
     (hu : MonotoneOn u (Iic n)) (hus : ∀ i ≤ n, u i ∈ s) {ε : ℝ} (hε : 0 ≤ ε)
     (hf : ∀ i < n, dist (f (u (i + 1))) (f (u i)) ≤ ε) :

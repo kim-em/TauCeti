@@ -9,42 +9,48 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.ProperSupport
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Evaluation
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.TruncatedParametrix
 import TauCeti.Algebra.BigOperators.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of parameter-dependent symbols at a spectral parameter
 
-A strongly parameter-dependent symbol `b((x, ξ), z)` (`TauCeti.ParameterSymbol`) is, at each
-spectral parameter `z`, the ordinary symbol `b(z) = TauCeti.ParameterSymbol.toSymbol b z`. The
-terms of the formal composition of two parameter-dependent symbols evaluate to the terms of the
-composition expansion of the ordinary symbols (`TauCeti.ParameterSymbol.toSymbol_sharpTerm`):
+A strongly parameter-dependent symbol $`b((x, \xi), z)` ({name}`TauCeti.ParameterSymbol`) is, at
+each spectral parameter $`z`, the ordinary symbol $`b(z) = \operatorname{toSymbol}(b, z)` (via
+{name}`TauCeti.ParameterSymbol.toSymbol`). The terms of the formal composition of two
+parameter-dependent symbols evaluate to the terms of the composition expansion of the ordinary
+symbols ({name}`TauCeti.ParameterSymbol.toSymbol_sharpTerm`):
 
-`(sharpTerm b a k)(z) = sharpTerm b(z) a(z) k`.
+$`(\operatorname{sharpTerm}(b, a, k))(z) = \operatorname{sharpTerm}(b(z), a(z), k)`.
 
-When `b(z)` is a polynomial of degree less than `N` in the frequency, as for the symbol
-`p(x, ξ) - z` of `P - z` with `P` a second-order differential operator and `N = 3` (such as
-`s - Δ - z`), the composition expansion of `b(z) # a(z)` is exact after `N` terms
-(`TauCeti.Symbol.sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero`). So the composition symbol at
-`z` is the value at `z` of the single parameter-dependent symbol `∑_{k < N} sharpTerm b a k` of
-order `m' + m` (`TauCeti.ParameterSymbol.sharp_toSymbol_eq_toSymbol_sum_sharpTerm`, and
-`TauCeti.ParameterSymbol.properSharp_toSymbol_eq_toSymbol_sum_sharpTerm` without compact support of
-`a(z)` when `b(z)` has finite propagation). Its estimates are therefore uniform in the spectral
-parameter, with `z` counting as two frequency orders, and no remainder of the expansion has to be
-estimated.
+When $`b(z)` is a polynomial of degree less than $`N` in the frequency, as for the symbol
+$`p(x, \xi) - z` of $`P - z` with $`P` a second-order differential operator and $`N = 3` (such as
+$`s - \Delta - z`), the composition expansion of $`b(z) \# a(z)` is exact after $`N` terms
+({name}`TauCeti.Symbol.sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero`). So the composition symbol
+at $`z` is the value at $`z` of the single parameter-dependent symbol
+$`\sum_{k < N} \operatorname{sharpTerm}(b, a, k)` of order $`m' + m`
+({forward}`TauCeti.ParameterSymbol.sharp_toSymbol_eq_toSymbol_sum_sharpTerm`, and
+{forward}`TauCeti.ParameterSymbol.properSharp_toSymbol_eq_toSymbol_sum_sharpTerm` without compact
+support of $`a(z)` when $`b(z)` has finite propagation). Its estimates are therefore uniform in the
+spectral parameter, with $`z` counting as two frequency orders, and no remainder of the expansion
+has to be estimated.
 
-For `a` elliptic with parameter and polynomial in the frequency, the sum of the first `J + 1`
-terms `bⱼ = a.rightInverseTerms ha j` of its formal right parametrix
-(`TauCeti.ParameterSymbol.rightParametrix`) therefore gives an exact right parametrix up to order
-`-(J + 1)`: `a(z) ∘ (∑_{j ≤ J} bⱼ(z)) = 1 + R(z)` for one parameter-dependent symbol `R` of order
-`-(J + 1)` (`TauCeti.ParameterSymbol.IsElliptic.exists_properSharp_rightParametrix_eq_id_add`). This
-is the symbol identity behind the comparison of the resolvent `(P - z)⁻¹` of a second-order
-elliptic differential operator `P` with the quantized parametrix, the first step of the contour
-construction of the complex powers of `P`.
+For $`a` elliptic with parameter and polynomial in the frequency, the sum of the first $`J + 1`
+terms $`b_j = \operatorname{rightInverseTerms}(a, ha, j)` of its formal right parametrix
+({name}`TauCeti.ParameterSymbol.rightParametrix`) therefore gives an exact right parametrix up to
+order $`-(J + 1)`: $`a(z) \circ (\sum_{j \le J} b_j(z)) = 1 + R(z)` for one parameter-dependent
+symbol $`R` of order $`-(J + 1)`
+({forward}`TauCeti.ParameterSymbol.IsElliptic.exists_properSharp_rightParametrix_eq_id_add`). This
+is the symbol identity behind the comparison of the resolvent $`(P - z)^{-1}` of a second-order
+elliptic differential operator $`P` with the quantized parametrix, the first step of the contour
+construction of the complex powers of $`P`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
-  (2001), Chapter II, §9 (the parametrix of `A - λ` for a differential operator `A`).
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
+  (2001), Chapter II, §9 (the parametrix of $`A - \lambda` for a differential operator $`A`).
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -65,10 +71,10 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W U : Type*} [NormedAddC
 variable [CompleteSpace W] [CompleteSpace U] {b : ParameterSymbol n Λ W U m'}
   {a : ParameterSymbol n Λ V W m} {z : ℂ} {N : ℕ}
 
-/-- **Exact composition at a spectral parameter.** If the symbol `b(z)` is a polynomial of degree
-less than `N` in the frequency, then for `a(z)` with compact spatial support the composition symbol
-`b(z) # a(z)` is the value at `z` of the parameter-dependent symbol `∑_{k < N} sharpTerm b a k` of
-order `m' + m`. -/
+/-- *Exact composition at a spectral parameter.* If the symbol $`b(z)` is a polynomial of degree
+less than {lean}`N` in the frequency, then for $`a(z)` with compact spatial support the composition
+symbol $`b(z) \# a(z)` is the value at {lean}`z` of the parameter-dependent symbol
+$`\sum_{k < N} \operatorname{sharpTerm}(b, a, k)` of order $`m' + m`. -/
 theorem sharp_toSymbol_eq_toSymbol_sum_sharpTerm
     (hb : ∀ β : List (Fin n), β.length = N → ∀ x ξ,
       mixedDeriv [] β (b.toSymbol z).coefficient x ξ = 0)
@@ -78,10 +84,11 @@ theorem sharp_toSymbol_eq_toSymbol_sum_sharpTerm
         z := by
   simp [Symbol.sharp_eq_sum_sharpTerm_of_mixedDeriv_nil_eq_zero hb ha]
 
-/-- **Exact composition at a spectral parameter, with a properly supported left factor.** If the
-symbol `b(z)` is a polynomial of degree less than `N` in the frequency and has finite propagation,
-then the composition symbol of `b(z)` and `a(z)` is the value at `z` of the parameter-dependent
-symbol `∑_{k < N} sharpTerm b a k` of order `m' + m`, with no support condition on `a(z)`. -/
+/-- *Exact composition at a spectral parameter, with a properly supported left factor.* If the
+symbol $`b(z)` is a polynomial of degree less than {lean}`N` in the frequency and has finite
+propagation, then the composition symbol of $`b(z)` and $`a(z)` is the value at {lean}`z` of the
+parameter-dependent symbol $`\sum_{k < N} \operatorname{sharpTerm}(b, a, k)` of order $`m' + m`,
+with no support condition on $`a(z)`. -/
 theorem properSharp_toSymbol_eq_toSymbol_sum_sharpTerm [CompleteSpace V] {ε : ℝ}
     (hb : ∀ β : List (Fin n), β.length = N → ∀ x ξ,
       mixedDeriv [] β (b.toSymbol z).coefficient x ξ = 0)
@@ -93,9 +100,9 @@ theorem properSharp_toSymbol_eq_toSymbol_sum_sharpTerm [CompleteSpace V] {ε : �
 
 /-! ### The right parametrix of a differential operator with parameter -/
 
-/-- The bookkeeping of the right parametrix: if the terms `T j k` with `j + k = M` sum to `e` for
-`M = 0` and to `0` otherwise, and `T j k = 0` for `k ≥ N`, then summing `T j k` over `j ≤ J` and
-`k < N` gives `e` plus the terms with `j + k > J`. -/
+/-- The bookkeeping of the right parametrix: if the terms $`T(j, k)` with $`j + k = M` sum to
+{lean}`e` for $`M = 0` and to $`0` otherwise, and $`T(j, k) = 0` for $`k \ge N`, then summing
+$`T(j, k)` over $`j \le J` and $`k < N` gives {lean}`e` plus the terms with $`j + k > J`. -/
 private theorem sum_sum_eq_add_sum_sum {X : Type*} [AddCommGroup X] (T : ℕ → ℕ → X) (e : X)
     {N : ℕ} (hA : ∀ M, ∑ j ∈ range (M + 1), T j (M - j) = if M = 0 then e else 0)
     (hB : ∀ j k, N ≤ k → T j k = 0) (J : ℕ) :
@@ -127,20 +134,20 @@ private theorem sum_sum_eq_add_sum_sum {X : Type*} [AddCommGroup X] (T : ℕ →
 
 variable [CompleteSpace V] {a : ParameterSymbol n Λ V W m}
 
-/-- **The exact right parametrix with parameter.** Let `a` be elliptic with parameter, with
-`a(z)` a polynomial of degree less than `N` in the frequency at every spectral parameter `z ∈ Λ`,
-as for the symbol of `P - z` with `P` a second-order differential operator and `N = 3`: since `z`
-counts as two frequency orders, `P - z` is elliptic with parameter only for `P` of order `2`. Let
-`Q_J = ∑_{j ≤ J} bⱼ = a.rightParametrix ha (J + 1)` be the sum of the first `J + 1` terms
-`bⱼ = a.rightInverseTerms ha j` of its right parametrix. Then there is a parameter-dependent
-symbol `R` of order `-(J + 1)` with
+/-- *The exact right parametrix with parameter.* Let {lean}`a` be elliptic with parameter, with
+$`a(z)` a polynomial of degree less than {lean}`N` in the frequency at every spectral parameter
+$`z \in \Lambda`, as for the symbol of $`P - z` with $`P` a second-order differential operator and
+$`N = 3`: since $`z` counts as two frequency orders, $`P - z` is elliptic with parameter only for
+$`P` of order $`2`. Let $`Q_J = \sum_{j \le J} b_j` = {lean}`a.rightParametrix ha (J + 1)` be the
+sum of the first $`J + 1` terms $`b_j = \operatorname{rightInverseTerms}(a, ha, j)` of its right
+parametrix. Then there is a parameter-dependent symbol $`R` of order $`-(J + 1)` with
 
-`a(z) ∘ Q_J(z) = 1 + R(z)`
+$`a(z) \circ Q_J(z) = 1 + R(z)`
 
-exactly, as composition symbols at every `z ∈ Λ` at which `a(z)` has finite propagation. The
-estimates of `R` are uniform in the spectral parameter: as a symbol of order `0`, `R(z)` has
-seminorms `O((1 + ‖z‖ ^ (1 / 2)) ^ (-(J + 1)))` on `Λ`
-(`TauCeti.ParameterSymbol.exists_seminorm_inclusion_toSymbol_le`). -/
+exactly, as composition symbols at every $`z \in \Lambda` at which $`a(z)` has finite propagation.
+The estimates of $`R` are uniform in the spectral parameter: as a symbol of order $`0`, $`R(z)` has
+seminorms $`O((1 + \|z\|^{1 / 2})^{-(J + 1)})` on {lean}`Λ`
+({name}`TauCeti.ParameterSymbol.exists_seminorm_inclusion_toSymbol_le`). -/
 theorem IsElliptic.exists_properSharp_rightParametrix_eq_id_add
     (ha : a.IsElliptic) (hpoly : ∀ z ∈ Λ, ∀ β : List (Fin n), β.length = N → ∀ x ξ,
       mixedDeriv [] β (a.toSymbol z).coefficient x ξ = 0) (J : ℕ) :

@@ -11,61 +11,75 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left symbol of a right quantization
 
-The right quantization of a coefficient `c(y, ξ)` depending on the input variable `y` is
-`(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) c(y, ξ) u(y) dy dξ`. Formal adjoints of left (Kohn–Nirenberg)
-quantizations are of this form, so to stay in the calculus one rewrites a right quantization as a
-left one. For a symbol `c` of order `m` with compact spatial support this file constructs the left
-symbol
+The right quantization of a coefficient $`c(y, \xi)` depending on the input variable $`y` is
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) c(y, \xi) u(y) \, dy \, d\xi`. Formal adjoints
+of left (Kohn–Nirenberg) quantizations are of this form, so to stay in the calculus one rewrites a
+right quantization as a left one. For a symbol $`c` of order $`m` with compact spatial support this
+file constructs the left symbol
 
-`b(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + 2πθ) dθ`,
+$`b(x, \xi) = \int \exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + 2\pi\theta) \, d\theta`,
 
-where `ĉ(θ, ξ)` is Mathlib's Fourier transform of the position slice `z ↦ c(z, ξ)`, and proves
-that it is a symbol of order `m` whose quantization is the right quantization of `c`.
+where $`\hat{c}(\theta, \xi)` is Mathlib's Fourier transform of the position slice
+$`z \mapsto c(z, \xi)`, and proves that it is a symbol of order $`m` whose quantization is the right
+quantization of $`c`.
 
 ## Main declarations
 
-* `TauCeti.Symbol.ofRight`: the left symbol `b` of the right quantization of `c`, a symbol of
-  order `m` with estimates uniform in the position (`TauCeti.Symbol.isUniform_ofRight`), whose
-  position and frequency derivatives are the left symbols of the derivatives of `c`
-  (`TauCeti.Symbol.spatialDeriv_ofRight`, `TauCeti.Symbol.frequencyDeriv_ofRight`).
-* `TauCeti.Symbol.quantizeSchwartzValue_ofRight`: `Op(b) v (x)` is the right quantization
-  `∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ c(y, 2πζ) v(y)) (ζ) dζ` of `c`; as operators on Schwartz space,
-  `TauCeti.Symbol.quantizeRightUniformCLM_eq_quantizeUniformCLM_ofRight`.
-* `TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_fourier_slice_add_smul_le`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.integrable_fourierChar_smul_fourier_slice_add_smul`:
-  the decay `‖ĉ(θ, ξ + sθ)‖ ≤ C ⟨ξ⟩ ^ m (1 + ‖θ‖) ^ (-(n + 1))` of the shifted Fourier slices and
-  the resulting integrability of `exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + sθ)` in `θ`, for every real `s`.
+* {forward}`TauCeti.Symbol.ofRight`: the left symbol $`b` of the right quantization of $`c`, a
+  symbol of order $`m` with estimates uniform in the position
+  ({forward}`TauCeti.Symbol.isUniform_ofRight`), whose position and frequency derivatives are the
+  left symbols of the derivatives of $`c` ({forward}`TauCeti.Symbol.spatialDeriv_ofRight`,
+  {forward}`TauCeti.Symbol.frequencyDeriv_ofRight`).
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_ofRight`: $`\operatorname{Op}(b)(v)(x)` is the
+  right quantization
+  $`\int \exp(2\pi i \langle \zeta, x\rangle) \mathcal{F}(y \mapsto c(y, 2\pi\zeta) v(y))(\zeta) \, d\zeta`
+  of $`c`; as operators on Schwartz space,
+  {forward}`TauCeti.Symbol.quantizeRightUniformCLM_eq_quantizeUniformCLM_ofRight`.
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_fourier_slice_add_smul_le`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.integrable_fourierChar_smul_fourier_slice_add_smul`:
+  the decay
+  $`\|\hat{c}(\theta, \xi + s\theta)\| \le C \langle\xi\rangle^m (1 + \|\theta\|)^{-(n + 1)}` of the
+  shifted Fourier slices and the resulting integrability of
+  $`\exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + s\theta)` in $`\theta`, for every
+  real $`s`.
 
 ## The estimates
 
-Since `c` has compact spatial support, `ĉ(θ, ξ)` decays faster than every power of `θ`, with
-`‖ĉ(θ, ξ)‖ ≤ C_N (1 + ‖θ‖) ^ (-N) ⟨ξ⟩ ^ m`
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le`). Peetre's
-inequality `⟨ξ + 2πθ⟩ ^ m ≤ 2 ^ (|m| / 2) ⟨ξ⟩ ^ m ⟨2πθ⟩ ^ |m|` then bounds the integrand of `b`
-by `C ⟨ξ⟩ ^ m (1 + ‖θ‖) ^ (-(n + 1))`, which is integrable in `θ`. The derivative `2πi θⱼ` of the
-phase in `x_j` is the Fourier multiplier of `∂_{x_j} c`
-(`TauCeti.Symbol.HasCompactSpatialSupport.fourier_spatialDeriv_slice`), and `ĉ` is differentiated
-in `ξ` under the position integral
-(`TauCeti.Symbol.HasCompactSpatialSupport.coordinateDeriv_fourier_slice`). So every derivative of
-the integrand, and after differentiating under the integral sign every derivative of `b`, is the
-left symbol of the corresponding derivative of `c`, and the estimates of all mixed derivatives
+Since $`c` has compact spatial support, $`\hat{c}(\theta, \xi)` decays faster than every power of
+$`\theta`, with $`\|\hat{c}(\theta, \xi)\| \le C_N (1 + \|\theta\|)^{-N} \langle\xi\rangle^m`
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_le`).
+Peetre's inequality
+$`\langle\xi + 2\pi\theta\rangle^m \le 2^{|m| / 2} \langle\xi\rangle^m \langle 2\pi\theta\rangle^{|m|}`
+then bounds the integrand of $`b` by $`C \langle\xi\rangle^m (1 + \|\theta\|)^{-(n + 1)}`, which is
+integrable in $`\theta`. The derivative $`2\pi i \theta_j` of the phase in $`x_j` is the Fourier
+multiplier of $`\partial_{x_j} c`
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_spatialDeriv_slice`), and $`\hat{c}` is
+differentiated in $`\xi` under the position integral
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.coordinateDeriv_fourier_slice`). So every derivative
+of the integrand, and after differentiating under the integral sign every derivative of $`b`, is the
+left symbol of the corresponding derivative of $`c`, and the estimates of all mixed derivatives
 follow from the bound above by induction.
 
 ## Implementation notes
 
-Integrals of the derivatives are linear maps on `ℝⁿ × ℝⁿ` with values in `V →L[ℂ] W`. On this
-concrete space the `PseudoMetrizableSpace` instance search behind `AEStronglyMeasurable` exceeds
-the typeclass heartbeat limit, so the lemmas that need it are stated for an abstract complex normed
-space `F` and only then applied to `F = V →L[ℂ] W`.
+Integrals of the derivatives are linear maps on $`\mathbb{R}^n \times \mathbb{R}^n` with values in
+the continuous $`\mathbb{C}`-linear maps from $`V` to $`W`. On this concrete space the
+{name}`TopologicalSpace.PseudoMetrizableSpace` instance search behind
+{name}`MeasureTheory.AEStronglyMeasurable` exceeds the typeclass heartbeat limit, so the lemmas that
+need it are stated for an abstract complex normed space $`F` and only then applied to
+$`F = V \to_{L[\mathbb{C}]} W`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.3).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.3).
 -/
 
 public section
@@ -88,21 +102,24 @@ section Right
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- The integrand `exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + 2πθ)` of the left symbol of the right quantization of
-`c`, where `ĉ(θ, ξ)` is the Fourier transform of the position slice `z ↦ c(z, ξ)`. -/
+/-- The integrand $`\exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + 2\pi\theta)` of the
+left symbol of the right quantization of {lean}`c`, where $`\hat{c}(\theta, \xi)` is the Fourier
+transform of the position slice $`z \mapsto c(z, \xi)`. -/
 private def rightIntegrand (c : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (p : CoordinateSpace n × CoordinateSpace n) (θ : CoordinateSpace n) : V →L[ℂ] W :=
   (𝐞 ⟪θ, p.1⟫ : ℂ) • 𝓕 (fun z ↦ c (z, p.2 + (2 * π) • θ)) θ
 
-/-- The left symbol `∫ exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + 2πθ) dθ` of the right quantization of `c`. -/
+/-- The left symbol
+$`\int \exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + 2\pi\theta) \, d\theta` of the
+right quantization of {lean}`c`. -/
 private def rightCoeff (c : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (p : CoordinateSpace n × CoordinateSpace n) : V →L[ℂ] W :=
   ∫ θ, rightIntegrand c p θ
 
 variable {c : Symbol n V W m}
 
-/-- The Fourier transform `ĉ(θ, ξ)` of the position slices of a symbol with compact spatial support
-decays faster than `(1 + ‖θ‖) ^ (-(n + 1 + |m|))`. -/
+/-- The Fourier transform $`\hat{c}(\theta, \xi)` of the position slices of a symbol with compact
+spatial support decays faster than $`(1 + \|\theta\|)^{-(n + 1 + |m|)}`. -/
 private theorem HasCompactSpatialSupport.exists_norm_fourier_le (hc : c.HasCompactSpatialSupport) :
     ∃ C, 0 ≤ C ∧ ∀ θ ξ : CoordinateSpace n, ‖𝓕 (fun z ↦ c.coefficient (z, ξ)) θ‖ ≤
       C * (1 + ‖θ‖) ^ (-((n : ℝ) + 1 + |m|)) * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
@@ -124,7 +141,8 @@ private theorem HasCompactSpatialSupport.exists_norm_fourier_le (hc : c.HasCompa
         mul_le_mul_of_nonneg_left (hC θ ξ) (by positivity)
     _ = C * (1 + ‖θ‖) ^ (-((n : ℝ) + 1 + |m|)) * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by ring
 
-/-- The weight `⟨θ⟩ ^ |m|` lost to Peetre's inequality is absorbed by the decay of `ĉ`. -/
+/-- The weight $`\langle\theta\rangle^{|m|}` lost to Peetre's inequality is absorbed by the decay of
+$`\hat{c}`. -/
 private theorem weight_mul_decay_le (θ : CoordinateSpace n) :
     (1 + ‖θ‖ ^ 2) ^ (|m| / 2) * (1 + ‖θ‖) ^ (-((n : ℝ) + 1 + |m|)) ≤
       (1 + ‖θ‖) ^ (-((n : ℝ) + 1)) := by
@@ -136,9 +154,11 @@ private theorem weight_mul_decay_le (θ : CoordinateSpace n) :
   gcongr
   exact one_add_norm_sq_rpow_le_one_add_norm_rpow θ (abs_nonneg m)
 
-/-- **Decay of the shifted Fourier slices.** For a symbol `c` of order `m` with compact spatial
-support and a real `s`, `‖ĉ(θ, ξ + sθ)‖ ≤ C ⟨ξ⟩ ^ m (1 + ‖θ‖) ^ (-(n + 1))`: the decay of `ĉ` in
-its first variable absorbs the growth `⟨sθ⟩ ^ |m|` of Peetre's inequality in the shift. -/
+/-- *Decay of the shifted Fourier slices.* For a symbol {lean}`c` of order {lean}`m` with compact
+spatial support and a real {lean}`s`,
+$`\|\hat{c}(\theta, \xi + s\theta)\| \le C \langle\xi\rangle^m (1 + \|\theta\|)^{-(n + 1)}`: the
+decay of $`\hat{c}` in its first variable absorbs the growth $`\langle s\theta\rangle^{|m|}` of
+Peetre's inequality in the shift. -/
 theorem HasCompactSpatialSupport.exists_norm_fourier_slice_add_smul_le
     (hc : c.HasCompactSpatialSupport) (s : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ θ ξ : CoordinateSpace n, ‖𝓕 (fun z ↦ c.coefficient (z, ξ + s • θ)) θ‖ ≤
@@ -168,8 +188,8 @@ theorem HasCompactSpatialSupport.exists_norm_fourier_slice_add_smul_le
         gcongr
         exact weight_mul_decay_le θ
 
-/-- The shifted integrand `exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + sθ)` is integrable in `θ`, for every real
-`s`. -/
+/-- The shifted integrand $`\exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + s\theta)` is
+integrable in $`\theta`, for every real {lean}`s`. -/
 theorem HasCompactSpatialSupport.integrable_fourierChar_smul_fourier_slice_add_smul
     (hc : c.HasCompactSpatialSupport) (s : ℝ) (x ξ : CoordinateSpace n) :
     Integrable fun θ : CoordinateSpace n ↦
@@ -183,9 +203,9 @@ theorem HasCompactSpatialSupport.integrable_fourierChar_smul_fourier_slice_add_s
       h₂).aestronglyMeasurable
     (.of_forall fun θ ↦ by rw [norm_smul, Circle.norm_coe, one_mul]; exact hC θ ξ)
 
-/-- **The integrand decays in `θ`.**
-`‖exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + 2πθ)‖ ≤ C ⟨ξ⟩ ^ m (1 + ‖θ‖) ^ (-(n + 1))`, uniformly in the position
-`x`. -/
+/-- *The integrand decays in $`\theta`.*
+$`\|\exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + 2\pi\theta)\| \le C \langle\xi\rangle^m (1 + \|\theta\|)^{-(n + 1)}`,
+uniformly in the position $`x`. -/
 private theorem HasCompactSpatialSupport.exists_norm_rightIntegrand_le
     (hc : c.HasCompactSpatialSupport) :
     ∃ C, 0 ≤ C ∧ ∀ p θ, ‖rightIntegrand c.coefficient p θ‖ ≤
@@ -195,7 +215,7 @@ private theorem HasCompactSpatialSupport.exists_norm_rightIntegrand_le
   rw [rightIntegrand, norm_smul, Circle.norm_coe, one_mul]
   exact hC θ p.2
 
-/-- The integrand is jointly continuous in the point and the frequency `θ`. -/
+/-- The integrand is jointly continuous in the point and the frequency $`\theta`. -/
 private theorem HasCompactSpatialSupport.continuous_rightIntegrand
     (hc : c.HasCompactSpatialSupport) :
     Continuous fun q : (CoordinateSpace n × CoordinateSpace n) × CoordinateSpace n ↦
@@ -208,13 +228,15 @@ private theorem HasCompactSpatialSupport.continuous_rightIntegrand
   simp only [Function.comp_def] at h₂
   exact h₁.smul h₂
 
-/-- The integrand is integrable in `θ`. -/
+/-- The integrand is integrable in $`\theta`. -/
 private theorem HasCompactSpatialSupport.integrable_rightIntegrand
     (hc : c.HasCompactSpatialSupport) (p : CoordinateSpace n × CoordinateSpace n) :
     Integrable (rightIntegrand c.coefficient p) :=
   hc.integrable_fourierChar_smul_fourier_slice_add_smul (2 * π) p.1 p.2
 
-/-- **The symbol bound.** `‖∫ exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + 2πθ) dθ‖ ≤ C ⟨ξ⟩ ^ m`, uniformly in `x`. -/
+/-- *The symbol bound.*
+$`\left\|\int \exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + 2\pi\theta) \, d\theta\right\| \le C \langle\xi\rangle^m`,
+uniformly in $`x`. -/
 private theorem HasCompactSpatialSupport.exists_norm_rightCoeff_le
     (hc : c.HasCompactSpatialSupport) :
     ∃ C, 0 ≤ C ∧ ∀ p, ‖rightCoeff c.coefficient p‖ ≤ C * (1 + ‖p.2‖ ^ 2) ^ (m / 2) := by
@@ -239,9 +261,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
 
 /-- A continuous family of linear maps is a.e. strongly measurable.
 
-This instance of `Continuous.aestronglyMeasurable` is stated over an abstract codomain `F`:
-applied directly to the concrete codomain `_ →L[ℝ] V →L[ℂ] W` below, the search for its
-`PseudoMetrizableSpace` instance exceeds the default typeclass heartbeat limit. -/
+This instance of {name}`Continuous.aestronglyMeasurable` is stated over an abstract codomain
+{lean}`F`: applied directly to the concrete codomain continuous $`\mathbb{R}`-linear maps into the
+continuous $`\mathbb{C}`-linear maps from $`V` to $`W` below, the search for its
+{name}`TopologicalSpace.PseudoMetrizableSpace` instance exceeds the default typeclass heartbeat
+limit. -/
 private theorem aestronglyMeasurable_of_continuous_clm {H : Type*} [NormedAddCommGroup H]
     [NormedSpace ℝ H] {φ : CoordinateSpace n → H →L[ℝ] F} (hφ : Continuous φ) :
     AEStronglyMeasurable φ :=
@@ -256,13 +280,14 @@ section Smooth
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {c : Symbol n V W m}
 
-/-- The derivative in the point `p` of the integrand. -/
+/-- The derivative in the point {lean}`p` of the integrand. -/
 private def rightDeriv (c : Symbol n V W m) (p : CoordinateSpace n × CoordinateSpace n)
     (θ : CoordinateSpace n) : CoordinateSpace n × CoordinateSpace n →L[ℝ] V →L[ℂ] W :=
   fderiv ℝ (fun p ↦ rightIntegrand c.coefficient p θ) p
 
-/-- The integrand is differentiable in the point `(x, ξ)`: the phase `exp(2πi ⟪θ, x⟫)` is smooth,
-and the Fourier slice `ĉ(θ, ξ + 2πθ)` is differentiable in `ξ`. -/
+/-- The integrand is differentiable in the point $`(x, \xi)`: the phase
+$`\exp(2\pi i \langle \theta, x\rangle)` is smooth, and the Fourier slice
+$`\hat{c}(\theta, \xi + 2\pi\theta)` is differentiable in $`\xi`. -/
 private theorem HasCompactSpatialSupport.differentiableAt_rightIntegrand
     (hc : c.HasCompactSpatialSupport) (θ : CoordinateSpace n)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -278,8 +303,8 @@ private theorem HasCompactSpatialSupport.differentiableAt_rightIntegrand
   exact he.differentiableAt.smul hF
 
 /-- A position derivative of the integrand is the integrand of the position derivative: the
-derivative `2πi θⱼ` of the phase is the Fourier multiplier of `∂_{x_j}`
-(`TauCeti.Symbol.HasCompactSpatialSupport.fourier_spatialDeriv_slice`). -/
+derivative $`2\pi i \theta_j` of the phase is the Fourier multiplier of $`\partial_{x_j}`
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_spatialDeriv_slice`). -/
 private theorem HasCompactSpatialSupport.coordinateDeriv_fst_rightIntegrand
     (hc : c.HasCompactSpatialSupport) (j : Fin n) (x ξ θ : CoordinateSpace n) :
     coordinateDeriv [j] (fun x ↦ rightIntegrand c.coefficient (x, ξ) θ) x =
@@ -296,7 +321,7 @@ private theorem HasCompactSpatialSupport.coordinateDeriv_fst_rightIntegrand
   ring
 
 /-- A frequency derivative of the integrand is the integrand of the frequency derivative
-(`TauCeti.Symbol.HasCompactSpatialSupport.coordinateDeriv_fourier_slice`). -/
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.coordinateDeriv_fourier_slice`). -/
 private theorem HasCompactSpatialSupport.coordinateDeriv_snd_rightIntegrand
     (hc : c.HasCompactSpatialSupport) (j : Fin n) (x ξ θ : CoordinateSpace n) :
     coordinateDeriv [j] (fun ξ ↦ rightIntegrand c.coefficient (x, ξ) θ) ξ =
@@ -310,8 +335,8 @@ private theorem HasCompactSpatialSupport.coordinateDeriv_snd_rightIntegrand
     coordinateDeriv_cons, coordinateDeriv_nil, hF.fderiv]
   simp
 
-/-- The derivative of the integrand in the direction `v`, through the integrands of the first-order
-derivatives of the symbol. -/
+/-- The derivative of the integrand in the direction {lean}`v`, through the integrands of the
+first-order derivatives of the symbol. -/
 private theorem HasCompactSpatialSupport.rightDeriv_apply (hc : c.HasCompactSpatialSupport)
     (p : CoordinateSpace n × CoordinateSpace n) (θ : CoordinateSpace n)
     (v : CoordinateSpace n × CoordinateSpace n) :
@@ -320,7 +345,8 @@ private theorem HasCompactSpatialSupport.rightDeriv_apply (hc : c.HasCompactSpat
   rw [rightDeriv, fderiv_apply_eq_sum_coordinateDeriv (hc.differentiableAt_rightIntegrand θ p)]
   simp only [hc.coordinateDeriv_fst_rightIntegrand, hc.coordinateDeriv_snd_rightIntegrand]
 
-/-- Near a point `p₀`, the integrand is bounded by a multiple of `(1 + ‖θ‖) ^ (-(n + 1))`. -/
+/-- Near a point {lean}`p₀`, the integrand is bounded by a multiple of
+$`(1 + \|\theta\|)^{-(n + 1)}`. -/
 private theorem HasCompactSpatialSupport.exists_norm_rightIntegrand_le_of_mem_ball
     (hc : c.HasCompactSpatialSupport) (p₀ : CoordinateSpace n × CoordinateSpace n) :
     ∃ B, 0 ≤ B ∧ ∀ p ∈ Metric.ball p₀ 1, ∀ θ,
@@ -338,8 +364,8 @@ private theorem HasCompactSpatialSupport.exists_norm_rightIntegrand_le_of_mem_ba
     exact h.trans (le_max_left _ _)
   gcongr
 
-/-- Near a point `p₀`, the derivative of the integrand is bounded by a multiple of
-`(1 + ‖θ‖) ^ (-(n + 1))`. -/
+/-- Near a point {lean}`p₀`, the derivative of the integrand is bounded by a multiple of
+$`(1 + \|\theta\|)^{-(n + 1)}`. -/
 private theorem HasCompactSpatialSupport.exists_norm_rightDeriv_le
     (hc : c.HasCompactSpatialSupport) (p₀ : CoordinateSpace n × CoordinateSpace n) :
     ∃ B, 0 ≤ B ∧ ∀ p ∈ Metric.ball p₀ 1, ∀ θ,
@@ -355,7 +381,7 @@ private theorem HasCompactSpatialSupport.exists_norm_rightDeriv_le
   · exact hBx j p hp θ
   · exact hBξ j p hp θ
 
-/-- The derivative of the integrand is continuous in `θ`. -/
+/-- The derivative of the integrand is continuous in $`\theta`. -/
 private theorem HasCompactSpatialSupport.continuous_rightDeriv (hc : c.HasCompactSpatialSupport)
     (p : CoordinateSpace n × CoordinateSpace n) : Continuous (rightDeriv c p) := by
   refine continuous_clm_apply.2 fun v ↦ ?_
@@ -366,7 +392,7 @@ private theorem HasCompactSpatialSupport.continuous_rightDeriv (hc : c.HasCompac
   · exact ((hc.frequencyDeriv j).continuous_rightIntegrand.comp
       (by fun_prop : Continuous fun θ : CoordinateSpace n ↦ (p, θ))).const_smul (v.2 j)
 
-/-- **Differentiation under the frequency integral.** -/
+/-- *Differentiation under the frequency integral.* -/
 private theorem HasCompactSpatialSupport.hasFDerivAt_rightCoeff (hc : c.HasCompactSpatialSupport)
     (p₀ : CoordinateSpace n × CoordinateSpace n) :
     HasFDerivAt (rightCoeff c.coefficient) (∫ θ, rightDeriv c p₀ θ) p₀ := by
@@ -378,8 +404,8 @@ private theorem HasCompactSpatialSupport.hasFDerivAt_rightCoeff (hc : c.HasCompa
     (.of_forall fun θ p hp ↦ hB p hp θ) (integrable_one_add_norm_rpow_neg_add_one.const_mul B)
     (.of_forall fun θ p _ ↦ (hc.differentiableAt_rightIntegrand θ p).hasFDerivAt)
 
-/-- The derivative of the left symbol in the direction `v`, through the left symbols of the
-first-order derivatives of `c`. -/
+/-- The derivative of the left symbol in the direction {lean}`v`, through the left symbols of the
+first-order derivatives of {lean}`c`. -/
 private theorem HasCompactSpatialSupport.fderiv_rightCoeff_apply (hc : c.HasCompactSpatialSupport)
     (p v : CoordinateSpace n × CoordinateSpace n) :
     fderiv ℝ (rightCoeff c.coefficient) p v =
@@ -401,7 +427,7 @@ private theorem HasCompactSpatialSupport.fderiv_rightCoeff_apply (hc : c.HasComp
     integral_finsetSum _ fun j _ ↦ hx j, integral_finsetSum _ fun j _ ↦ hξ j]
   simp_rw [integral_smul, rightCoeff]
 
-/-- The left symbol is `C^k` for every `k`. -/
+/-- The left symbol is $`C^k` for every {lean}`k`. -/
 private theorem HasCompactSpatialSupport.contDiff_rightCoeff (k : ℕ) :
     ∀ {m : ℝ} {c : Symbol n V W m}, c.HasCompactSpatialSupport →
       ContDiff ℝ k (rightCoeff c.coefficient) := by
@@ -446,7 +472,7 @@ private theorem HasCompactSpatialSupport.coordinateDeriv_fst_rightCoeff
     PiLp.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 /-- Iterated frequency derivatives of the left symbol are left symbols of iterated frequency
-derivatives of `c`. -/
+derivatives of {lean}`c`. -/
 private theorem HasCompactSpatialSupport.exists_coordinateDeriv_snd_rightCoeff
     (hc : c.HasCompactSpatialSupport) (β : List (Fin n)) :
     ∃ c' : Symbol n V W (m - β.length), c'.HasCompactSpatialSupport ∧ ∀ x ξ,
@@ -465,7 +491,7 @@ private theorem HasCompactSpatialSupport.exists_coordinateDeriv_snd_rightCoeff
       ← hc'.coordinateDeriv_snd_rightCoeff j x ξ, coordinateDeriv_cons, coordinateDeriv_nil]
 
 /-- Iterated position derivatives of the left symbol are left symbols of iterated position
-derivatives of `c`. -/
+derivatives of {lean}`c`. -/
 private theorem HasCompactSpatialSupport.exists_coordinateDeriv_fst_rightCoeff
     (α : List (Fin n)) : ∀ {m : ℝ} {c : Symbol n V W m}, c.HasCompactSpatialSupport →
       ∃ c' : Symbol n V W m, c'.HasCompactSpatialSupport ∧ ∀ x ξ,
@@ -483,7 +509,7 @@ private theorem HasCompactSpatialSupport.exists_coordinateDeriv_fst_rightCoeff
       coordinateDeriv_nil]
 
 /-- Every mixed derivative of the left symbol is the left symbol of a symbol of order
-`m - |β|` with compact spatial support. -/
+$`m - |\beta|` with compact spatial support. -/
 private theorem HasCompactSpatialSupport.exists_mixedDeriv_rightCoeff
     (hc : c.HasCompactSpatialSupport) (α β : List (Fin n)) :
     ∃ c' : Symbol n V W (m - β.length), c'.HasCompactSpatialSupport ∧ ∀ x ξ,
@@ -495,8 +521,8 @@ private theorem HasCompactSpatialSupport.exists_mixedDeriv_rightCoeff
       fun y ↦ rightCoeff c₁.coefficient (y, ξ) := funext fun y ↦ h₁ y ξ
   rw [mixedDeriv_def, hβ, h₂]
 
-/-- The mixed derivatives of the left symbol satisfy the estimates of order `m`, uniformly in the
-position. -/
+/-- The mixed derivatives of the left symbol satisfy the estimates of order {lean}`m`, uniformly in
+the position. -/
 private theorem HasCompactSpatialSupport.exists_norm_mixedDeriv_rightCoeff_le
     (hc : c.HasCompactSpatialSupport) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ x ξ, ‖mixedDeriv α β (rightCoeff c.coefficient) x ξ‖ ≤
@@ -514,14 +540,15 @@ section OfRight
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {c : Symbol n V W m}
 
-/-- **The left symbol of the right quantization.** For a symbol `c` of order `m` with compact
-spatial support, the symbol
-`b(x, ξ) = ∫ exp(2πi ⟪θ, x⟫) ĉ(θ, ξ + 2πθ) dθ`, where `ĉ(θ, ξ)` is the Fourier transform of the
-position slice `z ↦ c(z, ξ)`. Its left quantization is the right quantization
-`(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) c(y, ξ) u(y) dy dξ` of `c`
-(`TauCeti.Symbol.quantizeSchwartzValue_ofRight`). It is again a symbol of order `m`, with
-estimates uniform in the position (`TauCeti.Symbol.isUniform_ofRight`), but in general it does not
-have compact spatial support. -/
+/-- *The left symbol of the right quantization.* For a symbol {lean}`c` of order {lean}`m` with
+compact spatial support, the symbol
+$`b(x, \xi) = \int \exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, \xi + 2\pi\theta) \, d\theta`,
+where $`\hat{c}(\theta, \xi)` is the Fourier transform of the position slice $`z \mapsto c(z, \xi)`.
+Its left quantization is the right quantization
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) c(y, \xi) u(y) \, dy \, d\xi` of {lean}`c`
+({forward}`TauCeti.Symbol.quantizeSchwartzValue_ofRight`). It is again a symbol of order {lean}`m`,
+with estimates uniform in the position ({forward}`TauCeti.Symbol.isUniform_ofRight`), but in general
+it does not have compact spatial support. -/
 def ofRight (c : Symbol n V W m) (hc : c.HasCompactSpatialSupport) : Symbol n V W m where
   coefficient := rightCoeff c.coefficient
   contDiff_coefficient := contDiff_infty.2 fun k ↦ hc.contDiff_rightCoeff k
@@ -535,7 +562,7 @@ theorem coefficient_ofRight (hc : c.HasCompactSpatialSupport) (x ξ : Coordinate
       ∫ θ, (𝐞 ⟪θ, x⟫ : ℂ) • 𝓕 (fun z ↦ c.coefficient (z, ξ + (2 * π) • θ)) θ :=
   (rfl)
 
-/-- The coefficient of `ofRight` is the private integral `rightCoeff` of this file. -/
+/-- The coefficient of {name}`ofRight` is the private integral {name}`rightCoeff` of this file. -/
 private theorem coefficient_ofRight_eq_rightCoeff (hc : c.HasCompactSpatialSupport) :
     (c.ofRight hc).coefficient = rightCoeff c.coefficient :=
   (rfl)
@@ -570,11 +597,13 @@ section Quantization
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {c : Symbol n V W m}
 
-/-- **The Fourier transform of a product.** The Fourier transform of `y ↦ c(y, ξ) v(y)` is the
-convolution `∫ ĉ(θ, ξ) v̂(ζ - θ) dθ` of the Fourier transforms: by Fourier inversion
-`c(y, ξ) v(y) = ∫ exp(2πi ⟪η, y⟫) c(y, ξ) v̂(η) dη`, which is the quantization integral of
-`TauCeti.Symbol.HasCompactSpatialSupport.fourier_integral_fourierChar_smul_apply` with the
-constant frequency map `η ↦ ξ`. -/
+/-- *The Fourier transform of a product.* The Fourier transform of $`y \mapsto c(y, \xi) v(y)` is
+the convolution $`\int \hat{c}(\theta, \xi) \hat{v}(\zeta - \theta) \, d\theta` of the Fourier
+transforms: by Fourier inversion
+$`c(y, \xi) v(y) = \int \exp(2\pi i \langle \eta, y\rangle) c(y, \xi) \hat{v}(\eta) \, d\eta`, which
+is the quantization integral of
+{name}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_integral_fourierChar_smul_apply` with the
+constant frequency map $`\eta \mapsto \xi`. -/
 private theorem HasCompactSpatialSupport.fourier_apply_eq_integral
     (hc : c.HasCompactSpatialSupport) (v : 𝓢(CoordinateSpace n, V)) (ξ ζ : CoordinateSpace n) :
     𝓕 (fun y ↦ c.coefficient (y, ξ) (v y)) ζ =
@@ -595,7 +624,8 @@ private theorem HasCompactSpatialSupport.fourier_apply_eq_integral
   simp only [sub_sub_cancel]
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The convolution integrand `(ζ, θ) ↦ ĉ(θ, 2πζ) v̂(ζ - θ)` is integrable. -/
+/-- The convolution integrand
+$`(\zeta, \theta) \mapsto \hat{c}(\theta, 2\pi\zeta) \hat{v}(\zeta - \theta)` is integrable. -/
 private theorem HasCompactSpatialSupport.integrable_fourier_apply_sub
     (hc : c.HasCompactSpatialSupport) (v : 𝓢(CoordinateSpace n, V)) :
     Integrable (fun q : CoordinateSpace n × CoordinateSpace n ↦
@@ -639,8 +669,9 @@ private theorem HasCompactSpatialSupport.integrable_fourier_apply_sub
           ((1 + ‖ζ - θ‖ ^ 2) ^ (m / 2) * ‖𝓕 v (ζ - θ)‖)) := by gcongr
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The integrand `(η, θ) ↦ exp(2πi ⟪η, x⟫) (exp(2πi ⟪θ, x⟫) ĉ(θ, 2πη + 2πθ)) v̂(η)` of the
-quantization of the left symbol is integrable. -/
+/-- The integrand
+$`(\eta, \theta) \mapsto \exp(2\pi i \langle \eta, x\rangle) (\exp(2\pi i \langle \theta, x\rangle) \hat{c}(\theta, 2\pi\eta + 2\pi\theta)) \hat{v}(\eta)`
+of the quantization of the left symbol is integrable. -/
 private theorem HasCompactSpatialSupport.integrable_fourierChar_smul_rightIntegrand_apply
     (hc : c.HasCompactSpatialSupport) (v : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     Integrable (fun q : CoordinateSpace n × CoordinateSpace n ↦
@@ -715,10 +746,11 @@ private theorem HasCompactSpatialSupport.quantizeSchwartzValue_ofRight_eq
         dsimp only
         rw [Circle.smul_def, integral_smul]
 
-/-- **The quantization of the left symbol is the right quantization.** For a symbol `c` with
-compact spatial support and a Schwartz function `v`,
-`Op(c.ofRight hc) v (x) = ∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ c(y, 2πζ) v(y)) (ζ) dζ`, which in angular
-frequency is the right quantization `(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) c(y, ξ) v(y) dy dξ`. -/
+/-- *The quantization of the left symbol is the right quantization.* For a symbol {lean}`c` with
+compact spatial support and a Schwartz function {lean}`v`,
+$`\operatorname{Op}(b)(v)(x) = \int \exp(2\pi i \langle \zeta, x\rangle) \mathcal{F}(y \mapsto c(y, 2\pi\zeta) v(y))(\zeta) \, d\zeta`
+with $`b` the symbol {lean}`c.ofRight hc`, which in angular frequency is the right quantization
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) c(y, \xi) v(y) \, dy \, d\xi`. -/
 theorem quantizeSchwartzValue_ofRight (hc : c.HasCompactSpatialSupport)
     (v : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeSchwartzValue (c.ofRight hc).coefficient v x =
@@ -726,17 +758,17 @@ theorem quantizeSchwartzValue_ofRight (hc : c.HasCompactSpatialSupport)
   rw [hc.quantizeSchwartzValue_ofRight_eq]
   simp_rw [hc.fourier_apply_eq_integral]
 
-/-- **The left symbol of the right quantization.** For a symbol `c` with compact spatial support,
-the right quantization of `c` on Schwartz space is the quantization of its left symbol
-`c.ofRight hc`. -/
+/-- *The left symbol of the right quantization.* For a symbol {lean}`c` with compact spatial
+support, the right quantization of {lean}`c` on Schwartz space is the quantization of its left
+symbol {lean}`c.ofRight hc`. -/
 theorem quantizeRightUniformCLM_eq_quantizeUniformCLM_ofRight (hc : c.HasCompactSpatialSupport) :
     quantizeRightUniformCLM c hc.isUniform =
       quantizeUniformCLM (c.ofRight hc) (isUniform_ofRight hc) := by
   ext v x
   rw [quantizeRightUniformCLM_apply, quantizeUniformCLM_apply, quantizeSchwartzValue_ofRight]
 
-/-- The frequency profile `ζ ↦ 𝓕 (y ↦ c(y, 2πζ) v(y)) (ζ)` of the right quantization of a symbol
-with compact spatial support is integrable. -/
+/-- The frequency profile $`\zeta \mapsto \mathcal{F}(y \mapsto c(y, 2\pi\zeta) v(y))(\zeta)` of the
+right quantization of a symbol with compact spatial support is integrable. -/
 theorem HasCompactSpatialSupport.integrable_fourier_coefficient_apply
     (hc : c.HasCompactSpatialSupport) (v : 𝓢(CoordinateSpace n, V)) :
     Integrable fun ζ : CoordinateSpace n ↦

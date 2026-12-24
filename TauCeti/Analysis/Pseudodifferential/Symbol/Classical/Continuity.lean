@@ -8,48 +8,56 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Comp
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Deriv
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the operations on classical symbols
 
-The classical symbols of order `m` carry the topology of their homogeneous terms and of their
-remainders `a - ∑_{j<N} χ(ξ) a_{m-j}` in the symbol classes of order `m - N`
-(`TauCeti.ClassicalSymbol.instTopologicalSpace`). This file shows that the operations of the
+The classical symbols of order $`m` carry the topology of their homogeneous terms and of their
+remainders $`a - \sum_{j<N} \chi(\xi) a_{m-j}` in the symbol classes of order $`m - N`
+({name}`TauCeti.ClassicalSymbol.instTopologicalSpace`). This file shows that the operations of the
 classical symbol calculus are continuous for it: continuous families of classical symbols stay
 continuous, with their whole asymptotic expansions, under
 
-* the pointwise composition `(x, ξ) ↦ b(x, ξ) ∘ a(x, ξ)` (`Continuous.classicalSymbol_comp`);
+* the pointwise composition $`(x, \xi) \mapsto b(x, \xi) \circ a(x, \xi)`
+  ({forward}`Continuous.classicalSymbol_comp`);
 * the derivatives in the position and in the frequency
-  (`TauCeti.ClassicalSymbol.spatialDerivCLM`, `TauCeti.ClassicalSymbol.frequencyDerivCLM`);
-* asymptotic summation: a family of classical symbols `F t ∼ ∑ₖ c_k t` is continuous when the
-  classical symbols `c_k t` of orders `m - k` and the remainders `F t - ∑_{k<N} c_k t` of orders
-  `m - N` are continuous families (`TauCeti.ClassicalSymbol.continuous_of_continuous_sub_sum`).
+  ({forward}`TauCeti.ClassicalSymbol.spatialDerivCLM`,
+  {forward}`TauCeti.ClassicalSymbol.frequencyDerivCLM`);
+* asymptotic summation: a family of classical symbols $`F(t) \sim \sum_k c_k(t)` is continuous when
+  the classical symbols $`c_k t` of orders $`m - k` and the remainders $`F t - \sum_{k<N} c_k t` of
+  orders $`m - N` are continuous families
+  ({forward}`TauCeti.ClassicalSymbol.continuous_of_continuous_sub_sum`).
 
-The composition of symbols, whose quantization is the composition of the operators, is an
-asymptotic sum of compositions of derivatives, so these results show that it is continuous in the
-topology of the classical symbols too (`Continuous.classicalSymbol_sharp` in
-`TauCeti.Analysis.Pseudodifferential.Composition.Continuity`).
+The composition of symbols, whose quantization is the composition of the operators, is an asymptotic
+sum of compositions of derivatives, so these results show that it is continuous in the topology of
+the classical symbols too
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Continuity")}`Continuous.classicalSymbol_sharp`
+in {module -checked}`TauCeti.Analysis.Pseudodifferential.Composition.Continuity`).
 
 ## The argument
 
 The homogeneous terms are handled by the continuity of the same operations on homogeneous symbols
-(`Continuous.homogeneousSymbol_comp`, `TauCeti.HomogeneousSymbol.continuous_spatialDeriv`,
-`TauCeti.HomogeneousSymbol.continuous_frequencyDeriv`, in
-`TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Topology`).
+({name}`Continuous.homogeneousSymbol_comp`,
+{name}`TauCeti.HomogeneousSymbol.continuous_spatialDeriv`,
+{name}`TauCeti.HomogeneousSymbol.continuous_frequencyDeriv`, in
+{module}`TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Topology`).
 
-The remainder after `N` terms of a classical symbol `F` is a symbol of order `m - N`. To show that
-it depends continuously on the parameter in that order, it is enough to find a continuous family of
-symbols of order `m - N` agreeing with it at large frequencies, as long as the full symbols and the
-terms of `F` are continuous: the difference then vanishes at large frequencies and is continuous in
-the order `m`, and for such symbols the seminorms of all orders are comparable
-(`TauCeti.ClassicalSymbol.continuous_remainder_of_coefficient_eq`). For the derivatives and the
-pointwise composition, these comparison families come from the proofs that the remainders have the
-right order (`TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Deriv`,
-`TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Comp`).
+The remainder after $`N` terms of a classical symbol $`F` is a symbol of order $`m - N`. To show
+that it depends continuously on the parameter in that order, it is enough to find a continuous
+family of symbols of order $`m - N` agreeing with it at large frequencies, as long as the full
+symbols and the terms of $`F` are continuous: the difference then vanishes at large frequencies and
+is continuous in the order $`m`, and for such symbols the seminorms of all orders are comparable
+({forward}`TauCeti.ClassicalSymbol.continuous_remainder_of_coefficient_eq`). For the derivatives and
+the pointwise composition, these comparison families come from the proofs that the remainders have
+the right order ({module}`TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Deriv`,
+{module}`TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Comp`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5:
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5:
   classical symbols, with the remainder estimates whose best constants are the seminorms here.
 -/
 
@@ -71,11 +79,12 @@ namespace ClassicalSymbol
 
 open HomogeneousSymbol
 
-/-- **Continuity of a remainder from a comparison family.** Let `F` be a family of classical symbols
-of order `m` whose full symbols and homogeneous terms are continuous families. If the remainders of
-`F t` after `N` terms agree at frequencies of norm at least `R` with a continuous family `G` of
-symbols of order `m - N`, then they form a continuous family of symbols of order `m - N`: their
-difference with `G` vanishes at large frequencies and is continuous in the order `m`. -/
+/-- *Continuity of a remainder from a comparison family.* Let {lean}`F` be a family of classical
+symbols of order {lean}`m` whose full symbols and homogeneous terms are continuous families. If the
+remainders of $`F(t)` after {lean}`N` terms agree at frequencies of norm at least {lean}`R` with a
+continuous family {lean}`G` of symbols of order $`m - N`, then they form a continuous family of
+symbols of order $`m - N`: their difference with {lean}`G` vanishes at large frequencies and is
+continuous in the order {lean}`m`. -/
 theorem continuous_remainder_of_coefficient_eq (χ : FrequencyCutoff (CoordinateSpace n))
     {F : X → ClassicalSymbol n V W m} (hs : Continuous fun t ↦ (F t).toSymbol)
     (ht : ∀ j, Continuous fun t ↦ (F t).term j) (N : ℕ) {G : X → Symbol n V W (m - N)}
@@ -109,7 +118,7 @@ theorem remainder_spatialDeriv (χ : FrequencyCutoff (CoordinateSpace n)) (j : F
     simpa using (congrArg (fun s ↦ (Symbol.spatialDeriv j s).coefficient p)
       (a.inclusion_remainder χ N)).symm
 
-/-- **The spatial derivatives of classical symbols are continuous.** -/
+/-- *The spatial derivatives of classical symbols are continuous.* -/
 theorem continuous_spatialDeriv (j : Fin n) :
     Continuous (spatialDeriv j : ClassicalSymbol n V W m → ClassicalSymbol n V W m) := by
   refine (continuous_iff_of_cutoff default).2 ⟨fun k ↦ ?_, fun N ↦ ?_⟩
@@ -119,7 +128,7 @@ theorem continuous_spatialDeriv (j : Fin n) :
       (Symbol.continuous_spatialDeriv j).comp' (continuous_remainder default N)
 
 variable (n V W m) in
-/-- The spatial derivative `∂_{x_j}` of classical symbols, as a continuous linear map. -/
+/-- The spatial derivative $`\partial_{x_j}` of classical symbols, as a continuous linear map. -/
 def spatialDerivCLM (j : Fin n) : ClassicalSymbol n V W m →L[ℂ] ClassicalSymbol n V W m where
   toLinearMap := spatialDeriv j
   cont := continuous_spatialDeriv j
@@ -129,7 +138,7 @@ theorem spatialDerivCLM_apply (j : Fin n) (a : ClassicalSymbol n V W m) :
     spatialDerivCLM n V W m j a = spatialDeriv j a :=
   (rfl)
 
-/-- At frequencies of norm at least `3`, the remainder of a frequency derivative is the frequency
+/-- At frequencies of norm at least $`3`, the remainder of a frequency derivative is the frequency
 derivative of the remainder. -/
 private theorem coefficient_remainder_frequencyDeriv_of_three_le_norm
     (χ : FrequencyCutoff (CoordinateSpace n)) (j : Fin n) (a : ClassicalSymbol n V W m) (N : ℕ)
@@ -145,7 +154,7 @@ private theorem coefficient_remainder_frequencyDeriv_of_three_le_norm
     coefficient_castDegree, χ.apply_eq_one_of_two_le_norm hξ2.le, one_smul,
     coefficient_frequencyDeriv_cutoffSymbol_of_two_lt_norm χ j _ hξ2]
 
-/-- **The frequency derivatives of classical symbols are continuous.** -/
+/-- *The frequency derivatives of classical symbols are continuous.* -/
 theorem continuous_frequencyDeriv (j : Fin n) :
     Continuous (frequencyDeriv j : ClassicalSymbol n V W m → ClassicalSymbol n V W (m - 1)) := by
   have ht (k : ℕ) : Continuous fun a : ClassicalSymbol n V W m ↦ (frequencyDeriv j a).term k := by
@@ -161,7 +170,8 @@ theorem continuous_frequencyDeriv (j : Fin n) :
       simpa using coefficient_remainder_frequencyDeriv_of_three_le_norm default j a N hξ
 
 variable (n V W m) in
-/-- The frequency derivative `∂_{ξ_j}` of classical symbols, as a continuous linear map. -/
+/-- The frequency derivative $`\partial_{\xi_j}` of classical symbols, as a continuous linear map.
+-/
 def frequencyDerivCLM (j : Fin n) :
     ClassicalSymbol n V W m →L[ℂ] ClassicalSymbol n V W (m - 1) where
   toLinearMap := frequencyDeriv j
@@ -174,9 +184,9 @@ theorem frequencyDerivCLM_apply (j : Fin n) (a : ClassicalSymbol n V W m) :
 
 /-! ### Pointwise composition -/
 
-/-- A family `F` of homogeneous symbols of degree `D` is continuous if each coefficient of `F t` is
-the sum `∑_{i ≤ j}` of the coefficients of homogeneous symbols `g t i`, of degrees `d i = D`, that
-form continuous families. -/
+/-- A family {lean}`F` of homogeneous symbols of degree {lean}`D` is continuous if each coefficient
+of $`F(t)` is the sum $`\sum_{i \le j}` of the coefficients of homogeneous symbols $`g(t, i)`, of
+degrees $`d(i) = D`, that form continuous families. -/
 private theorem continuous_of_coefficient_eq_sum {D : ℝ} {d : ℕ → ℝ} (j : ℕ)
     (hd : ∀ i ≤ j, d i = D)
     {g : X → (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (d i)}
@@ -196,8 +206,8 @@ private theorem continuous_of_coefficient_eq_sum {D : ℝ} {d : ℕ → ℝ} (j 
   · simpa only [hi, ↓reduceDIte] using (continuous_castDegree _).comp' (hg i)
   · simpa only [hi, ↓reduceDIte] using continuous_const
 
-/-- The terms `cₖ = ∑_{i + j = k} bᵢ ∘ aⱼ` of the pointwise composition of continuous families of
-classical symbols are continuous families. -/
+/-- The terms $`c_k = \sum_{i + j = k} b_i \circ a_j` of the pointwise composition of continuous
+families of classical symbols are continuous families. -/
 private theorem continuous_compTerms {b : X → ClassicalSymbol n W U m'}
     {a : X → ClassicalSymbol n V W m} (hb : Continuous b) (ha : Continuous a) (k : ℕ) :
     Continuous fun t ↦ compTerms (b t).term (a t).term k :=
@@ -217,8 +227,8 @@ private theorem continuous_toSymbol_comp {b : X → ClassicalSymbol n W U m'}
 
 /-- The remainders of the pointwise composition of continuous families of classical symbols are
 continuous families, by induction on the number of terms: as in the proof that they have the right
-order, after `N + 1` terms the remainder of `b ∘ a` agrees at frequencies of norm at least `2` with
-`χ(ξ) b_{m'} ∘ r_{N+1}(a) + r_N((b - χ(ξ) b_{m'}) ∘ a)`. -/
+order, after $`N + 1` terms the remainder of $`b \circ a` agrees at frequencies of norm at least
+$`2` with $`\chi(\xi) b_{m'} \circ r_{N+1}(a) + r_N((b - \chi(\xi) b_{m'}) \circ a)`. -/
 private theorem continuous_remainder_comp {a : X → ClassicalSymbol n V W m} (ha : Continuous a)
     (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) :
     ∀ {m' : ℝ} {b : X → ClassicalSymbol n W U m'}, Continuous b →
@@ -244,9 +254,9 @@ private theorem continuous_remainder_comp {a : X → ClassicalSymbol n V W m} (h
       coefficient_remainder, toSymbol_comp, term_comp]
     exact coefficient_comp_sub_sum_compTerms_succ_of_two_le_norm χ (b t) (a t) N hξ
 
-/-- **The pointwise composition of classical symbols is continuous.** If `t ↦ b t` and `t ↦ a t`
-are continuous families of classical symbols of orders `m'` and `m`, then so is
-`t ↦ (b t) ∘ (a t)`, with its homogeneous terms and its remainders. -/
+/-- *The pointwise composition of classical symbols is continuous.* If $`t \mapsto b t` and
+$`t \mapsto a t` are continuous families of classical symbols of orders {lean}`m'` and {lean}`m`,
+then so is $`t \mapsto (b t) \circ (a t)`, with its homogeneous terms and its remainders. -/
 @[continuity, fun_prop]
 theorem _root_.Continuous.classicalSymbol_comp {b : X → ClassicalSymbol n W U m'}
     {a : X → ClassicalSymbol n V W m} (hb : Continuous b) (ha : Continuous a) :
@@ -257,13 +267,13 @@ theorem _root_.Continuous.classicalSymbol_comp {b : X → ClassicalSymbol n W U 
 
 /-! ### Asymptotic sums -/
 
-/-- **Continuity of asymptotic sums.** Let `F` be a family of classical symbols of order `m`, and
-`c t k` classical symbols of orders `m - k` such that the homogeneous term of degree `m - j` of
-`F t` is the sum `∑_{k ≤ j} (c t k)_{m-j}` of the terms of that degree of the `c t k`, as for an
-asymptotic sum `F t ∼ ∑ₖ c t k`. If each `t ↦ c t k` is continuous and the remainders
-`F t - ∑_{k<N} c t k` form continuous families `r N` of symbols of orders `m - N`, then `F` is
-continuous: its remainder after `N` terms is `r N t` plus the remainders of the `c t k` after
-`N - k` terms. -/
+/-- *Continuity of asymptotic sums.* Let {lean}`F` be a family of classical symbols of order
+{lean}`m`, and $`c(t, k)` classical symbols of orders $`m - k` such that the homogeneous term of
+degree $`m - j` of $`F(t)` is the sum $`\sum_{k \le j} (c t k)_{m-j}` of the terms of that degree of
+the $`c(t, k)`, as for an asymptotic sum $`F(t) \sim \sum_k c(t, k)`. If each $`t \mapsto c t k` is
+continuous and the remainders $`F t - \sum_{k<N} c t k` form continuous families $`r(N)` of symbols
+of orders $`m - N`, then {lean}`F` is continuous: its remainder after $`N` terms is $`r(N, t)` plus
+the remainders of the $`c(t, k)` after $`N - k` terms. -/
 theorem continuous_of_continuous_sub_sum {F : X → ClassicalSymbol n V W m}
     {c : X → (k : ℕ) → ClassicalSymbol n V W (m - k)} (hc : ∀ k, Continuous fun t ↦ c t k)
     (hterm : ∀ t j p, ((F t).term j).coefficient p =

@@ -9,63 +9,76 @@ public import TauCeti.Analysis.Calculus.BumpFunction.LittlewoodPaley.Inhomogeneo
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Smoothing
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Littlewood–Paley decomposition of symbols
 
-Let `φ` be a smooth bump function on `ℝⁿ` and `ψ₀ = φ, ψ₁, ψ₂, …` the inhomogeneous
-Littlewood–Paley partition built from it (`ContDiffBump.inhomogeneousLittlewoodPaley`): `ψ₀` is
-supported in a ball, each `ψⱼ` with `j ≥ 1` in the annulus `2^{j-1} φ.rIn ≤ ‖ξ‖ ≤ 2^j φ.rOut`,
-and `∑ⱼ ψⱼ = 1`. Cutting a symbol `a(x, ξ)` of order `m` by this partition in the frequency gives
-its **Littlewood–Paley pieces** `aⱼ(x, ξ) = ψⱼ(ξ) a(x, ξ)`. This is the frequency decomposition
-behind the `L²` boundedness of operators with symbols of order zero (Calderón–Vaillancourt): each
-piece is frequency-localized at scale `2^j`, and its estimates are uniform in `j` after rescaling.
+Let $`\varphi` be a smooth bump function on $`\mathbb{R}^n` and
+$`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` the inhomogeneous Littlewood–Paley partition built from
+it ({name}`ContDiffBump.inhomogeneousLittlewoodPaley`): $`\psi_0` is supported in a ball, each
+$`\psi_j` with $`j \ge 1` in the annulus
+$`2^{j-1} \operatorname{rIn}(\varphi) \le \|\xi\| \le 2^j \operatorname{rOut}(\varphi)`, and
+$`\sum_j \psi_j = 1`. Cutting a symbol $`a(x, \xi)` of order $`m` by this partition in the frequency
+gives its *Littlewood–Paley pieces* $`a_j(x, \xi) = \psi_j(\xi) a(x, \xi)`. This is the frequency
+decomposition behind the $`L^2` boundedness of operators with symbols of order zero
+(Calderón–Vaillancourt): each piece is frequency-localized at scale $`2^j`, and its estimates are
+uniform in $`j` after rescaling.
 
-The derivatives of the cutoffs satisfy `‖D^k ψⱼ ξ‖ ≤ B 2^{-jk}`, and `⟨ξ⟩ ≤ C 2^j` on the
-support of `ψⱼ`, so `‖D^k ψⱼ ξ‖ ⟨ξ⟩ ^ k` is bounded independently of `j`: the cutoffs form a
+The derivatives of the cutoffs satisfy $`\|D^k \psi_j \xi\| \le B 2^{-jk}`, and
+$`\langle\xi\rangle \le C 2^j` on the support of $`\psi_j`, so
+$`\|D^k \psi_j \xi\| \langle\xi\rangle^k` is bounded independently of $`j`: the cutoffs form a
 bounded family of symbols of order zero
-(`ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_rpow_le`). The Leibniz
-rule (`TauCeti.norm_mixedDeriv_comp_snd_smul_le_mul_rpow_weight`) then gives symbol estimates for
-the pieces with constants independent of `j`.
+({name}`ContDiffBump.exists_norm_iteratedFDeriv_inhomogeneousLittlewoodPaley_mul_rpow_le`). The
+Leibniz rule ({name}`TauCeti.norm_mixedDeriv_comp_snd_smul_le_mul_rpow_weight`) then gives symbol
+estimates for the pieces with constants independent of $`j`.
 
 ## Main declarations
 
-* `TauCeti.Symbol.littlewoodPaleyPiece φ a j`: the piece `ψⱼ(ξ) a(x, ξ)`, a symbol of order `m`.
-* `TauCeti.Symbol.hasSum_coefficient_littlewoodPaleyPiece`: the pieces sum to `a` pointwise, with
-  finitely many nonzero terms at each point.
-* `TauCeti.Symbol.isSmoothing_littlewoodPaleyPiece`: each piece is smoothing; it vanishes for
-  `‖ξ‖ ≥ 2^j φ.rOut` and, for `j ≥ 1`, for `‖ξ‖ ≤ 2^{j-1} φ.rIn`.
-* `TauCeti.Symbol.exists_norm_mixedDeriv_littlewoodPaleyPiece_le` and
-  `TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_littlewoodPaleyPiece_le`: the pieces form a
-  bounded family of symbols of order `m`, uniform in the position when `a` is.
-* `TauCeti.Symbol.IsUniform.ofBoundedFrequencySupport`: a uniform symbol with bounded frequency
-  support, such as a piece of a uniform symbol, is a uniform symbol of every order.
-* `TauCeti.Symbol.littlewoodPaleyPieceOfOrder φ a j`: the piece `ψⱼ(ξ) a(x, ξ)` as a symbol of order
-  `-(n + 1)`, at which its kernel is integrable.
-* `TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow`: the dyadic
-  estimates `‖∂ₓ^α ∂_ξ^β aⱼ(x, ξ)‖ ≤ C (2^j) ^ (m - |β|)` for a uniform symbol.
-* `TauCeti.Symbol.IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le`: the
-  integrated estimates `∫ ‖∂ₓ^α ∂_ξ^β aⱼ(x, ξ)‖ dξ ≤ C (2^j) ^ (m - |β| + n)`. For `m = 0` they
-  read `∫ ‖∂_ξ^β aⱼ(x, ξ)‖ dξ ≤ A R ^ |β|` with `A = C 2^{jn}` and `R = 2^{-j}`, the
-  scale-invariant form in which they control the kernels of the pieces.
-* `TauCeti.Symbol.IsUniform.exists_integral_norm_coefficient_littlewoodPaleyPiece_le`: the case
-  `α = β = []`, `∫ ‖aⱼ(x, ξ)‖ dξ ≤ C (2^j) ^ (m + n)`.
-* `TauCeti.Symbol.exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow`: the dyadic estimates for
-  positions in a compact set, for any symbol.
-* `TauCeti.Symbol.hasSum_coefficient_frequencyLaplacianPow_littlewoodPaleyPiece`: the frequency
-  Laplacian powers `Δ_ξ^N aⱼ` of the pieces sum to `Δ_ξ^N a`.
-* `TauCeti.Symbol.exists_integral_norm_coefficient_frequencyLaplacianPow_littlewoodPaleyPiece_le`:
-  the integrated estimates `∫ ‖Δ_ξ^N aⱼ(x, ξ)‖ dξ ≤ C (2^j) ^ (m - 2N + n)` on compact sets of
-  positions. Together these give the Littlewood–Paley decomposition of the kernel of a symbol off
-  the diagonal, where it is computed from `Δ_ξ^N a`.
+* {name}`TauCeti.Symbol.littlewoodPaleyPiece` φ a j: the piece $`\psi_j(\xi) a(x, \xi)`, a symbol of
+  order $`m`.
+* {forward}`TauCeti.Symbol.hasSum_coefficient_littlewoodPaleyPiece`: the pieces sum to $`a`
+  pointwise, with finitely many nonzero terms at each point.
+* {forward}`TauCeti.Symbol.isSmoothing_littlewoodPaleyPiece`: each piece is smoothing; it vanishes
+  for $`\|\xi\| \ge 2^j \operatorname{rOut}(\varphi)` and, for $`j \ge 1`, for
+  $`\|\xi\| \le 2^{j-1} \operatorname{rIn}(\varphi)`.
+* {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_littlewoodPaleyPiece_le` and
+  {forward}`TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_littlewoodPaleyPiece_le`: the pieces
+  form a bounded family of symbols of order $`m`, uniform in the position when $`a` is.
+* {forward}`TauCeti.Symbol.IsUniform.ofBoundedFrequencySupport`: a uniform symbol with bounded
+  frequency support, such as a piece of a uniform symbol, is a uniform symbol of every order.
+* {name}`TauCeti.Symbol.littlewoodPaleyPieceOfOrder` φ a j: the piece $`\psi_j(\xi) a(x, \xi)` as a
+  symbol of order $`-(n + 1)`, at which its kernel is integrable.
+* {forward}`TauCeti.Symbol.IsUniform.exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow`: the
+  dyadic estimates $`\|\partial_x^\alpha \partial_\xi^\beta a_j(x, \xi)\| \le C (2^j)^{m - |\beta|}`
+  for a uniform symbol.
+* {forward}`TauCeti.Symbol.IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le`: the
+  integrated estimates
+  $`\int \|\partial_x^\alpha \partial_\xi^\beta a_j(x, \xi)\| \, d\xi \le C (2^j)^{m - |\beta| + n}`.
+  For $`m = 0` they read $`\int \|\partial_\xi^\beta a_j(x, \xi)\| \, d\xi \le A R^{|\beta|}` with
+  $`A = C 2^{jn}` and $`R = 2^{-j}`, the scale-invariant form in which they control the kernels of
+  the pieces.
+* {forward}`TauCeti.Symbol.IsUniform.exists_integral_norm_coefficient_littlewoodPaleyPiece_le`: the
+  case $`\alpha = \beta = []`, $`\int \|a_j(x, \xi)\| \, d\xi \le C (2^j)^{m + n}`.
+* {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow`: the dyadic
+  estimates for positions in a compact set, for any symbol.
+* {forward}`TauCeti.Symbol.hasSum_coefficient_frequencyLaplacianPow_littlewoodPaleyPiece`: the
+  frequency Laplacian powers $`\Delta_{\xi}^N a_j` of the pieces sum to $`\Delta_{\xi}^N a`.
+* {forward}`TauCeti.Symbol.exists_integral_norm_coefficient_frequencyLaplacianPow_littlewoodPaleyPiece_le`:
+  the integrated estimates $`\int \|\Delta_\xi^N a_j(x, \xi)\| \, d\xi \le C (2^j)^{m - 2N + n}` on
+  compact sets of positions. Together these give the Littlewood–Paley decomposition of the kernel of
+  a symbol off the diagonal, where it is computed from $`\Delta_{\xi}^N a`.
 
-`ContDiffBump.littlewoodPaleyPiece` is the analogous decomposition of a Fourier multiplier
-satisfying Mihlin's condition, with the homogeneous partition of `ℝⁿ \ {0}`.
+{name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.LittlewoodPaley")}`ContDiffBump.littlewoodPaleyPiece`
+is the analogous decomposition of a Fourier multiplier satisfying Mihlin's condition, with the
+homogeneous partition of $`\mathbb{R}^n \setminus \{0\}`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3.
-* E. M. Stein, *Harmonic Analysis*, Princeton University Press, 1993, Chapter VII, §2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3.
+* E. M. Stein, _Harmonic Analysis_, Princeton University Press, 1993, Chapter VII, §2.
 -/
 
 public noncomputable section
@@ -82,7 +95,7 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 
 /-! ### The Leibniz constant -/
 
-/-- The constant in `norm_mixedDeriv_comp_snd_smul_le_mul_rpow_weight`. -/
+/-- The constant in {name}`norm_mixedDeriv_comp_snd_smul_le_mul_rpow_weight`. -/
 private def leibnizConst (B : ℕ → ℝ) (D : List (Fin n) → ℝ) (β : List (Fin n)) : ℝ :=
   ∑ i ∈ Finset.range (β.length + 1), (β.length.choose i : ℝ) * B i *
     ∑ w : Fin (β.length - i) → Fin n, D (List.ofFn w)
@@ -94,12 +107,12 @@ private theorem leibnizConst_nonneg {B : ℕ → ℝ} (hB : ∀ k, 0 ≤ B k) {D
 
 /-! ### The Littlewood–Paley pieces of a symbol -/
 
-/-- The `j`-th **Littlewood–Paley piece** `ψⱼ(ξ) a(x, ξ)` of a symbol `a`, for the inhomogeneous
-Littlewood–Paley partition `ψ₀ = φ, ψ₁, ψ₂, …` built from the bump function `φ`. It is a symbol of
-the order of `a`, with estimates uniform in `j`
-(`Symbol.exists_norm_mixedDeriv_littlewoodPaleyPiece_le`); it is smoothing
-(`Symbol.isSmoothing_littlewoodPaleyPiece`), and the pieces sum to `a`
-(`Symbol.hasSum_coefficient_littlewoodPaleyPiece`). -/
+/-- The {lean}`j`-th *Littlewood–Paley piece* $`\psi_j(\xi) a(x, \xi)` of a symbol {lean}`a`, for
+the inhomogeneous Littlewood–Paley partition $`\psi_0 = \varphi, \psi_1, \psi_2, \ldots` built from
+the bump function {lean}`φ`. It is a symbol of the order of {lean}`a`, with estimates uniform in
+{lean}`j` ({forward}`Symbol.exists_norm_mixedDeriv_littlewoodPaleyPiece_le`); it is smoothing
+({forward}`Symbol.isSmoothing_littlewoodPaleyPiece`), and the pieces sum to {lean}`a`
+({forward}`Symbol.hasSum_coefficient_littlewoodPaleyPiece`). -/
 def littlewoodPaleyPiece (a : Symbol n V W m) (j : ℕ) : Symbol n V W m where
   coefficient p := φ.inhomogeneousLittlewoodPaley j p.2 • a.coefficient p
   contDiff_coefficient :=
@@ -119,20 +132,20 @@ theorem coefficient_littlewoodPaleyPiece (a : Symbol n V W m) (j : ℕ)
       φ.inhomogeneousLittlewoodPaley j p.2 • a.coefficient p :=
   (rfl)
 
-/-- **The Littlewood–Paley decomposition of a symbol.** At every point the pieces sum to the
+/-- *The Littlewood–Paley decomposition of a symbol.* At every point the pieces sum to the
 symbol, with only finitely many nonzero terms. -/
 theorem hasSum_coefficient_littlewoodPaleyPiece (a : Symbol n V W m)
     (p : CoordinateSpace n × CoordinateSpace n) :
     HasSum (fun j => (a.littlewoodPaleyPiece φ j).coefficient p) (a.coefficient p) := by
   simpa using (φ.hasSum_inhomogeneousLittlewoodPaley p.2).smul_const (a.coefficient p)
 
-/-- The `j`-th piece vanishes at frequencies of norm at least `2^j φ.rOut`. -/
+/-- The {lean}`j`-th piece vanishes at frequencies of norm at least {lean}`2 ^ j * φ.rOut`. -/
 theorem coefficient_littlewoodPaleyPiece_eq_zero_of_le_norm (a : Symbol n V W m) {j : ℕ}
     (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : 2 ^ j * φ.rOut ≤ ‖ξ‖) :
     (a.littlewoodPaleyPiece φ j).coefficient (x, ξ) = 0 := by
   simp [φ.inhomogeneousLittlewoodPaley_eq_zero_of_le_norm hξ]
 
-/-- The piece of index `j + 1` vanishes at frequencies of norm at most `2^j φ.rIn`. -/
+/-- The piece of index $`j + 1` vanishes at frequencies of norm at most {lean}`2 ^ j * φ.rIn`. -/
 theorem coefficient_littlewoodPaleyPiece_succ_eq_zero_of_norm_le (a : Symbol n V W m) {j : ℕ}
     (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ‖ξ‖ ≤ 2 ^ j * φ.rIn) :
     (a.littlewoodPaleyPiece φ (j + 1)).coefficient (x, ξ) = 0 := by
@@ -146,15 +159,16 @@ theorem isSmoothing_littlewoodPaleyPiece (a : Symbol n V W m) (j : ℕ) :
     fun x _ hξ => a.coefficient_littlewoodPaleyPiece_eq_zero_of_le_norm φ x hξ,
     coefficient_ofBoundedFrequencySupport _ _ _ _⟩
 
-/-- Away from the support of `ψⱼ`, every mixed derivative of the `j`-th piece vanishes. -/
+/-- Away from the support of $`\psi_j`, every mixed derivative of the {lean}`j`-th piece vanishes.
+-/
 theorem mixedDeriv_littlewoodPaleyPiece_eq_zero_of_notMem_tsupport (a : Symbol n V W m) {j : ℕ}
     (α β : List (Fin n)) (x : CoordinateSpace n) {ξ : CoordinateSpace n}
     (hξ : ξ ∉ tsupport (φ.inhomogeneousLittlewoodPaley j)) :
     mixedDeriv α β (a.littlewoodPaleyPiece φ j).coefficient x ξ = 0 :=
   mixedDeriv_comp_snd_smul_eq_zero_of_notMem_tsupport α β x hξ
 
-/-- **The pieces form a bounded family of symbols of order `m`.** On a compact set of positions,
-the symbol estimates of the pieces hold with constants independent of `j`. -/
+/-- *The pieces form a bounded family of symbols of order {lean}`m`.* On a compact set of positions,
+the symbol estimates of the pieces hold with constants independent of $`j`. -/
 theorem exists_norm_mixedDeriv_littlewoodPaleyPiece_le (a : Symbol n V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ), ∀ x ∈ K, ∀ ξ,
@@ -167,8 +181,8 @@ theorem exists_norm_mixedDeriv_littlewoodPaleyPiece_le (a : Symbol n V W m)
       a.contDiff_coefficient (fun i => hB i j ξ) (fun w => hD w x hx ξ) β).trans_eq
       (by rw [leibnizConst])⟩
 
-/-- **The pieces of a uniform symbol form a bounded family of uniform symbols.** The symbol
-estimates of the pieces hold with constants independent of both the position and `j`. -/
+/-- *The pieces of a uniform symbol form a bounded family of uniform symbols.* The symbol
+estimates of the pieces hold with constants independent of both the position and $`j`. -/
 theorem IsUniform.exists_norm_mixedDeriv_littlewoodPaleyPiece_le {a : Symbol n V W m}
     (ha : a.IsUniform) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ) x ξ,
@@ -188,9 +202,9 @@ theorem IsUniform.littlewoodPaleyPiece {a : Symbol n V W m} (ha : a.IsUniform) (
     obtain ⟨C, hC0, hC⟩ := ha.exists_norm_mixedDeriv_littlewoodPaleyPiece_le φ α β
     exact ⟨C, hC0, hC j⟩
 
-/-- A uniform symbol vanishing at every frequency of norm at least `R` is a uniform symbol of every
-order `m'`: its mixed derivatives vanish for `‖ξ‖ > R`, and on the ball `‖ξ‖ ≤ R` the weights of any
-two orders are comparable. -/
+/-- A uniform symbol vanishing at every frequency of norm at least {lean}`R` is a uniform symbol of
+every order {lean}`m'`: its mixed derivatives vanish for $`\|\xi\| > R`, and on the ball
+$`\|\xi\| \le R` the weights of any two orders are comparable. -/
 theorem IsUniform.ofBoundedFrequencySupport {m' : ℝ} {a : Symbol n V W m} (ha : a.IsUniform)
     (R : ℝ) (hR : ∀ x ξ, R ≤ ‖ξ‖ → a.coefficient (x, ξ) = 0) :
     (ofBoundedFrequencySupport a.coefficient a.contDiff_coefficient R hR :
@@ -221,8 +235,8 @@ theorem IsUniform.ofBoundedFrequencySupport {m' : ℝ} {a : Symbol n V W m} (ha 
     rw [hzero.mixedDeriv_eq, mixedDeriv_zero, norm_zero]
     positivity
 
-/-- The `j`-th Littlewood–Paley piece of a symbol, as a symbol of order `-(n + 1)`: its frequency
-support is bounded, so it is a symbol of every order. -/
+/-- The {lean}`j`-th Littlewood–Paley piece of a symbol, as a symbol of order $`-(n + 1)`: its
+frequency support is bounded, so it is a symbol of every order. -/
 def littlewoodPaleyPieceOfOrder (a : Symbol n V W m) (j : ℕ) : Symbol n V W (-(n + 1)) :=
   ofBoundedFrequencySupport (a.littlewoodPaleyPiece φ j).coefficient
     (a.littlewoodPaleyPiece φ j).contDiff_coefficient (2 ^ j * φ.rOut)
@@ -233,16 +247,17 @@ theorem coefficient_littlewoodPaleyPieceOfOrder (a : Symbol n V W m) (j : ℕ) :
     (a.littlewoodPaleyPieceOfOrder φ j).coefficient = (a.littlewoodPaleyPiece φ j).coefficient :=
   coefficient_ofBoundedFrequencySupport _ _ _ _
 
-/-- The Littlewood–Paley pieces of a uniform symbol are uniform symbols of order `-(n + 1)`. -/
+/-- The Littlewood–Paley pieces of a uniform symbol are uniform symbols of order $`-(n + 1)`. -/
 theorem IsUniform.littlewoodPaleyPieceOfOrder {a : Symbol n V W m} (ha : a.IsUniform) (j : ℕ) :
     (a.littlewoodPaleyPieceOfOrder φ j).IsUniform :=
   (ha.littlewoodPaleyPiece φ j).ofBoundedFrequencySupport _ _
 
 /-! ### Dyadic estimates -/
 
-/-- Symbol estimates of the pieces, uniform in `j` for positions in a set `S`, give the dyadic
-estimates `‖∂ₓ^α ∂_ξ^β aⱼ(x, ξ)‖ ≤ C (2^j) ^ (m - |β|)` for positions in `S`, since `⟨ξ⟩` is
-comparable to `2^j` on the support of `ψⱼ`. -/
+/-- Symbol estimates of the pieces, uniform in $`j` for positions in a set {lean}`S`, give the
+dyadic estimates $`\|\partial_x^\alpha \partial_\xi^\beta a_j(x, \xi)\| \le C (2^j)^{m - |\beta|}`
+for positions in {lean}`S`, since $`\langle\xi\rangle` is comparable to $`2^j` on the support of
+$`\psi_j`. -/
 private theorem exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow_of_le (a : Symbol n V W m)
     {S : Set (CoordinateSpace n)} (α β : List (Fin n)) {C : ℝ} (hC0 : 0 ≤ C)
     (hC : ∀ (j : ℕ), ∀ x ∈ S, ∀ ξ, ‖mixedDeriv α β (a.littlewoodPaleyPiece φ j).coefficient x ξ‖ ≤
@@ -261,9 +276,10 @@ private theorem exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow_of_le (a 
   · rw [a.mixedDeriv_littlewoodPaleyPiece_eq_zero_of_notMem_tsupport φ α β x hξ, norm_zero]
     positivity
 
-/-- **Dyadic estimates.** For a uniform symbol of order `m`, the `j`-th piece and its mixed
-derivatives satisfy `‖∂ₓ^α ∂_ξ^β aⱼ(x, ξ)‖ ≤ C (2^j) ^ (m - |β|)` uniformly in `x`, `ξ` and `j`:
-each frequency derivative gains a factor `2^{-j}`. -/
+/-- *Dyadic estimates.* For a uniform symbol of order {lean}`m`, the $`j`-th piece and its mixed
+derivatives satisfy
+$`\|\partial_x^\alpha \partial_\xi^\beta a_j(x, \xi)\| \le C (2^j)^{m - |\beta|}` uniformly in $`x`,
+$`\xi` and $`j`: each frequency derivative gains a factor $`2^{-j}`. -/
 theorem IsUniform.exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow {a : Symbol n V W m}
     (ha : a.IsUniform) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ) x ξ,
@@ -274,11 +290,13 @@ theorem IsUniform.exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow {a : Sy
     (S := univ) α β hC0 fun j x _ ξ => hC j x ξ
   exact ⟨C', hC', fun j x ξ => h j x (mem_univ x) ξ⟩
 
-/-- **Integrated dyadic estimates.** For a uniform symbol of order `m` on `ℝⁿ`, the frequency
-integrals of the mixed derivatives of the `j`-th piece satisfy
-`∫ ‖∂ₓ^α ∂_ξ^β aⱼ(x, ξ)‖ dξ ≤ C (2^j) ^ (m - |β| + n)` uniformly in `x` and `j`: the piece is
-supported in a ball of radius `2^j φ.rOut`, of volume proportional to `2^{jn}`. For `m = 0` these
-are the bounds `∫ ‖∂_ξ^β aⱼ(x, ξ)‖ dξ ≤ A R ^ |β|` with `A = C 2^{jn}` and `R = 2^{-j}`. -/
+/-- *Integrated dyadic estimates.* For a uniform symbol of order {lean}`m` on $`\mathbb{R}^n`, the
+frequency integrals of the mixed derivatives of the $`j`-th piece satisfy
+$`\int \|\partial_x^\alpha \partial_\xi^\beta a_j(x, \xi)\| \, d\xi \le C (2^j)^{m - |\beta| + n}`
+uniformly in $`x` and $`j`: the piece is supported in a ball of radius
+$`2^j \operatorname{rOut}(\varphi)`, of volume proportional to $`2^{jn}`. For $`m = 0` these are the
+bounds $`\int \|\partial_\xi^\beta a_j(x, \xi)\| \, d\xi \le A R^{|\beta|}` with $`A = C 2^{jn}` and
+$`R = 2^{-j}`. -/
 theorem IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le {a : Symbol n V W m}
     (ha : a.IsUniform) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ) x,
@@ -294,9 +312,10 @@ theorem IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le {a : S
         fun h => hξ (φ.tsupport_inhomogeneousLittlewoodPaley_subset_closedBall j h)).trans_eq ?_
   rw [finrank_euclideanSpace_fin]
 
-/-- **Dyadic estimates on compact sets.** For a symbol of order `m` and a compact set `K` of
-positions, the `j`-th piece and its mixed derivatives satisfy
-`‖∂ₓ^α ∂_ξ^β aⱼ(x, ξ)‖ ≤ C (2^j) ^ (m - |β|)` for `x ∈ K`, uniformly in `ξ` and `j`. -/
+/-- *Dyadic estimates on compact sets.* For a symbol of order {lean}`m` and a compact set {lean}`K`
+of positions, the $`j`-th piece and its mixed derivatives satisfy
+$`\|\partial_x^\alpha \partial_\xi^\beta a_j(x, \xi)\| \le C (2^j)^{m - |\beta|}` for $`x \in K`,
+uniformly in $`\xi` and $`j`. -/
 theorem exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow (a : Symbol n V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ), ∀ x ∈ K, ∀ ξ,
@@ -307,8 +326,8 @@ theorem exists_norm_mixedDeriv_littlewoodPaleyPiece_le_two_pow (a : Symbol n V W
 
 /-! ### Frequency Laplacians of the pieces -/
 
-/-- **The frequency Laplacian powers of the pieces sum to that of the symbol.** At every point
-`∑ⱼ Δ_ξ^N aⱼ = Δ_ξ^N a`, with only finitely many nonzero terms. -/
+/-- *The frequency Laplacian powers of the pieces sum to that of the symbol.* At every point
+$`\sum_j \Delta_\xi^N a_j = \Delta_\xi^N a`, with only finitely many nonzero terms. -/
 theorem hasSum_coefficient_frequencyLaplacianPow_littlewoodPaleyPiece (a : Symbol n V W m)
     (N : ℕ) (x ξ : CoordinateSpace n) :
     HasSum (fun j => (frequencyLaplacianPow N (a.littlewoodPaleyPiece φ j)).coefficient (x, ξ))
@@ -331,8 +350,10 @@ theorem hasSum_coefficient_frequencyLaplacianPow_littlewoodPaleyPiece (a : Symbo
       φ.sum_inhomogeneousLittlewoodPaley_range_eq_one_of_norm_le (mem_ball_zero_iff.1 hη).le,
       one_smul]
 
-/-- Dyadic estimates `‖∂_ξ^β bⱼ(x, ξ)‖ ≤ C (2^j) ^ (μ - |β|)` of a family of symbols, for positions
-in a set `S`, persist for their frequency Laplacian powers, with `μ` lowered by `2N`. -/
+/-- Dyadic estimates $`\|\partial_\xi^\beta b_j(x, \xi)\| \le C (2^j)^{\mu - |\beta|}` of a family
+of symbols, for positions in a set {lean}`S`, persist for their frequency Laplacian powers, with
+{lean}`μ` lowered by $`2N`.
+-/
 private theorem exists_norm_mixedDeriv_frequencyLaplacianPow_le {μ : ℝ} (b : ℕ → Symbol n V W μ)
     {S : Set (CoordinateSpace n)}
     (hb : ∀ β : List (Fin n), ∃ C, 0 ≤ C ∧ ∀ (j : ℕ), ∀ x ∈ S, ∀ ξ,
@@ -352,9 +373,10 @@ private theorem exists_norm_mixedDeriv_frequencyLaplacianPow_le {μ : ℝ} (b : 
     push_cast
     ring_nf
 
-/-- **Integrated dyadic estimates for the frequency Laplacians of the pieces.** For a symbol of
-order `m` and a compact set `K` of positions, `∫ ‖Δ_ξ^N aⱼ(x, ξ)‖ dξ ≤ C (2^j) ^ (m - 2N + n)` for
-`x ∈ K`, uniformly in `j`. -/
+/-- *Integrated dyadic estimates for the frequency Laplacians of the pieces.* For a symbol of order
+{lean}`m` and a compact set {lean}`K` of positions,
+$`\int \|\Delta_\xi^N a_j(x, \xi)\| \, d\xi \le C (2^j)^{m - 2N + n}` for $`x \in K`, uniformly in
+$`j`. -/
 theorem exists_integral_norm_coefficient_frequencyLaplacianPow_littlewoodPaleyPiece_le
     (a : Symbol n V W m) {K : Set (CoordinateSpace n)} (hK : IsCompact K) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ), ∀ x ∈ K,
@@ -376,9 +398,11 @@ theorem exists_integral_norm_coefficient_frequencyLaplacianPow_littlewoodPaleyPi
         N (by simpa using hξ)).trans_eq ?_
   rw [finrank_euclideanSpace_fin]
 
-/-- **Integrated size of the pieces.** For a uniform symbol of order `m` on `ℝⁿ`, the pieces
-satisfy `∫ ‖aⱼ(x, ξ)‖ dξ ≤ C (2^j) ^ (m + n)` uniformly in `x` and `j`: the case `α = β = []` of
-`IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le`. -/
+/-- *Integrated size of the pieces.* For a uniform symbol of order {lean}`m` on $`\mathbb{R}^n`, the
+pieces satisfy $`\int \|a_j(x, \xi)\| \, d\xi \le C (2^j)^{m + n}` uniformly in $`x` and $`j`: the
+case $`\alpha = \beta = []` of
+{name}`IsUniform.exists_integral_norm_mixedDeriv_littlewoodPaleyPiece_le`.
+-/
 theorem IsUniform.exists_integral_norm_coefficient_littlewoodPaleyPiece_le {a : Symbol n V W m}
     (ha : a.IsUniform) :
     ∃ C, 0 ≤ C ∧ ∀ (j : ℕ) x,

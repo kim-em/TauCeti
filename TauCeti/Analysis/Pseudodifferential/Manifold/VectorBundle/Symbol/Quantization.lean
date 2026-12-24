@@ -12,78 +12,86 @@ import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantization of principal symbols between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`. The principal symbol `σ_m(P)` of a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`
-(`TauCeti.sectionClassicalPrincipalSymbol`) assigns a linear map `E_x → F_x` to every covector
-`ξ ∈ T*ₓM`. This file identifies the space of such principal symbols and shows that, on a
-σ-compact manifold, the principal symbol map completes the **principal symbol exact sequence**
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`. The principal symbol $`\sigma_m(P)` of a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m`
+({name}`TauCeti.sectionClassicalPrincipalSymbol`) assigns a linear map $`E_x \to F_x` to every
+covector $`\xi \in T^*_x M`. This file identifies the space of such principal symbols and shows
+that, on a σ-compact manifold, the principal symbol map completes the *principal symbol exact
+sequence*
 
-`0 → Ψ^{m-1}(E, F) → Ψ^m(E, F) → S^m_hom(T*M \ 0; Hom(E, F)) → 0`.
+$`0 \to \Psi^{m-1}(E, F) \to \Psi^m(E, F) \to S^m_{\mathrm{hom}}(T^*M \setminus 0; \operatorname{Hom}(E, F)) \to 0`.
 
-The target is the space of **smooth positively homogeneous `Hom(E, F)`-valued symbols of degree
-`m`** (`TauCeti.sectionHomogeneousCotangentSymbols`): the families `s(x, ξ) : E_x → F_x` whose
-readings
+The target is the space of *smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbols
+of degree $`m`* ({forward}`TauCeti.sectionHomogeneousCotangentSymbols`): the families
+$`s(x, \xi) : E_x \to F_x` whose readings
 
-`(x, ξ) ↦ χ(x) ψ(x) ℓ(t'ₓ (s(x, ξ) (t⁻¹ₓ v)))`
+$`(x, \xi) \mapsto \chi(x) \psi(x) \mathcal{l}(t'_x (s(x, \xi) (t^{-1}_x v)))`
 
-in all trivializations `t` of `E` and `t'` of `F`, for cutoffs `ψ` and `χ` supported in their base
-sets, vectors `v ∈ V` and functionals `ℓ` on `W`, are smooth positively homogeneous functions of
-degree `m` on the cotangent bundle (`TauCeti.homogeneousCotangentSymbols`). The principal symbol
-of every operator is such a symbol, since by the transformation law
-`TauCeti.classicalPrincipalSymbol_sectionEntry` its readings are the principal symbols of the
-matrix entries of the operator
-(`TauCeti.sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols`). This gives the
-principal symbol map `TauCeti.sectionClassicalPrincipalSymbolLinearMap`, whose kernel is the
-operators of order `m - 1` (`TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`).
+in all trivializations $`t` of $`E` and $`t'` of $`F`, for cutoffs $`\psi` and $`\chi` supported in
+their base sets, vectors $`v \in V` and functionals $`\mathcal{l}` on $`W`, are smooth positively
+homogeneous functions of degree $`m` on the cotangent bundle
+({name}`TauCeti.homogeneousCotangentSymbols`). The principal symbol of every operator is such a
+symbol, since by the transformation law {name}`TauCeti.classicalPrincipalSymbol_sectionEntry` its
+readings are the principal symbols of the matrix entries of the operator
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols`). This
+gives the principal symbol map {forward}`TauCeti.sectionClassicalPrincipalSymbolLinearMap`, whose
+kernel is the operators of order $`m - 1`
+({forward}`TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`).
 
-The fibrewise inverse of a smooth homogeneous symbol `s` of degree `m` that is bijective at every
-nonzero covector is a smooth homogeneous `Hom(F, E)`-valued symbol of degree `-m`
-(`TauCeti.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`), the bundle counterpart of
-`TauCeti.inv_mem_homogeneousCotangentSymbols`. Homogeneity of the inverse follows from that of `s`
-at points where the cutoffs of a reading do not vanish. For smoothness near a point `x` of the
-support of a reading, take a cutoff `φ` equal to `1` near `x` and supported in the common base set
-of the trivializations. The readings of `s` through `φ` in bases of `V` and `W` are smooth, and
-near `x` they are the entries of the matrix `A(x, ξ) = t'ₓ ∘ s(x, ξ) ∘ tₓ⁻¹ : V → W`. The reading
-of the inverse is read off from `A(x, ξ)⁻¹`
-(`Bundle.Trivialization.inverse_apply_of_bijective_conj`), and inversion is smooth on the
-invertible maps `V → W` (`ContDiffWithinAt.clm_inverse`).
+The fibrewise inverse of a smooth homogeneous symbol $`s` of degree $`m` that is bijective at every
+nonzero covector is a smooth homogeneous $`\operatorname{Hom}(F, E)`-valued symbol of degree $`-m`
+({forward}`TauCeti.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`), the bundle
+counterpart of {name}`TauCeti.inv_mem_homogeneousCotangentSymbols`. Homogeneity of the inverse
+follows from that of $`s` at points where the cutoffs of a reading do not vanish. For smoothness
+near a point $`x` of the support of a reading, take a cutoff $`\varphi` equal to $`1` near $`x` and
+supported in the common base set of the trivializations. The readings of $`s` through $`\varphi` in
+bases of $`V` and $`W` are smooth, and near $`x` they are the entries of the matrix
+$`A(x, \xi) = t'_x \circ s(x, \xi) \circ t_x^{-1} : V \to W`. The reading of the inverse is read off
+from $`A(x, \xi)^{-1}` ({name}`Bundle.Trivialization.inverse_apply_of_bijective_conj`), and
+inversion is smooth on the invertible maps $`V \to W` ({name}`ContDiffWithinAt.clm_inverse`).
 
 Conversely every such symbol vanishing over the complement of a compact set is a principal symbol
-(`exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq`),
+({forward (full := TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq)}`exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq`),
 and on a σ-compact manifold every such symbol is one
-(`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`). The operator is assembled from
-scalar operators tensored with cut-off frames. For a scalar classical pseudodifferential operator
-`A` of order `m`, a cut-off frame coefficient `ρ ℓ(t s)` of the sections `s` of `E` and a smooth
-section `σ` of `F`, the operator `s ↦ A (ρ ℓ(t s)) σ` has the rank-one principal symbol
+({forward}`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`). The operator is assembled
+from scalar operators tensored with cut-off frames. For a scalar classical pseudodifferential
+operator $`A` of order $`m`, a cut-off frame coefficient $`\rho \mathcal{l}(t s)` of the sections
+$`s` of $`E` and a smooth section $`\sigma` of $`F`, the operator
+$`s \mapsto A (\rho \mathcal{l}(t s)) \sigma` has the rank-one principal symbol
 
-`σ_m(x, ξ) u = σ_m(A)(x, ξ) ρ(x) ℓ(tₓ u) σ(x)`
+$`\sigma_m(x, \xi) u = \sigma_m(A)(x, \xi) \rho(x) \mathcal{l}(t_x u) \sigma(x)`
 
-(`TauCeti.sectionClassicalPrincipalSymbol_toSpanSingleton_comp_comp_cutoffFrameCoeff`). Take a
-finite partition of unity `ρᵢ` on the compact set, subordinate to the common base sets of
-trivializations `tᵢ` of `E` and `t'ᵢ` of `F`, cutoffs `θᵢ` equal to `1` near the supports of the
-`ρᵢ`, and bases `(bₖ)` of `V` and `(cⱼ)` of `W`. The scalar readings
-`ρᵢ(x) cⱼ*(t'ᵢ (s(x, ξ) (tᵢ⁻¹ bₖ)))` of `s` are the principal symbols of scalar operators `Aᵢⱼₖ`
-(`TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_eq`), and
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_toSpanSingleton_comp_comp_cutoffFrameCoeff`).
+Take a finite partition of unity $`\rho_i` on the compact set, subordinate to the common base sets
+of trivializations $`t_i` of $`E` and $`t'_i` of $`F`, cutoffs $`\theta_i` equal to $`1` near the
+supports of the $`\rho_i`, and bases $`(b_k)` of $`V` and $`(c_j)` of $`W`. The scalar readings
+$`\rho_i(x) c_j^*(t'_i(s(x, \xi)(t_i^{-1} b_k)))` of $`s` are the principal symbols of scalar
+operators $`A_{ijk}`
+({name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_classicalPrincipalSymbol_eq`), and
 
-`P s = ∑ᵢ ∑ⱼ ∑ₖ Aᵢⱼₖ (θᵢ bₖ*(tᵢ s)) θᵢ t'ᵢ⁻¹ cⱼ`
+$`P s = \sum_i \sum_j \sum_k A_{ijk}(\theta_i b_k^*(t_i s)) \theta_i {t'_i}^{-1} c_j`
 
-has principal symbol `∑ᵢ ρᵢ(x) s(x, ξ) = s(x, ξ)`: in the frames `tᵢ` and `t'ᵢ` the matrix
-entries of `s(x, ξ)` reassemble the linear map
-(`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoffFrameCoeff`, for
-any scalar operators `Aᵢⱼₖ` with these principal symbols).
+has principal symbol $`\sum_i \rho_i(x) s(x, \xi) = s(x, \xi)`: in the frames $`t_i` and $`t'_i` the
+matrix entries of $`s(x, \xi)` reassemble the linear map
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoffFrameCoeff`,
+for any scalar operators $`A_{ijk}` with these principal symbols).
 
-On a σ-compact manifold the partition of unity `ρᵢ` is infinite but locally finite, subordinate to
-a locally finite cover by relatively compact open sets `Oᵢ` inside the common base sets
-(`precise_refinement`), and the cutoffs `θᵢ` are supported in `Oᵢ`. Each operator above then has
-its outputs in `Oᵢ` and kills the sections vanishing on `Oᵢ`, so their locally finite sum is a
-classical pseudodifferential operator with principal symbol `∑ᵢ ρᵢ(x) s(x, ξ) = s(x, ξ)`
-(`TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators`,
-`TauCeti.sectionClassicalPrincipalSymbol_locallyFiniteSum`).
+On a σ-compact manifold the partition of unity $`\rho_i` is infinite but locally finite, subordinate
+to a locally finite cover by relatively compact open sets $`O_i` inside the common base sets
+({name}`precise_refinement`), and the cutoffs $`\theta_i` are supported in $`O_i`. Each operator
+above then has its outputs in $`O_i` and kills the sections vanishing on $`O_i`, so their locally
+finite sum is a classical pseudodifferential operator with principal symbol
+$`\sum_i \rho_i(x) s(x, \xi) = s(x, \xi)`
+({name}`TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators`,
+{name}`TauCeti.sectionClassicalPrincipalSymbol_locallyFiniteSum`).
 
 The quantization of principal symbols is how parametrices of elliptic operators between bundles
 start: the inverse of the principal symbol is quantized, and the error is then removed by a
@@ -91,59 +99,62 @@ Neumann series.
 
 ## Main definitions
 
-* `TauCeti.sectionHomogeneousCotangentSymbols n V E W F m`: the smooth positively homogeneous
-  `Hom(E, F)`-valued symbols of degree `m` on the cotangent bundle.
-* `TauCeti.sectionClassicalPrincipalSymbolLinearMap n V E W F m`: the principal symbol map
-  `Ψ^m(E, F) → S^m_hom(T*M \ 0; Hom(E, F))`.
+* {forward}`TauCeti.sectionHomogeneousCotangentSymbols` applied to $`n`, $`V`, $`E`, $`W`, $`F` and
+  $`m`: the smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbols of degree $`m`
+  on the cotangent bundle.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbolLinearMap` applied to $`n`, $`V`, $`E`, $`W`,
+  $`F` and $`m`: the principal symbol map
+  $`\Psi^m(E, F) \to S^m_{\mathrm{hom}}(T^*M \setminus 0; \operatorname{Hom}(E, F))`.
 
 ## Main results
 
-* `TauCeti.sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols`: principal
-  symbols are smooth homogeneous symbols.
-* `TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`: the kernel of the principal symbol map
-  is the operators of order `m - 1`.
-* `TauCeti.smul_mem_sectionHomogeneousCotangentSymbols`,
-  `TauCeti.smul_id_mem_sectionHomogeneousCotangentSymbols`: a smooth homogeneous scalar function
-  `a` of degree `m` times a smooth homogeneous symbol of degree `m'` is one of degree `m + m'`; in
-  particular `a • 1_E` is a smooth homogeneous `Hom(E, E)`-valued symbol of degree `m`.
-* `TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt`: a homogeneous family of
-  linear maps vanishing at the zero covector is a smooth homogeneous symbol once its cut-off chart
-  readings are smooth over the support of the cutoff.
-* `TauCeti.continuousOn_chartCotangentSymbol_of_continuousAt`: the cut-off chart readings of a
-  family of linear maps are continuous once they are continuous over the support of the cutoff.
-* `TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffOn_frameMatrix`: the same once, near
-  every point, its matrix in the preferred trivializations there is smooth.
-* `OpenPartialHomeomorph.chartHomogeneousSymbol_add`,
-  `OpenPartialHomeomorph.chartHomogeneousSymbol_smul`: the readings of a smooth homogeneous symbol
-  in a chart and trivializations are linear in the symbol.
-* `TauCeti.apply_smul_covector_of_mem_sectionHomogeneousCotangentSymbols`: a smooth homogeneous
-  symbol of degree `m` satisfies `s(x, c ξ) = c ^ m s(x, ξ)` for `c > 0`.
-* `TauCeti.apply_zero_of_mem_sectionHomogeneousCotangentSymbols`: a smooth homogeneous symbol
-  vanishes at the zero covector.
-* `TauCeti.comp_mem_sectionHomogeneousCotangentSymbols`: the fibrewise composite of smooth
-  homogeneous symbols of degrees `m` and `m'` is one of degree `m + m'`.
-* `TauCeti.exists_contDiffOn_frameMatrix`: in a chart, a smooth homogeneous symbol is read in a
-  pair of frames by a smooth family of matrices.
-* `TauCeti.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`: the fibrewise inverse of a
-  smooth homogeneous symbol bijective at nonzero covectors is a smooth homogeneous symbol.
-* `TauCeti.sectionClassicalPrincipalSymbol_toSpanSingleton_comp_comp_cutoffFrameCoeff`: the
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols`:
+  principal symbols are smooth homogeneous symbols.
+* {forward}`TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`: the kernel of the principal
+  symbol map is the operators of order $`m - 1`.
+* {forward}`TauCeti.smul_mem_sectionHomogeneousCotangentSymbols`,
+  {forward}`TauCeti.smul_id_mem_sectionHomogeneousCotangentSymbols`: a smooth homogeneous scalar
+  function $`a` of degree $`m` times a smooth homogeneous symbol of degree $`m'` is one of degree
+  $`m + m'`; in particular $`a \cdot 1_E` is a smooth homogeneous $`\operatorname{Hom}(E, E)`-valued
+  symbol of degree $`m`.
+* {forward}`TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt`: a homogeneous
+  family of linear maps vanishing at the zero covector is a smooth homogeneous symbol once its
+  cut-off chart readings are smooth over the support of the cutoff.
+* {forward}`TauCeti.continuousOn_chartCotangentSymbol_of_continuousAt`: the cut-off chart readings
+  of a family of linear maps are continuous once they are continuous over the support of the cutoff.
+* {forward}`TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffOn_frameMatrix`: the same
+  once, near every point, its matrix in the preferred trivializations there is smooth.
+* {forward}`OpenPartialHomeomorph.chartHomogeneousSymbol_add`,
+  {forward}`OpenPartialHomeomorph.chartHomogeneousSymbol_smul`: the readings of a smooth homogeneous
+  symbol in a chart and trivializations are linear in the symbol.
+* {forward}`TauCeti.apply_smul_covector_of_mem_sectionHomogeneousCotangentSymbols`: a smooth
+  homogeneous symbol of degree $`m` satisfies $`s(x, c \xi) = c^m s(x, \xi)` for $`c > 0`.
+* {forward}`TauCeti.apply_zero_of_mem_sectionHomogeneousCotangentSymbols`: a smooth homogeneous
+  symbol vanishes at the zero covector.
+* {forward}`TauCeti.comp_mem_sectionHomogeneousCotangentSymbols`: the fibrewise composite of smooth
+  homogeneous symbols of degrees $`m` and $`m'` is one of degree $`m + m'`.
+* {forward}`TauCeti.exists_contDiffOn_frameMatrix`: in a chart, a smooth homogeneous symbol is read
+  in a pair of frames by a smooth family of matrices.
+* {forward}`TauCeti.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`: the fibrewise inverse
+  of a smooth homogeneous symbol bijective at nonzero covectors is a smooth homogeneous symbol.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_toSpanSingleton_comp_comp_cutoffFrameCoeff`: the
   principal symbol of a scalar operator tensored with cut-off frames.
-* `TauCeti.sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoffFrameCoeff`:
-  scalar operators quantizing the readings of a symbol `s` over a common base set, tensored with
-  cut-off frames, add up to an operator with principal symbol `ρ s`.
-* `exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq`:
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoffFrameCoeff`:
+  scalar operators quantizing the readings of a symbol $`s` over a common base set, tensored with
+  cut-off frames, add up to an operator with principal symbol $`\rho s`.
+* {forward (full := TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq)}`exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq`:
   every smooth homogeneous symbol vanishing over the complement of a compact set is the principal
   symbol of a classical pseudodifferential operator between the bundles.
-* `TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`: on a σ-compact manifold the
-  principal symbol map is surjective.
-* `TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isSectionClassicalElliptic`: on a
-  σ-compact manifold every bundle carries elliptic operators of every real order.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`: on a σ-compact manifold
+  the principal symbol map is surjective.
+* {forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isSectionClassicalElliptic`:
+  on a σ-compact manifold every bundle carries elliptic operators of every real order.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.17
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.17
   and the discussion after Definition 18.1.20.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Proposition 5.2.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Proposition 5.2.
 -/
 
 public section
@@ -164,15 +175,17 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [∀ x, Module ℂ (F x)] [∀ x, TopologicalSpace (F x)] [FiberBundle W F] [VectorBundle ℂ W F]
   {m : ℝ}
 
-/-! ### Smooth homogeneous symbols with values in `Hom(E, F)` -/
+/-! ### Smooth homogeneous symbols with values in $`\operatorname{Hom}(E, F)` -/
 
 variable (n V E W F m) in
-/-- The **smooth positively homogeneous `Hom(E, F)`-valued symbols of degree `m`** on the
-cotangent bundle, where the principal symbols of the classical pseudodifferential operators of
-order `m` from `Γ(E)` to `Γ(F)` live: the families of linear maps `s(x, ξ) : E_x → F_x`, for
-`x ∈ M` and `ξ ∈ T*ₓM`, whose readings `χ(x) ψ(x) ℓ(t'ₓ (s(x, ξ) (t⁻¹ₓ v)))` in all trivializations
-`t` of `E` and `t'` of `F` in their atlases, for real smooth functions `ψ`, `χ` supported in their
-base sets, `v ∈ V` and complex-linear `ℓ : W → ℂ`, lie in `TauCeti.homogeneousCotangentSymbols`. -/
+/-- The *smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbols of degree
+{lean}`m`* on the cotangent bundle, where the principal symbols of the classical pseudodifferential
+operators of order {lean}`m` from $`\Gamma(E)` to $`\Gamma(F)` live: the families of linear maps
+$`s(x, \xi) : E_x \to F_x`, for $`x \in M` and $`\xi \in T^*_x M`, whose readings
+$`\chi(x) \psi(x) \mathcal{l}(t'_x (s(x, \xi) (t^{-1}_x v)))` in all trivializations $`t` of
+{lean}`E` and $`t'` of {lean}`F` in their atlases, for real smooth functions $`\psi`, $`\chi`
+supported in their base sets, $`v \in V` and complex-linear $`\mathcal{l} : W \to \mathbb{C}`, lie
+in {name}`TauCeti.homogeneousCotangentSymbols`. -/
 def sectionHomogeneousCotangentSymbols :
     Submodule ℂ ((x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x) where
   carrier := {s | ∀ (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -208,10 +221,11 @@ theorem mem_sectionHomogeneousCotangentSymbols_iff
   Iff.rfl
 
 omit [NormedSpace ℂ V] [VectorBundle ℂ V E] in
-/-- **Scalar multiples of homogeneous symbols.** If `a` is a smooth positively homogeneous function
-of degree `m` on the cotangent bundle and `s` a smooth positively homogeneous `Hom(E, F)`-valued
-symbol of degree `m'`, then `(x, ξ) ↦ a(x, ξ) s(x, ξ)` is a smooth positively homogeneous
-`Hom(E, F)`-valued symbol of degree `m + m'`. -/
+/-- *Scalar multiples of homogeneous symbols.* If {lean}`a` is a smooth positively homogeneous
+function of degree {lean}`m` on the cotangent bundle and {lean}`s` a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m'`, then
+$`(x, \xi) \mapsto a(x, \xi) s(x, \xi)` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree $`m + m'`. -/
 theorem smul_mem_sectionHomogeneousCotangentSymbols {m' : ℝ}
     {a : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (ha : a ∈ homogeneousCotangentSymbols n M m)
@@ -225,13 +239,15 @@ theorem smul_mem_sectionHomogeneousCotangentSymbols {m' : ℝ}
     ring
 
 omit [NormedSpace ℂ V] [VectorBundle ℂ V E] in
-/-- **Smooth homogeneous symbols from smoothness over the cutoff support.** A family `s` of linear
-maps `s(x, ξ) : E_x → F_x` is a smooth positively homogeneous `Hom(E, F)`-valued symbol of degree
-`m` once it vanishes at the zero covector, satisfies `s(x, c ξ) = c ^ m s(x, ξ)` for `c > 0`, and,
-for every smooth real `g` supported in the common base set of trivializations `t` of `E` and `t'`
-of `F`, its reading `(y, η) ↦ g(x) ℓ(t'ₓ (s(x, ξ) (tₓ⁻¹ v)))`, with `x = e⁻¹ y` and
-`ξ = ⟪η, ·⟫ ∘ de_x`, is smooth at every point of `e.target × {η ≠ 0}` lying over the support of
-`g`. Off that support the reading vanishes near the point, so it is smooth there as well. -/
+/-- *Smooth homogeneous symbols from smoothness over the cutoff support.* A family {lean}`s` of
+linear maps $`s(x, \xi) : E_x \to F_x` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m` once it vanishes at the zero covector,
+satisfies $`s(x, c \xi) = c^m s(x, \xi)` for $`c > 0`, and, for every smooth real $`g` supported in
+the common base set of trivializations {lean}`t` of {lean}`E` and {lean}`t'` of {lean}`F`, its
+reading $`(y, \eta) \mapsto g(x) \mathcal{l}(t'_x (s(x, \xi) (t_x^{-1} v)))`, with $`x = e^{-1} y`
+and $`\xi = \langle \eta, \cdot \rangle \circ de_x`, is smooth at every point of
+$`\operatorname{target}(e) \times \{\eta \neq 0\}` lying over the support of $`g`. Off that support
+the reading vanishes near the point, so it is smooth there as well. -/
 theorem mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (h0 : ∀ x, s x 0 = 0)
@@ -270,14 +286,16 @@ theorem mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt
       (by rw [chartCotangentSymbol_apply]; simp [image_eq_zero_of_notMem_tsupport hpg])
 
 omit [NormedSpace ℂ V] [∀ x, TopologicalSpace (E x)] [FiberBundle V E] [VectorBundle ℂ V E] in
-/-- **Continuous readings from continuity over the cutoff support.** Let `s` be a family of linear
-maps `s(x, ξ) : E_x → F_x`, and let `t` and `t'` be trivializations of `E` and `F` with smooth
-cutoffs `ψ`, `χ` supported in their base sets. If, for every continuous real `g` supported in the
-common base set, the reading `(y, η) ↦ g(x) ℓ(t'ₓ (s(x, ξ) (tₓ⁻¹ v)))`, with `x = e⁻¹ y` and
-`ξ = ⟪η, ·⟫ ∘ de_x`, is continuous at every point over `e.target ∩ e(tsupport g)`, then the reading
-of `s` through `χ ψ` is continuous on `e.target` times all frequencies. Off the support of `χ ψ`
-the reading vanishes near the point. This is the continuity counterpart of
-`TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt`. -/
+/-- *Continuous readings from continuity over the cutoff support.* Let {lean}`s` be a family of
+linear maps $`s(x, \xi) : E_x \to F_x`, and let {lean}`t` and {lean}`t'` be trivializations of
+{lean}`E` and {lean}`F` with smooth cutoffs {lean}`ψ`, {lean}`χ` supported in their base sets. If,
+for every continuous real $`g` supported in the common base set, the reading
+$`(y, \eta) \mapsto g(x) \mathcal{l}(t'_x (s(x, \xi) (t_x^{-1} v)))`, with $`x = e^{-1} y` and
+$`\xi = \langle \eta, \cdot \rangle \circ de_x`, is continuous at every point over
+$`\operatorname{target}(e) \cap e(\operatorname{tsupport}(g))`, then the reading of {lean}`s`
+through $`\chi \psi` is continuous on {lean}`e.target` times all frequencies. Off the support of
+$`\chi \psi` the reading vanishes near the point. This is the continuity counterpart of
+{name}`TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt`. -/
 theorem continuousOn_chartCotangentSymbol_of_continuousAt
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (t : Trivialization V (π V E)) (ψ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
@@ -323,9 +341,10 @@ variable (e : OpenPartialHomeomorph M (CoordinateSpace n))
   (χ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hχ : tsupport χ ⊆ t'.baseSet) (ℓ : W →L[ℂ] ℂ)
 
 omit [NormedSpace ℂ V] [VectorBundle ℂ V E] in
-/-- **Chart readings are additive in the symbol.** The reading
-`θ(y) χ(x) ψ(x) ℓ(t'ₓ (s(x, ξ) (t⁻¹ₓ v)))`, `x = e⁻¹ y`, of a sum of smooth homogeneous
-`Hom(E, F)`-valued symbols as a homogeneous symbol on `ℝⁿ` is the sum of their readings. -/
+/-- *Chart readings are additive in the symbol.* The reading
+$`\theta(y) \chi(x) \psi(x) \mathcal{l}(t'_x (s(x, \xi) (t^{-1}_x v)))`, $`x = e^{-1} y`, of a sum
+of smooth homogeneous $`\operatorname{Hom}(E, F)`-valued symbols as a homogeneous symbol on
+$`\mathbb{R}^n` is the sum of their readings. -/
 theorem _root_.OpenPartialHomeomorph.chartHomogeneousSymbol_add
     (s s' : sectionHomogeneousCotangentSymbols n V E W F m) :
     e.chartHomogeneousSymbol he θ
@@ -345,9 +364,10 @@ theorem _root_.OpenPartialHomeomorph.chartHomogeneousSymbol_add
   ring
 
 omit [NormedSpace ℂ V] [VectorBundle ℂ V E] in
-/-- **Chart readings are homogeneous in the symbol.** The reading
-`θ(y) χ(x) ψ(x) ℓ(t'ₓ (s(x, ξ) (t⁻¹ₓ v)))`, `x = e⁻¹ y`, of `c • s` as a homogeneous symbol on
-`ℝⁿ` is `c` times the reading of `s`. -/
+/-- *Chart readings are homogeneous in the symbol.* The reading
+$`\theta(y) \chi(x) \psi(x) \mathcal{l}(t'_x (s(x, \xi) (t^{-1}_x v)))`, $`x = e^{-1} y`, of
+$`c \cdot s` as a homogeneous symbol on $`\mathbb{R}^n` is {lean}`c` times the reading of {lean}`s`.
+-/
 theorem _root_.OpenPartialHomeomorph.chartHomogeneousSymbol_smul
     (c : ℂ) (s : sectionHomogeneousCotangentSymbols n V E W F m) :
     e.chartHomogeneousSymbol he θ
@@ -371,8 +391,8 @@ section Inverse
 
 variable {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
 
-/-- The fibrewise inverse `s(x, ξ)⁻¹ : F_x → E_x` of a family of linear maps
-`s(x, ξ) : E_x → F_x`, at the nonzero covectors where it is bijective, and `0` elsewhere. -/
+/-- The fibrewise inverse $`s(x, \xi)^{-1} : F_x \to E_x` of a family of linear maps
+$`s(x, \xi) : E_x \to F_x`, at the nonzero covectors where it is bijective, and $`0` elsewhere. -/
 private def inverseSymbol
     (s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) : F x →ₗ[ℂ] E x :=
@@ -396,8 +416,8 @@ private theorem inverseSymbol_apply_apply {x : M}
     LinearEquiv.coe_toLinearMap, LinearEquiv.ofBijective_symm_apply_apply]
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] in
-/-- Where `s` is positively homogeneous of degree `m` at `ξ`, its fibrewise inverse is positively
-homogeneous of degree `-m` at `ξ`. -/
+/-- Where {lean}`s` is positively homogeneous of degree {lean}`m` at {lean}`ξ`, its fibrewise
+inverse is positively homogeneous of degree $`-m` at {lean}`ξ`. -/
 private theorem inverseSymbol_smul_covector {x : M}
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) {c : ℝ} (hc : 0 < c)
     (hsc : s x (c • ξ) = ((c ^ m : ℝ) : ℂ) • s x ξ) :
@@ -423,9 +443,10 @@ variable [FiniteDimensional ℂ W]
 
 /-! ### Pointwise homogeneity and frame matrices -/
 
-/-- **Pointwise homogeneity.** At a point `x` where cutoffs `ψ` and `χ`, supported in the base sets
-of trivializations `t` of `E` and `t'` of `F`, do not vanish, a smooth homogeneous symbol `s` of
-degree `m` satisfies `s(x, c ξ) = c ^ m s(x, ξ)` for `c > 0`: its readings in `t` and `t'` are. -/
+/-- *Pointwise homogeneity.* At a point {lean}`x` where cutoffs {lean}`ψ` and {lean}`χ`, supported
+in the base sets of trivializations {lean}`t` of {lean}`E` and {lean}`t'` of {lean}`F`, do not
+vanish, a smooth homogeneous symbol {lean}`s` of degree {lean}`m` satisfies
+$`s(x, c \xi) = c^m s(x, \xi)` for $`c > 0`: its readings in {lean}`t` and {lean}`t'` are. -/
 private theorem apply_smul_covector_of_mul_ne_zero
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     {t : Trivialization V (π V E)} [MemTrivializationAtlas t]
@@ -448,10 +469,10 @@ private theorem apply_smul_covector_of_mul_ne_zero
 variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℂ V]
 
 omit [FiniteDimensional ℂ V] in
-/-- **Homogeneity of a smooth homogeneous symbol.** A smooth homogeneous symbol `s` of degree `m`
-satisfies `s(x, c ξ) = c ^ m s(x, ξ)` at every point `x` and for every `c > 0`: its readings
-through a cutoff equal to `1` at `x` and supported in the base sets of the preferred
-trivializations at `x` are positively homogeneous. -/
+/-- *Homogeneity of a smooth homogeneous symbol.* A smooth homogeneous symbol {lean}`s` of degree
+{lean}`m` satisfies $`s(x, c \xi) = c^m s(x, \xi)` at every point {lean}`x` and for every $`c > 0`:
+its readings through a cutoff equal to $`1` at {lean}`x` and supported in the base sets of the
+preferred trivializations at {lean}`x` are positively homogeneous. -/
 theorem apply_smul_covector_of_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) {c : ℝ} (hc : 0 < c) :
@@ -463,8 +484,8 @@ theorem apply_smul_covector_of_mem_sectionHomogeneousCotangentSymbols
     (hφU.trans inter_subset_right) (by simp [hφ1.self_of_nhds]) ξ hc
 
 omit [FiniteDimensional ℂ V] in
-/-- **Smooth homogeneous symbols vanish at the zero covector.** A smooth homogeneous symbol `s`
-satisfies `s(x, 0) = 0` at every point `x`. -/
+/-- *Smooth homogeneous symbols vanish at the zero covector.* A smooth homogeneous symbol {lean}`s`
+satisfies $`s(x, 0) = 0` at every point {lean}`x`. -/
 theorem apply_zero_of_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m) (x : M) : s x 0 = 0 := by
   obtain ⟨φ, hφU, hφ1⟩ :=
@@ -479,14 +500,15 @@ theorem apply_zero_of_mem_sectionHomogeneousCotangentSymbols
   simpa [hφ1.self_of_nhds] using h
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The matrix of a symbol in a pair of frames.** Let `s` be a smooth homogeneous symbol. In a
-chart `e` of the maximal atlas, let `φ` be a smooth function supported in the common base set of
-trivializations `t'` of `E` and `t` of `F`. There is a smooth family `A(y, η) : V → W` over
-`e.target × {η ≠ 0}` which, wherever `φ(x) = 1` with `x = e⁻¹ y` and `ξ = ⟪η, ·⟫ ∘ de_x`, reads
-`s(x, ξ)` in these frames: `A(y, η) v = tₓ (s(x, ξ) (t'ₓ⁻¹ v))`.
+/-- *The matrix of a symbol in a pair of frames.* Let {lean}`s` be a smooth homogeneous symbol. In a
+chart {lean}`e` of the maximal atlas, let {lean}`φ` be a smooth function supported in the common
+base set of trivializations {lean}`t'` of {lean}`E` and {lean}`t` of {lean}`F`. There is a smooth
+family $`A(y, \eta) : V \to W` over {lean}`e.target ×ˢ {η : CoordinateSpace n | η ≠ 0}` which,
+wherever $`\varphi(x) = 1` with $`x = e^{-1} y` and $`\xi = \langle \eta, \cdot \rangle \circ de_x`,
+reads $`s(x, \xi)` in these frames: $`A(y, \eta) v = t_x(s(x, \xi)({t'_x}^{-1} v))`.
 
-Its entries are the readings of `s` through `φ`, which are smooth since `s` is a smooth homogeneous
-symbol. -/
+Its entries are the readings of {lean}`s` through {lean}`φ`, which are smooth since {lean}`s` is a
+smooth homogeneous symbol. -/
 theorem exists_contDiffOn_frameMatrix
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -529,9 +551,10 @@ theorem exists_contDiffOn_frameMatrix
   exact congr($hL v)
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **The matrix of a bijective symbol is invertible.** In the situation of
-`TauCeti.exists_contDiffOn_frameMatrix`, if `s` is bijective at nonzero covectors, then wherever
-`φ(x) = 1` the matrix `A(y, η)` is invertible and its inverse reads `s(x, ξ)⁻¹`. -/
+/-- *The matrix of a bijective symbol is invertible.* In the situation of
+{name}`TauCeti.exists_contDiffOn_frameMatrix`, if {lean}`s` is bijective at nonzero covectors, then
+wherever $`\varphi(x) = 1` the matrix $`A(y, \eta)` is invertible and its inverse reads
+$`s(x, \xi)^{-1}`. -/
 private theorem exists_contDiffOn_inverse_frameMatrix
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hb : ∀ x ξ, ξ ≠ 0 → Function.Bijective (s x ξ))
@@ -558,11 +581,12 @@ private theorem exists_contDiffOn_inverse_frameMatrix
       (hAs q hφq)⟩
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- **Smoothness of a weighted reading from a local model.** In a chart `e` of the maximal atlas,
-let `p` be a point of `e.target × {η ≠ 0}` and `φ` a function equal to `1` near `e⁻¹ p.1`. If a
-function `f`, smooth at `p`, agrees with `R` at the points `(y, η)` of `e.target × {η ≠ 0}` with
-`φ(e⁻¹ y) = 1`, then `(y, η) ↦ g(e⁻¹ y) ℓ(R(y, η))` is smooth at `p` for every smooth real `g` on
-`M` and every functional `ℓ`. -/
+/-- *Smoothness of a weighted reading from a local model.* In a chart {lean}`e` of the maximal
+atlas, let {lean}`p` be a point of {lean}`e.target ×ˢ {η : CoordinateSpace n | η ≠ 0}` and {lean}`φ`
+a function equal to $`1` near $`e^{-1}(p_1)`. If a function {lean}`f`, smooth at {lean}`p`, agrees
+with {lean}`R` at the points $`(y, \eta)` of {lean}`e.target ×ˢ {η : CoordinateSpace n | η ≠ 0}`
+with $`\varphi(e^{-1} y) = 1`, then $`(y, \eta) \mapsto g(e^{-1} y) \mathcal{l}(R(y, \eta))` is
+smooth at {lean}`p` for every smooth real {lean}`g` on {lean}`M` and every functional {lean}`ℓ`. -/
 private theorem contDiffWithinAt_ofReal_mul_of_eqOn_eq_one {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℂ X] {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -586,13 +610,15 @@ private theorem contDiffWithinAt_ofReal_mul_of_eqOn_eq_one {X : Type*} [NormedAd
     with q hq hqφ
   simp [hfR q hq hqφ]
 
-/-- **Smoothness of the inverse reading at a point of the support.** Let `s` be a smooth
-homogeneous symbol that is bijective at nonzero covectors. In a chart `e` of the maximal atlas, let
-`g` be a smooth function supported in the common base set of trivializations `t'` of `E` and `t`
-of `F`. The reading `(y, η) ↦ g(x) ℓ(t'ₓ (s(x, ξ)⁻¹ (tₓ⁻¹ w)))`, with `x = e⁻¹ y` and
-`ξ = ⟪η, ·⟫ ∘ de_x`, is smooth near every point of `e.target × {η ≠ 0}` over the support of `g`:
-near such a point it is read from the inverse of the matrix of `s`, and inversion is smooth on the
-invertible maps `V → W`. -/
+/-- *Smoothness of the inverse reading at a point of the support.* Let {lean}`s` be a smooth
+homogeneous symbol that is bijective at nonzero covectors. In a chart {lean}`e` of the maximal
+atlas, let {lean}`g` be a smooth function supported in the common base set of trivializations
+{lean}`t'` of {lean}`E` and {lean}`t` of {lean}`F`. The reading
+$`(y, \eta) \mapsto g(x) \ell(t'_x(s(x, \xi)^{-1}(t_x^{-1} w)))`, with $`x = e^{-1} y` and
+$`\xi = \langle \eta, \cdot \rangle \circ de_x`, is smooth near every point of
+{lean}`e.target ×ˢ {η : CoordinateSpace n | η ≠ 0}` over the support of {lean}`g`: near such a point
+it is read from the inverse of the matrix of {lean}`s`, and inversion is smooth on the invertible
+maps $`V \to W`. -/
 private theorem contDiffWithinAt_inverseSymbol_reading
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hb : ∀ x ξ, ξ ≠ 0 → Function.Bijective (s x ξ))
@@ -621,7 +647,7 @@ private theorem contDiffWithinAt_inverseSymbol_reading
       |>.comp_contDiffWithinAt p ((hA p hp).clm_inverse (hAinv p hp hp1).1))
     (fun q hq hqφ ↦ by simp [(hAinv q hq hqφ).2 w]) hg ℓ
 
-/-- **The inverse of a bijective symbol is a smooth homogeneous symbol.** -/
+/-- *The inverse of a bijective symbol is a smooth homogeneous symbol.* -/
 private theorem inverseSymbol_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hb : ∀ x ξ, ξ ≠ 0 → Function.Bijective (s x ξ)) :
@@ -634,12 +660,15 @@ private theorem inverseSymbol_mem_sectionHomogeneousCotangentSymbols
     fun _ _ _ _ _ hg hgt w ℓ _ he _ hp hpg ↦
       contDiffWithinAt_inverseSymbol_reading hs hb he hg hgt w ℓ hp hpg
 
-/-- **The inverse of a bijective symbol.** If a smooth positively homogeneous `Hom(E, F)`-valued
-symbol `s` of degree `m` is bijective at every nonzero covector, its fibrewise inverses
-`s(x, ξ)⁻¹ : F_x → E_x` form a smooth positively homogeneous `Hom(F, E)`-valued symbol of degree
-`-m`: there is `s'` in `TauCeti.sectionHomogeneousCotangentSymbols n W F V E (-m)` with
-`s'(x, ξ) ∘ s(x, ξ) = 1` and `s(x, ξ) ∘ s'(x, ξ) = 1` for every nonzero covector `ξ ∈ T*ₓM`. This
-is the bundle counterpart of `TauCeti.inv_mem_homogeneousCotangentSymbols`. -/
+/-- *The inverse of a bijective symbol.* If a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol {lean}`s` of degree {lean}`m` is bijective at every
+nonzero covector, its fibrewise inverses $`s(x, \xi)^{-1} : F_x \to E_x` form a smooth positively
+homogeneous $`\operatorname{Hom}(F, E)`-valued symbol of degree $`-m`: there is $`s'` in
+{lean}`TauCeti.sectionHomogeneousCotangentSymbols n W F V E (-m)` with
+$`s'(x, \xi) \circ s(x, \xi) = 1` and $`s(x, \xi) \circ s'(x, \xi) = 1` for every nonzero covector
+$`\xi \in T^*_x M`. This is the bundle counterpart of
+{name}`TauCeti.inv_mem_homogeneousCotangentSymbols`.
+-/
 theorem exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hb : ∀ x ξ, ξ ≠ 0 → Function.Bijective (s x ξ)) :
@@ -662,11 +691,12 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [∀ x, Module ℂ (G x)] [∀ x, TopologicalSpace (G x)] [FiberBundle U G] [VectorBundle ℂ U G]
   {m' : ℝ}
 
-/-- **Smoothness of the reading of a composite at a point of the support.** In a chart `e` of the
-maximal atlas, let `g` be a smooth function supported in the common base set of trivializations
-`t` of `E` and `t''` of `G`. Near a point of `e.target × {η ≠ 0}` over the support of `g`, the
-reading of `s ∘ s'` is that of the product `A A'` of the frame matrices of `s` and `s'` through
-the preferred trivialization of `F` there, which is smooth. -/
+/-- *Smoothness of the reading of a composite at a point of the support.* In a chart {lean}`e` of
+the maximal atlas, let {lean}`g` be a smooth function supported in the common base set of
+trivializations {lean}`t` of {lean}`E` and {lean}`t''` of {lean}`G`. Near a point of
+{lean}`e.target ×ˢ {η : CoordinateSpace n | η ≠ 0}` over the support of {lean}`g`, the reading of
+$`s \circ s'` is that of the product $`A A'` of the frame matrices of {lean}`s` and {lean}`s'`
+through the preferred trivialization of {lean}`F` there, which is smooth. -/
 private theorem contDiffWithinAt_comp_reading
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → F x →ₗ[ℂ] G x}
     {s' : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -707,10 +737,11 @@ private theorem contDiffWithinAt_comp_reading
   have hq₀ : e.symm q.1 ∈ t₀.baseSet := (hφU (subset_tsupport _ (by simp [hqφ]))).1.2
   simp [hAs q hqφ, hA's q hqφ, hq₀]
 
-/-- **Composition of smooth homogeneous symbols.** If `s'` is a smooth positively homogeneous
-`Hom(E, F)`-valued symbol of degree `m'` and `s` a smooth positively homogeneous `Hom(F, G)`-valued
-symbol of degree `m`, their fibrewise composite `(x, ξ) ↦ s(x, ξ) ∘ s'(x, ξ)` is a smooth positively
-homogeneous `Hom(E, G)`-valued symbol of degree `m + m'`. -/
+/-- *Composition of smooth homogeneous symbols.* If {lean}`s'` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m'` and {lean}`s` a smooth positively
+homogeneous $`\operatorname{Hom}(F, G)`-valued symbol of degree {lean}`m`, their fibrewise composite
+$`(x, \xi) \mapsto s(x, \xi) \circ s'(x, \xi)` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, G)`-valued symbol of degree $`m + m'`. -/
 theorem comp_mem_sectionHomogeneousCotangentSymbols
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → F x →ₗ[ℂ] G x}
     {s' : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -739,14 +770,16 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
 omit [VectorBundle ℂ V E] [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **Smooth homogeneous symbols from smooth frame matrices.** A family `s` of linear maps
-`s(x, ξ) : E_x → F_x` that vanishes at the zero covector and satisfies `s(x, c ξ) = c ^ m s(x, ξ)`
-for `c > 0` is a smooth positively homogeneous `Hom(E, F)`-valued symbol of degree `m` once, near
-every point `x₀` and in every chart `e` of the maximal atlas, its matrix in the preferred
-trivializations of `E` and `F` at `x₀` is smooth: there is a smooth family `C(y, η) : V → W` over
-the points of `e.target × {η ≠ 0}` lying over a neighbourhood `U` of `x₀` with
-`C(y, η) v = t'ₓ (s(x, ξ) (tₓ⁻¹ v))`, where `x = e⁻¹ y` and `ξ = ⟪η, ·⟫ ∘ de_x`. The readings of
-`s` in any other trivializations differ from this matrix by the smooth transition maps. -/
+/-- *Smooth homogeneous symbols from smooth frame matrices.* A family {lean}`s` of linear maps
+$`s(x, \xi) : E_x \to F_x` that vanishes at the zero covector and satisfies
+$`s(x, c \xi) = c^m s(x, \xi)` for $`c > 0` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m` once, near every point $`x_0` and in
+every chart $`e` of the maximal atlas, its matrix in the preferred trivializations of {lean}`E` and
+{lean}`F` at $`x_0` is smooth: there is a smooth family $`C(y, \eta) : V \to W` over the points of
+$`\operatorname{target}(e) \times \{\eta \neq 0\}` lying over a neighbourhood $`U` of $`x_0` with
+$`C(y, \eta) v = t'_x (s(x, \xi) (t_x^{-1} v))`, where $`x = e^{-1} y` and
+$`\xi = \langle \eta, \cdot \rangle \circ de_x`. The readings of {lean}`s` in any other
+trivializations differ from this matrix by the smooth transition maps. -/
 theorem mem_sectionHomogeneousCotangentSymbols_of_contDiffOn_frameMatrix
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (h0 : ∀ x, s x 0 = 0)
@@ -808,9 +841,10 @@ theorem mem_sectionHomogeneousCotangentSymbols_of_contDiffOn_frameMatrix
     Trivialization.continuousLinearMapAt_apply_of_mem (R := ℂ) t' hxt']
   simp only [t₀.symm_apply_apply_mk hxt₀, t₀'.symm_apply_apply_mk hxt₀']
 
-/-- **Principal symbols are smooth homogeneous symbols.** The principal symbol of order `m` of an
-operator `P : Γ(E) → Γ(F)` is a smooth positively homogeneous `Hom(E, F)`-valued symbol of degree
-`m`: its readings in frames are the principal symbols of the matrix entries of `P`. -/
+/-- *Principal symbols are smooth homogeneous symbols.* The principal symbol of order {lean}`m` of
+an operator $`P : \Gamma(E) \to \Gamma(F)` is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m`: its readings in frames are the
+principal symbols of the matrix entries of {lean}`P`. -/
 theorem sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols :
     sectionClassicalPrincipalSymbol m P ∈ sectionHomogeneousCotangentSymbols n V E W F m := by
   by_cases hP : P ∈ sectionClassicalPseudodifferentialOperators m
@@ -826,10 +860,11 @@ theorem sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols :
 
 omit [FiniteDimensional ℂ W] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **Scalar symbols act on every bundle.** If `a` is a smooth positively homogeneous function of
-degree `m` on the cotangent bundle, then `(x, ξ) ↦ a(x, ξ) • 1_{E_x}` is a smooth positively
-homogeneous `Hom(E, E)`-valued symbol of degree `m`: it is `a` times the principal symbol of the
-identity, which is `1` at nonzero covectors, while `a` vanishes at the zero covector. -/
+/-- *Scalar symbols act on every bundle.* If {lean}`a` is a smooth positively homogeneous function
+of degree {lean}`m` on the cotangent bundle, then $`(x, \xi) \mapsto a(x, \xi) \cdot 1_{E_x}` is a
+smooth positively homogeneous $`\operatorname{Hom}(E, E)`-valued symbol of degree {lean}`m`: it is
+{lean}`a` times the principal symbol of the identity, which is $`1` at nonzero covectors, while
+{lean}`a` vanishes at the zero covector. -/
 theorem smul_id_mem_sectionHomogeneousCotangentSymbols
     {a : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
     (ha : a ∈ homogeneousCotangentSymbols n M m) :
@@ -849,10 +884,10 @@ theorem smul_id_mem_sectionHomogeneousCotangentSymbols
 /-! ### The principal symbol map -/
 
 variable (n V E W F m) in
-/-- **The principal symbol map** `σ_m` from the classical pseudodifferential operators of order
-`m` from `Γ(E)` to `Γ(F)` to the smooth positively homogeneous `Hom(E, F)`-valued symbols of
-degree `m`. Its kernel is the operators of order `m - 1`
-(`TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`). -/
+/-- *The principal symbol map* $`\sigma_m` from the classical pseudodifferential operators of order
+{lean}`m` from $`\Gamma(E)` to $`\Gamma(F)` to the smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbols of degree {lean}`m`. Its kernel is the operators of order
+$`m - 1` ({forward}`TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`). -/
 def sectionClassicalPrincipalSymbolLinearMap :
     sectionClassicalPseudodifferentialOperators (n := n) (V := V) (E := E) (W := W) (F := F) m
       →ₗ[ℂ] sectionHomogeneousCotangentSymbols n V E W F m where
@@ -873,8 +908,8 @@ theorem coe_sectionClassicalPrincipalSymbolLinearMap_apply
   (rfl)
 
 variable (n V E W F m) in
-/-- **The kernel of the principal symbol map** is the classical pseudodifferential operators of
-order `m - 1`. -/
+/-- *The kernel of the principal symbol map* is the classical pseudodifferential operators of
+order $`m - 1`. -/
 theorem ker_sectionClassicalPrincipalSymbolLinearMap :
     LinearMap.ker (sectionClassicalPrincipalSymbolLinearMap n V E W F m) =
       (sectionClassicalPseudodifferentialOperators (m - 1)).comap
@@ -887,11 +922,12 @@ theorem ker_sectionClassicalPrincipalSymbolLinearMap :
 
 /-! ### Scalar operators tensored with cut-off frames -/
 
-/-- **The principal symbol of a scalar operator tensored with cut-off frames.** Let `A` be a
-classical pseudodifferential operator of order `m` on the complex-valued smooth functions on `M`,
-`ρ ℓ(t s)` a cut-off frame coefficient of the sections `s` of `E` and `σ` a smooth section of `F`.
-The principal symbol of `s ↦ A (ρ ℓ(t s)) σ` at `ξ ∈ T*ₓM` is the rank-one map
-`u ↦ σ_m(A)(x, ξ) ρ(x) ℓ(tₓ u) σ(x)`. -/
+/-- *The principal symbol of a scalar operator tensored with cut-off frames.* Let {lean}`A` be a
+classical pseudodifferential operator of order {lean}`m` on the complex-valued smooth functions on
+{lean}`M`, $`\rho \mathcal{l}(t s)` a cut-off frame coefficient of the sections $`s` of {lean}`E`
+and {lean}`σ` a smooth section of {lean}`F`. The principal symbol of
+$`s \mapsto A (\rho \mathcal{l}(t s)) \sigma` at $`\xi \in T^*_x M` is the rank-one map
+$`u \mapsto \sigma_m(A)(x, \xi) \rho(x) \mathcal{l}(t_x u) \sigma(x)`. -/
 theorem sectionClassicalPrincipalSymbol_toSpanSingleton_comp_comp_cutoffFrameCoeff
     {A : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯ →ₗ[ℂ]
       C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯}
@@ -944,13 +980,15 @@ theorem sectionClassicalPrincipalSymbol_toSpanSingleton_comp_comp_cutoffFrameCoe
 
 /-! ### Quantization of principal symbols -/
 
-/-- **The principal symbol of scalar quantizations tensored with frames over a common base set.**
-Let `t` and `t'` be trivializations of `E` and `F` in their atlases, `θ` a real smooth function
-supported in both base sets and `ρ` a real smooth function with `θ = 1` on the support of `ρ`. If
-scalar classical pseudodifferential operators `Aⱼₖ` of order `m` have principal symbols the
-readings `ρ(x) θ(x) cⱼ*(t'ₓ (s(x, ξ) (t⁻¹ₓ bₖ)))` of a family `s(x, ξ) : E_x → F_x` of linear maps,
-for the bases `(bₖ)` of `V` and `(cⱼ)` of `W`, then the operator
-`u ↦ ∑ⱼ ∑ₖ Aⱼₖ (θ bₖ*(t u)) θ t'⁻¹ cⱼ` has principal symbol `ρ s`. -/
+/-- *The principal symbol of scalar quantizations tensored with frames over a common base set.* Let
+{lean}`t` and {lean}`t'` be trivializations of {lean}`E` and {lean}`F` in their atlases, {lean}`θ` a
+real smooth function supported in both base sets and {lean}`ρ` a real smooth function with
+$`\theta = 1` on the support of {lean}`ρ`. If scalar classical pseudodifferential operators
+$`A_{jk}` of order {lean}`m` have principal symbols the readings
+$`\rho(x) \theta(x) c_j^*(t'_x(s(x, \xi)(t^{-1}_x b_k)))` of a family $`s(x, \xi) : E_x \to F_x` of
+linear maps, for the bases $`(b_k)` of {lean}`V` and $`(c_j)` of {lean}`W`, then the operator
+$`u \mapsto \sum_j \sum_k A_{jk}(\theta b_k^*(t u)) \theta {t'}^{-1} c_j` has principal symbol
+$`\rho s`. -/
 theorem sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoffFrameCoeff
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t] (t' : Trivialization W (π W F))
@@ -1007,14 +1045,16 @@ theorem sectionClassicalPrincipalSymbol_sum_sum_toSpanSingleton_comp_comp_cutoff
   simp only [LinearMap.coe_toContinuousLinearMap', Complex.ofReal_one, mul_one]
   ring
 
-/-- **Quantization over a common base set.** Let `t` and `t'` be trivializations of `E` and `F` in
-their atlases, `O` an open set contained in both base sets and `ρ` a real smooth function whose
-support is compact and contained in `O`. For a smooth positively homogeneous `Hom(E, F)`-valued
-symbol `s` of degree `m`, the symbol `ρ s` is the principal symbol of the operator
-`s ↦ ∑ⱼ ∑ₖ Aⱼₖ (θ bₖ*(t s)) θ t'⁻¹ cⱼ` built from scalar operators `Aⱼₖ` quantizing the readings
-`ρ(x) cⱼ*(t'ₓ (s(x, ξ) (t⁻¹ₓ bₖ)))` of `s`, for bases `(bₖ)` of `V` and `(cⱼ)` of `W` and a cutoff
-`θ` equal to `1` near the support of `ρ` and supported in `O`. Its outputs are supported in `O`,
-and it kills the sections vanishing on `O`. -/
+/-- *Quantization over a common base set.* Let {lean}`t` and {lean}`t'` be trivializations of
+{lean}`E` and {lean}`F` in their atlases, {lean}`O` an open set contained in both base sets and
+{lean}`ρ` a real smooth function whose support is compact and contained in {lean}`O`. For a smooth
+positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbol {lean}`s` of degree {lean}`m`, the
+symbol $`\rho s` is the principal symbol of the operator
+$`s \mapsto \sum_j \sum_k A_{jk}(\theta b_k^*(t s)) \theta {t'}^{-1} c_j` built from scalar
+operators $`A_{jk}` quantizing the readings $`\rho(x) c_j^*(t'_x(s(x, \xi)(t^{-1}_x b_k)))` of
+{lean}`s`, for bases $`(b_k)` of {lean}`V` and $`(c_j)` of {lean}`W` and a cutoff $`\theta` equal to
+$`1` near the support of {lean}`ρ` and supported in {lean}`O`. Its outputs are supported in
+{lean}`O`, and it kills the sections vanishing on {lean}`O`. -/
 private theorem exists_mem_sectionClassicalPseudodifferentialOperators_eq_smul
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m) (t : Trivialization V (π V E))
@@ -1055,10 +1095,10 @@ private theorem exists_mem_sectionClassicalPseudodifferentialOperators_eq_smul
       · simp [hu x (hθO (subset_tsupport _ hx))]
     simp [h0]
 
-/-- **Quantization of principal symbols between bundles.** Every smooth positively homogeneous
-`Hom(E, F)`-valued symbol `s` of degree `m` on the cotangent bundle of `M` that vanishes over the
-complement of a compact set is the principal symbol of a classical pseudodifferential operator of
-order `m` from `Γ(E)` to `Γ(F)`. -/
+/-- *Quantization of principal symbols between bundles.* Every smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol {lean}`s` of degree {lean}`m` on the cotangent bundle of
+{lean}`M` that vanishes over the complement of a compact set is the principal symbol of a classical
+pseudodifferential operator of order {lean}`m` from $`\Gamma(E)` to $`\Gamma(F)`. -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq
     {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m) {K : Set M} (hK : IsCompact K)
@@ -1092,13 +1132,15 @@ theorem exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalP
       Complex.ofReal_one, one_smul]
   · simp [hsK x hxK]
 
-/-- **The principal symbol map is surjective on a σ-compact manifold**: every smooth positively
-homogeneous `Hom(E, F)`-valued symbol of degree `m` on the cotangent bundle is the principal
-symbol of a classical pseudodifferential operator of order `m` from `Γ(E)` to `Γ(F)`. With
-`TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`, this is the exactness of
-`0 → Ψ^{m-1}(E, F) → Ψ^m(E, F) → S^m_hom(T*M \ 0; Hom(E, F)) → 0`. The operator is the locally
-finite sum of quantizations of the symbols `ρᵢ s`, for a partition of unity `ρᵢ` subordinate to a
-locally finite cover by relatively compact open sets over which both bundles are trivial. -/
+/-- *The principal symbol map is surjective on a σ-compact manifold*: every smooth positively
+homogeneous $`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m` on the cotangent bundle is
+the principal symbol of a classical pseudodifferential operator of order {lean}`m` from $`\Gamma(E)`
+to $`\Gamma(F)`. With {name}`TauCeti.ker_sectionClassicalPrincipalSymbolLinearMap`, this is the
+exactness of
+$`0 \to \Psi^{m-1}(E, F) \to \Psi^m(E, F) \to S^m_{\mathrm{hom}}(T^*M \setminus 0; \operatorname{Hom}(E, F)) \to 0`.
+The operator is the locally finite sum of quantizations of the symbols $`\rho_i s`, for a partition
+of unity $`\rho_i` subordinate to a locally finite cover by relatively compact open sets over which
+both bundles are trivial. -/
 theorem sectionClassicalPrincipalSymbolLinearMap_surjective [SigmaCompactSpace M] :
     Function.Surjective (sectionClassicalPrincipalSymbolLinearMap n V E W F m) := by
   rintro ⟨s, hs⟩
@@ -1150,10 +1192,10 @@ theorem sectionClassicalPrincipalSymbolLinearMap_surjective [SigmaCompactSpace M
 omit [FiniteDimensional ℂ W] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
 open scoped ComplexOrder in
-/-- **Elliptic operators of every order.** On a σ-compact manifold, every bundle `E` carries, for
-every real `m`, an elliptic classical pseudodifferential operator `Λ : Γ(E) → Γ(E)` of order `m`.
-Composing with such an operator changes the order of an operator without changing its
-characteristic set. -/
+/-- *Elliptic operators of every order.* On a σ-compact manifold, every bundle {lean}`E` carries,
+for every real {lean}`m`, an elliptic classical pseudodifferential operator
+$`\Lambda : \Gamma(E) \to \Gamma(E)` of order {lean}`m`. Composing with such an operator changes the
+order of an operator without changing its characteristic set. -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_isSectionClassicalElliptic
     [SigmaCompactSpace M] (m : ℝ) :
     ∃ Λ ∈ sectionClassicalPseudodifferentialOperators (n := n) (V := V) (E := E) (W := V) (F := E)

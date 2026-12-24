@@ -15,21 +15,27 @@ import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted position slices of uniform symbols
 
-For a uniform symbol `b` (`IsUniform`) without compact spatial support, integrating by parts
-`2(n + 1)` times in frequency trades `(1 + ‖y - x‖²) ^ (n + 1)` against `(1 - Δ_ξ) ^ (n + 1)`
-(`oneSubFrequencyLaplacian`). This file defines `TauCeti.Symbol.weightedSlice`:
-`z ↦ (1 + ‖z‖²) ^ (-(n + 1)) • b(x + z, ξ)`, proving uniform rapid decay of its Fourier transform
-(`IsUniform.exists_norm_fourier_weightedSlice_le`), joint continuity, and differentiation under the
-integral in `(x, ξ)`.
+For a uniform symbol $`b` ({name (full := TauCeti.Symbol.IsUniform)}`IsUniform`) without compact
+spatial support, integrating by parts $`2(n + 1)` times in frequency trades
+$`(1 + \|y - x\|^2)^{n + 1}` against $`(1 - \Delta_{\xi})^{n + 1}`
+({name (full := TauCeti.Symbol.oneSubFrequencyLaplacian)}`oneSubFrequencyLaplacian`). This file
+defines {forward}`TauCeti.Symbol.weightedSlice`:
+$`z \mapsto (1 + \|z\|^2)^{-(n + 1)} \cdot b(x + z, \xi)`, proving uniform rapid decay of its
+Fourier transform
+({forward (full := TauCeti.Symbol.IsUniform.exists_norm_fourier_weightedSlice_le)}`IsUniform.exists_norm_fourier_weightedSlice_le`),
+joint continuity, and differentiation under the integral in $`(x, \xi)`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* H. Kumano-go, *Pseudo-Differential Operators*, MIT Press, 1981, Chapter 2, §1–§2.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* H. Kumano-go, _Pseudo-Differential Operators_, MIT Press, 1981, Chapter 2, §1–§2.
 -/
 
 public section
@@ -65,7 +71,8 @@ private lemma exists_norm_iteratedFDeriv_displacementWeight_le (k : ℕ) :
       (by push_cast; linarith [Nat.cast_nonneg (α := ℝ) n, Nat.cast_nonneg (α := ℝ) k]))
     (by positivity) (le_max_right _ _))⟩
 
-/-- The weighted position slice `z ↦ (1 + ‖z‖²) ^ (-(n + 1)) • b(x + z, ξ)` of `b` around `x`. -/
+/-- The weighted position slice $`z \mapsto (1 + \|z\|^2)^{-(n + 1)} \cdot b(x + z, \xi)` of
+{lean}`b` around {lean}`x`. -/
 def weightedSlice (b : Symbol n V W m) (x ξ z : CoordinateSpace n) : V →L[ℂ] W :=
   displacementWeight n z • b.coefficient (x + z, ξ)
 
@@ -100,8 +107,8 @@ private lemma IsUniform.exists_norm_iteratedFDeriv_slice_le {b : Symbol n V W m}
       ((b.contDiff_coefficient_slice ξ).of_le (mod_cast le_top)) y).trans
       (Finset.sum_le_sum fun r _ ↦ by simpa [mixedDeriv_def, coordinateDeriv_nil] using hC r y ξ)⟩
 
-/-- Every `z`-derivative of `weightedSlice b x ξ` is bounded by `C ⟨ξ⟩ ^ m ⟨z⟩ ^ (-(n + 1))`,
-uniformly in `x`, `ξ` and `z`. -/
+/-- Every $`z`-derivative of $`\operatorname{weightedSlice}(b, x, \xi)` is bounded by
+$`C \langle\xi\rangle^m \langle z\rangle^{-(n + 1)}`, uniformly in $`x`, $`\xi` and $`z`. -/
 theorem IsUniform.exists_norm_iteratedFDeriv_weightedSlice_le {b : Symbol n V W m}
     (hb : b.IsUniform) (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x ξ z : CoordinateSpace n,
@@ -148,8 +155,10 @@ private lemma IsUniform.exists_integral_norm_iteratedFDeriv_weightedSlice_le {b 
       (integrable_one_add_norm_sq_rpow_neg_succ_div_two.const_mul _) (hC x ξ)).trans_eq
       (by rw [integral_const_mul]; ring)⟩
 
-/-- **Rapid decay of the Fourier transform of the weighted position slice.** For a uniform symbol
-`b` of order `m`, `(1 + ‖η‖) ^ N ‖𝓕 (weightedSlice b x ξ) η‖ ≤ C ⟨ξ⟩ ^ m` uniformly in `x, ξ, η`. -/
+/-- *Rapid decay of the Fourier transform of the weighted position slice.* For a uniform symbol
+{lean}`b` of order {lean}`m`,
+$`(1 + \|\eta\|)^N \, \|\mathcal{F}(\operatorname{weightedSlice}(b, x, \xi))(\eta)\| \le C \langle\xi\rangle^m`
+uniformly in $`x, \xi, \eta`. -/
 theorem IsUniform.exists_one_add_norm_pow_mul_norm_fourier_weightedSlice_le
     {b : Symbol n V W m} (hb : b.IsUniform) (N : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ x ξ η : CoordinateSpace n,
@@ -174,7 +183,9 @@ theorem IsUniform.exists_one_add_norm_pow_mul_norm_fourier_weightedSlice_le
       (by gcongr; nlinarith [Real.two_le_pi] : ‖η‖ ^ N ≤ (2 * π * ‖η‖) ^ N) (norm_nonneg _)).trans
       hN) (by positivity)).trans_eq (by ring)
 
-/-- For every real `r`, `‖𝓕 (weightedSlice b x ξ) η‖ ≤ C ⟨ξ⟩ ^ m ⟨η⟩ ^ (-r)` uniformly. -/
+/-- For every real {lean}`r`,
+$`\|\mathcal{F}(\operatorname{weightedSlice}(b, x, \xi))(\eta)\| \le C \langle\xi\rangle^m \langle\eta\rangle^{-r}`
+uniformly. -/
 theorem IsUniform.exists_norm_fourier_weightedSlice_le {b : Symbol n V W m}
     (hb : b.IsUniform) (r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ x ξ η : CoordinateSpace n,
@@ -187,7 +198,9 @@ theorem IsUniform.exists_norm_fourier_weightedSlice_le {b : Symbol n V W m}
   rw [neg_div, Real.rpow_neg (by positivity), ← div_eq_mul_inv, le_div_iff₀ (by positivity)]
   exact (mul_le_mul_of_nonneg_left hw (norm_nonneg _)).trans (by rw [mul_comm]; exact hC x ξ η)
 
-/-- The Fourier transform `(p, η) ↦ 𝓕 (weightedSlice b p.1 p.2) η` is jointly continuous. -/
+/-- The Fourier transform
+{lean}`fun ((p, η) : (CoordinateSpace n × CoordinateSpace n) × CoordinateSpace n) ↦ 𝓕 (weightedSlice b p.1 p.2) η`
+is jointly continuous. -/
 theorem IsUniform.continuous_fourier_weightedSlice {b : Symbol n V W m} (hb : b.IsUniform) :
     Continuous fun q : (CoordinateSpace n × CoordinateSpace n) × CoordinateSpace n ↦
       𝓕 (weightedSlice b q.1.1 q.1.2) q.2 := by
@@ -258,7 +271,9 @@ private lemma IsUniform.exists_sum_norm_deriv_weightedSlice_ball_le {b : Symbol 
   · have := hC₁0 j; rw [← norm_iteratedFDeriv_zero (𝕜 := ℝ)]; exact (hC₁ j _ _ _).trans (by gcongr)
   · have := hC₂0 j; rw [← norm_iteratedFDeriv_zero (𝕜 := ℝ)]; exact (hC₂ j _ _ _).trans (by gcongr)
 
-/-- Differentiation of `p ↦ 𝓕 (weightedSlice b p.1 p.2) η` under the Fourier integral. -/
+/-- Differentiation of
+{lean}`fun p : CoordinateSpace n × CoordinateSpace n ↦ 𝓕 (weightedSlice b p.1 p.2) η` under the
+Fourier integral. -/
 theorem IsUniform.differentiableAt_fourier_weightedSlice_and_fderiv {b : Symbol n V W m}
     (hb : b.IsUniform) (η : CoordinateSpace n) (p₀ : CoordinateSpace n × CoordinateSpace n) :
     DifferentiableAt ℝ (fun p ↦ 𝓕 (weightedSlice b p.1 p.2) η) p₀ ∧
@@ -279,7 +294,9 @@ theorem IsUniform.differentiableAt_fourier_weightedSlice_and_fderiv {b : Symbol 
     (integrable_one_add_norm_sq_rpow_neg_succ_div_two.const_mul D) p₀
     (fun z p hp ↦ by simpa only [norm_smul, Circle.norm_coe, one_mul] using hD z p hp)
 
-/-- For each `η`, `(x, ξ) ↦ 𝓕 (weightedSlice b x ξ) η` is smooth (`C^∞`). -/
+/-- For each {lean}`η`,
+{lean}`fun ((x, ξ) : CoordinateSpace n × CoordinateSpace n) ↦ 𝓕 (weightedSlice b x ξ) η` is smooth
+($`C^{\infty}`). -/
 theorem IsUniform.contDiff_fourier_weightedSlice {b : Symbol n V W m} (hb : b.IsUniform)
     (η : CoordinateSpace n) :
     ContDiff ℝ ∞ fun p : CoordinateSpace n × CoordinateSpace n ↦

@@ -10,39 +10,46 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Resolven
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.L2
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of Seeley's chart quantizations of an operator of Laplace type
 
-Let `P : Γ(V) → Γ(V)` be a real differential operator of order at most `2` on the sections of a
-real vector bundle `V` over a manifold `M` modelled on `ℝⁿ`. Seeley's construction of the powers
-of the realization of the complexification of `P` reads `P` in charts `eᵢ` and frames along a
-basis `b` of the model fibre, and replaces the summands of order `2` of the resulting matrix
-differential symbol by a scalar `qᵢ(x, ξ) • id`. It then quantizes, in each chart, classical matrix
-symbols whose principal symbols are functions of `qᵢ`, and patches the results into an operator
-`∑ᵢ θᵢ Op(cᵢ) φᵢ` on the sections of `ℂ ⊗ V` (`OpenPartialHomeomorph.sectionChartQuantization`).
+Let $`P : \Gamma(V) \to \Gamma(V)` be a real differential operator of order at most $`2` on the
+sections of a real vector bundle $`V` over a manifold $`M` modelled on $`\mathbb{R}^n`. Seeley's
+construction of the powers of the realization of the complexification of $`P` reads $`P` in charts
+$`e_i` and frames along a basis $`b` of the model fibre, and replaces the summands of order $`2` of
+the resulting matrix differential symbol by a scalar $`q_i(x, \xi) \cdot id`. It then quantizes, in
+each chart, classical matrix symbols whose principal symbols are functions of $`q_i`, and patches
+the results into an operator $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` on the sections of
+$`\mathbb{C} \otimes V` ({name}`OpenPartialHomeomorph.sectionChartQuantization`).
 
-This file computes the principal symbols of these operators, for powers of every real exponent,
-and identifies the Sobolev chart quantization `Op_χ(c)` on smooth sections with them.
+This file computes the principal symbols of these operators, for powers of every real exponent, and
+identifies the Sobolev chart quantization $`\operatorname{Op}_{\chi}(c)` on smooth sections with
+them.
 
 ## Main results
 
-* `TauCeti.apply_eq_neg_of_sectionPrincipalSymbol_eq_smul`: at a nonzero covector `ξ ∈ T*ₓM` at
-  which the geometric principal symbol of `P` is `r • id`, Seeley's chart scalar is
-  `qᵢ(eᵢ x, η) = -r` at the frequency `η` dual to `ξ ∘ (deᵢ)⁻¹`.
-* `TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`: if the
-  classical matrix symbols `cᵢ` of order `m` have principal symbols `ψᵢ qᵢ ^ a • id`, with `ψᵢ = 1`
-  near the support of the partition of unity `φᵢ`, then `∑ᵢ θᵢ Op(cᵢ) φᵢ` has principal symbol
-  `(-r) ^ a • id`.
-* `TauCeti.sectionChartSobolevToLpSection_sectionChartSobolevQuantization_smooth`: read in `L²`,
-  the Sobolev chart quantization `Op_χ(c)` of a smooth section `u` is the class of
-  `∑ᵢ θᵢ Op(cᵢ) φᵢ u`.
+* {forward}`TauCeti.apply_eq_neg_of_sectionPrincipalSymbol_eq_smul`: at a nonzero covector
+  $`\xi \in T^*_x M` at which the geometric principal symbol of $`P` is $`r \cdot id`, Seeley's
+  chart scalar is $`q_i(e_i x, \eta) = -r` at the frequency $`\eta` dual to
+  $`\xi \circ (de_i)^{-1}`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`:
+  if the classical matrix symbols $`c_i` of order $`m` have principal symbols
+  $`\psi_i q_i^a \cdot id`, with $`\psi_i = 1` near the support of the partition of unity
+  $`\varphi_i`, then $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` has principal symbol
+  $`(-r)^a \cdot id`.
+* {forward}`TauCeti.sectionChartSobolevToLpSection_sectionChartSobolevQuantization_smooth`: read in
+  $`L^2`, the Sobolev chart quantization $`\operatorname{Op}_{\chi}(c)` of a smooth section $`u` is
+  the class of $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i u`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers of an elliptic operator and their principal symbols).
 -/
 
@@ -73,13 +80,14 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
   (t : Trivialization F (π F V)) [MemTrivializationAtlas t] (ht : e.source ⊆ t.baseSet)
 
-/-- **Seeley's chart scalar is the principal symbol of `-P`.** Let `q` be the scalar symbol of the
-summands of order `2` of a matrix differential symbol that agrees, near the support of `ψ`, with
-the classical symbol of the matrix of compressions of `P` in the chart `e` and the frame `t` along
-`b`, by a cutoff `θ` equal to `1` on the support of `ψ`, as in Seeley's construction. At a point
-`e x` of the support of `ψ`, and a nonzero covector `ξ ∈ T*ₓM` at which the geometric principal
-symbol of `P` is `r • id`, `q (e x, η) = -r` at the frequency `η` dual to `ξ ∘ (de_x)⁻¹`, provided
-the model fibre is nonzero. -/
+/-- *Seeley's chart scalar is the principal symbol of $`-P`.* Let {lean}`q` be the scalar symbol of
+the summands of order $`2` of a matrix differential symbol that agrees, near the support of
+{lean}`ψ`, with the classical symbol of the matrix of compressions of {lean}`P` in the chart
+{lean}`e` and the frame {lean}`t` along {lean}`b`, by a cutoff {lean}`θ` equal to $`1` on the
+support of {lean}`ψ`, as in Seeley's construction. At a point {lean}`e x` of the support of
+{lean}`ψ`, and a nonzero covector $`\xi \in T^*_x M` at which the geometric principal symbol of
+{lean}`P` is $`r \cdot id`, $`q(e(x), \eta) = -r` at the frequency $`\eta` dual to
+$`\xi \circ (de_x)^{-1}`, provided the model fibre is nonzero. -/
 theorem apply_eq_neg_of_sectionPrincipalSymbol_eq_smul [Nonempty ι]
     {θ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθψ : ∀ y ∈ tsupport ψ, θ y = 1)
     {κ : Type*} {k : κ → ℕ} {s : Finset κ} {v : ∀ α, Fin (k α) → CoordinateSpace n}
@@ -177,8 +185,8 @@ omit [ChartedSpace (CoordinateSpace n) M] [T2Space M] [IsManifold 𝓘(ℝ, Coor
   [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V 𝓘(ℝ, CoordinateSpace n)]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)] [Fintype γ] in
 include ht in
-/-- Cutoffs `θᵢ` on the chart targets, carried back to `M` by the charts `eᵢ`, are supported in the
-base sets of the complexified frames `tᵢ`, which contain the chart sources. -/
+/-- Cutoffs $`\theta_i` on the chart targets, carried back to {lean}`M` by the charts $`e_i`, are
+supported in the base sets of the complexified frames $`t_i`, which contain the chart sources. -/
 theorem symm_image_tsupport_subset_baseSet_complexification
     (θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)) (i : γ) :
     (e i).symm '' tsupport (θ i) ⊆ ((t i).complexification).baseSet :=
@@ -186,8 +194,9 @@ theorem symm_image_tsupport_subset_baseSet_complexification
     (fun i ↦ ((e i).symm_image_tsupport_subset_source (θ i)).trans (ht i)) i
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [DecidableEq ι] in
-/-- Seeley's chart quantization `∑ᵢ θᵢ Op(cᵢ) φᵢ` of classical matrix symbols `cᵢ` of order `m` is
-a classical pseudodifferential operator of order `m` on the sections of `ℂ ⊗ V`. -/
+/-- Seeley's chart quantization $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` of classical
+matrix symbols $`c_i` of order {lean}`m` is a classical pseudodifferential operator of order
+{lean}`m` on the sections of $`\mathbb{C} \otimes V`. -/
 theorem sum_sectionChartQuantization_mem_sectionClassicalPseudodifferentialOperators
     {φ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
     (hθt : ∀ i, (e i).symm '' tsupport (θ i) ⊆ ((t i).complexification).baseSet)
@@ -202,12 +211,13 @@ theorem sum_sectionChartQuantization_mem_sectionClassicalPseudodifferentialOpera
       (t i).complexification (t i).complexification (θ i) (φ i) (hθt i) (hφt i) ((c i).map Φ)
 
 include ht in
-/-- **The principal symbol of Seeley's chart quantization.** Let the classical matrix symbols `cᵢ`
-of order `m` have principal symbols `ψᵢ(x) qᵢ(x, ξ) ^ a • id` at nonzero frequencies, where `qᵢ` is
-Seeley's chart scalar of `P` as in `TauCeti.apply_eq_neg_of_sectionPrincipalSymbol_eq_smul`. Then
-at a nonzero covector `ξ ∈ T*ₓM` at which the geometric principal symbol of `P` is `r • id`, the
-chart quantization `∑ᵢ θᵢ Op(cᵢ) φᵢ` on the sections of `ℂ ⊗ V` has principal symbol
-`(-r) ^ a • id`. -/
+/-- *The principal symbol of Seeley's chart quantization.* Let the classical matrix symbols $`c_i`
+of order {lean}`m` have principal symbols $`\psi_i(x) q_i(x, \xi)^a \cdot id` at nonzero
+frequencies, where $`q_i` is Seeley's chart scalar of {lean}`P` as in
+{name}`TauCeti.apply_eq_neg_of_sectionPrincipalSymbol_eq_smul`. Then at a nonzero covector
+$`\xi \in T^*_x M` at which the geometric principal symbol of {lean}`P` is $`r \cdot id`, the chart
+quantization $`\sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` on the sections of
+$`\mathbb{C} \otimes V` has principal symbol $`(-r)^a \cdot id`. -/
 theorem sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul
     {φ ψ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
     (hφ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (φ i) 1 x = 1)
@@ -287,11 +297,12 @@ variable [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [Borel
 
 omit [DecidableEq ι] in
 include hρ in
-/-- **Seeley's chart quantization on smooth sections.** Read in `L²(ℂ ⊗ V, μ)`, the chart
-quantization `Op_χ(c) : H^r(M; ℂ ⊗ V) → H^{r - m}(M; ℂ ⊗ V)` of classical matrix symbols `cᵢ` of
-order `m ≤ r`, applied to a smooth section `u`, is the class of the smooth section `∑ᵢ Op(cᵢ) u`,
-the sum of the chart quantizations (`OpenPartialHomeomorph.sectionChartQuantization`) of the
-`cᵢ`. -/
+/-- *Seeley's chart quantization on smooth sections.* Read in $`L^2(\mathbb{C} \otimes V, \mu)`, the
+chart quantization
+$`\operatorname{Op}_{\chi}(c) : H^r(M; \mathbb{C} \otimes V) \to H^{r - m}(M; \mathbb{C} \otimes V)`
+of classical matrix symbols $`c_i` of order $`m \le r`, applied to a smooth section {lean}`u`, is
+the class of the smooth section $`\sum_i \operatorname{Op}(c_i) u`, the sum of the chart
+quantizations ({name}`OpenPartialHomeomorph.sectionChartQuantization`) of the $`c_i`. -/
 theorem sectionChartSobolevToLpSection_sectionChartSobolevQuantization_smooth
     {φ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}
     (hθt : ∀ i, (e i).symm '' tsupport (θ i) ⊆ ((t i).complexification).baseSet)

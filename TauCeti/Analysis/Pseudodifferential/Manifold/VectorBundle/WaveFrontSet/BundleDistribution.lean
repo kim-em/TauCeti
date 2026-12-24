@@ -8,68 +8,80 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.DensityTranspose
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.MicrolocalEllipticRegularity
 import TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.BundleMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wave front sets of distributional sections under pseudodifferential operators
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, `n ≠ 0`, let `E`, `F` be smooth complex vector
-bundles over `M` with finite-dimensional model fibres, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m`. It acts on the distributional sections of `E`
-(`TauCeti.BundleDistribution`) through its density transpose, `u ↦ u ∘ Pᵗ`
-(`ContinuousLinearMap.extendBundleDistributionCLM`). This file proves the microlocal properties
-of this action (Hörmander III, §18.1), for every distributional section `u` of `E` and real `s`:
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, let $`E`, $`F` be smooth
+complex vector bundles over $`M` with finite-dimensional model fibres, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`. It acts on
+the distributional sections of $`E` ({name}`TauCeti.BundleDistribution`) through its density
+transpose, $`u \mapsto u \circ P^t` ({name}`ContinuousLinearMap.extendBundleDistributionCLM`). This
+file proves the microlocal properties of this action (Hörmander III, §18.1), for every
+distributional section $`u` of $`E` and real $`s`:
 
-* **microlocality**: `WF(P u) ⊆ WF(u)`, in the namespace `TauCeti.BundleTest`
-  (`waveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset`),
-  and, on the `H^s` scale, `WF_{s - m}(P u) ⊆ WF_s(u)`
-  (`sobolevWaveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset`);
-  in particular `P` does not enlarge singular supports;
-* **microlocal elliptic regularity**: `WF(u) ⊆ WF(P u) ∪ Char(P) ∪ -Char(P)`
-  (`waveFrontSet_subset_waveFrontSet_extendBundleDistributionCLM_union`),
-  and `WF_{s + m}(u) ⊆ WF_s(P u) ∪ Char(P) ∪ -Char(P)`, where `Char(P)` is the characteristic set
-  `TauCeti.sectionClassicalCharacteristicSet` and `-Char(P)` consists of the covectors `ξ` with
-  `-ξ ∈ Char(P)`;
-* for elliptic `P`, whose characteristic set is empty: `WF(P u) = WF(u)` and
-  `WF_{s - m}(P u) = WF_s(u)`
-  (`TauCeti.IsSectionClassicalElliptic.waveFrontSet_extendBundleDistributionCLM`,
-  `TauCeti.IsSectionClassicalElliptic.sobolevWaveFrontSet_extendBundleDistributionCLM`), and the
-  same for singular supports;
-* **detection by elliptic test operators**: `ξ ∉ WF(u)` exactly when some classical
-  pseudodifferential operator `P : Γ(E) → Γ(E)` of order `0`, characteristic neither at `ξ` nor at
-  `-ξ`, gives `P u` an empty wave front set
-  (`TauCeti.BundleTest.notMem_waveFrontSet_iff_exists_extendBundleDistributionCLM`), and, for every
-  real `m`, `ξ ∉ WF_s(u)` exactly when some such `P` of order `m` gives `P u` an empty `H^{s - m}`
-  wave front set
-  (`TauCeti.BundleTest.notMem_sobolevWaveFrontSet_iff_exists_extendBundleDistributionCLM`). This
-  identifies the Fourier-decay definition of the wave front set of a distributional section with
-  the definition by elliptic test operators.
+* *microlocality*: $`\operatorname{WF}(P u) \subseteq \operatorname{WF}(u)`, in the namespace
+  {name}`TauCeti.BundleTest`
+  ({forward (full := TauCeti.BundleTest.waveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset)}`waveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset`),
+  and, on the $`H^s` scale, $`\operatorname{WF}_{s - m}(P u) \subseteq \operatorname{WF}_s(u)`
+  ({forward (full := TauCeti.BundleTest.sobolevWaveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset)}`sobolevWaveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset`);
+  in particular $`P` does not enlarge singular supports;
+* *microlocal elliptic regularity*:
+  $`\operatorname{WF}(u) \subseteq \operatorname{WF}(P u) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`
+  ({forward (full := TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_extendBundleDistributionCLM_union)}`waveFrontSet_subset_waveFrontSet_extendBundleDistributionCLM_union`),
+  and
+  $`\operatorname{WF}_{s + m}(u) \subseteq \operatorname{WF}_s(P u) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`,
+  where $`\operatorname{Char}(P)` is the characteristic set
+  {name}`TauCeti.sectionClassicalCharacteristicSet` and $`-\operatorname{Char}(P)` consists of the
+  covectors $`\xi` with $`-\xi \in \operatorname{Char}(P)`;
+* for elliptic $`P`, whose characteristic set is empty:
+  $`\operatorname{WF}(P u) = \operatorname{WF}(u)` and
+  $`\operatorname{WF}_{s - m}(P u) = \operatorname{WF}_s(u)`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.waveFrontSet_extendBundleDistributionCLM`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.sobolevWaveFrontSet_extendBundleDistributionCLM`),
+  and the same for singular supports;
+* *detection by elliptic test operators*: $`\xi \notin \operatorname{WF}(u)` exactly when some
+  classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(E)` of order $`0`, characteristic
+  neither at $`\xi` nor at $`-\xi`, gives $`P u` an empty wave front set
+  ({forward}`TauCeti.BundleTest.notMem_waveFrontSet_iff_exists_extendBundleDistributionCLM`), and,
+  for every real $`m`, $`\xi \notin \operatorname{WF}_s(u)` exactly when some such $`P` of order
+  $`m` gives $`P u` an empty $`H^{s - m}` wave front set
+  ({forward}`TauCeti.BundleTest.notMem_sobolevWaveFrontSet_iff_exists_extendBundleDistributionCLM`).
+  This identifies the Fourier-decay definition of the wave front set of a distributional section
+  with the definition by elliptic test operators.
 
-The corresponding statements for the transpose action `T ↦ T ∘ P` on functionals on the bundle
-tests of `F` are `TauCeti.BundleTest.waveFrontSet_sectionPseudodifferentialDualCLM_subset`,
-`TauCeti.BundleTest.sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_subset` and
-`TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_sectionPseudodifferentialDualCLM_union`. They
-transfer to distributional sections because `P u` is the transpose by an operator `Q : Γ(F) → Γ(E)`
-of order `m` applied to `u` read through smooth isomorphisms of `E` and `F` with their dual-density
-bundles (`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`).
-Here `Q` is a formal adjoint of `P`, so its principal symbol is bijective exactly where that of `P`
-is, and `Char(Q) = Char(P)`. Smooth bundle isomorphisms change neither wave front sets nor `H^s`
-wave front sets (`TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_mapLinearMap`,
-`TauCeti.BundleTest.sobolevWaveFrontSet_localOperatorDualCLM_mapLinearMap`).
+The corresponding statements for the transpose action $`T \mapsto T \circ P` on functionals on the
+bundle tests of $`F` are
+{name}`TauCeti.BundleTest.waveFrontSet_sectionPseudodifferentialDualCLM_subset`,
+{name}`TauCeti.BundleTest.sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_subset` and
+{name}`TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_sectionPseudodifferentialDualCLM_union`.
+They transfer to distributional sections because $`P u` is the transpose by an operator
+$`Q : \Gamma(F) \to \Gamma(E)` of order $`m` applied to $`u` read through smooth isomorphisms of
+$`E` and $`F` with their dual-density bundles
+({name}`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`).
+Here $`Q` is a formal adjoint of $`P`, so its principal symbol is bijective exactly where that of
+$`P` is, and $`\operatorname{Char}(Q) = \operatorname{Char}(P)`. Smooth bundle isomorphisms change
+neither wave front sets nor $`H^s` wave front sets
+({name}`TauCeti.BundleTest.waveFrontSet_localOperatorDualCLM_mapLinearMap`,
+{name}`TauCeti.BundleTest.sobolevWaveFrontSet_localOperatorDualCLM_mapLinearMap`).
 
 The detection by test operators runs the other way. The transpose-side characterization
-`TauCeti.BundleTest.notMem_waveFrontSet_iff_exists_sectionPseudodifferentialDualCLM` provides a
-test operator `Q` for the functional corresponding to `u`, and `Q` is a formal adjoint of the
-operator `P` sought: once fibre metrics are fixed, every transpose by `Q` is the action of its
+{name}`TauCeti.BundleTest.notMem_waveFrontSet_iff_exists_sectionPseudodifferentialDualCLM` provides
+a test operator $`Q` for the functional corresponding to $`u`, and $`Q` is a formal adjoint of the
+operator $`P` sought: once fibre metrics are fixed, every transpose by $`Q` is the action of its
 formal adjoint on distributional sections, read through the same isomorphisms
-(`exists_forall_exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq` in
-`TauCeti.BundleTest`).
+({name (full := TauCeti.BundleTest.exists_forall_exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq)}`exists_forall_exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`
+in {name}`TauCeti.BundleTest`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators between sections of vector bundles, their action on
-  distributional sections, and the wave front set of `P u`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+  distributional sections, and the wave front set of $`P u`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.2 (wave front sets of distributional sections of vector bundles).
 -/
 
@@ -101,10 +113,11 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
 
 omit [NeZero n] [∀ x, IsTopologicalAddGroup (E x)] [∀ x, ContinuousSMul ℝ (E x)]
   [∀ x, IsTopologicalAddGroup (F x)] [∀ x, ContinuousSMul ℝ (F x)] in
-/-- Smooth isomorphisms `ϕ` and `ψ` of `E` and `F` with their dual-density bundles change no wave
-front set: reading distributional sections of `E` through `ϕ` preserves wave front sets and `H^s`
-wave front sets, and whenever the action of `P : Γ(E) → Γ(F)` is a transpose by `Q` read through
-`ϕ` and `ψ`, it has the same wave front sets as that transpose. -/
+/-- Smooth isomorphisms {lean}`ϕ` and {lean}`ψ` of {lean}`E` and {lean}`F` with their dual-density
+bundles change no wave front set: reading distributional sections of {lean}`E` through {lean}`ϕ`
+preserves wave front sets and $`H^s` wave front sets, and whenever the action of
+$`P : \Gamma(E) \to \Gamma(F)` is a transpose by $`Q` read through {lean}`ϕ` and {lean}`ψ`, it has
+the same wave front sets as that transpose. -/
 private theorem waveFrontSet_localOperatorDualCLM_dualDensity
     {ϕ : ∀ x, E x ≃L[ℝ] (E x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x)}
     (hϕ : ContMDiff (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, V))
@@ -156,10 +169,10 @@ private theorem waveFrontSet_localOperatorDualCLM_dualDensity
     exact sobolevWaveFrontSet_localOperatorDualCLM_mapLinearMap hψ' hψ
       (fun x v ↦ (ψ x).symm_apply_apply v) s _
 
-/-- For wave front sets and `H^s` wave front sets, the action of `P` on distributional sections of
-`E` behaves like the transpose by an operator `Q : Γ(F) → Γ(E)` of the same order and with the same
-characteristic set, on functionals on the tests of `E` corresponding to the distributional
-sections. -/
+/-- For wave front sets and $`H^s` wave front sets, the action of {lean}`P` on distributional
+sections of {lean}`E` behaves like the transpose by an operator $`Q : \Gamma(F) \to \Gamma(E)` of
+the same order and with the same characteristic set, on functionals on the tests of {lean}`E`
+corresponding to the distributional sections. -/
 private theorem exists_waveFrontSet_extendBundleDistributionCLM_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     ∃ Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
@@ -185,9 +198,10 @@ private theorem exists_waveFrontSet_extendBundleDistributionCLM_eq
 
 /-! ### Microlocality -/
 
-/-- **Pseudodifferential operators do not enlarge wave front sets** (Hörmander III, §18.1). The
-wave front set of the image `P u` of a distributional section `u` of `E` under a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` lies in the wave front set of `u`. -/
+/-- *Pseudodifferential operators do not enlarge wave front sets* (Hörmander III, §18.1). The wave
+front set of the image $`P u` of a distributional section {lean}`u` of {lean}`E` under a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` lies in the wave front set of {lean}`u`.
+-/
 theorem waveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -198,9 +212,10 @@ theorem waveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_su
   rw [hPe, ← he]
   exact waveFrontSet_sectionPseudodifferentialDualCLM_subset hQ (e u)
 
-/-- **The order shift of the `H^s` wave front set on distributional sections** (Hörmander III,
-§18.1). For a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` and a
-distributional section `u` of `E`, `WF_{s - m}(P u) ⊆ WF_s(u)`. -/
+/-- *The order shift of the $`H^s` wave front set on distributional sections* (Hörmander III,
+§18.1). For a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order
+{lean}`m` and a distributional section {lean}`u` of {lean}`E`,
+$`\operatorname{WF}_{s - m}(P u) \subseteq \operatorname{WF}_s(u)`. -/
 theorem sobolevWaveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (s : ℝ)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -211,9 +226,9 @@ theorem sobolevWaveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentia
   rw [hPe, ← he]
   exact sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_subset hQ s (e u)
 
-/-- **Pseudolocality on distributional sections.** The singular support of the image `P u` of a
-distributional section `u` of `E` under a classical pseudodifferential operator `P : Γ(E) → Γ(F)`
-lies in the singular support of `u`. -/
+/-- *Pseudolocality on distributional sections.* The singular support of the image $`P u` of a
+distributional section {lean}`u` of {lean}`E` under a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` lies in the singular support of {lean}`u`. -/
 theorem singularSupport_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -224,10 +239,10 @@ theorem singularSupport_extendBundleDistributionCLM_sectionPseudodifferentialCLM
   exact image_mono (waveFrontSet_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset
     hP u)
 
-/-- **The order shift of the `H^s` singular support on distributional sections.** For a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`, the image `P u` of a distributional
-section `u` of `E` is `H^{s - m}` near every point near which `u` is `H^s`:
-`singsupp_{s - m}(P u) ⊆ singsupp_s(u)`. -/
+/-- *The order shift of the $`H^s` singular support on distributional sections.* For a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, the image $`P u` of a
+distributional section {lean}`u` of {lean}`E` is $`H^{s - m}` near every point near which {lean}`u`
+is $`H^s`: $`\operatorname{singsupp}_{s - m}(P u) \subseteq \operatorname{singsupp}_s(u)`. -/
 theorem sobolevSingularSupport_extendBundleDistributionCLM_sectionPseudodifferentialCLM_subset
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (s : ℝ)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -240,10 +255,12 @@ theorem sobolevSingularSupport_extendBundleDistributionCLM_sectionPseudodifferen
 
 /-! ### Microlocal elliptic regularity -/
 
-/-- **Microlocal elliptic regularity on distributional sections** (Hörmander III, §18.1). For a
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` and a distributional section `u` of `E`,
-`WF(u) ⊆ WF(P u) ∪ Char(P) ∪ -Char(P)`, where `-Char(P)` consists of the covectors `ξ` with
-`-ξ ∈ Char(P)`. -/
+/-- *Microlocal elliptic regularity on distributional sections* (Hörmander III, §18.1). For a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` and a distributional section
+{lean}`u` of {lean}`E`,
+$`\operatorname{WF}(u) \subseteq \operatorname{WF}(P u) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`,
+where $`-\operatorname{Char}(P)` consists of the covectors $`\xi` with
+$`-\xi \in \operatorname{Char}(P)`. -/
 theorem waveFrontSet_subset_waveFrontSet_extendBundleDistributionCLM_union
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -256,11 +273,12 @@ theorem waveFrontSet_subset_waveFrontSet_extendBundleDistributionCLM_union
   rw [hPe, ← he, ← hC]
   exact waveFrontSet_subset_waveFrontSet_sectionPseudodifferentialDualCLM_union hQ (e u)
 
-/-- **Microlocal Sobolev elliptic regularity on distributional sections** (Hörmander III, §18.1).
-For a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`, a distributional
-section `u` of `E` and every real `s`, `WF_{s + m}(u) ⊆ WF_s(P u) ∪ Char(P) ∪ -Char(P)`, where
-`-Char(P)` consists of the covectors `ξ` with `-ξ ∈ Char(P)`. No a priori regularity of `u` is
-assumed. -/
+/-- *Microlocal Sobolev elliptic regularity on distributional sections* (Hörmander III, §18.1). For
+a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, a
+distributional section {lean}`u` of {lean}`E` and every real {lean}`s`,
+$`\operatorname{WF}_{s + m}(u) \subseteq \operatorname{WF}_s(P u) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`,
+where $`-\operatorname{Char}(P)` consists of the covectors $`\xi` with
+$`-\xi \in \operatorname{Char}(P)`. No a priori regularity of {lean}`u` is assumed. -/
 theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_extendBundleDistributionCLM_union
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (s : ℝ)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -276,11 +294,11 @@ theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_extendBundleDistributionC
 
 /-! ### Elliptic test operators -/
 
-/-- For wave front sets and `H^s` wave front sets, every transpose by an operator
-`Q : Γ(F) → Γ(E)`, applied to the functionals on the tests of `E` corresponding to the
-distributional sections, behaves like the action on distributional sections of an operator
-`P : Γ(E) → Γ(F)` of the same order and with the same characteristic set. The correspondence `e`
-is fixed before `Q`. -/
+/-- For wave front sets and $`H^s` wave front sets, every transpose by an operator
+$`Q : \Gamma(F) \to \Gamma(E)`, applied to the functionals on the tests of {lean}`E` corresponding
+to the distributional sections, behaves like the action on distributional sections of an operator
+$`P : \Gamma(E) \to \Gamma(F)` of the same order and with the same characteristic set. The
+correspondence $`e` is fixed before $`Q`. -/
 private theorem exists_forall_exists_waveFrontSet_extendBundleDistributionCLM_eq :
     ∃ e : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E →L[ℝ]
         (BundleTest 𝓘(ℝ, CoordinateSpace n) V E →L_c[ℝ] ℝ),
@@ -308,12 +326,13 @@ private theorem exists_forall_exists_waveFrontSet_extendBundleDistributionCLM_eq
   obtain ⟨P, hP, hσ, hPu⟩ := hQP Q hQ
   exact ⟨P, hP, by ext; simp [hσ], hPQ P hP Q hQ hPu⟩
 
-/-- **The wave front set of a distributional section by elliptic test operators** (Hörmander III,
-§18.1). A covector `ξ` at `x` lies outside the wave front set of a distributional section `u` of `E`
-exactly when some classical pseudodifferential operator `P : Γ(E) → Γ(E)` of order `0`,
-characteristic neither at `ξ` nor at `-ξ`, makes `P u` smooth, that is, gives `P u` an empty wave
-front set. This identifies the Fourier-decay definition of the wave front set of a distributional
-section with the definition by elliptic test operators. -/
+/-- *The wave front set of a distributional section by elliptic test operators* (Hörmander III,
+§18.1). A covector {lean}`ξ` at {lean}`x` lies outside the wave front set of a distributional
+section {lean}`u` of {lean}`E` exactly when some classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(E)` of order $`0`, characteristic neither at {lean}`ξ` nor at $`-\xi`,
+makes $`P u` smooth, that is, gives $`P u` an empty wave front set. This identifies the
+Fourier-decay definition of the wave front set of a distributional section with the definition by
+elliptic test operators. -/
 theorem notMem_waveFrontSet_iff_exists_extendBundleDistributionCLM
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} :
@@ -342,13 +361,14 @@ theorem notMem_waveFrontSet_iff_exists_extendBundleDistributionCLM
     · exact hPξ h
     · exact hPξ' h
 
-/-- **The `H^s` wave front set of a distributional section by elliptic test operators** (Hörmander
-III, §18.1). For every real `m`, a covector `ξ` at `x` lies outside the `H^s` wave front set of a
-distributional section `u` of `E` exactly when some classical pseudodifferential operator
-`P : Γ(E) → Γ(E)` of order `m`, characteristic neither at `ξ` nor at `-ξ`, makes `P u` microlocally
-`H^{s - m}` at every covector. This identifies the Fourier-decay definition of the `H^s` wave front
-set of a distributional section with the definition by elliptic test operators of any fixed order;
-for `m = s`, `P u` is microlocally `L²` at every covector. -/
+/-- *The $`H^s` wave front set of a distributional section by elliptic test operators* (Hörmander
+III, §18.1). For every real {lean}`m`, a covector {lean}`ξ` at {lean}`x` lies outside the $`H^s`
+wave front set of a distributional section {lean}`u` of {lean}`E` exactly when some classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(E)` of order {lean}`m`, characteristic
+neither at {lean}`ξ` nor at $`-\xi`, makes $`P u` microlocally $`H^{s - m}` at every covector. This
+identifies the Fourier-decay definition of the $`H^s` wave front set of a distributional section
+with the definition by elliptic test operators of any fixed order; for $`m = s`, $`P u` is
+microlocally $`L^2` at every covector. -/
 theorem notMem_sobolevWaveFrontSet_iff_exists_extendBundleDistributionCLM
     {u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} {s : ℝ} (m : ℝ) :
@@ -404,9 +424,10 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
-/-- **Elliptic operators preserve wave front sets of distributional sections.** On a σ-compact
-manifold of positive dimension, the image `P u` of a distributional section `u` of `E` under an
-elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` has the wave front set of `u`. -/
+/-- *Elliptic operators preserve wave front sets of distributional sections.* On a σ-compact
+manifold of positive dimension, the image $`P u` of a distributional section {lean}`u` of {lean}`E`
+under an elliptic classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` has the wave
+front set of {lean}`u`. -/
 theorem waveFrontSet_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -419,10 +440,10 @@ theorem waveFrontSet_extendBundleDistributionCLM
     waveFrontSet_subset_waveFrontSet_extendBundleDistributionCLM_union
       hP u
 
-/-- **Elliptic operators preserve singular supports of distributional sections.** On a σ-compact
-manifold of positive dimension, the image `P u` of a distributional section `u` of `E` under an
-elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` has the singular support of
-`u`. -/
+/-- *Elliptic operators preserve singular supports of distributional sections.* On a σ-compact
+manifold of positive dimension, the image $`P u` of a distributional section {lean}`u` of {lean}`E`
+under an elliptic classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` has the
+singular support of {lean}`u`. -/
 theorem singularSupport_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -432,10 +453,10 @@ theorem singularSupport_extendBundleDistributionCLM
   rw [← proj_image_waveFrontSet, ← proj_image_waveFrontSet,
     hPe.waveFrontSet_extendBundleDistributionCLM hP u]
 
-/-- **Elliptic operators shift Sobolev wave front sets of distributional sections exactly.** On a
+/-- *Elliptic operators shift Sobolev wave front sets of distributional sections exactly.* On a
 σ-compact manifold of positive dimension, for an elliptic classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` and a distributional section `u` of `E`,
-`WF_{s - m}(P u) = WF_s(u)`. -/
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` and a distributional section {lean}`u` of
+{lean}`E`, $`\operatorname{WF}_{s - m}(P u) = \operatorname{WF}_s(u)`. -/
 theorem sobolevWaveFrontSet_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (s : ℝ) (u : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E) :
@@ -447,10 +468,11 @@ theorem sobolevWaveFrontSet_extendBundleDistributionCLM
   simpa [sectionClassicalCharacteristicSet_eq_empty_iff.2 hPe] using
     sobolevWaveFrontSet_subset_sobolevWaveFrontSet_extendBundleDistributionCLM_union hP (s - m) u
 
-/-- **Elliptic operators shift Sobolev singular supports of distributional sections exactly.** On
-a σ-compact manifold of positive dimension, for an elliptic classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m`, the image `P u` of a distributional section `u` of `E` is
-`H^{s - m}` near a point exactly when `u` is `H^s` there: `singsupp_{s - m}(P u) = singsupp_s(u)`.
+/-- *Elliptic operators shift Sobolev singular supports of distributional sections exactly.* On a
+σ-compact manifold of positive dimension, for an elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, the image $`P u` of a distributional section
+{lean}`u` of {lean}`E` is $`H^{s - m}` near a point exactly when {lean}`u` is $`H^s` there:
+$`\operatorname{singsupp}_{s - m}(P u) = \operatorname{singsupp}_s(u)`.
 -/
 theorem sobolevSingularSupport_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)

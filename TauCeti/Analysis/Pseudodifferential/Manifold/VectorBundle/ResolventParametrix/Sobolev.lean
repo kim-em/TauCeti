@@ -8,54 +8,64 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Sobolev.Complexification
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Complexification
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seeley's resolvent parametrix on the Sobolev scale of a vector bundle
 
-Let `P : Γ(V) → Γ(V)` be a real differential operator of order at most `2` on the smooth sections
-of a real vector bundle `V` over a compact manifold `M` modelled on `ℝⁿ`, whose geometric principal
-symbol is a negative scalar at every nonzero covector, such as an operator of Laplace type
-`1 + ∇*∇`, acting on the sections of the complexification `ℂ ⊗ V` by complexification. Seeley's
-resolvent parametrix of `P - z` is a sum over charts `eᵢ`, frames `tᵢ` of `V` and cutoffs of local
-parametrices, `G(z) u = ∑ᵢ (the pullback through θᵢ of ψᵢ · Op(Bᵢ(z)) (φᵢ · tᵢ(u ∘ eᵢ⁻¹)))`, with
-`(P - z) G(z) = 1 + V(z)` on smooth sections and remainders `V(z)` gaining `N` orders, uniformly in
-the spectral parameter `z` down to `z = 0`, in the namespace `TauCeti`:
-`exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`.
-The symbols `Bᵢ(z)` take values in the matrices on `ℂ^ι`, read in the frame `tᵢ` along a basis `b`
-of the model fibre `F` and with the real and imaginary parts of a section taken separately. This
-file extends these operators to the Sobolev spaces `H^r(M; ℂ ⊗ V)`, as chart quantizations on the
-Sobolev scale of a complex vector bundle (`TauCeti.sectionChartSobolevQuantization`): the bundle
-form of `TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add` for
-functions.
+Let $`P : \Gamma(V) \to \Gamma(V)` be a real differential operator of order at most $`2` on the
+smooth sections of a real vector bundle $`V` over a compact manifold $`M` modelled on
+$`\mathbb{R}^n`, whose geometric principal symbol is a negative scalar at every nonzero covector,
+such as an operator of Laplace type $`1 + \nabla\cdot\nabla`, acting on the sections of the
+complexification $`\mathbb{C} \otimes V` by complexification. Seeley's resolvent parametrix of
+$`P - z` is a sum over charts $`e_i`, frames $`t_i` of $`V` and cutoffs of local parametrices,
+$`G(z) u = \sum_i \left(\text{the pullback through } \theta_i \text{ of } \psi_i \cdot \operatorname{Op}(B_i(z)) (\varphi_i \cdot t_i(u \circ e_i^{-1}))\right)`,
+with $`(P - z) G(z) = 1 + V(z)` on smooth sections and remainders $`V(z)` gaining $`N` orders,
+uniformly in the spectral parameter $`z` down to $`z = 0`, in the namespace TauCeti:
+{name (full := TauCeti.exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq)}`exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`.
+The symbols $`B_i(z)` take values in the matrices on $`\mathbb{C}^{\iota}`, read in the frame $`t_i`
+along a basis $`b` of the model fibre $`F` and with the real and imaginary parts of a section taken
+separately. This file extends these operators to the Sobolev spaces $`H^r(M; \mathbb{C} \otimes V)`,
+as chart quantizations on the Sobolev scale of a complex vector bundle
+({name}`TauCeti.sectionChartSobolevQuantization`): the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower")}`TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`
+for functions.
 
-The sections of `ℂ ⊗ V` are read in the real frames along `b`, with real and imaginary parts, and
-the Sobolev scale reads them in the complexified frames along the complexified basis `b_ℂ`
-(`Module.Basis.complexification`). The chart quantization on the Sobolev scale of matrix symbols
-transported to `F_ℂ` along `b_ℂ` is, on smooth sections, the operator built from the real frames
-(`TauCeti.sectionChartSobolevQuantization_map_toSectionChartSobolevSpace`), which carries the
+The sections of $`\mathbb{C} \otimes V` are read in the real frames along $`b`, with real and
+imaginary parts, and the Sobolev scale reads them in the complexified frames along the complexified
+basis $`b_{\mathbb{C}}` ({name}`Module.Basis.complexification`). The chart quantization on the
+Sobolev scale of matrix symbols transported to $`F_{\mathbb{C}}` along $`b_{\mathbb{C}}` is, on
+smooth sections, the operator built from the real frames
+({name}`TauCeti.sectionChartSobolevQuantization_map_toSectionChartSobolevSpace`), which carries the
 identity on smooth sections over to the Sobolev scale.
 
-**The parametrix on the Sobolev scale**, in the namespace `TauCeti`:
-`exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`.
-Read the Sobolev spaces through any chart and frame data whose cutoffs add up to `1`, with the basis
-`b_ℂ`. Then Seeley's parametrix `G(z) : H^r(M; ℂ ⊗ V) → H^{r + 2}(M; ℂ ⊗ V)` and its remainder
-`V(z) : H^r(M; ℂ ⊗ V) → H^{r + N}(M; ℂ ⊗ V)` satisfy `(P - z) G(z) = 1 + V(z)` for every real `r`,
-by density of the smooth sections. The remainders are bounded uniformly in `z`, and `G(z)`, as an
-operator `H^r(M; ℂ ⊗ V) → H^{r + 1}(M; ℂ ⊗ V)`, depends continuously on `z`. These are the
-hypotheses on right parametrices of Balakrishnan's formula for the negative powers of the
-realization of an elliptic operator on a Hermitian bundle, in the namespace
-`TauCeti.IsSectionClassicalElliptic`: `exists_negPow_eq_integral_sub_of_sub_smul_eq_add`.
+*The parametrix on the Sobolev scale*, in the namespace TauCeti:
+{forward (full := TauCeti.exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add)}`exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`.
+Read the Sobolev spaces through any chart and frame data whose cutoffs add up to $`1`, with the
+basis $`b_{\mathbb{C}}`. Then Seeley's parametrix
+$`G(z) : H^r(M; \mathbb{C} \otimes V) \to H^{r + 2}(M; \mathbb{C} \otimes V)` and its remainder
+$`V(z) : H^r(M; \mathbb{C} \otimes V) \to H^{r + N}(M; \mathbb{C} \otimes V)` satisfy
+$`(P - z) G(z) = 1 + V(z)` for every real $`r`, by density of the smooth sections. The remainders
+are bounded uniformly in $`z`, and $`G(z)`, as an operator
+$`H^r(M; \mathbb{C} \otimes V) \to H^{r + 1}(M; \mathbb{C} \otimes V)`, depends continuously on
+$`z`. These are the hypotheses on right parametrices of Balakrishnan's formula for the negative
+powers of the realization of an elliptic operator on a Hermitian bundle, in the namespace
+{name}`TauCeti.IsSectionClassicalElliptic`:
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.ApproximateResolvent")}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`.
 
 ## Main results
 
-* Seeley's resolvent parametrix on the Sobolev scale of `ℂ ⊗ V`, in the namespace `TauCeti`:
-  `exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`.
+* Seeley's resolvent parametrix on the Sobolev scale of $`\mathbb{C} \otimes V`, in the namespace
+  TauCeti:
+  {forward (full := TauCeti.exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add)}`exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§9–11 (the resolvent parametrix and the complex powers).
 -/
 
@@ -109,11 +119,11 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, V⟯ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, V⟯ 2} [DecidableEq ι]
 
 omit [DecidableEq ι] in
-/-- **From smooth sections to the Sobolev scale.** An identity `P ∘ G - z G = 1 + V` between
-operators on the smooth sections of `ℂ ⊗ V`, with `G` and `V` sums over charts of pullbacks of
-quantizations of symbols `Qᵢ` of order `-2` and `Tᵢ` of order `-N` and `P` the complexification of
-a real differential operator, holds between their extensions to `H^r(M; ℂ ⊗ V)` for every real
-`r`. -/
+/-- *From smooth sections to the Sobolev scale.* An identity $`P \circ G - z G = 1 + V` between
+operators on the smooth sections of $`\mathbb{C} \otimes V`, with $`G` and {lean}`V` sums over
+charts of pullbacks of quantizations of symbols $`Q_i` of order $`-2` and $`T_i` of order $`-N` and
+{lean}`P` the complexification of a real differential operator, holds between their extensions to
+$`H^r(M; \mathbb{C} \otimes V)` for every real {lean}`r`. -/
 private theorem sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add
     (hφ₀ : ∀ x, ∑ i, (e₀ i).cutoffPullback (he₀ i) (φ₀ i) 1 x = 1)
     (hρ₀φ₀ : ∀ i, ∀ y ∈ tsupport (φ₀ i), ρ₀ i ((e₀ i).symm y) = 1)
@@ -175,32 +185,39 @@ private theorem sectionChartSobolevExtension_comp_sectionChartSobolevQuantizatio
   rw [← map_smul, ← map_sub, h u, map_add]
 
 open ParameterSymbol in
-/-- **Seeley's resolvent parametrix on the Sobolev scale of a vector bundle.** Let `P` be a real
-differential operator of order at most `2` on the smooth sections of `V` whose geometric principal
-symbol is a negative scalar at every nonzero covector, as for an operator of Laplace type such as
-`1 + ∇*∇`, and let it act on the sections of `ℂ ⊗ V` by complexification. Let `φᵢ` be cutoffs in
-charts `eᵢ`, over whose sources `V` has frames `tᵢ`, whose readings on `M` add up to `1`, `ψᵢ`, `θᵢ`
-cutoffs as in the Seeley parametrix on smooth sections (in the namespace `TauCeti`,
-`exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`),
-`b` a basis of the model fibre, and `ρᵢ` functions supported in the base sets of the `tᵢ` and equal
-to `1` on `eᵢ⁻¹(supp θᵢ)`. Read the Sobolev spaces `H^r(M; ℂ ⊗ V)` through any chart and frame data
-whose cutoffs add up to `1`, with the complexified basis `b_ℂ`. On every open set `Λ` of spectral
-parameters in a half plane `Re z ≤ r₀` as there, and for every `N ≥ 1`, let `Qᵢ(z)` be the symbols
-`ψᵢ Bₙ,ᵢ(z)` of the local Seeley parametrices and `G(z) : H^r(M; ℂ ⊗ V) → H^{r + 2}(M; ℂ ⊗ V)`
-their chart quantization through the `φᵢ`, the `θᵢ` and the complexified frames
-(`TauCeti.sectionChartSobolevQuantization`), the matrices on `ℂ^ι` acting on the model fibre
-`F_ℂ` through the coordinates along `b_ℂ`. Then there are symbols `Tᵢ(z)` of order `-N` with
-compact spatial support such that, with `V(z) : H^r(M; ℂ ⊗ V) → H^{r + N}(M; ℂ ⊗ V)` their chart
-quantization through the `ψᵢ` and `θᵢ`, for every real `r`:
+/-- *Seeley's resolvent parametrix on the Sobolev scale of a vector bundle.* Let {lean}`P` be a real
+differential operator of order at most $`2` on the smooth sections of {lean}`V` whose geometric
+principal symbol is a negative scalar at every nonzero covector, as for an operator of Laplace type
+such as $`1 + \nabla\cdot\nabla`, and let it act on the sections of $`\mathbb{C} \otimes V` by
+complexification. Let $`\varphi_i` be cutoffs in charts $`e_i`, over whose sources {lean}`V` has
+frames $`t_i`, whose readings on {lean}`M` add up to $`1`, $`\psi_i`, $`\theta_i` cutoffs as in the
+Seeley parametrix on smooth sections (in the namespace TauCeti,
+{name}`exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`),
+{lean}`b` a basis of the model fibre, and $`\rho_i` functions supported in the base sets of the
+$`t_i` and equal to $`1` on $`e_i^{-1}(\operatorname{supp}(\theta_i))`. Read the Sobolev spaces
+$`H^r(M; \mathbb{C} \otimes V)` through any chart and frame data whose cutoffs add up to $`1`, with
+the complexified basis $`b_{\mathbb{C}}`. On every open set $`\Lambda` of spectral parameters in a
+half plane $`\operatorname{Re} z \le r_0` as there, and for every $`N \ge 1`, let $`Q_i(z)` be the
+symbols $`\psi_i B_{n,i}(z)` of the local Seeley parametrices and
+$`G(z) : H^r(M; \mathbb{C} \otimes V) \to H^{r + 2}(M; \mathbb{C} \otimes V)` their chart
+quantization through the $`\varphi_i`, the $`\theta_i` and the complexified frames
+({name}`TauCeti.sectionChartSobolevQuantization`), the matrices on $`\mathbb{C}^{\iota}` acting on
+the model fibre $`F_{\mathbb{C}}` through the coordinates along $`b_{\mathbb{C}}`. Then there are
+symbols $`T_i(z)` of order $`-N` with compact spatial support such that, with
+$`V(z) : H^r(M; \mathbb{C} \otimes V) \to H^{r + N}(M; \mathbb{C} \otimes V)` their chart
+quantization through the $`\psi_i` and $`\theta_i`, for every real $`r`:
 
-* `(P - z) G(z) = 1 + V(z)` for `z ∈ Λ`, where `P : H^{r + 2}(M; ℂ ⊗ V) → H^r(M; ℂ ⊗ V)` is the
-  extension of `P`;
-* the operators `V(z)` are bounded uniformly in `z ∈ Λ`;
-* `G(z)`, as an operator `H^r(M; ℂ ⊗ V) → H^{r + 1}(M; ℂ ⊗ V)`, depends continuously on `z ∈ Λ`.
+* $`(P - z) G(z) = 1 + V(z)` for $`z \in \Lambda`, where
+  $`P : H^{r + 2}(M; \mathbb{C} \otimes V) \to H^r(M; \mathbb{C} \otimes V)` is the extension of
+  {lean}`P`;
+* the operators $`V(z)` are bounded uniformly in $`z \in \Lambda`;
+* $`G(z)`, as an operator $`H^r(M; \mathbb{C} \otimes V) \to H^{r + 1}(M; \mathbb{C} \otimes V)`,
+  depends continuously on $`z \in \Lambda`.
 
-The local operators of Laplace type whose parametrices are used are the same for all `N`. This is
-the bundle form of the parametrix on the Sobolev scale of functions, in the namespace `TauCeti`:
-`exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`. -/
+The local operators of Laplace type whose parametrices are used are the same for all $`N`. This is
+the bundle form of the parametrix on the Sobolev scale of functions, in the namespace TauCeti:
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower")}`TauCeti.exists_chartSobolevExtension_comp_chartSobolevQuantization_sub_smul_eq_add`.
+-/
 theorem exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
       ∃ q : ℝ, q < 0 ∧ sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n)

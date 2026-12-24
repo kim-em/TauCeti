@@ -10,76 +10,82 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Complexification
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion.Conjugation
 public import TauCeti.Geometry.Symplectic.AlmostComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real Sobolev realizations of real operators and their almost complex structures
 
-Let `E → M` and `E' → M` be smooth real vector bundles over a manifold modelled on `ℝⁿ`. A real
-operator `D : Γ(E) → Γ(E')` whose complexification is a classical pseudodifferential operator of
-order `m` acts between the real Sobolev spaces `H^s(M; E) → H^q(M; E')`, `q ≤ s - m`, the fixed
-points of conjugation in the Sobolev spaces of the complexified bundles
-(`TauCeti.sectionChartRealSobolevExtension`), and on smooth real sections it agrees with `D`
-(`TauCeti.sectionChartRealSobolevExtension_toSectionChartRealSobolevSpace`). This file equips those
-spaces with the almost complex
-structures of bundle maps, identifies the realizations which intertwine them, and shows that
-realizations with the same principal part differ by compact operators: the data from which the
-canonical orientations of real elliptic operators are built.
+Let $`E \to M` and $`E' \to M` be smooth real vector bundles over a manifold modelled on
+$`\mathbb{R}^n`. A real operator $`D : \Gamma(E) \to \Gamma(E')` whose complexification is a
+classical pseudodifferential operator of order $`m` acts between the real Sobolev spaces
+$`H^s(M; E) \to H^q(M; E')`, $`q \le s - m`, the fixed points of conjugation in the Sobolev spaces
+of the complexified bundles ({name}`TauCeti.sectionChartRealSobolevExtension`), and on smooth real
+sections it agrees with $`D`
+({forward}`TauCeti.sectionChartRealSobolevExtension_toSectionChartRealSobolevSpace`). This file
+equips those spaces with the almost complex structures of bundle maps, identifies the realizations
+which intertwine them, and shows that realizations with the same principal part differ by compact
+operators: the data from which the canonical orientations of real elliptic operators are built.
 
-* **Almost complex structures.** A real operator `K : Γ(E) → Γ(E)` whose complexification has
-  order `0`, such as a bundle map, with `K ∘ K = -1` on smooth sections, extends to
-  `H^s(M; ℂ ⊗ E)` with square `-1`
-  (`TauCeti.sectionChartSobolevExtension_complexifyLinearMap_comp_self`), since extensions compose.
-  This is an almost complex structure of `H^s(M; ℂ ⊗ E)` as a real space
-  (`TauCeti.sectionChartSobolevComplexStructure`). It commutes with conjugation, so it restricts to
-  an almost complex structure of the real Sobolev space `H^s(M; E)`
-  (`TauCeti.sectionChartRealSobolevComplexStructure`).
-* **Complex-linear realizations.** If `D ∘ K = K' ∘ D` on smooth sections, then the extension of
-  `D` and its real realization intertwine these almost complex structures
-  (`TauCeti.isComplexLinearMap_sectionChartSobolevExtension`,
-  `TauCeti.isComplexLinearMap_sectionChartRealSobolevExtension`).
-* **Compact differences.** If the complexifications of two real operators `A` and `B` of order `m`
-  differ by an operator of order `m' < m`, their real realizations `H^s → H^q`, `q ≤ s - m`, differ
-  by a compact operator (`TauCeti.isCompactOperator_sectionChartRealSobolevExtension_sub`), by
-  Rellich's theorem.
-* **Canonical orientations.** If moreover `A` is elliptic, on a compact manifold, and intertwines
-  bundle maps `K` and `K'` squaring to `-1`, then for the target order `q = s - m` the realization
-  `H^s → H^(s - m)` of `A` is a complex-linear Fredholm operator and that of `B` a compact
-  perturbation of it, so the determinant line of the realization of `B` carries the canonical
-  orientation, the complex orientation of the realization of `A` transported along the segment
-  between them
-  (`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`).
-* **Linearity and the Sobolev scale.** The real realization is additive and real homogeneous in
-  the operator (`TauCeti.sectionChartRealSobolevExtension_add`,
-  `TauCeti.sectionChartRealSobolevExtension_sub`, `TauCeti.sectionChartRealSobolevExtension_smul`),
-  so the realization of `A + r (B - A)` is `R_A + r (R_B - R_A)` for the realizations `R_A`, `R_B`
-  of `A` and `B`, and every operator of that segment is itself a realization. For `s ≤ u` the
-  inclusions `H^u ⊆ H^s` of real Sobolev spaces (`TauCeti.sectionChartRealSobolevInclusion`)
-  intertwine the realizations of `D` at the orders
-  `u` and `s` (`TauCeti.sectionChartRealSobolevExtension_sectionChartRealSobolevInclusion`) and the
+* *Almost complex structures.* A real operator $`K : \Gamma(E) \to \Gamma(E)` whose complexification
+  has order $`0`, such as a bundle map, with $`K \circ K = -1` on smooth sections, extends to
+  $`H^s(M; \mathbb{C} \otimes E)` with square $`-1`
+  ({forward}`TauCeti.sectionChartSobolevExtension_complexifyLinearMap_comp_self`), since extensions
+  compose. This is an almost complex structure of $`H^s(M; \mathbb{C} \otimes E)` as a real space
+  ({forward}`TauCeti.sectionChartSobolevComplexStructure`). It commutes with conjugation, so it
+  restricts to an almost complex structure of the real Sobolev space $`H^s(M; E)`
+  ({forward}`TauCeti.sectionChartRealSobolevComplexStructure`).
+* *Complex-linear realizations.* If $`D \circ K = K' \circ D` on smooth sections, then the extension
+  of $`D` and its real realization intertwine these almost complex structures
+  ({forward}`TauCeti.isComplexLinearMap_sectionChartSobolevExtension`,
+  {forward}`TauCeti.isComplexLinearMap_sectionChartRealSobolevExtension`).
+* *Compact differences.* If the complexifications of two real operators $`A` and $`B` of order $`m`
+  differ by an operator of order $`m' < m`, their real realizations $`H^s \to H^q`, $`q \le s - m`,
+  differ by a compact operator
+  ({forward}`TauCeti.isCompactOperator_sectionChartRealSobolevExtension_sub`), by Rellich's theorem.
+* *Canonical orientations.* If moreover $`A` is elliptic, on a compact manifold, and intertwines
+  bundle maps $`K` and $`K'` squaring to $`-1`, then for the target order $`q = s - m` the
+  realization $`H^s \to H^{s - m}` of $`A` is a complex-linear Fredholm operator and that of $`B` a
+  compact perturbation of it, so the determinant line of the realization of $`B` carries the
+  canonical orientation, the complex orientation of the realization of $`A` transported along the
+  segment between them
+  ({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.AlmostComplex")}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`).
+* *Linearity and the Sobolev scale.* The real realization is additive and real homogeneous in the
+  operator ({forward}`TauCeti.sectionChartRealSobolevExtension_add`,
+  {forward}`TauCeti.sectionChartRealSobolevExtension_sub`,
+  {forward}`TauCeti.sectionChartRealSobolevExtension_smul`), so the realization of $`A + r(B - A)`
+  is $`R_A + r (R_B - R_A)` for the realizations $`R_A`, $`R_B` of $`A` and $`B`, and every operator
+  of that segment is itself a realization. For $`s \le u` the inclusions $`H^u \subseteq H^s` of
+  real Sobolev spaces ({name}`TauCeti.sectionChartRealSobolevInclusion`) intertwine the realizations
+  of $`D` at the orders $`u` and $`s`
+  ({forward}`TauCeti.sectionChartRealSobolevExtension_sectionChartRealSobolevInclusion`) and the
   almost complex structures of a bundle map
-  (`TauCeti.sectionChartRealSobolevComplexStructure_sectionChartRealSobolevInclusion`): these are
-  the commuting squares through which canonical orientations at two Sobolev orders are compared
-  (`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientation`).
+  ({forward}`TauCeti.sectionChartRealSobolevComplexStructure_sectionChartRealSobolevInclusion`):
+  these are the commuting squares through which canonical orientations at two Sobolev orders are
+  compared
+  ({name (scope := "TauCeti.Analysis.Fredholm.DeterminantLine.Regularity")}`TauCeti.IsComplexLinearMap.map_detLineEquivOfRegularity_canonicalDetLineOrientation`).
 
 ## Main definitions
 
-* `TauCeti.sectionChartSobolevComplexStructure`, `TauCeti.sectionChartRealSobolevComplexStructure`:
-  the almost complex structures of `H^s(M; ℂ ⊗ E)` and `H^s(M; E)` given by a bundle map `K` with
-  `K ∘ K = -1`.
+* {forward}`TauCeti.sectionChartSobolevComplexStructure`,
+  {forward}`TauCeti.sectionChartRealSobolevComplexStructure`: the almost complex structures of
+  $`H^s(M; \mathbb{C} \otimes E)` and $`H^s(M; E)` given by a bundle map $`K` with
+  $`K \circ K = -1`.
 
 ## Main results
 
-* `TauCeti.sectionChartSobolevExtension_complexifyLinearMap_comp_self`: the extension of such a
-  `K` squares to `-1`.
-* `TauCeti.isComplexLinearMap_sectionChartRealSobolevExtension`: real realizations of operators
-  intertwining bundle maps are complex linear.
-* `TauCeti.isCompactOperator_sectionChartRealSobolevExtension_sub`: real realizations of operators
-  with the same principal part differ by a compact operator.
+* {forward}`TauCeti.sectionChartSobolevExtension_complexifyLinearMap_comp_self`: the extension of
+  such a $`K` squares to $`-1`.
+* {forward}`TauCeti.isComplexLinearMap_sectionChartRealSobolevExtension`: real realizations of
+  operators intertwining bundle maps are complex linear.
+* {forward}`TauCeti.isCompactOperator_sectionChartRealSobolevExtension_sub`: real realizations of
+  operators with the same principal part differ by a compact operator.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (orientations of determinant lines through
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (orientations of determinant lines through
   the complex-linear part).
 -/
 
@@ -115,9 +121,10 @@ section ComplexStructure
 variable {he ψ t ρ hρ b} {K : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, E⟯ →ₗ[ℝ]
   Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, E⟯}
 
-/-- **The extension of a bundle map squaring to `-1` squares to `-1`.** If `K : Γ(E) → Γ(E)` has
-complexification of order `0` and `K ∘ K = -1`, then the extension of its complexification to
-`H^s(M; ℂ ⊗ E)` squares to `-1`: extensions compose, and the identity extends to the identity. -/
+/-- *The extension of a bundle map squaring to $`-1` squares to $`-1`.* If
+$`K : \Gamma(E) \to \Gamma(E)` has complexification of order $`0` and $`K \circ K = -1`, then the
+extension of its complexification to $`H^s(M; \mathbb{C} \otimes E)` squares to $`-1`: extensions
+compose, and the identity extends to the identity. -/
 theorem sectionChartSobolevExtension_complexifyLinearMap_comp_self
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
     (hKK : K ∘ₗ K = -LinearMap.id)
@@ -139,8 +146,8 @@ theorem sectionChartSobolevExtension_complexifyLinearMap_comp_self
 
 variable (he ψ t ρ hρ b)
 
-/-- The extension of a real operator to `H^s(M; ℂ ⊗ E)` commutes with conjugation, as an
-endomorphism of the underlying real vector space. -/
+/-- The extension of a real operator to $`H^s(M; \mathbb{C} \otimes E)` commutes with conjugation,
+as an endomorphism of the underlying real vector space. -/
 theorem sectionChartSobolevConj_sectionChartSobolevExtension_complexifyLinearMap
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -157,11 +164,12 @@ theorem sectionChartSobolevConj_sectionChartSobolevExtension_complexifyLinearMap
     (sectionChartSobolevExtension_toSectionChartSobolevSpace_of_mem
       hK hψ hρψ (by simp))) x).symm
 
-/-- **The almost complex structure of a bundle map on `H^s(M; ℂ ⊗ E)`.** A real operator
-`K : Γ(E) → Γ(E)` whose complexification has order `0`, with `K ∘ K = -1` on smooth sections,
-extends to an almost complex structure of the complexified Sobolev space `H^s(M; ℂ ⊗ E)`, viewed as
-a real vector space. It commutes with conjugation
-(`TauCeti.sectionChartSobolevConj_sectionChartSobolevExtension_complexifyLinearMap`). -/
+/-- *The almost complex structure of a bundle map on $`H^s(M; \mathbb{C} \otimes E)`.* A real
+operator $`K : \Gamma(E) \to \Gamma(E)` whose complexification has order $`0`, with
+$`K \circ K = -1` on smooth sections, extends to an almost complex structure of the complexified
+Sobolev space $`H^s(M; \mathbb{C} \otimes E)`, viewed as a real vector space. It commutes with
+conjugation
+({name}`TauCeti.sectionChartSobolevConj_sectionChartSobolevExtension_complexifyLinearMap`). -/
 def sectionChartSobolevComplexStructure
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
     (hKK : K ∘ₗ K = -LinearMap.id)
@@ -176,7 +184,9 @@ def sectionChartSobolevComplexStructure
     simpa using DFunLike.congr_fun
       (sectionChartSobolevExtension_complexifyLinearMap_comp_self hK hKK hψ hρψ s) x
 
-/-- The almost complex structure of `K` on `H^s(M; ℂ ⊗ E)` acts as the extension of `K`. -/
+/-- The almost complex structure of {lean}`K` on $`H^s(M; \mathbb{C} \otimes E)` acts as the
+extension of {lean}`K`.
+-/
 @[simp]
 theorem sectionChartSobolevComplexStructure_apply
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
@@ -189,10 +199,10 @@ theorem sectionChartSobolevComplexStructure_apply
         he ψ (fun i ↦ (t i).complexification) ρ hρ b (complexifyLinearMap K) s s x :=
   (rfl)
 
-/-- **The almost complex structure of a bundle map on the real Sobolev space.** The almost complex
-structure of `K` on `H^s(M; ℂ ⊗ E)` restricts to the real Sobolev space `H^s(M; E)`, the fixed
-points of conjugation, acting there as the extension of `K`
-(`TauCeti.coe_sectionChartRealSobolevComplexStructure_apply`). -/
+/-- *The almost complex structure of a bundle map on the real Sobolev space.* The almost complex
+structure of {lean}`K` on $`H^s(M; \mathbb{C} \otimes E)` restricts to the real Sobolev space
+$`H^s(M; E)`, the fixed points of conjugation, acting there as the extension of {lean}`K`
+({forward}`TauCeti.coe_sectionChartRealSobolevComplexStructure_apply`). -/
 def sectionChartRealSobolevComplexStructure
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
     (hKK : K ∘ₗ K = -LinearMap.id)
@@ -203,7 +213,8 @@ def sectionChartRealSobolevComplexStructure
     (sectionChartSobolevConj_sectionChartSobolevExtension_complexifyLinearMap he ψ t ρ hρ b hb hK
       hψ hρψ s) 1
 
-/-- The almost complex structure of `K` on the real Sobolev space acts as the extension of `K`. -/
+/-- The almost complex structure of {lean}`K` on the real Sobolev space acts as the extension of
+{lean}`K`. -/
 @[simp]
 theorem coe_sectionChartRealSobolevComplexStructure_apply
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
@@ -217,8 +228,8 @@ theorem coe_sectionChartRealSobolevComplexStructure_apply
         he ψ (fun i ↦ (t i).complexification) ρ hρ b (complexifyLinearMap K) s s x :=
   AlmostComplexStructure.coe_restrictEigenspace_apply _ _ _ x
 
-/-- **The almost complex structure of a bundle map commutes with the inclusions** of real Sobolev
-spaces `H^u(M; E) ⊆ H^s(M; E)`, `s ≤ u`, since extensions do. -/
+/-- *The almost complex structure of a bundle map commutes with the inclusions* of real Sobolev
+spaces $`H^u(M; E) \subseteq H^s(M; E)`, $`s \le u`, since extensions do. -/
 theorem sectionChartRealSobolevComplexStructure_sectionChartRealSobolevInclusion
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
     (hKK : K ∘ₗ K = -LinearMap.id)
@@ -259,7 +270,7 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimension
   {K' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); G, E'⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); G, E'⟯}
   {m s q : ℝ}
 
-/-- **The real realization agrees with `D` on smooth sections.** -/
+/-- *The real realization agrees with {lean}`D` on smooth sections.* -/
 @[simp]
 theorem sectionChartRealSobolevExtension_toSectionChartRealSobolevSpace
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
@@ -278,7 +289,7 @@ theorem sectionChartRealSobolevExtension_toSectionChartRealSobolevSpace
     sectionChartSobolevExtension_toSectionChartSobolevSpace_of_mem hD hψ hρψ (le_refl (s - m)),
     complexifyLinearMap_oneTmulLinearMap]
 
-/-- Extensions of operators `D ∘ K = K' ∘ D` compose to the same operator. -/
+/-- Extensions of operators $`D \circ K = K' \circ D` compose to the same operator. -/
 private theorem sectionChartSobolevExtension_comp_eq_comp
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
@@ -303,12 +314,13 @@ private theorem sectionChartSobolevExtension_comp_eq_comp
       hq (by simp),
     ← complexifyLinearMap_comp, ← complexifyLinearMap_comp, hDK]
 
-/-- **Extensions of operators intertwining bundle maps are complex linear.** Let
-`D : Γ(E) → Γ(E')` be a real operator whose complexification has order `m`, and `K`, `K'` real
-operators of `E` and `E'` whose complexifications have order `0` (such as bundle maps), squaring to
-`-1`, with `D ∘ K = K' ∘ D` on smooth sections. Then the extension
-`H^s(M; ℂ ⊗ E) → H^q(M; ℂ ⊗ E')` of the complexification of `D`, `q ≤ s - m`, intertwines the
-almost complex structures of `K` and `K'`. -/
+/-- *Extensions of operators intertwining bundle maps are complex linear.* Let
+$`D : \Gamma(E) \to \Gamma(E')` be a real operator whose complexification has order {lean}`m`, and
+{lean}`K`, {lean}`K'` real operators of {lean}`E` and {lean}`E'` whose complexifications have order
+$`0` (such as bundle maps), squaring to $`-1`, with $`D \circ K = K' \circ D` on smooth sections.
+Then the extension $`H^s(M; \mathbb{C} \otimes E) \to H^q(M; \mathbb{C} \otimes E')` of the
+complexification of {lean}`D`, $`q \le s - m`, intertwines the almost complex structures of
+{lean}`K` and {lean}`K'`. -/
 theorem isComplexLinearMap_sectionChartSobolevExtension
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
@@ -328,12 +340,12 @@ theorem isComplexLinearMap_sectionChartSobolevExtension
     (sectionChartSobolevExtension_comp_eq_comp he ψ t ρ hρ b he' φ t' χ hχ b' hD hK hK' hDK hψ hρψ
       hφ hχφ hq) x
 
-/-- **Real realizations of operators intertwining bundle maps are complex linear.** Let
-`D : Γ(E) → Γ(E')` be a real operator whose complexification has order `m`, and `K`, `K'` real
-operators of `E` and `E'` whose complexifications have order `0` (such as bundle maps), squaring to
-`-1`, with `D ∘ K = K' ∘ D` on smooth sections. Then the real
-realization `H^s(M; E) → H^q(M; E')` of `D`, `q ≤ s - m`, intertwines the almost complex
-structures of `K` and `K'` on the real Sobolev spaces. -/
+/-- *Real realizations of operators intertwining bundle maps are complex linear.* Let
+$`D : \Gamma(E) \to \Gamma(E')` be a real operator whose complexification has order {lean}`m`, and
+{lean}`K`, {lean}`K'` real operators of {lean}`E` and {lean}`E'` whose complexifications have order
+$`0` (such as bundle maps), squaring to $`-1`, with $`D \circ K = K' \circ D` on smooth sections.
+Then the real realization $`H^s(M; E) \to H^q(M; E')` of {lean}`D`, $`q \le s - m`, intertwines the
+almost complex structures of {lean}`K` and {lean}`K'` on the real Sobolev spaces. -/
 theorem isComplexLinearMap_sectionChartRealSobolevExtension
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hK : complexifyLinearMap K ∈ sectionClassicalPseudodifferentialOperators 0)
@@ -358,11 +370,12 @@ theorem isComplexLinearMap_sectionChartRealSobolevExtension
   exact DFunLike.congr_fun (sectionChartSobolevExtension_comp_eq_comp he ψ t ρ hρ b he' φ t' χ hχ
     b' hD hK hK' hDK hψ hρψ hφ hχφ hq) x.val
 
-/-- **Real-linear extensions with the same principal part differ by a compact operator.** Let `A`
-and `B` be real operators `Γ(E) → Γ(E')` whose complexifications have order `m` and differ by an
-operator of order `m' < m`. The extensions of their complexifications to
-`H^s(M; ℂ ⊗ E) → H^q(M; ℂ ⊗ E')`, `q ≤ s - m`, read as real-linear maps, differ by a compact
-operator (`TauCeti.isCompactOperator_sectionChartSobolevExtension_sub_of_mem`). -/
+/-- *Real-linear extensions with the same principal part differ by a compact operator.* Let
+{lean}`A` and {lean}`B` be real operators $`\Gamma(E) \to \Gamma(E')` whose complexifications have
+order {lean}`m` and differ by an operator of order $`m' < m`. The extensions of their
+complexifications to $`H^s(M; \mathbb{C} \otimes E) \to H^q(M; \mathbb{C} \otimes E')`,
+$`q \le s - m`, read as real-linear maps, differ by a compact operator
+({name}`TauCeti.isCompactOperator_sectionChartSobolevExtension_sub_of_mem`). -/
 theorem isCompactOperator_restrictScalars_sectionChartSobolevExtension_sub_of_mem
     {A B : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, E⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); G, E'⟯}
     (hA : complexifyLinearMap A ∈ sectionClassicalPseudodifferentialOperators m)
@@ -380,11 +393,11 @@ theorem isCompactOperator_restrictScalars_sectionChartSobolevExtension_sub_of_me
   rw [← ContinuousLinearMap.restrictScalars_sub, ContinuousLinearMap.coe_restrictScalars']
   exact isCompactOperator_sectionChartSobolevExtension_sub_of_mem hB hA hBA hm hψ hρψ hq
 
-/-- **Real realizations with the same principal part differ by a compact operator.** Let `A` and
-`B` be real operators `Γ(E) → Γ(E')` whose complexifications have order `m` and differ by an
-operator of order `m' < m`. Their real realizations `H^s(M; E) → H^q(M; E')`, `q ≤ s - m`, differ
-by a compact operator: the difference factors through the compact inclusion
-`H^(s - m') ⊆ H^q`. -/
+/-- *Real realizations with the same principal part differ by a compact operator.* Let {lean}`A` and
+{lean}`B` be real operators $`\Gamma(E) \to \Gamma(E')` whose complexifications have order {lean}`m`
+and differ by an operator of order $`m' < m`. Their real realizations $`H^s(M; E) \to H^q(M; E')`,
+$`q \le s - m`, differ by a compact operator: the difference factors through the compact inclusion
+$`H^{s - m'} \subseteq H^q`. -/
 theorem isCompactOperator_sectionChartRealSobolevExtension_sub
     {A B : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, E⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); G, E'⟯}
     (hA : complexifyLinearMap A ∈ sectionClassicalPseudodifferentialOperators m)
@@ -414,10 +427,10 @@ theorem isCompactOperator_sectionChartRealSobolevExtension_sub
   simp [coe_sectionChartRealSobolevExtension_apply]
 
 
-/-- **Real realizations commute with the inclusions.** For `s ≤ u` and `q ≤ q'` with `q ≤ s - m`
-and `q' ≤ u - m`, the inclusions `H^u(M; E) ⊆ H^s(M; E)` and `H^q'(M; E') ⊆ H^q(M; E')` of real
-Sobolev spaces intertwine the real realizations `H^u(M; E) → H^q'(M; E')` and
-`H^s(M; E) → H^q(M; E')` of `D`. -/
+/-- *Real realizations commute with the inclusions.* For $`s \le u` and $`q \le q'` with
+$`q \le s - m` and $`q' \le u - m`, the inclusions $`H^u(M; E) \subseteq H^s(M; E)` and
+$`H^{q'}(M; E') \subseteq H^q(M; E')` of real Sobolev spaces intertwine the real realizations
+$`H^u(M; E) \to H^{q'}(M; E')` and $`H^s(M; E) \to H^q(M; E')` of {lean}`D`. -/
 theorem sectionChartRealSobolevExtension_sectionChartRealSobolevInclusion
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -438,10 +451,11 @@ theorem sectionChartRealSobolevExtension_sectionChartRealSobolevInclusion
   exact DFunLike.congr_fun (sectionChartSobolevExtension_comp_sectionChartSobolevInclusion_of_mem
     hD hψ hρψ hsu hq hqs hqs') x.val
 
-/-- **Real realizations of sums.** Let `A` and `B` be real operators `Γ(E) → Γ(E')` whose
-complexifications have orders `m` and `m'`. For `q ≤ s - m` and `q ≤ s - m'`, the real realization
-`H^s(M; E) → H^q(M; E')` of `A + B` is the sum of the real realizations of `A` and `B`
-(`TauCeti.sectionChartSobolevExtension_add_of_mem`). -/
+/-- *Real realizations of sums.* Let {lean}`A` and {lean}`B` be real operators
+$`\Gamma(E) \to \Gamma(E')` whose complexifications have orders {lean}`m` and {lean}`m'`. For
+$`q \le s - m` and $`q \le s - m'`, the real realization $`H^s(M; E) \to H^q(M; E')` of $`A + B` is
+the sum of the real realizations of {lean}`A` and {lean}`B`
+({name}`TauCeti.sectionChartSobolevExtension_add_of_mem`). -/
 theorem sectionChartRealSobolevExtension_add
     {A B : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, E⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); G, E'⟯}
     {m' : ℝ} (hA : complexifyLinearMap A ∈ sectionClassicalPseudodifferentialOperators m)
@@ -466,10 +480,11 @@ theorem sectionChartRealSobolevExtension_add
   simp [coe_sectionChartRealSobolevExtension_apply,
     sectionChartSobolevExtension_add_of_mem hA hB hψ hρψ hq hq']
 
-/-- **Real realizations of differences.** Let `A` and `B` be real operators `Γ(E) → Γ(E')` whose
-complexifications have orders `m` and `m'`. For `q ≤ s - m` and `q ≤ s - m'`, the real realization
-`H^s(M; E) → H^q(M; E')` of `A - B` is the difference of the real realizations of `A` and `B`
-(`TauCeti.sectionChartSobolevExtension_sub_of_mem`). -/
+/-- *Real realizations of differences.* Let {lean}`A` and {lean}`B` be real operators
+$`\Gamma(E) \to \Gamma(E')` whose complexifications have orders {lean}`m` and {lean}`m'`. For
+$`q \le s - m` and $`q \le s - m'`, the real realization $`H^s(M; E) \to H^q(M; E')` of $`A - B` is
+the difference of the real realizations of {lean}`A` and {lean}`B`
+({name}`TauCeti.sectionChartSobolevExtension_sub_of_mem`). -/
 theorem sectionChartRealSobolevExtension_sub
     {A B : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, E⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); G, E'⟯}
     {m' : ℝ} (hA : complexifyLinearMap A ∈ sectionClassicalPseudodifferentialOperators m)
@@ -494,9 +509,9 @@ theorem sectionChartRealSobolevExtension_sub
   simp [coe_sectionChartRealSobolevExtension_apply,
     sectionChartSobolevExtension_sub_of_mem hA hB hψ hρψ hq hq']
 
-/-- **Real realizations of real multiples.** For `q ≤ s - m`, the real realization
-`H^s(M; E) → H^q(M; E')` of `c • A`, `c : ℝ`, is `c` times the real realization of `A`
-(`TauCeti.sectionChartSobolevExtension_smul_of_mem`). -/
+/-- *Real realizations of real multiples.* For $`q \le s - m`, the real realization
+$`H^s(M; E) \to H^q(M; E')` of $`c \cdot A`, $`c : \mathbb{R}`, is {lean}`c` times the real
+realization of {lean}`A` ({name}`TauCeti.sectionChartSobolevExtension_smul_of_mem`). -/
 theorem sectionChartRealSobolevExtension_smul
     {A : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, E⟯ →ₗ[ℝ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); G, E'⟯} (c : ℝ)
     (hA : complexifyLinearMap A ∈ sectionClassicalPseudodifferentialOperators m)

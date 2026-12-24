@@ -7,73 +7,86 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.ConicLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a classical symbol to a product, cut off near an axis
 
-Let `P : ℝᴺ → ℝⁿ` be linear, for instance the projection of a product `ℝᴺ = ℝⁿ × ℝⁿ'` onto a
-factor. A symbol `p(x, ξ)` of order `m` on `ℝⁿ` lifts to the symbol
+Let $`P : \mathbb{R}^N \to \mathbb{R}^n` be linear, for instance the projection of a product
+$`\mathbb{R}^N = \mathbb{R}^n \times \mathbb{R}^{n'}` onto a factor. A symbol $`p(x, \xi)` of order
+$`m` on $`\mathbb{R}^n` lifts to the symbol
 
-`c(ξ) p(P x, P ξ)`,  `c(ξ) = 1 - φ(ξ / R) (1 - χ(‖P ξ‖² / (ε² ‖ξ‖²)))`
+$`c(\xi) p(P x, P \xi)`,
+$`c(\xi) = 1 - \varphi(\xi / R) (1 - \chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)))`
 
-of order `m` on `ℝᴺ` (`TauCeti.Symbol.conicLift`), for a conic cutoff `χ`
-(`TauCeti.ConicCutoff`), a frequency cutoff `φ`, `ε ≠ 0` and `R ≥ 1`. The cutoff `c` removes a
-small cone around the axis `P ξ = 0`, where `p(P x, P ξ)` is not a symbol on the product, and
-keeps `p` at bounded frequencies. This file shows that **the lift of a classical symbol is
-classical** (`TauCeti.ClassicalSymbol.conicLift`).
+of order $`m` on $`\mathbb{R}^N` ({name}`TauCeti.Symbol.conicLift`), for a conic cutoff $`\chi`
+({name}`TauCeti.ConicCutoff`), a frequency cutoff $`\varphi`, $`\varepsilon \ne 0` and $`R \ge 1`.
+The cutoff $`c` removes a small cone around the axis $`P \xi = 0`, where $`p(P x, P \xi)` is not a
+symbol on the product, and keeps $`p` at bounded frequencies. This file shows that *the lift of a
+classical symbol is classical* ({forward}`TauCeti.ClassicalSymbol.conicLift`).
 
-At frequencies `‖ξ‖ ≥ 2 R` the cutoff `c` is the angular factor `χ(‖P ξ‖² / (ε² ‖ξ‖²))`
-(`TauCeti.conicLiftCutoff_eq_of_two_mul_le_norm`), which is homogeneous of degree `0`. So the
+At frequencies $`\|\xi\| \ge 2 R` the cutoff $`c` is the angular factor
+$`\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2))`
+({name}`TauCeti.conicLiftCutoff_eq_of_two_mul_le_norm`), which is homogeneous of degree $`0`. So the
 homogeneous terms of the lift are the cut-off terms
 
-`χ(‖P ξ‖² / (ε² ‖ξ‖²)) a_{m-j}(P x, P ξ)`
+$`\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) a_{m-j}(P x, P \xi)`
 
-of the homogeneous terms `a_{m-j}` of `p` (`TauCeti.HomogeneousSymbol.conicLift`). Each of them is
-smooth away from `ξ = 0` although `a_{m-j}(P x, P ξ)` is singular along the whole axis
-`P ξ = 0`, since the angular factor vanishes on the cone `‖P ξ‖² ≤ ε² ‖ξ‖² / 4` around it
-(`TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le_div_four`). On the remaining cone
-`‖P ξ‖² ≥ ε² ‖ξ‖² / 2` every term is the corresponding term of `p` read through `P`
-(`TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le`); in particular the principal symbol of
-the lift is the lift of the principal symbol (`TauCeti.ClassicalSymbol.principal_conicLift`).
+of the homogeneous terms $`a_{m-j}` of $`p` ({forward}`TauCeti.HomogeneousSymbol.conicLift`). Each
+of them is smooth away from $`\xi = 0` although $`a_{m-j}(P x, P \xi)` is singular along the whole
+axis $`P \xi = 0`, since the angular factor vanishes on the cone
+$`\|P \xi\|^2 \le \varepsilon^2 \|\xi\|^2 / 4` around it
+({forward}`TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le_div_four`). On the remaining cone
+$`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2` every term is the corresponding term of $`p` read
+through $`P` ({forward}`TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le`); in particular the
+principal symbol of the lift is the lift of the principal symbol
+({forward}`TauCeti.ClassicalSymbol.principal_conicLift`).
 
 ## The remainders
 
-Write `p = ∑_{j<K} ψ(ξ) a_{m-j} + r` on `ℝⁿ`, with a frequency cutoff `ψ` and a remainder `r` of
-order `m - K`. Lifting is linear in `p`, so the lift of `p` is the lift of `r`, a symbol of order
-`m - K` on `ℝᴺ`, plus the lifts of the cut-off terms `ψ(ξ) a_{m-j}`. At frequencies `ξ` that are
-large compared with `R` and `ε⁻¹`, the lift of `ψ(ξ) a_{m-j}` agrees with the cut-off term
-`φ(ξ) χ(‖P ξ‖² / (ε² ‖ξ‖²)) a_{m-j}(P x, P ξ)` on `ℝᴺ`: where the angular factor does not vanish,
-`‖P ξ‖ ≥ |ε| ‖ξ‖ / 2` is large, so that `ψ(P ξ) = 1`. Hence the two differ by a smoothing
-symbol, and the remainder of the lift after `K` terms has order `m - K`.
+Write $`p = \sum_{j<K} \psi(\xi) a_{m-j} + r` on $`\mathbb{R}^n`, with a frequency cutoff $`\psi`
+and a remainder $`r` of order $`m - K`. Lifting is linear in $`p`, so the lift of $`p` is the lift
+of $`r`, a symbol of order $`m - K` on $`\mathbb{R}^N`, plus the lifts of the cut-off terms
+$`\psi(\xi) a_{m-j}`. At frequencies $`\xi` that are large compared with $`R` and
+$`\varepsilon^{-1}`, the lift of $`\psi(\xi) a_{m-j}` agrees with the cut-off term
+$`\varphi(\xi) \chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) a_{m-j}(P x, P \xi)` on
+$`\mathbb{R}^N`: where the angular factor does not vanish,
+$`\|P \xi\| \ge |\varepsilon| \|\xi\| / 2` is large, so that $`\psi(P \xi) = 1`. Hence the two
+differ by a smoothing symbol, and the remainder of the lift after $`K` terms has order $`m - K`.
 
 ## Main declarations
 
-* `TauCeti.HomogeneousSymbol.conicLift`: the lifted homogeneous symbol
-  `χ(‖P ξ‖² / (ε² ‖ξ‖²)) a(Px x, P ξ)`, of the same degree, along linear maps `Px` on positions
-  and `P` on frequencies between arbitrary real normed (on frequencies, inner product) spaces.
-* `TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le`,
-  `TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le_div_four`: it is `a(Px x, P ξ)` on the
-  cone `‖P ξ‖² ≥ ε² ‖ξ‖² / 2` when `ε ≠ 0`, and vanishes on the cone `‖P ξ‖² ≤ ε² ‖ξ‖² / 4`
+* {forward}`TauCeti.HomogeneousSymbol.conicLift`: the lifted homogeneous symbol
+  $`\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) a(P_x x, P \xi)`, of the same degree, along linear
+  maps $`P_x` on positions and $`P` on frequencies between arbitrary real normed (on frequencies,
+  inner product) spaces.
+* {forward}`TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le`,
+  {forward}`TauCeti.HomogeneousSymbol.coefficient_conicLift_of_le_div_four`: it is
+  $`a(P_x x, P \xi)` on the cone $`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2` when
+  $`\varepsilon \ne 0`, and vanishes on the cone $`\|P \xi\|^2 \le \varepsilon^2 \|\xi\|^2 / 4`
   around the axis.
-* `TauCeti.HomogeneousSymbol.exists_norm_coefficient_conicLift_sub_le`: for degree `m ≥ 0` it is
-  within `C |ε| ^ m ‖ξ‖ ^ m` of `a(Px x, P ξ)` over a compact set of positions, uniformly in the
-  cutoff and in `ε ≠ 0`.
-* `TauCeti.HomogeneousSymbol.adjoint_conicLift`: lifting commutes with pointwise adjoints, so a
-  symbol and its adjoint are cut off by the same angular factor.
-* `TauCeti.ClassicalSymbol.conicLift`: the lift of a classical symbol of order `m` on `ℝⁿ`, a
-  classical symbol of order `m` on `ℝᴺ` with full symbol `TauCeti.Symbol.conicLift`
-  (`TauCeti.ClassicalSymbol.toSymbol_conicLift`) and homogeneous terms the lifted terms
-  (`TauCeti.ClassicalSymbol.term_conicLift`).
-* `TauCeti.ClassicalSymbol.principal_conicLift`: its principal symbol is the lifted principal
-  symbol.
-* `TauCeti.ClassicalSymbol.conicLift_zero`, `TauCeti.ClassicalSymbol.conicLift_add`,
-  `TauCeti.ClassicalSymbol.conicLift_smul`: the lift is linear.
+* {forward}`TauCeti.HomogeneousSymbol.exists_norm_coefficient_conicLift_sub_le`: for degree
+  $`m \ge 0` it is within $`C |\varepsilon|^m \|\xi\|^m` of $`a(P_x x, P \xi)` over a compact set of
+  positions, uniformly in the cutoff and in $`\varepsilon \ne 0`.
+* {forward}`TauCeti.HomogeneousSymbol.adjoint_conicLift`: lifting commutes with pointwise adjoints,
+  so a symbol and its adjoint are cut off by the same angular factor.
+* {forward}`TauCeti.ClassicalSymbol.conicLift`: the lift of a classical symbol of order $`m` on
+  $`\mathbb{R}^n`, a classical symbol of order $`m` on $`\mathbb{R}^N` with full symbol
+  {name}`TauCeti.Symbol.conicLift` ({forward}`TauCeti.ClassicalSymbol.toSymbol_conicLift`) and
+  homogeneous terms the lifted terms ({forward}`TauCeti.ClassicalSymbol.term_conicLift`).
+* {forward}`TauCeti.ClassicalSymbol.principal_conicLift`: its principal symbol is the lifted
+  principal symbol.
+* {forward}`TauCeti.ClassicalSymbol.conicLift_zero`,
+  {forward}`TauCeti.ClassicalSymbol.conicLift_add`,
+  {forward}`TauCeti.ClassicalSymbol.conicLift_smul`: the lift is linear.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9,
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
   pp. 526–530 (the external product of elliptic operators on a product).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (classical
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (classical
   symbols and their asymptotic expansions).
 -/
 
@@ -97,14 +110,16 @@ variable {X X' E E' : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedA
   [NormedSpace ℝ X'] [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup E']
   [InnerProductSpace ℝ E'] (Px : X →L[ℝ] X') (P : E →L[ℝ] E') (χ : ConicCutoff)
 
-/-- **The lift of a homogeneous symbol along linear maps, cut off near an axis.** For linear maps
-`Px : X → X'` on positions and `P : E → E'` on frequencies, for instance the projections of a
-product onto a factor, and a homogeneous symbol `a` of degree `m` on `X' × E'`, the homogeneous
-symbol `χ(‖P ξ‖² / (ε² ‖ξ‖²)) a(Px x, P ξ)` of degree `m` on `X × E`. For `ε ≠ 0` the angular
-factor vanishes on the cone `‖P ξ‖² ≤ ε² ‖ξ‖² / 4` around the axis `P ξ = 0`, where
-`a(Px x, P ξ)` need not be smooth, and equals `1` on the cone `‖P ξ‖² ≥ ε² ‖ξ‖² / 2`; for `ε = 0`
-the ratio is `0` and the lift is zero. With `Px = P` on coordinate spaces these are the homogeneous
-terms of the lift of a classical symbol (`TauCeti.ClassicalSymbol.conicLift`). -/
+/-- *The lift of a homogeneous symbol along linear maps, cut off near an axis.* For linear maps
+{lean}`Px : X → X'` on positions and $`P : E \to E'` on frequencies, for instance the projections of
+a product onto a factor, and a homogeneous symbol {lean}`a` of degree {lean}`m` on $`X' \times E'`,
+the homogeneous symbol $`\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) a(P_x x, P \xi)` of degree
+{lean}`m` on $`X \times E`. For $`\varepsilon \ne 0` the angular factor vanishes on the cone
+$`\|P \xi\|^2 \le \varepsilon^2 \|\xi\|^2 / 4` around the axis $`P \xi = 0`, where
+$`a(P_x x, P \xi)` need not be smooth, and equals $`1` on the cone
+$`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2`; for $`\varepsilon = 0` the ratio is $`0` and the
+lift is zero. With $`P_x = P` on coordinate spaces these are the homogeneous terms of the lift of a
+classical symbol ({forward}`TauCeti.ClassicalSymbol.conicLift`). -/
 def conicLift (ε : ℝ) (a : HomogeneousSymbol X' E' V W m) : HomogeneousSymbol X E V W m where
   coefficient q := χ (‖P q.2‖ ^ 2 / (ε ^ 2 * ‖q.2‖ ^ 2)) • a.coefficient (Px q.1, P q.2)
   zero_covector _ := by simp
@@ -157,7 +172,8 @@ theorem adjoint_conicLift {V W : Type*} [NormedAddCommGroup V] [InnerProductSpac
 
 variable {Px P χ}
 
-/-- On the cone `‖P ξ‖² ≥ ε² ‖ξ‖² / 2` the lifted homogeneous symbol is `a(Px x, P ξ)`. -/
+/-- On the cone $`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2` the lifted homogeneous symbol is
+$`a(P_x x, P \xi)`. -/
 theorem coefficient_conicLift_of_le (hε : ε ≠ 0) (a : HomogeneousSymbol X' E' V W m) (x : X)
     {ξ : E} (hξ : ε ^ 2 * ‖ξ‖ ^ 2 / 2 ≤ ‖P ξ‖ ^ 2) :
     (a.conicLift Px P χ ε).coefficient (x, ξ) = a.coefficient (Px x, P ξ) := by
@@ -167,8 +183,8 @@ theorem coefficient_conicLift_of_le (hε : ε ≠ 0) (a : HomogeneousSymbol X' E
   rw [coefficient_conicLift,
     χ.apply_eq_one_of_one_div_two_le (by rw [le_div_iff₀ hpos]; linarith), one_smul]
 
-/-- On the cone `‖P ξ‖² ≤ ε² ‖ξ‖² / 4` around the axis `P ξ = 0` the lifted homogeneous symbol
-vanishes. -/
+/-- On the cone $`\|P \xi\|^2 \le \varepsilon^2 \|\xi\|^2 / 4` around the axis {lean}`P ξ = 0` the
+lifted homogeneous symbol vanishes. -/
 theorem coefficient_conicLift_of_le_div_four (a : HomogeneousSymbol X' E' V W m) (x : X) {ξ : E}
     (hξ : ‖P ξ‖ ^ 2 ≤ ε ^ 2 * ‖ξ‖ ^ 2 / 4) :
     (a.conicLift Px P χ ε).coefficient (x, ξ) = 0 := by
@@ -179,14 +195,16 @@ theorem coefficient_conicLift_of_le_div_four (a : HomogeneousSymbol X' E' V W m)
   · rw [div_le_iff₀ h]
     linarith
 
-/-- **The lifted homogeneous symbol is close to `a(Px x, P ξ)`.** For `m ≥ 0`, a proper frequency
-space `E'` and a compact set `K` of positions there is a constant `C` such that
+/-- *The lifted homogeneous symbol is close to $`a(P_x x, P \xi)`.* For $`m \ge 0`, a proper
+frequency space {lean}`E'` and a compact set {lean}`K` of positions there is a constant $`C` such
+that
 
-`‖χ(‖P ξ‖² / (ε² ‖ξ‖²)) a(Px x, P ξ) - a(Px x, P ξ)‖ ≤ C |ε| ^ m ‖ξ‖ ^ m`
+$`\|\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) a(P_x x, P \xi) - a(P_x x, P \xi)\| \le C |\varepsilon|^m \|\xi\|^m`
 
-for every conic cutoff `χ`, every `ε ≠ 0`, every `x ∈ K` and every `ξ`. The two differ only where
-`‖P ξ‖² < ε² ‖ξ‖² / 2`, where `‖a(Px x, P ξ)‖ ≤ C ‖P ξ‖ ^ m ≤ C |ε| ^ m ‖ξ‖ ^ m`. On the unit sphere
-this is a bound `C |ε| ^ m` uniform in the cutoff. -/
+for every conic cutoff $`\chi`, every $`\varepsilon \ne 0`, every $`x \in K` and every $`\xi`. The
+two differ only where $`\|P \xi\|^2 < \varepsilon^2 \|\xi\|^2 / 2`, where
+$`\|a(P_x x, P \xi)\| \le C \|P \xi\|^m \le C |\varepsilon|^m \|\xi\|^m`. On the unit sphere this is
+a bound $`C |\varepsilon|^m` uniform in the cutoff. -/
 theorem exists_norm_coefficient_conicLift_sub_le [ProperSpace E'] (hm : 0 ≤ m)
     (a : HomogeneousSymbol X' E' V W m) {K : Set X} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ (χ : ConicCutoff) {ε : ℝ}, ε ≠ 0 → ∀ x ∈ K, ∀ ξ,
@@ -211,10 +229,11 @@ namespace ClassicalSymbol
 variable {N n : ℕ} (P : CoordinateSpace N →L[ℝ] CoordinateSpace n) (χ : ConicCutoff)
   (φ : FrequencyCutoff (CoordinateSpace N)) {ε R : ℝ}
 
-/-- At frequencies that are large compared with `R` and `ε⁻¹`, the lift of a cut-off term
-`ψ(ξ) a(x, ξ)` on `ℝⁿ` is the cut-off term `φ(ξ) χ(‖P ξ‖² / (ε² ‖ξ‖²)) a(P x, P ξ)` of the lifted
-homogeneous symbol on `ℝᴺ`. Where the angular factor does not vanish, `‖P ξ‖ ≥ 2`, so that
-`ψ(P ξ) = 1`. -/
+/-- At frequencies that are large compared with {lean}`R` and $`\varepsilon^{-1}`, the lift of a
+cut-off term $`\psi(\xi) a(x, \xi)` on $`\mathbb{R}^n` is the cut-off term
+$`\varphi(\xi) \chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) a(P x, P \xi)` of the lifted
+homogeneous symbol on $`\mathbb{R}^N`. Where the angular factor does not vanish, {lean}`‖P ξ‖ ≥ 2`,
+so that $`\psi(P \xi) = 1`. -/
 private theorem coefficient_conicLift_cutoffSymbol (hε : ε ≠ 0) (hR : 1 ≤ R)
     (ψ : FrequencyCutoff (CoordinateSpace n))
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
@@ -257,12 +276,13 @@ private theorem isSmoothing_conicLift_cutoffSymbol_sub (hε : ε ≠ 0) (hR : 1 
     rw [Symbol.coefficient_sub, Pi.sub_apply,
       coefficient_conicLift_cutoffSymbol P χ φ hε hR ψ a x ξ hξ, sub_self]
 
-/-- **The lift of a classical symbol to a product, cut off near an axis, is classical.** For a
-linear map `P : ℝᴺ → ℝⁿ`, for instance the projection of a product onto a factor, and a classical
-symbol `a` of order `m` on `ℝⁿ`, the classical symbol of order `m` on `ℝᴺ` whose full symbol is the
-lift `c(ξ) a(P x, P ξ)` (`TauCeti.Symbol.conicLift`) and whose homogeneous terms are the lifted
-terms `χ(‖P ξ‖² / (ε² ‖ξ‖²)) a_{m-j}(P x, P ξ)` (`TauCeti.HomogeneousSymbol.conicLift`), for
-`ε ≠ 0` and `R ≥ 1`. -/
+/-- *The lift of a classical symbol to a product, cut off near an axis, is classical.* For a linear
+map $`P : \mathbb{R}^N \to \mathbb{R}^n`, for instance the projection of a product onto a factor,
+and a classical symbol {lean}`a` of order {lean}`m` on $`\mathbb{R}^n`, the classical symbol of
+order {lean}`m` on $`\mathbb{R}^N` whose full symbol is the lift $`c(\xi) a(P x, P \xi)`
+({name}`TauCeti.Symbol.conicLift`) and whose homogeneous terms are the lifted terms
+$`\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) a_{m-j}(P x, P \xi)`
+({name}`TauCeti.HomogeneousSymbol.conicLift`), for $`\varepsilon \ne 0` and $`R \ge 1`. -/
 def conicLift (hε : ε ≠ 0) (hR : 1 ≤ R) (a : ClassicalSymbol n V W m) :
     ClassicalSymbol N V W m where
   toSymbol := a.toSymbol.conicLift P χ φ hε hR
@@ -307,8 +327,8 @@ theorem conicLift_smul (hε : ε ≠ 0) (hR : 1 ≤ R) (c : ℂ) (a : ClassicalS
     (c • a).conicLift P χ φ hε hR = c • a.conicLift P χ φ hε hR :=
   ClassicalSymbol.ext (Symbol.ext (funext fun q ↦ by simp [smul_comm _ c]))
 
-/-- **The principal symbol of the lift is the lifted principal symbol**
-`χ(‖P ξ‖² / (ε² ‖ξ‖²)) σ(a)(P x, P ξ)`. -/
+/-- *The principal symbol of the lift is the lifted principal symbol*
+$`\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)) \sigma(a)(P x, P \xi)`. -/
 @[simp]
 theorem principal_conicLift (hε : ε ≠ 0) (hR : 1 ≤ R) (a : ClassicalSymbol n V W m) :
     (a.conicLift P χ φ hε hR).principal = a.principal.conicLift P P χ ε :=

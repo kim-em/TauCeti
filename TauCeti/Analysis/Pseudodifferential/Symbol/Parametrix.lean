@@ -8,51 +8,67 @@ module
 public import TauCeti.Analysis.Pseudodifferential.AsymptoticSum
 public import TauCeti.Analysis.Pseudodifferential.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.FormalComposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal parametrix of an elliptic classical symbol
 
-The formal composition `ClassicalSymbol.sharpTerms q p` of two expansions of homogeneous terms
-(see `TauCeti.Analysis.Pseudodifferential.Symbol.FormalComposition`) is the expansion of the symbol
-of the composition of two pseudodifferential operators with classical symbols. This file solves it
-for an inverse: when the principal symbol `a_m` is invertible away from the zero frequency, the
-equations "`q # a ∼ 1`" and "`a # q ∼ 1`" have unique solutions `q ∼ ∑_k q_{-m-k}`, given by
-recursions starting from `q_{-m} = a_m⁻¹`. Through the composition theorem of the symbol calculus,
-these are the expansions of a left and a right parametrix of `Op(a)`. More generally, the equation
-"`a # b ∼ c`" for a given expansion `c` has a unique solution, the formal quotient of `c` by `a`.
+The formal composition
+{name (full := TauCeti.ClassicalSymbol.sharpTerms)}`ClassicalSymbol.sharpTerms` $`q` $`p` of two
+expansions of homogeneous terms (see
+{module}`TauCeti.Analysis.Pseudodifferential.Symbol.FormalComposition`) is the expansion of the
+symbol of the composition of two pseudodifferential operators with classical symbols. This file
+solves it for an inverse: when the principal symbol $`a_m` is invertible away from the zero
+frequency, the equations "$`q \# a \sim 1`" and "$`a \# q \sim 1`" have unique solutions
+$`q \sim \sum_k q_{-m-k}`, given by recursions starting from $`q_{-m} = a_m^{-1}`. Through the
+composition theorem of the symbol calculus, these are the expansions of a left and a right
+parametrix of $`\operatorname{Op}(a)`. More generally, the equation "$`a \# b \sim c`" for a given
+expansion $`c` has a unique solution, the formal quotient of $`c` by $`a`.
 
-* `TauCeti.ClassicalSymbol.rightDivisionTerms`: for an elliptic classical symbol `a` of order `m`
-  and an expansion `c` of homogeneous terms of degrees `μ - k`, the formal quotient, the sequence
-  of homogeneous terms of degrees `μ - m - k` whose formal composition with the terms of `a` is `c`
-  (`ClassicalSymbol.sharpTerms_rightDivisionTerms`). It is the only such sequence
-  (`ClassicalSymbol.eq_rightDivisionTerms_iff`), and it vanishes on every open set of positions on
-  which the terms of `c` vanish (`ClassicalSymbol.coefficient_rightDivisionTerms_eq_zero`).
-* `TauCeti.ClassicalSymbol.leftInverseTerms` and `TauCeti.ClassicalSymbol.rightInverseTerms`: for
-  an elliptic classical symbol `a` of order `m`, the formal left and right inverses, sequences of
-  homogeneous terms of degrees `-m - k` whose formal composition with the terms of `a` is the
-  identity (`ClassicalSymbol.sharpTerms_leftInverseTerms_zero`,
-  `ClassicalSymbol.sharpTerms_leftInverseTerms_succ` and their right-handed versions); the formal
-  right inverse is the formal quotient of the identity. They are the only such sequences
-  (`ClassicalSymbol.eq_leftInverseTerms_iff`, `ClassicalSymbol.eq_rightInverseTerms_iff`).
-* `TauCeti.ClassicalSymbol.exists_sharpTerms_eq_left` and
-  `TauCeti.ClassicalSymbol.exists_sharpTerms_eq_right`: by Borel summation of these terms, an
-  elliptic classical symbol of order `m` has classical formal left and right inverses of order
-  `-m` with principal symbol `a_m⁻¹`, unique modulo smoothing symbols
-  (`ClassicalSymbol.isSmoothing_toSymbol_sub_of_sharpTerms_left`,
-  `ClassicalSymbol.isSmoothing_toSymbol_sub_of_sharpTerms_right`).
+* {forward}`TauCeti.ClassicalSymbol.rightDivisionTerms`: for an elliptic classical symbol $`a` of
+  order $`m` and an expansion $`c` of homogeneous terms of degrees $`\mu - k`, the formal quotient,
+  the sequence of homogeneous terms of degrees $`\mu - m - k` whose formal composition with the
+  terms of $`a` is $`c`
+  ({forward (full := TauCeti.ClassicalSymbol.sharpTerms_rightDivisionTerms)}`ClassicalSymbol.sharpTerms_rightDivisionTerms`).
+  It is the only such sequence
+  ({forward (full := TauCeti.ClassicalSymbol.eq_rightDivisionTerms_iff)}`ClassicalSymbol.eq_rightDivisionTerms_iff`),
+  and it vanishes on every open set of positions on which the terms of $`c` vanish
+  ({forward (full := TauCeti.ClassicalSymbol.coefficient_rightDivisionTerms_eq_zero)}`ClassicalSymbol.coefficient_rightDivisionTerms_eq_zero`).
+* {forward}`TauCeti.ClassicalSymbol.leftInverseTerms` and
+  {forward}`TauCeti.ClassicalSymbol.rightInverseTerms`: for an elliptic classical symbol $`a` of
+  order $`m`, the formal left and right inverses, sequences of homogeneous terms of degrees
+  $`-m - k` whose formal composition with the terms of $`a` is the identity
+  ({forward (full := TauCeti.ClassicalSymbol.sharpTerms_leftInverseTerms_zero)}`ClassicalSymbol.sharpTerms_leftInverseTerms_zero`,
+  {forward (full := TauCeti.ClassicalSymbol.sharpTerms_leftInverseTerms_succ)}`ClassicalSymbol.sharpTerms_leftInverseTerms_succ`
+  and their right-handed versions); the formal right inverse is the formal quotient of the identity.
+  They are the only such sequences
+  ({forward (full := TauCeti.ClassicalSymbol.eq_leftInverseTerms_iff)}`ClassicalSymbol.eq_leftInverseTerms_iff`,
+  {forward (full := TauCeti.ClassicalSymbol.eq_rightInverseTerms_iff)}`ClassicalSymbol.eq_rightInverseTerms_iff`).
+* {forward}`TauCeti.ClassicalSymbol.exists_sharpTerms_eq_left` and
+  {forward}`TauCeti.ClassicalSymbol.exists_sharpTerms_eq_right`: by Borel summation of these terms,
+  an elliptic classical symbol of order $`m` has classical formal left and right inverses of order
+  $`-m` with principal symbol $`a_m^{-1}`, unique modulo smoothing symbols
+  ({forward (full := TauCeti.ClassicalSymbol.isSmoothing_toSymbol_sub_of_sharpTerms_left)}`ClassicalSymbol.isSmoothing_toSymbol_sub_of_sharpTerms_left`,
+  {forward (full := TauCeti.ClassicalSymbol.isSmoothing_toSymbol_sub_of_sharpTerms_right)}`ClassicalSymbol.isSmoothing_toSymbol_sub_of_sharpTerms_right`).
 
-Everything here is a statement about homogeneous terms. That `sharpTerms` gives the expansion of
-the symbol of the composed operators is the composition theorem of the symbol calculus: for a right
-factor of compact spatial support, the composition symbol `TauCeti.ClassicalSymbol.sharp` has the
-terms `sharpTerms` of the expansions of its factors (`TauCeti.ClassicalSymbol.term_sharp`). The
-formal inverses here need not have compact spatial support.
+Everything here is a statement about homogeneous terms. That
+{name (full := TauCeti.ClassicalSymbol.sharpTerms)}`sharpTerms` gives the expansion of the symbol of
+the composed operators is the composition theorem of the symbol calculus: for a right factor of
+compact spatial support, the composition symbol
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Classical")}`TauCeti.ClassicalSymbol.sharp`
+has the terms {name (full := TauCeti.ClassicalSymbol.sharpTerms)}`sharpTerms` of the expansions of
+its factors
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Composition.Classical")}`TauCeti.ClassicalSymbol.term_sharp`).
+The formal inverses here need not have compact spatial support.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (2.5)–(2.7) and §4.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter I, §5.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter I, §5.
 -/
 
 public section
@@ -77,10 +93,12 @@ section Division
 variable [CompleteSpace V] (a : ClassicalSymbol n V W m) (ha : a.principal.IsElliptic) {μ : ℝ}
   (c : (k : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) U W (μ - k))
 
-/-- The homogeneous terms `b_{μ-m-k}` of the formal quotient of the expansion `c` by an elliptic
-classical symbol `a`, the solution of `a # b = c`: `b_{μ-m} = a_m⁻¹ ∘ c_μ` and, for `k ≥ 0`,
-`b_{μ-m-k-1} = a_m⁻¹ ∘ (c_{μ-k-1} - ∑' sharpTerm (aᵢ) (bⱼ))`, where the sum runs over the terms of
-the formal composition `(a # b)_{μ-k-1}` other than `a_m ∘ b_{μ-m-k-1}`. -/
+/-- The homogeneous terms $`b_{\mu-m-k}` of the formal quotient of the expansion {lean}`c` by an
+elliptic classical symbol {lean}`a`, the solution of $`a \# b = c`:
+$`b_{\mu-m} = a_m^{-1} \circ c_{\mu}` and, for $`k \ge 0`,
+$`b_{\mu-m-k-1} = a_m^{-1} \circ \left(c_{\mu-k-1} - \sum' \operatorname{sharpTerm}(a_i, b_j)\right)`,
+where the sum runs over the terms of the formal composition $`(a \# b)_{\mu-k-1}` other than
+$`a_m \circ b_{\mu-m-k-1}`. -/
 def rightDivisionTerms : (k : ℕ) →
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) U V (μ - m - k)
   | 0 => ((a.principal.inverse ha).comp (c 0)).castDegree (by push_cast; ring)
@@ -119,8 +137,8 @@ theorem coefficient_rightDivisionTerms_succ (k : ℕ) (z : CoordinateSpace n × 
   refine Finset.sum_congr rfl fun j _ ↦ Finset.sum_congr rfl fun i _ ↦ ?_
   split_ifs <;> simp
 
-/-- **The formal quotient.** The formal composition of the terms of `a` with the formal quotient
-of `c` by `a` is the expansion `c`. -/
+/-- *The formal quotient.* The formal composition of the terms of {lean}`a` with the formal quotient
+of {lean}`c` by {lean}`a` is the expansion {lean}`c`. -/
 @[simp]
 theorem sharpTerms_rightDivisionTerms (k : ℕ) :
     sharpTerms a.term (a.rightDivisionTerms ha c) k = (c k).castDegree (by ring) :=
@@ -135,8 +153,9 @@ theorem sharpTerms_rightDivisionTerms (k : ℕ) :
         ← ContinuousLinearMap.comp_assoc, coefficient_principal, hinv.self_comp_inverse,
         ContinuousLinearMap.id_comp, coefficient_castDegree, sub_add_cancel]
 
-/-- **Uniqueness of the formal quotient.** A sequence of homogeneous terms `b` is the formal
-quotient of `c` by `a` exactly when the formal composition `sharpTerms a.term b` is `c`. -/
+/-- *Uniqueness of the formal quotient.* A sequence of homogeneous terms {lean}`b` is the formal
+quotient of {lean}`c` by {lean}`a` exactly when the formal composition {lean}`sharpTerms a.term b`
+is {lean}`c`. -/
 theorem eq_rightDivisionTerms_iff
     {b : (j : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) U V (μ - m - j)} :
     b = a.rightDivisionTerms ha c ↔
@@ -163,8 +182,8 @@ theorem eq_rightDivisionTerms_iff
     refine Finset.sum_congr rfl fun j hj ↦ ?_
     rw [ih j (by simpa using Finset.mem_range.1 hj)]
 
-/-- **Locality of the formal quotient.** If the terms of `c` vanish at all positions of an open set
-`O`, so do the terms of the formal quotient of `c` by `a`. -/
+/-- *Locality of the formal quotient.* If the terms of {lean}`c` vanish at all positions of an open
+set {lean}`O`, so do the terms of the formal quotient of {lean}`c` by {lean}`a`. -/
 theorem coefficient_rightDivisionTerms_eq_zero {O : Set (CoordinateSpace n)} (hO : IsOpen O)
     (hc : ∀ k, ∀ x ∈ O, ∀ ξ, (c k).coefficient (x, ξ) = 0) (k : ℕ) {x : CoordinateSpace n}
     (hx : x ∈ O) (ξ : CoordinateSpace n) :
@@ -199,9 +218,11 @@ section Inverse
 
 variable [CompleteSpace V] (a : ClassicalSymbol n V W m) (ha : a.principal.IsElliptic)
 
-/-- The homogeneous terms `q_{-m-k}` of a formal left inverse of an elliptic classical symbol `a`:
-`q_{-m} = a_m⁻¹` and, for `k ≥ 0`, `q_{-m-k-1} = -(∑' sharpTerm (qᵢ) (aⱼ)) ∘ a_m⁻¹`, where the sum
-runs over the terms of `c_{k+1}` in `sharpTerms q a.term` other than `q_{-m-k-1} ∘ a_m`. -/
+/-- The homogeneous terms $`q_{-m-k}` of a formal left inverse of an elliptic classical symbol
+{lean}`a`: $`q_{-m} = a_m^{-1}` and, for $`k \ge 0`,
+$`q_{-m-k-1} = -\left(\sum' \operatorname{sharpTerm}(q_i, a_j)\right) \circ a_m^{-1}`, where the sum
+runs over the terms of $`c_{k+1}` in {name (full := TauCeti.ClassicalSymbol.sharpTerms)}`sharpTerms`
+applied to $`q` and {lean}`a.term` other than $`q_{-m-k-1} \circ a_m`. -/
 def leftInverseTerms : (k : ℕ) →
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W V (-m - k)
   | 0 => (a.principal.inverse ha).castDegree (by simp)
@@ -235,7 +256,7 @@ theorem coefficient_leftInverseTerms_succ (k : ℕ) (z : CoordinateSpace n × Co
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
   split_ifs <;> simp
 
-/-- **The formal left inverse.** The leading term of `sharpTerms (a.leftInverseTerms ha) a.term`
+/-- *The formal left inverse.* The leading term of {lean}`sharpTerms (a.leftInverseTerms ha) a.term`
 is the identity. -/
 @[simp]
 theorem sharpTerms_leftInverseTerms_zero :
@@ -247,7 +268,7 @@ theorem sharpTerms_leftInverseTerms_zero :
     simp [coefficient_leftInverseTerms_zero, coefficient_id hξ, coefficient_principal,
       hinv.inverse_comp_self]
 
-/-- **The formal left inverse.** All terms of `sharpTerms (a.leftInverseTerms ha) a.term` after
+/-- *The formal left inverse.* All terms of {lean}`sharpTerms (a.leftInverseTerms ha) a.term` after
 the leading one vanish. -/
 @[simp]
 theorem sharpTerms_leftInverseTerms_succ (k : ℕ) :
@@ -259,8 +280,9 @@ theorem sharpTerms_leftInverseTerms_succ (k : ℕ) :
       ContinuousLinearMap.neg_comp, ContinuousLinearMap.comp_assoc]
     simp [coefficient_principal, hinv.inverse_comp_self]
 
-/-- **Uniqueness of the formal left inverse.** A sequence of homogeneous terms `q` is the formal
-left inverse of `a` exactly when the formal composition `sharpTerms q a.term` is the identity. -/
+/-- *Uniqueness of the formal left inverse.* A sequence of homogeneous terms {lean}`q` is the formal
+left inverse of {lean}`a` exactly when the formal composition {lean}`sharpTerms q a.term` is the
+identity. -/
 theorem eq_leftInverseTerms_iff
     {q : (i : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W V (-m - i)} :
     q = a.leftInverseTerms ha ↔
@@ -291,10 +313,12 @@ theorem eq_leftInverseTerms_iff
     refine Finset.sum_congr rfl fun i hi ↦ ?_
     rw [ih i (by simpa using Finset.mem_range.1 hi)]
 
-/-- The homogeneous terms `q_{-m-k}` of a formal right inverse of an elliptic classical symbol
-`a`, the formal quotient of the identity by `a` (`TauCeti.ClassicalSymbol.rightDivisionTerms`):
-`q_{-m} = a_m⁻¹` and, for `k ≥ 0`, `q_{-m-k-1} = -a_m⁻¹ ∘ ∑' sharpTerm (aᵢ) (qⱼ)`, where the sum
-runs over the terms of `c_{k+1}` in `sharpTerms a.term q` other than `a_m ∘ q_{-m-k-1}`. -/
+/-- The homogeneous terms $`q_{-m-k}` of a formal right inverse of an elliptic classical symbol
+{lean}`a`, the formal quotient of the identity by {lean}`a`
+({name}`TauCeti.ClassicalSymbol.rightDivisionTerms`): $`q_{-m} = a_m^{-1}` and, for $`k \ge 0`,
+$`q_{-m-k-1} = -a_m^{-1} \circ \sum' \operatorname{sharpTerm}(a_i, q_j)`, where the sum runs over
+the terms of $`c_{k+1}` in {name (full := TauCeti.ClassicalSymbol.sharpTerms)}`sharpTerms` applied
+to {lean}`a.term` and $`q` other than $`a_m \circ q_{-m-k-1}`. -/
 def rightInverseTerms : (k : ℕ) →
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W V (-m - k) := fun k ↦
   (a.rightDivisionTerms ha (μ := 0) (Pi.single 0
@@ -328,8 +352,8 @@ theorem coefficient_rightInverseTerms_succ (k : ℕ) (z : CoordinateSpace n × C
           (a.rightInverseTerms ha j)).coefficient z else 0) := by
   simp [rightInverseTerms, coefficient_rightDivisionTerms_succ]
 
-/-- **The formal right inverse.** The leading term of `sharpTerms a.term (a.rightInverseTerms ha)`
-is the identity. -/
+/-- *The formal right inverse.* The leading term of
+{lean}`sharpTerms a.term (a.rightInverseTerms ha)` is the identity. -/
 @[simp]
 theorem sharpTerms_rightInverseTerms_zero :
     sharpTerms a.term (a.rightInverseTerms ha) 0 =
@@ -340,8 +364,8 @@ theorem sharpTerms_rightInverseTerms_zero :
       sharpTerms_rightDivisionTerms]
     simp
 
-/-- **The formal right inverse.** All terms of `sharpTerms a.term (a.rightInverseTerms ha)` after
-the leading one vanish. -/
+/-- *The formal right inverse.* All terms of {lean}`sharpTerms a.term (a.rightInverseTerms ha)`
+after the leading one vanish. -/
 @[simp]
 theorem sharpTerms_rightInverseTerms_succ (k : ℕ) :
     sharpTerms a.term (a.rightInverseTerms ha) (k + 1) = 0 :=
@@ -351,8 +375,9 @@ theorem sharpTerms_rightInverseTerms_succ (k : ℕ) :
       sharpTerms_rightDivisionTerms]
     simp
 
-/-- **Uniqueness of the formal right inverse.** A sequence of homogeneous terms `q` is the formal
-right inverse of `a` exactly when the formal composition `sharpTerms a.term q` is the identity. -/
+/-- *Uniqueness of the formal right inverse.* A sequence of homogeneous terms {lean}`q` is the
+formal right inverse of {lean}`a` exactly when the formal composition {lean}`sharpTerms a.term q` is
+the identity. -/
 theorem eq_rightInverseTerms_iff
     {q : (j : ℕ) → HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) W V (-m - j)} :
     q = a.rightInverseTerms ha ↔
@@ -376,9 +401,10 @@ theorem eq_rightInverseTerms_iff
 
 /-! ### Classical symbols with the formal inverse as expansion -/
 
-/-- **Formal left parametrix.** An elliptic classical symbol `a` of order `m` has a classical
-left inverse of order `-m` up to formal composition: a classical symbol `b` whose principal
-symbol is `a_m⁻¹` and whose expansion composes formally with that of `a` to the identity. -/
+/-- *Formal left parametrix.* An elliptic classical symbol {lean}`a` of order {lean}`m` has a
+classical left inverse of order $`-m` up to formal composition: a classical symbol $`b` whose
+principal symbol is $`a_m^{-1}` and whose expansion composes formally with that of {lean}`a` to the
+identity. -/
 theorem exists_sharpTerms_eq_left :
     ∃ b : ClassicalSymbol n W V (-m), b.principal = a.principal.inverse ha ∧
       sharpTerms b.term a.term 0 =
@@ -388,9 +414,10 @@ theorem exists_sharpTerms_eq_left :
   refine ⟨b, ext_of_ne_zero fun x ξ _ ↦ ?_, (a.eq_leftInverseTerms_iff ha).1 hb⟩
   rw [coefficient_principal, hb, coefficient_leftInverseTerms_zero, coefficient_inverse]
 
-/-- **Formal right parametrix.** An elliptic classical symbol `a` of order `m` has a classical
-right inverse of order `-m` up to formal composition: a classical symbol `b` whose principal
-symbol is `a_m⁻¹` and whose expansion composes formally with that of `a` to the identity. -/
+/-- *Formal right parametrix.* An elliptic classical symbol {lean}`a` of order {lean}`m` has a
+classical right inverse of order $`-m` up to formal composition: a classical symbol $`b` whose
+principal symbol is $`a_m^{-1}` and whose expansion composes formally with that of {lean}`a` to the
+identity. -/
 theorem exists_sharpTerms_eq_right :
     ∃ b : ClassicalSymbol n W V (-m), b.principal = a.principal.inverse ha ∧
       sharpTerms a.term b.term 0 =

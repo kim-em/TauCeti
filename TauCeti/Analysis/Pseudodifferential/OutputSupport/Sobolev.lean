@@ -8,23 +8,27 @@ module
 public import Mathlib.Analysis.Distribution.Support
 public import TauCeti.Analysis.Distribution.TemperedDistribution.TestFunction
 public import TauCeti.Analysis.Pseudodifferential.Sobolev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Output support of pseudodifferential operators on Bessel-potential spaces
 
-If a symbol `b` with compact spatial support vanishes at the positions outside a closed set `K`,
-then `Op(b) v` is supported in `K` for every `v` in the Bessel-potential space `H^s`, as a
-distribution on the whole space (`TemperedDistribution.toDistribution`). On Schwartz functions
-this is immediate from the quantization formula, and it extends to `H^s` by density, since the
-value of `Op(b) v` on a fixed test function is continuous in `v`.
+If a symbol $`b` with compact spatial support vanishes at the positions outside a closed set $`K`,
+then $`\operatorname{Op}(b)\, v` is supported in $`K` for every $`v` in the Bessel-potential space
+$`H^s`, as a distribution on the whole space ({name}`TemperedDistribution.toDistribution`). On
+Schwartz functions this is immediate from the quantization formula, and it extends to $`H^s` by
+density, since the value of $`\operatorname{Op}(b)\, v` on a fixed test function is continuous in
+$`v`.
 
 This is the Sobolev-level counterpart of the output-support results for the Schwartz-level
-quantization in `TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic`.
+quantization in {module -checked}`TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic`.
 
 ## Main results
 
-* `TauCeti.Symbol.dsupport_toDistribution_quantizeSobolev_subset`: `Op(b) v` is supported in any
-  closed set outside which `b` vanishes.
+* {forward}`TauCeti.Symbol.dsupport_toDistribution_quantizeSobolev_subset`:
+  $`\operatorname{Op}(b)\, v` is supported in any closed set outside which $`b` vanishes.
 -/
 
 public section
@@ -40,8 +44,9 @@ namespace Symbol
 
 variable {n : ℕ} {m : ℝ}
 
-/-- **Output support.** If the symbol `b` vanishes at the positions outside a closed set `K`, the
-distribution `Op(b) v` is supported in `K`, for every `v ∈ H^s`. -/
+/-- *Output support.* If the symbol {lean}`b` vanishes at the positions outside a closed set
+{lean}`K`, the distribution $`\operatorname{Op}(b)\, v` is supported in {lean}`K`, for every
+$`v \in H^s`. -/
 theorem dsupport_toDistribution_quantizeSobolev_subset {V W : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W]
     [CompleteSpace W] {b : Symbol n V W m} (hb : b.HasCompactSpatialSupport)

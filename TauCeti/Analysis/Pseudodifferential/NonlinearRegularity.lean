@@ -16,60 +16,67 @@ import TauCeti.Analysis.Sobolev.BesselPotential.MatrixMultiplier
 import TauCeti.Analysis.Sobolev.BesselPotential.SobolevEmbedding
 import TauCeti.Data.ENNReal.Holder
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of solutions of quadratic elliptic systems in dimension four
 
-Let `D = Op(c)` be a pseudodifferential operator of order `1` on `ℝ⁴`, acting on functions with
-values in a finite-dimensional complex Hilbert space `V`, and elliptic on an open set `U` in the
-sense that on `U` its symbol agrees with a symbol `a` elliptic above some radius
-(`TauCeti.Symbol.IsEllipticAbove`). The symbol `c` is asked to vanish at positions outside a
-compact set, so that `Op(c)` acts on the Sobolev spaces `H^{s,p}`; on a bounded open set `U`, a
-first-order elliptic system with smooth coefficients, cut off away from `U`, is of this kind. Let
-`Q x : V × V → W` be real bilinear maps depending smoothly on the position `x`, as the chart
-coefficients of a smooth fiberwise bilinear map do. This file proves that every solution
-`f ∈ W^{1,3}(ℝ⁴; V)` of the quadratic equation
+Let $`D = \operatorname{Op}(c)` be a pseudodifferential operator of order $`1` on $`\mathbb{R}^4`,
+acting on functions with values in a finite-dimensional complex Hilbert space $`V`, and elliptic on
+an open set $`U` in the sense that on $`U` its symbol agrees with a symbol $`a` elliptic above some
+radius ({name}`TauCeti.Symbol.IsEllipticAbove`). The symbol $`c` is asked to vanish at positions
+outside a compact set, so that $`\operatorname{Op}(c)` acts on the Sobolev spaces $`H^{s,p}`; on a
+bounded open set $`U`, a first-order elliptic system with smooth coefficients, cut off away from
+$`U`, is of this kind. Let $`Q x : V \times V \to W` be real bilinear maps depending smoothly on the
+position $`x`, as the chart coefficients of a smooth fiberwise bilinear map do. This file proves
+that every solution $`f \in W^{1,3}(\mathbb{R}^4; V)` of the quadratic equation
 
-`D f = Q (f, f)` on `U`, where `Q (f, f) (x) = Q x (f x, f x)`,
+$`D f = Q(f, f)` on $`U`, where $`Q(f, f)(x) = Q(x)(f(x), f(x))`,
 
-is smooth on `U` (`TauCeti.Symbol.IsEllipticAbove.exists_contDiff_ae_eq_smul_of_eq_bilin`): for
-every compactly supported Schwartz function `ψ` with support in `U`, the function `ψ f` lies in
-every Sobolev space `H^{k,6}` (`TauCeti.Symbol.IsEllipticAbove.memSobolev_smulLeftCLM_of_eq_bilin`)
-and agrees almost everywhere with a smooth function. The equation is imposed in the sense of
-distributions on `U`, and `D f` is the image of `f ∈ H^{1,3}` under the bounded operator
-`Op(c) : H^{1,3} → H^{0,3}` (`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`).
+is smooth on $`U`
+({forward}`TauCeti.Symbol.IsEllipticAbove.exists_contDiff_ae_eq_smul_of_eq_bilin`): for every
+compactly supported Schwartz function $`\psi` with support in $`U`, the function $`\psi f` lies in
+every Sobolev space $`H^{k,6}`
+({forward}`TauCeti.Symbol.IsEllipticAbove.memSobolev_smulLeftCLM_of_eq_bilin`) and agrees almost
+everywhere with a smooth function. The equation is imposed in the sense of distributions on $`U`,
+and $`D f` is the image of $`f \in H^{1,3}` under the bounded operator
+$`\operatorname{Op}(c) : H^{1,3} \to H^{0,3}`
+({name}`TauCeti.Symbol.quantizeUniformBesselPotentialSpace`).
 
-The exponent `3` is below the dimension, so `W^{1,3}(ℝ⁴)` is not an algebra and `Q (f, f)` is a
-priori only an `L^{3/2}` function. It is still subcritical for this equation (the critical space is
-`W^{1,2}(ℝ⁴) ⊆ L^4`), so the Sobolev embedding into `L^{12}` starts a bootstrap with the exponents
-`3 → 12 → 6`:
+The exponent $`3` is below the dimension, so $`W^{1,3}(\mathbb{R}^4)` is not an algebra and
+$`Q(f, f)` is a priori only an $`L^{3/2}` function. It is still subcritical for this equation (the
+critical space is $`W^{1,2}(\mathbb{R}^4) \subseteq L^4`), so the Sobolev embedding into $`L^{12}`
+starts a bootstrap with the exponents $`3 \to 12 \to 6`:
 
-* the Sobolev embedding `H^{1,3}(ℝ⁴) ⊆ L^{12}` (`1 / 12 = 1 / 3 - 1 / 4`,
-  `TemperedDistribution.MemSobolev.zero_twelve_of_one_three`, an instance of
-  `TemperedDistribution.MemSobolev.of_add_of_inv_eq`) puts `χ Q (f, f)` in `L^6`
-  (`1 / 6 = 1 / 12 + 1 / 12`, `ENNReal.HolderTriple.instTwelveTwelveSix` with
-  `ContinuousLinearMap.memLp_of_bilin`) for every compactly supported cutoff `χ`;
-* interior elliptic regularity on `H^{s,6}`
-  (`IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace` in
-  the namespace `TauCeti.Symbol`)
-  then gives `ψ f ∈ H^{1,6}` for every cutoff `ψ` supported in `U`;
-* since `6 > 4`, the space `H^{k,6}(ℝ⁴)`, `k ≥ 1`, is closed under bilinear products
-  (`TemperedDistribution.MemSobolev.exists_memSobolev_bilin`), so `ψ f ∈ H^{k,6}` puts
-  `ψ' Q (f, f)` in `H^{k,6}` for a smaller cutoff `ψ'` (writing `ψ' Q` in a real basis of the
-  bilinear maps, with Schwartz coefficients), and elliptic regularity gains one derivative at
+* the Sobolev embedding $`H^{1,3}(\mathbb{R}^4) \subseteq L^{12}` ($`1 / 12 = 1 / 3 - 1 / 4`,
+  {forward}`TemperedDistribution.MemSobolev.zero_twelve_of_one_three`, an instance of
+  {name}`TemperedDistribution.MemSobolev.of_add_of_inv_eq`) puts $`\chi Q (f, f)` in $`L^6`
+  ($`1 / 6 = 1 / 12 + 1 / 12`, {name}`ENNReal.HolderTriple.instTwelveTwelveSix` with
+  {name}`ContinuousLinearMap.memLp_of_bilin`) for every compactly supported cutoff $`\chi`;
+* interior elliptic regularity on $`H^{s,6}`
+  ({name (full := TauCeti.Symbol.IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace)}`IsEllipticAbove.memSobolev_smulLeftCLM_of_memSobolev_quantizeUniformBesselPotentialSpace`
+  in the namespace {name}`TauCeti.Symbol`) then gives $`\psi f \in H^{1,6}` for every cutoff $`\psi`
+  supported in $`U`;
+* since $`6 > 4`, the space $`H^{k,6}(\mathbb{R}^4)`, $`k \ge 1`, is closed under bilinear products
+  ({name}`TemperedDistribution.MemSobolev.exists_memSobolev_bilin`), so $`\psi f \in H^{k,6}` puts
+  $`\psi' Q (f, f)` in $`H^{k,6}` for a smaller cutoff $`\psi'` (writing $`\psi' Q` in a real basis
+  of the bilinear maps, with Schwartz coefficients), and elliptic regularity gains one derivative at
   each step;
-* finally `H^{k + 2,6}(ℝ⁴) ⊆ C^k` (`TemperedDistribution.MemSobolev.exists_toLpTop_eq`).
+* finally $`H^{k + 2,6}(\mathbb{R}^4) \subseteq C^k`
+  ({name}`TemperedDistribution.MemSobolev.exists_toLpTop_eq`).
 
-Passing from the equation, an identity in `H^{0,3}`, to the regularity theorem on `H^{s,6}` uses
-that `Op(c)` acts compatibly on the two scales
-(`HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent` in the
-namespace `TauCeti.Symbol`).
+Passing from the equation, an identity in $`H^{0,3}`, to the regularity theorem on $`H^{s,6}` uses
+that $`\operatorname{Op}(c)` acts compatibly on the two scales
+({name (full := TauCeti.Symbol.HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent)}`HasCompactSpatialSupport.toDistr_quantizeUniformBesselPotentialSpace_congr_exponent`
+in the namespace {name}`TauCeti.Symbol`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture II, (5.1)–(5.8) (the bootstrap for nonlinear elliptic equations).
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Pure and Applied Mathematics 140,
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Pure and Applied Mathematics 140,
   Academic Press, 2003, Theorem 4.12 (the Sobolev exponents).
 -/
 
@@ -92,8 +99,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteD
   [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
   [CompleteSpace W]
 
-/-- **The first Sobolev exponent of the bootstrap**: `H^{1,3}(ℝ⁴) ⊆ L^{12} = H^{0,12}`, since
-`1 / 12 = 1 / 3 - 1 / 4`. -/
+/-- *The first Sobolev exponent of the bootstrap*:
+$`H^{1,3}(\mathbb{R}^4) \subseteq L^{12} = H^{0,12}`, since $`1 / 12 = 1 / 3 - 1 / 4`. -/
 theorem _root_.TemperedDistribution.MemSobolev.zero_twelve_of_one_three {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] [CompleteSpace F] {f : 𝓢'(CoordinateSpace 4, F)}
     (hf : MemSobolev 1 (3 : ℝ≥0) f) : MemSobolev 0 (12 : ℝ≥0) f := by
@@ -103,7 +110,8 @@ theorem _root_.TemperedDistribution.MemSobolev.zero_twelve_of_one_three {F : Typ
   norm_num
 
 omit [FiniteDimensional ℂ V] in
-/-- The Sobolev exponents of the bootstrap: `H^{1,3}(ℝ⁴) ⊆ L^{12}` and `H^{1,3}(ℝ⁴) ⊆ L^6`. -/
+/-- The Sobolev exponents of the bootstrap: $`H^{1,3}(\mathbb{R}^4) \subseteq L^{12}` and
+$`H^{1,3}(\mathbb{R}^4) \subseteq L^6`. -/
 private theorem memSobolev_zero_twelve_and_six {f : 𝓢'(CoordinateSpace 4, V)}
     (hf : MemSobolev 1 (3 : ℝ≥0) f) :
     MemSobolev 0 (12 : ℝ≥0) f ∧ MemSobolev 0 (6 : ℝ≥0) f := by
@@ -118,9 +126,9 @@ variable {R : ℝ} {a c : Symbol 4 V W 1} {U : Set (CoordinateSpace 4)}
   {f : Lp V (3 : ℝ≥0) (volume : Measure (CoordinateSpace 4))}
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **The localized right-hand side is in `L^6`.** For `f ∈ H^{1,3}`, a smooth family `Q` of
-bilinear maps and a compactly supported cutoff `χ`, the function `χ Q (f, f)` is an `L^6`
-function: `f ∈ L^{12}` and `χ Q` is bounded. -/
+/-- *The localized right-hand side is in $`L^6`.* For $`f \in H^{1,3}`, a smooth family {lean}`Q` of
+bilinear maps and a compactly supported cutoff {lean}`χ`, the function $`\chi Q (f, f)` is an $`L^6`
+function: $`f \in L^{12}` and $`\chi Q` is bounded. -/
 private theorem exists_lp_six_ae_eq (hQ : ContDiff ℝ ∞ Q)
     (hf : MemSobolev 1 (3 : ℝ≥0) (f : 𝓢'(CoordinateSpace 4, V))) {χ : 𝓢(CoordinateSpace 4, ℂ)}
     (hχ : HasCompactSupport χ) :
@@ -158,9 +166,9 @@ private theorem exists_lp_six_ae_eq (hQ : ContDiff ℝ ∞ Q)
   filter_upwards [hfg] with x hx
   rw [hx]
 
-/-- **The localized equation on `H^{0,6}`.** If `Op(c) f = Q (f, f)` on `U`, then for a cutoff
-`χ` supported in `U`, the operator with symbol `χ(x) c(x, ξ)` on `H^{0,6}` sends `f` to the `L^6`
-function `χ Q (f, f)`. -/
+/-- *The localized equation on $`H^{0,6}`.* If $`\operatorname{Op}(c) f = Q(f, f)` on {lean}`U`,
+then for a cutoff {lean}`χ` supported in {lean}`U`, the operator with symbol $`\chi(x) c(x, \xi)` on
+$`H^{0,6}` sends {lean}`f` to the $`L^6` function $`\chi Q (f, f)`. -/
 private theorem toDistr_quantize_smulLeft_eq (hc : c.HasCompactSpatialSupport)
     (hf : MemSobolev 1 (3 : ℝ≥0) (f : 𝓢'(CoordinateSpace 4, V)))
     (heq : ∀ φ : 𝓢(CoordinateSpace 4, ℂ), HasCompactSupport φ → tsupport φ ⊆ U →
@@ -194,8 +202,8 @@ private theorem toDistr_quantize_smulLeft_eq (hc : c.HasCompactSpatialSupport)
   rw [SchwartzMap.smulLeftCLM_apply_apply χ.hasTemperateGrowth, hqx, smul_eq_mul, mul_comm,
     mul_smul]
 
-/-- **One step of the bootstrap.** If `χ Q (f, f) ∈ H^{k,6}` for every cutoff `χ` supported in
-`U`, then `ψ f ∈ H^{k + 1,6}` for every cutoff `ψ` supported in `U`. -/
+/-- *One step of the bootstrap.* If $`\chi Q (f, f) \in H^{k,6}` for every cutoff $`\chi` supported
+in {lean}`U`, then $`\psi f \in H^{k + 1,6}` for every cutoff {lean}`ψ` supported in {lean}`U`. -/
 private theorem memSobolev_succ (ha : a.IsEllipticAbove R) (hc : c.HasCompactSpatialSupport)
     (hU : IsOpen U) (hca : ∀ x ∈ U, ∀ ξ, c.coefficient (x, ξ) = a.coefficient (x, ξ))
     (hQ : ContDiff ℝ ∞ Q) (hf : MemSobolev 1 (3 : ℝ≥0) (f : 𝓢'(CoordinateSpace 4, V)))
@@ -220,11 +228,12 @@ private theorem memSobolev_succ (ha : a.IsEllipticAbove R) (hc : c.HasCompactSpa
   filter_upwards [hχ1, hU.mem_nhdsSet.2 hψU] with x hx hxU ξ
   rw [coefficient_smulLeft, hx, one_smul, hca x hxU ξ]
 
-/-- **The right-hand side of the bootstrap.** If `ψ f ∈ H^{k,6}` for every cutoff `ψ` supported
-in `U`, then `χ Q (f, f) ∈ H^{k,6}` for every cutoff `χ` supported in `U`. For `k = 0` this is
-the `L^6` bound; for `k ≥ 1` it is the algebra property of `H^{k,6}` in dimension four, applied to
-`ψ f` for a cutoff `ψ` equal to `1` near the support of `χ`, after writing `χ Q` in a real basis
-of the bilinear maps with Schwartz coefficients. -/
+/-- *The right-hand side of the bootstrap.* If $`\psi f \in H^{k,6}` for every cutoff $`\psi`
+supported in {lean}`U`, then $`\chi Q (f, f) \in H^{k,6}` for every cutoff {lean}`χ` supported in
+{lean}`U`. For $`k = 0` this is the $`L^6` bound; for $`k \ge 1` it is the algebra property of
+$`H^{k,6}` in dimension four, applied to $`\psi f` for a cutoff $`\psi` equal to $`1` near the
+support of {lean}`χ`, after writing $`\chi Q` in a real basis of the bilinear maps with Schwartz
+coefficients. -/
 private theorem memSobolev_bilin (hU : IsOpen U) (hQ : ContDiff ℝ ∞ Q) {k : ℕ}
     (hk : ∀ ψ : 𝓢(CoordinateSpace 4, ℂ), HasCompactSupport ψ → tsupport ψ ⊆ U →
       MemSobolev k (6 : ℝ≥0)
@@ -273,13 +282,14 @@ private theorem memSobolev_bilin (hU : IsOpen U) (hQ : ContDiff ℝ ∞ Q) {k : 
   exact MemSobolev.sum fun i _ ↦ (hv i).1 ▸
     (hwS i).smulLeftCLM_schwartzMap (by norm_num) ENNReal.coe_ne_top (ψi i)
 
-/-- **Sobolev regularity of solutions of quadratic first-order elliptic systems in dimension
-four.** Let `Op(c)` be an operator of order `1` on `ℝ⁴` whose symbol `c`, with compact spatial
-support, agrees on an open set `U` with a symbol `a` elliptic above some radius, and let `Q` be a
-smooth family of real bilinear maps `Q x`. If `f ∈ W^{1,3}(ℝ⁴; V)` solves
-`Op(c) f = Q (f, f)`, that is `Op(c) f (x) = Q x (f x, f x)`, in the sense of distributions on
-`U`, then `ψ f ∈ H^{k,6}` for every `k` and every compactly supported Schwartz function `ψ` with
-support in `U`. -/
+/-- *Sobolev regularity of solutions of quadratic first-order elliptic systems in dimension four.*
+Let $`\operatorname{Op}(c)` be an operator of order $`1` on $`\mathbb{R}^4` whose symbol {lean}`c`,
+with compact spatial support, agrees on an open set {lean}`U` with a symbol {lean}`a` elliptic above
+some radius, and let {lean}`Q` be a smooth family of real bilinear maps $`Q(x)`. If
+$`f \in W^{1,3}(\mathbb{R}^4; V)` solves $`\operatorname{Op}(c) f = Q(f, f)`, that is
+$`\operatorname{Op}(c) f(x) = Q(x)(f(x), f(x))`, in the sense of distributions on {lean}`U`, then
+$`\psi f \in H^{k,6}` for every {lean}`k` and every compactly supported Schwartz function {lean}`ψ`
+with support in {lean}`U`. -/
 theorem IsEllipticAbove.memSobolev_smulLeftCLM_of_eq_bilin (ha : a.IsEllipticAbove R)
     (hc : c.HasCompactSpatialSupport) (hU : IsOpen U)
     (hca : ∀ x ∈ U, ∀ ξ, c.coefficient (x, ξ) = a.coefficient (x, ξ)) (hQ : ContDiff ℝ ∞ Q)
@@ -300,13 +310,14 @@ theorem IsEllipticAbove.memSobolev_smulLeftCLM_of_eq_bilin (ha : a.IsEllipticAbo
     exact memSobolev_succ ha hc hU hca hQ hf heq hf6
       (fun χ hχ hχU _ hq ↦ memSobolev_bilin hU hQ (fun ψ' h₁ h₂ ↦ ih h₁ h₂) hχ hχU hq) hψ hψU
 
-/-- **Smoothness of solutions of quadratic first-order elliptic systems in dimension four.** Let
-`Op(c)` be an operator of order `1` on `ℝ⁴` whose symbol `c`, with compact spatial support, agrees
-on an open set `U` with a symbol `a` elliptic above some radius, and let `Q` be a smooth family
-of real bilinear maps `Q x`. If `f ∈ W^{1,3}(ℝ⁴; V)` solves `Op(c) f = Q (f, f)`, that is
-`Op(c) f (x) = Q x (f x, f x)`, in the sense of distributions on `U`, then `f` is smooth on `U`:
-for every compactly supported Schwartz function `ψ` with support in `U`, the function `ψ f`
-agrees almost everywhere with a smooth function. -/
+/-- *Smoothness of solutions of quadratic first-order elliptic systems in dimension four.* Let
+$`\operatorname{Op}(c)` be an operator of order $`1` on $`\mathbb{R}^4` whose symbol {lean}`c`, with
+compact spatial support, agrees on an open set {lean}`U` with a symbol {lean}`a` elliptic above some
+radius, and let {lean}`Q` be a smooth family of real bilinear maps $`Q(x)`. If
+$`f \in W^{1,3}(\mathbb{R}^4; V)` solves $`\operatorname{Op}(c) f = Q(f, f)`, that is
+$`\operatorname{Op}(c) f(x) = Q(x)(f(x), f(x))`, in the sense of distributions on {lean}`U`, then
+{lean}`f` is smooth on {lean}`U`: for every compactly supported Schwartz function {lean}`ψ` with
+support in {lean}`U`, the function $`\psi f` agrees almost everywhere with a smooth function. -/
 theorem IsEllipticAbove.exists_contDiff_ae_eq_smul_of_eq_bilin (ha : a.IsEllipticAbove R)
     (hc : c.HasCompactSpatialSupport) (hU : IsOpen U)
     (hca : ∀ x ∈ U, ∀ ξ, c.coefficient (x, ξ) = a.coefficient (x, ξ)) (hQ : ContDiff ℝ ∞ Q)

@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Dilation
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Smoothing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter-dependent symbols with bounded support
 
-A strongly parameter-dependent symbol (`TauCeti.ParameterSymbol`) is estimated by powers of the
-weight `w = 1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` of the frequency `ξ` and the spectral parameter `z`. A smooth
-function whose support is bounded in `(ξ, z)` jointly satisfies the estimates of every order,
-since `w` is bounded on its support: it is a smoothing parameter-dependent symbol
-(`TauCeti.ParameterSymbol.ofBoundedSupport`,
-`TauCeti.ParameterSymbol.isSmoothing_ofBoundedSupport`).
-Such symbols are the corrections near `(ξ, z) = (0, 0)` that make the symbol of an elliptic
-operator minus a spectral parameter elliptic with parameter on a neighbourhood of the negative
-real axis, `z = 0` included, as in Seeley's construction of complex powers.
+A strongly parameter-dependent symbol ({name}`TauCeti.ParameterSymbol`) is estimated by powers of
+the weight $`w = 1 + \|\xi\| + \|z\|^{1 / 2}` of the frequency $`\xi` and the spectral parameter
+$`z`. A smooth function whose support is bounded in $`(\xi, z)` jointly satisfies the estimates of
+every order, since $`w` is bounded on its support: it is a smoothing parameter-dependent symbol
+({forward}`TauCeti.ParameterSymbol.ofBoundedSupport`,
+{forward}`TauCeti.ParameterSymbol.isSmoothing_ofBoundedSupport`). Such symbols are the corrections
+near $`(\xi, z) = (0, 0)` that make the symbol of an elliptic operator minus a spectral parameter
+elliptic with parameter on a neighbourhood of the negative real axis, $`z = 0` included, as in
+Seeley's construction of complex powers.
 
-The estimates rest on the bound `TauCeti.norm_parameterIteratedFDeriv_le` for the dilated
-derivatives: at `((x, ξ), z)`, the dilated derivative of order `k` is at most the ordinary one
-times `w ^ (2 k)`.
+The estimates rest on the bound {name}`TauCeti.norm_parameterIteratedFDeriv_le` for the dilated
+derivatives: at $`((x, \xi), z)`, the dilated derivative of order $`k` is at most the ordinary one
+times $`w^{2 k}`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -47,15 +50,15 @@ namespace ParameterSymbol
 variable {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCommGroup V]
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- On the points whose frequency and spectral parameter have norm at most `R`, the weight is at
-most `1 + R + R ^ (1 / 2)`. -/
+/-- On the points whose frequency and spectral parameter have norm at most {lean}`R`, the weight is
+at most $`1 + R + R^{1 / 2}`. -/
 private theorem parameterWeight_le_of_norm_le {R : ℝ} {ξ : CoordinateSpace n} {z : ℂ}
     (hξ : ‖ξ‖ ≤ R) (hz : ‖z‖ ≤ R) : parameterWeight ξ z ≤ 1 + R + Real.sqrt R := by
   rw [parameterWeight_def]
   gcongr
 
-/-- On the points whose frequency and spectral parameter have norm at most `R`,
-`1 ≤ (1 + R + R ^ (1 / 2)) ^ |m| * parameterWeight ξ z ^ m`. -/
+/-- On the points whose frequency and spectral parameter have norm at most {lean}`R`,
+{lean}`1 ≤ (1 + R + R ^ (1 / 2)) ^ |m| * parameterWeight ξ z ^ m`. -/
 private theorem one_le_rpow_abs_mul_parameterWeight_rpow {R : ℝ} {ξ : CoordinateSpace n} {z : ℂ}
     (hξ : ‖ξ‖ ≤ R) (hz : ‖z‖ ≤ R) (m : ℝ) :
     1 ≤ (1 + R + Real.sqrt R) ^ |m| * parameterWeight ξ z ^ m := by
@@ -70,10 +73,11 @@ private theorem one_le_rpow_abs_mul_parameterWeight_rpow {R : ℝ} {ξ : Coordin
         (Real.rpow_le_rpow_of_exponent_le hw (neg_abs_le m))
 
 open scoped Classical in
-/-- A smooth function `f((x, ξ), z)` that vanishes as soon as `‖(ξ, z)‖ = max ‖ξ‖ ‖z‖` exceeds `R`,
-as a parameter-dependent symbol of any order `m` on `Λ`. On its support the weight
-`1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` is bounded, so all the estimates hold, and the symbol is smoothing
-(`TauCeti.ParameterSymbol.isSmoothing_ofBoundedSupport`). -/
+/-- A smooth function $`f((x, \xi), z)` that vanishes as soon as
+$`\|(\xi, z)\| = \max \|\xi\| \|z\|` exceeds {lean}`R`, as a parameter-dependent symbol of any order
+{lean}`m` on {lean}`Λ`. On its support the weight $`1 + \|\xi\| + \|z\|^{1 / 2}` is bounded, so all
+the estimates hold, and the symbol is smoothing
+({forward}`TauCeti.ParameterSymbol.isSmoothing_ofBoundedSupport`). -/
 def ofBoundedSupport (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → V →L[ℂ] W)
     (hf : ContDiff ℝ ∞ f) (R : ℝ)
     (hR : ∀ p : (CoordinateSpace n × CoordinateSpace n) × ℂ, R < ‖(p.1.2, p.2)‖ → f p = 0) :
@@ -133,7 +137,7 @@ theorem coefficient_ofBoundedSupport (f : (CoordinateSpace n × CoordinateSpace 
       f ((x, ξ), z) := by
   simp [ofBoundedSupport, hz]
 
-/-- **A symbol with bounded support in the frequency and the spectral parameter is smoothing.** -/
+/-- *A symbol with bounded support in the frequency and the spectral parameter is smoothing.* -/
 theorem isSmoothing_ofBoundedSupport
     (f : (CoordinateSpace n × CoordinateSpace n) × ℂ → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) (R : ℝ)
     (hR : ∀ p : (CoordinateSpace n × CoordinateSpace n) × ℂ, R < ‖(p.1.2, p.2)‖ → f p = 0) :

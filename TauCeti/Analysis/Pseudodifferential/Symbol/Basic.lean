@@ -12,55 +12,62 @@ public import TauCeti.Analysis.Calculus.CoordinateDeriv
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symbol classes `S^m_{1,0}`
+# The symbol classes $`S^m_{1,0}`
 
-For a real order `m` and complex normed spaces `V`, `W`, a (local) symbol of order `m` is a
-smooth map `a : ℝⁿ × ℝⁿ → (V →L[ℂ] W)`, `(x, ξ) ↦ a(x, ξ)`, such that on every compact set `K` of
-positions, every mixed derivative satisfies the Hörmander estimate
+For a real order $`m` and complex normed spaces $`V`, $`W`, a (local) symbol of order $`m` is a
+smooth map $`a` from $`\mathbb{R}^n \times \mathbb{R}^n` to the continuous $`\mathbb{C}`-linear maps
+from $`V` to $`W`, $`(x, \xi) \mapsto a(x, \xi)`, such that on every compact set $`K` of positions,
+every mixed derivative satisfies the Hörmander estimate
 
-`‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{K,α,β} ⟨ξ⟩^(m - |β|)` for `x ∈ K` and all `ξ`,
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{K,\alpha,\beta} \langle\xi\rangle^{m - |\beta|}`
+for $`x \in K` and all $`\xi`,
 
-where `⟨ξ⟩ = (1 + ‖ξ‖²)^(1/2)`. Every derivative in the frequency variable `ξ` gains one order
-of decay, while derivatives in the position variable `x` cost nothing. These symbols are the
-coefficients of pseudodifferential operators: the quantization of `a` is
-`u ↦ (2π)^(-n) ∫∫ e^{i(x-y)·ξ} a(x, ξ) u(y) dy dξ`.
+where $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1/2}`. Every derivative in the frequency variable
+$`\xi` gains one order of decay, while derivatives in the position variable $`x` cost nothing. These
+symbols are the coefficients of pseudodifferential operators: the quantization of $`a` is
+$`u \mapsto (2\pi)^{-n} \iint e^{i(x-y)\cdot\xi} a(x, \xi) u(y) \, dy \, d\xi`.
 
-We define the class `TauCeti.Symbol n V W m` of these symbols, show that it is a complex vector
-space, and construct the basic order inclusions and elementary symbol families:
+We define the class {forward}`TauCeti.Symbol` n V W m of these symbols, show that it is a complex
+vector space, and construct the basic order inclusions and elementary symbol families:
 
-* `TauCeti.Symbol.inclusion`: a symbol of order `m` is a symbol of every order `m' ≥ m`;
-* `TauCeti.Symbol.ofSpatial`: a smooth coefficient `f(x)` independent of the frequency, the symbol
-  of multiplication by `f`, has order `0`; in particular so do a constant
-  (`TauCeti.Symbol.const`) and the multiplication `ψ(x) id` by a smooth real function `ψ`
-  (`TauCeti.Symbol.cutoff`);
-* `TauCeti.Symbol.ofFrequency`: a smooth coefficient `b(ξ)` independent of the position with
-  `‖D^k b(ξ)‖ ≤ C_k ⟨ξ⟩^(m - k)` has order `m`, with estimates uniform in the position
-  (`TauCeti.Symbol.isUniform_ofFrequency`).
+* {forward}`TauCeti.Symbol.inclusion`: a symbol of order $`m` is a symbol of every order
+  $`m' \ge m`;
+* {forward}`TauCeti.Symbol.ofSpatial`: a smooth coefficient $`f(x)` independent of the frequency,
+  the symbol of multiplication by $`f`, has order $`0`; in particular so do a constant
+  ({forward}`TauCeti.Symbol.const`) and the multiplication $`\psi(x) id` by a smooth real function
+  $`\psi` ({forward}`TauCeti.Symbol.cutoff`);
+* {forward}`TauCeti.Symbol.ofFrequency`: a smooth coefficient $`b(\xi)` independent of the position
+  with $`\|D^k b(\xi)\| \le C_k \langle\xi\rangle^{m - k}` has order $`m`, with estimates uniform in
+  the position ({forward}`TauCeti.Symbol.isUniform_ofFrequency`).
 
-The estimates are only required locally uniformly in `x`. The predicate `TauCeti.Symbol.IsUniform`
-asks for constants independent of `x`, and `TauCeti.Symbol.HasCompactSpatialSupport` asks that the
-symbol vanish for `x` outside a fixed compact set. Symbols with compact spatial support are uniform
-(`TauCeti.Symbol.HasCompactSpatialSupport.isUniform`), but not conversely: in positive dimension a
-nonzero constant symbol is uniform without compact spatial support
-(`TauCeti.Symbol.not_hasCompactSpatialSupport_const`). The symbol of multiplication by `f` is
-uniform exactly when all derivatives of `f` are bounded (`TauCeti.Symbol.isUniform_ofSpatial_iff`),
-so the local estimates alone do not give uniform ones: a coordinate function `x_j` is a symbol of
-order `0` that is not uniform (`TauCeti.Symbol.not_isUniform_ofSpatial_smul`).
-The position slices of a uniform symbol have temperate growth
-(`TauCeti.Symbol.IsUniform.hasTemperateGrowth_coefficient_slice`).
+The estimates are only required locally uniformly in $`x`. The predicate
+{forward}`TauCeti.Symbol.IsUniform` asks for constants independent of $`x`, and
+{forward}`TauCeti.Symbol.HasCompactSpatialSupport` asks that the symbol vanish for $`x` outside a
+fixed compact set. Symbols with compact spatial support are uniform
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.isUniform`), but not conversely: in positive
+dimension a nonzero constant symbol is uniform without compact spatial support
+({forward}`TauCeti.Symbol.not_hasCompactSpatialSupport_const`). The symbol of multiplication by $`f`
+is uniform exactly when all derivatives of $`f` are bounded
+({forward}`TauCeti.Symbol.isUniform_ofSpatial_iff`), so the local estimates alone do not give
+uniform ones: a coordinate function $`x_j` is a symbol of order $`0` that is not uniform
+({forward}`TauCeti.Symbol.not_isUniform_ofSpatial_smul`). The position slices of a uniform symbol
+have temperate growth ({forward}`TauCeti.Symbol.IsUniform.hasTemperateGrowth_coefficient_slice`).
 
 Spatial and frequency derivatives are developed in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Deriv`, pointwise composition in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Comp`, and smoothing symbols in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Smoothing`.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Deriv`, pointwise composition in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Comp`, and smoothing symbols in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Smoothing`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.1.
 -/
 
 public section
@@ -73,17 +80,17 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The weight `⟨ξ⟩^t = (1 + ‖ξ‖²)^(t/2)` is monotone in the exponent. -/
+/-- The weight $`\langle\xi\rangle^t = (1 + \|\xi\|^2)^{t/2}` is monotone in the exponent. -/
 theorem rpow_weight_le_rpow_weight (ξ : CoordinateSpace n) {t t' : ℝ} (h : t ≤ t') :
     (1 + ‖ξ‖ ^ 2) ^ (t / 2) ≤ (1 + ‖ξ‖ ^ 2) ^ (t' / 2) :=
   Real.rpow_le_rpow_of_exponent_le (by nlinarith [sq_nonneg ‖ξ‖]) (by linarith)
 
-/-- The weight `⟨ξ⟩^t = (1 + ‖ξ‖²)^(t/2)` is positive. -/
+/-- The weight $`\langle\xi\rangle^t = (1 + \|\xi\|^2)^{t/2}` is positive. -/
 theorem rpow_weight_pos (ξ : CoordinateSpace n) (t : ℝ) :
     0 < (1 + ‖ξ‖ ^ 2) ^ (t / 2) := Real.rpow_pos_of_pos (by positivity) _
 
-/-- Above radius `t > 0`, raising the order of the weight `⟨ξ⟩^s` to `s' ≥ s` costs at most the
-factor `t^(s - s')`. -/
+/-- Above radius $`t > 0`, raising the order of the weight $`\langle\xi\rangle^s` to $`s' \ge s`
+costs at most the factor $`t^{s - s'}`. -/
 theorem rpow_weight_le_rpow_mul_rpow_weight {t s s' : ℝ} {ξ : CoordinateSpace n}
     (ht : 0 < t) (hξ : t ≤ ‖ξ‖) (hs : s ≤ s') :
     (1 + ‖ξ‖ ^ 2) ^ (s / 2) ≤ t ^ (s - s') * (1 + ‖ξ‖ ^ 2) ^ (s' / 2) := by
@@ -99,14 +106,16 @@ theorem rpow_weight_le_rpow_mul_rpow_weight {t s s' : ℝ} {ξ : CoordinateSpace
   nlinarith [norm_nonneg ξ]
 
 variable (n) in
-/-- The class `S^m_{1,0}` of symbols of order `m` on `ℝⁿ × ℝⁿ` with values in `V →L[ℂ] W`: smooth
-maps `a` such that on every compact set `K` of positions and for all words `α`, `β` of coordinate
-indices, `‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C ⟨ξ⟩^(m - |β|)` for some `C`, all `x ∈ K` and all
-frequencies `ξ`, where `⟨ξ⟩^t = (1 + ‖ξ‖²)^(t/2)`. -/
+/-- The class $`S^m_{1,0}` of symbols of order {lean}`m` on $`\mathbb{R}^n \times \mathbb{R}^n` with
+values in {lean}`V →L[ℂ] W`: smooth maps $`a` such that on every compact set $`K` of positions and
+for all words $`\alpha`, $`\beta` of coordinate indices,
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C \langle\xi\rangle^{m - |\beta|}` for some
+$`C`, all $`x \in K` and all frequencies $`\xi`, where
+$`\langle\xi\rangle^t = (1 + \|\xi\|^2)^{t/2}`. -/
 @[ext]
 structure Symbol (V W : Type*) [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
     [NormedSpace ℂ W] (m : ℝ) where
-  /-- The coefficient `a(x, ξ)` of the symbol at the position `x` and the frequency `ξ`. -/
+  /-- The coefficient $`a(x, \xi)` of the symbol at the position $`x` and the frequency $`\xi`. -/
   coefficient : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W
   contDiff_coefficient : ContDiff ℝ ∞ coefficient
   exists_bound : ∀ K : Set (CoordinateSpace n), IsCompact K → ∀ α β : List (Fin n),
@@ -122,15 +131,15 @@ theorem coefficient_injective :
     Function.Injective (coefficient : Symbol n V W m → CoordinateSpace n × CoordinateSpace n → _) :=
   fun _ _ h => Symbol.ext h
 
-/-- A symbol of order `m` has the growth bound `‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m` uniformly for `x` in each
-compact set. -/
+/-- A symbol of order {lean}`m` has the growth bound $`\|a(x, \xi)\| \le C \langle\xi\rangle^m`
+uniformly for $`x` in each compact set. -/
 theorem exists_norm_coefficient_le (a : Symbol n V W m) (K : Set (CoordinateSpace n))
     (hK : IsCompact K) :
     ∃ C, ∀ x ∈ K, ∀ ξ, ‖a.coefficient (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
   obtain ⟨C, -, hC⟩ := a.exists_bound K hK [] []
   exact ⟨C, fun x hx ξ ↦ by simpa using hC x hx ξ⟩
 
-/-- Each frequency slice `ξ ↦ a(x, ξ)` of a symbol is continuous. -/
+/-- Each frequency slice $`\xi \mapsto a(x, \xi)` of a symbol is continuous. -/
 theorem continuous_coefficient_slice (a : Symbol n V W m) (x : CoordinateSpace n) :
     Continuous fun ξ ↦ a.coefficient (x, ξ) :=
   a.contDiff_coefficient.continuous.comp (continuous_const.prodMk continuous_id)
@@ -168,7 +177,7 @@ theorem HasCompactSpatialSupport.isUniform {a : Symbol n V W m}
     rw [mixedDeriv_eq_zero_of_eventually hzero, norm_zero]
     exact mul_nonneg hC (rpow_weight_pos ξ _).le
 
-/-- A position slice `x ↦ a(x, ξ)` of a symbol is smooth. -/
+/-- A position slice $`x \mapsto a(x, \xi)` of a symbol is smooth. -/
 theorem contDiff_coefficient_slice (a : Symbol n V W m) (ξ : CoordinateSpace n) :
     ContDiff ℝ ∞ fun x ↦ a.coefficient (x, ξ) :=
   a.contDiff_coefficient.comp (contDiff_id.prodMk contDiff_const)
@@ -206,7 +215,7 @@ theorem IsUniform.exists_norm_iteratedFDeriv_le {a : Symbol n V W m} (ha : a.IsU
     simp only [mixedDeriv_def, coordinateDeriv_nil] at h
     exact h.trans (le_add_of_nonneg_left (hB0 _ _))
 
-/-- The position slice `x ↦ a(x, ξ)` of a symbol with estimates uniform in the position has
+/-- The position slice $`x \mapsto a(x, \xi)` of a symbol with estimates uniform in the position has
 temperate growth: all its derivatives are bounded. -/
 theorem IsUniform.hasTemperateGrowth_coefficient_slice {a : Symbol n V W m} (ha : a.IsUniform)
     (ξ : CoordinateSpace n) : (fun x ↦ a.coefficient (x, ξ)).HasTemperateGrowth := by
@@ -219,28 +228,31 @@ theorem IsUniform.hasTemperateGrowth_coefficient_slice {a : Symbol n V W m} (ha 
   simpa only [mixedDeriv_def, coordinateDeriv_nil, List.length_nil, CharP.cast_eq_zero,
     sub_zero] using hB (List.ofFn r) [] x ξ
 
-/-- A position slice `x ↦ a(x, ξ)` of a symbol with compact spatial support has compact support. -/
+/-- A position slice $`x \mapsto a(x, \xi)` of a symbol with compact spatial support has compact
+support. -/
 theorem HasCompactSpatialSupport.hasCompactSupport_slice {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) (ξ : CoordinateSpace n) :
     HasCompactSupport fun x ↦ a.coefficient (x, ξ) := by
   obtain ⟨K, hK, hKa⟩ := hasCompactSpatialSupport_iff.mp ha
   exact HasCompactSupport.intro hK fun x hx ↦ hKa x hx ξ
 
-/-- A symbol of order `m` is bounded by `C ⟨ξ⟩ ^ m` locally uniformly in the position. -/
+/-- A symbol of order {lean}`m` is bounded by $`C \langle\xi\rangle^m` locally uniformly in the
+position. -/
 theorem exists_bound_coefficient (a : Symbol n V W m) (K : Set (CoordinateSpace n))
     (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ‖a.coefficient (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
   obtain ⟨C, hC, hCK⟩ := a.exists_bound K hK [] []
   exact ⟨C, hC, fun x hx ξ ↦ by simpa [mixedDeriv_nil_nil] using hCK x hx ξ⟩
 
-/-- A growth bound for the frequency slice `ξ ↦ a(x, ξ)` of a symbol at a single position `x`. -/
+/-- A growth bound for the frequency slice $`\xi \mapsto a(x, \xi)` of a symbol at a single position
+{lean}`x`. -/
 theorem exists_bound_coefficient_slice (a : Symbol n V W m) (x : CoordinateSpace n) :
     ∃ C, 0 ≤ C ∧ ∀ ξ, ‖a.coefficient (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
   obtain ⟨C, hC0, hC⟩ := a.exists_bound_coefficient {x} isCompact_singleton
   exact ⟨C, hC0, hC x rfl⟩
 
-/-- A symbol of order `m` with estimates uniform in the position is bounded by `C ⟨ξ⟩ ^ m` at every
-position. -/
+/-- A symbol of order {lean}`m` with estimates uniform in the position is bounded by
+$`C \langle\xi\rangle^m` at every position. -/
 theorem IsUniform.exists_bound_coefficient {a : Symbol n V W m} (ha : a.IsUniform) :
     ∃ C, 0 ≤ C ∧ ∀ x ξ, ‖a.coefficient (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
   obtain ⟨C, hC0, hC⟩ := ha [] []
@@ -396,7 +408,8 @@ end Module
 
 section Inclusion
 
-/-- A symbol of order `m` is a symbol of every order `m' ≥ m`, since `⟨ξ⟩ ≥ 1`. -/
+/-- A symbol of order {lean}`m` is a symbol of every order $`m' \ge m`, since
+$`\langle\xi\rangle \ge 1`. -/
 def inclusion (h : m ≤ m') : Symbol n V W m →ₗ[ℂ] Symbol n V W m' where
   toFun a :=
     { coefficient := a.coefficient
@@ -440,12 +453,12 @@ end Inclusion
 
 section Spatial
 
-/-- The order-zero weight with no frequency derivative is `1`. -/
+/-- The order-zero weight with no frequency derivative is $`1`. -/
 private theorem rpow_weight_zero (ξ : CoordinateSpace n) :
     (1 + ‖ξ‖ ^ 2) ^ (((0 : ℝ) - ([] : List (Fin n)).length) / 2) = 1 := by simp
 
-/-- A smooth frequency-independent coefficient `a(x, ξ) = f(x)`, the symbol of multiplication by
-`f`, is a symbol of order `0`. -/
+/-- A smooth frequency-independent coefficient $`a(x, \xi) = f(x)`, the symbol of multiplication by
+{lean}`f`, is a symbol of order $`0`. -/
 def ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) : Symbol n V W 0 where
   coefficient := fun p => f p.1
   contDiff_coefficient := hf.comp contDiff_fst
@@ -462,7 +475,8 @@ def ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f
 theorem coefficient_ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f)
     (p : CoordinateSpace n × CoordinateSpace n) : (ofSpatial f hf).coefficient p = f p.1 := (rfl)
 
-/-- The coefficient of the symbol `ofSpatial f` of multiplication by `f`, as a function. -/
+/-- The coefficient of the symbol {lean}`ofSpatial f` of multiplication by {lean}`f`, as a function.
+-/
 theorem coefficient_ofSpatial_eq (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) :
     (ofSpatial f hf).coefficient = fun p ↦ f p.1 := (rfl)
 
@@ -478,8 +492,8 @@ theorem ofSpatial_sub {f g : CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff
     (hg : ContDiff ℝ ∞ g) : ofSpatial (f - g) (hf.sub hg) = ofSpatial f hf - ofSpatial g hg :=
   Symbol.ext <| funext fun _ => by simp
 
-/-- The symbol of multiplication by `f` satisfies uniform estimates exactly when every
-coordinate derivative of `f` is bounded. -/
+/-- The symbol of multiplication by {lean}`f` satisfies uniform estimates exactly when every
+coordinate derivative of {lean}`f` is bounded. -/
 theorem isUniform_ofSpatial_iff {f : CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f) :
     (ofSpatial f hf).IsUniform ↔ ∀ α : List (Fin n), ∃ C, ∀ x, ‖coordinateDeriv α f x‖ ≤ C := by
   have hc := coefficient_ofSpatial_eq f hf
@@ -494,18 +508,19 @@ theorem isUniform_ofSpatial_iff {f : CoordinateSpace n → V →L[ℂ] W} (hf : 
       exact (hC x).trans (le_max_left _ _)
     · exact ⟨0, le_rfl, fun x ξ => by simp [hc, mixedDeriv_comp_fst f α hβ]⟩
 
-/-- The symbol of multiplication by `f` has compact spatial support exactly when `f` has compact
-support. Composing with it is a spatial cutoff: by `HasCompactSpatialSupport.comp_right`, a
-compactly supported smooth `f` cuts every symbol off to one with compact spatial support, which
-therefore satisfies uniform estimates. -/
+/-- The symbol of multiplication by {lean}`f` has compact spatial support exactly when {lean}`f` has
+compact support. Composing with it is a spatial cutoff: by
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Comp")}`TauCeti.Symbol.HasCompactSpatialSupport.comp_right`,
+a compactly supported smooth {lean}`f` cuts every symbol off to one with compact spatial support,
+which therefore satisfies uniform estimates. -/
 theorem hasCompactSpatialSupport_ofSpatial_iff {f : CoordinateSpace n → V →L[ℂ] W}
     (hf : ContDiff ℝ ∞ f) : (ofSpatial f hf).HasCompactSpatialSupport ↔ HasCompactSupport f := by
   refine ⟨fun ⟨K, hK, hKf⟩ => HasCompactSupport.intro hK fun x hx => ?_, fun h => ?_⟩
   · simpa using hKf x hx 0
   · exact ⟨tsupport f, h, fun x hx _ => by simpa using image_eq_zero_of_notMem_tsupport hx⟩
 
-/-- The local estimates do not imply the uniform ones: the coordinate function `x_j`, times a
-nonzero coefficient `T`, is a symbol of order `0` that is unbounded in the position. -/
+/-- The local estimates do not imply the uniform ones: the coordinate function $`x_j`, times a
+nonzero coefficient {lean}`T`, is a symbol of order $`0` that is unbounded in the position. -/
 theorem not_isUniform_ofSpatial_smul (j : Fin n) {T : V →L[ℂ] W} (hT : T ≠ 0)
     (hf : ContDiff ℝ ∞ fun x : CoordinateSpace n => x j • T) :
     ¬(ofSpatial _ hf).IsUniform := by
@@ -518,7 +533,7 @@ theorem not_isUniform_ofSpatial_smul (j : Fin n) {T : V →L[ℂ] W} (hT : T ≠
   rw [abs_of_nonneg (by positivity), div_mul_cancel₀ _ hT'.ne'] at hx
   linarith [le_abs_self C]
 
-/-- The constant symbol with coefficient `T`, a symbol of order `0`. -/
+/-- The constant symbol with coefficient {lean}`T`, a symbol of order $`0`. -/
 def const (T : V →L[ℂ] W) : Symbol n V W 0 := ofSpatial (fun _ => T) contDiff_const
 
 @[simp]
@@ -540,7 +555,7 @@ theorem not_hasCompactSpatialSupport_const (hn : 0 < n) {T : V →L[ℂ] W} (hT 
     Function.support_const hT] using noncompact_univ (CoordinateSpace n)
 
 variable (V) in
-/-- The symbol `ψ(x) id_V` of multiplication by a smooth real function `ψ`. -/
+/-- The symbol $`\psi(x) id_V` of multiplication by a smooth real function {lean}`ψ`. -/
 def cutoff {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) : Symbol n V V 0 :=
   ofSpatial (fun x => ψ x • ContinuousLinearMap.id ℂ V) (hψ.smul contDiff_const)
 
@@ -556,7 +571,7 @@ theorem hasCompactSpatialSupport_cutoff {ψ : CoordinateSpace n → ℝ} (hψ : 
     (hψc : HasCompactSupport ψ) : (cutoff V hψ).HasCompactSpatialSupport :=
   (hasCompactSpatialSupport_ofSpatial_iff _).2 hψc.smul_right
 
-/-- The position derivatives of the cutoff symbol are those of `ψ`. -/
+/-- The position derivatives of the cutoff symbol are those of {lean}`ψ`. -/
 theorem mixedDeriv_cutoff {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (α : List (Fin n))
     (x ξ : CoordinateSpace n) :
     mixedDeriv α [] (cutoff V hψ).coefficient x ξ =
@@ -566,8 +581,8 @@ theorem mixedDeriv_cutoff {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ �
   exact (ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ)
     (ContinuousLinearMap.id ℂ V)).coordinateDeriv_comp_left α (hψ.of_le (by simp)) x
 
-/-- If `ψ` is constant near `x`, all nonempty position derivatives of the cutoff symbol vanish
-at `x`. -/
+/-- If {lean}`ψ` is constant near {lean}`x`, all nonempty position derivatives of the cutoff symbol
+vanish at {lean}`x`. -/
 theorem mixedDeriv_cutoff_eq_zero {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     {x : CoordinateSpace n} {c : ℝ} (hx : ψ =ᶠ[nhds x] fun _ => c) {α : List (Fin n)}
     (hα : α ≠ []) (ξ : CoordinateSpace n) :
@@ -596,9 +611,11 @@ section Frequency
 
 variable {b : CoordinateSpace n → V →L[ℂ] W}
 
-/-- A smooth frequency-only coefficient `a(x, ξ) = b(ξ)` whose derivatives satisfy
-`‖D^k b(ξ)‖ ≤ C_k ⟨ξ⟩ ^ (m - k)` is a symbol of order `m`. Its quantization is the Fourier
-multiplier `b(D)` (`TauCeti.Symbol.quantizeSchwartzValue_ofFrequency`). -/
+/-- A smooth frequency-only coefficient $`a(x, \xi) = b(\xi)` whose derivatives satisfy
+$`\|D^k b(\xi)\| \le C_k \langle\xi\rangle^{m - k}` is a symbol of order {lean}`m`. Its quantization
+is the Fourier multiplier $`b(D)`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier")}`TauCeti.Symbol.quantizeSchwartzValue_ofFrequency`).
+-/
 def ofFrequency (b : CoordinateSpace n → V →L[ℂ] W) (hb : ContDiff ℝ ∞ b)
     (hbound : ∀ k : ℕ, ∃ C, ∀ ξ, ‖iteratedFDeriv ℝ k b ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ ((m - k) / 2)) :
     Symbol n V W m where

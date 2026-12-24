@@ -12,6 +12,8 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Nat.Find
 import Mathlib.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # The unfinished interval in quadratic sums
 
@@ -28,7 +30,7 @@ The distance formulation also applies to paths in arbitrary pseudometric spaces.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §1.5, for quadratic-variation sums and uniform convergence in probability.
 -/
 
@@ -62,7 +64,8 @@ theorem sum_sq_dist_min_sub_completed (x : ℝ≥0 → E) (hτ : Monotone τ) :
         min_eq_right (le_of_not_ge hl)]
 
 /-- If the oscillation from the left endpoint to any point inside each grid cell is at most
-`c`, the unfinished-interval contribution lies in `[0,c²]`, independently of the grid size. -/
+{lean}`c`, the unfinished-interval contribution lies in $`[0,c^2]`, independently of the grid size.
+-/
 theorem sum_sq_dist_min_sub_completed_mem_Icc (x : ℝ≥0 → E) (hτ : Monotone τ)
     {c : ℝ}
     (hosc : ∀ i : Fin n, τ i.castSucc < u → u < τ i.succ →

@@ -16,92 +16,101 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.InnerProductSpace.OperatorIdentities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter-elliptic modifications of classical symbols with positive principal symbol
 
-Let `a` be a classical symbol of order `d` with values in the operators on a complex Hilbert
-space `V`, such as the symbol of a chart compression of a positive elliptic operator. Suppose that
-over an open set `U` of positions its principal symbol `σ(a)` is self-adjoint and uniformly
-positive: `μ ‖ξ‖ ^ d ‖v‖² ≤ re ⟪σ(a)(x, ξ) v, v⟫` for `x ∈ U` and `ξ ≠ 0`. The resolvent
-calculus of the weakly parametric symbols needs `1 - r a` to be invertible with the bound
-`‖(1 - r a)⁻¹‖ ≤ C (1 + ‖r‖ ⟨ξ⟩ ^ d)⁻¹` at every position (`TauCeti.Symbol.IsParameterElliptic`),
-which `a` itself need not satisfy outside `U`, nor at low frequencies. This file modifies `a` away
-from a compact set `K ⊆ U` to obtain such a symbol.
+Let $`a` be a classical symbol of order $`d` with values in the operators on a complex Hilbert space
+$`V`, such as the symbol of a chart compression of a positive elliptic operator. Suppose that over
+an open set $`U` of positions its principal symbol $`\sigma(a)` is self-adjoint and uniformly
+positive: $`\mu \|\xi\|^d \|v\|^2 \le \operatorname{re} \langle \sigma(a)(x, \xi) v, v \rangle` for
+$`x \in U` and $`\xi \ne 0`. The resolvent calculus of the weakly parametric symbols needs
+$`1 - r a` to be invertible with the bound
+$`\|(1 - r a)^{-1}\| \le C (1 + \|r\| \langle\xi\rangle^d)^{-1}` at every position
+({name}`TauCeti.Symbol.IsParameterElliptic`), which $`a` itself need not satisfy outside $`U`, nor
+at low frequencies. This file modifies $`a` away from a compact set $`K \subseteq U` to obtain such
+a symbol.
 
-* **A positive model**
-  (`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`).
-  There is a symbol `p` of order `d`, homogeneous of degree `d` above the radius `2`, which is
-  parameter-elliptic on every sector `Re r ≤ c ‖r‖` with `c < 1`, equal to `σ(a)` near `K` at the
-  frequencies of norm at least `2`, and agrees with `a` near `K` up to a symbol `q` of order
-  `d - 1` with compact spatial support. It blends the cut-off principal
-  symbol `χ₀(x) σ(a)(x, ξ)` with the model `(1 - χ₀(x)) ‖ξ‖ ^ d` at high frequencies, for a cutoff
-  `χ₀` equal to `1` near `K` and supported in `U`, and replaces both by the Japanese bracket
-  `⟨ξ⟩ ^ d` at low frequencies. Its values are self-adjoint with
-  `κ ⟨ξ⟩ ^ d ‖v‖² ≤ re ⟪p(x, ξ) v, v⟫` everywhere, for `κ = min μ 1 · 2 ^ (-|d| / 2) > 0`, so it
-  is parameter-elliptic on sectors
-  (`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint`).
-* **Large spectral parameters**
-  (`TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq`). The symbol `p + q`
-  agrees with `a` near `K` and, `q` having lower order, is parameter-elliptic on such a sector
-  intersected with a ball `‖r‖ < r₀`, that is for spectral parameters `λ = 1 / r` with
-  `‖λ‖ > 1 / r₀` (`TauCeti.Symbol.IsParameterElliptic.exists_pos_add_inclusion`). The restriction
-  to large `‖λ‖` cannot be removed in general, since the lower order part of `a` may move the
-  values of `a` off the positive real axis at low frequencies, as for `‖ξ‖ ^ 2 - 5`. A negative
-  value `a = λ` makes `1 - r a` singular at `r = 1 / λ`, which lies in the sector, and the value
-  `0` violates the bound for large `‖r‖`.
-* **The expansion around the positive model**
-  (`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add`,
-  `exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_isSelfAdjoint_mul` in the
-  namespace `TauCeti.ClassicalSymbol`, and
-  `TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_pos`).
-  The lower-order part `a - p` is itself classical near `K`: with `bₗ` the cut-off homogeneous
-  terms `a_{d - (l + 1)}` of `a`, homogeneous above the radius `2`, for every `k ≥ 1`
-  `a = p + b₀ + ⋯ + b_{k-2} + e` near `K` with `e` of order `d - k`, since `p` is `σ(a)` near `K`
-  at the frequencies of norm at least `2`
-  (`TauCeti.ClassicalSymbol.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add`). This is
-  the expansion
-  `1 - r (p + b₀ + b₁ + ⋯)` whose weakly parametric parametrix inverts only `1 - r p`
-  (`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`), so that it works
-  on the whole sector, for all spectral parameters and not only the large ones. This is Seeley's
-  route to the complex powers of an elliptic operator.
-* **Symbols positive for a varying Hermitian form**
-  (`ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`,
-  `TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq_of_isSelfAdjoint_mul`). Both
-  constructions only need `σ(a)` to be self-adjoint and uniformly positive for inner products
-  `⟪G(x) v, w⟫` depending on the position, with `G(x)` self-adjoint, bounded and uniformly
-  positive on compact subsets of `U`: `G(x) σ(a)(x, ξ)` self-adjoint with
-  `μ ‖ξ‖ ^ d ‖v‖² ≤ re ⟪G(x) σ(a)(x, ξ) v, v⟫` over `U`. The same symbols `p` and `q` work, since
-  the identity is self-adjoint for every `G(x)`. Outside the support of `χ₀`, where `p` is a
-  multiple of the identity, `G` may be replaced by `1`, and `p` is then positive for
-  `⟪G(x) ·, ·⟫` with a constant depending on the lower bound of `G` on each compact set, which
-  suffices for parameter-ellipticity (`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint_mul`).
-  The
-  unweighted statements above are the case `G = 1`. This is the form in which the principal
-  symbol of a positive elliptic operator on a Hermitian bundle is known in an arbitrary frame,
-  with `G(x)` the Gram operator of the fibre metric in that frame.
-* **Scalar symbols** (`TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq_of_pos`,
-  `TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_principal_of_pos`,
-  `TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_pos`).
-  For `V = ℂ` it suffices that the principal symbol be a positive real number at every nonzero
-  frequency over `U`: the uniform constant `μ` then exists near `K` by compactness of the unit
-  sphere (`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_of_pos`). This is the form in which the
-  principal symbol of a positive elliptic pseudodifferential operator on a manifold is known.
+* *A positive model*
+  ({forward}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`). There
+  is a symbol $`p` of order $`d`, homogeneous of degree $`d` above the radius $`2`, which is
+  parameter-elliptic on every sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, equal to
+  $`\sigma(a)` near $`K` at the frequencies of norm at least $`2`, and agrees with $`a` near $`K` up
+  to a symbol $`q` of order $`d - 1` with compact spatial support. It blends the cut-off principal
+  symbol $`\chi_0(x) \sigma(a)(x, \xi)` with the model $`(1 - \chi_0(x)) \|\xi\|^d` at high
+  frequencies, for a cutoff $`\chi_0` equal to $`1` near $`K` and supported in $`U`, and replaces
+  both by the Japanese bracket $`\langle\xi\rangle^d` at low frequencies. Its values are
+  self-adjoint with
+  $`\kappa \langle\xi\rangle^d \|v\|^2 \le \operatorname{re} \langle p(x, \xi) v, v \rangle`
+  everywhere, for $`\kappa = \min \mu 1 \cdot 2^{-|d| / 2} > 0`, so it is parameter-elliptic on
+  sectors ({name}`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint`).
+* *Large spectral parameters*
+  ({forward}`TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq`). The symbol $`p + q`
+  agrees with $`a` near $`K` and, $`q` having lower order, is parameter-elliptic on such a sector
+  intersected with a ball $`\|r\| < r_0`, that is for spectral parameters $`\lambda = 1 / r` with
+  $`\|\lambda\| > 1 / r_0` ({name}`TauCeti.Symbol.IsParameterElliptic.exists_pos_add_inclusion`).
+  The restriction to large $`\|\lambda\|` cannot be removed in general, since the lower order part
+  of $`a` may move the values of $`a` off the positive real axis at low frequencies, as for
+  $`\|\xi\|^2 - 5`. A negative value $`a = \lambda` makes $`1 - r a` singular at $`r = 1 / \lambda`,
+  which lies in the sector, and the value $`0` violates the bound for large $`\|r\|`.
+* *The expansion around the positive model*
+  ({forward}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add`,
+  {forward (full := TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_isSelfAdjoint_mul)}`exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_isSelfAdjoint_mul`
+  in the namespace {name}`TauCeti.ClassicalSymbol`, and
+  {forward}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_pos`).
+  The lower-order part $`a - p` is itself classical near $`K`: with $`b_l` the cut-off homogeneous
+  terms $`a_{d - (l + 1)}` of $`a`, homogeneous above the radius $`2`, for every $`k \ge 1`
+  $`a = p + b_0 + \cdots + b_{k-2} + e` near $`K` with $`e` of order $`d - k`, since $`p` is
+  $`\sigma(a)` near $`K` at the frequencies of norm at least $`2`
+  ({name}`TauCeti.ClassicalSymbol.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add`). This
+  is the expansion $`1 - r (p + b_0 + b_1 + \cdots)` whose weakly parametric parametrix inverts only
+  $`1 - r p`
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Parametrix")}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`),
+  so that it works on the whole sector, for all spectral parameters and not only the large ones.
+  This is Seeley's route to the complex powers of an elliptic operator.
+* *Symbols positive for a varying Hermitian form*
+  ({forward (full := TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul)}`ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`,
+  {forward}`TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq_of_isSelfAdjoint_mul`).
+  Both constructions only need $`\sigma(a)` to be self-adjoint and uniformly positive for inner
+  products $`\langle G(x) v, w \rangle` depending on the position, with $`G(x)` self-adjoint,
+  bounded and uniformly positive on compact subsets of $`U`: $`G(x) \sigma(a)(x, \xi)` self-adjoint
+  with $`\mu \|\xi\|^d \|v\|^2 \le \operatorname{re} \langle G(x) \sigma(a)(x, \xi) v, v \rangle`
+  over $`U`. The same symbols $`p` and $`q` work, since the identity is self-adjoint for every
+  $`G(x)`. Outside the support of $`\chi_0`, where $`p` is a multiple of the identity, $`G` may be
+  replaced by $`1`, and $`p` is then positive for $`\langle G(x) \cdot, \cdot \rangle` with a
+  constant depending on the lower bound of $`G` on each compact set, which suffices for
+  parameter-ellipticity ({name}`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint_mul`). The
+  unweighted statements above are the case $`G = 1`. This is the form in which the principal symbol
+  of a positive elliptic operator on a Hermitian bundle is known in an arbitrary frame, with $`G(x)`
+  the Gram operator of the fibre metric in that frame.
+* *Scalar symbols*
+  ({forward}`TauCeti.ClassicalSymbol.exists_isParameterElliptic_inter_ball_eq_of_pos`,
+  {forward}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_principal_of_pos`,
+  {forward}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_pos`).
+  For $`V = \mathbb{C}` it suffices that the principal symbol be a positive real number at every
+  nonzero frequency over $`U`: the uniform constant $`\mu` then exists near $`K` by compactness of
+  the unit sphere ({name}`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_of_pos`). This is the form
+  in which the principal symbol of a positive elliptic pseudodifferential operator on a manifold is
+  known.
 
 Read in a chart, the symbol of a positive elliptic operator therefore admits the weakly parametric
 resolvent parametrices near every compact set of the chart, for large spectral parameters
-(`exists_norm_quantizeSobolev_le_and_rightNormalizedResolventParametrix_eq_add`, in the namespace
-`TauCeti.WeakParameterSymbol`), and the parametrices of its expansion on the whole sector
-(`exists_norm_quantizeSobolev_le_and_expansionRightNormalizedResolventParametrix_eq_add_unscaled`,
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.OperatorParametrix")}`TauCeti.WeakParameterSymbol.exists_norm_quantizeSobolev_le_and_rightNormalizedResolventParametrix_eq_add`,
+in the namespace {name}`TauCeti.WeakParameterSymbol`), and the parametrices of its expansion on the
+whole sector
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.OperatorParametrix")}`TauCeti.WeakParameterSymbol.exists_norm_quantizeSobolev_le_and_expansionRightNormalizedResolventParametrix_eq_add_unscaled`,
 in the same namespace).
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §9 (operators elliptic with parameter) and §11 (complex powers).
 -/
 
@@ -119,12 +128,15 @@ namespace ClassicalSymbol
 variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   {d : ℝ}
 
-/-- **The homogeneous blend.** Let `G(x)` be self-adjoint, and `χ₀` a cutoff with values in
-`[0, 1]` supported in an open set `U` over which the homogeneous symbol `h` of degree `d` is
-self-adjoint for `⟪G(x) ·, ·⟫` with `μ ‖ξ‖ ^ d ‖v‖² ≤ re ⟪G(x) h(x, ξ) v, v⟫`. The blend
-`χ₀(x) h(x, ξ) + (1 - χ₀(x)) ‖ξ‖ ^ d` is a homogeneous symbol of degree `d`, self-adjoint for
-`⟪G(x) ·, ·⟫` at every position and positive there with the constant `min μ γ` wherever
-`γ ‖v‖² ≤ re ⟪G(x) v, v⟫`, which is `h` where `χ₀ = 1`. -/
+/-- *The homogeneous blend.* Let $`G(x)` be self-adjoint, and {lean}`χ₀` a cutoff with values in
+$`[0, 1]` supported in an open set {lean}`U` over which the homogeneous symbol {lean}`h` of degree
+{lean}`d` is self-adjoint for $`\langle G(x) \cdot, \cdot \rangle` with
+$`\mu \|\xi\|^d \|v\|^2 \le \operatorname{re} \langle G(x) h(x, \xi) v, v \rangle`. The blend
+$`\chi_0(x) h(x, \xi) + (1 - \chi_0(x)) \|\xi\|^d` is a homogeneous symbol of degree {lean}`d`,
+self-adjoint for $`\langle G(x) \cdot, \cdot \rangle` at every position and positive there with the
+constant $`\min \mu \gamma` wherever
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(x) v, v \rangle`, which is {lean}`h` where
+$`\chi_0 = 1`. -/
 private theorem exists_homogeneousSymbol_blend
     (h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V V d)
     {G : CoordinateSpace n → V →L[ℂ] V} (hG : ∀ x, IsSelfAdjoint (G x))
@@ -191,9 +203,10 @@ private theorem exists_homogeneousSymbol_blend
     · simp
     simp [HomogeneousSymbol.coefficient_mk'_of_ne_zero _ _ _ hξ, hf, hx]
 
-/-- **The lower bound of the positive model at one frequency.** For `0 ≤ μ` and a weight
-`0 ≤ t ≤ 1` that vanishes unless `‖ξ‖ ≥ 1`, if `μ ‖ξ‖ ^ d s ≤ A` wherever `t ≠ 0` and `μ s ≤ S`,
-then `μ 2 ^ (-|d| / 2) ⟨ξ⟩ ^ d s ≤ t A + (1 - t) ⟨ξ⟩ ^ d S`. -/
+/-- *The lower bound of the positive model at one frequency.* For $`0 \le \mu` and a weight
+$`0 \le t \le 1` that vanishes unless $`\|\xi\| \ge 1`, if $`\mu \|\xi\|^d s \le A` wherever
+$`t \ne 0` and $`\mu s \le S`, then
+$`\mu 2^{-|d| / 2} \langle\xi\rangle^d s \le t A + (1 - t) \langle\xi\rangle^d S`. -/
 private theorem le_blend {μ t s A S : ℝ} (hμ0 : 0 ≤ μ) (ht0 : 0 ≤ t)
     (ht1 : t ≤ 1) {ξ : CoordinateSpace n} (hξ : t ≠ 0 → 1 ≤ ‖ξ‖) (hs : 0 ≤ s)
     (hA : t ≠ 0 → μ * ‖ξ‖ ^ d * s ≤ A) (hS : μ * s ≤ S) :
@@ -220,12 +233,15 @@ private theorem le_blend {μ t s A S : ℝ} (hμ0 : 0 ≤ μ) (ht0 : 0 ≤ t)
     le_trans (by nlinarith [mul_nonneg hμ0 hs]) hS
   nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.2 ht1) hW) (sub_nonneg.2 hS')]
 
-/-- **The symbol of the positive model.** For a homogeneous symbol `g` of degree `d` whose values
-are self-adjoint for `⟪G(x) ·, ·⟫`, and a frequency cutoff `χ`, the function
-`χ(ξ) g(x, ξ) + (1 - χ(ξ)) ⟨ξ⟩ ^ d` is a symbol of order `d`, homogeneous above the radius `2`,
-with values self-adjoint for `⟪G(x) ·, ·⟫`. At a position where
-`μ ‖ξ‖ ^ d ‖v‖² ≤ re ⟪G(x) g(x, ξ) v, v⟫` and `μ ‖v‖² ≤ re ⟪G(x) v, v⟫` for some `μ ≥ 0`, it
-satisfies `μ 2 ^ (-|d| / 2) ⟨ξ⟩ ^ d ‖v‖² ≤ re ⟪G(x) p(x, ξ) v, v⟫` at every frequency. -/
+/-- *The symbol of the positive model.* For a homogeneous symbol {lean}`g` of degree {lean}`d` whose
+values are self-adjoint for $`\langle G(x) \cdot, \cdot \rangle`, and a frequency cutoff {lean}`χ`,
+the function $`\chi(\xi) g(x, \xi) + (1 - \chi(\xi)) \langle\xi\rangle^d` is a symbol of order
+{lean}`d`, homogeneous above the radius $`2`, with values self-adjoint for
+$`\langle G(x) \cdot, \cdot \rangle`. At a position where
+$`\mu \|\xi\|^d \|v\|^2 \le \operatorname{re} \langle G(x) g(x, \xi) v, v \rangle` and
+$`\mu \|v\|^2 \le \operatorname{re} \langle G(x) v, v \rangle` for some $`\mu \ge 0`, it satisfies
+$`\mu \, 2^{-|d| / 2} \langle\xi\rangle^d \|v\|^2 \le \operatorname{re} \langle G(x) p(x, \xi) v, v \rangle`
+at every frequency. -/
 private theorem exists_symbol_model
     (g : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V V d)
     (χ : FrequencyCutoff (CoordinateSpace n)) {G : CoordinateSpace n → V →L[ℂ] V}
@@ -274,10 +290,10 @@ private theorem exists_symbol_model
       (fun hχ ↦ hgpos ξ (norm_pos_iff.1 (by linarith [hξ1 hχ])) v) (hGμ v)
     linarith
 
-/-- **Extending a weight by the identity.** Let `G(x)` be self-adjoint, bounded and uniformly
-positive on compact subsets of `U`. For a closed set `F ⊆ U`, the weight equal to `G` on `F` and
-to `1` elsewhere is self-adjoint at every position, and bounded and uniformly positive on every
-compact set. -/
+/-- *Extending a weight by the identity.* Let $`G(x)` be self-adjoint, bounded and uniformly
+positive on compact subsets of {lean}`U`. For a closed set $`F \subseteq U`, the weight equal to
+{lean}`G` on {lean}`F` and to $`1` elsewhere is self-adjoint at every position, and bounded and
+uniformly positive on every compact set. -/
 private theorem piecewise_one_weight {G : CoordinateSpace n → V →L[ℂ] V}
     {U F : Set (CoordinateSpace n)} [DecidablePred (· ∈ F)] (hFU : F ⊆ U) (hF : IsClosed F)
     (hG : ∀ x ∈ U, IsSelfAdjoint (G x))
@@ -303,8 +319,8 @@ private theorem piecewise_one_weight {G : CoordinateSpace n → V →L[ℂ] V}
         (ContinuousLinearMap.one_mul_norm_sq_le_re_inner_one_apply v)⟩
 
 omit [CompleteSpace V] in
-/-- **The identity weight.** The weight `G = 1` is bounded and uniformly positive on every set,
-which is the hypothesis on `G` of the weighted theorems below in the case `G = 1`. -/
+/-- *The identity weight.* The weight $`G = 1` is bounded and uniformly positive on every set,
+which is the hypothesis on $`G` of the weighted theorems below in the case $`G = 1`. -/
 private theorem one_weight (U : Set (CoordinateSpace n)) :
     ∀ K' ⊆ U, IsCompact K' → ∃ γ B, 0 < γ ∧ ∀ x ∈ K',
       ‖(fun _ : CoordinateSpace n ↦ (1 : V →L[ℂ] V)) x‖ ≤ B ∧
@@ -312,18 +328,20 @@ private theorem one_weight (U : Set (CoordinateSpace n)) :
   fun _ _ _ ↦ ⟨1, 1, one_pos, fun _ _ ↦ ⟨ContinuousLinearMap.norm_id_le,
     ContinuousLinearMap.one_mul_norm_sq_le_re_inner_one_apply⟩⟩
 
-/-- **The positive model of a classical symbol whose principal symbol is positive for a varying
-Hermitian form.** Let `a` be a classical symbol of order `d` with values in the operators on a
-complex Hilbert space, and `K ⊆ U` a compact subset of an open set of positions. Let `G(x)` be
-self-adjoint operators for `x ∈ U`, bounded and uniformly positive on compact subsets of `U`:
-`‖G(x)‖ ≤ B` and `γ ‖v‖² ≤ re ⟪G(x) v, v⟫` with `γ > 0`. Suppose that over `U` the principal
-symbol `σ(a)` is self-adjoint for the inner products `⟪G(x) ·, ·⟫`, that is `G(x) σ(a)(x, ξ)` is
-self-adjoint, with `μ ‖ξ‖ ^ d ‖v‖² ≤ re ⟪G(x) σ(a)(x, ξ) v, v⟫` at nonzero frequencies, for some
-`μ > 0`. Then there
-is a symbol `p` of order `d`, homogeneous of degree `d` above the radius `2` and parameter-elliptic
-on every set of reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`, equal to the
-principal symbol `σ(a)` near `K` at the frequencies of norm at least `2`, and a symbol `q` of
-order `d - 1` with compact spatial support, such that `a = p + q` near `K`. -/
+/-- *The positive model of a classical symbol whose principal symbol is positive for a varying
+Hermitian form.* Let {lean}`a` be a classical symbol of order {lean}`d` with values in the operators
+on a complex Hilbert space, and $`K \subseteq U` a compact subset of an open set of positions. Let
+$`G(x)` be self-adjoint operators for $`x \in U`, bounded and uniformly positive on compact subsets
+of {lean}`U`: $`\|G(x)\| \le B` and
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(x) v, v \rangle` with $`\gamma > 0`. Suppose that
+over {lean}`U` the principal symbol $`\sigma(a)` is self-adjoint for the inner products
+$`\langle G(x) \cdot, \cdot \rangle`, that is $`G(x) \sigma(a)(x, \xi)` is self-adjoint, with
+$`\mu \|\xi\|^d \|v\|^2 \le \operatorname{re} \langle G(x) \sigma(a)(x, \xi) v, v \rangle` at
+nonzero frequencies, for some $`\mu > 0`. Then there is a symbol $`p` of order {lean}`d`,
+homogeneous of degree {lean}`d` above the radius $`2` and parameter-elliptic on every set of
+reciprocal parameters in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, equal to the
+principal symbol $`\sigma(a)` near {lean}`K` at the frequencies of norm at least $`2`, and a symbol
+$`q` of order $`d - 1` with compact spatial support, such that $`a = p + q` near {lean}`K`. -/
 theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul
     (a : ClassicalSymbol n V V d) {G : CoordinateSpace n → V →L[ℂ] V}
     {K U : Set (CoordinateSpace n)} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
@@ -370,16 +388,17 @@ theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mu
   obtain ⟨q, hq, hapq⟩ := a.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add hK hpσ χ 0
   exact ⟨Symbol.inclusion (by simp) q, hq.inclusion _, hapq.mono fun x hx ξ ↦ by simp [hx ξ]⟩
 
-/-- **The positive model of a classical symbol with positive principal symbol.** Let `a` be a
-classical symbol of order `d` with values in the operators on a complex Hilbert space, and
-`K ⊆ U` a compact subset of an open set of positions over which the principal symbol `σ(a)` is
-self-adjoint with `μ ‖ξ‖ ^ d ‖v‖² ≤ re ⟪σ(a)(x, ξ) v, v⟫` at nonzero frequencies, for some
-`μ > 0`. Then there is a symbol `p` of order `d`, homogeneous of degree `d` above the radius `2`
-and parameter-elliptic on every set of reciprocal parameters in a sector `Re r ≤ c ‖r‖` with
-`c < 1`, equal to `σ(a)` near `K` at the frequencies of norm at least `2`, and a symbol `q` of
-order `d - 1` with compact spatial support, such that `a = p + q` near `K`. This is the case
-`G = 1` of
-`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`.
+/-- *The positive model of a classical symbol with positive principal symbol.* Let {lean}`a` be a
+classical symbol of order {lean}`d` with values in the operators on a complex Hilbert space, and
+$`K \subseteq U` a compact subset of an open set of positions over which the principal symbol
+$`\sigma(a)` is self-adjoint with
+$`\mu \|\xi\|^d \|v\|^2 \le \operatorname{re} \langle \sigma(a)(x, \xi) v, v \rangle` at nonzero
+frequencies, for some $`\mu > 0`. Then there is a symbol $`p` of order {lean}`d`, homogeneous of
+degree {lean}`d` above the radius $`2` and parameter-elliptic on every set of reciprocal parameters
+in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, equal to $`\sigma(a)` near {lean}`K`
+at the frequencies of norm at least $`2`, and a symbol $`q` of order $`d - 1` with compact spatial
+support, such that $`a = p + q` near {lean}`K`. This is the case $`G = 1` of
+{name}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`.
 -/
 theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add (a : ClassicalSymbol n V V d)
     {K U : Set (CoordinateSpace n)} (hK : IsCompact K) (hU : IsOpen U)
@@ -395,14 +414,14 @@ theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add (a : ClassicalSymbo
   a.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul (G := fun _ ↦ 1)
     hK hU hKU (fun _ _ ↦ .one _) (one_weight U) (by simpa using hsa) hμ (by simpa using hpos)
 
-/-- **A classical symbol whose principal symbol is positive for a varying Hermitian form agrees
-near `K` with a symbol that is parameter-elliptic for large spectral parameters.** Under the
+/-- *A classical symbol whose principal symbol is positive for a varying Hermitian form agrees near
+{lean}`K` with a symbol that is parameter-elliptic for large spectral parameters.* Under the
 hypotheses of
-`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`,
-for every set `R` of reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1` there are
-`r₀ > 0` and a symbol `a'` of order `d`, equal to `a` near `K`, which is parameter-elliptic on the
-parameters `r ∈ R` with `‖r‖ < r₀`, that is for the spectral parameters `λ = 1 / r` with
-`‖λ‖ > 1 / r₀`. -/
+{name}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`,
+for every set {lean}`R` of reciprocal parameters in a sector $`\operatorname{Re} r \le c \|r\|` with
+$`c < 1` there are $`r_0 > 0` and a symbol $`a'` of order {lean}`d`, equal to {lean}`a` near
+{lean}`K`, which is parameter-elliptic on the parameters $`r \in R` with $`\|r\| < r_0`, that is for
+the spectral parameters $`\lambda = 1 / r` with $`\|\lambda\| > 1 / r_0`. -/
 theorem exists_isParameterElliptic_inter_ball_eq_of_isSelfAdjoint_mul
     (a : ClassicalSymbol n V V d) {G : CoordinateSpace n → V →L[ℂ] V}
     {K U : Set (CoordinateSpace n)} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
@@ -421,12 +440,13 @@ theorem exists_isParameterElliptic_inter_ball_eq_of_isSelfAdjoint_mul
   obtain ⟨r₀, hr₀, h⟩ := (hp hc hR).exists_pos_add_inclusion (by linarith : d - 1 < d) hq
   exact ⟨r₀, hr₀, _, h, hapq.mono fun x hx ξ ↦ by simp [hx ξ]⟩
 
-/-- **A classical symbol with positive principal symbol agrees near `K` with a symbol that is
-parameter-elliptic for large spectral parameters.** Under the hypotheses of
-`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`, for every set `R`
-of reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1` there are `r₀ > 0` and a symbol
-`a'` of order `d`, equal to `a` near `K`, which is parameter-elliptic on the parameters `r ∈ R`
-with `‖r‖ < r₀`, that is for the spectral parameters `λ = 1 / r` with `‖λ‖ > 1 / r₀`. -/
+/-- *A classical symbol with positive principal symbol agrees near {lean}`K` with a symbol that is
+parameter-elliptic for large spectral parameters.* Under the hypotheses of
+{name}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`, for every set
+{lean}`R` of reciprocal parameters in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`
+there are $`r_0 > 0` and a symbol $`a'` of order {lean}`d`, equal to {lean}`a` near {lean}`K`, which
+is parameter-elliptic on the parameters $`r \in R` with $`\|r\| < r_0`, that is for the spectral
+parameters $`\lambda = 1 / r` with $`\|\lambda\| > 1 / r_0`. -/
 theorem exists_isParameterElliptic_inter_ball_eq (a : ClassicalSymbol n V V d)
     {K U : Set (CoordinateSpace n)} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hsa : ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → IsSelfAdjoint (a.principal.coefficient (x, ξ)))
@@ -440,24 +460,25 @@ theorem exists_isParameterElliptic_inter_ball_eq (a : ClassicalSymbol n V V d)
 
 /-! ### The expansion around the positive model -/
 
-/-- **A classical symbol as an expansion around a positive model.** Under the hypotheses of
-`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`,
-there are a symbol `p` of order `d`, homogeneous of degree `d` above the radius `2`, equal to
-`σ(a)` near `K` at the frequencies of norm at least `2`, and parameter-elliptic on every set of
-reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`, and symbols `bₗ` of orders
-`d - (l + 1)`, homogeneous of these degrees above the radius `2`, where they are the homogeneous
-terms `a_{d - (l + 1)}` of `a`, such that for every `k ≥ 1`
+/-- *A classical symbol as an expansion around a positive model.* Under the hypotheses of
+{name}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add_of_isSelfAdjoint_mul`,
+there are a symbol $`p` of order {lean}`d`, homogeneous of degree {lean}`d` above the radius $`2`,
+equal to $`\sigma(a)` near {lean}`K` at the frequencies of norm at least $`2`, and
+parameter-elliptic on every set of reciprocal parameters in a sector
+$`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and symbols $`b_l` of orders $`d - (l + 1)`,
+homogeneous of these degrees above the radius $`2`, where they are the homogeneous terms
+$`a_{d - (l + 1)}` of {lean}`a`, such that for every $`k \ge 1`
 
-`a = p + b₀ + ⋯ + b_{k-2} + e`
+$`a = p + b_0 + \cdots + b_{k-2} + e`
 
-near `K`, for a symbol `e` of order `d - k` with compact spatial support. This is the form of a
-classical symbol that Seeley's construction of complex powers needs, and that the weakly parametric
-parametrix of an expansion inverts
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`): only `p` has to be
-parameter-elliptic, and its Balakrishnan integral is classical because `p` and the `bₗ` are
-homogeneous above a radius
-(`exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight`, in the
-namespace `TauCeti.WeakParameterSymbol`). -/
+near {lean}`K`, for a symbol $`e` of order $`d - k` with compact spatial support. This is the form
+of a classical symbol that Seeley's construction of complex powers needs, and that the weakly
+parametric parametrix of an expansion inverts
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Parametrix")}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`):
+only $`p` has to be parameter-elliptic, and its Balakrishnan integral is classical because $`p` and
+the $`b_l` are homogeneous above a radius
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.Basic")}`TauCeti.WeakParameterSymbol.exists_classicalSymbol_balakrishnanIntegral_of_isDecayingAsymptoticSum_expansionRight`,
+in the namespace {name}`TauCeti.WeakParameterSymbol`). -/
 theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_isSelfAdjoint_mul
     (a : ClassicalSymbol n V V d) {G : CoordinateSpace n → V →L[ℂ] V}
     {K U : Set (CoordinateSpace n)} (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U)
@@ -491,17 +512,18 @@ theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_isSelfAd
   simp only [Nat.add_sub_cancel]
   exact a.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add hK hpσ χ j
 
-/-- **A classical symbol with positive principal symbol as an expansion around a positive model.**
+/-- *A classical symbol with positive principal symbol as an expansion around a positive model.*
 Under the hypotheses of
-`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`, there are a
-symbol `p` of order `d`, homogeneous of degree `d` above the radius `2`, equal to `σ(a)` near `K`
-at the frequencies of norm at least `2`, and parameter-elliptic on every set of reciprocal
-parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`, and symbols `bₗ` of orders `d - (l + 1)`,
-homogeneous of these degrees above the radius `2`, where they are the homogeneous terms
-`a_{d - (l + 1)}` of `a`, such that for every `k ≥ 1`, `a = p + b₀ + ⋯ + b_{k-2} + e` near `K` for
-a symbol `e` of order `d - k` with compact spatial support. This is the case `G = 1` of
-`exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_isSelfAdjoint_mul`, in the
-namespace `TauCeti.ClassicalSymbol`. -/
+{name}`TauCeti.ClassicalSymbol.exists_isHomogeneousAbove_isParameterElliptic_eq_add`, there are a
+symbol $`p` of order {lean}`d`, homogeneous of degree {lean}`d` above the radius $`2`, equal to
+$`\sigma(a)` near {lean}`K` at the frequencies of norm at least $`2`, and parameter-elliptic on
+every set of reciprocal parameters in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and
+symbols $`b_l` of orders $`d - (l + 1)`, homogeneous of these degrees above the radius $`2`, where
+they are the homogeneous terms $`a_{d - (l + 1)}` of {lean}`a`, such that for every $`k \ge 1`,
+$`a = p + b_0 + \cdots + b_{k-2} + e` near {lean}`K` for a symbol $`e` of order $`d - k` with
+compact spatial support. This is the case $`G = 1` of
+{name}`exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_isSelfAdjoint_mul`, in the
+namespace {name}`TauCeti.ClassicalSymbol`. -/
 theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add
     (a : ClassicalSymbol n V V d) {K U : Set (CoordinateSpace n)} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U)
@@ -528,9 +550,10 @@ section Scalar
 
 open scoped ComplexOrder
 
-/-- A scalar principal symbol that is a positive real number at the nonzero frequencies over `U`
-is, over an open set `U'` with `K ⊆ U' ⊆ U`, self-adjoint and uniformly positive:
-`μ ‖ξ‖ ^ d ‖v‖² ≤ re ⟪σ(a)(x, ξ) v, v⟫` with `μ > 0`, by compactness of the unit sphere. -/
+/-- A scalar principal symbol that is a positive real number at the nonzero frequencies over
+{lean}`U` is, over an open set $`U'` with $`K \subseteq U' \subseteq U`, self-adjoint and uniformly
+positive: $`\mu \|\xi\|^d \|v\|^2 \le \operatorname{re} \langle \sigma(a)(x, \xi) v, v \rangle` with
+$`\mu > 0`, by compactness of the unit sphere. -/
 private theorem exists_isOpen_isSelfAdjoint_and_mul_le_of_pos (a : ClassicalSymbol n ℂ ℂ d)
     {K U : Set (CoordinateSpace n)} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hpos : ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → 0 < a.principal.coefficient (x, ξ) 1) :
@@ -553,14 +576,15 @@ private theorem exists_isOpen_isSelfAdjoint_and_mul_le_of_pos (a : ClassicalSymb
     ContinuousLinearMap.apply_apply, Complex.reCLM_apply] at h
   gcongr
 
-/-- **The positive model of a scalar classical symbol with positive principal symbol.** Let `a` be
-a scalar classical symbol of order `d` whose principal symbol is a positive real number at every
-nonzero frequency over an open set `U`, and `K ⊆ U` compact. Then there is a symbol `p` of order
-`d`, homogeneous of degree `d` above the radius `2`, parameter-elliptic on every set of reciprocal
-parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`, and equal to `σ(a)` near `K` at the
-frequencies of norm at least `2`. Near `K`, `a` is then `p` plus the cut-off lower-order terms of
-`a` up to any order
-(`TauCeti.ClassicalSymbol.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add`). -/
+/-- *The positive model of a scalar classical symbol with positive principal symbol.* Let {lean}`a`
+be a scalar classical symbol of order {lean}`d` whose principal symbol is a positive real number at
+every nonzero frequency over an open set {lean}`U`, and $`K \subseteq U` compact. Then there is a
+symbol $`p` of order {lean}`d`, homogeneous of degree {lean}`d` above the radius $`2`,
+parameter-elliptic on every set of reciprocal parameters in a sector
+$`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and equal to $`\sigma(a)` near {lean}`K` at the
+frequencies of norm at least $`2`. Near {lean}`K`, {lean}`a` is then $`p` plus the cut-off
+lower-order terms of {lean}`a` up to any order
+({name}`TauCeti.ClassicalSymbol.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add`). -/
 theorem exists_isHomogeneousAbove_isParameterElliptic_eq_principal_of_pos
     (a : ClassicalSymbol n ℂ ℂ d) {K U : Set (CoordinateSpace n)} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U)
@@ -574,12 +598,13 @@ theorem exists_isHomogeneousAbove_isParameterElliptic_eq_principal_of_pos
     a.exists_isHomogeneousAbove_isParameterElliptic_eq_add hK hU' hKU' hsa hμ hμU'
   exact ⟨p, hph, hp, hpa⟩
 
-/-- **A scalar classical symbol with positive principal symbol agrees near `K` with a symbol that
-is parameter-elliptic for large spectral parameters.** Let `a` be a scalar classical symbol of
-order `d` whose principal symbol is a positive real number at every nonzero frequency over an open
-set `U`, and `K ⊆ U` compact. For every set `R` of reciprocal parameters in a sector
-`Re r ≤ c ‖r‖` with `c < 1` there are `r₀ > 0` and a symbol `a'` of order `d`, equal to `a` near
-`K`, which is parameter-elliptic on the parameters `r ∈ R` with `‖r‖ < r₀`. -/
+/-- *A scalar classical symbol with positive principal symbol agrees near {lean}`K` with a symbol
+that is parameter-elliptic for large spectral parameters.* Let {lean}`a` be a scalar classical
+symbol of order {lean}`d` whose principal symbol is a positive real number at every nonzero
+frequency over an open set {lean}`U`, and $`K \subseteq U` compact. For every set {lean}`R` of
+reciprocal parameters in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1` there are
+$`r_0 > 0` and a symbol $`a'` of order {lean}`d`, equal to {lean}`a` near {lean}`K`, which is
+parameter-elliptic on the parameters $`r \in R` with $`\|r\| < r_0`. -/
 theorem exists_isParameterElliptic_inter_ball_eq_of_pos (a : ClassicalSymbol n ℂ ℂ d)
     {K U : Set (CoordinateSpace n)} (hK : IsCompact K) (hU : IsOpen U)
     (hKU : K ⊆ U) (hpos : ∀ x ∈ U, ∀ ξ, ξ ≠ 0 → 0 < a.principal.coefficient (x, ξ) 1)
@@ -590,15 +615,16 @@ theorem exists_isParameterElliptic_inter_ball_eq_of_pos (a : ClassicalSymbol n �
     a.exists_isOpen_isSelfAdjoint_and_mul_le_of_pos hK hU hKU hpos
   exact a.exists_isParameterElliptic_inter_ball_eq hK hU' hKU' hsa hμ hμU' hc hR
 
-/-- **A scalar classical symbol with positive principal symbol as an expansion around a positive
-model.** Let `a` be a scalar classical symbol of order `d` whose principal symbol is a positive real
-number at every nonzero frequency over an open set `U`, and `K ⊆ U` compact. Then there are a
-symbol `p` of order `d`, homogeneous of degree `d` above the radius `2`, parameter-elliptic on every
-set of reciprocal parameters in a sector `Re r ≤ c ‖r‖` with `c < 1`, and equal to `σ(a)` near `K`
-at the frequencies of norm at least `2`, and symbols `bₗ` of orders `d - (l + 1)`, homogeneous of
-these degrees above the radius `2`, where they are the homogeneous terms `a_{d - (l + 1)}` of `a`,
-such that for every `k ≥ 1`, `a = p + b₀ + ⋯ + b_{k-2} + e` near `K` for a symbol `e` of order
-`d - k` with compact spatial support. -/
+/-- *A scalar classical symbol with positive principal symbol as an expansion around a positive
+model.* Let {lean}`a` be a scalar classical symbol of order {lean}`d` whose principal symbol is a
+positive real number at every nonzero frequency over an open set {lean}`U`, and $`K \subseteq U`
+compact. Then there are a symbol $`p` of order {lean}`d`, homogeneous of degree {lean}`d` above the
+radius $`2`, parameter-elliptic on every set of reciprocal parameters in a sector
+$`\operatorname{Re} r \le c \|r\|` with $`c < 1`, and equal to $`\sigma(a)` near {lean}`K` at the
+frequencies of norm at least $`2`, and symbols $`b_l` of orders $`d - (l + 1)`, homogeneous of these
+degrees above the radius $`2`, where they are the homogeneous terms $`a_{d - (l + 1)}` of {lean}`a`,
+such that for every $`k \ge 1`, $`a = p + b_0 + \cdots + b_{k-2} + e` near {lean}`K` for a symbol
+$`e` of order $`d - k` with compact spatial support. -/
 theorem exists_isHomogeneousAbove_isParameterElliptic_eq_add_sum_add_of_pos
     (a : ClassicalSymbol n ℂ ℂ d) {K U : Set (CoordinateSpace n)} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U)

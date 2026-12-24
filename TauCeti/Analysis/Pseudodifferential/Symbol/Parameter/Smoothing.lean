@@ -6,31 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing parameter-dependent symbols
 
-A strongly parameter-dependent symbol `a((x, ξ), z)` (`TauCeti.ParameterSymbol`) is *smoothing*,
-or of order `-∞`, when its coefficient belongs to `TauCeti.ParameterSymbol n Λ V W m'` for every
-real order `m'`. Equivalently, every dilated derivative decays faster than any power of the
-parameter weight `1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)`, locally uniformly in the position.
+A strongly parameter-dependent symbol $`a((x, \xi), z)` ({name}`TauCeti.ParameterSymbol`) is
+_smoothing_, or of order $`-\infty`, when its coefficient belongs to the class
+{name}`TauCeti.ParameterSymbol` of order $`m'` (with the same $`n`, $`\Lambda`, $`V`, $`W`)
+for every real order $`m'`. Equivalently, every dilated
+derivative decays faster than any power of the parameter weight $`1 + \|\xi\| + \|z\|^{1 / 2}`,
+locally uniformly in the position.
 
 ## Main results
 
-* `TauCeti.ParameterSymbol.IsSmoothing`: the smoothing predicate, characterized by the estimates
-  of all real orders (`TauCeti.ParameterSymbol.isSmoothing_iff_forall_exists_bound`) or all
-  integer shifts `m - N` (`TauCeti.ParameterSymbol.isSmoothing_iff_forall_nat`);
+* {forward}`TauCeti.ParameterSymbol.IsSmoothing`: the smoothing predicate, characterized by the
+  estimates of all real orders
+  ({forward}`TauCeti.ParameterSymbol.isSmoothing_iff_forall_exists_bound`) or all integer shifts
+  $`m - N` ({forward}`TauCeti.ParameterSymbol.isSmoothing_iff_forall_nat`);
 * Closure of smoothing symbols under the complex vector space operations, order inclusions
-  (`TauCeti.ParameterSymbol.isSmoothing_inclusion_iff`), spatial and frequency derivatives
-  (`TauCeti.ParameterSymbol.IsSmoothing.spatialDeriv`,
-  `TauCeti.ParameterSymbol.IsSmoothing.frequencyDeriv`), and two-sided composition
-  (`TauCeti.ParameterSymbol.IsSmoothing.comp_left`,
-  `TauCeti.ParameterSymbol.IsSmoothing.comp_right`).
+  ({forward}`TauCeti.ParameterSymbol.isSmoothing_inclusion_iff`), spatial and frequency derivatives
+  ({forward}`TauCeti.ParameterSymbol.IsSmoothing.spatialDeriv`,
+  {forward}`TauCeti.ParameterSymbol.IsSmoothing.frequencyDeriv`), and two-sided composition
+  ({forward}`TauCeti.ParameterSymbol.IsSmoothing.comp_left`,
+  {forward}`TauCeti.ParameterSymbol.IsSmoothing.comp_right`).
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -46,10 +52,11 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W U : Type*} [NormedAddC
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [NormedAddCommGroup U]
   [NormedSpace ℂ U] {m m' : ℝ}
 
-/-- A parameter-dependent symbol is *smoothing*, or of order `-∞`, if its coefficient is a
+/-- A parameter-dependent symbol is _smoothing_, or of order $`-\infty`, if its coefficient is a
 parameter-dependent symbol of every real order: the estimates
-`‖∂ₓ^α ∂_ξ^β ∂_z^γ a((x, ξ), z)‖ ≤ C (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (-N)` hold for every `N`, so the
-symbol decays rapidly in the frequency and the spectral parameter jointly. -/
+$`\|\partial_x^\alpha \partial_\xi^\beta \partial_z^\gamma a((x, \xi), z)\| \le C (1 + \|\xi\| + \|z\|^{1 / 2})^{-N}`
+hold for every $`N`, so the symbol decays rapidly in the frequency and the spectral parameter
+jointly. -/
 def IsSmoothing (a : ParameterSymbol n Λ V W m) : Prop :=
   ∀ m' : ℝ, ∃ b : ParameterSymbol n Λ V W m', b.coefficient = a.coefficient
 
@@ -58,9 +65,10 @@ theorem isSmoothing_iff {a : ParameterSymbol n Λ V W m} :
   Iff.rfl
 
 /-- The estimates characterizing parameter-dependent smoothing symbols: a symbol is smoothing
-exactly when, for every real order `m'`, every compact set `K` of positions and every derivative
-order `k`, the dilated derivatives of order `k` are bounded by `C (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ m'`
-for all `x ∈ K`, all frequencies `ξ` and all `z ∈ Λ`. -/
+exactly when, for every real order $`m'`, every compact set $`K` of positions and every derivative
+order $`k`, the dilated derivatives of order $`k` are bounded by
+$`C (1 + \|\xi\| + \|z\|^{1 / 2})^{m'}` for all $`x \in K`, all frequencies $`\xi` and all
+$`z \in \Lambda`. -/
 theorem isSmoothing_iff_forall_exists_bound {a : ParameterSymbol n Λ V W m} :
     a.IsSmoothing ↔ ∀ m' : ℝ, ∀ K : Set (CoordinateSpace n), IsCompact K → ∀ k : ℕ,
       ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ∀ z ∈ Λ,
@@ -70,8 +78,8 @@ theorem isSmoothing_iff_forall_exists_bound {a : ParameterSymbol n Λ V W m} :
   obtain ⟨b, hb⟩ := h m'
   exact hb ▸ b.exists_bound K hK k
 
-/-- A parameter-dependent symbol is smoothing iff for every `N` its coefficient is that of a
-parameter-dependent symbol of order `m - N`. -/
+/-- A parameter-dependent symbol is smoothing iff for every $`N` its coefficient is that of a
+parameter-dependent symbol of order $`m - N`. -/
 theorem isSmoothing_iff_forall_nat {a : ParameterSymbol n Λ V W m} :
     a.IsSmoothing ↔
       ∀ N : ℕ, ∃ b : ParameterSymbol n Λ V W (m - N), b.coefficient = a.coefficient := by

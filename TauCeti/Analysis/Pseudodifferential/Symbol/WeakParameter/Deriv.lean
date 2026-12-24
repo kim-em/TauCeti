@@ -8,50 +8,59 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Basic
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.IteratedDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Position and frequency derivatives of weakly parameter-dependent symbols
 
-A weakly parameter-dependent symbol `a(x, ξ, r)` (`TauCeti.WeakParameterSymbol`) is holomorphic
-in the reciprocal spectral parameter `r ∈ R` for every fixed `(x, ξ)`, and smooth in `(x, ξ)` for
-every fixed `r`, but no joint regularity in `(x, ξ, r)` is part of the definition. This file shows
-that its derivatives in the position and in the frequency are again weakly parameter-dependent,
-with the parameter derivatives of `∂_{x_l} a` and `∂_{ξ_l} a` the position and frequency
-derivatives of those of `a`:
+A weakly parameter-dependent symbol $`a(x, \xi, r)` ({name}`TauCeti.WeakParameterSymbol`) is
+holomorphic in the reciprocal spectral parameter $`r \in R` for every fixed $`(x, \xi)`, and smooth
+in $`(x, \xi)` for every fixed $`r`, but no joint regularity in $`(x, \xi, r)` is part of the
+definition. This file shows that its derivatives in the position and in the frequency are again
+weakly parameter-dependent, with the parameter derivatives of $`\partial_{x_l} a` and
+$`\partial_{\xi_l} a` the position and frequency derivatives of those of $`a`:
 
-`∂_r^j ∂_{x_l} a = ∂_{x_l} ∂_r^j a`, `∂_r^j ∂_{ξ_l} a = ∂_{ξ_l} ∂_r^j a`.
+$`\partial_r^j \partial_{x_l} a = \partial_{x_l} \partial_r^j a`,
+$`\partial_r^j \partial_{\xi_l} a = \partial_{\xi_l} \partial_r^j a`.
 
-These are the operations from which the terms `∂_ξ^α b ∂_x^α a` of the composition expansion of
-two weakly parameter-dependent symbols are built.
+These are the operations from which the terms $`\partial_\xi^\alpha b \, \partial_x^\alpha a` of the
+composition expansion of two weakly parameter-dependent symbols are built.
 
 ## Main definitions and results
 
-* `TauCeti.WeakParameterSymbol.frequencyDeriv`: the frequency derivative `∂_{ξ_l} a`, of
-  frequency order `m - 1`, with parameter derivatives `∂_{ξ_l} ∂_r^j a`
-  (`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_frequencyDeriv`) and values
-  `∂_{ξ_l} a(·, ·, r)` (`TauCeti.WeakParameterSymbol.toSymbol_frequencyDeriv`,
-  `TauCeti.WeakParameterSymbol.eval_frequencyDeriv`).
-* `TauCeti.WeakParameterSymbol.spatialDeriv`: the position derivative `∂_{x_l} a`, of frequency
-  order `m`, with parameter derivatives `∂_{x_l} ∂_r^j a`
-  (`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_spatialDeriv`) and values
-  `∂_{x_l} a(·, ·, r)` (`TauCeti.WeakParameterSymbol.toSymbol_spatialDeriv`,
-  `TauCeti.WeakParameterSymbol.eval_spatialDeriv`).
+* {forward}`TauCeti.WeakParameterSymbol.frequencyDeriv`: the frequency derivative
+  $`\partial_{\xi_l} a`, of frequency order $`m - 1`, with parameter derivatives
+  $`\partial_{\xi_l} \partial_r^j a`
+  ({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_frequencyDeriv`) and values
+  $`\partial_{\xi_l} a(\cdot, \cdot, r)`
+  ({forward}`TauCeti.WeakParameterSymbol.toSymbol_frequencyDeriv`,
+  {forward}`TauCeti.WeakParameterSymbol.eval_frequencyDeriv`).
+* {forward}`TauCeti.WeakParameterSymbol.spatialDeriv`: the position derivative $`\partial_{x_l} a`,
+  of frequency order $`m`, with parameter derivatives $`\partial_{x_l} \partial_r^j a`
+  ({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_spatialDeriv`) and values
+  $`\partial_{x_l} a(\cdot, \cdot, r)`
+  ({forward}`TauCeti.WeakParameterSymbol.toSymbol_spatialDeriv`,
+  {forward}`TauCeti.WeakParameterSymbol.eval_spatialDeriv`).
 
-Both derivatives are bundled as `ℂ`-linear maps, like `TauCeti.Symbol.frequencyDeriv` and
-`TauCeti.Symbol.spatialDeriv`. On compact sets of points, the derivatives of every order in the
-point of `∂_r^j a(·, r)` are bounded uniformly in `r ∈ R`
-(`TauCeti.WeakParameterSymbol.exists_norm_iteratedFDeriv_iteratedDeriv_coefficient_le`).
+Both derivatives are bundled as $`\mathbb{C}`-linear maps, like
+{name}`TauCeti.Symbol.frequencyDeriv` and {name}`TauCeti.Symbol.spatialDeriv`. On compact sets of
+points, the derivatives of every order in the point of $`\partial_r^j a(\cdot, r)` are bounded
+uniformly in $`r \in R`
+({forward}`TauCeti.WeakParameterSymbol.exists_norm_iteratedFDeriv_iteratedDeriv_coefficient_le`).
 
 ## Implementation notes
 
-The derivative of `a(·, r)` at a point `p` in a direction `v` is the limit of the difference
-quotients `t⁻¹ (a(p + t v, r) - a(p, r))`, which are holomorphic in `r`. The second derivatives of
-`a(·, r)` are bounded on the segment `p + [-1, 1] v` uniformly in `r ∈ R`, by the symbol estimates
-of order `m`, so the difference quotients converge uniformly in `r ∈ R`. By Weierstrass's theorem
-the limit is holomorphic in `r`, and its parameter derivatives are the limits of those of the
-difference quotients (`TauCeti.differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn`,
-`TauCeti.hasDerivAt_iteratedDeriv_of_tendstoUniformlyOn`). This needs the coefficient space `W` to
-be complete.
+The derivative of $`a(\cdot, r)` at a point $`p` in a direction $`v` is the limit of the difference
+quotients $`t^{-1} (a(p + t v, r) - a(p, r))`, which are holomorphic in $`r`. The second derivatives
+of $`a(\cdot, r)` are bounded on the segment $`p + [-1, 1] v` uniformly in $`r \in R`, by the symbol
+estimates of order $`m`, so the difference quotients converge uniformly in $`r \in R`. By
+Weierstrass's theorem the limit is holomorphic in $`r`, and its parameter derivatives are the limits
+of those of the difference quotients
+({name}`TauCeti.differentiableOn_of_hasDerivAt_of_tendstoUniformlyOn`,
+{name}`TauCeti.hasDerivAt_iteratedDeriv_of_tendstoUniformlyOn`). This needs the coefficient space
+$`W` to be complete.
 
 ## References
 
@@ -75,8 +84,8 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddComm
 
 /-! ### Derivatives in the point along a direction -/
 
-/-- On a compact set of points `(x, ξ)`, the derivatives of order `k` in the point of the parameter
-derivative `∂_r^j a(·, r)` are bounded uniformly in `r ∈ R`. -/
+/-- On a compact set of points $`(x, \xi)`, the derivatives of order {lean}`k` in the point of the
+parameter derivative $`\partial_r^j a(\cdot, r)` are bounded uniformly in $`r \in R`. -/
 theorem exists_norm_iteratedFDeriv_iteratedDeriv_coefficient_le
     (a : WeakParameterSymbol n R V W d m) (j k : ℕ)
     {Q : Set (CoordinateSpace n × CoordinateSpace n)} (hQ : IsCompact Q) :
@@ -100,8 +109,8 @@ theorem exists_norm_iteratedFDeriv_iteratedDeriv_coefficient_le
   rw [Real.norm_eq_abs] at h
   exact (le_abs_self _).trans h
 
-/-- Along a direction `v`, the derivative of `a(·, r)` is Lipschitz on the segment
-`p + [-1, 1] v`, uniformly in `r ∈ R`: its second derivatives are bounded there by the symbol
+/-- Along a direction {lean}`v`, the derivative of $`a(\cdot, r)` is Lipschitz on the segment
+$`p + [-1, 1] v`, uniformly in $`r \in R`: its second derivatives are bounded there by the symbol
 estimates. -/
 private theorem exists_norm_fderiv_apply_sub_le (a : WeakParameterSymbol n R V W d m)
     (p v : CoordinateSpace n × CoordinateSpace n) :
@@ -143,9 +152,10 @@ private theorem exists_norm_fderiv_apply_sub_le (a : WeakParameterSymbol n R V W
 
 variable [CompleteSpace W]
 
-/-- **Derivatives in the point and in the parameter commute.** For a point `p` and a direction `v`
-of `ℝⁿ × ℝⁿ`, the derivative `r ↦ D a(·, r)(p) v` of the coefficient is holomorphic on `R`, and its
-`j`-th parameter derivative is the derivative `D (∂_r^j a(·, r))(p) v`. -/
+/-- *Derivatives in the point and in the parameter commute.* For a point {lean}`p` and a direction
+{lean}`v` of $`\mathbb{R}^n \times \mathbb{R}^n`, the derivative $`r \mapsto D a(\cdot, r)(p) v` of
+the coefficient is holomorphic on {lean}`R`, and its $`j`-th parameter derivative is the derivative
+$`D (\partial_r^j a(\cdot, r))(p) v`. -/
 private theorem differentiableOn_fderiv_apply_and_iteratedDeriv_eq
     (a : WeakParameterSymbol n R V W d m) (p v : CoordinateSpace n × CoordinateSpace n) :
     DifferentiableOn ℂ (fun r ↦ fderiv ℝ (fun q ↦ a.coefficient q r) p v) R ∧
@@ -185,7 +195,7 @@ private theorem differentiableOn_fderiv_apply_and_iteratedDeriv_eq
 /-! ### Frequency derivatives -/
 
 omit [CompleteSpace W] in
-/-- The frequency derivative of the coefficient is its derivative in the direction `(0, e_l)`. -/
+/-- The frequency derivative of the coefficient is its derivative in the direction $`(0, e_l)`. -/
 private theorem coordinateDeriv_snd_coefficient (a : WeakParameterSymbol n R V W d m) (l : Fin n)
     (p : CoordinateSpace n × CoordinateSpace n) (r : ℂ) :
     coordinateDeriv [l] (fun η ↦ a.coefficient (p.1, η) r) p.2 =
@@ -195,10 +205,11 @@ private theorem coordinateDeriv_snd_coefficient (a : WeakParameterSymbol n R V W
     exact (a.contDiff_coefficient_apply hr).differentiable (by simp) p
   · simp [a.coefficient_of_notMem _ r hr, ← Pi.zero_def]
 
-/-- The frequency derivative `∂_{ξ_l} a` of a weakly parameter-dependent symbol of frequency order
-`m`, a weakly parameter-dependent symbol of frequency order `m - 1`. Its `j`-th parameter
-derivative is the frequency derivative `∂_{ξ_l} ∂_r^j a` of the `j`-th parameter derivative of `a`
-(`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_frequencyDeriv`). -/
+/-- The frequency derivative $`\partial_{\xi_l} a` of a weakly parameter-dependent symbol of
+frequency order {lean}`m`, a weakly parameter-dependent symbol of frequency order $`m - 1`. Its
+$`j`-th parameter derivative is the frequency derivative $`\partial_{\xi_l} \partial_r^j a` of the
+$`j`-th parameter derivative of $`a`
+({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_frequencyDeriv`). -/
 def frequencyDeriv (l : Fin n) :
     WeakParameterSymbol n R V W d m →ₗ[ℂ] WeakParameterSymbol n R V W d (m - 1) where
   toFun a := ofIteratedDerivSymbol
@@ -238,7 +249,8 @@ theorem coefficient_frequencyDeriv (l : Fin n) (a : WeakParameterSymbol n R V W 
       coordinateDeriv [l] (fun η ↦ a.coefficient (p.1, η) r) p.2 :=
   congrFun (congrFun (coefficient_ofIteratedDerivSymbol ..) p) r
 
-/-- The parameter derivatives of `∂_{ξ_l} a` are the frequency derivatives of those of `a`. -/
+/-- The parameter derivatives of $`\partial_{\xi_l} a` are the frequency derivatives of those of
+{lean}`a`. -/
 @[simp]
 theorem iteratedDerivSymbol_frequencyDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d m)
     (j : ℕ) {r : ℂ} (hr : r ∈ R) :
@@ -246,13 +258,17 @@ theorem iteratedDerivSymbol_frequencyDeriv (l : Fin n) (a : WeakParameterSymbol 
       (Symbol.frequencyDeriv l (a.iteratedDerivSymbol j hr)) :=
   iteratedDerivSymbol_ofIteratedDerivSymbol ..
 
-/-- The value of `∂_{ξ_l} a` at a parameter is the frequency derivative of the value of `a`. -/
+/-- The value of $`\partial_{\xi_l} a` at a parameter is the frequency derivative of the value of
+{lean}`a`.
+-/
 @[simp]
 theorem toSymbol_frequencyDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d m) {r : ℂ}
     (hr : r ∈ R) : (frequencyDeriv l a).toSymbol hr = Symbol.frequencyDeriv l (a.toSymbol hr) :=
   Symbol.ext (funext fun ⟨_, _⟩ ↦ by simp)
 
-/-- The value of `∂_{ξ_l} a` at any parameter is the frequency derivative of the value of `a`. -/
+/-- The value of $`\partial_{\xi_l} a` at any parameter is the frequency derivative of the value of
+{lean}`a`.
+-/
 @[simp]
 theorem eval_frequencyDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d m) (r : ℂ) :
     (frequencyDeriv l a).eval r = Symbol.frequencyDeriv l (a.eval r) := by
@@ -263,7 +279,7 @@ theorem eval_frequencyDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d m) (r
 /-! ### Position derivatives -/
 
 omit [CompleteSpace W] in
-/-- The position derivative of the coefficient is its derivative in the direction `(e_l, 0)`. -/
+/-- The position derivative of the coefficient is its derivative in the direction $`(e_l, 0)`. -/
 private theorem coordinateDeriv_fst_coefficient (a : WeakParameterSymbol n R V W d m) (l : Fin n)
     (p : CoordinateSpace n × CoordinateSpace n) (r : ℂ) :
     coordinateDeriv [l] (fun y ↦ a.coefficient (y, p.2) r) p.1 =
@@ -273,10 +289,11 @@ private theorem coordinateDeriv_fst_coefficient (a : WeakParameterSymbol n R V W
     exact (a.contDiff_coefficient_apply hr).differentiable (by simp) p
   · simp [a.coefficient_of_notMem _ r hr, ← Pi.zero_def]
 
-/-- The position derivative `∂_{x_l} a` of a weakly parameter-dependent symbol of frequency order
-`m`, again a weakly parameter-dependent symbol of frequency order `m`. Its `j`-th parameter
-derivative is the position derivative `∂_{x_l} ∂_r^j a` of the `j`-th parameter derivative of `a`
-(`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_spatialDeriv`). -/
+/-- The position derivative $`\partial_{x_l} a` of a weakly parameter-dependent symbol of frequency
+order {lean}`m`, again a weakly parameter-dependent symbol of frequency order {lean}`m`. Its $`j`-th
+parameter derivative is the position derivative $`\partial_{x_l} \partial_r^j a` of the $`j`-th
+parameter derivative of $`a`
+({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_spatialDeriv`). -/
 def spatialDeriv (l : Fin n) :
     WeakParameterSymbol n R V W d m →ₗ[ℂ] WeakParameterSymbol n R V W d m where
   toFun a := ofIteratedDerivSymbol
@@ -314,7 +331,8 @@ theorem coefficient_spatialDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d 
       coordinateDeriv [l] (fun y ↦ a.coefficient (y, p.2) r) p.1 :=
   congrFun (congrFun (coefficient_ofIteratedDerivSymbol ..) p) r
 
-/-- The parameter derivatives of `∂_{x_l} a` are the position derivatives of those of `a`. -/
+/-- The parameter derivatives of $`\partial_{x_l} a` are the position derivatives of those of
+{lean}`a`. -/
 @[simp]
 theorem iteratedDerivSymbol_spatialDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d m)
     (j : ℕ) {r : ℂ} (hr : r ∈ R) :
@@ -322,13 +340,16 @@ theorem iteratedDerivSymbol_spatialDeriv (l : Fin n) (a : WeakParameterSymbol n 
       Symbol.spatialDeriv l (a.iteratedDerivSymbol j hr) :=
   iteratedDerivSymbol_ofIteratedDerivSymbol ..
 
-/-- The value of `∂_{x_l} a` at a parameter is the position derivative of the value of `a`. -/
+/-- The value of $`\partial_{x_l} a` at a parameter is the position derivative of the value of
+{lean}`a`. -/
 @[simp]
 theorem toSymbol_spatialDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d m) {r : ℂ}
     (hr : r ∈ R) : (spatialDeriv l a).toSymbol hr = Symbol.spatialDeriv l (a.toSymbol hr) :=
   Symbol.ext (funext fun ⟨_, _⟩ ↦ by simp)
 
-/-- The value of `∂_{x_l} a` at any parameter is the position derivative of the value of `a`. -/
+/-- The value of $`\partial_{x_l} a` at any parameter is the position derivative of the value of
+{lean}`a`.
+-/
 @[simp]
 theorem eval_spatialDeriv (l : Fin n) (a : WeakParameterSymbol n R V W d m) (r : ℂ) :
     (spatialDeriv l a).eval r = Symbol.spatialDeriv l (a.eval r) := by

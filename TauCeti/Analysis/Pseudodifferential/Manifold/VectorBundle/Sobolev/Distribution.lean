@@ -8,50 +8,55 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.DensityTranspose
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Completion.Distribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sobolev extension of a pseudodifferential operator acts on distributional sections
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `n ≠ 0`, let `E`, `F` be smooth complex vector
-bundles of finite rank over `M`, and let `P : Γ(E) → Γ(F)` be a classical pseudodifferential
-operator of order `m`. There are two ways to let `P` act beyond smooth sections:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, let $`E`, $`F` be smooth
+complex vector bundles of finite rank over $`M`, and let $`P : \Gamma(E) \to \Gamma(F)` be a
+classical pseudodifferential operator of order $`m`. There are two ways to let $`P` act beyond
+smooth sections:
 
-* on the Sobolev spaces `H^s(M; E)` of chart readings (`TauCeti.sectionChartSobolevSpace`), by
-  continuity from smooth inputs: `P` extends to `H^s(M; E) → H^q(M; F)` for `q ≤ s - m`
-  (`TauCeti.sectionChartSobolevExtension`), the operator on which its Fredholm and index theory is
-  built;
-* on all distributional sections, by duality: `T ↦ T ∘ Pᵗ` for the density transpose `Pᵗ` of `P`
-  (`ContinuousLinearMap.extendBundleDistributionCLM`,
-  `TauCeti.BundleTest.isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM`).
+* on the Sobolev spaces $`H^s(M; E)` of chart readings ({name}`TauCeti.sectionChartSobolevSpace`),
+  by continuity from smooth inputs: $`P` extends to $`H^s(M; E) \to H^q(M; F)` for $`q \le s - m`
+  ({name}`TauCeti.sectionChartSobolevExtension`), the operator on which its Fredholm and index
+  theory is built;
+* on all distributional sections, by duality: $`T \mapsto T \circ P^t` for the density transpose
+  $`P^t` of $`P` ({name}`ContinuousLinearMap.extendBundleDistributionCLM`,
+  {name}`TauCeti.BundleTest.isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM`).
 
-This file proves that the two agree. The elements of `H^s(M; E)` are distributional sections
-(`TauCeti.sectionChartSobolevToBundleDistribution`, injective by
-`TauCeti.sectionChartSobolevToBundleDistribution_injective`), and the distributional section of the
-Sobolev extension of `P` applied to `x ∈ H^s(M; E)` is `P` applied to the distributional section of
-`x` (`TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevExtension`). Both sides
-pair with a dual-density test continuously in `x`, and on smooth sections both are the
-distributional section of `P u`
-(`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`), which are
-dense in `H^s(M; E)`.
+This file proves that the two agree. The elements of $`H^s(M; E)` are distributional sections
+({name}`TauCeti.sectionChartSobolevToBundleDistribution`, injective by
+{name}`TauCeti.sectionChartSobolevToBundleDistribution_injective`), and the distributional section
+of the Sobolev extension of $`P` applied to $`x \in H^s(M; E)` is $`P` applied to the distributional
+section of $`x`
+({forward}`TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevExtension`). Both
+sides pair with a dual-density test continuously in $`x`, and on smooth sections both are the
+distributional section of $`P u`
+({name}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`),
+which are dense in $`H^s(M; E)`.
 
 So a statement about distributional sections, such as distributional elliptic regularity, applies
-to the Sobolev extension, and conversely an equation `P x = y` between elements of the Sobolev
+to the Sobolev extension, and conversely an equation $`P x = y` between elements of the Sobolev
 spaces is the distributional equation between their distributional sections, not a statement about
 smooth inputs only.
 
 ## Main results
 
-* `TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevExtension`: the Sobolev
-  extension of `P` and its action on distributional sections agree on `H^s(M; E)`.
-* `TauCeti.sectionChartSobolevExtension_apply_eq_iff`: `P x = y` in `H^q(M; F)` exactly when `P`
-  sends the distributional section of `x` to that of `y`.
+* {forward}`TauCeti.sectionChartSobolevToBundleDistribution_sectionChartSobolevExtension`: the
+  Sobolev extension of $`P` and its action on distributional sections agree on $`H^s(M; E)`.
+* {forward}`TauCeti.sectionChartSobolevExtension_apply_eq_iff`: $`P x = y` in $`H^q(M; F)` exactly
+  when $`P` sends the distributional section of $`x` to that of $`y`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985, §18.1
   (pseudodifferential operators on manifolds acting on distributional sections and on Sobolev
   spaces).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections on compact manifolds).
 -/
 
@@ -95,11 +100,12 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M] [ChartedSpace (Co
   (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
   (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1)
 
-/-- **The Sobolev extension of a pseudodifferential operator is its distributional action.** On a
-compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be a classical pseudodifferential
-operator of order `m` and `q ≤ s - m`. For every `x ∈ H^s(M; E)`, the distributional section of
-the Sobolev extension `P x ∈ H^q(M; F)` (`TauCeti.sectionChartSobolevExtension`) is the action
-`T ↦ T ∘ Pᵗ` of `P` on the distributional section of `x`. -/
+/-- *The Sobolev extension of a pseudodifferential operator is its distributional action.* On a
+compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be a classical
+pseudodifferential operator of order {lean}`m` and $`q \le s - m`. For every $`x \in H^s(M; E)`, the
+distributional section of the Sobolev extension $`P x \in H^q(M; F)`
+({name}`TauCeti.sectionChartSobolevExtension`) is the action $`T \mapsto T \circ P^t` of {lean}`P`
+on the distributional section of {lean}`x`. -/
 theorem sectionChartSobolevToBundleDistribution_sectionChartSobolevExtension
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hq : q ≤ s - m)
     (x : sectionChartSobolevSpace he ψ t ρ hρ b s) :
@@ -121,10 +127,11 @@ theorem sectionChartSobolevToBundleDistribution_sectionChartSobolevExtension
     ← ContinuousLinearMap.extendBundleDistributionCLM_apply,
     BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection hP]
 
-/-- **Sobolev solutions are distributional solutions.** On a compact manifold of positive
-dimension, for a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`,
-`q ≤ s - m`, `x ∈ H^s(M; E)` and `y ∈ H^q(M; F)`, the Sobolev extension sends `x` to `y` exactly
-when `P` sends the distributional section of `x` to that of `y`. -/
+/-- *Sobolev solutions are distributional solutions.* On a compact manifold of positive dimension,
+for a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`,
+$`q \le s - m`, $`x \in H^s(M; E)` and $`y \in H^q(M; F)`, the Sobolev extension sends {lean}`x` to
+{lean}`y` exactly when {lean}`P` sends the distributional section of {lean}`x` to that of {lean}`y`.
+-/
 theorem sectionChartSobolevExtension_apply_eq_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hq : q ≤ s - m)
     (x : sectionChartSobolevSpace he ψ t ρ hρ b s)

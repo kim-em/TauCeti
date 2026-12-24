@@ -10,106 +10,119 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.TruncatedPara
 import TauCeti.Algebra.BigOperators.NatAntidiagonal
 import TauCeti.Analysis.Pseudodifferential.Composition.Expansion
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The right parametrix of a differential operator with parameter
 
-Let `a((x, ξ), z)` be a strongly parameter-dependent symbol of order `m` (`TauCeti.ParameterSymbol`)
-which is elliptic with parameter and polynomial of degree less than `d` in the frequency, such as
-the symbol of `A - z` for an elliptic differential operator `A` of order `2` whose principal symbol
-takes no values in `Λ` (then `m = 2`, since `z` counts as two frequency orders); the symbol
-`(s + ‖ξ‖²) - z` of `s - Δ - z` is an example (`TauCeti.ParameterSymbol.shiftedLaplacian`). Its
-formal right parametrix `b₀, b₁, …` (`TauCeti.ParameterSymbol.rightInverseTerms`), with `bⱼ` of
-order `-m - j`, solves the formal composition equations order by order. This file turns the first
-`N` of these terms into a local right-parametrix identity for the operators, whose remainder decays
-uniformly in the spectral parameter `z`. It is an input to the comparison of the quantized
-parametrix with the resolvent `(A - z)⁻¹`, which this file does not make.
+Let $`a((x, \xi), z)` be a strongly parameter-dependent symbol of order $`m`
+({name}`TauCeti.ParameterSymbol`) which is elliptic with parameter and polynomial of degree less
+than $`d` in the frequency, such as the symbol of $`A - z` for an elliptic differential operator
+$`A` of order $`2` whose principal symbol takes no values in $`\Lambda` (then $`m = 2`, since $`z`
+counts as two frequency orders); the symbol $`(s + \|\xi\|^2) - z` of $`s - \Delta - z` is an
+example ({name}`TauCeti.ParameterSymbol.shiftedLaplacian`). Its formal right parametrix
+$`b_0, b_1, \ldots` ({name}`TauCeti.ParameterSymbol.rightInverseTerms`), with $`b_j` of order
+$`-m - j`, solves the formal composition equations order by order. This file turns the first $`N` of
+these terms into a local right-parametrix identity for the operators, whose remainder decays
+uniformly in the spectral parameter $`z`. It is an input to the comparison of the quantized
+parametrix with the resolvent $`(A - z)^{-1}`, which this file does not make.
 
-Let `Bₙ = ∑_{j < N} bⱼ` (`TauCeti.ParameterSymbol.rightParametrix`), and let `ψ` and `ψ₁` be
-smooth cutoffs in the position, with `ψ₁` compactly supported and equal to `1` near the support of
-`ψ`. Then for every spectral parameter `z` and every Schwartz function `u`,
+Let $`B_n = \sum_{j < N} b_j` ({name}`TauCeti.ParameterSymbol.rightParametrix`), and let $`\psi` and
+$`\psi_1` be smooth cutoffs in the position, with $`\psi_1` compactly supported and equal to $`1`
+near the support of $`\psi`. Then for every spectral parameter $`z` and every Schwartz function
+$`u`,
 
-`ψ · Op(a(z)) (ψ₁ · Op(Bₙ(z)) u) = ψ · u + Op(ψ rₙ(z)) u`
+$`\psi \cdot \operatorname{Op}(a(z)) (\psi_1 \cdot \operatorname{Op}(B_n(z)) u) = \psi \cdot u + \operatorname{Op}(\psi r_n(z)) u`
 
-(`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq` applied to
-`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`), with an explicit
-remainder symbol `rₙ` of order `-N` (`TauCeti.ParameterSymbol.rightParametrixRemainder`). If
-moreover `ψ` has compact support then, since `z` counts as two frequency orders, the remainder
-operators have norms
+({forward}`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq` applied to
+{forward}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`), with an explicit
+remainder symbol $`r_n` of order $`-N`
+({forward}`TauCeti.ParameterSymbol.rightParametrixRemainder`). If moreover $`\psi` has compact
+support then, since $`z` counts as two frequency orders, the remainder operators have norms
 
-`‖Op(ψ rₙ(z))‖_{H^s → H^s} ≤ C (1 + ‖z‖ ^ (1 / 2)) ^ (-N)`
+$`\|\operatorname{Op}(\psi r_n(z))\|_{H^s \to H^s} \le C (1 + \|z\|^{1 / 2})^{-N}`
 
-uniformly in `z ∈ Λ` (`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_ofSpatial_comp_le`). So
-for such `ψ` the localized parametrix inverts `A - z` near the support of `ψ` up to an error of
-size `‖z‖ ^ (-N / 2)`.
+uniformly in $`z \in \Lambda`
+({forward}`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_ofSpatial_comp_le`). So for such
+$`\psi` the localized parametrix inverts $`A - z` near the support of $`\psi` up to an error of size
+$`\|z\|^{-N / 2}`.
 
-Two facts make the identity exact. Since `a` is polynomial in the frequency, the composition
-expansion of `a(z) # (ψ₁ Bₙ(z))` stops after `d` terms
-(`TauCeti.Symbol.coefficient_sharp_eq_sum_of_mixedDeriv_eq_zero`), so no remainder of the ordinary
-calculus, whose estimates would not be uniform in `z`, appears. Near the support of `ψ` the cutoff
-`ψ₁` is `1`, so it disappears from the terms of the expansion. What is left,
-`∑_{k < d} ∑_{j < N} sharpTerm a bⱼ k`, is the identity plus the terms with `j + k ≥ N`, by the
-formal composition equations `∑_{j + k = L} sharpTerm a bⱼ k = δ_{L,0}`
-(`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightInverseTerms`); those terms have order
-`-(j + k) ≤ -N` and make up `rₙ`.
+Two facts make the identity exact. Since $`a` is polynomial in the frequency, the composition
+expansion of $`a(z) \# (\psi_1 B_n(z))` stops after $`d` terms
+({name}`TauCeti.Symbol.coefficient_sharp_eq_sum_of_mixedDeriv_eq_zero`), so no remainder of the
+ordinary calculus, whose estimates would not be uniform in $`z`, appears. Near the support of
+$`\psi` the cutoff $`\psi_1` is $`1`, so it disappears from the terms of the expansion. What is
+left, $`\sum_{k < d} \sum_{j < N} \operatorname{sharpTerm}(a, b_j, k)`, is the identity plus the
+terms with $`j + k \ge N`, by the formal composition equations
+$`\sum_{j + k = L} \operatorname{sharpTerm}(a, b_j, k) = \delta_{L,0}`
+({name}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightInverseTerms`); those terms have
+order $`-(j + k) \le -N` and make up $`r_n`.
 
-Only the symbol identity `∑_{k < d} sharpTerm a Bₙ k = 1 + rₙ` enters the passage to operators,
-not the way `Bₙ` is built. So the operator identities are stated for every pair of
-parameter-dependent symbols `B` and `r` with `∑_{k < d} sharpTerm a B k = 1 + r` at every spectral
-parameter of `Λ` (`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`),
-and the truncated right parametrix is one instance. Another is Seeley's resolvent parametrix of an
-operator `P` of Laplace type, built from a corrected leading symbol: it satisfies the identity for
-the symbol of `P - z` at every spectral parameter near the closed negative real axis, including
-`z = 0`, where the symbol of `P - z` is not elliptic with parameter.
+Only the symbol identity $`\sum_{k < d} \operatorname{sharpTerm}(a, B_n, k) = 1 + r_n` enters the
+passage to operators, not the way $`B_n` is built. So the operator identities are stated for every
+pair of parameter-dependent symbols $`B` and $`r` with
+$`\sum_{k < d} \operatorname{sharpTerm}(a, B, k) = 1 + r` at every spectral parameter of $`\Lambda`
+({forward}`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`), and the
+truncated right parametrix is one instance. Another is Seeley's resolvent parametrix of an operator
+$`P` of Laplace type, built from a corrected leading symbol: it satisfies the identity for the
+symbol of $`P - z` at every spectral parameter near the closed negative real axis, including
+$`z = 0`, where the symbol of $`P - z` is not elliptic with parameter.
 
 ## A cutoff on the input
 
-The identity above multiplies the output by `ψ`, so it cannot be summed over a family of cutoffs:
-`∑ᵢ ψᵢ · Op(a(z)) wᵢ` is not `Op(a(z))` applied to anything. To patch local parametrices into a
-right parametrix of `A - z`, the cutoff is put on the input instead. Let `φ` and `ψ` be compactly
-supported smooth functions of the position, with `ψ = 1` near the support of `φ`. Then there are
-symbols `T(z)` of order `-N`, vanishing at the positions outside the support of `ψ`, with every
-seminorm bounded uniformly in `z ∈ Λ`, such that for every Schwartz function `u`
+The identity above multiplies the output by $`\psi`, so it cannot be summed over a family of
+cutoffs: $`\sum_i \psi_i \cdot \operatorname{Op}(a(z)) w_i` is not $`\operatorname{Op}(a(z))`
+applied to anything. To patch local parametrices into a right parametrix of $`A - z`, the cutoff is
+put on the input instead. Let $`\varphi` and $`\psi` be compactly supported smooth functions of the
+position, with $`\psi = 1` near the support of $`\varphi`. Then there are symbols $`T(z)` of order
+$`-N`, vanishing at the positions outside the support of $`\psi`, with every seminorm bounded
+uniformly in $`z \in \Lambda`, such that for every Schwartz function $`u`
 
-`Op(a(z)) (ψ · Op(Bₙ(z)) (φ · u)) = φ · u + Op(T(z)) u`
+$`\operatorname{Op}(a(z)) (\psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot u)) = \varphi \cdot u + \operatorname{Op}(T(z)) u`
 
-(`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq` applied to
-`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`). The operators
-`Op(T(z)) : H^s → H^{s + N}` are then bounded uniformly in `z ∈ Λ`, for every `s`
-(`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_le_and_eq_add_of_sum_sharpTerm_eq`). Summing
-this form over a finite family of cutoffs `φᵢ`, with cutoffs `ψᵢ`, patches the local parametrices
-`u ↦ ψᵢ · Op(Bₙ(z)) (φᵢ · u)` over a finite chart atlas of a manifold
-(`TauCeti.exists_complexifyLinearMap_sum_rightParametrix_sub_smul_eq_add`).
+({forward}`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq` applied
+to {forward}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`). The operators
+$`\operatorname{Op}(T(z)) : H^s \to H^{s + N}` are then bounded uniformly in $`z \in \Lambda`, for
+every $`s`
+({forward}`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_le_and_eq_add_of_sum_sharpTerm_eq`).
+Summing this form over a finite family of cutoffs $`\varphi_i`, with cutoffs $`\psi_i`, patches the
+local parametrices $`u \mapsto \psi_i \cdot \operatorname{Op}(B_n(z)) (\varphi_i \cdot u)` over a
+finite chart atlas of a manifold
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic")}`TauCeti.exists_complexifyLinearMap_sum_rightParametrix_sub_smul_eq_add`).
 
-Since `a` is polynomial in the frequency, `Op(a(z)) (ψ · Op(Bₙ(z)) v) = Op(c(z)) v` for the
-parameter-dependent symbol `c = ∑_{k < d} sharpTerm a (ψ Bₙ) k` of order `0`, which is `1 + rₙ` at
-the positions where `ψ = 1` nearby. Expanding `c(z) # φ` to `N` terms, those of the constant `1`
-reduce to `φ`, those of `rₙ(z)` have order at most `-N`, and the remainder `R_N(c(z), φ)` of order
-`-N` has seminorms bounded by finitely many seminorms of `c(z)`
-(`TauCeti.Symbol.bddAbove_seminorm_sharpRemainder`), hence uniformly in `z`. Unlike `rₙ`, this
-remainder is only bounded, not decaying, in the spectral parameter: away from the support of `φ`,
-`c(z)` is a bounded symbol of order `0`.
+Since $`a` is polynomial in the frequency,
+$`\operatorname{Op}(a(z)) (\psi \cdot \operatorname{Op}(B_n(z)) v) = \operatorname{Op}(c(z)) v` for
+the parameter-dependent symbol $`c = \sum_{k < d} \operatorname{sharpTerm}(a, \psi B_n, k)` of order
+$`0`, which is $`1 + r_n` at the positions where $`\psi = 1` nearby. Expanding $`c(z) \# \varphi` to
+$`N` terms, those of the constant $`1` reduce to $`\varphi`, those of $`r_n(z)` have order at most
+$`-N`, and the remainder $`R_N(c(z), \varphi)` of order $`-N` has seminorms bounded by finitely many
+seminorms of $`c(z)` ({name}`TauCeti.Symbol.bddAbove_seminorm_sharpRemainder`), hence uniformly in
+$`z`. Unlike $`r_n`, this remainder is only bounded, not decaying, in the spectral parameter: away
+from the support of $`\varphi`, $`c(z)` is a bounded symbol of order $`0`.
 
 ## Main declarations
 
-* `TauCeti.ParameterSymbol.rightParametrixRemainder`: the remainder of order `-N` of the truncated
-  right parametrix `TauCeti.ParameterSymbol.rightParametrix`.
-* `TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`: the symbol identity
-  `∑_{k < d} sharpTerm a Bₙ k = 1 + rₙ`.
-* `TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`: the operator
-  identity above, for every `B` and `r` satisfying the symbol identity, such as the truncated
-  right parametrix.
-* `TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_ofSpatial_comp_le`: the decay of the
+* {forward}`TauCeti.ParameterSymbol.rightParametrixRemainder`: the remainder of order $`-N` of the
+  truncated right parametrix {name}`TauCeti.ParameterSymbol.rightParametrix`.
+* {forward}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`: the symbol identity
+  $`\sum_{k < d} \operatorname{sharpTerm}(a, B_n, k) = 1 + r_n`.
+* {forward}`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`: the
+  operator identity above, for every $`B` and $`r` satisfying the symbol identity, such as the
+  truncated right parametrix.
+* {forward}`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_ofSpatial_comp_le`: the decay of the
   remainder operators in the spectral parameter.
-* `TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`: the right
-  parametrix with a cutoff on the input, with a remainder of order `-N` bounded uniformly in `z`.
-* `TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_le_and_eq_add_of_sum_sharpTerm_eq`: its
-  remainder operators are bounded `H^s → H^{s + N}` uniformly in `z`.
+* {forward}`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`: the
+  right parametrix with a cutoff on the input, with a remainder of order $`-N` bounded uniformly in
+  $`z`.
+* {forward}`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_le_and_eq_add_of_sum_sharpTerm_eq`:
+  its remainder operators are bounded $`H^s \to H^{s + N}` uniformly in $`z`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9 and §11.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9 and §11.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -132,11 +145,12 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddComm
 /-! ### The remainder of the truncated right parametrix -/
 
 variable (a) in
-/-- The remainder of the truncated right parametrix of a symbol `a` elliptic with parameter and
-polynomial of degree less than `d` in the frequency: the sum of the composition terms
-`sharpTerm a bⱼ k` with `j < N` and `N ≤ j + k < N + d`, a parameter-dependent symbol of order
-`-N`. The terms with `k ≥ d` vanish, so these are all the terms with `j + k ≥ N`
-(`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`). -/
+/-- The remainder of the truncated right parametrix of a symbol {lean}`a` elliptic with parameter
+and polynomial of degree less than {lean}`d` in the frequency: the sum of the composition terms
+$`\operatorname{sharpTerm}(a, b_j, k)` with $`j < N` and $`N \le j + k < N + d`, a
+parameter-dependent symbol of order $`-N`. The terms with $`k \ge d` vanish, so these are all the
+terms with $`j + k \ge N`
+({forward}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`). -/
 noncomputable def rightParametrixRemainder (ha : a.IsElliptic) (d N : ℕ) :
     ParameterSymbol n Λ W W (-N) :=
   ∑ j ∈ range N, ∑ i ∈ range d, inclusion (sharpTerm_inverseTerms_order_le N j i)
@@ -148,10 +162,11 @@ theorem coefficient_rightParametrixRemainder (ha : a.IsElliptic) (d N : ℕ) :
       (a.sharpTerm (a.rightInverseTerms ha j) (N - j + i)).coefficient := by
   simp [rightParametrixRemainder, coefficient_sum]
 
-/-- **The truncated right parametrix.** Let `a` be elliptic with parameter and polynomial of
-degree less than `d` in the frequency, and `N ≥ 1`. Then the composition terms of `a` with the sum
-`Bₙ = ∑_{j < N} bⱼ` of the first `N` terms of its formal right parametrix add up to the identity
-plus the remainder `rₙ` of order `-N`: `∑_{k < d} sharpTerm a Bₙ k = 1 + rₙ`. -/
+/-- *The truncated right parametrix.* Let {lean}`a` be elliptic with parameter and polynomial of
+degree less than {lean}`d` in the frequency, and $`N \ge 1`. Then the composition terms of {lean}`a`
+with the sum $`B_n = \sum_{j < N} b_j` of the first {lean}`N` terms of its formal right parametrix
+add up to the identity plus the remainder $`r_n` of order $`-N`:
+$`\sum_{k < d} \operatorname{sharpTerm}(a, B_n, k) = 1 + r_n`. -/
 theorem sum_coefficient_sharpTerm_rightParametrix (ha : a.IsElliptic) {d N : ℕ} (hN : N ≠ 0)
     (hd : ∀ x, ∀ z ∈ Λ, ∀ w : List (Fin n), w.length = d →
       coordinateDeriv w (fun η => a.coefficient ((x, η), z)) = 0)
@@ -178,25 +193,26 @@ theorem sum_coefficient_sharpTerm_rightParametrix (ha : a.IsElliptic) {d N : ℕ
 
 /-! ### The operator identity and the decay of the remainder -/
 
-/-- **The operator identity of a right parametrix with parameter.** Let `a` be a symbol
-polynomial of degree less than `d` in the frequency, such as the symbol of `A - z` for a
-differential operator `A` of order `2`, and let `B` and `r` be parameter-dependent symbols such that
-the composition terms of `a` with `B` add up to the identity plus `r`:
-`∑_{k < d} sharpTerm a B k = 1 + r` at every spectral parameter of `Λ`. Let `ψ`, `ψ₁` be smooth
-real functions of the position, `ψ₁` compactly supported and equal to `1` near the support of `ψ`.
-Then for every spectral parameter `z ∈ Λ` and every Schwartz function `u`, with
-`w = ψ₁ · Op(B(z)) u`,
+/-- *The operator identity of a right parametrix with parameter.* Let {lean}`a` be a symbol
+polynomial of degree less than {lean}`d` in the frequency, such as the symbol of $`A - z` for a
+differential operator $`A` of order $`2`, and let {lean}`B` and {lean}`r` be parameter-dependent
+symbols such that the composition terms of {lean}`a` with {lean}`B` add up to the identity plus
+{lean}`r`: $`\sum_{k < d} \operatorname{sharpTerm}(a, B, k) = 1 + r` at every spectral parameter of
+{lean}`Λ`. Let {lean}`ψ`, {lean}`ψ₁` be smooth real functions of the position, {lean}`ψ₁` compactly
+supported and equal to $`1` near the support of {lean}`ψ`. Then for every spectral parameter
+$`z \in \Lambda` and every Schwartz function {lean}`u`, with
+$`w = \psi_1 \cdot \operatorname{Op}(B(z)) u`,
 
-`ψ · Op(a(z)) w = ψ · u + Op(ψ r(z)) u`.
+$`\psi \cdot \operatorname{Op}(a(z)) w = \psi \cdot u + \operatorname{Op}(\psi r(z)) u`.
 
 The truncated right parametrix of a symbol elliptic with parameter is an example, by
-`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`; its remainder operators have
-norms decaying like `‖z‖ ^ (-N / 2)` when `ψ` has compact support
-(`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_ofSpatial_comp_le`). So are the
+{name}`TauCeti.ParameterSymbol.sum_coefficient_sharpTerm_rightParametrix`; its remainder operators
+have norms decaying like $`\|z\|^{-N / 2}` when {lean}`ψ` has compact support
+({forward}`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_ofSpatial_comp_le`). So are the
 truncations of Seeley's resolvent parametrix of an operator of Laplace type, at every spectral
-parameter near the closed negative real axis, including `z = 0`
-(`exists_smul_quantizeSchwartzValue_expansionRightParametrix_cutoffExpansion_eq_add` in the
-namespace `TauCeti.ParameterSymbol`). -/
+parameter near the closed negative real axis, including $`z = 0`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.SeeleyParametrix")}`TauCeti.ParameterSymbol.exists_smul_quantizeSchwartzValue_expansionRightParametrix_cutoffExpansion_eq_add`
+in the namespace {name}`TauCeti.ParameterSymbol`). -/
 theorem smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq [CompleteSpace W] {d : ℕ}
     (hd : ∀ x, ∀ z ∈ Λ, ∀ w : List (Fin n), w.length = d →
       coordinateDeriv w (fun η => a.coefficient ((x, η), z)) = 0)
@@ -266,7 +282,7 @@ section OutputSupport
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- A symbol `ψ(x) B(x, ξ, z)` vanishes at the positions outside the support of `ψ`. -/
+/-- A symbol $`\psi(x) B(x, \xi, z)` vanishes at the positions outside the support of {lean}`ψ`. -/
 theorem coefficient_ofSpatial_smul_id_comp_eq_zero_of_notMem_tsupport
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (B : ParameterSymbol n Λ V W m)
     {x : CoordinateSpace n} (hx : x ∉ tsupport ψ) (ξ : CoordinateSpace n) (z : ℂ) :
@@ -277,7 +293,8 @@ theorem coefficient_ofSpatial_smul_id_comp_eq_zero_of_notMem_tsupport
       zero_smul, ContinuousLinearMap.zero_comp]
   · rw [coefficient_comp, B.coefficient_of_notMem ((x, ξ), z) hz, ContinuousLinearMap.comp_zero]
 
-/-- The quantization of a symbol `ψ(x) B(x, ξ, z)` vanishes outside the support of `ψ`. -/
+/-- The quantization of a symbol $`\psi(x) B(x, \xi, z)` vanishes outside the support of {lean}`ψ`.
+-/
 theorem quantizeSchwartzValue_toSymbol_ofSpatial_comp_eq_zero {ψ : CoordinateSpace n → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (B : ParameterSymbol n Λ V W m) (z : ℂ) (f : 𝓢(CoordinateSpace n, V))
     {x : CoordinateSpace n} (hx : x ∉ tsupport ψ) :
@@ -287,8 +304,8 @@ theorem quantizeSchwartzValue_toSymbol_ofSpatial_comp_eq_zero {ψ : CoordinateSp
   rw [Pi.zero_apply, coefficient_toSymbol]
   exact coefficient_ofSpatial_smul_id_comp_eq_zero_of_notMem_tsupport hψ B hx ξ z
 
-/-- The output `ψ · Op(B(z)) f` of a cut-off parameter symbol `ψ · B` is supported in the support
-of `ψ`. -/
+/-- The output $`\psi \cdot \operatorname{Op}(B(z)) f` of a cut-off parameter symbol $`\psi \cdot B`
+is supported in the support of {lean}`ψ`. -/
 theorem tsupport_subset_of_eq_quantizeSchwartzValue_ofSpatial_comp {ψ : CoordinateSpace n → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (B : ParameterSymbol n Λ V W m) (z : ℂ) {f : 𝓢(CoordinateSpace n, V)}
     {w : 𝓢(CoordinateSpace n, W)}
@@ -308,7 +325,7 @@ section InputCutoff
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {a : ParameterSymbol n Λ V W m}
 
-/-- Multiplication by the input cutoff `φ`, as a parameter-dependent symbol of order `0`. -/
+/-- Multiplication by the input cutoff {lean}`φ`, as a parameter-dependent symbol of order $`0`. -/
 private noncomputable def parameterInputCutoff {φ : CoordinateSpace n → ℝ}
     (hφ : ContDiff ℝ ∞ φ) : ParameterSymbol n Λ W W 0 :=
   ofSpatial (fun x => φ x • ContinuousLinearMap.id ℂ W) (hφ.smul contDiff_const)
@@ -319,9 +336,10 @@ private theorem toSymbol_parameterInputCutoff {φ : CoordinateSpace n → ℝ} (
   (toSymbol_ofSpatial _ _ hz).trans <| Symbol.ext <| funext fun p => by
     rw [Symbol.coefficient_ofSpatial, Symbol.coefficient_cutoff]
 
-/-- The composition `a # (ψ B)` of `a` with a symbol `B` of order `-m` cut off by `ψ`, as the
-sum of its first `d` composition terms: a parameter-dependent symbol of order `0`. When `a` is
-polynomial of degree less than `d` in the frequency, it is the full composition symbol. -/
+/-- The composition $`a \# (\psi B)` of {lean}`a` with a symbol {lean}`B` of order $`-m` cut off by
+{lean}`ψ`, as the sum of its first {lean}`d` composition terms: a parameter-dependent symbol of
+order $`0`. When {lean}`a` is polynomial of degree less than {lean}`d` in the frequency, it is the
+full composition symbol. -/
 private noncomputable def sharpCutoff (a : ParameterSymbol n Λ V W m) (d : ℕ)
     (B : ParameterSymbol n Λ W V (-m)) {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) :
     ParameterSymbol n Λ W W 0 :=
@@ -336,7 +354,7 @@ private theorem coefficient_sharpCutoff (d : ℕ) (B : ParameterSymbol n Λ W V 
         (hψ.smul contDiff_const)).comp B) k).coefficient p := by
   simp [sharpCutoff, coefficient_sum, Finset.sum_apply]
 
-/-- Where `ψ = 1` near the position, the cut-off composition is the identity plus `r`. -/
+/-- Where $`\psi = 1` near the position, the cut-off composition is the identity plus {lean}`r`. -/
 private theorem coefficient_sharpCutoff_of_eventually_eq_one {d : ℕ}
     {B : ParameterSymbol n Λ W V (-m)} {ν : ℝ} {r : ParameterSymbol n Λ W W ν}
     (hBr : ∀ (x ξ : CoordinateSpace n) {z : ℂ}, z ∈ Λ →
@@ -353,7 +371,7 @@ private theorem coefficient_sharpCutoff_of_eventually_eq_one {d : ℕ}
   filter_upwards [hy] with y' hy' η'
   simp [hz, hy']
 
-/-- Outside the support of `ψ`, the cut-off composition vanishes. -/
+/-- Outside the support of {lean}`ψ`, the cut-off composition vanishes. -/
 private theorem coefficient_sharpCutoff_of_notMem (d : ℕ) (B : ParameterSymbol n Λ W V (-m))
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) {x : CoordinateSpace n}
     (hx : x ∉ tsupport ψ) (ξ : CoordinateSpace n) (z : ℂ) :
@@ -370,8 +388,9 @@ private theorem coefficient_sharpCutoff_of_notMem (d : ℕ) (B : ParameterSymbol
 variable [CompleteSpace W]
 
 /-- The remainder of a right parametrix with a cutoff on the input: the terms
-`sharpTerm r(z) φ k`, `k < N`, together with the remainder `R_N(a # (ψ B), φ)` of the
-expansion of the composition with the input cutoff, a symbol of order `-N`. -/
+$`\operatorname{sharpTerm}(r(z), \varphi, k)`, $`k < N`, together with the remainder
+$`R_N(a \# (\psi B), \varphi)` of the expansion of the composition with the input cutoff, a symbol
+of order $`-N`. -/
 private noncomputable def cutoffRemainder (a : ParameterSymbol n Λ V W m) (d N : ℕ)
     (B : ParameterSymbol n Λ W V (-m)) (r : ParameterSymbol n Λ W W (-N))
     {φ ψ : CoordinateSpace n → ℝ} (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ)
@@ -383,8 +402,8 @@ private noncomputable def cutoffRemainder (a : ParameterSymbol n Λ V W m) (d N 
       (((sharpCutoff a d B hψ).toSymbol z).sharpRemainder (Symbol.cutoff W hφ)
         (Symbol.hasCompactSpatialSupport_cutoff hφ hφc) N)
 
-/-- **The symbol identity behind the input cutoff.** At every spectral parameter `z ∈ Λ`, the
-composition of `a # (ψ B)` with the input cutoff `φ` is `φ` plus the remainder. -/
+/-- *The symbol identity behind the input cutoff.* At every spectral parameter $`z \in \Lambda`, the
+composition of $`a \# (\psi B)` with the input cutoff {lean}`φ` is {lean}`φ` plus the remainder. -/
 private theorem coefficient_sharp_eq_add_cutoffRemainder {d N : ℕ} (hN : N ≠ 0)
     {B : ParameterSymbol n Λ W V (-m)} {r : ParameterSymbol n Λ W W (-N)}
     (hBr : ∀ (x ξ : CoordinateSpace n) {z : ℂ}, z ∈ Λ →
@@ -460,22 +479,24 @@ private theorem bddAbove_seminorm_cutoffRemainder (d N : ℕ) (B : ParameterSymb
   exact (Finset.le_sum_of_subadditive _ (map_zero _).le (map_add_le_add _) _ _).trans
     (Finset.sum_le_sum fun k _ => hC k ⟨z, rfl⟩)
 
-/-- **The operator identity of a right parametrix with parameter, with a cutoff on the input.**
-Let `a` be a symbol of order `m` polynomial of degree less than `d` in the frequency, such as the
-symbol of `A - z` for a differential operator `A` of order `2`, and `N ≥ 1`. Let `B` be a
-parameter-dependent symbol of order `-m` and `r` one of order `-N` such that the composition terms
-of `a` with `B` add up to the identity plus `r`: `∑_{k < d} sharpTerm a B k = 1 + r` at every
-spectral parameter of `Λ`. Let `φ` and `ψ` be compactly supported smooth real functions of the
-position, with `ψ = 1` near the support of `φ`. Then there are symbols `T(z)` of order `-N`,
-vanishing at the positions outside the support of `ψ`, with every seminorm bounded uniformly in
-`z ∈ Λ`, such that for every spectral parameter `z ∈ Λ` and every Schwartz function `u`, with
-`v = φ · u` and `w = ψ · Op(B(z)) v`,
+/-- *The operator identity of a right parametrix with parameter, with a cutoff on the input.* Let
+{lean}`a` be a symbol of order {lean}`m` polynomial of degree less than {lean}`d` in the frequency,
+such as the symbol of $`A - z` for a differential operator $`A` of order $`2`, and $`N \ge 1`. Let
+{lean}`B` be a parameter-dependent symbol of order $`-m` and {lean}`r` one of order $`-N` such that
+the composition terms of {lean}`a` with {lean}`B` add up to the identity plus {lean}`r`:
+$`\sum_{k < d} \operatorname{sharpTerm}(a, B, k) = 1 + r` at every spectral parameter of {lean}`Λ`.
+Let {lean}`φ` and {lean}`ψ` be compactly supported smooth real functions of the position, with
+$`\psi = 1` near the support of {lean}`φ`. Then there are symbols $`T(z)` of order $`-N`, vanishing
+at the positions outside the support of {lean}`ψ`, with every seminorm bounded uniformly in
+$`z \in \Lambda`, such that for every spectral parameter $`z \in \Lambda` and every Schwartz
+function $`u`, with $`v = \varphi \cdot u` and $`w = \psi \cdot \operatorname{Op}(B(z)) v`,
 
-`Op(a(z)) w = v + Op(T(z)) u`.
+$`\operatorname{Op}(a(z)) w = v + \operatorname{Op}(T(z)) u`.
 
-Unlike `TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`, no cutoff
-multiplies the output, so this form can be summed over a finite family of cutoffs `φᵢ`, as
-needed to patch the local parametrices `u ↦ ψᵢ · Op(B(z)) (φᵢ · u)` over a finite chart atlas. -/
+Unlike {name}`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`, no
+cutoff multiplies the output, so this form can be summed over a finite family of cutoffs
+$`\varphi_i`, as needed to patch the local parametrices
+$`u \mapsto \psi_i \cdot \operatorname{Op}(B(z)) (\varphi_i \cdot u)` over a finite chart atlas. -/
 theorem exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq [CompleteSpace V] {d N : ℕ}
     (hN : N ≠ 0)
     (hd : ∀ x, ∀ z ∈ Λ, ∀ w : List (Fin n), w.length = d →
@@ -552,11 +573,12 @@ section Sobolev
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **Decay of the remainder in the spectral parameter.** For a compactly supported smooth `ψ`
-and a parameter-dependent symbol `r` of order `-N`, such as the remainder of a truncated right
-parametrix (`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`), the
-operators `Op(ψ r(z)) : H^s → H^s` have norms at most `C (1 + ‖z‖ ^ (1 / 2)) ^ (-N)`, uniformly in
-`z ∈ Λ`. -/
+/-- *Decay of the remainder in the spectral parameter.* For a compactly supported smooth {lean}`ψ`
+and a parameter-dependent symbol {lean}`r` of order $`-N`, such as the remainder of a truncated
+right parametrix
+({name}`TauCeti.ParameterSymbol.smul_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`), the
+operators $`\operatorname{Op}(\psi r(z)) : H^s \to H^s` have norms at most
+$`C (1 + \|z\|^{1 / 2})^{-N}`, uniformly in $`z \in \Lambda`. -/
 theorem exists_norm_quantizeSobolev_ofSpatial_comp_le {N : ℕ} (r : ParameterSymbol n Λ W W (-N))
     {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (s : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ Λ,
@@ -571,12 +593,13 @@ theorem exists_norm_quantizeSobolev_ofSpatial_comp_le {N : ℕ} (r : ParameterSy
   refine ⟨C, hC, fun z hz hc => ?_⟩
   simpa using hbound z hz
 
-/-- **The operator identity of a right parametrix with a cutoff on the input, on Sobolev
-spaces.** In the operator identity `Op(a(z)) (ψ · Op(B(z)) (φ · u)) = φ · u + Op(T(z)) u` of
-`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`, the remainder
-symbols `T(z)`, which vanish outside the support of `ψ` and have seminorms bounded uniformly in
-`z ∈ Λ`, also give operators `Op(T(z)) : H^s → H^{s + N}` bounded uniformly in `z ∈ Λ`, for
-every `s`. -/
+/-- *The operator identity of a right parametrix with a cutoff on the input, on Sobolev spaces.* In
+the operator identity
+$`\operatorname{Op}(a(z)) (\psi \cdot \operatorname{Op}(B(z)) (\varphi \cdot u)) = \varphi \cdot u + \operatorname{Op}(T(z)) u`
+of {name}`TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_eq_add_of_sum_sharpTerm_eq`, the
+remainder symbols $`T(z)`, which vanish outside the support of {lean}`ψ` and have seminorms bounded
+uniformly in $`z \in \Lambda`, also give operators $`\operatorname{Op}(T(z)) : H^s \to H^{s + N}`
+bounded uniformly in $`z \in \Lambda`, for every $`s`. -/
 theorem exists_norm_quantizeSobolev_le_and_eq_add_of_sum_sharpTerm_eq
     {a : ParameterSymbol n Λ V W m} {d N : ℕ} (hN : N ≠ 0)
     (hd : ∀ x, ∀ z ∈ Λ, ∀ w : List (Fin n), w.length = d →

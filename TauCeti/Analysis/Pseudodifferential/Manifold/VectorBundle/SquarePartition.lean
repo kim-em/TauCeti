@@ -8,90 +8,97 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Commutator
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PatchedQuantization
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric quantization between bundles over a square partition of unity
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m`. Take finitely many charts `eᵢ` whose sources lie in the
-base sets of trivializations `tᵢ` of `E` and `t'ᵢ` of `F`, and cutoffs `ρᵢ` in them whose squares,
-read on `M`, add up to `1`. Let `aᵢ` be the symbol of the chart compression of `P` by `ρᵢ` and `ρᵢ`,
-the chart symbol of `ρᵢ P ρᵢ`. The **symmetric patched quantization** `∑ᵢ Op_{eᵢ}(aᵢ)`, localized
-by cutoffs `φᵢ` and `ψᵢ` equal to `1` on the support of `ρᵢ`
-(`OpenPartialHomeomorph.sectionChartQuantization`), is `∑ᵢ ρᵢ P ρᵢ`
-(`OpenPartialHomeomorph.sectionChartQuantization_eq_smul_comp_comp_smul`), and therefore differs
-from `P` by an operator of order `m - 2`
-(`TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`),
-because `∑ᵢ ρᵢ P ρᵢ - P = -½ ∑ᵢ [[P, ρᵢ], ρᵢ]`
-(`TauCeti.sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`). Consequently
-it differs from the ordinary patched quantization over a partition of unity, which is `P` modulo
-order `-∞`
-(`TauCeti.sub_sum_sectionChartQuantization_mem_sectionSmoothingPseudodifferentialOperators`), by
-an operator of order `m - 2`
-(`TauCeti.sum_sectionChartQuantization_sub_sum_mem_sectionClassicalPseudodifferentialOperators`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`, and let $`P : \Gamma(E) \to \Gamma(F)` be a
+classical pseudodifferential operator of order $`m`. Take finitely many charts $`e_i` whose sources
+lie in the base sets of trivializations $`t_i` of $`E` and $`t'_i` of $`F`, and cutoffs $`\rho_i` in
+them whose squares, read on $`M`, add up to $`1`. Let $`a_i` be the symbol of the chart compression
+of $`P` by $`\rho_i` and $`\rho_i`, the chart symbol of $`\rho_i P \rho_i`. The *symmetric patched
+quantization* $`\sum_i \operatorname{Op}_{e_i}(a_i)`, localized by cutoffs $`\varphi_i` and
+$`\psi_i` equal to $`1` on the support of $`\rho_i`
+({name}`OpenPartialHomeomorph.sectionChartQuantization`), is $`\sum_i \rho_i P \rho_i`
+({name}`OpenPartialHomeomorph.sectionChartQuantization_eq_smul_comp_comp_smul`), and therefore
+differs from $`P` by an operator of order $`m - 2`
+({forward}`TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`),
+because $`\sum_i \rho_i P \rho_i - P = -\tfrac{1}{2} \sum_i [[P, \rho_i], \rho_i]`
+({name}`TauCeti.sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`).
+Consequently it differs from the ordinary patched quantization over a partition of unity, which is
+$`P` modulo order $`-\infty`
+({name}`TauCeti.sub_sum_sectionChartQuantization_mem_sectionSmoothingPseudodifferentialOperators`),
+by an operator of order $`m - 2`
+({forward}`TauCeti.sum_sectionChartQuantization_sub_sum_mem_sectionClassicalPseudodifferentialOperators`).
 
-The difference does not have order `-∞` in general. Already for scalar operators on `ℝ`, with
-`D = -i ∂`, square partitions give `∑ᵢ χᵢ D² χᵢ = D² + ∑ᵢ (χᵢ')²`.
+The difference does not have order $`-\infty` in general. Already for scalar operators on
+$`\mathbb{R}`, with $`D = -i \partial`, square partitions give
+$`\sum_i \chi_i D^2 \chi_i = D^2 + \sum_i (\chi_i')^2`.
 
-The same holds for locally finite square partitions on a noncompact manifold. If the
-complex-valued smooth functions `gᵢ` have compact supports forming a locally finite family and
-`∑ᵢ gᵢ² = 1`, the locally finite sum `∑ᵢ gᵢ P gᵢ` differs from `P` by an operator of order `m - 2`
-(`TauCeti.locallyFiniteSum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`).
-Membership in the class is local. Near a compact set `K`, the sum `θ` of the `gᵢ²` whose
-supports meet `K` is `1` on `K` and supported in a compact set `L`. On a neighbourhood of `L` only
-the finitely many `gᵢ` whose supports meet `L` are nonzero, so their squares add up to `h = 1`
-there. Over these finitely many indices the double commutator identity reads
-`∑ᵢ [[P, gᵢ], gᵢ] = P h + h P - 2 ∑ᵢ gᵢ P gᵢ`
-(`TauCeti.sum_smulCommutator_smulCommutator_eq_add_sub`). Cut off by `θ`, the term `h P - P`
-vanishes, and `P h - P` becomes `θ P (h - 1)` with `h - 1` vanishing near the support of `θ`, of
-order `-∞` by pseudolocality. Read in charts,
-the symmetric patched quantization `∑ᵢ Op_{eᵢ}(aᵢ)` (`TauCeti.sectionPatchedQuantization`) over a
-locally finite square partition is `P` modulo order `m - 2`
-(`TauCeti.sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`), and
-hence differs by order `m - 2` from the ordinary patched quantization, which is `P` modulo order
-`-∞` (`TauCeti.sub_sectionPatchedQuantization_mem_sectionSmoothingPseudodifferentialOperators`).
+The same holds for locally finite square partitions on a noncompact manifold. If the complex-valued
+smooth functions $`g_i` have compact supports forming a locally finite family and
+$`\sum_i g_i^2 = 1`, the locally finite sum $`\sum_i g_i P g_i` differs from $`P` by an operator of
+order $`m - 2`
+({forward}`TauCeti.locallyFiniteSum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`).
+Membership in the class is local. Near a compact set $`K`, the sum $`\theta` of the $`g_i^2` whose
+supports meet $`K` is $`1` on $`K` and supported in a compact set $`L`. On a neighbourhood of $`L`
+only the finitely many $`g_i` whose supports meet $`L` are nonzero, so their squares add up to
+$`h = 1` there. Over these finitely many indices the double commutator identity reads
+$`\sum_i [[P, g_i], g_i] = P h + h P - 2 \sum_i g_i P g_i`
+({name}`TauCeti.sum_smulCommutator_smulCommutator_eq_add_sub`). Cut off by $`\theta`, the term
+$`h P - P` vanishes, and $`P h - P` becomes $`\theta P (h - 1)` with $`h - 1` vanishing near the
+support of $`\theta`, of order $`-\infty` by pseudolocality. Read in charts, the symmetric patched
+quantization $`\sum_i \operatorname{Op}_{e_i}(a_i)` ({name}`TauCeti.sectionPatchedQuantization`)
+over a locally finite square partition is $`P` modulo order $`m - 2`
+({forward}`TauCeti.sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`),
+and hence differs by order $`m - 2` from the ordinary patched quantization, which is $`P` modulo
+order $`-\infty`
+({name}`TauCeti.sub_sectionPatchedQuantization_mem_sectionSmoothingPseudodifferentialOperators`).
 
 On a compact manifold such data exist once and for all
-(`TauCeti.exists_sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`):
+({forward}`TauCeti.exists_sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`):
 there are finitely many charts, each with its source inside the base sets of the preferred
-trivializations of `E` and `F` at a point, and cutoffs in them, such that every classical
-pseudodifferential operator `P` of every order `m` is a sum of chart quantizations of classical
-symbols of order `m` modulo order `m - 2`, the symbols being those of the symmetric compressions
-`ρᵢ P ρᵢ`. The square partition is supplied by `TauCeti.exists_sum_sq_complexCutoffPullback_eq_one`.
-On a σ-compact manifold the same holds with infinitely many charts and the symmetric patched
-quantization
-(`TauCeti.exists_sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`),
+trivializations of $`E` and $`F` at a point, and cutoffs in them, such that every classical
+pseudodifferential operator $`P` of every order $`m` is a sum of chart quantizations of classical
+symbols of order $`m` modulo order $`m - 2`, the symbols being those of the symmetric compressions
+$`\rho_i P \rho_i`. The square partition is supplied by
+{name}`TauCeti.exists_sum_sq_complexCutoffPullback_eq_one`. On a σ-compact manifold the same holds
+with infinitely many charts and the symmetric patched quantization
+({forward}`TauCeti.exists_sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`),
 the square partition being supplied by
-`TauCeti.exists_locallyFinite_finsum_sq_cutoffPullback_eq_one_of_mem_source`.
+{name}`TauCeti.exists_locallyFinite_finsum_sq_cutoffPullback_eq_one_of_mem_source`.
 
 These are the bundle versions of the scalar
-`TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators` and
-`sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators`
-(`Manifold/Commutator.lean`).
+{name}`TauCeti.sum_chartQuantization_sub_mem_classicalPseudodifferentialOperators` and
+{name (full := TauCeti.sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators)}`sum_chartQuantization_sub_sum_chartQuantization_mem_classicalPseudodifferentialOperators`
+({module}`TauCeti.Analysis.Pseudodifferential.Manifold.Commutator`).
 
 ## Main results
 
-* `TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`: the
-  symmetric patched quantization over a square partition of unity is `P` modulo order `m - 2`.
-* `TauCeti.sum_sectionChartQuantization_sub_sum_mem_sectionClassicalPseudodifferentialOperators`:
-  it differs from the ordinary patched quantization over a partition of unity by order `m - 2`.
-* `TauCeti.exists_sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`:
+* {forward}`TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`:
+  the symmetric patched quantization over a square partition of unity is $`P` modulo order $`m - 2`.
+* {forward}`TauCeti.sum_sectionChartQuantization_sub_sum_mem_sectionClassicalPseudodifferentialOperators`:
+  it differs from the ordinary patched quantization over a partition of unity by order $`m - 2`.
+* {forward}`TauCeti.exists_sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`:
   on a compact manifold, fixed charts and square cutoffs exhibit every classical pseudodifferential
-  operator between the bundles as a symmetric patched quantization modulo order `m - 2`.
-* `TauCeti.locallyFiniteSum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`:
-  `∑ᵢ gᵢ P gᵢ` over a locally finite square partition of unity is `P` modulo order `m - 2`.
-* `TauCeti.sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`: so is
-  the symmetric patched quantization over a locally finite square partition in charts.
-* `TauCeti.exists_sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`:
+  operator between the bundles as a symmetric patched quantization modulo order $`m - 2`.
+* {forward}`TauCeti.locallyFiniteSum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`:
+  $`\sum_i g_i P g_i` over a locally finite square partition of unity is $`P` modulo order $`m - 2`.
+* {forward}`TauCeti.sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`:
+  so is the symmetric patched quantization over a locally finite square partition in charts.
+* {forward}`TauCeti.exists_sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`:
   on a σ-compact manifold, fixed charts and locally finite square cutoffs exhibit every classical
   pseudodifferential operator between the bundles as a symmetric patched quantization modulo order
-  `m - 2`.
+  $`m - 2`.
 
 ## References
 
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -129,14 +136,16 @@ variable {ι : Type*} {s : Finset ι} {e : ι → OpenPartialHomeomorph M (Coord
   (hE : ∀ i, (e i).source ⊆ (t i).baseSet) (hF : ∀ i, (e i).source ⊆ (t' i).baseSet)
   {ρ φ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)} {a : ι → ClassicalSymbol n V W m}
 
-/-- **Symmetric quantization between bundles over a square partition of unity.** Let `P` be a
-classical pseudodifferential operator of order `m` from the sections of `E` to those of `F`. For
-finitely many charts `eᵢ` whose sources lie in the base sets of trivializations `tᵢ` of `E` and
-`t'ᵢ` of `F`, let `ρᵢ` be cutoffs whose squares, read on `M`, add up to `1`, and `aᵢ` the symbol of
-the chart compression `u ↦ ρᵢ · t'ᵢ (P (tᵢ⁻¹ ((ρᵢ u) ∘ eᵢ))) ∘ eᵢ⁻¹` of `P`. If `φᵢ` and `ψᵢ` are
-cutoffs equal to `1` on the supports of the `ρᵢ`, the symmetric patched operator `∑ᵢ Op_{eᵢ}(aᵢ)`,
-localized by `φᵢ` on the left and `ψᵢ` on the right, is `∑ᵢ ρᵢ P ρᵢ`, and it differs from `P` by an
-operator of order `m - 2`. -/
+/-- *Symmetric quantization between bundles over a square partition of unity.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m` from the sections of {lean}`E` to those of
+{lean}`F`. For finitely many charts $`e_i` whose sources lie in the base sets of trivializations
+$`t_i` of {lean}`E` and $`t'_i` of {lean}`F`, let $`\rho_i` be cutoffs whose squares, read on
+{lean}`M`, add up to $`1`, and $`a_i` the symbol of the chart compression
+$`u \mapsto \rho_i \cdot t'_i (P (t_i^{-1} ((\rho_i u) \circ e_i))) \circ e_i^{-1}` of {lean}`P`. If
+$`\varphi_i` and $`\psi_i` are cutoffs equal to $`1` on the supports of the $`\rho_i`, the symmetric
+patched operator $`\sum_i \operatorname{Op}_{e_i}(a_i)`, localized by $`\varphi_i` on the left and
+$`\psi_i` on the right, is $`\sum_i \rho_i P \rho_i`, and it differs from {lean}`P` by an operator
+of order $`m - 2`. -/
 theorem sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hρ : ∑ i ∈ s, (e i).complexCutoffPullback (he i) (ρ i) 1 ^ 2 = 1)
@@ -155,12 +164,13 @@ theorem sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialO
       (ha i hi) (hφ i hi) (hψ i hi)]
   exact sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators hP hρ
 
-/-- **The symmetric and the ordinary patched quantizations between bundles differ by order
-`m - 2`.** The symmetric quantization of `P` over a square partition of unity
-(`TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`) and
-the ordinary quantization over a partition of unity
-(`TauCeti.sub_sum_sectionChartQuantization_mem_sectionSmoothingPseudodifferentialOperators`), over
-possibly different charts, trivializations and cutoffs, differ by an operator of order `m - 2`. -/
+/-- *The symmetric and the ordinary patched quantizations between bundles differ by order $`m - 2`.*
+The symmetric quantization of {lean}`P` over a square partition of unity
+({name}`TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`)
+and the ordinary quantization over a partition of unity
+({name}`TauCeti.sub_sum_sectionChartQuantization_mem_sectionSmoothingPseudodifferentialOperators`),
+over possibly different charts, trivializations and cutoffs, differ by an operator of order
+$`m - 2`. -/
 theorem sum_sectionChartQuantization_sub_sum_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hρ : ∑ i ∈ s, (e i).complexCutoffPullback (he i) (ρ i) 1 ^ 2 = 1)
@@ -203,11 +213,12 @@ theorem sum_sectionChartQuantization_sub_sum_mem_sectionClassicalPseudodifferent
 end Symmetric
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **Square partitions near the support of a cutoff.** Let `P` be a classical pseudodifferential
-operator of order `m` between bundles, and let `θ` and `gᵢ` be complex-valued smooth functions,
-finitely many, such that the `gᵢ²` add up to `1` near the support of `θ`. Then
-`s ↦ θ (∑ᵢ gᵢ P (gᵢ s) - P s)` has order `m - 2`. For `θ = 1` this is
-`TauCeti.sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`. -/
+/-- *Square partitions near the support of a cutoff.* Let {lean}`P` be a classical
+pseudodifferential operator of order {lean}`m` between bundles, and let {lean}`θ` and $`g_i` be
+complex-valued smooth functions, finitely many, such that the $`g_i^2` add up to $`1` near the
+support of {lean}`θ`. Then $`s \mapsto \theta (\sum_i g_i P(g_i s) - P(s))` has order $`m - 2`. For
+$`\theta = 1` this is
+{name}`TauCeti.sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`. -/
 theorem smul_sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {ι : Type*} (s : Finset ι)
     (g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
@@ -252,10 +263,10 @@ variable {ι : Type*} {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(
   {hQ : ∀ s, LocallyFinite fun i ↦ {x | (g i • (P ∘ₗ (g i • LinearMap.id))) s x ≠ 0}}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **Symmetric localizations by locally finite families.** If `P` is a classical
-pseudodifferential operator of order `m` between bundles and the complex-valued smooth functions
-`gᵢ` have compact supports forming a locally finite family, the locally finite sum
-`s ↦ ∑ᵢ gᵢ P (gᵢ s)` is a classical pseudodifferential operator of order `m`. -/
+/-- *Symmetric localizations by locally finite families.* If {lean}`P` is a classical
+pseudodifferential operator of order {lean}`m` between bundles and the complex-valued smooth
+functions $`g_i` have compact supports forming a locally finite family, the locally finite sum
+$`s \mapsto \sum_i g_i P(g_i s)` is a classical pseudodifferential operator of order {lean}`m`. -/
 theorem locallyFiniteSum_smul_comp_smul_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hg : LocallyFinite fun i ↦ tsupport (g i)) (hgc : ∀ i, HasCompactSupport (g i)) :
@@ -275,12 +286,12 @@ theorem locallyFiniteSum_smul_comp_smul_mem_sectionClassicalPseudodifferentialOp
   simp [h0]
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **Locally finite square partitions reproduce an operator modulo order `m - 2`.** Let `P` be a
-classical pseudodifferential operator of order `m` between bundles, and let `gᵢ` be complex-valued
-smooth functions with compact supports forming a locally finite family, with `∑ᵢ gᵢ² = 1`. Then the
-locally finite sum `s ↦ ∑ᵢ gᵢ P (gᵢ s)` differs from `P` by an operator of order `m - 2`. This is
-the locally finite counterpart of
-`TauCeti.sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`. -/
+/-- *Locally finite square partitions reproduce an operator modulo order $`m - 2`.* Let {lean}`P` be
+a classical pseudodifferential operator of order {lean}`m` between bundles, and let $`g_i` be
+complex-valued smooth functions with compact supports forming a locally finite family, with
+$`\sum_i g_i^2 = 1`. Then the locally finite sum $`s \mapsto \sum_i g_i P(g_i s)` differs from
+{lean}`P` by an operator of order $`m - 2`. This is the locally finite counterpart of
+{name}`TauCeti.sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`. -/
 theorem locallyFiniteSum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hg : LocallyFinite fun i ↦ tsupport (g i)) (hgc : ∀ i, HasCompactSupport (g i))
@@ -349,18 +360,19 @@ variable {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
   (hE : ∀ i, (e i).source ⊆ (t i).baseSet) (hF : ∀ i, (e i).source ⊆ (t' i).baseSet)
   {ρ φ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)} {a : ι → ClassicalSymbol n V W m}
 
-/-- **Symmetric patched quantization over a locally finite square partition.** Let `P` be a
-classical pseudodifferential operator of order `m` from the sections of `E` to those of `F`. For
-charts `eᵢ` whose sources lie in the base sets of trivializations `tᵢ` of `E` and `t'ᵢ` of `F`, let
-`ρᵢ` be cutoffs whose squares, read on `M`, add up to `1`, and `aᵢ` the symbol of the chart
-compression of `P` by `ρᵢ` and `ρᵢ`. If `φᵢ` and `ψᵢ` are cutoffs equal to `1` on the supports of
-the `ρᵢ`, with locally finite chart preimages, the patched quantization `∑ᵢ Op_{eᵢ}(aᵢ)`
-(`TauCeti.sectionPatchedQuantization`) is `∑ᵢ ρᵢ P ρᵢ`, and it differs from `P` by an operator of
-order `m - 2`. Since the ordinary patched quantization over a locally finite partition of unity is
-`P` modulo order `-∞`
-(`TauCeti.sub_sectionPatchedQuantization_mem_sectionSmoothingPseudodifferentialOperators`), the two
-patched quantizations differ by order `m - 2`. This is the locally finite counterpart of
-`TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`. -/
+/-- *Symmetric patched quantization over a locally finite square partition.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m` from the sections of {lean}`E` to those of
+{lean}`F`. For charts $`e_i` whose sources lie in the base sets of trivializations $`t_i` of
+{lean}`E` and $`t'_i` of {lean}`F`, let $`\rho_i` be cutoffs whose squares, read on {lean}`M`, add
+up to $`1`, and $`a_i` the symbol of the chart compression of {lean}`P` by $`\rho_i` and $`\rho_i`.
+If $`\varphi_i` and $`\psi_i` are cutoffs equal to $`1` on the supports of the $`\rho_i`, with
+locally finite chart preimages, the patched quantization $`\sum_i \operatorname{Op}_{e_i}(a_i)`
+({name}`TauCeti.sectionPatchedQuantization`) is $`\sum_i \rho_i P \rho_i`, and it differs from
+{lean}`P` by an operator of order $`m - 2`. Since the ordinary patched quantization over a locally
+finite partition of unity is {lean}`P` modulo order $`-\infty`
+({name}`TauCeti.sub_sectionPatchedQuantization_mem_sectionSmoothingPseudodifferentialOperators`),
+the two patched quantizations differ by order $`m - 2`. This is the locally finite counterpart of
+{name}`TauCeti.sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`. -/
 theorem sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hρ : ∀ x, ∑ᶠ i, (e i).complexCutoffPullback (he i) (ρ i) 1 x ^ 2 = 1)
@@ -397,18 +409,19 @@ theorem sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOpe
 
 end LocallyFinite
 
-/-- **On a σ-compact manifold, operators between bundles are symmetric patched quantizations
-modulo order `m - 2`.** If `M` is σ-compact, there are points `cᵢ`, charts `eₓ` of the maximal
-atlas whose sources lie in the base sets of the trivializations of `E` and `F` at `x`,
-cutoffs `ρᵢ` in the targets of the charts `e_{cᵢ}` whose squares, read on `M`, add up to `1`, and
-cutoffs `φᵢ` equal to `1` on the supports of the `ρᵢ`, whose chart preimages form a locally finite
-family, such that every classical pseudodifferential operator `P` of any order `m` from the
-sections of `E` to those of `F` differs from the symmetric patched quantization
-`∑ᵢ Op_{e_{cᵢ}}(aᵢ)` (`TauCeti.sectionPatchedQuantization`), localized by `φᵢ` on both sides, by an
-operator of order `m - 2`. Here `aᵢ` is the symbol of the chart compression of `P` by `ρᵢ` and
-`ρᵢ`; the charts and cutoffs do not depend on `P`. This generalizes
-`TauCeti.exists_sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`,
-for compact `M`. -/
+/-- *On a σ-compact manifold, operators between bundles are symmetric patched quantizations modulo
+order $`m - 2`.* If {lean}`M` is σ-compact, there are points $`c_i`, charts $`e_x` of the maximal
+atlas whose sources lie in the base sets of the trivializations of {lean}`E` and {lean}`F` at $`x`,
+cutoffs $`\rho_i` in the targets of the charts $`e_{c_i}` whose squares, read on {lean}`M`, add up
+to $`1`, and cutoffs $`\varphi_i` equal to $`1` on the supports of the $`\rho_i`, whose chart
+preimages form a locally finite family, such that every classical pseudodifferential operator $`P`
+of any order $`m` from the sections of {lean}`E` to those of {lean}`F` differs from the symmetric
+patched quantization $`\sum_i \operatorname{Op}_{e_{c_i}}(a_i)`
+({name}`TauCeti.sectionPatchedQuantization`), localized by $`\varphi_i` on both sides, by an
+operator of order $`m - 2`. Here $`a_i` is the symbol of the chart compression of $`P` by $`\rho_i`
+and $`\rho_i`; the charts and cutoffs do not depend on $`P`. This generalizes
+{forward}`TauCeti.exists_sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators`,
+for compact {lean}`M`. -/
 theorem exists_sectionPatchedQuantization_sub_mem_sectionClassicalPseudodifferentialOperators
     [SigmaCompactSpace M] :
     ∃ (ι : Type u) (c : ι → M) (e : M → OpenPartialHomeomorph M (CoordinateSpace n))
@@ -462,15 +475,16 @@ section Compact
 
 variable [CompactSpace M]
 
-/-- **On a compact manifold, operators between bundles are symmetric patched quantizations modulo
-order `m - 2`.** If `M` is compact, there are finitely many points `x`, charts `eₓ` of the maximal
-atlas whose sources lie in the base sets of the trivializations of `E` and `F` at `x`, cutoffs `ρₓ`
-in their targets whose squares, read on `M`, add up to `1`, and cutoffs `φₓ` equal to `1` on the
-supports of the `ρₓ`, such that every classical pseudodifferential operator `P` of any order `m`
-from the sections of `E` to those of `F` differs from the symmetric patched quantization
-`∑ₓ Op_{eₓ}(aₓ)`, localized by `φₓ` on both sides, by an operator of order `m - 2`. Here `aₓ` is the
-symbol of the chart compression of `P` by `ρₓ` and `ρₓ`; the charts and cutoffs do not depend on
-`P`. -/
+/-- *On a compact manifold, operators between bundles are symmetric patched quantizations modulo
+order $`m - 2`.* If {lean}`M` is compact, there are finitely many points $`x`, charts $`e_x` of the
+maximal atlas whose sources lie in the base sets of the trivializations of {lean}`E` and {lean}`F`
+at $`x`, cutoffs $`\rho_x` in their targets whose squares, read on {lean}`M`, add up to $`1`, and
+cutoffs $`\varphi_x` equal to $`1` on the supports of the $`\rho_x`, such that every classical
+pseudodifferential operator $`P` of any order $`m` from the sections of {lean}`E` to those of
+{lean}`F` differs from the symmetric patched quantization $`\sum_x \operatorname{Op}_{e_x}(a_x)`,
+localized by $`\varphi_x` on both sides, by an operator of order $`m - 2`. Here $`a_x` is the symbol
+of the chart compression of $`P` by $`\rho_x` and $`\rho_x`; the charts and cutoffs do not depend on
+$`P`. -/
 theorem exists_sum_sectionChartQuantization_sub_mem_sectionClassicalPseudodifferentialOperators :
     ∃ (s : Finset M) (e : M → OpenPartialHomeomorph M (CoordinateSpace n))
       (he : ∀ x, e x ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

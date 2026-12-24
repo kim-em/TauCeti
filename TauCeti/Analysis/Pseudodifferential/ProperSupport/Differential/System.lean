@@ -9,81 +9,92 @@ public import TauCeti.Analysis.Pseudodifferential.ProperSupport.Differential.Bas
 public import TauCeti.Analysis.Pseudodifferential.ProperSupport.EllipticRegularity
 public import TauCeti.Analysis.Pseudodifferential.ProperSupport.Microlocality
 import TauCeti.Analysis.Distribution.LineDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential systems on distributions and elliptic regularity
 
-Let `V` and `W` be finite-dimensional complex inner product spaces. A differential system on `ℝⁿ`
-from `V`-valued to `W`-valued functions, in the form in which it acts on distributions, is
+Let $`V` and $`W` be finite-dimensional complex inner product spaces. A differential system on
+$`\mathbb{R}^n` from $`V`-valued to $`W`-valued functions, in the form in which it acts on
+distributions, is
 
-`P T = ∑ i ∈ t, A i (g i ∂^(m i) T)`,
+$`P T = \sum_{i \in t} A i \, (g i \, \partial^{m i} T)`,
 
-with constant matrices `A i : V →L[ℂ] W`, smooth real coefficient functions `g i` and iterated
-directional derivatives `∂^(m i)` of orders `k i ≤ M`. Every system with smooth matrix coefficients
-has this form, by expanding the coefficients in a basis of `V →L[ℂ] W`. Its classical symbol is
-`TauCeti.ClassicalSymbol.ofDifferentialSymbol` with the coefficients `x ↦ g i x • A i`, whose
-quantization has kernel supported on the diagonal and so acts on all `V`-valued distributions
-(`TauCeti.Symbol.quantizeDistribution`). This file shows that this action is the differential
-system `P` (`TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol_smul`); for
-`V = W = ℂ` it is the scalar statement
-`TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol`, from which it is deduced entry
-by entry (`TauCeti.Symbol.mapCLM_quantizeDistribution_eq_sum`).
+with constant matrices $`A i` (continuous $`\mathbb{C}`-linear maps from $`V` to $`W`), smooth real
+coefficient functions $`g i` and iterated directional derivatives $`\partial^{m i}` of orders
+$`k i \le M`. Every system with smooth matrix coefficients has this form, by expanding the
+coefficients in a basis of the space $`L(V, W)` of continuous $`\mathbb{C}`-linear maps
+$`V \to W`. Its classical symbol is
+{name}`TauCeti.ClassicalSymbol.ofDifferentialSymbol` with the coefficients
+$`x \mapsto g i x \cdot A i`, whose quantization has kernel supported on the diagonal and so acts on
+all $`V`-valued distributions ({name}`TauCeti.Symbol.quantizeDistribution`). This file shows that
+this action is the differential system $`P`
+({forward}`TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol_smul`); for
+$`V = W = \mathbb{C}` it is the scalar statement
+{name}`TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol`, from which it is deduced
+entry by entry ({name}`TauCeti.Symbol.mapCLM_quantizeDistribution_eq_sum`).
 
-The characteristic set of the classical symbol of a differential operator of order `M` consists of
-the covectors `(x, ξ)`, `ξ ≠ 0`, at which the matrix
-`σ_M(P)(x, ξ) = ∑ i ∈ t with k i = M, (∏ l, Complex.I * ⟪ξ, m i l⟫) • g i x • A i`
-is not invertible (`TauCeti.ClassicalSymbol.characteristicSet_toSymbol_ofDifferentialSymbol`).
-The microlocal elliptic regularity of properly supported systems
-(`TauCeti.Symbol.vectorWaveFrontSet_subset_quantizeDistribution_union_characteristicSet`) then
-gives **microlocal elliptic regularity for differential systems**: for every `V`-valued
-distribution `T`,
+The characteristic set of the classical symbol of a differential operator of order $`M` consists of
+the covectors $`(x, \xi)`, $`\xi \ne 0`, at which the matrix
+$`\sigma_M(P)(x, \xi) = \sum_{i \in t,\ k i = M} \Big(\prod_{l} \mathrm{i} \, \langle \xi, m i l \rangle\Big) \cdot g i x \cdot A i`
+is not invertible
+({forward}`TauCeti.ClassicalSymbol.characteristicSet_toSymbol_ofDifferentialSymbol`). The microlocal
+elliptic regularity of properly supported systems
+({name}`TauCeti.Symbol.vectorWaveFrontSet_subset_quantizeDistribution_union_characteristicSet`) then
+gives *microlocal elliptic regularity for differential systems*: for every $`V`-valued distribution
+$`T`,
 
-`WF(T) ⊆ WF(P T) ∪ Char(P)`
+$`\operatorname{WF}(T) \subseteq \operatorname{WF}(P T) \cup \operatorname{Char}(P)`
 
-(`Distribution.vectorWaveFrontSet_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_union`), while
-`WF(P T) ⊆ WF(T)` always
-(`Distribution.vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_subset`). So a system
-elliptic at every point and every nonzero covector, such as `d + d*` or a Dirac operator in
+({forward}`Distribution.vectorWaveFrontSet_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_union`),
+while $`\operatorname{WF}(P T) \subseteq \operatorname{WF}(T)` always
+({forward}`Distribution.vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_subset`). So a
+system elliptic at every point and every nonzero covector, such as $`d + d^*` or a Dirac operator in
 coordinates, preserves wave front sets and singular supports
-(`Distribution.vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`,
-`Distribution.singularSupport_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`).
+({forward}`Distribution.vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`,
+{forward}`Distribution.singularSupport_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`).
 
-The same parametrix argument gives **local elliptic regularity for differential systems** on the
-Sobolev scale `H^s`: if `σ_M(P)(x, ξ)` is invertible at every point of an open set `O` and every
-`ξ ≠ 0`, then a `V`-valued distribution `T` is `H^(s + M)` at every point of `O` where `P T` is
-`H^s` (`vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp` in
-the namespace `Distribution`). The restriction of the classical symbol of `P` to `O` is elliptic,
-and this is the regularity of properly supported elliptic classical systems on an open set
-(`vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution` in
-the namespace `TauCeti.LocalClassicalSymbol.IsElliptic`).
+The same parametrix argument gives *local elliptic regularity for differential systems* on the
+Sobolev scale $`H^s`: if $`\sigma_M(P)(x, \xi)` is invertible at every point of an open set $`O` and
+every $`\xi \ne 0`, then a $`V`-valued distribution $`T` is $`H^{s + M}` at every point of $`O`
+where $`P T` is $`H^s`
+({forward (full := Distribution.vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp)}`vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp`
+in the namespace {name}`Distribution`). The restriction of the classical symbol of $`P` to $`O` is
+elliptic, and this is the regularity of properly supported elliptic classical systems on an open set
+({name (full := TauCeti.LocalClassicalSymbol.IsElliptic.vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution)}`vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution`
+in the namespace {name}`TauCeti.LocalClassicalSymbol.IsElliptic`).
 
-For a system, ellipticity is invertibility of the matrix `σ_M(P)(x, ξ)`, not the nonvanishing of
-some entry: the scalar theorem
-`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`
-does not apply entrywise, since a component of `P T` involves every component of `T`.
+For a system, ellipticity is invertibility of the matrix $`\sigma_M(P)(x, \xi)`, not the
+nonvanishing of some entry: the scalar theorem
+{name (scope := "TauCeti.Analysis.Distribution.WaveFrontSet.EllipticRegularity")}`Distribution.waveFrontSet_subset_waveFrontSet_sum_smul_smulLeftCLM_iteratedLineDerivOp_union`
+does not apply entrywise, since a component of $`P T` involves every component of $`T`.
 
 ## Main results
 
-* `TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol_smul`: the action on
+* {forward}`TauCeti.ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol_smul`: the action on
   distributions of the classical symbol of a differential system is the differential system.
-* `TauCeti.ClassicalSymbol.characteristicSet_toSymbol_ofDifferentialSymbol`: the characteristic set
-  of a differential operator is where its principal symbol is not invertible.
-* `Distribution.vectorWaveFrontSet_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_union`:
-  microlocal elliptic regularity `WF(T) ⊆ WF(P T) ∪ Char(P)` for differential systems.
-* `Distribution.vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`,
-  `Distribution.singularSupport_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`:
+* {forward}`TauCeti.ClassicalSymbol.characteristicSet_toSymbol_ofDifferentialSymbol`: the
+  characteristic set of a differential operator is where its principal symbol is not invertible.
+* {forward}`Distribution.vectorWaveFrontSet_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_union`:
+  microlocal elliptic regularity
+  $`\operatorname{WF}(T) \subseteq \operatorname{WF}(P T) \cup \operatorname{Char}(P)` for
+  differential systems.
+* {forward}`Distribution.vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`,
+  {forward}`Distribution.singularSupport_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible`:
   elliptic systems preserve wave front sets and singular supports.
-* `vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp` in the
-  namespace `Distribution`: local elliptic regularity on `H^s` for differential systems, on an open
-  set where they are elliptic.
+* {forward (full := Distribution.vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp)}`vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp`
+  in the namespace {name}`Distribution`: local elliptic regularity on $`H^s` for differential
+  systems, on an open set where they are elliptic.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 8.3.1 (microlocal elliptic regularity for scalar operators).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between vector bundles).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §7, and
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §7, and
   (4.6)–(4.11) (local elliptic regularity).
 -/
 
@@ -107,9 +118,9 @@ section CharacteristicSet
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- **The characteristic set of a differential operator** of order `M` consists of the points
-`(x, ξ)`, `ξ ≠ 0`, at which the differential symbol of its summands of order exactly `M` is not
-invertible. -/
+/-- *The characteristic set of a differential operator* of order {lean}`M` consists of the points
+$`(x, \xi)`, $`\xi \ne 0`, at which the differential symbol of its summands of order exactly
+{lean}`M` is not invertible. -/
 theorem characteristicSet_toSymbol_ofDifferentialSymbol (M : ℕ) (s : Finset ι)
     (v : ∀ i, Fin (k i) → CoordinateSpace n) (b : ι → CoordinateSpace n → V →L[ℂ] W)
     (hb : ∀ i ∈ s, ContDiff ℝ ∞ (b i)) (hk : ∀ i ∈ s, k i ≤ M) :
@@ -133,9 +144,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
   {hb : ∀ i ∈ t, ContDiff ℝ ∞ fun x ↦ g i x • A i} {R : ℝ}
 
 omit [CompleteSpace V] [FiniteDimensional ℂ V] [CompleteSpace W] [FiniteDimensional ℂ W] in
-/-- The scalar entry `ℓ ∘ a ∘ e` of the symbol `a` of the differential system with coefficients
-`g i • A i` is the symbol of the scalar differential operator with coefficients
-`ℓ (A i e) g i`. -/
+/-- The scalar entry $`\mathcal{l} \circ a \circ e` of the symbol $`a` of the differential system
+with coefficients $`g i \cdot A i` is the symbol of the scalar differential operator with
+coefficients $`\ell(A i e) \, g i`. -/
 private theorem coefficient_map_entryMap_ofDifferentialSymbol (ℓ : W →L[ℂ] ℂ) (e : V)
     (hb' : ∀ i ∈ t, ContDiff ℝ ∞ fun x ↦ (ℓ (A i e) * g i x) • ContinuousLinearMap.id ℂ ℂ) :
     ((ofDifferentialSymbol M t m (fun i x ↦ g i x • A i) hb hk).toSymbol.map
@@ -148,11 +159,12 @@ private theorem coefficient_map_entryMap_ofDifferentialSymbol (ℓ : W →L[ℂ]
     Symbol.entryMap_apply, differentialSymbol_def]
   simp [map_sum, mul_comm, mul_left_comm]
 
-/-- **Differential systems on distributions.** For the system
-`P = ∑ i ∈ t, A i g i ∂^(m i)` with constant matrices `A i : V →L[ℂ] W` and smooth real
-coefficients `g i`, the action of the quantization of its classical symbol on a `V`-valued
-distribution `T` by transposition is the differential system
-`P T = ∑ i ∈ t, A i (g i ∂^(m i) T)`, with the distributional derivatives of `T`. -/
+/-- *Differential systems on distributions.* For the system
+$`P = \sum_{i \in t} A i \, g i \, \partial^{m i}` with constant matrices $`A i` (continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`) and smooth real coefficients $`g i`, the action of the
+quantization of its classical symbol on a {lean}`V`-valued distribution {lean}`T` by transposition
+is the differential system $`P T = \sum_{i \in t} A i \, (g i \, \partial^{m i} T)`, with the
+distributional derivatives of {lean}`T`. -/
 theorem quantizeDistribution_ofDifferentialSymbol_smul (hg : ∀ i, ContDiff ℝ ∞ (g i))
     (ha : (ofDifferentialSymbol M t m (fun i x ↦ g i x • A i) hb hk).toSymbol.HasNearDiagonalKernel
       R) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) :
@@ -211,9 +223,11 @@ variable {n : ℕ} {ι : Type*} {k : ι → ℕ} {V W : Type*} [NormedAddCommGro
   [InnerProductSpace ℂ W] [CompleteSpace W] [FiniteDimensional ℂ W] {M : ℕ} {t : Finset ι}
   {m : ∀ i, Fin (k i) → CoordinateSpace n} {g : ι → CoordinateSpace n → ℝ} {A : ι → V →L[ℂ] W}
 
-/-- **Differential systems do not enlarge wave front sets.** For the system
-`P = ∑ i ∈ t, A i g i ∂^(m i)` with constant matrices `A i : V →L[ℂ] W` and smooth real
-coefficients `g i`, `WF(P T) ⊆ WF(T)` for every `V`-valued distribution `T`. -/
+/-- *Differential systems do not enlarge wave front sets.* For the system
+$`P = \sum_{i \in t} A i \, g i \, \partial^{m i}` with constant matrices $`A i` (continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`) and smooth real coefficients $`g i`,
+$`\operatorname{WF}(P T) \subseteq \operatorname{WF}(T)` for every {lean}`V`-valued distribution
+{lean}`T`. -/
 theorem vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_subset
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) :
     (∑ i ∈ t, mapCLM ((A i).restrictScalars ℝ)
@@ -224,12 +238,15 @@ theorem vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_subset
   rw [← ClassicalSymbol.quantizeDistribution_ofDifferentialSymbol_smul hg ha]
   exact Symbol.vectorWaveFrontSet_quantizeDistribution_subset ha T
 
-/-- **Microlocal elliptic regularity for differential systems.** For
-the system `P = ∑ i ∈ t, A i g i ∂^(m i)` of order at most `M`, with constant matrices
-`A i : V →L[ℂ] W` and smooth real coefficients `g i`, every `V`-valued distribution `T` satisfies
-`WF(T) ⊆ WF(P T) ∪ Char(P)`, where `Char(P)` consists of the covectors `(x, ξ)`, `ξ ≠ 0`, at which
-the principal symbol `∑ i ∈ t with k i = M, (∏ l, Complex.I * ⟪ξ, m i l⟫) • g i x • A i` is not
-invertible. -/
+/-- *Microlocal elliptic regularity for differential systems.* For the system
+$`P = \sum_{i \in t} A i \, g i \, \partial^{m i}` of order at most {lean}`M`, with constant
+matrices $`A i` (continuous $`\mathbb{C}`-linear maps from $`V` to $`W`) and smooth real
+coefficients $`g i`, every {lean}`V`-valued distribution {lean}`T` satisfies
+$`\operatorname{WF}(T) \subseteq \operatorname{WF}(P T) \cup \operatorname{Char}(P)`, where
+$`\operatorname{Char}(P)` consists of the covectors $`(x, \xi)`, $`\xi \ne 0`, at which the
+principal symbol
+$`\sum_{i \in t,\ k i = M} \Big(\prod_{l} \mathrm{i} \, \langle \xi, m i l \rangle\Big) \cdot g i x \cdot A i`
+is not invertible. -/
 theorem vectorWaveFrontSet_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_union
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) (hk : ∀ i ∈ t, k i ≤ M)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) :
@@ -245,9 +262,10 @@ theorem vectorWaveFrontSet_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_uni
     ← ClassicalSymbol.characteristicSet_toSymbol_ofDifferentialSymbol M t m _ hb hk]
   exact Symbol.vectorWaveFrontSet_subset_quantizeDistribution_union_characteristicSet ha T
 
-/-- **Elliptic differential systems preserve wave front sets.** If the principal symbol of the
-system `P = ∑ i ∈ t, A i g i ∂^(m i)` of order at most `M` is invertible at every point and every
-nonzero covector, then `WF(P T) = WF(T)` for every `V`-valued distribution `T`. -/
+/-- *Elliptic differential systems preserve wave front sets.* If the principal symbol of the system
+$`P = \sum_{i \in t} A i \, g i \, \partial^{m i}` of order at most {lean}`M` is invertible at every
+point and every nonzero covector, then $`\operatorname{WF}(P T) = \operatorname{WF}(T)` for every
+{lean}`V`-valued distribution {lean}`T`. -/
 theorem vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) (hk : ∀ i ∈ t, k i ≤ M)
     (hell : ∀ x ξ, ξ ≠ 0 →
@@ -262,9 +280,10 @@ theorem vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInver
   · exact h
   · exact absurd (hell p.1 p.2 hξ) hinv
 
-/-- **Elliptic differential systems preserve singular supports.** If the principal symbol of the
-system `P = ∑ i ∈ t, A i g i ∂^(m i)` of order at most `M` is invertible at every point and every
-nonzero covector, then `P T` is smooth exactly where the `V`-valued distribution `T` is. -/
+/-- *Elliptic differential systems preserve singular supports.* If the principal symbol of the
+system $`P = \sum_{i \in t} A i \, g i \, \partial^{m i}` of order at most {lean}`M` is invertible
+at every point and every nonzero covector, then $`P T` is smooth exactly where the {lean}`V`-valued
+distribution {lean}`T` is. -/
 theorem singularSupport_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) (hk : ∀ i ∈ t, k i ≤ M)
     (hell : ∀ x ξ, ξ ≠ 0 →
@@ -275,12 +294,13 @@ theorem singularSupport_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertib
   rw [← fst_image_vectorWaveFrontSet (F := W), ← fst_image_vectorWaveFrontSet T,
     vectorWaveFrontSet_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp_of_isInvertible hg hk hell]
 
-/-- **Local elliptic regularity for differential systems.** If the principal symbol
-`∑ i ∈ t with k i = M, (∏ l, Complex.I * ⟪ξ, m i l⟫) • g i x • A i` of the system
-`P = ∑ i ∈ t, A i g i ∂^(m i)` of order at most `M`, with constant matrices `A i : V →L[ℂ] W`
-and smooth real coefficients `g i`, is invertible at every point of an open set `O` and every
-nonzero covector, then every `V`-valued distribution `T` is `H^(s + M)` at every point of `O`
-where `P T` is `H^s`. -/
+/-- *Local elliptic regularity for differential systems.* If the principal symbol
+$`\sum_{i \in t,\ k i = M} \Big(\prod_{l} \mathrm{i} \, \langle \xi, m i l \rangle\Big) \cdot g i x \cdot A i`
+of the system $`P = \sum_{i \in t} A i \, g i \, \partial^{m i}` of order at most {lean}`M`, with
+constant matrices $`A i` (continuous $`\mathbb{C}`-linear maps from $`V` to $`W`) and smooth real
+coefficients $`g i`, is invertible at every point of an open set {lean}`O` and every nonzero
+covector, then every {lean}`V`-valued distribution {lean}`T` is $`H^{s + M}` at every point of
+{lean}`O` where $`P T` is $`H^s`. -/
 theorem vectorSobolevSingularSupport_inter_subset_sum_mapCLM_smulLeftCLM_iteratedLineDerivOp
     (hg : ∀ i, ContDiff ℝ ∞ (g i)) (hk : ∀ i ∈ t, k i ≤ M) {O : Set (CoordinateSpace n)}
     (hO : IsOpen O)

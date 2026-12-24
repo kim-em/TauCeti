@@ -12,65 +12,73 @@ import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.Sobolev.BesselPotential.Inclusion
 import TauCeti.Geometry.Manifold.VectorBundle.FiniteBundleAtlas.Cutoff
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudodifferential operators between bundles on the `W^{k,p}` sections
+# Pseudodifferential operators between bundles on the $`W^{k,p}` sections
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `E`, `F` smooth complex vector bundles over `M`
-with finite-dimensional model fibres `V` and `W`, and `A`, `B` finite bundle atlases of `E` and
-`F`. The Sobolev spaces `W^{k,p}(E)` and `W^{l,p}(F)` of `TauCeti.SobolevSection` consist of the
-sections whose real coordinates in the charts of the atlas have weak derivatives through order `k`,
-respectively `l`, in `Lᵖ`. This file shows that a classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`) acts on
-these spaces, losing `m` orders, for `1 < p < ∞`:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`E`, $`F` smooth complex vector bundles
+over $`M` with finite-dimensional model fibres $`V` and $`W`, and $`A`, $`B` finite bundle atlases
+of $`E` and $`F`. The Sobolev spaces $`W^{k,p}(E)` and $`W^{l,p}(F)` of
+{name}`TauCeti.SobolevSection` consist of the sections whose real coordinates in the charts of the
+atlas have weak derivatives through order $`k`, respectively $`l`, in $`L^p`. This file shows that a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) acts on these spaces, losing $`m`
+orders, for $`1 < p < \infty`:
 
-* `TauCeti.exists_norm_ofContMDiffSection_le_of_mem_sectionClassicalPseudodifferentialOperators`:
-  for natural numbers `k`, `l` with `l + m ≤ k` there is a constant `C` such that every smooth
-  section `u` of `E` satisfies `‖P u‖_{W^{l,p}(F)} ≤ C ‖u‖_{W^{k,p}(E)}`;
-* `TauCeti.sectionWkpExtension`: the resulting bounded operator
-  `W^{k,p}(E) → W^{l,p}(F)`, the extension of `P` by continuity from the smooth sections, which are
-  dense in `W^{k,p}(E)` (`TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`). It
-  agrees with `P` on smooth sections (`TauCeti.sectionWkpExtension_ofContMDiffSection`) and is
-  the only continuous linear map doing so (`TauCeti.eq_sectionWkpExtension`).
+* {forward}`TauCeti.exists_norm_ofContMDiffSection_le_of_mem_sectionClassicalPseudodifferentialOperators`:
+  for natural numbers $`k`, $`l` with $`l + m \le k` there is a constant $`C` such that every smooth
+  section $`u` of $`E` satisfies $`\|P u\|_{W^{l,p}(F)} \le C \|u\|_{W^{k,p}(E)}`;
+* {forward}`TauCeti.sectionWkpExtension`: the resulting bounded operator
+  $`W^{k,p}(E) \to W^{l,p}(F)`, the extension of $`P` by continuity from the smooth sections, which
+  are dense in $`W^{k,p}(E)`
+  ({name}`TauCeti.SobolevSection.denseRange_ofContMDiffSection_comp_ofLE`). It agrees with $`P` on
+  smooth sections ({forward}`TauCeti.sectionWkpExtension_ofContMDiffSection`) and is the only
+  continuous linear map doing so ({forward}`TauCeti.eq_sectionWkpExtension`).
 
 By this uniqueness the extensions inherit the algebraic structure of the operators and are
 compatible with the maps between the Sobolev spaces:
 
-* `TauCeti.sectionWkpExtension_comp`, `TauCeti.sectionWkpExtension_id`,
-  `TauCeti.sectionWkpExtension_sub`: the extension of `R ∘ P` is the composition of the
-  extensions, that of the identity is the identity, and that of a difference is the difference;
-* `TauCeti.lowerOrdersL_comp_sectionWkpExtension`, `TauCeti.sectionWkpExtension_comp_lowerOrdersL`:
-  the extensions commute with forgetting derivatives, of the output or of the input;
-* `TauCeti.ofExponentLEL_comp_sectionWkpExtension`: the extensions at the exponents `q ≤ p`
-  commute with the inclusion `W^{k,p} ⊆ W^{k,q}`.
+* {forward}`TauCeti.sectionWkpExtension_comp`, {forward}`TauCeti.sectionWkpExtension_id`,
+  {forward}`TauCeti.sectionWkpExtension_sub`: the extension of $`R \circ P` is the composition of
+  the extensions, that of the identity is the identity, and that of a difference is the difference;
+* {forward}`TauCeti.lowerOrdersL_comp_sectionWkpExtension`,
+  {forward}`TauCeti.sectionWkpExtension_comp_lowerOrdersL`: the extensions commute with forgetting
+  derivatives, of the output or of the input;
+* {forward}`TauCeti.ofExponentLEL_comp_sectionWkpExtension`: the extensions at the exponents
+  $`q \le p` commute with the inclusion $`W^{k,p} \subseteq W^{k,q}`.
 
 The composition and commutation statements also come applied to an element:
-`TauCeti.sectionWkpExtension_comp_apply`, `TauCeti.lowerOrdersL_sectionWkpExtension_apply`,
-`TauCeti.sectionWkpExtension_lowerOrdersL_apply` and
-`TauCeti.ofExponentLEL_sectionWkpExtension_apply`.
+{forward}`TauCeti.sectionWkpExtension_comp_apply`,
+{forward}`TauCeti.lowerOrdersL_sectionWkpExtension_apply`,
+{forward}`TauCeti.sectionWkpExtension_lowerOrdersL_apply` and
+{forward}`TauCeti.ofExponentLEL_sectionWkpExtension_apply`.
 
-These are the steps of the elliptic regularity theorems on the `W^{k,p}` scale, which read the
-parametrix identity `u = Q_l (P_k u) - (Q ∘ P - 1)_k u` through these maps.
+These are the steps of the elliptic regularity theorems on the $`W^{k,p}` scale, which read the
+parametrix identity $`u = Q_l (P_k u) - (Q \circ P - 1)_k u` through these maps.
 
 ## The argument
 
-The pseudodifferential operator `P` loses `m` orders in the norms of `H^{s,p}` read through cutoffs
-in charts
-(`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`, in
-the namespace `TauCeti`).
-Read in the charts of the atlases, with cutoffs adapted to them
-(`TauCeti.FiniteBundleAtlas.exists_cutoffs` and `TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one`),
-these norms at integer orders are comparable on smooth sections with the `W^{k,p}` norms
-(`TauCeti.SobolevSection.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_ofContMDiffSection` and
-`TauCeti.SobolevSection.exists_norm_ofContMDiffSection_le_sum_norm_toBesselPotentialSpaceCLM`):
+The pseudodifferential operator $`P` loses $`m` orders in the norms of $`H^{s,p}` read through
+cutoffs in charts
+({name (full := TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum)}`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`,
+in the TauCeti namespace). Read in the charts of the atlases, with cutoffs adapted to them
+({name}`TauCeti.FiniteBundleAtlas.exists_cutoffs` and
+{name}`TauCeti.FiniteBundleAtlas.exists_cutoff_eq_one`), these norms at integer orders are
+comparable on smooth sections with the $`W^{k,p}` norms
+({name}`TauCeti.SobolevSection.exists_sum_norm_toBesselPotentialSpaceCLM_le_norm_ofContMDiffSection`
+and
+{name}`TauCeti.SobolevSection.exists_norm_ofContMDiffSection_le_sum_norm_toBesselPotentialSpaceCLM`):
 
-`‖P u‖_{W^{l,p}} ≲ ‖P u‖_{H^{l,p}} ≲ ‖u‖_{H^{l + m,p}} ≤ ‖u‖_{H^{k,p}} ≲ ‖u‖_{W^{k,p}}`.
+$`\|P u\|_{W^{l,p}} \lesssim \|P u\|_{H^{l,p}} \lesssim \|u\|_{H^{l + m,p}} \le \|u\|_{H^{k,p}} \lesssim \|u\|_{W^{k,p}}`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II, (3.1)–(3.8)
-  (the `H^{s,p}` estimates of pseudodifferential operators).
-* H. Triebel, *Theory of Function Spaces II*, Birkhäuser, 1992, §7.2 (function spaces on
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II, (3.1)–(3.8)
+  (the $`H^{s,p}` estimates of pseudodifferential operators).
+* H. Triebel, _Theory of Function Spaces II_, Birkhäuser, 1992, §7.2 (function spaces on
   manifolds, defined through charts and a partition of unity).
 -/
 
@@ -101,11 +109,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 omit [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsScalarTower ℝ ℂ (F x)] in
-/-- **Pseudodifferential operators between bundles are bounded on the `W^{k,p}` sections.** Let
-`P : Γ(E) → Γ(F)` be a classical pseudodifferential operator of order `m` and `1 < p < ∞`. For
-natural numbers `k` and `l` with `l + m ≤ k` there is a constant `C` such that every smooth section
-`u` of `E` satisfies `‖P u‖_{W^{l,p}(F)} ≤ C ‖u‖_{W^{k,p}(E)}`, for the Sobolev spaces of the finite
-bundle atlases `A` of `E` and `B` of `F`. -/
+/-- *Pseudodifferential operators between bundles are bounded on the $`W^{k,p}` sections.* Let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order {lean}`m` and
+$`1 < p < \infty`. For natural numbers {lean}`k` and {lean}`l` with $`l + m \le k` there is a
+constant $`C` such that every smooth section $`u` of {lean}`E` satisfies
+$`\|P u\|_{W^{l,p}(F)} \le C \|u\|_{W^{k,p}(E)}`, for the Sobolev spaces of the finite bundle
+atlases {lean}`A` of {lean}`E` and {lean}`B` of {lean}`F`. -/
 theorem exists_norm_ofContMDiffSection_le_of_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p) (hp_top : p ≠ ⊤)
     {k l : ℕ} (hkl : l + m ≤ k) :
@@ -165,10 +174,11 @@ theorem exists_norm_ofContMDiffSection_le_of_mem_sectionClassicalPseudodifferent
   exact hchain (by positivity) (by positivity) (norm_nonneg _) (hC₁ (P u)) (hC₂ u) hY (hC₃ u)
 
 variable (P) in
-/-- **The extension of a pseudodifferential operator to the `W^{k,p}` sections.** The continuous
-linear map `W^{k,p}(E) → W^{l,p}(F)` extending `P` by continuity from the smooth sections. When `P`
-is a classical pseudodifferential operator of order `m` with `l + m ≤ k` and `1 < p < ∞`, it agrees
-with `P` on smooth sections (`TauCeti.sectionWkpExtension_ofContMDiffSection`). -/
+/-- *The extension of a pseudodifferential operator to the $`W^{k,p}` sections.* The continuous
+linear map $`W^{k,p}(E) \to W^{l,p}(F)` extending {lean}`P` by continuity from the smooth sections.
+When {lean}`P` is a classical pseudodifferential operator of order $`m` with $`l + m \le k` and
+$`1 < p < \infty`, it agrees with {lean}`P` on smooth sections
+({forward}`TauCeti.sectionWkpExtension_ofContMDiffSection`). -/
 def sectionWkpExtension (k l : ℕ) :
     SobolevSection A volume p k →L[ℝ] SobolevSection B volume p l :=
   (((SobolevSection.ofContMDiffSection B volume p l).comp
@@ -176,9 +186,10 @@ def sectionWkpExtension (k l : ℕ) :
     ((SobolevSection.ofContMDiffSection A volume p k).comp
       (ContMDiffSection.ofLE (I := 𝓘(ℝ, CoordinateSpace n)) (F := V) (V := E) ENat.LEInfty.out))
 
-/-- **The extension agrees with `P` on smooth sections.** For a classical pseudodifferential
-operator `P` of order `m`, `l + m ≤ k` and `1 < p < ∞`, the extension `W^{k,p}(E) → W^{l,p}(F)`
-sends the Sobolev class of a smooth section `u` to that of `P u`. -/
+/-- *The extension agrees with {lean}`P` on smooth sections.* For a classical pseudodifferential
+operator {lean}`P` of order {lean}`m`, $`l + m \le k` and $`1 < p < \infty`, the extension
+$`W^{k,p}(E) \to W^{l,p}(F)` sends the Sobolev class of a smooth section {lean}`u` to that of
+{lean}`P u`. -/
 theorem sectionWkpExtension_ofContMDiffSection
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p) (hp_top : p ≠ ⊤)
     {k l : ℕ} (hkl : l + m ≤ k) (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -195,9 +206,10 @@ theorem sectionWkpExtension_ofContMDiffSection
   rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.restrictScalars_apply] at h
   exact h
 
-/-- **Uniqueness of the extension.** For a classical pseudodifferential operator `P` of order `m`,
-`l + m ≤ k` and `1 < p < ∞`, a continuous linear map `W^{k,p}(E) → W^{l,p}(F)` sending the Sobolev
-class of every smooth section `u` to that of `P u` is the extension of `P`. -/
+/-- *Uniqueness of the extension.* For a classical pseudodifferential operator {lean}`P` of order
+{lean}`m`, $`l + m \le k` and $`1 < p < \infty`, a continuous linear map
+$`W^{k,p}(E) \to W^{l,p}(F)` sending the Sobolev class of every smooth section $`u` to that of
+$`P u` is the extension of {lean}`P`. -/
 theorem eq_sectionWkpExtension (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hp : 1 < p) (hp_top : p ≠ ⊤) {k l : ℕ} (hkl : l + m ≤ k)
     (T : SobolevSection A volume p k →L[ℝ] SobolevSection B volume p l)
@@ -227,10 +239,11 @@ variable {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] [FiniteDimension
   [ContMDiffVectorBundle ∞ U G 𝓘(ℝ, CoordinateSpace n)]
   (C : FiniteBundleAtlas (CoordinateSpace n) M U G)
 
-/-- **The extensions compose.** For classical pseudodifferential operators `P : Γ(E) → Γ(F)` and
-`R : Γ(F) → Γ(G)` of orders `m` and `m'`, `1 < p < ∞` and natural numbers with `l + m ≤ k` and
-`j + m' ≤ l`, the extension of `R ∘ P` to `W^{k,p}(E) → W^{j,p}(G)` is the composition of the
-extensions `W^{k,p}(E) → W^{l,p}(F)` of `P` and `W^{l,p}(F) → W^{j,p}(G)` of `R`. -/
+/-- *The extensions compose.* For classical pseudodifferential operators
+$`P : \Gamma(E) \to \Gamma(F)` and $`R : \Gamma(F) \to \Gamma(G)` of orders {lean}`m` and
+{lean}`m'`, $`1 < p < \infty` and natural numbers with $`l + m \le k` and $`j + m' \le l`, the
+extension of $`R \circ P` to $`W^{k,p}(E) \to W^{j,p}(G)` is the composition of the extensions
+$`W^{k,p}(E) \to W^{l,p}(F)` of {lean}`P` and $`W^{l,p}(F) \to W^{j,p}(G)` of {lean}`R`. -/
 theorem sectionWkpExtension_comp
     {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); U, G⟯} {m' : ℝ}
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m')
@@ -244,8 +257,9 @@ theorem sectionWkpExtension_comp
         sectionWkpExtension_ofContMDiffSection A B hP hp hp_top hkl,
         sectionWkpExtension_ofContMDiffSection B C hR hp hp_top hlj, LinearMap.comp_apply]
 
-/-- **The extensions compose**, applied to an element: for `u ∈ W^{k,p}(E)`, the extension of `R`
-applied to the extension of `P` applied to `u` is the extension of `R ∘ P` applied to `u`. -/
+/-- *The extensions compose*, applied to an element: for $`u \in W^{k,p}(E)`, the extension of
+{lean}`R` applied to the extension of {lean}`P` applied to {lean}`u` is the extension of
+$`R \circ P` applied to {lean}`u`. -/
 theorem sectionWkpExtension_comp_apply
     {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); U, G⟯} {m' : ℝ}
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m')
@@ -255,17 +269,18 @@ theorem sectionWkpExtension_comp_apply
       sectionWkpExtension A C (R ∘ₗ P) k j u :=
   DFunLike.congr_fun (sectionWkpExtension_comp A B C hR hP hp hp_top hkl hlj) u
 
-/-- **The extension of the identity is the identity.** For `1 < p < ∞`, the extension of the
-identity of `Γ(E)` to `W^{k,p}(E) → W^{k,p}(E)` is the identity. -/
+/-- *The extension of the identity is the identity.* For $`1 < p < \infty`, the extension of the
+identity of $`\Gamma(E)` to $`W^{k,p}(E) \to W^{k,p}(E)` is the identity. -/
 @[simp]
 theorem sectionWkpExtension_id (hp : 1 < p) (hp_top : p ≠ ⊤) (k : ℕ) :
     sectionWkpExtension A A LinearMap.id k k (p := p) = ContinuousLinearMap.id ℝ _ :=
   (eq_sectionWkpExtension A A id_mem_sectionClassicalPseudodifferentialOperators hp hp_top
     (by simp) _ fun _ ↦ rfl).symm
 
-/-- **The extension of a difference is the difference of the extensions.** For classical
-pseudodifferential operators `P` and `P'` of order `m`, `1 < p < ∞` and `l + m ≤ k`, the extension
-of `P - P'` to `W^{k,p}(E) → W^{l,p}(F)` is the difference of the extensions of `P` and `P'`. -/
+/-- *The extension of a difference is the difference of the extensions.* For classical
+pseudodifferential operators {lean}`P` and {lean}`P'` of order {lean}`m`, $`1 < p < \infty` and
+$`l + m \le k`, the extension of $`P - P'` to $`W^{k,p}(E) \to W^{l,p}(F)` is the difference of the
+extensions of {lean}`P` and {lean}`P'`. -/
 theorem sectionWkpExtension_sub
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -280,10 +295,10 @@ theorem sectionWkpExtension_sub
 
 end Compatibility
 
-/-- **The extensions commute with forgetting derivatives of the output.** For a classical
-pseudodifferential operator `P` of order `m`, `1 < p < ∞` and `l + d + m ≤ k`, forgetting the `d`
-highest derivatives of the extension `W^{k,p}(E) → W^{l+d,p}(F)` of `P` gives its extension
-`W^{k,p}(E) → W^{l,p}(F)`. -/
+/-- *The extensions commute with forgetting derivatives of the output.* For a classical
+pseudodifferential operator {lean}`P` of order {lean}`m`, $`1 < p < \infty` and $`l + d + m \le k`,
+forgetting the {lean}`d` highest derivatives of the extension $`W^{k,p}(E) \to W^{l+d,p}(F)` of
+{lean}`P` gives its extension $`W^{k,p}(E) \to W^{l,p}(F)`. -/
 theorem lowerOrdersL_comp_sectionWkpExtension
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p) (hp_top : p ≠ ⊤)
     {k l : ℕ} (d : ℕ) (hkl : ((l + d : ℕ) : ℝ) + m ≤ k) :
@@ -295,10 +310,10 @@ theorem lowerOrdersL_comp_sectionWkpExtension
     simp only [ContMDiffSection.ofLE_eq_mk, SobolevSection.lowerOrdersL_ofContMDiffSection,
       ContMDiffSection.coeFn_mk]
 
-/-- **The extensions commute with forgetting derivatives of the output**, applied to an element:
-for `u ∈ W^{k,p}(E)`, forgetting the `d` highest derivatives of the extension
-`W^{k,p}(E) → W^{l+d,p}(F)` of `P` applied to `u` gives the extension `W^{k,p}(E) → W^{l,p}(F)`
-applied to `u`. -/
+/-- *The extensions commute with forgetting derivatives of the output*, applied to an element: for
+$`u \in W^{k,p}(E)`, forgetting the {lean}`d` highest derivatives of the extension
+$`W^{k,p}(E) \to W^{l+d,p}(F)` of {lean}`P` applied to {lean}`u` gives the extension
+$`W^{k,p}(E) \to W^{l,p}(F)` applied to {lean}`u`. -/
 theorem lowerOrdersL_sectionWkpExtension_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p) (hp_top : p ≠ ⊤)
     {k l : ℕ} (d : ℕ) (hkl : ((l + d : ℕ) : ℝ) + m ≤ k) (u : SobolevSection A volume p k) :
@@ -306,10 +321,11 @@ theorem lowerOrdersL_sectionWkpExtension_apply
       sectionWkpExtension A B P k l u :=
   DFunLike.congr_fun (lowerOrdersL_comp_sectionWkpExtension A B hP hp hp_top d hkl) u
 
-/-- **The extensions commute with forgetting derivatives of the input.** For a classical
-pseudodifferential operator `P` of order `m`, `1 < p < ∞` and `l + m ≤ k`, the extension
-`W^{k,p}(E) → W^{l,p}(F)` of `P` applied after forgetting the `d` highest derivatives of an element
-of `W^{k+d,p}(E)` is the extension `W^{k+d,p}(E) → W^{l,p}(F)` of `P`. -/
+/-- *The extensions commute with forgetting derivatives of the input.* For a classical
+pseudodifferential operator {lean}`P` of order {lean}`m`, $`1 < p < \infty` and $`l + m \le k`, the
+extension $`W^{k,p}(E) \to W^{l,p}(F)` of {lean}`P` applied after forgetting the {lean}`d` highest
+derivatives of an element of $`W^{k+d,p}(E)` is the extension $`W^{k+d,p}(E) \to W^{l,p}(F)` of
+{lean}`P`. -/
 theorem sectionWkpExtension_comp_lowerOrdersL
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p) (hp_top : p ≠ ⊤)
     {k l : ℕ} (d : ℕ) (hkl : l + m ≤ k) :
@@ -321,9 +337,10 @@ theorem sectionWkpExtension_comp_lowerOrdersL
     rw [ContinuousLinearMap.comp_apply, SobolevSection.lowerOrdersL_ofContMDiffSection]
     simpa only [ContMDiffSection.coeFn_mk] using h
 
-/-- **The extensions commute with forgetting derivatives of the input**, applied to an element:
-for `u ∈ W^{k+d,p}(E)`, the extension `W^{k,p}(E) → W^{l,p}(F)` of `P` applied to `u` with its `d`
-highest derivatives forgotten is the extension `W^{k+d,p}(E) → W^{l,p}(F)` applied to `u`. -/
+/-- *The extensions commute with forgetting derivatives of the input*, applied to an element: for
+$`u \in W^{k+d,p}(E)`, the extension $`W^{k,p}(E) \to W^{l,p}(F)` of {lean}`P` applied to {lean}`u`
+with its {lean}`d` highest derivatives forgotten is the extension $`W^{k+d,p}(E) \to W^{l,p}(F)`
+applied to {lean}`u`. -/
 theorem sectionWkpExtension_lowerOrdersL_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hp : 1 < p) (hp_top : p ≠ ⊤)
     {k l : ℕ} (d : ℕ) (hkl : l + m ≤ k) (u : SobolevSection A volume p (k + d)) :
@@ -331,10 +348,10 @@ theorem sectionWkpExtension_lowerOrdersL_apply
       sectionWkpExtension A B P (k + d) l u :=
   DFunLike.congr_fun (sectionWkpExtension_comp_lowerOrdersL A B hP hp hp_top d hkl) u
 
-/-- **The extensions commute with lowering the exponent.** For a classical pseudodifferential
-operator `P` of order `m`, `1 < q ≤ p < ∞` and `l + m ≤ k`, lowering the exponent from `p` to `q`
-after the extension `W^{k,p}(E) → W^{l,p}(F)` of `P` gives its extension
-`W^{k,q}(E) → W^{l,q}(F)` after lowering the exponent. -/
+/-- *The extensions commute with lowering the exponent.* For a classical pseudodifferential operator
+{lean}`P` of order {lean}`m`, $`1 < q \le p < \infty` and $`l + m \le k`, lowering the exponent from
+{lean}`p` to {lean}`q` after the extension $`W^{k,p}(E) \to W^{l,p}(F)` of {lean}`P` gives its
+extension $`W^{k,q}(E) \to W^{l,q}(F)` after lowering the exponent. -/
 theorem ofExponentLEL_comp_sectionWkpExtension
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hq : 1 < q) (hp_top : p ≠ ⊤) (hqp : q ≤ p) {k l : ℕ} (hkl : l + m ≤ k) :
@@ -349,10 +366,10 @@ theorem ofExponentLEL_comp_sectionWkpExtension
     SobolevSection.ofExponentLEL_ofContMDiffSection,
     sectionWkpExtension_ofContMDiffSection A B hP hq hq_top hkl]
 
-/-- **The extensions commute with lowering the exponent**, applied to an element: for
-`u ∈ W^{k,p}(E)` and `1 < q ≤ p < ∞`, the extension `W^{k,p}(E) → W^{l,p}(F)` of `P` applied to `u`
-and read in `W^{l,q}(F)` is the extension `W^{k,q}(E) → W^{l,q}(F)` applied to `u` read in
-`W^{k,q}(E)`. -/
+/-- *The extensions commute with lowering the exponent*, applied to an element: for
+$`u \in W^{k,p}(E)` and $`1 < q \le p < \infty`, the extension $`W^{k,p}(E) \to W^{l,p}(F)` of
+{lean}`P` applied to {lean}`u` and read in $`W^{l,q}(F)` is the extension
+$`W^{k,q}(E) \to W^{l,q}(F)` applied to {lean}`u` read in $`W^{k,q}(E)`. -/
 theorem ofExponentLEL_sectionWkpExtension_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hq : 1 < q) (hp_top : p ≠ ⊤) (hqp : q ≤ p) {k l : ℕ} (hkl : l + m ≤ k)

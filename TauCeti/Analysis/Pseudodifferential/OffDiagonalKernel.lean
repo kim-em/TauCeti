@@ -8,69 +8,76 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Kernel
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Dyadic
 import TauCeti.Analysis.Distribution.TemperateGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a pseudodifferential operator off the diagonal
 
-For a symbol `a` of order `m` on `ℝⁿ`, the Schwartz kernel of its Kohn–Nirenberg quantization,
-`K_a(x, y) = (2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ`, is an absolutely convergent integral only when
-`m < -n`; in general it is a distribution. Away from the diagonal it is nevertheless a function.
-This file proves this by repeated integration by parts in the frequency.
+For a symbol $`a` of order $`m` on $`\mathbb{R}^n`, the Schwartz kernel of its Kohn–Nirenberg
+quantization, $`K_a(x, y) = (2\pi)^{-n} \int \exp(i \langle x - y, \xi \rangle) a(x, \xi) \, d\xi`,
+is an absolutely convergent integral only when $`m < -n`; in general it is a distribution. Away from
+the diagonal it is nevertheless a function. This file proves this by repeated integration by parts
+in the frequency.
 
-Multiplying the input by the displacement `⟪x - y, v⟫` and evaluating `Op(a)` at `x` amounts to
-replacing the symbol by `i ∂_{ξ, v} a`, a symbol of one order lower
-(`TauCeti.quantizeSchwartzValue_smulLeftCLM_inner_sub` in
-`TauCeti.Analysis.Pseudodifferential.Quantization`). Summing over the coordinates, multiplying
-by `‖x - y‖ ^ (2N)` replaces `a` by `(-Δ_ξ)^N a`
-(`TauCeti.Symbol.quantizeSchwartzValue_smulLeftCLM_norm_sub_pow`). Once `m - 2N < -n`, the symbol
-`Δ_ξ^N a` has an absolutely convergent kernel, so for an input `u` vanishing near `x`,
-dividing `u` by `‖x - y‖ ^ (2N)` gives
+Multiplying the input by the displacement $`\langle x - y, v \rangle` and evaluating
+$`\operatorname{Op}(a)` at $`x` amounts to replacing the symbol by $`i \partial_{\xi, v} a`, a
+symbol of one order lower ({name}`TauCeti.quantizeSchwartzValue_smulLeftCLM_inner_sub` in
+{module}`TauCeti.Analysis.Pseudodifferential.Quantization`). Summing over the coordinates,
+multiplying by $`\|x - y\|^{2N}` replaces $`a` by $`(-\Delta_{\xi})^N a`
+({name}`TauCeti.Symbol.quantizeSchwartzValue_smulLeftCLM_norm_sub_pow`). Once $`m - 2N < -n`, the
+symbol $`\Delta_{\xi}^N a` has an absolutely convergent kernel, so for an input $`u` vanishing near
+$`x`, dividing $`u` by $`\|x - y\|^{2N}` gives
 
-`Op(a) u (x) = ∫ (-1)^N ‖x - y‖^(-2N) K_{Δ_ξ^N a}(x, y) u(y) dy`.
+$`\operatorname{Op}(a) u (x) = \int (-1)^N \|x - y\|^{-2N} K_{\Delta_{\xi}^N a}(x, y) u(y) \, dy`.
 
-This defines the off-diagonal kernel `TauCeti.Symbol.offDiagonalKernel a`. It does not depend on
-`N`, because `K_{Δ_ξ b} = -‖x - y‖² K_b` for symbols `b` of order below `-n`
-(`TauCeti.Symbol.quantizationKernel_frequencyLaplacian`), and for `m < -n` it is the absolutely
-convergent kernel itself.
+This defines the off-diagonal kernel {forward}`TauCeti.Symbol.offDiagonalKernel` of $`a`. It does
+not depend on $`N`, because $`K_{\Delta_{\xi} b} = -\|x - y\|^2 K_b` for symbols $`b` of order below
+$`-n` ({name}`TauCeti.Symbol.quantizationKernel_frequencyLaplacian`), and for $`m < -n` it is the
+absolutely convergent kernel itself.
 
-Cutting `a` into its Littlewood–Paley pieces `aⱼ(x, ξ) = ψⱼ(ξ) a(x, ξ)`
-(`TauCeti.Symbol.littlewoodPaleyPiece`), which have bounded frequency support, the kernel is the
-sum of their absolutely convergent kernels off the diagonal: the symbols `Δ_ξ^N aⱼ` sum to
-`Δ_ξ^N a`, with integrals summable over `j` once `m - 2N < -n`. This needs no uniformity of `a` in
-the position. For uniform symbols it is the starting point of the size and smoothness estimates
-in `TauCeti.Analysis.Pseudodifferential.StandardKernel`.
+Cutting $`a` into its Littlewood–Paley pieces $`a_j(x, \xi) = \psi_j(\xi) a(x, \xi)`
+({name}`TauCeti.Symbol.littlewoodPaleyPiece`), which have bounded frequency support, the kernel is
+the sum of their absolutely convergent kernels off the diagonal: the symbols $`\Delta_{\xi}^N a_j`
+sum to $`\Delta_{\xi}^N a`, with integrals summable over $`j` once $`m - 2N < -n`. This needs no
+uniformity of $`a` in the position. For uniform symbols it is the starting point of the size and
+smoothness estimates in {module -checked}`TauCeti.Analysis.Pseudodifferential.StandardKernel`.
 
 ## Main results
 
-* `TauCeti.Symbol.offDiagonalKernel_eq`: the off-diagonal kernel is
-  `(-1)^N ‖x - y‖^(-2N) K_{Δ_ξ^N a}(x, y)` for every `N` with `m - 2N < -n`.
-* `TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`: **kernel representation**,
-  `Op(a) u (x) = ∫ K(x, y) u(y) dy` for compactly supported `u` vanishing near `x`.
-* `TauCeti.Symbol.continuousOn_offDiagonalKernel`, `TauCeti.Symbol.contDiffOn_offDiagonalKernel`:
-  the kernel is continuous, and indeed smooth, off the diagonal.
-* `TauCeti.Symbol.stronglyMeasurable_uncurry_offDiagonalKernel`: the kernel, with its value `0` on
-  the diagonal, is strongly measurable.
-* `TauCeti.Symbol.contDiffOn_quantizationKernel`: the absolutely convergent kernel of a symbol of
-  order `m < -n` is smooth off the diagonal.
-* `TauCeti.Symbol.eqOn_offDiagonalKernel_of_forall`: **uniqueness**, on an open set `U` not
-  containing `x`, a kernel continuous on `U` that represents `u ↦ Op(a) u (x)` on compactly
-  supported Schwartz functions supported in `U` is the off-diagonal kernel there.
-* `TauCeti.Symbol.exists_norm_offDiagonalKernel_le`: `‖K(x, y)‖ ≤ C ‖x - y‖^(-2N)` for `x` in a
-  compact set, for every `N` with `m - 2N < -n`; in particular the kernel decays faster than any
-  power of `‖x - y‖` as `y → ∞`.
-* `TauCeti.Symbol.offDiagonalKernel_congr`: the kernel at `(x, y)` only depends on the coefficient
-  of the symbol at `x`, whatever its order.
-* `TauCeti.Symbol.IsSmoothing.offDiagonalKernel_eq_quantizationKernel`: for a smoothing symbol it
-  is the absolutely convergent kernel.
-* `TauCeti.Symbol.hasSum_quantizationKernel_littlewoodPaleyPiece`: off the diagonal it is the sum
-  of the kernels of the Littlewood–Paley pieces.
+* {forward}`TauCeti.Symbol.offDiagonalKernel_eq`: the off-diagonal kernel is
+  $`(-1)^N \|x - y\|^{-2N} K_{\Delta_{\xi}^N a}(x, y)` for every $`N` with $`m - 2N < -n`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`: *kernel
+  representation*, $`\operatorname{Op}(a) u (x) = \int K(x, y) u(y) \, dy` for compactly supported
+  $`u` vanishing near $`x`.
+* {forward}`TauCeti.Symbol.continuousOn_offDiagonalKernel`,
+  {forward}`TauCeti.Symbol.contDiffOn_offDiagonalKernel`: the kernel is continuous, and indeed
+  smooth, off the diagonal.
+* {forward}`TauCeti.Symbol.stronglyMeasurable_uncurry_offDiagonalKernel`: the kernel, with its value
+  $`0` on the diagonal, is strongly measurable.
+* {forward}`TauCeti.Symbol.contDiffOn_quantizationKernel`: the absolutely convergent kernel of a
+  symbol of order $`m < -n` is smooth off the diagonal.
+* {forward}`TauCeti.Symbol.eqOn_offDiagonalKernel_of_forall`: *uniqueness*, on an open set $`U` not
+  containing $`x`, a kernel continuous on $`U` that represents
+  $`u \mapsto \operatorname{Op}(a) u (x)` on compactly supported Schwartz functions supported in
+  $`U` is the off-diagonal kernel there.
+* {forward}`TauCeti.Symbol.exists_norm_offDiagonalKernel_le`: $`\|K(x, y)\| \le C \|x - y\|^{-2N}`
+  for $`x` in a compact set, for every $`N` with $`m - 2N < -n`; in particular the kernel decays
+  faster than any power of $`\|x - y\|` as $`y \to \infty`.
+* {forward}`TauCeti.Symbol.offDiagonalKernel_congr`: the kernel at $`(x, y)` only depends on the
+  coefficient of the symbol at $`x`, whatever its order.
+* {forward}`TauCeti.Symbol.IsSmoothing.offDiagonalKernel_eq_quantizationKernel`: for a smoothing
+  symbol it is the absolutely convergent kernel.
+* {forward}`TauCeti.Symbol.hasSum_quantizationKernel_littlewoodPaleyPiece`: off the diagonal it is
+  the sum of the kernels of the Littlewood–Paley pieces.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §1.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
-* E. M. Stein, *Harmonic Analysis*, Princeton University Press, 1993, Chapter VI, §4.1,
-  Proposition 1 (the kernel estimates for symbols of order `m`, by dyadic decomposition).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
+* E. M. Stein, _Harmonic Analysis_, Princeton University Press, 1993, Chapter VI, §4.1,
+  Proposition 1 (the kernel estimates for symbols of order $`m`, by dyadic decomposition).
 -/
 
 public section
@@ -95,10 +102,10 @@ private lemma sub_two_mul_floor_lt (m : ℝ) (n : ℕ) :
   push_cast
   linarith
 
-/-- The Schwartz kernel of the quantization of a symbol of order `m`, off the diagonal:
-`(-1)^N ‖x - y‖^(-2N) K_{Δ_ξ^N a}(x, y)` with `N = ⌊(m + n) / 2⌋₊ + 1`, so that `m - 2N < -n`.
-It does not depend on this choice of `N` (`TauCeti.Symbol.offDiagonalKernel_eq`), and it has the
-junk value `0` on the diagonal. -/
+/-- The Schwartz kernel of the quantization of a symbol of order {lean}`m`, off the diagonal:
+$`(-1)^N \|x - y\|^{-2N} K_{\Delta_{\xi}^N a}(x, y)` with $`N = \lfloor(m + n) / 2\rfloor_+ + 1`, so
+that $`m - 2N < -n`. It does not depend on this choice of $`N`
+({forward}`TauCeti.Symbol.offDiagonalKernel_eq`), and it has the junk value $`0` on the diagonal. -/
 def offDiagonalKernel (a : Symbol n V W m) (x y : CoordinateSpace n) : V →L[ℂ] W :=
   ((-1) ^ (⌊(m + n) / 2⌋₊ + 1) / ‖x - y‖ ^ (2 * (⌊(m + n) / 2⌋₊ + 1))) •
     quantizationKernel (frequencyLaplacianPow (⌊(m + n) / 2⌋₊ + 1) a).coefficient x y
@@ -131,8 +138,8 @@ theorem offDiagonalKernel_smul (c : ℂ) (a : Symbol n V W m) (x y : CoordinateS
   rw [offDiagonalKernel, offDiagonalKernel, map_smul, coefficient_smul, quantizationKernel_smul,
     smul_comm]
 
-/-- **Independence of the exponent.** Off the diagonal, for every `N` with `m - 2N < -n`,
-the kernel is `(-1)^N ‖x - y‖^(-2N) K_{Δ_ξ^N a}(x, y)`. -/
+/-- *Independence of the exponent.* Off the diagonal, for every {lean}`N` with $`m - 2N < -n`,
+the kernel is $`(-1)^N \|x - y\|^{-2N} K_{\Delta_{\xi}^N a}(x, y)`. -/
 theorem offDiagonalKernel_eq (a : Symbol n V W m) {N : ℕ} (hN : m - 2 * N < -n)
     {x y : CoordinateSpace n} (hxy : x ≠ y) :
     offDiagonalKernel a x y = ((-1) ^ N / ‖x - y‖ ^ (2 * N)) •
@@ -152,16 +159,18 @@ theorem offDiagonalKernel_eq (a : Symbol n V W m) {N : ℕ} (hN : m - 2 * N < -n
     ring
   rw [offDiagonalKernel, ← key _ (sub_two_mul_floor_lt m n) N, add_comm, key _ hN]
 
-/-- For a symbol of order `m < -n`, the off-diagonal kernel is the absolutely convergent kernel
-`TauCeti.quantizationKernel`. -/
+/-- For a symbol of order $`m < -n`, the off-diagonal kernel is the absolutely convergent kernel
+{name}`TauCeti.quantizationKernel`. -/
 theorem offDiagonalKernel_eq_quantizationKernel (a : Symbol n V W m) (hm : m < -n)
     {x y : CoordinateSpace n} (hxy : x ≠ y) :
     offDiagonalKernel a x y = quantizationKernel a.coefficient x y := by
   rw [offDiagonalKernel_eq a (N := 0) (by simpa using hm) hxy]
   simp
 
-/-- **Kernel representation off the diagonal.** If a compactly supported Schwartz function `u`
-vanishes near `x`, then `Op(a) u (x) = ∫ K(x, y) u(y) dy` with the off-diagonal kernel `K`. -/
+/-- *Kernel representation off the diagonal.* If a compactly supported Schwartz function {lean}`u`
+vanishes near {lean}`x`, then $`\operatorname{Op}(a) u (x) = \int K(x, y) u(y) \, dy` with the
+off-diagonal kernel $`K`.
+-/
 theorem quantizeSchwartzValue_eq_integral_offDiagonalKernel [CompleteSpace V] [CompleteSpace W]
     (a : Symbol n V W m) {u : 𝓢(CoordinateSpace n, V)} (hu : HasCompactSupport u)
     {x : CoordinateSpace n} (hx : x ∉ tsupport u) :
@@ -199,7 +208,8 @@ theorem quantizeSchwartzValue_eq_integral_offDiagonalKernel [CompleteSpace V] [C
   rw [offDiagonalKernel, smul_apply, HasCompactSupport.toSchwartzMap_toFun,
     ContinuousLinearMap.map_smul_of_tower, smul_smul, div_eq_mul_inv]
 
-/-- **Continuity off the diagonal.** The off-diagonal kernel is continuous on `{(x, y) | x ≠ y}`. -/
+/-- *Continuity off the diagonal.* The off-diagonal kernel is continuous on
+{forward_lean}`{(x, y) | x ≠ y}`. -/
 theorem continuousOn_offDiagonalKernel (a : Symbol n V W m) :
     ContinuousOn (Function.uncurry (offDiagonalKernel a)) {p | p.1 ≠ p.2} := by
   set N := ⌊(m + n) / 2⌋₊ + 1
@@ -210,8 +220,8 @@ theorem continuousOn_offDiagonalKernel (a : Symbol n V W m) :
       pow_ne_zero _ (norm_ne_zero_iff.2 (sub_ne_zero.2 hp))
   exact hs.smul hK.continuousOn
 
-/-- **Continuity in the second variable.** For fixed `x`, the off-diagonal kernel `y ↦ K(x, y)` is
-continuous away from `x`. -/
+/-- *Continuity in the second variable.* For fixed {lean}`x`, the off-diagonal kernel
+$`y \mapsto K(x, y)` is continuous away from {lean}`x`. -/
 theorem continuousOn_offDiagonalKernel_compl_singleton (a : Symbol n V W m)
     (x : CoordinateSpace n) : ContinuousOn (offDiagonalKernel a x) {x}ᶜ := by
   have hmaps : Set.MapsTo (fun y ↦ (x, y)) {x}ᶜ
@@ -221,8 +231,8 @@ theorem continuousOn_offDiagonalKernel_compl_singleton (a : Symbol n V W m)
     (continuous_const.prodMk continuous_id).continuousOn hmaps).congr
     fun y _ ↦ (Function.uncurry_apply_pair _ x y).symm
 
-/-- **Measurability.** The off-diagonal kernel, with its value `0` on the diagonal, is strongly
-measurable as a function of `(x, y)`, as integral operators with this kernel require. -/
+/-- *Measurability.* The off-diagonal kernel, with its value $`0` on the diagonal, is strongly
+measurable as a function of $`(x, y)`, as integral operators with this kernel require. -/
 theorem stronglyMeasurable_uncurry_offDiagonalKernel (a : Symbol n V W m) :
     MeasureTheory.StronglyMeasurable (Function.uncurry (offDiagonalKernel a)) := by
   set N := ⌊(m + n) / 2⌋₊ + 1
@@ -232,9 +242,10 @@ theorem stronglyMeasurable_uncurry_offDiagonalKernel (a : Symbol n V W m) :
   -- By definition, the kernel is this measurable scalar times a continuous kernel.
   exact hs.stronglyMeasurable.smul hK.stronglyMeasurable
 
-/-- **Smoothness off the diagonal.** The off-diagonal kernel is smooth on `{(x, y) | x ≠ y}`: for
-each `k`, choosing `N` with `m - 2N + k < -n` makes the kernel of `Δ_ξ^N a` of class `C^k`
-(`TauCeti.Symbol.contDiff_quantizationKernel`). -/
+/-- *Smoothness off the diagonal.* The off-diagonal kernel is smooth on
+{forward_lean}`{(x, y) | x ≠ y}`: for each $`k`, choosing $`N` with $`m - 2N + k < -n` makes the
+kernel of $`\Delta_{\xi}^N a` of class $`C^k` ({name}`TauCeti.Symbol.contDiff_quantizationKernel`).
+-/
 theorem contDiffOn_offDiagonalKernel (a : Symbol n V W m) :
     ContDiffOn ℝ ∞ (Function.uncurry (offDiagonalKernel a)) {p | p.1 ≠ p.2} := by
   refine contDiffOn_infty.2 fun k ↦ ?_
@@ -251,17 +262,17 @@ theorem contDiffOn_offDiagonalKernel (a : Symbol n V W m) :
     (by linarith)).contDiffOn (s := {p | p.1 ≠ p.2})
   exact (hs.smul hK).congr fun p hp ↦ offDiagonalKernel_eq a (by linarith) hp
 
-/-- **Smoothness off the diagonal for symbols of order `m < -n`.** The absolutely convergent kernel
-`K_a` is smooth on `{(x, y) | x ≠ y}`. -/
+/-- *Smoothness off the diagonal for symbols of order $`m < -n`.* The absolutely convergent kernel
+$`K_a` is smooth on {forward_lean}`{(x, y) | x ≠ y}`. -/
 theorem contDiffOn_quantizationKernel (a : Symbol n V W m) (hm : m < -n) :
     ContDiffOn ℝ ∞ (Function.uncurry (quantizationKernel a.coefficient)) {p | p.1 ≠ p.2} :=
   (contDiffOn_offDiagonalKernel a).congr fun _ hp ↦
     (offDiagonalKernel_eq_quantizationKernel a hm hp).symm
 
-/-- **Uniqueness of the kernel off the diagonal.** On an open set `U` not containing `x`, a kernel
-`K` continuous on `U` that represents `u ↦ Op(a) u (x)` on the compactly supported Schwartz
-functions supported in `U` is the off-diagonal kernel: `K y = offDiagonalKernel a x y` for every
-`y ∈ U`. -/
+/-- *Uniqueness of the kernel off the diagonal.* On an open set {lean}`U` not containing {lean}`x`,
+a kernel {lean}`K` continuous on {lean}`U` that represents $`u \mapsto \operatorname{Op}(a) u (x)`
+on the compactly supported Schwartz functions supported in {lean}`U` is the off-diagonal kernel:
+$`K(y) = \operatorname{offDiagonalKernel}(a, x, y)` for every $`y \in U`. -/
 theorem eqOn_offDiagonalKernel_of_forall [CompleteSpace V] [CompleteSpace W] (a : Symbol n V W m)
     {x : CoordinateSpace n} {U : Set (CoordinateSpace n)} (hU : IsOpen U) (hxU : x ∉ U)
     {K : CoordinateSpace n → V →L[ℂ] W} (hK : ContinuousOn K U)
@@ -275,8 +286,8 @@ theorem eqOn_offDiagonalKernel_of_forall [CompleteSpace V] [CompleteSpace W] (a 
   rw [← h u hu huU,
     quantizeSchwartzValue_eq_integral_offDiagonalKernel a hu fun hx ↦ hxU (huU hx)]
 
-/-- **Decay off the diagonal.** For every `N` with `m - 2N < -n` and every compact set `K` of
-positions, `‖K(x, y)‖ ≤ C ‖x - y‖^(-2N)` for `x ∈ K` and all `y`. -/
+/-- *Decay off the diagonal.* For every {lean}`N` with $`m - 2N < -n` and every compact set
+{lean}`K` of positions, $`\|K(x, y)\| \le C \|x - y\|^{-2N}` for $`x \in K` and all $`y`. -/
 theorem exists_norm_offDiagonalKernel_le (a : Symbol n V W m) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) {N : ℕ} (hN : m - 2 * N < -n) :
     ∃ C, ∀ x ∈ K, ∀ y, ‖offDiagonalKernel a x y‖ ≤ C / ‖x - y‖ ^ (2 * N) := by
@@ -304,8 +315,8 @@ theorem exists_norm_offDiagonalKernel_le (a : Symbol n V W m) {K : Set (Coordina
   gcongr
   exact hk.trans (mul_le_mul_of_nonneg_left hint (by positivity))
 
-/-- The off-diagonal kernel at `(x, y)` only depends on the coefficient of the symbol at the
-position `x`, and not on the order at which the symbol is regarded. -/
+/-- The off-diagonal kernel at $`(x, y)` only depends on the coefficient of the symbol at the
+position {lean}`x`, and not on the order at which the symbol is regarded. -/
 theorem offDiagonalKernel_congr {m' : ℝ} {a : Symbol n V W m} {b : Symbol n V W m'}
     {x : CoordinateSpace n} (h : ∀ ξ, a.coefficient (x, ξ) = b.coefficient (x, ξ))
     (y : CoordinateSpace n) : offDiagonalKernel a x y = offDiagonalKernel b x y := by
@@ -323,7 +334,7 @@ theorem offDiagonalKernel_congr {m' : ℝ} {a : Symbol n V W m} {b : Symbol n V 
   simp only [hΔ]
 
 /-- For a smoothing symbol, the off-diagonal kernel is the absolutely convergent kernel
-`TauCeti.quantizationKernel`. -/
+{name}`TauCeti.quantizationKernel`. -/
 theorem IsSmoothing.offDiagonalKernel_eq_quantizationKernel {a : Symbol n V W m}
     (ha : a.IsSmoothing) {x y : CoordinateSpace n} (hxy : x ≠ y) :
     offDiagonalKernel a x y = quantizationKernel a.coefficient x y := by
@@ -341,9 +352,9 @@ open Filter Metric Set
 
 variable (φ : ContDiffBump (0 : CoordinateSpace n))
 
-/-- **Littlewood–Paley decomposition of the off-diagonal kernel.** Off the diagonal, the kernel
-of a symbol `a` is the sum of the absolutely convergent kernels of its Littlewood–Paley pieces
-`aⱼ(x, ξ) = ψⱼ(ξ) a(x, ξ)`. -/
+/-- *Littlewood–Paley decomposition of the off-diagonal kernel.* Off the diagonal, the kernel
+of a symbol {lean}`a` is the sum of the absolutely convergent kernels of its Littlewood–Paley pieces
+$`a_j(x, \xi) = \psi_j(\xi) a(x, \xi)`. -/
 theorem hasSum_quantizationKernel_littlewoodPaleyPiece (a : Symbol n V W m)
     {x y : CoordinateSpace n} (hxy : x ≠ y) :
     HasSum (fun j => quantizationKernel (a.littlewoodPaleyPiece φ j).coefficient x y)

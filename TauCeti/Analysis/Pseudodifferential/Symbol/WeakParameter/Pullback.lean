@@ -8,50 +8,57 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Pullback
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of weakly parameter-dependent symbols along diffeomorphisms
 
-A diffeomorphism `κ` of `ℝⁿ` pulls a symbol `a(y, η)` back to
-`κ^* a (x, ξ) = a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)` (`TauCeti.Symbol.pullback`), the composition of `a` with the
-map that `κ` induces on covectors. This file shows that the classes of weakly parameter-dependent
-symbols of Grubb and Seeley (`TauCeti.WeakParameterSymbol`) are invariant under this change of
-coordinates: for a symbol `a(x, ξ, r)` of frequency order `m` and anisotropy `d`, holomorphic in the
-reciprocal spectral parameter `r ∈ R`, the pullback
+A diffeomorphism $`\kappa` of $`\mathbb{R}^n` pulls a symbol $`a(y, \eta)` back to
+$`\kappa^* a(x, \xi) = a(\kappa(x), (D\kappa(x)^{T})^{-1} \xi)` ({name}`TauCeti.Symbol.pullback`),
+the composition of $`a` with the map that $`\kappa` induces on covectors. This file shows that the
+classes of weakly parameter-dependent symbols of Grubb and Seeley
+({name}`TauCeti.WeakParameterSymbol`) are invariant under this change of coordinates: for a symbol
+$`a(x, \xi, r)` of frequency order $`m` and anisotropy $`d`, holomorphic in the reciprocal spectral
+parameter $`r \in R`, the pullback
 
-`κ^* a (x, ξ, r) = a(κ x, (Dκ(x)ᵀ)⁻¹ ξ, r)`,
+$`\kappa^* a(x, \xi, r) = a(\kappa(x), (D\kappa(x)^{T})^{-1} \xi, r)`,
 
-taken at each value of the parameter, is again of frequency order `m` and anisotropy `d`
-(`TauCeti.WeakParameterSymbol.pullback`). Its `j`-th parameter derivative at `r` is the pullback of
-the `j`-th parameter derivative of `a` (`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_pullback`),
-since the change of coordinates does not touch the parameter.
+taken at each value of the parameter, is again of frequency order $`m` and anisotropy $`d`
+({forward}`TauCeti.WeakParameterSymbol.pullback`). Its $`j`-th parameter derivative at $`r` is the
+pullback of the $`j`-th parameter derivative of $`a`
+({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_pullback`), since the change of
+coordinates does not touch the parameter.
 
-The content is the uniformity in the parameter. The symbol estimates of `a` hold with constants
-independent of `r ∈ R`, and those of `κ^* a` must as well. This holds because the pullback of
-ordinary symbols is continuous for the symbol topologies (`TauCeti.Symbol.continuous_pullback`): it
-maps a family of symbols with uniformly bounded seminorms, a bounded set of the symbol class, to a
-bounded set. The pullback commutes with the operations of the calculus: order inclusions, pointwise
-composition and parameter-independent symbols, and it is functorial in `κ`.
+The content is the uniformity in the parameter. The symbol estimates of $`a` hold with constants
+independent of $`r \in R`, and those of $`\kappa^* a` must as well. This holds because the pullback
+of ordinary symbols is continuous for the symbol topologies
+({name}`TauCeti.Symbol.continuous_pullback`): it maps a family of symbols with uniformly bounded
+seminorms, a bounded set of the symbol class, to a bounded set. The pullback commutes with the
+operations of the calculus: order inclusions, pointwise composition and parameter-independent
+symbols, and it is functorial in $`\kappa`.
 
 ## Main declarations
 
-* `TauCeti.WeakParameterSymbol.pullback`: the pullback, a linear map of every class.
-* `TauCeti.WeakParameterSymbol.coefficient_pullback`,
-  `TauCeti.WeakParameterSymbol.toSymbol_pullback`,
-  `TauCeti.WeakParameterSymbol.iteratedDerivSymbol_pullback`: its coefficient, its values and its
-  parameter derivatives.
-* `TauCeti.WeakParameterSymbol.pullback_comp`, `TauCeti.WeakParameterSymbol.pullback_inclusion`,
-  `TauCeti.WeakParameterSymbol.pullback_ofSymbol`: compatibility with the calculus.
-* `TauCeti.WeakParameterSymbol.pullback_refl`, `TauCeti.WeakParameterSymbol.pullback_trans`:
-  functoriality.
+* {forward}`TauCeti.WeakParameterSymbol.pullback`: the pullback, a linear map of every class.
+* {forward}`TauCeti.WeakParameterSymbol.coefficient_pullback`,
+  {forward}`TauCeti.WeakParameterSymbol.toSymbol_pullback`,
+  {forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_pullback`: its coefficient, its values
+  and its parameter derivatives.
+* {forward}`TauCeti.WeakParameterSymbol.pullback_comp`,
+  {forward}`TauCeti.WeakParameterSymbol.pullback_inclusion`,
+  {forward}`TauCeti.WeakParameterSymbol.pullback_ofSymbol`: compatibility with the calculus.
+* {forward}`TauCeti.WeakParameterSymbol.pullback_refl`,
+  {forward}`TauCeti.WeakParameterSymbol.pullback_trans`: functoriality.
 
 ## References
 
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* G. Grubb and L. Hansen, *Complex powers of resolvents of pseudodifferential operators*,
+* G. Grubb and L. Hansen, _Complex powers of resolvents of pseudodifferential operators_,
   Comm. Partial Differential Equations 27 (2002), Definition 2.1 and §4.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1,
   Theorem 18.1.17.
 -/
 
@@ -70,9 +77,10 @@ variable {n : ℕ} {R : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddComm
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {d m : ℝ}
   (κ : CoordinateSpace n ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ CoordinateSpace n)
 
-/-- The pullbacks `κ^* (∂_r^j a(·, ·, r))` of the parameter derivatives of `a` have seminorms
-bounded uniformly in `r ∈ R`: the derivatives form a bounded set of symbols, and the continuous
-linear map `TauCeti.Symbol.pullbackCLM` maps bounded sets to bounded sets. -/
+/-- The pullbacks $`\kappa^* (\partial_r^j a(\cdot, \cdot, r))` of the parameter derivatives of
+{lean}`a` have seminorms bounded uniformly in $`r \in R`: the derivatives form a bounded set of
+symbols, and the continuous linear map {name}`TauCeti.Symbol.pullbackCLM` maps bounded sets to
+bounded sets. -/
 private theorem exists_seminorm_pullback_iteratedDerivSymbol_le
     (a : WeakParameterSymbol n R V W d m) (j : ℕ)
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
@@ -90,11 +98,12 @@ private theorem exists_seminorm_pullback_iteratedDerivSymbol_le
       (K, α, β)
   exact ⟨C, fun r hr ↦ by simpa using (hC _ ⟨_, ⟨⟨r, hr⟩, rfl⟩, rfl⟩).le⟩
 
-/-- **The pullback of a weakly parameter-dependent symbol along a diffeomorphism** `κ` of `ℝⁿ`: the
-symbol `(x, ξ, r) ↦ a(κ x, (Dκ(x)ᵀ)⁻¹ ξ, r)`, of the same frequency order and anisotropy. At each
-value of the parameter it is the pullback `TauCeti.Symbol.pullback` of ordinary symbols
-(`TauCeti.WeakParameterSymbol.toSymbol_pullback`), and so are its parameter derivatives
-(`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_pullback`). -/
+/-- *The pullback of a weakly parameter-dependent symbol along a diffeomorphism* {lean}`κ` of
+$`\mathbb{R}^n`: the symbol $`(x, \xi, r) \mapsto a(\kappa(x), (D\kappa(x)^{T})^{-1} \xi, r)`, of
+the same frequency order and anisotropy. At each value of the parameter it is the pullback
+{name}`TauCeti.Symbol.pullback` of ordinary symbols
+({forward}`TauCeti.WeakParameterSymbol.toSymbol_pullback`), and so are its parameter derivatives
+({forward}`TauCeti.WeakParameterSymbol.iteratedDerivSymbol_pullback`). -/
 def pullback : WeakParameterSymbol n R V W d m →ₗ[ℂ] WeakParameterSymbol n R V W d m where
   toFun a := ofIteratedDerivSymbol
     (fun p ↦ a.coefficient (κ p.1, ContinuousLinearMap.adjoint (fderiv ℝ κ.symm (κ p.1)) p.2))
@@ -114,8 +123,8 @@ theorem coefficient_pullback (a : WeakParameterSymbol n R V W d m)
       a.coefficient (κ p.1, ContinuousLinearMap.adjoint (fderiv ℝ κ.symm (κ p.1)) p.2) r := by
   simp [pullback]
 
-/-- The `j`-th parameter derivative of the pullback is the pullback of the `j`-th parameter
-derivative. -/
+/-- The {lean}`j`-th parameter derivative of the pullback is the pullback of the {lean}`j`-th
+parameter derivative. -/
 @[simp]
 theorem iteratedDerivSymbol_pullback (a : WeakParameterSymbol n R V W d m) (j : ℕ) {r : ℂ}
     (hr : r ∈ R) :
@@ -160,7 +169,8 @@ theorem pullback_refl (a : WeakParameterSymbol n R V W d m) :
   WeakParameterSymbol.ext (funext fun _ ↦ funext fun _ ↦ by
     simp [Diffeomorph.coe_refl, ContinuousLinearMap.adjoint_id])
 
-/-- **Functoriality**: pulling back along `κ₂ ∘ κ₁` is pulling back along `κ₂`, then along `κ₁`. -/
+/-- *Functoriality*: pulling back along $`\kappa_2 \circ \kappa_1` is pulling back along {lean}`κ₂`,
+then along {lean}`κ₁`. -/
 @[simp]
 theorem pullback_trans
     (κ₁ κ₂ : CoordinateSpace n ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯

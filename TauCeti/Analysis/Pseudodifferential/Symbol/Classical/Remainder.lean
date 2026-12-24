@@ -8,32 +8,36 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
 import TauCeti.Analysis.Pseudodifferential.Symbol.Map
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Remainders of classical symbols
 
-The remainder `a - ∑_{j<N} χ(ξ) a_{m-j}` after `N` terms is linear in the classical symbol `a`
-(`TauCeti.ClassicalSymbol.remainderLinearMap`). The remainders of the classical symbol
-`χ(ξ) a(x, ξ)` of a homogeneous symbol, of the inclusion of a classical symbol of lower order, and
-of the tail `a - χ(ξ) a_m` are computed explicitly
-(`TauCeti.ClassicalSymbol.remainder_ofHomogeneous_succ`,
-`TauCeti.ClassicalSymbol.remainder_inclusion_add`, `TauCeti.ClassicalSymbol.remainder_tail`).
+The remainder $`a - \sum_{j<N} \chi(\xi) a_{m-j}` after $`N` terms is linear in the classical symbol
+$`a` ({forward}`TauCeti.ClassicalSymbol.remainderLinearMap`). The remainders of the classical symbol
+$`\chi(\xi) a(x, \xi)` of a homogeneous symbol, of the inclusion of a classical symbol of lower
+order, and of the tail $`a - \chi(\xi) a_m` are computed explicitly
+({forward}`TauCeti.ClassicalSymbol.remainder_ofHomogeneous_succ`,
+{forward}`TauCeti.ClassicalSymbol.remainder_inclusion_add`,
+{forward}`TauCeti.ClassicalSymbol.remainder_tail`).
 
-If every homogeneous term of a classical symbol `a` from index `K` on vanishes, then its remainder
-`a - ∑_{j<N} χ(ξ) a_{m-j}` after `N ≥ K` terms equals its remainder after `K` terms
-(`TauCeti.ClassicalSymbol.coefficient_remainder_eq_of_term_eq_zero`). Since the remainder after
-`N` terms has order `m - N`, these remainders are then smoothing
-(`TauCeti.ClassicalSymbol.isSmoothing_remainder_of_term_eq_zero`). In particular, after any
+If every homogeneous term of a classical symbol $`a` from index $`K` on vanishes, then its remainder
+$`a - \sum_{j<N} \chi(\xi) a_{m-j}` after $`N \ge K` terms equals its remainder after $`K` terms
+({forward}`TauCeti.ClassicalSymbol.coefficient_remainder_eq_of_term_eq_zero`). Since the remainder
+after $`N` terms has order $`m - N`, these remainders are then smoothing
+({forward}`TauCeti.ClassicalSymbol.isSmoothing_remainder_of_term_eq_zero`). In particular, after any
 positive number of terms the remainder of the classical symbol
-`TauCeti.ClassicalSymbol.ofContDiffHomogeneous f` of a smooth coefficient `f`, homogeneous in the
-frequency, is `(1 - χ(ξ)) f(x, ξ)`
-(`TauCeti.ClassicalSymbol.coefficient_remainder_ofContDiffHomogeneous`).
+{forward}`TauCeti.ClassicalSymbol.ofContDiffHomogeneous` applied to $`f` of a smooth coefficient
+$`f`, homogeneous in the frequency, is $`(1 - \chi(\xi)) f(x, \xi)`
+({forward}`TauCeti.ClassicalSymbol.coefficient_remainder_ofContDiffHomogeneous`).
 
-A symbol `p` that agrees near a compact set `K` with the principal symbol `σ(a)` at large
-frequencies, such as a model of `σ(a)` modified at low frequencies or far from `K`, can replace the
-first cut-off term of `a`: near `K`, `a = p + ∑_{l < N} χ(ξ) a_{m-(l+1)} + e` for a symbol `e` of
-order `m - (N + 1)` with compact spatial support
-(`TauCeti.ClassicalSymbol.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add`).
+A symbol $`p` that agrees near a compact set $`K` with the principal symbol $`\sigma(a)` at large
+frequencies, such as a model of $`\sigma(a)` modified at low frequencies or far from $`K`, can
+replace the first cut-off term of $`a`: near $`K`, $`a = p + \sum_{l < N} \chi(\xi) a_{m-(l+1)} + e`
+for a symbol $`e` of order $`m - (N + 1)` with compact spatial support
+({forward}`TauCeti.ClassicalSymbol.exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add`).
 -/
 
 public section
@@ -49,8 +53,8 @@ open HomogeneousSymbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ}
 
-/-- If every homogeneous term of `a` from index `K` on vanishes, then the remainder after any
-`N ≥ K` terms equals the remainder after `K` terms. -/
+/-- If every homogeneous term of {lean}`a` from index {lean}`K` on vanishes, then the remainder
+after any $`N \ge K` terms equals the remainder after {lean}`K` terms. -/
 theorem coefficient_remainder_eq_of_term_eq_zero (a : ClassicalSymbol n V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) {K N : ℕ} (hK : ∀ k, a.term (k + K) = 0)
     (hN : K ≤ N) (p : CoordinateSpace n × CoordinateSpace n) :
@@ -59,9 +63,9 @@ theorem coefficient_remainder_eq_of_term_eq_zero (a : ClassicalSymbol n V W m)
   rw [coefficient_remainder, coefficient_remainder, Finset.sum_range_add,
     Finset.sum_eq_zero (s := Finset.range k) fun j _ ↦ by rw [add_comm, hK]; simp, add_zero]
 
-/-- If every homogeneous term of `a` from index `K` on vanishes, then the remainder after any
-`N ≥ K` terms is smoothing: it agrees with the remainders after more terms, of arbitrarily
-negative order. -/
+/-- If every homogeneous term of {lean}`a` from index {lean}`K` on vanishes, then the remainder
+after any $`N \ge K` terms is smoothing: it agrees with the remainders after more terms, of
+arbitrarily negative order. -/
 theorem isSmoothing_remainder_of_term_eq_zero (a : ClassicalSymbol n V W m)
     (χ : FrequencyCutoff (CoordinateSpace n)) {K N : ℕ} (hK : ∀ k, a.term (k + K) = 0)
     (hN : K ≤ N) : (a.remainder χ N).IsSmoothing :=
@@ -71,8 +75,9 @@ theorem isSmoothing_remainder_of_term_eq_zero (a : ClassicalSymbol n V W m)
         (hN.trans (Nat.le_add_right N M)), coefficient_remainder_eq_of_term_eq_zero a χ hK hN]⟩
 
 /-- After any positive number of terms, the remainder of the classical symbol
-`ClassicalSymbol.ofContDiffHomogeneous f` of a smooth coefficient `f`, homogeneous in the frequency,
-is `(1 - χ(ξ)) f(x, ξ)`, which vanishes at frequencies of norm at least `2`. -/
+{lean}`ClassicalSymbol.ofContDiffHomogeneous f` of a smooth coefficient {lean}`f`, homogeneous in
+the frequency, is $`(1 - \chi(\xi)) f(x, \xi)`, which vanishes at frequencies of norm at least $`2`.
+-/
 theorem coefficient_remainder_ofContDiffHomogeneous
     (f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f)
     (hhom : ∀ x ξ, ξ ≠ 0 → ∀ t : ℝ, 0 < t → f (x, t • ξ) = t ^ m • f (x, ξ))
@@ -87,7 +92,7 @@ theorem coefficient_remainder_ofContDiffHomogeneous
   · simp
   · simp [← coefficient_principal, coefficient_mk'_of_ne_zero _ _ _ hξ, sub_smul]
 
-/-! ### The remainders as linear maps -/
+/-! ## The remainders as linear maps -/
 
 section Linear
 
@@ -134,8 +139,8 @@ theorem remainder_sum {ι : Type*} (s : Finset ι) (a : ι → ClassicalSymbol n
     fun a b => remainder_add χ N a b) a s
 
 variable (n V W m) in
-/-- The remainder `a ↦ a - ∑_{j<N} χ(ξ) a_{m-j}` after `N` terms, as a linear map to the symbols
-of order `m - N`. -/
+/-- The remainder $`a \mapsto a - \sum_{j<N} \chi(\xi) a_{m-j}` after {lean}`N` terms, as a linear
+map to the symbols of order $`m - N`. -/
 def remainderLinearMap : ClassicalSymbol n V W m →ₗ[ℂ] Symbol n V W (m - N) where
   toFun a := a.remainder χ N
   map_add' a b := remainder_add χ N a b
@@ -153,13 +158,13 @@ section Remainders
 
 variable (χ : FrequencyCutoff (CoordinateSpace n))
 
-/-- The remainder after no terms, included in the symbols of order `m`, is the full symbol. -/
+/-- The remainder after no terms, included in the symbols of order {lean}`m`, is the full symbol. -/
 @[simp]
 theorem inclusion_remainder_zero (a : ClassicalSymbol n V W m) :
     Symbol.inclusion (by simp) (a.remainder χ 0) = a.toSymbol :=
   Symbol.ext <| funext fun p => by simp
 
-/-- Before any term is removed, the remainder of the classical symbol `χ(ξ) a(x, ξ)` is the
+/-- Before any term is removed, the remainder of the classical symbol $`\chi(\xi) a(x, \xi)` is the
 cut-off term itself. -/
 @[simp]
 theorem remainder_ofHomogeneous_zero
@@ -167,7 +172,7 @@ theorem remainder_ofHomogeneous_zero
     (ofHomogeneous χ a).remainder χ 0 = Symbol.inclusion (by simp) (cutoffSymbol χ a) :=
   Symbol.ext <| funext fun p => by simp
 
-/-- The remainder of the classical symbol `χ(ξ) a(x, ξ)` after its leading term vanishes. -/
+/-- The remainder of the classical symbol $`\chi(\xi) a(x, \xi)` after its leading term vanishes. -/
 @[simp]
 theorem remainder_ofHomogeneous_succ
     (a : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) (N : ℕ) :
@@ -176,8 +181,8 @@ theorem remainder_ofHomogeneous_succ
 
 variable {m' : ℝ} (k : ℕ) (hk : m' = m - k) (b : ClassicalSymbol n V W m')
 
-/-- After `k + M` terms, the remainder of the inclusion of a classical symbol `b` of order
-`m - k` is the remainder of `b` after `M` terms. -/
+/-- After $`k + M` terms, the remainder of the inclusion of a classical symbol {lean}`b` of order
+$`m - k` is the remainder of {lean}`b` after {lean}`M` terms. -/
 @[simp]
 theorem remainder_inclusion_add (M : ℕ) :
     (inclusion k hk b).remainder χ (k + M) =
@@ -189,8 +194,8 @@ theorem remainder_inclusion_add (M : ℕ) :
       simp [term_inclusion_of_lt k hk b (Finset.mem_range.1 hj)], zero_add]
     simp
 
-/-- Before `k` terms, the remainder of the inclusion of a classical symbol `b` of order `m - k` is
-the full symbol of `b`. -/
+/-- Before {lean}`k` terms, the remainder of the inclusion of a classical symbol {lean}`b` of order
+$`m - k` is the full symbol of {lean}`b`. -/
 @[simp]
 theorem remainder_inclusion_of_lt {N : ℕ} (hN : N < k) :
     (inclusion k hk b).remainder χ N =
@@ -200,8 +205,8 @@ theorem remainder_inclusion_of_lt {N : ℕ} (hN : N < k) :
     rw [Finset.sum_eq_zero fun j hj => by
       simp [term_inclusion_of_lt k hk b ((Finset.mem_range.1 hj).trans hN)], sub_zero]
 
-/-- The remainders of the tail `a - χ(ξ) a_m` for the same cutoff are those of `a` after one
-more term. -/
+/-- The remainders of the tail $`a - \chi(\xi) a_m` for the same cutoff are those of {lean}`a` after
+one more term. -/
 @[simp]
 theorem remainder_tail (a : ClassicalSymbol n V W m) (N : ℕ) :
     (a.tail χ).remainder χ N =
@@ -216,14 +221,14 @@ end Remainders
 /-! ### Expansions around a symbol with the same principal part -/
 
 open Filter Topology in
-/-- **Expanding a classical symbol around a symbol with the same principal part.** Let `p` be a
-symbol of order `m` that agrees with the principal symbol `σ(a)` near a compact set `K` at the
-frequencies of norm at least some radius `ρ`. Then for every frequency cutoff `χ` and every `N`,
-near `K`,
+/-- *Expanding a classical symbol around a symbol with the same principal part.* Let {lean}`p` be a
+symbol of order {lean}`m` that agrees with the principal symbol $`\sigma(a)` near a compact set
+{lean}`K` at the frequencies of norm at least some radius {lean}`ρ`. Then for every frequency cutoff
+{lean}`χ` and every {lean}`N`, near {lean}`K`,
 
-`a = p + ∑_{l < N} χ(ξ) a_{m-(l+1)} + e`
+$`a = p + \sum_{l < N} \chi(\xi) a_{m-(l+1)} + e`
 
-for a symbol `e` of order `m - (N + 1)` with compact spatial support. -/
+for a symbol $`e` of order $`m - (N + 1)` with compact spatial support. -/
 theorem exists_eventually_coefficient_eq_add_sum_cutoffSymbol_add (a : ClassicalSymbol n V W m)
     {p : Symbol n V W m} {K : Set (CoordinateSpace n)} (hK : IsCompact K) {ρ : ℝ}
     (hp : ∀ᶠ x in 𝓝ˢ K, ∀ ξ, ρ ≤ ‖ξ‖ → p.coefficient (x, ξ) = a.principal.coefficient (x, ξ))

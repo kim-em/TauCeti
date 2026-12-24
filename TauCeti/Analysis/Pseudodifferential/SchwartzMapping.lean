@@ -12,89 +12,107 @@ import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Fourier.FourierTransformDeriv
 import TauCeti.Analysis.Fourier.FourierCharDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantizations of uniform symbols map Schwartz space to itself
 
-For a symbol `a ∈ S^m_{1,0}` whose estimates `‖∂_x^α ∂_ξ^β a(x, ξ)‖ ≤ C_{α β} ⟨ξ⟩^(m - |β|)` hold
-uniformly in the position `x` (`TauCeti.Symbol.IsUniform`), the Kohn–Nirenberg quantization
-`Op(a) u (x) = ∫ exp(2πi ⟪x, ζ⟫) a(x, 2πζ) (𝓕 u ζ) dζ` sends Schwartz functions to Schwartz
-functions, continuously (`TauCeti.Symbol.quantizeUniformCLM`). Quantizations of uniform symbols
-can therefore be composed as operators on Schwartz space, which is the setting of the uniform
-symbol calculus.
+For a symbol $`a \in S^m_{1,0}` whose estimates
+$`\|\partial_x^\alpha \partial_\xi^\beta a(x, \xi)\| \le C_{\alpha \beta} \langle\xi\rangle^{m - |\beta|}`
+hold uniformly in the position $`x` ({name}`TauCeti.Symbol.IsUniform`), the Kohn–Nirenberg
+quantization
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle x, \zeta\rangle) a(x, 2\pi\zeta) (\mathcal{F} u)(\zeta) \, d\zeta`
+sends Schwartz functions to Schwartz functions, continuously
+({forward}`TauCeti.Symbol.quantizeUniformCLM`). Quantizations of uniform symbols can therefore be
+composed as operators on Schwartz space, which is the setting of the uniform symbol calculus.
 
-The proof rests on two commutator formulas. A derivative of `Op(a) u` falls either on the input or
-on the position variable of the symbol, `∂_j (Op(a) u) = Op(a) (∂_j u) + Op(∂_{x_j} a) u`
-(`TauCeti.Symbol.coordinateDeriv_quantizeSchwartzValue`). Dually, multiplying by a coordinate
+The proof rests on two commutator formulas. A derivative of $`\operatorname{Op}(a) u` falls either
+on the input or on the position variable of the symbol,
+$`\partial_j (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\partial_j u) + \operatorname{Op}(\partial_{x_j} a) u`
+({name}`TauCeti.Symbol.coordinateDeriv_quantizeSchwartzValue`). Dually, multiplying by a coordinate
 function falls either on the input or on the frequency variable of the symbol:
 
-`x_j Op(a) u = Op(a) (x_j u) + i Op(∂_{ξ_j} a) u`
+$`x_j \operatorname{Op}(a) u = \operatorname{Op}(a) (x_j u) + i \operatorname{Op}(\partial_{\xi_j} a) u`
 
-(`TauCeti.Symbol.ofLp_smul_quantizeSchwartzValue`). It comes from an integration by parts in the
-frequency, since `x_j exp(2πi ⟪x, ζ⟫)` is a frequency derivative of `exp(2πi ⟪x, ζ⟫)` and
-multiplication by `x_j` is a frequency derivative on the Fourier side. The general form, for a
-direction `v` and a coefficient differentiable in the frequency, is
-`TauCeti.inner_smul_quantizeSchwartzValue`.
+({name}`TauCeti.Symbol.ofLp_smul_quantizeSchwartzValue`). It comes from an integration by parts in
+the frequency, since $`x_j \exp(2\pi i \langle x, \zeta\rangle)` is a frequency derivative of
+$`\exp(2\pi i \langle x, \zeta\rangle)` and multiplication by $`x_j` is a frequency derivative on
+the Fourier side. The general form, for a direction $`v` and a coefficient differentiable in the
+frequency, is {name}`TauCeti.inner_smul_quantizeSchwartzValue`.
 
 Both formulas keep the class of uniform symbols, with spatial derivatives keeping the order and
-frequency derivatives lowering it. Iterating them writes every `x^γ ∂^α (Op(a) u)` as a finite sum
-of terms `Op(b) (L u)`, with `b` a uniform symbol and `L` a continuous operator on Schwartz space,
-and each such term is bounded by a continuous seminorm of `u`
-(`TauCeti.quantizeSchwartzCLM`).
+frequency derivatives lowering it. Iterating them writes every
+$`x^\gamma \partial^\alpha (\operatorname{Op}(a) u)` as a finite sum of terms
+$`\operatorname{Op}(b) (L u)`, with $`b` a uniform symbol and $`L` a continuous operator on Schwartz
+space, and each such term is bounded by a continuous seminorm of $`u`
+({name}`TauCeti.quantizeSchwartzCLM`).
 
 The same holds for the right quantization
-`Op_R(c) u (x) = (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) c(y, ξ) u(y) dy dξ` of a uniform symbol
-(`TauCeti.Symbol.quantizeRightUniformCLM`), the form taken by formal adjoints of quantizations
-(`TauCeti.Symbol.integral_inner_quantizeUniformCLM`). It is constructed on the Fourier side: the
-Fourier transform of `Op_R(c) u` at `ζ` is
+$`\operatorname{Op}_R(c) u (x) = (2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) c(y, \xi) u(y) \, dy \, d\xi`
+of a uniform symbol ({forward}`TauCeti.Symbol.quantizeRightUniformCLM`), the form taken by formal
+adjoints of quantizations
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Adjoint.Basic")}`TauCeti.Symbol.integral_inner_quantizeUniformCLM`).
+It is constructed on the Fourier side: the Fourier transform of $`\operatorname{Op}_R(c) u` at
+$`\zeta` is
 
-`𝓕 (y ↦ c(y, 2πζ) u(y)) (ζ) = ∫ exp(-2πi ⟪y, ζ⟫) c(y, 2πζ) u(y) dy`,
+$`\mathcal{F}(y \mapsto c(y, 2\pi\zeta) u(y)) (\zeta) = \int \exp(-2\pi i \langle y, \zeta\rangle) c(y, 2\pi\zeta) u(y) \, dy`,
 
-and this function of `ζ` is a Schwartz function depending continuously on `u`. The two commutator
-formulas exchange their roles. Multiplying by a frequency coordinate `ζ_j` is an integration by
-parts in the position, giving the position derivative of the symbol or of the input, which keeps
-the order. Differentiating in `ζ_j` gives the frequency derivative of the symbol, of one order
-lower, or multiplies the input by `y_j`. Since multiplying by `ζ_j` does not lower the order, the
-uniform bound on the profile itself needs one more step for symbols of positive order: writing
-`c = ⟨ξ / 2π⟩ ^ (-2) c + ∑ⱼ (ξ_j / 2π)² ⟨ξ / 2π⟩ ^ (-2) c` trades each factor `ξ_j` for a
-multiplication by `ζ_j` and lowers the order of the remaining symbols by one, down to order `0`,
-where the profile is bounded by `‖u‖_{L¹}`.
+and this function of $`\zeta` is a Schwartz function depending continuously on $`u`. The two
+commutator formulas exchange their roles. Multiplying by a frequency coordinate $`\zeta_j` is an
+integration by parts in the position, giving the position derivative of the symbol or of the input,
+which keeps the order. Differentiating in $`\zeta_j` gives the frequency derivative of the symbol,
+of one order lower, or multiplies the input by $`y_j`. Since multiplying by $`\zeta_j` does not
+lower the order, the uniform bound on the profile itself needs one more step for symbols of positive
+order: writing
+$`c = \langle\xi / 2\pi\rangle^{-2} c + \sum_j (\xi_j / 2\pi)^2 \langle\xi / 2\pi\rangle^{-2} c`
+trades each factor $`\xi_j` for a multiplication by $`\zeta_j` and lowers the order of the remaining
+symbols by one, down to order $`0`, where the profile is bounded by $`\|u\|_{L^1}`.
 
 ## Main results
 
-* `TauCeti.Symbol.quantizeUniformCLM`: the quantization of a uniform symbol as a continuous linear
-  map `𝓢(ℝⁿ, V) →L[ℂ] 𝓢(ℝⁿ, W)`.
-* `TauCeti.Symbol.quantizeUniformCLM_add`, `TauCeti.Symbol.quantizeUniformCLM_smul`,
-  `TauCeti.Symbol.quantizeUniformCLM_zero`, `TauCeti.Symbol.quantizeUniformCLM_neg`,
-  `TauCeti.Symbol.quantizeUniformCLM_sub`, `TauCeti.Symbol.quantizeUniformCLM_sum`,
-  `TauCeti.Symbol.quantizeUniformCLM_inclusion`, `TauCeti.Symbol.quantizeUniformCLM_congr`: the
-  quantization is linear in the symbol and depends only on its coefficient, not on the order.
-* `TauCeti.Symbol.lineDerivOp_quantizeUniformCLM`,
-  `TauCeti.Symbol.smulLeftCLM_quantizeUniformCLM`: the two commutator formulas in Schwartz space.
-* `TauCeti.Symbol.quantizeUniformCLM_lineDerivOp`: a derivative on the right of `Op(c)` is the
-  multiplication of `c` by `i ⟪ξ, v⟫`, with no lower-order correction.
-* `TauCeti.Symbol.laplacianCommutator`, `TauCeti.Symbol.laplacian_quantizeUniformCLM`: applying
-  both derivative formulas twice in every coordinate gives the exact commutator
-  `Δ (Op(a) u) = Op(a) (Δ u) + Op((Δ_x + 2i ⟪ξ, ∇_x⟫) a) u`, whose symbol is uniform of order
-  `m + 1`.
-* `TauCeti.Symbol.besselMultiplier_two_quantizeUniformCLM`: the same commutator for the Bessel
-  multiplier `J² = 1 - (2π)⁻² Δ` of order `2`.
-* `TauCeti.Symbol.quantizeUniformCLM_const`: a constant symbol `T` quantizes to the composition
-  with `T`.
-* `TauCeti.Symbol.quantizeRightUniformCLM`: the right quantization of a uniform symbol as a
-  continuous linear map `𝓢(ℝⁿ, V) →L[ℂ] 𝓢(ℝⁿ, W)`, with its formula
-  `TauCeti.Symbol.quantizeRightUniformCLM_apply`, its Fourier transform
-  `TauCeti.Symbol.fourier_quantizeRightUniformCLM`, its linearity in the symbol
-  (`TauCeti.Symbol.quantizeRightUniformCLM_add` and its companions) and its dependence only on
-  the integrand `c(y, ξ) (u y)`
-  (`TauCeti.Symbol.quantizeRightUniformCLM_eq_of_coefficient_apply_eq`).
-* `TauCeti.Symbol.IsUniform.integrable_coefficient_apply`: `y ↦ c(y, ξ) u(y)` is integrable for a
-  uniform symbol `c` and a Schwartz function `u`.
+* {forward}`TauCeti.Symbol.quantizeUniformCLM`: the quantization of a uniform symbol as a continuous
+  linear map from $`\mathcal{S}(\mathbb{R}^n, V)` to $`\mathcal{S}(\mathbb{R}^n, W)`,
+  $`\mathbb{C}`-linear.
+* {forward}`TauCeti.Symbol.quantizeUniformCLM_add`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_smul`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_zero`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_neg`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_sub`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_sum`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_inclusion`,
+  {forward}`TauCeti.Symbol.quantizeUniformCLM_congr`: the quantization is linear in the symbol and
+  depends only on its coefficient, not on the order.
+* {forward}`TauCeti.Symbol.lineDerivOp_quantizeUniformCLM`,
+  {forward}`TauCeti.Symbol.smulLeftCLM_quantizeUniformCLM`: the two commutator formulas in Schwartz
+  space.
+* {forward}`TauCeti.Symbol.quantizeUniformCLM_lineDerivOp`: a derivative on the right of
+  $`\operatorname{Op}(c)` is the multiplication of $`c` by $`i \langle\xi, v\rangle`, with no
+  lower-order correction.
+* {forward}`TauCeti.Symbol.laplacianCommutator`,
+  {forward}`TauCeti.Symbol.laplacian_quantizeUniformCLM`: applying both derivative formulas twice in
+  every coordinate gives the exact commutator
+  $`\Delta (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\Delta u) + \operatorname{Op}((\Delta_x + 2i \langle\xi, \nabla_x\rangle) a) u`,
+  whose symbol is uniform of order $`m + 1`.
+* {forward}`TauCeti.Symbol.besselMultiplier_two_quantizeUniformCLM`: the same commutator for the
+  Bessel multiplier $`J^2 = 1 - (2\pi)^{-2} \Delta` of order $`2`.
+* {forward}`TauCeti.Symbol.quantizeUniformCLM_const`: a constant symbol $`T` quantizes to the
+  composition with $`T`.
+* {forward}`TauCeti.Symbol.quantizeRightUniformCLM`: the right quantization of a uniform symbol as a
+  continuous linear map from $`\mathcal{S}(\mathbb{R}^n, V)` to $`\mathcal{S}(\mathbb{R}^n, W)`,
+  $`\mathbb{C}`-linear, with its formula {forward}`TauCeti.Symbol.quantizeRightUniformCLM_apply`,
+  its Fourier transform {forward}`TauCeti.Symbol.fourier_quantizeRightUniformCLM`, its linearity in
+  the symbol ({forward}`TauCeti.Symbol.quantizeRightUniformCLM_add` and its companions) and its
+  dependence only on the integrand $`c(y, \xi) (u y)`
+  ({forward}`TauCeti.Symbol.quantizeRightUniformCLM_eq_of_coefficient_apply_eq`).
+* {forward}`TauCeti.Symbol.IsUniform.integrable_coefficient_apply`: $`y \mapsto c(y, \xi) u(y)` is
+  integrable for a uniform symbol $`c` and a Schwartz function $`u`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.6.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.6.
 -/
 
 public section
@@ -115,8 +133,8 @@ variable {n : ℕ} {m : ℝ}
 
 /-! ### Seminorm bounds -/
 
-/-- A family `Φ u x` of reals, indexed by Schwartz functions `u` and points `x`, is bounded by a
-continuous seminorm of `u`, uniformly in `x`. -/
+/-- A family $`\Phi u x` of reals, indexed by Schwartz functions $`u` and points $`x`, is bounded by
+a continuous seminorm of $`u`, uniformly in $`x`. -/
 private def IsControlled (Φ : 𝓢(CoordinateSpace n, V) → CoordinateSpace n → ℝ) : Prop :=
   ∃ q : Seminorm ℂ 𝓢(CoordinateSpace n, V), Continuous q ∧ ∀ u x, Φ u x ≤ q u
 
@@ -167,8 +185,10 @@ private lemma isControlled_norm_quantizeSchwartzValue {a : Symbol n V W m} (ha :
   exact ⟨(normSeminorm ℂ _).comp L.toLinearMap, continuous_norm.comp L.continuous,
     fun u x ↦ by simpa [L] using (L u).norm_coe_le_norm x⟩
 
-/-- **The main estimate.** For a uniform symbol `a`, a word `w` of coordinate indices and an
-order `N`, `|∏ᵢ x_{w i}| ‖D^N (Op(a) u) (x)‖` is bounded by a continuous seminorm of `u`. -/
+/-- *The main estimate.* For a uniform symbol {lean}`a`, a word {lean}`w` of coordinate indices and
+an order {lean}`N`, $`|\prod_i x_{w(i)}| \|D^N (\operatorname{Op}(a) u) (x)\|` is bounded by a
+continuous seminorm of $`u`.
+-/
 private lemma isControlled_prod_mul_norm_iteratedFDeriv (N : ℕ) :
     ∀ (k : ℕ) (w : Fin k → Fin n) {m : ℝ} {a : Symbol n V W m}, a.IsUniform →
       IsControlled fun u x ↦
@@ -210,9 +230,9 @@ private lemma isControlled_prod_mul_norm_iteratedFDeriv (N : ℕ) :
         (by exact_mod_cast le_top))]
     exact norm_add_le _ _
 
-/-- **Schwartz seminorm estimates.** If, for every word `w` of coordinate indices of length `k`,
-`|∏ᵢ x_{w i}| ‖D^N (F u) (x)‖` is bounded by a continuous seminorm of `u`, then so is
-`‖x‖ ^ k ‖D^N (F u) (x)‖`, in the form required by `SchwartzMap.mkCLM`. -/
+/-- *Schwartz seminorm estimates.* If, for every word $`w` of coordinate indices of length
+{lean}`k`, $`|\prod_i x_{w(i)}| \|D^N (F u) (x)\|` is bounded by a continuous seminorm of $`u`, then
+so is $`\|x\|^k \|D^N (F u) (x)\|`, in the form required by {name}`SchwartzMap.mkCLM`. -/
 private lemma exists_bound_of_isControlled {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     {F : 𝓢(CoordinateSpace n, V) → CoordinateSpace n → X} (k N : ℕ)
     (h : ∀ w : Fin k → Fin n,
@@ -240,9 +260,9 @@ private lemma exists_bound_of_isControlled {X : Type*} [NormedAddCommGroup X] [N
 
 /-! ### The quantization as an operator on Schwartz space -/
 
-/-- **Schwartz mapping.** The Kohn–Nirenberg quantization `u ↦ Op(a) u` of a symbol `a` whose
-estimates are uniform in the position, as a continuous linear map from Schwartz space to Schwartz
-space. -/
+/-- *Schwartz mapping.* The Kohn–Nirenberg quantization $`u \mapsto \operatorname{Op}(a) u` of a
+symbol {lean}`a` whose estimates are uniform in the position, as a continuous linear map from
+Schwartz space to Schwartz space. -/
 def quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform) :
     𝓢(CoordinateSpace n, V) →L[ℂ] 𝓢(CoordinateSpace n, W) :=
   SchwartzMap.mkCLM (fun u ↦ quantizeSchwartzValue a.coefficient u)
@@ -320,8 +340,9 @@ theorem quantizeUniformCLM_sub {a b : Symbol n V W m} (ha : a.IsUniform) (hb : b
   rw [quantizeUniformCLM_congr (ha.sub hb) (ha.add hb.neg) (by rw [sub_eq_add_neg]),
     quantizeUniformCLM_add ha hb.neg, quantizeUniformCLM_neg hb, sub_eq_add_neg]
 
-/-- **Commutator with a derivative.** `∂_j (Op(a) u) = Op(a) (∂_j u) + Op(∂_{x_j} a) u` in
-Schwartz space. -/
+/-- *Commutator with a derivative.*
+$`\partial_j (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\partial_j u) + \operatorname{Op}(\partial_{x_j} a) u`
+in Schwartz space. -/
 theorem lineDerivOp_quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform) (j : Fin n)
     (u : 𝓢(CoordinateSpace n, V)) :
     ∂_{EuclideanSpace.single j (1 : ℝ)} (quantizeUniformCLM a ha u) =
@@ -332,8 +353,9 @@ theorem lineDerivOp_quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform) (
   rw [coordinateDeriv_cons, coordinateDeriv_nil, ← coe_quantizeUniformCLM a ha] at h
   simpa [SchwartzMap.lineDerivOp_apply_eq_fderiv] using h
 
-/-- **Composition with a derivative on the right is exact.** In the left quantization,
-`Op(c) (∂_v u) = i Op(c ⟪ξ, v⟫) u`, since `∂_v = i D_v` and `D_v` has symbol `⟪ξ, v⟫`. -/
+/-- *Composition with a derivative on the right is exact.* In the left quantization,
+$`\operatorname{Op}(c) (\partial_v u) = i \operatorname{Op}(c \langle\xi, v\rangle) u`, since
+$`\partial_v = i D_v` and $`D_v` has symbol $`\langle\xi, v\rangle`. -/
 theorem quantizeUniformCLM_lineDerivOp (c : Symbol n V W m) (hc : c.IsUniform)
     (v : CoordinateSpace n) (u : 𝓢(CoordinateSpace n, V)) :
     quantizeUniformCLM c hc (∂_{v} u) =
@@ -350,14 +372,16 @@ theorem quantizeUniformCLM_lineDerivOp (c : Symbol n V W m) (hc : c.IsUniform)
   push_cast
   ring
 
-/-- The symbol `(Δ_x + 2i ⟪ξ, ∇_x⟫) a` of order `m + 1`, so that the composition `Δ ∘ Op(a)` is
-`Op(a) ∘ Δ + Op((Δ_x + 2i ⟪ξ, ∇_x⟫) a)` (`TauCeti.Symbol.laplacian_quantizeUniformCLM`). -/
+/-- The symbol $`(\Delta_x + 2i \langle\xi, \nabla_x\rangle) a` of order $`m + 1`, so that the
+composition $`\Delta \circ \operatorname{Op}(a)` is
+$`\operatorname{Op}(a) \circ \Delta + \operatorname{Op}((\Delta_x + 2i \langle\xi, \nabla_x\rangle) a)`
+({forward}`TauCeti.Symbol.laplacian_quantizeUniformCLM`). -/
 def laplacianCommutator (a : Symbol n V W m) : Symbol n V W (m + 1) :=
   ∑ j : Fin n, ((2 * Complex.I) • (spatialDeriv j a).comp (ofInner (EuclideanSpace.single j 1)) +
     inclusion (by linarith) (spatialDeriv j (spatialDeriv j a)))
 
-/-- The coefficient of `(Δ_x + 2i ⟪ξ, ∇_x⟫) a` at `(x, ξ)` is
-`∑ⱼ (2i ξⱼ ∂_{x_j} a(x, ξ) + ∂_{x_j}² a(x, ξ))`. -/
+/-- The coefficient of $`(\Delta_x + 2i \langle\xi, \nabla_x\rangle) a` at $`(x, \xi)` is
+$`\sum_j (2i \xi_j \partial_{x_j} a(x, \xi) + \partial_{x_j}^2 a(x, \xi))`. -/
 @[simp]
 theorem coefficient_laplacianCommutator (a : Symbol n V W m)
     (p : CoordinateSpace n × CoordinateSpace n) :
@@ -379,9 +403,10 @@ theorem IsUniform.laplacianCommutator {a : Symbol n V W m} (ha : a.IsUniform) :
       (((ha.spatialDeriv j).spatialDeriv j).inclusion _)
 
 open scoped Laplacian in
-/-- **Commutator with the Laplacian.** For a uniform symbol `a`,
-`Δ (Op(a) u) = Op(a) (Δ u) + Op((Δ_x + 2i ⟪ξ, ∇_x⟫) a) u` in Schwartz space. The commutator
-`[Δ, Op(a)]` is thus again the quantization of a uniform symbol, of order `m + 1`. -/
+/-- *Commutator with the Laplacian.* For a uniform symbol {lean}`a`,
+$`\Delta (\operatorname{Op}(a) u) = \operatorname{Op}(a) (\Delta u) + \operatorname{Op}((\Delta_x + 2i \langle\xi, \nabla_x\rangle) a) u`
+in Schwartz space. The commutator $`[\Delta, \operatorname{Op}(a)]` is thus again the quantization
+of a uniform symbol, of order $`m + 1`. -/
 theorem laplacian_quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform)
     (u : 𝓢(CoordinateSpace n, V)) :
     Δ (quantizeUniformCLM a ha u) =
@@ -408,8 +433,9 @@ theorem laplacian_quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform)
   simp only [add_apply, smul_apply]
   module
 
-/-- **Commutator with `J²`.** For a uniform symbol `a`,
-`J² (Op(a) u) = Op(a) (J² u) - (2π)⁻² Op((Δ_x + 2i ⟪ξ, ∇_x⟫) a) u`. -/
+/-- *Commutator with $`J^2`.* For a uniform symbol {lean}`a`,
+$`J^2 (\operatorname{Op}(a) u) = \operatorname{Op}(a) (J^2 u) - (2\pi)^{-2} \operatorname{Op}((\Delta_x + 2i \langle\xi, \nabla_x\rangle) a) u`.
+-/
 theorem besselMultiplier_two_quantizeUniformCLM [CompleteSpace V] [CompleteSpace W]
     (a : Symbol n V W m) (ha : a.IsUniform) (u : 𝓢(CoordinateSpace n, V)) :
     SchwartzMap.fourierMultiplierCLM W
@@ -427,8 +453,9 @@ theorem besselMultiplier_two_quantizeUniformCLM [CompleteSpace V] [CompleteSpace
     ContinuousLinearMap.map_smul_of_tower, smul_add]
   abel
 
-/-- **Commutator with a coordinate function.** `x_j Op(a) u = Op(a) (x_j u) + i Op(∂_{ξ_j} a) u` in
-Schwartz space. -/
+/-- *Commutator with a coordinate function.*
+$`x_j \operatorname{Op}(a) u = \operatorname{Op}(a) (x_j u) + i \operatorname{Op}(\partial_{\xi_j} a) u`
+in Schwartz space. -/
 theorem smulLeftCLM_quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform) (j : Fin n)
     (u : 𝓢(CoordinateSpace n, V)) :
     SchwartzMap.smulLeftCLM W (fun y : CoordinateSpace n ↦ y j) (quantizeUniformCLM a ha u) =
@@ -440,15 +467,15 @@ theorem smulLeftCLM_quantizeUniformCLM (a : Symbol n V W m) (ha : a.IsUniform) (
   rw [SchwartzMap.smulLeftCLM_apply_apply hg]
   simpa using a.ofLp_smul_quantizeSchwartzValue j u x
 
-/-- A constant symbol `T` quantizes to the composition with `T`. -/
+/-- A constant symbol {lean}`T` quantizes to the composition with {lean}`T`. -/
 theorem quantizeUniformCLM_const [CompleteSpace V] [CompleteSpace W] (T : V →L[ℂ] W) :
     quantizeUniformCLM (const T) (isUniform_const T) =
       SchwartzMap.postcompCLM (E := CoordinateSpace n) T := by
   ext u x
   exact quantizeSchwartzValue_const T u x
 
-/-- The symbol of a smooth function `f` of the position quantizes to multiplication by `f`:
-`Op(f) u (x) = f(x) (u(x))`. -/
+/-- The symbol of a smooth function {lean}`f` of the position quantizes to multiplication by
+{lean}`f`: $`\operatorname{Op}(f) u (x) = f(x) (u(x))`. -/
 theorem quantizeUniformCLM_ofSpatial_apply [CompleteSpace V] [CompleteSpace W]
     {f : CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f) (ha : (ofSpatial f hf).IsUniform)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
@@ -459,8 +486,9 @@ theorem quantizeUniformCLM_ofSpatial_apply [CompleteSpace V] [CompleteSpace W]
 
 section Profile
 
-/-- The Fourier transform `ζ ↦ 𝓕 (y ↦ c(y, 2πζ) u(y)) (ζ)` of the right quantization of `c` on `u`,
-written as the integral `∫ exp(-2πi ⟪y, ζ⟫) c(y, 2πζ) u(y) dy`. -/
+/-- The Fourier transform $`\zeta \mapsto \mathcal{F}(y \mapsto c(y, 2\pi\zeta) u(y)) (\zeta)` of
+the right quantization of {lean}`c` on {lean}`u`, written as the integral
+$`\int \exp(-2\pi i \langle y, \zeta\rangle) c(y, 2\pi\zeta) u(y) \, dy`. -/
 private def profile (c : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V))
     (ζ : CoordinateSpace n) : W :=
   ∫ y, 𝐞 (-⟪y, ζ⟫) • c.coefficient (y, (2 * π) • ζ) (u y)
@@ -499,8 +527,9 @@ private lemma continuous_integrand (c : Symbol n V W m) (u : 𝓢(CoordinateSpac
   (Real.continuous_fourierChar.comp (by fun_prop)).smul
     ((c.contDiff_coefficient_slice _).continuous.clm_apply u.continuous)
 
-/-- For a symbol `c` with estimates uniform in the position, a frequency `ξ` and a Schwartz function
-`u`, the function `y ↦ c(y, ξ) u(y)` is integrable: `‖c(y, ξ)‖` is bounded in `y`. -/
+/-- For a symbol {lean}`c` with estimates uniform in the position, a frequency {lean}`ξ` and a
+Schwartz function {lean}`u`, the function $`y \mapsto c(y, \xi) u(y)` is integrable:
+$`\|c(y, \xi)\|` is bounded in $`y`. -/
 theorem IsUniform.integrable_coefficient_apply (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V))
     (ξ : CoordinateSpace n) : Integrable fun y ↦ c.coefficient (y, ξ) (u y) := by
   obtain ⟨C, -, hC⟩ := hc.exists_bound_coefficient
@@ -513,7 +542,9 @@ private lemma integrable_integrand (hc : c.IsUniform) (u : 𝓢(CoordinateSpace 
     Integrable fun y : CoordinateSpace n ↦ 𝐞 (-⟪y, ζ⟫) • c.coefficient (y, (2 * π) • ζ) (u y) :=
   (Real.fourierIntegral_convergent_iff ζ).2 (hc.integrable_coefficient_apply u _)
 
-/-- `‖𝓕 (y ↦ c(y, 2πζ) u(y)) (ζ)‖ ≤ C ⟨2πζ⟩ ^ m ‖u‖_{L¹}`. -/
+/--
+$`\|\mathcal{F}(y \mapsto c(y, 2\pi\zeta) u(y)) (\zeta)\| \le C \langle 2\pi\zeta\rangle^m \|u\|_{L^1}`.
+-/
 private lemma norm_profile_le {C : ℝ} (hC : ∀ y ξ, ‖c.coefficient (y, ξ)‖ ≤
     C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (u : 𝓢(CoordinateSpace n, V)) (ζ : CoordinateSpace n) :
     ‖profile c u ζ‖ ≤ C * (1 + ‖(2 * π) • ζ‖ ^ 2) ^ (m / 2) * ‖u.toLp 1‖ := by
@@ -546,7 +577,8 @@ private lemma profile_smul_left (a : ℂ) (u : 𝓢(CoordinateSpace n, V)) (ζ :
 /-! ### Differentiation in the frequency -/
 
 open ContinuousLinearMap in
-/-- The derivative in `ζ` of the integrand `exp(-2πi ⟪y, ζ⟫) c(y, 2πζ) u(y)`. -/
+/-- The derivative in {lean}`ζ` of the integrand
+$`\exp(-2\pi i \langle y, \zeta\rangle) c(y, 2\pi\zeta) u(y)`. -/
 private def integrandFDeriv (c : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V))
     (ζ y : CoordinateSpace n) : CoordinateSpace n →L[ℝ] W :=
   (𝐞 (-⟪y, ζ⟫) : ℂ) • ((apply ℂ W (u y)).restrictScalars ℝ).comp
@@ -582,7 +614,8 @@ private lemma hasFDerivAt_integrand (c : Symbol n V W m) (u : 𝓢(CoordinateSpa
   simp only [Circle.smul_def]
   exact he.smul hg'
 
-/-- The derivative of the integrand is dominated by `‖u(y)‖ + ‖y‖ ‖u(y)‖` for bounded `ζ`. -/
+/-- The derivative of the integrand is dominated by $`\|u(y)\| + \|y\| \|u(y)\|` for bounded
+$`\zeta`. -/
 private lemma exists_norm_integrandFDeriv_le (hc : c.IsUniform) (R : ℝ) :
     ∃ K, ∀ (u : 𝓢(CoordinateSpace n, V)) (ζ y : CoordinateSpace n), ‖ζ‖ ≤ R →
       ‖integrandFDeriv c u ζ y‖ ≤ K * (‖u y‖ + ‖y‖ ^ 1 * ‖u y‖) := by
@@ -663,8 +696,9 @@ private lemma hasFDerivAt_profile (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n
   rw [Metric.mem_ball, dist_eq_norm] at hζ
   linarith
 
-/-- **Leibniz rule in the frequency.** The partial derivative `∂_{ζ_j}` of the profile falls either
-on the phase, multiplying the input by `-2πi y_j`, or on the frequency variable of the symbol. -/
+/-- *Leibniz rule in the frequency.* The partial derivative $`\partial_{\zeta_j}` of the profile
+falls either on the phase, multiplying the input by $`-2\pi i y_j`, or on the frequency variable of
+the symbol. -/
 private lemma coordinateDeriv_profile (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V))
     (j : Fin n) (ζ : CoordinateSpace n) :
     coordinateDeriv [j] (profile c u) ζ =
@@ -697,7 +731,7 @@ private lemma coordinateDeriv_profile (hc : c.IsUniform) (u : 𝓢(CoordinateSpa
   · exact hint₁.smul _
   · exact hint₂.smul _
 
-/-- **Smoothness.** The profile of a uniform symbol is smooth. -/
+/-- *Smoothness.* The profile of a uniform symbol is smooth. -/
 private lemma contDiff_profile (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V)) :
     ContDiff ℝ ∞ (profile c u) := by
   refine contDiff_infty.2 fun k ↦ ?_
@@ -724,8 +758,8 @@ private lemma contDiff_profile (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V
     rw [hsum]
     exact ContDiff.sum fun j _ ↦ (hj j).const_smul (h j)
 
-/-- The derivative of `y ↦ c(y, ξ) u(y)` in the direction `y_j` falls either on the symbol or on
-the input. -/
+/-- The derivative of $`y \mapsto c(y, \xi) u(y)` in the direction $`y_j` falls either on the symbol
+or on the input. -/
 private lemma hasLineDerivAt_coefficient_apply (c : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) (ξ : CoordinateSpace n) (j : Fin n) (y : CoordinateSpace n) :
     HasLineDerivAt ℝ (fun y ↦ c.coefficient (y, ξ) (u y))
@@ -741,9 +775,10 @@ private lemma hasLineDerivAt_coefficient_apply (c : Symbol n V W m)
   · simp
   · simp [SchwartzMap.lineDerivOp_apply_eq_fderiv, fderiv_coefficient_single, add_comm]
 
-/-- **Multiplication by a frequency coordinate.** `2πi ζ_j` times the profile is the profile of
-`∂_{x_j} c` plus the profile of `c` on `∂_j u`: an integration by parts in the position, since
-`2πi ζ_j exp(-2πi ⟪y, ζ⟫)` is minus the derivative of the phase in `y_j`. -/
+/-- *Multiplication by a frequency coordinate.* $`2\pi i \zeta_j` times the profile is the profile
+of $`\partial_{x_j} c` plus the profile of {lean}`c` on $`\partial_j u`: an integration by parts in
+the position, since $`2\pi i \zeta_j \exp(-2\pi i \langle y, \zeta\rangle)` is minus the derivative
+of the phase in $`y_j`. -/
 private lemma smul_profile (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V)) (j : Fin n)
     (ζ : CoordinateSpace n) :
     (2 * π * Complex.I * (ζ j : ℂ)) • profile c u ζ =
@@ -783,8 +818,9 @@ private lemma smul_profile (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V)) (
   congr 1
   ring
 
-/-- The bound behind `smul_profile`: `|ζ_j| ‖𝓕 (y ↦ c(y, 2πζ) u(y)) (ζ)‖` is at most the sum of the
-norms of the profiles of `∂_{x_j} c` on `u` and of `c` on `∂_j u`. -/
+/-- The bound behind {name}`smul_profile`:
+$`|\zeta_j| \|\mathcal{F}(y \mapsto c(y, 2\pi\zeta) u(y)) (\zeta)\|` is at most the sum of the norms
+of the profiles of $`\partial_{x_j} c` on {lean}`u` and of {lean}`c` on $`\partial_j u`. -/
 private lemma abs_mul_norm_profile_le (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V)) (j : Fin n)
     (ζ : CoordinateSpace n) :
     |ζ j| * ‖profile c u ζ‖ ≤ ‖profile (Symbol.spatialDeriv j c) u ζ‖ +
@@ -797,9 +833,11 @@ private lemma abs_mul_norm_profile_le (hc : c.IsUniform) (u : 𝓢(CoordinateSpa
     _ = _ := by rw [← norm_smul, smul_profile hc]
     _ ≤ _ := norm_add_le _ _
 
-/-- The profile of `c` is the profile of `⟨ξ / 2π⟩ ^ (-2) c` plus the sum over `j` of `ζ_j / 2π`
-times the profile of `ξ_j ⟨ξ / 2π⟩ ^ (-2) c`: at `ξ = 2πζ` the weight is `(1 + ‖ζ‖²)⁻¹` and
-`1 + ∑ⱼ ζ_j² = 1 + ‖ζ‖²`. This lowers the order by one, at the cost of a factor `ζ_j`. -/
+/-- The profile of {lean}`c` is the profile of $`\langle\xi / 2\pi\rangle^{-2} c` plus the sum over
+$`j` of $`\zeta_j / 2\pi` times the profile of $`\xi_j \langle\xi / 2\pi\rangle^{-2} c`: at
+$`\xi = 2\pi\zeta` the weight is $`(1 + \|\zeta\|^2)^{-1}` and
+$`1 + \sum_j \zeta_j^2 = 1 + \|\zeta\|^2`. This lowers the order by one, at the cost of a factor
+$`\zeta_j`. -/
 private lemma profile_eq_add_sum (hc : c.IsUniform) (u : 𝓢(CoordinateSpace n, V))
     (ζ : CoordinateSpace n) :
     profile c u ζ = profile ((besselPotential (-2) : Symbol n W W (-2)).comp c) u ζ +
@@ -855,10 +893,11 @@ end Profile
 
 section Bounds
 
-/-- **The bound on the profile.** For a uniform symbol of any order, `‖𝓕 (y ↦ c(y, 2πζ) u(y)) (ζ)‖`
-is bounded by a continuous seminorm of `u`, uniformly in `ζ`. For order at most `0` this is the
-`L¹` bound; a symbol of order at most `k + 1` is reduced to symbols of order at most `k` by
-`profile_eq_add_sum` and `smul_profile`. -/
+/-- *The bound on the profile.* For a uniform symbol of any order,
+$`\|\mathcal{F}(y \mapsto c(y, 2\pi\zeta) u(y)) (\zeta)\|` is bounded by a continuous seminorm of
+$`u`, uniformly in $`\zeta`. For order at most $`0` this is the $`L^1` bound; a symbol of order at
+most $`k + 1` is reduced to symbols of order at most {lean}`k` by {name}`profile_eq_add_sum` and
+{name}`smul_profile`. -/
 private lemma isControlled_norm_profile (k : ℕ) :
     ∀ {m : ℝ}, m ≤ k → ∀ {c : Symbol n V W m}, c.IsUniform →
       IsControlled fun u ζ ↦ ‖profile c u ζ‖ := by
@@ -898,8 +937,9 @@ private lemma isControlled_norm_profile (k : ℕ) :
     refine (mul_le_of_le_one_left (by positivity) ?_).trans (abs_mul_norm_profile_le (hb j) u j ζ)
     exact inv_le_one_of_one_le₀ (by linarith [Real.two_le_pi])
 
-/-- One derivative of the profile: `‖D^(N+1) P_c u (ζ)‖` is at most `2π` times the sum over `j` of
-`‖D^N P_{∂_{ξ_j} c} u (ζ)‖ + ‖D^N P_c (y_j u) (ζ)‖`, by `coordinateDeriv_profile`. -/
+/-- One derivative of the profile: $`\|D^{N+1} P_c u (\zeta)\|` is at most $`2\pi` times the sum
+over $`j` of $`\|D^N P_{\partial_{\xi_j} c} u (\zeta)\| + \|D^N P_c (y_j u) (\zeta)\|`, by
+{name}`coordinateDeriv_profile`. -/
 private lemma norm_iteratedFDeriv_succ_profile_le {c : Symbol n V W m} (hc : c.IsUniform)
     (u : 𝓢(CoordinateSpace n, V)) (N : ℕ) (ζ : CoordinateSpace n) :
     ‖iteratedFDeriv ℝ (N + 1) (profile c u) ζ‖ ≤
@@ -931,9 +971,10 @@ private lemma norm_iteratedFDeriv_succ_profile_le {c : Symbol n V W m} (hc : c.I
   have h₂ : ‖(-2 * π * Complex.I : ℂ)‖ = 2 * π := by simp [abs_of_pos pi_pos]
   rw [norm_smul, norm_smul, h₁, h₂, mul_add]
 
-/-- **The main estimate.** For a uniform symbol `c`, a word `w` of coordinate indices and an
-order `N`, `|∏ᵢ ζ_{w i}| ‖D^N (𝓕 (y ↦ c(y, 2πζ) u(y))) (ζ)‖` is bounded by a continuous seminorm
-of `u`, uniformly in `ζ`. -/
+/-- *The main estimate.* For a uniform symbol {lean}`c`, a word {lean}`w` of coordinate indices and
+an order {lean}`N`,
+$`|\prod_i \zeta_{w(i)}| \|D^N (\mathcal{F}(y \mapsto c(y, 2\pi\zeta) u(y))) (\zeta)\|` is bounded
+by a continuous seminorm of $`u`, uniformly in $`\zeta`. -/
 private lemma isControlled_prod_mul_norm_iteratedFDeriv_profile (N : ℕ) :
     ∀ (k : ℕ) (w : Fin k → Fin n) {m : ℝ} {c : Symbol n V W m}, c.IsUniform →
       IsControlled fun u ζ ↦ |∏ i, ζ (w i)| * ‖iteratedFDeriv ℝ N (profile c u) ζ‖ := by
@@ -985,17 +1026,18 @@ end Bounds
 
 section CLM
 
-/-- **Schwartz mapping of the right quantization.** The right quantization
-`u ↦ (2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) c(y, ξ) u(y) dy dξ` of a symbol `c` whose estimates are uniform
-in the position, as a continuous linear map from Schwartz space to Schwartz space. It is defined
-on the Fourier side: the Fourier transform of `Op_R(c) u` at `ζ` is that of `y ↦ c(y, 2πζ) u(y)`
-(`TauCeti.Symbol.fourier_quantizeRightUniformCLM`). -/
+/-- *Schwartz mapping of the right quantization.* The right quantization
+$`u \mapsto (2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) c(y, \xi) u(y) \, dy \, d\xi` of a
+symbol {lean}`c` whose estimates are uniform in the position, as a continuous linear map from
+Schwartz space to Schwartz space. It is defined on the Fourier side: the Fourier transform of
+$`\operatorname{Op}_R(c) u` at $`\zeta` is that of $`y \mapsto c(y, 2\pi\zeta) u(y)`
+({forward}`TauCeti.Symbol.fourier_quantizeRightUniformCLM`). -/
 def quantizeRightUniformCLM (c : Symbol n V W m) (hc : c.IsUniform) :
     𝓢(CoordinateSpace n, V) →L[ℂ] 𝓢(CoordinateSpace n, W) :=
   FourierTransform.fourierInvCLM ℂ 𝓢(CoordinateSpace n, W) ∘L profileCLM c hc
 
-/-- The Fourier transform of `Op_R(c) u` at `ζ` is the Fourier transform of `y ↦ c(y, 2πζ) u(y)`
-at `ζ`. -/
+/-- The Fourier transform of $`\operatorname{Op}_R(c) u` at {lean}`ζ` is the Fourier transform of
+$`y \mapsto c(y, 2\pi\zeta) u(y)` at {lean}`ζ`. -/
 theorem fourier_quantizeRightUniformCLM [CompleteSpace W] (c : Symbol n V W m) (hc : c.IsUniform)
     (u : 𝓢(CoordinateSpace n, V)) (ζ : CoordinateSpace n) :
     𝓕 (quantizeRightUniformCLM c hc u) ζ = 𝓕 (fun y ↦ c.coefficient (y, (2 * π) • ζ) (u y)) ζ := by
@@ -1003,8 +1045,10 @@ theorem fourier_quantizeRightUniformCLM [CompleteSpace W] (c : Symbol n V W m) (
     FourierTransform.fourierInvCLM_apply, FourierTransform.fourier_fourierInv_eq,
     profileCLM_apply]
 
-/-- **The right quantization.** `Op_R(c) u (x) = ∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ c(y, 2πζ) u(y)) (ζ) dζ`,
-which in angular frequency is `(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) c(y, ξ) u(y) dy dξ`. -/
+/-- *The right quantization.*
+$`\operatorname{Op}_R(c) u (x) = \int \exp(2\pi i \langle\zeta, x\rangle) \mathcal{F}(y \mapsto c(y, 2\pi\zeta) u(y)) (\zeta) \, d\zeta`,
+which in angular frequency is
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi\rangle) c(y, \xi) u(y) \, dy \, d\xi`. -/
 theorem quantizeRightUniformCLM_apply (c : Symbol n V W m) (hc : c.IsUniform)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     quantizeRightUniformCLM c hc u x =
@@ -1013,7 +1057,7 @@ theorem quantizeRightUniformCLM_apply (c : Symbol n V W m) (hc : c.IsUniform)
     FourierTransform.fourierInvCLM_apply, SchwartzMap.fourierInv_coe, Real.fourierInv_eq]
   simp_rw [profileCLM_apply]
 
-/-- Two right quantizations agree when their integrands `c(y, ξ) (u y)` agree pointwise. -/
+/-- Two right quantizations agree when their integrands $`c(y, \xi) (u y)` agree pointwise. -/
 theorem quantizeRightUniformCLM_eq_of_coefficient_apply_eq {m' : ℝ} {c : Symbol n V W m}
     {c' : Symbol n V W m'} (hc : c.IsUniform) (hc' : c'.IsUniform)
     {u u' : 𝓢(CoordinateSpace n, V)}

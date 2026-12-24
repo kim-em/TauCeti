@@ -10,50 +10,56 @@ public import Mathlib.Topology.Algebra.Support
 public import TauCeti.Analysis.Pseudodifferential.Quantization
 import TauCeti.Analysis.Distribution.SchwartzSpace.Basic
 import Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantization determines the symbol, and output support
 
-The Kohn–Nirenberg quantization `Op(a) u (x) = ∫ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) (𝓕 u ζ) dζ` of
-`TauCeti.quantizeSchwartzValue` determines the full coefficient `a`, already from its values on
-compactly supported smooth inputs: at each position `x`, if `ξ ↦ a(x, ξ)` is continuous and of
-polynomial growth, the functional `u ↦ Op(a) u (x)` vanishes on compactly supported Schwartz
-functions only when `a(x, ξ) = 0` for every `ξ`. Thus full quantization is injective, with no
-quotient by smoothing operators.
+The Kohn–Nirenberg quantization
+$`\operatorname{Op}(a) u (x) = \int \exp(2\pi i \langle \zeta, x\rangle) a(x, 2\pi\zeta) (\mathcal{F} u)(\zeta) \, d\zeta`
+of {name}`TauCeti.quantizeSchwartzValue` determines the full coefficient $`a`, already from its
+values on compactly supported smooth inputs: at each position $`x`, if $`\xi \mapsto a(x, \xi)` is
+continuous and of polynomial growth, the functional $`u \mapsto \operatorname{Op}(a) u (x)` vanishes
+on compactly supported Schwartz functions only when $`a(x, \xi) = 0` for every $`\xi`. Thus full
+quantization is injective, with no quotient by smoothing operators.
 
-The proof uses the density of compactly supported functions in Schwartz space and the continuity
-of `u ↦ Op(a) u (x)` to pass to all Schwartz inputs. Since the Fourier transform is a bijection of
-Schwartz space, the continuous function `ζ ↦ exp(2πi ⟪ζ, x⟫) a(x, 2πζ) v` then integrates to zero
+The proof uses the density of compactly supported functions in Schwartz space and the continuity of
+$`u \mapsto \operatorname{Op}(a) u (x)` to pass to all Schwartz inputs. Since the Fourier transform
+is a bijection of Schwartz space, the continuous function
+$`\zeta \mapsto \exp(2\pi i \langle \zeta, x\rangle) a(x, 2\pi\zeta) v` then integrates to zero
 against every compactly supported smooth function, so it vanishes.
 
-The main consequence concerns supports. For a closed set `K` of positions, the quantization
-has output support in `K`, meaning that `Op(a) u` is supported in `K` for every compactly
-supported smooth `u`, exactly when the coefficient vanishes at every position outside `K`
-(`TauCeti.tsupport_quantizeSchwartzValue_subset_iff`). This is a statement about the position
-support of the full symbol. It differs from compact support in the input variable, and from
-proper support of the kernel: the identity, whose symbol is `1`, preserves the support of every
+The main consequence concerns supports. For a closed set $`K` of positions, the quantization has
+output support in $`K`, meaning that $`\operatorname{Op}(a) u` is supported in $`K` for every
+compactly supported smooth $`u`, exactly when the coefficient vanishes at every position outside
+$`K` ({forward}`TauCeti.tsupport_quantizeSchwartzValue_subset_iff`). This is a statement about the
+position support of the full symbol. It differs from compact support in the input variable, and from
+proper support of the kernel: the identity, whose symbol is $`1`, preserves the support of every
 input but has output support in no proper subset
-(`TauCeti.exists_not_tsupport_quantizeSchwartzValue_id_subset`).
+({forward}`TauCeti.exists_not_tsupport_quantizeSchwartzValue_id_subset`).
 
 ## Main results
 
-* `TauCeti.eq_of_forall_quantizeSchwartzValue_eq`: two coefficients with equal quantizations at
-  `x` on compactly supported inputs agree at `x`.
-* `TauCeti.tsupport_quantizeSchwartzValue_subset_iff`: output support in a closed set `K` is
-  equivalent to vanishing of the coefficient outside `K`.
-* `TauCeti.Symbol.quantizeSchwartzValue_injective` and
-  `TauCeti.Symbol.coefficient_eq_of_forall_quantizeSchwartzValue_eq`: a symbol is determined by
-  its quantization, even across different orders, and already by its quantization on test
-  functions (`TauCeti.Symbol.coefficient_eq_of_forall_testFunction_quantizeSchwartzValue_eq`).
-* `TauCeti.Symbol.hasCompactSpatialSupport_iff_exists_tsupport_quantizeSchwartzValue_subset`: a
-  symbol has compact spatial support exactly when its quantization has output support in a
-  compact set.
+* {forward}`TauCeti.eq_of_forall_quantizeSchwartzValue_eq`: two coefficients with equal
+  quantizations at $`x` on compactly supported inputs agree at $`x`.
+* {forward}`TauCeti.tsupport_quantizeSchwartzValue_subset_iff`: output support in a closed set $`K`
+  is equivalent to vanishing of the coefficient outside $`K`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_injective` and
+  {forward}`TauCeti.Symbol.coefficient_eq_of_forall_quantizeSchwartzValue_eq`: a symbol is
+  determined by its quantization, even across different orders, and already by its quantization on
+  test functions
+  ({forward}`TauCeti.Symbol.coefficient_eq_of_forall_testFunction_quantizeSchwartzValue_eq`).
+* {forward}`TauCeti.Symbol.hasCompactSpatialSupport_iff_exists_tsupport_quantizeSchwartzValue_subset`:
+  a symbol has compact spatial support exactly when its quantization has output support in a compact
+  set.
 
 ## References
 
-* R. Melrose, *Pseudodifferential operators on Euclidean space*, Chapter 2, MIT 18.199 (2008),
+* R. Melrose, _Pseudodifferential operators on Euclidean space_, Chapter 2, MIT 18.199 (2008),
   §2.8, (2.75)–(2.77): the full symbol is recovered from the operator.
-* R. Melrose, *Introduction to Microlocal Analysis*, §1.7, Corollary 1.1: injectivity of the
+* R. Melrose, _Introduction to Microlocal Analysis_, §1.7, Corollary 1.1: injectivity of the
   Fourier transform on tempered distributions.
 -/
 
@@ -73,9 +79,10 @@ section Pointwise
 
 variable {a b : E × E → V →L[ℂ] W} {x : E}
 
-/-- **The quantization determines the coefficient.** At a position `x`, let `ξ ↦ a(x, ξ)` and
-`ξ ↦ b(x, ξ)` be continuous with polynomial growth. If `Op(a) u (x) = Op(b) u (x)` for every
-compactly supported Schwartz function `u`, then `a(x, ξ) = b(x, ξ)` for every frequency `ξ`. -/
+/-- *The quantization determines the coefficient.* At a position {lean}`x`, let
+$`\xi \mapsto a(x, \xi)` and $`\xi \mapsto b(x, \xi)` be continuous with polynomial growth. If
+$`\operatorname{Op}(a) u (x) = \operatorname{Op}(b) u (x)` for every compactly supported Schwartz
+function $`u`, then $`a(x, \xi) = b(x, \xi)` for every frequency {lean}`ξ`. -/
 theorem eq_of_forall_quantizeSchwartzValue_eq (ha : Continuous fun ξ ↦ a (x, ξ))
     (hb : Continuous fun ξ ↦ b (x, ξ)) {C m C' m' : ℝ}
     (hCa : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -108,9 +115,9 @@ theorem eq_of_forall_quantizeSchwartzValue_eq (ha : Continuous fun ξ ↦ a (x, 
   rwa [smul_inv_smul₀ two_pi_pos.ne', smul_eq_zero, or_iff_right (Circle.coe_ne_zero _),
     sub_eq_zero] at hξ
 
-/-- At a position `x` where `ξ ↦ a(x, ξ)` is continuous with polynomial growth, if
-`Op(a) u (x) = 0` for every compactly supported Schwartz function `u`, then `a(x, ξ) = 0` for
-every frequency `ξ`. -/
+/-- At a position {lean}`x` where $`\xi \mapsto a(x, \xi)` is continuous with polynomial growth, if
+$`\operatorname{Op}(a) u (x) = 0` for every compactly supported Schwartz function $`u`, then
+$`a(x, \xi) = 0` for every frequency {lean}`ξ`. -/
 theorem eq_zero_of_forall_quantizeSchwartzValue_eq_zero (ha : Continuous fun ξ ↦ a (x, ξ))
     {C m : ℝ} (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
     (h : ∀ u : 𝓢(E, V), HasCompactSupport u → quantizeSchwartzValue a u x = 0) (ξ : E) :
@@ -124,10 +131,10 @@ section Support
 
 variable {a : E × E → V →L[ℂ] W}
 
-/-- **Output support.** Let `K` be a closed set of positions, and let every frequency slice
-`ξ ↦ a(x, ξ)` with `x ∉ K` be continuous with polynomial growth. Then `Op(a) u` is supported in
-`K` for every compactly supported Schwartz function `u` if and only if `a(x, ξ) = 0` for every
-`x ∉ K` and every frequency `ξ`. -/
+/-- *Output support.* Let {lean}`K` be a closed set of positions, and let every frequency slice
+$`\xi \mapsto a(x, \xi)` with $`x \notin K` be continuous with polynomial growth. Then
+$`\operatorname{Op}(a) u` is supported in {lean}`K` for every compactly supported Schwartz function
+$`u` if and only if $`a(x, \xi) = 0` for every $`x \notin K` and every frequency $`\xi`. -/
 theorem tsupport_quantizeSchwartzValue_subset_iff {K : Set E} (hK : IsClosed K)
     (ha : ∀ x ∉ K, Continuous fun ξ ↦ a (x, ξ))
     (hC : ∀ x ∉ K, ∃ C m : ℝ, ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) :
@@ -140,8 +147,8 @@ theorem tsupport_quantizeSchwartzValue_subset_iff {K : Set E} (hK : IsClosed K)
   · refine Function.support_subset_iff'.2 fun x hx ↦ ?_
     rw [quantizeSchwartzValue_congr_left (b := 0) (h x hx), quantizeSchwartzValue_zero_left]
 
-/-- The identity, the quantization of the constant symbol `1`, has output support in no proper
-subset `K`, although it preserves the support of every input. -/
+/-- The identity, the quantization of the constant symbol $`1`, has output support in no proper
+subset {lean}`K`, although it preserves the support of every input. -/
 theorem exists_not_tsupport_quantizeSchwartzValue_id_subset [Nontrivial V] {K : Set E}
     (hKne : K ≠ Set.univ) :
     ∃ u : 𝓢(E, V), HasCompactSupport u ∧
@@ -160,7 +167,7 @@ namespace Symbol
 
 variable {n : ℕ} {m m' : ℝ}
 
-/-- **A symbol is determined by its quantization.** If two symbols, possibly of different
+/-- *A symbol is determined by its quantization.* If two symbols, possibly of different
 orders, have the same quantization on compactly supported Schwartz functions, their coefficients
 are equal. -/
 theorem coefficient_eq_of_forall_quantizeSchwartzValue_eq {a : Symbol n V W m}
@@ -174,8 +181,8 @@ theorem coefficient_eq_of_forall_quantizeSchwartzValue_eq {a : Symbol n V W m}
   exact eq_of_forall_quantizeSchwartzValue_eq (a.continuous_coefficient_slice x)
     (b.continuous_coefficient_slice x) (hC x rfl) (hC' x rfl) (fun u hu ↦ congrFun (h u hu) x) ξ
 
-/-- **Smoothing symbols via quantization.** A symbol is smoothing exactly when, for every real
-order `m'`, some symbol of order `m'` has the same quantization on compactly supported Schwartz
+/-- *Smoothing symbols via quantization.* A symbol is smoothing exactly when, for every real
+order $`m'`, some symbol of order $`m'` has the same quantization on compactly supported Schwartz
 functions. -/
 theorem isSmoothing_iff_forall_exists_quantizeSchwartzValue_eq {a : Symbol n V W m} :
     a.IsSmoothing ↔ ∀ m' : ℝ, ∃ b : Symbol n V W m', ∀ u : 𝓢(CoordinateSpace n, V),
@@ -184,7 +191,7 @@ theorem isSmoothing_iff_forall_exists_quantizeSchwartzValue_eq {a : Symbol n V W
   isSmoothing_iff.trans <| forall_congr' fun _ ↦ exists_congr fun _ ↦
     ⟨fun hb _ _ ↦ by rw [hb], coefficient_eq_of_forall_quantizeSchwartzValue_eq⟩
 
-/-- **A symbol is determined by its quantization on test functions.** If two symbols, possibly of
+/-- *A symbol is determined by its quantization on test functions.* If two symbols, possibly of
 different orders, have the same quantization on test functions, their coefficients are equal. -/
 theorem coefficient_eq_of_forall_testFunction_quantizeSchwartzValue_eq {a : Symbol n V W m}
     {b : Symbol n V W m'}
@@ -202,8 +209,8 @@ theorem quantizeSchwartzValue_injective :
     congrFun h u
 
 /-- A symbol has compact spatial support exactly when its quantization has output support in a
-compact set: `Op(a) u` is supported in one compact set `K` for every compactly supported
-Schwartz function `u`. -/
+compact set: $`\operatorname{Op}(a) u` is supported in one compact set $`K` for every compactly
+supported Schwartz function $`u`. -/
 theorem hasCompactSpatialSupport_iff_exists_tsupport_quantizeSchwartzValue_subset
     {a : Symbol n V W m} :
     a.HasCompactSpatialSupport ↔ ∃ K : Set (CoordinateSpace n), IsCompact K ∧

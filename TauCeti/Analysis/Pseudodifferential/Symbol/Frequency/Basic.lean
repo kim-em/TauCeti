@@ -13,33 +13,38 @@ import TauCeti.Analysis.Calculus.ContDiff.SymbolClass.Global
 import TauCeti.Analysis.Distribution.TemperateGrowth
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Deriv
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples of frequency-only symbols
 
-A smooth coefficient `b(ξ)` with `‖D^k b(ξ)‖ ≤ C_k ⟨ξ⟩ ^ (m - k)` is a symbol of order `m`
-(`TauCeti.Symbol.ofFrequency`). This file constructs frequency symbols on `ℝⁿ`:
+A smooth coefficient $`b(\xi)` with $`\|D^k b(\xi)\| \le C_k \langle\xi\rangle^{m - k}` is a symbol
+of order $`m` ({name}`TauCeti.Symbol.ofFrequency`). This file constructs frequency symbols on
+$`\mathbb{R}^n`:
 
-* `TauCeti.Symbol.besselPotential`: the Bessel weight `(1 + ‖ξ / 2π‖²) ^ (s / 2)` in the angular
-  frequency `ξ`, a uniform symbol of order `s`, unfolded to `TauCeti.Symbol.ofFrequency` by
-  `TauCeti.Symbol.besselPotential_eq_ofFrequency`. Composing with it is additive in `s`
-  (`TauCeti.Symbol.besselPotential_comp_besselPotential`,
-  `TauCeti.Symbol.coefficient_comp_besselPotential_comp_besselPotential`) and trivial for `s = 0`
-  (`TauCeti.Symbol.coefficient_comp_besselPotential_zero`);
-* `TauCeti.Symbol.ofSchwartzFrequency`: a Schwartz coefficient as a uniform symbol of every real
-  order, hence a smoothing and a uniformly smoothing symbol
-  (`TauCeti.Symbol.isUniformlySmoothing_ofSchwartzFrequency`);
-* `TauCeti.Symbol.ofInner`: the linear coefficient `⟪ξ, v⟫`, a uniform symbol of order `1`. For
-  `v ≠ 0` and a nontrivial fibre it has no smaller order
-  (`TauCeti.Symbol.not_exists_coefficient_eq_ofInner_coefficient`).
+* {forward}`TauCeti.Symbol.besselPotential`: the Bessel weight $`(1 + \|\xi / 2\pi\|^2)^{s / 2}` in
+  the angular frequency $`\xi`, a uniform symbol of order $`s`, unfolded to
+  {name}`TauCeti.Symbol.ofFrequency` by {forward}`TauCeti.Symbol.besselPotential_eq_ofFrequency`.
+  Composing with it is additive in $`s`
+  ({forward}`TauCeti.Symbol.besselPotential_comp_besselPotential`,
+  {forward}`TauCeti.Symbol.coefficient_comp_besselPotential_comp_besselPotential`) and trivial for
+  $`s = 0` ({forward}`TauCeti.Symbol.coefficient_comp_besselPotential_zero`);
+* {forward}`TauCeti.Symbol.ofSchwartzFrequency`: a Schwartz coefficient as a uniform symbol of every
+  real order, hence a smoothing and a uniformly smoothing symbol
+  ({forward}`TauCeti.Symbol.isUniformlySmoothing_ofSchwartzFrequency`);
+* {forward}`TauCeti.Symbol.ofInner`: the linear coefficient $`\langle \xi, v \rangle`, a uniform
+  symbol of order $`1`. For $`v \ne 0` and a nontrivial fibre it has no smaller order
+  ({forward}`TauCeti.Symbol.not_exists_coefficient_eq_ofInner_coefficient`).
 
-Their quantizations, Mathlib's Bessel potential and the derivative `-i ∂_v`, are identified in
-`TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier`.
+Their quantizations, Mathlib's Bessel potential and the derivative $`-i \partial_v`, are identified
+in {module -checked}`TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.4).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.4).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -55,7 +60,9 @@ namespace Symbol
 
 variable {n : ℕ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {m : ℝ}
 
-/-- The Bessel weight `(1 + ‖ξ / 2π‖²) ^ (s / 2)` satisfies the symbol estimates of order `s`. -/
+/-- The Bessel weight $`(1 + \|\xi / 2\pi\|^2)^{s / 2}` satisfies the symbol estimates of order
+{lean}`s`.
+-/
 private theorem exists_norm_iteratedFDeriv_besselWeight_le (s : ℝ) (k : ℕ) :
     ∃ C, ∀ ξ : CoordinateSpace n,
       ‖iteratedFDeriv ℝ k (fun ξ : CoordinateSpace n ↦ (1 + ‖(2 * π)⁻¹ • ξ‖ ^ 2) ^ (s / 2)) ξ‖ ≤
@@ -63,15 +70,16 @@ private theorem exists_norm_iteratedFDeriv_besselWeight_le (s : ℝ) (k : ℕ) :
   rw [sub_div]
   exact exists_norm_iteratedFDeriv_one_add_norm_smul_sq_rpow_le (by positivity) (s / 2) k
 
-/-- The Bessel weight `(1 + ‖ξ / 2π‖²) ^ (s / 2)`, as a multiple of the identity, is smooth. -/
+/-- The Bessel weight $`(1 + \|\xi / 2\pi\|^2)^{s / 2}`, as a multiple of the identity, is smooth.
+-/
 theorem contDiff_besselWeight_smul_id (s : ℝ) :
     ContDiff ℝ ∞ fun ξ : CoordinateSpace n ↦
       (((1 + ‖(2 * π)⁻¹ • ξ‖ ^ 2) ^ (s / 2) : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V :=
   (Complex.ofRealCLM.contDiff.comp
     (Function.hasTemperateGrowth_one_add_norm_smul_sq_rpow _ _).1).smul contDiff_const
 
-/-- The Bessel weight `(1 + ‖ξ / 2π‖²) ^ (s / 2)`, as a multiple of the identity, satisfies the
-symbol estimates of order `s`. -/
+/-- The Bessel weight $`(1 + \|\xi / 2\pi\|^2)^{s / 2}`, as a multiple of the identity, satisfies
+the symbol estimates of order {lean}`s`. -/
 theorem exists_norm_iteratedFDeriv_besselWeight_smul_id_le (s : ℝ) (k : ℕ) :
     ∃ C, ∀ ξ : CoordinateSpace n,
       ‖iteratedFDeriv ℝ k (fun ξ : CoordinateSpace n ↦
@@ -83,17 +91,20 @@ theorem exists_norm_iteratedFDeriv_besselWeight_smul_id_le (s : ℝ) (k : ℕ) :
       ((Function.hasTemperateGrowth_one_add_norm_smul_sq_rpow _ _).1.of_le (mod_cast le_top))
       (exists_norm_iteratedFDeriv_besselWeight_le s k)
 
-/-- The Bessel weight `⟨ξ / 2π⟩ ^ s = (1 + ‖ξ / 2π‖²) ^ (s / 2)` in the angular frequency, a
-uniform symbol of order `s` (`TauCeti.Symbol.isUniform_besselPotential`). Its quantization is
-Mathlib's Fourier multiplier `(1 + ‖ζ‖²) ^ (s / 2)` in the frequency `ζ = ξ / 2π`
-(`TauCeti.Symbol.quantizeSchwartzValue_besselPotential`), which as a tempered distribution is
-Mathlib's Bessel potential `TemperedDistribution.besselPotential`
-(`TauCeti.toTemperedDistribution_quantizeFrequencyCLM_besselPotential`). -/
+/-- The Bessel weight $`\langle\xi / 2\pi\rangle^s = (1 + \|\xi / 2\pi\|^2)^{s / 2}` in the angular
+frequency, a uniform symbol of order {lean}`s`
+({forward}`TauCeti.Symbol.isUniform_besselPotential`). Its quantization is Mathlib's Fourier
+multiplier $`(1 + \|\zeta\|^2)^{s / 2}` in the frequency $`\zeta = \xi / 2\pi`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier")}`TauCeti.Symbol.quantizeSchwartzValue_besselPotential`),
+which as a tempered distribution is Mathlib's Bessel potential
+{name (scope := "Mathlib.Analysis.Distribution.Sobolev")}`TemperedDistribution.besselPotential`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier")}`TauCeti.toTemperedDistribution_quantizeFrequencyCLM_besselPotential`).
+-/
 def besselPotential (s : ℝ) : Symbol n V V s :=
   ofFrequency _ (contDiff_besselWeight_smul_id s)
     (exists_norm_iteratedFDeriv_besselWeight_smul_id_le s)
 
-/-- `TauCeti.Symbol.besselPotential` is the frequency-only symbol of the Bessel weight. -/
+/-- {name}`TauCeti.Symbol.besselPotential` is the frequency-only symbol of the Bessel weight. -/
 theorem besselPotential_eq_ofFrequency (s : ℝ) :
     (besselPotential s : Symbol n V V s) =
       ofFrequency _ (contDiff_besselWeight_smul_id s)
@@ -109,8 +120,8 @@ theorem coefficient_besselPotential (s : ℝ) (p : CoordinateSpace n × Coordina
 theorem isUniform_besselPotential (s : ℝ) : (besselPotential s : Symbol n V V s).IsUniform :=
   isUniform_ofFrequency _ _
 
-/-- The pointwise composition of the Bessel weights of orders `s` and `t` is the Bessel weight of
-order `s + t`. -/
+/-- The pointwise composition of the Bessel weights of orders {lean}`s` and {lean}`t` is the Bessel
+weight of order $`s + t`. -/
 @[simp]
 theorem besselPotential_comp_besselPotential (s t : ℝ) :
     (besselPotential s : Symbol n V V s).comp (besselPotential t) = besselPotential (s + t) := by
@@ -120,8 +131,8 @@ theorem besselPotential_comp_besselPotential (s t : ℝ) :
     ContinuousLinearMap.comp_id, smul_smul, ← Complex.ofReal_mul]
   rw [← Real.rpow_add (by positivity), add_div, add_comm (t / 2)]
 
-/-- Multiplying a symbol by `⟨ξ / 2π⟩ ^ t` and then by `⟨ξ / 2π⟩ ^ t'` multiplies it by
-`⟨ξ / 2π⟩ ^ (t + t')`. -/
+/-- Multiplying a symbol by $`\langle\xi / 2\pi\rangle^t` and then by
+$`\langle\xi / 2\pi\rangle^{t'}` multiplies it by $`\langle\xi / 2\pi\rangle^{t + t'}`. -/
 @[simp]
 theorem coefficient_comp_besselPotential_comp_besselPotential {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℂ W] (a : Symbol n V W m) (t t' : ℝ) :
@@ -129,7 +140,7 @@ theorem coefficient_comp_besselPotential_comp_besselPotential {W : Type*} [Norme
       (a.comp (besselPotential (t + t'))).coefficient := by
   rw [comp_assoc, coefficient_inclusion, besselPotential_comp_besselPotential]
 
-/-- Multiplying a symbol by `⟨ξ / 2π⟩ ^ 0 = 1` does not change its coefficient. -/
+/-- Multiplying a symbol by $`\langle\xi / 2\pi\rangle^0 = 1` does not change its coefficient. -/
 @[simp]
 theorem coefficient_comp_besselPotential_zero {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℂ W] (a : Symbol n V W m) :
@@ -137,10 +148,11 @@ theorem coefficient_comp_besselPotential_zero {W : Type*} [NormedAddCommGroup W]
   ext1 p
   simp [coefficient_comp]
 
-/-- The coefficient `⟪ξ, v⟫` of `D_v = -i ∂_v` (`TauCeti.Symbol.quantizeSchwartzValue_ofInner`),
-a uniform symbol of order `1` (`TauCeti.Symbol.isUniform_ofInner`). For `v ≠ 0` and a nontrivial
-fibre `V` it is not a symbol of any order `m < 1`
-(`TauCeti.Symbol.not_exists_coefficient_eq_ofInner_coefficient`). -/
+/-- The coefficient $`\langle \xi, v \rangle` of $`D_v = -i \partial_v`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Frequency.Multiplier")}`TauCeti.Symbol.quantizeSchwartzValue_ofInner`),
+a uniform symbol of order $`1` ({forward}`TauCeti.Symbol.isUniform_ofInner`). For $`v \ne 0` and a
+nontrivial fibre {lean}`V` it is not a symbol of any order $`m < 1`
+({forward}`TauCeti.Symbol.not_exists_coefficient_eq_ofInner_coefficient`). -/
 def ofInner (v : CoordinateSpace n) : Symbol n V V 1 :=
   ofFrequency (fun ξ ↦ ((⟪ξ, v⟫ : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V)
     ((Complex.ofRealCLM.contDiff.comp (contDiff_id.inner ℝ contDiff_const)).smul contDiff_const)
@@ -160,7 +172,8 @@ theorem coefficient_ofInner (v : CoordinateSpace n) (p : CoordinateSpace n × Co
       ((⟪p.2, v⟫ : ℝ) : ℂ) • ContinuousLinearMap.id ℂ V :=
   coefficient_ofFrequency _ _ p
 
-/-- The coefficient `⟪ξ, eⱼ⟫ • 1` of the frequency coordinate `ofInner eⱼ` is `ξⱼ • 1`. -/
+/-- The coefficient $`\langle \xi, e_j \rangle \cdot 1` of the frequency coordinate {name}`ofInner`
+applied to $`e_j` is $`\xi_j \cdot 1`. -/
 theorem coefficient_ofInner_single (j : Fin n) (p : CoordinateSpace n × CoordinateSpace n) :
     (ofInner (EuclideanSpace.single j 1) : Symbol n V V 1).coefficient p =
       p.2 j • ContinuousLinearMap.id ℂ V := by
@@ -169,13 +182,13 @@ theorem coefficient_ofInner_single (j : Fin n) (p : CoordinateSpace n × Coordin
 theorem isUniform_ofInner (v : CoordinateSpace n) : (ofInner v : Symbol n V V 1).IsUniform :=
   isUniform_ofFrequency _ _
 
-/-- `⟪ξ, v⟫` does not depend on the position. -/
+/-- $`\langle \xi, v \rangle` does not depend on the position. -/
 @[simp]
 theorem spatialDeriv_ofInner (v : CoordinateSpace n) (j : Fin n) :
     spatialDeriv j (ofInner v : Symbol n V V 1) = 0 :=
   spatialDeriv_ofFrequency _ _ j
 
-/-- The frequency derivative `∂_{ξⱼ} ⟪ξ, v⟫` is the constant `vⱼ`. -/
+/-- The frequency derivative $`\partial_{\xi_j} \langle \xi, v \rangle` is the constant $`v_j`. -/
 theorem coefficient_frequencyDeriv_ofInner (v : CoordinateSpace n) (j : Fin n)
     (x ξ : CoordinateSpace n) :
     (frequencyDeriv j (ofInner v : Symbol n V V 1)).coefficient (x, ξ) =
@@ -189,9 +202,9 @@ theorem coefficient_frequencyDeriv_ofInner (v : CoordinateSpace n) (j : Fin n)
     ContinuousLinearMap.smulRight_apply, innerSL_apply_apply, EuclideanSpace.inner_single_right,
     one_mul, conj_trivial, Complex.coe_smul]
 
-/-- `⟪ξ, v⟫` has no order below `1`: for `v ≠ 0`, a nonzero fibre and `m < 1`, no symbol of
-order `m` has this coefficient, since along the ray `ξ = t v` it grows like `t`, faster than
-`⟨ξ⟩ ^ m`. -/
+/-- $`\langle \xi, v \rangle` has no order below $`1`: for $`v \ne 0`, a nonzero fibre and $`m < 1`,
+no symbol of order {lean}`m` has this coefficient, since along the ray $`\xi = t v` it grows like
+$`t`, faster than $`\langle\xi\rangle^m`. -/
 theorem not_exists_coefficient_eq_ofInner_coefficient [Nontrivial V] {v : CoordinateSpace n}
     (hv : v ≠ 0) (hm : m < 1) :
     ¬∃ a : Symbol n V V m, a.coefficient = (ofInner v : Symbol n V V 1).coefficient := by

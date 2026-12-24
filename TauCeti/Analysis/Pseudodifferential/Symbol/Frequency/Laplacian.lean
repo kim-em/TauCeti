@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shifted frequency Laplacian on symbols
 
-For a symbol `a : Symbol n V W m` of order `m`, the frequency Laplacian `Δ_ξ = ∑ⱼ ∂²_{ξ_j}`
-(`TauCeti.Symbol.frequencyLaplacian`) lowers the order to `m - 2`. Subtracting it from the identity
-defines the shifted frequency Laplacian `1 - Δ_ξ` (`TauCeti.Symbol.oneSubFrequencyLaplacian`), an
-order-preserving linear endomorphism of `Symbol n V W m`. Iterating `1 - Δ_ξ` trades against powers
-`(1 + ‖x - y‖²) ^ (-N)` when integrating by parts in Kohn–Nirenberg quantization
-(`TauCeti.Symbol.quantizeSchwartzValue_eq_iterate_oneSubFrequencyLaplacian`).
+For a symbol $`a \in \operatorname{Symbol}(n, V, W, m)` of order $`m`, the frequency Laplacian
+$`\Delta_{\xi} = \sum_j \partial^2_{\xi_j}` ({name}`TauCeti.Symbol.frequencyLaplacian`) lowers the
+order to $`m - 2`. Subtracting it from the identity defines the shifted frequency Laplacian
+$`1 - \Delta_{\xi}` ({forward}`TauCeti.Symbol.oneSubFrequencyLaplacian`), an order-preserving linear
+endomorphism of $`\operatorname{Symbol}(n, V, W, m)`. Iterating $`1 - \Delta_{\xi}` trades against
+powers $`(1 + \|x - y\|^2)^{-N}` when integrating by parts in Kohn–Nirenberg quantization
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Quantization")}`TauCeti.Symbol.quantizeSchwartzValue_eq_iterate_oneSubFrequencyLaplacian`).
 
 ## Main declarations
 
-* `TauCeti.Symbol.oneSubFrequencyLaplacian`: the linear operator `1 - Δ_ξ : Symbol n V W m →ₗ[ℂ]
-  Symbol n V W m`.
-* `TauCeti.Symbol.IsUniform.oneSubFrequencyLaplacian`,
-  `TauCeti.Symbol.IsUniform.iterate_oneSubFrequencyLaplacian`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.oneSubFrequencyLaplacian`,
-  `TauCeti.Symbol.HasCompactSpatialSupport.iterate_oneSubFrequencyLaplacian`: preservation of
-  uniform symbol estimates and compact spatial support.
-* `TauCeti.Symbol.spatialDeriv_iterate_oneSubFrequencyLaplacian`,
-  `TauCeti.Symbol.frequencyDeriv_iterate_oneSubFrequencyLaplacian`: commutation with position and
-  frequency derivatives.
-* `TauCeti.Symbol.coefficient_iterate_oneSubFrequencyLaplacian_congr`: order independence of the
-  iterated coefficient.
-* `TauCeti.Symbol.frequencyLaplacian_const`, `TauCeti.Symbol.oneSubFrequencyLaplacian_const`,
-  `TauCeti.Symbol.iterate_oneSubFrequencyLaplacian_const`: action on constant symbols.
+* {forward}`TauCeti.Symbol.oneSubFrequencyLaplacian`: the linear operator
+  $`1 - \Delta_{\xi}`, a {forward_lean (ns := TauCeti)}`Symbol n V W m →ₗ[ℂ] Symbol n V W m`.
+* {forward}`TauCeti.Symbol.IsUniform.oneSubFrequencyLaplacian`,
+  {forward}`TauCeti.Symbol.IsUniform.iterate_oneSubFrequencyLaplacian`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.oneSubFrequencyLaplacian`,
+  {forward}`TauCeti.Symbol.HasCompactSpatialSupport.iterate_oneSubFrequencyLaplacian`: preservation
+  of uniform symbol estimates and compact spatial support.
+* {forward}`TauCeti.Symbol.spatialDeriv_iterate_oneSubFrequencyLaplacian`,
+  {forward}`TauCeti.Symbol.frequencyDeriv_iterate_oneSubFrequencyLaplacian`: commutation with
+  position and frequency derivatives.
+* {forward}`TauCeti.Symbol.coefficient_iterate_oneSubFrequencyLaplacian_congr`: order independence
+  of the iterated coefficient.
+* {forward}`TauCeti.Symbol.frequencyLaplacian_const`,
+  {forward}`TauCeti.Symbol.oneSubFrequencyLaplacian_const`,
+  {forward}`TauCeti.Symbol.iterate_oneSubFrequencyLaplacian_const`: action on constant symbols.
 -/
 
 public section
@@ -44,7 +49,7 @@ namespace Symbol
 variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- The shifted frequency Laplacian `1 - Δ_ξ` on symbols of order `m`. -/
+/-- The shifted frequency Laplacian $`1 - \Delta_{\xi}` on symbols of order {lean}`m`. -/
 def oneSubFrequencyLaplacian : Symbol n V W m →ₗ[ℂ] Symbol n V W m :=
   LinearMap.id - inclusion (by linarith) ∘ₗ frequencyLaplacian (m := m)
 
@@ -111,7 +116,8 @@ theorem frequencyDeriv_iterate_oneSubFrequencyLaplacian (N : ℕ) (j : Fin n) (a
       (oneSubFrequencyLaplacian (m := m - 1))^[N] (frequencyDeriv j a) :=
   Function.Semiconj.iterate_right (frequencyDeriv_oneSubFrequencyLaplacian j) N a
 
-/-- The coefficient of `(1 - Δ_ξ) ^ N a` depends only on the coefficient of `a`, not its order. -/
+/-- The coefficient of $`(1 - \Delta_{\xi})^N a` depends only on the coefficient of $`a`, not its
+order. -/
 theorem coefficient_iterate_oneSubFrequencyLaplacian_congr {m₁ m₂ : ℝ} {a₁ : Symbol n V W m₁}
     {a₂ : Symbol n V W m₂} (h : a₁.coefficient = a₂.coefficient) :
     ∀ N : ℕ, ((oneSubFrequencyLaplacian (m := m₁))^[N] a₁).coefficient =

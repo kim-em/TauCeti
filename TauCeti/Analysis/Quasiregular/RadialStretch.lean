@@ -9,39 +9,43 @@ public import TauCeti.Analysis.Quasiregular.Euclidean
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import TauCeti.Analysis.InnerProductSpace.Radial.Stretch
 import TauCeti.Analysis.Sobolev.WeakDeriv.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasiregularity of the radial stretch
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`. For `a > 0` the
-**radial stretch** `x ↦ ‖x‖ ^ (a - 1) • x` is continuous, smooth away from the origin, and its
-classical derivative, taken away from the origin, is a weak derivative on every open set
-(`TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`), with `‖Du‖ⁿ = O(‖x‖ ^ (n (a - 1)))` locally
-integrable since `n (a - 1) > -n`. With the pointwise distortion of the radial stretch
-(`TauCeti/Analysis/InnerProductSpace/Radial/Stretch.lean`), it is a Euclidean quasiregular map of
-every open set (`TauCeti.IsQuasiregularOn`), with sharp constant:
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`. For $`a > 0` the
+*radial stretch* $`x \mapsto \|x\|^{a - 1} \cdot x` is continuous, smooth away from the origin, and
+its classical derivative, taken away from the origin, is a weak derivative on every open set
+({name}`TauCeti.hasWeakFDerivOn_norm_rpow_smul_self`), with $`\|Du\|^n = O(\|x\|^{n(a - 1)})` locally
+integrable since $`n(a - 1) > -n`. With the pointwise distortion of the radial stretch
+({module}`TauCeti.Analysis.InnerProductSpace.Radial.Stretch`), it is a Euclidean quasiregular map of
+every open set ({name}`TauCeti.IsQuasiregularOn`), with sharp constant:
 
-* for `a ≥ 1` it is `a ^ (n - 1)`-quasiregular
-  (`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_one_le`), and on a nonempty open set for no
-  smaller constant (`TauCeti.pow_le_of_isQuasiregularOn_norm_rpow_smul_self`);
-* for `0 < a ≤ 1` it is `a⁻¹`-quasiregular
-  (`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_le_one`), and when `n ≥ 2`, on a nonempty open
-  set, for no smaller constant (`TauCeti.inv_le_of_isQuasiregularOn_norm_rpow_smul_self`). In
-  dimension one the derivative `a |t| ^ (a - 1)` is its own determinant, so the map is
-  `1`-quasiregular for every `a > 0`
-  (`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_finrank_eq_one`).
+* for $`a \ge 1` it is $`a^{n - 1}`-quasiregular
+  ({forward}`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_one_le`), and on a nonempty open set
+  for no smaller constant ({forward}`TauCeti.pow_le_of_isQuasiregularOn_norm_rpow_smul_self`);
+* for $`0 < a \le 1` it is $`a^{-1}`-quasiregular
+  ({forward}`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_le_one`), and when $`n \ge 2`, on a
+  nonempty open set, for no smaller constant
+  ({forward}`TauCeti.inv_le_of_isQuasiregularOn_norm_rpow_smul_self`). In dimension one the
+  derivative $`a |t|^{a - 1}` is its own determinant, so the map is $`1`-quasiregular for every
+  $`a > 0` ({forward}`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_finrank_eq_one`).
 
-For `a = 0` the map `x ↦ ‖x‖⁻¹ • x` is not continuous at the origin, so it is not quasiregular on
-any open set containing it (`TauCeti.not_isQuasiregularOn_norm_inv_smul_self`).
+For $`a = 0` the map $`x \mapsto \|x\|^{-1} \cdot x` is not continuous at the origin, so it is not quasiregular on
+any open set containing it ({forward}`TauCeti.not_isQuasiregularOn_norm_inv_smul_self`).
 
 ## Checks
 
-In `ℝ³`, the radial stretch with `a = 1/2` is `2`-quasiregular, and on a nonempty open set not
-`K`-quasiregular for `K < 2` (`TauCeti.isQuasiregularOn_norm_rpow_smul_self_half_fin_three`,
-`TauCeti.two_le_of_isQuasiregularOn_norm_rpow_smul_self_half_fin_three`), and the one with `a = 2`
-is `4`-quasiregular, and on a nonempty open set not `K`-quasiregular for `K < 4`
-(`TauCeti.isQuasiregularOn_norm_rpow_smul_self_two_fin_three`,
-`TauCeti.four_le_of_isQuasiregularOn_norm_rpow_smul_self_two_fin_three`).
+In $`\mathbb{R}^3`, the radial stretch with $`a = 1/2` is $`2`-quasiregular, and on a nonempty open
+set not $`K`-quasiregular for $`K < 2`
+({forward}`TauCeti.isQuasiregularOn_norm_rpow_smul_self_half_fin_three`,
+{forward}`TauCeti.two_le_of_isQuasiregularOn_norm_rpow_smul_self_half_fin_three`), and the one with
+$`a = 2` is $`4`-quasiregular, and on a nonempty open set not $`K`-quasiregular for $`K < 4`
+({forward}`TauCeti.isQuasiregularOn_norm_rpow_smul_self_two_fin_three`,
+{forward}`TauCeti.four_le_of_isQuasiregularOn_norm_rpow_smul_self_two_fin_three`).
 -/
 
 public section
@@ -56,10 +60,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Quasiregularity of the radial stretch from the pointwise inequality.** For `a > 0` and
-`1 ≤ K`, if the derivative `D` of the radial stretch `x ↦ ‖x‖ ^ (a - 1) • x` satisfies
-`‖D‖ⁿ ≤ K det D` at every point other than the origin, then the radial stretch is
-`K`-quasiregular on every open set. -/
+/-- *Quasiregularity of the radial stretch from the pointwise inequality.* For $`a > 0` and
+$`1 \le K`, if the derivative $`D` of the radial stretch $`x \mapsto \|x\|^{a - 1} \cdot x`
+satisfies $`\|D\|^n \le K \det D` at every point other than the origin, then the radial stretch is
+{lean}`K`-quasiregular on every open set. -/
 theorem isQuasiregularOn_norm_rpow_smul_self_of_forall_ne {a K : ℝ} (ha : 0 < a) (hK : 1 ≤ K)
     (h : ∀ x : E, x ≠ 0 →
       ‖fderiv ℝ (fun y : E ↦ ‖y‖ ^ (a - 1) • y) x‖ ^ finrank ℝ E ≤
@@ -80,15 +84,15 @@ theorem isQuasiregularOn_norm_rpow_smul_self_of_forall_ne {a K : ℝ} (ha : 0 < 
     rw [← fderiv_norm_rpow_smul_self_of_ne (a - 1) hx]
     exact h x hx
 
-/-- **The radial stretch with `a ≥ 1` is `a ^ (n - 1)`-quasiregular** on every open set of an
-`n`-dimensional space: off the origin `‖D‖ⁿ = a ^ (n - 1) det D`. -/
+/-- *The radial stretch with $`a \ge 1` is $`a^{n - 1}`-quasiregular* on every open set of an
+$`n`-dimensional space: off the origin $`\|D\|^n = a^{n - 1} \det D`. -/
 theorem isQuasiregularOn_norm_rpow_smul_self_of_one_le {a : ℝ} (ha : 1 ≤ a) (Ω : Opens E) :
     IsQuasiregularOn (a ^ (finrank ℝ E - 1)) Ω (fun x : E ↦ ‖x‖ ^ (a - 1) • x) :=
   isQuasiregularOn_norm_rpow_smul_self_of_forall_ne (by linarith) (one_le_pow₀ ha)
     (fun _ hx ↦ (norm_fderiv_norm_rpow_smul_self_pow_eq_of_one_le ha hx).le) Ω
 
-/-- **The radial stretch with `0 < a ≤ 1` is `a⁻¹`-quasiregular** on every open set: off the
-origin `‖D‖ ≤ ‖x‖ ^ (a - 1)` and `det D = a (‖x‖ ^ (a - 1))ⁿ`. -/
+/-- *The radial stretch with $`0 < a \le 1` is $`a^{-1}`-quasiregular* on every open set: off the
+origin $`\|D\| \le \|x\|^{a - 1}` and $`\det D = a (\|x\|^{a - 1})^n`. -/
 theorem isQuasiregularOn_norm_rpow_smul_self_of_le_one {a : ℝ} (ha : 0 < a) (ha₁ : a ≤ 1)
     (Ω : Opens E) : IsQuasiregularOn a⁻¹ Ω (fun x : E ↦ ‖x‖ ^ (a - 1) • x) := by
   refine isQuasiregularOn_norm_rpow_smul_self_of_forall_ne ha ((one_le_inv₀ ha).2 ha₁)
@@ -100,8 +104,8 @@ theorem isQuasiregularOn_norm_rpow_smul_self_of_le_one {a : ℝ} (ha : 0 < a) (h
   rw [det_fderiv_norm_rpow_smul_self a hx, ← mul_assoc, inv_mul_cancel₀ ha.ne', one_mul]
   exact pow_le_pow_left₀ (norm_nonneg _) hb _
 
-/-- **In dimension one the radial stretch is `1`-quasiregular** for every `a > 0`: its derivative
-off the origin is multiplication by `a |t| ^ (a - 1) > 0`, its own determinant. -/
+/-- *In dimension one the radial stretch is $`1`-quasiregular* for every $`a > 0`: its derivative
+off the origin is multiplication by $`a |t|^{a - 1} > 0`, its own determinant. -/
 theorem isQuasiregularOn_norm_rpow_smul_self_of_finrank_eq_one (hE : finrank ℝ E = 1) {a : ℝ}
     (ha : 0 < a) (Ω : Opens E) : IsQuasiregularOn 1 Ω (fun x : E ↦ ‖x‖ ^ (a - 1) • x) := by
   refine isQuasiregularOn_norm_rpow_smul_self_of_forall_ne ha le_rfl (fun x hx ↦ ?_) Ω
@@ -116,7 +120,8 @@ theorem isQuasiregularOn_norm_rpow_smul_self_of_finrank_eq_one (hE : finrank ℝ
   rwa [abs_of_pos ha] at hn
 
 /-- Lower bound for the constant of a quasiregular radial stretch: if off the origin
-`‖D‖ⁿ = c det D`, and the radial stretch is `K`-quasiregular on a nonempty open set, then `c ≤ K`.
+$`\|D\|^n = c \det D`, and the radial stretch is {lean}`K`-quasiregular on a nonempty open set, then
+$`c \le K`.
 -/
 private theorem le_of_isQuasiregularOn_norm_rpow_smul_self [Nontrivial E] {a c K : ℝ}
     (ha : 0 < a) {Ω : Opens E} (hΩ : (Ω : Set E).Nonempty)
@@ -140,8 +145,8 @@ private theorem le_of_isQuasiregularOn_norm_rpow_smul_self [Nontrivial E] {a c K
   have := ae_restrict_neBot.2 (Ω.isOpen.measure_pos volume hΩ).ne'
   exact hmain.exists.choose_spec
 
-/-- **Sharpness for `a ≥ 1`.** If the radial stretch with `a ≥ 1` is `K`-quasiregular on a
-nonempty open set, then `a ^ (n - 1) ≤ K`. -/
+/-- *Sharpness for $`a \ge 1`.* If the radial stretch with $`a \ge 1` is {lean}`K`-quasiregular on a
+nonempty open set, then $`a^{n - 1} \le K`. -/
 theorem pow_le_of_isQuasiregularOn_norm_rpow_smul_self {a K : ℝ} (ha : 1 ≤ a) {Ω : Opens E}
     (hΩ : (Ω : Set E).Nonempty) (hf : IsQuasiregularOn K Ω (fun x : E ↦ ‖x‖ ^ (a - 1) • x)) :
     a ^ (finrank ℝ E - 1) ≤ K := by
@@ -151,9 +156,9 @@ theorem pow_le_of_isQuasiregularOn_norm_rpow_smul_self {a K : ℝ} (ha : 1 ≤ a
   exact le_of_isQuasiregularOn_norm_rpow_smul_self (by linarith) hΩ hf
     fun _ hx ↦ norm_fderiv_norm_rpow_smul_self_pow_eq_of_one_le ha hx
 
-/-- **Sharpness for `0 < a ≤ 1`.** If `n ≥ 2` and the radial stretch with `0 < a ≤ 1` is
-`K`-quasiregular on a nonempty open set, then `a⁻¹ ≤ K`. In dimension one it is `1`-quasiregular
-(`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_finrank_eq_one`). -/
+/-- *Sharpness for $`0 < a \le 1`.* If $`n \ge 2` and the radial stretch with $`0 < a \le 1` is
+{lean}`K`-quasiregular on a nonempty open set, then $`a^{-1} \le K`. In dimension one it is
+$`1`-quasiregular ({name}`TauCeti.isQuasiregularOn_norm_rpow_smul_self_of_finrank_eq_one`). -/
 theorem inv_le_of_isQuasiregularOn_norm_rpow_smul_self (hE : 2 ≤ finrank ℝ E) {a K : ℝ}
     (ha : 0 < a) (ha₁ : a ≤ 1) {Ω : Opens E} (hΩ : (Ω : Set E).Nonempty)
     (hf : IsQuasiregularOn K Ω (fun x : E ↦ ‖x‖ ^ (a - 1) • x)) : a⁻¹ ≤ K := by
@@ -162,9 +167,9 @@ theorem inv_le_of_isQuasiregularOn_norm_rpow_smul_self (hE : 2 ≤ finrank ℝ E
   rw [← mul_norm_fderiv_norm_rpow_smul_self_pow_eq_of_le_one hE ha ha₁ hx, ← mul_assoc,
     inv_mul_cancel₀ ha.ne', one_mul]
 
-/-- **The case `a = 0` is excluded.** In a nontrivial space, `x ↦ ‖x‖⁻¹ • x` is not
-`K`-quasiregular, for any `K`, on any open set containing the origin: it is not continuous at
-the origin, where it vanishes while it has norm `1` everywhere else. -/
+/-- *The case $`a = 0` is excluded.* In a nontrivial space, $`x \mapsto \|x\|^{-1} \cdot x` is not
+{lean}`K`-quasiregular, for any {lean}`K`, on any open set containing the origin: it is not
+continuous at the origin, where it vanishes while it has norm $`1` everywhere else. -/
 theorem not_isQuasiregularOn_norm_inv_smul_self [Nontrivial E] {K : ℝ} {Ω : Opens E}
     (h0 : (0 : E) ∈ Ω) : ¬ IsQuasiregularOn K Ω (fun x : E ↦ ‖x‖⁻¹ • x) := by
   intro hf
@@ -179,16 +184,17 @@ theorem not_isQuasiregularOn_norm_inv_smul_self [Nontrivial E] {K : ℝ} {Ω : O
   have := Module.punctured_nhds_neBot ℝ E 0
   exact one_ne_zero (tendsto_nhds_unique (ht.congr' h1) tendsto_const_nhds).symm
 
-/-! ### Checks in `ℝ³` -/
+/-! ### Checks in $`\mathbb{R}^3` -/
 
-/-- **Check.** In `ℝ³` the radial stretch with `a = 1/2` is `2`-quasiregular on every open set. -/
+/-- *Check.* In $`\mathbb{R}^3` the radial stretch with $`a = 1/2` is $`2`-quasiregular on every
+open set. -/
 theorem isQuasiregularOn_norm_rpow_smul_self_half_fin_three (Ω : Opens (EuclideanSpace ℝ (Fin 3))) :
     IsQuasiregularOn 2 Ω (fun x : EuclideanSpace ℝ (Fin 3) ↦ ‖x‖ ^ ((1 / 2 : ℝ) - 1) • x) := by
   simpa using isQuasiregularOn_norm_rpow_smul_self_of_le_one (E := EuclideanSpace ℝ (Fin 3))
     (a := 1 / 2) (by norm_num) (by norm_num) Ω
 
-/-- **Check.** In `ℝ³` the radial stretch with `a = 1/2` is not `K`-quasiregular on a nonempty
-open set for any `K < 2`. -/
+/-- *Check.* In $`\mathbb{R}^3` the radial stretch with $`a = 1/2` is not {lean}`K`-quasiregular on
+a nonempty open set for any $`K < 2`. -/
 theorem two_le_of_isQuasiregularOn_norm_rpow_smul_self_half_fin_three {K : ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin 3))} (hΩ : (Ω : Set (EuclideanSpace ℝ (Fin 3))).Nonempty)
     (hf : IsQuasiregularOn K Ω
@@ -196,15 +202,16 @@ theorem two_le_of_isQuasiregularOn_norm_rpow_smul_self_half_fin_three {K : ℝ}
   simpa using inv_le_of_isQuasiregularOn_norm_rpow_smul_self (by simp) (by norm_num)
     (by norm_num) hΩ hf
 
-/-- **Check.** In `ℝ³` the radial stretch with `a = 2` is `4`-quasiregular on every open set. -/
+/-- *Check.* In $`\mathbb{R}^3` the radial stretch with $`a = 2` is $`4`-quasiregular on every open
+set. -/
 theorem isQuasiregularOn_norm_rpow_smul_self_two_fin_three (Ω : Opens (EuclideanSpace ℝ (Fin 3))) :
     IsQuasiregularOn 4 Ω (fun x : EuclideanSpace ℝ (Fin 3) ↦ ‖x‖ ^ ((2 : ℝ) - 1) • x) := by
   have h := isQuasiregularOn_norm_rpow_smul_self_of_one_le (E := EuclideanSpace ℝ (Fin 3))
     (a := 2) one_le_two Ω
   rwa [finrank_euclideanSpace_fin, show (2 : ℝ) ^ (3 - 1) = 4 by norm_num] at h
 
-/-- **Check.** In `ℝ³` the radial stretch with `a = 2` is not `K`-quasiregular on a nonempty
-open set for any `K < 4`. -/
+/-- *Check.* In $`\mathbb{R}^3` the radial stretch with $`a = 2` is not {lean}`K`-quasiregular on a
+nonempty open set for any $`K < 4`. -/
 theorem four_le_of_isQuasiregularOn_norm_rpow_smul_self_two_fin_three {K : ℝ}
     {Ω : Opens (EuclideanSpace ℝ (Fin 3))} (hΩ : (Ω : Set (EuclideanSpace ℝ (Fin 3))).Nonempty)
     (hf : IsQuasiregularOn K Ω

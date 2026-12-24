@@ -13,64 +13,77 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiation and pairing rules for oscillatory integrals
 
-For an amplitude `b(y, ξ)` whose position derivatives have polynomial growth in the frequency,
+For an amplitude $`b(y, \xi)` whose position derivatives have polynomial growth in the frequency,
 the oscillatory integral
 
-`I(b) = ∫∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ`
+$`I(b) = \int\int \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi`
 
-(`TauCeti.oscillatoryIntegral`) is the limit of its cutoff regularizations, independently of the
-cutoff. This file proves the calculus rules with which oscillatory integrals are manipulated.
+({name}`TauCeti.oscillatoryIntegral`) is the limit of its cutoff regularizations, independently of
+the cutoff. This file proves the calculus rules with which oscillatory integrals are manipulated.
 
-* **Integration by parts in the position.** If `b'` is the derivative of `b` in the position
-  along a direction `v`, and both have integrable position slices, then `I(b') = I(i ⟪v, ξ⟫ b)`
-  (`TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_fst`): a derivative of the amplitude in the
-  position is multiplication by the frequency; iterated, it trades position derivatives of the
-  amplitude for powers of the frequency. The identity holds slice by slice in the frequency, by
-  integration by parts against the phase, whose derivative along `v` is
-  `-i ⟪v, ξ⟫ exp(-i ⟪y, ξ⟫)` (`TauCeti.hasLineDerivAt_exp_neg_inner_mul_I` and
-  `TauCeti.integral_exp_smul_eq_of_hasLineDerivAt`, in `TauCeti.Analysis.Fourier.Decay`).
-* **Integration by parts in the frequency.** If `b'` is the derivative of `b` in the frequency
-  along `v`, then `I(b') = I(i ⟪y, v⟫ b)` (`TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_snd`):
-  a derivative of the amplitude in the frequency is multiplication by the position. Here neither
-  side need converge absolutely, so the identity is proved for the regularizations
-  `∫∫ χ(εξ) exp(-i ⟪y, ξ⟫) b'(y, ξ) dy dξ`, where the derivative of the cutoff contributes an
-  error of size `O(ε)`, and passes to the limit `ε → 0`.
-* **Pairing with a parameter.** If `b x` is a family of amplitudes depending on a parameter `x`
-  in a measure space, with the amplitude estimates of `TauCeti.integrable_integral_exp_smul`
-  holding with constants `c x` integrable in `x`, then
-  `∫ I(b x) dμ(x) = I(∫ b x dμ(x))` (`TauCeti.integral_oscillatoryIntegral`). For a test
-  function `φ` and `b x = φ(x) a x`, this says that the function `x ↦ I(a x)`, paired with `φ`,
-  is the oscillatory integral of the paired amplitude `∫ φ(x) a x dx`: integrating in the
-  parameter commutes with the oscillatory integral.
-* **Differentiation in a parameter.** If `b x` depends differentiably on a parameter `x` in a real
-  normed space, with derivative `b' x`, the position slices of `b x` are integrable for `x` near
-  `x₀`, the amplitude estimates hold for `b x₀`, and for `b' x` uniformly for `x` near `x₀`, and
-  `b' x` is dominated in the position by an integrable function uniformly for `x` near `x₀`,
-  then `x ↦ I(b x)` is differentiable at `x₀` with derivative `I(b' x₀)`
-  (`TauCeti.hasFDerivAt_oscillatoryIntegral`): the oscillatory integral may be differentiated
-  under the integral sign.
+* *Integration by parts in the position.* If $`b'` is the derivative of $`b` in the position along a
+  direction $`v`, and both have integrable position slices, then
+  $`I(b') = I(i \langle v, \xi \rangle b)`
+  ({forward}`TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_fst`): a derivative of the amplitude
+  in the position is multiplication by the frequency; iterated, it trades position derivatives of
+  the amplitude for powers of the frequency. The identity holds slice by slice in the frequency, by
+  integration by parts against the phase, whose derivative along $`v` is
+  $`-i \langle v, \xi \rangle \exp(-i \langle y, \xi \rangle)`
+  ({name}`TauCeti.hasLineDerivAt_exp_neg_inner_mul_I` and
+  {name}`TauCeti.integral_exp_smul_eq_of_hasLineDerivAt`, in
+  {module}`TauCeti.Analysis.Fourier.Decay`).
+* *Integration by parts in the frequency.* If $`b'` is the derivative of $`b` in the frequency along
+  $`v`, then $`I(b') = I(i \langle y, v \rangle b)`
+  ({forward}`TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_snd`): a derivative of the amplitude
+  in the frequency is multiplication by the position. Here neither side need converge absolutely, so
+  the identity is proved for the regularizations
+  $`\int\int \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) b'(y, \xi) \, dy \, d\xi`, where
+  the derivative of the cutoff contributes an error of size $`O(\varepsilon)`, and passes to the
+  limit $`\varepsilon \to 0`.
+* *Pairing with a parameter.* If $`b(x)` is a family of amplitudes depending on a parameter $`x` in
+  a measure space, with the amplitude estimates of {name}`TauCeti.integrable_integral_exp_smul`
+  holding with constants $`c(x)` integrable in $`x`, then
+  $`\int I(b(x)) \, d\mu(x) = I\left(\int b(x) \, d\mu(x)\right)`
+  ({forward}`TauCeti.integral_oscillatoryIntegral`). For a test function $`\varphi` and
+  $`b x = \varphi(x) a x`, this says that the function $`x \mapsto I(a x)`, paired with $`\varphi`,
+  is the oscillatory integral of the paired amplitude $`\int \varphi(x) a(x) \, dx`: integrating in
+  the parameter commutes with the oscillatory integral.
+* *Differentiation in a parameter.* If $`b(x)` depends differentiably on a parameter $`x` in a real
+  normed space, with derivative $`b'(x)`, the position slices of $`b(x)` are integrable for $`x`
+  near $`x_0`, the amplitude estimates hold for $`b x_0`, and for $`b'(x)` uniformly for $`x` near
+  $`x_0`, and $`b'(x)` is dominated in the position by an integrable function uniformly for $`x`
+  near $`x_0`, then $`x \mapsto I(b x)` is differentiable at $`x_0` with derivative $`I(b' x_0)`
+  ({forward}`TauCeti.hasFDerivAt_oscillatoryIntegral`): the oscillatory integral may be
+  differentiated under the integral sign.
 
 The amplitude estimates in the last three rules are those under which the oscillatory integral
-converges: position derivatives through some order `N > m + dim E`, integrable in the position,
-with `∫ ‖b(y, ξ)‖ dy` and `∫ ‖D_y^N b(y, ξ)‖ dy` at most `C ⟨ξ⟩ ^ m`. Under them the position
-integral is at most `2 ^ (N + 1) C ⟨ξ⟩ ^ (m - N)`, integrable in the frequency
-(`TauCeti.norm_integral_exp_smul_le`), which dominates the frequency integrals.
+converges: position derivatives through some order $`N > m + \dim E`, integrable in the position,
+with $`\int \|b(y, \xi)\| \, dy` and $`\int \|D_y^N b(y, \xi)\| \, dy` at most
+$`C \langle\xi\rangle^m`. Under them the position integral is at most
+$`2^{N + 1} C \langle\xi\rangle^{m - N}`, integrable in the frequency
+({name}`TauCeti.norm_integral_exp_smul_le`), which dominates the frequency integrals.
 
 ## Main results
 
-* `TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_fst`: integration by parts in the position.
-* `TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_snd`: integration by parts in the frequency.
-* `TauCeti.integral_oscillatoryIntegral`: integrating the oscillatory integral in a parameter.
-* `TauCeti.hasFDerivAt_oscillatoryIntegral`: differentiating it in a parameter.
+* {forward}`TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_fst`: integration by parts in the
+  position.
+* {forward}`TauCeti.oscillatoryIntegral_eq_of_hasLineDerivAt_snd`: integration by parts in the
+  frequency.
+* {forward}`TauCeti.integral_oscillatoryIntegral`: integrating the oscillatory integral in a
+  parameter.
+* {forward}`TauCeti.hasFDerivAt_oscillatoryIntegral`: differentiating it in a parameter.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §7.8.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §7.8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §1.
 -/
 
 public section
@@ -87,10 +100,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### Integration by parts in the position -/
 
-/-- **Integration by parts in the position for oscillatory integrals.** If `b'(·, ξ)` is the
-derivative of `b(·, ξ)` along `v` for every frequency `ξ`, and the position slices of `b` and `b'`
-are integrable, then `∫∫ exp(-i ⟪y, ξ⟫) b'(y, ξ) dy dξ = ∫∫ exp(-i ⟪y, ξ⟫) i ⟪v, ξ⟫ b(y, ξ) dy dξ`.
-A position derivative of the amplitude is multiplication by `i ⟪v, ξ⟫`. -/
+/-- *Integration by parts in the position for oscillatory integrals.* If $`b'(\cdot, \xi)` is the
+derivative of $`b(\cdot, \xi)` along {lean}`v` for every frequency $`\xi`, and the position slices
+of {lean}`b` and {lean}`b'` are integrable, then
+$`\int\int \exp(-i \langle y, \xi \rangle) b'(y, \xi) \, dy \, d\xi = \int\int \exp(-i \langle y, \xi \rangle) \, i \langle v, \xi \rangle b(y, \xi) \, dy \, d\xi`.
+A position derivative of the amplitude is multiplication by $`i \langle v, \xi \rangle`. -/
 theorem oscillatoryIntegral_eq_of_hasLineDerivAt_fst {b b' : E × E → W} {v : E}
     (hb : ∀ ξ, Integrable fun y ↦ b (y, ξ)) (hb' : ∀ ξ, Integrable fun y ↦ b' (y, ξ))
     (hbd : ∀ y ξ, HasLineDerivAt ℝ (fun y ↦ b (y, ξ)) (b' (y, ξ)) y v) :
@@ -108,12 +122,12 @@ section Pairing
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X} [SFinite μ] {b : X → E × E → W}
   {c : X → ℝ} {m : ℝ} {N : ℕ}
 
-/-- **Integrating an oscillatory integral in a parameter.** Let `b x` be amplitudes depending on a
-parameter `x` of an s-finite measure space, jointly strongly measurable, which satisfy the
-amplitude estimates with a constant `c x` integrable in `x`: position derivatives below order `N`
-differentiable, through order `N` integrable, and `∫ ‖b x (y, ξ)‖ dy` and
-`∫ ‖D_y^N b x (y, ξ)‖ dy` at most `c x ⟨ξ⟩ ^ m`, with `N > m + dim E`. Then
-`∫ I(b x) dμ(x) = I(∫ b x dμ(x))`. -/
+/-- *Integrating an oscillatory integral in a parameter.* Let $`b(x)` be amplitudes depending on a
+parameter $`x` of an s-finite measure space, jointly strongly measurable, which satisfy the
+amplitude estimates with a constant $`c(x)` integrable in $`x`: position derivatives below order
+{lean}`N` differentiable, through order {lean}`N` integrable, and $`\int \|b(x)(y, \xi)\| \, dy` and
+$`\int \|D_y^N b(x)(y, \xi)\| \, dy` at most $`c x \langle\xi\rangle^m`, with $`N > m + \dim E`.
+Then $`\int I(b(x)) \, d\mu(x) = I\left(\int b(x) \, d\mu(x)\right)`. -/
 theorem integral_oscillatoryIntegral (hb : StronglyMeasurable (Function.uncurry b))
     (hdiff : ∀ x ξ, ∀ k < N, Differentiable ℝ (iteratedFDeriv ℝ k fun y ↦ b x (y, ξ)))
     (hint : ∀ x ξ, ∀ k ≤ N, Integrable (iteratedFDeriv ℝ k fun y ↦ b x (y, ξ)))
@@ -169,19 +183,21 @@ section Parameter
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {b : X → E × E → W}
   {b' : X → E × E → X →L[ℝ] W} {x₀ : X} {r m C : ℝ} {N : ℕ}
 
-/-- **Differentiating an oscillatory integral in a parameter.** Let `b x` be amplitudes depending
-on a parameter `x` of a real normed space, with derivatives `b' x` in the parameter for `x` in the
-ball of radius `r` around `x₀`. Suppose that
+/-- *Differentiating an oscillatory integral in a parameter.* Let $`b(x)` be amplitudes depending on
+a parameter $`x` of a real normed space, with derivatives $`b'(x)` in the parameter for $`x` in the
+ball of radius {lean}`r` around {lean}`x₀`. Suppose that
 
-* on this ball, `b x` is a.e. strongly measurable with integrable position slices, and `b' x`
-  satisfies the amplitude estimates with a constant `C`: position derivatives below order `N`
-  differentiable, through order `N` integrable, and the integrals in `y` of `‖b' x (y, ξ)‖` and of
-  `‖D_y^N b' x (y, ξ)‖` at most `C ⟨ξ⟩ ^ m`, with `N > m + dim E`;
-* `b x₀` satisfies the same amplitude estimates, and `b' x₀` is a.e. strongly measurable;
-* the derivatives are dominated in the position: `‖b' x (y, ξ)‖ ≤ g ξ y` on the ball, for an
-  integrable `g ξ`.
+* on this ball, $`b(x)` is a.e. strongly measurable with integrable position slices, and $`b'(x)`
+  satisfies the amplitude estimates with a constant {lean}`C`: position derivatives below order
+  {lean}`N` differentiable, through order {lean}`N` integrable, and the integrals in $`y` of
+  $`\|b' x (y, \xi)\|` and of $`\|D_y^N b' x (y, \xi)\|` at most $`C \langle\xi\rangle^m`, with
+  $`N > m + \dim E`;
+* {lean}`b x₀` satisfies the same amplitude estimates, and {lean}`b' x₀` is a.e. strongly
+  measurable;
+* the derivatives are dominated in the position: $`\|b' x (y, \xi)\| \le g \xi y` on the ball, for
+  an integrable $`g \xi`.
 
-Then `x ↦ I(b x)` has derivative `I(b' x₀)` at `x₀`. -/
+Then $`x \mapsto I(b x)` has derivative $`I(b' x_0)` at {lean}`x₀`. -/
 theorem hasFDerivAt_oscillatoryIntegral (hr : 0 < r)
     (hb : ∀ x ∈ ball x₀ r, AEStronglyMeasurable (b x))
     (hbi : ∀ x ∈ ball x₀ r, ∀ ξ, Integrable fun y ↦ b x (y, ξ))
@@ -241,8 +257,10 @@ section Frequency
 variable {m C : ℝ} {N : ℕ}
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The regularized phase `ξ ↦ χ(εξ) exp(-i ⟪y, ξ⟫)` has derivative
-`ε χ'(εξ) v exp(-i ⟪y, ξ⟫) - i ⟪y, v⟫ χ(εξ) exp(-i ⟪y, ξ⟫)` along `v`. -/
+/-- The regularized phase $`\xi \mapsto \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle)` has
+derivative
+$`\varepsilon \chi'(\varepsilon\xi) v \exp(-i \langle y, \xi \rangle) - i \langle y, v \rangle \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle)`
+along {lean}`v`. -/
 private lemma hasLineDerivAt_cutoff_mul_exp {χ : E → ℂ} {χ' : E → E →L[ℝ] ℂ}
     (hχ : ∀ ζ, HasFDerivAt χ (χ' ζ) ζ) (ε : ℝ) (y ξ v : E) :
     HasLineDerivAt ℝ (fun ξ ↦ χ (ε • ξ) * Complex.exp (-(⟪y, ξ⟫ * Complex.I)))
@@ -260,11 +278,11 @@ private lemma hasLineDerivAt_cutoff_mul_exp {χ : E → ℂ} {χ' : E → E →L
   convert h₁.mul h₂ using 1
   simp
 
-/-- **Integration by parts in the frequency, at a fixed position.** For a cutoff `χ` and its
-derivative `χ'`, both compactly supported, and `ε ≠ 0`,
-`∫ χ(εξ) exp(-i ⟪y, ξ⟫) g'(ξ) dξ = i ⟪y, v⟫ ∫ χ(εξ) exp(-i ⟪y, ξ⟫) g(ξ) dξ
-  - ε ∫ χ'(εξ) v exp(-i ⟪y, ξ⟫) g(ξ) dξ` when `g'` is the continuous derivative of the
-continuous function `g` along `v`. -/
+/-- *Integration by parts in the frequency, at a fixed position.* For a cutoff {lean}`χ` and its
+derivative {lean}`χ'`, both compactly supported, and $`\varepsilon \ne 0`,
+$`\int \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) g'(\xi) \, d\xi = i \langle y, v \rangle \int \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) g(\xi) \, d\xi - \varepsilon \int \chi'(\varepsilon\xi) v \exp(-i \langle y, \xi \rangle) g(\xi) \, d\xi`
+when {lean}`g'` is the continuous derivative of the continuous function {lean}`g` along {lean}`v`.
+-/
 private lemma integral_cutoff_smul_eq_of_hasLineDerivAt {g g' : E → W} {v y : E}
     (hg : Continuous g) (hg' : Continuous g') (hgd : ∀ ξ, HasLineDerivAt ℝ g (g' ξ) ξ v)
     {χ : E → ℂ} {χ' : E → E →L[ℝ] ℂ} (hχ : ∀ ζ, HasFDerivAt χ (χ' ζ) ζ) (hχc : Continuous χ)
@@ -308,8 +326,8 @@ private lemma integral_cutoff_smul_eq_of_hasLineDerivAt {g g' : E → W} {v y : 
   rw [h, integral_add I₁ I₂, integral_smul, e₂, neg_add, neg_smul, neg_neg, sub_eq_neg_add]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- A smooth compactly supported cutoff `χ` with `χ 0 = 1`, with its derivative `χ'`, whose
-derivative `χ'(·) v` along `v` is again continuous and compactly supported. -/
+/-- A smooth compactly supported cutoff $`\chi` with $`\chi 0 = 1`, with its derivative $`\chi'`,
+whose derivative $`\chi'(\cdot) v` along {lean}`v` is again continuous and compactly supported. -/
 private lemma exists_cutoff (v : E) :
     ∃ (χ : E → ℂ) (χ' : E → E →L[ℝ] ℂ), (∀ ζ, HasFDerivAt χ (χ' ζ) ζ) ∧ Continuous χ ∧
       HasCompactSupport χ ∧ χ 0 = 1 ∧ Continuous (fun ζ ↦ χ' ζ v) ∧
@@ -327,9 +345,10 @@ private lemma exists_cutoff (v : E) :
 
 variable {χ : E → ℂ} {χ' : E → E →L[ℝ] ℂ}
 
-/-- **Integration by parts in the frequency for the regularizations.** With a cutoff `χ` as in
-`exists_cutoff` and `ε ≠ 0`, the regularized double integral of `b'` is that of `i ⟪y, v⟫ b`,
-minus `ε` times the regularized double integral of `b` with the cutoff `χ'(·) v`. -/
+/-- *Integration by parts in the frequency for the regularizations.* With a cutoff {lean}`χ` as in
+{name}`exists_cutoff` and $`\varepsilon \ne 0`, the regularized double integral of {lean}`b'` is
+that of $`i \langle y, v \rangle b`, minus {lean}`ε` times the regularized double integral of
+{lean}`b` with the cutoff $`\chi'(\cdot) v`. -/
 private lemma integral_cutoff_smul_eq_sub_of_hasLineDerivAt_snd {b b' : E × E → W} {v : E}
     (hb : Continuous b) (hb' : Continuous b')
     (hbd : ∀ y ξ, HasLineDerivAt ℝ (fun ξ ↦ b (y, ξ)) (b' (y, ξ)) ξ v)
@@ -376,8 +395,9 @@ private lemma integral_cutoff_smul_eq_sub_of_hasLineDerivAt_snd {b b' : E × E �
         rw [integral_sub h₂' h₃', integral_smul, Measure.volume_eq_prod, integral_prod _ h₂,
           integral_prod _ h₃]
 
-/-- The regularized double integral with a bounded cutoff `ψ` is bounded by
-`sup ‖ψ‖ ∫ ‖∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy‖ dξ`, uniformly in `ε ≠ 0`. -/
+/-- The regularized double integral with a bounded cutoff {lean}`ψ` is bounded by
+$`\sup \|\psi\| \int \left\| \int \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \right\| \, d\xi`,
+uniformly in $`\varepsilon \ne 0`. -/
 private lemma norm_integral_cutoff_smul_le {b : E × E → W} (hb : AEStronglyMeasurable b)
     (hbi : ∀ ξ, Integrable fun y ↦ b (y, ξ))
     (h₀ : ∀ ξ, ∫ y, ‖b (y, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) {ψ : E → ℂ} (hψ : Continuous ψ)
@@ -391,18 +411,18 @@ private lemma norm_integral_cutoff_smul_le {b : E × E → W} (hb : AEStronglyMe
   rw [norm_smul]
   exact mul_le_mul_of_nonneg_right (hM _) (norm_nonneg _)
 
-/-- **Integration by parts in the frequency for oscillatory integrals.** Let `b` and `b'` be
-continuous amplitudes, with `b'(y, ·)` the derivative of `b(y, ·)` along `v` for every position
-`y`. If `b`, `b'` and the amplitude `i ⟪y, v⟫ b(y, ξ)` satisfy the amplitude estimates (position
-derivatives below order `N` differentiable, through order `N` integrable, and the integrals in
-`y` of the norms of the amplitude and of its `N`-th position derivative at most `C ⟨ξ⟩ ^ m`, with
-`N > m + dim E`), then
-`∫∫ exp(-i ⟪y, ξ⟫) b'(y, ξ) dy dξ = ∫∫ exp(-i ⟪y, ξ⟫) i ⟪y, v⟫ b(y, ξ) dy dξ`.
-A frequency derivative of the amplitude is multiplication by `i ⟪y, v⟫`.
+/-- *Integration by parts in the frequency for oscillatory integrals.* Let {lean}`b` and {lean}`b'`
+be continuous amplitudes, with $`b'(y, \cdot)` the derivative of $`b(y, \cdot)` along {lean}`v` for
+every position $`y`. If {lean}`b`, {lean}`b'` and the amplitude $`i \langle y, v \rangle b(y, \xi)`
+satisfy the amplitude estimates (position derivatives below order {lean}`N` differentiable, through
+order {lean}`N` integrable, and the integrals in $`y` of the norms of the amplitude and of its
+{lean}`N`-th position derivative at most $`C \langle\xi\rangle^m`, with $`N > m + \dim E`), then
+$`\int\int \exp(-i \langle y, \xi \rangle) b'(y, \xi) \, dy \, d\xi = \int\int \exp(-i \langle y, \xi \rangle) \, i \langle y, v \rangle b(y, \xi) \, dy \, d\xi`.
+A frequency derivative of the amplitude is multiplication by $`i \langle y, v \rangle`.
 
-Neither side is an absolutely convergent double integral in general; the identity is proved for
-the regularizations by a cutoff `χ(εξ)`, where the derivative of the cutoff contributes a term of
-size `O(ε)`, and passes to the limit `ε → 0`. -/
+Neither side is an absolutely convergent double integral in general; the identity is proved for the
+regularizations by a cutoff $`\chi(\varepsilon\xi)`, where the derivative of the cutoff contributes
+a term of size $`O(\varepsilon)`, and passes to the limit $`\varepsilon \to 0`. -/
 theorem oscillatoryIntegral_eq_of_hasLineDerivAt_snd {b b' : E × E → W} {v : E}
     (hb : Continuous b) (hb' : Continuous b')
     (hbd : ∀ y ξ, HasLineDerivAt ℝ (fun ξ ↦ b (y, ξ)) (b' (y, ξ)) ξ v)

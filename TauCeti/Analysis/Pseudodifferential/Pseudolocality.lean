@@ -9,76 +9,88 @@ public import TauCeti.Analysis.Pseudodifferential.Composition.Sobolev
 public import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 import TauCeti.Analysis.Pseudodifferential.Composition.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudolocality of pseudodifferential operators
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with compact spatial support, acting as the bounded
-operator `Op(a) : H^t → H^{t - m}` on the Bessel-potential spaces `H^t = H^{t,2}(ℝⁿ; V)`
-(`TauCeti.Symbol.quantizeSobolev`). Regularity of a distribution `v ∈ H^t` near a set `K` is
-measured with cutoffs: `v` is `H^s` near `K` when `χ v ∈ H^s` for a compactly supported Schwartz
-function `χ` equal to `1` on a neighbourhood of `K`.
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with compact spatial support, acting as the
+bounded operator $`\operatorname{Op}(a) : H^t \to H^{t - m}` on the Bessel-potential spaces
+$`H^t = H^{t,2}(\mathbb{R}^n; V)` ({name}`TauCeti.Symbol.quantizeSobolev`). Regularity of a
+distribution $`v \in H^t` near a set $`K` is measured with cutoffs: $`v` is $`H^s` near $`K` when
+$`\chi v \in H^s` for a compactly supported Schwartz function $`\chi` equal to $`1` on a
+neighbourhood of $`K`.
 
-A pseudodifferential operator is *pseudolocal*: near every point, `Op(a) v` is as regular as `v`,
-up to the `m` derivatives that `Op(a)` loses. Its kernel is singular only on the diagonal, so
-`Op(a)` creates no new singularities and does not move the existing ones. Since a
-distribution lying in every `H^s` is a smooth function, `Op(a)` does not enlarge the singular
-support. This file proves these statements on the Bessel-potential spaces:
+A pseudodifferential operator is _pseudolocal_: near every point, $`\operatorname{Op}(a) v` is as
+regular as $`v`, up to the $`m` derivatives that $`\operatorname{Op}(a)` loses. Its kernel is
+singular only on the diagonal, so $`\operatorname{Op}(a)` creates no new singularities and does not
+move the existing ones. Since a distribution lying in every $`H^s` is a smooth function,
+$`\operatorname{Op}(a)` does not enlarge the singular support. This file proves these statements on
+the Bessel-potential spaces:
 
-* `TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev_of_memSobolev_smulLeftCLM`: **locality**.
-  If the symbol `c` vanishes at positions outside `K`, `χ = 1` on a neighbourhood of `K` and
-  `χ v ∈ H^s`, then `Op(c) v ∈ H^{s - m}`, however irregular `v` is away from `K`.
-* `TauCeti.Symbol.memSobolev_smulLeftCLM_quantizeSobolev_of_memSobolev_smulLeftCLM`:
-  **pseudolocality**. If `χ = 1` on a neighbourhood of the support of `ψ` and `χ v ∈ H^s`, then
-  `ψ Op(a) v ∈ H^{s - m}`: if `v` is `H^s` near a point, then `Op(a) v` is `H^{s - m}` near it.
-* `TauCeti.Symbol.exists_norm_smulLeftCLM_quantizeSobolev_le`: the corresponding estimate
-  `‖ψ Op(a) v‖_{H^{t - m}} ≤ C (‖χ v‖_{H^t} + ‖v‖_{H^r})` on `H^t`, for every `r ≤ t`.
-* `TauCeti.Symbol.exists_contDiff_smulLeftCLM_quantizeSobolev_of_forall_memSobolev`: if `χ v`
-  lies in every `H^s`, then `ψ Op(a) v` is a smooth function. So `Op(a) v` is smooth wherever `v`
-  is.
+* {forward}`TauCeti.Symbol.memSobolev_toDistr_quantizeSobolev_of_memSobolev_smulLeftCLM`:
+  *locality*. If the symbol $`c` vanishes at positions outside $`K`, $`\chi = 1` on a neighbourhood
+  of $`K` and $`\chi v \in H^s`, then $`\operatorname{Op}(c) v \in H^{s - m}`, however irregular
+  $`v` is away from $`K`.
+* {forward}`TauCeti.Symbol.memSobolev_smulLeftCLM_quantizeSobolev_of_memSobolev_smulLeftCLM`:
+  *pseudolocality*. If $`\chi = 1` on a neighbourhood of the support of $`\psi` and
+  $`\chi v \in H^s`, then $`\psi \operatorname{Op}(a) v \in H^{s - m}`: if $`v` is $`H^s` near a
+  point, then $`\operatorname{Op}(a) v` is $`H^{s - m}` near it.
+* {forward}`TauCeti.Symbol.exists_norm_smulLeftCLM_quantizeSobolev_le`: the corresponding estimate
+  $`\|\psi \operatorname{Op}(a) v\|_{H^{t - m}} \le C (\|\chi v\|_{H^t} + \|v\|_{H^r})` on $`H^t`,
+  for every $`r \le t`.
+* {forward}`TauCeti.Symbol.exists_contDiff_smulLeftCLM_quantizeSobolev_of_forall_memSobolev`: if
+  $`\chi v` lies in every $`H^s`, then $`\psi \operatorname{Op}(a) v` is a smooth function. So
+  $`\operatorname{Op}(a) v` is smooth wherever $`v` is.
 
-**Separated cutoffs.** If the compactly supported Schwartz functions `ψ` and `χ` have disjoint
-supports, the operator `v ↦ ψ Op(a) (χ v)` sees only the part of the kernel of `Op(a)` away from
-the diagonal, so it maps every `H^s` into every `H^t`. The bound is uniform over symbols with
-bounded seminorms:
+*Separated cutoffs.* If the compactly supported Schwartz functions $`\psi` and $`\chi` have disjoint
+supports, the operator $`v \mapsto \psi \operatorname{Op}(a) (\chi v)` sees only the part of the
+kernel of $`\operatorname{Op}(a)` away from the diagonal, so it maps every $`H^s` into every $`H^t`.
+The bound is uniform over symbols with bounded seminorms:
 
-* `TauCeti.Symbol.exists_norm_toDistr_quantizeSobolev_smulLeft_smulLeftCLM_le`: **uniform
-  pseudolocality**. For a family of symbols `a i` with every seminorm bounded uniformly in `i`,
-  the operators `ψ Op(a i) χ : H^s → H^t` have norms bounded uniformly in `i`, for all real `s`
-  and `t`. This is what makes the parts of local parametrices away from their localization
-  harmless uniformly in a parameter, for instance in the spectral parameter of a resolvent.
-* `TauCeti.Symbol.exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le`,
-  `TauCeti.Symbol.quantizeSchwartzValue_sharpRemainder_smulLeft_ofSpatial`: the same operators as
-  quantizations of symbols of arbitrarily low order, the remainders `R_N(ψ a i, χ)` of the
-  composition expansion of `(ψ a i) # χ`, with uniformly bounded Sobolev norms. On Schwartz
-  functions `Op(R_N(ψ a, χ)) v = ψ Op(a) (χ v)`.
+* {forward}`TauCeti.Symbol.exists_norm_toDistr_quantizeSobolev_smulLeft_smulLeftCLM_le`: *uniform
+  pseudolocality*. For a family of symbols $`a_i` with every seminorm bounded uniformly in $`i`, the
+  operators $`\psi \operatorname{Op}(a i) \chi : H^s \to H^t` have norms bounded uniformly in $`i`,
+  for all real $`s` and $`t`. This is what makes the parts of local parametrices away from their
+  localization harmless uniformly in a parameter, for instance in the spectral parameter of a
+  resolvent.
+* {forward}`TauCeti.Symbol.exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le`,
+  {forward}`TauCeti.Symbol.quantizeSchwartzValue_sharpRemainder_smulLeft_ofSpatial`: the same
+  operators as quantizations of symbols of arbitrarily low order, the remainders
+  $`R_N(\psi a i, \chi)` of the composition expansion of $`(\psi a i) \# \chi`, with uniformly
+  bounded Sobolev norms. On Schwartz functions
+  $`\operatorname{Op}(R_N(\psi a, \chi)) v = \psi \operatorname{Op}(a) (\chi v)`.
 
-The qualitative statement for a single symbol, that `ψ Op(a) χ` is the quantization of a smoothing
-symbol, is the case of the identity change of coordinates of
-`TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`.
+The qualitative statement for a single symbol, that $`\psi \operatorname{Op}(a) \chi` is the
+quantization of a smoothing symbol, is the case of the identity change of coordinates of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.CoordinateChange.Chart")}`TauCeti.Symbol.exists_isSmoothing_smul_quantizeSchwartzValue_comp_eq`.
 
 ## Proof outline
 
 Locality modulo smoothing operators
-(`TauCeti.Symbol.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add`)
-writes `Op(c) v = Op(c) (χ v) + Op(e) v` with `e` smoothing. The first term lies in `H^{s - m}`
-since `χ v ∈ H^s`, and the second one in every `H^r`. For pseudolocality, multiplication by `ψ`
-is the quantization of the symbol `ψ(x)`, so `ψ Op(a) = Op(ψ # a)` by the composition theorem,
-and `ψ # a = ψ a` vanishes at positions outside the support of `ψ`.
+({name}`TauCeti.Symbol.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add`)
+writes $`\operatorname{Op}(c) v = \operatorname{Op}(c) (\chi v) + \operatorname{Op}(e) v` with $`e`
+smoothing. The first term lies in $`H^{s - m}` since $`\chi v \in H^s`, and the second one in every
+$`H^r`. For pseudolocality, multiplication by $`\psi` is the quantization of the symbol $`\psi(x)`,
+so $`\psi \operatorname{Op}(a) = \operatorname{Op}(\psi \# a)` by the composition theorem, and
+$`\psi \# a = \psi a` vanishes at positions outside the support of $`\psi`.
 
-For separated cutoffs, `ψ Op(a) χ = Op((ψ a) # χ)`, and `(ψ a) # χ = R_N(ψ a, χ)`
-(`TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`) is a symbol of
-order `m - N` whose seminorms are bounded by those of `a`
-(`TauCeti.Symbol.exists_seminorm_sharpRemainder_le`). The operator norm of its quantization
-`H^s → H^{s - m + N}` is bounded by finitely many of its seminorms
-(`TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`), and `N` is taken so large that
-`s - m + N ≥ t`.
+For separated cutoffs, $`\psi \operatorname{Op}(a) \chi = \operatorname{Op}((\psi a) \# \chi)`, and
+$`(\psi a) \# \chi = R_N(\psi a, \chi)`
+({name}`TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`) is a symbol of order
+$`m - N` whose seminorms are bounded by those of $`a`
+({name}`TauCeti.Symbol.exists_seminorm_sharpRemainder_le`). The operator norm of its quantization
+$`H^s \to H^{s - m + N}` is bounded by finitely many of its seminorms
+({name}`TauCeti.Symbol.exists_norm_quantizeSobolev_le_sum_seminorm`), and $`N` is taken so large
+that $`s - m + N \ge t`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators are pseudolocal).
-* G. B. Folland, *Introduction to Partial Differential Equations*, 2nd ed., Princeton University
+* G. B. Folland, _Introduction to Partial Differential Equations_, 2nd ed., Princeton University
   Press, 1995, Chapter 8.
 -/
 
@@ -95,9 +107,10 @@ namespace Symbol
 variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
   [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- **Locality.** Let the symbol `c` with compact spatial support vanish at positions outside `K`,
-and let the compactly supported Schwartz function `χ` equal `1` on a neighbourhood of `K`. If
-`χ v ∈ H^s` for some `v ∈ H^t`, then `Op(c) v ∈ H^{s - m}`. -/
+/-- *Locality.* Let the symbol {lean}`c` with compact spatial support vanish at positions outside
+{lean}`K`, and let the compactly supported Schwartz function {lean}`χ` equal $`1` on a neighbourhood
+of {lean}`K`. If $`\chi v \in H^s` for some $`v \in H^t`, then
+$`\operatorname{Op}(c) v \in H^{s - m}`. -/
 theorem memSobolev_toDistr_quantizeSobolev_of_memSobolev_smulLeftCLM {c : Symbol n V W m}
     (hc : c.HasCompactSpatialSupport) {K : Set (CoordinateSpace n)}
     (hcK : ∀ x ∉ K, ∀ ξ, c.coefficient (x, ξ) = 0) {χ : 𝓢(CoordinateSpace n, ℂ)}
@@ -113,10 +126,12 @@ theorem memSobolev_toDistr_quantizeSobolev_of_memSobolev_smulLeftCLM {c : Symbol
   exact (BesselPotentialSpace.memSobolev_toDistr _).add
     (hsm.memSobolev_toDistr_quantizeSobolev he t _ v)
 
-/-- **Pseudolocality.** Let `a` be a symbol of order `m` with compact spatial support, and let the
-compactly supported Schwartz function `χ` equal `1` on a neighbourhood of the support of `ψ`. If
-`χ v ∈ H^s` for some `v ∈ H^t`, then `ψ Op(a) v ∈ H^{s - m}`: where `v` is `H^s`, `Op(a) v` is
-`H^{s - m}`. -/
+/-- *Pseudolocality.* Let {lean}`a` be a symbol of order {lean}`m` with compact spatial support, and
+let the compactly supported Schwartz function {lean}`χ` equal $`1` on a neighbourhood of the support
+of {lean}`ψ`. If $`\chi v \in H^s` for some $`v \in H^t`, then
+$`\psi \operatorname{Op}(a) v \in H^{s - m}`: where {lean}`v` is $`H^s`, $`\operatorname{Op}(a) v`
+is $`H^{s - m}`.
+-/
 theorem memSobolev_smulLeftCLM_quantizeSobolev_of_memSobolev_smulLeftCLM {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {ψ χ : 𝓢(CoordinateSpace n, ℂ)} (hχ : HasCompactSupport χ)
     (hχψ : ∀ᶠ x in 𝓝ˢ (tsupport ψ), χ x = 1) {s t : ℝ} {v : H^{t}(CoordinateSpace n, V)}
@@ -132,10 +147,11 @@ theorem memSobolev_smulLeftCLM_quantizeSobolev_of_memSobolev_smulLeftCLM {a : Sy
   rw [BesselPotentialSpace.toDistr_smulLeftCLM]
   rwa [← smulLeftCLM_toDistr_quantizeSobolev ha hF, zero_add] at h
 
-/-- **The pseudolocal estimate.** Let `a` be a symbol of order `m` with compact spatial support,
-and let the Schwartz function `χ` equal `1` on a neighbourhood of the support of `ψ`. For all real
-`r ≤ t` there is a constant `C` with `‖ψ Op(a) v‖_{H^{t - m}} ≤ C (‖χ v‖_{H^t} + ‖v‖_{H^r})` for
-every `v ∈ H^t`. -/
+/-- *The pseudolocal estimate.* Let {lean}`a` be a symbol of order {lean}`m` with compact spatial
+support, and let the Schwartz function {lean}`χ` equal $`1` on a neighbourhood of the support of
+{lean}`ψ`. For all real $`r \le t` there is a constant $`C` with
+$`\|\psi \operatorname{Op}(a) v\|_{H^{t - m}} \le C (\|\chi v\|_{H^t} + \|v\|_{H^r})` for every
+$`v \in H^t`. -/
 theorem exists_norm_smulLeftCLM_quantizeSobolev_le {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {ψ χ : 𝓢(CoordinateSpace n, ℂ)}
     (hχψ : ∀ᶠ x in 𝓝ˢ (tsupport ψ), χ x = 1) {r t : ℝ} (hrt : r ≤ t) :
@@ -177,10 +193,11 @@ theorem exists_norm_smulLeftCLM_quantizeSobolev_le {a : Symbol n V W m}
     norm_nonneg (BesselPotentialSpace.inclusion hrt v), norm_nonneg
       (BesselPotentialSpace.smulLeftCLM t η : H^{t}(CoordinateSpace n, V) →L[ℂ] _)]
 
-/-- **Pseudodifferential operators do not enlarge the singular support.** Let `a` have compact
-spatial support, and let the compactly supported Schwartz function `χ` equal `1` on a neighbourhood
-of the support of `ψ`. If `χ v` lies in every `H^s`, then `ψ Op(a) v` is a smooth function `g`: it
-pairs with every Schwartz function `φ` as `∫ φ • g`. -/
+/-- *Pseudodifferential operators do not enlarge the singular support.* Let {lean}`a` have compact
+spatial support, and let the compactly supported Schwartz function {lean}`χ` equal $`1` on a
+neighbourhood of the support of {lean}`ψ`. If $`\chi v` lies in every $`H^s`, then
+$`\psi \operatorname{Op}(a) v` is a smooth function $`g`: it pairs with every Schwartz function
+$`\varphi` as $`\int \varphi \cdot g`. -/
 theorem exists_contDiff_smulLeftCLM_quantizeSobolev_of_forall_memSobolev {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {ψ χ : 𝓢(CoordinateSpace n, ℂ)} (hχ : HasCompactSupport χ)
     (hχψ : ∀ᶠ x in 𝓝ˢ (tsupport ψ), χ x = 1) {t : ℝ} {v : H^{t}(CoordinateSpace n, V)}
@@ -198,13 +215,14 @@ section Separated
 
 variable {ψ χ : 𝓢(CoordinateSpace n, ℂ)}
 
-/-- **The separated composition `(ψ a) # χ` as a symbol of low order, uniformly.** Let `ψ` and `χ`
-be compactly supported Schwartz functions with disjoint supports, and let `a i` be a family of
-symbols of order `m` with every seminorm bounded uniformly in `i`. For every `N`, the remainders
-`R_N(ψ a i, χ)` of the composition expansion, symbols of order `m - N` whose coefficients are those
-of `(ψ a i) # χ` (`TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`), have
-compact spatial support, and their quantizations `H^s → H^{s - m + N}` have operator norms
-bounded uniformly in `i`. -/
+/-- *The separated composition $`(\psi a) \# \chi` as a symbol of low order, uniformly.* Let
+{lean}`ψ` and {lean}`χ` be compactly supported Schwartz functions with disjoint supports, and let
+$`a_i` be a family of symbols of order {lean}`m` with every seminorm bounded uniformly in $`i`. For
+every {lean}`N`, the remainders $`R_N(\psi a i, \chi)` of the composition expansion, symbols of
+order $`m - N` whose coefficients are those of $`(\psi a i) \# \chi`
+({name}`TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`), have compact
+spatial support, and their quantizations $`H^s \to H^{s - m + N}` have operator norms bounded
+uniformly in $`i`. -/
 theorem exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le {ι : Type*}
     {a : ι → Symbol n V W m}
     (ha : ∀ K α β, BddAbove (Set.range fun i ↦ Symbol.seminorm K α β (a i)))
@@ -230,10 +248,10 @@ theorem exists_norm_quantizeSobolev_sharpRemainder_smulLeft_ofSpatial_le {ι : T
       hb N K α []) s
   exact ⟨C, fun i ↦ ⟨_, hC i⟩⟩
 
-/-- **The separated composition on Schwartz functions.** If `ψ` and `χ` have disjoint supports,
-the remainder `R_N(ψ a, χ)` of the composition expansion of `(ψ a) # χ` quantizes to
-`ψ Op(a) χ`: for Schwartz functions `v` and `w` with `w = χ v`,
-`Op(R_N(ψ a, χ)) v = ψ Op(a) w`. -/
+/-- *The separated composition on Schwartz functions.* If {lean}`ψ` and {lean}`χ` have disjoint
+supports, the remainder $`R_N(\psi a, \chi)` of the composition expansion of $`(\psi a) \# \chi`
+quantizes to $`\psi \operatorname{Op}(a) \chi`: for Schwartz functions {lean}`v` and {lean}`w` with
+$`w = \chi v`, $`\operatorname{Op}(R_N(\psi a, \chi)) v = \psi \operatorname{Op}(a) w`. -/
 theorem quantizeSchwartzValue_sharpRemainder_smulLeft_ofSpatial (a : Symbol n V W m)
     (hχ : HasCompactSupport χ) (hψχ : Disjoint (tsupport ψ) (tsupport χ)) (N : ℕ)
     {v w : 𝓢(CoordinateSpace n, V)} (hw : ∀ x, w x = χ x • v x) (x : CoordinateSpace n) :
@@ -251,16 +269,17 @@ theorem quantizeSchwartzValue_sharpRemainder_smulLeft_ofSpatial (a : Symbol n V 
   rw [HasCompactSupport.toSchwartzMap_toFun, quantizeSchwartzValue_ofSpatial, hw]
   simp
 
-/-- **Uniform pseudolocality.** Let `ψ` and `χ` be compactly supported Schwartz functions with
-disjoint supports, and let `a i` be a family of symbols of order `m` with every seminorm bounded
-uniformly in `i`. Then for all real `s` and `t` the operators `v ↦ ψ Op(a i) (χ v)` map `H^s` into
-`H^t`, with operator norms bounded uniformly in `i`: there are bounded operators
-`T i : H^s → H^t` with `‖T i‖ ≤ C` and `T i v = Op(ψ a i) (χ v)` as tempered distributions.
+/-- *Uniform pseudolocality.* Let {lean}`ψ` and {lean}`χ` be compactly supported Schwartz functions
+with disjoint supports, and let $`a_i` be a family of symbols of order {lean}`m` with every seminorm
+bounded uniformly in $`i`. Then for all real {lean}`s` and {lean}`t` the operators
+$`v \mapsto \psi \operatorname{Op}(a i) (\chi v)` map $`H^s` into $`H^t`, with operator norms
+bounded uniformly in $`i`: there are bounded operators $`T i : H^s \to H^t` with $`\|T i\| \le C`
+and $`T i v = \operatorname{Op}(\psi a i) (\chi v)` as tempered distributions.
 
-The operator `ψ Op(a i) χ` is the quantization of `(ψ a i) # χ`, which is the remainder of its
-composition expansion after any number `N` of terms
-(`TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`), a symbol of order
-`m - N` whose seminorms are controlled by those of `a i`. -/
+The operator $`\psi \operatorname{Op}(a i) \chi` is the quantization of $`(\psi a i) \# \chi`, which
+is the remainder of its composition expansion after any number $`N` of terms
+({name}`TauCeti.Symbol.coefficient_smulLeft_sharp_ofSpatial_eq_sharpRemainder`), a symbol of order
+$`m - N` whose seminorms are controlled by those of $`a_i`. -/
 theorem exists_norm_toDistr_quantizeSobolev_smulLeft_smulLeftCLM_le {ι : Type*}
     {a : ι → Symbol n V W m}
     (ha : ∀ K α β, BddAbove (Set.range fun i ↦ Symbol.seminorm K α β (a i)))

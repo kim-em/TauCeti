@@ -10,40 +10,46 @@ import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.IteratedFDeriv.ContinuousLinearMapInverse
 import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter-elliptic symbols and their inverses
 
-A strongly parameter-dependent symbol `a((x, ξ), z)` of order `m` (`TauCeti.ParameterSymbol`) is
-*elliptic with parameter* (`TauCeti.ParameterSymbol.IsElliptic`) when its values are invertible on
-`ℝⁿ × ℝⁿ × Λ` with `‖a((x, ξ), z)⁻¹‖ ≤ C (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (-m)` locally uniformly in
-the position `x`. Its pointwise inverse is then a parameter-dependent symbol of order `-m`
-(`TauCeti.ParameterSymbol.inverse`).
+A strongly parameter-dependent symbol $`a((x, \xi), z)` of order $`m`
+({name}`TauCeti.ParameterSymbol`) is _elliptic with parameter_
+({forward}`TauCeti.ParameterSymbol.IsElliptic`) when its values are invertible on
+$`\mathbb{R}^n \times \mathbb{R}^n \times \Lambda` with
+$`\|a((x, \xi), z)^{-1}\| \le C (1 + \|\xi\| + \|z\|^{1 / 2})^{-m}` locally uniformly in the
+position $`x`. Its pointwise inverse is then a parameter-dependent symbol of order $`-m`
+({forward}`TauCeti.ParameterSymbol.inverse`).
 
 ## Main results
 
-* `TauCeti.ParameterSymbol.IsElliptic`, `TauCeti.ParameterSymbol.inverse`: **uniform inverse
-  estimates**. The pointwise inverse of a parameter-elliptic symbol of order `m` has order `-m`;
-* `TauCeti.ParameterSymbol.parameterWeight_sq_le_mul_add_norm`,
-  `TauCeti.ParameterSymbol.isInvertible_smul_id_and_norm_inverse_le`,
-  `TauCeti.ParameterSymbol.isInvertible_ofReal_sub_smul_id_and_norm_inverse_le`: pointwise
-  inverse estimates in a sector for scalar symbols `q • id - z` with real positive definite
-  principal part `q ≥ μ ‖ξ‖²`;
-* `TauCeti.ParameterSymbol.isElliptic_add`: adding a perturbation bounded by a multiple of
-  `(1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (m - 1)` to a symbol of order `m` with inverse bounded by a
-  multiple of `(1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (-m)`, both uniformly in the position, keeps it
+* {forward}`TauCeti.ParameterSymbol.IsElliptic`, {forward}`TauCeti.ParameterSymbol.inverse`:
+  *uniform inverse estimates*. The pointwise inverse of a parameter-elliptic symbol of order $`m`
+  has order $`-m`;
+* {forward}`TauCeti.ParameterSymbol.parameterWeight_sq_le_mul_add_norm`,
+  {forward}`TauCeti.ParameterSymbol.isInvertible_smul_id_and_norm_inverse_le`,
+  {forward}`TauCeti.ParameterSymbol.isInvertible_ofReal_sub_smul_id_and_norm_inverse_le`: pointwise
+  inverse estimates in a sector for scalar symbols $`q \cdot id - z` with real positive definite
+  principal part $`q \ge \mu \|\xi\|^2`;
+* {forward}`TauCeti.ParameterSymbol.isElliptic_add`: adding a perturbation bounded by a multiple of
+  $`(1 + \|\xi\| + \|z\|^{1 / 2})^{m - 1}` to a symbol of order $`m` with inverse bounded by a
+  multiple of $`(1 + \|\xi\| + \|z\|^{1 / 2})^{-m}`, both uniformly in the position, keeps it
   elliptic with parameter at spectral parameters of large modulus.
 
 ## Implementation notes
 
-The inverse estimates come from `TauCeti.exists_norm_iteratedFDeriv_clm_inverse_le`, an induction
-on the order from `∂ᵤ(a⁻¹) = -a⁻¹ (∂ᵤ a) a⁻¹`, applied to the dilated pullback at each point
-`p = ((x, ξ), z)`.
+The inverse estimates come from {name}`TauCeti.exists_norm_iteratedFDeriv_clm_inverse_le`, an
+induction on the order from $`\partial_u(a^{-1}) = -a^{-1} (\partial_u a) a^{-1}`, applied to the
+dilated pullback at each point $`p = ((x, \xi), z)`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -58,18 +64,18 @@ namespace ParameterSymbol
 variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCommGroup V]
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m : ℝ}
 
-/-- A parameter-dependent symbol of order `m` is *elliptic with parameter* if its values are
-invertible at every point with spectral parameter in `Λ`, and the inverse satisfies the bound of
-order `-m`, locally uniformly in the position:
-`‖a((x, ξ), z)⁻¹‖ ≤ C (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (-m)`. -/
+/-- A parameter-dependent symbol of order {lean}`m` is _elliptic with parameter_ if its values are
+invertible at every point with spectral parameter in {lean}`Λ`, and the inverse satisfies the bound
+of order $`-m`, locally uniformly in the position:
+$`\|a((x, \xi), z)^{-1}\| \le C (1 + \|\xi\| + \|z\|^{1 / 2})^{-m}`. -/
 structure IsElliptic (a : ParameterSymbol n Λ V W m) : Prop where
   isInvertible : ∀ x ξ, ∀ z ∈ Λ, (a.coefficient ((x, ξ), z)).IsInvertible
   exists_bound : ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ C : ℝ, ∀ x ∈ K, ∀ ξ, ∀ z ∈ Λ,
     ‖(a.coefficient ((x, ξ), z)).inverse‖ ≤ C * parameterWeight ξ z ^ (-m)
 
-/-- **The inverse of a parameter-elliptic symbol.** The pointwise inverse
-`((x, ξ), z) ↦ a((x, ξ), z)⁻¹` of a symbol of order `m` that is elliptic with parameter is a
-parameter-dependent symbol of order `-m`. -/
+/-- *The inverse of a parameter-elliptic symbol.* The pointwise inverse
+$`((x, \xi), z) \mapsto a((x, \xi), z)^{-1}` of a symbol of order {lean}`m` that is elliptic with
+parameter is a parameter-dependent symbol of order $`-m`. -/
 def inverse [CompleteSpace V] (a : ParameterSymbol n Λ V W m) (ha : a.IsElliptic) :
     ParameterSymbol n Λ W V (-m) where
   coefficient p := (a.coefficient p).inverse
@@ -116,9 +122,10 @@ theorem coefficient_inverse_comp_coefficient [CompleteSpace V] {a : ParameterSym
 
 /-! ### Scalar inverse estimates -/
 
-/-- **The weight estimate.** If `μ ‖ξ‖² ≤ q` and `δ ≤ q + ‖z‖` with `μ, δ > 0`, then the squared
-weight `(1 + ‖ξ‖ + ‖z‖ ^ (1 / 2))²` is at most `3 (1 + μ⁻¹ + δ⁻¹) (q + ‖z‖)`. This turns lower
-bounds `‖q - z‖ ≥ c (q + ‖z‖)` into the inverse estimates of parameter-ellipticity. -/
+/-- *The weight estimate.* If $`\mu \|\xi\|^2 \le q` and $`\delta \le q + \|z\|` with
+$`\mu, \delta > 0`, then the squared weight $`(1 + \|\xi\| + \|z\|^{1 / 2})^2` is at most
+$`3 (1 + \mu^{-1} + \delta^{-1}) (q + \|z\|)`. This turns lower bounds
+$`\|q - z\| \ge c (q + \|z\|)` into the inverse estimates of parameter-ellipticity. -/
 theorem parameterWeight_sq_le_mul_add_norm {q μ δ : ℝ} (hμ : 0 < μ) (hδ : 0 < δ)
     {ξ : CoordinateSpace n} {z : ℂ} (hq : μ * ‖ξ‖ ^ 2 ≤ q) (hzδ : δ ≤ q + ‖z‖) :
     parameterWeight ξ z ^ 2 ≤ 3 * (1 + μ⁻¹ + δ⁻¹) * (q + ‖z‖) := by
@@ -136,9 +143,9 @@ theorem parameterWeight_sq_le_mul_add_norm {q μ δ : ℝ} (hμ : 0 < μ) (hδ :
   nlinarith [norm_nonneg z, inv_pos.2 hμ, inv_pos.2 hδ]
 
 variable (V) in
-/-- If `κ w² ≤ ‖c‖` for the weight `w = 1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)` and `κ > 0`, then `c • id` is
-invertible, with inverse bounded by `κ⁻¹ w ^ (-2)`: the pointwise form of parameter-ellipticity of
-order `2` for scalar symbols. -/
+/-- If $`\kappa w^2 \le \|c\|` for the weight $`w = 1 + \|\xi\| + \|z\|^{1 / 2}` and $`\kappa > 0`,
+then $`c \cdot id` is invertible, with inverse bounded by $`\kappa^{-1} w^{-2}`: the pointwise form
+of parameter-ellipticity of order $`2` for scalar symbols. -/
 theorem isInvertible_smul_id_and_norm_inverse_le {c : ℂ} {κ : ℝ} (hκ : 0 < κ)
     {ξ : CoordinateSpace n} {z : ℂ} (h : κ * parameterWeight ξ z ^ 2 ≤ ‖c‖) :
     (c • ContinuousLinearMap.id ℂ V).IsInvertible ∧
@@ -158,12 +165,14 @@ theorem isInvertible_smul_id_and_norm_inverse_le {c : ℂ} {κ : ℝ} (hκ : 0 <
     _ ≤ _ := inv_anti₀ hpos h
 
 variable (V) in
-/-- **Inverse estimate in a sector.** Let `q ≥ μ ‖ξ‖²` be real, `μ > 0`, and let the spectral
-parameter `z` lie in the sector `Re z ≤ c ‖z‖`, `c < 1`, with `δ ≤ q + ‖z‖`, `δ > 0`. Then
-`(q - z) • id` is invertible, with inverse bounded by `κ⁻¹ w ^ (-2)` for
-`κ = (1 - max c (-1)) / 2 / (3 (1 + μ⁻¹ + δ⁻¹))` and `w = 1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)`. This is the
-pointwise ellipticity estimate for symbols `q • id - z` with real scalar principal part, such as
-`TauCeti.ParameterSymbol.shiftedLaplacian`. -/
+/-- *Inverse estimate in a sector.* Let $`q \ge \mu \|\xi\|^2` be real, $`\mu > 0`, and let the
+spectral parameter {lean}`z` lie in the sector $`\operatorname{Re} z \le c \|z\|`, $`c < 1`, with
+$`\delta \le q + \|z\|`, $`\delta > 0`. Then $`(q - z) \cdot id` is invertible, with inverse bounded
+by $`\kappa^{-1} w^{-2}` for $`\kappa = (1 - \max c (-1)) / 2 / (3 (1 + \mu^{-1} + \delta^{-1}))`
+and $`w = 1 + \|\xi\| + \|z\|^{1 / 2}`. This is the pointwise ellipticity estimate for symbols
+$`q \cdot id - z` with real scalar principal part, such as
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.ShiftedLaplacian")}`TauCeti.ParameterSymbol.shiftedLaplacian`.
+-/
 theorem isInvertible_ofReal_sub_smul_id_and_norm_inverse_le {q μ c δ : ℝ} (hμ : 0 < μ)
     (hc : c < 1) (hδ : 0 < δ) {ξ : CoordinateSpace n} {z : ℂ} (hq : μ * ‖ξ‖ ^ 2 ≤ q)
     (hz : z.re ≤ c * ‖z‖) (hzδ : δ ≤ q + ‖z‖) :
@@ -184,12 +193,12 @@ theorem isInvertible_ofReal_sub_smul_id_and_norm_inverse_le {q μ c δ : ℝ} (h
 
 /-! ### Lower-order perturbations -/
 
-/-- **Lower-order perturbations of parameter-elliptic symbols.** Let `a` be a symbol of order `m`
-that is invertible with `‖a((x, ξ), z)⁻¹‖ ≤ C w ^ (-m)`, and `r` a symbol with
-`‖r((x, ξ), z)‖ ≤ D w ^ (m - 1)`, both uniformly in the position, where
-`w = 1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)`. If `2 C D ≤ 1 + ‖z‖ ^ (1 / 2)` for every `z ∈ Λ`, then `a + r` is
-elliptic with parameter: the relative size `‖a⁻¹ r‖` of the perturbation is at most `C D / w`,
-at most `1 / 2` at spectral parameters of large modulus. -/
+/-- *Lower-order perturbations of parameter-elliptic symbols.* Let {lean}`a` be a symbol of order
+{lean}`m` that is invertible with $`\|a((x, \xi), z)^{-1}\| \le C w^{-m}`, and {lean}`r` a symbol
+with $`\|r((x, \xi), z)\| \le D w^{m - 1}`, both uniformly in the position, where
+$`w = 1 + \|\xi\| + \|z\|^{1 / 2}`. If $`2 C D \le 1 + \|z\|^{1 / 2}` for every $`z \in \Lambda`,
+then $`a + r` is elliptic with parameter: the relative size $`\|a^{-1} r\|` of the perturbation is
+at most $`C D / w`, at most $`1 / 2` at spectral parameters of large modulus. -/
 theorem isElliptic_add [CompleteSpace V] {a r : ParameterSymbol n Λ V W m} {C D : ℝ}
     (ha : ∀ x ξ, ∀ z ∈ Λ, (a.coefficient ((x, ξ), z)).IsInvertible)
     (hC : ∀ x ξ, ∀ z ∈ Λ,

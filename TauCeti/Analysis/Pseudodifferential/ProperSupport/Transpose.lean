@@ -8,55 +8,67 @@ module
 public import TauCeti.Analysis.Pseudodifferential.ProperSupport.Adjoint
 public import TauCeti.Analysis.Pseudodifferential.ProperSupport.Microlocality
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The transpose of a properly supported operator on distributions
 
-Let `a` be a scalar symbol on `ℝⁿ` whose quantization has kernel supported within distance `R` of
-the diagonal (`TauCeti.Symbol.HasNearDiagonalKernel a R`). Then `Op(a)` acts continuously on the
-test functions (`TauCeti.Symbol.quantizeTestFunctionCLM`), so a distribution `T` can be composed
-with it: the **transpose** of `Op(a)` sends `T` to the distribution
+Let $`a` be a scalar symbol on $`\mathbb{R}^n` whose quantization has kernel supported within
+distance $`R` of the diagonal ({name}`TauCeti.Symbol.HasNearDiagonalKernel` of $`a` and $`R`). Then
+$`\operatorname{Op}(a)` acts continuously on the test functions
+({name}`TauCeti.Symbol.quantizeTestFunctionCLM`), so a distribution $`T` can be composed with it:
+the *transpose* of $`\operatorname{Op}(a)` sends $`T` to the distribution
 
-`φ ↦ T (Op(a) φ)`
+$`\varphi \mapsto T (\operatorname{Op}(a) \varphi)`
 
-(`TauCeti.Symbol.transposeDistribution`, `TauCeti.Symbol.transposeDistribution_apply`). This is
-how a pseudodifferential operator acts on distribution densities, and on the continuous functionals
-on the test functions of a manifold read in a chart. Up to complex conjugation it is the action of
-the adjoint symbol `a*` (`TauCeti.Symbol.properAdjoint`): `φ ↦ T (Op(a) φ)` is the conjugate of
-`Op(a*) (conj T)` (`TauCeti.Symbol.transposeDistribution_def`), since
-`Op(a*)` acts on distributions by pairing with `conj (Op(a**) φ) = conj (Op(a) φ)`. Hence
-microlocality of properly supported operators transposes: the transpose does not enlarge the wave
-front set,
+({forward}`TauCeti.Symbol.transposeDistribution`,
+{forward}`TauCeti.Symbol.transposeDistribution_apply`). This is how a pseudodifferential operator
+acts on distribution densities, and on the continuous functionals on the test functions of a
+manifold read in a chart. Up to complex conjugation it is the action of the adjoint symbol $`a^*`
+({name}`TauCeti.Symbol.properAdjoint`): $`\varphi \mapsto T (\operatorname{Op}(a) \varphi)` is the
+conjugate of $`\operatorname{Op}(a^*)(\operatorname{conj} T)`
+({forward}`TauCeti.Symbol.transposeDistribution_def`), since $`\operatorname{Op}(a^*)` acts on
+distributions by pairing with
+$`\operatorname{conj}(\operatorname{Op}(a^{**}) \varphi) = \operatorname{conj}(\operatorname{Op}(a) \varphi)`.
+Hence microlocality of properly supported operators transposes: the transpose does not enlarge the
+wave front set,
 
-`WF(φ ↦ T (Op(a) φ)) ⊆ WF(T)`
+$`\operatorname{WF}(\varphi \mapsto T (\operatorname{Op}(a) \varphi)) \subseteq \operatorname{WF}(T)`
 
-(`TauCeti.Symbol.waveFrontSet_transposeDistribution_subset`).
+({forward}`TauCeti.Symbol.waveFrontSet_transposeDistribution_subset`).
 
-On an open set `Ω`, the same holds for the compression `φ · Op(a) (ψ · ·)` of `Op(a)` by test
-functions `φ` and `ψ` on `Ω`, for an arbitrary symbol `a`: a distribution `X` on `Ω` with
-`X (χ) = D (φ · Op(a) (ψ χ))` for every test function `χ` has `WF(X) ⊆ WF(D)`
-(`TauCeti.Symbol.waveFrontSet_subset_of_forall_apply_eq_complexPairing_mul`). The compression has
-compactly supported kernel, so after cutting its kernel off near the diagonal it is the
-quantization of a symbol with kernel near the diagonal. This is the form in which a
+On an open set $`\Omega`, the same holds for the compression
+$`\varphi \cdot \operatorname{Op}(a) (\psi \cdot \cdot)` of $`\operatorname{Op}(a)` by test
+functions $`\varphi` and $`\psi` on $`\Omega`, for an arbitrary symbol $`a`: a distribution $`X` on
+$`\Omega` with $`X (\chi) = D (\varphi \cdot \operatorname{Op}(a) (\psi \chi))` for every test
+function $`\chi` has $`\operatorname{WF}(X) \subseteq \operatorname{WF}(D)`
+({forward}`TauCeti.Symbol.waveFrontSet_subset_of_forall_apply_eq_complexPairing_mul`). The
+compression has compactly supported kernel, so after cutting its kernel off near the diagonal it is
+the quantization of a symbol with kernel near the diagonal. This is the form in which a
 pseudodifferential operator on a manifold, a finite sum of chart quantizations
-`(φ · Op(a) (ψ · (u ∘ e⁻¹))) ∘ e`, acts on distributions in a chart.
+$`(\varphi \cdot \operatorname{Op}(a) (\psi \cdot (u \circ e^{-1}))) \circ e`, acts on distributions
+in a chart.
 
 ## Main declarations
 
-* `TauCeti.Symbol.transposeDistribution`: the transpose `T ↦ T ∘ Op(a)` on distributions, a
-  complex-linear map, with `TauCeti.Symbol.transposeDistribution_apply` and its complex-linear
-  extension `TauCeti.Symbol.complexPairing_transposeDistribution`.
-* `TauCeti.Symbol.waveFrontSet_transposeDistribution_subset`: the transpose does not enlarge the
-  wave front set.
-* `TauCeti.Symbol.waveFrontSet_subset_of_forall_apply_eq_complexPairing_mul`: neither does the
-  transpose of a compression `φ · Op(a) (ψ · ·)` on an open set.
+* {forward}`TauCeti.Symbol.transposeDistribution`: the transpose
+  $`T \mapsto T \circ \operatorname{Op}(a)` on distributions, a complex-linear map, with
+  {forward}`TauCeti.Symbol.transposeDistribution_apply` and its complex-linear extension
+  {forward}`TauCeti.Symbol.complexPairing_transposeDistribution`.
+* {forward}`TauCeti.Symbol.waveFrontSet_transposeDistribution_subset`: the transpose does not
+  enlarge the wave front set.
+* {forward}`TauCeti.Symbol.waveFrontSet_subset_of_forall_apply_eq_complexPairing_mul`: neither does
+  the transpose of a compression $`\varphi \cdot \operatorname{Op}(a) (\psi \cdot \cdot)` on an open
+  set.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (pseudodifferential operators act on distributions by transposition, and do not enlarge
   wave front sets).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008, Lecture I,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008, Lecture I,
   Proposition 7.3.
 -/
 
@@ -75,10 +87,11 @@ variable {n : ℕ} {m R : ℝ} {a : Symbol n ℂ ℂ m}
 
 /-! ### The transpose on distributions -/
 
-/-- The **transpose** of a properly supported operator `Op(a)` on distributions: `T` is sent to
-`φ ↦ T (Op(a) φ)` (`TauCeti.Symbol.transposeDistribution_apply`). It is defined as the complex
-conjugate of the action `TauCeti.Symbol.quantizeDistribution` of the adjoint symbol
-`TauCeti.Symbol.properAdjoint` on the conjugate of `T`; conjugating twice makes it
+/-- The *transpose* of a properly supported operator $`\operatorname{Op}(a)` on distributions: $`T`
+is sent to $`\varphi \mapsto T (\operatorname{Op}(a) \varphi)`
+({forward}`TauCeti.Symbol.transposeDistribution_apply`). It is defined as the complex conjugate of
+the action {name}`TauCeti.Symbol.quantizeDistribution` of the adjoint symbol
+{name}`TauCeti.Symbol.properAdjoint` on the conjugate of $`T`; conjugating twice makes it
 complex-linear. -/
 def transposeDistribution (ha : a.HasNearDiagonalKernel R) :
     𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ) →L[ℂ] 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ) where
@@ -99,7 +112,8 @@ theorem transposeDistribution_def (ha : a.HasNearDiagonalKernel R)
         (mapCLM conjCLE.toContinuousLinearMap T)) :=
   (rfl)
 
-/-- **The transpose pairs with a test function `φ` as `T` with `Op(a) φ`.** -/
+/-- *The transpose pairs with a test function {lean}`φ` as {lean}`T` with
+$`\operatorname{Op}(a) \varphi`.* -/
 @[simp]
 theorem transposeDistribution_apply (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) :
@@ -113,8 +127,8 @@ theorem transposeDistribution_apply (ha : a.HasNearDiagonalKernel R)
   ext x
   simp
 
-/-- The complex-linear extension of the transpose pairs with a complex test function `ψ` as `T`
-with `Op(a) ψ`. -/
+/-- The complex-linear extension of the transpose pairs with a complex test function {lean}`ψ` as
+{lean}`T` with $`\operatorname{Op}(a) \psi`. -/
 @[simp]
 theorem complexPairing_transposeDistribution (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) (ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) :
@@ -125,7 +139,9 @@ theorem complexPairing_transposeDistribution (ha : a.HasNearDiagonalKernel R)
   rw [map_add, map_smul, map_add, map_smul, complexPairing_apply, transposeDistribution_apply,
     transposeDistribution_apply, smul_eq_mul]
 
-/-- **The transpose does not enlarge the wave front set**: `WF(φ ↦ T (Op(a) φ)) ⊆ WF(T)`. -/
+/-- *The transpose does not enlarge the wave front set*:
+$`\operatorname{WF}(\varphi \mapsto T (\operatorname{Op}(a) \varphi)) \subseteq \operatorname{WF}(T)`.
+-/
 theorem waveFrontSet_transposeDistribution_subset (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) :
     (transposeDistribution ha T).waveFrontSet ⊆ T.waveFrontSet := by
@@ -139,13 +155,14 @@ theorem waveFrontSet_transposeDistribution_subset (ha : a.HasNearDiagonalKernel 
 
 variable {Ω : Opens (CoordinateSpace n)}
 
-/-- **The transpose of a compression does not enlarge the wave front set.** Let `φ` and `ψ` be test
-functions on an open set `Ω` and `a` a symbol. If a distribution `X` on `Ω` pairs with every test
-function `χ` as a distribution `D` with the compression `φ · Op(a) (ψ χ)`,
+/-- *The transpose of a compression does not enlarge the wave front set.* Let {lean}`φ` and
+{lean}`ψ` be test functions on an open set {lean}`Ω` and {lean}`a` a symbol. If a distribution
+{lean}`X` on {lean}`Ω` pairs with every test function $`\chi` as a distribution {lean}`D` with the
+compression $`\varphi \cdot \operatorname{Op}(a) (\psi \chi)`,
 
-`X (χ) = D (φ · Op(a) (ψ χ))`,
+$`X (\chi) = D (\varphi \cdot \operatorname{Op}(a) (\psi \chi))`,
 
-then `WF(X) ⊆ WF(D)`. -/
+then $`\operatorname{WF}(X) \subseteq \operatorname{WF}(D)`. -/
 theorem waveFrontSet_subset_of_forall_apply_eq_complexPairing_mul (φ ψ : 𝓓(Ω, ℝ))
     (a : Symbol n ℂ ℂ m) {D X : 𝓓'(Ω, ℂ)}
     (hX : ∀ (χ : 𝓓(Ω, ℝ)) (w : 𝓢(CoordinateSpace n, ℂ)) (f : 𝓓(Ω, ℂ)),

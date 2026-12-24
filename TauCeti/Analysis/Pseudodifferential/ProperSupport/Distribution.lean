@@ -17,77 +17,96 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.SchwartzSpace.SupportedIn
 import TauCeti.Analysis.Distribution.TestFunction.Postcomp
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properly supported pseudodifferential operators on test functions and distributions
 
-Let `a` be a symbol on `ℝⁿ` whose quantization `Op(a)` has kernel supported within distance `R`
-of the diagonal (`TauCeti.Symbol.HasNearDiagonalKernel a R`), such as the kernel cutoff of any
-symbol, which every symbol is up to a smoothing symbol
-(`TauCeti.Symbol.exists_isSmoothing_sub_and_hasNearDiagonalKernel`). No estimate uniform in the
-position is assumed. Such an operator is properly supported, and this file shows the two
-consequences that make properly supported operators act on all of `𝓓'(ℝⁿ)`.
+Let $`a` be a symbol on $`\mathbb{R}^n` whose quantization $`\operatorname{Op}(a)` has kernel
+supported within distance $`R` of the diagonal ({name}`TauCeti.Symbol.HasNearDiagonalKernel` of $`a`
+and $`R`), such as the kernel cutoff of any symbol, which every symbol is up to a smoothing symbol
+({name}`TauCeti.Symbol.exists_isSmoothing_sub_and_hasNearDiagonalKernel`). No estimate uniform in
+the position is assumed. Such an operator is properly supported, and this file shows the two
+consequences that make properly supported operators act on all of $`\mathcal{D}'(\mathbb{R}^n)`.
 
-* **Test functions.** `Op(a)` sends a test function supported in `K` to a test function supported
-  in the closed `R`-neighbourhood of `K`, continuously for the inductive limit topology of
-  `𝓓(ℝⁿ)` (`TauCeti.Symbol.quantizeTestFunctionCLM`). The same holds for its formal adjoint
-  `Op(a)*`, with values `Op(a)* φ (x) = ∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ a(y, 2πζ)† φ(y)) (ζ) dζ`
-  (`TauCeti.Symbol.adjointTestFunctionCLM`), and `∫ ⟪Op(a) u, φ⟫ = ∫ ⟪u, Op(a)* φ⟫`
-  (`TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM`).
-* **Distributions.** For a symbol with values in `V →L[ℂ] W`, with `V` and `W` finite-dimensional
-  complex inner product spaces, `Op(a)` extends by transposition to `V`-valued distributions
-  (`TauCeti.Symbol.quantizeDistribution`): the component of `Op(a) T (φ)` along `w : W` is the
-  pairing `⟪Op(a)* (φ • w), T⟫` of `T` with a `V`-valued test function
-  (`TauCeti.Symbol.inner_quantizeDistribution_apply`, with the pairing
-  `Distribution.innerPairing`). For a scalar symbol this is `(Op(a) T) (φ) = T (Op(a)ᵗ φ)`, with the
-  transpose `Op(a)ᵗ φ = conj (Op(a)* φ)` on real test functions
-  (`TauCeti.Symbol.quantizeDistribution_apply`). On the distribution of a test function it is the
-  distribution of its quantization (`TauCeti.Symbol.quantizeDistribution_ofFun`), and it does not
-  enlarge the support of a distribution by more than `R`
-  (`TauCeti.Symbol.dsupport_quantizeDistribution_subset`). In a local frame, an operator between
-  vector bundles has a matrix-valued symbol, so this is the action of a properly supported operator
-  on distributional sections in a chart.
-* **Constant maps of the fibres.** For `L : W →L[ℂ] W'` and `K : V' →L[ℂ] V`, the symbol
-  `L ∘ a ∘ K` has formal adjoint `φ ↦ K† ∘ Op(a)* (L† ∘ φ)`
-  (`TauCeti.Symbol.adjointTestFunctionCLM_map`) and quantizes to `L ∘ Op(a) ∘ K` on distributions
-  (`TauCeti.Symbol.quantizeDistribution_map`). Hence a matrix-valued operator is computed
-  componentwise: in a basis `(e_j)` of `V` with dual basis `(c_j)`, the component of `Op(a) T`
-  along a functional `ℓ` is `∑ⱼ Op(ℓ ∘ a ∘ e_j) (c_j ∘ T)`
-  (`TauCeti.Symbol.mapCLM_quantizeDistribution_eq_sum`).
-* **The transpose determines the action.** For a scalar symbol, on complex test functions, the
-  transpose `Op(a)ᵗ φ = conj (Op(a)* (conj φ))` (`TauCeti.Symbol.scalarTransposeTestFunctionCLM`)
-  satisfies
-  `∫ φ · Op(a) u = ∫ Op(a)ᵗ φ · u` (`TauCeti.Symbol.integral_mul_quantizeTestFunctionCLM`), and it
-  is the only continuous function with this property
-  (`TauCeti.Symbol.coe_scalarTransposeTestFunctionCLM_eq`). Hence `Op(a)` on distributions only
-  depends on the coefficient of `a` (`TauCeti.Symbol.quantizeDistribution_congr`), it is zero if
-  `R ≤ 0` (`TauCeti.Symbol.HasNearDiagonalKernel.quantizeDistribution_eq_zero`), and if
-  `Op(c) = Op(a) ∘ Op(b)` on test functions, then also on distributions
-  (`TauCeti.Symbol.quantizeDistribution_comp`).
+* *Test functions.* $`\operatorname{Op}(a)` sends a test function supported in $`K` to a test
+  function supported in the closed $`R`-neighbourhood of $`K`, continuously for the inductive limit
+  topology of $`\mathcal{D}(\mathbb{R}^n)` ({forward}`TauCeti.Symbol.quantizeTestFunctionCLM`). The
+  same holds for its formal adjoint $`\operatorname{Op}(a)^*`, with values
+  $`\operatorname{Op}(a)^* \varphi (x) = \int \exp(2\pi i \langle \zeta, x \rangle) \mathcal{F}(y \mapsto a(y, 2\pi\zeta)^\dagger \varphi(y)) (\zeta) \, d\zeta`
+  ({forward}`TauCeti.Symbol.adjointTestFunctionCLM`), and
+  $`\int \langle \operatorname{Op}(a) u, \varphi \rangle = \int \langle u, \operatorname{Op}(a)^* \varphi \rangle`
+  ({forward}`TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM`).
+* *Distributions.* For a symbol with values in continuous $`\mathbb{C}`-linear maps from $`V` to
+  $`W`, with $`V` and $`W` finite-dimensional complex inner product spaces, $`\operatorname{Op}(a)`
+  extends by transposition to $`V`-valued distributions
+  ({forward}`TauCeti.Symbol.quantizeDistribution`): the component of
+  $`\operatorname{Op}(a) T (\varphi)` along $`w : W` is the pairing
+  $`\langle \operatorname{Op}(a)^* (\varphi \bullet w), T \rangle` of $`T` with a $`V`-valued test
+  function ({forward}`TauCeti.Symbol.inner_quantizeDistribution_apply`, with the pairing
+  {name}`Distribution.innerPairing`). For a scalar symbol this is
+  $`(\operatorname{Op}(a) T) (\varphi) = T (\operatorname{Op}(a)^t \varphi)`, with the transpose
+  $`\operatorname{Op}(a)^t \varphi = \operatorname{conj}(\operatorname{Op}(a)^* \varphi)` on real
+  test functions ({forward}`TauCeti.Symbol.quantizeDistribution_apply`). On the distribution of a
+  test function it is the distribution of its quantization
+  ({forward}`TauCeti.Symbol.quantizeDistribution_ofFun`), and it does not enlarge the support of a
+  distribution by more than $`R` ({forward}`TauCeti.Symbol.dsupport_quantizeDistribution_subset`).
+  In a local frame, an operator between vector bundles has a matrix-valued symbol, so this is the
+  action of a properly supported operator on distributional sections in a chart.
+* *Constant maps of the fibres.* For a continuous $`\mathbb{C}`-linear map $`L` from $`W` to $`W'`
+  and a continuous $`\mathbb{C}`-linear map $`K` from $`V'` to $`V`, the symbol $`L \circ a \circ K`
+  has formal adjoint
+  $`\varphi \mapsto K^\dagger \circ \operatorname{Op}(a)^* (L^\dagger \circ \varphi)`
+  ({forward}`TauCeti.Symbol.adjointTestFunctionCLM_map`) and quantizes to
+  $`L \circ \operatorname{Op}(a) \circ K` on distributions
+  ({forward}`TauCeti.Symbol.quantizeDistribution_map`). Hence a matrix-valued operator is computed
+  componentwise: in a basis $`(e_j)` of $`V` with dual basis $`(c_j)`, the component of
+  $`\operatorname{Op}(a) T` along a functional $`\mathcal{l}` is
+  $`\sum_j \operatorname{Op}(\ell \circ a \circ e_j) (c_j \circ T)`
+  ({forward}`TauCeti.Symbol.mapCLM_quantizeDistribution_eq_sum`).
+* *The transpose determines the action.* For a scalar symbol, on complex test functions, the
+  transpose
+  $`\operatorname{Op}(a)^t \varphi = \operatorname{conj}(\operatorname{Op}(a)^* (\operatorname{conj} \varphi))`
+  ({forward}`TauCeti.Symbol.scalarTransposeTestFunctionCLM`) satisfies
+  $`\int \varphi \cdot \operatorname{Op}(a) u = \int \operatorname{Op}(a)^t \varphi \cdot u`
+  ({forward}`TauCeti.Symbol.integral_mul_quantizeTestFunctionCLM`), and it is the only continuous
+  function with this property ({forward}`TauCeti.Symbol.coe_scalarTransposeTestFunctionCLM_eq`).
+  Hence $`\operatorname{Op}(a)` on distributions only depends on the coefficient of $`a`
+  ({forward}`TauCeti.Symbol.quantizeDistribution_congr`), it is zero if $`R \le 0`
+  ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.quantizeDistribution_eq_zero`), and if
+  $`\operatorname{Op}(c) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` on test functions, then
+  also on distributions ({forward}`TauCeti.Symbol.quantizeDistribution_comp`).
 
-* **Fixed supports.** `TauCeti.Symbol.quantizeSupportedInCLM` and
-  `TauCeti.Symbol.adjointSupportedInCLM` map stage `K` continuously to its closed `R`-thickening.
-  Their `ofSupportedInCLM_comp_*` laws identify these maps with the global test operators.
-* **Dual-valued tests.** `TauCeti.Symbol.transposeTestFunctionCLM` transports the formal adjoint
-  through the real Riesz equivalence twice, yielding a complex-linear transpose with the spatial
-  bilinear identity `TauCeti.Symbol.integral_apply_quantizeTestFunctionCLM`.
-* **Locality of the symbol.** If `Op(a) u (y) = φ(y) Op(a₀) (ψ u) (y)` for all Schwartz `u`, where
-  `φ(y) = 1`, `ψ = 1` within distance `R` of `y`, and `Op(a₀)` has kernel supported within
-  distance `R` of the diagonal, then `a(y, ·) = a₀(y, ·)`
-  (`TauCeti.Symbol.coefficient_eq_of_quantizeSchwartzValue_eq_smul`).
+* *Fixed supports.* {forward}`TauCeti.Symbol.quantizeSupportedInCLM` and
+  {forward}`TauCeti.Symbol.adjointSupportedInCLM` map stage $`K` continuously to its closed
+  $`R`-thickening. The laws
+  {forward}`TauCeti.Symbol.ofSupportedInCLM_comp_quantizeSupportedInCLM` and
+  {forward}`TauCeti.Symbol.ofSupportedInCLM_comp_adjointSupportedInCLM` identify these maps with
+  the global test operators.
+* *Dual-valued tests.* {forward}`TauCeti.Symbol.transposeTestFunctionCLM` transports the formal
+  adjoint through the real Riesz equivalence twice, yielding a complex-linear transpose with the
+  spatial bilinear identity {forward}`TauCeti.Symbol.integral_apply_quantizeTestFunctionCLM`.
+* *Locality of the symbol.* If
+  $`\operatorname{Op}(a) u (y) = \varphi(y) \operatorname{Op}(a_0) (\psi u) (y)` for all Schwartz
+  $`u`, where $`\varphi(y) = 1`, $`\psi = 1` within distance $`R` of $`y`, and
+  $`\operatorname{Op}(a_0)` has kernel supported within distance $`R` of the diagonal, then
+  $`a(y, \cdot) = a_0(y, \cdot)`
+  ({forward}`TauCeti.Symbol.coefficient_eq_of_quantizeSchwartzValue_eq_smul`).
 
-On test functions supported in a compact set `K`, the operator `Op(a)` agrees with `Op(ψ a)` for a
-cutoff `ψ` equal to `1` near the `R`-neighbourhood of `K`. The symbol `ψ a` has compact spatial
-support, so its quantization is continuous on Schwartz space
-(`TauCeti.Symbol.quantizeUniformCLM`) and has an adjoint symbol
-(`TauCeti.Symbol.adjoint`); this gives the estimates in the seminorms of the test functions
-supported in `K`. That the adjoint does not enlarge supports by more than `R` is proved by duality
-from the support property of `Op(a)`.
+On test functions supported in a compact set $`K`, the operator $`\operatorname{Op}(a)` agrees with
+$`\operatorname{Op}(\psi a)` for a cutoff $`\psi` equal to $`1` near the $`R`-neighbourhood of $`K`.
+The symbol $`\psi a` has compact spatial support, so its quantization is continuous on Schwartz
+space ({name}`TauCeti.Symbol.quantizeUniformCLM`) and has an adjoint symbol
+({name}`TauCeti.Symbol.adjoint`); this gives the estimates in the seminorms of the test functions
+supported in $`K`. That the adjoint does not enlarge supports by more than $`R` is proved by duality
+from the support property of $`\operatorname{Op}(a)`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §1.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -111,8 +130,8 @@ section Cutoff
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- If `ψ = 1` on the closed `R`-neighbourhood of the support of `u`, cutting the symbol off by `ψ`
-does not change `Op(a) u`. -/
+/-- If $`\psi = 1` on the closed {lean}`R`-neighbourhood of the support of {lean}`u`, cutting the
+symbol off by {lean}`ψ` does not change $`\operatorname{Op}(a) u`. -/
 private theorem HasNearDiagonalKernel.quantizeSchwartzValue_smulLeft_eq {a : Symbol n V W m}
     (ha : a.HasNearDiagonalKernel R) {ψ : CoordinateSpace n → ℂ} (hψ : ContDiff ℝ ∞ ψ)
     {u : 𝓢(CoordinateSpace n, V)} (hψu : EqOn ψ 1 (Metric.cthickening R (tsupport u))) :
@@ -124,8 +143,9 @@ private theorem HasNearDiagonalKernel.quantizeSchwartzValue_smulLeft_eq {a : Sym
   · simp [hψu hx]
   · simp [ha.quantizeSchwartzValue_eq_zero_of_notMem hx]
 
-/-- If `ψ = 1` on the closed `R`-neighbourhood of the support of `u`, cutting the symbol off by a
-real `ψ` does not change `Op(a) u`: `Op(ψ a) u = Op(a) u`. -/
+/-- If $`\psi = 1` on the closed {lean}`R`-neighbourhood of the support of {lean}`u`, cutting the
+symbol off by a real {lean}`ψ` does not change $`\operatorname{Op}(a) u`:
+$`\operatorname{Op}(\psi a) u = \operatorname{Op}(a) u`. -/
 theorem HasNearDiagonalKernel.quantizeSchwartzValue_cutoff_comp {a : Symbol n V W m}
     (ha : a.HasNearDiagonalKernel R) {ψ : CoordinateSpace n → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     {u : 𝓢(CoordinateSpace n, V)} (hψu : EqOn ψ 1 (Metric.cthickening R (tsupport u))) :
@@ -137,9 +157,11 @@ theorem HasNearDiagonalKernel.quantizeSchwartzValue_cutoff_comp {a : Symbol n V 
   funext p
   simp [coefficient_comp, Complex.coe_smul]
 
-/-- **Locally equal quantizations have equal symbols.** If `Op(a) u (y) = φ(y) Op(a₀) (ψ u) (y)`
-for all Schwartz `u`, where `φ(y) = 1`, `ψ = 1` within distance `R` of `y`, and `Op(a₀)` has kernel
-supported within distance `R` of the diagonal, then `a(y, ·) = a₀(y, ·)`. -/
+/-- *Locally equal quantizations have equal symbols.* If
+$`\operatorname{Op}(a) u (y) = \varphi(y) \operatorname{Op}(a_0) (\psi u) (y)` for all Schwartz
+$`u`, where $`\varphi(y) = 1`, $`\psi = 1` within distance {lean}`R` of {lean}`y`, and
+$`\operatorname{Op}(a_0)` has kernel supported within distance {lean}`R` of the diagonal, then
+$`a(y, \cdot) = a_0(y, \cdot)`. -/
 theorem coefficient_eq_of_quantizeSchwartzValue_eq_smul [CompleteSpace V] [CompleteSpace W]
     {a a₀ : Symbol n V W m} (ha₀ : a₀.HasNearDiagonalKernel R) {Ω : Opens (CoordinateSpace n)}
     {ψ : 𝓓(Ω, ℝ)} {φ : CoordinateSpace n → ℝ} {y : CoordinateSpace n} (hφ : φ y = 1)
@@ -162,7 +184,7 @@ theorem coefficient_eq_of_quantizeSchwartzValue_eq_smul [CompleteSpace V] [Compl
   rw [sub_add_cancel, h0, zero_add] at hadd
   exact hadd.symm
 
-/-- A compact set has a smooth compactly supported cutoff equal to `1` on it. -/
+/-- A compact set has a smooth compactly supported cutoff equal to $`1` on it. -/
 private theorem exists_cutoff (K : Set (CoordinateSpace n)) (hK : IsCompact K) :
     ∃ ψ : CoordinateSpace n → ℂ, ContDiff ℝ ∞ ψ ∧ HasCompactSupport ψ ∧ EqOn ψ 1 K := by
   obtain ⟨ψ, hψ, -, h1, hc, -⟩ := hK.exists_contDiff_cutoff isOpen_univ (subset_univ K)
@@ -178,10 +200,10 @@ section TestFunction
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {a : Symbol n V W m}
 
-/-- **Estimates on smooth functions supported in `K`.** For a symbol `b` with estimates uniform in
-the position and a compact set `K`, every seminorm `sup ‖D^i Op(b) f‖` of the quantization of
-smooth functions `f` supported in `K` is bounded by finitely many of the seminorms `N_j` of
-`f`. -/
+/-- *Estimates on smooth functions supported in {lean}`K`.* For a symbol {lean}`b` with estimates
+uniform in the position and a compact set {lean}`K`, every seminorm
+$`\sup \|D^i \operatorname{Op}(b) f\|` of the quantization of smooth functions $`f` supported in
+{lean}`K` is bounded by finitely many of the seminorms $`N_j` of $`f`. -/
 private theorem IsUniform.exists_norm_iteratedFDeriv_quantize_le {m' : ℝ} {V' W' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W'] [NormedSpace ℂ W']
     {b : Symbol n V' W' m'} (hb : b.IsUniform) (K : Compacts (CoordinateSpace n)) (i : ℕ) :
@@ -201,9 +223,9 @@ private theorem IsUniform.exists_norm_iteratedFDeriv_quantize_le {m' : ℝ} {V' 
   rw [← coe_quantizeUniformCLM b hb]
   exact (SchwartzMap.norm_iteratedFDeriv_le_seminorm ℂ _ i x).trans (hC f)
 
-/-- The quantization of a symbol `b` on smooth functions supported in a compact set `K`, with
-values in the smooth functions supported in `K'`, given that it vanishes outside `K'` and is
-bounded in each seminorm by finitely many of the seminorms on `K`. -/
+/-- The quantization of a symbol {lean}`b` on smooth functions supported in a compact set {lean}`K`,
+with values in the smooth functions supported in {lean}`K'`, given that it vanishes outside
+{lean}`K'` and is bounded in each seminorm by finitely many of the seminorms on {lean}`K`. -/
 private def supportedInCLM {m' : ℝ} {V' W' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W'] [NormedSpace ℂ W']
     (b : Symbol n V' W' m') {K K' : Compacts (CoordinateSpace n)}
@@ -226,8 +248,8 @@ private def supportedInCLM {m' : ℝ} {V' W' : Type*}
     (fun f ↦ b.contDiff_quantizeSchwartzValue _) hsupp
     (fun i _ ↦ (hest i).imp fun _ ⟨C, hC0, h⟩ ↦ ⟨C, hC0, fun f x _ ↦ h f x⟩)
 
-/-- The closed `R`-neighbourhood of the support of a function supported in `K`, read as a Schwartz
-function, lies in the closed `R`-neighbourhood of `K`. -/
+/-- The closed {lean}`R`-neighbourhood of the support of a function supported in {lean}`K`, read as
+a Schwartz function, lies in the closed {lean}`R`-neighbourhood of {lean}`K`. -/
 private theorem cthickening_tsupport_toSchwartzMapCLM_subset {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {K : Compacts (CoordinateSpace n)} (f : 𝓓_{K}(CoordinateSpace n, E)) :
     Metric.cthickening R (tsupport (ContDiffMapSupportedIn.toSchwartzMapCLM ℂ f)) ⊆
@@ -235,10 +257,11 @@ private theorem cthickening_tsupport_toSchwartzMapCLM_subset {E : Type*} [Normed
   rw [Compacts.coe_cthickening]
   exact Metric.cthickening_subset_of_subset R (f.tsupport_toSchwartzMapCLM_subset ℂ)
 
-/-- **Estimates on test functions supported in `K`.** On smooth functions supported in a compact
-set `K`, the operator `Op(a)` agrees with the quantization of the symbol `ψ a` with compact
-spatial support, for a cutoff `ψ` equal to `1` on the `R`-neighbourhood of `K`, so it satisfies
-the estimates of `IsUniform.exists_norm_iteratedFDeriv_quantize_le`. -/
+/-- *Estimates on test functions supported in {lean}`K`.* On smooth functions supported in a compact
+set {lean}`K`, the operator $`\operatorname{Op}(a)` agrees with the quantization of the symbol
+$`\psi a` with compact spatial support, for a cutoff $`\psi` equal to $`1` on the
+{lean}`R`-neighbourhood of {lean}`K`, so it satisfies the estimates of
+{name}`IsUniform.exists_norm_iteratedFDeriv_quantize_le`. -/
 private theorem HasNearDiagonalKernel.exists_norm_iteratedFDeriv_le
     (ha : a.HasNearDiagonalKernel R) (K : Compacts (CoordinateSpace n)) (i : ℕ) :
     ∃ (s : Finset ℕ) (C : ℝ), 0 ≤ C ∧ ∀ (f : 𝓓_{K}(CoordinateSpace n, V)) (x : CoordinateSpace n),
@@ -253,8 +276,8 @@ private theorem HasNearDiagonalKernel.exists_norm_iteratedFDeriv_le
   · exact hC f x
   · exact cthickening_tsupport_toSchwartzMapCLM_subset f
 
-/-- `Op(a)` on smooth functions supported in a compact set `K`, with values in the smooth functions
-supported in the closed `R`-neighbourhood of `K`. -/
+/-- $`\operatorname{Op}(a)` on smooth functions supported in a compact set {lean}`K`, with values in
+the smooth functions supported in the closed {lean}`R`-neighbourhood of {lean}`K`. -/
 def quantizeSupportedInCLM (ha : a.HasNearDiagonalKernel R)
     (K : Compacts (CoordinateSpace n)) :
     𝓓_{K}(CoordinateSpace n, V) →L[ℂ] 𝓓_{K.cthickening R}(CoordinateSpace n, W) :=
@@ -272,10 +295,11 @@ theorem quantizeSupportedInCLM_apply (ha : a.HasNearDiagonalKernel R)
       quantizeSchwartzValue a.coefficient (ContDiffMapSupportedIn.toSchwartzMapCLM ℂ f) x := by
   rfl
 
-/-- **A properly supported operator on test functions.** For a symbol `a` whose quantization has
-kernel supported within distance `R` of the diagonal, `u ↦ Op(a) u` as a continuous linear map on
-the test functions on `ℝⁿ`, for their inductive limit topology. It does not enlarge supports by
-more than `R` (`TauCeti.Symbol.tsupport_quantizeTestFunctionCLM_subset`). -/
+/-- *A properly supported operator on test functions.* For a symbol {lean}`a` whose quantization has
+kernel supported within distance {lean}`R` of the diagonal, $`u \mapsto \operatorname{Op}(a) u` as a
+continuous linear map on the test functions on $`\mathbb{R}^n`, for their inductive limit topology.
+It does not enlarge supports by more than {lean}`R`
+({forward}`TauCeti.Symbol.tsupport_quantizeTestFunctionCLM_subset`). -/
 def quantizeTestFunctionCLM (ha : a.HasNearDiagonalKernel R) :
     𝓓((⊤ : Opens (CoordinateSpace n)), V) →L[ℂ] 𝓓((⊤ : Opens (CoordinateSpace n)), W) :=
   TestFunction.limitCLM ℂ
@@ -288,7 +312,8 @@ def quantizeTestFunctionCLM (ha : a.HasNearDiagonalKernel R) :
       congrArg (quantizeSchwartzValue a.coefficient · x)
         (ContDiffMapSupportedIn.toSchwartzMap_ofSupportedIn ℂ hK f))
 
-/-- The values of `Op(a) u` are the quantization of `u`, read as a Schwartz function. -/
+/-- The values of $`\operatorname{Op}(a) u` are the quantization of {lean}`u`, read as a Schwartz
+function. -/
 @[simp]
 theorem quantizeTestFunctionCLM_apply (ha : a.HasNearDiagonalKernel R)
     (u : 𝓓((⊤ : Opens (CoordinateSpace n)), V)) (x : CoordinateSpace n) :
@@ -311,7 +336,8 @@ theorem ofSupportedInCLM_comp_quantizeSupportedInCLM (ha : a.HasNearDiagonalKern
     (ContDiffMapSupportedIn.toSchwartzMap_ofSupportedIn ℂ
       (Ω := (⊤ : Opens (CoordinateSpace n))) (subset_univ _) f).symm
 
-/-- `Op(a) u` is supported in the closed `R`-neighbourhood of the support of `u`. -/
+/-- $`\operatorname{Op}(a) u` is supported in the closed {lean}`R`-neighbourhood of the support of
+{lean}`u`. -/
 theorem tsupport_quantizeTestFunctionCLM_subset (ha : a.HasNearDiagonalKernel R)
     (u : 𝓓((⊤ : Opens (CoordinateSpace n)), V)) :
     tsupport (quantizeTestFunctionCLM ha u) ⊆ Metric.cthickening R (tsupport u) :=
@@ -326,8 +352,9 @@ section Adjoint
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {a : Symbol n V W m}
 
-/-- The values `x ↦ ∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ a(y, 2πζ)† φ(y)) (ζ) dζ` of the formal adjoint of
-`Op(a)` on `φ`. -/
+/-- The values
+$`x \mapsto \int \exp(2\pi i \langle \zeta, x \rangle) \mathcal{F}(y \mapsto a(y, 2\pi\zeta)^\dagger \varphi(y)) (\zeta) \, d\zeta`
+of the formal adjoint of $`\operatorname{Op}(a)` on {lean}`φ`. -/
 private def adjointValue (a : Symbol n V W m) (φ : CoordinateSpace n → W) (x : CoordinateSpace n) :
     V :=
   ∫ ζ, 𝐞 ⟪ζ, x⟫ • 𝓕 (fun y ↦ ContinuousLinearMap.adjoint (a.coefficient (y, (2 * π) • ζ)) (φ y)) ζ
@@ -338,8 +365,9 @@ private theorem adjointValue_apply (a : Symbol n V W m) (φ : CoordinateSpace n 
       𝓕 (fun y ↦ ContinuousLinearMap.adjoint (a.coefficient (y, (2 * π) • ζ)) (φ y)) ζ :=
   rfl
 
-/-- On a Schwartz function `φ` supported where `ψ = 1`, the quantization of the adjoint symbol of
-the cutoff `ψ a` is the right quantization of the pointwise adjoint `a(y, ξ)†`. -/
+/-- On a Schwartz function {lean}`φ` supported where $`\psi = 1`, the quantization of the adjoint
+symbol of the cutoff $`\psi a` is the right quantization of the pointwise adjoint
+$`a(y, \xi)^\dagger`. -/
 private theorem quantizeSchwartzValue_adjoint_smulLeft {ψ : CoordinateSpace n → ℂ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) {φ : 𝓢(CoordinateSpace n, W)}
     (hψφ : EqOn ψ 1 (tsupport φ)) (x : CoordinateSpace n) :
@@ -360,9 +388,9 @@ private theorem quantizeSchwartzValue_adjoint_smulLeft {ψ : CoordinateSpace n �
     · simp [hψφ (subset_tsupport _ hy)]
   simp only [h]
 
-/-- **The formal adjoint.** For a compactly supported Schwartz function `φ`, the function
-`x ↦ ∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ a(y, 2πζ)† φ(y)) (ζ) dζ` is the formal adjoint of `Op(a)` applied
-to `φ`. -/
+/-- *The formal adjoint.* For a compactly supported Schwartz function {lean}`φ`, the function
+$`x \mapsto \int \exp(2\pi i \langle \zeta, x \rangle) \mathcal{F}(y \mapsto a(y, 2\pi\zeta)^\dagger \varphi(y)) (\zeta) \, d\zeta`
+is the formal adjoint of $`\operatorname{Op}(a)` applied to {lean}`φ`. -/
 private theorem integral_inner_quantizeSchwartzValue (u : 𝓢(CoordinateSpace n, V))
     {φ : 𝓢(CoordinateSpace n, W)} (hφ : HasCompactSupport φ) :
     ∫ x, inner ℂ (quantizeSchwartzValue a.coefficient u x) (φ x) =
@@ -379,17 +407,20 @@ private theorem integral_inner_quantizeSchwartzValue (u : 𝓢(CoordinateSpace n
     (hasCompactSpatialSupport_smulLeft hψ hψc a),
     quantizeSchwartzValue_adjoint_smulLeft hψ hψc hψ1]
 
-/-- The formal adjoint of `Op(a)` on a compactly supported Schwartz function `φ` is smooth. -/
+/-- The formal adjoint of $`\operatorname{Op}(a)` on a compactly supported Schwartz function
+{lean}`φ` is smooth. -/
 private theorem contDiff_adjointValue {φ : 𝓢(CoordinateSpace n, W)} (hφ : HasCompactSupport φ) :
     ContDiff ℝ ∞ (adjointValue a φ) := by
   obtain ⟨ψ, hψ, hψc, hψ1⟩ := exists_cutoff _ hφ
   rw [← funext (quantizeSchwartzValue_adjoint_smulLeft hψ hψc hψ1)]
   exact contDiff_quantizeSchwartzValue _ _
 
-/-- **Proper support of the formal adjoint.** If the kernel of `Op(a)` is supported within distance
-`R` of the diagonal, the formal adjoint of `Op(a)` vanishes outside the closed `R`-neighbourhood of
-the support of `φ`. The proof is by duality: `Op(a) u` vanishes on the support of `φ` for every
-`u` supported outside that neighbourhood. -/
+/-- *Proper support of the formal adjoint.* If the kernel of $`\operatorname{Op}(a)` is supported
+within distance {lean}`R` of the diagonal, the formal adjoint of $`\operatorname{Op}(a)` vanishes
+outside the closed {lean}`R`-neighbourhood of the support of {lean}`φ`. The proof is by duality:
+$`\operatorname{Op}(a) u` vanishes on the support of {lean}`φ` for every $`u` supported outside that
+neighbourhood.
+-/
 private theorem HasNearDiagonalKernel.adjointValue_eq_zero (ha : a.HasNearDiagonalKernel R)
     {φ : 𝓢(CoordinateSpace n, W)} (hφ : HasCompactSupport φ) {x₀ : CoordinateSpace n}
     (hx₀ : x₀ ∉ Metric.cthickening R (tsupport φ)) : adjointValue a φ x₀ = 0 := by
@@ -427,15 +458,16 @@ private theorem HasNearDiagonalKernel.adjointValue_eq_zero (ha : a.HasNearDiagon
   have h0 : f x₀ = 0 := hEq hx₀
   simpa [f] using h0
 
-/-- The formal adjoint of `Op(a)` does not enlarge supports by more than `R`. -/
+/-- The formal adjoint of $`\operatorname{Op}(a)` does not enlarge supports by more than {lean}`R`.
+-/
 private theorem HasNearDiagonalKernel.tsupport_adjointValue_subset (ha : a.HasNearDiagonalKernel R)
     {φ : 𝓢(CoordinateSpace n, W)} (hφ : HasCompactSupport φ) :
     tsupport (adjointValue a φ) ⊆ Metric.cthickening R (tsupport φ) :=
   closure_minimal (fun _ hx ↦ by_contra fun h ↦ hx (ha.adjointValue_eq_zero hφ h))
     Metric.isClosed_cthickening
 
-/-- `Op(a)*` on smooth functions supported in a compact set `K`, through the adjoint symbol of
-the cutoff `ψ a` for a `ψ` equal to `1` on `K`. -/
+/-- $`\operatorname{Op}(a)^*` on smooth functions supported in a compact set {lean}`K`, through the
+adjoint symbol of the cutoff $`\psi a` for a $`\psi` equal to $`1` on {lean}`K`. -/
 def adjointSupportedInCLM (ha : a.HasNearDiagonalKernel R)
     (K : Compacts (CoordinateSpace n)) :
     𝓓_{K}(CoordinateSpace n, W) →L[ℂ] 𝓓_{K.cthickening R}(CoordinateSpace n, V) :=
@@ -463,16 +495,16 @@ theorem adjointSupportedInCLM_apply (ha : a.HasNearDiagonalKernel R)
   rw [ContDiffMapSupportedIn.coe_toSchwartzMapCLM] at h
   exact h
 
-/-- **The formal adjoint of a properly supported operator on test functions.** For a symbol `a`
-whose quantization has kernel supported within distance `R` of the diagonal, the formal adjoint
-`Op(a)*` of `Op(a)`, with values
-`Op(a)* φ (x) = ∫ exp(2πi ⟪ζ, x⟫) 𝓕 (y ↦ a(y, 2πζ)† φ(y)) (ζ) dζ`
-(`TauCeti.Symbol.adjointTestFunctionCLM_apply`), as a continuous linear map on the test functions
-on `ℝⁿ`. In angular frequency it is the right quantization
-`(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(y, ξ)† φ(y) dy dξ` of the pointwise adjoint. It is the formal
-adjoint of `TauCeti.Symbol.quantizeTestFunctionCLM`
-(`TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM`) and does not enlarge supports by more
-than `R` (`TauCeti.Symbol.tsupport_adjointTestFunctionCLM_subset`). -/
+/-- *The formal adjoint of a properly supported operator on test functions.* For a symbol {lean}`a`
+whose quantization has kernel supported within distance {lean}`R` of the diagonal, the formal
+adjoint $`\operatorname{Op}(a)^*` of $`\operatorname{Op}(a)`, with values
+$`\operatorname{Op}(a)^* \varphi (x) = \int \exp(2\pi i \langle \zeta, x \rangle) \mathcal{F}(y \mapsto a(y, 2\pi\zeta)^\dagger \varphi(y)) (\zeta) \, d\zeta`
+({forward}`TauCeti.Symbol.adjointTestFunctionCLM_apply`), as a continuous linear map on the test
+functions on $`\mathbb{R}^n`. In angular frequency it is the right quantization
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi \rangle) a(y, \xi)^\dagger \varphi(y) \, dy \, d\xi`
+of the pointwise adjoint. It is the formal adjoint of {name}`TauCeti.Symbol.quantizeTestFunctionCLM`
+({forward}`TauCeti.Symbol.integral_inner_quantizeTestFunctionCLM`) and does not enlarge supports by
+more than {lean}`R` ({forward}`TauCeti.Symbol.tsupport_adjointTestFunctionCLM_subset`). -/
 def adjointTestFunctionCLM (ha : a.HasNearDiagonalKernel R) :
     𝓓((⊤ : Opens (CoordinateSpace n)), W) →L[ℂ] 𝓓((⊤ : Opens (CoordinateSpace n)), V) :=
   TestFunction.limitCLM ℂ
@@ -491,7 +523,7 @@ def adjointTestFunctionCLM (ha : a.HasNearDiagonalKernel R) :
       -- Both sides are `Op(a)* f (x)`: `ofSupportedIn` does not change the function.
       exact h.symm)
 
-/-- The values of the formal adjoint `Op(a)* φ`. -/
+/-- The values of the formal adjoint $`\operatorname{Op}(a)^* \varphi`. -/
 @[simp]
 theorem adjointTestFunctionCLM_apply (ha : a.HasNearDiagonalKernel R)
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), W)) (x : CoordinateSpace n) :
@@ -511,15 +543,17 @@ theorem ofSupportedInCLM_comp_adjointSupportedInCLM (ha : a.HasNearDiagonalKerne
     TestFunction.coe_ofSupportedIn, adjointSupportedInCLM_apply,
     adjointTestFunctionCLM_apply]
 
-/-- `Op(a)* φ` is supported in the closed `R`-neighbourhood of the support of `φ`. -/
+/-- $`\operatorname{Op}(a)^* \varphi` is supported in the closed {lean}`R`-neighbourhood of the
+support of {lean}`φ`. -/
 theorem tsupport_adjointTestFunctionCLM_subset (ha : a.HasNearDiagonalKernel R)
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), W)) :
     tsupport (adjointTestFunctionCLM ha φ) ⊆ Metric.cthickening R (tsupport φ) :=
   ha.tsupport_adjointValue_subset (φ := φ.hasCompactSupport.toSchwartzMap φ.contDiff)
     φ.hasCompactSupport
 
-/-- **`Op(a)*` is the formal adjoint of `Op(a)`**: `∫ ⟪Op(a) u, φ⟫ = ∫ ⟪u, Op(a)* φ⟫` for all test
-functions `u` and `φ`. -/
+/-- *$`\operatorname{Op}(a)^*` is the formal adjoint of $`\operatorname{Op}(a)`*:
+$`\int \langle \operatorname{Op}(a) u, \varphi \rangle = \int \langle u, \operatorname{Op}(a)^* \varphi \rangle`
+for all test functions {lean}`u` and {lean}`φ`. -/
 theorem integral_inner_quantizeTestFunctionCLM (ha : a.HasNearDiagonalKernel R)
     (u : 𝓓((⊤ : Opens (CoordinateSpace n)), V)) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), W)) :
     ∫ x, inner ℂ (quantizeTestFunctionCLM ha u x) (φ x) =
@@ -564,9 +598,11 @@ theorem integral_apply_quantizeTestFunctionCLM (ha : a.HasNearDiagonalKernel R)
   simp only [inner_conj_symm, TestFunction.rieszEquiv_symm_apply (V := W)] at hc
   simpa only [transposeTestFunctionCLM_apply, TestFunction.rieszEquiv_apply] using hc
 
-/-- **The formal adjoint under constant maps of the fibres.** If `Φ` acts on the coefficients by
-`T ↦ L ∘ T ∘ K`, so that `Op(a.map Φ) = L ∘ Op(a) ∘ K`, then
-`Op(a.map Φ)* φ = K† ∘ Op(a)* (L† ∘ φ)`. -/
+/-- *The formal adjoint under constant maps of the fibres.* If {lean}`Φ` acts on the coefficients by
+$`T \mapsto L \circ T \circ K`, so that
+$`\operatorname{Op}(\operatorname{map}(a, \Phi)) = L \circ \operatorname{Op}(a) \circ K`, then
+$`\operatorname{Op}(\operatorname{map}(a, \Phi))^* \varphi = K^\dagger \circ \operatorname{Op}(a)^* (L^\dagger \circ \varphi)`.
+-/
 theorem adjointTestFunctionCLM_map {V' W' : Type*} [NormedAddCommGroup V']
     [InnerProductSpace ℂ V'] [CompleteSpace V'] [NormedAddCommGroup W'] [InnerProductSpace ℂ W']
     [CompleteSpace W'] (ha : a.HasNearDiagonalKernel R) {Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')}
@@ -602,22 +638,26 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [Complet
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W] {a : Symbol n V W m}
 
-/-- **A properly supported operator on distributions.** For a symbol `a` with values in
-`V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, whose quantization
-has kernel supported within distance `R` of the diagonal, `Op(a)` acts on all `V`-valued
-distributions on `ℝⁿ` by transposition:
+/-- *A properly supported operator on distributions.* For a symbol {lean}`a` with values in
+{lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces {lean}`V` and {lean}`W`,
+whose quantization has kernel supported within distance {lean}`R` of the diagonal,
+$`\operatorname{Op}(a)` acts on all {lean}`V`-valued distributions on $`\mathbb{R}^n` by
+transposition:
 
-`⟪w, (Op(a) T) (φ)⟫ = ⟪Op(a)* (φ • w), T⟫`
+$`\langle w, (\operatorname{Op}(a) T) (\varphi) \rangle = \langle \operatorname{Op}(a)^* (\varphi \bullet w), T \rangle`
 
-for real test functions `φ` and vectors `w : W`, where `Op(a)*` is the formal adjoint
-`TauCeti.Symbol.adjointTestFunctionCLM` and the right side is the pairing
-`Distribution.innerPairing` of `T` with a `V`-valued test function
-(`TauCeti.Symbol.inner_quantizeDistribution_apply`). It is complex linear, and it extends `Op(a)`
-on test functions (`TauCeti.Symbol.quantizeDistribution_ofFun`). For a scalar symbol it is
-`(Op(a) T) (φ) = T (Op(a)ᵗ φ)`, with the transpose `Op(a)ᵗ φ = conj (Op(a)* φ)` of `Op(a)` for the
-bilinear pairing `∫ φ u` (`TauCeti.Symbol.quantizeDistribution_apply`). It is defined in an
-orthonormal basis `(wₖ)` of `W`: the `k`-th coordinate of `Op(a) T` is the distribution
-`φ ↦ ⟪Op(a)* (φ • wₖ), T⟫`. -/
+for real test functions $`\varphi` and vectors $`w : W`, where $`\operatorname{Op}(a)^*` is the
+formal adjoint {name}`TauCeti.Symbol.adjointTestFunctionCLM` and the right side is the pairing
+{name}`Distribution.innerPairing` of $`T` with a {lean}`V`-valued test function
+({forward}`TauCeti.Symbol.inner_quantizeDistribution_apply`). It is complex linear, and it extends
+$`\operatorname{Op}(a)` on test functions ({forward}`TauCeti.Symbol.quantizeDistribution_ofFun`).
+For a scalar symbol it is
+$`(\operatorname{Op}(a) T) (\varphi) = T (\operatorname{Op}(a)^t \varphi)`, with the transpose
+$`\operatorname{Op}(a)^t \varphi = \operatorname{conj}(\operatorname{Op}(a)^* \varphi)` of
+$`\operatorname{Op}(a)` for the bilinear pairing $`\int \varphi u`
+({forward}`TauCeti.Symbol.quantizeDistribution_apply`). It is defined in an orthonormal basis
+$`(w_k)` of {lean}`W`: the $`k`-th coordinate of $`\operatorname{Op}(a) T` is the distribution
+$`\varphi \mapsto \langle \operatorname{Op}(a)^* (\varphi \bullet w_k), T \rangle`. -/
 def quantizeDistribution (ha : a.HasNearDiagonalKernel R) :
     𝓓'((⊤ : Opens (CoordinateSpace n)), V) →L[ℂ] 𝓓'((⊤ : Opens (CoordinateSpace n)), W) :=
   ∑ k, Distribution.smulRightCLM (stdOrthonormalBasis ℂ W k) ∘L
@@ -625,8 +665,9 @@ def quantizeDistribution (ha : a.HasNearDiagonalKernel R) :
       TestFunction.postcompCLM (𝕜 := ℝ)
         (ContinuousLinearMap.toSpanSingleton ℝ (stdOrthonormalBasis ℂ W k)))
 
-/-- **`Op(a)` on distributions is the transpose of the formal adjoint**: the component of
-`Op(a) T (φ)` along `w` is the pairing of `T` with `Op(a)* (φ • w)`. -/
+/-- *$`\operatorname{Op}(a)` on distributions is the transpose of the formal adjoint*: the component
+of $`\operatorname{Op}(a) T (\varphi)` along {lean}`w` is the pairing of {lean}`T` with
+$`\operatorname{Op}(a)^* (\varphi \cdot w)`. -/
 @[simp]
 theorem inner_quantizeDistribution_apply (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ))
@@ -648,8 +689,8 @@ theorem inner_quantizeDistribution_apply (ha : a.HasNearDiagonalKernel R)
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   simp [b, inner_smul_right, inner_conj_symm, mul_comm]
 
-/-- `Op(a) T (φ)` in an orthonormal basis `(wₖ)` of `W`: its coordinates are the pairings of `T`
-with `Op(a)* (φ • wₖ)`. -/
+/-- $`\operatorname{Op}(a) T (\varphi)` in an orthonormal basis $`(w_k)` of {lean}`W`: its
+coordinates are the pairings of {lean}`T` with $`\operatorname{Op}(a)^* (\varphi \cdot w_k)`. -/
 theorem quantizeDistribution_apply_eq_sum {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι ℂ W)
     (ha : a.HasNearDiagonalKernel R) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V))
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) :
@@ -659,8 +700,9 @@ theorem quantizeDistribution_apply_eq_sum {ι : Type*} [Fintype ι] (b : Orthono
   conv_lhs => rw [← b.sum_repr' (quantizeDistribution ha T φ)]
   simp only [inner_quantizeDistribution_apply]
 
-/-- **`Op(a)` on distributions extends `Op(a)` on test functions**: on the distribution of a test
-function `u`, it is the distribution of `Op(a) u`. -/
+/-- *$`\operatorname{Op}(a)` on distributions extends $`\operatorname{Op}(a)` on test functions*: on
+the distribution of a test function {lean}`u`, it is the distribution of $`\operatorname{Op}(a) u`.
+-/
 @[simp]
 theorem quantizeDistribution_ofFun (ha : a.HasNearDiagonalKernel R)
     (u : 𝓓((⊤ : Opens (CoordinateSpace n)), V)) :
@@ -684,8 +726,8 @@ theorem quantizeDistribution_ofFun (ha : a.HasNearDiagonalKernel R)
   refine h.symm.trans (integral_congr_ae (.of_forall fun x ↦ ?_))
   simp [φw, ← Complex.coe_smul, inner_smul_left, inner_smul_right]
 
-/-- **Proper support on distributions.** `Op(a) T` is supported in the closed `R`-neighbourhood of
-the support of `T`. -/
+/-- *Proper support on distributions.* $`\operatorname{Op}(a) T` is supported in the closed
+{lean}`R`-neighbourhood of the support of {lean}`T`. -/
 theorem dsupport_quantizeDistribution_subset (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) :
     Distribution.dsupport (quantizeDistribution ha T) ⊆
@@ -709,9 +751,11 @@ theorem dsupport_quantizeDistribution_subset (ha : a.HasNearDiagonalKernel R)
       (subset_compl_iff_disjoint_right.1 hφ)).mono_left hψ
   simpa using (h.disjoint_dsupport hU).subset_compl_left
 
-/-- **Constant maps of the fibres on distributions.** If `Φ` acts on the coefficients by
-`T ↦ L ∘ T ∘ K`, then `Op(a.map Φ) T = L ∘ Op(a) (K ∘ T)` for every distribution `T`, where `L`
-and `K` act on the values (`Distribution.mapCLM`). -/
+/-- *Constant maps of the fibres on distributions.* If {lean}`Φ` acts on the coefficients by
+$`T \mapsto L \circ T \circ K`, then
+$`\operatorname{Op}(\operatorname{map}(a, \Phi)) T = L \circ \operatorname{Op}(a) (K \circ T)` for
+every distribution {lean}`T`, where {lean}`L` and {lean}`K` act on the values
+({name}`Distribution.mapCLM`). -/
 theorem quantizeDistribution_map {V' W' : Type*} [NormedAddCommGroup V'] [InnerProductSpace ℂ V']
     [CompleteSpace V'] [FiniteDimensional ℂ V'] [NormedAddCommGroup W'] [InnerProductSpace ℂ W']
     [CompleteSpace W'] [FiniteDimensional ℂ W'] (ha : a.HasNearDiagonalKernel R)
@@ -729,9 +773,10 @@ theorem quantizeDistribution_map {V' W' : Type*} [NormedAddCommGroup V'] [InnerP
   ext x
   simp
 
-/-- **Components of a matrix-valued operator on distributions.** For a functional `ℓ` on `W` and a
-basis `(e_j)` of `V` with dual basis `(c_j)`, the component `ℓ ∘ Op(a) T` is the sum over `j` of
-the scalar operators with symbols the entries `ℓ ∘ a ∘ e_j`, applied to the components `c_j ∘ T`.
+/-- *Components of a matrix-valued operator on distributions.* For a functional {lean}`ℓ` on
+{lean}`W` and a basis $`(e_j)` of {lean}`V` with dual basis $`(c_j)`, the component
+$`\mathcal{l} \circ \operatorname{Op}(a) T` is the sum over $`j` of the scalar operators with
+symbols the entries $`\mathcal{l} \circ a \circ e_j`, applied to the components $`c_j \circ T`.
 -/
 theorem mapCLM_quantizeDistribution_eq_sum (ha : a.HasNearDiagonalKernel R) {ι : Type*}
     [Fintype ι] (b : Module.Basis ι ℂ V) (ℓ : W →L[ℂ] ℂ)
@@ -752,11 +797,13 @@ section Scalar
 
 variable {a : Symbol n ℂ ℂ m} {m' m'' R' R'' : ℝ}
 
-/-- **The transpose of a properly supported operator** on complex test functions,
-`Op(a)ᵗ φ = conj (Op(a)* (conj φ))`. It is the transpose of `Op(a)` for the bilinear pairing
-`∫ φ u` (`TauCeti.Symbol.integral_mul_quantizeTestFunctionCLM`), and the only continuous function
-with this property (`TauCeti.Symbol.coe_scalarTransposeTestFunctionCLM_eq`). `Op(a)` acts on
-distributions by it (`TauCeti.Symbol.complexPairing_quantizeDistribution`). -/
+/-- *The transpose of a properly supported operator* on complex test functions,
+$`\operatorname{Op}(a)^t \varphi = \operatorname{conj}(\operatorname{Op}(a)^* (\operatorname{conj} \varphi))`.
+It is the transpose of $`\operatorname{Op}(a)` for the bilinear pairing $`\int \varphi u`
+({forward}`TauCeti.Symbol.integral_mul_quantizeTestFunctionCLM`), and the only continuous function
+with this property ({forward}`TauCeti.Symbol.coe_scalarTransposeTestFunctionCLM_eq`).
+$`\operatorname{Op}(a)` acts on distributions by it
+({forward}`TauCeti.Symbol.complexPairing_quantizeDistribution`). -/
 def scalarTransposeTestFunctionCLM (ha : a.HasNearDiagonalKernel R) :
     𝓓((⊤ : Opens (CoordinateSpace n)), ℂ) →L[ℂ] 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ) where
   toFun φ := TestFunction.postcompCLM (𝕜 := ℝ) Complex.conjCLE.toContinuousLinearMap
@@ -774,7 +821,9 @@ def scalarTransposeTestFunctionCLM (ha : a.HasNearDiagonalKernel R) :
   cont := (TestFunction.postcompCLM _).continuous.comp
     ((adjointTestFunctionCLM ha).continuous.comp (TestFunction.postcompCLM _).continuous)
 
-/-- The transpose is `Op(a)ᵗ φ = conj (Op(a)* (conj φ))`, as test functions. -/
+/-- The transpose is
+$`\operatorname{Op}(a)^t \varphi = \operatorname{conj}(\operatorname{Op}(a)^* (\operatorname{conj} \varphi))`,
+as test functions. -/
 theorem scalarTransposeTestFunctionCLM_def (ha : a.HasNearDiagonalKernel R)
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) :
     scalarTransposeTestFunctionCLM ha φ = TestFunction.postcompCLM (𝕜 := ℝ)
@@ -782,7 +831,9 @@ theorem scalarTransposeTestFunctionCLM_def (ha : a.HasNearDiagonalKernel R)
         (TestFunction.postcompCLM (𝕜 := ℝ) Complex.conjCLE.toContinuousLinearMap φ)) :=
   (rfl)
 
-/-- The values `Op(a)ᵗ φ (x) = conj (Op(a)* (conj φ) (x))` of the transpose. -/
+/-- The values
+$`\operatorname{Op}(a)^t \varphi (x) = \operatorname{conj}(\operatorname{Op}(a)^* (\operatorname{conj} \varphi) (x))`
+of the transpose. -/
 @[simp]
 theorem scalarTransposeTestFunctionCLM_apply (ha : a.HasNearDiagonalKernel R)
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) (x : CoordinateSpace n) :
@@ -790,8 +841,8 @@ theorem scalarTransposeTestFunctionCLM_apply (ha : a.HasNearDiagonalKernel R)
       (TestFunction.postcompCLM (𝕜 := ℝ) Complex.conjCLE.toContinuousLinearMap φ) x) := by
   simp [scalarTransposeTestFunctionCLM_def]
 
-/-- For a scalar symbol, `Op(a) T` pairs with a real test function `φ` as `T` with the transpose
-`conj (Op(a)* φ)`. -/
+/-- For a scalar symbol, $`\operatorname{Op}(a) T` pairs with a real test function {lean}`φ` as
+{lean}`T` with the transpose $`\operatorname{conj}(\operatorname{Op}(a)^* \varphi)`. -/
 @[simp]
 theorem quantizeDistribution_apply (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) :
@@ -806,9 +857,10 @@ theorem quantizeDistribution_apply (ha : a.HasNearDiagonalKernel R)
   rw [hφ, Distribution.innerPairing_eq_complexPairing] at h
   simpa [RCLike.inner_apply] using h
 
-/-- The complex-linear extension of `Op(a) T` pairs with a complex test function `ψ` as `T` with
-the transpose `Op(a)ᵗ ψ = conj (Op(a)* (conj ψ))`
-(`TauCeti.Symbol.scalarTransposeTestFunctionCLM`). -/
+/-- The complex-linear extension of $`\operatorname{Op}(a) T` pairs with a complex test function
+{lean}`ψ` as {lean}`T` with the transpose
+$`\operatorname{Op}(a)^t \psi = \operatorname{conj}(\operatorname{Op}(a)^* (\operatorname{conj} \psi))`
+({name}`TauCeti.Symbol.scalarTransposeTestFunctionCLM`). -/
 @[simp]
 theorem complexPairing_quantizeDistribution (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) (ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) :
@@ -836,8 +888,9 @@ theorem complexPairing_quantizeDistribution (ha : a.HasNearDiagonalKernel R)
   simp only [map_add, map_smul, Distribution.complexPairing_postcompCLM_ofRealCLM,
     quantizeDistribution_apply, smul_eq_mul]
 
-/-- `Op(a) T` pairs with a real test function `φ` as `T` with the transpose `Op(a)ᵗ φ`
-(`TauCeti.Symbol.scalarTransposeTestFunctionCLM`) of `φ` read as a complex test function. -/
+/-- $`\operatorname{Op}(a) T` pairs with a real test function {lean}`φ` as {lean}`T` with the
+transpose $`\operatorname{Op}(a)^t \varphi` ({name}`TauCeti.Symbol.scalarTransposeTestFunctionCLM`)
+of {lean}`φ` read as a complex test function. -/
 theorem quantizeDistribution_apply_eq_complexPairing (ha : a.HasNearDiagonalKernel R)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) :
     quantizeDistribution ha T φ =
@@ -845,7 +898,8 @@ theorem quantizeDistribution_apply_eq_complexPairing (ha : a.HasNearDiagonalKern
         Complex.ofRealCLM φ)) := by
   rw [← Distribution.complexPairing_postcompCLM_ofRealCLM, complexPairing_quantizeDistribution]
 
-/-- **The transpose identity on test functions.** `∫ φ · Op(a) u = ∫ Op(a)ᵗ φ · u`. -/
+/-- *The transpose identity on test functions.*
+$`\int \varphi \cdot \operatorname{Op}(a) u = \int \operatorname{Op}(a)^t \varphi \cdot u`. -/
 theorem integral_mul_quantizeTestFunctionCLM (ha : a.HasNearDiagonalKernel R)
     (u φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) :
     ∫ x, φ x * quantizeTestFunctionCLM ha u x =
@@ -858,8 +912,9 @@ theorem integral_mul_quantizeTestFunctionCLM (ha : a.HasNearDiagonalKernel R)
   simp only [complexPairing_quantizeDistribution, Distribution.complexPairing_ofFun (hloc _)] at h
   exact h.symm
 
-/-- **Uniqueness of the transpose.** A continuous function `f` with `∫ φ · Op(a) u = ∫ f u` for
-every test function `u` is the transpose `Op(a)ᵗ φ`. -/
+/-- *Uniqueness of the transpose.* A continuous function {lean}`f` with
+$`\int \varphi \cdot \operatorname{Op}(a) u = \int f u` for every test function $`u` is the
+transpose $`\operatorname{Op}(a)^t \varphi`. -/
 theorem coe_scalarTransposeTestFunctionCLM_eq (ha : a.HasNearDiagonalKernel R)
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) {f : CoordinateSpace n → ℂ} (hf : Continuous f)
     (h : ∀ u : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ),
@@ -877,7 +932,7 @@ theorem coe_scalarTransposeTestFunctionCLM_eq (ha : a.HasNearDiagonalKernel R)
   have h' := (integral_mul_quantizeTestFunctionCLM ha u φ).symm.trans (h u)
   simpa [hu, Complex.real_smul, mul_comm] using h'
 
-/-- `Op(a)` on distributions only depends on the coefficient of `a`. -/
+/-- $`\operatorname{Op}(a)` on distributions only depends on the coefficient of {lean}`a`. -/
 theorem quantizeDistribution_congr {b : Symbol n ℂ ℂ m'} (ha : a.HasNearDiagonalKernel R)
     (hb : b.HasNearDiagonalKernel R') (h : a.coefficient = b.coefficient) :
     quantizeDistribution ha = quantizeDistribution hb := by
@@ -886,8 +941,8 @@ theorem quantizeDistribution_congr {b : Symbol n ℂ ℂ m'} (ha : a.HasNearDiag
   congr 2
   exact TestFunction.ext fun x ↦ by simp [h]
 
-/-- **A kernel supported within a nonpositive distance of the diagonal is zero**, also on
-distributions: the operator `Op(a)` then vanishes on every test function. -/
+/-- *A kernel supported within a nonpositive distance of the diagonal is zero*, also on
+distributions: the operator $`\operatorname{Op}(a)` then vanishes on every test function. -/
 theorem HasNearDiagonalKernel.quantizeDistribution_eq_zero (ha : a.HasNearDiagonalKernel R)
     (hR : R ≤ 0) : quantizeDistribution ha = 0 := by
   have h0 (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) : scalarTransposeTestFunctionCLM ha φ = 0 :=
@@ -901,8 +956,9 @@ theorem HasNearDiagonalKernel.quantizeDistribution_eq_zero (ha : a.HasNearDiagon
   rw [quantizeDistribution_apply_eq_complexPairing, h0]
   simp
 
-/-- **Composition on distributions.** If `Op(c) = Op(a) ∘ Op(b)` on test functions, then
-`Op(c) = Op(a) ∘ Op(b)` on distributions. -/
+/-- *Composition on distributions.* If
+$`\operatorname{Op}(c) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` on test functions, then
+$`\operatorname{Op}(c) = \operatorname{Op}(a) \circ \operatorname{Op}(b)` on distributions. -/
 theorem quantizeDistribution_comp {b : Symbol n ℂ ℂ m'} {c : Symbol n ℂ ℂ m''}
     (ha : a.HasNearDiagonalKernel R) (hb : b.HasNearDiagonalKernel R')
     (hc : c.HasNearDiagonalKernel R'')

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Group.UniformContinuity
 public import Mathlib.Analysis.Normed.Ring.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Changing endpoints in weighted quadratic sums
 
@@ -23,7 +25,7 @@ along almost surely convergent subsequences. No adaptation of the weight is used
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.3.
 -/
 

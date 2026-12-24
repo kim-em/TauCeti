@@ -8,74 +8,83 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Remainder
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev.Smoothing
 import TauCeti.Analysis.Normed.Group.ScaleBootstrap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognising classical operators between bundles from remainders gaining Sobolev orders
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres. Read the Sobolev spaces `H^s(M; E)` and `H^s(M; F)` through
-finitely many charts, trivializations, cutoffs and bases (`TauCeti.sectionChartReading`), those of
-`F` (and, for the second result below, those of `E`) forming partitions: the chart cutoffs read on
-`M` add up to `1`, which forces `M` to be compact, and the frame cutoffs equal `1` over them. An
-operator `Γ(E) → Γ(F)` that gains every Sobolev order, from `H^{-s}(M; E)` to `H^s(M; F)` for every
-`s`, has order `-∞`
-(`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_norm_sectionChartReading_le`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres. Read the Sobolev spaces $`H^s(M; E)` and $`H^s(M; F)`
+through finitely many charts, trivializations, cutoffs and bases
+({name}`TauCeti.sectionChartReading`), those of $`F` (and, for the second result below, those of
+$`E`) forming partitions: the chart cutoffs read on $`M` add up to $`1`, which forces $`M` to be
+compact, and the frame cutoffs equal $`1` over them. An operator $`\Gamma(E) \to \Gamma(F)` that
+gains every Sobolev order, from $`H^{-s}(M; E)` to $`H^s(M; F)` for every $`s`, has order $`-\infty`
+({name}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_norm_sectionChartReading_le`).
 Constructions such as Seeley's description of the powers of an elliptic operator on a bundle only
-give remainders gaining every order from **one fixed** Sobolev space `H^{s₀}(M; E)`. This file
-shows how to recognise such operators as pseudodifferential. It is the bundle form of
-`TauCeti.mem_classicalPseudodifferentialOperators_of_comp_comp_eq` for functions; the first result
-is deduced from the scalar one, and the second follows the scalar proof of
-`TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Remainder`, through the norm estimates of
-`TauCeti.Analysis.Normed.Group.ScaleBootstrap` that both proofs share.
+give remainders gaining every order from *one fixed* Sobolev space $`H^{s_0}(M; E)`. This file shows
+how to recognise such operators as pseudodifferential. It is the bundle form of
+{name}`TauCeti.mem_classicalPseudodifferentialOperators_of_comp_comp_eq` for functions; the first
+result is deduced from the scalar one, and the second follows the scalar proof of
+{module}`TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.Remainder`, through the norm estimates
+of {module}`TauCeti.Analysis.Normed.Group.ScaleBootstrap` that both proofs share.
 
-* **Classical remainders.** A classical pseudodifferential operator `R : Γ(E) → Γ(F)` of order `m`
-  which maps `H^{s₀}(M; E)` into every `H^s(M; F)` has order `-∞`
-  (`mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le`,
-  in the namespace `TauCeti`). Its matrix entries `f ↦ χ₀ ℓ(t'₀ (R (f ψ₀ t₀⁻¹ v)))` in cut-off
-  frames are scalar classical operators of order `m` which inherit these estimates
-  (`TauCeti.exists_norm_chartReading_sectionEntry_apply_le`), so they have order `-∞` by the scalar
-  theorem `TauCeti.mem_smoothingPseudodifferentialOperators_of_mem_of_forall_norm_chartReading_le`,
-  and so does `R` (`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_sectionEntry`).
-  Only the data of `F` need to form a partition here.
-* **Remainders of operators commuting with an elliptic operator.** Let `T : Γ(E) → Γ(F)` be a
-  linear map and `Q : Γ(E) → Γ(F)` a classical operator of order `m` such that `T - Q` maps
-  `H^{s₀}(M; E)` into every `H^s(M; F)`. If `T = L T G` for classical operators `L : Γ(F) → Γ(F)`
-  and `G : Γ(E) → Γ(E)` of orders `d` and `-d`, `d > 0`, for instance an invertible elliptic
-  operator `L` on `F = E` commuting with `T` and its inverse `G`, then `T - Q` has order `-∞`
-  (`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`), so `T` is a
-  classical pseudodifferential operator of order `m`
-  (`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_comp_comp_eq`). Indeed, with
-  `R = T - Q`,
+* *Classical remainders.* A classical pseudodifferential operator $`R : \Gamma(E) \to \Gamma(F)` of
+  order $`m` which maps $`H^{s_0}(M; E)` into every $`H^s(M; F)` has order $`-\infty`
+  ({forward (full := TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le)}`mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le`,
+  in the namespace TauCeti). Its matrix entries
+  $`f \mapsto \chi_0 \ell(t'_0(R(f \psi_0 t_0^{-1} v)))` in cut-off frames are scalar classical
+  operators of order $`m` which inherit these estimates
+  ({name}`TauCeti.exists_norm_chartReading_sectionEntry_apply_le`), so they have order $`-\infty` by
+  the scalar theorem
+  {name}`TauCeti.mem_smoothingPseudodifferentialOperators_of_mem_of_forall_norm_chartReading_le`,
+  and so does $`R`
+  ({name}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_iff_sectionEntry`). Only the data
+  of $`F` need to form a partition here.
+* *Remainders of operators commuting with an elliptic operator.* Let $`T : \Gamma(E) \to \Gamma(F)`
+  be a linear map and $`Q : \Gamma(E) \to \Gamma(F)` a classical operator of order $`m` such that
+  $`T - Q` maps $`H^{s_0}(M; E)` into every $`H^s(M; F)`. If $`T = L T G` for classical operators
+  $`L : \Gamma(F) \to \Gamma(F)` and $`G : \Gamma(E) \to \Gamma(E)` of orders $`d` and $`-d`,
+  $`d > 0`, for instance an invertible elliptic operator $`L` on $`F = E` commuting with $`T` and
+  its inverse $`G`, then $`T - Q` has order $`-\infty`
+  ({forward}`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`), so $`T`
+  is a classical pseudodifferential operator of order $`m`
+  ({forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_comp_comp_eq`). Indeed, with
+  $`R = T - Q`,
 
-  `R = L R G + (L Q G - Q)`.
+  $`R = L R G + (L Q G - Q)`.
 
-  The classical operator `L Q G - Q` of order `m` is `R - L R G`, which maps `H^{s₀}(M; E)` into
-  every `H^s(M; F)`, so it has order `-∞` by the first item. Since `G` gains `d` orders and `L`
-  loses them, if `R` maps `H^{s₀ - k d}(M; E)` into every `H^s(M; F)`, then so does `L R G` from
-  `H^{s₀ - (k + 1) d}(M; E)`, and hence so does `R`. By induction `R` gains every order
-  (`TauCeti.forall_exists_norm_le_of_eq_comp_comp_add`).
+  The classical operator $`L Q G - Q` of order $`m` is $`R - L R G`, which maps $`H^{s_0}(M; E)`
+  into every $`H^s(M; F)`, so it has order $`-\infty` by the first item. Since $`G` gains $`d`
+  orders and $`L` loses them, if $`R` maps $`H^{s_0 - k d}(M; E)` into every $`H^s(M; F)`, then so
+  does $`L R G` from $`H^{s_0 - (k + 1) d}(M; E)`, and hence so does $`R`. By induction $`R` gains
+  every order ({name}`TauCeti.forall_exists_norm_le_of_eq_comp_comp_add`).
 
-The second item applies to the spectral powers `A^σ` of an operator `P` of Laplace type on a
-bundle, with `L = P` and `G` its Green operator, a classical operator of order `-2`
-(`mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator` in the namespace
-`TauCeti.IsSectionClassicalElliptic`): the powers commute with `P` and `G`, and Seeley's
-construction describes them as chart quantizations of symbols modulo remainders that are only
-controlled from the fixed space `L²(E, μ)`
-(`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
+The second item applies to the spectral powers $`A^{\sigma}` of an operator $`P` of Laplace type on
+a bundle, with $`L = P` and $`G` its Green operator, a classical operator of order $`-2`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Green")}`TauCeti.IsSectionClassicalElliptic.mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator`
+in the namespace
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol")}`TauCeti.IsSectionClassicalElliptic`):
+the powers commute with $`P` and $`G`, and Seeley's construction describes them as chart
+quantizations of symbols modulo remainders that are only controlled from the fixed space
+$`L^2(E, \mu)`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.NegativePower")}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
 
 ## Main results
 
-* `mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le`
-  (in the namespace `TauCeti`): a classical operator between bundles gaining every order from one
-  Sobolev space has order `-∞`.
-* `TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`,
-  `TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_comp_comp_eq`: an operator
-  `T = L T G` which agrees with a classical operator `Q` modulo a remainder gaining every order
-  from one Sobolev space is `Q` modulo an operator of order `-∞`, hence classical.
+* {forward (full := TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le)}`mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le`
+  (in the namespace TauCeti): a classical operator between bundles gaining every order from one
+  Sobolev space has order $`-\infty`.
+* {forward}`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq`,
+  {forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_comp_comp_eq`: an operator
+  $`T = L T G` which agrees with a classical operator $`Q` modulo a remainder gaining every order
+  from one Sobolev space is $`Q` modulo an operator of order $`-\infty`, hence classical.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §11 (the complex powers of an elliptic operator are classical).
 -/
 
@@ -108,14 +117,14 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ W}
 
-/-- **Classical operators between bundles gaining every order from one Sobolev space have order
-`-∞`.** Let the chart and frame data `(e'ⱼ, φⱼ, t'ⱼ, χⱼ, b')` defining the Sobolev norms of `F`
-form a partition: the chart cutoffs `φⱼ` read on `M` add up to `1`, and the frame cutoffs `χⱼ`
-equal `1` over them. Let `R : Γ(E) → Γ(F)` be a classical pseudodifferential operator of order `m`,
-and `s₀` a real number such that for every real `s` there is a constant `C` with
-`‖R u‖_{H^s(M; F)} ≤ C ‖u‖_{H^{s₀}(M; E)}` in the chart readings for every smooth section `u`,
-where the Sobolev norms of `E` are those of any finite chart and frame data. Then `R` has order
-`-∞`. -/
+/-- *Classical operators between bundles gaining every order from one Sobolev space have order
+$`-\infty`.* Let the chart and frame data $`(e'_j, \varphi_j, t'_j, \chi_j, b')` defining the
+Sobolev norms of {lean}`F` form a partition: the chart cutoffs $`\varphi_j` read on {lean}`M` add up
+to $`1`, and the frame cutoffs $`\chi_j` equal $`1` over them. Let $`R : \Gamma(E) \to \Gamma(F)` be
+a classical pseudodifferential operator of order {lean}`m`, and {lean}`s₀` a real number such that
+for every real $`s` there is a constant $`C` with $`\|R u\|_{H^s(M; F)} \le C \|u\|_{H^{s_0}(M; E)}`
+in the chart readings for every smooth section $`u`, where the Sobolev norms of {lean}`E` are those
+of any finite chart and frame data. Then {lean}`R` has order $`-\infty`. -/
 theorem mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le
     (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
     (hχφ : ∀ j, ∀ y ∈ tsupport (φ j), χ j ((e' j).symm y) = 1)
@@ -133,13 +142,14 @@ theorem mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_se
         fun s ↦
           exists_norm_chartReading_sectionEntry_apply_le hφ hχφ (h s) t₀ ψ₀ hψ₀ v t'₀ χ₀ hχ₀ ℓ⟩
 
-/-- **Operators between bundles commuting with an elliptic operator.** Let the chart and frame data
-of `E` and of `F` form partitions: their chart cutoffs read on `M` add up to `1`, and their frame
-cutoffs equal `1` over them. Let `T : Γ(E) → Γ(F)` be a linear map and `Q : Γ(E) → Γ(F)` a
-classical pseudodifferential operator of order `m`, such that `T - Q` maps `H^{s₀}(M; E)` into
-every `H^s(M; F)` for some real `s₀`. If `T = L T G` for classical pseudodifferential operators
-`L : Γ(F) → Γ(F)` and `G : Γ(E) → Γ(E)` of orders `d` and `-d`, with `d > 0`, then `T - Q` has
-order `-∞`. -/
+/-- *Operators between bundles commuting with an elliptic operator.* Let the chart and frame data of
+{lean}`E` and of {lean}`F` form partitions: their chart cutoffs read on {lean}`M` add up to $`1`,
+and their frame cutoffs equal $`1` over them. Let $`T : \Gamma(E) \to \Gamma(F)` be a linear map and
+$`Q : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order {lean}`m`, such that
+$`T - Q` maps $`H^{s_0}(M; E)` into every $`H^s(M; F)` for some real {lean}`s₀`. If $`T = L T G` for
+classical pseudodifferential operators $`L : \Gamma(F) \to \Gamma(F)` and
+$`G : \Gamma(E) \to \Gamma(E)` of orders {lean}`d` and $`-d`, with $`d > 0`, then $`T - Q` has order
+$`-\infty`. -/
 theorem sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
@@ -200,13 +210,14 @@ theorem sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_comp_eq
           (r - s) hR') hψ hρψ (by linarith))
       hd hsplit_apply h (-s) s
 
-/-- **Operators between bundles commuting with an elliptic operator are classical.** Let the chart
-and frame data of `E` and of `F` form partitions: their chart cutoffs read on `M` add up to `1`,
-and their frame cutoffs equal `1` over them. Let `T : Γ(E) → Γ(F)` be a linear map and
-`Q : Γ(E) → Γ(F)` a classical pseudodifferential operator of order `m`, such that `T - Q` maps
-`H^{s₀}(M; E)` into every `H^s(M; F)` for some real `s₀`. If `T = L T G` for classical
-pseudodifferential operators `L : Γ(F) → Γ(F)` and `G : Γ(E) → Γ(E)` of orders `d` and `-d`, with
-`d > 0`, then `T` is a classical pseudodifferential operator of order `m`. -/
+/-- *Operators between bundles commuting with an elliptic operator are classical.* Let the chart and
+frame data of {lean}`E` and of {lean}`F` form partitions: their chart cutoffs read on {lean}`M` add
+up to $`1`, and their frame cutoffs equal $`1` over them. Let $`T : \Gamma(E) \to \Gamma(F)` be a
+linear map and $`Q : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order
+{lean}`m`, such that $`T - Q` maps $`H^{s_0}(M; E)` into every $`H^s(M; F)` for some real
+{lean}`s₀`. If $`T = L T G` for classical pseudodifferential operators
+$`L : \Gamma(F) \to \Gamma(F)` and $`G : \Gamma(E) \to \Gamma(E)` of orders {lean}`d` and $`-d`,
+with $`d > 0`, then {lean}`T` is a classical pseudodifferential operator of order {lean}`m`. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_of_comp_comp_eq
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)

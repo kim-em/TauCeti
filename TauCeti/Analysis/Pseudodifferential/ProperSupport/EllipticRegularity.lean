@@ -17,135 +17,159 @@ import TauCeti.Analysis.Pseudodifferential.EllipticRegularity.Basic
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic regularity of properly supported pseudodifferential operators on distributions
 
-Let `a` be a scalar symbol of order `m` on `ℝⁿ` whose quantization has kernel supported within
-distance `R` of the diagonal (`TauCeti.Symbol.HasNearDiagonalKernel a R`), so that `Op(a)` acts on
-all distributions `T ∈ 𝓓'(ℝⁿ)` by transposition (`TauCeti.Symbol.quantizeDistribution`). This
-file proves **local elliptic regularity** for such operators, for arbitrary distributions and with
-no a priori Sobolev regularity:
+Let $`a` be a scalar symbol of order $`m` on $`\mathbb{R}^n` whose quantization has kernel supported
+within distance $`R` of the diagonal ({name}`TauCeti.Symbol.HasNearDiagonalKernel` of $`a` and
+$`R`), so that $`\operatorname{Op}(a)` acts on all distributions $`T \in \mathcal{D}'(\mathbb{R}^n)`
+by transposition ({name}`TauCeti.Symbol.quantizeDistribution`). This file proves *local elliptic
+regularity* for such operators, for arbitrary distributions and with no a priori Sobolev regularity:
 
-`Op(a) T ∈ H^s` near `x` ⟹ `T ∈ H^(s + m)` near `x`
+$`\operatorname{Op}(a) T \in H^s` near $`x` ⟹ $`T \in H^{s + m}` near $`x`
 
-whenever `a` has a formal left parametrix, `1 ∼ ∑ₖ sharpTerm b a k`
-(`Distribution.IsLocallySobolevAt.of_quantizeDistribution`). Every symbol elliptic above some
-radius has one (`TauCeti.Symbol.IsEllipticAbove.isLocallySobolevAt_of_quantizeDistribution`), and
-so does every elliptic classical symbol
-(`TauCeti.ClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution`). Consequently
-`Op(a)` cannot remove singularities: `Op(a) T` is singular wherever `T` is. The `H^(s + m)`
-singular support of `T` lies in the `H^s` singular support of `Op(a) T`, and the singular support
-of `T` lies in that of `Op(a) T`. In particular every distributional solution of `Op(a) T = 0`, or
-more generally of `Op(a) T = f` with `f` smooth, has empty singular support
-(`Distribution.singularSupport_zero`, `Distribution.singularSupport_ofFun_eq_empty`): it is smooth
-near every point.
+whenever $`a` has a formal left parametrix, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`
+({forward}`Distribution.IsLocallySobolevAt.of_quantizeDistribution`). Every symbol elliptic above
+some radius has one
+({forward}`TauCeti.Symbol.IsEllipticAbove.isLocallySobolevAt_of_quantizeDistribution`), and so does
+every elliptic classical symbol
+({forward}`TauCeti.ClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution`).
+Consequently $`\operatorname{Op}(a)` cannot remove singularities: $`\operatorname{Op}(a) T` is
+singular wherever $`T` is. The $`H^{s + m}` singular support of $`T` lies in the $`H^s` singular
+support of $`\operatorname{Op}(a) T`, and the singular support of $`T` lies in that of
+$`\operatorname{Op}(a) T`. In particular every distributional solution of
+$`\operatorname{Op}(a) T = 0`, or more generally of $`\operatorname{Op}(a) T = f` with $`f` smooth,
+has empty singular support ({name}`Distribution.singularSupport_zero`,
+{name}`Distribution.singularSupport_ofFun_eq_empty`): it is smooth near every point.
 
-Conversely, `Op(a)` maps `H^(s + m)_loc` to `H^s_loc`: if `T` is `H^(s + m)` near every point of
-the closed `R`-neighbourhood of the support of a test function `ψ`, then `ψ Op(a) T ∈ H^s`
-(`Distribution.memSobolev_cutoffTempered_quantizeDistribution`).
+Conversely, $`\operatorname{Op}(a)` maps $`H^{s + m}_{\mathrm{loc}}` to $`H^s_{\mathrm{loc}}`: if
+$`T` is $`H^{s + m}` near every point of the closed $`R`-neighbourhood of the support of a test
+function $`\psi`, then $`\psi \operatorname{Op}(a) T \in H^s`
+({forward}`Distribution.memSobolev_cutoffTempered_quantizeDistribution`).
 
-Elliptic regularity holds for **systems** as well. For a symbol `a` with values in `V →L[ℂ] W`,
-with `V` and `W` finite-dimensional complex inner product spaces, and a matrix-valued formal left
-parametrix, every `V`-valued distribution `T` is `H^(s + m)` wherever `Op(a) T` is `H^s`, in the
-sense of the `H^s` singular supports of vector-valued distributions
-(`vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution`).
-Likewise the singular support of a `V`-valued `T` lies in that of `Op(a) T`
-(`Distribution.singularSupport_subset_singularSupport_quantizeDistribution`), so every solution of
-an elliptic system `Op(a) T = f` is smooth wherever `f` is. In a local frame, an operator between
-vector bundles has such a symbol and acts on such distributions, so this is
-`Pu ∈ H^s_loc ⟹ u ∈ H^(s + m)_loc` for bundle-valued `u` in a chart. The scalar regularity and
-singular-support statements above are its case `V = W = ℂ`.
+Elliptic regularity holds for *systems* as well. For a symbol $`a` with values in continuous
+$`\mathbb{C}`-linear maps from $`V` to $`W`, with $`V` and $`W` finite-dimensional complex inner
+product spaces, and a matrix-valued formal left parametrix, every $`V`-valued distribution $`T` is
+$`H^{s + m}` wherever $`\operatorname{Op}(a) T` is $`H^s`, in the sense of the $`H^s` singular
+supports of vector-valued distributions
+({forward}`Distribution.vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution`).
+Likewise the singular support of a $`V`-valued $`T` lies in that of $`\operatorname{Op}(a) T`
+({forward}`Distribution.singularSupport_subset_singularSupport_quantizeDistribution`), so every
+solution of an elliptic system $`\operatorname{Op}(a) T = f` is smooth wherever $`f` is. In a local
+frame, an operator between vector bundles has such a symbol and acts on such distributions, so this
+is $`Pu \in H^s_{\mathrm{loc}} \implies u \in H^{s + m}_{\mathrm{loc}}` for bundle-valued $`u` in a
+chart. The scalar regularity and singular-support statements above are its case
+$`V = W = \mathbb{C}`.
 
-**Operators elliptic on an open set.** A formal left parametrix on all of `ℝⁿ` is more than an
-operator on a manifold provides: read in a chart through a cut-off extension `ψ a` of its symbol,
-it is only elliptic where `ψ = 1`. The same conclusions hold at every point near which some symbol
-`e` of order `-m` is a left inverse of `a(y, ξ)` at large frequencies, with nothing assumed of `a`
-elsewhere (`Distribution.IsLocallySobolevAt.of_quantizeDistribution_of_eventually_comp_eq_id`, and
+*Operators elliptic on an open set.* A formal left parametrix on all of $`\mathbb{R}^n` is more than
+an operator on a manifold provides: read in a chart through a cut-off extension $`\psi a` of its
+symbol, it is only elliptic where $`\psi = 1`. The same conclusions hold at every point near which
+some symbol $`e` of order $`-m` is a left inverse of $`a(y, \xi)` at large frequencies, with nothing
+assumed of $`a` elsewhere
+({forward}`Distribution.IsLocallySobolevAt.of_quantizeDistribution_of_eventually_comp_eq_id`, and
 for systems the statements
-`vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution` and
-`singularSupport_inter_subset_singularSupport_quantizeDistribution` in the namespace
-`Distribution`). In particular, let `a` be an elliptic classical symbol on an open set `U`
-(`TauCeti.LocalClassicalSymbol`), and let `p` agree with `a` at the positions of an open set
-`O ⊆ U`. Then `Op(p) T ∈ H^s` near `x ∈ O` implies `T ∈ H^(s + m)` near `x`, for scalar and for
-vector-valued `T`. These are the statements
-`isLocallySobolevAt_of_quantizeDistribution`,
-`vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution` and
-`singularSupport_inter_subset_singularSupport_quantizeDistribution` in the namespace
-`TauCeti.LocalClassicalSymbol.IsElliptic`, and this is `Pu ∈ H^s_loc ⟹ u ∈ H^(s + m)_loc` for an
-elliptic operator read in a chart.
+{name (full := Distribution.vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution)}`vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution`
+and
+{name (full := Distribution.singularSupport_inter_subset_singularSupport_quantizeDistribution)}`singularSupport_inter_subset_singularSupport_quantizeDistribution`
+in the namespace {name}`Distribution`). In particular, let $`a` be an elliptic classical symbol on
+an open set $`U` ({name}`TauCeti.LocalClassicalSymbol`), and let $`p` agree with $`a` at the
+positions of an open set $`O \subseteq U`. Then $`\operatorname{Op}(p) T \in H^s` near $`x \in O`
+implies $`T \in H^{s + m}` near $`x`, for scalar and for vector-valued $`T`. These are the
+statements
+{forward_lean (ns := TauCeti.Symbol.IsEllipticAbove)}`isLocallySobolevAt_of_quantizeDistribution`,
+{name (full := Distribution.vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution)}`vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution`
+and
+{name (full := Distribution.singularSupport_inter_subset_singularSupport_quantizeDistribution)}`singularSupport_inter_subset_singularSupport_quantizeDistribution`
+in the namespace {name}`TauCeti.LocalClassicalSymbol.IsElliptic`, and this is
+$`Pu \in H^s_{\mathrm{loc}} \implies u \in H^{s + m}_{\mathrm{loc}}` for an elliptic operator read
+in a chart.
 
 ## The argument
 
-Both directions reduce to the Bessel-potential spaces through one identity. Let `ψ` be a test
-function, let `p(x, ξ) = ψ(x) a(x, ξ)` (`TauCeti.Symbol.smulLeft`), a symbol with compact
-spatial support, and let `χ` be a test function equal to one on the closed `R`-neighbourhood of the
-support of `ψ`. Then
+Both directions reduce to the Bessel-potential spaces through one identity. Let $`\psi` be a test
+function, let $`p(x, \xi) = \psi(x) a(x, \xi)` ({name}`TauCeti.Symbol.smulLeft`), a symbol with
+compact spatial support, and let $`\chi` be a test function equal to one on the closed
+$`R`-neighbourhood of the support of $`\psi`. Then
 
-`Op(p) (χ T) = ψ Op(a) T`
+$`\operatorname{Op}(p) (\chi T) = \psi \operatorname{Op}(a) T`
 
-as tempered distributions (`TauCeti.Symbol.quantizeTempered_cutoffTempered`). Indeed the transpose
-of `Op(p) = ψ Op(a)` sends a Schwartz function `f` to the transpose `Op(a)ᵗ (ψ f)` of the properly
-supported operator, and this test function is supported in the `R`-neighbourhood of the support of
-`ψ`, where `χ = 1`.
+as tempered distributions ({forward}`TauCeti.Symbol.quantizeTempered_cutoffTempered`). Indeed the
+transpose of $`\operatorname{Op}(p) = \psi \operatorname{Op}(a)` sends a Schwartz function $`f` to
+the transpose $`\operatorname{Op}(a)^t (\psi f)` of the properly supported operator, and this test
+function is supported in the $`R`-neighbourhood of the support of $`\psi`, where $`\chi = 1`.
 
-Every cut-off distribution `χ T` lies in some `H^r`
-(`Distribution.exists_memSobolev_cutoffTempered`). So if `Op(a) T` is `H^s` near `x`, choosing
-`ψ = 1` near the support of a cutoff `φ` at `x` shows that `u = χ T ∈ H^r` has
-`Op(p) u ∈ H^s`, and interior elliptic regularity on `H^r`
-(`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev`) gives
-`φ T = φ u ∈ H^(s + m)`.
+Every cut-off distribution $`\chi T` lies in some $`H^r`
+({name}`Distribution.exists_memSobolev_cutoffTempered`). So if $`\operatorname{Op}(a) T` is $`H^s`
+near $`x`, choosing $`\psi = 1` near the support of a cutoff $`\varphi` at $`x` shows that
+$`u = \chi T \in H^r` has $`\operatorname{Op}(p) u \in H^s`, and interior elliptic regularity on
+$`H^r` ({name}`TauCeti.Symbol.memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev`) gives
+$`\varphi T = \varphi u \in H^{s + m}`.
 
-For systems the same argument runs on coordinates. In a basis `(e_j)` of `V` with dual basis
-`(c_j)`, some `u ∈ H^r(ℝⁿ; V)` has the cut-off components `χ (c_j ∘ T)` as coordinates. The
-component of `Op(ψ a) u` along a functional `ℓ` on `W` is a sum of scalar quantizations of the
-entries `ℓ ∘ ψ a ∘ e_j` (`TauCeti.Symbol.postcomp_comp_quantizeSobolev`), and on distributions
-`ℓ ∘ Op(a) T` is the same sum of the scalar operators `Op(ℓ ∘ a ∘ e_j)` applied to the components
-`c_j ∘ T` (`TauCeti.Symbol.mapCLM_quantizeDistribution_eq_sum`). So the scalar identity above shows
-that each component of `Op(ψ a) u` is `ψ (ℓ ∘ Op(a) T)`, which places `Op(ψ a) u` in `H^s`. The
-matrix-valued interior regularity on `H^r` then gives `φ u ∈ H^(s + m)`, whose coordinates are
-`φ (c_j ∘ T)`.
+For systems the same argument runs on coordinates. In a basis $`(e_j)` of $`V` with dual basis
+$`(c_j)`, some $`u \in H^r(\mathbb{R}^n; V)` has the cut-off components $`\chi (c_j \circ T)` as
+coordinates. The component of $`\operatorname{Op}(\psi a) u` along a functional $`\mathcal{l}` on
+$`W` is a sum of scalar quantizations of the entries $`\mathcal{l} \circ \psi a \circ e_j`
+({name}`TauCeti.Symbol.postcomp_comp_quantizeSobolev`), and on distributions
+$`\mathcal{l} \circ \operatorname{Op}(a) T` is the same sum of the scalar operators
+$`\operatorname{Op}(\mathcal{l} \circ a \circ e_j)` applied to the components $`c_j \circ T`
+({name}`TauCeti.Symbol.mapCLM_quantizeDistribution_eq_sum`). So the scalar identity above shows that
+each component of $`\operatorname{Op}(\psi a) u` is
+$`\psi (\mathcal{l} \circ \operatorname{Op}(a) T)`, which places $`\operatorname{Op}(\psi a) u` in
+$`H^s`. The matrix-valued interior regularity on $`H^r` then gives $`\varphi u \in H^{s + m}`, whose
+coordinates are $`\varphi (c_j \circ T)`.
 
 ## Main results
 
-* `TauCeti.Symbol.quantizeTempered_cutoffTempered`: `Op(ψ a) (χ T) = ψ Op(a) T`.
-* `TauCeti.Symbol.exists_cutoffs_of_mem_nhds`: the nested cutoffs `φ`, `ψ` and `χ` at a point,
-  for a symbol with values in any `V →L[ℂ] W`, built on
-  `TauCeti.Symbol.exists_schwartz_eq_and_coefficient_smulLeft_eq`: `ψ a = a` near the support of
-  `φ` when `ψ = 1` there.
-* `TauCeti.Symbol.toDistr_postcomp_quantizeSobolev_smulLeft`: for a matrix-valued `a` and
-  `u ∈ H^r(ℝⁿ; V)` with the cut-off coordinates `χ (c_j ∘ T)`, the component of `Op(ψ a) u` along
-  `ℓ` is `ψ (ℓ ∘ Op(a) T)`. The same holds on `H^{r,p}`, `1 < p < ∞`
-  (`TauCeti.Symbol.toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft`), and the
-  coordinates of `φ u` are then `φ (c_j ∘ T)` (`TauCeti.Symbol.postcomp_smulLeftCLM_toDistr`).
-* `TauCeti.Symbol.HasNearDiagonalKernel.exists_cutoffs_of_mem_nhds`: the same cutoffs, reducing
-  local elliptic regularity of a scalar operator to interior regularity on any regularity scale.
-* `Distribution.exists_eventually_eq_one_and_forall_cutoffTempered_of_quantizeDistribution`: the
-  same reduction for a matrix-valued `a`, on coordinates, on any regularity scale.
-* `Distribution.memSobolev_cutoffTempered_quantizeDistribution`: properly supported operators of
-  order `m` map `H^(s + m)_loc` to `H^s_loc`.
-* `vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution`:
-  **local elliptic regularity for systems**, in the namespace `Distribution`, with its corollaries
-  of the same name in `TauCeti.Symbol.IsEllipticAbove` and `TauCeti.ClassicalSymbol.IsElliptic`.
-* `Distribution.IsLocallySobolevAt.of_quantizeDistribution`: **local elliptic regularity**.
-* `Distribution.sobolevSingularSupport_subset_sobolevSingularSupport_quantizeDistribution` and
-  `Distribution.singularSupport_subset_singularSupport_quantizeDistribution`: elliptic operators
-  do not shrink singular supports, the latter also for matrix-valued symbols acting on vector-valued
-  distributions.
-* `Distribution.IsLocallySobolevAt.of_quantizeDistribution_of_eventually_comp_eq_id`, with the
-  versions for systems of the names
-  `vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution`
-  and `singularSupport_inter_subset_singularSupport_quantizeDistribution` in `Distribution`:
-  **local elliptic regularity of operators that are only elliptic near the points considered**.
-* `TauCeti.LocalClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution`, and for
-  systems the statements of the same names in `TauCeti.LocalClassicalSymbol.IsElliptic`: **local
-  elliptic regularity for elliptic classical symbols on an open set**.
+* {forward}`TauCeti.Symbol.quantizeTempered_cutoffTempered`:
+  $`\operatorname{Op}(\psi a) (\chi T) = \psi \operatorname{Op}(a) T`.
+* {forward}`TauCeti.Symbol.exists_cutoffs_of_mem_nhds`: the nested cutoffs $`\varphi`, $`\psi` and
+  $`\chi` at a point, for a symbol with values in any continuous $`\mathbb{C}`-linear maps from $`V`
+  to $`W`, built on {forward}`TauCeti.Symbol.exists_schwartz_eq_and_coefficient_smulLeft_eq`:
+  $`\psi a = a` near the support of $`\varphi` when $`\psi = 1` there.
+* {forward}`TauCeti.Symbol.toDistr_postcomp_quantizeSobolev_smulLeft`: for a matrix-valued $`a` and
+  $`u \in H^r(\mathbb{R}^n; V)` with the cut-off coordinates $`\chi (c_j \circ T)`, the component of
+  $`\operatorname{Op}(\psi a) u` along $`\mathcal{l}` is
+  $`\psi (\mathcal{l} \circ \operatorname{Op}(a) T)`. The same holds on $`H^{r,p}`,
+  $`1 < p < \infty`
+  ({forward}`TauCeti.Symbol.toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft`), and the
+  coordinates of $`\varphi u` are then $`\varphi (c_j \circ T)`
+  ({forward}`TauCeti.Symbol.postcomp_smulLeftCLM_toDistr`).
+* {forward}`TauCeti.Symbol.HasNearDiagonalKernel.exists_cutoffs_of_mem_nhds`: the same cutoffs,
+  reducing local elliptic regularity of a scalar operator to interior regularity on any regularity
+  scale.
+* {forward}`Distribution.exists_eventually_eq_one_and_forall_cutoffTempered_of_quantizeDistribution`:
+  the same reduction for a matrix-valued $`a`, on coordinates, on any regularity scale.
+* {forward}`Distribution.memSobolev_cutoffTempered_quantizeDistribution`: properly supported
+  operators of order $`m` map $`H^{s + m}_{\mathrm{loc}}` to $`H^s_{\mathrm{loc}}`.
+* {forward}`Distribution.vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution`:
+  *local elliptic regularity for systems*, in the namespace {name}`Distribution`, with its
+  corollaries of the same name in {name}`TauCeti.Symbol.IsEllipticAbove` and
+  {name}`TauCeti.ClassicalSymbol.IsElliptic`.
+* {forward}`Distribution.IsLocallySobolevAt.of_quantizeDistribution`: *local elliptic regularity*.
+* {forward}`Distribution.sobolevSingularSupport_subset_sobolevSingularSupport_quantizeDistribution`
+  and {forward}`Distribution.singularSupport_subset_singularSupport_quantizeDistribution`: elliptic
+  operators do not shrink singular supports, the latter also for matrix-valued symbols acting on
+  vector-valued distributions.
+* {forward}`Distribution.IsLocallySobolevAt.of_quantizeDistribution_of_eventually_comp_eq_id`, with
+  the versions for systems of the names
+  {name (full := Distribution.vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution)}`vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution`
+  and
+  {name (full := Distribution.singularSupport_inter_subset_singularSupport_quantizeDistribution)}`singularSupport_inter_subset_singularSupport_quantizeDistribution`
+  in {name}`Distribution`: *local elliptic regularity of operators that are only elliptic near the
+  points considered*.
+* {forward}`TauCeti.LocalClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution`, and
+  for systems the statements of the same names in {name}`TauCeti.LocalClassicalSymbol.IsElliptic`:
+  *local elliptic regularity for elliptic classical symbols on an open set*.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (4.6)–(4.11).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -162,9 +186,11 @@ namespace Symbol
 
 variable {n : ℕ} {m R : ℝ} {a p : Symbol n ℂ ℂ m} {ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)}
 
-/-- **The transpose of `ψ Op(a)`.** If `p(x, ξ) = ψ(x) a(x, ξ)` for a properly supported `Op(a)`,
-the transpose of `Op(p)` on a Schwartz function `f` is the transpose
-`Op(a)ᵗ g = conj (Op(a)* (conj g))` of `Op(a)` on the test function `g = ψ f`. -/
+/-- *The transpose of $`\psi \operatorname{Op}(a)`.* If $`p(x, \xi) = \psi(x) a(x, \xi)` for a
+properly supported $`\operatorname{Op}(a)`, the transpose of $`\operatorname{Op}(p)` on a Schwartz
+function {lean}`f` is the transpose
+$`\operatorname{Op}(a)^{t} g = \operatorname{conj}(\operatorname{Op}(a)^{*} (\operatorname{conj}(g)))`
+of $`\operatorname{Op}(a)` on the test function $`g = \psi f`. -/
 private theorem transposeUniformCLM_apply_eq_conj_adjointTestFunctionCLM
     (ha : a.HasNearDiagonalKernel R) (hp : p.IsUniform)
     (hpa : ∀ x ξ, p.coefficient (x, ξ) = ψ x • a.coefficient (x, ξ))
@@ -215,11 +241,12 @@ private theorem transposeUniformCLM_apply_eq_conj_adjointTestFunctionCLM
   have hae := ae_eq_of_integral_contDiff_smul_eq hF.locallyIntegrable hG.locallyIntegrable key
   exact congrFun ((hF.ae_eq_iff_eq volume hG).1 hae) x
 
-/-- **Cutting off a properly supported operator.** Let `Op(a)` have kernel supported within
-distance `R` of the diagonal, let `p(x, ξ) = ψ(x) a(x, ξ)` for a test function `ψ`, and let `χ` be
-a test function equal to one on the closed `R`-neighbourhood of the support of `ψ`. For every
-distribution `T`, the quantization of `p` applied to the tempered distribution `χ T` is `ψ Op(a) T`:
-`Op(p) (χ T) = ψ Op(a) T`. -/
+/-- *Cutting off a properly supported operator.* Let $`\operatorname{Op}(a)` have kernel supported
+within distance {lean}`R` of the diagonal, let $`p(x, \xi) = \psi(x) a(x, \xi)` for a test function
+{lean}`ψ`, and let {lean}`χ` be a test function equal to one on the closed {lean}`R`-neighbourhood
+of the support of {lean}`ψ`. For every distribution {lean}`T`, the quantization of {lean}`p` applied
+to the tempered distribution $`\chi T` is $`\psi \operatorname{Op}(a) T`:
+$`\operatorname{Op}(p) (\chi T) = \psi \operatorname{Op}(a) T`. -/
 theorem quantizeTempered_cutoffTempered (ha : a.HasNearDiagonalKernel R) (hp : p.IsUniform)
     (hpa : ∀ x ξ, p.coefficient (x, ξ) = ψ x • a.coefficient (x, ξ))
     {χ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)}
@@ -249,9 +276,10 @@ theorem quantizeTempered_cutoffTempered (ha : a.HasNearDiagonalKernel R) (hp : p
   · have h0 := image_eq_zero_of_notMem_tsupport fun h ↦ hx (hsupp h)
     simp only [h0, map_zero, mul_zero]
 
-/-- **Localizing a symbol near the support of a cutoff.** The test function `φ` is a compactly
-supported Schwartz function `φS`, and if `ψ = 1` near the support of `φ`, then the localization
-`ψ a` of a symbol `a` agrees with `a` near the support of `φS`. -/
+/-- *Localizing a symbol near the support of a cutoff.* The test function {lean}`φ` is a compactly
+supported Schwartz function $`\varphi_S`, and if $`\psi = 1` near the support of {lean}`φ`, then the
+localization $`\psi a` of a symbol {lean}`a` agrees with {lean}`a` near the support of $`\varphi_S`.
+-/
 theorem exists_schwartz_eq_and_coefficient_smulLeft_eq {V W : Type*} [NormedAddCommGroup V]
     [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] (a : Symbol n V W m)
     {φ ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)} (hψ : ∀ᶠ y in 𝓝ˢ (tsupport φ), ψ y = 1) :
@@ -265,11 +293,13 @@ theorem exists_schwartz_eq_and_coefficient_smulLeft_eq {V W : Type*} [NormedAddC
   filter_upwards [hψ] with y hy ξ
   rw [coefficient_smulLeft, hy, one_smul]
 
-/-- **Nested cutoffs at a point.** Let `U` be a neighbourhood of `x` and let `R` be a radius.
-There are test functions `φ`, `ψ` and `χ`, with `φ = 1` near `x`, `ψ` supported in `U` with
-`tsupport φ ⊆ tsupport ψ`, and `χ = 1` on the closed `R`-neighbourhood of the support of `ψ`,
-together with the compactly supported Schwartz function `φS = φ`. For the given symbol `a`, `ψ a`
-agrees with `a` near the support of `φS`. -/
+/-- *Nested cutoffs at a point.* Let {lean}`U` be a neighbourhood of {lean}`x` and let {lean}`R` be
+a radius. There are test functions $`\varphi`, $`\psi` and $`\chi`, with $`\varphi = 1` near
+{lean}`x`, $`\psi` supported in {lean}`U` with
+$`\operatorname{tsupport}(\varphi) \subseteq \operatorname{tsupport}(\psi)`, and $`\chi = 1` on the
+closed {lean}`R`-neighbourhood of the support of $`\psi`, together with the compactly supported
+Schwartz function $`\varphi_S = \varphi`. For the given symbol {lean}`a`, $`\psi a` agrees with
+{lean}`a` near the support of $`\varphi_S`. -/
 theorem exists_cutoffs_of_mem_nhds {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     [NormedAddCommGroup W] [NormedSpace ℂ W] (a : Symbol n V W m) (R : ℝ)
     {U : Set (CoordinateSpace n)} {x : CoordinateSpace n} (hU : U ∈ 𝓝 x) :
@@ -295,12 +325,14 @@ theorem exists_cutoffs_of_mem_nhds {V W : Type*} [NormedAddCommGroup V] [NormedS
     fun y hy ↦ subset_tsupport _ (by simp [hψ1.self_of_nhdsSet y hy]),
     fun y hy ↦ hχ1.self_of_nhdsSet y hy, hφS, hφSc, hca⟩
 
-/-- **Cutoffs for local elliptic regularity.** Let `Op(a)` have kernel supported within distance
-`R` of the diagonal, and let `U` be a neighbourhood of `x`. There are test functions `φ`, `ψ` and
-`χ`, with `φ = 1` near `x` and `ψ` supported in `U`, and a compactly supported Schwartz function
-`φS`, such that `ψ a` agrees with `a` near the support of `φS` and, for every distribution `T`,
-`Op(ψ a) (χ T) = ψ Op(a) T` and `φS (χ T) = φ T`. They reduce local elliptic regularity of
-`Op(a)` at `x` to interior regularity for the tempered distribution `χ T`. -/
+/-- *Cutoffs for local elliptic regularity.* Let $`\operatorname{Op}(a)` have kernel supported
+within distance {lean}`R` of the diagonal, and let {lean}`U` be a neighbourhood of {lean}`x`. There
+are test functions $`\varphi`, $`\psi` and $`\chi`, with $`\varphi = 1` near {lean}`x` and $`\psi`
+supported in {lean}`U`, and a compactly supported Schwartz function $`\varphi_S`, such that
+$`\psi a` agrees with {lean}`a` near the support of $`\varphi_S` and, for every distribution $`T`,
+$`\operatorname{Op}(\psi a) (\chi T) = \psi \operatorname{Op}(a) T` and
+$`\varphi_S (\chi T) = \varphi T`. They reduce local elliptic regularity of $`\operatorname{Op}(a)`
+at {lean}`x` to interior regularity for the tempered distribution $`\chi T`. -/
 theorem HasNearDiagonalKernel.exists_cutoffs_of_mem_nhds (ha : a.HasNearDiagonalKernel R)
     {U : Set (CoordinateSpace n)} {x : CoordinateSpace n} (hU : U ∈ 𝓝 x) :
     ∃ (φ ψ χ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)) (φS : 𝓢(CoordinateSpace n, ℂ)),
@@ -329,12 +361,13 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteD
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {a : Symbol n V W m}
   {ι : Type*}
 
-/-- **Cutting off a matrix-valued properly supported operator on `H^{r,p}`.** Let `1 < p < ∞`, let
-`Op(a)` have kernel supported within distance `R` of the diagonal, and let `χ` be a test function
-equal to one on the closed `R`-neighbourhood of the support of the test function `ψ`. If the
-coordinates of `u ∈ H^{r,p}(ℝⁿ; V)` in a basis are the cut-off components `χ (c_j ∘ T)` of a
-distribution `T`, then the component of `Op(ψ a) u` along any functional `ℓ` is
-`ψ (ℓ ∘ Op(a) T)`. -/
+/-- *Cutting off a matrix-valued properly supported operator on $`H^{r,p}`.* Let $`1 < p < \infty`,
+let $`\operatorname{Op}(a)` have kernel supported within distance {lean}`R` of the diagonal, and let
+{lean}`χ` be a test function equal to one on the closed {lean}`R`-neighbourhood of the support of
+the test function {lean}`ψ`. If the coordinates of $`u \in H^{r,p}(\mathbb{R}^n; V)` in a basis are
+the cut-off components $`\chi (c_j \circ T)` of a distribution {lean}`T`, then the component of
+$`\operatorname{Op}(\psi a) u` along any functional {lean}`ℓ` is
+$`\psi (\mathcal{l} \circ \operatorname{Op}(a) T)`. -/
 theorem toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft (b : Module.Basis ι ℂ V)
     (ha : a.HasNearDiagonalKernel R) {ψ χ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)}
     (hχ : ∀ x ∈ Metric.cthickening R (tsupport ψ), χ x = 1) {p : ℝ≥0∞} [Fact (1 ≤ p)]
@@ -360,12 +393,14 @@ theorem toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft (b : Modul
     quantizeTempered_cutoffTempered (ha.map ℓ _ (entryMap_apply ℓ (b j)))
       (hc.map _).isUniform (fun x ξ ↦ by simp [coefficient_smulLeft]) hχ]
 
-/-- **Cutting off a matrix-valued properly supported operator.** Let `Op(a)` have kernel supported
-within distance `R` of the diagonal, let `p(x, ξ) = ψ(x) a(x, ξ)`, and let `χ` be a test function
-equal to one on the closed `R`-neighbourhood of the support of `ψ`. If the coordinates of
-`u ∈ H^r(ℝⁿ; V)` in a basis are the cut-off components `χ (c_j ∘ T)` of a distribution `T`, then
-the component of `Op(p) u` along any functional `ℓ` is `ψ (ℓ ∘ Op(a) T)`. This is the exponent-two
-case of `TauCeti.Symbol.toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft`. -/
+/-- *Cutting off a matrix-valued properly supported operator.* Let $`\operatorname{Op}(a)` have
+kernel supported within distance {lean}`R` of the diagonal, let $`p(x, \xi) = \psi(x) a(x, \xi)`,
+and let {lean}`χ` be a test function equal to one on the closed {lean}`R`-neighbourhood of the
+support of {lean}`ψ`. If the coordinates of $`u \in H^r(\mathbb{R}^n; V)` in a basis are the cut-off
+components $`\chi (c_j \circ T)` of a distribution {lean}`T`, then the component of
+$`\operatorname{Op}(p) u` along any functional {lean}`ℓ` is
+$`\psi (\mathcal{l} \circ \operatorname{Op}(a) T)`. This is the exponent-two case of
+{name}`TauCeti.Symbol.toDistr_postcomp_quantizeUniformBesselPotentialSpace_smulLeft`. -/
 theorem toDistr_postcomp_quantizeSobolev_smulLeft (b : Module.Basis ι ℂ V)
     (ha : a.HasNearDiagonalKernel R) {ψ χ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)}
     (hχ : ∀ x ∈ Metric.cthickening R (tsupport ψ), χ x = 1)
@@ -389,8 +424,9 @@ section Coordinates
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V] {ι : Type*}
 
-/-- If the coordinates of `u ∈ H^{r,p}(ℝⁿ; V)` in a basis are the cut-off components `χ (c_j ∘ T)`,
-and `χ = 1` on the support of `φ`, then the coordinates of `φ u` are `φ (c_j ∘ T)`. -/
+/-- If the coordinates of $`u \in H^{r,p}(\mathbb{R}^n; V)` in a basis are the cut-off components
+$`\chi (c_j \circ T)`, and $`\chi = 1` on the support of {lean}`φ`, then the coordinates of
+$`\varphi u` are $`\varphi (c_j \circ T)`. -/
 theorem postcomp_smulLeftCLM_toDistr (b : Module.Basis ι ℂ V)
     (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) {φ χ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)}
     (hχ : ∀ x ∈ tsupport φ, χ x = 1) {p : ℝ≥0∞} [Fact (1 ≤ p)] {r : ℝ}
@@ -419,9 +455,10 @@ open TauCeti TauCeti.Symbol
 
 variable {n : ℕ} {m R : ℝ} {a : Symbol n ℂ ℂ m} {T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)}
 
-/-- **Properly supported operators map `H^(s + m)_loc` to `H^s_loc`.** If `Op(a)` has order `m`
-and kernel supported within distance `R` of the diagonal, and `T` is `H^(s + m)` near every point
-of the closed `R`-neighbourhood of the support of a test function `ψ`, then `ψ Op(a) T ∈ H^s`. -/
+/-- *Properly supported operators map $`H^{s + m}_{\mathrm{loc}}` to $`H^s_{\mathrm{loc}}`.* If
+$`\operatorname{Op}(a)` has order {lean}`m` and kernel supported within distance {lean}`R` of the
+diagonal, and {lean}`T` is $`H^{s + m}` near every point of the closed {lean}`R`-neighbourhood of
+the support of a test function {lean}`ψ`, then $`\psi \operatorname{Op}(a) T \in H^s`. -/
 theorem memSobolev_cutoffTempered_quantizeDistribution (ha : a.HasNearDiagonalKernel R)
     {ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ)} {s : ℝ}
     (h : ∀ y ∈ Metric.cthickening R (tsupport ψ), T.IsLocallySobolevAt (s + m) y) :
@@ -437,15 +474,18 @@ theorem memSobolev_cutoffTempered_quantizeDistribution (ha : a.HasNearDiagonalKe
   simpa using memSobolev_quantizeTempered hp
     (memSobolev_cutoffTempered_of_forall_isLocallySobolevAt fun y hy ↦ hχU hy)
 
-/-- **Localization of properly supported systems.** The step common to local elliptic regularity of
-properly supported systems on every regularity scale. Let `Op(a)` have kernel supported within
-distance `R` of the diagonal, let `P` and `Q` be properties of scalar tempered distributions, and
-let `(c_j)` and `(d_k)` be the coordinate functionals of bases of `V` and `W`. Suppose that each
-cut-off component `ψ (d_k ∘ Op(a) T)` has `P`, for all test functions `ψ` supported in some
-neighbourhood of `x`, and that interior regularity holds for the localizations `p = ψ a`,
-`tsupport ψ ⊆ U`: if every coordinate of `Op(p) u` has `P`, then every coordinate of `φ u` has `Q`,
-for cutoffs `φ` supported in `tsupport ψ` near which `p = a`. Then for some test function `φ` equal
-to one near `x`, every cut-off component `φ (c_j ∘ T)` has `Q`. -/
+/-- *Localization of properly supported systems.* The step common to local elliptic regularity of
+properly supported systems on every regularity scale. Let $`\operatorname{Op}(a)` have kernel
+supported within distance {lean}`R` of the diagonal, let {lean}`P` and {lean}`Q` be properties of
+scalar tempered distributions, and let $`(c_j)` and $`(d_k)` be the coordinate functionals of bases
+of {lean}`V` and {lean}`W`. Suppose that each cut-off component
+$`\psi (d_k \circ \operatorname{Op}(a) T)` has {lean}`P`, for all test functions $`\psi` supported
+in some neighbourhood of {lean}`x`, and that interior regularity holds for the localizations
+$`p = \psi a`, $`\operatorname{tsupport}(\psi) \subseteq U`: if every coordinate of
+$`\operatorname{Op}(p) u` has {lean}`P`, then every coordinate of $`\varphi u` has {lean}`Q`, for
+cutoffs $`\varphi` supported in $`\operatorname{tsupport}(\psi)` near which $`p = a`. Then for some
+test function $`\varphi` equal to one near {lean}`x`, every cut-off component
+$`\varphi (c_j \circ T)` has {lean}`Q`. -/
 theorem exists_eventually_eq_one_and_forall_cutoffTempered_of_quantizeDistribution {V W ι κ : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] [Finite κ] (bV : Module.Basis ι ℂ V)
@@ -490,11 +530,12 @@ theorem exists_eventually_eq_one_and_forall_cutoffTempered_of_quantizeDistributi
   exact hreg' j
 
 /-- The step common to local elliptic regularity of properly supported systems on the
-Bessel-potential spaces. Let `Op(a)` have kernel supported within distance `R` of the diagonal, and
-let `Op(a) T` be `H^s` near `x`. Suppose that interior regularity holds on the Bessel-potential
-spaces for the localizations `p = ψ a`, `tsupport ψ ⊆ U`: if `Op(p) u ∈ H^s` then
-`φ u ∈ H^(s + m)`, for cutoffs `φ` supported in `tsupport ψ` near which `p = a`. Then `T` is
-`H^(s + m)` near `x`. -/
+Bessel-potential spaces. Let $`\operatorname{Op}(a)` have kernel supported within distance {lean}`R`
+of the diagonal, and let $`\operatorname{Op}(a) T` be $`H^s` near {lean}`x`. Suppose that interior
+regularity holds on the Bessel-potential spaces for the localizations $`p = \psi a`,
+$`\operatorname{tsupport}(\psi) \subseteq U`: if $`\operatorname{Op}(p) u \in H^s` then
+$`\varphi u \in H^{s + m}`, for cutoffs $`\varphi` supported in $`\operatorname{tsupport}(\psi)`
+near which $`p = a`. Then {lean}`T` is $`H^{s + m}` near {lean}`x`. -/
 private theorem notMem_vectorSobolevSingularSupport_of_forall_memSobolev {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {a : Symbol n V W m}
@@ -524,12 +565,14 @@ private theorem notMem_vectorSobolevSingularSupport_of_forall_memSobolev {V W : 
     isLocallySobolevAt_iff_exists_memSobolev_cutoffTempered.2
       ⟨φ, by simp [hφx.self_of_nhds], hφ j⟩
 
-/-- **Local elliptic regularity of properly supported systems.** Let `a` be a symbol of order `m`
-with values in `V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, whose
-quantization has kernel supported within distance `R` of the diagonal, and let `a` have a formal
-left parametrix `b`, `1 ∼ ∑ₖ sharpTerm b a k`. Then for every `V`-valued distribution `T`, `T` is
-`H^(s + m)` wherever `Op(a) T` is `H^s`: the `H^(s + m)` singular support of `T` lies in the `H^s`
-singular support of `Op(a) T`. In a local frame this is `Pu ∈ H^s_loc ⟹ u ∈ H^(s + m)_loc` for an
+/-- *Local elliptic regularity of properly supported systems.* Let {lean}`a` be a symbol of order
+{lean}`m` with values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces
+{lean}`V` and {lean}`W`, whose quantization has kernel supported within distance {lean}`R` of the
+diagonal, and let {lean}`a` have a formal left parametrix {lean}`b`,
+$`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. Then for every {lean}`V`-valued distribution
+{lean}`T`, {lean}`T` is $`H^{s + m}` wherever $`\operatorname{Op}(a) T` is $`H^s`: the $`H^{s + m}`
+singular support of {lean}`T` lies in the $`H^s` singular support of $`\operatorname{Op}(a) T`. In a
+local frame this is $`Pu \in H^s_{\mathrm{loc}} \implies u \in H^{s + m}_{\mathrm{loc}}` for an
 operator between vector bundles. -/
 theorem vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
@@ -545,11 +588,12 @@ theorem vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantiz
     (fun ψ _ _ _ hφc hpa _ u hv ↦ memSobolev_smulLeftCLM_of_memSobolev_quantizeSobolev hab hφc
       (hasCompactSpatialSupport_smulLeft ψ.contDiff ψ.hasCompactSupport a) hpa u hv) hPx hx
 
-/-- **Local elliptic regularity of properly supported operators.** Let `Op(a)` have order `m` and
-kernel supported within distance `R` of the diagonal, and let `a` have a formal left parametrix
-`b`, `1 ∼ ∑ₖ sharpTerm b a k`. If `Op(a) T` is `H^s` near `x` for a distribution `T`, then `T` is
-`H^(s + m)` near `x`. This is the scalar case of the statement for systems,
-`vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution`. -/
+/-- *Local elliptic regularity of properly supported operators.* Let $`\operatorname{Op}(a)` have
+order {lean}`m` and kernel supported within distance {lean}`R` of the diagonal, and let {lean}`a`
+have a formal left parametrix {lean}`b`, $`1 \sim \sum_k \operatorname{sharpTerm}(b, a, k)`. If
+$`\operatorname{Op}(a) T` is $`H^s` near {lean}`x` for a distribution {lean}`T`, then {lean}`T` is
+$`H^{s + m}` near {lean}`x`. This is the scalar case of the statement for systems,
+{name}`vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution`. -/
 theorem IsLocallySobolevAt.of_quantizeDistribution (ha : a.HasNearDiagonalKernel R)
     {b : Symbol n ℂ ℂ (-m)}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -564,9 +608,9 @@ theorem IsLocallySobolevAt.of_quantizeDistribution (ha : a.HasNearDiagonalKernel
   rw [vectorSobolevSingularSupport_eq_sobolevSingularSupport] at hx
   exact (mem_sobolevSingularSupport_iff.1 hx).2 h
 
-/-- **Elliptic operators do not shrink `H^s` singular supports.** If `Op(a)` has order `m`, kernel
-supported within distance `R` of the diagonal, and a formal left parametrix, then `T` is
-`H^(s + m)` wherever `Op(a) T` is `H^s`. -/
+/-- *Elliptic operators do not shrink $`H^s` singular supports.* If $`\operatorname{Op}(a)` has
+order {lean}`m`, kernel supported within distance {lean}`R` of the diagonal, and a formal left
+parametrix, then {lean}`T` is $`H^{s + m}` wherever $`\operatorname{Op}(a) T` is $`H^s`. -/
 theorem sobolevSingularSupport_subset_sobolevSingularSupport_quantizeDistribution
     (ha : a.HasNearDiagonalKernel R) {b : Symbol n ℂ ℂ (-m)}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k)
@@ -576,9 +620,10 @@ theorem sobolevSingularSupport_subset_sobolevSingularSupport_quantizeDistributio
   fun x hx ↦ mem_sobolevSingularSupport_iff.2 ⟨mem_univ x, fun h ↦
     (mem_sobolevSingularSupport_iff.1 hx).2 (h.of_quantizeDistribution ha hab)⟩
 
-/-- The step common to elliptic regularity for smoothness. Let `Op(a)` have order `m`, and let
-`T` be `H^(t + m)` at every point of a neighbourhood `O` of `x` where `Op(a) T` is `H^t`, for every
-real `t`. If `Op(a) T` is smooth near `x`, then so is `T`. -/
+/-- The step common to elliptic regularity for smoothness. Let $`\operatorname{Op}(a)` have order
+{lean}`m`, and let {lean}`T` be $`H^{t + m}` at every point of a neighbourhood {lean}`O` of
+{lean}`x` where $`\operatorname{Op}(a) T` is $`H^t`, for every real $`t`. If
+$`\operatorname{Op}(a) T` is smooth near {lean}`x`, then so is {lean}`T`. -/
 private theorem notMem_singularSupport_of_forall_inter_subset {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {a : Symbol n V W m}
@@ -606,11 +651,12 @@ private theorem notMem_singularSupport_of_forall_inter_subset {V W : Type*}
   rw [sub_add_cancel] at hT
   exact (notMem_vectorSobolevSingularSupport_iff_forall_basis bV (mem_univ y)).1 hT j
 
-/-- **Elliptic regularity for smoothness.** If `Op(a)`, for a symbol `a` with values in
-`V →L[ℂ] W`, has kernel supported within distance `R` of the diagonal and a formal left parametrix,
-then a `V`-valued distribution `T` is smooth wherever `Op(a) T` is: the singular support of `T` lies
-in that of `Op(a) T`. In particular every distributional solution of `Op(a) T = 0` has empty
-singular support: it is smooth near every point. -/
+/-- *Elliptic regularity for smoothness.* If $`\operatorname{Op}(a)`, for a symbol {lean}`a` with
+values in {lean}`V →L[ℂ] W`, has kernel supported within distance {lean}`R` of the diagonal and a
+formal left parametrix, then a {lean}`V`-valued distribution {lean}`T` is smooth wherever
+$`\operatorname{Op}(a) T` is: the singular support of {lean}`T` lies in that of
+$`\operatorname{Op}(a) T`. In particular every distributional solution of
+$`\operatorname{Op}(a) T = 0` has empty singular support: it is smooth near every point. -/
 theorem singularSupport_subset_singularSupport_quantizeDistribution {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {a : Symbol n V W m}
@@ -626,17 +672,18 @@ theorem singularSupport_subset_singularSupport_quantizeDistribution {V W : Type*
 
 /-! ### Operators elliptic on an open set
 
-The results above ask for a formal left parametrix of `a` on all of `ℝⁿ`. An operator on a manifold,
-read in a chart through a cut-off extension `ψ a` of its symbol, is only elliptic where the cutoff
-`ψ` is `1`. The following results only ask for a left inverse of `a(y, ξ)` at large frequencies
-near the points considered, and conclude there. -/
+The results above ask for a formal left parametrix of $`a` on all of $`\mathbb{R}^n`. An operator on
+a manifold, read in a chart through a cut-off extension $`\psi a` of its symbol, is only elliptic
+where the cutoff $`\psi` is $`1`. The following results only ask for a left inverse of $`a(y, \xi)`
+at large frequencies near the points considered, and conclude there. -/
 
-/-- **Local elliptic regularity of locally elliptic properly supported systems.** Let `a` be a
-symbol of order `m` with values in `V →L[ℂ] W`, for finite-dimensional complex inner product spaces
-`V` and `W`, whose quantization has kernel supported within distance `R` of the diagonal. Suppose
-that near every point of a set `U` some symbol of order `-m` is a left inverse of `a(y, ξ)` at all
-large frequencies. Then every `V`-valued distribution `T` is `H^(s + m)` at every point of `U` where
-`Op(a) T` is `H^s`. Nothing is assumed of `a` away from `U`. -/
+/-- *Local elliptic regularity of locally elliptic properly supported systems.* Let {lean}`a` be a
+symbol of order {lean}`m` with values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner
+product spaces {lean}`V` and {lean}`W`, whose quantization has kernel supported within distance
+{lean}`R` of the diagonal. Suppose that near every point of a set {lean}`U` some symbol of order
+$`-m` is a left inverse of $`a(y, \xi)` at all large frequencies. Then every {lean}`V`-valued
+distribution {lean}`T` is $`H^{s + m}` at every point of {lean}`U` where $`\operatorname{Op}(a) T`
+is $`H^s`. Nothing is assumed of {lean}`a` away from {lean}`U`. -/
 theorem vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution
     {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
     [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {a : Symbol n V W m}
@@ -665,10 +712,11 @@ theorem vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_q
     (u := u) (by rwa [TemperedDistribution.smulLeftCLM_const, one_smul, add_sub_cancel_right])
   rwa [BesselPotentialSpace.toDistr_smulLeftCLM] at h
 
-/-- **Local elliptic regularity of locally elliptic properly supported operators.** Let `Op(a)`
-have order `m` and kernel supported within distance `R` of the diagonal, and let a symbol `e` of
-order `-m` be a left inverse of `a(y, ξ)` at all large frequencies and all positions `y` near `x`.
-If `Op(a) T` is `H^s` near `x` for a distribution `T`, then `T` is `H^(s + m)` near `x`. -/
+/-- *Local elliptic regularity of locally elliptic properly supported operators.* Let
+$`\operatorname{Op}(a)` have order {lean}`m` and kernel supported within distance {lean}`R` of the
+diagonal, and let a symbol {lean}`e` of order $`-m` be a left inverse of $`a(y, \xi)` at all large
+frequencies and all positions $`y` near {lean}`x`. If $`\operatorname{Op}(a) T` is $`H^s` near
+{lean}`x` for a distribution {lean}`T`, then {lean}`T` is $`H^{s + m}` near {lean}`x`. -/
 theorem IsLocallySobolevAt.of_quantizeDistribution_of_eventually_comp_eq_id
     (ha : a.HasNearDiagonalKernel R) {x : CoordinateSpace n} {e : Symbol n ℂ ℂ (-m)} {R' : ℝ}
     (he : ∀ᶠ y in 𝓝 x, ∀ ξ, R' ≤ ‖ξ‖ → e.coefficient (y, ξ) ∘L a.coefficient (y, ξ) = .id ℂ ℂ)
@@ -683,11 +731,12 @@ theorem IsLocallySobolevAt.of_quantizeDistribution_of_eventually_comp_eq_id
   rw [vectorSobolevSingularSupport_eq_sobolevSingularSupport] at hx
   exact (mem_sobolevSingularSupport_iff.1 hx).2 h
 
-/-- **Elliptic regularity for smoothness, for locally elliptic systems.** Let `Op(a)`, for a symbol
-`a` with values in `V →L[ℂ] W`, have kernel supported within distance `R` of the diagonal, and
-suppose that near every point of a set `U` some symbol of order `-m` is a left inverse of `a(y, ξ)`
-at all large frequencies. Then a `V`-valued distribution `T` is smooth at every point of `U` where
-`Op(a) T` is: `singsupp T ∩ U ⊆ singsupp Op(a) T`. -/
+/-- *Elliptic regularity for smoothness, for locally elliptic systems.* Let $`\operatorname{Op}(a)`,
+for a symbol {lean}`a` with values in {lean}`V →L[ℂ] W`, have kernel supported within distance
+{lean}`R` of the diagonal, and suppose that near every point of a set {lean}`U` some symbol of order
+$`-m` is a left inverse of $`a(y, \xi)` at all large frequencies. Then a {lean}`V`-valued
+distribution {lean}`T` is smooth at every point of {lean}`U` where $`\operatorname{Op}(a) T` is:
+$`\operatorname{singsupp} T \cap U \subseteq \operatorname{singsupp} \operatorname{Op}(a) T`. -/
 theorem singularSupport_inter_subset_singularSupport_quantizeDistribution {V W : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [FiniteDimensional ℂ W] {a : Symbol n V W m}
@@ -712,9 +761,10 @@ namespace TauCeti
 variable {n : ℕ} {m R : ℝ} {T : 𝓓'((⊤ : Opens (CoordinateSpace n)), ℂ)} {x : CoordinateSpace n}
   {s : ℝ}
 
-/-- **Local elliptic regularity for symbols elliptic above a radius.** If `a` is elliptic above
-some radius and `Op(a)` has kernel supported within distance `R` of the diagonal, then
-`Op(a) T ∈ H^s` near `x` implies `T ∈ H^(s + m)` near `x`. -/
+/-- *Local elliptic regularity for symbols elliptic above a radius.* If {lean}`a` is elliptic above
+some radius and $`\operatorname{Op}(a)` has kernel supported within distance {lean}`R` of the
+diagonal, then $`\operatorname{Op}(a) T \in H^s` near {lean}`x` implies $`T \in H^{s + m}` near
+{lean}`x`. -/
 theorem Symbol.IsEllipticAbove.isLocallySobolevAt_of_quantizeDistribution
     {a : Symbol n ℂ ℂ m} {R' : ℝ} (hell : a.IsEllipticAbove R') (ha : a.HasNearDiagonalKernel R)
     (h : (quantizeDistribution ha T).IsLocallySobolevAt s x) :
@@ -722,9 +772,9 @@ theorem Symbol.IsEllipticAbove.isLocallySobolevAt_of_quantizeDistribution
   let ⟨_, hab, _⟩ := hell.exists_isAsymptoticSum_sharpTerm
   h.of_quantizeDistribution ha hab
 
-/-- **Local elliptic regularity for elliptic classical symbols.** If the classical symbol `a` is
-elliptic and `Op(a)` has kernel supported within distance `R` of the diagonal, then
-`Op(a) T ∈ H^s` near `x` implies `T ∈ H^(s + m)` near `x`. -/
+/-- *Local elliptic regularity for elliptic classical symbols.* If the classical symbol {lean}`a` is
+elliptic and $`\operatorname{Op}(a)` has kernel supported within distance {lean}`R` of the diagonal,
+then $`\operatorname{Op}(a) T \in H^s` near {lean}`x` implies $`T \in H^{s + m}` near {lean}`x`. -/
 theorem ClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution
     {a : ClassicalSymbol n ℂ ℂ m} (hell : a.IsElliptic) (ha : a.toSymbol.HasNearDiagonalKernel R)
     (h : (Symbol.quantizeDistribution ha T).IsLocallySobolevAt s x) :
@@ -732,11 +782,12 @@ theorem ClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution
   let ⟨_, hab⟩ := hell.exists_isAsymptoticSum_sharpTerm_left
   h.of_quantizeDistribution ha hab
 
-/-- **Local elliptic regularity for elliptic classical symbols on an open set.** Let `a` be an
-elliptic classical symbol of order `m` on an open set `U`, and let `Op(p)` have kernel supported
-within distance `R` of the diagonal, with `p` equal to `a` at all positions near `x ∈ U`, for
-instance a cut-off extension of `a` by a cutoff equal to `1` near `x`. If `Op(p) T ∈ H^s` near `x`,
-then `T ∈ H^(s + m)` near `x`. -/
+/-- *Local elliptic regularity for elliptic classical symbols on an open set.* Let {lean}`a` be an
+elliptic classical symbol of order {lean}`m` on an open set {lean}`U`, and let
+$`\operatorname{Op}(p)` have kernel supported within distance {lean}`R` of the diagonal, with
+{lean}`p` equal to {lean}`a` at all positions near $`x \in U`, for instance a cut-off extension of
+{lean}`a` by a cutoff equal to $`1` near {lean}`x`. If $`\operatorname{Op}(p) T \in H^s` near
+{lean}`x`, then $`T \in H^{s + m}` near {lean}`x`. -/
 theorem LocalClassicalSymbol.IsElliptic.isLocallySobolevAt_of_quantizeDistribution
     {U : Opens (CoordinateSpace n)} {a : LocalClassicalSymbol U ℂ ℂ m} (hell : a.IsElliptic)
     {p : Symbol n ℂ ℂ m} (hp : p.HasNearDiagonalKernel R) (hx : x ∈ U)
@@ -753,9 +804,10 @@ variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteD
 
 namespace Symbol.IsEllipticAbove
 
-/-- **Local elliptic regularity for systems elliptic above a radius.** If the matrix-valued symbol
-`a` is elliptic above some radius and `Op(a)` has kernel supported within distance `R` of the
-diagonal, then every `V`-valued distribution `T` is `H^(s + m)` wherever `Op(a) T` is `H^s`. -/
+/-- *Local elliptic regularity for systems elliptic above a radius.* If the matrix-valued symbol
+{lean}`a` is elliptic above some radius and $`\operatorname{Op}(a)` has kernel supported within
+distance {lean}`R` of the diagonal, then every {lean}`V`-valued distribution {lean}`T` is
+$`H^{s + m}` wherever $`\operatorname{Op}(a) T` is $`H^s`. -/
 theorem vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution
     {a : Symbol n V W m} {R' : ℝ} (hell : a.IsEllipticAbove R') (ha : a.HasNearDiagonalKernel R)
     (s : ℝ) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) :
@@ -769,9 +821,10 @@ end Symbol.IsEllipticAbove
 
 namespace ClassicalSymbol.IsElliptic
 
-/-- **Local elliptic regularity for elliptic classical systems.** If the matrix-valued classical
-symbol `a` is elliptic and `Op(a)` has kernel supported within distance `R` of the diagonal, then
-every `V`-valued distribution `T` is `H^(s + m)` wherever `Op(a) T` is `H^s`. -/
+/-- *Local elliptic regularity for elliptic classical systems.* If the matrix-valued classical
+symbol {lean}`a` is elliptic and $`\operatorname{Op}(a)` has kernel supported within distance
+{lean}`R` of the diagonal, then every {lean}`V`-valued distribution {lean}`T` is $`H^{s + m}`
+wherever $`\operatorname{Op}(a) T` is $`H^s`. -/
 theorem vectorSobolevSingularSupport_subset_vectorSobolevSingularSupport_quantizeDistribution
     {a : ClassicalSymbol n V W m} (hell : a.IsElliptic) (ha : a.toSymbol.HasNearDiagonalKernel R)
     (s : ℝ) (T : 𝓓'((⊤ : Opens (CoordinateSpace n)), V)) :
@@ -788,8 +841,9 @@ namespace LocalClassicalSymbol.IsElliptic
 variable {U : Opens (CoordinateSpace n)} {O : Set (CoordinateSpace n)}
 
 omit [FiniteDimensional ℂ W] in
-/-- A symbol that agrees with an elliptic classical symbol on `U` at the positions of an open set
-`O ⊆ U` has a left inverse symbol at large frequencies near every point of `O`. -/
+/-- A symbol that agrees with an elliptic classical symbol on {lean}`U` at the positions of an open
+set $`O \subseteq U` has a left inverse symbol at large frequencies near every point of {lean}`O`.
+-/
 private theorem forall_exists_eventually_comp_eq_id {a : LocalClassicalSymbol U V W m}
     (hell : a.IsElliptic) {p : Symbol n V W m} (hO : IsOpen O) (hOU : O ⊆ U)
     (hpa : ∀ x ∈ O, ∀ ξ, p.coefficient (x, ξ) = a.toLocalSymbol.coefficient (x, ξ)) :
@@ -799,13 +853,15 @@ private theorem forall_exists_eventually_comp_eq_id {a : LocalClassicalSymbol U 
     (Filter.eventually_of_mem (hO.mem_nhds hx) hpa)
   ⟨e, R', he.mono fun _ h ξ hξ ↦ (h ξ hξ).1⟩
 
-/-- **Local elliptic regularity for elliptic classical systems on an open set.** Let `a` be an
-elliptic classical symbol of order `m` on an open set `U`, with values in `V →L[ℂ] W`, and let `p`
-be a symbol on `ℝⁿ` whose quantization has kernel supported within distance `R` of the diagonal
-and which agrees with `a` at the positions of an open set `O ⊆ U`, for instance a cut-off extension
-of `a` by a cutoff equal to `1` on `O`. Then every `V`-valued distribution `T` is `H^(s + m)` at
-every point of `O` where `Op(p) T` is `H^s`. In a chart and a local frame this is
-`Pu ∈ H^s_loc ⟹ u ∈ H^(s + m)_loc` for an elliptic operator between vector bundles. -/
+/-- *Local elliptic regularity for elliptic classical systems on an open set.* Let {lean}`a` be an
+elliptic classical symbol of order {lean}`m` on an open set {lean}`U`, with values in
+{lean}`V →L[ℂ] W`, and let {lean}`p` be a symbol on $`\mathbb{R}^n` whose quantization has kernel
+supported within distance {lean}`R` of the diagonal and which agrees with {lean}`a` at the positions
+of an open set $`O \subseteq U`, for instance a cut-off extension of {lean}`a` by a cutoff equal to
+$`1` on {lean}`O`. Then every {lean}`V`-valued distribution {lean}`T` is $`H^{s + m}` at every point
+of {lean}`O` where $`\operatorname{Op}(p) T` is $`H^s`. In a chart and a local frame this is
+$`Pu \in H^s_{\mathrm{loc}} \implies u \in H^{s + m}_{\mathrm{loc}}` for an elliptic operator
+between vector bundles. -/
 theorem vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution
     {a : LocalClassicalSymbol U V W m} (hell : a.IsElliptic) {p : Symbol n V W m}
     (hp : p.HasNearDiagonalKernel R) (hO : IsOpen O) (hOU : O ⊆ U)
@@ -816,11 +872,13 @@ theorem vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_q
   T.vectorSobolevSingularSupport_inter_subset_vectorSobolevSingularSupport_quantizeDistribution hp
     (forall_exists_eventually_comp_eq_id hell hO hOU hpa) s
 
-/-- **Elliptic regularity for smoothness, for elliptic classical systems on an open set.** Let `a`
-be an elliptic classical symbol on an open set `U`, with values in `V →L[ℂ] W`, and let `p` be a
-symbol on `ℝⁿ` whose quantization has kernel supported within distance `R` of the diagonal and which
-agrees with `a` at the positions of an open set `O ⊆ U`. Then a `V`-valued distribution `T` is
-smooth at every point of `O` where `Op(p) T` is: `singsupp T ∩ O ⊆ singsupp Op(p) T`. -/
+/-- *Elliptic regularity for smoothness, for elliptic classical systems on an open set.* Let
+{lean}`a` be an elliptic classical symbol on an open set {lean}`U`, with values in
+{lean}`V →L[ℂ] W`, and let {lean}`p` be a symbol on $`\mathbb{R}^n` whose quantization has kernel
+supported within distance {lean}`R` of the diagonal and which agrees with {lean}`a` at the positions
+of an open set $`O \subseteq U`. Then a {lean}`V`-valued distribution {lean}`T` is smooth at every
+point of {lean}`O` where $`\operatorname{Op}(p) T` is:
+$`\operatorname{singsupp} T \cap O \subseteq \operatorname{singsupp} \operatorname{Op}(p) T`. -/
 theorem singularSupport_inter_subset_singularSupport_quantizeDistribution
     {a : LocalClassicalSymbol U V W m} (hell : a.IsElliptic) {p : Symbol n V W m}
     (hp : p.HasNearDiagonalKernel R) (hO : IsOpen O) (hOU : O ⊆ U)

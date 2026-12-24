@@ -7,48 +7,57 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.DirectSum
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Symbol.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth homogeneous symbols between direct sums of vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E₁`, `E₂`, `F₁`, `F₂` smooth complex vector bundles
-over `M` with finite-dimensional model fibres. A family of linear maps
-`s(x, ξ) : E₁ₓ × E₂ₓ → F₁ₓ × F₂ₓ` between the fibres of the direct sums `E₁ ×ᵇ E₂` and
-`F₁ ×ᵇ F₂` is a `2 × 2` matrix of families `sᵢⱼ(x, ξ) : Eⱼₓ → Fᵢₓ`. This file shows that `s` is a
-smooth positively homogeneous symbol of degree `m` (`TauCeti.sectionHomogeneousCotangentSymbols`)
-exactly when its four entries are
-(`TauCeti.prod_coprod_mem_sectionHomogeneousCotangentSymbols_iff`,
-`TauCeti.mem_sectionHomogeneousCotangentSymbols_prod_iff`). This is the symbol-level counterpart
-of `TauCeti.blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff` for operators.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E_1`, $`E_2`, $`F_1`, $`F_2` smooth complex
+vector bundles over $`M` with finite-dimensional model fibres. A family of linear maps
+$`s(x, \xi) : E_{1x} \times E_{2x} \to F_{1x} \times F_{2x}` between the fibres of the direct sums
+$`E_1 \times^{b} E_2` and $`F_1 \times^{b} F_2` is a $`2 \times 2` matrix of families
+$`s_{ij}(x, \xi) : E_{jx} \to F_{ix}`. This file shows that $`s` is a smooth positively homogeneous
+symbol of degree $`m` ({name}`TauCeti.sectionHomogeneousCotangentSymbols`) exactly when its four
+entries are ({forward}`TauCeti.prod_coprod_mem_sectionHomogeneousCotangentSymbols_iff`,
+{forward}`TauCeti.mem_sectionHomogeneousCotangentSymbols_prod_iff`). This is the symbol-level
+counterpart of {name}`TauCeti.blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff`
+for operators.
 
-Block symbols occur in index theory: the folded symbol `[[0, σ*], [σ, 0]]` of an operator and its
-adjoint, and the external product
-`A = [[σ_P ⊗ 1, -(1 ⊗ σ_Q*)], [1 ⊗ σ_Q, σ_P* ⊗ 1]]` of two symbols on a product manifold
-(`ContinuousLinearMap.externalProductBlock`), act between direct sums of bundles. Once they are
-smooth homogeneous symbols on the direct sums, the global quantization
-`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq`
+Block symbols occur in index theory: the folded symbol $`[[0, \sigma^*], [\sigma, 0]]` of an
+operator and its adjoint, and the external product
+$`A = [[\sigma_P \otimes 1, -(1 \otimes \sigma_Q^*)], [1 \otimes \sigma_Q, \sigma_P^* \otimes 1]]`
+of two symbols on a product manifold
+({name (scope := "TauCeti.Analysis.InnerProductSpace.ExternalProductBlock.Basic")}`ContinuousLinearMap.externalProductBlock`),
+act between direct sums of bundles. Once they are smooth homogeneous symbols on the direct sums, the
+global quantization
+{name}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sectionClassicalPrincipalSymbol_eq`
 and the index theorems for homotopies of symbols, such as
-`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`, apply to them.
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index")}`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`,
+apply to them.
 
 ## The argument
 
-The projections `Γ(E₁ ×ᵇ E₂) → Γ(Eⱼ)` and the inclusions `Γ(Fᵢ) → Γ(F₁ ×ᵇ F₂)` are operators of
-order `0` whose principal symbols are the fibre projections and inclusions at nonzero covectors
-(`TauCeti.sectionClassicalPrincipalSymbol_fstLinearMap` and its analogues), and principal symbols
-are smooth homogeneous symbols
-(`TauCeti.sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols`). So the
-entries `prᵢ ∘ s ∘ inⱼ` and the block `∑ᵢⱼ inᵢ ∘ sᵢⱼ ∘ prⱼ` are fibrewise composites of smooth
-homogeneous symbols (`TauCeti.comp_mem_sectionHomogeneousCotangentSymbols`) at nonzero covectors.
-At the zero covector both sides vanish, since smooth homogeneous symbols do
-(`TauCeti.apply_zero_of_mem_sectionHomogeneousCotangentSymbols`).
+The projections $`\Gamma(E_1 \times^{b} E_2) \to \Gamma(E_j)` and the inclusions
+$`\Gamma(F_i) \to \Gamma(F_1 \times^{b} F_2)` are operators of order $`0` whose principal symbols
+are the fibre projections and inclusions at nonzero covectors
+({name}`TauCeti.sectionClassicalPrincipalSymbol_fstLinearMap` and its analogues), and principal
+symbols are smooth homogeneous symbols
+({name}`TauCeti.sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols`). So the
+entries $`pr_i \circ s \circ in_j` and the block $`\sum_{ij} in_i \circ s_{ij} \circ pr_j` are
+fibrewise composites of smooth homogeneous symbols
+({name}`TauCeti.comp_mem_sectionHomogeneousCotangentSymbols`) at nonzero covectors. At the zero
+covector both sides vanish, since smooth homogeneous symbols do
+({name}`TauCeti.apply_zero_of_mem_sectionHomogeneousCotangentSymbols`).
 
 ## Main results
 
-* `TauCeti.prod_coprod_mem_sectionHomogeneousCotangentSymbols_iff`: the block symbol with entries
-  `sᵢⱼ` is a smooth homogeneous symbol of degree `m` exactly when every `sᵢⱼ` is.
-* `TauCeti.mem_sectionHomogeneousCotangentSymbols_prod_iff`: a family of linear maps between the
-  fibres of direct sums is a smooth homogeneous symbol of degree `m` exactly when its four entries
-  are.
+* {forward}`TauCeti.prod_coprod_mem_sectionHomogeneousCotangentSymbols_iff`: the block symbol with
+  entries $`s_{ij}` is a smooth homogeneous symbol of degree $`m` exactly when every $`s_{ij}` is.
+* {forward}`TauCeti.mem_sectionHomogeneousCotangentSymbols_prod_iff`: a family of linear maps
+  between the fibres of direct sums is a smooth homogeneous symbol of degree $`m` exactly when its
+  four entries are.
 -/
 
 public section
@@ -84,7 +93,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 namespace TauCeti
 
-/-! ### Sandwiching a symbol between principal symbols of order `0` -/
+/-! ### Sandwiching a symbol between principal symbols of order $`0` -/
 
 section Sandwich
 
@@ -109,10 +118,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
   [FiberBundle W' F'] [VectorBundle ℝ W' F'] [VectorBundle ℂ W' F']
   [ContMDiffVectorBundle ∞ W' F' 𝓘(ℝ, CoordinateSpace n)]
 
-/-- A smooth homogeneous symbol `s : E → F` of degree `m`, composed fibrewise on the left and on
-the right with fibre maps `l x : F_x → F'_x` and `r x : E'_x → E_x` that are, at nonzero covectors,
-the principal symbols of order `0` of operators `L : Γ(F) → Γ(F')` and `R : Γ(E') → Γ(E)`, is a
-smooth homogeneous symbol `E' → F'` of degree `m`. -/
+/-- A smooth homogeneous symbol $`s : E \to F` of degree {lean}`m`, composed fibrewise on the left
+and on the right with fibre maps $`l x : F_x \to F'_x` and $`r x : E'_x \to E_x` that are, at
+nonzero covectors, the principal symbols of order $`0` of operators $`L : \Gamma(F) \to \Gamma(F')`
+and $`R : \Gamma(E') \to \Gamma(E)`, is a smooth homogeneous symbol $`E' \to F'` of degree
+{lean}`m`. -/
 private theorem comp_comp_mem_sectionHomogeneousCotangentSymbols
     (L : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯)
     (R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -147,9 +157,9 @@ variable
   {s : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) →
     (E₁ ×ᵇ E₂) x →ₗ[ℂ] (F₁ ×ᵇ F₂) x}
 
-/-- **Entries of a symbol between direct sums.** If `s : E₁ ×ᵇ E₂ → F₁ ×ᵇ F₂` is a smooth
-homogeneous symbol of degree `m`, so is each of its entries `prᵢ ∘ s ∘ inⱼ : Eⱼ → Fᵢ`; this is the
-entry `F₁ ← E₁`. -/
+/-- *Entries of a symbol between direct sums.* If $`s : E_1 \times^{b} E_2 \to F_1 \times^{b} F_2`
+is a smooth homogeneous symbol of degree {lean}`m`, so is each of its entries
+$`pr_i \circ s \circ in_j : E_j \to F_i`; this is the entry $`F_1 \leftarrow E_1`. -/
 theorem fst_comp_comp_inl_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n (V₁ × V₂) (E₁ ×ᵇ E₂) (W₁ × W₂) (F₁ ×ᵇ F₂) m) :
     (fun x ξ ↦ LinearMap.fst ℂ (F₁ x) (F₂ x) ∘ₗ s x ξ ∘ₗ LinearMap.inl ℂ (E₁ x) (E₂ x)) ∈
@@ -158,8 +168,9 @@ theorem fst_comp_comp_inl_mem_sectionHomogeneousCotangentSymbols
     (inlLinearMap ℂ _ V₁ V₂ ∞ E₁ E₂) (fun _ _ ↦ sectionClassicalPrincipalSymbol_fstLinearMap)
     (fun _ _ ↦ sectionClassicalPrincipalSymbol_inlLinearMap) hs
 
-/-- The entry `F₁ ← E₂` of a smooth homogeneous symbol `s : E₁ ×ᵇ E₂ → F₁ ×ᵇ F₂` of degree `m` is
-a smooth homogeneous symbol of degree `m`. -/
+/-- The entry $`F_1 \leftarrow E_2` of a smooth homogeneous symbol
+$`s : E_1 \times^{b} E_2 \to F_1 \times^{b} F_2` of degree {lean}`m` is a smooth homogeneous symbol
+of degree {lean}`m`. -/
 theorem fst_comp_comp_inr_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n (V₁ × V₂) (E₁ ×ᵇ E₂) (W₁ × W₂) (F₁ ×ᵇ F₂) m) :
     (fun x ξ ↦ LinearMap.fst ℂ (F₁ x) (F₂ x) ∘ₗ s x ξ ∘ₗ LinearMap.inr ℂ (E₁ x) (E₂ x)) ∈
@@ -168,8 +179,9 @@ theorem fst_comp_comp_inr_mem_sectionHomogeneousCotangentSymbols
     (inrLinearMap ℂ _ V₁ V₂ ∞ E₁ E₂) (fun _ _ ↦ sectionClassicalPrincipalSymbol_fstLinearMap)
     (fun _ _ ↦ sectionClassicalPrincipalSymbol_inrLinearMap) hs
 
-/-- The entry `F₂ ← E₁` of a smooth homogeneous symbol `s : E₁ ×ᵇ E₂ → F₁ ×ᵇ F₂` of degree `m` is
-a smooth homogeneous symbol of degree `m`. -/
+/-- The entry $`F_2 \leftarrow E_1` of a smooth homogeneous symbol
+$`s : E_1 \times^{b} E_2 \to F_1 \times^{b} F_2` of degree {lean}`m` is a smooth homogeneous symbol
+of degree {lean}`m`. -/
 theorem snd_comp_comp_inl_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n (V₁ × V₂) (E₁ ×ᵇ E₂) (W₁ × W₂) (F₁ ×ᵇ F₂) m) :
     (fun x ξ ↦ LinearMap.snd ℂ (F₁ x) (F₂ x) ∘ₗ s x ξ ∘ₗ LinearMap.inl ℂ (E₁ x) (E₂ x)) ∈
@@ -178,8 +190,9 @@ theorem snd_comp_comp_inl_mem_sectionHomogeneousCotangentSymbols
     (inlLinearMap ℂ _ V₁ V₂ ∞ E₁ E₂) (fun _ _ ↦ sectionClassicalPrincipalSymbol_sndLinearMap)
     (fun _ _ ↦ sectionClassicalPrincipalSymbol_inlLinearMap) hs
 
-/-- The entry `F₂ ← E₂` of a smooth homogeneous symbol `s : E₁ ×ᵇ E₂ → F₁ ×ᵇ F₂` of degree `m` is
-a smooth homogeneous symbol of degree `m`. -/
+/-- The entry $`F_2 \leftarrow E_2` of a smooth homogeneous symbol
+$`s : E_1 \times^{b} E_2 \to F_1 \times^{b} F_2` of degree {lean}`m` is a smooth homogeneous symbol
+of degree {lean}`m`. -/
 theorem snd_comp_comp_inr_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n (V₁ × V₂) (E₁ ×ᵇ E₂) (W₁ × W₂) (F₁ ×ᵇ F₂) m) :
     (fun x ξ ↦ LinearMap.snd ℂ (F₁ x) (F₂ x) ∘ₗ s x ξ ∘ₗ LinearMap.inr ℂ (E₁ x) (E₂ x)) ∈
@@ -188,12 +201,13 @@ theorem snd_comp_comp_inr_mem_sectionHomogeneousCotangentSymbols
     (inrLinearMap ℂ _ V₁ V₂ ∞ E₁ E₂) (fun _ _ ↦ sectionClassicalPrincipalSymbol_sndLinearMap)
     (fun _ _ ↦ sectionClassicalPrincipalSymbol_inrLinearMap) hs
 
-/-- **Block symbols.** The family `E₁ ×ᵇ E₂ → F₁ ×ᵇ F₂` with matrix `[[s₁₁, s₁₂], [s₂₁, s₂₂]]` of
-smooth homogeneous symbols `sᵢⱼ : Eⱼ → Fᵢ` of degree `m`,
+/-- *Block symbols.* The family $`E_1 \times^{b} E_2 \to F_1 \times^{b} F_2` with matrix
+$`[[s_{11}, s_{12}], [s_{21}, s_{22}]]` of smooth homogeneous symbols $`s_{ij} : E_j \to F_i` of
+degree {lean}`m`,
 
-`(x, ξ) ↦ ((v₁, v₂) ↦ (s₁₁(x, ξ) v₁ + s₁₂(x, ξ) v₂, s₂₁(x, ξ) v₁ + s₂₂(x, ξ) v₂))`,
+$`(x, \xi) \mapsto ((v_1, v_2) \mapsto (s_{11}(x, \xi) v_1 + s_{12}(x, \xi) v_2, s_{21}(x, \xi) v_1 + s_{22}(x, \xi) v_2))`,
 
-is a smooth homogeneous symbol of degree `m`. -/
+is a smooth homogeneous symbol of degree {lean}`m`. -/
 theorem prod_coprod_mem_sectionHomogeneousCotangentSymbols
     (h₁₁ : s₁₁ ∈ sectionHomogeneousCotangentSymbols n V₁ E₁ W₁ F₁ m)
     (h₁₂ : s₁₂ ∈ sectionHomogeneousCotangentSymbols n V₂ E₂ W₁ F₁ m)
@@ -222,8 +236,9 @@ theorem prod_coprod_mem_sectionHomogeneousCotangentSymbols
   ext x ξ : 2
   ext <;> simp
 
-/-- **Block symbols.** The family `E₁ ×ᵇ E₂ → F₁ ×ᵇ F₂` with matrix `[[s₁₁, s₁₂], [s₂₁, s₂₂]]` is a
-smooth homogeneous symbol of degree `m` exactly when its four entries `sᵢⱼ : Eⱼ → Fᵢ` are. -/
+/-- *Block symbols.* The family $`E_1 \times^{b} E_2 \to F_1 \times^{b} F_2` with matrix
+$`[[s_{11}, s_{12}], [s_{21}, s_{22}]]` is a smooth homogeneous symbol of degree {lean}`m` exactly
+when its four entries $`s_{ij} : E_j \to F_i` are. -/
 theorem prod_coprod_mem_sectionHomogeneousCotangentSymbols_iff :
     (fun x ξ ↦ ((s₁₁ x ξ).coprod (s₁₂ x ξ)).prod ((s₂₁ x ξ).coprod (s₂₂ x ξ)) :
         (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) →
@@ -244,9 +259,9 @@ theorem prod_coprod_mem_sectionHomogeneousCotangentSymbols_iff :
   · convert snd_comp_comp_inr_mem_sectionHomogeneousCotangentSymbols h using 3 with x ξ
     ext; simp
 
-/-- **Symbols between direct sums.** A family `s` of linear maps between the fibres of `E₁ ×ᵇ E₂`
-and `F₁ ×ᵇ F₂` is a smooth homogeneous symbol of degree `m` exactly when its four entries
-`prᵢ ∘ s ∘ inⱼ : Eⱼ → Fᵢ` are. -/
+/-- *Symbols between direct sums.* A family {lean}`s` of linear maps between the fibres of
+{lean}`E₁ ×ᵇ E₂` and {lean}`F₁ ×ᵇ F₂` is a smooth homogeneous symbol of degree {lean}`m` exactly
+when its four entries $`pr_i \circ s \circ in_j : E_j \to F_i` are. -/
 theorem mem_sectionHomogeneousCotangentSymbols_prod_iff :
     s ∈ sectionHomogeneousCotangentSymbols n (V₁ × V₂) (E₁ ×ᵇ E₂) (W₁ × W₂) (F₁ ×ᵇ F₂) m ↔
       (fun x ξ ↦ LinearMap.fst ℂ (F₁ x) (F₂ x) ∘ₗ s x ξ ∘ₗ LinearMap.inl ℂ (E₁ x) (E₂ x)) ∈

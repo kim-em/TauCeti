@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.AsymptoticSum
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symbols homogeneous at large frequencies are classical
 
-A symbol `a` of order `m` which is homogeneous of degree `m` at large frequencies,
-`a(x, t ξ) = t ^ m a(x, ξ)` for `t ≥ 1` and `‖ξ‖ ≥ R` (`TauCeti.Symbol.IsHomogeneousAbove`), is a
-classical symbol with a single homogeneous term (`TauCeti.ClassicalSymbol.ofIsHomogeneousAbove`).
-Its principal symbol is the homogeneous extension of the values of `a` on a sphere `‖ξ‖ = R'` with
-`R' ≥ R`. More generally, the principal symbol of every classical symbol whose full symbol is
-homogeneous above the radius `R` agrees with the full symbol at the nonzero frequencies of norm at
-least `R` (`TauCeti.ClassicalSymbol.coefficient_principal_of_isHomogeneousAbove`). The
-homogeneous term of degree `m - j` of an asymptotic sum of such symbols `aₖ` of orders `m - k` is
-`aⱼ` at large frequencies
-(`TauCeti.ClassicalSymbol.coefficient_term_ofIsAsymptoticSum_ofIsHomogeneousAbove`).
+A symbol $`a` of order $`m` which is homogeneous of degree $`m` at large frequencies,
+$`a(x, t \xi) = t^m a(x, \xi)` for $`t \ge 1` and $`\|\xi\| \ge R`
+({name}`TauCeti.Symbol.IsHomogeneousAbove`), is a classical symbol with a single homogeneous term
+({forward}`TauCeti.ClassicalSymbol.ofIsHomogeneousAbove`). Its principal symbol is the homogeneous
+extension of the values of $`a` on a sphere $`\|\xi\| = R'` with $`R' \ge R`. More generally, the
+principal symbol of every classical symbol whose full symbol is homogeneous above the radius $`R`
+agrees with the full symbol at the nonzero frequencies of norm at least $`R`
+({forward}`TauCeti.ClassicalSymbol.coefficient_principal_of_isHomogeneousAbove`). The homogeneous
+term of degree $`m - j` of an asymptotic sum of such symbols $`a_k` of orders $`m - k` is $`a_j` at
+large frequencies
+({forward}`TauCeti.ClassicalSymbol.coefficient_term_ofIsAsymptoticSum_ofIsHomogeneousAbove`).
 
-Symbols of this kind arise from constructions that commute with the dilations of the frequency
-only away from the origin, where smoothness has to be restored by a cutoff, for instance the
-integrals of quasi-homogeneous parameter-dependent symbols along the spectral parameter that give
-the complex powers of elliptic operators (`TauCeti.ParameterSymbol.classicalBalakrishnanIntegral`).
+Symbols of this kind arise from constructions that commute with the dilations of the frequency only
+away from the origin, where smoothness has to be restored by a cutoff, for instance the integrals of
+quasi-homogeneous parameter-dependent symbols along the spectral parameter that give the complex
+powers of elliptic operators
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Balakrishnan")}`TauCeti.ParameterSymbol.classicalBalakrishnanIntegral`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5.
 -/
 
 public section
@@ -45,9 +50,10 @@ open Filter HomogeneousSymbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m R : ℝ}
 
-/-- **The principal symbol of a symbol homogeneous at large frequencies.** If the full symbol of a
-classical symbol `a` of order `m` is homogeneous of degree `m` above the radius `R`, its principal
-symbol agrees with it at every nonzero frequency of norm at least `R`. -/
+/-- *The principal symbol of a symbol homogeneous at large frequencies.* If the full symbol of a
+classical symbol {lean}`a` of order {lean}`m` is homogeneous of degree {lean}`m` above the radius
+{lean}`R`, its principal symbol agrees with it at every nonzero frequency of norm at least
+{lean}`R`. -/
 theorem coefficient_principal_of_isHomogeneousAbove (a : ClassicalSymbol n V W m)
     (ha : a.toSymbol.IsHomogeneousAbove m R) {x ξ : CoordinateSpace n} (hξ : R ≤ ‖ξ‖)
     (hξ0 : ξ ≠ 0) : a.principal.coefficient (x, ξ) = a.toSymbol.coefficient (x, ξ) := by
@@ -58,16 +64,17 @@ theorem coefficient_principal_of_isHomogeneousAbove (a : ClassicalSymbol n V W m
   rw [Symbol.isHomogeneousAbove_iff.1 ha x ξ hξ t ht, smul_smul,
     ← Real.rpow_add (zero_lt_one.trans_le ht), neg_add_cancel, Real.rpow_zero, one_smul]
 
-/-- The homogeneous symbol of degree `m` whose values on the sphere `‖ξ‖ = r` are those of `a`:
-the homogeneous extension of `η ↦ r ^ (-m) a(x, r η)` from the unit sphere. -/
+/-- The homogeneous symbol of degree {lean}`m` whose values on the sphere $`\|\xi\| = r` are those
+of {lean}`a`: the homogeneous extension of $`\eta \mapsto r^{-m} a(x, r \eta)` from the unit sphere.
+-/
 private def sphereExtension (a : Symbol n V W m) (r : ℝ) :
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m :=
   ofSphere m (fun p ↦ (r ^ m)⁻¹ • a.coefficient (p.1, r • p.2))
     ((a.contDiff_coefficient.comp (contDiff_fst.prodMk (contDiff_snd.const_smul r))).const_smul
       _).contDiffOn
 
-/-- For `r > 0`, the extension of the values of a symbol homogeneous of degree `m` above a radius
-`R ≤ r` agrees with the symbol at the frequencies of norm at least `r`. -/
+/-- For $`r > 0`, the extension of the values of a symbol homogeneous of degree {lean}`m` above a
+radius $`R \le r` agrees with the symbol at the frequencies of norm at least {lean}`r`. -/
 private theorem coefficient_sphereExtension {a : Symbol n V W m} (ha : a.IsHomogeneousAbove m R)
     {r : ℝ} (hr : 0 < r) (hRr : R ≤ r) {x ξ : CoordinateSpace n} (hξ : r ≤ ‖ξ‖) :
     (sphereExtension a r).coefficient (x, ξ) = a.coefficient (x, ξ) := by
@@ -84,10 +91,10 @@ private theorem coefficient_sphereExtension {a : Symbol n V W m} (ha : a.IsHomog
   rw [sphereExtension, coefficient_ofSphere_of_ne_zero _ _ (norm_pos_iff.1 hξ0), smul_smul,
     smul_smul, h, Real.div_rpow hξ0.le hr.le, div_eq_mul_inv, mul_comm r]
 
-/-- **A symbol homogeneous at large frequencies is classical.** A symbol `a` of order `m` which is
-homogeneous of degree `m` above some radius is a classical symbol, whose principal symbol agrees
-with `a` at large frequencies
-(`TauCeti.ClassicalSymbol.coefficient_principal_of_isHomogeneousAbove`) and whose other
+/-- *A symbol homogeneous at large frequencies is classical.* A symbol {lean}`a` of order {lean}`m`
+which is homogeneous of degree {lean}`m` above some radius is a classical symbol, whose principal
+symbol agrees with {lean}`a` at large frequencies
+({name}`TauCeti.ClassicalSymbol.coefficient_principal_of_isHomogeneousAbove`) and whose other
 homogeneous terms vanish. -/
 def ofIsHomogeneousAbove (a : Symbol n V W m) (ha : ∃ R, a.IsHomogeneousAbove m R) :
     ClassicalSymbol n V W m :=
@@ -105,11 +112,11 @@ theorem toSymbol_ofIsHomogeneousAbove : (ofIsHomogeneousAbove a ha).toSymbol = a
 theorem term_ofIsHomogeneousAbove_succ (j : ℕ) : (ofIsHomogeneousAbove a ha).term (j + 1) = 0 :=
   term_ofEqHomogeneous_succ _ _ _ j
 
-/-- **The terms of an asymptotic sum of symbols homogeneous at large frequencies.** Let `b` be an
-asymptotic sum of symbols `aₖ` of orders `m - k`, each homogeneous of degree `m - k` above some
-radius and so classical with a single homogeneous term. The homogeneous term of degree `m - j` of
-the classical symbol `b` is `aⱼ` at every nonzero frequency of norm at least a radius above which
-`aⱼ` is homogeneous. -/
+/-- *The terms of an asymptotic sum of symbols homogeneous at large frequencies.* Let {lean}`b` be
+an asymptotic sum of symbols $`a_k` of orders $`m - k`, each homogeneous of degree $`m - k` above
+some radius and so classical with a single homogeneous term. The homogeneous term of degree $`m - j`
+of the classical symbol {lean}`b` is $`a_j` at every nonzero frequency of norm at least a radius
+above which $`a_j` is homogeneous. -/
 theorem coefficient_term_ofIsAsymptoticSum_ofIsHomogeneousAbove {b : Symbol n V W m}
     {as : ∀ k : ℕ, Symbol n V W (m - k)} (has : ∀ k, ∃ R, (as k).IsHomogeneousAbove (m - k) R)
     (hb : (Symbol.inclusion (by simp) b : Symbol n V W (m - ((0 : ℕ) : ℝ))).IsAsymptoticSum

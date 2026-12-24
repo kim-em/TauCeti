@@ -14,59 +14,72 @@ import TauCeti.Analysis.Pseudodifferential.Sobolev
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zygmund estimates for pseudodifferential operators with compact spatial support
 
-Let `a` be a symbol of order `m` on `ℝⁿ` (`TauCeti.Symbol n V W m`) that vanishes for positions
-outside a compact set, with values in operators between finite-dimensional complex normed spaces.
-The Hölder–Zygmund space `𝒞^r = B^r_{∞,∞}` (`TauCeti.BesovSpace V φ r ∞ ∞`) is measured by the
-Littlewood–Paley blocks `Δⱼ` through `supⱼ 2^{jr} ‖Δⱼ u‖_∞`. This file proves that `Op(a)` maps
-`𝒞^r` to `𝒞^{r - m}`, losing at most `m` orders of smoothness, for every real `r`: on Schwartz
-functions,
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` ({name}`TauCeti.Symbol` with parameters $`n`,
+$`V`, $`W`, $`m`) that vanishes for positions outside a compact set, with values in operators
+between finite-dimensional complex normed spaces. The Hölder–Zygmund space
+$`\mathcal{C}^r = B^r_{\infty,\infty}` ({name}`TauCeti.BesovSpace` with parameters
+$`V`, $`\varphi`, $`r`, $`\infty`, $`\infty`) is measured by the Littlewood–Paley blocks
+$`\Delta_j` through $`\sup_j 2^{jr} \|\Delta_j u\|_{\infty}`. This file
+proves that $`\operatorname{Op}(a)` maps $`\mathcal{C}^r` to $`\mathcal{C}^{r - m}`, losing at most
+$`m` orders of smoothness, for every real $`r`: on Schwartz functions,
 
-`‖Op(a) u‖_{𝒞^{r - m}} ≤ C ‖u‖_{𝒞^r}`
+$`\|\operatorname{Op}(a) u\|_{\mathcal{C}^{r - m}} \le C \|u\|_{\mathcal{C}^r}`
 
-(`HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional`),
-in the blockwise form `2^{(r - m) j} ‖Δⱼ Op(a) u‖_∞ ≤ C supₖ 2^{rk} ‖Δₖ u‖_∞`
-(`Symbol.HasCompactSpatialSupport.exists_rpow_mul_norm_fourierMultiplierCLM_quantizeUniformCLM_le`).
-The constant does not depend on `u`. These are the Zygmund estimates of the Euclidean calculus,
-the input for the Zygmund mapping of localized operators and for Schauder-type elliptic
-regularity. The space `𝒞^r` contains bounded functions with no decay, so Schwartz functions are
-not dense in it; extending the estimate from Schwartz functions to distributions is a separate
-step.
+({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional)}`HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional`),
+in the blockwise form
+$`2^{(r - m) j} \|\Delta_j \operatorname{Op}(a) u\|_{\infty} \le C \sup_k 2^{rk} \|\Delta_k u\|_{\infty}`
+({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.exists_rpow_mul_norm_fourierMultiplierCLM_quantizeUniformCLM_le)}`Symbol.HasCompactSpatialSupport.exists_rpow_mul_norm_fourierMultiplierCLM_quantizeUniformCLM_le`).
+The constant does not depend on $`u`. These are the Zygmund estimates of the Euclidean calculus, the
+input for the Zygmund mapping of localized operators and for Schauder-type elliptic regularity. The
+space $`\mathcal{C}^r` contains bounded functions with no decay, so Schwartz functions are not dense
+in it; extending the estimate from Schwartz functions to distributions is a separate step.
 
-For scalar symbols (`TauCeti.Symbol n ℂ ℂ m`, acting on complex-valued functions) the estimate
-holds more generally on `B^r_{p,∞}` for every `1 ≤ p ≤ ∞`, which includes `𝒞^r` at `p = ∞`:
-that is `TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`
-in `TauCeti.Analysis.Pseudodifferential.Besov`. This file treats operator-valued symbols
-`TauCeti.Symbol n V W m` between finite-dimensional spaces, for `p = q = ∞` only.
+For scalar symbols ({forward_lean}`TauCeti.Symbol n ℂ ℂ m`, acting on complex-valued functions) the
+estimate holds more generally on $`B^r_{p,\infty}` for every $`1 \le p \le \infty`, which includes
+$`\mathcal{C}^r` at $`p = \infty`: that is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Besov")}`TauCeti.Symbol.HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le`
+in {module -checked}`TauCeti.Analysis.Pseudodifferential.Besov`. This file treats operator-valued
+symbols {name}`TauCeti.Symbol` with parameters $`n`, $`V`, $`W`, $`m` between finite-dimensional
+spaces, for $`p = q = \infty` only.
 
 ## The argument
 
-Write `â(θ, ξ)` for the Fourier transform of the position slice `x ↦ a(x, ξ)` at `θ`. Since `a`
-has compact spatial support, `â(θ, ξ)` decays faster than any power of `⟨θ⟩`, with symbol
-estimates of order `m` in `ξ`. Expanding `a` in its Fourier transform in the position writes
-`Op(a)` as the superposition `∫ 𝐞 ⟪θ, ·⟫ â(θ, D) dθ` of modulated Fourier multipliers. A frequency
-cutoff `ψ` of `Op(a) u` is then the superposition of `𝐞 ⟪θ, ·⟫ 𝓕⁻ (ψ (· + θ) â(θ, 2π ·) 𝓕 u)`
-(`TauCeti.Symbol.HasCompactSpatialSupport.fourierInv_smul_fourier_quantizeSchwartzValue`).
+Write $`\hat{a}(\theta, \xi)` for the Fourier transform of the position slice $`x \mapsto a(x, \xi)`
+at $`\theta`. Since $`a` has compact spatial support, $`\hat{a}(\theta, \xi)` decays faster than any
+power of $`\langle\theta\rangle`, with symbol estimates of order $`m` in $`\xi`. Expanding $`a` in
+its Fourier transform in the position writes $`\operatorname{Op}(a)` as the superposition
+$`\int \mathbf{e}\langle\theta, \cdot\rangle \hat{a}(\theta, D) \, d\theta` of modulated Fourier
+multipliers. A frequency cutoff $`\psi` of $`\operatorname{Op}(a) u` is then the superposition of
+$`\mathbf{e}\langle\theta, \cdot\rangle \mathcal{F}^- (\psi(\cdot + \theta) \hat{a}(\theta, 2\pi \cdot) \mathcal{F} u)`
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourierInv_smul_fourier_quantizeSchwartzValue`).
 
-For `ψ = ψⱼ`, the translate `ψⱼ (· + θ)` meets only the pieces `ψₖ` with
-`2^{|j - k|} ≤ c (1 + ‖θ‖)` (`ContDiffBump.two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero`),
-so it sees only `O(⟨θ⟩)` blocks `Δₖ u`. On each of them, the modulated multiplier is a convolution
-with `𝓕⁻ ψⱼ (· + θ)`, whose `L¹` norm is that of `𝓕⁻ ψⱼ`, after a convolution with the kernel of
-`Ψₖ(ζ) â(θ, 2πζ)`, for the enlarged cutoff `Ψₖ` equal to `1` on the support of `ψₖ`. That kernel
-has `L¹` norm `O(2^{km} ⟨θ⟩ ^ (-ρ))` for every `ρ`
-(`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le_of_finiteDimensional`, applied
-uniformly in `θ`). Since `2^{(r - m)(j - k)} ≤ (c (1 + ‖θ‖)) ^ |r - m|` for the pieces met, the
-contribution of `θ` to `2^{(r - m) j} ‖Δⱼ Op(a) u‖_∞` is `O(⟨θ⟩ ^ (-(n + 1)))` times
-`supₖ 2^{rk} ‖Δₖ u‖_∞`, which is integrable in `θ`.
+For $`\psi = \psi_j`, the translate $`\psi_j (\cdot + \theta)` meets only the pieces $`\psi_k` with
+$`2^{|j - k|} \le c (1 + \|\theta\|)`
+({name}`ContDiffBump.two_pow_le_of_inhomogeneousLittlewoodPaley_add_ne_zero`), so it sees only
+$`O(\langle\theta\rangle)` blocks $`\Delta_k u`. On each of them, the modulated multiplier is a
+convolution with $`\mathcal{F}^- \psi_j (\cdot + \theta)`, whose $`L^1` norm is that of
+$`\mathcal{F}^- \psi_j`, after a convolution with the kernel of
+$`\Psi_k(\zeta) \hat{a}(\theta, 2\pi\zeta)`, for the enlarged cutoff $`\Psi_k` equal to $`1` on the
+support of $`\psi_k`. That kernel has $`L^1` norm $`O(2^{km} \langle\theta\rangle^{-\rho})` for
+every $`\rho` ({name}`TauCeti.exists_integral_norm_fourierInv_cutoff_smul_le_of_finiteDimensional`,
+applied uniformly in $`\theta`). Since $`2^{(r - m)(j - k)} \le (c (1 + \|\theta\|))^{|r - m|}` for
+the pieces met, the contribution of $`\theta` to
+$`2^{(r - m) j} \|\Delta_j \operatorname{Op}(a) u\|_{\infty}` is
+$`O(\langle\theta\rangle^{-(n + 1)})` times $`\sup_k 2^{rk} \|\Delta_k u\|_{\infty}`, which is
+integrable in $`\theta`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (3.31)–(3.34).
-* M. Taylor, *Pseudodifferential Operators and Nonlinear PDE*, Birkhäuser, 1991, Chapter 2.
+* M. Taylor, _Pseudodifferential Operators and Nonlinear PDE_, Birkhäuser, 1991, Chapter 2.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Section 2.7.
 -/
@@ -88,8 +101,12 @@ variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [Nor
 section Superposition
 
 /-- The integrands of the superposition formula are integrable on the product: with
-`G θ ζ = â(θ, 2πζ) 𝓕 u ζ`, both `(η, ζ) ↦ 𝐞 ⟪η, x⟫ ψ(η) G(η - ζ, ζ)` and
-`(θ, ζ) ↦ 𝐞 ⟪θ + ζ, x⟫ ψ(θ + ζ) G(θ, ζ)`, since `‖G θ ζ‖ ≤ B ⟨ζ⟩ ^ m ‖𝓕 u ζ‖ ⟨θ⟩ ^ (-(n + 1))`. -/
+$`G(\theta, \zeta) = \hat{a}(\theta, 2\pi\zeta) (\mathcal{F} u)(\zeta)`, both
+$`(\eta, \zeta) \mapsto \mathbf{e}\langle\eta, x\rangle \psi(\eta) G(\eta - \zeta, \zeta)` and
+$`(\theta, \zeta) \mapsto \mathbf{e}\langle\theta + \zeta, x\rangle \psi(\theta + \zeta) G(\theta, \zeta)`,
+since
+$`\|G \theta \zeta\| \le B \langle\zeta\rangle^m \|\mathcal{F} u \zeta\| \langle\theta\rangle^{-(n + 1)}`.
+-/
 private theorem HasCompactSpatialSupport.integrable_superposition
     (ha : a.HasCompactSpatialSupport) {ψ : CoordinateSpace n → ℂ} (hψ : Continuous ψ)
     (hψi : Integrable ψ) {D : ℝ} (hψD : ∀ ξ, ‖ψ ξ‖ ≤ D) (u : 𝓢(CoordinateSpace n, V))
@@ -133,11 +150,14 @@ private theorem HasCompactSpatialSupport.integrable_superposition
   · simp only [Function.uncurry, Circle.norm_smul, norm_smul]
     exact mul_le_mul (hψD _) (hGle _ _) (norm_nonneg _) ((norm_nonneg _).trans (hψD 0))
 
-/-- **A frequency cutoff of a quantization as a superposition.** Let `a` be a symbol with compact
-spatial support and `ψ` a bounded integrable continuous function. For a Schwartz function `u`,
-the frequency cutoff `𝓕⁻ (ψ 𝓕 (Op(a) u))` of `Op(a) u` is the superposition over `θ` of the
-modulated functions `𝐞 ⟪θ, ·⟫ 𝓕⁻ (ψ (· + θ) â(θ, 2π ·) 𝓕 u)`, where `â(θ, ξ)` is the Fourier
-transform of the position slice `x ↦ a(x, ξ)` at `θ`. -/
+/-- *A frequency cutoff of a quantization as a superposition.* Let {lean}`a` be a symbol with
+compact spatial support and {lean}`ψ` a bounded integrable continuous function. For a Schwartz
+function {lean}`u`, the frequency cutoff
+$`\mathcal{F}^- (\psi \mathcal{F} (\operatorname{Op}(a) u))` of $`\operatorname{Op}(a) u` is the
+superposition over $`\theta` of the modulated functions
+$`\mathbf{e}\langle\theta, \cdot\rangle \mathcal{F}^- (\psi(\cdot + \theta) \hat{a}(\theta, 2\pi \cdot) \mathcal{F} u)`,
+where $`\hat{a}(\theta, \xi)` is the Fourier transform of the position slice $`x \mapsto a(x, \xi)`
+at $`\theta`. -/
 theorem HasCompactSpatialSupport.fourierInv_smul_fourier_quantizeSchwartzValue
     (ha : a.HasCompactSpatialSupport) {ψ : CoordinateSpace n → ℂ} (hψ : Continuous ψ)
     (hψi : Integrable ψ) {D : ℝ} (hψD : ∀ ξ, ‖ψ ξ‖ ≤ D) (u : 𝓢(CoordinateSpace n, V))
@@ -180,10 +200,10 @@ section Estimates
 variable [CompleteSpace V] [FiniteDimensional ℂ V] [CompleteSpace W] [FiniteDimensional ℂ W]
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Kernels of the dyadic pieces of the rescaled slices.** For a symbol of order `m` with
-compact spatial support, the kernels of `Ψₖ(ζ) â(θ, 2πζ)`, for the enlarged Littlewood–Paley
-cutoffs `Ψₖ`, have `L¹` norm `O((2^k) ^ m ⟨θ⟩ ^ (-ρ))`, uniformly in `k` and `θ`, for every
-`ρ`. -/
+/-- *Kernels of the dyadic pieces of the rescaled slices.* For a symbol of order {lean}`m` with
+compact spatial support, the kernels of $`\Psi_k(\zeta) \hat{a}(\theta, 2\pi\zeta)`, for the
+enlarged Littlewood–Paley cutoffs $`\Psi_k`, have $`L^1` norm
+$`O((2^k)^m \langle\theta\rangle^{-\rho})`, uniformly in $`k` and $`\theta`, for every {lean}`ρ`. -/
 private theorem HasCompactSpatialSupport.exists_integral_norm_fourierInv_cutoff_slice_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) (L : ℕ)
     (ρ : ℝ) :
@@ -213,10 +233,11 @@ private theorem HasCompactSpatialSupport.exists_integral_norm_fourierInv_cutoff_
   ring
 
 omit [CompleteSpace V] [FiniteDimensional ℂ V] [CompleteSpace W] [FiniteDimensional ℂ W] in
-/-- **Decomposition of a translate along the pieces.** If `2^j φ.rOut + ‖θ‖ ≤ 2^K φ.rIn`, the
-modulated piece attached to `θ` is the sum over `k ≤ K` of the same integrals with `𝓕 u`
-replaced by `ψₖ 𝓕 u = 𝓕 (Δₖ u)`: on the support of `ψⱼ (· + θ)` the pieces `ψₖ`, `k ≤ K`,
-sum to `1`. -/
+/-- *Decomposition of a translate along the pieces.* If
+{lean}`2 ^ j * φ.rOut + ‖θ‖ ≤ 2 ^ K * φ.rIn`, the modulated piece attached to {lean}`θ` is the sum
+over $`k \le K` of the same integrals with {lean}`𝓕 u` replaced by
+$`\psi_k \mathcal{F} u = \mathcal{F}(\Delta_k u)`: on the support of $`\psi_j (\cdot + \theta)` the
+pieces $`\psi_k`, $`k \le K`, sum to $`1`. -/
 private theorem HasCompactSpatialSupport.integral_fourierChar_smul_eq_sum
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n))
     (u : 𝓢(CoordinateSpace n, V)) (j : ℕ) (x θ : CoordinateSpace n) {K : ℕ}
@@ -262,8 +283,10 @@ private theorem HasCompactSpatialSupport.integral_fourierChar_smul_eq_sum
   rw [h1, one_smul]
 
 omit [CompleteSpace V] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **The terms of the decomposition.** The term of the decomposition of the modulated piece
-attached to `θ` along `ψₖ` is bounded by `‖𝓕⁻ ψⱼ‖₁ ‖𝓕⁻ (Ψₖ â(θ, 2π ·))‖₁ ‖Δₖ u‖_∞`. -/
+/-- *The terms of the decomposition.* The term of the decomposition of the modulated piece attached
+to {lean}`θ` along $`\psi_k` is bounded by
+$`\|\mathcal{F}^- \psi_j\|_1 \|\mathcal{F}^- (\Psi_k \hat{a}(\theta, 2\pi \cdot))\|_1 \|\Delta_k u\|_{\infty}`.
+-/
 private theorem HasCompactSpatialSupport.norm_integral_fourierChar_smul_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) {L : ℕ}
     (hL : ∀ j k : ℕ, j + L ≤ k → ∀ ξ : CoordinateSpace n,
@@ -325,9 +348,9 @@ private theorem HasCompactSpatialSupport.norm_integral_fourierChar_smul_le
     ((norm_nonneg _).trans (hM 0))) ContinuousLinearMap.norm_id_le
 
 omit [CompleteSpace V] [FiniteDimensional ℂ V] [CompleteSpace W] [FiniteDimensional ℂ W] in
-/-- **Distant pieces do not contribute.** The term of the decomposition of the modulated piece
-attached to `θ` along `ψₖ` vanishes unless `2^j ≤ Q 2^k` and `2^k ≤ Q 2^j`, where
-`Q = 2 (φ.rOut + 1) / φ.rIn (1 + ‖θ‖)`. -/
+/-- *Distant pieces do not contribute.* The term of the decomposition of the modulated piece
+attached to {lean}`θ` along $`\psi_k` vanishes unless $`2^j \le Q 2^k` and $`2^k \le Q 2^j`, where
+$`Q` = {lean}`2 * (φ.rOut + 1) / φ.rIn * (1 + ‖θ‖)`. -/
 private theorem integral_fourierChar_smul_eq_zero (φ : ContDiffBump (0 : CoordinateSpace n))
     (g : CoordinateSpace n → V →L[ℂ] W) (u : 𝓢(CoordinateSpace n, V)) {j k : ℕ}
     (x θ : CoordinateSpace n)
@@ -345,10 +368,12 @@ private theorem integral_fourierChar_smul_eq_zero (φ : ContDiffBump (0 : Coordi
   · simp [hk]
 
 omit [CompleteSpace V] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **The weighted bound for one term.** If `2^j ≤ Q 2^k` and `2^k ≤ Q 2^j`, the term of the
-decomposition along `ψₖ`, weighted by `2^{(r - m) j}`, is at most `Cψ CK ⟨θ⟩ ^ (-ρ) M Q ^ |r - m|`,
-given the kernel bounds `‖𝓕⁻ ψⱼ‖₁ ≤ Cψ` and `‖𝓕⁻ (Ψₖ â(θ, 2π ·))‖₁ ≤ CK (2^k) ^ m ⟨θ⟩ ^ (-ρ)` and
-the block bounds `2^{rk} ‖Δₖ u‖_∞ ≤ M`. -/
+/-- *The weighted bound for one term.* If $`2^j \le Q 2^k` and $`2^k \le Q 2^j`, the term of the
+decomposition along $`\psi_k`, weighted by $`2^{(r - m) j}`, is at most
+$`C_\psi C_K \langle\theta\rangle^{-\rho} M Q^{|r - m|}`, given the kernel bounds
+$`\|\mathcal{F}^- \psi_j\|_1 \le C_\psi` and
+$`\|\mathcal{F}^- (\Psi_k \hat{a}(\theta, 2\pi \cdot))\|_1 \le C_K (2^k)^m \langle\theta\rangle^{-\rho}`
+and the block bounds $`2^{rk} \|\Delta_k u\|_{\infty} \le M`. -/
 private theorem HasCompactSpatialSupport.two_rpow_mul_norm_integral_fourierChar_smul_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) {L : ℕ}
     (hL : ∀ j k : ℕ, j + L ≤ k → ∀ ξ : CoordinateSpace n,
@@ -395,8 +420,10 @@ private theorem HasCompactSpatialSupport.two_rpow_mul_norm_integral_fourierChar_
         exact two_rpow_mul_sub_le_rpow_abs hk.1 hk.2 _
 
 omit [CompleteSpace V] [FiniteDimensional ℂ V] [CompleteSpace W] [FiniteDimensional ℂ W] in
-/-- The arithmetic of the final bound for one translate: with `Q = c (1 + ‖θ‖)` and `s ≥ 0`,
-`(2Q + 1) A ⟨θ⟩ ^ (-(n + 2 + s)) M Q ^ s ≤ 3 A (2c) ^ (1 + s) ⟨θ⟩ ^ (-(n + 1)) M`. -/
+/-- The arithmetic of the final bound for one translate: with $`Q = c (1 + \|\theta\|)` and
+$`s \ge 0`,
+$`(2Q + 1) A \langle\theta\rangle^{-(n + 2 + s)} M Q^s \le 3 A (2c)^{1 + s} \langle\theta\rangle^{-(n + 1)} M`.
+-/
 private theorem two_mul_add_one_mul_le {c M A s : ℝ} (hc : 1 ≤ c) (hM : 0 ≤ M) (hA : 0 ≤ A)
     (hs : 0 ≤ s) (θ : CoordinateSpace n) :
     (2 * (c * (1 + ‖θ‖)) + 1) *
@@ -425,12 +452,14 @@ private theorem two_mul_add_one_mul_le {c M A s : ℝ} (hc : 1 ≤ c) (hM : 0 �
     _ = _ := by rw [← h3]; ring
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **The estimate for one translate.** Let `a` be a symbol of order `m` with compact spatial
-support and `r` real. There is `C` such that, for a Schwartz function `u` whose Littlewood–Paley
-blocks satisfy `2^{rk} ‖Δₖ u‖_∞ ≤ M`, the modulated piece of `Δⱼ Op(a) u` attached to the
-translation `θ` is bounded by `2^{-(r - m) j} C ⟨θ⟩ ^ (-(n + 1)) M`. The translate `ψⱼ (· + θ)`
-meets only the pieces `ψₖ` with `2^|j - k| ≲ ⟨θ⟩`, of which there are `O(⟨θ⟩)`, and each of them
-contributes `O(2^{(m - r) k} ⟨θ⟩ ^ (-ρ) M)`, for any `ρ`. -/
+/-- *The estimate for one translate.* Let {lean}`a` be a symbol of order {lean}`m` with compact
+spatial support and {lean}`r` real. There is $`C` such that, for a Schwartz function $`u` whose
+Littlewood–Paley blocks satisfy $`2^{rk} \|\Delta_k u\|_{\infty} \le M`, the modulated piece of
+$`\Delta_j \operatorname{Op}(a) u` attached to the translation $`\theta` is bounded by
+$`2^{-(r - m) j} C \langle\theta\rangle^{-(n + 1)} M`. The translate $`\psi_j (\cdot + \theta)`
+meets only the pieces $`\psi_k` with $`2^{|j - k|} \lesssim \langle\theta\rangle`, of which there
+are $`O(\langle\theta\rangle)`, and each of them contributes
+$`O(2^{(m - r) k} \langle\theta\rangle^{-\rho} M)`, for any $`\rho`. -/
 private theorem HasCompactSpatialSupport.exists_norm_integral_fourierChar_smul_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) (r : ℝ) :
     ∃ C, ∀ (u : 𝓢(CoordinateSpace n, V)) (M : ℝ),
@@ -488,12 +517,13 @@ private theorem HasCompactSpatialSupport.exists_norm_integral_fourierChar_smul_l
 /-! ### The Zygmund estimate -/
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- **Dyadic blocks of a quantization.** Let `a` be a symbol of order `m` with compact spatial
-support between finite-dimensional spaces, `φ` the bump function of a Littlewood–Paley
-partition and `r` real. There is `C ≥ 0` such that for every Schwartz function `u` and every `M`
-with `2^{rk} ‖Δₖ u‖_∞ ≤ M` for all `k`, the blocks of `Op(a) u` satisfy
-`2^{(r - m) j} ‖Δⱼ Op(a) u‖_∞ ≤ C M` for all `j`: `Op(a)` lowers the Zygmund smoothness, measured by
-the blocks, by `m`. -/
+/-- *Dyadic blocks of a quantization.* Let {lean}`a` be a symbol of order {lean}`m` with compact
+spatial support between finite-dimensional spaces, {lean}`φ` the bump function of a Littlewood–Paley
+partition and {lean}`r` real. There is $`C \ge 0` such that for every Schwartz function $`u` and
+every $`M` with $`2^{rk} \|\Delta_k u\|_{\infty} \le M` for all $`k`, the blocks of
+$`\operatorname{Op}(a) u` satisfy
+$`2^{(r - m) j} \|\Delta_j \operatorname{Op}(a) u\|_{\infty} \le C M` for all $`j`:
+$`\operatorname{Op}(a)` lowers the Zygmund smoothness, measured by the blocks, by {lean}`m`. -/
 theorem HasCompactSpatialSupport.exists_rpow_mul_norm_fourierMultiplierCLM_quantizeUniformCLM_le
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) (r : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ (u : 𝓢(CoordinateSpace n, V)) (M : ℝ),
@@ -546,11 +576,13 @@ theorem HasCompactSpatialSupport.exists_rpow_mul_norm_fourierMultiplierCLM_quant
         rw [integral_const_mul, integral_mul_const, integral_const_mul,
           mul_inv_cancel_left₀ (by positivity)]
 
-/-- **Zygmund estimate for pseudodifferential operators with compact spatial support.** Let `a`
-be a symbol of order `m` with compact spatial support between finite-dimensional complex normed
-spaces, and `r` real. There is `C ≥ 0` such that for every Schwartz function `u`, the norm of
-`Op(a) u` in the Hölder–Zygmund space `𝒞^{r - m} = B^{r - m}_{∞,∞}` is at most `C` times the norm
-of `u` in `𝒞^r = B^r_{∞,∞}`: `‖Op(a) u‖_{𝒞^{r - m}} ≤ C ‖u‖_{𝒞^r}`. -/
+/-- *Zygmund estimate for pseudodifferential operators with compact spatial support.* Let {lean}`a`
+be a symbol of order {lean}`m` with compact spatial support between finite-dimensional complex
+normed spaces, and {lean}`r` real. There is $`C \ge 0` such that for every Schwartz function $`u`,
+the norm of $`\operatorname{Op}(a) u` in the Hölder–Zygmund space
+$`\mathcal{C}^{r - m} = B^{r - m}_{\infty,\infty}` is at most $`C` times the norm of $`u` in
+$`\mathcal{C}^r = B^r_{\infty,\infty}`:
+$`\|\operatorname{Op}(a) u\|_{\mathcal{C}^{r - m}} \le C \|u\|_{\mathcal{C}^r}`. -/
 theorem
     HasCompactSpatialSupport.exists_norm_toBesovSpaceCLM_quantizeUniformCLM_le_of_finiteDimensional
     (ha : a.HasCompactSpatialSupport) (φ : ContDiffBump (0 : CoordinateSpace n)) (r : ℝ) :

@@ -7,73 +7,80 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Balakrishnan
 public import TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Expansion.NegativePower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balakrishnan integrals of chart quantizations of expansion parametrices on a bundle
 
-Let `E` be a smooth complex vector bundle over a manifold `M` modelled on `ℝⁿ`, with model fibre a
-finite-dimensional complex inner product space `V`, and with Sobolev spaces `H^r(M; E)` read
-through chart and frame data (`TauCeti.sectionChartSobolevSpace`). Seeley's construction of the
-negative powers `A^{-σ}`, `0 < σ < 1`, of a strictly positive elliptic operator `A` of order `d`
-on the sections of `E` integrates parametrices of the normalized resolvent `(1 - r A)⁻¹`,
-`r = 1 / λ`, along the negative real axis by Balakrishnan's formula
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) t (A + t)⁻¹ dt`. To invert `1 - r A` on the whole
-axis, the symbol of `A` in each chart `cᵢ` and frame is expanded as `pᵢ + aᵢ₀ + aᵢ₁ + ⋯` around a
-leading part `pᵢ` with values in the operators on `V`, parameter-elliptic on a set `Rᵢ` of
-reciprocal parameters containing the open negative real axis, with `pᵢ` homogeneous of degree `d`
-and `aᵢₗ` homogeneous of degree `d - (l + 1)` above a radius `ϱᵢ`. Let `Bₙ,ᵢ` be the truncation to
-`N` terms of the formal right parametrix of `1 - r (pᵢ + aᵢ₀ + aᵢ₁ + ⋯)`
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`) and `ψ₁ᵢ` a cutoff in
-the chart. This file treats the chart quantization between the bundles
-(`TauCeti.sectionChartSobolevQuantization`) of the symbols `ψ₁ᵢ Bₙ,ᵢ(r)`, written `Op(ψ₁ Bₙ(r))`,
-on the Sobolev scale. These are the symbols of the patched parametrix of an expansion on a bundle
-(`TauCeti.sectionPatchedExpansionRightNormalizedResolventParametrix`); identifying that patched
-parametrix with `Op(ψ₁ Bₙ(r))` on smooth sections is not done here.
+Let $`E` be a smooth complex vector bundle over a manifold $`M` modelled on $`\mathbb{R}^n`, with
+model fibre a finite-dimensional complex inner product space $`V`, and with Sobolev spaces
+$`H^r(M; E)` read through chart and frame data ({name}`TauCeti.sectionChartSobolevSpace`). Seeley's
+construction of the negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, of a strictly positive
+elliptic operator $`A` of order $`d` on the sections of $`E` integrates parametrices of the
+normalized resolvent $`(1 - r A)^{-1}`, $`r = 1 / \lambda`, along the negative real axis by
+Balakrishnan's formula
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} \, t (A + t)^{-1} \, dt`.
+To invert $`1 - r A` on the whole axis, the symbol of $`A` in each chart $`c_i` and frame is
+expanded as $`p_i + a_{i0} + a_{i1} + \cdots` around a leading part $`p_i` with values in the
+operators on $`V`, parameter-elliptic on a set $`R_i` of reciprocal parameters containing the open
+negative real axis, with $`p_i` homogeneous of degree $`d` and $`a_{il}` homogeneous of degree
+$`d - (l + 1)` above a radius $`\varrho_i`. Let $`B_{N,i}` be the truncation to $`N` terms of the
+formal right parametrix of $`1 - r (p_i + a_{i0} + a_{i1} + \cdots)`
+({name}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`) and $`\psi_{1i}` a
+cutoff in the chart. This file treats the chart quantization between the bundles
+({name}`TauCeti.sectionChartSobolevQuantization`) of the symbols $`\psi_{1i} B_{N,i}(r)`, written
+$`\operatorname{Op}(\psi_1 B_n(r))`, on the Sobolev scale. These are the symbols of the patched
+parametrix of an expansion on a bundle
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.WeakParameter.Expansion")}`TauCeti.sectionPatchedExpansionRightNormalizedResolventParametrix`);
+identifying that patched parametrix with $`\operatorname{Op}(\psi_1 B_n(r))` on smooth sections is
+not done here.
 
-This file shows that the Balakrishnan integral of these chart quantizations is, for every `N`, the
-chart quantization between the bundles of classical symbols `qᵢ` of order `-d σ` that do not
-depend on `N`, up to the chart quantization of symbols `gₙ,ᵢ` of order `-N - d σ`:
+This file shows that the Balakrishnan integral of these chart quantizations is, for every $`N`, the
+chart quantization between the bundles of classical symbols $`q_i` of order $`-d \sigma` that do not
+depend on $`N`, up to the chart quantization of symbols $`g_{N,i}` of order $`-N - d \sigma`:
 
-`(sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) P Op(ψ₁ Bₙ(-t⁻¹)) Q dt = P (Op(q) - Op(gₙ)) Q`
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} P \operatorname{Op}(\psi_1 B_N(-t^{-1})) Q \, dt = P (\operatorname{Op}(q) - \operatorname{Op}(g_N)) Q`
 
-as a Bochner integral of operators, for fixed bounded operators `P` and `Q` on both sides
-(`TauCeti.exists_classicalSymbol_forall_integral_comp_sectionChartSobolevQuantization_comp_eq_sub`).
-The classical symbols `qᵢ` vanish where `ψ₁ᵢ = 0` and have principal symbol `ψ₁ᵢ(x)` times the
-Balakrishnan integral of the normalized resolvent `(1 - r pᵢ)⁻¹`, which is `pᵢ(x, ξ) ^ (-σ)`
-where `pᵢ(x, ξ)` is strictly positive
-(`TauCeti.WeakParameterSymbol.coefficient_balakrishnanIntegral_normalizedResolvent`). Since the
-`qᵢ` serve every `N`, the integral differs from one fixed classical operator of order `-d σ`
-between the sections of `E` by operators gaining any prescribed number of orders, once `N` is
-large.
+as a Bochner integral of operators, for fixed bounded operators $`P` and $`Q` on both sides
+({forward}`TauCeti.exists_classicalSymbol_forall_integral_comp_sectionChartSobolevQuantization_comp_eq_sub`).
+The classical symbols $`q_i` vanish where $`\psi_{1i} = 0` and have principal symbol $`\psi_{1i}(x)`
+times the Balakrishnan integral of the normalized resolvent $`(1 - r p_i)^{-1}`, which is
+$`p_i(x, \xi)^{-\sigma}` where $`p_i(x, \xi)` is strictly positive
+({name}`TauCeti.WeakParameterSymbol.coefficient_balakrishnanIntegral_normalizedResolvent`). Since
+the $`q_i` serve every $`N`, the integral differs from one fixed classical operator of order
+$`-d \sigma` between the sections of $`E` by operators gaining any prescribed number of orders, once
+$`N` is large.
 
-In each chart this is the classicality of the Balakrishnan integrals of the truncated
-parametrices cut off in the position, for symbols with values in the operators on `V`
-(`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub_expansionRight` in the
-namespace `TauCeti.WeakParameterSymbol`), moved through the chart quantization between the
-bundles as in
-`TauCeti.WeakParameterSymbol.comp_sectionChartSobolevQuantization_balakrishnanIntegral_comp`; the
-parameter sets `Rᵢ` may differ from chart to chart. It is the bundle form of the same statement
-for operators on functions
-(`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`), and
-the counterpart for the weakly parametric calculus, suited to operators of any order `d`, of the
-description of the negative powers of operators of Laplace type on bundles by the strongly
+In each chart this is the classicality of the Balakrishnan integrals of the truncated parametrices
+cut off in the position, for symbols with values in the operators on $`V`
+({name (full := TauCeti.WeakParameterSymbol.exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub_expansionRight)}`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub_expansionRight`
+in the namespace {name}`TauCeti.WeakParameterSymbol`), moved through the chart quantization between
+the bundles as in
+{name}`TauCeti.WeakParameterSymbol.comp_sectionChartSobolevQuantization_balakrishnanIntegral_comp`;
+the parameter sets $`R_i` may differ from chart to chart. It is the bundle form of the same
+statement for operators on functions
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.WeakParameter.ClassicalPower")}`TauCeti.exists_classicalSymbol_forall_integral_comp_chartSobolevQuantization_comp_eq_sub`),
+and the counterpart for the weakly parametric calculus, suited to operators of any order $`d`, of
+the description of the negative powers of operators of Laplace type on bundles by the strongly
 parametric calculus
-(`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`).
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.NegativePower")}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`).
 
 ## Main results
 
-* `TauCeti.exists_classicalSymbol_forall_integral_comp_sectionChartSobolevQuantization_comp_eq_sub`:
+* {forward}`TauCeti.exists_classicalSymbol_forall_integral_comp_sectionChartSobolevQuantization_comp_eq_sub`:
   the Balakrishnan integral of the chart quantizations between the bundles of the truncated
-  expansion parametrices is, for every `N`, the chart quantization of fixed classical symbols of
-  order `-d σ` minus that of symbols of order `-N - d σ`.
+  expansion parametrices is, for every $`N`, the chart quantization of fixed classical symbols of
+  order $`-d \sigma` minus that of symbols of order $`-N - d \sigma`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §§10–11.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §§10–11.
 * A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by
   them*, Pacific J. Math. 10 (1960), 419–437.
 -/
@@ -117,31 +124,34 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (hσ1 : σ < 1) {p : γ → Symbol n V V d} (hp : ∀ i, (p i).IsParameterElliptic (R i))
   (a : γ → (l : ℕ) → Symbol n V V (d - ((l + 1 : ℕ) : ℝ)))
 
-/-- **Balakrishnan integrals of chart quantizations of expansion parametrices on a bundle are
-classical.** Let the Sobolev spaces `H^r(M; E)` be read through chart and frame data
-(`TauCeti.sectionChartSobolevSpace`), possibly different on the source and on the target. Let `cᵢ`
-be finitely many charts with cutoffs `θᵢ`, `ψ₀ᵢ` and `ψ₁ᵢ`, trivializations `sᵢ`, `s'ᵢ` of `E`
-and cutoffs `ρ₀ᵢ`, `χ₀ᵢ` supported in their base sets, defining the chart quantization between the
-bundles (`TauCeti.sectionChartSobolevQuantization`). In each chart let `pᵢ` be a symbol of order
-`d` with values in the operators on `V`, parameter-elliptic on a set `Rᵢ` of reciprocal parameters
-containing the open negative real axis and homogeneous of degree `d` above a radius `ϱᵢ`, and
-`aᵢₗ` symbols homogeneous of degree `d - (l + 1)` above `ϱᵢ`. Let `0 < σ < 1`, and let `Bₙ,ᵢ` be
-the truncation to `N` terms of the formal right parametrix of `1 - r (pᵢ + aᵢ₀ + aᵢ₁ + ⋯)`
-(`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`).
+/-- *Balakrishnan integrals of chart quantizations of expansion parametrices on a bundle are
+classical.* Let the Sobolev spaces $`H^r(M; E)` be read through chart and frame data
+({name}`TauCeti.sectionChartSobolevSpace`), possibly different on the source and on the target. Let
+$`c_i` be finitely many charts with cutoffs $`\theta_i`, $`\psi_{0i}` and $`\psi_{1i}`,
+trivializations $`s_i`, $`s'_i` of {lean}`E` and cutoffs $`\rho_{0i}`, $`\chi_{0i}` supported in
+their base sets, defining the chart quantization between the bundles
+({name}`TauCeti.sectionChartSobolevQuantization`). In each chart let $`p_i` be a symbol of order
+{lean}`d` with values in the operators on {lean}`V`, parameter-elliptic on a set $`R_i` of
+reciprocal parameters containing the open negative real axis and homogeneous of degree {lean}`d`
+above a radius $`\varrho_i`, and $`a_{il}` symbols homogeneous of degree $`d - (l + 1)` above
+$`\varrho_i`. Let $`0 < \sigma < 1`, and let $`B_{N,i}` be the truncation to $`N` terms of the
+formal right parametrix of $`1 - r (p_i + a_{i0} + a_{i1} + \cdots)`
+({name}`TauCeti.WeakParameterSymbol.expansionRightNormalizedResolventParametrix`).
 
-Then there are classical symbols `qᵢ` of order `-d σ`, vanishing at the positions outside the
-support of `ψ₁ᵢ`, whose principal symbol at nonzero frequencies of norm at least `ϱᵢ` is `ψ₁ᵢ(x)`
-times the Balakrishnan integral of the normalized resolvent of `pᵢ`, such that for every `N`
-there are symbols `gₙ,ᵢ` of order `-N - d σ`, vanishing at the positions outside the support of
-`ψ₁ᵢ`, with the following property. For every `m' > 0` with `-d ≤ m'`, every Sobolev order `r`
-and all bounded operators `P : H^{r - m'}(M; E) → G` and `Q : G' → H^r(M; E)`,
+Then there are classical symbols $`q_i` of order $`-d \sigma`, vanishing at the positions outside
+the support of $`\psi_{1i}`, whose principal symbol at nonzero frequencies of norm at least
+$`\varrho_i` is $`\psi_{1i}(x)` times the Balakrishnan integral of the normalized resolvent of
+$`p_i`, such that for every $`N` there are symbols $`g_{N,i}` of order $`-N - d \sigma`, vanishing
+at the positions outside the support of $`\psi_{1i}`, with the following property. For every
+$`m' > 0` with $`-d \le m'`, every Sobolev order $`r` and all bounded operators
+$`P : H^{r - m'}(M; E) \to G` and $`Q : G' \to H^r(M; E)`,
 
-`(sin (π σ) / π) ∫₀^∞ t ^ (-σ - 1) P Op(ψ₁ Bₙ(-t⁻¹)) Q dt = P (Op(q) - Op(gₙ)) Q`.
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma - 1} P \operatorname{Op}(\psi_1 B_N(-t^{-1})) Q \, dt = P (\operatorname{Op}(q) - \operatorname{Op}(g_N)) Q`.
 
-Here `Op(ψ₁ Bₙ(-t⁻¹)) : H^r(M; E) → H^{r - m'}(M; E)`, while
-`Op(q) : H^r(M; E) → H^{r + d σ}(M; E)` and `Op(gₙ) : H^r(M; E) → H^{r + N + d σ}(M; E)` are
-followed by the inclusions into `H^{r - m'}(M; E)`. The integral is a Bochner integral of
-operators `G' → G`. -/
+Here $`\operatorname{Op}(\psi_1 B_N(-t^{-1})) : H^r(M; E) \to H^{r - m'}(M; E)`, while
+$`\operatorname{Op}(q) : H^r(M; E) \to H^{r + d \sigma}(M; E)` and
+$`\operatorname{Op}(g_N) : H^r(M; E) \to H^{r + N + d \sigma}(M; E)` are followed by the inclusions
+into $`H^{r - m'}(M; E)`. The integral is a Bochner integral of operators $`G' \to G`. -/
 theorem exists_classicalSymbol_forall_integral_comp_sectionChartSobolevQuantization_comp_eq_sub
     {ϱ : γ → ℝ} (hpd : ∀ i, (p i).IsHomogeneousAbove d (ϱ i))
     (had : ∀ i l, (a i l).IsHomogeneousAbove (d - ((l + 1 : ℕ) : ℝ)) (ϱ i)) :

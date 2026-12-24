@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantization determines the principal symbol pointwise
 
-At a position `x` where `Op(a) u (x) = 0` for every compactly supported Schwartz function `u`, the
-full symbol of a classical symbol `a` vanishes at `x`
-(`TauCeti.eq_zero_of_forall_quantizeSchwartzValue_eq_zero`), and hence so does its principal
-symbol (`TauCeti.ClassicalSymbol.coefficient_principal_eq_zero_of_forall`). This is how the
+At a position $`x` where $`\operatorname{Op}(a)\, u(x) = 0` for every compactly supported Schwartz
+function $`u`, the full symbol of a classical symbol $`a` vanishes at $`x`
+({name}`TauCeti.eq_zero_of_forall_quantizeSchwartzValue_eq_zero`), and hence so does its principal
+symbol ({name}`TauCeti.ClassicalSymbol.coefficient_principal_eq_zero_of_forall`). This is how the
 principal symbol of a chart reading of an operator on a manifold is seen to vanish off the chart,
 where the output cutoff vanishes.
 
 ## Main results
 
-* `TauCeti.ClassicalSymbol.coefficient_principal_eq_zero_of_forall_quantizeSchwartzValue_eq_zero`:
+* {forward}`TauCeti.ClassicalSymbol.coefficient_principal_eq_zero_of_forall_quantizeSchwartzValue_eq_zero`:
   the principal symbol vanishes at every position where the quantization vanishes on compactly
   supported inputs.
 -/
@@ -36,8 +39,8 @@ namespace ClassicalSymbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W] {m : ℝ}
 
-/-- The principal symbol of `a` vanishes at a position `x` where `Op(a) u (x) = 0` for every
-compactly supported Schwartz function `u`. -/
+/-- The principal symbol of {lean}`a` vanishes at a position {lean}`x` where
+$`\operatorname{Op}(a)\, u(x) = 0` for every compactly supported Schwartz function $`u`. -/
 theorem coefficient_principal_eq_zero_of_forall_quantizeSchwartzValue_eq_zero
     (a : ClassicalSymbol n V W m) {x : CoordinateSpace n}
     (h : ∀ u : 𝓢(CoordinateSpace n, V), HasCompactSupport u →

@@ -15,78 +15,87 @@ import TauCeti.Analysis.Distribution.TemperedDistribution.Lp
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.Postcomp
 import TauCeti.Analysis.Sobolev.BesselPotential.Besov
 import TauCeti.Analysis.Sobolev.BesselPotential.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing operators produce smooth functions
 
-Let `a` be a smoothing symbol on `ℝⁿ` (`TauCeti.Symbol.IsSmoothing`: its coefficient satisfies the
-symbol estimates of every real order) that vanishes for positions outside a compact set. Its
-quantization `Op(a)` extends from Schwartz functions to a bounded operator
-`T : H^s(ℝⁿ; V) → H^r(ℝⁿ; W)` for all real `s` and `r`. This file shows that `T u` is a smooth
-function for every `u ∈ H^s`, however negative `s` is: smoothing operators send distributions of
-finite Sobolev order to smooth functions. Moreover `T u` vanishes at every position at which the
-symbol vanishes for all frequencies, so it is compactly supported.
+Let $`a` be a smoothing symbol on $`\mathbb{R}^n` ({name}`TauCeti.Symbol.IsSmoothing`: its
+coefficient satisfies the symbol estimates of every real order) that vanishes for positions outside
+a compact set. Its quantization $`\operatorname{Op}(a)` extends from Schwartz functions to a bounded
+operator $`T : H^s(\mathbb{R}^n; V) \to H^r(\mathbb{R}^n; W)` for all real $`s` and $`r`. This file
+shows that $`T u` is a smooth function for every $`u \in H^s`, however negative $`s` is: smoothing
+operators send distributions of finite Sobolev order to smooth functions. Moreover $`T u` vanishes
+at every position at which the symbol vanishes for all frequencies, so it is compactly supported.
 
 This is the property that makes the smoothing remainders of a parametrix harmless in elliptic
-regularity: if `Q P = 1 + R` with `R` smoothing, then `u = Q (P u) - R u` differs from `Q (P u)`
+regularity: if $`Q P = 1 + R` with $`R` smoothing, then $`u = Q (P u) - R u` differs from $`Q (P u)`
 by a smooth function.
 
-Since `a` has every real order `m'`, the same operator also maps `H^s` into `H^{s - m'}` for every
-`m'`: the Sobolev extension of `Op(a)` depends only on the coefficient of `a`
-(`TauCeti.Symbol.toDistr_quantizeSobolev_congr`,
-`TauCeti.Symbol.toDistr_apply_eq_toDistr_quantizeSobolev`), because two continuous extensions that
-agree on the dense subspace of Schwartz functions agree everywhere. Hence `Op(a) u` lies in `H^t`
-for every real `t` (`TauCeti.Symbol.IsSmoothing.memSobolev_toDistr_quantizeSobolev`), and the
-Sobolev embedding `H^t ⊆ C^k`, `t > k + n / 2`
-(`TemperedDistribution.exists_contDiff_eq_integral_of_forall_memSobolev`), makes it a smooth
-function. For the vanishing, if `a(x, ·) = 0` then `Op(a) w` vanishes at `x` for every Schwartz
-function `w`. The quantitative embedding `|f(x)| ≤ C ‖f‖_{H^t}`, `t > n / 2`
-(`TemperedDistribution.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace`), bounds the
-value of `Op(a) u` at `x` by `C ‖Op(a) (u - w)‖_{H^t}`, which is small for Schwartz functions `w`
-close to `u` in `H^s`.
+Since $`a` has every real order $`m'`, the same operator also maps $`H^s` into $`H^{s - m'}` for
+every $`m'`: the Sobolev extension of $`\operatorname{Op}(a)` depends only on the coefficient of
+$`a` ({name}`TauCeti.Symbol.toDistr_quantizeSobolev_congr`,
+{name}`TauCeti.Symbol.toDistr_apply_eq_toDistr_quantizeSobolev`), because two continuous extensions
+that agree on the dense subspace of Schwartz functions agree everywhere. Hence
+$`\operatorname{Op}(a) u` lies in $`H^t` for every real $`t`
+({name}`TauCeti.Symbol.IsSmoothing.memSobolev_toDistr_quantizeSobolev`), and the Sobolev embedding
+$`H^t \subseteq C^k`, $`t > k + n / 2`
+({name}`TemperedDistribution.exists_contDiff_eq_integral_of_forall_memSobolev`), makes it a smooth
+function. For the vanishing, if $`a(x, \cdot) = 0` then $`\operatorname{Op}(a) w` vanishes at $`x`
+for every Schwartz function $`w`. The quantitative embedding $`|f(x)| \le C \|f\|_{H^t}`,
+$`t > n / 2`
+({name}`TemperedDistribution.exists_norm_iteratedFDeriv_le_mul_norm_toBesselPotentialSpace`), bounds
+the value of $`\operatorname{Op}(a) u` at $`x` by $`C \|\operatorname{Op}(a) (u - w)\|_{H^t}`, which
+is small for Schwartz functions $`w` close to $`u` in $`H^s`.
 
-The same conclusion holds for every tempered distribution `T`, of arbitrary order and growth: a
-smoothing symbol `r` with compact spatial support maps `T` into every Sobolev space `H^t`
-(`TauCeti.Symbol.IsSmoothing.memSobolev_quantizeTempered`), so `Op(r) T` is a smooth function. The
-proof writes `T = (1 + ‖y‖ ^ 2) ^ K S` with `S` of finite Sobolev order
-(`TemperedDistribution.exists_memSobolev_eq_smulLeftCLM_one_add_norm_sq_pow`) and moves each
-coordinate factor through `Op(r)` with the commutator rule
-`y_j Op(r) U = Op(r) (y_j U) + i Op(∂_{ξ_j} r) U` (`TauCeti.Symbol.smulLeftCLM_quantizeTempered`):
-`y_j Op(r) U` equals `(ψ y_j) Op(r) U` for a cutoff `ψ` equal to `1` on the spatial support of `r`
-(`TauCeti.Symbol.HasCompactSpatialSupport.exists_smulLeftCLM_quantizeTempered_eq`), and
-multiplication by the Schwartz function `ψ y_j` preserves every `H^t`.
+The same conclusion holds for every tempered distribution $`T`, of arbitrary order and growth: a
+smoothing symbol $`r` with compact spatial support maps $`T` into every Sobolev space $`H^t`
+({forward}`TauCeti.Symbol.IsSmoothing.memSobolev_quantizeTempered`), so $`\operatorname{Op}(r) T` is
+a smooth function. The proof writes $`T = (1 + \|y\|^2)^K S` with $`S` of finite Sobolev order
+({name}`TemperedDistribution.exists_memSobolev_eq_smulLeftCLM_one_add_norm_sq_pow`) and moves each
+coordinate factor through $`\operatorname{Op}(r)` with the commutator rule
+$`y_j \operatorname{Op}(r) U = \operatorname{Op}(r) (y_j U) + i \operatorname{Op}(\partial_{\xi_j} r) U`
+({name}`TauCeti.Symbol.smulLeftCLM_quantizeTempered`): $`y_j \operatorname{Op}(r) U` equals
+$`(\psi y_j) \operatorname{Op}(r) U` for a cutoff $`\psi` equal to $`1` on the spatial support of
+$`r` ({name}`TauCeti.Symbol.HasCompactSpatialSupport.exists_smulLeftCLM_quantizeTempered_eq`), and
+multiplication by the Schwartz function $`\psi y_j` preserves every $`H^t`.
 
 ## Main results
 
-* `TauCeti.Symbol.IsSmoothing.exists_contDiff_hasCompactSupport_quantizeSobolev`: for complex
-  Hilbert spaces `V` and `W`, `Op(a) u` is a smooth compactly supported function vanishing at
-  every position at which `a` vanishes for all frequencies.
-* `TauCeti.Symbol.IsSmoothing.exists_contDiff_toDistr_apply_eq`: the same for every bounded
-  extension `H^s → H^r` of `Op(a)` between finite-dimensional complex normed fibres.
-* `TauCeti.Symbol.IsSmoothing.memSobolev_quantizeTempered`: for a scalar smoothing symbol `r` with
-  compact spatial support, `Op(r) T` lies in every `H^t` for every tempered distribution `T`.
-* `TauCeti.Symbol.IsSmoothing.exists_contDiff_quantizeTempered_apply_eq_integral`: hence
-  `Op(r) T` is a smooth function.
-* `TauCeti.Symbol.IsSmoothing.exists_hasCompactSupport_quantizeTempered_eq`: in fact `Op(r) T` is a
-  compactly supported Schwartz function, since it is not changed by a compactly supported cutoff
-  equal to `1` on the spatial support of `r`.
-* `TauCeti.Symbol.IsSmoothing.memBesov_quantizeTempered`: hence `Op(r) T` lies in every Besov
-  space `B^s_{p,q}`, `q ≠ 0`.
-* `TauCeti.Symbol.IsSmoothing.memBesov_toDistr_quantizeSobolev`: for a smoothing symbol with
-  values in `V →L[ℂ] W` between finite-dimensional complex inner product spaces, `Op(r) u` lies in
-  every Besov space for every `u ∈ H^t(ℝⁿ; V)`, by the scalar statement applied to its entries.
-* `TauCeti.Symbol.IsSmoothing.memLittleBesov_toDistr_quantizeSobolev`: likewise `Op(r) u` lies in
-  every little Besov space `b^s_{p,∞}`, since its coordinates are compactly supported Schwartz
-  functions.
+* {forward}`TauCeti.Symbol.IsSmoothing.exists_contDiff_hasCompactSupport_quantizeSobolev`: for
+  complex Hilbert spaces $`V` and $`W`, $`\operatorname{Op}(a) u` is a smooth compactly supported
+  function vanishing at every position at which $`a` vanishes for all frequencies.
+* {forward}`TauCeti.Symbol.IsSmoothing.exists_contDiff_toDistr_apply_eq`: the same for every bounded
+  extension $`H^s \to H^r` of $`\operatorname{Op}(a)` between finite-dimensional complex normed
+  fibres.
+* {forward}`TauCeti.Symbol.IsSmoothing.memSobolev_quantizeTempered`: for a scalar smoothing symbol
+  $`r` with compact spatial support, $`\operatorname{Op}(r) T` lies in every $`H^t` for every
+  tempered distribution $`T`.
+* {forward}`TauCeti.Symbol.IsSmoothing.exists_contDiff_quantizeTempered_apply_eq_integral`: hence
+  $`\operatorname{Op}(r) T` is a smooth function.
+* {forward}`TauCeti.Symbol.IsSmoothing.exists_hasCompactSupport_quantizeTempered_eq`: in fact
+  $`\operatorname{Op}(r) T` is a compactly supported Schwartz function, since it is not changed by a
+  compactly supported cutoff equal to $`1` on the spatial support of $`r`.
+* {forward}`TauCeti.Symbol.IsSmoothing.memBesov_quantizeTempered`: hence $`\operatorname{Op}(r) T`
+  lies in every Besov space $`B^s_{p,q}`, $`q \ne 0`.
+* {forward}`TauCeti.Symbol.IsSmoothing.memBesov_toDistr_quantizeSobolev`: for a smoothing symbol
+  with values in continuous $`\mathbb{C}`-linear maps from $`V` to $`W` between finite-dimensional
+  complex inner product spaces, $`\operatorname{Op}(r) u` lies in every Besov space for every
+  $`u \in H^t(\mathbb{R}^n; V)`, by the scalar statement applied to its entries.
+* {forward}`TauCeti.Symbol.IsSmoothing.memLittleBesov_toDistr_quantizeSobolev`: likewise
+  $`\operatorname{Op}(r) u` lies in every little Besov space $`b^s_{p,\infty}`, since its
+  coordinates are compactly supported Schwartz functions.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (operators
-  with symbols of order `-∞`).
-* G. B. Folland, *Real Analysis*, 2nd ed., §9.3 (the Sobolev embedding `H_s ⊆ C^k` for
-  `s > k + n / 2`).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3
-  (operators of order `-∞` map `H^s` into `H^∞`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (operators
+  with symbols of order $`-\infty`).
+* G. B. Folland, _Real Analysis_, 2nd ed., §9.3 (the Sobolev embedding $`H_s \subseteq C^k` for
+  $`s > k + n / 2`).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3
+  (operators of order $`-\infty` map $`H^s` into $`H^{\infty}`).
 -/
 
 public section
@@ -107,8 +116,8 @@ section Hilbert
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W] {a : Symbol n V W m}
 
-/-- A continuous function `g` representing `Op(a) u` vanishes at every position `x` at which the
-smoothing symbol `a` vanishes for all frequencies. -/
+/-- A continuous function {lean}`g` representing $`\operatorname{Op}(a) u` vanishes at every
+position {lean}`x` at which the smoothing symbol {lean}`a` vanishes for all frequencies. -/
 private theorem IsSmoothing.apply_eq_zero_of_coefficient_eq_zero (ha : a.IsSmoothing)
     (hc : a.HasCompactSpatialSupport) {s : ℝ} (u : H^{s}(CoordinateSpace n, V))
     {g : CoordinateSpace n → W} (hg : Continuous g)
@@ -149,12 +158,13 @@ private theorem IsSmoothing.apply_eq_zero_of_coefficient_eq_zero (ha : a.IsSmoot
     (isClosed_le continuous_const (by fun_prop)) key
   simpa using h
 
-/-- **Smoothing operators produce smooth compactly supported functions.** Let `a` be a smoothing
-symbol with compact spatial support between complex Hilbert spaces. For every `u ∈ H^s(ℝⁿ; V)`,
-`s` real, the quantization `Op(a) u` is a smooth compactly supported function `g`: it pairs with
-every Schwartz function `φ` as `∫ φ • g`. Moreover `g x = 0` at every position `x` at which the
-symbol vanishes for all frequencies. Taking `s` negative, this applies to distributions that are
-not functions. -/
+/-- *Smoothing operators produce smooth compactly supported functions.* Let {lean}`a` be a smoothing
+symbol with compact spatial support between complex Hilbert spaces. For every
+$`u \in H^s(\mathbb{R}^n; V)`, {lean}`s` real, the quantization $`\operatorname{Op}(a) u` is a
+smooth compactly supported function $`g`: it pairs with every Schwartz function $`\varphi` as
+$`\int \varphi \cdot g`. Moreover $`g(x) = 0` at every position $`x` at which the symbol vanishes
+for all frequencies. Taking {lean}`s` negative, this applies to distributions that are not
+functions. -/
 theorem IsSmoothing.exists_contDiff_hasCompactSupport_quantizeSobolev (ha : a.IsSmoothing)
     (hc : a.HasCompactSpatialSupport) (s : ℝ) (u : H^{s}(CoordinateSpace n, V)) :
     ∃ g : CoordinateSpace n → W, ContDiff ℝ ∞ g ∧ HasCompactSupport g ∧
@@ -175,13 +185,14 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace
   [FiniteDimensional ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] [CompleteSpace W]
   [FiniteDimensional ℂ W] {a : Symbol n V W m}
 
-/-- **Smoothing operators produce smooth compactly supported functions.** Let `a` be a smoothing
+/-- *Smoothing operators produce smooth compactly supported functions.* Let {lean}`a` be a smoothing
 symbol with compact spatial support between finite-dimensional complex normed spaces, and let
-`T : H^s(ℝⁿ; V) → H^r(ℝⁿ; W)` be a bounded operator agreeing with `Op(a)` on Schwartz functions,
-for any real orders `s` and `r` (such an operator exists by
-`TauCeti.Symbol.IsSmoothing.exists_isCompactOperator_quantizeSobolev`). Then for every
-`u ∈ H^s` the distribution `T u` is a smooth compactly supported function `g`, and `g x = 0` at
-every position `x` at which the symbol vanishes for all frequencies. -/
+$`T : H^s(\mathbb{R}^n; V) \to H^r(\mathbb{R}^n; W)` be a bounded operator agreeing with
+$`\operatorname{Op}(a)` on Schwartz functions, for any real orders {lean}`s` and {lean}`r` (such an
+operator exists by
+{name (scope := "TauCeti.Analysis.Pseudodifferential.CompactOperator")}`TauCeti.Symbol.IsSmoothing.exists_isCompactOperator_quantizeSobolev`).
+Then for every $`u \in H^s` the distribution {lean}`T u` is a smooth compactly supported function
+$`g`, and $`g(x) = 0` at every position $`x` at which the symbol vanishes for all frequencies. -/
 theorem IsSmoothing.exists_contDiff_toDistr_apply_eq (ha : a.IsSmoothing)
     (hc : a.HasCompactSpatialSupport) {s r : ℝ}
     {T : H^{s}(CoordinateSpace n, V) →L[ℂ] H^{r}(CoordinateSpace n, W)}
@@ -231,7 +242,7 @@ section Tempered
 variable {r : Symbol n ℂ ℂ m}
 
 /-- A smoothing symbol with compact spatial support maps every tempered distribution of some Sobolev
-order `s` into every Sobolev space `H^t`. -/
+order {lean}`s` into every Sobolev space $`H^t`. -/
 private theorem IsSmoothing.memSobolev_quantizeTempered_of_memSobolev (hsm : r.IsSmoothing)
     (hr : r.HasCompactSpatialSupport) {s : ℝ} {T : 𝓢'(CoordinateSpace n, ℂ)}
     (hT : T.MemSobolev s 2) (t : ℝ) : (quantizeTempered ℂ r hr.isUniform T).MemSobolev t 2 := by
@@ -240,8 +251,8 @@ private theorem IsSmoothing.memSobolev_quantizeTempered_of_memSobolev (hsm : r.I
   rw [quantizeTempered_congr hr.isUniform hbK.isUniform hb.symm]
   simpa using memSobolev_quantizeTempered hbK hT
 
-/-- The tempered distributions `U` such that `Op(r) U` lies in every Sobolev space `H^t` for every
-smoothing symbol `r` with compact spatial support. -/
+/-- The tempered distributions {lean}`U` such that $`\operatorname{Op}(r) U` lies in every Sobolev
+space $`H^t` for every smoothing symbol $`r` with compact spatial support. -/
 private def SmoothedBy (U : 𝓢'(CoordinateSpace n, ℂ)) : Prop :=
   ∀ (m : ℝ) (r : Symbol n ℂ ℂ m), r.IsSmoothing → ∀ (hr : r.HasCompactSpatialSupport) (t : ℝ),
     (quantizeTempered ℂ r hr.isUniform U).MemSobolev t 2
@@ -255,13 +266,15 @@ private theorem SmoothedBy.add {U V : 𝓢'(CoordinateSpace n, ℂ)} (hU : Smoot
   rw [map_add]
   exact (hU m r hsm hr t).add (hV m r hsm hr t)
 
-/-- The coordinate function `y ↦ y_j`, as a complex function, has temperate growth. -/
+/-- The coordinate function $`y \mapsto y_j`, as a complex function, has temperate growth. -/
 private theorem hasTemperateGrowth_coord (j : Fin n) :
     (fun y : CoordinateSpace n ↦ ((y j : ℝ) : ℂ)).HasTemperateGrowth :=
   (Complex.ofRealCLM.comp (EuclideanSpace.proj j)).hasTemperateGrowth
 
-/-- Multiplying by a coordinate keeps the class: `Op(r) (y_j U) = y_j Op(r) U - i Op(∂_{ξ_j} r) U`,
-and `y_j Op(r) U = (y_j ψ) Op(r) U` for a cutoff `ψ` equal to `1` on the spatial support of `r`. -/
+/-- Multiplying by a coordinate keeps the class:
+$`\operatorname{Op}(r) (y_j U) = y_j \operatorname{Op}(r) U - i \operatorname{Op}(\partial_{\xi_j} r) U`,
+and $`y_j \operatorname{Op}(r) U = (y_j \psi) \operatorname{Op}(r) U` for a cutoff $`\psi` equal to
+$`1` on the spatial support of {lean}`r`. -/
 private theorem SmoothedBy.smulLeftCLM_coord {U : 𝓢'(CoordinateSpace n, ℂ)} (hU : SmoothedBy U)
     (j : Fin n) :
     SmoothedBy (TemperedDistribution.smulLeftCLM ℂ
@@ -275,7 +288,7 @@ private theorem SmoothedBy.smulLeftCLM_coord {U : 𝓢'(CoordinateSpace n, ℂ)}
       (hasTemperateGrowth_coord j), mul_comm (ψ : CoordinateSpace n → ℂ)]
   exact (hU m r hsm hr t).smulLeftCLM_mul (hasTemperateGrowth_coord j) ψ
 
-/-- Multiplying by `1 + ‖y‖ ^ 2 = 1 + ∑ⱼ y_j ^ 2` keeps the class. -/
+/-- Multiplying by $`1 + \|y\|^2 = 1 + \sum_j y_j^2` keeps the class. -/
 private theorem SmoothedBy.smulLeftCLM_one_add_norm_sq {U : 𝓢'(CoordinateSpace n, ℂ)}
     (hU : SmoothedBy U) :
     SmoothedBy (TemperedDistribution.smulLeftCLM ℂ
@@ -312,9 +325,9 @@ private theorem SmoothedBy.smulLeftCLM_one_add_norm_sq {U : 𝓢'(CoordinateSpac
     rw [Finset.sum_insert hj]
     exact SmoothedBy.add ((hU.smulLeftCLM_coord j).smulLeftCLM_coord j) ih
 
-/-- **Smoothing operators on tempered distributions.** A smoothing symbol `r` with compact spatial
-support maps every tempered distribution `T`, of any order and growth, into every Sobolev space
-`H^t`. -/
+/-- *Smoothing operators on tempered distributions.* A smoothing symbol {lean}`r` with compact
+spatial support maps every tempered distribution {lean}`T`, of any order and growth, into every
+Sobolev space $`H^t`. -/
 theorem IsSmoothing.memSobolev_quantizeTempered (hsm : r.IsSmoothing)
     (hr : r.HasCompactSpatialSupport) (T : 𝓢'(CoordinateSpace n, ℂ)) (t : ℝ) :
     (quantizeTempered ℂ r hr.isUniform T).MemSobolev t 2 := by
@@ -337,9 +350,9 @@ theorem IsSmoothing.memSobolev_quantizeTempered (hsm : r.IsSmoothing)
     funext fun y ↦ by simp [p]
   exact hpK ▸ hpow K S (smoothedBy_of_memSobolev hS) m r hsm hr t
 
-/-- **Smoothing operators produce smooth functions.** For a smoothing symbol `r` with compact
-spatial support and every tempered distribution `T`, the tempered distribution `Op(r) T` is a
-smooth function `g`. -/
+/-- *Smoothing operators produce smooth functions.* For a smoothing symbol {lean}`r` with compact
+spatial support and every tempered distribution {lean}`T`, the tempered distribution
+$`\operatorname{Op}(r) T` is a smooth function $`g`. -/
 theorem IsSmoothing.exists_contDiff_quantizeTempered_apply_eq_integral (hsm : r.IsSmoothing)
     (hr : r.HasCompactSpatialSupport) (T : 𝓢'(CoordinateSpace n, ℂ)) :
     ∃ g : CoordinateSpace n → ℂ, ContDiff ℝ ∞ g ∧
@@ -347,9 +360,9 @@ theorem IsSmoothing.exists_contDiff_quantizeTempered_apply_eq_integral (hsm : r.
   TemperedDistribution.exists_contDiff_eq_integral_of_forall_memSobolev
     (hsm.memSobolev_quantizeTempered hr T)
 
-/-- A smoothing symbol `r` with compact spatial support maps every tempered distribution `T` to a
-Schwartz function: `Op(r) T` is the tempered distribution of a smooth compactly supported
-function. -/
+/-- A smoothing symbol {lean}`r` with compact spatial support maps every tempered distribution
+{lean}`T` to a Schwartz function: $`\operatorname{Op}(r) T` is the tempered distribution of a smooth
+compactly supported function. -/
 theorem IsSmoothing.exists_hasCompactSupport_quantizeTempered_eq (hsm : r.IsSmoothing)
     (hr : r.HasCompactSpatialSupport) (T : 𝓢'(CoordinateSpace n, ℂ)) :
     ∃ f : 𝓢(CoordinateSpace n, ℂ), HasCompactSupport f ∧
@@ -367,9 +380,9 @@ theorem IsSmoothing.exists_hasCompactSupport_quantizeTempered_eq (hsm : r.IsSmoo
   simp only [SchwartzMap.smulLeftCLM_apply_apply ψ.hasTemperateGrowth, smul_eq_mul]
   ring
 
-/-- **Smoothing operators on Besov spaces.** A smoothing symbol `r` with compact spatial support
-maps every tempered distribution `T`, of any order and growth, into every Besov space
-`B^s_{p,q}`, `q ≠ 0`. -/
+/-- *Smoothing operators on Besov spaces.* A smoothing symbol {lean}`r` with compact spatial support
+maps every tempered distribution {lean}`T`, of any order and growth, into every Besov space
+$`B^s_{p,q}`, $`q \ne 0`. -/
 theorem IsSmoothing.memBesov_quantizeTempered (hsm : r.IsSmoothing)
     (hr : r.HasCompactSpatialSupport) (T : 𝓢'(CoordinateSpace n, ℂ))
     (φ : ContDiffBump (0 : CoordinateSpace n)) (s : ℝ) (p : ℝ≥0∞) [Fact (1 ≤ p)] {q : ℝ≥0∞}
@@ -377,9 +390,10 @@ theorem IsSmoothing.memBesov_quantizeTempered (hsm : r.IsSmoothing)
   obtain ⟨f, -, hf⟩ := hsm.exists_hasCompactSupport_quantizeTempered_eq hr T
   exact hf ▸ f.memBesov φ s p hq
 
-/-- **Matrix-valued smoothing operators on Besov spaces.** For a smoothing symbol `r` with values in
-`V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, with compact spatial
-support, `Op(r) u` lies in every Besov space `B^s_{p,q}`, `q ≠ 0`, for every `u ∈ H^t(ℝⁿ; V)`. -/
+/-- *Matrix-valued smoothing operators on Besov spaces.* For a smoothing symbol {lean}`r` with
+values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces {lean}`V` and
+{lean}`W`, with compact spatial support, $`\operatorname{Op}(r) u` lies in every Besov space
+$`B^s_{p,q}`, $`q \ne 0`, for every $`u \in H^t(\mathbb{R}^n; V)`. -/
 theorem IsSmoothing.memBesov_toDistr_quantizeSobolev {V W : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [CompleteSpace W] [FiniteDimensional ℂ W] {r : Symbol n V W m}
@@ -391,10 +405,11 @@ theorem IsSmoothing.memBesov_toDistr_quantizeSobolev {V W : Type*} [NormedAddCom
   rw [postcomp_toDistr_quantizeSobolev hr (Module.finBasis ℂ V)]
   exact MemBesov.sum fun j _ ↦ (hsm.map _).memBesov_quantizeTempered (hr.map _) _ φ s p hq
 
-/-- **Matrix-valued smoothing operators on little Besov spaces.** For a smoothing symbol `r` with
-values in `V →L[ℂ] W`, for finite-dimensional complex inner product spaces `V` and `W`, with compact
-spatial support, `Op(r) u` lies in every little Besov space `b^s_{p,∞}`, `1 ≤ p ≤ ∞`, for every
-`u ∈ H^t(ℝⁿ; V)`: its coordinates are compactly supported smooth functions. -/
+/-- *Matrix-valued smoothing operators on little Besov spaces.* For a smoothing symbol {lean}`r`
+with values in {lean}`V →L[ℂ] W`, for finite-dimensional complex inner product spaces {lean}`V` and
+{lean}`W`, with compact spatial support, $`\operatorname{Op}(r) u` lies in every little Besov space
+$`b^s_{p,\infty}`, $`1 \le p \le \infty`, for every $`u \in H^t(\mathbb{R}^n; V)`: its coordinates
+are compactly supported smooth functions. -/
 theorem IsSmoothing.memLittleBesov_toDistr_quantizeSobolev {V W : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℂ V] [CompleteSpace V] [FiniteDimensional ℂ V] [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [CompleteSpace W] [FiniteDimensional ℂ W] {r : Symbol n V W m}

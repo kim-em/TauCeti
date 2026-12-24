@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Quotient
 public import TauCeti.Analysis.QuantumMetric.ExtendedLipschitzSeminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lip-norms
 
-The predicate `IsLipNorm` uses total boundedness of the quotient unit sublevel as its
-definition. This is Rieffel’s criterion for the state metric to metrize the weak-star topology
-on the state space.
+The predicate {forward (full := TauCeti.ExtendedLipschitzSeminorm.IsLipNorm)}`IsLipNorm` uses total
+boundedness of the quotient unit sublevel as its definition. This is Rieffel’s criterion for the
+state metric to metrize the weak-star topology on the state space.
 -/
 
 public section
@@ -22,11 +25,10 @@ open scoped ENNReal Pointwise
 
 namespace TauCeti.ExtendedLipschitzSeminorm
 
-/-- The image of the unit sublevel of `L` in `E ⧸ (ℝ ∙ e)` is totally bounded for the
-quotient seminorm. This is condition (b) of Rieffel’s Theorem 1.8 in
-*Metrics on states from actions of compact groups* (1998), where it is equivalent to the
-state metric being finite and inducing the weak-star topology on the state space. That
-equivalence is not proved here. -/
+/-- The image of the unit sublevel of {lean}`L` in $`E / (\mathbb{R} \cdot e)` is totally bounded
+for the quotient seminorm. This is condition (b) of Rieffel’s Theorem 1.8 in _Metrics on states from
+actions of compact groups_ (1998), where it is equivalent to the state metric being finite and
+inducing the weak-star topology on the state space. That equivalence is not proved here. -/
 def IsLipNorm {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E] {e : E}
     (L : ExtendedLipschitzSeminorm e) : Prop :=
   TotallyBounded (Submodule.Quotient.mk (p := ℝ ∙ e) '' {a | L a ≤ 1})

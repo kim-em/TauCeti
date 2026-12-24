@@ -27,121 +27,145 @@ import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.MeasureTheory.Function.Lp.Operator.Integral.Basic
 import TauCeti.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.SchurTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal Sobolev mapping and elliptic regularity of pseudodifferential operators
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with compact spatial support, and `Op(a) : H^t → H^{t - m}`
-its quantization on Mathlib's Bessel-potential spaces (`TauCeti.Symbol.quantizeSobolev`). This
-file proves that `Op(a)` loses `m` orders of Sobolev regularity *microlocally*: if the Fourier
-transform `𝓕 u` of `u ∈ H^t` has `H^s` decay on an open cone `Γ` of frequencies, that is
-`⟨ζ⟩ ^ s 𝓕 u` is square integrable on `Γ`, then `⟨ξ⟩ ^ (s - m) 𝓕 (Op(a) u)` is square integrable
-on every cone `Γ'` whose conic neighbourhoods lie in `Γ`. Here `⟨ξ⟩ = (1 + ‖ξ‖ ^ 2) ^ (1 / 2)`,
-and an element `u ∈ H^t` is represented on the Fourier side by the `L²` function
-`𝓕 u.toLp = ⟨ζ⟩ ^ t 𝓕 u` (`BesselPotentialSpace.toTemperedDistribution_fourier_toLp`).
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with compact spatial support, and
+$`\operatorname{Op}(a) : H^t \to H^{t - m}` its quantization on Mathlib's Bessel-potential spaces
+({name}`TauCeti.Symbol.quantizeSobolev`). This file proves that $`\operatorname{Op}(a)` loses $`m`
+orders of Sobolev regularity _microlocally_: if the Fourier transform $`\mathcal{F} u` of
+$`u \in H^t` has $`H^s` decay on an open cone $`\Gamma` of frequencies, that is
+$`\langle\zeta\rangle^s \mathcal{F} u` is square integrable on $`\Gamma`, then
+$`\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(a) u)` is square integrable on every cone
+$`\Gamma'` whose conic neighbourhoods lie in $`\Gamma`. Here
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}`, and an element $`u \in H^t` is represented on the
+Fourier side by the $`L^2` function
+$`\mathcal{F}(\operatorname{toLp}(u)) = \langle\zeta\rangle^t \mathcal{F} u`
+({name}`BesselPotentialSpace.toTemperedDistribution_fourier_toLp`).
 
-For cut-off distributions this is the order shift of the `H^s` wave front set: if a complex
-distribution `T` on an open set of `ℝⁿ` is microlocally `H^s` at `(x, ξ)`, then for every cutoff
-`φ` supported near `x` and every scalar symbol `a` of order `m` with compact spatial support,
-`Op(a) (φ T)` is `H^{s - m}` in an open cone around `ξ`
-(`Distribution.IsMicrolocallySobolevAt.exists_nhds_cone_forall_memLp_quantizeSobolev`).
+For cut-off distributions this is the order shift of the $`H^s` wave front set: if a complex
+distribution $`T` on an open set of $`\mathbb{R}^n` is microlocally $`H^s` at $`(x, \xi)`, then for
+every cutoff $`\varphi` supported near $`x` and every scalar symbol $`a` of order $`m` with compact
+spatial support, $`\operatorname{Op}(a) (\varphi T)` is $`H^{s - m}` in an open cone around $`\xi`
+({forward}`Distribution.IsMicrolocallySobolevAt.exists_nhds_cone_forall_memLp_quantizeSobolev`).
 
-Removing the cutoff gives the order shift of the `H^s` wave front set itself: for a scalar symbol
-`a` and `u ∈ H^t(ℝⁿ, ℂ)`, viewed as a distribution on an open set `Ω ⊆ ℝⁿ`,
+Removing the cutoff gives the order shift of the $`H^s` wave front set itself: for a scalar symbol
+$`a` and $`u \in H^t(\mathbb{R}^n, \mathbb{C})`, viewed as a distribution on an open set
+$`\Omega \subseteq \mathbb{R}^n`,
 
-`WF_{s - m}(Op(a) u) ⊆ WF_s(u)`
+$`\operatorname{WF}_{s - m}(\operatorname{Op}(a) u) \subseteq \operatorname{WF}_s(u)`
 
-(`Symbol.HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`),
-and hence `singsupp_{s - m}(Op(a) u) ⊆ singsupp_s(u)`. Near a point `x` at which `u` is microlocally
-`H^s` in the direction `ξ`, split `u = φ u + (1 - φ) u` with a cutoff `φ` equal to `1` near `x`.
-The first part is the cut-off case. For the second, `ψ Op(a) ((1 - φ) u)` is the quantization of
-a smoothing symbol applied to `u` whenever `φ = 1` near the support of `ψ`, by the locality of the
-composition symbol (`TauCeti.Symbol.isSmoothing_sharp_sub_comp`), so `Op(a) ((1 - φ) u)` is smooth
-near `x`.
+({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset)}`Symbol.HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`),
+and hence
+$`\operatorname{singsupp}_{s - m}(\operatorname{Op}(a) u) \subseteq \operatorname{singsupp}_s(u)`.
+Near a point $`x` at which $`u` is microlocally $`H^s` in the direction $`\xi`, split
+$`u = \varphi u + (1 - \varphi) u` with a cutoff $`\varphi` equal to $`1` near $`x`. The first part
+is the cut-off case. For the second, $`\psi \operatorname{Op}(a) ((1 - \varphi) u)` is the
+quantization of a smoothing symbol applied to $`u` whenever $`\varphi = 1` near the support of
+$`\psi`, by the locality of the composition symbol
+({name}`TauCeti.Symbol.isSmoothing_sharp_sub_comp`), so $`\operatorname{Op}(a) ((1 - \varphi) u)` is
+smooth near $`x`.
 
-Where the symbol vanishes at the large frequencies of a cone, `Op(a) u` lies in every Sobolev space
-in the frequencies of a smaller cone, whatever the regularity of `u`
-(`Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coefficient_eq_zero`).
-Together with the microlocal parametrix this gives **microlocal elliptic regularity**: if `a` is
-elliptic at the large frequencies of an open cone `Γ` over a neighbourhood of `x₀`, and `Op(a) u`
-is `H^{s - m}` in the frequencies of `Γ`, then the cut-off distributions `φ u`, for `φ` supported
-near `x₀`, are `H^s` in an open cone around each frequency of `Γ`
-(`Symbol.HasCompactSpatialSupport.exists_nhds_cone_forall_memLp_smul_fourier_toLp_smulLeftCLM`).
-Localizing `Op(a) u` in position turns this Fourier-side estimate into a statement about the
-`H^s` wave front set: if `Op(a) u` is microlocally `H^s` at `(x, ξ)` and `a` is elliptic in a conic
-neighbourhood of `(x, ξ)`, then `u` is microlocally `H^{s + m}` there
-(`Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`), so
-`WF_{s + m}(u) ⊆ WF_s(Op(a) u) ∪ Char(a)`.
+Where the symbol vanishes at the large frequencies of a cone, $`\operatorname{Op}(a) u` lies in
+every Sobolev space in the frequencies of a smaller cone, whatever the regularity of $`u`
+({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coefficient_eq_zero)}`Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coefficient_eq_zero`).
+Together with the microlocal parametrix this gives *microlocal elliptic regularity*: if $`a` is
+elliptic at the large frequencies of an open cone $`\Gamma` over a neighbourhood of $`x_0`, and
+$`\operatorname{Op}(a) u` is $`H^{s - m}` in the frequencies of $`\Gamma`, then the cut-off
+distributions $`\varphi u`, for $`\varphi` supported near $`x_0`, are $`H^s` in an open cone around
+each frequency of $`\Gamma`
+({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.exists_nhds_cone_forall_memLp_smul_fourier_toLp_smulLeftCLM)}`Symbol.HasCompactSpatialSupport.exists_nhds_cone_forall_memLp_smul_fourier_toLp_smulLeftCLM`).
+Localizing $`\operatorname{Op}(a) u` in position turns this Fourier-side estimate into a statement
+about the $`H^s` wave front set: if $`\operatorname{Op}(a) u` is microlocally $`H^s` at $`(x, \xi)`
+and $`a` is elliptic in a conic neighbourhood of $`(x, \xi)`, then $`u` is microlocally $`H^{s + m}`
+there
+({forward (full := TauCeti.Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev)}`Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`),
+so
+$`\operatorname{WF}_{s + m}(u) \subseteq \operatorname{WF}_s(\operatorname{Op}(a) u) \cup \operatorname{Char}(a)`.
 
 ## The argument
 
-On Schwartz functions, `𝓕 (Op(a) u) ξ = ∫ â(ξ - ζ, 2πζ) 𝓕 u ζ dζ`, where `â(η, ξ)` is the
-Fourier transform of the position slice `x ↦ a(x, ξ)`
-(`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`). The weighted kernel
-`⟨ξ⟩ ^ (t - m) ⟨ζ⟩ ^ (-t) â(ξ - ζ, 2πζ)` is bounded by an integrable function of `ξ - ζ`
-(`TauCeti.rpow_mul_norm_fourier_apply_le`), so by Schur's test it defines a bounded
-operator on `L²` (`TauCeti.integralOperatorLp`). Both this operator and `Op(a)` are continuous on
-`H^t`, and they agree on the dense subspace of Schwartz functions, so the convolution formula holds
-almost everywhere for every `u ∈ H^t`
-(`TauCeti.Symbol.HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_ae_eq`).
+On Schwartz functions,
+$`\mathcal{F}(\operatorname{Op}(a) u)(\xi) = \int \hat{a}(\xi - \zeta, 2\pi\zeta) \mathcal{F} u(\zeta) \, d\zeta`,
+where $`\hat{a}(\eta, \xi)` is the Fourier transform of the position slice $`x \mapsto a(x, \xi)`
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`). The weighted kernel
+$`\langle\xi\rangle^{t - m} \langle\zeta\rangle^{-t} \hat{a}(\xi - \zeta, 2\pi\zeta)` is bounded by
+an integrable function of $`\xi - \zeta` ({name}`TauCeti.rpow_mul_norm_fourier_apply_le`), so by
+Schur's test it defines a bounded operator on $`L^2` ({name}`TauCeti.integralOperatorLp`). Both this
+operator and $`\operatorname{Op}(a)` are continuous on $`H^t`, and they agree on the dense subspace
+of Schwartz functions, so the convolution formula holds almost everywhere for every $`u \in H^t`
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_ae_eq`).
 
-For `ξ ∈ Γ'` split the integral at `Γ`. For `ζ ∈ Γ`, Peetre's inequality bounds the integrand by
-`k(ξ - ζ) ⟨ζ⟩ ^ s ‖𝓕 u ζ‖` with an integrable `k`, and `⟨ζ⟩ ^ s 𝓕 u` is square integrable on `Γ`.
-For `ζ ∉ Γ` the frequencies are separated, `‖ξ - ζ‖ > c ‖ξ‖`, hence `‖ζ‖` is at most a multiple of
-`1 + ‖ξ - ζ‖`, and the rapid decay of `â` in its first variable absorbs the missing weight
-`⟨ζ⟩ ^ (s - t)`, leaving `k(ξ - ζ) ⟨ζ⟩ ^ t ‖𝓕 u ζ‖`, which is controlled by the `H^t` norm. Schur's
-test (`TauCeti.memLp_lintegral_mul`) for the kernel `k(ξ - ζ)` applied to the sum of both pieces
-gives the square integrability on `Γ'`
-(`TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`). When `a`
-vanishes at the large frequencies of the cone `Γ`, the slices `â(·, 2πζ)` with `ζ ∈ Γ` large are
-zero, the remaining `ζ ∈ Γ` form a bounded set, and the integrand is controlled by
-`k(ξ - ζ) ‖𝓕 u ζ‖` for every weight `⟨ξ⟩ ^ s`.
+For $`\xi \in \Gamma'` split the integral at $`\Gamma`. For $`\zeta \in \Gamma`, Peetre's inequality
+bounds the integrand by $`k(\xi - \zeta) \langle\zeta\rangle^s \|\mathcal{F} u \zeta\|` with an
+integrable $`k`, and $`\langle\zeta\rangle^s \mathcal{F} u` is square integrable on $`\Gamma`. For
+$`\zeta \notin \Gamma` the frequencies are separated, $`\|\xi - \zeta\| > c \|\xi\|`, hence
+$`\|\zeta\|` is at most a multiple of $`1 + \|\xi - \zeta\|`, and the rapid decay of
+{forward_lean}`â` in its first variable absorbs the missing weight $`\langle\zeta\rangle^{s - t}`,
+leaving $`k(\xi - \zeta) \langle\zeta\rangle^t \|\mathcal{F} u \zeta\|`, which is controlled by the
+$`H^t` norm. Schur's test ({name}`TauCeti.memLp_lintegral_mul`) for the kernel $`k(\xi - \zeta)`
+applied to the sum of both pieces gives the square integrability on $`\Gamma'`
+({forward}`TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`). When
+$`a` vanishes at the large frequencies of the cone $`\Gamma`, the slices
+$`\hat{a}(\cdot, 2\pi\zeta)` with $`\zeta \in \Gamma` large are zero, the remaining
+$`\zeta \in \Gamma` form a bounded set, and the integrand is controlled by
+$`k(\xi - \zeta) \|\mathcal{F} u \zeta\|` for every weight $`\langle\xi\rangle^s`.
 
-For microlocal elliptic regularity, take a microlocal cutoff `c` of order `0`, equal to the
-identity at the large frequencies of a closed cone `F ∋ ξ₀` over a ball around `x₀` and supported
-where `a` is elliptic (`TauCeti.Symbol.exists_microlocalCutoff`), and a microlocal left parametrix
-symbol `b` with `c ∼ ∑ₖ sharpTerm b a k`
-(`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`). For `φ` supported in the
-ball, `(φ b) # a` is `φ c` up to a smoothing symbol `r`
-(`TauCeti.Symbol.isSmoothing_sharp_sub_of_isAsymptoticSum`), so `Op(φ b) Op(a) = Op(φ c) + Op(r)`
-(`Symbol.IsAsymptoticSum.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_add`)
+For microlocal elliptic regularity, take a microlocal cutoff $`c` of order $`0`, equal to the
+identity at the large frequencies of a closed cone $`F \ni \xi_0` over a ball around $`x_0` and
+supported where $`a` is elliptic ({name}`TauCeti.Symbol.exists_microlocalCutoff`), and a microlocal
+left parametrix symbol $`b` with $`c \sim \sum_k \operatorname{sharpTerm}(b, a, k)`
+({name}`TauCeti.Symbol.IsEllipticOn.exists_isAsymptoticSum_sharpTerm_left`). For $`\varphi`
+supported in the ball, $`(\varphi b) \# a` is $`\varphi c` up to a smoothing symbol $`r`
+({name}`TauCeti.Symbol.isSmoothing_sharp_sub_of_isAsymptoticSum`), so
+$`\operatorname{Op}(\varphi b) \operatorname{Op}(a) = \operatorname{Op}(\varphi c) + \operatorname{Op}(r)`
+({name (full := TauCeti.Symbol.IsAsymptoticSum.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_add)}`Symbol.IsAsymptoticSum.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_add`)
 and
 
-`φ u = Op(φ b) (Op(a) u) + Op(φ (1 - c)) u - Op(r) u`.
+$`\varphi u = \operatorname{Op}(\varphi b) (\operatorname{Op}(a) u) + \operatorname{Op}(\varphi (1 - c)) u - \operatorname{Op}(r) u`.
 
-The first term is `H^s` near `ξ₀` by the microlocal Sobolev mapping, the second because
-`φ (1 - c)` vanishes at the large frequencies of `F`, and the third because `r` is smoothing.
+The first term is $`H^s` near $`\xi_0` by the microlocal Sobolev mapping, the second because
+$`\varphi (1 - c)` vanishes at the large frequencies of $`F`, and the third because $`r` is
+smoothing.
 
 ## Main results
 
-* `TauCeti.Symbol.HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_ae_eq`: the convolution
-  formula for `𝓕 (Op(a) u)` on `H^t`.
-* `TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`: conic `H^s`
-  regularity of `u` gives conic `H^{s - m}` regularity of `Op(a) u` on smaller cones.
-* `Distribution.IsMicrolocallySobolevAt.exists_nhds_cone_forall_memLp_quantizeSobolev`: the order
-  shift for cut-off distributions microlocally `H^s` at a point.
-* `TauCeti.Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_quantizeSobolev`:
-  if `u ∈ H^t` is microlocally `H^s` at `(x, ξ)`, then `Op(a) u` is microlocally `H^{s - m}` there.
-* `Symbol.HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`:
-  `WF_{s - m}(Op(a) u) ⊆ WF_s(u)`.
-* `Symbol.HasCompactSpatialSupport.sobolevSingularSupport_toDistribution_quantizeSobolev_subset`:
-  `singsupp_{s - m}(Op(a) u) ⊆ singsupp_s(u)`.
-* `Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coefficient_eq_zero`:
-  `Op(a) u` is `H^s` for every `s` in the frequencies where `a` vanishes conically.
-* `Symbol.HasCompactSpatialSupport.exists_nhds_cone_forall_memLp_smul_fourier_toLp_smulLeftCLM`:
-  microlocal elliptic regularity on `H^t`, on the Fourier side.
-* `Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`:
-  microlocal elliptic regularity on `H^t`: if `Op(a) u` is microlocally `H^s` at a point where `a`
-  is elliptic, then `u` is microlocally `H^{s + m}` there.
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_ae_eq`: the
+  convolution formula for $`\mathcal{F} (\operatorname{Op}(a) u)` on $`H^t`.
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`: conic
+  $`H^s` regularity of $`u` gives conic $`H^{s - m}` regularity of $`\operatorname{Op}(a) u` on
+  smaller cones.
+* {forward}`Distribution.IsMicrolocallySobolevAt.exists_nhds_cone_forall_memLp_quantizeSobolev`: the
+  order shift for cut-off distributions microlocally $`H^s` at a point.
+* {forward}`TauCeti.Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_quantizeSobolev`:
+  if $`u \in H^t` is microlocally $`H^s` at $`(x, \xi)`, then $`\operatorname{Op}(a) u` is
+  microlocally $`H^{s - m}` there.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset)}`Symbol.HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset`:
+  $`\operatorname{WF}_{s - m}(\operatorname{Op}(a) u) \subseteq \operatorname{WF}_s(u)`.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.sobolevSingularSupport_toDistribution_quantizeSobolev_subset)}`Symbol.HasCompactSpatialSupport.sobolevSingularSupport_toDistribution_quantizeSobolev_subset`:
+  $`\operatorname{singsupp}_{s - m}(\operatorname{Op}(a) u) \subseteq \operatorname{singsupp}_s(u)`.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coefficient_eq_zero)}`Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coefficient_eq_zero`:
+  $`\operatorname{Op}(a) u` is $`H^s` for every $`s` in the frequencies where $`a` vanishes
+  conically.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.exists_nhds_cone_forall_memLp_smul_fourier_toLp_smulLeftCLM)}`Symbol.HasCompactSpatialSupport.exists_nhds_cone_forall_memLp_smul_fourier_toLp_smulLeftCLM`:
+  microlocal elliptic regularity on $`H^t`, on the Fourier side.
+* {forward (full := TauCeti.Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev)}`Symbol.HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev`:
+  microlocal elliptic regularity on $`H^t`: if $`\operatorname{Op}(a) u` is microlocally $`H^s` at a
+  point where $`a` is elliptic, then $`u` is microlocally $`H^{s + m}` there.
 
 ## References
 
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set and its behaviour under pseudodifferential operators).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Theorem 18.1.13
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set and its behaviour under pseudodifferential operators).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Theorem 18.1.13
   (Sobolev continuity) and §18.1 (microlocality of pseudodifferential operators).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §7
-  (microlocal parametrices and elliptic regularity, `WF(u) ⊆ WF(Pu) ∪ Char(P)`).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §7 (microlocal
+  parametrices and elliptic regularity,
+  $`\operatorname{WF}(u) \subseteq \operatorname{WF}(Pu) \cup \operatorname{Char}(P)`).
 -/
 
 public section
@@ -159,10 +183,12 @@ variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [InnerProductS
   [CompleteSpace V] [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
   {a : Symbol n V W m}
 
-/-! ### The convolution formula on `H^t` -/
+/-! ### The convolution formula on $`H^t` -/
 
-/-- The weighted Fourier-side kernel `⟨ξ⟩ ^ (t - m) ⟨ζ⟩ ^ (-t) â(ξ - ζ, 2πζ)` of `Op(a)`, acting on
-the `L²` representative `⟨ζ⟩ ^ t 𝓕 u` of `u ∈ H^t`. -/
+/-- The weighted Fourier-side kernel
+$`\langle\xi\rangle^{t - m} \langle\zeta\rangle^{-t} \hat{a}(\xi - \zeta, 2\pi\zeta)` of
+$`\operatorname{Op}(a)`, acting on the $`L^2` representative $`\langle\zeta\rangle^t \mathcal{F} u`
+of $`u \in H^t`. -/
 private def fourierKernel (a : Symbol n V W m) (t : ℝ) (ξ ζ : CoordinateSpace n) : V →L[ℂ] W :=
   (((1 + ‖ξ‖ ^ 2) ^ ((t - m) / 2) * (1 + ‖ζ‖ ^ 2) ^ (-t / 2) : ℝ) : ℂ) •
     𝓕 (fun x ↦ a.coefficient (x, (2 * π) • ζ)) (ξ - ζ)
@@ -181,9 +207,11 @@ private theorem HasCompactSpatialSupport.continuous_uncurry_fourierKernel
 
 omit [CompleteSpace V] [CompleteSpace W] in
 /-- The pointwise kernel bounds behind the convolution formula and conic regularity: for an
-integrable `k = B (1 + ‖·‖) ^ (-r)`, `⟨ξ⟩ ^ (s - m) ‖â(ξ - ζ, 2πζ) v‖` is at most
-`k(ξ - ζ) ⟨ζ⟩ ^ s ‖v‖`, and at most `k(ξ - ζ) ⟨ζ⟩ ^ t ‖v‖` when `ζ` is separated from `ξ` by
-`c ‖ξ‖ < ‖ξ - ζ‖`. -/
+integrable $`k = B (1 + \|\cdot\|)^{-r}`,
+$`\langle\xi\rangle^{s - m} \|\hat{a}(\xi - \zeta, 2\pi\zeta) v\|` is at most
+$`k(\xi - \zeta) \langle\zeta\rangle^s \|v\|`, and at most
+$`k(\xi - \zeta) \langle\zeta\rangle^t \|v\|` when $`\zeta` is separated from $`\xi` by
+$`c \|\xi\| < \|\xi - \zeta\|`. -/
 private theorem HasCompactSpatialSupport.exists_rpow_mul_norm_fourier_apply_le
     (ha : a.HasCompactSpatialSupport) (s t : ℝ) {c : ℝ} (hc : 0 < c) :
     ∃ B r : ℝ, 0 ≤ B ∧ (n : ℝ) < r ∧ ∀ (ξ ζ : CoordinateSpace n) (v : V),
@@ -233,7 +261,8 @@ private theorem HasCompactSpatialSupport.exists_rpow_mul_norm_fourier_apply_le
       _ = _ := by rw [hsplit]
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The weighted kernel is bounded by `B k(ξ - ζ)` for an integrable `k = (1 + ‖·‖) ^ (-r)`. -/
+/-- The weighted kernel is bounded by $`B k(\xi - \zeta)` for an integrable
+$`k = (1 + \|\cdot\|)^{-r}`. -/
 private theorem HasCompactSpatialSupport.exists_norm_fourierKernel_le
     (ha : a.HasCompactSpatialSupport) (t : ℝ) :
     ∃ B r : ℝ, 0 ≤ B ∧ (n : ℝ) < r ∧ ∀ ξ ζ : CoordinateSpace n,
@@ -248,8 +277,8 @@ private theorem HasCompactSpatialSupport.exists_norm_fourierKernel_le
     _ = B * (1 + ‖ξ - ζ‖) ^ (-r) * ‖v‖ := by
         linear_combination (B * (1 + ‖ξ - ζ‖) ^ (-r) * ‖v‖) * one_add_norm_sq_rpow_neg_mul_rpow ζ t
 
-/-- The row and column integrals of the kernel `B (1 + ‖ξ - ζ‖) ^ (-r)`, `B ≥ 0`, `r > n`, all
-equal `∫ B (1 + ‖η‖) ^ (-r) dη`. -/
+/-- The row and column integrals of the kernel $`B (1 + \|\xi - \zeta\|)^{-r}`, $`B \ge 0`,
+$`r > n`, all equal $`\int B (1 + \|\eta\|)^{-r} \, d\eta`. -/
 private theorem lintegral_ofReal_mul_one_add_norm_sub_rpow {B r : ℝ} (hB : 0 ≤ B)
     (hr : (n : ℝ) < r) :
     (∀ ξ : CoordinateSpace n, ∫⁻ ζ, ENNReal.ofReal (B * (1 + ‖ξ - ζ‖) ^ (-r)) =
@@ -278,8 +307,9 @@ private theorem HasCompactSpatialSupport.exists_lintegral_enorm_fourierKernel_le
   exact ⟨_, fun ξ ↦ (lintegral_mono (hle ξ)).trans (hrow ξ).le,
     fun ζ ↦ (lintegral_mono (hle · ζ)).trans (hcol ζ).le⟩
 
-/-- The convolution formula for a Schwartz function `v`: the integral operator of the weighted
-kernel sends `⟨ζ⟩ ^ t 𝓕 v` to `⟨ξ⟩ ^ (t - m) 𝓕 (Op(a) v)`. -/
+/-- The convolution formula for a Schwartz function {lean}`v`: the integral operator of the weighted
+kernel sends $`\langle\zeta\rangle^t \mathcal{F} v` to
+$`\langle\xi\rangle^{t - m} \mathcal{F} (\operatorname{Op}(a) v)`. -/
 private theorem HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_toBesselPotentialSpaceCLM
     (ha : a.HasCompactSpatialSupport) (t : ℝ) (v : 𝓢(CoordinateSpace n, V)) {A : ℝ≥0}
     (hrow : ∀ᵐ ξ, ∫⁻ ζ, ‖a.fourierKernel t ξ ζ‖ₑ ≤ A)
@@ -315,11 +345,15 @@ private theorem HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_toBesselPo
   rw [hζ, SchwartzMap.smulLeftCLM_apply_apply (hw _), fourierKernel, smul_apply, map_smul,
     smul_smul, ← Complex.ofReal_mul, mul_assoc, one_add_norm_sq_rpow_neg_mul_rpow, mul_one]
 
-/-- **The convolution formula on `H^t`.** For a symbol `a` of order `m` with compact spatial
-support and `u ∈ H^t`, the Fourier transform of `Op(a) u` is, almost everywhere,
-`𝓕 (Op(a) u) ξ = ∫ â(ξ - ζ, 2πζ) 𝓕 u ζ dζ`, where `â(η, ξ)` is the Fourier transform of the position
-slice `x ↦ a(x, ξ)` at `η`. Both sides are written through the `L²` representatives
-`𝓕 u.toLp = ⟨ζ⟩ ^ t 𝓕 u` of `u ∈ H^t` and `⟨ξ⟩ ^ (t - m) 𝓕 (Op(a) u)` of `Op(a) u ∈ H^{t - m}`. -/
+/-- *The convolution formula on $`H^t`.* For a symbol {lean}`a` of order {lean}`m` with compact
+spatial support and $`u \in H^t`, the Fourier transform of $`\operatorname{Op}(a) u` is, almost
+everywhere,
+$`\mathcal{F}(\operatorname{Op}(a) u)(\xi) = \int \hat{a}(\xi - \zeta, 2\pi\zeta) \mathcal{F} u(\zeta) \, d\zeta`,
+where $`\hat{a}(\eta, \xi)` is the Fourier transform of the position slice $`x \mapsto a(x, \xi)` at
+$`\eta`. Both sides are written through the $`L^2` representatives
+$`\mathcal{F}(\operatorname{toLp}(u)) = \langle\zeta\rangle^t \mathcal{F} u` of $`u \in H^t` and
+$`\langle\xi\rangle^{t - m} \mathcal{F} (\operatorname{Op}(a) u)` of
+$`\operatorname{Op}(a) u \in H^{t - m}`. -/
 theorem HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_ae_eq
     (ha : a.HasCompactSpatialSupport) (t : ℝ) (u : H^{t}(CoordinateSpace n, V)) :
     ⇑(𝓕 (a.quantizeSobolev ha t u).toLp : Lp W 2 _)
@@ -363,8 +397,9 @@ theorem HasCompactSpatialSupport.fourier_toLp_quantizeSobolev_ae_eq
 /-! ### Conic regularity -/
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The pointwise bound of the integrand of the convolution formula on `Γ'`: it is at most
-`k(ξ - ζ)` times `⟨ζ⟩ ^ (s - t) ‖G ζ‖` for `ζ ∈ Γ`, and times `‖G ζ‖` for `ζ ∉ Γ`. -/
+/-- The pointwise bound of the integrand of the convolution formula on {lean}`Γ'`: it is at most
+$`k(\xi - \zeta)` times $`\langle\zeta\rangle^{s - t} \|G \zeta\|` for $`\zeta \in \Gamma`, and
+times {lean}`‖G ζ‖` for $`\zeta \notin \Gamma`. -/
 private theorem enorm_fourier_slice_apply_le {s t B r c : ℝ} (hB : 0 ≤ B)
     (hpt : ∀ (ξ ζ : CoordinateSpace n) (v : V),
       (1 + ‖ξ‖ ^ 2) ^ ((s - m) / 2) * ‖𝓕 (fun x ↦ a.coefficient (x, (2 * π) • ζ)) (ξ - ζ) v‖ ≤
@@ -402,8 +437,8 @@ private theorem enorm_fourier_slice_apply_le {s t B r c : ℝ} (hB : 0 ≤ B)
     gcongr
     exact le_add_self
 
-/-- Convolution with the integrable kernel `B (1 + ‖·‖) ^ (-r)`, `r > n`, preserves finiteness of
-the `L²` norm, by Schur's test. -/
+/-- Convolution with the integrable kernel $`B (1 + \|\cdot\|)^{-r}`, $`r > n`, preserves finiteness
+of the $`L^2` norm, by Schur's test. -/
 private theorem eLpNorm_lintegral_ofReal_mul_lt_top {B r : ℝ} (hB : 0 ≤ B) (hr : (n : ℝ) < r)
     {g : CoordinateSpace n → ℝ≥0∞} (hg : eLpNorm g 2 volume < ⊤) :
     eLpNorm (fun ξ ↦ ∫⁻ ζ, ENNReal.ofReal (B * (1 + ‖ξ - ζ‖) ^ (-r)) * g ζ) 2 volume < ⊤ := by
@@ -415,9 +450,10 @@ private theorem eLpNorm_lintegral_ofReal_mul_lt_top {B r : ℝ} (hB : 0 ≤ B) (
     (.of_forall fun ξ ↦ (hrow ξ).le) (.of_forall fun ζ ↦ (hcol ζ).le)).eLpNorm_lt_top
 
 /-- The Schur step behind conic regularity: if the integrand of the convolution formula for
-`Op(a) u` is bounded on `Γ'` by `k(ξ - ζ) g(ζ)`, with the integrable kernel
-`k = B (1 + ‖·‖) ^ (-r)`, `r > n`, and a square integrable `g`, then
-`⟨ξ⟩ ^ (s - m) 𝓕 (Op(a) u)` is square integrable on `Γ'`. -/
+$`\operatorname{Op}(a) u` is bounded on {lean}`Γ'` by $`k(\xi - \zeta) g(\zeta)`, with the
+integrable kernel $`k = B (1 + \|\cdot\|)^{-r}`, $`r > n`, and a square integrable {lean}`g`, then
+$`\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(a) u)` is square integrable on
+{lean}`Γ'`. -/
 private theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_le
     (ha : a.HasCompactSpatialSupport) {s t : ℝ} (u : H^{t}(CoordinateSpace n, V))
     {Γ' : Set (CoordinateSpace n)} (hΓ' : MeasurableSet Γ') {B r : ℝ} (hB : 0 ≤ B)
@@ -447,14 +483,17 @@ private theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev
   rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   exact lintegral_mono (hbound ξ hξΓ')
 
-/-- **Microlocal Sobolev mapping.** Let `a` be a symbol of order `m` with compact spatial support
-and `u ∈ H^t`. If `⟨ζ⟩ ^ s 𝓕 u` is square integrable on a measurable set of frequencies `Γ`, and
-`Γ'` is a measurable set such that for some `c > 0` the closed ball of radius `c ‖ξ‖` about every
-`ξ ∈ Γ'` lies in `Γ`, then `⟨ξ⟩ ^ (s - m) 𝓕 (Op(a) u)` is square integrable on `Γ'`. Both are
-expressed through the `L²` representatives `𝓕 u.toLp = ⟨ζ⟩ ^ t 𝓕 u` and
-`𝓕 (Op(a) u).toLp = ⟨ξ⟩ ^ (t - m) 𝓕 (Op(a) u)`, so the weights are `⟨·⟩ ^ (s - t)` on both
-sides. Each point of an open cone `Γ` lies in an open cone `Γ'` of this kind
-(`IsOpen.exists_cone_closedBall_subset`). -/
+/-- *Microlocal Sobolev mapping.* Let {lean}`a` be a symbol of order {lean}`m` with compact spatial
+support and $`u \in H^t`. If $`\langle\zeta\rangle^s \mathcal{F} u` is square integrable on a
+measurable set of frequencies {lean}`Γ`, and {lean}`Γ'` is a measurable set such that for some
+$`c > 0` the closed ball of radius $`c \|\xi\|` about every $`\xi \in \Gamma'` lies in {lean}`Γ`,
+then $`\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(a) u)` is square integrable on
+{lean}`Γ'`. Both are expressed through the $`L^2` representatives
+$`\mathcal{F}(\operatorname{toLp}(u)) = \langle\zeta\rangle^t \mathcal{F} u` and
+$`\mathcal{F}(\operatorname{toLp}(\operatorname{Op}(a) u)) = \langle\xi\rangle^{t - m} \mathcal{F}(\operatorname{Op}(a) u)`,
+so the weights are $`\langle\cdot\rangle^{s - t}` on both sides. Each point of an open cone
+{lean}`Γ` lies in an open cone {lean}`Γ'` of this kind
+({name}`IsOpen.exists_cone_closedBall_subset`). -/
 theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev
     (ha : a.HasCompactSpatialSupport) {s t : ℝ} {u : H^{t}(CoordinateSpace n, V)}
     {Γ Γ' : Set (CoordinateSpace n)} (hΓ : MeasurableSet Γ) (hΓ' : MeasurableSet Γ') {c : ℝ}
@@ -482,14 +521,17 @@ theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev
   exact ha.memLp_smul_fourier_toLp_quantizeSobolev_of_le u hΓ' hB hr hg
     fun ξ hξ ζ ↦ enorm_fourier_slice_apply_le hB hpt hΓΓ' hξ G ζ
 
-/-- **Smoothing where the symbol vanishes in a cone.** Let `a` be a symbol of order `m` with
-compact spatial support which vanishes at every position and every frequency of norm at least `R`
-in a cone `Γ`, and let `u ∈ H^t`. If for some `c > 0` the closed ball of radius `c ‖ξ‖` about every
-point `ξ` of a measurable set `Γ'` lies in `Γ`, then `⟨ξ⟩ ^ (s - m) 𝓕 (Op(a) u)` is square
-integrable on `Γ'` for every `s`: in the frequencies of `Γ'`, `Op(a) u` lies in every Sobolev
-space, whatever the regularity of `u`. As in
-`TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`, this is written
-through the `L²` representative `𝓕 (Op(a) u).toLp = ⟨ξ⟩ ^ (t - m) 𝓕 (Op(a) u)`. -/
+/-- *Smoothing where the symbol vanishes in a cone.* Let {lean}`a` be a symbol of order {lean}`m`
+with compact spatial support which vanishes at every position and every frequency of norm at least
+{lean}`R` in a cone {lean}`Γ`, and let $`u \in H^t`. If for some $`c > 0` the closed ball of radius
+$`c \|\xi\|` about every point $`\xi` of a measurable set {lean}`Γ'` lies in {lean}`Γ`, then
+$`\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(a) u)` is square integrable on {lean}`Γ'`
+for every {lean}`s`: in the frequencies of {lean}`Γ'`, $`\operatorname{Op}(a) u` lies in every
+Sobolev space, whatever the regularity of {lean}`u`. As in
+{name}`TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`, this is
+written through the $`L^2` representative
+$`\mathcal{F}(\operatorname{toLp}(\operatorname{Op}(a) u)) = \langle\xi\rangle^{t - m} \mathcal{F}(\operatorname{Op}(a) u)`.
+-/
 theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coefficient_eq_zero
     (ha : a.HasCompactSpatialSupport) {Γ Γ' : Set (CoordinateSpace n)}
     (hcone : ∀ r : ℝ, 0 < r → ∀ ξ ∈ Γ, r • ξ ∈ Γ) (hΓ' : MeasurableSet Γ') {c : ℝ} (hc : 0 < c)
@@ -550,12 +592,13 @@ theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev_of_coef
 
 /-! ### Microlocal elliptic regularity -/
 
-/-- The localized microlocal parametrix identity. Let `b` be a microlocal left parametrix symbol of
-`a`, `c ∼ ∑ₖ sharpTerm b a k`, and `φ` a compactly supported Schwartz function. Then there are
-symbols `q` of order `-m` and `P(x, ξ) = φ(x) (1 - c(x, ξ))` of order `0`, and a smoothing
-symbol `r`, all with compact spatial support, such that
-`φ u = Op(q) (Op(a) u) + Op(P) u - Op(r) u` for every `u ∈ H^t`. Here `q = φ b`, and `r` is
-`(φ b) # a - φ c`. -/
+/-- The localized microlocal parametrix identity. Let {lean}`b` be a microlocal left parametrix
+symbol of {lean}`a`, $`c \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, and {lean}`φ` a compactly
+supported Schwartz function. Then there are symbols $`q` of order $`-m` and
+$`P(x, \xi) = \varphi(x) (1 - c(x, \xi))` of order $`0`, and a smoothing symbol $`r`, all with
+compact spatial support, such that
+$`\varphi u = \operatorname{Op}(q) (\operatorname{Op}(a) u) + \operatorname{Op}(P) u - \operatorname{Op}(r) u`
+for every $`u \in H^t`. Here $`q = \varphi b`, and $`r` is $`(\varphi b) \# a - \varphi c`. -/
 private theorem HasCompactSpatialSupport.exists_toDistr_smulLeftCLM_eq
     (ha : a.HasCompactSpatialSupport) {c : Symbol n V V 0} {b : Symbol n W V (-m)}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k) (Symbol.inclusion (by simp) c)
@@ -580,12 +623,13 @@ private theorem HasCompactSpatialSupport.exists_toDistr_smulLeftCLM_eq
     ← toDistr_quantizeSobolev_ofSpatial_smul_id φ he]
   abel
 
-/-- The parametrix step of microlocal elliptic regularity, for one cutoff `φ`. Let `b` be a
-microlocal left parametrix symbol of `a`, `c ∼ ∑ₖ sharpTerm b a k`, where `c` is the identity at
-the large frequencies of a cone `F` over the support of `φ`. Then
-`φ u = Op(φ b) (Op(a) u) + Op(φ (1 - c)) u - Op(r) u` with `r` smoothing, where the first term
-inherits the conic regularity of `Op(a) u` on `Γ`, and the second is smooth in the frequencies of
-`F`. -/
+/-- The parametrix step of microlocal elliptic regularity, for one cutoff {lean}`φ`. Let {lean}`b`
+be a microlocal left parametrix symbol of {lean}`a`,
+$`c \sim \sum_k \operatorname{sharpTerm}(b, a, k)`, where {lean}`c` is the identity at the large
+frequencies of a cone {lean}`F` over the support of {lean}`φ`. Then
+$`\varphi u = \operatorname{Op}(\varphi b) (\operatorname{Op}(a) u) + \operatorname{Op}(\varphi (1 - c)) u - \operatorname{Op}(r) u`
+with $`r` smoothing, where the first term inherits the conic regularity of $`\operatorname{Op}(a) u`
+on {lean}`Γ`, and the second is smooth in the frequencies of {lean}`F`. -/
 private theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_smulLeftCLM_of_isAsymptoticSum
     (ha : a.HasCompactSpatialSupport) {c : Symbol n V V 0} {b : Symbol n W V (-m)}
     (hab : IsAsymptoticSum (m := fun k : ℕ ↦ -m + m - k) (Symbol.inclusion (by simp) c)
@@ -642,17 +686,21 @@ private theorem HasCompactSpatialSupport.memLp_smul_fourier_toLp_smulLeftCLM_of_
   simp only [Pi.add_apply, Pi.sub_apply]
   rw [h₁, Pi.sub_apply, h₂, Pi.add_apply, smul_sub, smul_add]
 
-/-- **Microlocal elliptic regularity on `H^t`.** Let `a` be a symbol of order `m` with compact
-spatial support which is elliptic at the frequencies of norm at least `R` in an open cone `Γ`, at
-all positions of a neighbourhood `U` of `x₀`, and let `u ∈ H^t`. If `Op(a) u` is `H^{s - m}` in the
-frequencies of `Γ`, that is `⟨ξ⟩ ^ (s - m) 𝓕 (Op(a) u)` is square integrable on `Γ`, then `u` is
-`H^s` microlocally near every `(x₀, ξ₀)` with `ξ₀ ∈ Γ`: there are a neighbourhood `U'` of `x₀` and
-an open cone `Γ'` around `ξ₀` such that `⟨ξ⟩ ^ s 𝓕 (φ u)` is square integrable on `Γ'` for every
-Schwartz function `φ` supported in `U'`. Both conditions are written through the `L²`
-representatives `𝓕 (Op(a) u).toLp = ⟨ξ⟩ ^ (t - m) 𝓕 (Op(a) u)` and `𝓕 (φ u).toLp = ⟨ξ⟩ ^ t 𝓕 (φ u)`,
-so the weights are `⟨ξ⟩ ^ (s - t)` on both sides. Thus an elliptic operator gains back
-microlocally the `m` orders of regularity that it loses
-(`TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`). -/
+/-- *Microlocal elliptic regularity on $`H^t`.* Let {lean}`a` be a symbol of order {lean}`m` with
+compact spatial support which is elliptic at the frequencies of norm at least {lean}`R` in an open
+cone {lean}`Γ`, at all positions of a neighbourhood {lean}`U` of {lean}`x₀`, and let $`u \in H^t`.
+If $`\operatorname{Op}(a) u` is $`H^{s - m}` in the frequencies of {lean}`Γ`, that is
+$`\langle\xi\rangle^{s - m} \mathcal{F} (\operatorname{Op}(a) u)` is square integrable on {lean}`Γ`,
+then {lean}`u` is $`H^s` microlocally near every $`(x_0, \xi_0)` with $`\xi_0 \in \Gamma`: there are
+a neighbourhood $`U'` of {lean}`x₀` and an open cone $`\Gamma'` around {lean}`ξ₀` such that
+$`\langle\xi\rangle^s \mathcal{F} (\varphi u)` is square integrable on $`\Gamma'` for every Schwartz
+function $`\varphi` supported in $`U'`. Both conditions are written through the $`L^2`
+representatives
+$`\mathcal{F}(\operatorname{toLp}(\operatorname{Op}(a) u)) = \langle\xi\rangle^{t - m} \mathcal{F}(\operatorname{Op}(a) u)`
+and $`\mathcal{F}(\operatorname{toLp}(\varphi u)) = \langle\xi\rangle^t \mathcal{F}(\varphi u)`, so
+the weights are $`\langle\xi\rangle^{s - t}` on both sides. Thus an elliptic operator gains back
+microlocally the {lean}`m` orders of regularity that it loses
+({name}`TauCeti.Symbol.HasCompactSpatialSupport.memLp_smul_fourier_toLp_quantizeSobolev`). -/
 theorem HasCompactSpatialSupport.exists_nhds_cone_forall_memLp_smul_fourier_toLp_smulLeftCLM
     (ha : a.HasCompactSpatialSupport) {x₀ : CoordinateSpace n}
     {U : Set (CoordinateSpace n)} (hU : U ∈ 𝓝 x₀) {Γ : Set (CoordinateSpace n)} (hΓ : IsOpen Γ)
@@ -707,15 +755,18 @@ open scoped Distributions Topology
 
 variable {n : ℕ} {Ω : Opens (CoordinateSpace n)}
 
-/-- **The order shift of the `H^s` wave front set for cut-off distributions.** If a complex
-distribution `T` on an open set `Ω ⊆ ℝⁿ` is microlocally `H^s` at `(x, ξ)`, there are a
-neighbourhood `U` of `x` and an open cone `Γ` around `ξ` such that for every test function `φ`
-supported in `U` and every scalar symbol `a` of order `m` with compact spatial support,
-`⟨η⟩ ^ (s - m) 𝓕 (Op(a) (φ T))` is square integrable on `Γ`. Here `φ T ∈ H^t`
-(every cut-off distribution lies in some `H^t`, `Distribution.exists_memSobolev_cutoffTempered`),
-and `𝓕 (Op(a) (φ T)).toLp = ⟨η⟩ ^ (t - m) 𝓕 (Op(a) (φ T))`, so the weight in the statement is
-`⟨η⟩ ^ (s - t)`. Thus `Op(a)` loses at most `m` orders of Sobolev regularity in the cone
-directions near `ξ`, at every point of its output. -/
+/-- *The order shift of the $`H^s` wave front set for cut-off distributions.* If a complex
+distribution {lean}`T` on an open set $`\Omega \subseteq \mathbb{R}^n` is microlocally $`H^s` at
+$`(x, \xi)`, there are a neighbourhood $`U` of {lean}`x` and an open cone $`\Gamma` around {lean}`ξ`
+such that for every test function $`\varphi` supported in $`U` and every scalar symbol $`a` of order
+$`m` with compact spatial support,
+$`\langle\eta\rangle^{s - m} \mathcal{F} (\operatorname{Op}(a) (\varphi T))` is square integrable on
+$`\Gamma`. Here $`\varphi T \in H^t` (every cut-off distribution lies in some $`H^t`,
+{name}`Distribution.exists_memSobolev_cutoffTempered`), and
+$`\mathcal{F}(\operatorname{toLp}(\operatorname{Op}(a) (\varphi T))) = \langle\eta\rangle^{t - m} \mathcal{F}(\operatorname{Op}(a) (\varphi T))`,
+so the weight in the statement is $`\langle\eta\rangle^{s - t}`. Thus $`\operatorname{Op}(a)` loses
+at most $`m` orders of Sobolev regularity in the cone directions near {lean}`ξ`, at every point of
+its output. -/
 theorem IsMicrolocallySobolevAt.exists_nhds_cone_forall_memLp_quantizeSobolev {s : ℝ}
     {T : 𝓓'(Ω, ℂ)} {x ξ : CoordinateSpace n} (h : T.IsMicrolocallySobolevAt s x ξ) :
     ∃ U ∈ 𝓝 x, ∃ Γ : Set (CoordinateSpace n), IsOpen Γ ∧ ξ ∈ Γ ∧
@@ -743,13 +794,14 @@ open scoped Distributions Topology ContDiff
 
 variable {n : ℕ} {m : ℝ} {Ω : Opens (CoordinateSpace n)} {a : Symbol n ℂ ℂ m}
 
-/-! ### The order shift of the `H^s` wave front set -/
+/-! ### The order shift of the $`H^s` wave front set -/
 
-/-- **Pseudodifferential operators lose their order microlocally.** Let `a` be a scalar symbol of
-order `m` with compact spatial support and `u ∈ H^t`. If `u`, as a distribution on an open set
-`Ω ⊆ ℝⁿ`, is microlocally `H^s` at `(x, ξ)`, then `Op(a) u` is microlocally `H^{s - m}` at
-`(x, ξ)`. No `H^s` regularity of `u` away from `x`, or in other directions, is needed;
-`u ∈ H^t` for some `t` suffices. -/
+/-- *Pseudodifferential operators lose their order microlocally.* Let {lean}`a` be a scalar symbol
+of order {lean}`m` with compact spatial support and $`u \in H^t`. If {lean}`u`, as a distribution on
+an open set $`\Omega \subseteq \mathbb{R}^n`, is microlocally $`H^s` at $`(x, \xi)`, then
+$`\operatorname{Op}(a) u` is microlocally $`H^{s - m}` at $`(x, \xi)`. No $`H^s` regularity of
+{lean}`u` away from {lean}`x`, or in other directions, is needed; $`u \in H^t` for some {lean}`t`
+suffices. -/
 theorem HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_quantizeSobolev
     (ha : a.HasCompactSpatialSupport) {s t : ℝ} {u : H^{t}(CoordinateSpace n, ℂ)}
     {x ξ : CoordinateSpace n}
@@ -805,11 +857,12 @@ theorem HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_quantize
   convert hA.add hB using 1
   rw [← map_add, add_sub_cancel]
 
-/-- **The order shift of the `H^s` wave front set.** A scalar pseudodifferential operator of order
-`m` with compact spatial support shifts the `H^s` wave front set by at most `m` orders: for
-`u ∈ H^t` and every real `s`, as distributions on an open set `Ω ⊆ ℝⁿ`,
+/-- *The order shift of the $`H^s` wave front set.* A scalar pseudodifferential operator of order
+{lean}`m` with compact spatial support shifts the $`H^s` wave front set by at most {lean}`m` orders:
+for $`u \in H^t` and every real {lean}`s`, as distributions on an open set
+$`\Omega \subseteq \mathbb{R}^n`,
 
-`WF_{s - m}(Op(a) u) ⊆ WF_s(u)`. -/
+$`\operatorname{WF}_{s - m}(\operatorname{Op}(a) u) \subseteq \operatorname{WF}_s(u)`. -/
 theorem HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset
     (ha : a.HasCompactSpatialSupport) (s : ℝ) {t : ℝ} (u : H^{t}(CoordinateSpace n, ℂ)) :
     (toDistribution Ω (a.quantizeSobolev ha t u).toDistr).sobolevWaveFrontSet (s - m) ⊆
@@ -818,10 +871,11 @@ theorem HasCompactSpatialSupport.sobolevWaveFrontSet_toDistribution_quantizeSobo
   rw [mem_sobolevWaveFrontSet_iff] at hp ⊢
   exact ⟨hp.1, hp.2.1, fun h ↦ hp.2.2 (ha.isMicrolocallySobolevAt_toDistribution_quantizeSobolev h)⟩
 
-/-- **The order shift of the `H^s` singular support.** For a scalar symbol `a` of order `m` with
-compact spatial support and `u ∈ H^t`, the operator `Op(a)` maps distributions that are `H^s`
-near a point to distributions that are `H^{s - m}` near it:
-`singsupp_{s - m}(Op(a) u) ⊆ singsupp_s(u)` on every open set `Ω ⊆ ℝⁿ`. -/
+/-- *The order shift of the $`H^s` singular support.* For a scalar symbol {lean}`a` of order
+{lean}`m` with compact spatial support and $`u \in H^t`, the operator $`\operatorname{Op}(a)` maps
+distributions that are $`H^s` near a point to distributions that are $`H^{s - m}` near it:
+$`\operatorname{singsupp}_{s - m}(\operatorname{Op}(a) u) \subseteq \operatorname{singsupp}_s(u)` on
+every open set $`\Omega \subseteq \mathbb{R}^n`. -/
 theorem HasCompactSpatialSupport.sobolevSingularSupport_toDistribution_quantizeSobolev_subset
     (ha : a.HasCompactSpatialSupport) (s : ℝ) {t : ℝ} (u : H^{t}(CoordinateSpace n, ℂ)) :
     (toDistribution Ω (a.quantizeSobolev ha t u).toDistr).sobolevSingularSupport (s - m) ⊆
@@ -829,11 +883,12 @@ theorem HasCompactSpatialSupport.sobolevSingularSupport_toDistribution_quantizeS
   rw [← fst_image_sobolevWaveFrontSet, ← fst_image_sobolevWaveFrontSet]
   exact image_mono (ha.sobolevWaveFrontSet_toDistribution_quantizeSobolev_subset s u)
 
-/-! ### Microlocal elliptic regularity through `IsMicrolocallySobolevAt` -/
+/-! ### Microlocal elliptic regularity through {name}`IsMicrolocallySobolevAt` -/
 
-/-- An element `u ∈ H^t` is microlocally `H^s` at `(x, ξ)`, as a distribution on `Ω ∋ x`, if
-`⟨η⟩ ^ s 𝓕 (φ u)` is square integrable on an open cone around `ξ` for every Schwartz function `φ`
-supported in a neighbourhood of `x`. -/
+/-- An element $`u \in H^t` is microlocally $`H^s` at $`(x, \xi)`, as a distribution on
+$`\Omega \ni x`, if $`\langle\eta\rangle^s \mathcal{F} (\varphi u)` is square integrable on an open
+cone around {lean}`ξ` for every Schwartz function $`\varphi` supported in a neighbourhood of
+{lean}`x`. -/
 private theorem isMicrolocallySobolevAt_toDistribution_of_forall_memLp {s t : ℝ}
     {u : H^{t}(CoordinateSpace n, ℂ)} {x ξ : CoordinateSpace n} (hx : x ∈ Ω)
     {U : Set (CoordinateSpace n)} (hU : U ∈ 𝓝 x) {Γ : Set (CoordinateSpace n)} (hΓ : IsOpen Γ)
@@ -853,12 +908,13 @@ private theorem isMicrolocallySobolevAt_toDistribution_of_forall_memLp {s t : �
   rw [hφS.toBesselPotentialSpace_eq_of_toDistr_eq hφv]
   exact h _ (by rw [TestFunction.coe_toSchwartzMapCLM]; exact hφU)
 
-/-- **Microlocal elliptic regularity on `H^t`.** Let `a` be a scalar symbol of order `m` with
-compact spatial support which is elliptic at the frequencies of norm at least `R` in an open cone
-`Γ ∋ ξ`, at all positions of a neighbourhood `U` of `x`, and let `u ∈ H^t`. If `Op(a) u`, as a
-distribution on an open set `Ω ⊆ ℝⁿ`, is microlocally `H^s` at `(x, ξ)`, then `u` is microlocally
-`H^{s + m}` at `(x, ξ)`. No regularity of `Op(a) u` away from `x`, or in other directions, is
-needed. -/
+/-- *Microlocal elliptic regularity on $`H^t`.* Let {lean}`a` be a scalar symbol of order {lean}`m`
+with compact spatial support which is elliptic at the frequencies of norm at least {lean}`R` in an
+open cone $`\Gamma \ni \xi`, at all positions of a neighbourhood {lean}`U` of {lean}`x`, and let
+$`u \in H^t`. If $`\operatorname{Op}(a) u`, as a distribution on an open set
+$`\Omega \subseteq \mathbb{R}^n`, is microlocally $`H^s` at $`(x, \xi)`, then {lean}`u` is
+microlocally $`H^{s + m}` at $`(x, \xi)`. No regularity of $`\operatorname{Op}(a) u` away from
+{lean}`x`, or in other directions, is needed. -/
 theorem HasCompactSpatialSupport.isMicrolocallySobolevAt_toDistribution_of_quantizeSobolev
     (ha : a.HasCompactSpatialSupport) {x ξ : CoordinateSpace n} {U : Set (CoordinateSpace n)}
     (hU : U ∈ 𝓝 x) {Γ : Set (CoordinateSpace n)} (hΓ : IsOpen Γ)

@@ -17,96 +17,114 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting off the kernel of a pseudodifferential operator near the diagonal
 
-Let `b` be a symbol of order `m` on `ℝⁿ`, whose quantization `Op(b)` has the distribution kernel
-`K_b(x, y) = (2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) b(x, ξ) dξ`. The support of `K_b` can be all of
-`ℝⁿ × ℝⁿ`: then `Op(b)` does not preserve compact supports, and its output near `x` depends on the
-input far from `x`. Multiplying the kernel by `χ(x - y)`, for a Schwartz function `χ`, gives the
-operator `u ↦ Op(b)(χ(x - ·) u)(x)`. This file shows that it is again a quantization: of the
-symbol of order `m`
+Let $`b` be a symbol of order $`m` on $`\mathbb{R}^n`, whose quantization $`\operatorname{Op}(b)`
+has the distribution kernel
+$`K_b(x, y) = (2\pi)^{-n} \int \exp(i \langle x - y, \xi \rangle) b(x, \xi) \, d\xi`. The support of
+$`K_b` can be all of $`\mathbb{R}^n \times \mathbb{R}^n`: then $`\operatorname{Op}(b)` does not
+preserve compact supports, and its output near $`x` depends on the input far from $`x`. Multiplying
+the kernel by $`\chi(x - y)`, for a Schwartz function $`\chi`, gives the operator
+$`u \mapsto \operatorname{Op}(b)(\chi(x - \cdot) u)(x)`. This file shows that it is again a
+quantization: of the symbol of order $`m`
 
-`c(x, ξ) = ∫ 𝓕χ(θ) b(x, ξ - 2πθ) dθ`
+$`c(x, \xi) = \int \mathcal{F}\chi(\theta) b(x, \xi - 2\pi\theta) \, d\theta`
 
-(`TauCeti.Symbol.kernelCutoff χ b`), the convolution of the frequency slice of `b` with the Fourier
-transform of `χ`. When `χ` has compact support, the kernel `χ(x - y) K_b(x, y)` of `Op(c)` vanishes
-unless `x - y` lies in the support of `χ`: the operator `Op(c)` is properly supported. When `χ`
-equals `1` near the origin, `c` differs from `b` by a smoothing symbol: the part of the kernel
-removed, `(1 - χ(x - y)) K_b(x, y)`, vanishes near the diagonal, where all the singularity of
-`K_b` lies.
+({forward_lean}`TauCeti.Symbol.kernelCutoff χ b`), the convolution of the frequency slice of
+$`b` with the Fourier transform of $`\chi`. When $`\chi` has compact support, the kernel
+$`\chi(x - y) K_b(x, y)` of $`\operatorname{Op}(c)` vanishes unless $`x - y` lies in the support
+of $`\chi`: the operator $`\operatorname{Op}(c)` is properly supported. When $`\chi` equals $`1`
+near the origin, $`c` differs from $`b` by a smoothing symbol: the part of the kernel removed,
+$`(1 - \chi(x - y)) K_b(x, y)`, vanishes near the diagonal, where all the singularity of $`K_b`
+lies.
 
-So every pseudodifferential operator is a properly supported one, with kernel supported within
-any prescribed distance `ε > 0` of the diagonal, up to an operator with a smoothing symbol
-(`TauCeti.Symbol.exists_isSmoothing_sub_and_hasNearDiagonalKernel`). Properly supported
+So every pseudodifferential operator is a properly supported one, with kernel supported within any
+prescribed distance $`\varepsilon > 0` of the diagonal, up to an operator with a smoothing symbol
+({forward}`TauCeti.Symbol.exists_isSmoothing_sub_and_hasNearDiagonalKernel`). Properly supported
 operators preserve compact supports, so they can be composed when the symbols have no compact
 spatial support, and they are the pieces that are patched together on manifolds.
 
 ## Main declarations
 
-* `TauCeti.Symbol.kernelCutoff χ b`: the symbol `c` above, with its derivatives
-  `TauCeti.Symbol.spatialDeriv_kernelCutoff` and `TauCeti.Symbol.frequencyDeriv_kernelCutoff`;
-  it keeps compact spatial support (`TauCeti.Symbol.HasCompactSpatialSupport.kernelCutoff`).
-* `TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff`: `Op(c) u (x) = Op(b)(χ(x - ·) u)(x)`.
-  The weight `χ(x - ·)` is the Schwartz function `TauCeti.Symbol.kernelCutoffWeight χ x`, with
-  Fourier transform `𝐞(-⟪x, t⟫) 𝓕χ(-t)` (`TauCeti.Symbol.fourier_kernelCutoffWeight_apply`).
-* `TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff_congr`: `Op(c) u (x)` only depends on `u`
-  on the set of `y` with `χ(x - y) ≠ 0`.
-* `TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff_smulLeft`: the kernel cutoff of `φ b`
-  quantizes at `x` to `φ(x) Op(b) u (x)` if `χ(x - ·) = 1` on the support of `u`.
-* `TauCeti.Symbol.support_quantizeSchwartzValue_kernelCutoff_subset` and
-  `TauCeti.Symbol.hasCompactSupport_quantizeSchwartzValue_kernelCutoff`: the support of
-  `Op(c) u` lies in the sum of the supports of `u` and `χ`, so for compactly supported `χ` the
-  operator `Op(c)` preserves compact supports.
-* `TauCeti.Symbol.HasNearDiagonalKernel a R`: the kernel of `Op(a)` is supported within distance
-  `R` of the diagonal, that is, `Op(a) u (x) = 0` whenever `u` vanishes on the ball of radius `R`
-  about `x`. It persists for larger `R` (`TauCeti.Symbol.HasNearDiagonalKernel.mono`), it forces
-  `a = 0` for `R ≤ 0` (`TauCeti.Symbol.HasNearDiagonalKernel.eq_zero_of_nonpos`), and such
-  an `Op(a)` does not enlarge the support of its input by more than `R`
-  (`TauCeti.Symbol.HasNearDiagonalKernel.tsupport_quantizeSchwartzValue_subset`). The kernel
-  cutoff by a `χ` supported in that ball has this property
-  (`TauCeti.Symbol.hasNearDiagonalKernel_kernelCutoff`), and so has `L ∘ a ∘ K` for constant
-  maps `L`, `K` of the fibres (`TauCeti.Symbol.HasNearDiagonalKernel.map`). For compact sets `K`,
-  `L` there is such a `χ` equal to `1` on `K - L`
-  (`IsCompact.exists_schwartzMap_support_subset_ball_and_eq_one`).
-* `TauCeti.Symbol.isSmoothing_kernelCutoff_sub`: if `χ = 1` near `0`, then `c - b` is smoothing.
-* `TauCeti.Symbol.HasNearDiagonalKernel.quantizeSchwartzValue_kernelCutoff_eq`: a cutoff
+* {forward_lean}`TauCeti.Symbol.kernelCutoff χ b`: the symbol $`c` above, with its derivatives
+  {forward}`TauCeti.Symbol.spatialDeriv_kernelCutoff` and
+  {forward}`TauCeti.Symbol.frequencyDeriv_kernelCutoff`; it keeps compact spatial support
+  ({forward}`TauCeti.Symbol.HasCompactSpatialSupport.kernelCutoff`).
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff`:
+  $`\operatorname{Op}(c) u (x) = \operatorname{Op}(b)(\chi(x - \cdot) u)(x)`. The weight
+  $`\chi(x - \cdot)` is the Schwartz function {forward_lean}`TauCeti.Symbol.kernelCutoffWeight χ x`,
+  with Fourier transform $`\mathbf{e}(-\langle x, t \rangle) \mathcal{F}\chi(-t)`
+  ({forward}`TauCeti.Symbol.fourier_kernelCutoffWeight_apply`).
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff_congr`: $`\operatorname{Op}(c) u (x)`
+  only depends on $`u` on the set of $`y` with $`\chi(x - y) \ne 0`.
+* {forward}`TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff_smulLeft`: the kernel cutoff of
+  $`\varphi b` quantizes at $`x` to $`\varphi(x) \operatorname{Op}(b) u (x)` if
+  $`\chi(x - \cdot) = 1` on the support of $`u`.
+* {forward}`TauCeti.Symbol.support_quantizeSchwartzValue_kernelCutoff_subset` and
+  {forward}`TauCeti.Symbol.hasCompactSupport_quantizeSchwartzValue_kernelCutoff`: the support of
+  $`\operatorname{Op}(c) u` lies in the sum of the supports of $`u` and $`\chi`, so for compactly
+  supported $`\chi` the operator $`\operatorname{Op}(c)` preserves compact supports.
+* {forward}`TauCeti.Symbol.HasNearDiagonalKernel` of $`a` and $`R`: the kernel of
+  $`\operatorname{Op}(a)` is supported within distance $`R` of the diagonal, that is,
+  $`\operatorname{Op}(a) u (x) = 0` whenever $`u` vanishes on the ball of radius $`R` about $`x`. It
+  persists for larger $`R` ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.mono`), it forces
+  $`a = 0` for $`R \le 0` ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.eq_zero_of_nonpos`), and
+  such an $`\operatorname{Op}(a)` does not enlarge the support of its input by more than $`R`
+  ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.tsupport_quantizeSchwartzValue_subset`). The
+  kernel cutoff by a $`\chi` supported in that ball has this property
+  ({forward}`TauCeti.Symbol.hasNearDiagonalKernel_kernelCutoff`), and so has $`L \circ a \circ K`
+  for constant maps $`L`, $`K` of the fibres ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.map`).
+  For compact sets $`K`, $`L` there is such a $`\chi` equal to $`1` on $`K - L`
+  ({name (scope := "TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff")}`IsCompact.exists_schwartzMap_support_subset_ball_and_eq_one`).
+* {forward}`TauCeti.Symbol.isSmoothing_kernelCutoff_sub`: if $`\chi = 1` near $`0`, then $`c - b` is
+  smoothing.
+* {forward}`TauCeti.Symbol.HasNearDiagonalKernel.quantizeSchwartzValue_kernelCutoff_eq`: a cutoff
   equal to one on the full propagation ball preserves quantization, and hence the symbol
-  (`TauCeti.Symbol.HasNearDiagonalKernel.kernelCutoff_eq`).
-* `TauCeti.Symbol.HasNearDiagonalKernel.quantizeSchwartzValue_congr`: if the kernel of `Op(a)` is
-  supported within distance `ε` of the diagonal, then `Op(a) u (x)` only depends on `u` near `x`,
-  and `Op(a)` preserves compact supports
-  (`TauCeti.Symbol.HasNearDiagonalKernel.hasCompactSupport_quantizeSchwartzValue`). Multiplication
-  operators have kernel supported within every distance `ε > 0` of the diagonal
-  (`TauCeti.Symbol.hasNearDiagonalKernel_ofSpatial`, `TauCeti.Symbol.hasNearDiagonalKernel_const`).
-* `TauCeti.Symbol.exists_isSmoothing_sub_and_hasNearDiagonalKernel`: for every `ε > 0`, every
-  symbol is, up to a smoothing symbol, a symbol whose kernel is supported within distance `ε` of
-  the diagonal.
+  ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.kernelCutoff_eq`).
+* {forward}`TauCeti.Symbol.HasNearDiagonalKernel.quantizeSchwartzValue_congr`: if the kernel of
+  $`\operatorname{Op}(a)` is supported within distance $`\varepsilon` of the diagonal, then
+  $`\operatorname{Op}(a) u (x)` only depends on $`u` near $`x`, and $`\operatorname{Op}(a)`
+  preserves compact supports
+  ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.hasCompactSupport_quantizeSchwartzValue`).
+  Multiplication operators have kernel supported within every distance $`\varepsilon > 0` of the
+  diagonal ({forward}`TauCeti.Symbol.hasNearDiagonalKernel_ofSpatial`,
+  {forward}`TauCeti.Symbol.hasNearDiagonalKernel_const`).
+* {forward}`TauCeti.Symbol.exists_isSmoothing_sub_and_hasNearDiagonalKernel`: for every
+  $`\varepsilon > 0`, every symbol is, up to a smoothing symbol, a symbol whose kernel is supported
+  within distance $`\varepsilon` of the diagonal.
 
 ## Proof outline
 
-Peetre's inequality `⟨ξ - 2πθ⟩^m ≤ C ⟨ξ⟩^m ⟨θ⟩^|m|` and the rapid decay of `𝓕χ` bound the
-integrand of `c` by an integrable function of `θ` times `⟨ξ⟩^m`, locally uniformly in `x`.
-Differentiating under the integral sign, the derivatives of `c` in `x_j` and `ξ_j` are the
-symbols built from `∂_{x_j} b` and `∂_{ξ_j} b`, which gives smoothness and the symbol estimates.
+Peetre's inequality
+$`\langle \xi - 2\pi\theta \rangle^m \le C \langle \xi \rangle^m \langle \theta \rangle^{|m|}` and
+the rapid decay of $`\mathcal{F}\chi` bound the integrand of $`c` by an integrable function of
+$`\theta` times $`\langle\xi\rangle^m`, locally uniformly in $`x`. Differentiating under the
+integral sign, the derivatives of $`c` in $`x_j` and $`\xi_j` are the symbols built from
+$`\partial_{x_j} b` and $`\partial_{\xi_j} b`, which gives smoothness and the symbol estimates.
 
-The quantization formula follows from the convolution formula for `𝓕(χ(x - ·) u)`, one use of
-Fubini's theorem and a change of frequency.
+The quantization formula follows from the convolution formula for $`\mathcal{F}(\chi(x - \cdot) u)`,
+one use of Fubini's theorem and a change of frequency.
 
-For the smoothing statement, interpolate by `c_s(x, ξ) = ∫ 𝓕χ(θ) b(x, ξ - sθ) dθ`, `s ∈ [0, 2π]`.
-By Fourier inversion `c_0 = χ(0) b`, and differentiating in `s`, using
-`θⱼ 𝓕χ(θ) = (2πi)⁻¹ 𝓕(∂ⱼχ)(θ)`, the derivative of `c_s` is `-(2πi)⁻¹ ∑ⱼ` of the same
-construction for `∂ⱼχ` and `∂_{ξ_j} b`, a symbol of order `m - 1`. If `χ` is constant near `0`,
-then every `∂ⱼχ` vanishes near `0`, so it is again constant near `0`, with value `0` there. By
-induction and the mean value inequality, `c_s - χ(0) b` has order `m - N` for every `N`, uniformly
-in `s ∈ [0, 2π]`.
+For the smoothing statement, interpolate by
+$`c_s(x, \xi) = \int \mathcal{F}\chi(\theta) b(x, \xi - s\theta) \, d\theta`, $`s \in [0, 2\pi]`. By
+Fourier inversion $`c_0 = \chi(0) b`, and differentiating in $`s`, using
+$`\theta_j \mathcal{F}\chi(\theta) = (2\pi i)^{-1} \mathcal{F}(\partial_j \chi)(\theta)`, the
+derivative of $`c_s` is $`-(2\pi i)^{-1} \sum_j` of the same construction for $`\partial_j \chi` and
+$`\partial_{\xi_j} b`, a symbol of order $`m - 1`. If $`\chi` is constant near $`0`, then every
+$`\partial_j \chi` vanishes near $`0`, so it is again constant near $`0`, with value $`0` there. By
+induction and the mean value inequality, $`c_s - \chi(0) b` has order $`m - N` for every $`N`,
+uniformly in $`s \in [0, 2\pi]`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.21)–(1.28).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -129,14 +147,15 @@ section Integrand
 
 variable (χ : 𝓢(CoordinateSpace n, ℂ))
 
-/-- The integrand `𝓕χ(θ) b(x, ξ - sθ)` of the kernel cutoff of `b`, with the frequency shift `2πθ`
-scaled to `sθ`. The kernel cutoff is the case `s = 2π`; the cases `s ∈ [0, 2π]` interpolate between
-`χ(0) b` and the kernel cutoff. -/
+/-- The integrand $`\mathcal{F}\chi(\theta) b(x, \xi - s\theta)` of the kernel cutoff of {lean}`b`,
+with the frequency shift $`2\pi\theta` scaled to $`s\theta`. The kernel cutoff is the case
+$`s = 2\pi`; the cases $`s \in [0, 2\pi]` interpolate between $`\chi(0) b` and the kernel cutoff. -/
 private def cutoffIntegrand (b : Symbol n V W m) (s : ℝ)
     (p : CoordinateSpace n × CoordinateSpace n) (θ : CoordinateSpace n) : V →L[ℂ] W :=
   𝓕 χ θ • b.coefficient (p.1, p.2 - s • θ)
 
-/-- The integrable function `⟨Rθ⟩ ^ |m| ‖𝓕χ(θ)‖` dominating the integrand. -/
+/-- The integrable function $`\langle R\theta \rangle^{|m|} \|\mathcal{F}\chi(\theta)\|` dominating
+the integrand. -/
 private def cutoffWeight (m R : ℝ) (θ : CoordinateSpace n) : ℝ :=
   (1 + ‖R • θ‖ ^ 2) ^ (|m| / 2) * ‖𝓕 χ θ‖
 
@@ -147,8 +166,9 @@ private theorem continuous_cutoffIntegrand (b : Symbol n V W m) (s : ℝ)
     (p : CoordinateSpace n × CoordinateSpace n) : Continuous (cutoffIntegrand χ b s p) :=
   (𝓕 χ).continuous.smul (b.contDiff_coefficient.continuous.comp (by fun_prop))
 
-/-- Peetre's inequality bounds the integrand by `C ⟨ξ⟩ ^ m ⟨Rθ⟩ ^ |m| ‖𝓕χ(θ)‖`, uniformly for
-scales `|s| ≤ R` and positions in a compact set. -/
+/-- Peetre's inequality bounds the integrand by
+$`C \langle \xi \rangle^m \langle R\theta \rangle^{|m|} \|\mathcal{F}\chi(\theta)\|`, uniformly for
+scales $`|s| \le R` and positions in a compact set. -/
 private theorem exists_norm_cutoffIntegrand_le (b : Symbol n V W m) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (R : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ s : ℝ, |s| ≤ R → ∀ x ∈ K, ∀ ξ θ, ‖cutoffIntegrand χ b s (x, ξ) θ‖ ≤
@@ -184,7 +204,8 @@ private theorem differentiableAt_cutoffIntegrand (b : Symbol n V W m) (s : ℝ)
     (by fun_prop : DifferentiableAt ℝ (fun p : CoordinateSpace n × CoordinateSpace n ↦
       (p.1, p.2 - s • θ)) p)).const_smul (𝓕 χ θ)
 
-/-- The derivative of the integrand in the position `x_j` is the integrand of `∂_{x_j} b`. -/
+/-- The derivative of the integrand in the position $`x_j` is the integrand of $`\partial_{x_j} b`.
+-/
 private theorem coordinateDeriv_fst_cutoffIntegrand (b : Symbol n V W m) (s : ℝ) (j : Fin n)
     (θ x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun x ↦ cutoffIntegrand χ b s (x, ξ) θ) x =
@@ -193,7 +214,8 @@ private theorem coordinateDeriv_fst_cutoffIntegrand (b : Symbol n V W m) (s : �
       𝓕 χ θ • fun x ↦ b.coefficient (x, ξ - s • θ) := rfl
   rw [h, coordinateDeriv_const_smul, Pi.smul_apply, cutoffIntegrand, coefficient_spatialDeriv]
 
-/-- The derivative of the integrand in the frequency `ξ_j` is the integrand of `∂_{ξ_j} b`. -/
+/-- The derivative of the integrand in the frequency $`\xi_j` is the integrand of
+$`\partial_{\xi_j} b`. -/
 private theorem coordinateDeriv_snd_cutoffIntegrand (b : Symbol n V W m) (s : ℝ) (j : Fin n)
     (θ x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun ξ ↦ cutoffIntegrand χ b s (x, ξ) θ) ξ =
@@ -220,7 +242,7 @@ section Coefficient
 
 variable (χ : 𝓢(CoordinateSpace n, ℂ))
 
-/-- The coefficient `c_s(x, ξ) = ∫ 𝓕χ(θ) b(x, ξ - sθ) dθ`. -/
+/-- The coefficient $`c_s(x, \xi) = \int \mathcal{F}\chi(\theta) b(x, \xi - s\theta) \, d\theta`. -/
 private def cutoffCoeff (b : Symbol n V W m) (s : ℝ) (p : CoordinateSpace n × CoordinateSpace n) :
     V →L[ℂ] W :=
   ∫ θ, cutoffIntegrand χ b s p θ
@@ -265,7 +287,7 @@ private theorem differentiableAt_cutoffCoeff_and_fderiv_apply (b : Symbol n V W 
   exact add_le_add (Finset.sum_le_sum fun j _ ↦ hCx j θ p hp)
     (Finset.sum_le_sum fun j _ ↦ hCξ j θ p hp)
 
-/-- The derivative `∂_{x_j} c_s` is the coefficient built from `∂_{x_j} b`. -/
+/-- The derivative $`\partial_{x_j} c_s` is the coefficient built from $`\partial_{x_j} b`. -/
 private theorem coordinateDeriv_fst_cutoffCoeff (b : Symbol n V W m) (s : ℝ) (j : Fin n)
     (x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun x ↦ cutoffCoeff χ b s (x, ξ)) x =
@@ -276,7 +298,7 @@ private theorem coordinateDeriv_fst_cutoffCoeff (b : Symbol n V W m) (s : ℝ) (
     Finset.sum_ite_eq', Finset.mem_univ, ite_true, PiLp.zero_apply, Finset.sum_const_zero,
     add_zero, cutoffCoeff]
 
-/-- The derivative `∂_{ξ_j} c_s` is the coefficient built from `∂_{ξ_j} b`. -/
+/-- The derivative $`\partial_{\xi_j} c_s` is the coefficient built from $`\partial_{\xi_j} b`. -/
 private theorem coordinateDeriv_snd_cutoffCoeff (b : Symbol n V W m) (s : ℝ) (j : Fin n)
     (x ξ : CoordinateSpace n) :
     coordinateDeriv [j] (fun ξ ↦ cutoffCoeff χ b s (x, ξ)) ξ =
@@ -305,8 +327,8 @@ private theorem contDiff_cutoffCoeff (s : ℝ) :
     exact (ContDiff.sum fun j _ ↦ (contDiff_cutoffCoeff s k _).const_smul (v.1 j)).add
       (ContDiff.sum fun j _ ↦ (contDiff_cutoffCoeff s k _).const_smul (v.2 j))
 
-/-- The coefficient `c_s` grows at most like `⟨ξ⟩ ^ m`, uniformly for scales `|s| ≤ R` and
-positions in a compact set. -/
+/-- The coefficient $`c_s` grows at most like $`\langle\xi\rangle^m`, uniformly for scales
+$`|s| \le R` and positions in a compact set. -/
 private theorem exists_norm_cutoffCoeff_le (b : Symbol n V W m) {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (R : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ s : ℝ, |s| ≤ R → ∀ x ∈ K, ∀ ξ,
@@ -320,8 +342,9 @@ private theorem exists_norm_cutoffCoeff_le (b : Symbol n V W m) {K : Set (Coordi
   rw [integral_const_mul]
   ring
 
-/-- Every mixed derivative `∂_x^α ∂_ξ^β` of `c_s` is the coefficient built from a symbol `b'` of
-order `m - |β|`, and the same mixed derivative of `b` is `b'`. -/
+/-- Every mixed derivative $`\partial_x^\alpha \partial_\xi^\beta` of $`c_s` is the coefficient
+built from a symbol $`b'` of order $`m - |\beta|`, and the same mixed derivative of {lean}`b` is
+$`b'`. -/
 private theorem exists_mixedDeriv_cutoffCoeff (s : ℝ) (α β : List (Fin n)) :
     ∀ {m : ℝ} (b : Symbol n V W m), ∃ (m' : ℝ) (b' : Symbol n V W m'), m' = m - β.length ∧
       (∀ x ξ, mixedDeriv α β (cutoffCoeff χ b s) x ξ = cutoffCoeff χ b' s (x, ξ)) ∧
@@ -361,15 +384,15 @@ section KernelCutoff
 
 variable (χ : 𝓢(CoordinateSpace n, ℂ))
 
-/-- **The kernel cutoff of a symbol.** For a Schwartz function `χ` and a symbol `b` of order `m`,
-the symbol of order `m`
+/-- *The kernel cutoff of a symbol.* For a Schwartz function {lean}`χ` and a symbol {lean}`b` of
+order {lean}`m`, the symbol of order {lean}`m`
 
-`c(x, ξ) = ∫ 𝓕χ(θ) b(x, ξ - 2πθ) dθ`,
+$`c(x, \xi) = \int \mathcal{F}\chi(\theta) b(x, \xi - 2\pi\theta) \, d\theta`,
 
-whose quantization `Op(c) u (x) = Op(b)(χ(x - ·) u)(x)` has the kernel `χ(x - y) K_b(x, y)`
-(`TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff`). For compactly supported `χ` this operator
-is properly supported, and for `χ = 1` near `0` the difference `c - b` is smoothing
-(`TauCeti.Symbol.isSmoothing_kernelCutoff_sub`). -/
+whose quantization $`\operatorname{Op}(c) u (x) = \operatorname{Op}(b)(\chi(x - \cdot) u)(x)` has
+the kernel $`\chi(x - y) K_b(x, y)` ({forward}`TauCeti.Symbol.quantizeSchwartzValue_kernelCutoff`).
+For compactly supported {lean}`χ` this operator is properly supported, and for $`\chi = 1` near $`0`
+the difference $`c - b` is smoothing ({forward}`TauCeti.Symbol.isSmoothing_kernelCutoff_sub`). -/
 def kernelCutoff (b : Symbol n V W m) : Symbol n V W m where
   coefficient := cutoffCoeff χ b (2 * π)
   contDiff_coefficient := contDiff_infty.2 fun k ↦ contDiff_cutoffCoeff χ (2 * π) k b
@@ -385,7 +408,8 @@ theorem coefficient_kernelCutoff (b : Symbol n V W m) (x ξ : CoordinateSpace n)
     (kernelCutoff χ b).coefficient (x, ξ) = ∫ θ, 𝓕 χ θ • b.coefficient (x, ξ - (2 * π) • θ) :=
   (rfl)
 
-/-- The kernel cutoff applied to a vector: `c(x, ξ) v = ∫ 𝓕χ(θ) b(x, ξ - 2πθ) v dθ`. -/
+/-- The kernel cutoff applied to a vector:
+$`c(x, \xi) v = \int \mathcal{F}\chi(\theta) b(x, \xi - 2\pi\theta) v \, d\theta`. -/
 theorem coefficient_kernelCutoff_apply (b : Symbol n V W m) (x ξ : CoordinateSpace n) (v : V) :
     (kernelCutoff χ b).coefficient (x, ξ) v =
       ∫ θ, 𝓕 χ θ • b.coefficient (x, ξ - (2 * π) • θ) v := by
@@ -441,32 +465,33 @@ end KernelCutoff
 
 /-! ### Kernels supported near the diagonal -/
 
-/-- **The kernel of `Op(a)` is supported within distance `R` of the diagonal**: `Op(a) u (x) = 0`
-whenever the Schwartz function `u` vanishes on the open ball of radius `R` about `x`. For `R > 0`
-this says equivalently that the distribution kernel `K_a(x, y)` is supported in `{‖x - y‖ ≤ R}`,
-that is, vanishes for `‖x - y‖ > R`. For `R ≤ 0` the ball is empty, so the predicate forces
-`Op(a) = 0`: a differential operator, whose kernel lives on the diagonal, satisfies it for every
-`R > 0` but not for `R = 0` unless it is zero. Such an operator is properly supported: it sends a
-function supported in a closed set `K` to one supported in the closed `R`-neighbourhood of `K`, and
-its formal adjoint does the same; in other words, `Op(a)` has propagation at most `R`. -/
+/-- *The kernel of $`\operatorname{Op}(a)` is supported within distance {lean}`R` of the diagonal*:
+$`\operatorname{Op}(a) u (x) = 0` whenever the Schwartz function $`u` vanishes on the open ball of
+radius {lean}`R` about $`x`. For $`R > 0` this says equivalently that the distribution kernel
+$`K_a(x, y)` is supported in $`\{\|x - y\| \le R\}`, that is, vanishes for $`\|x - y\| > R`. For
+$`R \le 0` the ball is empty, so the predicate forces $`\operatorname{Op}(a) = 0`: a differential
+operator, whose kernel lives on the diagonal, satisfies it for every $`R > 0` but not for $`R = 0`
+unless it is zero. Such an operator is properly supported: it sends a function supported in a closed
+set $`K` to one supported in the closed {lean}`R`-neighbourhood of $`K`, and its formal adjoint does
+the same; in other words, $`\operatorname{Op}(a)` has propagation at most {lean}`R`. -/
 def HasNearDiagonalKernel (a : Symbol n V W m) (R : ℝ) : Prop :=
   ∀ (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n), (∀ y ∈ Metric.ball x R, u y = 0) →
     quantizeSchwartzValue a.coefficient u x = 0
 
-/-- Unfolding `TauCeti.Symbol.HasNearDiagonalKernel`. -/
+/-- Unfolding {name}`TauCeti.Symbol.HasNearDiagonalKernel`. -/
 theorem hasNearDiagonalKernel_iff {a : Symbol n V W m} {R : ℝ} :
     a.HasNearDiagonalKernel R ↔ ∀ (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n),
       (∀ y ∈ Metric.ball x R, u y = 0) → quantizeSchwartzValue a.coefficient u x = 0 :=
   Iff.rfl
 
-/-- A kernel supported within distance `R` of the diagonal is supported within any larger
-distance `R'`. -/
+/-- A kernel supported within distance {lean}`R` of the diagonal is supported within any larger
+distance {lean}`R'`. -/
 theorem HasNearDiagonalKernel.mono {a : Symbol n V W m} {R R' : ℝ}
     (ha : a.HasNearDiagonalKernel R) (h : R ≤ R') : a.HasNearDiagonalKernel R' :=
   fun u x hu ↦ ha u x fun y hy ↦ hu y (Metric.ball_subset_ball h hy)
 
 /-- A kernel supported within a nonpositive distance of the diagonal is zero: the balls of
-nonpositive radius are empty, so `Op(a)` vanishes. -/
+nonpositive radius are empty, so $`\operatorname{Op}(a)` vanishes. -/
 theorem HasNearDiagonalKernel.eq_zero_of_nonpos [CompleteSpace V] [CompleteSpace W]
     {a : Symbol n V W m} {R : ℝ} (ha : a.HasNearDiagonalKernel R) (hR : R ≤ 0) : a = 0 :=
   Symbol.ext <| coefficient_eq_of_forall_quantizeSchwartzValue_eq (b := (0 : Symbol n V W m))
@@ -475,16 +500,17 @@ theorem HasNearDiagonalKernel.eq_zero_of_nonpos [CompleteSpace V] [CompleteSpace
           rw [Metric.ball_eq_empty.2 hR] at hy; exact hy.elim,
         coefficient_zero, quantizeSchwartzValue_zero_left]
 
-/-- Whether the kernel of `Op(a)` is supported near the diagonal only depends on the coefficient
-of `a`. -/
+/-- Whether the kernel of $`\operatorname{Op}(a)` is supported near the diagonal only depends on the
+coefficient of {lean}`a`. -/
 theorem HasNearDiagonalKernel.of_coefficient_eq {m' : ℝ} {a : Symbol n V W m}
     {b : Symbol n V W m'} {R : ℝ} (ha : a.HasNearDiagonalKernel R)
     (h : b.coefficient = a.coefficient) : b.HasNearDiagonalKernel R :=
   fun u x hu ↦ h ▸ ha u x hu
 
-/-- **Constant maps of the fibres keep the kernel near the diagonal.** If `Φ` acts on the
-coefficients by `T ↦ L ∘ T ∘ K` for continuous linear maps `L` and `K`, then `Op(a.map Φ)` has
-kernel supported within distance `R` of the diagonal whenever `Op(a)` does. -/
+/-- *Constant maps of the fibres keep the kernel near the diagonal.* If {lean}`Φ` acts on the
+coefficients by $`T \mapsto L \circ T \circ K` for continuous linear maps {lean}`L` and {lean}`K`,
+then $`\operatorname{Op}`({lean}`a.map Φ`) has kernel supported within distance {lean}`R` of the
+diagonal whenever $`\operatorname{Op}(a)` does. -/
 theorem HasNearDiagonalKernel.map [CompleteSpace V] [CompleteSpace W] {V' W' : Type*}
     [NormedAddCommGroup V'] [NormedSpace ℂ V'] [CompleteSpace V'] [NormedAddCommGroup W']
     [NormedSpace ℂ W'] [CompleteSpace W'] {a : Symbol n V W m} {R : ℝ}
@@ -494,8 +520,8 @@ theorem HasNearDiagonalKernel.map [CompleteSpace V] [CompleteSpace W] {V' W' : T
     rw [coefficient_map_eq_comp_comp L K hΦ, quantizeSchwartzValue_comp_comp,
       ha _ x fun y hy ↦ by simp [hu y hy], map_zero]
 
-/-- An operator with kernel supported within distance `R` of the diagonal vanishes outside the
-closed `R`-neighbourhood of the support of its input. -/
+/-- An operator with kernel supported within distance {lean}`R` of the diagonal vanishes outside the
+closed {lean}`R`-neighbourhood of the support of its input. -/
 theorem HasNearDiagonalKernel.quantizeSchwartzValue_eq_zero_of_notMem {a : Symbol n V W m}
     {R : ℝ} (ha : a.HasNearDiagonalKernel R) {u : 𝓢(CoordinateSpace n, V)}
     {x : CoordinateSpace n} (hx : x ∉ Metric.cthickening R (tsupport u)) :
@@ -503,8 +529,8 @@ theorem HasNearDiagonalKernel.quantizeSchwartzValue_eq_zero_of_notMem {a : Symbo
   hasNearDiagonalKernel_iff.1 ha u x fun y hy ↦ image_eq_zero_of_notMem_tsupport fun hyu ↦
     hx (Metric.mem_cthickening_of_dist_le x y R _ hyu (Metric.mem_ball'.1 hy).le)
 
-/-- **Proper support.** An operator with kernel supported within distance `R` of the diagonal
-does not enlarge the support of its input by more than `R`. -/
+/-- *Proper support.* An operator with kernel supported within distance {lean}`R` of the diagonal
+does not enlarge the support of its input by more than {lean}`R`. -/
 theorem HasNearDiagonalKernel.tsupport_quantizeSchwartzValue_subset {a : Symbol n V W m}
     {R : ℝ} (ha : a.HasNearDiagonalKernel R) (u : 𝓢(CoordinateSpace n, V)) :
     tsupport (quantizeSchwartzValue a.coefficient u) ⊆ Metric.cthickening R (tsupport u) :=
@@ -518,7 +544,7 @@ section Quantization
 variable (χ : 𝓢(CoordinateSpace n, ℂ))
 
 /-- The double integrand of the quantization of the kernel cutoff, after inserting the
-convolution formula for `𝓕(χ(x - ·) u)`, is integrable in both frequencies. -/
+convolution formula for $`\mathcal{F}(\chi(x - \cdot) u)`, is integrable in both frequencies. -/
 private theorem integrable_cutoffQuantizeIntegrand (b : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) (x : CoordinateSpace n) :
     Integrable (fun q : CoordinateSpace n × CoordinateSpace n ↦ (𝐞 ⟪q.2, x⟫ : ℂ) •
@@ -552,8 +578,8 @@ private theorem integrable_cutoffQuantizeIntegrand (b : Symbol n V W m)
           (1 + ‖(2 * π) • (q.1 - q.2)‖ ^ 2) ^ (|m| / 2)) * ‖𝓕 u q.2‖) := by gcongr
     _ = _ := by ring
 
-/-- The integrand of the convolution formula for `𝓕(χ(x - ·) u)` at the frequency `ζ`, after the
-change of variables `η = ζ - t`, is integrable. -/
+/-- The integrand of the convolution formula for $`\mathcal{F}(\chi(x - \cdot) u)` at the frequency
+{lean}`ζ`, after the change of variables $`\eta = \zeta - t`, is integrable. -/
 private theorem integrable_cutoffConvolutionIntegrand (u : 𝓢(CoordinateSpace n, V))
     (x ζ : CoordinateSpace n) :
     Integrable fun η : CoordinateSpace n ↦ ((𝐞 (-⟪x, ζ - η⟫) : ℂ) * 𝓕 χ (η - ζ)) • 𝓕 u η := by
@@ -566,8 +592,9 @@ private theorem integrable_cutoffConvolutionIntegrand (u : 𝓢(CoordinateSpace 
     gcongr
     exact (𝓕 χ).norm_le_seminorm ℂ _
 
-/-- The weight `y ↦ χ(x - y)` of the kernel cutoff at the output point `x`, the reflection of `χ`
-translated by `x`: the kernel of `Op(c)` is `χ(x - y) K_b(x, y)`. -/
+/-- The weight $`y \mapsto \chi(x - y)` of the kernel cutoff at the output point {lean}`x`, the
+reflection of {lean}`χ` translated by {lean}`x`: the kernel of $`\operatorname{Op}(c)` is
+$`\chi(x - y) K_b(x, y)`. -/
 def kernelCutoffWeight (x : CoordinateSpace n) : 𝓢(CoordinateSpace n, ℂ) :=
   SchwartzMap.compSubConstCLM ℂ x
     (SchwartzMap.compCLMOfContinuousLinearEquiv ℂ
@@ -578,7 +605,8 @@ theorem kernelCutoffWeight_apply (x y : CoordinateSpace n) :
     kernelCutoffWeight χ x y = χ (x - y) := by
   simp [kernelCutoffWeight, neg_sub]
 
-/-- The Fourier transform of the weight `χ(x - ·)` is `𝐞(-⟪x, t⟫) 𝓕χ(-t)`. -/
+/-- The Fourier transform of the weight $`\chi(x - \cdot)` is
+$`\mathbf{e}(-\langle x, t \rangle) \mathcal{F}\chi(-t)`. -/
 theorem fourier_kernelCutoffWeight_apply (x t : CoordinateSpace n) :
     𝓕 (kernelCutoffWeight χ x) t = (𝐞 (-⟪x, t⟫) : ℂ) * 𝓕 χ (-t) := by
   rw [kernelCutoffWeight, SchwartzMap.fourier_compSubConstCLM_apply,
@@ -587,11 +615,12 @@ theorem fourier_kernelCutoffWeight_apply (x t : CoordinateSpace n) :
 
 variable [CompleteSpace V] [CompleteSpace W]
 
-/-- **The quantization of the kernel cutoff.** For a Schwartz function `u`,
+/-- *The quantization of the kernel cutoff.* For a Schwartz function {lean}`u`,
 
-`Op(c) u (x) = Op(b)(χ(x - ·) u)(x)`, with `c = kernelCutoff χ b`:
+$`\operatorname{Op}(c) u (x) = \operatorname{Op}(b)(\chi(x - \cdot) u)(x)`, with
+$`c = \operatorname{kernelCutoff}(\chi, b)`:
 
-the kernel of `Op(c)` is `χ(x - y) K_b(x, y)`. -/
+the kernel of $`\operatorname{Op}(c)` is $`\chi(x - y) K_b(x, y)`. -/
 theorem quantizeSchwartzValue_kernelCutoff (b : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V))
     (x : CoordinateSpace n) :
     quantizeSchwartzValue (kernelCutoff χ b).coefficient u x =
@@ -637,8 +666,8 @@ theorem quantizeSchwartzValue_kernelCutoff (b : Symbol n V W m) (u : 𝓢(Coordi
   refine integral_congr_ae (.of_forall fun θ ↦ ?_)
   simp only [hHdef, sub_sub_cancel, smul_sub, smul_apply]
 
-/-- **Locality of the kernel cutoff.** `Op(c) u (x)` only depends on the values of `u` at the
-points `y` with `χ(x - y) ≠ 0`. -/
+/-- *Locality of the kernel cutoff.* $`\operatorname{Op}(c) u (x)` only depends on the values of
+{lean}`u` at the points $`y` with $`\chi(x - y) \ne 0`. -/
 theorem quantizeSchwartzValue_kernelCutoff_congr (b : Symbol n V W m)
     {u v : 𝓢(CoordinateSpace n, V)} {x : CoordinateSpace n}
     (h : ∀ y, χ (x - y) ≠ 0 → u y = v y) :
@@ -653,14 +682,16 @@ theorem quantizeSchwartzValue_kernelCutoff_congr (b : Symbol n V W m)
   · simp [hy]
   · rw [h y hy]
 
-/-- `Op(c) u (x) = 0` if `u` vanishes at the points `y` with `χ(x - y) ≠ 0`. -/
+/-- $`\operatorname{Op}(c) u (x) = 0` if {lean}`u` vanishes at the points $`y` with
+$`\chi(x - y) \ne 0`. -/
 theorem quantizeSchwartzValue_kernelCutoff_eq_zero (b : Symbol n V W m)
     {u : 𝓢(CoordinateSpace n, V)} {x : CoordinateSpace n} (h : ∀ y, χ (x - y) ≠ 0 → u y = 0) :
     quantizeSchwartzValue (kernelCutoff χ b).coefficient u x = 0 := by
   rw [quantizeSchwartzValue_kernelCutoff_congr χ b (v := 0) (by simpa using h),
     quantizeSchwartzValue_zero_right]
 
-/-- The support of `Op(c) u` lies in the sum of the supports of `u` and `χ`. -/
+/-- The support of $`\operatorname{Op}(c) u` lies in the sum of the supports of {lean}`u` and
+{lean}`χ`. -/
 theorem support_quantizeSchwartzValue_kernelCutoff_subset (b : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, V)) :
     Function.support (quantizeSchwartzValue (kernelCutoff χ b).coefficient u) ⊆
@@ -671,8 +702,8 @@ theorem support_quantizeSchwartzValue_kernelCutoff_subset (b : Symbol n V W m)
   by_contra hu
   exact hns ⟨y, hu, x - y, hy, add_sub_cancel y x⟩
 
-/-- **Proper support.** For compactly supported `χ`, the operator `Op(c)` sends compactly supported
-Schwartz functions to compactly supported ones. -/
+/-- *Proper support.* For compactly supported {lean}`χ`, the operator $`\operatorname{Op}(c)` sends
+compactly supported Schwartz functions to compactly supported ones. -/
 theorem hasCompactSupport_quantizeSchwartzValue_kernelCutoff (hχ : HasCompactSupport χ)
     (b : Symbol n V W m) {u : 𝓢(CoordinateSpace n, V)} (hu : HasCompactSupport u) :
     HasCompactSupport (quantizeSchwartzValue (kernelCutoff χ b).coefficient u) := by
@@ -683,8 +714,9 @@ theorem hasCompactSupport_quantizeSchwartzValue_kernelCutoff (hχ : HasCompactSu
     (support_quantizeSchwartzValue_kernelCutoff_subset χ b u h))
 
 open scoped ContDiff in
-/-- **Kernel cutoff of a multiple of a symbol.** The kernel cutoff by `χ` of `φ b` quantizes at `x`
-to `φ(x) Op(b) u (x)`, if `χ(x - y) = 1` wherever `u(y) ≠ 0`. -/
+/-- *Kernel cutoff of a multiple of a symbol.* The kernel cutoff by {lean}`χ` of $`\varphi b`
+quantizes at {lean}`x` to $`\varphi(x) \operatorname{Op}(b) u (x)`, if $`\chi(x - y) = 1` wherever
+$`u(y) \ne 0`. -/
 theorem quantizeSchwartzValue_kernelCutoff_smulLeft {φ : CoordinateSpace n → ℂ}
     (hφ : ContDiff ℝ ∞ φ) (b : Symbol n V W m) (u : 𝓢(CoordinateSpace n, V))
     {x : CoordinateSpace n} (h : φ x ≠ 0 → ∀ y, u y ≠ 0 → χ (x - y) = 1) :
@@ -701,8 +733,9 @@ theorem quantizeSchwartzValue_kernelCutoff_smulLeft {φ : CoordinateSpace n → 
   · simp [hy]
   · rw [h hx y hy, one_smul]
 
-/-- If `χ` is supported in the ball of radius `R` about `0`, the kernel `χ(x - y) K_b(x, y)` of the
-kernel cutoff is supported within distance `R` of the diagonal. -/
+/-- If {lean}`χ` is supported in the ball of radius {lean}`R` about $`0`, the kernel
+$`\chi(x - y) K_b(x, y)` of the kernel cutoff is supported within distance {lean}`R` of the
+diagonal. -/
 theorem hasNearDiagonalKernel_kernelCutoff {R : ℝ} (hχ : Function.support χ ⊆ Metric.ball 0 R)
     (b : Symbol n V W m) : (kernelCutoff χ b).HasNearDiagonalKernel R := by
   refine hasNearDiagonalKernel_iff.2 fun u x hu ↦
@@ -718,8 +751,9 @@ section Propagation
 
 variable {m' : ℝ} {a b : Symbol n V W m} {ε : ℝ}
 
-/-- **Locality.** If the kernel of `Op(a)` is supported within distance `ε` of the diagonal, then
-`Op(a) u (x)` only depends on the values of `u` on the ball of radius `ε` about `x`. -/
+/-- *Locality.* If the kernel of $`\operatorname{Op}(a)` is supported within distance {lean}`ε` of
+the diagonal, then $`\operatorname{Op}(a) u (x)` only depends on the values of {lean}`u` on the ball
+of radius {lean}`ε` about {lean}`x`. -/
 theorem HasNearDiagonalKernel.quantizeSchwartzValue_congr (ha : a.HasNearDiagonalKernel ε)
     {u v : 𝓢(CoordinateSpace n, V)} {x : CoordinateSpace n}
     (h : ∀ y ∈ Metric.ball x ε, u y = v y) :
@@ -749,8 +783,9 @@ theorem HasNearDiagonalKernel.quantizeSchwartzValue_kernelCutoff_eq
   simp only [SchwartzMap.smulLeftCLM_apply_apply hg, hχ₁ hmem, Pi.one_apply, one_smul]
 
 /-- A kernel cutoff that is one on the full propagation ball leaves the symbol unchanged: if the
-kernel of `Op(a)` is supported within distance `R` of the diagonal and `χ = 1` on the ball of
-radius `R` about `0`, then the kernel cutoff of `a` by `χ` is `a`. -/
+kernel of $`\operatorname{Op}(a)` is supported within distance {lean}`R` of the diagonal and
+$`\chi = 1` on the ball of radius {lean}`R` about $`0`, then the kernel cutoff of {lean}`a` by
+{lean}`χ` is {lean}`a`. -/
 theorem HasNearDiagonalKernel.kernelCutoff_eq [CompleteSpace V] [CompleteSpace W] {R : ℝ}
     {a : Symbol n V W m} (ha : a.HasNearDiagonalKernel R) (χ : 𝓢(CoordinateSpace n, ℂ))
     (hχ₁ : Set.EqOn (χ : CoordinateSpace n → ℂ) 1 (Metric.ball 0 R)) :
@@ -769,15 +804,17 @@ theorem HasNearDiagonalKernel.hasCompactSupport_quantizeSchwartzValue
 theorem hasNearDiagonalKernel_zero (ε : ℝ) : (0 : Symbol n V W m).HasNearDiagonalKernel ε :=
   fun u x _ ↦ by rw [coefficient_zero, quantizeSchwartzValue_zero_left]
 
-/-- The symbol `f(x)` of multiplication by `f` has kernel supported within every distance `ε > 0`
-of the diagonal: the kernel of a multiplication operator is supported on the diagonal. -/
+/-- The symbol $`f(x)` of multiplication by {lean}`f` has kernel supported within every distance
+$`\varepsilon > 0` of the diagonal: the kernel of a multiplication operator is supported on the
+diagonal. -/
 theorem hasNearDiagonalKernel_ofSpatial [CompleteSpace V] [CompleteSpace W]
     (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) (hε : 0 < ε) :
     (ofSpatial f hf).HasNearDiagonalKernel ε := fun u x hu ↦ by
   rw [funext (coefficient_ofSpatial f hf), quantizeSchwartzValue_comp_fst,
     hu x (Metric.mem_ball_self hε), map_zero]
 
-/-- A constant symbol has kernel supported within every distance `ε > 0` of the diagonal. -/
+/-- A constant symbol has kernel supported within every distance $`\varepsilon > 0` of the diagonal.
+-/
 theorem hasNearDiagonalKernel_const [CompleteSpace V] [CompleteSpace W] (T : V →L[ℂ] W)
     (hε : 0 < ε) : (const T : Symbol n V W 0).HasNearDiagonalKernel ε := by
   convert hasNearDiagonalKernel_ofSpatial (fun _ ↦ T) contDiff_const hε using 1
@@ -810,23 +847,24 @@ end Propagation
 
 section Smoothing
 
-/-- The factor `-(2πi)⁻¹` with `θⱼ 𝓕ψ(θ) = -(-(2πi)⁻¹) 𝓕(∂ⱼψ)(θ)`. -/
+/-- The factor $`-(2\pi i)^{-1}` with
+$`\theta_j \mathcal{F}\psi(\theta) = -(-(2\pi i)^{-1}) \mathcal{F}(\partial_j \psi)(\theta)`. -/
 private def scaleFactor : ℂ := -(2 * π * Complex.I)⁻¹
 
 private theorem norm_scaleFactor : ‖scaleFactor‖ = (2 * π)⁻¹ := by
   simp [scaleFactor, norm_inv, abs_of_pos Real.pi_pos]
 
-/-- The partial derivative `∂ⱼψ` of a Schwartz function. -/
+/-- The partial derivative $`\partial_j \psi` of a Schwartz function. -/
 private def schwartzPartial (ψ : 𝓢(CoordinateSpace n, ℂ)) (j : Fin n) : 𝓢(CoordinateSpace n, ℂ) :=
   ∂_{(EuclideanSpace.single j 1 : CoordinateSpace n)} ψ
 
-/-- `𝓕(∂ⱼψ)(θ) = 2πi θⱼ 𝓕ψ(θ)`. -/
+/-- $`\mathcal{F}(\partial_j \psi)(\theta) = 2\pi i \theta_j \mathcal{F}\psi(\theta)`. -/
 private theorem fourier_schwartzPartial (ψ : 𝓢(CoordinateSpace n, ℂ)) (j : Fin n)
     (θ : CoordinateSpace n) : 𝓕 (schwartzPartial ψ j) θ = 2 * π * Complex.I * θ j * 𝓕 ψ θ := by
   rw [schwartzPartial, SchwartzMap.fourier_lineDerivOp_apply, smul_eq_mul]
   simp [EuclideanSpace.inner_single_right]
 
-/-- The derivative in the scale `s` of the integrand of `c_s`. -/
+/-- The derivative in the scale {lean}`s` of the integrand of $`c_s`. -/
 private theorem hasDerivAt_cutoffIntegrand (ψ : 𝓢(CoordinateSpace n, ℂ)) (b : Symbol n V W m)
     (p : CoordinateSpace n × CoordinateSpace n) (θ : CoordinateSpace n) (s : ℝ) :
     HasDerivAt (fun s ↦ cutoffIntegrand ψ b s p θ)
@@ -851,8 +889,8 @@ private theorem hasDerivAt_cutoffIntegrand (ψ : 𝓢(CoordinateSpace n, ℂ)) (
   simp only [scaleFactor]
   field_simp
 
-/-- The derivative in the scale `s` of `c_s` is `-(2πi)⁻¹ ∑ⱼ` of the coefficients built from
-`∂ⱼψ` and `∂_{ξ_j} b`. -/
+/-- The derivative in the scale $`s` of $`c_s` is $`-(2\pi i)^{-1} \sum_j` of the coefficients built
+from $`\partial_j \psi` and $`\partial_{\xi_j} b`. -/
 private theorem hasDerivAt_cutoffCoeff (ψ : 𝓢(CoordinateSpace n, ℂ)) (b : Symbol n V W m)
     (p : CoordinateSpace n × CoordinateSpace n) (s₀ : ℝ) :
     HasDerivAt (fun s ↦ cutoffCoeff ψ b s p)
@@ -900,8 +938,8 @@ private theorem hasDerivAt_cutoffCoeff (ψ : 𝓢(CoordinateSpace n, ℂ)) (b : 
     (integrable_cutoffIntegrand (schwartzPartial ψ j) (frequencyDeriv j b) s₀ p).smul scaleFactor]
   simp only [integral_smul, cutoffCoeff]
 
-/-- The case `N = 0` of the interpolation estimate: `c_s - ψ(0) b` has order `m`, uniformly for
-`s ∈ [0, 2π]` and positions in a compact set. -/
+/-- The case $`N = 0` of the interpolation estimate: $`c_s - \psi(0) b` has order {lean}`m`,
+uniformly for $`s \in [0, 2\pi]` and positions in a compact set. -/
 private theorem exists_norm_cutoffCoeff_sub_le_zero (b : Symbol n V W m)
     (ψ : 𝓢(CoordinateSpace n, ℂ)) {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ s ∈ Set.Icc 0 (2 * π), ∀ x ∈ K, ∀ ξ,
@@ -921,14 +959,15 @@ private theorem exists_norm_cutoffCoeff_sub_le_zero (b : Symbol n V W m)
 
 variable [CompleteSpace W]
 
-/-- At the scale `s = 0` the interpolating coefficient is `ψ(0) b`. -/
+/-- At the scale $`s = 0` the interpolating coefficient is $`\psi(0) b`. -/
 private theorem cutoffCoeff_zero (ψ : 𝓢(CoordinateSpace n, ℂ)) (b : Symbol n V W m)
     (p : CoordinateSpace n × CoordinateSpace n) : cutoffCoeff ψ b 0 p = ψ 0 • b.coefficient p := by
   simp only [cutoffCoeff, cutoffIntegrand, zero_smul, sub_zero, Prod.mk.eta]
   rw [integral_smul_const, SchwartzMap.integral_fourier_eq]
 
-/-- **The interpolation estimate.** If `ψ` is constant near `0`, then `c_s - ψ(0) b` has order
-`m - N` for every `N`, uniformly for `s ∈ [0, 2π]` and positions in a compact set. -/
+/-- *The interpolation estimate.* If {lean}`ψ` is constant near $`0`, then $`c_s - \psi(0) b` has
+order $`m - N` for every {lean}`N`, uniformly for $`s \in [0, 2\pi]` and positions in a compact set.
+-/
 private theorem exists_norm_cutoffCoeff_sub_le (N : ℕ) :
     ∀ {m : ℝ} (b : Symbol n V W m) (ψ : 𝓢(CoordinateSpace n, ℂ)),
       (⇑ψ =ᶠ[𝓝 0] fun _ ↦ ψ 0) → ∀ {K : Set (CoordinateSpace n)}, IsCompact K →
@@ -987,9 +1026,10 @@ private theorem exists_norm_cutoffCoeff_sub_le (N : ℕ) :
 
 variable (χ : 𝓢(CoordinateSpace n, ℂ))
 
-/-- **The removed part of the kernel is smoothing.** If `χ = 1` near `0`, then the kernel cutoff
-`c` of `b` differs from `b` by a smoothing symbol: `Op(b) - Op(c)`, whose kernel
-`(1 - χ(x - y)) K_b(x, y)` vanishes near the diagonal, has a symbol of order `-∞`. -/
+/-- *The removed part of the kernel is smoothing.* If $`\chi = 1` near $`0`, then the kernel cutoff
+$`c` of {lean}`b` differs from {lean}`b` by a smoothing symbol:
+$`\operatorname{Op}(b) - \operatorname{Op}(c)`, whose kernel $`(1 - \chi(x - y)) K_b(x, y)` vanishes
+near the diagonal, has a symbol of order $`-\infty`. -/
 theorem isSmoothing_kernelCutoff_sub (hχ : ⇑χ =ᶠ[𝓝 0] 1) (b : Symbol n V W m) :
     (kernelCutoff χ b - b).IsSmoothing := by
   have h0 : χ 0 = 1 := hχ.eq_of_nhds
@@ -1011,9 +1051,9 @@ theorem isSmoothing_kernelCutoff_sub (hχ : ⇑χ =ᶠ[𝓝 0] 1) (b : Symbol n 
   rw [hm'']
   linarith [Nat.le_ceil (m - m')]
 
-/-- **Every pseudodifferential operator is properly supported up to a smoothing operator.** For
-every `ε > 0`, every symbol `b` differs by a smoothing symbol from a symbol `c` whose
-quantization has kernel supported within distance `ε` of the diagonal. -/
+/-- *Every pseudodifferential operator is properly supported up to a smoothing operator.* For every
+$`\varepsilon > 0`, every symbol {lean}`b` differs by a smoothing symbol from a symbol $`c` whose
+quantization has kernel supported within distance {lean}`ε` of the diagonal. -/
 theorem exists_isSmoothing_sub_and_hasNearDiagonalKernel [CompleteSpace V] (b : Symbol n V W m)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ c : Symbol n V W m, (c - b).IsSmoothing ∧ c.HasNearDiagonalKernel ε := by

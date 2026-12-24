@@ -12,79 +12,92 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contour integrals of parameter-dependent symbols
 
-Seeley's construction of the complex powers `A^s` of an elliptic operator `A` of order `2`
-integrates a parametrix `b(x, ξ, λ)` of the resolvent `(A - λ)⁻¹`, a strongly
-parameter-dependent symbol of order `-2` (`TauCeti.ParameterSymbol`), against `λ^s` along a
-contour `Γ` around the spectrum:
+Seeley's construction of the complex powers $`A^s` of an elliptic operator $`A` of order $`2`
+integrates a parametrix $`b(x, \xi, \lambda)` of the resolvent $`(A - \lambda)^{-1}`, a strongly
+parameter-dependent symbol of order $`-2` ({name}`TauCeti.ParameterSymbol`), against $`\lambda^s`
+along a contour $`\Gamma` around the spectrum:
 
-`(x, ξ) ↦ (i / 2π) ∫_Γ λ^s b(x, ξ, λ) dλ`.
+$`(x, \xi) \mapsto \frac{i}{2\pi} \int_\Gamma \lambda^s b(x, \xi, \lambda) \, d\lambda`.
 
 This file proves that such contour integrals are ordinary symbols, of the order predicted by the
 homogeneity of the class, in which a spectral parameter counts as two frequency orders.
 
-Let `a` be a parameter-dependent symbol of order `m` on an open set `Λ` of spectral parameters, let
-`γ : ℝ → ℂ` be a continuous path in `Λ` going to infinity at least linearly,
-`1 + |t| ≤ c (1 + ‖γ t‖)`, and let `g : ℝ → ℂ` be a measurable weight with
-`‖g t‖ ≤ C (|t| ^ σ + (1 + |t|) ^ σ)`. If `-1 < σ` and `m + 2 σ + 2 < 0`, then
+Let $`a` be a parameter-dependent symbol of order $`m` on an open set $`\Lambda` of spectral
+parameters, let $`\gamma : \mathbb{R} \to \mathbb{C}` be a continuous path in $`\Lambda` going to
+infinity at least linearly, $`1 + |t| \le c (1 + \|\gamma t\|)`, and let
+$`g : \mathbb{R} \to \mathbb{C}` be a measurable weight with
+$`\|g t\| \le C (|t|^{\sigma} + (1 + |t|)^{\sigma})`. If $`-1 < \sigma` and $`m + 2 \sigma + 2 < 0`,
+then
 
-`(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt`
+$`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt`
 
-is a symbol of order `m + 2 σ + 2` (`TauCeti.ParameterSymbol.contourIntegral`). For `σ ≥ 0` the
-bound on `g` is the growth bound `‖g t‖ ≤ C' (1 + |t|) ^ σ`; for `-1 < σ < 0` it also allows the
-integrable singularity `|t| ^ σ` at `t = 0`. For a contour
-integral `∫_γ f(λ) a(x, ξ, λ) dλ` the weight is `g(t) = f(γ t) γ'(t)`; for `f(λ) = λ^s` along a
-path with bounded speed and `‖γ t‖` bounded below by a positive constant and comparable to
-`1 + |t|`, and a branch of `λ^s` with bounded argument, the exponent is `σ = Re s`. For the
-resolvent parametrix (`m = -2`) the conditions are `-1 < Re s < 0`, and the integral has order
-`2 Re s`: this is the strip of negative powers in which Seeley's integral converges. Along the
-negative real axis, `γ(t) = -|t|` and `g(t) = t ^ (-ρ)` for `t > 0` (and `0` otherwise), with
-`0 < ρ < 1`, give Balakrishnan's real-axis form of this integral
-(`TauCeti.ParameterSymbol.balakrishnanIntegral`). There the exponent is `σ = -ρ ∈ (-1, 0)`, and
-the singularity of the weight at `t = 0` is needed.
+is a symbol of order $`m + 2 \sigma + 2` ({forward}`TauCeti.ParameterSymbol.contourIntegral`). For
+$`\sigma \ge 0` the bound on $`g` is the growth bound $`\|g t\| \le C' (1 + |t|)^{\sigma}`; for
+$`-1 < \sigma < 0` it also allows the integrable singularity $`|t|^{\sigma}` at $`t = 0`. For a
+contour integral $`\int_\gamma f(\lambda) a(x, \xi, \lambda) \, d\lambda` the weight is
+$`g(t) = f(\gamma t) \gamma'(t)`; for $`f(\lambda) = \lambda^s` along a path with bounded speed and
+$`\|\gamma t\|` bounded below by a positive constant and comparable to $`1 + |t|`, and a branch of
+$`\lambda^s` with bounded argument, the exponent is $`\sigma = \operatorname{Re} s`. For the
+resolvent parametrix ($`m = -2`) the conditions are $`-1 < \operatorname{Re} s < 0`, and the
+integral has order $`2 \operatorname{Re} s`: this is the strip of negative powers in which Seeley's
+integral converges. Along the negative real axis, $`\gamma(t) = -|t|` and $`g(t) = t^{-\rho}` for
+$`t > 0` (and $`0` otherwise), with $`0 < \rho < 1`, give Balakrishnan's real-axis form of this
+integral
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Balakrishnan")}`TauCeti.ParameterSymbol.balakrishnanIntegral`).
+There the exponent is $`\sigma = -\rho \in (-1, 0)`, and the singularity of the weight at $`t = 0`
+is needed.
 
-The estimates come from the symbol estimates of `a` uniformly in the spectral parameter
-(`TauCeti.ParameterSymbol.exists_norm_mixedDeriv_coefficient_le`): the weight
-`1 + ‖ξ‖ + ‖γ t‖ ^ (1 / 2)` is at least a multiple of `⟨ξ⟩ + (1 + |t|) ^ (1 / 2)`, and
+The estimates come from the symbol estimates of $`a` uniformly in the spectral parameter
+({name}`TauCeti.ParameterSymbol.exists_norm_mixedDeriv_coefficient_le`): the weight
+$`1 + \|\xi\| + \|\gamma t\|^{1 / 2}` is at least a multiple of
+$`\langle\xi\rangle + (1 + |t|)^{1 / 2}`, and
 
-`∫ (|t| ^ σ + (1 + |t|) ^ σ) (⟨ξ⟩ + (1 + |t|) ^ (1 / 2)) ^ μ dt ≤ K ⟨ξ⟩ ^ (μ + 2 σ + 2)`
+$`\int (|t|^{\sigma} + (1 + |t|)^{\sigma}) (\langle \xi \rangle + (1 + |t|)^{1 / 2})^{\mu} \, dt \le K \langle \xi \rangle^{\mu + 2 \sigma + 2}`
 
-for `-1 < σ`, `μ ≤ 0` and `μ + 2 σ + 2 < 0`, by the substitution `t = ⟨ξ⟩² v`. The derivatives of
-the integral are the integrals of the derivatives
-(`TauCeti.ParameterSymbol.mixedDeriv_contourIntegral`), by differentiation under the integral sign
-at every order (`hasFTaylorSeriesUpToOn_integral_of_le_bound`).
+for $`-1 < \sigma`, $`\mu \le 0` and $`\mu + 2 \sigma + 2 < 0`, by the substitution
+$`t = \langle\xi\rangle^2 v`. The derivatives of the integral are the integrals of the derivatives
+({forward}`TauCeti.ParameterSymbol.mixedDeriv_contourIntegral`), by differentiation under the
+integral sign at every order ({name}`hasFTaylorSeriesUpToOn_integral_of_le_bound`).
 
 ## Main declarations
 
-* `TauCeti.ParameterSymbol.contourIntegral`: the symbol `(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt` of order
-  `m + 2 σ + 2`.
-* `TauCeti.ParameterSymbol.coefficient_contourIntegral`: its coefficient.
-* `TauCeti.ParameterSymbol.mixedDeriv_contourIntegral`: its mixed derivatives are the integrals of
-  the mixed derivatives of the symbols `a(·, ·, γ(t))`.
-* `TauCeti.ParameterSymbol.hasCompactSpatialSupport_contourIntegral`: it vanishes at the positions
-  outside a compact set when `a` does.
-* `TauCeti.ParameterSymbol.contourIntegral_add`, `TauCeti.ParameterSymbol.contourIntegral_smul`,
-  `TauCeti.ParameterSymbol.contourIntegral_neg`, `TauCeti.ParameterSymbol.contourIntegral_sub`:
-  it is linear in `a`, so a parametrix may be integrated term by term.
-* `TauCeti.ParameterSymbol.contourIntegralₗ`: the contour integral as a `ℂ`-linear map, with
-  `TauCeti.ParameterSymbol.contourIntegral_sum` for finite sums.
-* `TauCeti.ParameterSymbol.contourIntegral_ofSpatial_comp`: it commutes with composition on the
-  left by a smooth function of the position, such as a cutoff.
-* `TauCeti.ParameterSymbol.contourIntegral_map`: it commutes with the images under complex-linear
-  maps of the coefficient spaces (`TauCeti.ParameterSymbol.map`), such as taking scalar entries.
-* `TauCeti.ParameterSymbol.exists_integrable_norm_mul_one_add_sqrt_rpow_le`: the bound by an
-  integrable function of the weight `‖g t‖ (1 + ‖γ t‖ ^ (1 / 2)) ^ μ` along the path, which also
-  controls the quantized integrands
-  (`TauCeti.ParameterSymbol.quantizeSchwartzValue_contourIntegral`).
+* {forward}`TauCeti.ParameterSymbol.contourIntegral`: the symbol
+  $`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt` of order $`m + 2 \sigma + 2`.
+* {forward}`TauCeti.ParameterSymbol.coefficient_contourIntegral`: its coefficient.
+* {forward}`TauCeti.ParameterSymbol.mixedDeriv_contourIntegral`: its mixed derivatives are the
+  integrals of the mixed derivatives of the symbols $`a(\cdot, \cdot, \gamma(t))`.
+* {forward}`TauCeti.ParameterSymbol.hasCompactSpatialSupport_contourIntegral`: it vanishes at the
+  positions outside a compact set when $`a` does.
+* {forward}`TauCeti.ParameterSymbol.contourIntegral_add`,
+  {forward}`TauCeti.ParameterSymbol.contourIntegral_smul`,
+  {forward}`TauCeti.ParameterSymbol.contourIntegral_neg`,
+  {forward}`TauCeti.ParameterSymbol.contourIntegral_sub`: it is linear in $`a`, so a parametrix may
+  be integrated term by term.
+* {forward}`TauCeti.ParameterSymbol.contourIntegralₗ`: the contour integral as a
+  $`\mathbb{C}`-linear map, with {forward}`TauCeti.ParameterSymbol.contourIntegral_sum` for finite
+  sums.
+* {forward}`TauCeti.ParameterSymbol.contourIntegral_ofSpatial_comp`: it commutes with composition on
+  the left by a smooth function of the position, such as a cutoff.
+* {forward}`TauCeti.ParameterSymbol.contourIntegral_map`: it commutes with the images under
+  complex-linear maps of the coefficient spaces ({name}`TauCeti.ParameterSymbol.map`), such as
+  taking scalar entries.
+* {forward}`TauCeti.ParameterSymbol.exists_integrable_norm_mul_one_add_sqrt_rpow_le`: the bound by
+  an integrable function of the weight $`\|g t\| (1 + \|\gamma t\|^{1 / 2})^{\mu}` along the path,
+  which also controls the quantized integrands
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Quantization")}`TauCeti.ParameterSymbol.quantizeSchwartzValue_contourIntegral`).
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §10 (definition
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §10 (definition
   and properties of the complex powers).
 -/
 
@@ -103,8 +116,8 @@ namespace ParameterSymbol
 
 section Weight
 
-/-- The weight `(|t| ^ σ + (1 + |t|) ^ σ) (√B + √(1 + |t|)) ^ μ` whose integral governs the order of
-a contour integral; `B = ⟨ξ⟩²`. -/
+/-- The weight $`(|t|^{\sigma} + (1 + |t|)^{\sigma}) (\sqrt{B} + \sqrt{1 + |t|})^{\mu}` whose
+integral governs the order of a contour integral; $`B = \langle\xi\rangle^2`. -/
 private def lineWeight (σ μ B t : ℝ) : ℝ :=
   (|t| ^ σ + (1 + |t|) ^ σ) * (Real.sqrt B + Real.sqrt (1 + |t|)) ^ μ
 
@@ -112,8 +125,8 @@ private theorem lineWeight_nonneg (σ μ B t : ℝ) : 0 ≤ lineWeight σ μ B t
   unfold lineWeight
   positivity
 
-/-- The rescaled weight `(v ^ σ + (1 + v) ^ σ) (1 + √v) ^ μ` on `(0, ∞)`, which dominates the weight
-after the substitution `t = B v`. -/
+/-- The rescaled weight $`(v^{\sigma} + (1 + v)^{\sigma}) (1 + \sqrt{v})^{\mu}` on $`(0, \infty)`,
+which dominates the weight after the substitution $`t = B v`. -/
 private def scaledWeight (σ μ v : ℝ) : ℝ :=
   (v ^ σ + (1 + v) ^ σ) * (1 + Real.sqrt v) ^ μ
 
@@ -165,8 +178,8 @@ private theorem integrableOn_scaledWeight {σ μ : ℝ} (hσ : -1 < σ) (hμ : �
   simp only [scaledWeight, Pi.add_apply]
   ring
 
-/-- **The substitution `t = B v`.** For `t = B v > 0` and `B ≥ 1` the weight is at most
-`2 B ^ (σ + μ / 2)` times the rescaled weight at `v`. -/
+/-- *The substitution $`t = B v`.* For $`t = B v > 0` and $`B \ge 1` the weight is at most
+$`2 B^{\sigma + \mu / 2}` times the rescaled weight at {lean}`v`. -/
 private theorem lineWeight_le_scaledWeight {σ μ B : ℝ} (hμ : μ ≤ 0) (hB : 1 ≤ B) {v : ℝ}
     (hv : 0 < v) : lineWeight σ μ B (B * v) ≤ 2 * B ^ (σ + μ / 2) * scaledWeight σ μ v := by
   have hB0 : 0 < B := one_pos.trans_le hB
@@ -208,7 +221,7 @@ private theorem lineWeight_le_scaledWeight {σ μ B : ℝ} (hμ : μ ≤ 0) (hB 
         rw [Real.rpow_add hB0, scaledWeight]
         ring
 
-/-- The weight `lineWeight σ μ B` is the even extension of this function on `(0, ∞)`. -/
+/-- The weight {lean}`lineWeight σ μ B` is the even extension of this function on $`(0, \infty)`. -/
 private def halfLineWeight (σ μ B t : ℝ) : ℝ :=
   (t ^ σ + (1 + t) ^ σ) * (Real.sqrt B + Real.sqrt (1 + t)) ^ μ
 
@@ -216,8 +229,8 @@ private theorem lineWeight_eq_halfLineWeight (σ μ B t : ℝ) :
     lineWeight σ μ B t = halfLineWeight σ μ B |t| :=
   rfl
 
-/-- On `(0, ∞)` the weight is dominated by `2 B ^ (σ + μ / 2)` times the rescaled weight at
-`B⁻¹ t`, and is integrable. -/
+/-- On $`(0, \infty)` the weight is dominated by $`2 B^{\sigma + \mu / 2}` times the rescaled weight
+at $`B^{-1} t`, and is integrable. -/
 private theorem halfLineWeight_le_and_integrableOn {σ μ B : ℝ} (hσ : -1 < σ) (hμ : μ ≤ 0)
     (hσμ : σ + μ / 2 < -1) (hB : 1 ≤ B) :
     (∀ t, 0 < t → halfLineWeight σ μ B t ≤ 2 * B ^ (σ + μ / 2) * scaledWeight σ μ (B⁻¹ * t)) ∧
@@ -245,9 +258,11 @@ private theorem integrable_lineWeight {σ μ B : ℝ} (hσ : -1 < σ) (hμ : μ 
     (hσμ : σ + μ / 2 < -1) (hB : 1 ≤ B) : Integrable (lineWeight σ μ B) :=
   TauCeti.MeasureTheory.integrable_comp_abs (halfLineWeight_le_and_integrableOn hσ hμ hσμ hB).2.2
 
-/-- **The weighted integral on the line.** For `-1 < σ`, `μ ≤ 0` and `σ + μ / 2 < -1` there is
-`K` with `∫ (|t| ^ σ + (1 + |t|) ^ σ) (√B + √(1 + |t|)) ^ μ dt ≤ K B ^ (σ + μ / 2 + 1)` for every
-`B ≥ 1`. -/
+/-- *The weighted integral on the line.* For $`-1 < \sigma`, $`\mu \le 0` and
+$`\sigma + \mu / 2 < -1` there is $`K` with
+$`\int (|t|^{\sigma} + (1 + |t|)^{\sigma}) (\sqrt{B} + \sqrt{1 + |t|})^{\mu} \, dt \le K B^{\sigma + \mu / 2 + 1}`
+for every $`B \ge 1`.
+-/
 private theorem exists_integral_lineWeight_le {σ μ : ℝ} (hσ : -1 < σ) (hμ : μ ≤ 0)
     (hσμ : σ + μ / 2 < -1) :
     ∃ K, ∀ B, 1 ≤ B → ∫ t, lineWeight σ μ B t ≤ K * B ^ (σ + μ / 2 + 1) := by
@@ -283,9 +298,9 @@ variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCom
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m σ : ℝ}
   (a : ParameterSymbol n Λ V W m) {γ g : ℝ → ℂ}
 
-/-- Along a path with `1 + |t| ≤ c (1 + ‖γ t‖)`, the parameter weight at `γ t` is at least a
-multiple of `⟨ξ⟩ + (1 + |t|) ^ (1 / 2)`; so its nonpositive powers are at most a multiple of those
-of `⟨ξ⟩ + (1 + |t|) ^ (1 / 2)`. -/
+/-- Along a path with $`1 + |t| \le c (1 + \|\gamma t\|)`, the parameter weight at {lean}`γ t` is at
+least a multiple of $`\langle\xi\rangle + (1 + |t|)^{1 / 2}`; so its nonpositive powers are at most
+a multiple of those of $`\langle\xi\rangle + (1 + |t|)^{1 / 2}`. -/
 private theorem parameterWeight_rpow_le {c : ℝ} (hc : ∀ t, 1 + |t| ≤ c * (1 + ‖γ t‖)) {μ : ℝ}
     (hμ : μ ≤ 0) (ξ : CoordinateSpace n) (t : ℝ) :
     parameterWeight ξ (γ t) ^ μ ≤ (1 + Real.sqrt c) ^ (-μ) *
@@ -318,13 +333,14 @@ private theorem parameterWeight_rpow_le {c : ℝ} (hc : ∀ t, 1 + |t| ≤ c * (
         rw [Real.div_rpow hS.le (by positivity), Real.rpow_neg (by positivity), div_eq_mul_inv,
           mul_comm]
 
-/-- **The weight along the path is integrable.** Let `γ` go to infinity at least linearly,
-`1 + |t| ≤ c (1 + ‖γ t‖)`, and let `‖g t‖ ≤ C (|t| ^ σ + (1 + |t|) ^ σ)`. For `μ ≤ 0` with `-1 < σ`
-and `σ + μ / 2 < -1`, the function `t ↦ ‖g t‖ (1 + ‖γ t‖ ^ (1 / 2)) ^ μ` is dominated by an
-integrable function. A parameter-dependent symbol of order `μ ≤ 0` has size at most a multiple of
-`(1 + ‖z‖ ^ (1 / 2)) ^ μ` at the spectral parameter `z`, uniformly in the frequency, so this bounds
-the integrand `g(t) a(x, ξ, γ(t))` of a contour integral, and the operators `g(t) Op(a(γ t))`,
-by one integrable function of the time. -/
+/-- *The weight along the path is integrable.* Let {lean}`γ` go to infinity at least linearly,
+$`1 + |t| \le c (1 + \|\gamma t\|)`, and let $`\|g t\| \le C (|t|^{\sigma} + (1 + |t|)^{\sigma})`.
+For $`\mu \le 0` with $`-1 < \sigma` and $`\sigma + \mu / 2 < -1`, the function
+$`t \mapsto \|g t\| (1 + \|\gamma t\|^{1 / 2})^{\mu}` is dominated by an integrable function. A
+parameter-dependent symbol of order $`\mu \le 0` has size at most a multiple of
+$`(1 + \|z\|^{1 / 2})^{\mu}` at the spectral parameter $`z`, uniformly in the frequency, so this
+bounds the integrand $`g(t) a(x, \xi, \gamma(t))` of a contour integral, and the operators
+$`g(t) \operatorname{Op}(a(\gamma t))`, by one integrable function of the time. -/
 theorem exists_integrable_norm_mul_one_add_sqrt_rpow_le
     (hγc : ∃ c, ∀ t, 1 + |t| ≤ c * (1 + ‖γ t‖))
     (hgσ : ∃ C, ∀ t, ‖g t‖ ≤ C * (|t| ^ σ + (1 + |t|) ^ σ)) (hσ : -1 < σ) {μ : ℝ} (hμ : μ ≤ 0)
@@ -362,7 +378,7 @@ private theorem iteratedFDeriv_smul_coefficient (k : ℕ) (t : ℝ)
 variable (hγ : Continuous γ) (hγΛ : ∀ t, γ t ∈ Λ)
 include hγ hγΛ
 
-/-- Along a continuous path in `Λ`, the derivatives of the symbols at the points of the path
+/-- Along a continuous path in {lean}`Λ`, the derivatives of the symbols at the points of the path
 depend continuously on the time. -/
 private theorem continuous_iteratedFDeriv_coefficient (k : ℕ)
     (q : CoordinateSpace n × CoordinateSpace n) :
@@ -391,8 +407,8 @@ variable (hγc : ∃ c, ∀ t, 1 + |t| ≤ c * (1 + ‖γ t‖))
 include hγc hgσ hσ hm
 
 omit hγ hg in
-/-- On the unit ball around each point, the derivatives of order `k` of the integrand are dominated
-by one integrable function of the time. -/
+/-- On the unit ball around each point, the derivatives of order {lean}`k` of the integrand are
+dominated by one integrable function of the time. -/
 private theorem exists_bound_iteratedFDeriv_smul_coefficient
     (p₀ : CoordinateSpace n × CoordinateSpace n) (k : ℕ) :
     ∃ G : ℝ → ℝ, Integrable G ∧ ∀ t, ∀ p ∈ Metric.ball p₀ 1,
@@ -428,7 +444,8 @@ private theorem exists_bound_iteratedFDeriv_smul_coefficient
     _ ≤ M * G t := mul_le_mul_of_nonneg_left (hGb t) hM
 
 /-- On the unit ball around each point, the integrals of the derivatives of the integrand form a
-Taylor series of `(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt`: differentiation under the integral sign. -/
+Taylor series of $`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt`: differentiation under the
+integral sign. -/
 private theorem hasFTaylorSeriesUpToOn_integral_smul_coefficient
     (p₀ : CoordinateSpace n × CoordinateSpace n) :
     HasFTaylorSeriesUpToOn ∞ (fun p ↦ ∫ t, g t • a.coefficient (p, γ t))
@@ -440,14 +457,15 @@ private theorem hasFTaylorSeriesUpToOn_integral_smul_coefficient
     (.of_forall fun t p hp k _ ↦ hGb k t p hp) (fun k _ ↦ hG k)
     (.of_forall fun t ↦ (a.contDiff_smul_coefficient t).ftaylorSeries.hasFTaylorSeriesUpToOn _)
 
-/-- The coefficient `(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt` is smooth. -/
+/-- The coefficient $`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt` is smooth. -/
 private theorem contDiff_integral_smul_coefficient :
     ContDiff ℝ ∞ fun p ↦ ∫ t, g t • a.coefficient (p, γ t) :=
   contDiff_iff_contDiffAt.2 fun p₀ ↦
     ((a.hasFTaylorSeriesUpToOn_integral_smul_coefficient hγ hγΛ hg hγc hgσ hσ hm p₀).contDiffOn
       ).contDiffAt (Metric.ball_mem_nhds p₀ one_pos)
 
-/-- The derivatives of `(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt` are the integrals of the derivatives. -/
+/-- The derivatives of $`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt` are the integrals of
+the derivatives. -/
 private theorem iteratedFDeriv_integral_smul_coefficient (k : ℕ)
     (p₀ : CoordinateSpace n × CoordinateSpace n) :
     iteratedFDeriv ℝ k (fun p ↦ ∫ t, g t • a.coefficient (p, γ t)) p₀ =
@@ -477,8 +495,8 @@ private theorem integrable_smul_coefficient (p : CoordinateSpace n × Coordinate
     (hg.smul hc.aestronglyMeasurable)
     (.of_forall fun t ↦ (norm_iteratedFDeriv_zero (f := fun q ↦ g t • a.coefficient (q, γ t))).ge)
 
-/-- The mixed derivatives of `(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt` are the integrals of the mixed
-derivatives. -/
+/-- The mixed derivatives of $`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt` are the
+integrals of the mixed derivatives. -/
 private theorem mixedDeriv_integral_smul_coefficient (α β : List (Fin n))
     (x ξ : CoordinateSpace n) :
     mixedDeriv α β (fun p ↦ ∫ t, g t • a.coefficient (p, γ t)) x ξ =
@@ -493,7 +511,8 @@ private theorem mixedDeriv_integral_smul_coefficient (α β : List (Fin n))
   rw [mixedDeriv_eq_iteratedFDeriv α β ((a.contDiff_coefficient_slice (γ t)).of_le
     (by exact_mod_cast le_top))]
 
-/-- The symbol estimates of order `m + 2 σ + 2` for `(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt`. -/
+/-- The symbol estimates of order $`m + 2 \sigma + 2` for
+$`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt`. -/
 private theorem exists_norm_mixedDeriv_integral_smul_coefficient_le {K : Set (CoordinateSpace n)}
     (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ x ∈ K, ∀ ξ,
@@ -541,11 +560,13 @@ private theorem exists_norm_mixedDeriv_integral_smul_coefficient_le {K : Set (Co
         rw [show σ + μ / 2 + 1 = (m + 2 * σ + 2 - β.length) / 2 by simp only [μ]; ring]
         ring
 
-/-- **Contour integrals of parameter-dependent symbols.** Let `a` be a parameter-dependent symbol
-of order `m`, `γ` a continuous path in `Λ` with `1 + |t| ≤ c (1 + ‖γ t‖)`, and `g` a measurable
-weight with `‖g t‖ ≤ C (|t| ^ σ + (1 + |t|) ^ σ)`, where `-1 < σ` and `m + 2 σ + 2 < 0`. Then
-`(x, ξ) ↦ ∫ g(t) a(x, ξ, γ(t)) dt` is a symbol of order `m + 2 σ + 2`. For `g(t) = f(γ t) γ'(t)` it
-is the contour integral `∫_γ f(λ) a(x, ξ, λ) dλ`. -/
+/-- *Contour integrals of parameter-dependent symbols.* Let {lean}`a` be a parameter-dependent
+symbol of order {lean}`m`, {lean}`γ` a continuous path in {lean}`Λ` with
+$`1 + |t| \le c (1 + \|\gamma t\|)`, and {lean}`g` a measurable weight with
+$`\|g t\| \le C (|t|^{\sigma} + (1 + |t|)^{\sigma})`, where $`-1 < \sigma` and
+$`m + 2 \sigma + 2 < 0`. Then $`(x, \xi) \mapsto \int g(t) a(x, \xi, \gamma(t)) \, dt` is a symbol
+of order $`m + 2 \sigma + 2`. For $`g(t) = f(\gamma t) \gamma'(t)` it is the contour integral
+$`\int_\gamma f(\lambda) a(x, \xi, \lambda) \, d\lambda`. -/
 def contourIntegral : Symbol n V W (m + 2 * σ + 2) where
   coefficient p := ∫ t, g t • a.coefficient (p, γ t)
   contDiff_coefficient := a.contDiff_integral_smul_coefficient hγ hγΛ hg hγc hgσ hσ hm
@@ -560,7 +581,8 @@ theorem coefficient_contourIntegral (p : CoordinateSpace n × CoordinateSpace n)
   (rfl)
 
 /-- The mixed derivatives of a contour integral of a parameter-dependent symbol are the contour
-integrals of the mixed derivatives of the symbols `a(·, ·, λ)` at the points `λ` of the path. -/
+integrals of the mixed derivatives of the symbols $`a(\cdot, \cdot, \lambda)` at the points
+$`\lambda` of the path. -/
 theorem mixedDeriv_contourIntegral (α β : List (Fin n)) (x ξ : CoordinateSpace n) :
     mixedDeriv α β (a.contourIntegral hγ hγΛ hg hγc hgσ hσ hm).coefficient x ξ =
       ∫ t, g t • mixedDeriv α β (a.toSymbol (γ t)).coefficient x ξ := by
@@ -572,8 +594,8 @@ theorem mixedDeriv_contourIntegral (α β : List (Fin n)) (x ξ : CoordinateSpac
   simp only [hI, hz]
   exact a.mixedDeriv_integral_smul_coefficient hγ hγΛ hg hγc hgσ hσ hm α β x ξ
 
-/-- If a parameter-dependent symbol vanishes at the positions outside a compact set `K`, for every
-frequency and spectral parameter, then so does its contour integral. -/
+/-- If a parameter-dependent symbol vanishes at the positions outside a compact set {lean}`K`, for
+every frequency and spectral parameter, then so does its contour integral. -/
 theorem hasCompactSpatialSupport_contourIntegral {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (ha : ∀ x ∉ K, ∀ ξ z, a.coefficient ((x, ξ), z) = 0) :
     (a.contourIntegral hγ hγΛ hg hγc hgσ hσ hm).HasCompactSpatialSupport :=
@@ -620,8 +642,8 @@ theorem contourIntegral_sub (b : ParameterSymbol n Λ V W m) :
       a.contourIntegral hγ hγΛ hg hγc hgσ hσ hm - b.contourIntegral hγ hγΛ hg hγc hgσ hσ hm := by
   rw [sub_eq_add_neg, contourIntegral_add, contourIntegral_neg, ← sub_eq_add_neg]
 
-/-- The contour integral as a `ℂ`-linear map from parameter-dependent symbols of order `m` to
-symbols of order `m + 2 σ + 2`. -/
+/-- The contour integral as a $`\mathbb{C}`-linear map from parameter-dependent symbols of order
+{lean}`m` to symbols of order $`m + 2 \sigma + 2`. -/
 def contourIntegralₗ : ParameterSymbol n Λ V W m →ₗ[ℂ] Symbol n V W (m + 2 * σ + 2) where
   toFun b := b.contourIntegral hγ hγΛ hg hγc hgσ hσ hm
   map_add' b b' := b.contourIntegral_add hγ hγΛ hg hγc hgσ hσ hm b'
@@ -641,9 +663,9 @@ theorem contourIntegral_sum {ι : Type*} (s : Finset ι) (b : ι → ParameterSy
   map_sum (contourIntegralₗ hγ hγΛ hg hγc hgσ hσ hm) b s
 
 omit hm in
-/-- The contour integral commutes with composition on the left by a smooth function `f` of the
-position: `∫ g(t) f(x) a(x, ξ, γ(t)) dt = f(x) ∫ g(t) a(x, ξ, γ(t)) dt`. In particular it
-commutes with multiplication by a cutoff in the position. -/
+/-- The contour integral commutes with composition on the left by a smooth function {lean}`f` of the
+position: $`\int g(t) f(x) a(x, \xi, \gamma(t)) \, dt = f(x) \int g(t) a(x, \xi, \gamma(t)) \, dt`.
+In particular it commutes with multiplication by a cutoff in the position. -/
 @[simp]
 theorem contourIntegral_ofSpatial_comp {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U]
     [CompleteSpace U] [CompleteSpace W]
@@ -662,8 +684,9 @@ theorem contourIntegral_ofSpatial_comp {U : Type*} [NormedAddCommGroup U] [Norme
       (a.integrable_smul_coefficient hγ hγΛ hg hγc hgσ hσ
         (by simpa only [zero_add] using hm') (x, ξ))
 
-/-- The contour integral commutes with the image under a complex-linear map `Φ` of the coefficient
-spaces (`TauCeti.ParameterSymbol.map`): `∫ g(t) Φ(a(x, ξ, γ(t))) dt = Φ (∫ g(t) a(x, ξ, γ(t)) dt)`.
+/-- The contour integral commutes with the image under a complex-linear map {lean}`Φ` of the
+coefficient spaces ({name}`TauCeti.ParameterSymbol.map`):
+$`\int g(t) \Phi(a(x, \xi, \gamma(t))) \, dt = \Phi\left(\int g(t) a(x, \xi, \gamma(t)) \, dt\right)`.
 For instance the scalar entries of a contour integral are the contour integrals of the entries. -/
 @[simp]
 theorem contourIntegral_map {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V']

@@ -11,59 +11,65 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.Analysis.Fourier.Decay
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Oscillatory integrals with the phase `-⟪y, ξ⟫`
+# Oscillatory integrals with the phase $`-\langle y, \xi \rangle`
 
-For an amplitude `b : E × E → W` of a position `y` and an angular frequency `ξ`, the oscillatory
-integral
+For an amplitude $`b : E \times E \to W` of a position $`y` and an angular frequency $`\xi`, the
+oscillatory integral
 
-`∫∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ`
+$`\iint \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi`
 
-need not converge absolutely: a symbol of order `m ≥ 0` does not decay in `ξ`. It is defined by
-regularization: the integrand is multiplied by `χ(εξ)` for a compactly supported continuous
-cutoff `χ` with `χ(0) = 1`, which makes it absolutely integrable on `E × E` when `b` is a.e.
-strongly measurable with integrable position slices of polynomially bounded `L¹` norm, and one
-lets `ε → 0`.
+need not converge absolutely: a symbol of order $`m \ge 0` does not decay in $`\xi`. It is defined
+by regularization: the integrand is multiplied by $`\chi(\varepsilon\xi)` for a compactly supported
+continuous cutoff $`\chi` with $`\chi(0) = 1`, which makes it absolutely integrable on $`E \times E`
+when $`b` is a.e. strongly measurable with integrable position slices of polynomially bounded $`L^1`
+norm, and one lets $`\varepsilon \to 0`.
 
 The limit exists, and is independent of the cutoff, as soon as the position derivatives of the
-amplitude have polynomial growth in the frequency: if `b` is a.e. strongly measurable on
-`E × E`, its position derivatives below order `N` are differentiable and those through order
-`N` are integrable, and both `∫ ‖b(y, ξ)‖ dy` and
-`∫ ‖D_y^N b(y, ξ)‖ dy` are at most `C ⟨ξ⟩ ^ m`, where `⟨ξ⟩ ^ s = (1 + ‖ξ‖²) ^ (s / 2)` and
-`N > m + dim E`. Integrating by parts `N` times in the position,
-`‖ξ‖ ^ N ‖∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy‖ ≤ ∫ ‖D_y^N b(y, ξ)‖ dy`, so the position integral is
-`O(⟨ξ⟩ ^ (m - N))` and hence integrable in the frequency. The limit of the regularized integrals
-is therefore the iterated integral with the position integral inside,
-`TauCeti.oscillatoryIntegral`.
+amplitude have polynomial growth in the frequency: if $`b` is a.e. strongly measurable on
+$`E \times E`, its position derivatives below order $`N` are differentiable and those through order
+$`N` are integrable, and both $`\int \|b(y, \xi)\| \, dy` and $`\int \|D_y^N b(y, \xi)\| \, dy` are
+at most $`C \langle\xi\rangle^m`, where $`\langle\xi\rangle^s = (1 + \|\xi\|^2)^{s / 2}` and
+$`N > m + \dim E`. Integrating by parts $`N` times in the position,
+$`\|\xi\|^N \left\| \int \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \right\| \le \int \|D_y^N b(y, \xi)\| \, dy`,
+so the position integral is $`O(\langle\xi\rangle^{m - N})` and hence integrable in the frequency.
+The limit of the regularized integrals is therefore the iterated integral with the position integral
+inside, {forward}`TauCeti.oscillatoryIntegral`.
 
-The left Kohn–Nirenberg quantization of a coefficient `a(x, ξ)` on a Schwartz function `u` is
-`(2π)⁻ⁿ` times the oscillatory integral of `b(y, ξ) = exp(i ⟪x, ξ⟫) a(x, ξ) u(y)`, so its formal
-double integral `(2π)⁻ⁿ ∫∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) u(y) dy dξ` is the limit of its
-regularizations.
+The left Kohn–Nirenberg quantization of a coefficient $`a(x, \xi)` on a Schwartz function $`u` is
+$`(2\pi)^{-n}` times the oscillatory integral of
+$`b(y, \xi) = \exp(i \langle x, \xi \rangle) a(x, \xi) u(y)`, so its formal double integral
+$`(2\pi)^{-n} \iint \exp(i \langle x - y, \xi \rangle) a(x, \xi) u(y) \, dy \, d\xi` is the limit of
+its regularizations.
 
 ## Main results
 
-* `TauCeti.norm_integral_exp_smul_le`: integration by parts in the position bounds the position
-  integral by `2 ^ (N + 1) C ⟨ξ⟩ ^ (m - N)`.
-* `TauCeti.integrable_integral_exp_smul`: the position integral is integrable in the frequency.
-* `TauCeti.norm_oscillatoryIntegral_le`: the bound
-  `‖∫∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ‖ ≤ 2 ^ (N + 1) C ∫ ⟨ξ⟩ ^ (m - N) dξ`.
-* `TauCeti.integrable_cutoff_smul`: for `ε ≠ 0` the regularized integrand
-  `χ(εξ) exp(-i ⟪y, ξ⟫) b(y, ξ)` is integrable on `E × E`, and
-  `TauCeti.integral_cutoff_smul_eq_integral_smul`: its integral is the frequency integral of
-  `χ(εξ)` times the position integral.
-* `TauCeti.tendsto_integral_cutoff_smul_oscillatoryIntegral`: the regularized double integrals
-  `∫∫ χ(εξ) exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ` tend to the oscillatory integral as `ε → 0`, for every
-  cutoff `χ`.
-* `TauCeti.quantizeSchwartzValue_eq_smul_oscillatoryIntegral` and
-  `TauCeti.tendsto_integral_cutoff_smul_quantizeSchwartzValue`: the Kohn–Nirenberg quantization
-  of a coefficient with polynomial growth is the regularized limit of its double integral.
+* {forward}`TauCeti.norm_integral_exp_smul_le`: integration by parts in the position bounds the
+  position integral by $`2^{N + 1} C \langle\xi\rangle^{m - N}`.
+* {forward}`TauCeti.integrable_integral_exp_smul`: the position integral is integrable in the
+  frequency.
+* {forward}`TauCeti.norm_oscillatoryIntegral_le`: the bound
+  $`\left\| \iint \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi \right\| \le 2^{N + 1} C \int \langle\xi\rangle^{m - N} \, d\xi`.
+* {forward}`TauCeti.integrable_cutoff_smul`: for $`\varepsilon \ne 0` the regularized integrand
+  $`\chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) b(y, \xi)` is integrable on $`E \times E`,
+  and {forward}`TauCeti.integral_cutoff_smul_eq_integral_smul`: its integral is the frequency
+  integral of $`\chi(\varepsilon\xi)` times the position integral.
+* {forward}`TauCeti.tendsto_integral_cutoff_smul_oscillatoryIntegral`: the regularized double
+  integrals $`\iint \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi`
+  tend to the oscillatory integral as $`\varepsilon \to 0`, for every cutoff $`\chi`.
+* {forward}`TauCeti.quantizeSchwartzValue_eq_smul_oscillatoryIntegral` and
+  {forward}`TauCeti.tendsto_integral_cutoff_smul_quantizeSchwartzValue`: the Kohn–Nirenberg
+  quantization of a coefficient with polynomial growth is the regularized limit of its double
+  integral.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, §7.8.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (1.1)–(1.4).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, §7.8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (1.1)–(1.4).
 -/
 
 public section
@@ -78,19 +84,19 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- The oscillatory integral `∫∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ` of an amplitude `b(y, ξ)`, as the
-iterated Bochner integral with the position integral inside. It is the oscillatory integral only
-for amplitudes whose position slices `y ↦ b(y, ξ)` are integrable; otherwise the inner Bochner
-integral is `0`. If `b` is a.e. strongly measurable on `E × E`, its position derivatives below
-order `N` are differentiable, those through order `N` are integrable, and both
-`∫ ‖b(y, ξ)‖ dy` and `∫ ‖D_y^N b(y, ξ)‖ dy`
-are at most `C ⟨ξ⟩ ^ m` with `N > m + dim E`, the position integral is integrable in the
-frequency (`integrable_integral_exp_smul`) and this is the limit of the regularized double
-integrals (`tendsto_integral_cutoff_smul_oscillatoryIntegral`). -/
+/-- The oscillatory integral $`\iint \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi` of an
+amplitude $`b(y, \xi)`, as the iterated Bochner integral with the position integral inside. It is
+the oscillatory integral only for amplitudes whose position slices $`y \mapsto b(y, \xi)` are
+integrable; otherwise the inner Bochner integral is $`0`. If {lean}`b` is a.e. strongly measurable
+on $`E \times E`, its position derivatives below order $`N` are differentiable, those through order
+$`N` are integrable, and both $`\int \|b(y, \xi)\| \, dy` and $`\int \|D_y^N b(y, \xi)\| \, dy` are
+at most $`C \langle\xi\rangle^m` with $`N > m + \dim E`, the position integral is integrable in the
+frequency ({forward}`integrable_integral_exp_smul`) and this is the limit of the regularized double
+integrals ({forward}`tendsto_integral_cutoff_smul_oscillatoryIntegral`). -/
 def oscillatoryIntegral (b : E × E → W) : W :=
   ∫ ξ, ∫ y, Complex.exp (-(⟪y, ξ⟫ * Complex.I)) • b (y, ξ)
 
-/-- Unfolding `oscillatoryIntegral` into the iterated integral. -/
+/-- Unfolding {name}`oscillatoryIntegral` into the iterated integral. -/
 theorem oscillatoryIntegral_def (b : E × E → W) :
     oscillatoryIntegral b = ∫ ξ, ∫ y, Complex.exp (-(⟪y, ξ⟫ * Complex.I)) • b (y, ξ) :=
   (rfl)
@@ -118,10 +124,10 @@ section Amplitude
 
 variable {b : E × E → W} {m C : ℝ} {N : ℕ}
 
-/-- **Integration by parts in the position.** If the position derivatives below `N` are
-differentiable and the position slices satisfy `∫ ‖b(y, ξ)‖ dy ≤ C ⟨ξ⟩ ^ m` and
-`∫ ‖D_y^N b(y, ξ)‖ dy ≤ C ⟨ξ⟩ ^ m`, the position integral is
-bounded by `2 ^ (N + 1) C ⟨ξ⟩ ^ (m - N)`. -/
+/-- *Integration by parts in the position.* If the position derivatives below {lean}`N` are
+differentiable and the position slices satisfy $`\int \|b(y, \xi)\| \, dy \le C \langle\xi\rangle^m`
+and $`\int \|D_y^N b(y, \xi)\| \, dy \le C \langle\xi\rangle^m`, the position integral is bounded by
+$`2^{N + 1} C \langle\xi\rangle^{m - N}`. -/
 theorem norm_integral_exp_smul_le
     (hdiff : ∀ ξ, ∀ k < N, Differentiable ℝ (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
     (hint : ∀ ξ, ∀ k ≤ N, Integrable (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
@@ -167,11 +173,11 @@ theorem aestronglyMeasurable_integral_exp_smul (hb : AEStronglyMeasurable b) :
     AEStronglyMeasurable fun ξ ↦ ∫ y, Complex.exp (-(⟪y, ξ⟫ * Complex.I)) • b (y, ξ) :=
   (aestronglyMeasurable_exp_smul hb).prod_swap.integral_prod_right'
 
-/-- **The position integral is integrable.** If `b` is a.e. strongly measurable, its position
-slices have differentiable derivatives below order `N` and integrable derivatives through order
-`N`, and `∫ ‖b(y, ξ)‖ dy` and
-`∫ ‖D_y^N b(y, ξ)‖ dy` are at most `C ⟨ξ⟩ ^ m` with `N > m + dim E`, then
-`ξ ↦ ∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy` is integrable. -/
+/-- *The position integral is integrable.* If {lean}`b` is a.e. strongly measurable, its position
+slices have differentiable derivatives below order {lean}`N` and integrable derivatives through
+order {lean}`N`, and $`\int \|b(y, \xi)\| \, dy` and $`\int \|D_y^N b(y, \xi)\| \, dy` are at most
+$`C \langle\xi\rangle^m` with $`N > m + \dim E`, then
+$`\xi \mapsto \int \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy` is integrable. -/
 theorem integrable_integral_exp_smul (hb : AEStronglyMeasurable b)
     (hdiff : ∀ ξ, ∀ k < N, Differentiable ℝ (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
     (hint : ∀ ξ, ∀ k ≤ N, Integrable (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
@@ -183,9 +189,10 @@ theorem integrable_integral_exp_smul (hb : AEStronglyMeasurable b)
     (aestronglyMeasurable_integral_exp_smul hb)
     (ae_of_all _ (norm_integral_exp_smul_le hdiff hint h₀ hN))
 
-/-- **Bound on the oscillatory integral.** Under the hypotheses of
-`integrable_integral_exp_smul`,
-`‖∫∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ‖ ≤ 2 ^ (N + 1) C ∫ ⟨ξ⟩ ^ (m - N) dξ`. -/
+/-- *Bound on the oscillatory integral.* Under the hypotheses of
+{name}`integrable_integral_exp_smul`,
+$`\left\| \iint \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi \right\| \le 2^{N + 1} C \int \langle\xi\rangle^{m - N} \, d\xi`.
+-/
 theorem norm_oscillatoryIntegral_le
     (hdiff : ∀ ξ, ∀ k < N, Differentiable ℝ (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
     (hint : ∀ ξ, ∀ k ≤ N, Integrable (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
@@ -200,10 +207,11 @@ theorem norm_oscillatoryIntegral_le
 
 variable {χ : E → ℂ}
 
-/-- **The regularized integrand is integrable.** If `b` is a.e. strongly measurable, its position
-slices `y ↦ b(y, ξ)` are integrable with `∫ ‖b(y, ξ)‖ dy ≤ C ⟨ξ⟩ ^ m`, and `χ` is continuous
-and compactly supported, then for `ε ≠ 0` the regularized integrand
-`χ(εξ) exp(-i ⟪y, ξ⟫) b(y, ξ)` is integrable on `E × E`. -/
+/-- *The regularized integrand is integrable.* If {lean}`b` is a.e. strongly measurable, its
+position slices $`y \mapsto b(y, \xi)` are integrable with
+$`\int \|b(y, \xi)\| \, dy \le C \langle\xi\rangle^m`, and {lean}`χ` is continuous and compactly
+supported, then for $`\varepsilon \ne 0` the regularized integrand
+$`\chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) b(y, \xi)` is integrable on $`E \times E`. -/
 theorem integrable_cutoff_smul (hb : AEStronglyMeasurable b)
     (hint₀ : ∀ ξ, Integrable fun y ↦ b (y, ξ))
     (h₀ : ∀ ξ, ∫ y, ‖b (y, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -232,9 +240,11 @@ theorem integrable_cutoff_smul (hb : AEStronglyMeasurable b)
       (integral_nonneg fun _ ↦ norm_nonneg _))]
     exact mul_le_mul_of_nonneg_left (h₀ ξ) (norm_nonneg _)
 
-/-- **Fubini for the regularized integral.** Under the hypotheses of `integrable_cutoff_smul`, for
-`ε ≠ 0` the regularized double integral is the frequency integral of the cutoff times the position
-integral: `∫∫ χ(εξ) exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ = ∫ χ(εξ) ∫ exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ`. -/
+/-- *Fubini for the regularized integral.* Under the hypotheses of {name}`integrable_cutoff_smul`,
+for $`\varepsilon \ne 0` the regularized double integral is the frequency integral of the cutoff
+times the position integral:
+$`\iint \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi = \int \chi(\varepsilon\xi) \int \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi`.
+-/
 theorem integral_cutoff_smul_eq_integral_smul (hb : AEStronglyMeasurable b)
     (hint₀ : ∀ ξ, Integrable fun y ↦ b (y, ξ))
     (h₀ : ∀ ξ, ∫ y, ‖b (y, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2))
@@ -245,11 +255,12 @@ theorem integral_cutoff_smul_eq_integral_smul (hb : AEStronglyMeasurable b)
     (Measure.volume_eq_prod E E ▸ integrable_cutoff_smul hb hint₀ h₀ hχ hχs hε)]
   simp only [integral_smul]
 
-/-- **Oscillatory integrals as regularized limits.** Let `b` be an amplitude as in
-`integrable_integral_exp_smul`, and let `χ` be a continuous compactly supported cutoff with
-`χ 0 = 1`. Then the absolutely convergent double integrals
-`∫∫ χ(εξ) exp(-i ⟪y, ξ⟫) b(y, ξ) dy dξ` tend to the oscillatory integral of `b` as `ε → 0`;
-in particular the limit does not depend on the cutoff. -/
+/-- *Oscillatory integrals as regularized limits.* Let {lean}`b` be an amplitude as in
+{name}`integrable_integral_exp_smul`, and let {lean}`χ` be a continuous compactly supported cutoff
+with {lean}`χ 0 = 1`. Then the absolutely convergent double integrals
+$`\iint \chi(\varepsilon\xi) \exp(-i \langle y, \xi \rangle) b(y, \xi) \, dy \, d\xi` tend to the
+oscillatory integral of {lean}`b` as $`\varepsilon \to 0`; in particular the limit does not depend
+on the cutoff. -/
 theorem tendsto_integral_cutoff_smul_oscillatoryIntegral (hb : AEStronglyMeasurable b)
     (hdiff : ∀ ξ, ∀ k < N, Differentiable ℝ (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
     (hint : ∀ ξ, ∀ k ≤ N, Integrable (iteratedFDeriv ℝ k fun y ↦ b (y, ξ)))
@@ -285,9 +296,10 @@ section Quantization
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- The left Kohn–Nirenberg quantization of a coefficient `a` on a Schwartz function `u` at `x` is
-`(2π)⁻ⁿ` times the oscillatory integral of the amplitude
-`b(y, ξ) = exp(i ⟪x, ξ⟫) a(x, ξ) u(y)`, with `n = finrank ℝ E`. -/
+/-- The left Kohn–Nirenberg quantization of a coefficient {lean}`a` on a Schwartz function {lean}`u`
+at {lean}`x` is $`(2\pi)^{-n}` times the oscillatory integral of the amplitude
+$`b(y, \xi) = \exp(i \langle x, \xi \rangle) a(x, \xi) u(y)`, with
+$`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem quantizeSchwartzValue_eq_smul_oscillatoryIntegral [CompleteSpace V]
     (a : E × E → V →L[ℂ] W) (u : 𝓢(E, V)) (x : E) :
     quantizeSchwartzValue a u x = ((2 * π) ^ finrank ℝ E)⁻¹ •
@@ -304,13 +316,14 @@ theorem quantizeSchwartzValue_eq_smul_oscillatoryIntegral [CompleteSpace V]
   congr 1 with y
   rw [map_smul, smul_comm]
 
-/-- **The Kohn–Nirenberg quantization as a regularized double integral.** If `ξ ↦ a(x, ξ)` is
-a.e. strongly measurable and `‖a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ m`, then for every continuous compactly
-supported cutoff `χ` with `χ 0 = 1`,
+/-- *The Kohn–Nirenberg quantization as a regularized double integral.* If $`\xi \mapsto a(x, \xi)`
+is a.e. strongly measurable and $`\|a(x, \xi)\| \le C \langle\xi\rangle^m`, then for every
+continuous compactly supported cutoff {lean}`χ` with {lean}`χ 0 = 1`,
 
-`(2π)⁻ⁿ ∫∫ χ(εξ) exp(i ⟪x - y, ξ⟫) a(x, ξ) u(y) dy dξ → Op(a) u (x)` as `ε → 0`,
+$`(2\pi)^{-n} \iint \chi(\varepsilon\xi) \exp(i \langle x - y, \xi \rangle) a(x, \xi) u(y) \, dy \, d\xi \to \operatorname{Op}(a) u(x)`
+as $`\varepsilon \to 0`,
 
-where `n = finrank ℝ E`. -/
+where $`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 theorem tendsto_integral_cutoff_smul_quantizeSchwartzValue [CompleteSpace V]
     {a : E × E → V →L[ℂ] W} {x : E} {C m : ℝ} (hmeas : AEStronglyMeasurable fun ξ ↦ a (x, ξ))
     (hC : ∀ ξ, ‖a (x, ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2)) (u : 𝓢(E, V)) {χ : E → ℂ}

@@ -10,100 +10,105 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Eigenbasis
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.L2
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of an elliptic operator on a vector bundle over a compact manifold
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), and `E` a smooth complex vector bundle with
-finite-dimensional model fibre whose fibres carry Hermitian inner products with continuous norms.
-Let `P : Γ(E) → Γ(E)` be a classical pseudodifferential operator of order `m > 0`, with realization
-`A` in `L²(E, μ)` of domain `H^m(M; E)` (`TauCeti.sectionChartSobolevRealization`). If the
-Hermitian metric of `E` is smooth and `P` is elliptic and formally self-adjoint, `A` is
-self-adjoint with compact resolvent
-(`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`). This
-file shows that `L²(E, μ)` then has a Hilbert basis of **smooth eigensections** of `P` with real
-eigenvalues, only finitely many of which lie in any bounded set. This is the eigensection expansion
-through which functions of such an operator, its powers and its Green operator among them, act on
-sections of `E`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), and $`E` a smooth complex vector
+bundle with finite-dimensional model fibre whose fibres carry Hermitian inner products with
+continuous norms. Let $`P : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of
+order $`m > 0`, with realization $`A` in $`L^2(E, \mu)` of domain $`H^m(M; E)`
+({name}`TauCeti.sectionChartSobolevRealization`). If the Hermitian metric of $`E` is smooth and $`P`
+is elliptic and formally self-adjoint, $`A` is self-adjoint with compact resolvent
+({name}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`).
+This file shows that $`L^2(E, \mu)` then has a Hilbert basis of *smooth eigensections* of $`P` with
+real eigenvalues, only finitely many of which lie in any bounded set. This is the eigensection
+expansion through which functions of such an operator, its powers and its Green operator among them,
+act on sections of $`E`.
 
-* **Eigensections are smooth.** If `P` is elliptic of order `m > 0` and `x ∈ H^s(M; E)` satisfies
-  `P x = z x` in `H^r(M; E)` for some `z ∈ ℂ`, in any Sobolev orders with `r + m ≤ s`, then `x` is
-  a smooth section
-  (`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
-  Elliptic regularity on the Sobolev scale
-  (`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq`) turns
-  `x ∈ H^t(M; E)` into `P x = z x ∈ H^t(M; E)`, hence `x ∈ H^{t + m}(M; E)`; starting from `t = s`
-  this puts `x` in every `H^{s + k m}(M; E)`, and an element of every Sobolev space is smooth
-  (`TauCeti.mem_range_toSectionChartSobolevSpace_iff`). The operator `P - z` is not used: for a
-  non-integer `m` it is not a classical operator of order `m` in general. In particular the
-  eigenvectors of `A` are the classes of smooth eigensections
-  (`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`).
-  The same bootstrap applies to a pair of elliptic operators `P : Γ(E) → Γ(F)` and
-  `Q : Γ(F) → Γ(E)` of order `m > 0`: if `Q y = z x` and `P x = z y`, then `x` and `y` are smooth
-  (`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul`, in
-  the namespace `TauCeti.IsSectionClassicalElliptic`), which gives the single-operator statement
-  for `F = E`, `Q = P` and `y = x`. This needs no Hermitian metrics on `E` and `F`.
-* **The kernel is smooth.** For an elliptic `Q : Γ(E) → Γ(F)` of order `m ≥ 0` between two
-  bundles, the kernel of its realization lies in every `H^s(M; E)`
-  (`ker_sectionChartSobolevRealization_subset_range_sectionChartSobolevToLpSection`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`), so it consists of smooth sections
-  (`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_mem_ker_sectionChartSobolevRealization`):
-  it is the image of the smooth kernel of `Q`, of the same dimension
-  (`TauCeti.IsSectionClassicalElliptic.finrank_ker_sectionChartSobolevRealization`).
-* **The eigenbasis.** A self-adjoint operator with compact resolvent has a Hilbert basis of
+* *Eigensections are smooth.* If $`P` is elliptic of order $`m > 0` and $`x \in H^s(M; E)` satisfies
+  $`P(x) = z x` in $`H^r(M; E)` for some $`z \in \mathbb{C}`, in any Sobolev orders with
+  $`r + m \le s`, then $`x` is a smooth section
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul)}`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). Elliptic regularity on the Sobolev
+  scale ({name}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq`) turns
+  $`x \in H^t(M; E)` into $`P(x) = z x \in H^t(M; E)`, hence $`x \in H^{t + m}(M; E)`; starting from
+  $`t = s` this puts $`x` in every $`H^{s + k m}(M; E)`, and an element of every Sobolev space is
+  smooth ({name}`TauCeti.mem_range_toSectionChartSobolevSpace_iff`). The operator $`P - z` is not
+  used: for a non-integer $`m` it is not a classical operator of order $`m` in general. In
+  particular the eigenvectors of $`A` are the classes of smooth eigensections
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`).
+  The same bootstrap applies to a pair of elliptic operators $`P : \Gamma(E) \to \Gamma(F)` and
+  $`Q : \Gamma(F) \to \Gamma(E)` of order $`m > 0`: if $`Q(y) = z x` and $`P(x) = z y`, then $`x`
+  and $`y` are smooth
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul)}`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), which gives the single-operator
+  statement for $`F = E`, $`Q = P` and $`y = x`. This needs no Hermitian metrics on $`E` and $`F`.
+* *The kernel is smooth.* For an elliptic $`Q : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` between
+  two bundles, the kernel of its realization lies in every $`H^s(M; E)`
+  ({name (full := TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_subset_range_sectionChartSobolevToLpSection)}`ker_sectionChartSobolevRealization_subset_range_sectionChartSobolevToLpSection`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), so it consists of smooth sections
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_mem_ker_sectionChartSobolevRealization`):
+  it is the image of the smooth kernel of $`Q`, of the same dimension
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_sectionChartSobolevRealization`).
+* *The eigenbasis.* A self-adjoint operator with compact resolvent has a Hilbert basis of
   eigenvectors with real eigenvalues
-  (`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`). For a
-  formally self-adjoint elliptic `P` of positive order and a smooth Hermitian metric, these
-  eigenvectors are smooth eigensections of `P`
-  (`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq`). For any orthonormal family
-  of eigensections, the eigenvalues in a bounded set are finitely many
-  (`TauCeti.northcott_norm_of_orthonormal_contMDiffSection_toLp`), since the compact resolvent
-  at a point `ζ` multiplies the eigensection for `λ` by `(ζ - λ)⁻¹` and sends an orthonormal
-  family to a relatively compact set. So each eigenvalue has finite multiplicity, and the
-  eigenvalues of `P` form a discrete subset of `ℂ`
-  (`TauCeti.IsSectionClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`).
+  ({name}`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`). For a
+  formally self-adjoint elliptic $`P` of positive order and a smooth Hermitian metric, these
+  eigenvectors are smooth eigensections of $`P`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq`). For any orthonormal
+  family of eigensections, the eigenvalues in a bounded set are finitely many
+  ({forward}`TauCeti.northcott_norm_of_orthonormal_contMDiffSection_toLp`), since the compact
+  resolvent at a point $`\zeta` multiplies the eigensection for $`\lambda` by
+  $`(\zeta - \lambda)^{-1}` and sends an orthonormal family to a relatively compact set. So each
+  eigenvalue has finite multiplicity, and the eigenvalues of $`P` form a discrete subset of
+  $`\mathbb{C}`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`).
 
-The proofs of `TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq` and
-`TauCeti.IsSectionClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul` choose chart and
-frame data internally (`TauCeti.exists_sum_cutoffPullback_eq_one_and_baseSet_cutoff`).
-For `TauCeti.northcott_norm_of_orthonormal_contMDiffSection_toLp`, the caller supplies the data
+The proofs of {forward}`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq` and
+{forward}`TauCeti.IsSectionClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul` choose chart
+and frame data internally ({name}`TauCeti.exists_sum_cutoffPullback_eq_one_and_baseSet_cutoff`). For
+{forward}`TauCeti.northcott_norm_of_orthonormal_contMDiffSection_toLp`, the caller supplies the data
 and assumes that the corresponding realization has compact resolvent. This is the bundle form of
-`TauCeti.Analysis.Pseudodifferential.Manifold.Spectrum`, for operators on functions.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Spectrum`, for operators on
+functions.
 
 ## Main results
 
-* `exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`, and
-  `TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`:
-  eigensections of an elliptic operator of positive order in any Sobolev space, and in `L²`, are
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul)}`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`, and
+  {forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`:
+  eigensections of an elliptic operator of positive order in any Sobolev space, and in $`L^2`, are
   smooth.
-* `exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul` in
-  the namespace `TauCeti.IsSectionClassicalElliptic`: solutions of `Q y = z x` and `P x = z y`
-  for elliptic operators `P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)` of positive order are smooth.
-* `TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_mem_ker_sectionChartSobolevRealization`:
-  the kernel of the realization of an elliptic operator between bundles consists of smooth
-  sections.
-* `TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_eq_map`,
-  `TauCeti.IsSectionClassicalElliptic.finrank_ker_sectionChartSobolevRealization`: it is the image
-  of the smooth kernel, so it has the dimension of the smooth kernel.
-* `TauCeti.northcott_norm_of_orthonormal_contMDiffSection_toLp`: if the realization has compact
-  resolvent, the eigenvalues of an orthonormal family of smooth eigensections lie in a bounded
-  set only finitely often.
-* `TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq`: `L²(E, μ)` has a Hilbert
-  basis of smooth eigensections of a formally self-adjoint elliptic operator of positive order,
-  with real eigenvalues, when the Hermitian metric is smooth.
-* `TauCeti.IsSectionClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`: a formally
-  self-adjoint elliptic operator of positive order on a bundle with smooth Hermitian metric
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul)}`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: solutions of $`Q(y) = z x` and
+  $`P(x) = z y` for elliptic operators $`P : \Gamma(E) \to \Gamma(F)` and
+  $`Q : \Gamma(F) \to \Gamma(E)` of positive order are smooth.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_mem_ker_sectionChartSobolevRealization`:
+  the kernel of the realization of an elliptic operator between bundles consists of smooth sections.
+* {forward}`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_eq_map`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_sectionChartSobolevRealization`: it is
+  the image of the smooth kernel, so it has the dimension of the smooth kernel.
+* {forward}`TauCeti.northcott_norm_of_orthonormal_contMDiffSection_toLp`: if the realization has
+  compact resolvent, the eigenvalues of an orthonormal family of smooth eigensections lie in a
+  bounded set only finitely often.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq`: $`L^2(E, \mu)` has a
+  Hilbert basis of smooth eigensections of a formally self-adjoint elliptic operator of positive
+  order, with real eigenvalues, when the Hermitian metric is smooth.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul`: a
+  formally self-adjoint elliptic operator of positive order on a bundle with smooth Hermitian metric
   has only finitely many eigenvalues in a bounded set.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter I, §8 (the spectrum of an elliptic operator on a compact manifold, Theorem 8.3, and the
   eigenbasis of a self-adjoint elliptic operator, Theorem 8.4).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter III, Theorem 5.8 (the spectral decomposition of a self-adjoint elliptic operator on a
   vector bundle).
 -/
@@ -156,8 +161,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 namespace IsSectionClassicalElliptic
 
 include hψ hρψ hφ hχφ in
-/-- If `x ∈ H^s(M; E)` and `y ∈ H^s(M; F)` satisfy `P x = z y` and `Q y = z x` in `H^{s - m}`, for
-elliptic `P` and `Q` of order `m > 0`, then `x` and `y` lie in every `H^{s + k m}`. -/
+/-- If $`x \in H^s(M; E)` and $`y \in H^s(M; F)` satisfy $`P(x) = z y` and $`Q(y) = z x` in
+$`H^{s - m}`, for elliptic {lean}`P` and {lean}`Q` of order $`m > 0`, then {lean}`x` and {lean}`y`
+lie in every $`H^{s + k m}`. -/
 private theorem exists_sectionChartSobolevInclusion_eq_and_eq_of_eq_smul
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (hQe : IsSectionClassicalElliptic m Q)
@@ -191,13 +197,14 @@ private theorem exists_sectionChartSobolevInclusion_eq_and_eq_of_eq_smul
     exact ⟨x'', y'', hx'', hy''⟩
 
 include hψ hρψ hφ hχφ in
-/-- **Coupled eigensections of elliptic operators are smooth.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)` be elliptic classical pseudodifferential operators of the
-same order `m > 0`, and let `r + m ≤ s`. If `x ∈ H^s(M; E)` and `y ∈ H^s(M; F)` satisfy `Q y = z x`
-in `H^r(M; E)` and `P x = z y` in `H^r(M; F)` for some `z ∈ ℂ`, then `x` and `y` are smooth
-sections `u` and `v` with `Q v = z u` and `P u = z v`. No Hermitian metrics on `E` and `F` are
-needed. For `F = E`, `Q = P` and `y = x` these are the eigensections of `P`
-(`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul`). -/
+/-- *Coupled eigensections of elliptic operators are smooth.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(F) \to \Gamma(E)` be elliptic classical
+pseudodifferential operators of the same order $`m > 0`, and let $`r + m \le s`. If
+$`x \in H^s(M; E)` and $`y \in H^s(M; F)` satisfy $`Q(y) = z x` in $`H^r(M; E)` and $`P(x) = z y` in
+$`H^r(M; F)` for some $`z \in \mathbb{C}`, then {lean}`x` and {lean}`y` are smooth sections $`u` and
+$`v` with $`Q(v) = z u` and $`P(u) = z v`. No Hermitian metrics on {lean}`E` and {lean}`F` are
+needed. For $`F = E`, $`Q = P` and $`y = x` these are the eigensections of {lean}`P`
+({forward}`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul`). -/
 theorem exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (hQe : IsSectionClassicalElliptic m Q)
@@ -280,10 +287,10 @@ namespace IsSectionClassicalElliptic
 
 omit [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M] [ContinuousFiberNorm V E] in
 include hψ hρψ in
-/-- **Eigensections of an elliptic operator are smooth.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m > 0`, and let
-`r + m ≤ s`. If `x ∈ H^s(M; E)` satisfies `P x = z x` in `H^r(M; E)` for some `z ∈ ℂ`, then `x` is
-a smooth section `u` with `P u = z u`. -/
+/-- *Eigensections of an elliptic operator are smooth.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m > 0`, and let $`r + m \le s`. If $`x \in H^s(M; E)` satisfies $`P(x) = z x` in $`H^r(M; E)` for
+some $`z \in \mathbb{C}`, then {lean}`x` is a smooth section $`u` with $`P(u) = z u`. -/
 theorem exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hm : 0 < m) {r s : ℝ} (hrs : r + m ≤ s) {z : ℂ}
@@ -299,10 +306,10 @@ theorem exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_
 
 end IsSectionClassicalElliptic
 
-/-- **Eigenvectors of the realization are smooth eigensections.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m > 0`. If an
-element `f` of the domain of its realization in `L²(E, μ)` satisfies `P f = z f`, then `f` is the
-class of a smooth section `u` with `P u = z u`. -/
+/-- *Eigenvectors of the realization are smooth eigensections.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m > 0`. If an element {lean}`f` of the domain of its realization in $`L^2(E, \mu)` satisfies
+$`P(f) = z f`, then {lean}`f` is the class of a smooth section $`u` with $`P(u) = z u`. -/
 theorem IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hm : 0 < m) {z : ℂ}
@@ -325,10 +332,10 @@ theorem IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealizat
 
 section Kernel
 
-/-- **The kernel of the realization consists of smooth sections.** On a compact manifold, let
-`Q : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m ≥ 0`. Every
-element of the kernel of its realization from `L²(E, μ)` to `L²(F, μ)` is the class of a smooth
-section of `E`. -/
+/-- *The kernel of the realization consists of smooth sections.* On a compact manifold, let
+$`Q : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0`. Every element of the kernel of its realization from $`L^2(E, \mu)` to $`L^2(F, \mu)` is
+the class of a smooth section of {lean}`E`. -/
 theorem IsSectionClassicalElliptic.exists_toLp_eq_of_mem_ker_sectionChartSobolevRealization
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (hQe : IsSectionClassicalElliptic m Q)
@@ -341,10 +348,10 @@ theorem IsSectionClassicalElliptic.exists_toLp_eq_of_mem_ker_sectionChartSobolev
       hQe.ker_sectionChartSobolevRealization_subset_range_sectionChartSobolevToLpSection hμ he ψ t
         ρ hρ b hψ hρψ he' φ t' χ hχ b' hφ hχφ hm hQ hs hf
 
-/-- **The kernel of the realization is the smooth kernel.** On a compact manifold, let
-`Q : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m ≥ 0`. The
-kernel of its realization from `L²(E, μ)` to `L²(F, μ)` is the image in `L²(E, μ)` of the space of
-smooth solutions of `Q u = 0`. -/
+/-- *The kernel of the realization is the smooth kernel.* On a compact manifold, let
+$`Q : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0`. The kernel of its realization from $`L^2(E, \mu)` to $`L^2(F, \mu)` is the image in
+$`L^2(E, \mu)` of the space of smooth solutions of $`Q(u) = 0`. -/
 theorem IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_eq_map
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (hQe : IsSectionClassicalElliptic m Q)
@@ -367,10 +374,10 @@ theorem IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_eq_map
     rw [sectionChartSobolevRealization_toLp hμ he ψ t ρ hρ b hψ hρψ he' φ t' χ hχ b' hφ hχφ Q hm hQ
       u, LinearMap.mem_ker.1 hu, map_zero]
 
-/-- **The kernel of the realization has the dimension of the smooth kernel.** On a compact
-manifold, the kernel of the realization in `L²` of an elliptic classical pseudodifferential
-operator `Q : Γ(E) → Γ(F)` of order `m ≥ 0` has the dimension of the space of smooth solutions of
-`Q u = 0`. -/
+/-- *The kernel of the realization has the dimension of the smooth kernel.* On a compact manifold,
+the kernel of the realization in $`L^2` of an elliptic classical pseudodifferential operator
+$`Q : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` has the dimension of the space of smooth
+solutions of $`Q(u) = 0`. -/
 theorem IsSectionClassicalElliptic.finrank_ker_sectionChartSobolevRealization
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (hQe : IsSectionClassicalElliptic m Q)
@@ -387,13 +394,13 @@ end Kernel
 
 /-! ### The eigenbasis -/
 
-/-- **The eigenvalues of orthonormal eigensections are discrete.** If the realization in
-`L²(E, μ)` of a classical pseudodifferential operator `P : Γ(E) → Γ(E)` of order `m ≥ 0` has
-compact resolvent, for instance if the Hermitian metric of `E` is smooth and `P` is formally
-self-adjoint and elliptic of positive order
-(`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`), then for
-any smooth sections `uₖ` orthonormal in `L²(E, μ)` with `P uₖ = λₖ uₖ`, only finitely many of the
-`λₖ` lie in any bounded set. -/
+/-- *The eigenvalues of orthonormal eigensections are discrete.* If the realization in
+$`L^2(E, \mu)` of a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(E)` of order
+$`m \ge 0` has compact resolvent, for instance if the Hermitian metric of {lean}`E` is smooth and
+{lean}`P` is formally self-adjoint and elliptic of positive order
+({name}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`),
+then for any smooth sections $`u_k` orthonormal in $`L^2(E, \mu)` with $`P(u_k) = \lambda_k u_k`,
+only finitely many of the $`\lambda_k` lie in any bounded set. -/
 theorem northcott_norm_of_orthonormal_contMDiffSection_toLp (hm : 0 ≤ m)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (h : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -407,7 +414,7 @@ theorem northcott_norm_of_orthonormal_contMDiffSection_toLp (hm : 0 ≤ m)
       (fun k ↦ ⟨rfl, hPu k⟩) hP)
 
 include hμ in
-/-- Chart and frame data of `E` in which the realization of a formally self-adjoint elliptic
+/-- Chart and frame data of {lean}`E` in which the realization of a formally self-adjoint elliptic
 operator of positive order is self-adjoint with compact resolvent. -/
 private theorem IsSectionClassicalElliptic.exists_sectionChartSobolevRealization
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -436,12 +443,13 @@ private theorem IsSectionClassicalElliptic.exists_sectionChartSobolevRealization
     hPe.hasCompactResolvent_sectionChartSobolevRealization hμ hc ψ _ ρ hρ _ hψ hρψ hE hP hm hPP⟩
 
 include hμ in
-/-- **The eigensection basis of a self-adjoint elliptic operator.** On a compact manifold modelled
-on `ℝⁿ`, with a finite measure `μ` that has a smooth positive density, let `E` be a bundle with a
-smooth Hermitian metric and `P : Γ(E) → Γ(E)` a formally self-adjoint elliptic classical
-pseudodifferential operator of order `m > 0`. Then `L²(E, μ)` has a Hilbert basis consisting of the
-classes of smooth sections `uₖ` with `P uₖ = λₖ uₖ` for real numbers `λₖ`, and only finitely many
-of the `λₖ` lie in any bounded set. -/
+/-- *The eigensection basis of a self-adjoint elliptic operator.* On a compact manifold modelled on
+$`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive density, let {lean}`E`
+be a bundle with a smooth Hermitian metric and $`P : \Gamma(E) \to \Gamma(E)` a formally
+self-adjoint elliptic classical pseudodifferential operator of order $`m > 0`. Then $`L^2(E, \mu)`
+has a Hilbert basis consisting of the classes of smooth sections $`u_k` with
+$`P(u_k) = \lambda_k u_k` for real numbers $`\lambda_k`, and only finitely many of the $`\lambda_k`
+lie in any bounded set. -/
 theorem IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -467,11 +475,12 @@ theorem IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq
       (huB ▸ B.orthonormal) hPu
 
 include hμ in
-/-- **The eigenvalues of a self-adjoint elliptic operator are discrete.** On a compact manifold
-modelled on `ℝⁿ`, with a finite measure `μ` that has a smooth positive density, let `E` be a
-bundle with a smooth Hermitian metric and `P : Γ(E) → Γ(E)` a formally self-adjoint elliptic
-classical pseudodifferential operator of order `m > 0`. Then a bounded set `s ⊆ ℂ` contains only
-finitely many eigenvalues of `P`, the `z` with `P u = z u` for some nonzero smooth section `u`. -/
+/-- *The eigenvalues of a self-adjoint elliptic operator are discrete.* On a compact manifold
+modelled on $`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive density, let
+{lean}`E` be a bundle with a smooth Hermitian metric and $`P : \Gamma(E) \to \Gamma(E)` a formally
+self-adjoint elliptic classical pseudodifferential operator of order $`m > 0`. Then a bounded set
+$`s \subseteq \mathbb{C}` contains only finitely many eigenvalues of {lean}`P`, the $`z` with
+$`P(u) = z u` for some nonzero smooth section $`u`. -/
 theorem IsSectionClassicalElliptic.finite_inter_setOf_exists_ne_zero_eq_smul
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)

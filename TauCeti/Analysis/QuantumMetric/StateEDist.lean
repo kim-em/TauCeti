@@ -12,39 +12,54 @@ public import TauCeti.Analysis.QuantumMetric.ExtendedLipschitzSeminorm
 public import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Analysis.Normed.Operator.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The state distance of an extended Lipschitz seminorm
 
-For an extended Lipschitz seminorm `L` for `e` on a real topological vector space `E`, the
-**state distance** of two continuous functionals `φ ψ : WeakDual ℝ E` is
+For an extended Lipschitz seminorm $`L` for $`e` on a real topological vector space $`E`, the *state
+distance* of two continuous functionals $`\varphi, \psi` in
+{forward_lean (ns := TauCeti.ExtendedLipschitzSeminorm)}`WeakDual ℝ E` is
 
-`L.stateEDist φ ψ = ⨆ (a) (_ : L a ≤ 1), edist (φ a) (ψ a)`,
+$`\operatorname{stateEDist}(L, \varphi, \psi) = \sup_{a,\ L(a) \le 1} \operatorname{edist}(\varphi(a), \psi(a))`,
 
-the supremum of `|φ a - ψ a|` over the unit ball of `L`, taken in `ℝ≥0∞`. On the states of an
-order-unit space this is Rieffel's metric on the state space; here it is developed for all
-continuous functionals, so that it applies to any set of states.
+the supremum of $`|\varphi a - \psi a|` over the unit ball of $`L`, taken in
+$`\mathbb{R}\ge0\infty`. On the states of an order-unit space this is Rieffel's metric on the state
+space; here it is developed for all continuous functionals, so that it applies to any set of states.
 
 ## Main statements
 
-* `stateEDist_self`, `stateEDist_comm` and `stateEDist_triangle`: `stateEDist` is an extended
-  pseudometric on `WeakDual ℝ E`.
-* `stateEDist_eq_top_of_apply_ne`: functionals taking different values at `e` are at
-  distance `∞`, because `L` vanishes on the multiples of `e`.
-* `stateEDist_eq_zero_iff`: two continuous functionals are at distance zero exactly when they
-  are equal, by density of the finite domain of `L`.
-* `edist_apply_le_mul_stateEDist`: the evaluation estimate
-  `|φ a - ψ a| ≤ L a * L.stateEDist φ ψ` for functionals agreeing at `e`.
-* `stateEDist_antitone`, `stateEDist_smul`: a larger seminorm gives a smaller distance, and
-  rescaling `L` by `t` divides the distance by `t`.
-* `stateEDist_comap_le` and `stateEDist_comap`: pulling `L` back along a linear map does not
-  increase the distance of the pulled-back functionals, and preserves it for surjective maps;
-  `stateEDist_comapEquiv` is the case of a continuous linear equivalence.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_self)}`stateEDist_self`,
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_comm)}`stateEDist_comm` and
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_triangle)}`stateEDist_triangle`:
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist)}`stateEDist` is an extended
+  pseudometric on $`\operatorname{WeakDual}(\mathbb{R}, E)`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_eq_top_of_apply_ne)}`stateEDist_eq_top_of_apply_ne`:
+  functionals taking different values at $`e` are at distance $`\infty`, because $`L` vanishes on
+  the multiples of $`e`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_eq_zero_iff)}`stateEDist_eq_zero_iff`:
+  two continuous functionals are at distance zero exactly when they are equal, by density of the
+  finite domain of $`L`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.edist_apply_le_mul_stateEDist)}`edist_apply_le_mul_stateEDist`:
+  the evaluation estimate
+  $`|\varphi(a) - \psi(a)| \le L(a) \cdot \operatorname{stateEDist}(L, \varphi, \psi)` for
+  functionals agreeing at $`e`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_antitone)}`stateEDist_antitone`,
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_smul)}`stateEDist_smul`: a larger
+  seminorm gives a smaller distance, and rescaling $`L` by $`t` divides the distance by $`t`.
+* {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_comap_le)}`stateEDist_comap_le` and
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_comap)}`stateEDist_comap`: pulling
+  $`L` back along a linear map does not increase the distance of the pulled-back functionals, and
+  preserves it for surjective maps;
+  {forward (full := TauCeti.ExtendedLipschitzSeminorm.stateEDist_comapEquiv)}`stateEDist_comapEquiv`
+  is the case of a continuous linear equivalence.
 
 ## References
 
-* M. A. Rieffel, *Metrics on states from actions of compact groups*, Doc. Math. 3 (1998), §1.
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), §2.
+* M. A. Rieffel, _Metrics on states from actions of compact groups_, Doc. Math. 3 (1998), §1.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), §2.
 -/
 
 public section
@@ -58,8 +73,8 @@ namespace ExtendedLipschitzSeminorm
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {e : E}
   (L M : ExtendedLipschitzSeminorm e) {φ ψ χ : WeakDual ℝ E} {a : E}
 
-/-- The **state distance** `⨆ (a) (_ : L a ≤ 1), edist (φ a) (ψ a)` of two continuous
-functionals with respect to an extended Lipschitz seminorm `L`. -/
+/-- The *state distance* {lean}`⨆ (a) (_ : L a ≤ 1), edist (φ a) (ψ a)` of two continuous
+functionals with respect to an extended Lipschitz seminorm {lean}`L`. -/
 noncomputable def stateEDist (φ ψ : WeakDual ℝ E) : ℝ≥0∞ :=
   ⨆ (a : E) (_ : L a ≤ 1), edist (φ a) (ψ a)
 
@@ -90,8 +105,9 @@ theorem stateEDist_triangle (φ ψ χ : WeakDual ℝ E) :
   stateEDist_le_iff.2 fun _ ha => (edist_triangle _ _ _).trans <|
     add_le_add (edist_apply_le_stateEDist ha) (edist_apply_le_stateEDist ha)
 
-/-- Functionals with different values at `e` are at infinite state distance: `L` vanishes on
-every multiple of `e`, while `|φ (r • e) - ψ (r • e)|` is unbounded in `r`. -/
+/-- Functionals with different values at {lean}`e` are at infinite state distance: {lean}`L`
+vanishes on every multiple of {lean}`e`, while $`|\varphi (r \cdot e) - \psi (r \cdot e)|` is
+unbounded in $`r`. -/
 theorem stateEDist_eq_top_of_apply_ne (h : φ e ≠ ψ e) : L.stateEDist φ ψ = ∞ := by
   have hd : φ e - ψ e ≠ 0 := sub_ne_zero.2 h
   refine ENNReal.eq_top_of_forall_nnreal_le fun x => ?_
@@ -131,8 +147,10 @@ theorem stateEDist_eq_zero_iff : L.stateEDist φ ψ = 0 ↔ φ = ψ := by
     Continuous.ext_on L.dense_domain (map_continuous φ) (map_continuous ψ) fun a ha => ?_
   simpa [h0] using L.edist_apply_le_mul_stateEDist_of_ne_top he (L.mem_domain.1 ha)
 
-/-- **The evaluation estimate**: `|φ a - ψ a| ≤ L a * L.stateEDist φ ψ` for functionals agreeing
-at `e`, with the `ℝ≥0∞` conventions `0 * ∞ = 0` and `∞ * x = ∞` for `x ≠ 0`. -/
+/-- *The evaluation estimate*:
+$`|\varphi(a) - \psi(a)| \le L(a) \cdot \operatorname{stateEDist}(L, \varphi, \psi)` for functionals
+agreeing at {lean}`e`, with the $`\mathbb{R}\ge0\infty` conventions $`0 \cdot \infty = 0` and
+$`\infty \cdot x = \infty` for $`x \ne 0`. -/
 theorem edist_apply_le_mul_stateEDist (h : φ e = ψ e) (a : E) :
     edist (φ a) (ψ a) ≤ L a * L.stateEDist φ ψ := by
   rcases ne_or_eq (L a) ∞ with ha | ha
@@ -159,7 +177,8 @@ private theorem edist_restrict_unitBall (φ ψ : WeakDual ℝ E) :
       (UniformFun.ofFun fun a => ψ a) = L.stateEDist φ ψ := by
   simp only [UniformFun.edist_def, UniformFun.toFun_ofFun, iSup_subtype, stateEDist_def]
 
-/-- The extended metric on the weak dual induced by uniform convergence on the unit ball of `L`. -/
+/-- The extended metric on the weak dual induced by uniform convergence on the unit ball of
+{lean}`L`. -/
 @[instance_reducible]
 noncomputable def weakDualEMetricSpace : EMetricSpace (WeakDual ℝ E) :=
   EMetricSpace.induced (fun φ : WeakDual ℝ E => UniformFun.ofFun fun a : {a : E // L a ≤ 1} => φ a)
@@ -172,7 +191,7 @@ theorem edist_weakDualEMetricSpace (φ ψ : WeakDual ℝ E) :
     @edist _ L.weakDualEMetricSpace.toEDist φ ψ = L.stateEDist φ ψ :=
   L.edist_restrict_unitBall φ ψ
 
-/-- On each slice of functionals with prescribed value at `e`, evaluation at a finite-domain
+/-- On each slice of functionals with prescribed value at {lean}`e`, evaluation at a finite-domain
 element is Lipschitz for the state distance with constant equal to its seminorm. -/
 theorem lipschitzOnWith_eval (a : L.domain) (c : ℝ) :
     letI := L.weakDualEMetricSpace
@@ -187,7 +206,8 @@ theorem stateEDist_antitone (φ ψ : WeakDual ℝ E) :
     Antitone fun L : ExtendedLipschitzSeminorm e => L.stateEDist φ ψ :=
   fun _ _ hLM => stateEDist_le_iff.2 fun _ ha => edist_apply_le_stateEDist ((hLM _).trans ha)
 
-/-- Rescaling an extended Lipschitz seminorm by `t` divides its state distance by `t`. -/
+/-- Rescaling an extended Lipschitz seminorm by {lean}`t` divides its state distance by {lean}`t`.
+-/
 theorem stateEDist_smul (t : ℝ≥0) (ht : t ≠ 0) (φ ψ : WeakDual ℝ E) :
     (L.smul t ht).stateEDist φ ψ = L.stateEDist φ ψ / t := by
   have hφψ (s : ℝ≥0) (a : E) : edist (φ ((s : ℝ) • a)) (ψ ((s : ℝ) • a)) =
@@ -227,23 +247,23 @@ private theorem stateEDist_eq_of_apply_eq {L' : ExtendedLipschitzSeminorm f} {T 
   rw [← hφ, ← hψ]
   exact edist_apply_le_stateEDist ((hL a).trans_le hb)
 
-/-- Pulling `L` back along a linear map `T` does not increase the state distance of functionals
-pulled back along `T`. -/
+/-- Pulling {lean}`L` back along a linear map {lean}`T` does not increase the state distance of
+functionals pulled back along {lean}`T`. -/
 theorem stateEDist_comap_le (T : F →ₗ[ℝ] E) (hT : T f = e) (hker : LinearMap.ker T ≤ ℝ ∙ f)
     (hdense : Dense (T ⁻¹' L.domain)) {φ' ψ' : WeakDual ℝ F} (hφ : ∀ a, φ' a = φ (T a))
     (hψ : ∀ a, ψ' a = ψ (T a)) :
     (L.comap T hT hker hdense).stateEDist φ' ψ' ≤ L.stateEDist φ ψ :=
   stateEDist_le_of_apply_eq (L.comap_apply T hT hker hdense) hφ hψ
 
-/-- Pulling `L` back along a surjective linear map `T` preserves the state distance of
-functionals pulled back along `T`. -/
+/-- Pulling {lean}`L` back along a surjective linear map {lean}`T` preserves the state distance of
+functionals pulled back along {lean}`T`. -/
 theorem stateEDist_comap (T : F →ₗ[ℝ] E) (hT : T f = e) (hker : LinearMap.ker T ≤ ℝ ∙ f)
     (hdense : Dense (T ⁻¹' L.domain)) (hsurj : Function.Surjective T) {φ' ψ' : WeakDual ℝ F}
     (hφ : ∀ a, φ' a = φ (T a)) (hψ : ∀ a, ψ' a = ψ (T a)) :
     (L.comap T hT hker hdense).stateEDist φ' ψ' = L.stateEDist φ ψ :=
   stateEDist_eq_of_apply_eq (L.comap_apply T hT hker hdense) hsurj hφ hψ
 
-/-- Transport of `L` along a continuous linear equivalence preserves the state distance of
+/-- Transport of {lean}`L` along a continuous linear equivalence preserves the state distance of
 functionals transported along it. -/
 theorem stateEDist_comapEquiv (T : F ≃L[ℝ] E) (hT : T f = e) {φ' ψ' : WeakDual ℝ F}
     (hφ : ∀ a, φ' a = φ (T a)) (hψ : ∀ a, ψ' a = ψ (T a)) :

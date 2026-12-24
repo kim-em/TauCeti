@@ -8,55 +8,64 @@ module
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quasiregular maps of Euclidean domains
 
-Let `E` be a finite-dimensional real inner product space of dimension `n`, with Lebesgue measure
-`volume`, and let `Ω ⊆ E` be open. A map `f : E → E` is **`K`-quasiregular on `Ω`**
-(`TauCeti.IsQuasiregularOn K Ω f`) when `1 ≤ K`, `f` is continuous on `Ω`, and `f` has a weak
-derivative `Du` on `Ω` (`TauCeti.HasWeakFDerivOn`) with `‖Du‖ⁿ` locally integrable on `Ω` and
+Let $`E` be a finite-dimensional real inner product space of dimension $`n`, with Lebesgue measure
+`volume`, and let $`\Omega \subseteq E` be open. A map $`f : E \to E` is *$`K`-quasiregular on
+$`\Omega`* (`TauCeti.IsQuasiregularOn K Ω f`) when $`1 \le K`, $`f` is continuous on $`\Omega`, and
+$`f` has a weak derivative `Du` on $`\Omega` ({name}`TauCeti.HasWeakFDerivOn`) with `‖Du‖ⁿ` locally
+integrable on $`\Omega` and
 
-`‖Du(x)‖ⁿ ≤ K det Du(x)` for almost every `x ∈ Ω`,
+`‖Du(x)‖ⁿ ≤ K det Du(x)` for almost every $`x \in \Omega`,
 
-with the operator norm and Mathlib's `LinearMap.det`. The condition uses `det Du`, not
+with the operator norm and Mathlib's {name}`LinearMap.det`. The condition uses `det Du`, not
 `|det Du|`: a quasiregular map preserves orientation almost everywhere.
 
 ## Main statements
 
-* `TauCeti.IsQuasiregularOn.one_le`, `TauCeti.IsQuasiregularOn.continuousOn` and
-  `TauCeti.IsQuasiregularOn.exists_hasWeakFDerivOn`: the parts of the definition.
-* `TauCeti.IsQuasiregularOn.locallyIntegrableOn_norm_pow`,
-  `TauCeti.IsQuasiregularOn.ae_norm_pow_le_mul_det` and `TauCeti.isQuasiregularOn_iff`: the
-  condition does not depend on the choice of the weak derivative, since two weak derivatives agree
-  almost everywhere (`TauCeti.HasWeakFDerivOn.ae_eq`).
-* `TauCeti.IsQuasiregularOn.ae_det_nonneg`: a quasiregular map preserves orientation almost
+* {forward}`TauCeti.IsQuasiregularOn.one_le`, {forward}`TauCeti.IsQuasiregularOn.continuousOn` and
+  {forward}`TauCeti.IsQuasiregularOn.exists_hasWeakFDerivOn`: the parts of the definition.
+* {forward}`TauCeti.IsQuasiregularOn.locallyIntegrableOn_norm_pow`,
+  {forward}`TauCeti.IsQuasiregularOn.ae_norm_pow_le_mul_det` and
+  {forward}`TauCeti.isQuasiregularOn_iff`: the condition does not depend on the choice of the weak
+  derivative, since two weak derivatives agree almost everywhere
+  ({name}`TauCeti.HasWeakFDerivOn.ae_eq`).
+* {forward}`TauCeti.IsQuasiregularOn.ae_det_nonneg`: a quasiregular map preserves orientation almost
   everywhere.
-* `TauCeti.IsQuasiregularOn.weaken` and `TauCeti.IsQuasiregularOn.mono`: it is monotone in `K`
-  and passes to open subsets.
-* `TauCeti.isQuasiregularOn_iff_of_differentiableAt`: for `f` differentiable on `Ω` with locally
-  integrable derivative, the weak derivative may be taken to be `fderiv ℝ f`.
-* `TauCeti.IsQuasiregularOn.norm_pow_le_mul_det_of_eqOn`: where a quasiregular map agrees, on a
-  nonempty open subset of `Ω`, with a linear map `A`, the outer inequality `‖A‖ⁿ ≤ K det A` holds.
-* `TauCeti.not_isQuasiregularOn_of_eqOn_of_det_nonpos`: a map that agrees, on a nonempty open
-  subset of `Ω`, with a nonzero linear map of nonpositive determinant is not quasiregular on `Ω`.
-* `TauCeti.not_isQuasiregularOn_of_eqOn_of_det_neg`: a map that agrees, on a nonempty open
-  subset of `Ω`, with a linear map of negative determinant is not quasiregular on `Ω`.
+* {forward}`TauCeti.IsQuasiregularOn.weaken` and {forward}`TauCeti.IsQuasiregularOn.mono`: it is
+  monotone in $`K` and passes to open subsets.
+* {forward}`TauCeti.isQuasiregularOn_iff_of_differentiableAt`: for $`f` differentiable on $`\Omega`
+  with locally integrable derivative, the weak derivative may be taken to be
+  $`\operatorname{fderiv}(\mathbb{R}, f)`.
+* {forward}`TauCeti.IsQuasiregularOn.norm_pow_le_mul_det_of_eqOn`: where a quasiregular map agrees,
+  on a nonempty open subset of $`\Omega`, with a linear map $`A`, the outer inequality
+  `‖A‖ⁿ ≤ K det A` holds.
+* {forward}`TauCeti.not_isQuasiregularOn_of_eqOn_of_det_nonpos`: a map that agrees, on a nonempty
+  open subset of $`\Omega`, with a nonzero linear map of nonpositive determinant is not quasiregular
+  on $`\Omega`.
+* {forward}`TauCeti.not_isQuasiregularOn_of_eqOn_of_det_neg`: a map that agrees, on a nonempty open
+  subset of $`\Omega`, with a linear map of negative determinant is not quasiregular on $`\Omega`.
 
 ## Checks
 
-* `TauCeti.isQuasiregularOn_id`: the identity is `1`-quasiregular on every open set.
-* `TauCeti.not_isQuasiregularOn_fold`: the fold `x ↦ x + (|⟪u, x⟫| - ⟪u, x⟫) u` along a unit
-  vector `u`, which is `(x₁, …, xₙ) ↦ (|x₁|, x₂, …, xₙ)` for `u = e₁`, is not `K`-quasiregular on
-  any open set meeting `{⟪u, x⟫ < 0}`, for any `K`: there it is the reflection in `uᗮ`, whose
-  determinant is `-1`. A definition with `|det Du|` would accept it with `K = 1`.
+* {forward}`TauCeti.isQuasiregularOn_id`: the identity is $`1`-quasiregular on every open set.
+* {forward}`TauCeti.not_isQuasiregularOn_fold`: the fold `x ↦ x + (|⟪u, x⟫| - ⟪u, x⟫) u` along a
+  unit vector $`u`, which is $`(x_1, \ldots, x_n) \mapsto (|x_1|, x_2, \ldots, x_n)` for $`u = e_1`,
+  is not $`K`-quasiregular on any open set meeting `{⟪u, x⟫ < 0}`, for any $`K`: there it is the
+  reflection in `uᗮ`, whose determinant is $`-1`. A definition with `|det Du|` would accept it with
+  $`K = 1`.
 
 ## References
 
-* O. Martio, S. Rickman, J. Väisälä, *Definitions for quasiregular mappings*, Ann. Acad. Sci.
-  Fenn. Ser. A I 448 (1969). Their analytic definition asks `f` to be ACLⁿ; here the Sobolev
+* O. Martio, S. Rickman, J. Väisälä, _Definitions for quasiregular mappings_, Ann. Acad. Sci.
+  Fenn. Ser. A I 448 (1969). Their analytic definition asks $`f` to be ACLⁿ; here the Sobolev
   condition (a weak derivative with `‖Du‖ⁿ` locally integrable) takes its place.
-* S. Rickman, *Quasiregular Mappings*, Ergebnisse der Mathematik und ihrer Grenzgebiete 26,
+* S. Rickman, _Quasiregular Mappings_, Ergebnisse der Mathematik und ihrer Grenzgebiete 26,
   Springer, 1993, Chapter I.
 -/
 
@@ -72,12 +81,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **`K`-quasiregular maps of a Euclidean domain.** For a finite-dimensional real inner product
-space `E` of dimension `n` with Lebesgue measure and `Ω ⊆ E` open, `f` is `K`-quasiregular on `Ω`
-when `1 ≤ K`, `f` is continuous on `Ω`, and `f` has a weak derivative `Du` on `Ω` with `‖Du‖ⁿ`
-locally integrable on `Ω` and `‖Du(x)‖ⁿ ≤ K · det Du(x)` for almost every `x ∈ Ω`, with the
-operator norm. The weak derivative condition replaces the ACLⁿ condition of Martio, Rickman and
-Väisälä. -/
+/-- *{lean}`K`-quasiregular maps of a Euclidean domain.* For a finite-dimensional real inner product
+space {lean}`E` of dimension $`n` with Lebesgue measure and $`\Omega \subseteq E` open, {lean}`f` is
+{lean}`K`-quasiregular on {lean}`Ω` when $`1 \le K`, {lean}`f` is continuous on {lean}`Ω`, and
+{lean}`f` has a weak derivative `Du` on {lean}`Ω` with `‖Du‖ⁿ` locally integrable on {lean}`Ω` and
+`‖Du(x)‖ⁿ ≤ K · det Du(x)` for almost every $`x \in \Omega`, with the operator norm. The weak
+derivative condition replaces the ACLⁿ condition of Martio, Rickman and Väisälä. -/
 def IsQuasiregularOn (K : ℝ) (Ω : Opens E) (f : E → E) : Prop :=
   1 ≤ K ∧ ContinuousOn f Ω ∧
     ∃ Du : E → E →L[ℝ] E, HasWeakFDerivOn volume Ω f Du ∧
@@ -87,7 +96,7 @@ def IsQuasiregularOn (K : ℝ) (Ω : Opens E) (f : E → E) : Prop :=
 
 variable {K K' : ℝ} {Ω Ω' : Opens E} {f : E → E}
 
-/-- The constant of a `K`-quasiregular map satisfies `1 ≤ K`. -/
+/-- The constant of a {lean}`K`-quasiregular map satisfies $`1 \le K`. -/
 theorem IsQuasiregularOn.one_le (hf : IsQuasiregularOn K Ω f) : 1 ≤ K :=
   hf.1
 
@@ -101,16 +110,16 @@ theorem IsQuasiregularOn.exists_hasWeakFDerivOn (hf : IsQuasiregularOn K Ω f) :
   let ⟨Du, hDu, _⟩ := hf.2.2
   ⟨Du, hDu⟩
 
-/-- For a quasiregular map, `‖Du‖ⁿ` is locally integrable for every weak derivative `Du`: two
-weak derivatives agree almost everywhere on `Ω`. -/
+/-- For a quasiregular map, `‖Du‖ⁿ` is locally integrable for every weak derivative {lean}`Du`: two
+weak derivatives agree almost everywhere on {lean}`Ω`. -/
 theorem IsQuasiregularOn.locallyIntegrableOn_norm_pow (hf : IsQuasiregularOn K Ω f)
     {Du : E → E →L[ℝ] E} (hDu : HasWeakFDerivOn volume Ω f Du) :
     LocallyIntegrableOn (fun x ↦ ‖Du x‖ ^ finrank ℝ E) Ω volume := by
   obtain ⟨-, -, Du', hDu', hint, -⟩ := hf
   exact hint.congr ((hDu'.ae_eq hDu).mono fun x hx ↦ by simp only [hx])
 
-/-- For a `K`-quasiregular map, `‖Du‖ⁿ ≤ K det Du` holds almost everywhere for every weak
-derivative `Du`: two weak derivatives agree almost everywhere on `Ω`. -/
+/-- For a {lean}`K`-quasiregular map, `‖Du‖ⁿ ≤ K det Du` holds almost everywhere for every weak
+derivative {lean}`Du`: two weak derivatives agree almost everywhere on {lean}`Ω`. -/
 theorem IsQuasiregularOn.ae_norm_pow_le_mul_det (hf : IsQuasiregularOn K Ω f)
     {Du : E → E →L[ℝ] E} (hDu : HasWeakFDerivOn volume Ω f Du) :
     ∀ᵐ x ∂volume.restrict (Ω : Set E),
@@ -119,9 +128,10 @@ theorem IsQuasiregularOn.ae_norm_pow_le_mul_det (hf : IsQuasiregularOn K Ω f)
   filter_upwards [hDu'.ae_eq hDu, hle] with x hx hxle
   rwa [← hx]
 
-/-- **Quasiregularity through a given weak derivative.** If `Du` is a weak derivative of `f` on
-`Ω`, then `f` is `K`-quasiregular on `Ω` exactly when `1 ≤ K`, `f` is continuous on `Ω`, `‖Du‖ⁿ` is
-locally integrable on `Ω` and `‖Du‖ⁿ ≤ K det Du` almost everywhere on `Ω`. -/
+/-- *Quasiregularity through a given weak derivative.* If {lean}`Du` is a weak derivative of
+{lean}`f` on {lean}`Ω`, then {lean}`f` is {lean}`K`-quasiregular on {lean}`Ω` exactly when
+$`1 \le K`, {lean}`f` is continuous on {lean}`Ω`, `‖Du‖ⁿ` is locally integrable on {lean}`Ω` and
+`‖Du‖ⁿ ≤ K det Du` almost everywhere on {lean}`Ω`. -/
 theorem isQuasiregularOn_iff {Du : E → E →L[ℝ] E} (hDu : HasWeakFDerivOn volume Ω f Du) :
     IsQuasiregularOn K Ω f ↔ 1 ≤ K ∧ ContinuousOn f Ω ∧
       LocallyIntegrableOn (fun x ↦ ‖Du x‖ ^ finrank ℝ E) Ω volume ∧
@@ -131,8 +141,8 @@ theorem isQuasiregularOn_iff {Du : E → E →L[ℝ] E} (hDu : HasWeakFDerivOn v
       hf.ae_norm_pow_le_mul_det hDu⟩,
     fun ⟨hK, hc, hint, hle⟩ ↦ ⟨hK, hc, Du, hDu, hint, hle⟩⟩
 
-/-- **Quasiregular maps preserve orientation.** Every weak derivative `Du` of a quasiregular map
-has `det Du ≥ 0` almost everywhere, since `0 ≤ ‖Du‖ⁿ ≤ K det Du` with `K > 0`. -/
+/-- *Quasiregular maps preserve orientation.* Every weak derivative {lean}`Du` of a quasiregular map
+has `det Du ≥ 0` almost everywhere, since `0 ≤ ‖Du‖ⁿ ≤ K det Du` with $`K > 0`. -/
 theorem IsQuasiregularOn.ae_det_nonneg (hf : IsQuasiregularOn K Ω f)
     {Du : E → E →L[ℝ] E} (hDu : HasWeakFDerivOn volume Ω f Du) :
     ∀ᵐ x ∂volume.restrict (Ω : Set E), 0 ≤ LinearMap.det (Du x : E →ₗ[ℝ] E) := by
@@ -140,8 +150,8 @@ theorem IsQuasiregularOn.ae_det_nonneg (hf : IsQuasiregularOn K Ω f)
   exact nonneg_of_mul_nonneg_right ((pow_nonneg (norm_nonneg _) _).trans hx)
     (zero_lt_one.trans_le hf.one_le)
 
-/-- A `K`-quasiregular map is `K'`-quasiregular for every `K' ≥ K`: the determinant of the weak
-derivative is almost everywhere nonnegative. -/
+/-- A {lean}`K`-quasiregular map is {lean}`K'`-quasiregular for every $`K' \ge K`: the determinant
+of the weak derivative is almost everywhere nonnegative. -/
 theorem IsQuasiregularOn.weaken (hf : IsQuasiregularOn K Ω f) (hKK' : K ≤ K') :
     IsQuasiregularOn K' Ω f := by
   obtain ⟨Du, hDu⟩ := hf.exists_hasWeakFDerivOn
@@ -150,17 +160,18 @@ theorem IsQuasiregularOn.weaken (hf : IsQuasiregularOn K Ω f) (hKK' : K ≤ K')
   filter_upwards [hf.ae_norm_pow_le_mul_det hDu, hf.ae_det_nonneg hDu] with x hx hdet
   exact hx.trans (mul_le_mul_of_nonneg_right hKK' hdet)
 
-/-- A map that is `K`-quasiregular on `Ω` is `K`-quasiregular on every open subset of `Ω`. -/
+/-- A map that is {lean}`K`-quasiregular on {lean}`Ω` is {lean}`K`-quasiregular on every open subset
+of {lean}`Ω`. -/
 theorem IsQuasiregularOn.mono (hf : IsQuasiregularOn K Ω f) (hΩ : Ω' ≤ Ω) :
     IsQuasiregularOn K Ω' f := by
   obtain ⟨hK, hc, Du, hDu, hint, hle⟩ := hf
   exact ⟨hK, hc.mono hΩ, Du, hDu.mono hΩ, hint.mono_set hΩ,
     ae_restrict_of_ae_restrict_of_subset hΩ hle⟩
 
-/-- **Quasiregularity of differentiable maps.** If `f` is differentiable at every point of `Ω`
-and its derivative is locally integrable on `Ω`, then `f` is `K`-quasiregular on `Ω` exactly when
-`1 ≤ K`, `‖Df‖ⁿ` is locally integrable on `Ω` and `‖Df(x)‖ⁿ ≤ K det Df(x)` for almost every
-`x ∈ Ω`. -/
+/-- *Quasiregularity of differentiable maps.* If {lean}`f` is differentiable at every point of
+{lean}`Ω` and its derivative is locally integrable on {lean}`Ω`, then {lean}`f` is
+{lean}`K`-quasiregular on {lean}`Ω` exactly when $`1 \le K`, `‖Df‖ⁿ` is locally integrable on
+{lean}`Ω` and `‖Df(x)‖ⁿ ≤ K det Df(x)` for almost every $`x \in \Omega`. -/
 theorem isQuasiregularOn_iff_of_differentiableAt
     (hd : ∀ x ∈ (Ω : Set E), DifferentiableAt ℝ f x)
     (hDf : LocallyIntegrableOn (fderiv ℝ f) Ω volume) :
@@ -172,7 +183,7 @@ theorem isQuasiregularOn_iff_of_differentiableAt
   exact ⟨fun ⟨hK, _, hint, hle⟩ ↦ ⟨hK, hint, hle⟩, fun ⟨hK, hint, hle⟩ ↦
     ⟨hK, fun x hx ↦ (hd x hx).continuousAt.continuousWithinAt, hint, hle⟩⟩
 
-/-- **The identity is `1`-quasiregular** on every open set: its weak derivative is the constant
+/-- *The identity is $`1`-quasiregular* on every open set: its weak derivative is the constant
 identity map, with `‖id‖ⁿ ≤ 1 = det id`. -/
 theorem isQuasiregularOn_id (Ω : Opens E) : IsQuasiregularOn 1 Ω (id : E → E) := by
   have hD : fderiv ℝ (id : E → E) = fun _ ↦ ContinuousLinearMap.id ℝ E :=
@@ -186,9 +197,10 @@ theorem isQuasiregularOn_id (Ω : Opens E) : IsQuasiregularOn 1 Ω (id : E → E
   · rw [hD, ContinuousLinearMap.coe_id, LinearMap.det_id, mul_one]
     exact pow_le_one₀ (norm_nonneg _) ContinuousLinearMap.norm_id_le
 
-/-- **The outer inequality for a linear piece.** If a `K`-quasiregular map `f` on `Ω` agrees, on a
-nonempty open subset `U` of `Ω`, with a continuous linear map `A`, then `‖A‖ⁿ ≤ K det A`: on `U`
-the weak derivative is `A` almost everywhere, and `U` has positive measure. -/
+/-- *The outer inequality for a linear piece.* If a {lean}`K`-quasiregular map {lean}`f` on
+{lean}`Ω` agrees, on a nonempty open subset {lean}`U` of {lean}`Ω`, with a continuous linear map
+{lean}`A`, then `‖A‖ⁿ ≤ K det A`: on {lean}`U` the weak derivative is {lean}`A` almost everywhere,
+and {lean}`U` has positive measure. -/
 theorem IsQuasiregularOn.norm_pow_le_mul_det_of_eqOn (hf : IsQuasiregularOn K Ω f) {U : Opens E}
     (hU : U ≤ Ω) (hUne : (U : Set E).Nonempty) {A : E →L[ℝ] E} (hfA : EqOn f A U) :
     ‖A‖ ^ finrank ℝ E ≤ K * LinearMap.det (A : E →ₗ[ℝ] E) := by
@@ -199,10 +211,11 @@ theorem IsQuasiregularOn.norm_pow_le_mul_det_of_eqOn (hf : IsQuasiregularOn K Ω
       (ae_restrict_of_ae_restrict_of_subset hU (hf.ae_norm_pow_le_mul_det hDu))).exists
   rwa [hx] at hle
 
-/-- **Degenerate or orientation-reversing linear maps exclude quasiregularity.** If `f` agrees, on
-a nonempty open subset `U` of `Ω`, with a nonzero continuous linear map `A` with `det A ≤ 0`, then
-`f` is not `K`-quasiregular on `Ω` for any `K`: `0 < ‖A‖ⁿ ≤ K det A ≤ 0` would follow
-(`TauCeti.IsQuasiregularOn.norm_pow_le_mul_det_of_eqOn`). -/
+/-- *Degenerate or orientation-reversing linear maps exclude quasiregularity.* If {lean}`f` agrees,
+on a nonempty open subset {lean}`U` of {lean}`Ω`, with a nonzero continuous linear map {lean}`A`
+with $`\det A \le 0`, then {lean}`f` is not {lean}`K`-quasiregular on {lean}`Ω` for any {lean}`K`:
+`0 < ‖A‖ⁿ ≤ K det A ≤ 0` would follow
+({name}`TauCeti.IsQuasiregularOn.norm_pow_le_mul_det_of_eqOn`). -/
 theorem not_isQuasiregularOn_of_eqOn_of_det_nonpos {U : Opens E} (hU : U ≤ Ω)
     (hUne : (U : Set E).Nonempty) {A : E →L[ℝ] E} (hA : A ≠ 0)
     (hdet : LinearMap.det (A : E →ₗ[ℝ] E) ≤ 0) (hfA : EqOn f A U) :
@@ -210,10 +223,11 @@ theorem not_isQuasiregularOn_of_eqOn_of_det_nonpos {U : Opens E} (hU : U ≤ Ω)
   (pow_pos (norm_pos_iff.2 hA) _).not_ge ((hf.norm_pow_le_mul_det_of_eqOn hU hUne hfA).trans
     (mul_nonpos_of_nonneg_of_nonpos (zero_le_one.trans hf.one_le) hdet))
 
-/-- **Orientation reversal excludes quasiregularity.** If `f` agrees, on a nonempty open subset
-`U` of `Ω`, with a continuous linear map `A` with `det A < 0`, then `f` is not `K`-quasiregular on
-`Ω` for any `K`. This is `TauCeti.not_isQuasiregularOn_of_eqOn_of_det_nonpos`, since `det 0 ≥ 0`
-forces `A ≠ 0`. -/
+/-- *Orientation reversal excludes quasiregularity.* If {lean}`f` agrees, on a nonempty open subset
+{lean}`U` of {lean}`Ω`, with a continuous linear map {lean}`A` with $`\det A < 0`, then {lean}`f` is
+not {lean}`K`-quasiregular on {lean}`Ω` for any {lean}`K`. This is
+{name}`TauCeti.not_isQuasiregularOn_of_eqOn_of_det_nonpos`, since $`\det 0 \ge 0` forces $`A \ne 0`.
+-/
 theorem not_isQuasiregularOn_of_eqOn_of_det_neg {U : Opens E} (hU : U ≤ Ω)
     (hUne : (U : Set E).Nonempty) {A : E →L[ℝ] E} (hA : LinearMap.det (A : E →ₗ[ℝ] E) < 0)
     (hfA : EqOn f A U) : ¬ IsQuasiregularOn K Ω f := by
@@ -222,10 +236,11 @@ theorem not_isQuasiregularOn_of_eqOn_of_det_neg {U : Opens E} (hU : U ≤ Ω)
   rw [ContinuousLinearMap.toLinearMap_zero, LinearMap.det_zero] at hA
   exact (pow_nonneg le_rfl _).not_gt hA
 
-/-- **The fold is not quasiregular.** For a unit vector `u`, the fold
-`x ↦ x + (|⟪u, x⟫| - ⟪u, x⟫) u`, which is `(x₁, …, xₙ) ↦ (|x₁|, x₂, …, xₙ)` for `u = e₁`, is not
-`K`-quasiregular, for any `K`, on any open set `Ω` meeting the half-space `{⟪u, x⟫ < 0}`: there it
-is the reflection in the hyperplane `uᗮ`, of determinant `-1`. -/
+/-- *The fold is not quasiregular.* For a unit vector {lean}`u`, the fold
+`x ↦ x + (|⟪u, x⟫| - ⟪u, x⟫) u`, which is $`(x_1, \ldots, x_n) \mapsto (|x_1|, x_2, \ldots, x_n)`
+for $`u = e_1`, is not {lean}`K`-quasiregular, for any {lean}`K`, on any open set {lean}`Ω` meeting
+the half-space `{⟪u, x⟫ < 0}`: there it is the reflection in the hyperplane `uᗮ`, of determinant
+$`-1`. -/
 theorem not_isQuasiregularOn_fold {u : E} (hu : ‖u‖ = 1)
     (hΩ : ((Ω : Set E) ∩ {x | ⟪u, x⟫ < 0}).Nonempty) :
     ¬ IsQuasiregularOn K Ω (fun x ↦ x + (|⟪u, x⟫| - ⟪u, x⟫) • u) := by

@@ -15,75 +15,94 @@ import TauCeti.Analysis.Pseudodifferential.FourierSchur
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Analysis.Sobolev.BesselPotential.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting a symbol to a product, cut off near an axis
 
-Let `p(x, ξ)` be a symbol of order `m` on a factor `ℝⁿ` of a product `ℝᴺ = ℝⁿ × ℝⁿ'`, and let
-`P : ℝᴺ → ℝⁿ` be the projection onto that factor. The function `(x, ξ) ↦ p(P x, P ξ)` on the
-product is not a symbol: a frequency derivative of `p` gains a power of `⟨P ξ⟩⁻¹`, which is not a
-power of `⟨ξ⟩⁻¹` near the axis `P ξ = 0`. The remedy is to cut `p` off in a small cone around that
-axis, keeping it unchanged at bounded frequencies. For a conic cutoff `χ` (`TauCeti.ConicCutoff`),
-a frequency cutoff `φ` (`TauCeti.FrequencyCutoff`), `ε > 0` and `R ≥ 1`, put
+Let $`p(x, \xi)` be a symbol of order $`m` on a factor $`\mathbb{R}^n` of a product
+$`\mathbb{R}^N = \mathbb{R}^n \times \mathbb{R}^{n'}`, and let $`P : \mathbb{R}^N \to \mathbb{R}^n`
+be the projection onto that factor. The function $`(x, \xi) \mapsto p(P x, P \xi)` on the product is
+not a symbol: a frequency derivative of $`p` gains a power of $`\langle P \xi\rangle^{-1}`, which is
+not a power of $`\langle\xi\rangle^{-1}` near the axis $`P \xi = 0`. The remedy is to cut $`p` off
+in a small cone around that axis, keeping it unchanged at bounded frequencies. For a conic cutoff
+$`\chi` ({name}`TauCeti.ConicCutoff`), a frequency cutoff $`\varphi`
+({name}`TauCeti.FrequencyCutoff`), $`\varepsilon > 0` and $`R \ge 1`, put
 
-`c(ξ) = 1 - φ(ξ / R) (1 - χ(‖P ξ‖² / (ε² ‖ξ‖²)))` (`TauCeti.conicLiftCutoff`).
+$`c(\xi) = 1 - \varphi(\xi / R) (1 - \chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)))`
+({forward}`TauCeti.conicLiftCutoff`).
 
-It equals `1` for `‖ξ‖ ≤ R` and on the cone `‖P ξ‖² ≥ ε² ‖ξ‖² / 2`, and vanishes near every
-frequency with `‖ξ‖ > 2 R` and `‖P ξ‖² < ε² ‖ξ‖² / 4`. It is a symbol of order `0`, and the lifted
-symbol `c(ξ) p(P x, P ξ)` is a symbol of order `m` on `ℝᴺ` (`TauCeti.Symbol.conicLift`): on its
-support away from bounded frequencies `⟨P ξ⟩` and `⟨ξ⟩` are comparable, so the estimates of `p`
-in `P ξ` become estimates in `ξ`. Any linear `P` is allowed, for instance the projection onto
+It equals $`1` for $`\|\xi\| \le R` and on the cone $`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2`,
+and vanishes near every frequency with $`\|\xi\| > 2 R` and
+$`\|P \xi\|^2 < \varepsilon^2 \|\xi\|^2 / 4`. It is a symbol of order $`0`, and the lifted symbol
+$`c(\xi) p(P x, P \xi)` is a symbol of order $`m` on $`\mathbb{R}^N`
+({forward}`TauCeti.Symbol.conicLift`): on its support away from bounded frequencies
+$`\langle P \xi\rangle` and $`\langle\xi\rangle` are comparable, so the estimates of $`p` in
+$`P \xi` become estimates in $`\xi`. Any linear $`P` is allowed, for instance the projection onto
 either factor.
 
-The cutoff changes `p(P x, P ξ)` only where `‖ξ‖ > R` and `‖P ξ‖ < ε ‖ξ‖`, where
-`⟨P ξ⟩ ≤ √2 ε ⟨ξ⟩` once `R ≥ ε⁻¹`. So for `m ≥ 0` the position derivatives of the difference are
-`O(ε ^ m ⟨ξ⟩ ^ m)`, uniformly in `ε` and `R`
-(`TauCeti.Symbol.exists_norm_mixedDeriv_sub_conicLift_le`). No frequency derivatives of the
-difference are controlled, and none are claimed: the difference is not a symbol uniformly in `ε`.
-These position bounds are what the weighted Fourier–Schur estimate needs, so after localization by
-a compactly supported cutoff `ψ` the two quantizations are `O(ε ^ m)` apart as operators
-`H^s → H^{s - m}`, for every real `s`
-(`TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`);
-for `m = 1` this is the bound `C ε` from `H¹` to `L²`.
+The cutoff changes $`p(P x, P \xi)` only where $`\|\xi\| > R` and
+$`\|P \xi\| < \varepsilon \|\xi\|`, where
+$`\langle P \xi\rangle \le \sqrt{2} \varepsilon \langle\xi\rangle` once $`R \ge \varepsilon^{-1}`.
+So for $`m \ge 0` the position derivatives of the difference are
+$`O(\varepsilon^m \langle\xi\rangle^m)`, uniformly in $`\varepsilon` and $`R`
+({forward}`TauCeti.Symbol.exists_norm_mixedDeriv_sub_conicLift_le`). No frequency derivatives of the
+difference are controlled, and none are claimed: the difference is not a symbol uniformly in
+$`\varepsilon`. These position bounds are what the weighted Fourier–Schur estimate needs, so after
+localization by a compactly supported cutoff $`\psi` the two quantizations are $`O(\varepsilon^m)`
+apart as operators $`H^s \to H^{s - m}`, for every real $`s`
+({forward}`TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`);
+for $`m = 1` this is the bound $`C \varepsilon` from $`H^1` to $`L^2`.
 
-The full symbols of the external product of two elliptic operators on the factors of a product
-have entries of the form `p(P x, P ξ)`, singular along an axis; their lifts are symbols of order
-`m` (in `S^m_{1,0}`) on the product, close to the original entries in the sense above. The lift
-of a classical symbol is classical (`TauCeti.ClassicalSymbol.conicLift`, in
-`TauCeti.Analysis.Pseudodifferential.Symbol.Classical.ConicLift`), and its homogeneous terms are
-the homogeneous counterpart of the construction, `TauCeti.HomogeneousSymbol.conicLift`, with the
-same `P`, `χ` and `ε`. The product-specific variants `TauCeti.HomogeneousSymbol.smallConeCutoffFst`
-and `TauCeti.HomogeneousSymbol.smallConeCutoffSnd`, combined in
-`TauCeti.HomogeneousSymbol.smallConeExternalProduct`, use the same `χ` and `ε` with the ratio
-`‖ξ‖² / (ρ² ε²)`, where `ρ² = ‖ξ‖² + ‖η‖²`; `TauCeti.HomogeneousSymbol.conicCutoffFst` is their
-`ε = 1` case.
+The full symbols of the external product of two elliptic operators on the factors of a product have
+entries of the form $`p(P x, P \xi)`, singular along an axis; their lifts are symbols of order $`m`
+(in $`S^m_{1,0}`) on the product, close to the original entries in the sense above. The lift of a
+classical symbol is classical
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Classical.ConicLift")}`TauCeti.ClassicalSymbol.conicLift`,
+in {module -checked}`TauCeti.Analysis.Pseudodifferential.Symbol.Classical.ConicLift`), and its
+homogeneous terms are the homogeneous counterpart of the construction,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Classical.ConicLift")}`TauCeti.HomogeneousSymbol.conicLift`,
+with the same $`P`, $`\chi` and $`\varepsilon`. The product-specific variants
+{name}`TauCeti.HomogeneousSymbol.smallConeCutoffFst` and
+{name}`TauCeti.HomogeneousSymbol.smallConeCutoffSnd`, combined in
+{name}`TauCeti.HomogeneousSymbol.smallConeExternalProduct`, use the same $`\chi` and $`\varepsilon`
+with the ratio $`\|\xi\|^2 / (\rho^2 \varepsilon^2)`, where $`\rho^2 = \|\xi\|^2 + \|\eta\|^2`;
+{name}`TauCeti.HomogeneousSymbol.conicCutoffFst` is their $`\varepsilon = 1` case.
 
 ## Main declarations
 
-* `TauCeti.conicLiftCutoff`: the cutoff `c`, with `TauCeti.contDiff_conicLiftCutoff`, its values
-  `TauCeti.conicLiftCutoff_eq_one_of_norm_le`, `TauCeti.conicLiftCutoff_eq_one_of_le`,
-  `TauCeti.conicLiftCutoff_eventuallyEq_zero`, its angular form at large frequencies
-  `TauCeti.conicLiftCutoff_eq_of_two_mul_le_norm`, the range `TauCeti.conicLiftCutoff_nonneg`,
-  `TauCeti.conicLiftCutoff_le_one`, and the order-zero estimates
-  `TauCeti.exists_norm_iteratedFDeriv_conicLiftCutoff_le`.
-* `TauCeti.Symbol.conicLift`: the lifted symbol `c(ξ) p(P x, P ξ)` of order `m` on `ℝᴺ`, equal
-  to `p(P x, P ξ)` on the cone and at bounded frequencies
-  (`TauCeti.Symbol.coefficient_conicLift_of_le`,
-  `TauCeti.Symbol.coefficient_conicLift_of_norm_le`), and vanishing near the axis at high
-  frequencies (`TauCeti.Symbol.coefficient_conicLift_eventuallyEq_zero`).
-* `TauCeti.Symbol.exists_norm_mixedDeriv_sub_conicLift_le`: the bound `C ε ^ m ⟨ξ⟩ ^ m` on the
-  position derivatives of `p(P x, P ξ) - c(ξ) p(P x, P ξ)`, uniform in `ε` and `R ≥ max 1 ε⁻¹`.
-* `TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`:
-  the bound `‖ψ (Op(p ∘ P) u - Op(c p) u)‖_{H^{s - m}} ≤ C ε ^ m ‖u‖_{H^s}`, with the same
-  uniformity.
-* `Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_smulLeftCLM_le`:
-  the same bound after an input cutoff `θ`, for `Op(p ∘ P) (θ u) - Op(c p) (θ u)`.
+* {forward}`TauCeti.conicLiftCutoff`: the cutoff $`c`, with
+  {forward}`TauCeti.contDiff_conicLiftCutoff`, its values
+  {forward}`TauCeti.conicLiftCutoff_eq_one_of_norm_le`,
+  {forward}`TauCeti.conicLiftCutoff_eq_one_of_le`,
+  {forward}`TauCeti.conicLiftCutoff_eventuallyEq_zero`, its angular form at large frequencies
+  {forward}`TauCeti.conicLiftCutoff_eq_of_two_mul_le_norm`, the range
+  {forward}`TauCeti.conicLiftCutoff_nonneg`, {forward}`TauCeti.conicLiftCutoff_le_one`, and the
+  order-zero estimates {forward}`TauCeti.exists_norm_iteratedFDeriv_conicLiftCutoff_le`.
+* {forward}`TauCeti.Symbol.conicLift`: the lifted symbol $`c(\xi) p(P x, P \xi)` of order $`m` on
+  $`\mathbb{R}^N`, equal to $`p(P x, P \xi)` on the cone and at bounded frequencies
+  ({forward}`TauCeti.Symbol.coefficient_conicLift_of_le`,
+  {forward}`TauCeti.Symbol.coefficient_conicLift_of_norm_le`), and vanishing near the axis at high
+  frequencies ({forward}`TauCeti.Symbol.coefficient_conicLift_eventuallyEq_zero`).
+* {forward}`TauCeti.Symbol.exists_norm_mixedDeriv_sub_conicLift_le`: the bound
+  $`C \varepsilon^m \langle\xi\rangle^m` on the position derivatives of
+  $`p(P x, P \xi) - c(\xi) p(P x, P \xi)`, uniform in $`\varepsilon` and
+  $`R \ge \max 1 \varepsilon^{-1}`.
+* {forward}`TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`:
+  the bound
+  $`\|\psi (\operatorname{Op}(p \circ P) u - \operatorname{Op}(c p) u)\|_{H^{s - m}} \le C \varepsilon^m \|u\|_{H^s}`,
+  with the same uniformity.
+* {forward (full := TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_smulLeftCLM_le)}`Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_smulLeftCLM_le`:
+  the same bound after an input cutoff $`\theta`, for
+  $`\operatorname{Op}(p \circ P) (\theta u) - \operatorname{Op}(c p) (\theta u)`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9,
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
   pp. 526–530 (the external product of elliptic operators on a product).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -104,9 +123,10 @@ section Cutoff
 variable (P : CoordinateSpace N →L[ℝ] CoordinateSpace n) (χ : ConicCutoff)
   (φ : FrequencyCutoff (CoordinateSpace N)) (ε R : ℝ)
 
-/-- The cutoff `c(ξ) = 1 - φ(ξ / R) (1 - χ(‖P ξ‖² / (ε² ‖ξ‖²)))` near the axis `P ξ = 0`. It
-equals `1` for `‖ξ‖ ≤ R` and on the cone `‖P ξ‖² ≥ ε² ‖ξ‖² / 2`, and vanishes near the frequencies
-with `‖ξ‖ > 2 R` and `‖P ξ‖² < ε² ‖ξ‖² / 4`. -/
+/-- The cutoff $`c(\xi) = 1 - \varphi(\xi / R) (1 - \chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2)))`
+near the axis {lean}`P ξ = 0`. It equals $`1` for $`\|\xi\| \le R` and on the cone
+$`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2`, and vanishes near the frequencies with
+$`\|\xi\| > 2 R` and $`\|P \xi\|^2 < \varepsilon^2 \|\xi\|^2 / 4`. -/
 def conicLiftCutoff (ξ : CoordinateSpace N) : ℝ :=
   1 - φ (R⁻¹ • ξ) * (1 - χ (‖P ξ‖ ^ 2 / (ε ^ 2 * ‖ξ‖ ^ 2)))
 
@@ -129,12 +149,12 @@ theorem conicLiftCutoff_le_one (ξ : CoordinateSpace N) : conicLiftCutoff P χ �
 
 variable {P χ φ ε R}
 
-/-- The cutoff equals `1` at bounded frequencies. -/
+/-- The cutoff equals $`1` at bounded frequencies. -/
 theorem conicLiftCutoff_eq_one_of_norm_le (hR : 0 < R) {ξ : CoordinateSpace N} (hξ : ‖ξ‖ ≤ R) :
     conicLiftCutoff P χ φ ε R ξ = 1 := by
   rw [conicLiftCutoff_def, φ.apply_inv_smul_eq_zero hR hξ, zero_mul, sub_zero]
 
-/-- The cutoff equals `1` on the cone `‖P ξ‖² ≥ ε² ‖ξ‖² / 2`. -/
+/-- The cutoff equals $`1` on the cone $`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2`. -/
 theorem conicLiftCutoff_eq_one_of_le (hε : ε ≠ 0) {ξ : CoordinateSpace N}
     (hξ : ε ^ 2 * ‖ξ‖ ^ 2 / 2 ≤ ‖P ξ‖ ^ 2) : conicLiftCutoff P χ φ ε R ξ = 1 := by
   rcases eq_or_ne ξ 0 with rfl | hξ0
@@ -143,13 +163,14 @@ theorem conicLiftCutoff_eq_one_of_le (hε : ε ≠ 0) {ξ : CoordinateSpace N}
   rw [conicLiftCutoff_def, χ.apply_eq_one_of_one_div_two_le (by rw [le_div_iff₀ hpos]; linarith),
     sub_self, mul_zero, sub_zero]
 
-/-- At frequencies `‖ξ‖ ≥ 2 R` the cutoff is the angular factor `χ(‖P ξ‖² / (ε² ‖ξ‖²))`, which is
-positively homogeneous of degree `0`. -/
+/-- At frequencies $`\|\xi\| \ge 2 R` the cutoff is the angular factor
+$`\chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2))`, which is positively homogeneous of degree $`0`. -/
 theorem conicLiftCutoff_eq_of_two_mul_le_norm (hR : 0 < R) {ξ : CoordinateSpace N}
     (hξ : 2 * R ≤ ‖ξ‖) : conicLiftCutoff P χ φ ε R ξ = χ (‖P ξ‖ ^ 2 / (ε ^ 2 * ‖ξ‖ ^ 2)) := by
   rw [conicLiftCutoff_def, φ.apply_inv_smul_eq_one hR hξ, one_mul, sub_sub_cancel]
 
-/-- The cutoff vanishes near every frequency with `‖ξ‖ > 2 R` and `‖P ξ‖² < ε² ‖ξ‖² / 4`. -/
+/-- The cutoff vanishes near every frequency with $`\|\xi\| > 2 R` and
+$`\|P \xi\|^2 < \varepsilon^2 \|\xi\|^2 / 4`. -/
 theorem conicLiftCutoff_eventuallyEq_zero (hε : ε ≠ 0) (hR : 0 < R) {ξ : CoordinateSpace N}
     (hξ : 2 * R < ‖ξ‖) (hPξ : ‖P ξ‖ ^ 2 < ε ^ 2 * ‖ξ‖ ^ 2 / 4) :
     conicLiftCutoff P χ φ ε R =ᶠ[𝓝 ξ] 0 := by
@@ -167,14 +188,15 @@ theorem conicLiftCutoff_eventuallyEq_zero (hε : ε ≠ 0) (hR : 0 < R) {ξ : Co
   ring
 
 variable (P χ) in
-/-- The angular factor `1 - χ(‖P ξ‖² / (ε² ‖ξ‖²))` is positively homogeneous of degree `0`. -/
+/-- The angular factor $`1 - \chi(\|P \xi\|^2 / (\varepsilon^2 \|\xi\|^2))` is positively
+homogeneous of degree $`0`. -/
 private theorem angular_smul (ε : ℝ) {t : ℝ} (ht : 0 < t) (ξ : CoordinateSpace N) :
     1 - χ (‖P (t • ξ)‖ ^ 2 / (ε ^ 2 * ‖t • ξ‖ ^ 2)) = 1 - χ (‖P ξ‖ ^ 2 / (ε ^ 2 * ‖ξ‖ ^ 2)) := by
   rw [map_smul, norm_smul, norm_smul, Real.norm_of_nonneg ht.le, mul_pow, mul_pow,
     mul_left_comm, mul_div_mul_left _ _ (pow_ne_zero 2 ht.ne')]
 
 variable (P χ) in
-/-- The angular factor is smooth away from `ξ = 0`. -/
+/-- The angular factor is smooth away from $`\xi = 0`. -/
 private theorem contDiffOn_angular (hε : ε ≠ 0) :
     ContDiffOn ℝ ∞ (fun ξ : CoordinateSpace N ↦ 1 - χ (‖P ξ‖ ^ 2 / (ε ^ 2 * ‖ξ‖ ^ 2))) {0}ᶜ := by
   have hnum : ContDiff ℝ ∞ fun ξ : CoordinateSpace N ↦ ‖P ξ‖ ^ 2 :=
@@ -186,7 +208,7 @@ private theorem contDiffOn_angular (hε : ε ≠ 0) :
       have : ξ ≠ 0 := Set.mem_compl_singleton_iff.1 hξ
       positivity))
 
-/-- The cutoff is smooth: near bounded frequencies it is constant, and away from `ξ = 0` all its
+/-- The cutoff is smooth: near bounded frequencies it is constant, and away from $`\xi = 0` all its
 factors are smooth. -/
 theorem contDiff_conicLiftCutoff (hε : ε ≠ 0) (hR : 0 < R) :
     ContDiff ℝ ∞ (conicLiftCutoff P χ φ ε R) := by
@@ -201,10 +223,10 @@ theorem contDiff_conicLiftCutoff (hε : ε ≠ 0) (hR : 0 < R) :
     exact contDiffAt_const.sub (hφ.contDiffAt.mul
       ((contDiffOn_angular P χ hε).contDiffAt (isOpen_compl_singleton.mem_nhds hξ0)))
 
-/-- **Estimates of the removed part away from bounded frequencies.** For `‖ξ‖ ≥ R ≥ 1`, the
-Leibniz rule bounds the `k`-th derivative of `φ(ξ / R) g(ξ)`, with `g` the angular factor, by
-`C ⟨ξ⟩ ^ (-k)`: the dilated cutoff has order-zero estimates, and `g`, homogeneous of degree `0`,
-satisfies Mihlin's condition `‖D^j g(ξ)‖ ≤ A / ‖ξ‖ ^ j`. -/
+/-- *Estimates of the removed part away from bounded frequencies.* For $`\|\xi\| \ge R \ge 1`, the
+Leibniz rule bounds the {lean}`k`-th derivative of $`\varphi(\xi / R) g(\xi)`, with $`g` the angular
+factor, by $`C \langle\xi\rangle^{-k}`: the dilated cutoff has order-zero estimates, and $`g`,
+homogeneous of degree $`0`, satisfies Mihlin's condition $`\|D^j g(\xi)\| \le A / \|\xi\|^j`. -/
 private theorem exists_norm_iteratedFDeriv_removed_le (hε : ε ≠ 0) (hR : 1 ≤ R) (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ ξ : CoordinateSpace N, R ≤ ‖ξ‖ →
       ‖iteratedFDeriv ℝ k (fun ξ ↦ φ (R⁻¹ • ξ) * (1 - χ (‖P ξ‖ ^ 2 / (ε ^ 2 * ‖ξ‖ ^ 2)))) ξ‖ ≤
@@ -261,8 +283,8 @@ private theorem exists_norm_iteratedFDeriv_removed_le (hε : ε ≠ 0) (hR : 1 �
         rw [← hw]
         ring
 
-/-- **The cutoff is a symbol of order `0`.** For `ε ≠ 0` and `R ≥ 1`, its derivatives satisfy
-`‖D^k c(ξ)‖ ≤ C ⟨ξ⟩ ^ (-k)`. -/
+/-- *The cutoff is a symbol of order $`0`.* For $`\varepsilon \ne 0` and $`R \ge 1`, its derivatives
+satisfy $`\|D^k c(\xi)\| \le C \langle\xi\rangle^{-k}`. -/
 theorem exists_norm_iteratedFDeriv_conicLiftCutoff_le (hε : ε ≠ 0) (hR : 1 ≤ R) (k : ℕ) :
     ∃ C, ∀ ξ, ‖iteratedFDeriv ℝ k (conicLiftCutoff P χ φ ε R) ξ‖ ≤
       C * (1 + ‖ξ‖ ^ 2) ^ (-(k : ℝ) / 2) := by
@@ -301,8 +323,9 @@ namespace Symbol
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ} (P : CoordinateSpace N →L[ℝ] CoordinateSpace n)
 
-/-- The symbol estimates of `p` at the positions `P x` bound the mixed derivatives of
-`(x, ξ) ↦ p(P x, P ξ)` by `D ⟨P ξ⟩ ^ (m - |β|)`, for positions `x` in a compact set. -/
+/-- The symbol estimates of {lean}`p` at the positions $`P x` bound the mixed derivatives of
+$`(x, \xi) \mapsto p(P x, P \xi)` by $`D \langle P \xi\rangle^{m - |\beta|}`, for positions $`x` in
+a compact set. -/
 private theorem exists_bound_mixedDeriv_comp_prodMap_of_isCompact (p : Symbol n V W m)
     {K : Set (CoordinateSpace N)} (hK : IsCompact K) (α β : List (Fin N)) :
     ∃ D, 0 ≤ D ∧ ∀ x ∈ K, ∀ ξ,
@@ -313,9 +336,10 @@ private theorem exists_bound_mixedDeriv_comp_prodMap_of_isCompact (p : Symbol n 
     (p.contDiff_coefficient.of_le (mod_cast le_top)) (norm_nonneg P) C m
   exact ⟨B, hB, fun x hx ξ ↦ hB' P P le_rfl le_rfl x (fun s t η ↦ hC s t (P x) ⟨x, hx, rfl⟩ η) ξ⟩
 
-/-- **Estimates of a lifted symbol on a cone.** On the cone `δ ‖ξ‖ ≤ ‖P ξ‖`, where `⟨P ξ⟩` and
-`⟨ξ⟩` are comparable, the symbol estimates of `p` give estimates of order `m` for
-`(x, ξ) ↦ p(P x, P ξ)`, for positions `x` in a compact set. -/
+/-- *Estimates of a lifted symbol on a cone.* On the cone $`\delta \|\xi\| \le \|P \xi\|`, where
+$`\langle P \xi\rangle` and $`\langle\xi\rangle` are comparable, the symbol estimates of {lean}`p`
+give estimates of order {lean}`m` for $`(x, \xi) \mapsto p(P x, P \xi)`, for positions $`x` in a
+compact set. -/
 private theorem exists_bound_mixedDeriv_comp_prodMap_of_cone (p : Symbol n V W m)
     {K : Set (CoordinateSpace N)} (hK : IsCompact K) {δ : ℝ} (hδ : 0 < δ) (α β : List (Fin N)) :
     ∃ D, 0 ≤ D ∧ ∀ x ∈ K, ∀ ξ, δ * ‖ξ‖ ≤ ‖P ξ‖ →
@@ -334,7 +358,8 @@ private theorem exists_bound_mixedDeriv_comp_prodMap_of_cone (p : Symbol n V W m
 
 variable {χ : ConicCutoff} {φ : FrequencyCutoff (CoordinateSpace N)} {ε R : ℝ}
 
-/-- Where the cutoff vanishes near `ξ`, the function `c(ξ) p(P x, P ξ)` vanishes near `(x, ξ)`. -/
+/-- Where the cutoff vanishes near {lean}`ξ`, the function $`c(\xi) p(P x, P \xi)` vanishes near
+$`(x, \xi)`. -/
 private theorem conicLiftCutoff_smul_eventuallyEq_zero (hε : ε ≠ 0) (hR : 0 < R)
     (p : Symbol n V W m) (x : CoordinateSpace N) {ξ : CoordinateSpace N} (hξ : 2 * R < ‖ξ‖)
     (hPξ : ‖P ξ‖ ^ 2 < ε ^ 2 * ‖ξ‖ ^ 2 / 4) :
@@ -345,10 +370,10 @@ private theorem conicLiftCutoff_smul_eventuallyEq_zero (hε : ε ≠ 0) (hR : 0 
   have hq' : conicLiftCutoff P χ φ ε R q.2 = 0 := hq
   simp [hq']
 
-/-- **Estimates of the lifted symbol on the cone.** On the cone `ε ‖ξ‖ ≤ 2 ‖P ξ‖` the lifted
-symbol `c(ξ) p(P x, P ξ)` satisfies the estimates of order `m`, by the Leibniz rule for the
-composition of `c(ξ) id` with `p(P x, P ξ)`: the first has order-zero estimates, the second
-estimates of order `m` on the cone. -/
+/-- *Estimates of the lifted symbol on the cone.* On the cone $`\varepsilon \|\xi\| \le 2 \|P \xi\|`
+the lifted symbol $`c(\xi) p(P x, P \xi)` satisfies the estimates of order {lean}`m`, by the Leibniz
+rule for the composition of $`c(\xi) id` with $`p(P x, P \xi)`: the first has order-zero estimates,
+the second estimates of order {lean}`m` on the cone. -/
 private theorem exists_bound_mixedDeriv_conicLift_of_cone (hε : ε ≠ 0) (hR : 1 ≤ R)
     (p : Symbol n V W m) {K : Set (CoordinateSpace N)} (hK : IsCompact K) (α β : List (Fin N)) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, |ε| / 2 * ‖ξ‖ ≤ ‖P ξ‖ →
@@ -390,9 +415,9 @@ private theorem exists_bound_mixedDeriv_conicLift_of_cone (hε : ε ≠ 0) (hR :
     (fun s t ↦ hD s t x hx ξ hcone) α β).trans_eq ?_
   rw [zero_add]
 
-/-- The symbol estimates of the lifted symbol `c(ξ) p(P x, P ξ)`: at bounded frequencies by
+/-- The symbol estimates of the lifted symbol $`c(\xi) p(P x, P \xi)`: at bounded frequencies by
 compactness, near the axis because the cutoff vanishes there, and on the remaining cone by
-`exists_bound_mixedDeriv_conicLift_of_cone`. -/
+{name}`exists_bound_mixedDeriv_conicLift_of_cone`. -/
 private theorem exists_bound_conicLift (hε : ε ≠ 0) (hR : 1 ≤ R) (p : Symbol n V W m)
     {K : Set (CoordinateSpace N)} (hK : IsCompact K) (α β : List (Fin N)) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ,
@@ -429,10 +454,12 @@ private theorem exists_bound_conicLift (hε : ε ≠ 0) (hR : 1 ≤ R) (p : Symb
 
 variable (χ φ)
 
-/-- **The lift of a symbol to a product, cut off near an axis.** For a linear map
-`P : ℝᴺ → ℝⁿ`, for instance the projection of a product onto a factor, a symbol `p` of order `m`
-on `ℝⁿ` lifts to the symbol `c(ξ) p(P x, P ξ)` of order `m` on `ℝᴺ`, where `c` is the cutoff
-`TauCeti.conicLiftCutoff P χ φ ε R` near the axis `P ξ = 0`, for `ε ≠ 0` and `R ≥ 1`. -/
+/-- *The lift of a symbol to a product, cut off near an axis.* For a linear map
+$`P : \mathbb{R}^N \to \mathbb{R}^n`, for instance the projection of a product onto a factor, a
+symbol {lean}`p` of order {lean}`m` on $`\mathbb{R}^n` lifts to the symbol $`c(\xi) p(P x, P \xi)`
+of order {lean}`m` on $`\mathbb{R}^N`, where $`c` is the cutoff
+{lean}`TauCeti.conicLiftCutoff P χ φ ε R` near the axis $`P \xi = 0`, for $`\varepsilon \ne 0` and
+$`R \ge 1`. -/
 def conicLift (hε : ε ≠ 0) (hR : 1 ≤ R) (p : Symbol n V W m) : Symbol N V W m where
   coefficient q := (conicLiftCutoff P χ φ ε R q.2 : ℂ) • p.coefficient (P q.1, P q.2)
   contDiff_coefficient :=
@@ -450,21 +477,22 @@ theorem coefficient_conicLift (hε : ε ≠ 0) (hR : 1 ≤ R) (p : Symbol n V W 
       (conicLiftCutoff P χ φ ε R q.2 : ℂ) • p.coefficient (P q.1, P q.2) :=
   (rfl)
 
-/-- On the cone `‖P ξ‖² ≥ ε² ‖ξ‖² / 2` the lifted symbol is `p(P x, P ξ)`. -/
+/-- On the cone $`\|P \xi\|^2 \ge \varepsilon^2 \|\xi\|^2 / 2` the lifted symbol is
+$`p(P x, P \xi)`. -/
 theorem coefficient_conicLift_of_le (hε : ε ≠ 0) (hR : 1 ≤ R) (p : Symbol n V W m)
     (x : CoordinateSpace N) {ξ : CoordinateSpace N} (hξ : ε ^ 2 * ‖ξ‖ ^ 2 / 2 ≤ ‖P ξ‖ ^ 2) :
     (p.conicLift P χ φ hε hR).coefficient (x, ξ) = p.coefficient (P x, P ξ) := by
   rw [coefficient_conicLift, conicLiftCutoff_eq_one_of_le hε hξ, Complex.ofReal_one, one_smul]
 
-/-- At frequencies `‖ξ‖ ≤ R` the lifted symbol is `p(P x, P ξ)`. -/
+/-- At frequencies $`\|\xi\| \le R` the lifted symbol is $`p(P x, P \xi)`. -/
 theorem coefficient_conicLift_of_norm_le (hε : ε ≠ 0) (hR : 1 ≤ R) (p : Symbol n V W m)
     (x : CoordinateSpace N) {ξ : CoordinateSpace N} (hξ : ‖ξ‖ ≤ R) :
     (p.conicLift P χ φ hε hR).coefficient (x, ξ) = p.coefficient (P x, P ξ) := by
   rw [coefficient_conicLift, conicLiftCutoff_eq_one_of_norm_le (one_pos.trans_le hR) hξ,
     Complex.ofReal_one, one_smul]
 
-/-- Near every frequency with `‖ξ‖ > 2 R` and `‖P ξ‖² < ε² ‖ξ‖² / 4`, close to the axis, the
-lifted symbol vanishes. -/
+/-- Near every frequency with $`\|\xi\| > 2 R` and $`\|P \xi\|^2 < \varepsilon^2 \|\xi\|^2 / 4`,
+close to the axis, the lifted symbol vanishes. -/
 theorem coefficient_conicLift_eventuallyEq_zero (hε : ε ≠ 0) (hR : 1 ≤ R) (p : Symbol n V W m)
     (x : CoordinateSpace N) {ξ : CoordinateSpace N} (hξ : 2 * R < ‖ξ‖)
     (hPξ : ‖P ξ‖ ^ 2 < ε ^ 2 * ‖ξ‖ ^ 2 / 4) :
@@ -473,8 +501,9 @@ theorem coefficient_conicLift_eventuallyEq_zero (hε : ε ≠ 0) (hR : 1 ≤ R) 
     funext (coefficient_conicLift P hε hR p)]
   exact conicLiftCutoff_smul_eventuallyEq_zero P hε (one_pos.trans_le hR) p x hξ hPξ
 
-/-- Where `‖P ξ‖² < ε² ‖ξ‖² / 2` and `ε ‖ξ‖ ≥ 1`, the weight `⟨P ξ⟩ ^ m` of order `m ≥ 0` is at
-most `2 ^ (m / 2) ε ^ m ⟨ξ⟩ ^ m`. -/
+/-- Where $`\|P \xi\|^2 < \varepsilon^2 \|\xi\|^2 / 2` and $`\varepsilon \|\xi\| \ge 1`, the weight
+$`\langle P \xi\rangle^m` of order $`m \ge 0` is at most
+$`2^{m / 2} \varepsilon^m \langle\xi\rangle^m`. -/
 private theorem one_add_norm_sq_rpow_le_of_sq_lt (hm : 0 ≤ m) {ε : ℝ} (hε : 0 < ε)
     {ξ : CoordinateSpace N} (hεξ : 1 ≤ ε * ‖ξ‖) (hPξ : ‖P ξ‖ ^ 2 < ε ^ 2 * ‖ξ‖ ^ 2 / 2) :
     (1 + ‖P ξ‖ ^ 2) ^ (m / 2) ≤ 2 ^ (m / 2) * ε ^ m * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
@@ -485,14 +514,15 @@ private theorem one_add_norm_sq_rpow_le_of_sq_lt (hm : 0 ≤ m) {ε : ℝ} (hε 
           Real.mul_rpow (by positivity) (by positivity), ← Real.rpow_natCast ε 2,
           ← Real.rpow_mul hε.le, Nat.cast_ofNat, mul_div_cancel₀ _ two_ne_zero]
 
-/-- **The lift is close to `p(P x, P ξ)`.** For `m ≥ 0`, a compact set `K` of positions and a word
-`α` of position derivatives there is a constant `C` such that for all `ε > 0` and `R ≥ 1` with
-`R ≥ ε⁻¹`,
+/-- *The lift is close to $`p(P x, P \xi)`.* For $`m \ge 0`, a compact set {lean}`K` of positions
+and a word {lean}`α` of position derivatives there is a constant $`C` such that for all
+$`\varepsilon > 0` and $`R \ge 1` with $`R \ge \varepsilon^{-1}`,
 
-`‖∂_x^α (p(P x, P ξ) - c(ξ) p(P x, P ξ))‖ ≤ C ε ^ m ⟨ξ⟩ ^ m`
+$`\|\partial_x^\alpha (p(P x, P \xi) - c(\xi) p(P x, P \xi))\| \le C \varepsilon^m \langle\xi\rangle^m`
 
-for `x ∈ K`. The constant does not depend on `ε`, `R` or the cutoffs: the difference is supported
-where `‖ξ‖ > R` and `‖P ξ‖ < ε ‖ξ‖`, where `⟨P ξ⟩ ≤ √2 ε ⟨ξ⟩`. -/
+for $`x \in K`. The constant does not depend on $`\varepsilon`, $`R` or the cutoffs: the difference
+is supported where $`\|\xi\| > R` and $`\|P \xi\| < \varepsilon \|\xi\|`, where
+$`\langle P \xi\rangle \le \sqrt{2} \varepsilon \langle\xi\rangle`. -/
 theorem exists_norm_mixedDeriv_sub_conicLift_le (hm : 0 ≤ m) (p : Symbol n V W m)
     {K : Set (CoordinateSpace N)} (hK : IsCompact K) (α : List (Fin N)) :
     ∃ C, 0 ≤ C ∧ ∀ (χ : ConicCutoff) (φ : FrequencyCutoff (CoordinateSpace N)) {ε R : ℝ}
@@ -546,7 +576,8 @@ section Sobolev
 open MeasureTheory FourierTransform
 open scoped SchwartzMap
 
-/-- For `m ≥ 0` the slices `ξ ↦ p(P x, P ξ)` of the uncut lift are bounded by `C ⟨ξ⟩ ^ m`. -/
+/-- For $`m \ge 0` the slices $`\xi \mapsto p(P x, P \xi)` of the uncut lift are bounded by
+$`C \langle\xi\rangle^m`. -/
 theorem exists_norm_coefficient_comp_prodMap_le (hm : 0 ≤ m) (p : Symbol n V W m)
     (x : CoordinateSpace N) :
     ∃ C, 0 ≤ C ∧ ∀ ξ, ‖p.coefficient (P x, P ξ)‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by
@@ -560,19 +591,20 @@ theorem exists_norm_coefficient_comp_prodMap_le (hm : 0 ≤ m) (p : Symbol n V W
         exact one_add_norm_sq_rpow_le_mul_of_norm_le_mul hm (P.le_opNorm ξ)
     _ = D * (1 + ‖P‖ ^ 2) ^ (m / 2) * (1 + ‖ξ‖ ^ 2) ^ (m / 2) := by rw [mul_assoc]
 
-/-- **The Sobolev estimate of the cutoff error.** Let `p` be a symbol of order `m ≥ 0` on `ℝⁿ`,
-`P : ℝᴺ → ℝⁿ` linear and `ψ` a smooth compactly supported function on `ℝᴺ`. For every real `s`
-there is a constant `C` such that
+/-- *The Sobolev estimate of the cutoff error.* Let {lean}`p` be a symbol of order $`m \ge 0` on
+$`\mathbb{R}^n`, $`P : \mathbb{R}^N \to \mathbb{R}^n` linear and {lean}`ψ` a smooth compactly
+supported function on $`\mathbb{R}^N`. For every real {lean}`s` there is a constant $`C` such that
 
-`‖ψ (Op(p ∘ P) u - Op(c p) u)‖_{H^{s - m}} ≤ C ε ^ m ‖u‖_{H^s}`
+$`\|\psi (\operatorname{Op}(p \circ P) u - \operatorname{Op}(c p) u)\|_{H^{s - m}} \le C \varepsilon^m \|u\|_{H^s}`
 
-for every Schwartz function `u`, every conic cutoff `χ`, every frequency cutoff `φ`, and all
-`ε > 0` and `R ≥ max 1 ε⁻¹`, where `p ∘ P` is the uncut lift `(x, ξ) ↦ p(P x, P ξ)` and `c p` is
-the lift `TauCeti.Symbol.conicLift` cut off near the axis `P ξ = 0`. The Sobolev norms are the
-weighted `L²` norms of the Fourier transforms. So, after localization in the position, the
-quantizations of the cut-off and the uncut lift are `O(ε ^ m)` apart in the operator norm
-`H^s → H^{s - m}`. For `m > 0` the first converges to the second as `ε → 0`, at the rate `ε ^ m`;
-for `m = 1` and `s = 1` this is the bound `C ε` from `H¹` to `L²`. -/
+for every Schwartz function $`u`, every conic cutoff $`\chi`, every frequency cutoff $`\varphi`, and
+all $`\varepsilon > 0` and $`R \ge \max 1 \varepsilon^{-1}`, where $`p \circ P` is the uncut lift
+$`(x, \xi) \mapsto p(P x, P \xi)` and $`c p` is the lift {name}`TauCeti.Symbol.conicLift` cut off
+near the axis $`P \xi = 0`. The Sobolev norms are the weighted $`L^2` norms of the Fourier
+transforms. So, after localization in the position, the quantizations of the cut-off and the uncut
+lift are $`O(\varepsilon^m)` apart in the operator norm $`H^s \to H^{s - m}`. For $`m > 0` the first
+converges to the second as $`\varepsilon \to 0`, at the rate $`\varepsilon^m`; for $`m = 1` and
+$`s = 1` this is the bound $`C \varepsilon` from $`H^1` to $`L^2`. -/
 theorem exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le (hm : 0 ≤ m)
     (p : Symbol n V W m) {ψ : CoordinateSpace N → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (hψc : HasCompactSupport ψ) (s : ℝ) :
@@ -611,18 +643,18 @@ theorem exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le 
   simp_rw [hOp]
   exact hFS g (ε ^ m) hg (by positivity) (fun α x hx ξ ↦ hD α χ φ hε hR₁ hR x hx ξ) u
 
-/-- **The cutoff error with an input cutoff.** Under the hypotheses of
-`TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`, and for a
-second smooth compactly supported function `θ` on `ℝᴺ`, there is for every real `s` a constant
-`C` such that
+/-- *The cutoff error with an input cutoff.* Under the hypotheses of
+{name}`TauCeti.Symbol.exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_le`, and
+for a second smooth compactly supported function {lean}`θ` on $`\mathbb{R}^N`, there is for every
+real {lean}`s` a constant $`C` such that
 
-`‖ψ (Op(p ∘ P) (θ u) - Op(c p) (θ u))‖_{H^{s - m}} ≤ C ε ^ m ‖u‖_{H^s}`
+$`\|\psi (\operatorname{Op}(p \circ P) (\theta u) - \operatorname{Op}(c p) (\theta u))\|_{H^{s - m}} \le C \varepsilon^m \|u\|_{H^s}`
 
-for every Schwartz function `u`, every conic cutoff `χ`, every frequency cutoff `φ`, and all
-`ε > 0` and `R ≥ max 1 ε⁻¹`. Multiplication by the Schwartz function `θ` is bounded on `H^s`
-(`SchwartzMap.eLpNorm_rpow_smul_fourier_smulLeftCLM_le`), so the input cutoff costs only a
-constant. Cutting off the input as well as the output localizes both quantizations in the position,
-as in a chart. -/
+for every Schwartz function $`u`, every conic cutoff $`\chi`, every frequency cutoff $`\varphi`, and
+all $`\varepsilon > 0` and $`R \ge \max 1 \varepsilon^{-1}`. Multiplication by the Schwartz function
+{lean}`θ` is bounded on $`H^s` ({name}`SchwartzMap.eLpNorm_rpow_smul_fourier_smulLeftCLM_le`), so
+the input cutoff costs only a constant. Cutting off the input as well as the output localizes both
+quantizations in the position, as in a chart. -/
 theorem exists_eLpNorm_smul_fourier_smul_quantizeSchwartzValue_sub_conicLift_smulLeftCLM_le
     (hm : 0 ≤ m) (p : Symbol n V W m) {ψ θ : CoordinateSpace N → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hψc : HasCompactSupport ψ) (hθ : ContDiff ℝ ∞ θ)

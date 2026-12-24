@@ -14,68 +14,75 @@ import TauCeti.Analysis.Normed.Operator.CompactFamily
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Geometry.Manifold.Diffeomorph.InnerProductSpace
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Criteria for parameter-ellipticity and its invariance
 
-A symbol `p` of order `d` with values in the endomorphisms of `V` is parameter-elliptic on a set
-`R` of reciprocal spectral parameters `r = 1 / λ` (`TauCeti.Symbol.IsParameterElliptic`) if the
-values `1 - r p(x, ξ)` are invertible, with
-`‖(1 - r p(x, ξ))⁻¹‖ ≤ C (1 + ‖r‖ ⟨ξ⟩ ^ d)⁻¹` locally uniformly in the position. This is the
-hypothesis under which the normalized resolvent `(1 - r p)⁻¹` and the parametrices of `1 - r p`
-are weakly parameter-dependent symbols, and under which Seeley's Balakrishnan integral computes
-the symbols of negative powers. This file gives a criterion for matrix-valued symbols, and shows
-that parameter-ellipticity survives the operations by which a symbol of an operator on a manifold
-is read in charts and frames: changes of frame, changes of coordinates, and perturbations of lower
-order.
+A symbol $`p` of order $`d` with values in the endomorphisms of $`V` is parameter-elliptic on a set
+$`R` of reciprocal spectral parameters $`r = 1 / \lambda`
+({name}`TauCeti.Symbol.IsParameterElliptic`) if the values $`1 - r p(x, \xi)` are invertible, with
+$`\|(1 - r p(x, \xi))^{-1}\| \le C (1 + \|r\| \langle\xi\rangle^d)^{-1}` locally uniformly in the
+position. This is the hypothesis under which the normalized resolvent $`(1 - r p)^{-1}` and the
+parametrices of $`1 - r p` are weakly parameter-dependent symbols, and under which Seeley's
+Balakrishnan integral computes the symbols of negative powers. This file gives a criterion for
+matrix-valued symbols, and shows that parameter-ellipticity survives the operations by which a
+symbol of an operator on a manifold is read in charts and frames: changes of frame, changes of
+coordinates, and perturbations of lower order.
 
-* **Hermitian positive symbols** (`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint`). On a
-  complex Hilbert space, a symbol whose values are self-adjoint with
-  `c ⟨ξ⟩ ^ d ‖v‖² ≤ re ⟪p(x, ξ) v, v⟫` for some `c > 0` on each compact set of positions is
-  parameter-elliptic on every sector `Re r ≤ c' ‖r‖` with `c' < 1`. The values of `r p(x, ξ)` lie
-  in the ray `r [0, ∞)`, which the sector keeps away from `1`
-  (`IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le`). This extends the criterion for scalar
-  symbols `w(x, ξ) • id`, `TauCeti.Symbol.isParameterElliptic_of_coefficient_eq_smul`, to
-  Hermitian matrices, such as the principal symbols of positive elliptic operators between
+* *Hermitian positive symbols* ({forward}`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint`). On
+  a complex Hilbert space, a symbol whose values are self-adjoint with
+  $`c \langle\xi\rangle^d \|v\|^2 \le \operatorname{re} \langle p(x, \xi) v, v\rangle` for some
+  $`c > 0` on each compact set of positions is parameter-elliptic on every sector
+  $`\operatorname{Re} r \le c' \|r\|` with $`c' < 1`. The values of $`r p(x, \xi)` lie in the ray
+  $`r [0, \infty)`, which the sector keeps away from $`1`
+  ({name}`IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le`). This extends the criterion for scalar
+  symbols $`w(x, \xi) \cdot id`, {name}`TauCeti.Symbol.isParameterElliptic_of_coefficient_eq_smul`,
+  to Hermitian matrices, such as the principal symbols of positive elliptic operators between
   bundles read in orthonormal frames.
-* **Symbols positive for a varying Hermitian form**
-  (`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint_mul`). More generally it suffices that
-  the values be self-adjoint and positive for inner products `⟪G(x) v, w⟫` depending on the
-  position, with `G(x)` bounded and uniformly positive on compact sets: `G(x) p(x, ξ)` is
-  self-adjoint with `c ⟨ξ⟩ ^ d ‖v‖² ≤ re ⟪G(x) p(x, ξ) v, v⟫`. The normalized resolvent of
-  `p(x, ξ)` is then bounded for the norm of `⟪G(x) ·, ·⟫`, hence for the norm of `V` up to the
-  bounds on `G(x)` (`IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le_norm`). Read in an arbitrary
-  frame of a Hermitian bundle, the principal symbol of a positive elliptic operator is of this
-  form, with `G(x)` the Gram operator of the fibre metric in that frame.
-* **Changes of frame** (`TauCeti.Symbol.IsParameterElliptic.of_coefficient_eq_conj`). If
-  `p'(x, ξ) = e(x) p(x, ξ) e(x)⁻¹` for a continuous family of isomorphisms `e(x) : V ≃ W`, then
-  `p'` is parameter-elliptic on the same set: `1 - r p' = e (1 - r p) e⁻¹`, and `e(x)`, `e(x)⁻¹`
-  are bounded on compact sets.
-* **Changes of coordinates** (`TauCeti.Symbol.IsParameterElliptic.pullback`). The pullback
-  `a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)` along a diffeomorphism `κ` (`TauCeti.Symbol.pullback`) is
-  parameter-elliptic on the same set: over a compact set the cotangent map changes the Japanese
-  bracket `⟨ξ⟩ ^ d` by a bounded factor (`TauCeti.one_add_norm_sq_rpow_le_of_norm_le_mul`).
-* **Lower-order perturbations**
-  (`TauCeti.Symbol.IsParameterElliptic.exists_pos_add_inclusion`). If `q` has order `d' < d` and
-  vanishes outside a compact set of positions, then `p + q` is parameter-elliptic on `R` intersected
-  with a ball `‖r‖ < r₀`, that is for `‖λ‖ > 1 / r₀`. Write
-  `1 - r (p + q) = (1 - r p) - r q`. The relative size of the perturbation is at most
-  `C ‖r‖ ⟨ξ⟩ ^ d' / (1 + ‖r‖ ⟨ξ⟩ ^ d)`. At large frequencies this is at most `C ⟨ξ⟩ ^ (d' - d)`,
-  small since `d' < d`. On the remaining bounded set of frequencies it is at most a constant times
-  `‖r‖`. So for small `r` it is at most `1 / 2`
-  (`TauCeti.exists_pos_forall_mul_one_add_norm_sq_rpow_le_of_lt`), and the Neumann series inverts
-  `1 - r (p + q)` with twice the bound
-  (`ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt`). The
-  restriction to large `‖λ‖` cannot be removed: for `d > 0` the scalar symbol `p = ⟨ξ⟩ ^ d` is
-  parameter-elliptic on the negative real axis, while for `q(x, ξ) = -2 χ(x)` of order `0`, with a
-  cutoff `χ` equal to `1` at `0`, the value `1 - r (p + q)` vanishes at `x = 0`, `ξ = 0` and
-  `r = -1`.
+* *Symbols positive for a varying Hermitian form*
+  ({forward}`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint_mul`). More generally it suffices
+  that the values be self-adjoint and positive for inner products $`\langle G(x) v, w\rangle`
+  depending on the position, with $`G(x)` bounded and uniformly positive on compact sets:
+  $`G(x) p(x, \xi)` is self-adjoint with
+  $`c \langle\xi\rangle^d \|v\|^2 \le \operatorname{re} \langle G(x) p(x, \xi) v, v\rangle`. The
+  normalized resolvent of $`p(x, \xi)` is then bounded for the norm of
+  $`\langle G(x) \cdot, \cdot\rangle`, hence for the norm of $`V` up to the bounds on $`G(x)`
+  ({name}`IsSelfAdjoint.mul_norm_inverse_one_sub_smul_le_norm`). Read in an arbitrary frame of a
+  Hermitian bundle, the principal symbol of a positive elliptic operator is of this form, with
+  $`G(x)` the Gram operator of the fibre metric in that frame.
+* *Changes of frame* ({forward}`TauCeti.Symbol.IsParameterElliptic.of_coefficient_eq_conj`). If
+  $`p'(x, \xi) = e(x) p(x, \xi) e(x)^{-1}` for a continuous family of isomorphisms
+  $`e(x) : V \simeq W`, then $`p'` is parameter-elliptic on the same set:
+  $`1 - r p' = e (1 - r p) e^{-1}`, and $`e(x)`, $`e(x)^{-1}` are bounded on compact sets.
+* *Changes of coordinates* ({forward}`TauCeti.Symbol.IsParameterElliptic.pullback`). The pullback
+  $`a(\kappa(x), (D\kappa(x)^T)^{-1} \xi)` along a diffeomorphism $`\kappa`
+  ({name}`TauCeti.Symbol.pullback`) is parameter-elliptic on the same set: over a compact set the
+  cotangent map changes the Japanese bracket $`\langle\xi\rangle^d` by a bounded factor
+  ({name}`TauCeti.one_add_norm_sq_rpow_le_of_norm_le_mul`).
+* *Lower-order perturbations*
+  ({forward}`TauCeti.Symbol.IsParameterElliptic.exists_pos_add_inclusion`). If $`q` has order
+  $`d' < d` and vanishes outside a compact set of positions, then $`p + q` is parameter-elliptic on
+  $`R` intersected with a ball $`\|r\| < r_0`, that is for $`\|\lambda\| > 1 / r_0`. Write
+  $`1 - r (p + q) = (1 - r p) - r q`. The relative size of the perturbation is at most
+  $`C \|r\| \langle\xi\rangle^{d'} / (1 + \|r\| \langle\xi\rangle^d)`. At large frequencies this is
+  at most $`C \langle\xi\rangle^{d' - d}`, small since $`d' < d`. On the remaining bounded set of
+  frequencies it is at most a constant times $`\|r\|`. So for small $`r` it is at most $`1 / 2`
+  ({name}`TauCeti.exists_pos_forall_mul_one_add_norm_sq_rpow_le_of_lt`), and the Neumann series
+  inverts $`1 - r(p + q)` with twice the bound
+  ({name}`ContinuousLinearMap.IsInvertible.norm_inverse_le_of_mul_norm_sub_lt`). The restriction to
+  large $`\|\lambda\|` cannot be removed: for $`d > 0` the scalar symbol $`p = \langle\xi\rangle^d`
+  is parameter-elliptic on the negative real axis, while for $`q(x, \xi) = -2 \chi(x)` of order
+  $`0`, with a cutoff $`\chi` equal to $`1` at $`0`, the value $`1 - r(p + q)` vanishes at $`x = 0`,
+  $`\xi = 0` and $`r = -1`.
 
 ## References
 
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §9 (operators elliptic with parameter).
 -/
 
@@ -98,15 +105,16 @@ section Positive
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
 
-/-- **Symbols positive for a position-dependent Hermitian form are parameter-elliptic on
-sectors.** Let `G(x)` be self-adjoint operators on a complex Hilbert space `V`, bounded and
-uniformly positive on each compact set of positions: `‖G(x)‖ ≤ B` and `γ ‖v‖² ≤ re ⟪G(x) v, v⟫`
-with `γ > 0`, so that `⟪G(x) v, w⟫` are inner products on `V` equivalent to `⟪v, w⟫`. A symbol `p`
-of order `d` whose values are self-adjoint for these inner products, that is `G(x) p(x, ξ)`
-self-adjoint, and positive of size `⟨ξ⟩ ^ d` for them,
-`c ⟨ξ⟩ ^ d ‖v‖² ≤ re ⟪G(x) p(x, ξ) v, v⟫` with `c > 0` depending on a compact set containing the
-position, is parameter-elliptic on every set of reciprocal parameters in a sector
-`Re r ≤ c' ‖r‖` with `c' < 1`. -/
+/-- *Symbols positive for a position-dependent Hermitian form are parameter-elliptic on sectors.*
+Let $`G(x)` be self-adjoint operators on a complex Hilbert space {lean}`V`, bounded and uniformly
+positive on each compact set of positions: $`\|G(x)\| \le B` and
+$`\gamma \|v\|^2 \le \operatorname{re} \langle G(x) v, v\rangle` with $`\gamma > 0`, so that
+$`\langle G(x) v, w\rangle` are inner products on {lean}`V` equivalent to $`\langle v, w\rangle`. A
+symbol {lean}`p` of order {lean}`d` whose values are self-adjoint for these inner products, that is
+$`G(x) p(x, \xi)` self-adjoint, and positive of size $`\langle\xi\rangle^d` for them,
+$`c \langle\xi\rangle^d \|v\|^2 \le \operatorname{re} \langle G(x) p(x, \xi) v, v\rangle` with
+$`c > 0` depending on a compact set containing the position, is parameter-elliptic on every set of
+reciprocal parameters in a sector $`\operatorname{Re} r \le c' \|r\|` with $`c' < 1`. -/
 theorem isParameterElliptic_of_isSelfAdjoint_mul {p : Symbol n V V d}
     {G : CoordinateSpace n → V →L[ℂ] V} (hG : ∀ x, IsSelfAdjoint (G x))
     (hGK : ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ γ B, 0 < γ ∧ ∀ x ∈ K, ‖G x‖ ≤ B ∧
@@ -144,12 +152,13 @@ theorem isParameterElliptic_of_isSelfAdjoint_mul {p : Symbol n V V d}
     _ ≤ (κ * min γ c)⁻¹ * ‖G x‖ := by gcongr
     _ ≤ (κ * min γ c)⁻¹ * B := by gcongr
 
-/-- **Hermitian positive symbols are parameter-elliptic on sectors.** On a complex Hilbert space,
-a symbol `p` of order `d` whose values are self-adjoint and positive of size `⟨ξ⟩ ^ d`, that is
-`c ⟨ξ⟩ ^ d ‖v‖² ≤ re ⟪p(x, ξ) v, v⟫` with `c > 0` depending on a compact set containing the
-position, is parameter-elliptic on every set of reciprocal parameters in a sector
-`Re r ≤ c' ‖r‖` with `c' < 1`. This is the case `G = 1` of
-`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint_mul`. -/
+/-- *Hermitian positive symbols are parameter-elliptic on sectors.* On a complex Hilbert space, a
+symbol {lean}`p` of order {lean}`d` whose values are self-adjoint and positive of size
+$`\langle\xi\rangle^d`, that is
+$`c \langle\xi\rangle^d \|v\|^2 \le \operatorname{re} \langle p(x, \xi) v, v\rangle` with $`c > 0`
+depending on a compact set containing the position, is parameter-elliptic on every set of reciprocal
+parameters in a sector $`\operatorname{Re} r \le c' \|r\|` with $`c' < 1`. This is the case $`G = 1`
+of {name}`TauCeti.Symbol.isParameterElliptic_of_isSelfAdjoint_mul`. -/
 theorem isParameterElliptic_of_isSelfAdjoint {p : Symbol n V V d}
     (hsa : ∀ q, IsSelfAdjoint (p.coefficient q))
     (hpos : ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ c, 0 < c ∧ ∀ x ∈ K, ∀ ξ v,
@@ -170,10 +179,10 @@ section Invariance
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- **Parameter-ellipticity does not depend on the frame.** If `p'(x, ξ) = e(x) p(x, ξ) e(x)⁻¹`
-for a family of isomorphisms `e(x) : V ≃ W` such that `e(x)` and `e(x)⁻¹` depend continuously on
-the position, and `p` is parameter-elliptic on a set `R` of reciprocal parameters, then so is
-`p'`. -/
+/-- *Parameter-ellipticity does not depend on the frame.* If
+$`p'(x, \xi) = e(x) p(x, \xi) e(x)^{-1}` for a family of isomorphisms $`e(x) : V \simeq W` such that
+$`e(x)` and $`e(x)^{-1}` depend continuously on the position, and {lean}`p` is parameter-elliptic on
+a set {lean}`R` of reciprocal parameters, then so is {lean}`p'`. -/
 theorem IsParameterElliptic.of_coefficient_eq_conj {p : Symbol n V V d}
     (hp : p.IsParameterElliptic R) {p' : Symbol n W W d} {e : CoordinateSpace n → V ≃L[ℂ] W}
     (he : Continuous fun x ↦ (e x : V →L[ℂ] W))
@@ -214,9 +223,10 @@ theorem IsParameterElliptic.of_coefficient_eq_conj {p : Symbol n V V d}
         have hB0 : 0 ≤ B := (norm_nonneg _).trans hBx
         gcongr
 
-/-- **Parameter-ellipticity does not depend on the coordinates.** The pullback
-`a(κ x, (Dκ(x)ᵀ)⁻¹ ξ)` of a symbol parameter-elliptic on a set `R` of reciprocal parameters along a
-diffeomorphism `κ` of `ℝⁿ` is parameter-elliptic on `R`. -/
+/-- *Parameter-ellipticity does not depend on the coordinates.* The pullback
+$`a(\kappa(x), (D\kappa(x)^T)^{-1} \xi)` of a symbol parameter-elliptic on a set {lean}`R` of
+reciprocal parameters along a diffeomorphism {lean}`κ` of $`\mathbb{R}^n` is parameter-elliptic on
+{lean}`R`. -/
 theorem IsParameterElliptic.pullback {p : Symbol n V V d} (hp : p.IsParameterElliptic R)
     (κ : CoordinateSpace n ≃ₘ⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯
       CoordinateSpace n) :
@@ -262,11 +272,12 @@ section Perturbation
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V] {d' : ℝ}
 
-/-- **Parameter-ellipticity is stable under perturbations of lower order, for large spectral
-parameters.** If `p` of order `d` is parameter-elliptic on a set `R` of reciprocal parameters and
-`q` of order `d' < d` vanishes at the positions outside a compact set, then there is `r₀ > 0` such
-that `p + q` is parameter-elliptic on the reciprocal parameters `r ∈ R` with `‖r‖ < r₀`, that is
-for the spectral parameters `λ = 1 / r` with `‖λ‖ > 1 / r₀`. -/
+/-- *Parameter-ellipticity is stable under perturbations of lower order, for large spectral
+parameters.* If {lean}`p` of order {lean}`d` is parameter-elliptic on a set {lean}`R` of reciprocal
+parameters and {lean}`q` of order $`d' < d` vanishes at the positions outside a compact set, then
+there is $`r_0 > 0` such that $`p + q` is parameter-elliptic on the reciprocal parameters $`r \in R`
+with $`\|r\| < r_0`, that is for the spectral parameters $`\lambda = 1 / r` with
+$`\|\lambda\| > 1 / r_0`. -/
 theorem IsParameterElliptic.exists_pos_add_inclusion {p : Symbol n V V d}
     (hp : p.IsParameterElliptic R) {q : Symbol n V V d'} (hd : d' < d)
     (hq : q.HasCompactSpatialSupport) :

@@ -7,30 +7,33 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial and frequency derivatives of parameter-dependent symbols
 
-For a strongly parameter-dependent symbol `a((x, ξ), z)` of order `m`
-(`TauCeti.ParameterSymbol`), differentiating in a position direction `v` keeps the order `m`, while
-differentiating in a frequency direction `w` lowers the order to `m - 1`, since the anisotropic
-dilations (`TauCeti.parameterDilation`) fix the position directions and scale the frequency
-directions by the weight `1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)`.
+For a strongly parameter-dependent symbol $`a((x, \xi), z)` of order $`m`
+({name}`TauCeti.ParameterSymbol`), differentiating in a position direction $`v` keeps the order
+$`m`, while differentiating in a frequency direction $`w` lowers the order to $`m - 1`, since the
+anisotropic dilations ({name}`TauCeti.parameterDilation`) fix the position directions and scale the
+frequency directions by the weight $`1 + \|\xi\| + \|z\|^{1 / 2}`.
 
 ## Main results
 
-* `TauCeti.ParameterSymbol.spatialDeriv`: the derivative `∂_v a` in a position direction `v`, of
-  order `m`, agreeing with the partial derivative in the position
-  (`TauCeti.ParameterSymbol.coefficient_spatialDeriv`);
-* `TauCeti.ParameterSymbol.frequencyDeriv`: the derivative `∂_w a` in a frequency direction `w`, of
-  order `m - 1`, agreeing with the partial derivative in the frequency
-  (`TauCeti.ParameterSymbol.coefficient_frequencyDeriv`);
-* Linearity and compatibility with the order inclusions (`TauCeti.ParameterSymbol.inclusion`).
+* {forward}`TauCeti.ParameterSymbol.spatialDeriv`: the derivative $`\partial_v a` in a position
+  direction $`v`, of order $`m`, agreeing with the partial derivative in the position
+  ({forward}`TauCeti.ParameterSymbol.coefficient_spatialDeriv`);
+* {forward}`TauCeti.ParameterSymbol.frequencyDeriv`: the derivative $`\partial_w a` in a frequency
+  direction $`w`, of order $`m - 1`, agreeing with the partial derivative in the frequency
+  ({forward}`TauCeti.ParameterSymbol.coefficient_frequencyDeriv`);
+* Linearity and compatibility with the order inclusions ({name}`TauCeti.ParameterSymbol.inclusion`).
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
 -/
 
@@ -48,8 +51,8 @@ namespace ParameterSymbol
 variable {n : ℕ} {Λ : TopologicalSpace.Opens ℂ} {V W : Type*} [NormedAddCommGroup V]
   [NormedSpace ℂ V] [NormedAddCommGroup W] [NormedSpace ℂ W] {m m' : ℝ}
 
-/-- The derivative in a direction `e` that the dilations scale by `t ^ d` lowers the order by `d`:
-`d = 0` for a position direction, `d = 1` for a frequency direction. -/
+/-- The derivative in a direction {lean}`e` that the dilations scale by $`t^d` lowers the order by
+{lean}`d`: $`d = 0` for a position direction, $`d = 1` for a frequency direction. -/
 private theorem exists_bound_fderiv_apply {A : Type*} [NormedAddCommGroup A] [NormedSpace ℝ A]
     {f : (CoordinateSpace n × CoordinateSpace n) × ℂ → A}
     (hf : ContDiffOn ℝ ∞ f (univ ×ˢ (Λ : Set ℂ)))
@@ -104,8 +107,8 @@ private theorem exists_bound_fderiv_apply {A : Type*} [NormedAddCommGroup A] [No
     _ = ‖e‖ * C * (parameterWeight ξ z ^ m / parameterWeight ξ z ^ d) := by ring
 
 open scoped Classical in
-/-- The derivative of the coefficient in a direction `e` that the dilations scale by `t ^ d`, a
-parameter-dependent symbol of order `m - d`. -/
+/-- The derivative of the coefficient in a direction {lean}`e` that the dilations scale by $`t^d`, a
+parameter-dependent symbol of order $`m - d`. -/
 private def fderivApply (a : ParameterSymbol n Λ V W m)
     (e : (CoordinateSpace n × CoordinateSpace n) × ℂ) (d : ℕ)
     (he : ∀ t : ℝ, parameterDilation n t e = t ^ d • e) : ParameterSymbol n Λ V W (m - d) where
@@ -127,14 +130,14 @@ private def fderivApply (a : ParameterSymbol n Λ V W m)
     rw [parameterIteratedFDeriv_congr hcongr]
     exact h x hx ξ z hz
 
-/-- The derivative `∂_v a` of a parameter-dependent symbol in the position direction `v`. It has
-the same order `m`: the dilations do not scale the position directions. -/
+/-- The derivative $`\partial_v a` of a parameter-dependent symbol in the position direction
+{lean}`v`. It has the same order {lean}`m`: the dilations do not scale the position directions. -/
 def spatialDeriv (a : ParameterSymbol n Λ V W m) (v : CoordinateSpace n) :
     ParameterSymbol n Λ V W m :=
   inclusion (by simp) (a.fderivApply ((v, 0), 0) 0 fun t => by simp)
 
-/-- The derivative `∂_w a` of a parameter-dependent symbol in the frequency direction `w`. It has
-order `m - 1`: each frequency derivative gains one order. -/
+/-- The derivative $`\partial_w a` of a parameter-dependent symbol in the frequency direction
+{lean}`w`. It has order $`m - 1`: each frequency derivative gains one order. -/
 def frequencyDeriv (a : ParameterSymbol n Λ V W m) (w : CoordinateSpace n) :
     ParameterSymbol n Λ V W (m - 1) :=
   inclusion (by simp) (a.fderivApply ((0, w), 0) 1 fun t => by simp)
@@ -150,8 +153,9 @@ theorem coefficient_frequencyDeriv_eq_fderiv (a : ParameterSymbol n Λ V W m)
       fderiv ℝ a.coefficient ((x, ξ), z) ((0, w), 0) :=
   by simp [frequencyDeriv, fderivApply, hz]
 
-/-- At a spectral parameter in `Λ`, the derivative of the coefficient along a map `g` into the
-position-frequency space is the derivative of the coefficient in the direction `g'`. -/
+/-- At a spectral parameter in {lean}`Λ`, the derivative of the coefficient along a map {lean}`g`
+into the position-frequency space is the derivative of the coefficient in the direction {lean}`g'`.
+-/
 private theorem fderiv_coefficient_comp (a : ParameterSymbol n Λ V W m) {z : ℂ} (hz : z ∈ Λ)
     {g : CoordinateSpace n → CoordinateSpace n × CoordinateSpace n}
     {g' : CoordinateSpace n →L[ℝ] CoordinateSpace n × CoordinateSpace n} {y : CoordinateSpace n}

@@ -7,36 +7,43 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # High-frequency behaviour of symbols
 
-Testing a pseudodifferential operator on rapidly oscillating functions `exp(i t ⟪y, ξ⟫) φ(y)`
-with `t → ∞` probes its symbol at the rescaled frequencies `t ξ`. After normalizing by `t ^ (-m)`,
-only the part of order `m` of the symbol survives: lower-order remainders of an asymptotic
-expansion are discarded. This file collects the symbol estimates behind such limits.
+Testing a pseudodifferential operator on rapidly oscillating functions
+$`\exp(i t \langle y, \xi\rangle) \varphi(y)` with $`t \to \infty` probes its symbol at the rescaled
+frequencies $`t \xi`. After normalizing by $`t^{-m}`, only the part of order $`m` of the symbol
+survives: lower-order remainders of an asymptotic expansion are discarded. This file collects the
+symbol estimates behind such limits.
 
-* `TauCeti.Symbol.tendsto_rpow_neg_smul_coefficient_smul_zero`: a symbol of order `m'` is
-  negligible at high frequency against every order `m > m'`. At a nonzero frequency `ξ`,
-  `t ^ (-m) a(y, t ζ) → 0` as `t → ∞` and `(y, ζ) → (x, ξ)` jointly. Letting the frequency `ζ`
-  vary near `ξ` covers the shifted frequencies `t ξ + 2π η = t (ξ + t⁻¹ 2π η)` that appear in
-  wave-packet limits. With it, `TauCeti.ClassicalSymbol.tendsto_rpow_neg_smul_coefficient_smul`
+* {forward}`TauCeti.Symbol.tendsto_rpow_neg_smul_coefficient_smul_zero`: a symbol of order $`m'` is
+  negligible at high frequency against every order $`m > m'`. At a nonzero frequency $`\xi`,
+  $`t^{-m} a(y, t \zeta) \to 0` as $`t \to \infty` and $`(y, \zeta) \to (x, \xi)` jointly. Letting
+  the frequency $`\zeta` vary near $`\xi` covers the shifted frequencies
+  $`t \xi + 2\pi \eta = t (\xi + t^{-1} 2\pi \eta)` that appear in wave-packet limits. With it,
+  {name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic")}`TauCeti.ClassicalSymbol.tendsto_rpow_neg_smul_coefficient_smul`
   recovers the principal symbol of a classical symbol as a high-frequency limit.
-* `TauCeti.Symbol.exists_norm_rpow_neg_smul_coefficient_smul_add_le`: for a symbol of order `m`,
-  a nonzero frequency `ξ` and positions `y` in a compact set,
-  `t ^ (-m) ‖a(y, t ξ + ζ)‖ ≤ B ⟨ζ⟩ ^ |m|` uniformly in `t ≥ 1` and in the shift `ζ`. This
-  dominates the integrands of such limits.
+* {forward}`TauCeti.Symbol.exists_norm_rpow_neg_smul_coefficient_smul_add_le`: for a symbol of order
+  $`m`, a nonzero frequency $`\xi` and positions $`y` in a compact set,
+  $`t^{-m} \|a(y, t \xi + \zeta)\| \le B \langle\zeta\rangle^{|m|}` uniformly in $`t \ge 1` and in
+  the shift $`\zeta`. This dominates the integrands of such limits.
 
-Both proofs start from the symbol estimate `‖a(y, ζ)‖ ≤ C ⟨ζ⟩ ^ m` for `y` in a compact set. In
-the first, `y` ranges over a closed ball around `x`, `t ≥ 1` and `ζ` lies in the ball of radius
-`‖ξ‖ / 2` around `ξ`, so the rescaled frequencies `t ζ` lie in an annulus of radii comparable to
-`t`, where `⟨t ζ⟩ ^ m'` is at most a constant multiple of `t ^ m'`. In the second, Peetre's
-inequality bounds `⟨t ξ + ζ⟩ ^ m` by a multiple of `⟨t ξ⟩ ^ m ⟨ζ⟩ ^ |m|`, and `⟨t ξ⟩ ^ m` is at
-most a constant multiple of `t ^ m` for `t ≥ 1`.
+Both proofs start from the symbol estimate $`\|a(y, \zeta)\| \le C \langle\zeta\rangle^m` for $`y`
+in a compact set. In the first, $`y` ranges over a closed ball around $`x`, $`t \ge 1` and $`\zeta`
+lies in the ball of radius $`\|\xi\| / 2` around $`\xi`, so the rescaled frequencies $`t \zeta` lie
+in an annulus of radii comparable to $`t`, where $`\langle t \zeta\rangle^{m'}` is at most a
+constant multiple of $`t^{m'}`. In the second, Peetre's inequality bounds
+$`\langle t \xi + \zeta\rangle^m` by a multiple of
+$`\langle t \xi\rangle^m \langle\zeta\rangle^{|m|}`, and $`\langle t \xi\rangle^m` is at most a
+constant multiple of $`t^m` for $`t \ge 1`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -52,9 +59,9 @@ namespace Symbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m : ℝ}
 
-/-- **Lower-order symbols are negligible at high frequency.** For a symbol `a` of order `m'`, an
-order `m > m'` and a nonzero frequency `ξ`, `t ^ (-m) a(y, t ζ) → 0` as `t → ∞` and
-`(y, ζ) → (x, ξ)`. -/
+/-- *Lower-order symbols are negligible at high frequency.* For a symbol {lean}`a` of order
+{lean}`m'`, an order $`m > m'` and a nonzero frequency {lean}`ξ`, $`t^{-m} a(y, t \zeta) \to 0` as
+$`t \to \infty` and $`(y, \zeta) \to (x, \xi)`. -/
 theorem tendsto_rpow_neg_smul_coefficient_smul_zero {m' : ℝ} (a : Symbol n V W m')
     (hm : m' < m) {x ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     Tendsto (fun p : ℝ × (CoordinateSpace n × CoordinateSpace n) ↦
@@ -93,9 +100,9 @@ theorem tendsto_rpow_neg_smul_coefficient_smul_zero {m' : ℝ} (a : Symbol n V W
         rw [neg_sub, Real.rpow_sub ht0, Real.rpow_neg ht0.le]
         field_simp
 
-/-- **Uniform high-frequency bound.** For a symbol `a` of order `m`, a nonzero frequency `ξ` and
-positions `y` in a compact set, `t ^ (-m) ‖a(y, t ξ + ζ)‖` is at most a multiple of `⟨ζ⟩ ^ |m|`
-for all `t ≥ 1` and all shifts `ζ`. -/
+/-- *Uniform high-frequency bound.* For a symbol {lean}`a` of order {lean}`m`, a nonzero frequency
+{lean}`ξ` and positions $`y` in a compact set, $`t^{-m} \|a(y, t \xi + \zeta)\|` is at most a
+multiple of $`\langle\zeta\rangle^{|m|}` for all $`t \ge 1` and all shifts $`\zeta`. -/
 theorem exists_norm_rpow_neg_smul_coefficient_smul_add_le (a : Symbol n V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) :
     ∃ B, ∀ y ∈ K, ∀ t : ℝ, 1 ≤ t → ∀ ζ : CoordinateSpace n,

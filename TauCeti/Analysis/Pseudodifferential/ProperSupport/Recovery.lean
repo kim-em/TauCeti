@@ -8,40 +8,48 @@ module
 public import TauCeti.Analysis.Pseudodifferential.ProperSupport.Basic
 import TauCeti.Analysis.Distribution.SchwartzSpace.Cutoff
 import TauCeti.Analysis.Pseudodifferential.Recovery
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering the symbol of a properly supported operator from exponentials
 
 The full symbol of a left quantization is recovered by testing on exponentials:
-`a(x, ξ) = exp(-i ⟪x, ξ⟫) Op(a) (e_ξ) (x)` with `e_ξ(y) = exp(i ⟪y, ξ⟫)`. For the full quantization
-`e_ξ` is not an admissible input, so `TauCeti.Analysis.Pseudodifferential.Recovery` recovers
-`a(x, ξ)` as a limit over the cut-off exponentials `y ↦ exp(i ⟪y, ξ⟫) φ(ε y)`, `ε → 0`.
+$`a(x, \xi) = \exp(-i \langle x, \xi \rangle) \operatorname{Op}(a)(e_{\xi})(x)` with
+$`e_{\xi}(y) = \exp(i \langle y, \xi \rangle)`. For the full quantization $`e_{\xi}` is not an
+admissible input, so {module}`TauCeti.Analysis.Pseudodifferential.Recovery` recovers $`a(x, \xi)` as
+a limit over the cut-off exponentials
+$`y \mapsto \exp(i \langle y, \xi \rangle) \varphi(\varepsilon y)`, $`\varepsilon \to 0`.
 
 A properly supported operator only sees its input near the output point, so it acts on the
 exponential itself, and the formula holds exactly:
 
-* for the kernel cutoff `c` of a symbol `b` by a Schwartz `χ`, the operator with kernel
-  `χ(x - y) K_b(x, y)`, the identity `exp(-i ⟪x, ξ⟫) Op(c) u (x) = c(x, ξ) v` holds for every
-  Schwartz `u` equal to `e_ξ v` where `χ(x - ·) ≠ 0`
-  (`TauCeti.Symbol.exp_smul_quantizeSchwartzValue_kernelCutoff`); for compactly supported `χ`
-  such inputs `u` exist, and no further condition on `χ` is needed;
-* as a consequence, if the kernel of `Op(a)` is supported within distance `R` of the diagonal,
-  then `exp(-i ⟪x, ξ⟫) Op(a) u (x) = a(x, ξ) v` for every Schwartz `u` equal to `e_ξ v` on the ball
-  of radius `R` about `x` (`TauCeti.Symbol.HasNearDiagonalKernel.exp_smul_quantizeSchwartzValue`).
+* for the kernel cutoff $`c` of a symbol $`b` by a Schwartz $`\chi`, the operator with kernel
+  $`\chi(x - y) K_b(x, y)`, the identity
+  $`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(c) u (x) = c(x, \xi) v` holds for every
+  Schwartz $`u` equal to $`e_{\xi} v` where $`\chi(x - \cdot) \ne 0`
+  ({forward}`TauCeti.Symbol.exp_smul_quantizeSchwartzValue_kernelCutoff`); for compactly supported
+  $`\chi` such inputs $`u` exist, and no further condition on $`\chi` is needed;
+* as a consequence, if the kernel of $`\operatorname{Op}(a)` is supported within distance $`R` of
+  the diagonal, then $`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(a) u (x) = a(x, \xi) v` for
+  every Schwartz $`u` equal to $`e_{\xi} v` on the ball of radius $`R` about $`x`
+  ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.exp_smul_quantizeSchwartzValue`).
 
-The kernel cutoff is the **proper-support truncation** of `Op(b)`: for compactly supported `χ`
-equal to `1` near `0`, it is a properly supported operator differing from `Op(b)` by a smoothing
-operator. Testing the truncated operator on exponentials therefore does not return `b` itself, but
-`b` up to a smoothing symbol: there is a symbol `s` of order `-∞` (in the proof, `s = c - b`) with
-`exp(-i ⟪x, ξ⟫) Op(c) u (x) = b(x, ξ) v + s(x, ξ) v`
-(`TauCeti.Symbol.exists_isSmoothing_forall_exp_smul_quantizeSchwartzValue_kernelCutoff_eq`).
+The kernel cutoff is the *proper-support truncation* of $`\operatorname{Op}(b)`: for compactly
+supported $`\chi` equal to $`1` near $`0`, it is a properly supported operator differing from
+$`\operatorname{Op}(b)` by a smoothing operator. Testing the truncated operator on exponentials
+therefore does not return $`b` itself, but $`b` up to a smoothing symbol: there is a symbol $`s` of
+order $`-\infty` (in the proof, $`s = c - b`) with
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(c) u (x) = b(x, \xi) v + s(x, \xi) v`
+({forward}`TauCeti.Symbol.exists_isSmoothing_forall_exp_smul_quantizeSchwartzValue_kernelCutoff_eq`).
 
 ## References
 
-* R. Melrose, *Pseudodifferential operators on Euclidean space*, Chapter 2, MIT 18.199 (2008),
+* R. Melrose, _Pseudodifferential operators on Euclidean space_, Chapter 2, MIT 18.199 (2008),
   §2.8, (2.75)–(2.77): the full symbol is recovered from the operator by testing on
   exponentials.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I,
   (1.21)–(1.28): truncating the kernel near the diagonal changes the symbol by a smoothing one.
 -/
 
@@ -63,13 +71,14 @@ section KernelCutoff
 
 variable (χ : 𝓢(CoordinateSpace n, ℂ))
 
-/-- **Exact recovery of the symbol of a kernel cutoff.** Let `c` be the kernel cutoff of `b` by
-`χ`, the symbol whose quantization has the kernel `χ(x - y) K_b(x, y)`. If the Schwartz function
-`u` equals the exponential `y ↦ exp(i ⟪y, ξ⟫) v` wherever `χ(x - y) ≠ 0`, then
+/-- *Exact recovery of the symbol of a kernel cutoff.* Let $`c` be the kernel cutoff of {lean}`b` by
+{lean}`χ`, the symbol whose quantization has the kernel $`\chi(x - y) K_b(x, y)`. If the Schwartz
+function {lean}`u` equals the exponential $`y \mapsto \exp(i \langle y, \xi \rangle) v` wherever
+$`\chi(x - y) \ne 0`, then
 
-`exp(-i ⟪x, ξ⟫) Op(c) u (x) = c(x, ξ) v`.
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(c) u (x) = c(x, \xi) v`.
 
-Such inputs `u` exist when `χ` has compact support. -/
+Such inputs {lean}`u` exist when {lean}`χ` has compact support. -/
 theorem exp_smul_quantizeSchwartzValue_kernelCutoff (b : Symbol n V W m)
     {x ξ : CoordinateSpace n} {v : V} {u : 𝓢(CoordinateSpace n, V)}
     (hu : ∀ y, χ (x - y) ≠ 0 → u y = Complex.exp (⟪y, ξ⟫ * Complex.I) • v) :
@@ -97,17 +106,17 @@ theorem exp_smul_quantizeSchwartzValue_kernelCutoff (b : Symbol n V W m)
   simp only [one_smul, mul_one, fourier_kernelCutoffWeight_apply, map_smul, Circle.smul_def,
     smul_smul, ← mul_assoc, hphase, one_mul, smul_neg, sub_neg_eq_add]
 
-/-- **Recovery modulo smoothing for a kernel cutoff.** If `χ = 1` near `0`, testing the kernel
-cutoff `c` of `b` on exponentials recovers `b` up to a smoothing symbol: there is a smoothing
-symbol `s` such that, whenever the Schwartz function `u` equals `y ↦ exp(i ⟪y, ξ⟫) v` at the
-points `y` with `χ(x - y) ≠ 0`,
+/-- *Recovery modulo smoothing for a kernel cutoff.* If $`\chi = 1` near $`0`, testing the kernel
+cutoff $`c` of {lean}`b` on exponentials recovers {lean}`b` up to a smoothing symbol: there is a
+smoothing symbol $`s` such that, whenever the Schwartz function $`u` equals
+$`y \mapsto \exp(i \langle y, \xi \rangle) v` at the points $`y` with $`\chi(x - y) \ne 0`,
 
-`exp(-i ⟪x, ξ⟫) Op(c) u (x) = b(x, ξ) v + s(x, ξ) v`.
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(c) u (x) = b(x, \xi) v + s(x, \xi) v`.
 
-The same `s` serves for all `x`, `ξ`, `v` and `u`; the proof takes `s = c - b`. The statement has
-content when `χ` also has compact support, so that `c` is the proper-support truncation of `Op(b)`
-and such inputs `u` exist: if `{y | χ(x - y) ≠ 0}` is unbounded, a Schwartz `u` can only satisfy
-the hypothesis for `v = 0`. -/
+The same $`s` serves for all $`x`, $`\xi`, $`v` and $`u`; the proof takes $`s = c - b`. The
+statement has content when {lean}`χ` also has compact support, so that $`c` is the proper-support
+truncation of $`\operatorname{Op}(b)` and such inputs $`u` exist: if $`\{y \mid \chi(x - y) \ne 0\}`
+is unbounded, a Schwartz $`u` can only satisfy the hypothesis for $`v = 0`. -/
 theorem exists_isSmoothing_forall_exp_smul_quantizeSchwartzValue_kernelCutoff_eq
     (hχ : ⇑χ =ᶠ[𝓝 0] 1) (b : Symbol n V W m) :
     ∃ s : Symbol n V W m, s.IsSmoothing ∧
@@ -122,13 +131,16 @@ theorem exists_isSmoothing_forall_exp_smul_quantizeSchwartzValue_kernelCutoff_eq
 
 end KernelCutoff
 
-/-- **Exact recovery of the symbol of a properly supported operator.** If the kernel of `Op(a)` is
-supported within distance `R` of the diagonal and the Schwartz function `u` equals the exponential
-`y ↦ exp(i ⟪y, ξ⟫) v` on the ball of radius `R` about `x`, then
+/-- *Exact recovery of the symbol of a properly supported operator.* If the kernel of
+$`\operatorname{Op}(a)` is supported within distance {lean}`R` of the diagonal and the Schwartz
+function {lean}`u` equals the exponential $`y \mapsto \exp(i \langle y, \xi \rangle) v` on the ball
+of radius {lean}`R` about {lean}`x`, then
 
-`exp(-i ⟪x, ξ⟫) Op(a) u (x) = a(x, ξ) v`.
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(a) u (x) = a(x, \xi) v`.
 
-No limit over cut-off exponentials is needed: `Op(a) u (x)` only depends on `u` on that ball. -/
+No limit over cut-off exponentials is needed: $`\operatorname{Op}(a) u (x)` only depends on
+{lean}`u` on that ball.
+-/
 theorem HasNearDiagonalKernel.exp_smul_quantizeSchwartzValue {R : ℝ} {a : Symbol n V W m}
     (ha : a.HasNearDiagonalKernel R) {x ξ : CoordinateSpace n} {v : V}
     {u : 𝓢(CoordinateSpace n, V)}

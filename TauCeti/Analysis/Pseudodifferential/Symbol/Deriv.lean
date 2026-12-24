@@ -9,31 +9,38 @@ public import Mathlib.Analysis.Calculus.LineDeriv.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spatial and frequency derivatives of symbols
 
-This file develops differentiation of symbols in `TauCeti.Symbol n V W m` in the position variable
-`x` and the frequency variable `ξ`:
+This file develops differentiation of symbols in {name}`TauCeti.Symbol` with parameters $`n`, $`V`,
+$`W` and $`m` in the position variable $`x` and the frequency variable $`\xi`:
 
-* `TauCeti.Symbol.frequencyDeriv`: a frequency derivative `∂_{ξ_j}` lowers the order by one;
-* `TauCeti.Symbol.spatialDeriv`: a spatial derivative `∂_{x_j}` preserves the order; spatial and
-  frequency derivatives commute with each other (`TauCeti.Symbol.spatialDeriv_comm`,
-  `TauCeti.Symbol.frequencyDeriv_comm`, `TauCeti.Symbol.spatialDeriv_frequencyDeriv_comm`) and with
-  the order inclusions (`TauCeti.Symbol.frequencyDeriv_inclusion`,
-  `TauCeti.Symbol.spatialDeriv_inclusion`), and preserve uniform estimates and compact spatial
-  support;
-* `TauCeti.Symbol.frequencyLaplacian`: the frequency Laplacian `Δ_ξ = ∑ⱼ ∂²_{ξ_j}` lowers the
-  order by two, and `TauCeti.Symbol.frequencyLaplacianPow` iterates it, preserving local vanishing
-  in the frequency (`Filter.EventuallyEq.coefficient_frequencyLaplacianPow`);
-* `TauCeti.Symbol.exists_norm_coefficient_add_sub_le`: increments in frequency satisfy
-  `‖a(x, ξ + v) - a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ (m - 1) ⟨v⟩ ^ (|m - 1| + 1)` locally uniformly in `x`.
+* {forward}`TauCeti.Symbol.frequencyDeriv`: a frequency derivative $`\partial_{\xi_j}` lowers the
+  order by one;
+* {forward}`TauCeti.Symbol.spatialDeriv`: a spatial derivative $`\partial_{x_j}` preserves the
+  order; spatial and frequency derivatives commute with each other
+  ({forward}`TauCeti.Symbol.spatialDeriv_comm`, {forward}`TauCeti.Symbol.frequencyDeriv_comm`,
+  {forward}`TauCeti.Symbol.spatialDeriv_frequencyDeriv_comm`) and with the order inclusions
+  ({forward}`TauCeti.Symbol.frequencyDeriv_inclusion`,
+  {forward}`TauCeti.Symbol.spatialDeriv_inclusion`), and preserve uniform estimates and compact
+  spatial support;
+* {forward}`TauCeti.Symbol.frequencyLaplacian`: the frequency Laplacian
+  $`\Delta_\xi = \sum_j \partial^2_{\xi_j}` lowers the order by two, and
+  {forward}`TauCeti.Symbol.frequencyLaplacianPow` iterates it, preserving local vanishing in the
+  frequency ({forward}`Filter.EventuallyEq.coefficient_frequencyLaplacianPow`);
+* {forward}`TauCeti.Symbol.exists_norm_coefficient_add_sub_le`: increments in frequency satisfy
+  $`\|a(x, \xi + v) - a(x, \xi)\| \le C \langle\xi\rangle^{m - 1} \langle v\rangle^{|m - 1| + 1}`
+  locally uniformly in $`x`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.1.
 -/
 
 public section
@@ -55,7 +62,9 @@ theorem order_sub_one_sub_length (m : ℝ) (β : List (Fin n)) (j : Fin n) :
   simp only [List.length_append, List.length_singleton, Nat.cast_add, Nat.cast_one]
   ring
 
-/-- The frequency derivative `∂_{ξ_j} a` of a symbol of order `m`, a symbol of order `m - 1`. -/
+/-- The frequency derivative $`\partial_{\xi_j} a` of a symbol of order {lean}`m`, a symbol of order
+$`m - 1`.
+-/
 def frequencyDeriv (j : Fin n) : Symbol n V W m →ₗ[ℂ] Symbol n V W (m - 1) where
   toFun a :=
     { coefficient := fun p => coordinateDeriv [j] (fun η => a.coefficient (p.1, η)) p.2
@@ -81,8 +90,8 @@ theorem coefficient_frequencyDeriv (j : Fin n) (a : Symbol n V W m) (x ξ : Coor
     (frequencyDeriv j a).coefficient (x, ξ) =
       coordinateDeriv [j] (fun η => a.coefficient (x, η)) ξ := (rfl)
 
-/-- Along the `j`-th coordinate direction, the frequency slice `ξ ↦ a(x, ξ)` of a symbol has line
-derivative `∂_{ξ_j} a (x, ξ)`. -/
+/-- Along the {lean}`j`-th coordinate direction, the frequency slice $`\xi \mapsto a(x, \xi)` of a
+symbol has line derivative $`\partial_{\xi_j} a(x, \xi)`. -/
 theorem hasLineDerivAt_coefficient_single (a : Symbol n V W m) (j : Fin n)
     (x ξ : CoordinateSpace n) :
     HasLineDerivAt ℝ (fun η => a.coefficient (x, η)) ((frequencyDeriv j a).coefficient (x, ξ)) ξ
@@ -91,14 +100,16 @@ theorem hasLineDerivAt_coefficient_single (a : Symbol n V W m) (j : Fin n)
   exact ((a.contDiff_coefficient.comp (contDiff_prodMk_right x)).differentiable
     (by simp) ξ).hasFDerivAt.hasLineDerivAt _
 
-/-- The frequency derivative of the slice `ξ ↦ a(x, ξ)` of a symbol in the `j`-th coordinate
-direction is the coefficient of its frequency derivative `∂_{ξ_j} a`. -/
+/-- The frequency derivative of the slice $`\xi \mapsto a(x, \xi)` of a symbol in the {lean}`j`-th
+coordinate direction is the coefficient of its frequency derivative $`\partial_{\xi_j} a`. -/
 theorem fderiv_coefficient_slice_single (a : Symbol n V W m) (j : Fin n) (x ξ : CoordinateSpace n) :
     fderiv ℝ (fun η ↦ a.coefficient (x, η)) ξ (EuclideanSpace.single j 1) =
       (frequencyDeriv j a).coefficient (x, ξ) := by
   rw [coefficient_frequencyDeriv, coordinateDeriv_cons, coordinateDeriv_nil]
 
-/-- The mixed derivatives of `∂_{ξ_j} a` are those of `a` with one more frequency derivative. -/
+/-- The mixed derivatives of $`\partial_{\xi_j} a` are those of {lean}`a` with one more frequency
+derivative.
+-/
 @[simp]
 theorem mixedDeriv_frequencyDeriv (j : Fin n) (a : Symbol n V W m) (α β : List (Fin n))
     (x ξ : CoordinateSpace n) :
@@ -109,7 +120,8 @@ theorem mixedDeriv_frequencyDeriv (j : Fin n) (a : Symbol n V W m) (α β : List
     funext fun p => coefficient_frequencyDeriv j a p.1 p.2
   rw [h, mixedDeriv_coordinateDeriv_snd]
 
-/-- The spatial derivative `∂_{x_j} a` of a symbol of order `m`, again a symbol of order `m`. -/
+/-- The spatial derivative $`\partial_{x_j} a` of a symbol of order {lean}`m`, again a symbol of
+order {lean}`m`. -/
 def spatialDeriv (j : Fin n) : Symbol n V W m →ₗ[ℂ] Symbol n V W m where
   toFun a :=
     { coefficient := fun p => coordinateDeriv [j] (fun y => a.coefficient (y, p.2)) p.1
@@ -135,7 +147,9 @@ theorem coefficient_spatialDeriv (j : Fin n) (a : Symbol n V W m) (x ξ : Coordi
     (spatialDeriv j a).coefficient (x, ξ) =
       coordinateDeriv [j] (fun y => a.coefficient (y, ξ)) x := (rfl)
 
-/-- The mixed derivatives of `∂_{x_j} a` are those of `a` with one more position derivative. -/
+/-- The mixed derivatives of $`\partial_{x_j} a` are those of {lean}`a` with one more position
+derivative.
+-/
 @[simp]
 theorem mixedDeriv_spatialDeriv (j : Fin n) (a : Symbol n V W m) (α β : List (Fin n))
     (x ξ : CoordinateSpace n) :
@@ -169,14 +183,15 @@ theorem spatialDeriv_frequencyDeriv_comm (j l : Fin n) (a : Symbol n V W m) :
   ext ⟨x, ξ⟩ : 2
   exact (coordinateDeriv_coordinateDeriv_comm a.contDiff_coefficient [j] [l] x ξ).symm
 
-/-- The position derivative of a symbol in the `j`-th coordinate direction is the coefficient of
-its spatial derivative `∂_{x_j} a`. -/
+/-- The position derivative of a symbol in the {lean}`j`-th coordinate direction is the coefficient
+of its spatial derivative $`\partial_{x_j} a`. -/
 theorem fderiv_coefficient_single (a : Symbol n V W m) (j : Fin n) (x ξ : CoordinateSpace n) :
     fderiv ℝ (fun y ↦ a.coefficient (y, ξ)) x (EuclideanSpace.single j 1) =
       (spatialDeriv j a).coefficient (x, ξ) := by
   rw [coefficient_spatialDeriv, coordinateDeriv_cons, coordinateDeriv_nil]
 
-/-- The derivative of a symbol along `(u, v)`, expanded in `∂_{x_k} a` and `∂_{ξ_k} a`. -/
+/-- The derivative of a symbol along $`(u, v)`, expanded in $`\partial_{x_k} a` and
+$`\partial_{\xi_k} a`. -/
 theorem fderiv_coefficient_apply (a : Symbol n V W m) (q : CoordinateSpace n × CoordinateSpace n)
     (u v : CoordinateSpace n) :
     fderiv ℝ a.coefficient q (u, v) =
@@ -184,8 +199,8 @@ theorem fderiv_coefficient_apply (a : Symbol n V W m) (q : CoordinateSpace n × 
         ∑ k, v k • (frequencyDeriv k a).coefficient q :=
   fderiv_apply_eq_sum_coordinateDeriv (a.contDiff_coefficient.differentiable (by simp) q) (u, v)
 
-/-- The position derivative of a symbol of order `m` is bounded by `C ⟨ξ⟩ ^ m` locally uniformly in
-the position. -/
+/-- The position derivative of a symbol of order {lean}`m` is bounded by $`C \langle\xi\rangle^m`
+locally uniformly in the position. -/
 theorem exists_bound_fderiv_coefficient (a : Symbol n V W m) (K : Set (CoordinateSpace n))
     (hK : IsCompact K) :
     ∃ C, ∀ x ∈ K, ∀ ξ,
@@ -201,8 +216,9 @@ theorem exists_bound_fderiv_coefficient (a : Symbol n V W m) (K : Set (Coordinat
   gcongr
   exact Finset.single_le_sum (fun i _ ↦ hC0 i) (Finset.mem_univ j)
 
-/-- The symbol estimates of `a` bound the Fréchet derivatives in `ξ` of each position derivative
-`∂_x^α a(x, ξ)`: the `i`-th one is at most `G ⟨ξ⟩^(m - i)` for `x` in a compact set. -/
+/-- The symbol estimates of {lean}`a` bound the Fréchet derivatives in $`\xi` of each position
+derivative $`\partial_x^\alpha a(x, \xi)`: the {lean}`i`-th one is at most
+$`G \langle\xi\rangle^{m - i}` for $`x` in a compact set. -/
 theorem exists_norm_iteratedFDeriv_coordinateDeriv_le (a : Symbol n V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α : List (Fin n)) (i : ℕ) :
     ∃ G, 0 ≤ G ∧ ∀ x ∈ K, ∀ ξ,
@@ -219,11 +235,12 @@ theorem exists_norm_iteratedFDeriv_coordinateDeriv_le (a : Symbol n V W m)
   have h := hA (List.ofFn w) x hx ξ
   rwa [List.length_ofFn, mixedDeriv_eq_coordinateDeriv_snd a.contDiff_coefficient] at h
 
-/-- **Increments of a symbol in the frequency.** For a symbol `a` of order `m`,
-`‖a(x, ξ + v) - a(x, ξ)‖ ≤ C ⟨ξ⟩ ^ (m - 1) ⟨v⟩ ^ (|m - 1| + 1)` uniformly for positions in a
-compact set: by the mean value theorem and Peetre's inequality, the frequency derivative of `a`,
-of order `m - 1`, is at most `C ⟨ξ⟩ ^ (m - 1) ⟨v⟩ ^ |m - 1|` on the segment from `ξ` to
-`ξ + v`. -/
+/-- *Increments of a symbol in the frequency.* For a symbol {lean}`a` of order {lean}`m`,
+$`\|a(x, \xi + v) - a(x, \xi)\| \le C \langle\xi\rangle^{m - 1} \langle v\rangle^{|m - 1| + 1}`
+uniformly for positions in a compact set: by the mean value theorem and Peetre's inequality, the
+frequency derivative of {lean}`a`, of order $`m - 1`, is at most
+$`C \langle\xi\rangle^{m - 1} \langle v\rangle^{|m - 1|}` on the segment from $`\xi` to $`\xi + v`.
+-/
 theorem exists_norm_coefficient_add_sub_le (a : Symbol n V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) :
     ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ v, ‖a.coefficient (x, ξ + v) - a.coefficient (x, ξ)‖ ≤
@@ -293,8 +310,8 @@ theorem IsUniform.spatialDeriv {a : Symbol n V W m} (ha : a.IsUniform) (j : Fin 
   rw [mixedDeriv_spatialDeriv]
   exact hCa x ξ
 
-/-- The frequency Laplacian `Δ_ξ a = ∑ⱼ ∂²_{ξ_j} a` of a symbol of order `m`, a symbol of order
-`m - 2`. -/
+/-- The frequency Laplacian $`\Delta_\xi a = \sum_j \partial^2_{\xi_j} a` of a symbol of order
+{lean}`m`, a symbol of order $`m - 2`. -/
 def frequencyLaplacian : Symbol n V W m →ₗ[ℂ] Symbol n V W (m - 2) :=
   ∑ j, inclusion (by linarith) ∘ₗ frequencyDeriv j ∘ₗ frequencyDeriv (m := m) j
 
@@ -305,13 +322,15 @@ theorem coefficient_frequencyLaplacian (a : Symbol n V W m) (x ξ : CoordinateSp
         (fun η => coordinateDeriv [j] (fun ζ => a.coefficient (x, ζ)) η) ξ := by
   simp [frequencyLaplacian]
 
-/-- The frequency Laplacian is the sum of the second frequency derivatives `∂²_{ξ_j} a`. -/
+/-- The frequency Laplacian is the sum of the second frequency derivatives $`\partial^2_{\xi_j} a`.
+-/
 theorem frequencyLaplacian_eq_sum (a : Symbol n V W m) :
     frequencyLaplacian a =
       ∑ j, inclusion (by linarith) (frequencyDeriv j (frequencyDeriv (m := m) j a)) := by
   simp [frequencyLaplacian]
 
-/-- Mixed derivatives of `Δ_ξ a` are sums of those of `a` with two more frequency derivatives. -/
+/-- Mixed derivatives of $`\Delta_{\xi} a` are sums of those of {lean}`a` with two more frequency
+derivatives. -/
 @[simp]
 theorem mixedDeriv_frequencyLaplacian (a : Symbol n V W m) (α β : List (Fin n))
     (x ξ : CoordinateSpace n) :
@@ -320,8 +339,8 @@ theorem mixedDeriv_frequencyLaplacian (a : Symbol n V W m) (α β : List (Fin n)
   simp [frequencyLaplacian_eq_sum, coefficient_sum, coefficient_inclusion,
     mixedDeriv_sum fun _ _ => Symbol.contDiff_coefficient _]
 
-/-- The iterated frequency Laplacian `Δ_ξ^N a` of a symbol of order `m`, a symbol of order
-`m - 2N`. -/
+/-- The iterated frequency Laplacian $`\Delta_{\xi}^N a` of a symbol of order {lean}`m`, a symbol of
+order $`m - 2N`. -/
 def frequencyLaplacianPow : (N : ℕ) → {m : ℝ} → Symbol n V W m →ₗ[ℂ] Symbol n V W (m - 2 * N)
   | 0, _ => inclusion (by simp)
   | N + 1, _ => inclusion (by push_cast; linarith) ∘ₗ frequencyLaplacianPow N ∘ₗ frequencyLaplacian
@@ -345,8 +364,9 @@ theorem coefficient_frequencyLaplacianPow_succ' (N : ℕ) (a : Symbol n V W m) :
     rw [coefficient_frequencyLaplacianPow_succ, ih, coefficient_frequencyLaplacian,
       coefficient_frequencyLaplacian, coefficient_frequencyLaplacianPow_succ]
 
-/-- **Locality of the frequency Laplacian.** If at a position `x` the coefficients of `a` and `b`
-agree for frequencies near `ξ`, then so do the coefficients of `Δ_ξ^N a` and `Δ_ξ^N b`. -/
+/-- *Locality of the frequency Laplacian.* If at a position {lean}`x` the coefficients of {lean}`a`
+and {lean}`b` agree for frequencies near {lean}`ξ`, then so do the coefficients of
+$`\Delta_{\xi}^N a` and $`\Delta_{\xi}^N b`. -/
 theorem _root_.Filter.EventuallyEq.coefficient_frequencyLaplacianPow {m' : ℝ} {a : Symbol n V W m}
     {b : Symbol n V W m'} {x ξ : CoordinateSpace n}
     (h : (fun η => a.coefficient (x, η)) =ᶠ[nhds ξ] fun η => b.coefficient (x, η)) (N : ℕ) :
@@ -359,7 +379,8 @@ theorem _root_.Filter.EventuallyEq.coefficient_frequencyLaplacianPow {m' : ℝ} 
       with η hη
     simp [coefficient_frequencyLaplacianPow_succ', hη]
 
-/-- If `a` vanishes at `x` for all frequencies in an open set `U`, then so does `Δ_ξ^N a`. -/
+/-- If {lean}`a` vanishes at {lean}`x` for all frequencies in an open set {lean}`U`, then so does
+$`\Delta_{\xi}^N a`. -/
 theorem coefficient_frequencyLaplacianPow_eq_zero_of_isOpen (a : Symbol n V W m)
     {U : Set (CoordinateSpace n)} (hU : IsOpen U) (x : CoordinateSpace n)
     (ha : ∀ ξ ∈ U, a.coefficient (x, ξ) = 0) (N : ℕ) {ξ : CoordinateSpace n} (hξ : ξ ∈ U) :
@@ -367,16 +388,16 @@ theorem coefficient_frequencyLaplacianPow_eq_zero_of_isOpen (a : Symbol n V W m)
   simpa using (Filter.EventuallyEq.coefficient_frequencyLaplacianPow (b := (0 : Symbol n V W m))
     (Filter.eventually_of_mem (hU.mem_nhds hξ) fun η hη => by simpa using ha η hη) N).eq_of_nhds
 
-/-- If a symbol vanishes for all frequencies at the position `x`, so does each of its frequency
-derivatives. -/
+/-- If a symbol vanishes for all frequencies at the position {lean}`x`, so does each of its
+frequency derivatives. -/
 theorem coefficient_frequencyDeriv_eq_zero {a : Symbol n V W m} {x : CoordinateSpace n}
     (ha : ∀ ξ, a.coefficient (x, ξ) = 0) (j : Fin n) (ξ : CoordinateSpace n) :
     (frequencyDeriv j a).coefficient (x, ξ) = 0 := by
   rw [coefficient_frequencyDeriv, show (fun η => a.coefficient (x, η)) = 0 from funext ha,
     coordinateDeriv_zero, Pi.zero_apply]
 
-/-- If a symbol vanishes at all positions outside a closed set `K`, so does each of its position
-derivatives. -/
+/-- If a symbol vanishes at all positions outside a closed set {lean}`K`, so does each of its
+position derivatives. -/
 theorem coefficient_spatialDeriv_eq_zero {a : Symbol n V W m} {K : Set (CoordinateSpace n)}
     (hK : IsClosed K) (ha : ∀ x ∉ K, ∀ ξ, a.coefficient (x, ξ) = 0) (j : Fin n)
     {x : CoordinateSpace n} (hx : x ∉ K) (ξ : CoordinateSpace n) :

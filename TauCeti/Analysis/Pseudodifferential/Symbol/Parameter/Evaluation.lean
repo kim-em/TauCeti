@@ -8,57 +8,63 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Basic
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Topology
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter-dependent symbols at a fixed spectral parameter
 
-A strongly parameter-dependent symbol `a((x, ξ), z)` of order `m` (`TauCeti.ParameterSymbol`)
-is, at each fixed spectral parameter `z`, an ordinary symbol `x, ξ ↦ a((x, ξ), z)` of order `m`
-(`TauCeti.ParameterSymbol.toSymbol`). This is how the parameter-dependent calculus is quantized:
-`Op(a(z))` is the quantization of this ordinary symbol.
+A strongly parameter-dependent symbol $`a((x, \xi), z)` of order $`m`
+({name}`TauCeti.ParameterSymbol`) is, at each fixed spectral parameter $`z`, an ordinary symbol
+$`x, \xi \mapsto a((x, \xi), z)` of order $`m` ({forward}`TauCeti.ParameterSymbol.toSymbol`). This
+is how the parameter-dependent calculus is quantized: $`\operatorname{Op}(a(z))` is the quantization
+of this ordinary symbol.
 
-The point of the parameter-dependent class is the dependence of these symbols on `z`. On each
-compact set of positions, every spatial and frequency derivative of `a` is bounded by
-`C (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (m - |β|)`, with `C` depending on the compact set, uniformly in
-`z ∈ Λ` (`TauCeti.ParameterSymbol.exists_norm_mixedDeriv_coefficient_le`), and the weight is at
-least both `⟨ξ⟩ = (1 + ‖ξ‖²) ^ (1 / 2)` and `1 + ‖z‖ ^ (1 / 2)`. So for `m ≤ m' ≤ 0` a symbol of
-order `m` trades `m' - m` frequency orders for decay in the spectral parameter: as a symbol of
-order `m'`, `a(z)` has seminorms
+The point of the parameter-dependent class is the dependence of these symbols on $`z`. On each
+compact set of positions, every spatial and frequency derivative of $`a` is bounded by
+$`C (1 + \|\xi\| + \|z\|^{1 / 2})^{m - |\beta|}`, with $`C` depending on the compact set, uniformly
+in $`z \in \Lambda` ({forward}`TauCeti.ParameterSymbol.exists_norm_mixedDeriv_coefficient_le`), and
+the weight is at least both $`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}` and $`1 + \|z\|^{1 / 2}`.
+So for $`m \le m' \le 0` a symbol of order $`m` trades $`m' - m` frequency orders for decay in the
+spectral parameter: as a symbol of order $`m'`, $`a(z)` has seminorms
 
-`p_{K,α,β}(a(z)) ≤ C (1 + ‖z‖ ^ (1 / 2)) ^ (m - m')`
+$`p_{K,\alpha,\beta}(a(z)) \le C (1 + \|z\|^{1 / 2})^{m - m'}`
 
-uniformly on `Λ` (`TauCeti.ParameterSymbol.exists_seminorm_inclusion_toSymbol_le`). For instance
-the seminorms of order `0` of a remainder of order `-N` in a resolvent parametrix decay like
-`‖z‖ ^ (-N / 2)`. The corresponding bound of the operators on Sobolev spaces, for symbols vanishing
-outside a fixed compact set of positions, is
-`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_inclusion_toSymbol_le`. At fixed `z` the
-frequency estimates of order `m` hold with a constant that depends on `z`, since then the weight is
-at most a multiple of `⟨ξ⟩`.
+uniformly on $`\Lambda` ({forward}`TauCeti.ParameterSymbol.exists_seminorm_inclusion_toSymbol_le`).
+For instance the seminorms of order $`0` of a remainder of order $`-N` in a resolvent parametrix
+decay like $`\|z\|^{-N / 2}`. The corresponding bound of the operators on Sobolev spaces, for
+symbols vanishing outside a fixed compact set of positions, is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.Parameter.Sobolev")}`TauCeti.ParameterSymbol.exists_norm_quantizeSobolev_inclusion_toSymbol_le`.
+At fixed $`z` the frequency estimates of order $`m` hold with a constant that depends on $`z`, since
+then the weight is at most a multiple of $`\langle\xi\rangle`.
 
-The symbols `a(z)` depend continuously on `z ∈ Λ` as soon as they are viewed in a class of strictly
-larger order `m' > m` (`TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol`): at high
-frequencies the difference `a(z) - a(z₀)` is small relative to `⟨ξ⟩ ^ m'` because it has order `m`,
-uniformly for `z` near `z₀`, and at bounded frequencies the coefficient is uniformly continuous.
-Combined with the continuity of quantization in the symbol, this makes `z ↦ Op(a(z))` continuous in
-operator norm, as needed to integrate the operators along a contour.
+The symbols $`a(z)` depend continuously on $`z \in \Lambda` as soon as they are viewed in a class of
+strictly larger order $`m' > m`
+({forward}`TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol`): at high frequencies the
+difference $`a(z) - a(z_0)` is small relative to $`\langle\xi\rangle^{m'}` because it has order
+$`m`, uniformly for $`z` near $`z_0`, and at bounded frequencies the coefficient is uniformly
+continuous. Combined with the continuity of quantization in the symbol, this makes
+$`z \mapsto \operatorname{Op}(a(z))` continuous in operator norm, as needed to integrate the
+operators along a contour.
 
 ## Main declarations
 
-* `TauCeti.ParameterSymbol.exists_norm_mixedDeriv_coefficient_le`: the estimates of the mixed
-  derivatives `∂ₓ^α ∂_ξ^β a((x, ξ), z)` at a fixed spectral parameter on a compact set of
-  positions, uniformly on `Λ`.
-* `TauCeti.ParameterSymbol.toSymbol`: the ordinary symbol of order `m` at a spectral parameter;
-  it is linear in the symbol and commutes with the order inclusions and the composition.
-* `TauCeti.ParameterSymbol.exists_seminorm_inclusion_toSymbol_le`: the decay of its seminorms of
-  order `m' ∈ [m, 0]` in the spectral parameter.
-* `TauCeti.ParameterSymbol.bddAbove_seminorm_inclusion_toSymbol`: hence their uniform
-  boundedness on `Λ`.
-* `TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol`: its continuity in the spectral
-  parameter, in the topology of the symbols of any order `m' > m`.
+* {forward}`TauCeti.ParameterSymbol.exists_norm_mixedDeriv_coefficient_le`: the estimates of the
+  mixed derivatives $`\partial_x^\alpha \partial_\xi^\beta a((x, \xi), z)` at a fixed spectral
+  parameter on a compact set of positions, uniformly on $`\Lambda`.
+* {forward}`TauCeti.ParameterSymbol.toSymbol`: the ordinary symbol of order $`m` at a spectral
+  parameter; it is linear in the symbol and commutes with the order inclusions and the composition.
+* {forward}`TauCeti.ParameterSymbol.exists_seminorm_inclusion_toSymbol_le`: the decay of its
+  seminorms of order $`m' \in [m, 0]` in the spectral parameter.
+* {forward}`TauCeti.ParameterSymbol.bddAbove_seminorm_inclusion_toSymbol`: hence their uniform
+  boundedness on $`\Lambda`.
+* {forward}`TauCeti.ParameterSymbol.continuousOn_inclusion_toSymbol`: its continuity in the spectral
+  parameter, in the topology of the symbols of any order $`m' > m`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, Chapter II, §9.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, Chapter II, §9.
 -/
 
 public section
@@ -79,7 +85,7 @@ variable {Λ : TopologicalSpace.Opens ℂ} {V W U : Type*} [NormedAddCommGroup V
 
 /-! ### Slices at a fixed spectral parameter -/
 
-/-- At a spectral parameter outside `Λ` the coefficient vanishes in the position and the
+/-- At a spectral parameter outside {lean}`Λ` the coefficient vanishes in the position and the
 frequency. -/
 theorem coefficient_slice_of_notMem (a : ParameterSymbol n Λ V W m) {z : ℂ} (hz : z ∉ Λ) :
     (fun q : CoordinateSpace n × CoordinateSpace n => a.coefficient (q, z)) = 0 :=
@@ -94,9 +100,9 @@ theorem contDiff_coefficient_slice (a : ParameterSymbol n Λ V W m) (z : ℂ) :
   · rw [a.coefficient_slice_of_notMem hz]
     exact contDiff_const
 
-/-- In terms of the dilated derivatives defining the class, a mixed derivative `∂ₓ^α ∂_ξ^β` of
-the coefficient takes `|β|` frequency directions, each the image under the dilation by the weight
-`t` of a vector of norm `t⁻¹`. -/
+/-- In terms of the dilated derivatives defining the class, a mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta` of the coefficient takes $`|\beta|` frequency directions,
+each the image under the dilation by the weight $`t` of a vector of norm $`t^{-1}`. -/
 private theorem norm_mixedDeriv_coefficient_le_aux (a : ParameterSymbol n Λ V W m)
     (α β : List (Fin n)) {x ξ : CoordinateSpace n} {z : ℂ} (hz : z ∈ Λ) :
     ‖mixedDeriv α β (fun q => a.coefficient (q, z)) x ξ‖ ≤
@@ -126,10 +132,10 @@ private theorem norm_mixedDeriv_coefficient_le_aux (a : ParameterSymbol n Λ V W
   -- A spatial direction has norm `1`, a rescaled frequency direction norm `t⁻¹`.
   simp [d, Fin.prod_univ_add, Prod.norm_def, norm_smul, abs_of_pos ht, ht.le]
 
-/-- **Estimates at a fixed spectral parameter.** On a compact set of positions, the mixed
-derivatives of a parameter-dependent symbol of order `m` in the position and the frequency satisfy
-`‖∂ₓ^α ∂_ξ^β a((x, ξ), z)‖ ≤ C (1 + ‖ξ‖ + ‖z‖ ^ (1 / 2)) ^ (m - |β|)`, uniformly in the spectral
-parameter `z ∈ Λ`. -/
+/-- *Estimates at a fixed spectral parameter.* On a compact set of positions, the mixed derivatives
+of a parameter-dependent symbol of order {lean}`m` in the position and the frequency satisfy
+$`\|\partial_x^\alpha \partial_\xi^\beta a((x, \xi), z)\| \le C (1 + \|\xi\| + \|z\|^{1 / 2})^{m - |\beta|}`,
+uniformly in the spectral parameter $`z \in \Lambda`. -/
 theorem exists_norm_mixedDeriv_coefficient_le (a : ParameterSymbol n Λ V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ, ∀ z ∈ Λ,
@@ -143,10 +149,11 @@ theorem exists_norm_mixedDeriv_coefficient_le (a : ParameterSymbol n Λ V W m)
     _ = C * parameterWeight ξ z ^ (m - β.length) := by
         rw [Real.rpow_sub ht, Real.rpow_natCast, inv_pow, div_eq_mul_inv, mul_assoc]
 
-/-- **The symbol at a spectral parameter.** At a fixed spectral parameter `z`, a
-parameter-dependent symbol of order `m` is the ordinary symbol `(x, ξ) ↦ a((x, ξ), z)` of order
-`m`, its quantization being the operator `Op(a(z))` of the family. The constants of its estimates
-depend on `z`; for `z ∉ Λ` it is `0`. -/
+/-- *The symbol at a spectral parameter.* At a fixed spectral parameter {lean}`z`, a
+parameter-dependent symbol of order {lean}`m` is the ordinary symbol
+$`(x, \xi) \mapsto a((x, \xi), z)` of order {lean}`m`, its quantization being the operator
+$`\operatorname{Op}(a(z))` of the family. The constants of its estimates depend on {lean}`z`; for
+$`z \notin \Lambda` it is $`0`. -/
 def toSymbol (a : ParameterSymbol n Λ V W m) (z : ℂ) : Symbol n V W m where
   coefficient q := a.coefficient (q, z)
   contDiff_coefficient := a.contDiff_coefficient_slice z
@@ -166,7 +173,7 @@ theorem coefficient_toSymbol (a : ParameterSymbol n Λ V W m) (z : ℂ)
     (a.toSymbol z).coefficient q = a.coefficient (q, z) :=
   (rfl)
 
-/-- Outside `Λ` the symbol at a spectral parameter is `0`. -/
+/-- Outside {lean}`Λ` the symbol at a spectral parameter is $`0`. -/
 theorem toSymbol_of_notMem (a : ParameterSymbol n Λ V W m) {z : ℂ} (hz : z ∉ Λ) :
     a.toSymbol z = 0 :=
   Symbol.ext (a.coefficient_slice_of_notMem hz)
@@ -221,8 +228,8 @@ theorem toSymbol_comp (b : ParameterSymbol n Λ W U m') (a : ParameterSymbol n �
     (b.comp a).toSymbol z = (b.toSymbol z).comp (a.toSymbol z) :=
   Symbol.ext <| funext fun q => by simp
 
-/-- At a spectral parameter in `Λ`, the symbol of a function of the position is the ordinary symbol
-of that function. -/
+/-- At a spectral parameter in {lean}`Λ`, the symbol of a function of the position is the ordinary
+symbol of that function. -/
 @[simp]
 theorem toSymbol_ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContDiff ℝ ∞ f) {z : ℂ}
     (hz : z ∈ Λ) :
@@ -231,17 +238,19 @@ theorem toSymbol_ofSpatial (f : CoordinateSpace n → V →L[ℂ] W) (hf : ContD
     rw [coefficient_toSymbol, ← q.eta, coefficient_ofSpatial f hf _ _ hz,
       Symbol.coefficient_ofSpatial]
 
-/-- If a parameter-dependent symbol vanishes, at a spectral parameter `z`, at the positions outside
-a compact set `K` for every frequency, then its symbol at `z` has compact spatial support. -/
+/-- If a parameter-dependent symbol vanishes, at a spectral parameter {lean}`z`, at the positions
+outside a compact set {lean}`K` for every frequency, then its symbol at {lean}`z` has compact
+spatial support. -/
 theorem hasCompactSpatialSupport_toSymbol (a : ParameterSymbol n Λ V W m) (z : ℂ)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     (ha : ∀ x ∉ K, ∀ ξ, a.coefficient ((x, ξ), z) = 0) :
     (a.toSymbol z).HasCompactSpatialSupport :=
   Symbol.hasCompactSpatialSupport_iff.2 ⟨K, hK, ha⟩
 
-/-- **Decay in the spectral parameter.** For orders `m ≤ m' ≤ 0`, a parameter-dependent symbol of
-order `m`, viewed at each spectral parameter as an ordinary symbol of order `m'`, has seminorms
-`p_{K,α,β}(a(z)) ≤ C (1 + ‖z‖ ^ (1 / 2)) ^ (m - m')`, uniformly in `z ∈ Λ`. -/
+/-- *Decay in the spectral parameter.* For orders $`m \le m' \le 0`, a parameter-dependent symbol of
+order {lean}`m`, viewed at each spectral parameter as an ordinary symbol of order {lean}`m'`, has
+seminorms $`p_{K,\alpha,\beta}(a(z)) \le C (1 + \|z\|^{1 / 2})^{m - m'}`, uniformly in
+$`z \in \Lambda`. -/
 theorem exists_seminorm_inclusion_toSymbol_le (a : ParameterSymbol n Λ V W m) (h : m ≤ m')
     (h' : m' ≤ 0) (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ z ∈ Λ,
@@ -263,8 +272,8 @@ theorem exists_seminorm_inclusion_toSymbol_le (a : ParameterSymbol n Λ V W m) (
             (by positivity)) hC
     _ = _ := by ring
 
-/-- For orders `m ≤ m' ≤ 0`, the seminorms of order `m'` of the symbols of a parameter-dependent
-symbol of order `m` are bounded uniformly on `Λ`. -/
+/-- For orders $`m \le m' \le 0`, the seminorms of order {lean}`m'` of the symbols of a
+parameter-dependent symbol of order {lean}`m` are bounded uniformly on {lean}`Λ`. -/
 theorem bddAbove_seminorm_inclusion_toSymbol (a : ParameterSymbol n Λ V W m) (h : m ≤ m')
     (h' : m' ≤ 0) (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     BddAbove (range fun z : Λ => Symbol.seminorm K α β (Symbol.inclusion h (a.toSymbol z))) := by
@@ -275,8 +284,8 @@ theorem bddAbove_seminorm_inclusion_toSymbol (a : ParameterSymbol n Λ V W m) (h
     (Real.rpow_le_one_of_one_le_of_nonpos ?_ (by linarith)))
   linarith [Real.sqrt_nonneg ‖(z : ℂ)‖]
 
-/-- For an order `m ≤ 0`, the seminorms of the symbols of a parameter-dependent symbol of order
-`m` are bounded uniformly on `Λ`. -/
+/-- For an order $`m \le 0`, the seminorms of the symbols of a parameter-dependent symbol of order
+{lean}`m` are bounded uniformly on {lean}`Λ`. -/
 theorem bddAbove_seminorm_toSymbol (a : ParameterSymbol n Λ V W m) (h : m ≤ 0)
     (K : TopologicalSpace.Compacts (CoordinateSpace n)) (α β : List (Fin n)) :
     BddAbove (range fun z : Λ => Symbol.seminorm K α β (a.toSymbol z)) := by
@@ -285,7 +294,7 @@ theorem bddAbove_seminorm_toSymbol (a : ParameterSymbol n Λ V W m) (h : m ≤ 0
 /-! ### Continuity in the spectral parameter -/
 
 /-- The mixed derivatives of the coefficient in the position and the frequency depend jointly
-continuously on the spectral parameter in `Λ`, the position and the frequency. -/
+continuously on the spectral parameter in {lean}`Λ`, the position and the frequency. -/
 private theorem continuousOn_mixedDeriv_coefficient (a : ParameterSymbol n Λ V W m)
     (α β : List (Fin n)) :
     ContinuousOn (fun p : ℂ × (CoordinateSpace n × CoordinateSpace n) =>
@@ -314,9 +323,9 @@ private theorem continuousOn_mixedDeriv_coefficient (a : ParameterSymbol n Λ V 
   exact ((ContinuousMultilinearMap.apply ℝ _ _ _).continuous.comp
     (ContinuousMultilinearMap.compContinuousLinearMapL _).continuous).continuousAt.comp hc
 
-/-- **Uniform bounds.** Near a spectral parameter `z₀ ∈ Λ`, the derivatives
-`∂ₓ^α ∂_ξ^β a((x, ξ), z)` at the positions of a compact set are bounded by a multiple of
-`⟨ξ⟩ ^ (m - |β|)`, uniformly in `z`. -/
+/-- *Uniform bounds.* Near a spectral parameter $`z_0 \in \Lambda`, the derivatives
+$`\partial_x^\alpha \partial_\xi^\beta a((x, \xi), z)` at the positions of a compact set are bounded
+by a multiple of $`\langle\xi\rangle^{m - |\beta|}`, uniformly in $`z`. -/
 private theorem exists_eventually_norm_mixedDeriv_le (a : ParameterSymbol n Λ V W m)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) {z₀ : ℂ}
     (hz₀ : z₀ ∈ Λ) :
@@ -339,9 +348,9 @@ private theorem exists_eventually_norm_mixedDeriv_le (a : ParameterSymbol n Λ V
     (mul_le_mul_of_nonneg_right (Real.rpow_le_rpow (by positivity) (by linarith)
       (by positivity)) (by positivity))) hD0
 
-/-- **Continuity in the spectral parameter.** For `m < m'`, the symbols `a(z)` of a
-parameter-dependent symbol of order `m` at the spectral parameters `z ∈ Λ`, viewed as symbols of
-order `m'`, depend continuously on `z` in the topology of `S^{m'}`. -/
+/-- *Continuity in the spectral parameter.* For $`m < m'`, the symbols $`a(z)` of a
+parameter-dependent symbol of order {lean}`m` at the spectral parameters $`z \in \Lambda`, viewed as
+symbols of order {lean}`m'`, depend continuously on $`z` in the topology of $`S^{m'}`. -/
 theorem continuousOn_inclusion_toSymbol (a : ParameterSymbol n Λ V W m) (h : m < m') :
     ContinuousOn (fun z => Symbol.inclusion h.le (a.toSymbol z)) Λ := by
   refine fun z₀ hz₀ => ContinuousAt.continuousWithinAt ?_

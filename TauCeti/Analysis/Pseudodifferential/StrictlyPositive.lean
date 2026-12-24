@@ -10,32 +10,40 @@ public import Mathlib.Analysis.InnerProductSpace.StarOrder
 public import TauCeti.Analysis.Pseudodifferential.Elliptic
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
 import TauCeti.Analysis.InnerProductSpace.Modulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictly positive homogeneous symbols
 
-A homogeneous symbol `a` of degree `m` with values in the endomorphisms of a complex Hilbert
-space `V` is *strictly positive* (`TauCeti.HomogeneousSymbol.IsStrictlyPositive`) when its value
-`a (x, ξ)` is a strictly positive operator at every position `x` and every nonzero frequency `ξ`.
-This is the principal symbol of a positive elliptic operator, such as `‖ξ‖ ^ 2` times the identity
-for the Laplacian `1 + ∇*∇` of a metric connection, or `a† a` for an elliptic `a`.
+A homogeneous symbol $`a` of degree $`m` with values in the endomorphisms of a complex Hilbert space
+$`V` is _strictly positive_ ({forward}`TauCeti.HomogeneousSymbol.IsStrictlyPositive`) when its value
+$`a (x, \xi)` is a strictly positive operator at every position $`x` and every nonzero frequency
+$`\xi`. This is the principal symbol of a positive elliptic operator, such as $`\|\xi\|^2` times the
+identity for the Laplacian $`1 + \nabla\cdot\nabla` of a metric connection, or $`a^\dagger a` for an
+elliptic $`a`.
 
-* `HomogeneousSymbol.IsStrictlyPositive.isElliptic`,
-  `HomogeneousSymbol.IsStrictlyPositive.adjoint_eq`: a strictly positive symbol is elliptic and
-  pointwise self-adjoint.
-* `HomogeneousSymbol.isStrictlyPositive_id`, `HomogeneousSymbol.isStrictlyPositive_normRpow`,
-  `HomogeneousSymbol.IsElliptic.isStrictlyPositive_adjoint_comp_self`: the identity, `‖ξ‖ ^ m`
-  and the Gram symbol `a† a` of an elliptic `a` are strictly positive.
-* `HomogeneousSymbol.IsStrictlyPositive.add`, `HomogeneousSymbol.IsStrictlyPositive.smul`,
-  `HomogeneousSymbol.IsStrictlyPositive.lineMap`: strict positivity is preserved by sums,
-  positive multiples and straight lines between two strictly positive symbols.
+* {forward (full := TauCeti.HomogeneousSymbol.IsStrictlyPositive.isElliptic)}`HomogeneousSymbol.IsStrictlyPositive.isElliptic`,
+  {forward (full := TauCeti.HomogeneousSymbol.IsStrictlyPositive.adjoint_eq)}`HomogeneousSymbol.IsStrictlyPositive.adjoint_eq`:
+  a strictly positive symbol is elliptic and pointwise self-adjoint.
+* {forward (full := TauCeti.HomogeneousSymbol.isStrictlyPositive_id)}`HomogeneousSymbol.isStrictlyPositive_id`,
+  {forward (full := TauCeti.HomogeneousSymbol.isStrictlyPositive_normRpow)}`HomogeneousSymbol.isStrictlyPositive_normRpow`,
+  {forward (full := TauCeti.HomogeneousSymbol.IsElliptic.isStrictlyPositive_adjoint_comp_self)}`HomogeneousSymbol.IsElliptic.isStrictlyPositive_adjoint_comp_self`:
+  the identity, $`\|\xi\|^m` and the Gram symbol $`a^\dagger a` of an elliptic $`a` are strictly
+  positive.
+* {forward (full := TauCeti.HomogeneousSymbol.IsStrictlyPositive.add)}`HomogeneousSymbol.IsStrictlyPositive.add`,
+  {forward (full := TauCeti.HomogeneousSymbol.IsStrictlyPositive.smul)}`HomogeneousSymbol.IsStrictlyPositive.smul`,
+  {forward (full := TauCeti.HomogeneousSymbol.IsStrictlyPositive.lineMap)}`HomogeneousSymbol.IsStrictlyPositive.lineMap`:
+  strict positivity is preserved by sums, positive multiples and straight lines between two strictly
+  positive symbols.
 
 The real powers of strictly positive symbols are in
-`TauCeti.Analysis.Pseudodifferential.Rpow`.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Rpow`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §§10–11.
 -/
 
@@ -95,7 +103,7 @@ theorem isStrictlyPositive_id : (id X E V).IsStrictlyPositive :=
     exact isStrictlyPositive_one
 
 variable (X V) in
-/-- The symbol `‖ξ‖ ^ m` times the identity is strictly positive. -/
+/-- The symbol $`\|\xi\|^m` times the identity is strictly positive. -/
 theorem isStrictlyPositive_normRpow {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (m : ℝ) : (normRpow X E V m).IsStrictlyPositive :=
   fun _ ξ hξ ↦ by
@@ -113,7 +121,7 @@ theorem IsStrictlyPositive.smul {a : HomogeneousSymbol X E V V m} (ha : a.IsStri
     {c : ℝ} (hc : 0 < c) : (c • a).IsStrictlyPositive :=
   fun x ξ hξ ↦ by simpa using (ha x ξ hξ).smul hc
 
-/-- **Positive symbols form a convex set.** The straight line between two strictly positive
+/-- *Positive symbols form a convex set.* The straight line between two strictly positive
 symbols of the same degree consists of strictly positive symbols. -/
 theorem IsStrictlyPositive.lineMap {a b : HomogeneousSymbol X E V V m}
     (ha : a.IsStrictlyPositive) (hb : b.IsStrictlyPositive) {s : ℝ} (hs : s ∈ Icc (0 : ℝ) 1) :
@@ -125,7 +133,7 @@ theorem IsStrictlyPositive.lineMap {a b : HomogeneousSymbol X E V V m}
         (smul_nonneg hs.1 (hb x ξ hξ).nonneg)
   · simpa using hb
 
-/-- The Gram symbol `a† a` of an elliptic symbol is strictly positive. -/
+/-- The Gram symbol $`a^\dagger a` of an elliptic symbol is strictly positive. -/
 theorem IsElliptic.isStrictlyPositive_adjoint_comp_self {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℂ W] [CompleteSpace W] {a : HomogeneousSymbol X E V W m}
     (ha : a.IsElliptic) : (a.adjoint.comp a).IsStrictlyPositive :=

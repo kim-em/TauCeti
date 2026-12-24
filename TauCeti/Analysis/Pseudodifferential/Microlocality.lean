@@ -17,98 +17,118 @@ import TauCeti.Analysis.Pseudodifferential.OutputSupport.Sobolev
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Analysis.Sobolev.BesselPotential.Distribution
 import TauCeti.MeasureTheory.Integral.ConicDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocality of pseudodifferential operators
 
-Let `a` be a scalar symbol of order `m` on `ℝⁿ` with compact spatial support, and `v` an element of
-the Bessel-potential space `H^t`. This file proves that the pseudodifferential operator
-`Op(a) : H^t → H^{t - m}` does not enlarge the wave front set:
+Let $`a` be a scalar symbol of order $`m` on $`\mathbb{R}^n` with compact spatial support, and $`v`
+an element of the Bessel-potential space $`H^t`. This file proves that the pseudodifferential
+operator $`\operatorname{Op}(a) : H^t \to H^{t - m}` does not enlarge the wave front set:
 
-`WF(Op(a) v) ⊆ WF(v)`
+$`\operatorname{WF}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}(v)`
 
-(`TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_subset`), where both sides are wave
-front sets of the restrictions of tempered distributions to distributions on `ℝⁿ`
-(`TemperedDistribution.toDistribution`).
+({forward}`TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_subset`), where both sides are
+wave front sets of the restrictions of tempered distributions to distributions on $`\mathbb{R}^n`
+({name}`TemperedDistribution.toDistribution`).
 
-The same holds for a symbol `a` with values in `V →L[ℂ] W`, for a finite-dimensional complex
-inner product space `V`, acting on `v ∈ H^t(ℝⁿ; V)`
-(`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_subset`), for the wave front
-set of vector-valued distributions, the union of the wave front sets of the components
-(`Distribution.vectorWaveFrontSet`). This is the form in which operators between vector bundles
-appear in local frames. The component of `Op(a) v` along a functional `ℓ` on `W` is
-`∑ⱼ Op(ℓ ∘ a ∘ e_j) (c_j v)` for a basis `(e_j)` of `V` with coordinate functionals `(c_j)`
-(`TauCeti.Symbol.quantizeSobolev_map`,
-`BesselPotentialSpace.sum_postcomp_toSpanSingleton_coord`), so the scalar statement applies to each
-term. Projecting to positions, `Op(a)` does not enlarge the singular support when `W` is
-finite-dimensional as well (`TauCeti.Symbol.singularSupport_toDistribution_quantizeSobolev_subset`).
+The same holds for a symbol $`a` with values in continuous $`\mathbb{C}`-linear maps from $`V` to
+$`W`, for a finite-dimensional complex inner product space $`V`, acting on
+$`v \in H^t(\mathbb{R}^n; V)`
+({forward}`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_subset`), for the wave
+front set of vector-valued distributions, the union of the wave front sets of the components
+({name}`Distribution.vectorWaveFrontSet`). This is the form in which operators between vector
+bundles appear in local frames. The component of $`\operatorname{Op}(a) v` along a functional
+$`\mathcal{l}` on $`W` is $`\sum_j \operatorname{Op}(\ell \circ a \circ e_j) (c_j v)` for a basis
+$`(e_j)` of $`V` with coordinate functionals $`(c_j)` ({name}`TauCeti.Symbol.quantizeSobolev_map`,
+{name}`BesselPotentialSpace.sum_postcomp_toSpanSingleton_coord`), so the scalar statement applies to
+each term. Projecting to positions, $`\operatorname{Op}(a)` does not enlarge the singular support
+when $`W` is finite-dimensional as well
+({forward}`TauCeti.Symbol.singularSupport_toDistribution_quantizeSobolev_subset`).
 
-The wave front set of `Op(a) v` also avoids every covector near which `a` vanishes conically at
-large frequencies: if `a(x, ξ) = 0` for `x` in a neighbourhood `U` of `x₀` and `ξ` of norm at least
-`R` in an open cone `Γ` containing `ξ₀`, then `(x₀, ξ₀) ∉ WF(Op(a) v)` for every `v ∈ H^t`
-(`TauCeti.Symbol.notMem_waveFrontSet_toDistribution_quantizeSobolev_of_eq_zero`). Applied to
-`ψ (1 - c)` for a cutoff `ψ` near `x₀`, this shows that an operator `Op(c)` whose symbol equals `1`
-at large frequencies on `U × Γ` is microlocally the identity there:
-`WF(Op(c) v) ∩ (U × Γ) = WF(v) ∩ (U × Γ)`. This is the step of microlocal elliptic regularity
-which recovers the singularities of `v` from those of `Op(c) v`, for `Op(c)` the composition of a
-microlocal parametrix with the elliptic operator.
+The wave front set of $`\operatorname{Op}(a) v` also avoids every covector near which $`a` vanishes
+conically at large frequencies: if $`a(x, \xi) = 0` for $`x` in a neighbourhood $`U` of $`x_0` and
+$`\xi` of norm at least $`R` in an open cone $`\Gamma` containing $`\xi_0`, then
+$`(x_0, \xi_0) \notin \operatorname{WF}(\operatorname{Op}(a) v)` for every $`v \in H^t`
+({forward}`TauCeti.Symbol.notMem_waveFrontSet_toDistribution_quantizeSobolev_of_eq_zero`). Applied
+to $`\psi (1 - c)` for a cutoff $`\psi` near $`x_0`, this shows that an operator
+$`\operatorname{Op}(c)` whose symbol equals $`1` at large frequencies on $`U \times \Gamma` is
+microlocally the identity there:
+$`\operatorname{WF}(\operatorname{Op}(c) v) \cap (U \times \Gamma) = \operatorname{WF}(v) \cap (U \times \Gamma)`.
+This is the step of microlocal elliptic regularity which recovers the singularities of $`v` from
+those of $`\operatorname{Op}(c) v`, for $`\operatorname{Op}(c)` the composition of a microlocal
+parametrix with the elliptic operator.
 
 ## Proof
 
-Let `v` be microlocally smooth at `(x₀, ξ₀)`: for some neighbourhood `U` of `x₀` and an open cone
-`Γ` around `ξ₀`, the localized Fourier transform `ζ ↦ v (χ e_ζ)` decays rapidly on `Γ` for every
-cutoff `χ` supported in `U`. Choose such a `χ` equal to `1` near `x₀`, a cutoff `ψ` equal to `1`
-near `x₀` with `χ = 1` near the support `K` of `ψ`, and split `a = ψ a + (1 - ψ) a`.
+Let $`v` be microlocally smooth at $`(x_0, \xi_0)`: for some neighbourhood $`U` of $`x_0` and an
+open cone $`\Gamma` around $`\xi_0`, the localized Fourier transform
+$`\zeta \mapsto v (\chi e_{\zeta})` decays rapidly on $`\Gamma` for every cutoff $`\chi` supported
+in $`U`. Choose such a $`\chi` equal to $`1` near $`x_0`, a cutoff $`\psi` equal to $`1` near $`x_0`
+with $`\chi = 1` near the support $`K` of $`\psi`, and split $`a = \psi a + (1 - \psi) a`.
 
-* `(1 - ψ) a` vanishes near `x₀`, and `Op((1 - ψ) a) v` is supported where the symbol does not
-  vanish (`TauCeti.Symbol.dsupport_toDistribution_quantizeSobolev_subset`), so it vanishes near
-  `x₀`.
-* For `b = ψ a`, the composition symbol `b # χ` agrees with `b` up to a smoothing symbol, since
-  `χ = 1` near the support of `b`. So `Op(b) v = Op(b) (χ v) + Op(e) v` with `e` smoothing
-  (`Symbol.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add`),
-  and `Op(e) v` lies in every `H^s`, hence has empty wave front set
-  (`TemperedDistribution.waveFrontSet_toDistribution_eq_empty`).
-* The Fourier transform of the compactly supported distribution `Op(b) (χ v)` is
-  `∫ b̂(η - ζ, 2πζ) v (χ e_ζ) dζ`, where `b̂(θ, ξ)` is the Fourier transform of `b` in the position
-  (`TauCeti.Symbol.toDistr_quantizeSobolev_smulLeftCLM_fourierAtomMulSchwartzMap`). On Schwartz
-  functions this is
-  `TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`, and it extends to `H^t`
-  by dominated convergence, with the bound `‖v (χ e_ζ)‖ ≤ C ‖v‖ ⟨ζ⟩ ^ (-t)`. Since `b̂(θ, 2πζ)` is
-  rapidly decreasing in `θ` with polynomial growth in `ζ`, this integral decays rapidly on a
-  smaller cone around `ξ₀` (`TauCeti.exists_one_add_norm_pow_mul_norm_integral_le`).
+* $`(1 - \psi) a` vanishes near $`x_0`, and $`\operatorname{Op}((1 - \psi) a) v` is supported where
+  the symbol does not vanish
+  ({name}`TauCeti.Symbol.dsupport_toDistribution_quantizeSobolev_subset`), so it vanishes near
+  $`x_0`.
+* For $`b = \psi a`, the composition symbol $`b \# \chi` agrees with $`b` up to a smoothing symbol,
+  since $`\chi = 1` near the support of $`b`. So
+  $`\operatorname{Op}(b) v = \operatorname{Op}(b) (\chi v) + \operatorname{Op}(e) v` with $`e`
+  smoothing
+  ({name (full := TauCeti.Symbol.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add)}`Symbol.exists_isSmoothing_and_toDistr_quantizeSobolev_eq_quantizeSobolev_smulLeftCLM_add`),
+  and $`\operatorname{Op}(e) v` lies in every $`H^s`, hence has empty wave front set
+  ({name}`TemperedDistribution.waveFrontSet_toDistribution_eq_empty`).
+* The Fourier transform of the compactly supported distribution $`\operatorname{Op}(b) (\chi v)` is
+  $`\int \hat{b}(\eta - \zeta, 2\pi\zeta) \, v (\chi e_{\zeta}) \, d\zeta`, where
+  $`\hat{b}(\theta, \xi)` is the Fourier transform of $`b` in the position
+  ({forward}`TauCeti.Symbol.toDistr_quantizeSobolev_smulLeftCLM_fourierAtomMulSchwartzMap`). On
+  Schwartz functions this is
+  {name}`TauCeti.Symbol.HasCompactSpatialSupport.fourier_quantizeSchwartzValue`, and it extends to
+  $`H^t` by dominated convergence, with the bound
+  $`\|v (\chi e_{\zeta})\| \le C \|v\| \langle\zeta\rangle^{-t}`. Since
+  $`\hat{b}(\theta, 2\pi\zeta)` is rapidly decreasing in $`\theta` with polynomial growth in
+  $`\zeta`, this integral decays rapidly on a smaller cone around $`\xi_0`
+  ({name}`TauCeti.exists_one_add_norm_pow_mul_norm_integral_le`).
 
-If instead `a` vanishes on `U × Γ` at frequencies of norm at least `R`, then `b = ψ a` vanishes on
-`Γ` at those frequencies at every position, so `b̂(·, 2πζ) = 0` for such `ζ`, and the same integral
-decays rapidly on a smaller cone whatever the regularity of `v`.
+If instead $`a` vanishes on $`U \times \Gamma` at frequencies of norm at least $`R`, then
+$`b = \psi a` vanishes on $`\Gamma` at those frequencies at every position, so
+$`\hat{b}(\cdot, 2\pi\zeta) = 0` for such $`\zeta`, and the same integral decays rapidly on a
+smaller cone whatever the regularity of $`v`.
 
 ## Main results
 
-* `TauCeti.Symbol.toDistr_quantizeSobolev_smulLeftCLM_fourierAtomMulSchwartzMap`: the localized
-  Fourier transform of `Op(b) (χ v)`.
-* `TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_subset`: **microlocality**,
-  `WF(Op(a) v) ⊆ WF(v)`.
-* `TauCeti.Symbol.mapCLM_toDistribution_quantizeSobolev_eq_sum`: the components of a
+* {forward}`TauCeti.Symbol.toDistr_quantizeSobolev_smulLeftCLM_fourierAtomMulSchwartzMap`: the
+  localized Fourier transform of $`\operatorname{Op}(b) (\chi v)`.
+* {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_subset`: *microlocality*,
+  $`\operatorname{WF}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}(v)`.
+* {forward}`TauCeti.Symbol.mapCLM_toDistribution_quantizeSobolev_eq_sum`: the components of a
   matrix-valued quantization are sums of scalar quantizations of the coordinates.
-* `TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_subset`: microlocality for
-  matrix-valued symbols.
-* `TauCeti.Symbol.singularSupport_toDistribution_quantizeSobolev_subset`: the singular support of
-  `Op(a) v` lies in that of `v`, for matrix-valued symbols between finite-dimensional spaces.
-* `TauCeti.Symbol.notMem_waveFrontSet_toDistribution_quantizeSobolev_of_eq_zero`,
-  `TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_subset_diff`: **`Op(a)` is smoothing
-  where `a` vanishes conically**, `WF(Op(a) v) ⊆ WF(v) \ (U × Γ)`.
-* `TauCeti.Symbol.waveFrontSet_toDistribution_inter_subset_quantizeSobolev`,
-  `TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_inter_eq`: **`Op(c)` is microlocally
-  the identity where `c` is**, `WF(Op(c) v) ∩ (U × Γ) = WF(v) ∩ (U × Γ)`.
+* {forward}`TauCeti.Symbol.vectorWaveFrontSet_toDistribution_quantizeSobolev_subset`: microlocality
+  for matrix-valued symbols.
+* {forward}`TauCeti.Symbol.singularSupport_toDistribution_quantizeSobolev_subset`: the singular
+  support of $`\operatorname{Op}(a) v` lies in that of $`v`, for matrix-valued symbols between
+  finite-dimensional spaces.
+* {forward}`TauCeti.Symbol.notMem_waveFrontSet_toDistribution_quantizeSobolev_of_eq_zero`,
+  {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_subset_diff`:
+  *$`\operatorname{Op}(a)` is smoothing where $`a` vanishes conically*,
+  $`\operatorname{WF}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}(v) \setminus (U \times \Gamma)`.
+* {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_inter_subset_quantizeSobolev`,
+  {forward}`TauCeti.Symbol.waveFrontSet_toDistribution_quantizeSobolev_inter_eq`:
+  *$`\operatorname{Op}(c)` is microlocally the identity where $`c` is*,
+  $`\operatorname{WF}(\operatorname{Op}(c) v) \cap (U \times \Gamma) = \operatorname{WF}(v) \cap (U \times \Gamma)`.
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008, Lecture I,
-  Proposition 7.3 (`WF(Pu) ⊆ WF(u)`).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008, Lecture I,
+  Proposition 7.3 ($`\operatorname{WF}(Pu) \subseteq \operatorname{WF}(u)`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §8.1 (the wave front set and the localization of its decay estimates).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
-  §18.1 (pseudodifferential operators and wave front sets, including the inclusion
-  `WF(Au) ⊆ WF(u) ∩ WF(A)` in terms of the conic support `WF(A)` of the symbol).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985, §18.1
+  (pseudodifferential operators and wave front sets, including the inclusion
+  $`\operatorname{WF}(Au) \subseteq \operatorname{WF}(u) \cap \operatorname{WF}(A)` in terms of the
+  conic support $`\operatorname{WF}(A)` of the symbol).
 -/
 
 public section
@@ -125,9 +145,10 @@ namespace Symbol
 
 variable {n : ℕ} {m : ℝ}
 
-/-- The frequencies near a large `η` in a narrower cone. If the closed balls of radius `c ‖η‖`
-about the points `η` of `Γ'` lie in `Γ`, then for `‖η‖ ≥ R / π` the closed ball of radius
-`min c (1 / 2) * ‖η‖` consists of frequencies `ζ ∈ Γ` with `‖2π ζ‖ ≥ R`. -/
+/-- The frequencies near a large {lean}`η` in a narrower cone. If the closed balls of radius
+$`c \|\eta\|` about the points {lean}`η` of {lean}`Γ'` lie in {lean}`Γ`, then for
+$`\|\eta\| \ge R / \pi` the closed ball of radius {lean}`min c (1 / 2) * ‖η‖` consists of
+frequencies $`\zeta \in \Gamma` with $`\|2\pi \zeta\| \ge R`. -/
 private theorem closedBall_subset_of_le_norm {Γ Γ' : Set (CoordinateSpace n)} {c : ℝ}
     (hΓ' : ∀ η ∈ Γ', closedBall η (c * ‖η‖) ⊆ Γ) {R : ℝ} :
     ∀ η ∈ Γ' ∩ {η | R / Real.pi ≤ ‖η‖},
@@ -144,10 +165,12 @@ private theorem closedBall_subset_of_le_norm {Γ Γ' : Set (CoordinateSpace n)} 
   rw [mem_ofPred_eq, div_le_iff₀ Real.pi_pos] at hηR
   nlinarith [Real.pi_pos]
 
-/-! ### The localized Fourier transform of `Op(b) (χ v)` -/
+/-! ### The localized Fourier transform of $`\operatorname{Op}(b) (\chi v)` -/
 
-/-- The Fourier transform `b̂(θ, 2πζ)` of a symbol with compact spatial support in the position is
-rapidly decreasing in `θ`, with polynomial growth of degree `⌈|m|⌉₊` in `ζ`. -/
+/-- The Fourier transform $`\hat{b}(\theta, 2\pi\zeta)` of a symbol with compact spatial support in
+the position is rapidly decreasing in $`\theta`, with polynomial growth of degree
+$`\lceil|m|\rceil_+` in $`\zeta`.
+-/
 private theorem HasCompactSpatialSupport.exists_one_add_norm_pow_mul_norm_fourier_two_pi_le
     {b : Symbol n ℂ ℂ m} (hb : b.HasCompactSpatialSupport) (j : ℕ) :
     ∃ A, ∀ θ ζ : CoordinateSpace n,
@@ -174,7 +197,8 @@ variable {b : Symbol n ℂ ℂ m} (hb : b.HasCompactSpatialSupport) {K : Set (Co
   (hθ : ∀ x ∈ K, θ x = 1) (χ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℂ))
 
 include hbK hθ in
-/-- The localized Fourier transform of `Op(b) (χ u)` for a Schwartz function `u`. -/
+/-- The localized Fourier transform of $`\operatorname{Op}(b) (\chi u)` for a Schwartz function
+{lean}`u`. -/
 private theorem toDistr_quantizeSobolev_smulLeftCLM_toBesselPotentialSpaceCLM (t : ℝ)
     (u : 𝓢(CoordinateSpace n, ℂ)) (η : CoordinateSpace n) :
     (b.quantizeSobolev hb t (BesselPotentialSpace.smulLeftCLM t (toSchwartzMapCLM ℂ χ)
@@ -214,8 +238,8 @@ private theorem toDistr_quantizeSobolev_smulLeftCLM_toBesselPotentialSpaceCLM (t
   simp only [hwχ]
 
 include hb in
-/-- The integrand `b̂(η - ζ, 2πζ) w (χ e_ζ)` is bounded, uniformly over a ball of `H^t`, by an
-integrable function of `ζ`. -/
+/-- The integrand $`\hat{b}(\eta - \zeta, 2\pi\zeta) \, w (\chi e_{\zeta})` is bounded, uniformly
+over a ball of $`H^t`, by an integrable function of $`\zeta`. -/
 private theorem exists_norm_fourier_apply_toDistr_fourierAtomMulSchwartzMap_le (t : ℝ)
     (η : CoordinateSpace n) :
     ∃ D, 0 ≤ D ∧ ∀ (w : H^{t}(CoordinateSpace n, ℂ)) (ζ : CoordinateSpace n),
@@ -260,10 +284,12 @@ private theorem exists_norm_fourier_apply_toDistr_fourierAtomMulSchwartzMap_le (
         rw [← mul_assoc A, mul_div_assoc, div_self (by positivity), mul_one]; ring
 
 include hbK hθ in
-/-- **The localized Fourier transform of `Op(b) (χ v)`.** If the symbol `b` vanishes at the
-positions outside `K` and the cutoff `θ` equals `1` on `K`, then for every `v ∈ H^t`, testing
-`Op(b) (χ v)` on `θ e_η` gives `∫ b̂(η - ζ, 2πζ) v (χ e_ζ) dζ`, where `b̂(·, ξ)` is the Fourier
-transform of `b(·, ξ)` and `v (χ e_ζ)` is the localized Fourier transform of `v`. -/
+/-- *The localized Fourier transform of $`\operatorname{Op}(b) (\chi v)`.* If the symbol {lean}`b`
+vanishes at the positions outside {lean}`K` and the cutoff {lean}`θ` equals $`1` on {lean}`K`, then
+for every $`v \in H^t`, testing $`\operatorname{Op}(b) (\chi v)` on $`\theta e_{\eta}` gives
+$`\int \hat{b}(\eta - \zeta, 2\pi\zeta) \, v (\chi e_{\zeta}) \, d\zeta`, where
+$`\hat{b}(\cdot, \xi)` is the Fourier transform of $`b(\cdot, \xi)` and $`v (\chi e_{\zeta})` is the
+localized Fourier transform of {lean}`v`. -/
 theorem toDistr_quantizeSobolev_smulLeftCLM_fourierAtomMulSchwartzMap (t : ℝ)
     (v : H^{t}(CoordinateSpace n, ℂ)) (η : CoordinateSpace n) :
     (b.quantizeSobolev hb t (BesselPotentialSpace.smulLeftCLM t (toSchwartzMapCLM ℂ χ) v)).toDistr
@@ -311,10 +337,12 @@ theorem toDistr_quantizeSobolev_smulLeftCLM_fourierAtomMulSchwartzMap (t : ℝ)
     ENNReal.ofNat_ne_top).equalizer hL hR (funext hLR)) v
 
 include hbK hθ in
-/-- **Microlocal smoothness of `Op(b) (θ v)`.** If `b` vanishes outside `K`, the cutoff `θ` equals
-`1` on `K` and `θ x₀ ≠ 0`, and the localized Fourier transform `ζ ↦ v (θ e_ζ)` decays rapidly on an
-open cone `Γ`, then `Op(b) (θ v)` is microlocally smooth at `(x₀, ξ)` for every `ξ` in an open
-cone `Γ'` whose conic neighbourhoods `closedBall η (c ‖η‖)` lie in `Γ`. -/
+/-- *Microlocal smoothness of $`\operatorname{Op}(b) (\theta v)`.* If {lean}`b` vanishes outside
+{lean}`K`, the cutoff {lean}`θ` equals $`1` on {lean}`K` and {lean}`θ x₀ ≠ 0`, and the localized
+Fourier transform $`\zeta \mapsto v (\theta e_{\zeta})` decays rapidly on an open cone {lean}`Γ`,
+then $`\operatorname{Op}(b) (\theta v)` is microlocally smooth at $`(x_0, \xi)` for every {lean}`ξ`
+in an open cone {lean}`Γ'` whose conic neighbourhoods $`\operatorname{closedBall}(\eta, c \|\eta\|)`
+lie in {lean}`Γ`. -/
 private theorem isMicrolocallySmoothAt_toDistribution_quantizeSobolev_smulLeftCLM (t : ℝ)
     (v : H^{t}(CoordinateSpace n, ℂ)) {x₀ ξ : CoordinateSpace n} (hθx₀ : θ x₀ ≠ 0)
     {Γ Γ' : Set (CoordinateSpace n)} (hΓ'o : IsOpen Γ') (hξ : ξ ∈ Γ')
@@ -337,10 +365,11 @@ private theorem isMicrolocallySmoothAt_toDistribution_quantizeSobolev_smulLeftCL
   exact hC η hη
 
 include hbK hθ in
-/-- **Microlocal smoothness of `Op(b) (θ v)` where `b` vanishes conically.** If `b` vanishes
-outside `K`, the cutoff `θ` equals `1` on `K` and `θ x₀ ≠ 0`, and `b(x, ζ) = 0` for every position
-`x` and every frequency `ζ` of norm at least `R` in an open cone `Γ`, then `Op(b) (θ v)` is
-microlocally smooth at `(x₀, ξ)` for every `ξ ∈ Γ`, whatever `v ∈ H^t`. -/
+/-- *Microlocal smoothness of $`\operatorname{Op}(b) (\theta v)` where {lean}`b` vanishes
+conically.* If {lean}`b` vanishes outside {lean}`K`, the cutoff {lean}`θ` equals $`1` on {lean}`K`
+and {lean}`θ x₀ ≠ 0`, and $`b(x, \zeta) = 0` for every position $`x` and every frequency $`\zeta` of
+norm at least {lean}`R` in an open cone {lean}`Γ`, then $`\operatorname{Op}(b) (\theta v)` is
+microlocally smooth at $`(x_0, \xi)` for every $`\xi \in \Gamma`, whatever $`v \in H^t`. -/
 private theorem isMicrolocallySmoothAt_toDistribution_quantizeSobolev_smulLeftCLM_of_eq_zero
     (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ)) {x₀ ξ : CoordinateSpace n} (hθx₀ : θ x₀ ≠ 0)
     {Γ : Set (CoordinateSpace n)} (hΓ : IsOpen Γ) (hξ : ξ ∈ Γ)
@@ -395,10 +424,11 @@ private theorem isMicrolocallySmoothAt_toDistribution_quantizeSobolev_smulLeftCL
           exact (not_le.1 hηR).le.trans (le_abs_self _)
 
 include hbK in
-/-- The splitting behind microlocality. Let `b` vanish outside `K` and agree with `a` on an open
-neighbourhood `V₀` of `x₀`, and let the cutoff `χ` equal `1` near `K`. If `Op(b) (χ v)` is
-microlocally smooth at `(x₀, ξ)`, then so is `Op(a) v`: the difference consists of a smoothing
-operator applied to `v` and of `Op(a - b) v`, which vanishes near `x₀`. -/
+/-- The splitting behind microlocality. Let {lean}`b` vanish outside {lean}`K` and agree with
+{lean}`a` on an open neighbourhood {lean}`V₀` of {lean}`x₀`, and let the cutoff {lean}`χ` equal $`1`
+near {lean}`K`. If $`\operatorname{Op}(b) (\chi v)` is microlocally smooth at $`(x_0, \xi)`, then so
+is $`\operatorname{Op}(a) v`: the difference consists of a smoothing operator applied to {lean}`v`
+and of $`\operatorname{Op}(a - b) v`, which vanishes near {lean}`x₀`. -/
 private theorem isMicrolocallySmoothAt_toDistribution_quantizeSobolev_of_smulLeftCLM
     {a : Symbol n ℂ ℂ m} (ha : a.HasCompactSpatialSupport) {V₀ : Set (CoordinateSpace n)}
     (hV₀ : IsOpen V₀) {x₀ ξ : CoordinateSpace n} (hx₀ : x₀ ∈ V₀)
@@ -439,9 +469,10 @@ end LocalizedSymbol
 
 /-! ### Spatial cutoffs and scalar microlocality -/
 
-/-- The cutoffs of the microlocality arguments: inside a neighbourhood `U` of `x₀`, a compact set
-`K` with a smooth `ψ` vanishing outside `K` and equal to `1` on an open neighbourhood `V₀` of
-`x₀`, and a test function `χ` supported in `U`, equal to `1` near `K`. -/
+/-- The cutoffs of the microlocality arguments: inside a neighbourhood {lean}`U` of {lean}`x₀`, a
+compact set $`K` with a smooth $`\psi` vanishing outside $`K` and equal to $`1` on an open
+neighbourhood $`V_0` of {lean}`x₀`, and a test function $`\chi` supported in {lean}`U`, equal to
+$`1` near $`K`. -/
 private theorem exists_cutoffs {x₀ : CoordinateSpace n} {U : Set (CoordinateSpace n)}
     (hU : U ∈ 𝓝 x₀) :
     ∃ (K V₀ : Set (CoordinateSpace n)) (ψ : CoordinateSpace n → ℝ)
@@ -470,10 +501,10 @@ private theorem exists_cutoffs {x₀ : CoordinateSpace n} {U : Set (CoordinateSp
     Filter.mem_of_superset (isOpen_ball.mem_nhdsSet.2 (closedBall_subset_ball (by linarith)))
       fun y hy ↦ hχ1 y hy, by simp [hχ1 x₀ (mem_ball_self (by positivity))], hχU⟩
 
-/-- The localized symbol of the microlocality arguments: inside a neighbourhood `U` of `x₀`, a
-compact set `K` and a symbol `b = ψ a` vanishing outside `K`, vanishing wherever `a` does, and
-agreeing with `a` on an open neighbourhood `V₀` of `x₀`, together with a test function `χ`
-supported in `U`, equal to `1` near `K`. -/
+/-- The localized symbol of the microlocality arguments: inside a neighbourhood {lean}`U` of
+{lean}`x₀`, a compact set $`K` and a symbol $`b = \psi a` vanishing outside $`K`, vanishing wherever
+{lean}`a` does, and agreeing with {lean}`a` on an open neighbourhood $`V_0` of {lean}`x₀`, together
+with a test function $`\chi` supported in {lean}`U`, equal to $`1` near $`K`. -/
 private theorem exists_localized (a : Symbol n ℂ ℂ m)
     {x₀ : CoordinateSpace n} {U : Set (CoordinateSpace n)} (hU : U ∈ 𝓝 x₀) :
     ∃ (K V₀ : Set (CoordinateSpace n)) (b : Symbol n ℂ ℂ m) (_ : b.HasCompactSpatialSupport)
@@ -490,9 +521,10 @@ private theorem exists_localized (a : Symbol n ℂ ℂ m)
     fun x ξ h ↦ by simp [h], fun x hx ξ ↦ by simp [hψ1 x hx],
     hχK, hχx₀, hχU⟩
 
-/-- **Microlocality of pseudodifferential operators.** For a scalar symbol `a` with compact spatial
-support and every `v ∈ H^t`, the wave front set of `Op(a) v` is contained in the wave front set of
-`v`: `WF(Op(a) v) ⊆ WF(v)`. -/
+/-- *Microlocality of pseudodifferential operators.* For a scalar symbol {lean}`a` with compact
+spatial support and every $`v \in H^t`, the wave front set of $`\operatorname{Op}(a) v` is contained
+in the wave front set of {lean}`v`:
+$`\operatorname{WF}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}(v)`. -/
 theorem waveFrontSet_toDistribution_quantizeSobolev_subset {a : Symbol n ℂ ℂ m}
     (ha : a.HasCompactSpatialSupport) (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ)) :
     (toDistribution ⊤ (a.quantizeSobolev ha t v).toDistr).waveFrontSet ⊆
@@ -511,11 +543,12 @@ theorem waveFrontSet_toDistribution_quantizeSobolev_subset {a : Symbol n ℂ ℂ
       (fun x hx ↦ hχK.self_of_nhdsSet x hx) t v hχx₀ hΓ'o hξΓ' hcone' hc hΓ'
       fun N ↦ by simpa only [localFourier_toDistribution] using hdecay χ hχU N)
 
-/-- **Pseudodifferential operators are smoothing where their symbol vanishes conically.** Let `a`
-be a scalar symbol with compact spatial support which vanishes at large frequencies conically near
-`(x₀, ξ₀)`: `a(x, ξ) = 0` for `x` in a neighbourhood `U` of `x₀` and `ξ` of norm at least `R` in
-an open cone `Γ` containing `ξ₀`. Then `(x₀, ξ₀)` does not lie in the wave front set of `Op(a) v`,
-for every `v ∈ H^t`. No regularity of `v` is needed. -/
+/-- *Pseudodifferential operators are smoothing where their symbol vanishes conically.* Let
+{lean}`a` be a scalar symbol with compact spatial support which vanishes at large frequencies
+conically near $`(x_0, \xi_0)`: $`a(x, \xi) = 0` for $`x` in a neighbourhood {lean}`U` of {lean}`x₀`
+and $`\xi` of norm at least {lean}`R` in an open cone {lean}`Γ` containing {lean}`ξ₀`. Then
+$`(x_0, \xi_0)` does not lie in the wave front set of $`\operatorname{Op}(a) v`, for every
+$`v \in H^t`. No regularity of {lean}`v` is needed. -/
 theorem notMem_waveFrontSet_toDistribution_quantizeSobolev_of_eq_zero {a : Symbol n ℂ ℂ m}
     (ha : a.HasCompactSpatialSupport) (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ))
     {x₀ ξ₀ : CoordinateSpace n} {U Γ : Set (CoordinateSpace n)} (hU : U ∈ 𝓝 x₀) (hΓ : IsOpen Γ)
@@ -535,10 +568,10 @@ theorem notMem_waveFrontSet_toDistribution_quantizeSobolev_of_eq_zero {a : Symbo
     (isMicrolocallySmoothAt_toDistribution_quantizeSobolev_smulLeftCLM_of_eq_zero hb hbK
       (fun x hx ↦ hχK.self_of_nhdsSet x hx) t v hχx₀ hΓ hξ₀ hcone hbΓ))
 
-/-- **Microlocality with the conic support of the symbol.** If the scalar symbol `a` with compact
-spatial support vanishes at large frequencies on `U × Γ`, for an open set `U` of positions and an
-open cone `Γ`, then for every `v ∈ H^t` the wave front set of `Op(a) v` lies in that of `v` and
-avoids `U × Γ`. -/
+/-- *Microlocality with the conic support of the symbol.* If the scalar symbol {lean}`a` with
+compact spatial support vanishes at large frequencies on $`U \times \Gamma`, for an open set
+{lean}`U` of positions and an open cone {lean}`Γ`, then for every $`v \in H^t` the wave front set of
+$`\operatorname{Op}(a) v` lies in that of {lean}`v` and avoids $`U \times \Gamma`. -/
 theorem waveFrontSet_toDistribution_quantizeSobolev_subset_diff {a : Symbol n ℂ ℂ m}
     (ha : a.HasCompactSpatialSupport) (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ))
     {U Γ : Set (CoordinateSpace n)} (hU : IsOpen U) (hΓ : IsOpen Γ)
@@ -550,10 +583,11 @@ theorem waveFrontSet_toDistribution_quantizeSobolev_subset_diff {a : Symbol n �
     notMem_waveFrontSet_toDistribution_quantizeSobolev_of_eq_zero ha t v (hU.mem_nhds hpUΓ.1) hΓ
       hpUΓ.2 hcone haΓ hp⟩
 
-/-- If the scalar symbol `c` equals `1` at large frequencies on `U × Γ`, with `U` a neighbourhood of
-`x₀` and `Γ` an open cone containing `ξ₀ ≠ 0`, then for a compactly supported Schwartz function `ψ`
-and the symbol `b = ψ c`, the difference `ψ v - Op(b) v = Op(ψ (1 - c)) v` is microlocally smooth
-at `(x₀, ξ₀)`. -/
+/-- If the scalar symbol {lean}`c` equals $`1` at large frequencies on $`U \times \Gamma`, with
+{lean}`U` a neighbourhood of {lean}`x₀` and {lean}`Γ` an open cone containing $`\xi_0 \ne 0`, then
+for a compactly supported Schwartz function {lean}`ψ` and the symbol $`b = \psi c`, the difference
+$`\psi v - \operatorname{Op}(b) v = \operatorname{Op}(\psi (1 - c)) v` is microlocally smooth at
+$`(x_0, \xi_0)`. -/
 private theorem exists_isMicrolocallySmoothAt_smulLeftCLM_sub (c : Symbol n ℂ ℂ m)
     {ψ : 𝓢(CoordinateSpace n, ℂ)} (hψ : HasCompactSupport ψ)
     (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ)) {x₀ ξ₀ : CoordinateSpace n}
@@ -581,10 +615,12 @@ private theorem exists_isMicrolocallySmoothAt_smulLeftCLM_sub (c : Symbol n ℂ 
     (R := R) (fun x hx ξ hξ hR ↦ ?_) (mem_waveFrontSet_iff.2 ⟨trivial, hξ0, h⟩)
   simp [hcΓ x hx ξ hξ hR]
 
-/-- **A pseudodifferential operator is microlocally the identity where its symbol is.** If the
-scalar symbol `c` with compact spatial support equals `1` at large frequencies on `U × Γ`, for an
-open set `U` of positions and an open cone `Γ`, then `Op(c)` does not remove any singularity of
-`v ∈ H^t` in `U × Γ`: `WF(v) ∩ (U × Γ) ⊆ WF(Op(c) v)`. -/
+/-- *A pseudodifferential operator is microlocally the identity where its symbol is.* If the scalar
+symbol {lean}`c` with compact spatial support equals $`1` at large frequencies on
+$`U \times \Gamma`, for an open set {lean}`U` of positions and an open cone {lean}`Γ`, then
+$`\operatorname{Op}(c)` does not remove any singularity of $`v \in H^t` in $`U \times \Gamma`:
+$`\operatorname{WF}(v) \cap (U \times \Gamma) \subseteq \operatorname{WF}(\operatorname{Op}(c) v)`.
+-/
 theorem waveFrontSet_toDistribution_inter_subset_quantizeSobolev {c : Symbol n ℂ ℂ m}
     (hc : c.HasCompactSpatialSupport) (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ))
     {U Γ : Set (CoordinateSpace n)} (hU : IsOpen U) (hΓ : IsOpen Γ)
@@ -629,9 +665,10 @@ theorem waveFrontSet_toDistribution_inter_subset_quantizeSobolev {c : Symbol n �
   exact ((hcv.add (isMicrolocallySmoothAt_of_notMem_dsupport trivial hS ξ₀)).add hD).add
     (isMicrolocallySmoothAt_of_notMem_dsupport trivial he0 ξ₀)
 
-/-- **A pseudodifferential operator is microlocally the identity where its symbol is**, as an
-equality of wave front sets: if the scalar symbol `c` with compact spatial support equals `1` at
-large frequencies on `U × Γ`, then `WF(Op(c) v)` and `WF(v)` agree on `U × Γ`. -/
+/-- *A pseudodifferential operator is microlocally the identity where its symbol is*, as an equality
+of wave front sets: if the scalar symbol {lean}`c` with compact spatial support equals $`1` at large
+frequencies on $`U \times \Gamma`, then $`\operatorname{WF}(\operatorname{Op}(c) v)` and
+$`\operatorname{WF}(v)` agree on $`U \times \Gamma`. -/
 theorem waveFrontSet_toDistribution_quantizeSobolev_inter_eq {c : Symbol n ℂ ℂ m}
     (hc : c.HasCompactSpatialSupport) (t : ℝ) (v : H^{t}(CoordinateSpace n, ℂ))
     {U Γ : Set (CoordinateSpace n)} (hU : IsOpen U) (hΓ : IsOpen Γ)
@@ -645,20 +682,23 @@ theorem waveFrontSet_toDistribution_quantizeSobolev_inter_eq {c : Symbol n ℂ �
 
 /-! ### Matrix-valued symbols
 
-A symbol with values in `V →L[ℂ] W` acts on `V`-valued distributions, whose wave front set is the
-union of the wave front sets of their components (`Distribution.vectorWaveFrontSet`). The
-component of `Op(a) v` along a functional `ℓ` on `W` is a finite sum of scalar operators applied to
-the coordinates of `v` in a basis `(e_j)` of `V`: with dual basis `(c_j)`,
-`ℓ ∘ Op(a) = ∑ⱼ Op(ℓ ∘ a ∘ e_j) ∘ c_j`. -/
+A symbol with values in continuous $`\mathbb{C}`-linear maps from $`V` to $`W` acts on $`V`-valued
+distributions, whose wave front set is the union of the wave front sets of their components
+({name}`Distribution.vectorWaveFrontSet`). The component of $`\operatorname{Op}(a) v` along a
+functional $`\mathcal{l}` on $`W` is a finite sum of scalar operators applied to the coordinates of
+$`v` in a basis $`(e_j)` of $`V`: with dual basis $`(c_j)`,
+$`\ell \circ \operatorname{Op}(a) = \sum_j \operatorname{Op}(\ell \circ a \circ e_j) \circ c_j`. -/
 
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ V]
 
-/-- **Components of a matrix-valued quantization, as distributions.** For a symbol `a` with values
-in `V →L[ℂ] W` and compact spatial support, a functional `ℓ` on `W` and a basis `(e_j)` of `V` with
-dual basis `(c_j)`, the component of `Op(a) v` along `ℓ` is, as a distribution on an open set
-`Ω ⊆ ℝⁿ`, the sum over `j` of the scalar quantizations of the entries `ℓ ∘ a ∘ e_j` applied to the
-coordinates `c_j v`. -/
+/-- *Components of a matrix-valued quantization, as distributions.* For a symbol {lean}`a` with
+values in {lean}`V →L[ℂ] W` and compact spatial support, a functional {lean}`ℓ` on {lean}`W` and a
+basis $`(e_j)` of {lean}`V` with dual basis $`(c_j)`, the component of $`\operatorname{Op}(a) v`
+along {lean}`ℓ` is, as a distribution on an open set $`\Omega \subseteq \mathbb{R}^n`, the sum over
+$`j` of the scalar quantizations of the entries $`\mathcal{l} \circ a \circ e_j` applied to the
+coordinates $`c_j v`.
+-/
 theorem mapCLM_toDistribution_quantizeSobolev_eq_sum [CompleteSpace W] {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) {ι : Type*} [Fintype ι] (b : Module.Basis ι ℂ V)
     (ℓ : W →L[ℂ] ℂ) (t : ℝ) {Ω : Opens (CoordinateSpace n)} :
@@ -675,10 +715,12 @@ theorem mapCLM_toDistribution_quantizeSobolev_eq_sum [CompleteSpace W] {a : Symb
     BesselPotentialSpace.toDistrCLM_apply] at h
   rw [← h, BesselPotentialSpace.toDistribution_toDistr_postcomp]
 
-/-- **Microlocality of matrix-valued pseudodifferential operators.** Let `a` be a symbol of order
-`m` with values in `V →L[ℂ] W` and compact spatial support, where `V` is finite-dimensional. For
-every `v ∈ H^t(ℝⁿ; V)`, the wave front set of `Op(a) v` is contained in that of `v`:
-`WF(Op(a) v) ⊆ WF(v)`, for the wave front sets of vector-valued distributions. -/
+/-- *Microlocality of matrix-valued pseudodifferential operators.* Let {lean}`a` be a symbol of
+order {lean}`m` with values in {lean}`V →L[ℂ] W` and compact spatial support, where {lean}`V` is
+finite-dimensional. For every $`v \in H^t(\mathbb{R}^n; V)`, the wave front set of
+$`\operatorname{Op}(a) v` is contained in that of {lean}`v`:
+$`\operatorname{WF}(\operatorname{Op}(a) v) \subseteq \operatorname{WF}(v)`, for the wave front sets
+of vector-valued distributions. -/
 theorem vectorWaveFrontSet_toDistribution_quantizeSobolev_subset [CompleteSpace W]
     {a : Symbol n V W m}
     (ha : a.HasCompactSpatialSupport) (t : ℝ) :
@@ -700,10 +742,10 @@ theorem vectorWaveFrontSet_toDistribution_quantizeSobolev_subset [CompleteSpace 
   rw [← BesselPotentialSpace.toDistribution_toDistr_postcomp]
   exact waveFrontSet_toDistribution_quantizeSobolev_subset _ t _ hj
 
-/-- **Pseudodifferential operators do not enlarge the singular support.** For a symbol `a` with
-values in `V →L[ℂ] W` between finite-dimensional spaces and compact spatial support, and every
-`v ∈ H^t(ℝⁿ; V)`, the singular support of `Op(a) v` is contained in the singular support of
-`v`. -/
+/-- *Pseudodifferential operators do not enlarge the singular support.* For a symbol {lean}`a` with
+values in {lean}`V →L[ℂ] W` between finite-dimensional spaces and compact spatial support, and every
+$`v \in H^t(\mathbb{R}^n; V)`, the singular support of $`\operatorname{Op}(a) v` is contained in the
+singular support of {lean}`v`. -/
 theorem singularSupport_toDistribution_quantizeSobolev_subset [FiniteDimensional ℂ W]
     {a : Symbol n V W m} (ha : a.HasCompactSpatialSupport) (t : ℝ) :
     haveI : CompleteSpace V := FiniteDimensional.completeSpace ℂ V

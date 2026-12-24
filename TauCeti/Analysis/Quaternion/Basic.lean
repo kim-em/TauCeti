@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Quaternion
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quaternionic inner-product spaces
@@ -17,26 +20,29 @@ unit vector in a seminormed module, it gives a linear isometry from the quaterni
 corresponding quaternionic line, without requiring an inner product. The file also records the
 real dimension of a finite quaternionic coordinate space, finds unit vectors orthogonal to a
 quaternionic line in real dimension above four, and packages the standard basis
-`1, i, j, k` of the quaternions as an orthonormal basis.
+$`1, i, j, k` of the quaternions as an orthonormal basis.
 
 ## Main declarations
 
-* `TauCeti.inner_op_smul_op_smul`: right multiplication by quaternions scales inner products.
-* `TauCeti.inner_op_smul_self_left_eq_zero_iff`: multiplication by a quaternion is orthogonal to a
-  vector with nonzero seminorm exactly when the quaternion is purely imaginary.
-* `TauCeti.quaternionLineIsometry`: the quaternionic line through a unit vector is linearly
+* {forward}`TauCeti.inner_op_smul_op_smul`: right multiplication by quaternions scales inner
+  products.
+* {forward}`TauCeti.inner_op_smul_self_left_eq_zero_iff`: multiplication by a quaternion is
+  orthogonal to a vector with nonzero seminorm exactly when the quaternion is purely imaginary.
+* {forward}`TauCeti.quaternionLineIsometry`: the quaternionic line through a unit vector is linearly
   isometric to the quaternions.
-* `TauCeti.orthonormal_op_smul`: right multiplication of a unit vector carries orthonormal
+* {forward}`TauCeti.orthonormal_op_smul`: right multiplication of a unit vector carries orthonormal
   families of quaternions to orthonormal families.
-* `TauCeti.exists_norm_eq_one_forall_inner_op_smul_eq_zero`: in real dimension greater than four,
-  every quaternionic line has an orthogonal unit vector.
-* `TauCeti.finrank_piLp_quaternion`: a finite quaternionic coordinate space has real dimension
-  four times the number of coordinates.
-* `TauCeti.finrank_piLp_quaternion_fin_succ`: `ℍᵏ⁺¹` has real dimension `(4k + 3) + 1`.
-* `Quaternion.orthonormalBasisOneIJK`: the basis `1, i, j, k` of `ℍ` as an orthonormal basis.
-* `Quaternion.normSq_inv_norm_smul_star`, `Quaternion.mul_inv_norm_smul_star`: for nonzero `q`,
-  normalizing `star q` by `‖q‖⁻¹` gives a unit quaternion, and right multiplication by it sends any
-  `q` to the nonnegative real quaternion `‖q‖`.
+* {forward}`TauCeti.exists_norm_eq_one_forall_inner_op_smul_eq_zero`: in real dimension greater than
+  four, every quaternionic line has an orthogonal unit vector.
+* {forward}`TauCeti.finrank_piLp_quaternion`: a finite quaternionic coordinate space has real
+  dimension four times the number of coordinates.
+* {forward}`TauCeti.finrank_piLp_quaternion_fin_succ`: $`\mathbb{H}^{k+1}` has real dimension
+  $`(4k + 3) + 1`.
+* {forward}`Quaternion.orthonormalBasisOneIJK`: the basis $`1, i, j, k` of $`\mathbb{H}` as an
+  orthonormal basis.
+* {forward}`Quaternion.normSq_inv_norm_smul_star`, {forward}`Quaternion.mul_inv_norm_smul_star`: for
+  nonzero $`q`, normalizing $`\operatorname{star}(q)` by $`\|q\|^{-1}` gives a unit quaternion, and
+  right multiplication by it sends any $`q` to the nonnegative real quaternion $`\|q\|`.
 -/
 
 public section
@@ -44,8 +50,8 @@ public section
 open Module MulOpposite Quaternion
 open scoped RealInnerProductSpace RightActions ENNReal
 
-/-- The basis `1, i, j, k` of the quaternions, as an orthonormal basis for the real inner
-product. Its coordinate isometry is `Quaternion.linearIsometryEquivTuple`. -/
+/-- The basis $`1, i, j, k` of the quaternions, as an orthonormal basis for the real inner
+product. Its coordinate isometry is {name}`Quaternion.linearIsometryEquivTuple`. -/
 noncomputable def Quaternion.orthonormalBasisOneIJK : OrthonormalBasis (Fin 4) ℝ ℍ :=
   .ofRepr linearIsometryEquivTuple
 
@@ -68,15 +74,16 @@ theorem Quaternion.toBasis_orthonormalBasisOneIJK :
   rw [OrthonormalBasis.coe_toBasis, coe_orthonormalBasisOneIJK]
   fin_cases n <;> ext <;> simp [QuaternionAlgebra.basisOneIJK, Module.Basis.coe_ofEquivFun]
 
-/-- For any nonzero Hamilton quaternion `q`, `(‖q‖⁻¹ : ℝ) • star q` has unit norm square. -/
+/-- For any nonzero Hamilton quaternion {lean}`q`, {lean}`(‖q‖⁻¹ : ℝ) • star q` has unit norm
+square. -/
 theorem Quaternion.normSq_inv_norm_smul_star {q : ℍ} (hq : q ≠ 0) :
     normSq ((‖q‖⁻¹ : ℝ) • star q) = 1 := by
   have hn : ‖q‖ ≠ 0 := norm_ne_zero_iff.2 hq
   rw [normSq_smul, normSq_star, normSq_eq_norm_mul_self]
   field_simp
 
-/-- Multiplying a Hamilton quaternion `q` on the right by `(‖q‖⁻¹ : ℝ) • star q` yields the
-nonnegative real quaternion `‖q‖`. -/
+/-- Multiplying a Hamilton quaternion {lean}`q` on the right by {lean}`(‖q‖⁻¹ : ℝ) • star q` yields
+the nonnegative real quaternion $`\|q\|`. -/
 theorem Quaternion.mul_inv_norm_smul_star (q : ℍ) :
     q * ((‖q‖⁻¹ : ℝ) • star q) = ((‖q‖ : ℝ) : ℍ) := by
   by_cases hq : q = 0
@@ -95,7 +102,7 @@ section InnerProductSpace
 variable [InnerProductSpace ℝ E]
 
 /-- Right multiplication by quaternions scales inner products by the square of the norm:
-`⟪x <• p, x <• q⟫ = ‖x‖ ^ 2 * ⟪p, q⟫`. -/
+{lean}`⟪x <• p, x <• q⟫ = ‖x‖ ^ 2 * ⟪p, q⟫`. -/
 @[simp]
 theorem inner_op_smul_op_smul (x : E) (p q : ℍ) :
     ⟪x <• p, x <• q⟫ = ‖x‖ ^ 2 * ⟪p, q⟫ := by
@@ -105,13 +112,14 @@ theorem inner_op_smul_op_smul (x : E) (p q : ℍ) :
     ← add_smul, ← op_add, hnorm, hnorm, hnorm]
   ring
 
-/-- The inner product of `x <• q` with `x` is `‖x‖ ^ 2` times the real part of `q`. -/
+/-- The inner product of $`x <\cdot q` with {lean}`x` is $`\|x\|^2` times the real part of
+{lean}`q`. -/
 @[simp]
 theorem inner_op_smul_self_left (x : E) (q : ℍ) : ⟪x <• q, x⟫ = ‖x‖ ^ 2 * q.re := by
   simpa [inner_def] using inner_op_smul_op_smul x q 1
 
-/-- Right multiplication of a vector `x` with nonzero seminorm by `q` is orthogonal to `x` exactly
-when `q` is purely imaginary. -/
+/-- Right multiplication of a vector {lean}`x` with nonzero seminorm by {lean}`q` is orthogonal to
+{lean}`x` exactly when {lean}`q` is purely imaginary. -/
 theorem inner_op_smul_self_left_eq_zero_iff {x : E} (hx : ‖x‖ ≠ 0) (q : ℍ) :
     ⟪x <• q, x⟫ = 0 ↔ q.re = 0 := by
   simp [hx]
@@ -129,8 +137,8 @@ section LineIsometry
 
 variable [Module ℝ E] [IsScalarTower ℝ ℍᵐᵒᵖ E]
 
-/-- For a unit vector `x`, right multiplication `q ↦ x <• q` is a linear isometry from the
-quaternions onto the quaternionic line through `x`. -/
+/-- For a unit vector {lean}`x`, right multiplication $`q \mapsto x <\cdot q` is a linear isometry
+from the quaternions onto the quaternionic line through {lean}`x`. -/
 noncomputable def quaternionLineIsometry {x : E} (hx : ‖x‖ = 1) : ℍ →ₗᵢ[ℝ] E where
   toLinearMap := (opLinearEquiv ℝ).toLinearMap.smulRight x
   norm_map' q := by simp [norm_smul, norm_op, hx]
@@ -147,9 +155,10 @@ section OrthogonalLine
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [Module ℍᵐᵒᵖ F]
   [IsScalarTower ℝ ℍᵐᵒᵖ F]
 
-/-- In real dimension greater than four, every quaternionic line `{x <• a}` has an orthogonal unit
-vector: the line is the image of the four-dimensional space `ℍ` under a real-linear map, so its
-orthogonal complement is nontrivial. -/
+/-- In real dimension greater than four, every quaternionic line
+{lean}`Set.range (fun a : ℍ => x <• a)` has an orthogonal unit vector: the line is the image of the
+four-dimensional space $`\mathbb{H}` under a real-linear map, so its orthogonal complement is
+nontrivial. -/
 theorem exists_norm_eq_one_forall_inner_op_smul_eq_zero (h : 4 < Module.rank ℝ F) (x : F) :
     ∃ w : F, ‖w‖ = 1 ∧ ∀ a : ℍ, ⟪x <• a, w⟫ = 0 := by
   let L : ℍ →ₗ[ℝ] F := (opLinearEquiv ℝ).toLinearMap.smulRight x
@@ -166,15 +175,15 @@ theorem exists_norm_eq_one_forall_inner_op_smul_eq_zero (h : 4 < Module.rank ℝ
 
 end OrthogonalLine
 
-/-- The quaternionic coordinate space `PiLp p (fun _ : ι ↦ ℍ)` has real dimension
-`4 * Fintype.card ι` for every `p`. -/
+/-- The quaternionic coordinate space {lean}`PiLp p (fun _ : ι ↦ ℍ)` has real dimension
+{lean}`4 * Fintype.card ι` for every {lean}`p`. -/
 theorem finrank_piLp_quaternion (p : ℝ≥0∞) (ι : Type*) [Fintype ι] :
     finrank ℝ (PiLp p fun _ : ι ↦ ℍ) = 4 * Fintype.card ι := by
   rw [(WithLp.linearEquiv p ℝ _).finrank_eq, Module.finrank_pi_fintype]
   simp [Quaternion.finrank_eq_four, mul_comm]
 
-/-- The real dimension of `ℍᵏ⁺¹` is `4k + 4`, written as `(4k + 3) + 1` so that its unit sphere,
-of dimension `4k + 3`, is visibly a sphere of a space of dimension one more. -/
+/-- The real dimension of $`\mathbb{H}^{k+1}` is $`4k + 4`, written as $`(4k + 3) + 1` so that its
+unit sphere, of dimension $`4k + 3`, is visibly a sphere of a space of dimension one more. -/
 theorem finrank_piLp_quaternion_fin_succ (p : ℝ≥0∞) (k : ℕ) :
     finrank ℝ (PiLp p fun _ : Fin (k + 1) ↦ ℍ) = 4 * k + 3 + 1 := by
   rw [finrank_piLp_quaternion, Fintype.card_fin]

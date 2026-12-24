@@ -3733,3 +3733,39 @@
 2026-12-23 23:38:31 chunk 89: 3 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PrincipalSymbol/Prod.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Rellich.lean
 2026-12-23 23:40:34 chunk 89 done in 123s: 3 files, chunk cost $0.53, escalated 2, errors 0; total 25168 files, $1689.19
 2026-12-23 23:40:35 chunk 90: 6 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PrincipalSymbol/ExternalProduct.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ResolventParametrix/NegativePower/PrincipalSymbol.lean
+2026-12-23 23:43:08 chunk 90 done in 153s: 6 files, chunk cost $0.83, escalated 1, errors 0; total 25174 files, $1690.02
+2026-12-23 23:43:09 chunk 91: 7 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ResolventParametrix/PositivePower.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ResolventParametrix/WeakParameter/ClassicalPower.lean
+2026-12-23 23:44:32 chunk 91 done in 83s: 7 files, chunk cost $0.57, escalated 0, errors 0; total 25181 files, $1690.59
+2026-12-23 23:44:33 chunk 92: 6 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ResolventParametrix/WeakParameter/Basic.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/SchwartzKernel.lean
+2026-12-23 23:45:35 chunk 92 done in 63s: 6 files, chunk cost $0.70, escalated 0, errors 0; total 25187 files, $1691.29
+2026-12-23 23:45:36 chunk 93: 5 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/SmoothKernel.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Sobolev/Multiplication.lean
+2026-12-23 23:46:23 chunk 93 done in 47s: 5 files, chunk cost $0.32, escalated 0, errors 0; total 25192 files, $1691.61
+2026-12-23 23:46:23 chunk 94: 4 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Sobolev/ProductChart.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Sobolev/Smoothing.lean
+2026-12-23 23:47:17 chunk 94 done in 53s: 4 files, chunk cost $0.31, escalated 0, errors 0; total 25196 files, $1691.92
+2026-12-23 23:47:18 chunk 95: 1 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Spectrum.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Spectrum.lean
+2026-12-23 23:47:53 chunk 95 done in 35s: 1 files, chunk cost $0.09, escalated 0, errors 0; total 25197 files, $1692.01
+2026-12-23 23:47:54 chunk 96: 5 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Sobolev.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Symbol/DirectSum.lean
+2026-12-23 23:49:45 chunk 96 done in 111s: 5 files, chunk cost $0.81, escalated 1, errors 0; total 25202 files, $1692.81
+2026-12-23 23:49:46 chunk 97: 5 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Symbol/Quantization.lean to TauCeti/Analysis/Pseudodifferential/MicrolocalCutoff.lean
+2026-12-23 23:51:14 chunk 97 done in 88s: 5 files, chunk cost $0.60, escalated 1, errors 0; total 25207 files, $1693.41
+2026-12-23 23:51:15 chunk 98: 12 files from TauCeti/Analysis/Pseudodifferential/Microlocal.lean to TauCeti/Analysis/Pseudodifferential/Positivity.lean
+2026-12-23 23:52:46 chunk 98 done in 91s: 12 files, chunk cost $0.90, escalated 1, errors 0; total 25219 files, $1694.31
+2026-12-23 23:52:47 chunk 99: 6 files from TauCeti/Analysis/Pseudodifferential/ProperSupport/Adjoint.lean to TauCeti/Analysis/Pseudodifferential/ProperSupport/Differential/System.lean
+2026-12-23 23:54:56 chunk 99 done in 128s: 6 files, chunk cost $0.94, escalated 3, errors 0; total 25225 files, $1695.25
+2026-12-23 23:54:56 chunk 100: 8 files from TauCeti/Analysis/Pseudodifferential/ProperSupport/Distribution.lean to TauCeti/Analysis/Pseudodifferential/Pseudolocality.lean
+2026-12-23 23:56:24 chunk 100 done in 88s: 8 files, chunk cost $0.95, escalated 1, errors 0; total 25233 files, $1696.20
+2026-12-23 23:56:25 chunk 101: 7 files from TauCeti/Analysis/Pseudodifferential/ProperSupport/SobolevTestOperator.lean to TauCeti/Analysis/Pseudodifferential/Rpow.lean
+2026-12-23 23:58:37 chunk 101 done in 132s: 7 files, chunk cost $1.40, escalated 4, errors 0; total 25240 files, $1697.60
+2026-12-23 23:58:38 chunk 102: 19 files from TauCeti/Analysis/Pseudodifferential/ProperSupport/Microlocality.lean to TauCeti/Analysis/Pseudodifferential/Symbol/Classical/Map.lean
+2026-12-24 00:01:03 chunk 102 done in 145s: 19 files, chunk cost $2.01, escalated 3, errors 0; total 25259 files, $1699.61
+2026-12-24 00:01:03 chunk 103: 21 files from TauCeti/Analysis/Pseudodifferential/Symbol/Classical/ExternalProduct.lean to TauCeti/Analysis/Pseudodifferential/Symbol/Map.lean
+2026-12-24 00:04:36 chunk 103 done in 212s: 21 files, chunk cost $2.42, escalated 7, errors 0; total 25280 files, $1702.03
+2026-12-24 00:04:37 chunk 104: 25 files from TauCeti/Analysis/Pseudodifferential/Symbol/Parameter/AsymptoticSum.lean to TauCeti/Analysis/Pseudodifferential/Symbol/PrincipalLift.lean
+2026-12-24 00:06:58 chunk 104 done in 141s: 25 files, chunk cost $2.10, escalated 5, errors 0; total 25305 files, $1704.13
+2026-12-24 00:06:59 chunk 105: 13 files from TauCeti/Analysis/Pseudodifferential/Symbol/Pullback.lean to TauCeti/Analysis/Pseudodifferential/Symbol/WeakParameter/Expansion/NegativePower.lean
+2026-12-24 00:08:00 chunk 105 done in 62s: 13 files, chunk cost $1.03, escalated 0, errors 0; total 25318 files, $1705.16
+2026-12-24 00:08:01 chunk 106: 6 files from TauCeti/Analysis/Pseudodifferential/Symbol/WeakParameter/Expansion/OperatorParametrix.lean to TauCeti/Analysis/Pseudodifferential/Symbol/WeakParameter/ParameterElliptic.lean
+2026-12-24 00:10:05 chunk 106 done in 124s: 6 files, chunk cost $0.63, escalated 2, errors 0; total 25324 files, $1705.79
+2026-12-24 00:10:06 chunk 107: 20 files from TauCeti/Analysis/Pseudodifferential/Symbol/WeakParameter/NegativePower.lean to TauCeti/Analysis/QuantumMetric/Topology.lean
+2026-12-24 00:12:49 chunk 107 done in 163s: 20 files, chunk cost $1.58, escalated 3, errors 0; total 25344 files, $1707.38
+2026-12-24 00:12:50 chunk 108: 27 files from TauCeti/Analysis/Quasiregular/ACL.lean to TauCeti/Analysis/Quaternion/Reflection.lean

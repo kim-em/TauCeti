@@ -7,33 +7,38 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Comp
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing symbols
 
-A symbol is *smoothing* (`TauCeti.Symbol.IsSmoothing`), or of order `-∞`, if its coefficient is a
-symbol of every real order. Smoothing symbols are closed under the linear operations, order
-inclusions, and spatial and frequency derivatives, and they form a two-sided ideal under pointwise
-composition (`TauCeti.Symbol.IsSmoothing.comp_right`, `TauCeti.Symbol.IsSmoothing.comp_left`).
+A symbol is _smoothing_ ({forward}`TauCeti.Symbol.IsSmoothing`), or of order $`-\infty`, if its
+coefficient is a symbol of every real order. Smoothing symbols are closed under the linear
+operations, order inclusions, and spatial and frequency derivatives, and they form a two-sided ideal
+under pointwise composition ({forward}`TauCeti.Symbol.IsSmoothing.comp_right`,
+{forward}`TauCeti.Symbol.IsSmoothing.comp_left`).
 
 A smooth coefficient vanishing at all large frequencies is smoothing
-(`TauCeti.Symbol.ofBoundedFrequencySupport`,
-`TauCeti.Symbol.isSmoothing_ofBoundedFrequencySupport`,
-`TauCeti.Symbol.isSmoothing_of_coefficient_eq_zero`), also when the radius beyond which it vanishes
-depends on the compact set of positions
-(`TauCeti.Symbol.isSmoothing_of_forall_isCompact_coefficient_eq_zero`), with uniform estimates for
-compact families (`TauCeti.Symbol.exists_bound_of_continuous_iteratedFDeriv_of_eq_zero`).
+({forward}`TauCeti.Symbol.ofBoundedFrequencySupport`,
+{forward}`TauCeti.Symbol.isSmoothing_ofBoundedFrequencySupport`,
+{forward}`TauCeti.Symbol.isSmoothing_of_coefficient_eq_zero`), also when the radius beyond which it
+vanishes depends on the compact set of positions
+({forward}`TauCeti.Symbol.isSmoothing_of_forall_isCompact_coefficient_eq_zero`), with uniform
+estimates for compact families
+({forward}`TauCeti.Symbol.exists_bound_of_continuous_iteratedFDeriv_of_eq_zero`).
 
 In positive dimension a nonzero constant is a symbol of no negative order
-(`TauCeti.Symbol.not_exists_coefficient_eq_const`) and hence not smoothing
-(`TauCeti.Symbol.isSmoothing_const_iff`). On `ℝ⁰`, where the only frequency is `0`, every symbol is
-smoothing (`TauCeti.Symbol.isSmoothing_of_dim_eq_zero`).
+({forward}`TauCeti.Symbol.not_exists_coefficient_eq_const`) and hence not smoothing
+({forward}`TauCeti.Symbol.isSmoothing_const_iff`). On $`\mathbb{R}^0`, where the only frequency is
+$`0`, every symbol is smoothing ({forward}`TauCeti.Symbol.isSmoothing_of_dim_eq_zero`).
 
 ## References
 
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.15).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.1.
 -/
 
 public section
@@ -49,8 +54,8 @@ namespace Symbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m m' : ℝ}
 
-/-- A symbol is *smoothing*, or of order `-∞`, if its coefficient is a symbol of every real order:
-the smoothing symbols are the intersection of all the classes `S^m_{1,0}`. -/
+/-- A symbol is _smoothing_, or of order $`-\infty`, if its coefficient is a symbol of every real
+order: the smoothing symbols are the intersection of all the classes $`S^m_{1,0}`. -/
 def IsSmoothing (a : Symbol n V W m) : Prop :=
   ∀ m' : ℝ, ∃ b : Symbol n V W m', b.coefficient = a.coefficient
 
@@ -60,9 +65,10 @@ theorem isSmoothing_iff {a : Symbol n V W m} :
     a.IsSmoothing ↔ ∀ m' : ℝ, ∃ b : Symbol n V W m', b.coefficient = a.coefficient := Iff.rfl
 
 /-- The estimates characterizing smoothing symbols: a symbol is smoothing exactly when, for every
-real order `m'`, every compact set `K` of positions and all words `α` and `β`, the mixed derivative
-`∂_x^α ∂_ξ^β a(x, ξ)` is bounded by `C ⟨ξ⟩^(m' - |β|)` for all `x ∈ K` and all frequencies `ξ`,
-with a constant `C` depending on `m'`, `K`, `α` and `β`. -/
+real order $`m'`, every compact set $`K` of positions and all words $`\alpha` and $`\beta`, the
+mixed derivative $`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)` is bounded by
+$`C \langle\xi\rangle^{m' - |\beta|}` for all $`x \in K` and all frequencies $`\xi`, with a constant
+$`C` depending on $`m'`, $`K`, $`\alpha` and $`\beta`. -/
 theorem isSmoothing_iff_forall_exists_bound {a : Symbol n V W m} :
     a.IsSmoothing ↔ ∀ m' : ℝ, ∀ K : Set (CoordinateSpace n), IsCompact K → ∀ α β : List (Fin n),
       ∃ C : ℝ, 0 ≤ C ∧ ∀ x ∈ K, ∀ ξ,
@@ -71,7 +77,8 @@ theorem isSmoothing_iff_forall_exists_bound {a : Symbol n V W m} :
   obtain ⟨b, hb⟩ := h m'
   exact hb ▸ b.exists_bound K hK α β
 
-/-- A symbol is smoothing iff for every `N` its coefficient is that of a symbol of order `m - N`. -/
+/-- A symbol is smoothing iff for every $`N` its coefficient is that of a symbol of order $`m - N`.
+-/
 theorem isSmoothing_iff_forall_nat {a : Symbol n V W m} :
     a.IsSmoothing ↔ ∀ N : ℕ, ∃ b : Symbol n V W (m - N), b.coefficient = a.coefficient := by
   refine ⟨fun h N => h _, fun h m' => (h ⌈m - m'⌉₊).elim fun b hb => ?_⟩
@@ -145,9 +152,10 @@ theorem IsSmoothing.comp_left {a : Symbol n V W m} (ha : a.IsSmoothing) (b : Sym
   obtain ⟨a', ha'⟩ := ha (m'' - m')
   exact ⟨Symbol.inclusion (by linarith) (b.comp a'), funext fun p => by simp [ha']⟩
 
-/-- **Uniform estimates for compact families vanishing at large frequencies.** Smooth `f y`, for `y`
-in a compact `Y`, with jointly continuous jets, vanishing on each compact `K` of positions beyond a
-radius `R_K` independent of `y`, satisfy the estimates of every order on `K`, uniformly in `y`. -/
+/-- *Uniform estimates for compact families vanishing at large frequencies.* Smooth $`f(y)`, for
+$`y` in a compact {lean}`Y`, with jointly continuous jets, vanishing on each compact {lean}`K` of
+positions beyond a radius $`R_K` independent of $`y`, satisfy the estimates of every order on
+{lean}`K`, uniformly in $`y`. -/
 theorem exists_bound_of_continuous_iteratedFDeriv_of_eq_zero {Y : Type*} [TopologicalSpace Y]
     [CompactSpace Y] {f : Y → CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
     (hf : ∀ y, ContDiff ℝ ∞ (f y)) (hjets : ∀ k : ℕ, Continuous
@@ -180,8 +188,8 @@ theorem exists_bound_of_continuous_iteratedFDeriv_of_eq_zero {Y : Type*} [Topolo
     rw [hzero.mixedDeriv_eq, mixedDeriv_zero, norm_zero]
     exact mul_nonneg (le_max_right _ _) (rpow_weight_pos ξ _).le
 
-/-- A smooth coefficient vanishing at every frequency of norm at least `R`, such as the difference
-of two cut-off expansions, is a symbol of every order `m`. -/
+/-- A smooth coefficient vanishing at every frequency of norm at least {lean}`R`, such as the
+difference of two cut-off expansions, is a symbol of every order {lean}`m`. -/
 def ofBoundedFrequencySupport (f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W)
     (hf : ContDiff ℝ ∞ f) (R : ℝ) (hR : ∀ x ξ, R ≤ ‖ξ‖ → f (x, ξ) = 0) : Symbol n V W m where
   coefficient := f
@@ -204,10 +212,10 @@ theorem isSmoothing_ofBoundedFrequencySupport
     (ofBoundedFrequencySupport f hf R hR : Symbol n V W m).IsSmoothing :=
   fun _ => ⟨ofBoundedFrequencySupport f hf R hR, rfl⟩
 
-/-- A symbol is smoothing if on every compact set `K` of positions it vanishes at all frequencies
-of norm at least some radius `R_K`. The radius may grow with `K`, as it does for the difference
-`χ(L(x) ξ) - χ(ξ)` of a frequency cutoff and its composition with a position-dependent linear
-change of frequency `L(x)`. -/
+/-- A symbol is smoothing if on every compact set $`K` of positions it vanishes at all frequencies
+of norm at least some radius $`R_K`. The radius may grow with $`K`, as it does for the difference
+$`\chi(L(x) \xi) - \chi(\xi)` of a frequency cutoff and its composition with a position-dependent
+linear change of frequency $`L(x)`. -/
 theorem isSmoothing_of_forall_isCompact_coefficient_eq_zero {a : Symbol n V W m}
     (ha : ∀ K : Set (CoordinateSpace n), IsCompact K →
       ∃ R, ∀ x ∈ K, ∀ ξ, R ≤ ‖ξ‖ → a.coefficient (x, ξ) = 0) : a.IsSmoothing :=
@@ -216,13 +224,14 @@ theorem isSmoothing_of_forall_isCompact_coefficient_eq_zero {a : Symbol n V W m}
       (fun _ => (a.contDiff_coefficient.continuous_iteratedFDeriv (by simp)).comp continuous_snd)
       (fun K hK => (ha K hK).imp fun _ h _ => h) m' hK α β).imp fun _ h => ⟨h.1, h.2 ()⟩
 
-/-- A symbol vanishing at every frequency of norm at least `R` is smoothing. -/
+/-- A symbol vanishing at every frequency of norm at least {lean}`R` is smoothing. -/
 theorem isSmoothing_of_coefficient_eq_zero {a : Symbol n V W m} (R : ℝ)
     (ha : ∀ x ξ, R ≤ ‖ξ‖ → a.coefficient (x, ξ) = 0) : a.IsSmoothing :=
   isSmoothing_of_forall_isCompact_coefficient_eq_zero fun _ _ => ⟨R, fun x _ ξ hξ => ha x ξ hξ⟩
 
-/-- A smooth coefficient that agrees with a symbol `b` of order `m` at all frequencies of norm at
-least `R` is itself a symbol of order `m`: the difference vanishes at large frequencies. -/
+/-- A smooth coefficient that agrees with a symbol {lean}`b` of order {lean}`m` at all frequencies
+of norm at least {lean}`R` is itself a symbol of order {lean}`m`: the difference vanishes at large
+frequencies. -/
 theorem exists_coefficient_eq_of_forall_le_norm
     {f : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W} (hf : ContDiff ℝ ∞ f)
     (b : Symbol n V W m) (R : ℝ) (h : ∀ x ξ, R ≤ ‖ξ‖ → f (x, ξ) = b.coefficient (x, ξ)) :
@@ -231,7 +240,8 @@ theorem exists_coefficient_eq_of_forall_le_norm
     fun x ξ hξ => sub_eq_zero.2 (h x ξ hξ), by simp⟩
 
 /-- In positive dimension, a nonzero constant is a symbol of no negative order: along a ray of
-frequencies the weight `⟨ξ⟩ ^ m` tends to `0`, while the coefficient stays the fixed `T`. -/
+frequencies the weight $`\langle\xi\rangle^m` tends to $`0`, while the coefficient stays the fixed
+{lean}`T`. -/
 theorem not_exists_coefficient_eq_const [NeZero n] {T : V →L[ℂ] W} (hT : T ≠ 0) (hm : m < 0) :
     ¬∃ a : Symbol n V W m, ∀ p, a.coefficient p = T := fun ⟨a, ha⟩ => by
   obtain ⟨C, -, hC⟩ := a.exists_bound {0} isCompact_singleton [] []
@@ -245,15 +255,16 @@ theorem not_exists_coefficient_eq_const [NeZero n] {T : V →L[ℂ] W} (hT : T �
   linarith
 
 /-- In positive dimension, a nonzero constant symbol is not smoothing: it does not even have order
-`-2`. On `ℝ⁰` every symbol is smoothing (`TauCeti.Symbol.isSmoothing_of_dim_eq_zero`). -/
+$`-2`. On $`\mathbb{R}^0` every symbol is smoothing
+({forward}`TauCeti.Symbol.isSmoothing_of_dim_eq_zero`). -/
 theorem isSmoothing_const_iff (hn : n ≠ 0) {T : V →L[ℂ] W} :
     (const T : Symbol n V W 0).IsSmoothing ↔ T = 0 := by
   refine ⟨fun h => of_not_not fun hT => ?_, fun h => h ▸ fun _ => ⟨0, by funext p; simp⟩⟩
   have : NeZero n := ⟨hn⟩
   exact not_exists_coefficient_eq_const hT (by norm_num) ((h (-2)).imp fun b hb _ => by simp [hb])
 
-/-- **Symbols on `ℝ⁰` are smoothing.** The only frequency is `0`, where `⟨ξ⟩ = 1`, so the estimates
-of every order hold with the same constants. -/
+/-- *Symbols on $`\mathbb{R}^0` are smoothing.* The only frequency is $`0`, where
+$`\langle\xi\rangle = 1`, so the estimates of every order hold with the same constants. -/
 theorem isSmoothing_of_dim_eq_zero (hn : n = 0) (a : Symbol n V W m) : a.IsSmoothing := by
   subst hn
   refine isSmoothing_iff_forall_exists_bound.2 fun m' K hK α β ↦ ?_

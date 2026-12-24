@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Deriv
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient maps of classical symbols
@@ -17,11 +20,11 @@ by the identity and pointwise adjoints of symbols between complex Hilbert spaces
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5
   and Proposition 18.1.3.
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI*, September 2008,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_, September 2008,
   Lecture I, (1.17) and (4.1)–(4.6).
-* R. B. Melrose, *Introduction to Microlocal Analysis*, Chapter 2, §2.9, Lemma 2.5.
+* R. B. Melrose, _Introduction to Microlocal Analysis_, Chapter 2, §2.9, Lemma 2.5.
 -/
 
 public section
@@ -42,9 +45,9 @@ section Map
 variable {V' W' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [NormedAddCommGroup W']
   [NormedSpace ℂ W'] (Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W'))
 
-/-- The image `(x, ξ) ↦ Φ (a(x, ξ))` of a classical symbol under a continuous real-linear map `Φ`
-of the coefficient spaces is classical of the same order, with the images `Φ ∘ a_{m-j}` of the
-homogeneous terms of `a`. -/
+/-- The image $`(x, \xi) \mapsto \Phi (a(x, \xi))` of a classical symbol under a continuous
+real-linear map {lean}`Φ` of the coefficient spaces is classical of the same order, with the images
+$`\Phi \circ a_{m-j}` of the homogeneous terms of {lean}`a`. -/
 def map (a : ClassicalSymbol n V W m) : ClassicalSymbol n V' W' m where
   toSymbol := a.toSymbol.map Φ
   term j := (a.term j).map Φ
@@ -78,9 +81,9 @@ theorem frequencyDeriv_map (j : Fin n) :
   apply ext
   simp only [toSymbol_frequencyDeriv, toSymbol_map, Symbol.frequencyDeriv_map]
 
-/-- If every value of the full symbol of a classical symbol commutes with an operator `T`, so does
-every value of each of its homogeneous terms. The images of `a` under left and right composition
-with `T` have the same full symbol, hence the same terms. -/
+/-- If every value of the full symbol of a classical symbol commutes with an operator {lean}`T`, so
+does every value of each of its homogeneous terms. The images of {lean}`a` under left and right
+composition with {lean}`T` have the same full symbol, hence the same terms. -/
 theorem commute_coefficient_term {a : ClassicalSymbol n V V m} {T : V →L[ℂ] V}
     (h : ∀ p, Commute (a.toSymbol.coefficient p) T) (j : ℕ)
     (p : CoordinateSpace n × CoordinateSpace n) : Commute ((a.term j).coefficient p) T := by
@@ -98,10 +101,11 @@ end Map
 section Scalar
 
 variable (V) in
-/-- The classical symbol `p · Id_V` with values in the endomorphisms of `V`, for a scalar classical
-symbol `p`, as a linear map. Its full symbol and its homogeneous terms are those of `p` times the
-identity (`TauCeti.ClassicalSymbol.coefficient_toSymbol_scalar`,
-`TauCeti.ClassicalSymbol.coefficient_term_scalar`). -/
+/-- The classical symbol $`p \cdot \operatorname{Id}_V` with values in the endomorphisms of
+{lean}`V`, for a scalar classical symbol $`p`, as a linear map. Its full symbol and its homogeneous
+terms are those of $`p` times the identity
+({forward}`TauCeti.ClassicalSymbol.coefficient_toSymbol_scalar`,
+{forward}`TauCeti.ClassicalSymbol.coefficient_term_scalar`). -/
 def scalar : ClassicalSymbol n ℂ ℂ m →ₗ[ℂ] ClassicalSymbol n V V m where
   toFun p := p.map
     (((ContinuousLinearMap.apply ℂ ℂ (1 : ℂ)).smulRight
@@ -133,13 +137,14 @@ theorem frequencyDeriv_scalar (j : Fin n) :
     frequencyDeriv j (scalar V p) = scalar V (frequencyDeriv j p) := by
   simp [scalar]
 
-/-- Every value of `p · Id_V` commutes with every operator on `V`. -/
+/-- Every value of $`p \cdot \operatorname{Id}_V` commutes with every operator on {lean}`V`. -/
 theorem commute_coefficient_toSymbol_scalar (z : CoordinateSpace n × CoordinateSpace n)
     (T : V →L[ℂ] V) : Commute ((scalar V p).toSymbol.coefficient z) T := by
   rw [coefficient_toSymbol_scalar, ← ContinuousLinearMap.one_def]
   exact (Commute.one_left T).smul_left _
 
-/-- If `p` vanishes for positions outside a compact set, so does `p · Id_V`. -/
+/-- If {lean}`p` vanishes for positions outside a compact set, so does
+$`p \cdot \operatorname{Id}_V`. -/
 theorem hasCompactSpatialSupport_toSymbol_scalar (hp : p.toSymbol.HasCompactSpatialSupport) :
     (scalar V p).toSymbol.HasCompactSpatialSupport := by
   simpa [scalar] using hp.map _
@@ -155,10 +160,12 @@ open ContinuousLinearMap (adjointRealCLM adjointRealCLM_apply)
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteSpace V]
   [NormedAddCommGroup W] [InnerProductSpace ℂ W] [CompleteSpace W]
 
-/-- The pointwise adjoint `(x, ξ) ↦ a(x, ξ)†` of a classical symbol between Hilbert spaces: a
-classical symbol of the same order, whose homogeneous terms are the pointwise adjoints of those of
-`a`. Its quantization is not the formal adjoint of `Op(a)`; that is the quantization of
-`TauCeti.ClassicalSymbol.adjoint`, of which `a†` is the leading term. -/
+/-- The pointwise adjoint $`(x, \xi) \mapsto a(x, \xi)^\dagger` of a classical symbol between
+Hilbert spaces: a classical symbol of the same order, whose homogeneous terms are the pointwise
+adjoints of those of {lean}`a`. Its quantization is not the formal adjoint of
+$`\operatorname{Op}(a)`; that is the quantization of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Adjoint.Classical")}`TauCeti.ClassicalSymbol.adjoint`,
+of which $`a^\dagger` is the leading term. -/
 def pointwiseAdjoint (a : ClassicalSymbol n V W m) : ClassicalSymbol n W V m :=
   a.map adjointRealCLM
 
@@ -174,7 +181,8 @@ theorem term_pointwiseAdjoint (j : ℕ) : a.pointwiseAdjoint.term j = (a.term j)
   funext z
   simp [pointwiseAdjoint, adjointRealCLM_apply]
 
-/-- The principal symbol of `a†` is the pointwise adjoint of the principal symbol of `a`. -/
+/-- The principal symbol of $`a^\dagger` is the pointwise adjoint of the principal symbol of
+{lean}`a`. -/
 @[simp]
 theorem principal_pointwiseAdjoint : a.pointwiseAdjoint.principal = a.principal.adjoint := by
   ext1

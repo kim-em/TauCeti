@@ -16,73 +16,83 @@ import TauCeti.Analysis.Complex.Sector.Bounds
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized resolvent and the resolvent of a parameter-elliptic symbol
 
-Let `p` be a symbol of order `d` with values in the endomorphisms of `V`, the symbol of an operator
-`A` whose resolvent `(A - λ)⁻¹` is to be approximated. In the reciprocal parameter `r = 1 / λ` of
-the weakly parameter-dependent calculus (`TauCeti.WeakParameterSymbol`), the first approximation
-is the pointwise *normalized resolvent*
+Let $`p` be a symbol of order $`d` with values in the endomorphisms of $`V`, the symbol of an
+operator $`A` whose resolvent $`(A - \lambda)^{-1}` is to be approximated. In the reciprocal
+parameter $`r = 1 / \lambda` of the weakly parameter-dependent calculus
+({name}`TauCeti.WeakParameterSymbol`), the first approximation is the pointwise _normalized
+resolvent_
 
-`(1 - r p(x, ξ))⁻¹ = -λ (p(x, ξ) - λ)⁻¹`.
+$`(1 - r p(x, \xi))^{-1} = -\lambda (p(x, \xi) - \lambda)^{-1}`.
 
-This file shows that it is a weakly parameter-dependent symbol of frequency order `0` and
-anisotropy `d`, as soon as `p` is *parameter-elliptic* on the set `R` of reciprocal parameters
-(`TauCeti.Symbol.IsParameterElliptic`): for `r ∈ R` the values `1 - r p(x, ξ)` are invertible,
-with
+This file shows that it is a weakly parameter-dependent symbol of frequency order $`0` and
+anisotropy $`d`, as soon as $`p` is _parameter-elliptic_ on the set $`R` of reciprocal parameters
+({forward}`TauCeti.Symbol.IsParameterElliptic`): for $`r \in R` the values $`1 - r p(x, \xi)` are
+invertible, with
 
-`‖(1 - r p(x, ξ))⁻¹‖ ≤ C (1 + ‖r‖ ⟨ξ⟩ ^ d)⁻¹`
+$`\|(1 - r p(x, \xi))^{-1}\| \le C (1 + \|r\| \langle\xi\rangle^d)^{-1}`
 
-for positions in each compact set, uniformly in `r ∈ R` and the frequency. This is the
+for positions in each compact set, uniformly in $`r \in R` and the frequency. This is the
 parameter-ellipticity of Grubb and Seeley, written in the reciprocal parameter: the resolvent decays
-like `(⟨ξ⟩ ^ d + ‖λ‖)⁻¹`.
+like $`(\langle\xi\rangle^d + \|\lambda\|)^{-1}`.
 
-* `TauCeti.WeakParameterSymbol.normalizedResolvent`: the weakly parameter-dependent symbol
-  `(x, ξ, r) ↦ (1 - r p(x, ξ))⁻¹`, extended by zero outside `R`. It is a two-sided inverse of
-  `1 - r p(x, ξ)` for `r ∈ R`
-  (`TauCeti.WeakParameterSymbol.comp_coefficient_normalizedResolvent`,
-  `TauCeti.WeakParameterSymbol.coefficient_normalizedResolvent_comp`).
-* `TauCeti.WeakParameterSymbol.iteratedDeriv_coefficient_normalizedResolvent`: its `j`-th
-  derivative in the parameter is `j! p(x, ξ) ^ j ((1 - r p(x, ξ))⁻¹) ^ (j + 1)`, which therefore
-  has frequency order `d j`.
-* `TauCeti.WeakParameterSymbol.coefficient_normalizedResolvent_inv`: at the spectral parameter
-  `λ = r⁻¹` it is `-λ (p(x, ξ) - λ)⁻¹`.
-* `TauCeti.WeakParameterSymbol.resolvent`: the resolvent symbol `(λ - p(x, ξ))⁻¹`, that is
-  `r (1 - r p(x, ξ))⁻¹`, extended by zero outside `R`. It is a weakly parameter-dependent symbol of
-  frequency order `-d` and anisotropy `d`: one factor `r` turns the normalized resolvent, of size
-  `(1 + ‖r‖ ⟨ξ⟩ ^ d)⁻¹`, into a symbol of size `⟨ξ⟩ ^ (-d)`. Its `(j + 1)`-th parameter derivative
-  is `(j + 1)! p(x, ξ) ^ j ((1 - r p(x, ξ))⁻¹) ^ (j + 2)`
-  (`TauCeti.WeakParameterSymbol.iteratedDeriv_succ_coefficient_resolvent`), and it inverts
-  `1 - r p(x, ξ)` up to the factor `r` (`TauCeti.WeakParameterSymbol.coefficient_resolvent_comp`,
-  `TauCeti.WeakParameterSymbol.comp_coefficient_resolvent`). Composing with it lowers the frequency
-  order by `d` while absorbing a factor `r`, which is how the correction terms of the parametrix of
-  `1 - r p` are built (`TauCeti.WeakParameterSymbol.leftNormalizedResolventTerms`).
-* `TauCeti.Symbol.isParameterElliptic_of_coefficient_eq_smul`: an elliptic scalar symbol
-  `w(x, ξ) • id` with `w ≥ 0` is parameter-elliptic on every sector `Re r ≤ c ‖r‖` with `c < 1`.
-* `TauCeti.Symbol.isParameterElliptic_besselPotential`: in particular the Bessel weight
-  `⟨ξ / 2π⟩ ^ d` of every real order `d` (`TauCeti.Symbol.besselPotential`) is, so that the
-  normalized resolvent of the Bessel potential `(1 - Δ / 4π²) ^ (d / 2)` is a weakly
-  parameter-dependent symbol.
+* {forward}`TauCeti.WeakParameterSymbol.normalizedResolvent`: the weakly parameter-dependent symbol
+  $`(x, \xi, r) \mapsto (1 - r p(x, \xi))^{-1}`, extended by zero outside $`R`. It is a two-sided
+  inverse of $`1 - r p(x, \xi)` for $`r \in R`
+  ({forward}`TauCeti.WeakParameterSymbol.comp_coefficient_normalizedResolvent`,
+  {forward}`TauCeti.WeakParameterSymbol.coefficient_normalizedResolvent_comp`).
+* {forward}`TauCeti.WeakParameterSymbol.iteratedDeriv_coefficient_normalizedResolvent`: its $`j`-th
+  derivative in the parameter is $`j! p(x, \xi)^j ((1 - r p(x, \xi))^{-1})^{j + 1}`, which therefore
+  has frequency order $`d j`.
+* {forward}`TauCeti.WeakParameterSymbol.coefficient_normalizedResolvent_inv`: at the spectral
+  parameter $`\lambda = r^{-1}` it is $`-\lambda (p(x, \xi) - \lambda)^{-1}`.
+* {forward}`TauCeti.WeakParameterSymbol.resolvent`: the resolvent symbol
+  $`(\lambda - p(x, \xi))^{-1}`, that is $`r (1 - r p(x, \xi))^{-1}`, extended by zero outside $`R`.
+  It is a weakly parameter-dependent symbol of frequency order $`-d` and anisotropy $`d`: one factor
+  $`r` turns the normalized resolvent, of size $`(1 + \|r\| \langle\xi\rangle^d)^{-1}`, into a
+  symbol of size $`\langle\xi\rangle^{-d}`. Its $`(j + 1)`-th parameter derivative is
+  $`(j + 1)! p(x, \xi)^j ((1 - r p(x, \xi))^{-1})^{j + 2}`
+  ({forward}`TauCeti.WeakParameterSymbol.iteratedDeriv_succ_coefficient_resolvent`), and it inverts
+  $`1 - r p(x, \xi)` up to the factor $`r`
+  ({forward}`TauCeti.WeakParameterSymbol.coefficient_resolvent_comp`,
+  {forward}`TauCeti.WeakParameterSymbol.comp_coefficient_resolvent`). Composing with it lowers the
+  frequency order by $`d` while absorbing a factor $`r`, which is how the correction terms of the
+  parametrix of $`1 - r p` are built
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Symbol.WeakParameter.Parametrix")}`TauCeti.WeakParameterSymbol.leftNormalizedResolventTerms`).
+* {forward}`TauCeti.Symbol.isParameterElliptic_of_coefficient_eq_smul`: an elliptic scalar symbol
+  $`w(x, \xi) \cdot id` with $`w \ge 0` is parameter-elliptic on every sector
+  $`\operatorname{Re} r \le c \|r\|` with $`c < 1`.
+* {forward}`TauCeti.Symbol.isParameterElliptic_besselPotential`: in particular the Bessel weight
+  $`\langle\xi / 2\pi\rangle^d` of every real order $`d` ({name}`TauCeti.Symbol.besselPotential`)
+  is, so that the normalized resolvent of the Bessel potential $`(1 - \Delta / 4\pi^2)^{d / 2}` is a
+  weakly parameter-dependent symbol.
 
 ## Implementation notes
 
-The estimates are proved at one point `(x, ξ)` at a time, after dilating the frequency by
-`t = ⟨ξ⟩`. The derivatives at `(0, 0)` of `(y, v) ↦ 1 - r p(x + y, ξ + t v)` are of the size
-`s = 1 + ‖r‖ ⟨ξ⟩ ^ d` of the function itself, because each frequency derivative of `p` gains a
-factor `⟨ξ⟩⁻¹` which the dilation compensates (`TauCeti.mixedDeriv_comp_add_smul`). By
-parameter-ellipticity its inverse at `(0, 0)` has size `1 / s`, so the derivatives of the inverse
-have size `1 / s ≤ 1` there (`TauCeti.exists_norm_iteratedFDeriv_clm_inverse_le`), with constants
-independent of `r`, `x` and `ξ`. Undoing the dilation gives the symbol estimates of order `0`, and
-the Leibniz rule those of the parameter derivatives `j! p ^ j ((1 - r p)⁻¹) ^ (j + 1)`, of order
-`d j`. For the resolvent, the bound `1 / s` on the derivatives of the dilated inverse is kept:
-`‖r‖ / s ≤ ⟨ξ⟩ ^ (-d)` gives the estimates of order `-d`.
+The estimates are proved at one point $`(x, \xi)` at a time, after dilating the frequency by
+$`t = \langle\xi\rangle`. The derivatives at $`(0, 0)` of
+$`(y, v) \mapsto 1 - r p(x + y, \xi + t v)` are of the size $`s = 1 + \|r\| \langle\xi\rangle^d` of
+the function itself, because each frequency derivative of $`p` gains a factor
+$`\langle\xi\rangle^{-1}` which the dilation compensates ({name}`TauCeti.mixedDeriv_comp_add_smul`).
+By parameter-ellipticity its inverse at $`(0, 0)` has size $`1 / s`, so the derivatives of the
+inverse have size $`1 / s \le 1` there ({name}`TauCeti.exists_norm_iteratedFDeriv_clm_inverse_le`),
+with constants independent of $`r`, $`x` and $`\xi`. Undoing the dilation gives the symbol estimates
+of order $`0`, and the Leibniz rule those of the parameter derivatives
+$`j! p^j ((1 - r p)^{-1})^{j + 1}`, of order $`d j`. For the resolvent, the bound $`1 / s` on the
+derivatives of the dilated inverse is kept: $`\|r\| / s \le \langle\xi\rangle^{-d}` gives the
+estimates of order $`-d`.
 
 ## References
 
 * G. Grubb and R. T. Seeley, *Weakly parametric pseudodifferential operators and Atiyah–Patodi–
   Singer boundary problems*, Invent. Math. 121 (1995), 481–529, §1.
-* G. Grubb and L. Hansen, *Complex powers of resolvents of pseudodifferential operators*,
+* G. Grubb and L. Hansen, _Complex powers of resolvents of pseudodifferential operators_,
   Comm. Partial Differential Equations 27 (2002), Definition 2.1 and §4.
 -/
 
@@ -103,11 +113,12 @@ namespace Symbol
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {d : ℝ}
 
-/-- A symbol `p` of order `d` with values in the endomorphisms of `V` is **parameter-elliptic** on
-a set `R` of reciprocal spectral parameters `r = 1 / λ` if, for every `r ∈ R`, the values
-`1 - r p(x, ξ)` are invertible with
-`‖(1 - r p(x, ξ))⁻¹‖ ≤ C (1 + ‖r‖ ⟨ξ⟩ ^ d)⁻¹`, where `⟨ξ⟩ = (1 + ‖ξ‖²) ^ (1 / 2)` and the constant
-`C` depends only on a compact set containing the position `x`, not on `ξ` or `r`. -/
+/-- A symbol {lean}`p` of order {lean}`d` with values in the endomorphisms of {lean}`V` is
+*parameter-elliptic* on a set {lean}`R` of reciprocal spectral parameters $`r = 1 / \lambda` if, for
+every $`r \in R`, the values $`1 - r p(x, \xi)` are invertible with
+$`\|(1 - r p(x, \xi))^{-1}\| \le C (1 + \|r\| \langle\xi\rangle^d)^{-1}`, where
+$`\langle\xi\rangle = (1 + \|\xi\|^2)^{1 / 2}` and the constant $`C` depends only on a compact set
+containing the position $`x`, not on $`\xi` or $`r`. -/
 def IsParameterElliptic (p : Symbol n V V d) (R : Set ℂ) : Prop :=
   ∀ K : Set (CoordinateSpace n), IsCompact K → ∃ C, ∀ x ∈ K, ∀ ξ, ∀ r ∈ R,
     (1 - r • p.coefficient (x, ξ)).IsInvertible ∧
@@ -124,7 +135,8 @@ variable {p : Symbol n V V d} {R R' : Set ℂ}
 theorem IsParameterElliptic.mono (hp : p.IsParameterElliptic R) (h : R' ⊆ R) :
     p.IsParameterElliptic R' := fun K hK => (hp K hK).imp fun _ hC x hx ξ r hr => hC x hx ξ r (h hr)
 
-/-- For a parameter-elliptic symbol, `1 - r p(x, ξ)` is invertible at every point, for `r ∈ R`. -/
+/-- For a parameter-elliptic symbol, $`1 - r p(x, \xi)` is invertible at every point, for
+$`r \in R`. -/
 theorem IsParameterElliptic.isInvertible (hp : p.IsParameterElliptic R) {r : ℂ} (hr : r ∈ R)
     (q : CoordinateSpace n × CoordinateSpace n) : (1 - r • p.coefficient q).IsInvertible := by
   obtain ⟨C, hC⟩ := hp {q.1} isCompact_singleton
@@ -139,20 +151,22 @@ section Estimates
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V] {d : ℝ}
   {p : Symbol n V V d} {R : Set ℂ}
 
-/-- The frequency dilation `(y, v) ↦ (x + y, ξ + t v)` is smooth. -/
+/-- The frequency dilation $`(y, v) \mapsto (x + y, \xi + t v)` is smooth. -/
 private theorem contDiff_dilate (x ξ : CoordinateSpace n) (t : ℝ) :
     ContDiff ℝ ∞ fun q : CoordinateSpace n × CoordinateSpace n => (x + q.1, ξ + t • q.2) :=
   (contDiff_const.add contDiff_fst).prodMk (contDiff_const.add (contDiff_snd.const_smul t))
 
-/-- With `t = ⟨ξ⟩`, `t ^ i * (1 + ‖ξ‖²) ^ ((d - i) / 2) = (1 + ‖ξ‖²) ^ (d / 2)`. -/
+/-- With $`t = \langle\xi\rangle`, $`t^i (1 + \|\xi\|^2)^{(d - i) / 2} = (1 + \|\xi\|^2)^{d / 2}`.
+-/
 private theorem japaneseBracket_pow_mul_rpow (ξ : CoordinateSpace n) (i : ℕ) (d : ℝ) :
     ((1 + ‖ξ‖ ^ 2) ^ ((1 : ℝ) / 2)) ^ i * (1 + ‖ξ‖ ^ 2) ^ ((d - i) / 2) =
       (1 + ‖ξ‖ ^ 2) ^ (d / 2) := by
   rw [one_add_norm_sq_rpow_one_div_two_pow, ← one_add_norm_sq_rpow_add, add_sub_cancel]
 
 omit [CompleteSpace V] in
-/-- **Dilated symbol estimates.** With `t = ⟨ξ⟩`, the derivatives of order at most `k` at `(0, 0)`
-of `(y, v) ↦ p(x + y, ξ + t v)` are bounded by `S ⟨ξ⟩ ^ d`, uniformly for `x ∈ K`. -/
+/-- *Dilated symbol estimates.* With $`t = \langle\xi\rangle`, the derivatives of order at most
+{lean}`k` at $`(0, 0)` of $`(y, v) \mapsto p(x + y, \xi + t v)` are bounded by
+$`S \langle\xi\rangle^d`, uniformly for $`x \in K`. -/
 private theorem exists_norm_iteratedFDeriv_dilate_le (p : Symbol n V V d)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (k : ℕ) :
     ∃ S, 0 ≤ S ∧ ∀ x ∈ K, ∀ ξ, ∀ i ≤ k,
@@ -191,8 +205,8 @@ private theorem exists_norm_iteratedFDeriv_dilate_le (p : Symbol n V V d)
           (Finset.mem_range.2 (Nat.lt_succ_of_le hi))
 
 omit [CompleteSpace V] in
-/-- If the derivatives of order at most `k` of `P` at `y` are bounded by `S T`, those of
-`1 - r P` are bounded by `(1 + S) (1 + ‖r‖ T)`. -/
+/-- If the derivatives of order at most {lean}`k` of {lean}`P` at {lean}`y` are bounded by $`S T`,
+those of $`1 - r P` are bounded by $`(1 + S) (1 + \|r\| T)`. -/
 private theorem norm_iteratedFDeriv_one_sub_smul_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {P : E → V →L[ℂ] V} (hP : ContDiff ℝ ∞ P) {y : E} {k : ℕ} {S T : ℝ}
     (hS : 0 ≤ S) (hT : 0 ≤ T) (hPb : ∀ i ≤ k, ‖iteratedFDeriv ℝ i P y‖ ≤ S * T) (r : ℂ) :
@@ -211,10 +225,11 @@ private theorem norm_iteratedFDeriv_one_sub_smul_le {E : Type*} [NormedAddCommGr
   have : ‖r‖ * ‖iteratedFDeriv ℝ i P y‖ ≤ ‖r‖ * (S * T) := by gcongr; exact hPb i hi
   nlinarith [norm_nonneg r, mul_nonneg (norm_nonneg r) hT]
 
-/-- **Dilated estimates for the inverse.** With `t = ⟨ξ⟩`, the derivatives of order at most `k`
-at `(0, 0)` of `(y, v) ↦ (1 - r p(x + y, ξ + t v))⁻¹` are bounded by `c / (1 + ‖r‖ ⟨ξ⟩ ^ d)`,
-uniformly for `x ∈ K`, all `ξ` and `r ∈ R`: by parameter-ellipticity the inverse at `(0, 0)` is of
-size `1 / s` for the size `s = 1 + ‖r‖ ⟨ξ⟩ ^ d` of the derivatives of `1 - r p` there. -/
+/-- *Dilated estimates for the inverse.* With $`t = \langle\xi\rangle`, the derivatives of order at
+most {lean}`k` at $`(0, 0)` of $`(y, v) \mapsto (1 - r p(x + y, \xi + t v))^{-1}` are bounded by
+$`c / (1 + \|r\| \langle\xi\rangle^d)`, uniformly for $`x \in K`, all $`\xi` and $`r \in R`: by
+parameter-ellipticity the inverse at $`(0, 0)` is of size $`1 / s` for the size
+$`s = 1 + \|r\| \langle\xi\rangle^d` of the derivatives of $`1 - r p` there. -/
 private theorem exists_norm_iteratedFDeriv_dilate_inverse_le (hp : p.IsParameterElliptic R)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (k : ℕ) :
     ∃ c, 0 ≤ c ∧ ∀ x ∈ K, ∀ ξ, ∀ r ∈ R, ∀ i ≤ k,
@@ -243,17 +258,17 @@ private theorem exists_norm_iteratedFDeriv_dilate_inverse_le (hp : p.IsParameter
     (norm_iteratedFDeriv_one_sub_smul_le hP hS0 (by positivity) (hS x hx ξ) r) hFinvb i hi
   exact h.trans (div_le_div_of_nonneg_right (le_abs_self c) (by positivity))
 
-/-- For `r ∈ R`, the inverse `(x, ξ) ↦ (1 - r p(x, ξ))⁻¹` of a parameter-elliptic symbol is
-smooth. -/
+/-- For $`r \in R`, the inverse $`(x, \xi) \mapsto (1 - r p(x, \xi))^{-1}` of a parameter-elliptic
+symbol is smooth. -/
 private theorem contDiff_inverse_one_sub_smul (hp : p.IsParameterElliptic R) {r : ℂ} (hr : r ∈ R) :
     ContDiff ℝ ∞ fun q => (1 - r • p.coefficient q).inverse :=
   (contDiff_const.sub (p.contDiff_coefficient.const_smul r)).clm_inverse
     fun q => hp.isInvertible hr q
 
-/-- **Symbol estimates for products of powers, uniformly in the parameter.** For a
-parameter-elliptic symbol `p` of order `d`, the functions
-`(x, ξ) ↦ p(x, ξ) ^ i ((1 - r p(x, ξ))⁻¹) ^ l` satisfy the symbol estimates of order `d i` on every
-compact set of positions, uniformly in `r ∈ R`. -/
+/-- *Symbol estimates for products of powers, uniformly in the parameter.* For a parameter-elliptic
+symbol {lean}`p` of order {lean}`d`, the functions
+$`(x, \xi) \mapsto p(x, \xi)^i ((1 - r p(x, \xi))^{-1})^l` satisfy the symbol estimates of order
+$`d i` on every compact set of positions, uniformly in $`r \in R`. -/
 private theorem exists_norm_mixedDeriv_pow_mul_inverse_pow_le (hp : p.IsParameterElliptic R)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (i l : ℕ) (α β : List (Fin n)) :
     ∃ M, 0 ≤ M ∧ ∀ x ∈ K, ∀ ξ, ∀ r ∈ R,
@@ -300,11 +315,12 @@ private theorem exists_norm_mixedDeriv_pow_mul_inverse_pow_le (hp : p.IsParamete
   rw [hTi] at hkey
   exact le_of_mul_le_mul_left (hkey.trans_eq (by ring)) (pow_pos ht _)
 
-/-- **Symbol estimates of order `-d` for `r (1 - r p)⁻¹`, uniformly in the parameter.** For a
-parameter-elliptic symbol `p` of order `d`, the function `(x, ξ) ↦ r (1 - r p(x, ξ))⁻¹` satisfies
-the symbol estimates of order `-d` on every compact set of positions, uniformly in `r ∈ R`: the
-derivatives of the dilated inverse are of size `1 / (1 + ‖r‖ ⟨ξ⟩ ^ d)`, and
-`‖r‖ / (1 + ‖r‖ ⟨ξ⟩ ^ d) ≤ ⟨ξ⟩ ^ (-d)`. -/
+/-- *Symbol estimates of order $`-d` for $`r (1 - r p)^{-1}`, uniformly in the parameter.* For a
+parameter-elliptic symbol {lean}`p` of order {lean}`d`, the function
+$`(x, \xi) \mapsto r (1 - r p(x, \xi))^{-1}` satisfies the symbol estimates of order $`-d` on every
+compact set of positions, uniformly in $`r \in R`: the derivatives of the dilated inverse are of
+size $`1 / (1 + \|r\| \langle\xi\rangle^d)`, and
+$`\|r\| / (1 + \|r\| \langle\xi\rangle^d) \le \langle\xi\rangle^{-d}`. -/
 private theorem exists_norm_mixedDeriv_smul_inverse_le (hp : p.IsParameterElliptic R)
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (α β : List (Fin n)) :
     ∃ M, 0 ≤ M ∧ ∀ x ∈ K, ∀ ξ, ∀ r ∈ R,
@@ -357,8 +373,9 @@ namespace WeakParameterSymbol
 variable {R : TopologicalSpace.Opens ℂ} {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [CompleteSpace V] {d : ℝ}
 
-/-- The `j`-th parameter derivative of `r ↦ (1 - r P)⁻¹` on `R`, extended by zero outside `R`, is
-`j! P ^ j ((1 - r P)⁻¹) ^ (j + 1)` at a parameter `r ∈ R` where `1 - r P` is invertible. -/
+/-- The {lean}`j`-th parameter derivative of $`r \mapsto (1 - r P)^{-1}` on {lean}`R`, extended by
+zero outside {lean}`R`, is $`j! P^j ((1 - r P)^{-1})^{j + 1}` at a parameter $`r \in R` where
+$`1 - r P` is invertible. -/
 private theorem iteratedDeriv_indicator_inverse_one_sub_smul (P : V →L[ℂ] V) (j : ℕ) {r : ℂ}
     (hr : r ∈ R) (hP : (1 - r • P).IsInvertible) :
     iteratedDeriv j ((R : Set ℂ).indicator fun s => (1 - s • P).inverse) r =
@@ -367,14 +384,15 @@ private theorem iteratedDeriv_indicator_inverse_one_sub_smul (P : V →L[ℂ] V)
   exact iteratedDeriv_ringInverse_one_sub_smul P j
     (ContinuousLinearMap.isInvertible_iff_isUnit.1 hP)
 
-/-- The **normalized resolvent** `(1 - r p(x, ξ))⁻¹` of a parameter-elliptic symbol `p` of order
-`d` (`TauCeti.Symbol.IsParameterElliptic`), on an open set `R` of reciprocal spectral parameters
-`r = 1 / λ` and extended by zero outside `R`. At the spectral parameter `λ` it is
-`-λ (p(x, ξ) - λ)⁻¹` (`TauCeti.WeakParameterSymbol.coefficient_normalizedResolvent_inv`). It is a
-weakly parameter-dependent symbol of frequency order `0` and anisotropy `d`: its `j`-th derivative
-in `r` is `j! p(x, ξ) ^ j ((1 - r p(x, ξ))⁻¹) ^ (j + 1)`
-(`TauCeti.WeakParameterSymbol.iteratedDeriv_coefficient_normalizedResolvent`), of order `d j`
-uniformly in `r ∈ R`. -/
+/-- The *normalized resolvent* $`(1 - r p(x, \xi))^{-1}` of a parameter-elliptic symbol {lean}`p` of
+order {lean}`d` ({name}`TauCeti.Symbol.IsParameterElliptic`), on an open set {lean}`R` of reciprocal
+spectral parameters $`r = 1 / \lambda` and extended by zero outside {lean}`R`. At the spectral
+parameter $`\lambda` it is $`-\lambda (p(x, \xi) - \lambda)^{-1}`
+({forward}`TauCeti.WeakParameterSymbol.coefficient_normalizedResolvent_inv`). It is a weakly
+parameter-dependent symbol of frequency order $`0` and anisotropy {lean}`d`: its $`j`-th derivative
+in $`r` is $`j! p(x, \xi)^j ((1 - r p(x, \xi))^{-1})^{j + 1}`
+({forward}`TauCeti.WeakParameterSymbol.iteratedDeriv_coefficient_normalizedResolvent`), of order
+$`d j` uniformly in $`r \in R`. -/
 def normalizedResolvent (p : Symbol n V V d) (hp : p.IsParameterElliptic R) :
     WeakParameterSymbol n R V V d 0 where
   coefficient q := (R : Set ℂ).indicator fun r => (1 - r • p.coefficient q).inverse
@@ -408,7 +426,7 @@ theorem coefficient_normalizedResolvent (q : CoordinateSpace n × CoordinateSpac
     (normalizedResolvent p hp).coefficient q r = (1 - r • p.coefficient q).inverse :=
   indicator_of_mem (s := (R : Set ℂ)) hr fun r => (1 - r • p.coefficient q).inverse
 
-/-- The normalized resolvent is a right inverse of `1 - r p(x, ξ)` for `r ∈ R`. -/
+/-- The normalized resolvent is a right inverse of $`1 - r p(x, \xi)` for $`r \in R`. -/
 theorem comp_coefficient_normalizedResolvent (q : CoordinateSpace n × CoordinateSpace n) {r : ℂ}
     (hr : r ∈ R) :
     (1 - r • p.coefficient q) ∘L (normalizedResolvent p hp).coefficient q r =
@@ -416,7 +434,7 @@ theorem comp_coefficient_normalizedResolvent (q : CoordinateSpace n × Coordinat
   rw [coefficient_normalizedResolvent q hr]
   exact (hp.isInvertible hr q).self_comp_inverse
 
-/-- The normalized resolvent is a left inverse of `1 - r p(x, ξ)` for `r ∈ R`. -/
+/-- The normalized resolvent is a left inverse of $`1 - r p(x, \xi)` for $`r \in R`. -/
 theorem coefficient_normalizedResolvent_comp (q : CoordinateSpace n × CoordinateSpace n) {r : ℂ}
     (hr : r ∈ R) :
     (normalizedResolvent p hp).coefficient q r ∘L (1 - r • p.coefficient q) =
@@ -425,15 +443,16 @@ theorem coefficient_normalizedResolvent_comp (q : CoordinateSpace n × Coordinat
   exact (hp.isInvertible hr q).inverse_comp_self
 
 /-- The parameter derivatives of the normalized resolvent:
-`∂_r^j (1 - r p(x, ξ))⁻¹ = j! p(x, ξ) ^ j ((1 - r p(x, ξ))⁻¹) ^ (j + 1)`. -/
+$`\partial_r^j (1 - r p(x, \xi))^{-1} = j! p(x, \xi)^j ((1 - r p(x, \xi))^{-1})^{j + 1}`. -/
 theorem iteratedDeriv_coefficient_normalizedResolvent (j : ℕ)
     (q : CoordinateSpace n × CoordinateSpace n) {r : ℂ} (hr : r ∈ R) :
     iteratedDeriv j ((normalizedResolvent p hp).coefficient q) r =
       (j ! : ℂ) • (p.coefficient q ^ j * (1 - r • p.coefficient q).inverse ^ (j + 1)) :=
   iteratedDeriv_indicator_inverse_one_sub_smul _ j hr (hp.isInvertible hr q)
 
-/-- At the spectral parameter `λ ≠ 0` with `λ⁻¹ ∈ R`, the normalized resolvent is
-`-λ (p(x, ξ) - λ)⁻¹`, that is `-λ` times the resolvent of `p(x, ξ)`. -/
+/-- At the spectral parameter $`\lambda \ne 0` with $`\lambda^{-1} \in R`, the normalized resolvent
+is $`-\lambda (p(x, \xi) - \lambda)^{-1}`, that is $`-\lambda` times the resolvent of $`p(x, \xi)`.
+-/
 theorem coefficient_normalizedResolvent_inv (q : CoordinateSpace n × CoordinateSpace n) {μ : ℂ}
     (hμ : μ⁻¹ ∈ R) (hμ0 : μ ≠ 0) :
     (normalizedResolvent p hp).coefficient q μ⁻¹ = (-μ) • (p.coefficient q - μ • 1).inverse := by
@@ -443,9 +462,9 @@ theorem coefficient_normalizedResolvent_inv (q : CoordinateSpace n × Coordinate
 
 /-! ### The resolvent -/
 
-/-- The `(j + 1)`-th parameter derivative of `r ↦ r (1 - r P)⁻¹` on `R`, extended by zero outside
-`R`, is `(j + 1)! P ^ j ((1 - r P)⁻¹) ^ (j + 2)` at a parameter `r ∈ R` where `1 - r P` is
-invertible. -/
+/-- The $`(j + 1)`-th parameter derivative of $`r \mapsto r (1 - r P)^{-1}` on {lean}`R`, extended
+by zero outside {lean}`R`, is $`(j + 1)! P^j ((1 - r P)^{-1})^{j + 2}` at a parameter $`r \in R`
+where $`1 - r P` is invertible. -/
 private theorem iteratedDeriv_succ_indicator_smul_inverse_one_sub_smul (P : V →L[ℂ] V) (j : ℕ)
     {r : ℂ} (hr : r ∈ R) (hP : (1 - r • P).IsInvertible) :
     iteratedDeriv (j + 1) ((R : Set ℂ).indicator fun s => s • (1 - s • P).inverse) r =
@@ -454,16 +473,17 @@ private theorem iteratedDeriv_succ_indicator_smul_inverse_one_sub_smul (P : V �
   exact iteratedDeriv_succ_smul_ringInverse_one_sub_smul P j
     (ContinuousLinearMap.isInvertible_iff_isUnit.1 hP)
 
-/-- The **resolvent** `(λ - p(x, ξ))⁻¹ = r (1 - r p(x, ξ))⁻¹` of a parameter-elliptic symbol `p` of
-order `d` (`TauCeti.Symbol.IsParameterElliptic`), written in the reciprocal spectral parameter
-`r = 1 / λ` on an open set `R` and extended by zero outside `R`; at `r = 0`, that is `λ = ∞`, it is
-`0`. At the spectral parameter `λ` it is `(λ - p(x, ξ))⁻¹`
-(`TauCeti.WeakParameterSymbol.coefficient_resolvent_inv`), and it is `r` times the normalized
-resolvent (`TauCeti.WeakParameterSymbol.coefficient_resolvent_eq_smul`). It is a weakly
-parameter-dependent symbol of frequency order `-d` and anisotropy `d`: its `(j + 1)`-th derivative
-in `r` is `(j + 1)! p(x, ξ) ^ j ((1 - r p(x, ξ))⁻¹) ^ (j + 2)`
-(`TauCeti.WeakParameterSymbol.iteratedDeriv_succ_coefficient_resolvent`), of order `d j`, uniformly
-in `r ∈ R`. -/
+/-- The *resolvent* $`(\lambda - p(x, \xi))^{-1} = r (1 - r p(x, \xi))^{-1}` of a parameter-elliptic
+symbol {lean}`p` of order {lean}`d` ({name}`TauCeti.Symbol.IsParameterElliptic`), written in the
+reciprocal spectral parameter $`r = 1 / \lambda` on an open set {lean}`R` and extended by zero
+outside {lean}`R`; at $`r = 0`, that is $`\lambda = \infty`, it is $`0`. At the spectral parameter
+$`\lambda` it is $`(\lambda - p(x, \xi))^{-1}`
+({forward}`TauCeti.WeakParameterSymbol.coefficient_resolvent_inv`), and it is $`r` times the
+normalized resolvent ({forward}`TauCeti.WeakParameterSymbol.coefficient_resolvent_eq_smul`). It is a
+weakly parameter-dependent symbol of frequency order $`-d` and anisotropy {lean}`d`: its
+$`(j + 1)`-th derivative in $`r` is $`(j + 1)! p(x, \xi)^j ((1 - r p(x, \xi))^{-1})^{j + 2}`
+({forward}`TauCeti.WeakParameterSymbol.iteratedDeriv_succ_coefficient_resolvent`), of order $`d j`,
+uniformly in $`r \in R`. -/
 def resolvent (p : Symbol n V V d) (hp : p.IsParameterElliptic R) :
     WeakParameterSymbol n R V V d (-d) where
   coefficient q := (R : Set ℂ).indicator fun r => r • (1 - r • p.coefficient q).inverse
@@ -507,7 +527,8 @@ theorem coefficient_resolvent (q : CoordinateSpace n × CoordinateSpace n) {r : 
     (resolvent p hp).coefficient q r = r • (1 - r • p.coefficient q).inverse :=
   indicator_of_mem (s := (R : Set ℂ)) hr fun r => r • (1 - r • p.coefficient q).inverse
 
-/-- The resolvent is `r` times the normalized resolvent, at every reciprocal parameter `r`. -/
+/-- The resolvent is {lean}`r` times the normalized resolvent, at every reciprocal parameter
+{lean}`r`. -/
 theorem coefficient_resolvent_eq_smul (q : CoordinateSpace n × CoordinateSpace n) (r : ℂ) :
     (resolvent p hp).coefficient q r = r • (normalizedResolvent p hp).coefficient q r := by
   by_cases hr : r ∈ R
@@ -515,8 +536,8 @@ theorem coefficient_resolvent_eq_smul (q : CoordinateSpace n × CoordinateSpace 
   · rw [(resolvent p hp).coefficient_of_notMem q r hr,
       (normalizedResolvent p hp).coefficient_of_notMem q r hr, smul_zero]
 
-/-- The resolvent is a left inverse of `1 - r p(x, ξ)` up to the factor `r`:
-`r (1 - r p)⁻¹ (1 - r p) = r` for `r ∈ R`. -/
+/-- The resolvent is a left inverse of $`1 - r p(x, \xi)` up to the factor {lean}`r`:
+$`r (1 - r p)^{-1} (1 - r p) = r` for $`r \in R`. -/
 theorem coefficient_resolvent_comp (q : CoordinateSpace n × CoordinateSpace n) {r : ℂ}
     (hr : r ∈ R) :
     (resolvent p hp).coefficient q r ∘L (1 - r • p.coefficient q) =
@@ -524,8 +545,8 @@ theorem coefficient_resolvent_comp (q : CoordinateSpace n × CoordinateSpace n) 
   rw [coefficient_resolvent_eq_smul, ContinuousLinearMap.smul_comp,
     coefficient_normalizedResolvent_comp q hr]
 
-/-- The resolvent is a right inverse of `1 - r p(x, ξ)` up to the factor `r`:
-`(1 - r p) r (1 - r p)⁻¹ = r` for `r ∈ R`. -/
+/-- The resolvent is a right inverse of $`1 - r p(x, \xi)` up to the factor {lean}`r`:
+$`(1 - r p) r (1 - r p)^{-1} = r` for $`r \in R`. -/
 theorem comp_coefficient_resolvent (q : CoordinateSpace n × CoordinateSpace n) {r : ℂ}
     (hr : r ∈ R) :
     (1 - r • p.coefficient q) ∘L (resolvent p hp).coefficient q r =
@@ -534,15 +555,16 @@ theorem comp_coefficient_resolvent (q : CoordinateSpace n × CoordinateSpace n) 
     comp_coefficient_normalizedResolvent q hr]
 
 /-- The parameter derivatives of the resolvent:
-`∂_r^(j + 1) (r (1 - r p(x, ξ))⁻¹) = (j + 1)! p(x, ξ) ^ j ((1 - r p(x, ξ))⁻¹) ^ (j + 2)`. -/
+$`\partial_r^{j + 1} (r (1 - r p(x, \xi))^{-1}) = (j + 1)! p(x, \xi)^j ((1 - r p(x, \xi))^{-1})^{j + 2}`.
+-/
 theorem iteratedDeriv_succ_coefficient_resolvent (j : ℕ)
     (q : CoordinateSpace n × CoordinateSpace n) {r : ℂ} (hr : r ∈ R) :
     iteratedDeriv (j + 1) ((resolvent p hp).coefficient q) r =
       ((j + 1)! : ℂ) • (p.coefficient q ^ j * (1 - r • p.coefficient q).inverse ^ (j + 2)) :=
   iteratedDeriv_succ_indicator_smul_inverse_one_sub_smul _ j hr (hp.isInvertible hr q)
 
-/-- At the spectral parameter `λ ≠ 0` with `λ⁻¹ ∈ R`, the resolvent symbol is
-`(λ - p(x, ξ))⁻¹`. -/
+/-- At the spectral parameter $`\lambda \ne 0` with $`\lambda^{-1} \in R`, the resolvent symbol is
+$`(\lambda - p(x, \xi))^{-1}`. -/
 theorem coefficient_resolvent_inv (q : CoordinateSpace n × CoordinateSpace n) {μ : ℂ}
     (hμ : μ⁻¹ ∈ R) (hμ0 : μ ≠ 0) :
     (resolvent p hp).coefficient q μ⁻¹ = (μ • 1 - p.coefficient q).inverse := by
@@ -560,11 +582,12 @@ namespace Symbol
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- **Scalar symbols are parameter-elliptic on sectors.** A symbol `p(x, ξ) = w(x, ξ) • id` of order
-`d` with a nonnegative real weight `w` that is elliptic, `⟨ξ⟩ ^ d ≤ C w(x, ξ)` for positions in
-each compact set, is parameter-elliptic on every set of reciprocal parameters in a sector
-`Re r ≤ c ‖r‖` with `c < 1`: such a sector avoids the positive real axis, where the values
-`r = 1 / λ` with `λ` in the spectrum lie. -/
+/-- *Scalar symbols are parameter-elliptic on sectors.* A symbol $`p(x, \xi) = w(x, \xi) \cdot id`
+of order {lean}`d` with a nonnegative real weight {lean}`w` that is elliptic,
+$`\langle\xi\rangle^d \le C w(x, \xi)` for positions in each compact set, is parameter-elliptic on
+every set of reciprocal parameters in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`:
+such a sector avoids the positive real axis, where the values $`r = 1 / \lambda` with $`\lambda` in
+the spectrum lie. -/
 theorem isParameterElliptic_of_coefficient_eq_smul {d : ℝ} {p : Symbol n V V d}
     {w : CoordinateSpace n × CoordinateSpace n → ℝ}
     (hpw : ∀ q, p.coefficient q = (w q : ℂ) • ContinuousLinearMap.id ℂ V) (hw : ∀ q, 0 ≤ w q)
@@ -601,10 +624,10 @@ theorem isParameterElliptic_of_coefficient_eq_smul {d : ℝ} {p : Symbol n V V d
     _ = max C 1 / ((1 - max c (-1)) / 2) := by
         field_simp
 
-/-- **The Bessel weight is parameter-elliptic on sectors.** For every real `d`, the Bessel weight
-`⟨ξ / 2π⟩ ^ d` of order `d` (`TauCeti.Symbol.besselPotential`), the symbol of
-`(1 - Δ / 4π²) ^ (d / 2)`, is parameter-elliptic on every set of reciprocal parameters in a sector
-`Re r ≤ c ‖r‖` with `c < 1`. -/
+/-- *The Bessel weight is parameter-elliptic on sectors.* For every real {lean}`d`, the Bessel
+weight $`\langle\xi / 2\pi\rangle^d` of order {lean}`d` ({name}`TauCeti.Symbol.besselPotential`),
+the symbol of $`(1 - \Delta / 4\pi^2)^{d / 2}`, is parameter-elliptic on every set of reciprocal
+parameters in a sector $`\operatorname{Re} r \le c \|r\|` with $`c < 1`. -/
 theorem isParameterElliptic_besselPotential (d : ℝ) {c : ℝ} (hc : c < 1)
     {R : Set ℂ} (hR : ∀ r ∈ R, r.re ≤ c * ‖r‖) :
     (besselPotential d : Symbol n V V d).IsParameterElliptic R :=

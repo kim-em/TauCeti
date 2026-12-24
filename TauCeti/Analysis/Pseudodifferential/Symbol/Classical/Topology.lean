@@ -7,52 +7,59 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Topology
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the classical symbols
 
-A classical symbol `a ∼ ∑ⱼ χ(ξ) a_{m-j}` of order `m` is described by its homogeneous terms
-`a_{m-j}` and its remainders `a - ∑_{j<N} χ(ξ) a_{m-j}`, symbols of order `m - N`. The
-classical symbols of order `m` therefore carry the locally convex topology of the
-**coefficient seminorms** `p_{K,α,β}(a_{m-j})`, the seminorms of the homogeneous terms on compact
-sets of positions times the unit sphere (`TauCeti.HomogeneousSymbol.seminorm`), and the
-**remainder seminorms** `p_{K,α,β}(a - ∑_{j<N} χ(ξ) a_{m-j})` of the remainders in `S^{m-N}`
-(`TauCeti.Symbol.seminorm`). The full symbol is the remainder after no terms, so this topology is
-finer than the one induced from `S^m`: a family converges in it exactly when its full symbols
-converge in `S^m` and each of its terms and remainders converges in its own class. Continuity of a
+A classical symbol $`a \sim \sum_j \chi(\xi) a_{m-j}` of order $`m` is described by its homogeneous
+terms $`a_{m-j}` and its remainders $`a - \sum_{j<N} \chi(\xi) a_{m-j}`, symbols of order $`m - N`.
+The classical symbols of order $`m` therefore carry the locally convex topology of the *coefficient
+seminorms* $`p_{K,\alpha,\beta}(a_{m-j})`, the seminorms of the homogeneous terms on compact sets of
+positions times the unit sphere ({name}`TauCeti.HomogeneousSymbol.seminorm`), and the *remainder
+seminorms* $`p_{K,\alpha,\beta}(a - \sum_{j<N} \chi(\xi) a_{m-j})` of the remainders in $`S^{m-N}`
+({name}`TauCeti.Symbol.seminorm`). The full symbol is the remainder after no terms, so this topology
+is finer than the one induced from $`S^m`: a family converges in it exactly when its full symbols
+converge in $`S^m` and each of its terms and remainders converges in its own class. Continuity of a
 family of classical symbols in this topology is what it means for the whole asymptotic expansion,
 with its remainder estimates, to depend continuously on a parameter.
 
-The remainder seminorms are defined for every frequency cutoff `χ`, but the remainders for a single
-cutoff already decide which families are continuous: changing the cutoff changes the remainder
-after `N` terms by `∑_{j<N} (χ(ξ) - χ'(ξ)) a_{m-j}`, a sum of symbols vanishing at frequencies of
-norm at least `2` (`TauCeti.ClassicalSymbol.remainder_eq_remainder_add_sum_cutoffSymbolSubCLM`).
-Such a symbol lies in every class `S^{m'}`, with seminorms bounded by those of `a_{m-j}`
-(`TauCeti.HomogeneousSymbol.cutoffSymbolSubCLM`).
+The remainder seminorms are defined for every frequency cutoff $`\chi`, but the remainders for a
+single cutoff already decide which families are continuous: changing the cutoff changes the
+remainder after $`N` terms by $`\sum_{j<N} (\chi(\xi) - \chi'(\xi)) a_{m-j}`, a sum of symbols
+vanishing at frequencies of norm at least $`2`
+({forward}`TauCeti.ClassicalSymbol.remainder_eq_remainder_add_sum_cutoffSymbolSubCLM`). Such a
+symbol lies in every class $`S^{m'}`, with seminorms bounded by those of $`a_{m-j}`
+({name}`TauCeti.HomogeneousSymbol.cutoffSymbolSubCLM`).
 
 ## Main results
 
-* `TauCeti.ClassicalSymbol.seminormFamily`, `TauCeti.ClassicalSymbol.withSeminorms`: the
-  coefficient and remainder seminorms, and the topology they induce on the classical symbols of
-  order `m`, a Hausdorff locally convex topological vector space over `ℂ`.
-* `TauCeti.ClassicalSymbol.termCLM`, `TauCeti.ClassicalSymbol.remainderCLM`,
-  `TauCeti.ClassicalSymbol.toSymbolCLM`, `TauCeti.ClassicalSymbol.principalCLM`: the homogeneous
-  terms, the remainders, the full symbol and the principal symbol as continuous linear maps.
-* `TauCeti.ClassicalSymbol.continuous_iff`: a family of classical symbols is continuous exactly
-  when all its homogeneous terms and all its remainders are continuous families;
-  `TauCeti.ClassicalSymbol.continuous_iff_of_cutoff`: the remainders for one cutoff suffice.
-* `TauCeti.ClassicalSymbol.ofHomogeneousCLM`: the classical symbol `χ(ξ) a(x, ξ)` of a
-  homogeneous symbol `a` depends continuously on `a`, and is a continuous right inverse of the
-  principal symbol (`TauCeti.ClassicalSymbol.principalCLM_comp_ofHomogeneousCLM`).
-* `TauCeti.ClassicalSymbol.inclusionCLM`, `TauCeti.ClassicalSymbol.continuous_tail`: the
-  inclusion of the classical symbols of order `m - k` into those of order `m`, and the removal of
-  the leading term, are continuous.
+* {forward}`TauCeti.ClassicalSymbol.seminormFamily`,
+  {forward}`TauCeti.ClassicalSymbol.withSeminorms`: the coefficient and remainder seminorms, and the
+  topology they induce on the classical symbols of order $`m`, a Hausdorff locally convex
+  topological vector space over $`\mathbb{C}`.
+* {forward}`TauCeti.ClassicalSymbol.termCLM`, {forward}`TauCeti.ClassicalSymbol.remainderCLM`,
+  {forward}`TauCeti.ClassicalSymbol.toSymbolCLM`, {forward}`TauCeti.ClassicalSymbol.principalCLM`:
+  the homogeneous terms, the remainders, the full symbol and the principal symbol as continuous
+  linear maps.
+* {forward}`TauCeti.ClassicalSymbol.continuous_iff`: a family of classical symbols is continuous
+  exactly when all its homogeneous terms and all its remainders are continuous families;
+  {forward}`TauCeti.ClassicalSymbol.continuous_iff_of_cutoff`: the remainders for one cutoff
+  suffice.
+* {forward}`TauCeti.ClassicalSymbol.ofHomogeneousCLM`: the classical symbol $`\chi(\xi) a(x, \xi)`
+  of a homogeneous symbol $`a` depends continuously on $`a`, and is a continuous right inverse of
+  the principal symbol ({forward}`TauCeti.ClassicalSymbol.principalCLM_comp_ofHomogeneousCLM`).
+* {forward}`TauCeti.ClassicalSymbol.inclusionCLM`,
+  {forward}`TauCeti.ClassicalSymbol.continuous_tail`: the inclusion of the classical symbols of
+  order $`m - k` into those of order $`m`, and the removal of the leading term, are continuous.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Definition 18.1.5:
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Definition 18.1.5:
   classical symbols, with the remainder estimates whose best constants are the seminorms here.
-* R. B. Melrose, *Introduction to Microlocal Analysis*, §5.3, Proposition 5.2: the quantization of
+* R. B. Melrose, _Introduction to Microlocal Analysis_, §5.3, Proposition 5.2: the quantization of
   principal symbols by frequency cutoffs.
 -/
 
@@ -76,9 +83,9 @@ section CutoffChange
 
 variable (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) (a : ClassicalSymbol n V W m)
 
-/-- **Changing the cutoff in the remainders.** The remainders after `N` terms for two cutoffs `χ`,
-`χ'` differ by the sum of the differences `(χ(ξ) - χ'(ξ)) a_{m-j}` of the cut-off terms, `j < N`,
-which vanish at frequencies of norm at least `2`. -/
+/-- *Changing the cutoff in the remainders.* The remainders after {lean}`N` terms for two cutoffs
+{lean}`χ`, {lean}`χ'` differ by the sum of the differences $`(\chi(\xi) - \chi'(\xi)) a_{m-j}` of
+the cut-off terms, $`j < N`, which vanish at frequencies of norm at least $`2`. -/
 theorem remainder_eq_remainder_add_sum_cutoffSymbolSubCLM
     (χ' : FrequencyCutoff (CoordinateSpace n)) :
     a.remainder χ' N =
@@ -96,13 +103,14 @@ end CutoffChange
 section Topology
 
 variable (n V W m) in
-/-- The seminorms of the classical symbols of order `m`, indexed by `(i, K, α, β)` for compact
-sets `K` of positions and words `α`, `β` of coordinate indices:
+/-- The seminorms of the classical symbols of order {lean}`m`, indexed by $`(i, K, \alpha, \beta)`
+for compact sets $`K` of positions and words $`\alpha`, $`\beta` of coordinate indices:
 
-* for `i = Sum.inl j`, the **coefficient seminorm** `p_{K,α,β}(a_{m-j})` of the homogeneous term of
-  degree `m - j`;
-* for `i = Sum.inr (χ, N)`, the **remainder seminorm** `p_{K,α,β}(a - ∑_{j<N} χ(ξ) a_{m-j})` of the
-  remainder after `N` terms, in the symbols of order `m - N`. -/
+* for {forward_lean}`i = Sum.inl j`, the *coefficient seminorm* $`p_{K,\alpha,\beta}(a_{m-j})` of
+  the homogeneous term of degree $`m - j`;
+* for {forward_lean}`i = Sum.inr (χ, N)`, the *remainder seminorm*
+  $`p_{K,\alpha,\beta}(a - \sum_{j<N} \chi(\xi) a_{m-j})` of the remainder after $`N` terms, in the
+  symbols of order $`m - N`. -/
 def seminormFamily :
     SeminormFamily ℂ (ClassicalSymbol n V W m)
       ((ℕ ⊕ FrequencyCutoff (CoordinateSpace n) × ℕ) × Compacts (CoordinateSpace n) ×
@@ -123,7 +131,7 @@ theorem seminormFamily_inr_apply (χ : FrequencyCutoff (CoordinateSpace n)) (N :
     seminormFamily n V W m (.inr (χ, N), K, α, β) a = Symbol.seminorm K α β (a.remainder χ N) := by
   simp [seminormFamily]
 
-/-- The topology of the classical symbols of order `m`: the locally convex topology of the
+/-- The topology of the classical symbols of order {lean}`m`: the locally convex topology of the
 coefficient and remainder seminorms. -/
 instance instTopologicalSpace : TopologicalSpace (ClassicalSymbol n V W m) :=
   (seminormFamily n V W m).moduleFilterBasis.topology'
@@ -152,7 +160,7 @@ instance instLocallyConvexSpace : LocallyConvexSpace ℝ (ClassicalSymbol n V W 
   withSeminorms.toLocallyConvexSpace
 
 /-- The classical symbols form a T1, hence Hausdorff, space: a classical symbol is determined by
-its full symbol, the remainder after no terms, which the seminorms of `S^m` separate. -/
+its full symbol, the remainder after no terms, which the seminorms of $`S^m` separate. -/
 instance instT1Space : T1Space (ClassicalSymbol n V W m) := by
   refine withSeminorms.T1_of_separating fun a ha => ?_
   have h0 : a.remainder default 0 ≠ 0 := fun h => ha <| ext <| by
@@ -167,7 +175,7 @@ end Topology
 section Continuity
 
 variable (n V W m) in
-/-- The homogeneous term `a ↦ a_{m-j}` of degree `m - j`, as a continuous linear map. -/
+/-- The homogeneous term $`a \mapsto a_{m-j}` of degree $`m - j`, as a continuous linear map. -/
 def termCLM (j : ℕ) :
     ClassicalSymbol n V W m →L[ℂ]
       HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W (m - j) where
@@ -183,8 +191,8 @@ theorem continuous_term (j : ℕ) : Continuous fun a : ClassicalSymbol n V W m =
   (termCLM n V W m j).continuous.congr (termCLM_apply j)
 
 variable (n V W m) in
-/-- The remainder `a ↦ a - ∑_{j<N} χ(ξ) a_{m-j}` after `N` terms, as a continuous linear map to the
-symbols of order `m - N`. -/
+/-- The remainder $`a \mapsto a - \sum_{j<N} \chi(\xi) a_{m-j}` after {lean}`N` terms, as a
+continuous linear map to the symbols of order $`m - N`. -/
 def remainderCLM (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ) :
     ClassicalSymbol n V W m →L[ℂ] Symbol n V W (m - N) where
   toLinearMap := remainderLinearMap n V W m χ N
@@ -201,9 +209,9 @@ theorem continuous_remainder (χ : FrequencyCutoff (CoordinateSpace n)) (N : ℕ
   (remainderCLM n V W m χ N).continuous.congr (remainderCLM_apply χ N)
 
 variable (n V W m) in
-/-- The full symbol, as a continuous linear map to the symbols of order `m`. It is the remainder
-after no terms, so the topology of the classical symbols is finer than the one induced from
-`S^m`. -/
+/-- The full symbol, as a continuous linear map to the symbols of order {lean}`m`. It is the
+remainder after no terms, so the topology of the classical symbols is finer than the one induced
+from $`S^m`. -/
 def toSymbolCLM : ClassicalSymbol n V W m →L[ℂ] Symbol n V W m :=
   let f : ClassicalSymbol n V W m →ₗ[ℂ] Symbol n V W m :=
     { toFun := toSymbol, map_add' := toSymbol_add, map_smul' := fun c a => toSymbol_smul a c }
@@ -221,7 +229,8 @@ theorem continuous_toSymbol : Continuous (toSymbol : ClassicalSymbol n V W m →
   (toSymbolCLM n V W m).continuous.congr toSymbolCLM_apply
 
 variable (n V W m) in
-/-- The principal symbol, as a continuous linear map to the homogeneous symbols of degree `m`. -/
+/-- The principal symbol, as a continuous linear map to the homogeneous symbols of degree {lean}`m`.
+-/
 def principalCLM :
     ClassicalSymbol n V W m →L[ℂ] HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m
     where
@@ -246,7 +255,7 @@ section Families
 
 variable {X : Type*} [TopologicalSpace X] {f : X → ClassicalSymbol n V W m}
 
-/-- **Continuous families of classical symbols.** A family of classical symbols is continuous
+/-- *Continuous families of classical symbols.* A family of classical symbols is continuous
 exactly when its homogeneous terms and its remainders, for every cutoff and every number of terms,
 are continuous families of homogeneous symbols and of symbols. -/
 theorem continuous_iff :
@@ -261,8 +270,8 @@ theorem continuous_iff :
       (K, α, β) ε hε
   · simpa using (Symbol.withSeminorms.tendsto_nhds _ _).1 ((hr χ N).tendsto x₀) (K, α, β) ε hε
 
-/-- **One cutoff suffices.** A family of classical symbols is continuous exactly when its
-homogeneous terms and its remainders for one fixed cutoff `χ` are continuous families: the
+/-- *One cutoff suffices.* A family of classical symbols is continuous exactly when its
+homogeneous terms and its remainders for one fixed cutoff {lean}`χ` are continuous families: the
 remainders for another cutoff differ from these by continuous functions of the terms. -/
 theorem continuous_iff_of_cutoff (χ : FrequencyCutoff (CoordinateSpace n)) :
     Continuous f ↔ (∀ j, Continuous fun x => (f x).term j) ∧
@@ -281,8 +290,8 @@ section Operations
 
 variable (χ : FrequencyCutoff (CoordinateSpace n))
 
-/-- **Continuous quantization of principal symbols.** The classical symbol `χ(ξ) a(x, ξ)` of a
-homogeneous symbol `a` of degree `m` depends continuously on `a`. -/
+/-- *Continuous quantization of principal symbols.* The classical symbol $`\chi(\xi) a(x, \xi)` of a
+homogeneous symbol $`a` of degree {lean}`m` depends continuously on $`a`. -/
 theorem continuous_ofHomogeneous :
     Continuous (ofHomogeneous χ : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m →
       ClassicalSymbol n V W m) := by
@@ -297,7 +306,8 @@ theorem continuous_ofHomogeneous :
     | succ N => simpa only [remainder_ofHomogeneous_succ] using continuous_const
 
 variable (n V W m) in
-/-- The classical symbol `a ↦ χ(ξ) a(x, ξ)` of a homogeneous symbol, as a continuous linear map. -/
+/-- The classical symbol $`a \mapsto \chi(\xi) a(x, \xi)` of a homogeneous symbol, as a continuous
+linear map. -/
 def ofHomogeneousCLM :
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m →L[ℂ] ClassicalSymbol n V W m
     where
@@ -312,7 +322,8 @@ theorem ofHomogeneousCLM_apply
     ofHomogeneousCLM n V W m χ a = ofHomogeneous χ a :=
   (rfl)
 
-/-- The quantization `a ↦ χ(ξ) a(x, ξ)` is a continuous right inverse of the principal symbol. -/
+/-- The quantization $`a \mapsto \chi(\xi) a(x, \xi)` is a continuous right inverse of the principal
+symbol. -/
 @[simp]
 theorem principalCLM_comp_ofHomogeneousCLM :
     (principalCLM n V W m).comp (ofHomogeneousCLM n V W m χ) = ContinuousLinearMap.id ℂ _ :=
@@ -320,7 +331,7 @@ theorem principalCLM_comp_ofHomogeneousCLM :
 
 variable (k : ℕ) (hk : m' = m - k) (b : ClassicalSymbol n V W m')
 
-/-- The inclusion of the classical symbols of order `m - k` into those of order `m` is
+/-- The inclusion of the classical symbols of order $`m - k` into those of order {lean}`m` is
 continuous. -/
 theorem continuous_inclusion : Continuous (inclusion (n := n) (V := V) (W := W) k hk) := by
   refine (continuous_iff_of_cutoff default).2 ⟨fun j => ?_, fun N => ?_⟩
@@ -336,7 +347,7 @@ theorem continuous_inclusion : Continuous (inclusion (n := n) (V := V) (W := W) 
       exact (Symbol.continuous_inclusion _).comp (continuous_remainder default M)
 
 variable (n V W) in
-/-- The inclusion of the classical symbols of order `m - k` into those of order `m`, as a
+/-- The inclusion of the classical symbols of order $`m - k` into those of order {lean}`m`, as a
 continuous linear map. -/
 def inclusionCLM : ClassicalSymbol n V W m' →L[ℂ] ClassicalSymbol n V W m where
   toLinearMap := inclusion k hk

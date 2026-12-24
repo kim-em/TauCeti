@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Smoothing
 import TauCeti.Analysis.Calculus.CoordinateDeriv.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformly smoothing symbols
 
-A symbol is *uniformly smoothing* (`TauCeti.Symbol.IsUniformlySmoothing`) if it is a symbol of
-every real order with estimates uniform in the position (`TauCeti.Symbol.IsUniform`). This is the
-uniform counterpart of a smoothing symbol (`TauCeti.Symbol.IsSmoothing`): a uniformly smoothing
-symbol is smoothing and uniform. Uniformly smoothing symbols are closed under the linear operations,
-inclusions and derivatives, and they form a two-sided ideal under composition with uniform symbols
-(`TauCeti.Symbol.IsUniformlySmoothing.comp_right`, `TauCeti.Symbol.IsUniformlySmoothing.comp_left`).
-A uniform symbol vanishing at all large frequencies is uniformly smoothing
-(`TauCeti.Symbol.IsUniform.isUniformlySmoothing_of_coefficient_eq_zero`), as is a smoothing symbol
-with compact spatial support
-(`TauCeti.Symbol.IsSmoothing.isUniformlySmoothing_of_hasCompactSpatialSupport`).
+A symbol is _uniformly smoothing_ ({forward}`TauCeti.Symbol.IsUniformlySmoothing`) if it is a symbol
+of every real order with estimates uniform in the position ({name}`TauCeti.Symbol.IsUniform`). This
+is the uniform counterpart of a smoothing symbol ({name}`TauCeti.Symbol.IsSmoothing`): a uniformly
+smoothing symbol is smoothing and uniform. Uniformly smoothing symbols are closed under the linear
+operations, inclusions and derivatives, and they form a two-sided ideal under composition with
+uniform symbols ({forward}`TauCeti.Symbol.IsUniformlySmoothing.comp_right`,
+{forward}`TauCeti.Symbol.IsUniformlySmoothing.comp_left`). A uniform symbol vanishing at all large
+frequencies is uniformly smoothing
+({forward}`TauCeti.Symbol.IsUniform.isUniformlySmoothing_of_coefficient_eq_zero`), as is a smoothing
+symbol with compact spatial support
+({forward}`TauCeti.Symbol.IsSmoothing.isUniformlySmoothing_of_hasCompactSpatialSupport`).
 -/
 
 public section
@@ -34,7 +38,7 @@ namespace Symbol
 variable {n : ℕ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {m m' : ℝ}
 
-/-- A symbol is *uniformly smoothing* if its coefficient is a symbol of every real order with
+/-- A symbol is _uniformly smoothing_ if its coefficient is a symbol of every real order with
 estimates uniform in the position. -/
 def IsUniformlySmoothing (a : Symbol n V W m) : Prop :=
   ∀ m' : ℝ, ∃ b : Symbol n V W m', b.IsUniform ∧ b.coefficient = a.coefficient
@@ -44,9 +48,10 @@ theorem isUniformlySmoothing_iff {a : Symbol n V W m} : a.IsUniformlySmoothing �
   Iff.rfl
 
 /-- The estimates characterizing uniformly smoothing symbols: a symbol is uniformly smoothing
-exactly when, for every real order `m'` and all words `α` and `β`, the mixed derivative
-`∂_x^α ∂_ξ^β a(x, ξ)` is bounded by `C ⟨ξ⟩^(m' - |β|)` at all positions `x` and frequencies `ξ`,
-with a constant `C` depending on `m'`, `α` and `β`. -/
+exactly when, for every real order $`m'` and all words $`\alpha` and $`\beta`, the mixed derivative
+$`\partial_x^\alpha \partial_\xi^\beta a(x, \xi)` is bounded by
+$`C \langle\xi\rangle^{m' - |\beta|}` at all positions $`x` and frequencies $`\xi`, with a constant
+$`C` depending on $`m'`, $`\alpha` and $`\beta`. -/
 theorem isUniformlySmoothing_iff_forall_exists_bound {a : Symbol n V W m} :
     a.IsUniformlySmoothing ↔ ∀ m' : ℝ, ∀ α β : List (Fin n), ∃ C : ℝ, 0 ≤ C ∧ ∀ x ξ,
       ‖mixedDeriv α β a.coefficient x ξ‖ ≤ C * (1 + ‖ξ‖ ^ 2) ^ ((m' - β.length) / 2) := by
@@ -56,8 +61,8 @@ theorem isUniformlySmoothing_iff_forall_exists_bound {a : Symbol n V W m} :
   obtain ⟨b, hb, hba⟩ := h m'
   exact hba ▸ isUniform_iff.1 hb α β
 
-/-- A symbol is uniformly smoothing iff for every `N` its coefficient is that of a uniform symbol
-of order `m - N`. -/
+/-- A symbol is uniformly smoothing iff for every $`N` its coefficient is that of a uniform symbol
+of order $`m - N`. -/
 theorem isUniformlySmoothing_iff_forall_nat {a : Symbol n V W m} :
     a.IsUniformlySmoothing ↔
       ∀ N : ℕ, ∃ b : Symbol n V W (m - N), b.IsUniform ∧ b.coefficient = a.coefficient := by
@@ -145,7 +150,7 @@ theorem IsUniformlySmoothing.comp_left {a : Symbol n V W m} (ha : a.IsUniformlyS
 end Comp
 
 /-- A symbol with estimates uniform in the position that vanishes at every frequency of norm at
-least `R` is uniformly smoothing. -/
+least {lean}`R` is uniformly smoothing. -/
 theorem IsUniform.isUniformlySmoothing_of_coefficient_eq_zero {a : Symbol n V W m}
     (ha : a.IsUniform) (R : ℝ) (h : ∀ x ξ, R ≤ ‖ξ‖ → a.coefficient (x, ξ) = 0) :
     a.IsUniformlySmoothing := fun m' => by

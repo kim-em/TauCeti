@@ -11,86 +11,97 @@ public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Basic
 import TauCeti.Analysis.Fourier.ChangeOfVariables
 import TauCeti.Analysis.Pseudodifferential.Symbol.HighFrequency
 import TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Peetre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering the full symbol from exponentials
 
-The left quantization `Op(a)` of a coefficient `a(x, ξ)` acts on the exponential
-`e_ξ(y) = exp(i ⟪y, ξ⟫)` by multiplication with the symbol:
+The left quantization $`\operatorname{Op}(a)` of a coefficient $`a(x, \xi)` acts on the exponential
+$`e_\xi(y) = \exp(i \langle y, \xi \rangle)` by multiplication with the symbol:
 
-`a(x, ξ) = exp(-i ⟪x, ξ⟫) Op(a) (e_ξ) (x)`,
+$`a(x, \xi) = \exp(-i \langle x, \xi \rangle) \operatorname{Op}(a)(e_\xi)(x)`,
 
-which inverts the full-symbol map. The exponential is not a Schwartz function: its Fourier
-transform is the point mass at the frequency `ξ / 2π`. This file makes the identity precise on
-Schwartz inputs whose Fourier transforms concentrate at that point. For a Schwartz function `φ`
-and a nonzero `ε`, the *cut-off exponential*
+which inverts the full-symbol map. The exponential is not a Schwartz function: its Fourier transform
+is the point mass at the frequency $`\xi / 2\pi`. This file makes the identity precise on Schwartz
+inputs whose Fourier transforms concentrate at that point. For a Schwartz function $`\varphi` and a
+nonzero $`\varepsilon`, the _cut-off exponential_
 
-`SchwartzMap.cutoffExponential φ ε ξ v : y ↦ exp(i ⟪y, ξ⟫) φ(ε y) v`
+$`\operatorname{cutoffExponential}(\varphi, \varepsilon, \xi, v) : y \mapsto \exp(i \langle y, \xi \rangle) \varphi(\varepsilon y) v`
+({name}`SchwartzMap.cutoffExponential`)
 
-is a Schwartz function with Fourier transform `|ε|⁻ⁿ 𝓕 φ (ε⁻¹ (ζ - ξ / 2π)) v`, an approximate
-identity at `ξ / 2π` as `ε → 0` (`SchwartzMap.fourier_cutoffExponential`). Hence
+is a Schwartz function with Fourier transform
+$`|\varepsilon|^{-n} \mathcal{F}\varphi(\varepsilon^{-1}(\zeta - \xi / 2\pi)) v`, an approximate
+identity at $`\xi / 2\pi` as $`\varepsilon \to 0` ({name}`SchwartzMap.fourier_cutoffExponential`).
+Hence
 
-`exp(-i ⟪x, ξ⟫) Op(a) (φ.cutoffExponential ε ξ v) (x) → φ(0) a(x, ξ) v` as `ε → 0`,
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(a)(\operatorname{cutoffExponential}(\varphi, \varepsilon, \xi, v))(x) \to \varphi(0) a(x, \xi) v`
+as $`\varepsilon \to 0`,
 
-as soon as `ζ ↦ a(x, ζ)` is a.e. strongly measurable, continuous at `ξ` and of polynomial growth
-(`TauCeti.tendsto_quantizeSchwartzValue_cutoffExponential`). For a symbol `a` and `φ(0) = 1`
-this recovers every value of the full symbol from the operator
-(`TauCeti.Symbol.tendsto_quantizeSchwartzValue_cutoffExponential`). The recovery is exact for
-the full quantization: no quotient by smoothing operators is involved. For `0 < |ε| ≤ 1` these
-quantizations are bounded, with a bound depending on the position only through the symbol
-estimate (`TauCeti.norm_quantizeSchwartzValue_cutoffExponential_le`). For symbols with estimates
+as soon as $`\zeta \mapsto a(x, \zeta)` is a.e. strongly measurable, continuous at $`\xi` and of
+polynomial growth ({forward}`TauCeti.tendsto_quantizeSchwartzValue_cutoffExponential`). For a symbol
+$`a` and $`\varphi(0) = 1` this recovers every value of the full symbol from the operator
+({forward}`TauCeti.Symbol.tendsto_quantizeSchwartzValue_cutoffExponential`). The recovery is exact
+for the full quantization: no quotient by smoothing operators is involved. For
+$`0 < |\varepsilon| \le 1` these quantizations are bounded, with a bound depending on the position
+only through the symbol estimate
+({forward}`TauCeti.norm_quantizeSchwartzValue_cutoffExponential_le`). For symbols with estimates
 uniform in the position this lets the limit pass under integrals in the position
-(`TauCeti.Symbol.IsUniform.tendsto_integral_smul_quantizeSchwartzValue_cutoffExponential`), which
-gives the identity itself for the action of `Op(a)` on tempered distributions
-(`TauCeti.Symbol.quantizeTempered_toTemperedDistribution_exp_inner_mul_I`).
+({forward}`TauCeti.Symbol.IsUniform.tendsto_integral_smul_quantizeSchwartzValue_cutoffExponential`),
+which gives the identity itself for the action of $`\operatorname{Op}(a)` on tempered distributions
+({name (scope := "TauCeti.Analysis.Pseudodifferential.TemperedDistribution")}`TauCeti.Symbol.quantizeTempered_toTemperedDistribution_exp_inner_mul_I`).
 
-The proof changes variables `ζ = ξ / 2π + ε η` in the quantization integral, which gives the
-exact formula
-`Op(a) (φ.cutoffExponential ε ξ v) (x) = ∫ exp(2πi ⟪ξ / 2π + ε η, x⟫) a(x, ξ + 2πε η) (𝓕 φ η) v dη`
-(`TauCeti.quantizeSchwartzValue_cutoffExponential`), and then lets `ε → 0` by dominated
-convergence. Peetre's inequality bounds the integrand by a multiple of
-`⟨2π η⟩ ^ |m| ‖𝓕 φ η‖` for `|ε| ≤ 1`, and `∫ 𝓕 φ = φ(0)` by Fourier inversion.
+The proof changes variables $`\zeta = \xi / 2\pi + \varepsilon \eta` in the quantization integral,
+which gives the exact formula
+$`\operatorname{Op}(a)(\operatorname{cutoffExponential}(\varphi, \varepsilon, \xi, v))(x) = \int \exp(2\pi i \langle \xi / 2\pi + \varepsilon \eta, x \rangle) a(x, \xi + 2\pi\varepsilon \eta) (\mathcal{F}\varphi(\eta)) v \, d\eta`
+({forward}`TauCeti.quantizeSchwartzValue_cutoffExponential`), and then lets $`\varepsilon \to 0` by
+dominated convergence. Peetre's inequality bounds the integrand by a multiple of
+$`\langle 2\pi \eta \rangle^{|m|} \|\mathcal{F}\varphi(\eta)\|` for $`|\varepsilon| \le 1`, and
+$`\int \mathcal{F}\varphi = \varphi(0)` by Fourier inversion.
 
 Removing the phase of the cut-off exponential gives the identity
-`exp(-i ⟪x, ξ⟫) Op(a) (φ.cutoffExponential ε ξ v) (x) =
-∫ exp(2πi ⟪ε η, x⟫) a(x, ξ + 2πε η) (𝓕 φ η) v dη`
-(`TauCeti.exp_smul_quantizeSchwartzValue_cutoffExponential`). For `ε = 1` the cut-off exponential
-is the wave packet `y ↦ exp(i ⟪y, ξ⟫) φ(y) v`.
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(a)(\operatorname{cutoffExponential}(\varphi, \varepsilon, \xi, v))(x) = \int \exp(2\pi i \langle \varepsilon \eta, x \rangle) a(x, \xi + 2\pi\varepsilon \eta) (\mathcal{F}\varphi(\eta)) v \, d\eta`
+({forward}`TauCeti.exp_smul_quantizeSchwartzValue_cutoffExponential`). For $`\varepsilon = 1` the
+cut-off exponential is the wave packet $`y \mapsto \exp(i \langle y, \xi \rangle) \varphi(y) v`.
 
 ## High-frequency wave packets
 
-The wave packets `u_t(y) = exp(i ⟪y, t ξ⟫) φ(y) v` of a fixed amplitude `φ`, a nonzero frequency
-`ξ` and `v ∈ V` recover the principal symbol `σ(a)` of a classical symbol `a` of order `m` as
-`t → ∞`, in the sense of Hörmander §18.1. For any symbol `a` of order `m`, the uniform bound
-`TauCeti.Symbol.exists_norm_rpow_neg_smul_coefficient_smul_add_le` and the identity above bound
-`‖t ^ (-m) Op(a) u_t (x)‖` uniformly for `t ≥ 1` and positions `x` in a compact set
-(`TauCeti.Symbol.exists_norm_rpow_neg_smul_quantizeSchwartzValue_cutoffExponential_le`). For a
-classical symbol, `TauCeti.ClassicalSymbol.tendsto_rpow_neg_smul_coefficient_smul` and dominated
-convergence give
+The wave packets $`u_t(y) = \exp(i \langle y, t \xi \rangle) \varphi(y) v` of a fixed amplitude
+$`\varphi`, a nonzero frequency $`\xi` and $`v \in V` recover the principal symbol $`\sigma(a)` of a
+classical symbol $`a` of order $`m` as $`t \to \infty`, in the sense of Hörmander §18.1. For any
+symbol $`a` of order $`m`, the uniform bound
+{name}`TauCeti.Symbol.exists_norm_rpow_neg_smul_coefficient_smul_add_le` and the identity above
+bound $`\|t^{-m} \operatorname{Op}(a) u_t (x)\|` uniformly for $`t \ge 1` and positions $`x` in a
+compact set
+({forward}`TauCeti.Symbol.exists_norm_rpow_neg_smul_quantizeSchwartzValue_cutoffExponential_le`).
+For a classical symbol, {name}`TauCeti.ClassicalSymbol.tendsto_rpow_neg_smul_coefficient_smul` and
+dominated convergence give
 
-`t ^ (-m) exp(-i ⟪x, t ξ⟫) Op(a) u_t (x) → σ(a)(x, ξ) (φ(x) v)`
+$`t^{-m} \exp(-i \langle x, t \xi \rangle) \operatorname{Op}(a) u_t (x) \to \sigma(a)(x, \xi) (\varphi(x) v)`
 
-(`TauCeti.ClassicalSymbol.tendsto_quantizeSchwartzValue_cutoffExponential_atTop`), and for a
-compactly supported amplitude and a Hilbert space `V`
+({forward}`TauCeti.ClassicalSymbol.tendsto_quantizeSchwartzValue_cutoffExponential_atTop`), and for
+a compactly supported amplitude and a Hilbert space $`V`
 
-`t ^ (-m) ∫ ⟪Op(a) u_t (x), u_t (x)⟫ dx → ∫ |φ(x)|² ⟪σ(a)(x, ξ) v, v⟫ dx`
+$`t^{-m} \int \langle \operatorname{Op}(a) u_t (x), u_t (x) \rangle \, dx \to \int |\varphi(x)|^2 \langle \sigma(a)(x, \xi) v, v \rangle \, dx`
 
-(`TauCeti.ClassicalSymbol.tendsto_integral_inner_quantizeSchwartzValue_cutoffExponential`), and the
-same holds with a weight `w(x)`, continuous near the support of `φ`, in both integrals
-(`TauCeti.ClassicalSymbol.tendsto_integral_smul_inner_quantizeSchwartzValue_cutoffExponential`).
-Pairing instead with the test functions `x ↦ exp(-i ⟪x, t ξ⟫) ψ(x)` of a compactly supported `ψ`,
-which needs no inner product,
+({forward}`TauCeti.ClassicalSymbol.tendsto_integral_inner_quantizeSchwartzValue_cutoffExponential`),
+and the same holds with a weight $`w(x)`, continuous near the support of $`\varphi`, in both
+integrals
+({forward}`TauCeti.ClassicalSymbol.tendsto_integral_smul_inner_quantizeSchwartzValue_cutoffExponential`).
+Pairing instead with the test functions $`x \mapsto \exp(-i \langle x, t \xi \rangle) \psi(x)` of a
+compactly supported $`\psi`, which needs no inner product,
 
-`t ^ (-m) ∫ exp(-i ⟪x, t ξ⟫) ψ(x) Op(a) u_t (x) dx → ∫ ψ(x) σ(a)(x, ξ) (φ(x) v) dx`
+$`t^{-m} \int \exp(-i \langle x, t \xi \rangle) \psi(x) \operatorname{Op}(a) u_t (x) \, dx \to \int \psi(x) \sigma(a)(x, \xi) (\varphi(x) v) \, dx`
 
-(`TauCeti.ClassicalSymbol.tendsto_integral_smul_quantizeSchwartzValue_cutoffExponential`).
+({forward}`TauCeti.ClassicalSymbol.tendsto_integral_smul_quantizeSchwartzValue_cutoffExponential`).
 
 ## References
 
-* R. Melrose, *Pseudodifferential operators on Euclidean space*, Chapter 2, MIT 18.199 (2008),
+* R. Melrose, _Pseudodifferential operators on Euclidean space_, Chapter 2, MIT 18.199 (2008),
   §2.8, (2.75)–(2.77): the full symbol is recovered from the operator by testing on
   exponentials.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -108,9 +119,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The quantization of a cut-off exponential -/
 
-/-- **Quantization of a cut-off exponential.** After the change of frequency
-`ζ = ξ / 2π + ε η`, the quantization of the cut-off exponential is
-`∫ exp(2πi ⟪ξ / 2π + ε η, x⟫) a(x, ξ + 2πε η) (𝓕 φ η) v dη`. -/
+/-- *Quantization of a cut-off exponential.* After the change of frequency
+$`\zeta = \xi / 2\pi + \varepsilon \eta`, the quantization of the cut-off exponential is
+$`\int \exp(2\pi i \langle \xi / 2\pi + \varepsilon \eta, x \rangle) a(x, \xi + 2\pi\varepsilon \eta) (\mathcal{F}\varphi(\eta)) v \, d\eta`.
+-/
 theorem quantizeSchwartzValue_cutoffExponential [CompleteSpace V] (a : E × E → V →L[ℂ] W)
     (φ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (ξ : E) (v : V) (x : E) :
     quantizeSchwartzValue a (φ.cutoffExponential ε ξ v) x =
@@ -137,15 +149,18 @@ theorem quantizeSchwartzValue_cutoffExponential [CompleteSpace V] (a : E × E �
         rw [smul_comm (|ε ^ finrank ℝ E|) ((𝐞 _ : ℂ)), smul_smul, hscale, one_smul]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The phase `exp(-i ⟪x, ξ⟫)` cancels the phase `exp(2πi ⟪ξ / 2π, x⟫)`. -/
+/-- The phase $`\exp(-i \langle x, \xi \rangle)` cancels the phase
+$`\exp(2\pi i \langle \xi / 2\pi, x \rangle)`. -/
 private lemma exp_neg_mul_I_mul_fourierChar (x ξ : E) :
     Complex.exp (-(⟪x, ξ⟫ * Complex.I)) * 𝐞 ⟪(2 * π)⁻¹ • ξ, x⟫ = 1 := by
   rw [real_inner_comm x, ← exp_inner_mul_I_eq_fourierChar, ← Complex.exp_add]
   simp
 
-/-- **Quantization of a cut-off exponential without its phase.** Removing the phase
-`exp(i ⟪x, ζ⟫)`, the quantization of the cut-off exponential `y ↦ exp(i ⟪y, ζ⟫) φ(ε y) v` is the
-integral `∫ exp(2πi ⟪ε η, x⟫) a(x, ζ + 2πε η) (𝓕 φ η) v dη`. -/
+/-- *Quantization of a cut-off exponential without its phase.* Removing the phase
+$`\exp(i \langle x, \zeta \rangle)`, the quantization of the cut-off exponential
+$`y \mapsto \exp(i \langle y, \zeta \rangle) \varphi(\varepsilon y) v` is the integral
+$`\int \exp(2\pi i \langle \varepsilon \eta, x \rangle) a(x, \zeta + 2\pi\varepsilon \eta) (\mathcal{F}\varphi(\eta)) v \, d\eta`.
+-/
 theorem exp_smul_quantizeSchwartzValue_cutoffExponential [CompleteSpace V]
     (a : E × E → V →L[ℂ] W) (φ : 𝓢(E, ℂ)) {ε : ℝ} (hε : ε ≠ 0) (ζ : E) (v : V) (x : E) :
     Complex.exp (-(⟪x, ζ⟫ * Complex.I)) • quantizeSchwartzValue a (φ.cutoffExponential ε ζ v) x =
@@ -161,8 +176,9 @@ section Recovery
 
 variable {a : E × E → V →L[ℂ] W} {x ξ : E} {C m : ℝ}
 
-/-- The integrand of `quantizeSchwartzValue_cutoffExponential`, as a function of the frequency
-`η` after the change of variables, is a.e. strongly measurable for every `ε`, including `ε = 0`. -/
+/-- The integrand of {name}`quantizeSchwartzValue_cutoffExponential`, as a function of the frequency
+$`\eta` after the change of variables, is a.e. strongly measurable for every {lean}`ε`, including
+$`\varepsilon = 0`. -/
 private lemma aestronglyMeasurable_integrand_cutoffExponential
     (hmeas : AEStronglyMeasurable (fun ζ ↦ a (x, ζ))) (φ : 𝓢(E, ℂ)) (v : V) (ε : ℝ) :
     AEStronglyMeasurable (fun η ↦
@@ -179,8 +195,10 @@ private lemma aestronglyMeasurable_integrand_cutoffExponential
       (isBoundedBilinearMap_apply.continuous.comp_aestronglyMeasurable
         (ha.prodMk ((𝓕 φ).continuous.smul continuous_const).aestronglyMeasurable))
 
-/-- For `|ε| ≤ 1` the integrand of `quantizeSchwartzValue_cutoffExponential` is dominated by
-`C 2 ^ (|m| / 2) ⟨ξ⟩ ^ m ‖v‖ ⟨2π η⟩ ^ |m| ‖𝓕 φ η‖`, by Peetre's inequality. -/
+/-- For $`|\varepsilon| \le 1` the integrand of {name}`quantizeSchwartzValue_cutoffExponential` is
+dominated by
+$`C 2^{|m| / 2} \langle \xi \rangle^m \|v\| \langle 2\pi \eta \rangle^{|m|} \|\mathcal{F}\varphi(\eta)\|`,
+by Peetre's inequality. -/
 private lemma norm_integrand_cutoffExponential_le
     (hC : ∀ ζ, ‖a (x, ζ)‖ ≤ C * (1 + ‖ζ‖ ^ 2) ^ (m / 2)) (φ : 𝓢(E, ℂ)) (v : V) {ε : ℝ}
     (hε : |ε| ≤ 1) (η : E) :
@@ -206,8 +224,9 @@ private lemma norm_integrand_cutoffExponential_le
         exact (hC _).trans (mul_le_mul_of_nonneg_left hpeetre hC0)
     _ = _ := by ring
 
-/-- The integral of `quantizeSchwartzValue_cutoffExponential` depends continuously on `ε` at
-`ε = 0`, where it is `exp(2πi ⟪ξ / 2π, x⟫) a(x, ξ) (∫ 𝓕 φ) v`. -/
+/-- The integral of {name}`quantizeSchwartzValue_cutoffExponential` depends continuously on
+$`\varepsilon` at $`\varepsilon = 0`, where it is
+$`\exp(2\pi i \langle \xi / 2\pi, x \rangle) a(x, \xi) (\int \mathcal{F}\varphi) v`. -/
 private lemma tendsto_integral_cutoffExponential
     (hmeas : AEStronglyMeasurable (fun ζ ↦ a (x, ζ))) (hcont : ContinuousAt (fun ζ ↦ a (x, ζ)) ξ)
     (hC : ∀ ζ, ‖a (x, ζ)‖ ≤ C * (1 + ‖ζ‖ ^ 2) ^ (m / 2)) (φ : 𝓢(E, ℂ)) (v : V) :
@@ -236,13 +255,13 @@ private lemma tendsto_integral_cutoffExponential
 
 variable [CompleteSpace V] [CompleteSpace W]
 
-/-- **Recovery of the full symbol from exponentials.** Let `ζ ↦ a(x, ζ)` be a.e. strongly
-measurable with `‖a(x, ζ)‖ ≤ C ⟨ζ⟩ ^ m`, and continuous at `ξ`. Then for every Schwartz `φ` and
-`v ∈ V`, as `ε → 0`,
+/-- *Recovery of the full symbol from exponentials.* Let $`\zeta \mapsto a(x, \zeta)` be a.e.
+strongly measurable with $`\|a(x, \zeta)\| \le C \langle\zeta\rangle^m`, and continuous at
+{lean}`ξ`. Then for every Schwartz {lean}`φ` and $`v \in V`, as $`\varepsilon \to 0`,
 
-`exp(-i ⟪x, ξ⟫) Op(a) (y ↦ exp(i ⟪y, ξ⟫) φ(ε y) v) (x) → φ(0) a(x, ξ) v`.
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(a)(y \mapsto \exp(i \langle y, \xi \rangle) \varphi(\varepsilon y) v)(x) \to \varphi(0) a(x, \xi) v`.
 
-For `φ(0) = 1` the quantization of the cut-off exponentials thus recovers `a(x, ξ) v`. -/
+For $`\varphi(0) = 1` the quantization of the cut-off exponentials thus recovers $`a(x, \xi) v`. -/
 theorem tendsto_quantizeSchwartzValue_cutoffExponential
     (hmeas : AEStronglyMeasurable (fun ζ ↦ a (x, ζ))) (hcont : ContinuousAt (fun ζ ↦ a (x, ζ)) ξ)
     (hC : ∀ ζ, ‖a (x, ζ)‖ ≤ C * (1 + ‖ζ‖ ^ 2) ^ (m / 2)) (φ : 𝓢(E, ℂ)) (v : V) :
@@ -267,10 +286,13 @@ theorem tendsto_quantizeSchwartzValue_cutoffExponential
   rw [quantizeSchwartzValue_cutoffExponential a φ hε]
 
 omit [CompleteSpace W] in
-/-- **The quantizations of cut-off exponentials are bounded.** If `‖a(x, ζ)‖ ≤ C ⟨ζ⟩ ^ m`, then for
-`0 < |ε| ≤ 1`, the value at `x` of the quantization of `y ↦ exp(i ⟪y, ξ⟫) φ(ε y) v` is at most
-`C 2 ^ (|m| / 2) ⟨ξ⟩ ^ m ‖v‖ ∫ ⟨2πη⟩ ^ |m| ‖𝓕 φ η‖ dη`. The bound depends on `x` only through `C`,
-so it is uniform in the position for a symbol with estimates uniform in the position. -/
+/-- *The quantizations of cut-off exponentials are bounded.* If
+$`\|a(x, \zeta)\| \le C \langle\zeta\rangle^m`, then for $`0 < |\varepsilon| \le 1`, the value at
+{lean}`x` of the quantization of
+$`y \mapsto \exp(i \langle y, \xi \rangle) \varphi(\varepsilon y) v` is at most
+$`C 2^{|m| / 2} \langle \xi \rangle^m \|v\| \int \langle 2\pi\eta \rangle^{|m|} \|\mathcal{F}\varphi(\eta)\| \, d\eta`.
+The bound depends on {lean}`x` only through {lean}`C`, so it is uniform in the position for a symbol
+with estimates uniform in the position. -/
 theorem norm_quantizeSchwartzValue_cutoffExponential_le
     (hC : ∀ ζ, ‖a (x, ζ)‖ ≤ C * (1 + ‖ζ‖ ^ 2) ^ (m / 2)) (φ : 𝓢(E, ℂ)) (v : V) {ε : ℝ}
     (hε₀ : ε ≠ 0) (hε : |ε| ≤ 1) :
@@ -288,10 +310,11 @@ namespace Symbol
 
 variable [CompleteSpace V] [CompleteSpace W] {n : ℕ} {m : ℝ}
 
-/-- **Recovery of the full symbol.** The coefficient of a symbol is recovered from its
-quantization: for a Schwartz `φ` with `φ(0) = 1`,
+/-- *Recovery of the full symbol.* The coefficient of a symbol is recovered from its
+quantization: for a Schwartz {lean}`φ` with $`\varphi(0) = 1`,
 
-`exp(-i ⟪x, ξ⟫) Op(a) (y ↦ exp(i ⟪y, ξ⟫) φ(ε y) v) (x) → a(x, ξ) v` as `ε → 0`. -/
+$`\exp(-i \langle x, \xi \rangle) \operatorname{Op}(a)(y \mapsto \exp(i \langle y, \xi \rangle) \varphi(\varepsilon y) v)(x) \to a(x, \xi) v`
+as $`\varepsilon \to 0`. -/
 theorem tendsto_quantizeSchwartzValue_cutoffExponential (a : Symbol n V W m)
     (x ξ : CoordinateSpace n) {φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : φ 0 = 1) (v : V) :
     Tendsto (fun ε ↦ Complex.exp (-(⟪x, ξ⟫ * Complex.I)) •
@@ -302,11 +325,11 @@ theorem tendsto_quantizeSchwartzValue_cutoffExponential (a : Symbol n V W m)
     (a.continuous_coefficient_slice x).aestronglyMeasurable
     (a.continuous_coefficient_slice x).continuousAt (hC x rfl) φ v
 
-/-- **Recovery of the full symbol, paired with an integrable function.** For a symbol with
-estimates uniform in the position, a Schwartz `φ` with `φ(0) = 1` and an integrable `g`, as
-`ε → 0`,
+/-- *Recovery of the full symbol, paired with an integrable function.* For a symbol with estimates
+uniform in the position, a Schwartz {lean}`φ` with $`\varphi(0) = 1` and an integrable {lean}`g`, as
+$`\varepsilon \to 0`,
 
-`∫ g(x) Op(a) (y ↦ exp(i ⟪y, ξ⟫) φ(ε y) v) (x) dx → ∫ g(x) exp(i ⟪x, ξ⟫) a(x, ξ) v dx`.
+$`\int g(x) \operatorname{Op}(a)(y \mapsto \exp(i \langle y, \xi \rangle) \varphi(\varepsilon y) v)(x) \, dx \to \int g(x) \exp(i \langle x, \xi \rangle) a(x, \xi) v \, dx`.
 
 The uniform estimates bound the quantizations of the cut-off exponentials uniformly in the
 position, so the pointwise recovery passes under the integral. -/
@@ -342,8 +365,9 @@ namespace Symbol
 
 variable {n : ℕ} {m : ℝ}
 
-/-- The rescaled phase-free quantization of the wave packet of frequency `t ξ` is the integral of
-`exp(2πi ⟪η, x⟫) t ^ (-m) a(x, t ξ + 2πη) (𝓕 φ η) v`. -/
+/-- The rescaled phase-free quantization of the wave packet of frequency $`t \xi` is the integral of
+$`\exp(2\pi i \langle \eta, x \rangle) t^{-m} a(x, t \xi + 2\pi\eta) (\mathcal{F}\varphi(\eta)) v`.
+-/
 private lemma rpow_neg_smul_exp_smul_quantizeSchwartzValue_cutoffExponential [CompleteSpace V]
     (a : Symbol n V W m) (x ξ : CoordinateSpace n) (φ : 𝓢(CoordinateSpace n, ℂ))
     (v : V) (t : ℝ) :
@@ -355,8 +379,9 @@ private lemma rpow_neg_smul_exp_smul_quantizeSchwartzValue_cutoffExponential [Co
   congr 1 with η
   rw [one_smul, mul_one, smul_apply, smul_comm]
 
-/-- The integrand of `rpow_neg_smul_exp_smul_quantizeSchwartzValue_cutoffExponential` is
-dominated by `B ‖v‖ ⟨2πη⟩ ^ |m| ‖𝓕 φ η‖` for `t ≥ 1`. -/
+/-- The integrand of {name}`rpow_neg_smul_exp_smul_quantizeSchwartzValue_cutoffExponential` is
+dominated by $`B \|v\| \langle 2\pi\eta \rangle^{|m|} \|\mathcal{F}\varphi(\eta)\|` for $`t \ge 1`.
+-/
 private lemma norm_integrand_le {a : Symbol n V W m} {K : Set (CoordinateSpace n)}
     {ξ : CoordinateSpace n} {B : ℝ}
     (hB : ∀ y ∈ K, ∀ t : ℝ, 1 ≤ t → ∀ ζ : CoordinateSpace n,
@@ -371,10 +396,11 @@ private lemma norm_integrand_le {a : Symbol n V W m} {K : Set (CoordinateSpace n
   rw [norm_smul (𝓕 φ η) v]
   ring
 
-/-- **High-frequency wave packets are bounded after rescaling.** For a symbol `a` of order `m`,
-a nonzero frequency `ξ`, a Schwartz amplitude `φ` and `v ∈ V`, the quantizations of the wave
-packets `u_t(y) = exp(i ⟪y, t ξ⟫) φ(y) v` satisfy `‖t ^ (-m) Op(a) u_t (x)‖ ≤ B` for all `t ≥ 1`
-and positions `x` in a compact set. -/
+/-- *High-frequency wave packets are bounded after rescaling.* For a symbol {lean}`a` of order
+{lean}`m`, a nonzero frequency {lean}`ξ`, a Schwartz amplitude {lean}`φ` and $`v \in V`, the
+quantizations of the wave packets $`u_t(y) = \exp(i \langle y, t \xi \rangle) \varphi(y) v` satisfy
+$`\|t^{-m} \operatorname{Op}(a) u_t (x)\| \le B` for all $`t \ge 1` and positions $`x` in a compact
+set. -/
 theorem exists_norm_rpow_neg_smul_quantizeSchwartzValue_cutoffExponential_le [CompleteSpace V]
     (a : Symbol n V W m) {K : Set (CoordinateSpace n)} (hK : IsCompact K)
     {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) (φ : 𝓢(CoordinateSpace n, ℂ)) (v : V) :
@@ -402,11 +428,12 @@ namespace ClassicalSymbol
 
 variable {n : ℕ} {m : ℝ}
 
-/-- **The principal symbol from high-frequency wave packets.** For a classical symbol `a` of order
-`m`, a nonzero frequency `ξ`, a Schwartz amplitude `φ` and `v ∈ V`, the wave packets
-`u_t(y) = exp(i ⟪y, t ξ⟫) φ(y) v` satisfy
+/-- *The principal symbol from high-frequency wave packets.* For a classical symbol {lean}`a` of
+order {lean}`m`, a nonzero frequency {lean}`ξ`, a Schwartz amplitude {lean}`φ` and $`v \in V`, the
+wave packets $`u_t(y) = \exp(i \langle y, t \xi \rangle) \varphi(y) v` satisfy
 
-`t ^ (-m) exp(-i ⟪x, t ξ⟫) Op(a) u_t (x) → σ(a)(x, ξ) (φ(x) v)` as `t → ∞`. -/
+$`t^{-m} \exp(-i \langle x, t \xi \rangle) \operatorname{Op}(a) u_t (x) \to \sigma(a)(x, \xi) (\varphi(x) v)`
+as $`t \to \infty`. -/
 theorem tendsto_quantizeSchwartzValue_cutoffExponential_atTop [CompleteSpace V] [CompleteSpace W]
     (a : ClassicalSymbol n V W m) (x : CoordinateSpace n) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0)
     (φ : 𝓢(CoordinateSpace n, ℂ)) (v : V) :
@@ -450,8 +477,8 @@ theorem tendsto_quantizeSchwartzValue_cutoffExponential_atTop [CompleteSpace V] 
     (𝐞 ⟪η, x⟫))
 
 /-- Dominated convergence for the rescaled quantizations of high-frequency wave packets, tested
-against a continuous compactly supported `ψ` after a continuous semilinear map `L`: both the
-bilinear and the (weighted) inner-product pairings with wave packets are of this form. -/
+against a continuous compactly supported {lean}`ψ` after a continuous semilinear map {lean}`L`: both
+the bilinear and the (weighted) inner-product pairings with wave packets are of this form. -/
 private theorem tendsto_integral_smul_map_quantizeSchwartzValue_cutoffExponential
     [CompleteSpace V] [CompleteSpace W] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F]
     {σ : ℂ →+* ℂ} [RingHomIsometric σ] (a : ClassicalSymbol n V W m) {ξ : CoordinateSpace n}
@@ -483,14 +510,16 @@ private theorem tendsto_integral_smul_map_quantizeSchwartzValue_cutoffExponentia
   · exact ((L.continuous.tendsto _).comp
       (a.tendsto_quantizeSchwartzValue_cutoffExponential_atTop x hξ φ v)).const_smul (ψ x)
 
-/-- **Testing high-frequency wave packets against the conjugate frequency.** For a classical
-symbol `a` of order `m`, a nonzero frequency `ξ`, a Schwartz amplitude `φ`, a compactly supported
-Schwartz function `ψ` and `v ∈ V`, the wave packets `u_t(y) = exp(i ⟪y, t ξ⟫) φ(y) v` satisfy
+/-- *Testing high-frequency wave packets against the conjugate frequency.* For a classical symbol
+{lean}`a` of order {lean}`m`, a nonzero frequency {lean}`ξ`, a Schwartz amplitude {lean}`φ`, a
+compactly supported Schwartz function {lean}`ψ` and $`v \in V`, the wave packets
+$`u_t(y) = \exp(i \langle y, t \xi \rangle) \varphi(y) v` satisfy
 
-`t ^ (-m) ∫ exp(-i ⟪x, t ξ⟫) ψ(x) Op(a) u_t (x) dx → ∫ ψ(x) σ(a)(x, ξ) (φ(x) v) dx`
+$`t^{-m} \int \exp(-i \langle x, t \xi \rangle) \psi(x) \operatorname{Op}(a) u_t (x) \, dx \to \int \psi(x) \sigma(a)(x, \xi) (\varphi(x) v) \, dx`
 
-as `t → ∞`. The test function `x ↦ exp(-i ⟪x, t ξ⟫) ψ(x)` is the cut-off exponential of `ψ` at
-the frequency `-t ξ`; this is the pairing of the tempered distribution `Op(a) u_t` with it. -/
+as $`t \to \infty`. The test function $`x \mapsto \exp(-i \langle x, t \xi \rangle) \psi(x)` is the
+cut-off exponential of {lean}`ψ` at the frequency $`-t \xi`; this is the pairing of the tempered
+distribution $`\operatorname{Op}(a) u_t` with it. -/
 theorem tendsto_integral_smul_quantizeSchwartzValue_cutoffExponential [CompleteSpace V]
     [CompleteSpace W] (a : ClassicalSymbol n V W m) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0)
     (φ : 𝓢(CoordinateSpace n, ℂ)) {ψ : 𝓢(CoordinateSpace n, ℂ)} (hψ : HasCompactSupport ψ)
@@ -515,14 +544,14 @@ section Inner
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Weighted pairings with high-frequency wave packets.** For a classical symbol `a` of order
-`m`, a nonzero frequency `ξ`, a compactly supported Schwartz amplitude `φ`, `v ∈ H` and a weight
-`w` continuous on an open set `U` containing the support of `φ`, the wave packets
-`u_t(y) = exp(i ⟪y, t ξ⟫) φ(y) v` satisfy
+/-- *Weighted pairings with high-frequency wave packets.* For a classical symbol {lean}`a` of order
+{lean}`m`, a nonzero frequency {lean}`ξ`, a compactly supported Schwartz amplitude {lean}`φ`,
+$`v \in H` and a weight {lean}`w` continuous on an open set {lean}`U` containing the support of
+{lean}`φ`, the wave packets $`u_t(y) = \exp(i \langle y, t \xi \rangle) \varphi(y) v` satisfy
 
-`t ^ (-m) ∫ w(x) ⟪Op(a) u_t (x), u_t (x)⟫ dx → ∫ w(x) |φ(x)|² ⟪σ(a)(x, ξ) v, v⟫ dx`
+$`t^{-m} \int w(x) \langle \operatorname{Op}(a) u_t (x), u_t (x) \rangle \, dx \to \int w(x) |\varphi(x)|^2 \langle \sigma(a)(x, \xi) v, v \rangle \, dx`
 
-as `t → ∞`. The weight need not be smooth: a continuous density of a measure is allowed. -/
+as $`t \to \infty`. The weight need not be smooth: a continuous density of a measure is allowed. -/
 theorem tendsto_integral_smul_inner_quantizeSchwartzValue_cutoffExponential
     (a : ClassicalSymbol n H H m) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0)
     {φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : HasCompactSupport φ) {w : CoordinateSpace n → ℝ}
@@ -555,11 +584,12 @@ theorem tendsto_integral_smul_inner_quantizeSchwartzValue_cutoffExponential
   exact a.tendsto_integral_smul_map_quantizeSchwartzValue_cutoffExponential hξ φ hwφ
     hφ.mul_left v (innerSLFlip ℂ v)
 
-/-- **Pairings with high-frequency wave packets.** For a classical symbol `a` of order `m`, a
-nonzero frequency `ξ`, a compactly supported Schwartz amplitude `φ` and `v ∈ H`, the wave packets
-`u_t(y) = exp(i ⟪y, t ξ⟫) φ(y) v` satisfy
+/-- *Pairings with high-frequency wave packets.* For a classical symbol {lean}`a` of order
+{lean}`m`, a nonzero frequency {lean}`ξ`, a compactly supported Schwartz amplitude {lean}`φ` and
+$`v \in H`, the wave packets $`u_t(y) = \exp(i \langle y, t \xi \rangle) \varphi(y) v` satisfy
 
-`t ^ (-m) ∫ ⟪Op(a) u_t (x), u_t (x)⟫ dx → ∫ |φ(x)|² ⟪σ(a)(x, ξ) v, v⟫ dx` as `t → ∞`. -/
+$`t^{-m} \int \langle \operatorname{Op}(a) u_t (x), u_t (x) \rangle \, dx \to \int |\varphi(x)|^2 \langle \sigma(a)(x, \xi) v, v \rangle \, dx`
+as $`t \to \infty`. -/
 theorem tendsto_integral_inner_quantizeSchwartzValue_cutoffExponential
     (a : ClassicalSymbol n H H m) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0)
     {φ : 𝓢(CoordinateSpace n, ℂ)} (hφ : HasCompactSupport φ) (v : H) :

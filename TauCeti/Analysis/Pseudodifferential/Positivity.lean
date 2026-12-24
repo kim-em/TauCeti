@@ -11,46 +11,52 @@ public import TauCeti.Analysis.Pseudodifferential.Recovery
 public import TauCeti.Analysis.Pseudodifferential.StrictlyPositive
 public import TauCeti.Analysis.Pseudodifferential.Symbol.Classical.Elliptic
 import TauCeti.Analysis.Distribution.AELeOfIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive operators have positive principal symbols
 
-A pseudodifferential operator `Op(a)` with a classical symbol `a` of order `m` is tested on
-high-frequency wave packets
+A pseudodifferential operator $`\operatorname{Op}(a)` with a classical symbol $`a` of order $`m` is
+tested on high-frequency wave packets
 
-`u_t(y) = exp(i ⟪y, t ξ⟫) φ(y) v`, `t → ∞`,
+$`u_t(y) = \exp(i \langle y, t \xi \rangle) \varphi(y) v`, $`t \to \infty`,
 
-with a fixed amplitude `φ`, frequency direction `ξ ≠ 0` and vector `v`. For a compactly supported
-amplitude the rescaled pairings converge,
+with a fixed amplitude $`\varphi`, frequency direction $`\xi \ne 0` and vector $`v`. For a compactly
+supported amplitude the rescaled pairings converge,
 
-`t ^ (-m) ∫ ⟪Op(a) u_t (x), u_t (x)⟫ dx → ∫ |φ(x)|² ⟪σ(a)(x, ξ) v, v⟫ dx`,
+$`t^{-m} \int \langle \operatorname{Op}(a) u_t(x), u_t(x) \rangle \, dx \to \int |\varphi(x)|^2 \langle \sigma(a)(x, \xi) v, v \rangle \, dx`,
 
-where `σ(a)` is the principal symbol
-(`TauCeti.ClassicalSymbol.tendsto_integral_inner_quantizeSchwartzValue_cutoffExponential`, in
-`TauCeti.Analysis.Pseudodifferential.Recovery`).
+where $`\sigma(a)` is the principal symbol
+({name}`TauCeti.ClassicalSymbol.tendsto_integral_inner_quantizeSchwartzValue_cutoffExponential`, in
+{module}`TauCeti.Analysis.Pseudodifferential.Recovery`).
 
-If `Op(a)` is positive on the compactly supported Schwartz functions supported in an open set
-`U`, that is `0 ≤ ∫ ⟪Op(a) u, u⟫` there (a complex number that is real and nonnegative), then
-these limits are nonnegative for every amplitude supported in `U`. Concentrating the amplitude
-near a point shows that the principal symbol is a positive operator on the fibre at every
-position of `U` and every frequency
-(`TauCeti.ClassicalSymbol.isPositive_coefficient_principal`). The same holds for the pairing
-`∫ w(x) ⟪Op(a) u (x), u (x)⟫ dx` weighted by a function `w` that is continuous on `U`, at the
-points where `w` is positive; `w` can be the density of a measure read in a chart
-(`TauCeti.ClassicalSymbol.isPositive_coefficient_principal_of_weight`). Where the principal symbol
-is moreover invertible, it is strictly positive
-(`TauCeti.ClassicalSymbol.isStrictlyPositive_coefficient_principal`); for an elliptic `a` this
-holds at every nonzero frequency
-(`TauCeti.ClassicalSymbol.IsElliptic.isStrictlyPositive_coefficient_principal`). When `Op(a)` is
-positive on all compactly supported Schwartz functions, the principal symbol is therefore a
-strictly positive homogeneous symbol
-(`TauCeti.ClassicalSymbol.IsElliptic.isStrictlyPositive_principal`), and for finite-dimensional
-`H` its real powers `σ(a) ^ z` are again homogeneous symbols (`TauCeti.HomogeneousSymbol.rpow`).
+If $`\operatorname{Op}(a)` is positive on the compactly supported Schwartz functions supported in an
+open set $`U`, that is $`0 \le \int \langle \operatorname{Op}(a) u, u \rangle` there (a complex
+number that is real and nonnegative), then these limits are nonnegative for every amplitude
+supported in $`U`. Concentrating the amplitude near a point shows that the principal symbol is a
+positive operator on the fibre at every position of $`U` and every frequency
+({forward}`TauCeti.ClassicalSymbol.isPositive_coefficient_principal`). The same holds for the
+pairing $`\int w(x) \langle \operatorname{Op}(a) u(x), u(x) \rangle \, dx` weighted by a function
+$`w` that is continuous on $`U`, at the points where $`w` is positive; $`w` can be the density of a
+measure read in a chart
+({forward}`TauCeti.ClassicalSymbol.isPositive_coefficient_principal_of_weight`). Where the principal
+symbol is moreover invertible, it is strictly positive
+({forward}`TauCeti.ClassicalSymbol.isStrictlyPositive_coefficient_principal`); for an elliptic $`a`
+this holds at every nonzero frequency
+({forward}`TauCeti.ClassicalSymbol.IsElliptic.isStrictlyPositive_coefficient_principal`). When
+$`\operatorname{Op}(a)` is positive on all compactly supported Schwartz functions, the principal
+symbol is therefore a strictly positive homogeneous symbol
+({forward}`TauCeti.ClassicalSymbol.IsElliptic.isStrictlyPositive_principal`), and for
+finite-dimensional $`H` its real powers $`\sigma(a)^z` are again homogeneous symbols
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Rpow")}`TauCeti.HomogeneousSymbol.rpow`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
-  (pseudodifferential operators acting on rapidly oscillating functions `exp(i t ⟪y, ξ⟫) φ(y)`).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
+  (pseudodifferential operators acting on rapidly oscillating functions
+  $`\exp(i t \langle y, \xi \rangle) \varphi(y)`).
 -/
 
 public section
@@ -71,13 +77,14 @@ section Inner
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **A positive operator has a positive principal symbol, for a weighted pairing.** Let `a` be a
-classical symbol of order `m` with values in the endomorphisms of a complex Hilbert space `H`,
-`U` an open set of positions and `w` a weight that is continuous on `U`, such as the density of a
-measure. If `Op(a)` is positive on the compactly supported Schwartz functions supported in `U` for
-the weighted pairing, `0 ≤ ∫ w(x) ⟪Op(a) u (x), u (x)⟫ dx` (a real nonnegative number), then its
-principal symbol `σ(a)(x, ξ)` is a positive operator on `H` at every `x ∈ U` where `w` is positive,
-and every frequency `ξ`. -/
+/-- *A positive operator has a positive principal symbol, for a weighted pairing.* Let {lean}`a` be
+a classical symbol of order {lean}`m` with values in the endomorphisms of a complex Hilbert space
+{lean}`H`, {lean}`U` an open set of positions and {lean}`w` a weight that is continuous on
+{lean}`U`, such as the density of a measure. If $`\operatorname{Op}(a)` is positive on the compactly
+supported Schwartz functions supported in {lean}`U` for the weighted pairing,
+$`0 \le \int w(x) \langle \operatorname{Op}(a) u(x), u(x) \rangle \, dx` (a real nonnegative
+number), then its principal symbol $`\sigma(a)(x, \xi)` is a positive operator on {lean}`H` at every
+$`x \in U` where {lean}`w` is positive, and every frequency {lean}`ξ`. -/
 theorem isPositive_coefficient_principal_of_weight (a : ClassicalSymbol n H H m)
     {U : Set (CoordinateSpace n)} (hU : IsOpen U) {w : CoordinateSpace n → ℝ}
     (hw : ContinuousOn w U)
@@ -122,11 +129,13 @@ theorem isPositive_coefficient_principal_of_weight (a : ClassicalSymbol n H H m)
       (ha _ (hφc.mono hsupp) ((closure_mono hsupp).trans hφU))
   exact nonneg_of_smul_nonneg_of_pos_left hwσ hwx
 
-/-- **A positive operator has a positive principal symbol.** Let `a` be a classical symbol of
-order `m` with values in the endomorphisms of a complex Hilbert space `H`, and `U` an open set of
-positions. If `Op(a)` is positive on the compactly supported Schwartz functions supported in `U`,
-`0 ≤ ∫ ⟪Op(a) u (x), u (x)⟫ dx` (a real nonnegative number), then its principal symbol
-`σ(a)(x, ξ)` is a positive operator on `H` at every `x ∈ U` and every frequency `ξ`. -/
+/-- *A positive operator has a positive principal symbol.* Let {lean}`a` be a classical symbol of
+order {lean}`m` with values in the endomorphisms of a complex Hilbert space {lean}`H`, and {lean}`U`
+an open set of positions. If $`\operatorname{Op}(a)` is positive on the compactly supported Schwartz
+functions supported in {lean}`U`,
+$`0 \le \int \langle \operatorname{Op}(a) u(x), u(x) \rangle \, dx` (a real nonnegative number),
+then its principal symbol $`\sigma(a)(x, \xi)` is a positive operator on {lean}`H` at every
+$`x \in U` and every frequency {lean}`ξ`. -/
 theorem isPositive_coefficient_principal (a : ClassicalSymbol n H H m)
     {U : Set (CoordinateSpace n)} (hU : IsOpen U)
     (ha : ∀ u : 𝓢(CoordinateSpace n, H), HasCompactSupport u → tsupport u ⊆ U →
@@ -136,12 +145,13 @@ theorem isPositive_coefficient_principal (a : ClassicalSymbol n H H m)
   a.isPositive_coefficient_principal_of_weight hU continuousOn_const
     (fun u hu huU ↦ by simpa using ha u hu huU) hx one_pos ξ
 
-/-- **A positive operator has a strictly positive principal symbol where it is invertible.** Let
-`a` be a classical symbol of order `m` with values in the endomorphisms of a complex Hilbert space
-`H`, and `U` an open set of positions. If `Op(a)` is positive on the compactly supported Schwartz
-functions supported in `U`, `0 ≤ ∫ ⟪Op(a) u (x), u (x)⟫ dx`, then its principal symbol
-`σ(a)(x, ξ)` is strictly positive at every `x ∈ U` and every frequency `ξ` where it is
-invertible. -/
+/-- *A positive operator has a strictly positive principal symbol where it is invertible.* Let
+{lean}`a` be a classical symbol of order {lean}`m` with values in the endomorphisms of a complex
+Hilbert space {lean}`H`, and {lean}`U` an open set of positions. If $`\operatorname{Op}(a)` is
+positive on the compactly supported Schwartz functions supported in {lean}`U`,
+$`0 \le \int \langle \operatorname{Op}(a) u(x), u(x) \rangle \, dx`, then its principal symbol
+$`\sigma(a)(x, \xi)` is strictly positive at every $`x \in U` and every frequency {lean}`ξ` where it
+is invertible. -/
 theorem isStrictlyPositive_coefficient_principal (a : ClassicalSymbol n H H m)
     {U : Set (CoordinateSpace n)} (hU : IsOpen U)
     (ha : ∀ u : 𝓢(CoordinateSpace n, H), HasCompactSupport u → tsupport u ⊆ U →
@@ -155,11 +165,13 @@ theorem isStrictlyPositive_coefficient_principal (a : ClassicalSymbol n H H m)
   rw [← hee]
   exact e.toUnit.isUnit
 
-/-- **A positive elliptic operator has a strictly positive principal symbol.** Let `a` be an
-elliptic classical symbol of order `m` with values in the endomorphisms of a complex Hilbert space
-`H`, and `U` an open set of positions. If `0 ≤ ∫ ⟪Op(a) u (x), u (x)⟫ dx` for every compactly
-supported Schwartz function `u` supported in `U`, then its principal symbol `σ(a)(x, ξ)` is
-strictly positive at every `x ∈ U` and every nonzero frequency `ξ`. -/
+/-- *A positive elliptic operator has a strictly positive principal symbol.* Let {lean}`a` be an
+elliptic classical symbol of order {lean}`m` with values in the endomorphisms of a complex Hilbert
+space {lean}`H`, and {lean}`U` an open set of positions. If
+$`0 \le \int \langle \operatorname{Op}(a) u(x), u(x) \rangle \, dx` for every compactly supported
+Schwartz function $`u` supported in {lean}`U`, then its principal symbol $`\sigma(a)(x, \xi)` is
+strictly positive at every $`x \in U` and every nonzero frequency {lean}`ξ`.
+-/
 theorem IsElliptic.isStrictlyPositive_coefficient_principal {a : ClassicalSymbol n H H m}
     (he : a.IsElliptic) {U : Set (CoordinateSpace n)} (hU : IsOpen U)
     (ha : ∀ u : 𝓢(CoordinateSpace n, H), HasCompactSupport u → tsupport u ⊆ U →
@@ -168,10 +180,11 @@ theorem IsElliptic.isStrictlyPositive_coefficient_principal {a : ClassicalSymbol
     IsStrictlyPositive (a.principal.coefficient (x, ξ)) :=
   a.isStrictlyPositive_coefficient_principal hU ha hx (isElliptic_iff.1 he x ξ hξ)
 
-/-- If `a` is an elliptic classical symbol with `0 ≤ ∫ ⟪Op(a) u (x), u (x)⟫ dx` for every compactly
-supported Schwartz function `u`, then its principal symbol is a strictly positive homogeneous
-symbol; in particular, when `H` is finite-dimensional, it has real powers
-`HomogeneousSymbol.rpow`. -/
+/-- If {lean}`a` is an elliptic classical symbol with
+$`0 \le \int \langle \operatorname{Op}(a) u(x), u(x) \rangle \, dx` for every compactly supported
+Schwartz function $`u`, then its principal symbol is a strictly positive homogeneous symbol; in
+particular, when {lean}`H` is finite-dimensional, it has real powers
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Rpow")}`TauCeti.HomogeneousSymbol.rpow`. -/
 theorem IsElliptic.isStrictlyPositive_principal {a : ClassicalSymbol n H H m} (he : a.IsElliptic)
     (ha : ∀ u : 𝓢(CoordinateSpace n, H), HasCompactSupport u →
       0 ≤ ∫ x, ⟪quantizeSchwartzValue a.toSymbol.coefficient u x, u x⟫_ℂ) :

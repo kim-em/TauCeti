@@ -16,78 +16,91 @@ public import TauCeti.Topology.Sets.Opens.Prod
 import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.Distribution.TestFunction.TensorDensity
 import TauCeti.Analysis.Pseudodifferential.OutputSupport.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwartz kernel of a pseudodifferential operator
 
-Let `a` be a symbol of order `m` on `ℝⁿ` with values in `V →L[ℂ] W`. Its Kohn–Nirenberg
-quantization `Op(a)` sends test functions to smooth functions, continuously in the input, so by the
-Schwartz kernel theorem it has a distribution kernel: the `V →L[ℂ] W`-valued distribution `K_a` on
-`ℝⁿ × ℝⁿ` (`TauCeti.Symbol.schwartzKernel`) with
+Let $`a` be a symbol of order $`m` on $`\mathbb{R}^n` with values in continuous $`\mathbb{C}`-linear
+maps from $`V` to $`W`. Its Kohn–Nirenberg quantization $`\operatorname{Op}(a)` sends test functions
+to smooth functions, continuously in the input, so by the Schwartz kernel theorem it has a
+distribution kernel: the continuous $`\mathbb{C}`-linear maps from $`V` to $`W`-valued distribution
+$`K_a` on $`\mathbb{R}^n \times \mathbb{R}^n` ({forward}`TauCeti.Symbol.schwartzKernel`) with
 
-`K_a(φ ⊗ ψ) v = ∫ φ(x) Op(a)(ψ v)(x) dx`
+$`K_a(\varphi \otimes \psi)\, v = \int \varphi(x) \operatorname{Op}(a)(\psi v)(x) \, dx`
 
-for real test functions `φ`, `ψ` and `v ∈ V`, where `(φ ⊗ ψ)(x, y) = ψ(y) φ(x)`
-(`TauCeti.Symbol.schwartzKernel_prodSMulCLM_apply`). These pairings determine `K_a`
-(`TauCeti.Symbol.eq_schwartzKernel_iff`), and `K_a` is linear in `a`
-(`TauCeti.Symbol.schwartzKernelₗ`) and only depends on its coefficient, across orders
-(`TauCeti.Symbol.schwartzKernel_congr`). Formally
-`K_a(x, y) = (2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ`, an integral that converges only for `m < -n`.
-This file identifies `K_a` where it is a function or a measure, and reads off its support:
+for real test functions $`\varphi`, $`\psi` and $`v \in V`, where
+$`(\varphi \otimes \psi)(x, y) = \psi(y) \varphi(x)`
+({forward}`TauCeti.Symbol.schwartzKernel_prodSMulCLM_apply`). These pairings determine $`K_a`
+({forward}`TauCeti.Symbol.eq_schwartzKernel_iff`), and $`K_a` is linear in $`a`
+({forward}`TauCeti.Symbol.schwartzKernelₗ`) and only depends on its coefficient, across orders
+({forward}`TauCeti.Symbol.schwartzKernel_congr`). Formally
+$`K_a(x, y) = (2\pi)^{-n} \int \exp(i \langle x - y, \xi \rangle) a(x, \xi) \, d\xi`, an integral
+that converges only for $`m < -n`. This file identifies $`K_a` where it is a function or a measure,
+and reads off its support:
 
-* **Order below `-n`.** For `m < -n` the kernel is the continuous function
-  `TauCeti.quantizationKernel` given by the absolutely convergent integral
-  (`TauCeti.Symbol.schwartzKernel_eq_ofFun_quantizationKernel`).
-* **Multiplication operators.** The symbol `f(x)` of multiplication by `f` has the kernel
-  `f(x) δ(x - y)`, the measure `f(x) dx` carried by the diagonal:
-  `K(Φ) = ∫ Φ(x, x) f(x) dx` (`TauCeti.Symbol.schwartzKernel_ofSpatial_apply`). In particular the
-  identity has the diagonal measure `δ(x - y)` as its kernel, which is not a function
-  (`TauCeti.Symbol.schwartzKernel_const_apply`).
-* **Off the diagonal.** Away from the diagonal `K_a` is the smooth function
-  `TauCeti.Symbol.offDiagonalKernel a`: its restriction to the complement of the diagonal is that
-  function (`TauCeti.Symbol.restrictCLM_schwartzKernel_compl_diagonal`), and so is its value on a
-  test function supported off the diagonal
-  (`TauCeti.Symbol.schwartzKernel_apply_of_disjoint_diagonal`); the same holds on every open set
-  of pairs `(x, y)` with `x ≠ y`
-  (`TauCeti.Symbol.restrictCLM_schwartzKernel_eq_ofFun_offDiagonalKernel`).
-* **Proper support.** If `Op(a)` has kernel supported within distance `R` of the diagonal in the
-  sense of `TauCeti.Symbol.HasNearDiagonalKernel`, then `K_a` vanishes where `R < dist x y`
-  (`TauCeti.Symbol.HasNearDiagonalKernel.isVanishingOn_schwartzKernel`), so its support lies in
-  `{(x, y) | dist x y ≤ R}` (`TauCeti.Symbol.HasNearDiagonalKernel.dsupport_schwartzKernel_subset`).
-* **Spatial support.** For a closed set `C`, `K_a` is supported in `C × ℝⁿ` exactly when `a`
-  vanishes at the positions outside `C` (`TauCeti.Symbol.dsupport_schwartzKernel_subset_prod_univ`,
-  `TauCeti.Symbol.dsupport_schwartzKernel_subset_prod_univ_iff`), that is, exactly when `Op(a)`
-  has output support in `C`
-  (`Symbol.dsupport_schwartzKernel_subset_prod_univ_iff_tsupport_quantizeSchwartzValue_subset`).
-  So `a` has compact spatial support exactly when `K_a` is supported in `K × ℝⁿ` for a compact `K`
-  (`TauCeti.Symbol.hasCompactSpatialSupport_iff_exists_dsupport_schwartzKernel_subset`). This
-  differs from proper support: the kernel of the identity lies on the diagonal, but in no
-  `C × ℝⁿ` with `C` a closed proper subset
-  (`TauCeti.Symbol.not_dsupport_schwartzKernel_const_subset_prod_univ`).
+* *Order below $`-n`.* For $`m < -n` the kernel is the continuous function
+  {name}`TauCeti.quantizationKernel` given by the absolutely convergent integral
+  ({forward}`TauCeti.Symbol.schwartzKernel_eq_ofFun_quantizationKernel`).
+* *Multiplication operators.* The symbol $`f(x)` of multiplication by $`f` has the kernel
+  $`f(x) \delta(x - y)`, the measure $`f(x) \, dx` carried by the diagonal:
+  $`K(\Phi) = \int \Phi(x, x) f(x) \, dx`
+  ({forward}`TauCeti.Symbol.schwartzKernel_ofSpatial_apply`). In particular the identity has the
+  diagonal measure $`\delta(x - y)` as its kernel, which is not a function
+  ({forward}`TauCeti.Symbol.schwartzKernel_const_apply`).
+* *Off the diagonal.* Away from the diagonal $`K_a` is the smooth function
+  {name}`TauCeti.Symbol.offDiagonalKernel` of $`a`: its restriction to the complement of the
+  diagonal is that function ({forward}`TauCeti.Symbol.restrictCLM_schwartzKernel_compl_diagonal`),
+  and so is its value on a test function supported off the diagonal
+  ({forward}`TauCeti.Symbol.schwartzKernel_apply_of_disjoint_diagonal`); the same holds on every
+  open set of pairs $`(x, y)` with $`x \ne y`
+  ({forward}`TauCeti.Symbol.restrictCLM_schwartzKernel_eq_ofFun_offDiagonalKernel`).
+* *Proper support.* If $`\operatorname{Op}(a)` has kernel supported within distance $`R` of the
+  diagonal in the sense of {name}`TauCeti.Symbol.HasNearDiagonalKernel`, then $`K_a` vanishes where
+  $`R < \operatorname{dist}(x, y)`
+  ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.isVanishingOn_schwartzKernel`), so its support
+  lies in $`\{(x, y) \mid \operatorname{dist}(x, y) \le R\}`
+  ({forward}`TauCeti.Symbol.HasNearDiagonalKernel.dsupport_schwartzKernel_subset`).
+* *Spatial support.* For a closed set $`C`, $`K_a` is supported in $`C \times \mathbb{R}^n` exactly
+  when $`a` vanishes at the positions outside $`C`
+  ({forward}`TauCeti.Symbol.dsupport_schwartzKernel_subset_prod_univ`,
+  {forward}`TauCeti.Symbol.dsupport_schwartzKernel_subset_prod_univ_iff`), that is, exactly when
+  $`\operatorname{Op}(a)` has output support in $`C`
+  ({forward (full := TauCeti.Symbol.dsupport_schwartzKernel_subset_prod_univ_iff_tsupport_quantizeSchwartzValue_subset)}`Symbol.dsupport_schwartzKernel_subset_prod_univ_iff_tsupport_quantizeSchwartzValue_subset`).
+  So $`a` has compact spatial support exactly when $`K_a` is supported in $`K \times \mathbb{R}^n`
+  for a compact $`K`
+  ({forward}`TauCeti.Symbol.hasCompactSpatialSupport_iff_exists_dsupport_schwartzKernel_subset`).
+  This differs from proper support: the kernel of the identity lies on the diagonal, but in no
+  $`C \times \mathbb{R}^n` with $`C` a closed proper subset
+  ({forward}`TauCeti.Symbol.not_dsupport_schwartzKernel_const_subset_prod_univ`).
 
 ## Construction
 
 The kernel comes from the Schwartz kernel theorem for real bilinear maps with values in a Banach
-space (`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`), applied to the pairing
-`(φ, ψ) ↦ ∫ φ(x) Op(a)(ψ ·)(x) dx` with values in `V →L[ℂ] W`. To quantize the scalar test function
-`ψ` directly, `a` is read as the symbol `z ↦ z a(x, ξ)` on scalar inputs (`TauCeti.Symbol.map`).
-The pairing is continuous in `φ`, as the integral against a continuous function, and in `ψ`,
-since multiplying the symbol by `φ` gives it compact spatial support, and the quantization of such
-a symbol is continuous on Schwartz functions (`TauCeti.Symbol.quantizeUniformCLM`).
+space ({name}`LinearMap.existsUnique_schwartzKernel_prodSMulCLM_of_continuous`), applied to the
+pairing $`(\varphi, \psi) \mapsto \int \varphi(x) \operatorname{Op}(a)(\psi\,\cdot)(x) \, dx` with
+values in the continuous $`\mathbb{C}`-linear maps $`V \to_{L[\mathbb{C}]} W`. To quantize the
+scalar test function $`\psi` directly, $`a` is read as the symbol $`z \mapsto z a(x, \xi)` on scalar
+inputs ({name}`TauCeti.Symbol.map`). The pairing is continuous in $`\varphi`, as the integral
+against a continuous function, and in $`\psi`, since multiplying the symbol by $`\varphi` gives it
+compact spatial support, and the quantization of such a symbol is continuous on Schwartz functions
+({name}`TauCeti.Symbol.quantizeUniformCLM`).
 
-Off the diagonal, the complement of the diagonal is covered by rectangles `s × t` with `s` and `t`
-disjoint. On tensor products of test functions supported in `s` and `t`, `Op(a)` is integration
-against the off-diagonal kernel
-(`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`), and tensor products
-determine distributions on a rectangle (`TestFunction.ext_prodSMulCLM`).
+Off the diagonal, the complement of the diagonal is covered by rectangles $`s \times t` with $`s`
+and $`t` disjoint. On tensor products of test functions supported in $`s` and $`t`,
+$`\operatorname{Op}(a)` is integration against the off-diagonal kernel
+({name}`TauCeti.Symbol.quantizeSchwartzValue_eq_integral_offDiagonalKernel`), and tensor products
+determine distributions on a rectangle ({name}`TestFunction.ext_prodSMulCLM`).
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, Theorem 5.2.1 (the Schwartz kernel theorem).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (kernels of pseudodifferential operators, smooth off the diagonal).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §1.
 -/
 
 public section
@@ -106,13 +119,13 @@ variable {n : ℕ} {m : ℝ} {V W : Type*} [NormedAddCommGroup V] [NormedSpace �
 
 /-! ### Scalar inputs -/
 
-/-- The coefficient map `T ↦ (z ↦ z • T)`, which turns a symbol with values in `V →L[ℂ] W` into
-one acting on scalar inputs with values in `V →L[ℂ] W`. -/
+/-- The coefficient map $`T \mapsto (z \mapsto z \cdot T)`, which turns a symbol with values in
+{lean}`V →L[ℂ] W` into one acting on scalar inputs with values in {lean}`V →L[ℂ] W`. -/
 private def toSpanSingletonMap : (V →L[ℂ] W) →L[ℝ] (ℂ →L[ℂ] (V →L[ℂ] W)) :=
   ((ContinuousLinearMap.toSpanSingletonCLE (𝕜 := ℂ) (E := V →L[ℂ] W) :
     (V →L[ℂ] W) →L[ℂ] (ℂ →L[ℂ] (V →L[ℂ] W)))).restrictScalars ℝ
 
-/-- A real test function on `ℝⁿ` as a complex Schwartz function. -/
+/-- A real test function on $`\mathbb{R}^n` as a complex Schwartz function. -/
 private def complexSchwartz : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ) →L[ℝ]
     𝓢(CoordinateSpace n, ℂ) :=
   SchwartzMap.postcompCLM Complex.ofRealCLM ∘L toSchwartzMapCLM ℝ
@@ -122,7 +135,8 @@ private theorem complexSchwartz_apply (ψ : 𝓓((⊤ : Opens (CoordinateSpace n
   simp [complexSchwartz, toSchwartzMapCLM_apply]
 
 omit [CompleteSpace V] in
-/-- The Schwartz function `y ↦ ψ(y) v` for a real test function `ψ` and `v ∈ V`. -/
+/-- The Schwartz function $`y \mapsto \psi(y) v` for a real test function {lean}`ψ` and $`v \in V`.
+-/
 private def tensorVec (ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) (v : V) :
     𝓢(CoordinateSpace n, V) :=
   (toSchwartzMapCLM ℝ ψ).postcompCLM (ContinuousLinearMap.toSpanSingleton ℝ v)
@@ -132,7 +146,8 @@ private theorem tensorVec_apply (ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), �
     (y : CoordinateSpace n) : tensorVec ψ v y = ψ y • v := by
   simp [tensorVec]
 
-/-- Evaluating the quantization of the scalar-input symbol at `v` quantizes `a` on `u v`. -/
+/-- Evaluating the quantization of the scalar-input symbol at {lean}`v` quantizes {lean}`a` on
+$`u v`. -/
 private theorem quantizeSchwartzValue_map_toSpanSingletonMap_apply (a : Symbol n V W m)
     (u : 𝓢(CoordinateSpace n, ℂ)) (x : CoordinateSpace n) (v : V) :
     quantizeSchwartzValue (a.map toSpanSingletonMap).coefficient u x v =
@@ -154,7 +169,7 @@ private theorem quantizeSchwartzValue_map_toSpanSingletonMap_apply (a : Symbol n
 /-! ### The pairing of the operator with tensor products -/
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- The integrand `φ(x) Op(a) u (x)` of the pairing is integrable. -/
+/-- The integrand $`\varphi(x) \operatorname{Op}(a) u (x)` of the pairing is integrable. -/
 private theorem integrable_smul_quantizeSchwartzValue {V' W' : Type*} [NormedAddCommGroup V']
     [NormedSpace ℂ V'] [NormedAddCommGroup W'] [NormedSpace ℂ W'] (a : Symbol n V' W' m)
     (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) (u : 𝓢(CoordinateSpace n, V')) :
@@ -164,7 +179,7 @@ private theorem integrable_smul_quantizeSchwartzValue {V' W' : Type*} [NormedAdd
     φ.hasCompactSupport.smul_right
 
 
-/-- A real test function on `ℝⁿ` as a complex function. -/
+/-- A real test function on $`\mathbb{R}^n` as a complex function. -/
 private def complexCutoff (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) : CoordinateSpace n → ℂ :=
   fun x ↦ (φ x : ℂ)
 
@@ -176,10 +191,11 @@ private theorem hasCompactSupport_complexCutoff (φ : 𝓓((⊤ : Opens (Coordin
     HasCompactSupport (complexCutoff φ) :=
   φ.hasCompactSupport.comp_left Complex.ofReal_zero
 
-/-- The pairing `ψ ↦ ∫ φ(x) Op(a)(ψ ·)(x) dx` of `Op(a)` with a fixed test function `φ` in the
-output variable, as a continuous linear map of the test function `ψ` in the input variable with
-values in `V →L[ℂ] W`. Multiplying the symbol by `φ` gives it compact spatial support, so its
-quantization is continuous on Schwartz functions. -/
+/-- The pairing $`\psi \mapsto \int \varphi(x) \operatorname{Op}(a)(\psi\,\cdot)(x) \, dx` of
+$`\operatorname{Op}(a)` with a fixed test function {lean}`φ` in the output variable, as a continuous
+linear map of the test function $`\psi` in the input variable with values in {lean}`V →L[ℂ] W`.
+Multiplying the symbol by {lean}`φ` gives it compact spatial support, so its quantization is
+continuous on Schwartz functions. -/
 private def pairingCLM (a : Symbol n V W m) (φ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) :
     𝓓((⊤ : Opens (CoordinateSpace n)), ℝ) →L[ℝ] (V →L[ℂ] W) :=
   SchwartzMap.integralCLM ℝ volume ∘L
@@ -210,7 +226,9 @@ private theorem pairingCLM_eq_ofFun (a : Symbol n V W m)
   rw [pairingCLM_apply, ofFun_apply
     ((contDiff_quantizeSchwartzValue _ _).continuous.locallyIntegrable.locallyIntegrableOn _)]
 
-/-- The bilinear map `(φ, ψ) ↦ ∫ φ(x) Op(a)(ψ ·)(x) dx` on real test functions. -/
+/-- The bilinear map
+$`(\varphi, \psi) \mapsto \int \varphi(x) \operatorname{Op}(a)(\psi\,\cdot)(x) \, dx` on real test
+functions. -/
 private def pairing (a : Symbol n V W m) :
     𝓓((⊤ : Opens (CoordinateSpace n)), ℝ) →ₗ[ℝ] 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ) →ₗ[ℝ]
       (V →L[ℂ] W) :=
@@ -230,7 +248,8 @@ private theorem existsUnique_schwartzKernel (a : Symbol n V W m) :
       exact (ofFun _ _ _ _).continuous)
     (fun φ ↦ (pairingCLM a φ).continuous) Opens.coe_top_prod
 
-/-- The pairing of `Op(a)` with `φ ⊗ ψ`, evaluated at `v`, is `∫ φ(x) Op(a)(ψ v)(x) dx`. -/
+/-- The pairing of $`\operatorname{Op}(a)` with $`\varphi \otimes \psi`, evaluated at {lean}`v`, is
+$`\int \varphi(x) \operatorname{Op}(a)(\psi v)(x) \, dx`. -/
 private theorem pairing_apply_apply (a : Symbol n V W m)
     (φ ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) (v : V) {u : 𝓢(CoordinateSpace n, V)}
     (hu : ∀ y, u y = ψ y • v) :
@@ -246,18 +265,21 @@ private theorem pairing_apply_apply (a : Symbol n V W m)
 
 /-! ### The Schwartz kernel -/
 
-/-- **The Schwartz kernel** `K_a` of the quantization `Op(a)` of a symbol `a` on `ℝⁿ`: the
-distribution on `ℝⁿ × ℝⁿ` with values in `V →L[ℂ] W` such that
-`K_a(φ ⊗ ψ) v = ∫ φ(x) Op(a)(ψ v)(x) dx` for real test functions `φ`, `ψ` and `v ∈ V`
-(`TauCeti.Symbol.schwartzKernel_prodSMulCLM_apply`), where `(φ ⊗ ψ)(x, y) = ψ(y) φ(x)`. Formally
-`K_a(x, y) = (2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ`. -/
+/-- *The Schwartz kernel* $`K_a` of the quantization $`\operatorname{Op}(a)` of a symbol {lean}`a`
+on $`\mathbb{R}^n`: the distribution on $`\mathbb{R}^n \times \mathbb{R}^n` with values in
+{lean}`V →L[ℂ] W` such that
+$`K_a(\varphi \otimes \psi)\, v = \int \varphi(x) \operatorname{Op}(a)(\psi v)(x) \, dx` for real
+test functions $`\varphi`, $`\psi` and $`v \in V`
+({forward}`TauCeti.Symbol.schwartzKernel_prodSMulCLM_apply`), where
+$`(\varphi \otimes \psi)(x, y) = \psi(y) \varphi(x)`. Formally
+$`K_a(x, y) = (2\pi)^{-n} \int \exp(i \langle x - y, \xi \rangle) a(x, \xi) \, d\xi`. -/
 def schwartzKernel (a : Symbol n V W m) :
     𝓓'((⊤ : Opens (CoordinateSpace n × CoordinateSpace n)), V →L[ℂ] W) :=
   (existsUnique_schwartzKernel a).exists.choose
 
-/-- **The kernel pairs with tensor products as the operator does.** For real test functions `φ`,
-`ψ`, a vector `v ∈ V` and the Schwartz function `u = ψ v`,
-`K_a(φ ⊗ ψ) v = ∫ φ(x) Op(a) u (x) dx`. -/
+/-- *The kernel pairs with tensor products as the operator does.* For real test functions {lean}`φ`,
+{lean}`ψ`, a vector $`v \in V` and the Schwartz function $`u = \psi v`,
+$`K_a(\varphi \otimes \psi)\, v = \int \varphi(x) \operatorname{Op}(a) u(x) \, dx`. -/
 theorem schwartzKernel_prodSMulCLM_apply (a : Symbol n V W m)
     (φ ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) (v : V) {u : 𝓢(CoordinateSpace n, V)}
     (hu : ∀ y, u y = ψ y • v) :
@@ -266,9 +288,10 @@ theorem schwartzKernel_prodSMulCLM_apply (a : Symbol n V W m)
   rw [← pairing_apply_apply a φ ψ v hu]
   exact congrArg (· v) ((existsUnique_schwartzKernel a).exists.choose_spec φ ψ)
 
-/-- **Uniqueness of the Schwartz kernel.** A distribution `K` on `ℝⁿ × ℝⁿ` is the Schwartz
-kernel of `Op(a)` exactly when `K(φ ⊗ ψ) v = ∫ φ(x) Op(a)(ψ v)(x) dx` for all real test
-functions `φ`, `ψ` and all `v ∈ V`. -/
+/-- *Uniqueness of the Schwartz kernel.* A distribution {lean}`K` on
+$`\mathbb{R}^n \times \mathbb{R}^n` is the Schwartz kernel of $`\operatorname{Op}(a)` exactly when
+$`K(\varphi \otimes \psi)\, v = \int \varphi(x) \operatorname{Op}(a)(\psi v)(x) \, dx` for all real
+test functions $`\varphi`, $`\psi` and all $`v \in V`. -/
 theorem eq_schwartzKernel_iff {a : Symbol n V W m}
     {K : 𝓓'((⊤ : Opens (CoordinateSpace n × CoordinateSpace n)), V →L[ℂ] W)} :
     K = a.schwartzKernel ↔
@@ -308,7 +331,7 @@ theorem schwartzKernel_smul (c : ℂ) (a : Symbol n V W m) :
       coefficient_smul, quantizeSchwartzValue_smul_left, smul_comm (φ _) c]
     exact (integral_smul c _).symm).symm
 
-/-- The Schwartz kernel of `-a` is `-K_a`. -/
+/-- The Schwartz kernel of $`-a` is $`-K_a`. -/
 @[simp]
 theorem schwartzKernel_neg (a : Symbol n V W m) : (-a).schwartzKernel = -a.schwartzKernel :=
   eq_neg_of_add_eq_zero_left (by rw [← schwartzKernel_add, neg_add_cancel, schwartzKernel_zero])
@@ -324,7 +347,8 @@ theorem schwartzKernel_congr {m' : ℝ} {a : Symbol n V W m} {b : Symbol n V W m
     (h : a.coefficient = b.coefficient) : a.schwartzKernel = b.schwartzKernel :=
   eq_schwartzKernel_iff.2 fun φ ψ v _ hu ↦ by rw [schwartzKernel_prodSMulCLM_apply a φ ψ v hu, h]
 
-/-- The Schwartz kernel `a ↦ K_a`, as a linear map from symbols of order `m` to distributions. -/
+/-- The Schwartz kernel $`a \mapsto K_a`, as a linear map from symbols of order {lean}`m` to
+distributions. -/
 def schwartzKernelₗ :
     Symbol n V W m →ₗ[ℂ]
       𝓓'((⊤ : Opens (CoordinateSpace n × CoordinateSpace n)), V →L[ℂ] W) where
@@ -339,8 +363,8 @@ theorem schwartzKernelₗ_apply (a : Symbol n V W m) : schwartzKernelₗ a = a.s
 /-! ### Fubini for kernels -/
 
 omit [CompleteSpace V] [CompleteSpace W] in
-/-- Evaluating the integral of `Φ(x, y) K(x, y)` at `v` is the iterated integral of
-`Φ(x, y) K(x, y) v`. -/
+/-- Evaluating the integral of $`\Phi(x, y) K(x, y)` at {lean}`v` is the iterated integral of
+$`\Phi(x, y) K(x, y) v`. -/
 private theorem integral_smul_apply_eq_integral_integral
     {Φ : CoordinateSpace n × CoordinateSpace n → ℝ}
     {K : CoordinateSpace n × CoordinateSpace n → V →L[ℂ] W}
@@ -354,11 +378,12 @@ private theorem integral_smul_apply_eq_integral_integral
   simp only [_root_.smul_apply, Measure.volume_eq_prod]
   exact integral_prod _ hint'
 
-/-! ### Symbols of order below `-n` -/
+/-! ### Symbols of order below $`-n` -/
 
-/-- **Absolutely convergent kernels.** For a symbol of order `m < -n` the Schwartz kernel is the
-continuous function `K_a(x, y) = (2π)⁻ⁿ ∫ exp(i ⟪x - y, ξ⟫) a(x, ξ) dξ`
-(`TauCeti.quantizationKernel`). -/
+/-- *Absolutely convergent kernels.* For a symbol of order $`m < -n` the Schwartz kernel is the
+continuous function
+$`K_a(x, y) = (2\pi)^{-n} \int \exp(i \langle x - y, \xi \rangle) a(x, \xi) \, d\xi`
+({name}`TauCeti.quantizationKernel`). -/
 theorem schwartzKernel_eq_ofFun_quantizationKernel (a : Symbol n V W m) (hm : m < -n) :
     a.schwartzKernel =
       ofFun ⊤ (Function.uncurry (quantizationKernel a.coefficient)) volume ⊤ := by
@@ -379,10 +404,11 @@ theorem schwartzKernel_eq_ofFun_quantizationKernel (a : Symbol n V W m) (hm : m 
 
 /-! ### Multiplication operators -/
 
-/-- **Kernels of multiplication operators.** A symbol `f(x)` independent of the frequency
-quantizes to multiplication by `f` (`TauCeti.Symbol.quantizeSchwartzValue_ofSpatial`), whose
-Schwartz kernel is the measure `f(x) dx` carried by the diagonal: `K(Φ) = ∫ Φ(x, x) f(x) dx`. It is
-the pushforward of the density `f(x) dx` along the diagonal map `x ↦ (x, x)`. -/
+/-- *Kernels of multiplication operators.* A symbol $`f(x)` independent of the frequency quantizes
+to multiplication by {lean}`f` ({name}`TauCeti.Symbol.quantizeSchwartzValue_ofSpatial`), whose
+Schwartz kernel is the measure $`f(x) \, dx` carried by the diagonal:
+$`K(\Phi) = \int \Phi(x, x) f(x) \, dx`. It is the pushforward of the density $`f(x) \, dx` along
+the diagonal map $`x \mapsto (x, x)`. -/
 theorem schwartzKernel_ofSpatial_apply (f : CoordinateSpace n → V →L[ℂ] W)
     (hf : ContDiff ℝ ∞ f) (Φ : 𝓓((⊤ : Opens (CoordinateSpace n × CoordinateSpace n)), ℝ)) :
     (ofSpatial f hf).schwartzKernel Φ = ∫ x, Φ (x, x) • f x := by
@@ -410,10 +436,10 @@ theorem schwartzKernel_ofSpatial_apply (f : CoordinateSpace n → V →L[ℂ] W)
   rw [← hD, pushforward_ofFun_apply hfl]
   simp
 
-/-- **The kernel of a constant symbol.** The constant symbol `T` quantizes to `T`, and its kernel
-is `T` times the Lebesgue measure carried by the diagonal: `K(Φ) = (∫ Φ(x, x) dx) T`. In
-particular the identity operator has the diagonal measure `δ(x - y)` as its kernel, not a
-function. -/
+/-- *The kernel of a constant symbol.* The constant symbol {lean}`T` quantizes to {lean}`T`, and its
+kernel is {lean}`T` times the Lebesgue measure carried by the diagonal:
+$`K(\Phi) = \left(\int \Phi(x, x) \, dx\right) T`. In particular the identity operator has the
+diagonal measure $`\delta(x - y)` as its kernel, not a function. -/
 theorem schwartzKernel_const_apply (T : V →L[ℂ] W)
     (Φ : 𝓓((⊤ : Opens (CoordinateSpace n × CoordinateSpace n)), ℝ)) :
     (const T : Symbol n V W 0).schwartzKernel Φ = (∫ x, Φ (x, x)) • T := by
@@ -423,7 +449,8 @@ theorem schwartzKernel_const_apply (T : V →L[ℂ] W)
 
 /-! ### Supports -/
 
-/-- If `φ ⊗ ψ` pairs to zero with `Op(a)` evaluated at every `v`, the kernel vanishes on it. -/
+/-- If $`\varphi \otimes \psi` pairs to zero with $`\operatorname{Op}(a)` evaluated at every $`v`,
+the kernel vanishes on it. -/
 private theorem schwartzKernel_prodSMulCLM_eq_zero {a : Symbol n V W m}
     {φ ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)}
     (h : ∀ x, φ x ≠ 0 → ∀ v : V, ∀ u : 𝓢(CoordinateSpace n, V), (∀ y, u y = ψ y • v) →
@@ -437,9 +464,10 @@ private theorem schwartzKernel_prodSMulCLM_eq_zero {a : Symbol n V W m}
   · simp [hx]
   · rw [h x hx v (tensorVec ψ v) (tensorVec_apply ψ v), smul_zero]
 
-/-- **Kernels of properly supported operators.** If `Op(a)` has kernel supported within distance
-`R` of the diagonal in the sense of `TauCeti.Symbol.HasNearDiagonalKernel`, its Schwartz kernel
-vanishes on the open set of pairs `(x, y)` with `R < dist x y`. -/
+/-- *Kernels of properly supported operators.* If $`\operatorname{Op}(a)` has kernel supported
+within distance {lean}`R` of the diagonal in the sense of
+{name}`TauCeti.Symbol.HasNearDiagonalKernel`, its Schwartz kernel vanishes on the open set of pairs
+$`(x, y)` with $`R < \operatorname{dist}(x, y)`. -/
 theorem HasNearDiagonalKernel.isVanishingOn_schwartzKernel {a : Symbol n V W m} {R : ℝ}
     (ha : a.HasNearDiagonalKernel R) :
     IsVanishingOn a.schwartzKernel
@@ -468,9 +496,9 @@ theorem HasNearDiagonalKernel.isVanishingOn_schwartzKernel {a : Symbol n V W m} 
     rw [hu, image_eq_zero_of_notMem_tsupport fun h ↦ hy' (hψ h), zero_smul]
   · exact ⟨Metric.mem_ball_self (hr _), Metric.mem_ball_self (hr _)⟩
 
-/-- **Kernels of properly supported operators.** If `Op(a)` has kernel supported within distance
-`R` of the diagonal (`TauCeti.Symbol.HasNearDiagonalKernel`), the support of its Schwartz kernel
-lies in `{(x, y) | dist x y ≤ R}`. -/
+/-- *Kernels of properly supported operators.* If $`\operatorname{Op}(a)` has kernel supported
+within distance {lean}`R` of the diagonal ({name}`TauCeti.Symbol.HasNearDiagonalKernel`), the
+support of its Schwartz kernel lies in $`\{(x, y) \mid \operatorname{dist}(x, y) \le R\}`. -/
 theorem HasNearDiagonalKernel.dsupport_schwartzKernel_subset {a : Symbol n V W m} {R : ℝ}
     (ha : a.HasNearDiagonalKernel R) :
     dsupport a.schwartzKernel ⊆ {p : CoordinateSpace n × CoordinateSpace n | dist p.1 p.2 ≤ R} := by
@@ -479,8 +507,8 @@ theorem HasNearDiagonalKernel.dsupport_schwartzKernel_subset {a : Symbol n V W m
   intro p hp
   simpa using h hp
 
-/-- **Spatial support.** If `a` vanishes at the positions outside a closed set `C`, then the
-Schwartz kernel of `Op(a)` is supported in `C × ℝⁿ`. -/
+/-- *Spatial support.* If {lean}`a` vanishes at the positions outside a closed set {lean}`C`, then
+the Schwartz kernel of $`\operatorname{Op}(a)` is supported in $`C \times \mathbb{R}^n`. -/
 theorem dsupport_schwartzKernel_subset_prod_univ (a : Symbol n V W m)
     {C : Set (CoordinateSpace n)} (hC : IsClosed C)
     (ha : ∀ x ∉ C, ∀ ξ, a.coefficient (x, ξ) = 0) :
@@ -498,9 +526,10 @@ theorem dsupport_schwartzKernel_subset_prod_univ (a : Symbol n V W m)
   by_contra hpC
   exact h hp ⟨fun h' ↦ hpC ⟨h', mem_univ _⟩, mem_univ _⟩
 
-/-- If `Op(a)(ψ v)` vanishes at `x` for every real test function `ψ` and every `v ∈ V`, then the
-quantization of the scalar-input symbol vanishes at `x` on every compactly supported complex
-Schwartz function `u`: write `u v` as `(re u) v + (im u) (i v)`. -/
+/-- If $`\operatorname{Op}(a)(\psi v)` vanishes at {lean}`x` for every real test function $`\psi`
+and every $`v \in V`, then the quantization of the scalar-input symbol vanishes at {lean}`x` on
+every compactly supported complex Schwartz function {lean}`u`: write $`u v` as
+$`(\operatorname{re} u) v + (\operatorname{im} u)(i v)`. -/
 private theorem quantizeSchwartzValue_map_toSpanSingletonMap_eq_zero {a : Symbol n V W m}
     {x : CoordinateSpace n}
     (h : ∀ (ψ : 𝓓((⊤ : Opens (CoordinateSpace n)), ℝ)) (v : V),
@@ -525,8 +554,9 @@ private theorem quantizeSchwartzValue_map_toSpanSingletonMap_eq_zero {a : Symbol
   rw [hsplit, quantizeSchwartzValue_add_right
     (a.continuous_coefficient_slice x).aestronglyMeasurable (hC x rfl), h, h, add_zero]
 
-/-- **Spatial support and the kernel.** For a closed set `C` of positions, the Schwartz kernel of
-`Op(a)` is supported in `C × ℝⁿ` exactly when `a` vanishes at the positions outside `C`. -/
+/-- *Spatial support and the kernel.* For a closed set {lean}`C` of positions, the Schwartz kernel
+of $`\operatorname{Op}(a)` is supported in $`C \times \mathbb{R}^n` exactly when {lean}`a` vanishes
+at the positions outside {lean}`C`. -/
 theorem dsupport_schwartzKernel_subset_prod_univ_iff (a : Symbol n V W m)
     {C : Set (CoordinateSpace n)} (hC : IsClosed C) :
     dsupport a.schwartzKernel ⊆ C ×ˢ univ ↔ ∀ x ∉ C, ∀ ξ, a.coefficient (x, ξ) = 0 := by
@@ -556,11 +586,13 @@ theorem dsupport_schwartzKernel_subset_prod_univ_iff (a : Symbol n V W m)
     (quantizeSchwartzValue_map_toSpanSingletonMap_eq_zero fun ψ v ↦ hzero ψ v hx) ξ
   simpa [coefficient_map, toSpanSingletonMap] using congr($hb 1)
 
-/-- **Output support and the kernel.** For a closed set `C` of positions, the Schwartz kernel of
-`Op(a)` is supported in `C × ℝⁿ` exactly when `Op(a)` has output support in `C`: `Op(a) u` is
-supported in `C` for every compactly supported Schwartz function `u`. Both say that `a` vanishes at
-the positions outside `C` (`TauCeti.Symbol.dsupport_schwartzKernel_subset_prod_univ_iff`,
-`TauCeti.tsupport_quantizeSchwartzValue_subset_iff`). -/
+/-- *Output support and the kernel.* For a closed set {lean}`C` of positions, the Schwartz kernel of
+$`\operatorname{Op}(a)` is supported in $`C \times \mathbb{R}^n` exactly when
+$`\operatorname{Op}(a)` has output support in {lean}`C`: $`\operatorname{Op}(a) u` is supported in
+{lean}`C` for every compactly supported Schwartz function $`u`. Both say that {lean}`a` vanishes at
+the positions outside {lean}`C`
+({name}`TauCeti.Symbol.dsupport_schwartzKernel_subset_prod_univ_iff`,
+{name}`TauCeti.tsupport_quantizeSchwartzValue_subset_iff`). -/
 theorem dsupport_schwartzKernel_subset_prod_univ_iff_tsupport_quantizeSchwartzValue_subset
     (a : Symbol n V W m) {C : Set (CoordinateSpace n)} (hC : IsClosed C) :
     dsupport a.schwartzKernel ⊆ C ×ˢ univ ↔
@@ -572,7 +604,7 @@ theorem dsupport_schwartzKernel_subset_prod_univ_iff_tsupport_quantizeSchwartzVa
         ⟨m, hC' x rfl⟩).symm
 
 /-- A symbol has compact spatial support exactly when the Schwartz kernel of its quantization is
-supported in `K × ℝⁿ` for a compact set `K`. -/
+supported in $`K \times \mathbb{R}^n` for a compact set $`K`. -/
 theorem hasCompactSpatialSupport_iff_exists_dsupport_schwartzKernel_subset {a : Symbol n V W m} :
     a.HasCompactSpatialSupport ↔
       ∃ K : Set (CoordinateSpace n), IsCompact K ∧ dsupport a.schwartzKernel ⊆ K ×ˢ univ := by
@@ -580,10 +612,10 @@ theorem hasCompactSpatialSupport_iff_exists_dsupport_schwartzKernel_subset {a : 
   exact exists_congr fun K ↦ and_congr_right fun hK ↦
     (dsupport_schwartzKernel_subset_prod_univ_iff a hK.isClosed).symm
 
-/-- The kernel of a nonzero constant symbol `T`, such as the identity, is not supported in
-`C × ℝⁿ` for any closed proper subset `C`, although it is the measure carried by the diagonal
-(`TauCeti.Symbol.schwartzKernel_const_apply`): proper support of the kernel is weaker than spatial
-support of the symbol. -/
+/-- The kernel of a nonzero constant symbol {lean}`T`, such as the identity, is not supported in
+$`C \times \mathbb{R}^n` for any closed proper subset {lean}`C`, although it is the measure carried
+by the diagonal ({name}`TauCeti.Symbol.schwartzKernel_const_apply`): proper support of the kernel is
+weaker than spatial support of the symbol. -/
 theorem not_dsupport_schwartzKernel_const_subset_prod_univ {T : V →L[ℂ] W} (hT : T ≠ 0)
     {C : Set (CoordinateSpace n)} (hC : IsClosed C) (hCu : C ≠ univ) :
     ¬dsupport (const T : Symbol n V W 0).schwartzKernel ⊆ C ×ˢ univ := by
@@ -635,7 +667,7 @@ private theorem integrable_smul_offDiagonalKernel (a : Symbol n V W m)
   exact (hΦ.continuousOn.smul (continuousOn_offDiagonalKernel a)).continuous_of_tsupport_subset
     isClosed_diagonal.isOpen_compl ((tsupport_smul_subset_left _ _).trans hΦd)
 
-/-- On a rectangle `s × t` off the diagonal, the restriction of the Schwartz kernel to the
+/-- On a rectangle $`s \times t` off the diagonal, the restriction of the Schwartz kernel to the
 complement of the diagonal is the off-diagonal kernel. -/
 private theorem isVanishingOn_restrictCLM_sub_ofFun (a : Symbol n V W m)
     {s t : Opens (CoordinateSpace n)} (hst : Disjoint (s : Set (CoordinateSpace n)) t) :
@@ -681,10 +713,10 @@ private theorem isVanishingOn_restrictCLM_sub_ofFun (a : Symbol n V W m)
   obtain ⟨χ', rfl⟩ := exists_monoCLM_eq_of_tsupport_subset ℝ hV'W hχ
   rw [← restrictCLM_apply, hT', zero_apply]
 
-/-- **The kernel is the off-diagonal kernel away from the diagonal.** Restricted to the
-complement of the diagonal, the Schwartz kernel of `Op(a)` is the smooth function
-`TauCeti.Symbol.offDiagonalKernel a` (`TauCeti.Symbol.contDiffOn_offDiagonalKernel`). So the
-singularities of `K_a` lie on the diagonal. -/
+/-- *The kernel is the off-diagonal kernel away from the diagonal.* Restricted to the complement of
+the diagonal, the Schwartz kernel of $`\operatorname{Op}(a)` is the smooth function
+{lean}`TauCeti.Symbol.offDiagonalKernel a` ({name}`TauCeti.Symbol.contDiffOn_offDiagonalKernel`). So
+the singularities of $`K_a` lie on the diagonal. -/
 theorem restrictCLM_schwartzKernel_compl_diagonal (a : Symbol n V W m) :
     (restrictCLM a.schwartzKernel :
         𝓓'(Opens.diagonalCompl (CoordinateSpace n), V →L[ℂ] W)) =
@@ -705,8 +737,9 @@ theorem restrictCLM_schwartzKernel_compl_diagonal (a : Symbol n V W m) :
         inter_subset_left
   exact sub_eq_zero.1 (ContinuousLinearMap.ext fun χ ↦ hT χ χ.tsupport_subset)
 
-/-- **The kernel is smooth off the diagonal.** On every open set `U` of pairs `(x, y)` with
-`x ≠ y`, the Schwartz kernel of `Op(a)` is the function `TauCeti.Symbol.offDiagonalKernel a`. -/
+/-- *The kernel is smooth off the diagonal.* On every open set {lean}`U` of pairs $`(x, y)` with
+$`x \ne y`, the Schwartz kernel of $`\operatorname{Op}(a)` is the function
+{lean}`TauCeti.Symbol.offDiagonalKernel a`. -/
 theorem restrictCLM_schwartzKernel_eq_ofFun_offDiagonalKernel (a : Symbol n V W m)
     {U : Opens (CoordinateSpace n × CoordinateSpace n)}
     (hU : (U : Set (CoordinateSpace n × CoordinateSpace n)) ⊆ {p | p.1 ≠ p.2}) :
@@ -720,9 +753,10 @@ theorem restrictCLM_schwartzKernel_eq_ofFun_offDiagonalKernel (a : Symbol n V W 
     ofFun_apply ((locallyIntegrableOn_offDiagonalKernel a).mono_set hU'),
     coe_monoCLM_of_le le_rfl hU']
 
-/-- **The kernel off the diagonal.** On a test function `Φ` whose support misses the diagonal, the
-Schwartz kernel of `Op(a)` is integration against the smooth off-diagonal kernel:
-`K_a(Φ) = ∫ Φ(x, y) K_a(x, y) d(x, y)` with `K_a(x, y) = TauCeti.Symbol.offDiagonalKernel a x y`. -/
+/-- *The kernel off the diagonal.* On a test function {lean}`Φ` whose support misses the diagonal,
+the Schwartz kernel of $`\operatorname{Op}(a)` is integration against the smooth off-diagonal
+kernel: $`K_a(\Phi) = \int \Phi(x, y) K_a(x, y) \, d(x, y)` with $`K_a(x, y)` given by
+{name}`TauCeti.Symbol.offDiagonalKernel` applied to {lean}`a`, $`x` and $`y`. -/
 theorem schwartzKernel_apply_of_disjoint_diagonal (a : Symbol n V W m)
     {Φ : 𝓓((⊤ : Opens (CoordinateSpace n × CoordinateSpace n)), ℝ)}
     (hΦ : Disjoint (tsupport Φ) (diagonal (CoordinateSpace n))) :
