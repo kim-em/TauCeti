@@ -11,61 +11,80 @@ public import TauCeti.Geometry.Manifold.ExtChartAt
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.ExtChartAt.ChartSource
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Domain-dependent almost complex structures in product charts
 
-Let `J` be a jointly `Cⁿ` domain-dependent almost complex structure over `P × M`. Read along the
-inverse of the extended product chart at `q = (p, x)`, and in the tangent trivialization of `M` at
-`x`, the family becomes a map `(w, z) ↦ J(w, z)` from `EP × E` to `E →L[ℝ] E`. It is `Cⁿ` on the
-whole extended product chart target, squares to minus the identity there, and equals `J q` at the
-chart centre. Each slice with the domain coordinate fixed is the chart field of the frozen target
-structure, and chart fields at two centres are conjugated by the target tangent transition.
-Conversely, a `Cⁿ` field on the extended product chart target squaring to minus the identity
-there defines a family on the product of the intrinsic chart sources, whose coordinate expression
-is the prescribed field.
+Let $`J` be a jointly $`C^n` domain-dependent almost complex structure over $`P \times M`. Read
+along the inverse of the extended product chart at $`q = (p, x)`, and in the tangent trivialization
+of $`M` at $`x`, the family becomes a map $`(w, z) \mapsto J(w, z)` from $`\mathit{EP} \times E` to
+the continuous real-linear endomorphisms $`E \to_L[\mathbb{R}] E`. It is $`C^n` on the whole
+extended product chart target, squares to minus the identity there, and equals $`J(q)` at the chart
+centre. Each slice with the domain coordinate fixed is the
+chart field of the frozen target structure, and chart fields at two centres are conjugated by the
+target tangent transition. Conversely, a $`C^n` field on the extended product chart target squaring
+to minus the identity there defines a family on the product of the intrinsic chart sources, whose
+coordinate expression is the prescribed field.
 
 ## Main declarations
 
-* `ContMDiffAlmostComplexStructureFamily.inChart`: the coordinate expression of a family.
-* `ContMDiffAlmostComplexStructureFamily.contDiffOn_inChart`: its joint regularity on the target.
-* `ContMDiffAlmostComplexStructureFamily.inChart_mk`: slices are chart fields of frozen structures;
-  over a normed space, of the frozen smooth structures
-  (`ContMDiffAlmostComplexStructureFamily.inChart_mk_eq_inChart_freezeSmooth`), which are therefore
-  jointly smooth (`ContMDiffAlmostComplexStructureFamily.contDiffOn_inChart_freezeSmooth`).
-* `ContMDiffAlmostComplexStructureFamily.inChart_extChartAt_eq_conj`: conjugation on overlaps.
-* `ContMDiffAlmostComplexStructureFamily.inChart_chartSourceCentre`: on a product of chart sources,
-  the coordinate expression at the centre is conjugation by the target tangent frame.
-* `ContMDiffAlmostComplexStructureFamily.ofChart`, `inChart_ofChart`: reconstruction on the
-  product of the intrinsic chart sources from a field on the product chart target.
-* `ContMDiffAlmostComplexStructureFamily.inChart_ofModel`: on a model target, the coordinate
-  expression of `ofModel A` is `A` read in the domain chart.
-* `ContMDiffAlmostComplexStructureFamily.chartField`: the family read in a chart `φ` of the
-  domain and a chart `ψ` of the target with values in a normed space, as the pushforward
-  `dψ ∘ J(φ⁻¹ z, ψ⁻¹ v) ∘ dψ⁻¹`; this is the coefficient of coordinate Cauchy–Riemann equations.
-  Reparametrizing along `g` with `g ∘ φ'⁻¹ = φ⁻¹` does not change it
-  (`ContMDiffAlmostComplexStructureFamily.chartField_comp`).
-* `ContMDiffAlmostComplexStructureFamily.chartField_symm_trans_comp_fderiv`: the derivative of a
-  transition between two charts of the target intertwines the structures read in them.
-* `ContMDiffAlmostComplexStructureFamily.chartField_comp_symm_chartAt`: over a domain with any
-  model `IP`, possibly with boundary, in the preferred charts and on a boundaryless target, the
-  structure read in charts along `IP.symm` is the coordinate expression `inChart`; hence it is
-  jointly `Cⁿ` on the product of the extended chart targets
-  (`ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_comp_symm_chartAt`), up to the
-  boundary for a Riemann surface with boundary, and squares to minus the identity there
-  (`ContMDiffAlmostComplexStructureFamily.chartField_comp_symm_chartAt_apply_apply`).
-  `ContMDiffAlmostComplexStructureFamily.chartField_chartAt`,
-  `ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_chartAt` and
-  `ContMDiffAlmostComplexStructureFamily.chartField_chartAt_apply_apply` are the case of a domain
-  modelled on `ℂ`.
-* `ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_chartAt_refl`,
-  `ContMDiffAlmostComplexStructureFamily.chartField_refl_mul_self`: with values in a normed space
-  read in its identity chart, the structure read in a preferred chart is jointly `Cⁿ` on the
-  product of the chart target with the whole space, and it squares to minus the identity.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart)}`ContMDiffAlmostComplexStructureFamily.inChart`:
+  the coordinate expression of a family.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.contDiffOn_inChart)}`ContMDiffAlmostComplexStructureFamily.contDiffOn_inChart`:
+  its joint regularity on the target.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart_mk)}`ContMDiffAlmostComplexStructureFamily.inChart_mk`:
+  slices are chart fields of frozen structures; over a normed space, of the frozen smooth structures
+  ({forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart_mk_eq_inChart_freezeSmooth)}`ContMDiffAlmostComplexStructureFamily.inChart_mk_eq_inChart_freezeSmooth`),
+  which are therefore jointly smooth
+  ({forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.contDiffOn_inChart_freezeSmooth)}`ContMDiffAlmostComplexStructureFamily.contDiffOn_inChart_freezeSmooth`).
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart_extChartAt_eq_conj)}`ContMDiffAlmostComplexStructureFamily.inChart_extChartAt_eq_conj`:
+  conjugation on overlaps.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart_chartSourceCentre)}`ContMDiffAlmostComplexStructureFamily.inChart_chartSourceCentre`:
+  on a product of chart sources, the coordinate expression at the centre is conjugation by the
+  target tangent frame.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.ofChart)}`ContMDiffAlmostComplexStructureFamily.ofChart`,
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart_ofChart)}`inChart_ofChart`:
+  reconstruction on the product of the intrinsic chart sources from a field on the product chart
+  target.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart_ofModel)}`ContMDiffAlmostComplexStructureFamily.inChart_ofModel`:
+  on a model target, the coordinate expression of $`\operatorname{ofModel}(A)` is $`A` read in the
+  domain chart.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField)}`ContMDiffAlmostComplexStructureFamily.chartField`:
+  the family read in a chart $`\varphi` of the domain and a chart $`\psi` of the target with values
+  in a normed space, as the pushforward
+  $`d\psi \circ J(\varphi^{-1}(z), \psi^{-1}(v)) \circ d\psi^{-1}`; this is the coefficient of
+  coordinate Cauchy–Riemann equations. Reparametrizing along $`g` with
+  $`g \circ \varphi'^{-1} = \varphi^{-1}` does not change it
+  ({forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_comp)}`ContMDiffAlmostComplexStructureFamily.chartField_comp`).
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_symm_trans_comp_fderiv)}`ContMDiffAlmostComplexStructureFamily.chartField_symm_trans_comp_fderiv`:
+  the derivative of a transition between two charts of the target intertwines the structures read in
+  them.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_comp_symm_chartAt)}`ContMDiffAlmostComplexStructureFamily.chartField_comp_symm_chartAt`:
+  over a domain with any model $`\mathit{IP}`, possibly with boundary, in the preferred charts and
+  on a boundaryless target, the structure read in charts along {name}`ModelWithCorners.symm` of
+  $`\mathit{IP}` is the coordinate expression
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.inChart)}`inChart`; hence it is
+  jointly $`C^n` on the product of the extended chart targets
+  ({forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_comp_symm_chartAt)}`ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_comp_symm_chartAt`),
+  up to the boundary for a Riemann surface with boundary, and squares to minus the identity there
+  ({forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_comp_symm_chartAt_apply_apply)}`ContMDiffAlmostComplexStructureFamily.chartField_comp_symm_chartAt_apply_apply`).
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_chartAt)}`ContMDiffAlmostComplexStructureFamily.chartField_chartAt`,
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_chartAt)}`ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_chartAt`
+  and
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_chartAt_apply_apply)}`ContMDiffAlmostComplexStructureFamily.chartField_chartAt_apply_apply`
+  are the case of a domain modelled on $`\mathbb{C}`.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_chartAt_refl)}`ContMDiffAlmostComplexStructureFamily.contDiffOn_chartField_chartAt_refl`,
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_refl_mul_self)}`ContMDiffAlmostComplexStructureFamily.chartField_refl_mul_self`:
+  with values in a normed space read in its identity chart, the structure read in a preferred chart
+  is jointly $`C^n` on the product of the chart target with the whole space, and it squares to minus
+  the identity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (finite-regularity domain-dependent almost complex structures).
 -/
 
@@ -86,9 +105,9 @@ variable {E H M EP HP P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
   {n m : ℕ∞}
 
-/-- Read a domain-dependent structure through the inverse extended product chart at `q` and the
-tangent trivialization of the target at `q.2`. The formula is total; the square and regularity
-assertions concern the actual product chart target. -/
+/-- Read a domain-dependent structure through the inverse extended product chart at {lean}`q` and
+the tangent trivialization of the target at {lean}`q.2`. The formula is total; the square and
+regularity assertions concern the actual product chart target. -/
 def inChart (J : ContMDiffAlmostComplexStructureFamily I M IP P n) (q : P × M) (z : EP × E) :
     E →L[ℝ] E :=
   ContinuousLinearMap.inCoordinates E (TangentSpace I) E (TangentSpace I) q.2
@@ -122,7 +141,7 @@ theorem inChart_chartSourceCentre (q : P × M)
     exact (tangentEndomorphism_apply J r v).symm
   · exact mem_extChartAt_chartSource_source q.1 r.1
 
-/-- The coordinate expression of a family is jointly `Cⁿ` on the whole extended product chart
+/-- The coordinate expression of a family is jointly $`C^n` on the whole extended product chart
 target. For models with corners this is regularity within that target. -/
 theorem contDiffOn_inChart [IsManifold IP n P]
     (J : ContMDiffAlmostComplexStructureFamily I M IP P n) (q : P × M) :
@@ -305,9 +324,9 @@ section Model
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- On a model target, the coordinate expression of `ofModel A` is `A` with the domain point
-read in the domain chart. Together with `ofModel` this reconstructs a family from a jointly
-regular field squaring to minus the identity. -/
+/-- On a model target, the coordinate expression of $`\operatorname{ofModel}(A)` is {lean}`A` with
+the domain point read in the domain chart. Together with {name}`ofModel` this reconstructs a family
+from a jointly regular field squaring to minus the identity. -/
 @[simp]
 theorem inChart_ofModel (A : P × V → V →L[ℝ] V)
     (hA : ContMDiff (IP.prod 𝓘(ℝ, V)) 𝓘(ℝ, V →L[ℝ] V) n A)
@@ -329,8 +348,8 @@ section NormedSpace
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 /-- For a smooth family over a normed space, whose chart is the identity, the slice of the
-coordinate expression at the parameter `w` is the chart field of the smooth structure frozen at
-`w`. -/
+coordinate expression at the parameter {lean}`w` is the chart field of the smooth structure frozen
+at {lean}`w`. -/
 theorem inChart_mk_eq_inChart_freezeSmooth
     (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, F) F ⊤) (q : F × M) (w : F) (y : E) :
     J.inChart q (w, y) = (J.freezeSmooth w).inChart q.2 y := by
@@ -353,9 +372,10 @@ section ChartField
 
 variable {D G : Type*} [TopologicalSpace D] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- A domain-dependent structure read in a chart `φ` of `P` and a chart `ψ` of `M` with values in
-a normed space `G`: at `(z, v)`, the structure `J(φ⁻¹ z, ψ⁻¹ v)` pushed forward along `ψ`, that
-is `dψ ∘ J(φ⁻¹ z, ψ⁻¹ v) ∘ dψ⁻¹`. -/
+/-- A domain-dependent structure read in a chart {lean}`φ` of {lean}`P` and a chart {lean}`ψ` of
+{lean}`M` with values in a normed space {lean}`G`: at $`(z, v)`, the structure
+$`J(\varphi^{-1} z, \psi^{-1} v)` pushed forward along {lean}`ψ`, that is
+$`d\psi \circ J(\varphi^{-1}(z), \psi^{-1}(v)) \circ d\psi^{-1}`. -/
 def chartField (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
     (φ : OpenPartialHomeomorph P D) (ψ : OpenPartialHomeomorph M G) (z : D) (v : G) :
     G →L[ℝ] G :=
@@ -383,11 +403,12 @@ theorem chartField_apply_mvfderiv (J : ContMDiffAlmostComplexStructureFamily I M
     tangentEndomorphism_apply]
   exact (DFunLike.congr_fun h w).symm
 
-/-- **Changing the chart of the target.** For two charts `ψ₁` and `ψ₂` of `M` with values in
-normed spaces and a point `w` of the source of the transition `Θ = ψ₂ ∘ ψ₁⁻¹`, the derivative of
-`Θ` at `w` intertwines the structure read in `φ` and `ψ₁` at `(z, w)` with the structure read in
-`φ` and `ψ₂` at `(z, Θ w)`, provided `ψ₁` is differentiable at `ψ₁⁻¹ w`, `ψ₂⁻¹` at `Θ w` and `Θ`
-at `w`. -/
+/-- *Changing the chart of the target.* For two charts {lean}`ψ₁` and {lean}`ψ₂` of {lean}`M` with
+values in normed spaces and a point {lean}`w` of the source of the transition
+$`\Theta = \psi_2 \circ \psi_1^{-1}`, the derivative of $`\Theta` at {lean}`w` intertwines the
+structure read in {lean}`φ` and {lean}`ψ₁` at $`(z, w)` with the structure read in {lean}`φ` and
+{lean}`ψ₂` at $`(z, \Theta w)`, provided {lean}`ψ₁` is differentiable at $`\psi_1^{-1} w`,
+$`\psi_2^{-1}` at $`\Theta w` and $`\Theta` at {lean}`w`. -/
 theorem chartField_symm_trans_comp_fderiv (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
     (φ : OpenPartialHomeomorph P D) (z : D) {G' : Type*} [NormedAddCommGroup G']
     [NormedSpace ℝ G'] {ψ₁ : OpenPartialHomeomorph M G} {ψ₂ : OpenPartialHomeomorph M G'} {w : G}
@@ -400,7 +421,7 @@ theorem chartField_symm_trans_comp_fderiv (J : ContMDiffAlmostComplexStructureFa
   exact (J.freeze (φ.symm z)).chartPushforward_symm_trans_comp_fderiv hw hψ₁ hψ₂s hΘ
 
 /-- A structure independent of the domain point reads in charts as its pushforward along the
-chart of `M`. -/
+chart of {lean}`M`. -/
 @[simp]
 theorem chartField_const (J : ContMDiffAlmostComplexStructure I n M)
     (φ : OpenPartialHomeomorph P D) (ψ : OpenPartialHomeomorph M G) :
@@ -425,8 +446,9 @@ theorem chartField_neg (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
   funext z v
   simp [chartField_apply]
 
-/-- **Transport in charts.** If `φ'` is a chart of `Q` and `φ` a chart of `P` with
-`g ∘ φ'⁻¹ = φ⁻¹`, the reparametrized family `J ∘ g` read in `φ'` is `J` read in `φ`. -/
+/-- *Transport in charts.* If {lean}`φ'` is a chart of {lean}`Q` and {lean}`φ` a chart of {lean}`P`
+with $`g \circ \varphi'^{-1} = \varphi^{-1}`, the reparametrized family $`J \circ g` read in
+{lean}`φ'` is {lean}`J` read in {lean}`φ`. -/
 theorem chartField_comp {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ]
     [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q]
     [ChartedSpace HQ Q] (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
@@ -437,7 +459,7 @@ theorem chartField_comp {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace �
   rw [chartField_apply, chartField_apply, freeze_comp, ← hφ, Function.comp_apply]
 
 /-- On a normed space, read in the identity chart, a structure is its value at the domain point
-`φ⁻¹ z`. -/
+$`\varphi^{-1} z`. -/
 @[simp]
 theorem chartField_refl {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (J : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, F) F IP P n)
@@ -453,9 +475,9 @@ section PreferredCharts
 
 variable [I.Boundaryless]
 
-/-- In the preferred charts of a domain with any model `IP`, possibly with boundary, and of a
-boundaryless target, a domain-dependent structure read through `chartField` along the inverse of
-the model is the coordinate expression `inChart` on the extended product chart target. -/
+/-- In the preferred charts of a domain with any model {lean}`IP`, possibly with boundary, and of a
+boundaryless target, a domain-dependent structure read through {name}`chartField` along the inverse
+of the model is the coordinate expression {name}`inChart` on the extended product chart target. -/
 theorem chartField_comp_symm_chartAt (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
     (x : P) (y : M) (w : EP) {v : E} (hv : v ∈ (extChartAt I y).target) :
     (J.chartField (chartAt HP x) ((chartAt H y).extendTrans I (Homeomorph.refl E)) ∘ IP.symm) w
@@ -474,9 +496,9 @@ theorem chartField_comp_symm_chartAt (J : ContMDiffAlmostComplexStructureFamily 
     funext w
     simp [extChartAt]
 
-/-- In the preferred charts of a domain with any model `IP`, possibly with boundary, a
-domain-dependent structure read through `chartField` along the inverse of the model is jointly
-`Cⁿ` on the product of the extended chart targets. Over the closed upper half-plane this is
+/-- In the preferred charts of a domain with any model {lean}`IP`, possibly with boundary, a
+domain-dependent structure read through {name}`chartField` along the inverse of the model is jointly
+$`C^n` on the product of the extended chart targets. Over the closed upper half-plane this is
 regularity up to the boundary. -/
 theorem contDiffOn_chartField_comp_symm_chartAt [IsManifold IP n P]
     (J : ContMDiffAlmostComplexStructureFamily I M IP P n) (x : P) (y : M) :
@@ -488,9 +510,9 @@ theorem contDiffOn_chartField_comp_symm_chartAt [IsManifold IP n P]
   rw [extChartAt_prod_target] at h
   exact h.congr fun q hq ↦ J.chartField_comp_symm_chartAt x y q.1 hq.2
 
-/-- In the preferred charts of a domain with any model `IP`, a domain-dependent structure read
-through `chartField` along the inverse of the model squares to minus the identity on the target
-of the chart of `M`. -/
+/-- In the preferred charts of a domain with any model {lean}`IP`, a domain-dependent structure read
+through {name}`chartField` along the inverse of the model squares to minus the identity on the
+target of the chart of {lean}`M`. -/
 theorem chartField_comp_symm_chartAt_apply_apply
     (J : ContMDiffAlmostComplexStructureFamily I M IP P n) (x : P) (y : M) (w : EP)
     {v : E} (hv : v ∈ (extChartAt I y).target) (u : E) :
@@ -502,16 +524,16 @@ theorem chartField_comp_symm_chartAt_apply_apply
 
 variable {Y : Type*} [TopologicalSpace Y] [ChartedSpace ℂ Y]
 
-/-- In the preferred charts, a domain-dependent structure read through `chartField` is its
-coordinate expression `inChart` on the extended product chart target. -/
+/-- In the preferred charts, a domain-dependent structure read through {name}`chartField` is its
+coordinate expression {name}`inChart` on the extended product chart target. -/
 theorem chartField_chartAt (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) Y n)
     (x : Y) (y : M) (z : ℂ) {v : E} (hv : v ∈ (extChartAt I y).target) :
     J.chartField (chartAt ℂ x) ((chartAt H y).extendTrans I (Homeomorph.refl E)) z v =
       J.inChart (x, y) (z, v) := by
   simpa using J.chartField_comp_symm_chartAt x y z hv
 
-/-- In the preferred charts, a domain-dependent structure read through `chartField` is jointly
-`Cⁿ` on the product of the chart targets. -/
+/-- In the preferred charts, a domain-dependent structure read through {name}`chartField` is jointly
+$`C^n` on the product of the chart targets. -/
 theorem contDiffOn_chartField_chartAt [IsManifold 𝓘(ℝ, ℂ) n Y]
     (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) Y n) (x : Y) (y : M) :
     ContDiffOn ℝ n (fun q : ℂ × E ↦
@@ -519,8 +541,8 @@ theorem contDiffOn_chartField_chartAt [IsManifold 𝓘(ℝ, ℂ) n Y]
       ((chartAt ℂ x).target ×ˢ (extChartAt I y).target) := by
   simpa using J.contDiffOn_chartField_comp_symm_chartAt x y
 
-/-- In the preferred charts, a domain-dependent structure read through `chartField` squares to
-minus the identity on the target of the chart of `M`. -/
+/-- In the preferred charts, a domain-dependent structure read through {name}`chartField` squares to
+minus the identity on the target of the chart of {lean}`M`. -/
 theorem chartField_chartAt_apply_apply
     (J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) Y n) (x : Y) (y : M) (z : ℂ)
     {v : E} (hv : v ∈ (extChartAt I y).target) (w : E) :
@@ -544,9 +566,9 @@ theorem chartField_refl_mul_self {D : Type*} [TopologicalSpace D]
   rw [chartField_refl]
   exact (J.freeze _).toEndomorphism_mul_self v
 
-/-- In a preferred chart of a domain modelled on `ℂ` and the identity chart of a normed space, a
-domain-dependent structure read through `chartField` is jointly `Cⁿ` on the product of the chart
-target with the whole space. -/
+/-- In a preferred chart of a domain modelled on $`\mathbb{C}` and the identity chart of a normed
+space, a domain-dependent structure read through {name}`chartField` is jointly $`C^n` on the product
+of the chart target with the whole space. -/
 theorem contDiffOn_chartField_chartAt_refl {Y : Type*} [TopologicalSpace Y] [ChartedSpace ℂ Y]
     [IsManifold 𝓘(ℝ, ℂ) n Y] (J : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, F) F 𝓘(ℝ, ℂ) Y n)
     (x : Y) :

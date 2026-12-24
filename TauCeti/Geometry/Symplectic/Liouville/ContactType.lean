@@ -10,81 +10,96 @@ public import TauCeti.Geometry.Manifold.VectorField.Transverse
 public import TauCeti.Geometry.Symplectic.Liouville.VectorField.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypersurfaces of contact type
 
-Let `ω` be a two-form on a manifold `M` and let `ι : S → M` be a map, typically the inclusion of
-an embedded hypersurface. The hypersurface is of **contact type** when some Liouville vector field
-(`L_Z ω = ω`) defined near it is transverse to it, and of **restricted contact type** when such a
-field exists on all of `M`. These are the hypersurfaces whose characteristic foliations are
-preserved, up to conjugation, by the flow of `Z`, which is how existence of closed characteristics
-on them is deduced from almost existence.
+Let $`\omega` be a two-form on a manifold $`M` and let $`\iota : S \to M` be a map, typically the
+inclusion of an embedded hypersurface. The hypersurface is of *contact type* when some Liouville
+vector field ($`L_Z \omega = \omega`) defined near it is transverse to it, and of *restricted
+contact type* when such a field exists on all of $`M`. These are the hypersurfaces whose
+characteristic foliations are preserved, up to conjugation, by the flow of $`Z`, which is how
+existence of closed characteristics on them is deduced from almost existence.
 
-The definitions are predicates on an arbitrary map `ι` and an arbitrary two-form `ω`: they do not
-require `ι` to be an immersion, an embedding or of codimension one, nor `ω` to be nondegenerate.
-They are the standard notions when `ι` is the inclusion of a `C¹`-embedded hypersurface of a
-symplectic manifold. Otherwise transversality can degenerate: for a constant map, or where `ι` is
-not differentiable for the atlas of `S` (so that `mfderiv` takes its junk value `0`), it only
-asks that `Z` does not vanish along `ι`, and for `ω = 0` every map along which some smooth vector
-field is nowhere tangent is of restricted contact type with primitive `0`.
+The definitions are predicates on an arbitrary map $`\iota` and an arbitrary two-form $`\omega`:
+they do not require $`\iota` to be an immersion, an embedding or of codimension one, nor $`\omega`
+to be nondegenerate. They are the standard notions when $`\iota` is the inclusion of a
+$`C^1`-embedded hypersurface of a symplectic manifold. Otherwise transversality can degenerate: for
+a constant map, or where $`\iota` is not differentiable for the atlas of $`S` (so that
+{name}`mfderiv` takes its junk value $`0`), it only asks that $`Z` does not vanish along $`\iota`,
+and for $`\omega = 0` every map along which some smooth vector field is nowhere tangent is of
+restricted contact type with primitive $`0`.
 
-For a closed `ω`, a Liouville vector field `Z` is the same as a primitive `α = ι_Z ω` of `ω`
-(`TauCeti.isLiouvilleVectorField_iff_mextDeriv_interior_eq`), and when `ω` is nondegenerate the
-primitive determines the field. The definitions below keep the primitive explicit:
+For a closed $`\omega`, a Liouville vector field $`Z` is the same as a primitive
+$`\alpha = \iota_Z \omega` of $`\omega`
+({name}`TauCeti.isLiouvilleVectorField_iff_mextDeriv_interior_eq`), and when $`\omega` is
+nondegenerate the primitive determines the field. The definitions below keep the primitive explicit:
 
-* `TauCeti.IsContactType J ω α ι`: on some open neighbourhood `U` of the image of `ι`, `dα = ω`, and
-  some vector field `Z`, smooth on `U` and satisfying `ι_Z ω = α` on `U`, is transverse along `ι`;
-* `TauCeti.IsRestrictedContactType J ω α ι`: `dα = ω` on `M`, and some smooth vector field `Z` on
-  `M` with `ι_Z ω = α` is transverse along `ι`.
+* {forward}`TauCeti.IsContactType` applied to J ω α ι: on some open neighbourhood $`U` of the image
+  of $`\iota`, $`d\alpha = \omega`, and some vector field $`Z`, smooth on $`U` and satisfying
+  $`\iota_Z \omega = \alpha` on $`U`, is transverse along $`\iota`;
+* {forward}`TauCeti.IsRestrictedContactType` applied to J ω α ι: $`d\alpha = \omega` on $`M`, and
+  some smooth vector field $`Z` on $`M` with $`\iota_Z \omega = \alpha` is transverse along
+  $`\iota`.
 
 The primitive is part of the data because a Liouville vector field need not be the Liouville field
-of a given primitive: on the plane, `x ∂_x + ∂_y` is a Liouville vector field of `d(x dy)` whose
-primitive is `x dy - dx`, not `x dy` (`Prod.curryLeft_extDeriv_realPlaneXDy_ne`).
+of a given primitive: on the plane, $`x \partial_x + \partial_y` is a Liouville vector field of
+$`d(x\,dy)` whose primitive is $`x\,dy - dx`, not $`x\,dy`
+({name}`Prod.curryLeft_extDeriv_realPlaneXDy_ne`).
 
 A hypersurface of restricted contact type is of contact type, with the same primitive
-(`TauCeti.IsRestrictedContactType.isContactType`). For a closed `C¹` form `ω`, a hypersurface is of
-restricted contact type for some primitive exactly when some smooth Liouville vector field of `ω`
-is transverse along it (`TauCeti.exists_isRestrictedContactType_iff`), which is the definition of
-McDuff and Salamon. The basic example is the unit cosphere bundle of a Riemannian manifold, with
-the primitive `-λ` of the canonical symplectic form of the cotangent bundle
-(`TauCeti.CotangentBundle.isRestrictedContactType_cosphereBundle`).
+({forward}`TauCeti.IsRestrictedContactType.isContactType`). For a closed $`C^1` form $`\omega`, a
+hypersurface is of restricted contact type for some primitive exactly when some smooth Liouville
+vector field of $`\omega` is transverse along it
+({forward}`TauCeti.exists_isRestrictedContactType_iff`), which is the definition of McDuff and
+Salamon. The basic example is the unit cosphere bundle of a Riemannian manifold, with the primitive
+$`-\lambda` of the canonical symplectic form of the cotangent bundle
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.ContactType")}`TauCeti.CotangentBundle.isRestrictedContactType_cosphereBundle`).
 
-A hypersurface of contact type is a contact manifold: if `ω` is nondegenerate and `ι` is an
-immersion of codimension one of contact type for `ω` with primitive `α`, then `ι^* α` is a contact
-form (`TauCeti.IsContactType.isContactForm_mpullback`). At a point `ι s` the image `W` of the
-differential of `ι` is a hyperplane and `Z` lies outside it. The covector `α = ι_Z ω` cannot
-vanish on `W`, since it vanishes on `Z` and `ω` is nondegenerate. A vector of `W ∩ ker α` that is
-`ω`-orthogonal to `W ∩ ker α` is also `ω`-orthogonal to `Z`, hence to all of `ker α`, so it is a
-multiple of `Z` lying in `W` and therefore zero. The pointwise version
-(`TauCeti.isContactFormAt_mpullback`) only uses the data at a single point, and the global
-version (`TauCeti.SmoothTwoForm.IsNondegenerate.isContactForm_mpullback_of_interior_eq`) only
-uses, along `ι`, transverse vectors contracting `ω` to `α`, with no smoothness assumed of them.
+A hypersurface of contact type is a contact manifold: if $`\omega` is nondegenerate and $`\iota` is
+an immersion of codimension one of contact type for $`\omega` with primitive $`\alpha`, then
+$`\iota^* \alpha` is a contact form ({forward}`TauCeti.IsContactType.isContactForm_mpullback`). At a
+point $`\iota s` the image $`W` of the differential of $`\iota` is a hyperplane and $`Z` lies
+outside it. The covector $`\alpha = \iota_Z \omega` cannot vanish on $`W`, since it vanishes on $`Z`
+and $`\omega` is nondegenerate. A vector of $`W \cap \ker \alpha` that is $`\omega`-orthogonal to
+$`W \cap \ker \alpha` is also $`\omega`-orthogonal to $`Z`, hence to all of $`\ker \alpha`, so it is
+a multiple of $`Z` lying in $`W` and therefore zero. The pointwise version
+({forward}`TauCeti.isContactFormAt_mpullback`) only uses the data at a single point, and the global
+version ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isContactForm_mpullback_of_interior_eq`)
+only uses, along $`\iota`, transverse vectors contracting $`\omega` to $`\alpha`, with no smoothness
+assumed of them.
 
 ## Main definitions
 
-* `TauCeti.IsContactType`: contact type, with an explicit primitive near the hypersurface.
-* `TauCeti.IsRestrictedContactType`: restricted contact type, with an explicit global primitive.
+* {forward}`TauCeti.IsContactType`: contact type, with an explicit primitive near the hypersurface.
+* {forward}`TauCeti.IsRestrictedContactType`: restricted contact type, with an explicit global
+  primitive.
 
 ## Main results
 
-* `TauCeti.IsRestrictedContactType.isContactType`: restricted contact type implies contact type.
-* `TauCeti.exists_isRestrictedContactType_iff`: the characterization by transverse Liouville vector
-  fields.
-* `TauCeti.isRestrictedContactType_neg_iff_of_mextDeriv_eq_neg`: restricted contact type for the
-  primitive `-θ` of `σ = -dθ`, through the vector fields `Z` with `ι_Z σ = -θ`.
-* `TauCeti.isContactFormAt_mpullback`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.isContactForm_mpullback_of_interior_eq`,
-  `TauCeti.IsContactType.isContactForm_mpullback`: the primitive restricts to a contact form on a
-  hypersurface of contact type.
-* `TauCeti.isContactForm_mpullback_neg_of_mextDeriv_eq_neg`: for `σ = -dθ`, the boundary form
-  `-θ|_S` of a hypersurface transverse to a vector field `Z` with `ι_Z σ = -θ` is a contact form.
+* {forward}`TauCeti.IsRestrictedContactType.isContactType`: restricted contact type implies contact
+  type.
+* {forward}`TauCeti.exists_isRestrictedContactType_iff`: the characterization by transverse
+  Liouville vector fields.
+* {forward}`TauCeti.isRestrictedContactType_neg_iff_of_mextDeriv_eq_neg`: restricted contact type
+  for the primitive $`-\theta` of $`\sigma = -d\theta`, through the vector fields $`Z` with
+  $`\iota_Z \sigma = -\theta`.
+* {forward}`TauCeti.isContactFormAt_mpullback`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isContactForm_mpullback_of_interior_eq`,
+  {forward}`TauCeti.IsContactType.isContactForm_mpullback`: the primitive restricts to a contact
+  form on a hypersurface of contact type.
+* {forward}`TauCeti.isContactForm_mpullback_neg_of_mextDeriv_eq_neg`: for $`\sigma = -d\theta`, the
+  boundary form $`-\theta|_S` of a hypersurface transverse to a vector field $`Z` with
+  $`\iota_Z \sigma = -\theta` is a contact form.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type).
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Chapter 4.
 -/
 
@@ -102,32 +117,34 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {ω : RoughForm I M ℝ 2} {α : RoughForm I M ℝ 1} {ι : S → M}
 
 variable (J) in
-/-- A map `ι : S → M`, typically an embedded hypersurface, is **of contact type** for the two-form
-`ω`, with primitive `α`, when on some open neighbourhood `U` of the image of `ι` the one-form `α` is
-a primitive of `ω`, `dα = ω`, and some vector field `Z`, smooth on `U` and satisfying `ι_Z ω = α`
-on `U`, is transverse along `ι`. When `ω` is smooth, such a `Z` is a Liouville vector field of
-`ω` on `U`.
+/-- A map $`\iota : S \to M`, typically an embedded hypersurface, is *of contact type* for the
+two-form {lean}`ω`, with primitive {lean}`α`, when on some open neighbourhood $`U` of the image of
+{lean}`ι` the one-form {lean}`α` is a primitive of {lean}`ω`, $`d\alpha = \omega`, and some vector
+field $`Z`, smooth on $`U` and satisfying $`\iota_Z \omega = \alpha` on $`U`, is transverse along
+{lean}`ι`. When {lean}`ω` is smooth, such a $`Z` is a Liouville vector field of {lean}`ω` on $`U`.
 
-Neither `ι` being a codimension-one embedding nor `ω` being symplectic is part of the definition;
-these are the hypotheses under which this is the standard notion (and under which `α` restricts to a
-contact form on `S`). In general transversality degenerates to `Z ≠ 0` along `ι` where `ι` is
-constant or not differentiable for the atlas of `S`. -/
+Neither {lean}`ι` being a codimension-one embedding nor {lean}`ω` being symplectic is part of the
+definition; these are the hypotheses under which this is the standard notion (and under which
+{lean}`α` restricts to a contact form on {lean}`S`). In general transversality degenerates to
+$`Z \ne 0` along {lean}`ι` where {lean}`ι` is constant or not differentiable for the atlas of
+{lean}`S`. -/
 def IsContactType (ω : RoughForm I M ℝ 2) (α : RoughForm I M ℝ 1) (ι : S → M) : Prop :=
   ∃ U : Set M, IsOpen U ∧ range ι ⊆ U ∧ (∀ x ∈ U, mextDeriv α x = ω x) ∧
     ∃ Z : (x : M) → TangentSpace I x, ContMDiffOn I I.tangent (⊤ : ℕ∞) (T% Z) U ∧
       (∀ x ∈ U, ω.interior Z x = α x) ∧ IsTransverseAlong J Z ι
 
 variable (J) in
-/-- A map `ι : S → M`, typically an embedded hypersurface, is **of restricted contact type** for
-the two-form `ω`, with primitive `α`, when `α` is a primitive of `ω` on all of `M`, `dα = ω`, and
-some smooth vector field `Z` on `M` with `ι_Z ω = α` is transverse along `ι`. For a closed
-`C¹` form `ω`, such a `Z` is a Liouville vector field of `ω`
-(`TauCeti.exists_isRestrictedContactType_iff`).
+/-- A map $`\iota : S \to M`, typically an embedded hypersurface, is *of restricted contact type*
+for the two-form {lean}`ω`, with primitive {lean}`α`, when {lean}`α` is a primitive of {lean}`ω` on
+all of {lean}`M`, $`d\alpha = \omega`, and some smooth vector field $`Z` on {lean}`M` with
+$`\iota_Z \omega = \alpha` is transverse along {lean}`ι`. For a closed $`C^1` form {lean}`ω`, such a
+$`Z` is a Liouville vector field of {lean}`ω`
+({forward}`TauCeti.exists_isRestrictedContactType_iff`).
 
-As for `TauCeti.IsContactType`, `ι` need not be a codimension-one embedding nor `ω` symplectic:
-these are the hypotheses under which this is the standard notion, and otherwise transversality can
-degenerate to `Z ≠ 0` along `ι` (for `ω = 0` any map along which some smooth vector field is
-nowhere tangent qualifies, with primitive `0`). -/
+As for {name}`TauCeti.IsContactType`, {lean}`ι` need not be a codimension-one embedding nor
+{lean}`ω` symplectic: these are the hypotheses under which this is the standard notion, and
+otherwise transversality can degenerate to $`Z \ne 0` along {lean}`ι` (for $`\omega = 0` any map
+along which some smooth vector field is nowhere tangent qualifies, with primitive $`0`). -/
 def IsRestrictedContactType (ω : RoughForm I M ℝ 2) (α : RoughForm I M ℝ 1) (ι : S → M) : Prop :=
   mextDeriv α = ω ∧ ∃ Z : (x : M) → TangentSpace I x, ContMDiff I I.tangent (⊤ : ℕ∞) (T% Z) ∧
     ω.interior Z = α ∧ IsTransverseAlong J Z ι
@@ -146,10 +163,11 @@ theorem isRestrictedContactType_iff :
       ContMDiff I I.tangent (⊤ : ℕ∞) (T% Z) ∧ ω.interior Z = α ∧ IsTransverseAlong J Z ι :=
   Iff.rfl
 
-/-- **Restricted contact type in the convention `σ = -dθ`.** If `dθ = -σ`, a map `ι` is of
-restricted contact type for `σ` with primitive `-θ`, the primitive `θ_D` of the convention
-`σ = dθ_D`, exactly when some smooth vector field `Z` with `ι_Z σ = -θ` is transverse along `ι`.
-Such a `Z` is the Liouville field of `θ` in the convention `σ = -dθ`. -/
+/-- *Restricted contact type in the convention $`\sigma = -d\theta`.* If $`d\theta = -\sigma`, a map
+{lean}`ι` is of restricted contact type for {lean}`σ` with primitive $`-\theta`, the primitive
+$`\theta_D` of the convention $`\sigma = d\theta_D`, exactly when some smooth vector field $`Z` with
+$`\iota_Z \sigma = -\theta` is transverse along {lean}`ι`. Such a $`Z` is the Liouville field of
+{lean}`θ` in the convention $`\sigma = -d\theta`. -/
 theorem isRestrictedContactType_neg_iff_of_mextDeriv_eq_neg {σ : RoughForm I M ℝ 2}
     {θ : RoughForm I M ℝ 1} (hθ : mextDeriv θ = -σ) :
     IsRestrictedContactType J σ (-θ) ι ↔ ∃ Z : (x : M) → TangentSpace I x,
@@ -159,11 +177,12 @@ theorem isRestrictedContactType_neg_iff_of_mextDeriv_eq_neg {σ : RoughForm I M 
 
 namespace IsRestrictedContactType
 
-/-- The primitive of a hypersurface of restricted contact type is a primitive: `dα = ω`. -/
+/-- The primitive of a hypersurface of restricted contact type is a primitive: $`d\alpha = \omega`.
+-/
 theorem mextDeriv_eq (h : IsRestrictedContactType J ω α ι) : mextDeriv α = ω :=
   h.1
 
-/-- **Restricted contact type implies contact type**, with the same primitive: take the whole
+/-- *Restricted contact type implies contact type*, with the same primitive: take the whole
 manifold as the neighbourhood of the hypersurface. -/
 theorem isContactType (h : IsRestrictedContactType J ω α ι) : IsContactType J ω α ι := by
   obtain ⟨hα, Z, hZ, hZα, hZι⟩ := h
@@ -172,10 +191,10 @@ theorem isContactType (h : IsRestrictedContactType J ω α ι) : IsContactType J
 
 end IsRestrictedContactType
 
-/-- **Restricted contact type through Liouville vector fields.** For a closed `C¹` two-form `ω`,
-a map `ι` is of restricted contact type for some primitive of `ω` exactly when some smooth
-Liouville vector field `Z` of `ω` on `M` is transverse along `ι`; the primitive is then
-`ι_Z ω`. -/
+/-- *Restricted contact type through Liouville vector fields.* For a closed $`C^1` two-form
+{lean}`ω`, a map {lean}`ι` is of restricted contact type for some primitive of {lean}`ω` exactly
+when some smooth Liouville vector field $`Z` of {lean}`ω` on {lean}`M` is transverse along
+{lean}`ι`; the primitive is then $`\iota_Z \omega`. -/
 theorem exists_isRestrictedContactType_iff (hω : IsSmoothForm I 1 ω) (hdω : mextDeriv ω = 0) :
     (∃ α, IsRestrictedContactType J ω α ι) ↔
       ∃ Z : (x : M) → TangentSpace I x, ContMDiff I I.tangent (⊤ : ℕ∞) (T% Z) ∧
@@ -193,11 +212,12 @@ theorem exists_isRestrictedContactType_iff (hω : IsSmoothForm I 1 ω) (hdω : m
 
 /-! ### The contact form of a hypersurface of contact type -/
 
-/-- **The primitive restricts to a contact form on a transverse hypersurface**, pointwise. Let
-`ι : S → M` be `C²` at `s`, with injective differential there, from a manifold of one dimension
-less. Let `ω` be nondegenerate at `ι s`, let `α` be a `C¹` primitive of `ω` at `ι s`, and let `z`
-be a tangent vector at `ι s`, outside the image of the differential of `ι`, with `ι_z ω = α`.
-Then the pullback `ι^* α` is a contact form at `s`. -/
+/-- *The primitive restricts to a contact form on a transverse hypersurface*, pointwise. Let
+$`\iota : S \to M` be $`C^2` at {lean}`s`, with injective differential there, from a manifold of one
+dimension less. Let {lean}`ω` be nondegenerate at {lean}`ι s`, let {lean}`α` be a $`C^1` primitive
+of {lean}`ω` at {lean}`ι s`, and let {lean}`z` be a tangent vector at {lean}`ι s`, outside the image
+of the differential of {lean}`ι`, with $`\iota_z \omega = \alpha`. Then the pullback
+$`\iota^* \alpha` is a contact form at {lean}`s`. -/
 theorem isContactFormAt_mpullback [IsManifold I 2 M] [IsManifold J 2 S] {s : S}
     (hdim : finrank ℝ E' + 1 = finrank ℝ E)
     (hι : ContMDiffAt J I 2 ι s) (hιs : Function.Injective (mfderiv J I ι s))
@@ -246,12 +266,13 @@ theorem isContactFormAt_mpullback [IsManifold I 2 M] [IsManifold J 2 S] {s : S}
   · rw [← h₂]
     exact huw w (by rwa [RoughForm.mem_ker, h₁])
 
-/-- **The primitive restricts to a contact form on a hypersurface transverse to a Liouville
-field.** Let `ι : S → M` be a smooth map with injective differentials, from a manifold of one
-dimension less, and let `σ` be a nondegenerate two-form with a primitive `α`, `dα = σ` along `ι`.
-If at each `s` some tangent vector `z s` at `ι s`, outside the image of the differential of `ι`,
-satisfies `ι_(z s) σ = α`, such as the value of a transverse Liouville field, then the pullback
-`ι^* α` is a contact form on `S`. -/
+/-- *The primitive restricts to a contact form on a hypersurface transverse to a Liouville field.*
+Let $`\iota : S \to M` be a smooth map with injective differentials, from a manifold of one
+dimension less, and let {lean}`σ` be a nondegenerate two-form with a primitive {lean}`α`,
+$`d\alpha = \sigma` along {lean}`ι`. If at each $`s` some tangent vector $`z(s)` at $`\iota s`,
+outside the image of the differential of {lean}`ι`, satisfies $`\iota_{z s} \sigma = \alpha`, such
+as the value of a transverse Liouville field, then the pullback $`\iota^* \alpha` is a contact form
+on {lean}`S`. -/
 theorem SmoothTwoForm.IsNondegenerate.isContactForm_mpullback_of_interior_eq
     [IsManifold I (⊤ : ℕ∞) M] [IsManifold J 2 S] {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
     {α : SmoothForm I M ℝ 1} (hι : ContMDiff J I (⊤ : ℕ∞) ι)
@@ -267,10 +288,10 @@ theorem SmoothTwoForm.IsNondegenerate.isContactForm_mpullback_of_interior_eq
   exact (SmoothTwoForm.isNondegenerate_iff_separatingLeft.1 hσ) _ v fun w ↦ by
     simpa [SmoothBundleForm.eval₂_apply] using hv w
 
-/-- **Hypersurfaces of contact type carry contact forms.** If a smooth map `ι : S → M` with
+/-- *Hypersurfaces of contact type carry contact forms.* If a smooth map $`\iota : S \to M` with
 injective differentials, from a manifold of one dimension less, is of contact type for a
-nondegenerate two-form `σ`, with primitive `α`, then the pullback `ι^* α` is a contact form on
-`S`. -/
+nondegenerate two-form {lean}`σ`, with primitive {lean}`α`, then the pullback $`\iota^* \alpha` is a
+contact form on {lean}`S`. -/
 theorem IsContactType.isContactForm_mpullback [IsManifold I (⊤ : ℕ∞) M] [IsManifold J 2 S]
     {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
     {α : SmoothForm I M ℝ 1} (h : IsContactType J σ.val α.val ι) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
@@ -282,13 +303,16 @@ theorem IsContactType.isContactForm_mpullback [IsManifold I (⊤ : ℕ∞) M] [I
     (isTransverseAlong_iff.1 hZι) fun s v ↦ ?_
   simpa only [RoughForm.interior_apply] using congrArg (fun a ↦ a ![v]) (hZα _ (hs s))
 
-/-- **The boundary contact form in the convention `σ = -dθ`.** Let `σ` be a nondegenerate two-form
-with `σ = -dθ`, let `Z` be a smooth vector field with `ι_Z σ = -θ`, and let `ι : S → M` be a smooth
-immersion, transverse to `Z`, of a manifold of one dimension less. Then the boundary form
-`α = ι^* (-θ)`, which is `ι^* θ_D` for the primitive `θ_D = -θ` of the convention `σ = dθ_D`, is a
-contact form. The restriction `ι^* θ = -α` is then a contact form too, by
-`TauCeti.SmoothForm.isContactForm_neg_iff`, with Reeb field `-R_α`, by
-`TauCeti.SmoothForm.IsContactForm.reebVectorField_neg`. -/
+/-- *The boundary contact form in the convention $`\sigma = -d\theta`.* Let {lean}`σ` be a
+nondegenerate two-form with $`\sigma = -d\theta`, let {lean}`Z` be a smooth vector field with
+$`\iota_Z \sigma = -\theta`, and let $`\iota : S \to M` be a smooth immersion, transverse to
+{lean}`Z`, of a manifold of one dimension less. Then the boundary form
+$`\alpha = \iota^* (-\theta)`, which is $`\iota^* \theta_D` for the primitive $`\theta_D = -\theta`
+of the convention $`\sigma = d\theta_D`, is a contact form. The restriction
+$`\iota^* \theta = -\alpha` is then a contact form too, by
+{name}`TauCeti.SmoothForm.isContactForm_neg_iff`, with Reeb field $`-R_{\alpha}`, by
+{name (scope := "TauCeti.Geometry.Contact.Reeb")}`TauCeti.SmoothForm.IsContactForm.reebVectorField_neg`.
+-/
 theorem isContactForm_mpullback_neg_of_mextDeriv_eq_neg [IsManifold I (⊤ : ℕ∞) M]
     [IsManifold J 2 S] {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate) {θ : SmoothForm I M ℝ 1}
     (hθ : mextDeriv θ.val = -σ.val) {Z : (x : M) → TangentSpace I x}

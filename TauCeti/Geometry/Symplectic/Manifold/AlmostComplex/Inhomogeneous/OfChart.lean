@@ -8,36 +8,40 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family.Chart
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inhomogeneous terms from coordinate expressions
 
-Let `q = (p, x) ∈ P × M` and write `U` and `V` for the sources of the charts of `P` at `p` and of
-`M` at `x`. A `Cⁿ` map `A : EP × E → (EP →L[ℝ] E)` on the target of the extended product chart at
-`q` defines a domain-dependent Hom section over `U × V`
-(`TauCeti.DomainDependentHomSection.ofChart`): at `r ∈ U × V` it is `A` evaluated at the chart
-value of `r`, conjugated by the tangent frames of the chart sources. If `A` is antilinear for the
-coordinate expressions of a `Cⁿ` almost complex structure `j` on `U` and of a domain-dependent
-structure `J` over `U × V`, read at the centre of the chart sources, this section is an
-inhomogeneous term for `j` and `J` (`TauCeti.InhomogeneousTerm.ofChart`).
+Let $`q = (p, x) \in P \times M` and write $`U` and $`V` for the sources of the charts of $`P` at
+$`p` and of $`M` at $`x`. A $`C^n` map $`A` from $`EP \times E` to the continuous
+$`\mathbb{R}`-linear maps from $`EP` to $`E` on the target of the extended product chart at $`q`
+defines a domain-dependent Hom section over $`U \times V`
+({forward}`TauCeti.DomainDependentHomSection.ofChart`): at $`r \in U \times V` it is $`A` evaluated
+at the chart value of $`r`, conjugated by the tangent frames of the chart sources. If $`A` is
+antilinear for the coordinate expressions of a $`C^n` almost complex structure $`j` on $`U` and of a
+domain-dependent structure $`J` over $`U \times V`, read at the centre of the chart sources, this
+section is an inhomogeneous term for $`j` and $`J` ({forward}`TauCeti.InhomogeneousTerm.ofChart`).
 
 This is the converse of reading an inhomogeneous term in charts, and the analogue for inhomogeneous
-terms of `TauCeti.ContMDiffAlmostComplexStructureFamily.ofChart`: a coordinate map on a chart
+terms of {name}`TauCeti.ContMDiffAlmostComplexStructureFamily.ofChart`: a coordinate map on a chart
 domain of the product defines a term there.
 
 ## Main declarations
 
-* `TauCeti.DomainDependentHomSection.ofChart`: the Hom section defined by a coordinate map.
-* `TauCeti.DomainDependentHomSection.inCoordinates_ofChart_tangentHom`: read in the tangent
+* {forward}`TauCeti.DomainDependentHomSection.ofChart`: the Hom section defined by a coordinate map.
+* {forward}`TauCeti.DomainDependentHomSection.inCoordinates_ofChart_tangentHom`: read in the tangent
   coordinates at the centre of the chart sources, the section is the coordinate map.
-* `TauCeti.DomainDependentHomSection.ofChart_mem_inhomogeneousTerms`: an antilinear coordinate map
-  defines an antilinear Hom section.
-* `TauCeti.InhomogeneousTerm.ofChart`: the inhomogeneous term defined by an antilinear coordinate
-  map.
+* {forward}`TauCeti.DomainDependentHomSection.ofChart_mem_inhomogeneousTerms`: an antilinear
+  coordinate map defines an antilinear Hom section.
+* {forward}`TauCeti.InhomogeneousTerm.ofChart`: the inhomogeneous term defined by an antilinear
+  coordinate map.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (inhomogeneous Cauchy--Riemann equations).
 -/
 
@@ -58,8 +62,8 @@ variable {E H M EP HP P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace DomainDependentHomSection
 
-/-- The field underlying the Hom section defined by a coordinate map: at `r`, the coordinate map
-at the chart value of `r`, conjugated by the tangent frames of the chart sources. -/
+/-- The field underlying the Hom section defined by a coordinate map: at {lean}`r`, the coordinate
+map at the chart value of {lean}`r`, conjugated by the tangent frames of the chart sources. -/
 private def ofChartField (q : P × M) (A : EP × E → EP →L[ℝ] E)
     (r : chartSource (H := HP) q.1 × chartSource (H := H) q.2) :
     TangentSpace IP r.1 →L[ℝ] TangentSpace I r.2 :=
@@ -67,7 +71,7 @@ private def ofChartField (q : P × M) (A : EP × E → EP →L[ℝ] E)
     ((A (extChartAt (IP.prod I) q ((r.1 : P), (r.2 : M)))).comp
       ((chartFrame (I := IP) q.1).continuousLinearMapAt ℝ r.1))
 
-/-- A coordinate map which is `Cⁿ` on the extended product chart target defines a jointly `Cⁿ`
+/-- A coordinate map which is $`C^n` on the extended product chart target defines a jointly $`C^n`
 Hom section over the product of the chart sources. -/
 private theorem contMDiff_ofChartField (q : P × M) (A : EP × E → EP →L[ℝ] E)
     (hA : ContDiffOn ℝ n A (extChartAt (IP.prod I) q).target) :
@@ -122,9 +126,9 @@ private theorem contMDiff_ofChartField (q : P × M) (A : EP × E → EP →L[ℝ
   exact congrArg (A _) (Trivialization.continuousLinearMapAt_apply_of_mem ℝ _ (hmP w.proj.1)
     (w.snd : TangentSpace IP w.proj.1))
 
-/-- The Hom section over the product of the chart sources at `q` defined by a coordinate map `A`
-which is `Cⁿ` on the extended product chart target: at `r` it is `A` at the chart value of `r`,
-conjugated by the tangent frames of the chart sources. -/
+/-- The Hom section over the product of the chart sources at {lean}`q` defined by a coordinate map
+{lean}`A` which is $`C^n` on the extended product chart target: at $`r` it is {lean}`A` at the chart
+value of $`r`, conjugated by the tangent frames of the chart sources. -/
 def ofChart (q : P × M) (A : EP × E → EP →L[ℝ] E)
     (hA : ContDiffOn ℝ n A (extChartAt (IP.prod I) q).target) :
     DomainDependentHomSection I (chartSource (H := H) q.2) IP (chartSource (H := HP) q.1) n :=
@@ -143,8 +147,8 @@ theorem ofChart_tangentHom (q : P × M) (A : EP × E → EP →L[ℝ] E)
   rw [tangentHom_apply]
   rfl
 
-/-- **Reading back the coordinate map.** In the tangent coordinates at the centre of the chart
-sources, the section defined by a coordinate map `A` is `A` at the chart value. -/
+/-- *Reading back the coordinate map.* In the tangent coordinates at the centre of the chart
+sources, the section defined by a coordinate map {lean}`A` is {lean}`A` at the chart value. -/
 theorem inCoordinates_ofChart_tangentHom (q : P × M) (A : EP × E → EP →L[ℝ] E)
     (hA : ContDiffOn ℝ n A (extChartAt (IP.prod I) q).target)
     (r : chartSource (H := HP) q.1 × chartSource (H := H) q.2) :
@@ -179,9 +183,9 @@ variable (q : P × M) (j : ContMDiffAlmostComplexStructure IP n (chartSource (H 
         (A (extChartAt (IP.prod I) q ((r.1 : P), (r.2 : M))) v))
 
 include hAj in
-/-- A coordinate map which is `Cⁿ` on the extended product chart target at `q` and antilinear for
-the coordinate expressions of `j` and `J` at the centre of the chart sources defines a Hom section
-which is antilinear for `j` and `J` at every point. -/
+/-- A coordinate map which is $`C^n` on the extended product chart target at {lean}`q` and
+antilinear for the coordinate expressions of {lean}`j` and {lean}`J` at the centre of the chart
+sources defines a Hom section which is antilinear for {lean}`j` and {lean}`J` at every point. -/
 theorem _root_.TauCeti.DomainDependentHomSection.ofChart_mem_inhomogeneousTerms :
     DomainDependentHomSection.ofChart q A hA ∈ inhomogeneousTerms j J := by
   refine (mem_inhomogeneousTerms_iff_tangentHom _ _ _).2 fun r v ↦ ?_
@@ -199,11 +203,12 @@ theorem _root_.TauCeti.DomainDependentHomSection.ofChart_mem_inhomogeneousTerms 
   rw [DomainDependentHomSection.ofChart_tangentHom]
   exact h'
 
-/-- **Inhomogeneous terms from coordinate expressions.** Let `j` be a `Cⁿ` almost complex
-structure on the chart source `U` at `q.1` and `J` a domain-dependent structure over `U × V`, with
-`V` the chart source at `q.2`. A coordinate map `A`, `Cⁿ` on the extended product chart target at
-`q` and antilinear for the coordinate expressions of `j` and `J` at the centre of the chart
-sources, defines an inhomogeneous term for `j` and `J` over `U × V`. -/
+/-- *Inhomogeneous terms from coordinate expressions.* Let {lean}`j` be a $`C^n` almost complex
+structure on the chart source $`U` at {lean}`q.1` and {lean}`J` a domain-dependent structure over
+$`U \times V`, with $`V` the chart source at {lean}`q.2`. A coordinate map {lean}`A`, $`C^n` on the
+extended product chart target at {lean}`q` and antilinear for the coordinate expressions of
+{lean}`j` and {lean}`J` at the centre of the chart sources, defines an inhomogeneous term for
+{lean}`j` and {lean}`J` over $`U \times V`. -/
 def ofChart : InhomogeneousTerm j J :=
   ⟨DomainDependentHomSection.ofChart q A hA,
     DomainDependentHomSection.ofChart_mem_inhomogeneousTerms q j J A hA hAj⟩
@@ -213,7 +218,7 @@ theorem ofChart_val : (ofChart q j J A hA hAj).val = DomainDependentHomSection.o
   (rfl)
 
 /-- In the tangent coordinates at the centre of the chart sources, the term defined by a
-coordinate map `A` is `A` at the chart value. -/
+coordinate map {lean}`A` is {lean}`A` at the chart value. -/
 theorem inCoordinates_ofChart_val_tangentHom
     (r : chartSource (H := HP) q.1 × chartSource (H := H) q.2) :
     ContinuousLinearMap.inCoordinates EP (TangentSpace IP) E (TangentSpace I)

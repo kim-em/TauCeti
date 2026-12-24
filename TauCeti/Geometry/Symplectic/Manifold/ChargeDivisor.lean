@@ -11,109 +11,121 @@ public import TauCeti.RingTheory.Polynomial.PrescribedPowerSums
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The charge divisor of a disc and its continuity along a family of discs
 
-Let `I` be a positive cohomology assignment to a closed set `Z` in an almost complex manifold
-`(Y, J)` (`TauCeti.PositiveCohomologyAssignment`), and let `σ : 𝔻 → Y` be a disc meeting `Z` in a
-finite set. Weighting each point `z` of `σ⁻¹(Z)` by its local charge `I_z(σ)` gives the
-**charge divisor** `∑_z I_z(σ) [z]` of `σ`. This file records it in two forms:
+Let $`I` be a positive cohomology assignment to a closed set $`Z` in an almost complex manifold
+$`(Y, J)` ({name}`TauCeti.PositiveCohomologyAssignment`), and let $`\sigma : \mathbb{D} \to Y` be a
+disc meeting $`Z` in a finite set. Weighting each point $`z` of $`\sigma^{-1}(Z)` by its local
+charge $`I_z(\sigma)` gives the *charge divisor* $`\sum_z I_z(\sigma) [z]` of $`\sigma`. This file
+records it in two forms:
 
-* the **charge-weighted sum** `∑_z I_z(σ) g(z)` of a function `g` on the disc
-  (`TauCeti.PositiveCohomologyAssignment.chargeSum`), the pairing of the divisor with `g`;
-* the **charge multiset** containing each `z` with multiplicity `I_z(σ)`
-  (`TauCeti.PositiveCohomologyAssignment.chargeMultiset`). When the local charges are
-  nonnegative, as for a `J`-holomorphic disc
-  (`TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_finite`), its cardinality is the
-  integer `I(σ)` and summing a function over it gives the charge-weighted sum.
+* the *charge-weighted sum* $`\sum_z I_z(\sigma) g(z)` of a function $`g` on the disc
+  ({forward}`TauCeti.PositiveCohomologyAssignment.chargeSum`), the pairing of the divisor with $`g`;
+* the *charge multiset* containing each $`z` with multiplicity $`I_z(\sigma)`
+  ({forward}`TauCeti.PositiveCohomologyAssignment.chargeMultiset`). When the local charges are
+  nonnegative, as for a $`J`-holomorphic disc
+  ({name}`TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_finite`), its cardinality is
+  the integer $`I(\sigma)` and summing a function over it gives the charge-weighted sum.
 
 In Taubes's reconstruction of a pseudoholomorphic curve from a positive cohomology assignment, a
-neighbourhood of a point of `Z` is foliated by `J`-holomorphic discs `σ_w`, and the curve is read
-off the charge divisors of the leaves. The main result is that these divisors move continuously
-with the leaf. Let `u : P × 𝔻 → Y` be a continuous family of discs whose leaves `σ_w = u (w, ·)`
-meet `Z` only inside a fixed compact set for `w` near `w₀`, with `σ_{w₀}⁻¹(Z)` finite. Along a
-filter `l ≤ 𝓝 w₀` on which the leaves meet `Z` in finite sets with nonnegative local charges,
+neighbourhood of a point of $`Z` is foliated by $`J`-holomorphic discs $`\sigma_w`, and the curve is
+read off the charge divisors of the leaves. The main result is that these divisors move continuously
+with the leaf. Let $`u : P \times \mathbb{D} \to Y` be a continuous family of discs whose leaves
+$`\sigma_w = u (w, \cdot)` meet $`Z` only inside a fixed compact set for $`w` near $`w_0`, with
+$`\sigma_{w_0}^{-1}(Z)` finite. Along a filter $`l \le \mathcal{N} w_0` on which the leaves meet
+$`Z` in finite sets with nonnegative local charges,
 
-`∑_z I_z(σ_w) g(z) → ∑_z I_z(σ_{w₀}) g(z)`
+$`\sum_z I_z(\sigma_w) g(z) \to \sum_z I_z(\sigma_{w_0}) g(z)`
 
-for every function `g` continuous at the points of `σ_{w₀}⁻¹(Z)`
-(`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`). This is the quantitative form of the
-conservation of local charges
-(`TauCeti.PositiveCohomologyAssignment.eventually_sum_localCharge_eq`): near each point `z₀` of
-`σ_{w₀}⁻¹(Z)` the local charges of a nearby leaf add up to `I_{z₀}(σ_{w₀})`, and since they are
-nonnegative their total stays bounded. For `J`-holomorphic leaves, `l` can be the restriction of
-`𝓝 w₀` to the parameters whose leaves meet `Z` finitely, the nonnegativity then coming from
-`TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_finite`. When `P` is a
-finite-dimensional real normed space with an additive Haar measure and `u⁻¹(Z)` has locally
-finite `μH[dim P]`, almost every leaf with compact `σ_w⁻¹(Z)` meets `Z` in a finite set
-(`TauCeti.PositiveCohomologyAssignment.ae_charge_eq_sum_localCharge`); this holds for instance
-when `u` is a local diffeomorphism and `Z` has locally finite `μH[dim P]`.
+for every function $`g` continuous at the points of $`\sigma_{w_0}^{-1}(Z)`
+({forward}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`). This is the quantitative form
+of the conservation of local charges
+({name}`TauCeti.PositiveCohomologyAssignment.eventually_sum_localCharge_eq`): near each point $`z_0`
+of $`\sigma_{w_0}^{-1}(Z)` the local charges of a nearby leaf add up to $`I_{z_0}(\sigma_{w_0})`,
+and since they are nonnegative their total stays bounded. For $`J`-holomorphic leaves, $`l` can be
+the restriction of $`\mathcal{N} w_0` to the parameters whose leaves meet $`Z` finitely, the
+nonnegativity then coming from
+{name}`TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_finite`. When $`P` is a
+finite-dimensional real normed space with an additive Haar measure and $`u^{-1}(Z)` has locally
+finite $`\mu H[\dim P]`, almost every leaf with compact $`\sigma_w^{-1}(Z)` meets $`Z` in a finite
+set
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.LeafCharge")}`TauCeti.PositiveCohomologyAssignment.ae_charge_eq_sum_localCharge`);
+this holds for instance when $`u` is a local diffeomorphism and $`Z` has locally finite
+$`\mu H[\dim P]`.
 
-Taking `g(z) = zᵏ`, the power sums of the charge multisets converge, and by Newton's identities so
+Taking $`g(z) = z^k`, the power sums of the charge multisets converge, and by Newton's identities so
 do their elementary symmetric functions
-(`TauCeti.PositiveCohomologyAssignment.tendsto_esymm_chargeMultiset`).
+({forward}`TauCeti.PositiveCohomologyAssignment.tendsto_esymm_chargeMultiset`).
 
-**The charge polynomial.** Up to sign, these are the coefficients of the **charge polynomial**
-`P_σ = ∏_z (X - z)^{I_z(σ)}` (`TauCeti.PositiveCohomologyAssignment.chargePolynomial`), the monic
-polynomial whose roots, read in the coordinate of `ℂ`, are the points of the charge multiset. When
-`σ⁻¹(Z)` is finite, these are the points of positive local charge of `σ`, each with its local
-charge as multiplicity
-(`TauCeti.PositiveCohomologyAssignment.rootMultiplicity_chargePolynomial`). For a `J`-holomorphic
-disc meeting `Z` in a finite set every local charge there is positive, and the roots of `P_σ` in
-the disc are exactly the points where `σ` meets `Z`
-(`TauCeti.PositiveCohomologyAssignment.isRoot_chargePolynomial_iff_of_localCharge_pos`). Along a
-family of discs as above, the degree of `P_{σ_w}` is the integer of the leaf, hence locally
-constant (`TauCeti.PositiveCohomologyAssignment.eventually_natDegree_chargePolynomial_eq`), and its
-coefficients converge (`TauCeti.PositiveCohomologyAssignment.tendsto_coeff_chargePolynomial`), so
-by the continuity of roots the charge multisets converge, with multiplicity
-(`TauCeti.PositiveCohomologyAssignment.eventually_rel_chargeMultiset`). Consequently, for a set `S`
-of parameters over which the leaves meet `Z` in finite sets with positive local charges, the
-coefficients of the charge polynomials are continuous on `S`
-(`TauCeti.PositiveCohomologyAssignment.continuousOn_coeff_chargePolynomial`), and the points
-`(w, z)` with `w ∈ S` and `u (w, z) ∈ Z` form the root graph over `S` of the family `w ↦ P_{σ_w}`
-(`TauCeti.PositiveCohomologyAssignment.rootGraph_chargePolynomial_eq_image`): in the leaf
-coordinate, the leaves over `S` meet `Z` in the roots of monic polynomials of locally constant
+*The charge polynomial.* Up to sign, these are the coefficients of the *charge polynomial*
+$`P_{\sigma} = \prod_z (X - z)^{I_z(\sigma)}`
+({forward}`TauCeti.PositiveCohomologyAssignment.chargePolynomial`), the monic polynomial whose
+roots, read in the coordinate of $`\mathbb{C}`, are the points of the charge multiset. When
+$`\sigma^{-1}(Z)` is finite, these are the points of positive local charge of $`\sigma`, each with
+its local charge as multiplicity
+({forward}`TauCeti.PositiveCohomologyAssignment.rootMultiplicity_chargePolynomial`). For a
+$`J`-holomorphic disc meeting $`Z` in a finite set every local charge there is positive, and the
+roots of $`P_{\sigma}` in the disc are exactly the points where $`\sigma` meets $`Z`
+({forward}`TauCeti.PositiveCohomologyAssignment.isRoot_chargePolynomial_iff_of_localCharge_pos`).
+Along a family of discs as above, the degree of $`P_{\sigma_w}` is the integer of the leaf, hence
+locally constant
+({forward}`TauCeti.PositiveCohomologyAssignment.eventually_natDegree_chargePolynomial_eq`), and its
+coefficients converge
+({forward}`TauCeti.PositiveCohomologyAssignment.tendsto_coeff_chargePolynomial`), so by the
+continuity of roots the charge multisets converge, with multiplicity
+({forward}`TauCeti.PositiveCohomologyAssignment.eventually_rel_chargeMultiset`). Consequently, for a
+set $`S` of parameters over which the leaves meet $`Z` in finite sets with positive local charges,
+the coefficients of the charge polynomials are continuous on $`S`
+({forward}`TauCeti.PositiveCohomologyAssignment.continuousOn_coeff_chargePolynomial`), and the
+points $`(w, z)` with $`w \in S` and $`u (w, z) \in Z` form the root graph over $`S` of the family
+$`w \mapsto P_{\sigma_w}`
+({forward}`TauCeti.PositiveCohomologyAssignment.rootGraph_chargePolynomial_eq_image`): in the leaf
+coordinate, the leaves over $`S` meet $`Z` in the roots of monic polynomials of locally constant
 degree with continuous coefficients.
 
 ## Main definitions
 
-* `TauCeti.PositiveCohomologyAssignment.chargeSum A σ g`: the charge-weighted sum
-  `∑_z I_z(σ) g(z)`.
-* `TauCeti.PositiveCohomologyAssignment.chargeMultiset A σ`: the multiset of the points of
-  `σ⁻¹(Z)`, each counted with its local charge.
-* `TauCeti.PositiveCohomologyAssignment.chargePolynomial A σ`: the monic polynomial
-  `∏_z (X - z)^{I_z(σ)}` whose roots are the points of the charge multiset.
+* {forward_lean}`TauCeti.PositiveCohomologyAssignment.chargeSum A σ g`: the charge-weighted sum
+  $`\sum_z I_z(\sigma) g(z)`.
+* {forward_lean}`TauCeti.PositiveCohomologyAssignment.chargeMultiset A σ`: the multiset of
+  the points of $`\sigma^{-1}(Z)`, each counted with its local charge.
+* {forward_lean}`TauCeti.PositiveCohomologyAssignment.chargePolynomial A σ`: the monic polynomial
+  $`\prod_z (X - z)^{I_z(\sigma)}` whose roots are the points of the charge multiset.
 
 ## Main results
 
-* `TauCeti.PositiveCohomologyAssignment.chargeSum_eq_sum`: the charge-weighted sum as a finite
-  sum.
-* `TauCeti.PositiveCohomologyAssignment.chargeSum_const`: for a constant function it is the
+* {forward}`TauCeti.PositiveCohomologyAssignment.chargeSum_eq_sum`: the charge-weighted sum as a
+  finite sum.
+* {forward}`TauCeti.PositiveCohomologyAssignment.chargeSum_const`: for a constant function it is the
   integer of the disc times the constant.
-* `TauCeti.PositiveCohomologyAssignment.count_chargeMultiset`,
-  `TauCeti.PositiveCohomologyAssignment.card_chargeMultiset`,
-  `TauCeti.PositiveCohomologyAssignment.sum_map_chargeMultiset`: multiplicities, cardinality and
-  sums over the charge multiset.
-* `TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`: continuity of the charge-weighted sums
-  along a family of discs.
-* `TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_eventually`: nonnegative charges on
-  the nearby leaves force nonnegative charges on the limit leaf.
-* `TauCeti.PositiveCohomologyAssignment.tendsto_esymm_chargeMultiset`: continuity of the
+* {forward}`TauCeti.PositiveCohomologyAssignment.count_chargeMultiset`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.card_chargeMultiset`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.sum_map_chargeMultiset`: multiplicities,
+  cardinality and sums over the charge multiset.
+* {forward}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`: continuity of the
+  charge-weighted sums along a family of discs.
+* {forward}`TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_eventually`: nonnegative
+  charges on the nearby leaves force nonnegative charges on the limit leaf.
+* {forward}`TauCeti.PositiveCohomologyAssignment.tendsto_esymm_chargeMultiset`: continuity of the
   elementary symmetric functions of the charge multisets.
-* `TauCeti.PositiveCohomologyAssignment.roots_chargePolynomial`,
-  `TauCeti.PositiveCohomologyAssignment.coeff_chargePolynomial`,
-  `TauCeti.PositiveCohomologyAssignment.isRoot_chargePolynomial_iff_of_localCharge_pos`: the roots
-  and coefficients of the charge polynomial.
-* `TauCeti.PositiveCohomologyAssignment.tendsto_coeff_chargePolynomial`,
-  `TauCeti.PositiveCohomologyAssignment.eventually_rel_chargeMultiset`: continuity of the charge
-  polynomials and of the charge multisets along a family of discs.
-* `TauCeti.PositiveCohomologyAssignment.rootGraph_chargePolynomial_eq_image`: the leaves meet `Z`
-  in the root graph of their charge polynomials.
+* {forward}`TauCeti.PositiveCohomologyAssignment.roots_chargePolynomial`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.coeff_chargePolynomial`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.isRoot_chargePolynomial_iff_of_localCharge_pos`:
+  the roots and coefficients of the charge polynomial.
+* {forward}`TauCeti.PositiveCohomologyAssignment.tendsto_coeff_chargePolynomial`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.eventually_rel_chargeMultiset`: continuity of the
+  charge polynomials and of the charge multisets along a family of discs.
+* {forward}`TauCeti.PositiveCohomologyAssignment.rootGraph_chargePolynomial_eq_image`: the leaves
+  meet $`Z` in the root graph of their charge polynomials.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
 -/
 
@@ -138,41 +150,41 @@ section ChargeSum
 
 variable {F : Type*} [AddCommGroup F]
 
-/-- The **charge-weighted sum** `∑_z I_z(σ) g(z)` of a function `g` on the disc, over the points
-`z` of `σ⁻¹(Z)` weighted by the local charges of `σ`: the pairing of `g` with the charge divisor of
-`σ`. It is a finite sum when `σ⁻¹(Z)` is finite
-(`TauCeti.PositiveCohomologyAssignment.chargeSum_eq_sum`), and `0` by convention when the sum has
-infinitely many nonzero terms. -/
+/-- The *charge-weighted sum* $`\sum_z I_z(\sigma) g(z)` of a function {lean}`g` on the disc, over
+the points $`z` of $`\sigma^{-1}(Z)` weighted by the local charges of {lean}`σ`: the pairing of
+{lean}`g` with the charge divisor of {lean}`σ`. It is a finite sum when $`\sigma^{-1}(Z)` is finite
+({forward}`TauCeti.PositiveCohomologyAssignment.chargeSum_eq_sum`), and $`0` by convention when the
+sum has infinitely many nonzero terms. -/
 def chargeSum (σ : C(𝔻, Y)) (g : 𝔻 → F) : F :=
   ∑ᶠ z, A.localCharge σ z • g z
 
-/-- The charge-weighted sum unfolds to the `finsum` of the local charges times the values of `g`,
-whether or not `σ⁻¹(Z)` is finite. -/
+/-- The charge-weighted sum unfolds to the {name}`finsum` of the local charges times the values of
+{lean}`g`, whether or not $`\sigma^{-1}(Z)` is finite. -/
 theorem chargeSum_def (σ : C(𝔻, Y)) (g : 𝔻 → F) :
     A.chargeSum σ g = ∑ᶠ z, A.localCharge σ z • g z :=
   (rfl)
 
-/-- If `σ⁻¹(Z)` is the finite set `s`, the charge-weighted sum is the sum over `s` of the local
-charges times the values of `g`. -/
+/-- If $`\sigma^{-1}(Z)` is the finite set {lean}`s`, the charge-weighted sum is the sum over
+{lean}`s` of the local charges times the values of {lean}`g`. -/
 theorem chargeSum_eq_sum {σ : C(𝔻, Y)} (s : Finset 𝔻) (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (g : 𝔻 → F) :
     A.chargeSum σ g = ∑ z ∈ s, A.localCharge σ z • g z :=
   finsum_eq_sum_of_support_subset _ fun z hz ↦ by_contra fun hzs ↦
     hz (by simp [A.localCharge_eq_zero_of_notMem s hs hzs])
 
 /-- For a constant function the charge-weighted sum is the integer of the disc times the constant,
-when `σ⁻¹(Z)` is finite. -/
+when $`\sigma^{-1}(Z)` is finite. -/
 theorem chargeSum_const {σ : C(𝔻, Y)} (h : IsCompact (σ ⁻¹' Z)) (s : Finset 𝔻)
     (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (c : F) :
     A.chargeSum σ (fun _ ↦ c) = A.charge σ h • c := by
   rw [A.chargeSum_eq_sum s hs, ← Finset.sum_smul, A.charge_eq_sum_localCharge h s hs]
 
-/-- The charge-weighted sum is additive in the function, when `σ⁻¹(Z)` is finite. -/
+/-- The charge-weighted sum is additive in the function, when $`\sigma^{-1}(Z)` is finite. -/
 theorem chargeSum_add {σ : C(𝔻, Y)} (s : Finset 𝔻) (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (f g : 𝔻 → F) :
     A.chargeSum σ (f + g) = A.chargeSum σ f + A.chargeSum σ g := by
   simp only [A.chargeSum_eq_sum s hs, Pi.add_apply, smul_add, Finset.sum_add_distrib]
 
-/-- The charge-weighted sum commutes with scalar multiplication of the function, when `σ⁻¹(Z)` is
-finite. -/
+/-- The charge-weighted sum commutes with scalar multiplication of the function, when
+$`\sigma^{-1}(Z)` is finite. -/
 theorem chargeSum_smul {R : Type*} [Semiring R] [Module R F] {σ : C(𝔻, Y)} (s : Finset 𝔻)
     (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (c : R) (g : 𝔻 → F) :
     A.chargeSum σ (c • g) = c • A.chargeSum σ g := by
@@ -184,30 +196,31 @@ end ChargeSum
 
 section ChargeMultiset
 
-/-- The **charge multiset** of a disc `σ`: the multiset of the points `z` of `σ⁻¹(Z)`, each with
-multiplicity its local charge `I_z(σ)`, negative charges counting as zero. It is meaningful when
-`σ⁻¹(Z)` is finite (`TauCeti.PositiveCohomologyAssignment.count_chargeMultiset`) and the local
-charges are nonnegative, as for a `J`-holomorphic disc
-(`TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_finite`); its cardinality is then the
-integer of `σ` (`TauCeti.PositiveCohomologyAssignment.card_chargeMultiset`). -/
+/-- The *charge multiset* of a disc {lean}`σ`: the multiset of the points $`z` of $`\sigma^{-1}(Z)`,
+each with multiplicity its local charge $`I_z(\sigma)`, negative charges counting as zero. It is
+meaningful when $`\sigma^{-1}(Z)` is finite
+({forward}`TauCeti.PositiveCohomologyAssignment.count_chargeMultiset`) and the local charges are
+nonnegative, as for a {lean}`J`-holomorphic disc
+({name}`TauCeti.PositiveCohomologyAssignment.localCharge_nonneg_of_finite`); its cardinality is then
+the integer of {lean}`σ` ({forward}`TauCeti.PositiveCohomologyAssignment.card_chargeMultiset`). -/
 def chargeMultiset (σ : C(𝔻, Y)) : Multiset 𝔻 :=
   ∑ᶠ z, (A.localCharge σ z).toNat • {z}
 
-/-- The charge multiset unfolds to the `finsum` of the points with their local charges as
-multiplicities, whether or not `σ⁻¹(Z)` is finite. -/
+/-- The charge multiset unfolds to the {name}`finsum` of the points with their local charges as
+multiplicities, whether or not $`\sigma^{-1}(Z)` is finite. -/
 theorem chargeMultiset_def (σ : C(𝔻, Y)) :
     A.chargeMultiset σ = ∑ᶠ z, (A.localCharge σ z).toNat • {z} :=
   (rfl)
 
-/-- If `σ⁻¹(Z)` is the finite set `s`, the charge multiset is the sum over `s` of the points with
-their local charges as multiplicities. -/
+/-- If $`\sigma^{-1}(Z)` is the finite set {lean}`s`, the charge multiset is the sum over {lean}`s`
+of the points with their local charges as multiplicities. -/
 theorem chargeMultiset_eq_sum {σ : C(𝔻, Y)} (s : Finset 𝔻) (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) :
     A.chargeMultiset σ = ∑ z ∈ s, (A.localCharge σ z).toNat • {z} :=
   finsum_eq_sum_of_support_subset _ fun z hz ↦ by_contra fun hzs ↦
     hz (by simp [A.localCharge_eq_zero_of_notMem s hs hzs])
 
-/-- When `σ⁻¹(Z)` is finite, a point occurs in the charge multiset with multiplicity its local
-charge, negative charges counting as zero. -/
+/-- When $`\sigma^{-1}(Z)` is finite, a point occurs in the charge multiset with multiplicity its
+local charge, negative charges counting as zero. -/
 theorem count_chargeMultiset [DecidableEq 𝔻] {σ : C(𝔻, Y)} (s : Finset 𝔻)
     (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (z : 𝔻) :
     (A.chargeMultiset σ).count z = (A.localCharge σ z).toNat := by
@@ -218,15 +231,15 @@ theorem count_chargeMultiset [DecidableEq 𝔻] {σ : C(𝔻, Y)} (s : Finset �
   · rfl
   · rw [A.localCharge_eq_zero_of_notMem s hs hzs, Int.toNat_zero]
 
-/-- When `σ⁻¹(Z)` is finite, the charge multiset contains exactly the points of positive local
-charge. -/
+/-- When $`\sigma^{-1}(Z)` is finite, the charge multiset contains exactly the points of positive
+local charge. -/
 theorem mem_chargeMultiset {σ : C(𝔻, Y)} (s : Finset 𝔻) (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (z : 𝔻) :
     z ∈ A.chargeMultiset σ ↔ 0 < A.localCharge σ z := by
   classical
   rw [← Multiset.count_pos, A.count_chargeMultiset s hs, Int.lt_toNat, Nat.cast_zero]
 
-/-- When `σ⁻¹(Z)` is finite and the local charges are nonnegative, summing a function over the
-charge multiset gives the charge-weighted sum. -/
+/-- When $`\sigma^{-1}(Z)` is finite and the local charges are nonnegative, summing a function over
+the charge multiset gives the charge-weighted sum. -/
 theorem sum_map_chargeMultiset {F : Type*} [AddCommGroup F] {σ : C(𝔻, Y)} (s : Finset 𝔻)
     (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (hpos : ∀ z, σ z ∈ Z → 0 ≤ A.localCharge σ z) (g : 𝔻 → F) :
     ((A.chargeMultiset σ).map g).sum = A.chargeSum σ g := by
@@ -243,8 +256,8 @@ theorem sum_map_chargeMultiset {F : Type*} [AddCommGroup F] {σ : C(𝔻, Y)} (s
     rw [A.count_chargeMultiset s hs, Int.toNat_eq_zero.2 hz, zero_smul]
   · rw [A.count_chargeMultiset s hs, ← natCast_zsmul, Int.toNat_of_nonneg (hpos z ((hs z).2 hz))]
 
-/-- When `σ⁻¹(Z)` is finite and the local charges are nonnegative, the cardinality of the charge
-multiset is the integer of `σ`. -/
+/-- When $`\sigma^{-1}(Z)` is finite and the local charges are nonnegative, the cardinality of the
+charge multiset is the integer of {lean}`σ`. -/
 theorem card_chargeMultiset {σ : C(𝔻, Y)} (h : IsCompact (σ ⁻¹' Z)) (s : Finset 𝔻)
     (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (hpos : ∀ z, σ z ∈ Z → 0 ≤ A.localCharge σ z) :
     (Multiset.card (A.chargeMultiset σ) : ℤ) = A.charge σ h := by
@@ -261,16 +274,17 @@ section ChargePolynomial
 
 open _root_.Polynomial
 
-/-- The **charge polynomial** `∏_z (X - z)^{I_z(σ)}` of a disc `σ`: the monic polynomial whose
-roots, read in the coordinate of `ℂ`, are the points of the charge multiset of `σ`
-(`TauCeti.PositiveCohomologyAssignment.roots_chargePolynomial`). When `σ⁻¹(Z)` is finite, these are
-the points of positive local charge, each with its local charge as multiplicity
-(`TauCeti.PositiveCohomologyAssignment.isRoot_chargePolynomial_iff`,
-`TauCeti.PositiveCohomologyAssignment.rootMultiplicity_chargePolynomial`). -/
+/-- The *charge polynomial* $`\prod_z (X - z)^{I_z(\sigma)}` of a disc {lean}`σ`: the monic
+polynomial whose roots, read in the coordinate of $`\mathbb{C}`, are the points of the charge
+multiset of {lean}`σ` ({forward}`TauCeti.PositiveCohomologyAssignment.roots_chargePolynomial`). When
+$`\sigma^{-1}(Z)` is finite, these are the points of positive local charge, each with its local
+charge as multiplicity ({forward}`TauCeti.PositiveCohomologyAssignment.isRoot_chargePolynomial_iff`,
+{forward}`TauCeti.PositiveCohomologyAssignment.rootMultiplicity_chargePolynomial`). -/
 def chargePolynomial (σ : C(𝔻, Y)) : ℂ[X] :=
   (((A.chargeMultiset σ).map ((↑) : 𝔻 → ℂ)).map fun a ↦ X - C a).prod
 
-/-- The charge polynomial unfolds to the product of the factors `X - z` over the charge multiset. -/
+/-- The charge polynomial unfolds to the product of the factors $`X - z` over the charge multiset.
+-/
 theorem chargePolynomial_def (σ : C(𝔻, Y)) :
     A.chargePolynomial σ = (((A.chargeMultiset σ).map ((↑) : 𝔻 → ℂ)).map fun a ↦ X - C a).prod :=
   (rfl)
@@ -294,8 +308,8 @@ theorem eval_chargePolynomial (σ : C(𝔻, Y)) (a : ℂ) :
     (A.chargePolynomial σ).eval a = ((A.chargeMultiset σ).map fun z : 𝔻 ↦ a - z).prod := by
   rw [chargePolynomial_def, eval_multiset_prod_X_sub_C, Multiset.map_map, Function.comp_def]
 
-/-- **Vieta's formulas for the charge polynomial.** Its coefficient of `Xᵏ` is, up to sign, the
-`(n - k)`-th elementary symmetric function of the points of the charge multiset, `n` being the
+/-- *Vieta's formulas for the charge polynomial.* Its coefficient of $`X^k` is, up to sign, the
+$`(n - k)`-th elementary symmetric function of the points of the charge multiset, $`n` being the
 cardinality of that multiset. -/
 theorem coeff_chargePolynomial (σ : C(𝔻, Y)) {k : ℕ} (hk : k ≤ Multiset.card (A.chargeMultiset σ)) :
     (A.chargePolynomial σ).coeff k = (-1) ^ (Multiset.card (A.chargeMultiset σ) - k) *
@@ -303,7 +317,7 @@ theorem coeff_chargePolynomial (σ : C(𝔻, Y)) {k : ℕ} (hk : k ≤ Multiset.
   rw [chargePolynomial_def, Multiset.prod_X_sub_C_coeff _ (by rwa [Multiset.card_map]),
     Multiset.card_map]
 
-/-- When `σ⁻¹(Z)` is finite, a point of the disc is a root of the charge polynomial with
+/-- When $`\sigma^{-1}(Z)` is finite, a point of the disc is a root of the charge polynomial with
 multiplicity its local charge, negative charges counting as zero. -/
 theorem rootMultiplicity_chargePolynomial {σ : C(𝔻, Y)} (s : Finset 𝔻)
     (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (z : 𝔻) :
@@ -312,16 +326,16 @@ theorem rootMultiplicity_chargePolynomial {σ : C(𝔻, Y)} (s : Finset 𝔻)
   rw [← count_roots, roots_chargePolynomial,
     Multiset.count_map_eq_count' _ _ coe_injective, A.count_chargeMultiset s hs]
 
-/-- When `σ⁻¹(Z)` is finite, the roots of the charge polynomial are the points of the disc of
-positive local charge. -/
+/-- When $`\sigma^{-1}(Z)` is finite, the roots of the charge polynomial are the points of the disc
+of positive local charge. -/
 theorem isRoot_chargePolynomial_iff {σ : C(𝔻, Y)} (s : Finset 𝔻) (hs : ∀ z, σ z ∈ Z ↔ z ∈ s)
     {a : ℂ} : (A.chargePolynomial σ).IsRoot a ↔ ∃ z : 𝔻, (z : ℂ) = a ∧ 0 < A.localCharge σ z := by
   rw [← mem_roots (A.monic_chargePolynomial σ).ne_zero, roots_chargePolynomial, Multiset.mem_map]
   simp only [A.mem_chargeMultiset s hs, and_comm]
 
-/-- When `σ⁻¹(Z)` is finite and the local charges are positive at its points, as for a
-`J`-holomorphic disc (`TauCeti.PositiveCohomologyAssignment.localCharge_pos_of_finite`), the roots
-of the charge polynomial are the points of the disc where `σ` meets `Z`. -/
+/-- When $`\sigma^{-1}(Z)` is finite and the local charges are positive at its points, as for a
+{lean}`J`-holomorphic disc ({name}`TauCeti.PositiveCohomologyAssignment.localCharge_pos_of_finite`),
+the roots of the charge polynomial are the points of the disc where {lean}`σ` meets {lean}`Z`. -/
 theorem isRoot_chargePolynomial_iff_of_localCharge_pos {σ : C(𝔻, Y)} (s : Finset 𝔻)
     (hs : ∀ z, σ z ∈ Z ↔ z ∈ s) (hpos : ∀ z, σ z ∈ Z → 0 < A.localCharge σ z) {a : ℂ} :
     (A.chargePolynomial σ).IsRoot a ↔ ∃ z : 𝔻, (z : ℂ) = a ∧ σ z ∈ Z := by
@@ -338,8 +352,8 @@ section Family
 
 variable {P : Type*} [TopologicalSpace P] (u : C(P × 𝔻, Y))
 
-/-- A double sum of nonnegative integer multiples of differences `g z - g z₀` of norm at most `δ`
-has norm at most `δ` times the sum of the multiplicities. -/
+/-- A double sum of nonnegative integer multiples of differences $`g z - g z_0` of norm at most
+{lean}`δ` has norm at most {lean}`δ` times the sum of the multiplicities. -/
 private theorem norm_sum_sum_zsmul_sub_le {F : Type*} [SeminormedAddCommGroup F]
     (s₀ : Finset 𝔻) (t : 𝔻 → Finset 𝔻) (c : 𝔻 → ℤ) (g : 𝔻 → F) {δ : ℝ}
     (hc : ∀ z₀ ∈ s₀, ∀ z ∈ t z₀, 0 ≤ c z) (hg : ∀ z₀ ∈ s₀, ∀ z ∈ t z₀, ‖g z - g z₀‖ ≤ δ) :
@@ -353,10 +367,10 @@ private theorem norm_sum_sum_zsmul_sub_le {F : Type*} [SeminormedAddCommGroup F]
   exact mul_le_mul_of_nonneg_left (hg z₀ hz₀ z hz) hcz
 
 open Classical in
-/-- The data of the convergence proof at `w₀`: if `σ_{w₀}⁻¹(Z)` is the finite set `s₀`, then for
-every family of radii `r z` isolating the points `z ∈ s₀` in disjoint round discs `B(z, r z)`,
-eventually the leaves meet `Z` only inside these discs, and on each of them their local charges add
-up to the local charge of `σ_{w₀}` at the centre. -/
+/-- The data of the convergence proof at {lean}`w₀`: if $`\sigma_{w_0}^{-1}(Z)` is the finite set
+{lean}`s₀`, then for every family of radii $`r(z)` isolating the points $`z \in s_0` in disjoint
+round discs $`B(z, r(z))`, eventually the leaves meet {lean}`Z` only inside these discs, and on each
+of them their local charges add up to the local charge of $`\sigma_{w_0}` at the centre. -/
 private theorem eventually_forall_mem_ball_and_sum_localCharge_eq [LocallyPathConnectedSpace P]
     (hZ : IsClosed Z) {K : Set 𝔻} (hK : IsCompact K) {w₀ : P}
     (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K) (s₀ : Finset 𝔻)
@@ -379,13 +393,14 @@ private theorem eventually_forall_mem_ball_and_sum_localCharge_eq [LocallyPathCo
   · exact A.eventually_sum_localCharge_eq u hZ hK hKZ (hc z₀) (hr z₀)
       (by linarith [hr z₀] : r z₀ < 2 * r z₀) fun w hw hwb ↦ hiso z₀ hz₀ w ((hs₀ w).1 hw) hwb
 
-/-- **Continuity of the charge-weighted sums along a family of discs.** Let `u` be a continuous
-family of discs over a locally path connected parameter space, and suppose that for `w` near `w₀`
-the leaf `σ_w = u (w, ·)` meets the closed set `Z` only inside a fixed compact set `K ⊆ 𝔻`, and
-that `σ_{w₀}` meets `Z` in a finite set. Let `l ≤ 𝓝 w₀` be a filter along which the leaves
-eventually meet `Z` in finite sets with nonnegative local charges. Then for every function `g`
-continuous at the points of `σ_{w₀}⁻¹(Z)`, the charge-weighted sums `∑_z I_z(σ_w) g(z)` tend to
-`∑_z I_z(σ_{w₀}) g(z)` along `l`. -/
+/-- *Continuity of the charge-weighted sums along a family of discs.* Let {lean}`u` be a continuous
+family of discs over a locally path connected parameter space, and suppose that for $`w` near
+{lean}`w₀` the leaf $`\sigma_w = u (w, \cdot)` meets the closed set {lean}`Z` only inside a fixed
+compact set $`K \subseteq \mathbb{D}`, and that $`\sigma_{w_0}` meets {lean}`Z` in a finite set. Let
+{lean}`l ≤ 𝓝 w₀` be a filter along which the leaves eventually meet {lean}`Z` in finite sets with
+nonnegative local charges. Then for every function {lean}`g` continuous at the points of
+$`\sigma_{w_0}^{-1}(Z)`, the charge-weighted sums $`\sum_z I_z(\sigma_w) g(z)` tend to
+$`\sum_z I_z(\sigma_{w_0}) g(z)` along {lean}`l`. -/
 theorem tendsto_chargeSum [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : Set 𝔻}
     (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K)
     (h₀ : (u.curry w₀ ⁻¹' Z).Finite) {l : Filter P} (hl : l ≤ 𝓝 w₀)
@@ -444,9 +459,9 @@ theorem tendsto_chargeSum [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : S
         rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]
         nlinarith
 
-/-- Under the hypotheses of `TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, if the leaves
-are eventually nonnegatively charged along a nontrivial filter `l ≤ 𝓝 w₀`, so is the leaf over
-`w₀`: its local charges are sums of local charges of nearby leaves. -/
+/-- Under the hypotheses of {name}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, if the
+leaves are eventually nonnegatively charged along a nontrivial filter {lean}`l ≤ 𝓝 w₀`, so is the
+leaf over {lean}`w₀`: its local charges are sums of local charges of nearby leaves. -/
 theorem localCharge_nonneg_of_eventually [LocallyPathConnectedSpace P] (hZ : IsClosed Z)
     {K : Set 𝔻} (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K)
     (h₀ : (u.curry w₀ ⁻¹' Z).Finite) {l : Filter P} [l.NeBot] (hl : l ≤ 𝓝 w₀)
@@ -464,11 +479,12 @@ theorem localCharge_nonneg_of_eventually [LocallyPathConnectedSpace P] (hZ : IsC
   · have h : IsCompact (u.curry w₀ ⁻¹' Z) := h₀.isCompact
     exact (A.localCharge_eq_zero h hz₀).ge
 
-/-- **Continuity of the charge multisets along a family of discs.** Under the hypotheses of
-`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, the elementary symmetric functions of the
-points of the charge multisets of the leaves, read in the coordinate of `ℂ`, tend to those of the
-leaf over `w₀`. Up to sign, these are the coefficients of the monic polynomials
-`∏_z (X - z)^{I_z(σ_w)}` whose roots are the points of positive local charge of the leaves. -/
+/-- *Continuity of the charge multisets along a family of discs.* Under the hypotheses of
+{name}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, the elementary symmetric functions
+of the points of the charge multisets of the leaves, read in the coordinate of $`\mathbb{C}`, tend
+to those of the leaf over {lean}`w₀`. Up to sign, these are the coefficients of the monic
+polynomials $`\prod_z (X - z)^{I_z(\sigma_w)}` whose roots are the points of positive local charge
+of the leaves. -/
 theorem tendsto_esymm_chargeMultiset [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : Set 𝔻}
     (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K)
     (h₀ : (u.curry w₀ ⁻¹' Z).Finite) {l : Filter P} (hl : l ≤ 𝓝 w₀)
@@ -502,10 +518,10 @@ theorem tendsto_esymm_chargeMultiset [LocallyPathConnectedSpace P] (hZ : IsClose
 
 open _root_.Polynomial
 
-/-- **The charge polynomials have locally constant degree.** Under the hypotheses of
-`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, the charge polynomials of the leaves
-eventually along `l` have the degree of the charge polynomial of the leaf over `w₀`: their degrees
-are the integers of the leaves, which are locally constant. -/
+/-- *The charge polynomials have locally constant degree.* Under the hypotheses of
+{name}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, the charge polynomials of the leaves
+eventually along {lean}`l` have the degree of the charge polynomial of the leaf over {lean}`w₀`:
+their degrees are the integers of the leaves, which are locally constant. -/
 theorem eventually_natDegree_chargePolynomial_eq [LocallyPathConnectedSpace P] (hZ : IsClosed Z)
     {K : Set 𝔻} (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K)
     (h₀ : (u.curry w₀ ⁻¹' Z).Finite) {l : Filter P} (hl : l ≤ 𝓝 w₀)
@@ -522,10 +538,10 @@ theorem eventually_natDegree_chargePolynomial_eq [LocallyPathConnectedSpace P] (
     A.card_chargeMultiset h hwf.toFinset (fun z ↦ by simp) hwpos,
     A.card_chargeMultiset hc₀ h₀.toFinset (fun z ↦ by simp) fun z _ ↦ hpos₀ z, hw]
 
-/-- **Continuity of the charge polynomials along a family of discs.** Under the hypotheses of
-`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, every coefficient of the charge
-polynomials of the leaves tends along `l` to the corresponding coefficient of the charge
-polynomial of the leaf over `w₀`. -/
+/-- *Continuity of the charge polynomials along a family of discs.* Under the hypotheses of
+{name}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, every coefficient of the charge
+polynomials of the leaves tends along {lean}`l` to the corresponding coefficient of the charge
+polynomial of the leaf over {lean}`w₀`. -/
 theorem tendsto_coeff_chargePolynomial [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : Set 𝔻}
     (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K)
     (h₀ : (u.curry w₀ ⁻¹' Z).Finite) {l : Filter P} (hl : l ≤ 𝓝 w₀)
@@ -550,11 +566,11 @@ theorem tendsto_coeff_chargePolynomial [LocallyPathConnectedSpace P] (hZ : IsClo
     filter_upwards [hdeg] with w hw
     rw [coeff_eq_zero_of_natDegree_lt (by rwa [natDegree_chargePolynomial, hw])]
 
-/-- **The charge divisors move continuously.** Under the hypotheses of
-`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, for every `ε > 0`, eventually along `l`
-the points of the charge multiset of the leaf over `w`, read in the coordinate of `ℂ`, are matched
-one-to-one, with multiplicity, with those of the leaf over `w₀`, matched points lying at distance
-less than `ε`. -/
+/-- *The charge divisors move continuously.* Under the hypotheses of
+{name}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`, for every $`\varepsilon > 0`,
+eventually along {lean}`l` the points of the charge multiset of the leaf over $`w`, read in the
+coordinate of $`\mathbb{C}`, are matched one-to-one, with multiplicity, with those of the leaf over
+{lean}`w₀`, matched points lying at distance less than {lean}`ε`. -/
 theorem eventually_rel_chargeMultiset [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : Set 𝔻}
     (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K)
     (h₀ : (u.curry w₀ ⁻¹' Z).Finite) {l : Filter P} (hl : l ≤ 𝓝 w₀)
@@ -569,11 +585,12 @@ theorem eventually_rel_chargeMultiset [LocallyPathConnectedSpace P] (hZ : IsClos
       (A.eventually_natDegree_chargePolynomial_eq u hZ hK hKZ h₀ hl hfin hpos)
       (fun i _ ↦ A.tendsto_coeff_chargePolynomial u hZ hK hKZ h₀ hl hfin hpos i) hε
 
-/-- **Continuity of the charge polynomials on a set of leaves.** Let `u` be a continuous family of
-discs over a locally path connected parameter space, and `S` a set of parameters such that the
-leaves near `S` meet the closed set `Z` only inside a fixed compact set `K ⊆ 𝔻`, and the leaves
-over `S` meet `Z` in finite sets with nonnegative local charges, as `J`-holomorphic leaves do. Then
-every coefficient of their charge polynomials is continuous on `S`. -/
+/-- *Continuity of the charge polynomials on a set of leaves.* Let {lean}`u` be a continuous family
+of discs over a locally path connected parameter space, and {lean}`S` a set of parameters such that
+the leaves near {lean}`S` meet the closed set {lean}`Z` only inside a fixed compact set
+$`K \subseteq \mathbb{D}`, and the leaves over {lean}`S` meet {lean}`Z` in finite sets with
+nonnegative local charges, as {lean}`J`-holomorphic leaves do. Then every coefficient of their
+charge polynomials is continuous on {lean}`S`. -/
 theorem continuousOn_coeff_chargePolynomial [LocallyPathConnectedSpace P] (hZ : IsClosed Z)
     {K : Set 𝔻} (hK : IsCompact K) {S : Set P}
     (hKZ : ∀ᶠ w in 𝓝ˢ S, ∀ z, u (w, z) ∈ Z → z ∈ K)
@@ -584,11 +601,12 @@ theorem continuousOn_coeff_chargePolynomial [LocallyPathConnectedSpace P] (hZ : 
     nhdsWithin_le_nhds (eventually_nhdsWithin_of_forall hfin)
     (eventually_nhdsWithin_of_forall hpos) k
 
-/-- **The leaves meet `Z` in the root graph of their charge polynomials.** If the leaves over a set
-`S` of parameters meet `Z` in finite sets with positive local charges, as `J`-holomorphic leaves do
-(`TauCeti.PositiveCohomologyAssignment.localCharge_pos_of_finite`), then the points `(w, z)` with
-`w ∈ S` and `u (w, z) ∈ Z`, read in the coordinate of `ℂ`, form the root graph over `S` of the
-charge polynomials of the leaves. -/
+/-- *The leaves meet {lean}`Z` in the root graph of their charge polynomials.* If the leaves over a
+set {lean}`S` of parameters meet {lean}`Z` in finite sets with positive local charges, as
+{lean}`J`-holomorphic leaves do
+({name}`TauCeti.PositiveCohomologyAssignment.localCharge_pos_of_finite`), then the points $`(w, z)`
+with $`w \in S` and $`u (w, z) \in Z`, read in the coordinate of $`\mathbb{C}`, form the root graph
+over {lean}`S` of the charge polynomials of the leaves. -/
 theorem rootGraph_chargePolynomial_eq_image {S : Set P}
     (hfin : ∀ w ∈ S, (u.curry w ⁻¹' Z).Finite)
     (hpos : ∀ w ∈ S, ∀ z, u (w, z) ∈ Z → 0 < A.localCharge (u.curry w) z) :

@@ -7,54 +7,58 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.ComassBound
 public import TauCeti.Geometry.Symplectic.Manifold.PrestableMap.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely many classes of prestable maps below an energy bound
 
-Let `X` be a closed manifold, `σ` a closed two-form on `X`, and `p ↦ J p` a family of smooth
-almost complex structures on `X`, all tamed by `σ`, over a compact parameter space `P`, whose
-endomorphisms `J p x` vary continuously in `(p, x)`; a family continuous for the `C^∞` topology
-has this property, by
-`SmoothAlmostComplexStructure.continuous_totalSpace_toEndomorphism_of_continuous_frameTopology`.
+Let $`X` be a closed manifold, $`\sigma` a closed two-form on $`X`, and $`p \mapsto J p` a family of
+smooth almost complex structures on $`X`, all tamed by $`\sigma`, over a compact parameter space
+$`P`, whose endomorphisms $`J p x` vary continuously in $`(p, x)`; a family continuous for the
+$`C^{\infty}` topology has this property, by
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Topology")}`TauCeti.SmoothAlmostComplexStructure.continuous_totalSpace_toEndomorphism_of_continuous_frameTopology`.
 This file proves Gromov's finiteness of the classes of prestable maps over the family: there is a
-finite set of classes in `H₂(X; ℤ)` containing the class of every prestable `J p`-map
-(`TauCeti.IsPrestableMap`) of energy at most `c`, for every `p ∈ P` and every nodal curve with
-compact connected components (`TauCeti.exists_finset_forall_normalizationClass_mem`). The
-components may be of any genus and multiply covered, and no stability is required. Families of
+finite set of classes in $`H_2(X; \mathbb{Z})` containing the class of every prestable $`J p`-map
+({name}`TauCeti.IsPrestableMap`) of energy at most $`c`, for every $`p \in P` and every nodal curve
+with compact connected components ({forward}`TauCeti.exists_finset_forall_normalizationClass_mem`).
+The components may be of any genus and multiply covered, and no stability is required. Families of
 frozen structures over compact parameter spaces are those at which sphere bubbles attach in the
 compactness theorems of Floer theory, so this is the finiteness of the classes that can bubble off
 below a given energy.
 
-**Classes of prestable maps are sums of curve classes.** The class of a prestable map is the sum
-of the images of the fundamental classes of its components (`TauCeti.normalizationClass_eq_sum`).
-A component on which the map is constant contributes `0`, and by
-`TauCeti.isCurveClass_neg_mapFundamentalClass` a nonconstant component contributes minus a curve
-class of `J p`, the sign comparing fundamental classes with integration. So minus the class of a
-prestable map is a finite sum of curve classes
-(`TauCeti.neg_normalizationClass_mem_closure_isCurveClass`).
+*Classes of prestable maps are sums of curve classes.* The class of a prestable map is the sum of
+the images of the fundamental classes of its components ({name}`TauCeti.normalizationClass_eq_sum`).
+A component on which the map is constant contributes $`0`, and by
+{name}`TauCeti.isCurveClass_neg_mapFundamentalClass` a nonconstant component contributes minus a
+curve class of $`J p`, the sign comparing fundamental classes with integration. So minus the class
+of a prestable map is a finite sum of curve classes
+({forward}`TauCeti.neg_normalizationClass_mem_closure_isCurveClass`).
 
-**Energy and finiteness.** The energy of a prestable map is the sum of the symplectic areas of its
-nonconstant components, the period of `σ` on that sum of curve classes, which is nonnegative. The
-period of `σ` on the class itself is minus the energy, so the energy is its absolute value; the
-bound is stated on `|⟨[σ], A⟩|`. The finiteness of the sums
-of curve classes of the family below an area bound
-(`TauCeti.finite_setOf_mem_closure_isCurveClass_closedFormHomologyPeriod_le`), which rests on a
-comparison constant for `σ` uniform over the compact family, then gives the finite set of classes.
+*Energy and finiteness.* The energy of a prestable map is the sum of the symplectic areas of its
+nonconstant components, the period of $`\sigma` on that sum of curve classes, which is nonnegative.
+The period of $`\sigma` on the class itself is minus the energy, so the energy is its absolute
+value; the bound is stated on $`|\langle[\sigma], A\rangle|`. The finiteness of the sums of curve
+classes of the family below an area bound
+({name}`TauCeti.finite_setOf_mem_closure_isCurveClass_closedFormHomologyPeriod_le`), which rests on
+a comparison constant for $`\sigma` uniform over the compact family, then gives the finite set of
+classes.
 
 ## Main results
 
-* `TauCeti.neg_normalizationClass_mem_closure_isCurveClass`: minus the class of a prestable map is
-  a finite sum of curve classes.
-* `TauCeti.exists_finset_forall_normalizationClass_mem`: over a compact family of tamed
-  structures, the classes of the prestable maps of energy at most `c` lie in one finite set.
+* {forward}`TauCeti.neg_normalizationClass_mem_closure_isCurveClass`: minus the class of a prestable
+  map is a finite sum of curve classes.
+* {forward}`TauCeti.exists_finset_forall_normalizationClass_mem`: over a compact family of tamed
+  structures, the classes of the prestable maps of energy at most $`c` lie in one finite set.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347, §1.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), §4.4 and §5.1.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), §4.2.
 -/
 
@@ -73,10 +77,10 @@ variable {E H X : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace X] [ChartedSpace H X]
   [IsManifold I ∞ X] [T2Space X] [SigmaCompactSpace X]
 
-/-- **The class of a prestable map is a sum of curve classes, after one sign.** For every prestable
-map `u` to `(X, J)` from a nodal curve with finitely many compact connected components, minus its
-class, read with integer coefficients, is a finite sum of curve classes of `J`: one for each
-component on which `u` is not constant. -/
+/-- *The class of a prestable map is a sum of curve classes, after one sign.* For every prestable
+map {lean}`u` to $`(X, J)` from a nodal curve with finitely many compact connected components, minus
+its class, read with integer coefficients, is a finite sum of curve classes of {lean}`J`: one for
+each component on which {lean}`u` is not constant. -/
 theorem neg_normalizationClass_mem_closure_isCurveClass {J : SmoothAlmostComplexStructure I X}
     {ι Flag : Type} [Finite ι] {C : ι → Type} [∀ i, TopologicalSpace (C i)] [∀ i, T2Space (C i)]
     [∀ i, ChartedSpace ℂ (C i)] [∀ i, IsManifold 𝓘(ℂ) ∞ (C i)] [∀ i, CompactSpace (C i)]
@@ -116,13 +120,14 @@ theorem neg_normalizationClass_mem_closure_isCurveClass {J : SmoothAlmostComplex
 
 variable [CompactSpace X] [I.Boundaryless]
 
-/-- **Gromov's finiteness of the classes of prestable maps over a compact family.** On a closed
-manifold `X`, let `p ↦ J p` be a family of smooth almost complex structures over a compact
-parameter space `P` whose endomorphisms `J p x` vary continuously in `(p, x)`, and let the closed
-two-form `σ` tame every `J p`. For every `c` there is a finite set of classes containing the class
-`A` of every prestable `J p`-map with `|⟨[σ], A⟩| ≤ c`, for every `p ∈ P` and every nodal curve with
-finitely many compact connected components. Here `|⟨[σ], A⟩|` is the energy of the map, the sum of
-the symplectic areas of its components. -/
+/-- *Gromov's finiteness of the classes of prestable maps over a compact family.* On a closed
+manifold {lean}`X`, let $`p \mapsto J p` be a family of smooth almost complex structures over a
+compact parameter space {lean}`P` whose endomorphisms $`J p x` vary continuously in $`(p, x)`, and
+let the closed two-form {lean}`σ` tame every $`J p`. For every {lean}`c` there is a finite set of
+classes containing the class $`A` of every prestable $`J p`-map with
+$`|\langle[\sigma], A\rangle| \le c`, for every $`p \in P` and every nodal curve with finitely many
+compact connected components. Here $`|\langle[\sigma], A\rangle|` is the energy of the map, the sum
+of the symplectic areas of its components. -/
 theorem exists_finset_forall_normalizationClass_mem {P : Type*} [TopologicalSpace P]
     [CompactSpace P] {J : P → SmoothAlmostComplexStructure I X}
     (hJ : Continuous fun q : P × X ↦ TotalSpace.mk' (E →L[ℝ] E)

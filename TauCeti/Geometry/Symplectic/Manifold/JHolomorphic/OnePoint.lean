@@ -8,24 +8,29 @@ module
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudoholomorphic maps of the Riemann sphere
 
-The Riemann sphere `OnePoint ℂ` is covered by two charts, the affine chart on `ℂ` and the
-inverted chart `OnePoint.invChart`, which reads a point `z` as `z⁻¹` and `∞` as `0`
-(`TauCeti.Geometry.Manifold.Instances.OnePoint.Basic`). A map `v` of the Riemann sphere into a
-manifold `M` is therefore pseudoholomorphic, for the complex structure of the sphere and an almost
-complex structure `J` on `M`, exactly when its restriction `z ↦ v z` to the plane is, and its
-expression `v ∘ invChart.symm` in the inverted chart is at `0`, the coordinate of `∞`
-(`TauCeti.isPseudoholomorphic_onePoint_iff`). This is how a pseudoholomorphic sphere is built from
-a pseudoholomorphic plane whose singularity at infinity has been removed. The corresponding
-smoothness criterion for the real structure of the sphere is `TauCeti.contMDiff_onePoint_iff`.
+The Riemann sphere {lean}`OnePoint ℂ` is covered by two charts, the affine chart on $`\mathbb{C}`
+and the inverted chart {name}`OnePoint.invChart`, which reads a point $`z` as $`z^{-1}` and
+$`\infty` as $`0` ({module}`TauCeti.Geometry.Manifold.Instances.OnePoint.Basic`). A map $`v` of the
+Riemann sphere into a manifold $`M` is therefore pseudoholomorphic, for the complex structure of the
+sphere and an almost complex structure $`J` on $`M`, exactly when its restriction $`z \mapsto v z`
+to the plane is, and its expression $`v` composed with the inverse of {name}`OnePoint.invChart` in
+the inverted chart is at $`0`, the coordinate of $`\infty`
+({forward}`TauCeti.isPseudoholomorphic_onePoint_iff`). This is how a pseudoholomorphic sphere is
+built from a pseudoholomorphic plane whose singularity at infinity has been removed. The
+corresponding smoothness criterion for the real structure of the sphere is
+{name}`TauCeti.contMDiff_onePoint_iff`.
 
-Conversely, a pseudoholomorphic sphere read on the plane in real coordinates, `w(s, t) = v(s + it)`,
-solves the Cauchy–Riemann equation `∂ₜw = J(w) ∂ₛw`
-(`TauCeti.IsPseudoholomorphic.mfderiv_coe_equivRealProdCLM_symm_stdComplexLineImag`), the form of
-the equation in which energy quantization for planes is stated.
+Conversely, a pseudoholomorphic sphere read on the plane in real coordinates,
+$`w(s, t) = v(s + it)`, solves the Cauchy–Riemann equation $`\partial_t w = J(w)\, \partial_s w`
+({forward}`TauCeti.IsPseudoholomorphic.mfderiv_coe_equivRealProdCLM_symm_stdComplexLineImag`), the
+form of the equation in which energy quantization for planes is stated.
 -/
 
 public section
@@ -39,10 +44,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I (⊤ : ℕ∞) M] {v : OnePoint ℂ → M}
 
-/-- **Pseudoholomorphic maps of the Riemann sphere.** A map `v` of the Riemann sphere is
-pseudoholomorphic for the complex structure of the sphere and an almost complex structure `J`
+/-- *Pseudoholomorphic maps of the Riemann sphere.* A map {lean}`v` of the Riemann sphere is
+pseudoholomorphic for the complex structure of the sphere and an almost complex structure {lean}`J`
 exactly when its restriction to the plane is pseudoholomorphic and its expression
-`v ∘ invChart.symm` in the inverted chart is pseudoholomorphic at `0`, the coordinate of `∞`. -/
+{lean}`v ∘ invChart.symm` in the inverted chart is pseudoholomorphic at $`0`, the coordinate of
+$`\infty`. -/
 theorem isPseudoholomorphic_onePoint_iff {J : SmoothAlmostComplexStructure I M} :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J v ↔
       IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ ℂ) J
@@ -73,10 +79,10 @@ theorem isPseudoholomorphic_onePoint_iff {J : SmoothAlmostComplexStructure I M} 
     (((chartAt ℂ x).eventually_left_inverse (mem_chart_source ℂ x)).mono fun _ hy ↦
       congrArg v hy.symm)
 
-/-- **A pseudoholomorphic sphere read on the plane solves the Cauchy–Riemann equation.** If `v` is
-pseudoholomorphic for the complex structure of the Riemann sphere and an almost complex structure
-`J`, then its restriction to the plane read in real coordinates, `w(s, t) = v(s + it)`, satisfies
-`∂ₜw = J(w) ∂ₛw`. -/
+/-- *A pseudoholomorphic sphere read on the plane solves the Cauchy–Riemann equation.* If {lean}`v`
+is pseudoholomorphic for the complex structure of the Riemann sphere and an almost complex structure
+{lean}`J`, then its restriction to the plane read in real coordinates, $`w(s, t) = v(s + it)`,
+satisfies $`\partial_t w = J(w)\, \partial_s w`. -/
 theorem IsPseudoholomorphic.mfderiv_coe_equivRealProdCLM_symm_stdComplexLineImag
     {J : SmoothAlmostComplexStructure I M}
     (hv : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J v)

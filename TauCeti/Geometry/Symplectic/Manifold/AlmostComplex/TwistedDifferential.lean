@@ -11,35 +11,40 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.DifferentialForm.TangentEndomorphism
 import TauCeti.Geometry.Symplectic.AlmostComplex.Determinant
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted differential on an almost complex manifold
 
-Let `J` be a smooth almost complex structure on a manifold `M`. The **twisted differential** of a
-real function `g` is the one-form
+Let $`J` be a smooth almost complex structure on a manifold $`M`. The *twisted differential* of a
+real function $`g` is the one-form
 
-`d^c_J g = -(1 / 2) dg ∘ J`
+$`d^c_J g = -(1 / 2) dg \circ J`
 
-(`TauCeti.SmoothAlmostComplexStructure.twistedDifferential`), the manifold form of
-`TauCeti.AlmostComplexStructure.twistedDifferential` on a vector space. It is a real one-form;
-the complex-linear operator
-`TauCeti.SmoothAlmostComplexStructure.dC` on smooth complex-valued forms has the normalization
-`dᶜ g = -dg ∘ J` on functions instead.
+({forward}`TauCeti.SmoothAlmostComplexStructure.twistedDifferential`), the manifold form of
+{name (scope := "TauCeti.Analysis.Calculus.DifferentialForm.TwistedDifferential")}`TauCeti.AlmostComplexStructure.twistedDifferential`
+on a vector space. It is a real one-form; the complex-linear operator
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Dolbeault.DC")}`TauCeti.SmoothAlmostComplexStructure.dC`
+on smooth complex-valued forms has the normalization $`d^c g = -dg \circ J` on functions instead.
 
-Its main property is an integration by parts that moves the derivative off `g`. Precomposing a
-top-degree form with `J` multiplies it by `det J = 1`, so `(dg ∘ J) ∧ β = dg ∧ (-J)^* β`, where
-`((-J)^* β)(x) = β(x)(-J x ·, …, -J x ·)` precomposes each value of `β` with the inverse `-J x` of
-`J x` (`TauCeti.SmoothAlmostComplexStructure.twistedDifferential_wedge_apply`). Stokes's theorem
-then gives, on an oriented boundaryless manifold of dimension `m + 1`, for a `C¹` function `g` and
-a compactly supported `C¹` `m`-form `β`,
+Its main property is an integration by parts that moves the derivative off $`g`. Precomposing a
+top-degree form with $`J` multiplies it by $`\det J = 1`, so
+$`(dg \circ J) \wedge \beta = dg \wedge (-J)^* \beta`, where
+$`((-J)^* \beta)(x) = \beta(x)(-J(x)\,\cdot, \ldots, -J(x)\,\cdot)` precomposes each value of
+$`\beta` with the inverse $`-J(x)` of $`J(x)`
+({forward}`TauCeti.SmoothAlmostComplexStructure.twistedDifferential_wedge_apply`). Stokes's theorem
+then gives, on an oriented boundaryless manifold of dimension $`m + 1`, for a $`C^1` function $`g`
+and a compactly supported $`C^1` $`m`-form $`\beta`,
 
-`∫ d^c_J g ∧ β = (1 / 2) ∫ g d((-J)^* β)`
+$`\int d^c_J g \wedge \beta = (1 / 2) \int g \, d((-J)^* \beta)`
 
-(`TauCeti.SmoothAlmostComplexStructure.integralTopForm_twistedDifferential_wedge_eq`). The right
-side involves `g` but not its derivative, so it is small when `g` is small in `L¹`, however large
-the derivative of `g` is. In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic
-curves this is how the cutoff current is compared with the curvature current: `g` is the modulus
-potential of the section, which is small in `L¹` while its derivative is not.
+({forward}`TauCeti.SmoothAlmostComplexStructure.integralTopForm_twistedDifferential_wedge_eq`). The
+right side involves $`g` but not its derivative, so it is small when $`g` is small in $`L^1`,
+however large the derivative of $`g` is. In Taubes's passage from Seiberg–Witten solutions to
+pseudoholomorphic curves this is how the cutoff current is compared with the curvature current: $`g`
+is the modulus potential of the section, which is small in $`L^1` while its derivative is not.
 -/
 
 public section
@@ -55,8 +60,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   (J : SmoothAlmostComplexStructure I M)
 
-/-- The **twisted differential** `d^c_J g = -(1 / 2) dg ∘ J` of a real function `g` on an almost
-complex manifold. -/
+/-- The *twisted differential* $`d^c_J g = -(1 / 2) dg \circ J` of a real function {lean}`g` on an
+almost complex manifold. -/
 def twistedDifferential (g : M → ℝ) : RoughForm I M ℝ 1 :=
   fun x ↦ (-2⁻¹ : ℝ) •
     (mextDeriv (RoughForm.ofFunction I g) x).compContinuousLinearMap (J.toEndomorphism x)
@@ -84,8 +89,8 @@ theorem twistedDifferential_const (c : ℝ) : J.twistedDifferential (Function.co
 theorem twistedDifferential_zero : J.twistedDifferential (0 : M → ℝ) = 0 :=
   J.twistedDifferential_fun_const 0
 
-/-- **Chain rule for the twisted differential.** If `H` has derivative `h'` at `g x`, then
-`d^c_J (H ∘ g) = h' • d^c_J g` at `x`. -/
+/-- *Chain rule for the twisted differential.* If {lean}`H` has derivative {lean}`h'` at
+{lean}`g x`, then $`d^c_J (H \circ g) = h' \cdot d^c_J g` at {lean}`x`. -/
 theorem twistedDifferential_comp {H : ℝ → ℝ} {h' : ℝ} {g : M → ℝ} {x : M}
     (hH : HasDerivAt H h' (g x)) (hg : MDiffAt g x) :
     J.twistedDifferential (H ∘ g) x = h' • J.twistedDifferential g x := by
@@ -107,21 +112,22 @@ theorem twistedDifferential_const_smul (c : ℝ) (g : M → ℝ) (x : M) :
   simp [_root_.mvfderiv_const_smul]
   ring
 
-/-- The form `(-J)^* β`, precomposing each value of `β` with `-J`, is `C^n` when `β` is. -/
+/-- The form $`(-J)^* \beta`, precomposing each value of {lean}`β` with $`-J`, is $`C^n` when
+{lean}`β` is. -/
 theorem isSmoothForm_compContinuousLinearMap_neg {k : ℕ} {n : WithTop ℕ∞} (hn : n ≤ ∞)
     {β : RoughForm I M ℝ k} (hβ : IsSmoothForm I n β) :
     IsSmoothForm I n (fun y ↦ (β y).compContinuousLinearMap (-J.toEndomorphism y)) :=
   hβ.compContinuousLinearMap ((-J.toEndomorphism).contMDiff.of_le hn)
 
-/-- The twisted differential of a `C¹` function is a continuous one-form. -/
+/-- The twisted differential of a $`C^1` function is a continuous one-form. -/
 theorem isSmoothForm_twistedDifferential {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) 1 g) :
     IsSmoothForm I 0 (J.twistedDifferential g) :=
   ((isSmoothForm_ofFunction_iff.2 hg).continuous_mextDeriv.compContinuousLinearMap
     (J.toEndomorphism.contMDiff.of_le (by simp))).smul (-2⁻¹)
 
-/-- **The twisted differential against a top-degree form.** On a manifold of dimension `1 + m`,
-`d^c_J g ∧ β = -(1 / 2) dg ∧ (-J)^* β`: precomposing with `J` moves `J` from `dg` onto `β` at the
-cost of `det J = 1`. -/
+/-- *The twisted differential against a top-degree form.* On a manifold of dimension $`1 + m`,
+$`d^c_J g \wedge \beta = -(1 / 2) \, dg \wedge (-J)^* \beta`: precomposing with {lean}`J` moves
+{lean}`J` from $`dg` onto {lean}`β` at the cost of $`\det J = 1`. -/
 theorem twistedDifferential_wedge_apply [FiniteDimensional ℝ E] {m : ℕ}
     (hE : Module.finrank ℝ E = 1 + m) (g : M → ℝ) (β : RoughForm I M ℝ m) (x : M) :
     (J.twistedDifferential g).wedge β x = (-2⁻¹ : ℝ) •
@@ -156,13 +162,14 @@ theorem twistedDifferential_wedge_apply [FiniteDimensional ℝ E] {m : ℕ}
 
 variable [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M] [BoundarylessManifold I M]
 
-/-- **Integration by parts for the twisted differential.** On an oriented boundaryless manifold of
-dimension `m + 1`, a `C¹` function `g` and a compactly supported `C¹` `m`-form `β` satisfy
+/-- *Integration by parts for the twisted differential.* On an oriented boundaryless manifold of
+dimension $`m + 1`, a $`C^1` function {lean}`g` and a compactly supported $`C^1` {lean}`m`-form
+{lean}`β` satisfy
 
-`∫ d^c_J g ∧ β = (1 / 2) ∫ g d((-J)^* β)`,
+$`\int d^c_J g \wedge \beta = (1 / 2) \int g \, d((-J)^* \beta)`,
 
-where `((-J)^* β)(x) = β(x)(-J x ·, …, -J x ·)`. The wedge has degree `1 + m`, and is integrated
-against the orientation reindexed to that degree. -/
+where $`((-J)^* \beta)(x) = \beta(x)(-J(x)\,\cdot, \ldots, -J(x)\,\cdot)`. The wedge has degree
+$`1 + m`, and is integrated against the orientation reindexed to that degree. -/
 theorem integralTopForm_twistedDifferential_wedge_eq {m : ℕ}
     (o : Manifold.Orientation I M (Fin (m + 1))) {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) 1 g)
     {β : RoughForm I M ℝ m} (hβ : IsSmoothForm I 1 β)

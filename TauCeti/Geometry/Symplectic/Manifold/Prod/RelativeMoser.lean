@@ -9,70 +9,82 @@ public import TauCeti.Geometry.Manifold.DeRham.ProdUnion
 public import TauCeti.Geometry.Symplectic.Manifold.Moser.Path
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
 import TauCeti.Geometry.Symplectic.MixedWedge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Moser deformation to a product form on a product of surfaces
 
-Let `σ` and `τ` be area forms on two surfaces `M` and `N`, and `ω = pr₁^*σ + pr₂^*τ` the product
-form on `M × N` (`TauCeti.SmoothTwoForm.prod`). Let `β` be a two-form on `M × N` which is positive
-on both coordinate planes at every point: `β((v, 0), (v', 0)) > 0` whenever `σ(v, v') > 0`, and
-`β((0, w), (0, w')) > 0` whenever `τ(w, w') > 0`; and suppose `β ∧ β > 0` on the quadruples
-`((v, 0), (v', 0), (0, w), (0, w'))` of the product orientation. These are the conditions met by
-the pullback `β = F'^* ω` of the product form along the diffeomorphism `F'` of `S² × S²` built
-from the two rulings by holomorphic spheres in Gromov's recognition of the standard symplectic
-`ℝ⁴` and `S² × S²`, after its relative adjustment near the two cap spheres.
+Let $`\sigma` and $`\tau` be area forms on two surfaces $`M` and $`N`, and
+$`\omega = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau` the product form on
+$`M \times N` ({name}`TauCeti.SmoothTwoForm.prod`). Let $`\beta` be a two-form on $`M \times N`
+which is positive on both coordinate planes at every point: $`\beta((v, 0), (v', 0)) > 0` whenever
+$`\sigma(v, v') > 0`, and $`\beta((0, w), (0, w')) > 0` whenever $`\tau(w, w') > 0`; and suppose
+$`\beta \land \beta > 0` on the quadruples $`((v, 0), (v', 0), (0, w), (0, w'))` of the product
+orientation. These are the conditions met by the pullback $`\beta = F'^* \omega` of the product form
+along the diffeomorphism $`F'` of $`S^2 \times S^2` built from the two rulings by holomorphic
+spheres in Gromov's recognition of the standard symplectic $`\mathbb{R}^4` and $`S^2 \times S^2`,
+after its relative adjustment near the two cap spheres.
 
-**The mixed-wedge path.** By the four-dimensional mixed-wedge lemma
-(`ContinuousAlternatingMap.nondegenerate_of_mem_segment`), every form `ω + s (β - ω)` with
-`s ∈ [0, 1]` is nondegenerate (`TauCeti.SmoothTwoForm.isNondegenerate_prod_add_smul_sub`), and it
-is symplectic when `σ`, `τ` and `β` are closed
-(`TauCeti.SmoothTwoForm.isSymplectic_prod_add_smul_sub`).
+*The mixed-wedge path.* By the four-dimensional mixed-wedge lemma
+({name}`ContinuousAlternatingMap.nondegenerate_of_mem_segment`), every form
+$`\omega + s (\beta - \omega)` with $`s \in [0, 1]` is nondegenerate
+({forward}`TauCeti.SmoothTwoForm.isNondegenerate_prod_add_smul_sub`), and it is symplectic when
+$`\sigma`, $`\tau` and $`\beta` are closed
+({forward}`TauCeti.SmoothTwoForm.isSymplectic_prod_add_smul_sub`).
 
-**Moser's argument relative to the caps.** Suppose moreover that `M` and `N` are compact, that
-`β - ω = dα` is exact, and that `β = ω` on an open set `U` without first de Rham cohomology. Then
-`α` is closed on `U`, so it is exact there, and subtracting the differential of a cut-off
-primitive (`TauCeti.exists_eventuallyEq_mextDerivₗ_of_forall_mem_mextDeriv_eq_zero`) makes it
-vanish near any closed `K ⊆ U` without changing `dα`. Moser's theorem along the path relative to
-`K` (`TauCeti.SmoothTwoForm.exists_diffeomorph_eventually_fix_mpullback_eq`) then gives a
-diffeomorphism `φ` with `φ^* β = ω` which fixes every point near `K`
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_eventually_fix_mpullback_eq_prod`).
+*Moser's argument relative to the caps.* Suppose moreover that $`M` and $`N` are compact, that
+$`\beta - \omega = d\alpha` is exact, and that $`\beta = \omega` on an open set $`U` without first
+de Rham cohomology. Then $`\alpha` is closed on $`U`, so it is exact there, and subtracting the
+differential of a cut-off primitive
+({name}`TauCeti.exists_eventuallyEq_mextDerivₗ_of_forall_mem_mextDeriv_eq_zero`) makes it vanish
+near any closed $`K \subseteq U` without changing $`d\alpha`. Moser's theorem along the path
+relative to $`K` ({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_eventually_fix_mpullback_eq`) then
+gives a diffeomorphism $`\varphi` with $`\varphi^* \beta = \omega` which fixes every point near $`K`
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_eventually_fix_mpullback_eq_prod`).
 
-**The square of a pullback.** For `β = F'^* ω` with `F'` a diffeomorphism, the condition on `β ∧ β`
-follows from the others when `M` and `N` are connected and `F'^* ω = ω` at a single point. Then `F'`
-preserves the symplectic orientation of `ω` at that point, hence at every point, so `(F'^* ω)²` is
-a positive multiple of `ω²` everywhere
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_wedgePow_mpullback_eq_smul`), and `ω²` takes
-the value `2 σ(v, v') τ(w, w')` on the quadruples above
-(`TauCeti.SmoothTwoForm.wedgePow_two_apply_mpullback_prod_pos`).
+*The square of a pullback.* For $`\beta = F'^* \omega` with $`F'` a diffeomorphism, the condition on
+$`\beta \land \beta` follows from the others when $`M` and $`N` are connected and
+$`F'^* \omega = \omega` at a single point. Then $`F'` preserves the symplectic orientation of
+$`\omega` at that point, hence at every point, so $`(F'^* \omega)^2` is a positive multiple of
+$`\omega^2` everywhere
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_pos_wedgePow_mpullback_eq_smul`), and
+$`\omega^2` takes the value $`2 \sigma(v, v') \tau(w, w')` on the quadruples above
+({name}`TauCeti.SmoothTwoForm.wedgePow_two_apply_mpullback_prod_pos`).
 
-For the cap neighbourhood `U = (D × N) ∪ (M × D')` of simply connected open sets `D ⊆ M` and
-`D' ⊆ N` in simply connected `M` and `N`, such as discs about `∞` in `S²`, the first cohomology of
-`U` vanishes (`TauCeti.subsingleton_deRhamCohomology_one_prod_univ_sup_univ_prod`). So a
-diffeomorphism `F'` of `M × N` whose pullback `F'^* ω` is positive on both coordinate planes, is
-cohomologous to `ω` and agrees with `ω` on `U` is corrected to the symplectomorphism `F' ∘ φ` of
-`ω`, which equals `F'` near the smaller caps `(C × N) ∪ (M × C')` for closed `C ⊆ D`, `C' ⊆ D'`
-(`TauCeti.SmoothTwoForm.exists_mpullback_eq_prod_eventually_eq_of_caps`). Exactness of
-`F'^* ω - ω` is a hypothesis here: it is the equality of the de Rham classes of `F'^* ω` and `ω`.
+For the cap neighbourhood $`U = (D \times N) \cup (M \times D')` of simply connected open sets
+$`D \subseteq M` and $`D' \subseteq N` in simply connected $`M` and $`N`, such as discs about
+$`\infty` in $`S^2`, the first cohomology of $`U` vanishes
+({name}`TauCeti.subsingleton_deRhamCohomology_one_prod_univ_sup_univ_prod`). So a diffeomorphism
+$`F'` of $`M \times N` whose pullback $`F'^* \omega` is positive on both coordinate planes, is
+cohomologous to $`\omega` and agrees with $`\omega` on $`U` is corrected to the symplectomorphism
+$`F' \circ \varphi` of $`\omega`, which equals $`F'` near the smaller caps
+$`(C \times N) \cup (M \times C')` for closed $`C \subseteq D`, $`C' \subseteq D'`
+({forward}`TauCeti.SmoothTwoForm.exists_mpullback_eq_prod_eventually_eq_of_caps`). Exactness of
+$`F'^* \omega - \omega` is a hypothesis here: it is the equality of the de Rham classes of
+$`F'^* \omega` and $`\omega`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.isNondegenerate_prod_add_smul_sub`: the mixed-wedge path from the product
-  form to `β` is nondegenerate.
-* `TauCeti.SmoothTwoForm.isSymplectic_prod_add_smul_sub`: it is a path of symplectic forms when
-  `σ`, `τ` and `β` are closed.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_eventually_fix_mpullback_eq_prod`: Moser's theorem
-  along this path, relative to a closed subset of an open set without first cohomology on which
-  `β` is the product form.
-* `TauCeti.SmoothTwoForm.exists_mpullback_eq_prod_eventually_eq_of_caps`: the symplectomorphism
-  agreeing near the caps with a diffeomorphism whose pullback of the product form is positive on
-  both coordinate planes, cohomologous to the product form and equal to it on the caps.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_prod_add_smul_sub`: the mixed-wedge path from the
+  product form to $`\beta` is nondegenerate.
+* {forward}`TauCeti.SmoothTwoForm.isSymplectic_prod_add_smul_sub`: it is a path of symplectic forms
+  when $`\sigma`, $`\tau` and $`\beta` are closed.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_eventually_fix_mpullback_eq_prod`: Moser's
+  theorem along this path, relative to a closed subset of an open set without first cohomology on
+  which $`\beta` is the product form.
+* {forward}`TauCeti.SmoothTwoForm.exists_mpullback_eq_prod_eventually_eq_of_caps`: the
+  symplectomorphism agreeing near the caps with a diffeomorphism whose pullback of the product form
+  is positive on both coordinate planes, cohomologous to the product form and equal to it on the
+  caps.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, proof of Theorem 9.4.7 (the mixed-wedge path and the
   relative Moser argument near the two cap spheres).
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347, §0.3.C.
 -/
 
@@ -90,11 +102,13 @@ variable {E H M F H' N : Type*}
   {J : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
   {σ : SmoothTwoForm I M} {τ : SmoothTwoForm J N} {β : SmoothTwoForm (I.prod J) (M × N)}
 
-/-- **The mixed-wedge path on a product of surfaces is nondegenerate.** Let `σ` and `τ` be
-nondegenerate two-forms on surfaces `M` and `N`, and `β` a two-form on `M × N` which is positive on
-both coordinate planes, with positive square on the quadruples `((v, 0), (v', 0), (0, w), (0, w'))`
-of the product orientation. Then every form `ω + s (β - ω)` with `s ∈ [0, 1]` on the segment from
-the product form `ω = pr₁^*σ + pr₂^*τ` to `β` is nondegenerate. -/
+/-- *The mixed-wedge path on a product of surfaces is nondegenerate.* Let {lean}`σ` and {lean}`τ` be
+nondegenerate two-forms on surfaces {lean}`M` and {lean}`N`, and {lean}`β` a two-form on
+$`M \times N` which is positive on both coordinate planes, with positive square on the quadruples
+$`((v, 0), (v', 0), (0, w), (0, w'))` of the product orientation. Then every form
+$`\omega + s (\beta - \omega)` with $`s \in [0, 1]` on the segment from the product form
+$`\omega = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau` to {lean}`β` is nondegenerate.
+-/
 theorem isNondegenerate_prod_add_smul_sub (hE : finrank ℝ E = 2) (hF : finrank ℝ F = 2)
     (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate)
     (hβ₁ : ∀ (p : M × N) (v v' : TangentSpace I p.1), 0 < σ.eval₂ p.1 v v' →
@@ -137,11 +151,12 @@ theorem isNondegenerate_prod_add_smul_sub (hE : finrank ℝ E = 2) (hF : finrank
     (hw.trans_eq (prod_apply_inr_inr σ τ p w w').symm) ((hβ₁ p v v' hv).trans_eq (e ..))
     ((hβ₂ p w w' hw).trans_eq (e ..)) (hβ p v v' w w' hv hw) hseg u fun z ↦ (e ..).symm.trans (hu z)
 
-/-- **The mixed-wedge path on a product of surfaces is symplectic.** Let `σ` and `τ` be
-symplectic forms on surfaces `M` and `N`, and `β` a closed two-form on `M × N` which is positive on
-both coordinate planes, with positive square on the quadruples `((v, 0), (v', 0), (0, w), (0, w'))`
-of the product orientation. Then every form `ω + s (β - ω)` with `s ∈ [0, 1]` on the segment from
-the product form `ω = pr₁^*σ + pr₂^*τ` to `β` is symplectic. -/
+/-- *The mixed-wedge path on a product of surfaces is symplectic.* Let {lean}`σ` and {lean}`τ` be
+symplectic forms on surfaces {lean}`M` and {lean}`N`, and {lean}`β` a closed two-form on
+$`M \times N` which is positive on both coordinate planes, with positive square on the quadruples
+$`((v, 0), (v', 0), (0, w), (0, w'))` of the product orientation. Then every form
+$`\omega + s (\beta - \omega)` with $`s \in [0, 1]` on the segment from the product form
+$`\omega = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau` to {lean}`β` is symplectic. -/
 theorem isSymplectic_prod_add_smul_sub (hE : finrank ℝ E = 2) (hF : finrank ℝ F = 2)
     (hσ : σ.IsSymplectic) (hτ : τ.IsSymplectic) (hβc : β.IsClosed)
     (hβ₁ : ∀ (p : M × N) (v v' : TangentSpace I p.1), 0 < σ.eval₂ p.1 v v' →
@@ -161,13 +176,14 @@ theorem isSymplectic_prod_add_smul_sub (hE : finrank ℝ E = 2) (hF : finrank �
 variable [I.Boundaryless] [J.Boundaryless] [T2Space M] [T2Space N] [CompactSpace M]
   [CompactSpace N]
 
-/-- **Moser's theorem along the mixed-wedge path, relative to a set.** Let `σ` and `τ` be
-symplectic forms on compact boundaryless surfaces `M` and `N`, and `β` a two-form on `M × N` which
-is positive on both coordinate planes, with positive square on the quadruples
-`((v, 0), (v', 0), (0, w), (0, w'))` of the product orientation, and which differs from the product
-form `ω = pr₁^*σ + pr₂^*τ` by an exact form, `β - ω = dα`. Suppose that `β = ω` on an open set `U`
-without first de Rham cohomology, and let `K ⊆ U` be closed. Then there is a diffeomorphism `φ` of
-`M × N` which fixes every point near `K` and pulls `β` back to `ω`. -/
+/-- *Moser's theorem along the mixed-wedge path, relative to a set.* Let {lean}`σ` and {lean}`τ` be
+symplectic forms on compact boundaryless surfaces {lean}`M` and {lean}`N`, and {lean}`β` a two-form
+on $`M \times N` which is positive on both coordinate planes, with positive square on the quadruples
+$`((v, 0), (v', 0), (0, w), (0, w'))` of the product orientation, and which differs from the product
+form $`\omega = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau` by an exact form,
+$`\beta - \omega = d\alpha`. Suppose that $`\beta = \omega` on an open set {lean}`U` without first
+de Rham cohomology, and let $`K \subseteq U` be closed. Then there is a diffeomorphism $`\varphi` of
+$`M \times N` which fixes every point near {lean}`K` and pulls {lean}`β` back to $`\omega`. -/
 theorem exists_diffeomorph_eventually_fix_mpullback_eq_prod (hE : finrank ℝ E = 2)
     (hF : finrank ℝ F = 2) (hσ : σ.IsSymplectic) (hτ : τ.IsSymplectic)
     {α : SmoothForm (I.prod J) (M × N) ℝ 1} (hα : (β - σ.prod τ).val = mextDeriv α.val)
@@ -191,15 +207,19 @@ theorem exists_diffeomorph_eventually_fix_mpullback_eq_prod (hE : finrank ℝ E 
   exact exists_diffeomorph_eventually_fix_mpullback_eq (σ.prod τ) β hα
     (fun s hs ↦ isSymplectic_prod_add_smul_sub hE hF hσ hτ hβc hβ₁ hβ₂ hβ hs) hU hβU hK hKU
 
-/-- **The symplectomorphism agreeing with a diffeomorphism near the caps.** Let `σ` and `τ` be
-symplectic forms on simply connected compact boundaryless surfaces `M` and `N`, with product form
-`ω = pr₁^*σ + pr₂^*τ`, let `D ⊆ M` and `D' ⊆ N` be simply connected open sets, and let `F'` be
-a diffeomorphism of `M × N` whose pullback `F'^* ω` is positive on both coordinate planes, differs
-from `ω` by an exact form, and equals `ω` on the caps `(D × N) ∪ (M × D')`. Then for closed
-`C ⊆ D` and `C' ⊆ D'` there is a symplectomorphism `G` of `ω` which equals `F'` near the smaller
-caps `(C × N) ∪ (M × C')`. The square of `F'^* ω` is positive on the quadruples
-`((v, 0), (v', 0), (0, w), (0, w'))` of the product orientation by
-`TauCeti.SmoothTwoForm.wedgePow_two_apply_mpullback_prod_pos`, since `F'^* ω = ω` on the caps. -/
+/-- *The symplectomorphism agreeing with a diffeomorphism near the caps.* Let {lean}`σ` and
+{lean}`τ` be symplectic forms on simply connected compact boundaryless surfaces {lean}`M` and
+{lean}`N`, with product form $`\omega = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau`,
+let $`D \subseteq M` and $`D' \subseteq N` be simply connected open sets, and let {lean}`F'` be a
+diffeomorphism of $`M \times N` whose pullback $`F'^* \omega` is positive on both coordinate planes,
+differs from $`\omega` by an exact form, and equals $`\omega` on the caps
+$`(D \times N) \cup (M \times D')`. Then for closed $`C \subseteq D` and $`C' \subseteq D'` there is
+a symplectomorphism $`G` of $`\omega` which equals {lean}`F'` near the smaller caps
+$`(C \times N) \cup (M \times C')`. The square of $`F'^* \omega` is positive on the quadruples
+$`((v, 0), (v', 0), (0, w), (0, w'))` of the product orientation by
+{name}`TauCeti.SmoothTwoForm.wedgePow_two_apply_mpullback_prod_pos`, since $`F'^* \omega = \omega`
+on the caps.
+-/
 theorem exists_mpullback_eq_prod_eventually_eq_of_caps [SimplyConnectedSpace M]
     [SimplyConnectedSpace N] (hE : finrank ℝ E = 2) (hF : finrank ℝ F = 2) (hσ : σ.IsSymplectic)
     (hτ : τ.IsSymplectic) (F' : (M × N) ≃ₘ⟮I.prod J, I.prod J⟯ (M × N))

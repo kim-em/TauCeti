@@ -13,73 +13,79 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Opens.PartialDiffeomorph
 import TauCeti.Geometry.Manifold.TubularNeighborhood.PrescribedDifferential
 import TauCeti.Geometry.Symplectic.Manifold.NeighborhoodGerm
 import TauCeti.Geometry.Symplectic.Manifold.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic neighbourhood germs with a prescribed ambient derivative
 
-Let `θ` and `σ` be closed two-forms on manifolds `M` and `N`, with `M` boundaryless, let
-`i : Q → M` be an embedded submanifold, compact or not, along which `θ` is nondegenerate, and let
-`Ψ` be a partial diffeomorphism from `M` to `N`, defined near `i(Q)`, whose differential at every
-point of `i(Q)` is a linear symplectic map: `σ(dΨ v, dΨ w) = θ(v, w)` for all tangent vectors `v`,
-`w` of `M` at that point. Then `Ψ` can be corrected to a diffeomorphism of neighbourhoods pulling
-`σ` back to `θ` without changing it to first order along `i(Q)`: there are open neighbourhoods `U₀`
-of `i(Q)` and `U₁` of `Ψ(i(Q))` and a diffeomorphism `φ : U₀ → U₁` pulling `σ` back to `θ` which
-agrees with `Ψ` at every point of `i(Q)` and has the same differential there
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`).
+Let $`\theta` and $`\sigma` be closed two-forms on manifolds $`M` and $`N`, with $`M` boundaryless,
+let $`i : Q \to M` be an embedded submanifold, compact or not, along which $`\theta` is
+nondegenerate, and let $`\Psi` be a partial diffeomorphism from $`M` to $`N`, defined near $`i(Q)`,
+whose differential at every point of $`i(Q)` is a linear symplectic map:
+$`\sigma(d\Psi(v), d\Psi(w)) = \theta(v, w)` for all tangent vectors $`v`, $`w` of $`M` at that
+point. Then $`\Psi` can be corrected to a diffeomorphism of neighbourhoods pulling $`\sigma` back to
+$`\theta` without changing it to first order along $`i(Q)`: there are open neighbourhoods $`U_0` of
+$`i(Q)` and $`U_1` of $`\Psi(i(Q))` and a diffeomorphism $`\varphi : U_0 \to U_1` pulling $`\sigma`
+back to $`\theta` which agrees with $`\Psi` at every point of $`i(Q)` and has the same differential
+there ({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`).
 
-The hypothesis says that `Ψ^* σ` and `θ` agree as bilinear forms on the full ambient tangent spaces
-along `i(Q)`. The relative Moser theorem along a possibly noncompact submanifold
-(`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq`),
-run on the source of `Ψ`, gives a partial diffeomorphism `Θ` of the source of `Ψ` which fixes
-`i(Q)`, has the identity as differential along it, and pulls `Ψ^* σ` back to `θ` on its source.
-The correction is `φ = Ψ ∘ Θ` (`PartialDiffeomorph.exists_eqOn_mpullback_apply_eq_of_opens`), a
-diffeomorphism from its source onto its target, and the chain rule gives `dφ = dΨ ∘ dΘ = dΨ` along
-`i(Q)`. When `Θ` is instead a diffeomorphism of an open subset of the source of `Ψ`, as in the
-equivariant version, `Ψ ∘ Θ` is such a diffeomorphism of neighbourhoods too
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_comp_eq_of_mpullback_eq`).
+The hypothesis says that $`\Psi^* \sigma` and $`\theta` agree as bilinear forms on the full ambient
+tangent spaces along $`i(Q)`. The relative Moser theorem along a possibly noncompact submanifold
+({name}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq`),
+run on the source of $`\Psi`, gives a partial diffeomorphism $`\Theta` of the source of $`\Psi`
+which fixes $`i(Q)`, has the identity as differential along it, and pulls $`\Psi^* \sigma` back to
+$`\theta` on its source. The correction is $`\varphi = \Psi \circ \Theta`
+({name}`PartialDiffeomorph.exists_eqOn_mpullback_apply_eq_of_opens`), a diffeomorphism from its
+source onto its target, and the chain rule gives $`d\varphi = d\Psi \circ d\Theta = d\Psi` along
+$`i(Q)`. When $`\Theta` is instead a diffeomorphism of an open subset of the source of $`\Psi`, as
+in the equivariant version, $`\Psi \circ \Theta` is such a diffeomorphism of neighbourhoods too
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_comp_eq_of_mpullback_eq`).
 
-The same correction works under weaker hypotheses, at the price of the first-order statement:
-it suffices that `Ψ^* σ` and `θ` have the same pullback to `Q` and that the affine path
-`θ + s (Ψ^* σ - θ)`, `s ∈ [0, 1]`, is nondegenerate at every point of `i(Q)`
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq`). Then `φ` still agrees
-with `Ψ` along `i(Q)`, and it has the differential of `Ψ` at the points of `i(Q)` where `dΨ`
-carries `σ` to `θ`. This is the form used for coisotropic submanifolds, along which a partial
-diffeomorphism extending a given identification need not be symplectic to first order.
+The same correction works under weaker hypotheses, at the price of the first-order statement: it
+suffices that $`\Psi^* \sigma` and $`\theta` have the same pullback to $`Q` and that the affine path
+$`\theta + s (\Psi^* \sigma - \theta)`, $`s \in [0, 1]`, is nondegenerate at every point of $`i(Q)`
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq`). Then $`\varphi`
+still agrees with $`\Psi` along $`i(Q)`, and it has the differential of $`\Psi` at the points of
+$`i(Q)` where $`d\Psi` carries $`\sigma` to $`\theta`. This is the form used for coisotropic
+submanifolds, along which a partial diffeomorphism extending a given identification need not be
+symplectic to first order.
 
-Together with the realization of a bundle isomorphism along `i(Q)` as the differential of a
-partial diffeomorphism (`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`), this gives
+Together with the realization of a bundle isomorphism along $`i(Q)` as the differential of a partial
+diffeomorphism ({name}`TauCeti.SmoothEmbedding.exists_partialDiffeomorph_mfderiv_eq`), this gives
 symplectic neighbourhood germs with a prescribed ambient derivative
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq`). With `θ`, `σ` and `i` as above,
-let `g : Q → N` be a smooth map inducing the topology of `Q`, and let
-`A q : T_{i q} M → T_{g q} N` be linear isomorphisms, smooth in tangent coordinates, with
-`A q ∘ d i_q = d g_q` and `σ(A q v, A q w) = θ(v, w)`. Then there is a
-diffeomorphism `φ` between open neighbourhoods of `i(Q)` and `g(Q)` pulling `σ` back to `θ`, with
-`φ (i q) = g q` and `d φ_{i q} = A q`. For a diffeomorphism `e : Q → Q'` and a second
-embedded submanifold `j : Q' → N`, the case `g = j ∘ e` realizes a symplectic bundle isomorphism
-`A : i^* TM → j^* TN` over `e`. No constant-rank hypothesis on the pullback of `θ` to `Q` is
-needed. Conversely, the restriction and the differentials along `i(Q)` of any such `φ` are data of
-this kind, so these conditions characterize them
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_iff`).
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq`). With $`\theta`, $`\sigma`
+and $`i` as above, let $`g : Q \to N` be a smooth map inducing the topology of $`Q`, and let
+$`A q : T_{i q} M \to T_{g q} N` be linear isomorphisms, smooth in tangent coordinates, with
+$`A q \circ d i_q = d g_q` and $`\sigma(A q v, A q w) = \theta(v, w)`. Then there is a
+diffeomorphism $`\varphi` between open neighbourhoods of $`i(Q)` and $`g(Q)` pulling $`\sigma` back
+to $`\theta`, with $`\varphi(i(q)) = g(q)` and $`d \varphi_{i q} = A q`. For a diffeomorphism
+$`e : Q \to Q'` and a second embedded submanifold $`j : Q' \to N`, the case $`g = j \circ e`
+realizes a symplectic bundle isomorphism $`A : i^* TM \to j^* TN` over $`e`. No constant-rank
+hypothesis on the pullback of $`\theta` to $`Q` is needed. Conversely, the restriction and the
+differentials along $`i(Q)` of any such $`\varphi` are data of this kind, so these conditions
+characterize them ({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_iff`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq`: a partial
-  diffeomorphism pulling `σ` back to a form with the same pullback to an embedded
-  submanifold `i(Q)` as `θ`, joined to `θ` by a path nondegenerate along `i(Q)`, agrees along
-  `i(Q)` with a diffeomorphism of neighbourhoods pulling `σ` back to `θ`.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`: a partial
-  diffeomorphism whose differential carries `σ` to `θ` along an embedded submanifold
-  `i(Q)` agrees to first order along `i(Q)` with a diffeomorphism of neighbourhoods pulling `σ`
-  back to `θ`.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq`: a symplectic bundle isomorphism
-  along an embedded submanifold is the differential of a diffeomorphism of neighbourhoods
-  pulling one form back to the other.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_iff`: the data realized by such
-  diffeomorphisms are characterized.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq`: a partial
+  diffeomorphism pulling $`\sigma` back to a form with the same pullback to an embedded submanifold
+  $`i(Q)` as $`\theta`, joined to $`\theta` by a path nondegenerate along $`i(Q)`, agrees along
+  $`i(Q)` with a diffeomorphism of neighbourhoods pulling $`\sigma` back to $`\theta`.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`: a partial
+  diffeomorphism whose differential carries $`\sigma` to $`\theta` along an embedded submanifold
+  $`i(Q)` agrees to first order along $`i(Q)` with a diffeomorphism of neighbourhoods pulling
+  $`\sigma` back to $`\theta`.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq`: a symplectic bundle
+  isomorphism along an embedded submanifold is the differential of a diffeomorphism of
+  neighbourhoods pulling one form back to the other.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_iff`: the data realized by
+  such diffeomorphisms are characterized.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 7.4 (the relative Moser theorem) and Theorem 8.4 (the Lagrangian
   neighbourhood theorem, whose proof rests on the neighbourhood-germ statement proved here).
 -/
@@ -105,11 +111,11 @@ variable {E' H' Q : Type*} [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifol
   {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
   [TopologicalSpace Q] [ChartedSpace H' Q] [IsManifold J ∞ Q]
 
-/-- The Moser step: on the source `U` of `Ψ`, there is a partial diffeomorphism `Θ` of `U` which
-fixes `f(Q)` and pulls `Ψ^* σ` back to `θ` on its source, provided `Ψ^* σ` and `θ` have the same
-pullback to `Q` and their affine path is nondegenerate along `f(Q)`. Its differential is the
-identity at every point of `f(Q)` where `Ψ^* σ` and `θ` agree on the full ambient tangent
-space. -/
+/-- The Moser step: on the source $`U` of {lean}`Ψ`, there is a partial diffeomorphism $`\Theta` of
+$`U` which fixes $`f(Q)` and pulls $`\Psi^* \sigma` back to {lean}`θ` on its source, provided
+$`\Psi^* \sigma` and {lean}`θ` have the same pullback to {lean}`Q` and their affine path is
+nondegenerate along $`f(Q)`. Its differential is the identity at every point of $`f(Q)` where
+$`\Psi^* \sigma` and {lean}`θ` agree on the full ambient tangent space. -/
 private theorem exists_partialDiffeomorph_source_mpullback_eq (f : SmoothEmbedding J I ∞ Q M)
     {θ : SmoothTwoForm I M} (hθ : θ.IsClosed) {σ : SmoothTwoForm K N} (hσ : σ.IsClosed)
     (Ψ : PartialDiffeomorph I K M N ∞) (hsrc : ∀ q, f q ∈ Ψ.source)
@@ -180,13 +186,14 @@ private theorem exists_partialDiffeomorph_source_mpullback_eq (f : SmoothEmbeddi
   exact hq v w
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SecondCountableTopology M] in
-/-- **Correcting a partial diffeomorphism by a diffeomorphism of an open subset of its source.**
-Let `Ψ` be a partial diffeomorphism from `M` to `N`, `W` an open subset of its source, and `Θ` a
-diffeomorphism of `W` pulling `Ψ^* σ` back to `θ` at every point of an open subset `A` of `W`. Then
-`Ψ ∘ Θ` restricts to a diffeomorphism `φ` from `A`, read as an open subset `U₀` of `M`, onto an
-open subset `U₁` of `N`, pulling the restriction of `σ` back to the restriction of `θ`. At every
-point of `U₀` fixed by `Θ`, `φ` agrees with `Ψ`, and it has the same differential as `Ψ` where
-moreover `Θ` has identity differential. -/
+/-- *Correcting a partial diffeomorphism by a diffeomorphism of an open subset of its source.* Let
+{lean}`Ψ` be a partial diffeomorphism from {lean}`M` to {lean}`N`, {lean}`W` an open subset of its
+source, and {lean}`Θ` a diffeomorphism of {lean}`W` pulling $`\Psi^* \sigma` back to {lean}`θ` at
+every point of an open subset {lean}`A` of {lean}`W`. Then $`\Psi \circ \Theta` restricts to a
+diffeomorphism $`\varphi` from {lean}`A`, read as an open subset $`U_0` of {lean}`M`, onto an open
+subset $`U_1` of {lean}`N`, pulling the restriction of {lean}`σ` back to the restriction of
+{lean}`θ`. At every point of $`U_0` fixed by {lean}`Θ`, $`\varphi` agrees with {lean}`Ψ`, and it has
+the same differential as {lean}`Ψ` where moreover {lean}`Θ` has identity differential. -/
 theorem exists_diffeomorph_opens_comp_eq_of_mpullback_eq {θ : SmoothTwoForm I M}
     {σ : SmoothTwoForm K N} (Ψ : PartialDiffeomorph I K M N ∞) {W : Opens M}
     (hWΨ : (W : Set M) ⊆ Ψ.source) (hΨW : ContMDiff I K ∞ (Ψ ∘ (Subtype.val : W → M)))
@@ -238,15 +245,17 @@ theorem exists_diffeomorph_opens_comp_eq_of_mpullback_eq {θ : SmoothTwoForm I M
     -- The base point `ι z` of `W` is `z` in `M`, by `hιval`.
     exact congrArg (fun x : M ↦ θ.val x v) (congrFun hιval z)
 
-/-- **Correcting a partial diffeomorphism to pull `σ` back to `θ` near `f(Q)`.** Let `θ` and `σ`
-be closed two-forms on `M` and `N`, with `M` boundaryless, Hausdorff and second countable, let
-`f : Q → M` be an embedded submanifold, and let `Ψ` be a partial diffeomorphism from `M` to
-`N` whose source contains `f(Q)`. Suppose that `Ψ^* σ` and `θ` have the same pullback to `Q`, and
-that their affine path `θ + s (Ψ^* σ - θ)`, `s ∈ [0, 1]`, is nondegenerate at every point of
-`f(Q)`. Then there are open neighbourhoods `U₀` of `f(Q)` and `U₁` of `Ψ(f(Q))` and a
-diffeomorphism `φ : U₀ → U₁` pulling the restriction of `σ` back to the restriction of `θ`, which
-agrees with `Ψ` at every point of `f(Q)`. At every point of `f(Q)` where the differential of `Ψ`
-carries `σ` to `θ` on the full ambient tangent space, `φ` has the same differential as `Ψ`. -/
+/-- *Correcting a partial diffeomorphism to pull {lean}`σ` back to {lean}`θ` near $`f(Q)`.* Let
+{lean}`θ` and {lean}`σ` be closed two-forms on {lean}`M` and {lean}`N`, with {lean}`M` boundaryless,
+Hausdorff and second countable, let $`f : Q \to M` be an embedded submanifold, and let {lean}`Ψ` be
+a partial diffeomorphism from {lean}`M` to {lean}`N` whose source contains $`f(Q)`. Suppose that
+$`\Psi^* \sigma` and {lean}`θ` have the same pullback to {lean}`Q`, and that their affine path
+$`\theta + s (\Psi^* \sigma - \theta)`, $`s \in [0, 1]`, is nondegenerate at every point of $`f(Q)`.
+Then there are open neighbourhoods $`U_0` of $`f(Q)` and $`U_1` of $`\Psi(f(Q))` and a
+diffeomorphism $`\varphi : U_0 \to U_1` pulling the restriction of {lean}`σ` back to the restriction
+of {lean}`θ`, which agrees with {lean}`Ψ` at every point of $`f(Q)`. At every point of $`f(Q)` where
+the differential of {lean}`Ψ` carries {lean}`σ` to {lean}`θ` on the full ambient tangent space,
+$`\varphi` has the same differential as {lean}`Ψ`. -/
 theorem exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq (f : SmoothEmbedding J I ∞ Q M)
     {θ : SmoothTwoForm I M} (hθ : θ.IsClosed) {σ : SmoothTwoForm K N} (hσ : σ.IsClosed)
     (Ψ : PartialDiffeomorph I K M N ∞) (hsrc : ∀ q, f q ∈ Ψ.source)
@@ -302,15 +311,16 @@ theorem exists_diffeomorph_opens_eq_of_eval₂_mfderiv_eq (f : SmoothEmbedding J
     rw [hpb σ.val, ← hyz, ← SmoothForm.coe_mpullback _ hΨU, hΘ y hy,
       SmoothForm.coe_mpullback_subtype_val_apply]
 
-/-- **Correcting a partial diffeomorphism to pull `σ` back to `θ` near `f(Q)`, keeping its
-differential along `f(Q)`.** Let `θ` and `σ` be
-closed two-forms on `M` and `N`, with `M` boundaryless, Hausdorff and second countable, let
-`f : Q → M` be an embedded submanifold along which `θ` is nondegenerate, and let `Ψ` be a
-partial diffeomorphism from `M` to `N` whose source contains `f(Q)` and whose differential at each
-point of `f(Q)` carries `σ` to `θ` on the full ambient tangent space. Then there are open
-neighbourhoods `U₀` of `f(Q)` and `U₁` of `Ψ(f(Q))` and a diffeomorphism `φ : U₀ → U₁` pulling the
-restriction of `σ` back to the restriction of `θ`, which agrees with `Ψ` at every point of `f(Q)`
-and has the same differential as `Ψ` there. -/
+/-- *Correcting a partial diffeomorphism to pull {lean}`σ` back to {lean}`θ` near $`f(Q)`, keeping
+its differential along $`f(Q)`.* Let {lean}`θ` and {lean}`σ` be closed two-forms on {lean}`M` and
+{lean}`N`, with {lean}`M` boundaryless, Hausdorff and second countable, let $`f : Q \to M` be an
+embedded submanifold along which {lean}`θ` is nondegenerate, and let {lean}`Ψ` be a partial
+diffeomorphism from {lean}`M` to {lean}`N` whose source contains $`f(Q)` and whose differential at
+each point of $`f(Q)` carries {lean}`σ` to {lean}`θ` on the full ambient tangent space. Then there
+are open neighbourhoods $`U_0` of $`f(Q)` and $`U_1` of $`\Psi(f(Q))` and a diffeomorphism
+$`\varphi : U_0 \to U_1` pulling the restriction of {lean}`σ` back to the restriction of {lean}`θ`,
+which agrees with {lean}`Ψ` at every point of $`f(Q)` and has the same differential as {lean}`Ψ`
+there. -/
 theorem exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq (f : SmoothEmbedding J I ∞ Q M)
     {θ : SmoothTwoForm I M} (hθ : θ.IsClosed) (hnd : ∀ q, (θ.bilinFormAt (f q)).Nondegenerate)
     {σ : SmoothTwoForm K N} (hσ : σ.IsClosed) (Ψ : PartialDiffeomorph I K M N ∞)
@@ -334,18 +344,19 @@ section PrescribedDerivative
 
 variable [FiniteDimensional ℝ F] [K.Boundaryless] [T2Space N] [SecondCountableTopology N]
 
-/-- **Symplectic neighbourhood germs with a prescribed ambient derivative.** Let `θ` and `σ` be
-closed two-forms on finite-dimensional boundaryless manifolds `M` and `N`, Hausdorff and second
-countable, let `i : Q → M` be an embedded submanifold along which `θ` is nondegenerate, and
-let `g : Q → N` be a smooth map inducing the topology of `Q`. Let `A q : T_{i q} M → T_{g q} N` be
-linear isomorphisms, smooth in tangent coordinates, which extend the differential of `g` along `i`,
-`A q ∘ d i_q = d g_q`, and carry `σ` to `θ`. Then there are open neighbourhoods `U₀` of `i(Q)` and
-`U₁` of `g(Q)` and a diffeomorphism `φ : U₀ → U₁` pulling `σ` back to `θ`, with `φ (i q) = g q`
-and `d φ_{i q} = A q` for every `q`.
+/-- *Symplectic neighbourhood germs with a prescribed ambient derivative.* Let {lean}`θ` and
+{lean}`σ` be closed two-forms on finite-dimensional boundaryless manifolds {lean}`M` and {lean}`N`,
+Hausdorff and second countable, let $`i : Q \to M` be an embedded submanifold along which {lean}`θ`
+is nondegenerate, and let $`g : Q \to N` be a smooth map inducing the topology of {lean}`Q`. Let
+$`A q : T_{i q} M \to T_{g q} N` be linear isomorphisms, smooth in tangent coordinates, which extend
+the differential of {lean}`g` along {lean}`i`, $`A q \circ d i_q = d g_q`, and carry {lean}`σ` to
+{lean}`θ`. Then there are open neighbourhoods $`U_0` of $`i(Q)` and $`U_1` of $`g(Q)` and a
+diffeomorphism $`\varphi : U_0 \to U_1` pulling {lean}`σ` back to {lean}`θ`, with
+$`\varphi(i(q)) = g(q)` and $`d \varphi_{i q} = A q` for every $`q`.
 
-For a diffeomorphism `e : Q → Q'` onto a second embedded submanifold `j : Q' → N`, the
-case `g = j ∘ e` is a symplectomorphism of neighbourhoods with `φ ∘ i = j ∘ e` realizing a
-symplectic bundle isomorphism `A : i^* TM → j^* TN` over `e`. -/
+For a diffeomorphism $`e : Q \to Q'` onto a second embedded submanifold $`j : Q' \to N`, the case
+$`g = j \circ e` is a symplectomorphism of neighbourhoods with $`\varphi \circ i = j \circ e`
+realizing a symplectic bundle isomorphism $`A : i^* TM \to j^* TN` over $`e`. -/
 theorem exists_diffeomorph_opens_mfderiv_eq (i : SmoothEmbedding J I ∞ Q M) {g : Q → N}
     (hg : ContMDiff J K ∞ g) (hgi : Topology.IsInducing g)
     {θ : SmoothTwoForm I M} (hθ : θ.IsClosed) (hnd : ∀ q, (θ.bilinFormAt (i q)).Nondegenerate)
@@ -381,12 +392,13 @@ theorem exists_diffeomorph_opens_mfderiv_eq (i : SmoothEmbedding J I ∞ Q M) {g
   exact exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq i hθ hnd hσ Ψ
     (fun q ↦ hsrc (mem_range_self q)) hAσ
 
-/-- **Symplectic neighbourhood germs with a prescribed ambient derivative, characterized.** Along an
-embedded submanifold `i : Q → M` with `θ` nondegenerate along it, a map `g : Q → N` and
-linear maps `A q : T_{i q} M → T_{g q} N` are the restriction and the differentials along `i(Q)`
-of a diffeomorphism of open neighbourhoods pulling `σ` back to `θ` exactly when `g` is smooth and
-induces the topology of `Q`, `A` is smooth in tangent coordinates, each `A q` is invertible,
-`A q ∘ d i_q = d g_q`, and each `A q` carries `σ` to `θ`. -/
+/-- *Symplectic neighbourhood germs with a prescribed ambient derivative, characterized.* Along an
+embedded submanifold $`i : Q \to M` with {lean}`θ` nondegenerate along it, a map $`g : Q \to N` and
+linear maps $`A q : T_{i q} M \to T_{g q} N` are the restriction and the differentials along $`i(Q)`
+of a diffeomorphism of open neighbourhoods pulling {lean}`σ` back to {lean}`θ` exactly when
+{lean}`g` is smooth and induces the topology of {lean}`Q`, {lean}`A` is smooth in tangent
+coordinates, each $`A q` is invertible, $`A q \circ d i_q = d g_q`, and each $`A q` carries
+{lean}`σ` to {lean}`θ`. -/
 theorem exists_diffeomorph_opens_mfderiv_eq_iff (i : SmoothEmbedding J I ∞ Q M) {g : Q → N}
     {θ : SmoothTwoForm I M} (hθ : θ.IsClosed) (hnd : ∀ q, (θ.bilinFormAt (i q)).Nondegenerate)
     {σ : SmoothTwoForm K N} (hσ : σ.IsClosed)

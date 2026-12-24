@@ -13,114 +13,129 @@ public import TauCeti.Geometry.Symplectic.Manifold.Torus.Cover
 
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Horizontal curves in a symplectic suspension lie in one leaf and fill it
 
-Let `φ` be a diffeomorphism of a locally compact Hausdorff smooth manifold `M`, let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping torus, with suspension flow
-`[t, x] ↦ [t + s, x]` and vector field `T = ∂_t`, and let `X_φ = (ℝ / ℤ)_s × Y_φ`. The horizontal
-plane field `H = span(∂_s, T)` of `X_φ` is integrable: its leaves are the products
-`(ℝ / ℤ) × γ` of the `s`-circle with one orbit `γ` of the suspension flow.
+Let $`\varphi` be a diffeomorphism of a locally compact Hausdorff smooth manifold $`M`, let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus, with suspension flow $`[t, x] \mapsto [t + s, x]` and vector field $`T = \partial_t`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. The horizontal plane field
+$`H = \operatorname{span}(\partial_s, T)` of $`X_{\varphi}` is integrable: its leaves are the
+products $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the $`s`-circle with one orbit $`\gamma` of
+the suspension flow.
 
-This file proves that every connected curve tangent to `H` lies in a single leaf. If `u : C → X_φ`
-is a differentiable map from a preconnected manifold whose tangent images all lie in `H`, then its
-mapping torus component is tangent to `T`, so it stays in one orbit of the suspension flow
-(`TauCeti.SmoothMappingTorus.range_subset_orbit_flow_of_mfderiv_mem_span`), and
+This file proves that every connected curve tangent to $`H` lies in a single leaf. If
+$`u : C \to X_{\varphi}` is a differentiable map from a preconnected manifold whose tangent images
+all lie in $`H`, then its mapping torus component is tangent to $`T`, so it stays in one orbit of
+the suspension flow
+({name}`TauCeti.SmoothMappingTorus.range_subset_orbit_flow_of_mfderiv_mem_span`), and
 
-`u(C) ⊆ (ℝ / ℤ) × γ`, where `γ` is the orbit of the mapping torus component of any value of `u`.
+$`u(C) \subseteq (\mathbb{R} / \mathbb{Z}) \times \gamma`, where $`\gamma` is the orbit of the
+mapping torus component of any value of $`u`.
 
 Combined with the classification of curves of zero vertical area as horizontal curves
-(`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff`), this
-places every compact connected pseudoholomorphic curve of zero `ω_v`-area, for an almost complex
-structure of block form along it with vertically tamed restriction, inside one product
-`(ℝ / ℤ) × γ`. When `γ` is the orbit through `[0, x]`, this leaf is the image of the orbit torus
-`(s, θ) ↦ (s, [θ, x])` parametrized with the least period of `x`.
+({name}`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff`),
+this places every compact connected pseudoholomorphic curve of zero $`\omega_v`-area, for an almost
+complex structure of block form along it with vertically tamed restriction, inside one product
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma`. When $`\gamma` is the orbit through $`[0, x]`, this leaf
+is the image of the orbit torus $`(s, \theta) \mapsto (s, [\theta, x])` parametrized with the least
+period of $`x`.
 
-For an immersed curve, the orbit `γ` is closed. Let `u` have injective differential, from a compact
-connected boundaryless manifold `C` of dimension at least two. If the mapping torus component of
-`u` had zero differential at some point, the image of the differential of `u` there would lie in
-the line spanned by `∂_s`, which is impossible. So that component is a compact curve tangent to
-`T` with nowhere vanishing differential, and it lies in a closed orbit
-(`TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mfderiv_ne_zero`). Hence the leaf of `u` is the
-embedded torus `(ℝ / ℤ) × γ` over a primitive closed orbit.
+For an immersed curve, the orbit $`\gamma` is closed. Let $`u` have injective differential, from a
+compact connected boundaryless manifold $`C` of dimension at least two. If the mapping torus
+component of $`u` had zero differential at some point, the image of the differential of $`u` there
+would lie in the line spanned by $`\partial_s`, which is impossible. So that component is a compact
+curve tangent to $`T` with nowhere vanishing differential, and it lies in a closed orbit
+({name}`TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mfderiv_ne_zero`). Hence the leaf of $`u` is
+the embedded torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` over a primitive closed orbit.
 
-When `C` is a surface, the curve fills its leaf. The orbit torus `τ : (s, θ) ↦ (s, [θ, x])`, with
-`θ ∈ ℝ / dℤ` for the least period `d` of `x`, is a smooth embedding, so `u` lifts through it to a
-smooth map `v : C → (ℝ / ℤ) × (ℝ / dℤ)` with `u = τ ∘ v`. The differential of `v` is injective
-because that of `u` is, so it is invertible between these two-dimensional tangent spaces, and the
-inverse function theorem makes `v` a local diffeomorphism. Its image is then open, and compact,
-in the connected torus, so `v` is surjective and the image of `u` is exactly `(ℝ / ℤ) × γ`.
-Neither compactness of `M` nor nondegeneracy or closedness of `σ` is used.
+When $`C` is a surface, the curve fills its leaf. The orbit torus
+$`\tau : (s, \theta) \mapsto (s, [\theta, x])`, with $`\theta \in \mathbb{R} / d\mathbb{Z}` for the
+least period $`d` of $`x`, is a smooth embedding, so $`u` lifts through it to a smooth map
+$`v : C \to (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` with $`u = \tau \circ v`.
+The differential of $`v` is injective because that of $`u` is, so it is invertible between these
+two-dimensional tangent spaces, and the inverse function theorem makes $`v` a local diffeomorphism.
+Its image is then open, and compact, in the connected torus, so $`v` is surjective and the image of
+$`u` is exactly $`(\mathbb{R} / \mathbb{Z}) \times \gamma`. Neither compactness of $`M` nor
+nondegeneracy or closedness of $`\sigma` is used.
 
-A pseudoholomorphic curve may have critical points, and for those the orbit is closed as soon as
-the curve is not constant. Suppose `J ∂_s = T` along `u`, and that `x` is not periodic. Then
-`u = (σ, [τ, x])` for a circle-valued `σ` and a smooth real time coordinate `τ`
-(`TauCeti.SmoothMappingTorus.exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`), and the
-Cauchy–Riemann equation says `dτ (j e) = dσ e`. So `τ` is a harmonic function on the compact
-surface `C`, whose conjugate differential is the closed one-form `dσ`. Hence `τ` is constant
-(`TauCeti.SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`), then `dσ = dτ ∘ j = 0`,
-and `u` is constant. A nonconstant curve therefore lies over a primitive closed orbit of least
-period `d > 0`, and it lifts to a smooth map `v` into the orbit torus `(ℝ / ℤ) × (ℝ / dℤ)`.
+A pseudoholomorphic curve may have critical points, and for those the orbit is closed as soon as the
+curve is not constant. Suppose $`J \partial_s = T` along $`u`, and that $`x` is not periodic. Then
+$`u = (\sigma, [\tau, x])` for a circle-valued $`\sigma` and a smooth real time coordinate $`\tau`
+({name}`TauCeti.SmoothMappingTorus.exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`), and the
+Cauchy–Riemann equation says $`d\tau(j(e)) = d\sigma(e)`. So $`\tau` is a harmonic function on the
+compact surface $`C`, whose conjugate differential is the closed one-form $`d\sigma`. Hence $`\tau`
+is constant ({name}`TauCeti.SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`), then
+$`d\sigma = d\tau \circ j = 0`, and $`u` is constant. A nonconstant curve therefore lies over a
+primitive closed orbit of least period $`d > 0`, and it lifts to a smooth map $`v` into the orbit
+torus $`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`.
 
 That lift covers the orbit torus. The orbit torus is a pseudoholomorphic immersion for the standard
-almost complex structure of `(ℝ / ℤ) × (ℝ / dℤ)`, so `v` is pseudoholomorphic too
-(`TauCeti.IsPseudoholomorphicAt.of_comp`), and it is not constant. A nonconstant pseudoholomorphic
-map from a compact surface to the torus has positive area and is therefore onto
-(`TauCeti.surjective_of_isPseudoholomorphicAt_addCircleProd`). So the image of every nonconstant
-horizontal curve, critical points allowed, is the whole torus `(ℝ / ℤ) × γ`. When `C` is
-modelled on the plane `ℝ × ℝ`, the degree with which `v` covers the torus is positive
-(`TauCeti.SmoothMappingTorus.exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`, in
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation`), and it is the number of preimages
-of every regular value (`TauCeti.degree_eq_ncard_of_isPseudoholomorphicAt_addCircleProd`).
+almost complex structure of $`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`, so $`v`
+is pseudoholomorphic too ({name}`TauCeti.IsPseudoholomorphicAt.of_comp`), and it is not constant. A
+nonconstant pseudoholomorphic map from a compact surface to the torus has positive area and is
+therefore onto ({name}`TauCeti.surjective_of_isPseudoholomorphicAt_addCircleProd`). So the image of
+every nonconstant horizontal curve, critical points allowed, is the whole torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma`. When $`C` is modelled on the plane
+$`\mathbb{R} \times \mathbb{R}`, the degree with which $`v` covers the torus is positive
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation")}`TauCeti.SmoothMappingTorus.exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`,
+in {module -checked}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation`), and it is the
+number of preimages of every regular value
+({name}`TauCeti.degree_eq_ncard_of_isPseudoholomorphicAt_addCircleProd`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothMappingTorus`.
+All declarations are in the namespace {name}`TauCeti.SmoothMappingTorus`.
 
-* `range_subset_univ_prod_orbit_flow_of_mfderiv_mem_suspensionHorizontalSubspace`: a
-  differentiable map from a preconnected manifold with horizontal tangent images lies in one leaf
-  `(ℝ / ℤ) × γ`.
-* `range_subset_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`: that leaf is the
-  image of an orbit torus.
-* `minimalPeriod_pos_of_mfderiv_mem_suspensionHorizontalSubspace`: for a compact immersed
-  horizontal curve, the orbit is closed.
-* `exists_contMDiff_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace`: a horizontal
-  curve over a closed orbit lifts smoothly to its orbit torus.
-* `exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace`: a
-  compact connected immersed horizontal surface factors through the orbit torus by a surjective
+* {forward (full := TauCeti.SmoothMappingTorus.range_subset_univ_prod_orbit_flow_of_mfderiv_mem_suspensionHorizontalSubspace)}`range_subset_univ_prod_orbit_flow_of_mfderiv_mem_suspensionHorizontalSubspace`:
+  a differentiable map from a preconnected manifold with horizontal tangent images lies in one leaf
+  $`(\mathbb{R} / \mathbb{Z}) \times \gamma`.
+* {forward (full := TauCeti.SmoothMappingTorus.range_subset_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace)}`range_subset_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`:
+  that leaf is the image of an orbit torus.
+* {forward (full := TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mfderiv_mem_suspensionHorizontalSubspace)}`minimalPeriod_pos_of_mfderiv_mem_suspensionHorizontalSubspace`:
+  for a compact immersed horizontal curve, the orbit is closed.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_contMDiff_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace)}`exists_contMDiff_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace`:
+  a horizontal curve over a closed orbit lifts smoothly to its orbit torus.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace)}`exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace`:
+  a compact connected immersed horizontal surface factors through the orbit torus by a surjective
   local diffeomorphism.
-* `range_eq_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`: its image is exactly
-  the image of the orbit torus.
-* `range_subset_univ_prod_orbit_flow_of_integralTopForm_eq_zero`: a compact connected
-  pseudoholomorphic curve of zero vertical area lies in one leaf.
-* `mfderiv_eq_zero_of_minimalPeriod_eq_zero`: a compact connected pseudoholomorphic horizontal
-  curve over an orbit that is not closed is constant.
-* `minimalPeriod_pos_of_mfderiv_ne_zero_of_isPseudoholomorphicAt`: a nonconstant compact connected
-  pseudoholomorphic horizontal curve lies over a closed orbit.
-* `minimalPeriod_pos_of_integralTopForm_eq_zero`: for a compact connected immersed
-  pseudoholomorphic curve of zero vertical area, that leaf lies over a closed orbit.
-* `minimalPeriod_pos_of_integralTopForm_eq_zero_of_mfderiv_ne_zero`: the same for every
-  nonconstant curve of zero vertical area, without the immersion hypothesis.
-* `range_eq_range_orbitTorus_of_integralTopForm_eq_zero`: the image of a compact connected
-  immersed curve of zero vertical area is exactly the orbit torus `(ℝ / ℤ) × γ` over that
-  primitive closed orbit.
-* `exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt`: a nonconstant compact connected
-  pseudoholomorphic horizontal curve factors through its orbit torus by a surjective
-  pseudoholomorphic map.
-* `range_eq_range_orbitTorus_of_mfderiv_ne_zero_of_isPseudoholomorphicAt`,
-  `range_eq_range_orbitTorus_of_integralTopForm_eq_zero_of_mfderiv_ne_zero`: the image of a
-  nonconstant horizontal curve, and of a nonconstant curve of zero vertical area, is exactly the
-  orbit torus, without the immersion hypothesis.
+* {forward (full := TauCeti.SmoothMappingTorus.range_eq_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace)}`range_eq_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`:
+  its image is exactly the image of the orbit torus.
+* {forward (full := TauCeti.SmoothMappingTorus.range_subset_univ_prod_orbit_flow_of_integralTopForm_eq_zero)}`range_subset_univ_prod_orbit_flow_of_integralTopForm_eq_zero`:
+  a compact connected pseudoholomorphic curve of zero vertical area lies in one leaf.
+* {forward (full := TauCeti.SmoothMappingTorus.mfderiv_eq_zero_of_minimalPeriod_eq_zero)}`mfderiv_eq_zero_of_minimalPeriod_eq_zero`:
+  a compact connected pseudoholomorphic horizontal curve over an orbit that is not closed is
+  constant.
+* {forward (full := TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mfderiv_ne_zero_of_isPseudoholomorphicAt)}`minimalPeriod_pos_of_mfderiv_ne_zero_of_isPseudoholomorphicAt`:
+  a nonconstant compact connected pseudoholomorphic horizontal curve lies over a closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_integralTopForm_eq_zero)}`minimalPeriod_pos_of_integralTopForm_eq_zero`:
+  for a compact connected immersed pseudoholomorphic curve of zero vertical area, that leaf lies
+  over a closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_integralTopForm_eq_zero_of_mfderiv_ne_zero)}`minimalPeriod_pos_of_integralTopForm_eq_zero_of_mfderiv_ne_zero`:
+  the same for every nonconstant curve of zero vertical area, without the immersion hypothesis.
+* {forward (full := TauCeti.SmoothMappingTorus.range_eq_range_orbitTorus_of_integralTopForm_eq_zero)}`range_eq_range_orbitTorus_of_integralTopForm_eq_zero`:
+  the image of a compact connected immersed curve of zero vertical area is exactly the orbit torus
+  $`(\mathbb{R} / \mathbb{Z}) \times \gamma` over that primitive closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt)}`exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt`:
+  a nonconstant compact connected pseudoholomorphic horizontal curve factors through its orbit torus
+  by a surjective pseudoholomorphic map.
+* {forward (full := TauCeti.SmoothMappingTorus.range_eq_range_orbitTorus_of_mfderiv_ne_zero_of_isPseudoholomorphicAt)}`range_eq_range_orbitTorus_of_mfderiv_ne_zero_of_isPseudoholomorphicAt`,
+  {forward (full := TauCeti.SmoothMappingTorus.range_eq_range_orbitTorus_of_integralTopForm_eq_zero_of_mfderiv_ne_zero)}`range_eq_range_orbitTorus_of_integralTopForm_eq_zero_of_mfderiv_ne_zero`:
+  the image of a nonconstant horizontal curve, and of a nonconstant curve of zero vertical area, is
+  exactly the orbit torus, without the immersion hypothesis.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354 (holomorphic curves in `ℝ × Y_φ` on which `ω_φ`
-  vanishes).
-* Eleny-Nicoleta Ionel and Thomas H. Parker, *Gromov invariants and symplectic maps*,
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
+  Geometric Topology 5 (2005), 301–354 (holomorphic curves in $`\mathbb{R} \times Y_{\varphi}` on
+  which $`\omega_{\varphi}` vanishes).
+* Eleny-Nicoleta Ionel and Thomas H. Parker, _Gromov invariants and symplectic maps_,
   Mathematische Annalen 314 (1999), 127–158 (pseudoholomorphic tori over periodic orbits in
-  `S¹ × Y_φ`).
+  $`S^1 \times Y_{\varphi}`).
 -/
 
 public section
@@ -141,10 +156,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {C : Type*} [TopologicalSpace C]
   [ChartedSpace H' C] {u : C → UnitAddCircle × SmoothMappingTorus φ}
 
-/-- **Horizontal curves lie in one leaf.** Let `u` be a differentiable map from a preconnected
-manifold into `X_φ = (ℝ / ℤ) × Y_φ` whose tangent images all lie in the horizontal plane
-`span(∂_s, T)`. Then the image of `u` lies in the product `(ℝ / ℤ) × γ` of the circle with the
-orbit `γ` of the suspension flow through the mapping torus component of any value of `u`. -/
+/-- *Horizontal curves lie in one leaf.* Let {lean}`u` be a differentiable map from a preconnected
+manifold into $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` whose tangent images all
+lie in the horizontal plane $`\operatorname{span}(\partial_s, T)`. Then the image of {lean}`u` lies
+in the product $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the circle with the orbit $`\gamma` of
+the suspension flow through the mapping torus component of any value of {lean}`u`. -/
 theorem range_subset_univ_prod_orbit_flow_of_mfderiv_mem_suspensionHorizontalSubspace
     [IsManifold I' 1 C] [PreconnectedSpace C]
     (hu : MDifferentiable I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) u)
@@ -157,12 +173,13 @@ theorem range_subset_univ_prod_orbit_flow_of_mfderiv_mem_suspensionHorizontalSub
     (fun c e ↦ mfderiv_snd_comp_mem_span_of_mem_suspensionHorizontalSubspace (hu c) (hH c e)) c
     ⟨c', rfl⟩⟩
 
-/-- **Horizontal curves lie in one orbit torus.** Let `u` be a differentiable map from a
-preconnected manifold into `X_φ = (ℝ / ℤ) × Y_φ` whose tangent images all lie in the horizontal
-plane `span(∂_s, T)`, and let `(s, [t, x])` be one of its values. Then the image of `u` lies in
-the image `(ℝ / ℤ) × γ` of the orbit torus of the orbit `γ` through `[0, x]`, parametrized with
-the least period of `x`. When `x` is not periodic, that least period is zero and `γ` is the whole
-orbit line. -/
+/-- *Horizontal curves lie in one orbit torus.* Let {lean}`u` be a differentiable map from a
+preconnected manifold into $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` whose
+tangent images all lie in the horizontal plane $`\operatorname{span}(\partial_s, T)`, and let
+$`(s, [t, x])` be one of its values. Then the image of {lean}`u` lies in the image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the orbit torus of the orbit $`\gamma` through
+$`[0, x]`, parametrized with the least period of {lean}`x`. When {lean}`x` is not periodic, that
+least period is zero and $`\gamma` is the whole orbit line. -/
 theorem range_subset_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace
     [IsManifold I' 1 C] [PreconnectedSpace C]
     (hu : MDifferentiable I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) u)
@@ -176,13 +193,14 @@ theorem range_subset_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspac
   rw [range_orbitTorus, range_closedOrbit, horbit]
   exact range_subset_univ_prod_orbit_flow_of_mfderiv_mem_suspensionHorizontalSubspace hu hH c
 
-/-- **Compact immersed horizontal curves lie over closed orbits.** Let `u` be a differentiable
-map with injective differential from a compact connected boundaryless manifold of dimension at
-least two into `X_φ = (ℝ / ℤ) × Y_φ`, whose tangent images all lie in the horizontal plane
-`span(∂_s, T)`. Then for every value `(s, [t, x])` of `u`, the point `x` is periodic for `φ`:
-its least period is positive. So the orbit torus containing the image of `u`
-(`range_subset_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`) is the embedded
-torus `(ℝ / ℤ) × γ` over a primitive closed orbit `γ`. -/
+/-- *Compact immersed horizontal curves lie over closed orbits.* Let {lean}`u` be a differentiable
+map with injective differential from a compact connected boundaryless manifold of dimension at least
+two into $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, whose tangent images all lie
+in the horizontal plane $`\operatorname{span}(\partial_s, T)`. Then for every value $`(s, [t, x])`
+of {lean}`u`, the point {lean}`x` is periodic for {lean}`φ`: its least period is positive. So the
+orbit torus containing the image of {lean}`u`
+({name}`range_subset_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`) is the embedded
+torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` over a primitive closed orbit $`\gamma`. -/
 theorem minimalPeriod_pos_of_mfderiv_mem_suspensionHorizontalSubspace [IsManifold I' 1 C]
     [I'.Boundaryless] [CompactSpace C] [PreconnectedSpace C] (h2 : 2 ≤ Module.finrank ℝ E')
     (hu : MDifferentiable I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) u)
@@ -213,11 +231,13 @@ theorem minimalPeriod_pos_of_mfderiv_mem_suspensionHorizontalSubspace [IsManifol
   rw [Module.finrank_self] at hle
   omega
 
-/-- **Horizontal curves over a closed orbit lift to its orbit torus.** Let `u` be a smooth map from
-a preconnected manifold into `X_φ = (ℝ / ℤ) × Y_φ`, whose tangent images all lie in the horizontal
-plane `span(∂_s, T)`, and let `(s, [t, x])` be one of its values, where `x` has positive least
-period `d`. Then `u` factors as `u = τ ∘ v` through the orbit torus
-`τ : (ℝ / ℤ) × (ℝ / dℤ) → X_φ`, `(s, θ) ↦ (s, [θ, x])`, by a smooth map `v`. -/
+/-- *Horizontal curves over a closed orbit lift to its orbit torus.* Let {lean}`u` be a smooth map
+from a preconnected manifold into $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`,
+whose tangent images all lie in the horizontal plane $`\operatorname{span}(\partial_s, T)`, and let
+$`(s, [t, x])` be one of its values, where {lean}`x` has positive least period {lean}`d`. Then
+{lean}`u` factors as $`u = \tau \circ v` through the orbit torus
+$`\tau : (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z}) \to X_{\varphi}`,
+$`(s, \theta) \mapsto (s, [\theta, x])`, by a smooth map $`v`. -/
 theorem exists_contMDiff_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace
     [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I' ∞ C] [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -241,13 +261,15 @@ theorem exists_contMDiff_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalS
   exact ⟨v, fun c' ↦ (ContMDiffAt.iff_comp_isImmersionAt (hemb.isImmersion.isImmersionAt (v c'))).2
     ⟨hvcont.continuousAt, hτv ▸ hu c'⟩, hτv⟩
 
-/-- **Compact immersed horizontal surfaces cover an orbit torus.** Let `u` be a smooth map with
-injective differential from a compact connected boundaryless surface `C` into
-`X_φ = (ℝ / ℤ) × Y_φ`, whose tangent images all lie in the horizontal plane `span(∂_s, T)`, and
-let `(s, [t, x])` be one of its values, where `x` has least period `d`. Then `u` factors as
-`u = τ ∘ v` through the orbit torus `τ : (ℝ / ℤ) × (ℝ / dℤ) → X_φ`, `(s, θ) ↦ (s, [θ, x])`, by a
-surjective smooth local diffeomorphism `v`. In particular `u` maps onto the whole torus
-`(ℝ / ℤ) × γ`. -/
+/-- *Compact immersed horizontal surfaces cover an orbit torus.* Let {lean}`u` be a smooth map with
+injective differential from a compact connected boundaryless surface {lean}`C` into
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, whose tangent images all lie in the
+horizontal plane $`\operatorname{span}(\partial_s, T)`, and let $`(s, [t, x])` be one of its values,
+where {lean}`x` has least period {lean}`d`. Then {lean}`u` factors as $`u = \tau \circ v` through
+the orbit torus
+$`\tau : (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z}) \to X_{\varphi}`,
+$`(s, \theta) \mapsto (s, [\theta, x])`, by a surjective smooth local diffeomorphism $`v`. In
+particular {lean}`u` maps onto the whole torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma`. -/
 theorem exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace
     [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I' ∞ C] [I'.Boundaryless]
     [CompactSpace C] [ConnectedSpace C] (h2 : Module.finrank ℝ E' = 2)
@@ -281,12 +303,13 @@ theorem exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHo
   exact IsClopen.eq_univ ⟨(isCompact_range hvsmooth.continuous).isClosed, hloc.isOpen_range⟩
     (range_nonempty v)
 
-/-- **Compact immersed horizontal surfaces fill one leaf.** Let `u` be a smooth map with
-injective differential from a compact connected boundaryless surface `C` into
-`X_φ = (ℝ / ℤ) × Y_φ`, whose tangent images all lie in the horizontal plane `span(∂_s, T)`, and
-let `(s, [t, x])` be one of its values. Then the image of `u` is exactly the image
-`(ℝ / ℤ) × γ` of the orbit torus of the closed orbit `γ` through `[0, x]`, parametrized with the
-least period of `x`, which is positive. -/
+/-- *Compact immersed horizontal surfaces fill one leaf.* Let {lean}`u` be a smooth map with
+injective differential from a compact connected boundaryless surface {lean}`C` into
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, whose tangent images all lie in the
+horizontal plane $`\operatorname{span}(\partial_s, T)`, and let $`(s, [t, x])` be one of its values.
+Then the image of {lean}`u` is exactly the image $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the
+orbit torus of the closed orbit $`\gamma` through $`[0, x]`, parametrized with the least period of
+{lean}`x`, which is positive. -/
 theorem range_eq_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace
     [I.Boundaryless] [FiniteDimensional ℝ E] [IsManifold I' ∞ C] [I'.Boundaryless]
     [CompactSpace C] [ConnectedSpace C] (h2 : Module.finrank ℝ E' = 2)
@@ -311,9 +334,10 @@ variable [IsManifold I' ∞ C] [FiniteDimensional ℝ E'] {σ : SmoothTwoForm I 
   {j : SmoothAlmostComplexStructure I' C} {o : Manifold.Orientation I' C (Fin 2)}
 
 omit [FiniteDimensional ℝ E'] in
-/-- The differential of a map `u = (σ, [τ, x])` into one leaf `(ℝ / ℤ) × {[r, x]}`, with a
-smooth time coordinate `τ`, in the frame `(∂_s, T)`: `du e = dσ(e) ∂_s + dτ(e) T`. Here
-`dσ(e)` is the value of the pulled back time form `σ^* ds` of the circle. -/
+/-- The differential of a map $`u = (\sigma, [\tau, x])` into one leaf
+$`(\mathbb{R} / \mathbb{Z}) \times \{[r, x]\}`, with a smooth time coordinate {lean}`τ`, in the
+frame $`(\partial_s, T)`: $`du(e) = d\sigma(e) \, \partial_s + d\tau(e) \, T`. Here $`d\sigma(e)` is
+the value of the pulled back time form $`\sigma^* ds` of the circle. -/
 private theorem mfderiv_apply_eq_of_forall_snd_eq_mk
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) {τ : C → ℝ}
     (hτ : ContMDiff I' 𝓘(ℝ) ∞ τ) {x : M} (hτx : ∀ c, (u c).2 = mk φ (τ c) x)
@@ -370,9 +394,10 @@ private theorem mfderiv_apply_eq_of_forall_snd_eq_mk
     rw [smul_zero, zero_add, ← h2, hsnd]
 
 omit [FiniteDimensional ℝ E'] in
-/-- The Cauchy–Riemann equation for a map `u = (σ, [τ, x])` into one leaf, when `J ∂_s = T`:
-since `J (a ∂_s + b T) = -b ∂_s + a T`, the identity `du (j e) = J (du e)` gives
-`dτ (j e) = dσ(e)`, where `dσ(e)` is the value of the pulled back time form `σ^* ds`. -/
+/-- The Cauchy–Riemann equation for a map $`u = (\sigma, [\tau, x])` into one leaf, when
+$`J \partial_s = T`: since $`J(a \partial_s + b T) = -b \partial_s + a T`, the identity
+$`\operatorname{du}(j(e)) = J(\operatorname{du}(e))` gives $`d\tau(j(e)) = d\sigma(e)`, where
+$`d\sigma(e)` is the value of the pulled back time form $`\sigma^* ds`. -/
 private theorem mvfderiv_apply_almostComplex_eq_of_forall_snd_eq_mk
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) {τ : C → ℝ}
     (hτ : ContMDiff I' 𝓘(ℝ) ∞ τ) {x : M} (hτx : ∀ c, (u c).2 = mk φ (τ c) x) {c : C}
@@ -403,18 +428,20 @@ private theorem mvfderiv_apply_almostComplex_eq_of_forall_snd_eq_mk
   -- `h2` reads `dτ (j e) • 1 = dσ(e) • 1` in the tangent line of the circle, which is `ℝ`.
   exact (mul_one (mvfderiv I' τ c (j c e))).symm.trans (h2.trans (mul_one (_ : ℝ)))
 
-/-- **Pseudoholomorphic horizontal curves over orbits that are not closed are constant.** Let `u`
-be a smooth pseudoholomorphic map from a compact connected boundaryless surface `C`, oriented so
-that the frames `(e, j e)` are positive, into `X_φ` with an almost complex structure satisfying
-`J ∂_s = T` along the image of `u`, and let every tangent image of `u` lie in the horizontal plane
-`span(∂_s, T)`. If `(s, [t, x])` is a value of `u` with `x` not periodic for `φ`, then `u` has zero
-differential everywhere.
+/-- *Pseudoholomorphic horizontal curves over orbits that are not closed are constant.* Let
+{lean}`u` be a smooth pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`,
+oriented so that the frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost complex
+structure satisfying $`J \partial_s = T` along the image of {lean}`u`, and let every tangent image
+of {lean}`u` lie in the horizontal plane $`\operatorname{span}(\partial_s, T)`. If $`(s, [t, x])` is
+a value of {lean}`u` with {lean}`x` not periodic for {lean}`φ`, then {lean}`u` has zero differential
+everywhere.
 
-Indeed `u = (σ, [τ, x])` for a circle-valued `σ` and a smooth real `τ`
-(`exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`), and the Cauchy–Riemann equation with
-`J ∂_s = T`, `J T = -∂_s` says `dτ (j e) = dσ e`. So the conjugate differential of `τ` is the
-closed one-form `dσ`, and `τ` is constant
-(`SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`); then `dσ = dτ ∘ j = 0` too. -/
+Indeed $`u = (\sigma, [\tau, x])` for a circle-valued $`\sigma` and a smooth real $`\tau`
+({name}`exists_contMDiff_eq_mk_of_minimalPeriod_eq_zero`), and the Cauchy–Riemann equation with
+$`J \partial_s = T`, $`J T = -\partial_s` says $`d\tau(j(e)) = d\sigma(e)`. So the conjugate
+differential of $`\tau` is the closed one-form $`d\sigma`, and $`\tau` is constant
+({name}`SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`); then
+$`d\sigma = d\tau \circ j = 0` too. -/
 theorem mfderiv_eq_zero_of_minimalPeriod_eq_zero [I'.Boundaryless] [T2Space C] [CompactSpace C]
     [PreconnectedSpace C] (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -440,13 +467,15 @@ theorem mfderiv_eq_zero_of_minimalPeriod_eq_zero [I'.Boundaryless] [T2Space C] [
     zero_smul, zero_smul, add_zero]
   rfl
 
-/-- **Nonconstant pseudoholomorphic horizontal curves lie over closed orbits.** Let `u` be a smooth
-pseudoholomorphic map from a compact connected boundaryless surface `C`, oriented so that the
-frames `(e, j e)` are positive, into `X_φ` with an almost complex structure satisfying `J ∂_s = T`
-along the image of `u`, and let every tangent image of `u` lie in the horizontal plane
-`span(∂_s, T)`. If the differential of `u` is nonzero somewhere, then for every value `(s, [t, x])`
-of `u`, the point `x` is periodic for `φ`: its least period is positive. Unlike
-`minimalPeriod_pos_of_mfderiv_mem_suspensionHorizontalSubspace`, `u` may have critical points. -/
+/-- *Nonconstant pseudoholomorphic horizontal curves lie over closed orbits.* Let {lean}`u` be a
+smooth pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`, oriented so
+that the frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost complex structure
+satisfying $`J \partial_s = T` along the image of {lean}`u`, and let every tangent image of
+{lean}`u` lie in the horizontal plane $`\operatorname{span}(\partial_s, T)`. If the differential of
+{lean}`u` is nonzero somewhere, then for every value $`(s, [t, x])` of {lean}`u`, the point
+{lean}`x` is periodic for {lean}`φ`: its least period is positive. Unlike
+{name}`minimalPeriod_pos_of_mfderiv_mem_suspensionHorizontalSubspace`, {lean}`u` may have critical
+points. -/
 theorem minimalPeriod_pos_of_mfderiv_ne_zero_of_isPseudoholomorphicAt [I'.Boundaryless]
     [T2Space C] [CompactSpace C] [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -462,16 +491,18 @@ theorem minimalPeriod_pos_of_mfderiv_ne_zero_of_isPseudoholomorphicAt [I'.Bounda
   Nat.pos_of_ne_zero fun hx ↦
     hne (mfderiv_eq_zero_of_minimalPeriod_eq_zero hu ho hhol hS hH hc hx c₀)
 
-/-- **Nonconstant pseudoholomorphic horizontal curves cover their orbit torus.** Let `u` be a smooth
-pseudoholomorphic map from a compact connected boundaryless surface `C`, oriented so that the
-frames `(e, j e)` are positive, into `X_φ` with an almost complex structure satisfying `J ∂_s = T`
-along the image of `u`, and let every tangent image of `u` lie in the horizontal plane
-`span(∂_s, T)`. Suppose the differential of `u` is nonzero somewhere, and let `(s, [t, x])` be a
-value of `u`, where `x` has least period `d`. Then `u = τ ∘ v` for the orbit torus
-`τ : (ℝ / ℤ) × (ℝ / dℤ) → X_φ`, `(s, θ) ↦ (s, [θ, x])`, and a smooth map `v` that is
-pseudoholomorphic for the standard structure of the torus and onto. Unlike
-`exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace`, `u`
-may have critical points, and then `v` need not be a local diffeomorphism. -/
+/-- *Nonconstant pseudoholomorphic horizontal curves cover their orbit torus.* Let {lean}`u` be a
+smooth pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`, oriented so
+that the frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost complex structure
+satisfying $`J \partial_s = T` along the image of {lean}`u`, and let every tangent image of
+{lean}`u` lie in the horizontal plane $`\operatorname{span}(\partial_s, T)`. Suppose the
+differential of {lean}`u` is nonzero somewhere, and let $`(s, [t, x])` be a value of {lean}`u`,
+where {lean}`x` has least period {lean}`d`. Then $`u = \tau \circ v` for the orbit torus
+$`\tau : (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z}) \to X_{\varphi}`,
+$`(s, \theta) \mapsto (s, [\theta, x])`, and a smooth map $`v` that is pseudoholomorphic for the
+standard structure of the torus and onto. Unlike
+{name}`exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_mfderiv_mem_suspensionHorizontalSubspace`,
+{lean}`u` may have critical points, and then $`v` need not be a local diffeomorphism. -/
 theorem exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt [I.Boundaryless]
     [FiniteDimensional ℝ E] [I'.Boundaryless] [T2Space C] [CompactSpace C] [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -518,15 +549,16 @@ theorem exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt [I.Boundar
     hne (by rw [hchain, h0, ContinuousLinearMap.comp_zero]; rfl)
   exact ⟨v, hv, hvhol, surjective_of_isPseudoholomorphicAt_addCircleProd ho hv hvhol hvne, hτv⟩
 
-/-- **Nonconstant pseudoholomorphic horizontal curves fill one leaf.** Let `u` be a smooth
-pseudoholomorphic map from a compact connected boundaryless surface `C`, oriented so that the
-frames `(e, j e)` are positive, into `X_φ` with an almost complex structure satisfying `J ∂_s = T`
-along the image of `u`, and let every tangent image of `u` lie in the horizontal plane
-`span(∂_s, T)`. If the differential of `u` is nonzero somewhere, then for every value
-`(s, [t, x])` of `u`, the image of `u` is exactly the image `(ℝ / ℤ) × γ` of the orbit torus of the
-primitive closed orbit `γ` through `[0, x]`. Unlike
-`range_eq_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`, `u` may have critical
-points. -/
+/-- *Nonconstant pseudoholomorphic horizontal curves fill one leaf.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`, oriented so that the
+frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost complex structure satisfying
+$`J \partial_s = T` along the image of {lean}`u`, and let every tangent image of {lean}`u` lie in
+the horizontal plane $`\operatorname{span}(\partial_s, T)`. If the differential of {lean}`u` is
+nonzero somewhere, then for every value $`(s, [t, x])` of {lean}`u`, the image of {lean}`u` is
+exactly the image $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the orbit torus of the primitive
+closed orbit $`\gamma` through $`[0, x]`. Unlike
+{name}`range_eq_range_orbitTorus_of_mfderiv_mem_suspensionHorizontalSubspace`, {lean}`u` may have
+critical points. -/
 theorem range_eq_range_orbitTorus_of_mfderiv_ne_zero_of_isPseudoholomorphicAt [I.Boundaryless]
     [FiniteDimensional ℝ E] [I'.Boundaryless] [T2Space C] [CompactSpace C] [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -546,12 +578,13 @@ theorem range_eq_range_orbitTorus_of_mfderiv_ne_zero_of_isPseudoholomorphicAt [I
     ho hhol hS hH hne hc (isPeriodicPt_minimalPeriod φ x) rfl
   rw [← hτv, range_comp, hsurj.range_eq, image_univ]
 
-/-- **Curves of zero vertical area lie in one leaf.** Let `u` be a smooth pseudoholomorphic map
-from a compact connected surface `C`, oriented so that the frames `(e, j e)` are positive, into
-`X_φ` with an almost complex structure of block form along the image of `u` whose vertical
-restriction is tamed by `ω_v`. If the vertical area `∫_C u^* ω_v` vanishes, then the image of `u`
-lies in the product `(ℝ / ℤ) × γ` of the circle with the orbit `γ` of the suspension flow through
-the mapping torus component of any value of `u`. -/
+/-- *Curves of zero vertical area lie in one leaf.* Let {lean}`u` be a smooth pseudoholomorphic map
+from a compact connected surface {lean}`C`, oriented so that the frames $`(e, j(e))` are positive,
+into $`X_{\varphi}` with an almost complex structure of block form along the image of {lean}`u`
+whose vertical restriction is tamed by $`\omega_v`. If the vertical area $`\int_C u^* \omega_v`
+vanishes, then the image of {lean}`u` lies in the product $`(\mathbb{R} / \mathbb{Z}) \times \gamma`
+of the circle with the orbit $`\gamma` of the suspension flow through the mapping torus component of
+any value of {lean}`u`. -/
 theorem range_subset_univ_prod_orbit_flow_of_integralTopForm_eq_zero [CompactSpace C]
     [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -572,12 +605,13 @@ theorem range_subset_univ_prod_orbit_flow_of_integralTopForm_eq_zero [CompactSpa
     (hu.mdifferentiable (by simp))
     ((integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff hu ho hhol hS hV htame).1 h0) c
 
-/-- **Compact immersed curves of zero vertical area lie over closed orbits.** Let `u` be a smooth
-pseudoholomorphic map with injective differential from a compact connected boundaryless surface
-`C`, oriented so that the frames `(e, j e)` are positive, into `X_φ` with an almost complex
-structure of block form along the image of `u` whose vertical restriction is tamed by `ω_v`. If
-the vertical area `∫_C u^* ω_v` vanishes, then for every value `(s, [t, x])` of `u`, the point `x`
-is periodic for `φ`: its least period is positive. -/
+/-- *Compact immersed curves of zero vertical area lie over closed orbits.* Let {lean}`u` be a
+smooth pseudoholomorphic map with injective differential from a compact connected boundaryless
+surface {lean}`C`, oriented so that the frames $`(e, j(e))` are positive, into $`X_{\varphi}` with
+an almost complex structure of block form along the image of {lean}`u` whose vertical restriction is
+tamed by $`\omega_v`. If the vertical area $`\int_C u^* \omega_v` vanishes, then for every value
+$`(s, [t, x])` of {lean}`u`, the point {lean}`x` is periodic for {lean}`φ`: its least period is
+positive. -/
 theorem minimalPeriod_pos_of_integralTopForm_eq_zero [I'.Boundaryless] [CompactSpace C]
     [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -600,12 +634,13 @@ theorem minimalPeriod_pos_of_integralTopForm_eq_zero [I'.Boundaryless] [CompactS
     ((integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff hu ho hhol hS hV htame).1 h0)
     hinj hc
 
-/-- **Nonconstant curves of zero vertical area lie over closed orbits.** Let `u` be a smooth
-pseudoholomorphic map from a compact connected boundaryless surface `C`, oriented so that the
-frames `(e, j e)` are positive, into `X_φ` with an almost complex structure of block form along the
-image of `u` whose vertical restriction is tamed by `ω_v`. If the vertical area `∫_C u^* ω_v`
-vanishes and `u` is not constant, then for every value `(s, [t, x])` of `u`, the point `x` is
-periodic for `φ`: its least period is positive. No immersion hypothesis is needed. -/
+/-- *Nonconstant curves of zero vertical area lie over closed orbits.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`, oriented so that the
+frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost complex structure of block form
+along the image of {lean}`u` whose vertical restriction is tamed by $`\omega_v`. If the vertical
+area $`\int_C u^* \omega_v` vanishes and {lean}`u` is not constant, then for every value
+$`(s, [t, x])` of {lean}`u`, the point {lean}`x` is periodic for {lean}`φ`: its least period is
+positive. No immersion hypothesis is needed. -/
 theorem minimalPeriod_pos_of_integralTopForm_eq_zero_of_mfderiv_ne_zero [I'.Boundaryless]
     [T2Space C] [CompactSpace C] [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -627,13 +662,14 @@ theorem minimalPeriod_pos_of_integralTopForm_eq_zero_of_mfderiv_ne_zero [I'.Boun
     ((integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff hu ho hhol hS hV htame).1 h0)
     hne hc
 
-/-- **Compact immersed curves of zero vertical area fill one leaf.** Let `u` be a smooth
+/-- *Compact immersed curves of zero vertical area fill one leaf.* Let {lean}`u` be a smooth
 pseudoholomorphic map with injective differential from a compact connected boundaryless surface
-`C`, oriented so that the frames `(e, j e)` are positive, into `X_φ` with an almost complex
-structure of block form along the image of `u` whose vertical restriction is tamed by `ω_v`. If
-the vertical area `∫_C u^* ω_v` vanishes, then for every value `(s, [t, x])` of `u`, the image of
-`u` is exactly the image `(ℝ / ℤ) × γ` of the orbit torus of the primitive closed orbit `γ`
-through `[0, x]`. -/
+{lean}`C`, oriented so that the frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost
+complex structure of block form along the image of {lean}`u` whose vertical restriction is tamed by
+$`\omega_v`. If the vertical area $`\int_C u^* \omega_v` vanishes, then for every value
+$`(s, [t, x])` of {lean}`u`, the image of {lean}`u` is exactly the image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the orbit torus of the primitive closed orbit
+$`\gamma` through $`[0, x]`. -/
 theorem range_eq_range_orbitTorus_of_integralTopForm_eq_zero [I.Boundaryless]
     [FiniteDimensional ℝ E] [I'.Boundaryless] [CompactSpace C] [ConnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
@@ -657,13 +693,14 @@ theorem range_eq_range_orbitTorus_of_integralTopForm_eq_zero [I.Boundaryless]
     ((integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff hu ho hhol hS hV htame).1 h0)
     hinj hc
 
-/-- **Nonconstant curves of zero vertical area fill one leaf.** Let `u` be a smooth
-pseudoholomorphic map from a compact connected boundaryless surface `C`, oriented so that the
-frames `(e, j e)` are positive, into `X_φ` with an almost complex structure of block form along the
-image of `u` whose vertical restriction is tamed by `ω_v`. If the vertical area `∫_C u^* ω_v`
-vanishes and `u` is not constant, then for every value `(s, [t, x])` of `u`, the image of `u` is
-exactly the image `(ℝ / ℤ) × γ` of the orbit torus of the primitive closed orbit `γ` through
-`[0, x]`. No immersion hypothesis is needed. -/
+/-- *Nonconstant curves of zero vertical area fill one leaf.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`, oriented so that the
+frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost complex structure of block form
+along the image of {lean}`u` whose vertical restriction is tamed by $`\omega_v`. If the vertical
+area $`\int_C u^* \omega_v` vanishes and {lean}`u` is not constant, then for every value
+$`(s, [t, x])` of {lean}`u`, the image of {lean}`u` is exactly the image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the orbit torus of the primitive closed orbit
+$`\gamma` through $`[0, x]`. No immersion hypothesis is needed. -/
 theorem range_eq_range_orbitTorus_of_integralTopForm_eq_zero_of_mfderiv_ne_zero [I.Boundaryless]
     [FiniteDimensional ℝ E] [I'.Boundaryless] [T2Space C] [CompactSpace C] [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)

@@ -11,59 +11,65 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Varying
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
 import TauCeti.Geometry.Symplectic.JHolomorphic.ComplexDifferentiable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudoholomorphic maps between almost complex manifolds
 
-A map `u : M → M'` between manifolds carrying smooth almost complex structures `j` and `J` is
-*pseudoholomorphic* (a `J`-holomorphic curve, when `M` is a Riemann surface) at `x` when it has a
+A map $`u : M \to M'` between manifolds carrying smooth almost complex structures $`j` and $`J` is
+_pseudoholomorphic_ (a $`J`-holomorphic curve, when $`M` is a Riemann surface) at $`x` when it has a
 manifold Fréchet derivative there which intertwines the two structures:
-`du_x ∘ j(x) = J(u x) ∘ du_x`. This is the nonlinear Cauchy--Riemann equation, here with a target
-structure that genuinely varies over a manifold rather than over a normed space.
+$`du_x \circ j(x) = J(u x) \circ du_x`. This is the nonlinear Cauchy--Riemann equation, here with a
+target structure that genuinely varies over a manifold rather than over a normed space.
 
-## Why the name is not `IsJHolomorphic`
+## Why the name is not {name}`TauCeti.IsJHolomorphic`
 
-`TauCeti.IsJHolomorphic` is already the varying-structure predicate for maps between *normed
-spaces* (`TauCeti/Geometry/Symplectic/JHolomorphic/Varying.lean`), which is the local coordinate
-model of this one, and `TauCeti.IsConstStructureJHolomorphic` is the flat, single-structure model
-below that. The manifold-level predicate therefore takes the equally standard name
-*pseudoholomorphic* (Gromov's term, used interchangeably with `J`-holomorphic in
-McDuff--Salamon). `isPseudoholomorphicAt_iff_isJHolomorphicAt` below identifies the two on a
-model vector space, so the naming records a difference of setting, not of mathematics.
+{name}`TauCeti.IsJHolomorphic` is already the varying-structure predicate for maps between *normed
+spaces* ({module}`TauCeti.Geometry.Symplectic.JHolomorphic.Varying`), which is the local coordinate
+model of this one, and {name}`TauCeti.IsConstStructureJHolomorphic` is the flat, single-structure
+model below that. The manifold-level predicate therefore takes the equally standard name
+_pseudoholomorphic_ (Gromov's term, used interchangeably with $`J`-holomorphic in McDuff--Salamon).
+{forward (full := TauCeti.isPseudoholomorphicAt_iff_isJHolomorphicAt)}`isPseudoholomorphicAt_iff_isJHolomorphicAt`
+below identifies the two on a model vector space, so the naming records a difference of setting, not
+of mathematics.
 
 ## Main declarations
 
-* `TauCeti.IsPseudoholomorphicWithinAt`, `TauCeti.IsPseudoholomorphicAt`: the Cauchy--Riemann
-  equation for the derivative within a set, respectively at a point.
-* `TauCeti.IsPseudoholomorphicOn`, `TauCeti.IsPseudoholomorphic`: the setwise and global
-  predicates.
-* `TauCeti.IsPseudoholomorphicAt.mfderiv_apply_commute` and
-  `TauCeti.IsPseudoholomorphicAt.mfderiv_isComplexLinear`: the manifold derivative of a
+* {forward}`TauCeti.IsPseudoholomorphicWithinAt`, {forward}`TauCeti.IsPseudoholomorphicAt`: the
+  Cauchy--Riemann equation for the derivative within a set, respectively at a point.
+* {forward}`TauCeti.IsPseudoholomorphicOn`, {forward}`TauCeti.IsPseudoholomorphic`: the setwise and
+  global predicates.
+* {forward}`TauCeti.IsPseudoholomorphicAt.mfderiv_apply_commute` and
+  {forward}`TauCeti.IsPseudoholomorphicAt.mfderiv_isComplexLinear`: the manifold derivative of a
   pseudoholomorphic map intertwines the two structures, and their within-set analogues.
-* `TauCeti.IsPseudoholomorphicAt.comp`: pseudoholomorphic maps compose.
-* `TauCeti.IsPseudoholomorphicAt.of_comp`: a map whose composite with a pseudoholomorphic
+* {forward}`TauCeti.IsPseudoholomorphicAt.comp`: pseudoholomorphic maps compose.
+* {forward}`TauCeti.IsPseudoholomorphicAt.of_comp`: a map whose composite with a pseudoholomorphic
   immersion is pseudoholomorphic is pseudoholomorphic.
-* `OpenPartialHomeomorph.MDifferentiable.isPseudoholomorphicAt_symm`: the inverse of a
+* {forward}`OpenPartialHomeomorph.MDifferentiable.isPseudoholomorphicAt_symm`: the inverse of a
   differentiable open partial homeomorphism that is pseudoholomorphic is pseudoholomorphic.
-* `TauCeti.isPseudoholomorphicAt_neg_neg_iff` and its within-set, setwise, and global analogues:
-  reversing both structures changes nothing.
-* `TauCeti.isPseudoholomorphicAt_stdComplexLine_iff`: for a curve out of the standard complex
-  line the equation reduces to the single coordinate identity `∂_t w = J(w) ∂_s w`.
-* `TauCeti.isComplexLinearMap_mfderiv_of_stdComplexLineImag_eq`: a curve satisfying the
-  Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` for `mfderiv` at a point has complex-linear `mfderiv`
-  there.
-* `TauCeti.isPseudoholomorphicAt_iff_isJHolomorphicAt` and its within-set, setwise, and global
-  analogues: on model vector spaces the predicate is the normed-space one.
-* `TauCeti.isPseudoholomorphicAt_constSmooth_iff` and its within-set, setwise, and global
+* {forward}`TauCeti.isPseudoholomorphicAt_neg_neg_iff` and its within-set, setwise, and global
+  analogues: reversing both structures changes nothing.
+* {forward}`TauCeti.isPseudoholomorphicAt_stdComplexLine_iff`: for a curve out of the standard
+  complex line the equation reduces to the single coordinate identity
+  $`\partial_t w = J(w) \partial_s w`.
+* {forward}`TauCeti.isComplexLinearMap_mfderiv_of_stdComplexLineImag_eq`: a curve satisfying the
+  Cauchy--Riemann equation $`\partial_t u = J(u) \partial_s u` for {name}`mfderiv` at a point has
+  complex-linear {name}`mfderiv` there.
+* {forward}`TauCeti.isPseudoholomorphicAt_iff_isJHolomorphicAt` and its within-set, setwise, and
+  global analogues: on model vector spaces the predicate is the normed-space one.
+* {forward}`TauCeti.isPseudoholomorphicAt_constSmooth_iff` and its within-set, setwise, and global
   analogues: for constant structures on model vector spaces it is the flat, constant-structure
   predicate.
 
 No regularity beyond the existence of a derivative is imposed: as with the normed-space predicates,
-smoothness of `u` is a separate hypothesis for the results that need it, and taming or compatibility
-with a symplectic form is not part of the definition. This keeps the analytic hypotheses unbundled.
+smoothness of $`u` is a separate hypothesis for the results that need it, and taming or
+compatibility with a symplectic form is not part of the definition. This keeps the analytic
+hypotheses unbundled.
 
-The convention follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
-Section 2.1: the Cauchy--Riemann equation is `du ∘ j = J ∘ du`.
+The convention follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
+Section 2.1: the Cauchy--Riemann equation is $`du \circ j = J \circ du`.
 -/
 
 public section
@@ -483,7 +489,7 @@ theorem IsPseudoholomorphic.comp (hv : IsPseudoholomorphic J K v)
 /-! ### Reversing the structures -/
 
 /-- Reversing both almost complex structures preserves pseudoholomorphicity within a set: a map is
-`(j, J)`-holomorphic there exactly when it is `(-j, -J)`-holomorphic. -/
+$`(j, J)`-holomorphic there exactly when it is $`(-j, -J)`-holomorphic. -/
 @[simp]
 theorem isPseudoholomorphicWithinAt_neg_neg_iff :
     IsPseudoholomorphicWithinAt (-j) (-J) u s x ↔ IsPseudoholomorphicWithinAt j J u s x := by
@@ -493,7 +499,7 @@ theorem isPseudoholomorphicWithinAt_neg_neg_iff :
   exact exists_congr fun _ ↦ and_congr_right fun _ ↦ isComplexLinearMap_neg_neg_iff
 
 /-- Reversing both almost complex structures preserves pseudoholomorphicity: a map is
-`(j, J)`-holomorphic exactly when it is `(-j, -J)`-holomorphic. -/
+$`(j, J)`-holomorphic exactly when it is $`(-j, -J)`-holomorphic. -/
 @[simp]
 theorem isPseudoholomorphicAt_neg_neg_iff :
     IsPseudoholomorphicAt (-j) (-J) u x ↔ IsPseudoholomorphicAt j J u x := by
@@ -517,11 +523,11 @@ theorem isPseudoholomorphic_neg_neg_iff :
 
 section StandardLine
 
-/-- A curve from the standard complex line -- that is, `ℝ × ℝ` with the smooth almost complex
-structure `SmoothAlmostComplexStructure.product ℝ` -- into an almost complex manifold is
-pseudoholomorphic at a point exactly when it has a manifold derivative there satisfying the
-single coordinate Cauchy--Riemann equation `∂_t w = J(w) ∂_s w`. This is the classical form of
-the equation for a `J`-holomorphic curve. -/
+/-- A curve from the standard complex line -- that is, $`\mathbb{R} \times \mathbb{R}` with the
+smooth almost complex structure {lean}`SmoothAlmostComplexStructure.product ℝ` -- into an almost
+complex manifold is pseudoholomorphic at a point exactly when it has a manifold derivative there
+satisfying the single coordinate Cauchy--Riemann equation $`\partial_t w = J(w) \partial_s w`. This
+is the classical form of the equation for a {lean}`J`-holomorphic curve. -/
 theorem isPseudoholomorphicAt_stdComplexLine_iff (J : SmoothAlmostComplexStructure I' M')
     (w : ℝ × ℝ → M') (z : ℝ × ℝ) :
     IsPseudoholomorphicAt (SmoothAlmostComplexStructure.product ℝ) J w z ↔
@@ -535,8 +541,8 @@ theorem isPseudoholomorphicAt_stdComplexLine_iff (J : SmoothAlmostComplexStructu
   simp only [SmoothAlmostComplexStructure.almostComplexStructureAt_apply]
   exact Iff.rfl
 
-/-- The manifold derivative of a `J`-holomorphic curve from the standard complex line sends the
-imaginary coordinate vector to `J` applied to the image of the real coordinate vector. -/
+/-- The manifold derivative of a {lean}`J`-holomorphic curve from the standard complex line sends
+the imaginary coordinate vector to {lean}`J` applied to the image of the real coordinate vector. -/
 theorem IsPseudoholomorphicAt.mfderiv_stdComplexLineImag {J : SmoothAlmostComplexStructure I' M'}
     {w : ℝ × ℝ → M'} {z : ℝ × ℝ}
     (hw : IsPseudoholomorphicAt (SmoothAlmostComplexStructure.product ℝ) J w z) :
@@ -548,9 +554,10 @@ theorem IsPseudoholomorphicAt.mfderiv_stdComplexLineImag {J : SmoothAlmostComple
     rfl
   simpa only [hz] using hw.mfderiv_apply_commute stdComplexLineReal
 
-/-- A curve `u` from the standard complex line satisfying the Cauchy--Riemann equation
-`∂ₜu = J(u) ∂ₛu` for `mfderiv` at `z` has complex-linear `mfderiv` at `z`. No differentiability is
-assumed: `mfderiv` is zero where `u` is not differentiable. -/
+/-- A curve {lean}`u` from the standard complex line satisfying the Cauchy--Riemann equation
+$`\partial_t u = J(u) \partial_s u` for {name}`mfderiv` at {lean}`z` has complex-linear
+{name}`mfderiv` at {lean}`z`. No differentiability is assumed: {name}`mfderiv` is zero where
+{lean}`u` is not differentiable. -/
 theorem isComplexLinearMap_mfderiv_of_stdComplexLineImag_eq
     {J : SmoothAlmostComplexStructure I' M'} {u : ℝ × ℝ → M'} {z : ℝ × ℝ}
     (hCR : mfderiv (modelWithCornersSelf ℝ (ℝ × ℝ)) I' u z stdComplexLineImag =

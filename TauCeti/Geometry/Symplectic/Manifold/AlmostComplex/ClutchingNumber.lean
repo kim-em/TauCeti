@@ -9,29 +9,34 @@ public import TauCeti.Geometry.Symplectic.Cayley.Smooth
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ComplexTangentBundle
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.Topology.VectorBundle.Complex.Intertwiner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The clutching number of a tame almost complex structure
 
-An almost complex structure `J` on a manifold `M` makes the tangent bundle a complex vector bundle
-`(TM, J)` (`TauCeti.ContMDiffAlmostComplexStructure.toContinuousComplexStructure`), and its
-clutching number on a sphere `p : Ω^ (Fin 2) M x` is the first Chern number `c₁(TM, J)` of the
-sphere (`TauCeti.clutchingNumberHom`). This file shows that it is an invariant of the symplectic
-form alone: two almost complex structures tamed by a common symplectic form, even one varying
-discontinuously from point to point, give the same clutching number homomorphism
-`π₂(M, x) → ℤ` (`TauCeti.ContMDiffAlmostComplexStructure.clutchingNumberHom_eq_of_tames`). This
-generalizes `TauCeti.SmoothTwoForm.Tames.clutchingNumberHom_eq`, where the taming form is a smooth
-two-form and the structures are smooth.
+An almost complex structure $`J` on a manifold $`M` makes the tangent bundle a complex vector bundle
+$`(TM, J)` ({name}`TauCeti.ContMDiffAlmostComplexStructure.toContinuousComplexStructure`), and its
+clutching number on a sphere $`p : \Omega^{\operatorname{Fin}(2)}(M, x)` is the first Chern number
+$`c_1(TM, J)` of the sphere ({name}`TauCeti.clutchingNumberHom`). This file shows that it is an
+invariant of the symplectic form alone: two almost complex structures tamed by a common symplectic
+form, even one varying discontinuously from point to point, give the same clutching number
+homomorphism $`\pi_2(M, x) \to \mathbb{Z}`
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.clutchingNumberHom_eq_of_tames`). This
+generalizes
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chern")}`TauCeti.SmoothTwoForm.Tames.clutchingNumberHom_eq`,
+where the taming form is a smooth two-form and the structures are smooth.
 
-The proof does not deform one structure into the other. If `ω` tames `J` and `K` at a point, then
-`1 - K J` is injective, since `ω(v, K (v - K J v)) = ω(v, K v) + ω(v, J v)` is positive for
-`v ≠ 0`; so the complex-linear part `(1 - K J) / 2` of the identity is a complex-linear
-isomorphism `(TM, J) ≃ (TM, K)`, continuous in the point
-(`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_isUnit_intertwiner`).
+The proof does not deform one structure into the other. If $`\omega` tames $`J` and $`K` at a point,
+then $`1 - K J` is injective, since $`\omega(v, K(v - K J v)) = \omega(v, K v) + \omega(v, J v)` is
+positive for $`v \ne 0`; so the complex-linear part $`(1 - K J) / 2` of the identity is a
+complex-linear isomorphism $`(TM, J) \simeq (TM, K)`, continuous in the point
+({name}`TauCeti.Bundle.ContinuousComplexStructure.clutchingNumberHom_eq_of_isUnit_intertwiner`).
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 2.6 (the first Chern class of a symplectic vector bundle does not depend on the choice of
   tame complex structure).
 -/
@@ -52,10 +57,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [Fact (finrank ℝ E = 2 * finrank ℂ G')]
 
-/-- **The clutching number does not depend on the tame almost complex structure.** If at every
-point of `M` one symplectic form on the tangent space tames both `J` and `K`, then the complex
-vector bundles `(TM, J)` and `(TM, K)` have the same clutching number homomorphism
-`π₂(M, x) → ℤ`, for any choice of model fibres `G` and `G'`. The forms need not vary continuously.
+/-- *The clutching number does not depend on the tame almost complex structure.* If at every point
+of {lean}`M` one symplectic form on the tangent space tames both {lean}`J` and {lean}`K`, then the
+complex vector bundles $`(TM, J)` and $`(TM, K)` have the same clutching number homomorphism
+$`\pi_2(M, x) \to \mathbb{Z}`, for any choice of model fibres {lean}`G` and {lean}`G'`. The forms
+need not vary continuously.
 -/
 theorem ContMDiffAlmostComplexStructure.clutchingNumberHom_eq_of_tames {n m : ℕ∞}
     {J : ContMDiffAlmostComplexStructure I n M} {K : ContMDiffAlmostComplexStructure I m M}

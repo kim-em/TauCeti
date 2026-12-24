@@ -15,76 +15,81 @@ import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
 import TauCeti.Geometry.Symplectic.JHolomorphic.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Riemann section of a map between almost complex manifolds
 
-Let `(M, j)` and `(M', J)` be manifolds with smooth almost complex structures; in the main case
-`M` is a Riemann surface. The **Cauchy–Riemann section** of a map `u : M → M'` is
+Let $`(M, j)` and $`(M', J)` be manifolds with smooth almost complex structures; in the main case
+$`M` is a Riemann surface. The *Cauchy–Riemann section* of a map $`u : M \to M'` is
 
-`∂bar_J u = (du + J ∘ du ∘ j) / 2`,
+$`\bar\partial_J u = (du + J \circ du \circ j) / 2`,
 
-at each point `x` a real-linear map `T_x M → T_{u x} M'` (`TauCeti.cauchyRiemannSection`). It is
-the complex-antilinear part of the manifold derivative of `u` for the structures `j x` and
-`J (u x)` (`TauCeti.toLinearMap_cauchyRiemannSection`), so it anticommutes with the two structures
-(`TauCeti.isComplexAntilinear_cauchyRiemannSection`), and `du - ∂bar_J u` is complex linear
-(`TauCeti.isComplexLinearMap_mfderiv_sub_cauchyRiemannSection`). This is the half-normalized
-convention of McDuff–Salamon; the operator `du + J ∘ du ∘ j` used by Wendl is twice it.
+at each point $`x` a real-linear map $`T_x M \to T_{u x} M'`
+({forward}`TauCeti.cauchyRiemannSection`). It is the complex-antilinear part of the manifold
+derivative of $`u` for the structures $`j(x)` and $`J(u(x))`
+({forward}`TauCeti.toLinearMap_cauchyRiemannSection`), so it anticommutes with the two structures
+({forward}`TauCeti.isComplexAntilinear_cauchyRiemannSection`), and $`du - \bar\partial_J u` is
+complex linear ({forward}`TauCeti.isComplexLinearMap_mfderiv_sub_cauchyRiemannSection`). This is the
+half-normalized convention of McDuff–Salamon; the operator $`du + J \circ du \circ j` used by Wendl
+is twice it.
 
-* **Pseudoholomorphic maps are its zeros.** At a point where `u` is differentiable, `∂bar_J u`
-  vanishes exactly when `u` is pseudoholomorphic there in the sense of
-  `TauCeti.IsPseudoholomorphicAt` (`TauCeti.cauchyRiemannSection_eq_zero_iff`), and a
+* *Pseudoholomorphic maps are its zeros.* At a point where $`u` is differentiable,
+  $`\bar\partial_J u` vanishes exactly when $`u` is pseudoholomorphic there in the sense of
+  {name}`TauCeti.IsPseudoholomorphicAt` ({forward}`TauCeti.cauchyRiemannSection_eq_zero_iff`), and a
   differentiable map is pseudoholomorphic exactly when its Cauchy–Riemann section vanishes
-  everywhere (`TauCeti.isPseudoholomorphic_iff_forall_cauchyRiemannSection_eq_zero`).
-  Differentiability cannot be dropped: Mathlib's `mfderiv` is `0` where `u` is not
-  differentiable, so there `∂bar_J u` is `0` as well
-  (`TauCeti.cauchyRiemannSection_eq_zero_of_not_mdifferentiableAt`).
-* **In charts.** The coordinate expression of a map pseudoholomorphic at `x`, in the charts at
-  `x` and at `u x`, solves the coordinate Cauchy–Riemann equation `TauCeti.cauchyRiemannOperator`
-  at the chart centre
-  (`TauCeti.IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero`). For a map
-  pseudoholomorphic near `x`, it solves it near the chart centre, with the source structure read
-  in the chart at each point
-  (`TauCeti.eventually_cauchyRiemannOperator_writtenInExtChartAt_eq_zero`); the target chart may
-  be centred at any point whose chart contains the image
-  (`TauCeti.IsPseudoholomorphicAt.cauchyRiemannOperator_extChartAt_comp_eq_zero_of_mem`), as for
-  a family of maps read in one fixed chart. Conversely, when the
-  target has no boundary, a coordinate solution `v : ℂ → E'` of `∂ₛv + J_y(v) ∂ₜv = 0` in the
-  chart at `y` gives a pseudoholomorphic map `(extChartAt I' y).symm ∘ v`
-  (`TauCeti.isPseudoholomorphicAt_extChartAt_symm_comp`). At a coordinate solution, the
+  everywhere ({forward}`TauCeti.isPseudoholomorphic_iff_forall_cauchyRiemannSection_eq_zero`).
+  Differentiability cannot be dropped: Mathlib's {name}`mfderiv` is $`0` where $`u` is not
+  differentiable, so there $`\bar\partial_J u` is $`0` as well
+  ({forward}`TauCeti.cauchyRiemannSection_eq_zero_of_not_mdifferentiableAt`).
+* *In charts.* The coordinate expression of a map pseudoholomorphic at $`x`, in the charts at $`x`
+  and at $`u(x)`, solves the coordinate Cauchy–Riemann equation
+  {name}`TauCeti.cauchyRiemannOperator` at the chart centre
+  ({forward}`TauCeti.IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero`). For
+  a map pseudoholomorphic near $`x`, it solves it near the chart centre, with the source structure
+  read in the chart at each point
+  ({forward}`TauCeti.eventually_cauchyRiemannOperator_writtenInExtChartAt_eq_zero`); the target
+  chart may be centred at any point whose chart contains the image
+  ({forward}`TauCeti.IsPseudoholomorphicAt.cauchyRiemannOperator_extChartAt_comp_eq_zero_of_mem`),
+  as for a family of maps read in one fixed chart. Conversely, when the target has no boundary, a
+  coordinate solution $`v : \mathbb{C} \to E'` of $`\partial_s v + J_y(v) \partial_t v = 0` in the
+  chart at $`y` gives a pseudoholomorphic map $`(\operatorname{extChartAt}(I', y))^{-1} \circ v`
+  ({forward}`TauCeti.isPseudoholomorphicAt_extChartAt_symm_comp`). At a coordinate solution, the
   linearization of the Cauchy–Riemann operator is natural under the coordinate expression of a
-  `C²` map pseudoholomorphic near the chart centre
-  (`TauCeti.cauchyRiemannLinearization_writtenInExtChartAt_comp_of_cauchyRiemannOperator_eq_zero`).
-* **Naturality.** Precomposing with a map pseudoholomorphic for the source structures, such as a
+  $`C^2` map pseudoholomorphic near the chart centre
+  ({forward}`TauCeti.cauchyRiemannLinearization_writtenInExtChartAt_comp_of_cauchyRiemannOperator_eq_zero`).
+* *Naturality.* Precomposing with a map pseudoholomorphic for the source structures, such as a
   biholomorphism of Riemann surfaces or a holomorphic chart, precomposes the section with its
-  derivative (`TauCeti.cauchyRiemannSection_comp_of_isPseudoholomorphicAt_right`), and
+  derivative ({forward}`TauCeti.cauchyRiemannSection_comp_of_isPseudoholomorphicAt_right`), and
   postcomposing with a map intertwining the target structures postcomposes it with its derivative
-  (`TauCeti.cauchyRiemannSection_comp_of_isPseudoholomorphicAt_left`). Reversing both structures
-  does not change the section (`TauCeti.cauchyRiemannSection_neg_neg`).
-* **Complex vector spaces.** For a map between complex normed spaces, with multiplication by `i`
+  ({forward}`TauCeti.cauchyRiemannSection_comp_of_isPseudoholomorphicAt_left`). Reversing both
+  structures does not change the section ({forward}`TauCeti.cauchyRiemannSection_neg_neg`).
+* *Complex vector spaces.* For a map between complex normed spaces, with multiplication by $`i`
   as almost complex structure on both, the section is the conjugate Wirtinger derivative
-  (`TauCeti.cauchyRiemannSection_ofComplexManifold_apply`).
-* **Energy.** For a curve `u` from the standard complex line `ℝ × ℝ` into `M'` and a smooth
-  two-form `ω` invariant under `J`, the energy density of `du` splits as
-  `e(du) = 2 ω(∂s u, ∂t u) + 2 e(∂bar_J u)`
-  (`TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_mfderiv_eq`), where
-  `e = TauCeti.SmoothTwoForm.stdComplexLineEnergyDensity`; the linear statement behind it is
-  `TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_eq_two_mul_twoForm_add` in
-  `TauCeti.Geometry.Symplectic.Manifold.Energy`. Since
-  the energy is half the integral of `e`, this is the pointwise form of the identity
-  `E(u) = ∫ u*ω + ∫ e(∂bar_J u)` of McDuff–Salamon: the energy of a curve is its symplectic area
-  plus the integral of the energy density of its Cauchy–Riemann section, which is twice the
-  energy of that section. The integrated identity needs a taming form, since
-  `TauCeti.SmoothTwoForm.stdComplexLineEnergy` truncates negative densities to `0`. For a taming
-  form the second density is nonnegative and vanishes, at a point of differentiability, exactly
-  when the curve is pseudoholomorphic there.
+  ({forward}`TauCeti.cauchyRiemannSection_ofComplexManifold_apply`).
+* *Energy.* For a curve $`u` from the standard complex line $`\mathbb{R} \times \mathbb{R}` into
+  $`M'` and a smooth two-form $`\omega` invariant under $`J`, the energy density of $`du` splits as
+  $`e(du) = 2 \omega(\partial_s u, \partial_t u) + 2 e(\bar\partial_J u)`
+  ({forward}`TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_mfderiv_eq`), where $`e` is
+  {name}`TauCeti.SmoothTwoForm.stdComplexLineEnergyDensity`; the linear statement behind it is
+  {name}`TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_eq_two_mul_twoForm_add` in
+  {module}`TauCeti.Geometry.Symplectic.Manifold.Energy`. Since the energy is half the integral of
+  $`e`, this is the pointwise form of the identity
+  $`E(u) = \int u^*\omega + \int e(\bar\partial_J u)` of McDuff–Salamon: the energy of a curve is
+  its symplectic area plus the integral of the energy density of its Cauchy–Riemann section, which
+  is twice the energy of that section. The integrated identity needs a taming form, since
+  {name}`TauCeti.SmoothTwoForm.stdComplexLineEnergy` truncates negative densities to $`0`. For a
+  taming form the second density is nonnegative and vanishes, at a point of differentiability,
+  exactly when the curve is pseudoholomorphic there.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
-  Colloquium Publications 52, 2012, Section 2.2 (the operator `∂bar_J` and Lemma 2.2.1) and
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
+  Colloquium Publications 52, 2012, Section 2.2 (the operator $`\bar\partial_J` and Lemma 2.2.1) and
   Section 3.1.
-* C. Wendl, *Lectures on holomorphic curves in symplectic and contact geometry*, Section 2, on
+* C. Wendl, _Lectures on holomorphic curves in symplectic and contact geometry_, Section 2, on
   the nonlinear Cauchy–Riemann operator.
 -/
 
@@ -109,11 +114,12 @@ section Basic
 variable {j : SmoothAlmostComplexStructure I M} {J : SmoothAlmostComplexStructure I' M'}
   {u : M → M'} {x : M}
 
-/-- The **Cauchy–Riemann section** `∂bar_J u = (du + J ∘ du ∘ j) / 2` of a map `u : M → M'`
-between manifolds with almost complex structures `j` and `J`, at the point `x`: a real-linear
-map from the tangent space at `x` to the tangent space at `u x`, built from the manifold
-derivative `mfderiv`. It vanishes at a point of differentiability exactly when `u` is
-pseudoholomorphic there (`TauCeti.cauchyRiemannSection_eq_zero_iff`). -/
+/-- The *Cauchy–Riemann section* $`\bar\partial_J u = (du + J \circ du \circ j) / 2` of a map
+$`u : M \to M'` between manifolds with almost complex structures {lean}`j` and {lean}`J`, at the
+point {lean}`x`: a real-linear map from the tangent space at {lean}`x` to the tangent space at
+{lean}`u x`, built from the manifold derivative {name}`mfderiv`. It vanishes at a point of
+differentiability exactly when {lean}`u` is pseudoholomorphic there
+({forward}`TauCeti.cauchyRiemannSection_eq_zero_iff`). -/
 def cauchyRiemannSection (j : SmoothAlmostComplexStructure I M)
     (J : SmoothAlmostComplexStructure I' M') (u : M → M') (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I' (u x) :=
@@ -128,7 +134,7 @@ theorem cauchyRiemannSection_def (j : SmoothAlmostComplexStructure I M)
   (rfl)
 
 /-- The Cauchy–Riemann section evaluated on a tangent vector:
-`∂bar_J u (v) = (du v + J (du (j v))) / 2`. -/
+$`\bar\partial_J u (v) = (du(v) + J(du(j(v)))) / 2`. -/
 theorem cauchyRiemannSection_apply (j : SmoothAlmostComplexStructure I M)
     (J : SmoothAlmostComplexStructure I' M') (u : M → M') (x : M) (v : TangentSpace I x) :
     cauchyRiemannSection j J u x v =
@@ -148,7 +154,7 @@ theorem toLinearMap_cauchyRiemannSection (j : SmoothAlmostComplexStructure I M)
     cauchyRiemannSection_apply]
 
 /-- The Cauchy–Riemann section anticommutes with the almost complex structures:
-`∂bar_J u ∘ j = -J ∘ ∂bar_J u`. -/
+$`\bar\partial_J u \circ j = -J \circ \bar\partial_J u`. -/
 theorem isComplexAntilinear_cauchyRiemannSection (j : SmoothAlmostComplexStructure I M)
     (J : SmoothAlmostComplexStructure I' M') (u : M → M') (x : M) :
     IsComplexAntilinear (j.almostComplexStructureAt x).toLinearMap
@@ -166,8 +172,8 @@ theorem cauchyRiemannSection_apply_almostComplexStructure (j : SmoothAlmostCompl
   simpa only [SmoothAlmostComplexStructure.almostComplexStructureAt_toLinearMap,
     ContinuousLinearMap.coe_coe] using (isComplexAntilinear_cauchyRiemannSection j J u x).apply v
 
-/-- The difference `du - ∂bar_J u`, the complex-linear part `∂_J u` of the derivative, commutes with
-the almost complex structures. -/
+/-- The difference $`du - \bar\partial_J u`, the complex-linear part $`\partial_J u` of the
+derivative, commutes with the almost complex structures. -/
 theorem isComplexLinearMap_mfderiv_sub_cauchyRiemannSection (j : SmoothAlmostComplexStructure I M)
     (J : SmoothAlmostComplexStructure I' M') (u : M → M') (x : M) :
     IsComplexLinearMap (j.almostComplexStructureAt x) (J.almostComplexStructureAt (u x))
@@ -200,8 +206,9 @@ theorem cauchyRiemannSection_const (j : SmoothAlmostComplexStructure I M)
     cauchyRiemannSection j J (fun _ ↦ c) x = 0 :=
   (isPseudoholomorphicAt_const j J c x).cauchyRiemannSection_eq_zero
 
-/-- At a point where the map is not differentiable its Cauchy–Riemann section is `0`, because
-Mathlib's `mfderiv` is `0` there. So `cauchyRiemannSection_eq_zero_iff` needs differentiability. -/
+/-- At a point where the map is not differentiable its Cauchy–Riemann section is $`0`, because
+Mathlib's {name}`mfderiv` is $`0` there. So {forward}`cauchyRiemannSection_eq_zero_iff` needs
+differentiability. -/
 theorem cauchyRiemannSection_eq_zero_of_not_mdifferentiableAt (hu : ¬MDifferentiableAt I I' u x) :
     cauchyRiemannSection j J u x = 0 := by
   rw [cauchyRiemannSection_def, mfderiv_zero_of_not_mdifferentiableAt hu,
@@ -244,9 +251,9 @@ section Chart
 variable [I.Boundaryless] {j : SmoothAlmostComplexStructure I M}
   {J : SmoothAlmostComplexStructure I' M'} {u : M → M'} {x : M}
 
-/-- At a point where `u` is pseudoholomorphic, its coordinate expression in the charts at `x` and
-at `u x` solves the Cauchy–Riemann equation at the chart centre, with the source structure frozen
-at its value at the chart centre. -/
+/-- At a point where {lean}`u` is pseudoholomorphic, its coordinate expression in the charts at
+{lean}`x` and at {lean}`u x` solves the Cauchy–Riemann equation at the chart centre, with the source
+structure frozen at its value at the chart centre. -/
 theorem IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero
     (hu : IsPseudoholomorphicAt j J u x) :
     cauchyRiemannOperator (j.inChart x (extChartAt I x x)) (J.inChart (u x))
@@ -257,10 +264,11 @@ theorem IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero
     j.inChart_extChartAt_self]
   exact sub_eq_zero.2 (hu.mfderiv_apply_commute v)
 
-/-- Away from the chart centre, the coordinate expression `φ_y ∘ u ∘ φ_x⁻¹` of `u` in the chart at
-`x` and in the chart at any point `y` of the target solves the Cauchy–Riemann equation at every
-chart point `z` whose point is one where `u` is pseudoholomorphic and lands in the chart at `y`, for
-the source structure read in the chart at `x` at `z`. -/
+/-- Away from the chart centre, the coordinate expression $`\varphi_y \circ u \circ \varphi_x^{-1}`
+of {lean}`u` in the chart at {lean}`x` and in the chart at any point {lean}`y` of the target solves
+the Cauchy–Riemann equation at every chart point {lean}`z` whose point is one where {lean}`u` is
+pseudoholomorphic and lands in the chart at {lean}`y`, for the source structure read in the chart at
+{lean}`x` at {lean}`z`. -/
 theorem IsPseudoholomorphicAt.cauchyRiemannOperator_extChartAt_comp_eq_zero_of_mem (y : M')
     {z : E} (hz : z ∈ (extChartAt I x).target)
     (hu : IsPseudoholomorphicAt j J u ((extChartAt I x).symm z))
@@ -278,10 +286,10 @@ theorem IsPseudoholomorphicAt.cauchyRiemannOperator_extChartAt_comp_eq_zero_of_m
   exact (congrArg (mfderiv I I' u _) (j.mfderiv_extChartAt_symm_inChart_apply x hz v)).trans
     (hu.mfderiv_apply_commute _)
 
-/-- Away from the chart centre, the coordinate expression of `u` in the charts at `x` and at `u x`
-solves the Cauchy–Riemann equation at every chart point `z` whose point `y` is one where `u` is
-pseudoholomorphic and lands in the target chart, for the source structure read in the chart at `x`
-at `z`. -/
+/-- Away from the chart centre, the coordinate expression of {lean}`u` in the charts at {lean}`x`
+and at {lean}`u x` solves the Cauchy–Riemann equation at every chart point {lean}`z` whose point
+$`y` is one where {lean}`u` is pseudoholomorphic and lands in the target chart, for the source
+structure read in the chart at {lean}`x` at {lean}`z`. -/
 theorem IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero_of_mem
     {z : E} (hz : z ∈ (extChartAt I x).target)
     (hu : IsPseudoholomorphicAt j J u ((extChartAt I x).symm z))
@@ -290,9 +298,9 @@ theorem IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero_
       (writtenInExtChartAt I I' x u) z = 0 :=
   hu.cauchyRiemannOperator_extChartAt_comp_eq_zero_of_mem (u x) hz hw
 
-/-- If `u` is pseudoholomorphic near `x`, its coordinate expression in the charts at `x` and at
-`u x` solves the Cauchy–Riemann equation near the chart centre, for the source structure read in
-the chart at `x`. -/
+/-- If {lean}`u` is pseudoholomorphic near {lean}`x`, its coordinate expression in the charts at
+{lean}`x` and at {lean}`u x` solves the Cauchy–Riemann equation near the chart centre, for the
+source structure read in the chart at {lean}`x`. -/
 theorem eventually_cauchyRiemannOperator_writtenInExtChartAt_eq_zero
     (hu : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J u y) :
     ∀ᶠ z in 𝓝 (extChartAt I x x), cauchyRiemannOperator (j.inChart x z) (J.inChart (u x))
@@ -303,13 +311,14 @@ theorem eventually_cauchyRiemannOperator_writtenInExtChartAt_eq_zero
       (hc.preimage_mem_nhds (extChartAt_source_mem_nhds (I := I') (u x)))] with z hz hzu hzc
   exact hzu.cauchyRiemannOperator_writtenInExtChartAt_eq_zero_of_mem hz hzc
 
-/-- **A coordinate solution of the Cauchy–Riemann equation is pseudoholomorphic.** Let
-`v : ℂ → E'` be differentiable at `z`, with `v z` in the target of the extended chart at `y`. If
-`v` solves the Cauchy–Riemann equation `∂ₛv + J_y(v) ∂ₜv = 0` at `z` for the structure `J_y`
-read in that chart (`TauCeti.SmoothAlmostComplexStructure.inChart`), then the map
-`(extChartAt I' y).symm ∘ v` into `M'` is pseudoholomorphic at `z` for multiplication by `i` on
-`ℂ`. This is the converse direction of
-`TauCeti.IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero_of_mem`, for
+/-- *A coordinate solution of the Cauchy–Riemann equation is pseudoholomorphic.* Let
+$`v : \mathbb{C} \to E'` be differentiable at {lean}`z`, with {lean}`v z` in the target of the
+extended chart at {lean}`y`. If {lean}`v` solves the Cauchy–Riemann equation
+$`\partial_s v + J_y(v) \partial_t v = 0` at {lean}`z` for the structure $`J_y` read in that chart
+({name}`TauCeti.SmoothAlmostComplexStructure.inChart`), then the map
+{lean}`(extChartAt I' y).symm ∘ v` into {lean}`M'` is pseudoholomorphic at {lean}`z` for
+multiplication by $`i` on $`\mathbb{C}`. This is the converse direction of
+{name}`TauCeti.IsPseudoholomorphicAt.cauchyRiemannOperator_writtenInExtChartAt_eq_zero_of_mem`, for
 maps out of the plane. -/
 theorem isPseudoholomorphicAt_extChartAt_symm_comp [I'.Boundaryless]
     (J : SmoothAlmostComplexStructure I' M') (y : M') {v : ℂ → E'} {z : ℂ}
@@ -332,12 +341,14 @@ theorem isPseudoholomorphicAt_extChartAt_symm_comp [I'.Boundaryless]
     ((congrArg (mfderiv 𝓘(ℝ, E') I' φ.symm (v z)) (hlin w)).trans
       (J.mfderiv_extChartAt_symm_inChart_apply y hz _))
 
-/-- **Naturality of the linearization under a pseudoholomorphic map, in charts.** Let `u` be `C²`
-at `x` and pseudoholomorphic near `x`, with coordinate expression `Ψ` in the charts at `x` and
-`u x`. If `w` takes the point `c` to the chart image of `x` and solves the Cauchy–Riemann equation
-at `c` for the structure read in the chart at `x`, then the linearization of `Ψ ∘ w` at `c` in the
-direction `z ↦ dΨ (w z) (ξ z)`, for the structure read in the chart at `u x`, is `dΨ (w c)`
-composed with the linearization of `w` at `c` in the direction `ξ`. -/
+/-- *Naturality of the linearization under a pseudoholomorphic map, in charts.* Let {lean}`u` be
+$`C^2` at {lean}`x` and pseudoholomorphic near {lean}`x`, with coordinate expression $`\Psi` in the
+charts at {lean}`x` and {lean}`u x`. If {lean}`w` takes the point {lean}`c` to the chart image of
+{lean}`x` and solves the Cauchy–Riemann equation at {lean}`c` for the structure read in the chart at
+{lean}`x`, then the linearization of $`\Psi \circ w` at {lean}`c` in the direction
+$`z \mapsto d\Psi(w(z))(\xi(z))`, for the structure read in the chart at {lean}`u x`, is
+$`d\Psi(w(c))` composed with the linearization of {lean}`w` at {lean}`c` in the direction {lean}`ξ`.
+-/
 theorem cauchyRiemannLinearization_writtenInExtChartAt_comp_of_cauchyRiemannOperator_eq_zero
     [I'.Boundaryless] (hu : ContMDiffAt I I' 2 u x)
     (huj : ∀ᶠ y in 𝓝 x, IsPseudoholomorphicAt j J u y) {F : Type*} [NormedAddCommGroup F]
@@ -385,8 +396,9 @@ variable [NormedAddCommGroup E₀] [NormedSpace ℝ E₀] [TopologicalSpace H₀
 variable {j₀ : SmoothAlmostComplexStructure I₀ M₀} {j : SmoothAlmostComplexStructure I M}
   {J : SmoothAlmostComplexStructure I' M'} {K : SmoothAlmostComplexStructure I'' M''}
 
-/-- Postcomposing with a map that intertwines the target almost complex structures postcomposes
-the Cauchy–Riemann section with its derivative: `∂bar_K (ψ ∘ u) = dψ ∘ ∂bar_J u`. -/
+/-- Postcomposing with a map that intertwines the target almost complex structures postcomposes the
+Cauchy–Riemann section with its derivative:
+$`\bar\partial_K (\psi \circ u) = d\psi \circ \bar\partial_J u`. -/
 theorem cauchyRiemannSection_comp_of_isPseudoholomorphicAt_left {ψ : M' → M''} {u : M → M'} {x : M}
     (hψ : IsPseudoholomorphicAt J K ψ (u x)) (hu : MDifferentiableAt I I' u x) :
     cauchyRiemannSection j K (ψ ∘ u) x =
@@ -397,8 +409,8 @@ theorem cauchyRiemannSection_comp_of_isPseudoholomorphicAt_left {ψ : M' → M''
   rw [hψ.mfderiv_apply_commute]
 
 /-- Precomposing with a map that intertwines the source almost complex structures, such as a
-biholomorphism of Riemann surfaces or a holomorphic chart, precomposes the Cauchy–Riemann
-section with its derivative: `∂bar_J (u ∘ φ) = ∂bar_J u ∘ dφ`. -/
+biholomorphism of Riemann surfaces or a holomorphic chart, precomposes the Cauchy–Riemann section
+with its derivative: $`\bar\partial_J (u \circ \varphi) = \bar\partial_J u \circ d\varphi`. -/
 theorem cauchyRiemannSection_comp_of_isPseudoholomorphicAt_right {u : M → M'} {φ : M₀ → M} {x : M₀}
     (hu : MDifferentiableAt I I' u (φ x)) (hφ : IsPseudoholomorphicAt j₀ j φ x) :
     cauchyRiemannSection j₀ J (u ∘ φ) x =
@@ -417,9 +429,9 @@ section ComplexVectorSpace
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W]
 
-/-- For a map `g` between complex normed spaces, with multiplication by `i` as the almost complex
-structure on both, the Cauchy–Riemann section is the conjugate Wirtinger derivative
-`v ↦ (dg v + i dg (i v)) / 2`. -/
+/-- For a map {lean}`g` between complex normed spaces, with multiplication by $`i` as the almost
+complex structure on both, the Cauchy–Riemann section is the conjugate Wirtinger derivative
+$`v \mapsto (dg(v) + i\, dg(i v)) / 2`. -/
 theorem cauchyRiemannSection_ofComplexManifold_apply (g : V → W) (x : V)
     (v : TangentSpace 𝓘(ℝ, V) x) :
     cauchyRiemannSection (SmoothAlmostComplexStructure.ofComplexManifold V V)
@@ -437,10 +449,10 @@ namespace SmoothTwoForm
 
 variable {form : SmoothTwoForm I' M'} {J : SmoothAlmostComplexStructure I' M'}
 
-/-- **The energy identity.** For a two-form invariant under `J`, the energy density of the
-derivative of a curve `u` from the standard complex line is twice its symplectic area density
+/-- *The energy identity.* For a two-form invariant under {lean}`J`, the energy density of the
+derivative of a curve {lean}`u` from the standard complex line is twice its symplectic area density
 plus twice the energy density of its Cauchy–Riemann section:
-`e(du) = 2 ω(∂s u, ∂t u) + 2 e(∂bar_J u)`. -/
+$`e(du) = 2 \omega(\partial_s u, \partial_t u) + 2 e(\bar\partial_J u)`. -/
 theorem Invariant.stdComplexLineEnergyDensity_mfderiv_eq (hinv : form.Invariant J)
     (u : ℝ × ℝ → M') (z : ℝ × ℝ) :
     form.stdComplexLineEnergyDensity J (u z)

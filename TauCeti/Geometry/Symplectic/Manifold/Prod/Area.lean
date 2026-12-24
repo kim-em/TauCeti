@@ -7,37 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.Degree.Global
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Areas of surfaces in a product
 
-Let `u : C → S × N` be a smooth map from a compact oriented surface to a product carrying the
-product form `pr₁^*σ + pr₂^*τ` (`TauCeti.SmoothTwoForm.prod`). Its area is the sum of the areas
-of its two components:
+Let $`u : C \to S \times N` be a smooth map from a compact oriented surface to a product carrying
+the product form $`\operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau`
+({name}`TauCeti.SmoothTwoForm.prod`). Its area is the sum of the areas of its two components:
 
-`∫_C u^*(pr₁^*σ + pr₂^*τ) = ∫_C (pr₁ ∘ u)^*σ + ∫_C (pr₂ ∘ u)^*τ`
+$`\int_C u^*(\operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau) = \int_C (\operatorname{pr}_1 \circ u)^*\sigma + \int_C (\operatorname{pr}_2 \circ u)^*\tau`
 
-(`TauCeti.integralTopForm_mpullback_prod`). When `C` is boundaryless and `S` and `N` are connected
-oriented boundaryless surfaces, the degree formula computes each term, so
+({forward}`TauCeti.integralTopForm_mpullback_prod`). When $`C` is boundaryless and $`S` and $`N` are
+connected oriented boundaryless surfaces, the degree formula computes each term, so
 
-`∫_C u^*(pr₁^*σ + pr₂^*τ) = deg(pr₁ ∘ u) ∫_S σ + deg(pr₂ ∘ u) ∫_N τ`
+$`\int_C u^*(\operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau) = \operatorname{deg}(\operatorname{pr}_1 \circ u) \int_S \sigma + \operatorname{deg}(\operatorname{pr}_2 \circ u) \int_N \tau`
 
-for compactly supported `σ` and `τ`
-(`TauCeti.integralTopForm_mpullback_prod_eq_degree_mul_add_degree_mul`). These formulas give the
-areas of spheres in `S × T` for a torus `T`
-(`TauCeti.Geometry.Symplectic.Manifold.Torus.SphericalArea`) and in `S² × S²`
-(`TauCeti.Geometry.Symplectic.Manifold.Sphere.ProductCurve`).
+for compactly supported $`\sigma` and $`\tau`
+({forward}`TauCeti.integralTopForm_mpullback_prod_eq_degree_mul_add_degree_mul`). These formulas
+give the areas of spheres in $`S \times T` for a torus $`T`
+({module -checked}`TauCeti.Geometry.Symplectic.Manifold.Torus.SphericalArea`) and in
+$`S^2 \times S^2` ({module -checked}`TauCeti.Geometry.Symplectic.Manifold.Sphere.ProductCurve`).
 
 ## Main results
 
-* `TauCeti.integralTopForm_mpullback_prod`: the area of a map to a product is the sum of the areas
-  of its components.
-* `TauCeti.integralTopForm_mpullback_prod_eq_degree_mul_add_degree_mul`: the area of a map to a
-  product of two surfaces is `deg(pr₁ ∘ u) ∫_S σ + deg(pr₂ ∘ u) ∫_N τ`.
+* {forward}`TauCeti.integralTopForm_mpullback_prod`: the area of a map to a product is the sum of
+  the areas of its components.
+* {forward}`TauCeti.integralTopForm_mpullback_prod_eq_degree_mul_add_degree_mul`: the area of a map
+  to a product of two surfaces is
+  $`\deg(pr_1 \circ u) \int_S \sigma + \deg(pr_2 \circ u) \int_N \tau`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Sections 9.3 and 9.4.
 -/
 
@@ -61,9 +65,11 @@ variable {E' H' S F H'' N : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H'']
   {K : ModelWithCorners ℝ F H''} [TopologicalSpace N] [ChartedSpace H'' N] [IsManifold K ∞ N]
 
-/-- **The area of a map to a product is the sum of the areas of its components.** For a smooth
-map `u : C → S × N` from a compact oriented surface and two-forms `σ` on `S` and `τ` on `N`,
-`∫_C u^*(pr₁^*σ + pr₂^*τ) = ∫_C (pr₁ ∘ u)^*σ + ∫_C (pr₂ ∘ u)^*τ`. -/
+/-- *The area of a map to a product is the sum of the areas of its components.* For a smooth map
+$`u : C \to S \times N` from a compact oriented surface and two-forms {lean}`σ` on {lean}`S` and
+{lean}`τ` on {lean}`N`,
+$`\int_C u^*(\operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau) = \int_C (\operatorname{pr}_1 \circ u)^*\sigma + \int_C (\operatorname{pr}_2 \circ u)^*\tau`.
+-/
 theorem integralTopForm_mpullback_prod (o : Manifold.Orientation I C (Fin 2))
     (σ : SmoothTwoForm J S) (τ : SmoothTwoForm K N) {u : C → S × N}
     (hu : ContMDiff I (J.prod K) ∞ u) :
@@ -89,10 +95,11 @@ variable [BoundarylessManifold I C] [T2Space C]
   [IsManifold K ∞ N] [BoundarylessManifold K N] [T2Space N] [SigmaCompactSpace N]
   [ConnectedSpace N]
 
-/-- **The area of a surface in a product of two surfaces.** For a smooth map `u : C → S × N` from
-a compact oriented boundaryless surface to a product of two connected oriented boundaryless
-surfaces, and compactly supported two-forms `σ` on `S` and `τ` on `N`,
-`∫_C u^*(pr₁^*σ + pr₂^*τ) = deg(pr₁ ∘ u) ∫_S σ + deg(pr₂ ∘ u) ∫_N τ`. -/
+/-- *The area of a surface in a product of two surfaces.* For a smooth map $`u : C \to S \times N`
+from a compact oriented boundaryless surface to a product of two connected oriented boundaryless
+surfaces, and compactly supported two-forms {lean}`σ` on {lean}`S` and {lean}`τ` on {lean}`N`,
+$`\int_C u^*(\operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau) = \operatorname{deg}(\operatorname{pr}_1 \circ u) \int_S \sigma + \operatorname{deg}(\operatorname{pr}_2 \circ u) \int_N \tau`.
+-/
 theorem integralTopForm_mpullback_prod_eq_degree_mul_add_degree_mul
     (o : Manifold.Orientation I C (Fin 2)) (o₁ : Manifold.Orientation J S (Fin 2))
     (o₂ : Manifold.Orientation K N (Fin 2)) {σ : SmoothTwoForm J S} {τ : SmoothTwoForm K N}

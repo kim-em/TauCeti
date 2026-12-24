@@ -12,57 +12,63 @@ public import TauCeti.Geometry.Symplectic.Orientation
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 import TauCeti.Data.Fin.VecNotation
 import TauCeti.Geometry.Manifold.VectorField.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern class of a symplectic suspension
 
-Let `φ` be a diffeomorphism of a surface `M` preserving an orientation `o`, let `Y_φ` be its
-mapping torus, with projection `p : Y_φ → ℝ / ℤ`, suspension vector field `T = ∂_t` and vertical
-bundle `V = ker dp` oriented by `TauCeti.SmoothMappingTorus.verticalOrientation`, and let
-`X_φ = (ℝ / ℤ) × Y_φ` carry the block almost complex structure `J`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`) descended from a periodic family
-`K` of almost complex structures on `TM` satisfying the seam identity. Suppose that every `K_p`
-induces the orientation `o` (`TauCeti.AlmostComplexStructure.orientation`), as it does when `K_p`
-is tamed by an area form inducing `o`. This file computes the first Chern class of the complex
-vector bundle `(T X_φ, J)`:
+Let $`\varphi` be a diffeomorphism of a surface $`M` preserving an orientation $`o`, let
+$`Y_{\varphi}` be its mapping torus, with projection $`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`,
+suspension vector field $`T = \partial_t` and vertical bundle $`V = \ker dp` oriented by
+{name}`TauCeti.SmoothMappingTorus.verticalOrientation`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` carry the block almost complex
+structure $`J` ({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`) descended from
+a periodic family $`K` of almost complex structures on $`TM` satisfying the seam identity. Suppose
+that every $`K_p` induces the orientation $`o` ({name}`TauCeti.AlmostComplexStructure.orientation`),
+as it does when $`K_p` is tamed by an area form inducing $`o`. This file computes the first Chern
+class of the complex vector bundle $`(T X_{\varphi}, J)`:
 
-`c₁(T X_φ, J) = pr₂^* e(V)`
+$`c_1(T X_{\varphi}, J) = pr_2^* e(V)`
 
-(`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`), where
-`pr₂ : X_φ → Y_φ` is the projection. Hence the canonical class `κ = -c₁(T X_φ, J)` of the
-suspension is `-pr₂^* e(V)`, pulled back from `Y_φ`, and for a closed surface `M` of genus `g` it
-pairs to `2g - 2` with the image of each fibre inclusion `x ↦ ([s], [t, x])`: the first Chern
-class pairs there to the Euler characteristic of `M`
-(`TauCeti.SmoothMappingTorus.`
-`evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure`).
+({forward}`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`), where
+$`pr_2 : X_{\varphi} \to Y_{\varphi}` is the projection. Hence the canonical class
+$`\kappa = -c_1(T X_{\varphi}, J)` of the suspension is $`-pr_2^* e(V)`, pulled back from
+$`Y_{\varphi}`, and for a closed surface $`M` of genus $`g` it pairs to $`2g - 2` with the image of
+each fibre inclusion $`x \mapsto ([s], [t, x])`: the first Chern class pairs there to the Euler
+characteristic of $`M` (in the namespace TauCeti.SmoothMappingTorus,
+{forward (full := TauCeti.SmoothMappingTorus.evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure)}`evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure`).
 
-**The splitting.** `J` sends `∂_s` to `T` and preserves the vertical vectors, on which it acts by
-`K`. So the complex line spanned by `∂_s` is spanned over `ℝ` by `∂_s` and `T`, and it meets the
-vertical plane only in `0`, because `T` is transverse to `V`. Hence a nonzero vertical vector `v`
-and `∂_s` are complex linearly independent, and `v ↦ ∂_s ∧ v` is a real linear isomorphism of
-`V_y` onto the complex determinant line `Λ²_ℂ (T_(s, y) X_φ, J)`. It is continuous on total spaces,
-since `∂_s` is the invariant vector field of the circle and the wedge of continuous sections is
-continuous, and it is complex linear from `K` to multiplication by `i`, since
-`∂_s ∧ K v = ∂_s ∧ J v = i (∂_s ∧ v)`. It therefore carries the orientation of `V` induced by `K`,
-which is the vertical orientation, to the canonical orientation of the complex line. The first
-Chern class of `(T X_φ, J)` is the Euler class of its determinant line with that orientation, so
-it is the Euler class of the pullback of `V` along `pr₂`, which is `pr₂^* e(V)` by naturality.
+*The splitting.* $`J` sends $`\partial_s` to $`T` and preserves the vertical vectors, on which it
+acts by $`K`. So the complex line spanned by $`\partial_s` is spanned over $`\mathbb{R}` by
+$`\partial_s` and $`T`, and it meets the vertical plane only in $`0`, because $`T` is transverse to
+$`V`. Hence a nonzero vertical vector $`v` and $`\partial_s` are complex linearly independent, and
+$`v \mapsto \partial_s \wedge v` is a real linear isomorphism of $`V_y` onto the complex determinant
+line $`\Lambda^2_{\mathbb{C}} (T_{s, y} X_{\varphi}, J)`. It is continuous on total spaces, since
+$`\partial_s` is the invariant vector field of the circle and the wedge of continuous sections is
+continuous, and it is complex linear from $`K` to multiplication by $`i`, since
+$`\partial_s \wedge K v = \partial_s \wedge J v = i (\partial_s \wedge v)`. It therefore carries the
+orientation of $`V` induced by $`K`, which is the vertical orientation, to the canonical orientation
+of the complex line. The first Chern class of $`(T X_{\varphi}, J)` is the Euler class of its
+determinant line with that orientation, so it is the Euler class of the pullback of $`V` along
+$`pr_2`, which is $`pr_2^* e(V)` by naturality.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`:
-  `c₁(T X_φ, J) = pr₂^* e(V)`.
-* `TauCeti.SmoothMappingTorus.`
-  `evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure`:
-  for `M` compact, `c₁(T X_φ, J)` evaluates on the image of the fundamental class of `M` under
-  each fibre inclusion `x ↦ ([s], [t, x])` to the Euler characteristic of `M`.
+* {forward}`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`:
+  $`c_1(T X_{\varphi}, J) = pr_2^* e(V)`.
+* in the namespace of {name}`TauCeti.SmoothMappingTorus`,
+  {forward (full := TauCeti.SmoothMappingTorus.evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure)}`evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure`:
+  for $`M` compact, $`c_1(T X_{\varphi}, J)` evaluates on the image of the fundamental class of $`M`
+  under each fibre inclusion $`x \mapsto ([s], [t, x])` to the Euler characteristic of $`M`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form `ds ∧ dt + ω_φ` and its
-  almost complex structures).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
+  Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form
+  $`ds \land dt + \omega_{\varphi}` and its almost complex structures).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the first Chern class of a complex line is its Euler class) and
   Corollary 11.12.
 -/
@@ -82,8 +88,8 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {H : Type} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
   [ChartedSpace H M] [T2Space M] [LocallyCompactSpace M] [IsManifold I ∞ M] {φ : M ≃ₘ⟮I, I⟯ M}
 
-/-- The vertical lift `v ↦ (0, v)` of the vertical tangent space of `Y_φ` at `y` into the tangent
-space of `(ℝ / ℤ) × Y_φ` at `(s, y)`. -/
+/-- The vertical lift $`v \mapsto (0, v)` of the vertical tangent space of $`Y_{\varphi}` at $`y`
+into the tangent space of $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` at $`(s, y)`. -/
 private def verticalLift (x : UnitAddCircle × SmoothMappingTorus φ) :
     (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) x.2).ker →ₗ[ℝ]
       TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) x :=
@@ -107,8 +113,8 @@ variable {K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I 
   {ht : ∀ (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2),
     mfderiv I I φ.symm p.2 (K p v) = K (p.1 + (0, 1), φ.symm p.2) (mfderiv I I φ.symm p.2 v)}
 
-/-- The descended structure preserves vertical vectors: at `([s], [t, x])` it acts on the vertical
-lift of `d[t, ·]ₓ u` as `K_((s, t), x)` acts on `u`. -/
+/-- The descended structure preserves vertical vectors: at $`([s], [t, x])` it acts on the vertical
+lift of $`d[t, \cdot]_x u` as $`K_{(s, t), x}` acts on {lean}`u`. -/
 private theorem suspensionAlmostComplexStructure_verticalLift (s t : ℝ) (x : M)
     (u : TangentSpace I x) :
     suspensionAlmostComplexStructure φ hK hs ht ((s : UnitAddCircle), mk φ t x)
@@ -120,8 +126,8 @@ private theorem suspensionAlmostComplexStructure_verticalLift (s t : ℝ) (x : M
     coe_mfderivMkEquiv_apply, mfderiv_mk_apply φ (by simp), mfderiv_mk_apply φ (by simp)]
   exact h
 
-/-- Every vertical vector at a point of `(ℝ / ℤ) × Y_φ` is sent by the descended structure to a
-vertical vector. -/
+/-- Every vertical vector at a point of $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` is sent by
+the descended structure to a vertical vector. -/
 private theorem exists_suspensionAlmostComplexStructure_verticalLift
     (x : UnitAddCircle × SmoothMappingTorus φ)
     (v : (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) x.2).ker) :
@@ -145,13 +151,14 @@ private theorem tangentComplexStructure_apply (x : UnitAddCircle × SmoothMappin
   rw [ContMDiffAlmostComplexStructure.toContinuousComplexStructure_apply,
     SmoothAlmostComplexStructure.toContMDiff_apply]
 
-/-- The vector `∂_s` at a point of `(ℝ / ℤ) × Y_φ`, as a vector of the complex tangent space. -/
+/-- The vector $`\partial_s` at a point of $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, as a
+vector of the complex tangent space. -/
 private def circleVector (x : UnitAddCircle × SmoothMappingTorus φ) :
     (tangentComplexStructure hK hs ht).Fiber x :=
   ((tangentComplexStructure hK hs ht).fiberEquiv x).symm
     ((Manifold.tangentSpaceProdEquiv x).symm ((1 : ℝ), 0))
 
-/-- Complex multiples of `∂_s` are `a ∂_s + b T`. -/
+/-- Complex multiples of $`\partial_s` are $`a \partial_s + b T`. -/
 private theorem fiberEquiv_smul_circleVector (x : UnitAddCircle × SmoothMappingTorus φ) (c : ℂ) :
     (tangentComplexStructure hK hs ht).fiberEquiv x
         (c • circleVector (hK := hK) (hs := hs) (ht := ht) x) =
@@ -165,8 +172,8 @@ private theorem fiberEquiv_smul_circleVector (x : UnitAddCircle × SmoothMapping
     exact (by simp : c.re • (1 : ℝ) + c.im • (0 : ℝ) = c.re)
   · simp
 
-/-- A nonzero vertical vector and `∂_s` are complex linearly independent: the complex line through
-`∂_s` is spanned by `∂_s` and `T`, and `T` is not vertical. -/
+/-- A nonzero vertical vector and $`\partial_s` are complex linearly independent: the complex line
+through $`\partial_s` is spanned by $`\partial_s` and $`T`, and $`T` is not vertical. -/
 private theorem linearIndependent_circleVector_verticalLift
     (x : UnitAddCircle × SmoothMappingTorus φ)
     {v : (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) x.2).ker} (hv : v ≠ 0) :
@@ -215,8 +222,8 @@ variable (G : Type) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensiona
   [Fact (finrank ℝ (ℝ × (ℝ × E)) = 2 * finrank ℂ G)]
 
 variable (hK hs ht) in
-/-- The real linear map `v ↦ ∂_s ∧ v` from the vertical tangent space of `Y_φ` at `y` to the complex
-determinant line of `(T_(s, y) X_φ, J)`. -/
+/-- The real linear map $`v \mapsto \partial_s \wedge v` from the vertical tangent space of
+$`Y_{\varphi}` at $`y` to the complex determinant line of $`(T_{s, y} X_{\varphi}, J)`. -/
 private def verticalWedge (hG : finrank ℂ G = 2) (x : UnitAddCircle × SmoothMappingTorus φ) :
     (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) x.2).ker →ₗ[ℝ]
       DetBundle ℂ G (tangentComplexStructure hK hs ht).Fiber x :=
@@ -249,7 +256,7 @@ private theorem injective_verticalWedge (hG : finrank ℂ G = 2)
     ((linearIndependent_equiv (finCongr hG)).2 (linearIndependent_circleVector_verticalLift x hv₀))
     hv
 
-/-- The vector field `∂_s` is continuous. -/
+/-- The vector field $`\partial_s` is continuous. -/
 private theorem continuous_circleVector :
     Continuous fun x : UnitAddCircle × SmoothMappingTorus φ ↦
       TotalSpace.mk' G x (circleVector (hK := hK) (hs := hs) (ht := ht) x) := by
@@ -266,7 +273,7 @@ private theorem continuous_circleVector :
   exact (Manifold.mk_tangentSpaceProdEquiv_symm x _ _).symm
 
 /-- The vertical lift is continuous on the total space of the pullback of the vertical bundle to
-`(ℝ / ℤ) × Y_φ`. -/
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`. -/
 private theorem continuous_verticalLift :
     Continuous fun p : TotalSpace (Fin (finrank ℝ E) → ℝ)
         ((⇑(ContinuousMap.snd : C(UnitAddCircle × SmoothMappingTorus φ, SmoothMappingTorus φ))) *ᵖ
@@ -289,7 +296,7 @@ private theorem continuous_verticalLift :
         fun p ↦ ?_
   exact (Manifold.mk_tangentSpaceProdEquiv_symm p.proj _ _).symm
 
-/-- The wedge `v ↦ ∂_s ∧ v` is continuous on total spaces. -/
+/-- The wedge $`v \mapsto \partial_s \wedge v` is continuous on total spaces. -/
 private theorem continuous_verticalWedge (hG : finrank ℂ G = 2) :
     Continuous fun p : TotalSpace (Fin (finrank ℝ E) → ℝ)
         ((⇑(ContinuousMap.snd : C(UnitAddCircle × SmoothMappingTorus φ, SmoothMappingTorus φ))) *ᵖ
@@ -310,8 +317,8 @@ private theorem continuous_verticalWedge (hG : finrank ℂ G = 2) :
       (Pullback.continuous_proj _ _ _)
 
 omit [FiniteDimensional ℂ G] [Fact (finrank ℝ (ℝ × (ℝ × E)) = 2 * finrank ℂ G)] in
-/-- The wedge with `∂_s` is complex linear from `K_((s, t), x)` to the complex structure of the
-determinant line. -/
+/-- The wedge with $`\partial_s` is complex linear from $`K_{(s, t), x}` to the complex structure of
+the determinant line. -/
 private theorem verticalWedge_mfderivMkEquiv_apply (hG : finrank ℂ G = 2) (s t : ℝ) (y : M)
     (u : TangentSpace I y) :
     verticalWedge hK hs ht G hG ((s : UnitAddCircle), mk φ t y)
@@ -329,8 +336,8 @@ private theorem verticalWedge_mfderivMkEquiv_apply (hG : finrank ℂ G = 2) (s t
     ← suspensionAlmostComplexStructure_verticalLift (hK := hK) (hs := hs) (ht := ht), hI,
     AlternatingMap.map_update_smul, map_smul]
 
-/-- The wedge `v ↦ ∂_s ∧ v` as a continuous real linear isomorphism of the vertical plane onto the
-determinant line. -/
+/-- The wedge $`v \mapsto \partial_s \wedge v` as a continuous real linear isomorphism of the
+vertical plane onto the determinant line. -/
 private def verticalWedgeEquiv (hG : finrank ℂ G = 2) (hE : finrank ℝ E = 2)
     (x : UnitAddCircle × SmoothMappingTorus φ) :
     (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) x.2).ker ≃L[ℝ]
@@ -354,14 +361,15 @@ private def verticalWedgeEquiv (hG : finrank ℂ G = 2) (hE : finrank ℝ E = 2)
     continuous_invFun := IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap }
 
 omit [FiniteDimensional ℂ G] in
-/-- The model fibre of the complex tangent bundle of `(ℝ / ℤ) × Y_φ` is a complex plane. -/
+/-- The model fibre of the complex tangent bundle of $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`
+is a complex plane. -/
 private theorem finrank_eq_two (hE : finrank ℝ E = 2) : finrank ℂ G = 2 := by
   have h := (Fact.out : finrank ℝ (ℝ × (ℝ × E)) = 2 * finrank ℂ G)
   rw [Module.finrank_prod, Module.finrank_prod, Module.finrank_self, hE] at h
   omega
 
-/-- The composite of the fibre inclusion and the wedge with `∂_s` is complex linear from
-`K_((s, t), y)` to multiplication by `i` on the determinant line. -/
+/-- The composite of the fibre inclusion and the wedge with $`\partial_s` is complex linear from
+$`K_{(s, t), y}` to multiplication by $`i` on the determinant line. -/
 private theorem isComplexLinearMap_verticalWedgeEquiv (hG : finrank ℂ G = 2)
     (hE : finrank ℝ E = 2) (s t : ℝ) (y : M) :
     IsComplexLinearMap (K ((s, t), y))
@@ -374,12 +382,13 @@ private theorem isComplexLinearMap_verticalWedgeEquiv (hG : finrank ℂ G = 2)
       ContinuousLinearEquiv.coe_toLinearEquiv, AlmostComplexStructure.ofComplexModule_apply]
     exact verticalWedge_mfderivMkEquiv_apply G hG s t y u
 
-/-- **The first Chern class of a symplectic suspension.** For an orientation-preserving
-diffeomorphism `φ` of a surface `M` and a periodic family `K` of almost complex structures on `TM`
-satisfying the seam identity and inducing the orientation `o`, the first Chern class of the tangent
-bundle of `X_φ = (ℝ / ℤ) × Y_φ` with the descended block structure `J` is the pullback along the
-projection `X_φ → Y_φ` of the Euler class of the vertical bundle of `Y_φ`:
-`c₁(T X_φ, J) = pr₂^* e(V)`. -/
+/-- *The first Chern class of a symplectic suspension.* For an orientation-preserving diffeomorphism
+{lean}`φ` of a surface {lean}`M` and a periodic family {lean}`K` of almost complex structures on
+$`TM` satisfying the seam identity and inducing the orientation {lean}`o`, the first Chern class of
+the tangent bundle of $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` with the
+descended block structure $`J` is the pullback along the projection $`X_{\varphi} \to Y_{\varphi}`
+of the Euler class of the vertical bundle of $`Y_{\varphi}`: $`c_1(T X_{\varphi}, J) = pr_2^* e(V)`.
+-/
 theorem firstChernClass_suspensionAlmostComplexStructure {o : Manifold.Orientation I M (Fin 2)}
     (hφ : ∀ x, IsOrientationPreservingAt o o φ x) (hE : finrank ℝ E = 2)
     (hKo : ∀ p, (K p).orientation hE = o.orientationAt p.2) :
@@ -449,11 +458,11 @@ variable {E M : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (G : Type) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ (ℝ × (ℝ × E)) = 2 * finrank ℂ G)]
 
-/-- **The first Chern number of a symplectic suspension on a fibre.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`, for a compact surface
-`M` the first Chern class of `(T X_φ, J)` evaluates on the image of the fundamental class of `M`
-under the fibre inclusion `x ↦ ([s], [t, x])` to the Euler characteristic of `M`, which is `2 - 2g`
-for a surface of genus `g`. -/
+/-- *The first Chern number of a symplectic suspension on a fibre.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`, for a compact
+surface {lean}`M` the first Chern class of $`(T X_{\varphi}, J)` evaluates on the image of the
+fundamental class of {lean}`M` under the fibre inclusion $`x \mapsto ([s], [t, x])` to the Euler
+characteristic of {lean}`M`, which is $`2 - 2g` for a surface of genus $`g`. -/
 theorem evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure [CompactSpace M]
     {o : Manifold.Orientation 𝓘(ℝ, E) M (Fin 2)} (hφ : ∀ x, IsOrientationPreservingAt o o φ x)
     (hE : finrank ℝ E = 2) (hKo : ∀ p, (K p).orientation hE = o.orientationAt p.2) (s t : ℝ) :

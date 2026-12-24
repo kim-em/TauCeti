@@ -10,82 +10,95 @@ public import TauCeti.Geometry.Manifold.SmoothSingular.FundamentalClass
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Cross.Period
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation
 import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudoholomorphic curves in the cross summand of a symplectic suspension
 
-Let `φ` be a diffeomorphism of a Hausdorff `σ`-compact smooth manifold `M`, modelled on a
-finite-dimensional space, preserving a closed two-form `σ`. Let `Y_φ` be its smooth mapping torus,
-with suspension vector field `T = ∂_t`, and let `X_φ = (ℝ / ℤ)_s × Y_φ` carry
-`Ω = ds ∧ dt + ω_v`, where `ω_v` is the fiber form `σ_v` pulled back along the projection
-`X_φ → Y_φ`. The second integral homology of `X_φ` contains the cross summand
-`[S¹_s] × H₁(Y_φ; ℤ)`.
+Let $`\varphi` be a diffeomorphism of a Hausdorff $`\sigma`-compact smooth manifold $`M`, modelled
+on a finite-dimensional space, preserving a closed two-form $`\sigma`. Let $`Y_{\varphi}` be its
+smooth mapping torus, with suspension vector field $`T = \partial_t`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry
+$`\Omega = ds \land dt + \omega_v`, where $`\omega_v` is the fiber form $`\sigma_v` pulled back
+along the projection $`X_{\varphi} \to Y_{\varphi}`. The second integral homology of $`X_{\varphi}`
+contains the cross summand $`[S^1_s] \times H_1(Y_{\varphi}; \mathbb{Z})`.
 
-This file classifies the compact pseudoholomorphic curves whose class lies in that summand. Let
-`C` be a compact connected boundaryless smooth surface with an orientation `o` and an integral
-fundamental class `μ ∈ H₂(C; ℤ)` (`TauCeti.IsFundamentalClass`), and let `u : C → X_φ` be a smooth
-map such that `u_* μ` is a cross product `α × a` of a class `α` of positive degree of the circle
-`ℝ / ℤ`, such as its fundamental class, with a class `a` of `Y_φ`.
+This file classifies the compact pseudoholomorphic curves whose class lies in that summand. Let $`C`
+be a compact connected boundaryless smooth surface with an orientation $`o` and an integral
+fundamental class $`\mu \in H_2(C; \mathbb{Z})` ({name}`TauCeti.IsFundamentalClass`), and let
+$`u : C \to X_{\varphi}` be a smooth map such that $`u_* \mu` is a cross product $`\alpha \times a`
+of a class $`\alpha` of positive degree of the circle $`\mathbb{R} / \mathbb{Z}`, such as its
+fundamental class, with a class $`a` of $`Y_{\varphi}`.
 
-Pairing a closed two-form `β` with `u_* μ` computes `± ∫_C u^* β`, with one sign for all `β`
-(`TauCeti.exists_closedFormHomologyPeriod_singularHomologyMap_eq_mul_integralTopForm`), and `ω_v`
-has zero period on cross products
-(`closedFormHomologyPeriod_verticalForm_singularHomologyCrossBilinear_eq_zero`). So the vertical
-area `∫_C u^* ω_v` vanishes, and the `Ω`-area `∫_C u^* Ω` is `±` the period of `ds ∧ dt` on
-`α × a`. When `C` is the torus `ℝ / pℤ × ℝ / qℤ`, oriented as the product of its circles, and `μ`
-is its class `[ℝ / pℤ] × [ℝ / qℤ]`, the sign is `+`, by
-`integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_addCircleProdFundamentalClass_eq`.
+Pairing a closed two-form $`\beta` with $`u_* \mu` computes $`\pm \int_C u^* \beta`, with one sign
+for all $`\beta`
+({name}`TauCeti.exists_closedFormHomologyPeriod_singularHomologyMap_eq_mul_integralTopForm`), and
+$`\omega_v` has zero period on cross products
+({name (full := TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_verticalForm_singularHomologyCrossBilinear_eq_zero)}`closedFormHomologyPeriod_verticalForm_singularHomologyCrossBilinear_eq_zero`).
+So the vertical area $`\int_C u^* \omega_v` vanishes, and the $`\Omega`-area $`\int_C u^* \Omega` is
+$`\pm` the period of $`ds \land dt` on $`\alpha \times a`. When $`C` is the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, oriented as the product of its circles,
+and $`\mu` is its class $`[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}]`, the sign is
+$`+`, by
+{forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_addCircleProdFundamentalClass_eq)}`integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_addCircleProdFundamentalClass_eq`.
 
-Now let `u` be pseudoholomorphic for an almost complex structure `j` on `C`, positive for `o`, and
-an almost complex structure `J` on `X_φ` of block form along the image of `u` (`J ∂_s = T`, `J`
-preserves the vertical subbundle `V`, and `ω_v` tames `J` on `V`). Since the vertical area
-vanishes, every tangent image of `u` is horizontal. If `u` is not constant, its image is exactly
-the orbit torus `(ℝ / ℤ) × γ` over one primitive closed orbit `γ` of the suspension flow, and the
-image determines `γ`, since a primitive closed orbit is determined by its image. When `C` is
-modelled on the plane, `u` factors through the orbit torus by a map of positive degree `m`, and
-its `Ω`-area is `m d`, where `d` is the least period of `γ`. Its integral class `u_* μ` is then
-`± m` times the class `[ℝ / ℤ] × [γ]` of the orbit torus, by the degree formula for fundamental
-classes (`TauCeti.SmoothMappingTorus.exists_singularHomologyMap_orbitTorus_comp_eq_smul`): the
-covering multiplicity of `u` is its integral multiplicity over that class. If `u` is an embedding,
-it is
-`τ ∘ Φ` for the orbit torus `τ` and an orientation-preserving diffeomorphism `Φ` of `C` onto the
-parameter torus `(ℝ / ℤ) × (ℝ / dℤ)`, and its `Ω`-area is `d`.
+Now let $`u` be pseudoholomorphic for an almost complex structure $`j` on $`C`, positive for $`o`,
+and an almost complex structure $`J` on $`X_{\varphi}` of block form along the image of $`u`
+($`J \partial_s = T`, $`J` preserves the vertical subbundle $`V`, and $`\omega_v` tames $`J` on
+$`V`). Since the vertical area vanishes, every tangent image of $`u` is horizontal. If $`u` is not
+constant, its image is exactly the orbit torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` over one
+primitive closed orbit $`\gamma` of the suspension flow, and the image determines $`\gamma`, since a
+primitive closed orbit is determined by its image. When $`C` is modelled on the plane, $`u` factors
+through the orbit torus by a map of positive degree $`m`, and its $`\Omega`-area is $`m d`, where
+$`d` is the least period of $`\gamma`. Its integral class $`u_* \mu` is then $`\pm m` times the
+class $`[\mathbb{R} / \mathbb{Z}] \times [\gamma]` of the orbit torus, by the degree formula for
+fundamental classes
+({name}`TauCeti.SmoothMappingTorus.exists_singularHomologyMap_orbitTorus_comp_eq_smul`): the
+covering multiplicity of $`u` is its integral multiplicity over that class. If $`u` is an embedding,
+it is $`\tau \circ \Phi` for the orbit torus $`\tau` and an orientation-preserving diffeomorphism
+$`\Phi` of $`C` onto the parameter torus
+$`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`, and its $`\Omega`-area is $`d`.
 
 Together these classify the compact embedded pseudoholomorphic curves of a symplectic suspension
 whose class lies in the cross summand: each is an orbit torus over a primitive closed orbit, with
-`Ω`-area the period of the orbit and `ω_v`-area zero. Neither compactness of `M` nor
-nondegeneracy of `σ` is needed.
+$`\Omega`-area the period of the orbit and $`\omega_v`-area zero. Neither compactness of $`M` nor
+nondegeneracy of $`\sigma` is needed.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothMappingTorus`.
+All declarations are in the namespace {name}`TauCeti.SmoothMappingTorus`.
 
-* `integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHomologyMap_eq`: a closed
-  surface whose class lies in the cross summand has zero vertical area.
-* `exists_closedFormHomologyPeriod_wedgeTimeForm_eq_mul_integralTopForm`: its `Ω`-area is `±` the
-  period of `ds ∧ dt` on its class.
-* for a torus with its product class, the `Ω`-area is that period:
-`integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_addCircleProdFundamentalClass_eq`.
-* `range_eq_range_orbitTorus_of_singularHomologyMap_eq`: the image of a nonconstant
-  pseudoholomorphic closed surface whose class lies in the cross summand is an orbit torus over a
-  primitive closed orbit.
-* `existsUnique_isPrimitive_range_eq_univ_prod_support_of_singularHomologyMap_eq`: that image is
-  `(ℝ / ℤ) × γ` for exactly one primitive closed orbit `γ` of the suspension flow.
-* `exists_singularHomologyMap_eq_degree_smul_orbitTorusHomologyClass`: such a surface modelled on
-  the plane factors through the orbit torus by a map of positive degree `m`, its integral class is
-  `± m` times the orbit-torus class `[ℝ / ℤ] × [γ]`, and its `Ω`-area is `m d`.
-* `exists_diffeomorph_orbitTorus_comp_eq_of_singularHomologyMap_eq`: an embedded one is
-  parametrized by the orbit torus through an orientation-preserving diffeomorphism.
-* `integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_eq_of_injective`: an embedded
-  one has `Ω`-area the least period of its closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHomologyMap_eq)}`integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHomologyMap_eq`:
+  a closed surface whose class lies in the cross summand has zero vertical area.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_closedFormHomologyPeriod_wedgeTimeForm_eq_mul_integralTopForm)}`exists_closedFormHomologyPeriod_wedgeTimeForm_eq_mul_integralTopForm`:
+  its $`\Omega`-area is $`\pm` the period of $`ds \land dt` on its class.
+* for a torus with its product class, the $`\Omega`-area is that period:
+  {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_addCircleProdFundamentalClass_eq)}`integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_addCircleProdFundamentalClass_eq`.
+* {forward (full := TauCeti.SmoothMappingTorus.range_eq_range_orbitTorus_of_singularHomologyMap_eq)}`range_eq_range_orbitTorus_of_singularHomologyMap_eq`:
+  the image of a nonconstant pseudoholomorphic closed surface whose class lies in the cross summand
+  is an orbit torus over a primitive closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.existsUnique_isPrimitive_range_eq_univ_prod_support_of_singularHomologyMap_eq)}`existsUnique_isPrimitive_range_eq_univ_prod_support_of_singularHomologyMap_eq`:
+  that image is $`(\mathbb{R} / \mathbb{Z}) \times \gamma` for exactly one primitive closed orbit
+  $`\gamma` of the suspension flow.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_singularHomologyMap_eq_degree_smul_orbitTorusHomologyClass)}`exists_singularHomologyMap_eq_degree_smul_orbitTorusHomologyClass`:
+  such a surface modelled on the plane factors through the orbit torus by a map of positive degree
+  $`m`, its integral class is $`\pm m` times the orbit-torus class
+  $`[\mathbb{R} / \mathbb{Z}] \times [\gamma]`, and its $`\Omega`-area is $`m d`.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_diffeomorph_orbitTorus_comp_eq_of_singularHomologyMap_eq)}`exists_diffeomorph_orbitTorus_comp_eq_of_singularHomologyMap_eq`:
+  an embedded one is parametrized by the orbit torus through an orientation-preserving
+  diffeomorphism.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_eq_of_injective)}`integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_eq_of_injective`:
+  an embedded one has $`\Omega`-area the least period of its closed orbit.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2.
-* Eleny-Nicoleta Ionel and Thomas H. Parker, *Gromov invariants and symplectic maps*,
+* Eleny-Nicoleta Ionel and Thomas H. Parker, _Gromov invariants and symplectic maps_,
   Mathematische Annalen 314 (1999), 127–158 (pseudoholomorphic tori over periodic orbits in
-  `S¹ × Y_φ`).
+  $`S^1 \times Y_{\varphi}`).
 -/
 
 public section
@@ -114,11 +127,11 @@ variable {E' H' C : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDi
   {o : Manifold.Orientation I' C (Fin 2)} {μ : ((singularChains ℤ).obj (TopCat.of C)).homology 2}
   {u : C → UnitAddCircle × SmoothMappingTorus φ}
 
-/-- **A closed surface in the cross summand has zero vertical area.** Let `u` be a smooth map from
-a compact connected oriented boundaryless surface `C` to `X_φ`, and suppose that the image `u_* μ`
-of an integral fundamental class `μ` of `C` is the cross product `α × a` of a class `α` of positive
-degree of the circle with a class `a` of the mapping torus. Then the vertical area `∫_C u^* ω_v`
-vanishes. -/
+/-- *A closed surface in the cross summand has zero vertical area.* Let {lean}`u` be a smooth map
+from a compact connected oriented boundaryless surface {lean}`C` to $`X_{\varphi}`, and suppose that
+the image $`u_* \mu` of an integral fundamental class {lean}`μ` of {lean}`C` is the cross product
+$`\alpha \times a` of a class {lean}`α` of positive degree of the circle with a class {lean}`a` of
+the mapping torus. Then the vertical area $`\int_C u^* \omega_v` vanishes. -/
 theorem integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHomologyMap_eq
     (hσc : σ.IsClosed) (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ)
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (h : i + k = 2) (hi : i ≠ 0)
@@ -132,12 +145,13 @@ theorem integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHom
       (by rw [← o.card_eq, Fintype.card_fin]) o hμ hu, hu₂]
   exact closedFormHomologyPeriod_verticalForm_singularHomologyCrossBilinear_eq_zero hσc h hi α a
 
-/-- **The `Ω`-area of a closed surface in the cross summand is a period of `ds ∧ dt` up to sign.**
-Let `u` be a smooth map from a compact connected oriented boundaryless surface `C` to `X_φ`, and
-suppose that the image `u_* μ` of an integral fundamental class `μ` of `C` is the cross product
-`α × a` of a class `α` of positive degree of the circle with a class `a` of the mapping torus. Then
-the period of the closed form `ds ∧ dt` on `α × a` is `s ∫_C u^* Ω` for a sign `s = ±1`, the sign
-comparing `μ` with the orientation of `C`. -/
+/-- *The $`\Omega`-area of a closed surface in the cross summand is a period of $`ds \land dt` up to
+sign.* Let {lean}`u` be a smooth map from a compact connected oriented boundaryless surface
+{lean}`C` to $`X_{\varphi}`, and suppose that the image $`u_* \mu` of an integral fundamental class
+{lean}`μ` of {lean}`C` is the cross product $`\alpha \times a` of a class {lean}`α` of positive
+degree of the circle with a class {lean}`a` of the mapping torus. Then the period of the closed form
+$`ds \land dt` on $`\alpha \times a` is $`s \int_C u^* \Omega` for a sign $`s = \pm1`, the sign
+comparing {lean}`μ` with the orientation of {lean}`C`. -/
 theorem exists_closedFormHomologyPeriod_wedgeTimeForm_eq_mul_integralTopForm
     (hσc : σ.IsClosed) (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ)
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (h : i + k = 2) (hi : i ≠ 0)
@@ -157,12 +171,14 @@ theorem exists_closedFormHomologyPeriod_wedgeTimeForm_eq_mul_integralTopForm
 
 end Area
 
-/-- **The `Ω`-area of a torus in the cross summand is a period of `ds ∧ dt`.** Let `u` be a smooth
-map from the torus `ℝ / pℤ × ℝ / qℤ`, oriented as the product of the positive orientations of its
-circles, to `X_φ`, and suppose that the image `u_*[T]` of the class of the torus is the cross
-product `α × a` of a class `α` of positive degree of the circle with a class `a` of the mapping
-torus. Then the `Ω`-area `∫_T u^* Ω` is the period of the closed form `ds ∧ dt` on `α × a`, with no
-sign: the class of the torus is positive for its product orientation. -/
+/-- *The $`\Omega`-area of a torus in the cross summand is a period of $`ds \land dt`.* Let
+{lean}`u` be a smooth map from the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, oriented as the product of the positive
+orientations of its circles, to $`X_{\varphi}`, and suppose that the image $`u_*[T]` of the class of
+the torus is the cross product $`\alpha \times a` of a class {lean}`α` of positive degree of the
+circle with a class {lean}`a` of the mapping torus. Then the $`\Omega`-area $`\int_T u^* \Omega` is
+the period of the closed form $`ds \land dt` on $`\alpha \times a`, with no sign: the class of the
+torus is positive for its product orientation. -/
 theorem
     integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_addCircleProdFundamentalClass_eq
     {p q : ℝ} [Fact (0 < p)] [Fact (0 < q)]
@@ -195,14 +211,16 @@ variable [I.Boundaryless]
   {o : Manifold.Orientation I' C (Fin 2)} {μ : ((singularChains ℤ).obj (TopCat.of C)).homology 2}
   {u : C → UnitAddCircle × SmoothMappingTorus φ} {j : SmoothAlmostComplexStructure I' C}
 
-/-- **A nonconstant pseudoholomorphic closed surface in the cross summand fills one orbit torus.**
-Let `u` be a smooth pseudoholomorphic map from a compact connected boundaryless surface `C`,
-oriented so that the frames `(e, j e)` are positive, into `X_φ` with an almost complex structure of
-block form along the image of `u` whose vertical restriction is tamed by `ω_v`. Suppose that the
-image `u_* μ` of an integral fundamental class `μ` of `C` is the cross product `α × a` of a class
-`α` of positive degree of the circle with a class `a` of the mapping torus, and that `u` is not
-constant. Then for every value `(s, [t, x])` of `u`, the image of `u` is exactly the image
-`(ℝ / ℤ) × γ` of the orbit torus of the primitive closed orbit `γ` through `[0, x]`. -/
+/-- *A nonconstant pseudoholomorphic closed surface in the cross summand fills one orbit torus.* Let
+{lean}`u` be a smooth pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`,
+oriented so that the frames $`(e, j e)` are positive, into $`X_{\varphi}` with an almost complex
+structure of block form along the image of {lean}`u` whose vertical restriction is tamed by
+$`\omega_v`. Suppose that the image $`u_* \mu` of an integral fundamental class {lean}`μ` of
+{lean}`C` is the cross product $`\alpha \times a` of a class {lean}`α` of positive degree of the
+circle with a class {lean}`a` of the mapping torus, and that {lean}`u` is not constant. Then for
+every value $`(s, [t, x])` of {lean}`u`, the image of {lean}`u` is exactly the image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the orbit torus of the primitive closed orbit
+$`\gamma` through $`[0, x]`. -/
 theorem range_eq_range_orbitTorus_of_singularHomologyMap_eq
     (hσc : σ.IsClosed) (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ)
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (h : i + k = 2) (hi : i ≠ 0)
@@ -226,10 +244,11 @@ theorem range_eq_range_orbitTorus_of_singularHomologyMap_eq
     (integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHomologyMap_eq hσc hμ hu
       h hi hu₂) hne hc
 
-/-- **A nonconstant pseudoholomorphic closed surface in the cross summand fills the orbit torus of
-exactly one primitive closed orbit.** Under the hypotheses of
-`range_eq_range_orbitTorus_of_singularHomologyMap_eq`, there is exactly one primitive closed orbit
-`γ` of the suspension flow such that the image of `u` is `(ℝ / ℤ) × γ`. -/
+/-- *A nonconstant pseudoholomorphic closed surface in the cross summand fills the orbit torus of
+exactly one primitive closed orbit.* Under the hypotheses of
+{name}`range_eq_range_orbitTorus_of_singularHomologyMap_eq`, there is exactly one primitive closed
+orbit $`\gamma` of the suspension flow such that the image of {lean}`u` is
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma`. -/
 theorem existsUnique_isPrimitive_range_eq_univ_prod_support_of_singularHomologyMap_eq
     (hσc : σ.IsClosed) (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ)
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (h : i + k = 2) (hi : i ≠ 0)
@@ -258,12 +277,13 @@ theorem existsUnique_isPrimitive_range_eq_univ_prod_support_of_singularHomologyM
       (integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHomologyMap_eq hσc hμ
         hu h hi hu₂) hne hc)
 
-/-- **The oriented parametrization of an embedded pseudoholomorphic closed surface in the cross
-summand.** Under the hypotheses of `range_eq_range_orbitTorus_of_singularHomologyMap_eq`, let `u`
-moreover be an embedding: injective, with injective differential. Let `(s, [t, x])` be a value of
-`u`, where `x` has least period `d`. Then `u = τ ∘ Φ` for the orbit torus `τ` of `x` and a
-diffeomorphism `Φ : C ≃ (ℝ / ℤ) × (ℝ / dℤ)` that preserves orientation at every point, for the
-product of the positive orientations of the two circles. -/
+/-- *The oriented parametrization of an embedded pseudoholomorphic closed surface in the cross
+summand.* Under the hypotheses of {name}`range_eq_range_orbitTorus_of_singularHomologyMap_eq`, let
+{lean}`u` moreover be an embedding: injective, with injective differential. Let $`(s, [t, x])` be a
+value of {lean}`u`, where {lean}`x` has least period {lean}`d`. Then $`u = \tau \circ \Phi` for the
+orbit torus $`\tau` of {lean}`x` and a diffeomorphism
+$`\Phi : C \simeq (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` that preserves
+orientation at every point, for the product of the positive orientations of the two circles. -/
 theorem exists_diffeomorph_orbitTorus_comp_eq_of_singularHomologyMap_eq
     (hσc : σ.IsClosed) (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ)
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (hu₁ : Injective u) (h : i + k = 2)
@@ -291,11 +311,12 @@ theorem exists_diffeomorph_orbitTorus_comp_eq_of_singularHomologyMap_eq
     (integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_of_singularHomologyMap_eq hσc hμ hu
       h hi hu₂) hinj hc hd
 
-/-- **The `Ω`-area of an embedded pseudoholomorphic closed surface in the cross summand.** Under
-the hypotheses of `range_eq_range_orbitTorus_of_singularHomologyMap_eq`, let `u` moreover be an
-embedding: injective, with injective differential. Then for every value `(s, [t, x])` of `u`, the
-`Ω`-area of `u` is the least period of `x`, the period of the primitive closed orbit `γ` whose
-orbit torus `(ℝ / ℤ) × γ` is the image of `u`. -/
+/-- *The $`\Omega`-area of an embedded pseudoholomorphic closed surface in the cross summand.* Under
+the hypotheses of {name}`range_eq_range_orbitTorus_of_singularHomologyMap_eq`, let {lean}`u`
+moreover be an embedding: injective, with injective differential. Then for every value
+$`(s, [t, x])` of {lean}`u`, the $`\Omega`-area of {lean}`u` is the least period of {lean}`x`, the
+period of the primitive closed orbit $`\gamma` whose orbit torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` is the image of {lean}`u`. -/
 theorem integralTopForm_mpullback_suspensionForm_of_singularHomologyMap_eq_of_injective
     (hσc : σ.IsClosed) (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ)
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (hu₁ : Injective u) (h : i + k = 2)
@@ -336,18 +357,21 @@ variable [I.Boundaryless]
   {μ : ((singularChains ℤ).obj (TopCat.of C)).homology 2}
   {u : C → UnitAddCircle × SmoothMappingTorus φ} {j : SmoothAlmostComplexStructure I' C}
 
-/-- **A nonconstant pseudoholomorphic closed surface in the cross summand covers one orbit
-torus, and its class is a multiple of the orbit-torus class.** Under the hypotheses of
-`range_eq_range_orbitTorus_of_singularHomologyMap_eq`, with `C` modelled on the plane `ℝ × ℝ`, let
-`(s, [t, x])` be a value of `u`, where `x` has least period `d`. Then `u = τ ∘ v` for the orbit
-torus `τ` of `x` and a smooth map `v` of positive degree `m` from `C` to the parameter torus
-`(ℝ / ℤ) × (ℝ / dℤ)`, oriented as the product of the positive orientations of its circles, such
-that `u_* μ = ± m • [ℝ / ℤ] × [γ]`, for the integral class `[ℝ / ℤ] × [γ]` of the orbit torus of
-`x` (`orbitTorusHomologyClass`) and a sign comparing `μ` with `o`, and the `Ω`-area of `u` is
-`m d`. So the covering multiplicity of `u` is its integral multiplicity over the class of the
-orbit torus of the primitive orbit through `x`. By
-`exists_closedFormHomologyPeriod_wedgeTimeForm_eq_mul_integralTopForm`, `± m d` is also the period
-of `ds ∧ dt` on the class `α × a` of `u`. -/
+/-- *A nonconstant pseudoholomorphic closed surface in the cross summand covers one orbit torus, and
+its class is a multiple of the orbit-torus class.* Under the hypotheses of
+{name}`range_eq_range_orbitTorus_of_singularHomologyMap_eq`, with {lean}`C` modelled on the plane
+$`\mathbb{R} \times \mathbb{R}`, let $`(s, [t, x])` be a value of {lean}`u`, where {lean}`x` has
+least period {lean}`d`. Then $`u = \tau \circ v` for the orbit torus $`\tau` of {lean}`x` and a
+smooth map $`v` of positive degree $`m` from {lean}`C` to the parameter torus
+$`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`, oriented as the product of the
+positive orientations of its circles, such that
+$`u_* \mu = \pm m \cdot [\mathbb{R} / \mathbb{Z}] \times [\gamma]`, for the integral class
+$`[\mathbb{R} / \mathbb{Z}] \times [\gamma]` of the orbit torus of {lean}`x`
+({name}`orbitTorusHomologyClass`) and a sign comparing {lean}`μ` with {lean}`o`, and the
+$`\Omega`-area of {lean}`u` is $`m d`. So the covering multiplicity of {lean}`u` is its integral
+multiplicity over the class of the orbit torus of the primitive orbit through {lean}`x`. By
+{name}`exists_closedFormHomologyPeriod_wedgeTimeForm_eq_mul_integralTopForm`, $`\pm m d` is also the
+period of $`ds \land dt` on the class $`\alpha \times a` of {lean}`u`. -/
 theorem exists_singularHomologyMap_eq_degree_smul_orbitTorusHomologyClass
     (hσc : σ.IsClosed) (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ)
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (h : i + k = 2) (hi : i ≠ 0)

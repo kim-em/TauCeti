@@ -11,56 +11,61 @@ public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.AddCircle
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Periodic tori in symplectic suspensions
 
-A periodic point `x` of a diffeomorphism `φ`, with positive period `d`, determines the torus
-`(s, t) ↦ (s, [t, x])` in `(ℝ / ℤ) × Y_φ`; it is the orbit torus
-`TauCeti.SmoothMappingTorus.orbitTorus` of the closed orbit through `x`
-(`TauCeti.SmoothMappingTorus.periodicTorus_eq_orbitTorus`). For a `C^n` diffeomorphism with
-`1 ≤ n` of a finite-dimensional boundaryless fiber manifold it is a `C^n` immersion, and is an
-embedding exactly when `d` is the least period of `x`. Its image is the product of the independent
-time circle with the closed suspension orbit, so changing the starting point along the
+A periodic point $`x` of a diffeomorphism $`\varphi`, with positive period $`d`, determines the
+torus $`(s, t) \mapsto (s, [t, x])` in $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`; it is the
+orbit torus {name}`TauCeti.SmoothMappingTorus.orbitTorus` of the closed orbit through $`x`
+({forward}`TauCeti.SmoothMappingTorus.periodicTorus_eq_orbitTorus`). For a $`C^n` diffeomorphism
+with $`1 \le n` of a finite-dimensional boundaryless fiber manifold it is a $`C^n` immersion, and is
+an embedding exactly when $`d` is the least period of $`x`. Its image is the product of the
+independent time circle with the closed suspension orbit, so changing the starting point along the
 periodic orbit does not change this image.
 
-The pullback of `Ω = ds ∧ dt + σ_v` is `ds ∧ dt`, while the pullback of the fiber form is zero.
-These identities hold for every invariant two-form `σ`; neither its nondegeneracy nor
-compactness of the fiber manifold is needed. The area integral over the fundamental
-parameter rectangle `[0, 1] × [0, d]` is `d`, with the order `ds ∧ dt` fixing the sign. As an
-integral of a top form over the parameter torus, oriented by the positive orientations of its two
-circles with the `s`-direction first, the `Ω`-area of the periodic torus is `d` and its
-`σ_v`-area is zero.
+The pullback of $`\Omega = ds \land dt + \sigma_v` is $`ds \land dt`, while the pullback of the
+fiber form is zero. These identities hold for every invariant two-form $`\sigma`; neither its
+nondegeneracy nor compactness of the fiber manifold is needed. The area integral over the
+fundamental parameter rectangle $`[0, 1] \times [0, d]` is $`d`, with the order $`ds \land dt`
+fixing the sign. As an integral of a top form over the parameter torus, oriented by the positive
+orientations of its two circles with the $`s`-direction first, the $`\Omega`-area of the periodic
+torus is $`d` and its $`\sigma_v`-area is zero.
 
-Give the parameter torus `(ℝ / ℤ) × (ℝ / dℤ)` its standard almost complex structure
-`TauCeti.SmoothAlmostComplexStructure.addCircleProd 1 d`, which sends `∂_s` to `∂_t`. The
-differential of the periodic torus sends `∂_s` to `∂_s` and `∂_t` to the suspension vector field
-`T`, so the periodic torus is pseudoholomorphic for an almost complex structure `J` on
-`(ℝ / ℤ) × Y_φ` exactly when `J ∂_s = T` along it. In particular it is pseudoholomorphic for every
-block structure descended from a periodic family of vertical structures satisfying the seam
-identity (`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`); no `φ`-invariant
+Give the parameter torus $`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` its standard
+almost complex structure {name}`TauCeti.SmoothAlmostComplexStructure.addCircleProd` with parameters
+$`1` and $`d`, which sends $`\partial_s` to $`\partial_t`. The differential of the periodic torus
+sends $`\partial_s` to $`\partial_s` and $`\partial_t` to the suspension vector field $`T`, so the
+periodic torus is pseudoholomorphic for an almost complex structure $`J` on
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` exactly when $`J \partial_s = T` along it. In
+particular it is pseudoholomorphic for every block structure descended from a periodic family of
+vertical structures satisfying the seam identity
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`); no $`\varphi`-invariant
 almost complex structure on the fiber is needed.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.isSmoothEmbedding_periodicTorus_iff`: the periodic torus is a smooth
-  embedding exactly when `d` is the least period.
-* `TauCeti.SmoothMappingTorus.mpullback_periodicTorus_suspensionForm`,
-  `TauCeti.SmoothMappingTorus.mpullback_periodicTorus_fiberForm`: it pulls `Ω` back to `ds ∧ dt`
-  and the fiber form back to zero.
-* `TauCeti.SmoothMappingTorus.integralTopForm_mpullback_periodicTorus_suspensionForm`,
-  `TauCeti.SmoothMappingTorus.integralTopForm_mpullback_periodicTorus_fiberForm`: its `Ω`-area
-  is `d` and its `σ_v`-area is zero.
-* `TauCeti.SmoothMappingTorus.isPseudoholomorphic_periodicTorus_iff`: it is pseudoholomorphic
-  exactly when `J ∂_s = T` at every point of its image.
-* `TauCeti.SmoothMappingTorus.isPseudoholomorphic_periodicTorus_suspensionAlmostComplexStructure`:
+* {forward}`TauCeti.SmoothMappingTorus.isSmoothEmbedding_periodicTorus_iff`: the periodic torus is a
+  smooth embedding exactly when $`d` is the least period.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_periodicTorus_suspensionForm`,
+  {forward}`TauCeti.SmoothMappingTorus.mpullback_periodicTorus_fiberForm`: it pulls $`\Omega` back
+  to $`ds \land dt` and the fiber form back to zero.
+* {forward}`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_periodicTorus_suspensionForm`,
+  {forward}`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_periodicTorus_fiberForm`: its
+  $`\Omega`-area is $`d` and its $`\sigma_v`-area is zero.
+* {forward}`TauCeti.SmoothMappingTorus.isPseudoholomorphic_periodicTorus_iff`: it is
+  pseudoholomorphic exactly when $`J \partial_s = T` at every point of its image.
+* {forward}`TauCeti.SmoothMappingTorus.isPseudoholomorphic_periodicTorus_suspensionAlmostComplexStructure`:
   it is pseudoholomorphic for the descended block structures.
 
 ## References
 
-* E. Ionel and T. Parker, *Gromov invariants and symplectic maps*, Mathematische Annalen
+* E. Ionel and T. Parker, _Gromov invariants and symplectic maps_, Mathematische Annalen
   314 (1999), 127–158 (tori associated to periodic orbits).
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (the suspension form and closed orbits).
 -/
 
@@ -91,7 +96,8 @@ theorem periodicTorus_apply (p : UnitAddCircle × AddCircle (d : ℝ)) :
     periodicTorus φ hx p = (p.1, closedOrbit φ hx p.2) := (rfl)
 
 /-- The periodic torus is the orbit torus of the same closed orbit
-(`TauCeti.SmoothMappingTorus.orbitTorus`); both send `(s, θ)` to `(s, γ θ)`. -/
+({name}`TauCeti.SmoothMappingTorus.orbitTorus`); both send $`(s, \theta)` to $`(s, \gamma \theta)`.
+-/
 theorem periodicTorus_eq_orbitTorus : periodicTorus φ hx = orbitTorus φ hx :=
   funext fun p ↦ by rw [periodicTorus_apply, orbitTorus_apply]
 
@@ -115,7 +121,7 @@ section Manifold
 
 variable [IsManifold I n M] [T2Space M] [LocallyCompactSpace M] [Fact (0 < (d : ℝ))]
 
-/-- The periodic torus is `C^n` for every positive period. -/
+/-- The periodic torus is $`C^n` for every positive period. -/
 theorem contMDiff_periodicTorus :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod (𝓘(ℝ).prod I)) n (periodicTorus φ hx) :=
   contMDiff_id.prodMap (contMDiff_closedOrbit hx)
@@ -228,7 +234,7 @@ theorem mpullback_periodicTorus_suspensionForm :
   rfl
 
 /-- Evaluation of the pulled-back suspension form in the circle's real tangent coordinates is
-the determinant `v₁ w₂ - w₁ v₂`. -/
+the determinant $`v_1 w_2 - w_1 v_2`. -/
 theorem eval₂_mpullback_periodicTorus_suspensionForm
     (p : UnitAddCircle × AddCircle (d : ℝ)) (v w : ℝ × ℝ) :
     (SmoothForm.mpullback (periodicTorus φ hx) (contMDiff_periodicTorus hx)
@@ -238,7 +244,7 @@ theorem eval₂_mpullback_periodicTorus_suspensionForm
   exact AddCircle.eval₂_wedge_timeForm 1 d p v w
 
 /-- The signed area integral of the actual pulled-back form over one fundamental parameter
-rectangle is the period `d`. The tangent vectors are the positive real time directions on
+rectangle is the period {lean}`d`. The tangent vectors are the positive real time directions on
 the two circles. -/
 theorem integral_periodicTorus_suspensionForm :
     (∫ s : ℝ in 0..1, ∫ t : ℝ in 0..(d : ℝ),
@@ -247,18 +253,19 @@ theorem integral_periodicTorus_suspensionForm :
           ((1 : ℝ), (0 : ℝ)) ((0 : ℝ), (1 : ℝ))) = d := by
   simp [eval₂_mpullback_periodicTorus_suspensionForm]
 
-/-- **The `Ω`-area of a periodic torus.** Orient the parameter torus `(ℝ / ℤ) × (ℝ / dℤ)` as the
-product of the positive orientations of its two circles, the `s`-direction first. Then the
-suspension form `Ω = ds ∧ dt + σ_v` integrates to the period `d` over the periodic torus. For a
-multiple `d = k d₀` of the least period `d₀`, the periodic torus is the `k`-fold cover of the
-embedded one, and its area is `k d₀`. -/
+/-- *The $`\Omega`-area of a periodic torus.* Orient the parameter torus
+$`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` as the product of the positive
+orientations of its two circles, the $`s`-direction first. Then the suspension form
+$`\Omega = ds \land dt + \sigma_v` integrates to the period {lean}`d` over the periodic torus. For a
+multiple $`d = k d_0` of the least period $`d_0`, the periodic torus is the $`k`-fold cover of the
+embedded one, and its area is $`k d_0`. -/
 theorem integralTopForm_mpullback_periodicTorus_suspensionForm :
     integralTopForm ((AddCircle.orientation (1 : ℝ)).prod (AddCircle.orientation (d : ℝ)))
       (SmoothForm.mpullback (periodicTorus φ hx) (contMDiff_periodicTorus hx)
         (suspensionForm φ σ hσ)).val = d := by
   rw [mpullback_periodicTorus_suspensionForm, AddCircle.integralTopForm_wedge_timeForm, one_mul]
 
-/-- The fiber form `σ_v` has zero area on the periodic torus, for either orientation. -/
+/-- The fiber form $`\sigma_v` has zero area on the periodic torus, for either orientation. -/
 theorem integralTopForm_mpullback_periodicTorus_fiberForm
     (o : Manifold.Orientation (𝓘(ℝ).prod 𝓘(ℝ)) (UnitAddCircle × AddCircle (d : ℝ)) (Fin 2)) :
     integralTopForm o (SmoothForm.mpullback (periodicTorus φ hx) (contMDiff_periodicTorus hx)
@@ -271,8 +278,8 @@ theorem integralTopForm_mpullback_periodicTorus_fiberForm
 variable {J : SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
   (UnitAddCircle × SmoothMappingTorus φ)}
 
-/-- In the real coordinates `(a, b)` of the parameter torus, the differential of the periodic
-torus is `a ∂_s + b T`. -/
+/-- In the real coordinates $`(a, b)` of the parameter torus, the differential of the periodic
+torus is $`a \partial_s + b T`. -/
 private theorem mfderiv_periodicTorus_symm (p : UnitAddCircle × AddCircle (d : ℝ)) (a b : ℝ) :
     mfderiv (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod (𝓘(ℝ).prod I)) (periodicTorus φ hx) p
         ((Manifold.tangentSpaceProdEquiv p).symm (a, b)) =
@@ -289,9 +296,10 @@ private theorem mfderiv_periodicTorus_symm (p : UnitAddCircle × AddCircle (d : 
     -- `simp` cannot rewrite it inside the dependent argument of `timeVectorField`.
     rfl
 
-/-- At a parameter `p`, the periodic torus is pseudoholomorphic, for the standard almost complex
-structure of the parameter torus `(ℝ / ℤ) × (ℝ / dℤ)`, exactly when `J` sends `∂_s` to the
-suspension vector field `T` at the image point. -/
+/-- At a parameter {lean}`p`, the periodic torus is pseudoholomorphic, for the standard almost
+complex structure of the parameter torus
+$`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`, exactly when {lean}`J` sends
+$`\partial_s` to the suspension vector field $`T` at the image point. -/
 theorem isPseudoholomorphicAt_periodicTorus_iff (p : UnitAddCircle × AddCircle (d : ℝ)) :
     IsPseudoholomorphicAt (SmoothAlmostComplexStructure.addCircleProd 1 d) J
         (periodicTorus φ hx) p ↔
@@ -325,9 +333,9 @@ theorem isPseudoholomorphicAt_periodicTorus_iff (p : UnitAddCircle × AddCircle 
     erw [hs, ht]
 
 /-- The periodic torus is pseudoholomorphic, for the standard almost complex structure of the
-parameter torus `(ℝ / ℤ) × (ℝ / dℤ)`, exactly when `J ∂_s = T` along its image: `J` sends the
-direction `∂_s` of the circle factor to the suspension vector field `T` at every point of the
-image. -/
+parameter torus $`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`, exactly when
+$`J \partial_s = T` along its image: {lean}`J` sends the direction $`\partial_s` of the circle
+factor to the suspension vector field $`T` at every point of the image. -/
 theorem isPseudoholomorphic_periodicTorus_iff :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.addCircleProd 1 d) J
         (periodicTorus φ hx) ↔

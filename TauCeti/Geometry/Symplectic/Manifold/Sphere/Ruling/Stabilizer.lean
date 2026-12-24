@@ -7,62 +7,73 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.HomologyAction
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.Ruling.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diffeomorphisms of `S² × S²` preserving the product structure
+# The diffeomorphisms of $`S^2 \times S^2` preserving the product structure
 
-Let `S² = OnePoint ℂ` be the Riemann sphere and `J₀ = i × i` the product of the complex structures
-of the two factors of `S² × S²`. This file determines the diffeomorphisms `φ` of `S² × S²` with
-`φ^* J₀ = J₀` that act on `H₂(S² × S²; ℤ)` as the identity or as the factor swap: they are the
-product Möbius transformations `(x, y) ↦ (g • x, h • y)` and their composites with the swap.
+Let $`S^2 = \operatorname{OnePoint}(\mathbb{C})` be the Riemann sphere and $`J_0 = i \times i` the
+product of the complex structures of the two factors of $`S^2 \times S^2`. This file determines the
+diffeomorphisms $`\varphi` of $`S^2 \times S^2` with $`\varphi^* J_0 = J_0` that act on
+$`H_2(S^2 \times S^2; \mathbb{Z})` as the identity or as the factor swap: they are the product
+Möbius transformations $`(x, y) \mapsto (g \cdot x, h \cdot y)` and their composites with the swap.
 
-**The rulings are preserved.** When `φ` acts trivially on homology, it pushes the incident pair
-of leaves `(z ↦ (z, p), w ↦ (p, w))` of `J₀` forward to an incident pair of ruling spheres for
-`φ_* J₀ = J₀` (`TauCeti.rulingPushforward_mem_rulingIncidence_iff`). By the classification of
-these pairs (`TauCeti.rulingIncidence_prod_eq_range`), the image is a pair of rotated leaves
-`TauCeti.rulingLeafPair p g`: every horizontal leaf `z ↦ (z, y)` is mapped to a horizontal sphere
-`z ↦ (g_y • z, c_y)`, and every vertical leaf `w ↦ (x, w)` to a vertical sphere
-`w ↦ (c'_x, h_x • w)`. So the first coordinate of `φ (x, y)` does not depend on
-`y` and is a Möbius transformation of `x`, and the second does not depend on `x` and is a Möbius
-transformation of `y`: `φ` is a product Möbius transformation
-(`TauCeti.exists_moebiusProdHom_eq_of_pullback_eq`). Composing with the swap, which also preserves
-`J₀` (`TauCeti.SmoothAlmostComplexStructure.pullback_prodComm_prod`), treats the diffeomorphisms
-acting on homology as the swap (`TauCeti.exists_prodComm_mul_moebiusProdHom_eq_of_pullback_eq`).
+*The rulings are preserved.* When $`\varphi` acts trivially on homology, it pushes the incident pair
+of leaves $`(z \mapsto (z, p), w \mapsto (p, w))` of $`J_0` forward to an incident pair of ruling
+spheres for $`\varphi_* J_0 = J_0` ({name}`TauCeti.rulingPushforward_mem_rulingIncidence_iff`). By
+the classification of these pairs ({name}`TauCeti.rulingIncidence_prod_eq_range`), the image is a
+pair of rotated leaves {forward_lean}`TauCeti.rulingLeafPair p g`: every horizontal leaf
+$`z \mapsto (z, y)` is mapped to a horizontal sphere $`z \mapsto (g_y \cdot z, c_y)`, and every
+vertical leaf $`w \mapsto (x, w)` to a vertical sphere $`w \mapsto (c'_x, h_x \cdot w)`. So the
+first coordinate of $`\varphi (x, y)` does not depend on $`y` and is a Möbius transformation of
+$`x`, and the second does not depend on $`x` and is a Möbius transformation of $`y`: $`\varphi` is a
+product Möbius transformation ({forward}`TauCeti.exists_moebiusProdHom_eq_of_pullback_eq`).
+Composing with the swap, which also preserves $`J_0`
+({name}`TauCeti.SmoothAlmostComplexStructure.pullback_prodComm_prod`), treats the diffeomorphisms
+acting on homology as the swap
+({forward}`TauCeti.exists_prodComm_mul_moebiusProdHom_eq_of_pullback_eq`).
 
-**Stabilizers.** For the split form `ω_{a, b} = pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)` with
-`a, b ≠ 0`, the elements of Gromov's group `G₀`, the symplectomorphisms acting trivially on
-`H₂(S² × S²; ℤ)`, that preserve `J₀` are exactly the product rotations `(g, h) ∈ PSU(2) × PSU(2)`
-(`TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq`). Equivalently, Gromov's map
-`A : G₀ → E`, `φ ↦ (φ_* J₀, φ ∘ u₀, φ ∘ v₀)`, sends `φ` into the fibre of `E` over `J₀` exactly when
-`φ` is a product rotation (`TauCeti.coe_rulingStandardPushforward_fst_eq_iff`), and then
-`A(φ)` is the pair of rotated leaves `TauCeti.rulingLeafPair p₀ (g, h)`
-(`TauCeti.coe_rulingStandardPushforward_moebiusProdHom`). For equal areas every symplectomorphism
-acts on `H₂` as the identity or the swap, and the symplectomorphisms preserving `J₀` are the
-product rotations and their composites with the swap
-(`TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq_or_prodComm_mul_moebiusProdHom_eq`): the group
-`(PSU(2) × PSU(2)) ⋊ ℤ/2 ≅ (SO(3) × SO(3)) ⋊ ℤ/2` of Gromov's theorem is the stabilizer of `J₀`
-in the equal-area symplectomorphism group.
+*Stabilizers.* For the split form
+$`\omega_{a, b} = \operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*(b \cdot \omega_{FS})`
+with $`a, b \ne 0`, the elements of Gromov's group $`G_0`, the symplectomorphisms acting trivially
+on $`H_2(S^2 \times S^2; \mathbb{Z})`, that preserve $`J_0` are exactly the product rotations
+$`(g, h) \in \operatorname{PSU}(2) \times \operatorname{PSU}(2)`
+({forward}`TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq`). Equivalently, Gromov's map
+$`A : G_0 \to E`, $`\varphi \mapsto (\varphi_* J_0, \varphi \circ u_0, \varphi \circ v_0)`, sends
+$`\varphi` into the fibre of $`E` over $`J_0` exactly when $`\varphi` is a product rotation
+({forward}`TauCeti.coe_rulingStandardPushforward_fst_eq_iff`), and then $`A(\varphi)` is the pair of
+rotated leaves {forward_lean}`TauCeti.rulingLeafPair p₀ (g, h)`
+({name}`TauCeti.coe_rulingStandardPushforward_moebiusProdHom`). For equal areas every
+symplectomorphism acts on $`H_2` as the identity or the swap, and the symplectomorphisms preserving
+$`J_0` are the product rotations and their composites with the swap
+({forward}`TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq_or_prodComm_mul_moebiusProdHom_eq`): the
+group
+$`(\operatorname{PSU}(2) \times \operatorname{PSU}(2)) \rtimes \mathbb{Z}/2 \cong (\operatorname{SO}(3) \times \operatorname{SO}(3)) \rtimes \mathbb{Z}/2`
+of Gromov's theorem is the stabilizer of $`J_0` in the equal-area symplectomorphism group.
 
 ## Main results
 
-* `TauCeti.exists_moebiusProdHom_eq_of_pullback_eq`: a diffeomorphism preserving `J₀` and acting
-  trivially on `H₂(S² × S²; ℤ)` is a product Möbius transformation.
-* `TauCeti.exists_prodComm_mul_moebiusProdHom_eq_of_pullback_eq`: one preserving `J₀` and acting
-  on `H₂(S² × S²; ℤ)` as the swap is the swap composed with a product Möbius transformation.
-* `TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq`: the stabilizer of `J₀` in `G₀` is the group
-  of product rotations.
-* `TauCeti.coe_rulingStandardPushforward_fst_eq_iff`: Gromov's map `A` sends exactly the product
-  rotations into the fibre over `J₀`.
-* `TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq_or_prodComm_mul_moebiusProdHom_eq`: the
-  stabilizer of `J₀` in the equal-area symplectomorphism group is generated by the product
+* {forward}`TauCeti.exists_moebiusProdHom_eq_of_pullback_eq`: a diffeomorphism preserving $`J_0` and
+  acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})` is a product Möbius transformation.
+* {forward}`TauCeti.exists_prodComm_mul_moebiusProdHom_eq_of_pullback_eq`: one preserving $`J_0` and
+  acting on $`H_2(S^2 \times S^2; \mathbb{Z})` as the swap is the swap composed with a product
+  Möbius transformation.
+* {forward}`TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq`: the stabilizer of $`J_0` in $`G_0` is
+  the group of product rotations.
+* {forward}`TauCeti.coe_rulingStandardPushforward_fst_eq_iff`: Gromov's map $`A` sends exactly the
+  product rotations into the fibre over $`J_0`.
+* {forward}`TauCeti.pullback_eq_iff_exists_moebiusProdHom_eq_or_prodComm_mul_moebiusProdHom_eq`: the
+  stabilizer of $`J_0` in the equal-area symplectomorphism group is generated by the product
   rotations and the swap.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §2.4 (the symplectomorphism group of `S² × S²`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications 52, 2012, Section 9.5 (the symplectomorphism group of `S² × S²`).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §2.4 (the symplectomorphism group of $`S^2 \times S^2`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications 52, 2012, Section 9.5 (the symplectomorphism group of $`S^2 \times S^2`).
 -/
 
 public section
@@ -81,11 +92,11 @@ variable {φ : (OnePoint ℂ × OnePoint ℂ) ≃ₘ⟮𝓘(ℝ, ℂ).prod 𝓘(
 
 /-! ### Diffeomorphisms preserving the product structure -/
 
-/-- A diffeomorphism preserving `J₀` and acting trivially on `H₂(S² × S²; ℤ)` maps the pair of
-leaves `(z ↦ (z, p), w ↦ (p, w))` through `(p, p)` to a pair of rotated leaves
-`TauCeti.rulingLeafPair p g`: it pushes the incident pair forward to an incident pair for `J₀`
-(`TauCeti.rulingPushforward_mem_rulingIncidence_iff`), and these are classified by
-`TauCeti.rulingIncidence_prod_eq_range`. -/
+/-- A diffeomorphism preserving $`J_0` and acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})`
+maps the pair of leaves $`(z \mapsto (z, p), w \mapsto (p, w))` through $`(p, p)` to a pair of
+rotated leaves {forward_lean}`TauCeti.rulingLeafPair p g`: it pushes the incident pair forward to an
+incident pair for $`J_0` ({name}`TauCeti.rulingPushforward_mem_rulingIncidence_iff`), and these are
+classified by {name}`TauCeti.rulingIncidence_prod_eq_range`. -/
 private theorem exists_apply_eq_smul_of_pullback_eq
     (hJ : ((SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)).prod
         (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))).pullback φ =
@@ -107,11 +118,11 @@ private theorem exists_apply_eq_smul_of_pullback_eq
   · simpa using (DFunLike.congr_fun (congrArg Prod.fst hg) z).symm
   · simpa using (DFunLike.congr_fun (congrArg Prod.snd hg) z).symm
 
-/-- **Diffeomorphisms preserving the product structure and acting trivially on homology are
-product Möbius transformations.** If a diffeomorphism `φ` of `S² × S²` preserves the product
-`J₀ = i × i` of the complex structures of the two factors and acts trivially on
-`H₂(S² × S²; ℤ)`, then `φ (x, y) = (g • x, h • y)` for Möbius transformations `g` and `h`, unique
-by `TauCeti.moebiusProdHom_injective`. -/
+/-- *Diffeomorphisms preserving the product structure and acting trivially on homology are product
+Möbius transformations.* If a diffeomorphism {lean}`φ` of $`S^2 \times S^2` preserves the product
+$`J_0 = i \times i` of the complex structures of the two factors and acts trivially on
+$`H_2(S^2 \times S^2; \mathbb{Z})`, then $`\varphi (x, y) = (g \cdot x, h \cdot y)` for Möbius
+transformations $`g` and $`h`, unique by {name}`TauCeti.moebiusProdHom_injective`. -/
 theorem exists_moebiusProdHom_eq_of_pullback_eq
     (hJ : ((SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)).prod
         (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))).pullback φ =
@@ -135,10 +146,11 @@ theorem exists_moebiusProdHom_eq_of_pullback_eq
   · rw [(hk' x).1]
     exact (congrArg Prod.snd ((hk' OnePoint.infty).1.symm.trans (hg y).2)).symm
 
-/-- **Diffeomorphisms preserving the product structure and acting on homology as the swap.** If a
-diffeomorphism `φ` of `S² × S²` preserves `J₀ = i × i` and acts on `H₂(S² × S²; ℤ)` as the factor
-swap does, then `φ (x, y) = (h • y, g • x)` for Möbius transformations `g` and `h`: `φ` is the
-swap composed with the product Möbius transformation of `(g, h)`. -/
+/-- *Diffeomorphisms preserving the product structure and acting on homology as the swap.* If a
+diffeomorphism {lean}`φ` of $`S^2 \times S^2` preserves $`J_0 = i \times i` and acts on
+$`H_2(S^2 \times S^2; \mathbb{Z})` as the factor swap does, then
+$`\varphi (x, y) = (h \cdot y, g \cdot x)` for Möbius transformations $`g` and $`h`: {lean}`φ` is
+the swap composed with the product Möbius transformation of $`(g, h)`. -/
 theorem exists_prodComm_mul_moebiusProdHom_eq_of_pullback_eq
     (hJ : ((SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)).prod
         (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))).pullback φ =
@@ -163,11 +175,13 @@ theorem exists_prodComm_mul_moebiusProdHom_eq_of_pullback_eq
 
 /-! ### Stabilizers of the product structure -/
 
-/-- **The stabilizer of the product structure in `G₀` is the group of product rotations.** For
-nonzero `a` and `b`, a diffeomorphism `φ` of `S² × S²` preserving the split form
-`pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)` and acting trivially on `H₂(S² × S²; ℤ)` preserves the
-product structure `J₀ = i × i` exactly when it is a product rotation `(x, y) ↦ (g • x, h • y)` with
-`g` and `h` in `PSU(2)`. -/
+/-- *The stabilizer of the product structure in $`G_0` is the group of product rotations.* For
+nonzero {lean}`a` and {lean}`b`, a diffeomorphism {lean}`φ` of $`S^2 \times S^2` preserving the
+split form
+$`\operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*(b \cdot \omega_{FS})` and
+acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})` preserves the product structure
+$`J_0 = i \times i` exactly when it is a product rotation $`(x, y) \mapsto (g \cdot x, h \cdot y)`
+with $`g` and $`h` in $`\operatorname{PSU}(2)`. -/
 theorem pullback_eq_iff_exists_moebiusProdHom_eq {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0)
     (hφ : φ ∈ ((a • OnePoint.fubiniStudyForm).prod
       (b • OnePoint.fubiniStudyForm)).homologicallyTrivialStabilizer
@@ -186,12 +200,14 @@ theorem pullback_eq_iff_exists_moebiusProdHom_eq {a b : ℝ} (ha : a ≠ 0) (hb 
   · rintro ⟨g, -, -, rfl⟩
     exact pullback_moebiusProdHom_ofComplexManifold_prod g
 
-/-- **Gromov's map `A` meets the fibre over the product structure in the product rotations.** For
-nonzero `a` and `b` and an element `φ` of `G₀` for the split form
-`pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)`, the triple `A(φ) = (φ_* J₀, φ ∘ u₀, φ ∘ v₀)` lies over
-`J₀ = i × i` exactly when `φ` is a product rotation `(x, y) ↦ (g • x, h • y)` with `g` and `h` in
-`PSU(2)`; then `A(φ)` is the pair of leaves `TauCeti.rulingLeafPair p₀ (g, h)`
-(`TauCeti.coe_rulingStandardPushforward_moebiusProdHom`). -/
+/-- *Gromov's map $`A` meets the fibre over the product structure in the product rotations.* For
+nonzero {lean}`a` and {lean}`b` and an element {lean}`φ` of $`G_0` for the split form
+$`\operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*(b \cdot \omega_{FS})`, the
+triple $`A(\varphi) = (\varphi_* J_0, \varphi \circ u_0, \varphi \circ v_0)` lies over
+$`J_0 = i \times i` exactly when {lean}`φ` is a product rotation
+$`(x, y) \mapsto (g \cdot x, h \cdot y)` with $`g` and $`h` in $`\operatorname{PSU}(2)`; then
+$`A(\varphi)` is the pair of leaves {forward_lean}`TauCeti.rulingLeafPair p₀ (g, h)`
+({name}`TauCeti.coe_rulingStandardPushforward_moebiusProdHom`). -/
 theorem coe_rulingStandardPushforward_fst_eq_iff {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0)
     {hω : ((a • OnePoint.fubiniStudyForm).prod (b • OnePoint.fubiniStudyForm)).Tames
       ((SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)).prod
@@ -211,12 +227,14 @@ theorem coe_rulingStandardPushforward_fst_eq_iff {a b : ℝ} (ha : a ≠ 0) (hb 
   exact ⟨SmoothAlmostComplexStructure.pullback_symm_eq_of_pullback_eq,
     SmoothAlmostComplexStructure.pullback_symm_eq_of_pullback_eq⟩
 
-/-- **The stabilizer of the product structure in the equal-area symplectomorphism group.** For
-`a ≠ 0`, a diffeomorphism `φ` of `S² × S²` preserving the equal-area form
-`pr₁^*(a • ω_FS) + pr₂^*(a • ω_FS)` preserves the product structure `J₀ = i × i` exactly when it is
-a product rotation `(x, y) ↦ (g • x, h • y)` with `g` and `h` in `PSU(2)`, or such a rotation
-followed by the factor swap. This identifies the stabilizer of `J₀` with
-`(PSU(2) × PSU(2)) ⋊ ℤ/2`, the swap acting by `TauCeti.prodComm_mul_moebiusProdHom_mul_prodComm`. -/
+/-- *The stabilizer of the product structure in the equal-area symplectomorphism group.* For
+$`a \ne 0`, a diffeomorphism {lean}`φ` of $`S^2 \times S^2` preserving the equal-area form
+$`\operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*(a \cdot \omega_{FS})` preserves
+the product structure $`J_0 = i \times i` exactly when it is a product rotation
+$`(x, y) \mapsto (g \cdot x, h \cdot y)` with $`g` and $`h` in $`\operatorname{PSU}(2)`, or such a
+rotation followed by the factor swap. This identifies the stabilizer of $`J_0` with
+$`(\operatorname{PSU}(2) \times \operatorname{PSU}(2)) \rtimes \mathbb{Z}/2`, the swap acting by
+{name}`TauCeti.prodComm_mul_moebiusProdHom_mul_prodComm`. -/
 theorem pullback_eq_iff_exists_moebiusProdHom_eq_or_prodComm_mul_moebiusProdHom_eq {a : ℝ}
     (ha : a ≠ 0)
     (hφ : φ ∈ SmoothForm.diffeomorphStabilizer

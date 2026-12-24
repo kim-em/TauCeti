@@ -10,37 +10,46 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.C
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrizing inhomogeneous terms along the domain
 
-Let `ν` be an inhomogeneous term for an almost complex structure `j` on a manifold `P` and a
-domain-dependent almost complex structure `J` on a manifold `M`. A `C^{n+1}` map `g : Q → P`
-whose differential intertwines an almost complex structure `j'` on `Q` with `j` pulls `ν` back to
-an inhomogeneous term `g^* ν` for `j'` and the reparametrized family `J ∘ g`
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.comp`): at `(x, y)` it is `ν(g x, y) ∘ dg_x`.
-This is how the data of the inhomogeneous Cauchy–Riemann equation transform under a holomorphic
-change of the domain, for instance a biholomorphism of a Riemann surface.
+Let $`\nu` be an inhomogeneous term for an almost complex structure $`j` on a manifold $`P` and a
+domain-dependent almost complex structure $`J` on a manifold $`M`. A $`C^{n+1}` map $`g : Q \to P`
+whose differential intertwines an almost complex structure $`j'` on $`Q` with $`j` pulls $`\nu` back
+to an inhomogeneous term $`g^* \nu` for $`j'` and the reparametrized family $`J \circ g`
+({name}`TauCeti.ContMDiffAlmostComplexStructureFamily.comp`): at $`(x, y)` it is
+$`\nu(g x, y) \circ dg_x`. This is how the data of the inhomogeneous Cauchy–Riemann equation
+transform under a holomorphic change of the domain, for instance a biholomorphism of a Riemann
+surface.
 
-Read in charts, both transports are the identity: if `φ'` is a chart of `Q` and `φ` a chart of `P`
-with `g ∘ φ'⁻¹ = φ⁻¹`, such as `φ' = g ≫ φ` for a diffeomorphism `g`, then `J ∘ g` read in `φ'`
-is `J` read in `φ`, and `g^* ν` read in `φ'` is `ν` read in `φ` wherever `φ'⁻¹` is
+Read in charts, both transports are the identity: if $`\varphi'` is a chart of $`Q` and $`\varphi` a
+chart of $`P` with $`g \circ \varphi'^{-1} = \varphi^{-1}`, such as $`\varphi' = g \gg \varphi` for
+a diffeomorphism $`g`, then $`J \circ g` read in $`\varphi'` is $`J` read in $`\varphi`, and
+$`g^* \nu` read in $`\varphi'` is $`\nu` read in $`\varphi` wherever $`\varphi'^{-1}` is
 differentiable. The same holds in extended charts of domains with corners, with the derivatives of
 the inverse extended charts taken within the range of the model.
 
 ## Main declarations
 
-* `TauCeti.InhomogeneousTerm.comp`: the reparametrization `g^* ν`, with
-  `TauCeti.InhomogeneousTerm.comp_val_tangentHom`; it is linear in `ν`
-  (`TauCeti.InhomogeneousTerm.comp_zero`, `comp_add`, `comp_smul`, `comp_neg`, `comp_sub`).
-* `TauCeti.InhomogeneousTerm.chartTerm_comp`: transport in charts; the family counterpart is
-  `TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_comp`.
-* `TauCeti.InhomogeneousTerm.chartTermExtend_comp`: transport in extended charts of domains with
-  corners, such as Riemann surfaces with boundary.
+* {forward}`TauCeti.InhomogeneousTerm.comp`: the reparametrization $`g^* \nu`, with
+  {forward}`TauCeti.InhomogeneousTerm.comp_val_tangentHom`; it is linear in $`\nu`
+  ({forward}`TauCeti.InhomogeneousTerm.comp_zero`,
+  {forward (full := TauCeti.InhomogeneousTerm.comp_add)}`comp_add`,
+  {forward (full := TauCeti.InhomogeneousTerm.comp_smul)}`comp_smul`,
+  {forward (full := TauCeti.InhomogeneousTerm.comp_neg)}`comp_neg`,
+  {forward (full := TauCeti.InhomogeneousTerm.comp_sub)}`comp_sub`).
+* {forward}`TauCeti.InhomogeneousTerm.chartTerm_comp`: transport in charts; the family counterpart
+  is {name}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_comp`.
+* {forward}`TauCeti.InhomogeneousTerm.chartTermExtend_comp`: transport in extended charts of domains
+  with corners, such as Riemann surfaces with boundary.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (inhomogeneous Cauchy--Riemann equations).
 -/
 
@@ -66,13 +75,14 @@ variable [FiniteDimensional ℝ EP] [FiniteDimensional ℝ EQ]
   {j : ContMDiffAlmostComplexStructure IP n P}
   {J : ContMDiffAlmostComplexStructureFamily I M IP P n}
 
-/-- The field `(x, y) ↦ ν(g x, y) ∘ dg_x` underlying the reparametrization of an inhomogeneous
-term along `g`. -/
+/-- The field $`(x, y) \mapsto \nu(g x, y) \circ dg_x` underlying the reparametrization of an
+inhomogeneous term along {lean}`g`. -/
 private def compField (A : DomainDependentHomSection I M IP P n) (g : Q → P) (q : Q × M) :
     TangentSpace IQ q.1 →L[ℝ] TangentSpace I q.2 :=
   A.tangentHom (g q.1, q.2) ∘L mfderiv IQ IP g q.1
 
-/-- The field `(x, y) ↦ ν(g x, y) ∘ dg_x` is a jointly `Cⁿ` Hom section when `g` is `C^{n+1}`. -/
+/-- The field $`(x, y) \mapsto \nu(g x, y) \circ dg_x` is a jointly $`C^n` Hom section when
+{lean}`g` is $`C^{n+1}`. -/
 private theorem contMDiff_compField (A : DomainDependentHomSection I M IP P n) {g : Q → P}
     (hg : ContMDiff IQ IP (n + 1) g) :
     ContMDiff (IQ.prod I) ((IQ.prod I).prod 𝓘(ℝ, EQ →L[ℝ] E)) n
@@ -105,11 +115,11 @@ private theorem contMDiff_compField (A : DomainDependentHomSection I M IP P n) {
     (ContMDiffMap.snd : C^∞⟮IQ.prod I, Q × M; I, M⟯) contMDiff_snd).2
       ⟨contMDiff_proj _, hV⟩
 
-/-- **Reparametrization along the domain.** For a `C^{n+1}` map `g : Q → P` whose differential
-intertwines an almost complex structure `j'` on `Q` with `j`, the pullback `g^* ν` of an
-inhomogeneous term for `(j, J)` is an inhomogeneous term for `(j', J ∘ g)`: at `(x, y)` it is
-`ν(g x, y) ∘ dg_x`. The map `g` is given as a `Cⁿ` map, as the family `J ∘ g` requires, together
-with its `C^{n+1}` regularity. -/
+/-- *Reparametrization along the domain.* For a $`C^{n+1}` map $`g : Q \to P` whose differential
+intertwines an almost complex structure {lean}`j'` on {lean}`Q` with {lean}`j`, the pullback
+$`g^* \nu` of an inhomogeneous term for $`(j, J)` is an inhomogeneous term for $`(j', J \circ g)`:
+at $`(x, y)` it is $`\nu(g x, y) \circ dg_x`. The map {lean}`g` is given as a $`C^n` map, as the
+family $`J \circ g` requires, together with its $`C^{n+1}` regularity. -/
 def comp (ν : InhomogeneousTerm j J) (j' : ContMDiffAlmostComplexStructure IQ n Q)
     (g : C^n⟮IQ, Q; IP, P⟯) (hg : ContMDiff IQ IP (n + 1) g)
     (hgj : ∀ x v, mfderiv IQ IP g x (j' x v) = j (g x) (mfderiv IQ IP g x v)) :
@@ -130,8 +140,8 @@ variable (ν : InhomogeneousTerm j J) (j' : ContMDiffAlmostComplexStructure IQ n
   (g : C^n⟮IQ, Q; IP, P⟯) (hg : ContMDiff IQ IP (n + 1) g)
   (hgj : ∀ x v, mfderiv IQ IP g x (j' x v) = j (g x) (mfderiv IQ IP g x v))
 
-/-- The reparametrized term at `(x, y)`, evaluated on a tangent vector `v`, is
-`ν(g x, y)(dg_x v)`. -/
+/-- The reparametrized term at $`(x, y)`, evaluated on a tangent vector {lean}`v`, is
+$`\nu(g x, y)(dg_x v)`. -/
 @[simp]
 theorem comp_val_tangentHom_apply (q : Q × M) (v : TangentSpace IQ q.1) :
     (ν.comp j' g hg hgj).val.tangentHom q v =
@@ -140,7 +150,7 @@ theorem comp_val_tangentHom_apply (q : Q × M) (v : TangentSpace IQ q.1) :
   -- The reparametrized section is the field `compField` by definition.
   rfl
 
-/-- The reparametrized term at `(x, y)` is `ν(g x, y) ∘ dg_x`. -/
+/-- The reparametrized term at $`(x, y)` is $`\nu(g x, y) \circ dg_x`. -/
 theorem comp_val_tangentHom (q : Q × M) :
     (ν.comp j' g hg hgj).val.tangentHom q =
       ν.val.tangentHom (g q.1, q.2) ∘L mfderiv IQ IP g q.1 := by
@@ -174,9 +184,10 @@ theorem comp_sub (μ : InhomogeneousTerm j J) :
     (ν - μ).comp j' g hg hgj = ν.comp j' g hg hgj - μ.comp j' g hg hgj :=
   ext_tangentHom fun q v ↦ by simp
 
-/-- **Transport in charts.** Let `φ'` be a chart of `Q` and `φ` a chart of `P`, both with values
-in `ℂ`, with `g ∘ φ'⁻¹ = φ⁻¹`. At a point `z` where `φ'⁻¹` is differentiable, the reparametrized
-term `g^* ν` read in `φ'` is `ν` read in `φ`. -/
+/-- *Transport in charts.* Let {lean}`φ'` be a chart of {lean}`Q` and {lean}`φ` a chart of
+{lean}`P`, both with values in $`\mathbb{C}`, with $`g \circ \varphi'^{-1} = \varphi^{-1}`. At a
+point {lean}`z` where $`\varphi'^{-1}` is differentiable, the reparametrized term $`g^* \nu` read in
+{lean}`φ'` is {lean}`ν` read in {lean}`φ`. -/
 theorem chartTerm_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {φ' : OpenPartialHomeomorph Q ℂ} {φ : OpenPartialHomeomorph P ℂ} (hφ : g ∘ φ'.symm = φ.symm)
     (ψ : OpenPartialHomeomorph M G) {z : ℂ} (hz : MDifferentiableAt 𝓘(ℝ, ℂ) IQ φ'.symm z) :
@@ -211,11 +222,13 @@ variable {HD X Y : Type*} [TopologicalSpace HD] {ID : ModelWithCorners ℝ ℂ H
   (g : C^n⟮ID, Y; ID, X⟯) (hg : ContMDiff ID ID (n + 1) g)
   (hgj : ∀ y v, mfderiv ID ID g y (jY y v) = jX (g y) (mfderiv ID ID g y v))
 
-/-- **Transport in extended charts.** Let `X` and `Y` be modelled on the same model `ID` with
-values in `ℂ`, possibly with corners, and let `φ'` be a chart of `Y` and `φ` a chart of `X` with
-`g ∘ (φ'.extend ID)⁻¹ = (φ.extend ID)⁻¹`. At a point `z` of the range of `ID` where
-`(φ'.extend ID)⁻¹` is differentiable within that range, the reparametrized term `g^* ν` read in
-`φ'` is `ν` read in `φ`. -/
+/-- *Transport in extended charts.* Let {lean}`X` and {lean}`Y` be modelled on the same model
+{lean}`ID` with values in $`\mathbb{C}`, possibly with corners, and let {lean}`φ'` be a chart of
+{lean}`Y` and {lean}`φ` a chart of {lean}`X` with
+$`g \circ \operatorname{extend}(\varphi', ID)^{-1} = \operatorname{extend}(\varphi, ID)^{-1}`. At a
+point {lean}`z` of the range of {lean}`ID` where $`\operatorname{extend}(\varphi', ID)^{-1}` is
+differentiable within that range, the reparametrized term $`g^* \nu` read in {lean}`φ'` is {lean}`ν`
+read in {lean}`φ`. -/
 theorem chartTermExtend_comp {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {φ' : OpenPartialHomeomorph Y HD} {φ : OpenPartialHomeomorph X HD}
     (hφ : g ∘ (φ'.extend ID).symm = (φ.extend ID).symm) (ψ : OpenPartialHomeomorph M G) {z : ℂ}

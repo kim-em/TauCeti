@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.TangentialLinearization
 public import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann
 public import TauCeti.Geometry.Manifold.VectorField.Regularity
 
+set_option doc.verso true
+
 /-!
 # The tangential Cauchy–Riemann identity in manifold charts
 
@@ -31,9 +33,9 @@ variable {M E H X : Type*}
   [ChartedSpace H X] {I : ModelWithCorners ℝ E H} [I.Boundaryless] [IsManifold I ∞ X]
 
 /-- In a holomorphic chart on a complex curve, the half-normalized
-linearization at a pseudoholomorphic map in the direction `du · Y` is the
+linearization at a pseudoholomorphic map in the direction $`du \cdot Y` is the
 differential applied to the conjugate Wirtinger derivative of the chart
-representative of `Y`. This holds at every point, including critical ones. -/
+representative of {lean}`Y`. This holds at every point, including critical ones. -/
 theorem normalizedCauchyRiemannLinearization_writtenInExtChartAt_tangential
     {J : SmoothAlmostComplexStructure I X} {u : M → X} {x : M}
     {Y : (y : M) → TangentSpace 𝓘(ℝ, ℂ) y}

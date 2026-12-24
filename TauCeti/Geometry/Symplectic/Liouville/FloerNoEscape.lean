@@ -9,74 +9,81 @@ public import TauCeti.Geometry.Symplectic.Liouville.RadialHamiltonian
 public import TauCeti.Geometry.Symplectic.Manifold.FloerMaximumPrinciple
 import TauCeti.Analysis.Complex.HorizontalStrip
 import TauCeti.Analysis.Complex.ReProdIm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # No escape for Floer cylinders of Hamiltonians linear or radial at infinity
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` for the symplectic form `ω = dα`, with
-radial coordinate `r = TauCeti.liouvilleRadialCoordinate Z W` on its cylindrical end, and let
-`R ≥ 1`. Symplectic homology is built from Floer cylinders `u : ℝ × (ℝ ⧸ ℤ) → M` of
-Hamiltonians which are linear at infinity, `K = a r + b` on `{r > R}`, and from the continuation
-cylinders between them, along which the slope `a` varies with the point `w = s + i t` of the
-cylinder. Here a cylinder is a map `u : ℂ → M` periodic of period `I`, and it solves the Floer
-equation
+Let $`M` be a completion of the Liouville domain $`W \subseteq M` for the symplectic form
+$`\omega = d\alpha`, with radial coordinate $`r`, given by {name}`TauCeti.liouvilleRadialCoordinate`
+applied to $`Z` and $`W`, on its cylindrical end, and let $`R \ge 1`. Symplectic homology is built
+from Floer cylinders $`u : \mathbb{R} \times (\mathbb{R} / \mathbb{Z}) \to M` of Hamiltonians which
+are linear at infinity, $`K = a r + b` on $`\{r > R\}`, and from the continuation cylinders between
+them, along which the slope $`a` varies with the point $`w = s + i t` of the cylinder. Here a
+cylinder is a map $`u : \mathbb{C} \to M` periodic of period $`I`, and it solves the Floer equation
 
-`∂ₜu = J_w(u) ∂ₛu + X_{K_w}(u)`,
+$`\partial_t u = J_w(u) \partial_s u + X_{K_w}(u)`,
 
-with the convention `ι_{X_K} ω = dK`, at the points which it maps into `{r > R}`. If the almost
-complex structures `J_w` are of contact type and tamed by `ω` on `{r > R}`, and the slope does
-not decrease in `s`, then a Floer cylinder whose two ends lie in `{r ≤ R}` lies entirely in
-`{r ≤ R}` (`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`), and
-so does a Floer cylinder whose ends converge to loops in `{r ≤ R}`, such as `1`-periodic orbits
+with the convention $`\iota_{X_K} \omega = dK`, at the points which it maps into $`\{r > R\}`. If
+the almost complex structures $`J_w` are of contact type and tamed by $`\omega` on $`\{r > R\}`, and
+the slope does not decrease in $`s`, then a Floer cylinder whose two ends lie in $`\{r \le R\}` lies
+entirely in $`\{r \le R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`), and so
+does a Floer cylinder whose ends converge to loops in $`\{r \le R\}`, such as $`1`-periodic orbits
 of the Hamiltonians at its ends
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends`). This is
-the a priori bound which confines the Floer and continuation cylinders of Hamiltonians linear at
-infinity to the compact set `{r ≤ R}`, the input needed before compactness for Floer cylinders can
-be applied in the construction of symplectic homology.
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends`).
+This is the a priori bound which confines the Floer and continuation cylinders of Hamiltonians
+linear at infinity to the compact set $`\{r \le R\}`, the input needed before compactness for Floer
+cylinders can be applied in the construction of symplectic homology.
 
-On `{r > R}` the Hamiltonian vector field of `K_w` is `a(w) X_r`
-(`TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`), with
-`α(X_r) = -r`
-(`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`) and
-`ι_{X_r} dα = ι_{X_r} ω = dr`. So the bound is the maximum principle
-`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`, by which
-`Δ(r ∘ u) = ω(∂ₛu, J ∂ₛu) + ∂ₛa r(u) ≥ 0` there.
+On $`\{r > R\}` the Hamiltonian vector field of $`K_w` is $`a(w) X_r`
+({name}`TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`), with
+$`\alpha(X_r) = -r`
+({name}`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`) and
+$`\iota_{X_r} d\alpha = \iota_{X_r} \omega = dr`. So the bound is the maximum principle
+{name}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`, by which
+$`\Delta(r \circ u) = \omega(\partial_s u, J \partial_s u) + \partial_s a \, r(u) \ge 0` there.
 
-The monotonicity of the slope is where the direction of continuation maps enters: where the
-slope decreases in `s`, the term `∂ₛa r(u)` is negative and `r ∘ u` need not be subharmonic, so
-continuation cylinders are only confined to a compact set when they go from a smaller slope to a
-larger one.
+The monotonicity of the slope is where the direction of continuation maps enters: where the slope
+decreases in $`s`, the term $`\partial_s a \, r(u)` is negative and $`r \circ u` need not be
+subharmonic, so continuation cylinders are only confined to a compact set when they go from a
+smaller slope to a larger one.
 
-The Hamiltonian need not be linear in `r`. If `K_w = φ ∘ r + b(w)` on `{r > R}` for a single `C²`
-profile `φ`, for instance one that bends from a small slope near `∂W` to a steeper one, a Floer
-cylinder whose ends lie in `{r ≤ R}` lies in `{r ≤ R}`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp`), and
-so does one whose ends converge to loops in `{r ≤ R}`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends_of_eq_comp`).
-Here the slope along the cylinder is `φ'(r ∘ u)`, whose variation `φ''(r ∘ u) ∂ₛ(r ∘ u)` has no
-sign, so `r ∘ u` is not subharmonic. It is a subsolution of `Δ + V·∇` for the drift
-`V = -φ''(r ∘ u) r(u)` in the direction of `s`, to which the weak maximum principle still applies
-(in the namespace `TauCeti.Pseudoholomorphic`,
-`comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends`).
-With `R = 1` such cylinders lie in `W` itself, whatever `φ` does outside `W`.
+The Hamiltonian need not be linear in $`r`. If $`K_w = \varphi \circ r + b(w)` on $`\{r > R\}` for a
+single $`C^2` profile $`\varphi`, for instance one that bends from a small slope near $`\partial W`
+to a steeper one, a Floer cylinder whose ends lie in $`\{r \le R\}` lies in $`\{r \le R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp`),
+and so does one whose ends converge to loops in $`\{r \le R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends_of_eq_comp`).
+Here the slope along the cylinder is $`\varphi'(r \circ u)`, whose variation
+$`\varphi''(r \circ u) \partial_s(r \circ u)` has no sign, so $`r \circ u` is not subharmonic. It is
+a subsolution of $`\Delta + V\cdot\nabla` for the drift $`V = -\varphi''(r \circ u) r(u)` in the
+direction of $`s`, to which the weak maximum principle still applies (in the namespace
+TauCeti.Pseudoholomorphic,
+{name (full := TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends)}`comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends`).
+With $`R = 1` such cylinders lie in $`W` itself, whatever $`\varphi` does outside $`W`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`: a Floer
-  cylinder of Hamiltonians linear at infinity, with slope nondecreasing in `s`, whose ends lie in
-  `{r ≤ R}`, lies in `{r ≤ R}`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends`: the same
-  for a Floer cylinder whose ends converge to loops in `{r ≤ R}`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp`,
-  `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends_of_eq_comp`:
-  the same two statements for Hamiltonians `φ ∘ r + b(w)` with an arbitrary `C²` profile `φ`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_hamiltonianVectorField_eq_smul`:
-  the common core, for any Hamiltonians whose vector fields on `{r > R}` along the cylinder are
-  multiples `c(w) X_r` with `k ∂ₛ(r ∘ u) ≤ ∂ₛc` for a `k` bounded on bands.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`: a Floer
+  cylinder of Hamiltonians linear at infinity, with slope nondecreasing in $`s`, whose ends lie in
+  $`\{r \le R\}`, lies in $`\{r \le R\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends`:
+  the same for a Floer cylinder whose ends converge to loops in $`\{r \le R\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp`,
+  {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends_of_eq_comp`:
+  the same two statements for Hamiltonians $`\varphi \circ r + b(w)` with an arbitrary $`C^2`
+  profile $`\varphi`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_hamiltonianVectorField_eq_smul`:
+  the common core, for any Hamiltonians whose vector fields on $`\{r > R\}` along the cylinder are
+  multiples $`c(w) X_r` with $`k \partial_s(r \circ u) \le \partial_s c` for a $`k` bounded on
+  bands.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (the maximum principle for Floer cylinders of Hamiltonians linear at infinity).
 -/
 
@@ -95,19 +102,22 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M} {Z : (x : M) → TangentSpace I x}
   {J : ℂ → SmoothAlmostComplexStructure I M} {u : ℂ → M} {K : ℂ → M → ℝ} {a b : ℂ → ℝ}
 
-/-- **No escape for Floer cylinders whose Hamiltonian vector fields are radial.** Let `r` be the
-radial coordinate of a completion of the Liouville domain `W`, let `R ≥ 1`, and let `J_w` be a
-family of almost complex structures which on `{r > R}` are of contact type, `dr ∘ J_w = -α`, and
-tamed by `ω`. Let `u : ℂ → M` be periodic of period `I`, a cylinder, with `r ∘ u` continuous, and
-suppose that at the points `w` which it maps into `{r > R}`, `u` is `C²` and solves the Floer
-equation `∂ₜu = J_w(u) ∂ₛu + X_{K_w}(u)`, where `X_{K_w}(u w) = c(w) X_r(u w)` for a slope `c`
-differentiable at `w` whose variation in `s` is bounded below, `k(w) ∂ₛ(r ∘ u)(w) ≤ ∂ₛc(w)`, by a
-function `k` bounded on each band `|ℜ w| ≤ S`. If `u` maps the two ends `|ℜ z| ≥ T` of the
-cylinder into `{r ≤ R}`, then it maps the whole cylinder into `{r ≤ R}`.
+/-- *No escape for Floer cylinders whose Hamiltonian vector fields are radial.* Let $`r` be the
+radial coordinate of a completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let $`J_w`
+be a family of almost complex structures which on $`\{r > R\}` are of contact type,
+$`dr \circ J_w = -\alpha`, and tamed by {lean}`ω`. Let $`u : \mathbb{C} \to M` be periodic of period
+{name}`I`, a cylinder, with $`r \circ u` continuous, and suppose that at the points $`w` which it
+maps into $`\{r > R\}`, {lean}`u` is $`C^2` and solves the Floer equation
+$`\partial_t u = J_w(u) \partial_s u + X_{K_w}(u)`, where $`X_{K_w}(u w) = c(w) X_r(u w)` for a
+slope {lean}`c` differentiable at $`w` whose variation in $`s` is bounded below,
+$`k(w) \partial_s(r \circ u)(w) \le \partial_s c(w)`, by a function {lean}`k` bounded on each band
+$`|\mathfrak{R} w| \le S`. If {lean}`u` maps the two ends $`|\mathfrak{R} z| \ge T` of the cylinder
+into $`\{r \le R\}`, then it maps the whole cylinder into $`\{r \le R\}`.
 
-This covers Hamiltonians `K_w = φ_w ∘ r + b(w)` whose profile depends on `w`, with
-`c(w) = φ_w'(r(u w))` and `k(w) = φ_w''(r(u w))`, provided `∂ₛφ_w' ≥ 0` (continuation from smaller
-to larger slopes) and `φ_w''` is bounded along `u` on each band. -/
+This covers Hamiltonians $`K_w = \varphi_w \circ r + b(w)` whose profile depends on $`w`, with
+$`c(w) = \varphi_w'(r(u w))` and $`k(w) = \varphi_w''(r(u w))`, provided
+$`\partial_s \varphi_w' \ge 0` (continuation from smaller to larger slopes) and $`\varphi_w''` is
+bounded along {lean}`u` on each band. -/
 theorem liouvilleRadialCoordinate_le_of_hamiltonianVectorField_eq_smul
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R T : ℝ}
     (hR : 1 ≤ R) {c k : ℂ → ℝ}
@@ -142,17 +152,18 @@ theorem liouvilleRadialCoordinate_le_of_hamiltonianVectorField_eq_smul
   · rw [h.mextDeriv_eq]
     simpa only [SmoothBundleForm.eval₂_apply] using htame w x hx v
 
-/-- **No escape for Floer cylinders of Hamiltonians linear at infinity.** Let `r` be the radial
-coordinate of a completion of the Liouville domain `W`, let `R ≥ 1`, and let `K_w` be a family of
-Hamiltonians depending on the point `w` of the cylinder, linear at infinity in the sense that
-`K_w = a(w) r + b(w)` on `{r > R}`. Let `J_w` be a family of almost complex structures which on
-`{r > R}` are of contact type, `dr ∘ J_w = -α`, and tamed by `ω`.
+/-- *No escape for Floer cylinders of Hamiltonians linear at infinity.* Let $`r` be the radial
+coordinate of a completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let $`K_w` be a
+family of Hamiltonians depending on the point $`w` of the cylinder, linear at infinity in the sense
+that $`K_w = a(w) r + b(w)` on $`\{r > R\}`. Let $`J_w` be a family of almost complex structures
+which on $`\{r > R\}` are of contact type, $`dr \circ J_w = -\alpha`, and tamed by {lean}`ω`.
 
-Let `u : ℂ → M` be periodic of period `I`, a cylinder, with `r ∘ u` continuous. Suppose that at
-the points `w` which it maps into `{r > R}`, `u` is `C²` and solves the Floer equation
-`∂ₜu = J_w(u) ∂ₛu + X_{K_w}(u)`, and the slope `a` is differentiable at `w` and nondecreasing in
-`s`, `∂ₛa(w) ≥ 0`. If `u` maps the two ends `|ℜ z| ≥ T` of the cylinder into `{r ≤ R}`, then it
-maps the whole cylinder into `{r ≤ R}`. -/
+Let $`u : \mathbb{C} \to M` be periodic of period {name}`I`, a cylinder, with $`r \circ u`
+continuous. Suppose that at the points $`w` which it maps into $`\{r > R\}`, {lean}`u` is $`C^2` and
+solves the Floer equation $`\partial_t u = J_w(u) \partial_s u + X_{K_w}(u)`, and the slope
+{lean}`a` is differentiable at $`w` and nondecreasing in $`s`, $`\partial_s a(w) \ge 0`. If
+{lean}`u` maps the two ends $`|\mathfrak{R} z| \ge T` of the cylinder into $`\{r \le R\}`, then it
+maps the whole cylinder into $`\{r \le R\}`. -/
 theorem liouvilleRadialCoordinate_le_of_le_cylinder_ends (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R T : ℝ} (hR : 1 ≤ R)
     (hK : ∀ w x, R < liouvilleRadialCoordinate Z W x →
@@ -181,9 +192,10 @@ theorem liouvilleRadialCoordinate_le_of_le_cylinder_ends (h : IsLiouvilleComplet
     hper hf hu hF hX ha (fun _ ↦ ⟨0, fun _ _ _ ↦ by simp⟩) (fun w hw ↦ by simpa using has w hw)
     hends z
 
-/-- If, as `s → -∞` and `s → +∞`, the loops `t ↦ u (s + i t)` of a cylinder converge, jointly in
-`s` and `t ∈ [0, 1]`, to loops `p` and `q` lying in `{r ≤ R}`, then for every `R' > R` the two ends
-`|ℜ w| ≥ T` of the cylinder lie in `{r ≤ R'}` for some `T`. -/
+/-- If, as $`s \to -\infty` and $`s \to +\infty`, the loops $`t \mapsto u(s + i t)` of a cylinder
+converge, jointly in $`s` and $`t \in [0, 1]`, to loops {lean}`p` and {lean}`q` lying in
+$`\{r \le R\}`, then for every $`R' > R` the two ends $`|\mathfrak{R} w| \ge T` of the cylinder lie
+in $`\{r \le R'\}` for some $`T`. -/
 private theorem exists_le_cylinder_ends_of_tendsto (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R R' : ℝ} (hR' : R < R') {p q : ℝ → M}
     (hper : Function.Periodic u Complex.I)
@@ -205,11 +217,13 @@ private theorem exists_le_cylinder_ends_of_tendsto (h : IsLiouvilleCompletion ω
   rw [← hw']
   exact (hT w' (hre ▸ hw) him.1 him.2.le).le
 
-/-- **No escape for Floer cylinders whose ends converge to loops in `{r ≤ R}`.** Under the
-hypotheses of `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`,
-suppose instead that as `s → -∞` and `s → +∞` the loops `t ↦ u (s + i t)` converge, jointly in
-`s` and `t ∈ [0, 1]`, to loops `p` and `q` lying in `{r ≤ R}`, such as `1`-periodic orbits of the
-Hamiltonians at the two ends. Then `u` maps the whole cylinder into `{r ≤ R}`. -/
+/-- *No escape for Floer cylinders whose ends converge to loops in $`\{r \le R\}`.* Under the
+hypotheses of
+{name}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends`, suppose
+instead that as $`s \to -\infty` and $`s \to +\infty` the loops $`t \mapsto u(s + i t)` converge,
+jointly in $`s` and $`t \in [0, 1]`, to loops {lean}`p` and {lean}`q` lying in $`\{r \le R\}`, such
+as $`1`-periodic orbits of the Hamiltonians at the two ends. Then {lean}`u` maps the whole cylinder
+into $`\{r \le R\}`. -/
 theorem liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ} (hR : 1 ≤ R) {p q : ℝ → M}
     (hK : ∀ w x, R < liouvilleRadialCoordinate Z W x →
@@ -242,18 +256,20 @@ theorem liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends (h : IsLiouvilleCo
     (fun w hw ↦ hF w (hgt _ hw)) (fun w hw ↦ ha w (hgt _ hw)) (fun w hw ↦ has w (hgt _ hw))
     hends z
 
-/-- **No escape for Floer cylinders of radial Hamiltonians.** Let `r` be the radial coordinate of
-a completion of the Liouville domain `W`, let `R ≥ 1`, and let `K_w` be a family of Hamiltonians
-which on `{r > R}` are, up to a constant depending on the point `w` of the cylinder, one `C²`
-function of the radial coordinate: `K_w = φ ∘ r + b(w)`. Here `φ : ℝ → ℝ` is any `C²` function
-(only its values on `(R, ∞)` enter `K`); it need not be linear, monotone, convex or concave.
-Let `J_w` be a family of almost complex structures which on `{r > R}` are of contact type,
-`dr ∘ J_w = -α`, and tamed by `ω`.
+/-- *No escape for Floer cylinders of radial Hamiltonians.* Let $`r` be the radial coordinate of a
+completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let $`K_w` be a family of
+Hamiltonians which on $`\{r > R\}` are, up to a constant depending on the point $`w` of the
+cylinder, one $`C^2` function of the radial coordinate: $`K_w = \varphi \circ r + b(w)`. Here
+$`\varphi : \mathbb{R} \to \mathbb{R}` is any $`C^2` function (only its values on $`(R, \infty)`
+enter {lean}`K`); it need not be linear, monotone, convex or concave. Let $`J_w` be a family of
+almost complex structures which on $`\{r > R\}` are of contact type, $`dr \circ J_w = -\alpha`, and
+tamed by {lean}`ω`.
 
-Let `u : ℂ → M` be periodic of period `I`, a cylinder, with `r ∘ u` continuous. Suppose that at
-the points `w` which it maps into `{r > R}`, `u` is `C²` and solves the Floer equation
-`∂ₜu = J_w(u) ∂ₛu + X_{K_w}(u)`. If `u` maps the two ends `|ℜ z| ≥ T` of the cylinder into
-`{r ≤ R}`, then it maps the whole cylinder into `{r ≤ R}`. For `R = 1` the cylinder lies in `W`. -/
+Let $`u : \mathbb{C} \to M` be periodic of period {name}`I`, a cylinder, with $`r \circ u`
+continuous. Suppose that at the points $`w` which it maps into $`\{r > R\}`, {lean}`u` is $`C^2` and
+solves the Floer equation $`\partial_t u = J_w(u) \partial_s u + X_{K_w}(u)`. If {lean}`u` maps the
+two ends $`|\mathfrak{R} z| \ge T` of the cylinder into $`\{r \le R\}`, then it maps the whole
+cylinder into $`\{r \le R\}`. For $`R = 1` the cylinder lies in {lean}`W`. -/
 theorem liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R T : ℝ}
     (hR : 1 ≤ R) {φ : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ)
@@ -296,12 +312,13 @@ theorem liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp
     ((hφ'.continuous_deriv le_rfl).comp hf).continuousOn
   exact ⟨β, fun w hw _ ↦ by simpa using hβ w ⟨abs_le.1 hw, mem_univ _⟩⟩
 
-/-- **No escape for Floer cylinders of radial Hamiltonians whose ends converge to loops in
-`{r ≤ R}`.** Under the hypotheses of
-`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp`,
-suppose instead that as `s → -∞` and `s → +∞` the loops `t ↦ u (s + i t)` converge, jointly in
-`s` and `t ∈ [0, 1]`, to loops `p` and `q` lying in `{r ≤ R}`, such as `1`-periodic orbits of the
-Hamiltonian. Then `u` maps the whole cylinder into `{r ≤ R}`. -/
+/-- *No escape for Floer cylinders of radial Hamiltonians whose ends converge to loops in
+$`\{r \le R\}`.* Under the hypotheses of
+{name}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_cylinder_ends_of_eq_comp`,
+suppose instead that as $`s \to -\infty` and $`s \to +\infty` the loops $`t \mapsto u(s + i t)`
+converge, jointly in $`s` and $`t \in [0, 1]`, to loops {lean}`p` and {lean}`q` lying in
+$`\{r \le R\}`, such as $`1`-periodic orbits of the Hamiltonian. Then {lean}`u` maps the whole
+cylinder into $`\{r \le R\}`. -/
 theorem liouvilleRadialCoordinate_le_of_tendsto_cylinder_ends_of_eq_comp
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
     (hR : 1 ≤ R) {φ : ℝ → ℝ} (hφ : ContDiff ℝ 2 φ) {p q : ℝ → M}

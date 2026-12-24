@@ -9,48 +9,56 @@ public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient.Descent
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman variation on the reduced spaces
 
-Let a compact Lie group `G` act smoothly on a manifold `M` with a closed `G`-invariant two-form
-`σ` and a moment map `μ : M → 𝔤*` for the fundamental vector fields, `ι_{ξ_M} σ = d μ_ξ`, as for a
-Hamiltonian torus action. Suppose that `μ` is proper, read in a basis of `𝔤` (as on a compact
-manifold), and let `c₀, c₁ ∈ 𝔤*` be joined by a segment of regular values. By
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`
-(in `TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow`), any `G`-equivariant embedded
-presentations `i₀ : P₀ → M` and `i₁ : P₁ → M` of the levels `μ⁻¹(c₀)` and `μ⁻¹(c₁)`, such as the
-regular levels themselves
-(`exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy`, in the namespace
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), are identified by a `G`-equivariant
-diffeomorphism `e : P₀ ≃ P₁` through a smooth `G`-equivariant homotopy `Φ` from `i₀` to `i₁ ∘ e`
-along which `μ` moves linearly from `c₀` to `c₁`. This file compares the reduced forms along it.
+Let a compact Lie group $`G` act smoothly on a manifold $`M` with a closed $`G`-invariant two-form
+$`\sigma` and a moment map $`\mu : M \to \mathfrak{g}^*` for the fundamental vector fields,
+$`\iota_{\xi_M} \sigma = d \mu_{\xi}`, as for a Hamiltonian torus action. Suppose that $`\mu` is
+proper, read in a basis of $`\mathfrak{g}` (as on a compact manifold), and let
+$`c_0, c_1 \in \mathfrak{g}^*` be joined by a segment of regular values. By
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy` (in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow`), any $`G`-equivariant
+embedded presentations $`i_0 : P_0 \to M` and $`i_1 : P_1 \to M` of the levels $`\mu^{-1}(c_0)` and
+$`\mu^{-1}(c_1)`, such as the regular levels themselves
+({name (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy)}`exists_equivariant_diffeomorph_levelSubMulAction_and_homotopy`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`), are identified by a
+$`G`-equivariant diffeomorphism $`e : P_0 \simeq P_1` through a smooth $`G`-equivariant homotopy
+$`\Phi` from $`i_0` to $`i_1 \circ e` along which $`\mu` moves linearly from $`c_0` to $`c_1`. This
+file compares the reduced forms along it.
 
-When `G` acts freely and properly on `P₀` and `P₁`, the equivariant diffeomorphism `e` descends to
-a diffeomorphism `Θ : P₀ ⧸ G ≃ P₁ ⧸ G` of reduced spaces
-(`ProperSMul.orbitRelQuotientDiffeomorph`). On the regular levels, `G` acts properly when it acts
-properly on `M` (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_levelMulAction`), and
-freely when it acts freely on `M` over the segment
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelMulAction`). Let `ω₀` and `ω₁`
-be the reduced forms, characterized by `π₀^* ω₀ = i₀^* σ` and `π₁^* ω₁ = i₁^* σ` for the orbit
-projections, and let `F` be the two-form on `P₀ ⧸ G` with `π₀^* F = ⟨c₁ - c₀, F_A⟩`, the pairing
-with the curvature of a connection form `A` of the principal bundle `P₀ → P₀ ⧸ G`. Then the
-**Duistermaat–Heckman variation** holds on the actual reduced spaces:
+When $`G` acts freely and properly on $`P_0` and $`P_1`, the equivariant diffeomorphism $`e`
+descends to a diffeomorphism $`\Theta : P_0 / G \simeq P_1 / G` of reduced spaces
+({name}`ProperSMul.orbitRelQuotientDiffeomorph`). On the regular levels, $`G` acts properly when it
+acts properly on $`M`
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.properSMul_levelMulAction`), and freely when it
+acts freely on $`M` over the segment
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.isCancelSMul_levelMulAction`). Let $`\omega_0`
+and $`\omega_1` be the reduced forms, characterized by $`\pi_0^* \omega_0 = i_0^* \sigma` and
+$`\pi_1^* \omega_1 = i_1^* \sigma` for the orbit projections, and let $`F` be the two-form on
+$`P_0 / G` with $`\pi_0^* F = \langle c_1 - c_0, F_A \rangle`, the pairing with the curvature of a
+connection form $`A` of the principal bundle $`P_0 \to P_0 / G`. Then the *Duistermaat–Heckman
+variation* holds on the actual reduced spaces:
 
-`Θ^* [ω₁] = [ω₀] + [F]`
+$`\Theta^* [\omega_1] = [\omega_0] + [F]`
 
-(`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`). It is
-`TauCeti.SmoothTwoForm.IsMomentMap.deRhamCohomology_mk_eq_add_of_isConnectionForm` for the
-homotopy `Φ`, whose end slices pull `σ` back to the forms `π₀^* ω₀` and `π₀^* Θ^* ω₁`, since
-`Θ ∘ π₀ = π₁ ∘ e`.
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`). It
+is {name}`TauCeti.SmoothTwoForm.IsMomentMap.deRhamCohomology_mk_eq_add_of_isConnectionForm` for the
+homotopy $`\Phi`, whose end slices pull $`\sigma` back to the forms $`\pi_0^* \omega_0` and
+$`\pi_0^* \Theta^* \omega_1`, since $`\Theta \circ \pi_0 = \pi_1 \circ e`.
 
-The sign is that of the convention `ι_{ξ_M} σ = d μ_ξ` and of the connection `A_P(ξ_P) = -ξ`, as in
-`TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedClass`. Nondegeneracy of `σ` is
-not used.
+The sign is that of the convention $`\iota_{\xi_M} \sigma = d \mu_{\xi}` and of the connection
+$`A_P(\xi_P) = -\xi`, as in
+{module}`TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedClass`. Nondegeneracy of
+$`\sigma` is not used.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`: the
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`: the
   Duistermaat–Heckman variation of the reduced classes along the induced diffeomorphism of reduced
   spaces.
 
@@ -58,7 +66,7 @@ not used.
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Inventiones Mathematicae 69 (1982), 259–268, Section 2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3 (Theorem 30.8).
 -/
 
@@ -101,16 +109,20 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimens
     SmoothForm (𝓘(ℝ, QuotientModelSpace E E').prod I) (ManifoldTotalSpace G (orbitRelFiber G P₀))
       E 1} {β : E →L[ℝ] E →L[ℝ] E}
 
-/-- **The Duistermaat–Heckman variation on the reduced spaces.** Let `G` act freely and properly on
-`P₀` and `P₁`, let `i₀ : P₀ → M` and `i₁ : P₁ → M` be smooth, and let `e : P₀ ≃ P₁` be a
-`G`-equivariant diffeomorphism such that `i₀` and `i₁ ∘ e` are joined by a smooth `G`-equivariant
-homotopy `Φ : P₀ × [0, 1] → M` along which `μ` moves linearly from `c₀` to `c₁`, as given by
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy` for two levels
-over a segment of regular values. Let `Θ : P₀ ⧸ G ≃ P₁ ⧸ G` be the induced diffeomorphism of orbit
-spaces, let `ω₀` and `ω₁` be the closed two-forms with `π₀^* ω₀ = i₀^* σ` and `π₁^* ω₁ = i₁^* σ`,
-the reduced forms, and let `F` be the closed two-form on `P₀ ⧸ G` with
-`π₀^* F = ⟨c₁ - c₀, F_A⟩` for a connection form `A` of `P₀ → P₀ ⧸ G`, where `c₁ - c₀` is fixed by
-the coadjoint action. Then `Θ^* [ω₁] = [ω₀] + [F]`. -/
+/-- *The Duistermaat–Heckman variation on the reduced spaces.* Let {lean}`G` act freely and properly
+on {lean}`P₀` and {lean}`P₁`, let $`i_0 : P_0 \to M` and $`i_1 : P_1 \to M` be smooth, and let
+$`e : P_0 \simeq P_1` be a {lean}`G`-equivariant diffeomorphism such that {lean}`i₀` and
+$`i_1 \circ e` are joined by a smooth {lean}`G`-equivariant homotopy
+$`\Phi : P_0 \times [0, 1] \to M` along which {lean}`μ` moves linearly from {lean}`c₀` to
+{lean}`c₁`, as given by
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy` for two levels
+over a segment of regular values. Let $`\Theta : P_0 / G \simeq P_1 / G` be the induced
+diffeomorphism of orbit spaces, let {lean}`ω₀` and {lean}`ω₁` be the closed two-forms with
+$`\pi_0^* \omega_0 = i_0^* \sigma` and $`\pi_1^* \omega_1 = i_1^* \sigma`, the reduced forms, and
+let {lean}`F` be the closed two-form on $`P_0 / G` with
+$`\pi_0^* F = \langle c_1 - c_0, F_A \rangle` for a connection form {lean}`A` of $`P_0 \to P_0 / G`,
+where $`c_1 - c_0` is fixed by the coadjoint action. Then $`\Theta^* [\omega_1] = [\omega_0] + [F]`.
+-/
 theorem equivOfDiffeomorph_mk_eq_add_of_isConnectionForm
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ) (hσ : σ.IsClosed)
     (hσinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

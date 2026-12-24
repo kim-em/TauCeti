@@ -9,28 +9,35 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.Surface
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a map into a product
 
-Let `P` and `M` carry two-forms `σ` and `τ` and almost complex structures `J` and `L`, and give
-`P × M` the product form `pr₁^* σ + pr₂^* τ` (`TauCeti.SmoothTwoForm.prod`) and the product
-structure `J × L` (`TauCeti.SmoothAlmostComplexStructure.prod`). A map `u : C → P × M` from a
-surface `(C, j)` has the two components `pr₁ ∘ u` and `pr₂ ∘ u`, and this file shows that the
-energy of `u` is the sum of the energies of its components. At every point where `u` is
-differentiable, the energy form of `u` is the sum of the energy forms of its components
-(`TauCeti.SmoothTwoForm.energyForm_prod_apply`), so for a `C¹` map from a compact oriented surface
+Let $`P` and $`M` carry two-forms $`\sigma` and $`\tau` and almost complex structures $`J` and $`L`,
+and give $`P \times M` the product form $`\operatorname{pr}_1^* \sigma + \operatorname{pr}_2^* \tau`
+({name}`TauCeti.SmoothTwoForm.prod`) and the product structure $`J \times L`
+({name}`TauCeti.SmoothAlmostComplexStructure.prod`). A map $`u : C \to P \times M` from a surface
+$`(C, j)` has the two components $`pr_1 \circ u` and $`pr_2 \circ u`, and this file shows that the
+energy of $`u` is the sum of the energies of its components. At every point where $`u` is
+differentiable, the energy form of $`u` is the sum of the energy forms of its components
+({forward}`TauCeti.SmoothTwoForm.energyForm_prod_apply`), so for a $`C^1` map from a compact
+oriented surface
 
-`E(u) = E(pr₁ ∘ u) + E(pr₂ ∘ u)`
+$`E(u) = E(pr_1 \circ u) + E(pr_2 \circ u)`
 
-(`TauCeti.SmoothTwoForm.energy_prod`). No relation between the forms and the almost complex
-structures is needed, and `u` need not be pseudoholomorphic. This is the energy counterpart of the
-splitting `∫_C u^* (pr₁^* σ + pr₂^* τ) = ∫_C (pr₁ ∘ u)^* σ + ∫_C (pr₂ ∘ u)^* τ` of the symplectic
-area (`TauCeti.integralTopForm_mpullback_prod`).
+({forward}`TauCeti.SmoothTwoForm.energy_prod`). No relation between the forms and the almost complex
+structures is needed, and $`u` need not be pseudoholomorphic. This is the energy counterpart of the
+splitting
+$`\int_C u^* (\operatorname{pr}_1^* \sigma + \operatorname{pr}_2^* \tau) = \int_C (\operatorname{pr}_1 \circ u)^* \sigma + \int_C (\operatorname{pr}_2 \circ u)^* \tau`
+of the symplectic area
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Prod.Area")}`TauCeti.integralTopForm_mpullback_prod`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (the energy of a map from a Riemann surface).
 -/
 
@@ -53,8 +60,8 @@ variable {E H P F H' M : Type*}
   {J : SmoothAlmostComplexStructure I P} {L : SmoothAlmostComplexStructure I' M}
   {j : SmoothAlmostComplexStructure I'' C} {u : C → P × M} {c : C}
 
-/-- **The energy form of a map into a product.** At a point where `u : C → P × M` is
-differentiable, the energy form of `u` for the product form and the product almost complex
+/-- *The energy form of a map into a product.* At a point where $`u : C \to P \times M` is
+differentiable, the energy form of {lean}`u` for the product form and the product almost complex
 structure is the sum of the energy forms of its components. -/
 theorem energyForm_prod_apply [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (hu : MDifferentiableAt I'' (I.prod I') u c) :
@@ -70,9 +77,9 @@ theorem energyForm_prod_apply [FiniteDimensional ℝ E] [FiniteDimensional ℝ F
 
 variable [FiniteDimensional ℝ E''] [CompactSpace C] {o : Manifold.Orientation I'' C (Fin 2)}
 
-/-- **The energy of a map into a product.** For a `C¹` map `u : C → P × M` from a compact oriented
-surface, the energy of `u` for the product form and the product almost complex structure is the
-sum of the energies of its components. -/
+/-- *The energy of a map into a product.* For a $`C^1` map $`u : C \to P \times M` from a compact
+oriented surface, the energy of {lean}`u` for the product form and the product almost complex
+structure is the sum of the energies of its components. -/
 theorem energy_prod [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     (hu : ContMDiff I'' (I.prod I') 1 u) :
     (σ.prod τ).energy (SmoothAlmostComplexStructure.prod J L) j o u =

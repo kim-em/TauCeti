@@ -19,113 +19,121 @@ import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Symplectic.Manifold.Flat
 import TauCeti.Topology.VectorBundle.Hom
 import TauCeti.Topology.VectorBundle.Riemannian.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comass bounds for the classes of closed pseudoholomorphic curves
 
-Let `X` be a manifold with a smooth almost complex structure `J`, tamed by a closed two-form `σ`:
-`σ(v, J v) > 0` for every nonzero tangent vector `v`. This file proves, for the actual closed
-`J`-holomorphic curves of `X`, the two inequalities behind Gromov's finiteness of curve classes:
-their integral homology classes have positive symplectic area, and when `X` is compact the period
-of every closed two-form on them is bounded by a constant, independent of the curve, times that
-area. So the curve classes of a compact `X` form a comass bounded set (`TauCeti.IsComassBounded`),
-the input of the finiteness statements for the bounded-window compactness in Taubes's count of
-pseudoholomorphic curves.
+Let $`X` be a manifold with a smooth almost complex structure $`J`, tamed by a closed two-form
+$`\sigma`: $`\sigma(v, J v) > 0` for every nonzero tangent vector $`v`. This file proves, for the
+actual closed $`J`-holomorphic curves of $`X`, the two inequalities behind Gromov's finiteness of
+curve classes: their integral homology classes have positive symplectic area, and when $`X` is
+compact the period of every closed two-form on them is bounded by a constant, independent of the
+curve, times that area. So the curve classes of a compact $`X` form a comass bounded set
+({name}`TauCeti.IsComassBounded`), the input of the finiteness statements for the bounded-window
+compactness in Taubes's count of pseudoholomorphic curves.
 
-**The comparison constant.** For every two-form `θ` there is a constant `K ≥ 0` with
+*The comparison constant.* For every two-form $`\theta` there is a constant $`K \ge 0` with
 
-`|θ(v, J v)| ≤ K σ(v, J v)` for all tangent vectors `v` of `X`
+$`|\theta(v, J v)| \le K \sigma(v, J v)` for all tangent vectors $`v` of $`X`
 
-(`TauCeti.SmoothTwoForm.Tames.exists_abs_eval₂_le_mul_eval₂`). Only taming is used. In an
-auxiliary continuous Riemannian metric, `θ(·, J ·)` is bounded by `C |v|²`
-(`IsCompact.exists_bound_of_continuousOn_bilinear_bundle`) and `σ(·, J ·)` is coercive,
-`c |v|² ≤ σ(v, J v)` (`IsCompact.exists_pos_forall_mul_norm_sq_le_bundle`), uniformly over the
-compact `X`, so `K = C / c` works. When `σ` is compatible with `J` and `X` carries the metric
-`σ(·, J ·)`, any bound for the comass of `θ` is such a `K`. The same argument, run over `P × X`,
-gives one constant for a family `p ↦ J p` of structures tamed by `σ` over a compact parameter
-space `P`, as soon as the endomorphisms `J p x` vary continuously in `(p, x)`
-(`TauCeti.SmoothTwoForm.exists_abs_eval₂_le_mul_eval₂_of_continuous`); a single `J` is the family
-over a point.
+({forward}`TauCeti.SmoothTwoForm.Tames.exists_abs_eval₂_le_mul_eval₂`). Only taming is used. In an
+auxiliary continuous Riemannian metric, $`\theta(\cdot, J \cdot)` is bounded by $`C |v|^2`
+({name}`IsCompact.exists_bound_of_continuousOn_bilinear_bundle`) and $`\sigma(\cdot, J \cdot)` is
+coercive, $`c |v|^2 \le \sigma(v, J v)` ({name}`IsCompact.exists_pos_forall_mul_norm_sq_le_bundle`),
+uniformly over the compact $`X`, so $`K = C / c` works. When $`\sigma` is compatible with $`J` and
+$`X` carries the metric $`\sigma(\cdot, J \cdot)`, any bound for the comass of $`\theta` is such a
+$`K`. The same argument, run over $`P \times X`, gives one constant for a family $`p \mapsto J p` of
+structures tamed by $`\sigma` over a compact parameter space $`P`, as soon as the endomorphisms
+$`J p x` vary continuously in $`(p, x)`
+({forward}`TauCeti.SmoothTwoForm.exists_abs_eval₂_le_mul_eval₂_of_continuous`); a single $`J` is the
+family over a point.
 
-**Curve classes.** A class `A ∈ H₂(X; ℤ)` is a *curve class* of `J`, for surfaces modelled on
-`I'` (`TauCeti.SmoothAlmostComplexStructure.IsCurveClass`), if it is the image `u_* μ` of an
-integral fundamental class `μ` of a closed connected surface `C` under a nonconstant smooth
-`J`-holomorphic map `u : (C, j) → (X, J)`, where `μ` is the fundamental class matching the complex
-orientation of `C` under integration: the period of every closed two-form `β` of `X` on `A` is the
-integral `∫_C u^* β` over `C` oriented by the frames `(e, j e)`. This `μ` is minus the fundamental
-class of the homological orientation of the complex orientation
-(`TauCeti.closedFormHomologyPeriod_singularHomologyMap_intFundamentalClass_eq_neg_integralTopForm`).
-Every nonconstant closed connected curve has such a class: for either fundamental class `μ` of `C`,
-one of `u_* μ` and `-u_* μ` is a curve class
-(`TauCeti.SmoothAlmostComplexStructure.isCurveClass_or_isCurveClass_neg`), because the periods on
-`u_* μ` are `±` the integrals
-(`TauCeti.exists_closedFormHomologyPeriod_singularHomologyMap_eq_mul_integralTopForm`). A closed
-two-form `θ` taming `J` along `u` detects the sign: if `θ` has nonnegative period on `u_* μ`, then
-every period on `u_* μ` is the integral over the complex-oriented surface
-(`TauCeti.closedFormHomologyPeriod_singularHomologyMap_eq_integralTopForm`), and if `u` is not
-constant, the period of `θ` on `u_* μ` is nonzero
-(`TauCeti.closedFormHomologyPeriod_singularHomologyMap_ne_zero`). For the fundamental class of the
-complex orientation of a compact connected Riemann surface the sign does not depend on the curve:
-`-u_*[C]` is a curve class for every nonconstant `J`-holomorphic map `u` from such a surface
-(`TauCeti.isCurveClass_neg_mapFundamentalClass`).
+*Curve classes.* A class $`A \in H_2(X; \mathbb{Z})` is a _curve class_ of $`J`, for surfaces
+modelled on $`I'` ({forward}`TauCeti.SmoothAlmostComplexStructure.IsCurveClass`), if it is the image
+$`u_* \mu` of an integral fundamental class $`\mu` of a closed connected surface $`C` under a
+nonconstant smooth $`J`-holomorphic map $`u : (C, j) \to (X, J)`, where $`\mu` is the fundamental
+class matching the complex orientation of $`C` under integration: the period of every closed
+two-form $`\beta` of $`X` on $`A` is the integral $`\int_C u^* \beta` over $`C` oriented by the
+frames $`(e, j e)`. This $`\mu` is minus the fundamental class of the homological orientation of the
+complex orientation
+({name}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_intFundamentalClass_eq_neg_integralTopForm`).
+Every nonconstant closed connected curve has such a class: for either fundamental class $`\mu` of
+$`C`, one of $`u_* \mu` and {forward_lean}`-u_* μ` is a curve class
+({forward}`TauCeti.SmoothAlmostComplexStructure.isCurveClass_or_isCurveClass_neg`), because the
+periods on $`u_* \mu` are $`\pm` the integrals
+({name}`TauCeti.exists_closedFormHomologyPeriod_singularHomologyMap_eq_mul_integralTopForm`). A
+closed two-form $`\theta` taming $`J` along $`u` detects the sign: if $`\theta` has nonnegative
+period on $`u_* \mu`, then every period on $`u_* \mu` is the integral over the complex-oriented
+surface ({forward}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_eq_integralTopForm`), and if
+$`u` is not constant, the period of $`\theta` on $`u_* \mu` is nonzero
+({forward}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_ne_zero`). For the fundamental class
+of the complex orientation of a compact connected Riemann surface the sign does not depend on the
+curve: $`-u_*[C]` is a curve class for every nonconstant $`J`-holomorphic map $`u` from such a
+surface ({forward}`TauCeti.isCurveClass_neg_mapFundamentalClass`).
 
-**Area and periods of curve classes.** The period of `σ` on a curve class `A`, its symplectic area,
-is positive (`TauCeti.SmoothAlmostComplexStructure.IsCurveClass.closedFormHomologyPeriod_pos`).
-If `X` is compact, the period of any closed two-form `θ` is bounded by a constant times the area,
-`|⟨[θ], A⟩| ≤ K ⟨[σ], A⟩` with `K` independent of the curve
-(`TauCeti.SmoothTwoForm.Tames.exists_abs_closedFormHomologyPeriod_le_mul`): indeed
-`⟨[θ], A⟩ = ∫_C u^* θ`, which `TauCeti.abs_integralTopForm_mpullback_le` bounds by `K ∫_C u^* σ`.
+*Area and periods of curve classes.* The period of $`\sigma` on a curve class $`A`, its symplectic
+area, is positive
+({forward}`TauCeti.SmoothAlmostComplexStructure.IsCurveClass.closedFormHomologyPeriod_pos`). If $`X`
+is compact, the period of any closed two-form $`\theta` is bounded by a constant times the area,
+$`|\langle[\theta], A\rangle| \le K \langle[\sigma], A\rangle` with $`K` independent of the curve
+({forward}`TauCeti.SmoothTwoForm.Tames.exists_abs_closedFormHomologyPeriod_le_mul`): indeed
+$`\langle[\theta], A\rangle = \int_C u^* \theta`, which
+{name}`TauCeti.abs_integralTopForm_mpullback_le` bounds by $`K \int_C u^* \sigma`.
 
 For finitely many closed two-forms, the curve classes are therefore comass bounded in the sense of
-`TauCeti.IsComassBounded`
-(`TauCeti.SmoothTwoForm.Tames.exists_isComassBounded_setOf_isCurveClass`), with the symplectic
-area as area. The finiteness consequences of `TauCeti.IsComassBounded` need two further inputs:
-that `H₂(X; ℤ)` is finitely generated, and that the periods of these forms have injective real
-extension. Both hold on a compact boundaryless `X`. The integral homology of a compact boundaryless
-manifold is finitely generated (`TauCeti.addGroup_fg_singularHomology_of_isManifold`). By de Rham's
-theorem on periods every homomorphism `H₂(X; ℤ) → ℝ` is the period map of a closed two-form
-(`TauCeti.exists_closedFormHomologyPeriod_eq`), so finitely many closed two-forms have periods with
-injective real extension (`TauCeti.exists_finset_liftBaseChange_pi_injective`).
+{name}`TauCeti.IsComassBounded`
+({forward}`TauCeti.SmoothTwoForm.Tames.exists_isComassBounded_setOf_isCurveClass`), with the
+symplectic area as area. The finiteness consequences of {name}`TauCeti.IsComassBounded` need two
+further inputs: that $`H_2(X; \mathbb{Z})` is finitely generated, and that the periods of these
+forms have injective real extension. Both hold on a compact boundaryless $`X`. The integral homology
+of a compact boundaryless manifold is finitely generated
+({name}`TauCeti.addGroup_fg_singularHomology_of_isManifold`). By de Rham's theorem on periods every
+homomorphism $`H_2(X; \mathbb{Z}) \to \mathbb{R}` is the period map of a closed two-form
+({name}`TauCeti.exists_closedFormHomologyPeriod_eq`), so finitely many closed two-forms have periods
+with injective real extension ({name}`TauCeti.exists_finset_liftBaseChange_pi_injective`).
 
-**Gromov's finiteness.** Hence, on a compact boundaryless `X` with `σ` taming `J`:
+*Gromov's finiteness.* Hence, on a compact boundaryless $`X` with $`\sigma` taming $`J`:
 
-* only finitely many curve classes have area at most `R`, torsion parts included
-  (`TauCeti.SmoothTwoForm.Tames.finite_setOf_isCurveClass_closedFormHomologyPeriod_le`);
+* only finitely many curve classes have area at most $`R`, torsion parts included
+  ({forward}`TauCeti.SmoothTwoForm.Tames.finite_setOf_isCurveClass_closedFormHomologyPeriod_le`);
 * the areas of the curve classes are bounded below by a positive constant
-  (`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_le_closedFormHomologyPeriod`);
-* the total multiplicity of a positive cycle of curve classes in a class `A` is bounded in terms
-  of `A` (`TauCeti.SmoothTwoForm.Tames.exists_forall_sum_le`), and only finitely many such cycles
-  represent `A` (`TauCeti.SmoothTwoForm.Tames.finite_setOf_sum_smul_eq`).
+  ({forward}`TauCeti.SmoothTwoForm.Tames.exists_pos_forall_le_closedFormHomologyPeriod`);
+* the total multiplicity of a positive cycle of curve classes in a class $`A` is bounded in terms of
+  $`A` ({forward}`TauCeti.SmoothTwoForm.Tames.exists_forall_sum_le`), and only finitely many such
+  cycles represent $`A` ({forward}`TauCeti.SmoothTwoForm.Tames.finite_setOf_sum_smul_eq`).
 
 These are the class-level finiteness statements of the bounded-window compactness of Taubes's
 count of pseudoholomorphic curves, for the actual curves of a compact manifold.
 
-**Compact families.** The comparison constant being uniform over a compact family `p ↦ J p` as
-above, the statements hold for the curve classes of all the `J p` together, and for their finite
+*Compact families.* The comparison constant being uniform over a compact family $`p \mapsto J p` as
+above, the statements hold for the curve classes of all the $`J p` together, and for their finite
 sums, the classes of configurations of several curves:
 
 * finite sums of curve classes have nonnegative area
-  (`TauCeti.closedFormHomologyPeriod_nonneg_of_mem_closure_isCurveClass`), and the periods of a
-  closed two-form on them are bounded by one constant times the area
-  (`TauCeti.exists_abs_closedFormHomologyPeriod_le_mul_of_mem_closure_isCurveClass`), so the curve
-  classes of the family are comass bounded
-  (`TauCeti.exists_isComassBounded_setOf_exists_isCurveClass`);
-* only finitely many finite sums of curve classes of the family have area at most `R`
-  (`TauCeti.finite_setOf_mem_closure_isCurveClass_closedFormHomologyPeriod_le`);
+  ({forward}`TauCeti.closedFormHomologyPeriod_nonneg_of_mem_closure_isCurveClass`), and the periods
+  of a closed two-form on them are bounded by one constant times the area
+  ({forward}`TauCeti.exists_abs_closedFormHomologyPeriod_le_mul_of_mem_closure_isCurveClass`), so
+  the curve classes of the family are comass bounded
+  ({forward}`TauCeti.exists_isComassBounded_setOf_exists_isCurveClass`);
+* only finitely many finite sums of curve classes of the family have area at most $`R`
+  ({forward}`TauCeti.finite_setOf_mem_closure_isCurveClass_closedFormHomologyPeriod_le`);
 * the areas of the curve classes of the family are bounded below by one positive constant
-  (`TauCeti.exists_pos_forall_le_closedFormHomologyPeriod_of_continuous`).
+  ({forward}`TauCeti.exists_pos_forall_le_closedFormHomologyPeriod_of_continuous`).
 
 Families of tamed structures over compact parameter spaces are those at which sphere bubbles attach
-in the compactness theorems of Floer theory. The statements for a single `J` are the case of the
+in the compactness theorems of Floer theory. The statements for a single $`J` are the case of the
 family over a point.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347, §1.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893, §2.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2.
 -/
 
@@ -146,11 +154,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 
-/-- **The comparison constant of a compact family of tamed structures.** On a compact manifold, let
-`p ↦ J p` be a family of smooth almost complex structures over a compact parameter space `P`,
-whose endomorphisms `J p x` vary continuously in `(p, x)`, and let the two-form `σ` tame every
-`J p`. For every two-form `θ` there is one constant `K ≥ 0` with `|θ(v, J p v)| ≤ K σ(v, J p v)`
-for every parameter `p` and every tangent vector `v`. -/
+/-- *The comparison constant of a compact family of tamed structures.* On a compact manifold, let
+$`p \mapsto J p` be a family of smooth almost complex structures over a compact parameter space
+{lean}`P`, whose endomorphisms $`J p x` vary continuously in $`(p, x)`, and let the two-form
+{lean}`σ` tame every $`J p`. For every two-form {lean}`θ` there is one constant $`K \ge 0` with
+$`|\theta(v, J p v)| \le K \sigma(v, J p v)` for every parameter $`p` and every tangent vector $`v`.
+-/
 theorem SmoothTwoForm.exists_abs_eval₂_le_mul_eval₂_of_continuous [FiniteDimensional ℝ E]
     [T2Space M] [CompactSpace M] {P : Type*} [TopologicalSpace P] [CompactSpace P]
     {J : P → SmoothAlmostComplexStructure I M}
@@ -201,10 +210,11 @@ theorem SmoothTwoForm.exists_abs_eval₂_le_mul_eval₂_of_continuous [FiniteDim
         rw [← hdiag σ (p, x)]
         exact hcσ (p, x) (mem_univ _) v
 
-/-- **The comparison constant of a taming form.** On a compact manifold, let the two-form `σ` tame
-the smooth almost complex structure `J`. For every two-form `θ` there is a constant `K ≥ 0` with
-`|θ(v, J v)| ≤ K σ(v, J v)` for every tangent vector `v`. When `σ` is compatible with `J`, `K` can
-be any bound for the comass of `θ` in the metric `σ(·, J ·)`. -/
+/-- *The comparison constant of a taming form.* On a compact manifold, let the two-form {lean}`σ`
+tame the smooth almost complex structure {lean}`J`. For every two-form {lean}`θ` there is a constant
+$`K \ge 0` with $`|\theta(v, J v)| \le K \sigma(v, J v)` for every tangent vector $`v`. When
+{lean}`σ` is compatible with {lean}`J`, $`K` can be any bound for the comass of {lean}`θ` in the
+metric $`\sigma(\cdot, J \cdot)`. -/
 theorem SmoothTwoForm.Tames.exists_abs_eval₂_le_mul_eval₂ [FiniteDimensional ℝ E] [T2Space M]
     [CompactSpace M] {σ : SmoothTwoForm I M} {J : SmoothAlmostComplexStructure I M}
     (hσ : σ.Tames J) (θ : SmoothTwoForm I M) :
@@ -232,15 +242,16 @@ variable [I'.Boundaryless] {C : Type} [TopologicalSpace C] [ChartedSpace H' C]
   {o : Manifold.Orientation I' C (Fin 2)} {u : C → X}
   {μ : ((singularChains ℤ).obj (TopCat.of C)).homology 2} {θ : closedForms I X 2}
 
-/-- **A taming form fixes the orientation of a closed curve.** Let `u : (C, j) → (X, J)` be a
-smooth `J`-holomorphic map from a closed connected surface, oriented so that the frames `(e, j e)`
-are positive, and let the closed two-form `θ` tame `J` along `u`: `θ(v, J v) > 0` for every nonzero
-tangent vector `v` at a point of the image. If `μ` is an integral fundamental class of `C` on whose
-image `u_* μ` the form `θ` has nonnegative period, then the period of every closed two-form `β` on
-`u_* μ` is `∫_C u^* β`.
+/-- *A taming form fixes the orientation of a closed curve.* Let $`u : (C, j) \to (X, J)` be a
+smooth {lean}`J`-holomorphic map from a closed connected surface, oriented so that the frames
+$`(e, j e)` are positive, and let the closed two-form {lean}`θ` tame {lean}`J` along {lean}`u`:
+$`\theta(v, J v) > 0` for every nonzero tangent vector $`v` at a point of the image. If {lean}`μ` is
+an integral fundamental class of {lean}`C` on whose image $`u_* \mu` the form {lean}`θ` has
+nonnegative period, then the period of every closed two-form {lean}`β` on $`u_* \mu` is
+$`\int_C u^* \beta`.
 
-Of the two fundamental classes `±μ` of `C`, one has this property, and for nonconstant `u` exactly
-one (`TauCeti.closedFormHomologyPeriod_singularHomologyMap_ne_zero`). -/
+Of the two fundamental classes $`\pm\mu` of {lean}`C`, one has this property, and for nonconstant
+{lean}`u` exactly one ({forward}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_ne_zero`). -/
 theorem closedFormHomologyPeriod_singularHomologyMap_eq_integralTopForm
     (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ) (hu : ContMDiff I' I ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -274,12 +285,12 @@ theorem closedFormHomologyPeriod_singularHomologyMap_eq_integralTopForm
   rw [← SmoothForm.coe_mpullback u hu β.val, h0, ZeroMemClass.coe_zero, integralTopForm_zero,
     mul_zero]
 
-/-- **A taming form has nonzero period on a nonconstant closed curve.** Let `u : (C, j) → (X, J)`
-be a smooth `J`-holomorphic map from a closed connected surface, oriented so that the frames
-`(e, j e)` are positive, and let the closed two-form `θ` tame `J` along `u`. If the differential
-of `u` does not vanish identically, then `θ` has nonzero period on the image `u_* μ` of an
-integral fundamental class `μ` of `C`. So exactly one of the two fundamental classes `±μ` of `C`
-has image on which `θ` has positive period. -/
+/-- *A taming form has nonzero period on a nonconstant closed curve.* Let $`u : (C, j) \to (X, J)`
+be a smooth {lean}`J`-holomorphic map from a closed connected surface, oriented so that the frames
+$`(e, j e)` are positive, and let the closed two-form {lean}`θ` tame {lean}`J` along {lean}`u`. If
+the differential of {lean}`u` does not vanish identically, then {lean}`θ` has nonzero period on the
+image $`u_* \mu` of an integral fundamental class {lean}`μ` of {lean}`C`. So exactly one of the two
+fundamental classes $`\pm\mu` of {lean}`C` has image on which {lean}`θ` has positive period. -/
 theorem closedFormHomologyPeriod_singularHomologyMap_ne_zero
     (hμ : IsFundamentalClass (M := C) (N := ModuleCat.of ℤ ℤ) μ) (hu : ContMDiff I' I ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -299,12 +310,13 @@ end Orientation
 
 namespace SmoothAlmostComplexStructure
 
-/-- A class `A ∈ H₂(X; ℤ)` is a **curve class** of the smooth almost complex structure `J`, for
-surfaces modelled on `I'`, if it is the image `u_* μ` of an integral fundamental class `μ` of a
-closed connected surface `C` under a nonconstant smooth `J`-holomorphic map `u : (C, j) → (X, J)`,
-with `μ` the fundamental class matching the complex orientation `o` of `C`, the orientation of the
-frames `(e, j e)`, under integration: the period of every closed two-form `β` of `X` on `A` is
-`∫_C u^* β` for `o`. -/
+/-- A class $`A \in H_2(X; \mathbb{Z})` is a *curve class* of the smooth almost complex structure
+{lean}`J`, for surfaces modelled on {lean}`I'`, if it is the image $`u_* \mu` of an integral
+fundamental class $`\mu` of a closed connected surface $`C` under a nonconstant smooth
+{lean}`J`-holomorphic map $`u : (C, j) \to (X, J)`, with $`\mu` the fundamental class matching the
+complex orientation $`o` of $`C`, the orientation of the frames $`(e, j e)`, under integration: the
+period of every closed two-form $`\beta` of {lean}`X` on {lean}`A` is $`\int_C u^* \beta` for $`o`.
+-/
 def IsCurveClass (J : SmoothAlmostComplexStructure I X) (I' : ModelWithCorners ℝ W H')
     (A : ((singularChains ℤ).obj (TopCat.of X)).homology 2) : Prop :=
   ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace H' C) (_ : IsManifold I' ∞ C)
@@ -321,9 +333,9 @@ def IsCurveClass (J : SmoothAlmostComplexStructure I X) (I' : ModelWithCorners �
 
 variable {J : SmoothAlmostComplexStructure I X}
 
-/-- The defining property of a curve class: the image `u_* μ` of a fundamental class of a closed
-connected surface under a nonconstant `J`-holomorphic map, whose periods are the integrals over
-the complex-oriented surface. -/
+/-- The defining property of a curve class: the image $`u_* \mu` of a fundamental class of a closed
+connected surface under a nonconstant {lean}`J`-holomorphic map, whose periods are the integrals
+over the complex-oriented surface. -/
 theorem isCurveClass_iff {A : ((singularChains ℤ).obj (TopCat.of X)).homology 2} :
     J.IsCurveClass I' A ↔
       ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace H' C) (_ : IsManifold I' ∞ C)
@@ -340,11 +352,11 @@ theorem isCurveClass_iff {A : ((singularChains ℤ).obj (TopCat.of X)).homology 
           closedFormHomologyPeriod β A = integralTopForm o (SmoothForm.mpullback u hu β.val).val :=
   Iff.rfl
 
-/-- **A signed image of a fundamental class is a curve class.** Let `u : (C, j) → (X, J)` be a
-nonconstant smooth `J`-holomorphic map from a closed connected surface, oriented by the frames
-`(e, j e)`, and let `μ` be an integral fundamental class of `C`. If, for a sign `ε = ±1`, the
-period of every closed two-form `β` on `u_* μ` is `ε ∫_C u^* β`, then `ε • u_* μ` is a curve class
-of `J`. -/
+/-- *A signed image of a fundamental class is a curve class.* Let $`u : (C, j) \to (X, J)` be a
+nonconstant smooth {lean}`J`-holomorphic map from a closed connected surface, oriented by the frames
+$`(e, j e)`, and let {lean}`μ` be an integral fundamental class of {lean}`C`. If, for a sign
+$`\varepsilon = \pm1`, the period of every closed two-form $`\beta` on $`u_* \mu` is
+$`\varepsilon \int_C u^* \beta`, then $`\varepsilon \cdot u_* \mu` is a curve class of {lean}`J`. -/
 theorem isCurveClass_zsmul_singularHomologyMap [I'.Boundaryless] {C : Type}
     [TopologicalSpace C] [ChartedSpace H' C] [IsManifold I' ∞ C] [T2Space C] [CompactSpace C]
     [ConnectedSpace C] {j : SmoothAlmostComplexStructure I' C}
@@ -369,9 +381,10 @@ theorem isCurveClass_zsmul_singularHomologyMap [I'.Boundaryless] {C : Type}
     push_cast
     ring
 
-/-- **Every closed curve has a curve class.** Let `u : (C, j) → (X, J)` be a nonconstant smooth
-`J`-holomorphic map from a closed connected surface, oriented by the frames `(e, j e)`. For either
-integral fundamental class `μ` of `C`, one of `u_* μ` and `-u_* μ` is a curve class of `J`. -/
+/-- *Every closed curve has a curve class.* Let $`u : (C, j) \to (X, J)` be a nonconstant smooth
+{lean}`J`-holomorphic map from a closed connected surface, oriented by the frames $`(e, j e)`. For
+either integral fundamental class {lean}`μ` of {lean}`C`, one of $`u_* \mu` and
+{forward_lean}`-u_* μ` is a curve class of {lean}`J`. -/
 theorem isCurveClass_or_isCurveClass_neg [I'.Boundaryless] (hW : finrank ℝ W = 2) {C : Type}
     [TopologicalSpace C] [ChartedSpace H' C] [IsManifold I' ∞ C] [T2Space C] [CompactSpace C]
     [ConnectedSpace C] {j : SmoothAlmostComplexStructure I' C}
@@ -390,8 +403,8 @@ theorem isCurveClass_or_isCurveClass_neg [I'.Boundaryless] (hW : finrank ℝ W =
   · exact .inl (by rwa [one_smul] at h)
   · exact .inr (by rwa [neg_one_zsmul] at h)
 
-/-- **Curve classes have positive area.** If the closed two-form `σ` tames `J`, its period on
-every curve class, the symplectic area of the curve, is positive. -/
+/-- *Curve classes have positive area.* If the closed two-form {lean}`σ` tames {lean}`J`, its period
+on every curve class, the symplectic area of the curve, is positive. -/
 theorem IsCurveClass.closedFormHomologyPeriod_pos {σ : closedForms I X 2}
     (hσ : SmoothTwoForm.Tames σ.val J) {A : ((singularChains ℤ).obj (TopCat.of X)).homology 2}
     (hA : J.IsCurveClass I' A) : 0 < closedFormHomologyPeriod σ A := by
@@ -410,9 +423,10 @@ theorem IsCurveClass.closedFormHomologyPeriod_pos {σ : closedForms I X 2}
 end SmoothAlmostComplexStructure
 
 omit [T2Space X] [SigmaCompactSpace X] in
-/-- **Curve classes with integer coefficients.** For a continuous map `u` from a compact Riemann
-surface `C`, the class `u_*[C]` of the complex orientation, carried to chain coefficients `ℤ` by
-`TauCeti.uliftIntHomologyIso`, is the image of the integral fundamental class of `C` under `u`. -/
+/-- *Curve classes with integer coefficients.* For a continuous map {lean}`u` from a compact Riemann
+surface {lean}`C`, the class $`u_*[C]` of the complex orientation, carried to chain coefficients
+$`\mathbb{Z}` by {name}`TauCeti.uliftIntHomologyIso`, is the image of the integral fundamental class
+of {lean}`C` under {lean}`u`. -/
 theorem uliftIntHomologyIso_hom_mapFundamentalClass_eq_singularHomologyMap {C : Type}
     [TopologicalSpace C] [T2Space C] [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ) ∞ C] [CompactSpace C]
     (u : C(C, X)) :
@@ -427,12 +441,12 @@ theorem uliftIntHomologyIso_hom_mapFundamentalClass_eq_singularHomologyMap {C : 
 
 open SmoothAlmostComplexStructure in
 open scoped ComplexManifold in
-/-- **Classes of closed curves are curve classes, after one sign.** For every nonconstant smooth
-`J`-holomorphic map `u : C → X` from a compact connected Riemann surface, minus the image `u_*[C]`
-of the fundamental class of the complex orientation of `C`, read with integer coefficients, is a
-curve class of `J`. The sign does not depend on the curve: periods of closed two-forms on `u_*[C]`
-are minus the integrals over the complex-oriented surface
-(`TauCeti.closedFormHomologyPeriod_singularHomologyMap_intFundamentalClass_eq_neg_integralTopForm`).
+/-- *Classes of closed curves are curve classes, after one sign.* For every nonconstant smooth
+{lean}`J`-holomorphic map $`u : C \to X` from a compact connected Riemann surface, minus the image
+$`u_*[C]` of the fundamental class of the complex orientation of {lean}`C`, read with integer
+coefficients, is a curve class of {lean}`J`. The sign does not depend on the curve: periods of
+closed two-forms on $`u_*[C]` are minus the integrals over the complex-oriented surface
+({name}`TauCeti.closedFormHomologyPeriod_singularHomologyMap_intFundamentalClass_eq_neg_integralTopForm`).
 -/
 theorem isCurveClass_neg_mapFundamentalClass {C : Type} [TopologicalSpace C] [T2Space C]
     [ChartedSpace ℂ C] [IsManifold 𝓘(ℂ) ∞ C] [CompactSpace C] [ConnectedSpace C]
@@ -458,8 +472,8 @@ theorem isCurveClass_neg_mapFundamentalClass {C : Type} [TopologicalSpace C] [T2
   rwa [neg_one_zsmul] at hc
 
 variable (I') in
-/-- **Sums of curve classes have nonnegative area.** If the closed two-form `σ` tames every
-member `J p` of a family of smooth almost complex structures, its period is nonnegative on every
+/-- *Sums of curve classes have nonnegative area.* If the closed two-form {lean}`σ` tames every
+member $`J p` of a family of smooth almost complex structures, its period is nonnegative on every
 finite sum of curve classes of members of the family. -/
 theorem closedFormHomologyPeriod_nonneg_of_mem_closure_isCurveClass {P : Type*}
     {J : P → SmoothAlmostComplexStructure I X} {σ : closedForms I X 2}
@@ -482,11 +496,12 @@ variable [CompactSpace X] {P : Type*} [TopologicalSpace P] [CompactSpace P]
   {J : P → SmoothAlmostComplexStructure I X} {σ : closedForms I X 2}
 
 variable (I') in
-/-- **Periods of sums of curve classes are bounded by their area, uniformly over a compact
-family.** On a compact manifold, let `p ↦ J p` be a family of smooth almost complex structures over
-a compact parameter space whose endomorphisms vary continuously, and let the closed two-form `σ`
-tame every `J p`. For every closed two-form `θ` there is one constant `K ≥ 0` such that
-`|⟨[θ], B⟩| ≤ K ⟨[σ], B⟩` for every finite sum `B` of curve classes of members of the family. -/
+/-- *Periods of sums of curve classes are bounded by their area, uniformly over a compact family.*
+On a compact manifold, let $`p \mapsto J p` be a family of smooth almost complex structures over a
+compact parameter space whose endomorphisms vary continuously, and let the closed two-form {lean}`σ`
+tame every $`J p`. For every closed two-form {lean}`θ` there is one constant $`K \ge 0` such that
+$`|\langle[\theta], B\rangle| \le K \langle[\sigma], B\rangle` for every finite sum $`B` of curve
+classes of members of the family. -/
 theorem exists_abs_closedFormHomologyPeriod_le_mul_of_mem_closure_isCurveClass
     (hJ : Continuous fun q : P × X ↦ TotalSpace.mk' (E →L[ℝ] E)
       (E := fun x : X ↦ TangentSpace I x →L[ℝ] TangentSpace I x) q.2 ((J q.1).toEndomorphism q.2))
@@ -506,11 +521,12 @@ theorem exists_abs_closedFormHomologyPeriod_le_mul_of_mem_closure_isCurveClass
     exact (abs_add_le _ _).trans (add_le_add hA hB)
 
 variable (I') in
-/-- **Curve classes of a compact family are comass bounded.** On a compact manifold, let
-`p ↦ J p` be a family of smooth almost complex structures over a compact parameter space whose
-endomorphisms vary continuously, and let the closed two-form `σ` tame every `J p`. For finitely
-many closed two-forms `ζ i`, the curve classes of all the `J p` together form a comass bounded set
-for the period map `A ↦ (⟨[ζ i], A⟩)ᵢ` and the area `A ↦ ⟨[σ], A⟩`. -/
+/-- *Curve classes of a compact family are comass bounded.* On a compact manifold, let
+$`p \mapsto J p` be a family of smooth almost complex structures over a compact parameter space
+whose endomorphisms vary continuously, and let the closed two-form {lean}`σ` tame every $`J p`. For
+finitely many closed two-forms $`\zeta i`, the curve classes of all the $`J p` together form a
+comass bounded set for the period map $`A \mapsto (\langle[\zeta i], A\rangle)_i` and the area
+$`A \mapsto \langle[\sigma], A\rangle`. -/
 theorem exists_isComassBounded_setOf_exists_isCurveClass {ι : Type*} [Fintype ι]
     (hJ : Continuous fun q : P × X ↦ TotalSpace.mk' (E →L[ℝ] E)
       (E := fun x : X ↦ TangentSpace I x →L[ℝ] TangentSpace I x) q.2 ((J q.1).toEndomorphism q.2))
@@ -526,11 +542,11 @@ theorem exists_isComassBounded_setOf_exists_isCurveClass {ι : Type*} [Fintype �
 variable [I.Boundaryless]
 
 variable (I') in
-/-- **Gromov's finiteness of classes over a compact family.** On a compact boundaryless manifold,
-let `p ↦ J p` be a family of smooth almost complex structures over a compact parameter space whose
-endomorphisms vary continuously, and let the closed two-form `σ` tame every `J p`. Only finitely
-many finite sums `B` of curve classes of members of the family have symplectic area
-`⟨[σ], B⟩ ≤ R`, torsion classes included. -/
+/-- *Gromov's finiteness of classes over a compact family.* On a compact boundaryless manifold, let
+$`p \mapsto J p` be a family of smooth almost complex structures over a compact parameter space
+whose endomorphisms vary continuously, and let the closed two-form {lean}`σ` tame every $`J p`. Only
+finitely many finite sums $`B` of curve classes of members of the family have symplectic area
+$`\langle[\sigma], B\rangle \le R`, torsion classes included. -/
 theorem finite_setOf_mem_closure_isCurveClass_closedFormHomologyPeriod_le
     (hJ : Continuous fun q : P × X ↦ TotalSpace.mk' (E →L[ℝ] E)
       (E := fun x : X ↦ TangentSpace I x →L[ℝ] TangentSpace I x) q.2 ((J q.1).toEndomorphism q.2))
@@ -572,10 +588,11 @@ private theorem isComassBounded_consequences
     hK.finite_setOf_sum_smul_eq hs⟩
 
 variable (I') in
-/-- **Uniform positive area of curves over a compact family.** On a compact boundaryless manifold,
-let `p ↦ J p` be a family of smooth almost complex structures over a compact parameter space whose
-endomorphisms vary continuously, and let the closed two-form `σ` tame every `J p`. The symplectic
-areas of the curve classes of all the `J p` are bounded below by one positive constant. -/
+/-- *Uniform positive area of curves over a compact family.* On a compact boundaryless manifold, let
+$`p \mapsto J p` be a family of smooth almost complex structures over a compact parameter space
+whose endomorphisms vary continuously, and let the closed two-form {lean}`σ` tame every $`J p`. The
+symplectic areas of the curve classes of all the $`J p` are bounded below by one positive constant.
+-/
 theorem exists_pos_forall_le_closedFormHomologyPeriod_of_continuous
     (hJ : Continuous fun q : P × X ↦ TotalSpace.mk' (E →L[ℝ] E)
       (E := fun x : X ↦ TangentSpace I x →L[ℝ] TangentSpace I x) q.2 ((J q.1).toEndomorphism q.2))
@@ -608,9 +625,11 @@ namespace SmoothTwoForm.Tames
 
 variable (I')
 
-/-- **Periods of curve classes are bounded by their area.** On a compact manifold, let the closed
-two-form `σ` tame `J`. For every closed two-form `θ` there is a constant `K ≥ 0`, independent of
-the curve, such that `|⟨[θ], A⟩| ≤ K ⟨[σ], A⟩` for every curve class `A` of `J`. -/
+/-- *Periods of curve classes are bounded by their area.* On a compact manifold, let the closed
+two-form {lean}`σ` tame {lean}`J`. For every closed two-form {lean}`θ` there is a constant
+$`K \ge 0`, independent of the curve, such that
+$`|\langle[\theta], A\rangle| \le K \langle[\sigma], A\rangle` for every curve class $`A` of
+{lean}`J`. -/
 theorem exists_abs_closedFormHomologyPeriod_le_mul {σ : closedForms I X 2}
     (hσ : SmoothTwoForm.Tames σ.val J) (θ : closedForms I X 2) :
     ∃ K, 0 ≤ K ∧ ∀ A, J.IsCurveClass I' A →
@@ -619,9 +638,10 @@ theorem exists_abs_closedFormHomologyPeriod_le_mul {σ : closedForms I X 2}
     (J := fun _ : Unit ↦ J) continuous_totalSpace_toEndomorphism_unit (fun _ ↦ hσ) θ
   exact ⟨K, hK, fun A hA ↦ h A (AddSubmonoid.subset_closure ⟨(), hA⟩)⟩
 
-/-- **Curve classes are comass bounded.** On a compact manifold, let the closed two-form `σ` tame
-`J`. For finitely many closed two-forms `ζ i`, the curve classes of `J` form a comass bounded set
-for the period map `A ↦ (⟨[ζ i], A⟩)ᵢ` and the area `A ↦ ⟨[σ], A⟩`. -/
+/-- *Curve classes are comass bounded.* On a compact manifold, let the closed two-form {lean}`σ`
+tame {lean}`J`. For finitely many closed two-forms $`\zeta i`, the curve classes of {lean}`J` form a
+comass bounded set for the period map $`A \mapsto (\langle[\zeta i], A\rangle)_i` and the area
+$`A \mapsto \langle[\sigma], A\rangle`. -/
 theorem exists_isComassBounded_setOf_isCurveClass {ι : Type*} [Fintype ι] {σ : closedForms I X 2}
     (hσ : SmoothTwoForm.Tames σ.val J) (ζ : ι → closedForms I X 2) :
     ∃ K, IsComassBounded (AddMonoidHom.pi fun i ↦ closedFormHomologyPeriod (ζ i)).toIntLinearMap
@@ -634,27 +654,27 @@ theorem exists_isComassBounded_setOf_isCurveClass {ι : Type*} [Fintype ι] {σ 
 
 variable [I.Boundaryless] {σ : closedForms I X 2}
 
-/-- **Gromov's finiteness of curve classes.** On a compact boundaryless manifold, let the closed
-two-form `σ` tame `J`. Only finitely many curve classes `A` of `J` have symplectic area
-`⟨[σ], A⟩ ≤ R`, torsion classes included. -/
+/-- *Gromov's finiteness of curve classes.* On a compact boundaryless manifold, let the closed
+two-form {lean}`σ` tame {lean}`J`. Only finitely many curve classes $`A` of {lean}`J` have
+symplectic area $`\langle[\sigma], A\rangle \le R`, torsion classes included. -/
 theorem finite_setOf_isCurveClass_closedFormHomologyPeriod_le (hσ : SmoothTwoForm.Tames σ.val J)
     (R : ℝ) : {A | J.IsCurveClass I' A ∧ closedFormHomologyPeriod σ A ≤ R}.Finite :=
   (finite_setOf_mem_closure_isCurveClass_closedFormHomologyPeriod_le I' (J := fun _ : Unit ↦ J)
     continuous_totalSpace_toEndomorphism_unit (fun _ ↦ hσ) R).subset
       fun _ ⟨hA, hAR⟩ ↦ ⟨AddSubmonoid.subset_closure ⟨(), hA⟩, hAR⟩
 
-/-- **Uniform positive area of curves.** On a compact boundaryless manifold, let the closed
-two-form `σ` tame `J`. The symplectic areas `⟨[σ], A⟩` of the curve classes of `J` are bounded
-below by a positive constant. -/
+/-- *Uniform positive area of curves.* On a compact boundaryless manifold, let the closed two-form
+{lean}`σ` tame {lean}`J`. The symplectic areas $`\langle[\sigma], A\rangle` of the curve classes of
+{lean}`J` are bounded below by a positive constant. -/
 theorem exists_pos_forall_le_closedFormHomologyPeriod (hσ : SmoothTwoForm.Tames σ.val J) :
     ∃ ε > 0, ∀ A, J.IsCurveClass I' A → ε ≤ closedFormHomologyPeriod σ A := by
   obtain ⟨ε, hε, h⟩ := exists_pos_forall_le_closedFormHomologyPeriod_of_continuous I'
     (J := fun _ : Unit ↦ J) continuous_totalSpace_toEndomorphism_unit (fun _ ↦ hσ)
   exact ⟨ε, hε, h ()⟩
 
-/-- **Bounded component count.** On a compact boundaryless manifold, let the closed two-form `σ`
-tame `J`. The total multiplicity of a positive cycle `∑ m C • C = A` of curve classes of `J` is
-bounded in terms of the class `A`. -/
+/-- *Bounded component count.* On a compact boundaryless manifold, let the closed two-form {lean}`σ`
+tame {lean}`J`. The total multiplicity of a positive cycle $`\sum m(C) \cdot C = A` of curve classes
+of {lean}`J` is bounded in terms of the class {lean}`A`. -/
 theorem exists_forall_sum_le (hσ : SmoothTwoForm.Tames σ.val J)
     (A : ((singularChains ℤ).obj (TopCat.of X)).homology 2) :
     ∃ N : ℕ, ∀ m : ((singularChains ℤ).obj (TopCat.of X)).homology 2 →₀ ℕ,
@@ -664,10 +684,11 @@ theorem exists_forall_sum_le (hσ : SmoothTwoForm.Tames σ.val J)
   exact (isComassBounded_consequences I' (J := fun _ : Unit ↦ J)
     continuous_totalSpace_toEndomorphism_unit (fun _ ↦ hσ)).2.1 A
 
-/-- **Finitely many cycles of curve classes in a class.** On a compact boundaryless manifold, let
-the closed two-form `σ` tame `J`. Only finitely many multiplicity functions supported on the curve
-classes of `J` represent a given class `A`: a positive cycle `∑ m C • C = A` of curve classes has
-one of finitely many lists of component classes and multiplicities. -/
+/-- *Finitely many cycles of curve classes in a class.* On a compact boundaryless manifold, let the
+closed two-form {lean}`σ` tame {lean}`J`. Only finitely many multiplicity functions supported on the
+curve classes of {lean}`J` represent a given class {lean}`A`: a positive cycle
+$`\sum m(C) \cdot C = A` of curve classes has one of finitely many lists of component classes and
+multiplicities. -/
 theorem finite_setOf_sum_smul_eq (hσ : SmoothTwoForm.Tames σ.val J)
     (A : ((singularChains ℤ).obj (TopCat.of X)).homology 2) :
     {m : ((singularChains ℤ).obj (TopCat.of X)).homology 2 →₀ ℕ |

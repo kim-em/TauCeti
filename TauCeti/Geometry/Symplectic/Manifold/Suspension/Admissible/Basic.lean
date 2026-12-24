@@ -15,134 +15,151 @@ import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorField.AddCircle
 import TauCeti.Geometry.Manifold.VectorField.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible almost complex structures on a symplectic suspension
 
-Let `φ` be a diffeomorphism of a finite-dimensional locally compact Hausdorff smooth manifold `M`
-preserving a two-form `σ`, let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping
-torus, with suspension vector field `T = ∂_t`, and let `X_φ = (ℝ / ℤ)_s × Y_φ` carry the form
-`Ω = ds ∧ dt + σ_v`. At every point the tangent space splits as `T X_φ = V ⊕ H` into the vertical
-space `V` (`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`) and the horizontal plane
-`H = span(∂_s, T)`, and `V` is a smooth vector bundle of rank `dim M`
-(`TauCeti.SmoothMappingTorus.isContMDiffDistribution_suspensionVerticalSubspace`).
+Let $`\varphi` be a diffeomorphism of a finite-dimensional locally compact Hausdorff smooth manifold
+$`M` preserving a two-form $`\sigma`, let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus, with suspension vector field $`T = \partial_t`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry the form
+$`\Omega = ds \land dt + \sigma_v`. At every point the tangent space splits as
+$`T X_{\varphi} = V \oplus H` into the vertical space $`V`
+({name}`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`) and the horizontal plane
+$`H = \operatorname{span}(\partial_s, T)`, and $`V` is a smooth vector bundle of rank $`\dim M`
+({name}`TauCeti.SmoothMappingTorus.isContMDiffDistribution_suspensionVerticalSubspace`).
 
-A smooth complex structure `J` on the vertical bundle, a smooth section of its endomorphism bundle
-with `J² = -1`, extends to the *block* almost complex structure
+A smooth complex structure $`J` on the vertical bundle, a smooth section of its endomorphism bundle
+with $`J^2 = -1`, extends to the _block_ almost complex structure
 
-`J_X (v + a ∂_s + b T) = J v - b ∂_s + a T`,  `v ∈ V`,
+$`J_X(v + a \partial_s + b T) = J(v) - b \partial_s + a T`,  $`v \in V`,
 
-on `X_φ` (`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure`). It acts as `J` on `V`
-(`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_of_mem`) and sends `∂_s` to `T`
-(`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_symm_one_zero`), and it is the only
-smooth almost complex structure on `X_φ` with these two properties
-(`TauCeti.SmoothMappingTorus.eq_blockAlmostComplexStructure_iff`). It is smooth because the
-projection `ξ ↦ ξ - ds(ξ) ∂_s - dt(ξ) T` of `T X_φ` onto `V` along `H` is a smooth bundle map,
-`ds` and `dt` being smooth one-forms and `∂_s` and `T` smooth vector fields.
+on $`X_{\varphi}` ({forward}`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure`). It acts as
+$`J` on $`V` ({forward}`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_of_mem`) and
+sends $`\partial_s` to $`T`
+({forward}`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_symm_one_zero`), and it is
+the only smooth almost complex structure on $`X_{\varphi}` with these two properties
+({forward}`TauCeti.SmoothMappingTorus.eq_blockAlmostComplexStructure_iff`). It is smooth because the
+projection $`\xi \mapsto \xi - ds(\xi) \partial_s - dt(\xi) T` of $`T X_{\varphi}` onto $`V` along
+$`H` is a smooth bundle map, $`ds` and $`dt` being smooth one-forms and $`\partial_s` and $`T`
+smooth vector fields.
 
-In the splitting, `Ω(ξ, η) = a d - c b + ω_v(v, w)` for `ξ = v + a ∂_s + b T` and
-`η = w + c ∂_s + d T`, where `ω_v` is the fiber form pulled back to `X_φ`
-(`TauCeti.SmoothMappingTorus.eval₂_suspensionForm_add_smul_add_smul`). Hence
-`Ω(ξ, J_X ξ) = a² + b² + ω_v(v, J v)`, and for a nondegenerate `σ` the block structure is
-compatible with `Ω` exactly when `J` is compatible with the restriction of `ω_v` to every fibre of
-`V` (`TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_iff`).
-On `X_φ` these play the role of the admissible almost complex structures of Hutchings and
-Sullivan on `ℝ × Y_φ`. Since the vertical
-bundle of a σ-compact `M` carries a compatible smooth complex structure
-(`exists_compatible_restrictSymplecticForm_mpullback_snd_fiberForm_contMDiff`, in the namespace
-`TauCeti.SmoothMappingTorus`), `X_φ` carries an `Ω`-compatible almost complex structure sending
-`∂_s` to `T` and preserving `V` (`TauCeti.SmoothMappingTorus.exists_compatible_suspensionForm`).
-No `φ`-invariant almost complex structure on `M` and no path of structures across the seam
-`t ∼ t + 1` is chosen. Every such structure descends from a smooth periodic vertical family
-satisfying the seam identity, by
-`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eq_iff`.
+In the splitting, $`\Omega(\xi, \eta) = a d - c b + \omega_v(v, w)` for
+$`\xi = v + a \partial_s + b T` and $`\eta = w + c \partial_s + d T`, where $`\omega_v` is the fiber
+form pulled back to $`X_{\varphi}`
+({name}`TauCeti.SmoothMappingTorus.eval₂_suspensionForm_add_smul_add_smul`). Hence
+$`\Omega(\xi, J_X \xi) = a^2 + b^2 + \omega_v(v, J v)`, and for a nondegenerate $`\sigma` the block
+structure is compatible with $`\Omega` exactly when $`J` is compatible with the restriction of
+$`\omega_v` to every fibre of $`V`
+({forward}`TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_iff`).
+On $`X_{\varphi}` these play the role of the admissible almost complex structures of Hutchings and
+Sullivan on $`\mathbb{R} \times Y_{\varphi}`. Since the vertical bundle of a σ-compact $`M` carries
+a compatible smooth complex structure
+({name (full := TauCeti.SmoothMappingTorus.exists_compatible_restrictSymplecticForm_mpullback_snd_fiberForm_contMDiff)}`exists_compatible_restrictSymplecticForm_mpullback_snd_fiberForm_contMDiff`,
+in the namespace {name}`TauCeti.SmoothMappingTorus`), $`X_{\varphi}` carries an $`\Omega`-compatible
+almost complex structure sending $`\partial_s` to $`T` and preserving $`V`
+({forward}`TauCeti.SmoothMappingTorus.exists_compatible_suspensionForm`). No $`\varphi`-invariant
+almost complex structure on $`M` and no path of structures across the seam $`t \sim t + 1` is
+chosen. Every such structure descends from a smooth periodic vertical family satisfying the seam
+identity, by
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Vertical.Family")}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eq_iff`.
 
-The construction works for arbitrary vertical endomorphisms `A`. Write `ι_V` for the inclusion,
-`π_V` for the vertical projection and `R = ds ⊗ T - dt ⊗ ∂_s` for the horizontal rotation. The maps
+The construction works for arbitrary vertical endomorphisms $`A`. Write $`\iota_V` for the
+inclusion, $`\pi_V` for the vertical projection and $`R = ds \otimes T - dt \otimes \partial_s` for
+the horizontal rotation. The maps
 
-`A ↦ ι_V ∘ A ∘ π_V + R` and `B ↦ π_V ∘ B ∘ ι_V`
+$`A \mapsto \iota_V \circ A \circ \pi_V + R` and $`B \mapsto \pi_V \circ B \circ \iota_V`
 
-are smooth on total spaces, and the second is a left inverse of the first. Applying these maps
-to smooth families gives the equivalence of joint smoothness for a vertical family and its block
-structures. Applying them to `C^n` sections, for any `n ≤ ∞`, gives a closed embedding for the
-compact derivative topologies of covering frame systems. Its image consists of all sections
-`B` preserving `V` and sending `∂_s` to `T` and `T` to `-∂_s`. Such a section is the block section
-of `π_V ∘ B ∘ ι_V` (`TauCeti.SmoothMappingTorus.exists_eq_blockSection_iff`).
+are smooth on total spaces, and the second is a left inverse of the first. Applying these maps to
+smooth families gives the equivalence of joint smoothness for a vertical family and its block
+structures. Applying them to $`C^n` sections, for any $`n \le \infty`, gives a closed embedding for
+the compact derivative topologies of covering frame systems. Its image consists of all sections $`B`
+preserving $`V` and sending $`\partial_s` to $`T` and $`T` to $`-\partial_s`. Such a section is the
+block section of $`\pi_V \circ B \circ \iota_V`
+({forward}`TauCeti.SmoothMappingTorus.exists_eq_blockSection_iff`).
 
-In particular, the Cayley path from a compatible vertical structure `J₀` to a tame `J₁` induces a
-path of block structures. It is constant for `t ≤ 0` and for `t ≥ 1`, and stays compatible when
-`J₁` is compatible. The path is continuous in the `C^n` topology for `C^n` endpoints and jointly
-smooth in the time and base point for smooth endpoints.
+In particular, the Cayley path from a compatible vertical structure $`J_0` to a tame $`J_1` induces
+a path of block structures. It is constant for $`t \le 0` and for $`t \ge 1`, and stays compatible
+when $`J_1` is compatible. The path is continuous in the $`C^n` topology for $`C^n` endpoints and
+jointly smooth in the time and base point for smooth endpoints.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.blockAlmostComplexStructure φ J hJ`: the block almost complex
-  structure on `X_φ` of a smooth complex structure `J` on the vertical bundle.
-* `TauCeti.SmoothMappingTorus.blockSection φ S`: the `C^n` block section of a `C^n` section `S`
-  of the endomorphism bundle of the vertical bundle.
-* `TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure φ J S hS`: the block `C^n`
-  almost complex structure on `X_φ` of a complex structure `J` on the vertical bundle given by a
-  `C^n` section `S`; `blockAlmostComplexStructure` is its smooth case.
+* {forward}`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure` applied to φ, $`J` and hJ: the
+  block almost complex structure on $`X_{\varphi}` of a smooth complex structure $`J` on the
+  vertical bundle.
+* {forward}`TauCeti.SmoothMappingTorus.blockSection` applied to φ and $`S`: the $`C^n` block section
+  of a $`C^n` section $`S` of the endomorphism bundle of the vertical bundle.
+* {forward}`TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure` applied to φ, $`J`,
+  $`S` and hS: the block $`C^n` almost complex structure on $`X_{\varphi}` of a complex structure
+  $`J` on the vertical bundle given by a $`C^n` section $`S`;
+  {forward (full := TauCeti.SmoothMappingTorus.blockAlmostComplexStructure)}`blockAlmostComplexStructure`
+  is its smooth case.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_of_mem`,
-  `TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_symm_one_zero`: the block
-  structure acts as `J` on `V` and sends `∂_s` to `T`.
-* `TauCeti.SmoothMappingTorus.eq_blockAlmostComplexStructure_iff`: these properties characterize
-  it.
-* `TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_iff`: it is
-  compatible with `Ω` exactly when `J` is compatible with `ω_v` on `V`.
-* `TauCeti.SmoothMappingTorus.exists_compatible_suspensionForm`: for a σ-compact symplectic
-  manifold, `X_φ` carries an `Ω`-compatible almost complex structure sending `∂_s` to `T` and
-  preserving `V`.
-* `TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_cayleyPath`:
-  the block structures along the Cayley path between two `ω_v`-compatible complex structures on
-  `V` are `Ω`-compatible.
-* `TauCeti.SmoothMappingTorus.contMDiff_blockAlmostComplexStructure_family`,
-  `TauCeti.SmoothMappingTorus.contMDiff_blockAlmostComplexStructure_family_iff`: a family of block
-  structures is smooth in the parameter and the base point exactly when its vertical structures
-  are.
-* `TauCeti.SmoothMappingTorus.contMDiff_blockAlmostComplexStructure_cayleyPath`: the block
+* {forward}`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_of_mem`,
+  {forward}`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure_apply_symm_one_zero`: the block
+  structure acts as $`J` on $`V` and sends $`\partial_s` to $`T`.
+* {forward}`TauCeti.SmoothMappingTorus.eq_blockAlmostComplexStructure_iff`: these properties
+  characterize it.
+* {forward}`TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_iff`:
+  it is compatible with $`\Omega` exactly when $`J` is compatible with $`\omega_v` on $`V`.
+* {forward}`TauCeti.SmoothMappingTorus.exists_compatible_suspensionForm`: for a σ-compact symplectic
+  manifold, $`X_{\varphi}` carries an $`\Omega`-compatible almost complex structure sending
+  $`\partial_s` to $`T` and preserving $`V`.
+* {forward}`TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_cayleyPath`:
+  the block structures along the Cayley path between two $`\omega_v`-compatible complex structures
+  on $`V` are $`\Omega`-compatible.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_blockAlmostComplexStructure_family`,
+  {forward}`TauCeti.SmoothMappingTorus.contMDiff_blockAlmostComplexStructure_family_iff`: a family
+  of block structures is smooth in the parameter and the base point exactly when its vertical
+  structures are.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_blockAlmostComplexStructure_cayleyPath`: the block
   structures along a Cayley path are jointly smooth in the time and the base point.
-* `TauCeti.SmoothMappingTorus.continuous_blockAlmostComplexStructure_frameTopology`,
-  `TauCeti.SmoothMappingTorus.continuous_blockAlmostComplexStructure_frameTopology_iff`: a family
-  of block structures is continuous for the `C^∞` topology exactly when its vertical structures
-  are continuous for the compact derivative topology of sections.
-* `TauCeti.SmoothMappingTorus.eq_blockSection_iff`,
-  `TauCeti.SmoothMappingTorus.blockSection_comp_self`: the characterization of the block section,
-  and `S_X² = -1` when `S² = -1`.
-* `TauCeti.SmoothMappingTorus.exists_eq_blockSection_iff`: the block sections are exactly the
-  sections sending `∂_s` to `T` and `T` to `-∂_s` and preserving `V`.
-* `TauCeti.SmoothMappingTorus.blockSection_apply_inj`: two block sections agree at a point exactly
-  when their vertical parts do.
-* `TauCeti.SmoothMappingTorus.isClosedEmbedding_blockSection_frameTopology`: for every `n ≤ ∞`,
-  `S ↦ S_X` is a closed embedding for the compact derivative topologies of `C^n` sections.
-* `TauCeti.SmoothMappingTorus.continuous_blockContMDiffAlmostComplexStructure_frameTopology_iff`:
-  a family of block `C^n` structures is continuous for the `C^n` topology exactly when its
+* {forward}`TauCeti.SmoothMappingTorus.continuous_blockAlmostComplexStructure_frameTopology`,
+  {forward}`TauCeti.SmoothMappingTorus.continuous_blockAlmostComplexStructure_frameTopology_iff`: a
+  family of block structures is continuous for the $`C^{\infty}` topology exactly when its vertical
+  structures are continuous for the compact derivative topology of sections.
+* {forward}`TauCeti.SmoothMappingTorus.eq_blockSection_iff`,
+  {forward}`TauCeti.SmoothMappingTorus.blockSection_comp_self`: the characterization of the block
+  section, and $`S_X^2 = -1` when $`S^2 = -1`.
+* {forward}`TauCeti.SmoothMappingTorus.exists_eq_blockSection_iff`: the block sections are exactly
+  the sections sending $`\partial_s` to $`T` and $`T` to $`-\partial_s` and preserving $`V`.
+* {forward}`TauCeti.SmoothMappingTorus.blockSection_apply_inj`: two block sections agree at a point
+  exactly when their vertical parts do.
+* {forward}`TauCeti.SmoothMappingTorus.isClosedEmbedding_blockSection_frameTopology`: for every
+  $`n \le \infty`, $`S \mapsto S_X` is a closed embedding for the compact derivative topologies of
+  $`C^n` sections.
+* {forward}`TauCeti.SmoothMappingTorus.continuous_blockContMDiffAlmostComplexStructure_frameTopology_iff`:
+  a family of block $`C^n` structures is continuous for the $`C^n` topology exactly when its
   vertical sections are continuous for the compact derivative topology.
-* `continuous_blockContMDiffAlmostComplexStructure_cayleyPath_frameTopology`,
-  `TauCeti.SmoothMappingTorus.continuous_blockAlmostComplexStructure_cayleyPath_frameTopology`:
-  the block `C^n`, respectively smooth, structures along a Cayley path form a continuous path for
-  the `C^n`, respectively `C^∞`, topology.
+* {forward (full := TauCeti.SmoothMappingTorus.continuous_blockContMDiffAlmostComplexStructure_cayleyPath_frameTopology)}`continuous_blockContMDiffAlmostComplexStructure_cayleyPath_frameTopology`,
+  {forward}`TauCeti.SmoothMappingTorus.continuous_blockAlmostComplexStructure_cayleyPath_frameTopology`:
+  the block $`C^n`, respectively smooth, structures along a Cayley path form a continuous path for
+  the $`C^n`, respectively $`C^{\infty}`, topology.
 
 ## Implementation notes
 
-The fibre and vector bundle structures of `V` come from its smooth distribution structure, which
+The fibre and vector bundle structures of $`V` come from its smooth distribution structure, which
 chooses local frames. They are declared once, as the local instances
-`TauCeti.SmoothMappingTorus.instFiberBundleSuspensionVerticalSubspace` and
-`TauCeti.SmoothMappingTorus.instVectorBundleSuspensionVerticalSubspace`. These are definitionally
-the structures in the statement of
-`exists_compatible_restrictSymplecticForm_mpullback_snd_fiberForm_contMDiff`. For the topologies
-on sections, the smooth vector bundle structure of `V` is the local instance
-`TauCeti.SmoothMappingTorus.instContMDiffVectorBundleSuspensionVerticalSubspace`.
+{forward}`TauCeti.SmoothMappingTorus.instFiberBundleSuspensionVerticalSubspace` and
+{forward}`TauCeti.SmoothMappingTorus.instVectorBundleSuspensionVerticalSubspace`. These are
+definitionally the structures in the statement of
+{name (full := TauCeti.SmoothMappingTorus.exists_compatible_restrictSymplecticForm_mpullback_snd_fiberForm_contMDiff)}`exists_compatible_restrictSymplecticForm_mpullback_snd_fiberForm_contMDiff`.
+For the topologies on sections, the smooth vector bundle structure of $`V` is the local instance
+{forward}`TauCeti.SmoothMappingTorus.instContMDiffVectorBundleSuspensionVerticalSubspace`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
-  `ℝ × Y_φ`).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+  $`\mathbb{R} \times Y_{\varphi}`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.6 (compatible complex structures on symplectic vector bundles).
 -/
 
@@ -162,13 +179,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-! ### The horizontal frame and coframe -/
 
 variable (φ) in
-/-- The circle field `∂_s` of `X_φ = (ℝ / ℤ) × Y_φ`. -/
+/-- The circle field $`\partial_s` of $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`.
+-/
 private def circleField (q : UnitAddCircle × SmoothMappingTorus φ) :
     TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q :=
   Manifold.prodVectorField (AddCircle.timeVectorField 1) (fun _ ↦ 0) q
 
 variable (φ) in
-/-- The suspension field `T` of the mapping torus factor of `X_φ`. -/
+/-- The suspension field $`T` of the mapping torus factor of $`X_{\varphi}`. -/
 private def suspensionField (q : UnitAddCircle × SmoothMappingTorus φ) :
     TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q :=
   Manifold.prodVectorField (fun _ ↦ 0) (timeVectorField φ) q
@@ -198,13 +216,13 @@ private theorem suspensionField_eq (q : UnitAddCircle × SmoothMappingTorus φ) 
 variable [IsManifold I ∞ M]
 
 variable (φ) in
-/-- The circle covector `ds` of `X_φ`. -/
+/-- The circle covector $`ds` of $`X_{\varphi}`. -/
 private def circleCovector (q : UnitAddCircle × SmoothMappingTorus φ) :
     TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q →L[ℝ] ℝ :=
   SmoothForm.degreeOneEquiv (SmoothForm.mpullback Prod.fst contMDiff_fst (AddCircle.timeForm 1)) q
 
 variable (φ) in
-/-- The time covector `dt` of `X_φ`, pulled back from the mapping torus factor. -/
+/-- The time covector $`dt` of $`X_{\varphi}`, pulled back from the mapping torus factor. -/
 private def timeCovector (q : UnitAddCircle × SmoothMappingTorus φ) :
     TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q →L[ℝ] ℝ :=
   SmoothForm.degreeOneEquiv (SmoothForm.mpullback Prod.snd contMDiff_snd (timeForm φ)) q
@@ -285,8 +303,8 @@ private theorem timeCovector_eq_zero {q : UnitAddCircle × SmoothMappingTorus φ
 /-! ### The vertical projection -/
 
 variable (φ) in
-/-- The projection `ξ ↦ ξ - ds(ξ) ∂_s - dt(ξ) T` of `T X_φ` onto the vertical space along the
-horizontal plane, as an endomorphism of the tangent space. -/
+/-- The projection $`\xi \mapsto \xi - ds(\xi) \partial_s - dt(\xi) T` of $`T X_{\varphi}` onto the
+vertical space along the horizontal plane, as an endomorphism of the tangent space. -/
 private def verticalProj (q : UnitAddCircle × SmoothMappingTorus φ) :
     TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q →L[ℝ] TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q :=
   ContinuousLinearMap.id ℝ _ - (circleCovector φ q).smulRight (circleField φ q) -
@@ -333,7 +351,8 @@ section Endomorphism
 variable (q : UnitAddCircle × SmoothMappingTorus φ)
   (A : suspensionVerticalSubspace φ q →L[ℝ] suspensionVerticalSubspace φ q)
 
-/-- The endomorphism `ξ ↦ A ξ_V + ds(ξ) T - dt(ξ) ∂_s` of `T_q X_φ`. -/
+/-- The endomorphism $`\xi \mapsto A \xi_V + ds(\xi) T - dt(\xi) \partial_s` of $`T_q X_{\varphi}`.
+-/
 private def blockEndomorphism :
     TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q →L[ℝ] TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q :=
   (suspensionVerticalSubspace φ q).subtypeL ∘L A ∘L
@@ -398,32 +417,32 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-! ### The vertical bundle structure -/
 
 variable (φ) in
-/-- The vertical bundle `V` of `X_φ` as a fibre bundle with fibre `ℝ^{dim M}`, through its
-smooth distribution structure (`TauCeti.IsContMDiffDistribution.fiberBundle`). It chooses local
-frames, so it is only a local instance, fixed once for the statements of this file. -/
+/-- The vertical bundle $`V` of $`X_{\varphi}` as a fibre bundle with fibre $`\mathbb{R}^{\dim M}`,
+through its smooth distribution structure ({name}`TauCeti.IsContMDiffDistribution.fiberBundle`). It
+chooses local frames, so it is only a local instance, fixed once for the statements of this file. -/
 local instance instFiberBundleSuspensionVerticalSubspace :
     FiberBundle (Fin (finrank ℝ E) → ℝ)
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦ suspensionVerticalSubspace φ q :=
   (isContMDiffDistribution_suspensionVerticalSubspace φ (m := ∞) (by simp)).fiberBundle
 
 variable (φ) in
-/-- The vertical bundle `V` of `X_φ` is a vector bundle for
-`TauCeti.SmoothMappingTorus.instFiberBundleSuspensionVerticalSubspace`. -/
+/-- The vertical bundle $`V` of $`X_{\varphi}` is a vector bundle for
+{name}`TauCeti.SmoothMappingTorus.instFiberBundleSuspensionVerticalSubspace`. -/
 local instance instVectorBundleSuspensionVerticalSubspace :
     VectorBundle ℝ (Fin (finrank ℝ E) → ℝ)
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦ suspensionVerticalSubspace φ q :=
   (isContMDiffDistribution_suspensionVerticalSubspace φ (m := ∞) (by simp)).vectorBundle
 
 variable (φ) in
-/-- `X_φ` is a `C^(∞ + 1)` manifold, the smoothness that the smooth distribution API asks of the
-base for the `C^∞` vertical bundle `V`. -/
+/-- $`X_{\varphi}` is a $`C^{\infty + 1}` manifold, the smoothness that the smooth distribution API
+asks of the base for the $`C^{\infty}` vertical bundle $`V`. -/
 local instance instIsManifoldTopAddOne :
     IsManifold (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ((∞ : WithTop ℕ∞) + 1)
       (UnitAddCircle × SmoothMappingTorus φ) :=
   .of_le (n := ∞) (by simp)
 
-/-- The vertical projection `T X_φ → V` along the horizontal plane, as a smooth section of the
-bundle of linear maps from the tangent bundle to `V`. -/
+/-- The vertical projection $`T X_{\varphi} \to V` along the horizontal plane, as a smooth section
+of the bundle of linear maps from the tangent bundle to $`V`. -/
 private theorem contMDiff_verticalProj_codRestrict :
     ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod 𝓘(ℝ, (ℝ × (ℝ × E)) →L[ℝ] (Fin (finrank ℝ E) → ℝ))) ∞
@@ -436,8 +455,8 @@ private theorem contMDiff_verticalProj_codRestrict :
   exact (contMDiff_hom_bundle_iff _).2 fun p ↦
     hD.contMDiffAt_totalSpace_mk (hP p) fun p ↦ verticalProj_mem _ _
 
-/-- The inclusion `ι_V : V → T X_φ` of the vertical bundle, as a smooth section of the bundle of
-linear maps from `V` to the tangent bundle. -/
+/-- The inclusion $`\iota_V : V \to T X_{\varphi}` of the vertical bundle, as a smooth section of
+the bundle of linear maps from $`V` to the tangent bundle. -/
 private theorem contMDiff_subtypeL_suspensionVerticalSubspace :
     ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod 𝓘(ℝ, (Fin (finrank ℝ E) → ℝ) →L[ℝ] (ℝ × (ℝ × E)))) ∞
@@ -450,8 +469,8 @@ private theorem contMDiff_subtypeL_suspensionVerticalSubspace :
 
 /-! ### Extending and restricting endomorphisms on total spaces -/
 
-/-- The block endomorphism `A ↦ A_X` of the fibres is a smooth map from the total space of the
-endomorphism bundle of `V` to that of the tangent endomorphism bundle of `X_φ`. -/
+/-- The block endomorphism $`A \mapsto A_X` of the fibres is a smooth map from the total space of
+the endomorphism bundle of $`V` to that of the tangent endomorphism bundle of $`X_{\varphi}`. -/
 private theorem contMDiff_totalSpace_blockEndomorphism :
     ContMDiff ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod
         𝓘(ℝ, (Fin (finrank ℝ E) → ℝ) →L[ℝ] (Fin (finrank ℝ E) → ℝ)))
@@ -477,8 +496,9 @@ private theorem contMDiff_totalSpace_blockEndomorphism :
       (contMDiff_timeCovector.comp (Bundle.contMDiff_proj _) p)
       (contMDiff_circleField.comp (Bundle.contMDiff_proj _) p)
 
-/-- The vertical block `B ↦ π_V ∘ B ∘ ι_V` of the fibres is a smooth map from the total space of
-the tangent endomorphism bundle of `X_φ` to that of the endomorphism bundle of `V`. -/
+/-- The vertical block $`B \mapsto \pi_V \circ B \circ \iota_V` of the fibres is a smooth map from
+the total space of the tangent endomorphism bundle of $`X_{\varphi}` to that of the endomorphism
+bundle of $`V`. -/
 private theorem contMDiff_totalSpace_verticalBlock :
     ContMDiff ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod 𝓘(ℝ, (ℝ × (ℝ × E)) →L[ℝ] (ℝ × (ℝ × E))))
       ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod
@@ -509,16 +529,17 @@ section Sections
 variable {n : ℕ∞}
 
 variable (φ) in
-/-- **The block section of a `C^n` section of `End(V)`.** For a `C^n` section `S` of the
-endomorphism bundle of the vertical bundle `V` of `X_φ`, `n ≤ ∞`, this is the `C^n` section
-`q ↦ S_X q` of the tangent endomorphism bundle of `X_φ` with
+/-- *The block section of a $`C^n` section of $`\operatorname{End}(V)`.* For a $`C^n` section
+{lean}`S` of the endomorphism bundle of the vertical bundle $`V` of $`X_{\varphi}`, $`n \le \infty`,
+this is the $`C^n` section $`q \mapsto S_X q` of the tangent endomorphism bundle of $`X_{\varphi}`
+with
 
-`S_X q (v + a ∂_s + b T) = S q v - b ∂_s + a T`,  `v ∈ V`.
+$`S_X(q)(v + a \partial_s + b T) = S(q)(v) - b \partial_s + a T`,  $`v \in V`.
 
-When `S` is a complex structure on `V`, its block section squares to `-1`
-(`TauCeti.SmoothMappingTorus.blockSection_comp_self`); it is then the endomorphism section of the
-block `C^n` almost complex structure
-(`TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure`) on `X_φ`. -/
+When {lean}`S` is a complex structure on $`V`, its block section squares to $`-1`
+({forward}`TauCeti.SmoothMappingTorus.blockSection_comp_self`); it is then the endomorphism section
+of the block $`C^n` almost complex structure
+({forward}`TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure`) on $`X_{\varphi}`. -/
 def blockSection
     (S : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (Fin (finrank ℝ E) → ℝ) →L[ℝ] (Fin (finrank ℝ E) → ℝ),
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦
@@ -538,11 +559,11 @@ variable (S : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I);
     suspensionVerticalSubspace φ q →L[ℝ] suspensionVerticalSubspace φ q⟯)
   (q : UnitAddCircle × SmoothMappingTorus φ)
 
-/-- The block section at `q` is the block endomorphism of `S q`. -/
+/-- The block section at {lean}`q` is the block endomorphism of {lean}`S q`. -/
 private theorem blockSection_apply : blockSection φ S q = blockEndomorphism q (S q) :=
   ContMDiffSection.map_apply _ _ S q
 
-/-- The block section in the splitting `ξ = v + a ∂_s + b T` of a tangent vector. -/
+/-- The block section in the splitting $`\xi = v + a \partial_s + b T` of a tangent vector. -/
 private theorem blockSection_add_smul_add_smul {v : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q}
     (hv : v ∈ suspensionVerticalSubspace φ q) (a b : ℝ) :
     blockSection φ S q (v + a • circleField φ q + b • suspensionField φ q) =
@@ -559,16 +580,17 @@ private theorem blockSection_horizontal (a b : ℝ) :
   rw [(Submodule.mk_eq_zero _ _).2 rfl, map_zero, Submodule.coe_zero, zero_add, zero_add] at h
   exact h
 
-/-- **The block section acts as `S` on the vertical bundle.** -/
+/-- *The block section acts as {lean}`S` on the vertical bundle.* -/
 @[simp]
 theorem blockSection_apply_of_mem {ξ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q}
     (hξ : ξ ∈ suspensionVerticalSubspace φ q) :
     blockSection φ S q ξ = (S q ⟨ξ, hξ⟩ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q) := by
   simpa using blockSection_add_smul_add_smul S q hξ 0 0
 
-/-- **The block section sends `∂_s` to the suspension vector field `T`.** Both are written in the
-product splitting `T_q X_φ = T_{q.1} (ℝ / ℤ) × T_{q.2} Y_φ`, the simp normal form of tangent
-vectors of `X_φ`. -/
+/-- *The block section sends $`\partial_s` to the suspension vector field $`T`.* Both are written in
+the product splitting
+$`T_q X_{\varphi} = T_{q_1} (\mathbb{R} / \mathbb{Z}) \times T_{q_2} Y_{\varphi}`, the simp normal
+form of tangent vectors of $`X_{\varphi}`. -/
 @[simp]
 theorem blockSection_apply_one_zero :
     blockSection φ S q
@@ -580,9 +602,10 @@ theorem blockSection_apply_one_zero :
   simp only [circleField_eq, suspensionField_eq, Manifold.tangentSpaceProdEquiv_symm_apply] at h
   exact h
 
-/-- **The block section sends the suspension vector field `T` to `-∂_s`.** Both are written in the
-product splitting `T_q X_φ = T_{q.1} (ℝ / ℤ) × T_{q.2} Y_φ`, the simp normal form of tangent
-vectors of `X_φ`. -/
+/-- *The block section sends the suspension vector field $`T` to $`-\partial_s`.* Both are written
+in the product splitting
+$`T_q X_{\varphi} = T_{q_1} (\mathbb{R} / \mathbb{Z}) \times T_{q_2} Y_{\varphi}`, the simp normal
+form of tangent vectors of $`X_{\varphi}`. -/
 @[simp]
 theorem blockSection_apply_zero_timeVectorField :
     blockSection φ S q
@@ -601,8 +624,9 @@ theorem blockSection_apply_mem {ξ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).pro
   rw [blockSection_apply_of_mem S q hξ]
   exact (S q ⟨ξ, hξ⟩).property
 
-/-- **The block section at a point is determined by `S` at that point.** Two `C^n` sections of
-`End(V)` have the same block section at `q` exactly when they agree at `q`. -/
+/-- *The block section at a point is determined by {lean}`S` at that point.* Two $`C^n` sections of
+$`\operatorname{End}(V)` have the same block section at {lean}`q` exactly when they agree at
+{lean}`q`. -/
 @[simp]
 theorem blockSection_apply_inj
     {S' : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (Fin (finrank ℝ E) → ℝ) →L[ℝ] (Fin (finrank ℝ E) → ℝ),
@@ -614,9 +638,10 @@ theorem blockSection_apply_inj
   have hv := ContinuousLinearMap.ext_iff.1 h v
   rwa [blockSection_apply_of_mem S q v.property, blockSection_apply_of_mem S' q v.property] at hv
 
-/-- **The block section is determined by `S`.** A `C^n` section of the tangent endomorphism bundle
-of `X_φ` is the block section of `S` exactly when it sends `∂_s` to the suspension vector field
-`T`, sends `T` to `-∂_s`, and acts as `S` on the vertical bundle. -/
+/-- *The block section is determined by {lean}`S`.* A $`C^n` section of the tangent endomorphism
+bundle of $`X_{\varphi}` is the block section of {lean}`S` exactly when it sends $`\partial_s` to
+the suspension vector field $`T`, sends $`T` to $`-\partial_s`, and acts as {lean}`S` on the
+vertical bundle. -/
 theorem eq_blockSection_iff
     (B : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (ℝ × (ℝ × E)) →L[ℝ] (ℝ × (ℝ × E)),
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦
@@ -651,8 +676,8 @@ theorem eq_blockSection_iff
     obtain ⟨v, hv, a, b, rfl⟩ := exists_mem_suspensionVerticalSubspace_eq_add_smul_add_smul q ξ
     simp only [map_add, map_smul, hs, hT, hs', hT', hV q v hv, blockSection_apply_of_mem S q hv]
 
-/-- **The block section of a complex structure squares to `-1`.** If `S q` is a complex
-structure on the vertical space at `q`, then so is the block section on the tangent space. -/
+/-- *The block section of a complex structure squares to $`-1`.* If {lean}`S q` is a complex
+structure on the vertical space at {lean}`q`, then so is the block section on the tangent space. -/
 theorem blockSection_comp_self (hS : (S q).comp (S q) = -ContinuousLinearMap.id ℝ _) :
     (blockSection φ S q).comp (blockSection φ S q) = -ContinuousLinearMap.id ℝ _ := by
   rw [blockSection_apply]
@@ -661,8 +686,8 @@ theorem blockSection_comp_self (hS : (S q).comp (S q) = -ContinuousLinearMap.id 
 end BlockSection
 
 variable (φ) in
-/-- The vertical block `B ↦ π_V ∘ B ∘ ι_V` of `C^n` sections of the tangent endomorphism bundle,
-a left inverse of `blockSection`. -/
+/-- The vertical block $`B \mapsto \pi_V \circ B \circ \iota_V` of $`C^n` sections of the tangent
+endomorphism bundle, a left inverse of {name}`blockSection`. -/
 private def verticalBlockSection
     (B : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (ℝ × (ℝ × E)) →L[ℝ] (ℝ × (ℝ × E)),
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦
@@ -675,7 +700,7 @@ private def verticalBlockSection
       (suspensionVerticalSubspace φ q).subtypeL)
     (contMDiff_totalSpace_verticalBlock.of_le (WithTop.coe_le_coe.2 le_top)) B
 
-/-- The vertical block of `B` at a vertical vector is the vertical projection of its image. -/
+/-- The vertical block of {lean}`B` at a vertical vector is the vertical projection of its image. -/
 private theorem verticalBlockSection_apply_coe
     (B : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (ℝ × (ℝ × E)) →L[ℝ] (ℝ × (ℝ × E)),
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦
@@ -687,7 +712,7 @@ private theorem verticalBlockSection_apply_coe
   simp only [verticalBlockSection, ContMDiffSection.map_apply, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.coe_codRestrict_apply, Submodule.subtypeL_apply]
 
-/-- The vertical block of the block section of `S` is `S`. -/
+/-- The vertical block of the block section of {lean}`S` is {lean}`S`. -/
 private theorem verticalBlockSection_blockSection
     (S : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (Fin (finrank ℝ E) → ℝ) →L[ℝ] (Fin (finrank ℝ E) → ℝ),
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦
@@ -697,10 +722,10 @@ private theorem verticalBlockSection_blockSection
     simp only [verticalBlockSection, ContMDiffSection.map_apply, blockSection_apply,
       verticalBlock_blockEndomorphism]
 
-/-- **The block sections are the sections of block form.** A `C^n` section `B` of the tangent
-endomorphism bundle of `X_φ` is the block section of a `C^n` section of the endomorphism bundle
-of `V` exactly when it sends `∂_s` to the suspension vector field `T`, sends `T` to `-∂_s` and
-preserves the vertical bundle. -/
+/-- *The block sections are the sections of block form.* A $`C^n` section {lean}`B` of the tangent
+endomorphism bundle of $`X_{\varphi}` is the block section of a $`C^n` section of the endomorphism
+bundle of $`V` exactly when it sends $`\partial_s` to the suspension vector field $`T`, sends $`T`
+to $`-\partial_s` and preserves the vertical bundle. -/
 theorem exists_eq_blockSection_iff
     (B : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (ℝ × (ℝ × E)) →L[ℝ] (ℝ × (ℝ × E)),
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦
@@ -726,11 +751,11 @@ theorem exists_eq_blockSection_iff
     exact (verticalProj_of_mem (hV q ξ hξ)).symm
 
 variable (φ) in
-/-- **The block `C^n` almost complex structure of a `C^n` complex structure on `V`.** For a
-complex structure `J` on the vertical bundle `V` of `X_φ` given by a `C^n` section `S` of its
-endomorphism bundle, `n ≤ ∞`, this is the `C^n` almost complex structure on `X_φ` whose
-endomorphism section is the block section `S_X`: it acts as `J` on `V`, sends `∂_s` to the
-suspension vector field `T` and `T` to `-∂_s`. -/
+/-- *The block $`C^n` almost complex structure of a $`C^n` complex structure on $`V`.* For a complex
+structure {lean}`J` on the vertical bundle $`V` of $`X_{\varphi}` given by a $`C^n` section
+{lean}`S` of its endomorphism bundle, $`n \le \infty`, this is the $`C^n` almost complex structure
+on $`X_{\varphi}` whose endomorphism section is the block section $`S_X`: it acts as {lean}`J` on
+$`V`, sends $`\partial_s` to the suspension vector field $`T` and $`T` to $`-\partial_s`. -/
 def blockContMDiffAlmostComplexStructure
     (J : Bundle.ContinuousComplexStructure (Fin (finrank ℝ E) → ℝ)
       (fun q : UnitAddCircle × SmoothMappingTorus φ ↦ suspensionVerticalSubspace φ q))
@@ -743,7 +768,7 @@ def blockContMDiffAlmostComplexStructure
   toEndomorphism := blockSection φ S
   square_neg q := blockSection_comp_self S q (by rw [hS q]; exact J.comp_self q)
 
-/-- The endomorphism section of the block `C^n` almost complex structure is the block section. -/
+/-- The endomorphism section of the block $`C^n` almost complex structure is the block section. -/
 @[simp]
 theorem blockContMDiffAlmostComplexStructure_toEndomorphism
     (J : Bundle.ContinuousComplexStructure (Fin (finrank ℝ E) → ℝ)
@@ -773,20 +798,23 @@ variable (J : Bundle.ContinuousComplexStructure (Fin (finrank ℝ E) → ℝ)
         (J q)))
 
 variable (φ) in
-/-- **The block almost complex structure of a complex structure on the vertical bundle.** For a
-complex structure `J` on the vertical bundle `V` of `X_φ = (ℝ / ℤ) × Y_φ` which is a smooth
-section of its endomorphism bundle, this is the smooth almost complex structure
-`v + a ∂_s + b T ↦ J v - b ∂_s + a T` on `X_φ`, `v ∈ V`: it acts as `J` on `V`, sends `∂_s` to
-the suspension vector field `T` and `T` to `-∂_s`. It is the block `C^∞` almost complex structure
-`TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure`, as a smooth structure. -/
+/-- *The block almost complex structure of a complex structure on the vertical bundle.* For a
+complex structure {lean}`J` on the vertical bundle $`V` of
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` which is a smooth section of its
+endomorphism bundle, this is the smooth almost complex structure
+$`v + a \partial_s + b T \mapsto J(v) - b \partial_s + a T` on $`X_{\varphi}`, $`v \in V`: it acts
+as {lean}`J` on $`V`, sends $`\partial_s` to the suspension vector field $`T` and $`T` to
+$`-\partial_s`. It is the block $`C^{\infty}` almost complex structure
+{name}`TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure`, as a smooth structure. -/
 def blockAlmostComplexStructure :
     SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       (UnitAddCircle × SmoothMappingTorus φ) :=
   (blockContMDiffAlmostComplexStructure φ (n := ⊤) J ⟨fun q ↦ J q, hJ⟩ fun _ ↦ rfl).toSmooth
 
-/-- **The block almost complex structure is the block section.** For a smooth complex structure
-`J` on the vertical bundle, given by the smooth section `S` of its endomorphism bundle, the
-endomorphism section of the block almost complex structure of `J` is the block section of `S`. -/
+/-- *The block almost complex structure is the block section.* For a smooth complex structure
+{lean}`J` on the vertical bundle, given by the smooth section {lean}`S` of its endomorphism bundle,
+the endomorphism section of the block almost complex structure of {lean}`J` is the block section of
+{lean}`S`. -/
 theorem blockAlmostComplexStructure_toEndomorphism
     {S : Cₛ^∞⟮𝓘(ℝ).prod (𝓘(ℝ).prod I); (Fin (finrank ℝ E) → ℝ) →L[ℝ] (Fin (finrank ℝ E) → ℝ),
       fun q : UnitAddCircle × SmoothMappingTorus φ ↦
@@ -797,20 +825,20 @@ theorem blockAlmostComplexStructure_toEndomorphism
     blockContMDiffAlmostComplexStructure_toEndomorphism]
   exact congrArg (blockSection φ) (ContMDiffSection.ext fun q ↦ (hS q).symm)
 
-/-- The block structure acts as the block section of `J`. -/
+/-- The block structure acts as the block section of {lean}`J`. -/
 private theorem blockAlmostComplexStructure_apply (q : UnitAddCircle × SmoothMappingTorus φ)
     (ξ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q) :
     blockAlmostComplexStructure φ J hJ q ξ = blockSection φ ⟨fun q ↦ J q, hJ⟩ q ξ :=
   congrArg (fun B ↦ B q ξ) (blockAlmostComplexStructure_toEndomorphism J hJ fun _ ↦ rfl)
 
-/-- The endomorphism section of the block structure is the block endomorphism of `J`. -/
+/-- The endomorphism section of the block structure is the block endomorphism of {lean}`J`. -/
 private theorem blockAlmostComplexStructure_toEndomorphism_apply
     (q : UnitAddCircle × SmoothMappingTorus φ) :
     (blockAlmostComplexStructure φ J hJ).toEndomorphism q = blockEndomorphism q (J q) := by
   rw [blockAlmostComplexStructure_toEndomorphism J hJ (S := ⟨fun q ↦ J q, hJ⟩) fun _ ↦ rfl]
   exact blockSection_apply _ q
 
-/-- The block structure in the splitting `ξ = v + a ∂_s + b T` of a tangent vector. -/
+/-- The block structure in the splitting $`\xi = v + a \partial_s + b T` of a tangent vector. -/
 private theorem blockAlmostComplexStructure_add_smul_add_smul
     (q : UnitAddCircle × SmoothMappingTorus φ) {v : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q}
     (hv : v ∈ suspensionVerticalSubspace φ q) (a b : ℝ) :
@@ -819,14 +847,14 @@ private theorem blockAlmostComplexStructure_add_smul_add_smul
         a • suspensionField φ q :=
   (blockAlmostComplexStructure_apply J hJ q _).trans (blockSection_add_smul_add_smul _ q hv a b)
 
-/-- **The block structure acts as `J` on the vertical bundle.** -/
+/-- *The block structure acts as {lean}`J` on the vertical bundle.* -/
 theorem blockAlmostComplexStructure_apply_of_mem (q : UnitAddCircle × SmoothMappingTorus φ)
     {ξ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q} (hξ : ξ ∈ suspensionVerticalSubspace φ q) :
     blockAlmostComplexStructure φ J hJ q ξ =
       (J q ⟨ξ, hξ⟩ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q) :=
   (blockAlmostComplexStructure_apply J hJ q ξ).trans (blockSection_apply_of_mem _ q hξ)
 
-/-- **The block structure sends `∂_s` to the suspension vector field `T`.** -/
+/-- *The block structure sends $`\partial_s` to the suspension vector field $`T`.* -/
 theorem blockAlmostComplexStructure_apply_symm_one_zero
     (q : UnitAddCircle × SmoothMappingTorus φ) :
     blockAlmostComplexStructure φ J hJ q ((Manifold.tangentSpaceProdEquiv q).symm ((1 : ℝ), 0)) =
@@ -842,9 +870,9 @@ theorem blockAlmostComplexStructure_apply_mem (q : UnitAddCircle × SmoothMappin
   rw [blockAlmostComplexStructure_apply]
   exact blockSection_apply_mem _ q hξ
 
-/-- **The block structure is determined by `J`.** A smooth almost complex structure on `X_φ` is
-the block structure of `J` exactly when it sends `∂_s` to the suspension vector field `T` and acts
-as `J` on the vertical bundle. -/
+/-- *The block structure is determined by {lean}`J`.* A smooth almost complex structure on
+$`X_{\varphi}` is the block structure of {lean}`J` exactly when it sends $`\partial_s` to the
+suspension vector field $`T` and acts as {lean}`J` on the vertical bundle. -/
 theorem eq_blockAlmostComplexStructure_iff
     (J' : SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       (UnitAddCircle × SmoothMappingTorus φ)) :
@@ -862,9 +890,10 @@ theorem eq_blockAlmostComplexStructure_iff
   exact ⟨fun ⟨hs, _, hV⟩ ↦ ⟨hs, hV⟩,
     fun ⟨hs, hV⟩ ↦ ⟨hs, fun q ↦ apply_symm_zero_timeVectorField (hs q), hV⟩⟩
 
-/-- **Compatibility of the block structure.** For a nondegenerate `σ`, the block structure of `J`
-is compatible with `Ω = ds ∧ dt + σ_v` exactly when `J` is compatible, on every fibre of the
-vertical bundle, with the restriction of `ω_v`, the fiber form pulled back to `X_φ`. -/
+/-- *Compatibility of the block structure.* For a nondegenerate {lean}`σ`, the block structure of
+{lean}`J` is compatible with $`\Omega = ds \land dt + \sigma_v` exactly when {lean}`J` is
+compatible, on every fibre of the vertical bundle, with the restriction of $`\omega_v`, the fiber
+form pulled back to $`X_{\varphi}`. -/
 theorem compatible_suspensionForm_blockAlmostComplexStructure_iff (hσn : σ.IsNondegenerate) :
     (suspensionForm φ σ hσ).Compatible (blockAlmostComplexStructure φ J hJ) ↔
       ∀ q, (SmoothTwoForm.restrictSymplecticForm
@@ -906,11 +935,12 @@ theorem compatible_suspensionForm_blockAlmostComplexStructure_iff (hσn : σ.IsN
 
 end Block
 
-/-- **Compatible block structures exist.** For a diffeomorphism `φ` of a σ-compact manifold
-preserving a nondegenerate two-form `σ`, the space `X_φ = (ℝ / ℤ) × Y_φ` carries a smooth almost
-complex structure compatible with `Ω = ds ∧ dt + σ_v` which sends `∂_s` to the suspension vector
-field `T` and preserves the vertical bundle: the block structure of a compatible complex structure
-on the vertical bundle. -/
+/-- *Compatible block structures exist.* For a diffeomorphism {lean}`φ` of a σ-compact manifold
+preserving a nondegenerate two-form {lean}`σ`, the space
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` carries a smooth almost complex
+structure compatible with $`\Omega = ds \land dt + \sigma_v` which sends $`\partial_s` to the
+suspension vector field $`T` and preserves the vertical bundle: the block structure of a compatible
+complex structure on the vertical bundle. -/
 theorem exists_compatible_suspensionForm [SigmaCompactSpace M] (hσn : σ.IsNondegenerate) :
     ∃ J : SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
         (UnitAddCircle × SmoothMappingTorus φ),
@@ -938,11 +968,12 @@ variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [Topolog
 variable {J : P → Bundle.ContinuousComplexStructure (Fin (finrank ℝ E) → ℝ)
   (fun q : UnitAddCircle × SmoothMappingTorus φ ↦ suspensionVerticalSubspace φ q)}
 
-/-- **Block structures depend smoothly on the vertical structure.** Let `J p` be complex
-structures on the vertical bundle `V` of `X_φ` depending smoothly on a parameter `p` in a manifold
-`P`, in the sense that `(p, q) ↦ J p q` is a smooth section of the endomorphism bundle of `V` along
-the projection `P × X_φ → X_φ`. Then the block structures of the `J p` form a smooth section
-`(p, q) ↦ (J_X p)_q` of the tangent endomorphism bundle of `X_φ` along the same projection. -/
+/-- *Block structures depend smoothly on the vertical structure.* Let $`J(p)` be complex structures
+on the vertical bundle $`V` of $`X_{\varphi}` depending smoothly on a parameter $`p` in a manifold
+{lean}`P`, in the sense that $`(p, q) \mapsto J p q` is a smooth section of the endomorphism bundle
+of $`V` along the projection $`P \times X_{\varphi} \to X_{\varphi}`. Then the block structures of
+the $`J(p)` form a smooth section $`(p, q) \mapsto (J_X p)_q` of the tangent endomorphism bundle of
+$`X_{\varphi}` along the same projection. -/
 theorem contMDiff_blockAlmostComplexStructure_family
     (hJ : ContMDiff (IP.prod (𝓘(ℝ).prod (𝓘(ℝ).prod I)))
         ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod
@@ -963,11 +994,12 @@ theorem contMDiff_blockAlmostComplexStructure_family
   simp only [blockAlmostComplexStructure_toEndomorphism_apply]
   exact contMDiff_totalSpace_blockEndomorphism.comp hJ
 
-/-- **A family of block structures is smooth exactly when its vertical structures are.** For
-complex structures `J p` on the vertical bundle `V` of `X_φ`, each a smooth section of the
-endomorphism bundle of `V`, the block structures `(p, q) ↦ (J_X p)_q` form a smooth section of the
-tangent endomorphism bundle of `X_φ` along the projection `P × X_φ → X_φ` if and only if
-`(p, q) ↦ J p q` is a smooth section of the endomorphism bundle of `V` along it. -/
+/-- *A family of block structures is smooth exactly when its vertical structures are.* For complex
+structures $`J(p)` on the vertical bundle $`V` of $`X_{\varphi}`, each a smooth section of the
+endomorphism bundle of $`V`, the block structures $`(p, q) \mapsto (J_X p)_q` form a smooth section
+of the tangent endomorphism bundle of $`X_{\varphi}` along the projection
+$`P \times X_{\varphi} \to X_{\varphi}` if and only if $`(p, q) \mapsto J p q` is a smooth section
+of the endomorphism bundle of $`V` along it. -/
 theorem contMDiff_blockAlmostComplexStructure_family_iff
     (hJ : ∀ p, ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod I))
         ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod
@@ -998,14 +1030,14 @@ theorem contMDiff_blockAlmostComplexStructure_family_iff
 
 end Family
 
-/-! ### Continuity in the `C^n` topologies -/
+/-! ### Continuity in the $`C^n` topologies -/
 
 section Topology
 
 variable (φ) in
-/-- The vertical bundle `V` of `X_φ` is a smooth vector bundle for
-`TauCeti.SmoothMappingTorus.instFiberBundleSuspensionVerticalSubspace`, so its smooth sections and
-those of its endomorphism bundle carry the compact derivative topologies. -/
+/-- The vertical bundle $`V` of $`X_{\varphi}` is a smooth vector bundle for
+{name}`TauCeti.SmoothMappingTorus.instFiberBundleSuspensionVerticalSubspace`, so its smooth sections
+and those of its endomorphism bundle carry the compact derivative topologies. -/
 local instance instContMDiffVectorBundleSuspensionVerticalSubspace :
     ContMDiffVectorBundle ∞ (Fin (finrank ℝ E) → ℝ)
       (fun q : UnitAddCircle × SmoothMappingTorus φ ↦ suspensionVerticalSubspace φ q)
@@ -1029,12 +1061,13 @@ variable {n : ℕ∞} {ι κ : Type*}
   (U' : κ → TopologicalSpace.Opens (UnitAddCircle × SmoothMappingTorus φ))
   (hU' : ∀ j, (U' j : Set (UnitAddCircle × SmoothMappingTorus φ)) ⊆ (e' j).baseSet)
 
-/-- **Block sections depend continuously on `S` in every `C^n` topology.** For `n ≤ ∞`, a
-covering frame system of the endomorphism bundle of the vertical bundle `V` of `X_φ` and any frame
-system of the tangent endomorphism bundle, the map `S ↦ S_X` from `C^n` sections of `End(V)` to
-`C^n` sections of `End(T X_φ)` is continuous for the compact derivative topologies: on compact
-subsets of the frame domains `U' j`, the derivatives of order at most `n` of the frame
-coefficients of `S_X` converge uniformly when those of `S` do on the domains `U i`. -/
+/-- *Block sections depend continuously on $`S` in every $`C^n` topology.* For $`n \le \infty`, a
+covering frame system of the endomorphism bundle of the vertical bundle $`V` of $`X_{\varphi}` and
+any frame system of the tangent endomorphism bundle, the map $`S \mapsto S_X` from $`C^n` sections
+of $`\operatorname{End}(V)` to $`C^n` sections of $`\operatorname{End}(T X_{\varphi})` is continuous
+for the compact derivative topologies: on compact subsets of the frame domains $`U'(j)`, the
+derivatives of order at most {lean}`n` of the frame coefficients of $`S_X` converge uniformly when
+those of $`S` do on the domains $`U(i)`. -/
 theorem continuous_blockSection_frameTopology (hcover : ∀ q, ∃ i, q ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := n) e U hU
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := n) e' U' hU'
@@ -1042,11 +1075,11 @@ theorem continuous_blockSection_frameTopology (hcover : ∀ q, ∃ i, q ∈ U i)
   -- At each point `A ↦ A_X` is a fixed fibre map, smooth on total spaces.
   ContMDiffSection.continuous_map_frameTopology _ _ e U hU e' U' hU' hcover
 
-/-- **The block sections form a closed subspace, with the topology of their vertical parts.** For
-`n ≤ ∞` and covering frame systems of the endomorphism bundles of `V` and of `T X_φ`, the map
-`S ↦ S_X` is a closed embedding for the compact derivative topologies of `C^n` sections. So a
-family of block sections converges exactly when its vertical parts do, and a limit of block
-sections is a block section. -/
+/-- *The block sections form a closed subspace, with the topology of their vertical parts.* For
+$`n \le \infty` and covering frame systems of the endomorphism bundles of $`V` and of
+$`T X_{\varphi}`, the map $`S \mapsto S_X` is a closed embedding for the compact derivative
+topologies of $`C^n` sections. So a family of block sections converges exactly when its vertical
+parts do, and a limit of block sections is a block section. -/
 theorem isClosedEmbedding_blockSection_frameTopology (hcover : ∀ q, ∃ i, q ∈ U i)
     (hcover' : ∀ q, ∃ j, q ∈ U' j) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := n) e U hU
@@ -1067,12 +1100,12 @@ variable {Λ : Type*} [TopologicalSpace Λ]
   {J : Λ → Bundle.ContinuousComplexStructure (Fin (finrank ℝ E) → ℝ)
     (fun q : UnitAddCircle × SmoothMappingTorus φ ↦ suspensionVerticalSubspace φ q)}
 
-/-- **Block `C^n` structures converge exactly when their vertical parts do.** For `n ≤ ∞`,
-complex structures `J p` on the vertical bundle `V` of `X_φ` given by `C^n` sections `S p` of its
-endomorphism bundle, and covering frame systems of the endomorphism bundles of `V` and of the
-tangent bundle of `X_φ`, the block `C^n` almost complex structures of the `J p` depend continuously
-on `p` for the `C^n` topology exactly when the sections `S p` do for the compact derivative
-topology. -/
+/-- *Block $`C^n` structures converge exactly when their vertical parts do.* For $`n \le \infty`,
+complex structures $`J(p)` on the vertical bundle $`V` of $`X_{\varphi}` given by $`C^n` sections
+$`S(p)` of its endomorphism bundle, and covering frame systems of the endomorphism bundles of $`V`
+and of the tangent bundle of $`X_{\varphi}`, the block $`C^n` almost complex structures of the
+$`J(p)` depend continuously on $`p` for the $`C^n` topology exactly when the sections $`S(p)` do for
+the compact derivative topology. -/
 theorem continuous_blockContMDiffAlmostComplexStructure_frameTopology_iff
     (hcover : ∀ q, ∃ i, q ∈ U i) (hcover' : ∀ q, ∃ j, q ∈ U' j)
     {S : Λ → Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I);
@@ -1101,14 +1134,14 @@ variable (hJ : ∀ p, ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod I))
     fun q : UnitAddCircle × SmoothMappingTorus φ ↦
       suspensionVerticalSubspace φ q →L[ℝ] suspensionVerticalSubspace φ q⟯}
 
-/-- **Block structures depend continuously on the vertical structure in the `C^∞` topology.**
-Let `J p` be smooth complex structures on the vertical bundle `V` of `X_φ` depending on a
-parameter `p` in a topological space, whose smooth sections `S p` of the endomorphism bundle of
-`V` depend continuously on `p` for the compact derivative topology of a covering frame system.
-Then their block structures `J_X p` depend continuously on `p` for the `C^∞` topology on smooth
-almost complex structures on `X_φ`, in any frame system of the tangent endomorphism bundle: on
-compact subsets of the frame domains `U' j`, all derivatives of the frame coefficients of `J_X p`
-converge uniformly. -/
+/-- *Block structures depend continuously on the vertical structure in the $`C^{\infty}` topology.*
+Let $`J(p)` be smooth complex structures on the vertical bundle $`V` of $`X_{\varphi}` depending on
+a parameter $`p` in a topological space, whose smooth sections $`S(p)` of the endomorphism bundle of
+$`V` depend continuously on $`p` for the compact derivative topology of a covering frame system.
+Then their block structures $`J_X p` depend continuously on $`p` for the $`C^{\infty}` topology on
+smooth almost complex structures on $`X_{\varphi}`, in any frame system of the tangent endomorphism
+bundle: on compact subsets of the frame domains $`U'(j)`, all derivatives of the frame coefficients
+of $`J_X p` converge uniformly. -/
 theorem continuous_blockAlmostComplexStructure_frameTopology
     (hcover : ∀ q, ∃ i, q ∈ U i) (hS : ∀ p q, S p q = J p q) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := ∞) e U hU
@@ -1120,11 +1153,11 @@ theorem continuous_blockAlmostComplexStructure_frameTopology
   rw [funext fun p ↦ blockAlmostComplexStructure_toEndomorphism (J p) (hJ p) (hS p)]
   exact (continuous_blockSection_frameTopology e U hU e' U' hU' hcover).comp hSc
 
-/-- **The vertical structures converge exactly when their block structures do.** For complex
-structures `J p` on the vertical bundle `V` of `X_φ` with smooth sections `S p` of its
-endomorphism bundle, and covering frame systems of the endomorphism bundles of `V` and of the
-tangent bundle of `X_φ`, the block structures `J_X p` depend continuously on `p` for the `C^∞`
-topology exactly when the sections `S p` do for the compact derivative topology. -/
+/-- *The vertical structures converge exactly when their block structures do.* For complex
+structures $`J(p)` on the vertical bundle $`V` of $`X_{\varphi}` with smooth sections $`S(p)` of its
+endomorphism bundle, and covering frame systems of the endomorphism bundles of $`V` and of the
+tangent bundle of $`X_{\varphi}`, the block structures $`J_X p` depend continuously on $`p` for the
+$`C^{\infty}` topology exactly when the sections $`S(p)` do for the compact derivative topology. -/
 theorem continuous_blockAlmostComplexStructure_frameTopology_iff
     (hcover : ∀ q, ∃ i, q ∈ U i) (hcover' : ∀ q, ∃ j, q ∈ U' j) (hS : ∀ p q, S p q = J p q) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := ∞) e U hU
@@ -1155,12 +1188,13 @@ variable {J₀ J₁ : Bundle.ContinuousComplexStructure (Fin (finrank ℝ E) →
     (nondegenerate_restrict_bilinFormAt_mpullback_snd_fiberForm hσn q)).Tames
       (J₁.almostComplexStructureAt q))
 
-/-- **Block structures along a Cayley path form a continuous path in every `C^n` topology.** Let
-`J₀` and `J₁` be complex structures on the vertical bundle `V` of `X_φ`, `J₀` compatible with and
-`J₁` tamed by `ω_v` on every fibre, given by `C^n` sections `S₀` and `S₁` of the endomorphism bundle
-of `V`, `n ≤ ∞`. Then the block `C^n` almost complex structures of the Cayley path `J_t` from `J₀`
-to `J₁`, given by its `C^n` sections `S t`, depend continuously on the time `t` for the `C^n`
-topology on `C^n` almost complex structures on `X_φ`, in any frame system of its tangent
+/-- *Block structures along a Cayley path form a continuous path in every $`C^n` topology.* Let
+{lean}`J₀` and {lean}`J₁` be complex structures on the vertical bundle $`V` of $`X_{\varphi}`,
+{lean}`J₀` compatible with and {lean}`J₁` tamed by $`\omega_v` on every fibre, given by $`C^n`
+sections {lean}`S₀` and {lean}`S₁` of the endomorphism bundle of $`V`, $`n \le \infty`. Then the
+block $`C^n` almost complex structures of the Cayley path $`J_t` from {lean}`J₀` to {lean}`J₁`,
+given by its $`C^n` sections $`S(t)`, depend continuously on the time $`t` for the $`C^n` topology
+on $`C^n` almost complex structures on $`X_{\varphi}`, in any frame system of its tangent
 endomorphism bundle. -/
 theorem continuous_blockContMDiffAlmostComplexStructure_cayleyPath_frameTopology
     {S₀ S₁ : Cₛ^n⟮𝓘(ℝ).prod (𝓘(ℝ).prod I);
@@ -1189,10 +1223,11 @@ theorem continuous_blockContMDiffAlmostComplexStructure_cayleyPath_frameTopology
   exact (continuous_blockSection_frameTopology e₀ U₀ hU₀ e' U' hU' hcover).comp
     (continuous_cayleyPath_frameTopology h₀ h₁ e₀ U₀ hU₀ hcover hS₀ hS₁ hS)
 
-/-- **Block structures along a Cayley path form a continuous path in the `C^∞` topology.** For
-smooth complex structures `J₀`, compatible with `ω_v`, and `J₁`, tamed by `ω_v`, on the vertical
-bundle of `X_φ`, the block structures of the Cayley path `J_t` from `J₀` to `J₁` depend
-continuously on `t` for the `C^∞` topology on smooth almost complex structures on `X_φ`. -/
+/-- *Block structures along a Cayley path form a continuous path in the $`C^{\infty}` topology.* For
+smooth complex structures {lean}`J₀`, compatible with $`\omega_v`, and {lean}`J₁`, tamed by
+$`\omega_v`, on the vertical bundle of $`X_{\varphi}`, the block structures of the Cayley path
+$`J_t` from {lean}`J₀` to {lean}`J₁` depend continuously on $`t` for the $`C^{\infty}` topology on
+smooth almost complex structures on $`X_{\varphi}`. -/
 theorem continuous_blockAlmostComplexStructure_cayleyPath_frameTopology
     (hJ₀ : ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod
@@ -1250,11 +1285,11 @@ variable {J₀ J₁ : Bundle.ContinuousComplexStructure (Fin (finrank ℝ E) →
     (nondegenerate_restrict_bilinFormAt_mpullback_snd_fiberForm hσn q)).Compatible
       (J₀.almostComplexStructureAt q))
 
-/-- **Compatible block structures along a Cayley path.** Let `J₀` and `J₁` be smooth complex
-structures on the vertical bundle of `X_φ`, both compatible with `ω_v` on every fibre. Every
-complex structure `J_t` on the Cayley path from `J₀` to `J₁` is smooth and compatible with `ω_v`,
-so its block structure is an almost complex structure on `X_φ` compatible with
-`Ω = ds ∧ dt + σ_v`. -/
+/-- *Compatible block structures along a Cayley path.* Let {lean}`J₀` and {lean}`J₁` be smooth
+complex structures on the vertical bundle of $`X_{\varphi}`, both compatible with $`\omega_v` on
+every fibre. Every complex structure $`J_t` on the Cayley path from {lean}`J₀` to {lean}`J₁` is
+smooth and compatible with $`\omega_v`, so its block structure is an almost complex structure on
+$`X_{\varphi}` compatible with $`\Omega = ds \land dt + \sigma_v`. -/
 theorem compatible_suspensionForm_blockAlmostComplexStructure_cayleyPath
     (h₁ : ∀ q, (SmoothTwoForm.restrictSymplecticForm
       (SmoothForm.mpullback Prod.snd contMDiff_snd (fiberForm φ σ hσ)) q _
@@ -1271,8 +1306,8 @@ variable (h₁ : ∀ q, (SmoothTwoForm.restrictSymplecticForm
     (nondegenerate_restrict_bilinFormAt_mpullback_snd_fiberForm hσn q)).Tames
       (J₁.almostComplexStructureAt q))
 
-/-- On the incoming collar `t ≤ 0`, the block structures along the Cayley path from `J₀` to a
-tame `J₁` are the block structure of `J₀`. -/
+/-- On the incoming collar $`t \le 0`, the block structures along the Cayley path from {lean}`J₀` to
+a tame {lean}`J₁` are the block structure of {lean}`J₀`. -/
 theorem blockAlmostComplexStructure_cayleyPath_of_nonpos {t : ℝ} (ht : t ≤ 0) :
     blockAlmostComplexStructure φ (cayleyPath h₀ h₁ t)
         (contMDiff_cayleyPath_apply h₀ h₁ hJ₀ hJ₁ t) =
@@ -1280,8 +1315,8 @@ theorem blockAlmostComplexStructure_cayleyPath_of_nonpos {t : ℝ} (ht : t ≤ 0
   congr 1
   exact cayleyPath_of_nonpos h₀ _ ht
 
-/-- On the outgoing collar `1 ≤ t`, the block structures along the Cayley path from `J₀` to a
-tame `J₁` are the block structure of `J₁`. -/
+/-- On the outgoing collar $`1 \le t`, the block structures along the Cayley path from {lean}`J₀` to
+a tame {lean}`J₁` are the block structure of {lean}`J₁`. -/
 theorem blockAlmostComplexStructure_cayleyPath_of_one_le {t : ℝ} (ht : 1 ≤ t) :
     blockAlmostComplexStructure φ (cayleyPath h₀ h₁ t)
         (contMDiff_cayleyPath_apply h₀ h₁ hJ₀ hJ₁ t) =
@@ -1289,14 +1324,15 @@ theorem blockAlmostComplexStructure_cayleyPath_of_one_le {t : ℝ} (ht : 1 ≤ t
   congr 1
   exact cayleyPath_of_one_le h₀ _ ht
 
-/-- **The block structures along a Cayley path are jointly smooth.** For smooth complex
-structures `J₀` compatible with `ω_v` and `J₁` tamed by `ω_v` on the vertical bundle of `X_φ`, the
-block structures of the Cayley path `J_t` from `J₀` to `J₁` form a smooth section
-`(t, q) ↦ (J_X t)_q` of the tangent endomorphism bundle of `X_φ` along the projection
-`ℝ × X_φ → X_φ`. With `blockAlmostComplexStructure_cayleyPath_of_nonpos` and
-`blockAlmostComplexStructure_cayleyPath_of_one_le`, this is a smooth homotopy of almost complex
-structures from the block structure of `J₀` to that of `J₁`, constant for `t ≤ 0` and for
-`t ≥ 1`. -/
+/-- *The block structures along a Cayley path are jointly smooth.* For smooth complex structures
+{lean}`J₀` compatible with $`\omega_v` and {lean}`J₁` tamed by $`\omega_v` on the vertical bundle of
+$`X_{\varphi}`, the block structures of the Cayley path $`J_t` from {lean}`J₀` to {lean}`J₁` form a
+smooth section $`(t, q) \mapsto (J_X t)_q` of the tangent endomorphism bundle of $`X_{\varphi}`
+along the projection $`\mathbb{R} \times X_{\varphi} \to X_{\varphi}`. With
+{name}`blockAlmostComplexStructure_cayleyPath_of_nonpos` and
+{name}`blockAlmostComplexStructure_cayleyPath_of_one_le`, this is a smooth homotopy of almost
+complex structures from the block structure of {lean}`J₀` to that of {lean}`J₁`, constant for
+$`t \le 0` and for $`t \ge 1`. -/
 theorem contMDiff_blockAlmostComplexStructure_cayleyPath :
     ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod (𝓘(ℝ).prod I)))
       ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod 𝓘(ℝ, (ℝ × (ℝ × E)) →L[ℝ] (ℝ × (ℝ × E)))) ∞

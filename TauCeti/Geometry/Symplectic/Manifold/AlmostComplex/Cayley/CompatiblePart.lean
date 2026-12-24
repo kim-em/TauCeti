@@ -11,59 +11,66 @@ import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Polar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compatible part of a tangent endomorphism
 
-Let `σ` be a nondegenerate smooth two-form and `J₀` a smooth almost complex structure compatible
-with `σ`. In the Cayley chart at `J₀`, a structure is compatible with `σ` exactly where its Cayley
-coordinate lies in the compatible Cayley ball
-(`TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_iff`): the endomorphisms in the
-Cayley ball that anticommute with `J₀` and are self-adjoint for the metric `σ(·, J₀ ·)`. This file
-projects an arbitrary endomorphism `C` of a tangent space onto these compatible directions.
+Let $`\sigma` be a nondegenerate smooth two-form and $`J_0` a smooth almost complex structure
+compatible with $`\sigma`. In the Cayley chart at $`J_0`, a structure is compatible with $`\sigma`
+exactly where its Cayley coordinate lies in the compatible Cayley ball
+({name}`TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_iff`): the endomorphisms in
+the Cayley ball that anticommute with $`J_0` and are self-adjoint for the metric
+$`\sigma(\cdot, J_0 \cdot)`. This file projects an arbitrary endomorphism $`C` of a tangent space
+onto these compatible directions.
 
-With `S` the `σ`-skew part `TauCeti.SmoothTwoForm.skewPartAt` of `C`, the compatible part
-`TauCeti.SmoothTwoForm.compatiblePart` is the average `(S + J₀ S J₀) / 2`
-(`TauCeti.SmoothTwoForm.compatiblePart_def`). For `σ` invariant under `J₀` (in particular for `J₀`
-compatible with `σ`), averaging a `σ`-skew endomorphism with its conjugate by `J₀` lands in the
-compatible tangent space `TauCeti.SymplecticForm.compatibleTangentSpace` of the fibre
-(`TauCeti.SymplecticForm.Invariant.add_mul_mul_mem_compatibleTangentSpace_of_skew`), so the
+With $`S` the $`\sigma`-skew part {name}`TauCeti.SmoothTwoForm.skewPartAt` of $`C`, the compatible
+part {forward}`TauCeti.SmoothTwoForm.compatiblePart` is the average $`(S + J_0 S J_0) / 2`
+({forward}`TauCeti.SmoothTwoForm.compatiblePart_def`). For $`\sigma` invariant under $`J_0` (in
+particular for $`J_0` compatible with $`\sigma`), averaging a $`\sigma`-skew endomorphism with its
+conjugate by $`J_0` lands in the compatible tangent space
+{name}`TauCeti.SymplecticForm.compatibleTangentSpace` of the fibre
+({name}`TauCeti.SymplecticForm.Invariant.add_mul_mul_mem_compatibleTangentSpace_of_skew`), so the
 compatible part lies there
-(`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mem_compatibleTangentSpace`). Hence it
-anticommutes with `J₀` (`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mul_eq_neg_mul`), is
-self-adjoint for
-`σ(·, J₀ ·)` (`TauCeti.SmoothTwoForm.IsNondegenerate.flat_compatiblePart_apply_apply_eq`), and
-fixes every endomorphism with both properties
-(`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_of_mul_eq_neg_mul`). It acts on the fibres
-of `End(TM)` by a smooth map of the total space
-(`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_compatiblePart`).
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mem_compatibleTangentSpace`). Hence
+it anticommutes with $`J_0`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mul_eq_neg_mul`), is self-adjoint
+for $`\sigma(\cdot, J_0 \cdot)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.flat_compatiblePart_apply_apply_eq`), and fixes
+every endomorphism with both properties
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_of_mul_eq_neg_mul`). It acts on the
+fibres of $`\operatorname{End}(TM)` by a smooth map of the total space
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_compatiblePart`).
 
-So the compatible part fixes the Cayley coordinate of every structure compatible with `σ`
-(`TauCeti.ContMDiffAlmostComplexStructure.compatiblePart_cayleyCoord`), and the Cayley
-parametrization of a compatible part is compatible with `σ` wherever it is tamed by `σ`
-(`TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_compatiblePart`).
+So the compatible part fixes the Cayley coordinate of every structure compatible with $`\sigma`
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.compatiblePart_cayleyCoord`), and the Cayley
+parametrization of a compatible part is compatible with $`\sigma` wherever it is tamed by $`\sigma`
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_compatiblePart`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.compatiblePart`: the projection of an endomorphism of a tangent space onto
-  the endomorphisms that anticommute with `J₀` and are self-adjoint for `σ(·, J₀ ·)`.
+* {forward}`TauCeti.SmoothTwoForm.compatiblePart`: the projection of an endomorphism of a tangent
+  space onto the endomorphisms that anticommute with $`J_0` and are self-adjoint for
+  $`\sigma(\cdot, J_0 \cdot)`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mem_compatibleTangentSpace`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mul_eq_neg_mul`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.flat_compatiblePart_apply_apply_eq`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_of_mul_eq_neg_mul`: the compatible part is
-  a projection onto the compatible directions.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_compatiblePart`: it is smooth on the total
-  space of `End(TM)`.
-* `TauCeti.ContMDiffAlmostComplexStructure.compatiblePart_cayleyCoord`,
-  `TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_compatiblePart`: the compatible
-  part in the Cayley chart.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mem_compatibleTangentSpace`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mul_eq_neg_mul`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.flat_compatiblePart_apply_apply_eq`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_of_mul_eq_neg_mul`: the compatible
+  part is a projection onto the compatible directions.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_compatiblePart`: it is smooth on the
+  total space of $`\operatorname{End}(TM)`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.compatiblePart_cayleyCoord`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_compatiblePart`: the
+  compatible part in the Cayley chart.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Proposition 2.5.13 (the Cayley chart on tame and compatible complex
   structures).
 -/
@@ -84,23 +91,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {σ : SmoothTwoForm I M}
 
-/-- The **compatible part** of an endomorphism `C` of `T_x M` relative to a two-form `σ` and an
-almost complex structure `J₀`: the average `(S + J₀ S J₀) / 2` of the `σ`-skew part
-`S = TauCeti.SmoothTwoForm.skewPartAt σ x C` with its conjugate by `J₀`. When `σ` is
-nondegenerate and `J₀` is compatible with it, `C ↦ σ.compatiblePart J₀ x C` is a projection onto
-the endomorphisms that anticommute with `J₀` and are self-adjoint for the metric `σ(·, J₀ ·)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mem_compatibleTangentSpace`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_of_mul_eq_neg_mul`). Those of them in the
-Cayley ball form the compatible Cayley ball, the Cayley coordinates of the structures compatible
-with `σ`. -/
+/-- The *compatible part* of an endomorphism {lean}`C` of $`T_x M` relative to a two-form {lean}`σ`
+and an almost complex structure {lean}`J₀`: the average $`(S + J_0 S J_0) / 2` of the {lean}`σ`-skew
+part $`S`, namely {lean}`TauCeti.SmoothTwoForm.skewPartAt σ x C` with its conjugate by {lean}`J₀`.
+When {lean}`σ` is nondegenerate and {lean}`J₀` is compatible with it,
+{lean}`fun C ↦ σ.compatiblePart J₀ x C` is a projection onto the endomorphisms that anticommute with
+{lean}`J₀` and are self-adjoint for the metric $`\sigma(\cdot, J_0 \cdot)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_mem_compatibleTangentSpace`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatiblePart_of_mul_eq_neg_mul`). Those of them in
+the Cayley ball form the compatible Cayley ball, the Cayley coordinates of the structures compatible
+with {lean}`σ`. -/
 def compatiblePart (σ : SmoothTwoForm I M) (J₀ : SmoothAlmostComplexStructure I M) (x : M)
     (C : TangentSpace I x →L[ℝ] TangentSpace I x) : TangentSpace I x →L[ℝ] TangentSpace I x :=
   (2⁻¹ : ℝ) • (σ.skewPartAt x C +
     (J₀.toEndomorphism x).comp ((σ.skewPartAt x C).comp (J₀.toEndomorphism x)))
 
 omit [FiniteDimensional ℝ E] in
-/-- The defining formula of the compatible part: the average `(S + J₀ S J₀) / 2` of the `σ`-skew
-part `S` of `C` with its conjugate by `J₀`. -/
+/-- The defining formula of the compatible part: the average $`(S + J_0 S J_0) / 2` of the
+{lean}`σ`-skew part $`S` of {lean}`C` with its conjugate by {lean}`J₀`. -/
 theorem compatiblePart_def (σ : SmoothTwoForm I M) (J₀ : SmoothAlmostComplexStructure I M)
     (x : M) (C : TangentSpace I x →L[ℝ] TangentSpace I x) :
     σ.compatiblePart J₀ x C = (2⁻¹ : ℝ) • (σ.skewPartAt x C +
@@ -137,8 +145,9 @@ section Compatible
 
 variable (hσ : σ.IsNondegenerate) {J₀ : SmoothAlmostComplexStructure I M} {x : M}
 
-/-- **The compatible part lies in the compatible tangent space** of `J₀` for the symplectic form
-`σ_x`, for `σ_x` invariant under `J₀`: it anticommutes with `J₀` and is skew-adjoint for `σ`. -/
+/-- *The compatible part lies in the compatible tangent space* of {lean}`J₀` for the symplectic form
+$`\sigma_x`, for $`\sigma_x` invariant under {lean}`J₀`: it anticommutes with {lean}`J₀` and is
+skew-adjoint for {lean}`σ`. -/
 theorem IsNondegenerate.compatiblePart_mem_compatibleTangentSpace
     (h₀ : (hσ.symplecticFormAt x).Invariant (J₀.almostComplexStructureAt x))
     (C : TangentSpace I x →L[ℝ] TangentSpace I x) :
@@ -150,8 +159,9 @@ theorem IsNondegenerate.compatiblePart_mem_compatibleTangentSpace
   exact Submodule.smul_mem _ (2⁻¹ : ℝ) h
 
 include hσ in
-/-- **The compatible part fixes the compatible directions**: an endomorphism that anticommutes
-with `J₀` and is self-adjoint for the metric `σ(·, J₀ ·)` is its own compatible part. -/
+/-- *The compatible part fixes the compatible directions*: an endomorphism that anticommutes with
+{lean}`J₀` and is self-adjoint for the metric $`\sigma(\cdot, J_0 \cdot)` is its own compatible
+part. -/
 theorem IsNondegenerate.compatiblePart_of_mul_eq_neg_mul
     {C : TangentSpace I x →L[ℝ] TangentSpace I x}
     (hC : C * J₀.toEndomorphism x = -(J₀.toEndomorphism x * C))
@@ -171,7 +181,8 @@ theorem IsNondegenerate.compatiblePart_of_mul_eq_neg_mul
     map_neg, SmoothAlmostComplexStructure.apply_apply, neg_neg]
   module
 
-/-- **The compatible part anticommutes with `J₀`**, for `σ_x` invariant under `J₀`. -/
+/-- *The compatible part anticommutes with {lean}`J₀`*, for $`\sigma_x` invariant under {lean}`J₀`.
+-/
 theorem IsNondegenerate.compatiblePart_mul_eq_neg_mul
     (h₀ : (hσ.symplecticFormAt x).Invariant (J₀.almostComplexStructureAt x))
     (C : TangentSpace I x →L[ℝ] TangentSpace I x) :
@@ -183,8 +194,8 @@ theorem IsNondegenerate.compatiblePart_mul_eq_neg_mul
     (SymplecticForm.mem_compatibleTangentSpace.1
       (hσ.compatiblePart_mem_compatibleTangentSpace h₀ C)).1 v
 
-/-- **The compatible part is self-adjoint for the form `σ(·, J₀ ·)`**, for `σ_x` invariant under
-`J₀`. -/
+/-- *The compatible part is self-adjoint for the form $`\sigma(\cdot, J_0 \cdot)`*, for $`\sigma_x`
+invariant under {lean}`J₀`. -/
 theorem IsNondegenerate.flat_compatiblePart_apply_apply_eq
     (h₀ : (hσ.symplecticFormAt x).Invariant (J₀.almostComplexStructureAt x))
     (C : TangentSpace I x →L[ℝ] TangentSpace I x) (v w : TangentSpace I x) :
@@ -198,7 +209,7 @@ theorem IsNondegenerate.flat_compatiblePart_apply_apply_eq
   rw [hJ, map_neg] at h
   linarith
 
-/-- The compatible part is idempotent, for `σ_x` invariant under `J₀`. -/
+/-- The compatible part is idempotent, for $`\sigma_x` invariant under {lean}`J₀`. -/
 @[simp]
 theorem IsNondegenerate.compatiblePart_compatiblePart
     (h₀ : (hσ.symplecticFormAt x).Invariant (J₀.almostComplexStructureAt x))
@@ -209,9 +220,9 @@ theorem IsNondegenerate.compatiblePart_compatiblePart
 
 end Compatible
 
-/-- **The compatible part is smooth on the endomorphism bundle**: for a nondegenerate `σ` and a
-smooth `J₀`, the fibre maps `C ↦ σ.compatiblePart J₀ x C` form a smooth map of the total space of
-`End(TM)` over the identity. -/
+/-- *The compatible part is smooth on the endomorphism bundle*: for a nondegenerate {lean}`σ` and a
+smooth {lean}`J₀`, the fibre maps $`C \mapsto \operatorname{compatiblePart}(\sigma, J_0, x, C)` form
+a smooth map of the total space of $`\operatorname{End}(TM)` over the identity. -/
 theorem IsNondegenerate.contMDiff_compatiblePart (hσ : σ.IsNondegenerate)
     (J₀ : SmoothAlmostComplexStructure I M) :
     ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] E)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -248,8 +259,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {n : ℕ∞} {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
 
-/-- The compatible part relative to a smooth structure `J₀` compatible with `σ` fixes the Cayley
-coordinate relative to `J₀` of a structure compatible with `σ`. -/
+/-- The compatible part relative to a smooth structure {lean}`J₀` compatible with {lean}`σ` fixes
+the Cayley coordinate relative to {lean}`J₀` of a structure compatible with {lean}`σ`. -/
 theorem compatiblePart_cayleyCoord {J₀ : SmoothAlmostComplexStructure I M} (h₀ : σ.Compatible J₀)
     {J : ContMDiffAlmostComplexStructure I n M}
     (hJJ : ∀ x, IsUnit ((J₀.toContMDiff n).toEndomorphism x + J.toEndomorphism x)) {x : M}
@@ -269,9 +280,9 @@ theorem compatiblePart_cayleyCoord {J₀ : SmoothAlmostComplexStructure I M} (h�
       almostComplexStructureAt_apply, SmoothAlmostComplexStructure.toContMDiff_apply,
       ContinuousLinearMap.coe_coe] using (SymplecticForm.mem_compatibleCayleyBall.1 hηc).2 v w
 
-/-- The Cayley parametrization, relative to a smooth structure `J₀` compatible with `σ`, of a
-section whose value at `x` is a compatible part is compatible with `σ` at `x` as soon as it is
-tamed by `σ` there. -/
+/-- The Cayley parametrization, relative to a smooth structure {lean}`J₀` compatible with {lean}`σ`,
+of a section whose value at {lean}`x` is a compatible part is compatible with {lean}`σ` at {lean}`x`
+as soon as it is tamed by {lean}`σ` there. -/
 theorem compatible_cayleyParam_compatiblePart {J₀ : SmoothAlmostComplexStructure I M}
     (h₀ : σ.Compatible J₀)
     {t : ContMDiffSection I (E →L[ℝ] E) n fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x}

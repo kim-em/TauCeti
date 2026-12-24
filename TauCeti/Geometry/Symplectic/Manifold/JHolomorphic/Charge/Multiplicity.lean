@@ -9,85 +9,94 @@ public import TauCeti.Geometry.Symplectic.Manifold.ZeroCharge
 import TauCeti.Analysis.Complex.UnitDisc.ProperExtension
 import TauCeti.Geometry.Symplectic.JHolomorphic.Disc.TubeChart
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicity of a positive cohomology assignment along a curve
 
-Let `A` be a positive cohomology assignment (`TauCeti.PositiveCohomologyAssignment`) to a set `Z`
-in an almost complex manifold `(Y, J)`. In Taubes's reconstruction of a pseudoholomorphic curve
-from the large-parameter limits of Seiberg–Witten solutions, `Z` is the support of the limiting
-curve and the integers of `A` are its intersection numbers with discs, counted with the
-multiplicities of the components. This file shows that where `Z` is a smooth sheet, read in a
-product chart as the zero set of a normal coordinate, `A` is an integer multiple of the
+Let $`A` be a positive cohomology assignment ({name}`TauCeti.PositiveCohomologyAssignment`) to a set
+$`Z` in an almost complex manifold $`(Y, J)`. In Taubes's reconstruction of a pseudoholomorphic
+curve from the large-parameter limits of Seiberg–Witten solutions, $`Z` is the support of the
+limiting curve and the integers of $`A` are its intersection numbers with discs, counted with the
+multiplicities of the components. This file shows that where $`Z` is a smooth sheet, read in a
+product chart as the zero set of a normal coordinate, $`A` is an integer multiple of the
 intersection number with that sheet: the multiplicity is a single integer, the integer of one
 transverse disc, and it is positive when that disc is pseudoholomorphic.
 
-**The abstract statement.** Suppose that `Z` is the zero set of a continuous function
-`ν : Y → ℂ` with values in the unit disc, the normal coordinate, and that a disc `ℓ : 𝔻 → Y` is a
-section of `ν`, `ν ∘ ℓ = id`, so that `ℓ` meets `Z` once, at `ℓ 0`. Suppose moreover that `Y`
-deforms onto `ℓ` through maps preserving `ν`: a homotopy from the identity of `Y` to
-`y ↦ ℓ (ν y)` along which `ν` is constant. Then every disc `σ` with compact `σ⁻¹(Z)` has integer
+*The abstract statement.* Suppose that $`Z` is the zero set of a continuous function
+$`\nu : Y \to \mathbb{C}` with values in the unit disc, the normal coordinate, and that a disc
+$`\mathcal{l} : \mathbb{D} \to Y` is a section of $`\nu`, $`\nu \circ \mathcal{l} = id`, so that
+$`\mathcal{l}` meets $`Z` once, at $`\mathcal{l} 0`. Suppose moreover that $`Y` deforms onto
+$`\mathcal{l}` through maps preserving $`\nu`: a homotopy from the identity of $`Y` to
+$`y \mapsto \mathcal{l}(\nu(y))` along which $`\nu` is constant. Then every disc $`\sigma` with
+compact $`\sigma^{-1}(Z)` has integer
 
-`A(σ) = n(σ) · A(ℓ)`,
+$`A(\sigma) = n(\sigma) \cdot A(\mathcal{l})`,
 
-where `n(σ)` is the zero charge of `σ` for `ν` (`ContinuousMap.zeroCharge`), the number of zeros of
-`ν ∘ σ` counted with their topological multiplicities
-(`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`). The homotopy carries `σ` to the
-disc `ℓ ∘ ν ∘ σ` without moving `σ⁻¹(Z)`. A reparametrization `θ : 𝔻 → 𝔻` with compact zero set
-agrees near its zeros with a proper one
-(`TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`), and additivity over one round
-subdisc together with the degree law then gives `A(ℓ ∘ θ) = n(ℓ ∘ θ) · A(ℓ)`
-(`TauCeti.PositiveCohomologyAssignment.charge_comp_eq_zeroCharge_mul`). Consequently two
-assignments to `Z` agree as soon as they agree on `ℓ`
-(`TauCeti.PositiveCohomologyAssignment.eq_of_charge_eq`), and an assignment is `m` times another
-when its integer of `ℓ` is `m` times the other's
-(`TauCeti.PositiveCohomologyAssignment.eq_smul_of_charge_eq_mul`): near the sheet, the weighted
-support is determined by a single integer.
+where $`n(\sigma)` is the zero charge of $`\sigma` for $`\nu` ({name}`ContinuousMap.zeroCharge`),
+the number of zeros of $`\nu \circ \sigma` counted with their topological multiplicities
+({forward}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`). The homotopy carries
+$`\sigma` to the disc $`\mathcal{l} \circ \nu \circ \sigma` without moving $`\sigma^{-1}(Z)`. A
+reparametrization $`\theta : \mathbb{D} \to \mathbb{D}` with compact zero set agrees near its zeros
+with a proper one ({name}`TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`), and
+additivity over one round subdisc together with the degree law then gives
+$`A(\mathcal{l} \circ \theta) = n(\mathcal{l} \circ \theta) \cdot A(\mathcal{l})`
+({forward}`TauCeti.PositiveCohomologyAssignment.charge_comp_eq_zeroCharge_mul`). Consequently two
+assignments to $`Z` agree as soon as they agree on $`\mathcal{l}`
+({forward}`TauCeti.PositiveCohomologyAssignment.eq_of_charge_eq`), and an assignment is $`m` times
+another when its integer of $`\mathcal{l}` is $`m` times the other's
+({forward}`TauCeti.PositiveCohomologyAssignment.eq_smul_of_charge_eq_mul`): near the sheet, the
+weighted support is determined by a single integer.
 
-**Product charts.** In an almost complex manifold `(Y, J)`, let `e : P × ℂ → Y` be a chart
-with source a product `B(p₀, δ) × B(0, ε)` of balls, a tube about the core
-`e(B(p₀, δ) × {0})`, and let `Z` meet the target of `e` exactly in the core. Straightening the
-base coordinate to `p₀` deforms the target onto the vertical disc `ℓ(w) = e(p₀, ε w)`, keeping the
-normal coordinate `(e⁻¹ x).2`. So a disc `σ` in the target of `e` has integer the zero charge of
-its normal coordinate times the integer of `ℓ`
-(`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul_of_source_eq_prod`). When the
-vertical disc is `J`-holomorphic, it is a nonconstant `J`-holomorphic disc meeting `Z`, so its
-integer is positive (`TauCeti.PositiveCohomologyAssignment.charge_pos_of_source_eq_prod`, for
-charts into a real normed space `F`, where the derivatives are taken).
+*Product charts.* In an almost complex manifold $`(Y, J)`, let $`e : P \times \mathbb{C} \to Y` be a
+chart with source a product $`B(p_0, \delta) \times B(0, \varepsilon)` of balls, a tube about the
+core $`e(B(p_0, \delta) \times \{0\})`, and let $`Z` meet the target of $`e` exactly in the core.
+Straightening the base coordinate to $`p_0` deforms the target onto the vertical disc
+$`\mathcal{l}(w) = e(p_0, \varepsilon w)`, keeping the normal coordinate
+$`\operatorname{pr}_2(e^{-1}(x))`. So a disc $`\sigma` in the target of $`e` has integer the zero
+charge of its normal coordinate times the integer of $`\mathcal{l}`
+({forward}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul_of_source_eq_prod`). When
+the vertical disc is $`J`-holomorphic, it is a nonconstant $`J`-holomorphic disc meeting $`Z`, so
+its integer is positive
+({forward}`TauCeti.PositiveCohomologyAssignment.charge_pos_of_source_eq_prod`, for charts into a
+real normed space $`F`, where the derivatives are taken).
 
-**Images of linear maps along which `J` is standard.** The charts of tubes foliated by
+*Images of linear maps along which $`J` is standard.* The charts of tubes foliated by
 pseudoholomorphic normal discs
-(`TauCeti.exists_pos_exists_openPartialHomeomorph_pullbackEnd_apply_zero_mk_eq`), about the image
-of a real-linear map `ι` along which `J` is multiplication by `i`, are such product charts. So an
-assignment to a set meeting such a tube exactly in its core counts intersections with the core
-with a positive multiplicity
-(`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_and_charge_eq_zeroCharge_mul`).
-The hypotheses constrain `J` only at the points of the image of `ι`; they do not ask the range of
-`ι` to be a complex subspace. When it is, the image is a flat `J`-holomorphic curve, and an
-embedded pseudoholomorphic curve is of this form in coordinates that make it linear with `J`
+({name}`TauCeti.exists_pos_exists_openPartialHomeomorph_pullbackEnd_apply_zero_mk_eq`), about the
+image of a real-linear map $`\iota` along which $`J` is multiplication by $`i`, are such product
+charts. So an assignment to a set meeting such a tube exactly in its core counts intersections with
+the core with a positive multiplicity
+({forward}`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_and_charge_eq_zeroCharge_mul`).
+The hypotheses constrain $`J` only at the points of the image of $`\iota`; they do not ask the range
+of $`\iota` to be a complex subspace. When it is, the image is a flat $`J`-holomorphic curve, and an
+embedded pseudoholomorphic curve is of this form in coordinates that make it linear with $`J`
 standard along it.
 
 ## Main results
 
-* `TauCeti.PositiveCohomologyAssignment.charge_comp_eq_zeroCharge_mul`: the integer of `ℓ ∘ θ` is
-  its zero charge for `ν` times the integer of `ℓ`.
-* `TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`: under a deformation onto `ℓ`
-  preserving the normal coordinate, every integer is the zero charge times the integer of `ℓ`.
-* `TauCeti.PositiveCohomologyAssignment.eq_of_charge_eq`,
-  `TauCeti.PositiveCohomologyAssignment.eq_smul_of_charge_eq_mul`: assignments to `Z` are
-  determined by their integer of `ℓ`.
-* `TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul_of_source_eq_prod`: the same for
-  the discs in a product chart whose core is the trace of `Z`.
-* `TauCeti.PositiveCohomologyAssignment.charge_pos_of_source_eq_prod`: when the vertical disc of
-  the chart is `J`-holomorphic, its integer is positive.
-* `TauCeti.PositiveCohomologyAssignment.exists_charge_pos_and_charge_eq_zeroCharge_mul`:
-  a tube about the image of a real-linear map `ι`, along which `J` is standard, on which every
+* {forward}`TauCeti.PositiveCohomologyAssignment.charge_comp_eq_zeroCharge_mul`: the integer of
+  $`\mathcal{l} \circ \theta` is its zero charge for $`\nu` times the integer of $`\mathcal{l}`.
+* {forward}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`: under a deformation onto
+  $`\mathcal{l}` preserving the normal coordinate, every integer is the zero charge times the
+  integer of $`\mathcal{l}`.
+* {forward}`TauCeti.PositiveCohomologyAssignment.eq_of_charge_eq`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.eq_smul_of_charge_eq_mul`: assignments to $`Z` are
+  determined by their integer of $`\mathcal{l}`.
+* {forward}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul_of_source_eq_prod`: the
+  same for the discs in a product chart whose core is the trace of $`Z`.
+* {forward}`TauCeti.PositiveCohomologyAssignment.charge_pos_of_source_eq_prod`: when the vertical
+  disc of the chart is $`J`-holomorphic, its integer is positive.
+* {forward}`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_and_charge_eq_zeroCharge_mul`:
+  a tube about the image of a real-linear map $`\iota`, along which $`J` is standard, on which every
   assignment supported on the core is a positive multiple of the intersection number with the
   core.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
 -/
 
@@ -110,16 +119,17 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {J : SmoothAlmostComplexStructure I Y} {Z : Set Y} (A : PositiveCohomologyAssignment J Z)
   {ν : C(Y, ℂ)} {ℓ : C(𝔻, Y)}
 
-/-- The orientation of `𝔻` used for the degree law: the complex orientation of `ℂ`, restricted. -/
+/-- The orientation of $`\mathbb{D}` used for the degree law: the complex orientation of
+$`\mathbb{C}`, restricted. -/
 private abbrev discOrientation : HomologicalOrientation 𝔻 ℂ 2 :=
   (complexHomologicalOrientation ℂ).comap Complex.UnitDisc.isOpenEmbedding_coe
 
-/-- A reparametrization `θ` of a section `ℓ` of `ν` with compact zero set can be replaced by a
-proper one without changing the integer of `ℓ ∘ θ` or its zero charge for `ν`: a proper `θ'`
-agreeing with `θ` on a round disc containing its zeros (by
-`TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`) has the same restriction to that
-round disc, both integers are those of the restriction, and the zero charges agree by
-`ContinuousMap.zeroCharge_congr`. -/
+/-- A reparametrization {lean}`θ` of a section {lean}`ℓ` of {lean}`ν` with compact zero set can be
+replaced by a proper one without changing the integer of $`\mathcal{l} \circ \theta` or its zero
+charge for {lean}`ν`: a proper $`\theta'` agreeing with {lean}`θ` on a round disc containing its
+zeros (by {name}`TauCeti.Complex.UnitDisc.exists_isProperMap_eqOn_preimage_eq`) has the same
+restriction to that round disc, both integers are those of the restriction, and the zero charges
+agree by {name}`ContinuousMap.zeroCharge_congr`. -/
 private theorem exists_isProperMap_charge_comp_eq
     (B : PositiveCohomologyAssignment J (ν ⁻¹' {0})) (hℓ : ∀ w : 𝔻, ν (ℓ w) = w) (θ : C(𝔻, 𝔻))
     (h : IsCompact ((ℓ.comp θ) ⁻¹' (ν ⁻¹' {0}))) :
@@ -152,10 +162,11 @@ private theorem exists_isProperMap_charge_comp_eq
       (fun z hz ↦ mem_ball_zero_iff.1 (hcov (hpre θ) z hz))
       fun z hz ↦ mem_ball_zero_iff.1 (hcov hpre' z hz)
 
-/-- **Integers along a transverse disc.** Let `Z` be the zero set of `ν : Y → ℂ`, and let
-`ℓ : 𝔻 → Y` be a section of `ν`, `ν ∘ ℓ = id`. For every reparametrization `θ : 𝔻 → 𝔻` such that
-`ℓ ∘ θ` has compact preimage of `Z`, the integer of `ℓ ∘ θ` is its zero charge for `ν` times the
-integer of `ℓ`. -/
+/-- *Integers along a transverse disc.* Let {lean}`Z` be the zero set of $`\nu : Y \to \mathbb{C}`,
+and let $`\mathcal{l} : \mathbb{D} \to Y` be a section of {lean}`ν`, $`\nu \circ \mathcal{l} = id`.
+For every reparametrization $`\theta : \mathbb{D} \to \mathbb{D}` such that
+$`\mathcal{l} \circ \theta` has compact preimage of {lean}`Z`, the integer of
+$`\mathcal{l} \circ \theta` is its zero charge for {lean}`ν` times the integer of {lean}`ℓ`. -/
 theorem charge_comp_eq_zeroCharge_mul (hZ : ∀ y, y ∈ Z ↔ ν y = 0) (hℓ : ∀ w : 𝔻, ν (ℓ w) = w)
     (hℓZ : IsCompact (ℓ ⁻¹' Z)) (θ : C(𝔻, 𝔻)) (h : IsCompact ((ℓ.comp θ) ⁻¹' Z)) :
     A.charge (ℓ.comp θ) h = ν.zeroCharge (ℓ.comp θ) * A.charge ℓ hℓZ := by
@@ -169,12 +180,13 @@ theorem charge_comp_eq_zeroCharge_mul (hZ : ∀ y, y ∈ Z ↔ ν y = 0) (hℓ :
   rw [hA, hν, A.charge_comp discOrientation ℓ hℓZ θ' hθ'p,
     ContinuousMap.zeroCharge_comp discOrientation hℓZ hθ'p, hν1, mul_one]
 
-/-- **The multiplicity of a positive cohomology assignment along a curve.** Let `Z` be the zero
-set of a normal coordinate `ν : Y → ℂ` with values in the unit disc, let `ℓ : 𝔻 → Y` be a section
-of `ν`, and let `R` be a homotopy from the identity of `Y` to `y ↦ ℓ (ν y)` along which `ν` is
-constant. Then the integer of every disc `σ` with compact preimage of `Z` is its zero charge for
-`ν`, the number of its intersections with `Z` counted with multiplicity, times the integer of
-`ℓ`. -/
+/-- *The multiplicity of a positive cohomology assignment along a curve.* Let {lean}`Z` be the zero
+set of a normal coordinate $`\nu : Y \to \mathbb{C}` with values in the unit disc, let
+$`\mathcal{l} : \mathbb{D} \to Y` be a section of {lean}`ν`, and let {lean}`R` be a homotopy from
+the identity of {lean}`Y` to $`y \mapsto \mathcal{l}(\nu(y))` along which {lean}`ν` is constant.
+Then the integer of every disc {lean}`σ` with compact preimage of {lean}`Z` is its zero charge for
+{lean}`ν`, the number of its intersections with {lean}`Z` counted with multiplicity, times the
+integer of {lean}`ℓ`. -/
 theorem charge_eq_zeroCharge_mul (hν : ∀ y, ‖ν y‖ < 1) (hZ : ∀ y, y ∈ Z ↔ ν y = 0)
     (hℓ : ∀ w : 𝔻, ν (ℓ w) = w) (hℓZ : IsCompact (ℓ ⁻¹' Z)) {r : C(Y, Y)}
     (R : (ContinuousMap.id Y).Homotopy r) (hr : ∀ y, r y = ℓ (Complex.UnitDisc.mk (ν y) (hν y)))
@@ -202,9 +214,9 @@ theorem charge_eq_zeroCharge_mul (hν : ∀ y, ‖ν y‖ < 1) (hZ : ∀ y, y �
   rw [A.charge_congr hrσ h₁ (hrσ ▸ h₁), A.charge_comp_eq_zeroCharge_mul (fun _ ↦ Iff.rfl) hℓ hℓZ θ,
     ← hrσ, ← ν.zeroCharge_eq_of_homotopy F hF, ContinuousMap.id_comp]
 
-/-- **Uniqueness of the weighted support near a curve.** Under the hypotheses of
-`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`, two positive cohomology
-assignments to `Z` with the same integer of the transverse disc `ℓ` are equal. -/
+/-- *Uniqueness of the weighted support near a curve.* Under the hypotheses of
+{name}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`, two positive cohomology
+assignments to {lean}`Z` with the same integer of the transverse disc {lean}`ℓ` are equal. -/
 theorem eq_of_charge_eq (B : PositiveCohomologyAssignment J Z) (hν : ∀ y, ‖ν y‖ < 1)
     (hZ : ∀ y, y ∈ Z ↔ ν y = 0) (hℓ : ∀ w : 𝔻, ν (ℓ w) = w) (hℓZ : IsCompact (ℓ ⁻¹' Z))
     {r : C(Y, Y)} (R : (ContinuousMap.id Y).Homotopy r)
@@ -214,9 +226,10 @@ theorem eq_of_charge_eq (B : PositiveCohomologyAssignment J Z) (hν : ∀ y, ‖
     rw [A.charge_eq_zeroCharge_mul hν hZ hℓ hℓZ R hr hR σ h,
       B.charge_eq_zeroCharge_mul hν hZ hℓ hℓZ R hr hR σ h, hAB]
 
-/-- **Multiplicities near a curve.** Under the hypotheses of
-`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`, if the integer of the transverse
-disc `ℓ` for `A` is `m` times that for `B`, then `A = m • B`. -/
+/-- *Multiplicities near a curve.* Under the hypotheses of
+{name}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`, if the integer of the
+transverse disc {lean}`ℓ` for {lean}`A` is {lean}`m` times that for {lean}`B`, then
+$`A = m \cdot B`. -/
 theorem eq_smul_of_charge_eq_mul (B : PositiveCohomologyAssignment J Z) (m : ℕ+)
     (hν : ∀ y, ‖ν y‖ < 1) (hZ : ∀ y, y ∈ Z ↔ ν y = 0) (hℓ : ∀ w : 𝔻, ν (ℓ w) = w)
     (hℓZ : IsCompact (ℓ ⁻¹' Z)) {r : C(Y, Y)} (R : (ContinuousMap.id Y).Homotopy r)
@@ -233,7 +246,7 @@ section ProductChart
 variable {P Y : Type*} [NormedAddCommGroup P] [TopologicalSpace Y]
   {e : OpenPartialHomeomorph (P × ℂ) Y} {p₀ : P} {δ ε : ℝ}
 
-/-- The point `(p₀, ε w)` of the vertical disc lies in a product chart source. -/
+/-- The point $`(p_0, \varepsilon w)` of the vertical disc lies in a product chart source. -/
 private theorem mk_mul_mem_source (hδ : 0 < δ) (hε : 0 < ε)
     (hsrc : e.source = ball p₀ δ ×ˢ ball 0 ε) (w : 𝔻) : (p₀, (ε * w : ℂ)) ∈ e.source := by
   rw [hsrc]
@@ -243,8 +256,8 @@ private theorem mk_mul_mem_source (hδ : 0 < δ) (hε : 0 < ε)
 
 variable [NormedSpace ℝ P]
 
-/-- Moving the base coordinate of a point of a product chart source linearly to `p₀` stays in the
-source, since balls are convex. -/
+/-- Moving the base coordinate of a point of a product chart source linearly to {lean}`p₀` stays in
+the source, since balls are convex. -/
 private theorem lineMap_mem_source (hδ : 0 < δ) (hsrc : e.source = ball p₀ δ ×ˢ ball 0 ε) {x : Y}
     (hx : x ∈ e.target) {t : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :
     ((1 - t) • (e.symm x).fst + t • p₀, (e.symm x).snd) ∈ e.source := by
@@ -252,11 +265,13 @@ private theorem lineMap_mem_source (hδ : 0 < δ) (hsrc : e.source = ball p₀ �
   rw [hsrc]
   exact ⟨convex_ball p₀ δ hmem.1 (mem_ball_self hδ) (sub_nonneg.2 ht1) ht0 (by ring), hmem.2⟩
 
-/-- **The straightening of a product chart.** On the target `U` of a chart `e` with source
-`B(p₀, δ) × B(0, ε)`, the normal coordinate `ν(x) = (e⁻¹ x).2 / ε` takes values in the unit disc,
-the vertical disc `ℓ(w) = e(p₀, ε w)` is a section of it, and moving the base coordinate of
-`e⁻¹ x` linearly to `p₀` is a homotopy from the identity of `U` to `x ↦ ℓ(ν x)` along which `ν` is
-constant. These are the data of `TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`. -/
+/-- *The straightening of a product chart.* On the target $`U` of a chart {lean}`e` with source
+$`B(p_0, \delta) \times B(0, \varepsilon)`, the normal coordinate
+$`\nu(x) = \operatorname{pr}_2(e^{-1}(x)) / \varepsilon` takes values in the unit disc, the vertical
+disc $`\mathcal{l}(w) = e(p_0, \varepsilon w)` is a section of it, and moving the base coordinate of
+$`e^{-1} x` linearly to {lean}`p₀` is a homotopy from the identity of $`U` to
+$`x \mapsto \mathcal{l}(\nu x)` along which $`\nu` is constant. These are the data of
+{name}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul`. -/
 private theorem exists_homotopy_of_source_eq_prod (hδ : 0 < δ) (hε : 0 < ε)
     (hsrc : e.source = ball p₀ δ ×ˢ ball 0 ε) :
     ∃ (ν : C((⟨e.target, e.open_target⟩ : TopologicalSpace.Opens Y), ℂ)) (hν : ∀ x, ‖ν x‖ < 1)
@@ -315,12 +330,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} [ChartedSpace H Y] [IsManifold I ∞ Y]
   {J : SmoothAlmostComplexStructure I Y} {Z : Set Y} (A : PositiveCohomologyAssignment J Z)
 
-/-- **Integers in a product chart.** Let `e : P × ℂ → Y` be a chart whose source is the product
-`B(p₀, δ) × B(0, ε)` of balls, and let `Z` meet the target of `e` exactly in the core, the points
-of normal coordinate `(e⁻¹ x).2 = 0`. Then a disc `σ` in the target of `e` with compact preimage of
-`Z` has integer the zero charge of its normal coordinate `b = (e⁻¹ ∘ σ).2`, the number of its
-intersections with the core counted with multiplicity, times the integer of the vertical disc
-`ℓ(w) = e(p₀, ε w)`. -/
+/-- *Integers in a product chart.* Let $`e : P \times \mathbb{C} \to Y` be a chart whose source is
+the product $`B(p_0, \delta) \times B(0, \varepsilon)` of balls, and let {lean}`Z` meet the target
+of {lean}`e` exactly in the core, the points of normal coordinate
+$`\operatorname{pr}_2(e^{-1}(x)) = 0`. Then a disc {lean}`σ` in the target of {lean}`e` with compact
+preimage of {lean}`Z` has integer the zero charge of its normal coordinate
+$`b = \operatorname{pr}_2 \circ e^{-1} \circ \sigma`, the number of its intersections with the core
+counted with multiplicity, times the integer of the vertical disc
+$`\mathcal{l}(w) = e(p_0, \varepsilon w)`.
+-/
 theorem charge_eq_zeroCharge_mul_of_source_eq_prod (hδ : 0 < δ) (hε : 0 < ε)
     (hsrc : e.source = ball p₀ δ ×ˢ ball 0 ε)
     (hZ : ∀ x ∈ e.target, x ∈ Z ↔ (e.symm x).snd = 0)
@@ -361,9 +379,9 @@ variable {P F : Type*} [NormedAddCommGroup P] [NormedAddCommGroup F] [NormedSpac
   {e : OpenPartialHomeomorph (P × ℂ) F} {p₀ : P} {δ ε : ℝ}
   {J : SmoothAlmostComplexStructure 𝓘(ℝ, F) F} {Z : Set F} (A : PositiveCohomologyAssignment J Z)
 
-/-- The vertical disc `w ↦ e(p₀, ε w)` of a product chart, whose slice `w ↦ e(p₀, w)` is
-differentiable on `B(0, ε)` and solves the Cauchy–Riemann equation `∂ₜu = J ∂ₛu` there, is
-pseudoholomorphic on the unit disc. -/
+/-- The vertical disc $`w \mapsto e(p_0, \varepsilon w)` of a product chart, whose slice
+$`w \mapsto e(p_0, w)` is differentiable on $`B(0, \varepsilon)` and solves the Cauchy–Riemann
+equation $`\partial_t u = J \partial_s u` there, is pseudoholomorphic on the unit disc. -/
 private theorem isPseudoholomorphicOn_vertical (hδ : 0 < δ) (hε : 0 < ε)
     (hsrc : e.source = ball p₀ δ ×ˢ ball 0 ε)
     (hslice : DifferentiableOn ℝ (fun w ↦ e (p₀, w)) (ball 0 ε))
@@ -401,11 +419,12 @@ private theorem isPseudoholomorphicOn_vertical (hδ : 0 < δ) (hε : 0 < ε)
   rw [hstd]
   exact h1.trans ((map_smul Jz ε _).symm.trans (congrArg Jz h2.symm))
 
-/-- **Positivity of the multiplicity.** In a product chart as in
-`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul_of_source_eq_prod`, if the chart
-vertical disc `w ↦ e(p₀, w)` is differentiable and `J`-holomorphic on `B(0, ε)`, then the
-integer of the vertical disc `ℓ(w) = e(p₀, ε w)` is positive: it is a nonconstant
-pseudoholomorphic disc meeting `Z` at `ℓ 0`. -/
+/-- *Positivity of the multiplicity.* In a product chart as in
+{name}`TauCeti.PositiveCohomologyAssignment.charge_eq_zeroCharge_mul_of_source_eq_prod`, if the
+chart vertical disc $`w \mapsto e(p_0, w)` is differentiable and {lean}`J`-holomorphic on
+$`B(0, \varepsilon)`, then the integer of the vertical disc
+$`\mathcal{l}(w) = e(p_0, \varepsilon w)` is positive: it is a nonconstant pseudoholomorphic disc
+meeting {lean}`Z` at {lean}`ℓ 0`. -/
 theorem charge_pos_of_source_eq_prod (hδ : 0 < δ) (hε : 0 < ε)
     (hsrc : e.source = ball p₀ δ ×ˢ ball 0 ε)
     (hZ : ∀ x ∈ e.target, x ∈ Z ↔ (e.symm x).snd = 0)
@@ -440,17 +459,19 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   {J : SmoothAlmostComplexStructure 𝓘(ℝ, F) F}
 
-/-- **Positive multiplicities along the image of a linear map.** Let `ι : E → F` be real
-linear with `J` equal to multiplication by `i` along `ι` near `p₀`; this constrains `J` only at
-the points of the image, and the image is a flat `J`-holomorphic curve when the range of `ι` is a
-complex subspace, which is not assumed. Let `ξ₀` be a normal direction as in
-`TauCeti.exists_pos_exists_openPartialHomeomorph_pullbackEnd_apply_zero_mk_eq`. Then there is a
-chart `e` of a tube `B(p₀, δ) × B(0, ε)` about the core `ι(B(p₀, δ))`, `e (p, 0) = ι p`, with the
-following property. Every positive cohomology assignment
-`A` to a set `Z` meeting the target of `e` exactly in the core gives the vertical disc
-`ℓ(w) = e(p₀, ε w)` a positive integer `m`, and gives every disc `σ` in the target of `e` with
-compact preimage of `Z` the integer `m` times the zero charge of its normal coordinate
-`(e⁻¹ ∘ σ).2`: near the core, `A` counts intersections with the core with multiplicity `m`. -/
+/-- *Positive multiplicities along the image of a linear map.* Let $`\iota : E \to F` be real linear
+with {lean}`J` equal to multiplication by $`i` along {lean}`ι` near {lean}`p₀`; this constrains
+{lean}`J` only at the points of the image, and the image is a flat {lean}`J`-holomorphic curve when
+the range of {lean}`ι` is a complex subspace, which is not assumed. Let {lean}`ξ₀` be a normal
+direction as in
+{name}`TauCeti.exists_pos_exists_openPartialHomeomorph_pullbackEnd_apply_zero_mk_eq`. Then there is
+a chart $`e` of a tube $`B(p_0, \delta) \times B(0, \varepsilon)` about the core
+$`\iota(B(p_0, \delta))`, $`e (p, 0) = \iota p`, with the following property. Every positive
+cohomology assignment $`A` to a set $`Z` meeting the target of $`e` exactly in the core gives the
+vertical disc $`\mathcal{l}(w) = e(p_0, \varepsilon w)` a positive integer $`m`, and gives every
+disc $`\sigma` in the target of $`e` with compact preimage of $`Z` the integer $`m` times the zero
+charge of its normal coordinate $`\operatorname{pr}_2 \circ e^{-1} \circ \sigma`: near the core,
+$`A` counts intersections with the core with multiplicity $`m`. -/
 theorem exists_charge_pos_and_charge_eq_zeroCharge_mul {ι : E →L[ℝ] F}
     {p₀ : E} (hJι : ∀ᶠ p in 𝓝 p₀, ∀ v : F, I • v = J.toEndomorphism (ι p) v) {ξ₀ : F}
     (hξ₀ : ‖ξ₀‖ < 1) {K : NNReal}

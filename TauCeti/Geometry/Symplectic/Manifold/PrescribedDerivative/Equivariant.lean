@@ -13,50 +13,53 @@ import TauCeti.Geometry.Manifold.GroupAction.Restrict
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Symplectic.Manifold.Opens
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant symplectic neighbourhood germs with a prescribed ambient derivative
 
-Let a compact Lie group `G` act smoothly on manifolds `M` and `N` preserving closed two-forms `θ`
-on `M` and `σ` on `N`, let `f : Q → M` be a compact embedded submanifold with `G`-invariant image,
-such as a compact submanifold of fixed points, along which `θ` is nondegenerate, and let `Ψ` be a
-partial diffeomorphism from `M` to `N`, defined near `f(Q)` and commuting with the action, whose
-differential at every point of `f(Q)` is a linear symplectic map:
-`σ(dΨ v, dΨ w) = θ(v, w)` for all tangent vectors `v`, `w` of `M` at that point. Then `Ψ` can be
-corrected to an equivariant diffeomorphism of invariant neighbourhoods pulling `σ` back to `θ`,
-without changing it to first order along `f(Q)`
-(`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`).
+Let a compact Lie group $`G` act smoothly on manifolds $`M` and $`N` preserving closed two-forms
+$`\theta` on $`M` and $`\sigma` on $`N`, let $`f : Q \to M` be a compact embedded submanifold with
+$`G`-invariant image, such as a compact submanifold of fixed points, along which $`\theta` is
+nondegenerate, and let $`\Psi` be a partial diffeomorphism from $`M` to $`N`, defined near $`f(Q)`
+and commuting with the action, whose differential at every point of $`f(Q)` is a linear symplectic
+map: $`\sigma(d\Psi\, v, d\Psi\, w) = \theta(v, w)` for all tangent vectors $`v`, $`w` of $`M` at
+that point. Then $`\Psi` can be corrected to an equivariant diffeomorphism of invariant
+neighbourhoods pulling $`\sigma` back to $`\theta`, without changing it to first order along $`f(Q)`
+({forward}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`).
 
 This is the equivariant form of
-`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`. The correction is
-`φ = Ψ ∘ Θ`, where `Θ` is given by the equivariant relative Moser theorem
-(`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq`)
-applied to `θ` and `Ψ^* σ` on the largest invariant open subset of the source of `Ψ`
-(`TopologicalSpace.Opens.invariantCore`). There both forms are invariant, since `Ψ` commutes with
-the action, and they agree along `f(Q)`, so `Θ` commutes with the action, fixes `f(Q)` and has
-identity differential along it. The neighbourhood on which `Θ` pulls `Ψ^* σ` back to `θ` is
-shrunk to its invariant core, so `φ` is defined on an invariant open set, and it commutes with the
-action because `Ψ` and `Θ` do.
+{name}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`. The correction is
+$`\varphi = \Psi \circ \Theta`, where $`\Theta` is given by the equivariant relative Moser theorem
+({name}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq`)
+applied to $`\theta` and $`\Psi^* \sigma` on the largest invariant open subset of the source of
+$`\Psi` ({name}`TopologicalSpace.Opens.invariantCore`). There both forms are invariant, since
+$`\Psi` commutes with the action, and they agree along $`f(Q)`, so $`\Theta` commutes with the
+action, fixes $`f(Q)` and has identity differential along it. The neighbourhood on which $`\Theta`
+pulls $`\Psi^* \sigma` back to $`\theta` is shrunk to its invariant core, so $`\varphi` is defined
+on an invariant open set, and it commutes with the action because $`\Psi` and $`\Theta` do.
 
-Combined with an equivariant realization of a bundle isomorphism along `f(Q)` as the differential
+Combined with an equivariant realization of a bundle isomorphism along $`f(Q)` as the differential
 of a partial diffeomorphism
-(`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq`), this gives equivariant
-symplectic neighbourhood germs along compact invariant submanifolds, such as compact orbits or
-submanifolds of fixed points, the local models of Hamiltonian group actions near their orbits and
-fixed components.
+({name (scope := "TauCeti.Geometry.Manifold.TubularNeighborhood.PrescribedDifferential")}`TauCeti.SmoothEmbedding.exists_equivariant_partialDiffeomorph_mfderiv_eq`),
+this gives equivariant symplectic neighbourhood germs along compact invariant submanifolds, such as
+compact orbits or submanifolds of fixed points, the local models of Hamiltonian group actions near
+their orbits and fixed components.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`: an
-  equivariant partial diffeomorphism whose differential carries `σ` to `θ` along a compact
-  embedded submanifold with invariant image agrees to first order along it with an equivariant
-  diffeomorphism of invariant neighbourhoods pulling `σ` back to `θ`.
+* {forward}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`: an
+  equivariant partial diffeomorphism whose differential carries $`\sigma` to $`\theta` along a
+  compact embedded submanifold with invariant image agrees to first order along it with an
+  equivariant diffeomorphism of invariant neighbourhoods pulling $`\sigma` back to $`\theta`.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 22 (equivariant Moser and Darboux theorems).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 7.4 and Homework 21.
 -/
 
@@ -85,9 +88,10 @@ variable {E F HM HN M N : Type*}
 
 variable (G IG) in
 include IG in
-/-- The equivariant Moser step: on the largest invariant open subset `W` of the source of `Ψ`,
-there is a diffeomorphism `Θ` of `W` commuting with the action which fixes `f(Q)`, has identity
-differential along it, and pulls `Ψ^* σ` back to `θ` near `f(Q)`. -/
+/-- The equivariant Moser step: on the largest invariant open subset $`W` of the source of
+{lean}`Ψ`, there is a diffeomorphism $`\Theta` of $`W` commuting with the action which fixes
+$`f(Q)`, has identity differential along it, and pulls $`\Psi^* \sigma` back to {lean}`θ` near
+$`f(Q)`. -/
 private theorem exists_equivariant_diffeomorph_invariantCore_eventually_mpullback_eq
     [ContinuousSMul G M] (f : SmoothEmbedding J I ∞ Q M)
     (hfG : ∀ (a : G) (q : Q), a • f q ∈ range f)
@@ -151,17 +155,18 @@ private theorem exists_equivariant_diffeomorph_invariantCore_eventually_mpullbac
 
 variable (G IG) in
 include IG in
-/-- **Equivariant correction of a partial diffeomorphism to pull `σ` back to `θ` near `f(Q)`,
-keeping its differential along `f(Q)`.** Let a compact Lie group `G` act smoothly on `M` and on
-`N`, preserving closed two-forms `θ` on `M` and `σ` on `N`, with `M` boundaryless, Hausdorff and
-second countable. Let `f : Q → M` be a compact embedded submanifold with invariant image, such as a
-compact submanifold of fixed points, along which `θ` is nondegenerate, and let `Ψ` be a partial
-diffeomorphism from `M` to `N` whose source contains `f(Q)`, which commutes with the action where
-both sides are defined, and whose differential at each point of `f(Q)` carries `σ` to `θ` on the
-full ambient tangent space. Then there are invariant open neighbourhoods `U₀` of `f(Q)` and `U₁`
-of `Ψ(f(Q))` and an equivariant diffeomorphism `φ : U₀ → U₁` pulling the restriction of `σ` back
-to the restriction of `θ`, which agrees with `Ψ` at every point of `f(Q)` and has the same
-differential as `Ψ` there. -/
+/-- *Equivariant correction of a partial diffeomorphism to pull {lean}`σ` back to {lean}`θ` near
+$`f(Q)`, keeping its differential along $`f(Q)`.* Let a compact Lie group {lean}`G` act smoothly on
+{lean}`M` and on {lean}`N`, preserving closed two-forms {lean}`θ` on {lean}`M` and {lean}`σ` on
+{lean}`N`, with {lean}`M` boundaryless, Hausdorff and second countable. Let $`f : Q \to M` be a
+compact embedded submanifold with invariant image, such as a compact submanifold of fixed points,
+along which {lean}`θ` is nondegenerate, and let {lean}`Ψ` be a partial diffeomorphism from {lean}`M`
+to {lean}`N` whose source contains $`f(Q)`, which commutes with the action where both sides are
+defined, and whose differential at each point of $`f(Q)` carries {lean}`σ` to {lean}`θ` on the full
+ambient tangent space. Then there are invariant open neighbourhoods $`U_0` of $`f(Q)` and $`U_1` of
+$`\Psi(f(Q))` and an equivariant diffeomorphism $`\varphi : U_0 \to U_1` pulling the restriction of
+{lean}`σ` back to the restriction of {lean}`θ`, which agrees with {lean}`Ψ` at every point of
+$`f(Q)` and has the same differential as {lean}`Ψ` there. -/
 theorem exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq
     (f : SmoothEmbedding J I ∞ Q M) (hfG : ∀ (a : G) (q : Q), a • f q ∈ range f)
     {θ : SmoothTwoForm I M} (hθ : θ.IsClosed) (hθG : ∀ a : G, mpullback I I (a • ·) θ.val = θ.val)

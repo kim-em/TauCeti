@@ -11,72 +11,78 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.AffineSpan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute continuity of the Duistermaat–Heckman measure
 
-Let `σ` be a two-form on a manifold `M` of dimension `2 n`, and let `μ : M → F` be a `C¹` map to a
-finite-dimensional real vector space. The Duistermaat–Heckman measure `μ_* |σⁿ / n!|`
-(`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure`) is absolutely continuous with respect to
-Lebesgue measure on `F` as soon as the critical points of `μ`, the points where its differential is
-not surjective, form a null set
-(`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous`). Indeed, let `A ⊆ F` be
-Lebesgue-null. Near a regular point `μ` is a submersion, so the regular points mapped into `A` form
-a null set (`TauCeti.IsNullSet.inter_preimage_of_isSubmersionAt`); together with the critical points
-this covers `μ⁻¹(A)`. The Liouville measure, which has a density in every chart, vanishes on null
-sets (`TauCeti.RoughForm.measure_eq_zero_of_isNullSet`), so `μ⁻¹(A)` has Liouville measure zero.
+Let $`\sigma` be a two-form on a manifold $`M` of dimension $`2n`, and let $`\mu : M \to F` be a
+$`C^1` map to a finite-dimensional real vector space. The Duistermaat–Heckman measure
+$`\mu_* |\sigma^n / n!|` ({name}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure`) is absolutely
+continuous with respect to Lebesgue measure on $`F` as soon as the critical points of $`\mu`, the
+points where its differential is not surjective, form a null set
+({forward}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous`). Indeed, let
+$`A \subseteq F` be Lebesgue-null. Near a regular point $`\mu` is a submersion, so the regular
+points mapped into $`A` form a null set
+({name}`TauCeti.IsNullSet.inter_preimage_of_isSubmersionAt`); together with the critical points this
+covers $`\mu^{-1}(A)`. The Liouville measure, which has a density in every chart, vanishes on null
+sets ({name}`TauCeti.RoughForm.measure_eq_zero_of_isNullSet`), so $`\mu^{-1}(A)` has Liouville
+measure zero.
 
-For the moment map `μ : M → 𝔤*` of a Lie group action and a nondegenerate `σ`, the critical points
-are exactly the points with nontrivial isotropy algebra
-(`TauCeti.SmoothTwoForm.IsMomentMap.surjective_mfderiv_toContinuousLinearMap_iff`). For an
+For the moment map $`\mu : M \to \mathfrak{g}^*` of a Lie group action and a nondegenerate
+$`\sigma`, the critical points are exactly the points with nontrivial isotropy algebra
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.surjective_mfderiv_toContinuousLinearMap_iff`). For an
 effective action of a compact commutative Lie group, such as a torus, on a connected manifold these
-points form a null set (`TauCeti.Lie.isNullSet_setOf_isotropy_ne_bot`). Hence **the
+points form a null set ({name}`TauCeti.Lie.isNullSet_setOf_isotropy_ne_bot`). Hence *the
 Duistermaat–Heckman measure of an effective Hamiltonian torus action on a connected symplectic
-manifold is absolutely continuous with respect to Lebesgue measure on `𝔤*`**
-(`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous`). Lebesgue
-measure is any additive Haar measure, so the statement covers every normalization, in particular
-the one making the weight lattice have covolume one. Neither compactness of `M` nor closedness of
-`σ` is used. Effectiveness cannot be dropped from this statement: for the trivial action of the
-circle the moment map is constant and its Duistermaat–Heckman measure is a point mass
-(`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_const`).
+manifold is absolutely continuous with respect to Lebesgue measure on $`\mathfrak{g}^*`*
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous`).
+Lebesgue measure is any additive Haar measure, so the statement covers every normalization, in
+particular the one making the weight lattice have covolume one. Neither compactness of $`M` nor
+closedness of $`\sigma` is used. Effectiveness cannot be dropped from this statement: for the
+trivial action of the circle the moment map is constant and its Duistermaat–Heckman measure is a
+point mass ({name}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_const`).
 
-For an action that need not be effective, the right reference measure lives on the affine support
-of `μ`, the affine span `μ(x₀) + V` of its image. If the differential of a `C¹` map `μ : M → F`
-maps onto the direction `V` of that affine span outside a null set, then the Duistermaat–Heckman
-measure is absolutely continuous with respect to Lebesgue measure on `μ(x₀) + V`, the image of an
-additive Haar measure on `V` under `v ↦ μ(x₀) + v`
-(`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`): read in `V`
-after a continuous linear projection, `μ` has a null set of critical points. For a moment map, `V`
-is the annihilator of the kernel `𝔨 = {ξ | ξ_M = 0}` of the infinitesimal action
-(`TauCeti.SmoothTwoForm.IsMomentMap.vectorSpan_range`) and the image of `dμ_x` is the annihilator
-of `𝔤_x`, so `dμ_x` maps onto `V` wherever `𝔤_x = 𝔨`. For a compact commutative Lie group this
-holds outside a null set (`TauCeti.Lie.isNullSet_setOf_isotropy_ne_ker`). Hence **the
-Duistermaat–Heckman measure of any Hamiltonian torus action on a connected symplectic manifold is
-absolutely continuous with respect to Lebesgue measure on its affine support**
-(`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`). For
-the trivial action `V = 0`, and this is the point mass above.
+For an action that need not be effective, the right reference measure lives on the affine support of
+$`\mu`, the affine span $`\mu(x_0) + V` of its image. If the differential of a $`C^1` map
+$`\mu : M \to F` maps onto the direction $`V` of that affine span outside a null set, then the
+Duistermaat–Heckman measure is absolutely continuous with respect to Lebesgue measure on
+$`\mu(x_0) + V`, the image of an additive Haar measure on $`V` under $`v \mapsto \mu(x_0) + v`
+({forward}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`): read in
+$`V` after a continuous linear projection, $`\mu` has a null set of critical points. For a moment
+map, $`V` is the annihilator of the kernel $`\mathfrak{k} = \{\xi \mid \xi_M = 0\}` of the
+infinitesimal action ({name}`TauCeti.SmoothTwoForm.IsMomentMap.vectorSpan_range`) and the image of
+$`d\mu_x` is the annihilator of $`\mathfrak{g}_x`, so $`d\mu_x` maps onto $`V` wherever
+$`\mathfrak{g}_x = \mathfrak{k}`. For a compact commutative Lie group this holds outside a null set
+({name}`TauCeti.Lie.isNullSet_setOf_isotropy_ne_ker`). Hence *the Duistermaat–Heckman measure of any
+Hamiltonian torus action on a connected symplectic manifold is absolutely continuous with respect to
+Lebesgue measure on its affine support*
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`).
+For the trivial action $`V = 0`, and this is the point mass above.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous`: a map whose critical
-  points form a null set has absolutely continuous Duistermaat–Heckman measure.
-* `TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`: a map whose
-  differential maps onto the direction of the affine span of its image outside a null set has
-  Duistermaat–Heckman measure absolutely continuous with respect to Lebesgue measure on that
-  affine span.
-* `TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous`: the
+* {forward}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous`: a map whose
+  critical points form a null set has absolutely continuous Duistermaat–Heckman measure.
+* {forward}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`: a map
+  whose differential maps onto the direction of the affine span of its image outside a null set has
+  Duistermaat–Heckman measure absolutely continuous with respect to Lebesgue measure on that affine
+  span.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous`: the
   Duistermaat–Heckman measure of an effective action of a compact commutative Lie group on a
   connected manifold with a nondegenerate two-form is absolutely continuous.
-* `TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`: for
-  an action of a compact commutative Lie group that need not be effective, the Duistermaat–Heckman
-  measure is absolutely continuous with respect to Lebesgue measure on the affine support of the
-  moment map.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous_map_add`:
+  for an action of a compact commutative Lie group that need not be effective, the
+  Duistermaat–Heckman measure is absolutely continuous with respect to Lebesgue measure on the
+  affine support of the moment map.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.1 (the Duistermaat–Heckman measure and its density).
 -/
 
@@ -93,10 +99,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [MeasurableSpace M] [BorelSpace M] {n : ℕ} [Fact (finrank ℝ E = 2 * n)]
   {σ : SmoothTwoForm I M}
 
-/-- **The Duistermaat–Heckman measure of a map with null critical set is absolutely
-continuous.** If the critical points of a `C¹` map `μ : M → F` to a finite-dimensional real vector
-space form a null set, then `μ_* |σⁿ / n!|` is absolutely continuous with respect to every
-additive Haar measure on `F`. -/
+/-- *The Duistermaat–Heckman measure of a map with null critical set is absolutely continuous.* If
+the critical points of a $`C^1` map $`\mu : M \to F` to a finite-dimensional real vector space form
+a null set, then $`\mu_* |\sigma^n / n!|` is absolutely continuous with respect to every additive
+Haar measure on {lean}`F`. -/
 theorem duistermaatHeckmanMeasure_absolutelyContinuous [LindelofSpace M] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
     [BorelSpace F] {μ : M → F} (hμ : ContMDiff I 𝓘(ℝ, F) 1 μ)
@@ -115,12 +121,12 @@ theorem duistermaatHeckmanMeasure_absolutelyContinuous [LindelofSpace M] {F : Ty
   · exact Or.inl ⟨hx', hx⟩
   · exact Or.inr hx'
 
-/-- **The Duistermaat–Heckman measure on the affine support.** Let `μ : M → F` be a `C¹` map to a
-finite-dimensional real vector space, and let `V` be the direction of the affine span of its image,
-so that `μ` takes values in the affine subspace `μ(x₀) + V` for every `x₀`. If the points where the
-differential of `μ` does not map onto `V` form a null set, then `μ_* |σⁿ / n!|` is absolutely
-continuous with respect to Lebesgue measure on `μ(x₀) + V`: the image of any additive Haar measure
-on `V` under `v ↦ μ(x₀) + v`. -/
+/-- *The Duistermaat–Heckman measure on the affine support.* Let $`\mu : M \to F` be a $`C^1` map to
+a finite-dimensional real vector space, and let $`V` be the direction of the affine span of its
+image, so that {lean}`μ` takes values in the affine subspace $`\mu(x_0) + V` for every {lean}`x₀`.
+If the points where the differential of {lean}`μ` does not map onto $`V` form a null set, then
+$`\mu_* |\sigma^n / n!|` is absolutely continuous with respect to Lebesgue measure on
+$`\mu(x_0) + V`: the image of any additive Haar measure on $`V` under $`v \mapsto \mu(x_0) + v`. -/
 theorem duistermaatHeckmanMeasure_absolutelyContinuous_map_add [LindelofSpace M] {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [MeasurableSpace F]
     [BorelSpace F] {μ : M → F} (hμ : ContMDiff I 𝓘(ℝ, F) 1 μ)
@@ -167,12 +173,12 @@ variable {EG HG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [FiniteD
   [Group G] [LieGroup IG ∞ G] [MulAction G M] [ContMDiffSMul IG I ∞ G M]
   {μ : M → Module.Dual ℝ (GroupLieAlgebra IG G)}
 
-/-- **The Duistermaat–Heckman measure of an effective torus action is absolutely continuous.**
-Let a compact commutative Lie group `G`, such as a torus, act smoothly and effectively on a
-connected Hausdorff σ-compact manifold `M` without boundary, with a nondegenerate two-form `σ` and
-moment map `μ`. Then the Duistermaat–Heckman measure `μ_* |σⁿ / n!|`, with `μ` read in the
-continuous dual `𝔤*`, is absolutely continuous with respect to every additive Haar measure on
-`𝔤*`. -/
+/-- *The Duistermaat–Heckman measure of an effective torus action is absolutely continuous.* Let a
+compact commutative Lie group {lean}`G`, such as a torus, act smoothly and effectively on a
+connected Hausdorff σ-compact manifold {lean}`M` without boundary, with a nondegenerate two-form
+{lean}`σ` and moment map {lean}`μ`. Then the Duistermaat–Heckman measure $`\mu_* |\sigma^n / n!|`,
+with {lean}`μ` read in the continuous dual $`\mathfrak{g}^*`, is absolutely continuous with respect
+to every additive Haar measure on $`\mathfrak{g}^*`. -/
 theorem duistermaatHeckmanMeasure_absolutelyContinuous [T2Space M] [SigmaCompactSpace M]
     [PreconnectedSpace M] [CompactSpace G] [IsMulCommutative G] [FaithfulSMul G M]
     [MeasurableSpace (StrongDual ℝ EG)] [BorelSpace (StrongDual ℝ EG)]
@@ -187,16 +193,16 @@ theorem duistermaatHeckmanMeasure_absolutelyContinuous [T2Space M] [SigmaCompact
   exact mt (h.surjective_mfderiv_toContinuousLinearMap_iff
     (hσ.nondegenerate_bilinFormAt x)).2 hx
 
-/-- **The Duistermaat–Heckman measure of a torus action is absolutely continuous on its affine
-support.** Let a compact commutative Lie group `G`, such as a torus, act smoothly, not necessarily
-effectively, on a connected Hausdorff σ-compact manifold `M` without boundary, with a
-nondegenerate two-form `σ` and moment map `μ`, read in the continuous dual `𝔤*`. Let `V` be the
-direction of the affine span of the image of `μ`, the annihilator of the kernel
-`𝔨 = {ξ | ξ_M = 0}` of the infinitesimal action
-(`TauCeti.SmoothTwoForm.IsMomentMap.vectorSpan_range`), so that `μ` takes values in the affine
-subspace `μ(x₀) + V` for every `x₀`. Then the Duistermaat–Heckman measure `μ_* |σⁿ / n!|` is
-absolutely continuous with respect to Lebesgue measure on this affine support: the image of any
-additive Haar measure on `V` under `v ↦ μ(x₀) + v`. -/
+/-- *The Duistermaat–Heckman measure of a torus action is absolutely continuous on its affine
+support.* Let a compact commutative Lie group {lean}`G`, such as a torus, act smoothly, not
+necessarily effectively, on a connected Hausdorff σ-compact manifold {lean}`M` without boundary,
+with a nondegenerate two-form {lean}`σ` and moment map {lean}`μ`, read in the continuous dual
+$`\mathfrak{g}^*`. Let $`V` be the direction of the affine span of the image of {lean}`μ`, the
+annihilator of the kernel $`\mathfrak{k} = \{\xi \mid \xi_M = 0\}` of the infinitesimal action
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.vectorSpan_range`), so that {lean}`μ` takes values in the
+affine subspace $`\mu(x_0) + V` for every {lean}`x₀`. Then the Duistermaat–Heckman measure
+$`\mu_* |\sigma^n / n!|` is absolutely continuous with respect to Lebesgue measure on this affine
+support: the image of any additive Haar measure on $`V` under $`v \mapsto \mu(x_0) + v`. -/
 theorem duistermaatHeckmanMeasure_absolutelyContinuous_map_add [T2Space M] [SigmaCompactSpace M]
     [PreconnectedSpace M] [CompactSpace G] [IsMulCommutative G]
     [MeasurableSpace (StrongDual ℝ EG)] [BorelSpace (StrongDual ℝ EG)]

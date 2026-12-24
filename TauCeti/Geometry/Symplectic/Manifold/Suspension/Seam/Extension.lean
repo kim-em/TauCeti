@@ -6,73 +6,82 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.AlmostComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seam extensions of collar-constant paths of almost complex structures
 
-Let `φ` be a diffeomorphism of a finite-dimensional manifold `M`, let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its mapping torus and let
-`X_φ = (ℝ / ℤ)_s × Y_φ`. A block almost complex structure on `X_φ` descends from a vertical family
-`K_((s,t),x)` of almost complex structures on `T_x M` which is periodic in `s` and satisfies the
-seam identity `K_(t + 1) = φ^* K_t` (`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
+Let $`\varphi` be a diffeomorphism of a finite-dimensional manifold $`M`, let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its mapping torus
+and let $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. A block almost complex
+structure on $`X_{\varphi}` descends from a vertical family $`K_{(s,t),x}` of almost complex
+structures on $`T_x M` which is periodic in $`s` and satisfies the seam identity
+$`K_{t + 1} = \varphi^* K_t` ({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
 
-This file builds such a family from an arbitrary path `γ : ℝ → J(M)` of almost complex structures
-from `J₀ = γ 0` to `φ^* J₀`. Its *seam extension* is the path
+This file builds such a family from an arbitrary path $`\gamma : \mathbb{R} \to J(M)` of almost
+complex structures from $`J_0 = \gamma 0` to $`\varphi^* J_0`. Its _seam extension_ is the path
 
-`t ↦ (φ ^ ⌊t⌋)^* γ (t - ⌊t⌋)`
+$`t \mapsto (\varphi^{\lfloor t\rfloor})^* \gamma(t - \lfloor t\rfloor)`
 
-(`TauCeti.SmoothMappingTorus.seamExtension`). It agrees with `γ` on `[0, 1)` and satisfies the
-seam rule `J_(t + 1) = φ^* J_t`, and it is the only path with these two properties
-(`TauCeti.SmoothMappingTorus.eq_seamExtension_iff`). Only the values of `γ` on `[0, 1)` enter.
+({forward}`TauCeti.SmoothMappingTorus.seamExtension`). It agrees with $`\gamma` on $`[0, 1)` and
+satisfies the seam rule $`J_{t + 1} = \varphi^* J_t`, and it is the only path with these two
+properties ({forward}`TauCeti.SmoothMappingTorus.eq_seamExtension_iff`). Only the values of
+$`\gamma` on $`[0, 1)` enter.
 
-The seam extension is smooth when `γ` is smooth and *collar-constant*: equal to `γ 0` for times
-near `0` and to `φ^* γ 0` for times near `1`. Then near each integer `k` the seam extension is the
-constant structure `(φ ^ k)^* γ 0`, and on a neighbourhood of `[k, k + 1]` it is the smooth path
-`t ↦ (φ ^ k)^* γ (t - k)`
-(`TauCeti.SmoothMappingTorus.seamExtension_eq_pullback_of_mem_Ico_sub_one`,
-`TauCeti.SmoothMappingTorus.seamExtension_eq_pullback_of_mem_Ico_add_one`). The vertical family
-`K_((s,t),x) = (seamExtension φ γ t)_x` (`TauCeti.SmoothMappingTorus.seamExtensionFamily`) is
-therefore jointly smooth, periodic in `s` and seam-compatible, so it descends to a block structure
-on `X_φ`. If `φ` preserves a two-form `σ` and every `γ t` is `σ`-compatible, every member of the
-family is compatible with `σ`, and the descended structure is compatible with
-`Ω = ds ∧ dt + σ_v`. No `φ`-invariant structure on `M` is needed, and the path need not be the
-Cayley path of `TauCeti.SmoothMappingTorus.seamFamily`, which is the seam extension of one such
-path.
+The seam extension is smooth when $`\gamma` is smooth and _collar-constant_: equal to $`\gamma 0`
+for times near $`0` and to $`\varphi^* \gamma(0)` for times near $`1`. Then near each integer $`k`
+the seam extension is the constant structure $`(\varphi^k)^* \gamma(0)`, and on a neighbourhood of
+$`[k, k + 1]` it is the smooth path $`t \mapsto (\varphi^k)^* \gamma(t - k)`
+({forward}`TauCeti.SmoothMappingTorus.seamExtension_eq_pullback_of_mem_Ico_sub_one`,
+{forward}`TauCeti.SmoothMappingTorus.seamExtension_eq_pullback_of_mem_Ico_add_one`). The vertical
+family $`K_{(s,t),x} = (\operatorname{seamExtension}(\varphi, \gamma, t))_x`
+({forward}`TauCeti.SmoothMappingTorus.seamExtensionFamily`) is therefore jointly smooth, periodic in
+$`s` and seam-compatible, so it descends to a block structure on $`X_{\varphi}`. If $`\varphi`
+preserves a two-form $`\sigma` and every $`\gamma t` is $`\sigma`-compatible, every member of the
+family is compatible with $`\sigma`, and the descended structure is compatible with
+$`\Omega = ds \land dt + \sigma_v`. No $`\varphi`-invariant structure on $`M` is needed, and the
+path need not be the Cayley path of
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Seam.Family")}`TauCeti.SmoothMappingTorus.seamFamily`,
+which is the seam extension of one such path.
 
-The construction depends smoothly on parameters. Let `γ_p` be paths and `Φ p` diffeomorphisms
-depending on a parameter `p` in a manifold `P`, with the collars uniform near each parameter. If
-the pullbacks `(Φ p ^ k)^* γ_p t` are jointly smooth in `(p, t, x)` for every `k`, the vertical
-families are jointly smooth in `(p, ((s, t), x))`
-(`TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily_family_of_contMDiff_pullback`). This
-holds when `Φ p = φ` is fixed and `γ_p t` is jointly smooth
-(`TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily_family`), and when `Φ p` and its
-inverse are moreover jointly smooth
-(`TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily_family_of_contMDiff`).
+The construction depends smoothly on parameters. Let $`\gamma_p` be paths and $`\Phi p`
+diffeomorphisms depending on a parameter $`p` in a manifold $`P`, with the collars uniform near each
+parameter. If the pullbacks $`(\Phi(p)^k)^* \gamma_p(t)` are jointly smooth in $`(p, t, x)` for
+every $`k`, the vertical families are jointly smooth in $`(p, ((s, t), x))`
+({forward}`TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily_family_of_contMDiff_pullback`).
+This holds when $`\Phi p = \varphi` is fixed and $`\gamma_p t` is jointly smooth
+({forward}`TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily_family`), and when $`\Phi p` and
+its inverse are moreover jointly smooth
+({forward}`TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily_family_of_contMDiff`).
 
-For a diffeomorphism `e` conjugating `φ` to `ψ`, the seam extension of the pulled-back path `e^* γ'`
-for `φ` is the pullback along `e` of the seam extension of `γ'` for `ψ`
-(`TauCeti.SmoothMappingTorus.seamExtension_pullback`).
+For a diffeomorphism $`e` conjugating $`\varphi` to $`\psi`, the seam extension of the pulled-back
+path $`e^* \gamma'` for $`\varphi` is the pullback along $`e` of the seam extension of $`\gamma'`
+for $`\psi` ({forward}`TauCeti.SmoothMappingTorus.seamExtension_pullback`).
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.seamExtension φ γ`: the path `t ↦ (φ ^ ⌊t⌋)^* γ (t - ⌊t⌋)`.
-* `TauCeti.SmoothMappingTorus.seamExtensionFamily φ γ`: the vertical family on `(ℝ × ℝ) × M`.
+* {forward}`TauCeti.SmoothMappingTorus.seamExtension` φ γ: the path
+  $`t \mapsto (\varphi^{\lfloor t\rfloor})^* \gamma(t - \lfloor t\rfloor)`.
+* {forward}`TauCeti.SmoothMappingTorus.seamExtensionFamily` φ γ: the vertical family on
+  $`(\mathbb{R} \times \mathbb{R}) \times M`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.eq_seamExtension_iff`: the seam extension is the unique path
-  satisfying the seam rule and agreeing with `γ` on `[0, 1)`.
-* `TauCeti.SmoothMappingTorus.mfderiv_symm_seamExtensionFamily`: the seam identity.
-* `TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily`: smoothness for a smooth
+* {forward}`TauCeti.SmoothMappingTorus.eq_seamExtension_iff`: the seam extension is the unique path
+  satisfying the seam rule and agreeing with $`\gamma` on $`[0, 1)`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_symm_seamExtensionFamily`: the seam identity.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_seamExtensionFamily`: smoothness for a smooth
   collar-constant path.
-* `TauCeti.SmoothMappingTorus.compatible_suspensionAlmostComplexStructure_seamExtensionFamily`:
-  the descended structure is compatible with `Ω`.
+* {forward}`TauCeti.SmoothMappingTorus.compatible_suspensionAlmostComplexStructure_seamExtensionFamily`:
+  the descended structure is compatible with $`\Omega`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
-  `ℝ × Y_φ`).
+  $`\mathbb{R} \times Y_{\varphi}`).
 -/
 
 public noncomputable section
@@ -89,9 +98,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-! ### The seam extension of a path -/
 
 variable (φ) in
-/-- The seam extension of a path `γ` of almost complex structures on `M`: at time `t` it is the
-pullback `(φ ^ ⌊t⌋)^* γ (t - ⌊t⌋)`. It agrees with `γ` on `[0, 1)` and satisfies the seam rule
-`J_(t + 1) = φ^* J_t`. -/
+/-- The seam extension of a path {lean}`γ` of almost complex structures on {lean}`M`: at time
+{lean}`t` it is the pullback $`(\varphi^{\lfloor t\rfloor})^* \gamma(t - \lfloor t\rfloor)`. It
+agrees with {lean}`γ` on $`[0, 1)` and satisfies the seam rule $`J_{t + 1} = \varphi^* J_t`. -/
 def seamExtension (γ : ℝ → SmoothAlmostComplexStructure I M) (t : ℝ) :
     SmoothAlmostComplexStructure I M :=
   (γ (Int.fract t)).pullback (φ ^ ⌊t⌋)
@@ -101,33 +110,34 @@ variable {γ : ℝ → SmoothAlmostComplexStructure I M}
 theorem seamExtension_def (t : ℝ) :
     seamExtension φ γ t = (γ (Int.fract t)).pullback (φ ^ ⌊t⌋) := (rfl)
 
-/-- On `[0, 1)` the seam extension of `γ` is `γ`. -/
+/-- On $`[0, 1)` the seam extension of {lean}`γ` is {lean}`γ`. -/
 theorem seamExtension_of_mem_Ico {t : ℝ} (ht : t ∈ Ico (0 : ℝ) 1) : seamExtension φ γ t = γ t := by
   rw [seamExtension_def, Int.fract_eq_self.2 ht, Int.floor_eq_zero_iff.2 ht, zpow_zero,
     SmoothAlmostComplexStructure.pullback_one]
 
-/-- The seam extension at time `t + k` is the pullback by `φ ^ k` of the seam extension at
-time `t`. -/
+/-- The seam extension at time $`t + k` is the pullback by $`\varphi^k` of the seam extension at
+time {lean}`t`. -/
 theorem seamExtension_add_intCast (t : ℝ) (k : ℤ) :
     seamExtension φ γ (t + k) = (seamExtension φ γ t).pullback (φ ^ k) := by
   rw [seamExtension_def, seamExtension_def, Int.fract_add_intCast, Int.floor_add_intCast,
     zpow_add, SmoothAlmostComplexStructure.pullback_mul]
 
-/-- **The seam rule.** The seam extension at time `t + 1` is the pullback by `φ` of the seam
-extension at time `t`. -/
+/-- *The seam rule.* The seam extension at time $`t + 1` is the pullback by {lean}`φ` of the seam
+extension at time {lean}`t`. -/
 theorem seamExtension_add_one (t : ℝ) :
     seamExtension φ γ (t + 1) = (seamExtension φ γ t).pullback φ := by
   simpa using seamExtension_add_intCast (φ := φ) (γ := γ) t 1
 
-/-- On `[k, k + 1)` the seam extension of `γ` is `t ↦ (φ ^ k)^* γ (t - k)`. -/
+/-- On $`[k, k + 1)` the seam extension of {lean}`γ` is $`t \mapsto (\varphi^k)^* \gamma(t - k)`. -/
 theorem seamExtension_of_mem_Ico_intCast {k : ℤ} {t : ℝ} (ht : t ∈ Ico (k : ℝ) (k + 1)) :
     seamExtension φ γ t = (γ (t - k)).pullback (φ ^ k) := by
   have h := seamExtension_add_intCast (φ := φ) (γ := γ) (t - k) k
   rwa [sub_add_cancel,
     seamExtension_of_mem_Ico (t := t - k) ⟨by linarith [ht.1], by linarith [ht.2]⟩] at h
 
-/-- **Uniqueness of the seam extension.** A path `K` is the seam extension of `γ` exactly when it
-satisfies the seam rule `K (t + 1) = φ^* K t` and agrees with `γ` on `[0, 1)`. -/
+/-- *Uniqueness of the seam extension.* A path {lean}`K` is the seam extension of {lean}`γ` exactly
+when it satisfies the seam rule $`K(t + 1) = \varphi^* K(t)` and agrees with {lean}`γ` on $`[0, 1)`.
+-/
 theorem eq_seamExtension_iff {K : ℝ → SmoothAlmostComplexStructure I M} :
     K = seamExtension φ γ ↔ (∀ t, K (t + 1) = (K t).pullback φ) ∧ EqOn K γ (Ico 0 1) := by
   refine ⟨?_, fun ⟨hK, hKγ⟩ ↦ funext fun t ↦ ?_⟩
@@ -154,9 +164,9 @@ theorem eq_seamExtension_iff {K : ℝ → SmoothAlmostComplexStructure I M} :
   have h := hKz ⌊t⌋ (Int.fract t)
   rwa [Int.fract_add_floor, hKγ ⟨Int.fract_nonneg t, Int.fract_lt_one t⟩] at h
 
-/-- On the collar `[k - 1, k)` below the integer `k`, the seam extension is still given by the
-formula `(φ ^ k)^* γ (t - k)` on `[k, k + 1)`, provided `γ` is `γ 0` at `t - k` and `φ^* γ 0` at
-`t - k + 1`. -/
+/-- On the collar $`[k - 1, k)` below the integer {lean}`k`, the seam extension is still given by
+the formula $`(\varphi^k)^* \gamma(t - k)` on $`[k, k + 1)`, provided {lean}`γ` is {lean}`γ 0` at
+$`t - k` and $`\varphi^* \gamma(0)` at $`t - k + 1`. -/
 theorem seamExtension_eq_pullback_of_mem_Ico_sub_one {k : ℤ} {t : ℝ}
     (ht : t ∈ Ico ((k : ℝ) - 1) k) (h₀ : γ (t - k) = γ 0)
     (h₁ : γ (t - k + 1) = (γ 0).pullback φ) :
@@ -166,9 +176,9 @@ theorem seamExtension_eq_pullback_of_mem_Ico_sub_one {k : ℤ} {t : ℝ}
     h₀, show t - ((k - 1 : ℤ) : ℝ) = t - k + 1 by push_cast; ring, h₁,
     ← SmoothAlmostComplexStructure.pullback_mul, ← zpow_one_add, add_sub_cancel]
 
-/-- On the collar `[k + 1, k + 2)` above the integer `k + 1`, the seam extension is still given by
-the formula `(φ ^ k)^* γ (t - k)` on `[k, k + 1)`, provided `γ` is `γ 0` at `t - k - 1` and
-`φ^* γ 0` at `t - k`. -/
+/-- On the collar $`[k + 1, k + 2)` above the integer $`k + 1`, the seam extension is still given by
+the formula $`(\varphi^k)^* \gamma(t - k)` on $`[k, k + 1)`, provided {lean}`γ` is {lean}`γ 0` at
+$`t - k - 1` and $`\varphi^* \gamma(0)` at $`t - k`. -/
 theorem seamExtension_eq_pullback_of_mem_Ico_add_one {k : ℤ} {t : ℝ}
     (ht : t ∈ Ico ((k : ℝ) + 1) (k + 2)) (h₀ : γ (t - k - 1) = γ 0)
     (h₁ : γ (t - k) = (γ 0).pullback φ) :
@@ -180,8 +190,8 @@ theorem seamExtension_eq_pullback_of_mem_Ico_add_one {k : ℤ} {t : ℝ}
 
 variable {σ : SmoothTwoForm I M}
 
-/-- If `φ` preserves `σ` and `γ` is `σ`-compatible on `[0, 1)`, every structure of the seam
-extension is `σ`-compatible. -/
+/-- If {lean}`φ` preserves {lean}`σ` and {lean}`γ` is {lean}`σ`-compatible on $`[0, 1)`, every
+structure of the seam extension is {lean}`σ`-compatible. -/
 theorem compatible_seamExtension (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
     (hγ : ∀ t ∈ Ico (0 : ℝ) 1, σ.Compatible (γ t)) (t : ℝ) :
     σ.Compatible (seamExtension φ γ t) := by
@@ -191,8 +201,8 @@ theorem compatible_seamExtension (hσ : SmoothForm.mpullback φ φ.contMDiff σ 
 /-! ### The vertical family -/
 
 variable (φ γ) in
-/-- The vertical family on `(ℝ × ℝ) × M` of the seam extension of `γ`: at `((s, t), x)` it is the
-seam extension at time `t`, at `x`, independent of `s`. -/
+/-- The vertical family on $`(\mathbb{R} \times \mathbb{R}) \times M` of the seam extension of
+{lean}`γ`: at $`((s, t), x)` it is the seam extension at time $`t`, at $`x`, independent of $`s`. -/
 def seamExtensionFamily (p : (ℝ × ℝ) × M) : AlmostComplexStructure (TangentSpace I p.2) :=
   (seamExtension φ γ p.1.2).almostComplexStructureAt p.2
 
@@ -204,20 +214,21 @@ theorem seamExtensionFamily_apply (p : (ℝ × ℝ) × M) (v : TangentSpace I p.
     seamExtensionFamily φ γ p v = seamExtension φ γ p.1.2 p.2 v :=
   SmoothAlmostComplexStructure.almostComplexStructureAt_apply _ _ _
 
-/-- The vertical family at `((s, t), x)`, as a continuous linear map, is the endomorphism at `x` of
-the seam extension at time `t`. -/
+/-- The vertical family at $`((s, t), x)`, as a continuous linear map, is the endomorphism at $`x`
+of the seam extension at time $`t`. -/
 theorem toContinuousLinearMap_seamExtensionFamily (p : (ℝ × ℝ) × M) :
     LinearMap.toContinuousLinearMap (seamExtensionFamily φ γ p).toLinearMap =
       (seamExtension φ γ p.1.2).toEndomorphism p.2 :=
   SmoothAlmostComplexStructure.toContinuousLinearMap_almostComplexStructureAt _ _
 
-/-- The vertical family is periodic in `s`. -/
+/-- The vertical family is periodic in $`s`. -/
 theorem seamExtensionFamily_add_fst (p : (ℝ × ℝ) × M) :
     seamExtensionFamily φ γ (p.1 + (1, 0), p.2) = seamExtensionFamily φ γ p := by
   simp [seamExtensionFamily]
 
-/-- The seam identity `dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹` of the vertical
-family. -/
+/-- The seam identity
+$`d\varphi^{-1} \circ K_{(s, t), x} = K_{(s, t + 1), \varphi^{-1}(x)} \circ d\varphi^{-1}` of the
+vertical family. -/
 theorem mfderiv_symm_seamExtensionFamily (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2) :
     mfderiv I I φ.symm p.2 (seamExtensionFamily φ γ p v) =
       seamExtensionFamily φ γ (p.1 + (0, 1), φ.symm p.2) (mfderiv I I φ.symm p.2 v) := by
@@ -227,8 +238,8 @@ theorem mfderiv_symm_seamExtensionFamily (p : (ℝ × ℝ) × M) (v : TangentSpa
   rw [seamExtensionFamily_apply, seamExtensionFamily_apply, Prod.snd_add, ← hpull,
     SmoothAlmostComplexStructure.mfderiv_pullback_apply]
 
-/-- If `φ` preserves the nondegenerate form `σ` and `γ` is `σ`-compatible on `[0, 1)`, every
-member of the vertical family is compatible with `σ`. -/
+/-- If {lean}`φ` preserves the nondegenerate form {lean}`σ` and {lean}`γ` is {lean}`σ`-compatible on
+$`[0, 1)`, every member of the vertical family is compatible with {lean}`σ`. -/
 theorem compatible_seamExtensionFamily (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
     (hγ : ∀ t ∈ Ico (0 : ℝ) 1, σ.Compatible (γ t)) (hσn : σ.IsNondegenerate)
     (p : (ℝ × ℝ) × M) :
@@ -243,9 +254,10 @@ variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [Topolog
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
   {Φ : P → M ≃ₘ⟮I, I⟯ M} {γ : P → ℝ → SmoothAlmostComplexStructure I M}
 
-/-- For paths `γ_p` which are constant near time `0` and equal to `(Φ p)^* γ_p 0` near time `1`,
-uniformly near each parameter, the seam extension of `γ_p` for `Φ p` is given near each `(p₀, t₀)`
-by the formula `(Φ p ^ k)^* γ_p (t - k)` for `k = ⌊t₀⌋`. -/
+/-- For paths $`\gamma_p` which are constant near time $`0` and equal to $`\Phi(p)^* \gamma_p(0)`
+near time $`1`, uniformly near each parameter, the seam extension of $`\gamma_p` for $`\Phi p` is
+given near each $`(p_0, t_0)` by the formula $`(\Phi(p)^k)^* \gamma_p(t - k)` for
+$`k = \lfloor t_0\rfloor`. -/
 private theorem eventually_seamExtension_eq_pullback
     (h₀ : ∀ p, ∀ᶠ q in 𝓝 (p, (0 : ℝ)), γ q.1 q.2 = γ q.1 0)
     (h₁ : ∀ p, ∀ᶠ q in 𝓝 (p, (1 : ℝ)), γ q.1 q.2 = (γ q.1 0).pullback (Φ q.1))
@@ -274,11 +286,12 @@ private theorem eventually_seamExtension_eq_pullback
     · exact seamExtension_eq_pullback_of_mem_Ico_sub_one ⟨hq.1.le, hlt⟩ hq₀ hq₁
     · exact seamExtension_of_mem_Ico_intCast ⟨hge, hq.2⟩
 
-/-- Let `Φ p` be diffeomorphisms of `M` and `γ_p` paths of almost complex structures, depending on
-a parameter `p` in a manifold `P`, such that `γ_p` is constant near time `0` and equal to
-`(Φ p)^* γ_p 0` near time `1`, uniformly near each parameter. If the pullbacks `(Φ p ^ k)^* γ_p t`
-are jointly smooth in `(p, t, x)` for every integer `k`, then the vertical families of the seam
-extensions are jointly smooth in `(p, ((s, t), x))`. -/
+/-- Let $`\Phi p` be diffeomorphisms of {lean}`M` and $`\gamma_p` paths of almost complex
+structures, depending on a parameter $`p` in a manifold {lean}`P`, such that $`\gamma_p` is constant
+near time $`0` and equal to $`\Phi(p)^* \gamma_p(0)` near time $`1`, uniformly near each parameter.
+If the pullbacks $`(\Phi(p)^k)^* \gamma_p(t)` are jointly smooth in $`(p, t, x)` for every integer
+$`k`, then the vertical families of the seam extensions are jointly smooth in $`(p, ((s, t), x))`.
+-/
 theorem contMDiff_seamExtensionFamily_family_of_contMDiff_pullback
     (h₀ : ∀ p, ∀ᶠ q in 𝓝 (p, (0 : ℝ)), γ q.1 q.2 = γ q.1 0)
     (h₁ : ∀ p, ∀ᶠ q in 𝓝 (p, (1 : ℝ)), γ q.1 q.2 = (γ q.1 0).pullback (Φ q.1))
@@ -306,10 +319,10 @@ theorem contMDiff_seamExtensionFamily_family_of_contMDiff_pullback
   filter_upwards [hev] with q hq
   rw [toContinuousLinearMap_seamExtensionFamily, hq, Function.comp_apply]
 
-/-- For paths `γ_p` of almost complex structures depending smoothly on a parameter `p` in a
-manifold `P`, constant near time `0` and equal to `φ^* γ_p 0` near time `1` uniformly near each
-parameter, the vertical families of the seam extensions are jointly smooth in
-`(p, ((s, t), x))`. -/
+/-- For paths $`\gamma_p` of almost complex structures depending smoothly on a parameter $`p` in a
+manifold {lean}`P`, constant near time $`0` and equal to $`\varphi^* \gamma_p(0)` near time $`1`
+uniformly near each parameter, the vertical families of the seam extensions are jointly smooth in
+$`(p, ((s, t), x))`. -/
 theorem contMDiff_seamExtensionFamily_family
     (h₀ : ∀ p, ∀ᶠ q in 𝓝 (p, (0 : ℝ)), γ q.1 q.2 = γ q.1 0)
     (h₁ : ∀ p, ∀ᶠ q in 𝓝 (p, (1 : ℝ)), γ q.1 q.2 = (γ q.1 0).pullback φ)
@@ -325,10 +338,11 @@ theorem contMDiff_seamExtensionFamily_family
     fun k ↦ SmoothAlmostComplexStructure.contMDiff_pullback_family (φ ^ k)
       (J := fun r : P × ℝ ↦ γ r.1 r.2) hγ
 
-/-- Let `Φ p` be diffeomorphisms of `M` and `γ_p` paths of almost complex structures, depending on
-a parameter `p` in a manifold `P`, with `γ_p` constant near time `0` and equal to `(Φ p)^* γ_p 0`
-near time `1`, uniformly near each parameter. If `Φ p x`, `(Φ p)⁻¹ x` and `γ_p t x` are jointly
-smooth, the vertical families of the seam extensions are jointly smooth in `(p, ((s, t), x))`. -/
+/-- Let $`\Phi p` be diffeomorphisms of {lean}`M` and $`\gamma_p` paths of almost complex
+structures, depending on a parameter $`p` in a manifold {lean}`P`, with $`\gamma_p` constant near
+time $`0` and equal to $`\Phi(p)^* \gamma_p(0)` near time $`1`, uniformly near each parameter. If
+$`\Phi p x`, $`(\Phi p)^{-1} x` and $`\gamma_p t x` are jointly smooth, the vertical families of the
+seam extensions are jointly smooth in $`(p, ((s, t), x))`. -/
 theorem contMDiff_seamExtensionFamily_family_of_contMDiff [IsManifold IP ∞ P]
     (h₀ : ∀ p, ∀ᶠ q in 𝓝 (p, (0 : ℝ)), γ q.1 q.2 = γ q.1 0)
     (h₁ : ∀ p, ∀ᶠ q in 𝓝 (p, (1 : ℝ)), γ q.1 q.2 = (γ q.1 0).pullback (Φ q.1))
@@ -359,9 +373,9 @@ theorem contMDiff_seamExtensionFamily_family_of_contMDiff [IsManifold IP ∞ P]
 
 end Family
 
-/-- For a smooth path `γ` of almost complex structures which is constant near time `0` and equal
-to `φ^* γ 0` near time `1`, the vertical family of its seam extension is jointly smooth in
-`((s, t), x)`. -/
+/-- For a smooth path {lean}`γ` of almost complex structures which is constant near time $`0` and
+equal to $`\varphi^* \gamma(0)` near time $`1`, the vertical family of its seam extension is jointly
+smooth in $`((s, t), x)`. -/
 theorem contMDiff_seamExtensionFamily (h₀ : ∀ᶠ t in 𝓝 0, γ t = γ 0)
     (h₁ : ∀ᶠ t in 𝓝 1, γ t = (γ 0).pullback φ)
     (hγ : ContMDiff (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -379,9 +393,10 @@ theorem contMDiff_seamExtensionFamily (h₀ : ∀ᶠ t in 𝓝 0, γ t = γ 0)
     (hγ.comp ((contMDiff_snd.comp contMDiff_fst).prodMk contMDiff_snd))).comp
     (contMDiff_snd.prodMk contMDiff_id)
 
-/-- If `φ` preserves the nondegenerate form `σ` and `γ` is `σ`-compatible on `[0, 1)`, the block
-structure on `(ℝ / ℤ) × Y_φ` descended from the vertical family of the seam extension of `γ` is
-compatible with `Ω = ds ∧ dt + σ_v`. -/
+/-- If {lean}`φ` preserves the nondegenerate form {lean}`σ` and {lean}`γ` is {lean}`σ`-compatible on
+$`[0, 1)`, the block structure on $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` descended from the
+vertical family of the seam extension of {lean}`γ` is compatible with
+$`\Omega = ds \land dt + \sigma_v`. -/
 theorem compatible_suspensionAlmostComplexStructure_seamExtensionFamily [T2Space M]
     [LocallyCompactSpace M] (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
     (hγ : ∀ t ∈ Ico (0 : ℝ) 1, σ.Compatible (γ t)) (hσn : σ.IsNondegenerate)
@@ -404,18 +419,19 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   (e : M ≃ₘ⟮I, I'⟯ N) (h : Semiconj e φ ψ)
 
 include h in
-/-- For a diffeomorphism `e` conjugating `φ` to `ψ` and a path `γ` which is the pullback along `e`
-of a path `γ'` on `[0, 1)`, the seam extension of `γ` for `φ` is the pullback along `e` of the
-seam extension of `γ'` for `ψ`. -/
+/-- For a diffeomorphism {lean}`e` conjugating {lean}`φ` to {lean}`ψ` and a path {lean}`γ` which is
+the pullback along {lean}`e` of a path {lean}`γ'` on $`[0, 1)`, the seam extension of {lean}`γ` for
+{lean}`φ` is the pullback along {lean}`e` of the seam extension of {lean}`γ'` for {lean}`ψ`. -/
 theorem seamExtension_pullback (hγ : ∀ t ∈ Ico (0 : ℝ) 1, γ t = (γ' t).pullback e) (t : ℝ) :
     seamExtension φ γ t = (seamExtension ψ γ' t).pullback e := by
   rw [seamExtension_def, seamExtension_def, hγ _ ⟨Int.fract_nonneg t, Int.fract_lt_one t⟩,
     SmoothAlmostComplexStructure.pullback_zpow_pullback_of_semiconj e h]
 
 include h in
-/-- For a diffeomorphism `e` conjugating `φ` to `ψ` and a path `γ` which is the pullback along `e`
-of a path `γ'` on `[0, 1)`, the differentials of `e` intertwine the vertical family of the seam
-extension of `γ` for `φ` with that of `γ'` for `ψ`. -/
+/-- For a diffeomorphism {lean}`e` conjugating {lean}`φ` to {lean}`ψ` and a path {lean}`γ` which is
+the pullback along {lean}`e` of a path {lean}`γ'` on $`[0, 1)`, the differentials of {lean}`e`
+intertwine the vertical family of the seam extension of {lean}`γ` for {lean}`φ` with that of
+{lean}`γ'` for {lean}`ψ`. -/
 theorem mfderiv_seamExtensionFamily_of_semiconj
     (hγ : ∀ t ∈ Ico (0 : ℝ) 1, γ t = (γ' t).pullback e) (p : (ℝ × ℝ) × M)
     (v : TangentSpace I p.2) :

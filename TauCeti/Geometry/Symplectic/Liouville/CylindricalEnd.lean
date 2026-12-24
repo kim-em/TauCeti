@@ -7,42 +7,50 @@ module
 
 public import TauCeti.Geometry.Symplectic.Liouville.LinearAtInfinity
 import TauCeti.Geometry.Manifold.Flow.HittingTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the radial coordinate on the cylindrical end
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`), with
-Liouville field `Z` and Liouville flow `ψ`, and let `r = TauCeti.liouvilleRadialCoordinate Z W` be
-the radial coordinate of its cylindrical end. It is `1` on `W` and `e^t` at the point `ψ_t(y)`
-reached from a boundary point `y` in time `t ≥ 0`. This file proves that `r` is a smooth function
-on the cylindrical end `M \ W` and that the Liouville field is `r ∂_r` there, `dr(Z) = r`.
-So a Hamiltonian linear at infinity is smooth on the part of the cylindrical end where it equals
-`a r + b`, and there its Hamiltonian vector field can be computed from `dr`.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`), with Liouville field $`Z` and Liouville flow $`\psi`, and
+let $`r` = {name}`TauCeti.liouvilleRadialCoordinate` of $`Z` and $`W` be the radial coordinate of
+its cylindrical end. It is $`1` on $`W` and $`e^t` at the point $`\psi_t(y)` reached from a boundary
+point $`y` in time $`t \ge 0`. This file proves that $`r` is a smooth function on the cylindrical
+end $`M \setminus W` and that the Liouville field is $`r \partial_r` there,
+$`\operatorname{dr}(Z) = r`. So a Hamiltonian linear at infinity is smooth on the part of the
+cylindrical end where it equals $`a r + b`, and there its Hamiltonian vector field can be computed
+from $`\operatorname{dr}`.
 
-At the boundary of `W` the radial coordinate is only continuous: it is constant on `W` and grows
-like `e^t` along the outgoing trajectories.
+At the boundary of $`W` the radial coordinate is only continuous: it is constant on $`W` and grows
+like $`e^t` along the outgoing trajectories.
 
-The identity `dr(Z) = r` is the infinitesimal form of `r(ψ_s x) = e^s r(x)`.
+The identity $`\operatorname{dr}(Z) = r` is the infinitesimal form of $`r(\psi_s x) = e^s r(x)`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.contMDiffAt_log_liouvilleRadialCoordinate`: the logarithm of the
-  radial coordinate, the exit time from the boundary of `W`, is smooth outside the Liouville domain.
-* `TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleRadialCoordinate`,
-  `TauCeti.IsLiouvilleCompletion.contMDiffOn_liouvilleRadialCoordinate`: the radial coordinate is
-  smooth outside the Liouville domain.
-* `TauCeti.IsLiouvilleCompletion.contMDiff_of_eq_of_lt`: a map that agrees with a smooth map on
-  `{r < R}` for some `R > 1` and is smooth outside the Liouville domain is smooth.
-* `TauCeti.IsLiouvilleCompletion.contMDiff_comp_liouvilleRadialCoordinate`: a smooth function of
-  the radial coordinate that is constant for `r` near `1` is smooth on the whole completion.
-* `TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleRadialCoordinate_apply`: the Liouville field
-  differentiates the radial coordinate to itself outside the Liouville domain, `dr(Z) = r`.
+* {forward}`TauCeti.IsLiouvilleCompletion.contMDiffAt_log_liouvilleRadialCoordinate`: the logarithm
+  of the radial coordinate, the exit time from the boundary of $`W`, is smooth outside the Liouville
+  domain.
+* {forward}`TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleRadialCoordinate`,
+  {forward}`TauCeti.IsLiouvilleCompletion.contMDiffOn_liouvilleRadialCoordinate`: the radial
+  coordinate is smooth outside the Liouville domain.
+* {forward}`TauCeti.IsLiouvilleCompletion.contMDiff_of_eq_of_lt`: a map that agrees with a smooth
+  map on $`\{r < R\}` for some $`R > 1` and is smooth outside the Liouville domain is smooth.
+* {forward}`TauCeti.IsLiouvilleCompletion.contMDiff_comp_liouvilleRadialCoordinate`: a smooth
+  function of the radial coordinate that is constant for $`r` near $`1` is smooth on the whole
+  completion.
+* {forward}`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleRadialCoordinate_apply`: the Liouville
+  field differentiates the radial coordinate to itself outside the Liouville domain,
+  $`\operatorname{dr}(Z) = r`.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (completions and Hamiltonians linear at infinity).
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1.
 -/
 
@@ -61,9 +69,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M} {Z : (x : M) → TangentSpace I x}
   {x : M}
 
-/-- On a completion of the Liouville domain `W`, the logarithm of the radial coordinate, the time
-`log r(x)` at which the trajectory through `x` leaves the boundary of `W`, is smooth at every point
-outside `W`. -/
+/-- On a completion of the Liouville domain {lean}`W`, the logarithm of the radial coordinate, the
+time $`\log r(x)` at which the trajectory through {lean}`x` leaves the boundary of {lean}`W`, is
+smooth at every point outside {lean}`W`. -/
 theorem contMDiffAt_log_liouvilleRadialCoordinate (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W) :
     ContMDiffAt I 𝓘(ℝ) (⊤ : ℕ∞) (fun x' ↦ Real.log (liouvilleRadialCoordinate Z W x')) x := by
@@ -99,8 +107,8 @@ theorem contMDiffAt_log_liouvilleRadialCoordinate (h : IsLiouvilleCompletion ω 
     rw [this, Real.log_exp]
   exact (contDiff_neg.contMDiff.contMDiffAt.comp x hT).congr_of_eventuallyEq heq
 
-/-- **The radial coordinate is smooth on the cylindrical end.** On a completion of the Liouville
-domain `W`, the radial coordinate is smooth at every point outside `W`. -/
+/-- *The radial coordinate is smooth on the cylindrical end.* On a completion of the Liouville
+domain {lean}`W`, the radial coordinate is smooth at every point outside {lean}`W`. -/
 theorem contMDiffAt_liouvilleRadialCoordinate (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W) :
     ContMDiffAt I 𝓘(ℝ) (⊤ : ℕ∞) (liouvilleRadialCoordinate Z W) x :=
@@ -115,9 +123,9 @@ theorem contMDiffOn_liouvilleRadialCoordinate (h : IsLiouvilleCompletion ω α W
     ContMDiffOn I 𝓘(ℝ) (⊤ : ℕ∞) (liouvilleRadialCoordinate Z W) Wᶜ :=
   fun _ hx ↦ (h.contMDiffAt_liouvilleRadialCoordinate hZ hx).contMDiffWithinAt
 
-/-- **Gluing across the boundary of the Liouville domain.** On a completion of the Liouville domain
-`W`, a map which agrees with a `Cⁿ` map on `{r < R}`, for some `R > 1`, and is `Cⁿ` at every point
-outside `W`, is `Cⁿ`. -/
+/-- *Gluing across the boundary of the Liouville domain.* On a completion of the Liouville domain
+{lean}`W`, a map which agrees with a $`C^n` map on $`\{r < R\}`, for some $`R > 1`, and is $`C^n` at
+every point outside {lean}`W`, is $`C^n`. -/
 theorem contMDiff_of_eq_of_lt (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ} (hR : 1 < R) {E' H' N : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
@@ -133,10 +141,10 @@ theorem contMDiff_of_eq_of_lt (h : IsLiouvilleCompletion ω α W)
       continuous_const).mem_nhds hxR] with y hy using hfg y hy
   · exact hf x hx
 
-/-- **A function of the radial coordinate that is constant near `W` is smooth.** On a completion
-of the Liouville domain `W`, let `φ` be a `Cⁿ` function that is constant on `[1, c]` for some
-`c > 1`. Then `φ ∘ r` is `Cⁿ` on the whole completion, although the radial coordinate `r` is only
-continuous along the boundary of `W`. -/
+/-- *A function of the radial coordinate that is constant near {lean}`W` is smooth.* On a completion
+of the Liouville domain {lean}`W`, let {lean}`φ` be a $`C^n` function that is constant on $`[1, c]`
+for some $`c > 1`. Then $`\varphi \circ r` is $`C^n` on the whole completion, although the radial
+coordinate $`r` is only continuous along the boundary of {lean}`W`. -/
 theorem contMDiff_comp_liouvilleRadialCoordinate (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {φ : ℝ → ℝ} {n : ℕ∞} (hφ : ContDiff ℝ n φ) {c : ℝ}
     (hc : 1 < c) (hφc : ∀ s ∈ Icc 1 c, φ s = φ 1) :
@@ -146,8 +154,8 @@ theorem contMDiff_comp_liouvilleRadialCoordinate (h : IsLiouvilleCompletion ω �
       ((h.contMDiffAt_liouvilleRadialCoordinate hZ hx).of_le (by exact_mod_cast le_top)))
     contMDiff_const fun x hx ↦ hφc _ ⟨one_le_liouvilleRadialCoordinate Z W x, hx.le⟩
 
-/-- **The Liouville field is `r ∂_r` on the cylindrical end.** Outside the Liouville domain, the
-Liouville field differentiates the radial coordinate to itself, `dr(Z) = r`. -/
+/-- *The Liouville field is $`r \partial_r` on the cylindrical end.* Outside the Liouville domain,
+the Liouville field differentiates the radial coordinate to itself, $`\operatorname{dr}(Z) = r`. -/
 theorem mvfderiv_liouvilleRadialCoordinate_apply (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W) :
     mvfderiv I (liouvilleRadialCoordinate Z W) x (Z x) = liouvilleRadialCoordinate Z W x := by

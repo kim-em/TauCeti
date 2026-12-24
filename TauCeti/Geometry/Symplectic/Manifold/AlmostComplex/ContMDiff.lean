@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures of finite regularity
 
-`TauCeti.ContMDiffAlmostComplexStructure I n M` is a `Cⁿ` section of the tangent
-endomorphism bundle whose square is minus the identity in every fibre. The regularity
-parameter `n : ℕ∞` includes continuous structures and the smooth endpoint.
+{forward}`TauCeti.ContMDiffAlmostComplexStructure` applied to $`I`, $`n` and $`M` is a $`C^n`
+section of the tangent endomorphism bundle whose square is minus the identity in every fibre. The
+regularity parameter {forward_lean (ns := TauCeti)}`(n : ℕ∞)` includes continuous structures and the
+smooth endpoint.
 
-`TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv` identifies the infinite-regularity
-carrier with the existing `SmoothAlmostComplexStructure`. Forgetting regularity preserves the
-underlying section and commutes with evaluation. Applying a structure to a vector field along a
-map preserves every regularity order at most that of the structure. On a manifold modelled on a
-nontrivial space no fibre is the identity (`toEndomorphism_ne_id`).
+{forward}`TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv` identifies the infinite-regularity
+carrier with the existing
+{name (full := TauCeti.SmoothAlmostComplexStructure)}`SmoothAlmostComplexStructure`. Forgetting
+regularity preserves the underlying section and commutes with evaluation. Applying a structure to a
+vector field along a map preserves every regularity order at most that of the structure. On a
+manifold modelled on a nontrivial space no fibre is the identity
+({forward (full := TauCeti.ContMDiffAlmostComplexStructure.toEndomorphism_ne_id)}`toEndomorphism_ne_id`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.2 (almost complex structures) and Appendix B (finite regularity).
 -/
 
@@ -38,8 +44,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- A `Cⁿ` tangent endomorphism whose square is minus the identity in every fibre.
-The ambient manifold is smooth; the structure need only have regularity `n`. -/
+/-- A $`C^n` tangent endomorphism whose square is minus the identity in every fibre.
+The ambient manifold is smooth; the structure need only have regularity {lean}`n`. -/
 structure ContMDiffAlmostComplexStructure (I : ModelWithCorners ℝ E H) (n : ℕ∞) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] where
   /-- The underlying endomorphism section with its specified regularity. -/
@@ -75,7 +81,7 @@ def almostComplexStructureAt (J : ContMDiffAlmostComplexStructure I n M) (x : M)
     ext v
     exact congrArg (fun A : TangentSpace I x →L[ℝ] TangentSpace I x ↦ A v) (J.square_neg x)
 
-/-- The defining identity `J² = -1`, as a product in the ring of endomorphisms of a fibre. -/
+/-- The defining identity $`J^2 = -1`, as a product in the ring of endomorphisms of a fibre. -/
 @[simp]
 theorem toEndomorphism_mul_self (J : ContMDiffAlmostComplexStructure I n M) (x : M) :
     J.toEndomorphism x * J.toEndomorphism x = -1 := by
@@ -87,7 +93,7 @@ theorem almostComplexStructureAt_toLinearMap (J : ContMDiffAlmostComplexStructur
     (x : M) :
     (J.almostComplexStructureAt x).toLinearMap = (J.toEndomorphism x).toLinearMap := (rfl)
 
-/-- The defining identity `J² = -1`, as a product of the underlying linear maps of a fibre. -/
+/-- The defining identity $`J^2 = -1`, as a product of the underlying linear maps of a fibre. -/
 @[simp]
 theorem coe_toEndomorphism_mul_self (J : ContMDiffAlmostComplexStructure I n M) (x : M) :
     ((J.toEndomorphism x : TangentSpace I x →ₗ[ℝ] TangentSpace I x)) * J.toEndomorphism x = -1 := by
@@ -104,7 +110,7 @@ theorem apply_apply (J : ContMDiffAlmostComplexStructure I n M) (x : M)
   (J.almostComplexStructureAt x).apply_apply v
 
 /-- No fibre of an almost complex structure is the identity, at any regularity: the identity
-squares to itself, and `id ≠ -id` on a nontrivial real vector space. -/
+squares to itself, and $`id \ne -id` on a nontrivial real vector space. -/
 theorem toEndomorphism_ne_id [Nontrivial E] (J : ContMDiffAlmostComplexStructure I n M) (x : M) :
     J.toEndomorphism x ≠ ContinuousLinearMap.id ℝ (TangentSpace I x) := by
   intro h
@@ -293,7 +299,7 @@ section ModelSpace
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A `Cⁿ` field of continuous linear maps squaring to minus the identity defines a `Cⁿ`
+/-- A $`C^n` field of continuous linear maps squaring to minus the identity defines a $`C^n`
 almost complex structure on the model manifold. The field may depend on the base point. -/
 def ofModel (A : V → V →L[ℝ] V) (hA : ContDiff ℝ n A)
     (hAA : ∀ x v, A x (A x v) = -v) :
@@ -310,8 +316,8 @@ theorem ofModel_toEndomorphism_apply (A : V → V →L[ℝ] V) (hA : ContDiff �
     (ofModel A hA hAA).toEndomorphism x = A x :=
   Manifold.tangentEndomorphismOfModel_apply A hA x
 
-/-- On a model manifold, the endomorphism field of a `Cⁿ` structure is a `Cⁿ` map of
-normed spaces. This is the converse to `ofModel`. -/
+/-- On a model manifold, the endomorphism field of a $`C^n` structure is a $`C^n` map of
+normed spaces. This is the converse to {name}`ofModel`. -/
 theorem contDiff_toEndomorphism
     (J : ContMDiffAlmostComplexStructure (modelWithCornersSelf ℝ V) n V) :
     ContDiff ℝ n (show V → V →L[ℝ] V from fun x ↦ J.toEndomorphism x) := by
@@ -325,8 +331,8 @@ theorem contDiff_toEndomorphism
 
 end ModelSpace
 
-/-- Applying a `Cⁿ` structure to a `Cᵐ` vector field along a `Cᵐ` map preserves regularity
-whenever `m ≤ n`. This includes `m = 0`. -/
+/-- Applying a $`C^n` structure to a $`C^m` vector field along a $`C^m` map preserves regularity
+whenever $`m \le n`. This includes $`m = 0`. -/
 theorem contMDiff_apply {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
     [TopologicalSpace N] [ChartedSpace H' N]

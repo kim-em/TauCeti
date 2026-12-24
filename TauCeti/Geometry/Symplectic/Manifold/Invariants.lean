@@ -9,60 +9,67 @@ public import TauCeti.Geometry.Manifold.GroupAction.TangentRepresentation
 public import TauCeti.Geometry.Manifold.Riemannian.Isometry.Action
 public import TauCeti.Geometry.Symplectic.Invariants
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant tangent vectors of groups of symplectomorphisms
 
-Let a group `G` act on a manifold `M` by smooth maps, and let `σ` be a nondegenerate two-form on
-`M`. If the stabilizer of a point `x` acts by maps `y ↦ g • y` preserving `σ`, its tangent
-representation on `T_x M`, `g ↦ d(g • ·)_x`, acts by linear symplectic maps of `(T_x M, σ_x)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_tangentRepresentation`). Its invariant
-vectors form a symplectic subspace of `T_x M` in two situations:
+Let a group $`G` act on a manifold $`M` by smooth maps, and let $`\sigma` be a nondegenerate
+two-form on $`M`. If the stabilizer of a point $`x` acts by maps $`y \mapsto g \cdot y` preserving
+$`\sigma`, its tangent representation on $`T_x M`, $`g \mapsto d(g \cdot \cdot)_x`, acts by linear
+symplectic maps of $`(T_x M, \sigma_x)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_tangentRepresentation`). Its
+invariant vectors form a symplectic subspace of $`T_x M` in two situations:
 
-* The differentials at `x` of the stabilizer preserve a Riemannian metric on `M`, for instance
-  because `G` acts by isometries. No topology on `G` is needed: the tangent representation is then
-  orthogonal (`TauCeti.inner_tangentRepresentation_apply`), so it commutes with the polar
-  normalization of `σ_x`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation_of_inner`).
-* `G` is a compact group, itself a manifold, acting by a smooth map `G × M → M` on a Hausdorff
-  manifold. The tangent representation is then a continuous representation of a compact group
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation`).
+* The differentials at $`x` of the stabilizer preserve a Riemannian metric on $`M`, for instance
+  because $`G` acts by isometries. No topology on $`G` is needed: the tangent representation is then
+  orthogonal ({name}`TauCeti.inner_tangentRepresentation_apply`), so it commutes with the polar
+  normalization of $`\sigma_x`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation_of_inner`).
+* $`G` is a compact group, itself a manifold, acting by a smooth map $`G \times M \to M` on a
+  Hausdorff manifold. The tangent representation is then a continuous representation of a compact
+  group
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation`).
 
 In both cases the stabilizer acts on the symplectic complement by the normal representation
-`TauCeti.SymplecticForm.normalSubrepresentation`, which has no nonzero fixed vector.
+{name}`TauCeti.SymplecticForm.normalSubrepresentation`, which has no nonzero fixed vector.
 
-At a point of the fixed locus `M^G` of `G` the stabilizer is all of `G`, and its invariant vectors
-are the tangent vectors fixed by the differential of every element
-(`TauCeti.mem_invariants_tangentRepresentation_iff_of_mem_fixedPoints`). For a group of
-isometries, `M^G` is near each of its points the image of this subspace under the Riemannian
-exponential map, and the Riemannian logarithm is a smooth slice chart flattening `M^G` onto it
-(`TauCeti.Manifold.IsNormalDomain.isSliceChart_fixedPoints`,
-`TauCeti.exists_isSliceChart_fixedPoints`), and the results here show that this subspace is
-symplectic for `σ_x`; its dimension may vary from one fixed point to another. Wherever `M^G` is a
-submanifold whose tangent space is the space of invariant vectors, this shows that `σ` restricts
-to a nondegenerate two-form on it; when `σ` is moreover closed, so is its restriction, and `M^G`
-is a symplectic submanifold.
+At a point of the fixed locus $`M^G` of $`G` the stabilizer is all of $`G`, and its invariant
+vectors are the tangent vectors fixed by the differential of every element
+({name}`TauCeti.mem_invariants_tangentRepresentation_iff_of_mem_fixedPoints`). For a group of
+isometries, $`M^G` is near each of its points the image of this subspace under the Riemannian
+exponential map, and the Riemannian logarithm is a smooth slice chart flattening $`M^G` onto it
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints")}`TauCeti.Manifold.IsNormalDomain.isSliceChart_fixedPoints`,
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Isometry.FixedPoints")}`TauCeti.exists_isSliceChart_fixedPoints`),
+and the results here show that this subspace is symplectic for $`\sigma_x`; its dimension may vary
+from one fixed point to another. Wherever $`M^G` is a submanifold whose tangent space is the space
+of invariant vectors, this shows that $`\sigma` restricts to a nondegenerate two-form on it; when
+$`\sigma` is moreover closed, so is its restriction, and $`M^G` is a symplectic submanifold.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_tangentRepresentation`: the stabilizer
-  of `x` acts on `T_x M` by linear symplectic maps of `σ_x`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_tangentRepresentationOfMemFixedPoints`:
-  at a point fixed by `G`, the whole group acts on `T_x M` by linear symplectic maps of `σ_x`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectomorphism_tangentAut`: the same statement for
-  the stabilizer's tangent automorphisms `TauCeti.tangentAut`, as linear symplectomorphisms.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation_of_inner`:
-  when the stabilizer of `x` acts by differentials at `x` preserving a Riemannian metric, for
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_tangentRepresentation`: the
+  stabilizer of $`x` acts on $`T_x M` by linear symplectic maps of $`\sigma_x`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_tangentRepresentationOfMemFixedPoints`:
+  at a point fixed by $`G`, the whole group acts on $`T_x M` by linear symplectic maps of
+  $`\sigma_x`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectomorphism_tangentAut`: the same
+  statement for the stabilizer's tangent automorphisms {name}`TauCeti.tangentAut`, as linear
+  symplectomorphisms.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation_of_inner`:
+  when the stabilizer of $`x` acts by differentials at $`x` preserving a Riemannian metric, for
   instance for a group of isometries, its invariant tangent vectors form a symplectic subspace.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation`: the same
-  for a compact group acting smoothly.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation`:
+  the same for a compact group acting smoothly.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 21, exercise 2 (fixed points of a group of symplectic isometries).
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15.
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15.
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
 -/
 
@@ -81,8 +88,8 @@ section ConstSMul
 
 variable [ContMDiffConstSMul I ∞ G M]
 
-/-- If the stabilizer of `x` acts by maps preserving a nondegenerate two-form `σ`, its tangent
-representation acts by linear symplectic maps of `σ_x`. -/
+/-- If the stabilizer of {lean}`x` acts by maps preserving a nondegenerate two-form {lean}`σ`, its
+tangent representation acts by linear symplectic maps of $`\sigma_x`. -/
 theorem IsNondegenerate.symplecticFormAt_tangentRepresentation (hσ : σ.IsNondegenerate)
     (hσG : ∀ g ∈ stabilizer G x, SmoothForm.mpullback (fun y : M ↦ g • y)
       (contMDiff_const_smul g) σ = σ)
@@ -97,8 +104,9 @@ theorem IsNondegenerate.symplecticFormAt_tangentRepresentation (hσ : σ.IsNonde
   rw [IsNondegenerate.symplecticFormAt_apply, IsNondegenerate.symplecticFormAt_apply, h,
     tangentRepresentation_apply, hgx]
 
-/-- If `x` is fixed by `G` and `G` acts by maps preserving a nondegenerate two-form `σ`, the tangent
-representation of `G` at `x` acts by linear symplectic maps of `σ_x`. -/
+/-- If {lean}`x` is fixed by {lean}`G` and {lean}`G` acts by maps preserving a nondegenerate
+two-form {lean}`σ`, the tangent representation of {lean}`G` at {lean}`x` acts by linear symplectic
+maps of $`\sigma_x`. -/
 theorem IsNondegenerate.symplecticFormAt_tangentRepresentationOfMemFixedPoints
     (hσ : σ.IsNondegenerate)
     (hσG : ∀ g : G, SmoothForm.mpullback (fun y : M ↦ g • y) (contMDiff_const_smul g) σ = σ)
@@ -113,8 +121,8 @@ theorem IsNondegenerate.symplecticFormAt_tangentRepresentationOfMemFixedPoints
   rw [tangentRepresentationOfMemFixedPoints_apply, tangentRepresentationOfMemFixedPoints_apply]
   exact h
 
-/-- If the stabilizer of `x` acts by maps preserving a nondegenerate two-form `σ`, each of its
-elements acts on `T_x M` by a linear symplectomorphism of `σ_x`. -/
+/-- If the stabilizer of {lean}`x` acts by maps preserving a nondegenerate two-form {lean}`σ`, each
+of its elements acts on $`T_x M` by a linear symplectomorphism of $`\sigma_x`. -/
 theorem IsNondegenerate.isSymplectomorphism_tangentAut (hσ : σ.IsNondegenerate)
     (hσG : ∀ g ∈ stabilizer G x, SmoothForm.mpullback (fun y : M ↦ g • y)
       (contMDiff_const_smul g) σ = σ)
@@ -127,11 +135,12 @@ theorem IsNondegenerate.isSymplectomorphism_tangentAut (hσ : σ.IsNondegenerate
 
 variable [FiniteDimensional ℝ E] [RiemannianBundle (fun y : M ↦ TangentSpace I y)]
 
-/-- **Invariant tangent vectors of a group of symplectic isometries form a symplectic subspace.**
-Let a group act on a Riemannian manifold `M` by smooth maps, and let the stabilizer of `x` act by
-maps preserving a nondegenerate two-form `σ` whose differentials at `x` preserve the metric, for
-instance because the group acts by isometries. Then the tangent vectors at `x` fixed by the
-stabilizer form a symplectic subspace of `(T_x M, σ_x)`. No topology on the group is needed. -/
+/-- *Invariant tangent vectors of a group of symplectic isometries form a symplectic subspace.* Let
+a group act on a Riemannian manifold {lean}`M` by smooth maps, and let the stabilizer of {lean}`x`
+act by maps preserving a nondegenerate two-form {lean}`σ` whose differentials at {lean}`x` preserve
+the metric, for instance because the group acts by isometries. Then the tangent vectors at {lean}`x`
+fixed by the stabilizer form a symplectic subspace of $`(T_x M, \sigma_x)`. No topology on the group
+is needed. -/
 theorem IsNondegenerate.isSymplectic_invariants_tangentRepresentation_of_inner
     (hσ : σ.IsNondegenerate)
     (hK : ∀ g ∈ stabilizer G x, ∀ u w : TangentSpace I x,
@@ -153,10 +162,10 @@ variable {F HG : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalS
   [IsTopologicalGroup G] [CompactSpace G]
 
 include IG in
-/-- **Invariant tangent vectors of a compact symplectic action form a symplectic subspace.** Let
-a compact group `G` act smoothly on a Hausdorff manifold `M`, and let the stabilizer of `x` act by
-maps preserving a nondegenerate two-form `σ`. Then the tangent vectors at `x` fixed by the
-stabilizer form a symplectic subspace of `(T_x M, σ_x)`. -/
+/-- *Invariant tangent vectors of a compact symplectic action form a symplectic subspace.* Let a
+compact group {lean}`G` act smoothly on a Hausdorff manifold {lean}`M`, and let the stabilizer of
+{lean}`x` act by maps preserving a nondegenerate two-form {lean}`σ`. Then the tangent vectors at
+{lean}`x` fixed by the stabilizer form a symplectic subspace of $`(T_x M, \sigma_x)`. -/
 theorem IsNondegenerate.isSymplectic_invariants_tangentRepresentation (hσ : σ.IsNondegenerate)
     (hσG : ∀ g ∈ stabilizer G x, SmoothForm.mpullback (fun y : M ↦ g • y)
       (ContMDiffSMul.contMDiff_const_smul (I := IG) g) σ = σ)

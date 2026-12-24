@@ -12,49 +12,55 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native skew graph construction for finite-regularity forcing data
 
-Let `j` be a `Cⁿ` almost complex structure on a domain manifold `P`, `J` a jointly `Cⁿ`
-domain-dependent almost complex structure on the target `M`, and `A` a native `Cⁿ` Hom section
-from the domain tangent bundle to the target tangent bundle over `P × M`. Gromov's graph
-structure on `P × M` is the skew product of `j` and `J` along `A`: at `q = (p, x)` it sends
-`(ξ, v)` to `(j ξ, J (v - A ξ) + A (j ξ))`. For finite-dimensional models it is a `Cⁿ` almost
-complex structure on the product manifold, a `Cⁿ` section of the endomorphism bundle of the whole
-tangent bundle of `P × M` (`TauCeti.DomainDependentHomSection.graphStructure`). At each point it is
-the existing pointwise skew product, transported through the canonical product tangent
-equivalence (`TauCeti.DomainDependentHomSection.almostComplexStructureAt_graphStructure`). For
-`A = 0` it is the block structure `(ξ, v) ↦ (j ξ, J v)` of
-`TauCeti.ContMDiffAlmostComplexStructure.prodFamily`
-(`TauCeti.DomainDependentHomSection.graphStructure_zero`).
+Let $`j` be a $`C^n` almost complex structure on a domain manifold $`P`, $`J` a jointly $`C^n`
+domain-dependent almost complex structure on the target $`M`, and $`A` a native $`C^n` Hom section
+from the domain tangent bundle to the target tangent bundle over $`P \times M`. Gromov's graph
+structure on $`P \times M` is the skew product of $`j` and $`J` along $`A`: at $`q = (p, x)` it
+sends $`(\xi, v)` to $`(j \xi, J(v - A \xi) + A(j \xi))`. For finite-dimensional models it is a
+$`C^n` almost complex structure on the product manifold, a $`C^n` section of the endomorphism bundle
+of the whole tangent bundle of $`P \times M`
+({forward}`TauCeti.DomainDependentHomSection.graphStructure`). At each point it is the existing
+pointwise skew product, transported through the canonical product tangent equivalence
+({forward}`TauCeti.DomainDependentHomSection.almostComplexStructureAt_graphStructure`). For $`A = 0`
+it is the block structure $`(\xi, v) \mapsto (j \xi, J v)` of
+{name}`TauCeti.ContMDiffAlmostComplexStructure.prodFamily`
+({forward}`TauCeti.DomainDependentHomSection.graphStructure_zero`).
 
-For an antilinear forcing term `ν` the pointwise structure is `ν.graphStructureAt`, whose vertical
-component is `J v - 2 J ν ζ`; the square identity is inherited from the native skew construction.
-The pointwise structures assemble into a `Cⁿ` almost complex structure on `P × M`
-(`TauCeti.InhomogeneousTerm.graphStructure`), of the same regularity `n` as the domain structure
-`j`, the domain-dependent target structure `J` and the forcing term `ν`, without any
-finite-dimensionality assumption. In the tangent trivialization of `P × M` at a point, which is
-the product of the trivializations of the factors, the structure is the block matrix with diagonal
-blocks `j` and `J` and lower block `-2 J ν`, each read in the trivializations of the factors. For
-finite-dimensional models it is the general graph structure along `ν`
-(`TauCeti.InhomogeneousTerm.val_graphStructure`). This is the regularity under which compactness
-for unperturbed pseudoholomorphic curves in `P × M` applies to graphs of solutions of the
-inhomogeneous equation.
+For an antilinear forcing term $`\nu` the pointwise structure is $`\nu`'s pointwise graph structure,
+whose vertical component is $`J v - 2 J \nu \zeta`; the square identity is inherited from the native
+skew construction. The pointwise structures assemble into a $`C^n` almost complex structure on
+$`P \times M` ({forward}`TauCeti.InhomogeneousTerm.graphStructure`), of the same regularity $`n` as
+the domain structure $`j`, the domain-dependent target structure $`J` and the forcing term $`\nu`,
+without any finite-dimensionality assumption. In the tangent trivialization of $`P \times M` at a
+point, which is the product of the trivializations of the factors, the structure is the block matrix
+with diagonal blocks $`j` and $`J` and lower block $`-2 J \nu`, each read in the trivializations of
+the factors. For finite-dimensional models it is the general graph structure along $`\nu`
+({forward}`TauCeti.InhomogeneousTerm.val_graphStructure`). This is the regularity under which
+compactness for unperturbed pseudoholomorphic curves in $`P \times M` applies to graphs of solutions
+of the inhomogeneous equation.
 
-At a point, the homogeneous equation for the graph structure on the pairs `(a, c)` and `(j a, d)`
-is the inhomogeneous equation `c + J d = 2 ν a`
-(`TauCeti.InhomogeneousTerm.add_graphStructure_eq_zero_iff`). The weak manifold graph equation
-built on it is `TauCeti.isWeakPseudoholomorphicOn_graph_iff`, in
-`TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Graph`. Standard complex model coordinates
-agree with the existing arbitrary-one-form
-`Floer.graphStructure` by its general skew-product comparison.
+At a point, the homogeneous equation for the graph structure on the pairs $`(a, c)` and $`(j a, d)`
+is the inhomogeneous equation $`c + J d = 2 \nu a`
+({forward}`TauCeti.InhomogeneousTerm.add_graphStructure_eq_zero_iff`). The weak manifold graph
+equation built on it is
+{name (scope := "TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Graph")}`TauCeti.isWeakPseudoholomorphicOn_graph_iff`,
+in {module -checked}`TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Graph`. Standard complex
+model coordinates agree with the existing arbitrary-one-form
+{name (full := TauCeti.Floer.graphStructure)}`Floer.graphStructure` by its general skew-product
+comparison.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 8.1 (the graph construction).
 -/
 
@@ -74,8 +80,8 @@ variable {E H M EP HP P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (A : DomainDependentHomSection I M IP P n) (j : ContMDiffAlmostComplexStructure IP n P)
   (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
 
-/-- The skew product `(ξ, v) ↦ (j ξ, J (v - A ξ) + A (j ξ))` on the product of the tangent
-spaces at `q`. -/
+/-- The skew product $`(\xi, v) \mapsto (j \xi, J(v - A \xi) + A(j \xi))` on the product of the
+tangent spaces at {lean}`q`. -/
 private def graphLinear (q : P × M) :
     TangentSpace IP q.1 × TangentSpace I q.2 →L[ℝ] TangentSpace IP q.1 × TangentSpace I q.2 :=
   let fst := ContinuousLinearMap.fst ℝ (TangentSpace IP q.1) (TangentSpace I q.2)
@@ -97,7 +103,7 @@ private theorem graphLinear_graphLinear (q : P × M)
     j.apply_apply, map_neg, map_sub]
   ext <;> simp
 
-/-- The skew product as an endomorphism of the tangent space of `P × M` at `q`. -/
+/-- The skew product as an endomorphism of the tangent space of $`P \times M` at {lean}`q`. -/
 private def graphEndomorphism (q : P × M) :
     TangentSpace (IP.prod I) q →L[ℝ] TangentSpace (IP.prod I) q :=
   (Manifold.tangentSpaceProdEquiv q).symm.toContinuousLinearMap.comp
@@ -110,7 +116,7 @@ private theorem graphEndomorphism_apply (q : P × M) (v : TangentSpace (IP.prod 
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ EP]
 
-/-- The skew product is a `Cⁿ` section of the endomorphism bundle of `T(P × M)`. -/
+/-- The skew product is a $`C^n` section of the endomorphism bundle of $`T(P \times M)`. -/
 private theorem contMDiff_graphEndomorphism :
     ContMDiff (IP.prod I) ((IP.prod I).prod 𝓘(ℝ, (EP × E) →L[ℝ] EP × E)) n
       (fun q ↦ TotalSpace.mk' ((EP × E) →L[ℝ] EP × E)
@@ -136,10 +142,10 @@ private theorem contMDiff_graphEndomorphism :
     Function.comp_apply]
   rw [Equiv.eq_symm_apply, equivTangentBundleProd_apply]
 
-/-- **Gromov's graph structure** on `P × M`: the skew product of a `Cⁿ` structure `j` on `P` and a
-jointly `Cⁿ` domain-dependent structure `J` on `M` along a native `Cⁿ` Hom section `A`, sending
-`(ξ, v)` to `(j ξ, J (v - A ξ) + A (j ξ))`. It is a `Cⁿ` almost complex structure on the product
-manifold `P × M`. -/
+/-- *Gromov's graph structure* on $`P \times M`: the skew product of a $`C^n` structure {lean}`j` on
+{lean}`P` and a jointly $`C^n` domain-dependent structure {lean}`J` on {lean}`M` along a native
+$`C^n` Hom section {lean}`A`, sending $`(\xi, v)` to $`(j \xi, J(v - A \xi) + A(j \xi))`. It is a
+$`C^n` almost complex structure on the product manifold $`P \times M`. -/
 def graphStructure : ContMDiffAlmostComplexStructure (IP.prod I) n (P × M) where
   toEndomorphism := ⟨graphEndomorphism A j J, contMDiff_graphEndomorphism A j J⟩
   square_neg q := ContinuousLinearMap.ext fun v ↦ by
@@ -147,8 +153,9 @@ def graphStructure : ContMDiffAlmostComplexStructure (IP.prod I) n (P × M) wher
     simp [graphEndomorphism_apply, graphLinear_graphLinear,
       -Manifold.tangentSpaceProdEquiv_apply, -Manifold.tangentSpaceProdEquiv_symm_apply]
 
-/-- Gromov's graph structure sends `(ξ, v)` to `(j ξ, J (v - A ξ) + A (j ξ))`, under the canonical
-identification of the tangent space of `P × M` with the product of the tangent spaces. -/
+/-- Gromov's graph structure sends $`(\xi, v)` to $`(j \xi, J(v - A \xi) + A(j \xi))`, under the
+canonical identification of the tangent space of $`P \times M` with the product of the tangent
+spaces. -/
 @[simp]
 theorem graphStructure_apply (q : P × M) (v : TangentSpace (IP.prod I) q) :
     A.graphStructure j J q v = (Manifold.tangentSpaceProdEquiv q).symm
@@ -158,8 +165,8 @@ theorem graphStructure_apply (q : P × M) (v : TangentSpace (IP.prod I) q) :
           A.tangentHom q (j q.1 (Manifold.tangentSpaceProdEquiv q v).1)) :=
   graphEndomorphism_apply A j J q v
 
-/-- At each point, Gromov's graph structure is the pointwise skew product of `j` and `J` along
-`A`, transported through the canonical product tangent equivalence. -/
+/-- At each point, Gromov's graph structure is the pointwise skew product of {lean}`j` and {lean}`J`
+along {lean}`A`, transported through the canonical product tangent equivalence. -/
 theorem almostComplexStructureAt_graphStructure (q : P × M) :
     (A.graphStructure j J).almostComplexStructureAt q =
       ((j.almostComplexStructureAt q.1).skewProd
@@ -172,8 +179,8 @@ theorem almostComplexStructureAt_graphStructure (q : P × M) :
     ContinuousLinearMap.coe_coe, J.freeze_apply, ContinuousLinearEquiv.coe_symm_toLinearEquiv,
     ContinuousLinearEquiv.symm_symm, ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- For `A = 0`, Gromov's graph structure is the block structure `(ξ, v) ↦ (j ξ, J v)` of
-`TauCeti.ContMDiffAlmostComplexStructure.prodFamily`. -/
+/-- For $`A = 0`, Gromov's graph structure is the block structure $`(\xi, v) \mapsto (j \xi, J v)`
+of {name}`TauCeti.ContMDiffAlmostComplexStructure.prodFamily`. -/
 theorem graphStructure_zero :
     (0 : DomainDependentHomSection I M IP P n).graphStructure j J =
       j.prodFamily (fun q ↦ (J.freeze q.1).almostComplexStructureAt q.2)
@@ -239,8 +246,9 @@ section Regularity
 
 open ContinuousLinearMap (fst snd inl inr inCoordinates inCoordinates_pullback_of_mem)
 
-/-- The graph structure at `q` as a continuous endomorphism of the tangent space of `P × M`. In
-the product decomposition of the tangent space it is `(ζ, v) ↦ (j ζ, J v - 2 J ν ζ)`. -/
+/-- The graph structure at {lean}`q` as a continuous endomorphism of the tangent space of
+$`P \times M`. In the product decomposition of the tangent space it is
+$`(\zeta, v) \mapsto (j \zeta, J v - 2 J \nu \zeta)`. -/
 private def graphEndomorphismAt (ν : InhomogeneousTerm j J) (q : P × M) :
     TangentSpace (IP.prod I) q →L[ℝ] TangentSpace (IP.prod I) q :=
   ((Manifold.tangentSpaceProdEquiv (I := IP) (J := I) q).symm :
@@ -255,7 +263,7 @@ private def graphEndomorphismAt (ν : InhomogeneousTerm j J) (q : P × M) :
       (Manifold.tangentSpaceProdEquiv (I := IP) (J := I) q :
         TangentSpace (IP.prod I) q →L[ℝ] TangentSpace IP q.1 × TangentSpace I q.2))
 
-/-- The continuous endomorphism `graphEndomorphismAt` acts as the graph structure. -/
+/-- The continuous endomorphism {name}`graphEndomorphismAt` acts as the graph structure. -/
 private theorem graphEndomorphismAt_apply (ν : InhomogeneousTerm j J) (q : P × M)
     (v : TangentSpace (IP.prod I) q) : ν.graphEndomorphismAt q v = ν.graphStructureAt q v := by
   rw [graphStructureAt_apply]
@@ -271,8 +279,8 @@ private theorem graphEndomorphismAt_apply (ν : InhomogeneousTerm j J) (q : P ×
           (ν.val.tangentHom q (Manifold.tangentSpaceProdEquiv q v).1) = _
     rw [zero_add]
 
-/-- In the product decomposition of the tangent space, the graph structure sends `(ζ, v)` to
-`(j ζ, J v - 2 J ν ζ)`. -/
+/-- In the product decomposition of the tangent space, the graph structure sends $`(\zeta, v)` to
+$`(j \zeta, J v - 2 J \nu \zeta)`. -/
 private theorem tangentSpaceProdEquiv_graphEndomorphismAt (ν : InhomogeneousTerm j J) (q : P × M)
     (v : TangentSpace (IP.prod I) q) :
     Manifold.tangentSpaceProdEquiv (I := IP) (J := I) q (ν.graphEndomorphismAt q v) =
@@ -283,9 +291,11 @@ private theorem tangentSpaceProdEquiv_graphEndomorphismAt (ν : InhomogeneousTer
   rw [graphEndomorphismAt_apply, graphStructureAt_apply,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- Over the domain of the chart at `q₀`, the graph structure read in the tangent trivialization
-of `P × M` at `q₀` is the block matrix `(ζ, v) ↦ (a ζ, b v - 2 b (c ζ))`, where `a`, `b` and `c`
-are `j`, `J` and `ν` read in the trivializations of the factors at `q₀.1` and `q₀.2`. -/
+/-- Over the domain of the chart at {lean}`q₀`, the graph structure read in the tangent
+trivialization of $`P \times M` at {lean}`q₀` is the block matrix
+$`(\zeta, v) \mapsto (a \zeta, b v - 2 b(c \zeta))`, where $`a`, $`b` and $`c` are {lean}`j`,
+{lean}`J` and {lean}`ν` read in the trivializations of the factors at {lean}`q₀.1` and {lean}`q₀.2`.
+-/
 private theorem inCoordinates_graphEndomorphismAt (ν : InhomogeneousTerm j J) {q₀ q : P × M}
     (hq : q ∈ (chartAt (ModelProd HP H) q₀).source) (w : EP × E) :
     inCoordinates (EP × E) (TangentSpace (IP.prod I)) (EP × E) (TangentSpace (IP.prod I))
@@ -333,9 +343,10 @@ private theorem inCoordinates_graphEndomorphismAt (ν : InhomogeneousTerm j J) {
       ((τM.symmL_continuousLinearMapAt (R := ℝ) hq'.2 _).trans
         (congrArg (J.toEndomorphism q) hν))).symm
 
-/-- The field of endomorphisms `graphEndomorphismAt` of the tangent bundle of `P × M` has the
-regularity `n` of the data `j`, `J` and `ν`. In the trivialization at a point it is the block
-matrix of `j`, `J` and `-2 J ν` read in the trivializations of the factors. -/
+/-- The field of endomorphisms {name}`graphEndomorphismAt` of the tangent bundle of $`P \times M`
+has the regularity {lean}`n` of the data {lean}`j`, {lean}`J` and {lean}`ν`. In the trivialization
+at a point it is the block matrix of {lean}`j`, {lean}`J` and $`-2 J \nu` read in the
+trivializations of the factors. -/
 private theorem contMDiff_graphEndomorphismAt (ν : InhomogeneousTerm j J) :
     ContMDiff (IP.prod I) ((IP.prod I).prod 𝓘(ℝ, EP × E →L[ℝ] EP × E)) n
       (fun q : P × M ↦ TotalSpace.mk' (EP × E →L[ℝ] EP × E)
@@ -386,11 +397,12 @@ private theorem contMDiff_graphEndomorphismAt (ν : InhomogeneousTerm j J) :
   rw [inCoordinates_graphEndomorphismAt ν hq]
   ext <;> simp [a, b, c]
 
-/-- **The graph structure is `Cⁿ`.** Gromov's graph structure of an inhomogeneous term `ν`, as a
-`Cⁿ` almost complex structure on `P × M`: at `q` it is `graphStructureAt q`, which sends `(ζ, v)`
-to `(j ζ, J v - 2 J ν ζ)`. Its regularity `n` is that of the data `j`, `J` and `ν`: in the
-tangent trivialization of `P × M` at a point it is the block matrix of `j`, `J` and `-2 J ν`, read
-in the trivializations of the factors. -/
+/-- *The graph structure is $`C^n`.* Gromov's graph structure of an inhomogeneous term {lean}`ν`, as
+a $`C^n` almost complex structure on $`P \times M`: at $`q` it is
+{name}`TauCeti.InhomogeneousTerm.graphStructureAt` of $`\nu` at $`q`, which sends $`(\zeta, v)` to
+$`(j \zeta, J v - 2 J \nu \zeta)`. Its regularity {lean}`n` is that of the data {lean}`j`, {lean}`J`
+and {lean}`ν`: in the tangent trivialization of $`P \times M` at a point it is the block matrix of
+{lean}`j`, {lean}`J` and $`-2 J \nu`, read in the trivializations of the factors. -/
 def graphStructure (ν : InhomogeneousTerm j J) :
     ContMDiffAlmostComplexStructure (IP.prod I) n (P × M) where
   toEndomorphism := ⟨ν.graphEndomorphismAt, ν.contMDiff_graphEndomorphismAt⟩
@@ -413,12 +425,13 @@ theorem almostComplexStructureAt_graphStructure (ν : InhomogeneousTerm j J) (q 
   ext v
   rw [ContMDiffAlmostComplexStructure.almostComplexStructureAt_apply, graphStructure_apply]
 
-/-- **The graph equation at a point.** At `q = (x, y)`, a pair `(a, c)` and the image under the
-graph structure of `(j a, d)` add up to zero exactly when `c + J d = 2 ν a`. Read on the derivative
-`(id, du)` of a graph, with `a = ∂ₛ`, `c = du ∂ₛ` and `d = du ∂ₜ`, the left side is the homogeneous
-equation for the graph structure and the right side the inhomogeneous equation
-`du + J du j = 2 ν` evaluated on `∂ₛ`. The first components cancel since `j² = -1`, and the
-forcing term enters with the factor `2` since `ν` is antilinear. -/
+/-- *The graph equation at a point.* At $`q = (x, y)`, a pair $`(a, c)` and the image under the
+graph structure of $`(j a, d)` add up to zero exactly when $`c + J d = 2 \nu a`. Read on the
+derivative $`(\operatorname{id}, du)` of a graph, with $`a = \partial_s`, $`c = du(\partial_s)` and
+$`d = du(\partial_t)`, the left side is the homogeneous equation for the graph structure and the
+right side the inhomogeneous equation $`du + J du j = 2 \nu` evaluated on $`\partial_s`. The first
+components cancel since $`j^2 = -1`, and the forcing term enters with the factor $`2` since
+{lean}`ν` is antilinear. -/
 theorem add_graphStructure_eq_zero_iff (ν : InhomogeneousTerm j J) (q : P × M)
     (a : TangentSpace IP q.1) (c d : TangentSpace I q.2) :
     (Manifold.tangentSpaceProdEquiv q).symm (a, c) +
@@ -430,8 +443,8 @@ theorem add_graphStructure_eq_zero_iff (ν : InhomogeneousTerm j J) (q : P × M)
   simp [ν.tangentHom_apply_j, j.apply_apply, add_sub_assoc', sub_eq_zero]
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ EP] in
-/-- For finite-dimensional models, the `Cⁿ` graph structure of a forcing term is the general
-graph structure `TauCeti.DomainDependentHomSection.graphStructure` along `ν`. -/
+/-- For finite-dimensional models, the $`C^n` graph structure of a forcing term is the general
+graph structure {name}`TauCeti.DomainDependentHomSection.graphStructure` along {lean}`ν`. -/
 theorem val_graphStructure (ν : InhomogeneousTerm j J) :
     ν.val.graphStructure j J = ν.graphStructure :=
   ContMDiffAlmostComplexStructure.ext fun q v ↦ by
@@ -450,7 +463,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {JC : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, V) V 𝓘(ℝ, ℂ) ℂ n}
 
 /-- In standard complex source coordinates, the native tangent skew graph structure agrees
-with the existing Euclidean `Floer.graphStructure` through the canonical product
+with the existing Euclidean {name}`Floer.graphStructure` through the canonical product
 identifications. -/
 theorem toLp_graphStructureAt_eq_graphStructure (ν : InhomogeneousTerm jC JC)
     (q : ℂ × V) (hj : ∀ w : ℂ, jC q.1 w = Complex.I * w)

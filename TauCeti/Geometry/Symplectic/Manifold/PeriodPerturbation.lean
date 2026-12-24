@@ -12,94 +12,102 @@ import TauCeti.Geometry.Symplectic.Manifold.Darboux
 import TauCeti.Geometry.Symplectic.Manifold.FixedPoint
 import TauCeti.Geometry.Symplectic.Manifold.HamiltonianTwist
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making the periodic points of a map of a symplectic manifold nondegenerate, period by period
 
-Let `(M, σ)` be a boundaryless Hausdorff symplectic manifold modelled on a finite-dimensional
-space, `φ` a `C¹` self-map of `M`, `K ⊆ M` compact, `U` an open neighbourhood of `K` and `k > 0`
-a period. Suppose that every point of `K` of period `k` whose least period is smaller than `k` is
-already a nondegenerate fixed point of `φ^[k]`. This file shows that some element `Φ` of the
-compactly supported Hamiltonian group `Ham_c(M, σ)` (`TauCeti.SmoothForm.compactHamiltonianGroup`),
-the identity outside a compact subset of `U`, makes every point `x ∈ K` with
-`(φ ∘ Φ)^[k] x = x` a nondegenerate fixed point of `(φ ∘ Φ)^[k]`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp`).
-Moreover `Φ` keeps any property `P` of `φ` that is stable under small perturbations in charts
-(`TauCeti.IsStableUnderChartPerturbation`), for instance the nondegeneracy of the periodic points
-of other periods reached before. This is the step for one period of Robinson's genericity argument
-for nondegenerate periodic points, on a manifold; on a symplectic vector space, with global `C¹`
-estimates in place of `P`, it is
-`TauCeti.SymplecticForm.exists_forall_isNondegenerateFixedPt_iterate_comp`.
+Let $`(M, \sigma)` be a boundaryless Hausdorff symplectic manifold modelled on a finite-dimensional
+space, $`\varphi` a $`C^1` self-map of $`M`, $`K \subseteq M` compact, $`U` an open neighbourhood of
+$`K` and $`k > 0` a period. Suppose that every point of $`K` of period $`k` whose least period is
+smaller than $`k` is already a nondegenerate fixed point of $`\varphi^k`. This file shows that some
+element $`\Phi` of the compactly supported Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)`
+({name}`TauCeti.SmoothForm.compactHamiltonianGroup`), the identity outside a compact subset of $`U`,
+makes every point $`x \in K` with $`(\varphi \circ \Phi)^k x = x` a nondegenerate fixed point of
+$`(\varphi \circ \Phi)^k`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp`).
+Moreover $`\Phi` keeps any property $`P` of $`\varphi` that is stable under small perturbations in
+charts ({name}`TauCeti.IsStableUnderChartPerturbation`), for instance the nondegeneracy of the
+periodic points of other periods reached before. This is the step for one period of Robinson's
+genericity argument for nondegenerate periodic points, on a manifold; on a symplectic vector space,
+with global $`C^1` estimates in place of $`P`, it is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodPerturbation")}`TauCeti.SymplecticForm.exists_forall_isNondegenerateFixedPt_iterate_comp`.
 
-**The proof.** The points of `K` fixed by `φ^[k]` form a compact set, covered by finitely many
-compact neighbourhoods `K'` of two kinds.
+*The proof.* The points of $`K` fixed by $`\varphi^k` form a compact set, covered by finitely many
+compact neighbourhoods $`K'` of two kinds.
 
-* Around a point of smaller least period, nondegenerate by hypothesis and hence isolated among
-  the fixed points of `φ^[k]` (`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`), `K'`
-  contains no other fixed point of `φ^[k]`, so all the points of `K'` of period `k` are already
-  nondegenerate.
-* Around a point `x` of least period exactly `k`, take a Darboux chart `κ` at `x`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_isInteriorPoint`) and a compact
-  neighbourhood `C ⊆ U` of `x` in its source with `φ^[k] '' C` in the source of `κ` and
-  `φ^[j] '' C` disjoint from `C` for `0 < j < k`, with `K'` inside the interior of `C`. For every
-  map `g` with these two properties a compactly supported Hamiltonian perturbation in `κ`,
-  supported in `C` and as small as we like, makes the points of `K'` of period `k` nondegenerate
-  (`exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp` in the namespace
-  `TauCeti.SmoothTwoForm.IsSymplectic`).
+* Around a point of smaller least period, nondegenerate by hypothesis and hence isolated among the
+  fixed points of $`\varphi^k` ({name}`TauCeti.IsNondegenerateFixedPt.eventually_not_isFixedPt`),
+  $`K'` contains no other fixed point of $`\varphi^k`, so all the points of $`K'` of period $`k` are
+  already nondegenerate.
+* Around a point $`x` of least period exactly $`k`, take a Darboux chart $`\kappa` at $`x`
+  ({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_darbouxChart_of_isInteriorPoint`) and a compact
+  neighbourhood $`C \subseteq U` of $`x` in its source with {forward_lean}`φ^[k] '' C` in the source
+  of $`\kappa` and {forward_lean}`φ^[j] '' C` disjoint from $`C` for $`0 < j < k`, with $`K'` inside
+  the interior of $`C`. For every map $`g` with these two properties a compactly supported
+  Hamiltonian perturbation in $`\kappa`, supported in $`C` and as small as we like, makes the points
+  of $`K'` of period $`k` nondegenerate
+  ({name (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp)}`exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp`
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsSymplectic`).
 
-The perturbations are made one neighbourhood at a time. Each is chosen so small that it keeps `P`,
-the nondegeneracy reached on the earlier neighbourhoods, the two properties of `C` for the later
-neighbourhoods, and the absence of points of period `k` in the part of `K` outside the
+The perturbations are made one neighbourhood at a time. Each is chosen so small that it keeps $`P`,
+the nondegeneracy reached on the earlier neighbourhoods, the two properties of $`C` for the later
+neighbourhoods, and the absence of points of period $`k` in the part of $`K` outside the
 neighbourhoods; all of these are stable under perturbations in charts
-(`TauCeti.isStableUnderChartPerturbation_forall_isNondegenerateFixedPt`,
-`TauCeti.isStableUnderChartPerturbation_mapsTo_iterate`,
-`TauCeti.isStableUnderChartPerturbation_forall_not_isFixedPt`). The product of the perturbations
-is the required element of `Ham_c(M, σ)`.
+({name}`TauCeti.isStableUnderChartPerturbation_forall_isNondegenerateFixedPt`,
+{name}`TauCeti.isStableUnderChartPerturbation_mapsTo_iterate`,
+{name}`TauCeti.isStableUnderChartPerturbation_forall_not_isFixedPt`). The product of the
+perturbations is the required element of $`\operatorname{Ham}_c(M, \sigma)`.
 
-**All periods up to a cutoff.** On a symplectic surface the induction over the periods
-`1, …, N` is carried out
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`):
-for a smooth map `φ` preserving `σ`, a compact set `K`, an open neighbourhood `U` of `K` and a
-cutoff `N`, some element `Φ` of `Ham_c(M, σ)`, the identity outside a compact subset of `U` and
-keeping any property stable under perturbations in charts, makes all points of `K` of period
-`1 ≤ k ≤ N` nondegenerate for `φ ∘ Φ`. The invariant after the stage `n` is that every point of
-`K` of period at most `n` is a nondegenerate fixed point of every iterate `(φ ∘ Φ)^[k]`,
-`1 ≤ k ≤ N`, fixing it, so that the orbits of period at most `n` are nondegenerate in all their
-covers up to period `N` (`TauCeti.IsNondegenerateCoversUpToPeriod`). It is stable under
-perturbations in charts (`TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`).
-The stage `n + 1` has two parts.
+*All periods up to a cutoff.* On a symplectic surface the induction over the periods $`1, \ldots, N`
+is carried out
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`):
+for a smooth map $`\varphi` preserving $`\sigma`, a compact set $`K`, an open neighbourhood $`U` of
+$`K` and a cutoff $`N`, some element $`\Phi` of $`\operatorname{Ham}_c(M, \sigma)`, the identity
+outside a compact subset of $`U` and keeping any property stable under perturbations in charts,
+makes all points of $`K` of period $`1 \le k \le N` nondegenerate for $`\varphi \circ \Phi`. The
+invariant after the stage $`n` is that every point of $`K` of period at most $`n` is a nondegenerate
+fixed point of every iterate $`(\varphi \circ \Phi)^k`, $`1 \le k \le N`, fixing it, so that the
+orbits of period at most $`n` are nondegenerate in all their covers up to period $`N`
+({name}`TauCeti.IsNondegenerateCoversUpToPeriod`). It is stable under perturbations in charts
+({name}`TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`). The stage $`n + 1`
+has two parts.
 
-* The one-period step makes the points of period `n + 1` in `K` nondegenerate, keeping the
-  invariant at `n`.
-* At each point of `K` of least period `n + 1`, one at a time, a Hamiltonian twist in a chart
-  (`IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup` in the
-  namespace `TauCeti.SmoothTwoForm`) makes its orbit nondegenerate in all its covers. The twist is
-  the identity near the other points of the orbits of period `n + 1`, so these orbits are not
-  moved, and it is small enough to keep what was reached before and to create no new point of
-  period `n + 1` in `K` (`IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`). The
-  twists need the return maps to have determinant one, which holds because `φ ∘ Φ` preserves `σ`
-  (`TauCeti.SmoothForm.mpullback_comp_eq_self_of_mem_diffeomorphStabilizer`,
-  `TauCeti.SmoothTwoForm.exists_hasMFDerivAt_iterate_det_eq_one`).
+* The one-period step makes the points of period $`n + 1` in $`K` nondegenerate, keeping the
+  invariant at $`n`.
+* At each point of $`K` of least period $`n + 1`, one at a time, a Hamiltonian twist in a chart
+  ({name (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup)}`IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup`
+  in the namespace {name}`TauCeti.SmoothTwoForm`) makes its orbit nondegenerate in all its covers.
+  The twist is the identity near the other points of the orbits of period $`n + 1`, so these orbits
+  are not moved, and it is small enough to keep what was reached before and to create no new point
+  of period $`n + 1` in $`K`
+  ({name}`IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`). The twists need the
+  return maps to have determinant one, which holds because $`\varphi \circ \Phi` preserves $`\sigma`
+  ({name}`TauCeti.SmoothForm.mpullback_comp_eq_self_of_mem_diffeomorphStabilizer`,
+  {name}`TauCeti.SmoothTwoForm.exists_hasMFDerivAt_iterate_det_eq_one`).
 
-On the plane this induction is `TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`.
+On the plane this induction is
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.PeriodPerturbation")}`TauCeti.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp`: given
-  nondegeneracy at the points of smaller least period, some element of `Ham_c(M, σ)` supported in
-  `U` and keeping a property stable under perturbations in charts makes the points of period `k`
-  in a compact set nondegenerate.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`:
-  on a symplectic surface, some element of `Ham_c(M, σ)` supported in `U` and keeping a property
-  stable under perturbations in charts makes all points of period at most `N` in a compact set
-  nondegenerate, for a smooth map preserving `σ`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp`:
+  given nondegeneracy at the points of smaller least period, some element of
+  $`\operatorname{Ham}_c(M, \sigma)` supported in $`U` and keeping a property stable under
+  perturbations in charts makes the points of period $`k` in a compact set nondegenerate.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`:
+  on a symplectic surface, some element of $`\operatorname{Ham}_c(M, \sigma)` supported in $`U` and
+  keeping a property stable under perturbations in charts makes all points of period at most $`N` in
+  a compact set nondegenerate, for a smooth map preserving $`\sigma`.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603, for the genericity of nondegenerate periodic points of conservative maps by local
   perturbations, one period at a time.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893, for the role of nondegenerate periodic orbits.
 -/
 
@@ -116,10 +124,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [I.Boundaryless] [T2Space M] {σ : SmoothTwoForm I M}
 
-/-- The property `R` can be reached from `Q` inside `U` while keeping any property stable under
-perturbations in charts: for every `C¹` map `g` with `Q g` and every such property `P` of `g`,
-some element `Φ` of `Ham_c(M, σ)`, the identity outside a compact subset of `U`, gives `P (g ∘ Φ)`
-and `R (g ∘ Φ)`. -/
+/-- The property {lean}`R` can be reached from {lean}`Q` inside {lean}`U` while keeping any property
+stable under perturbations in charts: for every $`C^1` map $`g` with $`Q(g)` and every such property
+$`P` of $`g`, some element $`\Phi` of $`\operatorname{Ham}_c(M, \sigma)`, the identity outside a
+compact subset of {lean}`U`, gives $`P (g \circ \Phi)` and $`R (g \circ \Phi)`. -/
 private def Reaches (σ : SmoothTwoForm I M) (U : Set M) (Q R : (M → M) → Prop) : Prop :=
   ∀ g : M → M, ContMDiff I I 1 g → Q g → ∀ P : (M → M) → Prop,
     IsStableUnderChartPerturbation I E P → P g →
@@ -127,15 +135,15 @@ private def Reaches (σ : SmoothTwoForm I M) (U : Set M) (Q R : (M → M) → Pr
       P (g ∘ Φ) ∧ R (g ∘ Φ)
 
 omit [IsManifold I ∞ M] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- The identity is the identity outside a compact subset of `U`, the empty set. -/
+/-- The identity is the identity outside a compact subset of {lean}`U`, the empty set. -/
 private theorem exists_isCompact_one (U : Set M) :
     ∃ L, IsCompact L ∧ L ⊆ U ∧ ∀ x ∉ L, (1 : M ≃ₘ⟮I, I⟯ M) x = x :=
   ⟨∅, isCompact_empty, empty_subset _, fun _ _ ↦ rfl⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Two elements of `Ham_c(M, σ)`, each the identity outside a compact subset of `U`, applied one
-after the other: their product is again such an element, and composing a map `g` with it is
-composing `g` with the first, then with the second. -/
+/-- Two elements of $`\operatorname{Ham}_c(M, \sigma)`, each the identity outside a compact subset
+of {lean}`U`, applied one after the other: their product is again such an element, and composing a
+map {lean}`g` with it is composing {lean}`g` with the first, then with the second. -/
 private theorem mul_mem_and_comp_mul {U : Set M} {Φ₁ Φ₂ : M ≃ₘ⟮I, I⟯ M}
     (hΦ₁ : Φ₁ ∈ SmoothForm.compactHamiltonianGroup σ)
     (hL₁ : ∃ L, IsCompact L ∧ L ⊆ U ∧ ∀ x ∉ L, Φ₁ x = x)
@@ -151,8 +159,8 @@ private theorem mul_mem_and_comp_mul {U : Set M} {Φ₁ Φ₂ : M ≃ₘ⟮I, I�
   rw [Diffeomorph.mul_apply, hΦ₂L x hx.2, hΦ₁L x hx.1]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] in
-/-- Finitely many properties `R i`, each reachable from `Q i` and stable under perturbations in
-charts, are reachable together from the conjunction of stable properties `Q i`: the reaching
+/-- Finitely many properties $`R(i)`, each reachable from $`Q(i)` and stable under perturbations in
+charts, are reachable together from the conjunction of stable properties $`Q(i)`: the reaching
 perturbations are composed one after the other. -/
 private theorem reaches_forall_mem_finset {ι : Type*} {U : Set M}
     {Q R : ι → (M → M) → Prop} (s : Finset ι)
@@ -179,11 +187,12 @@ private theorem reaches_forall_mem_finset {ι : Type*} {U : Set M}
     obtain ⟨hΦ, hΦL, hcomp⟩ := mul_mem_and_comp_mul hΦ₁ hΦ₁L hΦ₂ hΦ₂L g
     exact ⟨Φ₁ * Φ₂, hΦ, hΦL, hcomp ▸ hP₂, hcomp ▸ ⟨hR₂a, hR₂⟩⟩
 
-/-- **Near a point of least period `k`.** Let `C` be a compact subset of `U` inside the source of
-a Darboux chart `κ`, and `K'` a compact subset of the interior of `C`. For maps `g` with
-`g^[k] '' C` in the source of `κ` and `g^[j] '' C` disjoint from `C` for `0 < j < k`, the
-nondegeneracy of the points of `K'` of period `k` is reachable inside `U`, by a perturbation in
-`κ` supported in `C`. -/
+/-- *Near a point of least period {lean}`k`.* Let {lean}`C` be a compact subset of {lean}`U` inside
+the source of a Darboux chart {lean}`κ`, and {lean}`K'` a compact subset of the interior of
+{lean}`C`. For maps {lean}`g` with {lean}`g^[k] '' C` in the source of {lean}`κ` and
+{forward_lean}`g^[j] '' C` disjoint from {lean}`C` for $`0 < j < k`, the nondegeneracy of the points
+of {lean}`K'` of period {lean}`k` is reachable inside {lean}`U`, by a perturbation in {lean}`κ`
+supported in {lean}`C`. -/
 private theorem reaches_of_darbouxChart (hσ : σ.IsSymplectic)
     {κ : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {ω₀ : SymplecticForm E}
     (hκσ : ∀ y ∈ κ.source, ∀ v w : TangentSpace I y,
@@ -206,10 +215,11 @@ private theorem reaches_of_darbouxChart (hσ : σ.IsSymplectic)
     hεP Φ ψ Φ.continuous (fun x hx ↦ hΦL x fun h ↦ hx (interior_subset (hLC h))) hΦκ hψ₀ hψ₁,
     hnd⟩
 
-/-- **A neighbourhood of a point of period `k`.** Let `x ∈ U` be a fixed point of `φ^[k]` which,
-if its least period is smaller than `k`, is a nondegenerate fixed point of `φ^[k]`. Then `x` has
-a compact neighbourhood `K'` and a property `Q` of `φ`, stable under perturbations in charts,
-from which the nondegeneracy of the points of `K'` of period `k` is reachable inside `U`. -/
+/-- *A neighbourhood of a point of period {lean}`k`.* Let $`x \in U` be a fixed point of
+$`\varphi^k` which, if its least period is smaller than {lean}`k`, is a nondegenerate fixed point of
+$`\varphi^k`. Then {lean}`x` has a compact neighbourhood $`K'` and a property $`Q` of {lean}`φ`,
+stable under perturbations in charts, from which the nondegeneracy of the points of $`K'` of period
+{lean}`k` is reachable inside {lean}`U`. -/
 private theorem exists_mem_nhds_reaches (hσ : σ.IsSymplectic) {φ : M → M}
     (hφ : ContMDiff I I 1 φ) {k : ℕ} (hk : 0 < k) {U : Set M} (hU : IsOpen U) {x : M}
     (hxU : x ∈ U) (hx : IsFixedPt φ^[k] x)
@@ -259,14 +269,16 @@ private theorem exists_mem_nhds_reaches (hσ : σ.IsSymplectic) {φ : M → M}
       reaches_of_darbouxChart hσ hκσ hk hC (fun y hy ↦ (hCN₀ hy).1.1.1)
         (fun y hy ↦ (hCN₀ hy).1.1.2) hK' hK'C⟩
 
-/-- **Making the periodic points of one period nondegenerate.** Let `(M, σ)` be a boundaryless
-Hausdorff symplectic manifold modelled on a finite-dimensional space, `φ` a `C¹` self-map of `M`,
-`k > 0`, `K` a compact set and `U` an open neighbourhood of `K`. Suppose that every point `x ∈ K`
-with `φ^[k] x = x` whose least period is smaller than `k`, that is `φ^[j] x = x` for some
-`0 < j < k`, is a nondegenerate fixed point of `φ^[k]`. Let `P` be a property of `φ` stable under
-perturbations in charts. Then some element `Φ` of the compactly supported Hamiltonian group
-`Ham_c(M, σ)`, the identity outside a compact subset of `U`, keeps `P` for `φ ∘ Φ` and makes every
-point `x ∈ K` with `(φ ∘ Φ)^[k] x = x` a nondegenerate fixed point of `(φ ∘ Φ)^[k]`. -/
+/-- *Making the periodic points of one period nondegenerate.* Let $`(M, \sigma)` be a boundaryless
+Hausdorff symplectic manifold modelled on a finite-dimensional space, {lean}`φ` a $`C^1` self-map of
+{lean}`M`, $`k > 0`, {lean}`K` a compact set and {lean}`U` an open neighbourhood of {lean}`K`.
+Suppose that every point $`x \in K` with $`\varphi^k x = x` whose least period is smaller than
+{lean}`k`, that is $`\varphi^j x = x` for some $`0 < j < k`, is a nondegenerate fixed point of
+$`\varphi^k`. Let {lean}`P` be a property of {lean}`φ` stable under perturbations in charts. Then
+some element $`\Phi` of the compactly supported Hamiltonian group
+$`\operatorname{Ham}_c(M, \sigma)`, the identity outside a compact subset of {lean}`U`, keeps
+{lean}`P` for $`\varphi \circ \Phi` and makes every point $`x \in K` with
+$`(\varphi \circ \Phi)^k x = x` a nondegenerate fixed point of $`(\varphi \circ \Phi)^k`. -/
 theorem IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp (hσ : σ.IsSymplectic)
     {φ : M → M} (hφ : ContMDiff I I 1 φ) {k : ℕ} (hk : 0 < k) {K U : Set M} (hK : IsCompact K)
     (hU : IsOpen U) (hKU : K ⊆ U)
@@ -302,10 +314,11 @@ theorem IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp (hσ : σ
 
 /-! ### All periods up to a cutoff on a symplectic surface -/
 
-/-- A twist at one point `a` of least period `n + 1` of a map `g` preserving `σ`, with all points of
-`K` of period `n + 1` nondegenerate. It fixes every point of a finite set `O` containing the orbits
-of these points, keeps a property `R` stable under perturbations in charts, makes the orbit of `a`
-nondegenerate in all its covers up to period `N`, and adds no point of period `n + 1` to `K`. -/
+/-- A twist at one point {lean}`a` of least period $`n + 1` of a map {lean}`g` preserving {lean}`σ`,
+with all points of {lean}`K` of period $`n + 1` nondegenerate. It fixes every point of a finite set
+{lean}`O` containing the orbits of these points, keeps a property {lean}`R` stable under
+perturbations in charts, makes the orbit of {lean}`a` nondegenerate in all its covers up to period
+{lean}`N`, and adds no point of period $`n + 1` to {lean}`K`. -/
 private theorem exists_twist_at (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E = 2) {g : M → M}
     (hg : ContMDiff I I ∞ g) (hgσ : SmoothForm.mpullback g hg σ = σ) {K U O : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hO : O.Finite) {a : M} (haU : a ∈ U) {N n : ℕ}
@@ -346,11 +359,12 @@ private theorem exists_twist_at (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ
   rw [Finset.mem_Icc] at hj
   exact absurd ((hga j).symm.trans hjy) (hlow j hj.1 (by omega))
 
-/-- Twists at the points of a finite set `T` of points of `K` of least period `n + 1`, one at a
-time, by `exists_twist_at`. They fix every point of a finite set `O` containing the orbits of the
-points of `K` of period `n + 1`, keep a property `R` stable under perturbations in charts that
-includes the nondegeneracy of these points, make the orbits of the points of `T` nondegenerate in
-all their covers up to period `N`, and add no point of period `n + 1` to `K`. -/
+/-- Twists at the points of a finite set {lean}`T` of points of {lean}`K` of least period $`n + 1`,
+one at a time, by {name}`exists_twist_at`. They fix every point of a finite set {lean}`O` containing
+the orbits of the points of {lean}`K` of period $`n + 1`, keep a property {lean}`R` stable under
+perturbations in charts that includes the nondegeneracy of these points, make the orbits of the
+points of {lean}`T` nondegenerate in all their covers up to period {lean}`N`, and add no point of
+period $`n + 1` to {lean}`K`. -/
 private theorem exists_twist_finset (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E = 2)
     {g : M → M} (hg : ContMDiff I I ∞ g) (hgσ : SmoothForm.mpullback g hg σ = σ) {K U O : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) (hO : O.Finite) {N n : ℕ}
@@ -392,11 +406,11 @@ private theorem exists_twist_finset (hσ : σ.IsSymplectic) (hE : Module.finrank
     · exact hcomp ▸ haΦ
     · exact hcomp ▸ hVΦ x hxT
 
-/-- The twisting step on a symplectic surface. Let `g` preserve `σ`, with the points of `K` of
-period at most `n` nondegenerate in all covers up to period `N`, and all points of `K` of period
-`n + 1` nondegenerate. Hamiltonian twists at the points of `K` of least period `n + 1` make their
-orbits nondegenerate in all covers too, keeping any property stable under perturbations in
-charts. -/
+/-- The twisting step on a symplectic surface. Let {lean}`g` preserve {lean}`σ`, with the points of
+{lean}`K` of period at most {lean}`n` nondegenerate in all covers up to period {lean}`N`, and all
+points of {lean}`K` of period $`n + 1` nondegenerate. Hamiltonian twists at the points of {lean}`K`
+of least period $`n + 1` make their orbits nondegenerate in all covers too, keeping any property
+stable under perturbations in charts. -/
 private theorem exists_twist (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E = 2) {g : M → M}
     (hg : ContMDiff I I ∞ g) (hgσ : SmoothForm.mpullback g hg σ = σ) {K U : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) {N n : ℕ}
@@ -434,10 +448,10 @@ private theorem exists_twist (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E 
     (IsPeriodicPt.mul_const hjx m) ⟨n + 1, by simp, hjx⟩
 
 /-- One step of the induction over the periods on a symplectic surface: from nondegeneracy of the
-periods at most `n` in all covers up to period `N`, reach it for the periods at most `n + 1`,
-keeping any property stable under perturbations in charts. First the points of period `n + 1` are
-made nondegenerate, then the orbits of least period `n + 1` are twisted to make their covers
-nondegenerate. -/
+periods at most {lean}`n` in all covers up to period {lean}`N`, reach it for the periods at most
+$`n + 1`, keeping any property stable under perturbations in charts. First the points of period
+$`n + 1` are made nondegenerate, then the orbits of least period $`n + 1` are twisted to make their
+covers nondegenerate. -/
 private theorem exists_step (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E = 2) {g : M → M}
     (hg : ContMDiff I I ∞ g) (hgσ : SmoothForm.mpullback g hg σ = σ) {K U : Set M}
     (hK : IsCompact K) (hU : IsOpen U) (hKU : K ⊆ U) {N n : ℕ} (hnN : n + 1 ≤ N)
@@ -458,26 +472,27 @@ private theorem exists_step (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E =
   obtain ⟨hΦ, hΦL, hcomp⟩ := mul_mem_and_comp_mul hΦ₁ hΦ₁L hΦ₂ hΦ₂L g
   exact ⟨Φ₁ * Φ₂, hΦ, hΦL, hcomp ▸ hP₂, hcomp ▸ hn₂⟩
 
-/-- **Making all periodic points up to a period cutoff nondegenerate on a symplectic surface.**
-Let `(M, σ)` be a boundaryless Hausdorff symplectic surface, `φ : M → M` a smooth map preserving
-`σ`, `K ⊆ M` compact, `U` an open neighbourhood of `K` and `N` a period cutoff, and let `P` be a
-property of `φ` stable under perturbations in charts. Then some element `Φ` of the compactly
-supported Hamiltonian group `Ham_c(M, σ)`, the identity outside a compact subset of `U`, keeps `P`
-for `φ ∘ Φ` and makes, for every `1 ≤ k ≤ N`, every point `x ∈ K` with `(φ ∘ Φ)^[k] x = x` a
-nondegenerate fixed point of `(φ ∘ Φ)^[k]`.
+/-- *Making all periodic points up to a period cutoff nondegenerate on a symplectic surface.* Let
+$`(M, \sigma)` be a boundaryless Hausdorff symplectic surface, $`\varphi : M \to M` a smooth map
+preserving {lean}`σ`, $`K \subseteq M` compact, {lean}`U` an open neighbourhood of {lean}`K` and
+{lean}`N` a period cutoff, and let {lean}`P` be a property of {lean}`φ` stable under perturbations
+in charts. Then some element $`\Phi` of the compactly supported Hamiltonian group
+$`\operatorname{Ham}_c(M, \sigma)`, the identity outside a compact subset of {lean}`U`, keeps
+{lean}`P` for $`\varphi \circ \Phi` and makes, for every $`1 \le k \le N`, every point $`x \in K`
+with $`(\varphi \circ \Phi)^k x = x` a nondegenerate fixed point of $`(\varphi \circ \Phi)^k`.
 
-This is Robinson's induction over the periods `1, …, N`. At the stage `n + 1`, the points of `K`
-of period `n + 1` are made nondegenerate
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp`), and then
-a Hamiltonian twist at each point of least period `n + 1`
-(`IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup`) makes its
+This is Robinson's induction over the periods $`1, \ldots, N`. At the stage $`n + 1`, the points of
+{lean}`K` of period $`n + 1` are made nondegenerate
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_isNondegenerateFixedPt_iterate_comp`), and
+then a Hamiltonian twist at each point of least period $`n + 1`
+({name}`IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup`) makes its
 orbit nondegenerate in all its covers, so that the later stages find the points of smaller least
-period already nondegenerate. Each twist is small enough to keep what was reached before, which
-is stable under perturbations in charts
-(`TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`), and to create no new
-point of period `n + 1` in `K`
-(`IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`). The return maps have
-determinant one because `φ ∘ Φ` preserves `σ`. -/
+period already nondegenerate. Each twist is small enough to keep what was reached before, which is
+stable under perturbations in charts
+({name}`TauCeti.isStableUnderChartPerturbation_isNondegenerateCoversUpToPeriod`), and to create no
+new point of period $`n + 1` in {lean}`K`
+({name}`IsCompact.eventually_forall_fixedPoints_iterate_comp_inter_eq`). The return maps have
+determinant one because $`\varphi \circ \Phi` preserves {lean}`σ`. -/
 theorem IsSymplectic.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp
     (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E = 2) {φ : M → M} (hφ : ContMDiff I I ∞ φ)
     (hφσ : SmoothForm.mpullback φ hφ σ = σ) {K U : Set M} (hK : IsCompact K) (hU : IsOpen U)

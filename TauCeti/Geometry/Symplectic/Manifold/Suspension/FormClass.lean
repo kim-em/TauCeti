@@ -11,86 +11,102 @@ public import TauCeti.Geometry.Manifold.DeRham.MappingTorus.TimeClass
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Cross.Period
 import TauCeti.AlgebraicTopology.Singular.Kunneth.AddCircle
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology class of the symplectic form of a suspension
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a closed two-form `σ`, let `Y_φ` be its
-smooth mapping torus and let `X_φ = (ℝ / ℤ)_s × Y_φ` carry the suspension form
-`Ω = ds ∧ dt + ω_v` (`TauCeti.SmoothMappingTorus.suspensionClosedForm`). This file identifies the
-periods of `Ω` on `H₂(X_φ; ℤ)` with those of an integral class of the form `t + L v`.
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a closed two-form $`\sigma`, let
+$`Y_{\varphi}` be its smooth mapping torus and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry the suspension form
+$`\Omega = ds \land dt + \omega_v` ({name}`TauCeti.SmoothMappingTorus.suspensionClosedForm`). This
+file identifies the periods of $`\Omega` on $`H_2(X_{\varphi}; \mathbb{Z})` with those of an
+integral class of the form $`t + L v`.
 
-**The class `t`.** The integral class of `ds ∧ dt` is
-`t = pr₁^* [ds] ⌣ pr₂^* [dt] ∈ H²(X_φ; ℤ)` (`TauCeti.SmoothMappingTorus.wedgeTimeClass`), the cup
-product of the angular class of the circle with the integral class of the time form of `Y_φ`
-(`TauCeti.SmoothMappingTorus.timeClass`). In the decomposition
-`H²((ℝ / ℤ) × Y_φ; ℤ) ≃ H²(Y_φ; ℤ) × H¹(Y_φ; ℤ)` by slant products
-(`TopCat.singularCohomologyAddCircleProdSlantEquiv`) it is `(0, [dt])`. The periods of `ds ∧ dt`
-are the values of `t` (`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm`): by the
-Künneth splitting `H₂((ℝ / ℤ) × Y_φ; ℤ) ≃ H₂(Y_φ; ℤ) × H₁(Y_φ; ℤ)`
-(`TopCat.singularHomologyAddCircleProdEquiv`) it suffices to compare them on the two summands.
+*The class $`t`.* The integral class of $`ds \land dt` is
+$`t = \operatorname{pr}_1^* [ds] \smile \operatorname{pr}_2^* [dt] \in H^2(X_{\varphi}; \mathbb{Z})`
+({forward}`TauCeti.SmoothMappingTorus.wedgeTimeClass`), the cup product of the angular class of the
+circle with the integral class of the time form of $`Y_{\varphi}`
+({name}`TauCeti.SmoothMappingTorus.timeClass`). In the decomposition
+$`H^2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z}) \simeq H^2(Y_{\varphi}; \mathbb{Z}) \times H^1(Y_{\varphi}; \mathbb{Z})`
+by slant products ({name}`TopCat.singularCohomologyAddCircleProdSlantEquiv`) it is $`(0, [dt])`. The
+periods of $`ds \land dt` are the values of $`t`
+({forward}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm`): by the Künneth
+splitting
+$`H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z}) \simeq H_2(Y_{\varphi}; \mathbb{Z}) \times H_1(Y_{\varphi}; \mathbb{Z})`
+({name}`TopCat.singularHomologyAddCircleProdEquiv`) it suffices to compare them on the two summands.
 
-* On a class `(s₀, ·)_* a` of the slice over a point both vanish: `ds ∧ dt` is pulled back from the
-  torus `(ℝ / ℤ)²` along `id × p` (`TauCeti.SmoothMappingTorus.wedgeTimeForm_eq_mpullback_prodMap`),
-  which sends the slice into a circle, and `H₂(ℝ / ℤ; ℤ) = 0`; and `t` restricts to the slice as its
-  slant product by the class of the point, which is `0`.
-* On a cross class `[ℝ / ℤ] × c` both are the time period `N(c) = ∫_c dt`: the period of `ds ∧ dt`
-  by `TauCeti.SmoothMappingTorus.`
-  `closedFormHomologyPeriod_wedgeTimeForm_singularHomologyCrossBilinear_fundamentalClass`, and the
-  value of `t` because its slant product by the circuit class is `[dt]`.
+* On a class $`(s_0, \cdot)_* a` of the slice over a point both vanish: $`ds \land dt` is pulled
+  back from the torus $`(\mathbb{R} / \mathbb{Z})^2` along $`id \times p`
+  ({name}`TauCeti.SmoothMappingTorus.wedgeTimeForm_eq_mpullback_prodMap`), which sends the slice
+  into a circle, and $`H_2(\mathbb{R} / \mathbb{Z}; \mathbb{Z}) = 0`; and $`t` restricts to the
+  slice as its slant product by the class of the point, which is $`0`.
+* On a cross class $`[\mathbb{R} / \mathbb{Z}] \times c` both are the time period
+  $`N(c) = \int_c dt`: the period of $`ds \land dt` by
+  {name (full := TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm_singularHomologyCrossBilinear_fundamentalClass)}`closedFormHomologyPeriod_wedgeTimeForm_singularHomologyCrossBilinear_fundamentalClass`,
+  and the value of $`t` because its slant product by the circuit class is $`[dt]`.
 
-This needs no hypothesis on `M`.
+This needs no hypothesis on $`M`.
 
-**The class of `Ω`.** Now let `M` be a closed connected oriented surface, `φ` orientation-preserving
-with `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`, so that `b₁(Y_φ) = 1`, and let `v ∈ H²(Y_φ; ℤ)` pair to one
-with the fibre class `ι_*[M]_ℤ`. The vertical form `ω_v` is the fiber form `σ_v` pulled back along
-the projection `pr₂ : X_φ → Y_φ`, and the periods of `σ_v` are those of `L v` for its period `L` on
-the fibre class (`TauCeti.SmoothMappingTorus.fiberPeriodHom_mul_singularKronecker`). Hence the
-periods of `Ω = ds ∧ dt + ω_v` are those of `t + L pr₂^* v`
-(`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm`):
+*The class of $`\Omega`.* Now let $`M` be a closed connected oriented surface, $`\varphi`
+orientation-preserving with $`\det(1 - \varphi_*) \ne 0` on $`H_1(M; \mathbb{Z})`, so that
+$`b_1(Y_{\varphi}) = 1`, and let $`v \in H^2(Y_{\varphi}; \mathbb{Z})` pair to one with the fibre
+class $`\iota_*[M]_{\mathbb{Z}}`. The vertical form $`\omega_v` is the fiber form $`\sigma_v` pulled
+back along the projection $`pr_2 : X_{\varphi} \to Y_{\varphi}`, and the periods of $`\sigma_v` are
+those of $`L v` for its period $`L` on the fibre class
+({name}`TauCeti.SmoothMappingTorus.fiberPeriodHom_mul_singularKronecker`). Hence the periods of
+$`\Omega = ds \land dt + \omega_v` are those of $`t + L \operatorname{pr}_2^* v`
+({forward}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm`):
 
-`∫_y Ω = ⟨t, y⟩ + L ⟨pr₂^* v, y⟩` for every `y ∈ H₂(X_φ; ℤ)`.
+$`\int_y \Omega = \langle t, y\rangle + L \langle \operatorname{pr}_2^* v, y\rangle` for every
+$`y \in H_2(X_{\varphi}; \mathbb{Z})`.
 
-Since a real cohomology class is determined by its values on integral homology, this is the
-identity `[Ω] = t + L v` of real cohomology classes, read in `Hom(H₂(X_φ; ℤ), ℝ)`. By
-`TauCeti.SmoothMappingTorus.`
-`fiberPeriodHom_singularHomologyMap_fiberInclusion_intFundamentalClass_eq_neg_integralTopForm`,
-`L = -∫_M σ`: periods on the integral fundamental class of an oriented surface are minus
-integrals. For a class `v` pairing to `-1` with `ι_*[M]_ℤ`, that is to one with the opposite
-fibre class `-ι_*[M]_ℤ`, on which `σ` has period `∫_M σ`, this reads `[Ω] = t + (∫_M σ) v`
-(`TauCeti.SmoothMappingTorus.`
-`closedFormHomologyPeriod_suspensionClosedForm_of_singularKronecker_eq_neg_one`).
+Since a real cohomology class is determined by its values on integral homology, this is the identity
+$`[\Omega] = t + L v` of real cohomology classes, read in
+$`\operatorname{Hom}(H_2(X_{\varphi}; \mathbb{Z}), \mathbb{R})`. By
+{name (full := TauCeti.SmoothMappingTorus.fiberPeriodHom_singularHomologyMap_fiberInclusion_intFundamentalClass_eq_neg_integralTopForm)}`fiberPeriodHom_singularHomologyMap_fiberInclusion_intFundamentalClass_eq_neg_integralTopForm`,
+$`L = -\int_M \sigma`: periods on the integral fundamental class of an oriented surface are minus
+integrals. For a class $`v` pairing to $`-1` with $`\iota_*[M]_{\mathbb{Z}}`, that is to one with
+the opposite fibre class $`-\iota_*[M]_{\mathbb{Z}}`, on which $`\sigma` has period
+$`\int_M \sigma`, this reads $`[\Omega] = t + (\int_M \sigma) v` (see
+{forward (full := TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm_of_singularKronecker_eq_neg_one)}`closedFormHomologyPeriod_suspensionClosedForm_of_singularKronecker_eq_neg_one`).
 
-**Signs.** The two normalizations of `v` are not interchangeable. For `v` pairing to one with
-`ι_*[M]_ℤ`, the canonical class is `κ = (2g - 2) pr₂^* v` modulo torsion
-(`TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`), but
-`L = -∫_M σ` is negative for an area form `σ`. For `v` pairing to `-1`, the coefficient `∫_M σ` is
-positive, but then `κ = -(2g - 2) pr₂^* v` modulo torsion. So with these sign conventions no single
-`v` gives both `κ = (2g - 2) v` and a positive coefficient, as the chamber computations of
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber` assume together.
+*Signs.* The two normalizations of $`v` are not interchangeable. For $`v` pairing to one with
+$`\iota_*[M]_{\mathbb{Z}}`, the canonical class is $`\kappa = (2g - 2) \operatorname{pr}_2^* v`
+modulo torsion
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.CanonicalClass")}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`),
+but $`L = -\int_M \sigma` is negative for an area form $`\sigma`. For $`v` pairing to $`-1`, the
+coefficient $`\int_M \sigma` is positive, but then $`\kappa = -(2g - 2) \operatorname{pr}_2^* v`
+modulo torsion. So with these sign conventions no single $`v` gives both $`\kappa = (2g - 2) v` and
+a positive coefficient, as the chamber computations of
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber` assume together.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.wedgeTimeClass φ`: the integral class `t = [ds] ⌣ [dt]`.
+* {forward_lean (ns := TauCeti.SmoothMappingTorus)}`wedgeTimeClass φ`: the integral class
+  $`t = [ds] \smile [dt]`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm`: the periods of `ds ∧ dt` are
-  the values of `t`.
-* `TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_verticalForm_mul_singularKronecker`: the
-  periods of `ω_v` are those of `L pr₂^* v` when `v` pairs to one with the fibre class.
-* `TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm`: the periods of `Ω` are
-  those of `t + L pr₂^* v`.
-* `TauCeti.SmoothMappingTorus.`
-  `closedFormHomologyPeriod_suspensionClosedForm_of_singularKronecker_eq_neg_one`: for `v` pairing
-  to `-1` with `ι_*[M]_ℤ`, the periods of `Ω` are those of `t + (∫_M σ) pr₂^* v`.
+* {forward}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm`: the periods of
+  $`ds \land dt` are the values of $`t`.
+* {forward}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_verticalForm_mul_singularKronecker`:
+  the periods of $`\omega_v` are those of $`L \operatorname{pr}_2^* v` when $`v` pairs to one with
+  the fibre class.
+* {forward}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm`: the periods
+  of $`\Omega` are those of $`t + L \operatorname{pr}_2^* v`.
+* {forward (full := TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm_of_singularKronecker_eq_neg_one)}`closedFormHomologyPeriod_suspensionClosedForm_of_singularKronecker_eq_neg_one`:
+  for $`v` pairing to $`-1` with $`\iota_*[M]_{\mathbb{Z}}`, the periods of $`\Omega` are those of
+  $`t + (\int_M \sigma) \operatorname{pr}_2^* v`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158.
-* A. Hatcher, *Algebraic Topology*, Section 3.B (the Künneth formula).
+* A. Hatcher, _Algebraic Topology_, Section 3.B (the Künneth formula).
 -/
 
 public section
@@ -114,10 +130,11 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   {φ : M ≃ₘ⟮I, I⟯ M}
 
 variable (φ) in
-/-- **The integral class of `ds ∧ dt`** on `(ℝ / ℤ) × Y_φ`: the cup product
-`t = pr₁^* [ds] ⌣ pr₂^* [dt]` of the angular class of the circle with the integral class of the time
-form of the mapping torus. Its values are the periods of `ds ∧ dt`
-(`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm`). -/
+/-- *The integral class of $`ds \land dt`* on $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`: the
+cup product $`t = \operatorname{pr}_1^* [ds] \smile \operatorname{pr}_2^* [dt]` of the angular class
+of the circle with the integral class of the time form of the mapping torus. Its values are the
+periods of $`ds \land dt`
+({forward}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm`). -/
 def wedgeTimeClass :
     (TopCat.of UnitAddCircle ⊗ TopCat.of (SmoothMappingTorus φ)).singularCohomology
       (𝟙_ (ModuleCat.{0} ℤ)) ℤ (𝟙_ (ModuleCat.{0} ℤ)) 2 :=
@@ -128,7 +145,8 @@ def wedgeTimeClass :
     (TopCat.singularCohomologyMap (CartesianMonoidalCategory.snd _ _) 1 (timeClass φ))
 
 variable (φ) in
-/-- The class `t` is the cup product `pr₁^* [ds] ⌣ pr₂^* [dt]`. -/
+/-- The class $`t` is the cup product
+$`\operatorname{pr}_1^* [ds] \smile \operatorname{pr}_2^* [dt]`. -/
 theorem wedgeTimeClass_def :
     wedgeTimeClass φ =
       (TopCat.of UnitAddCircle ⊗ TopCat.of (SmoothMappingTorus φ)).singularCup ℤ
@@ -138,17 +156,18 @@ theorem wedgeTimeClass_def :
         (TopCat.singularCohomologyMap (CartesianMonoidalCategory.snd _ _) 1 (timeClass φ)) :=
   (rfl)
 
-/-- In the decomposition of `H²((ℝ / ℤ) × Y_φ; ℤ)` by slant products, the class `t` is
-`(0, [dt])`: its slant product by the class of a point vanishes, and its slant product by the
-circuit class is the integral class of the time form. -/
+/-- In the decomposition of $`H^2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` by
+slant products, the class $`t` is $`(0, [dt])`: its slant product by the class of a point vanishes,
+and its slant product by the circuit class is the integral class of the time form. -/
 theorem singularCohomologyAddCircleProdSlantEquiv_wedgeTimeClass (s₀ : UnitAddCircle) :
     TopCat.singularCohomologyAddCircleProdSlantEquiv (𝟙_ (ModuleCat.{0} ℤ))
       (TopCat.of (SmoothMappingTorus φ)) s₀ 1 (wedgeTimeClass φ) = (0, timeClass φ) := by
   rw [← AddEquiv.eq_symm_apply, TopCat.singularCohomologyAddCircleProdSlantEquiv_symm_apply,
     map_zero, zero_add, wedgeTimeClass_def]
 
-/-- **`t` vanishes on the slices over points**: for every `a ∈ H₂(Y_φ; ℤ)` and `s₀ ∈ ℝ / ℤ`, the
-class `t` vanishes on the image `(s₀, ·)_* a` of `a` in the slice over `s₀`. -/
+/-- *$`t` vanishes on the slices over points*: for every $`a \in H_2(Y_{\varphi}; \mathbb{Z})` and
+$`s_0 \in \mathbb{R} / \mathbb{Z}`, the class $`t` vanishes on the image $`(s_0, \cdot)_* a` of
+{lean}`a` in the slice over {lean}`s₀`. -/
 @[simp]
 theorem singularKronecker_wedgeTimeClass_singularHomologyMap_prodMk
     (a : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 2)
@@ -176,9 +195,9 @@ theorem singularKronecker_wedgeTimeClass_singularHomologyMap_prodMk
   simp only [map_zero, ModuleCat.hom_comp, ModuleCat.hom_zero] at h4
   exact h4.symm
 
-/-- **The values of `t` on the cross summand are time periods**: on the cross product
-`[ℝ / ℤ] × c` of the circuit class of the circle with `c ∈ H₁(Y_φ; ℤ)`, the class `t` takes the
-value `N(c) = ∫_c dt`. -/
+/-- *The values of $`t` on the cross summand are time periods*: on the cross product
+$`[\mathbb{R} / \mathbb{Z}] \times c` of the circuit class of the circle with
+$`c \in H_1(Y_{\varphi}; \mathbb{Z})`, the class $`t` takes the value $`N(c) = \int_c dt`. -/
 @[simp]
 theorem singularKronecker_wedgeTimeClass_singularHomologyCrossBilinear_fundamentalClass
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
@@ -203,9 +222,11 @@ theorem singularKronecker_wedgeTimeClass_singularHomologyCrossBilinear_fundament
 
 variable [SigmaCompactSpace M]
 
-/-- **`ds ∧ dt` has zero period on the slices over points**: for every `a ∈ H₂(Y_φ; ℤ)` and
-`s₀ ∈ ℝ / ℤ`, the period of `ds ∧ dt` on `(s₀, ·)_* a` vanishes, since `ds ∧ dt` is pulled back
-from the torus along `id × p`, which sends the slice into a circle, and `H₂(ℝ / ℤ; ℤ) = 0`. -/
+/-- *$`ds \land dt` has zero period on the slices over points*: for every
+$`a \in H_2(Y_{\varphi}; \mathbb{Z})` and $`s_0 \in \mathbb{R} / \mathbb{Z}`, the period of
+$`ds \land dt` on $`(s_0, \cdot)_* a` vanishes, since $`ds \land dt` is pulled back from the torus
+along $`id \times p`, which sends the slice into a circle, and
+$`H_2(\mathbb{R} / \mathbb{Z}; \mathbb{Z}) = 0`. -/
 @[simp]
 theorem closedFormHomologyPeriod_wedgeTimeForm_singularHomologyMap_prodMk
     (a : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 2)
@@ -228,8 +249,9 @@ theorem closedFormHomologyPeriod_wedgeTimeForm_singularHomologyMap_prodMk
       one_lt_two)).elim _ _
   rw [hcomp, ContinuousMap.singularHomologyMap_comp, hzero, map_zero, map_zero]
 
-/-- **`t` is the integral class of `ds ∧ dt`**: the period of the closed form `ds ∧ dt` on every
-class `y ∈ H₂((ℝ / ℤ) × Y_φ; ℤ)` is the value `⟨t, y⟩` of `t = [ds] ⌣ [dt]`. -/
+/-- *$`t` is the integral class of $`ds \land dt`*: the period of the closed form $`ds \land dt` on
+every class $`y \in H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` is the value
+$`\langle t, y\rangle` of $`t = [ds] \smile [dt]`. -/
 theorem closedFormHomologyPeriod_wedgeTimeForm
     (y : ((singularChains ℤ).obj (TopCat.of (UnitAddCircle × SmoothMappingTorus φ))).homology 2) :
     closedFormHomologyPeriod (wedgeTimeForm φ) y =
@@ -285,12 +307,14 @@ variable {X M : Type} [NormedAddCommGroup X] [TopologicalSpace M] [ChartedSpace 
     (𝟙_ (ModuleCat.{0} ℤ)) 2}
 
 include hφ hdet in
-/-- **The vertical form represents `L pr₂^* v`.** Let `φ` be an orientation-preserving
-diffeomorphism of a closed connected oriented surface `M` with `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`
-and let `σ` be a closed `φ`-invariant two-form on `M`. For every class `v ∈ H²(Y_φ; ℤ)` and every
-class `y ∈ H₂((ℝ / ℤ) × Y_φ; ℤ)`, the periods of the vertical form `ω_v` satisfy
-`∫_y ω_v ⟨v, ι_*[M]_ℤ⟩ = L ⟨pr₂^* v, y⟩`, where `L` is the period of the fiber form on the fibre
-class `ι_*[M]_ℤ`. -/
+/-- *The vertical form represents $`L \operatorname{pr}_2^* v`.* Let {lean}`φ` be an
+orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` with
+$`\det(1 - \varphi_*) \ne 0` on $`H_1(M; \mathbb{Z})` and let {lean}`σ` be a closed
+{lean}`φ`-invariant two-form on {lean}`M`. For every class $`v \in H^2(Y_{\varphi}; \mathbb{Z})` and
+every class $`y \in H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`, the periods of
+the vertical form $`\omega_v` satisfy
+$`\int_y \omega_v \langle v, \iota_*[M]_{\mathbb{Z}}\rangle = L \langle \operatorname{pr}_2^* v, y\rangle`,
+where $`L` is the period of the fiber form on the fibre class $`\iota_*[M]_{\mathbb{Z}}`. -/
 theorem closedFormHomologyPeriod_verticalForm_mul_singularKronecker
     (v : (TopCat.of (SmoothMappingTorus φ)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ)) 2)
@@ -324,13 +348,14 @@ theorem closedFormHomologyPeriod_verticalForm_mul_singularKronecker
   rfl
 
 include hφ hdet in
-/-- **The cohomology class of the suspension form is `t + L v`.** Let `φ` be an
-orientation-preserving diffeomorphism of a closed connected oriented surface `M` with
-`det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`, let `σ` be a closed `φ`-invariant two-form on `M` and let
-`v ∈ H²(Y_φ; ℤ)` pair to one with the fibre class `ι_*[M]_ℤ`. The period of the suspension form
-`Ω = ds ∧ dt + ω_v` on every class `y ∈ H₂((ℝ / ℤ) × Y_φ; ℤ)` is
-`⟨t, y⟩ + L ⟨pr₂^* v, y⟩`, for `t = [ds] ⌣ [dt]` and the period `L` of the fiber form on the fibre
-class. -/
+/-- *The cohomology class of the suspension form is $`t + L v`.* Let {lean}`φ` be an
+orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` with
+$`\det(1 - \varphi_*) \ne 0` on $`H_1(M; \mathbb{Z})`, let {lean}`σ` be a closed {lean}`φ`-invariant
+two-form on {lean}`M` and let $`v \in H^2(Y_{\varphi}; \mathbb{Z})` pair to one with the fibre class
+$`\iota_*[M]_{\mathbb{Z}}`. The period of the suspension form $`\Omega = ds \land dt + \omega_v` on
+every class $`y \in H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` is
+$`\langle t, y\rangle + L \langle \operatorname{pr}_2^* v, y\rangle`, for $`t = [ds] \smile [dt]`
+and the period $`L` of the fiber form on the fibre class. -/
 theorem closedFormHomologyPeriod_suspensionClosedForm
     {v : (TopCat.of (SmoothMappingTorus φ)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ)) 2}
@@ -351,13 +376,16 @@ theorem closedFormHomologyPeriod_suspensionClosedForm
     closedFormHomologyPeriod_wedgeTimeForm, h]
 
 include hφ hdet in
-/-- **The cohomology class of the suspension form is `t + (∫_M σ) v`.** Let `φ` be an
-orientation-preserving diffeomorphism of a closed connected oriented surface `M` with
-`det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)` and let `σ` be a closed `φ`-invariant two-form on `M`. For a
-class `v ∈ H²(Y_φ; ℤ)` pairing to `-1` with `ι_*[M]_ℤ`, that is to one with the opposite fibre
-class `-ι_*[M]_ℤ`, on which the fiber form has period `∫_M σ`, the period of the suspension form
-`Ω = ds ∧ dt + ω_v` on every class `y ∈ H₂((ℝ / ℤ) × Y_φ; ℤ)` is
-`⟨t, y⟩ + (∫_M σ) ⟨pr₂^* v, y⟩`, for `t = [ds] ⌣ [dt]`. -/
+/-- *The cohomology class of the suspension form is $`t + (\int_M \sigma) v`.* Let {lean}`φ` be an
+orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` with
+$`\det(1 - \varphi_*) \ne 0` on $`H_1(M; \mathbb{Z})` and let {lean}`σ` be a closed
+{lean}`φ`-invariant two-form on {lean}`M`. For a class $`v \in H^2(Y_{\varphi}; \mathbb{Z})` pairing
+to $`-1` with $`\iota_*[M]_{\mathbb{Z}}`, that is to one with the opposite fibre class
+$`-\iota_*[M]_{\mathbb{Z}}`, on which the fiber form has period $`\int_M \sigma`, the period of the
+suspension form $`\Omega = ds \land dt + \omega_v` on every class
+$`y \in H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` is
+$`\langle t, y\rangle + (\int_M \sigma) \langle \operatorname{pr}_2^* v, y\rangle`, for
+$`t = [ds] \smile [dt]`. -/
 theorem closedFormHomologyPeriod_suspensionClosedForm_of_singularKronecker_eq_neg_one
     {v : (TopCat.of (SmoothMappingTorus φ)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ)) 2}

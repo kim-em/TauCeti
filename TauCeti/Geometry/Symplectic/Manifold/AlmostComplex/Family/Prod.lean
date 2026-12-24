@@ -8,30 +8,38 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of domain-dependent almost complex structures
 
-Let `J` and `K` be jointly `Cⁿ` domain-dependent almost complex structures over `P × M` and
-`P × N`, with the same domain `P`. Their product `J.prod K` is the domain-dependent structure over
-`P × (M × N)` acting at `(p, (x, y))` by `J(p, x) × K(p, y)` on `T_x M × T_y N`, under the
-canonical product tangent identification. No derivative is lost: the product is jointly `Cⁿ` for
-every `n`, including `n = 0` and `n = ∞`.
+Let $`J` and $`K` be jointly $`C^n` domain-dependent almost complex structures over $`P \times M`
+and $`P \times N`, with the same domain $`P`. Their product
+{forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.prod` of $`J` and $`K` is the
+domain-dependent structure over $`P \times (M \times N)` acting at $`(p, (x, y))` by
+$`J(p, x) \times K(p, y)` on $`T_x M \times T_y N`, under the canonical product tangent
+identification. No derivative is lost: the product is jointly $`C^n` for every $`n`, including
+$`n = 0` and $`n = \infty`.
 
 Freezing a domain point turns the product into the product of the frozen target structures
-(`ContMDiffAlmostComplexStructureFamily.freeze_prod`), and the product of domain-independent
-families is the domain-independent family of the product structure
-(`ContMDiffAlmostComplexStructureFamily.const_prod`). The product commutes with forgetting
-regularity, with negation and with reparametrizing the domain.
+({forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.freeze_prod)}`ContMDiffAlmostComplexStructureFamily.freeze_prod`),
+and the product of domain-independent families is the domain-independent family of the product
+structure
+({forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.const_prod)}`ContMDiffAlmostComplexStructureFamily.const_prod`).
+The product commutes with forgetting regularity, with negation and with reparametrizing the domain.
 
 ## Main declarations
 
-* `ContMDiffAlmostComplexStructureFamily.prod`: the product of two domain-dependent structures.
-* `ContMDiffAlmostComplexStructureFamily.prod_apply`: it acts componentwise.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.prod)}`ContMDiffAlmostComplexStructureFamily.prod`:
+  the product of two domain-dependent structures.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructureFamily.prod_apply)}`ContMDiffAlmostComplexStructureFamily.prod_apply`:
+  it acts componentwise.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (finite-regularity domain-dependent almost complex structures).
 -/
 
@@ -55,14 +63,15 @@ variable {E H M F H' N EP HP P : Type*}
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
   {n m : ℕ∞}
 
-/-- The block field `(p, (x, y)) ↦ J(p, x) × K(p, y)` underlying the product of two families. -/
+/-- The block field $`(p, (x, y)) \mapsto J(p, x) \times K(p, y)` underlying the product of two
+families. -/
 private def prodField (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
     (K : ContMDiffAlmostComplexStructureFamily I' N IP P n) (q : P × (M × N)) :
     TangentSpace (I.prod I') q.2 →L[ℝ] TangentSpace (I.prod I') q.2 :=
   -- The product tangent fibre is the product of the tangent fibres of the factors.
   (J.tangentEndomorphism (q.1, q.2.1)).prodMap (K.tangentEndomorphism (q.1, q.2.2))
 
-/-- The block field of two jointly `Cⁿ` families is a jointly `Cⁿ` vertical field. -/
+/-- The block field of two jointly $`C^n` families is a jointly $`C^n` vertical field. -/
 private theorem contMDiff_prodField (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
     (K : ContMDiffAlmostComplexStructureFamily I' N IP P n) :
     ContMDiff (IP.prod (I.prod I')) ((I.prod I').prod 𝓘(ℝ, (E × F) →L[ℝ] E × F)) n
@@ -83,8 +92,8 @@ private theorem contMDiff_prodField (J : ContMDiffAlmostComplexStructureFamily I
     (contMDiff_fst.prodMk (contMDiff_snd.comp hbase))).clm_bundle_apply hsplit.snd
   exact contMDiff_equivTangentBundleProd_symm.comp (hJ.prodMk hK)
 
-/-- The product of domain-dependent structures over a common domain `P`: at `(p, (x, y))` it
-acts by `J(p, x) × K(p, y)` on `T_x M × T_y N`. -/
+/-- The product of domain-dependent structures over a common domain {lean}`P`: at $`(p, (x, y))` it
+acts by $`J(p, x) \times K(p, y)` on $`T_x M \times T_y N`. -/
 def prod (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
     (K : ContMDiffAlmostComplexStructureFamily I' N IP P n) :
     ContMDiffAlmostComplexStructureFamily (I.prod I') (M × N) IP P n :=

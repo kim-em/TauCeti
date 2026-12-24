@@ -8,115 +8,128 @@ module
 public import TauCeti.Geometry.Symplectic.Complex.ImInner.Maslov
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.LoopFrame
 public import TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conley–Zehnder indices and the relative first Chern number of cylinders and pairs of pants
 
-Let `(M, σ)` be a manifold with a two-form, `J` an almost complex structure on `M`, and `u` a map
-of the cylinder `[0, 1] × S¹` to `M`, read as a map of the unit square with `u (s, 1) = u (s, 0)`.
-Its two ends are the loops `γ₀ t = u (0, t)` and `γ₁ t = u (1, t)`. Along each end `γᵢ` let `χᵢ`
-be a *unitary frame* of the tangent bundle with model a complex inner product space `G`: a
-periodic symplectic frame (`TauCeti.SmoothTwoForm.IsSymplecticFrame`) carrying
-`Im ⟪·, ·⟫_ℂ` to `σ`, which is complex linear for `J`, `χᵢ t (i v) = J (χᵢ t v)`. Through
-`J`, these frames are frames of the complex vector bundle `(TM, J)` along the two ends, and they
-determine
+Let $`(M, \sigma)` be a manifold with a two-form, $`J` an almost complex structure on $`M`, and $`u`
+a map of the cylinder $`[0, 1] \times S^1` to $`M`, read as a map of the unit square with
+$`u(s, 1) = u(s, 0)`. Its two ends are the loops $`\gamma_0 t = u (0, t)` and
+$`\gamma_1 t = u (1, t)`. Along each end $`\gamma_i` let $`\chi_i` be a _unitary frame_ of the
+tangent bundle with model a complex inner product space $`G`: a periodic symplectic frame
+({name}`TauCeti.SmoothTwoForm.IsSymplecticFrame`) carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to $`\sigma`, which is complex linear
+for $`J`, $`\chi_i(t)(i v) = J(\chi_i(t)(v))`. Through $`J`, these frames are frames of the complex
+vector bundle $`(TM, J)` along the two ends, and they determine
 
-* the **relative first Chern number** `c₁^χ(u)` of `(TM, J)` along the cylinder relative to them,
-  `TauCeti.cylinderClutchingNumber`;
-* for continuous families `Φᵢ(t) : T_(γᵢ 0) M ≃ T_(γᵢ t) M` of linear maps preserving `σ`, such
-  as the linearized flows along the asymptotic orbits of a Floer cylinder, the **Conley–Zehnder
-  indices** `CZ^χ(Φᵢ)` of `Φᵢ` read in `χᵢ` (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex`).
+* the *relative first Chern number* $`c_1^{\chi}(u)` of $`(TM, J)` along the cylinder relative to
+  them, {name}`TauCeti.cylinderClutchingNumber`;
+* for continuous families $`\Phi_i(t) : T_{\gamma_i 0} M \simeq T_{\gamma_i t} M` of linear maps
+  preserving $`\sigma`, such as the linearized flows along the asymptotic orbits of a Floer
+  cylinder, the *Conley–Zehnder indices* $`\operatorname{CZ}^{\chi}(\Phi_i)` of $`\Phi_i` read in
+  $`\chi_i` ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex`).
 
 Each of these numbers depends on the frames, but their combination
 
-`2 c₁^χ(u) + CZ^χ(Φ₁) - CZ^χ(Φ₀)`
+$`2 c_1^{\chi}(u) + \operatorname{CZ}^{\chi}(\Phi_1) - \operatorname{CZ}^{\chi}(\Phi_0)`
 
 does not
-(`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq`).
+({forward}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq`).
 This is the cancellation which makes the right-hand side of the Riemann–Roch formula for
-Cauchy–Riemann operators on surfaces with cylindrical ends, a combination of `n` times the Euler
-characteristic of the punctured surface, `2 c₁^τ(E)` and the Conley–Zehnder indices of the ends read
-in the trivializations `τ`, independent of `τ`; the cylinder has Euler characteristic `0`. When
-the frames along the two ends are the ends of one such frame over the whole cylinder, the relative
-first Chern number vanishes, and the invariant is the difference `CZ(Φ₁) - CZ(Φ₀)` of the indices
-read in that frame
-(`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq_sub`).
+Cauchy–Riemann operators on surfaces with cylindrical ends, a combination of $`n` times the Euler
+characteristic of the punctured surface, $`2 c_1^{\tau}(E)` and the Conley–Zehnder indices of the
+ends read in the trivializations $`\tau`, independent of $`\tau`; the cylinder has Euler
+characteristic $`0`. When the frames along the two ends are the ends of one such frame over the
+whole cylinder, the relative first Chern number vanishes, and the invariant is the difference
+$`\operatorname{CZ}(\Phi_1) - \operatorname{CZ}(\Phi_0)` of the indices read in that frame
+({forward}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq_sub`).
 
-The proof compares the two laws of change of frame. Let `χ'ᵢ` be other unitary frames along the
-ends. They differ from `χᵢ` by loops `kᵢ` of unitary automorphisms of `G`,
-`χᵢ t = χ'ᵢ t ∘ kᵢ t`, and let `θᵢ` be continuous lifts of the normalized complex determinants
-`det_ℂ kᵢ / |det_ℂ kᵢ|` through `Circle.exp`, so that `θᵢ 1 - θᵢ 0` is `2π` times the winding
-number of `det_ℂ kᵢ`.
+The proof compares the two laws of change of frame. Let $`\chi'_i` be other unitary frames along the
+ends. They differ from $`\chi_i` by loops $`k_i` of unitary automorphisms of $`G`,
+$`\chi_i t = \chi'_i t \circ k_i t`, and let $`\theta_i` be continuous lifts of the normalized
+complex determinants $`\det_{\mathbb{C}} k_i / |\det_{\mathbb{C}} k_i|` through {name}`Circle.exp`,
+so that $`\theta_i 1 - \theta_i 0` is $`2\pi` times the winding number of $`\det_{\mathbb{C}} k_i`.
 
-* **The Conley–Zehnder indices.** Read in `χ'ᵢ`, the index of `Φᵢ` gains twice the Maslov index of
-  the loop `kᵢ⁻¹`, which is minus the winding number of `det_ℂ kᵢ⁻¹`: in the convention of
-  `TauCeti.SymplecticForm.conleyZehnderIndex`, `2π CZ^χ'(Φᵢ) = 2π CZ^χ(Φᵢ) + 2 (θᵢ 1 - θᵢ 0)`
-  (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_mul_two_pi_eq_of_complex`).
-* **The relative first Chern number.** The transition between the complex frames along the end
-  `s = i` is the loop `kᵢ⁻¹`, so the change of trivialization law
-  `TauCeti.cylinderClutchingNumber_mul_two_pi_eq` gives
-  `2π c₁^χ'(u) = 2π c₁^χ(u) - (θ₁ 1 - θ₁ 0) + (θ₀ 1 - θ₀ 0)`: the end `s = 1` is oriented as the
-  boundary of the cylinder and the end `s = 0` against it.
+* *The Conley–Zehnder indices.* Read in $`\chi'_i`, the index of $`\Phi_i` gains twice the Maslov
+  index of the loop $`k_i^{-1}`, which is minus the winding number of $`\det_{\mathbb{C}} k_i^{-1}`:
+  in the convention of {name}`TauCeti.SymplecticForm.conleyZehnderIndex`,
+  $`2\pi \operatorname{CZ}^{\chi'}(\Phi_i) = 2\pi \operatorname{CZ}^{\chi}(\Phi_i) + 2 (\theta_i(1) - \theta_i(0))`
+  ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_mul_two_pi_eq_of_complex`).
+* *The relative first Chern number.* The transition between the complex frames along the end
+  $`s = i` is the loop $`k_i^{-1}`, so the change of trivialization law
+  {name}`TauCeti.cylinderClutchingNumber_mul_two_pi_eq` gives
+  $`2\pi c_1^{\chi'}(u) = 2\pi c_1^{\chi}(u) - (\theta_1(1) - \theta_1(0)) + (\theta_0(1) - \theta_0(0))`:
+  the end $`s = 1` is oriented as the boundary of the cylinder and the end $`s = 0` against it.
 
-So the changes `2 (θᵢ 1 - θᵢ 0)` of the two indices are cancelled by twice the change of the
-relative first Chern number. The relative sign of `c₁^χ` and `CZ^χ(Φ₁)` in the frame-independent
-combination is fixed by these conventions; it is the sign of the recapping law
-`CZ(Φ; γ, u') = CZ(Φ; γ, u) - 2 c₁(D' -ᵥ D)`
-(`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`), of which
-this is the analogue for cylinders with frames prescribed at both ends.
+So the changes $`2 (\theta_i 1 - \theta_i 0)` of the two indices are cancelled by twice the change
+of the relative first Chern number. The relative sign of $`c_1^{\chi}` and
+$`\operatorname{CZ}^{\chi}(\Phi_1)` in the frame-independent combination is fixed by these
+conventions; it is the sign of the recapping law
+$`\operatorname{CZ}(\Phi; \gamma, u') = \operatorname{CZ}(\Phi; \gamma, u) - 2 c_1(D' -_{v} D)`
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.ConleyZehnder")}`TauCeti.Floer.IsSmoothBasedCap.frameConleyZehnderIndex_eq_sub_two_mul_firstChernHom`),
+of which this is the analogue for cylinders with frames prescribed at both ends.
 
-**Pairs of pants.** A pair of pants with output `γ₀` and inputs `γ₁`, `γ₂` meeting at a point is a
-cylinder whose end `s = 1` is the concatenation of the two inputs: cut open along a seam from the
-output to the point where the inputs meet, it is a map `u` of the square with
-`u (s, 1) = u (s, 0)`, whose end `s = 1` is split by continuous maps `a`, `b` of the unit interval,
-`a 0 = 0`, `a 1 = b 0`, `b 1 = 1`, into the inputs `t ↦ u (1, a t)` and `t ↦ u (1, b t)`; the
-standard concatenation has `a t = t / 2` and `b t = (1 + t) / 2`. A unitary frame `χ₁` along the end
-`s = 1` that takes the same values at `t = 0` and at `t = b 0`, where the inputs meet, restricts to
-unitary frames along both inputs, and conversely two unitary frames along the inputs with the same
-value at that point concatenate to one. The relative first Chern number of the pair of pants
-relative to frames along its three boundary loops is read on the cylinder covering it, relative to
-`χ₀` and `χ₁`, and the combination of the Riemann–Roch formula for the pair of pants, whose term
-`n χ(S) = -n` does not involve the frames,
+*Pairs of pants.* A pair of pants with output $`\gamma_0` and inputs $`\gamma_1`, $`\gamma_2`
+meeting at a point is a cylinder whose end $`s = 1` is the concatenation of the two inputs: cut open
+along a seam from the output to the point where the inputs meet, it is a map $`u` of the square with
+$`u(s, 1) = u(s, 0)`, whose end $`s = 1` is split by continuous maps $`a`, $`b` of the unit
+interval, $`a(0) = 0`, $`a(1) = b(0)`, $`b(1) = 1`, into the inputs $`t \mapsto u(1, a(t))` and
+$`t \mapsto u(1, b(t))`; the standard concatenation has $`a(t) = t / 2` and $`b(t) = (1 + t) / 2`. A
+unitary frame $`\chi_1` along the end $`s = 1` that takes the same values at $`t = 0` and at
+$`t = b(0)`, where the inputs meet, restricts to unitary frames along both inputs, and conversely
+two unitary frames along the inputs with the same value at that point concatenate to one. The
+relative first Chern number of the pair of pants relative to frames along its three boundary loops
+is read on the cylinder covering it, relative to $`\chi_0` and $`\chi_1`, and the combination of the
+Riemann–Roch formula for the pair of pants, whose term $`n \chi(S) = -n` does not involve the
+frames,
 
-`2 c₁^χ(u) + CZ^χ(Φ₁) + CZ^χ(Φ₂) - CZ^χ(Φ₀)`,
+$`2 c_1^{\chi}(u) + \operatorname{CZ}^{\chi}(\Phi_1) + \operatorname{CZ}^{\chi}(\Phi_2) - \operatorname{CZ}^{\chi}(\Phi_0)`,
 
 with the inputs counted positively and the output negatively, does not depend on the frames
-(`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`).
-The proof is the one for the cylinder: the change of frame along the end `s = 1` is a loop of
+({forward}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`).
+The proof is the one for the cylinder: the change of frame along the end $`s = 1` is a loop of
 unitary automorphisms whose restrictions are the changes of frame along the two inputs, and the
-winding of its determinant along `s = 1` is the sum of the windings along the inputs. Relative to
+winding of its determinant along $`s = 1` is the sum of the windings along the inputs. Relative to
 the ends of a frame over the whole pair of pants the relative first Chern number vanishes
-(`TauCeti.SmoothTwoForm.cylinderClutchingNumber_complexFrame_eq_zero_of_continuous`), and the
-invariant is `CZ(Φ₁) + CZ(Φ₂) - CZ(Φ₀)` read in that frame
-(`two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq_add_sub`, in the namespace
-`TauCeti.SmoothTwoForm`).
-This is the comparison needed to pass from the index of the linearized Floer operator along a pair
-of pants in a manifold, computed in a frame over the pair of pants, to the Conley–Zehnder indices
-of its asymptotic orbits read in other frames, such as frames extending over their caps.
+({forward}`TauCeti.SmoothTwoForm.cylinderClutchingNumber_complexFrame_eq_zero_of_continuous`), and
+the invariant is
+$`\operatorname{CZ}(\Phi_1) + \operatorname{CZ}(\Phi_2) - \operatorname{CZ}(\Phi_0)` read in that
+frame
+({forward (full := TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq_add_sub)}`two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq_add_sub`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). This is the comparison needed to pass from the
+index of the linearized Floer operator along a pair of pants in a manifold, computed in a frame over
+the pair of pants, to the Conley–Zehnder indices of its asymptotic orbits read in other frames, such
+as frames extending over their caps.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq`:
-  `2 c₁^χ(u) + CZ^χ(Φ₁) - CZ^χ(Φ₀)` does not depend on the unitary frames `χ` along the ends of
-  the cylinder.
-* `TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq_sub`:
-  it is `CZ(Φ₁) - CZ(Φ₀)` read in the ends of a frame over the whole cylinder.
-* `TauCeti.SmoothTwoForm.cylinderClutchingNumber_complexFrame_eq_zero_of_continuous`: the relative
-  first Chern number vanishes relative to the ends of a frame over the whole cylinder.
-* `TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`:
-  `2 c₁^χ(u) + CZ^χ(Φ₁) + CZ^χ(Φ₂) - CZ^χ(Φ₀)` does not depend on the unitary frames `χ` along the
-  output and the two inputs of a pair of pants.
-* `two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq_add_sub` (in the namespace
-  `TauCeti.SmoothTwoForm`): it is `CZ(Φ₁) + CZ(Φ₂) - CZ(Φ₀)` read in the ends of a frame over the
-  whole pair of pants.
+* {forward}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq`:
+  $`2 c_1^{\chi}(u) + \operatorname{CZ}^{\chi}(\Phi_1) - \operatorname{CZ}^{\chi}(\Phi_0)` does not
+  depend on the unitary frames $`\chi` along the ends of the cylinder.
+* {forward}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq_sub`:
+  it is $`\operatorname{CZ}(\Phi_1) - \operatorname{CZ}(\Phi_0)` read in the ends of a frame over
+  the whole cylinder.
+* {forward}`TauCeti.SmoothTwoForm.cylinderClutchingNumber_complexFrame_eq_zero_of_continuous`: the
+  relative first Chern number vanishes relative to the ends of a frame over the whole cylinder.
+* {forward}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`:
+  $`2 c_1^{\chi}(u) + \operatorname{CZ}^{\chi}(\Phi_1) + \operatorname{CZ}^{\chi}(\Phi_2) - \operatorname{CZ}^{\chi}(\Phi_0)`
+  does not depend on the unitary frames $`\chi` along the output and the two inputs of a pair of
+  pants.
+* {forward (full := TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq_add_sub)}`two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq_add_sub`
+  (in the namespace {name}`TauCeti.SmoothTwoForm`): it is
+  $`\operatorname{CZ}(\Phi_1) + \operatorname{CZ}(\Phi_2) - \operatorname{CZ}(\Phi_0)` read in the
+  ends of a frame over the whole pair of pants.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the relative first Chern number by clutching) and Appendix C.3 (the dependence of
   the Conley–Zehnder index of an asymptotic operator on the trivialization).
-* C. Wendl, *Lectures on Symplectic Field Theory*, arXiv:1612.01009 (the relative first Chern
-  number `c₁^τ` and the Conley–Zehnder indices relative to asymptotic trivializations in the
+* C. Wendl, _Lectures on Symplectic Field Theory_, arXiv:1612.01009 (the relative first Chern
+  number $`c_1^{\tau}` and the Conley–Zehnder indices relative to asymptotic trivializations in the
   Riemann–Roch formula for punctured surfaces).
 -/
 
@@ -135,12 +148,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] {u : C(Fin 2 → unitInterval, M)}
 
-/-- **The relative first Chern number under a change of unitary end frames.** For a map `u` of the
-cylinder and periodic real frames `χᵢ`, `χ'ᵢ` of the tangent bundle along its ends `s = i`, complex
-linear for `J`, which differ by complex automorphisms `kᵢ` of the model, `χᵢ t = χ'ᵢ t ∘ kᵢ t`, and
-for continuous lifts `θᵢ` of the normalized determinants of `kᵢ` through `Circle.exp`, `2π` times
-the relative first Chern number of `(TM, J)` relative to `χ'₀` and `χ'₁` is `2π` times that
-relative to `χ₀` and `χ₁`, minus `θ₁ 1 - θ₁ 0`, plus `θ₀ 1 - θ₀ 0`. -/
+/-- *The relative first Chern number under a change of unitary end frames.* For a map {lean}`u` of
+the cylinder and periodic real frames $`\chi_i`, $`\chi'_i` of the tangent bundle along its ends
+$`s = i`, complex linear for {lean}`J`, which differ by complex automorphisms $`k_i` of the model,
+$`\chi_i t = \chi'_i t \circ k_i t`, and for continuous lifts $`\theta_i` of the normalized
+determinants of $`k_i` through {name}`Circle.exp`, $`2\pi` times the relative first Chern number of
+$`(TM, J)` relative to $`\chi'_0` and $`\chi'_1` is $`2\pi` times that relative to {lean}`χ₀` and
+{lean}`χ₁`, minus {lean}`θ₁ 1 - θ₁ 0`, plus {lean}`θ₀ 1 - θ₀ 0`. -/
 private theorem cylinderClutchingNumber_complexFrame_mul_two_pi_eq
     (hu : ∀ s, u ![s, 1] = u ![s, 0])
     {χ₀ χ₀' : ∀ t, G ≃L[ℝ] TangentSpace I (u ![0, t])}
@@ -195,14 +209,17 @@ private theorem cylinderClutchingNumber_complexFrame_mul_two_pi_eq
     hswept hχ₀J hχ₀J' hk₀ hθ₀ hθ₀k, hswept hχ₁J hχ₁J' hk₁ hθ₁ hθ₁k]
   ring
 
-/-- **Frame independence of `2 c₁^χ + CZ^χ(Φ₁) - CZ^χ(Φ₀)` on a cylinder.** Let `u` be a map of the
-cylinder, `u (s, 1) = u (s, 0)`, and let `χ₀`, `χ'₀` and `χ₁`, `χ'₁` be unitary frames of the
-tangent bundle along its ends `t ↦ u (0, t)` and `t ↦ u (1, t)`: periodic symplectic frames
-carrying `Im ⟪·, ·⟫_ℂ` on the complex inner product space `G` to `σ`, and complex linear for `J`.
-Let `Φ₀` and `Φ₁` be continuous families of linear maps along the two ends preserving `σ`. Then
-twice the relative first Chern number of `(TM, J)` along `u` relative to the end frames, plus the
-Conley–Zehnder index of `Φ₁` read in the frame along the end `s = 1`, minus that of `Φ₀` read in
-the frame along the end `s = 0`, is the same for the frames `χ'` as for the frames `χ`. -/
+/-- *Frame independence of
+$`2 c_1^{\chi} + \operatorname{CZ}^{\chi}(\Phi_1) - \operatorname{CZ}^{\chi}(\Phi_0)` on a
+cylinder.* Let {lean}`u` be a map of the cylinder, $`u(s, 1) = u(s, 0)`, and let {lean}`χ₀`,
+$`\chi'_0` and {lean}`χ₁`, $`\chi'_1` be unitary frames of the tangent bundle along its ends
+$`t \mapsto u (0, t)` and $`t \mapsto u (1, t)`: periodic symplectic frames carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` on the complex inner product space
+{lean}`G` to {lean}`σ`, and complex linear for {lean}`J`. Let {lean}`Φ₀` and {lean}`Φ₁` be
+continuous families of linear maps along the two ends preserving {lean}`σ`. Then twice the relative
+first Chern number of $`(TM, J)` along {lean}`u` relative to the end frames, plus the Conley–Zehnder
+index of {lean}`Φ₁` read in the frame along the end $`s = 1`, minus that of {lean}`Φ₀` read in the
+frame along the end $`s = 0`, is the same for the frames $`\chi'` as for the frames $`\chi`. -/
 theorem two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq
     (hu : ∀ s, u ![s, 1] = u ![s, 0])
     {χ₀ χ₀' : ∀ t, G ≃L[ℝ] TangentSpace I (u ![0, t])}
@@ -261,11 +278,12 @@ theorem two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq
   refine mul_right_cancel₀ (by positivity : (2 * Real.pi : ℝ) ≠ 0) ?_
   linear_combination 2 * hc + hm₁ - hm₀
 
-/-- **The relative first Chern number relative to the ends of a frame over the whole cylinder.**
-Let `u` be a map of the cylinder and `ψ` a real frame of the tangent bundle along `u` on the whole
-square, continuous into the tangent bundle, complex linear for `J` and periodic on the loops of the
-cylinder, `ψ (s, 1) = ψ (s, 0)`. Then the relative first Chern number of `(TM, J)` along `u`
-relative to the restrictions `χ₀` and `χ₁` of `ψ` to the two ends vanishes. -/
+/-- *The relative first Chern number relative to the ends of a frame over the whole cylinder.* Let
+{lean}`u` be a map of the cylinder and {lean}`ψ` a real frame of the tangent bundle along {lean}`u`
+on the whole square, continuous into the tangent bundle, complex linear for {lean}`J` and periodic
+on the loops of the cylinder, $`\psi (s, 1) = \psi (s, 0)`. Then the relative first Chern number of
+$`(TM, J)` along {lean}`u` relative to the restrictions {lean}`χ₀` and {lean}`χ₁` of {lean}`ψ` to
+the two ends vanishes. -/
 theorem cylinderClutchingNumber_complexFrame_eq_zero_of_continuous
     (hu : ∀ s, u ![s, 1] = u ![s, 0])
     {χ₀ : ∀ t, G ≃L[ℝ] TangentSpace I (u ![0, t])} {χ₁ : ∀ t, G ≃L[ℝ] TangentSpace I (u ![1, t])}
@@ -292,14 +310,16 @@ theorem cylinderClutchingNumber_complexFrame_eq_zero_of_continuous
   · ext v
     simp only [(J.toContMDiff 0).complexFrame_apply, hψ₁]
 
-/-- **The invariant in a frame of the whole cylinder.** Let `u` be a map of the cylinder and `ψ` a
-real frame of the tangent bundle along `u` on the whole square, continuous into the tangent bundle,
-complex linear for `J` and periodic on the loops of the cylinder, `ψ (s, 1) = ψ (s, 0)`, whose
-restrictions `χ'₀` and `χ'₁` to the two ends are symplectic frames carrying `Im ⟪·, ·⟫_ℂ` to `σ`.
-Then for all unitary frames `χ₀`, `χ₁` along the ends, twice the relative first Chern number of
-`(TM, J)` relative to them plus the index of `Φ₁` read in `χ₁` minus the index of `Φ₀` read in `χ₀`
-is the index of `Φ₁` read in `χ'₁` minus the index of `Φ₀` read in `χ'₀`: relative to the ends of a
-frame over the whole cylinder the relative first Chern number vanishes. -/
+/-- *The invariant in a frame of the whole cylinder.* Let {lean}`u` be a map of the cylinder and
+{lean}`ψ` a real frame of the tangent bundle along {lean}`u` on the whole square, continuous into
+the tangent bundle, complex linear for {lean}`J` and periodic on the loops of the cylinder,
+$`\psi (s, 1) = \psi (s, 0)`, whose restrictions $`\chi'_0` and $`\chi'_1` to the two ends are
+symplectic frames carrying $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to
+{lean}`σ`. Then for all unitary frames {lean}`χ₀`, {lean}`χ₁` along the ends, twice the relative
+first Chern number of $`(TM, J)` relative to them plus the index of {lean}`Φ₁` read in {lean}`χ₁`
+minus the index of {lean}`Φ₀` read in {lean}`χ₀` is the index of {lean}`Φ₁` read in $`\chi'_1` minus
+the index of {lean}`Φ₀` read in $`\chi'_0`: relative to the ends of a frame over the whole cylinder
+the relative first Chern number vanishes. -/
 theorem two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_sub_eq_sub
     (hu : ∀ s, u ![s, 1] = u ![s, 0])
     {χ₀ χ₀' : ∀ t, G ≃L[ℝ] TangentSpace I (u ![0, t])}
@@ -352,19 +372,21 @@ section PairOfPants
 
 variable {a b : unitInterval → unitInterval}
 
-/-- **Frame independence of `2 c₁^χ + CZ^χ(Φ₁) + CZ^χ(Φ₂) - CZ^χ(Φ₀)` on a pair of pants.** Let `u`
-be a map of the cylinder, `u (s, 1) = u (s, 0)`, and let continuous maps `a`, `b` of the unit
-interval with `a 0 = 0`, `a 1 = b 0` and `b 1 = 1` split its end `s = 1` into the two loops
-`t ↦ u (1, a t)` and `t ↦ u (1, b t)`, the inputs of a pair of pants with output the end
-`t ↦ u (0, t)`. For `a t = t / 2` and `b t = (1 + t) / 2` this is a pair of pants cut open along a
-seam from its output to the point where its two inputs meet. Let `χ₀`, `χ'₀` be unitary frames of
-the tangent bundle along the output and `χ₁`, `χ'₁` unitary frames along the end `s = 1`, which
-take the same values at `t = 0` and at `t = b 0`, so that they restrict to unitary frames along
-the two inputs. Let `Φ₀`, `Φ₁` and `Φ₂` be continuous families of linear maps along the output and
-the two inputs preserving `σ`. Then twice the relative first Chern number of `(TM, J)` along `u`
-relative to the frames, plus the Conley–Zehnder indices of `Φ₁` and `Φ₂` read in the restrictions
-of the frame along `s = 1`, minus the index of `Φ₀`, is the same for the frames `χ'` as for the
-frames `χ`. -/
+/-- *Frame independence of
+$`2 c_1^{\chi} + \operatorname{CZ}^{\chi}(\Phi_1) + \operatorname{CZ}^{\chi}(\Phi_2) - \operatorname{CZ}^{\chi}(\Phi_0)`
+on a pair of pants.* Let {lean}`u` be a map of the cylinder, $`u(s, 1) = u(s, 0)`, and let
+continuous maps {lean}`a`, {lean}`b` of the unit interval with {lean}`a 0 = 0`, {lean}`a 1 = b 0`
+and {lean}`b 1 = 1` split its end $`s = 1` into the two loops $`t \mapsto u(1, a(t))` and
+$`t \mapsto u(1, b(t))`, the inputs of a pair of pants with output the end $`t \mapsto u (0, t)`.
+For $`a(t) = t / 2` and $`b(t) = (1 + t) / 2` this is a pair of pants cut open along a seam from its
+output to the point where its two inputs meet. Let {lean}`χ₀`, $`\chi'_0` be unitary frames of the
+tangent bundle along the output and {lean}`χ₁`, $`\chi'_1` unitary frames along the end $`s = 1`,
+which take the same values at $`t = 0` and at $`t = b(0)`, so that they restrict to unitary frames
+along the two inputs. Let {lean}`Φ₀`, {lean}`Φ₁` and {lean}`Φ₂` be continuous families of linear
+maps along the output and the two inputs preserving {lean}`σ`. Then twice the relative first Chern
+number of $`(TM, J)` along {lean}`u` relative to the frames, plus the Conley–Zehnder indices of
+{lean}`Φ₁` and {lean}`Φ₂` read in the restrictions of the frame along $`s = 1`, minus the index of
+{lean}`Φ₀`, is the same for the frames $`\chi'` as for the frames $`\chi`. -/
 theorem two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq
     (hu : ∀ s, u ![s, 1] = u ![s, 0]) (ha : Continuous a) (hb : Continuous b) (ha₀ : a 0 = 0)
     (hab : a 1 = b 0) (hb₁ : b 1 = 1)
@@ -451,20 +473,21 @@ theorem two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq
   simp only [Function.comp_apply] at hm₁ hm₂
   linear_combination 2 * hc + hm₁ + hm₂ - hm₀ - 2 * hθ
 
-/-- **The invariant in a frame of the whole pair of pants.** Let `u` be a map of the cylinder whose
-end `s = 1` is split by `a` and `b` into the two inputs of a pair of pants, as in
-`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`, and
-let `ψ` be a real frame of the tangent bundle along `u` on the whole square, continuous into the
-tangent bundle, complex linear for `J`, periodic on the loops of the cylinder,
-`ψ (s, 1) = ψ (s, 0)`, and taking the same values at the points `(1, 0)` and `(1, b 0)` where the
-two inputs meet, so that it is a frame over the whole pair of pants. Suppose its restrictions `χ'₀`
-and `χ'₁` to the two ends are symplectic frames carrying `Im ⟪·, ·⟫_ℂ` to `σ`. Then for all unitary
-frames `χ₀` along the output and `χ₁` along the end `s = 1` taking the same values at `t = 0` and
-at `t = b 0`, twice the relative first Chern number of `(TM, J)` relative to them plus the indices
-of `Φ₁` and `Φ₂` read in the restrictions of `χ₁` minus the index of `Φ₀` read in `χ₀` is the sum of
-the indices of `Φ₁` and `Φ₂` read in the restrictions of `χ'₁` minus the index of `Φ₀` read in
-`χ'₀`: relative to the ends of a frame over the whole pair of pants the relative first Chern number
-vanishes. -/
+/-- *The invariant in a frame of the whole pair of pants.* Let {lean}`u` be a map of the cylinder
+whose end $`s = 1` is split by {lean}`a` and {lean}`b` into the two inputs of a pair of pants, as in
+{name}`TauCeti.SmoothTwoForm.two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq`,
+and let {lean}`ψ` be a real frame of the tangent bundle along {lean}`u` on the whole square,
+continuous into the tangent bundle, complex linear for {lean}`J`, periodic on the loops of the
+cylinder, $`\psi (s, 1) = \psi (s, 0)`, and taking the same values at the points $`(1, 0)` and
+{lean}`(1, b 0)` where the two inputs meet, so that it is a frame over the whole pair of pants.
+Suppose its restrictions $`\chi'_0` and $`\chi'_1` to the two ends are symplectic frames carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to {lean}`σ`. Then for all unitary
+frames {lean}`χ₀` along the output and {lean}`χ₁` along the end $`s = 1` taking the same values at
+$`t = 0` and at $`t = b(0)`, twice the relative first Chern number of $`(TM, J)` relative to them
+plus the indices of {lean}`Φ₁` and {lean}`Φ₂` read in the restrictions of {lean}`χ₁` minus the index
+of {lean}`Φ₀` read in {lean}`χ₀` is the sum of the indices of {lean}`Φ₁` and {lean}`Φ₂` read in the
+restrictions of $`\chi'_1` minus the index of {lean}`Φ₀` read in $`\chi'_0`: relative to the ends of
+a frame over the whole pair of pants the relative first Chern number vanishes. -/
 theorem two_mul_cylinderClutchingNumber_add_frameConleyZehnderIndex_add_sub_eq_add_sub
     (hu : ∀ s, u ![s, 1] = u ![s, 0]) (ha : Continuous a) (hb : Continuous b) (ha₀ : a 0 = 0)
     (hab : a 1 = b 0) (hb₁ : b 1 = 1)

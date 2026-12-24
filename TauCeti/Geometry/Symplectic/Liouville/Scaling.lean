@@ -7,55 +7,66 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Flow
 public import TauCeti.Geometry.Symplectic.Liouville.VectorField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville flow rescales the form and its primitive
 
-Let `Z` be a complete `C¹` Liouville vector field of a two-form `σ`, `L_Z σ = σ`, with flow `ψ`.
-Then `ψₜ^* σ = e^t σ` for every time `t`
-(`TauCeti.IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul`): the flow rescales `σ`, and
-is conformally symplectic when `σ` is symplectic. If moreover `α` is a primitive of `σ` whose
-Liouville field is `Z`, `dα = σ` and `ι_Z σ = α`, then also `ψₜ^* α = e^t α`
-(`TauCeti.mpullback_globalFlow_eq_exp_smul_of_interior_eq`): the flow rescales the primitive, so
-that it is an exact conformal symplectomorphism when `σ` is symplectic.
+Let $`Z` be a complete $`C^1` Liouville vector field of a two-form $`\sigma`,
+$`L_Z \sigma = \sigma`, with flow $`\psi`. Then $`\psi_t^* \sigma = e^t \sigma` for every time $`t`
+({forward}`TauCeti.IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul`): the flow rescales
+$`\sigma`, and is conformally symplectic when $`\sigma` is symplectic. If moreover $`\alpha` is a
+primitive of $`\sigma` whose Liouville field is $`Z`, $`d\alpha = \sigma` and
+$`\iota_Z \sigma = \alpha`, then also $`\psi_t^* \alpha = e^t \alpha`
+({forward}`TauCeti.mpullback_globalFlow_eq_exp_smul_of_interior_eq`): the flow rescales the
+primitive, so that it is an exact conformal symplectomorphism when $`\sigma` is symplectic.
 
-Near a hypersurface `Σ` of contact type, such as the boundary of a Liouville domain, the flow
-sweeps out a family of hypersurfaces `ψₜ(Σ)` whose characteristic foliations are conjugate under
-`ψₜ`, because `ψₜ` multiplies the symplectic form by a constant; this is how almost existence of
-closed characteristics near `Σ` yields closed characteristics on `Σ` itself. On the cylindrical end
-of the completion of a Liouville domain, swept out from the boundary by the flow, the identity
-`ψₜ^* α = e^t α` says that `α` has the form `e^t α|_Σ` of a symplectization.
+Near a hypersurface $`\Sigma` of contact type, such as the boundary of a Liouville domain, the flow
+sweeps out a family of hypersurfaces $`\psi_t(\Sigma)` whose characteristic foliations are conjugate
+under $`\psi_t`, because $`\psi_t` multiplies the symplectic form by a constant; this is how almost
+existence of closed characteristics near $`\Sigma` yields closed characteristics on $`\Sigma`
+itself. On the cylindrical end of the completion of a Liouville domain, swept out from the boundary
+by the flow, the identity $`\psi_t^* \alpha = e^t \alpha` says that $`\alpha` has the form
+$`e^t \alpha|_{\Sigma}` of a symplectization.
 
-Without completeness the same identities hold wherever the maximal flow `φ` of `Z` is defined:
-`(φₜ^* σ)ₓ = e^t σₓ` and `(φₜ^* α)ₓ = e^t αₓ` whenever `φₜ(x)` is defined
-(`TauCeti.IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul`,
-`TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_interior_eq`). These describe the Liouville flow
-near a hypersurface of contact type when the Liouville field is not complete. Near such a
-hypersurface the field is often a Liouville field only on a neighbourhood of it; for a form `β`
-of any degree, `(φₜ^* β)ₓ = e^t βₓ` still holds at `x` as soon as `L_Z β = β` along the trajectory
-from `x` to `φₜ x` (`TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_forall_mem_uIcc`).
+Without completeness the same identities hold wherever the maximal flow $`\varphi` of $`Z` is
+defined: $`(\varphi_t^* \sigma)_x = e^t \sigma_x` and $`(\varphi_t^* \alpha)_x = e^t \alpha_x`
+whenever $`\varphi_t(x)` is defined
+({forward}`TauCeti.IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul`,
+{forward}`TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_interior_eq`). These describe the Liouville
+flow near a hypersurface of contact type when the Liouville field is not complete. Near such a
+hypersurface the field is often a Liouville field only on a neighbourhood of it; for a form $`\beta`
+of any degree, $`(\varphi_t^* \beta)_x = e^t \beta_x` still holds at $`x` as soon as
+$`L_Z \beta = \beta` along the trajectory from $`x` to $`\varphi_t x`
+({forward}`TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_forall_mem_uIcc`).
 
 This integrates the infinitesimal identity along the flow
-(`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc`), and the two local
-identities are its cases `β = σ` and `β = α`: `L_Z σ = σ` by definition, and `L_Z α = α` by
-Cartan's formula (`TauCeti.mlieDerivForm_eq_self_of_interior_eq`). The identities for a complete
-field are the case where the maximal flow is defined everywhere.
+({name}`TauCeti.mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc`), and the two local
+identities are its cases $`\beta = \sigma` and $`\beta = \alpha`: $`L_Z \sigma = \sigma` by
+definition, and $`L_Z \alpha = \alpha` by Cartan's formula
+({name}`TauCeti.mlieDerivForm_eq_self_of_interior_eq`). The identities for a complete field are the
+case where the maximal flow is defined everywhere.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul`: `ψₜ^* σ = e^t σ`.
-* `TauCeti.mpullback_globalFlow_eq_exp_smul_of_interior_eq`: `ψₜ^* α = e^t α`.
-* `TauCeti.IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul`,
-  `TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_interior_eq`: the same along the maximal flow,
-  wherever it is defined.
-* `TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_forall_mem_uIcc`: `(φₜ^* β)ₓ = e^t βₓ` for a
-  form `β` with `L_Z β = β` only along the trajectory from `x` to `φₜ x`.
+* {forward}`TauCeti.IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul`:
+  $`\psi_t^* \sigma = e^t \sigma`.
+* {forward}`TauCeti.mpullback_globalFlow_eq_exp_smul_of_interior_eq`:
+  $`\psi_t^* \alpha = e^t \alpha`.
+* {forward}`TauCeti.IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul`,
+  {forward}`TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_interior_eq`: the same along the maximal
+  flow, wherever it is defined.
+* {forward}`TauCeti.mpullback_flowOf_apply_eq_exp_smul_of_forall_mem_uIcc`:
+  $`(\varphi_t^* \beta)_x = e^t \beta_x` for a form $`\beta` with $`L_Z \beta = \beta` only along
+  the trajectory from $`x` to $`\varphi_t x`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (Liouville vector fields and hypersurfaces of contact type).
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1 (Liouville domains and their completions).
 -/
 
@@ -79,11 +90,12 @@ section MaximalFlow
 variable (hZ : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, Z y⟩ : TangentBundle I M)))
 include hZ
 
-/-- **A field that is Liouville along a trajectory rescales the form there.** Let the maximal flow
-`φ` of a `C¹` vector field `Z` through `x` be defined at time `t`, and let the `k`-form `β` be
-differentiable with `L_Z β = β` at each point `φₛ x` for times `s` between `0` and `t`. Then
-`(φₜ^* β)ₓ = e^t βₓ`. Away from this trajectory `Z` need not be a Liouville field, as near a
-hypersurface of contact type. -/
+/-- *A field that is Liouville along a trajectory rescales the form there.* Let the maximal flow
+$`\varphi` of a $`C^1` vector field {lean}`Z` through {lean}`x` be defined at time {lean}`t`, and
+let the {lean}`k`-form {lean}`β` be differentiable with $`L_Z \beta = \beta` at each point
+$`\varphi_s x` for times $`s` between $`0` and {lean}`t`. Then
+$`(\varphi_t^* \beta)_x = e^t \beta_x`. Away from this trajectory {lean}`Z` need not be a Liouville
+field, as near a hypersurface of contact type. -/
 theorem mpullback_flowOf_apply_eq_exp_smul_of_forall_mem_uIcc {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k : ℕ} {β : RoughForm I M F k} {t : ℝ} {x : M}
     (hx : (t, x) ∈ flowDomain Z)
@@ -94,9 +106,10 @@ theorem mpullback_flowOf_apply_eq_exp_smul_of_forall_mem_uIcc {F : Type*} [Norme
   simpa using mpullback_flowOf_apply_eq_exp_integral_smul_of_forall_mem_uIcc hZ hx
     (g := fun _ ↦ 1) continuousOn_const hβ fun s hs ↦ by rw [one_smul, hZβ s hs]
 
-/-- **The local Liouville flow rescales the two-form.** Wherever the maximal flow `φ` of a `C¹`
-Liouville vector field `Z` of a differentiable two-form `σ`, `L_Z σ = σ`, is defined at `(t, x)`,
-`(φₜ^* σ)ₓ = e^t σₓ`. No completeness of `Z` is needed. -/
+/-- *The local Liouville flow rescales the two-form.* Wherever the maximal flow $`\varphi` of a
+$`C^1` Liouville vector field {lean}`Z` of a differentiable two-form {lean}`σ`,
+$`L_Z \sigma = \sigma`, is defined at $`(t, x)`, $`(\varphi_t^* \sigma)_x = e^t \sigma_x`. No
+completeness of {lean}`Z` is needed. -/
 theorem IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul {σ : RoughForm I M ℝ 2}
     (hσ : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] ℝ))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] ℝ) y (σ y)))
@@ -105,10 +118,10 @@ theorem IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul {σ : RoughFor
   mpullback_flowOf_apply_eq_exp_smul_of_forall_mem_uIcc hZ hx (fun _ _ ↦ hσ _)
     fun _ _ ↦ congrFun (isLiouvilleVectorField_iff.mp hZσ) _
 
-/-- **The local Liouville flow rescales the primitive.** If `α` is a differentiable primitive of
-the two-form `σ`, and the `C¹` vector field `Z` is its Liouville field, `ι_Z σ = α`, then wherever
-the maximal flow `φ` of `Z` is defined at `(t, x)`, `(φₜ^* α)ₓ = e^t αₓ`. No completeness of `Z` is
-needed. -/
+/-- *The local Liouville flow rescales the primitive.* If {lean}`α` is a differentiable primitive of
+the two-form {lean}`σ`, and the $`C^1` vector field {lean}`Z` is its Liouville field,
+$`\iota_Z \sigma = \alpha`, then wherever the maximal flow $`\varphi` of {lean}`Z` is defined at
+$`(t, x)`, $`(\varphi_t^* \alpha)_x = e^t \alpha_x`. No completeness of {lean}`Z` is needed. -/
 theorem mpullback_flowOf_apply_eq_exp_smul_of_interior_eq {α : RoughForm I M ℝ 1}
     {σ : RoughForm I M ℝ 2}
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
@@ -126,9 +139,10 @@ variable (hc : IsCompleteVectorField Z)
   (hZ : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, Z y⟩ : TangentBundle I M)))
 include hc hZ
 
-/-- **The Liouville flow rescales the two-form.** The flow `ψ` of a complete `C¹` Liouville
-vector field `Z` of a differentiable two-form `σ`, `L_Z σ = σ`, satisfies `ψₜ^* σ = e^t σ`; when `σ`
-is symplectic, the flow is conformally symplectic. -/
+/-- *The Liouville flow rescales the two-form.* The flow $`\psi` of a complete $`C^1` Liouville
+vector field {lean}`Z` of a differentiable two-form {lean}`σ`, $`L_Z \sigma = \sigma`, satisfies
+$`\psi_t^* \sigma = e^t \sigma`; when {lean}`σ` is symplectic, the flow is conformally symplectic.
+-/
 theorem IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul {σ : RoughForm I M ℝ 2}
     (hσ : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] ℝ))
       (fun y ↦ TotalSpace.mk' (E [⋀^Fin 2]→L[ℝ] ℝ) y (σ y)))
@@ -138,9 +152,10 @@ theorem IsLiouvilleVectorField.mpullback_globalFlow_eq_exp_smul {σ : RoughForm 
   exact funext fun x ↦ IsLiouvilleVectorField.mpullback_flowOf_apply_eq_exp_smul hZ hσ hZσ
     (hc.mem_flowDomain t x)
 
-/-- **The Liouville flow rescales the primitive.** If `α` is a differentiable primitive of the
-two-form `σ`, and the complete `C¹` vector field `Z` is its Liouville field, `ι_Z σ = α`, then the
-flow `ψ` of `Z` satisfies `ψₜ^* α = e^t α`; when `σ` is symplectic, the flow is exact conformally
+/-- *The Liouville flow rescales the primitive.* If {lean}`α` is a differentiable primitive of the
+two-form {lean}`σ`, and the complete $`C^1` vector field {lean}`Z` is its Liouville field,
+$`\iota_Z \sigma = \alpha`, then the flow $`\psi` of {lean}`Z` satisfies
+$`\psi_t^* \alpha = e^t \alpha`; when {lean}`σ` is symplectic, the flow is exact conformally
 symplectic. -/
 theorem mpullback_globalFlow_eq_exp_smul_of_interior_eq {α : RoughForm I M ℝ 1}
     {σ : RoughForm I M ℝ 2}

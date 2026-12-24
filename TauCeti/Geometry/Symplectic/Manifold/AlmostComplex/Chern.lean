@@ -18,125 +18,139 @@ public import TauCeti.Topology.VectorBundle.Complex.TorusClutching
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.RestrictScalars
 import TauCeti.Geometry.Symplectic.Cayley.Basic
 import TauCeti.Geometry.Symplectic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of a symplectic manifold on spheres and tori
 
-Let `σ` be a fiberwise nondegenerate two-form on a manifold `M`, for instance a symplectic form.
-An almost complex structure `J` tamed by `σ` makes the tangent bundle a complex vector bundle
-`(TM, J)`, and its clutching number on spheres is the first Chern number `c₁(TM, J)` on the second
-homotopy group `π₂(M, x)` (`TauCeti.clutchingNumberHom`). This file shows that it does not depend
-on `J`, and so defines the first Chern number of `σ` on spheres.
+Let $`\sigma` be a fiberwise nondegenerate two-form on a manifold $`M`, for instance a symplectic
+form. An almost complex structure $`J` tamed by $`\sigma` makes the tangent bundle a complex vector
+bundle $`(TM, J)`, and its clutching number on spheres is the first Chern number $`c_1(TM, J)` on
+the second homotopy group $`\pi_2(M, x)` ({name}`TauCeti.clutchingNumberHom`). This file shows that
+it does not depend on $`J`, and so defines the first Chern number of $`\sigma` on spheres.
 
-* **Independence of `J`.** If `J` and `K` are both tamed by `σ`, then `1 - K J` is invertible on
-  every tangent space (`TauCeti.SmoothTwoForm.Tames.isUnit_one_sub_toEndomorphism_mul`, from the
-  linear `TauCeti.SymplecticForm.Tames.isUnit_one_sub_mul`): a vector with
-  `K (J v) = v` has `K v = -J v`, and `σ(v, K v) = -σ(v, J v)` cannot be positive together with
-  `σ(v, J v)` unless `v = 0` (`TauCeti.SmoothTwoForm.Tames.eq_zero_of_apply_apply_eq`). So the
-  complex-linear part `v ↦ (v - K (J v)) / 2` of the identity is an isomorphism of complex vector
-  bundles `(TM, J) ≃ (TM, K)`
-  (`TauCeti.Bundle.ContinuousComplexStructure.complexLinearPartEquiv`), and the clutching numbers of
-  `(TM, J)` and `(TM, K)` agree (`TauCeti.SmoothTwoForm.Tames.clutchingNumberHom_eq`), for any
-  complex model fibres and any smoothness levels at which `J` and `K` are regarded.
-* **The first Chern number of `σ`.** On a Hausdorff σ-compact manifold every fiberwise
+* *Independence of $`J`.* If $`J` and $`K` are both tamed by $`\sigma`, then $`1 - K J` is
+  invertible on every tangent space
+  ({name}`TauCeti.SmoothTwoForm.Tames.isUnit_one_sub_toEndomorphism_mul`, from the linear
+  {name}`TauCeti.SymplecticForm.Tames.isUnit_one_sub_mul`): a vector with $`K(J(v)) = v` has
+  $`K(v) = -J(v)`, and $`\sigma(v, K v) = -\sigma(v, J v)` cannot be positive together with
+  $`\sigma(v, J v)` unless $`v = 0`
+  ({forward}`TauCeti.SmoothTwoForm.Tames.eq_zero_of_apply_apply_eq`). So the complex-linear part
+  $`v \mapsto (v - K(J(v))) / 2` of the identity is an isomorphism of complex vector bundles
+  $`(TM, J) \simeq (TM, K)`
+  ({name}`TauCeti.Bundle.ContinuousComplexStructure.complexLinearPartEquiv`), and the clutching
+  numbers of $`(TM, J)` and $`(TM, K)` agree
+  ({forward}`TauCeti.SmoothTwoForm.Tames.clutchingNumberHom_eq`), for any complex model fibres and
+  any smoothness levels at which $`J` and $`K` are regarded.
+* *The first Chern number of $`\sigma`.* On a Hausdorff σ-compact manifold every fiberwise
   nondegenerate two-form has a compatible, in particular tame, smooth almost complex structure
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_compatible`). The first Chern number of `σ` on
-  `π₂(M, x)` (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom`) is the clutching number
-  homomorphism of `(TM, J)` for one such `J`, with model fibre `ℂⁿ`, `2n = dim M`. By independence
-  it is the clutching number homomorphism of `(TM, J)` for every tame `J` and every complex model
-  fibre (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom`).
-* **Independence of the base point.** Transporting a class of `π₂(M, x)` along a path from `x`
-  to `y` does not change its first Chern number
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_homotopyGroupTransport`), because clutching
-  numbers do not (`TauCeti.clutchingNumberHom_homotopyGroupTransport`). In particular the first
-  Chern number is invariant under the action of the fundamental group on `π₂(M, x)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_fundamentalGroup_smul`).
-* **Symplectic and anti-symplectic diffeomorphisms.** If a diffeomorphism `h : M → N` pulls a
-  nondegenerate two-form `σ'` back to `σ`, it carries the first Chern number of `σ` on a class
-  `a ∈ π₂(M, x)` to that of `σ'` on `h_* a`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq`): for `J'` tamed by
-  `σ'`, the pulled-back structure `h^* J'` is tamed by `σ` and the differential of `h` is a
-  complex-linear isomorphism `(TM, h^* J') ≃ (TN, J')` covering `h`, so clutching numbers are
-  preserved (`TauCeti.clutchingNumber_map_of_continuousLinearEquiv`). If instead `h^* σ' = -σ`,
-  the structure `-h^* J'` is tamed by `σ` and the differential is conjugate linear, so the first
-  Chern number changes sign
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq_neg`, through
-  `TauCeti.clutchingNumber_map_of_conjugateLinear`). Consequently, if an anti-symplectic
-  diffeomorphism of `M` is homotopic to the identity, a sphere and its image have both the same
-  and opposite first Chern numbers, so the first Chern number of `σ` vanishes
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_zero_of_mpullback_eq_neg`). The fibre
-  negation of a cotangent bundle is such a map.
-* **Factorization through homology.** The first Chern numbers at all base points come from one
-  additive map `H₂(M; ℤ) → ℤ` on integral singular homology, composed with the Hurewicz map
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_addMonoidHom_hurewiczIntHom_eq_firstChernHom`),
-  as clutching numbers do (`TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_clutchingNumberHom`).
-  So the first Chern number of a sphere only depends on its Hurewicz class.
-* **Complex manifolds.** On a complex manifold `M` modelled on `E`, if `σ` tames the complex
-  structure `TauCeti.SmoothAlmostComplexStructure.ofComplexManifold E M`, multiplication by `i`,
-  then the complex vector bundle `(TM, i)` is the holomorphic tangent bundle: the identity of `E`
-  on the fibres is complex linear, and continuous on total spaces
-  (`TangentBundle.restrictScalarsHomeomorph`). So the first Chern number of `σ` is the
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_compatible`). The first Chern number of
+  $`\sigma` on $`\pi_2(M, x)` ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom`) is
+  the clutching number homomorphism of $`(TM, J)` for one such $`J`, with model fibre
+  $`\mathbb{C}^n`, $`2n = \dim M`. By independence it is the clutching number homomorphism of
+  $`(TM, J)` for every tame $`J` and every complex model fibre
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom`).
+* *Independence of the base point.* Transporting a class of $`\pi_2(M, x)` along a path from $`x` to
+  $`y` does not change its first Chern number
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_homotopyGroupTransport`), because
+  clutching numbers do not ({name}`TauCeti.clutchingNumberHom_homotopyGroupTransport`). In
+  particular the first Chern number is invariant under the action of the fundamental group on
+  $`\pi_2(M, x)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_fundamentalGroup_smul`).
+* *Symplectic and anti-symplectic diffeomorphisms.* If a diffeomorphism $`h : M \to N` pulls a
+  nondegenerate two-form $`\sigma'` back to $`\sigma`, it carries the first Chern number of
+  $`\sigma` on a class $`a \in \pi_2(M, x)` to that of $`\sigma'` on $`h_* a`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq`): for $`J'`
+  tamed by $`\sigma'`, the pulled-back structure $`h^* J'` is tamed by $`\sigma` and the
+  differential of $`h` is a complex-linear isomorphism $`(TM, h^* J') \simeq (TN, J')` covering
+  $`h`, so clutching numbers are preserved
+  ({name}`TauCeti.clutchingNumber_map_of_continuousLinearEquiv`). If instead
+  $`h^* \sigma' = -\sigma`, the structure $`-h^* J'` is tamed by $`\sigma` and the differential is
+  conjugate linear, so the first Chern number changes sign
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq_neg`, through
+  {name}`TauCeti.clutchingNumber_map_of_conjugateLinear`). Consequently, if an anti-symplectic
+  diffeomorphism of $`M` is homotopic to the identity, a sphere and its image have both the same and
+  opposite first Chern numbers, so the first Chern number of $`\sigma` vanishes
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_zero_of_mpullback_eq_neg`). The
+  fibre negation of a cotangent bundle is such a map.
+* *Factorization through homology.* The first Chern numbers at all base points come from one
+  additive map $`H_2(M; \mathbb{Z}) \to \mathbb{Z}` on integral singular homology, composed with the
+  Hurewicz map
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_addMonoidHom_hurewiczIntHom_eq_firstChernHom`),
+  as clutching numbers do
+  ({name}`TauCeti.exists_addMonoidHom_hurewiczIntHom_eq_clutchingNumberHom`). So the first Chern
+  number of a sphere only depends on its Hurewicz class.
+* *Complex manifolds.* On a complex manifold $`M` modelled on $`E`, if $`\sigma` tames the complex
+  structure {name}`TauCeti.SmoothAlmostComplexStructure.ofComplexManifold` of $`E` and $`M`,
+  multiplication by $`i`, then the complex vector bundle $`(TM, i)` is the holomorphic tangent
+  bundle: the identity of $`E` on the fibres is complex linear, and continuous on total spaces
+  ({name}`TangentBundle.restrictScalarsHomeomorph`). So the first Chern number of $`\sigma` is the
   clutching number homomorphism of the holomorphic tangent bundle
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom_tangentSpace`).
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom_tangentSpace`).
 
-* **Tori.** The same arguments apply to the clutching number of a map of the torus
-  (`TauCeti.torusClutchingNumber`), read as a map of the square agreeing on opposite edges: it does
-  not depend on the tame almost complex structure
-  (`TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq`), and it vanishes on every map of the
-  torus when an anti-symplectic diffeomorphism is homotopic to the identity
-  (`TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq_zero_of_mpullback_eq_neg`). So it defines
-  the first Chern number of `σ` on tori (`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber`),
-  which on a sphere is the first Chern number of its class
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_firstChernHom`). Its vanishing,
-  together with that of the symplectic area of tori, is symplectic atoroidality.
+* *Tori.* The same arguments apply to the clutching number of a map of the torus
+  ({name}`TauCeti.torusClutchingNumber`), read as a map of the square agreeing on opposite edges: it
+  does not depend on the tame almost complex structure
+  ({forward}`TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq`), and it vanishes on every map of
+  the torus when an anti-symplectic diffeomorphism is homotopic to the identity
+  ({forward}`TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq_zero_of_mpullback_eq_neg`). So it
+  defines the first Chern number of $`\sigma` on tori
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber`), which on a sphere is the
+  first Chern number of its class
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_firstChernHom`). Its
+  vanishing, together with that of the symplectic area of tori, is symplectic atoroidality.
 
 The first Chern number on spheres and the symplectic area of spheres
-(`TauCeti.sphereIntegralHom`) are the two periods of capped Hamiltonian Floer theory: the grading
-and the action of a capped periodic orbit change by `2 c₁(B)` and `ω(B)` when a sphere `B` is glued
-to its cap. The first Chern number here is the clutching description on spheres; no comparison
-with a cohomological first Chern class is made.
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.Sphere")}`TauCeti.sphereIntegralHom`)
+are the two periods of capped Hamiltonian Floer theory: the grading and the action of a capped
+periodic orbit change by $`2 c_1(B)` and $`\omega(B)` when a sphere $`B` is glued to its cap. The
+first Chern number here is the clutching description on spheres; no comparison with a cohomological
+first Chern class is made.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom`: the first Chern number
-  `π₂(M, x) → ℤ` of a fiberwise nondegenerate two-form.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber`: the first Chern number of a
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom`: the first Chern number
+  $`\pi_2(M, x) \to \mathbb{Z}` of a fiberwise nondegenerate two-form.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber`: the first Chern number of a
   fiberwise nondegenerate two-form on a map of the torus.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.Tames.clutchingNumberHom_eq`: two almost complex structures tamed by the
-  same two-form give the same clutching numbers.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom`: the first Chern
-  number is the clutching number homomorphism of the tangent bundle for any tame almost complex
-  structure.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_homotopyGroupTransport`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_fundamentalGroup_smul`: the first Chern
-  number does not depend on the base point.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq_neg`: symplectic
+* {forward}`TauCeti.SmoothTwoForm.Tames.clutchingNumberHom_eq`: two almost complex structures tamed
+  by the same two-form give the same clutching numbers.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom`: the first
+  Chern number is the clutching number homomorphism of the tangent bundle for any tame almost
+  complex structure.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_homotopyGroupTransport`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_fundamentalGroup_smul`: the first
+  Chern number does not depend on the base point.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq_neg`: symplectic
   diffeomorphisms preserve the first Chern number and anti-symplectic ones reverse it.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_zero_of_mpullback_eq_neg`: an
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_zero_of_mpullback_eq_neg`: an
   anti-symplectic diffeomorphism homotopic to the identity forces the first Chern number to vanish.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.exists_addMonoidHom_hurewiczIntHom_eq_firstChernHom`: the
-  first Chern number factors through the Hurewicz map `π₂(M, x) → H₂(M; ℤ)`, uniformly in `x`.
-* `TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq`,
-  `TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq_zero_of_mpullback_eq_neg`: the same for the
-  clutching numbers of maps of the torus.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_torusClutchingNumber`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_firstChernHom`: the first Chern number
-  of a torus is its clutching number for any tame almost complex structure, and on spheres it is
-  the first Chern number of their classes.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom_tangentSpace`: on a
-  complex manifold, for a two-form taming the complex structure, it is the clutching number
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_addMonoidHom_hurewiczIntHom_eq_firstChernHom`:
+  the first Chern number factors through the Hurewicz map $`\pi_2(M, x) \to H_2(M; \mathbb{Z})`,
+  uniformly in $`x`.
+* {forward}`TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq`,
+  {forward}`TauCeti.SmoothTwoForm.Tames.torusClutchingNumber_eq_zero_of_mpullback_eq_neg`: the same
+  for the clutching numbers of maps of the torus.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_torusClutchingNumber`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_firstChernHom`: the first
+  Chern number of a torus is its clutching number for any tame almost complex structure, and on
+  spheres it is the first Chern number of their classes.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom_tangentSpace`:
+  on a complex manifold, for a two-form taming the complex structure, it is the clutching number
   homomorphism of the holomorphic tangent bundle.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 2.6 (the space of tame complex structures and the first Chern class of a symplectic
   manifold) and Section 2.7 (the first Chern number of a symplectic bundle over a surface).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a surface by clutching).
 -/
 
@@ -158,9 +172,11 @@ variable [FiniteDimensional ℝ E]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [NormedAddCommGroup G'] [NormedSpace ℂ G']
   [FiniteDimensional ℂ G'] [Fact (finrank ℝ E = 2 * finrank ℂ G')]
 
-/-- **Tame structures are nowhere inverse to each other.** If `J` and `K` are both tamed by `σ`,
-regarded at any smoothness levels `n` and `m`, then no nonzero tangent vector `v` has
-`K (J v) = v`: the endomorphism `1 - K J` of every tangent space is invertible. -/
+/-- *Tame structures are nowhere inverse to each other.* If {lean}`J` and {lean}`K` are both tamed
+by {lean}`σ`, regarded at any smoothness levels {lean}`n` and {lean}`m`, then no nonzero tangent
+vector {lean}`v` has $`K(J(v)) = v`: the endomorphism $`1 - K J` of every tangent space is
+invertible.
+-/
 theorem Tames.eq_zero_of_apply_apply_eq (hJ : σ.Tames J) (hK : σ.Tames K) (n m : ℕ∞) {y : M}
     {v : TangentSpace I y} (hv : (K.toContMDiff m).toContinuousComplexStructure y
       ((J.toContMDiff n).toContinuousComplexStructure y v) = v) : v = 0 := by
@@ -168,10 +184,10 @@ theorem Tames.eq_zero_of_apply_apply_eq (hJ : σ.Tames J) (hK : σ.Tames K) (n m
   apply (ContinuousLinearEquiv.unitsEquiv ℝ _ hunit.unit).injective
   simpa [sub_eq_zero] using hv.symm
 
-/-- **Independence of the tame almost complex structure.** If `J` and `K` are both tamed by `σ`,
-the tangent bundles `(TM, J)` and `(TM, K)` have the same clutching number homomorphism
-`π₂(M, x) → ℤ`, for any complex model fibres `G` and `G'` and any smoothness levels `n` and `m` at
-which `J` and `K` are regarded. -/
+/-- *Independence of the tame almost complex structure.* If {lean}`J` and {lean}`K` are both tamed
+by {lean}`σ`, the tangent bundles $`(TM, J)` and $`(TM, K)` have the same clutching number
+homomorphism $`\pi_2(M, x) \to \mathbb{Z}`, for any complex model fibres {lean}`G` and {lean}`G'`
+and any smoothness levels {lean}`n` and {lean}`m` at which {lean}`J` and {lean}`K` are regarded. -/
 theorem Tames.clutchingNumberHom_eq (hJ : σ.Tames J) (hK : σ.Tames K) (n m : ℕ∞) (x : M) :
     clutchingNumberHom G' (K.toContMDiff m).toContinuousComplexStructure.Fiber x =
       clutchingNumberHom G (J.toContMDiff n).toContinuousComplexStructure.Fiber x :=
@@ -182,28 +198,30 @@ namespace IsNondegenerate
 
 variable [T2Space M] [SigmaCompactSpace M]
 
-/-- The model space `E` of a manifold with a fiberwise nondegenerate two-form has even dimension,
-so `ℂⁿ` with `n = dim E / 2` is a complex model fibre for its tangent bundle. -/
+/-- The model space {lean}`E` of a manifold with a fiberwise nondegenerate two-form has even
+dimension, so $`\mathbb{C}^n` with $`n = \dim E / 2` is a complex model fibre for its tangent
+bundle. -/
 theorem two_mul_finrank_euclideanSpace (h : σ.IsNondegenerate) (x : M) :
     finrank ℝ E = 2 * finrank ℂ (EuclideanSpace ℂ (Fin (finrank ℝ E / 2))) := by
   rw [finrank_euclideanSpace_fin, Nat.two_mul_div_two_of_even]
   exact ((exists_compatible h).choose.almostComplexStructureAt x).even_finrank_real
 
-/-- The **first Chern number** `c₁ : π₂(M, x) → ℤ` of a fiberwise nondegenerate two-form `σ` on a
-Hausdorff σ-compact manifold: the clutching number homomorphism of the tangent bundle, made a
-complex vector bundle by an almost complex structure compatible with `σ`. It does not depend on
-that structure, nor on the complex model fibre: it is the clutching number homomorphism for every
-almost complex structure tamed by `σ`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom`). -/
+/-- The *first Chern number* $`c_1 : \pi_2(M, x) \to \mathbb{Z}` of a fiberwise nondegenerate
+two-form {lean}`σ` on a Hausdorff σ-compact manifold: the clutching number homomorphism of the
+tangent bundle, made a complex vector bundle by an almost complex structure compatible with
+{lean}`σ`. It does not depend on that structure, nor on the complex model fibre: it is the clutching
+number homomorphism for every almost complex structure tamed by {lean}`σ`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_eq_clutchingNumberHom`). -/
 def firstChernHom (h : σ.IsNondegenerate) (x : M) : Additive (π_ 2 M x) →+ ℤ :=
   haveI : Fact (finrank ℝ E = 2 * finrank ℂ (EuclideanSpace ℂ (Fin (finrank ℝ E / 2)))) :=
     ⟨two_mul_finrank_euclideanSpace h x⟩
   clutchingNumberHom (EuclideanSpace ℂ (Fin (finrank ℝ E / 2)))
     ((exists_compatible h).choose.toContMDiff ⊤).toContinuousComplexStructure.Fiber x
 
-/-- **The first Chern number from any tame almost complex structure.** The first Chern number of
-`σ` on `π₂(M, x)` is the clutching number homomorphism of the tangent bundle `(TM, J)`, for every
-almost complex structure `J` tamed by `σ` and every complex model fibre `G`. -/
+/-- *The first Chern number from any tame almost complex structure.* The first Chern number of
+{lean}`σ` on $`\pi_2(M, x)` is the clutching number homomorphism of the tangent bundle $`(TM, J)`,
+for every almost complex structure {lean}`J` tamed by {lean}`σ` and every complex model fibre
+{lean}`G`. -/
 theorem firstChernHom_eq_clutchingNumberHom (h : σ.IsNondegenerate) (hJ : σ.Tames J) (n : ℕ∞)
     (x : M) :
     h.firstChernHom x =
@@ -212,17 +230,18 @@ theorem firstChernHom_eq_clutchingNumberHom (h : σ.IsNondegenerate) (hJ : σ.Ta
     ⟨two_mul_finrank_euclideanSpace h x⟩
   exact Tames.clutchingNumberHom_eq _ _ hJ (exists_compatible h).choose_spec.tames n ⊤ x
 
-/-- The first Chern number of `σ` on the class of a sphere `p` is the clutching number of `p` for
-the tangent bundle `(TM, J)`, for every almost complex structure `J` tamed by `σ` and every
-complex model fibre `G`. -/
+/-- The first Chern number of {lean}`σ` on the class of a sphere {lean}`p` is the clutching number
+of {lean}`p` for the tangent bundle $`(TM, J)`, for every almost complex structure {lean}`J` tamed
+by {lean}`σ` and every complex model fibre {lean}`G`. -/
 theorem firstChernHom_apply_mk (h : σ.IsNondegenerate) (hJ : σ.Tames J) (n : ℕ∞) {x : M}
     (p : Ω^ (Fin 2) M x) :
     h.firstChernHom x (Additive.ofMul (Quotient.mk _ p)) =
       clutchingNumber G (J.toContMDiff n).toContinuousComplexStructure.Fiber p := by
   rw [firstChernHom_eq_clutchingNumberHom G h hJ n x, clutchingNumberHom_apply_mk]
 
-/-- **Base-point change.** The first Chern number at `y`, on the transport of a class of `π₂(M, x)`
-along a path from `x` to `y`, is the first Chern number at `x` on that class. -/
+/-- *Base-point change.* The first Chern number at {lean}`y`, on the transport of a class of
+$`\pi_2(M, x)` along a path from {lean}`x` to {lean}`y`, is the first Chern number at {lean}`x` on
+that class. -/
 @[simp]
 theorem firstChernHom_homotopyGroupTransport (h : σ.IsNondegenerate) {x y : M} (γ : Path x y)
     (a : π_ 2 M x) :
@@ -236,7 +255,7 @@ theorem firstChernHom_homotopyGroupTransport (h : σ.IsNondegenerate) {x y : M} 
     clutchingNumberHom_homotopyGroupTransport]
 
 /-- The first Chern number is invariant under the action of the fundamental group on
-`π₂(M, x)`. -/
+$`\pi_2(M, x)`. -/
 theorem firstChernHom_fundamentalGroup_smul (h : σ.IsNondegenerate) {x : M}
     (g : FundamentalGroup M x) (a : π_ 2 M x) :
     h.firstChernHom x (Additive.ofMul (g • a)) = h.firstChernHom x (Additive.ofMul a) := by
@@ -251,8 +270,9 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I' ∞ N] {σ' : SmoothTwoForm I' N}
 
-/-- The differential of a diffeomorphism `h : M → N` at `x`, as a real-linear isomorphism from the
-tangent space of `M` with a complex structure `K` to the tangent space of `N` with `J'`. -/
+/-- The differential of a diffeomorphism $`h : M \to N` at {lean}`x`, as a real-linear isomorphism
+from the tangent space of {lean}`M` with a complex structure {lean}`K` to the tangent space of
+{lean}`N` with {lean}`J'`. -/
 private def mfderivFiberRealEquiv
     (K : Bundle.ContinuousComplexStructure E (TangentSpace I : M → Type _))
     (h : M ≃ₘ⟮I, I'⟯ N) (J' : SmoothAlmostComplexStructure I' N) (x : M) :
@@ -260,8 +280,8 @@ private def mfderivFiberRealEquiv
   (K.fiberEquiv x).trans ((h.mfderivToContinuousLinearEquiv (by simp) x).trans
     ((J'.toContMDiff ⊤).toContinuousComplexStructure.fiberEquiv (h x)).symm)
 
-/-- `mfderivFiberRealEquiv` as a `σ`-semilinear isomorphism, given its compatibility with complex
-scalars. -/
+/-- {name}`mfderivFiberRealEquiv` as a {lean}`σ`-semilinear isomorphism, given its compatibility
+with complex scalars. -/
 private def mfderivFiberEquivₛₗ {σ σ' : ℂ →+* ℂ} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
     (K : Bundle.ContinuousComplexStructure E (TangentSpace I : M → Type _))
     (h : M ≃ₘ⟮I, I'⟯ N) (J' : SmoothAlmostComplexStructure I' N) (x : M)
@@ -278,9 +298,9 @@ private def mfderivFiberEquivₛₗ {σ σ' : ℂ →+* ℂ} [RingHomInvPair σ 
     continuous_toFun := A.continuous
     continuous_invFun := A.symm.continuous }
 
-/-- The differential of a diffeomorphism `h : M → N` at `x`, as a complex-linear isomorphism from
-the tangent space of `M` with the pulled-back complex structure `h^* J'` to the tangent space of
-`N` with `J'`. -/
+/-- The differential of a diffeomorphism $`h : M \to N` at {lean}`x`, as a complex-linear
+isomorphism from the tangent space of {lean}`M` with the pulled-back complex structure $`h^* J'` to
+the tangent space of {lean}`N` with {lean}`J'`. -/
 private def mfderivFiberEquiv (h : M ≃ₘ⟮I, I'⟯ N) (J' : SmoothAlmostComplexStructure I' N)
     (x : M) :
     ((J'.pullback h).toContMDiff ⊤).toContinuousComplexStructure.Fiber x ≃L[ℂ]
@@ -292,9 +312,9 @@ private def mfderivFiberEquiv (h : M ≃ₘ⟮I, I'⟯ N) (J' : SmoothAlmostComp
       map_add, map_smul]
     simp
 
-/-- The differential of a diffeomorphism `h : M → N` at `x`, as a conjugate-linear isomorphism from
-the tangent space of `M` with the complex structure `-h^* J'` to the tangent space of `N` with
-`J'`. -/
+/-- The differential of a diffeomorphism $`h : M \to N` at {lean}`x`, as a conjugate-linear
+isomorphism from the tangent space of {lean}`M` with the complex structure $`-h^* J'` to the tangent
+space of {lean}`N` with {lean}`J'`. -/
 private def mfderivConjFiberEquiv (h : M ≃ₘ⟮I, I'⟯ N) (J' : SmoothAlmostComplexStructure I' N)
     (x : M) :
     ((-J'.pullback h).toContMDiff ⊤).toContinuousComplexStructure.Fiber x ≃L⋆[ℂ]
@@ -307,8 +327,8 @@ private def mfderivConjFiberEquiv (h : M ≃ₘ⟮I, I'⟯ N) (J' : SmoothAlmost
     simp [SmoothAlmostComplexStructure.mfderiv_pullback_apply]
 
 omit [T2Space M] [SigmaCompactSpace M] in
-/-- On total spaces, `mfderivFiberRealEquiv` is the tangent map of `h`, hence continuous. The
-complex-linear and conjugate-linear versions have the same underlying map. -/
+/-- On total spaces, {name}`mfderivFiberRealEquiv` is the tangent map of {lean}`h`, hence
+continuous. The complex-linear and conjugate-linear versions have the same underlying map. -/
 private theorem continuous_mfderivFiberRealEquiv (G G' : Type*) [NormedAddCommGroup G]
     [NormedSpace ℂ G] [FiniteDimensional ℂ G] [Fact (finrank ℝ E = 2 * finrank ℂ G)]
     [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
@@ -324,9 +344,10 @@ private theorem continuous_mfderivFiberRealEquiv (G G' : Type*) [NormedAddCommGr
 
 variable [T2Space N] [SigmaCompactSpace N]
 
-/-- **Symplectomorphisms preserve the first Chern number.** If a diffeomorphism `h : M → N` pulls
-`σ'` back to `σ`, then the first Chern number of `σ'` on the image `h_* a ∈ π₂(N, h x)` of a class
-`a ∈ π₂(M, x)` is the first Chern number of `σ` on `a`. -/
+/-- *Symplectomorphisms preserve the first Chern number.* If a diffeomorphism $`h : M \to N` pulls
+{lean}`σ'` back to {lean}`σ`, then the first Chern number of {lean}`σ'` on the image
+$`h_* a \in \pi_2(N, h(x))` of a class $`a \in \pi_2(M, x)` is the first Chern number of {lean}`σ`
+on {lean}`a`. -/
 theorem firstChernHom_map_of_mpullback_eq (hσ : σ.IsNondegenerate) (hσ' : σ'.IsNondegenerate)
     (h : M ≃ₘ⟮I, I'⟯ N) (hh : SmoothForm.mpullback h h.contMDiff σ' = σ) (x : M)
     (a : π_ 2 M x) :
@@ -344,11 +365,11 @@ theorem firstChernHom_map_of_mpullback_eq (hσ : σ.IsNondegenerate) (hσ' : σ'
   exact clutchingNumberHom_map_of_continuousLinearEquiv ⟨h, h.continuous⟩ (mfderivFiberEquiv h J')
     (continuous_mfderivFiberRealEquiv _ _ _ h J') rfl a
 
-/-- **Anti-symplectic diffeomorphisms reverse the first Chern number.** If a diffeomorphism
-`h : M → N` pulls `σ'` back to `-σ`, then the first Chern number of `σ'` on the image
-`h_* a ∈ π₂(N, h x)` of a class `a ∈ π₂(M, x)` is the negative of the first Chern number of `σ`
-on `a`. Indeed `-h^* J'` is tamed by `σ` whenever `J'` is tamed by `σ'`, and the differential of
-`h` is conjugate linear from `-h^* J'` to `J'`. -/
+/-- *Anti-symplectic diffeomorphisms reverse the first Chern number.* If a diffeomorphism
+$`h : M \to N` pulls {lean}`σ'` back to $`-\sigma`, then the first Chern number of {lean}`σ'` on the
+image $`h_* a \in \pi_2(N, h(x))` of a class $`a \in \pi_2(M, x)` is the negative of the first Chern
+number of {lean}`σ` on {lean}`a`. Indeed $`-h^* J'` is tamed by {lean}`σ` whenever $`J'` is tamed by
+{lean}`σ'`, and the differential of {lean}`h` is conjugate linear from $`-h^* J'` to $`J'`. -/
 theorem firstChernHom_map_of_mpullback_eq_neg (hσ : σ.IsNondegenerate)
     (hσ' : σ'.IsNondegenerate) (h : M ≃ₘ⟮I, I'⟯ N)
     (hh : SmoothForm.mpullback h h.contMDiff σ' = -σ) (x : M) (a : π_ 2 M x) :
@@ -368,11 +389,12 @@ theorem firstChernHom_map_of_mpullback_eq_neg (hσ : σ.IsNondegenerate)
 
 end Diffeomorph
 
-/-- **An anti-symplectic diffeomorphism homotopic to the identity kills the first Chern number.**
-If a diffeomorphism `h` of `M` pulls `σ` back to `-σ` and is homotopic to the identity, then the
-first Chern number of `σ` vanishes on `π₂(M, x)` for every `x`. A sphere `p` and its image `h ∘ p`
-have the same first Chern number, since the homotopy moves one into the other through spheres, and
-opposite first Chern numbers, since `h` is anti-symplectic. -/
+/-- *An anti-symplectic diffeomorphism homotopic to the identity kills the first Chern number.* If a
+diffeomorphism {lean}`h` of {lean}`M` pulls {lean}`σ` back to $`-\sigma` and is homotopic to the
+identity, then the first Chern number of {lean}`σ` vanishes on $`\pi_2(M, x)` for every {lean}`x`. A
+sphere $`p` and its image $`h \circ p` have the same first Chern number, since the homotopy moves
+one into the other through spheres, and opposite first Chern numbers, since {lean}`h` is
+anti-symplectic. -/
 theorem firstChernHom_eq_zero_of_mpullback_eq_neg (hσ : σ.IsNondegenerate) (h : M ≃ₘ⟮I, I⟯ M)
     (hh : SmoothForm.mpullback h h.contMDiff σ = -σ)
     (H : (ContinuousMap.id M).Homotopy ⟨h, h.continuous⟩) (x : M) : hσ.firstChernHom x = 0 := by
@@ -416,10 +438,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {M : Type} [TopologicalSpace M]
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] {σ : SmoothTwoForm I M}
 
-/-- **The first Chern number factors through the Hurewicz map.** For a fiberwise nondegenerate
-two-form `σ` on a Hausdorff σ-compact manifold `M`, for instance a symplectic form, there is an
-additive map `c : H₂(M; ℤ) → ℤ` whose value on the Hurewicz class of every `a ∈ π₂(M, x)`, at
-every base point `x`, is the first Chern number of `σ` on `a`. -/
+/-- *The first Chern number factors through the Hurewicz map.* For a fiberwise nondegenerate
+two-form {lean}`σ` on a Hausdorff σ-compact manifold {lean}`M`, for instance a symplectic form,
+there is an additive map $`c : H_2(M; \mathbb{Z}) \to \mathbb{Z}` whose value on the Hurewicz class
+of every $`a \in \pi_2(M, x)`, at every base point $`x`, is the first Chern number of {lean}`σ` on
+$`a`. -/
 theorem exists_addMonoidHom_hurewiczIntHom_eq_firstChernHom (h : σ.IsNondegenerate) :
     ∃ c : ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj
         (TopCat.of M) →+ ℤ,
@@ -449,12 +472,12 @@ open scoped TauCeti.ComplexManifold
 variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℂ, E) ∞ M]
 
-/-- The real dimension of a complex normed space is twice its complex dimension, so `E` is a
-complex model fibre for the tangent bundle of a complex manifold modelled on `E`. -/
+/-- The real dimension of a complex normed space is twice its complex dimension, so {lean}`E` is a
+complex model fibre for the tangent bundle of a complex manifold modelled on {lean}`E`. -/
 private local instance : Fact (finrank ℝ E = 2 * finrank ℂ E) := ⟨finrank_real_of_complex E⟩
 
-/-- On a complex manifold, the fibre of the real tangent bundle with the complex structure `i` is
-the fibre of the holomorphic tangent bundle, by the identity of `E`. -/
+/-- On a complex manifold, the fibre of the real tangent bundle with the complex structure $`i` is
+the fibre of the holomorphic tangent bundle, by the identity of {lean}`E`. -/
 private def holomorphicTangentEquiv (n : ℕ∞) (x : M) :
     ((ofComplexManifold E M).toContMDiff n).toContinuousComplexStructure.Fiber x ≃L[ℂ]
       TangentSpace 𝓘(ℂ, E) x :=
@@ -483,10 +506,10 @@ private theorem holomorphicTangentEquiv_apply (n : ℕ∞) (x : M)
 
 variable [FiniteDimensional ℂ E] [T2Space M] [SigmaCompactSpace M]
 
-/-- **The first Chern number of a complex manifold.** If a fiberwise nondegenerate two-form `σ` on
-a complex manifold `M` tames its complex structure (multiplication by `i` on the tangent spaces),
-for instance a Kähler form, then its first Chern number on `π₂(M, x)` is the clutching number
-homomorphism of the holomorphic tangent bundle of `M`. -/
+/-- *The first Chern number of a complex manifold.* If a fiberwise nondegenerate two-form {lean}`σ`
+on a complex manifold {lean}`M` tames its complex structure (multiplication by $`i` on the tangent
+spaces), for instance a Kähler form, then its first Chern number on $`\pi_2(M, x)` is the clutching
+number homomorphism of the holomorphic tangent bundle of {lean}`M`. -/
 theorem firstChernHom_eq_clutchingNumberHom_tangentSpace {σ : SmoothTwoForm 𝓘(ℝ, E) M}
     (h : σ.IsNondegenerate) (hJ : σ.Tames (ofComplexManifold E M)) (x : M) :
     h.firstChernHom x = clutchingNumberHom E (TangentSpace 𝓘(ℂ, E)) x := by
@@ -516,10 +539,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [Fact (finrank ℝ E = 2 * finrank ℂ G)] [NormedAddCommGroup G'] [NormedSpace ℂ G']
   [FiniteDimensional ℂ G'] [Fact (finrank ℝ E = 2 * finrank ℂ G')]
 
-/-- **Independence of the tame almost complex structure, on tori.** If `J` and `K` are both tamed
-by `σ`, the tangent bundles `(TM, J)` and `(TM, K)` have the same clutching number on every map
-`u` of the torus, read as a map of the square agreeing on opposite edges, for any complex model
-fibres `G` and `G'` and any smoothness levels `n` and `m` at which `J` and `K` are regarded. -/
+/-- *Independence of the tame almost complex structure, on tori.* If {lean}`J` and {lean}`K` are
+both tamed by {lean}`σ`, the tangent bundles $`(TM, J)` and $`(TM, K)` have the same clutching
+number on every map {lean}`u` of the torus, read as a map of the square agreeing on opposite edges,
+for any complex model fibres {lean}`G` and {lean}`G'` and any smoothness levels {lean}`n` and
+{lean}`m` at which {lean}`J` and {lean}`K` are regarded. -/
 theorem Tames.torusClutchingNumber_eq (hJ : σ.Tames J) (hK : σ.Tames K) (n m : ℕ∞)
     (u : C(Fin 2 → unitInterval, M)) (hR : ∀ t, u ![1, t] = u ![0, t])
     (hT : ∀ s, u ![s, 1] = u ![s, 0]) :
@@ -528,13 +552,13 @@ theorem Tames.torusClutchingNumber_eq (hJ : σ.Tames J) (hK : σ.Tames K) (n m :
   Bundle.ContinuousComplexStructure.torusClutchingNumber_fiber_eq
     (fun _ _ ↦ hJ.eq_zero_of_apply_apply_eq hK n m) G G' u hR hT
 
-/-- **An anti-symplectic diffeomorphism homotopic to the identity kills the first Chern number on
-tori.** If a diffeomorphism `h` of `M` pulls `σ` back to `-σ` and is homotopic to the identity,
-then for every almost complex structure `J` tamed by `σ`, the clutching number of `(TM, J)`
-vanishes on every map `u` of the torus. The maps `u` and `h ∘ u` have the same clutching number,
-since the homotopy moves one into the other through maps of the torus, and opposite clutching
-numbers, since the differential of `h` is conjugate linear from `(TM, -h^* J)` to `(TM, J)` and
-`-h^* J` is tamed by `σ`. -/
+/-- *An anti-symplectic diffeomorphism homotopic to the identity kills the first Chern number on
+tori.* If a diffeomorphism {lean}`h` of {lean}`M` pulls {lean}`σ` back to $`-\sigma` and is
+homotopic to the identity, then for every almost complex structure {lean}`J` tamed by {lean}`σ`, the
+clutching number of $`(TM, J)` vanishes on every map {lean}`u` of the torus. The maps {lean}`u` and
+$`h \circ u` have the same clutching number, since the homotopy moves one into the other through
+maps of the torus, and opposite clutching numbers, since the differential of {lean}`h` is conjugate
+linear from $`(TM, -h^* J)` to $`(TM, J)` and $`-h^* J` is tamed by {lean}`σ`. -/
 theorem Tames.torusClutchingNumber_eq_zero_of_mpullback_eq_neg (hJ : σ.Tames J) (n : ℕ∞)
     (h : M ≃ₘ⟮I, I⟯ M) (hh : SmoothForm.mpullback h h.contMDiff σ = -σ)
     (H : (ContinuousMap.id M).Homotopy ⟨h, h.continuous⟩) (u : C(Fin 2 → unitInterval, M))
@@ -572,22 +596,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (G : Type*) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ E = 2 * finrank ℂ G)]
 
-/-- The **first Chern number of a torus** `c₁(u^* TM)[T²]` for a fiberwise nondegenerate two-form
-`σ` on a Hausdorff σ-compact manifold: the torus clutching number of the tangent bundle along a map
-`u` of the square agreeing on opposite edges, made a complex vector bundle by an almost complex
-structure compatible with `σ`. It does not depend on that structure, nor on the complex model fibre
-(`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_torusClutchingNumber`). On a sphere it
-is the first Chern number of its class in `π₂(M, x)`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_firstChernHom`). On a map of the
-square that is not a map of the torus it is `0`. -/
+/-- The *first Chern number of a torus* $`c_1(u^* TM)[T^2]` for a fiberwise nondegenerate two-form
+{lean}`σ` on a Hausdorff σ-compact manifold: the torus clutching number of the tangent bundle along
+a map {lean}`u` of the square agreeing on opposite edges, made a complex vector bundle by an almost
+complex structure compatible with {lean}`σ`. It does not depend on that structure, nor on the
+complex model fibre
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_torusClutchingNumber`). On a
+sphere it is the first Chern number of its class in $`\pi_2(M, x)`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.torusChernNumber_eq_firstChernHom`). On a map of
+the square that is not a map of the torus it is $`0`. -/
 def torusChernNumber (h : σ.IsNondegenerate) (u : C(Fin 2 → unitInterval, M)) : ℤ :=
   haveI : Fact _ := ⟨h.two_mul_finrank_euclideanSpace (u 0)⟩
   torusClutchingNumber (EuclideanSpace ℂ (Fin (finrank ℝ E / 2)))
     ((exists_compatible h).choose.toContMDiff ⊤).toContinuousComplexStructure.Fiber u
 
-/-- **The first Chern number of a torus from any tame almost complex structure.** It is the torus
-clutching number of the tangent bundle `(TM, J)`, for every almost complex structure `J` tamed by
-`σ`, every complex model fibre `G` and every smoothness level `n` at which `J` is regarded. -/
+/-- *The first Chern number of a torus from any tame almost complex structure.* It is the torus
+clutching number of the tangent bundle $`(TM, J)`, for every almost complex structure {lean}`J`
+tamed by {lean}`σ`, every complex model fibre {lean}`G` and every smoothness level {lean}`n` at
+which {lean}`J` is regarded. -/
 theorem torusChernNumber_eq_torusClutchingNumber (h : σ.IsNondegenerate) (hJ : σ.Tames J)
     (n : ℕ∞) (u : C(Fin 2 → unitInterval, M)) :
     h.torusChernNumber u =
@@ -600,7 +626,7 @@ theorem torusChernNumber_eq_torusClutchingNumber (h : σ.IsNondegenerate) (hJ : 
       torusClutchingNumber_eq_zero_of_not_periodic hu]
 
 /-- The first Chern number of a map of the square that does not agree on opposite edges, and so is
-not a map of the torus, is `0`. -/
+not a map of the torus, is $`0`. -/
 theorem torusChernNumber_eq_zero_of_not_periodic (h : σ.IsNondegenerate)
     {u : C(Fin 2 → unitInterval, M)}
     (hu : ¬((∀ t, u ![1, t] = u ![0, t]) ∧ ∀ s, u ![s, 1] = u ![s, 0])) :
@@ -608,8 +634,8 @@ theorem torusChernNumber_eq_zero_of_not_periodic (h : σ.IsNondegenerate)
   have : Fact _ := ⟨h.two_mul_finrank_euclideanSpace (u 0)⟩
   exact torusClutchingNumber_eq_zero_of_not_periodic hu
 
-/-- **Comparison with spheres.** A sphere `p` based at `x` is a map of the torus, and its first
-Chern number as a torus is the first Chern number of its class in `π₂(M, x)`. -/
+/-- *Comparison with spheres.* A sphere {lean}`p` based at {lean}`x` is a map of the torus, and its
+first Chern number as a torus is the first Chern number of its class in $`\pi_2(M, x)`. -/
 theorem torusChernNumber_eq_firstChernHom (h : σ.IsNondegenerate) {x : M} (p : Ω^ (Fin 2) M x) :
     h.torusChernNumber p.val = h.firstChernHom x (Additive.ofMul (Quotient.mk _ p)) := by
   have : Fact _ := ⟨h.two_mul_finrank_euclideanSpace x⟩

@@ -14,77 +14,88 @@ public import TauCeti.Geometry.Diffeomorphism.Group
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.Diffeomorph.Endomorphism
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back almost complex structures along diffeomorphisms
 
-A `Cʳ` diffeomorphism `h : M → N` pulls a `Cⁿ` almost complex structure `J` on `N` back to a
-`Cⁿ` structure whenever `n + 1 ≤ r`. Both regularity orders range over `ℕ∞`; continuous
+A $`C^r` diffeomorphism $`h : M \to N` pulls a $`C^n` almost complex structure $`J` on $`N` back to
+a $`C^n` structure whenever $`n + 1 \le r`. Both regularity orders range over {lean}`ℕ∞`; continuous
 structures and the smooth endpoint are included. This sufficient condition accounts for the
 coordinate derivative in the formula; no optimality counterexample is asserted here.
 
 The pulled-back almost complex structure is
 
-`(h^* J)_x = (dh_x)⁻¹ ∘ J_(h x) ∘ dh_x`
+$`(h^* J)_x = (dh_x)^{-1} \circ J_{h(x)} \circ dh_x`
 
-on `M` (`TauCeti.ContMDiffAlmostComplexStructure.pullback h J hnr`). The native smooth
-pullback is its infinite-order specialization. It is characterized by making every
-differential of `h` complex linear, `dh_x ((h^* J)_x v) = J_(h x) (dh_x v)`
-(`TauCeti.SmoothAlmostComplexStructure.mfderiv_pullback_apply`), that is, `h` is pseudoholomorphic
-from `h^* J` to `J` (`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_pullback`). Pulling
-back is contravariantly functorial. At the smooth endpoint, it carries structures tamed by,
-invariant under, or compatible with a two-form `σ` on `N` to structures with the same relation to
-`h^* σ`. These are special cases of the corresponding facts for pullbacks of forms along
-arbitrary pseudoholomorphic maps `u`, with injective derivative for tameness, which hold because
-`du` intertwines the two structures.
+on $`M` ({forward}`TauCeti.ContMDiffAlmostComplexStructure.pullback`, applied to $`h`, $`J` and a
+proof of $`n + 1 \le r`). The native smooth pullback is its infinite-order specialization. It is
+characterized by making every differential of $`h` complex linear,
+$`dh_x((h^* J)_x(v)) = J_{h(x)}(dh_x(v))`
+({forward}`TauCeti.SmoothAlmostComplexStructure.mfderiv_pullback_apply`), that is, $`h` is
+pseudoholomorphic from $`h^* J` to $`J`
+({forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_pullback`). Pulling back is
+contravariantly functorial. At the smooth endpoint, it carries structures tamed by, invariant under,
+or compatible with a two-form $`\sigma` on $`N` to structures with the same relation to
+$`h^* \sigma`. These are special cases of the corresponding facts for pullbacks of forms along
+arbitrary pseudoholomorphic maps $`u`, with injective derivative for tameness, which hold because
+$`du` intertwines the two structures.
 
-For a symplectomorphism `φ` of `(M, σ)` this gives the structure `φ^* J` that a time-dependent
-family of almost complex structures on a mapping torus has to reach after one turn of the seam
-`(t + 1, x) ∼ (t, φ x)`.
+For a symplectomorphism $`\varphi` of $`(M, \sigma)` this gives the structure $`\varphi^* J` that a
+time-dependent family of almost complex structures on a mapping torus has to reach after one turn of
+the seam $`(t + 1, x) \sim (t, \varphi x)`.
 
 ## Main definitions
 
-* `TauCeti.ContMDiffAlmostComplexStructure.pullback h J hnr`: finite-order pullback.
-* `TauCeti.SmoothAlmostComplexStructure.pullback h J`: its smooth specialization.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.pullback` applied to $`h`, $`J` and the bound
+  hnr: finite-order pullback.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.pullback` applied to $`h` and $`J`: its smooth
+  specialization.
 
 ## Main results
 
-* `TauCeti.ContMDiffAlmostComplexStructure.mfderiv_pullback_apply`: `dh ∘ h^* J = J ∘ dh`.
-* `TauCeti.ContMDiffAlmostComplexStructure.eq_pullback_iff`: uniqueness of the structure making
-  the differential complex linear.
-* `TauCeti.ContMDiffAlmostComplexStructure.pullback_refl`,
-  `TauCeti.ContMDiffAlmostComplexStructure.pullback_trans`: contravariant functoriality.
-* `TauCeti.ContMDiffAlmostComplexStructure.contMDiff_pullback_family`: fixed-coordinate
-  pullback preserves joint `Cⁿ` parameter and base-point regularity.
-* `TauCeti.ContMDiffAlmostComplexStructure.contMDiff_pullback_family_of_contMDiff`: so does
-  pullback along a family of `Cʳ` diffeomorphisms `h q` such that `h q x` and `(h q)⁻¹ y` are
-  jointly `Cʳ` in the parameter and the point.
-* `TauCeti.ContMDiffAlmostComplexStructure.ofLE_pullback`,
-  `TauCeti.ContMDiffAlmostComplexStructure.pullback_neg`: regularity downgrade and negation.
-* The corresponding `TauCeti.SmoothAlmostComplexStructure` theorems are the infinite-order
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.mfderiv_pullback_apply`:
+  $`dh \circ h^* J = J \circ dh`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.eq_pullback_iff`: uniqueness of the structure
+  making the differential complex linear.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.pullback_refl`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructure.pullback_trans`: contravariant functoriality.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.contMDiff_pullback_family`: fixed-coordinate
+  pullback preserves joint $`C^n` parameter and base-point regularity.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.contMDiff_pullback_family_of_contMDiff`: so does
+  pullback along a family of $`C^r` diffeomorphisms $`h q` such that $`h q x` and $`(h q)^{-1} y`
+  are jointly $`C^r` in the parameter and the point.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.ofLE_pullback`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructure.pullback_neg`: regularity downgrade and
+  negation.
+* The corresponding {name}`TauCeti.SmoothAlmostComplexStructure` theorems are the infinite-order
   specializations of these results.
-* `TauCeti.SmoothAlmostComplexStructure.pullback_mul`,
-  `TauCeti.SmoothAlmostComplexStructure.pullback_one`: pullback is a right action of the group of
-  self-diffeomorphisms.
-* `TauCeti.SmoothAlmostComplexStructure.eq_pullback_iff_isPseudoholomorphic`: `h^* J` is the
-  only structure for which `h` is pseudoholomorphic into `J`.
-* `TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_comp_iff`: `h ∘ u` is
-  `J`-holomorphic exactly when `u` is `h^* J`-holomorphic.
-* `TauCeti.SmoothAlmostComplexStructure.pullback_zpow_pullback_of_semiconj`: a diffeomorphism
-  conjugating `φ` to `ψ` intertwines the pullbacks along their powers.
-* `TauCeti.SmoothTwoForm.Invariant.mpullback`, `TauCeti.SmoothTwoForm.Tames.mpullback`,
-  `TauCeti.SmoothTwoForm.Compatible.mpullback`: invariance, tameness and compatibility pull back
-  along pseudoholomorphic maps, with injective derivative for tameness.
-* `TauCeti.SmoothTwoForm.Tames.pullback`, `TauCeti.SmoothTwoForm.Invariant.pullback`,
-  `TauCeti.SmoothTwoForm.Compatible.pullback`: tameness, invariance and compatibility pass to
-  the pullbacks of the form and of the structure.
-* `TauCeti.SmoothTwoForm.tames_pullback_symm_iff`: a diffeomorphism preserving `Ω` maps the
-  structures tamed by `Ω` onto themselves.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.pullback_mul`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.pullback_one`: pullback is a right action of the
+  group of self-diffeomorphisms.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.eq_pullback_iff_isPseudoholomorphic`: $`h^* J` is
+  the only structure for which $`h` is pseudoholomorphic into $`J`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_comp_iff`: $`h \circ u` is
+  $`J`-holomorphic exactly when $`u` is $`h^* J`-holomorphic.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.pullback_zpow_pullback_of_semiconj`: a
+  diffeomorphism conjugating $`\varphi` to $`\psi` intertwines the pullbacks along their powers.
+* {forward}`TauCeti.SmoothTwoForm.Invariant.mpullback`,
+  {forward}`TauCeti.SmoothTwoForm.Tames.mpullback`,
+  {forward}`TauCeti.SmoothTwoForm.Compatible.mpullback`: invariance, tameness and compatibility pull
+  back along pseudoholomorphic maps, with injective derivative for tameness.
+* {forward}`TauCeti.SmoothTwoForm.Tames.pullback`,
+  {forward}`TauCeti.SmoothTwoForm.Invariant.pullback`,
+  {forward}`TauCeti.SmoothTwoForm.Compatible.pullback`: tameness, invariance and compatibility pass
+  to the pullbacks of the form and of the structure.
+* {forward}`TauCeti.SmoothTwoForm.tames_pullback_symm_iff`: a diffeomorphism preserving $`\Omega`
+  maps the structures tamed by $`\Omega` onto themselves.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Section 2.2 (the action `J ↦ φ^* J` of symplectomorphisms on compatible almost complex
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, Section
+  2.2 (the action $`J \mapsto \varphi^* J` of symplectomorphisms on compatible almost complex
   structures).
 -/
 
@@ -107,8 +118,9 @@ variable {E H M E' H' M' : Type*}
   {σ : SmoothTwoForm I M} {J : SmoothAlmostComplexStructure I M}
   {j : SmoothAlmostComplexStructure I' M'} {u : M' → M}
 
-/-- **Invariance pulls back along pseudoholomorphic maps.** If `σ` is invariant under `J` and `u`
-is pseudoholomorphic for `j` and `J`, then `u^* σ` is invariant under `j`. -/
+/-- *Invariance pulls back along pseudoholomorphic maps.* If {lean}`σ` is invariant under {lean}`J`
+and {lean}`u` is pseudoholomorphic for {lean}`j` and {lean}`J`, then $`u^* \sigma` is invariant
+under {lean}`j`. -/
 theorem Invariant.mpullback (hσ : σ.Invariant J) (hu : ContMDiff I' I ∞ u)
     (hJ : IsPseudoholomorphic j J u) : Invariant (SmoothForm.mpullback u hu σ) j :=
   invariant_iff.2 fun x v w ↦ by
@@ -116,9 +128,9 @@ theorem Invariant.mpullback (hσ : σ.Invariant J) (hu : ContMDiff I' I ∞ u)
       (hJ.isPseudoholomorphicAt x).mfderiv_apply_commute,
       (hJ.isPseudoholomorphicAt x).mfderiv_apply_commute, invariant_iff.1 hσ]
 
-/-- **Tameness pulls back along pseudoholomorphic immersions.** If `σ` tames `J` and `u` is
-pseudoholomorphic for `j` and `J` with injective derivative at every point, then `u^* σ` tames
-`j`. -/
+/-- *Tameness pulls back along pseudoholomorphic immersions.* If {lean}`σ` tames {lean}`J` and
+{lean}`u` is pseudoholomorphic for {lean}`j` and {lean}`J` with injective derivative at every point,
+then $`u^* \sigma` tames {lean}`j`. -/
 theorem Tames.mpullback (hσ : σ.Tames J) (hu : ContMDiff I' I ∞ u)
     (hJ : IsPseudoholomorphic j J u) (hinj : ∀ x, Function.Injective (mfderiv I' I u x)) :
     Tames (SmoothForm.mpullback u hu σ) j :=
@@ -126,9 +138,9 @@ theorem Tames.mpullback (hσ : σ.Tames J) (hu : ContMDiff I' I ∞ u)
     rw [SmoothForm.eval₂_mpullback, (hJ.isPseudoholomorphicAt x).mfderiv_apply_commute]
     exact tames_iff.1 hσ _ _ fun h ↦ hv (hinj x (h.trans (map_zero _).symm))
 
-/-- **Compatibility pulls back along pseudoholomorphic immersions.** If `σ` is compatible with `J`
-and `u` is pseudoholomorphic for `j` and `J` with injective derivative at every point, then `u^* σ`
-is compatible with `j`. -/
+/-- *Compatibility pulls back along pseudoholomorphic immersions.* If {lean}`σ` is compatible with
+{lean}`J` and {lean}`u` is pseudoholomorphic for {lean}`j` and {lean}`J` with injective derivative
+at every point, then $`u^* \sigma` is compatible with {lean}`j`. -/
 theorem Compatible.mpullback (hσ : σ.Compatible J) (hu : ContMDiff I' I ∞ u)
     (hJ : IsPseudoholomorphic j J u) (hinj : ∀ x, Function.Injective (mfderiv I' I u x)) :
     Compatible (SmoothForm.mpullback u hu σ) j :=
@@ -176,8 +188,8 @@ private theorem contMDiff_pullbackEndomorphism_family
     (p := q.1) (x := q.2) (.of_forall fun _ _ ↦ (h.isInvertible_mfderiv
       (ENat.coe_ne_zero_of_add_one_le hnr)).self_apply_inverse _) contMDiffAt_id (hJ _)
 
-/-- The pullback `h^* J`, with `(h^* J)_x = (dh_x)⁻¹ ∘ J_(h x) ∘ dh_x`, of a `Cⁿ`
-structure along a `Cʳ` diffeomorphism with `n + 1 ≤ r`. -/
+/-- The pullback $`h^* J`, with $`(h^* J)_x = (dh_x)^{-1} \circ J_{h(x)} \circ dh_x`, of a $`C^n`
+structure along a $`C^r` diffeomorphism with $`n + 1 \le r`. -/
 def pullback (h : M ≃ₘ^r⟮I, I'⟯ N) (J : ContMDiffAlmostComplexStructure I' n N)
     (hnr : n + 1 ≤ r) : ContMDiffAlmostComplexStructure I n M where
   toEndomorphism := ⟨pullbackEndomorphism h J,
@@ -192,7 +204,7 @@ def pullback (h : M ≃ₘ^r⟮I, I'⟯ N) (J : ContMDiffAlmostComplexStructure 
 variable (h : M ≃ₘ^r⟮I, I'⟯ N) (J : ContMDiffAlmostComplexStructure I' n N)
   (hnr : n + 1 ≤ r)
 
-/-- The pullback at `x` is `(dh_x)⁻¹ ∘ J_(h x) ∘ dh_x`. -/
+/-- The pullback at {lean}`x` is $`(dh_x)^{-1} \circ J_{h x} \circ dh_x`. -/
 theorem pullback_apply (x : M) (v : TangentSpace I x) :
     pullback h J hnr x v =
       (mfderiv I I' h x).inverse (J (h x) (mfderiv I I' h x v)) := (rfl)
@@ -228,7 +240,7 @@ theorem eq_pullback_iff {K : ContMDiffAlmostComplexStructure I n M} :
   have hinv := h.isInvertible_mfderiv (x := x) (ENat.coe_ne_zero_of_add_one_le hnr)
   rw [pullback_apply, ← hK, hinv.inverse_apply_self]
 
-/-- Fixed-coordinate pullback preserves the joint `Cⁿ` regularity of a parameter family. -/
+/-- Fixed-coordinate pullback preserves the joint $`C^n` regularity of a parameter family. -/
 theorem contMDiff_pullback_family {EQ HQ Q : Type*} [NormedAddCommGroup EQ]
     [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ}
     [TopologicalSpace Q] [ChartedSpace HQ Q]
@@ -243,9 +255,9 @@ theorem contMDiff_pullback_family {EQ HQ Q : Type*} [NormedAddCommGroup EQ]
         ((pullback h (J q.1) hnr).toEndomorphism q.2)) :=
   contMDiff_pullbackEndomorphism_family h hnr hJ
 
-/-- Pullback along a family of `Cʳ` diffeomorphisms `h q : M → N`, such that `h q x` and
-`(h q)⁻¹ y` are jointly `Cʳ`, of a jointly `Cⁿ` family of structures `J q` on `N`, is a jointly
-`Cⁿ` family of structures on `M` when `n + 1 ≤ r`. -/
+/-- Pullback along a family of $`C^r` diffeomorphisms $`h q : M \to N`, such that $`h q x` and
+$`(h q)^{-1} y` are jointly $`C^r`, of a jointly $`C^n` family of structures $`J q` on {lean}`N`, is
+a jointly $`C^n` family of structures on {lean}`M` when $`n + 1 \le r`. -/
 theorem contMDiff_pullback_family_of_contMDiff {EQ HQ Q : Type*} [NormedAddCommGroup EQ]
     [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ}
     [TopologicalSpace Q] [ChartedSpace HQ Q] [IsManifold IQ r Q]
@@ -320,14 +332,14 @@ def pullback (h : M ≃ₘ⟮I, I'⟯ N) (J : SmoothAlmostComplexStructure I' N)
 
 variable (h : M ≃ₘ⟮I, I'⟯ N) (J : SmoothAlmostComplexStructure I' N)
 
-/-- The pullback at `x` is `(dh_x)⁻¹ ∘ J_(h x) ∘ dh_x`. -/
+/-- The pullback at {lean}`x` is $`(dh_x)^{-1} \circ J_{h x} \circ dh_x`. -/
 theorem pullback_apply (x : M) (v : TangentSpace I x) :
     pullback h J x v = (mfderiv I I' h x).inverse (J (h x) (mfderiv I I' h x v)) := by
   rw [pullback, ContMDiffAlmostComplexStructure.toSmooth_apply,
     ContMDiffAlmostComplexStructure.pullback_apply, toContMDiff_apply]
 
-/-- The endomorphism of `T_x M` underlying `h^* J` is the conjugate of `J_(h x)` by the
-linear equivalence `dh_x`. -/
+/-- The endomorphism of $`T_x M` underlying $`h^* J` is the conjugate of $`J_{h x}` by the
+linear equivalence $`dh_x`. -/
 theorem pullback_toEndomorphism (x : M) :
     (pullback h J).toEndomorphism x =
       (h.mfderivToContinuousLinearEquiv (by simp) x).symm.conjContinuousAlgEquiv
@@ -336,7 +348,7 @@ theorem pullback_toEndomorphism (x : M) :
     toContMDiff_toEndomorphism_apply] using
       ContMDiffAlmostComplexStructure.pullback_toEndomorphism h (J.toContMDiff ⊤) (by simp) x
 
-/-- The differentials of `h` are complex linear from `h^* J` to `J`. -/
+/-- The differentials of {lean}`h` are complex linear from $`h^* J` to {lean}`J`. -/
 @[simp]
 theorem mfderiv_pullback_apply (x : M) (v : TangentSpace I x) :
     mfderiv I I' h x (pullback h J x v) = J (h x) (mfderiv I I' h x v) := by
@@ -350,10 +362,10 @@ theorem isPseudoholomorphic_pullback : IsPseudoholomorphic (pullback h J) J h :=
     isPseudoholomorphicAt_of_hasMFDerivAt ((h.mdifferentiable (by simp)) x).hasMFDerivAt
       (mfderiv_pullback_apply h J x)
 
-/-- Pulling back a family of smooth almost complex structures on `N`, depending smoothly on a
-parameter in a manifold `Q`, along a diffeomorphism `h : M → N` gives a family of almost complex
-structures on `M` depending smoothly on the parameter: `(q, x) ↦ (h^* J_q)_x` is a smooth section
-of the tangent endomorphism bundle along the projection `Q × M → M`. -/
+/-- Pulling back a family of smooth almost complex structures on {lean}`N`, depending smoothly on a
+parameter in a manifold {lean}`Q`, along a diffeomorphism $`h : M \to N` gives a family of almost
+complex structures on {lean}`M` depending smoothly on the parameter: $`(q, x) \mapsto (h^* J_q)_x`
+is a smooth section of the tangent endomorphism bundle along the projection $`Q \times M \to M`. -/
 theorem contMDiff_pullback_family {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [NormedSpace ℝ EQ]
     [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q] [ChartedSpace HQ Q]
     {J : Q → SmoothAlmostComplexStructure I' N}
@@ -370,10 +382,10 @@ theorem contMDiff_pullback_family {EQ HQ Q : Type*} [NormedAddCommGroup EQ] [Nor
       (J := fun q => (J q).toContMDiff ⊤) (by
         simpa only [toContMDiff_toEndomorphism_apply] using hJ)
 
-/-- Pulling back a smooth family of smooth almost complex structures `J q` on `N` along a family
-of diffeomorphisms `h q : M → N` such that `h q x` and `(h q)⁻¹ y` are jointly smooth gives a
-smooth family of almost complex structures on `M`: `(q, x) ↦ ((h q)^* J_q)_x` is a smooth section
-of the tangent endomorphism bundle along the projection `Q × M → M`. -/
+/-- Pulling back a smooth family of smooth almost complex structures $`J q` on {lean}`N` along a
+family of diffeomorphisms $`h q : M \to N` such that $`h q x` and $`(h q)^{-1} y` are jointly smooth
+gives a smooth family of almost complex structures on {lean}`M`: $`(q, x) \mapsto ((h q)^* J_q)_x`
+is a smooth section of the tangent endomorphism bundle along the projection $`Q \times M \to M`. -/
 theorem contMDiff_pullback_family_of_contMDiff {EQ HQ Q : Type*} [NormedAddCommGroup EQ]
     [NormedSpace ℝ EQ] [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} [TopologicalSpace Q]
     [ChartedSpace HQ Q] [IsManifold IQ ∞ Q] {h : Q → M ≃ₘ⟮I, I'⟯ N}
@@ -402,8 +414,8 @@ theorem toContMDiff_pullback (n : ℕ∞) :
   rw [toContMDiff_apply, pullback_apply, ContMDiffAlmostComplexStructure.pullback_apply,
     toContMDiff_apply]
 
-/-- The pullback `h^* J` is the only almost complex structure on `M` for which every
-differential of `h` is complex linear into `J`. -/
+/-- The pullback $`h^* J` is the only almost complex structure on {lean}`M` for which every
+differential of {lean}`h` is complex linear into {lean}`J`. -/
 theorem eq_pullback_iff {K : SmoothAlmostComplexStructure I M} :
     K = pullback h J ↔
       ∀ (x : M) (v : TangentSpace I x),
@@ -423,7 +435,7 @@ theorem pullback_refl (K : SmoothAlmostComplexStructure I M) :
     congrArg ContMDiffAlmostComplexStructure.toSmooth
       (ContMDiffAlmostComplexStructure.pullback_refl (K.toContMDiff ⊤) (by simp))
 
-/-- Pulling back is contravariantly functorial: `(g ∘ h)^* J = h^* (g^* J)`. -/
+/-- Pulling back is contravariantly functorial: $`(g \circ h)^* J = h^* (g^* J)`. -/
 theorem pullback_trans (g : N ≃ₘ⟮I', I''⟯ P) (J : SmoothAlmostComplexStructure I'' P) :
     pullback (h.trans g) J = pullback h (pullback g J) := by
   apply (ContMDiffAlmostComplexStructure.smoothEquiv (I := I) (M := M)).symm.injective
@@ -433,45 +445,46 @@ theorem pullback_trans (g : N ≃ₘ⟮I', I''⟯ P) (J : SmoothAlmostComplexStr
       (J.toContMDiff ⊤)
 
 /-- Pulling back along a product of self-diffeomorphisms pulls back along each factor in turn:
-`(f * g)^* K = g^* (f^* K)`. -/
+$`(f * g)^* K = g^* (f^* K)`. -/
 theorem pullback_mul (f g : M ≃ₘ⟮I, I⟯ M) (K : SmoothAlmostComplexStructure I M) :
     pullback (f * g) K = pullback g (pullback f K) := by
   rw [Diffeomorph.mul_def, pullback_trans]
 
-/-- Pulling back along the identity element `1` of the diffeomorphism group does nothing. -/
+/-- Pulling back along the identity element $`1` of the diffeomorphism group does nothing. -/
 @[simp]
 theorem pullback_one (K : SmoothAlmostComplexStructure I M) : pullback 1 K = K := by
   rw [Diffeomorph.one_def, pullback_refl]
 
-/-- Pulling back along `h` and then along its inverse does nothing. -/
+/-- Pulling back along {lean}`h` and then along its inverse does nothing. -/
 @[simp]
 theorem pullback_symm_pullback (K : SmoothAlmostComplexStructure I' N) :
     pullback h.symm (pullback h K) = K := by
   rw [← pullback_trans, Diffeomorph.symm_trans_self, pullback_refl]
 
-/-- Pulling back along the inverse of `h` and then along `h` does nothing. -/
+/-- Pulling back along the inverse of {lean}`h` and then along {lean}`h` does nothing. -/
 @[simp]
 theorem pullback_pullback_symm (K : SmoothAlmostComplexStructure I M) :
     pullback h (pullback h.symm K) = K := by
   rw [← pullback_trans, Diffeomorph.self_trans_symm, pullback_refl]
 
 variable {h J} in
-/-- If `h` pulls `J` back to `K`, then its inverse pulls `K` back to `J`. -/
+/-- If {lean}`h` pulls {lean}`J` back to {lean}`K`, then its inverse pulls {lean}`K` back to
+{lean}`J`. -/
 theorem pullback_symm_eq_of_pullback_eq {K : SmoothAlmostComplexStructure I M}
     (hJK : pullback h J = K) : pullback h.symm K = J := by
   rw [← hJK, pullback_symm_pullback]
 
-/-- The pullback `h^* J` is the only almost complex structure on `M` for which the diffeomorphism
-`h` is pseudoholomorphic into `J`. -/
+/-- The pullback $`h^* J` is the only almost complex structure on {lean}`M` for which the
+diffeomorphism {lean}`h` is pseudoholomorphic into {lean}`J`. -/
 theorem eq_pullback_iff_isPseudoholomorphic {K : SmoothAlmostComplexStructure I M} :
     K = pullback h J ↔ IsPseudoholomorphic K J h := by
   rw [eq_pullback_iff, isPseudoholomorphic_iff]
   exact forall_congr' fun x ↦ (isPseudoholomorphicAt_iff_mfderiv.trans
     (and_iff_right ((h.mdifferentiable (by simp)) x))).symm
 
-/-- **Composing with a diffeomorphism.** A map `u` into `M` composed with a diffeomorphism
-`h : M → N` is pseudoholomorphic into `J` exactly when `u` is pseudoholomorphic into the pullback
-`h^* J`. -/
+/-- *Composing with a diffeomorphism.* A map {lean}`u` into {lean}`M` composed with a diffeomorphism
+$`h : M \to N` is pseudoholomorphic into {lean}`J` exactly when {lean}`u` is pseudoholomorphic into
+the pullback $`h^* J`. -/
 theorem isPseudoholomorphic_comp_iff {EC HC C : Type*} [NormedAddCommGroup EC]
     [NormedSpace ℝ EC] [TopologicalSpace HC] {IC : ModelWithCorners ℝ EC HC} [TopologicalSpace C]
     [ChartedSpace HC C] [IsManifold IC ∞ C] {j : SmoothAlmostComplexStructure IC C} {u : C → M} :
@@ -483,9 +496,9 @@ theorem isPseudoholomorphic_comp_iff {EC HC C : Type*} [NormedAddCommGroup EC]
   have hu' : ⇑h.symm ∘ (⇑h ∘ u) = u := funext fun x ↦ h.symm_apply_apply (u x)
   simpa only [hu'] using hinv.comp hu
 
-/-- If `h` conjugates the self-diffeomorphism `φ` of `M` to the self-diffeomorphism `ψ` of `N`,
-then pulling back along `h` intertwines pulling back along the powers `φ ^ k` and `ψ ^ k`:
-`(φ ^ k)^* (h^* K) = h^* ((ψ ^ k)^* K)`. -/
+/-- If {lean}`h` conjugates the self-diffeomorphism {lean}`φ` of {lean}`M` to the
+self-diffeomorphism {lean}`ψ` of {lean}`N`, then pulling back along {lean}`h` intertwines pulling
+back along the powers $`\varphi^k` and $`\psi^k`: $`(\varphi^k)^* (h^* K) = h^* ((\psi^k)^* K)`. -/
 theorem pullback_zpow_pullback_of_semiconj {φ : M ≃ₘ⟮I, I⟯ M} {ψ : N ≃ₘ⟮I', I'⟯ N}
     (hφψ : Function.Semiconj h φ ψ) (k : ℤ) (K : SmoothAlmostComplexStructure I' N) :
     pullback (φ ^ k) (pullback h K) = pullback h (pullback (ψ ^ k) K) := by
@@ -512,25 +525,27 @@ namespace SmoothTwoForm
 
 variable {σ : SmoothTwoForm I' N} {J : SmoothAlmostComplexStructure I' N}
 
-/-- If `σ` tames `J`, then `h^* σ` tames `h^* J`. -/
+/-- If {lean}`σ` tames {lean}`J`, then $`h^* \sigma` tames $`h^* J`. -/
 theorem Tames.pullback (hJ : σ.Tames J) (h : M ≃ₘ⟮I, I'⟯ N) :
     SmoothTwoForm.Tames (SmoothForm.mpullback h h.contMDiff σ) (J.pullback h) :=
   hJ.mpullback h.contMDiff (SmoothAlmostComplexStructure.isPseudoholomorphic_pullback h J)
     fun _ ↦ (h.isInvertible_mfderiv (by simp)).injective
 
-/-- If `σ` is invariant under `J`, then `h^* σ` is invariant under `h^* J`. -/
+/-- If {lean}`σ` is invariant under {lean}`J`, then $`h^* \sigma` is invariant under $`h^* J`. -/
 theorem Invariant.pullback (hJ : σ.Invariant J) (h : M ≃ₘ⟮I, I'⟯ N) :
     SmoothTwoForm.Invariant (SmoothForm.mpullback h h.contMDiff σ) (J.pullback h) :=
   hJ.mpullback h.contMDiff (SmoothAlmostComplexStructure.isPseudoholomorphic_pullback h J)
 
-/-- If `σ` is compatible with `J`, then `h^* σ` is compatible with `h^* J`. -/
+/-- If {lean}`σ` is compatible with {lean}`J`, then $`h^* \sigma` is compatible with $`h^* J`. -/
 theorem Compatible.pullback (hJ : σ.Compatible J) (h : M ≃ₘ⟮I, I'⟯ N) :
     SmoothTwoForm.Compatible (SmoothForm.mpullback h h.contMDiff σ) (J.pullback h) :=
   ⟨hJ.invariant.pullback h, hJ.tames.pullback h⟩
 
-/-- **Symplectomorphisms act on tame structures.** A self-diffeomorphism `φ` of `M` preserving
-`Ω` pushes the almost complex structures tamed by `Ω` forward to structures tamed by `Ω`, and
-back: `Ω` tames `φ_* K = (φ⁻¹)^* K` exactly when it tames `K`. -/
+/-- *Symplectomorphisms act on tame structures.* A self-diffeomorphism {lean}`φ` of {lean}`M`
+preserving {lean}`Ω` pushes the almost complex structures tamed by {lean}`Ω` forward to structures
+tamed by {lean}`Ω`, and back: {lean}`Ω` tames $`\varphi_* K = (\varphi^{-1})^* K` exactly when it
+tames {lean}`K`.
+-/
 theorem tames_pullback_symm_iff {Ω : SmoothTwoForm I M} {φ : M ≃ₘ⟮I, I⟯ M}
     (hφ : φ ∈ SmoothForm.diffeomorphStabilizer Ω) {K : SmoothAlmostComplexStructure I M} :
     Ω.Tames (K.pullback φ.symm) ↔ Ω.Tames K := by

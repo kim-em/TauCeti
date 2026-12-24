@@ -9,78 +9,88 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family
 public import TauCeti.Geometry.Symplectic.Hamiltonian.SymplecticVectorField
 public import TauCeti.Geometry.Symplectic.Manifold.Family
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moser's stability theorem
 
-A smooth family of two-forms on a manifold `M` is a smooth two-form `σ` on `ℝ × M`, whose slice
-at time `t` is the form `σ_t = ι_t^* σ` on `M`, pulled back along the inclusion `ι_t : x ↦ (t, x)`.
-Its velocity is the slice `ι_t^* L_{∂_t} σ` of the Lie derivative along the time coordinate field
-(`TauCeti.hasDerivAt_mpullback_prodMk`). Let every `σ_t` be symplectic, and let the family be
-*exact* in time: there is a smooth family of one-forms `α_t` with `ι_t^* L_{∂_t} σ = dα_t`.
+A smooth family of two-forms on a manifold $`M` is a smooth two-form $`\sigma` on
+$`\mathbb{R} \times M`, whose slice at time $`t` is the form $`\sigma_t = \iota_t^* \sigma` on $`M`,
+pulled back along the inclusion $`\iota_t : x \mapsto (t, x)`. Its velocity is the slice
+$`\iota_t^* L_{\partial_t} \sigma` of the Lie derivative along the time coordinate field
+({name}`TauCeti.hasDerivAt_mpullback_prodMk`). Let every $`\sigma_t` be symplectic, and let the
+family be _exact_ in time: there is a smooth family of one-forms $`\alpha_t` with
+$`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`.
 
-**Moser's trick** solves `ι_{X_t} σ_t = -α_t` for a time-dependent vector field, the
-**Moser vector field** `X_t = (σ_t♭)⁻¹ (-α_t)` (`TauCeti.SmoothTwoForm.moserVectorField`), by
-inverting the flat maps of the slices (`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`).
-Where `σ_t` is nondegenerate it is the unique solution
-(`TauCeti.SmoothTwoForm.eq_moserVectorField_iff`). Two facts make it work.
+*Moser's trick* solves $`\iota_{X_t} \sigma_t = -\alpha_t` for a time-dependent vector field, the
+*Moser vector field* $`X_t = (\sigma_t^\flat)^{-1} (-\alpha_t)`
+({forward}`TauCeti.SmoothTwoForm.moserVectorField`), by inverting the flat maps of the slices
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`). Where $`\sigma_t` is nondegenerate it
+is the unique solution ({forward}`TauCeti.SmoothTwoForm.eq_moserVectorField_iff`). Two facts make it
+work.
 
-* The vector field `X_t` depends smoothly on `(t, x)`, because the flat maps of the slices and
-  their inverses do (`TauCeti.SmoothTwoForm.contMDiff_interiorEquiv_symm_mpullback_prodMk`).
-* For a single symplectic form `τ` on `M`, Cartan's formula gives `L_X τ = d(ι_X τ)`; so the
-  field `X = (τ♭)⁻¹ β` has `L_X τ = dβ`
-  (`TauCeti.SmoothTwoForm.IsSymplectic.mlieDerivForm_interiorEquiv_symm`). Hence the rate
-  `ι_t^* L_{∂_t} σ + L_{X_t} σ_t = dα_t - dα_t` vanishes.
+* The vector field $`X_t` depends smoothly on $`(t, x)`, because the flat maps of the slices and
+  their inverses do ({name}`TauCeti.SmoothTwoForm.contMDiff_interiorEquiv_symm_mpullback_prodMk`).
+* For a single symplectic form $`\tau` on $`M`, Cartan's formula gives
+  $`L_X \tau = d(\iota_X \tau)`; so the field $`X = (\tau^\flat)^{-1} \beta` has
+  $`L_X \tau = d\beta`
+  ({name}`TauCeti.SmoothTwoForm.IsSymplectic.mlieDerivForm_interiorEquiv_symm`). Hence the rate
+  $`\iota_t^* L_{\partial_t} \sigma + L_{X_t} \sigma_t = d\alpha_t - d\alpha_t` vanishes.
 
 By Moser's principle for families of forms
-(`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_eq`), the time-dependent flow `φ_{s,t}`
-of any vector field with `ι_{X_t} σ_t = -α_t` then satisfies `φ_{s,t}^* σ_t = σ_s`, as soon as
-its suspension is complete (`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_eq`). Without
-completeness, the flow of the Moser vector field still pulls `σ_t` back to `σ_s` at every point
-where it is defined, and the field vanishes exactly where `α_t` does
-(`TauCeti.SmoothTwoForm.exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq`).
+({name}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_eq`), the time-dependent flow
+$`\varphi_{s,t}` of any vector field with $`\iota_{X_t} \sigma_t = -\alpha_t` then satisfies
+$`\varphi_{s,t}^* \sigma_t = \sigma_s`, as soon as its suspension is complete
+({forward}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_eq`). Without completeness, the flow
+of the Moser vector field still pulls $`\sigma_t` back to $`\sigma_s` at every point where it is
+defined, and the field vanishes exactly where $`\alpha_t` does
+({forward}`TauCeti.SmoothTwoForm.exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq`).
 
-The suspension is complete when every `α_t` vanishes outside one fixed compact set, since `X_t`
-vanishes where `α_t` does. This gives **Moser's stability theorem** with support control
-(`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_isCompact`): there is an isotopy `ψ_t`,
-jointly smooth in `(t, x)`, with `ψ_0 = id` and `ψ_t^* σ_t = σ_0`, which fixes every point at
-which `α_t` vanishes for all `t`, and in particular every point outside the compact set. On a
-compact manifold no support condition is needed, and the flow of the Moser vector field is the
-Moser isotopy of `TauCeti.Geometry.Symplectic.Manifold.Moser.Isotopy`.
+The suspension is complete when every $`\alpha_t` vanishes outside one fixed compact set, since
+$`X_t` vanishes where $`\alpha_t` does. This gives *Moser's stability theorem* with support control
+({forward}`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_isCompact`): there is an isotopy
+$`\psi_t`, jointly smooth in $`(t, x)`, with $`\psi_0 = id` and $`\psi_t^* \sigma_t = \sigma_0`,
+which fixes every point at which $`\alpha_t` vanishes for all $`t`, and in particular every point
+outside the compact set. On a compact manifold no support condition is needed, and the flow of the
+Moser vector field is the Moser isotopy of
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.Moser.Isotopy`.
 
-The families are parametrized by the whole real line, and the primitives `α_t` are part of the
+The families are parametrized by the whole real line, and the primitives $`\alpha_t` are part of the
 data. Equality of the de Rham classes of the slices alone does not provide them: it is the
 exactness of the velocity which the theorem uses.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.moserVectorField`: the Moser vector field `(σ_t♭)⁻¹ (-α_t)`.
+* {forward}`TauCeti.SmoothTwoForm.moserVectorField`: the Moser vector field
+  $`(\sigma_t^\flat)^{-1} (-\alpha_t)`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.eq_moserVectorField_iff`: the Moser vector field is the unique solution
-  of Moser's equation.
-* `TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_eq`: a complete Moser flow pulls `σ_t`
-  back to `σ_s`.
-* `TauCeti.SmoothTwoForm.exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq`: the flow of
-  the Moser vector field pulls `σ_t` back to `σ_s` wherever it is defined.
-* `TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_isCompact`: Moser's stability theorem for
-  primitives supported in a fixed compact set.
+* {forward}`TauCeti.SmoothTwoForm.eq_moserVectorField_iff`: the Moser vector field is the unique
+  solution of Moser's equation.
+* {forward}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_eq`: a complete Moser flow pulls
+  $`\sigma_t` back to $`\sigma_s`.
+* {forward}`TauCeti.SmoothTwoForm.exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq`: the flow
+  of the Moser vector field pulls $`\sigma_t` back to $`\sigma_s` wherever it is defined.
+* {forward}`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_isCompact`: Moser's stability
+  theorem for primitives supported in a fixed compact set.
 
 ## References
 
-* J. Moser, *On the volume elements on a manifold*, Transactions of the American Mathematical
+* J. Moser, _On the volume elements on a manifold_, Transactions of the American Mathematical
   Society 120 (1965), 286–294.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser isotopy and Moser stability).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 7 (Moser's theorems and Moser's trick).
 
 ## Acknowledgements
 
 The isotopy assembly here (completeness of the suspension, the flow diffeomorphisms
-`TauCeti.timeDependentFlowDiffeomorph`, and Moser's principle for families of forms) follows the
-same skeleton as the Gray stability proof for contact forms in Tau Ceti pull request
+{name}`TauCeti.timeDependentFlowDiffeomorph`, and Moser's principle for families of forms) follows
+the same skeleton as the Gray stability proof for contact forms in Tau Ceti pull request
 https://github.com/TauCetiProject/TauCeti/pull/35119.
 -/
 
@@ -105,12 +115,13 @@ section Field
 variable (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 2)
   (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
 
-/-- The **Moser vector field** of a family of two-forms `σ_t = ι_t^* σ` and a family of one-forms
-`α_t = ι_t^* α`, both represented by forms on `ℝ × M`: at time `t` it is `(σ_t♭)⁻¹ (-α_t)`. Where
-`σ_t` is nondegenerate it is the unique solution of Moser's equation `ι_{X_t} σ_t = -α_t`
-(`TauCeti.SmoothTwoForm.eq_moserVectorField_iff`). The inverse is
-`ContinuousLinearMap.inverse`, so the field is zero wherever the flat map of `σ_t` is not
-invertible. -/
+/-- The *Moser vector field* of a family of two-forms $`\sigma_t = \iota_t^* \sigma` and a family of
+one-forms $`\alpha_t = \iota_t^* \alpha`, both represented by forms on $`\mathbb{R} \times M`: at
+time {lean}`t` it is $`(\sigma_t^\flat)^{-1} (-\alpha_t)`. Where $`\sigma_t` is nondegenerate it is
+the unique solution of Moser's equation $`\iota_{X_t} \sigma_t = -\alpha_t`
+({forward}`TauCeti.SmoothTwoForm.eq_moserVectorField_iff`). The inverse is
+{name}`ContinuousLinearMap.inverse`, so the field is zero wherever the flat map of $`\sigma_t` is
+not invertible. -/
 def moserVectorField (t : ℝ) (x : M) : TangentSpace I x :=
   (flat (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ) x).inverse
     (-SmoothForm.degreeOneEquiv
@@ -132,8 +143,9 @@ theorem moserVectorField_zero : moserVectorField σ 0 = 0 := by
 
 variable [FiniteDimensional ℝ E] {σ α} {t : ℝ}
 
-/-- Where the slice `σ_t` is nondegenerate, the Moser vector field at time `t` is the vector field
-`(σ_t♭)⁻¹ (-α_t)` of `TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`. -/
+/-- Where the slice $`\sigma_t` is nondegenerate, the Moser vector field at time {lean}`t` is the
+vector field $`(\sigma_t^\flat)^{-1} (-\alpha_t)` of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`. -/
 theorem moserVectorField_eq_interiorEquiv_symm
     (hσ : IsNondegenerate
       (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ))
@@ -142,8 +154,8 @@ theorem moserVectorField_eq_interiorEquiv_symm
       (-SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) α) x := by
   simp [moserVectorField_def]
 
-/-- **Moser's equation.** Where the slice `σ_t` is nondegenerate, the Moser vector field solves
-`ι_{X_t} σ_t = -α_t`. -/
+/-- *Moser's equation.* Where the slice $`\sigma_t` is nondegenerate, the Moser vector field solves
+$`\iota_{X_t} \sigma_t = -\alpha_t`. -/
 theorem interior_moserVectorField
     (hσ : IsNondegenerate
       (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ)) :
@@ -153,8 +165,9 @@ theorem interior_moserVectorField
   rw [funext (moserVectorField_eq_interiorEquiv_symm (α := α) hσ),
     IsNondegenerate.interior_interiorEquiv_symm, Submodule.coe_neg]
 
-/-- **Uniqueness of the solution of Moser's equation.** Where the slice `σ_t` is nondegenerate, a
-vector field `Y` solves `ι_Y σ_t = -α_t` exactly when it is the Moser vector field at time `t`. -/
+/-- *Uniqueness of the solution of Moser's equation.* Where the slice $`\sigma_t` is nondegenerate,
+a vector field {lean}`Y` solves $`\iota_Y \sigma_t = -\alpha_t` exactly when it is the Moser vector
+field at time {lean}`t`. -/
 theorem eq_moserVectorField_iff
     (hσ : IsNondegenerate
       (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ))
@@ -166,8 +179,8 @@ theorem eq_moserVectorField_iff
   ⟨fun h ↦ hσ.interior_injective (h.trans (interior_moserVectorField hσ).symm),
     fun h ↦ h ▸ interior_moserVectorField hσ⟩
 
-/-- Where the slice `σ_t` is nondegenerate, the Moser vector field at time `t` vanishes exactly
-where `α_t` does. -/
+/-- Where the slice $`\sigma_t` is nondegenerate, the Moser vector field at time {lean}`t` vanishes
+exactly where $`\alpha_t` does. -/
 theorem moserVectorField_eq_zero_iff
     (hσ : IsNondegenerate
       (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ))
@@ -177,7 +190,8 @@ theorem moserVectorField_eq_zero_iff
   rw [moserVectorField_eq_interiorEquiv_symm hσ, hσ.interiorEquiv_symm_apply_eq_zero_iff,
     Submodule.coe_neg, Pi.neg_apply, neg_eq_zero]
 
-/-- If every slice `σ_t` is nondegenerate, the Moser vector field depends smoothly on `(t, x)`. -/
+/-- If every slice $`\sigma_t` is nondegenerate, the Moser vector field depends smoothly on
+$`(t, x)`. -/
 theorem contMDiff_moserVectorField (hσ : ∀ t,
       IsNondegenerate
       (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ)) :
@@ -192,13 +206,14 @@ end Field
 
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
 
-/-- **Moser's lemma along the domain of the flow.** Let `σ` be a smooth two-form on `ℝ × M` whose
-slices `σ_t = ι_t^* σ` are symplectic, and let `α` be a smooth one-form on `ℝ × M` whose slices are
-primitives of the velocity, `ι_t^* L_{∂_t} σ = dα_t`. Then the Moser field, the solution `X` of
-Moser's equation `ι_{X_t} σ_t = -α_t`, is a smooth time-dependent vector field which vanishes
-exactly where `α_t` does, and its time-dependent flow `φ_{s,t}` pulls `σ_t` back to `σ_s` at every
-point `x` where `φ_{s,t} x` is defined: `(φ_{s,t}^* σ_t)ₓ = (σ_s)ₓ`. No completeness of the flow
-is assumed. -/
+/-- *Moser's lemma along the domain of the flow.* Let {lean}`σ` be a smooth two-form on
+$`\mathbb{R} \times M` whose slices $`\sigma_t = \iota_t^* \sigma` are symplectic, and let {lean}`α`
+be a smooth one-form on $`\mathbb{R} \times M` whose slices are primitives of the velocity,
+$`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`. Then the Moser field, the solution $`X` of Moser's
+equation $`\iota_{X_t} \sigma_t = -\alpha_t`, is a smooth time-dependent vector field which vanishes
+exactly where $`\alpha_t` does, and its time-dependent flow $`\varphi_{s,t}` pulls $`\sigma_t` back
+to $`\sigma_s` at every point $`x` where $`\varphi_{s,t} x` is defined:
+$`(\varphi_{s,t}^* \sigma_t)_x = (\sigma_s)_x`. No completeness of the flow is assumed. -/
 theorem exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq
     (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 2) (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (hσ : ∀ t, IsSymplectic
@@ -236,11 +251,13 @@ theorem exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq
   exact mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_mem (hX.of_le (by simp))
     (σ.contMDiff.of_le (by simp)) hL hx
 
-/-- **Moser's isotopy lemma.** Let `σ` be a smooth two-form on `ℝ × M` whose slices
-`σ_t = ι_t^* σ` are symplectic, and let `α` be a smooth one-form on `ℝ × M` whose slices are
-primitives of the velocity, `ι_t^* L_{∂_t} σ = dα_t`. If a time-dependent vector field `X` solves
-Moser's equation `ι_{X_t} σ_t = -α_t` and its suspension is complete, then its time-dependent flow
-`φ_{s,t}` pulls `σ_t` back to `σ_s`, for all times `s` and `t`. -/
+/-- *Moser's isotopy lemma.* Let {lean}`σ` be a smooth two-form on $`\mathbb{R} \times M` whose
+slices $`\sigma_t = \iota_t^* \sigma` are symplectic, and let {lean}`α` be a smooth one-form on
+$`\mathbb{R} \times M` whose slices are primitives of the velocity,
+$`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`. If a time-dependent vector field {lean}`X` solves
+Moser's equation $`\iota_{X_t} \sigma_t = -\alpha_t` and its suspension is complete, then its
+time-dependent flow $`\varphi_{s,t}` pulls $`\sigma_t` back to $`\sigma_s`, for all times {lean}`s`
+and {lean}`t`. -/
 theorem mpullback_timeDependentFlowOf_eq (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 2)
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (hσ : ∀ t, IsSymplectic
@@ -265,12 +282,13 @@ theorem mpullback_timeDependentFlowOf_eq (σ : SmoothForm (𝓘(ℝ, ℝ).prod I
   funext x
   exact hflow s t x ((timeDependentFlowDomain_eq_univ hc).symm ▸ mem_univ _)
 
-/-- **Moser's stability theorem**, with support control. Let `σ` be a smooth two-form on `ℝ × M`
-whose slices `σ_t = ι_t^* σ` are symplectic, and let `α` be a smooth one-form on `ℝ × M` whose
-slices are primitives of the velocity, `ι_t^* L_{∂_t} σ = dα_t`, and all vanish outside a fixed
-compact set `K`. Then there is an isotopy `ψ_t` of `M`, jointly smooth in `(t, x)`, with
-`ψ_0 = id` and `ψ_t^* σ_t = σ_0` for every `t`, which fixes every point at which `α_t` vanishes
-for all `t`. In particular it fixes every point outside `K`. -/
+/-- *Moser's stability theorem*, with support control. Let {lean}`σ` be a smooth two-form on
+$`\mathbb{R} \times M` whose slices $`\sigma_t = \iota_t^* \sigma` are symplectic, and let {lean}`α`
+be a smooth one-form on $`\mathbb{R} \times M` whose slices are primitives of the velocity,
+$`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`, and all vanish outside a fixed compact set
+{lean}`K`. Then there is an isotopy $`\psi_t` of {lean}`M`, jointly smooth in $`(t, x)`, with
+$`\psi_0 = id` and $`\psi_t^* \sigma_t = \sigma_0` for every $`t`, which fixes every point at which
+$`\alpha_t` vanishes for all $`t`. In particular it fixes every point outside {lean}`K`. -/
 theorem exists_isotopy_mpullback_eq_of_isCompact (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 2)
     (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)
     (hσ : ∀ t, IsSymplectic

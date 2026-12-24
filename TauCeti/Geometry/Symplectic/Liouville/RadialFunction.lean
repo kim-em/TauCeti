@@ -12,92 +12,106 @@ import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonians that are functions of a radial function of a Liouville field
 
-Let `ω` be a symplectic form with primitive `α` and Liouville field `Z` (`ι_Z ω = α`), with the
-convention `ι_{X_H} ω = dH`. A **radial function** of `Z` on an open set `U` is a function `ρ`,
-differentiable on `U`, with `dρ(Z) = ρ` there, so that it is multiplied by `eˢ` along the time-`s`
-flow of `Z`. Examples are the radial coordinate of the cylindrical end of a Liouville completion
-(`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleRadialCoordinate_apply`) and the radial
-coordinate of the boundary collar of a Liouville domain inside the ambient manifold, on both sides
-of the boundary (`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`); Hamiltonians that are
-functions of the latter define the Viterbo transfer map of a Liouville subdomain. This file
-computes the Hamiltonian dynamics of a Hamiltonian `F = φ ∘ ρ` on `U`:
+Let $`\omega` be a symplectic form with primitive $`\alpha` and Liouville field $`Z`
+($`\iota_Z \omega = \alpha`), with the convention $`\iota_{X_H} \omega = dH`. A *radial function* of
+$`Z` on an open set $`U` is a function $`\rho`, differentiable on $`U`, with $`d\rho(Z) = \rho`
+there, so that it is multiplied by $`e^s` along the time-$`s` flow of $`Z`. Examples are the radial
+coordinate of the cylindrical end of a Liouville completion
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.CylindricalEnd")}`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleRadialCoordinate_apply`)
+and the radial coordinate of the boundary collar of a Liouville domain inside the ambient manifold,
+on both sides of the boundary
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Collar.Radial")}`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`);
+Hamiltonians that are functions of the latter define the Viterbo transfer map of a Liouville
+subdomain. This file computes the Hamiltonian dynamics of a Hamiltonian $`F = \varphi \circ \rho` on
+$`U`:
 
-* `α(X_F) = ω(Z, X_F) = -dF(Z) = -ρ φ'(ρ)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_of_eventuallyEq_comp`);
-* an integral curve of `X_F` that meets `U` on a level `{ρ = c}` stays on it, as soon as the part
-  of that level inside `U` is closed in `M`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`): `ρ` is constant
-  along the orbit while it stays in `U`, and the orbit cannot leave `U` without leaving the closed
-  level;
-* such an orbit has action `-∫_γ α - ∫₀¹ F(γ(t)) dt = c φ'(c) - φ(c)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`),
+* $`\alpha(X_F) = \omega(Z, X_F) = -dF(Z) = -\rho \varphi'(\rho)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_of_eventuallyEq_comp`);
+* an integral curve of $`X_F` that meets $`U` on a level $`\{\rho = c\}` stays on it, as soon as the
+  part of that level inside $`U` is closed in $`M`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`): $`\rho`
+  is constant along the orbit while it stays in $`U`, and the orbit cannot leave $`U` without
+  leaving the closed level;
+* such an orbit has action
+  $`-\int_\gamma \alpha - \int_0^1 F(\gamma(t))\, dt = c \varphi'(c) - \varphi(c)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`),
   also as a capped orbit
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_of_isMIntegralCurve`);
-* `c φ'(c) - φ(c)` is minus the value at `0` of the tangent line of `φ` at `c`, so it is at least
-  `a φ'(c) - φ(a)` where `φ` is convex on `[a, c]`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.mul_deriv_sub_le_neg_pathIntegral_sub_integral`) and at
-  most `b φ'(c) - φ(b)` where `φ` is concave on `[c, b]`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_mul_deriv_sub`). These
-  two bounds separate into action windows the orbits of a Hamiltonian that rises steeply across a
-  collar and then levels off, on the convex lower bend and the concave upper bend of `φ`.
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_of_isMIntegralCurve`);
+* $`c \varphi'(c) - \varphi(c)` is minus the value at $`0` of the tangent line of $`\varphi` at
+  $`c`, so it is at least $`a \varphi'(c) - \varphi(a)` where $`\varphi` is convex on $`[a, c]`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mul_deriv_sub_le_neg_pathIntegral_sub_integral`)
+  and at most $`b \varphi'(c) - \varphi(b)` where $`\varphi` is concave on $`[c, b]`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_mul_deriv_sub`).
+  These two bounds separate into action windows the orbits of a Hamiltonian that rises steeply
+  across a collar and then levels off, on the convex lower bend and the concave upper bend of
+  $`\varphi`.
 
-These are assembled into the action windows of such a **step profile**. On a level `c` with
-`φ'(c) ≠ 0` the `1`-periodic orbits of `X_F` are the `φ'(c)`-periodic orbits of `X_ρ` run at speed
-`φ'(c)` (`TauCeti.SmoothTwoForm.exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp`), and on a
-level with `φ'(c) = 0` every orbit is constant
-(`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_isMIntegralCurve_of_deriv_eq_zero`). So on the
-lower bend `[a, c₀]`, where `φ` is convex and nondecreasing, an orbit is constant with action
-`-φ(a)` or sits on a level where `φ'(c) > 0` is such a period and has action at least
-`a φ'(c) - φ(a)`; on the upper bend `[c₀, b]`, where `φ` is concave and nondecreasing, it is
-constant with action `-φ(b)` or has action at most `b φ'(c) - φ(b)`. Given a threshold `l` that
-these bounds clear at the periods, the orbits on the lower bend have action `-φ(a)` or greater than
-`l`, and those on the upper bend action `-φ(b)` or less than `l`. This is the separation of the
-generators of a step Hamiltonian, nearly constant inside a Liouville subdomain, steep across the
-collar of its boundary and nearly constant outside, on which the Viterbo transfer map rests.
+These are assembled into the action windows of such a *step profile*. On a level $`c` with
+$`\varphi'(c) \ne 0` the $`1`-periodic orbits of $`X_F` are the $`\varphi'(c)`-periodic orbits of
+$`X_{\rho}` run at speed $`\varphi'(c)`
+({forward}`TauCeti.SmoothTwoForm.exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp`), and on a
+level with $`\varphi'(c) = 0` every orbit is constant
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_isMIntegralCurve_of_deriv_eq_zero`). So
+on the lower bend $`[a, c_0]`, where $`\varphi` is convex and nondecreasing, an orbit is constant
+with action $`-\varphi(a)` or sits on a level where $`\varphi'(c) > 0` is such a period and has
+action at least $`a \varphi'(c) - \varphi(a)`; on the upper bend $`[c_0, b]`, where $`\varphi` is
+concave and nondecreasing, it is constant with action $`-\varphi(b)` or has action at most
+$`b \varphi'(c) - \varphi(b)`. Given a threshold $`l` that these bounds clear at the periods, the
+orbits on the lower bend have action $`-\varphi(a)` or greater than $`l`, and those on the upper
+bend action $`-\varphi(b)` or less than $`l`. This is the separation of the generators of a step
+Hamiltonian, nearly constant inside a Liouville subdomain, steep across the collar of its boundary
+and nearly constant outside, on which the Viterbo transfer map rests.
 
 The versions of these results for the radial coordinate of the cylindrical end of a completion are
-in `TauCeti.Geometry.Symplectic.Liouville.RadialHamiltonian` and
-`TauCeti.Geometry.Symplectic.Liouville.OrbitAction`.
+in {module -checked}`TauCeti.Geometry.Symplectic.Liouville.RadialHamiltonian` and
+{module -checked}`TauCeti.Geometry.Symplectic.Liouville.OrbitAction`.
 
 ## Main results
 
-In the namespace `TauCeti.SmoothTwoForm.IsNondegenerate`, for a radial function `ρ` on `U`:
+In the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`, for a radial function $`\rho` on
+$`U`:
 
-* `apply_hamiltonianVectorField_of_eventuallyEq_comp`: `α(X_F) = -ρ φ'(ρ)` where `F = φ ∘ ρ`.
-* `mem_and_apply_eq_of_isMIntegralCurve`: the orbits of `X_F` stay on the levels of `ρ` in `U`.
-* `neg_pathIntegral_sub_integral_of_isMIntegralCurve`,
-  `contractibleLoopAction_of_isMIntegralCurve`: the action of an orbit on the level `c` is
-  `c φ'(c) - φ(c)`.
-* `mul_deriv_sub_le_neg_pathIntegral_sub_integral`,
-  `neg_pathIntegral_sub_integral_le_mul_deriv_sub`: bounds on the action from convexity and from
-  concavity of `φ`.
-* `apply_eq_of_isMIntegralCurve_of_deriv_eq_zero`: the orbits on a critical level of `φ` are
-  constant.
-* `neg_pathIntegral_sub_integral_eq_or_mul_deriv_sub_le_of_convexOn`,
-  `neg_pathIntegral_sub_integral_eq_or_le_mul_deriv_sub_of_concaveOn`: the orbits on a convex and on
-  a concave nondecreasing part of `φ`.
-* `neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn`,
-  `neg_pathIntegral_sub_integral_eq_or_lt_of_concaveOn`: the action windows of the lower and the
-  upper bend of a step profile.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.apply_hamiltonianVectorField_of_eventuallyEq_comp)}`apply_hamiltonianVectorField_of_eventuallyEq_comp`:
+  $`\alpha(X_F) = -\rho \varphi'(\rho)` where $`F = \varphi \circ \rho`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve)}`mem_and_apply_eq_of_isMIntegralCurve`:
+  the orbits of $`X_F` stay on the levels of $`\rho` in $`U`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve)}`neg_pathIntegral_sub_integral_of_isMIntegralCurve`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.contractibleLoopAction_of_isMIntegralCurve)}`contractibleLoopAction_of_isMIntegralCurve`:
+  the action of an orbit on the level $`c` is $`c \varphi'(c) - \varphi(c)`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.mul_deriv_sub_le_neg_pathIntegral_sub_integral)}`mul_deriv_sub_le_neg_pathIntegral_sub_integral`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_le_mul_deriv_sub)}`neg_pathIntegral_sub_integral_le_mul_deriv_sub`:
+  bounds on the action from convexity and from concavity of $`\varphi`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.apply_eq_of_isMIntegralCurve_of_deriv_eq_zero)}`apply_eq_of_isMIntegralCurve_of_deriv_eq_zero`:
+  the orbits on a critical level of $`\varphi` are constant.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_mul_deriv_sub_le_of_convexOn)}`neg_pathIntegral_sub_integral_eq_or_mul_deriv_sub_le_of_convexOn`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_le_mul_deriv_sub_of_concaveOn)}`neg_pathIntegral_sub_integral_eq_or_le_mul_deriv_sub_of_concaveOn`:
+  the orbits on a convex and on a concave nondecreasing part of $`\varphi`.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn)}`neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_lt_of_concaveOn)}`neg_pathIntegral_sub_integral_eq_or_lt_of_concaveOn`:
+  the action windows of the lower and the upper bend of a step profile.
 
-In the namespace `TauCeti.SmoothTwoForm`:
+In the namespace {name}`TauCeti.SmoothTwoForm`:
 
-* `exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp`: the `1`-periodic orbits of `X_F` on a
-  level `c` with `φ'(c) ≠ 0` are the `φ'(c)`-periodic orbits of `X_ρ` there.
+* {forward (full := TauCeti.SmoothTwoForm.exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp)}`exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp`:
+  the $`1`-periodic orbits of $`X_F` on a level $`c` with $`\varphi'(c) \ne 0` are the
+  $`\varphi'(c)`-periodic orbits of $`X_{\rho}` there.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Sections 3 and 7(7a) (Hamiltonians linear at infinity and their periodic orbits, and the
   Hamiltonians defining the Viterbo transfer).
 * A. Oancea, *A survey of Floer homology for manifolds with contact type boundary or symplectic
   homology*, Ensaios Matemáticos 7 (2004), Section 3 (radial Hamiltonians and the actions of
   their orbits).
-* C. Viterbo, *Functors and computations in Floer homology with applications. I*, Geom. Funct.
+* C. Viterbo, _Functors and computations in Floer homology with applications. I_, Geom. Funct.
   Anal. 9 (1999), 985–1033, Section 1 (the Hamiltonians defining the transfer map).
 -/
 
@@ -118,9 +132,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {Z : (x : M) → TangentSpace I x}
   {x : M} {F ρ : M → ℝ} {φ : ℝ → ℝ}
 
-/-- **The primitive on the field of a radial Hamiltonian.** Let `Z` be the Liouville field of `ω`
-for the primitive `α`, `ι_Z ω = α`, and let `ρ` be differentiable at `x` with `dρ(Z) = ρ` at `x`.
-If a Hamiltonian `F` agrees with `φ ∘ ρ` near `x`, then `α(X_F) = -ρ φ'(ρ)` at `x`. -/
+/-- *The primitive on the field of a radial Hamiltonian.* Let {lean}`Z` be the Liouville field of
+{lean}`ω` for the primitive {lean}`α`, $`\iota_Z \omega = \alpha`, and let {lean}`ρ` be
+differentiable at {lean}`x` with $`d\rho(Z) = \rho` at {lean}`x`. If a Hamiltonian {lean}`F` agrees
+with $`\varphi \circ \rho` near {lean}`x`, then $`\alpha(X_F) = -\rho \varphi'(\rho)` at {lean}`x`.
+-/
 theorem apply_hamiltonianVectorField_of_eventuallyEq_comp (hω : ω.IsNondegenerate)
     (hZ : RoughForm.interior Z ω.val = α.val) (hρ : MDifferentiableAt I 𝓘(ℝ) ρ x)
     (hρZ : mvfderiv I ρ x (Z x) = ρ x) (hF : F =ᶠ[𝓝 x] φ ∘ ρ) (hφ : DifferentiableAt ℝ φ (ρ x)) :
@@ -133,10 +149,11 @@ theorem apply_hamiltonianVectorField_of_eventuallyEq_comp (hω : ω.IsNondegener
 
 variable {U : Set M} {γ : ℝ → M} {t₀ : ℝ}
 
-/-- **Orbits of radial Hamiltonians stay on the levels.** Let `F` agree with `φ ∘ ρ` on an open
-set `U`, where `ρ` is differentiable on `U` and `φ` is differentiable on `ρ(U)`. If an integral
-curve `γ` of `X_F` meets `U` at time `t₀`, and the part `{y ∈ U | ρ y = ρ (γ t₀)}` of its level
-inside `U` is closed in `M`, then `γ` stays in `U` on that level for all time. -/
+/-- *Orbits of radial Hamiltonians stay on the levels.* Let {lean}`F` agree with
+$`\varphi \circ \rho` on an open set {lean}`U`, where {lean}`ρ` is differentiable on {lean}`U` and
+{lean}`φ` is differentiable on $`\rho(U)`. If an integral curve {lean}`γ` of $`X_F` meets {lean}`U`
+at time {lean}`t₀`, and the part {lean}`{y ∈ U | ρ y = ρ (γ t₀)}` of its level inside {lean}`U` is
+closed in {lean}`M`, then {lean}`γ` stays in {lean}`U` on that level for all time. -/
 theorem mem_and_apply_eq_of_isMIntegralCurve (hω : ω.IsNondegenerate) (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hF : EqOn F (φ ∘ ρ) U)
     (hφ : ∀ y ∈ U, DifferentiableAt ℝ φ (ρ y))
@@ -167,11 +184,12 @@ theorem mem_and_apply_eq_of_isMIntegralCurve (hω : ω.IsNondegenerate) (hU : Is
 variable (hZ : RoughForm.interior Z ω.val = α.val)
 
 include hZ in
-/-- **The primitive along an orbit of a radial Hamiltonian.** Let `ρ` be a radial function of the
-Liouville field on an open set `U`, `dρ(Z) = ρ` there, and let `F` agree with `φ ∘ ρ` on `U`, with
-`φ` differentiable on `ρ(U)`. Along an integral curve `γ` of `X_F` that meets `U` on the level `c`,
-where the part of that level inside `U` is closed in `M`, the primitive takes the constant value
-`-c φ'(c)` on the velocity of `γ`. -/
+/-- *The primitive along an orbit of a radial Hamiltonian.* Let {lean}`ρ` be a radial function of
+the Liouville field on an open set {lean}`U`, $`d\rho(Z) = \rho` there, and let {lean}`F` agree with
+$`\varphi \circ \rho` on {lean}`U`, with {lean}`φ` differentiable on $`\rho(U)`. Along an integral
+curve {lean}`γ` of $`X_F` that meets {lean}`U` on the level $`c`, where the part of that level
+inside {lean}`U` is closed in {lean}`M`, the primitive takes the constant value $`-c \varphi'(c)` on
+the velocity of {lean}`γ`. -/
 theorem apply_curveVelocity_of_isMIntegralCurve (hω : ω.IsNondegenerate) (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y)
     (hF : EqOn F (φ ∘ ρ) U) (hφ : ∀ y ∈ U, DifferentiableAt ℝ φ (ρ y))
@@ -185,10 +203,10 @@ theorem apply_curveVelocity_of_isMIntegralCurve (hω : ω.IsNondegenerate) (hU :
       (hF.eventuallyEq_of_mem (hU.mem_nhds hU')) (hφ _ hU'), hc]
 
 include hZ in
-/-- **The line integral of the primitive along an orbit of a radial Hamiltonian.** Under the
-hypotheses of `TauCeti.SmoothTwoForm.IsNondegenerate.apply_curveVelocity_of_isMIntegralCurve`, the
-integral of the primitive along `γ` over `[a, b]` is `-(b - a) c φ'(c)`, where `c` is the level
-of `γ`. -/
+/-- *The line integral of the primitive along an orbit of a radial Hamiltonian.* Under the
+hypotheses of {name}`TauCeti.SmoothTwoForm.IsNondegenerate.apply_curveVelocity_of_isMIntegralCurve`,
+the integral of the primitive along {lean}`γ` over $`[a, b]` is $`-(b - a) c \varphi'(c)`, where
+$`c` is the level of {lean}`γ`. -/
 theorem pathIntegral_of_isMIntegralCurve (hω : ω.IsNondegenerate) (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y)
     (hF : EqOn F (φ ∘ ρ) U) (hφ : ∀ y ∈ U, DifferentiableAt ℝ φ (ρ y))
@@ -200,11 +218,12 @@ theorem pathIntegral_of_isMIntegralCurve (hω : ω.IsNondegenerate) (hU : IsOpen
     intervalIntegral.integral_const, smul_eq_mul, mul_neg]
 
 include hZ in
-/-- **The action of an orbit of a radial Hamiltonian.** Let `ρ` be a radial function of the
-Liouville field on an open set `U`, `dρ(Z) = ρ` there, and let `F` agree with `φ ∘ ρ` on `U`, with
-`φ` differentiable on `ρ(U)`. An integral curve `γ` of `X_F` that meets `U` on the level `c`, where
-the part of that level inside `U` is closed in `M`, has action
-`-∫_γ α - ∫₀¹ F(γ(t)) dt = c φ'(c) - φ(c)`. -/
+/-- *The action of an orbit of a radial Hamiltonian.* Let {lean}`ρ` be a radial function of the
+Liouville field on an open set {lean}`U`, $`d\rho(Z) = \rho` there, and let {lean}`F` agree with
+$`\varphi \circ \rho` on {lean}`U`, with {lean}`φ` differentiable on $`\rho(U)`. An integral curve
+{lean}`γ` of $`X_F` that meets {lean}`U` on the level $`c`, where the part of that level inside
+{lean}`U` is closed in {lean}`M`, has action
+$`-\int_\gamma \alpha - \int_0^1 F(\gamma(t))\, dt = c \varphi'(c) - \varphi(c)`. -/
 theorem neg_pathIntegral_sub_integral_of_isMIntegralCurve (hω : ω.IsNondegenerate)
     (hU : IsOpen U) (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y)
     (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y) (hF : EqOn F (φ ∘ ρ) U)
@@ -221,10 +240,10 @@ theorem neg_pathIntegral_sub_integral_of_isMIntegralCurve (hω : ω.IsNondegener
   ring
 
 include hZ in
-/-- **The action of a capped orbit of a radial Hamiltonian.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if
-`dα = ω` and the orbit `γ` on the level `c` has a cap, its action as a contractible loop is
-`c φ'(c) - φ(c)`. -/
+/-- *The action of a capped orbit of a radial Hamiltonian.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if
+$`d\alpha = \omega` and the orbit {lean}`γ` on the level $`c` has a cap, its action as a
+contractible loop is $`c \varphi'(c) - \varphi(c)`. -/
 theorem contractibleLoopAction_of_isMIntegralCurve (hω : ω.IsNondegenerate)
     (hα : mextDeriv α.val = ω.val) (hU : IsOpen U) (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y)
     (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y) (hF : EqOn F (φ ∘ ρ) U)
@@ -237,10 +256,11 @@ theorem contractibleLoopAction_of_isMIntegralCurve (hω : ω.IsNondegenerate)
   exact hω.neg_pathIntegral_sub_integral_of_isMIntegralCurve hZ hU hρ hρZ hF hφ hγ ht₀ hK
 
 include hZ in
-/-- **The action on a convex part of the profile is bounded below.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if the
-orbit `γ` lies on the level `c` and `φ` is convex on `[a, c]` for some `a < c`, then the action of
-`γ` is at least `a φ'(c) - φ(a)`: the tangent line of `φ` at `c` lies below `φ` at `a`. -/
+/-- *The action on a convex part of the profile is bounded below.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if
+the orbit {lean}`γ` lies on the level $`c` and {lean}`φ` is convex on $`[a, c]` for some $`a < c`,
+then the action of {lean}`γ` is at least $`a \varphi'(c) - \varphi(a)`: the tangent line of
+{lean}`φ` at $`c` lies below {lean}`φ` at {lean}`a`. -/
 theorem mul_deriv_sub_le_neg_pathIntegral_sub_integral (hω : ω.IsNondegenerate) (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y)
     (hF : EqOn F (φ ∘ ρ) U) (hφ : ∀ y ∈ U, DifferentiableAt ℝ φ (ρ y))
@@ -255,10 +275,11 @@ theorem mul_deriv_sub_le_neg_pathIntegral_sub_integral (hω : ω.IsNondegenerate
   linarith
 
 include hZ in
-/-- **The action on a concave part of the profile is bounded above.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if the
-orbit `γ` lies on the level `c` and `φ` is concave on `[c, b]` for some `b > c`, then the action of
-`γ` is at most `b φ'(c) - φ(b)`: the tangent line of `φ` at `c` lies above `φ` at `b`. -/
+/-- *The action on a concave part of the profile is bounded above.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if
+the orbit {lean}`γ` lies on the level $`c` and {lean}`φ` is concave on $`[c, b]` for some $`b > c`,
+then the action of {lean}`γ` is at most $`b \varphi'(c) - \varphi(b)`: the tangent line of {lean}`φ`
+at $`c` lies above {lean}`φ` at {lean}`b`. -/
 theorem neg_pathIntegral_sub_integral_le_mul_deriv_sub (hω : ω.IsNondegenerate) (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y)
     (hF : EqOn F (φ ∘ ρ) U) (hφ : ∀ y ∈ U, DifferentiableAt ℝ φ (ρ y))
@@ -285,8 +306,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {F ρ : M → ℝ} {φ : ℝ → ℝ} {U : Set M} {γ : ℝ → M} {t₀ c : ℝ}
 
 omit [FiniteDimensional ℝ E] in
-/-- Along a curve on the level `c` inside `U`, where `F = φ ∘ ρ`, the Hamiltonian vector field
-of `F` is `φ'(c) X_ρ`. -/
+/-- Along a curve on the level {lean}`c` inside {lean}`U`, where $`F = \varphi \circ \rho`, the
+Hamiltonian vector field of {lean}`F` is $`\varphi'(c) X_{\rho}`. -/
 private theorem isMIntegralCurve_hamiltonianVectorField_iff_smul (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hF : EqOn F (φ ∘ ρ) U)
     (hφ : DifferentiableAt ℝ φ c) (hγc : ∀ t, γ t ∈ U ∧ ρ (γ t) = c) :
@@ -297,11 +318,12 @@ private theorem isMIntegralCurve_hamiltonianVectorField_iff_smul (hU : IsOpen U)
       SmoothTwoForm.hamiltonianVectorField_comp ((hγc t).2 ▸ hφ) (hρ _ (hγc t).1), (hγc t).2]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Periodic orbits of a radial Hamiltonian on a level.** Let `F` agree with `φ ∘ ρ` on an open
-set `U`, where `ρ` is differentiable on `U`, and let `c` be a level at which `φ` is differentiable
-with `φ'(c) ≠ 0`. Then `X_F` has a `1`-periodic integral curve on the level `{ρ = c}` of `U`
-exactly when `X_ρ` has a `φ'(c)`-periodic one there: on that level `X_F = φ'(c) X_ρ`, and the two
-curves are reparametrizations of each other. -/
+/-- *Periodic orbits of a radial Hamiltonian on a level.* Let {lean}`F` agree with
+$`\varphi \circ \rho` on an open set {lean}`U`, where {lean}`ρ` is differentiable on {lean}`U`, and
+let {lean}`c` be a level at which {lean}`φ` is differentiable with $`\varphi'(c) \ne 0`. Then $`X_F`
+has a $`1`-periodic integral curve on the level $`\{\rho = c\}` of {lean}`U` exactly when
+$`X_{\rho}` has a $`\varphi'(c)`-periodic one there: on that level $`X_F = \varphi'(c) X_{\rho}`,
+and the two curves are reparametrizations of each other. -/
 theorem exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hF : EqOn F (φ ∘ ρ) U)
     (hφ : DifferentiableAt ℝ φ c) (hc : deriv φ c ≠ 0) :
@@ -326,10 +348,11 @@ theorem exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp (hU : IsOpen U)
 
 namespace IsNondegenerate
 
-/-- **Orbits on a critical level of the profile are constant.** Let `F` agree with `φ ∘ ρ` on an
-open set `U`, where `ρ` is differentiable on `U` and `φ` is differentiable on `ρ(U)`. An integral
-curve `γ` of `X_F` meeting `U` on a level `c` with `φ'(c) = 0`, where the part of that level inside
-`U` is closed in `M`, is constant: `X_F = φ'(c) X_ρ` vanishes along it. -/
+/-- *Orbits on a critical level of the profile are constant.* Let {lean}`F` agree with
+$`\varphi \circ \rho` on an open set {lean}`U`, where {lean}`ρ` is differentiable on {lean}`U` and
+{lean}`φ` is differentiable on $`\rho(U)`. An integral curve {lean}`γ` of $`X_F` meeting {lean}`U`
+on a level $`c` with $`\varphi'(c) = 0`, where the part of that level inside {lean}`U` is closed in
+{lean}`M`, is constant: $`X_F = \varphi'(c) X_{\rho}` vanishes along it. -/
 theorem apply_eq_of_isMIntegralCurve_of_deriv_eq_zero (hω : ω.IsNondegenerate)
     (hU : IsOpen U) (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hF : EqOn F (φ ∘ ρ) U)
     (hφ : ∀ y ∈ U, DifferentiableAt ℝ φ (ρ y))
@@ -344,12 +367,13 @@ theorem apply_eq_of_isMIntegralCurve_of_deriv_eq_zero (hω : ω.IsNondegenerate)
 variable (hZ : RoughForm.interior Z ω.val = α.val)
 
 include hZ in
-/-- **The orbits on a convex rising part of the profile.** Let `ρ` be a radial function of the
-Liouville field on an open set `U`, `dρ(Z) = ρ` there, and let `F` agree with `φ ∘ ρ` on `U`, with
-`φ` differentiable on `ρ(U)`, convex and nondecreasing on `[a, c₀]` for some `a < c₀`. Let `γ` be
-an integral curve of `X_F` meeting `U` on a level `c ∈ [a, c₀]`, where the part of that level
-inside `U` is closed in `M`. Then either `γ` is constant with action `-φ(a)`, or `φ'(c) > 0` and the
-action of `γ` is at least `a φ'(c) - φ(a)`. -/
+/-- *The orbits on a convex rising part of the profile.* Let {lean}`ρ` be a radial function of the
+Liouville field on an open set {lean}`U`, $`d\rho(Z) = \rho` there, and let {lean}`F` agree with
+$`\varphi \circ \rho` on {lean}`U`, with {lean}`φ` differentiable on $`\rho(U)`, convex and
+nondecreasing on $`[a, c_0]` for some $`a < c_0`. Let {lean}`γ` be an integral curve of $`X_F`
+meeting {lean}`U` on a level $`c \in [a, c_0]`, where the part of that level inside {lean}`U` is
+closed in {lean}`M`. Then either {lean}`γ` is constant with action $`-\varphi(a)`, or
+$`\varphi'(c) > 0` and the action of {lean}`γ` is at least $`a \varphi'(c) - \varphi(a)`. -/
 theorem neg_pathIntegral_sub_integral_eq_or_mul_deriv_sub_le_of_convexOn
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y)
     (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y) (hF : EqOn F (φ ∘ ρ) U)
@@ -382,12 +406,13 @@ theorem neg_pathIntegral_sub_integral_eq_or_mul_deriv_sub_le_of_convexOn
   · exact Or.inr ⟨hd, hlow⟩
 
 include hZ in
-/-- **The orbits on a concave rising part of the profile.** Let `ρ` be a radial function of the
-Liouville field on an open set `U`, `dρ(Z) = ρ` there, and let `F` agree with `φ ∘ ρ` on `U`, with
-`φ` differentiable on `ρ(U)`, concave and nondecreasing on `[c₀, b]` for some `c₀ < b`. Let `γ` be
-an integral curve of `X_F` meeting `U` on a level `c ∈ [c₀, b]`, where the part of that level
-inside `U` is closed in `M`. Then either `γ` is constant with action `-φ(b)`, or `φ'(c) > 0` and the
-action of `γ` is at most `b φ'(c) - φ(b)`. -/
+/-- *The orbits on a concave rising part of the profile.* Let {lean}`ρ` be a radial function of the
+Liouville field on an open set {lean}`U`, $`d\rho(Z) = \rho` there, and let {lean}`F` agree with
+$`\varphi \circ \rho` on {lean}`U`, with {lean}`φ` differentiable on $`\rho(U)`, concave and
+nondecreasing on $`[c_0, b]` for some $`c_0 < b`. Let {lean}`γ` be an integral curve of $`X_F`
+meeting {lean}`U` on a level $`c \in [c_0, b]`, where the part of that level inside {lean}`U` is
+closed in {lean}`M`. Then either {lean}`γ` is constant with action $`-\varphi(b)`, or
+$`\varphi'(c) > 0` and the action of {lean}`γ` is at most $`b \varphi'(c) - \varphi(b)`. -/
 theorem neg_pathIntegral_sub_integral_eq_or_le_mul_deriv_sub_of_concaveOn
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y)
     (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y) (hF : EqOn F (φ ∘ ρ) U)
@@ -420,20 +445,23 @@ theorem neg_pathIntegral_sub_integral_eq_or_le_mul_deriv_sub_of_concaveOn
   · exact Or.inr ⟨hd, hup⟩
 
 include hZ in
-/-- **The action window of the lower bend of a step profile.** Let `ρ` be a radial function of
-the Liouville field on an open set `U`, `dρ(Z) = ρ` there, and let `F` agree with `φ ∘ ρ` on `U`,
-with `φ` differentiable on `ρ(U)`, convex and nondecreasing on `[a, c₀]` for some `a < c₀`. Let `l`
-be a threshold with `l < a φ'(c) - φ(a)` at every level `c ∈ [a, c₀]` with `φ'(c) > 0` on which `U`
-carries a `φ'(c)`-periodic orbit of `X_ρ`. Then every `1`-periodic orbit of `X_F` meeting `U` on a
-level in `[a, c₀]`, where the part of that level inside `U` is closed in `M`, is either constant
-with action `-φ(a)` or has action greater than `l`.
+/-- *The action window of the lower bend of a step profile.* Let {lean}`ρ` be a radial function of
+the Liouville field on an open set {lean}`U`, $`d\rho(Z) = \rho` there, and let {lean}`F` agree with
+$`\varphi \circ \rho` on {lean}`U`, with {lean}`φ` differentiable on $`\rho(U)`, convex and
+nondecreasing on $`[a, c_0]` for some $`a < c_0`. Let {lean}`l` be a threshold with
+$`l < a \varphi'(c) - \varphi(a)` at every level $`c \in [a, c_0]` with $`\varphi'(c) > 0` on which
+{lean}`U` carries a $`\varphi'(c)`-periodic orbit of $`X_{\rho}`. Then every $`1`-periodic orbit of
+$`X_F` meeting {lean}`U` on a level in $`[a, c_0]`, where the part of that level inside {lean}`U` is
+closed in {lean}`M`, is either constant with action $`-\varphi(a)` or has action greater than
+{lean}`l`.
 
-The hypothesis on `l` holds as soon as `l + φ(a) < a T` for every period `T > 0` of a closed orbit
-of `X_ρ` on these levels of `U`, since the nonconstant orbits sit on the levels where `φ'(c)` is
-such a period (`TauCeti.SmoothTwoForm.exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp`).
-This is the inner half of the separation of the orbits of a step Hamiltonian, nearly constant
-inside a Liouville subdomain and rising steeply across the collar of its boundary: the orbits on
-the convex lower bend have large action. -/
+The hypothesis on {lean}`l` holds as soon as $`l + \varphi(a) < a T` for every period $`T > 0` of a
+closed orbit of $`X_{\rho}` on these levels of {lean}`U`, since the nonconstant orbits sit on the
+levels where $`\varphi'(c)` is such a period
+({name}`TauCeti.SmoothTwoForm.exists_periodic_hamiltonianVectorField_iff_of_eqOn_comp`). This is the
+inner half of the separation of the orbits of a step Hamiltonian, nearly constant inside a Liouville
+subdomain and rising steeply across the collar of its boundary: the orbits on the convex lower bend
+have large action. -/
 theorem neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y)
     (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y) (hF : EqOn F (φ ∘ ρ) U)
@@ -453,22 +481,26 @@ theorem neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn
   exact (hper _ hc hd hδ).trans_le hlow
 
 include hZ in
-/-- **The action window of the upper bend of a step profile.** Let `ρ` be a radial function of
-the Liouville field on an open set `U`, `dρ(Z) = ρ` there, and let `F` agree with `φ ∘ ρ` on `U`,
-with `φ` differentiable on `ρ(U)`, concave and nondecreasing on `[c₀, b]` for some `c₀ < b`. Let `l`
-be a threshold with `b φ'(c) - φ(b) < l` at every level `c ∈ [c₀, b]` with `φ'(c) > 0` on which `U`
-carries a `φ'(c)`-periodic orbit of `X_ρ`. Then every `1`-periodic orbit of `X_F` meeting `U` on a
-level in `[c₀, b]`, where the part of that level inside `U` is closed in `M`, is either constant
-with action `-φ(b)` or has action less than `l`.
+/-- *The action window of the upper bend of a step profile.* Let {lean}`ρ` be a radial function of
+the Liouville field on an open set {lean}`U`, $`d\rho(Z) = \rho` there, and let {lean}`F` agree with
+$`\varphi \circ \rho` on {lean}`U`, with {lean}`φ` differentiable on $`\rho(U)`, concave and
+nondecreasing on $`[c_0, b]` for some $`c_0 < b`. Let {lean}`l` be a threshold with
+$`b \varphi'(c) - \varphi(b) < l` at every level $`c \in [c_0, b]` with $`\varphi'(c) > 0` on which
+{lean}`U` carries a $`\varphi'(c)`-periodic orbit of $`X_{\rho}`. Then every $`1`-periodic orbit of
+$`X_F` meeting {lean}`U` on a level in $`[c_0, b]`, where the part of that level inside {lean}`U` is
+closed in {lean}`M`, is either constant with action $`-\varphi(b)` or has action less than
+{lean}`l`.
 
-The hypothesis on `l` holds as soon as `b T - φ(b) < l` for every period `T > 0` of a closed orbit
-of `X_ρ` on these levels of `U` with `T ≤ μ`, where `μ` bounds `φ'` on `[c₀, b]`. This is the
-outer half of the separation of the orbits of a step Hamiltonian, which rises steeply across the
-collar of the boundary of a Liouville subdomain and then levels off. With
-`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn` for the
-lower bend `[a, c₀]`, a threshold `l` with `-φ(b) < l < -φ(a)` that also satisfies the period
-hypotheses of both bends separates the orbits meeting the levels in `[a, b]`: those on `[a, c₀]`
-have action greater than `l`, and those on `[c₀, b]` have action less than `l`. -/
+The hypothesis on {lean}`l` holds as soon as $`b T - \varphi(b) < l` for every period $`T > 0` of a
+closed orbit of $`X_{\rho}` on these levels of {lean}`U` with $`T \le \mu`, where $`\mu` bounds
+$`\varphi'` on $`[c_0, b]`. This is the outer half of the separation of the orbits of a step
+Hamiltonian, which rises steeply across the collar of the boundary of a Liouville subdomain and then
+levels off. With
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn` for
+the lower bend $`[a, c_0]`, a threshold {lean}`l` with $`-\varphi(b) < l < -\varphi(a)` that also
+satisfies the period hypotheses of both bends separates the orbits meeting the levels in $`[a, b]`:
+those on $`[a, c_0]` have action greater than {lean}`l`, and those on $`[c_0, b]` have action less
+than {lean}`l`. -/
 theorem neg_pathIntegral_sub_integral_eq_or_lt_of_concaveOn
     (hω : ω.IsNondegenerate) (hU : IsOpen U) (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y)
     (hρZ : ∀ y ∈ U, mvfderiv I ρ y (Z y) = ρ y) (hF : EqOn F (φ ∘ ρ) U)

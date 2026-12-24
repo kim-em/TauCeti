@@ -8,32 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Family
 public import TauCeti.Geometry.Symplectic.Manifold.Flat
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of nondegenerate two-forms
 
-A smooth family of two-forms on a manifold `M`, parametrized by a manifold `N`, is represented by
-a single smooth two-form `σ` on `N × M`, whose *slice* at `t ∈ N` is the form `σ_t = ι_t^* σ` on
-`M`, pulled back along the inclusion `ι_t : x ↦ (t, x)`. This file shows that when every slice is
-nondegenerate, the inverse flat maps of the slices depend smoothly on the parameter: for a second
-smooth one-form `α` on `N × M`, the vector fields `(σ_t♭)⁻¹ α_t`, the solutions of
-`ι_X σ_t = α_t`, form a smooth map `(t, x) ↦ (x, (σ_t♭)⁻¹ α_t (x))` from `N × M` to the tangent
-bundle of `M` (`TauCeti.SmoothTwoForm.contMDiff_interiorEquiv_symm_mpullback_prodMk`).
+A smooth family of two-forms on a manifold $`M`, parametrized by a manifold $`N`, is represented by
+a single smooth two-form $`\sigma` on $`N \times M`, whose _slice_ at $`t \in N` is the form
+$`\sigma_t = \iota_t^* \sigma` on $`M`, pulled back along the inclusion
+$`\iota_t : x \mapsto (t, x)`. This file shows that when every slice is nondegenerate, the inverse
+flat maps of the slices depend smoothly on the parameter: for a second smooth one-form $`\alpha` on
+$`N \times M`, the vector fields $`(\sigma_t^\flat)^{-1} \alpha_t`, the solutions of
+$`\iota_X \sigma_t = \alpha_t`, form a smooth map
+$`(t, x) \mapsto (x, (\sigma_t^\flat)^{-1} \alpha_t(x))` from $`N \times M` to the tangent bundle of
+$`M` ({forward}`TauCeti.SmoothTwoForm.contMDiff_interiorEquiv_symm_mpullback_prodMk`).
 
-For `N = ℝ` this is the form in which time-dependent vector fields enter the time-dependent flow
-`TauCeti.timeDependentFlowOf`; with `α_t` a primitive of the velocity of `σ_t`, these are the Moser
-vector fields of Moser's stability theorem.
+For $`N = \mathbb{R}` this is the form in which time-dependent vector fields enter the
+time-dependent flow
+{name (scope := "TauCeti.Geometry.Manifold.Flow.TimeDependent")}`TauCeti.timeDependentFlowOf`; with
+$`\alpha_t` a primitive of the velocity of $`\sigma_t`, these are the Moser vector fields of Moser's
+stability theorem.
 
-The proof reads the slices as families of forms along the projection `N × M → M`. The slices of a
-smooth form are jointly smooth (`TauCeti.SmoothForm.contMDiff_mpullback_prodMk`), hence so are
-their flat maps (`TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flat`) and, by
-`ContMDiffAt.clm_bundle_inverse`, the inverses of these.
+The proof reads the slices as families of forms along the projection $`N \times M \to M`. The slices
+of a smooth form are jointly smooth ({name}`TauCeti.SmoothForm.contMDiff_mpullback_prodMk`), hence
+so are their flat maps ({name}`TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flat`) and, by
+{name}`ContMDiffAt.clm_bundle_inverse`, the inverses of these.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.contMDiff_interiorEquiv_symm_mpullback_prodMk`: the vector fields
-  `(σ_t♭)⁻¹ α_t` of a smooth family of nondegenerate two-forms and a smooth family of one-forms
-  depend smoothly on the parameter.
+* {forward}`TauCeti.SmoothTwoForm.contMDiff_interiorEquiv_symm_mpullback_prodMk`: the vector fields
+  $`(\sigma_t^\flat)^{-1} \alpha_t` of a smooth family of nondegenerate two-forms and a smooth
+  family of one-forms depend smoothly on the parameter.
 -/
 
 public section
@@ -50,10 +57,11 @@ namespace SmoothTwoForm
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **Inverse flat maps of a smooth family of nondegenerate two-forms.** Let `σ` be a smooth
-two-form on `N × M` whose slices `σ_t = ι_t^* σ` are all nondegenerate, and let `α` be a smooth
-one-form on `N × M` with slices `α_t`. Then the vector fields `(σ_t♭)⁻¹ α_t`, the solutions of
-`ι_X σ_t = α_t`, depend smoothly on `t`: the map `(t, x) ↦ (x, (σ_t♭)⁻¹ α_t (x))` is smooth. -/
+/-- *Inverse flat maps of a smooth family of nondegenerate two-forms.* Let {lean}`σ` be a smooth
+two-form on $`N \times M` whose slices $`\sigma_t = \iota_t^* \sigma` are all nondegenerate, and let
+{lean}`α` be a smooth one-form on $`N \times M` with slices $`\alpha_t`. Then the vector fields
+$`(\sigma_t^\flat)^{-1} \alpha_t`, the solutions of $`\iota_X \sigma_t = \alpha_t`, depend smoothly
+on $`t`: the map $`(t, x) \mapsto (x, (\sigma_t^\flat)^{-1} \alpha_t(x))` is smooth. -/
 theorem contMDiff_interiorEquiv_symm_mpullback_prodMk {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] [IsManifold J ∞ N] [FiniteDimensional ℝ E]

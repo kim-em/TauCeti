@@ -6,22 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating flat maps of two-forms
 
-The flat map `σ♭_x` of a two-form `σ` (`TauCeti.SmoothTwoForm.flat`) evaluates as the form,
-`σ♭_x v w = σ_x(v, w)`. This file records two readings of it that recur in contact and
-symplectic geometry.
+The flat map $`\sigma^\flat_x` of a two-form $`\sigma` ({name}`TauCeti.SmoothTwoForm.flat`)
+evaluates as the form, $`\sigma^\flat_x(v)(w) = \sigma_x(v, w)`. This file records two readings of
+it that recur in contact and symplectic geometry.
 
-* For the exterior derivative of a one-form `α`, the flat map of `dα` is the bilinear form
-  `(v, w) ↦ dα(v, w)` (`TauCeti.SmoothTwoForm.flat_mextDerivₗ_apply`).
-* In the preferred trivialization of the tangent bundle at `x₀`, whose base set contains `x`, the
-  flat map at `x` is read through the inverse trivialization in both arguments
-  (`TauCeti.SmoothTwoForm.inCoordinates_flat_apply`). Along a `C^n` map `b`, these coordinate
-  expressions depend `C^n` on the parameter
-  (`TauCeti.SmoothTwoForm.contMDiffAt_inCoordinates_flat`), in the form consumed by constructions
-  that prescribe bilinear forms in tangent coordinates.
+* For the exterior derivative of a one-form $`\alpha`, the flat map of $`d\alpha` is the bilinear
+  form $`(v, w) \mapsto d\alpha(v, w)` ({forward}`TauCeti.SmoothTwoForm.flat_mextDerivₗ_apply`).
+* In the preferred trivialization of the tangent bundle at $`x_0`, whose base set contains $`x`, the
+  flat map at $`x` is read through the inverse trivialization in both arguments
+  ({forward}`TauCeti.SmoothTwoForm.inCoordinates_flat_apply`). Along a $`C^n` map $`b`, these
+  coordinate expressions depend $`C^n` on the parameter
+  ({forward}`TauCeti.SmoothTwoForm.contMDiffAt_inCoordinates_flat`), in the form consumed by
+  constructions that prescribe bilinear forms in tangent coordinates.
 -/
 
 public section
@@ -34,14 +37,14 @@ namespace TauCeti.SmoothTwoForm
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- The flat map of the exterior derivative of a one-form `α` is the bilinear form
-`(v, w) ↦ dα(v, w)`. -/
+/-- The flat map of the exterior derivative of a one-form {lean}`α` is the bilinear form
+$`(v, w) \mapsto d\alpha(v, w)`. -/
 theorem flat_mextDerivₗ_apply (α : SmoothForm I M ℝ 1) (x : M) (v w : TangentSpace I x) :
     flat (mextDerivₗ I 1 α) x v w = mextDeriv α.val x ![v, w] := by
   rw [flat_apply, SmoothBundleForm.eval₂_apply, mextDerivₗ_apply]
 
-/-- In the tangent coordinates at `x₀`, the flat map of a two-form at a point `x` of the base set
-is read through the inverse trivialization in both arguments. -/
+/-- In the tangent coordinates at {lean}`x₀`, the flat map of a two-form at a point {lean}`x` of the
+base set is read through the inverse trivialization in both arguments. -/
 theorem inCoordinates_flat_apply (σ : SmoothTwoForm I M) {x₀ x : M}
     (hx : x ∈ (trivializationAt E (TangentSpace I) x₀).baseSet) (a b : E) :
     ContinuousLinearMap.inCoordinates E (TangentSpace I) (E →L[ℝ] ℝ)
@@ -52,9 +55,9 @@ theorem inCoordinates_flat_apply (σ : SmoothTwoForm I M) {x₀ x : M}
   simp only [Trivial.fiberBundle_trivializationAt', Trivial.linearMapAt_trivialization,
     LinearMap.id_coe, id_eq]
 
-/-- **Flat maps along a map, in tangent coordinates.** Along a map `b : N → M` which is `C^n` at
-`m₀`, for `n ≤ ∞`, the flat maps of a two-form at `b m`, read in the tangent coordinates at
-`b m₀`, depend `C^n` on `m` at `m₀`. -/
+/-- *Flat maps along a map, in tangent coordinates.* Along a map $`b : N \to M` which is $`C^n` at
+{lean}`m₀`, for $`n \le \infty`, the flat maps of a two-form at $`b(m)`, read in the tangent
+coordinates at {lean}`b m₀`, depend $`C^n` on $`m` at {lean}`m₀`. -/
 theorem contMDiffAt_inCoordinates_flat {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {n : WithTop ℕ∞} [ENat.LEInfty n] (σ : SmoothTwoForm I M) {b : N → M}

@@ -9,48 +9,52 @@ public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.EulerClass
 public import TauCeti.Geometry.Symplectic.Manifold.Orientation
 public import TauCeti.Topology.VectorBundle.Complex.EulerClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of a closed almost complex surface
 
-Let `M` be a compact boundaryless smooth surface with an almost complex structure `J`, and orient
-`M` by `J` (`TauCeti.SmoothAlmostComplexStructure.orientation`), so that every complex frame
-`(e, J e)` is positive. The tangent bundle with `J` as multiplication by `i` is a complex line
-bundle `(TM, J)` (`TauCeti.Bundle.ContinuousComplexStructure.Fiber`), and its first Chern class
-evaluates on the fundamental class of `M` to the Euler characteristic:
+Let $`M` be a compact boundaryless smooth surface with an almost complex structure $`J`, and orient
+$`M` by $`J` ({name}`TauCeti.SmoothAlmostComplexStructure.orientation`), so that every complex frame
+$`(e, J e)` is positive. The tangent bundle with $`J` as multiplication by $`i` is a complex line
+bundle $`(TM, J)` ({name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber`), and its first Chern
+class evaluates on the fundamental class of $`M` to the Euler characteristic:
 
-`c₁(TM, J)[M] = χ(M)`
+$`c_1(TM, J)[M] = \chi(M)`
 
-(`TauCeti.SmoothAlmostComplexStructure.evalFundamentalClass_firstChernClass_eq_eulerChar`). For a
-surface of genus `g` this is `2 - 2g`, the tangent term of the adjunction formula for an embedded
-pseudoholomorphic curve. The first Chern class of `(TM, J)` is the Euler class of the real tangent
-bundle in the complex orientation of `J`
-(`TauCeti.Bundle.ContinuousComplexStructure.firstChernClass_fiber_eq_eulerClass`,
-`TauCeti.SmoothAlmostComplexStructure.toVectorBundleOrientation_orientation`), and the Euler
+({forward}`TauCeti.SmoothAlmostComplexStructure.evalFundamentalClass_firstChernClass_eq_eulerChar`).
+For a surface of genus $`g` this is $`2 - 2g`, the tangent term of the adjunction formula for an
+embedded pseudoholomorphic curve. The first Chern class of $`(TM, J)` is the Euler class of the real
+tangent bundle in the complex orientation of $`J`
+({name}`TauCeti.Bundle.ContinuousComplexStructure.firstChernClass_fiber_eq_eulerClass`,
+{name}`TauCeti.SmoothAlmostComplexStructure.toVectorBundleOrientation_orientation`), and the Euler
 number of the tangent bundle of a closed oriented manifold is its Euler characteristic
-(`TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`).
+({name}`TauCeti.Manifold.Orientation.evalFundamentalClass_eulerClass_eq_eulerChar`).
 
-No integrability of `J` is used, and `M` need not be connected. For a compact Riemann surface with
+No integrability of $`J` is used, and $`M` need not be connected. For a compact Riemann surface with
 its holomorphic tangent bundle the same identity is
-`TauCeti.evalFundamentalClass_complexEulerClass_tangentSpace_eq_eulerChar`. On a Riemann surface,
-the homological orientation of the complex orientation of its almost complex structure is its
-canonical homological orientation
-(`TauCeti.toHomologicalOrientation_orientation_ofComplexManifold`), so both identities evaluate on
-the same fundamental class.
+{name (scope := "TauCeti.Geometry.Manifold.Complex.EulerClass")}`TauCeti.evalFundamentalClass_complexEulerClass_tangentSpace_eq_eulerChar`.
+On a Riemann surface, the homological orientation of the complex orientation of its almost complex
+structure is its canonical homological orientation
+({forward}`TauCeti.toHomologicalOrientation_orientation_ofComplexManifold`), so both identities
+evaluate on the same fundamental class.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.evalFundamentalClass_firstChernClass_eq_eulerChar`:
-  `c₁(TM, J)[M] = χ(M)` for a closed almost complex surface `M`.
-* `TauCeti.toHomologicalOrientation_orientation_ofComplexManifold`: on a Riemann surface, the
-  complex orientation of its almost complex structure gives its canonical homological orientation.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.evalFundamentalClass_firstChernClass_eq_eulerChar`:
+  $`c_1(TM, J)[M] = \chi(M)` for a closed almost complex surface $`M`.
+* {forward}`TauCeti.toHomologicalOrientation_orientation_ofComplexManifold`: on a Riemann surface,
+  the complex orientation of its almost complex structure gives its canonical homological
+  orientation.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.6 (the adjunction formula, whose tangent term is
-  `c₁(TΣ)[Σ] = χ(Σ)`).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+  $`c_1(T\Sigma)[\Sigma] = \chi(\Sigma)`).
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 and Corollary 11.12.
 -/
 
@@ -69,10 +73,10 @@ variable {X M : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDi
   (G : Type) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ X = 2 * finrank ℂ G)] (hX : finrank ℝ X = 2)
 
-/-- **The first Chern number of a closed almost complex surface is its Euler characteristic.**
-For a compact boundaryless surface `M` with an almost complex structure `J`, the first Chern class
-of the complex line bundle `(TM, J)`, evaluated on the fundamental class of the complex orientation
-of `M`, is the Euler characteristic of `M`: `c₁(TM, J)[M] = χ(M)`. -/
+/-- *The first Chern number of a closed almost complex surface is its Euler characteristic.* For a
+compact boundaryless surface {lean}`M` with an almost complex structure {lean}`J`, the first Chern
+class of the complex line bundle $`(TM, J)`, evaluated on the fundamental class of the complex
+orientation of {lean}`M`, is the Euler characteristic of {lean}`M`: $`c_1(TM, J)[M] = \chi(M)`. -/
 theorem evalFundamentalClass_firstChernClass_eq_eulerChar :
     haveI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, X)) M
     (((J.orientation hX).toHomologicalOrientation hX).evalFundamentalClass hX

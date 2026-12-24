@@ -11,65 +11,69 @@ import TauCeti.Geometry.Symplectic.ConleyZehnder.Lagrangian
 import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 import TauCeti.Geometry.Symplectic.WittExtension
 import TauCeti.Topology.VectorBundle.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index in frames adapted to a Lagrangian distribution
 
-Let `σ` be a smooth two-form on a manifold `M`, `γ : [0, 1] → M` a path and `Φ(t)` a family of
-linear isomorphisms along `γ` preserving `σ`, such as the linearized flow along a periodic orbit of
-a Hamiltonian. Its Conley–Zehnder index read in a symplectic frame `χ` along `γ`
-(`TauCeti.SmoothTwoForm.frameConleyZehnderIndex`) depends on the frame: changing the frame by a
-loop `g` of linear symplectic maps of the model adds `2 μ(g)`
-(`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_add_maslovIndex`).
+Let $`\sigma` be a smooth two-form on a manifold $`M`, $`\gamma : [0, 1] \to M` a path and
+$`\Phi(t)` a family of linear isomorphisms along $`\gamma` preserving $`\sigma`, such as the
+linearized flow along a periodic orbit of a Hamiltonian. Its Conley–Zehnder index read in a
+symplectic frame $`\chi` along $`\gamma` ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex`)
+depends on the frame: changing the frame by a loop $`g` of linear symplectic maps of the model adds
+$`2 \mu(g)` ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_add_maslovIndex`).
 
-Fix a Lagrangian subspace `L₀` of the model `(W, ω₀)`, and suppose that the frames carry `L₀` onto
-prescribed subspaces `Λ(t)` of the tangent spaces along `γ`, for instance the vertical tangent
-spaces of a cotangent bundle. Two such frames differ by a loop preserving `L₀`, whose Maslov index
-vanishes (`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mapsTo`). So all frames adapted to `Λ`
-give the same index:
+Fix a Lagrangian subspace $`L_0` of the model $`(W, \omega_0)`, and suppose that the frames carry
+$`L_0` onto prescribed subspaces $`\Lambda(t)` of the tangent spaces along $`\gamma`, for instance
+the vertical tangent spaces of a cotangent bundle. Two such frames differ by a loop preserving
+$`L_0`, whose Maslov index vanishes ({name}`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mapsTo`).
+So all frames adapted to $`\Lambda` give the same index:
 
 * for frames with the same model whose change of frame is a loop
-  (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq`);
-* for frames with arbitrary models `(W, ω₀, L₀)` and `(W', ω', L₀')` whose change of frame is a
-  loop (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_map_eq`): a linear
-  symplectomorphism `W ≃ W'` carrying `L₀` onto `L₀'`
-  (`TauCeti.SymplecticForm.exists_isSymplectomorphism_map_eq`) moves both frames to one model.
+  ({forward}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq`);
+* for frames with arbitrary models $`(W, \omega_0, L_0)` and $`(W', \omega', L_0')` whose change of
+  frame is a loop ({forward}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_map_eq`):
+  a linear symplectomorphism $`W \simeq W'` carrying $`L_0` onto $`L_0'`
+  ({name}`TauCeti.SymplecticForm.exists_isSymplectomorphism_map_eq`) moves both frames to one model.
 
 So the Conley–Zehnder index of a periodic orbit in a cotangent bundle, read in frames that send
 the vertical tangent spaces to a fixed Lagrangian of the model, does not depend on the choice among
 such frames whose change of frame is a loop. This file constructs no such frame. Without the
 Lagrangian condition the index does depend on the frame: along the constant loop at a point, a
-frame rotating once in a symplectic plane of the model changes the index by `2`.
+frame rotating once in a symplectic plane of the model changes the index by $`2`.
 
 Along a loop whose pulled-back tangent bundle is not orientable, frames adapted to the vertical
-distribution are not periodic but *twisted*: `χ 1 = χ 0 ∘ T` for an involution `T` of the model
-preserving `L₀`. Correcting all of them by one path `B` of linear symplectic maps from the identity
-to `T` makes them periodic, and the corrected frames still give the same index
-(`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_monodromy`): their change of frame
-is conjugate by `B` to the twisted change of frame of the original frames, which preserves `L₀`
-(`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mul_eq_mul`).
+distribution are not periodic but _twisted_: $`\chi 1 = \chi 0 \circ T` for an involution $`T` of
+the model preserving $`L_0`. Correcting all of them by one path $`B` of linear symplectic maps from
+the identity to $`T` makes them periodic, and the corrected frames still give the same index
+({forward}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_monodromy`): their change
+of frame is conjugate by $`B` to the twisted change of frame of the original frames, which preserves
+$`L_0` ({name}`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mul_eq_mul`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplecticFrame.isLagrangian_map_iff`: a symplectic frame carries a
-  subspace of the model onto a Lagrangian subspace exactly when the subspace is Lagrangian.
-* `TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq`: two symplectic frames with the same
-  model whose change of frame is a loop, carrying a Lagrangian of the model to the same subspaces
-  along `γ`, give the same index.
-* `TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_map_eq`: two symplectic frames,
-  with any models and with a loop as change of frame, adapted to the same subspaces along `γ`
-  through Lagrangians of their models, give the same index.
-* `TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_monodromy`: two frames adapted to
-  a Lagrangian and twisted by the same involution give the same index once corrected by a common
-  path from the identity to the twist.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplecticFrame.isLagrangian_map_iff`: a symplectic frame
+  carries a subspace of the model onto a Lagrangian subspace exactly when the subspace is
+  Lagrangian.
+* {forward}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq`: two symplectic frames with
+  the same model whose change of frame is a loop, carrying a Lagrangian of the model to the same
+  subspaces along $`\gamma`, give the same index.
+* {forward}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_map_eq`: two symplectic
+  frames, with any models and with a loop as change of frame, adapted to the same subspaces along
+  $`\gamma` through Lagrangians of their models, give the same index.
+* {forward}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_eq_of_map_eq_of_monodromy`: two frames
+  adapted to a Lagrangian and twisted by the same involution give the same index once corrected by a
+  common path from the identity to the twist.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §4.2 (the canonical grading of Floer
   homology of cotangent bundles).
-* M. Abouzaid, *Symplectic cohomology and Viterbo's theorem*, in *Free loop spaces in geometry and
-  topology*, IRMA Lect. Math. Theor. Phys. **24**, EMS, 2015, §1.4 (gradings from trivializations
+* M. Abouzaid, _Symplectic cohomology and Viterbo's theorem_, in *Free loop spaces in geometry and
+  topology*, IRMA Lect. Math. Theor. Phys. *24*, EMS, 2015, §1.4 (gradings from trivializations
   of the vertical distribution).
 -/
 
@@ -91,10 +95,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {γ : unitInterval → M} {Φ : ∀ t, TangentSpace I (γ 0) ≃L[ℝ] TangentSpace I (γ t)}
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ W] in
-/-- **Symplectic frames match Lagrangian subspaces.** For a symplectic frame `φ` along `f` and a
-point `y`, a subspace `L₀` of the model is Lagrangian exactly when its image under `φ(y)` is a
-Lagrangian subspace of the tangent space at `f y`, for the symplectic form that the nondegenerate
-two-form `σ` induces there. -/
+/-- *Symplectic frames match Lagrangian subspaces.* For a symplectic frame {lean}`φ` along {lean}`f`
+and a point {lean}`y`, a subspace {lean}`L₀` of the model is Lagrangian exactly when its image under
+$`\varphi(y)` is a Lagrangian subspace of the tangent space at {lean}`f y`, for the symplectic form
+that the nondegenerate two-form {lean}`σ` induces there. -/
 theorem IsSymplecticFrame.isLagrangian_map_iff {Y : Type*} [TopologicalSpace Y] {f : Y → M}
     {φ : ∀ y, W ≃L[ℝ] TangentSpace I (f y)} (hφ : IsSymplecticFrame σ ω₀ f φ)
     (h : σ.IsNondegenerate) (y : Y) :
@@ -104,11 +108,12 @@ theorem IsSymplecticFrame.isLagrangian_map_iff {Y : Type*} [TopologicalSpace Y] 
     SymplecticForm.isSymplectomorphism_iff.2 fun v w ↦
       (h.symplecticFormAt_apply (f y) _ _).trans (hφ.apply_apply y v w)
 
-/-- **Frames adapted to a Lagrangian give the same Conley–Zehnder index.** Let `χ` and `χ'` be
-symplectic frames along `γ` with model `(W, ω₀)` whose change of frame `t ↦ χ(t)⁻¹ ∘ χ'(t)` is a
-loop, for instance periodic frames along a loop. If they carry a Lagrangian subspace `L₀` of the
-model to the same subspaces of the tangent spaces along `γ`, then the Conley–Zehnder index of `Φ`
-read in `χ'` equals its index read in `χ`. -/
+/-- *Frames adapted to a Lagrangian give the same Conley–Zehnder index.* Let {lean}`χ` and
+{lean}`χ'` be symplectic frames along {lean}`γ` with model $`(W, \omega_0)` whose change of frame
+$`t \mapsto \chi(t)^{-1} \circ \chi'(t)` is a loop, for instance periodic frames along a loop. If
+they carry a Lagrangian subspace {lean}`L₀` of the model to the same subspaces of the tangent spaces
+along {lean}`γ`, then the Conley–Zehnder index of {lean}`Φ` read in {lean}`χ'` equals its index read
+in {lean}`χ`. -/
 theorem frameConleyZehnderIndex_eq_of_map_eq {χ χ' : ∀ t, W ≃L[ℝ] TangentSpace I (γ t)}
     (hχ : IsSymplecticFrame σ ω₀ γ χ) (hχ' : IsSymplecticFrame σ ω₀ γ χ')
     (hper : (χ' 0).trans (χ 0).symm = (χ' 1).trans (χ 1).symm) (hL₀ : ω₀.IsLagrangian L₀)
@@ -127,12 +132,13 @@ theorem frameConleyZehnderIndex_eq_of_map_eq {χ χ' : ∀ t, W ≃L[ℝ] Tangen
   rw [transitionLoop_apply, ← hwv]
   simpa using hw
 
-/-- **The Conley–Zehnder index in frames adapted to a distribution of subspaces.** Let `Λ(t)` be
-subspaces of the tangent spaces along `γ`, and let `χ` and `χ'` be symplectic frames along `γ`,
-with models `(W, ω₀)` and `(W', ω')`, whose change of frame `t ↦ χ(t)⁻¹ ∘ χ'(t)` is a loop, for
-instance periodic frames along a loop. If `χ` carries a Lagrangian subspace `L₀` of `W` onto `Λ`,
-and `χ'` a subspace `L₀'` of `W'` onto `Λ`, then the Conley–Zehnder index of `Φ` is the same in both
-frames. (Then `L₀'` is Lagrangian too.) -/
+/-- *The Conley–Zehnder index in frames adapted to a distribution of subspaces.* Let $`\Lambda(t)`
+be subspaces of the tangent spaces along {lean}`γ`, and let {lean}`χ` and {lean}`χ'` be symplectic
+frames along {lean}`γ`, with models $`(W, \omega_0)` and $`(W', \omega')`, whose change of frame
+$`t \mapsto \chi(t)^{-1} \circ \chi'(t)` is a loop, for instance periodic frames along a loop. If
+{lean}`χ` carries a Lagrangian subspace {lean}`L₀` of {lean}`W` onto {lean}`Λ`, and {lean}`χ'` a
+subspace {lean}`L₀'` of {lean}`W'` onto {lean}`Λ`, then the Conley–Zehnder index of {lean}`Φ` is the
+same in both frames. (Then {lean}`L₀'` is Lagrangian too.) -/
 theorem frameConleyZehnderIndex_eq_of_map_eq_of_map_eq
     {χ : ∀ t, W ≃L[ℝ] TangentSpace I (γ t)} {χ' : ∀ t, W' ≃L[ℝ] TangentSpace I (γ t)}
     (hχ : IsSymplecticFrame σ ω₀ γ χ) (hχ' : IsSymplecticFrame σ ω' γ χ')
@@ -172,17 +178,19 @@ theorem frameConleyZehnderIndex_eq_of_map_eq_of_map_eq
   rw [hL, ← hL', ← heL, ← Submodule.map_comp]
   exact congrArg L₀.map (LinearMap.ext fun v ↦ ContinuousLinearEquiv.trans_apply _ _ v)
 
-/-- **Twisted frames adapted to a Lagrangian, made periodic by a common path, give the same
-index.** Let `χ` and `χ'` be symplectic frames along `γ` with model `(W, ω₀)`, carrying a
-Lagrangian subspace `L₀` of the model to the same subspaces of the tangent spaces along `γ`, and
-twisted by the same involution `T` of the model mapping `L₀` into itself: `χ 1 = χ 0 ∘ T` and
-`χ' 1 = χ' 0 ∘ T`. Let `B` be a continuous path of linear symplectic automorphisms of the model
-from the identity to `T`, so that the frames `χ ∘ B` and `χ' ∘ B` take the same values at the two
-ends. Then the Conley–Zehnder index of `Φ` read in `χ' ∘ B` equals its index read in `χ ∘ B`.
+/-- *Twisted frames adapted to a Lagrangian, made periodic by a common path, give the same index.*
+Let {lean}`χ` and {lean}`χ'` be symplectic frames along {lean}`γ` with model $`(W, \omega_0)`,
+carrying a Lagrangian subspace {lean}`L₀` of the model to the same subspaces of the tangent spaces
+along {lean}`γ`, and twisted by the same involution {lean}`T` of the model mapping {lean}`L₀` into
+itself: $`\chi 1 = \chi 0 \circ T` and $`\chi' 1 = \chi' 0 \circ T`. Let {lean}`B` be a continuous
+path of linear symplectic automorphisms of the model from the identity to {lean}`T`, so that the
+frames $`\chi \circ B` and $`\chi' \circ B` take the same values at the two ends. Then the
+Conley–Zehnder index of {lean}`Φ` read in $`\chi' \circ B` equals its index read in $`\chi \circ B`.
 
-The change of frame `B⁻¹ g B` of the corrected frames, with `g(t) = χ(t)⁻¹ ∘ χ'(t)`, is a loop of
-Maslov index zero (`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mul_eq_mul`): `g` maps `L₀` into
-itself and runs from `g 0` to `T ∘ g 0 ∘ T`. -/
+The change of frame $`B^{-1} g B` of the corrected frames, with
+$`g(t) = \chi(t)^{-1} \circ \chi'(t)`, is a loop of Maslov index zero
+({name}`TauCeti.SymplecticForm.maslovIndex_eq_zero_of_mul_eq_mul`): $`g` maps {lean}`L₀` into itself
+and runs from $`g(0)` to $`T \circ g 0 \circ T`. -/
 theorem frameConleyZehnderIndex_eq_of_map_eq_of_monodromy
     {χ χ' : ∀ t, W ≃L[ℝ] TangentSpace I (γ t)} (hχ : IsSymplecticFrame σ ω₀ γ χ)
     (hχ' : IsSymplecticFrame σ ω₀ γ χ') {T : W ≃L[ℝ] W} (hT : ∀ v, T (T v) = v)

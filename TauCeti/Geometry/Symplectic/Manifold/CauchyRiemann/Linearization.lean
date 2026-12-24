@@ -13,45 +13,50 @@ import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Tangent
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Tangent.CoordChange
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.CoordChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized manifold Cauchy–Riemann linearization
 
-For an arbitrary curve `f`, the normalized manifold Cauchy–Riemann linearization takes an ambient
-section `ξ` along `f` to a one-form with values in the pullback tangent bundle. It is defined at
-each point `x` by a total formula: the half-normalized coordinate linearization of the chart
-representative of `f`, applied to the coordinate reading `TauCeti.Manifold.sectionCoord` of `ξ`,
-both in the preferred charts at `x` and at `f x`. Where the Cauchy–Riemann defect of `f` vanishes,
-this formula is the derivative of the normalized Cauchy–Riemann operator in the direction `ξ`;
-elsewhere it is only the formula.
+For an arbitrary curve $`f`, the normalized manifold Cauchy–Riemann linearization takes an ambient
+section $`\xi` along $`f` to a one-form with values in the pullback tangent bundle. It is defined at
+each point $`x` by a total formula: the half-normalized coordinate linearization of the chart
+representative of $`f`, applied to the coordinate reading {name}`TauCeti.Manifold.sectionCoord` of
+$`\xi`, both in the preferred charts at $`x` and at $`f(x)`. Where the Cauchy–Riemann defect of $`f`
+vanishes, this formula is the derivative of the normalized Cauchy–Riemann operator in the direction
+$`\xi`; elsewhere it is only the formula.
 
-When `f` is pseudoholomorphic at `x`, the target is boundaryless and `ξ` is differentiable at `x`,
-this formula at `x` agrees with the formula in the preferred charts at a fixed point `b` and at
-`f b`, whenever `x` lies in the source of the chart at `b` and `f x` lies in the source of the chart
-at `f b`. The differential of the source chart transition acts on the input and the differential of
-the target chart transition transports the output; the term from differentiating the target
-transition vanishes because the curve solves the Cauchy–Riemann equation. Consequently, along a
-pseudoholomorphic curve into a boundaryless target, the image of a smooth section is a smooth
+When $`f` is pseudoholomorphic at $`x`, the target is boundaryless and $`\xi` is differentiable at
+$`x`, this formula at $`x` agrees with the formula in the preferred charts at a fixed point $`b` and
+at $`f(b)`, whenever $`x` lies in the source of the chart at $`b` and $`f(x)` lies in the source of
+the chart at $`f(b)`. The differential of the source chart transition acts on the input and the
+differential of the target chart transition transports the output; the term from differentiating the
+target transition vanishes because the curve solves the Cauchy–Riemann equation. Consequently, along
+a pseudoholomorphic curve into a boundaryless target, the image of a smooth section is a smooth
 one-form, including through critical points of the curve.
 
 ## Main results
 
-* `TauCeti.normalizedManifoldCauchyRiemannLinearization`: the linearization, with its chart
-  formula `TauCeti.normalizedManifoldCauchyRiemannLinearization_def`, its real homogeneity, its
-  additivity on sections that are differentiable at the point, and its dependence only on the germ
-  of the section (`Filter.EventuallyEq.normalizedManifoldCauchyRiemannLinearization_eq`).
-* `TauCeti.normalizedManifoldCauchyRiemannLinearization_fun_smul`: the Leibniz rule for real
-  functions.
-* `TauCeti.isComplexAntilinear_normalizedManifoldCauchyRiemannLinearization`: for a curve into a
-  boundaryless target that is pseudoholomorphic at `x`, its value at `x` is complex antilinear.
-* `TauCeti.normalizedCauchyRiemannLinearization_writtenInExtChartAt_eq_tangentCoordChange_comp`:
+* {forward}`TauCeti.normalizedManifoldCauchyRiemannLinearization`: the linearization, with its chart
+  formula {forward}`TauCeti.normalizedManifoldCauchyRiemannLinearization_def`, its real homogeneity,
+  its additivity on sections that are differentiable at the point, and its dependence only on the
+  germ of the section
+  ({forward}`Filter.EventuallyEq.normalizedManifoldCauchyRiemannLinearization_eq`).
+* {forward}`TauCeti.normalizedManifoldCauchyRiemannLinearization_fun_smul`: the Leibniz rule for
+  real functions.
+* {forward}`TauCeti.isComplexAntilinear_normalizedManifoldCauchyRiemannLinearization`: for a curve
+  into a boundaryless target that is pseudoholomorphic at $`x`, its value at $`x` is complex
+  antilinear.
+* {forward}`TauCeti.normalizedCauchyRiemannLinearization_writtenInExtChartAt_eq_tangentCoordChange_comp`:
   the chart-change identity at a point where the curve is pseudoholomorphic.
-* `TauCeti.contMDiff_normalizedManifoldCauchyRiemannLinearization`: smooth sections have smooth
-  images.
+* {forward}`TauCeti.contMDiff_normalizedManifoldCauchyRiemannLinearization`: smooth sections have
+  smooth images.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (linearization of the Cauchy–Riemann operator and its independence of coordinates
   at a holomorphic map).
 -/
@@ -79,9 +84,9 @@ section Regularity
 variable [IsManifold 𝓘(ℂ) ∞ S]
 
 /-- For a boundaryless target, the normalized coordinate formula computed directly in the fixed
-preferred charts at `x` and `f x`, applied to a smooth ambient section, is smooth on the common
-domain of these charts: the points of the source chart target that the curve maps into the source
-of the target chart. -/
+preferred charts at {lean}`x` and $`f(x)`, applied to a smooth ambient section, is smooth on the
+common domain of these charts: the points of the source chart target that the curve maps into the
+source of the target chart. -/
 theorem contDiffOn_normalizedCauchyRiemannLinearization_writtenInExtChartAt [I.Boundaryless]
     (J : SmoothAlmostComplexStructure I N) {ξ : ∀ y : S, V y}
     (hξ : ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, E)) ∞
@@ -108,13 +113,14 @@ section Covariance
 
 variable [IsManifold 𝓘(ℂ) ∞ S] [I.Boundaryless]
 
-/-- For a curve into a boundaryless target that is pseudoholomorphic at `x`, and an ambient section
-differentiable at `x`, the linearization in the preferred charts at `x` and `f x` agrees with the
-linearization in the preferred charts at a point `b` and at its image `f b`, provided `x` lies in
-the source of the chart at `b` and `f x` lies in the source of the chart at `f b`. The source
-tangent coordinates are transported from the chart at `x` to the chart at `b`, and the target
-tangent coordinates from the chart at `f b` to the chart at `f x`. The term from differentiating
-the target transition vanishes because the curve solves the Cauchy–Riemann equation at `x`. -/
+/-- For a curve into a boundaryless target that is pseudoholomorphic at {lean}`x`, and an ambient
+section differentiable at {lean}`x`, the linearization in the preferred charts at {lean}`x` and
+{lean}`f x` agrees with the linearization in the preferred charts at a point {lean}`b` and at its
+image {lean}`f b`, provided {lean}`x` lies in the source of the chart at {lean}`b` and {lean}`f x`
+lies in the source of the chart at {lean}`f b`. The source tangent coordinates are transported from
+the chart at {lean}`x` to the chart at {lean}`b`, and the target tangent coordinates from the chart
+at {lean}`f b` to the chart at {lean}`f x`. The term from differentiating the target transition
+vanishes because the curve solves the Cauchy–Riemann equation at {lean}`x`. -/
 theorem normalizedCauchyRiemannLinearization_writtenInExtChartAt_eq_tangentCoordChange_comp
     (J : SmoothAlmostComplexStructure I N) {ξ : ∀ y : S, V y}
     {b x : S} (hξ : MDifferentiableAt 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, E))
@@ -233,13 +239,13 @@ theorem normalizedCauchyRiemannLinearization_writtenInExtChartAt_eq_tangentCoord
 
 end Covariance
 
-/-- The normalized ambient linearization as a one-form in the pullback tangent fibre. At each
-point `x` it is the half-normalized coordinate linearization of the chart representative of the
-curve, applied to the coordinate reading of the section, both in the preferred charts at `x` and
-at `f x`, carried to the fibre by the inverse tangent trivialization. The formula is total. Along
-a pseudoholomorphic curve into a boundaryless target it is independent of the charts on smooth
-sections (`inCoordinates_normalizedManifoldCauchyRiemannLinearization`), and smooth sections have
-smooth images (`contMDiff_normalizedManifoldCauchyRiemannLinearization`). -/
+/-- The normalized ambient linearization as a one-form in the pullback tangent fibre. At each point
+{lean}`x` it is the half-normalized coordinate linearization of the chart representative of the
+curve, applied to the coordinate reading of the section, both in the preferred charts at {lean}`x`
+and at {lean}`f x`, carried to the fibre by the inverse tangent trivialization. The formula is
+total. Along a pseudoholomorphic curve into a boundaryless target it is independent of the charts on
+smooth sections ({forward}`inCoordinates_normalizedManifoldCauchyRiemannLinearization`), and smooth
+sections have smooth images ({forward}`contMDiff_normalizedManifoldCauchyRiemannLinearization`). -/
 def normalizedManifoldCauchyRiemannLinearization (J : SmoothAlmostComplexStructure I N)
     (ξ : ∀ y : S, V y) (x : S) : ℂ →L[ℝ] V x :=
   (trivializationAt E V x).symmL ℝ x ∘L
@@ -248,8 +254,8 @@ def normalizedManifoldCauchyRiemannLinearization (J : SmoothAlmostComplexStructu
       (Manifold.sectionCoord ℝ (F := E) f ξ (f x) ∘ (extChartAt 𝓘(ℝ, ℂ) x).symm)
       (extChartAt 𝓘(ℝ, ℂ) x x)
 
-/-- The linearization at `x` is the coordinate linearization in the preferred charts at `x` and
-`f x`, read in the pullback fibre at `x`. -/
+/-- The linearization at {lean}`x` is the coordinate linearization in the preferred charts at
+{lean}`x` and {lean}`f x`, read in the pullback fibre at {lean}`x`. -/
 theorem normalizedManifoldCauchyRiemannLinearization_def (J : SmoothAlmostComplexStructure I N)
     (ξ : ∀ y : S, V y) (x : S) :
     normalizedManifoldCauchyRiemannLinearization f J ξ x =
@@ -265,7 +271,7 @@ theorem normalizedManifoldCauchyRiemannLinearization_def (J : SmoothAlmostComple
     Trivialization.pullback_symmL_apply]
   exact Manifold.symmL_trivializationAt_self (f x) _
 
-/-- Evaluation of the linearization in the preferred charts at `x` and `f x`. -/
+/-- Evaluation of the linearization in the preferred charts at {lean}`x` and {lean}`f x`. -/
 theorem normalizedManifoldCauchyRiemannLinearization_apply (J : SmoothAlmostComplexStructure I N)
     (ξ : ∀ y : S, V y) (x : S) (v : ℂ) :
     normalizedManifoldCauchyRiemannLinearization f J ξ x v =
@@ -275,7 +281,7 @@ theorem normalizedManifoldCauchyRiemannLinearization_apply (J : SmoothAlmostComp
         (extChartAt 𝓘(ℝ, ℂ) x x) v : V x) :=
   DFunLike.congr_fun (normalizedManifoldCauchyRiemannLinearization_def f J ξ x) v
 
-/-- The linearization at `x` depends only on the germ of the ambient section at `x`. -/
+/-- The linearization at {lean}`x` depends only on the germ of the ambient section at {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.normalizedManifoldCauchyRiemannLinearization_eq
     (J : SmoothAlmostComplexStructure I N) {ξ ζ : ∀ y : S, V y} {x : S} (h : ξ =ᶠ[𝓝 x] ζ) :
     normalizedManifoldCauchyRiemannLinearization f J ξ x =
@@ -313,7 +319,8 @@ theorem normalizedManifoldCauchyRiemannLinearization_zero (J : SmoothAlmostCompl
   exact (DFunLike.congr_fun h v).trans
     (zero_smul ℝ (normalizedManifoldCauchyRiemannLinearization f J 0 x v))
 
-/-- The linearization at `x` is additive on ambient sections that are differentiable at `x`. -/
+/-- The linearization at {lean}`x` is additive on ambient sections that are differentiable at
+{lean}`x`. -/
 @[simp]
 theorem normalizedManifoldCauchyRiemannLinearization_add (J : SmoothAlmostComplexStructure I N)
     {ξ η : ∀ y : S, V y}
@@ -337,13 +344,14 @@ theorem normalizedManifoldCauchyRiemannLinearization_add (J : SmoothAlmostComple
     normalizedManifoldCauchyRiemannLinearization, h, Pi.add_comp,
     normalizedCauchyRiemannLinearization_add _ _ _ _ _ _ (hd hξ) (hd hη), comp_add]
 
-/-- **Leibniz rule.** For a real function `g` and an ambient section `ξ`, both differentiable at
-`x`, the linearization of `y ↦ g y • ξ y` at `x` exceeds `g x` times that of `ξ` by half of `J`
-applied to the symbol `v ↦ dg (i v) • ξ x - dg v • J ξ x`. Here `dg` is the manifold derivative of
-`g` at `x`, multiplication by `i` is the complex structure of the source and `J` is the almost
-complex structure at `f x`. The rule is stated as a difference because the values of the
-linearization lie in the pullback fibre at `x`, while `J` acts on the tangent space at `f x`; the
-two agree only after unfolding the pullback. -/
+/-- *Leibniz rule.* For a real function {lean}`g` and an ambient section {lean}`ξ`, both
+differentiable at {lean}`x`, the linearization of $`y \mapsto g y \cdot \xi y` at {lean}`x` exceeds
+{lean}`g x` times that of {lean}`ξ` by half of {lean}`J` applied to the symbol
+$`v \mapsto dg(i v) \cdot \xi(x) - dg(v) \cdot J(\xi(x))`. Here $`dg` is the manifold derivative of
+{lean}`g` at {lean}`x`, multiplication by $`i` is the complex structure of the source and {lean}`J`
+is the almost complex structure at {lean}`f x`. The rule is stated as a difference because the
+values of the linearization lie in the pullback fibre at {lean}`x`, while {lean}`J` acts on the
+tangent space at {lean}`f x`; the two agree only after unfolding the pullback. -/
 theorem normalizedManifoldCauchyRiemannLinearization_fun_smul
     (J : SmoothAlmostComplexStructure I N) {g : S → ℝ} {ξ : ∀ y : S, V y} {x : S}
     (hg : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) g x)
@@ -383,9 +391,9 @@ theorem normalizedManifoldCauchyRiemannLinearization_fun_smul
 
 variable [IsManifold 𝓘(ℂ) ∞ S] [I.Boundaryless]
 
-/-- For a curve into a boundaryless target that is pseudoholomorphic at `x`, the linearization of
-any ambient section is complex antilinear at `x`: it anti-intertwines multiplication by `i` on the
-source tangent space and the almost complex structure at `f x`. -/
+/-- For a curve into a boundaryless target that is pseudoholomorphic at {lean}`x`, the linearization
+of any ambient section is complex antilinear at {lean}`x`: it anti-intertwines multiplication by
+$`i` on the source tangent space and the almost complex structure at {lean}`f x`. -/
 theorem isComplexAntilinear_normalizedManifoldCauchyRiemannLinearization
     (J : SmoothAlmostComplexStructure I N) (ξ : ∀ y : S, V y) {x : S}
     (hfx : IsPseudoholomorphicAt (SmoothAlmostComplexStructure.ofComplexManifold ℂ S) J f x) :
@@ -411,11 +419,12 @@ theorem isComplexAntilinear_normalizedManifoldCauchyRiemannLinearization
     isComplexLinear_of_apply fun _ ↦ rfl
   exact (hT.comp_isComplexAntilinear hD).smul (2⁻¹ : ℝ)
 
-/-- For a curve into a boundaryless target that is pseudoholomorphic at `x`, and an ambient section
-differentiable at `x`, the linearization at `x` read in the tangent trivializations at `b` and `f b`
-is the normalized coordinate linearization in the preferred charts at `b` and `f b`, evaluated at
-the chart image of `x`. Here `x` lies in the source of the chart at `b` and `f x` lies in the
-source of the chart at `f b`. -/
+/-- For a curve into a boundaryless target that is pseudoholomorphic at {lean}`x`, and an ambient
+section differentiable at {lean}`x`, the linearization at {lean}`x` read in the tangent
+trivializations at {lean}`b` and {lean}`f b` is the normalized coordinate linearization in the
+preferred charts at {lean}`b` and {lean}`f b`, evaluated at the chart image of {lean}`x`. Here
+{lean}`x` lies in the source of the chart at {lean}`b` and {lean}`f x` lies in the source of the
+chart at {lean}`f b`. -/
 theorem inCoordinates_normalizedManifoldCauchyRiemannLinearization
     (J : SmoothAlmostComplexStructure I N) {ξ : ∀ y : S, V y}
     {b x : S} (hξ : MDifferentiableAt 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, E))

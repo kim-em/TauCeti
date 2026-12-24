@@ -11,57 +11,62 @@ import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing almost complex structures along a family of local diffeomorphisms
 
-Let `N` be a manifold covered by the images of a family of maps `q i : M i → N`, each a smooth
-local diffeomorphism on an open set `W i`, and let `J i` be a smooth almost complex structure on
-`M i`. The structures `J i` glue to `N` when they are compatible with the identifications made by
-the maps `q i`: whenever two tangent vectors `v` at `x ∈ W i` and `v'` at `x' ∈ W j` have the same
-image under the differentials of `q i` and `q j`, so do `J i v` and `J j v'`. The glued structure
-`TauCeti.SmoothAlmostComplexStructure.glue` is then the unique almost complex structure `K` on `N`
-making every differential of every `q i` on `W i` complex linear, `K (dq_i v) = dq_i (J i v)`
-(`TauCeti.SmoothAlmostComplexStructure.glue_apply_mfderiv`,
-`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff`), equivalently the unique one for which every
-`q i` is pseudoholomorphic on `W i`
-(`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff_isPseudoholomorphicAt`).
+Let $`N` be a manifold covered by the images of a family of maps $`q i : M i \to N`, each a smooth
+local diffeomorphism on an open set $`W(i)`, and let $`J(i)` be a smooth almost complex structure on
+$`M(i)`. The structures $`J(i)` glue to $`N` when they are compatible with the identifications made
+by the maps $`q(i)`: whenever two tangent vectors $`v` at $`x \in W i` and $`v'` at $`x' \in W j`
+have the same image under the differentials of $`q(i)` and $`q(j)`, so do $`J(i, v)` and
+$`J(j, v')`. The glued structure {forward}`TauCeti.SmoothAlmostComplexStructure.glue` is then the
+unique almost complex structure $`K` on $`N` making every differential of every $`q(i)` on $`W(i)`
+complex linear, $`K(dq_i(v)) = dq_i(J(i, v))`
+({forward}`TauCeti.SmoothAlmostComplexStructure.glue_apply_mfderiv`,
+{forward}`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff`), equivalently the unique one for which
+every $`q(i)` is pseudoholomorphic on $`W(i)`
+({forward}`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff_isPseudoholomorphicAt`).
 
 This is how an almost complex structure is built on a manifold given by charts of a special kind,
 for instance on the total space of a line bundle given by bundle charts, from model structures in
-the charts. The descent `TauCeti.SmoothAlmostComplexStructure.descend` along a single surjective
-local diffeomorphism is the case of one map defined everywhere. The glued endomorphism at `y` is
-`dq_i ∘ J i ∘ dq_i⁻¹` read at a chosen preimage of `y`, and its smoothness near a point is read
-through a local inverse of one of the maps; this also gives smoothness in a parameter
-(`TauCeti.SmoothAlmostComplexStructure.contMDiff_glue_family`).
+the charts. The descent
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Descent")}`TauCeti.SmoothAlmostComplexStructure.descend`
+along a single surjective local diffeomorphism is the case of one map defined everywhere. The glued
+endomorphism at $`y` is $`dq_i \circ J i \circ dq_i^{-1}` read at a chosen preimage of $`y`, and its
+smoothness near a point is read through a local inverse of one of the maps; this also gives
+smoothness in a parameter ({forward}`TauCeti.SmoothAlmostComplexStructure.contMDiff_glue_family`).
 
-The usual source of the compatibility hypothesis is a family of transition maps: if `f ∘ T = f'`
-near `x'` for a map `T` that is pseudoholomorphic at `x'` from `J'` to `J`, then the compatibility
-holds at `T x'` and `x'`
-(`TauCeti.SmoothAlmostComplexStructure.mfderiv_apply_eq_of_eventuallyEq_comp`).
+The usual source of the compatibility hypothesis is a family of transition maps: if
+$`f \circ T = f'` near $`x'` for a map $`T` that is pseudoholomorphic at $`x'` from $`J'` to $`J`,
+then the compatibility holds at $`T(x')` and $`x'`
+({forward}`TauCeti.SmoothAlmostComplexStructure.mfderiv_apply_eq_of_eventuallyEq_comp`).
 
 ## Main definitions
 
-* `TauCeti.SmoothAlmostComplexStructure.glue`: the almost complex structure on `N` glued from
-  compatible structures `J i` along local diffeomorphisms `q i` whose images cover `N`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.glue`: the almost complex structure on $`N` glued
+  from compatible structures $`J(i)` along local diffeomorphisms $`q(i)` whose images cover $`N`.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.glue_apply_mfderiv`,
-  `TauCeti.SmoothAlmostComplexStructure.eq_glue_iff`: the differentials of the maps `q i` are
-  complex linear for the glued structure, and this characterizes it.
-* `TauCeti.SmoothAlmostComplexStructure.contMDiff_glue_family`: a family of structures depending
-  smoothly on a parameter glues to a family depending smoothly on the parameter.
-* `TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_glue`,
-  `TauCeti.SmoothAlmostComplexStructure.eq_glue_iff_isPseudoholomorphicAt`: equivalently, every
-  `q i` is pseudoholomorphic on `W i` from `J i` to the glued structure, and the glued structure is
-  the only almost complex structure on `N` with this property.
-* `TauCeti.SmoothAlmostComplexStructure.mfderiv_apply_eq_of_eventuallyEq_comp`: pseudoholomorphic
-  transition maps give the compatibility hypothesis.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.glue_apply_mfderiv`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff`: the differentials of the maps $`q(i)`
+  are complex linear for the glued structure, and this characterizes it.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.contMDiff_glue_family`: a family of structures
+  depending smoothly on a parameter glues to a family depending smoothly on the parameter.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_glue`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff_isPseudoholomorphicAt`: equivalently,
+  every $`q(i)` is pseudoholomorphic on $`W(i)` from $`J(i)` to the glued structure, and the glued
+  structure is the only almost complex structure on $`N` with this property.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mfderiv_apply_eq_of_eventuallyEq_comp`:
+  pseudoholomorphic transition maps give the compatibility hypothesis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.2 (almost complex structures).
 -/
 
@@ -82,11 +87,11 @@ section Transition
 variable {M M' : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [TopologicalSpace M'] [ChartedSpace H M'] [IsManifold I ∞ M']
 
-/-- **Compatibility from a pseudoholomorphic transition map.** Let `T` be a map from `M'` to `M`
-with `f ∘ T = f'` near `x'`, pseudoholomorphic at `x'` from `J'` to `J`, and suppose that `f` has
-injective differential at `T x'`. Then any two tangent vectors at `T x'` and `x'` with the same
-image under the differentials of `f` and `f'` are sent by `J` and `J'` to vectors with the same
-image. -/
+/-- *Compatibility from a pseudoholomorphic transition map.* Let {lean}`T` be a map from {lean}`M'`
+to {lean}`M` with $`f \circ T = f'` near {lean}`x'`, pseudoholomorphic at {lean}`x'` from {lean}`J'`
+to {lean}`J`, and suppose that {lean}`f` has injective differential at {lean}`T x'`. Then any two
+tangent vectors at {lean}`T x'` and {lean}`x'` with the same image under the differentials of
+{lean}`f` and {lean}`f'` are sent by {lean}`J` and {lean}`J'` to vectors with the same image. -/
 theorem mfderiv_apply_eq_of_eventuallyEq_comp (J : SmoothAlmostComplexStructure I M)
     (J' : SmoothAlmostComplexStructure I M') {f : M → N} {f' : M' → N} {T : M' → M} {x' : M'}
     (hfT : f ∘ T =ᶠ[𝓝 x'] f') (hT : IsPseudoholomorphicAt J' J T x')
@@ -113,11 +118,11 @@ variable {ι : Type*} {M : ι → Type*} [∀ i, TopologicalSpace (M i)] [∀ i,
       mfderiv I I' (q i) x v = mfderiv I I' (q j) x' v' →
         mfderiv I I' (q i) x (J i x v) = mfderiv I I' (q j) x' (J j x' v'))
 
-/-- The index of the chosen map whose image contains `y`. -/
+/-- The index of the chosen map whose image contains {lean}`y`. -/
 private def glueIndex (y : N) : ι :=
   (hcov y).choose
 
-/-- The chosen preimage of `y` in `W (glueIndex y)`. -/
+/-- The chosen preimage of {lean}`y` in $`W(\operatorname{glueIndex}(y))`. -/
 private def gluePoint (y : N) : M (glueIndex W hcov y) :=
   (hcov y).choose_spec.choose
 
@@ -129,9 +134,10 @@ omit [TopologicalSpace N] [∀ i, TopologicalSpace (M i)] in
 private theorem gluePoint_apply (y : N) : q (glueIndex W hcov y) (gluePoint W hcov y) = y :=
   (hcov y).choose_spec.choose_spec.2
 
-/-- The endomorphism `dq_i ∘ J i ∘ dq_i⁻¹` of the tangent space at `y`, read at the chosen preimage
-`x` of `y` under the chosen map `q i`. Tangent spaces of `N` are all the model space, so this is an
-endomorphism of the tangent space at `y` even though it is built at `q i x`. -/
+/-- The endomorphism $`dq_i \circ J i \circ dq_i^{-1}` of the tangent space at {lean}`y`, read at
+the chosen preimage $`x` of {lean}`y` under the chosen map $`q(i)`. Tangent spaces of {lean}`N` are
+all the model space, so this is an endomorphism of the tangent space at {lean}`y` even though it is
+built at $`q(i, x)`. -/
 private def glueEndomorphism (y : N) : TangentSpace I' y →L[ℝ] TangentSpace I' y :=
   (mfderiv I I' (q (glueIndex W hcov y)) (gluePoint W hcov y)).comp
     (((J (glueIndex W hcov y)).toEndomorphism (gluePoint W hcov y)).comp
@@ -174,8 +180,8 @@ variable {EΛ HΛ Λ : Type*} [NormedAddCommGroup EΛ] [NormedSpace ℝ EΛ] [To
   {IΛ : ModelWithCorners ℝ EΛ HΛ} [TopologicalSpace Λ] [ChartedSpace HΛ Λ]
 
 include hW in
-/-- For a family `K λ` of compatible structures depending smoothly on a parameter in `Λ`, the
-glued endomorphisms depend smoothly on the parameter and the point. -/
+/-- For a family $`K(\lambda)` of compatible structures depending smoothly on a parameter in
+{lean}`Λ`, the glued endomorphisms depend smoothly on the parameter and the point. -/
 private theorem contMDiff_glueEndomorphism_family
     {K : Λ → ∀ i, SmoothAlmostComplexStructure I (M i)}
     (hK : ∀ (l : Λ) ⦃i j : ι⦄ ⦃x : M i⦄ ⦃x' : M j⦄, x ∈ W i → x' ∈ W j → q i x = q j x' →
@@ -244,21 +250,21 @@ private theorem contMDiff_glueEndomorphism :
     fun i ↦ (J i).toEndomorphism.contMDiff.comp contMDiff_snd).comp
     (contMDiff_id.prodMk contMDiff_id)
 
-/-- **The glued almost complex structure.** Let `q i : M i → N` be smooth local diffeomorphisms on
-open sets `W i` whose images cover `N`, and let `J i` be smooth almost complex structures on the
-`M i` respecting the identifications of the maps: tangent vectors at points of the `W i` with the
-same image under the differentials are sent by the `J i` to vectors with the same image. The glued
-structure on `N` is characterized by `K (dq_i v) = dq_i (J i v)` on `W i`
-(`TauCeti.SmoothAlmostComplexStructure.glue_apply_mfderiv`,
-`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff`). -/
+/-- *The glued almost complex structure.* Let $`q i : M i \to N` be smooth local diffeomorphisms on
+open sets $`W(i)` whose images cover {lean}`N`, and let $`J(i)` be smooth almost complex structures
+on the $`M(i)` respecting the identifications of the maps: tangent vectors at points of the $`W(i)`
+with the same image under the differentials are sent by the $`J(i)` to vectors with the same image.
+The glued structure on {lean}`N` is characterized by $`K(dq_i(v)) = dq_i(J(i, v))` on $`W(i)`
+({forward}`TauCeti.SmoothAlmostComplexStructure.glue_apply_mfderiv`,
+{forward}`TauCeti.SmoothAlmostComplexStructure.eq_glue_iff`). -/
 def glue : SmoothAlmostComplexStructure I' N where
   toEndomorphism := ⟨glueEndomorphism W hq hcov J, contMDiff_glueEndomorphism W hq hcov J hJ hW⟩
   square_neg := glueEndomorphism_comp_square W hq hcov J hJ
 
-/-- For a family `K λ` of compatible smooth almost complex structures depending smoothly on a
-parameter `λ` in a manifold `Λ`, the glued structures depend smoothly on the parameter:
-`(λ, y) ↦ (glue (K λ))_y` is a smooth section of the tangent endomorphism bundle along the
-projection `Λ × N → N`. -/
+/-- For a family $`K(\lambda)` of compatible smooth almost complex structures depending smoothly on
+a parameter $`\lambda` in a manifold {lean}`Λ`, the glued structures depend smoothly on the
+parameter: $`(\lambda, y) \mapsto (\operatorname{glue}(K(\lambda)))_y` is a smooth section of the
+tangent endomorphism bundle along the projection $`\Lambda \times N \to N`. -/
 theorem contMDiff_glue_family {EΛ HΛ Λ : Type*} [NormedAddCommGroup EΛ] [NormedSpace ℝ EΛ]
     [TopologicalSpace HΛ] {IΛ : ModelWithCorners ℝ EΛ HΛ} [TopologicalSpace Λ]
     [ChartedSpace HΛ Λ] {K : Λ → ∀ i, SmoothAlmostComplexStructure I (M i)}
@@ -276,15 +282,15 @@ theorem contMDiff_glue_family {EΛ HΛ Λ : Type*} [NormedAddCommGroup EΛ] [Nor
         ((glue W hq hcov (K r.1) (hK r.1) hW).toEndomorphism r.2)) :=
   contMDiff_glueEndomorphism_family W hq hcov hW hK hKs
 
-/-- Every differential of every `q i` on `W i` is complex linear for `J i` and the glued
-structure: `K (dq_i v) = dq_i (J i v)`. -/
+/-- Every differential of every {lean}`q i` on {lean}`W i` is complex linear for {lean}`J i` and the
+glued structure: $`K(dq_i(v)) = dq_i(J(i, v))`. -/
 @[simp]
 theorem glue_apply_mfderiv {i : ι} {x : M i} (hx : x ∈ W i) (v : TangentSpace I x) :
     glue W hq hcov J hJ hW (q i x) (mfderiv I I' (q i) x v) = mfderiv I I' (q i) x (J i x v) :=
   glueEndomorphism_apply_mfderiv W hq hcov J hJ hx v
 
-/-- The glued structure is the only almost complex structure on `N` for which every differential
-of every `q i` on `W i` is complex linear. -/
+/-- The glued structure is the only almost complex structure on {lean}`N` for which every
+differential of every $`q(i)` on $`W(i)` is complex linear. -/
 theorem eq_glue_iff (K : SmoothAlmostComplexStructure I' N) :
     K = glue W hq hcov J hJ hW ↔
       ∀ (i : ι) (x : M i), x ∈ W i → ∀ v : TangentSpace I x,
@@ -295,15 +301,16 @@ theorem eq_glue_iff (K : SmoothAlmostComplexStructure I' N) :
   obtain ⟨v, rfl⟩ := ((hq i ⟨x, hx⟩).isInvertible_mfderiv (by simp)).surjective w
   rw [h i x hx, glue_apply_mfderiv W hq hcov J hJ hW hx]
 
-/-- Every `q i` is pseudoholomorphic at the points of `W i`, from `J i` to the glued structure. -/
+/-- Every {lean}`q i` is pseudoholomorphic at the points of {lean}`W i`, from {lean}`J i` to the
+glued structure. -/
 theorem isPseudoholomorphicAt_glue {i : ι} {x : M i} (hx : x ∈ W i) :
     IsPseudoholomorphicAt (J i) (glue W hq hcov J hJ hW) (q i) x :=
   isPseudoholomorphicAt_iff_mfderiv.2
     ⟨(hq i ⟨x, hx⟩).mdifferentiableAt (by simp),
       fun v ↦ (glue_apply_mfderiv W hq hcov J hJ hW hx v).symm⟩
 
-/-- The glued structure is the only almost complex structure on `N` for which every `q i` is
-pseudoholomorphic at the points of `W i`. -/
+/-- The glued structure is the only almost complex structure on {lean}`N` for which every $`q(i)` is
+pseudoholomorphic at the points of $`W(i)`. -/
 theorem eq_glue_iff_isPseudoholomorphicAt (K : SmoothAlmostComplexStructure I' N) :
     K = glue W hq hcov J hJ hW ↔
       ∀ (i : ι) (x : M i), x ∈ W i → IsPseudoholomorphicAt (J i) K (q i) x := by

@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.ClassArea
 public import TauCeti.Geometry.Symplectic.Manifold.PrestableMap.Class
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy of a pseudoholomorphic map on a nodal curve
 
-Applying `TauCeti.energy_eq_areaHom_mapFundamentalClass` on each normalization component
+Applying {name}`TauCeti.energy_eq_areaHom_mapFundamentalClass` on each normalization component
 of a smooth pseudoholomorphic map shows that the sum of the energies depends only on the
-integral class `normalizationClass u` for a fixed closed two-form. For a prestable
+integral class $`\operatorname{normalizationClass}(u)` for a fixed closed two-form. For a prestable
 map it equals the area of the class pushed forward by the descended map from the nodal
 quotient. This uses integration only on the smooth components; in particular each component
 is counted even when their images coincide.
 
 ## Main results
 
-* `TauCeti.sum_energy_eq_areaHom_normalizationClass`: additivity in arbitrary genera.
-* `TauCeti.IsPrestableMap.sum_energy_eq_areaHom_lift`: the nodal quotient formula.
+* {forward}`TauCeti.sum_energy_eq_areaHom_normalizationClass`: additivity in arbitrary genera.
+* {forward}`TauCeti.IsPrestableMap.sum_energy_eq_areaHom_lift`: the nodal quotient formula.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Lemma 2.2.1 (energy identity) and §5.1 (stable maps).
 -/
 

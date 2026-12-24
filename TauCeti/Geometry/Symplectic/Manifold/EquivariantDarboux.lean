@@ -12,48 +12,52 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.Topology
 import TauCeti.Geometry.Symplectic.Darboux.Basic
 import TauCeti.Logic.Equiv.PartialEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant Darboux theorem on manifolds
 
-Let a compact group `G`, itself a manifold without boundary, act smoothly on a finite-dimensional
-manifold `M` without boundary, preserving a symplectic form `σ`, and let `x₀` be a fixed point of
-the action. The **equivariant Darboux theorem**
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_equivariant_darbouxChart`) gives a smooth chart
-`chart` of `M` around `x₀`, with values in the model space `E = T_{x₀} M` and `chart x₀ = 0`, such
-that
+Let a compact group $`G`, itself a manifold without boundary, act smoothly on a finite-dimensional
+manifold $`M` without boundary, preserving a symplectic form $`\sigma`, and let $`x_0` be a fixed
+point of the action. The *equivariant Darboux theorem*
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_equivariant_darbouxChart`) gives a smooth chart
+$`\operatorname{chart}` of $`M` around $`x_0`, with values in the model space $`E = T_{x_0} M` and
+$`\operatorname{chart}(x_0) = 0`, such that
 
-* its source is `G`-invariant and `G` acts in it linearly, through the isotropy representation
-  `g ↦ d(g • ·)_{x₀}` of `G` on `T_{x₀} M`: `chart (g • x) = d(g • ·)_{x₀} (chart x)`;
-* it carries `σ` to the constant form `σ_{x₀}` on `T_{x₀} M`: for every `x` in its source,
-  `σ_x (v, w) = σ_{x₀} (d chart_x v, d chart_x w)`;
-* its source is preconnected, and a point of it is fixed by `G` exactly when its image is fixed by
+* its source is $`G`-invariant and $`G` acts in it linearly, through the isotropy representation
+  $`g \mapsto d(g \cdot \cdot)_{x_0}` of $`G` on $`T_{x_0} M`:
+  $`\operatorname{chart}(g \cdot x) = d(g \cdot \cdot)_{x_0}(\operatorname{chart}(x))`;
+* it carries $`\sigma` to the constant form $`\sigma_{x_0}` on $`T_{x_0} M`: for every $`x` in its
+  source, $`\sigma_x(v, w) = \sigma_{x_0}(d\operatorname{chart}_x(v), d\operatorname{chart}_x(w))`;
+* its source is preconnected, and a point of it is fixed by $`G` exactly when its image is fixed by
   the isotropy representation.
 
 So near a fixed point a compact symplectic action is its linear isotropy representation on the
-symplectic vector space `(T_{x₀} M, σ_{x₀})`, and the fixed set is, in symplectic coordinates, the
-subspace of invariant vectors, which is symplectic
-(`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation`). This is the
-local model from which the weight normal form of a torus action near a fixed point, and with it
-the local form of its moment map, are read off.
+symplectic vector space $`(T_{x_0} M, \sigma_{x_0})`, and the fixed set is, in symplectic
+coordinates, the subspace of invariant vectors, which is symplectic
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Invariants")}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectic_invariants_tangentRepresentation`).
+This is the local model from which the weight normal form of a torus action near a fixed point, and
+with it the local form of its moment map, are read off.
 
 The proof composes two equivariant linearizations. Bochner's theorem
-(`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`) gives a chart `e` at `x₀` in which
-`G` acts through its isotropy representation `ρ` and whose derivative at `x₀` is the identity. The
-form `σ` read in `e` is a closed `ρ`-invariant two-form on the target of `e`, equal to `σ_{x₀}` at
-the origin. The flat equivariant Darboux theorem
-(`TauCeti.exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq`), an equivariant Moser
-argument, gives a diffeomorphism `ψ` of `E`, commuting with `ρ` near the origin, which pulls this
-form back to the constant `σ_{x₀}`, and the chart is `ψ⁻¹ ∘ e`, restricted to the connected
-component of `x₀` in its source, which every `g` maps to itself. Compactness of `G` makes the
-operators `ρ g` a bounded set, which is what the Moser argument needs to find invariant
-neighbourhoods.
+({name}`TauCeti.exists_equivariant_contMDiff_chart_of_compactSpace`) gives a chart $`e` at $`x_0` in
+which $`G` acts through its isotropy representation $`\rho` and whose derivative at $`x_0` is the
+identity. The form $`\sigma` read in $`e` is a closed $`\rho`-invariant two-form on the target of
+$`e`, equal to $`\sigma_{x_0}` at the origin. The flat equivariant Darboux theorem
+({name}`TauCeti.exists_equivariant_diffeomorph_compContinuousLinearMap_fderiv_eq`), an equivariant
+Moser argument, gives a diffeomorphism $`\psi` of $`E`, commuting with $`\rho` near the origin,
+which pulls this form back to the constant $`\sigma_{x_0}`, and the chart is $`\psi^{-1} \circ e`,
+restricted to the connected component of $`x_0` in its source, which every $`g` maps to itself.
+Compactness of $`G` makes the operators $`\rho g` a bounded set, which is what the Moser argument
+needs to find invariant neighbourhoods.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984 (the equivariant Darboux theorem, by an equivariant Moser argument).
-* S. Bochner, *Compact groups of differentiable transformations*, Ann. of Math. (2) 46 (1945),
+* S. Bochner, _Compact groups of differentiable transformations_, Ann. of Math. (2) 46 (1945),
   372–381 (linearization of compact group actions at fixed points).
 -/
 
@@ -79,11 +83,12 @@ variable {e : OpenPartialHomeomorph M E} {G : Type*} (he : ContMDiffOn I 𝓘(�
   (hes : ContMDiffOn 𝓘(ℝ, E) I ∞ e.symm e.target)
 
 include he hes in
-/-- Let `e` be a chart in which `g • ·` acts by the linear map `ρ g`, and in which the form `η` on
-`M` reads as the flat form `η'`. Let `ψ` be a diffeomorphism of `E` which commutes with `ρ` on a
-`ρ`-invariant open neighbourhood `U` of `0` and pulls `η'` back to the constant `η' 0` there. Then
-`ψ⁻¹ ∘ e`, on the points sent into `ψ '' U`, is a chart in which `g • ·` still acts by `ρ g` and in
-which `η` reads as the constant `η' 0`. -/
+/-- Let {lean}`e` be a chart in which $`g \cdot \cdot` acts by the linear map $`\rho g`, and in
+which the form {lean}`η` on {lean}`M` reads as the flat form {lean}`η'`. Let {lean}`ψ` be a
+diffeomorphism of {lean}`E` which commutes with {lean}`ρ` on a {lean}`ρ`-invariant open
+neighbourhood {lean}`U` of $`0` and pulls {lean}`η'` back to the constant {lean}`η' 0` there. Then
+$`\psi^{-1} \circ e`, on the points sent into $`\psi '' U`, is a chart in which $`g \cdot \cdot`
+still acts by $`\rho g` and in which {lean}`η` reads as the constant {lean}`η' 0`. -/
 private theorem exists_chart_comp_symm [SMul G M] {ρ : G → E →L[ℝ] E}
     (hequiv : ∀ g : G, ∀ z ∈ e.source, g • z ∈ e.source ∧ e (g • z) = ρ g (e z)) {k : ℕ}
     {η : RoughForm I M ℝ k} {η' : E → E [⋀^Fin k]→L[ℝ] ℝ}
@@ -137,8 +142,9 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M]
   [ContMDiffSMul IG I ∞ G M]
 
 /-- The equivariant Darboux chart before its restriction to the connected component of the fixed
-point: a smooth chart at `x₀` with `G`-invariant source in which `G` acts through its isotropy
-representation and which pulls the constant form `form_{x₀}` back to `form`. -/
+point: a smooth chart at {lean}`x₀` with {lean}`G`-invariant source in which {lean}`G` acts through
+its isotropy representation and which pulls the constant form $`\operatorname{form}_{x_0}` back to
+{lean}`form`. -/
 private theorem IsSymplectic.exists_equivariant_darbouxChart_aux {form : SmoothTwoForm I M}
     (hform : form.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun y : M ↦ g • y)
@@ -201,13 +207,15 @@ private theorem IsSymplectic.exists_equivariant_darbouxChart_aux {form : SmoothT
   rw [SmoothBundleForm.eval₂_apply, hcη x hx, hvec]
   exact (hη0 _ _).trans (hform.isNondegenerate.symplecticFormAt_apply x₀ _ _).symm
 
-/-- **The equivariant Darboux theorem.** Let a compact group `G`, a manifold without boundary, act
-smoothly on a finite-dimensional manifold `M` without boundary, preserving a symplectic form
-`form`, and let `x₀` be a fixed point. Then there is a smooth chart `chart` of `M` around `x₀`,
-with values in `E = T_{x₀} M` and `chart x₀ = 0`, whose source is `G`-invariant, in which `G` acts
-through its isotropy representation `g ↦ d(g • ·)_{x₀}`, and which pulls the constant form
-`form_{x₀}` back to `form`. Its source is preconnected, and a point of the source is fixed by `G`
-exactly when its image is fixed by the isotropy representation. -/
+/-- *The equivariant Darboux theorem.* Let a compact group {lean}`G`, a manifold without boundary,
+act smoothly on a finite-dimensional manifold {lean}`M` without boundary, preserving a symplectic
+form {lean}`form`, and let {lean}`x₀` be a fixed point. Then there is a smooth chart
+$`\operatorname{chart}` of {lean}`M` around {lean}`x₀`, with values in $`E = T_{x_0} M` and
+$`\operatorname{chart}(x_0) = 0`, whose source is {lean}`G`-invariant, in which {lean}`G` acts
+through its isotropy representation $`g \mapsto d(g \cdot \cdot)_{x_0}`, and which pulls the
+constant form $`\operatorname{form}_{x_0}` back to {lean}`form`. Its source is preconnected, and a
+point of the source is fixed by {lean}`G` exactly when its image is fixed by the isotropy
+representation. -/
 theorem IsSymplectic.exists_equivariant_darbouxChart {form : SmoothTwoForm I M}
     (hform : form.IsSymplectic)
     (hG : ∀ g : G, SmoothForm.mpullback (fun y : M ↦ g • y)

@@ -15,64 +15,69 @@ import TauCeti.LinearAlgebra.Complex.LinearPart
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
 import TauCeti.Topology.UnitInterval.Contractible
 import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary trivializations of the tangent bundle along maps from contractible spaces
 
-Let `σ` be a smooth two-form on a manifold `M` modelled on a finite-dimensional space `E`, and `J`
-a smooth almost complex structure compatible with `σ`, so that `σ(·, J ·)` is a Riemannian metric
-and `(TM, J)` is a complex vector bundle. Let `G` be a complex inner product space with
-`dim_ℝ E = 2 dim_ℂ G`, such as `ℂⁿ`. Along a continuous map `f : Y → M` from a contractible
-paracompact R₁ space `Y`, for instance a disc or the domain of a cap of a loop, this file
-constructs a **unitary frame** of `TM`
-(`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame`): real-linear isomorphisms
-`φ y : G ≃ T_(f y) M`, continuous into the tangent bundle, with
+Let $`\sigma` be a smooth two-form on a manifold $`M` modelled on a finite-dimensional space $`E`,
+and $`J` a smooth almost complex structure compatible with $`\sigma`, so that
+$`\sigma(\cdot, J \cdot)` is a Riemannian metric and $`(TM, J)` is a complex vector bundle. Let $`G`
+be a complex inner product space with $`\dim_{\mathbb{R}} E = 2 \dim_{\mathbb{C}} G`, such as
+$`\mathbb{C}^n`. Along a continuous map $`f : Y \to M` from a contractible paracompact R₁ space
+$`Y`, for instance a disc or the domain of a cap of a loop, this file constructs a *unitary frame*
+of $`TM` ({forward}`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame`): real-linear
+isomorphisms $`\varphi y : G \simeq T_{f y} M`, continuous into the tangent bundle, with
 
-* `φ y (i v) = J (φ y v)`: each `φ y` is complex linear;
-* `σ(φ y v, J φ y w) = Re ⟪v, w⟫`: each `φ y` is an isometry for the metric of `J`;
-* `σ(φ y v, φ y w) = Im ⟪v, w⟫`: each `φ y` carries the standard symplectic form of `G` to `σ`.
+* $`\varphi y(i v) = J(\varphi y(v))`: each $`\varphi y` is complex linear;
+* $`\sigma(\varphi y(v), J \varphi y(w)) = \operatorname{Re} \langle v, w \rangle`: each
+  $`\varphi y` is an isometry for the metric of $`J`;
+* $`\sigma(\varphi y(v), \varphi y(w)) = \operatorname{Im} \langle v, w \rangle`: each $`\varphi y`
+  carries the standard symplectic form of $`G` to $`\sigma`.
 
-So `f^* TM` has a symplectic trivialization, compatible with `J`. In Hamiltonian Floer theory this
+So $`f^* TM` has a symplectic trivialization, compatible with $`J`. In Hamiltonian Floer theory this
 is the trivialization of the tangent bundle over a cap of a contractible orbit in which the
 linearized flow along the orbit becomes a path of symplectic matrices, the path whose
 Conley–Zehnder index grades the capped orbit. Any two unitary frames along the same map differ by
-a family of unitary automorphisms of `G`
-(`TauCeti.SymplecticForm.inner_symm_apply_symm_apply_of_unitary`).
+a family of unitary automorphisms of $`G`
+({name}`TauCeti.SymplecticForm.inner_symm_apply_symm_apply_of_unitary`).
 
-More generally every frame of the complex vector bundle `(TM, J)` along a continuous map from any
+More generally every frame of the complex vector bundle $`(TM, J)` along a continuous map from any
 space is normalized fibrewise to a unitary frame, which only depends on the frame at each point
-(`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame_of_frame`). The normalization
-works as well for a family of compatible complex structures `K y` that depends on the parameter `y`
-and not only on the point `f y`, such as the pullbacks of a complex structure on the vertical
-bundle of a mapping torus to its fibres
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_frame`). Along maps
-from contractible spaces, such families have unitary frames whenever they carry continuous families
-of tangent vectors to continuous families
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_family`): the
-complex-linear part for `K` of a frame of `(TM, J)` is a complex frame for `K`. Along a path
-with a seam map `D` from its start to its end, preserving `σ` and complex linear for these
-structures, this gives a unitary frame carried along the seam by `D`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`): a complex frame
-along the path, corrected by a path of complex automorphisms from the identity to its defect along
-the seam, normalized fibrewise. For a loop and the identity seam map it is a unitary frame that
-closes up (`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame_loop`). This is a
-periodic unitary trivialization along a reference loop, in which the Conley–Zehnder indices of the
-orbits graded through cylinders to that loop are read.
+({forward}`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame_of_frame`). The
+normalization works as well for a family of compatible complex structures $`K(y)` that depends on
+the parameter $`y` and not only on the point $`f(y)`, such as the pullbacks of a complex structure
+on the vertical bundle of a mapping torus to its fibres
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_frame`). Along
+maps from contractible spaces, such families have unitary frames whenever they carry continuous
+families of tangent vectors to continuous families
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_family`): the
+complex-linear part for $`K` of a frame of $`(TM, J)` is a complex frame for $`K`. Along a path with
+a seam map $`D` from its start to its end, preserving $`\sigma` and complex linear for these
+structures, this gives a unitary frame carried along the seam by $`D`
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`): a complex
+frame along the path, corrected by a path of complex automorphisms from the identity to its defect
+along the seam, normalized fibrewise. For a loop and the identity seam map it is a unitary frame
+that closes up ({forward}`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame_loop`).
+This is a periodic unitary trivialization along a reference loop, in which the Conley–Zehnder
+indices of the orbits graded through cylinders to that loop are read.
 
-The construction starts from a frame of the complex vector bundle `(TM, J)` along `f`
-(`TauCeti.ContMDiffAlmostComplexStructure.exists_continuous_frame`), which exists because `Y` is
-contractible, and normalizes it
-fibrewise by the unitarization of `TauCeti.SymplecticForm.unitarization`: the metric change
-transport of the metric it pulls back to `G`. That metric depends continuously on `y`, since `σ`
-evaluated on continuous families of tangent vectors is continuous
-(`TauCeti.IsSmoothForm.continuous_apply`), and the transport depends continuously on the metric
-(`ContinuousLinearMap.continuousOn_metricChangeTransport`).
+The construction starts from a frame of the complex vector bundle $`(TM, J)` along $`f`
+({name}`TauCeti.ContMDiffAlmostComplexStructure.exists_continuous_frame`), which exists because $`Y`
+is contractible, and normalizes it fibrewise by the unitarization of
+{name}`TauCeti.SymplecticForm.unitarization`: the metric change transport of the metric it pulls
+back to $`G`. That metric depends continuously on $`y`, since $`\sigma` evaluated on continuous
+families of tangent vectors is continuous ({name}`TauCeti.IsSmoothForm.continuous_apply`), and the
+transport depends continuously on the metric
+({name}`ContinuousLinearMap.continuousOn_metricChangeTransport`).
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 2.6 (symplectic vector bundles and their unitary trivializations).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2 (trivializations over caps and the Conley–Zehnder grading).
 -/
 
@@ -109,15 +114,17 @@ private theorem unitarization_apply_congr (hJ : σ.Compatible J) {a b : M} (hab 
   rfl
 
 omit [FiniteDimensional ℝ E] in
-/-- **The unitarization of a complex frame for a family of complex structures.** Let `σ` be a
-fiberwise nondegenerate two-form on `M`, `G` a complex inner product space, `f : Y → M` a
-continuous map and `K y` a complex structure on `T_(f y) M` compatible with `σ` for every `y`,
-which may depend on `y` and not only on the point `f y`. Every frame `φ₀` along `f`, continuous
-into the tangent bundle, with every `φ₀ y` complex linear for `K y`, is normalized fibrewise to
-real-linear isomorphisms `φ y : G ≃ T_(f y) M`, continuous into the tangent bundle, which are
-complex linear for `K y` and carry the Hermitian inner product of `G` to the one of `(σ, K y)`: the
-metric `σ(·, K y ·)` restricts to `Re ⟪·, ·⟫` and `σ` to the standard symplectic form
-`Im ⟪·, ·⟫`. Each `φ y` is the unitarization of `φ₀ y` for `σ` and `K y`. -/
+/-- *The unitarization of a complex frame for a family of complex structures.* Let {lean}`σ` be a
+fiberwise nondegenerate two-form on {lean}`M`, {lean}`G` a complex inner product space,
+$`f : Y \to M` a continuous map and $`K(y)` a complex structure on $`T_{f y} M` compatible with
+{lean}`σ` for every $`y`, which may depend on $`y` and not only on the point $`f(y)`. Every frame
+{lean}`φ₀` along {lean}`f`, continuous into the tangent bundle, with every $`\varphi_0 y` complex
+linear for $`K(y)`, is normalized fibrewise to real-linear isomorphisms
+$`\varphi y : G \simeq T_{f y} M`, continuous into the tangent bundle, which are complex linear for
+$`K(y)` and carry the Hermitian inner product of {lean}`G` to the one of $`(\sigma, K y)`: the
+metric $`\sigma(\cdot, K y \cdot)` restricts to $`\operatorname{Re} \langle \cdot, \cdot \rangle`
+and {lean}`σ` to the standard symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle`.
+Each $`\varphi y` is the unitarization of $`\varphi_0 y` for {lean}`σ` and $`K(y)`. -/
 theorem IsNondegenerate.exists_continuous_unitary_frame_of_frame (h : σ.IsNondegenerate)
     (hf : Continuous f) {K : ∀ y, AlmostComplexStructure (TangentSpace I (f y))}
     (hK : ∀ y, (h.symplecticFormAt (f y)).Compatible (K y))
@@ -166,15 +173,17 @@ theorem IsNondegenerate.exists_continuous_unitary_frame_of_frame (h : σ.IsNonde
     exact (hK y).apply_unitarization_unitarization (φ₀ y).injective (hφ₀K y) v w
 
 omit [FiniteDimensional ℝ E] in
-/-- **The unitarization of a complex frame.** Let `σ` be a smooth two-form on `M` with a
-compatible smooth almost complex structure `J`, and `G` a complex inner product space of half the
-real dimension of `M`. Along a continuous map `f : Y → M`, every frame `φ₀` of the complex vector
-bundle `(TM, J)`, continuous into the tangent bundle and complex linear, is normalized fibrewise
-to real-linear isomorphisms `φ y : G ≃ T_(f y) M`, continuous into the tangent bundle, which are
-complex linear and carry the Hermitian inner product of `G` to the one of `(σ, J)`: the metric
-`σ(·, J ·)` restricts to `Re ⟪·, ·⟫` and `σ` to the standard symplectic form `Im ⟪·, ·⟫`. Each
-`φ y` only depends on the point `f y` and on `φ₀ y`: wherever `f` and `φ₀` take the same values,
-so does `φ`. -/
+/-- *The unitarization of a complex frame.* Let {lean}`σ` be a smooth two-form on {lean}`M` with a
+compatible smooth almost complex structure {lean}`J`, and {lean}`G` a complex inner product space of
+half the real dimension of {lean}`M`. Along a continuous map $`f : Y \to M`, every frame {lean}`φ₀`
+of the complex vector bundle $`(TM, J)`, continuous into the tangent bundle and complex linear, is
+normalized fibrewise to real-linear isomorphisms $`\varphi y : G \simeq T_{f y} M`, continuous into
+the tangent bundle, which are complex linear and carry the Hermitian inner product of {lean}`G` to
+the one of $`(\sigma, J)`: the metric $`\sigma(\cdot, J \cdot)` restricts to
+$`\operatorname{Re} \langle \cdot, \cdot \rangle` and {lean}`σ` to the standard symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. Each $`\varphi y` only depends on the point
+$`f(y)` and on $`\varphi_0 y`: wherever {lean}`f` and {lean}`φ₀` take the same values, so does
+$`\varphi`. -/
 theorem Compatible.exists_continuous_unitary_frame_of_frame (hJ : σ.Compatible J)
     (hf : Continuous f) {φ₀ : ∀ y, G ≃L[ℝ] TangentSpace I (f y)}
     (hφ₀ : Continuous fun q : Y × G ↦ (⟨f q.1, φ₀ q.1 q.2⟩ : TangentBundle I M))
@@ -193,12 +202,14 @@ theorem Compatible.exists_continuous_unitary_frame_of_frame (hJ : σ.Compatible 
     rw [hφ, hφ]
     exact unitarization_apply_congr hJ hy hφy v⟩
 
-/-- **Unitary trivializations along maps from contractible spaces.** Let `σ` be a smooth two-form
-on `M` with a compatible smooth almost complex structure `J`, and `G` a complex inner product space
-of half the real dimension of `M`. Along a continuous map `f` from a contractible paracompact R₁
-space, there are real-linear isomorphisms `φ y : G ≃ T_(f y) M`, continuous into the tangent bundle,
-which are complex linear and carry the Hermitian inner product of `G` to the one of `(σ, J)`: the
-metric `σ(·, J ·)` restricts to `Re ⟪·, ·⟫` and `σ` to the standard symplectic form `Im ⟪·, ·⟫`. -/
+/-- *Unitary trivializations along maps from contractible spaces.* Let {lean}`σ` be a smooth
+two-form on {lean}`M` with a compatible smooth almost complex structure {lean}`J`, and {lean}`G` a
+complex inner product space of half the real dimension of {lean}`M`. Along a continuous map
+{lean}`f` from a contractible paracompact R₁ space, there are real-linear isomorphisms
+$`\varphi y : G \simeq T_{f y} M`, continuous into the tangent bundle, which are complex linear and
+carry the Hermitian inner product of {lean}`G` to the one of $`(\sigma, J)`: the metric
+$`\sigma(\cdot, J \cdot)` restricts to $`\operatorname{Re} \langle \cdot, \cdot \rangle` and
+{lean}`σ` to the standard symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle`. -/
 theorem Compatible.exists_continuous_unitary_frame [Fact (finrank ℝ E = 2 * finrank ℂ G)]
     [R1Space Y] [ParacompactSpace Y] [ContractibleSpace Y] (hJ : σ.Compatible J)
     (hf : Continuous f) :
@@ -212,14 +223,15 @@ theorem Compatible.exists_continuous_unitary_frame [Fact (finrank ℝ E = 2 * fi
     fun y v ↦ (hφ₀J y v).trans (J.toContMDiff_apply 0 (f y) _)
   exact ⟨φ, hφ, hφJ, hφg, hφσ⟩
 
-/-- **Unitary frames for a family of complex structures along maps from contractible spaces.** Let
-`σ` be a fiberwise nondegenerate two-form on `M`, `G` a complex inner product space of half the real
-dimension of `M`, `f` a continuous map from a contractible paracompact R₁ space `Y`, and `K y` a
-complex structure on `T_(f y) M` compatible with `σ` for every `y`, which may depend on `y` and not
-only on `f y`, and which carries continuous families of tangent vectors along `f` to continuous
-families. Then there are real-linear isomorphisms `φ y : G ≃ T_(f y) M`, continuous into the
-tangent bundle, which are complex linear for `K y` and carry the Hermitian inner product of `G` to
-the one of `(σ, K y)`. -/
+/-- *Unitary frames for a family of complex structures along maps from contractible spaces.* Let
+{lean}`σ` be a fiberwise nondegenerate two-form on {lean}`M`, {lean}`G` a complex inner product
+space of half the real dimension of {lean}`M`, {lean}`f` a continuous map from a contractible
+paracompact R₁ space {lean}`Y`, and $`K(y)` a complex structure on $`T_{f y} M` compatible with
+{lean}`σ` for every $`y`, which may depend on $`y` and not only on $`f(y)`, and which carries
+continuous families of tangent vectors along {lean}`f` to continuous families. Then there are
+real-linear isomorphisms $`\varphi y : G \simeq T_{f y} M`, continuous into the tangent bundle,
+which are complex linear for $`K(y)` and carry the Hermitian inner product of {lean}`G` to the one
+of $`(\sigma, K y)`. -/
 theorem IsNondegenerate.exists_continuous_unitary_frame_of_family [T2Space M]
     [SigmaCompactSpace M] [Fact (finrank ℝ E = 2 * finrank ℂ G)] [R1Space Y] [ParacompactSpace Y]
     [ContractibleSpace Y] (h : σ.IsNondegenerate) (hf : Continuous f)
@@ -279,13 +291,14 @@ theorem IsNondegenerate.exists_continuous_unitary_frame_of_family [T2Space M]
   exact ⟨φ, hφc, hφK, hφg, hφσ⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **Seamed unitary frames along paths.** Let `σ` be a fiberwise nondegenerate two-form on `M`,
-`G` a complex inner product space, `f : [0, 1] → M` a continuous path, `K t` complex structures on
-the tangent spaces `T_(f t) M` compatible with `σ`, and `D : T_(f 0) M ≃ T_(f 1) M` a seam map
-preserving `σ` and complex linear from `K 0` to `K 1`. Every frame `φ₀` along `f`, continuous into
-the tangent bundle and complex linear for `K`, gives a unitary frame `φ` along `f`, as in
-`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_frame`, which is carried
-along the seam by `D`: `φ 1 = D ∘ φ 0`. -/
+/-- *Seamed unitary frames along paths.* Let {lean}`σ` be a fiberwise nondegenerate two-form on
+{lean}`M`, {lean}`G` a complex inner product space, $`f : [0, 1] \to M` a continuous path, $`K(t)`
+complex structures on the tangent spaces $`T_{f t} M` compatible with {lean}`σ`, and
+$`D : T_{f 0} M \simeq T_{f 1} M` a seam map preserving {lean}`σ` and complex linear from
+{lean}`K 0` to {lean}`K 1`. Every frame {lean}`φ₀` along {lean}`f`, continuous into the tangent
+bundle and complex linear for {lean}`K`, gives a unitary frame $`\varphi` along {lean}`f`, as in
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_frame`, which is
+carried along the seam by {lean}`D`: $`\varphi 1 = D \circ \varphi 0`. -/
 theorem IsNondegenerate.exists_continuous_unitary_frame_seam (h : σ.IsNondegenerate)
     {f : unitInterval → M} (hf : Continuous f)
     {K : ∀ t, AlmostComplexStructure (TangentSpace I (f t))}
@@ -332,14 +345,14 @@ theorem IsNondegenerate.exists_continuous_unitary_frame_seam (h : σ.IsNondegene
   exact SymplecticForm.unitarization_comp (D : TangentSpace I (f 0) →ₗ[ℝ] TangentSpace I (f 1))
     (fun a b ↦ by simp only [IsNondegenerate.symplecticFormAt_apply]; exact hDσ a b) hDK _ v
 
-/-- **Periodic unitary frames along loops.** Let `σ` be a smooth two-form on `M` with a compatible
-smooth almost complex structure `J`, and `G` a complex inner product space of half the real
-dimension of `M`. Along every continuous loop `f : [0, 1] → M`, `f 0 = f 1`, there is a unitary
-frame of the tangent bundle, as in
-`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame`, that takes the same value at
-the two ends of the loop. It is the seamed unitary frame
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`) of a frame of the
-complex vector bundle `(TM, J)` along the loop, for the identity seam map. -/
+/-- *Periodic unitary frames along loops.* Let {lean}`σ` be a smooth two-form on {lean}`M` with a
+compatible smooth almost complex structure {lean}`J`, and {lean}`G` a complex inner product space of
+half the real dimension of {lean}`M`. Along every continuous loop $`f : [0, 1] \to M`,
+{lean}`f 0 = f 1`, there is a unitary frame of the tangent bundle, as in
+{name}`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame`, that takes the same value
+at the two ends of the loop. It is the seamed unitary frame
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`) of a frame of
+the complex vector bundle $`(TM, J)` along the loop, for the identity seam map. -/
 theorem Compatible.exists_continuous_unitary_frame_loop [Fact (finrank ℝ E = 2 * finrank ℂ G)]
     (hJ : σ.Compatible J) {f : unitInterval → M} (hf : Continuous f) (hf₀₁ : f 0 = f 1) :
     ∃ φ : ∀ t, G ≃L[ℝ] TangentSpace I (f t),

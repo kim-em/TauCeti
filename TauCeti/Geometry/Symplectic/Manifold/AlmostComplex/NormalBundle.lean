@@ -14,81 +14,88 @@ import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 import TauCeti.Topology.VectorBundle.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex normal bundle of an almost complex submanifold
 
-Let `f : M → N` be a smooth embedding into a manifold with a smooth almost complex structure `J`,
-and suppose that the tangent spaces of the embedded submanifold are `J`-invariant: `J` maps the
-range of `df_x` into itself at every point `x`. This holds for a pseudoholomorphic embedding of a
-Riemann surface, `df ∘ j = J ∘ df`
-(`TauCeti.SmoothEmbedding.mapsTo_tangentRange_of_isPseudoholomorphicAt`). Then `J` descends to
-the intrinsic normal spaces `N_x = T_{f x} N ⧸ range (df_x)`
-(`Manifold.IsImmersion.NormalSpace`): the normal complex structure
-(`TauCeti.SmoothEmbedding.normalComplexStructureAt`) is the endomorphism of `N_x` with
-`J_N [v] = [J v]` for ambient tangent vectors `v`. Its underlying linear map is that of the
-quotient almost complex structure (`TauCeti.AlmostComplexStructure.quotient`), as
-`TauCeti.SmoothEmbedding.normalComplexStructureAt_toLinearMap` records, so it squares to `-1`. In
-other words the normal projection `T_{f x} N → N_x` is complex linear
-(`TauCeti.AlmostComplexStructure.isComplexLinearMap_mkQ`). A map `v` with `v ∘ f = g ∘ u` near
-`x`, pseudoholomorphic at `f x`, induces a complex linear normal map from the normal space of `f`
-at `x` to that of `g` at `u x` (`TauCeti.SmoothEmbedding.normalMap_normalComplexStructureAt`). For
-`v` the identity this covers reparametrizations `g = f ∘ φ`.
+Let $`f : M \to N` be a smooth embedding into a manifold with a smooth almost complex structure
+$`J`, and suppose that the tangent spaces of the embedded submanifold are $`J`-invariant: $`J` maps
+the range of $`df_x` into itself at every point $`x`. This holds for a pseudoholomorphic embedding
+of a Riemann surface, $`df \circ j = J \circ df`
+({forward}`TauCeti.SmoothEmbedding.mapsTo_tangentRange_of_isPseudoholomorphicAt`). Then $`J`
+descends to the intrinsic normal spaces $`N_x = T_{f(x)} N / \operatorname{range}(df_x)`
+({name}`Manifold.IsImmersion.NormalSpace`): the normal complex structure
+({forward}`TauCeti.SmoothEmbedding.normalComplexStructureAt`) is the endomorphism of $`N_x` with
+$`J_N [v] = [J v]` for ambient tangent vectors $`v`. Its underlying linear map is that of the
+quotient almost complex structure ({name}`TauCeti.AlmostComplexStructure.quotient`), as
+{forward}`TauCeti.SmoothEmbedding.normalComplexStructureAt_toLinearMap` records, so it squares to
+$`-1`. In other words the normal projection $`T_{f x} N \to N_x` is complex linear
+({name}`TauCeti.AlmostComplexStructure.isComplexLinearMap_mkQ`). A map $`v` with
+$`v \circ f = g \circ u` near $`x`, pseudoholomorphic at $`f(x)`, induces a complex linear normal
+map from the normal space of $`f` at $`x` to that of $`g` at $`u(x)`
+({forward}`TauCeti.SmoothEmbedding.normalMap_normalComplexStructureAt`). For $`v` the identity this
+covers reparametrizations $`g = f \circ \varphi`.
 
-These complex structures vary smoothly. With the intrinsic normal bundle of a `C^n` embedding,
-which is a `C^m` vector bundle for `m + 1 ≤ n`, the map `ν ↦ J_N ν` of total spaces is `C^m`
-(`TauCeti.SmoothEmbedding.contMDiff_normalComplexStructureAt`), since on ambient representatives it
-is `J` applied along `f`, which is smooth, followed by the smooth normal projection. So `J_N` is a
-continuous complex structure on the normal bundle
-(`TauCeti.SmoothEmbedding.normalComplexStructure`), and the normal bundle is a complex vector bundle
-(`TauCeti.Bundle.ContinuousComplexStructure.Fiber`), whose fibres are the normal spaces with
-`J_N` as multiplication by `i`. Since `J_N` is a `C^m` section of the endomorphism bundle
-(`TauCeti.SmoothEmbedding.contMDiff_normalComplexStructure`), this complex vector bundle is
-`C^m` (`TauCeti.SmoothEmbedding.contMDiffVectorBundle_normalComplexStructure`). For an
-embedded pseudoholomorphic curve `C` in an almost complex four-manifold it is the complex normal
-line bundle `N_C` of `C`.
+These complex structures vary smoothly. With the intrinsic normal bundle of a $`C^n` embedding,
+which is a $`C^m` vector bundle for $`m + 1 \le n`, the map $`\nu \mapsto J_N \nu` of total spaces
+is $`C^m` ({forward}`TauCeti.SmoothEmbedding.contMDiff_normalComplexStructureAt`), since on ambient
+representatives it is $`J` applied along $`f`, which is smooth, followed by the smooth normal
+projection. So $`J_N` is a continuous complex structure on the normal bundle
+({forward}`TauCeti.SmoothEmbedding.normalComplexStructure`), and the normal bundle is a complex
+vector bundle ({name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber`), whose fibres are the normal
+spaces with $`J_N` as multiplication by $`i`. Since $`J_N` is a $`C^m` section of the endomorphism
+bundle ({forward}`TauCeti.SmoothEmbedding.contMDiff_normalComplexStructure`), this complex vector
+bundle is $`C^m` ({forward}`TauCeti.SmoothEmbedding.contMDiffVectorBundle_normalComplexStructure`).
+For an embedded pseudoholomorphic curve $`C` in an almost complex four-manifold it is the complex
+normal line bundle $`N_C` of $`C`.
 
-If moreover `J` is orthogonal for a Riemannian metric on `N`, then the orthogonal complement of the
-tangent spaces is `J`-invariant, the orthogonal representative of `J_N ν` is `J` applied to that
-of `ν` (`TauCeti.SmoothEmbedding.normalRepresentative_normalComplexStructureAt`), and `J_N` is
-orthogonal for the induced metric on the normal bundle
-(`TauCeti.SmoothEmbedding.inner_normalComplexStructureAt_normalComplexStructureAt`) at every point
-where `J` is orthogonal. For a pseudoholomorphic embedding, the Cauchy–Riemann equation then makes
-the orthogonal splitting `(v, ν) ↦ df_x v + r(ν)` of `T_{f x} N` intertwine `j × J_N` with `J`
-(`TauCeti.SmoothEmbedding.tangentProdNormalEquiv_apply_commute`).
+If moreover $`J` is orthogonal for a Riemannian metric on $`N`, then the orthogonal complement of
+the tangent spaces is $`J`-invariant, the orthogonal representative of $`J_N \nu` is $`J` applied to
+that of $`\nu` ({forward}`TauCeti.SmoothEmbedding.normalRepresentative_normalComplexStructureAt`),
+and $`J_N` is orthogonal for the induced metric on the normal bundle
+({forward}`TauCeti.SmoothEmbedding.inner_normalComplexStructureAt_normalComplexStructureAt`) at
+every point where $`J` is orthogonal. For a pseudoholomorphic embedding, the Cauchy–Riemann equation
+then makes the orthogonal splitting $`(v, \nu) \mapsto df_x v + r(\nu)` of $`T_{f x} N` intertwine
+$`j \times J_N` with $`J` ({forward}`TauCeti.SmoothEmbedding.tangentProdNormalEquiv_apply_commute`).
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.normalComplexStructureAt`: the complex structure of a normal space.
-* `TauCeti.SmoothEmbedding.normalComplexStructure`: the normal complex structures as a continuous
-  complex structure on the normal bundle.
+* {forward}`TauCeti.SmoothEmbedding.normalComplexStructureAt`: the complex structure of a normal
+  space.
+* {forward}`TauCeti.SmoothEmbedding.normalComplexStructure`: the normal complex structures as a
+  continuous complex structure on the normal bundle.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.normalComplexStructureAt_normalClass`: `J_N [v] = [J v]`.
-* `TauCeti.SmoothEmbedding.normalComplexStructureAt_toLinearMap`: `J_N` is the quotient almost
-  complex structure.
-* `TauCeti.SmoothEmbedding.normalComplexStructureAt_normalComplexStructureAt`: `J_N (J_N ν) = -ν`.
-* `TauCeti.SmoothEmbedding.mapsTo_tangentRange_of_isPseudoholomorphicAt`: the tangent spaces of a
-  pseudoholomorphic embedding are `J`-invariant.
-* `TauCeti.SmoothEmbedding.normalMap_normalComplexStructureAt`: the normal maps induced by a
-  pseudoholomorphic map are complex linear.
-* `TauCeti.SmoothEmbedding.contMDiff_normalComplexStructureAt`: `J_N` is `C^m` on total spaces.
-* `TauCeti.SmoothEmbedding.contMDiff_normalComplexStructure`: `J_N` is a `C^m` section of the
-  endomorphism bundle of the normal bundle.
-* `TauCeti.SmoothEmbedding.contMDiffVectorBundle_normalComplexStructure`: the complex normal bundle
-  is a `C^m` vector bundle.
-* `TauCeti.SmoothEmbedding.tangentProdNormalEquiv_apply_commute`: for an orthogonal `J` and a
-  pseudoholomorphic embedding, the orthogonal splitting `(v, ν) ↦ df_x v + r(ν)` intertwines
-  `j × J_N` with `J`.
-* `TauCeti.SmoothEmbedding.inner_normalComplexStructureAt_normalComplexStructureAt`: for an
-  orthogonal `J`, the normal complex structure is orthogonal for the normal metric.
+* {forward}`TauCeti.SmoothEmbedding.normalComplexStructureAt_normalClass`: $`J_N [v] = [J v]`.
+* {forward}`TauCeti.SmoothEmbedding.normalComplexStructureAt_toLinearMap`: $`J_N` is the quotient
+  almost complex structure.
+* {forward}`TauCeti.SmoothEmbedding.normalComplexStructureAt_normalComplexStructureAt`:
+  $`J_N(J_N(\nu)) = -\nu`.
+* {forward}`TauCeti.SmoothEmbedding.mapsTo_tangentRange_of_isPseudoholomorphicAt`: the tangent
+  spaces of a pseudoholomorphic embedding are $`J`-invariant.
+* {forward}`TauCeti.SmoothEmbedding.normalMap_normalComplexStructureAt`: the normal maps induced by
+  a pseudoholomorphic map are complex linear.
+* {forward}`TauCeti.SmoothEmbedding.contMDiff_normalComplexStructureAt`: $`J_N` is $`C^m` on total
+  spaces.
+* {forward}`TauCeti.SmoothEmbedding.contMDiff_normalComplexStructure`: $`J_N` is a $`C^m` section of
+  the endomorphism bundle of the normal bundle.
+* {forward}`TauCeti.SmoothEmbedding.contMDiffVectorBundle_normalComplexStructure`: the complex
+  normal bundle is a $`C^m` vector bundle.
+* {forward}`TauCeti.SmoothEmbedding.tangentProdNormalEquiv_apply_commute`: for an orthogonal $`J`
+  and a pseudoholomorphic embedding, the orthogonal splitting $`(v, \nu) \mapsto df_x v + r(\nu)`
+  intertwines $`j \times J_N` with $`J`.
+* {forward}`TauCeti.SmoothEmbedding.inner_normalComplexStructureAt_normalComplexStructureAt`: for an
+  orthogonal $`J`, the normal complex structure is orthogonal for the normal metric.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Section 3.1 (the normal bundle of an embedded `J`-holomorphic curve).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  Section 3.1 (the normal bundle of an embedded $`J`-holomorphic curve).
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (the normal bundle and normal operator of an embedded curve).
 -/
 
@@ -116,9 +123,10 @@ section Fibre
 
 variable (f : SmoothEmbedding I I' n M N) (hn : n ≠ 0) (J : SmoothAlmostComplexStructure I' N)
 
-/-- The complex structure of the normal space of an embedding at `x` whose tangent space is
-`J`-invariant: the endomorphism `J_N` of `N_x = T_{f x} N ⧸ range (df_x)` with
-`J_N [v] = [J v]` (`TauCeti.SmoothEmbedding.normalComplexStructureAt_normalClass`). -/
+/-- The complex structure of the normal space of an embedding at {lean}`x` whose tangent space is
+{lean}`J`-invariant: the endomorphism $`J_N` of $`N_x = T_{f(x)} N / \operatorname{range}(df_x)`
+with $`J_N [v] = [J v]` ({forward}`TauCeti.SmoothEmbedding.normalComplexStructureAt_normalClass`).
+-/
 def normalComplexStructureAt (x : M) (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
     (f.isImmersion.tangentRange x hn)) : f.isImmersion.NormalSpace x hn →L[ℝ]
         f.isImmersion.NormalSpace x hn :=
@@ -131,8 +139,8 @@ def normalComplexStructureAt (x : M) (hJ : MapsTo (J (f x)) (f.isImmersion.tange
 
 variable {f hn J}
 
-/-- The normal complex structure sends the normal class of `v` to the normal class of `J v`: the
-normal projection is complex linear. -/
+/-- The normal complex structure sends the normal class of {lean}`v` to the normal class of $`J v`:
+the normal projection is complex linear. -/
 @[simp]
 theorem normalComplexStructureAt_normalClass {x : M}
     (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn))
@@ -144,8 +152,8 @@ theorem normalComplexStructureAt_normalClass {x : M}
           ContinuousLinearMap.comp_apply,
     Manifold.IsImmersion.normalClassL_apply]
 
-/-- The normal complex structure is the almost complex structure that `J` induces on the
-quotient `N_x = T_{f x} N ⧸ range (df_x)`. -/
+/-- The normal complex structure is the almost complex structure that {lean}`J` induces on the
+quotient $`N_x = T_{f(x)} N / \operatorname{range}(df_x)`. -/
 theorem normalComplexStructureAt_toLinearMap {x : M}
     (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn)) :
     (f.normalComplexStructureAt hn J x hJ).toLinearMap =
@@ -162,7 +170,7 @@ theorem normalComplexStructureAt_toLinearMap {x : M}
   rw [SmoothAlmostComplexStructure.almostComplexStructureAt_apply]
   exact (Submodule.mkQ_apply _ _).symm
 
-/-- The normal complex structure squares to `-1`. -/
+/-- The normal complex structure squares to $`-1`. -/
 @[simp]
 theorem normalComplexStructureAt_normalComplexStructureAt {x : M}
     (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn))
@@ -173,7 +181,7 @@ theorem normalComplexStructureAt_normalComplexStructureAt {x : M}
   rw [h, h]
   exact AlmostComplexStructure.apply_apply _ ν
 
-/-- The normal complex structure squares to `-1`, as an identity of endomorphisms. -/
+/-- The normal complex structure squares to $`-1`, as an identity of endomorphisms. -/
 theorem normalComplexStructureAt_comp_self {x : M}
     (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn)) :
     (f.normalComplexStructureAt hn J x hJ).comp (f.normalComplexStructureAt hn J x hJ) =
@@ -189,7 +197,7 @@ section Pseudoholomorphic
 variable [IsManifold I ∞ M] {f : SmoothEmbedding I I' n M N} (hn : n ≠ 0)
   {j : SmoothAlmostComplexStructure I M} {J : SmoothAlmostComplexStructure I' N} {x : M}
 
-/-- The tangent space at `x` of a pseudoholomorphic embedding is `J`-invariant. -/
+/-- The tangent space at {lean}`x` of a pseudoholomorphic embedding is {lean}`J`-invariant. -/
 theorem mapsTo_tangentRange_of_isPseudoholomorphicAt (hf : IsPseudoholomorphicAt j J f x) :
     MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn) := by
   -- By the Cauchy–Riemann equation `df ∘ j = J ∘ df`, `J (df w)` is the tangent vector `df (j w)`.
@@ -210,10 +218,10 @@ variable {E' H' M' V' G' N' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'
   {g : SmoothEmbedding I₁ I'' n' M' N'} {u : M → M'} {v : N → N'}
   {J : SmoothAlmostComplexStructure I' N} {K : SmoothAlmostComplexStructure I'' N'}
 
-/-- **The normal maps are complex linear.** If `v ∘ f = g ∘ u` near `x` and `v` is
-pseudoholomorphic at `f x`, the normal map induced by `dv` at `x`
-(`TauCeti.SmoothEmbedding.normalMap`) intertwines the normal complex structures `J_N [w] = [J w]`
-of `f` and `K_N [w] = [K w]` of `g`. -/
+/-- *The normal maps are complex linear.* If $`v \circ f = g \circ u` near {lean}`x` and {lean}`v`
+is pseudoholomorphic at {lean}`f x`, the normal map induced by $`dv` at {lean}`x`
+({name}`TauCeti.SmoothEmbedding.normalMap`) intertwines the normal complex structures
+$`J_N [w] = [J w]` of {lean}`f` and $`K_N [w] = [K w]` of {lean}`g`. -/
 theorem normalMap_normalComplexStructureAt (hn : n ≠ 0) (hn' : n' ≠ 0) {x : M}
     (h : v ∘ f =ᶠ[𝓝 x] g ∘ u) (hvx : IsPseudoholomorphicAt J K v (f x))
     (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn))
@@ -239,8 +247,8 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] [FiniteDimensional 
   {m : ℕ∞ω} [ENat.LEInfty m] [IsManifold I (m + 1) M]
   (f : SmoothEmbedding I I' n M N) (hn : n ≠ 0) (J : SmoothAlmostComplexStructure I' N)
 
-/-- The normal complex structure of an embedding whose tangent spaces are `J`-invariant is `C^m`
-on the total space of its normal bundle when the embedding is `C^n` with `m + 1 ≤ n`. -/
+/-- The normal complex structure of an embedding whose tangent spaces are {lean}`J`-invariant is
+$`C^m` on the total space of its normal bundle when the embedding is $`C^n` with $`m + 1 \le n`. -/
 theorem contMDiff_normalComplexStructureAt (hm : m + 1 ≤ n)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -275,9 +283,9 @@ theorem contMDiff_normalComplexStructureAt (hm : m + 1 ≤ n)
   exact congrArg (TotalSpace.mk' P (E := fun x ↦ f.isImmersion.NormalSpace x hn) p.proj)
     (normalComplexStructureAt_normalClass (hJ p.proj) p.snd)
 
-/-- The normal complex structures of an embedding whose tangent spaces are `J`-invariant, as a
+/-- The normal complex structures of an embedding whose tangent spaces are {lean}`J`-invariant, as a
 continuous complex structure on its normal bundle. With them the normal bundle is a complex vector
-bundle (`TauCeti.Bundle.ContinuousComplexStructure.Fiber`). -/
+bundle ({name}`TauCeti.Bundle.ContinuousComplexStructure.Fiber`). -/
 def normalComplexStructure [IsManifold I 1 M]
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -311,8 +319,8 @@ theorem normalComplexStructure_apply [IsManifold I 1 M]
   (rfl)
 
 /-- The continuous complex structure on the normal bundle of an embedding whose tangent spaces are
-`J`-invariant is a `C^m` section of the endomorphism bundle of the normal bundle when the embedding
-is `C^n` with `m + 1 ≤ n`. -/
+{lean}`J`-invariant is a $`C^m` section of the endomorphism bundle of the normal bundle when the
+embedding is $`C^n` with $`m + 1 \le n`. -/
 theorem contMDiff_normalComplexStructure (hm : m + 1 ≤ n)
     (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
     (hJ : ∀ x, MapsTo (J (f x)) (f.isImmersion.tangentRange x hn)
@@ -332,9 +340,9 @@ theorem contMDiff_normalComplexStructure (hm : m + 1 ≤ n)
   -- On each fibre `J_N` is the normal complex structure `normalComplexStructureAt`.
   exact congrArg _ (ContinuousLinearMap.ext (normalComplexStructure_apply f hn J hdim hJ x))
 
-/-- The normal bundle of an embedding whose tangent spaces are `J`-invariant, viewed as a complex
-vector bundle through the normal complex structure, is a `C^m` vector bundle when the embedding is
-`C^n` with `m + 1 ≤ n`. -/
+/-- The normal bundle of an embedding whose tangent spaces are {lean}`J`-invariant, viewed as a
+complex vector bundle through the normal complex structure, is a $`C^m` vector bundle when the
+embedding is $`C^n` with $`m + 1 \le n`. -/
 theorem contMDiffVectorBundle_normalComplexStructure (F : Type*) [NormedAddCommGroup F]
     [NormedSpace ℂ F] [FiniteDimensional ℂ F] [Fact (Module.finrank ℝ P = 2 * Module.finrank ℂ F)]
     (hm : m + 1 ≤ n) (hdim : Module.finrank ℝ P = Module.finrank ℝ V - Module.finrank ℝ E)
@@ -364,9 +372,10 @@ section Hermitian
 variable [FiniteDimensional ℝ V] [RiemannianBundle (fun y : N ↦ TangentSpace I' y)]
   {f : SmoothEmbedding I I' n M N} {hn : n ≠ 0} {J : SmoothAlmostComplexStructure I' N} {x : M}
 
-/-- If `J` is orthogonal at `f x` and the tangent space at `x` is `J`-invariant, then the
-orthogonal representative of `J_N ν` is `J` applied to the orthogonal representative of `ν`: the
-orthogonal complement of the tangent space is `J`-invariant. -/
+/-- If {lean}`J` is orthogonal at {lean}`f x` and the tangent space at {lean}`x` is
+{lean}`J`-invariant, then the orthogonal representative of $`J_N \nu` is {lean}`J` applied to the
+orthogonal representative of {lean}`ν`: the orthogonal complement of the tangent space is
+{lean}`J`-invariant. -/
 theorem normalRepresentative_normalComplexStructureAt
     (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn))
     (hJg : ∀ v w : TangentSpace I' (f x), inner ℝ (J (f x) v) (J (f x) w) = inner ℝ v w)
@@ -383,9 +392,9 @@ theorem normalRepresentative_normalComplexStructureAt
         (f.normalRepresentative_mem_orthogonal x hn ν), neg_zero]
   · rw [← normalComplexStructureAt_normalClass hJ, normalClass_normalRepresentative]
 
-/-- **The orthogonal splitting is complex linear.** If `f` is pseudoholomorphic at `x` and `J` is
-orthogonal at `f x`, the splitting `(v, ν) ↦ df_x v + r(ν)` carries `(j v, J_N ν)` to
-`J (df_x v + r(ν))`. -/
+/-- *The orthogonal splitting is complex linear.* If {lean}`f` is pseudoholomorphic at {lean}`x` and
+{lean}`J` is orthogonal at {lean}`f x`, the splitting $`(v, \nu) \mapsto df_x v + r(\nu)` carries
+$`(j v, J_N \nu)` to $`J (df_x v + r(\nu))`. -/
 theorem tangentProdNormalEquiv_apply_commute [IsManifold I ∞ M]
     {j : SmoothAlmostComplexStructure I M} (hf : IsPseudoholomorphicAt j J f x)
     (hJg : ∀ v w : TangentSpace I' (f x), inner ℝ (J (f x) v) (J (f x) w) = inner ℝ v w)
@@ -395,8 +404,9 @@ theorem tangentProdNormalEquiv_apply_commute [IsManifold I ∞ M]
       J (f x) (f.tangentProdNormalEquiv hn x p) := by
   simp [hf.mfderiv_apply_commute, normalRepresentative_normalComplexStructureAt _ hJg]
 
-/-- If `J` is orthogonal at `f x` and the tangent space at `x` is `J`-invariant, then the normal
-complex structure is orthogonal for the induced metric on the normal bundle. -/
+/-- If {lean}`J` is orthogonal at {lean}`f x` and the tangent space at {lean}`x` is
+{lean}`J`-invariant, then the normal complex structure is orthogonal for the induced metric on the
+normal bundle. -/
 theorem inner_normalComplexStructureAt_normalComplexStructureAt
     (hJ : MapsTo (J (f x)) (f.isImmersion.tangentRange x hn) (f.isImmersion.tangentRange x hn))
     (hJg : ∀ v w : TangentSpace I' (f x), inner ℝ (J (f x) v) (J (f x) w) = inner ℝ v w)

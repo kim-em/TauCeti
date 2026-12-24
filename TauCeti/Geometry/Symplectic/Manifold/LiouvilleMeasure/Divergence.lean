@@ -12,50 +12,54 @@ import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Symplectic.Hamiltonian.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian vector fields are divergence-free for the Liouville measure
 
-Let `σ` be a symplectic form on a Hausdorff Lindelöf boundaryless manifold `M` modelled on a space
-of dimension `2 * n`, with Liouville measure `μ = |σⁿ / n!|`
-(`TauCeti.SmoothTwoForm.liouvilleMeasure`). Liouville's theorem says that the time-`t` maps of a
-complete Hamiltonian flow preserve `μ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.measurePreserving_globalFlowDiffeomorph_liouvilleMeasure`).
-This file proves its infinitesimal form: for every smooth `f` and every compactly supported `C¹`
-function `g` with values in a normed space,
+Let $`\sigma` be a symplectic form on a Hausdorff Lindelöf boundaryless manifold $`M` modelled on a
+space of dimension $`2 \cdot n`, with Liouville measure $`\mu = |\sigma^n / n!|`
+({name}`TauCeti.SmoothTwoForm.liouvilleMeasure`). Liouville's theorem says that the time-$`t` maps
+of a complete Hamiltonian flow preserve $`\mu`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.measurePreserving_globalFlowDiffeomorph_liouvilleMeasure`).
+This file proves its infinitesimal form: for every smooth $`f` and every compactly supported $`C^1`
+function $`g` with values in a normed space,
 
-`∫ dg(X_f) dμ = 0`
+$`\int dg(X_f)\, d\mu = 0`
 
-(`TauCeti.SmoothTwoForm.IsSymplectic.integral_mvfderiv_hamiltonianVectorField_eq_zero`), where
-`X_f` is the Hamiltonian vector field of `f`, normalized by `ι_{X_f} σ = df`. Equivalently, the
-Poisson bracket of any smooth function with a compactly supported one has integral zero
-(`TauCeti.SmoothTwoForm.IsSymplectic.integral_poissonBracket_eq_zero`). So `X_f` has divergence
-zero for `μ`, and the derivative `g ↦ dg(X_f)` is skew-symmetric on compactly supported functions,
-`∫ dg(X_f) h dμ = -∫ g dh(X_f) dμ`; this is the integration by parts behind the formal symmetry of
-prequantum operators.
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.integral_mvfderiv_hamiltonianVectorField_eq_zero`),
+where $`X_f` is the Hamiltonian vector field of $`f`, normalized by $`\iota_{X_f} \sigma = df`.
+Equivalently, the Poisson bracket of any smooth function with a compactly supported one has integral
+zero ({forward}`TauCeti.SmoothTwoForm.IsSymplectic.integral_poissonBracket_eq_zero`). So $`X_f` has
+divergence zero for $`\mu`, and the derivative $`g \mapsto dg(X_f)` is skew-symmetric on compactly
+supported functions, $`\int dg(X_f)\, h\, d\mu = -\int g\, dh(X_f)\, d\mu`; this is the integration
+by parts behind the formal symmetry of prequantum operators.
 
-No completeness of `X_f` is assumed. Multiplying `f` by a smooth cutoff equal to `1` near the
-support of `g` changes neither `dg(X_f)` nor its integral, and gives a compactly supported
-Hamiltonian, whose flow `φ_t` is complete. Liouville's theorem then makes `t ↦ ∫ g ∘ φ_t dμ`
-constant. For `|t| ≤ 1` the functions `g ∘ φ_t` vanish outside the compact set swept out by the
-support of `g`, and `t ↦ g (φ_t x)` has derivative `dg(X_f)` at `x` for `t = 0`, so
-differentiation under the integral sign (`TauCeti.hasDerivAt_integral_of_compact_support`) shows
-that this constant function has derivative `∫ dg(X_f) dμ` at `t = 0`, which therefore vanishes.
+No completeness of $`X_f` is assumed. Multiplying $`f` by a smooth cutoff equal to $`1` near the
+support of $`g` changes neither $`dg(X_f)` nor its integral, and gives a compactly supported
+Hamiltonian, whose flow $`\varphi_t` is complete. Liouville's theorem then makes
+$`t \mapsto \int g \circ \varphi_t\, d\mu` constant. For $`|t| \le 1` the functions
+$`g \circ \varphi_t` vanish outside the compact set swept out by the support of $`g`, and
+$`t \mapsto g(\varphi_t(x))` has derivative $`dg(X_f)` at $`x` for $`t = 0`, so differentiation
+under the integral sign ({name}`TauCeti.hasDerivAt_integral_of_compact_support`) shows that this
+constant function has derivative $`\int dg(X_f)\, d\mu` at $`t = 0`, which therefore vanishes.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.integral_mvfderiv_hamiltonianVectorField_eq_zero`:
-  `∫ dg(X_f) dμ = 0` for compactly supported `C¹` functions `g`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.integral_poissonBracket_eq_zero`: `∫ {f, g} dμ = 0` for
-  compactly supported `C¹` functions `g`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.integrable_mvfderiv_hamiltonianVectorField`: the
-  integrand `dg(X_f)` is integrable.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.integral_mvfderiv_hamiltonianVectorField_eq_zero`:
+  $`\int dg(X_f)\, d\mu = 0` for compactly supported $`C^1` functions $`g`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.integral_poissonBracket_eq_zero`:
+  $`\int \{f, g\}\, d\mu = 0` for compactly supported $`C^1` functions $`g`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.integrable_mvfderiv_hamiltonianVectorField`: the
+  integrand $`dg(X_f)` is integrable.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 16 (Liouville's theorem).
-* N. M. J. Woodhouse, *Geometric Quantization*, 2nd ed., Oxford, 1992, Section 8.3 (the
+* N. M. J. Woodhouse, _Geometric Quantization_, 2nd ed., Oxford, 1992, Section 8.3 (the
   prequantum operators are symmetric because Hamiltonian vector fields preserve the Liouville
   measure).
 -/
@@ -77,8 +81,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {f : M → ℝ}
 
 omit [I.Boundaryless] [T2Space M] in
-/-- The derivative of a compactly supported `C¹` function along the Hamiltonian vector field of a
-`C¹` function is integrable for the Liouville measure. -/
+/-- The derivative of a compactly supported $`C^1` function along the Hamiltonian vector field of a
+$`C^1` function is integrable for the Liouville measure. -/
 theorem _root_.TauCeti.SmoothTwoForm.IsNondegenerate.integrable_mvfderiv_hamiltonianVectorField
     (hσ : σ.IsNondegenerate) (hf : ContMDiff I 𝓘(ℝ) 1 f) (hg : ContMDiff I 𝓘(ℝ, F) 1 g)
     (hgc : HasCompactSupport g) :
@@ -87,11 +91,12 @@ theorem _root_.TauCeti.SmoothTwoForm.IsNondegenerate.integrable_mvfderiv_hamilto
     (by simp)).continuous.integrable_of_hasCompactSupport
     (hgc.mono' ((subset_tsupport _).trans (tsupport_mvfderiv_apply_subset g _)))
 
-/-- **The infinitesimal Liouville theorem for complete Hamiltonian flows.** If the Hamiltonian
-vector field of a smooth function `f` is complete, then `∫ dg(X_f) dμ = 0` for every compactly
-supported `C¹` function `g`. The flow `φ_t` preserves `μ`, so `t ↦ ∫ g ∘ φ_t dμ` is constant;
-differentiating under the integral sign at `t = 0` gives `∫ dg(X_f) dμ`, since for `|t| ≤ 1` the
-functions `g ∘ φ_t` vanish outside the compact set swept out by the support of `g`. -/
+/-- *The infinitesimal Liouville theorem for complete Hamiltonian flows.* If the Hamiltonian vector
+field of a smooth function {lean}`f` is complete, then $`\int dg(X_f)\, d\mu = 0` for every
+compactly supported $`C^1` function {lean}`g`. The flow $`\varphi_t` preserves $`\mu`, so
+$`t \mapsto \int g \circ \varphi_t\, d\mu` is constant; differentiating under the integral sign at
+$`t = 0` gives $`\int dg(X_f)\, d\mu`, since for $`|t| \le 1` the functions $`g \circ \varphi_t`
+vanish outside the compact set swept out by the support of {lean}`g`. -/
 private theorem integral_mvfderiv_hamiltonianVectorField_eq_zero_of_isCompleteVectorField
     (hσ : σ.IsSymplectic) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hc : IsCompleteVectorField (σ.hamiltonianVectorField f)) (hg : ContMDiff I 𝓘(ℝ, F) 1 g)
@@ -130,11 +135,11 @@ private theorem integral_mvfderiv_hamiltonianVectorField_eq_zero_of_isCompleteVe
   have h := hderiv.unique (hasDerivAt_const 0 _)
   rwa [φ.map_zero] at h
 
-/-- **Hamiltonian vector fields are divergence-free for the Liouville measure.** For a symplectic
-form `σ` on a manifold without boundary, a smooth function `f` and a compactly supported `C¹`
-function `g` with values in a normed space, the derivative of `g` along the Hamiltonian vector
-field `X_f` has integral zero for the Liouville measure: `∫ dg(X_f) dμ = 0`. No completeness of
-`X_f` is needed. -/
+/-- *Hamiltonian vector fields are divergence-free for the Liouville measure.* For a symplectic form
+{lean}`σ` on a manifold without boundary, a smooth function {lean}`f` and a compactly supported
+$`C^1` function {lean}`g` with values in a normed space, the derivative of {lean}`g` along the
+Hamiltonian vector field $`X_f` has integral zero for the Liouville measure:
+$`\int dg(X_f)\, d\mu = 0`. No completeness of $`X_f` is needed. -/
 theorem integral_mvfderiv_hamiltonianVectorField_eq_zero (hσ : σ.IsSymplectic)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hg : ContMDiff I 𝓘(ℝ, F) 1 g) (hgc : HasCompactSupport g) :
     ∫ x, mvfderiv I g x (σ.hamiltonianVectorField f x) ∂σ.liouvilleMeasure n = 0 := by
@@ -155,10 +160,10 @@ theorem integral_mvfderiv_hamiltonianVectorField_eq_zero (hσ : σ.IsSymplectic)
     simp only [hfx.hamiltonianVectorField_eq]
   · simp [(notMem_tsupport_iff_eventuallyEq.1 hx).mvfderiv_eq]
 
-/-- **Poisson brackets with compactly supported functions have integral zero.** For a symplectic
-form `σ` on a manifold without boundary, a smooth function `f` and a compactly supported `C¹`
-function `g`, the Poisson bracket `{f, g} = df(X_g)` has integral zero for the Liouville
-measure. -/
+/-- *Poisson brackets with compactly supported functions have integral zero.* For a symplectic form
+{lean}`σ` on a manifold without boundary, a smooth function {lean}`f` and a compactly supported
+$`C^1` function {lean}`g`, the Poisson bracket $`\{f, g\} = df(X_g)` has integral zero for the
+Liouville measure. -/
 theorem integral_poissonBracket_eq_zero (hσ : σ.IsSymplectic) (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     {g : M → ℝ} (hg : ContMDiff I 𝓘(ℝ) 1 g) (hgc : HasCompactSupport g) :
     ∫ x, σ.poissonBracket f g x ∂σ.liouvilleMeasure n = 0 := by

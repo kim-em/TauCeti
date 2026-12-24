@@ -9,12 +9,14 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.B
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 
+set_option doc.verso true
+
 /-!
 # The normalized finite-regularity Floer forcing term
 
-On the standard plane the forcing term is the native antilinear projection of `dt ⊗ X`.
-Its values on the two coordinate vectors are `½ J X` and `½ X`, respectively. The construction
-uses the joint finite regularity of the data, including the continuous endpoint.
+On the standard plane the forcing term is the native antilinear projection of $`dt \otimes X`. Its
+values on the two coordinate vectors are $`\tfrac{1}{2} J X` and $`\tfrac{1}{2} X`, respectively.
+The construction uses the joint finite regularity of the data, including the continuous endpoint.
 -/
 
 public noncomputable section
@@ -40,7 +42,7 @@ namespace InhomogeneousTerm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ∞}
 
-/-- The jointly regular ambient Hom section `dt ⊗ X`, before antilinear projection. -/
+/-- The jointly regular ambient Hom section $`dt \otimes X`, before antilinear projection. -/
 def timeHom (X : (ℝ × ℝ) × V → V) (hX : ContDiff ℝ n X) :
     DomainDependentHomSection 𝓘(ℝ, V) V 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) n :=
   DomainDependentHomSection.ofContDiff
@@ -54,7 +56,7 @@ theorem timeHom_apply (X : (ℝ × ℝ) × V → V) (hX : ContDiff ℝ n X)
   -- The native Hom section inherits the model-space scalar and evaluation operations.
   rfl
 
-/-- The actual Floer forcing term is the canonical native section projection of `dt ⊗ X`. -/
+/-- The actual Floer forcing term is the canonical native section projection of $`dt \otimes X`. -/
 def floer (J : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, V) V
     𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) n) (X : (ℝ × ℝ) × V → V) (hX : ContDiff ℝ n X) :
     InhomogeneousTerm (planeDomainStructure n) J :=
@@ -152,7 +154,7 @@ theorem complexAntilinearPart_eq_floer_iff
 
 /-- For the actual manifold derivative, read through the canonical model tangent equivalences,
 the normalized antilinear equation is precisely the Floer equation in Fréchet coordinates.
-For `C¹` maps these are the classical directional derivatives; the operator identity itself
+For $`C^1` maps these are the classical directional derivatives; the operator identity itself
 also respects the native zero-derivative convention away from differentiability. -/
 theorem mfderiv_eq_floer_iff
     (J : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, V) V

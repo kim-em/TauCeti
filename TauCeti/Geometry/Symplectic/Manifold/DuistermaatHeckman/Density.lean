@@ -9,73 +9,79 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Measure.Par
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Section.Basic
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.Measure.Prod.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman density as a reduced volume
 
-Let a connected commutative Lie group `G`, such as a torus, with `n = dim G`, act smoothly on a
-manifold `M` of dimension `2 (r + n)`, preserving a two-form `σ`, with moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and let `s : 𝔤* × ℝ^{2r} → M` be a smooth section
-of the moment map over an open set `U`, `μ (s (c, b)) = c`, with free orbits through its values,
-meeting every orbit at most once. By
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`, the
-Duistermaat–Heckman measure of the saturation `{g • s p | p ∈ U}` is `(2π)ⁿ` times the image under
-`(a, b) ↦ ∑ⱼ aⱼ Bⱼ` of Lebesgue measure weighted by the fibre volume density
-`J(c, b) = (σ^r / r!)_(s (c, b))(∂_b₁ s, …, ∂_b₂ᵣ s)`
-(`TauCeti.SmoothTwoForm.fiberVolumeDensity`), for a basis `B` of `𝔤*` dual to a basis of the
-period lattice. This file identifies the integral of `J` over each level with a reduced volume.
+Let a connected commutative Lie group $`G`, such as a torus, with $`n = \dim G`, act smoothly on a
+manifold $`M` of dimension $`2(r + n)`, preserving a two-form $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and let
+$`s : \mathfrak{g}^* \times \mathbb{R}^{2r} \to M` be a smooth section of the moment map over an
+open set $`U`, $`\mu (s (c, b)) = c`, with free orbits through its values, meeting every orbit at
+most once. By {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`,
+the Duistermaat–Heckman measure of the saturation $`\{g \cdot s(p) \mid p \in U\}` is $`(2\pi)^n`
+times the image under $`(a, b) \mapsto \sum_j a_j B_j` of Lebesgue measure weighted by the fibre
+volume density $`J(c, b) = (\sigma^r / r!)_{s(c, b)}(\partial_{b_1} s, \ldots, \partial_{b_{2r}} s)`
+({name}`TauCeti.SmoothTwoForm.fiberVolumeDensity`), for a basis $`B` of $`\mathfrak{g}^*` dual to a
+basis of the period lattice. This file identifies the integral of $`J` over each level with a
+reduced volume.
 
-Suppose that for each value `c` a two-form `τ_c` on a manifold `X_c` of dimension `2 r` and a map
-`q_c : ℝ^{2r} → X_c` read the slice `b ↦ s (c, b)` in `X_c`: the slice and `q_c` pull `σ` and `τ_c`
-back to the same form. The model case is the reduced space `X_c = μ⁻¹(c) / G` with its reduced
-form, characterized by `π^* τ_c = ι^* σ` for the orbit projection `π` and the inclusion `ι` of the
-level, and `q_c = π ∘ s (c, ·)`. Then:
+Suppose that for each value $`c` a two-form $`\tau_c` on a manifold $`X_c` of dimension $`2r` and a
+map $`q_c : \mathbb{R}^{2r} \to X_c` read the slice $`b \mapsto s (c, b)` in $`X_c`: the slice and
+$`q_c` pull $`\sigma` and $`\tau_c` back to the same form. The model case is the reduced space
+$`X_c = \mu^{-1}(c) / G` with its reduced form, characterized by $`\pi^* \tau_c = \iota^* \sigma`
+for the orbit projection $`\pi` and the inclusion $`\iota` of the level, and
+$`q_c = \pi \circ s (c, \cdot)`. Then:
 
-* **Pointwise**, the fibre volume density is the coefficient of the reduced volume form `τ_c^r / r!`
-  on the images of the standard basis under `dq_c`
-  (`TauCeti.SmoothTwoForm.fiberVolumeDensity_eq_volumeForm_mfderiv`);
-* **on each level**, if `q_c` is differentiable and injective on the open slice domain
-  `V_c = {b | (c, b) ∈ U}`, the integral of `|J(c, ·)|` over a measurable subset `W` of `V_c` is
-  the Liouville volume `|τ_c^r / r!|` of its image `q_c(W)`
-  (`TauCeti.SmoothTwoForm.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image`);
-* **the Duistermaat–Heckman measure** of the saturation is therefore, in the coordinates
-  `a ↦ ∑ⱼ aⱼ Bⱼ` of `𝔤*`, Lebesgue measure weighted by `(2π)ⁿ` times the reduced Liouville volume
-  of the slice image at the level `c = ∑ⱼ aⱼ Bⱼ`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`).
-  The same holds for the part of the saturation in a measurable invariant set `T`, with the slice
-  cut down to `{b | s (c, b) ∈ T}`
-  (`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`),
-  and the integrals over these slices are almost everywhere measurable in `a`
-  (`TauCeti.SmoothTwoForm.aemeasurable_setLIntegral_fiberVolumeDensity`).
+* *Pointwise*, the fibre volume density is the coefficient of the reduced volume form
+  $`\tau_c^r / r!` on the images of the standard basis under $`dq_c`
+  ({forward}`TauCeti.SmoothTwoForm.fiberVolumeDensity_eq_volumeForm_mfderiv`);
+* *on each level*, if $`q_c` is differentiable and injective on the open slice domain
+  $`V_c = \{b \mid (c, b) \in U\}`, the integral of $`|J(c, \cdot)|` over a measurable subset $`W`
+  of $`V_c` is the Liouville volume $`|\tau_c^r / r!|` of its image $`q_c(W)`
+  ({forward}`TauCeti.SmoothTwoForm.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image`);
+* *the Duistermaat–Heckman measure* of the saturation is therefore, in the coordinates
+  $`a \mapsto \sum_j a_j B_j` of $`\mathfrak{g}^*`, Lebesgue measure weighted by $`(2\pi)^n` times
+  the reduced Liouville volume of the slice image at the level $`c = \sum_j a_j B_j`
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`).
+  The same holds for the part of the saturation in a measurable invariant set $`T`, with the slice
+  cut down to $`\{b \mid s(c, b) \in T\}`
+  ({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`),
+  and the integrals over these slices are almost everywhere measurable in $`a`
+  ({forward}`TauCeti.SmoothTwoForm.aemeasurable_setLIntegral_fiberVolumeDensity`).
 
-This is the local form of the theorem of Duistermaat and Heckman that over regular values with
-free action the Duistermaat–Heckman measure has density `(2π)ⁿ vol(μ⁻¹(c) / G)` with respect to
-Lebesgue measure normalized by the weight lattice: the factor `(2π)ⁿ` is the volume of the orbits
-in angle coordinates of period `2π`, and the reduced volume is the contribution of the slice. When
-the slice image is all of the reduced space, up to a null set, the density is `(2π)ⁿ` times the
-full reduced volume. Gluing the formula for invariant parts of saturations over countably many
-sections gives the global statement over free regular values, in
-`TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Chamber`.
+This is the local form of the theorem of Duistermaat and Heckman that over regular values with free
+action the Duistermaat–Heckman measure has density $`(2\pi)^n \operatorname{vol}(\mu^{-1}(c) / G)`
+with respect to Lebesgue measure normalized by the weight lattice: the factor $`(2\pi)^n` is the
+volume of the orbits in angle coordinates of period $`2\pi`, and the reduced volume is the
+contribution of the slice. When the slice image is all of the reduced space, up to a null set, the
+density is $`(2\pi)^n` times the full reduced volume. Gluing the formula for invariant parts of
+saturations over countably many sections gives the global statement over free regular values, in
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Chamber`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.fiberVolumeDensity_eq_volumeForm_mfderiv`: the fibre volume density is
-  the reduced volume density.
-* `TauCeti.SmoothTwoForm.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image`: its integral over
-  a measurable part of a level is the reduced Liouville volume of the image of that part.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`: the
-  Duistermaat–Heckman measure of the saturation of a section has density `(2π)ⁿ` times the reduced
-  volume of the slice.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`:
+* {forward}`TauCeti.SmoothTwoForm.fiberVolumeDensity_eq_volumeForm_mfderiv`: the fibre volume
+  density is the reduced volume density.
+* {forward}`TauCeti.SmoothTwoForm.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image`: its
+  integral over a measurable part of a level is the reduced Liouville volume of the image of that
+  part.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`:
+  the Duistermaat–Heckman measure of the saturation of a section has density $`(2\pi)^n` times the
+  reduced volume of the slice.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`:
   the same for the part of the saturation in a measurable invariant set.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30 (Theorem 30.3 and its proof).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 2.
 -/
 
@@ -96,10 +102,11 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
   {E'' H'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
   {J : ModelWithCorners ℝ E'' H''} {r : ℕ}
 
-/-- **The fibre volume density is the reduced volume density.** If the slice `b ↦ s (c, b)` and a
-map `q` into a manifold `X` pull the two-forms `σ` and `τ` back to the same form at `b`, then the
-fibre volume density of `s` at `(c, b)` is the coefficient of the volume form `τ^r / r!` at `q b` on
-the images under `dq_b` of the standard basis of `ℝ^{2r}`. -/
+/-- *The fibre volume density is the reduced volume density.* If the slice $`b \mapsto s (c, b)` and
+a map {lean}`q` into a manifold {lean}`X` pull the two-forms {lean}`σ` and {lean}`τ` back to the
+same form at {lean}`b`, then the fibre volume density of {lean}`s` at $`(c, b)` is the coefficient
+of the volume form $`\tau^r / r!` at {lean}`q b` on the images under $`dq_b` of the standard basis
+of $`\mathbb{R}^{2r}`. -/
 theorem fiberVolumeDensity_eq_volumeForm_mfderiv {X : Type*} [TopologicalSpace X]
     [ChartedSpace H'' X] [IsManifold J ∞ X] {σ : SmoothTwoForm 𝓘(ℝ, E') M}
     {τ : SmoothTwoForm J X} {s : F × (Fin (2 * r) → ℝ) → M} {q : (Fin (2 * r) → ℝ) → X} {c : F}
@@ -131,12 +138,13 @@ theorem fiberVolumeDensity_eq_volumeForm_mfderiv {X : Type*} [TopologicalSpace X
 
 variable [FiniteDimensional ℝ E''] [Fact (finrank ℝ E'' = 2 * r)]
 
-/-- **The fibre volume density integrates to the reduced volume.** Let `V` be an open set of
-parameters `b` of the level `c`, let `q : ℝ^{2r} → X` be differentiable and injective on `V`, and
-let `W ⊆ V` be measurable. If at every point of `W` the map `s` is differentiable and `q` pulls a
-two-form `τ` on `X` back to the form that the slice `b ↦ s (c, b)` pulls `σ` back to, then the
-integral over `W` of the absolute value of the fibre volume density of `s` is the Liouville volume
-`|τ^r / r!|` of the slice image `q(W)`. -/
+/-- *The fibre volume density integrates to the reduced volume.* Let {lean}`V` be an open set of
+parameters $`b` of the level {lean}`c`, let $`q : \mathbb{R}^{2r} \to X` be differentiable and
+injective on {lean}`V`, and let $`W \subseteq V` be measurable. If at every point of {lean}`W` the
+map {lean}`s` is differentiable and {lean}`q` pulls a two-form {lean}`τ` on {lean}`X` back to the
+form that the slice $`b \mapsto s (c, b)` pulls {lean}`σ` back to, then the integral over {lean}`W`
+of the absolute value of the fibre volume density of {lean}`s` is the Liouville volume
+$`|\tau^r / r!|` of the slice image $`q(W)`. -/
 theorem lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image {X : Type*} [TopologicalSpace X]
     [ChartedSpace H'' X] [IsManifold J ∞ X] [T2Space X] [MeasurableSpace X] [BorelSpace X]
     [LindelofSpace X] {σ : SmoothTwoForm 𝓘(ℝ, E') M} {τ : SmoothTwoForm J X}
@@ -171,10 +179,10 @@ attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [ChartedSpace H G] [CommGroup G]
   [LieGroup I ∞ G] [T2Space G] [FiniteDimensional ℝ E'] [MulAction G M]
   [ContMDiffSMul I 𝓘(ℝ, E') ∞ G M] in
-/-- The integral of the absolute fibre volume density of a section `s` over the slice
-`{b | (c, b) ∈ U, s (c, b) ∈ T}` of the level `c = ∑ⱼ aⱼ Bⱼ` is almost everywhere measurable in
-`a`, for `s` of class `C¹` on an open set `U`, a measurable set `T` and any family of covectors
-`B`. -/
+/-- The integral of the absolute fibre volume density of a section {lean}`s` over the slice
+$`\{b \mid (c, b) \in U,\ s(c, b) \in T\}` of the level $`c = \sum_j a_j B_j` is almost everywhere
+measurable in $`a`, for {lean}`s` of class $`C^1` on an open set {lean}`U`, a measurable set
+{lean}`T` and any family of covectors {lean}`B`. -/
 theorem SmoothTwoForm.aemeasurable_setLIntegral_fiberVolumeDensity
     [MeasurableSpace M] [BorelSpace M] (σ : SmoothTwoForm 𝓘(ℝ, E') M)
     (B : Fin n → StrongDual ℝ E) {s : StrongDual ℝ E × (Fin (2 * r) → ℝ) → M}
@@ -188,12 +196,14 @@ theorem SmoothTwoForm.aemeasurable_setLIntegral_fiberVolumeDensity
   rw [Measure.volume_eq_prod] at hf
   exact Measure.aemeasurable_setLIntegral_prodMk_preimage hW hf
 
-/-- **The Duistermaat–Heckman density of an invariant part of the saturation of a section.** In the
-setting of `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq`,
-the pushforward along the momentum map of the Liouville measure of the part of the saturation
-`{g • s p | p ∈ U}` in a measurable `G`-invariant set `T` is the image under `a ↦ ∑ⱼ aⱼ Bⱼ` of
-Lebesgue measure with density `(2π)ⁿ` times the integral of `|J(c, b)|` over the slice
-`{b | (c, b) ∈ U, s (c, b) ∈ T}` of the level `c = ∑ⱼ aⱼ Bⱼ`. -/
+/-- *The Duistermaat–Heckman density of an invariant part of the saturation of a section.* In the
+setting of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq`, the
+pushforward along the momentum map of the Liouville measure of the part of the saturation
+$`\{g \cdot s(p) \mid p \in U\}` in a measurable {lean}`G`-invariant set {lean}`T` is the image
+under $`a \mapsto \sum_j a_j B_j` of Lebesgue measure with density $`(2\pi)^n` times the integral of
+$`|J(c, b)|` over the slice $`\{b \mid (c, b) \in U,\ s(c, b) \in T\}` of the level
+$`c = \sum_j a_j B_j`. -/
 theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)]
@@ -231,15 +241,16 @@ theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_e
     Measure.fst_withDensity_restrict_prod hW hf]
   rfl
 
-/-- **The Duistermaat–Heckman measure of the saturation of a section has density `(2π)ⁿ` times
-the reduced volume of the slice.** In the setting of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`, suppose that for
-each level `c` a map `q_c : ℝ^{2r} → X_c` into a manifold of dimension `2 r` with a two-form `τ_c`
-is differentiable and injective on the slice domain `V_c = {b | (c, b) ∈ U}`, and that on `V_c`
-the slice `b ↦ s (c, b)` and `q_c` pull `σ` and `τ_c` back to the same form, as for the reduced
-space `μ⁻¹(c) / G` with its reduced form. Then the pushforward along the moment map of the
-Liouville measure of the saturation `{g • s p | p ∈ U}` is the image under `a ↦ ∑ⱼ aⱼ Bⱼ` of
-Lebesgue measure with density `(2π)ⁿ |τ_c^r / r!|(q_c(V_c))` at `c = ∑ⱼ aⱼ Bⱼ`. -/
+/-- *The Duistermaat–Heckman measure of the saturation of a section has density $`(2\pi)^n` times
+the reduced volume of the slice.* In the setting of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`, suppose that
+for each level $`c` a map $`q_c : \mathbb{R}^{2r} \to X_c` into a manifold of dimension $`2r` with a
+two-form $`\tau_c` is differentiable and injective on the slice domain
+$`V_c = \{b \mid (c, b) \in U\}`, and that on $`V_c` the slice $`b \mapsto s (c, b)` and $`q_c` pull
+{lean}`σ` and $`\tau_c` back to the same form, as for the reduced space $`\mu^{-1}(c) / G` with its
+reduced form. Then the pushforward along the moment map of the Liouville measure of the saturation
+$`\{g \cdot s(p) \mid p \in U\}` is the image under $`a \mapsto \sum_j a_j B_j` of Lebesgue measure
+with density $`(2\pi)^n |\tau_c^r / r!|(q_c(V_c))` at $`c = \sum_j a_j B_j`. -/
 theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] [Fact (finrank ℝ E'' = 2 * r)]

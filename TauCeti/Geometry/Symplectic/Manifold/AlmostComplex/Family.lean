@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Pullback
 public import TauCeti.Topology.VectorBundle.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # Domain-dependent almost complex structures of finite regularity
 
@@ -20,7 +22,7 @@ bundle. The order includes zero and infinity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (finite-regularity domain-dependent almost complex structures).
 -/
 
@@ -43,7 +45,7 @@ abbrev verticalTangentBundle (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace P] [ChartedSpace HP P] :=
   ((ContMDiffMap.snd : C^∞⟮IP.prod I, P × M; I, M⟯) : P × M → M) *ᵖ (TangentSpace I)
 
-/-- A jointly `Cⁿ` vertical tangent endomorphism with square minus the identity at every pair
+/-- A jointly $`C^n` vertical tangent endomorphism with square minus the identity at every pair
 of a domain point and a target point. -/
 structure ContMDiffAlmostComplexStructureFamily (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -223,7 +225,7 @@ theorem ofModel_toEndomorphism_apply (A : P × V → V →L[ℝ] V)
 
 end Model
 
-/-- Freeze the domain point, obtaining a native `Cⁿ` almost complex structure on the target. -/
+/-- Freeze the domain point, obtaining a native $`C^n` almost complex structure on the target. -/
 def freeze (J : ContMDiffAlmostComplexStructureFamily I M IP P n) (p : P) :
     ContMDiffAlmostComplexStructure I n M where
   toEndomorphism := ⟨fun x ↦ J.toEndomorphism (p, x),
@@ -241,8 +243,8 @@ theorem freeze_apply (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
   (DFunLike.congr_fun (J.freeze_toEndomorphism_apply p x) v).trans
     (J.tangentEndomorphism_apply (p, x) v).symm
 
-/-- The frozen structures `J(p, ·)`, read as a vertical family over `P × M`, are jointly `Cⁿ`:
-they are the original-target tangent endomorphisms of `J`. -/
+/-- The frozen structures $`J(p, \cdot)`, read as a vertical family over $`P \times M`, are jointly
+$`C^n`: they are the original-target tangent endomorphisms of {lean}`J`. -/
 theorem contMDiff_freeze_almostComplexStructureAt [FiniteDimensional ℝ E]
     (J : ContMDiffAlmostComplexStructureFamily I M IP P n) :
     ContMDiff (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) n

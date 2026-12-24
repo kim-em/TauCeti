@@ -7,80 +7,89 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman variation on the slice presentations of locally free levels
 
-Let a compact Lie group `G` act smoothly on a σ-compact boundaryless manifold `M`, preserving a
-closed two-form `σ`, with a `G`-invariant proper moment map `μ : M → 𝔤*`,
-`ι_{ξ_M} σ = d μ_ξ`, and let the segment `[c₀, c₁]` of `𝔤*` lie in an open set of values over
-which every point is a regular point of `μ`. Then `G` acts locally freely, but possibly not
-freely, on the levels `L_i = μ⁻¹(c_i)`, and the reduced spaces `L_i ⧸ G` are orbifolds. Such an
-orbifold is presented by étale groupoids built from slices: for a map `s : X → L₀` whose slice
-map `(g, x) ↦ g • s x` is a local diffeomorphism `G × X → L₀`, the pullback of the action groupoid
-`G ⋉ L₀` along `s` has the points of `X` as objects and the elements `g` with `g • s x = s y` as
-arrows from `x` to `y`. It presents the open subset `G • s(X) / G` of `L₀ ⧸ G`, which is all of
-`L₀ ⧸ G` when `s` meets every orbit. The forms on this open subset are the invariant forms of the
-presentation, the forms on `X` with equal pullbacks along the source and the target
-(`TauCeti.Quiver.invariantForms`). This file carries the Duistermaat–Heckman variation from the
-levels to these presentations.
+Let a compact Lie group $`G` act smoothly on a σ-compact boundaryless manifold $`M`, preserving a
+closed two-form $`\sigma`, with a $`G`-invariant proper moment map $`\mu : M \to \mathfrak{g}^*`,
+$`\iota_{\xi_M} \sigma = d \mu_{\xi}`, and let the segment $`[c_0, c_1]` of $`\mathfrak{g}^*` lie in
+an open set of values over which every point is a regular point of $`\mu`. Then $`G` acts locally
+freely, but possibly not freely, on the levels $`L_i = \mu^{-1}(c_i)`, and the reduced spaces
+$`L_i / G` are orbifolds. Such an orbifold is presented by étale groupoids built from slices: for a
+map $`s : X \to L_0` whose slice map $`(g, x) \mapsto g \cdot s x` is a local diffeomorphism
+$`G \times X \to L_0`, the pullback of the action groupoid $`G \ltimes L_0` along $`s` has the
+points of $`X` as objects and the elements $`g` with $`g \cdot s x = s y` as arrows from $`x` to
+$`y`. It presents the open subset $`G \cdot s(X) / G` of $`L_0 / G`, which is all of $`L_0 / G` when
+$`s` meets every orbit. The forms on this open subset are the invariant forms of the presentation,
+the forms on $`X` with equal pullbacks along the source and the target
+({name}`TauCeti.Quiver.invariantForms`). This file carries the Duistermaat–Heckman variation from
+the levels to these presentations.
 
-* **Reduced forms of a level on a presentation.** If `f : P → M` is a smooth `G`-equivariant map
-  into one level of `μ`, such as the inclusion of a level, then for every family of slices `s` of
-  `P`, the form `(f ∘ s)^* σ` is an invariant form of the slice presentation along `s`
-  (`mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`). This is the reduced form of
-  the level, read on the presentation.
-* **Identifying the two presentations.** The equivariant transport of levels along a smooth
-  equivariant homotopy `Φ` through the levels gives a `G`-equivariant diffeomorphism
-  `e : L₀ ≃ L₁`, the end of `Φ`. A family of slices `s` of `L₀` is carried to the family of slices
-  `e ∘ s` of `L₁` (`TauCeti.isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul`), whose slice
+* *Reduced forms of a level on a presentation.* If $`f : P \to M` is a smooth $`G`-equivariant map
+  into one level of $`\mu`, such as the inclusion of a level, then for every family of slices $`s`
+  of $`P`, the form $`(f \circ s)^* \sigma` is an invariant form of the slice presentation along
+  $`s`
+  ({name (full := TauCeti.SmoothTwoForm.IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul)}`mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`).
+  This is the reduced form of the level, read on the presentation.
+* *Identifying the two presentations.* The equivariant transport of levels along a smooth
+  equivariant homotopy $`\Phi` through the levels gives a $`G`-equivariant diffeomorphism
+  $`e : L_0 \simeq L_1`, the end of $`\Phi`. A family of slices $`s` of $`L_0` is carried to the
+  family of slices $`e \circ s` of $`L_1`
+  ({name}`TauCeti.isLocalDiffeomorph_smul_comp_of_isLocalDiffeomorph_smul`), whose slice
   presentation has the same objects and the same arrows; it has the same invariant forms
-  (`CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`). So `e` identifies the
-  orbifold presentations of the open subsets `G • s(X) / G` of `L₀ ⧸ G` and `G • e(s(X)) / G` of
-  `L₁ ⧸ G` built from corresponding slices, every label being kept, including those acting
-  trivially on the slices. The reduced form of `L₁` on this common presentation is
-  `(ι₁ ∘ e ∘ s)^* σ`, that of `L₀` is `(ι₀ ∘ s)^* σ`.
-* **The variation.** If `c₁ - c₀` is fixed by the coadjoint action, as for every value of a torus,
-  then for every connection form `A` on `L₀`, `A(ξ_{L₀}) = -ξ` and `(g • ·)^* A = Ad(g) ∘ A`,
+  ({name (scope := "TauCeti.Geometry.Manifold.Etale.Proper.Slice.Map")}`CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`).
+  So $`e` identifies the orbifold presentations of the open subsets $`G \cdot s(X) / G` of
+  $`L_0 / G` and $`G \cdot e(s(X)) / G` of $`L_1 / G` built from corresponding slices, every label
+  being kept, including those acting trivially on the slices. The reduced form of $`L_1` on this
+  common presentation is $`(\iota_1 \circ e \circ s)^* \sigma`, that of $`L_0` is
+  $`(\iota_0 \circ s)^* \sigma`.
+* *The variation.* If $`c_1 - c_0` is fixed by the coadjoint action, as for every value of a torus,
+  then for every connection form $`A` on $`L_0`, $`A(\xi_{L_0}) = -\xi` and
+  $`(g \cdot {-})^* A = \operatorname{Ad}(g) \circ A`,
 
-  `(ι₁ ∘ e ∘ s)^* σ = (ι₀ ∘ s)^* σ + ⟨c₁ - c₀, d (s^* A)⟩ + d β`
+  $`(\iota_1 \circ e \circ s)^* \sigma = (\iota_0 \circ s)^* \sigma + \langle c_1 - c_0, d(s^* A)\rangle + d \beta`
 
-  for an invariant one-form `β` of the presentation, and the curvature term
-  `⟨c₁ - c₀, d (s^* A)⟩` is an invariant form of the presentation as well
-  (`exists_mem_invariantForms_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ`).
+  for an invariant one-form $`\beta` of the presentation, and the curvature term
+  $`\langle c_1 - c_0, d(s^* A)\rangle` is an invariant form of the presentation as well
+  ({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_mem_invariantForms_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ)}`exists_mem_invariantForms_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ`).
 
 The declarations named without a namespace above are in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`; the reduced forms of a level are treated in
-`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation`.
+{name}`TauCeti.SmoothTwoForm.IsMomentMap`; the reduced forms of a level are treated in
+{module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation`.
 
-All the forms in the variation identity are invariant forms of the slice presentation, and
-`β` is one too, so this is the identity
-`[ω_{c₁}] = [ω_{c₀}] + ⟨c₁ - c₀, [F]⟩` in the cohomology of the complex of invariant forms of the
-slice presentation of the open subset `G • s(X) / G` of the reduced space, with `F` the curvature
-read on the slices; for a torus `F = d A`. On the principal bundle `X × G` of the presentation the
-form `s^* A` is the restriction of the slice connection `TauCeti.sliceConnectionForm` to the unit
-section
-(`TauCeti.mpullback_prodMk_one_sliceConnectionForm`). The sign is that of the conventions
-`ι_{ξ_M} σ = d μ_ξ` and `A(ξ_L) = -ξ`. No freeness of the action is assumed, and nondegeneracy of
-`σ` is not used.
+All the forms in the variation identity are invariant forms of the slice presentation, and $`\beta`
+is one too, so this is the identity
+$`[\omega_{c_1}] = [\omega_{c_0}] + \langle c_1 - c_0, [F]\rangle` in the cohomology of the complex
+of invariant forms of the slice presentation of the open subset $`G \cdot s(X) / G` of the reduced
+space, with $`F` the curvature read on the slices; for a torus $`F = d A`. On the principal bundle
+$`X \times G` of the presentation the form $`s^* A` is the restriction of the slice connection
+{name (scope := "TauCeti.Geometry.Manifold.Etale.Proper.Slice.Connection")}`TauCeti.sliceConnectionForm`
+to the unit section
+({name (scope := "TauCeti.Geometry.Manifold.Etale.Proper.Slice.Connection")}`TauCeti.mpullback_prodMk_one_sliceConnectionForm`).
+The sign is that of the conventions $`\iota_{\xi_M} \sigma = d \mu_{\xi}` and $`A(\xi_L) = -\xi`. No
+freeness of the action is assumed, and nondegeneracy of $`\sigma` is not used.
 
 ## Main results
 
-The result is in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+The result is in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `exists_mem_invariantForms_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ`: the
-  Duistermaat–Heckman variation on the slice presentation of a locally free level.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_mem_invariantForms_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ)}`exists_mem_invariantForms_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ`:
+  the Duistermaat–Heckman variation on the slice presentation of a locally free level.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Inventiones Mathematicae 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3 (Proposition 30.7 and Theorem 30.8).
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, Section 2 (symplectic reduction at
   values where the action is locally free).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
 -/
 
@@ -114,30 +123,34 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ChartedSpace H' {x : M // μ x = c₁}] [IsManifold I' ∞ {x : M // μ x = c₁}]
   [MulAction G {x : M // μ x = c₁}]
 
-/-- **The Duistermaat–Heckman variation on the slice presentations of a locally free level.** Let
-a compact Lie group `G` act smoothly on a σ-compact boundaryless manifold `M`, preserving a closed
-two-form `σ`, with a `G`-invariant moment map `μ` for the fundamental vector fields which is proper
-when read in the continuous dual `𝔤*`. Let the segment `[c₀, c₁]` lie in an open set `U` of values
-over which every point is a regular point of `μ`, and let the levels `L_i = μ⁻¹(c_i)` carry
-manifold structures for which their inclusions `ι_i` are equivariant smooth embeddings. Suppose
-`c₁ - c₀` is fixed by the coadjoint action, as for every value of a torus. The action on the levels
-need not be free.
+/-- *The Duistermaat–Heckman variation on the slice presentations of a locally free level.* Let a
+compact Lie group {lean}`G` act smoothly on a σ-compact boundaryless manifold {lean}`M`, preserving
+a closed two-form {lean}`σ`, with a {lean}`G`-invariant moment map {lean}`μ` for the fundamental
+vector fields which is proper when read in the continuous dual $`\mathfrak{g}^*`. Let the segment
+$`[c_0, c_1]` lie in an open set {lean}`U` of values over which every point is a regular point of
+{lean}`μ`, and let the levels $`L_i = \mu^{-1}(c_i)` carry manifold structures for which their
+inclusions $`\iota_i` are equivariant smooth embeddings. Suppose $`c_1 - c_0` is fixed by the
+coadjoint action, as for every value of a torus. The action on the levels need not be free.
 
-Then there is a `G`-equivariant diffeomorphism `e : L₀ ≃ L₁`, joined to the inclusion of `L₀` by a
-smooth equivariant homotopy `Φ : L₀ × [0, 1] → M` through the levels,
-`μ (Φ (z, t)) = c₀ + t (c₁ - c₀)`, with the following property. Let `A`
-be a `𝔤`-valued one-form on `L₀` with `(g • ·)^* A = Ad(g) ∘ A` and `A(ξ_{L₀}) = -ξ`, and let
-`s : X → L₀`, on any manifold `X`, be a family of slices: its slice map `(g, x) ↦ g • s x` is a
-smooth local diffeomorphism `G × X → L₀`. Then the curvature term `⟨c₁ - c₀, d (s^* A)⟩` is an
-invariant form of the slice presentation along `s`, and
+Then there is a {lean}`G`-equivariant diffeomorphism $`e : L_0 \simeq L_1`, joined to the inclusion
+of $`L_0` by a smooth equivariant homotopy $`\Phi : L_0 \times [0, 1] \to M` through the levels,
+$`\mu (\Phi (z, t)) = c_0 + t (c_1 - c_0)`, with the following property. Let $`A` be a
+$`\mathfrak{g}`-valued one-form on $`L_0` with $`(g \cdot {-})^* A = \operatorname{Ad}(g) \circ A`
+and $`A(\xi_{L_0}) = -\xi`, and let $`s : X \to L_0`, on any manifold $`X`, be a family of slices:
+its slice map $`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism $`G \times X \to L_0`.
+Then the curvature term $`\langle c_1 - c_0, d(s^* A)\rangle` is an invariant form of the slice
+presentation along $`s`, and
 
-`(ι₁ ∘ e ∘ s)^* σ = (ι₀ ∘ s)^* σ + ⟨c₁ - c₀, d (s^* A)⟩ + d β`
+$`(\iota_1 \circ e \circ s)^* \sigma = (\iota_0 \circ s)^* \sigma + \langle c_1 - c_0, d(s^* A)\rangle + d \beta`
 
-for an invariant one-form `β` of that presentation. The reduced forms `(ι₀ ∘ s)^* σ` and
-`(ι₁ ∘ e ∘ s)^* σ` are invariant forms of the presentation by
-`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`,
-and `e ∘ s` is a family of slices of `L₁` whose slice presentation has the same invariant forms by
-`CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`. -/
+for an invariant one-form $`\beta` of that presentation. The reduced forms
+$`(\iota_0 \circ s)^* \sigma` and $`(\iota_1 \circ e \circ s)^* \sigma` are invariant forms of the
+presentation by
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.mpullback_comp_mem_invariantForms_of_isLocalDiffeomorph_smul`,
+and $`e \circ s` is a family of slices of $`L_1` whose slice presentation has the same invariant
+forms by
+{name (scope := "TauCeti.Geometry.Manifold.Etale.Proper.Slice.Map")}`CategoryTheory.InducedCategory.invariantForms_comp_eq_of_injective`.
+-/
 theorem exists_mem_invariantForms_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ) (hσ : σ.IsClosed)
     (hσinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

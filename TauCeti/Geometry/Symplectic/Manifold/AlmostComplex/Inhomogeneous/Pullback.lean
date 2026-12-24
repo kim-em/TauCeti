@@ -9,47 +9,54 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family.Pullback
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.Chart
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back inhomogeneous terms along diffeomorphisms of the target
 
-Let `g : M → N` be a `Cʳ` diffeomorphism, where `M` and `N` may be modelled on different spaces,
-and `A` a jointly `Cⁿ` section, over `P × N`, of the bundle of linear maps from the tangent spaces
-of `P` to those of `N`, with `n + 1 ≤ r`. Its pullback `(p, x) ↦ (dg_x)⁻¹ ∘ A(p, g x)` is again a
-jointly `Cⁿ` section, now over `P × M`
-(`TauCeti.DomainDependentHomSection.pullback`). Regularity is read on total spaces: the
-pulled-back section moves a vector tangent to `P` at `p` to `A(p, g x)` of it, tangent to `N`
-at `g x`, and then applies the tangent map of `g⁻¹`, which is `Cⁿ` since `n + 1 ≤ r`.
+Let $`g : M \to N` be a $`C^r` diffeomorphism, where $`M` and $`N` may be modelled on different
+spaces, and $`A` a jointly $`C^n` section, over $`P \times N`, of the bundle of linear maps from the
+tangent spaces of $`P` to those of $`N`, with $`n + 1 \le r`. Its pullback
+$`(p, x) \mapsto (dg_x)^{-1} \circ A(p, g x)` is again a jointly $`C^n` section, now over
+$`P \times M` ({forward}`TauCeti.DomainDependentHomSection.pullback`). Regularity is read on total
+spaces: the pulled-back section moves a vector tangent to $`P` at $`p` to $`A(p, g(x))` of it,
+tangent to $`N` at $`g(x)`, and then applies the tangent map of $`g^{-1}`, which is $`C^n` since
+$`n + 1 \le r`.
 
-For an inhomogeneous term `ν` for a structure `j` on `P` and a domain-dependent structure `J` on
-`N`, the pullback is an inhomogeneous term `g^* ν` for `j` and the pulled-back structure `g^* J`
-(`TauCeti.InhomogeneousTerm.pullback`): complex antilinearity is transported because `dg`
-intertwines `g^* J` with `J`. Read in a chart `φ` of `P` and the chart `g ≫ ψ` of `M`, the term
-`g^* ν` is `ν` read in `φ` and `ψ` (`TauCeti.InhomogeneousTerm.chartTerm_pullback_trans`).
+For an inhomogeneous term $`\nu` for a structure $`j` on $`P` and a domain-dependent structure $`J`
+on $`N`, the pullback is an inhomogeneous term $`g^* \nu` for $`j` and the pulled-back structure
+$`g^* J` ({forward}`TauCeti.InhomogeneousTerm.pullback`): complex antilinearity is transported
+because $`dg` intertwines $`g^* J` with $`J`. Read in a chart $`\varphi` of $`P` and the chart
+$`g \gg \psi` of $`M`, the term $`g^* \nu` is $`\nu` read in $`\varphi` and $`\psi`
+({forward}`TauCeti.InhomogeneousTerm.chartTerm_pullback_trans`).
 
 ## Main declarations
 
-* `TauCeti.DomainDependentHomSection.pullback`: the pulled-back Hom section, with
-  `TauCeti.DomainDependentHomSection.mfderiv_tangentHom_pullback_apply`; it is the only section
-  that `dg` carries to `A` (`TauCeti.DomainDependentHomSection.eq_pullback_iff`). Its identity
-  and composition laws are `TauCeti.DomainDependentHomSection.pullback_refl` and
-  `TauCeti.DomainDependentHomSection.pullback_trans`.
-* `TauCeti.InhomogeneousTerm.pullback`: the pulled-back inhomogeneous term, whose underlying
-  Hom section is the pulled-back Hom section (`TauCeti.InhomogeneousTerm.val_pullback`), with
-  the characterisation `TauCeti.InhomogeneousTerm.eq_pullback_iff`. The identity and composition
-  laws `TauCeti.InhomogeneousTerm.pullback_refl` and `TauCeti.InhomogeneousTerm.pullback_trans`
-  use `ofEq` to identify the pulled-back target structures.
-* `TauCeti.InhomogeneousTerm.mvfderiv_val_tangentHom_pullback`: the pointwise transport of values
-  in charts of the targets.
-* `TauCeti.InhomogeneousTerm.chartTerm_pullback`,
-  `TauCeti.InhomogeneousTerm.chartTerm_pullback_trans`: transport in charts, and
-  `TauCeti.InhomogeneousTerm.chartTermExtend_pullback`,
-  `TauCeti.InhomogeneousTerm.chartTermExtend_pullback_trans`: transport in the extended charts of
-  domains with boundary or corners. Both follow from the pointwise transport.
+* {forward}`TauCeti.DomainDependentHomSection.pullback`: the pulled-back Hom section, with
+  {forward}`TauCeti.DomainDependentHomSection.mfderiv_tangentHom_pullback_apply`; it is the only
+  section that $`dg` carries to $`A` ({forward}`TauCeti.DomainDependentHomSection.eq_pullback_iff`).
+  Its identity and composition laws are {forward}`TauCeti.DomainDependentHomSection.pullback_refl`
+  and {forward}`TauCeti.DomainDependentHomSection.pullback_trans`.
+* {forward}`TauCeti.InhomogeneousTerm.pullback`: the pulled-back inhomogeneous term, whose
+  underlying Hom section is the pulled-back Hom section
+  ({forward}`TauCeti.InhomogeneousTerm.val_pullback`), with the characterisation
+  {forward}`TauCeti.InhomogeneousTerm.eq_pullback_iff`. The identity and composition laws
+  {forward}`TauCeti.InhomogeneousTerm.pullback_refl` and
+  {forward}`TauCeti.InhomogeneousTerm.pullback_trans` use {name}`TauCeti.InhomogeneousTerm.ofEq` to
+  identify the pulled-back target structures.
+* {forward}`TauCeti.InhomogeneousTerm.mvfderiv_val_tangentHom_pullback`: the pointwise transport of
+  values in charts of the targets.
+* {forward}`TauCeti.InhomogeneousTerm.chartTerm_pullback`,
+  {forward}`TauCeti.InhomogeneousTerm.chartTerm_pullback_trans`: transport in charts, and
+  {forward}`TauCeti.InhomogeneousTerm.chartTermExtend_pullback`,
+  {forward}`TauCeti.InhomogeneousTerm.chartTermExtend_pullback_trans`: transport in the extended
+  charts of domains with boundary or corners. Both follow from the pointwise transport.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (inhomogeneous Cauchy--Riemann equations).
 -/
 
@@ -72,12 +79,14 @@ variable {E H M E' H' N EP HP P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 
 namespace DomainDependentHomSection
 
-/-- The field `(p, x) ↦ (dg_x)⁻¹ ∘ A(p, g x)` underlying the pullback of a Hom section. -/
+/-- The field $`(p, x) \mapsto (dg_x)^{-1} \circ A(p, g x)` underlying the pullback of a Hom
+section. -/
 private def pullbackField (g : M ≃ₘ^r⟮I, I'⟯ N) (A : DomainDependentHomSection I' N IP P n)
     (q : P × M) : TangentSpace IP q.1 →L[ℝ] TangentSpace I q.2 :=
   (mfderiv I I' g q.2).inverse ∘L A.tangentHom (q.1, g q.2)
 
-/-- The field `(p, x) ↦ (dg_x)⁻¹ ∘ A(p, g x)` is a jointly `Cⁿ` Hom section when `n + 1 ≤ r`. -/
+/-- The field $`(p, x) \mapsto (dg_x)^{-1} \circ A(p, g x)` is a jointly $`C^n` Hom section when
+$`n + 1 \le r`. -/
 private theorem contMDiff_pullbackField (g : M ≃ₘ^r⟮I, I'⟯ N)
     (A : DomainDependentHomSection I' N IP P n) (hnr : n + 1 ≤ r) :
     ContMDiff (IP.prod I) ((IP.prod I).prod 𝓘(ℝ, EP →L[ℝ] E)) n
@@ -110,15 +119,15 @@ private theorem contMDiff_pullbackField (g : M ≃ₘ^r⟮I, I'⟯ N)
       ⟨contMDiff_proj _, (hti.comp hT).congr fun p ↦ ?_⟩
   exact (g.tangentMap_symm_mk hr p.proj.2 _).symm
 
-/-- The pullback of a Hom section along a `Cʳ` diffeomorphism `g : M → N` of the targets with
-`n + 1 ≤ r`: at `(p, x)` it is `(dg_x)⁻¹ ∘ A(p, g x)`. -/
+/-- The pullback of a Hom section along a $`C^r` diffeomorphism $`g : M \to N` of the targets with
+$`n + 1 \le r`: at $`(p, x)` it is $`(dg_x)^{-1} \circ A(p, g x)`. -/
 def pullback (g : M ≃ₘ^r⟮I, I'⟯ N) (A : DomainDependentHomSection I' N IP P n)
     (hnr : n + 1 ≤ r) : DomainDependentHomSection I M IP P n :=
   ⟨pullbackField g A, contMDiff_pullbackField g A hnr⟩
 
 variable (g : M ≃ₘ^r⟮I, I'⟯ N) (A : DomainDependentHomSection I' N IP P n) (hnr : n + 1 ≤ r)
 
-/-- The pulled-back section at `(p, x)` is `(dg_x)⁻¹ ∘ A(p, g x)`. -/
+/-- The pulled-back section at $`(p, x)` is $`(dg_x)^{-1} \circ A(p, g x)`. -/
 theorem tangentHom_pullback (q : P × M) :
     (A.pullback g hnr).tangentHom q =
       (mfderiv I I' g q.2).inverse ∘L A.tangentHom (q.1, g q.2) := by
@@ -127,15 +136,15 @@ theorem tangentHom_pullback (q : P × M) :
   -- The pulled-back section is the field `pullbackField` by definition.
   rfl
 
-/-- The differential of `g` carries the pulled-back section to the original one. -/
+/-- The differential of {lean}`g` carries the pulled-back section to the original one. -/
 @[simp]
 theorem mfderiv_tangentHom_pullback_apply (q : P × M) (v : TangentSpace IP q.1) :
     mfderiv I I' g q.2 ((A.pullback g hnr).tangentHom q v) = A.tangentHom (q.1, g q.2) v := by
   rw [tangentHom_pullback, ContinuousLinearMap.comp_apply]
   exact (g.isInvertible_mfderiv (ENat.coe_ne_zero_of_add_one_le hnr)).self_apply_inverse _
 
-/-- **Characterisation of the pullback.** `g^* A` is the only Hom section that the differentials
-of `g` carry to `A`. -/
+/-- *Characterisation of the pullback.* $`g^* A` is the only Hom section that the differentials
+of {lean}`g` carry to {lean}`A`. -/
 theorem eq_pullback_iff {B : DomainDependentHomSection I M IP P n} :
     B = A.pullback g hnr ↔ ∀ (q : P × M) (v : TangentSpace IP q.1),
       mfderiv I I' g q.2 (B.tangentHom q v) = A.tangentHom (q.1, g q.2) v := by
@@ -190,9 +199,9 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
   {j : ContMDiffAlmostComplexStructure IP n P}
   {J : ContMDiffAlmostComplexStructureFamily I' N IP P n}
 
-/-- The pullback `g^* ν` of an inhomogeneous term for `(j, J)` along a `Cʳ` diffeomorphism
-`g : M → N` of the targets with `n + 1 ≤ r`, an inhomogeneous term for `(j, g^* J)`: at
-`(p, x)` it is `(dg_x)⁻¹ ∘ ν(p, g x)`. -/
+/-- The pullback $`g^* \nu` of an inhomogeneous term for $`(j, J)` along a $`C^r` diffeomorphism
+$`g : M \to N` of the targets with $`n + 1 \le r`, an inhomogeneous term for $`(j, g^* J)`: at
+$`(p, x)` it is $`(dg_x)^{-1} \circ \nu(p, g x)`. -/
 def pullback (ν : InhomogeneousTerm j J) (g : M ≃ₘ^r⟮I, I'⟯ N) (hnr : n + 1 ≤ r) :
     InhomogeneousTerm j (J.pullback g hnr) :=
   ⟨ν.val.pullback g hnr, (mem_inhomogeneousTerms_iff_tangentHom _ _ _).2 fun q w ↦ by
@@ -236,8 +245,8 @@ end Composition
 
 variable (ν : InhomogeneousTerm j J) (g : M ≃ₘ^r⟮I, I'⟯ N) (hnr : n + 1 ≤ r)
 
-/-- **Characterisation of the pullback.** `g^* ν` is the only inhomogeneous term for
-`(j, g^* J)` that the differentials of `g` carry to `ν`. -/
+/-- *Characterisation of the pullback.* $`g^* \nu` is the only inhomogeneous term for
+$`(j, g^* J)` that the differentials of {lean}`g` carry to {lean}`ν`. -/
 theorem eq_pullback_iff {μ : InhomogeneousTerm j (J.pullback g hnr)} :
     μ = ν.pullback g hnr ↔ ∀ (q : P × M) (v : TangentSpace IP q.1),
       mfderiv I I' g q.2 (μ.val.tangentHom q v) = ν.val.tangentHom (q.1, g q.2) v := by
@@ -248,10 +257,11 @@ theorem eq_pullback_iff {μ : InhomogeneousTerm j (J.pullback g hnr)} :
 theorem pullback_zero : (0 : InhomogeneousTerm j J).pullback g hnr = 0 :=
   ((eq_pullback_iff 0 g hnr).2 fun q v ↦ by simp).symm
 
-/-- **Transport of values in charts.** Let `χ` be a chart of `M` and `ψ` a chart of `N` with
-`χ = ψ ∘ g` and `χ⁻¹ = g⁻¹ ∘ ψ⁻¹`, such as `g ≫ ψ`. At a domain point `x`, on a vector `w`
-tangent to the domain, the pulled-back term `g^* ν` at the point `χ⁻¹ v`, pushed forward along
-`χ`, is `ν` at the point `ψ⁻¹ v`, pushed forward along `ψ`. -/
+/-- *Transport of values in charts.* Let {lean}`χ` be a chart of {lean}`M` and {lean}`ψ` a chart of
+{lean}`N` with $`\chi = \psi \circ g` and $`\chi^{-1} = g^{-1} \circ \psi^{-1}`, such as
+$`g \gg \psi`. At a domain point {lean}`x`, on a vector {lean}`w` tangent to the domain, the
+pulled-back term $`g^* \nu` at the point $`\chi^{-1} v`, pushed forward along {lean}`χ`, is
+{lean}`ν` at the point $`\psi^{-1} v`, pushed forward along {lean}`ψ`. -/
 theorem mvfderiv_val_tangentHom_pullback {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {χ : OpenPartialHomeomorph M G} {ψ : OpenPartialHomeomorph N G} (hχ : ⇑χ = ψ ∘ g)
     (hχs : ⇑χ.symm = g.symm ∘ ψ.symm) (x : P) (w : TangentSpace IP x) (v : G) :
@@ -267,9 +277,10 @@ theorem mvfderiv_val_tangentHom_pullback {G : Type*} [NormedAddCommGroup G] [Nor
   exact congrArg (fun u ↦ NormedSpace.fromTangentSpace (ψ (g y)) (mfderiv I' 𝓘(ℝ, G) ψ (g y) u))
     (DomainDependentHomSection.mfderiv_tangentHom_pullback_apply g ν.val hnr (x, y) w)
 
-/-- **Transport in charts.** Let `χ` be a chart of `M` and `ψ` a chart of `N` with
-`χ = ψ ∘ g` and `χ⁻¹ = g⁻¹ ∘ ψ⁻¹`, such as `g ≫ ψ`. Read in a chart `φ` of the domain and in
-`χ`, the pulled-back term `g^* ν` is `ν` read in `φ` and `ψ`. -/
+/-- *Transport in charts.* Let {lean}`χ` be a chart of {lean}`M` and {lean}`ψ` a chart of {lean}`N`
+with $`\chi = \psi \circ g` and $`\chi^{-1} = g^{-1} \circ \psi^{-1}`, such as $`g \gg \psi`. Read
+in a chart {lean}`φ` of the domain and in {lean}`χ`, the pulled-back term $`g^* \nu` is {lean}`ν`
+read in {lean}`φ` and {lean}`ψ`. -/
 theorem chartTerm_pullback {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (φ : OpenPartialHomeomorph P ℂ) {χ : OpenPartialHomeomorph M G}
     {ψ : OpenPartialHomeomorph N G} (hχ : ⇑χ = ψ ∘ g) (hχs : ⇑χ.symm = g.symm ∘ ψ.symm) :
@@ -277,8 +288,8 @@ theorem chartTerm_pullback {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G
   funext z v
   rw [chartTerm_apply, chartTerm_apply, ν.mvfderiv_val_tangentHom_pullback g hnr hχ hχs]
 
-/-- **Transport in charts.** Read in a chart `φ` of the domain and the chart `g ≫ ψ` of `M`, the
-pulled-back term `g^* ν` is `ν` read in `φ` and `ψ`. -/
+/-- *Transport in charts.* Read in a chart {lean}`φ` of the domain and the chart $`g \gg \psi` of
+{lean}`M`, the pulled-back term $`g^* \nu` is {lean}`ν` read in {lean}`φ` and {lean}`ψ`. -/
 @[simp]
 theorem chartTerm_pullback_trans {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (φ : OpenPartialHomeomorph P ℂ) (ψ : OpenPartialHomeomorph N G) :
@@ -292,10 +303,11 @@ variable {HQ Q : Type*} [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ ℂ HQ}
   [ChartedSpace HQ Q] [IsManifold IQ ∞ Q] {jQ : ContMDiffAlmostComplexStructure IQ n Q}
   {JQ : ContMDiffAlmostComplexStructureFamily I' N IQ Q n}
 
-/-- **Transport in extended charts.** Let `χ` be a chart of `M` and `ψ` a chart of `N` with
-`χ = ψ ∘ g` and `χ⁻¹ = g⁻¹ ∘ ψ⁻¹`, such as `g ≫ ψ`. Read in the extended chart of a chart `φ` of a
-domain `Q` modelled on `ℂ`, possibly with corners, and in `χ`, the pulled-back term `g^* ν` is `ν`
-read in `φ` and `ψ`. -/
+/-- *Transport in extended charts.* Let {lean}`χ` be a chart of {lean}`M` and {lean}`ψ` a chart of
+{lean}`N` with $`\chi = \psi \circ g` and $`\chi^{-1} = g^{-1} \circ \psi^{-1}`, such as
+$`g \gg \psi`. Read in the extended chart of a chart {lean}`φ` of a domain {lean}`Q` modelled on
+$`\mathbb{C}`, possibly with corners, and in {lean}`χ`, the pulled-back term $`g^* \nu` is $`\nu`
+read in {lean}`φ` and {lean}`ψ`. -/
 theorem chartTermExtend_pullback {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (νQ : InhomogeneousTerm jQ JQ) (φ : OpenPartialHomeomorph Q HQ)
     {χ : OpenPartialHomeomorph M G} {ψ : OpenPartialHomeomorph N G} (hχ : ⇑χ = ψ ∘ g)
@@ -305,8 +317,9 @@ theorem chartTermExtend_pullback {G : Type*} [NormedAddCommGroup G] [NormedSpace
   rw [chartTermExtend_apply, chartTermExtend_apply,
     νQ.mvfderiv_val_tangentHom_pullback g hnr hχ hχs]
 
-/-- **Transport in extended charts.** Read in the extended chart of a chart `φ` of the domain and
-in the chart `g ≫ ψ` of `M`, the pulled-back term `g^* ν` is `ν` read in `φ` and `ψ`. -/
+/-- *Transport in extended charts.* Read in the extended chart of a chart {lean}`φ` of the domain
+and in the chart $`g \gg \psi` of {lean}`M`, the pulled-back term $`g^* \nu` is $`\nu` read in
+{lean}`φ` and {lean}`ψ`. -/
 @[simp]
 theorem chartTermExtend_pullback_trans {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (νQ : InhomogeneousTerm jQ JQ) (φ : OpenPartialHomeomorph Q HQ)

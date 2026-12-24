@@ -11,86 +11,102 @@ public import TauCeti.Topology.VectorBundle.Orientation.Complex.Basic
 public import TauCeti.Topology.VectorBundle.Orientation.ZeroMultiplicity
 import TauCeti.Topology.UnitInterval.Contractible
 import TauCeti.Topology.VectorBundle.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero charges of discs for a section of a complex line bundle
 
-Let `E` be a complex line bundle over a space `Y`, and let `α : Y → E` be a continuous map to its
-total space, for instance a section, such as the framing section of a Hermitian line on a
-four-manifold. A continuous disc `σ : 𝔻 → Y` meets the zero set
-`Z = {y | α y = 0 in its fibre}` in `σ⁻¹(Z)`. Since `𝔻` is contractible, `E` has a continuous frame
-`φ z : ℂ ≃ E_(π (α (σ z)))` along `σ`, and in such a frame `α ∘ σ` is a continuous function
-`c : 𝔻 → ℂ`, `α (σ z) = φ z (c z)`. The **zero charge** `ContinuousMap.sectionZeroCharge α σ` is the
-zero charge of the disc `c` in `ℂ` (`ContinuousMap.zeroCharge`): the number of zeros of `α ∘ σ`,
+Let $`E` be a complex line bundle over a space $`Y`, and let $`\alpha : Y \to E` be a continuous map
+to its total space, for instance a section, such as the framing section of a Hermitian line on a
+four-manifold. A continuous disc $`\sigma : \mathbb{D} \to Y` meets the zero set
+$`Z = \{ y \mid \alpha(y) = 0 \text{ in its fibre} \}` in $`\sigma^{-1}(Z)`. Since $`\mathbb{D}` is
+contractible, $`E` has a continuous frame
+$`\varphi(z) : \mathbb{C} \simeq E_{\pi(\alpha(\sigma(z)))}` along $`\sigma`, and in such a frame
+$`\alpha \circ \sigma` is a continuous function $`c : \mathbb{D} \to \mathbb{C}`,
+$`\alpha(\sigma(z)) = \varphi(z)(c(z))`. The *zero charge*
+{forward_lean}`ContinuousMap.sectionZeroCharge α σ` is the zero charge of the disc $`c` in
+$`\mathbb{C}` ({name}`ContinuousMap.zeroCharge`): the number of zeros of $`\alpha \circ \sigma`,
 counted with their topological multiplicities.
 
-It does not depend on the frame (`ContinuousMap.sectionZeroCharge_eq_zeroCharge`). Two frames
-differ by a continuous nonvanishing function `a : 𝔻 → ℂ`, which changes the coordinate `c` into
-`a * c`, and the zero charge is invariant under such gauge changes
-(`ContinuousMap.zeroCharge_mul_left`). In particular, when `σ` lands in the base set of a linear
-trivialization `e` of `E`, the zero charge is that of the coordinate function
-`z ↦ (e (α (σ z))).2` of `α ∘ σ` in `e`
-(`ContinuousMap.sectionZeroCharge_eq_zeroCharge_of_mem_baseSet`). So in a local trivialization,
-where the framing section is a function `Y → ℂ`, it is the framed charge of the flat chart, the
-winding number of `α ∘ σ` along a circle enclosing its zeros
-(`ContinuousMap.zeroCharge_eq_degree_toBasedLoop`). For the same reason the zero charge does not
-change when `α` is multiplied by a continuous function that vanishes nowhere along `σ`, for instance
-a unitary gauge transformation (`ContinuousMap.sectionZeroCharge_eq_of_eq_smul`).
+It does not depend on the frame ({forward}`ContinuousMap.sectionZeroCharge_eq_zeroCharge`). Two
+frames differ by a continuous nonvanishing function $`a : \mathbb{D} \to \mathbb{C}`, which changes
+the coordinate $`c` into $`a \cdot c`, and the zero charge is invariant under such gauge changes
+({name}`ContinuousMap.zeroCharge_mul_left`). In particular, when $`\sigma` lands in the base set of
+a linear trivialization $`e` of $`E`, the zero charge is that of the coordinate function
+$`z \mapsto \operatorname{pr}_2(e(\alpha(\sigma(z))))` of $`\alpha \circ \sigma` in $`e`
+({forward}`ContinuousMap.sectionZeroCharge_eq_zeroCharge_of_mem_baseSet`). So in a local
+trivialization, where the framing section is a function $`Y \to \mathbb{C}`, it is the framed charge
+of the flat chart, the winding number of $`\alpha \circ \sigma` along a circle enclosing its zeros
+({name}`ContinuousMap.zeroCharge_eq_degree_toBasedLoop`). For the same reason the zero charge does
+not change when $`\alpha` is multiplied by a continuous function that vanishes nowhere along
+$`\sigma`, for instance a unitary gauge transformation
+({forward}`ContinuousMap.sectionZeroCharge_eq_of_eq_smul`).
 
-When `σ⁻¹(Z)` is compact, the zero charges obey, for every continuous `α`, the laws of a positive
-cohomology assignment (`TauCeti.PositiveCohomologyAssignment`) other than positivity:
+When $`\sigma^{-1}(Z)` is compact, the zero charges obey, for every continuous $`\alpha`, the laws
+of a positive cohomology assignment ({name}`TauCeti.PositiveCohomologyAssignment`) other than
+positivity:
 
-* **vacuum**: the zero charge vanishes when `σ` misses `Z`
-  (`ContinuousMap.sectionZeroCharge_eq_zero_of_forall_ne_zero`);
-* **homotopy**: it is constant along a homotopy whose total preimage of `Z` is compact
-  (`ContinuousMap.sectionZeroCharge_eq_of_homotopy`);
-* **degree**: it multiplies by the degree of a proper reparametrization `θ : 𝔻 → 𝔻`
-  (`ContinuousMap.sectionZeroCharge_comp`);
-* **additivity**: it is the sum of the zero charges of finitely many disjoint subdiscs containing
-  `σ⁻¹(Z)`, parametrized by orientation-preserving open embeddings `𝔻 → 𝔻`
-  (`ContinuousMap.sectionZeroCharge_eq_sum_of_isOpenEmbedding`), in particular of round subdiscs
-  (`ContinuousMap.sectionZeroCharge_eq_sum`).
+* *vacuum*: the zero charge vanishes when $`\sigma` misses $`Z`
+  ({forward}`ContinuousMap.sectionZeroCharge_eq_zero_of_forall_ne_zero`);
+* *homotopy*: it is constant along a homotopy whose total preimage of $`Z` is compact
+  ({forward}`ContinuousMap.sectionZeroCharge_eq_of_homotopy`);
+* *degree*: it multiplies by the degree of a proper reparametrization
+  $`\theta : \mathbb{D} \to \mathbb{D}` ({forward}`ContinuousMap.sectionZeroCharge_comp`);
+* *additivity*: it is the sum of the zero charges of finitely many disjoint subdiscs containing
+  $`\sigma^{-1}(Z)`, parametrized by orientation-preserving open embeddings
+  $`\mathbb{D} \to \mathbb{D}`
+  ({forward}`ContinuousMap.sectionZeroCharge_eq_sum_of_isOpenEmbedding`), in particular of round
+  subdiscs ({forward}`ContinuousMap.sectionZeroCharge_eq_sum`).
 
-Each law is the law of `ContinuousMap.zeroCharge` for the coordinate functions, read in a frame
-along the whole homotopy, reparametrization or disc. These are the integers that a framing section
-of a line bundle on a closed four-manifold assigns to discs, the input of the reconstruction of
-pseudoholomorphic curves from positive cohomology assignments.
+Each law is the law of {name}`ContinuousMap.zeroCharge` for the coordinate functions, read in a
+frame along the whole homotopy, reparametrization or disc. These are the integers that a framing
+section of a line bundle on a closed four-manifold assigns to discs, the input of the reconstruction
+of pseudoholomorphic curves from positive cohomology assignments.
 
-The zero charge is the relative Euler degree of `α ∘ σ`. Give `E` its canonical orientation as a
-real plane bundle (`TauCeti.VectorBundleOrientation.complex`), with Thom class
-`U ∈ H²(E, E₀; ℤ)`. When the zero set `A = σ⁻¹(Z)` is compact, the zero charge is the Kronecker
-pairing of the relative Euler class `(α ∘ σ)^* U ∈ H²(𝔻, 𝔻 ∖ A; ℤ)` with the fundamental class
-`[𝔻]_A` of the disc along `A` (`ContinuousMap.sectionZeroCharge_eq_kronecker_thomClass`). In a
-complex frame along `σ`, that relative Euler class is the zero class of the coordinate of `α ∘ σ`
-(`TauCeti.VectorBundleOrientation.`
-`singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass`), whose pairing is the zero
-charge of the coordinate (`ContinuousMap.zeroCharge_eq_kronecker_zeroClass`). For a section `α`,
-the class `(α ∘ σ)^* U` is the pull-back along `σ` of the relative Euler class
-`α^* U ∈ H²(Y, Y ∖ Z; ℤ)` (`TauCeti.ofSubsetMap_comp_thomPairMapOfNeZero_of_comp_eq`).
+The zero charge is the relative Euler degree of $`\alpha \circ \sigma`. Give $`E` its canonical
+orientation as a real plane bundle ({name}`TauCeti.VectorBundleOrientation.complex`), with Thom
+class $`U \in H^2(E, E_0; \mathbb{Z})`. When the zero set $`A = \sigma^{-1}(Z)` is compact, the zero
+charge is the Kronecker pairing of the relative Euler class
+$`(\alpha \circ \sigma)^* U \in H^2(\mathbb{D}, \mathbb{D} \setminus A; \mathbb{Z})` with the
+fundamental class $`[\mathbb{D}]_A` of the disc along $`A`
+({forward}`ContinuousMap.sectionZeroCharge_eq_kronecker_thomClass`). In a complex frame along
+$`\sigma`, that relative Euler class is the zero class of the coordinate of $`\alpha \circ \sigma`
+({name}`TauCeti.VectorBundleOrientation`
+{name (full := TauCeti.VectorBundleOrientation.singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass)}`singularCohomologyMap_thomPairMapOfNeZero_thomClass_eq_zeroClass`),
+whose pairing is the zero charge of the coordinate
+({name}`ContinuousMap.zeroCharge_eq_kronecker_zeroClass`). For a section $`\alpha`, the class
+$`(\alpha \circ \sigma)^* U` is the pull-back along $`\sigma` of the relative Euler class
+$`\alpha^* U \in H^2(Y, Y \setminus Z; \mathbb{Z})`
+({name}`TauCeti.ofSubsetMap_comp_thomPairMapOfNeZero_of_comp_eq`).
 
 ## Main definitions
 
-* `ContinuousMap.sectionZeroCharge α σ`: the zero charge of the disc `σ` for the map `α` to the
-  total space of a complex line bundle.
+* {forward_lean}`ContinuousMap.sectionZeroCharge α σ`: the zero charge of the disc $`\sigma` for
+  the map $`\alpha` to the total space of a complex line bundle.
 
 ## Main results
 
-* `ContinuousMap.sectionZeroCharge_eq_zeroCharge`: the zero charge in any continuous frame along
-  `σ`.
-* `ContinuousMap.sectionZeroCharge_eq_zeroCharge_of_mem_baseSet`: the zero charge in a local
-  trivialization.
-* `ContinuousMap.sectionZeroCharge_eq_of_eq_smul`: invariance under nonvanishing rescaling.
-* `ContinuousMap.sectionZeroCharge_eq_of_homotopy`, `ContinuousMap.sectionZeroCharge_comp`,
-  `ContinuousMap.sectionZeroCharge_eq_sum_of_isOpenEmbedding`: the homotopy, degree and additivity
-  laws; `ContinuousMap.sectionZeroCharge_eq_sum` is additivity over round subdiscs.
-* `ContinuousMap.exists_sectionZeroCharge_comp_eq_zeroCharge`: along a map from a contractible
-  space, the zero charges are those of the coordinate function in a frame.
-* `ContinuousMap.sectionZeroCharge_eq_kronecker_thomClass`: the zero charge is the relative Euler
-  degree, the pairing of the pulled-back Thom class with the fundamental class along the zeros.
+* {forward}`ContinuousMap.sectionZeroCharge_eq_zeroCharge`: the zero charge in any continuous frame
+  along $`\sigma`.
+* {forward}`ContinuousMap.sectionZeroCharge_eq_zeroCharge_of_mem_baseSet`: the zero charge in a
+  local trivialization.
+* {forward}`ContinuousMap.sectionZeroCharge_eq_of_eq_smul`: invariance under nonvanishing rescaling.
+* {forward}`ContinuousMap.sectionZeroCharge_eq_of_homotopy`,
+  {forward}`ContinuousMap.sectionZeroCharge_comp`,
+  {forward}`ContinuousMap.sectionZeroCharge_eq_sum_of_isOpenEmbedding`: the homotopy, degree and
+  additivity laws; {forward}`ContinuousMap.sectionZeroCharge_eq_sum` is additivity over round
+  subdiscs.
+* {forward}`ContinuousMap.exists_sectionZeroCharge_comp_eq_zeroCharge`: along a map from a
+  contractible space, the zero charges are those of the coordinate function in a frame.
+* {forward}`ContinuousMap.sectionZeroCharge_eq_kronecker_thomClass`: the zero charge is the relative
+  Euler degree, the pairing of the pulled-back Thom class with the fundamental class along the
+  zeros.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
 -/
 
@@ -110,19 +126,20 @@ variable {Y : Type*} [TopologicalSpace Y]
   [∀ y, IsTopologicalAddGroup (E y)] [∀ y, ContinuousSMul ℂ (E y)]
   (α : C(Y, TotalSpace ℂ E))
 
-/-- The **zero charge** of a disc `σ : 𝔻 → Y` for a continuous map `α` to the total space of a
-complex line bundle `E`, for instance a section: the zero charge (`ContinuousMap.zeroCharge`) of
-the coordinate function of `α ∘ σ` in a continuous frame of `E` along `σ`. It counts the zeros of
-`α ∘ σ` with their topological multiplicities, does not depend on the frame
-(`ContinuousMap.sectionZeroCharge_eq_zeroCharge`), and is `0` when the zero set of `α ∘ σ` is not
-compact. -/
+/-- The *zero charge* of a disc $`\sigma : \mathbb{D} \to Y` for a continuous map {lean}`α` to the
+total space of a complex line bundle {lean}`E`, for instance a section: the zero charge
+({name}`ContinuousMap.zeroCharge`) of the coordinate function of $`\alpha \circ \sigma` in a
+continuous frame of {lean}`E` along {lean}`σ`. It counts the zeros of $`\alpha \circ \sigma` with
+their topological multiplicities, does not depend on the frame
+({forward}`ContinuousMap.sectionZeroCharge_eq_zeroCharge`), and is $`0` when the zero set of
+$`\alpha \circ \sigma` is not compact. -/
 def sectionZeroCharge (σ : C(𝔻, Y)) : ℤ :=
   (ContinuousMap.id ℂ).zeroCharge
     (exists_continuous_frame_coordinate (𝕜 := ℂ) (α.comp σ)).choose_spec.choose
 
-/-- **The zero charge in a frame.** If `φ` is a continuous frame of `E` along a map `g` and `c` is
-the coordinate function of `α ∘ σ` in it, then the zero charge of `σ` for `α` is the zero charge of
-the disc `c` in `ℂ`. -/
+/-- *The zero charge in a frame.* If {lean}`φ` is a continuous frame of {lean}`E` along a map
+{lean}`g` and {lean}`c` is the coordinate function of $`\alpha \circ \sigma` in it, then the zero
+charge of {lean}`σ` for {lean}`α` is the zero charge of the disc {lean}`c` in $`\mathbb{C}`. -/
 theorem sectionZeroCharge_eq_zeroCharge {σ : C(𝔻, Y)} {g : 𝔻 → Y} {φ : ∀ z, ℂ ≃L[ℂ] E (g z)}
     (hφ : Continuous fun q : 𝔻 × ℂ ↦ TotalSpace.mk' ℂ (g q.1) (φ q.1 q.2)) {c : C(𝔻, ℂ)}
     (hc : ∀ z, TotalSpace.mk' ℂ (g z) (φ z (c z)) = α (σ z)) :
@@ -151,14 +168,14 @@ theorem sectionZeroCharge_eq_zeroCharge {σ : C(𝔻, Y)} {g : 𝔻 → Y} {φ :
 
 omit [FiberBundle ℂ E] [VectorBundle ℂ ℂ E] [∀ y, IsTopologicalAddGroup (E y)]
   [∀ y, ContinuousSMul ℂ (E y)] in
-/-- The value of `α ∘ G` is the frame applied to its coordinate. -/
+/-- The value of $`\alpha \circ G` is the frame applied to its coordinate. -/
 private theorem snd_eq_frame_apply {B : Type*} {G : B → Y} {Φ : ∀ b, ℂ ≃L[ℂ] E (α (G b)).proj}
     {C : B → ℂ} (hC : ∀ b, TotalSpace.mk' ℂ (α (G b)).proj (Φ b (C b)) = α (G b)) (b : B) :
     (α (G b)).snd = Φ b (C b) :=
   (TotalSpace.mk_inj.1 ((hC b).trans (TotalSpace.eta _).symm)).symm
 
-/-- A frame along `α ∘ G` and the coordinate in it, read along a map `j : 𝔻 → B` with
-`G ∘ j = σ`, compute the zero charge of `σ`. -/
+/-- A frame along $`\alpha \circ G` and the coordinate in it, read along a map
+$`j : \mathbb{D} \to B` with $`G \circ j = \sigma`, compute the zero charge of {lean}`σ`. -/
 private theorem sectionZeroCharge_eq_comp {B : Type*} [TopologicalSpace B] {G : C(B, Y)}
     {Φ : ∀ b, ℂ ≃L[ℂ] E (α (G b)).proj}
     (hΦ : Continuous fun q : B × ℂ ↦ TotalSpace.mk' ℂ (α (G q.1)).proj (Φ q.1 q.2))
@@ -170,7 +187,7 @@ private theorem sectionZeroCharge_eq_comp {B : Type*} [TopologicalSpace B] {G : 
 
 omit [FiberBundle ℂ E] [VectorBundle ℂ ℂ E] [∀ y, IsTopologicalAddGroup (E y)]
   [∀ y, ContinuousSMul ℂ (E y)] in
-/-- The coordinate of `α ∘ G` vanishes exactly at the zeros of `α ∘ G`. -/
+/-- The coordinate of $`\alpha \circ G` vanishes exactly at the zeros of $`\alpha \circ G`. -/
 private theorem preimage_coordinate_zero {B : Type*} {G : B → Y}
     {Φ : ∀ b, ℂ ≃L[ℂ] E (α (G b)).proj} {C : B → ℂ}
     (hC : ∀ b, TotalSpace.mk' ℂ (α (G b)).proj (Φ b (C b)) = α (G b)) :
@@ -178,7 +195,7 @@ private theorem preimage_coordinate_zero {B : Type*} {G : B → Y}
   ext b
   simp [snd_eq_frame_apply α hC b]
 
-/-- The zero charge vanishes when the zero set of `α ∘ σ` is not compact. -/
+/-- The zero charge vanishes when the zero set of $`\alpha \circ \sigma` is not compact. -/
 @[simp]
 theorem sectionZeroCharge_of_not_isCompact {σ : C(𝔻, Y)}
     (h : ¬IsCompact {z | (α (σ z)).snd = 0}) : α.sectionZeroCharge σ = 0 := by
@@ -186,7 +203,7 @@ theorem sectionZeroCharge_of_not_isCompact {σ : C(𝔻, Y)}
   rw [α.sectionZeroCharge_eq_comp hΦ hC (ContinuousMap.id 𝔻) fun _ ↦ rfl, C.comp_id]
   exact zeroCharge_of_not_isCompact ((preimage_coordinate_zero α hC).symm ▸ h)
 
-/-- **Vacuum.** The zero charge of a disc missing the zeros of `α` vanishes. -/
+/-- *Vacuum.* The zero charge of a disc missing the zeros of {lean}`α` vanishes. -/
 theorem sectionZeroCharge_eq_zero_of_forall_ne_zero {σ : C(𝔻, Y)}
     (h : ∀ z, (α (σ z)).snd ≠ 0) : α.sectionZeroCharge σ = 0 := by
   obtain ⟨Φ, C, hΦ, hC⟩ := exists_continuous_frame_coordinate (𝕜 := ℂ) (α.comp σ)
@@ -195,9 +212,10 @@ theorem sectionZeroCharge_eq_zero_of_forall_ne_zero {σ : C(𝔻, Y)}
   rw [snd_eq_frame_apply α hC z, (Φ z).map_eq_zero_iff]
   exact hz
 
-/-- **The zero charge in a local trivialization.** If `σ` lands in the base set of a linear
-trivialization `e` of `E` and `c` is the coordinate function `z ↦ (e (α (σ z))).2` of `α ∘ σ` in
-`e`, the zero charge of `σ` for `α` is the zero charge of the disc `c` in `ℂ`. -/
+/-- *The zero charge in a local trivialization.* If {lean}`σ` lands in the base set of a linear
+trivialization {lean}`e` of {lean}`E` and {lean}`c` is the coordinate function
+$`z \mapsto \operatorname{pr}_2(e(\alpha(\sigma(z))))` of $`\alpha \circ \sigma` in {lean}`e`, the
+zero charge of {lean}`σ` for {lean}`α` is the zero charge of the disc {lean}`c` in $`\mathbb{C}`. -/
 theorem sectionZeroCharge_eq_zeroCharge_of_mem_baseSet (e : Trivialization ℂ (π ℂ E)) [e.IsLinear ℂ]
     {σ : C(𝔻, Y)} (he : ∀ z, (α (σ z)).proj ∈ e.baseSet) {c : C(𝔻, ℂ)}
     (hc : ∀ z, (e (α (σ z))).2 = c z) :
@@ -213,8 +231,9 @@ theorem sectionZeroCharge_eq_zeroCharge_of_mem_baseSet (e : Trivialization ℂ (
     simp [e.symm_continuousLinearEquivAt_eq (R := ℂ) (he z), e.symmL_apply (R := ℂ) (he z),
       e.symm_proj_apply _ (he z), g]
 
-/-- **Gauge invariance.** If, along `σ`, `β` is `α` multiplied by a continuous function `u` on the
-disc that vanishes nowhere, then `β` and `α` give `σ` the same zero charge. -/
+/-- *Gauge invariance.* If, along {lean}`σ`, {lean}`β` is {lean}`α` multiplied by a continuous
+function {lean}`u` on the disc that vanishes nowhere, then {lean}`β` and {lean}`α` give {lean}`σ`
+the same zero charge. -/
 theorem sectionZeroCharge_eq_of_eq_smul {β : C(Y, TotalSpace ℂ E)} {σ : C(𝔻, Y)} {u : C(𝔻, ℂ)}
     (hβ : ∀ z, β (σ z) = TotalSpace.mk' ℂ (α (σ z)).proj (u z • (α (σ z)).snd))
     (hu : ∀ z, u z ≠ 0) :
@@ -229,8 +248,8 @@ theorem sectionZeroCharge_eq_of_eq_smul {β : C(Y, TotalSpace ℂ E)} {σ : C(�
     β.sectionZeroCharge_eq_zeroCharge hΦ hβC]
   exact id_zeroCharge_mul_left C hu
 
-/-- **Homotopy invariance.** The zero charge is constant along a homotopy of discs whose total
-preimage of the zeros of `α` in `[0, 1] × 𝔻` is compact. -/
+/-- *Homotopy invariance.* The zero charge is constant along a homotopy of discs whose total
+preimage of the zeros of {lean}`α` in $`[0, 1] \times \mathbb{D}` is compact. -/
 theorem sectionZeroCharge_eq_of_homotopy {σ₀ σ₁ : C(𝔻, Y)} (F : σ₀.Homotopy σ₁)
     (hF : IsCompact ((F : unitInterval × 𝔻 → Y) ⁻¹' {y | (α y).snd = 0})) :
     α.sectionZeroCharge σ₀ = α.sectionZeroCharge σ₁ := by
@@ -247,9 +266,10 @@ theorem sectionZeroCharge_eq_of_homotopy {σ₀ σ₁ : C(𝔻, Y)} (F : σ₀.H
       map_one_left := fun _ ↦ rfl }
   exact zeroCharge_eq_of_homotopy _ H ((preimage_coordinate_zero α hC).symm ▸ hF)
 
-/-- **The degree law.** For a proper reparametrization `θ : 𝔻 → 𝔻` of a disc `σ` with compact
-preimage of the zeros of `α`, the zero charge of `σ ∘ θ` is `deg θ` times that of `σ`, the degree
-being taken for any orientation `o` of `𝔻` on both sides. -/
+/-- *The degree law.* For a proper reparametrization $`\theta : \mathbb{D} \to \mathbb{D}` of a disc
+{lean}`σ` with compact preimage of the zeros of {lean}`α`, the zero charge of $`\sigma \circ \theta`
+is $`\deg \theta` times that of {lean}`σ`, the degree being taken for any orientation {lean}`o` of
+$`\mathbb{D}` on both sides. -/
 theorem sectionZeroCharge_comp (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(𝔻, Y)}
     (h : IsCompact (σ ⁻¹' {y | (α y).snd = 0})) {θ : C(𝔻, 𝔻)} (hθ : IsProperMap θ) :
     α.sectionZeroCharge (σ.comp θ) =
@@ -259,11 +279,12 @@ theorem sectionZeroCharge_comp (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(�
     α.sectionZeroCharge_eq_comp hΦ hC (ContinuousMap.id 𝔻) fun _ ↦ rfl, C.comp_id]
   exact zeroCharge_comp o ((preimage_coordinate_zero α hC).symm ▸ h) hθ
 
-/-- **Additivity over embedded subdiscs.** If finitely many orientation-preserving open embeddings
-`eᵢ : 𝔻 → 𝔻` with pairwise disjoint images contain every zero of `α ∘ σ`, and the zeros of `α ∘ σ`
-form a compact set, the zero charge of `σ` is the sum of the zero charges of the restrictions
-`σ ∘ eᵢ`. Orientation-preserving means that `eᵢ` read in `ℂ` pulls the canonical orientation of
-`ℂ` back to its restriction to `𝔻`. -/
+/-- *Additivity over embedded subdiscs.* If finitely many orientation-preserving open embeddings
+$`e_i : \mathbb{D} \to \mathbb{D}` with pairwise disjoint images contain every zero of
+$`\alpha \circ \sigma`, and the zeros of $`\alpha \circ \sigma` form a compact set, the zero charge
+of {lean}`σ` is the sum of the zero charges of the restrictions $`\sigma \circ e_i`.
+Orientation-preserving means that $`e_i` read in $`\mathbb{C}` pulls the canonical orientation of
+$`\mathbb{C}` back to its restriction to $`\mathbb{D}`. -/
 theorem sectionZeroCharge_eq_sum_of_isOpenEmbedding {ι : Type} [Fintype ι] {σ : C(𝔻, Y)}
     (h : IsCompact (σ ⁻¹' {y | (α y).snd = 0})) (e : ι → C(𝔻, 𝔻))
     (he : ∀ i, IsOpenEmbedding (e i))
@@ -281,9 +302,10 @@ theorem sectionZeroCharge_eq_sum_of_isOpenEmbedding {ι : Type} [Fintype ι] {σ
       (α.sectionZeroCharge_eq_comp hΦ hC (e i) fun _ ↦ rfl).symm
   · exact (Set.ext_iff.1 hZ z).1 hz
 
-/-- **Additivity.** If finitely many disjoint round subdiscs `B(cᵢ, rᵢ) ⊆ 𝔻` contain every zero
-of `α ∘ σ`, and the zeros of `α ∘ σ` form a compact set, the zero charge of `σ` is the sum of the
-zero charges of the restrictions of `σ` to these subdiscs. -/
+/-- *Additivity.* If finitely many disjoint round subdiscs $`B(c_i, r_i) \subseteq \mathbb{D}`
+contain every zero of $`\alpha \circ \sigma`, and the zeros of $`\alpha \circ \sigma` form a compact
+set, the zero charge of {lean}`σ` is the sum of the zero charges of the restrictions of {lean}`σ` to
+these subdiscs. -/
 theorem sectionZeroCharge_eq_sum {ι : Type} [Fintype ι] {σ : C(𝔻, Y)}
     (h : IsCompact (σ ⁻¹' {y | (α y).snd = 0})) (c : ι → ℂ) (r : ι → ℝ)
     (hc : ∀ i, ‖c i‖ + r i ≤ 1) (hr : ∀ i, 0 < r i)
@@ -296,11 +318,12 @@ theorem sectionZeroCharge_eq_sum {ι : Type} [Fintype ι] {σ : C(𝔻, Y)}
     (fun _ _ hij ↦ disjoint_range_subdisc (hdisj hij)) fun z hz ↦
       (hcov z hz).imp fun _ ↦ mem_range_subdisc.2
 
-/-- **The zero charges along a map are those of a function.** Along a continuous map `G : B → Y`
-from a contractible paracompact R₁ space, for instance the disc `𝔻` or the cylinder
-`[0, 1] × 𝔻`, the zero charges of the discs `G ∘ τ` for `α` are the zero charges of the discs `τ`
-for one continuous function `c : B → ℂ`, which vanishes exactly where `α ∘ G` does: the coordinate
-of `α ∘ G` in a continuous frame of `E` along it. -/
+/-- *The zero charges along a map are those of a function.* Along a continuous map $`G : B \to Y`
+from a contractible paracompact R₁ space, for instance the disc $`\mathbb{D}` or the cylinder
+$`[0, 1] \times \mathbb{D}`, the zero charges of the discs $`G \circ \tau` for {lean}`α` are the
+zero charges of the discs $`\tau` for one continuous function $`c : B \to \mathbb{C}`, which
+vanishes exactly where $`\alpha \circ G` does: the coordinate of $`\alpha \circ G` in a continuous
+frame of {lean}`E` along it. -/
 theorem exists_sectionZeroCharge_comp_eq_zeroCharge {B : Type*} [TopologicalSpace B] [R1Space B]
     [ParacompactSpace B] [ContractibleSpace B] (G : C(B, Y)) :
     ∃ c : C(B, ℂ), (∀ τ : C(𝔻, B), α.sectionZeroCharge (G.comp τ) = c.zeroCharge τ) ∧
@@ -324,12 +347,15 @@ variable {Y : Type} [TopologicalSpace Y]
 
 local instance : VectorBundle ℝ ℂ E := VectorBundle.restrictScalars ℝ ℂ ℂ E
 
-/-- **The zero charge is the relative Euler degree.** Let `E` be a complex line bundle with its
-canonical orientation as a real plane bundle (`TauCeti.VectorBundleOrientation.complex`) and Thom
-class `U ∈ H²(E, E₀; ℤ)`, and let `α : Y → E` be continuous. For a disc `σ : 𝔻 → Y` whose zero
-set `A = {z | α (σ z) = 0}` is compact, the zero charge of `σ` for `α` is the Kronecker pairing of
-the relative Euler class `(α ∘ σ)^* U ∈ H²(𝔻, 𝔻 ∖ A; ℤ)`, the pull-back of the Thom class along
-`α ∘ σ : (𝔻, 𝔻 ∖ A) ⟶ (E, E₀)`, with the fundamental class `[𝔻]_A` of the disc along `A`. -/
+/-- *The zero charge is the relative Euler degree.* Let {lean}`E` be a complex line bundle with its
+canonical orientation as a real plane bundle ({name}`TauCeti.VectorBundleOrientation.complex`) and
+Thom class $`U \in H^2(E, E_0; \mathbb{Z})`, and let $`\alpha : Y \to E` be continuous. For a disc
+$`\sigma : \mathbb{D} \to Y` whose zero set $`A = \{ z \mid \alpha(\sigma(z)) = 0 \}` is compact,
+the zero charge of {lean}`σ` for {lean}`α` is the Kronecker pairing of the relative Euler class
+$`(\alpha \circ \sigma)^* U \in H^2(\mathbb{D}, \mathbb{D} \setminus A; \mathbb{Z})`, the pull-back
+of the Thom class along
+$`\alpha \circ \sigma : (\mathbb{D}, \mathbb{D} \setminus A) \longrightarrow (E, E_0)`, with the
+fundamental class $`[\mathbb{D}]_A` of the disc along $`A`. -/
 theorem sectionZeroCharge_eq_kronecker_thomClass (α : C(Y, TotalSpace ℂ E)) {σ : C(𝔻, Y)}
     (h : IsCompact {z | (α (σ z)).snd = 0}) :
     α.sectionZeroCharge σ =

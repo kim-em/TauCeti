@@ -7,38 +7,45 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Gradient.LevelTransport
 public import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant transport of the levels of a moment map
 
-Let a compact Lie group `G` act smoothly on a σ-compact boundaryless manifold `M` with a
-`G`-invariant moment map `μ : M → 𝔤*` for the fundamental vector fields of a two-form `σ`, which is
-proper when read in the continuous dual `𝔤*`. Let the segment `[c₀, c₁]` of `𝔤*` lie in an open set
-of values over which every point is a regular point of `μ`, such as a chamber of regular values.
-This file reads the equivariant transport of levels along a segment of regular values
-(`TauCeti.Manifold.exists_equivariant_diffeomorph_levels`) for the moment map: the levels
-`L₀ = μ⁻¹(c₀)` and `L₁ = μ⁻¹(c₁)` are equivariantly diffeomorphic, by a diffeomorphism `e` joined to
-the inclusion of `L₀` by a smooth equivariant homotopy `Φ : L₀ × [0, 1] → M` along which `μ` moves
-linearly in `𝔤*`, `μ (Φ (z, t)) = c₀ + t (c₁ - c₀)`. This is the level homotopy of the
-Duistermaat–Heckman variation, both for free reduction
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_deRhamCohomology_map_eq_add_of_isConnectionForm`) and
-for locally free reduction
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ`).
+Let a compact Lie group $`G` act smoothly on a σ-compact boundaryless manifold $`M` with a
+$`G`-invariant moment map $`\mu : M \to \mathfrak{g}^*` for the fundamental vector fields of a
+two-form $`\sigma`, which is proper when read in the continuous dual $`\mathfrak{g}^*`. Let the
+segment $`[c_0, c_1]` of $`\mathfrak{g}^*` lie in an open set of values over which every point is a
+regular point of $`\mu`, such as a chamber of regular values. This file reads the equivariant
+transport of levels along a segment of regular values
+({name}`TauCeti.Manifold.exists_equivariant_diffeomorph_levels`) for the moment map: the levels
+$`L_0 = \mu^{-1}(c_0)` and $`L_1 = \mu^{-1}(c_1)` are equivariantly diffeomorphic, by a
+diffeomorphism $`e` joined to the inclusion of $`L_0` by a smooth equivariant homotopy
+$`\Phi : L_0 \times [0, 1] \to M` along which $`\mu` moves linearly in $`\mathfrak{g}^*`,
+$`\mu (\Phi (z, t)) = c_0 + t (c_1 - c_0)`. This is the level homotopy of the Duistermaat–Heckman
+variation, both for free reduction
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Transport")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_deRhamCohomology_map_eq_add_of_isConnectionForm`)
+and for locally free reduction
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.LocallyFree")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_mpullback_eq_add_mapCoeff_mextDerivₗ_add_mextDerivₗ`).
 The action on the levels need not be free.
 
-The moment map is read in the continuous dual `StrongDual ℝ E` of the Lie algebra, where
-properness and regularity make sense, through `LinearMap.toContinuousLinearMap`. Neither
-nondegeneracy of `σ` nor compactness of `M` is used, and the levels may carry any manifold
-structures for which their inclusions are smooth embeddings, such as the regular-level atlases
-`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`.
+The moment map is read in the continuous dual $`\operatorname{StrongDual}(\mathbb{R}, E)` of the Lie
+algebra, where properness and regularity make sense, through
+{name}`LinearMap.toContinuousLinearMap`. Neither nondegeneracy of $`\sigma` nor compactness of $`M`
+is used, and the levels may carry any manifold structures for which their inclusions are smooth
+embeddings, such as the regular-level atlases
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Submanifold")}`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`.
 
 ## Main results
 
-The result is in the namespace `TauCeti.SmoothTwoForm.IsMomentMap`.
+The result is in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`.
 
-* `exists_equivariant_diffeomorph_levels`: the levels over the ends of a segment of regular values
-  are equivariantly diffeomorphic, by a diffeomorphism joined to the inclusion by a homotopy along
-  which `μ` moves linearly in `𝔤*`.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_levels)}`exists_equivariant_diffeomorph_levels`:
+  the levels over the ends of a segment of regular values are equivariantly diffeomorphic, by a
+  diffeomorphism joined to the inclusion by a homotopy along which $`\mu` moves linearly in
+  $`\mathfrak{g}^*`.
 -/
 
 public section
@@ -71,15 +78,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ChartedSpace H' {x : M // μ x = c₀}] [MulAction G {x : M // μ x = c₀}]
   [ChartedSpace H' {x : M // μ x = c₁}] [MulAction G {x : M // μ x = c₁}]
 
-/-- **Equivariant transport of the levels of a moment map.** Let a compact Lie group `G` act
-smoothly on a σ-compact boundaryless manifold `M`, with a `G`-invariant moment map `μ` for the
-fundamental vector fields of a two-form `σ` which is proper when read in the continuous dual `𝔤*`.
-Let the segment `[c₀, c₁]` lie in an open set `U` of values over which every point is a regular
-point of `μ`, and let the levels `L_i = μ⁻¹(c_i)` carry manifold structures for which their
-inclusions are equivariant smooth embeddings. Then there are a `G`-equivariant diffeomorphism
-`e : L₀ ≃ L₁` and a smooth `G`-equivariant homotopy `Φ : L₀ × [0, 1] → M` from the inclusion of
-`L₀` to the inclusion of `L₁` composed with `e`, along which `μ` moves linearly in `𝔤*`:
-`μ (Φ (z, t)) = c₀ + t (c₁ - c₀)`. The action on the levels need not be free. -/
+/-- *Equivariant transport of the levels of a moment map.* Let a compact Lie group {lean}`G` act
+smoothly on a σ-compact boundaryless manifold {lean}`M`, with a {lean}`G`-invariant moment map
+{lean}`μ` for the fundamental vector fields of a two-form {lean}`σ` which is proper when read in the
+continuous dual $`\mathfrak{g}^*`. Let the segment $`[c_0, c_1]` lie in an open set {lean}`U` of
+values over which every point is a regular point of {lean}`μ`, and let the levels
+$`L_i = \mu^{-1}(c_i)` carry manifold structures for which their inclusions are equivariant smooth
+embeddings. Then there are a {lean}`G`-equivariant diffeomorphism $`e : L_0 \simeq L_1` and a smooth
+{lean}`G`-equivariant homotopy $`\Phi : L_0 \times [0, 1] \to M` from the inclusion of $`L_0` to the
+inclusion of $`L_1` composed with $`e`, along which {lean}`μ` moves linearly in $`\mathfrak{g}^*`:
+$`\mu (\Phi (z, t)) = c_0 + t (c_1 - c_0)`. The action on the levels need not be free. -/
 theorem exists_equivariant_diffeomorph_levels
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ)
     (hμG : ∀ (g : G) x, μ (g • x) = μ x)

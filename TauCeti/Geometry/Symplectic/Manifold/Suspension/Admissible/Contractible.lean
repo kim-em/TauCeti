@@ -7,93 +7,103 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Contractible
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Admissible.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block almost complex structures of a symplectic suspension form a contractible space
 
-Let `φ` be a diffeomorphism of a σ-compact finite-dimensional manifold `M` preserving a
-nondegenerate two-form `σ`, let `Y_φ` be its smooth mapping torus, and let `X_φ = (ℝ / ℤ)_s × Y_φ`
-carry `Ω = ds ∧ dt + σ_v`. The vertical bundle `V` of `X_φ`
-(`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`) is a smooth vector bundle on which the
-pulled back fiber form `ω_v` restricts to a smooth field of symplectic forms
-(`TauCeti.SmoothMappingTorus.nondegenerate_restrict_bilinFormAt_mpullback_snd_fiberForm`). Fix
-`n ≤ ∞`.
+Let $`\varphi` be a diffeomorphism of a σ-compact finite-dimensional manifold $`M` preserving a
+nondegenerate two-form $`\sigma`, let $`Y_{\varphi}` be its smooth mapping torus, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry
+$`\Omega = ds \land dt + \sigma_v`. The vertical bundle $`V` of $`X_{\varphi}`
+({name}`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`) is a smooth vector bundle on which
+the pulled back fiber form $`\omega_v` restricts to a smooth field of symplectic forms
+({name}`TauCeti.SmoothMappingTorus.nondegenerate_restrict_bilinFormAt_mpullback_snd_fiberForm`). Fix
+$`n \le \infty`.
 
-**The vertical structures.** By the Cayley contraction of complex structures on symplectic vector
-bundles (`TauCeti.Bundle.contractibleSpace_compatibleComplexStructures_frameTopology`), the `C^n`
-complex structures on `V` compatible with `ω_v` form a contractible space for the compact
-derivative topology of `C^n` sections of `End(V)`, and so do those tamed by `ω_v` (in
-`TauCeti.SmoothMappingTorus`,
-`contractibleSpace_compatibleComplexStructures_suspensionVertical_frameTopology` and
-`contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology`).
+*The vertical structures.* By the Cayley contraction of complex structures on symplectic vector
+bundles ({name}`TauCeti.Bundle.contractibleSpace_compatibleComplexStructures_frameTopology`), the
+$`C^n` complex structures on $`V` compatible with $`\omega_v` form a contractible space for the
+compact derivative topology of $`C^n` sections of $`\operatorname{End}(V)`, and so do those tamed by
+$`\omega_v` (in {name}`TauCeti.SmoothMappingTorus`,
+{forward (full := TauCeti.SmoothMappingTorus.contractibleSpace_compatibleComplexStructures_suspensionVertical_frameTopology)}`contractibleSpace_compatibleComplexStructures_suspensionVertical_frameTopology`
+and
+{forward (full := TauCeti.SmoothMappingTorus.contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology)}`contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology`).
 
-**The block structures.** A complex structure `J` on `V` given by a `C^n` section has a block
-`C^n` almost complex structure `J_X` on `X_φ`, acting as `J` on `V` and sending `∂_s` to the
-suspension field `T` (`TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure`). The
-block structures of the `ω_v`-compatible `C^n` complex structures on `V` form the set
-`TauCeti.SmoothMappingTorus.compatibleBlockStructures φ n hσn` of `C^n` almost complex structures
-on `X_φ`. They are the `C^n` counterparts of the smooth block structures
-`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure`, which are the smooth almost complex
-structures sending `∂_s` to `T` and preserving `V`
-(`TauCeti.SmoothMappingTorus.eq_blockAlmostComplexStructure_iff`) and are `Ω`-compatible exactly
-when their vertical part is `ω_v`-compatible
-(`TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_iff`): the
-analogues on `X_φ` of the admissible almost complex structures of Hutchings and Sullivan. Since
-`J ↦ J_X` is a homeomorphism onto its image for the `C^n` topologies
-(`TauCeti.SmoothMappingTorus.isEmbedding_blockOfCompatible_frameTopology`), the set of block
-structures is contractible for the `C^n` topology on `C^n` almost complex structures on `X_φ`
-(`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_frameTopology`). Every
-smooth almost complex structure sending `∂_s` to `T` and compatible with `Ω` preserves `V`
-(`TauCeti.SmoothMappingTorus.apply_mem_suspensionVerticalSubspace`) and is, at every regularity
-`n`, one of these block structures
-(`TauCeti.SmoothMappingTorus.toContMDiff_mem_compatibleBlockStructures`). So
-choices of such structures can always be joined, and families of them deformed to a given one,
-through block structures with `ω_v`-compatible vertical part, continuously in every `C^n` topology.
+*The block structures.* A complex structure $`J` on $`V` given by a $`C^n` section has a block
+$`C^n` almost complex structure $`J_X` on $`X_{\varphi}`, acting as $`J` on $`V` and sending
+$`\partial_s` to the suspension field $`T`
+({name}`TauCeti.SmoothMappingTorus.blockContMDiffAlmostComplexStructure`). The block structures of
+the $`\omega_v`-compatible $`C^n` complex structures on $`V` form the set
+{forward}`TauCeti.SmoothMappingTorus.compatibleBlockStructures` of $`C^n` almost complex structures
+on $`X_{\varphi}`. They are the $`C^n` counterparts of the smooth block structures
+{name}`TauCeti.SmoothMappingTorus.blockAlmostComplexStructure`, which are the smooth almost complex
+structures sending $`\partial_s` to $`T` and preserving $`V`
+({name}`TauCeti.SmoothMappingTorus.eq_blockAlmostComplexStructure_iff`) and are $`\Omega`-compatible
+exactly when their vertical part is $`\omega_v`-compatible
+({name}`TauCeti.SmoothMappingTorus.compatible_suspensionForm_blockAlmostComplexStructure_iff`): the
+analogues on $`X_{\varphi}` of the admissible almost complex structures of Hutchings and Sullivan.
+Since $`J \mapsto J_X` is a homeomorphism onto its image for the $`C^n` topologies
+({forward}`TauCeti.SmoothMappingTorus.isEmbedding_blockOfCompatible_frameTopology`), the set of
+block structures is contractible for the $`C^n` topology on $`C^n` almost complex structures on
+$`X_{\varphi}`
+({forward}`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_frameTopology`).
+Every smooth almost complex structure sending $`\partial_s` to $`T` and compatible with $`\Omega`
+preserves $`V` ({name}`TauCeti.SmoothMappingTorus.apply_mem_suspensionVerticalSubspace`) and is, at
+every regularity $`n`, one of these block structures
+({forward}`TauCeti.SmoothMappingTorus.toContMDiff_mem_compatibleBlockStructures`). So choices of
+such structures can always be joined, and families of them deformed to a given one, through block
+structures with $`\omega_v`-compatible vertical part, continuously in every $`C^n` topology.
 
-**Prescribed values.** The relative version holds on any set `C ⊆ X_φ`, such as a closed region
-carrying prescribed data. A block section at `q` is determined by its vertical part at `q`
-(`TauCeti.SmoothMappingTorus.blockSection_apply_inj`), and the Cayley contraction of `V`
-centred at a compatible structure keeps the values where a structure agrees with the centre
-(`TauCeti.Bundle.tameCayleyContraction_apply_of_apply_eq`), so the compatible structures on `V`
-agreeing with the centre on `C` form a contractible space
-(`TauCeti.Bundle.contractibleSpace_compatibleComplexStructures_eqOn_frameTopology`). So for a
-block structure `J₀` with `ω_v`-compatible vertical part, the block structures with
-`ω_v`-compatible vertical part agreeing with `J₀` on `C` form a contractible space
-(`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_eqOn_frameTopology`),
-without σ-compactness of `M`.
+*Prescribed values.* The relative version holds on any set $`C \subseteq X_{\varphi}`, such as a
+closed region carrying prescribed data. A block section at $`q` is determined by its vertical part
+at $`q` ({name}`TauCeti.SmoothMappingTorus.blockSection_apply_inj`), and the Cayley contraction of
+$`V` centred at a compatible structure keeps the values where a structure agrees with the centre
+({name}`TauCeti.Bundle.tameCayleyContraction_apply_of_apply_eq`), so the compatible structures on
+$`V` agreeing with the centre on $`C` form a contractible space
+({name}`TauCeti.Bundle.contractibleSpace_compatibleComplexStructures_eqOn_frameTopology`). So for a
+block structure $`J_0` with $`\omega_v`-compatible vertical part, the block structures with
+$`\omega_v`-compatible vertical part agreeing with $`J_0` on $`C` form a contractible space
+({forward}`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_eqOn_frameTopology`),
+without σ-compactness of $`M`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.compatibleBlockStructures φ n hσn`: the block `C^n` almost complex
-  structures on `X_φ` of the `ω_v`-compatible `C^n` complex structures on `V`.
-* `TauCeti.SmoothMappingTorus.blockOfCompatibleHomeomorph`: taking block structures, as a
-  homeomorphism from the `ω_v`-compatible `C^n` complex structures on `V` onto these block
+* {forward}`TauCeti.SmoothMappingTorus.compatibleBlockStructures`: the block $`C^n` almost complex
+  structures on $`X_{\varphi}` of the $`\omega_v`-compatible $`C^n` complex structures on $`V`.
+* {forward}`TauCeti.SmoothMappingTorus.blockOfCompatibleHomeomorph`: taking block structures, as a
+  homeomorphism from the $`\omega_v`-compatible $`C^n` complex structures on $`V` onto these block
   structures.
 
 ## Main results
 
-* In `TauCeti.SmoothMappingTorus`,
-  `contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology` and
-  `contractibleSpace_compatibleComplexStructures_suspensionVertical_frameTopology`: the `ω_v`-tame
-  and the `ω_v`-compatible `C^n` complex structures on `V` form contractible spaces.
-* `TauCeti.SmoothMappingTorus.toContMDiff_mem_compatibleBlockStructures`: a smooth almost complex
-  structure sending `∂_s` to `T` and compatible with `Ω` is such a block structure.
-* `TauCeti.SmoothMappingTorus.blockOfCompatible_apply_inj`: two block structures agree at a point
-  exactly when their vertical parts do.
-* `TauCeti.SmoothMappingTorus.isEmbedding_blockOfCompatible_frameTopology`: taking block
-  structures is an embedding for the `C^n` topologies.
-* `TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_frameTopology`: the
-  block structures with `ω_v`-compatible vertical part form a contractible space for the `C^n`
-  topology.
-* `TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_eqOn_frameTopology`: the
-  same for the block structures agreeing with a given one on a set `C ⊆ X_φ`.
+* In {name}`TauCeti.SmoothMappingTorus`,
+  {forward (full := TauCeti.SmoothMappingTorus.contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology)}`contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology`
+  and
+  {forward (full := TauCeti.SmoothMappingTorus.contractibleSpace_compatibleComplexStructures_suspensionVertical_frameTopology)}`contractibleSpace_compatibleComplexStructures_suspensionVertical_frameTopology`:
+  the $`\omega_v`-tame and the $`\omega_v`-compatible $`C^n` complex structures on $`V` form
+  contractible spaces.
+* {forward}`TauCeti.SmoothMappingTorus.toContMDiff_mem_compatibleBlockStructures`: a smooth almost
+  complex structure sending $`\partial_s` to $`T` and compatible with $`\Omega` is such a block
+  structure.
+* {forward}`TauCeti.SmoothMappingTorus.blockOfCompatible_apply_inj`: two block structures agree at a
+  point exactly when their vertical parts do.
+* {forward}`TauCeti.SmoothMappingTorus.isEmbedding_blockOfCompatible_frameTopology`: taking block
+  structures is an embedding for the $`C^n` topologies.
+* {forward}`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_frameTopology`:
+  the block structures with $`\omega_v`-compatible vertical part form a contractible space for the
+  $`C^n` topology.
+* {forward}`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_eqOn_frameTopology`:
+  the same for the block structures agreeing with a given one on a set $`C \subseteq X_{\varphi}`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
-  `ℝ × Y_φ`).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+  $`\mathbb{R} \times Y_{\varphi}`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.6 (compatible complex structures on symplectic vector bundles).
 -/
 
@@ -134,8 +144,8 @@ variable {ι κ : Type*}
 
 section Vertical
 
-/-- The restriction of `ω_v` to the vertical bundle `V` is a smooth section of the bundle of
-bilinear forms on `V`. -/
+/-- The restriction of $`\omega_v` to the vertical bundle $`V` is a smooth section of the bundle of
+bilinear forms on $`V`. -/
 private theorem contMDiff_restrictFlat_mpullback_snd_fiberForm :
     ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ((𝓘(ℝ).prod (𝓘(ℝ).prod I)).prod
         𝓘(ℝ, (Fin (finrank ℝ E) → ℝ) →L[ℝ] (Fin (finrank ℝ E) → ℝ) →L[ℝ] ℝ)) ∞
@@ -151,10 +161,11 @@ private theorem contMDiff_restrictFlat_mpullback_snd_fiberForm :
 
 variable [SigmaCompactSpace M]
 
-/-- **The `ω_v`-tame complex structures on the vertical bundle form a contractible space.** For a
-nondegenerate two-form `σ` preserved by `φ` on a σ-compact manifold, the `C^n` complex structures on
-the vertical bundle `V` of `X_φ` tamed by the restriction of `ω_v` form a contractible space for the
-compact derivative topology of any covering frame system of `End(V)`. -/
+/-- *The $`\omega_v`-tame complex structures on the vertical bundle form a contractible space.* For
+a nondegenerate two-form {lean}`σ` preserved by {lean}`φ` on a σ-compact manifold, the $`C^n`
+complex structures on the vertical bundle $`V` of $`X_{\varphi}` tamed by the restriction of
+$`\omega_v` form a contractible space for the compact derivative topology of any covering frame
+system of $`\operatorname{End}(V)`. -/
 theorem contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology
     (hσn : σ.IsNondegenerate) (hcover : ∀ q, ∃ i, q ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := n) e U hU
@@ -165,10 +176,11 @@ theorem contractibleSpace_tameComplexStructures_suspensionVertical_frameTopology
   Bundle.contractibleSpace_tameComplexStructures_frameTopology e U hU
     (contMDiff_restrictFlat_mpullback_snd_fiberForm (hσ := hσ)) (fun _ _ _ ↦ by simp) hcover
 
-/-- **The `ω_v`-compatible complex structures on the vertical bundle form a contractible space.**
-For a nondegenerate two-form `σ` preserved by `φ` on a σ-compact manifold, the `C^n` complex
-structures on the vertical bundle `V` of `X_φ` compatible with the restriction of `ω_v` form a
-contractible space for the compact derivative topology of any covering frame system of `End(V)`. -/
+/-- *The $`\omega_v`-compatible complex structures on the vertical bundle form a contractible
+space.* For a nondegenerate two-form {lean}`σ` preserved by {lean}`φ` on a σ-compact manifold, the
+$`C^n` complex structures on the vertical bundle $`V` of $`X_{\varphi}` compatible with the
+restriction of $`\omega_v` form a contractible space for the compact derivative topology of any
+covering frame system of $`\operatorname{End}(V)`. -/
 theorem contractibleSpace_compatibleComplexStructures_suspensionVertical_frameTopology
     (hσn : σ.IsNondegenerate) (hcover : ∀ q, ∃ i, q ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := n) e U hU
@@ -184,9 +196,9 @@ end Vertical
 /-! ### Block structures with compatible vertical part -/
 
 variable (φ n) in
-/-- The block `C^n` almost complex structures on `X_φ` of the `C^n` complex structures on the
-vertical bundle `V` compatible with `ω_v`: the `C^n` almost complex structures whose endomorphism
-section is the block section `S_X` of such a structure `S`. -/
+/-- The block $`C^n` almost complex structures on $`X_{\varphi}` of the $`C^n` complex structures on
+the vertical bundle $`V` compatible with $`\omega_v`: the $`C^n` almost complex structures whose
+endomorphism section is the block section $`S_X` of such a structure $`S`. -/
 def compatibleBlockStructures (hσn : σ.IsNondegenerate) :
     Set (ContMDiffAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I)) n
       (UnitAddCircle × SmoothMappingTorus φ)) :=
@@ -208,11 +220,12 @@ theorem mem_compatibleBlockStructures_iff {hσn : σ.IsNondegenerate}
         J.toEndomorphism = blockSection φ S :=
   Iff.rfl
 
-/-- **Smooth block structures compatible with `Ω` have compatible vertical part.** Let `σ` be
-nondegenerate. A smooth almost complex structure `J` on `X_φ` which sends `∂_s` to the suspension
-vector field `T` and is compatible with `Ω = ds ∧ dt + σ_v` preserves the vertical bundle `V`;
-viewed as a `C^n` almost complex structure, it is the block structure of an `ω_v`-compatible `C^n`
-complex structure on `V`. -/
+/-- *Smooth block structures compatible with $`\Omega` have compatible vertical part.* Let {lean}`σ`
+be nondegenerate. A smooth almost complex structure {lean}`J` on $`X_{\varphi}` which sends
+$`\partial_s` to the suspension vector field $`T` and is compatible with
+$`\Omega = ds \land dt + \sigma_v` preserves the vertical bundle $`V`; viewed as a $`C^n` almost
+complex structure, it is the block structure of an $`\omega_v`-compatible $`C^n` complex structure
+on $`V`. -/
 theorem toContMDiff_mem_compatibleBlockStructures (hσn : σ.IsNondegenerate)
     {J : SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       (UnitAddCircle × SmoothMappingTorus φ)}
@@ -246,8 +259,8 @@ theorem toContMDiff_mem_compatibleBlockStructures (hσn : σ.IsNondegenerate)
   exact ⟨hs, hT, fun q ξ hξ ↦ (hSJ q ⟨ξ, hξ⟩).symm⟩
 
 variable (φ) in
-/-- The block `C^n` almost complex structure of an `ω_v`-compatible `C^n` complex structure on the
-vertical bundle. -/
+/-- The block $`C^n` almost complex structure of an $`\omega_v`-compatible $`C^n` complex structure
+on the vertical bundle. -/
 def blockOfCompatible (hσn : σ.IsNondegenerate)
     (S : Bundle.compatibleComplexStructures (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       (Fin (finrank ℝ E) → ℝ) n (fun q ↦ SmoothTwoForm.restrictSymplecticForm
@@ -261,7 +274,8 @@ def blockOfCompatible (hσn : σ.IsNondegenerate)
     (Bundle.tameComplexStructures.apply_eq
       ⟨S.val, Bundle.compatibleComplexStructures_subset_tameComplexStructures S.property⟩)
 
-/-- The endomorphism section of the block structure of `S` is the block section of `S`. -/
+/-- The endomorphism section of the block structure of {lean}`S` is the block section of {lean}`S`.
+-/
 @[simp]
 theorem blockOfCompatible_toEndomorphism (hσn : σ.IsNondegenerate)
     (S : Bundle.compatibleComplexStructures (𝓘(ℝ).prod (𝓘(ℝ).prod I))
@@ -284,8 +298,8 @@ theorem range_blockOfCompatible (hσn : σ.IsNondegenerate) :
     exact ⟨⟨S, hS⟩, ContMDiffAlmostComplexStructure.toEndomorphism_injective
       ((blockOfCompatible_toEndomorphism hσn ⟨S, hS⟩).trans hJ.symm)⟩
 
-/-- **Block structures agree at a point exactly when their vertical parts do.** The block
-structures of two `ω_v`-compatible complex structures on `V` agree at a point of `X_φ` exactly
+/-- *Block structures agree at a point exactly when their vertical parts do.* The block structures
+of two $`\omega_v`-compatible complex structures on $`V` agree at a point of $`X_{\varphi}` exactly
 when the complex structures do. -/
 theorem blockOfCompatible_apply_inj {hσn : σ.IsNondegenerate}
     {S S' : Bundle.compatibleComplexStructures (𝓘(ℝ).prod (𝓘(ℝ).prod I))
@@ -303,11 +317,11 @@ theorem blockOfCompatible_apply_inj {hσn : σ.IsNondegenerate}
             suspensionVerticalSubspace φ q →L[ℝ] suspensionVerticalSubspace φ q⟯) q := by
   simp only [blockOfCompatible_toEndomorphism, DFunLike.coe_fn_eq, blockSection_apply_inj]
 
-/-- **Taking block structures is an embedding.** For `n ≤ ∞` and covering frame systems of the
-endomorphism bundles of `V` and of `T X_φ`, the map sending an `ω_v`-compatible `C^n` complex
-structure on `V` to its block `C^n` almost complex structure on `X_φ` is an embedding for the
-compact derivative topology of `C^n` sections of `End(V)` and the `C^n` topology on almost
-complex structures. -/
+/-- *Taking block structures is an embedding.* For $`n \le \infty` and covering frame systems of the
+endomorphism bundles of $`V` and of $`T X_{\varphi}`, the map sending an $`\omega_v`-compatible
+$`C^n` complex structure on $`V` to its block $`C^n` almost complex structure on $`X_{\varphi}` is
+an embedding for the compact derivative topology of $`C^n` sections of $`\operatorname{End}(V)` and
+the $`C^n` topology on almost complex structures. -/
 theorem isEmbedding_blockOfCompatible_frameTopology (hσn : σ.IsNondegenerate)
     (hcover : ∀ q, ∃ i, q ∈ U i) (hcover' : ∀ q, ∃ j, q ∈ U' j) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := n) e U hU
@@ -326,12 +340,14 @@ theorem isEmbedding_blockOfCompatible_frameTopology (hσn : σ.IsNondegenerate)
   exact (isClosedEmbedding_blockSection_frameTopology e U hU e' U' hU' hcover
     hcover').isEmbedding.comp .subtypeVal
 
-/-- **Block structures with prescribed values form a contractible space.** Let `σ` be a
-nondegenerate two-form preserved by `φ`, let `J₀` be a block `C^n` almost complex structure on
-`X_φ` with `ω_v`-compatible vertical part, and let `C ⊆ X_φ` be any set, for instance a closed
-region on which `J₀` carries prescribed data. The block `C^n` almost complex structures on `X_φ`
-with `ω_v`-compatible vertical part which agree with `J₀` on `C` form a contractible space for the
-`C^n` topology on `C^n` almost complex structures. Here `M` need not be σ-compact. -/
+/-- *Block structures with prescribed values form a contractible space.* Let {lean}`σ` be a
+nondegenerate two-form preserved by {lean}`φ`, let {lean}`J₀` be a block $`C^n` almost complex
+structure on $`X_{\varphi}` with $`\omega_v`-compatible vertical part, and let
+$`C \subseteq X_{\varphi}` be any set, for instance a closed region on which {lean}`J₀` carries
+prescribed data. The block $`C^n` almost complex structures on $`X_{\varphi}` with
+$`\omega_v`-compatible vertical part which agree with {lean}`J₀` on {lean}`C` form a contractible
+space for the $`C^n` topology on $`C^n` almost complex structures. Here {lean}`M` need not be
+σ-compact. -/
 theorem contractibleSpace_compatibleBlockStructures_eqOn_frameTopology (hσn : σ.IsNondegenerate)
     {J₀ : ContMDiffAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I)) n
       (UnitAddCircle × SmoothMappingTorus φ)}
@@ -370,12 +386,13 @@ theorem contractibleSpace_compatibleBlockStructures_eqOn_frameTopology (hσn : �
   exact (((isEmbedding_blockOfCompatible_frameTopology e₀ U₀ hU₀ e' U' hU' hσn hcover
     hcover').comp (.inclusion (sep_subset _ _))).toHomeomorph).symm.contractibleSpace
 
-/-- **Taking block structures is a homeomorphism onto the block structures.** For `n ≤ ∞` and
-covering frame systems of the endomorphism bundles of `V` and of `T X_φ`, the map sending an
-`ω_v`-compatible `C^n` complex structure on `V` to its block `C^n` almost complex structure on
-`X_φ` (`TauCeti.SmoothMappingTorus.blockOfCompatible`) is a homeomorphism onto the block
-structures with `ω_v`-compatible vertical part, for the compact derivative topology of `C^n`
-sections of `End(V)` and the `C^n` topology on almost complex structures. -/
+/-- *Taking block structures is a homeomorphism onto the block structures.* For $`n \le \infty` and
+covering frame systems of the endomorphism bundles of $`V` and of $`T X_{\varphi}`, the map sending
+an $`\omega_v`-compatible $`C^n` complex structure on $`V` to its block $`C^n` almost complex
+structure on $`X_{\varphi}` ({name}`TauCeti.SmoothMappingTorus.blockOfCompatible`) is a
+homeomorphism onto the block structures with $`\omega_v`-compatible vertical part, for the compact
+derivative topology of $`C^n` sections of $`\operatorname{End}(V)` and the $`C^n` topology on almost
+complex structures. -/
 def blockOfCompatibleHomeomorph (hσn : σ.IsNondegenerate) (hcover : ∀ q, ∃ i, q ∈ U i)
     (hcover' : ∀ q, ∃ j, q ∈ U' j) :
     let _ := ContMDiffSection.frameTopology (I := 𝓘(ℝ).prod (𝓘(ℝ).prod I)) (n := n) e U hU
@@ -390,8 +407,8 @@ def blockOfCompatibleHomeomorph (hσn : σ.IsNondegenerate) (hcover : ∀ q, ∃
   (isEmbedding_blockOfCompatible_frameTopology e U hU e' U' hU' hσn hcover
     hcover').toHomeomorph.trans (Homeomorph.setCongr (range_blockOfCompatible hσn))
 
-/-- The homeomorphism `blockOfCompatibleHomeomorph` sends a compatible complex structure on `V`
-to its block structure. -/
+/-- The homeomorphism {name}`blockOfCompatibleHomeomorph` sends a compatible complex structure on
+$`V` to its block structure. -/
 @[simp]
 theorem coe_blockOfCompatibleHomeomorph_apply (hσn : σ.IsNondegenerate)
     (hcover : ∀ q, ∃ i, q ∈ U i) (hcover' : ∀ q, ∃ j, q ∈ U' j)
@@ -407,7 +424,8 @@ theorem coe_blockOfCompatibleHomeomorph_apply (hσn : σ.IsNondegenerate)
   intro _ _
   simp [blockOfCompatibleHomeomorph, Homeomorph.setCongr]
 
-/-- The block structure of the inverse image of `J` under `blockOfCompatibleHomeomorph` is `J`. -/
+/-- The block structure of the inverse image of {lean}`J` under {name}`blockOfCompatibleHomeomorph`
+is {lean}`J`. -/
 @[simp]
 theorem blockOfCompatible_blockOfCompatibleHomeomorph_symm_apply (hσn : σ.IsNondegenerate)
     (hcover : ∀ q, ∃ i, q ∈ U i) (hcover' : ∀ q, ∃ j, q ∈ U' j)
@@ -424,11 +442,12 @@ theorem blockOfCompatible_blockOfCompatibleHomeomorph_symm_apply (hσn : σ.IsNo
 
 variable [SigmaCompactSpace M]
 
-/-- **The block structures with compatible vertical part form a contractible space.** For a
-nondegenerate two-form `σ` preserved by `φ` on a σ-compact manifold, `n ≤ ∞` and a covering frame
-system of the tangent endomorphism bundle of `X_φ`, the block `C^n` almost complex structures on
-`X_φ` of the `ω_v`-compatible `C^n` complex structures on the vertical bundle `V` form a
-contractible space for the `C^n` topology on `C^n` almost complex structures. -/
+/-- *The block structures with compatible vertical part form a contractible space.* For a
+nondegenerate two-form {lean}`σ` preserved by {lean}`φ` on a σ-compact manifold, $`n \le \infty` and
+a covering frame system of the tangent endomorphism bundle of $`X_{\varphi}`, the block $`C^n`
+almost complex structures on $`X_{\varphi}` of the $`\omega_v`-compatible $`C^n` complex structures
+on the vertical bundle $`V` form a contractible space for the $`C^n` topology on $`C^n` almost
+complex structures. -/
 theorem contractibleSpace_compatibleBlockStructures_frameTopology (hσn : σ.IsNondegenerate)
     (hcover' : ∀ q, ∃ j, q ∈ U' j) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e' U' hU'

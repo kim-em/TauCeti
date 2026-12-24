@@ -8,31 +8,37 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Descent
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.Surface
 public import TauCeti.Geometry.Symplectic.Manifold.Torus.SphericalArea
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard almost complex structure of the torus
 
-For positive periods `p i`, `i : ι ⊕ ι`, the torus `T = ∀ i, AddCircle (p i)` is the quotient of
-complex coordinate space `ι → ℂ` by the covering map `π z = ([Re z_j], [Im z_j])`
-(`TauCeti.complexPiTorusCover`). Multiplication by `i` on `ι → ℂ` commutes with the deck
-translations, so it descends to a smooth almost complex structure on `T`
-(`TauCeti.torusAlmostComplexStructure p`), the unique one for which `π` is pseudoholomorphic
-(`TauCeti.isPseudoholomorphic_complexPiTorusCover`). In the real coordinates of the circles it
-sends the direction `∂_(inl j)` of the real part of `z_j` to the direction `∂_(inr j)` of its
-imaginary part, and `∂_(inr j)` to `-∂_(inl j)` (`TauCeti.torusAlmostComplexStructure_apply_inr`,
-`TauCeti.torusAlmostComplexStructure_apply_inl`). Since `π` pulls the standard symplectic form
-`ω_T` back to the standard form of `ι → ℂ`, which is compatible with multiplication by `i`, the
-structure is compatible with `ω_T` (`TauCeti.compatible_torusAlmostComplexStructure`).
+For positive periods `p i`, $`i : \iota \oplus \iota`, the torus `T = ∀ i, AddCircle (p i)` is the
+quotient of complex coordinate space $`\iota \to \mathbb{C}` by the covering map
+$`\pi z = ([\operatorname{Re} z_j], [\operatorname{Im} z_j])` ({name}`TauCeti.complexPiTorusCover`).
+Multiplication by $`i` on $`\iota \to \mathbb{C}` commutes with the deck translations, so it
+descends to a smooth almost complex structure on $`T` (`TauCeti.torusAlmostComplexStructure p`), the
+unique one for which $`\pi` is pseudoholomorphic
+({forward}`TauCeti.isPseudoholomorphic_complexPiTorusCover`). In the real coordinates of the circles
+it sends the direction `∂_(inl j)` of the real part of $`z_j` to the direction `∂_(inr j)` of its
+imaginary part, and `∂_(inr j)` to `-∂_(inl j)`
+({forward}`TauCeti.torusAlmostComplexStructure_apply_inr`,
+{forward}`TauCeti.torusAlmostComplexStructure_apply_inl`). Since $`\pi` pulls the standard
+symplectic form $`\omega_T` back to the standard form of $`\iota \to \mathbb{C}`, which is
+compatible with multiplication by $`i`, the structure is compatible with $`\omega_T`
+({forward}`TauCeti.compatible_torusAlmostComplexStructure`).
 
-A pseudoholomorphic sphere in `T`, for any almost complex structure tamed by `ω_T`, is constant
-(`TauCeti.apply_eq_of_isPseudoholomorphic_of_tames_torusSymplecticForm`). More generally, let `C`
-be a compact connected simply connected boundaryless surface with an almost complex structure `j`,
-oriented so that the frames `(e, j e)` are positive, and let `w : C → T` be smooth and
-pseudoholomorphic for an `ω_T`-tame structure. Its energy is its symplectic area `∫_C w^* ω_T`,
-which vanishes because `C` is simply connected
-(`TauCeti.integralTopForm_mpullback_torusSymplecticForm_eq_zero`), and a map of zero energy for a
-tame structure is constant. This is the torus half of the identification of the
-pseudoholomorphic spheres of `S²(a) × T` for the product structure, in Gromov's proof of the
+A pseudoholomorphic sphere in $`T`, for any almost complex structure tamed by $`\omega_T`, is
+constant ({forward}`TauCeti.apply_eq_of_isPseudoholomorphic_of_tames_torusSymplecticForm`). More
+generally, let $`C` be a compact connected simply connected boundaryless surface with an almost
+complex structure $`j`, oriented so that the frames `(e, j e)` are positive, and let $`w : C \to T`
+be smooth and pseudoholomorphic for an $`\omega_T`-tame structure. Its energy is its symplectic area
+`∫_C w^* ω_T`, which vanishes because $`C` is simply connected
+({name}`TauCeti.integralTopForm_mpullback_torusSymplecticForm_eq_zero`), and a map of zero energy
+for a tame structure is constant. This is the torus half of the identification of the
+pseudoholomorphic spheres of $`S^2(a) \times T` for the product structure, in Gromov's proof of the
 nonsqueezing theorem.
 
 ## Main definitions
@@ -42,23 +48,25 @@ nonsqueezing theorem.
 
 ## Main results
 
-* `TauCeti.torusAlmostComplexStructure_apply_mfderiv`: the differential of the covering map is
-  complex linear, `J (dπ v) = dπ (i v)`.
-* `TauCeti.torusAlmostComplexStructure_apply_inl`, `TauCeti.torusAlmostComplexStructure_apply_inr`:
-  the structure in the real coordinates of the circles.
-* `TauCeti.isPseudoholomorphic_complexPiTorusCover`,
-  `TauCeti.eq_torusAlmostComplexStructure_iff_isPseudoholomorphic`: the covering map is
+* {forward}`TauCeti.torusAlmostComplexStructure_apply_mfderiv`: the differential of the covering map
+  is complex linear, `J (dπ v) = dπ (i v)`.
+* {forward}`TauCeti.torusAlmostComplexStructure_apply_inl`,
+  {forward}`TauCeti.torusAlmostComplexStructure_apply_inr`: the structure in the real coordinates of
+  the circles.
+* {forward}`TauCeti.isPseudoholomorphic_complexPiTorusCover`,
+  {forward}`TauCeti.eq_torusAlmostComplexStructure_iff_isPseudoholomorphic`: the covering map is
   pseudoholomorphic, and this characterizes the structure.
-* `TauCeti.compatible_torusAlmostComplexStructure`: the structure is compatible with `ω_T`.
-* `TauCeti.apply_eq_of_isPseudoholomorphic_of_tames_torusSymplecticForm`: pseudoholomorphic maps
-  from a compact connected simply connected surface to the torus, for an `ω_T`-tame structure, are
-  constant.
+* {forward}`TauCeti.compatible_torusAlmostComplexStructure`: the structure is compatible with
+  $`\omega_T`.
+* {forward}`TauCeti.apply_eq_of_isPseudoholomorphic_of_tames_torusSymplecticForm`: pseudoholomorphic
+  maps from a compact connected simply connected surface to the torus, for an $`\omega_T`-tame
+  structure, are constant.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through `S² × T^(2n-2)`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through $`S^2 \times T^{2n-2}`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 9.3 (the proof of the nonsqueezing theorem).
 -/
 
@@ -73,8 +81,9 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] (p : ι ⊕ ι → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- Multiplication by `i` on `ι → ℂ` respects the identifications of the covering map: the
-differential of `π` is `TauCeti.complexToRealPi` at every point, which is injective. -/
+/-- Multiplication by $`i` on $`\iota \to \mathbb{C}` respects the identifications of the covering
+map: the differential of $`\pi` is {name}`TauCeti.complexToRealPi` at every point, which is
+injective. -/
 private theorem mfderiv_complexPiTorusCover_I_smul ⦃z z' : ι → ℂ⦄ (v : TangentSpace 𝓘(ℝ, ι → ℂ) z)
     (v' : TangentSpace 𝓘(ℝ, ι → ℂ) z') (_ : complexPiTorusCover p z = complexPiTorusCover p z')
     (h : mfderiv 𝓘(ℝ, ι → ℂ) (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))
@@ -90,11 +99,11 @@ private theorem mfderiv_complexPiTorusCover_I_smul ⦃z z' : ι → ℂ⦄ (v : 
   exact congrArg _ ((AlmostComplexStructure.constSmooth_apply _ z v').trans
     (AlmostComplexStructure.constSmooth_apply _ z' v').symm)
 
-/-- The **standard almost complex structure** of the torus `∀ i : ι ⊕ ι, AddCircle (p i)`: the
-descent of multiplication by `i` on `ι → ℂ` along the covering map
-`π z = ([Re z_j], [Im z_j])`. It sends `∂_(inl j)` to `∂_(inr j)` and `∂_(inr j)` to
-`-∂_(inl j)` (`TauCeti.torusAlmostComplexStructure_apply_inr`,
-`TauCeti.torusAlmostComplexStructure_apply_inl`). -/
+/-- The *standard almost complex structure* of the torus {lean}`∀ i : ι ⊕ ι, AddCircle (p i)`: the
+descent of multiplication by $`i` on $`\iota \to \mathbb{C}` along the covering map
+$`\pi z = ([\operatorname{Re} z_j], [\operatorname{Im} z_j])`. It sends `∂_(inl j)` to `∂_(inr j)`
+and `∂_(inr j)` to `-∂_(inl j)` ({forward}`TauCeti.torusAlmostComplexStructure_apply_inr`,
+{forward}`TauCeti.torusAlmostComplexStructure_apply_inl`). -/
 def torusAlmostComplexStructure :
     SmoothAlmostComplexStructure (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))
       (∀ i, AddCircle (p i)) :=
@@ -113,8 +122,8 @@ theorem torusAlmostComplexStructure_apply_mfderiv (z v : ι → ℂ) :
   refine (SmoothAlmostComplexStructure.descend_apply_mfderiv _ _ _ _ z v).trans ?_
   rw [AlmostComplexStructure.constSmooth_apply, AlmostComplexStructure.ofComplexModule_apply]
 
-/-- Every tangent vector of the torus at `π z` is the image of a tangent vector of `ι → ℂ` under
-the differential of the covering map. -/
+/-- Every tangent vector of the torus at $`\pi z` is the image of a tangent vector of
+$`\iota \to \mathbb{C}` under the differential of the covering map. -/
 private theorem exists_mfderiv_complexPiTorusCover_eq (z : ι → ℂ)
     (v : TangentSpace (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) (complexPiTorusCover p z)) :
     ∃ w : ι → ℂ, mfderiv 𝓘(ℝ, ι → ℂ) (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))
@@ -124,7 +133,7 @@ private theorem exists_mfderiv_complexPiTorusCover_eq (z : ι → ℂ)
     exact (complexToRealPi ι).apply_symm_apply v⟩
 
 /-- In the real coordinates of the circles, the real-part coordinate of `J v` is minus the
-imaginary-part coordinate of `v`, `(J v)_(inl j) = -v_(inr j)`: the standard structure sends
+imaginary-part coordinate of {lean}`v`, `(J v)_(inl j) = -v_(inr j)`: the standard structure sends
 `∂_(inr j)` to `-∂_(inl j)`. -/
 @[simp]
 theorem torusAlmostComplexStructure_apply_inl (x : ∀ i, AddCircle (p i))
@@ -134,9 +143,9 @@ theorem torusAlmostComplexStructure_apply_inl (x : ∀ i, AddCircle (p i))
   obtain ⟨w, rfl⟩ := exists_mfderiv_complexPiTorusCover_eq p z v
   simp
 
-/-- In the real coordinates of the circles, the imaginary-part coordinate of `J v` is the
-real-part coordinate of `v`, `(J v)_(inr j) = v_(inl j)`: the standard structure sends `∂_(inl j)`
-to `∂_(inr j)`. -/
+/-- In the real coordinates of the circles, the imaginary-part coordinate of `J v` is the real-part
+coordinate of {lean}`v`, `(J v)_(inr j) = v_(inl j)`: the standard structure sends `∂_(inl j)` to
+`∂_(inr j)`. -/
 @[simp]
 theorem torusAlmostComplexStructure_apply_inr (x : ∀ i, AddCircle (p i))
     (v : TangentSpace (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) x) (j : ι) :
@@ -145,8 +154,8 @@ theorem torusAlmostComplexStructure_apply_inr (x : ∀ i, AddCircle (p i))
   obtain ⟨w, rfl⟩ := exists_mfderiv_complexPiTorusCover_eq p z v
   simp
 
-/-- The covering map `ι → ℂ → T` is pseudoholomorphic from multiplication by `i` to the standard
-structure of the torus. -/
+/-- The covering map $`\iota \to \mathbb{C} \to T` is pseudoholomorphic from multiplication by $`i`
+to the standard structure of the torus. -/
 theorem isPseudoholomorphic_complexPiTorusCover :
     IsPseudoholomorphic (AlmostComplexStructure.ofComplexModule (ι → ℂ)).constSmooth
       (torusAlmostComplexStructure p) (complexPiTorusCover p) :=
@@ -162,9 +171,9 @@ theorem eq_torusAlmostComplexStructure_iff_isPseudoholomorphic
         (complexPiTorusCover p) :=
   SmoothAlmostComplexStructure.eq_descend_iff_isPseudoholomorphic _ _ _ _ K
 
-/-- **The standard structure of the torus is compatible with its standard symplectic form.** The
-covering map pulls `ω_T` back to the standard form of `ι → ℂ`, which is compatible with
-multiplication by `i`. -/
+/-- *The standard structure of the torus is compatible with its standard symplectic form.* The
+covering map pulls $`\omega_T` back to the standard form of $`\iota \to \mathbb{C}`, which is
+compatible with multiplication by $`i`. -/
 theorem compatible_torusAlmostComplexStructure :
     (torusSymplecticForm p).Compatible (torusAlmostComplexStructure p) := by
   rw [torusAlmostComplexStructure, SmoothAlmostComplexStructure.compatible_descend_iff,
@@ -181,12 +190,12 @@ variable {E H C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {K : SmoothAlmostComplexStructure (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))
     (∀ i, AddCircle (p i))}
 
-/-- **Pseudoholomorphic spheres in the torus are constant.** Let `C` be a compact simply connected
-boundaryless surface with an almost complex structure `j`, oriented so that the frames `(e, j e)`
-are positive, and let `K` be an almost complex structure on the torus tamed by `ω_T`, such as the
-standard one (`TauCeti.compatible_torusAlmostComplexStructure`). A smooth map `w : C → T` that is
-pseudoholomorphic for `K` is constant: its energy is its symplectic area `∫_C w^* ω_T`, which
-vanishes since `C` is simply connected. -/
+/-- *Pseudoholomorphic spheres in the torus are constant.* Let {lean}`C` be a compact simply
+connected boundaryless surface with an almost complex structure {lean}`j`, oriented so that the
+frames `(e, j e)` are positive, and let {lean}`K` be an almost complex structure on the torus tamed
+by $`\omega_T`, such as the standard one ({name}`TauCeti.compatible_torusAlmostComplexStructure`). A
+smooth map $`w : C \to T` that is pseudoholomorphic for {lean}`K` is constant: its energy is its
+symplectic area `∫_C w^* ω_T`, which vanishes since {lean}`C` is simply connected. -/
 theorem apply_eq_of_isPseudoholomorphic_of_tames_torusSymplecticForm
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)

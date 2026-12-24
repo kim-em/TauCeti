@@ -11,70 +11,81 @@ public import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The metric area of a map from a surface
 
-Let `(C, j)` be a surface with an almost complex structure, `X` a manifold with a smooth two-form
-`form` and an almost complex structure `J`, and `u : C → X`. Measure tangent vectors of `X` with
-the symmetrization `g(v, w) = ½ (form(v, J w) + form(w, J v))` of `form(·, J ·)`, the metric
-associated with a taming form. The **wedge norm** `|v ∧ w|_g`
-(`TauCeti.SmoothTwoForm.wedgeNorm`) is the square root of the Gram determinant
-`g(v, v) g(w, w) - g(v, w)²`; for a compatible pair it is the linear wedge norm
-`TauCeti.SymplecticForm.wedgeNorm` of the tangent space
-(`TauCeti.SmoothTwoForm.Compatible.wedgeNorm_eq`).
+Let $`(C, j)` be a surface with an almost complex structure, $`X` a manifold with a smooth two-form
+$`\operatorname{form}` and an almost complex structure $`J`, and $`u : C \to X`. Measure tangent
+vectors of $`X` with the symmetrization
+$`g(v, w) = \tfrac{1}{2} (\operatorname{form}(v, J w) + \operatorname{form}(w, J v))` of
+$`\operatorname{form}(\cdot, J \cdot)`, the metric associated with a taming form. The *wedge norm*
+$`|v \land w|_g` ({forward}`TauCeti.SmoothTwoForm.wedgeNorm`) is the square root of the Gram
+determinant $`g(v, v) g(w, w) - g(v, w)^2`; for a compatible pair it is the linear wedge norm
+{name}`TauCeti.SymplecticForm.wedgeNorm` of the tangent space
+({forward}`TauCeti.SmoothTwoForm.Compatible.wedgeNorm_eq`).
 
-The **area form** of `u` (`TauCeti.SmoothTwoForm.areaForm`) is the top form on `C` whose value on
-every frame `(e, j e)` of a tangent plane is `|du e ∧ du (j e)|_g`
-(`TauCeti.SmoothTwoForm.areaForm_apply_frame`). Such a top form exists because changing `e` to
-`a e + b j e` multiplies both the wedge norm and every top form on the frame by `a² + b²`. On a
-surface oriented so that the frames `(e, j e)` are positive, the **metric area** of `u`
-(`TauCeti.SmoothTwoForm.area`) is the integral of its area form, the closed-surface counterpart of
-the planar metric area `TauCeti.SymplecticForm.stdComplexLineArea`. The area form of a `C¹` map is
-continuous
-(`TauCeti.SmoothTwoForm.isSmoothForm_areaForm`), so on a compact surface all three integrals below
-exist.
+The *area form* of $`u` ({forward}`TauCeti.SmoothTwoForm.areaForm`) is the top form on $`C` whose
+value on every frame $`(e, j e)` of a tangent plane is $`|du e \land du (j e)|_g`
+({forward}`TauCeti.SmoothTwoForm.areaForm_apply_frame`). Such a top form exists because changing
+$`e` to $`a e + b j e` multiplies both the wedge norm and every top form on the frame by
+$`a^2 + b^2`. On a surface oriented so that the frames $`(e, j e)` are positive, the *metric area*
+of $`u` ({forward}`TauCeti.SmoothTwoForm.area`) is the integral of its area form, the closed-surface
+counterpart of the planar metric area
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Area")}`TauCeti.SymplecticForm.stdComplexLineArea`.
+The area form of a $`C^1` map is continuous
+({forward}`TauCeti.SmoothTwoForm.isSmoothForm_areaForm`), so on a compact surface all three
+integrals below exist.
 
-On every frame `(e, j e)` the pulled-back form, the area form and the energy form
-`TauCeti.SmoothTwoForm.energyForm` satisfy
+On every frame $`(e, j e)` the pulled-back form, the area form and the energy form
+{name}`TauCeti.SmoothTwoForm.energyForm` satisfy
 
-`form(du e, du (j e)) ≤ |du e ∧ du (j e)|_g ≤ ½ (|du e|² + |du (j e)|²)`.
+$`\operatorname{form}(du\, e, du (j e)) \le |du\, e \land du (j e)|_g \le \tfrac{1}{2} (|du\, e|^2 + |du (j e)|^2)`.
 
-The second inequality only needs `form` to tame `J`, and is an equality exactly when `du` is
-conformal on the frame: `du e` and `du (j e)` are `g`-orthogonal of equal length. The first is
-Wirtinger's inequality for a compatible pair, and is an equality exactly when `du e = 0` or
-`du (j e) = a du e + b J du e` with `b ≥ 0`: either `du` has rank at most one, or its image plane
-is a `J`-complex line with its complex orientation. Integrating over a compact surface gives
+The second inequality only needs $`\operatorname{form}` to tame $`J`, and is an equality exactly
+when $`\operatorname{du}` is conformal on the frame: $`\operatorname{du}(e)` and
+$`\operatorname{du}(j(e))` are $`g`-orthogonal of equal length. The first is Wirtinger's inequality
+for a compatible pair, and is an equality exactly when $`\operatorname{du}(e) = 0` or
+$`\operatorname{du}(j(e)) = a \operatorname{du}(e) + b J \operatorname{du}(e)` with $`b \ge 0`:
+either $`\operatorname{du}` has rank at most one, or its image plane is a $`J`-complex line with its
+complex orientation. Integrating over a compact surface gives
 
-`∫_C u^* form ≤ Area_g(u) ≤ E(u)`
+$`\int_C u^* \operatorname{form} \le \operatorname{Area}_g(u) \le E(u)`
 
-(`TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_le_area`,
-`TauCeti.SmoothTwoForm.Tames.area_le_energy`). Each is an equality exactly when the corresponding
-pointwise inequality is an equality on every frame
-(`TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_eq_area_iff`,
-`TauCeti.SmoothTwoForm.Tames.area_eq_energy_iff`). Both are equalities exactly for
-pseudoholomorphic maps (`TauCeti.SmoothTwoForm.Compatible.energy_eq_area_and_area_eq_iff`), by the
-equality case `TauCeti.SmoothTwoForm.Compatible.energy_eq_integralTopForm_mpullback_iff` of the
-outer inequality.
+({forward}`TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_le_area`,
+{forward}`TauCeti.SmoothTwoForm.Tames.area_le_energy`). Each is an equality exactly when the
+corresponding pointwise inequality is an equality on every frame
+({forward}`TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_eq_area_iff`,
+{forward}`TauCeti.SmoothTwoForm.Tames.area_eq_energy_iff`). Both are equalities exactly for
+pseudoholomorphic maps ({forward}`TauCeti.SmoothTwoForm.Compatible.energy_eq_area_and_area_eq_iff`),
+by the equality case
+{name}`TauCeti.SmoothTwoForm.Compatible.energy_eq_integralTopForm_mpullback_iff` of the outer
+inequality.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.wedgeNorm`: the norm `|v ∧ w|_g` of a wedge of two tangent vectors.
-* `TauCeti.SmoothTwoForm.areaForm`: the area form of a map from a surface.
-* `TauCeti.SmoothTwoForm.area`: the metric area of a map from an oriented surface.
+* {forward}`TauCeti.SmoothTwoForm.wedgeNorm`: the norm $`|v \land w|_g` of a wedge of two tangent
+  vectors.
+* {forward}`TauCeti.SmoothTwoForm.areaForm`: the area form of a map from a surface.
+* {forward}`TauCeti.SmoothTwoForm.area`: the metric area of a map from an oriented surface.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.areaForm_apply_frame`: the area form on a frame `(e, j e)`.
-* `TauCeti.SmoothTwoForm.isSmoothForm_areaForm`: the area form of a `C¹` map is continuous.
-* `TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_le_area`: `∫_C u^* form ≤ Area_g(u)`.
-* `TauCeti.SmoothTwoForm.Tames.area_le_energy`: `Area_g(u) ≤ E(u)`.
-* `TauCeti.SmoothTwoForm.Compatible.energy_eq_area_and_area_eq_iff`: both inequalities are
+* {forward}`TauCeti.SmoothTwoForm.areaForm_apply_frame`: the area form on a frame $`(e, j e)`.
+* {forward}`TauCeti.SmoothTwoForm.isSmoothForm_areaForm`: the area form of a $`C^1` map is
+  continuous.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_le_area`:
+  $`\int_C u^* \operatorname{form} \le \operatorname{Area}_g(u)`.
+* {forward}`TauCeti.SmoothTwoForm.Tames.area_le_energy`: $`\operatorname{Area}_g(u) \le E(u)`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.energy_eq_area_and_area_eq_iff`: both inequalities are
   equalities exactly for pseudoholomorphic maps.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (the energy identity of Lemma 2.2.1, and energy
   and area of a map from a Riemann surface).
 -/
@@ -103,10 +114,11 @@ section WedgeNorm
 
 variable {form : SmoothTwoForm I X} {J : SmoothAlmostComplexStructure I X} {x : X}
 
-/-- The norm `|v ∧ w|_g` of the wedge of two tangent vectors at `x`, for the symmetrization
-`g(v, w) = ½ (form(v, J w) + form(w, J v))` of `form(·, J ·)`: the square root of the Gram
-determinant `g(v, v) g(w, w) - g(v, w)²`. When `g` is positive definite this is the `g`-area of
-the parallelogram spanned by `v` and `w`. -/
+/-- The norm $`|v \land w|_g` of the wedge of two tangent vectors at {lean}`x`, for the
+symmetrization $`g(v, w) = \tfrac{1}{2} (\operatorname{form}(v, J w) + \operatorname{form}(w, J v))`
+of $`\operatorname{form}(\cdot, J \cdot)`: the square root of the Gram determinant
+$`g(v, v) g(w, w) - g(v, w)^2`. When $`g` is positive definite this is the $`g`-area of the
+parallelogram spanned by {lean}`v` and {lean}`w`. -/
 def wedgeNorm (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X) (x : X)
     (v w : TangentSpace I x) : ℝ :=
   √(form.eval₂ x v (J x v) * form.eval₂ x w (J x w) -
@@ -148,8 +160,8 @@ theorem wedgeNorm_comm (v w : TangentSpace I x) :
   rw [wedgeNorm_def, wedgeNorm_def, mul_comm (form.eval₂ x v (J x v)),
     add_comm (form.eval₂ x v (J x w))]
 
-/-- **Rotating a pair in its plane.** Replacing `(v, w)` by `(a v + b w, a w - b v)` multiplies the
-wedge norm by `a² + b²`, the determinant of the change of pair. -/
+/-- *Rotating a pair in its plane.* Replacing $`(v, w)` by $`(a v + b w, a w - b v)` multiplies the
+wedge norm by $`a^2 + b^2`, the determinant of the change of pair. -/
 theorem wedgeNorm_smul_add_smul_smul_sub_smul (a b : ℝ) (v w : TangentSpace I x) :
     form.wedgeNorm J x (a • v + b • w) (a • w - b • v) =
       (a ^ 2 + b ^ 2) * form.wedgeNorm J x v w := by
@@ -166,7 +178,7 @@ theorem wedgeNorm_smul_add_smul_smul_sub_smul (a b : ℝ) (v w : TangentSpace I 
     wedgeNorm_def]
 
 /-- For a compatible pair the wedge norm is the linear wedge norm
-`TauCeti.SymplecticForm.wedgeNorm` of the tangent space at `x`. -/
+{name}`TauCeti.SymplecticForm.wedgeNorm` of the tangent space at {lean}`x`. -/
 theorem Compatible.wedgeNorm_eq (h : form.Compatible J) (v w : TangentSpace I x) :
     form.wedgeNorm J x v w =
       (h.isNondegenerate.symplecticFormAt x).wedgeNorm (J.almostComplexStructureAt x) v w := by
@@ -176,8 +188,8 @@ theorem Compatible.wedgeNorm_eq (h : form.Compatible J) (v w : TangentSpace I x)
   congr 1
   ring
 
-/-- **Area is at most energy, pointwise.** If `form` tames `J`, twice the wedge norm of `v` and
-`w` is at most `|v|² + |w|²`. -/
+/-- *Area is at most energy, pointwise.* If {lean}`form` tames {lean}`J`, twice the wedge norm of
+{lean}`v` and {lean}`w` is at most $`|v|^2 + |w|^2`. -/
 theorem Tames.two_mul_wedgeNorm_le (h : form.Tames J) (v w : TangentSpace I x) :
     2 * form.wedgeNorm J x v w ≤ form.eval₂ x v (J x v) + form.eval₂ x w (J x w) := by
   have hv := h.eval₂_nonneg x v
@@ -187,8 +199,8 @@ theorem Tames.two_mul_wedgeNorm_le (h : form.Tames J) (v w : TangentSpace I x) :
   nlinarith [sq_nonneg (form.eval₂ x v (J x v) - form.eval₂ x w (J x w)),
     sq_nonneg (2⁻¹ * (form.eval₂ x v (J x w) + form.eval₂ x w (J x v)))]
 
-/-- The equality case of `2 |v ∧ w|_g ≤ |v|² + |w|²` under tameness: it holds exactly when `v`
-and `w` have the same length and are orthogonal for the symmetrized metric. -/
+/-- The equality case of $`2 |v \land w|_g \le |v|^2 + |w|^2` under tameness: it holds exactly when
+{lean}`v` and {lean}`w` have the same length and are orthogonal for the symmetrized metric. -/
 theorem Tames.two_mul_wedgeNorm_eq_iff (h : form.Tames J) (v w : TangentSpace I x) :
     2 * form.wedgeNorm J x v w = form.eval₂ x v (J x v) + form.eval₂ x w (J x w) ↔
       form.eval₂ x v (J x v) = form.eval₂ x w (J x w) ∧
@@ -203,13 +215,15 @@ theorem Tames.two_mul_wedgeNorm_eq_iff (h : form.Tames J) (v w : TangentSpace I 
   simp only [SmoothBundleForm.eval₂_zero_left, map_zero, SmoothBundleForm.eval₂_zero_right,
     add_zero]
 
-/-- **The Wirtinger inequality.** For a compatible pair, `form(v, w) ≤ |v ∧ w|_g`. -/
+/-- *The Wirtinger inequality.* For a compatible pair,
+$`\operatorname{form}(v, w) \le |v \land w|_g`. -/
 theorem Compatible.eval₂_le_wedgeNorm (h : form.Compatible J) (v w : TangentSpace I x) :
     form.eval₂ x v w ≤ form.wedgeNorm J x v w := by
   simpa [h.wedgeNorm_eq] using (h.compatibleAt x).apply_le_wedgeNorm v w
 
-/-- **The equality case of the Wirtinger inequality.** For a compatible pair,
-`form(v, w) = |v ∧ w|_g` exactly when `v = 0` or `w = a v + b J v` with `b ≥ 0`. -/
+/-- *The equality case of the Wirtinger inequality.* For a compatible pair,
+$`\operatorname{form}(v, w) = |v \land w|_g` exactly when $`v = 0` or $`w = a v + b J v` with
+$`b \ge 0`. -/
 theorem Compatible.eval₂_eq_wedgeNorm_iff (h : form.Compatible J) (v w : TangentSpace I x) :
     form.eval₂ x v w = form.wedgeNorm J x v w ↔
       v = 0 ∨ ∃ a b : ℝ, 0 ≤ b ∧ w = a • v + b • J x v := by
@@ -226,12 +240,13 @@ section AreaForm
 variable {form : SmoothTwoForm I X} {J : SmoothAlmostComplexStructure I X}
   {j : SmoothAlmostComplexStructure I' C} {u : C → X}
 
-/-- The **area form** of a map `u` from a surface `(C, j)` into `X`: the top form on `C` whose
-value on every frame `(e, j e)` of a tangent plane is the wedge norm `|du e ∧ du (j e)|_g`
-(`TauCeti.SmoothTwoForm.areaForm_apply_frame`). It is built from one frame `(e₀, j e₀)` at each
-point as `|du e₀ ∧ du (j e₀)|_g · det_{(e₀, j e₀)}`; by
-`TauCeti.SmoothTwoForm.wedgeNorm_smul_add_smul_smul_sub_smul` this does not depend on `e₀`. It is
-`0` at points whose tangent space is not two-dimensional. -/
+/-- The *area form* of a map {lean}`u` from a surface $`(C, j)` into {lean}`X`: the top form on
+{lean}`C` whose value on every frame $`(e, j e)` of a tangent plane is the wedge norm
+$`|du e \land du (j e)|_g` ({forward}`TauCeti.SmoothTwoForm.areaForm_apply_frame`). It is built from
+one frame $`(e_0, j e_0)` at each point as
+$`|du\, e_0 \land du (j e_0)|_g \cdot \det_{(e_0, j e_0)}`; by
+{name}`TauCeti.SmoothTwoForm.wedgeNorm_smul_add_smul_smul_sub_smul` this does not depend on $`e_0`.
+It is $`0` at points whose tangent space is not two-dimensional. -/
 def areaForm (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X)
     (j : SmoothAlmostComplexStructure I' C) (u : C → X) : RoughForm I' C ℝ 2 := fun c ↦
   if hc : finrank ℝ (TangentSpace I' c) = 2 then
@@ -248,8 +263,8 @@ theorem areaForm_apply_of_finrank_ne {c : C} (hc : finrank ℝ (TangentSpace I' 
     form.areaForm J j u c = 0 := by
   simp only [areaForm, hc, ↓reduceDIte]
 
-/-- On a two-dimensional tangent plane, the area form is `|du e₀ ∧ du (j e₀)|_g · det_{(e₀, j e₀)}`
-for some nonzero `e₀`. -/
+/-- On a two-dimensional tangent plane, the area form is
+$`|du\, e_0 \land du (j e_0)|_g \cdot \det_{(e_0, j e_0)}` for some nonzero $`e_0`. -/
 private theorem exists_areaForm_apply_eq {c : C} (hc : finrank ℝ (TangentSpace I' c) = 2) :
     ∃ (e₀ : TangentSpace I' c) (he₀ : e₀ ≠ 0), ∀ v,
       form.areaForm J j u c v = form.wedgeNorm J (u c) (mfderiv I' I u c e₀)
@@ -261,8 +276,8 @@ private theorem exists_areaForm_apply_eq {c : C} (hc : finrank ℝ (TangentSpace
   simp only [areaForm, hc, ↓reduceDIte, _root_.smul_apply,
     AlternatingMap.coe_toContinuousAlternatingMap, smul_eq_mul]
 
-/-- **The area form on a frame.** On a two-dimensional tangent plane, the area form of `u` takes
-the value `|du e ∧ du (j e)|_g` on every frame `(e, j e)`. -/
+/-- *The area form on a frame.* On a two-dimensional tangent plane, the area form of {lean}`u` takes
+the value $`|du e \land du (j e)|_g` on every frame $`(e, j e)`. -/
 theorem areaForm_apply_frame {c : C} (hc : finrank ℝ (TangentSpace I' c) = 2)
     (e : TangentSpace I' c) :
     form.areaForm J j u c ![e, j c e] =
@@ -282,7 +297,8 @@ theorem areaForm_apply_frame {c : C} (hc : finrank ℝ (TangentSpace I' c) = 2)
   rw [hdu, hdju, wedgeNorm_smul_add_smul_smul_sub_smul, mul_comm]
 
 /-- On a two-dimensional tangent plane, a top form is determined by its values on the frames
-`(e, j e)`; so the area form is the unique top form with values `|du e ∧ du (j e)|_g` there. -/
+$`(e, j e)`; so the area form is the unique top form with values $`|du e \land du (j e)|_g` there.
+-/
 theorem areaForm_apply_eq_iff {c : C} (hc : finrank ℝ (TangentSpace I' c) = 2)
     (η : TangentSpace I' c [⋀^Fin 2]→L[ℝ] ℝ) :
     form.areaForm J j u c = η ↔
@@ -295,9 +311,10 @@ theorem areaForm_apply_eq_iff {c : C} (hc : finrank ℝ (TangentSpace I' c) = 2)
   exact j.eq_of_apply_frame_eq he₀ hc (by rw [areaForm_apply_frame hc, h])
 
 /-- In a trivialization of the tangent bundle of a surface, the area form is computed through any
-coordinate vector `a` whose field `W` does not vanish: for a basis `bE` of the model plane with
-`bE 0 = a`, and `κ` the coordinates of `j W`, its value on the coordinate fields of `v` is
-`|du W ∧ du (j W)|_g / det_{bE} (a, κ) · det_{bE} v`. -/
+coordinate vector $`a` whose field $`W` does not vanish: for a basis {lean}`bE` of the model plane
+with $`\operatorname{bE}(0) = a`, and $`\kappa` the coordinates of $`j W`, its value on the
+coordinate fields of {lean}`v` is
+$`|du\, W \land du (j W)|_g / \det_{bE} (a, \kappa) \cdot \det_{bE} v`. -/
 private theorem areaForm_symmL_apply (h2 : finrank ℝ E' = 2)
     (bE : Basis (Fin 2) ℝ E') {x y : C}
     (hy : y ∈ (trivializationAt E' (TangentSpace I') x).baseSet) (v : Fin 2 → E') :
@@ -344,8 +361,8 @@ private theorem areaForm_symmL_apply (h2 : finrank ℝ E' = 2)
   rw [ContinuousAlternatingMap.compContinuousLinearMap_apply] at hv
   rw [hv, hframe, mul_div_cancel_left₀ _ hδ, mul_comm]
 
-/-- Along a `C¹` map `u`, the wedge norm `|du P ∧ du Q|_g` of the images of two tangent fields
-continuous at `x` is continuous at `x`. -/
+/-- Along a $`C^1` map {lean}`u`, the wedge norm $`|du P \land du Q|_g` of the images of two tangent
+fields continuous at {lean}`x` is continuous at {lean}`x`. -/
 private theorem contMDiffAt_wedgeNorm_mfderiv (hu : ContMDiff I' I 1 u) {x : C}
     {P Q : ∀ y, TangentSpace I' y}
     (hP : ContMDiffAt I' I'.tangent 0 (fun y ↦ (⟨y, P y⟩ : TangentBundle I' C)) x)
@@ -361,7 +378,7 @@ private theorem contMDiffAt_wedgeNorm_mfderiv (hu : ContMDiff I' I 1 u) {x : C}
   exact (contMDiff_zero_iff.2 Real.continuous_sqrt).contMDiffAt.comp x
     (((h hP hP).mul (h hQ hQ)).sub ((contMDiffAt_const.mul ((h hP hQ).add (h hQ hP))).pow 2))
 
-/-- **Continuity of the area form.** The area form of a `C¹` map from a surface is continuous. -/
+/-- *Continuity of the area form.* The area form of a $`C^1` map from a surface is continuous. -/
 theorem isSmoothForm_areaForm [FiniteDimensional ℝ E'] (hu : ContMDiff I' I 1 u) :
     IsSmoothForm I' 0 (form.areaForm J j u) := by
   by_cases h2 : finrank ℝ E' = 2
@@ -400,17 +417,17 @@ theorem isSmoothForm_areaForm [FiniteDimensional ℝ E'] (hu : ContMDiff I' I 1 
 
 /-! ### Comparison with the energy form and the pulled-back form on frames -/
 
-/-- **Area is at most energy, on frames.** If `form` tames `J`, the area form of `u` is at most its
-energy form on every frame `(e, j e)`. -/
+/-- *Area is at most energy, on frames.* If {lean}`form` tames {lean}`J`, the area form of {lean}`u`
+is at most its energy form on every frame $`(e, j e)`. -/
 theorem Tames.areaForm_apply_frame_le_energyForm_apply_frame (htame : form.Tames J) {c : C}
     (hc : finrank ℝ (TangentSpace I' c) = 2) (e : TangentSpace I' c) :
     form.areaForm J j u c ![e, j c e] ≤ form.energyForm J j u c ![e, j c e] := by
   rw [areaForm_apply_frame hc, energyForm_apply_frame]
   linarith [htame.two_mul_wedgeNorm_le (mfderiv I' I u c e) (mfderiv I' I u c (j c e))]
 
-/-- The area form and the energy form agree on a frame `(e, j e)` exactly when `du` is conformal
-there: `du e` and `du (j e)` have the same length and are orthogonal for the symmetrized
-metric. -/
+/-- The area form and the energy form agree on a frame $`(e, j e)` exactly when $`\operatorname{du}`
+is conformal there: $`\operatorname{du}(e)` and $`\operatorname{du}(j(e))` have the same length and
+are orthogonal for the symmetrized metric. -/
 theorem Tames.areaForm_apply_frame_eq_energyForm_apply_frame_iff (htame : form.Tames J) {c : C}
     (hc : finrank ℝ (TangentSpace I' c) = 2) (e : TangentSpace I' c) :
     form.areaForm J j u c ![e, j c e] = form.energyForm J j u c ![e, j c e] ↔
@@ -421,18 +438,19 @@ theorem Tames.areaForm_apply_frame_eq_energyForm_apply_frame_iff (htame : form.T
   rw [areaForm_apply_frame hc, energyForm_apply_frame, ← htame.two_mul_wedgeNorm_eq_iff]
   constructor <;> intro h <;> linarith
 
-/-- **The Wirtinger inequality, on frames.** For a compatible pair, the pulled-back form `u^* form`
-is at most the area form on every frame `(e, j e)`. -/
+/-- *The Wirtinger inequality, on frames.* For a compatible pair, the pulled-back form
+$`u^* \operatorname{form}` is at most the area form on every frame $`(e, j e)`. -/
 theorem Compatible.mpullback_apply_frame_le_areaForm_apply_frame (hcompat : form.Compatible J)
     {c : C} (hc : finrank ℝ (TangentSpace I' c) = 2) (e : TangentSpace I' c) :
     mpullback I' I u form.val c ![e, j c e] ≤ form.areaForm J j u c ![e, j c e] := by
   rw [mpullback_apply_pair, ← SmoothBundleForm.eval₂_apply, areaForm_apply_frame hc]
   exact hcompat.eval₂_le_wedgeNorm _ _
 
-/-- The equality case of the Wirtinger inequality on a frame `(e, j e)`: `u^* form` and the area
-form agree there exactly when `du e = 0` or `du (j e) = a du e + b J du e` with `b ≥ 0`, that is,
-when `du` has rank at most one or carries the frame onto a positively oriented `J`-complex
-line. -/
+/-- The equality case of the Wirtinger inequality on a frame $`(e, j e)`: $`u^* \operatorname{form}`
+and the area form agree there exactly when $`\operatorname{du}(e) = 0` or
+$`\operatorname{du}(j(e)) = a \operatorname{du}(e) + b J \operatorname{du}(e)` with $`b \ge 0`, that
+is, when $`\operatorname{du}` has rank at most one or carries the frame onto a positively oriented
+{lean}`J`-complex line. -/
 theorem Compatible.mpullback_apply_frame_eq_areaForm_apply_frame_iff
     (hcompat : form.Compatible J) {c : C} (hc : finrank ℝ (TangentSpace I' c) = 2)
     (e : TangentSpace I' c) :
@@ -451,10 +469,10 @@ section Area
 variable [FiniteDimensional ℝ E'] {form : SmoothTwoForm I X} {J : SmoothAlmostComplexStructure I X}
   {j : SmoothAlmostComplexStructure I' C} {o : Manifold.Orientation I' C (Fin 2)} {u : C → X}
 
-/-- The **metric area** of a map `u` from an oriented surface `(C, j)` into `X`: the integral of
-its area form `TauCeti.SmoothTwoForm.areaForm` against the orientation `o`. As for every top-form
-integral, it is `0` when the area form is not integrable; for a `C¹` map from a compact surface
-the area form is continuous, hence integrable. -/
+/-- The *metric area* of a map {lean}`u` from an oriented surface $`(C, j)` into {lean}`X`: the
+integral of its area form {name}`TauCeti.SmoothTwoForm.areaForm` against the orientation {lean}`o`.
+As for every top-form integral, it is $`0` when the area form is not integrable; for a $`C^1` map
+from a compact surface the area form is continuous, hence integrable. -/
 def area (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X)
     (j : SmoothAlmostComplexStructure I' C) (o : Manifold.Orientation I' C (Fin 2)) (u : C → X) :
     ℝ :=
@@ -464,8 +482,8 @@ def area (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X)
 theorem area_def : form.area J j o u = integralTopForm o (form.areaForm J j u) :=
   (rfl)
 
-/-- **Nonnegativity of area.** The metric area of every map from a surface oriented so that the
-frames `(e, j e)` are positive is nonnegative. -/
+/-- *Nonnegativity of area.* The metric area of every map from a surface oriented so that the
+frames $`(e, j e)` are positive is nonnegative. -/
 theorem area_nonneg
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c) :
@@ -479,8 +497,8 @@ section Compact
 
 variable [CompactSpace C]
 
-/-- **Area is at most energy.** If `form` tames `J`, the metric area of a `C¹` map from a compact
-surface, oriented so that the frames `(e, j e)` are positive, is at most its energy. -/
+/-- *Area is at most energy.* If {lean}`form` tames {lean}`J`, the metric area of a $`C^1` map from
+a compact surface, oriented so that the frames $`(e, j e)` are positive, is at most its energy. -/
 theorem Tames.area_le_energy (htame : form.Tames J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -492,10 +510,11 @@ theorem Tames.area_le_energy (htame : form.Tames J)
       htame.areaForm_apply_frame_le_energyForm_apply_frame
         (o.fact_finrank_tangentSpace c).out
 
-/-- **The equality case of area and energy.** If `form` tames `J`, a `C¹` map from a compact
-surface, oriented so that the frames `(e, j e)` are positive, has area equal to its energy exactly
-when `du` is conformal on every frame `(e, j e)`: `du e` and `du (j e)` have the same length and are
-orthogonal for the symmetrized metric. -/
+/-- *The equality case of area and energy.* If {lean}`form` tames {lean}`J`, a $`C^1` map from a
+compact surface, oriented so that the frames $`(e, j e)` are positive, has area equal to its energy
+exactly when $`\operatorname{du}` is conformal on every frame $`(e, j e)`: $`\operatorname{du}(e)`
+and $`\operatorname{du}(j(e))` have the same length and are orthogonal for the symmetrized metric.
+-/
 theorem Tames.area_eq_energy_iff (htame : form.Tames J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -512,9 +531,9 @@ theorem Tames.area_eq_energy_iff (htame : form.Tames J)
   exact forall_congr' fun c ↦ forall_congr' fun e ↦
     htame.areaForm_apply_frame_eq_energyForm_apply_frame_iff (hc c) e
 
-/-- **The Wirtinger inequality for metric area.** For a compatible pair, the symplectic area
-`∫_C u^* form` of a `C¹` map from a compact surface, oriented so that the frames `(e, j e)` are
-positive, is at most its metric area. -/
+/-- *The Wirtinger inequality for metric area.* For a compatible pair, the symplectic area
+$`\int_C u^* \operatorname{form}` of a $`C^1` map from a compact surface, oriented so that the
+frames $`(e, j e)` are positive, is at most its metric area. -/
 theorem Compatible.integralTopForm_mpullback_le_area (hcompat : form.Compatible J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -526,11 +545,13 @@ theorem Compatible.integralTopForm_mpullback_le_area (hcompat : form.Compatible 
       hcompat.mpullback_apply_frame_le_areaForm_apply_frame
         (o.fact_finrank_tangentSpace c).out
 
-/-- **The equality case of the Wirtinger inequality for metric area.** For a compatible pair, a
-`C¹` map from a compact surface, oriented so that the frames `(e, j e)` are positive, has symplectic
-area equal to its metric area exactly when on every frame `(e, j e)` either `du e = 0` or
-`du (j e) = a du e + b J du e` with `b ≥ 0`: wherever `du` has rank two, its image plane is a
-`J`-complex line with its complex orientation. -/
+/-- *The equality case of the Wirtinger inequality for metric area.* For a compatible pair, a $`C^1`
+map from a compact surface, oriented so that the frames $`(e, j e)` are positive, has symplectic
+area equal to its metric area exactly when on every frame $`(e, j e)` either
+$`\operatorname{du}(e) = 0` or
+$`\operatorname{du}(j(e)) = a \operatorname{du}(e) + b J \operatorname{du}(e)` with $`b \ge 0`:
+wherever $`\operatorname{du}` has rank two, its image plane is a {lean}`J`-complex line with its
+complex orientation. -/
 theorem Compatible.integralTopForm_mpullback_eq_area_iff (hcompat : form.Compatible J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -545,9 +566,10 @@ theorem Compatible.integralTopForm_mpullback_eq_area_iff (hcompat : form.Compati
   exact forall_congr' fun c ↦ forall_congr' fun e ↦
     hcompat.mpullback_apply_frame_eq_areaForm_apply_frame_iff (hc c) e
 
-/-- **Equality throughout exactly for pseudoholomorphic maps.** For a compatible pair, a `C¹` map
-from a compact surface, oriented so that the frames `(e, j e)` are positive, satisfies
-`E(u) = Area_g(u) = ∫_C u^* form` exactly when it is pseudoholomorphic. -/
+/-- *Equality throughout exactly for pseudoholomorphic maps.* For a compatible pair, a $`C^1` map
+from a compact surface, oriented so that the frames $`(e, j e)` are positive, satisfies
+$`E(u) = \operatorname{Area}_g(u) = \int_C u^* \operatorname{form}` exactly when it is
+pseudoholomorphic. -/
 theorem Compatible.energy_eq_area_and_area_eq_iff (hcompat : form.Compatible J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)

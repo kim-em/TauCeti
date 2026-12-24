@@ -15,57 +15,61 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Symplectic.Darboux.Immersion
 import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-germ relative Darboux theorem on manifolds
 
-Let `M` be a smooth manifold modelled on a finite-dimensional real normed space, and let
-`i : Q → M` be a smooth map from a second such manifold which is an immersion at `p`: its
-differential at `p` is injective. For instance, `i` may be the inclusion of an embedded
-submanifold. Let `σ₀`, `σ₁` be closed two-forms on `M`, nondegenerate at `i p`, whose pullbacks
-along `i` agree near `p`. These pullbacks may have any rank; in particular `Q` need not be a
-symplectic, isotropic or coisotropic submanifold.
+Let $`M` be a smooth manifold modelled on a finite-dimensional real normed space, and let
+$`i : Q \to M` be a smooth map from a second such manifold which is an immersion at $`p`: its
+differential at $`p` is injective. For instance, $`i` may be the inclusion of an embedded
+submanifold. Let $`\sigma_0`, $`\sigma_1` be closed two-forms on $`M`, nondegenerate at $`i(p)`,
+whose pullbacks along $`i` agree near $`p`. These pullbacks may have any rank; in particular $`Q`
+need not be a symplectic, isotropic or coisotropic submanifold.
 
-The **point-germ relative Darboux theorem**
-(`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq`) gives a smooth
-partial diffeomorphism `Φ` of `M`, defined near `i p`, which fixes `i q` for every `q` near `p` and
-pulls `σ₁` back to `σ₀` on its source. So `σ₀` and `σ₁` have symplectomorphic germs at `i p`, by a
-germ fixing the image of a sufficiently small neighbourhood of `p`. Away from the image of `Q` the
-two forms are unrelated, and nothing is assumed about `Q` away from `p`.
+The *point-germ relative Darboux theorem*
+({forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq`) gives a
+smooth partial diffeomorphism $`\Phi` of $`M`, defined near $`i(p)`, which fixes $`i(q)` for every
+$`q` near $`p` and pulls $`\sigma_1` back to $`\sigma_0` on its source. So $`\sigma_0` and
+$`\sigma_1` have symplectomorphic germs at $`i(p)`, by a germ fixing the image of a sufficiently
+small neighbourhood of $`p`. Away from the image of $`Q` the two forms are unrelated, and nothing is
+assumed about $`Q` away from $`p`.
 
-The proof reads everything in the preferred charts at `p` and at `i p`. The forms become flat
-closed forms on the interior of the chart target of `M`, `i` becomes a smooth map between model
-spaces with injective derivative at the chart point of `p`, and the pullback hypothesis transfers
+The proof reads everything in the preferred charts at $`p` and at $`i(p)`. The forms become flat
+closed forms on the interior of the chart target of $`M`, $`i` becomes a smooth map between model
+spaces with injective derivative at the chart point of $`p`, and the pullback hypothesis transfers
 by the chain rule. The flat theorem along an immersion
-(`TauCeti.exists_partialDiffeomorph_fix_immersion_compContinuousLinearMap_fderiv_eq`) gives a
-partial diffeomorphism of the model space, which the chart at `i p` carries back to `M`.
+({name}`TauCeti.exists_partialDiffeomorph_fix_immersion_compContinuousLinearMap_fderiv_eq`) gives a
+partial diffeomorphism of the model space, which the chart at $`i(p)` carries back to $`M`.
 
-The main theorem only needs `p` and `i p` to be interior points; the boundaryless form is
-`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq`.
+The main theorem only needs $`p` and $`i(p)` to be interior points; the boundaryless form is
+{forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq`.
 
 Restricted to its source and target, the partial diffeomorphism is a diffeomorphism
-`φ : U₀ → U₁` of open subsets of `M` around `i p`, pulling the restriction of `σ₁` to `U₁` back to
-the restriction of `σ₀` to `U₀`, and fixing `i q` for `q` near `p`
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_mpullback_eq`). For `Q` a point it relates any
-two closed two-forms nondegenerate at that point, as in Darboux's theorem; for an embedded
-submanifold `Q` it relates two symplectic forms with equal pullbacks to `Q` near each point of `Q`,
-by a germ fixing `Q`.
+$`\varphi : U_0 \to U_1` of open subsets of $`M` around $`i(p)`, pulling the restriction of
+$`\sigma_1` to $`U_1` back to the restriction of $`\sigma_0` to $`U_0`, and fixing $`i(q)` for $`q`
+near $`p` ({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_mpullback_eq`). For $`Q` a
+point it relates any two closed two-forms nondegenerate at that point, as in Darboux's theorem; for
+an embedded submanifold $`Q` it relates two symplectic forms with equal pullbacks to $`Q` near each
+point of $`Q`, by a germ fixing $`Q`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq_of_isInteriorPoint`:
+* {forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq_of_isInteriorPoint`:
   the relative Darboux theorem at interior points.
-* `TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq`: the relative
-  Darboux theorem on boundaryless manifolds.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_mpullback_eq_of_isInteriorPoint`,
-  `TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_mpullback_eq`: the same theorems for a
-  diffeomorphism between open subsets of `M`.
+* {forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_immersion_mpullback_eq`: the
+  relative Darboux theorem on boundaryless manifolds.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_mpullback_eq_of_isInteriorPoint`,
+  {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_mpullback_eq`: the same theorems for a
+  diffeomorphism between open subsets of $`M`.
 
 ## References
 
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in Mathematics
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in Mathematics
   6 (1971), 329–346 (the relative Darboux theorem).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 7 (Moser's relative theorem).
 -/
 
@@ -85,9 +89,10 @@ variable {E H M E' H' Q : Type*}
   [TopologicalSpace Q] [ChartedSpace H' Q] [IsManifold J ∞ Q]
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- Near the chart point of `p`, the map `i` read in the preferred charts at `p` and `i p` is smooth
-and pulls the coordinate expressions of `σ₀` and `σ₁` back to the same form, when `i` is smooth near
-`p`, `σ₀` and `σ₁` have the same pullback along `i` near `p`, and `p` is an interior point. -/
+/-- Near the chart point of {lean}`p`, the map {lean}`i` read in the preferred charts at {lean}`p`
+and {lean}`i p` is smooth and pulls the coordinate expressions of {lean}`σ₀` and {lean}`σ₁` back to
+the same form, when {lean}`i` is smooth near {lean}`p`, {lean}`σ₀` and {lean}`σ₁` have the same
+pullback along {lean}`i` near {lean}`p`, and {lean}`p` is an interior point. -/
 private theorem eventually_contDiffAt_and_compContinuousLinearMap_eq {σ₀ σ₁ : SmoothTwoForm I M}
     {i : Q → M} {p : Q} (hp : J.IsInteriorPoint p) (hi : ∀ᶠ q in 𝓝 p, ContMDiffAt J I ∞ i q)
     (htan : ∀ᶠ q in 𝓝 p, mpullback J I i σ₁.val q = mpullback J I i σ₀.val q) :
@@ -126,11 +131,12 @@ private theorem eventually_contDiffAt_and_compContinuousLinearMap_eq {σ₀ σ�
   ext v
   simp only [mpullback_apply, ht]
 
-/-- **The point-germ relative Darboux theorem at interior points.** Let `i : Q → M` be smooth near
-`p` with injective differential at `p`, where `p` and `i p` are interior points, and let `σ₀`, `σ₁`
-be closed two-forms on `M`, nondegenerate at `i p`, whose pullbacks along `i` agree near `p`. Then
-some smooth partial diffeomorphism `Φ` of `M` with `i p` in its source fixes `i q` for every `q`
-near `p` and pulls `σ₁` back to `σ₀` on its source. -/
+/-- *The point-germ relative Darboux theorem at interior points.* Let $`i : Q \to M` be smooth near
+{lean}`p` with injective differential at {lean}`p`, where {lean}`p` and {lean}`i p` are interior
+points, and let {lean}`σ₀`, {lean}`σ₁` be closed two-forms on {lean}`M`, nondegenerate at
+{lean}`i p`, whose pullbacks along {lean}`i` agree near {lean}`p`. Then some smooth partial
+diffeomorphism $`\Phi` of {lean}`M` with {lean}`i p` in its source fixes $`i(q)` for every $`q` near
+{lean}`p` and pulls {lean}`σ₁` back to {lean}`σ₀` on its source. -/
 theorem exists_partialDiffeomorph_fix_immersion_mpullback_eq_of_isInteriorPoint
     {σ₀ σ₁ : SmoothTwoForm I M} (hσ₀ : σ₀.IsClosed) (hσ₁ : σ₁.IsClosed) {i : Q → M} {p : Q}
     (hp : J.IsInteriorPoint p) (hip : I.IsInteriorPoint (i p))
@@ -184,11 +190,12 @@ theorem exists_partialDiffeomorph_fix_immersion_mpullback_eq_of_isInteriorPoint
     filter_upwards [hφq, hfq, extChartAt_source_mem_nhds (I := J) p] with q hφq hq hqψ
     rw [hΦ, ← hφ, ← hgψ q hqψ, hq, hgψ q hqψ, φ.left_inv hφq]
 
-/-- **The point-germ relative Darboux theorem.** Let `i : Q → M` be a smooth map between
-boundaryless manifolds with injective differential at `p`, and let `σ₀`, `σ₁` be closed two-forms
-on `M`, nondegenerate at `i p`, whose pullbacks along `i` agree near `p`. Then some smooth partial
-diffeomorphism `Φ` of `M` with `i p` in its source fixes `i q` for every `q` near `p` and pulls
-`σ₁` back to `σ₀` on its source. -/
+/-- *The point-germ relative Darboux theorem.* Let $`i : Q \to M` be a smooth map between
+boundaryless manifolds with injective differential at {lean}`p`, and let {lean}`σ₀`, {lean}`σ₁` be
+closed two-forms on {lean}`M`, nondegenerate at {lean}`i p`, whose pullbacks along {lean}`i` agree
+near {lean}`p`. Then some smooth partial diffeomorphism $`\Phi` of {lean}`M` with {lean}`i p` in its
+source fixes $`i(q)` for every $`q` near {lean}`p` and pulls {lean}`σ₁` back to {lean}`σ₀` on its
+source. -/
 theorem exists_partialDiffeomorph_fix_immersion_mpullback_eq [BoundarylessManifold I M]
     [BoundarylessManifold J Q] {σ₀ σ₁ : SmoothTwoForm I M} (hσ₀ : σ₀.IsClosed)
     (hσ₁ : σ₁.IsClosed) {i : Q → M} {p : Q} (hi : ∀ᶠ q in 𝓝 p, ContMDiffAt J I ∞ i q)
@@ -202,12 +209,13 @@ theorem exists_partialDiffeomorph_fix_immersion_mpullback_eq [BoundarylessManifo
     hnd₀ hnd₁
 
 open TopologicalSpace in
-/-- **The point-germ relative Darboux theorem between open sets, at interior points.** Let
-`i : Q → M` be smooth near `p` with injective differential at `p`, where `p` and `i p` are interior
-points, and let `σ₀`, `σ₁` be closed two-forms on `M`, nondegenerate at `i p`, whose pullbacks
-along `i` agree near `p`. Then there are open subsets `U₀ ∋ i p` and `U₁` of `M` and a
-diffeomorphism `φ : U₀ → U₁` which fixes `i q` for every `q` near `p` and pulls the restriction of
-`σ₁` to `U₁` back to the restriction of `σ₀` to `U₀`. -/
+/-- *The point-germ relative Darboux theorem between open sets, at interior points.* Let
+$`i : Q \to M` be smooth near {lean}`p` with injective differential at {lean}`p`, where {lean}`p`
+and {lean}`i p` are interior points, and let {lean}`σ₀`, {lean}`σ₁` be closed two-forms on
+{lean}`M`, nondegenerate at {lean}`i p`, whose pullbacks along {lean}`i` agree near {lean}`p`. Then
+there are open subsets $`U_0 \ni i p` and $`U_1` of {lean}`M` and a diffeomorphism
+$`\varphi : U_0 \to U_1` which fixes $`i(q)` for every $`q` near {lean}`p` and pulls the restriction
+of {lean}`σ₁` to $`U_1` back to the restriction of {lean}`σ₀` to $`U_0`. -/
 theorem exists_diffeomorph_opens_of_mpullback_eq_of_isInteriorPoint {σ₀ σ₁ : SmoothTwoForm I M}
     (hσ₀ : σ₀.IsClosed) (hσ₁ : σ₁.IsClosed) {i : Q → M} {p : Q} (hp : J.IsInteriorPoint p)
     (hip : I.IsInteriorPoint (i p)) (hi : ∀ᶠ q in 𝓝 p, ContMDiffAt J I ∞ i q)
@@ -230,13 +238,14 @@ theorem exists_diffeomorph_opens_of_mpullback_eq_of_isInteriorPoint {σ₀ σ₁
   exact ⟨hq, (Φ.toDiffeomorphSourceTarget_apply_coe _).trans hq'⟩
 
 open TopologicalSpace in
-/-- **The point-germ relative Darboux theorem between open sets** (for `Q` a point, the Darboux
-theorem: Cannas da Silva, Theorem 8.1). Let `i : Q → M` be a map between boundaryless manifolds,
-smooth near `p` with injective differential at `p`, for instance an embedded submanifold, and let
-`σ₀`, `σ₁` be closed two-forms on `M`, nondegenerate at `i p`, whose pullbacks along `i` agree
-near `p`. These pullbacks may have any rank. Then there are open subsets `U₀ ∋ i p` and `U₁` of `M`
-and a diffeomorphism `φ : U₀ → U₁` which fixes `i q` for every `q` near `p` and pulls the
-restriction of `σ₁` to `U₁` back to the restriction of `σ₀` to `U₀`. -/
+/-- *The point-germ relative Darboux theorem between open sets* (for {lean}`Q` a point, the Darboux
+theorem: Cannas da Silva, Theorem 8.1). Let $`i : Q \to M` be a map between boundaryless manifolds,
+smooth near {lean}`p` with injective differential at {lean}`p`, for instance an embedded
+submanifold, and let {lean}`σ₀`, {lean}`σ₁` be closed two-forms on {lean}`M`, nondegenerate at
+{lean}`i p`, whose pullbacks along {lean}`i` agree near {lean}`p`. These pullbacks may have any
+rank. Then there are open subsets $`U_0 \ni i p` and $`U_1` of {lean}`M` and a diffeomorphism
+$`\varphi : U_0 \to U_1` which fixes $`i(q)` for every $`q` near {lean}`p` and pulls the restriction
+of {lean}`σ₁` to $`U_1` back to the restriction of {lean}`σ₀` to $`U_0`. -/
 theorem exists_diffeomorph_opens_of_mpullback_eq [BoundarylessManifold I M]
     [BoundarylessManifold J Q] {σ₀ σ₁ : SmoothTwoForm I M} (hσ₀ : σ₀.IsClosed)
     (hσ₁ : σ₁.IsClosed) {i : Q → M} {p : Q} (hi : ∀ᶠ q in 𝓝 p, ContMDiffAt J I ∞ i q)

@@ -8,29 +8,34 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of inhomogeneous terms
 
-Let `ν` be an inhomogeneous term for an almost complex structure `j` on `P` and a domain-dependent
-structure `J` over `P × M`, and `μ` one for `j` and `K` over `P × N`. Their product `ν.prod μ` is
-the inhomogeneous term for `j` and the product family `J.prod K` over `P × (M × N)` whose value at
-`(p, (x, y))` is the pair `(ν(p, x), μ(p, y)) : T_p P → T_x M × T_y N`. It is antilinear because
-`J.prod K` acts componentwise. For the same reason the inhomogeneous Cauchy–Riemann equation
-`du + J(z, u) ∘ du ∘ j = 2ν(z, u)` for a map `(u, w)` into `M × N` splits into the equations for
-`(J, ν)` and `(K, μ)`.
+Let $`\nu` be an inhomogeneous term for an almost complex structure $`j` on $`P` and a
+domain-dependent structure $`J` over $`P \times M`, and $`\mu` one for $`j` and $`K` over
+$`P \times N`. Their product $`\operatorname{prod}(\nu, \mu)` is the inhomogeneous term for $`j` and
+the product family $`\operatorname{prod}(J, K)` over $`P \times (M \times N)` whose value at
+$`(p, (x, y))` is the pair $`(\nu(p, x), \mu(p, y)) : T_p P \to T_x M \times T_y N`. It is
+antilinear because $`\operatorname{prod}(J, K)` acts componentwise. For the same reason the
+inhomogeneous Cauchy–Riemann equation $`du + J(z, u) \circ du \circ j = 2\nu(z, u)` for a map
+$`(u, w)` into $`M \times N` splits into the equations for $`(J, \nu)` and $`(K, \mu)`.
 
-The product of the underlying Hom sections is jointly `Cⁿ` without loss of derivatives, and the
+The product of the underlying Hom sections is jointly $`C^n` without loss of derivatives, and the
 product of terms is additive and real-homogeneous in the pair of factors.
 
 ## Main declarations
 
-* `TauCeti.DomainDependentHomSection.prod`: the product of two domain-dependent Hom sections.
-* `TauCeti.InhomogeneousTerm.prod`: the product of two inhomogeneous terms.
+* {forward}`TauCeti.DomainDependentHomSection.prod`: the product of two domain-dependent Hom
+  sections.
+* {forward}`TauCeti.InhomogeneousTerm.prod`: the product of two inhomogeneous terms.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (inhomogeneous Cauchy--Riemann equations).
 -/
 
@@ -54,14 +59,15 @@ variable {E H M F H' N EP HP P : Type*}
 
 namespace DomainDependentHomSection
 
-/-- The field `(p, (x, y)) ↦ (A(p, x), B(p, y))` underlying the product of two Hom sections. -/
+/-- The field $`(p, (x, y)) \mapsto (A(p, x), B(p, y))` underlying the product of two Hom sections.
+-/
 private def prodField (A : DomainDependentHomSection I M IP P n)
     (B : DomainDependentHomSection I' N IP P n) (q : P × (M × N)) :
     TangentSpace IP q.1 →L[ℝ] TangentSpace (I.prod I') q.2 :=
   -- The product tangent fibre is the product of the tangent fibres of the factors.
   (A.tangentHom (q.1, q.2.1)).prod (B.tangentHom (q.1, q.2.2))
 
-/-- The product field of two jointly `Cⁿ` Hom sections is a jointly `Cⁿ` Hom section. -/
+/-- The product field of two jointly $`C^n` Hom sections is a jointly $`C^n` Hom section. -/
 private theorem contMDiff_prodField (A : DomainDependentHomSection I M IP P n)
     (B : DomainDependentHomSection I' N IP P n) :
     ContMDiff (IP.prod (I.prod I')) ((IP.prod (I.prod I')).prod 𝓘(ℝ, EP →L[ℝ] E × F)) n
@@ -89,8 +95,8 @@ private theorem contMDiff_prodField (A : DomainDependentHomSection I M IP P n)
     (ContMDiffMap.snd : C^∞⟮IP.prod (I.prod I'), P × (M × N); I.prod I', M × N⟯)
       contMDiff_snd).2 ⟨hbase, contMDiff_equivTangentBundleProd_symm.comp (hV₁.prodMk hV₂)⟩
 
-/-- The product of two domain-dependent Hom sections over a common domain `P`: at `(p, (x, y))`
-it is the pair `(A(p, x), B(p, y)) : T_p P → T_x M × T_y N`. -/
+/-- The product of two domain-dependent Hom sections over a common domain {lean}`P`: at
+$`(p, (x, y))` it is the pair $`(A(p, x), B(p, y)) : T_p P \to T_x M \times T_y N`. -/
 def prod (A : DomainDependentHomSection I M IP P n) (B : DomainDependentHomSection I' N IP P n) :
     DomainDependentHomSection (I.prod I') (M × N) IP P n :=
   ⟨prodField A B, contMDiff_prodField A B⟩
@@ -173,8 +179,9 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
   {J : ContMDiffAlmostComplexStructureFamily I M IP P n}
   {K : ContMDiffAlmostComplexStructureFamily I' N IP P n}
 
-/-- The product of inhomogeneous terms over a common domain `P`: at `(p, (x, y))` it is the pair
-`(ν(p, x), μ(p, y))`, an inhomogeneous term for `j` and the product family `J.prod K`. -/
+/-- The product of inhomogeneous terms over a common domain {lean}`P`: at $`(p, (x, y))` it is the
+pair $`(\nu(p, x), \mu(p, y))`, an inhomogeneous term for {lean}`j` and the product family
+{lean}`J.prod K`. -/
 def prod (ν : InhomogeneousTerm j J) (μ : InhomogeneousTerm j K) :
     InhomogeneousTerm j (J.prod K) :=
   ⟨ν.val.prod μ.val, (mem_inhomogeneousTerms_iff_tangentHom _ _ _).2 fun q v ↦ by

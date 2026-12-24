@@ -9,45 +9,50 @@ public import TauCeti.Geometry.Symplectic.Cayley.Covector
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Contractible
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Segment
 import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cayley segments and contractions with a prescribed composite
 
-Let `σ` be a smooth two-form on a manifold `M` and `J₀` a smooth almost complex structure
-compatible with `σ`. At a point `x`, let `a : T_x M →ₗ[ℝ] W` be a linear map, for instance a
-covector. A `σ`-tame structure `J` satisfies `a ∘ J_x = a ∘ J₀ x` exactly when its Cayley
-coordinate `C` at `x` relative to `J₀` satisfies `a ∘ C = 0`
-(`TauCeti.AlmostComplexStructure.comp_cayley_eq_zero_iff`). This is a linear condition on `C`, so
-it survives the two constructions of the Cayley chart on almost complex structures:
+Let $`\sigma` be a smooth two-form on a manifold $`M` and $`J_0` a smooth almost complex structure
+compatible with $`\sigma`. At a point $`x`, let $`a`, an $`\mathbb{R}`-linear map from $`T_x M` to
+$`W` be a linear map, for instance a covector. A $`\sigma`-tame structure $`J` satisfies
+$`a \circ J_x = a \circ J_0 x` exactly when its Cayley coordinate $`C` at $`x` relative to $`J_0`
+satisfies $`a \circ C = 0` ({name}`TauCeti.AlmostComplexStructure.comp_cayley_eq_zero_iff`). This is
+a linear condition on $`C`, so it survives the two constructions of the Cayley chart on almost
+complex structures:
 
-* the **Cayley segment** `TauCeti.SmoothTwoForm.Compatible.cayleySegment` from `J₁` to `J₂`, whose
-  Cayley coordinate is a combination of those of `J₁` and `J₂`: if `J₁` and `J₂` agree with `J₀`
-  after `a` at `x`, so does every structure on the segment
-  (`TauCeti.SmoothTwoForm.Compatible.apply_cayleySegment_apply`);
-* the **Cayley contraction** `TauCeti.SmoothAlmostComplexStructure.tameCayleyContraction` onto
-  `J₀`, which multiplies the Cayley coordinate by `1 - t`
-  (`TauCeti.SmoothAlmostComplexStructure.apply_tameCayleyContraction_apply`).
+* the *Cayley segment* {name}`TauCeti.SmoothTwoForm.Compatible.cayleySegment` from $`J_1` to $`J_2`,
+  whose Cayley coordinate is a combination of those of $`J_1` and $`J_2`: if $`J_1` and $`J_2` agree
+  with $`J_0` after $`a` at $`x`, so does every structure on the segment
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.apply_cayleySegment_apply`);
+* the *Cayley contraction* {name}`TauCeti.SmoothAlmostComplexStructure.tameCayleyContraction` onto
+  $`J_0`, which multiplies the Cayley coordinate by $`1 - t`
+  ({forward}`TauCeti.SmoothAlmostComplexStructure.apply_tameCayleyContraction_apply`).
 
-Consequently, for a set `S ⊆ M` and linear maps `a x` on the tangent spaces at the points of `S`,
-the smooth `σ`-compatible structures `J` with `a x (J x v) = a x (J₀ x v)` for all `x ∈ S` form a
-contractible space, for the `C^∞` topology of any covering frame system of `End(TM)`
-(`TauCeti.SmoothAlmostComplexStructure.contractibleSpace_compatible_and_apply_eq_frameTopology`).
-With `a x = dr_x` on the cylindrical end `S` of a Liouville completion, and a `J₀` of contact type
-there, these are the compatible structures of contact type on `S`.
+Consequently, for a set $`S \subseteq M` and linear maps $`a(x)` on the tangent spaces at the points
+of $`S`, the smooth $`\sigma`-compatible structures $`J` with $`a(x)(J(x)(v)) = a(x)(J_0(x)(v))` for
+all $`x \in S` form a contractible space, for the $`C^{\infty}` topology of any covering frame
+system of $`\operatorname{End}(TM)`
+({forward}`TauCeti.SmoothAlmostComplexStructure.contractibleSpace_compatible_and_apply_eq_frameTopology`).
+With $`a x = dr_x` on the cylindrical end $`S` of a Liouville completion, and a $`J_0` of contact
+type there, these are the compatible structures of contact type on $`S`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.Compatible.apply_cayleySegment_apply`: Cayley segments between structures
-  agreeing with `J₀` after `a` at `x` agree with `J₀` after `a` at `x`.
-* `TauCeti.SmoothAlmostComplexStructure.apply_tameCayleyContraction_apply`: so does the Cayley
-  contraction of such a structure, at all times.
-* `TauCeti.SmoothAlmostComplexStructure.contractibleSpace_compatible_and_apply_eq_frameTopology`:
-  the compatible structures agreeing with `J₀` after prescribed linear maps on a set form a
+* {forward}`TauCeti.SmoothTwoForm.Compatible.apply_cayleySegment_apply`: Cayley segments between
+  structures agreeing with $`J_0` after $`a` at $`x` agree with $`J_0` after $`a` at $`x`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.apply_tameCayleyContraction_apply`: so does the
+  Cayley contraction of such a structure, at all times.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.contractibleSpace_compatible_and_apply_eq_frameTopology`:
+  the compatible structures agreeing with $`J_0` after prescribed linear maps on a set form a
   contractible space.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Proposition 2.5.13 (the Cayley chart on tame and compatible complex
   structures, and the contractibility of the spaces of tame and of compatible structures).
 -/
@@ -67,8 +72,8 @@ variable {E H M W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   {σ : SmoothTwoForm I M} {J₀ : SmoothAlmostComplexStructure I M}
 
 omit [FiniteDimensional ℝ E] in
-/-- At a point `x`, a smooth structure `J` agrees with `J₀` after `a` exactly when the
-corresponding complex structures on `T_x M` do. -/
+/-- At a point {lean}`x`, a smooth structure {lean}`J` agrees with {lean}`J₀` after {lean}`a`
+exactly when the corresponding complex structures on $`T_x M` do. -/
 private theorem comp_almostComplexStructureAt_eq_iff {J : SmoothAlmostComplexStructure I M}
     {x : M} {a : TangentSpace I x →ₗ[ℝ] W} :
     a ∘ₗ (J.almostComplexStructureAt x).toLinearMap =
@@ -78,9 +83,10 @@ private theorem comp_almostComplexStructureAt_eq_iff {J : SmoothAlmostComplexStr
     SmoothAlmostComplexStructure.almostComplexStructureAt_toLinearMap,
     ContinuousLinearMap.coe_coe]
 
-/-- **Cayley coordinates killed by `a` give structures agreeing with `J₀` after `a`.** At a point
-`x`, a `σ`-tame structure `J` whose Cayley coordinate relative to the `σ`-compatible `J₀` is killed
-by `a` satisfies `a (J x v) = a (J₀ x v)`. -/
+/-- *Cayley coordinates killed by {lean}`a` give structures agreeing with {lean}`J₀` after
+{lean}`a`.* At a point {lean}`x`, a {lean}`σ`-tame structure {lean}`J` whose Cayley coordinate
+relative to the {lean}`σ`-compatible {lean}`J₀` is killed by {lean}`a` satisfies
+{lean}`a (J x v) = a (J₀ x v)`. -/
 private theorem apply_apply_eq_of_comp_cayley_eq_zero (h₀ : σ.Compatible J₀)
     {J : SmoothAlmostComplexStructure I M} (hJ : σ.Tames J) {x : M}
     {a : TangentSpace I x →ₗ[ℝ] W}
@@ -95,10 +101,11 @@ namespace SmoothTwoForm.Compatible
 
 variable {J₁ J₂ : SmoothAlmostComplexStructure I M}
 
-/-- **Cayley segments keep a prescribed composite.** Let `J₀` be `σ`-compatible and `J₁`, `J₂` be
-`σ`-tame. If at a point `x` both `J₁` and `J₂` agree with `J₀` after a linear map `a` on `T_x M`,
-that is `a (J₁ x v) = a (J₀ x v)` and `a (J₂ x v) = a (J₀ x v)` for all `v`, then so does every
-structure on the Cayley segment from `J₁` to `J₂`. -/
+/-- *Cayley segments keep a prescribed composite.* Let {lean}`J₀` be {lean}`σ`-compatible and
+{lean}`J₁`, {lean}`J₂` be {lean}`σ`-tame. If at a point {lean}`x` both {lean}`J₁` and {lean}`J₂`
+agree with {lean}`J₀` after a linear map {lean}`a` on $`T_x M`, that is
+{lean}`a (J₁ x v) = a (J₀ x v)` and {lean}`a (J₂ x v) = a (J₀ x v)` for all {lean}`v`, then so does
+every structure on the Cayley segment from {lean}`J₁` to {lean}`J₂`. -/
 theorem apply_cayleySegment_apply (h₀ : σ.Compatible J₀) (h₁ : σ.Tames J₁) (h₂ : σ.Tames J₂)
     {x : M} {a : TangentSpace I x →ₗ[ℝ] W} (ha₁ : ∀ v, a (J₁ x v) = a (J₀ x v))
     (ha₂ : ∀ v, a (J₂ x v) = a (J₀ x v)) (t : ℝ) (v : TangentSpace I x) :
@@ -123,9 +130,9 @@ variable {ι : Type*}
   (U : ι → TopologicalSpace.Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
   (hσ : σ.IsNondegenerate)
 
-/-- **The Cayley contraction keeps a prescribed composite.** If a `σ`-tame structure `J` agrees
-with the `σ`-compatible `J₀` after a linear map `a` on `T_x M`, so does the structure the Cayley
-contraction onto `J₀` assigns to `J` at every time. -/
+/-- *The Cayley contraction keeps a prescribed composite.* If a {lean}`σ`-tame structure {lean}`J`
+agrees with the {lean}`σ`-compatible {lean}`J₀` after a linear map {lean}`a` on $`T_x M`, so does
+the structure the Cayley contraction onto {lean}`J₀` assigns to {lean}`J` at every time. -/
 theorem apply_tameCayleyContraction_apply (hcover : ∀ x, ∃ i, x ∈ U i) (h₀ : σ.Compatible J₀)
     (t : unitInterval) (J : {J : SmoothAlmostComplexStructure I M // σ.Tames J}) {x : M}
     {a : TangentSpace I x →ₗ[ℝ] W} (ha : ∀ v, a (J.val x v) = a (J₀ x v))
@@ -140,12 +147,12 @@ theorem apply_tameCayleyContraction_apply (hcover : ∀ x, ∃ i, x ∈ U i) (h�
     smul_zero]
 
 include hσ in
-/-- **Compatible structures with a prescribed composite form a contractible space.** Let `J₀` be
-a smooth structure compatible with a nondegenerate two-form `σ`, let `S` be a set of points and
-`a x : T_x M →ₗ[ℝ] W` a linear map at each point `x`. The smooth `σ`-compatible structures `J` with
-`a x (J x v) = a x (J₀ x v)` for all `x ∈ S` and all `v` form a contractible space, for the `C^∞`
-topology of any covering frame system of `End(TM)`: the Cayley contraction onto `J₀` stays among
-them. -/
+/-- *Compatible structures with a prescribed composite form a contractible space.* Let {lean}`J₀` be
+a smooth structure compatible with a nondegenerate two-form {lean}`σ`, let {lean}`S` be a set of
+points and $`a(x) : T_x M \to W` an $`\mathbb{R}`-linear map at each point $`x`. The smooth
+{lean}`σ`-compatible structures $`J` with $`a(x)(J(x)(v)) = a(x)(J_0(x)(v))` for all $`x \in S`
+and all $`v` form a contractible space, for the $`C^{\infty}` topology of any covering frame system
+of $`\operatorname{End}(TM)`: the Cayley contraction onto {lean}`J₀` stays among them. -/
 theorem contractibleSpace_compatible_and_apply_eq_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (h₀ : σ.Compatible J₀) (S : Set M) (a : (x : M) → TangentSpace I x →ₗ[ℝ] W) :
     let _ := frameTopology e U hU

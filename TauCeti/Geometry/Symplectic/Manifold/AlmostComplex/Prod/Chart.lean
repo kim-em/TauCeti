@@ -8,23 +8,28 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block almost complex structures read in product charts
 
-A smooth block structure `TauCeti.SmoothAlmostComplexStructure.prodFamily J K hK` on `P × M` acts
-by `(a, y) ↦ (J a, K y)`. Read in a product chart of `P × M`
-(`TauCeti.SmoothAlmostComplexStructure.inChart`), it still sends horizontal vectors `(w, 0)` to
-horizontal vectors (`TauCeti.SmoothAlmostComplexStructure.snd_inChart_prodFamily_apply_mk_zero`),
-because the product chart is a product of charts and its differential respects the splitting. As
-this holds on the whole chart target, every derivative of the chart reading at the chart centre
-also keeps horizontal vectors horizontal
-(`TauCeti.SmoothAlmostComplexStructure.snd_fderiv_inChart_prodFamily_apply_mk_zero`).
+A smooth block structure {name}`TauCeti.SmoothAlmostComplexStructure.prodFamily` applied to $`J`,
+$`K` and $`hK` on $`P \times M` acts by $`(a, y) \mapsto (J a, K y)`. Read in a product chart of
+$`P \times M` ({name}`TauCeti.SmoothAlmostComplexStructure.inChart`), it still sends horizontal
+vectors $`(w, 0)` to horizontal vectors
+({forward}`TauCeti.SmoothAlmostComplexStructure.snd_inChart_prodFamily_apply_mk_zero`), because the
+product chart is a product of charts and its differential respects the splitting. As this holds on
+the whole chart target, every derivative of the chart reading at the chart centre also keeps
+horizontal vectors horizontal
+({forward}`TauCeti.SmoothAlmostComplexStructure.snd_fderiv_inChart_prodFamily_apply_mk_zero`).
 
-For the product `TauCeti.SmoothAlmostComplexStructure.prod J L` of two smooth structures the
-reading in a product chart is the block of the readings of `J` and `L` in the charts of the
-factors, on the whole chart target (`TauCeti.SmoothAlmostComplexStructure.inChart_prod_apply`,
-`TauCeti.SmoothAlmostComplexStructure.eqOn_inChart_prod`).
+For the product {name}`TauCeti.SmoothAlmostComplexStructure.prod` of two smooth structures
+$`J` and $`L` the reading in a product chart is the block of the readings of $`J` and $`L`
+in the charts of the factors, on
+the whole chart target ({forward}`TauCeti.SmoothAlmostComplexStructure.inChart_prod_apply`,
+{forward}`TauCeti.SmoothAlmostComplexStructure.eqOn_inChart_prod`).
 -/
 
 public section
@@ -48,8 +53,9 @@ variable {E H P F H' M : Type*}
       (E := fun x : M ↦ TangentSpace I' x →L[ℝ] TangentSpace I' x)
       p.2 (K p).toLinearMap.toContinuousLinearMap))
 
-/-- **A block structure keeps horizontal vectors horizontal in product charts.** Read in a product
-chart of `P × M`, a block structure sends a horizontal vector `(w, 0)` to a horizontal vector. -/
+/-- *A block structure keeps horizontal vectors horizontal in product charts.* Read in a product
+chart of $`P \times M`, a block structure sends a horizontal vector $`(w, 0)` to a horizontal
+vector. -/
 theorem snd_inChart_prodFamily_apply_mk_zero (p : P × M) {q : E × F}
     (hq : q ∈ (extChartAt (I.prod I') p).target) (w : E) :
     ((prodFamily J K hK).inChart p q ((w, 0) : E × F)).2 = 0 := by
@@ -97,9 +103,10 @@ section Prod
 
 variable (L : SmoothAlmostComplexStructure I' M)
 
-/-- **The product structure in a product chart.** Read in the product chart of `P × M` at `p`, the
-product `J × L` acts on a vector `(v, w)` by `J` read in the chart of `P` at `p.1` on `v` and by
-`L` read in the chart of `M` at `p.2` on `w`. -/
+/-- *The product structure in a product chart.* Read in the product chart of $`P \times M` at
+{lean}`p`, the product $`J \times L` acts on a vector $`(v, w)` by {lean}`J` read in the chart of
+{lean}`P` at {lean}`p.1` on {lean}`v` and by {lean}`L` read in the chart of {lean}`M` at {lean}`p.2`
+on $`w`. -/
 theorem inChart_prod_apply (p : P × M) {q : E × F} (hq : q ∈ (extChartAt (I.prod I') p).target)
     (v : E × F) :
     (prod J L).inChart p q v = (J.inChart p.1 q.1 v.1, L.inChart p.2 q.2 v.2) := by
@@ -120,8 +127,8 @@ theorem inChart_prod_apply (p : P × M) {q : E × F} (hq : q ∈ (extChartAt (I.
   -- What remains are projections of explicit pairs.
   rfl
 
-/-- On the target of the product chart of `P × M` at `p`, the product `J × L` read in that chart
-is the block field of `J` and `L` read in the charts of the factors. -/
+/-- On the target of the product chart of $`P \times M` at {lean}`p`, the product $`J \times L` read
+in that chart is the block field of {lean}`J` and {lean}`L` read in the charts of the factors. -/
 theorem eqOn_inChart_prod (p : P × M) :
     EqOn ((prod J L).inChart p) (fun q ↦ (J.inChart p.1 q.1).prodMap (L.inChart p.2 q.2))
       (extChartAt (I.prod I') p).target := fun _ hq ↦

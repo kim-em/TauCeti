@@ -11,64 +11,80 @@ public import TauCeti.Topology.VectorBundle.Complex.Orientation
 public import TauCeti.Topology.VectorBundle.Complex.Subbundle
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Metric
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex negative and positive normal bundles of Morse–Bott functions
 
-Let `i : S → M` be a nondegenerate critical submanifold of a smooth function `f`, and let `K` be
-a smooth almost complex structure on `M` that preserves the Hessian of `f` along `S`:
-`Hess f (K u, K v) = Hess f (u, v)` at every point of `S`. This is the situation of the components
-of a moment map, whose Hessians are `σ(A ·, ·)` for an infinitesimal symplectic isometry `A`
-commuting with an invariant compatible `K`.
+Let $`i : S \to M` be a nondegenerate critical submanifold of a smooth function $`f`, and let $`K`
+be a smooth almost complex structure on $`M` that preserves the Hessian of $`f` along $`S`:
+$`\operatorname{Hess} f(K u, K v) = \operatorname{Hess} f(u, v)` at every point of $`S`. This is the
+situation of the components of a moment map, whose Hessians are $`\sigma(A \cdot, \cdot)` for an
+infinitesimal symplectic isometry $`A` commuting with an invariant compatible $`K`.
 
-The kernel of the Hessian, which is the tangent space of `S`, is then `K`-invariant
-(`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.mapsTo_tangentRange`), so `K`
-descends to a complex structure `K_N` on the normal bundle
-(`TauCeti.SmoothEmbedding.normalComplexStructure`), which preserves the normal Hessian
-(`normalHessian_normalComplexStructureAt_normalComplexStructureAt`). For a fibre metric `g` on the
-normal bundle for which `K_N` is an isometry, `K_N` therefore preserves every eigenspace of the
-normal Hessian relative to `g`, in particular the negative and positive normal spaces `ν⁻` and
-`ν⁺` (`normalComplexStructureAt_mem_negativeNormalSpace` and
-`normalComplexStructureAt_mem_positiveNormalSpace`). So the negative and positive normal bundles
-are complex vector bundles (`negativeNormalComplexStructure` and
-`positiveNormalComplexStructure`), and their complex orientations
-(`TauCeti.Bundle.ContinuousComplexStructure.orientation`) orient them. Such fibre metrics exist:
-the metric induced on the normal bundle by a smooth metric on `M` for which `K` is an isometry
-(`exists_nonempty_negativeNormalBundleOrientation` and
-`exists_nonempty_positiveNormalBundleOrientation`). Unqualified names are in the namespace
-`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`.
+The kernel of the Hessian, which is the tangent space of $`S`, is then $`K`-invariant
+({forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.mapsTo_tangentRange`), so $`K`
+descends to a complex structure $`K_N` on the normal bundle
+({name}`TauCeti.SmoothEmbedding.normalComplexStructure`), which preserves the normal Hessian
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_normalComplexStructureAt_normalComplexStructureAt)}`normalHessian_normalComplexStructureAt_normalComplexStructureAt`).
+For a fibre metric $`g` on the normal bundle for which $`K_N` is an isometry, $`K_N` therefore
+preserves every eigenspace of the normal Hessian relative to $`g`, in particular the negative and
+positive normal spaces $`\nu^-` and $`\nu^+`
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalComplexStructureAt_mem_negativeNormalSpace)}`normalComplexStructureAt_mem_negativeNormalSpace`
+and
+{forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalComplexStructureAt_mem_positiveNormalSpace)}`normalComplexStructureAt_mem_positiveNormalSpace`).
+So the negative and positive normal bundles are complex vector bundles
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalComplexStructure)}`negativeNormalComplexStructure`
+and
+{forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalComplexStructure)}`positiveNormalComplexStructure`),
+and their complex orientations ({name}`TauCeti.Bundle.ContinuousComplexStructure.orientation`)
+orient them. Such fibre metrics exist: the metric induced on the normal bundle by a smooth metric on
+$`M` for which $`K` is an isometry
+({forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_nonempty_negativeNormalBundleOrientation)}`exists_nonempty_negativeNormalBundleOrientation`
+and
+{forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_nonempty_positiveNormalBundleOrientation)}`exists_nonempty_positiveNormalBundleOrientation`).
+Unqualified names are in the namespace
+{name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`.
 
 Oriented negative normal bundles have Thom classes with coefficients in every field, so the
-Morse–Bott inequalities of a function with such critical submanifolds hold over every field, such
-as `ℚ` (`TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_orientation`), without assuming the
-critical submanifolds simply connected.
+Morse–Bott inequalities of a function with such critical submanifolds hold over every field, such as
+$`\mathbb{Q}`
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.Inequalities")}`TauCeti.IsMorseBottFamily.bettiNumber_le_sum_of_orientation`),
+without assuming the critical submanifolds simply connected.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalComplexStructure` and
-  `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalComplexStructure`: the
-  complex structures of the negative and positive normal bundles.
+* {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.negativeNormalComplexStructure`
+  and
+  {forward}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.positiveNormalComplexStructure`:
+  the complex structures of the negative and positive normal bundles.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`.
+All in the namespace {name}`TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold`.
 
-* `mapsTo_tangentRange`: the tangent spaces of `S` are `K`-invariant.
-* `normalHessian_normalComplexStructureAt_normalComplexStructureAt`: `K_N` preserves the normal
-  Hessian.
-* `normalComplexStructureAt_mem_negativeNormalSpace` and
-  `normalComplexStructureAt_mem_positiveNormalSpace`: `K_N` preserves the negative and positive
-  normal spaces relative to a fibre metric for which it is an isometry.
-* `exists_nonempty_negativeNormalBundleOrientation` and
-  `exists_nonempty_positiveNormalBundleOrientation`: the negative and positive normal bundles
-  relative to some smooth fibre metric are oriented.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.mapsTo_tangentRange)}`mapsTo_tangentRange`:
+  the tangent spaces of $`S` are $`K`-invariant.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalHessian_normalComplexStructureAt_normalComplexStructureAt)}`normalHessian_normalComplexStructureAt_normalComplexStructureAt`:
+  $`K_N` preserves the normal Hessian.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalComplexStructureAt_mem_negativeNormalSpace)}`normalComplexStructureAt_mem_negativeNormalSpace`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.normalComplexStructureAt_mem_positiveNormalSpace)}`normalComplexStructureAt_mem_positiveNormalSpace`:
+  $`K_N` preserves the negative and positive normal spaces relative to a fibre metric for which it
+  is an isometry.
+* {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_nonempty_negativeNormalBundleOrientation)}`exists_nonempty_negativeNormalBundleOrientation`
+  and
+  {forward (full := TauCeti.SmoothEmbedding.IsNondegenerateCriticalSubmanifold.exists_nonempty_positiveNormalBundleOrientation)}`exists_nonempty_positiveNormalBundleOrientation`:
+  the negative and positive normal bundles relative to some smooth fibre metric are oriented.
 
 ## References
 
-* F. C. Kirwan, *Cohomology of quotients in symplectic and algebraic geometry*, Mathematical Notes
+* F. C. Kirwan, _Cohomology of quotients in symplectic and algebraic geometry_, Mathematical Notes
   31, Princeton University Press, 1984, Section 4 (the negative normal bundles of the critical sets
   of moment map components are complex).
-* M. F. Atiyah and R. Bott, *The Yang–Mills equations over Riemann surfaces*, Philosophical
+* M. F. Atiyah and R. Bott, _The Yang–Mills equations over Riemann surfaces_, Philosophical
   Transactions of the Royal Society of London A 308 (1983), 523–615, Section 1 (orientability of
   the negative normal bundles and perfection over every field).
 -/
@@ -99,10 +115,10 @@ variable {n : ℕ∞ω} {i : SmoothEmbedding J I n S M} {hn : n ≠ 0}
 
 include h hK
 
-/-- **The tangent spaces of a critical submanifold are invariant under a complex structure
-preserving the Hessian.** Along a nondegenerate critical submanifold `i` of `f`, the tangent space
-is the kernel of the Hessian, so an almost complex structure `K` with
-`Hess f (K u, K v) = Hess f (u, v)` maps it into itself. -/
+/-- *The tangent spaces of a critical submanifold are invariant under a complex structure preserving
+the Hessian.* Along a nondegenerate critical submanifold {lean}`i` of {lean}`f`, the tangent space
+is the kernel of the Hessian, so an almost complex structure {lean}`K` with
+$`\operatorname{Hess} f(K u, K v) = \operatorname{Hess} f(u, v)` maps it into itself. -/
 theorem mapsTo_tangentRange (s : S) :
     MapsTo (K (i s)) (i.isImmersion.tangentRange s hn) (i.isImmersion.tangentRange s hn) := by
   intro v hv
@@ -112,9 +128,9 @@ theorem mapsTo_tangentRange (s : S) :
   -- `Hess (K v) w = Hess (K v) (K (K (-w))) = Hess v (K (-w)) = 0`.
   simpa [hv] using hK s v (K (i s) (-w))
 
-/-- **The normal complex structure preserves the normal Hessian.** If an almost complex structure
-`K` preserves the Hessian of `f` along a nondegenerate critical submanifold, then the complex
-structure `K_N` it induces on the normal spaces preserves the normal Hessian. -/
+/-- *The normal complex structure preserves the normal Hessian.* If an almost complex structure
+{lean}`K` preserves the Hessian of {lean}`f` along a nondegenerate critical submanifold, then the
+complex structure $`K_N` it induces on the normal spaces preserves the normal Hessian. -/
 theorem normalHessian_normalComplexStructureAt_normalComplexStructureAt (s : S)
     (ν ν' : i.isImmersion.NormalSpace s hn) :
     h.normalHessian hn s (i.normalComplexStructureAt hn K s (h.mapsTo_tangentRange hK s) ν)
@@ -126,10 +142,10 @@ theorem normalHessian_normalComplexStructureAt_normalComplexStructureAt (s : S)
     IsCriticalSubmanifold.normalHessian_normalClass,
     IsCriticalSubmanifold.normalHessian_normalClass, hK]
 
-/-- **The normal complex structure preserves the negative normal spaces.** If an almost complex
-structure `K` preserves the Hessian of `f` along a nondegenerate critical submanifold, and the
-complex structure `K_N` it induces on the normal spaces is an isometry of a fibre metric `g`, then
-`K_N` maps the negative normal space relative to `g` into itself. -/
+/-- *The normal complex structure preserves the negative normal spaces.* If an almost complex
+structure {lean}`K` preserves the Hessian of {lean}`f` along a nondegenerate critical submanifold,
+and the complex structure $`K_N` it induces on the normal spaces is an isometry of a fibre metric
+{lean}`g`, then $`K_N` maps the negative normal space relative to {lean}`g` into itself. -/
 theorem normalComplexStructureAt_mem_negativeNormalSpace
     (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn) {s : S}
     (hg : ∀ ν ν' : i.isImmersion.NormalSpace s hn,
@@ -144,10 +160,10 @@ theorem normalComplexStructureAt_mem_negativeNormalSpace
     (fun ν ↦ ⟨-i.normalComplexStructureAt hn K s (h.mapsTo_tangentRange hK s) ν, by simp⟩)
     hg (h.normalHessian_normalComplexStructureAt_normalComplexStructureAt hK s) hν
 
-/-- **The normal complex structure preserves the positive normal spaces.** If an almost complex
-structure `K` preserves the Hessian of `f` along a nondegenerate critical submanifold, and the
-complex structure `K_N` it induces on the normal spaces is an isometry of a fibre metric `g`, then
-`K_N` maps the positive normal space relative to `g` into itself. -/
+/-- *The normal complex structure preserves the positive normal spaces.* If an almost complex
+structure {lean}`K` preserves the Hessian of {lean}`f` along a nondegenerate critical submanifold,
+and the complex structure $`K_N` it induces on the normal spaces is an isometry of a fibre metric
+{lean}`g`, then $`K_N` maps the positive normal space relative to {lean}`g` into itself. -/
 theorem normalComplexStructureAt_mem_positiveNormalSpace
     (g : RiemannianMetric fun s ↦ i.isImmersion.NormalSpace s hn) {s : S}
     (hg : ∀ ν ν' : i.isImmersion.NormalSpace s hn,
@@ -175,11 +191,12 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold J ∞ 
     criticalHessian I f (i s) (K (i s) u) (K (i s) v) = criticalHessian I f (i s) u v)
   {r : ℕ} (hr : ∀ s, manifoldMorseIndex I f (i s) = r)
 
-/-- **The complex structure of the negative normal bundle.** Let `K` be an almost complex
-structure preserving the Hessian of `f` along a nondegenerate critical submanifold of constant
-index `r`, and let `g` be a smooth fibre metric on the normal bundle for which the induced normal
-complex structure `K_N` is an isometry. Then `K_N` restricts to a continuous complex structure on
-the negative normal bundle `ν⁻` relative to `g`, a real vector bundle of rank `r`. -/
+/-- *The complex structure of the negative normal bundle.* Let {lean}`K` be an almost complex
+structure preserving the Hessian of {lean}`f` along a nondegenerate critical submanifold of constant
+index {lean}`r`, and let {lean}`g` be a smooth fibre metric on the normal bundle for which the
+induced normal complex structure $`K_N` is an isometry. Then $`K_N` restricts to a continuous
+complex structure on the negative normal bundle $`\nu^-` relative to {lean}`g`, a real vector bundle
+of rank {lean}`r`. -/
 def negativeNormalComplexStructure
     (g : letI := i.normalSpaceFiberBundle hn hdim
       letI := i.normalSpaceVectorBundle hn hdim
@@ -204,7 +221,7 @@ def negativeNormalComplexStructure
       rw [normalComplexStructure_apply]
       exact h.normalComplexStructureAt_mem_negativeNormalSpace hK g.toRiemannianMetric (hg s) hν
 
-/-- The complex structure of the negative normal bundle is the normal complex structure `K_N` on
+/-- The complex structure of the negative normal bundle is the normal complex structure $`K_N` on
 the underlying normal vectors. -/
 @[simp]
 theorem negativeNormalComplexStructure_coe_apply
@@ -234,12 +251,12 @@ theorem negativeNormalComplexStructure_coe_apply
 
 /-! ### The complex positive normal bundle -/
 
-/-- **The complex structure of the positive normal bundle.** Let `K` be an almost complex
-structure preserving the Hessian of `f` along a nondegenerate critical submanifold along which
-`-f` has constant index `r'`, and let `g` be a smooth fibre metric on the normal bundle for which
-the induced normal complex structure `K_N` is an isometry. Then `K_N` restricts to a continuous
-complex structure on the positive normal bundle `ν⁺` relative to `g`, a real vector bundle of
-rank `r'`. -/
+/-- *The complex structure of the positive normal bundle.* Let {lean}`K` be an almost complex
+structure preserving the Hessian of {lean}`f` along a nondegenerate critical submanifold along which
+$`-f` has constant index {lean}`r'`, and let {lean}`g` be a smooth fibre metric on the normal bundle
+for which the induced normal complex structure $`K_N` is an isometry. Then $`K_N` restricts to a
+continuous complex structure on the positive normal bundle $`\nu^+` relative to {lean}`g`, a real
+vector bundle of rank {lean}`r'`. -/
 def positiveNormalComplexStructure {r' : ℕ} (hr' : ∀ s, manifoldMorseIndex I (-f) (i s) = r')
     (g : letI := i.normalSpaceFiberBundle hn hdim
       letI := i.normalSpaceVectorBundle hn hdim
@@ -264,7 +281,7 @@ def positiveNormalComplexStructure {r' : ℕ} (hr' : ∀ s, manifoldMorseIndex I
       rw [normalComplexStructure_apply]
       exact h.normalComplexStructureAt_mem_positiveNormalSpace hK g.toRiemannianMetric (hg s) hν
 
-/-- The complex structure of the positive normal bundle is the normal complex structure `K_N` on
+/-- The complex structure of the positive normal bundle is the normal complex structure $`K_N` on
 the underlying normal vectors. -/
 @[simp]
 theorem positiveNormalComplexStructure_coe_apply {r' : ℕ}
@@ -296,8 +313,8 @@ theorem positiveNormalComplexStructure_coe_apply {r' : ℕ}
 /-! ### Complex orientations -/
 
 include hK in
-/-- A smooth metric on `M` for which `K` is an isometry induces a smooth fibre metric on the
-normal bundle for which the normal complex structure `K_N` is an isometry. -/
+/-- A smooth metric on {lean}`M` for which {lean}`K` is an isometry induces a smooth fibre metric on
+the normal bundle for which the normal complex structure $`K_N` is an isometry. -/
 private theorem exists_contMDiffRiemannianMetric_inner_normalComplexStructureAt [T2Space M]
     [SigmaCompactSpace M] :
     letI := i.normalSpaceFiberBundle hn hdim
@@ -321,11 +338,11 @@ private theorem exists_contMDiffRiemannianMetric_inner_normalComplexStructureAt 
     at this
 
 include hK in
-/-- **The negative normal bundle of a critical submanifold with a Hessian-preserving complex
-structure is oriented.** Let `M` be Hausdorff and σ-compact, and let `K` be an almost complex
-structure preserving the Hessian of `f` along a nondegenerate critical submanifold of constant
-index `r`. Then there is a smooth fibre metric `g` on the normal bundle relative to which the
-negative normal bundle `ν⁻` is oriented. -/
+/-- *The negative normal bundle of a critical submanifold with a Hessian-preserving complex
+structure is oriented.* Let {lean}`M` be Hausdorff and σ-compact, and let {lean}`K` be an almost
+complex structure preserving the Hessian of {lean}`f` along a nondegenerate critical submanifold of
+constant index {lean}`r`. Then there is a smooth fibre metric $`g` on the normal bundle relative to
+which the negative normal bundle $`\nu^-` is oriented. -/
 theorem exists_nonempty_negativeNormalBundleOrientation [T2Space M] [SigmaCompactSpace M] :
     letI := i.normalSpaceFiberBundle hn hdim
     letI := i.normalSpaceVectorBundle hn hdim
@@ -343,11 +360,11 @@ theorem exists_nonempty_negativeNormalBundleOrientation [T2Space M] [SigmaCompac
     (finrank_fin_fun ℝ)⟩⟩
 
 include hK in
-/-- **The positive normal bundle of a critical submanifold with a Hessian-preserving complex
-structure is oriented.** Let `M` be Hausdorff and σ-compact, and let `K` be an almost complex
-structure preserving the Hessian of `f` along a nondegenerate critical submanifold along which
-`-f` has constant index `r'`. Then there is a smooth fibre metric `g` on the normal bundle relative
-to which the positive normal bundle `ν⁺` is oriented. -/
+/-- *The positive normal bundle of a critical submanifold with a Hessian-preserving complex
+structure is oriented.* Let {lean}`M` be Hausdorff and σ-compact, and let {lean}`K` be an almost
+complex structure preserving the Hessian of {lean}`f` along a nondegenerate critical submanifold
+along which $`-f` has constant index {lean}`r'`. Then there is a smooth fibre metric $`g` on the
+normal bundle relative to which the positive normal bundle $`\nu^+` is oriented. -/
 theorem exists_nonempty_positiveNormalBundleOrientation [T2Space M] [SigmaCompactSpace M]
     {r' : ℕ} (hr' : ∀ s, manifoldMorseIndex I (-f) (i s) = r') :
     letI := i.normalSpaceFiberBundle hn hdim

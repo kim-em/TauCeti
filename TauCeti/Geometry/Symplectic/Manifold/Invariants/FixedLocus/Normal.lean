@@ -8,68 +8,73 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.FixedPoints
 public import TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Normal
 public import TauCeti.Geometry.Symplectic.Manifold.Invariants.FixedLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropy representation on the symplectic normal bundle of a fixed submanifold
 
-Let a group `K` act on a manifold `N` by differentiable maps, and let `f : M → N` be a smooth
-embedding of a submanifold of fixed points: `k • f x = f x` for every `k` and `x`. The isotropy
-representation `TauCeti.SmoothEmbedding.fixedNormalRepresentation` of `K` on the normal spaces of
-`f`, constructed in
-`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.FixedPoints`, acts on the
-class of a tangent vector `w` at `f x` as the class of `d(k •)_(f x) w`.
+Let a group $`K` act on a manifold $`N` by differentiable maps, and let $`f : M \to N` be a smooth
+embedding of a submanifold of fixed points: $`k \cdot f x = f x` for every $`k` and $`x`. The
+isotropy representation {name}`TauCeti.SmoothEmbedding.fixedNormalRepresentation` of $`K` on the
+normal spaces of $`f`, constructed in
+{module}`TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.FixedPoints`, acts on
+the class of a tangent vector $`w` at $`f(x)` as the class of $`d(k \cdot)_{f x} w`.
 
-Now let `σ` be a nondegenerate two-form on `N` preserved by the action, and let the submanifold be
-symplectic. Its normal bundle is the symplectic normal bundle: each normal class has a unique
-representative in the symplectic complement `(df_x (T_x M))^σ`
-(`TauCeti.SmoothEmbedding.symplecticNormalRepresentative`), and `σ` induces the normal symplectic
-form `TauCeti.SmoothEmbedding.symplecticNormalForm` on the normal spaces. The isotropy
-representation is compatible with this structure:
+Now let $`\sigma` be a nondegenerate two-form on $`N` preserved by the action, and let the
+submanifold be symplectic. Its normal bundle is the symplectic normal bundle: each normal class has
+a unique representative in the symplectic complement $`(df_x (T_x M))^{\sigma}`
+({name}`TauCeti.SmoothEmbedding.symplecticNormalRepresentative`), and $`\sigma` induces the normal
+symplectic form {name}`TauCeti.SmoothEmbedding.symplecticNormalForm` on the normal spaces. The
+isotropy representation is compatible with this structure:
 
-* taking symplectic representatives is equivariant: the representative of `k • ν` is
-  `d(k •)_(f x)` applied to the representative of `ν`
-  (`TauCeti.SmoothEmbedding.symplecticNormalRepresentative_fixedNormalRepresentation`), so the
-  normal representation is the restriction of the tangent representation to the symplectic
+* taking symplectic representatives is equivariant: the representative of $`k \cdot \nu` is
+  $`d(k \cdot)_{f x}` applied to the representative of $`\nu`
+  ({forward}`TauCeti.SmoothEmbedding.symplecticNormalRepresentative_fixedNormalRepresentation`), so
+  the normal representation is the restriction of the tangent representation to the symplectic
   complement of the tangent space of the submanifold;
-* `K` acts by linear symplectic maps of the normal symplectic form
-  (`TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`);
-* if every tangent vector at `f x` fixed by `K` is tangent to the submanifold, the normal
+* $`K` acts by linear symplectic maps of the normal symplectic form
+  ({forward}`TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`);
+* if every tangent vector at $`f(x)` fixed by $`K` is tangent to the submanifold, the normal
   representation has no nonzero fixed vector
-  (`TauCeti.SmoothEmbedding.invariants_fixedNormalRepresentation_eq_bot`).
+  ({forward}`TauCeti.SmoothEmbedding.invariants_fixedNormalRepresentation_eq_bot`).
 
-The last hypothesis holds on the parts `M^K_d` of the fixed set of a group of symplectic
+The last hypothesis holds on the parts $`M^K_d` of the fixed set of a group of symplectic
 isometries, whose tangent spaces are exactly the fixed tangent subspaces
-(`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_fixedPointsOfFinrank`).
-So on each normal fibre of a fixed component `M^K_d`, `K` acts by linear symplectic maps of the
-normal symplectic form (`TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`)
-without nonzero fixed vectors
-(`IsNondegenerate.invariants_fixedNormalRepresentation_fixedPointsOfFinrank_eq_bot`).
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_fixedPointsOfFinrank)}`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_fixedPointsOfFinrank`).
+So on each normal fibre of a fixed component $`M^K_d`, $`K` acts by linear symplectic maps of the
+normal symplectic form
+({forward}`TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`) without nonzero
+fixed vectors
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.invariants_fixedNormalRepresentation_fixedPointsOfFinrank_eq_bot)}`IsNondegenerate.invariants_fixedNormalRepresentation_fixedPointsOfFinrank_eq_bot`).
 For a torus action this is the input to the decomposition of the normal spaces of the fixed
 components into nonzero weights. The normal symplectic form depends smoothly on the base point
-(`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalFlat`). The hypothesis that the submanifold
-is symplectic cannot be dropped: the symplectic shear `(q, p) ↦ (q + p, p)` of `ℝ²` fixes the
-Lagrangian line `p = 0`, whose tangent vectors are exactly the fixed tangent vectors, and the
-normal class `[e₂]` is fixed although `e₂` is not.
+({name (scope := "TauCeti.Geometry.Symplectic.Lagrangian.Embedding.Symplectic.Normal.Bundle")}`TauCeti.SmoothEmbedding.contMDiff_symplecticNormalFlat`).
+The hypothesis that the submanifold is symplectic cannot be dropped: the symplectic shear
+$`(q, p) \mapsto (q + p, p)` of $`\mathbb{R}^2` fixes the Lagrangian line $`p = 0`, whose tangent
+vectors are exactly the fixed tangent vectors, and the normal class $`[e_2]` is fixed although
+$`e_2` is not.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.symplecticNormalRepresentative_fixedNormalRepresentation`: symplectic
-  representatives are equivariant.
-* `TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`: the normal
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalRepresentative_fixedNormalRepresentation`:
+  symplectic representatives are equivariant.
+* {forward}`TauCeti.SmoothEmbedding.symplecticNormalForm_fixedNormalRepresentation`: the normal
   representation preserves the normal symplectic form.
-* `TauCeti.SmoothEmbedding.invariants_fixedNormalRepresentation_eq_bot`: it has no nonzero fixed
-  vector when the submanifold contains every fixed tangent direction.
-* `IsNondegenerate.invariants_fixedNormalRepresentation_fixedPointsOfFinrank_eq_bot` (in
-  `TauCeti.SmoothTwoForm`): this applies to the parts `M^K_d` of the fixed set of a group of
-  symplectic isometries.
+* {forward}`TauCeti.SmoothEmbedding.invariants_fixedNormalRepresentation_eq_bot`: it has no nonzero
+  fixed vector when the submanifold contains every fixed tangent direction.
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.invariants_fixedNormalRepresentation_fixedPointsOfFinrank_eq_bot)}`IsNondegenerate.invariants_fixedNormalRepresentation_fixedPointsOfFinrank_eq_bot`
+  (in {name}`TauCeti.SmoothTwoForm`): this applies to the parts $`M^K_d` of the fixed set of a group
+  of symplectic isometries.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Homework 21, exercise 2 (fixed points of a group of symplectic isometries).
-* M. F. Atiyah, *Convexity and commuting Hamiltonians*, Bull. London Math. Soc. 14 (1982), 1–15
+* M. F. Atiyah, _Convexity and commuting Hamiltonians_, Bull. London Math. Soc. 14 (1982), 1–15
   (the normal bundles of the fixed components and their weights).
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513.
 -/
 
@@ -99,9 +104,9 @@ variable [FiniteDimensional ℝ V] [IsManifold J ∞ N] [ContMDiffConstSMul J �
   (hσK : ∀ k : K, SmoothForm.mpullback (fun y : N ↦ k • y) (contMDiff_const_smul k) σ = σ)
 
 include hσK in
-/-- **Symplectic representatives are equivariant.** For an action preserving `σ` and a symplectic
-submanifold of fixed points, the symplectic representative of `k • ν` is the image under
-`d(k •)_(f x)` of the symplectic representative of `ν`. -/
+/-- *Symplectic representatives are equivariant.* For an action preserving {lean}`σ` and a
+symplectic submanifold of fixed points, the symplectic representative of $`k \cdot \nu` is the image
+under $`d(k \cdot)_{f x}` of the symplectic representative of {lean}`ν`. -/
 theorem symplecticNormalRepresentative_fixedNormalRepresentation
     (h : hσ.HasSymplecticTangentImages I f)
     (x : M) (hn : n ≠ 0) (hd : ∀ k : K, MDifferentiableAt J J (fun y : N ↦ k • y) (f x))
@@ -120,9 +125,9 @@ theorem symplecticNormalRepresentative_fixedNormalRepresentation
   · rw [← fixedNormalRepresentation_normalClass, normalClass_symplecticNormalRepresentative]
 
 include hσK in
-/-- **The normal representation is symplectic.** For an action preserving `σ` and a symplectic
-submanifold of fixed points, each `k` acts on the normal space by a linear symplectic map of the
-normal symplectic form. -/
+/-- *The normal representation is symplectic.* For an action preserving {lean}`σ` and a symplectic
+submanifold of fixed points, each {lean}`k` acts on the normal space by a linear symplectic map of
+the normal symplectic form. -/
 theorem symplecticNormalForm_fixedNormalRepresentation
     (h : hσ.HasSymplecticTangentImages I f)
     (x : M) (hn : n ≠ 0) (hd : ∀ k : K, MDifferentiableAt J J (fun y : N ↦ k • y) (f x))
@@ -141,9 +146,9 @@ theorem symplecticNormalForm_fixedNormalRepresentation
   exact hsymp
 
 include hσK in
-/-- **The normal representation has no nonzero fixed vector.** For an action preserving `σ` and a
-symplectic submanifold of fixed points containing every fixed tangent direction at `f x`, the
-only normal vector at `x` fixed by every element of `K` is zero. -/
+/-- *The normal representation has no nonzero fixed vector.* For an action preserving {lean}`σ` and
+a symplectic submanifold of fixed points containing every fixed tangent direction at {lean}`f x`,
+the only normal vector at {lean}`x` fixed by every element of {lean}`K` is zero. -/
 theorem invariants_fixedNormalRepresentation_eq_bot
     (h : hσ.HasSymplecticTangentImages I f)
     (x : M) (hn : n ≠ 0) (hd : ∀ k : K, MDifferentiableAt J J (fun y : N ↦ k • y) (f x))
@@ -179,13 +184,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {K : Type*} [Group K] [MulAction K M] [ContMDiffConstSMul 𝓘(ℝ, E) ∞ K M]
   {σ : SmoothTwoForm 𝓘(ℝ, E) M}
 
-/-- **The normal representations along the fixed locus of a group of symplectomorphisms.** For
-a group acting by maps preserving a nondegenerate two-form `σ`, let the part `M^K_d` of the fixed
-set carry a manifold structure modelled on a subspace `L` of the model, for which the inclusion is
-a symplectic submanifold embedding whose tangent image contains the fixed tangent subspace at
-every point. This is the structure that
-`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_fixedPointsOfFinrank` provides for a
-group of symplectic isometries. Then the normal representation at every point of `M^K_d` has no
+/-- *The normal representations along the fixed locus of a group of symplectomorphisms.* For a group
+acting by maps preserving a nondegenerate two-form {lean}`σ`, let the part $`M^K_d` of the fixed set
+carry a manifold structure modelled on a subspace {lean}`L` of the model, for which the inclusion is
+a symplectic submanifold embedding whose tangent image contains the fixed tangent subspace at every
+point. This is the structure that
+{name}`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_fixedPointsOfFinrank` provides for a
+group of symplectic isometries. Then the normal representation at every point of $`M^K_d` has no
 nonzero fixed vector. -/
 theorem IsNondegenerate.invariants_fixedNormalRepresentation_fixedPointsOfFinrank_eq_bot
     (hσK : ∀ k : K, SmoothForm.mpullback (fun y : M ↦ k • y) (contMDiff_const_smul k) σ = σ)

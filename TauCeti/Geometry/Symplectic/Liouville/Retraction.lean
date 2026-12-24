@@ -8,49 +8,56 @@ module
 public import Mathlib.Topology.Homotopy.Basic
 public import TauCeti.Geometry.Symplectic.Liouville.CylindricalEnd
 import TauCeti.Geometry.Manifold.IntegralCurve.GlobalFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville retraction of a completion onto its Liouville domain
 
-Let `M` be a completion of the Liouville domain `W` (`TauCeti.IsLiouvilleCompletion`), with
-Liouville field `Z`, Liouville flow `ψ` and radial coordinate `r`
-(`TauCeti.liouvilleRadialCoordinate`). Every point `x` outside the interior of `W` lies on the
-trajectory of exactly one boundary point, reached at time `log r(x)`. Flowing back for that time is
-the **Liouville retraction** (`TauCeti.liouvilleRetraction`)
+Let $`M` be a completion of the Liouville domain $`W` ({name}`TauCeti.IsLiouvilleCompletion`), with
+Liouville field $`Z`, Liouville flow $`\psi` and radial coordinate $`r`
+({name}`TauCeti.liouvilleRadialCoordinate`). Every point $`x` outside the interior of $`W` lies on
+the trajectory of exactly one boundary point, reached at time $`\log r(x)`. Flowing back for that
+time is the *Liouville retraction* ({forward}`TauCeti.liouvilleRetraction`)
 
-`π(x) = ψ_{-log r(x)}(x)`,
+$`\pi(x) = \psi_{-\log r(x)}(x)`,
 
-which is the identity on `W` (`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_of_mem`) and sends
-the cylindrical end `M \ int W` to the boundary `∂W`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_mem_frontier`), constantly along each Liouville
-trajectory (`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_flowOf_of_notMem_interior`). In the
-coordinates `(t, y) ↦ ψ_t(y)` of the cylindrical end it is the projection to `y`. It is continuous
-on `M` (`TauCeti.IsLiouvilleCompletion.continuous_liouvilleRetraction`) and smooth outside `W`
-(`TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleRetraction`).
+which is the identity on $`W` ({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_of_mem`)
+and sends the cylindrical end $`M \setminus \operatorname{int} W` to the boundary $`\partial W`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_mem_frontier`), constantly along each
+Liouville trajectory
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_flowOf_of_notMem_interior`). In the
+coordinates $`(t, y) \mapsto \psi_t(y)` of the cylindrical end it is the projection to $`y`. It is
+continuous on $`M` ({forward}`TauCeti.IsLiouvilleCompletion.continuous_liouvilleRetraction`) and
+smooth outside $`W` ({forward}`TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleRetraction`).
 
-Flowing back for the times `s log r(x)`, `s ∈ [0, 1]`, deforms the identity of `M` into the
-Liouville retraction, relative to `W` (`TauCeti.IsLiouvilleCompletion.liouvilleRetractionHomotopy`):
-so `W` is a strong deformation retract of its completion. Along this homotopy the time coordinate
-`log r` decreases linearly to `0`
-(`TauCeti.IsLiouvilleCompletion.log_liouvilleRadialCoordinate_liouvilleRetractionHomotopy`) and the
-retraction does not change
-(`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_liouvilleRetractionHomotopy`), so the homotopy
-preserves every region of the completion described by an upper bound on `r` that depends only on
-the retraction, such as the domain bounded by a Liouville graph over `∂W`. On such an invariant
-region it restricts to a deformation retraction onto its intersection with `W`
-(`ContinuousMap.HomotopyRel.restrictInvariant`).
+Flowing back for the times $`s \log r(x)`, $`s \in [0, 1]`, deforms the identity of $`M` into the
+Liouville retraction, relative to $`W`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetractionHomotopy`): so $`W` is a strong
+deformation retract of its completion. Along this homotopy the time coordinate $`\log r` decreases
+linearly to $`0`
+({forward}`TauCeti.IsLiouvilleCompletion.log_liouvilleRadialCoordinate_liouvilleRetractionHomotopy`)
+and the retraction does not change
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_liouvilleRetractionHomotopy`), so the
+homotopy preserves every region of the completion described by an upper bound on $`r` that depends
+only on the retraction, such as the domain bounded by a Liouville graph over $`\partial W`. On such
+an invariant region it restricts to a deformation retraction onto its intersection with $`W`
+({name (scope := "TauCeti.Topology.Homotopy.DeformationRetract")}`ContinuousMap.HomotopyRel.restrictInvariant`).
 
 ## Main definitions
 
-* `TauCeti.liouvilleRetraction Z W`: the map `x ↦ ψ_{-log r(x)}(x)`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRetractionHomotopy`: the homotopy
-  `(s, x) ↦ ψ_{-s log r(x)}(x)` from the identity to the Liouville retraction, relative to `W`.
+* {name}`TauCeti.liouvilleRetraction` applied to $`Z` and $`W`: the map
+  $`x \mapsto \psi_{-\log r(x)}(x)`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetractionHomotopy`: the homotopy
+  $`(s, x) \mapsto \psi_{-s \log r(x)}(x)` from the identity to the Liouville retraction, relative
+  to $`W`.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (completions of Liouville domains).
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1.
 -/
 
@@ -66,11 +73,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Z : (x : M) → TangentSpace I x} {W : Set M}
 
 variable (Z W) in
-/-- The **Liouville retraction** of a completion of the Liouville domain `W` with Liouville field
-`Z`: the point `x` flowed back for the time `log r(x)`, where `r` is the radial coordinate. It is
-the identity on `W` (`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_of_mem`), and it sends a
-point of the cylindrical end to the boundary point of its Liouville trajectory
-(`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_mem_frontier`). -/
+/-- The *Liouville retraction* of a completion of the Liouville domain {lean}`W` with Liouville
+field {lean}`Z`: the point {lean}`x` flowed back for the time $`\log r(x)`, where $`r` is the radial
+coordinate. It is the identity on {lean}`W`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_of_mem`), and it sends a point of the
+cylindrical end to the boundary point of its Liouville trajectory
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRetraction_mem_frontier`). -/
 noncomputable def liouvilleRetraction (x : M) : M :=
   flowOf Z (-Real.log (liouvilleRadialCoordinate Z W x)) x
 
@@ -118,22 +126,22 @@ theorem liouvilleRetraction_eq_self_iff : liouvilleRetraction Z W x = x ↔ x �
   ⟨fun hx ↦ hx ▸ h.liouvilleRetraction_mem hZ x, h.liouvilleRetraction_of_mem hZ⟩
 
 omit [FiniteDimensional ℝ E] in
-/-- **A point is the Liouville flow of its retraction**: flowing the Liouville retraction of `x`
-forward for the time `log r(x)` gives back `x`. -/
+/-- *A point is the Liouville flow of its retraction*: flowing the Liouville retraction of {lean}`x`
+forward for the time $`\log r(x)` gives back {lean}`x`. -/
 theorem flowOf_log_liouvilleRadialCoordinate_liouvilleRetraction (x : M) :
     flowOf Z (Real.log (liouvilleRadialCoordinate Z W x)) (liouvilleRetraction Z W x) = x := by
   rw [liouvilleRetraction_apply, h.flowOf_flowOf hZ, add_neg_cancel, flowOf_zero Z]
 
-/-- The Liouville retraction of the point reached from a boundary point `y` at a time `t ≥ 0` is
-`y`. -/
+/-- The Liouville retraction of the point reached from a boundary point {lean}`y` at a time
+$`t \ge 0` is {lean}`y`. -/
 theorem liouvilleRetraction_flowOf (hy : y ∈ frontier W) (ht : 0 ≤ t) :
     liouvilleRetraction Z W (flowOf Z t y) = y := by
   rw [liouvilleRetraction_apply, h.liouvilleRadialCoordinate_flowOf hZ hy ht, Real.log_exp,
     h.flowOf_flowOf hZ, neg_add_cancel, flowOf_zero Z]
 
-/-- **The Liouville retraction is constant along the Liouville trajectories** of the cylindrical
-end: if `x` lies outside the interior of the Liouville domain and `0 ≤ log r(x) + t`, then `ψ_t(x)`
-has the same retraction as `x`. -/
+/-- *The Liouville retraction is constant along the Liouville trajectories* of the cylindrical end:
+if {lean}`x` lies outside the interior of the Liouville domain and $`0 \le \log r(x) + t`, then
+$`\psi_t(x)` has the same retraction as {lean}`x`. -/
 theorem liouvilleRetraction_flowOf_of_notMem_interior (hx : x ∉ interior W)
     (ht : 0 ≤ Real.log (liouvilleRadialCoordinate Z W x) + t) :
     liouvilleRetraction Z W (flowOf Z t x) = liouvilleRetraction Z W x := by
@@ -173,10 +181,10 @@ section Homotopy
 
 variable (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
 
-/-- **The Liouville deformation retraction.** On a completion of the Liouville domain `W`, flowing
-each point `x` back for the time `s log r(x)`, `s ∈ [0, 1]`, is a homotopy from the identity to the
-Liouville retraction, relative to `W`: the points of `W` have `log r = 0` and do not move. So `W` is
-a strong deformation retract of its completion. -/
+/-- *The Liouville deformation retraction.* On a completion of the Liouville domain {lean}`W`,
+flowing each point $`x` back for the time $`s \log r(x)`, $`s \in [0, 1]`, is a homotopy from the
+identity to the Liouville retraction, relative to {lean}`W`: the points of {lean}`W` have
+$`\log r = 0` and do not move. So {lean}`W` is a strong deformation retract of its completion. -/
 noncomputable def liouvilleRetractionHomotopy :
     ContinuousMap.HomotopyRel (ContinuousMap.id M)
       ⟨liouvilleRetraction Z W, h.continuous_liouvilleRetraction hZ⟩ W where
@@ -200,8 +208,8 @@ theorem liouvilleRetractionHomotopy_apply (p : unitInterval × M) :
 
 include h hZ
 
-/-- Along the Liouville deformation retraction, the time coordinate `log r` decreases linearly to
-`0`: at the time `s` of the homotopy it is `(1 - s) log r(x)`. -/
+/-- Along the Liouville deformation retraction, the time coordinate $`\log r` decreases linearly to
+$`0`: at the time $`s` of the homotopy it is $`(1 - s) \log r(x)`. -/
 theorem log_liouvilleRadialCoordinate_liouvilleRetractionHomotopy (p : unitInterval × M) :
     Real.log (liouvilleRadialCoordinate Z W (h.liouvilleRetractionHomotopy hZ p)) =
       (1 - p.1) * Real.log (liouvilleRadialCoordinate Z W p.2) := by

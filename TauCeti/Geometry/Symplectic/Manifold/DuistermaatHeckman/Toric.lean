@@ -20,65 +20,72 @@ import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Topology.Algebra.Group.Quotient.Basic
 import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.AbsolutelyContinuous
 import Mathlib.Analysis.Convex.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman measure of a symplectic toric manifold
 
-Let a torus `G`, a compact connected commutative Lie group with Lie algebra `𝔤`, act smoothly and
-effectively on a compact connected symplectic manifold `(M, σ)` without boundary, preserving `σ`,
-with moment map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and suppose that
-`dim M = 2n` with `n = dim G`. So `(M, σ, μ)` is a symplectic toric manifold, with moment polytope
-`Δ = conv μ(M)`. This file proves that its Duistermaat–Heckman measure, the pushforward
-`μ_* |σⁿ / n!|` of the Liouville measure (`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure`), is
+Let a torus $`G`, a compact connected commutative Lie group with Lie algebra $`\mathfrak{g}`, act
+smoothly and effectively on a compact connected symplectic manifold $`(M, \sigma)` without boundary,
+preserving $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and suppose that $`\dim M = 2n` with
+$`n = \dim G`. So $`(M, \sigma, \mu)` is a symplectic toric manifold, with moment polytope
+$`\Delta = \operatorname{conv} \mu(M)`. This file proves that its Duistermaat–Heckman measure, the
+pushforward $`\mu_* |\sigma^n / n!|` of the Liouville measure
+({name}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure`), is
 
-`μ_* |σⁿ / n!| = (2π)ⁿ vol|_Δ`
+$`\mu_* |\sigma^n / n!| = (2\pi)^n \operatorname{vol}|_\Delta`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_eq_smul_restrict`),
-where `vol` is the Lebesgue measure on `𝔤*` for which the weight lattice dual to the period lattice
-`Λ_ℤ = {ξ | exp (2π ξ) = 1}` has covolume one (`TauCeti.Toric.IsIntegralLattice.dualMeasure`). In
-particular the symplectic volume of `M` is `(2π)ⁿ vol(Δ)`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_univ_eq_mul_dualMeasure`). For the
-Delzant quotient of a Delzant polytope this is
-`TauCeti.Toric.IsDelzant.duistermaatHeckmanMeasure_delzantQuotientSymplecticForm`; here no
-classification of toric manifolds is used.
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_eq_smul_restrict`),
+where $`\operatorname{vol}` is the Lebesgue measure on $`\mathfrak{g}^*` for which the weight
+lattice dual to the period lattice $`\Lambda_\mathbb{Z} = \{\xi \mid \exp(2\pi \xi) = 1\}` has
+covolume one ({name}`TauCeti.Toric.IsIntegralLattice.dualMeasure`). In particular the symplectic
+volume of $`M` is $`(2\pi)^n \operatorname{vol}(\Delta)`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_univ_eq_mul_dualMeasure`).
+For the Delzant quotient of a Delzant polytope this is
+{name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.Volume")}`TauCeti.Toric.IsDelzant.duistermaatHeckmanMeasure_delzantQuotientSymplecticForm`;
+here no classification of toric manifolds is used.
 
-The proof is local over the interior of `Δ`. The action is free over the interior
-(`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_mem_interior_convexHull_range`), so there
-the moment map is a submersion with a smooth local section `s`, defined on an open set `U ⊆ 𝔤*`.
-Since the fibres of `μ` are orbits
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`), the preimage of
-`U` is the saturation of the section, and the section meets every orbit once. For a `ℤ`-basis `R`
-of the period lattice and the dual basis `D` of `𝔤*`, the angle map
-`(θ, a) ↦ exp (∑ᵢ θᵢ Rᵢ) • s (∑ⱼ aⱼ Dⱼ)` computes the Duistermaat–Heckman measure of a saturation
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`): with
-`dim M = 2 dim G` the section has no parameter directions, its fibre volume density is `1`, and
-over `U` the Duistermaat–Heckman measure is the image of Lebesgue measure on
-`(0, 2π)ⁿ × {a | ∑ⱼ aⱼ Dⱼ ∈ U}` under `(θ, a) ↦ ∑ⱼ aⱼ Dⱼ`, which is `(2π)ⁿ` times the Haar
-measure of `D`, the lattice-normalized measure. Countably many such `U` cover the interior of `Δ`.
-The frontier of the convex set `Δ` is Lebesgue-null, and the Duistermaat–Heckman measure is
-absolutely continuous
-(`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous`), so neither
-measure charges it.
+The proof is local over the interior of $`\Delta`. The action is free over the interior
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.stabilizer_eq_bot_of_mem_interior_convexHull_range`), so
+there the moment map is a submersion with a smooth local section $`s`, defined on an open set
+$`U \subseteq \mathfrak{g}^*`. Since the fibres of $`\mu` are orbits
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.apply_eq_apply_iff_exists_smul_eq`), the preimage
+of $`U` is the saturation of the section, and the section meets every orbit once. For a
+$`\mathbb{Z}`-basis $`R` of the period lattice and the dual basis $`D` of $`\mathfrak{g}^*`, the
+angle map $`(\theta, a) \mapsto \exp(\sum_i \theta_i R_i) \cdot s(\sum_j a_j D_j)` computes the
+Duistermaat–Heckman measure of a saturation
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`): with
+$`\dim M = 2 \dim G` the section has no parameter directions, its fibre volume density is $`1`, and
+over $`U` the Duistermaat–Heckman measure is the image of Lebesgue measure on
+$`(0, 2\pi)^n \times \{a \mid \sum_j a_j D_j \in U\}` under $`(\theta, a) \mapsto \sum_j a_j D_j`,
+which is $`(2\pi)^n` times the Haar measure of $`D`, the lattice-normalized measure. Countably many
+such $`U` cover the interior of $`\Delta`. The frontier of the convex set $`\Delta` is
+Lebesgue-null, and the Duistermaat–Heckman measure is absolutely continuous
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.duistermaatHeckmanMeasure_absolutelyContinuous`), so
+neither measure charges it.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_eq_smul_restrict`:
-  the Duistermaat–Heckman measure of a symplectic toric manifold is `(2π)ⁿ` times the
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_eq_smul_restrict`:
+  the Duistermaat–Heckman measure of a symplectic toric manifold is $`(2\pi)^n` times the
   lattice-normalized Lebesgue measure on its moment polytope.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_univ_eq_mul_dualMeasure`: its
-  symplectic volume is `(2π)ⁿ` times the lattice-normalized volume of the moment polytope.
-* `liouvilleMeasure_univ_eq_mul_dualMeasure_quotientKerToPermHom`, in the namespace
-  `TauCeti.SmoothTwoForm.HamiltonianTorusData`: the same volume formula for an action that need not
-  be effective, when `dim M` is twice the dimension of the moment image, with the moment polytope
-  and lattice of the effective quotient.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_univ_eq_mul_dualMeasure`:
+  its symplectic volume is $`(2\pi)^n` times the lattice-normalized volume of the moment polytope.
+* {forward (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_univ_eq_mul_dualMeasure_quotientKerToPermHom)}`liouvilleMeasure_univ_eq_mul_dualMeasure_quotientKerToPermHom`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`: the same volume formula for
+  an action that need not be effective, when $`\dim M` is twice the dimension of the moment image,
+  with the moment polytope and lattice of the effective quotient.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 29 and 30.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 2.
 -/
 
@@ -103,12 +110,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {n : ℕ} {R : Fin n → E}
 
-/-- **The Duistermaat–Heckman measure over a free chart.** Over an open set `U` of `𝔤*` with a
-smooth section `s` of the moment map landing in free orbits, the Duistermaat–Heckman measure is
-`(2π)ⁿ` times the Haar measure of the basis `B` dual to a basis `R` of the period lattice. This is
-the case of no parameters, `r = 0`, of the Duistermaat–Heckman measure of the saturation of a
-section (`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`), whose
-fibre volume density is then the constant `1`. -/
+/-- *The Duistermaat–Heckman measure over a free chart.* Over an open set {lean}`U` of
+$`\mathfrak{g}^*` with a smooth section {lean}`s` of the moment map landing in free orbits, the
+Duistermaat–Heckman measure is $`(2\pi)^n` times the Haar measure of the basis {lean}`B` dual to a
+basis {lean}`R` of the period lattice. This is the case of no parameters, $`r = 0`, of the
+Duistermaat–Heckman measure of the saturation of a section
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`), whose fibre
+volume density is then the constant $`1`. -/
 private theorem restrict_duistermaatHeckmanMeasure_eq {s : StrongDual ℝ E → M} [T2Space M]
     [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] [Fact (finrank ℝ E' = 2 * n)]
     [MeasurableSpace (StrongDual ℝ E)] [BorelSpace (StrongDual ℝ E)]
@@ -175,10 +183,11 @@ private theorem restrict_duistermaatHeckmanMeasure_eq {s : StrongDual ℝ E → 
 
 /-! ### The Duistermaat–Heckman measure of a symplectic toric manifold -/
 
-/-- **A free chart at every interior point of the moment polytope.** Every interior point `y₀` of
-the moment polytope of a symplectic toric manifold has an open neighbourhood inside the interior
-on which the Duistermaat–Heckman measure is `(2π)ⁿ` times the Haar measure of `B`: the action is
-free over the interior, so the moment map is a submersion there and has a local section. -/
+/-- *A free chart at every interior point of the moment polytope.* Every interior point {lean}`y₀`
+of the moment polytope of a symplectic toric manifold has an open neighbourhood inside the interior
+on which the Duistermaat–Heckman measure is $`(2\pi)^n` times the Haar measure of {lean}`B`: the
+action is free over the interior, so the moment map is a submersion there and has a local section.
+-/
 private theorem exists_isOpen_restrict_duistermaatHeckmanMeasure_eq [T2Space M] [CompactSpace M]
     [ConnectedSpace M] [CompactSpace G] [FaithfulSMul G M] [MeasurableSpace M] [BorelSpace M]
     [Fact (finrank ℝ E' = 2 * n)] [MeasurableSpace (StrongDual ℝ E)]
@@ -233,10 +242,10 @@ variable [T2Space M] [CompactSpace M] [ConnectedSpace M] [IsTopologicalGroup G] 
   [ConnectedSpace G] [FaithfulSMul G M] [MeasurableSpace M] [BorelSpace M]
   [Fact (finrank ℝ E' = 2 * n)] [MeasurableSpace (StrongDual ℝ E)] [BorelSpace (StrongDual ℝ E)]
 
-/-- **A lattice-normalized free chart at every interior point.** For a basis `b` of the period
-lattice, the vectors `Rᵢ = b i` of the Lie algebra and the dual basis `Dⱼ` of `𝔤*` satisfy the
-lattice hypotheses of the free charts, and the Haar measure of `D` is the lattice-normalized
-measure. -/
+/-- *A lattice-normalized free chart at every interior point.* For a basis $`b` of the period
+lattice, the vectors $`R_i = b i` of the Lie algebra and the dual basis $`D_j` of $`\mathfrak{g}^*`
+satisfy the lattice hypotheses of the free charts, and the Haar measure of $`D` is the
+lattice-normalized measure. -/
 private theorem exists_restrict_duistermaatHeckmanMeasure_interior (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) {y₀ : StrongDual ℝ E}
     (hy₀ : y₀ ∈ interior (convexHull ℝ
@@ -265,11 +274,12 @@ private theorem exists_restrict_duistermaatHeckmanMeasure_interior (h : σ.Hamil
   · obtain ⟨m, rfl⟩ := (mulInvariantExp_two_pi_smul_eq_one_iff I G v).1 hv
     exact ⟨b.repr m j, hL.dualBasis_apply_apply_eq_repr b j m⟩
 
-/-- **The Duistermaat–Heckman measure of a symplectic toric manifold.** Let a torus `G` act
-effectively on a compact connected symplectic manifold `(M, σ)` of dimension `2n = 2 dim G` with
-moment map `μ`. Then the pushforward `μ_* |σⁿ / n!|` of the Liouville measure is `(2π)ⁿ` times the
-Lebesgue measure on the moment polytope `Δ = conv μ(M)`, normalized so that the weight lattice dual
-to the period lattice `Λ_ℤ = {ξ | exp (2π ξ) = 1}` has covolume one. -/
+/-- *The Duistermaat–Heckman measure of a symplectic toric manifold.* Let a torus {lean}`G` act
+effectively on a compact connected symplectic manifold $`(M, \sigma)` of dimension $`2n = 2 \dim G`
+with moment map {lean}`μ`. Then the pushforward $`\mu_* |\sigma^n / n!|` of the Liouville measure is
+$`(2\pi)^n` times the Lebesgue measure on the moment polytope
+$`\Delta = \operatorname{conv} \mu(M)`, normalized so that the weight lattice dual to the period
+lattice $`\Lambda_\mathbb{Z} = \{\xi \mid \exp(2\pi \xi) = 1\}` has covolume one. -/
 theorem duistermaatHeckmanMeasure_eq_smul_restrict (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) :
     σ.duistermaatHeckmanMeasure n
@@ -322,7 +332,7 @@ theorem duistermaatHeckmanMeasure_eq_smul_restrict (h : σ.HamiltonianTorusData 
       isOpen_interior.measurableSet, hS, Measure.restrict_eq_zero.2 h1,
     Measure.restrict_eq_zero.2 h2]
 
-/-- **The symplectic volume of a symplectic toric manifold** is `(2π)ⁿ` times the
+/-- *The symplectic volume of a symplectic toric manifold* is $`(2\pi)^n` times the
 lattice-normalized volume of its moment polytope. -/
 theorem liouvilleMeasure_univ_eq_mul_dualMeasure (h : σ.HamiltonianTorusData μ)
     (hσ : σ.IsSymplectic) (hdim : finrank ℝ E' = 2 * finrank ℝ E) :
@@ -337,16 +347,17 @@ theorem liouvilleMeasure_univ_eq_mul_dualMeasure (h : σ.HamiltonianTorusData μ
 
 omit [T2Space G] [FaithfulSMul G M] [MeasurableSpace (StrongDual ℝ E)]
   [BorelSpace (StrongDual ℝ E)] in
-/-- **The symplectic volume of a Hamiltonian torus manifold of complexity zero.** Let a torus `G`
-act, not necessarily effectively, on a compact connected symplectic manifold `(M, σ)` with moment
-map `μ`, and suppose that `dim M = 2n`, where `n` is the dimension of the moment image `μ(M)`.
-Then `M` is a symplectic toric manifold for the effective quotient `G ⧸ K`, `K` the kernel of the
-action, whose dimension is `n`
-(`TauCeti.SmoothTwoForm.IsMomentMap.finrank_quotientModelSpace_ker_toPermHom`). So for every moment
-map `ν` of `G ⧸ K`, such as the descent of `μ`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.existsUnique_quotientKerToPermHom`), the symplectic
-volume of `M` is `(2π)ⁿ` times the volume of the moment polytope `conv ν(M)`, for the Lebesgue
-measure normalized by the period lattice of `G ⧸ K`. -/
+/-- *The symplectic volume of a Hamiltonian torus manifold of complexity zero.* Let a torus
+{lean}`G` act, not necessarily effectively, on a compact connected symplectic manifold
+$`(M, \sigma)` with moment map {lean}`μ`, and suppose that $`\dim M = 2n`, where {lean}`n` is the
+dimension of the moment image $`\mu(M)`. Then {lean}`M` is a symplectic toric manifold for the
+effective quotient $`G / K`, $`K` the kernel of the action, whose dimension is {lean}`n`
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.finrank_quotientModelSpace_ker_toPermHom`). So for every
+moment map {lean}`ν` of $`G / K`, such as the descent of {lean}`μ`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.existsUnique_quotientKerToPermHom`), the
+symplectic volume of {lean}`M` is $`(2\pi)^n` times the volume of the moment polytope
+$`\operatorname{conv} \nu(M)`, for the Lebesgue measure normalized by the period lattice of
+$`G / K`. -/
 theorem liouvilleMeasure_univ_eq_mul_dualMeasure_quotientKerToPermHom
     (h : σ.HamiltonianTorusData μ) (hσ : σ.IsSymplectic)
     (hn : finrank ℝ (vectorSpan ℝ (range μ)) = n)

@@ -9,18 +9,21 @@ public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.Analysis.Complex.Wirtinger.Basic
 public import TauCeti.Analysis.Normed.Operator.CayleyEquation
 public import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The source-side Beltrami equation
 
-For an almost complex structure `J` on the real manifold underlying a complex normed
-space, `TauCeti.isPseudoholomorphicAt_iff_conjWirtingerDeriv_eq_comp_cayleyCoord`
+For an almost complex structure $`J` on the real manifold underlying a complex normed
+space, {forward}`TauCeti.isPseudoholomorphicAt_iff_conjWirtingerDeriv_eq_comp_cayleyCoord`
 characterizes pseudoholomorphic maps into a standard complex vector space by the equation
-`dbar u = ∂u ∘ cayleyCoord i J`. It uses
-`ContinuousLinearMap.complexAntilinearPart_eq_comp_cayleyCoord_iff` and the
+$`\operatorname{dbar}(u) = \partial u \circ \operatorname{cayleyCoord}(i, J)`. It uses
+{name}`ContinuousLinearMap.complexAntilinearPart_eq_comp_cayleyCoord_iff` and the
 Wirtinger decomposition of the real derivative. The basis version tests the equation on
 complex coordinate directions.
-`Module.Basis.isPseudoholomorphicOn_iff_conjWirtingerDeriv_eq_comp_cayleyCoord` gives the
+{forward}`Module.Basis.isPseudoholomorphicOn_iff_conjWirtingerDeriv_eq_comp_cayleyCoord` gives the
 corresponding first-order system on an open set.
 
 The coordinate problem is the one in S. M. Webster, *A new proof of the
@@ -37,7 +40,7 @@ namespace TauCeti
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W] {u : V → W} {x : V}
 
-/-- At a point where `i + J` is invertible, a map into a complex normed space with
+/-- At a point where $`i + J` is invertible, a map into a complex normed space with
 its standard structure is pseudoholomorphic precisely when it is real differentiable
 and solves the source-side Beltrami equation. -/
 theorem isPseudoholomorphicAt_iff_conjWirtingerDeriv_eq_comp_cayleyCoord
@@ -70,7 +73,7 @@ theorem isPseudoholomorphicAt_iff_conjWirtingerDeriv_eq_comp_cayleyCoord
 
 /-- The source-side Beltrami equation can be tested on the directions of any complex basis.
 Both sides of the equation are conjugate-linear in the direction, since the Cayley
-coordinate of an almost complex structure anticommutes with multiplication by `i`. -/
+coordinate of an almost complex structure anticommutes with multiplication by $`i`. -/
 theorem _root_.Module.Basis.isPseudoholomorphicAt_iff_conjWirtingerDeriv_eq_comp_cayleyCoord
     {J : SmoothAlmostComplexStructure 𝓘(ℝ, V) V} {ι : Type*} (b : Basis ι ℂ V)
     (hJ : IsUnit ((SmoothAlmostComplexStructure.ofComplexManifold V V).toEndomorphism x +
@@ -95,7 +98,7 @@ theorem _root_.Module.Basis.isPseudoholomorphicAt_iff_conjWirtingerDeriv_eq_comp
   simpa only [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply, hC_apply] using
     DFunLike.congr_fun hmaps v
 
-/-- On an open set where the Cayley denominator `i + J` is invertible, a map into a
+/-- On an open set where the Cayley denominator $`i + J` is invertible, a map into a
 standard complex space is pseudoholomorphic exactly when it is real differentiable
 and solves the source-side Beltrami equation in each complex basis direction. -/
 theorem _root_.Module.Basis.isPseudoholomorphicOn_iff_conjWirtingerDeriv_eq_comp_cayleyCoord

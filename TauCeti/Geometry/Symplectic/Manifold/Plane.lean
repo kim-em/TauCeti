@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.Geometry.Symplectic.Standard.Compatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area form of the plane as a smooth two-form
 
-The standard symplectic form of `ℝ × ℝ` is the area form `dx ∧ dy`
-(`TauCeti.stdSymplecticForm_real_apply`). This file evaluates the corresponding constant smooth
-two-form `(stdSymplecticForm (V := ℝ)).constSmooth` on tangent vectors of the plane:
-`(v, w) ↦ v₁ w₂ - v₂ w₁` (`TauCeti.eval₂_constSmooth_stdSymplecticForm`).
+The standard symplectic form of $`\mathbb{R} \times \mathbb{R}` is the area form $`dx \land dy`
+({name}`TauCeti.stdSymplecticForm_real_apply`). This file evaluates the corresponding constant
+smooth two-form {forward_lean (ns := TauCeti)}`(stdSymplecticForm (V := ℝ)).constSmooth` on tangent
+vectors of the plane: $`(v, w) \mapsto v_1 w_2 - v_2 w_1`
+({forward}`TauCeti.eval₂_constSmooth_stdSymplecticForm`).
 -/
 
 public section
@@ -23,7 +27,8 @@ open scoped Manifold
 
 namespace TauCeti
 
-/-- The constant two-form `dx ∧ dy` on the plane evaluates as `(v, w) ↦ v₁ w₂ - v₂ w₁`. -/
+/-- The constant two-form $`dx \land dy` on the plane evaluates as
+$`(v, w) \mapsto v_1 w_2 - v_2 w_1`. -/
 theorem eval₂_constSmooth_stdSymplecticForm (x : ℝ × ℝ) (v w : TangentSpace 𝓘(ℝ, ℝ × ℝ) x) :
     (stdSymplecticForm (V := ℝ)).constSmooth.eval₂ x v w = v.1 * w.2 - v.2 * w.1 := by
   rw [SymplecticForm.fromTangentSpace_constSmooth_apply, stdSymplecticForm_real_apply,

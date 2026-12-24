@@ -13,6 +13,8 @@ public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis.CovariantDerivative
 import TauCeti.Geometry.Manifold.DifferentialForm.VectorField
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Metric
 
+set_option doc.verso true
+
 /-!
 # Parallel complex structures and Kähler metrics
 
@@ -67,7 +69,7 @@ private theorem mfderiv_kahlerTwoForm_pairing
     inner_add_left]
 
 /-- For a torsion-free metric connection, the exterior derivative of the fundamental form
-is the cyclic sum of the metric pairings with the covariant derivative of `J`. -/
+is the cyclic sum of the metric pairings with the covariant derivative of {lean}`J`. -/
 theorem mextDeriv_kahlerTwoForm_eq_cyclic
     (ht : cov.IsTorsionFree) (hm : cov.IsMetricCompatible (M := M) (V := TangentSpace I))
     (x : M) (u v w : TangentSpace I x) :

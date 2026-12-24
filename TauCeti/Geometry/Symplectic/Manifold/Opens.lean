@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 
+set_option doc.verso true
+
 /-!
 # Symplectic forms on open submanifolds
 
@@ -17,7 +19,7 @@ so linear symplectic calculations on an open submanifold agree with ambient calc
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.1.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.1.
 -/
 
 public section

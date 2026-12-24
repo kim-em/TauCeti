@@ -7,32 +7,35 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Nijenhuis tensor
 
-Let `h : M ≃ₘ N` be a smooth diffeomorphism, possibly between manifolds with different models,
-and `J` a smooth almost complex structure on `N`, with pullback
-`h^* J = (dh)⁻¹ ∘ J ∘ dh` (`TauCeti.SmoothAlmostComplexStructure.pullback`). The Nijenhuis tensor
-is built from Lie brackets, and pullback along a diffeomorphism commutes with Lie brackets
-(`VectorField.mpullback_mlieBracket`) and intertwines `h^* J` with `J`. Hence the Nijenhuis tensor
-is natural:
+Let $`h : M \simeq_{\mathrm{m}} N` be a smooth diffeomorphism, possibly between manifolds with
+different models, and $`J` a smooth almost complex structure on $`N`, with pullback
+$`h^* J = (dh)^{-1} \circ J \circ dh` ({name}`TauCeti.SmoothAlmostComplexStructure.pullback`). The
+Nijenhuis tensor is built from Lie brackets, and pullback along a diffeomorphism commutes with Lie
+brackets ({name}`VectorField.mpullback_mlieBracket`) and intertwines $`h^* J` with $`J`. Hence the
+Nijenhuis tensor is natural:
 
-`dh_x (N_{h^* J}(v, w)) = N_J(dh_x v, dh_x w)`
+$`dh_x(N_{h^* J}(v, w)) = N_J(dh_x(v), dh_x(w))`
 
-(`TauCeti.SmoothAlmostComplexStructure.mfderiv_nijenhuis_pullback`). In particular `h^* J` is
-integrable exactly when `J` is
-(`TauCeti.SmoothAlmostComplexStructure.nijenhuis_pullback_eq_zero_iff`), so that Kähler pairs pull
-back along diffeomorphisms.
+({forward}`TauCeti.SmoothAlmostComplexStructure.mfderiv_nijenhuis_pullback`). In particular $`h^* J`
+is integrable exactly when $`J` is
+({forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_pullback_eq_zero_iff`), so that Kähler
+pairs pull back along diffeomorphisms.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.mfderiv_nijenhuis_pullback`: the Nijenhuis tensor of a
-  pulled-back structure.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_pullback_eq_zero_iff`: integrability is
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mfderiv_nijenhuis_pullback`: the Nijenhuis tensor
+  of a pulled-back structure.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_pullback_eq_zero_iff`: integrability is
   invariant under diffeomorphisms.
-* `TauCeti.SmoothAlmostComplexStructure.pullback_apply_mpullback`: `h^* J` applied to the pullback
-  of a vector field `Z` is the pullback of `J Z`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.pullback_apply_mpullback`: $`h^* J` applied to the
+  pullback of a vector field $`Z` is the pullback of $`J Z`.
 -/
 
 public noncomputable section
@@ -53,7 +56,7 @@ namespace SmoothAlmostComplexStructure
 
 variable (h : M ≃ₘ⟮I, I'⟯ N) (J : SmoothAlmostComplexStructure I' N)
 
-/-- `h^* J` applied to the pullback of a vector field `Z` is the pullback of `J Z`. -/
+/-- $`h^* J` applied to the pullback of a vector field {lean}`Z` is the pullback of $`J Z`. -/
 theorem pullback_apply_mpullback (Z : Π y : N, TangentSpace I' y) (x : M) :
     pullback h J x (VectorField.mpullback I I' h Z x) =
       VectorField.mpullback I I' h (fun y ↦ J y (Z y)) x := by
@@ -61,8 +64,8 @@ theorem pullback_apply_mpullback (Z : Π y : N, TangentSpace I' y) (x : M) :
   rw [pullback_apply, VectorField.mpullback_apply, VectorField.mpullback_apply,
     hx.self_apply_inverse]
 
-/-- **Naturality of the Nijenhuis tensor.** For a diffeomorphism `h`,
-`dh_x (N_{h^* J}(v, w)) = N_J(dh_x v, dh_x w)`. -/
+/-- *Naturality of the Nijenhuis tensor.* For a diffeomorphism {lean}`h`,
+$`dh_x(N_{h^* J}(v, w)) = N_J(dh_x(v), dh_x(w))`. -/
 theorem mfderiv_nijenhuis_pullback (x : M) (v w : TangentSpace I x) :
     mfderiv I I' h x ((pullback h J).nijenhuis x v w) =
       J.nijenhuis (h x) (mfderiv I I' h x v) (mfderiv I I' h x w) := by
@@ -92,7 +95,7 @@ theorem mfderiv_nijenhuis_pullback (x : M) (v w : TangentSpace I x) :
     pullback_apply_mpullback, pullback_apply_mpullback]
   simp only [VectorField.mpullback_apply, map_sub, hx.self_apply_inverse]
 
-/-- If `J` is integrable, so is `h^* J`. -/
+/-- If {lean}`J` is integrable, so is $`h^* J`. -/
 private lemma nijenhuis_pullback_eq_zero (hJ : J.nijenhuis = 0) : (pullback h J).nijenhuis = 0 := by
   ext x v w
   obtain ⟨e, he⟩ := h.isInvertible_mfderiv (x := x) (by simp)
@@ -100,8 +103,8 @@ private lemma nijenhuis_pullback_eq_zero (hJ : J.nijenhuis = 0) : (pullback h J)
   rw [← ContinuousLinearEquiv.coe_coe, he, mfderiv_nijenhuis_pullback, hJ]
   simp
 
-/-- **Integrability is invariant under diffeomorphisms**: `h^* J` has vanishing Nijenhuis tensor
-exactly when `J` does. -/
+/-- *Integrability is invariant under diffeomorphisms*: $`h^* J` has vanishing Nijenhuis tensor
+exactly when {lean}`J` does. -/
 @[simp]
 theorem nijenhuis_pullback_eq_zero_iff : (pullback h J).nijenhuis = 0 ↔ J.nijenhuis = 0 :=
   ⟨fun hJ ↦ by simpa using nijenhuis_pullback_eq_zero h.symm _ hJ,

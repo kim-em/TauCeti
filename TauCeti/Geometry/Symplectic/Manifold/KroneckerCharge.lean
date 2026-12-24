@@ -7,93 +7,114 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Kronecker
 public import TauCeti.Geometry.Symplectic.Manifold.SectionZeroCharge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charges of discs from a relative cohomology class
 
-Let `Z` be a subset of a space `Y`. Taubes's reconstruction of pseudoholomorphic curves takes as
-input an integer for every disc `σ : 𝔻 → Y` whose preimage `σ⁻¹(Z)` is compact, subject to the laws
-of a positive cohomology assignment (`TauCeti.PositiveCohomologyAssignment`). This file produces
-such integers from any relative class `c ∈ H²(Y, Y ∖ Z; ℤ)`.
+Let $`Z` be a subset of a space $`Y`. Taubes's reconstruction of pseudoholomorphic curves takes as
+input an integer for every disc $`\sigma : \mathbb{D} \to Y` whose preimage $`\sigma^{-1}(Z)` is
+compact, subject to the laws of a positive cohomology assignment
+({name}`TauCeti.PositiveCohomologyAssignment`). This file produces such integers from any relative
+class $`c \in H^2(Y, Y \setminus Z; \mathbb{Z})`.
 
-**The relative class of a disc.** The disc `𝔻` carries the orientation of `ℂ`, and its fundamental
-class `[𝔻]_A ∈ H₂(𝔻, 𝔻 ∖ A; ℤ)` along the compact set `A = σ⁻¹(Z)`
-(`TauCeti.HomologicalOrientation.fundamentalClassOn`) is pushed forward by the map of pairs
-`σ : (𝔻, 𝔻 ∖ A) ⟶ (Y, Y ∖ Z)` to the class
+*The relative class of a disc.* The disc $`\mathbb{D}` carries the orientation of $`\mathbb{C}`, and
+its fundamental class $`[\mathbb{D}]_A \in H_2(\mathbb{D}, \mathbb{D} \setminus A; \mathbb{Z})`
+along the compact set $`A = \sigma^{-1}(Z)`
+({name}`TauCeti.HomologicalOrientation.fundamentalClassOn`) is pushed forward by the map of pairs
+$`\sigma : (\mathbb{D}, \mathbb{D} \setminus A) \longrightarrow (Y, Y \setminus Z)` to the class
 
-`σ_*[𝔻]_A ∈ H₂(Y, Y ∖ Z; ℤ)`
+$`\sigma_*[\mathbb{D}]_A \in H_2(Y, Y \setminus Z; \mathbb{Z})`
 
-(`ContinuousMap.relativeDiscClass`). It obeys, as an identity of homology classes, all the laws of
-a positive cohomology assignment other than positivity:
+({forward}`ContinuousMap.relativeDiscClass`). It obeys, as an identity of homology classes, all the
+laws of a positive cohomology assignment other than positivity:
 
-* **vacuum**: it vanishes when `σ` misses `Z` (`ContinuousMap.relativeDiscClass_eq_zero`), since it
-  then factors through `H₂(𝔻, 𝔻) = 0`;
-* **homotopy**: it is constant along a homotopy whose total preimage of `Z` is compact
-  (`ContinuousMap.relativeDiscClass_eq_of_homotopy`): the homotopy is a homotopy of maps of pairs
-  `(𝔻, 𝔻 ∖ S) ⟶ (Y, Y ∖ Z)`, for `S` the projection of that preimage to `𝔻`;
-* **degree**: it multiplies by the degree of a proper reparametrization `θ : 𝔻 → 𝔻`
-  (`ContinuousMap.relativeDiscClass_comp`), because `θ_*[𝔻]_{θ⁻¹(A)} = deg θ • [𝔻]_A`
-  (`TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassOn_preimage`);
-* **additivity**: it is the sum of the classes of finitely many disjoint subdiscs containing
-  `σ⁻¹(Z)`, parametrized by orientation-preserving open embeddings `𝔻 → 𝔻`
-  (`ContinuousMap.relativeDiscClass_eq_sum_of_isOpenEmbedding`), in particular of round subdiscs
-  (`ContinuousMap.relativeDiscClass_eq_sum`), because the fundamental class along `A` splits along
-  them (`TauCeti.HomologicalOrientation.`
-  `fundamentalClassOn_eq_sum_localHomologyMap_of_isOpenEmbedding`).
+* *vacuum*: it vanishes when $`\sigma` misses $`Z`
+  ({forward}`ContinuousMap.relativeDiscClass_eq_zero`), since it then factors through
+  $`H_2(\mathbb{D}, \mathbb{D}) = 0`;
+* *homotopy*: it is constant along a homotopy whose total preimage of $`Z` is compact
+  ({forward}`ContinuousMap.relativeDiscClass_eq_of_homotopy`): the homotopy is a homotopy of maps of
+  pairs $`(\mathbb{D}, \mathbb{D} \setminus S) \longrightarrow (Y, Y \setminus Z)`, for $`S` the
+  projection of that preimage to $`\mathbb{D}`;
+* *degree*: it multiplies by the degree of a proper reparametrization
+  $`\theta : \mathbb{D} \to \mathbb{D}` ({forward}`ContinuousMap.relativeDiscClass_comp`), because
+  $`\theta_*[\mathbb{D}]_{\theta^{-1}(A)} = \deg \theta \cdot [\mathbb{D}]_A`
+  ({name}`TauCeti.HomologicalOrientation.localHomologyMap_fundamentalClassOn_preimage`);
+* *additivity*: it is the sum of the classes of finitely many disjoint subdiscs containing
+  $`\sigma^{-1}(Z)`, parametrized by orientation-preserving open embeddings
+  $`\mathbb{D} \to \mathbb{D}`
+  ({forward}`ContinuousMap.relativeDiscClass_eq_sum_of_isOpenEmbedding`), in particular of round
+  subdiscs ({forward}`ContinuousMap.relativeDiscClass_eq_sum`), because the fundamental class along
+  $`A` splits along them ({name}`TauCeti.HomologicalOrientation`:
+  {name (full := TauCeti.HomologicalOrientation.fundamentalClassOn_eq_sum_localHomologyMap_of_isOpenEmbedding)}`fundamentalClassOn_eq_sum_localHomologyMap_of_isOpenEmbedding`).
 
-**The charge of a relative class.** Pairing with a class `c ∈ H²(Y, Y ∖ Z; ℤ)` turns these laws
-into the laws of an integer assignment: the **charge** `TauCeti.relativeCharge c σ` is the Kronecker
-pairing `⟨c, σ_*[𝔻]_A⟩ = ⟨σ^* c, [𝔻]_A⟩`, the relative Euler degree of `c` along `σ`. It is additive
-in `c` (`TauCeti.relativeCharge_add`, `TauCeti.relativeCharge_zsmul`, `TauCeti.relativeCharge_sum`)
-and obeys the vacuum, homotopy, degree and additivity laws for every `c`
-(`TauCeti.relativeCharge_eq_zero`, `TauCeti.relativeCharge_eq_of_homotopy`,
-`TauCeti.relativeCharge_comp`, `TauCeti.relativeCharge_eq_sum`). When it is positive on the
-nonconstant pseudoholomorphic discs meeting `Z`, the charges form a positive cohomology assignment
-(`TauCeti.PositiveCohomologyAssignment.ofRelativeClass`).
+*The charge of a relative class.* Pairing with a class $`c \in H^2(Y, Y \setminus Z; \mathbb{Z})`
+turns these laws into the laws of an integer assignment: the *charge*
+$`\operatorname{relativeCharge}(c, \sigma)` is the Kronecker pairing
+$`\langle c, \sigma_*[\mathbb{D}]_A \rangle = \langle \sigma^* c, [\mathbb{D}]_A \rangle`, the
+relative Euler degree of $`c` along $`\sigma`. It is additive in $`c`
+({forward}`TauCeti.relativeCharge_add`, {forward}`TauCeti.relativeCharge_zsmul`,
+{forward}`TauCeti.relativeCharge_sum`) and obeys the vacuum, homotopy, degree and additivity laws
+for every $`c` ({forward}`TauCeti.relativeCharge_eq_zero`,
+{forward}`TauCeti.relativeCharge_eq_of_homotopy`, {forward}`TauCeti.relativeCharge_comp`,
+{forward}`TauCeti.relativeCharge_eq_sum`). When it is positive on the nonconstant pseudoholomorphic
+discs meeting $`Z`, the charges form a positive cohomology assignment
+({forward}`TauCeti.PositiveCohomologyAssignment.ofRelativeClass`).
 
-**Changing the set.** For `Z ⊆ Z'`, the relative class along `Z'` restricts to the one along `Z`
-(`ContinuousMap.localHomologyRestriction_relativeDiscClass`), so a class over `Z` and its image
-over `Z'` give the same charges (`TauCeti.relativeCharge_singularCohomologyMap_ofSubsetMap`). Hence
-the sum of the assignments of classes over closed sets `Zs i` is given by the sum of their images
-over `⋃ i, Zs i` (`TauCeti.PositiveCohomologyAssignment.charge_sum_ofRelativeClass`).
+*Changing the set.* For $`Z \subseteq Z'`, the relative class along $`Z'` restricts to the one along
+$`Z` ({forward}`ContinuousMap.localHomologyRestriction_relativeDiscClass`), so a class over $`Z` and
+its image over $`Z'` give the same charges
+({forward}`TauCeti.relativeCharge_singularCohomologyMap_ofSubsetMap`). Hence the sum of the
+assignments of classes over closed sets $`\mathit{Zs}(i)` is given by the sum of their images over
+$`\bigcup_i \mathit{Zs}(i)`
+({forward}`TauCeti.PositiveCohomologyAssignment.charge_sum_ofRelativeClass`).
 
-**Sections of line bundles.** For a continuous map `α` to the total space of a complex line bundle,
-such as a section, with zero set `Z`, the zero charges of discs (`ContinuousMap.sectionZeroCharge`)
-are the charges of the relative Euler class `α^* U ∈ H²(Y, Y ∖ Z; ℤ)`, the pull-back of the Thom
-class `U` of the bundle (`ContinuousMap.sectionZeroCharge_eq_relativeCharge`). So the framed
-charges of a Hermitian line with a framing section are the relative Euler degrees of one class on
-`Y`, read along each disc.
+*Sections of line bundles.* For a continuous map $`\alpha` to the total space of a complex line
+bundle, such as a section, with zero set $`Z`, the zero charges of discs
+({name}`ContinuousMap.sectionZeroCharge`) are the charges of the relative Euler class
+$`\alpha^* U \in H^2(Y, Y \setminus Z; \mathbb{Z})`, the pull-back of the Thom class $`U` of the
+bundle ({forward}`ContinuousMap.sectionZeroCharge_eq_relativeCharge`). So the framed charges of a
+Hermitian line with a framing section are the relative Euler degrees of one class on $`Y`, read
+along each disc.
 
 ## Main definitions
 
-* `ContinuousMap.relativeDiscClass σ Z h`: the class `σ_*[𝔻]_{σ⁻¹(Z)} ∈ H₂(Y, Y ∖ Z; ℤ)`.
-* `TauCeti.relativeCharge c σ h`: the Kronecker pairing of `c ∈ H²(Y, Y ∖ Z; ℤ)` with it.
-* `TauCeti.PositiveCohomologyAssignment.ofRelativeClass`: the positive cohomology assignment of
-  a relative class whose charges are positive on pseudoholomorphic discs.
+* $`\operatorname{relativeDiscClass}(\sigma, Z, h)`: the class
+  $`\sigma_*[\mathbb{D}]_{\sigma^{-1}(Z)} \in H_2(Y, Y \setminus Z; \mathbb{Z})`.
+* $`\operatorname{relativeCharge}(c, \sigma, h)`: the Kronecker pairing of
+  $`c \in H^2(Y, Y \setminus Z; \mathbb{Z})` with it.
+* {forward}`TauCeti.PositiveCohomologyAssignment.ofRelativeClass`: the positive cohomology
+  assignment of a relative class whose charges are positive on pseudoholomorphic discs.
 
 ## Main results
 
-* `ContinuousMap.relativeDiscClass_eq_zero`, `ContinuousMap.relativeDiscClass_eq_of_homotopy`,
-  `ContinuousMap.relativeDiscClass_comp`, `ContinuousMap.relativeDiscClass_eq_sum`: the vacuum,
-  homotopy, degree and additivity laws of the relative class of a disc.
-* `TauCeti.relativeCharge_eq_zero`, `TauCeti.relativeCharge_eq_of_homotopy`,
-  `TauCeti.relativeCharge_comp`, `TauCeti.relativeCharge_eq_sum`: the same laws for the charge of
-  any relative class.
-* `TauCeti.relativeCharge_singularCohomologyMap_ofSubsetMap`,
-  `TauCeti.PositiveCohomologyAssignment.charge_sum_ofRelativeClass`: charges are unchanged by
-  enlarging the set, and sums of assignments of relative classes are charges of one class.
-* `TauCeti.relativeCharge_coe_eq_singularKronecker_localOrientation`: the charge of the unit disc
-  `𝔻 ↪ ℂ` for a class of `(ℂ, ℂ ∖ {0})` is its pairing with the local orientation of `ℂ`.
-* `ContinuousMap.sectionZeroCharge_eq_relativeCharge`: the zero charge of a disc for a map to a
-  complex line bundle is the charge of the pulled-back Thom class, and
-  `ContinuousMap.sectionZeroCharge_eq_relativeCharge_of_ne_zero` reads it along any set containing
-  the zeros.
+* {forward}`ContinuousMap.relativeDiscClass_eq_zero`,
+  {forward}`ContinuousMap.relativeDiscClass_eq_of_homotopy`,
+  {forward}`ContinuousMap.relativeDiscClass_comp`,
+  {forward}`ContinuousMap.relativeDiscClass_eq_sum`: the vacuum, homotopy, degree and additivity
+  laws of the relative class of a disc.
+* {forward}`TauCeti.relativeCharge_eq_zero`, {forward}`TauCeti.relativeCharge_eq_of_homotopy`,
+  {forward}`TauCeti.relativeCharge_comp`, {forward}`TauCeti.relativeCharge_eq_sum`: the same laws
+  for the charge of any relative class.
+* {forward}`TauCeti.relativeCharge_singularCohomologyMap_ofSubsetMap`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.charge_sum_ofRelativeClass`: charges are unchanged
+  by enlarging the set, and sums of assignments of relative classes are charges of one class.
+* {forward}`TauCeti.relativeCharge_coe_eq_singularKronecker_localOrientation`: the charge of the
+  unit disc $`\mathbb{D} \hookrightarrow \mathbb{C}` for a class of
+  $`(\mathbb{C}, \mathbb{C} \setminus \{0\})` is its pairing with the local orientation of
+  $`\mathbb{C}`.
+* {forward}`ContinuousMap.sectionZeroCharge_eq_relativeCharge`: the zero charge of a disc for a map
+  to a complex line bundle is the charge of the pulled-back Thom class, and
+  {forward}`ContinuousMap.sectionZeroCharge_eq_relativeCharge_of_ne_zero` reads it along any set
+  containing the zeros.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (fundamental classes along compact sets).
 -/
 
@@ -111,17 +132,19 @@ variable {Y : Type} [TopologicalSpace Y]
 
 /-! ### The relative class of a disc -/
 
-/-- The **relative class of a disc** `σ : 𝔻 → Y` along a set `Z ⊆ Y` with compact preimage
-`A = σ⁻¹(Z)`: the image `σ_*[𝔻]_A ∈ H₂(Y, Y ∖ Z; ℤ)` of the fundamental class of `𝔻` along `A`,
-for the orientation of `ℂ`, under the map of pairs `σ : (𝔻, 𝔻 ∖ A) ⟶ (Y, Y ∖ Z)`. -/
+/-- The *relative class of a disc* $`\sigma : \mathbb{D} \to Y` along a set $`Z \subseteq Y` with
+compact preimage $`A = \sigma^{-1}(Z)`: the image
+$`\sigma_*[\mathbb{D}]_A \in H_2(Y, Y \setminus Z; \mathbb{Z})` of the fundamental class of
+$`\mathbb{D}` along $`A`, for the orientation of $`\mathbb{C}`, under the map of pairs
+$`\sigma : (\mathbb{D}, \mathbb{D} \setminus A) \longrightarrow (Y, Y \setminus Z)`. -/
 def relativeDiscClass (σ : C(𝔻, Y)) (Z : Set Y) (h : IsCompact (σ ⁻¹' Z)) :
     localHomology (A := ModuleCat.{0} ℤ) (ModuleCat.of ℤ (ULift.{0} ℤ)) Z 2 :=
   localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) σ (subset_refl _) 2
     (((complexHomologicalOrientation ℂ).comap
       Complex.UnitDisc.isOpenEmbedding_coe).fundamentalClassOn Complex.finrank_real_complex h)
 
-/-- The relative class of a disc is the image of the fundamental class of `𝔻` along `σ⁻¹(Z)` under
-the map of local homology induced by `σ`. -/
+/-- The relative class of a disc is the image of the fundamental class of $`\mathbb{D}` along
+$`\sigma^{-1}(Z)` under the map of local homology induced by {lean}`σ`. -/
 theorem relativeDiscClass_def (σ : C(𝔻, Y)) (Z : Set Y) (h : IsCompact (σ ⁻¹' Z)) :
     σ.relativeDiscClass Z h =
       localHomologyMap (ModuleCat.of ℤ (ULift.{0} ℤ)) σ (subset_refl _) 2
@@ -130,7 +153,7 @@ theorem relativeDiscClass_def (σ : C(𝔻, Y)) (Z : Set Y) (h : IsCompact (σ �
           Complex.finrank_real_complex h) :=
   (rfl)
 
-/-- **The vacuum law.** A disc missing `Z` has relative class zero. -/
+/-- *The vacuum law.* A disc missing {lean}`Z` has relative class zero. -/
 theorem relativeDiscClass_eq_zero {σ : C(𝔻, Y)} {Z : Set Y} (h : IsCompact (σ ⁻¹' Z))
     (hZ : ∀ z, σ z ∉ Z) : σ.relativeDiscClass Z h = 0 := by
   -- The map of pairs factors through `H₂(𝔻, 𝔻) = 0`, the local homology along `∅`.
@@ -142,8 +165,8 @@ theorem relativeDiscClass_eq_zero {σ : C(𝔻, Y)} {Z : Set Y} (h : IsCompact (
   rw [relativeDiscClass, hmap]
   simp only [ModuleCat.hom_zero, LinearMap.zero_apply]
 
-/-- **The homotopy law.** Discs joined by a homotopy whose total preimage of `Z` is compact have the
-same relative class. -/
+/-- *The homotopy law.* Discs joined by a homotopy whose total preimage of {lean}`Z` is compact have
+the same relative class. -/
 theorem relativeDiscClass_eq_of_homotopy {σ₀ σ₁ : C(𝔻, Y)} (F : σ₀.Homotopy σ₁) {Z : Set Y}
     (hF : IsCompact ((F : unitInterval × 𝔻 → Y) ⁻¹' Z)) (h₀ : IsCompact (σ₀ ⁻¹' Z))
     (h₁ : IsCompact (σ₁ ⁻¹' Z)) : σ₀.relativeDiscClass Z h₀ = σ₁.relativeDiscClass Z h₁ := by
@@ -161,9 +184,9 @@ theorem relativeDiscClass_eq_of_homotopy {σ₀ σ₁ : C(𝔻, Y)} (F : σ₀.H
     localHomologyMap_eq_of_homotopy _ F fun τ y hy hFy ↦
       hy (mem_image_of_mem Prod.snd (show (τ, y) ∈ (F : unitInterval × 𝔻 → Y) ⁻¹' Z from hFy))]
 
-/-- **The degree law.** For a proper reparametrization `θ : 𝔻 → 𝔻`, the relative class of `σ ∘ θ`
-is `deg θ` times that of `σ`, the degree being taken for any orientation `o` of `𝔻` on both
-sides. -/
+/-- *The degree law.* For a proper reparametrization $`\theta : \mathbb{D} \to \mathbb{D}`, the
+relative class of $`\sigma \circ \theta` is $`\deg \theta` times that of {lean}`σ`, the degree being
+taken for any orientation {lean}`o` of $`\mathbb{D}` on both sides. -/
 theorem relativeDiscClass_comp (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(𝔻, Y)} {Z : Set Y}
     (h : IsCompact (σ ⁻¹' Z)) {θ : C(𝔻, 𝔻)} (hθ : IsProperMap θ)
     (h' : IsCompact ((σ.comp θ) ⁻¹' Z)) :
@@ -175,11 +198,11 @@ theorem relativeDiscClass_comp (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(�
     ← O.localHomologyMap_fundamentalClassOn_preimage O _ Complex.finrank_real_complex hθ h,
     ← ConcreteCategory.comp_apply, localHomologyMap_comp]
 
-/-- **Additivity over embedded subdiscs.** Let `e i : 𝔻 → 𝔻` be finitely many open embeddings that
-preserve the orientation, in the sense that `e i` read in `ℂ` pulls the canonical orientation of
-`ℂ` back to its restriction to `𝔻`, with pairwise disjoint images containing `σ⁻¹(Z)`. Then the
-relative class of `σ` is the sum of the relative classes of its restrictions `σ ∘ e i`. The family
-may be empty. -/
+/-- *Additivity over embedded subdiscs.* Let $`e i : \mathbb{D} \to \mathbb{D}` be finitely many
+open embeddings that preserve the orientation, in the sense that $`e(i)` read in $`\mathbb{C}` pulls
+the canonical orientation of $`\mathbb{C}` back to its restriction to $`\mathbb{D}`, with pairwise
+disjoint images containing $`\sigma^{-1}(Z)`. Then the relative class of {lean}`σ` is the sum of the
+relative classes of its restrictions $`\sigma \circ e i`. The family may be empty. -/
 theorem relativeDiscClass_eq_sum_of_isOpenEmbedding {ι : Type*} [Fintype ι] {σ : C(𝔻, Y)}
     {Z : Set Y} (h : IsCompact (σ ⁻¹' Z)) (e : ι → C(𝔻, 𝔻)) (he : ∀ i, IsOpenEmbedding (e i))
     (ho : ∀ i, (complexHomologicalOrientation ℂ).comap
@@ -197,9 +220,10 @@ theorem relativeDiscClass_eq_sum_of_isOpenEmbedding {ι : Type*} [Fintype ι] {�
   have hO : O.comap (he i) = O := by rw [HomologicalOrientation.comap_comap]; exact ho i
   rw [hO, relativeDiscClass, ← ConcreteCategory.comp_apply, localHomologyMap_comp]
 
-/-- **Additivity.** If finitely many disjoint round discs `B(cᵢ, rᵢ) ⊆ 𝔻` contain `σ⁻¹(Z)`, the
-relative class of `σ` is the sum of the relative classes of its restrictions `σ ∘ sᵢ` to them,
-where `sᵢ = TauCeti.Complex.UnitDisc.subdisc cᵢ rᵢ`. The family may be empty. -/
+/-- *Additivity.* If finitely many disjoint round discs $`B(c_i, r_i) \subseteq \mathbb{D}` contain
+$`\sigma^{-1}(Z)`, the relative class of {lean}`σ` is the sum of the relative classes of its
+restrictions $`\sigma \circ s_i` to them, where $`s_i` is {name}`TauCeti.Complex.UnitDisc.subdisc`
+applied to $`c_i` and $`r_i`. The family may be empty. -/
 theorem relativeDiscClass_eq_sum {ι : Type*} [Fintype ι] {σ : C(𝔻, Y)} {Z : Set Y}
     (h : IsCompact (σ ⁻¹' Z)) (c : ι → ℂ) (r : ι → ℝ) (hc : ∀ i, ‖c i‖ + r i ≤ 1)
     (hr : ∀ i, 0 < r i) (hdisj : Pairwise fun i j ↦ Disjoint (ball (c i) (r i)) (ball (c j) (r j)))
@@ -212,8 +236,10 @@ theorem relativeDiscClass_eq_sum {ι : Type*} [Fintype ι] {σ : C(𝔻, Y)} {Z 
     (fun _ _ hij ↦ disjoint_range_subdisc (hdisj hij))
     (fun z hz ↦ (hcov z hz).imp fun _ ↦ mem_range_subdisc.2) h'
 
-/-- **Restriction to a smaller set.** For `Z ⊆ Z'`, the relative class of `σ` along `Z'` restricts
-under `H₂(Y, Y ∖ Z'; ℤ) ⟶ H₂(Y, Y ∖ Z; ℤ)` to its relative class along `Z`. -/
+/-- *Restriction to a smaller set.* For $`Z \subseteq Z'`, the relative class of {lean}`σ` along
+{lean}`Z'` restricts under
+$`H_2(Y, Y \setminus Z'; \mathbb{Z}) \longrightarrow H_2(Y, Y \setminus Z; \mathbb{Z})` to its
+relative class along {lean}`Z`. -/
 theorem localHomologyRestriction_relativeDiscClass {σ : C(𝔻, Y)} {Z Z' : Set Y} (hZ : Z ⊆ Z')
     (h : IsCompact (σ ⁻¹' Z)) (h' : IsCompact (σ ⁻¹' Z')) :
     localHomologyRestriction (ModuleCat.of ℤ (ULift.{0} ℤ)) hZ 2 (σ.relativeDiscClass Z' h') =
@@ -232,9 +258,10 @@ variable {Y : Type} [TopologicalSpace Y] {Z : Set Y}
 
 /-! ### The charge of a relative class -/
 
-/-- The **charge** of a disc `σ : 𝔻 → Y` with compact preimage `A = σ⁻¹(Z)` for a relative class
-`c ∈ H²(Y, Y ∖ Z; ℤ)`: the Kronecker pairing `⟨c, σ_*[𝔻]_A⟩` of `c` with the relative class of the
-disc (`ContinuousMap.relativeDiscClass`), equivalently of `σ^* c` with `[𝔻]_A`. -/
+/-- The *charge* of a disc $`\sigma : \mathbb{D} \to Y` with compact preimage $`A = \sigma^{-1}(Z)`
+for a relative class $`c \in H^2(Y, Y \setminus Z; \mathbb{Z})`: the Kronecker pairing
+$`\langle c, \sigma_*[\mathbb{D}]_A \rangle` of {lean}`c` with the relative class of the disc
+({name}`ContinuousMap.relativeDiscClass`), equivalently of $`\sigma^* c` with $`[\mathbb{D}]_A`. -/
 def relativeCharge
     (c : (TopPair.ofSubset (Zᶜ : Set (TopCat.of Y))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
@@ -254,7 +281,7 @@ theorem relativeCharge_def
   (rfl)
 
 /-- The charge of a relative class is the Kronecker pairing of its pull-back along the disc with
-the fundamental class of the disc along the preimage of `Z`. -/
+the fundamental class of the disc along the preimage of {lean}`Z`. -/
 theorem relativeCharge_eq_singularKronecker_singularCohomologyMap
     (c : (TopPair.ofSubset (Zᶜ : Set (TopCat.of Y))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
@@ -330,20 +357,21 @@ variable
   (c : (TopPair.ofSubset (Zᶜ : Set (TopCat.of Y))).singularCohomology
     (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
 
-/-- **The vacuum law.** A disc missing `Z` has charge zero. -/
+/-- *The vacuum law.* A disc missing {lean}`Z` has charge zero. -/
 theorem relativeCharge_eq_zero {σ : C(𝔻, Y)} (h : IsCompact (σ ⁻¹' Z)) (hZ : ∀ z, σ z ∉ Z) :
     relativeCharge c σ h = 0 := by
   rw [relativeCharge, σ.relativeDiscClass_eq_zero h hZ, map_zero, ULift.zero_down]
 
-/-- **The homotopy law.** Discs joined by a homotopy whose total preimage of `Z` is compact have the
-same charge. -/
+/-- *The homotopy law.* Discs joined by a homotopy whose total preimage of {lean}`Z` is compact have
+the same charge. -/
 theorem relativeCharge_eq_of_homotopy {σ₀ σ₁ : C(𝔻, Y)} (F : σ₀.Homotopy σ₁)
     (hF : IsCompact ((F : unitInterval × 𝔻 → Y) ⁻¹' Z)) (h₀ : IsCompact (σ₀ ⁻¹' Z))
     (h₁ : IsCompact (σ₁ ⁻¹' Z)) : relativeCharge c σ₀ h₀ = relativeCharge c σ₁ h₁ := by
   rw [relativeCharge, relativeCharge, ContinuousMap.relativeDiscClass_eq_of_homotopy F hF h₀ h₁]
 
-/-- **The degree law.** For a proper reparametrization `θ : 𝔻 → 𝔻`, the charge of `σ ∘ θ` is
-`deg θ` times that of `σ`, the degree being taken for any orientation `o` of `𝔻` on both sides. -/
+/-- *The degree law.* For a proper reparametrization $`\theta : \mathbb{D} \to \mathbb{D}`, the
+charge of $`\sigma \circ \theta` is $`\deg \theta` times that of {lean}`σ`, the degree being taken
+for any orientation {lean}`o` of $`\mathbb{D}` on both sides. -/
 theorem relativeCharge_comp (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(𝔻, Y)}
     (h : IsCompact (σ ⁻¹' Z)) {θ : C(𝔻, 𝔻)} (hθ : IsProperMap θ)
     (h' : IsCompact ((σ.comp θ) ⁻¹' Z)) :
@@ -352,10 +380,10 @@ theorem relativeCharge_comp (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(𝔻
   rw [relativeCharge, relativeCharge, ContinuousMap.relativeDiscClass_comp o h hθ h', map_zsmul,
     ULift.smul_down, smul_eq_mul]
 
-/-- **Additivity over embedded subdiscs.** Let `e i : 𝔻 → 𝔻` be finitely many orientation-preserving
-open embeddings with pairwise disjoint images containing `σ⁻¹(Z)`, as in
-`ContinuousMap.relativeDiscClass_eq_sum_of_isOpenEmbedding`. Then the charge of `σ` is the sum of
-the charges of its restrictions `σ ∘ e i`. -/
+/-- *Additivity over embedded subdiscs.* Let $`e i : \mathbb{D} \to \mathbb{D}` be finitely many
+orientation-preserving open embeddings with pairwise disjoint images containing $`\sigma^{-1}(Z)`,
+as in {name}`ContinuousMap.relativeDiscClass_eq_sum_of_isOpenEmbedding`. Then the charge of
+{lean}`σ` is the sum of the charges of its restrictions $`\sigma \circ e i`. -/
 theorem relativeCharge_eq_sum_of_isOpenEmbedding {ι : Type*} [Fintype ι] {σ : C(𝔻, Y)}
     (h : IsCompact (σ ⁻¹' Z)) (e : ι → C(𝔻, 𝔻)) (he : ∀ i, IsOpenEmbedding (e i))
     (ho : ∀ i, (complexHomologicalOrientation ℂ).comap
@@ -370,9 +398,10 @@ theorem relativeCharge_eq_sum_of_isOpenEmbedding {ι : Type*} [Fintype ι] {σ :
     ← ULift.moduleEquiv_apply (R := ℤ), map_sum]
   simp only [ULift.moduleEquiv_apply, relativeCharge_def]
 
-/-- **Additivity.** If finitely many disjoint round discs `B(cᵢ, rᵢ) ⊆ 𝔻` contain `σ⁻¹(Z)`, the
-charge of `σ` is the sum of the charges of its restrictions `σ ∘ sᵢ` to them, where
-`sᵢ = TauCeti.Complex.UnitDisc.subdisc cᵢ rᵢ`. -/
+/-- *Additivity.* If finitely many disjoint round discs $`B(c_i, r_i) \subseteq \mathbb{D}` contain
+$`\sigma^{-1}(Z)`, the charge of {lean}`σ` is the sum of the charges of its restrictions
+$`\sigma \circ s_i` to them, where $`s_i` is {name}`TauCeti.Complex.UnitDisc.subdisc` applied to
+$`c_i` and $`r_i`. -/
 theorem relativeCharge_eq_sum {ι : Type*} [Fintype ι] {σ : C(𝔻, Y)} (h : IsCompact (σ ⁻¹' Z))
     (a : ι → ℂ) (r : ι → ℝ) (ha : ∀ i, ‖a i‖ + r i ≤ 1) (hr : ∀ i, 0 < r i)
     (hdisj : Pairwise fun i j ↦ Disjoint (ball (a i) (r i)) (ball (a j) (r j)))
@@ -385,9 +414,9 @@ theorem relativeCharge_eq_sum {ι : Type*} [Fintype ι] {σ : C(𝔻, Y)} (h : I
     (fun _ _ hij ↦ disjoint_range_subdisc (hdisj hij))
     (fun z hz ↦ (hcov z hz).imp fun _ ↦ mem_range_subdisc.2) h'
 
-/-- **Enlarging the set.** For `Z ⊆ Z'`, a class `c ∈ H²(Y, Y ∖ Z; ℤ)` and its image in
-`H²(Y, Y ∖ Z'; ℤ)` under the map induced by the inclusion `(Y, Y ∖ Z') ⟶ (Y, Y ∖ Z)` give every
-disc the same charge. -/
+/-- *Enlarging the set.* For $`Z \subseteq Z'`, a class $`c \in H^2(Y, Y \setminus Z; \mathbb{Z})`
+and its image in $`H^2(Y, Y \setminus Z'; \mathbb{Z})` under the map induced by the inclusion
+$`(Y, Y \setminus Z') \longrightarrow (Y, Y \setminus Z)` give every disc the same charge. -/
 theorem relativeCharge_singularCohomologyMap_ofSubsetMap {Z' : Set Y} (hZ : Z ⊆ Z')
     {σ : C(𝔻, Y)} (h : IsCompact (σ ⁻¹' Z)) (h' : IsCompact (σ ⁻¹' Z')) :
     relativeCharge (TopPair.singularCohomologyMap
@@ -399,9 +428,11 @@ theorem relativeCharge_singularCohomologyMap_ofSubsetMap {Z' : Set Y} (hZ : Z �
 
 end Laws
 
-/-- **The charge of the unit disc in `ℂ`.** The charge of the inclusion `𝔻 ↪ ℂ` along the origin,
-for a class `β ∈ H²(ℂ, ℂ ∖ {0}; ℤ)`, is the pairing of `β` with the local orientation of `ℂ` at
-the origin, since the inclusion has local degree one there. -/
+/-- *The charge of the unit disc in $`\mathbb{C}`.* The charge of the inclusion
+$`\mathbb{D} \hookrightarrow \mathbb{C}` along the origin, for a class
+$`\beta \in H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})`, is the pairing of {lean}`β`
+with the local orientation of $`\mathbb{C}` at the origin, since the inclusion has local degree one
+there. -/
 theorem relativeCharge_coe_eq_singularKronecker_localOrientation
     (β : (TopPair.ofSubset ({0}ᶜ : Set (TopCat.of ℂ))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
@@ -433,9 +464,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} [ChartedSpace H Y] [IsManifold I ∞ Y]
   {J : SmoothAlmostComplexStructure I Y}
 
-/-- **The positive cohomology assignment of a relative class.** A class `c ∈ H²(Y, Y ∖ Z; ℤ)` whose
-charge is positive on every nonconstant `J`-holomorphic disc meeting `Z` gives a positive cohomology
-assignment to `Z`, the integer of a disc being its charge (`TauCeti.relativeCharge`). -/
+/-- *The positive cohomology assignment of a relative class.* A class
+$`c \in H^2(Y, Y \setminus Z; \mathbb{Z})` whose charge is positive on every nonconstant
+{lean}`J`-holomorphic disc meeting {lean}`Z` gives a positive cohomology assignment to {lean}`Z`,
+the integer of a disc being its charge ({name}`TauCeti.relativeCharge`). -/
 def PositiveCohomologyAssignment.ofRelativeClass
     (c : (TopPair.ofSubset (Zᶜ : Set (TopCat.of Y))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
@@ -462,10 +494,11 @@ theorem PositiveCohomologyAssignment.charge_ofRelativeClass
     (PositiveCohomologyAssignment.ofRelativeClass c hpos).charge σ h = relativeCharge c σ h :=
   (rfl)
 
-/-- **Sums of assignments of relative classes.** For classes `c i ∈ H²(Y, Y ∖ Zs i; ℤ)` of finitely
-many closed sets `Zs i` with positive charges, the integer of a disc for the sum of their
-assignments (`TauCeti.PositiveCohomologyAssignment.sum`) is the charge of the sum of their images
-in `H²(Y, Y ∖ ⋃ i, Zs i; ℤ)`. -/
+/-- *Sums of assignments of relative classes.* For classes
+$`c(i) \in H^2(Y, Y \setminus \mathit{Zs}(i); \mathbb{Z})` of finitely many closed sets
+$`\mathit{Zs}(i)` with positive charges, the integer of a disc for the sum of their assignments
+({name}`TauCeti.PositiveCohomologyAssignment.sum`) is the charge of the sum of their images in
+$`H^2(Y, Y \setminus \bigcup_i \mathit{Zs}(i); \mathbb{Z})`. -/
 theorem PositiveCohomologyAssignment.charge_sum_ofRelativeClass {ι : Type*} [Fintype ι]
     {Zs : ι → Set Y}
     (c : ∀ i, (TopPair.ofSubset ((Zs i)ᶜ : Set (TopCat.of Y))).singularCohomology
@@ -498,11 +531,13 @@ variable {Y : Type} [TopologicalSpace Y]
 
 local instance : VectorBundle ℝ ℂ E := VectorBundle.restrictScalars ℝ ℂ ℂ E
 
-/-- **Zero charges are charges of the relative Euler class.** Let `E` be a complex line bundle with
-its canonical orientation as a real plane bundle and Thom class `U ∈ H²(E, E₀; ℤ)`, and let
-`α : Y → E` be continuous, with zero set `Z = {y | α y = 0}`. For a disc `σ` with compact
-`σ⁻¹(Z)`, the zero charge of `σ` for `α` is the charge of the relative Euler class
-`α^* U ∈ H²(Y, Y ∖ Z; ℤ)`, the pull-back of `U` along `α : (Y, Y ∖ Z) ⟶ (E, E₀)`. -/
+/-- *Zero charges are charges of the relative Euler class.* Let {lean}`E` be a complex line bundle
+with its canonical orientation as a real plane bundle and Thom class
+$`U \in H^2(E, E_0; \mathbb{Z})`, and let $`\alpha : Y \to E` be continuous, with zero set
+$`Z = \{y \mid \alpha(y) = 0\}`. For a disc {lean}`σ` with compact $`\sigma^{-1}(Z)`, the zero
+charge of {lean}`σ` for {lean}`α` is the charge of the relative Euler class
+$`\alpha^* U \in H^2(Y, Y \setminus Z; \mathbb{Z})`, the pull-back of $`U` along
+$`\alpha : (Y, Y \setminus Z) \longrightarrow (E, E_0)`. -/
 theorem sectionZeroCharge_eq_relativeCharge (α : C(Y, TotalSpace ℂ E)) {σ : C(𝔻, Y)}
     (h : IsCompact (σ ⁻¹' {y | (α y).snd = 0})) :
     α.sectionZeroCharge σ =
@@ -514,11 +549,12 @@ theorem sectionZeroCharge_eq_relativeCharge (α : C(Y, TotalSpace ℂ E)) {σ : 
     ofSubsetMap_comp_thomPairMapOfNeZero_of_comp_eq α _ σ _ rfl fun _ hz ↦ hz]
   exact α.sectionZeroCharge_eq_kronecker_thomClass h
 
-/-- **Zero charges are charges of a relative Euler class along any set containing the zeros.** Let
-`α : Y → E` be continuous and nonzero off a set `S`. For a disc `σ` with compact `σ⁻¹(S)`, the zero
-charge of `σ` for `α` is the charge of the relative Euler class `α^* U ∈ H²(Y, Y ∖ S; ℤ)`, the
-pull-back of the Thom class along `α : (Y, Y ∖ S) ⟶ (E, E₀)`. For `S` the zero set of `α` this is
-`ContinuousMap.sectionZeroCharge_eq_relativeCharge`. -/
+/-- *Zero charges are charges of a relative Euler class along any set containing the zeros.* Let
+$`\alpha : Y \to E` be continuous and nonzero off a set {lean}`S`. For a disc {lean}`σ` with compact
+$`\sigma^{-1}(S)`, the zero charge of {lean}`σ` for {lean}`α` is the charge of the relative Euler
+class $`\alpha^* U \in H^2(Y, Y \setminus S; \mathbb{Z})`, the pull-back of the Thom class along
+$`\alpha : (Y, Y \setminus S) \longrightarrow (E, E_0)`. For {lean}`S` the zero set of {lean}`α`
+this is {name}`ContinuousMap.sectionZeroCharge_eq_relativeCharge`. -/
 theorem sectionZeroCharge_eq_relativeCharge_of_ne_zero (α : C(Y, TotalSpace ℂ E)) {S : Set Y}
     (hS : ∀ y ∉ S, (α y).snd ≠ 0) {σ : C(𝔻, Y)} (h : IsCompact (σ ⁻¹' S)) :
     α.sectionZeroCharge σ =

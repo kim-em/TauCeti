@@ -11,85 +11,88 @@ public import TauCeti.Geometry.Symplectic.Complex.Complexification
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Nijenhuis tensor of a smooth almost complex structure
 
-For a smooth almost complex structure `J` on a finite-dimensional manifold, the Nijenhuis
-expression on vector fields is
-`N_J(X, Y) = [JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]`,
-with Mathlib's Lie bracket `VectorField.mlieBracket`. It is linear over differentiable functions
-in each argument, so on vector fields differentiable at `x` it is a tensor: its value at `x`
-depends only on `X x` and `Y x`. This file constructs that tensor as a continuous bilinear map on
-each tangent space, through Mathlib's tensoriality criterion `TensorialAt.mkHom₂`, and proves its
+For a smooth almost complex structure $`J` on a finite-dimensional manifold, the Nijenhuis
+expression on vector fields is $`N_J(X, Y) = [JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]`, with
+Mathlib's Lie bracket {name}`VectorField.mlieBracket`. It is linear over differentiable functions in
+each argument, so on vector fields differentiable at $`x` it is a tensor: its value at $`x` depends
+only on $`X(x)` and $`Y(x)`. This file constructs that tensor as a continuous bilinear map on each
+tangent space, through Mathlib's tensoriality criterion {name}`TensorialAt.mkHom₂`, and proves its
 basic algebraic identities. The construction follows Mathlib's torsion tensor
-`IsCovariantDerivativeOn.torsion`.
+{name (scope := "Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion")}`IsCovariantDerivativeOn.torsion`.
 
-The Nijenhuis tensor is the obstruction to integrability of `J`: the Newlander–Nirenberg
-theorem says that, on a manifold without boundary, `J` comes from a complex atlas exactly when it
-vanishes. Its vanishing is
-equivalent to involutivity of the `±i` eigenbundles of `J` in the complexified tangent bundle,
-and it controls the components of the exterior derivative outside the bidegrees `(1,0)` and
-`(0,1)`. The identities `N_J(Jv, w) = -J N_J(v, w)` proved here are the real form of the type
-statement that `N_J` maps two `(0,1)` vectors to a `(1,0)` vector. Extended complex-bilinearly to
-the complexified tangent spaces `ℂ ⊗[ℝ] T_x M`, the tensor indeed maps two vectors of type `(0,1)`
-to a vector of type `(1,0)`, two vectors of type `(1,0)` to a vector of type `(0,1)`, and vanishes
-on a vector of type `(1,0)` and one of type `(0,1)`; on parts of real tangent vectors,
-`N_J(v^(0,1), w^(0,1)) = N_J(v, w)^(1,0)`.
+The Nijenhuis tensor is the obstruction to integrability of $`J`: the Newlander–Nirenberg theorem
+says that, on a manifold without boundary, $`J` comes from a complex atlas exactly when it vanishes.
+Its vanishing is equivalent to involutivity of the $`\pm i` eigenbundles of $`J` in the complexified
+tangent bundle, and it controls the components of the exterior derivative outside the bidegrees
+$`(1,0)` and $`(0,1)`. The identities $`N_J(Jv, w) = -J N_J(v, w)` proved here are the real form of
+the type statement that $`N_J` maps two $`(0,1)` vectors to a $`(1,0)` vector. Extended
+complex-bilinearly to the complexified tangent spaces $`\mathbb{C} \otimes_{\mathbb{R}} T_x M`, the
+tensor indeed maps two vectors of type $`(0,1)` to a vector of type $`(1,0)`, two vectors of type
+$`(1,0)` to a vector of type $`(0,1)`, and vanishes on a vector of type $`(1,0)` and one of type
+$`(0,1)`; on parts of real tangent vectors, $`N_J(v^{0,1}, w^{0,1}) = N_J(v, w)^{1,0}`.
 
 ## Main declarations
 
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis`: the Nijenhuis tensor at a point.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply`: its value on differentiable vector
-  fields is the Nijenhuis expression in Lie brackets.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_zero_iff`: the tensor vanishes exactly
-  when `[JX, JY] = [X, Y] + J[JX, Y] + J[X, JY]` for all differentiable vector fields.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_antisymm`: skew-symmetry.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_left`,
-  `TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_right`,
-  `TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_both`: anti-commutation with `J` in each
-  argument, and sign reversal under applying `J` to both arguments.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_neg`: `-J` has the same Nijenhuis tensor.
-* `SmoothAlmostComplexStructure.baseChange_nijenhuis_antiholomorphicPart_antiholomorphicPart`,
-  `SmoothAlmostComplexStructure.baseChange_nijenhuis_holomorphicPart_holomorphicPart`:
-  `N_J(v^(0,1), w^(0,1)) = N_J(v, w)^(1,0)` and `N_J(v^(1,0), w^(1,0)) = N_J(v, w)^(0,1)` for the
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis`: the Nijenhuis tensor at a point.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply`: its value on differentiable
+  vector fields is the Nijenhuis expression in Lie brackets.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_zero_iff`: the tensor vanishes exactly
+  when $`[JX, JY] = [X, Y] + J[JX, Y] + J[X, JY]` for all differentiable vector fields.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_antisymm`: skew-symmetry.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_left`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_right`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_both`: anti-commutation with $`J`
+  in each argument, and sign reversal under applying $`J` to both arguments.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_neg`: $`-J` has the same Nijenhuis
+  tensor.
+* {forward (full := TauCeti.SmoothAlmostComplexStructure.baseChange_nijenhuis_antiholomorphicPart_antiholomorphicPart)}`SmoothAlmostComplexStructure.baseChange_nijenhuis_antiholomorphicPart_antiholomorphicPart`,
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.baseChange_nijenhuis_holomorphicPart_holomorphicPart)}`SmoothAlmostComplexStructure.baseChange_nijenhuis_holomorphicPart_holomorphicPart`:
+  $`N_J(v^{0,1}, w^{0,1}) = N_J(v, w)^{1,0}` and $`N_J(v^{1,0}, w^{1,0}) = N_J(v, w)^{0,1}` for the
   complex-bilinear extension to the complexified tangent space.
-* `TauCeti.SmoothAlmostComplexStructure.baseChange_nijenhuis_mem_eigenspace_neg_of_mem_left`,
-  `SmoothAlmostComplexStructure.baseChange_nijenhuis_eq_zero_of_mem_eigenspace_I_of_mem_neg_I`
+* {forward}`TauCeti.SmoothAlmostComplexStructure.baseChange_nijenhuis_mem_eigenspace_neg_of_mem_left`,
+  {forward (full := TauCeti.SmoothAlmostComplexStructure.baseChange_nijenhuis_eq_zero_of_mem_eigenspace_I_of_mem_neg_I)}`SmoothAlmostComplexStructure.baseChange_nijenhuis_eq_zero_of_mem_eigenspace_I_of_mem_neg_I`
   and their companions: the type identities of the complex-bilinear extension on the eigenspaces
-  `T^(1,0)_x M` and `T^(0,1)_x M` of the complexified `J`.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`: the Nijenhuis
-  tensor through the derivative of `J` read in a chart,
-  `N_J(v, w) = A (J v) w + A v (J w) - A (J w) v - A w (J v)`. The proof evaluates the Lie
-  brackets of the vector fields with constant coordinates in that chart and of their images
-  under `J`.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_fderiv`: on a vector space, compute the
-  tensor from a local formula for `J` using real derivatives and Mathlib's bracket sign.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_model_eq_zero_iff`: on a vector space,
+  $`T^{1,0}_x M` and $`T^{0,1}_x M` of the complexified $`J`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`: the
+  Nijenhuis tensor through the derivative of $`J` read in a chart,
+  $`N_J(v, w) = A(Jv)(w) + A(v)(Jw) - A(Jw)(v) - A(w)(Jv)`. The proof evaluates the Lie brackets
+  of the vector fields with constant coordinates in that chart and of their images under $`J`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_fderiv`: on a vector space, compute
+  the tensor from a local formula for $`J` using real derivatives and Mathlib's bracket sign.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_model_eq_zero_iff`: on a vector space,
   tensor vanishing is equivalent to pointwise vanishing in the model-space instances.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_const`: a constant almost complex structure on
-  a vector space has vanishing Nijenhuis tensor.
-* `TauCeti.AlmostComplexStructure.nijenhuis_constSmooth`: the same for the constant structure
-  `AlmostComplexStructure.constSmooth` of a pointwise almost complex structure.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_const`: a constant almost complex
+  structure on a vector space has vanishing Nijenhuis tensor.
+* {forward}`TauCeti.AlmostComplexStructure.nijenhuis_constSmooth`: the same for the constant
+  structure
+  {name (full := TauCeti.AlmostComplexStructure.constSmooth)}`AlmostComplexStructure.constSmooth` of
+  a pointwise almost complex structure.
 
 ## Conventions
 
-The tensor is normalised as `N_J(X, Y) = [JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]`, with no factor
-`1/4` (some sources use `N_J / 4` instead). The normalisation and the overall sign vary between
-sources. Kobayashi and Nomizu define `N(X, Y) = 2 {[JX, JY] - [X, Y] - J[X, JY] - J[JX, Y]}`, which
-is twice `N_J` here, and the opposite overall sign `[X, Y] + J[JX, Y] + J[X, JY] - [JX, JY]` is also
-in common use. Statements about `N_J`, in this file and downstream, refer to this normalisation and
-change accordingly under the others: for instance, for a one-form `α` of type `(1,0)`, the
-`(0,2)`-part of `dα` is `α ∘ N_J / 4`
-(`TauCeti.SmoothForm.IsOfType.typeProjection_zero_two_mextDerivₗ_apply`, in
-`TauCeti.Geometry.Manifold.DifferentialForm.Nijenhuis`). The vanishing of the tensor does not
-depend on the convention.
+The tensor is normalised as $`N_J(X, Y) = [JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]`, with no factor
+$`1/4` (some sources use $`N_J / 4` instead). The normalisation and the overall sign vary between
+sources. Kobayashi and Nomizu define $`N(X, Y) = 2 \{[JX, JY] - [X, Y] - J[X, JY] - J[JX, Y]\}`,
+which is twice $`N_J` here, and the opposite overall sign $`[X, Y] + J[JX, Y] + J[X, JY] - [JX, JY]`
+is also in common use. Statements about $`N_J`, in this file and downstream, refer to this
+normalisation and change accordingly under the others: for instance, for a one-form $`\alpha` of
+type $`(1,0)`, the $`(0,2)`-part of $`d\alpha` is $`\alpha \circ N_J / 4`
+({name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Nijenhuis")}`TauCeti.SmoothForm.IsOfType.typeProjection_zero_two_mextDerivₗ_apply`,
+in {module -checked}`TauCeti.Geometry.Manifold.DifferentialForm.Nijenhuis`). The vanishing of the
+tensor does not depend on the convention.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 2.6.
-* Shoshichi Kobayashi and Katsumi Nomizu, *Foundations of Differential Geometry, Volume II*,
+* Shoshichi Kobayashi and Katsumi Nomizu, _Foundations of Differential Geometry, Volume II_,
   Wiley, 1969, Chapter IX, Section 2.
 -/
 
@@ -107,8 +110,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   (J : SmoothAlmostComplexStructure I M) {x : M}
 
-/-- The Nijenhuis expression `[JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]` on vector fields, as a bare
-function. Use the tensor `SmoothAlmostComplexStructure.nijenhuis` instead. -/
+/-- The Nijenhuis expression $`[JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]` on vector fields, as a bare
+function. Use the tensor {forward}`SmoothAlmostComplexStructure.nijenhuis` instead. -/
 private def nijenhuisAux (X Y : Π x : M, TangentSpace I x) (x : M) : TangentSpace I x :=
   mlieBracket I (fun y ↦ J y (X y)) (fun y ↦ J y (Y y)) x - mlieBracket I X Y x -
     J x (mlieBracket I (fun y ↦ J y (X y)) Y x) - J x (mlieBracket I X (fun y ↦ J y (Y y)) x)
@@ -121,7 +124,7 @@ private lemma nijenhuisAux_swap (X Y : Π x : M, TangentSpace I x) :
     mlieBracket_swap_apply (V := X) (W := fun y ↦ J y (Y y)), map_neg, map_neg]
   abel
 
-/-- Replacing `X` by `J X` in the Nijenhuis expression multiplies it by `-J`. -/
+/-- Replacing {lean}`X` by $`J X` in the Nijenhuis expression multiplies it by $`-J`. -/
 private lemma nijenhuisAux_apply_left (X Y : Π x : M, TangentSpace I x) :
     J.nijenhuisAux (fun y ↦ J y (X y)) Y x = -J x (J.nijenhuisAux X Y x) := by
   -- `J (J X) = -X` pointwise; `← Pi.neg_def` folds the pointwise negation into `-X`, the form
@@ -129,8 +132,8 @@ private lemma nijenhuisAux_apply_left (X Y : Π x : M, TangentSpace I x) :
   simp only [nijenhuisAux, apply_apply, ← Pi.neg_def, mlieBracket_neg_left, map_sub, map_neg]
   abel
 
-/-- `J` preserves vector fields differentiable at `x`, in the form used by the Lie bracket
-lemmas. -/
+/-- {lean}`J` preserves vector fields differentiable at {lean}`x`, in the form used by the Lie
+bracket lemmas. -/
 private lemma mdifferentiableAt_apply_field {X : Π x : M, TangentSpace I x}
     (hX : MDiffAt (T% X) x) : MDiffAt (T% (fun y ↦ J y (X y))) x :=
   J.mdifferentiableAt_apply hX
@@ -174,9 +177,10 @@ end Complete
 
 variable [FiniteDimensional ℝ E]
 
-/-- The Nijenhuis tensor of a smooth almost complex structure `J` at a point `x`: the continuous
-bilinear map on `T_x M` whose value on the values at `x` of differentiable vector fields `X` and
-`Y` is `[JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]` at `x` (`nijenhuis_apply`). -/
+/-- The Nijenhuis tensor of a smooth almost complex structure {lean}`J` at a point {lean}`x`: the
+continuous bilinear map on $`T_x M` whose value on the values at {lean}`x` of differentiable vector
+fields $`X` and $`Y` is $`[JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]` at {lean}`x`
+({forward}`nijenhuis_apply`). -/
 def nijenhuis (x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] TangentSpace I x :=
   TensorialAt.mkHom₂ (J.nijenhuisAux · · x) x
     (fun Y _ ↦ J.nijenhuisAux_tensorial₁ Y) (fun X _ ↦ J.nijenhuisAux_tensorial₂ X)
@@ -186,8 +190,8 @@ private lemma nijenhuis_apply_eq_nijenhuisAux {X Y : Π x : M, TangentSpace I x}
     J.nijenhuis x (X x) (Y x) = J.nijenhuisAux X Y x :=
   TensorialAt.mkHom₂_apply _ _ hX hY
 
-/-- On vector fields differentiable at `x`, the Nijenhuis tensor is
-`N_J(X, Y) = [JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]`. -/
+/-- On vector fields differentiable at {lean}`x`, the Nijenhuis tensor is
+$`N_J(X, Y) = [JX, JY] - [X, Y] - J[JX, Y] - J[X, JY]`. -/
 theorem nijenhuis_apply {X Y : Π x : M, TangentSpace I x}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
     J.nijenhuis x (X x) (Y x) =
@@ -196,15 +200,16 @@ theorem nijenhuis_apply {X Y : Π x : M, TangentSpace I x}
         J x (mlieBracket I X (fun y ↦ J y (Y y)) x) :=
   J.nijenhuis_apply_eq_nijenhuisAux hX hY
 
-/-- Tangent vectors at `x` are values at `x` of vector fields differentiable there, so statements
-about the Nijenhuis tensor at `x` reduce to statements about the Nijenhuis expression. -/
+/-- Tangent vectors at {lean}`x` are values at {lean}`x` of vector fields differentiable there, so
+statements about the Nijenhuis tensor at {lean}`x` reduce to statements about the Nijenhuis
+expression. -/
 private lemma nijenhuis_apply_extend (v w : TangentSpace I x) :
     J.nijenhuis x v w = J.nijenhuisAux (extend E v) (extend E w) x := by
   unfold nijenhuis
   apply TensorialAt.mkHom₂_apply_eq_extend
 
 /-- The Nijenhuis tensor vanishes everywhere exactly when
-`[JX, JY] = [X, Y] + J[JX, Y] + J[X, JY]` for all vector fields differentiable at the point. -/
+$`[JX, JY] = [X, Y] + J[JX, Y] + J[X, JY]` for all vector fields differentiable at the point. -/
 theorem nijenhuis_eq_zero_iff :
     J.nijenhuis = 0 ↔ ∀ {X Y : Π x : M, TangentSpace I x} {x : M},
       MDiffAt (T% X) x → MDiffAt (T% Y) x →
@@ -233,8 +238,8 @@ theorem nijenhuis_antisymm (v w : TangentSpace I x) :
 theorem nijenhuis_self (v : TangentSpace I x) : J.nijenhuis x v v = 0 := by
   linear_combination (norm := module) (2⁻¹ : ℝ) • J.nijenhuis_antisymm v v
 
-/-- The Nijenhuis tensor anti-commutes with `J` in its first argument:
-`N_J(Jv, w) = -J N_J(v, w)`. -/
+/-- The Nijenhuis tensor anti-commutes with {lean}`J` in its first argument:
+$`N_J(Jv, w) = -J N_J(v, w)`. -/
 @[simp]
 theorem nijenhuis_apply_left (v w : TangentSpace I x) :
     J.nijenhuis x (J x v) w = -J x (J.nijenhuis x v w) := by
@@ -243,22 +248,22 @@ theorem nijenhuis_apply_left (v w : TangentSpace I x) :
   rw [J.nijenhuis_apply_eq_nijenhuisAux hJX (mdifferentiableAt_extend ..),
     J.nijenhuisAux_apply_left, nijenhuis_apply_extend]
 
-/-- The Nijenhuis tensor anti-commutes with `J` in its second argument:
-`N_J(v, Jw) = -J N_J(v, w)`. -/
+/-- The Nijenhuis tensor anti-commutes with {lean}`J` in its second argument:
+$`N_J(v, Jw) = -J N_J(v, w)`. -/
 @[simp]
 theorem nijenhuis_apply_right (v w : TangentSpace I x) :
     J.nijenhuis x v (J x w) = -J x (J.nijenhuis x v w) := by
   rw [nijenhuis_antisymm, nijenhuis_apply_left, J.nijenhuis_antisymm w v]
   simp
 
-/-- Applying `J` to both arguments of the Nijenhuis tensor changes its sign:
-`N_J(Jv, Jw) = -N_J(v, w)`. -/
+/-- Applying {lean}`J` to both arguments of the Nijenhuis tensor changes its sign:
+$`N_J(Jv, Jw) = -N_J(v, w)`. -/
 theorem nijenhuis_apply_both (v w : TangentSpace I x) :
     J.nijenhuis x (J x v) (J x w) = -J.nijenhuis x v w := by
   rw [nijenhuis_apply_left, nijenhuis_apply_right]
   simp
 
-/-- The almost complex structures `J` and `-J` have the same Nijenhuis tensor. -/
+/-- The almost complex structures {lean}`J` and $`-J` have the same Nijenhuis tensor. -/
 @[simp]
 theorem nijenhuis_neg : (-J).nijenhuis = J.nijenhuis := by
   funext x
@@ -272,12 +277,12 @@ theorem nijenhuis_neg : (-J).nijenhuis = J.nijenhuis := by
 
 /-! ### Type identities on the complexified tangent space
 
-Extend the Nijenhuis tensor complex-bilinearly to the complexification `ℂ ⊗[ℝ] T_x M`. By its
-anti-commutation with `J` in each argument, it maps two vectors of type `(0,1)` to a vector of
-type `(1,0)` and two vectors of type `(1,0)` to a vector of type `(0,1)`, and it vanishes on a
-vector of type `(1,0)` and one of type `(0,1)`. On the `(0,1)`- and `(1,0)`-parts of real
-tangent vectors, `N_J(v^(0,1), w^(0,1)) = N_J(v, w)^(1,0)` and
-`N_J(v^(1,0), w^(1,0)) = N_J(v, w)^(0,1)`. -/
+Extend the Nijenhuis tensor complex-bilinearly to the complexification
+$`\mathbb{C} \otimes_{\mathbb{R}} T_x M`. By its anti-commutation with $`J` in each argument, it
+maps two vectors of type $`(0,1)` to a vector of type $`(1,0)` and two vectors of type $`(1,0)` to a
+vector of type $`(0,1)`, and it vanishes on a vector of type $`(1,0)` and one of type $`(0,1)`. On
+the $`(0,1)`- and $`(1,0)`-parts of real tangent vectors, $`N_J(v^{0,1}, w^{0,1}) = N_J(v, w)^{1,0}`
+and $`N_J(v^{1,0}, w^{1,0}) = N_J(v, w)^{0,1}`. -/
 
 section Complexification
 
@@ -285,21 +290,21 @@ open LinearMap (BilinMap)
 open Module.End
 open scoped TensorProduct
 
-/-- `N_J(Jv, w) = -J N_J(v, w)`, in the form consumed by the complexification lemmas. -/
+/-- $`N_J(Jv, w) = -J N_J(v, w)`, in the form consumed by the complexification lemmas. -/
 private lemma toLinearMap₁₂_nijenhuis_apply_left (v w : TangentSpace I x) :
     (J.nijenhuis x).toLinearMap₁₂ (J.almostComplexStructureAt x v) w =
       -J.almostComplexStructureAt x ((J.nijenhuis x).toLinearMap₁₂ v w) := by
   simp
 
-/-- `N_J(v, Jw) = -J N_J(v, w)`, in the form consumed by the complexification lemmas. -/
+/-- $`N_J(v, Jw) = -J N_J(v, w)`, in the form consumed by the complexification lemmas. -/
 private lemma toLinearMap₁₂_nijenhuis_apply_right (v w : TangentSpace I x) :
     (J.nijenhuis x).toLinearMap₁₂ v (J.almostComplexStructureAt x w) =
       -J.almostComplexStructureAt x ((J.nijenhuis x).toLinearMap₁₂ v w) := by
   simp
 
-/-- The complex-bilinear extension of the Nijenhuis tensor maps an eigenvector of the
-complexified `J` for the eigenvalue `μ` in its first argument into the eigenspace for `-μ`. In
-particular it maps a vector of type `(0,1)` and any second vector to a vector of type `(1,0)`. -/
+/-- The complex-bilinear extension of the Nijenhuis tensor maps an eigenvector of the complexified
+{lean}`J` for the eigenvalue {lean}`μ` in its first argument into the eigenspace for $`-\mu`. In
+particular it maps a vector of type $`(0,1)` and any second vector to a vector of type $`(1,0)`. -/
 theorem baseChange_nijenhuis_mem_eigenspace_neg_of_mem_left {μ : ℂ}
     {X : ℂ ⊗[ℝ] TangentSpace I x}
     (hX : X ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) μ)
@@ -309,8 +314,8 @@ theorem baseChange_nijenhuis_mem_eigenspace_neg_of_mem_left {μ : ℂ}
   (J.almostComplexStructureAt x).bilinMap_baseChange_mem_eigenspace_neg_of_mem_left
     J.toLinearMap₁₂_nijenhuis_apply_left hX Y
 
-/-- The complex-bilinear extension of the Nijenhuis tensor maps an eigenvector of the
-complexified `J` for the eigenvalue `μ` in its second argument into the eigenspace for `-μ`. -/
+/-- The complex-bilinear extension of the Nijenhuis tensor maps an eigenvector of the complexified
+{lean}`J` for the eigenvalue {lean}`μ` in its second argument into the eigenspace for $`-\mu`. -/
 theorem baseChange_nijenhuis_mem_eigenspace_neg_of_mem_right (X : ℂ ⊗[ℝ] TangentSpace I x)
     {μ : ℂ} {Y : ℂ ⊗[ℝ] TangentSpace I x}
     (hY : Y ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) μ) :
@@ -319,8 +324,8 @@ theorem baseChange_nijenhuis_mem_eigenspace_neg_of_mem_right (X : ℂ ⊗[ℝ] T
   (J.almostComplexStructureAt x).bilinMap_baseChange_mem_eigenspace_neg_of_mem_right
     J.toLinearMap₁₂_nijenhuis_apply_right X hY
 
-/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on a vector of type `(1,0)`
-and a vector of type `(0,1)`. -/
+/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on a vector of type $`(1,0)`
+and a vector of type $`(0,1)`. -/
 theorem baseChange_nijenhuis_eq_zero_of_mem_eigenspace_I_of_mem_neg_I
     {X Y : ℂ ⊗[ℝ] TangentSpace I x}
     (hX : X ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) Complex.I)
@@ -329,8 +334,8 @@ theorem baseChange_nijenhuis_eq_zero_of_mem_eigenspace_I_of_mem_neg_I
   (J.almostComplexStructureAt x).bilinMap_baseChange_eq_zero_of_mem_eigenspace_I_of_mem_neg_I
     J.toLinearMap₁₂_nijenhuis_apply_left J.toLinearMap₁₂_nijenhuis_apply_right hX hY
 
-/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on a vector of type `(0,1)`
-and a vector of type `(1,0)`. -/
+/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on a vector of type $`(0,1)`
+and a vector of type $`(1,0)`. -/
 theorem baseChange_nijenhuis_eq_zero_of_mem_eigenspace_neg_I_of_mem_I
     {X Y : ℂ ⊗[ℝ] TangentSpace I x}
     (hX : X ∈ eigenspace ((J.almostComplexStructureAt x).toLinearMap.baseChange ℂ) (-Complex.I))
@@ -339,8 +344,8 @@ theorem baseChange_nijenhuis_eq_zero_of_mem_eigenspace_neg_I_of_mem_I
   (J.almostComplexStructureAt x).bilinMap_baseChange_eq_zero_of_mem_eigenspace_neg_I_of_mem_I
     J.toLinearMap₁₂_nijenhuis_apply_left J.toLinearMap₁₂_nijenhuis_apply_right hX hY
 
-/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on the `(1,0)`-part of `v` and
-the `(0,1)`-part of `w`. -/
+/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on the $`(1,0)`-part of
+{lean}`v` and the $`(0,1)`-part of {lean}`w`. -/
 @[simp]
 theorem baseChange_nijenhuis_holomorphicPart_antiholomorphicPart (v w : TangentSpace I x) :
     BilinMap.baseChange ℂ (J.nijenhuis x).toLinearMap₁₂
@@ -349,8 +354,8 @@ theorem baseChange_nijenhuis_holomorphicPart_antiholomorphicPart (v w : TangentS
   (J.almostComplexStructureAt x).bilinMap_baseChange_holomorphicPart_antiholomorphicPart
     J.toLinearMap₁₂_nijenhuis_apply_left J.toLinearMap₁₂_nijenhuis_apply_right v w
 
-/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on the `(0,1)`-part of `v` and
-the `(1,0)`-part of `w`. -/
+/-- The complex-bilinear extension of the Nijenhuis tensor vanishes on the $`(0,1)`-part of
+{lean}`v` and the $`(1,0)`-part of {lean}`w`. -/
 @[simp]
 theorem baseChange_nijenhuis_antiholomorphicPart_holomorphicPart (v w : TangentSpace I x) :
     BilinMap.baseChange ℂ (J.nijenhuis x).toLinearMap₁₂
@@ -359,9 +364,9 @@ theorem baseChange_nijenhuis_antiholomorphicPart_holomorphicPart (v w : TangentS
   (J.almostComplexStructureAt x).bilinMap_baseChange_antiholomorphicPart_holomorphicPart
     J.toLinearMap₁₂_nijenhuis_apply_left J.toLinearMap₁₂_nijenhuis_apply_right v w
 
-/-- **The type identity of the Nijenhuis tensor.** Its complex-bilinear extension maps the
-`(0,1)`-parts of `v` and `w` to the `(1,0)`-part of `N_J(v, w)`:
-`N_J(v^(0,1), w^(0,1)) = N_J(v, w)^(1,0)`. -/
+/-- *The type identity of the Nijenhuis tensor.* Its complex-bilinear extension maps the
+$`(0,1)`-parts of {lean}`v` and {lean}`w` to the $`(1,0)`-part of $`N_J(v, w)`:
+$`N_J(v^{0,1}, w^{0,1}) = N_J(v, w)^{1,0}`. -/
 @[simp]
 theorem baseChange_nijenhuis_antiholomorphicPart_antiholomorphicPart (v w : TangentSpace I x) :
     BilinMap.baseChange ℂ (J.nijenhuis x).toLinearMap₁₂
@@ -372,8 +377,8 @@ theorem baseChange_nijenhuis_antiholomorphicPart_antiholomorphicPart (v w : Tang
     J.toLinearMap₁₂_nijenhuis_apply_left J.toLinearMap₁₂_nijenhuis_apply_right v w
 
 /-- The conjugate type identity of the Nijenhuis tensor: its complex-bilinear extension maps the
-`(1,0)`-parts of `v` and `w` to the `(0,1)`-part of `N_J(v, w)`:
-`N_J(v^(1,0), w^(1,0)) = N_J(v, w)^(0,1)`. -/
+$`(1,0)`-parts of {lean}`v` and {lean}`w` to the $`(0,1)`-part of $`N_J(v, w)`:
+$`N_J(v^{1,0}, w^{1,0}) = N_J(v, w)^{0,1}`. -/
 @[simp]
 theorem baseChange_nijenhuis_holomorphicPart_holomorphicPart (v w : TangentSpace I x) :
     BilinMap.baseChange ℂ (J.nijenhuis x).toLinearMap₁₂
@@ -394,9 +399,9 @@ open scoped Topology
 variable (x)
 
 omit [FiniteDimensional ℝ E] in
-/-- Along the inverse of the extended chart at `x`, the image under `J` of the vector field with
-constant coordinates `u` in the trivialization of the tangent bundle at `x` pulls back to
-`z ↦ J.inChart x z u` near the chart point. -/
+/-- Along the inverse of the extended chart at {lean}`x`, the image under {lean}`J` of the vector
+field with constant coordinates {lean}`u` in the trivialization of the tangent bundle at {lean}`x`
+pulls back to {lean}`fun z ↦ J.inChart x z u` near the chart point. -/
 private theorem mpullbackWithin_apply_symm_trivializationAt_eventuallyEq (u : E) :
     VectorField.mpullbackWithin 𝓘(ℝ, E) I (extChartAt I x).symm
         (fun y ↦ J y ((trivializationAt E (TangentSpace I) x).symm y u)) (Set.range I)
@@ -408,9 +413,9 @@ private theorem mpullbackWithin_apply_symm_trivializationAt_eventuallyEq (u : E)
   rw [(extChartAt I x).right_inv hz] at h
   rw [h, ← J.inChart_extChartAt_apply x hy, (extChartAt I x).right_inv hz]
 
-/-- **The Nijenhuis tensor in a chart.** Let `A` be the derivative at the chart point of the
-almost complex structure read in the chart at `x` (`SmoothAlmostComplexStructure.inChart`). Then
-`N_J(v, w) = A (J v) w + A v (J w) - A (J w) v - A w (J v)`. -/
+/-- *The Nijenhuis tensor in a chart.* Let $`A` be the derivative at the chart point of the almost
+complex structure read in the chart at {lean}`x` ({name}`SmoothAlmostComplexStructure.inChart`).
+Then $`N_J(v, w) = A(Jv)(w) + A(v)(Jw) - A(Jw)(v) - A(w)(Jv)`. -/
 theorem nijenhuis_apply_eq_fderivWithin_inChart (v w : TangentSpace I x) :
     J.nijenhuis x v w =
       fderivWithin ℝ (J.inChart x) (Set.range I) (extChartAt I x x) (J x v) w +
@@ -489,7 +494,7 @@ theorem SmoothAlmostComplexStructure.nijenhuis_model_eq_zero_iff
   simp only [ContinuousLinearMap.ext_iff, zero_apply]
 
 /-- In a vector space, the Nijenhuis tensor can be computed by differentiating the images of
-constant vector fields. The signs use the native bracket `[X,Y] = DY X - DX Y`. -/
+constant vector fields. The signs use the native bracket $`[X, Y] = DY(X) - DX(Y)`. -/
 theorem SmoothAlmostComplexStructure.nijenhuis_eq_fderiv
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, V) V) (A : V → V →L[ℝ] V)
     (x : V) (hA : (fun y ↦ (J.toEndomorphism y : V →L[ℝ] V)) =ᶠ[𝓝 x] A)

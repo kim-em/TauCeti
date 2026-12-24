@@ -14,79 +14,87 @@ import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chern
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.UnitaryFrame
 import TauCeti.Geometry.Symplectic.WittExtension
 import TauCeti.Topology.VectorBundle.Complex.RectangleTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index through two seamed cylinders and the torus they sweep
 
-Let `φ` be a diffeomorphism of a manifold `M` preserving a nondegenerate two-form `σ`, and let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its mapping torus, with projection `p` to the circle
-and vertical tangent bundle `V = ker dp`, a symplectic vector bundle for the fiber form `σ_v`. The
-Floer theory of `φ` is built on `φ⁻¹`-seamed paths, `γ 1 = φ⁻¹ (γ 0)`, whose seam map is
-`D = dφ⁻¹`. A seamed path `γ`, such as a seamed orbit, is graded through a smooth `φ⁻¹`-seamed
-cylinder `u` from `γ` to a reference path `γ₀` with a seamed reference frame `φ₀`
-(`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex`). Two such cylinders `u` and `u'` glue, `u` run
-backwards followed by `u'`, into a loop of seamed paths, which sweeps the torus
+Let $`\varphi` be a diffeomorphism of a manifold $`M` preserving a nondegenerate two-form $`\sigma`,
+and let $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its
+mapping torus, with projection $`p` to the circle and vertical tangent bundle $`V = \ker dp`, a
+symplectic vector bundle for the fiber form $`\sigma_v`. The Floer theory of $`\varphi` is built on
+$`\varphi^{-1}`-seamed paths, $`\gamma 1 = \varphi^{-1} (\gamma 0)`, whose seam map is
+$`D = d\varphi^{-1}`. A seamed path $`\gamma`, such as a seamed orbit, is graded through a smooth
+$`\varphi^{-1}`-seamed cylinder $`u` from $`\gamma` to a reference path $`\gamma_0` with a seamed
+reference frame $`\varphi_0` ({name}`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex`). Two such
+cylinders $`u` and $`u'` glue, $`u` run backwards followed by $`u'`, into a loop of seamed paths,
+which sweeps the torus
 
-`w (s, t) = [t, rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' (s, t)]`
+$`w(s, t) = [t, \operatorname{rectangleTrans}(u \circ ((s \mapsto 1 - s) \times \operatorname{id}), u')(s, t)]`
 
-in the mapping torus. This file proves the **cylinder-change law for seamed cylinders**
-(`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_eq_sub_two_mul_verticalTorusChernNumber`):
+in the mapping torus. This file proves the *cylinder-change law for seamed cylinders*
+({forward}`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_eq_sub_two_mul_verticalTorusChernNumber`):
 
-`CZ(Φ; u') = CZ(Φ; u) - 2 c₁(V)[w]`,
+$`\operatorname{CZ}(\Phi; u') = \operatorname{CZ}(\Phi; u) - 2 c_1(V)[w]`,
 
-where `c₁(V)[w]` is the first Chern number of `(V, σ_v)` on `w`
-(`TauCeti.SmoothMappingTorus.verticalTorusChernNumber`). This is the Chern part of the recapping
-law of the grading on the covers of a space of seamed paths: the swept torus is not a torus in `M`,
-and its Chern number need not vanish when `c₁` vanishes on the spheres and tori of `M`. It is the
-analogue of the cylinder-change law for cylinders between loops
-(`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber`), and its area
-counterpart is the recapping law of the action
-(`TauCeti.Floer.IsSmoothReferenceCylinder.areaTransgression_seamedTorusClassHom`).
+where $`c_1(V)[w]` is the first Chern number of $`(V, \sigma_v)` on $`w`
+({name}`TauCeti.SmoothMappingTorus.verticalTorusChernNumber`). This is the Chern part of the
+recapping law of the grading on the covers of a space of seamed paths: the swept torus is not a
+torus in $`M`, and its Chern number need not vanish when $`c_1` vanishes on the spheres and tori of
+$`M`. It is the analogue of the cylinder-change law for cylinders between loops
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder.Torus")}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber`),
+and its area counterpart is the recapping law of the action
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Seamed.Action")}`TauCeti.Floer.IsSmoothReferenceCylinder.areaTransgression_seamedTorusClassHom`).
 
-The proof extends frames over the cylinders, with complex structures on `V` in place of an almost
-complex structure on `M`, which would have to be invariant under `φ`.
+The proof extends frames over the cylinders, with complex structures on $`V` in place of an almost
+complex structure on $`M`, which would have to be invariant under $`\varphi`.
 
-* **Seam-compatible complex structures.** A complex structure `J` on `V` compatible with `σ_v`
-  (`TauCeti.SmoothMappingTorus.exists_compatible_restrictSymplecticForm_fiberForm_contMDiff`) pulls
-  back along the fibre inclusions `x ↦ [t, x]` to complex structures `K (t, ·)` on `TM`,
-  compatible with `σ` and depending on the time `t`, for which `dφ⁻¹` is complex linear from
-  `K (0, ·)` to `K (1, ·)` (`TauCeti.SmoothMappingTorus.verticalPullback`).
-* **Unitary frames.** Along each cylinder the complex-linear part `½ (L - K ∘ L ∘ i)`
-  (`TauCeti.complexLinearPart`) of a frame `L` complex linear for a fixed compatible almost complex
-  structure on `M` is a frame complex linear for `K`, and its unitarization is unitary
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_family`). This
-  applies since `K` carries continuous families of tangent vectors to continuous families
-  (`TauCeti.SmoothMappingTorus.continuous_verticalPullback_apply`).
-  Its restriction to `γ₀` gives a unitary reference frame carried along the seam by `dφ⁻¹`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`). The
+* *Seam-compatible complex structures.* A complex structure $`J` on $`V` compatible with $`\sigma_v`
+  ({name}`TauCeti.SmoothMappingTorus.exists_compatible_restrictSymplecticForm_fiberForm_contMDiff`)
+  pulls back along the fibre inclusions $`x \mapsto [t, x]` to complex structures $`K (t, \cdot)` on
+  $`TM`, compatible with $`\sigma` and depending on the time $`t`, for which $`d\varphi^{-1}` is
+  complex linear from $`K (0, \cdot)` to $`K (1, \cdot)`
+  ({name}`TauCeti.SmoothMappingTorus.verticalPullback`).
+* *Unitary frames.* Along each cylinder the complex-linear part
+  $`\tfrac{1}{2} (L - K \circ L \circ i)` ({name}`TauCeti.complexLinearPart`) of a frame $`L`
+  complex linear for a fixed compatible almost complex structure on $`M` is a frame complex linear
+  for $`K`, and its unitarization is unitary
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_of_family`). This
+  applies since $`K` carries continuous families of tangent vectors to continuous families
+  ({name}`TauCeti.SmoothMappingTorus.continuous_verticalPullback_apply`). Its restriction to
+  $`\gamma_0` gives a unitary reference frame carried along the seam by $`d\varphi^{-1}`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`). The
   correction of frames of seamed cylinders keeps time-dependent complex structures
-  (`TauCeti.IsSmoothSeamedCylinder.exists_isSeamedCylinderFrame_of_isSymplecticFrame`), so both
-  cylinders carry unitary frames `χ` and `χ'` extending it.
-* **The index.** Along `γ` the two frames differ by a loop `k` of complex automorphisms, and the
-  index read in `χ'` is the index read in `χ` plus twice the winding of `det k`
-  (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_mul_two_pi_eq_of_complex`).
-* **The Chern number.** The differentials of the fibre inclusions carry `χ` and `χ'` to frames of
-  the complex vector bundle `(V, J)` along the cylinders `[t, u (s, t)]` and `[t, u' (s, t)]`.
-  These are periodic in `t`, since `[1, φ⁻¹ x] = [0, x]` and the frames are carried along the seam
-  by `dφ⁻¹`; they agree along `γ₀` and differ by `k` along `γ`. So `2π c₁(V)[w]` is minus the
-  winding of `det k` (`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`).
-* **Reference frames.** Changing the reference frame shifts the indices through `u` and `u'` by
-  the same amount (`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_eq_add_maslovIndex`).
+  ({name}`TauCeti.IsSmoothSeamedCylinder.exists_isSeamedCylinderFrame_of_isSymplecticFrame`), so
+  both cylinders carry unitary frames $`\chi` and $`\chi'` extending it.
+* *The index.* Along $`\gamma` the two frames differ by a loop $`k` of complex automorphisms, and
+  the index read in $`\chi'` is the index read in $`\chi` plus twice the winding of $`\det k`
+  ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_mul_two_pi_eq_of_complex`).
+* *The Chern number.* The differentials of the fibre inclusions carry $`\chi` and $`\chi'` to frames
+  of the complex vector bundle $`(V, J)` along the cylinders $`[t, u(s, t)]` and $`[t, u'(s, t)]`.
+  These are periodic in $`t`, since $`[1, \varphi^{-1} x] = [0, x]` and the frames are carried along
+  the seam by $`d\varphi^{-1}`; they agree along $`\gamma_0` and differ by $`k` along $`\gamma`. So
+  $`2\pi c_1(V)[w]` is minus the winding of $`\det k`
+  ({name}`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`).
+* *Reference frames.* Changing the reference frame shifts the indices through $`u` and $`u'` by
+  the same amount ({name}`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_eq_add_maslovIndex`).
 
 ## Main results
 
-* `TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_eq_sub_two_mul_verticalTorusChernNumber`:
+* {forward}`TauCeti.IsSmoothSeamedCylinder.conleyZehnderIndex_eq_sub_two_mul_verticalTorusChernNumber`:
   the cylinder-change law for seamed cylinders.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
-  I*, J. Symplectic Geom. **3** (2005), 221–311, §3.1 (the covers of the space of sections of the
+  I*, J. Symplectic Geom. *3* (2005), 221–311, §3.1 (the covers of the space of sections of the
   mapping torus and their grading).
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*, Algebr. Geom.
-  Topol. **5** (2005), 301–354, §2 (the vertical tangent bundle of a mapping torus).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index in a trivialization and its
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_, Algebr. Geom.
+  Topol. *5* (2005), 301–354, §2 (the vertical tangent bundle of a mapping torus).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index in a trivialization and its
   change with the trivialization).
 -/
 
@@ -120,12 +128,13 @@ variable {f : M → M} {D : ∀ x : M, TangentSpace I x ≃L[ℝ] TangentSpace I
   {u : ℝ × ℝ → M}
 
 omit [FiniteDimensional ℝ E] in
-/-- **A seamed unitary reference frame.** Let `u` be a smooth `f`-seamed cylinder ending along the
-seamed path `γ₀`, `D` a seam map preserving `σ`, and `K (t, ·)` complex structures compatible with
-`σ` for which `D` is complex linear from `K (0, ·)` to `K (1, ·)`. A frame `Ψ` for `K` along `u`
-restricts to a complex frame along `γ₀`, whose seamed unitary frame
-(`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`) is a unitary frame
-`ψ₀` along `γ₀` with `ψ₀ 1 = D (γ₀ 0) ∘ ψ₀ 0`. -/
+/-- *A seamed unitary reference frame.* Let {lean}`u` be a smooth {lean}`f`-seamed cylinder ending
+along the seamed path {lean}`γ₀`, {lean}`D` a seam map preserving {lean}`σ`, and $`K (t, \cdot)`
+complex structures compatible with {lean}`σ` for which {lean}`D` is complex linear from
+$`K (0, \cdot)` to $`K (1, \cdot)`. A frame {lean}`Ψ` for {lean}`K` along {lean}`u` restricts to a
+complex frame along {lean}`γ₀`, whose seamed unitary frame
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_continuous_unitary_frame_seam`) is a unitary
+frame $`\psi_0` along {lean}`γ₀` with $`\psi_0 1 = D (\gamma_0 0) \circ \psi_0 0`. -/
 private theorem exists_unitary_seamed_frame (h : σ.IsNondegenerate)
     (hu : IsSmoothSeamedCylinder I f γ γ₀ u)
     (hDσ : ∀ x v w, σ.eval₂ (f x) (D x v) (D x w) = σ.eval₂ x v w)
@@ -162,12 +171,13 @@ private theorem exists_unitary_seamed_frame (h : σ.IsNondegenerate)
       exact (hDK _ v).trans (apply_congr_point K 1 hγ₀₁.symm _)) hcc hcK
   exact ⟨ψ₀, ⟨hψ₀c, fun t v w ↦ by rw [hψ₀σ, imInnerSymplecticForm_apply]⟩, hψ₀₁, hψ₀K⟩
 
-/-- **Complex frames of two seamed cylinders extending a common unitary reference frame.** For two
-smooth `f`-seamed cylinders `u` and `u'` from `γ` to `γ₀`, a seam map `D` preserving `σ`, and
-complex structures `K (t, ·)` compatible with `σ`, depending continuously on `(t, x)`, for which `D`
-is complex linear from `K (0, ·)` to `K (1, ·)`, there are a unitary reference frame `ψ₀` along
-`γ₀`, carried along the seam by `D`, and frames of both seamed cylinders extending it which are
-complex linear for `K (z.2, ·)`. -/
+/-- *Complex frames of two seamed cylinders extending a common unitary reference frame.* For two
+smooth {lean}`f`-seamed cylinders {lean}`u` and {lean}`u'` from {lean}`γ` to {lean}`γ₀`, a seam map
+{lean}`D` preserving {lean}`σ`, and complex structures $`K (t, \cdot)` compatible with {lean}`σ`,
+depending continuously on $`(t, x)`, for which {lean}`D` is complex linear from $`K (0, \cdot)` to
+$`K (1, \cdot)`, there are a unitary reference frame $`\psi_0` along {lean}`γ₀`, carried along the
+seam by {lean}`D`, and frames of both seamed cylinders extending it which are complex linear for
+$`K(z_2, \cdot)`, with $`z_2` the second coordinate of $`z`. -/
 private theorem exists_complex_isSeamedCylinderFrame [T2Space M] [SigmaCompactSpace M]
     [Fact (finrank ℝ E = 2 * finrank ℂ G)] (h : σ.IsNondegenerate) {u' : ℝ × ℝ → M}
     (hu : IsSmoothSeamedCylinder I f γ γ₀ u) (hu' : IsSmoothSeamedCylinder I f γ γ₀ u')
@@ -215,10 +225,11 @@ namespace SmoothMappingTorus
 
 variable [T2Space M] [LocallyCompactSpace M] {φ : M ≃ₘ⟮I, I⟯ M}
 
-/-- **Frames of the vertical bundle along a cylinder.** A frame `χ` of `TM` along a map `u` of the
-plane, complex linear for the pullback of a complex structure `J` on the vertical bundle, is carried
-by the differentials of the fibre inclusions `x ↦ [t, x]` to a frame `Θ` of the complex vector
-bundle `(V, J)` along `(s, t) ↦ [t, u (s, t)]`, continuous when `χ` is. -/
+/-- *Frames of the vertical bundle along a cylinder.* A frame {lean}`χ` of $`TM` along a map
+{lean}`u` of the plane, complex linear for the pullback of a complex structure {lean}`J` on the
+vertical bundle, is carried by the differentials of the fibre inclusions $`x \mapsto [t, x]` to a
+frame $`\Theta` of the complex vector bundle $`(V, J)` along $`(s, t) \mapsto [t, u (s, t)]`,
+continuous when {lean}`χ` is. -/
 private theorem exists_verticalFrame [Fact (finrank ℝ (Fin (finrank ℝ E) → ℝ) = 2 * finrank ℂ G)] :
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).vectorBundle
@@ -259,12 +270,14 @@ private theorem exists_verticalFrame [Fact (finrank ℝ (Fin (finrank ℝ E) →
   · rw [Bundle.ContinuousComplexStructure.totalSpaceHomeomorph_apply,
       ContinuousLinearEquiv.complexOfMapISmul_apply, hR]
 
-/-- **The clutching number of the swept torus from complex frames of two seamed cylinders.** Let
-`u` and `u'` be smooth `φ⁻¹`-seamed cylinders from `γ` to `γ₀`, and `χ`, `χ'` frames of them
-extending the same reference frame, complex linear for the pullback of a complex structure `J` on
-the vertical bundle, which differ along `γ` by a loop `k` of complex automorphisms. Then the torus
-`w = [t, rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' (s, t)]` swept in the mapping torus
-has `2π` times its clutching number for `J` equal to minus the winding of `det k`. -/
+/-- *The clutching number of the swept torus from complex frames of two seamed cylinders.* Let
+{lean}`u` and {lean}`u'` be smooth $`\varphi^{-1}`-seamed cylinders from {lean}`γ` to {lean}`γ₀`,
+and {lean}`χ`, {lean}`χ'` frames of them extending the same reference frame, complex linear for the
+pullback of a complex structure {lean}`J` on the vertical bundle, which differ along {lean}`γ` by a
+loop {lean}`k` of complex automorphisms. Then the torus
+{forward_lean}`w = [t, rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' (s, t)]` swept in the
+mapping torus has $`2\pi` times its clutching number for {lean}`J` equal to minus the winding of
+$`\det k`. -/
 private theorem torusClutchingNumber_mul_two_pi_eq
     [Fact (finrank ℝ (Fin (finrank ℝ E) → ℝ) = 2 * finrank ℂ G)] :
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
@@ -316,9 +329,10 @@ private theorem torusClutchingNumber_mul_two_pi_eq
     exact mk_mfderivMkEquiv_congr φ ((hu.apply_zero t).trans (hu'.apply_zero t).symm) _
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] in
-/-- The square glued from two smooth `φ⁻¹`-seamed cylinders from `γ` to `γ₀`, `u` run backwards
-followed by `u'`, sweeps a map of the torus into the mapping torus: it agrees on the left and right
-edges, where it runs along `γ₀`, and on the top and bottom edges, by the seam relation. -/
+/-- The square glued from two smooth $`\varphi^{-1}`-seamed cylinders from {lean}`γ` to {lean}`γ₀`,
+{lean}`u` run backwards followed by {lean}`u'`, sweeps a map of the torus into the mapping torus: it
+agrees on the left and right edges, where it runs along {lean}`γ₀`, and on the top and bottom edges,
+by the seam relation. -/
 private theorem rectangleTrans_mk_apply_eq {γ γ₀ : ℝ → M} {u u' : ℝ × ℝ → M}
     (hu : IsSmoothSeamedCylinder I φ.symm γ γ₀ u) (hu' : IsSmoothSeamedCylinder I φ.symm γ γ₀ u')
     {w : C(Fin 2 → unitInterval, SmoothMappingTorus φ)}
@@ -415,18 +429,20 @@ private theorem IsSmoothSeamedCylinder.exists_conleyZehnderIndex_eq_sub_two_mul
   refine mul_right_cancel₀ (by positivity : (2 * Real.pi : ℝ) ≠ 0) ?_
   linear_combination hm + 2 * hc
 
-/-- **The cylinder-change law for seamed cylinders.** Let `φ` be a diffeomorphism of `M` preserving
-a nondegenerate two-form `σ`, with mapping torus `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))`, let
-`D = dφ⁻¹` be the seam map of `φ⁻¹`-seamed paths, `γ₀` a reference path with a seamed symplectic
-frame `φ₀`, `φ₀ 1 = D (γ₀ 0) ∘ φ₀ 0`, and `u`, `u'` two smooth `φ⁻¹`-seamed cylinders from a
-seamed path `γ` to `γ₀`. Glued, `u` run backwards followed by `u'`, they sweep the torus
+/-- *The cylinder-change law for seamed cylinders.* Let {lean}`φ` be a diffeomorphism of {lean}`M`
+preserving a nondegenerate two-form {lean}`σ`, with mapping torus
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))`, let
+$`D = d\varphi^{-1}` be the seam map of $`\varphi^{-1}`-seamed paths, {lean}`γ₀` a reference path
+with a seamed symplectic frame {lean}`φ₀`, $`\varphi_0 1 = D (\gamma_0 0) \circ \varphi_0 0`, and
+{lean}`u`, {lean}`u'` two smooth $`\varphi^{-1}`-seamed cylinders from a seamed path {lean}`γ` to
+{lean}`γ₀`. Glued, {lean}`u` run backwards followed by {lean}`u'`, they sweep the torus
 
-`w (s, t) = [t, rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' (s, t)]`
+$`w(s, t) = [t, \operatorname{rectangleTrans}(u \circ ((s \mapsto 1 - s) \times \operatorname{id}), u')(s, t)]`
 
-in the mapping torus. Then for every continuous family `Φ` of linear maps along `γ` preserving `σ`,
-the Conley–Zehnder index of `Φ` through `u'` is its index through `u` minus twice the first Chern
-number of the vertical tangent bundle `(ker dp, σ_v)` of the mapping torus on `w`
-(`TauCeti.SmoothMappingTorus.verticalTorusChernNumber`). -/
+in the mapping torus. Then for every continuous family {lean}`Φ` of linear maps along {lean}`γ`
+preserving {lean}`σ`, the Conley–Zehnder index of {lean}`Φ` through {lean}`u'` is its index through
+{lean}`u` minus twice the first Chern number of the vertical tangent bundle $`(\ker dp, \sigma_v)`
+of the mapping torus on {lean}`w` ({name}`TauCeti.SmoothMappingTorus.verticalTorusChernNumber`). -/
 theorem IsSmoothSeamedCylinder.conleyZehnderIndex_eq_sub_two_mul_verticalTorusChernNumber
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (h : σ.IsNondegenerate)
     (hD : Continuous fun v : TangentBundle I M ↦

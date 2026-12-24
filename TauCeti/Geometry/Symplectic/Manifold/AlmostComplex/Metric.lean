@@ -13,59 +13,67 @@ import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Musical
 import TauCeti.Geometry.Symplectic.Complex.OrthonormalBasis
 import TauCeti.Geometry.Symplectic.Manifold.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures determined by a metric and a two-form
 
-Let `M` be a manifold with a smooth Riemannian metric `g` and let `σ` be a smooth two-form on `M`.
-The metric represents `σ` by a field of skew-adjoint endomorphisms `A` of the tangent spaces,
-`g(A u, w) = σ(u, w)` (`TauCeti.SmoothTwoForm.innerOperator`). At each point `A` is the
-contraction by the two-vector representing `σ` (`TauCeti.twoVectorContraction`), and the field `A`
-is smooth, being the sharp musical isomorphism of `g` composed with the flat map `u ↦ σ(u, ·)`.
+Let $`M` be a manifold with a smooth Riemannian metric $`g` and let $`\sigma` be a smooth two-form
+on $`M`. The metric represents $`\sigma` by a field of skew-adjoint endomorphisms $`A` of the
+tangent spaces, $`g(A u, w) = \sigma(u, w)` ({forward}`TauCeti.SmoothTwoForm.innerOperator`). At
+each point $`A` is the contraction by the two-vector representing $`\sigma`
+({name}`TauCeti.twoVectorContraction`), and the field $`A` is smooth, being the sharp musical
+isomorphism of $`g` composed with the flat map $`u \mapsto \sigma(u, \cdot)`.
 
-A smooth almost complex structure `J` with `g(u, v) = σ(u, J v)` is therefore `A` itself, so it is
-unique, and it is compatible with `σ`. On a four-manifold with an orientation, the pointwise
-characterization `TauCeti.exists_almostComplexStructure_inner_eq_iff` assembles into the
-following statement: such a `J` exists if and only if at every point `σ` is self-dual or
-anti-self-dual, `⋆σ = ±σ`, and has pointwise norm `|σ| = √2`. If the orientation is the
-symplectic orientation of `σ`, in the sense that `⟨⋆σ, σ⟩ > 0` at every point (equivalently,
-`σ ∧ σ` is a positive volume form), the condition is `⋆σ = σ` and `|σ| = √2`. Thus, for a
-symplectic form on an oriented four-manifold, these are exactly the metrics of the form
-`σ(·, J ·)` for a smooth `σ`-compatible `J`.
+A smooth almost complex structure $`J` with $`g(u, v) = \sigma(u, J v)` is therefore $`A` itself, so
+it is unique, and it is compatible with $`\sigma`. On a four-manifold with an orientation, the
+pointwise characterization {name}`TauCeti.exists_almostComplexStructure_inner_eq_iff` assembles into
+the following statement: such a $`J` exists if and only if at every point $`\sigma` is self-dual or
+anti-self-dual, $`\star\sigma = \pm\sigma`, and has pointwise norm $`|\sigma| = \sqrt{2}`. If the
+orientation is the symplectic orientation of $`\sigma`, in the sense that
+$`\langle \star\sigma, \sigma \rangle > 0` at every point (equivalently, $`\sigma \land \sigma` is a
+positive volume form), the condition is $`\star\sigma = \sigma` and $`|\sigma| = \sqrt{2}`. Thus,
+for a symplectic form on an oriented four-manifold, these are exactly the metrics of the form
+$`\sigma(\cdot, J \cdot)` for a smooth $`\sigma`-compatible $`J`.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.innerOperator`: the smooth endomorphism field `A` with
-  `g(A u, w) = σ(u, w)`.
+* {forward}`TauCeti.SmoothTwoForm.innerOperator`: the smooth endomorphism field $`A` with
+  $`g(A u, w) = \sigma(u, w)`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.inner_innerOperator_apply`: its defining property.
-* `TauCeti.SmoothAlmostComplexStructure.toEndomorphism_eq_innerOperator` and
-  `TauCeti.SmoothAlmostComplexStructure.eq_of_inner_eq`: a smooth `J` with
-  `g(u, v) = σ(u, J v)` is the operator of `σ`, so it is unique.
-* `TauCeti.SmoothAlmostComplexStructure.inner_apply_apply_of_inner_eq` and
-  `TauCeti.SmoothAlmostComplexStructure.inner_apply_left_of_inner_eq`: such a `J` is orthogonal,
-  and `g(J u, w) = σ(u, w)`.
-* `TauCeti.SmoothTwoForm.compatible_of_inner_eq`: such a `J` is compatible with `σ`.
-* `TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm_eq_of_inner_eq`: the Kähler two-form
-  `⟪J ·, ·⟫` of such a `J` is `σ`.
-* `TauCeti.SmoothAlmostComplexStructure.inner_eq_eval₂_kahlerTwoForm` and
-  `TauCeti.SmoothAlmostComplexStructure.compatible_kahlerTwoForm`: conversely, an orthogonal `J`
-  satisfies `g(u, v) = ω(u, J v)` for its Kähler two-form `ω`, which is therefore compatible with
-  `J`.
-* `TauCeti.SmoothTwoForm.exists_smoothAlmostComplexStructure_inner_eq_iff`: on an oriented
-  four-manifold, such a `J` exists if and only if `⋆σ = ±σ` and `|σ|² = 2` at every point.
-* `TauCeti.SmoothTwoForm.exists_smoothAlmostComplexStructure_inner_eq_iff_of_pos`: for the
-  symplectic orientation, it exists if and only if `⋆σ = σ` and `|σ|² = 2` at every point.
-* `TauCeti.SmoothAlmostComplexStructure.isCompatibleOrientation_of_symplectic`: when `σ` is
-  nondegenerate, `g(u, v) = σ(u, J v)`, and `o` agrees fibrewise with the symplectic orientation of
-  `σ`, `J` satisfies `IsCompatibleOrientation`.
+* {forward}`TauCeti.SmoothTwoForm.inner_innerOperator_apply`: its defining property.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.toEndomorphism_eq_innerOperator` and
+  {forward}`TauCeti.SmoothAlmostComplexStructure.eq_of_inner_eq`: a smooth $`J` with
+  $`g(u, v) = \sigma(u, J v)` is the operator of $`\sigma`, so it is unique.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.inner_apply_apply_of_inner_eq` and
+  {forward}`TauCeti.SmoothAlmostComplexStructure.inner_apply_left_of_inner_eq`: such a $`J` is
+  orthogonal, and $`g(J u, w) = \sigma(u, w)`.
+* {forward}`TauCeti.SmoothTwoForm.compatible_of_inner_eq`: such a $`J` is compatible with $`\sigma`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.kahlerTwoForm_eq_of_inner_eq`: the Kähler two-form
+  $`\langle J \cdot, \cdot \rangle` of such a $`J` is $`\sigma`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.inner_eq_eval₂_kahlerTwoForm` and
+  {forward}`TauCeti.SmoothAlmostComplexStructure.compatible_kahlerTwoForm`: conversely, an
+  orthogonal $`J` satisfies $`g(u, v) = \omega(u, J v)` for its Kähler two-form $`\omega`, which is
+  therefore compatible with $`J`.
+* {forward}`TauCeti.SmoothTwoForm.exists_smoothAlmostComplexStructure_inner_eq_iff`: on an oriented
+  four-manifold, such a $`J` exists if and only if $`\star\sigma = \pm\sigma` and $`|\sigma|^2 = 2`
+  at every point.
+* {forward}`TauCeti.SmoothTwoForm.exists_smoothAlmostComplexStructure_inner_eq_iff_of_pos`: for the
+  symplectic orientation, it exists if and only if $`\star\sigma = \sigma` and $`|\sigma|^2 = 2` at
+  every point.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isCompatibleOrientation_of_symplectic`: when
+  $`\sigma` is nondegenerate, $`g(u, v) = \sigma(u, J v)`, and $`o` agrees fibrewise with the
+  symplectic orientation of $`\sigma`, $`J` satisfies
+  {name}`TauCeti.SmoothAlmostComplexStructure.IsCompatibleOrientation`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford (2017).
-* S. K. Donaldson and P. B. Kronheimer, *The Geometry of Four-Manifolds*, Oxford (1990).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford (2017).
+* S. K. Donaldson and P. B. Kronheimer, _The Geometry of Four-Manifolds_, Oxford (1990).
 -/
 
 public section
@@ -83,14 +91,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 namespace SmoothTwoForm
 
-/-- A two-form at `x` is the inner product with the two-vector representing it:
-`σ(u, w) = ⟪F, u ∧ w⟫`. -/
+/-- A two-form at {lean}`x` is the inner product with the two-vector representing it:
+$`\sigma(u, w) = \langle F, u \wedge w \rangle`. -/
 private theorem eval₂_eq_inner (σ : SmoothTwoForm I M) (x : M) (u w : TangentSpace I x) :
     σ.eval₂ x u w =
       ⟪(alternatingFormEquiv (TangentSpace I x) 2).symm (σ.val x), ιMulti ℝ 2 ![u, w]⟫ := by
   rw [inner_alternatingFormEquiv_symm_ιMulti, SmoothBundleForm.eval₂_apply]
 
-/-- The operator of `σ` at a point: the contraction by the two-vector representing `σ`. -/
+/-- The operator of {lean}`σ` at a point: the contraction by the two-vector representing {lean}`σ`.
+-/
 private def innerOperatorAt (σ : SmoothTwoForm I M) (x : M) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   LinearMap.toContinuousLinearMap
@@ -132,25 +141,25 @@ private theorem contMDiff_innerOperatorAt (σ : SmoothTwoForm I M) :
   simp only [id, hcomp, g.inverse_apply]
   exact g.contMDiffOn_sharp le_rfl (σ.contMDiff_flat.contMDiffOn.clm_bundle_apply hframe)
 
-/-- **The operator of a two-form.** For a smooth two-form `σ` on a manifold with a smooth
-Riemannian metric `g`, the smooth field `A` of endomorphisms of the tangent spaces with
-`g(A u, w) = σ(u, w)` (`TauCeti.SmoothTwoForm.inner_innerOperator_apply`). At each point it is
-the contraction by the two-vector representing `σ`
-(`TauCeti.SmoothTwoForm.innerOperator_apply`). -/
+/-- *The operator of a two-form.* For a smooth two-form {lean}`σ` on a manifold with a smooth
+Riemannian metric $`g`, the smooth field $`A` of endomorphisms of the tangent spaces with
+$`g(A u, w) = \sigma(u, w)` ({forward}`TauCeti.SmoothTwoForm.inner_innerOperator_apply`). At each
+point it is the contraction by the two-vector representing {lean}`σ`
+({forward}`TauCeti.SmoothTwoForm.innerOperator_apply`). -/
 def innerOperator (σ : SmoothTwoForm I M) :
     ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x) where
   toFun := innerOperatorAt σ
   contMDiff_toFun := contMDiff_innerOperatorAt σ
 
-/-- The defining property of the operator of `σ`: `g(A u, w) = σ(u, w)`. -/
+/-- The defining property of the operator of {lean}`σ`: $`g(A u, w) = \sigma(u, w)`. -/
 @[simp]
 theorem inner_innerOperator_apply (σ : SmoothTwoForm I M) (x : M) (u w : TangentSpace I x) :
     ⟪σ.innerOperator x u, w⟫ = σ.eval₂ x u w :=
   inner_innerOperatorAt_apply σ x u w
 
-/-- At each point the operator of `σ` is the contraction `u ↦ u ⌟ F` by the two-vector `F`
-representing `σ`, through `σ(u, w) = ⟪F, u ∧ w⟫`. -/
+/-- At each point the operator of {lean}`σ` is the contraction $`u \mapsto u \lrcorner F` by the
+two-vector $`F` representing {lean}`σ`, through $`\sigma(u, w) = \langle F, u \wedge w \rangle`. -/
 theorem innerOperator_apply (σ : SmoothTwoForm I M) (x : M) (u : TangentSpace I x) :
     σ.innerOperator x u =
       twoVectorContraction ((alternatingFormEquiv (TangentSpace I x) 2).symm (σ.val x)) u :=
@@ -158,7 +167,7 @@ theorem innerOperator_apply (σ : SmoothTwoForm I M) (x : M) (u : TangentSpace I
 
 end SmoothTwoForm
 
-/-! ### Almost complex structures with `g(u, v) = σ(u, J v)` -/
+/-! ### Almost complex structures with $`g(u, v) = \sigma(u, J v)` -/
 
 variable {σ : SmoothTwoForm I M} {J K : SmoothAlmostComplexStructure I M}
 
@@ -178,7 +187,7 @@ theorem inner_apply_left_eq_neg_swap
           hJ x a b) u v)
 
 omit [FiniteDimensional ℝ E] in
-/-- A smooth almost complex structure with `g(u, v) = σ(u, J v)` is orthogonal. -/
+/-- A smooth almost complex structure with $`g(u, v) = \sigma(u, J v)` is orthogonal. -/
 theorem inner_apply_apply_of_inner_eq
     (hJ : ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (J x v)) (x : M) (u v : TangentSpace I x) :
     ⟪J x u, J x v⟫ = ⟪u, v⟫ := by
@@ -186,8 +195,8 @@ theorem inner_apply_apply_of_inner_eq
     ← SmoothBundleForm.eval₂_swap, ← hJ, real_inner_comm]
 
 omit [FiniteDimensional ℝ E] in
-/-- A smooth almost complex structure with `g(u, v) = σ(u, J v)` represents `σ` through the
-metric: `g(J u, w) = σ(u, w)`. -/
+/-- A smooth almost complex structure with $`g(u, v) = \sigma(u, J v)` represents {lean}`σ` through
+the metric: $`g(J u, w) = \sigma(u, w)`. -/
 theorem inner_apply_left_of_inner_eq
     (hJ : ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (J x v)) (x : M) (u w : TangentSpace I x) :
     ⟪J x u, w⟫ = σ.eval₂ x u w := by
@@ -200,8 +209,9 @@ end SmoothAlmostComplexStructure
 namespace SmoothTwoForm
 
 omit [FiniteDimensional ℝ E] in
-/-- **Compatibility.** A smooth almost complex structure with `g(u, v) = σ(u, J v)` is
-compatible with `σ`: `σ` is `J`-invariant, and `σ(v, J v) = g(v, v) > 0` for `v ≠ 0`. -/
+/-- *Compatibility.* A smooth almost complex structure with $`g(u, v) = \sigma(u, J v)` is
+compatible with {lean}`σ`: {lean}`σ` is {lean}`J`-invariant, and $`\sigma(v, J v) = g(v, v) > 0` for
+$`v \ne 0`. -/
 theorem compatible_of_inner_eq (hJ : ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (J x v)) :
     σ.Compatible J where
   invariant := invariant_iff.2 fun x u v ↦ by
@@ -216,8 +226,8 @@ end SmoothTwoForm
 namespace SmoothAlmostComplexStructure
 
 omit [FiniteDimensional ℝ E] in
-/-- **Uniqueness.** At most one smooth almost complex structure satisfies
-`g(u, v) = σ(u, J v)`. -/
+/-- *Uniqueness.* At most one smooth almost complex structure satisfies
+$`g(u, v) = \sigma(u, J v)`. -/
 theorem eq_of_inner_eq (hJ : ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (J x v))
     (hK : ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (K x v)) : J = K :=
   ext fun x u ↦ ext_inner_right ℝ fun w ↦ by
@@ -225,7 +235,8 @@ theorem eq_of_inner_eq (hJ : ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (J x v))
 
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- A smooth almost complex structure with `g(u, v) = σ(u, J v)` is the operator of `σ`. -/
+/-- A smooth almost complex structure with $`g(u, v) = \sigma(u, J v)` is the operator of {lean}`σ`.
+-/
 theorem toEndomorphism_eq_innerOperator (hJ : ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (J x v)) :
     J.toEndomorphism = σ.innerOperator := by
   have h (x : M) (u : TangentSpace I x) : J x u = σ.innerOperator x u :=
@@ -234,14 +245,16 @@ theorem toEndomorphism_eq_innerOperator (hJ : ∀ x u v, ⟪u, v⟫ = σ.eval₂
   ext x u
   exact h x u
 
-/-- **The Kähler form of a compatible metric.** If the metric of `M` is `g(u, w) = σ(u, J w)`,
-the Kähler two-form `⟪J ·, ·⟫` of `J` is `σ`. -/
+/-- *The Kähler form of a compatible metric.* If the metric of {lean}`M` is
+$`g(u, w) = \sigma(u, J w)`, the Kähler two-form $`\langle J \cdot, \cdot \rangle` of {lean}`J` is
+{lean}`σ`. -/
 theorem kahlerTwoForm_eq_of_inner_eq (hg : ∀ x u w, ⟪u, w⟫ = σ.eval₂ x u (J x w)) :
     J.kahlerTwoForm (inner_apply_apply_of_inner_eq hg) = σ :=
   SmoothBundleForm.ext_eval₂ fun x u w ↦ by
     rw [SmoothBundleForm.eval₂_apply, kahlerTwoForm_apply_two, inner_apply_left_of_inner_eq hg]
 
-/-- The metric of `M` is `⟪u, w⟫ = ω(u, J w)` for the Kähler two-form `ω` of an orthogonal `J`. -/
+/-- The metric of {lean}`M` is $`\langle u, w \rangle = \omega(u, J w)` for the Kähler two-form
+$`\omega` of an orthogonal {lean}`J`. -/
 theorem inner_eq_eval₂_kahlerTwoForm
     (hJ : ∀ (x : M) (u w : TangentSpace I x), ⟪J x u, J x w⟫ = ⟪u, w⟫) (x : M)
     (u w : TangentSpace I x) : ⟪u, w⟫ = (J.kahlerTwoForm hJ).eval₂ x u (J x w) := by
@@ -262,8 +275,8 @@ namespace SmoothTwoForm
 variable [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
   (o : Manifold.Orientation I M (Fin 4)) (σ : SmoothTwoForm I M)
 
-/-- The two-vector representing `⋆σ` at `x` is the Hodge star of the two-vector representing
-`σ`. -/
+/-- The two-vector representing $`\star\sigma` at {lean}`x` is the Hodge star of the two-vector
+representing {lean}`σ`. -/
 private theorem alternatingFormEquiv_symm_hodgeStar_apply (x : M) :
     letI := o.fact_finrank_tangentSpace x
     (alternatingFormEquiv (TangentSpace I x) 2).symm ((SmoothForm.hodgeStar o rfl σ).val x) =
@@ -273,12 +286,12 @@ private theorem alternatingFormEquiv_symm_hodgeStar_apply (x : M) :
   rw [LinearEquiv.symm_apply_eq, ← Orientation.formHodgeStar_alternatingFormEquiv,
     LinearEquiv.apply_symm_apply, ← RoughForm.hodgeStar_apply, ← SmoothForm.coe_hodgeStar]
 
-/-- **Compatible almost complex structures on a four-manifold.** On an oriented four-manifold
-with a smooth Riemannian metric `g`, a smooth two-form `σ` admits a smooth almost complex
-structure `J` with `g(u, v) = σ(u, J v)` if and only if at every point `σ` is self-dual or
-anti-self-dual, `⋆σ = ±σ`, and has pointwise norm `|σ| = √2`. Such a `J` is unique
-(`TauCeti.SmoothAlmostComplexStructure.eq_of_inner_eq`) and compatible with `σ`
-(`TauCeti.SmoothTwoForm.compatible_of_inner_eq`). -/
+/-- *Compatible almost complex structures on a four-manifold.* On an oriented four-manifold with a
+smooth Riemannian metric $`g`, a smooth two-form {lean}`σ` admits a smooth almost complex structure
+$`J` with $`g(u, v) = \sigma(u, J v)` if and only if at every point {lean}`σ` is self-dual or
+anti-self-dual, $`\star\sigma = \pm\sigma`, and has pointwise norm $`|\sigma| = \sqrt{2}`. Such a
+$`J` is unique ({name}`TauCeti.SmoothAlmostComplexStructure.eq_of_inner_eq`) and compatible with
+{lean}`σ` ({name}`TauCeti.SmoothTwoForm.compatible_of_inner_eq`). -/
 theorem exists_smoothAlmostComplexStructure_inner_eq_iff :
     (∃ J : SmoothAlmostComplexStructure I M, ∀ x u v, ⟪u, v⟫ = σ.eval₂ x u (J x v)) ↔
       ∀ x, ((SmoothForm.hodgeStar o rfl σ).val x = σ.val x ∨
@@ -321,11 +334,12 @@ theorem exists_smoothAlmostComplexStructure_inner_eq_iff :
     rw [eval₂_eq_inner]
     exact inner_eq_inner_ιMulti_twoVectorContraction (o.orientationAt x) _ hF hF₂ u v
 
-/-- **Compatible almost complex structures for the symplectic orientation.** On a four-manifold
-with a smooth Riemannian metric `g`, oriented so that `⟨⋆σ, σ⟩ > 0` at every point (that is,
-`σ ∧ σ = ⟨⋆σ, σ⟩ vol` is positive), a smooth two-form `σ` admits a smooth almost complex
-structure `J` with `g(u, v) = σ(u, J v)` if and only if `⋆σ = σ` and `σ` has pointwise norm
-`|σ| = √2`. -/
+/-- *Compatible almost complex structures for the symplectic orientation.* On a four-manifold with a
+smooth Riemannian metric $`g`, oriented so that $`\langle \star\sigma, \sigma \rangle > 0` at every
+point (that is, $`\sigma \wedge \sigma = \langle \star\sigma, \sigma \rangle \operatorname{vol}` is
+positive), a smooth two-form {lean}`σ` admits a smooth almost complex structure $`J` with
+$`g(u, v) = \sigma(u, J v)` if and only if $`\star\sigma = \sigma` and {lean}`σ` has pointwise norm
+$`|\sigma| = \sqrt{2}`. -/
 theorem exists_smoothAlmostComplexStructure_inner_eq_iff_of_pos
     (ho : ∀ x, 0 < alternatingFormInner (TangentSpace I x) 2
       ((SmoothForm.hodgeStar o rfl σ).val x) (σ.val x)) :
@@ -348,9 +362,9 @@ end SmoothTwoForm
 
 namespace SmoothAlmostComplexStructure
 
-/-- **Any nondegenerate two-form `σ` on an oriented Riemannian four-manifold whose associated
-bilinear form `σ(·, J ·)` is the bundle metric and whose symplectic orientation agrees with `o`
-satisfies `J.IsCompatibleOrientation o`.** -/
+/-- *Any nondegenerate two-form {lean}`σ` on an oriented Riemannian four-manifold whose associated
+bilinear form $`\sigma(\cdot, J \cdot)` is the bundle metric and whose symplectic orientation agrees
+with {lean}`o` satisfies {lean}`J.IsCompatibleOrientation o`.* -/
 theorem isCompatibleOrientation_of_symplectic {J : SmoothAlmostComplexStructure I M}
     (o : Manifold.Orientation I M (Fin 4)) {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
     (hg : ∀ (x : M) (v w : TangentSpace I x), ⟪v, w⟫ = σ.eval₂ x v (J x w))

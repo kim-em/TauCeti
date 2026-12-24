@@ -13,53 +13,63 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.Topology.Algebra.GroupAction.SliceChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic slices of a form whose kernel is the orbit tangent space
 
-Let a Lie group `G` act smoothly on a manifold `Z`, let `ι : Z → P` be a smooth map and `σ` a
-closed two-form on `P`, and suppose that at every point `y` of `Z` the kernel of the pulled back
-form `(ι^* σ)_y` is the orbit tangent space `𝔤 · y`. This is the situation of symplectic
-reduction: `Z` is a level of a moment map, `ι` is its inclusion, and the kernel formula
-`ker (ι^* σ)_y = 𝔤 · y` holds there. The form `ι^* σ` then becomes symplectic on every slice
-transverse to the orbits, and on the orbifold charts of `Z / G` built from such slices.
+Let a Lie group $`G` act smoothly on a manifold $`Z`, let $`\iota : Z \to P` be a smooth map and
+$`\sigma` a closed two-form on $`P`, and suppose that at every point $`y` of $`Z` the kernel of the
+pulled back form $`(\iota^* \sigma)_y` is the orbit tangent space $`\mathfrak{g} \cdot y`. This is
+the situation of symplectic reduction: $`Z` is a level of a moment map, $`\iota` is its inclusion,
+and the kernel formula $`\ker (\iota^* \sigma)_y = \mathfrak{g} \cdot y` holds there. The form
+$`\iota^* \sigma` then becomes symplectic on every slice transverse to the orbits, and on the
+orbifold charts of $`Z / G` built from such slices.
 
-* **Nondegeneracy on slices.** If `s : S → Z` has injective differential at `v`, with image a
-  complement of the kernel of `(ι^* σ)_{s v}`, then `(ι ∘ s)^* σ` is nondegenerate at `v`
-  (`TauCeti.SmoothTwoForm.eq_zero_of_forall_eval₂_mfderiv_slice_eq_zero`). When the slice map
-  `(g, v) ↦ g • s v` is a local diffeomorphism on `G × U`, the differential of `s` is injective
-  on `U` with image a complement of `𝔤 · s v`, so `(ι ∘ s)^* σ` is a symplectic form on `U`
-  (`TauCeti.SmoothTwoForm.isSymplectic_mpullback_slice`). The same holds for a map `s : X → Z`
-  from any boundaryless manifold `X` whose slice map is a local diffeomorphism `G × X → Z`, such as
-  a disjoint union of slices through countably many orbits
-  (`TauCeti.SmoothTwoForm.isSymplectic_mpullback_of_isLocalDiffeomorph_smul`).
-* **Orbifold charts.** If moreover the action is proper, `G` preserves `ι^* σ`, and the isotropy
-  algebra at `x` is trivial, the finite-isotropy slice theorem
-  (`ProperSMul.exists_slice_of_isotropy_eq_bot`) gives a slice `s : U → Z` through `x`, invariant
-  under the linear action of the finite stabilizer `K` of `x`, such that `v ↦ [s v]` identifies
-  `U / K` with an open subset of `Z / G`. On `U` the form `(ι ∘ s)^* σ` is a `K`-invariant
-  symplectic form (`TauCeti.SmoothTwoForm.exists_slice_isSymplectic_mpullback`).
+* *Nondegeneracy on slices.* If $`s : S \to Z` has injective differential at $`v`, with image a
+  complement of the kernel of $`(\iota^* \sigma)_{s(v)}`, then $`(\iota \circ s)^* \sigma` is
+  nondegenerate at $`v`
+  ({forward}`TauCeti.SmoothTwoForm.eq_zero_of_forall_eval₂_mfderiv_slice_eq_zero`). When the slice
+  map $`(g, v) \mapsto g \cdot s v` is a local diffeomorphism on $`G \times U`, the differential of
+  $`s` is injective on $`U` with image a complement of $`\mathfrak{g} \cdot s v`, so
+  $`(\iota \circ s)^* \sigma` is a symplectic form on $`U`
+  ({forward}`TauCeti.SmoothTwoForm.isSymplectic_mpullback_slice`). The same holds for a map
+  $`s : X \to Z` from any boundaryless manifold $`X` whose slice map is a local diffeomorphism
+  $`G \times X \to Z`, such as a disjoint union of slices through countably many orbits
+  ({forward}`TauCeti.SmoothTwoForm.isSymplectic_mpullback_of_isLocalDiffeomorph_smul`).
+* *Orbifold charts.* If moreover the action is proper, $`G` preserves $`\iota^* \sigma`, and the
+  isotropy algebra at $`x` is trivial, the finite-isotropy slice theorem
+  ({name}`ProperSMul.exists_slice_of_isotropy_eq_bot`) gives a slice $`s : U \to Z` through $`x`,
+  invariant under the linear action of the finite stabilizer $`K` of $`x`, such that
+  $`v \mapsto [s v]` identifies $`U / K` with an open subset of $`Z / G`. On $`U` the form
+  $`(\iota \circ s)^* \sigma` is a $`K`-invariant symplectic form
+  ({forward}`TauCeti.SmoothTwoForm.exists_slice_isSymplectic_mpullback`).
 
 These statements are the common core of the orbifold charts of a reduced space at a locally free
-regular level (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_slice_isSymplectic_mpullback`)
+regular level
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LocallyFree")}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_slice_isSymplectic_mpullback`)
 and of the charts on the quotients of simple polytopes
-(`TauCeti.Toric.exists_slice_isSymplectic_mpullback`).
+({name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.Orbifold")}`TauCeti.Toric.exists_slice_isSymplectic_mpullback`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothTwoForm`.
+All declarations are in the namespace {name}`TauCeti.SmoothTwoForm`.
 
-* `eq_zero_of_forall_eval₂_mfderiv_slice_eq_zero`: the pulled back form is nondegenerate on a
-  complement of its kernel.
-* `isSymplectic_mpullback_of_isLocalDiffeomorph_smul`: it is symplectic on a manifold of slices
-  transverse to the orbits.
-* `isSymplectic_mpullback_slice`: it is symplectic on a slice transverse to the orbits.
-* `exists_slice_isSymplectic_mpullback`: at a locally free point, a finite-isotropy slice on which
-  it is a symplectic form invariant under the stabilizer.
+* {forward (full := TauCeti.SmoothTwoForm.eq_zero_of_forall_eval₂_mfderiv_slice_eq_zero)}`eq_zero_of_forall_eval₂_mfderiv_slice_eq_zero`:
+  the pulled back form is nondegenerate on a complement of its kernel.
+* {forward (full := TauCeti.SmoothTwoForm.isSymplectic_mpullback_of_isLocalDiffeomorph_smul)}`isSymplectic_mpullback_of_isLocalDiffeomorph_smul`:
+  it is symplectic on a manifold of slices transverse to the orbits.
+* {forward (full := TauCeti.SmoothTwoForm.isSymplectic_mpullback_slice)}`isSymplectic_mpullback_slice`:
+  it is symplectic on a slice transverse to the orbits.
+* {forward (full := TauCeti.SmoothTwoForm.exists_slice_isSymplectic_mpullback)}`exists_slice_isSymplectic_mpullback`:
+  at a locally free point, a finite-isotropy slice on which it is a symplectic form invariant under
+  the stabilizer.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 24.5 (reduction at values with finite stabilizers, and orbifolds).
 -/
 
@@ -83,10 +93,11 @@ variable {EZ HZ Z : Type*} [NormedAddCommGroup EZ] [NormedSpace ℝ EZ] [Topolog
 
 /-! ### Nondegeneracy on slices -/
 
-/-- **The pulled back form is nondegenerate on a complement of its kernel.** Let `s : S → Z` have
-injective differential at `v`, with image a complement of the kernel of `ι^* σ` at `s v`. Then the
-pullback of `σ` along `ι ∘ s` is nondegenerate at `v`: a tangent vector `w` at `v` with
-`σ(d(ι ∘ s) w, d(ι ∘ s) w') = 0` for every `w'` is zero. -/
+/-- *The pulled back form is nondegenerate on a complement of its kernel.* Let $`s : S \to Z` have
+injective differential at {lean}`v`, with image a complement of the kernel of $`\iota^* \sigma` at
+{lean}`s v`. Then the pullback of {lean}`σ` along $`\iota \circ s` is nondegenerate at {lean}`v`: a
+tangent vector {lean}`w` at {lean}`v` with $`\sigma(d(\iota \circ s) w, d(\iota \circ s) w') = 0`
+for every $`w'` is zero. -/
 theorem eq_zero_of_forall_eval₂_mfderiv_slice_eq_zero {ES HS S : Type*} [NormedAddCommGroup ES]
     [NormedSpace ℝ ES] [TopologicalSpace HS] {J : ModelWithCorners ℝ ES HS} [TopologicalSpace S]
     [ChartedSpace HS S] (s : S → Z) {v : S} (hinj : Function.Injective (mfderiv J IZ s v))
@@ -123,13 +134,15 @@ variable {EG HG G : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [Topolog
   {IG : ModelWithCorners ℝ EG HG} [TopologicalSpace G] [ChartedSpace HG G] [Group G]
   [LieGroup IG ∞ G] [MulAction G Z] [ContMDiffSMul IG IZ ∞ G Z]
 
-/-- **The pulled back form is symplectic on a manifold of slices.** Let `σ` be closed, with
-`ker (ι^* σ)_y = 𝔤 · y` at every point `y` of `Z`, and let `s : X → Z` be a map from a
-boundaryless manifold `X` whose slice map `(g, x) ↦ g • s x` is a smooth local diffeomorphism
-`G × X → Z`. Then the pullback of `σ` to `X` along `ι ∘ s` is a symplectic form on `X`. Unlike in
-`TauCeti.SmoothTwoForm.isSymplectic_mpullback_slice`, `X` need not be an open subset of a vector
-space: it can be a disjoint union of slices through countably many orbits, as in
-`TauCeti.exists_isLocalDiffeomorph_smul_sigma_of_isotropy_eq_bot`. -/
+/-- *The pulled back form is symplectic on a manifold of slices.* Let {lean}`σ` be closed, with
+$`\ker (\iota^* \sigma)_y = \mathfrak{g} \cdot y` at every point $`y` of {lean}`Z`, and let
+$`s : X \to Z` be a map from a boundaryless manifold {lean}`X` whose slice map
+$`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism $`G \times X \to Z`. Then the
+pullback of {lean}`σ` to {lean}`X` along $`\iota \circ s` is a symplectic form on {lean}`X`. Unlike
+in {forward}`TauCeti.SmoothTwoForm.isSymplectic_mpullback_slice`, {lean}`X` need not be an open
+subset of a vector space: it can be a disjoint union of slices through countably many orbits, as in
+{name (scope := "TauCeti.Geometry.Manifold.GroupAction.Slice.Cover")}`TauCeti.exists_isLocalDiffeomorph_smul_sigma_of_isotropy_eq_bot`.
+-/
 theorem isSymplectic_mpullback_of_isLocalDiffeomorph_smul [CompleteSpace EG] [CompleteSpace EZ]
     (hσ : σ.IsClosed)
     (hker : ∀ y, LinearMap.ker ((SmoothForm.mpullback ι hι σ).bilinFormAt y) =
@@ -150,10 +163,11 @@ theorem isSymplectic_mpullback_of_isLocalDiffeomorph_smul [CompleteSpace EG] [Co
   exact eq_zero_of_forall_eval₂_mfderiv_slice_eq_zero hι σ s hinj (hker (s x) ▸ hcompl) w
     fun w' ↦ (SmoothForm.eval₂_mpullback _ _ σ x w w').symm.trans (hw w')
 
-/-- **The pulled back form is symplectic on slices.** Let `σ` be closed, with
-`ker (ι^* σ)_y = 𝔤 · y` at every point `y` of `Z`, and let `s : W → Z` have slice map
-`(g, v) ↦ g • s v` a local diffeomorphism on `G × U`, for an open subset `U` of `W`. Then the
-pullback of `σ` to `U` along `ι ∘ s` is a symplectic form on `U`. -/
+/-- *The pulled back form is symplectic on slices.* Let {lean}`σ` be closed, with
+$`\ker (\iota^* \sigma)_y = \mathfrak{g} \cdot y` at every point $`y` of {lean}`Z`, and let
+$`s : W \to Z` have slice map $`(g, v) \mapsto g \cdot s v` a local diffeomorphism on $`G \times U`,
+for an open subset {lean}`U` of {lean}`W`. Then the pullback of {lean}`σ` to {lean}`U` along
+$`\iota \circ s` is a symplectic form on {lean}`U`. -/
 theorem isSymplectic_mpullback_slice [CompleteSpace EG] [CompleteSpace EZ] (hσ : σ.IsClosed)
     (hker : ∀ y, LinearMap.ker ((SmoothForm.mpullback ι hι σ).bilinFormAt y) =
       (InfinitesimalAction.fundamental IG G IZ Z).orbitTangent y)
@@ -172,23 +186,26 @@ theorem isSymplectic_mpullback_slice [CompleteSpace EG] [CompleteSpace EZ] (hσ 
 
 /-! ### Symplectic slices at locally free points -/
 
-/-- **Symplectic orbifold charts at locally free points.** Let `G` act properly on `Z`, let `σ` be
-closed, with `G`-invariant pullback `ι^* σ` whose kernel at every point `y` is the orbit tangent
-space `𝔤 · y`, and let `x` be a point with trivial isotropy algebra. Then the stabilizer `K` of
-`x` is finite, and there are a complement `V` of `𝔤 · x` in `T_x Z`, the representation `ρ` of `K`
-on `V` by the differentials `dk_x`, a slice `s : V → Z` through `s 0 = x` with derivative the
-inclusion of `V` at `0`, and an open neighbourhood `U` of `0` in `V`, such that
+/-- *Symplectic orbifold charts at locally free points.* Let {lean}`G` act properly on {lean}`Z`,
+let {lean}`σ` be closed, with {lean}`G`-invariant pullback $`\iota^* \sigma` whose kernel at every
+point $`y` is the orbit tangent space $`\mathfrak{g} \cdot y`, and let {lean}`x` be a point with
+trivial isotropy algebra. Then the stabilizer $`K` of {lean}`x` is finite, and there are a
+complement $`V` of $`\mathfrak{g} \cdot x` in $`T_x Z`, the representation $`\rho` of $`K` on $`V`
+by the differentials $`dk_x`, a slice $`s : V \to Z` through $`s(0) = x` with derivative the
+inclusion of $`V` at $`0`, and an open neighbourhood $`U` of $`0` in $`V`, such that
 
-* the slice map `(g, v) ↦ g • s v` is a local diffeomorphism on `G × U`;
-* each `k ∈ K` maps `U` to itself by `ρ k`, through maps `r k : U → U`, and `s (ρ k v) = k • s v`;
-* for `v, w ∈ U`, an element `g ∈ G` carries `s v` to `s w` exactly when `g ∈ K` and `ρ g v = w`;
-* the map `v ↦ [s v]` from `U` to the orbit space `Z / G` is continuous and open;
-* the pullback of `σ` to `U` along `ι ∘ s` is a symplectic form on `U`, invariant under each
-  `r k`.
+* the slice map $`(g, v) \mapsto g \cdot s v` is a local diffeomorphism on $`G \times U`;
+* each $`k \in K` maps $`U` to itself by $`\rho k`, through maps $`r k : U \to U`, and
+  $`s(\rho(k)(v)) = k \cdot s(v)`;
+* for $`v, w \in U`, an element $`g \in G` carries $`s(v)` to $`s(w)` exactly when $`g \in K` and
+  $`\rho g v = w`;
+* the map $`v \mapsto [s v]` from $`U` to the orbit space $`Z / G` is continuous and open;
+* the pullback of {lean}`σ` to $`U` along $`\iota \circ s` is a symplectic form on $`U`, invariant
+  under each $`r(k)`.
 
-So `v ↦ [s v]` identifies `U / K` with an open neighbourhood of the orbit of `x` in `Z / G`: an
-orbifold chart, on which the pullback of `σ` along `ι ∘ s` is a symplectic form invariant under the
-arrows `ρ k`. Every element of `K` is retained. -/
+So $`v \mapsto [s v]` identifies $`U / K` with an open neighbourhood of the orbit of {lean}`x` in
+$`Z / G`: an orbifold chart, on which the pullback of {lean}`σ` along $`\iota \circ s` is a
+symplectic form invariant under the arrows $`\rho k`. Every element of $`K` is retained. -/
 theorem exists_slice_isSymplectic_mpullback [FiniteDimensional ℝ EG] [FiniteDimensional ℝ EZ]
     [IZ.Boundaryless] [ProperSMul G Z] (hσ : σ.IsClosed)
     (hker : ∀ y, LinearMap.ker ((SmoothForm.mpullback ι hι σ).bilinFormAt y) =

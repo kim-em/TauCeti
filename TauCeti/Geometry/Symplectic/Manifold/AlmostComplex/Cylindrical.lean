@@ -10,86 +10,101 @@ public import TauCeti.LinearAlgebra.TotallyReal.Basic
 import TauCeti.LinearAlgebra.TotallyReal.Finrank
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cylindrical almost complex structures on `(ℝ × ℝ) × M`
+# Cylindrical almost complex structures on $`(\mathbb{R} \times \mathbb{R}) \times M`
 
-Let `M` be a manifold with a two-form `τ`, for instance a Heegaard surface `Σ` with an area form,
-and write `(s, t)` for the coordinates of the plane `ℝ × ℝ`. In Lipshitz's cylindrical
-reformulation of Heegaard Floer homology the holomorphic curves live in
-`W = Σ × [0, 1]_s × ℝ_t`, inside the boundaryless manifold `(ℝ × ℝ) × Σ`, and they are holomorphic
-for almost complex structures `J` on `W` with the following three properties, among the conditions
-Lipshitz imposes (`TauCeti.SmoothAlmostComplexStructure.IsCylindrical`):
+Let $`M` be a manifold with a two-form $`\tau`, for instance a Heegaard surface $`\Sigma` with an
+area form, and write $`(s, t)` for the coordinates of the plane $`\mathbb{R} \times \mathbb{R}`. In
+Lipshitz's cylindrical reformulation of Heegaard Floer homology the holomorphic curves live in
+$`W = \Sigma \times [0, 1]_s \times \mathbb{R}_t`, inside the boundaryless manifold
+$`(\mathbb{R} \times \mathbb{R}) \times \Sigma`, and they are holomorphic for almost complex
+structures $`J` on $`W` with the following three properties, among the conditions Lipshitz imposes
+({forward}`TauCeti.SmoothAlmostComplexStructure.IsCylindrical`):
 
-* `J` is tamed by the split form `ds ∧ dt + τ`;
-* `J` is invariant under the translations `((s, t), x) ↦ ((s, t + c), x)`: these translations
-  are `J`-holomorphic;
-* `J ∂ₛ = ∂ₜ`.
+* $`J` is tamed by the split form $`ds \land dt + \tau`;
+* $`J` is invariant under the translations $`((s, t), x) \mapsto ((s, t + c), x)`: these
+  translations are $`J`-holomorphic;
+* $`J \partial_s = \partial_t`.
 
-The plane `ℝ × ℝ` carries its standard structure
-`(a, b) ↦ (-b, a)`, which sends `∂ₛ` to `∂ₜ`, and `ds ∧ dt` is the standard symplectic form of the
-plane, positive on `(∂ₛ, ∂ₜ)`.
+The plane $`\mathbb{R} \times \mathbb{R}` carries its standard structure $`(a, b) \mapsto (-b, a)`,
+which sends $`\partial_s` to $`\partial_t`, and $`ds \land dt` is the standard symplectic form of
+the plane, positive on $`(\partial_s, \partial_t)`.
 
-**Holomorphic projection.** For a structure with `J ∂ₛ = ∂ₜ`, the projection
-`(ℝ × ℝ) × M → ℝ × ℝ` onto the plane is pseudoholomorphic exactly when `J` preserves the tangent
-planes of `M`, a further condition of Lipshitz
-(`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_fst_iff_of_apply_stripTangent`). In
-that case `J` acts diagonally, by the standard structure on the plane and by its restriction to the
-tangent plane of `M` (`TauCeti.SmoothAlmostComplexStructure.apply_eq_of_isPseudoholomorphicAt_fst`).
+*Holomorphic projection.* For a structure with $`J \partial_s = \partial_t`, the projection
+$`(\mathbb{R} \times \mathbb{R}) \times M \to \mathbb{R} \times \mathbb{R}` onto the plane is
+pseudoholomorphic exactly when $`J` preserves the tangent planes of $`M`, a further condition of
+Lipshitz
+({forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_fst_iff_of_apply_stripTangent`).
+In that case $`J` acts diagonally, by the standard structure on the plane and by its restriction to
+the tangent plane of $`M`
+({forward}`TauCeti.SmoothAlmostComplexStructure.apply_eq_of_isPseudoholomorphicAt_fst`).
 
-Indeed `J ∂ₛ = ∂ₜ` forces `J ∂ₜ = -∂ₛ`, so `J` acts on the horizontal tangent vectors
-`a ∂ₛ + b ∂ₜ` as the standard structure (`TauCeti.SmoothAlmostComplexStructure.apply_stripTangent`),
-and the projection is holomorphic exactly when the vertical vectors have no horizontal image. Then
-`π ∘ u` is a holomorphic map to the plane for every `J`-holomorphic curve `u`. The same
-characterization for almost complex structures on a product `B × V` of normed spaces, without the
-condition `J ∂ₛ = ∂ₜ`, is `TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_fst_iff`.
+Indeed $`J \partial_s = \partial_t` forces $`J \partial_t = -\partial_s`, so $`J` acts on the
+horizontal tangent vectors $`a \partial_s + b \partial_t` as the standard structure
+({forward}`TauCeti.SmoothAlmostComplexStructure.apply_stripTangent`), and the projection is
+holomorphic exactly when the vertical vectors have no horizontal image. Then $`\pi \circ u` is a
+holomorphic map to the plane for every $`J`-holomorphic curve $`u`. The same characterization for
+almost complex structures on a product $`B \times V` of normed spaces, without the condition
+$`J \partial_s = \partial_t`, is
+{name (scope := "TauCeti.Geometry.Manifold.Complex.Family.Block")}`TauCeti.ComplexStructureFamily.isPseudoholomorphicAt_fst_iff`.
 
-**Totally real cylinders.** If moreover `M` is a surface, then at a point where the projection is
-holomorphic the plane spanned by `∂ₜ` and any nonzero tangent vector of `M` is maximal totally real
-(`TauCeti.SmoothAlmostComplexStructure.isMaximalTotallyReal_span_pair_stripTangent_symm_zero`).
-These planes are the tangent planes of the cylinders `α × {s} × ℝ` over curves `α` in `M`, so such
-cylinders are totally real boundary conditions, as for the cylinders `α × {1} × ℝ` and
-`β × {0} × ℝ` over the attaching curves of a Heegaard diagram.
+*Totally real cylinders.* If moreover $`M` is a surface, then at a point where the projection is
+holomorphic the plane spanned by $`\partial_t` and any nonzero tangent vector of $`M` is maximal
+totally real
+({forward}`TauCeti.SmoothAlmostComplexStructure.isMaximalTotallyReal_span_pair_stripTangent_symm_zero`).
+These planes are the tangent planes of the cylinders $`\alpha \times \{s\} \times \mathbb{R}` over
+curves $`\alpha` in $`M`, so such cylinders are totally real boundary conditions, as for the
+cylinders $`\alpha \times \{1\} \times \mathbb{R}` and $`\beta \times \{0\} \times \mathbb{R}` over
+the attaching curves of a Heegaard diagram.
 
-**Block structures.** The diagonal structures are the block structures
-`TauCeti.SmoothAlmostComplexStructure.prodFamily` with the standard horizontal block and a jointly
-smooth vertical family `K` of complex structures on the tangent spaces of `M`. Such a structure is
-cylindrical exactly when every member of `K` is tamed by `τ` and `K` does not depend on `t`
-(`TauCeti.SmoothAlmostComplexStructure.isCylindrical_prodFamily_iff`). In particular the product
-`std × j` of the standard structure with an almost complex structure `j` on `M` is cylindrical
-exactly when `τ` tames `j` (`TauCeti.SmoothAlmostComplexStructure.isCylindrical_prod_iff`), so
-cylindrical structures with holomorphic projection exist as soon as `τ` tames some almost complex
-structure `j` (`TauCeti.SmoothAlmostComplexStructure.exists_isCylindrical_isPseudoholomorphic_fst`).
-Such a `j` is assumed there, not constructed: this file does not produce a structure tamed by an
-area form.
+*Block structures.* The diagonal structures are the block structures
+{name}`TauCeti.SmoothAlmostComplexStructure.prodFamily` with the standard horizontal block and a
+jointly smooth vertical family $`K` of complex structures on the tangent spaces of $`M`. Such a
+structure is cylindrical exactly when every member of $`K` is tamed by $`\tau` and $`K` does not
+depend on $`t` ({forward}`TauCeti.SmoothAlmostComplexStructure.isCylindrical_prodFamily_iff`). In
+particular the product $`\operatorname{std} \times j` of the standard structure with an almost
+complex structure $`j` on $`M` is cylindrical exactly when $`\tau` tames $`j`
+({forward}`TauCeti.SmoothAlmostComplexStructure.isCylindrical_prod_iff`), so cylindrical structures
+with holomorphic projection exist as soon as $`\tau` tames some almost complex structure $`j`
+({forward}`TauCeti.SmoothAlmostComplexStructure.exists_isCylindrical_isPseudoholomorphic_fst`). Such
+a $`j` is assumed there, not constructed: this file does not produce a structure tamed by an area
+form.
 
 ## Main definitions
 
-* `TauCeti.stripTangent`: the horizontal tangent vector `a ∂ₛ + b ∂ₜ`, linear in `(a, b)`.
-* `TauCeti.SmoothAlmostComplexStructure.IsCylindrical`: cylindrical almost complex structures.
+* {forward}`TauCeti.stripTangent`: the horizontal tangent vector $`a \partial_s + b \partial_t`,
+  linear in $`(a, b)`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.IsCylindrical`: cylindrical almost complex
+  structures.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.apply_stripTangent`: if `J ∂ₛ = ∂ₜ`, then `J` sends
-  `a ∂ₛ + b ∂ₜ` to `-b ∂ₛ + a ∂ₜ`.
-* `TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_fst_iff_of_apply_stripTangent`:
-  the projection to the plane is pseudoholomorphic exactly when `J` preserves the vertical tangent
+* {forward}`TauCeti.SmoothAlmostComplexStructure.apply_stripTangent`: if
+  $`J \partial_s = \partial_t`, then $`J` sends $`a \partial_s + b \partial_t` to
+  $`-b \partial_s + a \partial_t`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_fst_iff_of_apply_stripTangent`:
+  the projection to the plane is pseudoholomorphic exactly when $`J` preserves the vertical tangent
   planes.
-* `TauCeti.SmoothAlmostComplexStructure.apply_eq_of_isPseudoholomorphicAt_fst`: such a `J` acts
-  diagonally.
-* `TauCeti.SmoothAlmostComplexStructure.isMaximalTotallyReal_span_pair_stripTangent_symm_zero`:
-  on a surface, the planes spanned by `∂ₜ` and a nonzero vertical vector are maximal totally real.
-* `TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_translation_prodFamily_iff`: a
-  translation of the plane by `c` is holomorphic for a block structure exactly when its vertical
+* {forward}`TauCeti.SmoothAlmostComplexStructure.apply_eq_of_isPseudoholomorphicAt_fst`: such a $`J`
+  acts diagonally.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isMaximalTotallyReal_span_pair_stripTangent_symm_zero`:
+  on a surface, the planes spanned by $`\partial_t` and a nonzero vertical vector are maximal
+  totally real.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_translation_prodFamily_iff`: a
+  translation of the plane by $`c` is holomorphic for a block structure exactly when its vertical
   family is invariant under that translation.
-* `TauCeti.SmoothAlmostComplexStructure.isCylindrical_prodFamily_iff`: block structures are
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isCylindrical_prodFamily_iff`: block structures are
   cylindrical exactly for translation-invariant tame vertical families.
-* `TauCeti.SmoothAlmostComplexStructure.isCylindrical_prod_iff`: the product with an almost
-  complex structure `j` on `M` is cylindrical exactly when `τ` tames `j`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isCylindrical_prod_iff`: the product with an almost
+  complex structure $`j` on $`M` is cylindrical exactly when $`\tau` tames $`j`.
 
 ## References
 
-* R. Lipshitz, *A cylindrical reformulation of Heegaard Floer homology*, Geom. Topol. 10 (2006),
+* R. Lipshitz, _A cylindrical reformulation of Heegaard Floer homology_, Geom. Topol. 10 (2006),
   955–1097, arXiv:math/0502404, Section 1.
 -/
 
@@ -103,8 +118,10 @@ namespace TauCeti
 variable {F H' M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   [TopologicalSpace H'] (I' : ModelWithCorners ℝ F H') [TopologicalSpace M] [ChartedSpace H' M]
 
-/-- The horizontal tangent vector `a ∂ₛ + b ∂ₜ` of `(ℝ × ℝ) × M` at `p`, for `(a, b) : ℝ × ℝ`:
-the vector with plane component `(a, b)` and zero component along `M`. It is linear in `(a, b)`. -/
+/-- The horizontal tangent vector $`a \partial_s + b \partial_t` of
+$`(\mathbb{R} \times \mathbb{R}) \times M` at {lean}`p`, for
+$`(a, b) : \mathbb{R} \times \mathbb{R}`: the vector with plane component $`(a, b)` and zero
+component along {lean}`M`. It is linear in $`(a, b)`. -/
 def stripTangent (p : (ℝ × ℝ) × M) : (ℝ × ℝ) →L[ℝ] TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I') p :=
   ((Manifold.tangentSpaceProdEquiv p).symm.toContinuousLinearMap).comp
     ((ContinuousLinearMap.inl ℝ (TangentSpace 𝓘(ℝ, ℝ × ℝ) p.1) (TangentSpace I' p.2)).comp
@@ -112,7 +129,8 @@ def stripTangent (p : (ℝ × ℝ) × M) : (ℝ × ℝ) →L[ℝ] TangentSpace (
 
 variable {I'}
 
-/-- The components of the horizontal tangent vector `a ∂ₛ + b ∂ₜ` are `(a, b)` and `0`. -/
+/-- The components of the horizontal tangent vector $`a \partial_s + b \partial_t` are $`(a, b)` and
+$`0`. -/
 -- Not `@[simp]`: `Manifold.tangentSpaceProdEquiv_apply` already rewrites the left-hand side.
 theorem tangentSpaceProdEquiv_stripTangent (p : (ℝ × ℝ) × M) (a : ℝ × ℝ) :
     Manifold.tangentSpaceProdEquiv p (stripTangent I' p a) =
@@ -120,7 +138,8 @@ theorem tangentSpaceProdEquiv_stripTangent (p : (ℝ × ℝ) × M) (a : ℝ × �
   simp only [stripTangent, ContinuousLinearMap.coe_comp, ContinuousLinearEquiv.coe_coe,
     Function.comp_apply, ContinuousLinearMap.inl_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- A tangent vector of `(ℝ × ℝ) × M` is the sum of its horizontal and vertical parts. -/
+/-- A tangent vector of $`(\mathbb{R} \times \mathbb{R}) \times M` is the sum of its horizontal and
+vertical parts. -/
 theorem stripTangent_add_symm_zero (p : (ℝ × ℝ) × M)
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I') p) :
     stripTangent I' p (NormedSpace.fromTangentSpace p.1 (Manifold.tangentSpaceProdEquiv p v).1) +
@@ -130,8 +149,9 @@ theorem stripTangent_add_symm_zero (p : (ℝ × ℝ) × M)
   rw [map_add, tangentSpaceProdEquiv_stripTangent, ContinuousLinearEquiv.apply_symm_apply,
     ContinuousLinearEquiv.symm_apply_apply, Prod.mk_add_mk, add_zero, zero_add]
 
-/-- The horizontal tangent vector `stripTangent I' p (a, b)` is `a ∂ₛ + b ∂ₜ`, for
-`∂ₛ = stripTangent I' p (1, 0)` and `∂ₜ = stripTangent I' p (0, 1)`. -/
+/-- The horizontal tangent vector {name}`stripTangent` of {lean}`I'`, {lean}`p` and $`(a, b)` is
+$`a \partial_s + b \partial_t`, for $`\partial_s` = {lean}`stripTangent I' p (1, 0)` and
+$`\partial_t` = {lean}`stripTangent I' p (0, 1)`. -/
 theorem stripTangent_eq_smul_add_smul (p : (ℝ × ℝ) × M) (a : ℝ × ℝ) :
     stripTangent I' p a = a.1 • stripTangent I' p (1, 0) + a.2 • stripTangent I' p (0, 1) := by
   rw [← map_smul, ← map_smul, ← map_add]
@@ -145,24 +165,26 @@ variable [IsManifold I' ∞ M]
 variable (J : SmoothAlmostComplexStructure (𝓘(ℝ, ℝ × ℝ).prod I') ((ℝ × ℝ) × M))
   (τ : SmoothTwoForm I' M)
 
-/-- An almost complex structure `J` on `(ℝ × ℝ) × M` is **cylindrical** for a two-form `τ` on `M`
-when it is tamed by the split form `ds ∧ dt + τ`, the translations `((s, t), x) ↦ ((s, t + c), x)`
-are `J`-holomorphic, and `J ∂ₛ = ∂ₜ`. For `M` a Heegaard surface with an area form `τ` these are
-among the conditions that Lipshitz imposes on the almost complex structures of the cylindrical
-reformulation of Heegaard Floer homology. -/
+/-- An almost complex structure {lean}`J` on $`(\mathbb{R} \times \mathbb{R}) \times M` is
+*cylindrical* for a two-form {lean}`τ` on {lean}`M` when it is tamed by the split form
+$`ds \land dt + \tau`, the translations $`((s, t), x) \mapsto ((s, t + c), x)` are
+{lean}`J`-holomorphic, and $`J \partial_s = \partial_t`. For {lean}`M` a Heegaard surface with an
+area form {lean}`τ` these are among the conditions that Lipshitz imposes on the almost complex
+structures of the cylindrical reformulation of Heegaard Floer homology. -/
 structure IsCylindrical : Prop where
-  /-- `J` is tamed by the split form `ds ∧ dt + τ`. -/
+  /-- {lean}`J` is tamed by the split form $`ds \land dt + \tau`. -/
   tames : ((stdSymplecticForm (V := ℝ)).constSmooth.prod τ).Tames J
-  /-- `J` is invariant under the translations in the `t` direction. -/
+  /-- {lean}`J` is invariant under the translations in the $`t` direction. -/
   isPseudoholomorphic_translation :
     ∀ c : ℝ, IsPseudoholomorphic J J (Prod.map (fun q : ℝ × ℝ ↦ q + (0, c)) (id : M → M))
-  /-- `J ∂ₛ = ∂ₜ`. -/
+  /-- $`J \partial_s = \partial_t`. -/
   apply_stripTangent_one_zero : ∀ p, J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1)
 
 variable {J τ}
 
-/-- If `J ∂ₛ = ∂ₜ`, then `J ∂ₜ = -∂ₛ`, and `J` sends the horizontal vector `a ∂ₛ + b ∂ₜ` to
-`-b ∂ₛ + a ∂ₜ`: on horizontal vectors it is the standard structure of the plane. -/
+/-- If $`J \partial_s = \partial_t`, then $`J \partial_t = -\partial_s`, and {lean}`J` sends the
+horizontal vector $`a \partial_s + b \partial_t` to $`-b \partial_s + a \partial_t`: on horizontal
+vectors it is the standard structure of the plane. -/
 theorem apply_stripTangent {p : (ℝ × ℝ) × M}
     (hJ : J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1)) (a : ℝ × ℝ) :
     J p (stripTangent I' p a) = stripTangent I' p (-a.2, a.1) := by
@@ -173,14 +195,15 @@ theorem apply_stripTangent {p : (ℝ × ℝ) × M}
   simp only [map_add, map_smul, hJ, ht, smul_neg, neg_smul]
   abel
 
-/-- A cylindrical structure sends `a ∂ₛ + b ∂ₜ` to `-b ∂ₛ + a ∂ₜ`. -/
+/-- A cylindrical structure sends $`a \partial_s + b \partial_t` to $`-b \partial_s + a \partial_t`.
+-/
 theorem IsCylindrical.apply_stripTangent (hJ : J.IsCylindrical τ) (p : (ℝ × ℝ) × M)
     (a : ℝ × ℝ) : J p (stripTangent I' p a) = stripTangent I' p (-a.2, a.1) :=
   SmoothAlmostComplexStructure.apply_stripTangent (hJ.apply_stripTangent_one_zero p) a
 
-/-- If `J ∂ₛ = ∂ₜ`, then `J` sends the horizontal tangent vector with plane component `u` to the
-horizontal tangent vector whose plane component is the image of `u` under the standard structure of
-the plane. -/
+/-- If $`J \partial_s = \partial_t`, then {lean}`J` sends the horizontal tangent vector with plane
+component {lean}`u` to the horizontal tangent vector whose plane component is the image of {lean}`u`
+under the standard structure of the plane. -/
 theorem tangentSpaceProdEquiv_apply_stripTangent {p : (ℝ × ℝ) × M}
     (hJ : J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1))
     (u : TangentSpace 𝓘(ℝ, ℝ × ℝ) p.1) :
@@ -191,10 +214,11 @@ theorem tangentSpaceProdEquiv_apply_stripTangent {p : (ℝ × ℝ) × M}
   refine Prod.ext ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p.1).injective ?_) rfl
   simp
 
-/-- **The projection to the plane is holomorphic exactly when `J` preserves the vertical tangent
-planes.** For a structure `J` on `(ℝ × ℝ) × M` with `J ∂ₛ = ∂ₜ`, the projection onto the plane is
-pseudoholomorphic at `p` for the standard structure of the plane if and only if `J` sends every
-vertical vector `(0, w)` at `p` to a vertical vector. -/
+/-- *The projection to the plane is holomorphic exactly when {lean}`J` preserves the vertical
+tangent planes.* For a structure {lean}`J` on $`(\mathbb{R} \times \mathbb{R}) \times M` with
+$`J \partial_s = \partial_t`, the projection onto the plane is pseudoholomorphic at {lean}`p` for
+the standard structure of the plane if and only if {lean}`J` sends every vertical vector $`(0, w)`
+at {lean}`p` to a vertical vector. -/
 theorem isPseudoholomorphicAt_fst_iff_of_apply_stripTangent {p : (ℝ × ℝ) × M}
     (hJ : J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1)) :
     IsPseudoholomorphicAt J (AlmostComplexStructure.product ℝ).constSmooth Prod.fst p ↔
@@ -218,7 +242,7 @@ theorem isPseudoholomorphicAt_fst_iff_of_apply_stripTangent {p : (ℝ × ℝ) ×
     rw [map_add, map_add, Prod.fst_add, tangentSpaceProdEquiv_apply_stripTangent hJ,
       h (Manifold.tangentSpaceProdEquiv p v).2, add_zero]
 
-/-- The projection to the plane is pseudoholomorphic exactly when `J` preserves the vertical
+/-- The projection to the plane is pseudoholomorphic exactly when {lean}`J` preserves the vertical
 tangent planes everywhere. -/
 theorem isPseudoholomorphic_fst_iff_of_apply_stripTangent
     (hJ : ∀ p, J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1)) :
@@ -229,9 +253,10 @@ theorem isPseudoholomorphic_fst_iff_of_apply_stripTangent
   simp only [isPseudoholomorphic_iff]
   exact forall_congr' fun p ↦ isPseudoholomorphicAt_fst_iff_of_apply_stripTangent (hJ p)
 
-/-- **Diagonal form.** If `J ∂ₛ = ∂ₜ` and the projection to the plane is pseudoholomorphic at `p`,
-then `J` acts at `p` diagonally: by the standard structure on the plane component and by its
-restriction to the vertical tangent plane on the component along `M`. -/
+/-- *Diagonal form.* If $`J \partial_s = \partial_t` and the projection to the plane is
+pseudoholomorphic at {lean}`p`, then {lean}`J` acts at {lean}`p` diagonally: by the standard
+structure on the plane component and by its restriction to the vertical tangent plane on the
+component along {lean}`M`. -/
 theorem apply_eq_of_isPseudoholomorphicAt_fst
     {p : (ℝ × ℝ) × M} (hJ : J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1))
     (hfst : IsPseudoholomorphicAt J (AlmostComplexStructure.product ℝ).constSmooth Prod.fst p)
@@ -250,8 +275,9 @@ theorem apply_eq_of_isPseudoholomorphicAt_fst
   · rw [Prod.fst_add, hv, add_zero]
   · rw [Prod.snd_add, zero_add]
 
-/-- The vertical block of `J` at a point where `J ∂ₛ = ∂ₜ` and the projection to the plane is
-holomorphic: a linear map `k` of the tangent space of `M` with `k² = -1` and `J (0, w) = (0, k w)`.
+/-- The vertical block of {lean}`J` at a point where $`J \partial_s = \partial_t` and the projection
+to the plane is holomorphic: a linear map $`k` of the tangent space of {lean}`M` with $`k^2 = -1`
+and $`J(0, w) = (0, k(w))`.
 -/
 private theorem exists_comp_eq_neg_id_and_apply_symm_zero {p : (ℝ × ℝ) × M}
     (hJ : J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1))
@@ -274,12 +300,14 @@ private theorem exists_comp_eq_neg_id_and_apply_symm_zero {p : (ℝ × ℝ) × M
   rw [hvert, hvert, ← map_neg, Prod.neg_mk, neg_zero] at h
   exact congrArg Prod.snd ((Manifold.tangentSpaceProdEquiv p).symm.injective h)
 
-/-- **Cylinders over curves are totally real.** Let `M` be a surface and `J` an almost complex
-structure on `(ℝ × ℝ) × M` with `J ∂ₛ = ∂ₜ` whose projection to the plane is pseudoholomorphic at
-`p`. For every nonzero tangent vector `v` of `M` at `p.2`, the plane spanned by `∂ₜ` and `v` is
-maximal totally real for `J` at `p`. These planes are the tangent planes of the cylinders
-`α × {s} × ℝ` over curves `α` of `M`, such as the boundary conditions `α × {1} × ℝ` and
-`β × {0} × ℝ` of the cylindrical reformulation of Heegaard Floer homology. -/
+/-- *Cylinders over curves are totally real.* Let {lean}`M` be a surface and {lean}`J` an almost
+complex structure on $`(\mathbb{R} \times \mathbb{R}) \times M` with $`J \partial_s = \partial_t`
+whose projection to the plane is pseudoholomorphic at {lean}`p`. For every nonzero tangent vector
+{lean}`v` of {lean}`M` at {lean}`p.2`, the plane spanned by $`\partial_t` and {lean}`v` is maximal
+totally real for {lean}`J` at {lean}`p`. These planes are the tangent planes of the cylinders
+$`\alpha \times \{s\} \times \mathbb{R}` over curves $`\alpha` of {lean}`M`, such as the boundary
+conditions $`\alpha \times \{1\} \times \mathbb{R}` and $`\beta \times \{0\} \times \mathbb{R}` of
+the cylindrical reformulation of Heegaard Floer homology. -/
 theorem isMaximalTotallyReal_span_pair_stripTangent_symm_zero
     (hF : Module.finrank ℝ F = 2) {p : (ℝ × ℝ) × M}
     (hJ : J p (stripTangent I' p (1, 0)) = stripTangent I' p (0, 1))
@@ -324,7 +352,7 @@ variable [FiniteDimensional ℝ F]
       (E := fun x : M ↦ TangentSpace I' x →L[ℝ] TangentSpace I' x)
       p.2 (K p).toLinearMap.toContinuousLinearMap))
 
-/-- A block structure with the standard horizontal block sends `∂ₛ` to `∂ₜ`. -/
+/-- A block structure with the standard horizontal block sends $`\partial_s` to $`\partial_t`. -/
 theorem prodFamily_apply_stripTangent_one_zero (p : (ℝ × ℝ) × M) :
     prodFamily (AlmostComplexStructure.product ℝ).constSmooth K hK p (stripTangent I' p (1, 0)) =
       stripTangent I' p (0, 1) := by
@@ -333,9 +361,9 @@ theorem prodFamily_apply_stripTangent_one_zero (p : (ℝ × ℝ) × M) :
     tangentSpaceProdEquiv_stripTangent, tangentSpaceProdEquiv_stripTangent]
   simp
 
-/-- The translation `(q, x) ↦ (q + c, x)` of the plane by `c : ℝ × ℝ` is holomorphic for a block
-structure with the standard horizontal block exactly when its vertical family is invariant under
-that translation, `K (p.1 + c, p.2) = K p`. -/
+/-- The translation $`(q, x) \mapsto (q + c, x)` of the plane by $`c : \mathbb{R} \times \mathbb{R}`
+is holomorphic for a block structure with the standard horizontal block exactly when its vertical
+family is invariant under that translation, {lean}`∀ p : (ℝ × ℝ) × M, K (p.1 + c, p.2) = K p`. -/
 theorem isPseudoholomorphic_translation_prodFamily_iff (c : ℝ × ℝ) :
     IsPseudoholomorphic (prodFamily (AlmostComplexStructure.product ℝ).constSmooth K hK)
         (prodFamily (AlmostComplexStructure.product ℝ).constSmooth K hK)
@@ -352,9 +380,9 @@ theorem isPseudoholomorphic_translation_prodFamily_iff (c : ℝ × ℝ) :
   rw [and_iff_right hmd]
   exact h.trans (forall_congr' fun w ↦ eq_comm)
 
-/-- **Cylindrical block structures.** The block structure with the standard horizontal block and
-the vertical family `K` is cylindrical for `τ` exactly when every member of `K` is tamed by `τ`
-and `K` does not depend on the coordinate `t`. -/
+/-- *Cylindrical block structures.* The block structure with the standard horizontal block and the
+vertical family {lean}`K` is cylindrical for {lean}`τ` exactly when every member of {lean}`K` is
+tamed by {lean}`τ` and {lean}`K` does not depend on the coordinate $`t`. -/
 theorem isCylindrical_prodFamily_iff :
     (prodFamily (AlmostComplexStructure.product ℝ).constSmooth K hK).IsCylindrical τ ↔
       (∀ (p : (ℝ × ℝ) × M) (w : TangentSpace I' p.2), w ≠ 0 → 0 < τ.eval₂ p.2 w (K p w)) ∧
@@ -377,8 +405,8 @@ theorem isCylindrical_prodFamily_iff :
       fun c ↦ (isPseudoholomorphic_translation_prodFamily_iff K hK (0, c)).2 (hinv c),
       prodFamily_apply_stripTangent_one_zero K hK⟩
 
-/-- The product of the standard structure of the plane with an almost complex structure `j` on
-`M` is cylindrical for `τ` exactly when `τ` tames `j`. -/
+/-- The product of the standard structure of the plane with an almost complex structure {lean}`j` on
+{lean}`M` is cylindrical for {lean}`τ` exactly when {lean}`τ` tames {lean}`j`. -/
 theorem isCylindrical_prod_iff {j : SmoothAlmostComplexStructure I' M} :
     (prod (AlmostComplexStructure.product ℝ).constSmooth j).IsCylindrical τ ↔ τ.Tames j := by
   have hK : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I') (I'.prod 𝓘(ℝ, F →L[ℝ] F)) ∞
@@ -395,9 +423,10 @@ theorem isCylindrical_prod_iff {j : SmoothAlmostComplexStructure I' M} :
   simp only [almostComplexStructureAt_apply, implies_true, and_true]
   exact ⟨fun h x w hw ↦ h ((0, 0), x) w hw, fun h p w hw ↦ h p.2 w hw⟩
 
-/-- **Existence.** If `τ` tames a given almost complex structure `j` on `M`, there is a cylindrical
-structure on `(ℝ × ℝ) × M` whose projection to the plane is pseudoholomorphic, namely the product
-of the standard structure of the plane with `j`. The tamed `j` is a hypothesis, not constructed. -/
+/-- *Existence.* If {lean}`τ` tames a given almost complex structure {lean}`j` on {lean}`M`, there
+is a cylindrical structure on $`(\mathbb{R} \times \mathbb{R}) \times M` whose projection to the
+plane is pseudoholomorphic, namely the product of the standard structure of the plane with
+{lean}`j`. The tamed {lean}`j` is a hypothesis, not constructed. -/
 theorem exists_isCylindrical_isPseudoholomorphic_fst {j : SmoothAlmostComplexStructure I' M}
     (hj : τ.Tames j) :
     ∃ J : SmoothAlmostComplexStructure (𝓘(ℝ, ℝ × ℝ).prod I') ((ℝ × ℝ) × M),

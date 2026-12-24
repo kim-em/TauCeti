@@ -12,111 +12,120 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff.Topol
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Polar
 public import TauCeti.Geometry.Symplectic.Manifold.Flat
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Map.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth tame and compatible almost complex structures are dense in those of finite regularity
 
-Let `σ` be a nondegenerate smooth two-form on a compact manifold `M` without boundary, modelled on
-a finite-dimensional real space. Transversality arguments for pseudoholomorphic curves first
-produce regular almost complex structures of a finite regularity `Cⁿ`, by the Sard–Smale theorem
-on the Banach manifold of `Cⁿ` structures, and then pass to smooth structures. That passage needs
-the smooth structures to be dense in the `Cⁿ` ones. This file proves it for the structures tamed
-by `σ`: every `Cⁿ` almost complex structure tamed by `σ` is a limit, in the `Cⁿ` topology
-`TauCeti.ContMDiffAlmostComplexStructure.frameTopology` of any covering frame system of `End(TM)`,
-of smooth almost complex structures tamed by `σ` (`TauCeti.ContMDiffAlmostComplexStructure.`
-`mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology`). Equivalently, the smooth tame
-structures are dense in the space of `Cⁿ` tame structures
-(`TauCeti.ContMDiffAlmostComplexStructure.dense_setOf_exists_toContMDiff_eq_tames_frameTopology`).
+Let $`\sigma` be a nondegenerate smooth two-form on a compact manifold $`M` without boundary,
+modelled on a finite-dimensional real space. Transversality arguments for pseudoholomorphic curves
+first produce regular almost complex structures of a finite regularity $`C^n`, by the Sard–Smale
+theorem on the Banach manifold of $`C^n` structures, and then pass to smooth structures. That
+passage needs the smooth structures to be dense in the $`C^n` ones. This file proves it for the
+structures tamed by $`\sigma`: every $`C^n` almost complex structure tamed by $`\sigma` is a limit,
+in the $`C^n` topology {name}`TauCeti.ContMDiffAlmostComplexStructure.frameTopology` of any covering
+frame system of $`\operatorname{End}(TM)`, of smooth almost complex structures tamed by $`\sigma`
+({name}`TauCeti.ContMDiffAlmostComplexStructure`.
+{forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology`).
+Equivalently, the smooth tame structures are dense in the space of $`C^n` tame structures
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.dense_setOf_exists_toContMDiff_eq_tames_frameTopology`).
 
-Relative arguments perturb the structure only away from a closed set `S`, keeping its germ along
-`S`, and their passage to smooth structures needs the relative statement: a `Cⁿ` tame structure
-`J` that is already smooth near `S` is a limit of smooth tame structures equal to `J` near `S`
-(`TauCeti.ContMDiffAlmostComplexStructure.`
-`mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology`). The
-absolute statement is its case `S = ∅`.
+Relative arguments perturb the structure only away from a closed set $`S`, keeping its germ along
+$`S`, and their passage to smooth structures needs the relative statement: a $`C^n` tame structure
+$`J` that is already smooth near $`S` is a limit of smooth tame structures equal to $`J` near $`S`
+({name}`TauCeti.ContMDiffAlmostComplexStructure`.
+{forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology`).
+The absolute statement is its case $`S = \emptyset`.
 
-The proof reads the structures in a Cayley chart. Choose a smooth almost complex structure `J₀`
-compatible with `σ` (`TauCeti.SmoothTwoForm.IsNondegenerate.exists_compatible`). A `Cⁿ` structure
-`J` tamed by `σ` has `J₀ + J` invertible at every point, so it has the Cayley coordinate
-`η = (J₀ - J)(J₀ + J)⁻¹`, a `Cⁿ` section of `End(TM)`, and the Cayley parametrization
-`η ↦ (1 + η)⁻¹ J₀ (1 + η)` recovers `J` from it
-(`TauCeti.ContMDiffAlmostComplexStructure.cayleyParam_cayleyCoord`).
+The proof reads the structures in a Cayley chart. Choose a smooth almost complex structure $`J_0`
+compatible with $`\sigma` ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.exists_compatible`). A
+$`C^n` structure $`J` tamed by $`\sigma` has $`J_0 + J` invertible at every point, so it has the
+Cayley coordinate $`\eta = (J_0 - J)(J_0 + J)^{-1}`, a $`C^n` section of $`\operatorname{End}(TM)`,
+and the Cayley parametrization $`\eta \mapsto (1 + \eta)^{-1} J_0 (1 + \eta)` recovers $`J` from it
+({name}`TauCeti.ContMDiffAlmostComplexStructure.cayleyParam_cayleyCoord`).
 
-* **Approximation of the coordinate.** The Cayley coordinate is a smooth function of `J₀` and
-  `J` where `J₀ + J` is invertible, so `η` is smooth near `S`
-  (`TauCeti.ContMDiffAlmostComplexStructure.contMDiffAt_cayleyCoord`). A `Cⁿ` section smooth
+* *Approximation of the coordinate.* The Cayley coordinate is a smooth function of $`J_0` and $`J`
+  where $`J_0 + J` is invertible, so $`\eta` is smooth near $`S`
+  ({name}`TauCeti.ContMDiffAlmostComplexStructure.contMDiffAt_cayleyCoord`). A $`C^n` section smooth
   near a closed set is a limit of smooth sections equal to it near that set
-  (`ContMDiffSection.mem_closure_setOf_contMDiff_and_eventually_eq`), so `η` is a limit of smooth
-  sections equal to `η` near `S`.
-* **The domain of the parametrization is open.** On the compact manifold `M`, the sections `η'`
-  with `1 + η'` invertible everywhere form an open set
-  (`ContMDiffSection.isOpen_setOf_forall_mem_isUnit_one_add_frameTopology`), on which the Cayley
-  parametrization is continuous
-  (`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyParam_frameTopology`). It takes
-  values in the almost complex structures for every such `η'`, antilinear for `J₀` or not, and it
-  sends a smooth section to a smooth structure, since `J₀` is smooth
-  (`TauCeti.ContMDiffAlmostComplexStructure.toContMDiff_toSmooth_cayleyParam`).
-* **Tameness is open.** On a compact manifold, the structures tamed by `σ` form an open set in the
-  `Cⁿ` topology (`TauCeti.SmoothTwoForm.IsNondegenerate.isOpen_setOf_tames_frameTopology`).
+  ({name}`ContMDiffSection.mem_closure_setOf_contMDiff_and_eventually_eq`), so $`\eta` is a limit of
+  smooth sections equal to $`\eta` near $`S`.
+* *The domain of the parametrization is open.* On the compact manifold $`M`, the sections $`\eta'`
+  with $`1 + \eta'` invertible everywhere form an open set
+  ({name}`ContMDiffSection.isOpen_setOf_forall_mem_isUnit_one_add_frameTopology`), on which the
+  Cayley parametrization is continuous
+  ({name}`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyParam_frameTopology`). It takes
+  values in the almost complex structures for every such $`\eta'`, antilinear for $`J_0` or not, and
+  it sends a smooth section to a smooth structure, since $`J_0` is smooth
+  ({name}`TauCeti.ContMDiffAlmostComplexStructure.toContMDiff_toSmooth_cayleyParam`).
+* *Tameness is open.* On a compact manifold, the structures tamed by $`\sigma` form an open set in
+  the $`C^n` topology
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.isOpen_setOf_tames_frameTopology`).
 
-So the Cayley parametrizations of smooth sections near `η` are smooth structures near `J`, equal
-to `J` near `S` when the sections equal `η` there, and tamed by `σ` once they are close enough to
-`J`.
+So the Cayley parametrizations of smooth sections near $`\eta` are smooth structures near $`J`,
+equal to $`J` near $`S` when the sections equal $`\eta` there, and tamed by $`\sigma` once they are
+close enough to $`J`.
 
-**Compatible structures.** The same statements hold for the structures compatible with `σ`
-(`TauCeti.ContMDiffAlmostComplexStructure.`
-`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology`,
-`TauCeti.ContMDiffAlmostComplexStructure.`
-`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology`,
-`TauCeti.ContMDiffAlmostComplexStructure.`
-`dense_setOf_exists_toContMDiff_eq_compatible_frameTopology`). In the Cayley chart at `J₀`, a
-structure is compatible with `σ` exactly where its Cayley coordinate lies in the compatible Cayley
-ball, the part of the Cayley ball self-adjoint for the metric `σ(·, J₀ ·)`
-(`TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_iff`). A smooth section close to
-the coordinate `η` of a compatible `J` need not have this symmetry, so it is first projected onto
-the compatible directions by the compatible part `TauCeti.SmoothTwoForm.compatiblePart`: with
-`S = (C - C^†) / 2` the `σ`-skew part of `C`, it is the average `(S + J₀ S J₀) / 2`. For `J₀`
-compatible with `σ` it anticommutes with `J₀`, is self-adjoint
-for `σ(·, J₀ ·)`, and fixes every endomorphism with these two properties, such as `η`
-(`TauCeti.ContMDiffAlmostComplexStructure.compatiblePart_cayleyCoord`). It acts on the fibres of
-`End(TM)` by a smooth map of the total space
-(`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_compatiblePart`), so it sends smooth sections to
-smooth sections and is continuous for the `Cⁿ` topologies
-(`ContMDiffSection.continuous_map_frameTopology`). Since `η` is its own projection, the
-projections of smooth sections near `η` are smooth sections in the compatible directions near `η`;
-their Cayley parametrizations are tame once close to `J`, hence compatible. Both cases are
-instances of one smoothing statement in the Cayley chart, for a continuous map `Q` of sections
-that fixes `η`: `Q` is the identity for tame structures
-(`TauCeti.ContMDiffAlmostComplexStructure.`
-`mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology`) and the
-compatible part for compatible ones (`TauCeti.ContMDiffAlmostComplexStructure.`
-`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology`).
+*Compatible structures.* The same statements hold for the structures compatible with $`\sigma`
+({name}`TauCeti.ContMDiffAlmostComplexStructure`.
+{forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology`,
+{name}`TauCeti.ContMDiffAlmostComplexStructure`.
+{forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology`,
+{name}`TauCeti.ContMDiffAlmostComplexStructure`.
+{forward (full := TauCeti.ContMDiffAlmostComplexStructure.dense_setOf_exists_toContMDiff_eq_compatible_frameTopology)}`dense_setOf_exists_toContMDiff_eq_compatible_frameTopology`).
+In the Cayley chart at $`J_0`, a structure is compatible with $`\sigma` exactly where its Cayley
+coordinate lies in the compatible Cayley ball, the part of the Cayley ball self-adjoint for the
+metric $`\sigma(\cdot, J_0 \cdot)`
+({name}`TauCeti.ContMDiffAlmostComplexStructure.compatible_cayleyParam_iff`). A smooth section close
+to the coordinate $`\eta` of a compatible $`J` need not have this symmetry, so it is first projected
+onto the compatible directions by the compatible part {name}`TauCeti.SmoothTwoForm.compatiblePart`:
+with $`S = (C - C^\dagger) / 2` the $`\sigma`-skew part of $`C`, it is the average
+$`(S + J_0 S J_0) / 2`. For $`J_0` compatible with $`\sigma` it anticommutes with $`J_0`, is
+self-adjoint for $`\sigma(\cdot, J_0 \cdot)`, and fixes every endomorphism with these two
+properties, such as $`\eta`
+({name}`TauCeti.ContMDiffAlmostComplexStructure.compatiblePart_cayleyCoord`). It acts on the fibres
+of $`\operatorname{End}(TM)` by a smooth map of the total space
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_compatiblePart`), so it sends smooth
+sections to smooth sections and is continuous for the $`C^n` topologies
+({name}`ContMDiffSection.continuous_map_frameTopology`). Since $`\eta` is its own projection, the
+projections of smooth sections near $`\eta` are smooth sections in the compatible directions near
+$`\eta`; their Cayley parametrizations are tame once close to $`J`, hence compatible. Both cases are
+instances of one smoothing statement in the Cayley chart, for a continuous map $`Q` of sections that
+fixes $`\eta`: $`Q` is the identity for tame structures
+({name}`TauCeti.ContMDiffAlmostComplexStructure`.
+{forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology`)
+and the compatible part for compatible ones ({name}`TauCeti.ContMDiffAlmostComplexStructure`.
+{forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology`).
 
 ## Main results
 
-* `TauCeti.ContMDiffAlmostComplexStructure.`
-  `mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology`: every `Cⁿ`
-  almost complex structure tamed by `σ` and smooth near a closed set `S` is a limit of smooth almost
-  complex structures tamed by `σ` and equal to it near `S`.
-* `TauCeti.ContMDiffAlmostComplexStructure.`
-  `mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology`: every `Cⁿ` almost complex
-  structure tamed by `σ` is a limit of smooth almost complex structures tamed by `σ`.
-* `TauCeti.ContMDiffAlmostComplexStructure.dense_setOf_exists_toContMDiff_eq_tames_frameTopology`:
-  the smooth structures tamed by `σ` are dense in the space of `Cⁿ` structures tamed by `σ`.
-* `TauCeti.ContMDiffAlmostComplexStructure.`
-  `mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology`,
-  `TauCeti.ContMDiffAlmostComplexStructure.`
-  `mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology`,
-  `TauCeti.ContMDiffAlmostComplexStructure.`
-  `dense_setOf_exists_toContMDiff_eq_compatible_frameTopology`: the same three statements for the
-  structures compatible with `σ`.
+* {name}`TauCeti.ContMDiffAlmostComplexStructure`.
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology`:
+  every $`C^n` almost complex structure tamed by $`\sigma` and smooth near a closed set $`S` is a
+  limit of smooth almost complex structures tamed by $`\sigma` and equal to it near $`S`.
+* {name}`TauCeti.ContMDiffAlmostComplexStructure`.
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology`:
+  every $`C^n` almost complex structure tamed by $`\sigma` is a limit of smooth almost complex
+  structures tamed by $`\sigma`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.dense_setOf_exists_toContMDiff_eq_tames_frameTopology`:
+  the smooth structures tamed by $`\sigma` are dense in the space of $`C^n` structures tamed by
+  $`\sigma`.
+* {name}`TauCeti.ContMDiffAlmostComplexStructure`.
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology`,
+  {name}`TauCeti.ContMDiffAlmostComplexStructure`.
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructure.mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology)}`mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology`,
+  {name}`TauCeti.ContMDiffAlmostComplexStructure`.
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructure.dense_setOf_exists_toContMDiff_eq_compatible_frameTopology)}`dense_setOf_exists_toContMDiff_eq_compatible_frameTopology`:
+  the same three statements for the structures compatible with $`\sigma`.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
-  Publications 52, 2012, Section 3.2 (the passage from `C^ℓ` to smooth almost complex
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
+  Publications 52, 2012, Section 3.2 (the passage from $`C^{\mathcal{l}}` to smooth almost complex
   structures).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Proposition 2.5.13 (the Cayley chart on tame and compatible complex
   structures).
 -/
@@ -144,12 +153,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
   [I.Boundaryless] [T2Space M] [CompactSpace M]
 
-/-- **Smoothing in a Cayley chart.** Let `J₀` be a smooth structure and `J` a `Cⁿ` structure tamed
-by `σ` and smooth near a closed set `S`, with `J₀ + J` invertible everywhere and Cayley coordinate
-`η` relative to `J₀`. Let `Q` be a continuous map of `Cⁿ` sections of `End(TM)` which fixes `η`,
-keeps smooth sections smooth, and keeps every value of `η`: `Q s x = η x` wherever `s x = η x`.
-Then every neighbourhood of `J` contains the Cayley parametrization of `Q s` for some section `s`
-with `Q s` smooth, and this parametrization is tamed by `σ` and equal to `J` near `S`. -/
+/-- *Smoothing in a Cayley chart.* Let {lean}`J₀` be a smooth structure and {lean}`J` a $`C^n`
+structure tamed by {lean}`σ` and smooth near a closed set {lean}`S`, with $`J_0 + J` invertible
+everywhere and Cayley coordinate $`\eta` relative to {lean}`J₀`. Let {lean}`Q` be a continuous map
+of $`C^n` sections of $`\operatorname{End}(TM)` which fixes $`\eta`, keeps smooth sections smooth,
+and keeps every value of $`\eta`: $`Q s x = \eta x` wherever $`s x = \eta x`. Then every
+neighbourhood of {lean}`J` contains the Cayley parametrization of $`Q(s)` for some section $`s` with
+$`Q(s)` smooth, and this parametrization is tamed by {lean}`σ` and equal to {lean}`J` near
+{lean}`S`. -/
 private theorem exists_cayleyParam_mem_of_continuous (hcover : ∀ x, ∃ i, x ∈ U i) {S : Set M}
     (hS : IsClosed S) {J₀ : SmoothAlmostComplexStructure I M}
     {J : ContMDiffAlmostComplexStructure I n M}
@@ -216,11 +227,12 @@ private theorem exists_cayleyParam_mem_of_continuous (hcover : ∀ x, ∃ i, x �
   rw [cayleyParam_toEndomorphism_apply, hQη s x hx, ← cayleyParam_toEndomorphism_apply
     (η := J₀'.cayleyCoord J hJJ) (isUnit_one_add_cayleyCoord hJJ), cayleyParam_cayleyCoord]
 
-/-- **Smooth tame structures with a prescribed germ approximate the tame structures with that
-germ.** On a compact manifold without boundary with finite-dimensional model, let `σ` be a
-nondegenerate smooth two-form and `S` a closed set. Every `Cⁿ` almost complex structure `J` tamed
-by `σ` and smooth near `S` lies in the closure, for the `Cⁿ` topology of a covering frame system of
-`End(TM)`, of the smooth almost complex structures tamed by `σ` and equal to `J` near `S`. -/
+/-- *Smooth tame structures with a prescribed germ approximate the tame structures with that germ.*
+On a compact manifold without boundary with finite-dimensional model, let {lean}`σ` be a
+nondegenerate smooth two-form and {lean}`S` a closed set. Every $`C^n` almost complex structure
+{lean}`J` tamed by {lean}`σ` and smooth near {lean}`S` lies in the closure, for the $`C^n` topology
+of a covering frame system of $`\operatorname{End}(TM)`, of the smooth almost complex structures
+tamed by {lean}`σ` and equal to {lean}`J` near {lean}`S`. -/
 theorem mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_frameTopology
     (hcover : ∀ x, ∃ i, x ∈ U i) {S : Set M} (hS : IsClosed S)
     {J : ContMDiffAlmostComplexStructure I n M}
@@ -244,12 +256,12 @@ theorem mem_closure_setOf_exists_toContMDiff_eq_and_tames_and_eventually_eq_fram
     hJ hJS hJJ id (fun _ h ↦ h) (fun _ _ h ↦ h) continuous_id N hN
   exact ⟨_, hN', ⟨_, toContMDiff_toSmooth_cayleyParam hs hsm⟩, hT, hS'⟩
 
-/-- **Smooth compatible structures with a prescribed germ approximate the compatible structures
-with that germ.** On a compact manifold without boundary with finite-dimensional model, let `σ` be
-a nondegenerate smooth two-form and `S` a closed set. Every `Cⁿ` almost complex structure `J`
-compatible with `σ` and smooth near `S` lies in the closure, for the `Cⁿ` topology of a covering
-frame system of `End(TM)`, of the smooth almost complex structures compatible with `σ` and equal
-to `J` near `S`. -/
+/-- *Smooth compatible structures with a prescribed germ approximate the compatible structures with
+that germ.* On a compact manifold without boundary with finite-dimensional model, let {lean}`σ` be a
+nondegenerate smooth two-form and {lean}`S` a closed set. Every $`C^n` almost complex structure
+{lean}`J` compatible with {lean}`σ` and smooth near {lean}`S` lies in the closure, for the $`C^n`
+topology of a covering frame system of $`\operatorname{End}(TM)`, of the smooth almost complex
+structures compatible with {lean}`σ` and equal to {lean}`J` near {lean}`S`. -/
 theorem mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq_frameTopology
     (hcover : ∀ x, ∃ i, x ∈ U i) {S : Set M} (hS : IsClosed S)
     {J : ContMDiffAlmostComplexStructure I n M}
@@ -284,11 +296,11 @@ theorem mem_closure_setOf_exists_toContMDiff_eq_and_compatible_and_eventually_eq
     fun x ↦ compatible_cayleyParam_compatiblePart hσ h₀ hs (ContMDiffSection.map_apply _ hϕ s x)
       (hT x), hS'⟩
 
-/-- **Smooth tame structures approximate every tame structure of finite regularity.** On a compact
-manifold without boundary with finite-dimensional model, let `σ` be a nondegenerate smooth
-two-form. Every `Cⁿ` almost complex structure tamed by `σ` lies in the closure, for the `Cⁿ`
-topology of a covering frame system of `End(TM)`, of the smooth almost complex structures tamed by
-`σ`. -/
+/-- *Smooth tame structures approximate every tame structure of finite regularity.* On a compact
+manifold without boundary with finite-dimensional model, let {lean}`σ` be a nondegenerate smooth
+two-form. Every $`C^n` almost complex structure tamed by {lean}`σ` lies in the closure, for the
+$`C^n` topology of a covering frame system of $`\operatorname{End}(TM)`, of the smooth almost
+complex structures tamed by {lean}`σ`. -/
 theorem mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology
     (hcover : ∀ x, ∃ i, x ∈ U i) {J : ContMDiffAlmostComplexStructure I n M}
     (hJ : ∀ x, (hσ.symplecticFormAt x).Tames (J.almostComplexStructureAt x)) :
@@ -302,10 +314,10 @@ theorem mem_closure_setOf_exists_toContMDiff_eq_and_tames_frameTopology
       hcover isClosed_empty hJ (by simp))
   exact fun _ hJ' ↦ ⟨hJ'.1, hJ'.2.1⟩
 
-/-- **Smooth tame structures are dense.** On a compact manifold without boundary with
-finite-dimensional model, let `σ` be a nondegenerate smooth two-form. In the space of `Cⁿ` almost
-complex structures tamed by `σ`, with the `Cⁿ` topology of a covering frame system of `End(TM)`,
-the smooth structures form a dense set. -/
+/-- *Smooth tame structures are dense.* On a compact manifold without boundary with
+finite-dimensional model, let {lean}`σ` be a nondegenerate smooth two-form. In the space of $`C^n`
+almost complex structures tamed by {lean}`σ`, with the $`C^n` topology of a covering frame system of
+$`\operatorname{End}(TM)`, the smooth structures form a dense set. -/
 theorem dense_setOf_exists_toContMDiff_eq_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology (n := n) e U hU
     Dense {J : {J : ContMDiffAlmostComplexStructure I n M //
@@ -317,11 +329,11 @@ theorem dense_setOf_exists_toContMDiff_eq_tames_frameTopology (hcover : ∀ x, �
   rintro _ ⟨⟨J'', rfl⟩, hJ'⟩
   exact ⟨⟨J''.toContMDiff n, hJ'⟩, ⟨J'', rfl⟩, rfl⟩
 
-/-- **Smooth compatible structures approximate every compatible structure of finite
-regularity.** On a compact manifold without boundary with finite-dimensional model, let `σ` be a
-nondegenerate smooth two-form. Every `Cⁿ` almost complex structure compatible with `σ` lies in the
-closure, for the `Cⁿ` topology of a covering frame system of `End(TM)`, of the smooth almost
-complex structures compatible with `σ`. -/
+/-- *Smooth compatible structures approximate every compatible structure of finite regularity.* On a
+compact manifold without boundary with finite-dimensional model, let {lean}`σ` be a nondegenerate
+smooth two-form. Every $`C^n` almost complex structure compatible with {lean}`σ` lies in the
+closure, for the $`C^n` topology of a covering frame system of $`\operatorname{End}(TM)`, of the
+smooth almost complex structures compatible with {lean}`σ`. -/
 theorem mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology
     (hcover : ∀ x, ∃ i, x ∈ U i) {J : ContMDiffAlmostComplexStructure I n M}
     (hJ : ∀ x, (hσ.symplecticFormAt x).Compatible (J.almostComplexStructureAt x)) :
@@ -335,10 +347,10 @@ theorem mem_closure_setOf_exists_toContMDiff_eq_and_compatible_frameTopology
       hσ hcover isClosed_empty hJ (by simp))
   exact fun _ hJ' ↦ ⟨hJ'.1, hJ'.2.1⟩
 
-/-- **Smooth compatible structures are dense.** On a compact manifold without boundary with
-finite-dimensional model, let `σ` be a nondegenerate smooth two-form. In the space of `Cⁿ` almost
-complex structures compatible with `σ`, with the `Cⁿ` topology of a covering frame system of
-`End(TM)`, the smooth structures form a dense set. -/
+/-- *Smooth compatible structures are dense.* On a compact manifold without boundary with
+finite-dimensional model, let {lean}`σ` be a nondegenerate smooth two-form. In the space of $`C^n`
+almost complex structures compatible with {lean}`σ`, with the $`C^n` topology of a covering frame
+system of $`\operatorname{End}(TM)`, the smooth structures form a dense set. -/
 theorem dense_setOf_exists_toContMDiff_eq_compatible_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology (n := n) e U hU
     Dense {J : {J : ContMDiffAlmostComplexStructure I n M //

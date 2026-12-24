@@ -7,69 +7,76 @@ module
 
 public import TauCeti.Geometry.Manifold.PontryaginThom.DivisorLine
 public import TauCeti.Geometry.Symplectic.Manifold.KroneckerCharge.FramedTube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern class of a line from the winding numbers of a section around framed tubes
 
-Let `E → Y` be a complex line bundle over a Hausdorff space, and let `s` be a continuous section of
-`E` vanishing nowhere off the union `Z = ⋃ i, f i (S i)` of the cores of finitely many framed tubes
-`τ i : S i × ℂ → Y` (`TauCeti.IsFramedTube`), around compact path-connected cores, the image of each
-tube missing the cores of the others. The **winding number** of `s` around the core `f i (S i)` is
-the zero charge of `s` on a normal disc `z ↦ τ i (x, z)` of the tube
-(`ContinuousMap.sectionZeroCharge`, `TauCeti.IsFramedTube.normalDisc`): the local degree of `s` at
-the centre of the disc, its only zero there, read in a frame of `E` along the disc. It does not
-depend on the point `x` of the core (`TauCeti.sectionZeroCharge_normalDisc_eq`). This file shows
-that these winding numbers determine `c₁(E)`:
+Let $`E \to Y` be a complex line bundle over a Hausdorff space, and let $`s` be a continuous section
+of $`E` vanishing nowhere off the union $`Z = \bigcup_i f i (S i)` of the cores of finitely many
+framed tubes $`\tau i : S i \times \mathbb{C} \to Y` ({name}`TauCeti.IsFramedTube`), around compact
+path-connected cores, the image of each tube missing the cores of the others. The *winding number*
+of $`s` around the core $`f i (S i)` is the zero charge of $`s` on a normal disc
+$`z \mapsto \tau i (x, z)` of the tube ({name}`ContinuousMap.sectionZeroCharge`,
+{name}`TauCeti.IsFramedTube.normalDisc`): the local degree of $`s` at the centre of the disc, its
+only zero there, read in a frame of $`E` along the disc. It does not depend on the point $`x` of the
+core ({forward}`TauCeti.sectionZeroCharge_normalDisc_eq`). This file shows that these winding
+numbers determine $`c_1(E)`:
 
-`c₁(E) = ∑ i, wᵢ • c_(τ i)^* θ`,   `wᵢ` the winding number of `s` around `f i (S i)`
+$`c_1(E) = \sum_i w_i \cdot c_{\tau i}^* \theta`, $`w_i` the winding number of $`s` around
+$`f i (S i)`
 
-(`TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`), where
-`c_(τ i)^* θ` is the Thom class of the tube, the pull-back along its Pontryagin–Thom collapse
-`c_(τ i) : Y → ℂ⁺` of a class `θ` of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of
-`H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation. The same holds relatively: the relative
-Euler class `s^* U ∈ H²(Y, Y ∖ Z; ℤ)` of the section is the sum of the relative Thom classes
-weighted by the winding numbers
-(`TauCeti.singularCohomologyMap_thomClass_eq_sum_sectionZeroCharge_smul`). Capping a fundamental
-class `[Y]` turns the formula into the Poincaré duality statement
+({forward}`TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`), where
+$`c_{\tau i}^* \theta` is the Thom class of the tube, the pull-back along its Pontryagin–Thom
+collapse $`c_{\tau i} : Y \to \mathbb{C}^+` of a class $`\theta` of
+$`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. The
+same holds relatively: the relative Euler class $`s^* U \in H^2(Y, Y \setminus Z; \mathbb{Z})` of
+the section is the sum of the relative Thom classes weighted by the winding numbers
+({forward}`TauCeti.singularCohomologyMap_thomClass_eq_sum_sectionZeroCharge_smul`). Capping a
+fundamental class $`[Y]` turns the formula into the Poincaré duality statement
 
-`[Y] ⌢ c₁(E) = ∑ i, wᵢ • (f i)_*[S i]`
+$`[Y] \frown c_1(E) = \sum_i w_i \cdot (f i)_*[S i]`
 
-(`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_sectionZeroCharge_smul`),
-for the fundamental classes `[S i]` of the cores that `[Y]` induces by the convention "core
+({forward}`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_sectionZeroCharge_smul`),
+for the fundamental classes $`[S i]` of the cores that $`[Y]` induces by the convention "core
 followed by fibre".
 
-No assumption is made on the form of `s` near its zeros: `s` need only be continuous. The relative
-Euler class of `s` has the winding numbers as its charges on the normal discs
-(`ContinuousMap.sectionZeroCharge_eq_relativeCharge_of_ne_zero`), and a relative class on the cores
-of framed tubes is the sum of their Thom classes weighted by its charges
-(`TauCeti.eq_sum_relativeCharge_normalDisc_smul`). The formula
-`TauCeti.lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse` assumes instead that `s` reads
-`u gᵐ` near each core in a trivialization, with `u` vanishing nowhere and `g` close to the normal
-coordinate of the tube, and has the exponents `mᵢ` in place of the winding numbers.
+No assumption is made on the form of $`s` near its zeros: $`s` need only be continuous. The relative
+Euler class of $`s` has the winding numbers as its charges on the normal discs
+({name}`ContinuousMap.sectionZeroCharge_eq_relativeCharge_of_ne_zero`), and a relative class on the
+cores of framed tubes is the sum of their Thom classes weighted by its charges
+({name}`TauCeti.eq_sum_relativeCharge_normalDisc_smul`). The formula
+{name}`TauCeti.lineFirstChernClass_eq_sum_nsmul_pontryaginThomCollapse` assumes instead that $`s`
+reads $`u g^m` near each core in a trivialization, with $`u` vanishing nowhere and $`g` close to the
+normal coordinate of the tube, and has the exponents $`m_i` in place of the winding numbers.
 
-When every winding number is a natural number `mᵢ` and the tubes are pairwise disjoint, `E` has the
-first Chern class of the divisor line `𝒪(Σ mᵢ Cᵢ)` of the cores (`TauCeti.tubeDivisorCore`),
-torsion included
-(`TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore_of_sectionZeroCharge_eq`).
-These are the integral comparisons `PD(c₁(E)) = Σ mᵢ [Cᵢ]` and `c₁(E) = c₁(𝒪(Σ mᵢ Cᵢ))` that
-Taubes's analysis of Seiberg–Witten limits asks of the line `E` and the limit curve, for a section
-whose zeros lie on the framed cores.
+When every winding number is a natural number $`m_i` and the tubes are pairwise disjoint, $`E` has
+the first Chern class of the divisor line $`\mathcal{O}(\Sigma m_i C_i)` of the cores
+({name}`TauCeti.tubeDivisorCore`), torsion included
+({forward}`TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore_of_sectionZeroCharge_eq`).
+These are the integral comparisons $`\operatorname{PD}(c_1(E)) = \Sigma m_i [C_i]` and
+$`c_1(E) = c_1(\mathcal{O}(\Sigma m_i C_i))` that Taubes's analysis of Seiberg–Witten limits asks of
+the line $`E` and the limit curve, for a section whose zeros lie on the framed cores.
 
 ## Main results
 
-* `TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`:
-  `c₁(E) = ∑ i, wᵢ • c_(τ i)^* θ`.
-* `TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_sectionZeroCharge_smul`:
-  `[Y] ⌢ c₁(E) = ∑ i, wᵢ • (f i)_*[S i]`.
-* `TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore_of_sectionZeroCharge_eq`:
-  `c₁(E) = c₁(𝒪(Σ mᵢ Cᵢ))` when the winding numbers are the natural numbers `mᵢ`.
+* {forward}`TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`:
+  $`c_1(E) = \sum_i w_i \cdot c_{\tau i}^* \theta`.
+* {forward}`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_sectionZeroCharge_smul`:
+  $`[Y] \frown c_1(E) = \sum_i w_i \cdot (f i)_*[S i]`.
+* {forward}`TauCeti.lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore_of_sectionZeroCharge_eq`:
+  $`c_1(E) = c_1(\mathcal{O}(\Sigma m_i C_i))` when the winding numbers are the natural numbers
+  $`m_i`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
-  J. Amer. Math. Soc. 9 (1996), 845–918, Section 5 (the comparison of `c₁(E)` with the limit
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
+  J. Amer. Math. Soc. 9 (1996), 845–918, Section 5 (the comparison of $`c_1(E)` with the limit
   curve).
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §6 and §12 (Thom classes of tubular neighbourhoods, and the Euler class through
   the zeros of a section).
 -/
@@ -95,10 +102,10 @@ variable {Y : Type} [TopologicalSpace Y] [T2Space Y]
 local instance instVectorBundleRealComplexFirstChernClass : VectorBundle ℝ ℂ E :=
   VectorBundle.restrictScalars ℝ ℂ ℂ E
 
-/-- **The winding number of a section around a core does not depend on the normal disc.** Let `s`
-vanish nowhere off the union of the cores of framed tubes `τ i` around compact path-connected cores
-in a Hausdorff space, the image of each tube missing the cores of the others. Then `s` has the same
-zero charge on all normal discs of each tube. -/
+/-- *The winding number of a section around a core does not depend on the normal disc.* Let
+{lean}`s` vanish nowhere off the union of the cores of framed tubes {lean}`τ i` around compact
+path-connected cores in a Hausdorff space, the image of each tube missing the cores of the others.
+Then {lean}`s` has the same zero charge on all normal discs of each tube. -/
 theorem sectionZeroCharge_normalDisc_eq [Finite ι] (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))
     (hs₀ : ∀ y ∉ ⋃ i, range (f i), s y ≠ 0) (i : ι) (x x' : S i) :
@@ -112,14 +119,16 @@ theorem sectionZeroCharge_normalDisc_eq [Finite ι] (h : ∀ i, IsFramedTube (f 
 
 variable [Fintype ι]
 
-/-- **The relative Euler class of a section is the sum of the Thom classes of the tubes weighted by
-its winding numbers.** Let `s` vanish nowhere off the union `Z` of the cores of framed tubes `τ i`
-around compact path-connected cores in a Hausdorff space, the image of each tube missing the cores
-of the others, and let `θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of
-`H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation. The relative Euler class
-`s^* U ∈ H²(Y, Y ∖ Z; ℤ)`, the pull-back of the Thom class `U` of `E` along `s`, is the sum over `i`
-of the zero charge of `s` on a normal disc of `τ i`, at any point `x i`, times the pull-back of `θ`
-along the Pontryagin–Thom collapse of `τ i`, restricted to `H²(Y, Y ∖ Z; ℤ)`. -/
+/-- *The relative Euler class of a section is the sum of the Thom classes of the tubes weighted by
+its winding numbers.* Let {lean}`s` vanish nowhere off the union $`Z` of the cores of framed tubes
+$`\tau i` around compact path-connected cores in a Hausdorff space, the image of each tube missing
+the cores of the others, and let {lean}`θ` be a class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)`
+restricting to the generator of $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected
+by the complex orientation. The relative Euler class $`s^* U \in H^2(Y, Y \setminus Z; \mathbb{Z})`,
+the pull-back of the Thom class $`U` of {lean}`E` along {lean}`s`, is the sum over $`i` of the zero
+charge of {lean}`s` on a normal disc of $`\tau i`, at any point $`x i`, times the pull-back of
+{lean}`θ` along the Pontryagin–Thom collapse of $`\tau i`, restricted to
+$`H^2(Y, Y \setminus Z; \mathbb{Z})`. -/
 theorem singularCohomologyMap_thomClass_eq_sum_sectionZeroCharge_smul
     (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))
@@ -138,13 +147,15 @@ theorem singularCohomologyMap_thomClass_eq_sum_sectionZeroCharge_smul
     (Finset.sum_congr rfl fun i _ ↦ congrArg (· • _) ?_)
   exact (ContinuousMap.sectionZeroCharge_eq_relativeCharge_of_ne_zero _ hs₀ _).symm
 
-/-- **The first Chern class of a line is the sum of the Thom classes of framed tubes weighted by the
-winding numbers of a section.** Let `s` vanish nowhere off the union of the cores of framed tubes
-`τ i` around compact path-connected cores in a Hausdorff space, the image of each tube missing the
-cores of the others, and let `θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of
-`H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation. Then `c₁(E) = ∑ i, wᵢ • c_(τ i)^* θ`, where
-`wᵢ` is the zero charge of `s` on a normal disc of `τ i`, at any point `x i`, and `c_(τ i)` is the
-Pontryagin–Thom collapse `Y → ℂ⁺` of `τ i`. -/
+/-- *The first Chern class of a line is the sum of the Thom classes of framed tubes weighted by the
+winding numbers of a section.* Let {lean}`s` vanish nowhere off the union of the cores of framed
+tubes $`\tau i` around compact path-connected cores in a Hausdorff space, the image of each tube
+missing the cores of the others, and let {lean}`θ` be a class of
+$`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. Then
+$`c_1(E) = \sum_i w_i \cdot c_{\tau i}^* \theta`, where $`w_i` is the zero charge of {lean}`s` on a
+normal disc of $`\tau i`, at any point $`x i`, and $`c_{\tau i}` is the Pontryagin–Thom collapse
+$`Y \to \mathbb{C}^+` of $`\tau i`. -/
 theorem lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse
     (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))
@@ -165,21 +176,21 @@ theorem lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse
   exact (ContinuousMap.sectionZeroCharge_eq_relativeCharge_of_ne_zero _ hs₀ _).symm
 
 attribute [local instance] MonoidalPreadditive.monoidalLinearInt in
-/-- **The first Chern class of a line is Poincaré dual to the cores weighted by the winding numbers
-of a section.** Under the hypotheses of
-`TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`, capping a
-fundamental class `[Y] ∈ H_n(Y; ℤ)` with `c₁(E)` gives the cycle of the cores, each weighted by the
-winding number `wᵢ` of `s` around it: there are fundamental classes `[S i] ∈ H_d(S i; ℤ)`,
-`2 + d = n`, with
+/-- *The first Chern class of a line is Poincaré dual to the cores weighted by the winding numbers
+of a section.* Under the hypotheses of
+{name}`TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`, capping a
+fundamental class $`[Y] \in H_n(Y; \mathbb{Z})` with $`c_1(E)` gives the cycle of the cores, each
+weighted by the winding number $`w_i` of {lean}`s` around it: there are fundamental classes
+$`[S i] \in H_d(S i; \mathbb{Z})`, $`2 + d = n`, with
 
-`[Y] ⌢ c₁(E) = ∑ i, wᵢ • (f i)_*[S i]`.
+$`[Y] \frown c_1(E) = \sum_i w_i \cdot (f i)_*[S i]`.
 
-The fundamental classes of the cores are those that `[Y]` induces by the convention "core followed
-by fibre", the fibre `ℂ` of each tube carrying its complex orientation: at every point `x` of
-`S i`, the local class of `[Y]` at `f i x` is the image under the tube of the local class of
-`[S i]` at `x` times the complex local orientation `TauCeti.complexUnitLocalOrientation`. The
-coefficients and the cap product are those of
-`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul`. -/
+The fundamental classes of the cores are those that $`[Y]` induces by the convention "core followed
+by fibre", the fibre $`\mathbb{C}` of each tube carrying its complex orientation: at every point
+{lean}`x` of $`S i`, the local class of $`[Y]` at $`f i (x)` is the image under the tube of the
+local class of $`[S i]` at {lean}`x` times the complex local orientation
+{name}`TauCeti.complexUnitLocalOrientation`. The coefficients and the cap product are those of
+{name}`TauCeti.exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_nsmul`. -/
 theorem exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_sectionZeroCharge_smul
     (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))
@@ -209,12 +220,13 @@ theorem exists_isFundamentalClass_singularCap_lineFirstChernClass_eq_sum_section
   exact exists_isFundamentalClass_singularCap_sum_zsmul_pontryaginThomCollapse h _ hθ hn hz
 
 omit [Fintype ι] in
-/-- **A complex line whose section winds `mᵢ` times around the cores has the first Chern class of
-`𝒪(Σ mᵢ Cᵢ)`.** Let `s` vanish nowhere off the union of the cores of framed tubes `τ i` around
-compact path-connected cores in a Hausdorff space, with pairwise disjoint images. If the zero charge
-of `s` on a normal disc of each `τ i` is the natural number `m i`, then `c₁(E) = c₁(𝒪(Σ mᵢ Cᵢ))` in
-`H²(Y; ℤ)`, torsion included, for the divisor line `𝒪(Σ mᵢ Cᵢ)` of the cores
-(`TauCeti.tubeDivisorCore`). -/
+/-- *A complex line whose section winds $`m_i` times around the cores has the first Chern class of
+$`\mathcal{O}(\Sigma m_i C_i)`.* Let {lean}`s` vanish nowhere off the union of the cores of framed
+tubes $`\tau i` around compact path-connected cores in a Hausdorff space, with pairwise disjoint
+images. If the zero charge of {lean}`s` on a normal disc of each $`\tau i` is the natural number
+$`m i`, then $`c_1(E) = c_1(\mathcal{O}(\Sigma m_i C_i))` in $`H^2(Y; \mathbb{Z})`, torsion
+included, for the divisor line $`\mathcal{O}(\Sigma m_i C_i)` of the cores
+({name}`TauCeti.tubeDivisorCore`). -/
 theorem lineFirstChernClass_eq_lineFirstChernClass_tubeDivisorCore_of_sectionZeroCharge_eq
     [Finite ι] (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise (Disjoint on fun i ↦ range (τ i))) (hZ : IsClosed (⋃ i, range (f i)))

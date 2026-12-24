@@ -8,85 +8,97 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.CanonicalClass
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.WallClass
 import TauCeti.Geometry.Manifold.Degree.Homological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical class of a symplectic suspension on its topological product model
 
-Let `φ` be an orientation-preserving diffeomorphism of a closed connected oriented surface `M` of
-genus `g`, with `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`, so that its mapping torus `Y_φ` has
-`b₁(Y_φ) = 1`, and let `X_φ = (ℝ / ℤ) × Y_φ` carry a block almost complex structure `J`. Its
-canonical class `κ = -c₁(T X_φ, J)` (`TauCeti.SmoothMappingTorus.suspensionCanonicalClass`) lives
-on the smooth mapping torus `SmoothMappingTorus φ`, while the intersection form of `X_φ`, its
-hyperbolic pair, its basis `([ds], [dt])` of `H¹` and its Seiberg–Witten wall class are computed
-on the topological product `(ℝ / ℤ) × T_(φ⁻¹)` of the circle with the topological mapping torus
-of `φ⁻¹` (`TauCeti.Geometry.Symplectic.Manifold.Suspension.WallClass`,
-`TauCeti.AlgebraicTopology.Singular.MappingTorus.CircleProduct`). There the canonical class only
-enters through the hypothesis `κ = (2g - 2) v` modulo torsion. This file transports `κ` to the
-topological model and discharges that hypothesis.
+Let $`\varphi` be an orientation-preserving diffeomorphism of a closed connected oriented surface
+$`M` of genus $`g`, with $`\det(1 - \varphi_*) \ne 0` on $`H_1(M; \mathbb{Z})`, so that its mapping
+torus $`Y_{\varphi}` has $`b_1(Y_{\varphi}) = 1`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` carry a block almost complex structure
+$`J`. Its canonical class $`\kappa = -c_1(T X_{\varphi}, J)`
+({name}`TauCeti.SmoothMappingTorus.suspensionCanonicalClass`) lives on the smooth mapping torus
+$`\operatorname{SmoothMappingTorus}(\varphi)`, while the intersection form of $`X_{\varphi}`, its
+hyperbolic pair, its basis $`([ds], [dt])` of $`H^1` and its Seiberg–Witten wall class are computed
+on the topological product $`(\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}}` of the circle with
+the topological mapping torus of $`\varphi^{-1}`
+({module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.WallClass`,
+{module}`TauCeti.AlgebraicTopology.Singular.MappingTorus.CircleProduct`). There the canonical class
+only enters through the hypothesis $`\kappa = (2g - 2) v` modulo torsion. This file transports
+$`\kappa` to the topological model and discharges that hypothesis.
 
-The two models are homeomorphic through `id × h⁻¹`, where `h : Y_φ ≃ₜ T_(φ⁻¹)` is
-`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`
-(`TauCeti.SmoothMappingTorus.addCircleProdIso`). Under `h` the fibre inclusion of `Y_φ` is the
-fibre inclusion of `T_(φ⁻¹)`
-(`TauCeti.SmoothMappingTorus.homeomorphMappingTorus_comp_fiberInclusion`), so a class
-`v ∈ H²(T_(φ⁻¹); ℤ)` pairing to one with the fibre class pulls back along `h` to a class of
-`H²(Y_φ; ℤ)` pairing to one with the fibre class. For that class the canonical class is
-`(2g - 2) pr₂^* (h^* v)` modulo torsion
-(`TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`), and pulling back
-along `id × h⁻¹` turns `pr₂^* (h^* v)` into `pr₂^* v`. So, on the topological model,
+The two models are homeomorphic through $`id \times h^{-1}`, where the homeomorphism
+$`h : Y_{\varphi} \simeq_{t} T_{\varphi^{-1}}` is
+{name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`
+({forward}`TauCeti.SmoothMappingTorus.addCircleProdIso`). Under $`h` the fibre inclusion of
+$`Y_{\varphi}` is the fibre inclusion of $`T_{\varphi^{-1}}`
+({name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus_comp_fiberInclusion`), so a class
+$`v \in H^2(T_{\varphi^{-1}}; \mathbb{Z})` pairing to one with the fibre class pulls back along $`h`
+to a class of $`H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with the fibre class. For that class
+the canonical class is $`(2g - 2) \operatorname{pr}_2^* (h^* v)` modulo torsion
+({name}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`), and pulling
+back along $`id \times h^{-1}` turns $`\operatorname{pr}_2^* (h^* v)` into
+$`\operatorname{pr}_2^* v`. So, on the topological model,
 
-`κ = (2g - 2) pr₂^* v` modulo torsion
+$`\kappa = (2g - 2) \operatorname{pr}_2^* v` modulo torsion
 
-(`TauCeti.SmoothMappingTorus.`
-`isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`).
+({name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul)}`isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`).
 
-Take the cup pairing against a fundamental class `[ℝ / ℤ] × y` for which `⟨v ⌣ [dt], y⟩ = 1`, and
-put `t = [ds] ⌣ [dt]`. Then `pr₂^* v` and `t` form a hyperbolic pair spanning
-`H²((ℝ / ℤ) × T_(φ⁻¹); ℤ)` modulo torsion. For `y = ±[T_(φ⁻¹)]`, with the sign of
-`TauCeti.MappingTorus.exists_singularCupPairing_map_intFundamentalClass_baseClass_eq`, the
-condition on `y` follows from the pairing of `v` with the fibre. The label arithmetic of
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber` then holds for the actual canonical class
-of the suspension:
+Take the cup pairing against a fundamental class $`[\mathbb{R} / \mathbb{Z}] \times y` for which
+$`\langle v \smile [dt], y \rangle = 1`, and put $`t = [ds] \smile [dt]`. Then
+$`\operatorname{pr}_2^* v` and $`t` form a hyperbolic pair spanning
+$`H^2((\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}}; \mathbb{Z})` modulo torsion. For
+$`y = \pm[T_{\varphi^{-1}}]`, with the sign of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.FundamentalClass")}`TauCeti.MappingTorus.exists_singularCupPairing_map_intFundamentalClass_baseClass_eq`,
+the condition on $`y` follows from the pairing of $`v` with the fibre. The label arithmetic of
+{module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber` then holds for the actual
+canonical class of the suspension:
 
-* every label `e` is `a pr₂^* v + c t` modulo torsion for some integers `a` and `c`
-  (`TauCeti.SmoothMappingTorus.exists_cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`),
-  and its dimension is `d(e) = e · e - κ · e = 2c(a + 1 - g)`
-  (`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`);
-* the determinant class `l = 2e - κ` is characteristic
-  (`TauCeti.SmoothMappingTorus.isCharacteristic_two_smul_sub_suspensionCanonicalClass`), and the
-  wall class of `e` is `q νₛ νₜ` with `q = a + 1 - g`
-  (`TauCeti.SmoothMappingTorus.`
-  `halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det`);
-* if `c ≠ 0` and `d(e) ≥ 0`, then `l · z` has the sign of `c` for every real class `z` with
-  `z · z > 0` and `z · t > 0` (`TauCeti.SmoothMappingTorus.`
-  `sign_baseChange_tmul_two_smul_sub_suspensionCanonicalClass_apply_of_pos`): the unperturbed
-  equations of a nonpullback label of nonnegative dimension lie in one chamber, the same for every
-  metric whose self-dual class lies on the side of `t`.
+* every label $`e` is $`a \operatorname{pr}_2^* v + c t` modulo torsion for some integers $`a` and
+  $`c`
+  ({forward}`TauCeti.SmoothMappingTorus.exists_cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`),
+  and its dimension is $`d(e) = e \cdot e - \kappa \cdot e = 2c(a + 1 - g)`
+  ({forward}`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`);
+* the determinant class $`l = 2e - \kappa` is characteristic
+  ({forward}`TauCeti.SmoothMappingTorus.isCharacteristic_two_smul_sub_suspensionCanonicalClass`),
+  and the wall class of $`e` is $`q \nu_s \nu_t` with $`q = a + 1 - g`
+  ({name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det)}`halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det`);
+* if $`c \ne 0` and $`d(e) \ge 0`, then $`l \cdot z` has the sign of $`c` for every real class $`z`
+  with $`z \cdot z > 0` and $`z \cdot t > 0` ({name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.sign_baseChange_tmul_two_smul_sub_suspensionCanonicalClass_apply_of_pos)}`sign_baseChange_tmul_two_smul_sub_suspensionCanonicalClass_apply_of_pos`):
+  the unperturbed equations of a nonpullback label of nonnegative dimension lie in one chamber, the
+  same for every metric whose self-dual class lies on the side of $`t`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.addCircleProdIso`: the homeomorphism
-  `(ℝ / ℤ) × T_(φ⁻¹) ≅ (ℝ / ℤ) × Y_φ` of the topological product model with the suspension.
+* {forward}`TauCeti.SmoothMappingTorus.addCircleProdIso`: the homeomorphism
+  $`(\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}} \cong (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`
+  of the topological product model with the suspension.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.`
-  `isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`: on the topological
-  model, `κ = (2g - 2) pr₂^* v` modulo torsion.
-* `TauCeti.SmoothMappingTorus.exists_cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`:
-  every label has coordinates `(a, c)` in the hyperbolic pair, and `d(e) = 2c(a + 1 - g)`.
-* `TauCeti.SmoothMappingTorus.`
-  `halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det`: the wall class of the
-  label `e = a v + c t` is `(a + 1 - g) νₛ νₜ`.
-* `TauCeti.SmoothMappingTorus.`
-  `sign_baseChange_tmul_two_smul_sub_suspensionCanonicalClass_apply_of_pos`: for `c ≠ 0` and
-  `d(e) ≥ 0`, the sign of `l · z` is the sign of `c` on the half of the positive cone where
-  `z · t > 0`.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul)}`isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`:
+  on the topological model, $`\kappa = (2g - 2) \operatorname{pr}_2^* v` modulo torsion.
+* {forward}`TauCeti.SmoothMappingTorus.exists_cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`:
+  every label has coordinates $`(a, c)` in the hyperbolic pair, and $`d(e) = 2c(a + 1 - g)`.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det)}`halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det`:
+  the wall class of the label $`e = a v + c t` is $`(a + 1 - g) \nu_s \nu_t`.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.sign_baseChange_tmul_two_smul_sub_suspensionCanonicalClass_apply_of_pos)}`sign_baseChange_tmul_two_smul_sub_suspensionCanonicalClass_apply_of_pos`:
+  for $`c \ne 0` and $`d(e) \ge 0`, the sign of $`l \cdot z` is the sign of $`c` on the half of the
+  positive cone where $`z \cdot t > 0`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158.
 -/
 
@@ -104,9 +116,12 @@ section Homeomorph
 variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M]
   [ChartedSpace E M] (φ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M)
 
-/-- The homeomorphism `id × h⁻¹ : (ℝ / ℤ) × T_(φ⁻¹) ≅ (ℝ / ℤ) × Y_φ` from the product of the circle
-with the topological mapping torus of `φ⁻¹` to the symplectic suspension of `φ`, where
-`h : Y_φ ≃ₜ T_(φ⁻¹)` is `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. -/
+/-- The homeomorphism
+$`id \times h^{-1} : (\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}} \cong (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`
+from the product of the circle with the topological mapping torus of $`\varphi^{-1}` to the
+symplectic suspension of {lean}`φ`, where the homeomorphism
+$`h : Y_{\varphi} \simeq_{t} T_{\varphi^{-1}}` is
+{name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. -/
 def addCircleProdIso :
     TopCat.of (AddCircle (1 : ℝ)) ⊗ TopCat.of (MappingTorus φ.toHomeomorph.symm) ≅
       TopCat.of (UnitAddCircle × SmoothMappingTorus φ) :=
@@ -122,8 +137,9 @@ theorem addCircleProdIso_inv_apply (x : UnitAddCircle × SmoothMappingTorus φ) 
     (addCircleProdIso φ).inv x = (x.1, homeomorphMappingTorus φ x.2) :=
   (rfl)
 
-/-- Followed by the projection to `Y_φ` and the homeomorphism `h : Y_φ ≃ₜ T_(φ⁻¹)`, the map
-`id × h⁻¹` is the projection to `T_(φ⁻¹)`. -/
+/-- Followed by the projection to $`Y_{\varphi}` and the homeomorphism
+$`h \colon Y_{\varphi} \to T_{\varphi^{-1}}` ({name}`homeomorphMappingTorus`), the map
+$`id \times h^{-1}` is the projection to $`T_{\varphi^{-1}}`. -/
 theorem addCircleProdIso_hom_comp_snd :
     (addCircleProdIso φ).hom ≫ TopCat.ofHom (ContinuousMap.snd :
         C(UnitAddCircle × SmoothMappingTorus φ, SmoothMappingTorus φ)) ≫
@@ -163,12 +179,14 @@ variable {E M : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   {g : ℤ} (hg : (haveI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, E)) M; eulerChar M) = 2 - 2 * g)
 
 include hφ hKo hdet hv hg in
-/-- **The canonical class of a symplectic suspension on its topological product model.** Let `φ`
-be an orientation-preserving diffeomorphism of a closed connected oriented surface `M` of genus
-`g`, with `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`, and let every `K_p` induce the orientation of `M`.
-Pulled back along `id × h⁻¹ : (ℝ / ℤ) × T_(φ⁻¹) ≅ (ℝ / ℤ) × Y_φ`, the canonical class of the
-suspension is `κ = (2g - 2) pr₂^* v` modulo torsion, for every `v ∈ H²(T_(φ⁻¹); ℤ)` pairing to one
-with the fibre class. -/
+/-- *The canonical class of a symplectic suspension on its topological product model.* Let {lean}`φ`
+be an orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` of
+genus {lean}`g`, with $`\det(1 - \varphi_*) \ne 0` on $`H_1(M; \mathbb{Z})`, and let every $`K_p`
+induce the orientation of {lean}`M`. Pulled back along
+$`id \times h^{-1} : (\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}} \cong (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`,
+the canonical class of the suspension is $`\kappa = (2g - 2) \operatorname{pr}_2^* v` modulo
+torsion, for every $`v \in H^2(T_{\varphi^{-1}}; \mathbb{Z})` pairing to one with the fibre class.
+-/
 theorem isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul
     [ConnectedSpace M] :
     IsOfFinAddOrder (TopCat.singularCohomologyMap (addCircleProdIso φ).hom 2
@@ -214,13 +232,14 @@ variable [PathConnectedSpace M]
     (MappingTorus.baseClass φ.toHomeomorph.symm) = 1)
 
 include hφ hKo hdet hv hg hf hY in
-/-- **The dimension of a label of a symplectic suspension.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`, let the cup pairing
-of `(ℝ / ℤ) × T_(φ⁻¹)` be taken against `[ℝ / ℤ] × y` with
-`⟨v ⌣ [dt], y⟩ = 1`, and let `t = [ds] ⌣ [dt]`. If the label `e` is `a pr₂^* v + c t` modulo
-torsion, its dimension `d(e) = e · e - κ · e`, for the canonical class `κ` of the suspension, is
-`2c(a + 1 - g)`. -/
+/-- *The dimension of a label of a symplectic suspension.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus`.
+{name}`isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`, let the cup pairing
+of $`(\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}}` be taken against
+$`[\mathbb{R} / \mathbb{Z}] \times y` with $`\langle v \smile [dt], y \rangle = 1`, and let
+$`t = [ds] \smile [dt]`. If the label {lean}`e` is $`a \operatorname{pr}_2^* v + c t` modulo
+torsion, its dimension $`d(e) = e \cdot e - \kappa \cdot e`, for the canonical class $`\kappa` of
+the suspension, is $`2c(a + 1 - g)`. -/
 theorem cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq
     {e : (TopCat.of (AddCircle (1 : ℝ)) ⊗
       TopCat.of (MappingTorus φ.toHomeomorph.symm)).integralCohomology 2} {a c : ℤ}
@@ -247,11 +266,12 @@ theorem cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq
       hdet hv hg)
 
 include hφ hKo hdet hv hg hf in
-/-- **The determinant class of a label of a symplectic suspension is characteristic.** Under the
-hypotheses of `TauCeti.SmoothMappingTorus.`
-`isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`,
-for the cup pairing of `(ℝ / ℤ) × T_(φ⁻¹)` against `[ℝ / ℤ] × y` and every label `e`, the class
-`l = 2e - κ` is characteristic, for the canonical class `κ` of the suspension. -/
+/-- *The determinant class of a label of a symplectic suspension is characteristic.* Under the
+hypotheses of {name}`TauCeti.SmoothMappingTorus`.
+{name}`isOfFinAddOrder_singularCohomologyMap_suspensionCanonicalClass_sub_smul`, for the cup pairing
+of $`(\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}}` against
+$`[\mathbb{R} / \mathbb{Z}] \times y` and every label {lean}`e`, the class $`l = 2e - \kappa` is
+characteristic, for the canonical class $`\kappa` of the suspension. -/
 theorem isCharacteristic_two_smul_sub_suspensionCanonicalClass
     (e : (TopCat.of (AddCircle (1 : ℝ)) ⊗
       TopCat.of (MappingTorus φ.toHomeomorph.symm)).integralCohomology 2) :
@@ -263,11 +283,12 @@ theorem isCharacteristic_two_smul_sub_suspensionCanonicalClass
       hdet hv hg)
 
 include hφ hKo hdet hv hg hf hY in
-/-- **The wall class of a label of a symplectic suspension is `q νₛ νₜ`.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`, if the
-label `e` is `a pr₂^* v + c t` modulo torsion, the half insertion form of `l = 2e - κ`, for the
-canonical class `κ` of the suspension, is `q = a + 1 - g` times the determinant form of the basis
-`([ds], [dt])` of `H¹((ℝ / ℤ) × T_(φ⁻¹); ℤ)`. -/
+/-- *The wall class of a label of a symplectic suspension is $`q \nu_s \nu_t`.* Under the hypotheses
+of {name}`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`, if
+the label {lean}`e` is $`a \operatorname{pr}_2^* v + c t` modulo torsion, the half insertion form of
+$`l = 2e - \kappa`, for the canonical class $`\kappa` of the suspension, is $`q = a + 1 - g` times
+the determinant form of the basis $`([ds], [dt])` of
+$`H^1((\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}}; \mathbb{Z})`. -/
 theorem halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det
     {e : (TopCat.of (AddCircle (1 : ℝ)) ⊗
       TopCat.of (MappingTorus φ.toHomeomorph.symm)).integralCohomology 2} {a c : ℤ}
@@ -290,11 +311,12 @@ theorem halfCupInsertionForm_two_smul_sub_suspensionCanonicalClass_eq_smul_det
       hdet hv hg)
 
 include hφ hKo hdet hv hg hf hY in
-/-- **Every label of a symplectic suspension has coordinates, and its dimension.** Under the
+/-- *Every label of a symplectic suspension has coordinates, and its dimension.* Under the
 hypotheses of
-`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`,
-every class `e ∈ H²((ℝ / ℤ) × T_(φ⁻¹); ℤ)` is `a pr₂^* v + c t` modulo torsion for some integers
-`a` and `c`, and then `d(e) = e · e - κ · e = 2c(a + 1 - g)` for the canonical class `κ` of the
+{name}`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`, every
+class $`e \in H^2((\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}}; \mathbb{Z})` is
+$`a \operatorname{pr}_2^* v + c t` modulo torsion for some integers $`a` and $`c`, and then
+$`d(e) = e \cdot e - \kappa \cdot e = 2c(a + 1 - g)` for the canonical class $`\kappa` of the
 suspension. -/
 theorem exists_cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq
     (e : (TopCat.of (AddCircle (1 : ℝ)) ⊗
@@ -322,15 +344,17 @@ theorem exists_cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq
     hdet hv hg o₄ hn f hf hY he⟩
 
 include hφ hKo hdet hv hg hf hY in
-/-- **The chamber of a nonpullback label of a symplectic suspension.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`, let the
-label `e` be `a pr₂^* v + c t` modulo torsion with `c ≠ 0` and `d(e) = e · e - κ · e ≥ 0`, for the
-canonical class `κ` of the suspension. Then `l = 2e - κ` pairs with the sign of `c` with every
-class `z` of `𝕜 ⊗[ℤ] H²((ℝ / ℤ) × T_(φ⁻¹); ℤ)` with `z · z > 0` and `z · t > 0`.
+/-- *The chamber of a nonpullback label of a symplectic suspension.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.cupPairing_self_sub_cupPairing_suspensionCanonicalClass_eq`, let
+the label {lean}`e` be $`a \operatorname{pr}_2^* v + c t` modulo torsion with $`c \ne 0` and
+$`d(e) = e \cdot e - \kappa \cdot e \ge 0`, for the canonical class $`\kappa` of the suspension.
+Then $`l = 2e - \kappa` pairs with the sign of {lean}`c` with every class {lean}`z` of
+$`\Bbbk \otimes_{\mathbb{Z}} H^2((\mathbb{R} / \mathbb{Z}) \times T_{\varphi^{-1}}; \mathbb{Z})`
+with $`z \cdot z > 0` and $`z \cdot t > 0`.
 
-For `𝕜 = ℝ` and `z` the class of a self-dual harmonic form of a metric, normalized so that
-`z · t > 0`, this says that the unperturbed equations of `e` lie in the chamber where the wall
-coordinate has the sign of `-c`. -/
+For $`\mathbb{k} = \mathbb{R}` and {lean}`z` the class of a self-dual harmonic form of a metric,
+normalized so that $`z \cdot t > 0`, this says that the unperturbed equations of {lean}`e` lie in
+the chamber where the wall coordinate has the sign of $`-c`. -/
 theorem sign_baseChange_tmul_two_smul_sub_suspensionCanonicalClass_apply_of_pos
     {e : (TopCat.of (AddCircle (1 : ℝ)) ⊗
       TopCat.of (MappingTorus φ.toHomeomorph.symm)).integralCohomology 2} {a c : ℤ}

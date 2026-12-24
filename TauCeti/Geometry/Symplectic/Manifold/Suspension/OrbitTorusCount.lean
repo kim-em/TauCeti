@@ -11,81 +11,89 @@ public import TauCeti.Geometry.Symplectic.Manifold.FixedPoint
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Cross.Period
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.EmbeddedTorus
 import TauCeti.Dynamics.PeriodicPts.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted count of the embedded orbit tori of a symplectic suspension
 
-Let `φ` be a diffeomorphism of a surface `M` preserving a closed nondegenerate two-form `σ`,
-nondegenerate up to every period, and let `X_φ = (ℝ / ℤ)_s × Y_φ` be its symplectic
-suspension, with `Ω = ds ∧ dt + ω_v` (`TauCeti.SmoothMappingTorus.suspensionClosedForm`). For an
-almost complex structure `J` on `X_φ` with `J ∂_s = T` along the orbit tori, the image
-`(ℝ / ℤ) × γ` of the orbit torus of a point of least period `d` is an embedded `J`-holomorphic
-image, a candidate of Taubes's weighted count of embedded curves
-(`TauCeti.SmoothMappingTorus.isEmbeddedPseudoholomorphicImage_range_orbitTorus`), and its class in
-`H₂(X_φ; ℤ)` is minus the class of the parametrized orbit torus
-(`TauCeti.SmoothMappingTorus.uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus`).
+Let $`\varphi` be a diffeomorphism of a surface $`M` preserving a closed nondegenerate two-form
+$`\sigma`, nondegenerate up to every period, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` be its symplectic suspension, with
+$`\Omega = ds \land dt + \omega_v` ({name}`TauCeti.SmoothMappingTorus.suspensionClosedForm`). For an
+almost complex structure $`J` on $`X_{\varphi}` with $`J \partial_s = T` along the orbit tori, the
+image $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the orbit torus of a point of least period $`d`
+is an embedded $`J`-holomorphic image, a candidate of Taubes's weighted count of embedded curves
+({name}`TauCeti.SmoothMappingTorus.isEmbeddedPseudoholomorphicImage_range_orbitTorus`), and its
+class in $`H_2(X_{\varphi}; \mathbb{Z})` is minus the class of the parametrized orbit torus
+({name}`TauCeti.SmoothMappingTorus.uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus`).
 
-This file runs the zeta assembly of `TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Zeta` on
-these actual candidates, with their actual classes in `H₂(X_φ; ℤ)`, rather than on an abstract
-index with abstract classes.
+This file runs the zeta assembly of
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Zeta` on these actual candidates, with
+their actual classes in $`H_2(X_{\varphi}; \mathbb{Z})`, rather than on an abstract index with
+abstract classes.
 
-**The area.** With the orientation conventions of singular homology used here, the class of an
-embedded orbit torus has negative `Ω`-period: the parametrized orbit torus of a point of period
-`d` has `Ω`-period `d` on its class `[ℝ / ℤ] × [γ]`
-(`SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm_orbitTorusHomologyClass`),
-and the class of the embedded image is minus that class. The area of a class `A ∈ H₂(X_φ; ℤ)` is
-therefore taken to be `-⟨[Ω], A⟩`, the area homomorphism `TauCeti.areaHom` of `Ω`, and the
-embedded orbit torus over a point of least period `d` has area `d`
-(`TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus`).
+*The area.* With the orientation conventions of singular homology used here, the class of an
+embedded orbit torus has negative $`\Omega`-period: the parametrized orbit torus of a point of
+period $`d` has $`\Omega`-period $`d` on its class $`[\mathbb{R} / \mathbb{Z}] \times [\gamma]`
+({name (full := TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm_orbitTorusHomologyClass)}`SmoothMappingTorus.closedFormHomologyPeriod_suspensionClosedForm_orbitTorusHomologyClass`),
+and the class of the embedded image is minus that class. The area of a class
+$`A \in H_2(X_{\varphi}; \mathbb{Z})` is therefore taken to be $`-\langle[\Omega], A\rangle`, the
+area homomorphism {name}`TauCeti.areaHom` of $`\Omega`, and the embedded orbit torus over a point of
+least period $`d` has area $`d`
+({forward}`TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus`).
 This area is the period along which the counts of all classes are collected into a Novikov series.
 
-**The candidates.** Let `x i` be points on distinct periodic orbits of `φ`, of least period `d i`
-(the family need not exhaust the periodic orbits), so that no `x i` lies on the orbit of another.
-The orbit tori of the `x i` are pairwise disjoint, and distinct orbits give distinct images. They
-have positive area, and when `M` is compact only finitely many of them have area below each bound
-(`finite_setOf_areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus_le`), which is
-what the generating series below needs. A configuration of these candidates in a class `A` is
-exactly a configuration of embedded `J`-holomorphic images in class `A`
-(`TauCeti.embeddedCurveConfigurations`) all of whose components are orbit tori of the `x i`
-(`TauCeti.SmoothMappingTorus.mem_compatibleConfigurations_range_orbitTorus_iff`).
+*The candidates.* Let $`x(i)` be points on distinct periodic orbits of $`\varphi`, of least period
+$`d(i)` (the family need not exhaust the periodic orbits), so that no $`x(i)` lies on the orbit of
+another. The orbit tori of the $`x(i)` are pairwise disjoint, and distinct orbits give distinct
+images. They have positive area, and when $`M` is compact only finitely many of them have area below
+each bound
+({forward (full := TauCeti.SmoothMappingTorus.finite_setOf_areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus_le)}`finite_setOf_areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus_le`),
+which is what the generating series below needs. A configuration of these candidates in a class $`A`
+is exactly a configuration of embedded $`J`-holomorphic images in class $`A`
+({name}`TauCeti.embeddedCurveConfigurations`) all of whose components are orbit tori of the $`x(i)`
+({forward}`TauCeti.SmoothMappingTorus.mem_compatibleConfigurations_range_orbitTorus_iff`).
 
-**The count.** Let each orbit torus carry the four-twist weights `TauCeti.torusWeight` of the label
-read off from the linearized return map `D i = d(φ^[d i])_(x i)` of its orbit: `σ = +` when
-`det (1 - D i) > 0`, and the number of negative twisted signs is `1` when `det (1 + D i) < 0` and
-`0` otherwise. Then the generating series `∑_A Gr(A) e^A` of the weighted counts of these
-configurations, a Novikov series on `H₂(X_φ; ℤ)` along the area, is the product over the orbits
-of the local series of the orbit tori substituted at `t = e^[C_i]`, for the classes `[C_i]` of
-the embedded tori
-(`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_configurationCountSeries`).
+*The count.* Let each orbit torus carry the four-twist weights {name}`TauCeti.torusWeight` of the
+label read off from the linearized return map $`D(i) = d(\varphi^{[d(i)]})_{x(i)}` of its orbit:
+$`\sigma = +` when $`\det(1 - D(i)) > 0`, and the number of negative twisted signs is $`1` when
+$`\det(1 + D(i)) < 0` and $`0` otherwise. Then the generating series
+$`\sum_A \operatorname{Gr}(A) e^A` of the weighted counts of these configurations, a Novikov series
+on $`H_2(X_{\varphi}; \mathbb{Z})` along the area, is the product over the orbits of the local
+series of the orbit tori substituted at $`t = e^{[C_i]}`, for the classes $`[C_i]` of the embedded
+tori
+({forward}`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_configurationCountSeries`).
 It is therefore the integral Euler product
-(`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`), and over
-any `ℚ`-algebra the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [C_i]) / n)`
-(`TauCeti.SmoothMappingTorus.orbitZeta_eq_mapRingHom_configurationCountSeries_range_orbitTorus`),
+({forward}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`),
+and over any $`\mathbb{Q}`-algebra the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) n]})_{x(i)}) e^{n [C_i]} / n\right)`
+({forward}`TauCeti.SmoothMappingTorus.orbitZeta_eq_mapRingHom_configurationCountSeries_range_orbitTorus`),
 whose signs are the local Lefschetz indices of the periodic points.
 
 That the weights of the actual orbit tori, defined from the determinant signs of their twisted
 normal operators, are the weights of these labels is a separate comparison, and so is the
-statement that the configurations in a class with zero `ω_v`-period consist of orbit tori. The
+statement that the configurations in a class with zero $`\omega_v`-period consist of orbit tori. The
 weights here are an input on the candidates and are arbitrary elsewhere.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus`:
-  the embedded orbit torus of a point of least period `d` has area `d`.
-* `TauCeti.SmoothMappingTorus.mem_compatibleConfigurations_range_orbitTorus_iff`: the
+* {forward}`TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus`:
+  the embedded orbit torus of a point of least period $`d` has area $`d`.
+* {forward}`TauCeti.SmoothMappingTorus.mem_compatibleConfigurations_range_orbitTorus_iff`: the
   configurations of the orbit tori are the configurations of embedded curves made of orbit tori.
-* `TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_configurationCountSeries`:
+* {forward}`TauCeti.SmoothMappingTorus.hasProd_ofPowerSeries_torusWeightSeries_configurationCountSeries`:
   the generating series of their weighted counts is the product of their local series.
-* `TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`,
-  `TauCeti.SmoothMappingTorus.orbitZeta_eq_mapRingHom_configurationCountSeries_range_orbitTorus`:
+* {forward}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`,
+  {forward}`TauCeti.SmoothMappingTorus.orbitZeta_eq_mapRingHom_configurationCountSeries_range_orbitTorus`:
   it is the integral Euler product and the orbit zeta function.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158 (the tori of the periodic orbits of a surface map and the zeta function).
 -/
 
@@ -111,10 +119,11 @@ variable {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ} {hσc : σ.IsClose
 variable {J : SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
   (UnitAddCircle × SmoothMappingTorus φ)}
 
-/-- **The area of an embedded orbit torus is its period.** Let `x` be a periodic point of `φ` of
-least period `d > 0`, and `J` an almost complex structure on `(ℝ / ℤ) × Y_φ` sending `∂_s` to the
-suspension vector field `T` along the orbit torus of `x`. Then the class of the embedded
-`J`-holomorphic image `(ℝ / ℤ) × γ` of the orbit torus has area `d`. -/
+/-- *The area of an embedded orbit torus is its period.* Let {lean}`x` be a periodic point of
+{lean}`φ` of least period $`d > 0`, and {lean}`J` an almost complex structure on
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` sending $`\partial_s` to the suspension vector field
+$`T` along the orbit torus of {lean}`x`. Then the class of the embedded {lean}`J`-holomorphic image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the orbit torus has area {lean}`d`. -/
 theorem areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus [I.Boundaryless]
     {d : ℕ} {x : M} (hx : IsPeriodicPt φ d x) (hd : 0 < d) (hmin : minimalPeriod φ x = d)
     (hJ : ∀ y ∈ range (orbitTorus φ hx),
@@ -131,10 +140,12 @@ variable {ι : Type*} {x : ι → M} {d : ι → ℕ} (hxd : ∀ i, IsPeriodicPt
 
 omit [FiniteDimensional ℝ E] [SigmaCompactSpace M] in
 include hxd in
-/-- **Configurations of orbit tori are configurations of embedded curves.** If the orbit tori of the
-points `x i` are embedded `J`-holomorphic images, a multiplicity assignment is a configuration of
-these orbit tori in class `A` exactly when it is a configuration of embedded `J`-holomorphic images
-in class `A` all of whose components are orbit tori of the `x i`. -/
+/-- *Configurations of orbit tori are configurations of embedded curves.* If the orbit tori of the
+points $`x(i)` are embedded {lean}`J`-holomorphic images, a multiplicity assignment is a
+configuration of these orbit tori in class {lean}`A` exactly when it is a configuration of embedded
+{lean}`J`-holomorphic images in class {lean}`A` all of whose components are orbit tori of the
+$`x(i)`.
+-/
 theorem mem_compatibleConfigurations_range_orbitTorus_iff
     (himage : ∀ i, IsEmbeddedPseudoholomorphicImage J (range (orbitTorus φ (hxd i))))
     {A : secondHomology (UnitAddCircle × SmoothMappingTorus φ)}
@@ -178,7 +189,7 @@ private theorem pairwise_disjoint_range_orbitTorus :
   (disjoint_range_orbitTorus_iff (hxd i) (hxd k)).2 fun ⟨j, hj⟩ ↦ hik (horb i k j hj)
 
 include hd hmin hJ in
-/-- **The orbit tori have positive area.** -/
+/-- *The orbit tori have positive area.* -/
 theorem areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus_pos [I.Boundaryless] :
     ∀ S ∈ range fun i ↦ range (orbitTorus φ (hxd i)),
       0 < areaHom (suspensionClosedForm hσ hσc) (embeddedCurveClass J S) := by
@@ -188,9 +199,9 @@ theorem areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus_pos [I.
   exact_mod_cast hd i
 
 include hφ hd hmin horb hJ in
-/-- **Finitely many orbit tori below each area.** For a diffeomorphism `φ` of a compact manifold,
-nondegenerate up to every period, only finitely many of the orbit tori of points on distinct orbits
-have area at most any bound. -/
+/-- *Finitely many orbit tori below each area.* For a diffeomorphism {lean}`φ` of a compact
+manifold, nondegenerate up to every period, only finitely many of the orbit tori of points on
+distinct orbits have area at most any bound. -/
 theorem finite_setOf_areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus_le
     [I.Boundaryless] [CompactSpace M] (C : ℝ) :
     {S ∈ range fun i ↦ range (orbitTorus φ (hxd i)) |
@@ -227,12 +238,14 @@ theorem tendsto_areaHom_suspensionClosedForm_embeddedCurveClass_range_orbitTorus
     simpa using (hfin C).preimage (injective_range_orbitTorus hxd hd horb).injOn⟩
 
 include hd horb in
-/-- **The count of the orbit tori is the product of their local series.** Let `x i` be points on
-distinct periodic orbits of `φ`, and let each orbit torus carry the four-twist weights of the label
-read off from the linearized return map `D i = d(φ^[d i])_(x i)`. Then the product over the orbits
-of the local series of the orbit tori, substituted at `t = e^[C_i]` for the classes `[C_i]` of the
-embedded tori, converges in `Nov(ℤ, H₂(X_φ; ℤ), area)` to the generating series `∑_A Gr(A) e^A` of
-the weighted counts of the configurations of these orbit tori. -/
+/-- *The count of the orbit tori is the product of their local series.* Let $`x(i)` be points on
+distinct periodic orbits of {lean}`φ`, and let each orbit torus carry the four-twist weights of the
+label read off from the linearized return map $`D(i) = d(\varphi^{[d(i)]})_{x(i)}`. Then the product
+over the orbits of the local series of the orbit tori, substituted at $`t = e^{[C_i]}` for the
+classes $`[C_i]` of the embedded tori, converges in
+$`\operatorname{Nov}(\mathbb{Z}, H_2(X_{\varphi}; \mathbb{Z}), \operatorname{area})` to the
+generating series $`\sum_A \operatorname{Gr}(A) e^A` of the weighted counts of the configurations of
+these orbit tori. -/
 theorem hasProd_ofPowerSeries_torusWeightSeries_configurationCountSeries
     (hw : ∀ i, w (range (orbitTorus φ (hxd i))) =
       torusWeight
@@ -255,14 +268,16 @@ theorem hasProd_ofPowerSeries_torusWeightSeries_configurationCountSeries
     (fun i k ↦ by rw [hw, torusWeight_def]) fun i ↦ constantCoeff_torusWeightSeries _ _
 
 include hφ hd horb in
-/-- **The count of the orbit tori is an integral Euler product.** Let `φ` be a diffeomorphism of a
-surface preserving a closed nondegenerate two-form `σ`, nondegenerate up to every period, and let
-`x i` be points on distinct periodic orbits, of periods `d i > 0`, with linearized return maps
-`D i = d(φ^[d i])_(x i)`. Let each orbit torus carry the four-twist weights of the label read off
-from `D i`. Then the generating series `∑_A Gr(A) e^A` of the weighted counts of the
-configurations of these orbit tori, in `Nov(ℤ, H₂(X_φ; ℤ), area)`, is the Euler product
-`∏ᵢ (1 - σ' i e^[C_i]) ^ (-(ε i σ' i))` over the classes `[C_i]` of the embedded tori, with
-`ε i = sgn det (1 - D i)` and `σ' i = -1` if `det (1 + D i) < 0`, `σ' i = 1` otherwise. -/
+/-- *The count of the orbit tori is an integral Euler product.* Let {lean}`φ` be a diffeomorphism of
+a surface preserving a closed nondegenerate two-form {lean}`σ`, nondegenerate up to every period,
+and let $`x(i)` be points on distinct periodic orbits, of periods $`d(i) > 0`, with linearized
+return maps $`D(i) = d(\varphi^{[d(i)]})_{x(i)}`. Let each orbit torus carry the four-twist weights
+of the label read off from $`D(i)`. Then the generating series $`\sum_A \operatorname{Gr}(A) e^A` of
+the weighted counts of the configurations of these orbit tori, in
+$`\operatorname{Nov}(\mathbb{Z}, H_2(X_{\varphi}; \mathbb{Z}), \operatorname{area})`, is the Euler
+product $`\prod_i (1 - \sigma'(i) e^{[C_i]})^{-(\varepsilon(i) \sigma'(i))}` over the classes
+$`[C_i]` of the embedded tori, with $`\varepsilon(i) = \operatorname{sgn} \det(1 - D(i))` and
+$`\sigma' i = -1` if $`\det(1 + D(i)) < 0`, $`\sigma' i = 1` otherwise. -/
 theorem configurationCountSeries_range_orbitTorus_eq_eulerProduct (hE : Module.finrank ℝ E = 2)
     (hσn : σ.IsNondegenerate)
     (hw : ∀ i, w (range (orbitTorus φ (hxd i))) =
@@ -297,14 +312,14 @@ theorem configurationCountSeries_range_orbitTorus_eq_eulerProduct (hE : Module.f
     hw).unique key
 
 include hφ hd horb in
-/-- **The count of the orbit tori is the orbit zeta function.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`, over any
-`ℚ`-algebra `K` the generating series `∑_A Gr(A) e^A` of the weighted counts of the configurations
-of the orbit tori is the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [C_i]) / n)` in
-`Nov(K, H₂(X_φ; ℤ), area)`, over the classes `[C_i]` of the embedded tori. The sign
-`sgn det (1 - d(φ^[d i * n])_(x i))` is the local Lefschetz index of `x i` as a fixed point of
-`φ^[d i * n]`. -/
+/-- *The count of the orbit tori is the orbit zeta function.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`, over
+any $`\mathbb{Q}`-algebra {lean}`K` the generating series $`\sum_A \operatorname{Gr}(A) e^A` of the
+weighted counts of the configurations of the orbit tori is the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) n]})_{x(i)}) e^{n [C_i]} / n\right)`
+in $`\operatorname{Nov}(K, H_2(X_{\varphi}; \mathbb{Z}), \operatorname{area})`, over the classes
+$`[C_i]` of the embedded tori. The sign $`\operatorname{sgn} \det(1 - d(\varphi^{[d(i) n]})_{x(i)})`
+is the local Lefschetz index of $`x(i)` as a fixed point of $`\varphi^{[d(i) n]}`. -/
 theorem orbitZeta_eq_mapRingHom_configurationCountSeries_range_orbitTorus
     (hE : Module.finrank ℝ E = 2) (hσn : σ.IsNondegenerate)
     (hw : ∀ i, w (range (orbitTorus φ (hxd i))) =

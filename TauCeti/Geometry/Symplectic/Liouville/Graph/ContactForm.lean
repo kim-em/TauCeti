@@ -9,47 +9,51 @@ public import TauCeti.Geometry.Contact.Transition
 public import TauCeti.Geometry.Symplectic.Liouville.Graph.Basic
 import TauCeti.Geometry.Contact.ClosedOrbit.Rescale
 import TauCeti.Geometry.Contact.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every contact form defining the boundary contact structure, through a Liouville graph
 
-Let `W` be a Liouville domain in a manifold `M`, with primitive `α` and complete Liouville field
-`Z`, and let `ι : S → M` be a smooth injective immersion of a compact boundaryless manifold
-of one dimension less into the frontier of `W`. Then
-`α₀ = ι^* α` is a contact form, with contact structure `ξ = ker α₀`. For a smooth `f > 1` on `S`,
-the Liouville graph `j_f(s) = φ_{log f(s)}(ι s)` (`TauCeti.liouvilleGraph`) restricts `α` to the
-contact form `f α₀` (`TauCeti.mpullback_liouvilleGraph_apply`), and a contractible closed
-characteristic on it, if the graph is a regular level, gives a closed Reeb orbit of `f α₀` whose
-loop on the boundary is contractible in `M`
-(`IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`
-in `TauCeti`).
+Let $`W` be a Liouville domain in a manifold $`M`, with primitive $`\alpha` and complete Liouville
+field $`Z`, and let $`\iota : S \to M` be a smooth injective immersion of a compact boundaryless
+manifold of one dimension less into the frontier of $`W`. Then $`\alpha_0 = \iota^* \alpha` is a
+contact form, with contact structure $`\xi = \ker \alpha_0`. For a smooth $`f > 1` on $`S`, the
+Liouville graph $`j_f(s) = \varphi_{\log f(s)}(\iota s)` ({name}`TauCeti.liouvilleGraph`) restricts
+$`\alpha` to the contact form $`f \alpha_0` ({name}`TauCeti.mpullback_liouvilleGraph_apply`), and a
+contractible closed characteristic on it, if the graph is a regular level, gives a closed Reeb orbit
+of $`f \alpha_0` whose loop on the boundary is contractible in $`M`
+({name (full := TauCeti.IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic)}`IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`
+in the namespace TauCeti).
 
-Every smooth one-form `β` on `S` with `ker β = ξ` is contact, with either coorientation
-(`TauCeti.SmoothForm.IsContactForm.isContactForm_of_kerDistribution_eq`). Multiplying `β` by
-a nonzero constant on each connected component of `S` turns it into
-some `f α₀` with a smooth `f > 1`
-(`TauCeti.SmoothForm.exists_isLocallyConstant_smul_eq_smul`), and such a rescaling keeps
-the closed Reeb orbits as subsets of `S`, changing only their speed and, where the constant is
+Every smooth one-form $`\beta` on $`S` with $`\ker \beta = \xi` is contact, with either
+coorientation ({name}`TauCeti.SmoothForm.IsContactForm.isContactForm_of_kerDistribution_eq`).
+Multiplying $`\beta` by a nonzero constant on each connected component of $`S` turns it into some
+$`f \alpha_0` with a smooth $`f > 1`
+({name}`TauCeti.SmoothForm.exists_isLocallyConstant_smul_eq_smul`), and such a rescaling keeps the
+closed Reeb orbits as subsets of $`S`, changing only their speed and, where the constant is
 negative, their direction
-(`TauCeti.SmoothForm.IsContactForm.isMIntegralCurve_comp_mul_of_eq_smul_of_isLocallyConstant`).
-So there is a smooth `f > 1` such that a contractible closed characteristic on the graph of `f`,
-as a regular level, gives a closed Reeb orbit of `β` itself, contractible in `M`
-(`TauCeti.IsLiouvilleDomain.exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField`).
+({name}`TauCeti.SmoothForm.IsContactForm.isMIntegralCurve_comp_mul_of_eq_smul_of_isLocallyConstant`).
+So there is a smooth $`f > 1` such that a contractible closed characteristic on the graph of $`f`,
+as a regular level, gives a closed Reeb orbit of $`\beta` itself, contractible in $`M`
+({forward}`TauCeti.IsLiouvilleDomain.exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField`).
 
-This is the step of the proof of Corollary E of Barraud–Damian–Humilière–Oancea that passes from
-an arbitrary contact form `α` defining `ξ` to the factor `f_α > 1` with `α = f_α α₀`, up to a
-constant on each component. The constant may be negative: `-α₀` defines `ξ`, its Reeb field is
-`-R_{α₀}`, and its closed Reeb orbits are those of `α₀`, reversed.
+This is the step of the proof of Corollary E of Barraud–Damian–Humilière–Oancea that passes from an
+arbitrary contact form $`\alpha` defining $`\xi` to the factor $`f_{\alpha} > 1` with
+$`\alpha = f_{\alpha} \alpha_0`, up to a constant on each component. The constant may be negative:
+$`-\alpha_0` defines $`\xi`, its Reeb field is $`-R_{\alpha_0}`, and its closed Reeb orbits are
+those of $`\alpha_0`, reversed.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField`: for
-  every smooth one-form `β` with kernel `ξ`, some Liouville graph turns
-  contractible closed characteristics into contractible closed Reeb orbits of `β`.
-* `IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_kerDistribution_eq` in
-  `TauCeti`: if the graphs of all smooth `f > 1` are regular levels of `C²` functions and carry
-  contractible closed characteristics, every one-form with the kernel of `ι^* α` has a closed Reeb
-  orbit whose loop on `S` is contractible in `M`.
+* {forward}`TauCeti.IsLiouvilleDomain.exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField`:
+  for every smooth one-form $`\beta` with kernel $`\xi`, some Liouville graph turns contractible
+  closed characteristics into contractible closed Reeb orbits of $`\beta`.
+* {forward (full := TauCeti.IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_kerDistribution_eq)}`IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_kerDistribution_eq`
+  in the namespace TauCeti: if the graphs of all smooth $`f > 1` are regular levels of $`C^2`
+  functions and carry contractible closed characteristics, every one-form with the kernel of
+  $`\iota^* \alpha` has a closed Reeb orbit whose loop on $`S` is contractible in $`M`.
 
 ## References
 
@@ -74,17 +78,18 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace IsLiouvilleDomain
 
-/-- **A graph detecting closed Reeb orbits of a given boundary contact form.** Let `ι` be a smooth
-injective immersion of a compact boundaryless manifold `S`, of one dimension less than `M`, into the
-frontier of a Liouville domain `W` with primitive `α` and complete Liouville field `Z`, and let `β`
-be a smooth one-form on `S` with the same kernel as `ι^* α`. Thus `β` is contact, with either
-coorientation. There is a smooth `f > 1` such that if its Liouville graph is the regular level
-`K⁻¹(c)` of a `C²` function `K`, and this level carries a closed characteristic contractible in
-some set `V`, then `β` has a closed Reeb orbit `γ` whose loop `ι ∘ γ`, run at another speed, is
-contractible in `M`.
+/-- *A graph detecting closed Reeb orbits of a given boundary contact form.* Let {lean}`ι` be a
+smooth injective immersion of a compact boundaryless manifold {lean}`S`, of one dimension less than
+{lean}`M`, into the frontier of a Liouville domain {lean}`W` with primitive {lean}`α` and complete
+Liouville field {lean}`Z`, and let {lean}`β` be a smooth one-form on {lean}`S` with the same kernel
+as $`\iota^* \alpha`. Thus {lean}`β` is contact, with either coorientation. There is a smooth
+$`f > 1` such that if its Liouville graph is the regular level $`K^{-1}(c)` of a $`C^2` function
+$`K`, and this level carries a closed characteristic contractible in some set $`V`, then {lean}`β`
+has a closed Reeb orbit $`\gamma` whose loop $`\iota \circ \gamma`, run at another speed, is
+contractible in {lean}`M`.
 
 This is the step of the proof of Corollary E of Barraud–Damian–Humilière–Oancea that reaches every
-contact form defining `ξ`. -/
+contact form defining $`\xi`. -/
 theorem exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField
     (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hc : IsCompleteVectorField Z) (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιi : Injective ι)
@@ -129,19 +134,20 @@ theorem exists_one_lt_forall_exists_isMIntegralCurve_reebVectorField
     ψ.trans (Homeomorph.mulRight₀ a₀⁻¹ (inv_ne_zero (ha₀ _))), hT, g, hg, fun t ↦ ?_⟩
   simp [hgγ, a₀, inv_mul_cancel_right₀ (ha₀ (γ 0))]
 
-/-- **Closed Reeb orbits from closed characteristics on all Liouville graphs.**
-Let `ι` be a smooth injective immersion of a compact boundaryless manifold `S` of codimension one
-into the frontier of a Liouville domain `W` with complete Liouville field `Z`, and let `β` be a
-smooth one-form on `S` with the same kernel as the contact form `ι^* α`, such as any contact form
-defining the same contact structure, with either coorientation. Suppose that the Liouville graph of
-every smooth function `f > 1` over `ι` is a regular level `K⁻¹(c)` of a `C²` function `K`, carrying
-a closed characteristic contractible in `V`. Then `β` has a closed Reeb orbit `γ` whose loop
-`ι ∘ γ` on the boundary of `W`, run at another speed, is contractible in `M`.
+/-- *Closed Reeb orbits from closed characteristics on all Liouville graphs.* Let {lean}`ι` be a
+smooth injective immersion of a compact boundaryless manifold {lean}`S` of codimension one into the
+frontier of a Liouville domain {lean}`W` with complete Liouville field {lean}`Z`, and let {lean}`β`
+be a smooth one-form on {lean}`S` with the same kernel as the contact form $`\iota^* \alpha`, such
+as any contact form defining the same contact structure, with either coorientation. Suppose that the
+Liouville graph of every smooth function $`f > 1` over {lean}`ι` is a regular level $`K^{-1}(c)` of
+a $`C^2` function $`K`, carrying a closed characteristic contractible in {lean}`V`. Then {lean}`β`
+has a closed Reeb orbit $`\gamma` whose loop $`\iota \circ \gamma` on the boundary of {lean}`W`, run
+at another speed, is contractible in {lean}`M`.
 
 This is the reduction, in the proof of Corollary E of Barraud–Damian–Humilière–Oancea, of the
-contact forms defining the contact structure of `∂W` to the forms `f ι^* α` with `f > 1`: up to a
-nonzero constant factor on each component of `S`, `β` is the restriction of `α` to the graph of such
-an `f`. -/
+contact forms defining the contact structure of $`\partial W` to the forms $`f \iota^* \alpha` with
+$`f > 1`: up to a nonzero constant factor on each component of {lean}`S`, {lean}`β` is the
+restriction of {lean}`α` to the graph of such an $`f`. -/
 theorem exists_isMIntegralCurve_reebVectorField_of_kerDistribution_eq
     (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hc : IsCompleteVectorField Z) (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιi : Injective ι)

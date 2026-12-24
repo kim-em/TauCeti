@@ -8,42 +8,45 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.EmbeddedCurve.Basic
 import TauCeti.Geometry.Symplectic.JHolomorphic.RiemannSurface
 import TauCeti.Geometry.Symplectic.Manifold.EmbeddedCurve.Area
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct embedded pseudoholomorphic images meet in finitely many points
 
-Let `X` be a Hausdorff manifold with a smooth almost complex structure `J`. Two embedded
-pseudoholomorphic images (`TauCeti.IsEmbeddedPseudoholomorphicImage`) either coincide or meet in a
-finite set. This is the global form, for closed embedded curves, of the local fact that the
+Let $`X` be a Hausdorff manifold with a smooth almost complex structure $`J`. Two embedded
+pseudoholomorphic images ({name}`TauCeti.IsEmbeddedPseudoholomorphicImage`) either coincide or meet
+in a finite set. This is the global form, for closed embedded curves, of the local fact that the
 coincidences of two pseudoholomorphic curves accumulate only where one of them factors through the
 other (McDuff–Salamon, Lemma 2.4.3, in the form
-`TauCeti.germFactorsThrough_of_frequently_mem_image`). So two distinct embedded images meet in
+{name}`TauCeti.germFactorsThrough_of_frequently_mem_image`). So two distinct embedded images meet in
 finitely many points, as needed to define a sum of local intersection multiplicities.
 
-The argument is `TauCeti.finite_preimage_range_or_range_subset_range`: if infinitely many points of
-a compact connected curve `u₁` are mapped into the image of a closed immersed curve `u₀`, they
-accumulate, so the germ of `u₁` at the accumulation point factors through a germ of `u₀`; the
-points of the source of `u₁` at which this happens form an open and closed set, hence all of it, so
-`u₁` takes its values in the image of `u₀`. Embedded curves are immersed
-(`TauCeti.EmbeddedPseudoholomorphicCurve.mfderiv_ne_zero`) and, by elliptic regularity, smooth
-(`TauCeti.EmbeddedPseudoholomorphicCurve.contMDiff`), so the argument applies to them in both
+The argument is {name}`TauCeti.finite_preimage_range_or_range_subset_range`: if infinitely many
+points of a compact connected curve $`u_1` are mapped into the image of a closed immersed curve
+$`u_0`, they accumulate, so the germ of $`u_1` at the accumulation point factors through a germ of
+$`u_0`; the points of the source of $`u_1` at which this happens form an open and closed set, hence
+all of it, so $`u_1` takes its values in the image of $`u_0`. Embedded curves are immersed
+({name}`TauCeti.EmbeddedPseudoholomorphicCurve.mfderiv_ne_zero`) and, by elliptic regularity, smooth
+({name}`TauCeti.EmbeddedPseudoholomorphicCurve.contMDiff`), so the argument applies to them in both
 directions. Since an embedded image is infinite
-(`TauCeti.IsEmbeddedPseudoholomorphicImage.infinite`), an embedded image contained in another one
-is equal to it.
+({name}`TauCeti.IsEmbeddedPseudoholomorphicImage.infinite`), an embedded image contained in another
+one is equal to it.
 
 ## Main results
 
-* `TauCeti.EmbeddedPseudoholomorphicCurve.finite_inter_range_or_range_eq`: the images of two
-  embedded pseudoholomorphic curves meet in a finite set or are equal.
-* `TauCeti.IsEmbeddedPseudoholomorphicImage.finite_inter_or_eq`,
-  `TauCeti.IsEmbeddedPseudoholomorphicImage.finite_inter_of_ne`: two distinct embedded
+* {forward}`TauCeti.EmbeddedPseudoholomorphicCurve.finite_inter_range_or_range_eq`: the images of
+  two embedded pseudoholomorphic curves meet in a finite set or are equal.
+* {forward}`TauCeti.IsEmbeddedPseudoholomorphicImage.finite_inter_or_eq`,
+  {forward}`TauCeti.IsEmbeddedPseudoholomorphicImage.finite_inter_of_ne`: two distinct embedded
   pseudoholomorphic images meet in a finite set.
-* `TauCeti.IsEmbeddedPseudoholomorphicImage.eq_of_subset`: an embedded pseudoholomorphic image
-  contained in another one is equal to it.
+* {forward}`TauCeti.IsEmbeddedPseudoholomorphicImage.eq_of_subset`: an embedded pseudoholomorphic
+  image contained in another one is equal to it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), §2.4 (Lemma 2.4.3).
 -/
 
@@ -59,7 +62,7 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [T2Space X]
   {J : SmoothAlmostComplexStructure I X}
 
-/-- **The images of two embedded pseudoholomorphic curves meet in a finite set or are equal.** -/
+/-- *The images of two embedded pseudoholomorphic curves meet in a finite set or are equal.* -/
 theorem EmbeddedPseudoholomorphicCurve.finite_inter_range_or_range_eq
     (C C' : EmbeddedPseudoholomorphicCurve J) :
     (range C.toFun ∩ range C'.toFun).Finite ∨ range C.toFun = range C'.toFun := by
@@ -78,19 +81,19 @@ namespace IsEmbeddedPseudoholomorphicImage
 
 variable {S T : Set X}
 
-/-- **Two embedded pseudoholomorphic images meet in a finite set or are equal.** -/
+/-- *Two embedded pseudoholomorphic images meet in a finite set or are equal.* -/
 theorem finite_inter_or_eq (hS : IsEmbeddedPseudoholomorphicImage J S)
     (hT : IsEmbeddedPseudoholomorphicImage J T) : (S ∩ T).Finite ∨ S = T := by
   obtain ⟨C, rfl⟩ := isEmbeddedPseudoholomorphicImage_iff.1 hS
   obtain ⟨C', rfl⟩ := isEmbeddedPseudoholomorphicImage_iff.1 hT
   exact C.finite_inter_range_or_range_eq C'
 
-/-- **Distinct embedded pseudoholomorphic images meet in a finite set.** -/
+/-- *Distinct embedded pseudoholomorphic images meet in a finite set.* -/
 theorem finite_inter_of_ne (hS : IsEmbeddedPseudoholomorphicImage J S)
     (hT : IsEmbeddedPseudoholomorphicImage J T) (hST : S ≠ T) : (S ∩ T).Finite :=
   (hS.finite_inter_or_eq hT).resolve_right hST
 
-/-- **An embedded pseudoholomorphic image contained in another one is equal to it.** -/
+/-- *An embedded pseudoholomorphic image contained in another one is equal to it.* -/
 theorem eq_of_subset (hS : IsEmbeddedPseudoholomorphicImage J S)
     (hT : IsEmbeddedPseudoholomorphicImage J T) (hST : S ⊆ T) : S = T :=
   (hS.finite_inter_or_eq hT).resolve_left fun h ↦ hS.infinite (by rwa [inter_eq_left.2 hST] at h)

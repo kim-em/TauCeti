@@ -12,58 +12,64 @@ public import TauCeti.Geometry.Symplectic.Manifold.Orientation
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Basic
 import TauCeti.Geometry.Symplectic.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic orientation of a symplectic suspension
 
-Let `φ` be a symplectomorphism of a finite-dimensional symplectic manifold `(M, σ)`, let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping torus and let
-`X_φ = (ℝ / ℤ)_s × Y_φ` carry the symplectic form `Ω = ds ∧ dt + σ_v`
-(`TauCeti.SmoothMappingTorus.suspensionForm`). Since `φ` preserves the symplectic orientation of
-`σ`, the mapping torus carries the orientation `dt` followed by the symplectic orientation of the
-fibre (`TauCeti.SmoothMappingTorus.orientation`). This file proves that the symplectic orientation
-of `Ω` is the product of the positive orientation of the circle `(ℝ / ℤ)_s` with this orientation
-of `Y_φ` (`TauCeti.SmoothMappingTorus.orientation_suspensionForm`). Informally, in the
-coordinates `(s, t, x)` a basis `(∂_s, ∂_t, b)` is positive for `Ω` exactly when `b` is positive
-for the symplectic orientation of `σ`: the orientation of `Ω` is `ds ∧ dt` followed by the fibre
-symplectic orientation.
+Let $`\varphi` be a symplectomorphism of a finite-dimensional symplectic manifold $`(M, \sigma)`,
+let $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth
+mapping torus and let $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry the
+symplectic form $`\Omega = ds \land dt + \sigma_v`
+({name}`TauCeti.SmoothMappingTorus.suspensionForm`). Since $`\varphi` preserves the symplectic
+orientation of $`\sigma`, the mapping torus carries the orientation $`dt` followed by the symplectic
+orientation of the fibre ({name}`TauCeti.SmoothMappingTorus.orientation`). This file proves that the
+symplectic orientation of $`\Omega` is the product of the positive orientation of the circle
+$`(\mathbb{R} / \mathbb{Z})_s` with this orientation of $`Y_{\varphi}`
+({forward}`TauCeti.SmoothMappingTorus.orientation_suspensionForm`). Informally, in the coordinates
+$`(s, t, x)` a basis $`(\partial_s, \partial_t, b)` is positive for $`\Omega` exactly when $`b` is
+positive for the symplectic orientation of $`\sigma`: the orientation of $`\Omega` is $`ds \land dt`
+followed by the fibre symplectic orientation.
 
-Consequently, when `σ` lives on a surface and `X_φ` carries the metric `g(u, w) = Ω(u, J w)` of a
-block almost complex structure `J`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`), the structure `J` is compatible
-with the metric and with this product orientation
-(`TauCeti.SmoothMappingTorus.isCompatibleOrientation_suspensionAlmostComplexStructure`).
+Consequently, when $`\sigma` lives on a surface and $`X_{\varphi}` carries the metric
+$`g(u, w) = \Omega(u, J w)` of a block almost complex structure $`J`
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`), the structure $`J` is
+compatible with the metric and with this product orientation
+({forward}`TauCeti.SmoothMappingTorus.isCompatibleOrientation_suspensionAlmostComplexStructure`).
 
-The proof is pointwise linear algebra. In the coordinates `(s, t, x)` the form `Ω` is
-`ds ∧ dt + σ` (`TauCeti.SmoothMappingTorus.eval₂_suspensionForm_mk`), the direct sum of the standard
-symplectic form of the plane `ℝ²_(s,t)` with `σ`, reassociated. The symplectic orientation of a
-direct sum is the product orientation (`TauCeti.SymplecticForm.orientation_prod`), that of the
-standard plane is the orientation of `(∂_s, ∂_t)`
-(`TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`), and reassociating product
-orientations only relabels the index (`Orientation.map_prodAssoc_prod`); together these give
-`TauCeti.SymplecticForm.orientation_transport_prodAssoc_stdSymplecticForm_prod`.
+The proof is pointwise linear algebra. In the coordinates $`(s, t, x)` the form $`\Omega` is
+$`ds \land dt + \sigma` ({name}`TauCeti.SmoothMappingTorus.eval₂_suspensionForm_mk`), the direct sum
+of the standard symplectic form of the plane $`\mathbb{R}^2_{s,t}` with $`\sigma`, reassociated. The
+symplectic orientation of a direct sum is the product orientation
+({name}`TauCeti.SymplecticForm.orientation_prod`), that of the standard plane is the orientation of
+$`(\partial_s, \partial_t)` ({name}`TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`), and
+reassociating product orientations only relabels the index ({name}`Orientation.map_prodAssoc_prod`);
+together these give
+{name}`TauCeti.SymplecticForm.orientation_transport_prodAssoc_stdSymplecticForm_prod`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.isSymplectomorphism_prodCongr_mfderiv_mk`: in the coordinates
-  `(s, t, x)`, the identity times the differential of `(t, x) ↦ [t, x]` is a symplectomorphism from
-  the reassociated direct sum of `ds ∧ dt` and `σ_x` to `Ω`.
-* `TauCeti.SmoothMappingTorus.orientation_suspensionForm`: the symplectic orientation of
-  `Ω = ds ∧ dt + σ_v` is the product of the orientation of the circle and the orientation of the
-  mapping torus given by `dt` and the symplectic orientation of `σ`.
-* `TauCeti.SmoothMappingTorus.isCompatibleOrientation_suspensionAlmostComplexStructure`: for
-  nondegenerate `σ` on a surface and the metric of `(Ω, J)`, the block structure `J` is compatible
-  with the product orientation of `X_φ`.
-* `TauCeti.SmoothMappingTorus.pos_eval₂_of_basis_orientation`: for nondegenerate `σ` on a
-  surface, if `(∂_t, v₁, v₂)` with `v₁`, `v₂` vertical is a positively oriented basis of a tangent
-  space of `Y_φ`, then `σ(v₁, v₂) > 0`.
+* {forward}`TauCeti.SmoothMappingTorus.isSymplectomorphism_prodCongr_mfderiv_mk`: in the coordinates
+  $`(s, t, x)`, the identity times the differential of $`(t, x) \mapsto [t, x]` is a
+  symplectomorphism from the reassociated direct sum of $`ds \land dt` and $`\sigma_x` to $`\Omega`.
+* {forward}`TauCeti.SmoothMappingTorus.orientation_suspensionForm`: the symplectic orientation of
+  $`\Omega = ds \land dt + \sigma_v` is the product of the orientation of the circle and the
+  orientation of the mapping torus given by $`dt` and the symplectic orientation of $`\sigma`.
+* {forward}`TauCeti.SmoothMappingTorus.isCompatibleOrientation_suspensionAlmostComplexStructure`:
+  for nondegenerate $`\sigma` on a surface and the metric of $`(\Omega, J)`, the block structure
+  $`J` is compatible with the product orientation of $`X_{\varphi}`.
+* {forward}`TauCeti.SmoothMappingTorus.pos_eval₂_of_basis_orientation`: for nondegenerate $`\sigma`
+  on a surface, if $`(\partial_t, v_1, v_2)` with $`v_1`, $`v_2` vertical is a positively oriented
+  basis of a tangent space of $`Y_{\varphi}`, then $`\sigma(v_1, v_2) > 0`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form `ds ∧ dt + ω_φ` on
-  `S¹ × Y_φ`).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
+  Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form
+  $`ds \land dt + \omega_{\varphi}` on $`S^1 \times Y_{\varphi}`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 2.1 (the orientation of a symplectic vector space).
 -/
 
@@ -85,10 +91,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {m : ℕ}
 
 omit [FiniteDimensional ℝ E] in
-/-- In the coordinates `(s, t, x)`, let `D` be a linear equivalence whose underlying map is the
-differential of `(t, x) ↦ [t, x]` at `(t, x)`. Then `id × D` is a symplectomorphism from the direct
-sum of the standard symplectic plane `ds ∧ dt` with `σ_x`, reassociated, to `Ω = ds ∧ dt + σ_v` at
-`(θ, [t, x])`. -/
+/-- In the coordinates $`(s, t, x)`, let {lean}`D` be a linear equivalence whose underlying map is
+the differential of $`(t, x) \mapsto [t, x]` at $`(t, x)`. Then $`id \times D` is a
+symplectomorphism from the direct sum of the standard symplectic plane $`ds \land dt` with
+$`\sigma_x`, reassociated, to $`\Omega = ds \land dt + \sigma_v` at $`(\theta, [t, x])`. -/
 theorem isSymplectomorphism_prodCongr_mfderiv_mk (hN : σ.IsNondegenerate) (θ : UnitAddCircle)
     (t : ℝ) (x : M)
     (D : TangentSpace (𝓘(ℝ).prod I) (t, x) ≃L[ℝ]
@@ -123,10 +129,11 @@ theorem isSymplectomorphism_prodCongr_mfderiv_mk (hN : σ.IsNondegenerate) (θ :
   simp [stdSymplecticForm_apply, hA]
   ring
 
-/-- **The symplectic orientation of a symplectic suspension.** For a symplectomorphism `φ` of
-`(M, σ)`, the symplectic orientation of `Ω = ds ∧ dt + σ_v` on `(ℝ / ℤ)_s × Y_φ` is the product of
-the positive orientation of the circle with the orientation of the mapping torus `Y_φ` given by
-`dt` followed by the symplectic orientation of `σ`. -/
+/-- *The symplectic orientation of a symplectic suspension.* For a symplectomorphism {lean}`φ` of
+$`(M, \sigma)`, the symplectic orientation of $`\Omega = ds \land dt + \sigma_v` on
+$`(\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` is the product of the positive orientation of the
+circle with the orientation of the mapping torus $`Y_{\varphi}` given by $`dt` followed by the
+symplectic orientation of {lean}`σ`. -/
 theorem orientation_suspensionForm (hN : σ.IsNondegenerate) (hm : finrank ℝ E = m) :
     ((isNondegenerate_suspensionForm_iff (hσ := hσ)).2 hN).orientation (k := 1 + (1 + m))
         (by rw [finrank_prod, finrank_prod, finrank_self, hm]) =
@@ -182,9 +189,9 @@ private theorem linearIndependent_of_mfderiv_uncurry_mk (t : ℝ) (x : M)
   rw [map_add, map_smul, map_smul, map_zero] at hL
   exact hL
 
-/-- Let `(∂_t, v₁, v₂)` be a basis of the tangent space of the mapping torus at `[t, x]`, with
-`v₁` and `v₂` vertical, positively oriented for `dt` followed by the symplectic orientation of
-`σ`. Then `σ(v₁, v₂) > 0`. -/
+/-- Let $`(\partial_t, v_1, v_2)` be a basis of the tangent space of the mapping torus at $`[t, x]`,
+with {lean}`v₁` and {lean}`v₂` vertical, positively oriented for $`dt` followed by the symplectic
+orientation of {lean}`σ`. Then $`\sigma(v_1, v_2) > 0`. -/
 theorem pos_eval₂_of_basis_orientation (hσn : σ.IsNondegenerate) (hE : finrank ℝ E = 2)
     (t : ℝ) (x : M) {v₁ v₂ : TangentSpace I x}
     (b : Basis (Fin (1 + 2)) ℝ (TangentSpace (𝓘(ℝ).prod I) (mk φ t x)))
@@ -256,11 +263,12 @@ variable {K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I 
   [RiemannianBundle
     (fun q : UnitAddCircle × SmoothMappingTorus φ ↦ TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q)]
 
-/-- **The block structure is compatible with the product orientation.** Let `σ` be nondegenerate
-on a surface and let the metric of `X_φ = (ℝ / ℤ) × Y_φ` be `g(u, w) = Ω(u, J w)` for the block
-structure `J`. Then `J` is compatible with the metric and with the orientation of `X_φ` given by
-the circle followed by the orientation of `Y_φ` (`dt`, then the symplectic orientation of `σ`),
-which is the symplectic orientation of `Ω = ds ∧ dt + σ_v`. -/
+/-- *The block structure is compatible with the product orientation.* Let {lean}`σ` be nondegenerate
+on a surface and let the metric of $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` be
+$`g(u, w) = \Omega(u, J w)` for the block structure $`J`. Then $`J` is compatible with the metric
+and with the orientation of $`X_{\varphi}` given by the circle followed by the orientation of
+$`Y_{\varphi}` ($`dt`, then the symplectic orientation of {lean}`σ`), which is the symplectic
+orientation of $`\Omega = ds \land dt + \sigma_v`. -/
 theorem isCompatibleOrientation_suspensionAlmostComplexStructure (hσn : σ.IsNondegenerate)
     (hE : finrank ℝ E = 2)
     (hg : ∀ q u w, ⟪u, w⟫ =

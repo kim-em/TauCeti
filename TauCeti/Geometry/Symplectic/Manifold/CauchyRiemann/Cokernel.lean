@@ -14,69 +14,78 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.SomewhereInjective
 public import TauCeti.Topology.FiberBundle.Separation
 import Mathlib.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Variations of the almost complex structure and the cokernel of `D_f`
+# Variations of the almost complex structure and the cokernel of $`D_f`
 
-Let `f : S → N` be a pseudoholomorphic map from a Riemann surface into a manifold with a smooth
-almost complex structure `J`. In the transversality theory of pseudoholomorphic curves the
-Cauchy–Riemann section `∂bar_J f = ½ (df + J(f) ∘ df ∘ j)` is differentiated both in the map `f`,
-which gives the linearized operator `D_f` (`TauCeti.linearizedCauchyRiemannOperator`), and in the
-almost complex structure `J`. A variation `Y` of `J`, a section of `End(TN)` anticommuting with
-`J`, changes it by the `f^*(TN, J)`-valued one-form `½ Y(f) ∘ df ∘ j`, the variation form
-`z ↦ structureVariationForm f J z (Y (f z))` (`TauCeti.structureVariationForm`). Where `f` is
-pseudoholomorphic this is a `(0,1)`-form (`TauCeti.isZeroOneForm_structureVariationForm`).
+Let $`f : S \to N` be a pseudoholomorphic map from a Riemann surface into a manifold with a smooth
+almost complex structure $`J`. In the transversality theory of pseudoholomorphic curves the
+Cauchy–Riemann section $`\bar\partial_J f = \tfrac12 (df + J(f) \circ df \circ j)` is differentiated
+both in the map $`f`, which gives the linearized operator $`D_f`
+({name}`TauCeti.linearizedCauchyRiemannOperator`), and in the almost complex structure $`J`. A
+variation $`Y` of $`J`, a section of $`\operatorname{End}(TN)` anticommuting with $`J`, changes it
+by the $`f^*(TN, J)`-valued one-form $`\tfrac12 Y(f) \circ df \circ j`, the variation form
+$`z \mapsto \operatorname{structureVariationForm}(f, J, z, Y(f(z)))`
+({forward}`TauCeti.structureVariationForm`). Where $`f` is pseudoholomorphic this is a $`(0,1)`-form
+({forward}`TauCeti.isZeroOneForm_structureVariationForm`).
 
-The universal linearized operator `(ξ, Y) ↦ D_f ξ + ½ Y(f) ∘ df ∘ j` is onto as soon as no nonzero
-element of the cokernel of `D_f` is `L²`-orthogonal to all the variation forms. That cokernel is
-represented by the smooth `(0,1)`-forms `η` with `D_f^* η = 0`
-(`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange`). This file proves the
-vanishing statement of McDuff–Salamon's proof of Proposition 3.2.1:
+The universal linearized operator $`(\xi, Y) \mapsto D_f \xi + \tfrac12 Y(f) \circ df \circ j` is
+onto as soon as no nonzero element of the cokernel of $`D_f` is $`L^2`-orthogonal to all the
+variation forms. That cokernel is represented by the smooth $`(0,1)`-forms $`\eta` with
+$`D_f^* \eta = 0`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CauchyRiemann.Duality")}`TauCeti.IsRealCauchyRiemannOperator.kerFormalAdjointEquivQuotientRange`).
+This file proves the vanishing statement of McDuff–Salamon's proof of Proposition 3.2.1:
 
-* **at an injective point.** If `η` is continuous and of type `(0,1)` near an injective point
-  `z₀` of `f` (`df_{z₀} ≠ 0`, and points with image close to `f z₀` are close to `z₀`), and
-  `∫ ⟪η, ½ Y(f) ∘ df ∘ j⟫_HS = 0` for every smooth variation `Y` supported near `f z₀`, then
-  `η z₀ = 0`
-  (`TauCeti.eq_zero_of_forall_integral_hilbertSchmidtInner_structureVariationForm_eq_zero`);
-* **for a simple closed curve.** If `f` is somewhere injective and `S` is compact and connected,
-  a continuous `(0,1)`-form `η` orthogonal to all variation forms vanishes
-  (`TauCeti.eq_zero_of_isSomewhereInjective_of_forall_integral_hilbertSchmidtInner_eq_zero`),
-  since the injective points of `f` are dense
-  (`TauCeti.IsSomewhereInjective.dense_setOf_isInjectivePoint`).
+* *at an injective point.* If $`\eta` is continuous and of type $`(0,1)` near an injective point
+  $`z_0` of $`f` ($`df_{z_0} \ne 0`, and points with image close to $`f z_0` are close to $`z_0`),
+  and $`\int \langle \eta, \tfrac12 Y(f) \circ df \circ j \rangle_{HS} = 0` for every smooth
+  variation $`Y` supported near $`f z_0`, then $`\eta z_0 = 0`
+  ({forward}`TauCeti.eq_zero_of_forall_integral_hilbertSchmidtInner_structureVariationForm_eq_zero`);
+* *for a simple closed curve.* If $`f` is somewhere injective and $`S` is compact and connected, a
+  continuous $`(0,1)`-form $`\eta` orthogonal to all variation forms vanishes
+  ({forward}`TauCeti.eq_zero_of_isSomewhereInjective_of_forall_integral_hilbertSchmidtInner_eq_zero`),
+  since the injective points of $`f` are dense
+  ({name}`TauCeti.IsSomewhereInjective.dense_setOf_isInjectivePoint`).
 
-The proof reads the pairing pointwise. For `(0,1)`-forms `η` and `θ`, compatible metrics and a
-nonzero tangent vector `v`, `⟪η, θ⟫_HS = 2 ⟪η v, θ v⟫ / ⟪v, v⟫`
-(`IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div` in
-`TauCeti.SmoothAlmostComplexStructure`), so with `v` a continuous nonvanishing vector field near
-`z₀` the pairing of `η` with the variation form of `Y` is `⟪η v, Y(f) (df (j v))⟫ / ⟪v, v⟫`,
-continuous near `z₀`. At `z₀` the vectors `η z₀ v` and `df (j v)` are nonzero: `η z₀` and `df_{z₀}`
-are nonzero real-linear maps out of `ℂ` which intertwine multiplication by `i` with a complex
-structure up to sign, so they vanish at no nonzero vector. Some endomorphism anticommuting with
-`J (f z₀)` sends `df (j v)` to `η z₀ v`
-(`TauCeti.AlmostComplexStructure.exists_mem_tangentSpace_apply_eq`). Localizing such a variation
-near the injective point gives a positive pairing
-(`SmoothAlmostComplexStructure.exists_contMDiffSection_mem_tangentSpace_integral_pairing_pos`).
+The proof reads the pairing pointwise. For $`(0,1)`-forms $`\eta` and $`\theta`, compatible metrics
+and a nonzero tangent vector $`v`,
+$`\langle \eta, \theta \rangle_{HS} = 2 \langle \eta v, \theta v \rangle / \langle v, v \rangle`
+({name (full := TauCeti.SmoothAlmostComplexStructure.IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div)}`IsZeroOneForm.hilbertSchmidtInner_eq_two_mul_inner_apply_div`
+in {name}`TauCeti.SmoothAlmostComplexStructure`), so with $`v` a continuous nonvanishing vector
+field near $`z_0` the pairing of $`\eta` with the variation form of $`Y` is
+$`\langle \eta v, Y(f)(df(j(v))) \rangle / \langle v, v \rangle`, continuous near $`z_0`. At $`z_0`
+the vectors $`\eta z_0 v` and $`\operatorname{df}(j(v))` are nonzero: $`\eta z_0` and $`df_{z_0}`
+are nonzero real-linear maps out of $`\mathbb{C}` which intertwine multiplication by $`i` with a
+complex structure up to sign, so they vanish at no nonzero vector. Some endomorphism anticommuting
+with $`J(f(z_0))` sends $`\operatorname{df}(j(v))` to $`\eta z_0 v`
+({name}`TauCeti.AlmostComplexStructure.exists_mem_tangentSpace_apply_eq`). Localizing such a
+variation near the injective point gives a positive pairing
+({name (full := TauCeti.SmoothAlmostComplexStructure.exists_contMDiffSection_mem_tangentSpace_integral_pairing_pos)}`SmoothAlmostComplexStructure.exists_contMDiffSection_mem_tangentSpace_integral_pairing_pos`).
 
 ## Main definitions
 
-* `TauCeti.structureVariationForm f J z B`: the one-form `½ B ∘ df_z ∘ j_z` at `z` for an
-  endomorphism `B` of `T_{f z} N`, linear in `B`.
+* {forward}`TauCeti.structureVariationForm` $`f`, $`J`, $`z`, $`B`: the one-form
+  $`\tfrac12 B \circ df_z \circ j_z` at $`z` for an endomorphism $`B` of $`T_{f z} N`, linear in
+  $`B`.
 
 ## Main results
 
-* `TauCeti.isZeroOneForm_structureVariationForm`: it is a `(0,1)`-form for `B` anticommuting with
-  `J`.
-* `TauCeti.continuous_structureVariationForm`: the variation form of a smooth section of `End(TN)`
-  is a continuous one-form.
-* `TauCeti.structureVariationForm_eq_zero_of_mfderiv_eq_zero`: it vanishes where `df = 0`.
-* `TauCeti.eq_zero_of_forall_integral_hilbertSchmidtInner_structureVariationForm_eq_zero`: a
-  one-form orthogonal to the variation forms vanishes at injective points.
-* `TauCeti.eq_zero_of_isSomewhereInjective_of_forall_integral_hilbertSchmidtInner_eq_zero`: for a
-  somewhere injective closed curve, it vanishes everywhere.
+* {forward}`TauCeti.isZeroOneForm_structureVariationForm`: it is a $`(0,1)`-form for $`B`
+  anticommuting with $`J`.
+* {forward}`TauCeti.continuous_structureVariationForm`: the variation form of a smooth section of
+  $`\operatorname{End}(TN)` is a continuous one-form.
+* {forward}`TauCeti.structureVariationForm_eq_zero_of_mfderiv_eq_zero`: it vanishes where $`df = 0`.
+* {forward}`TauCeti.eq_zero_of_forall_integral_hilbertSchmidtInner_structureVariationForm_eq_zero`:
+  a one-form orthogonal to the variation forms vanishes at injective points.
+* {forward}`TauCeti.eq_zero_of_isSomewhereInjective_of_forall_integral_hilbertSchmidtInner_eq_zero`:
+  for a somewhere injective closed curve, it vanishes everywhere.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52, 2012, Section 3.2 (Proposition 3.2.1 and its proof, and
   Lemma 3.2.2).
 -/
@@ -101,8 +110,9 @@ variable {E H N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 /-- The complex structure `x ↦ J (f x)` on the pullback of the tangent bundle of `N` along `f`. -/
 local notation "Jf" => (SmoothAlmostComplexStructure.pullbackComplexStructure J f)
 
-/-- The `f^*(TN, J)`-valued one-form `½ B ∘ df_z ∘ j_z` at `z`, for an endomorphism `B` of
-`T_{f z} N`; the underlying map of `TauCeti.structureVariationForm`. -/
+/-- The $`f^*(TN, J)`-valued one-form $`\tfrac12 B \circ df_z \circ j_z` at {lean}`z`, for an
+endomorphism {lean}`B` of $`T_{f z} N`; the underlying map of
+{forward}`TauCeti.structureVariationForm`. -/
 private def structureVariationFormAux (z : S)
     (B : TangentSpace I (f z) →L[ℝ] TangentSpace I (f z)) :
     TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] (Jf).Fiber z :=
@@ -118,13 +128,15 @@ private theorem fiberEquiv_structureVariationFormAux_apply (z : S)
   -- `fiberEquiv` undoes its inverse, applied to `B (df_z (i v))`.
   exact congrArg _ (((Jf).fiberEquiv z).apply_symm_apply _)
 
-/-- The **variation of the Cauchy–Riemann section in the direction of a variation of `J`**: for
-an endomorphism `B` of `T_{f z} N`, the `f^*(TN, J)`-valued one-form `½ B ∘ df_z ∘ j_z` at `z`,
-where `j` is the complex structure of `S`. For a variation `Y` of `J`, the one-form
-`z ↦ structureVariationForm f J z (Y (f z))` is `½ Y(f) ∘ df ∘ j`, the derivative of
-`∂bar_J f = ½ (df + J(f) ∘ df ∘ j)` along a path of almost complex structures through `J` with
-velocity `Y`; together with `D_f` it makes up the universal linearized operator of transversality
-arguments. -/
+/-- The *variation of the Cauchy–Riemann section in the direction of a variation of {lean}`J`*: for
+an endomorphism $`B` of $`T_{f z} N`, the $`f^*(TN, J)`-valued one-form
+$`\tfrac12 B \circ df_z \circ j_z` at {lean}`z`, where $`j` is the complex structure of {lean}`S`.
+For a variation $`Y` of {lean}`J`, the one-form
+$`z \mapsto \operatorname{structureVariationForm}(f, J, z, Y(f(z)))` is
+$`\tfrac12 Y(f) \circ df \circ j`, the derivative of
+$`\bar\partial_J f = \tfrac12 (df + J(f) \circ df \circ j)` along a path of almost complex
+structures through {lean}`J` with velocity $`Y`; together with $`D_f` it makes up the universal
+linearized operator of transversality arguments. -/
 def structureVariationForm (z : S) :
     (TangentSpace I (f z) →L[ℝ] TangentSpace I (f z)) →ₗ[ℝ]
       (TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] (Jf).Fiber z) where
@@ -141,7 +153,7 @@ def structureVariationForm (z : S) :
     simp only [RingHom.id_apply, smul_apply, map_smul, fiberEquiv_structureVariationFormAux_apply]
     exact smul_comm (2⁻¹ : ℝ) c (_ : TangentSpace I (f z))
 
-/-- The value of the variation form at `v`, read in `f *ᵖ TN`: `½ B (df_z (i v))`. -/
+/-- The value of the variation form at {lean}`v`, read in $`f^* TN`: $`\tfrac12 B(df_z(i v))`. -/
 @[simp]
 theorem fiberEquiv_structureVariationForm_apply (z : S)
     (B : TangentSpace I (f z) →L[ℝ] TangentSpace I (f z)) (v : TangentSpace 𝓘(ℝ, ℂ) z) :
@@ -149,7 +161,8 @@ theorem fiberEquiv_structureVariationForm_apply (z : S)
       (2⁻¹ : ℝ) • B (mfderiv 𝓘(ℝ, ℂ) I f z (ofComplexManifold ℂ S z v)) :=
   fiberEquiv_structureVariationFormAux_apply f J z B v
 
-/-- The value of the variation form at `v`: `½ B (df_z (i v))`, read in `f^*(TN, J)`. -/
+/-- The value of the variation form at {lean}`v`: $`\tfrac12 B(df_z(i v))`, read in $`f^*(TN, J)`.
+-/
 theorem structureVariationForm_apply (z : S)
     (B : TangentSpace I (f z) →L[ℝ] TangentSpace I (f z)) (v : TangentSpace 𝓘(ℝ, ℂ) z) :
     structureVariationForm f J z B v =
@@ -161,9 +174,10 @@ theorem structureVariationForm_apply (z : S)
   rfl
 
 variable {f} in
-/-- **The variation form vanishes where `df = 0`.** At a point where the differential of `f`
-vanishes, as everywhere for a constant map, the one-form `½ B ∘ df_z ∘ j_z` is zero for every
-endomorphism `B`, so varying `J` does not move the Cauchy–Riemann section there. -/
+/-- *The variation form vanishes where $`df = 0`.* At a point where the differential of {lean}`f`
+vanishes, as everywhere for a constant map, the one-form $`\tfrac12 B \circ df_z \circ j_z` is zero
+for every endomorphism {lean}`B`, so varying {lean}`J` does not move the Cauchy–Riemann section
+there. -/
 theorem structureVariationForm_eq_zero_of_mfderiv_eq_zero {z : S}
     (hf : mfderiv 𝓘(ℝ, ℂ) I f z = 0) (B : TangentSpace I (f z) →L[ℝ] TangentSpace I (f z)) :
     structureVariationForm f J z B = 0 := by
@@ -176,8 +190,8 @@ theorem structureVariationForm_eq_zero_of_mfderiv_eq_zero {z : S}
 
 variable {f J}
 
-/-- **The variation form is a `(0,1)`-form** at a point where `f` is pseudoholomorphic, for a
-variation `B` anticommuting with `J (f z)`. -/
+/-- *The variation form is a $`(0,1)`-form* at a point where {lean}`f` is pseudoholomorphic, for a
+variation {lean}`B` anticommuting with {lean}`J (f z)`. -/
 theorem isZeroOneForm_structureVariationForm {z : S}
     (hf : IsPseudoholomorphicAt (ofComplexManifold ℂ S) J f z)
     {B : TangentSpace I (f z) →L[ℝ] TangentSpace I (f z)}
@@ -211,11 +225,12 @@ section Cokernel
 variable [FiniteDimensional ℝ E] {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
   [FiniteDimensional ℂ G] [Fact (Module.finrank ℝ E = 2 * Module.finrank ℂ G)]
 
-/-- `f^*(TN, J)` as a real vector bundle, by restriction of scalars. -/
+/-- $`f^*(TN, J)` as a real vector bundle, by restriction of scalars. -/
 local instance : VectorBundle ℝ G (Jf).Fiber := VectorBundle.restrictScalars ℝ ℂ G (Jf).Fiber
 
-/-- Applying a smooth section `Y` of `End(TN)` to the image under `df` of a continuously varying
-tangent vector `g x` of `S`, read in `f^*(TN, J)` over the base point of `g x`, is continuous. -/
+/-- Applying a smooth section {lean}`Y` of $`\operatorname{End}(TN)` to the image under $`df` of a
+continuously varying tangent vector {lean}`g x` of {lean}`S`, read in $`f^*(TN, J)` over the base
+point of {lean}`g x`, is continuous. -/
 private theorem continuousAt_fiberEquiv_symm_apply {X : Type*} [TopologicalSpace X]
     (Y : Cₛ^∞⟮I; E →L[ℝ] E, fun x : N ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯)
     {g : X → TangentBundle 𝓘(ℝ, ℂ) S} {x : X} (hg : ContinuousAt g x) :
@@ -239,9 +254,9 @@ private theorem continuousAt_fiberEquiv_symm_apply {X : Type*} [TopologicalSpace
     ((Jf).totalSpaceHomeomorph G).symm.continuous.continuousAt.comp h₃
 
 variable (f J G) in
-/-- **The variation form is continuous.** For a smooth section `Y` of `End(TN)`, the
-`f^*(TN, J)`-valued one-form `z ↦ ½ Y(f z) ∘ df_z ∘ j_z` (`TauCeti.structureVariationForm`) is a
-continuous section of the bundle of one-forms. -/
+/-- *The variation form is continuous.* For a smooth section {lean}`Y` of $`\operatorname{End}(TN)`,
+the $`f^*(TN, J)`-valued one-form $`z \mapsto \tfrac12 Y(f(z)) \circ df_z \circ j_z`
+({name}`TauCeti.structureVariationForm`) is a continuous section of the bundle of one-forms. -/
 theorem continuous_structureVariationForm
     (Y : Cₛ^∞⟮I; E →L[ℝ] E, fun x : N ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) :
     Continuous fun z ↦ TotalSpace.mk' (ℂ →L[ℝ] G)
@@ -263,8 +278,9 @@ theorem continuous_structureVariationForm
 variable [RiemannianBundle (fun x : N ↦ TangentSpace I x)]
   [RiemannianBundle (fun z : S ↦ TangentSpace 𝓘(ℝ, ℂ) z)]
 
-/-- The pairing `B ↦ ⟪η z, structureVariationForm f J z B⟫_HS` of an endomorphism `B` of
-`T_{f z} N` with a one-form `η z`. -/
+/-- The pairing
+$`B \mapsto \langle \eta z, \operatorname{structureVariationForm}(f, J, z, B) \rangle_{HS}` of an
+endomorphism $`B` of $`T_{f z} N` with a one-form {lean}`η z`. -/
 private def variationPairing (η : Π z : S, TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] (Jf).Fiber z) (z : S) :
     (TangentSpace I (f z) →L[ℝ] TangentSpace I (f z)) →ₗ[ℝ] ℝ :=
   (η z).hilbertSchmidtInnerL.toLinearMap ∘ₗ structureVariationForm f J z
@@ -277,9 +293,10 @@ private theorem variationPairing_apply (η : Π z : S, TangentSpace 𝓘(ℝ, �
     ContinuousLinearMap.hilbertSchmidtInnerL_apply]
 
 omit [FiniteDimensional ℝ E] in
-/-- Near a point where `f` is pseudoholomorphic and `η` is a `(0,1)`-form, the pairing of `η`
-with the variation form of a variation `Y` is read off a nonzero vector `v`:
-`⟪η, ½ Y(f) df j⟫_HS = ⟪η v, Y(f) (df (j v))⟫ / ⟪v, v⟫`. -/
+/-- Near a point where {lean}`f` is pseudoholomorphic and {lean}`η` is a $`(0,1)`-form, the pairing
+of {lean}`η` with the variation form of a variation $`Y` is read off a nonzero vector {lean}`v`:
+$`\langle \eta, \tfrac12 Y(f)\, df\, j \rangle_{HS} = \langle \eta v, Y(f)(df(j(v))) \rangle / \langle v, v \rangle`.
+-/
 private theorem variationPairing_apply_eq_inner_div
     (hj : ∀ z (u v : TangentSpace 𝓘(ℝ, ℂ) z),
       ⟪ofComplexManifold ℂ S z u, ofComplexManifold ℂ S z v⟫ = ⟪u, v⟫)
@@ -302,10 +319,11 @@ private theorem variationPairing_apply_eq_inner_div
   rw [structureVariationForm_apply, real_inner_smul_right]
   ring
 
-/-- Near a point `z₀` near which `f` is pseudoholomorphic and `η` is a continuous `(0,1)`-form,
-the pairing of `η` with the variation form of a smooth variation `Y` of `J` is continuous: near
-each point it is `⟪η y (e y), Y (f y) (df (j (e y)))⟫ / ⟪e y, e y⟫` for a tangent field `e`
-continuous and nonzero near `z₀`. -/
+/-- Near a point {lean}`z₀` near which {lean}`f` is pseudoholomorphic and {lean}`η` is a continuous
+$`(0,1)`-form, the pairing of {lean}`η` with the variation form of a smooth variation {lean}`Y` of
+{lean}`J` is continuous: near each point it is
+$`\langle \eta(y)(e(y)), Y(f(y))(df(j(e(y)))) \rangle / \langle e(y), e(y) \rangle` for a tangent
+field {lean}`e` continuous and nonzero near {lean}`z₀`. -/
 private theorem eventually_continuousAt_variationPairing
     [IsContinuousRiemannianBundle E (fun x : N ↦ TangentSpace I x)]
     [IsContinuousRiemannianBundle ℂ (fun z : S ↦ TangentSpace 𝓘(ℝ, ℂ) z)]
@@ -340,15 +358,17 @@ private theorem eventually_continuousAt_variationPairing
 variable [T2Space N] [IsContinuousRiemannianBundle E (fun x : N ↦ TangentSpace I x)]
   [IsContinuousRiemannianBundle ℂ (fun z : S ↦ TangentSpace 𝓘(ℝ, ℂ) z)]
 
-/-- **Variations of `J` detect cokernel elements of `D_f` at injective points** (McDuff–Salamon,
-the proof of Proposition 3.2.1). Let `f : S → N` be a smooth map from a Riemann surface into a
-manifold with a smooth almost complex structure `J`, pseudoholomorphic near `z₀`, with metrics on
-`TS` for which the complex structure `j` of `S` is orthogonal and on `TN`, and let `η` be a
-`f^*(TN, J)`-valued one-form, continuous and of type `(0,1)` near `z₀`. Suppose that `z₀` is an
-injective point of `f`: `df_{z₀} ≠ 0` and points whose image is close to `f z₀` are close to `z₀`.
-If `η` is `L²`-orthogonal to the variation form `½ Y(f) ∘ df ∘ j` of every smooth variation `Y`
-of `J` (anticommuting with `J`) with compact support in a neighbourhood `W` of `f z₀`, then
-`η z₀ = 0`. -/
+/-- *Variations of {lean}`J` detect cokernel elements of $`D_f` at injective points*
+(McDuff–Salamon, the proof of Proposition 3.2.1). Let $`f : S \to N` be a smooth map from a Riemann
+surface into a manifold with a smooth almost complex structure {lean}`J`, pseudoholomorphic near
+{lean}`z₀`, with metrics on $`TS` for which the complex structure $`j` of {lean}`S` is orthogonal
+and on $`TN`, and let {lean}`η` be a $`f^*(TN, J)`-valued one-form, continuous and of type $`(0,1)`
+near {lean}`z₀`. Suppose that {lean}`z₀` is an injective point of {lean}`f`: $`df_{z_0} \ne 0` and
+points whose image is close to {lean}`f z₀` are close to {lean}`z₀`. If {lean}`η` is
+$`L^2`-orthogonal to the variation form $`\tfrac12 Y(f) \circ df \circ j` of every smooth variation
+$`Y` of {lean}`J` (anticommuting with {lean}`J`) with compact support in a neighbourhood {lean}`W`
+of {lean}`f z₀`, then {lean}`η z₀ = 0`.
+-/
 theorem eq_zero_of_forall_integral_hilbertSchmidtInner_structureVariationForm_eq_zero
     [MeasurableSpace S] [OpensMeasurableSpace S] [T2Space S] {μ : Measure S}
     [μ.IsOpenPosMeasure] [IsFiniteMeasureOnCompacts μ]
@@ -405,13 +425,13 @@ theorem eq_zero_of_forall_integral_hilbertSchmidtInner_structureVariationForm_eq
   simp only [variationPairing_apply] at hYpos
   exact hYpos.ne' (h Y hYc hYW hYJ)
 
-/-- **A `(0,1)`-form orthogonal to all variations of `J` vanishes** (McDuff–Salamon, the proof of
-Proposition 3.2.1). Let `f : S → N` be a smooth somewhere injective
-pseudoholomorphic map from a compact connected Riemann surface into a Hausdorff manifold with a
-smooth almost complex structure `J`, with metrics on `TS`, for which the complex structure `j` of
-`S` is orthogonal, and on `TN`. A continuous `f^*(TN, J)`-valued `(0,1)`-form `η` which is
-`L²`-orthogonal to the variation form `½ Y(f) ∘ df ∘ j` of every smooth variation `Y` of `J` with
-compact support vanishes. -/
+/-- *A $`(0,1)`-form orthogonal to all variations of {lean}`J` vanishes* (McDuff–Salamon, the proof
+of Proposition 3.2.1). Let $`f : S \to N` be a smooth somewhere injective pseudoholomorphic map from
+a compact connected Riemann surface into a Hausdorff manifold with a smooth almost complex structure
+{lean}`J`, with metrics on $`TS`, for which the complex structure $`j` of {lean}`S` is orthogonal,
+and on $`TN`. A continuous $`f^*(TN, J)`-valued $`(0,1)`-form {lean}`η` which is $`L^2`-orthogonal
+to the variation form $`\tfrac12 Y(f) \circ df \circ j` of every smooth variation $`Y` of {lean}`J`
+with compact support vanishes. -/
 theorem eq_zero_of_isSomewhereInjective_of_forall_integral_hilbertSchmidtInner_eq_zero
     [I.Boundaryless] [CompactSpace S] [ConnectedSpace S] [T2Space S] [MeasurableSpace S]
     [OpensMeasurableSpace S]

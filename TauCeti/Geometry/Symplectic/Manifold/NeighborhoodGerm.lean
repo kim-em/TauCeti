@@ -13,66 +13,72 @@ import TauCeti.Topology.OpenPartialHomeomorph.Germ
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic neighbourhood germs along a subset
 
-Let `θ` and `σ` be smooth two-forms on manifolds `M` and `N`, and let `S ⊆ M`, for instance the
-image of an embedded submanifold. A **symplectic neighbourhood map** along `S` is a partial
-diffeomorphism `Φ` from `M` to `N` whose source contains `S` and which is a symplectic map from
-`θ` to `σ` at every point of its source (`TauCeti.SmoothTwoForm.IsSymplecticMapOn`): it pulls `σ`
-back to `θ` on an open neighbourhood of `S`. Two of them define the same **germ along `S`** when
-they agree after shrinking around the whole of `S`, that is, when they are eventually equal for
-the neighbourhood filter `𝓝ˢ S`.
+Let $`\theta` and $`\sigma` be smooth two-forms on manifolds $`M` and $`N`, and let
+$`S \subseteq M`, for instance the image of an embedded submanifold. A *symplectic neighbourhood
+map* along $`S` is a partial diffeomorphism $`\Phi` from $`M` to $`N` whose source contains $`S` and
+which is a symplectic map from $`\theta` to $`\sigma` at every point of its source
+({name}`TauCeti.SmoothTwoForm.IsSymplecticMapOn`): it pulls $`\sigma` back to $`\theta` on an open
+neighbourhood of $`S`. Two of them define the same *germ along $`S`* when they agree after shrinking
+around the whole of $`S`, that is, when they are eventually equal for the neighbourhood filter
+$`\mathcal{N}^s S`.
 
 The operations on partial diffeomorphisms descend to germs along subsets of their sources, as for
-all open partial homeomorphisms (`TauCeti.Topology.OpenPartialHomeomorph.Germ`): inverses and
-composites of germs are well defined, and differentials compose by the chain rule
-(`PartialDiffeomorph.mfderiv_trans`). This file shows that the symplectic neighbourhood maps are
-closed under these operations, so that symplectic neighbourhood germs have restriction, identity,
-inverse and composition laws.
+all open partial homeomorphisms ({module}`TauCeti.Topology.OpenPartialHomeomorph.Germ`): inverses
+and composites of germs are well defined, and differentials compose by the chain rule
+({name}`PartialDiffeomorph.mfderiv_trans`). This file shows that the symplectic neighbourhood maps
+are closed under these operations, so that symplectic neighbourhood germs have restriction,
+identity, inverse and composition laws.
 
-* **Restriction.** Restricting a symplectic neighbourhood map to an open set gives one with the
-  same underlying map (`PartialDiffeomorph.isSymplecticMapOn_restrOpen`).
-* **Identity.** The identity map is a symplectic map (`TauCeti.SmoothTwoForm.isSymplecticMap_id`).
-* **Inverse.** The inverse of a symplectic neighbourhood map along `S` is one along `Φ(S)`
-  (`PartialDiffeomorph.isSymplecticMapOn_symm`).
-* **Composition.** Composites of symplectic neighbourhood maps are symplectic neighbourhood maps
-  (`PartialDiffeomorph.isSymplecticMapOn_trans`).
+* *Restriction.* Restricting a symplectic neighbourhood map to an open set gives one with the
+  same underlying map ({forward}`PartialDiffeomorph.isSymplecticMapOn_restrOpen`).
+* *Identity.* The identity map is a symplectic map
+  ({name}`TauCeti.SmoothTwoForm.isSymplecticMap_id`).
+* *Inverse.* The inverse of a symplectic neighbourhood map along $`S` is one along $`\Phi(S)`
+  ({forward}`PartialDiffeomorph.isSymplecticMapOn_symm`).
+* *Composition.* Composites of symplectic neighbourhood maps are symplectic neighbourhood maps
+  ({forward}`PartialDiffeomorph.isSymplecticMapOn_trans`).
 
-The restriction of a germ to `S` and its ambient differentials at the points of `S` are invariants
-of the germ, since a germ along `S` determines the germ at each point of `S`. The main result is
-that these first-order data determine the germ up to the symplectic germs fixing `S` to first
-order. Let `Φ₁` and `Φ₂` be symplectic neighbourhood maps along `S` from `θ` to `σ`. They agree at
-every point of `S` and have the same differentials there exactly when there is a symplectic
-neighbourhood map `Θ` along `S` from `θ` to itself, fixing every point of `S` with the identity as
-differential, such that `Φ₁ = Φ₂ ∘ Θ` near `S`
-(`TauCeti.SmoothTwoForm.eqOn_and_forall_mfderiv_eq_iff_exists_eventuallyEq_comp`); one can take
-`Θ = Φ₂⁻¹ ∘ Φ₁`. Hence two symplectic neighbourhood germs realizing the same restriction and the
-same prescribed ambient derivative along `S`, such as two outputs of
-`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq` built from different auxiliary
-choices, differ by a symplectic germ fixing `S` pointwise with identity ambient derivative. That
-existence theorem produces diffeomorphisms between open subsets, which become symplectic
-neighbourhood maps when read in the ambient manifolds
-(`Diffeomorph.isSymplecticMapOn_toPartialDiffeomorph_liftOpens`).
+The restriction of a germ to $`S` and its ambient differentials at the points of $`S` are invariants
+of the germ, since a germ along $`S` determines the germ at each point of $`S`. The main result is
+that these first-order data determine the germ up to the symplectic germs fixing $`S` to first
+order. Let $`\Phi_1` and $`\Phi_2` be symplectic neighbourhood maps along $`S` from $`\theta` to
+$`\sigma`. They agree at every point of $`S` and have the same differentials there exactly when
+there is a symplectic neighbourhood map $`\Theta` along $`S` from $`\theta` to itself, fixing every
+point of $`S` with the identity as differential, such that $`\Phi_1 = \Phi_2 \circ \Theta` near $`S`
+({forward}`TauCeti.SmoothTwoForm.eqOn_and_forall_mfderiv_eq_iff_exists_eventuallyEq_comp`); one can
+take $`\Theta = \Phi_2^{-1} \circ \Phi_1`. Hence two symplectic neighbourhood germs realizing the
+same restriction and the same prescribed ambient derivative along $`S`, such as two outputs of
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.PrescribedDerivative")}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_mfderiv_eq`
+built from different auxiliary choices, differ by a symplectic germ fixing $`S` pointwise with
+identity ambient derivative. That existence theorem produces diffeomorphisms between open subsets,
+which become symplectic neighbourhood maps when read in the ambient manifolds
+({forward}`Diffeomorph.isSymplecticMapOn_toPartialDiffeomorph_liftOpens`).
 
-None of these statements needs compactness of `S`, an embedding, or closedness or nondegeneracy of
+None of these statements needs compactness of $`S`, an embedding, or closedness or nondegeneracy of
 the forms.
 
 ## Main results
 
-* `PartialDiffeomorph.isSymplecticMapOn_restrOpen`, `PartialDiffeomorph.isSymplecticMapOn_symm`,
-  `PartialDiffeomorph.isSymplecticMapOn_trans`: restrictions, inverses and composites of
+* {forward}`PartialDiffeomorph.isSymplecticMapOn_restrOpen`,
+  {forward}`PartialDiffeomorph.isSymplecticMapOn_symm`,
+  {forward}`PartialDiffeomorph.isSymplecticMapOn_trans`: restrictions, inverses and composites of
   symplectic neighbourhood maps.
-* `TauCeti.SmoothTwoForm.eqOn_and_forall_mfderiv_eq_iff_exists_eventuallyEq_comp`: two symplectic
-  neighbourhood maps have the same values and differentials along `S` exactly when they differ by
-  a symplectic germ fixing `S` with identity differential.
-* `Diffeomorph.isSymplecticMapOn_toPartialDiffeomorph_liftOpens`: a diffeomorphism between open
-  subsets pulling one restricted form back to the other is a symplectic neighbourhood map.
+* {forward}`TauCeti.SmoothTwoForm.eqOn_and_forall_mfderiv_eq_iff_exists_eventuallyEq_comp`: two
+  symplectic neighbourhood maps have the same values and differentials along $`S` exactly when they
+  differ by a symplectic germ fixing $`S` with identity differential.
+* {forward}`Diffeomorph.isSymplecticMapOn_toPartialDiffeomorph_liftOpens`: a diffeomorphism between
+  open subsets pulling one restricted form back to the other is a symplectic neighbourhood map.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 8.4 and the neighbourhood-equivalence germs of Lectures 7 and 8.
 -/
 
@@ -95,7 +101,7 @@ namespace PartialDiffeomorph
 
 /-! ### Symplectic neighbourhood maps -/
 
-/-- **Restrictions of symplectic neighbourhood maps.** The restriction of a partial
+/-- *Restrictions of symplectic neighbourhood maps.* The restriction of a partial
 diffeomorphism that is symplectic on its source to an open set is symplectic on its source. -/
 theorem isSymplecticMapOn_restrOpen (Φ : PartialDiffeomorph I J M N n)
     (h : θ.IsSymplecticMapOn σ Φ Φ.source) {s : Set M} (hs : IsOpen s) :
@@ -103,9 +109,9 @@ theorem isSymplecticMapOn_restrOpen (Φ : PartialDiffeomorph I J M N n)
   rw [coe_restrOpen, restrOpen_source]
   exact h.mono inter_subset_left
 
-/-- **Inverses of symplectic neighbourhood maps.** If a partial diffeomorphism of nonzero order
-is a symplectic map from `θ` to `σ` on its source, its inverse is a symplectic map from `σ` to `θ`
-on its target. -/
+/-- *Inverses of symplectic neighbourhood maps.* If a partial diffeomorphism of nonzero order is a
+symplectic map from {lean}`θ` to {lean}`σ` on its source, its inverse is a symplectic map from
+{lean}`σ` to {lean}`θ` on its target. -/
 theorem isSymplecticMapOn_symm (Φ : PartialDiffeomorph I J M N n)
     (h : θ.IsSymplecticMapOn σ Φ Φ.source) (hn : n ≠ 0) :
     σ.IsSymplecticMapOn θ Φ.symm Φ.target := by
@@ -123,8 +129,8 @@ theorem isSymplecticMapOn_symm (Φ : PartialDiffeomorph I J M N n)
   -- The base points `Φ (Φ⁻¹ y)` and `y` agree; the tangent spaces at both are the model space.
   rw [hΦy]
 
-/-- **Composites of symplectic neighbourhood maps.** If partial diffeomorphisms `Φ` and `Ψ` of
-nonzero order are symplectic maps on their sources, so is `Ψ ∘ Φ`. -/
+/-- *Composites of symplectic neighbourhood maps.* If partial diffeomorphisms {lean}`Φ` and
+{lean}`Ψ` of nonzero order are symplectic maps on their sources, so is $`\Psi \circ \Phi`. -/
 theorem isSymplecticMapOn_trans (Φ : PartialDiffeomorph I J M N n)
     (Ψ : PartialDiffeomorph J K N P n) (hΦ : θ.IsSymplecticMapOn σ Φ Φ.source)
     (hΨ : σ.IsSymplecticMapOn ρ Ψ Ψ.source) (hn : n ≠ 0) :
@@ -137,10 +143,11 @@ end PartialDiffeomorph
 
 namespace Diffeomorph
 
-/-- **Diffeomorphisms between open subsets are symplectic neighbourhood maps.** A diffeomorphism
-`φ : U → V` between nonempty open subsets of `M` and `N`, pulling the restriction of `σ` to `V`
-back to the restriction of `θ` to `U`, read as a partial diffeomorphism from `M` to `N`
-(`PartialDiffeomorph.liftOpens`), is a symplectic map from `θ` to `σ` on its source `U`. -/
+/-- *Diffeomorphisms between open subsets are symplectic neighbourhood maps.* A diffeomorphism
+$`\varphi : U \to V` between nonempty open subsets of {lean}`M` and {lean}`N`, pulling the
+restriction of {lean}`σ` to {lean}`V` back to the restriction of {lean}`θ` to {lean}`U`, read as a
+partial diffeomorphism from {lean}`M` to {lean}`N` ({name}`PartialDiffeomorph.liftOpens`), is a
+symplectic map from {lean}`θ` to {lean}`σ` on its source {lean}`U`. -/
 theorem isSymplecticMapOn_toPartialDiffeomorph_liftOpens {U : Opens M} {V : Opens N}
     (φ : U ≃ₘ⟮I, J⟯ V) (hU : Nonempty U)
     (hφ : SmoothForm.mpullback φ φ.contMDiff
@@ -169,13 +176,15 @@ end Diffeomorph
 
 namespace TauCeti.SmoothTwoForm
 
-/-- **Symplectic neighbourhood germs with the same first-order data along `S`.** Let `Φ₁` and
-`Φ₂` be partial diffeomorphisms of nonzero order which are symplectic maps from `θ` to `σ` on
-their sources, both of which contain `S`. Then `Φ₁` and `Φ₂` take the same values and have the
-same differentials at the points of `S` exactly when they differ by a symplectic germ fixing `S`
-to first order: a partial diffeomorphism `Θ` of `M` whose source contains `S`, which is a
-symplectic map from `θ` to itself on its source, fixes every point of `S` with the identity as
-differential there, and satisfies `Φ₁ = Φ₂ ∘ Θ` near `S`. One can take `Θ = Φ₂⁻¹ ∘ Φ₁`. -/
+/-- *Symplectic neighbourhood germs with the same first-order data along {lean}`S`.* Let {lean}`Φ₁`
+and {lean}`Φ₂` be partial diffeomorphisms of nonzero order which are symplectic maps from {lean}`θ`
+to {lean}`σ` on their sources, both of which contain {lean}`S`. Then {lean}`Φ₁` and {lean}`Φ₂` take
+the same values and have the same differentials at the points of {lean}`S` exactly when they differ
+by a symplectic germ fixing {lean}`S` to first order: a partial diffeomorphism $`\Theta` of
+{lean}`M` whose source contains {lean}`S`, which is a symplectic map from {lean}`θ` to itself on its
+source, fixes every point of {lean}`S` with the identity as differential there, and satisfies
+$`\Phi_1 = \Phi_2 \circ \Theta` near {lean}`S`. One can take $`\Theta = \Phi_2^{-1} \circ \Phi_1`.
+-/
 theorem eqOn_and_forall_mfderiv_eq_iff_exists_eventuallyEq_comp
     {Φ₁ Φ₂ : PartialDiffeomorph I J M N n} (hn : n ≠ 0)
     (hΦ₁ : θ.IsSymplecticMapOn σ Φ₁ Φ₁.source) (hΦ₂ : θ.IsSymplecticMapOn σ Φ₂ Φ₂.source)

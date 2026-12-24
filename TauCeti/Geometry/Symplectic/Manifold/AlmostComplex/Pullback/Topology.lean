@@ -8,43 +8,46 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff.Topology
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Endomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back almost complex structures is continuous
 
-A `Cʳ` diffeomorphism `h : M → N` pulls a `Cⁿ` almost complex structure `J` on `N` back to the
-structure `(h^* J)_x = (dh_x)⁻¹ ∘ J_(h x) ∘ dh_x` on `M` when `n + 1 ≤ r`
-(`TauCeti.ContMDiffAlmostComplexStructure.pullback`). This file proves that the pullback depends
-continuously on `J` for the `Cⁿ` topologies of compact convergence of all derivatives up to
-order `n` (`TauCeti.ContMDiffAlmostComplexStructure.frameTopology`), in a covering frame system
-of `End(TN)` and any frame system of `End(TM)`, on manifolds with locally compact (in particular
-finite-dimensional) models. For smooth structures and a smooth diffeomorphism this is the `C^∞`
-topology, and pulling back along `h` is then a homeomorphism, with inverse the pullback along
-`h⁻¹`. So the group of diffeomorphisms of `M` acts on the space of smooth almost complex structures
-by homeomorphisms; this is the continuity of the action `J ↦ φ^* J` of symplectomorphisms on
-compatible almost complex structures used to build the seam-compatible structures of a mapping
-torus.
+A $`C^r` diffeomorphism $`h : M \to N` pulls a $`C^n` almost complex structure $`J` on $`N` back to
+the structure $`(h^* J)_x = (dh_x)^{-1} \circ J_{h(x)} \circ dh_x` on $`M` when $`n + 1 \le r`
+({name}`TauCeti.ContMDiffAlmostComplexStructure.pullback`). This file proves that the pullback
+depends continuously on $`J` for the $`C^n` topologies of compact convergence of all derivatives up
+to order $`n` ({name}`TauCeti.ContMDiffAlmostComplexStructure.frameTopology`), in a covering frame
+system of $`\operatorname{End}(TN)` and any frame system of $`\operatorname{End}(TM)`, on manifolds
+with locally compact (in particular finite-dimensional) models. For smooth structures and a smooth
+diffeomorphism this is the $`C^{\infty}` topology, and pulling back along $`h` is then a
+homeomorphism, with inverse the pullback along $`h^{-1}`. So the group of diffeomorphisms of $`M`
+acts on the space of smooth almost complex structures by homeomorphisms; this is the continuity of
+the action $`J \mapsto \varphi^* J` of symplectomorphisms on compatible almost complex structures
+used to build the seam-compatible structures of a mapping torus.
 
-The statement is one about sections of the endomorphism bundles: conjugating `Cⁿ` sections of
-`End(TN)` by the differential of `h` is continuous
-(`ContMDiffSection.continuous_frameTopology_of_apply_eq_inverse_mfderiv_comp`), and this is
+The statement is one about sections of the endomorphism bundles: conjugating $`C^n` sections of
+$`\operatorname{End}(TN)` by the differential of $`h` is continuous
+({name}`ContMDiffSection.continuous_frameTopology_of_apply_eq_inverse_mfderiv_comp`), and this is
 applied to the endomorphisms underlying the almost complex structures.
 
 ## Main results
 
-* `TauCeti.ContMDiffAlmostComplexStructure.continuous_pullback_frameTopology`: pulling back `Cⁿ`
-  almost complex structures along a `Cⁿ⁺¹` diffeomorphism is continuous.
-* `TauCeti.SmoothAlmostComplexStructure.continuous_pullback_frameTopology`,
-  `TauCeti.SmoothAlmostComplexStructure.isHomeomorph_pullback_frameTopology`: pulling back smooth
-  almost complex structures along a smooth diffeomorphism is a homeomorphism.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.continuous_pullback_frameTopology`: pulling back
+  $`C^n` almost complex structures along a $`C^{n+1}` diffeomorphism is continuous.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.continuous_pullback_frameTopology`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.isHomeomorph_pullback_frameTopology`: pulling back
+  smooth almost complex structures along a smooth diffeomorphism is a homeomorphism.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 3.2 (the action of diffeomorphisms on spaces of
   almost complex structures).
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1 (continuity of composition in the
-  compact-open `Cⁿ` topologies).
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1 (continuity of composition in the
+  compact-open $`C^n` topologies).
 -/
 
 public section
@@ -77,10 +80,10 @@ variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E']
 
 namespace ContMDiffAlmostComplexStructure
 
-/-- **Pulling back `Cⁿ` almost complex structures is continuous.** For a `Cʳ` diffeomorphism
-`h : M → N` with `n + 1 ≤ r`, the map `J ↦ h^* J` from the `Cⁿ` almost complex structures on `N`
-to those on `M` is continuous for the `Cⁿ` topologies of a covering frame system of `End(TN)` and
-any frame system of `End(TM)`. -/
+/-- *Pulling back $`C^n` almost complex structures is continuous.* For a $`C^r` diffeomorphism
+$`h : M \to N` with $`n + 1 \le r`, the map $`J \mapsto h^* J` from the $`C^n` almost complex
+structures on {lean}`N` to those on {lean}`M` is continuous for the $`C^n` topologies of a covering
+frame system of $`\operatorname{End}(TN)` and any frame system of $`\operatorname{End}(TM)`. -/
 theorem continuous_pullback_frameTopology (hcover' : ∀ y, ∃ j, y ∈ U' j)
     (h : M ≃ₘ^r⟮I, I'⟯ N) (hnr : n + 1 ≤ r) :
     let _ := frameTopology (n := n) e' U' hU'
@@ -100,10 +103,10 @@ end ContMDiffAlmostComplexStructure
 
 namespace SmoothAlmostComplexStructure
 
-/-- **Pulling back smooth almost complex structures is continuous.** For a smooth diffeomorphism
-`h : M → N`, the map `J ↦ h^* J` from the smooth almost complex structures on `N` to those on `M`
-is continuous for the `C^∞` topologies of a covering frame system of `End(TN)` and any frame system
-of `End(TM)`. -/
+/-- *Pulling back smooth almost complex structures is continuous.* For a smooth diffeomorphism
+$`h : M \to N`, the map $`J \mapsto h^* J` from the smooth almost complex structures on {lean}`N` to
+those on {lean}`M` is continuous for the $`C^{\infty}` topologies of a covering frame system of
+$`\operatorname{End}(TN)` and any frame system of $`\operatorname{End}(TM)`. -/
 theorem continuous_pullback_frameTopology (hcover' : ∀ y, ∃ j, y ∈ U' j)
     (h : M ≃ₘ⟮I, I'⟯ N) :
     let _ := frameTopology e' U' hU'
@@ -119,10 +122,10 @@ theorem continuous_pullback_frameTopology (hcover' : ∀ y, ∃ j, y ∈ U' j)
   ext v
   exact pullback_apply h J x v
 
-/-- **Pulling back smooth almost complex structures is a homeomorphism.** For a smooth
-diffeomorphism `h : M → N`, the map `J ↦ h^* J` is a homeomorphism from the smooth almost complex
-structures on `N` to those on `M`, for the `C^∞` topologies of covering frame systems, with
-inverse the pullback along `h⁻¹`. -/
+/-- *Pulling back smooth almost complex structures is a homeomorphism.* For a smooth diffeomorphism
+$`h : M \to N`, the map $`J \mapsto h^* J` is a homeomorphism from the smooth almost complex
+structures on {lean}`N` to those on {lean}`M`, for the $`C^{\infty}` topologies of covering frame
+systems, with inverse the pullback along $`h^{-1}`. -/
 theorem isHomeomorph_pullback_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (hcover' : ∀ y, ∃ j, y ∈ U' j) (h : M ≃ₘ⟮I, I'⟯ N) :
     let _ := frameTopology e' U' hU'

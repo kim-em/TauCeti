@@ -8,94 +8,100 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Prescribed
 import TauCeti.Geometry.Symplectic.Manifold.Suspension.Seam.Jet
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seam-compatible families with prescribed values on closed parameter faces
 
-Let `φ` be a symplectomorphism of a finite-dimensional manifold `(M, σ)`, let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its mapping torus and let
-`X_φ = (ℝ / ℤ)_s × Y_φ` carry the form `Ω = ds ∧ dt + σ_v`. A block almost complex structure on
-`X_φ` descends from a *vertical family* `K_((s,t),x)` of `σ`-compatible structures on `T_x M`,
-smooth in `((s, t), x)`, periodic in `s` and satisfying the seam identity
-`dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
+Let $`\varphi` be a symplectomorphism of a finite-dimensional manifold $`(M, \sigma)`, let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its mapping torus
+and let $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry the form
+$`\Omega = ds \land dt + \sigma_v`. A block almost complex structure on $`X_{\varphi}` descends from
+a _vertical family_ $`K_{(s,t),x}` of $`\sigma`-compatible structures on $`T_x M`, smooth in
+$`((s, t), x)`, periodic in $`s` and satisfying the seam identity
+$`d\varphi^{-1} \circ K_{((s, t), x)} = K_{((s, t + 1), \varphi^{-1} x)} \circ d\varphi^{-1}`
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
 
-This file specialises the relative construction of `Suspension/Prescribed.lean` to families over
-a parameter manifold `Λ`, for instance a compact manifold with corners, with values prescribed on
-a closed set `F ⊆ Λ`, such as a union of closed faces. Let `K_l` be a background family of
-vertical families, jointly smooth in `(l, ((s, t), x))`, each `σ`-compatible, periodic in `s` and
-seam-compatible; the vertical families `TauCeti.SmoothMappingTorus.seamFamily` built from a
-smooth family of compatible structures `K₀ l` on `M` are an example
-(`TauCeti.SmoothMappingTorus.contMDiff_seamFamily_family`). Let `L_l` be a second family with the
-same properties, but given only for parameters `l` in an open neighbourhood `W` of `F`.
-Prescribing a single family on a neighbourhood of all of `F` encodes the agreement of the data on
-overlaps and face intersections. Then there is a family `K'_l` with all these properties for every
-`l ∈ Λ`, equal to `L_l` for `l ∈ F` and to `K_l` for `l ∉ W`
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn`). It also equals `K_l` at every
-point where `L_l` already does. With the seam-family background
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_seamFamily`) this is the
-compatibility with the fixed time-end collars: where the prescribed data restrict to the seam
-family on a collar `|t - k| ≤ 1/3`, for instance to `K₀ l` on `|t| ≤ 1/3`, so does the result.
+This file specialises the relative construction of
+{module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Prescribed` to families over a parameter
+manifold $`\Lambda`, for instance a compact manifold with corners, with values prescribed on a
+closed set $`F \subseteq \Lambda`, such as a union of closed faces. Let $`K_l` be a background
+family of vertical families, jointly smooth in $`(l, ((s, t), x))`, each $`\sigma`-compatible,
+periodic in $`s` and seam-compatible; the vertical families
+{name}`TauCeti.SmoothMappingTorus.seamFamily` built from a smooth family of compatible structures
+$`K_0 l` on $`M` are an example ({name}`TauCeti.SmoothMappingTorus.contMDiff_seamFamily_family`).
+Let $`L_l` be a second family with the same properties, but given only for parameters $`l` in an
+open neighbourhood $`W` of $`F`. Prescribing a single family on a neighbourhood of all of $`F`
+encodes the agreement of the data on overlaps and face intersections. Then there is a family $`K'_l`
+with all these properties for every $`l \in \Lambda`, equal to $`L_l` for $`l \in F` and to $`K_l`
+for $`l \notin W` ({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn`). It also
+equals $`K_l` at every point where $`L_l` already does. With the seam-family background
+({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_seamFamily`) this is the
+compatibility with the fixed time-end collars: where the prescribed data restrict to the seam family
+on a collar $`|t - k| \le 1/3`, for instance to $`K_0 l` on $`|t| \le 1/3`, so does the result.
 
 The family is the cutoff interpolation of
-`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff`, for the open set
-`W × ((ℝ × ℝ) × M)` and a cutoff that depends only on the parameter: a smooth `ρ : Λ → [0, 1]`
-equal to one exactly on `F` and with topological support in `W`. Both are invariant under the
-deck transformations, so the construction never passes to the mapping torus. Hence the seam
-identity may be that of a diffeomorphism `Φ l` varying with the parameter, and neither a
-separation nor a countability assumption on `M` is needed, unlike for the closed regions of
-`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn`.
+{name}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff`, for the open set
+$`W \times ((\mathbb{R} \times \mathbb{R}) \times M)` and a cutoff that depends only on the
+parameter: a smooth $`\rho : \Lambda \to [0, 1]` equal to one exactly on $`F` and with topological
+support in $`W`. Both are invariant under the deck transformations, so the construction never passes
+to the mapping torus. Hence the seam identity may be that of a diffeomorphism $`\Phi l` varying with
+the parameter, and neither a separation nor a countability assumption on $`M` is needed, unlike for
+the closed regions of {name}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn`.
 
-The descended block structures `J_l` on `X_φ` are then jointly smooth in `(l, y)`, compatible
-with `Ω`, send `∂_s` to the suspension vector field `T`, act through `L_l` for `l ∈ F`, are the
-structures descended from `K_l` for `l ∉ W`, and agree with them wherever `L_l` is `K_l`
-(`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn`). With the
-seam-family background these are the structures
-`TauCeti.SmoothMappingTorus.seamAlmostComplexStructure` built from `K₀ l`
-(`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn_seamFamily`).
-Neither closedness of `σ` nor compactness of `M` or of `Λ` is used. For the descended structures
-the symplectomorphism `φ` is the same for every parameter, since the structures `J_l` live on the
-one manifold `X_φ`.
+The descended block structures $`J_l` on $`X_{\varphi}` are then jointly smooth in $`(l, y)`,
+compatible with $`\Omega`, send $`\partial_s` to the suspension vector field $`T`, act through
+$`L_l` for $`l \in F`, are the structures descended from $`K_l` for $`l \notin W`, and agree with
+them wherever $`L_l` is $`K_l`
+({forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn`). With
+the seam-family background these are the structures
+{name}`TauCeti.SmoothMappingTorus.seamAlmostComplexStructure` built from $`K_0 l`
+({forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn_seamFamily`).
+Neither closedness of $`\sigma` nor compactness of $`M` or of $`\Lambda` is used. For the descended
+structures the symplectomorphism $`\varphi` is the same for every parameter, since the structures
+$`J_l` live on the one manifold $`X_{\varphi}`.
 
-When the symplectomorphism `Φ l` varies with the parameter, the seam families built from a smooth
-family `K₀ l` need not be jointly smooth at all times: at time `t` they involve the pullbacks
-`(Φ l ^ ⌊t⌋)^* K₀ l`, which depend on how the powers of `Φ l` vary with `l`. On the slab
-`-1/3 < t < 4/3` they involve only `K₀ l` and the endpoint structures `(Φ l)^* K₀ l`
-(`TauCeti.SmoothMappingTorus.contMDiffOn_seamFamily_family`). So, given a jointly smooth family
-`(Φ l)^* K₀ l` of endpoint structures, and prescribed families `L l` jointly smooth only on that
-slab, the cutoff interpolation is jointly smooth on the slab
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff_of_contMDiffOn`). For
-each fixed `l`, the seam identity of `Φ l` then carries the smoothness from the slab to all times
-(`TauCeti.SmoothMappingTorus.contMDiff_of_seam_of_contMDiffOn_Ioo`), so every member of the family
-descends to a smooth block structure on its own mapping torus `X_(Φ l)`
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_seamFamily_of_contMDiff_pullback`).
-No smooth dependence of `Φ l` on `l` is assumed, and the prescribed data need not extend beyond
+When the symplectomorphism $`\Phi l` varies with the parameter, the seam families built from a
+smooth family $`K_0 l` need not be jointly smooth at all times: at time $`t` they involve the
+pullbacks $`(\Phi l^{\lfloor t \rfloor})^* K_0 l`, which depend on how the powers of $`\Phi l` vary
+with $`l`. On the slab $`-1/3 < t < 4/3` they involve only $`K_0 l` and the endpoint structures
+$`(\Phi l)^* K_0 l` ({name}`TauCeti.SmoothMappingTorus.contMDiffOn_seamFamily_family`). So, given a
+jointly smooth family $`(\Phi l)^* K_0 l` of endpoint structures, and prescribed families $`L l`
+jointly smooth only on that slab, the cutoff interpolation is jointly smooth on the slab
+({name}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff_of_contMDiffOn`).
+For each fixed $`l`, the seam identity of $`\Phi l` then carries the smoothness from the slab to all
+times ({name}`TauCeti.SmoothMappingTorus.contMDiff_of_seam_of_contMDiffOn_Ioo`), so every member of
+the family descends to a smooth block structure on its own mapping torus $`X_{\Phi l}`
+({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_seamFamily_of_contMDiff_pullback`).
+No smooth dependence of $`\Phi l` on $`l` is assumed, and the prescribed data need not extend beyond
 the slab.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn`: relative extension of
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn`: relative extension of
   parametrized seam-compatible vertical families from a closed set of parameters.
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_seamFamily`: the same with the
-  seam families as background.
-* `exists_verticalFamily_family_eqOn_seamFamily_of_contMDiff_pullback`, in the namespace
-  `TauCeti.SmoothMappingTorus`: the same for a symplectomorphism varying with the parameter,
-  given a smooth family of endpoint structures, with joint smoothness on the slab
-  `-1/3 < t < 4/3` and smoothness at all times for each parameter.
-* `TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn`: the
-  descended smooth family of `Ω`-compatible block structures on `X_φ`, with prescribed vertical
-  part over the closed set of parameters, and the structures descended from the background away
-  from its neighbourhood and wherever the prescription agrees with the background.
-* `TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn_seamFamily`: the
-  same with the seam structures as background, keeping the collar structures wherever the
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_seamFamily`: the same with
+  the seam families as background.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_seamFamily_of_contMDiff_pullback)}`exists_verticalFamily_family_eqOn_seamFamily_of_contMDiff_pullback`,
+  in the namespace {name}`TauCeti.SmoothMappingTorus`: the same for a symplectomorphism varying with
+  the parameter, given a smooth family of endpoint structures, with joint smoothness on the slab
+  $`-1/3 < t < 4/3` and smoothness at all times for each parameter.
+* {forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn`: the
+  descended smooth family of $`\Omega`-compatible block structures on $`X_{\varphi}`, with
+  prescribed vertical part over the closed set of parameters, and the structures descended from the
+  background away from its neighbourhood and wherever the prescription agrees with the background.
+* {forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_family_eqOn_seamFamily`:
+  the same with the seam structures as background, keeping the collar structures wherever the
   prescription has them.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
-  `ℝ × Y_φ`).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+  $`\mathbb{R} \times Y_{\varphi}`).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Sections 2.5 and 4.1 (compatible Cayley charts and relative extension).
 -/
 
@@ -122,14 +128,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-! ### Relative parametrized vertical families -/
 
 include hK hL in
-/-- **Parametrized seam-compatible vertical families with values prescribed on a closed set of
-parameters.** Let `Φ l` be diffeomorphisms of `M` and let `K l` be a family, over a Hausdorff
-σ-compact finite-dimensional manifold `Λ`, of `σ`-compatible vertical families on
-`(ℝ × ℝ) × M`, jointly smooth in `(l, ((s, t), x))`, periodic in `s` and satisfying the seam
-identity of `Φ l`, and let `L l` be a family with these properties for the parameters `l` in an
-open set `W`. For every closed set `F ⊆ W`, for instance a union of closed faces of `Λ`, there is a
-family `K' l` with these properties for every `l`, which is `L l` for `l ∈ F`, is `K l` for
-`l ∉ W`, and agrees with `K l` at every point where `L l` does. -/
+/-- *Parametrized seam-compatible vertical families with values prescribed on a closed set of
+parameters.* Let $`\Phi l` be diffeomorphisms of {lean}`M` and let $`K l` be a family, over a
+Hausdorff σ-compact finite-dimensional manifold {lean}`Λ`, of {lean}`σ`-compatible vertical families
+on $`(\mathbb{R} \times \mathbb{R}) \times M`, jointly smooth in $`(l, ((s, t), x))`, periodic in
+$`s` and satisfying the seam identity of $`\Phi l`, and let $`L l` be a family with these properties
+for the parameters $`l` in an open set {lean}`W`. For every closed set $`F \subseteq W`, for
+instance a union of closed faces of {lean}`Λ`, there is a family $`K' l` with these properties for
+every $`l`, which is $`L l` for $`l \in F`, is $`K l` for $`l \notin W`, and agrees with $`K l` at
+every point where $`L l` does. -/
 theorem exists_verticalFamily_family_eqOn
     (hKs : ContMDiff (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun r : Λ × ((ℝ × ℝ) × M) ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -177,15 +184,16 @@ theorem exists_verticalFamily_family_eqOn
     fun l hl ↦ funext fun p ↦ hagree l p fun h ↦ (hl h).elim, hagree⟩
 
 include hL in
-/-- **Parametrized seam-compatible vertical families with values prescribed on a closed set of
-parameters, around the seam families.** Let `φ` preserve the nondegenerate form `σ`, and let
-`K₀ l` be a smooth family of `σ`-compatible almost complex structures on `M`, over a Hausdorff
-σ-compact finite-dimensional manifold `Λ`. Let `L l` be a family of vertical families on
-`(ℝ × ℝ) × M` given for the parameters `l` in an open set `W`, jointly smooth there,
-`σ`-compatible, periodic in `s` and satisfying the seam identity of `φ`. For every closed set
-`F ⊆ W` there is a family `K' l` with these properties for every `l`, which is `L l` for `l ∈ F`,
-is the seam family of `K₀ l` (`TauCeti.SmoothMappingTorus.seamFamily`) for `l ∉ W`, and agrees
-with it at every point where `L l` does. -/
+/-- *Parametrized seam-compatible vertical families with values prescribed on a closed set of
+parameters, around the seam families.* Let {lean}`φ` preserve the nondegenerate form {lean}`σ`, and
+let $`K_0 l` be a smooth family of {lean}`σ`-compatible almost complex structures on {lean}`M`, over
+a Hausdorff σ-compact finite-dimensional manifold {lean}`Λ`. Let $`L l` be a family of vertical
+families on $`(\mathbb{R} \times \mathbb{R}) \times M` given for the parameters $`l` in an open set
+{lean}`W`, jointly smooth there, {lean}`σ`-compatible, periodic in $`s` and satisfying the seam
+identity of {lean}`φ`. For every closed set $`F \subseteq W` there is a family $`K' l` with these
+properties for every $`l`, which is $`L l` for $`l \in F`, is the seam family of $`K_0 l`
+({name}`TauCeti.SmoothMappingTorus.seamFamily`) for $`l \notin W`, and agrees with it at every point
+where $`L l` does. -/
 theorem exists_verticalFamily_family_eqOn_seamFamily
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
     {K₀ : Λ → SmoothAlmostComplexStructure I M} (hK₀ : ∀ l, σ.Compatible (K₀ l))
@@ -223,17 +231,18 @@ theorem exists_verticalFamily_family_eqOn_seamFamily
 /-! ### Varying symplectomorphisms with a supplied endpoint family -/
 
 include hL in
-/-- **Parametrized seam-compatible vertical families for a varying symplectomorphism.** Let `Φ l`
-be symplectomorphisms of `(M, σ)` and `K₀ l` be `σ`-compatible almost complex structures on `M`,
-over a Hausdorff σ-compact finite-dimensional manifold `Λ`, such that `K₀ l` and the endpoint
-structures `(Φ l)^* K₀ l` are jointly smooth in `(l, x)`; no smooth dependence of `Φ l` on `l` is
-assumed. Let `L l`, for `l` in an open set `W`, be `σ`-compatible vertical families on
-`(ℝ × ℝ) × M`, periodic in `s`, satisfying the seam identity of `Φ l`, and jointly smooth in
-`(l, ((s, t), x))` for `l ∈ W` and `-1/3 < t < 4/3`. For every closed set `F ⊆ W` there is a
-family `K' l` of `σ`-compatible vertical families, periodic in `s` and satisfying the seam
-identity of `Φ l`, which is `L l` for `l ∈ F`, is the seam family of `K₀ l` for `l ∉ W`, and agrees
-with it at every point where `L l` does. It is jointly smooth in `(l, ((s, t), x))` on the slab
-`-1/3 < t < 4/3`, and smooth in `((s, t), x)` at all times for each fixed `l`. -/
+/-- *Parametrized seam-compatible vertical families for a varying symplectomorphism.* Let $`\Phi l`
+be symplectomorphisms of $`(M, \sigma)` and $`K_0 l` be {lean}`σ`-compatible almost complex
+structures on {lean}`M`, over a Hausdorff σ-compact finite-dimensional manifold {lean}`Λ`, such that
+$`K_0 l` and the endpoint structures $`(\Phi l)^* K_0 l` are jointly smooth in $`(l, x)`; no smooth
+dependence of $`\Phi l` on $`l` is assumed. Let $`L l`, for $`l` in an open set {lean}`W`, be
+{lean}`σ`-compatible vertical families on $`(\mathbb{R} \times \mathbb{R}) \times M`, periodic in
+$`s`, satisfying the seam identity of $`\Phi l`, and jointly smooth in $`(l, ((s, t), x))` for
+$`l \in W` and $`-1/3 < t < 4/3`. For every closed set $`F \subseteq W` there is a family $`K' l` of
+{lean}`σ`-compatible vertical families, periodic in $`s` and satisfying the seam identity of
+$`\Phi l`, which is $`L l` for $`l \in F`, is the seam family of $`K_0 l` for $`l \notin W`, and
+agrees with it at every point where $`L l` does. It is jointly smooth in $`(l, ((s, t), x))` on the
+slab $`-1/3 < t < 4/3`, and smooth in $`((s, t), x)` at all times for each fixed $`l`. -/
 theorem exists_verticalFamily_family_eqOn_seamFamily_of_contMDiff_pullback
     (hΦ : ∀ l, SmoothForm.mpullback (Φ l) (Φ l).contMDiff σ = σ)
     {K₀ : Λ → SmoothAlmostComplexStructure I M} (hK₀ : ∀ l, σ.Compatible (K₀ l))
@@ -309,19 +318,20 @@ section Descended
 variable [T2Space M] [LocallyCompactSpace M]
 
 include hK hL in
-/-- **Families of compatible block structures on a symplectic suspension with values prescribed on
-a closed set of parameters.** Let `φ` preserve the nondegenerate form `σ`. With the hypotheses of
-`exists_verticalFamily_family_eqOn`, for every closed set `F ⊆ W` there is a family `J l` of almost
-complex structures on `(ℝ / ℤ) × Y_φ`, jointly smooth in `(l, y)`, such that:
+/-- *Families of compatible block structures on a symplectic suspension with values prescribed on a
+closed set of parameters.* Let {lean}`φ` preserve the nondegenerate form {lean}`σ`. With the
+hypotheses of {name}`exists_verticalFamily_family_eqOn`, for every closed set $`F \subseteq W` there
+is a family $`J l` of almost complex structures on $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`,
+jointly smooth in $`(l, y)`, such that:
 
-* each `J l` is compatible with `Ω = ds ∧ dt + σ_v` and sends `∂_s` to the suspension vector field
-  `T`;
-* for `l ∈ F`, in the coordinates `(s, t, x)`, `J l` sends `a ∂_s + b ∂_t + v` to
-  `-b ∂_s + a ∂_t + L_l((s, t), x) v`;
-* for `l ∉ W`, `J l` is the structure descended from `K l`
-  (`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`);
-* at every point `([s], [t, x])` where `L l` is `K l`, `J l` agrees with the structure descended
-  from `K l`. -/
+* each $`J l` is compatible with $`\Omega = ds \land dt + \sigma_v` and sends $`\partial_s` to the
+  suspension vector field $`T`;
+* for $`l \in F`, in the coordinates $`(s, t, x)`, $`J l` sends $`a \partial_s + b \partial_t + v`
+  to $`-b \partial_s + a \partial_t + L_l((s, t), x) v`;
+* for $`l \notin W`, $`J l` is the structure descended from $`K l`
+  ({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`);
+* at every point $`([s], [t, x])` where $`L l` is $`K l`, $`J l` agrees with the structure descended
+  from $`K l`. -/
 theorem exists_suspensionAlmostComplexStructure_family_eqOn
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
     (hKs : ContMDiff (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -392,25 +402,27 @@ theorem exists_suspensionAlmostComplexStructure_family_eqOn
     rw [hagree l _ h]
 
 include hL in
-/-- **Families of compatible block structures on a symplectic suspension with values prescribed on
-a closed set of parameters, around the seam structures.** Let `φ` preserve the nondegenerate form
-`σ`, and let `K₀ l` be a smooth family of `σ`-compatible almost complex structures on `M`, over a
-Hausdorff σ-compact finite-dimensional manifold `Λ`. Let `L l` be a family of vertical families on
-`(ℝ × ℝ) × M` given for the parameters `l` in an open set `W`, jointly smooth there,
-`σ`-compatible, periodic in `s` and satisfying the seam identity. For every closed set `F ⊆ W`
-there is a family `J l` of almost complex structures on `(ℝ / ℤ) × Y_φ`, jointly smooth in
-`(l, y)`, such that:
+/-- *Families of compatible block structures on a symplectic suspension with values prescribed on a
+closed set of parameters, around the seam structures.* Let {lean}`φ` preserve the nondegenerate form
+{lean}`σ`, and let $`K_0 l` be a smooth family of {lean}`σ`-compatible almost complex structures on
+{lean}`M`, over a Hausdorff σ-compact finite-dimensional manifold {lean}`Λ`. Let $`L l` be a family
+of vertical families on $`(\mathbb{R} \times \mathbb{R}) \times M` given for the parameters $`l` in
+an open set {lean}`W`, jointly smooth there, {lean}`σ`-compatible, periodic in $`s` and satisfying
+the seam identity. For every closed set $`F \subseteq W` there is a family $`J l` of almost complex
+structures on $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, jointly smooth in $`(l, y)`, such
+that:
 
-* each `J l` is compatible with `Ω = ds ∧ dt + σ_v` and sends `∂_s` to the suspension vector field
-  `T`;
-* for `l ∈ F`, in the coordinates `(s, t, x)`, `J l` sends `a ∂_s + b ∂_t + v` to
-  `-b ∂_s + a ∂_t + L_l((s, t), x) v`;
-* for `l ∉ W`, `J l` is the seam structure built from `K₀ l`;
-* at every point `([s], [t, x])` where `L l` is the seam family of `K₀ l`, `J l` agrees with the
-  seam structure. In particular, on the collars `|t - k| ≤ 1/3` where `L l` is the corresponding
-  pullback of `K₀ l` (`TauCeti.SmoothMappingTorus.seamFamily_of_mem_Icc`), `J l` keeps the seam
-  structure, which for `|t| ≤ 1/3` sends `a ∂_s + b ∂_t + v` to `-b ∂_s + a ∂_t + K₀ l v`
-  (`TauCeti.SmoothMappingTorus.seamAlmostComplexStructure_mk`). -/
+* each $`J l` is compatible with $`\Omega = ds \land dt + \sigma_v` and sends $`\partial_s` to the
+  suspension vector field $`T`;
+* for $`l \in F`, in the coordinates $`(s, t, x)`, $`J l` sends $`a \partial_s + b \partial_t + v`
+  to $`-b \partial_s + a \partial_t + L_l((s, t), x) v`;
+* for $`l \notin W`, $`J l` is the seam structure built from $`K_0 l`;
+* at every point $`([s], [t, x])` where $`L l` is the seam family of $`K_0 l`, $`J l` agrees with
+  the seam structure. In particular, on the collars $`|t - k| \le 1/3` where $`L l` is the
+  corresponding pullback of $`K_0 l` ({name}`TauCeti.SmoothMappingTorus.seamFamily_of_mem_Icc`),
+  $`J l` keeps the seam structure, which for $`|t| \le 1/3` sends $`a \partial_s + b \partial_t + v`
+  to $`-b \partial_s + a \partial_t + K_0 l v`
+  ({name}`TauCeti.SmoothMappingTorus.seamAlmostComplexStructure_mk`). -/
 theorem exists_suspensionAlmostComplexStructure_family_eqOn_seamFamily
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
     {K₀ : Λ → SmoothAlmostComplexStructure I M} (hK₀ : ∀ l, σ.Compatible (K₀ l))

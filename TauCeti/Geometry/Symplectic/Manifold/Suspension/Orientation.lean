@@ -12,115 +12,133 @@ import TauCeti.Geometry.Manifold.DifferentialForm.Integration.ChangeOfVariables
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Symplectic.Manifold.Suspension.PeriodicTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientation, covering multiplicity and area of a horizontal curve over an orbit torus
 
-Let `φ` be a diffeomorphism of a locally compact Hausdorff smooth manifold `M`, let `Y_φ` be its
-smooth mapping torus, with suspension vector field `T = ∂_t`, and let `X_φ = (ℝ / ℤ)_s × Y_φ`. For
-a point `x` of positive period `d`, the orbit torus
-`τ : (ℝ / ℤ) × (ℝ / dℤ) → X_φ`, `(s, θ) ↦ (s, [θ, x])`
-(`TauCeti.SmoothMappingTorus.orbitTorus`) agrees with the periodic torus
-`TauCeti.SmoothMappingTorus.periodicTorus`, so it has injective differential
-`dτ (a, b) = a ∂_s + b T` (`TauCeti.SmoothMappingTorus.mfderiv_periodicTorus`). Orient the torus as
-the product of the positive orientations of its two circles (`AddCircle.orientation`), with the
-`s`-direction first.
+Let $`\varphi` be a diffeomorphism of a locally compact Hausdorff smooth manifold $`M`, let
+$`Y_{\varphi}` be its smooth mapping torus, with suspension vector field $`T = \partial_t`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. For a point $`x` of positive period
+$`d`, the orbit torus
+$`\tau : (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z}) \to X_{\varphi}`,
+$`(s, \theta) \mapsto (s, [\theta, x])` ({name}`TauCeti.SmoothMappingTorus.orbitTorus`) agrees with
+the periodic torus {name}`TauCeti.SmoothMappingTorus.periodicTorus`, so it has injective
+differential $`d\tau(a, b) = a \partial_s + b T`
+({name}`TauCeti.SmoothMappingTorus.mfderiv_periodicTorus`). Orient the torus as the product of the
+positive orientations of its two circles ({name}`AddCircle.orientation`), with the $`s`-direction
+first.
 
-Let `J` be an almost complex structure on `X_φ` of block form at a point of the orbit torus,
-`J ∂_s = T`, and let a map `u : (C, j) → (X_φ, J)` from a surface, pseudoholomorphic at `c`, factor
-as `u = τ ∘ v`. The differential `dτ` is injective and carries the standard frame
-`((1, 0), (0, 1))` of the torus to `(∂_s, T)`. So when `dv` is invertible at `c`, the frame
-`(e, f)` of `T_c C` with `dv e = (1, 0)` and `dv f = (0, 1)` satisfies
-`dτ (dv (j e)) = J (dτ (1, 0)) = J ∂_s = T = dτ (dv f)`, that is, `f = j e`. Hence, if `C` is
-oriented so that every frame `(e, j e)` is positive, `v` is orientation preserving at `c`
-(`TauCeti.SmoothMappingTorus.isOrientationPreservingAt_of_orbitTorus_comp_eq`).
+Let $`J` be an almost complex structure on $`X_{\varphi}` of block form at a point of the orbit
+torus, $`J \partial_s = T`, and let a map $`u : (C, j) \to (X_{\varphi}, J)` from a surface,
+pseudoholomorphic at $`c`, factor as $`u = \tau \circ v`. The differential $`d\tau` is injective and
+carries the standard frame $`((1, 0), (0, 1))` of the torus to $`(\partial_s, T)`. So when $`dv` is
+invertible at $`c`, the frame $`(e, f)` of $`T_c C` with $`\operatorname{dv}(e) = (1, 0)` and
+$`\operatorname{dv}(f) = (0, 1)` satisfies
+$`d\tau(dv(j(e))) = J(d\tau(1, 0)) = J \partial_s = T = d\tau(dv(f))`, that is, $`f = j(e)`. Hence,
+if $`C` is oriented so that every frame $`(e, j(e))` is positive, $`v` is orientation preserving at
+$`c` ({forward}`TauCeti.SmoothMappingTorus.isOrientationPreservingAt_of_orbitTorus_comp_eq`).
 
 For a compact connected immersed pseudoholomorphic curve of zero vertical area, with the block and
-taming hypotheses of the leaf theorem, the factor `v` through the orbit torus of the primitive
+taming hypotheses of the leaf theorem, the factor $`v` through the orbit torus of the primitive
 closed orbit is a surjective local diffeomorphism. It is therefore orientation preserving
-everywhere. When `u` is moreover injective, `v` is a diffeomorphism of `C` onto the torus
-`(ℝ / ℤ) × (ℝ / dℤ)`, and an orientation-preserving one. This is the oriented parametrization of
-the embedded image `(ℝ / ℤ) × γ`.
+everywhere. When $`u` is moreover injective, $`v` is a diffeomorphism of $`C` onto the torus
+$`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`, and an orientation-preserving one.
+This is the oriented parametrization of the embedded image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma`.
 
 Change of variables along this diffeomorphism computes the area of the embedded curve for the
-symplectic form `Ω = ds ∧ dt + σ_v`. The orbit torus pulls `Ω` back to `ds ∧ dt_d`
-(`TauCeti.SmoothMappingTorus.mpullback_orbitTorus_suspensionForm`), whose integral over the
-oriented torus is `d`. So the `Ω`-area `∫_C u^* Ω` of an embedded curve of zero vertical area is
-the least period `d` of its primitive closed orbit, a positive integer, while its `σ_v`-area is
-zero by hypothesis.
+symplectic form $`\Omega = ds \land dt + \sigma_v`. The orbit torus pulls $`\Omega` back to
+$`ds \land dt_d` ({name}`TauCeti.SmoothMappingTorus.mpullback_orbitTorus_suspensionForm`), whose
+integral over the oriented torus is $`d`. So the $`\Omega`-area $`\int_C u^* \Omega` of an embedded
+curve of zero vertical area is the least period $`d` of its primitive closed orbit, a positive
+integer, while its $`\sigma_v`-area is zero by hypothesis.
 
-Without injectivity, for a Hausdorff `C`, the number of sheets `k = |v⁻¹(p)|` of `v` is finite
-and does not depend on `p`: since `v` preserves orientation everywhere, `k` is the degree of `v`,
-which is constant because `v` has no critical values
-(`TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`). The integral formula for the degree
-(`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegularValue`) then
-says that `u` integrates every two-form `β` on `X_φ` whose pullback `τ^* β` is integrable as `k`
-copies of the embedded orbit torus, `∫_C u^* β = k ∫ τ^* β`
-(`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_eq_ncard_mul_of_orbitTorus_comp_eq`). As a
-current, an immersed curve of zero vertical area is therefore its image `(ℝ / ℤ) × γ` with
-multiplicity `k`, and its `Ω`-area is `k d`
-(`integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp_eq`),
+Without injectivity, for a Hausdorff $`C`, the number of sheets $`k = |v^{-1}(p)|` of $`v` is finite
+and does not depend on $`p`: since $`v` preserves orientation everywhere, $`k` is the degree of
+$`v`, which is constant because $`v` has no critical values
+({name}`TauCeti.degreeAtRegularValue_eq_of_forall_isRegularValue`). The integral formula for the
+degree
+({name}`TauCeti.integralTopForm_mpullback_eq_degreeAtRegularValue_mul_of_forall_isRegularValue`)
+then says that $`u` integrates every two-form $`\beta` on $`X_{\varphi}` whose pullback
+$`\tau^* \beta` is integrable as $`k` copies of the embedded orbit torus,
+$`\int_C u^* \beta = k \int \tau^* \beta`
+({forward}`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_eq_ncard_mul_of_orbitTorus_comp_eq`).
+As a current, an immersed curve of zero vertical area is therefore its image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` with multiplicity $`k`, and its $`\Omega`-area is $`k d`
+({forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp_eq)}`integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp_eq`),
 a positive multiple of the least period
-(`TauCeti.SmoothMappingTorus.exists_integralTopForm_mpullback_suspensionForm_eq_ncard_mul`).
+({forward}`TauCeti.SmoothMappingTorus.exists_integralTopForm_mpullback_suspensionForm_eq_ncard_mul`).
 
-For a nonconstant horizontal pseudoholomorphic curve `u`, critical points allowed, the factor `v`
-through the orbit torus of the primitive closed orbit need not be a local diffeomorphism. When `C`
-is modelled on the plane `ℝ × ℝ`, `v` has a mapping degree, and it is positive
-(`TauCeti.SmoothMappingTorus.exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`). It
-is the covering multiplicity of `u` over the embedded torus `(ℝ / ℤ) × γ` in two senses. It is the
-number of preimages under `v` of every regular value
-(`TauCeti.degree_eq_ncard_of_isPseudoholomorphicAt_addCircleProd`). And as a current `u` is
-`deg(v)` times the orbit torus: for every smooth two-form `α` on `X_φ`,
-`∫_C u^* α = ∫_C v^*(τ^* α) = deg(v) ∫ τ^* α`, by the degree formula
-`TauCeti.integralTopForm_mpullback_eq_degree_mul` for `v` applied to the form `τ^* α`. In
-particular the `Ω`-area of `u` is `deg(v) · d`, a positive multiple of the least period
-(`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_eq_degree_mul`).
-For the `k`-fold cover `τ ∘ (id × coverMap)` of the orbit torus of a point of period `d`, through
-the covering map `ℝ / (k d)ℤ → ℝ / dℤ` of the time circles, the factor `id × coverMap` has degree
-`k` (`AddCircle.degree_prodMap_id_coverMap`), so the cover has `Ω`-area `k d`
-(`integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionForm`).
+For a nonconstant horizontal pseudoholomorphic curve $`u`, critical points allowed, the factor $`v`
+through the orbit torus of the primitive closed orbit need not be a local diffeomorphism. When $`C`
+is modelled on the plane $`\mathbb{R} \times \mathbb{R}`, $`v` has a mapping degree, and it is
+positive
+({forward}`TauCeti.SmoothMappingTorus.exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`).
+It is the covering multiplicity of $`u` over the embedded torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` in two senses. It is the number of preimages under $`v`
+of every regular value ({name}`TauCeti.degree_eq_ncard_of_isPseudoholomorphicAt_addCircleProd`). And
+as a current $`u` is $`\deg(v)` times the orbit torus: for every smooth two-form $`\alpha` on
+$`X_{\varphi}`, $`\int_C u^* \alpha = \int_C v^*(\tau^* \alpha) = \deg(v) \int \tau^* \alpha`, by
+the degree formula {name}`TauCeti.integralTopForm_mpullback_eq_degree_mul` for $`v` applied to the
+form $`\tau^* \alpha`. In particular the $`\Omega`-area of $`u` is $`\deg(v) \cdot d`, a positive
+multiple of the least period
+({forward}`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_eq_degree_mul`). For
+the $`k`-fold cover $`\tau \circ (\operatorname{id} \times \operatorname{coverMap})` of the orbit
+torus of a point of period $`d`, through the covering map
+$`\mathbb{R} / (k d)\mathbb{Z} \to \mathbb{R} / d\mathbb{Z}` of the time circles, the factor
+$`\operatorname{id} \times \operatorname{coverMap}` has degree $`k`
+({name}`AddCircle.degree_prodMap_id_coverMap`), so the cover has $`\Omega`-area $`k d`
+({forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionForm)}`integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionForm`).
 
 ## Main results
 
-* `mfderiv_apply_almostComplex_eq_of_orbitTorus_comp_eq`: for a factor `v` through the orbit
-  torus of a pseudoholomorphic map, `dv e = (1, 0)` implies `dv (j e) = (0, 1)`.
-* `isOrientationPreservingAt_of_orbitTorus_comp_eq`: a factor through the orbit torus of a
-  pseudoholomorphic map preserves orientation wherever its differential is invertible.
-* `exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`:
+* {forward (full := TauCeti.SmoothMappingTorus.mfderiv_apply_almostComplex_eq_of_orbitTorus_comp_eq)}`mfderiv_apply_almostComplex_eq_of_orbitTorus_comp_eq`:
+  for a factor $`v` through the orbit torus of a pseudoholomorphic map,
+  $`\operatorname{dv}(e) = (1, 0)` implies $`\operatorname{dv}(j(e)) = (0, 1)`.
+* {forward (full := TauCeti.SmoothMappingTorus.isOrientationPreservingAt_of_orbitTorus_comp_eq)}`isOrientationPreservingAt_of_orbitTorus_comp_eq`:
+  a factor through the orbit torus of a pseudoholomorphic map preserves orientation wherever its
+  differential is invertible.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero)}`exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`:
   a compact connected immersed pseudoholomorphic curve of zero vertical area factors through the
   orbit torus by a surjective orientation-preserving local diffeomorphism.
-* `exists_diffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`:
+* {forward (full := TauCeti.SmoothMappingTorus.exists_diffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero)}`exists_diffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`:
   if the curve is also injective, the factor is an orientation-preserving diffeomorphism.
-* `integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq`: a curve parametrized by the
-  orbit torus of a point of period `d` through an orientation-preserving diffeomorphism has
-  `Ω`-area `d`.
-* `integralTopForm_mpullback_suspensionForm_of_integralTopForm_eq_zero`: an embedded curve of zero
-  vertical area has `Ω`-area the least period of its closed orbit.
-* `integralTopForm_mpullback_eq_ncard_mul_of_orbitTorus_comp_eq`: a curve factoring through the
-  orbit torus by an orientation-preserving local diffeomorphism with `k` sheets integrates every
-  two-form with integrable pullback to the orbit torus as `k` times the orbit torus.
-* `integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp_eq`: a curve factoring
-  through the orbit torus by an orientation-preserving local diffeomorphism with `k` sheets has
-  `Ω`-area `k d`.
-* `exists_integralTopForm_mpullback_suspensionForm_eq_ncard_mul`: an immersed curve of zero
-  vertical area has `Ω`-area `k d`, where `k ≥ 1` is the number of sheets with which it covers its
-  image and `d` the least period of its closed orbit.
-* `exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`: the factor through the orbit
-  torus of a nonconstant horizontal pseudoholomorphic curve has positive degree.
-* `exists_degree_pos_orbitTorus_comp_eq_of_integralTopForm_eq_zero`: a nonconstant
-  pseudoholomorphic curve of zero vertical area covers its orbit torus with positive degree `k`
-  and has `Ω`-area `k d`.
-* `integralTopForm_mpullback_suspensionForm_eq_degree_mul`: a curve through the orbit torus of a
-  point of period `d` has `Ω`-area `deg(v) · d`.
-* `integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionForm`: the `k`-fold cover
-  of an orbit torus of period `d` through the covering map of the time circles has `Ω`-area `k d`.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq)}`integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq`:
+  a curve parametrized by the orbit torus of a point of period $`d` through an
+  orientation-preserving diffeomorphism has $`\Omega`-area $`d`.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_of_integralTopForm_eq_zero)}`integralTopForm_mpullback_suspensionForm_of_integralTopForm_eq_zero`:
+  an embedded curve of zero vertical area has $`\Omega`-area the least period of its closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_eq_ncard_mul_of_orbitTorus_comp_eq)}`integralTopForm_mpullback_eq_ncard_mul_of_orbitTorus_comp_eq`:
+  a curve factoring through the orbit torus by an orientation-preserving local diffeomorphism with
+  $`k` sheets integrates every two-form with integrable pullback to the orbit torus as $`k` times
+  the orbit torus.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp_eq)}`integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp_eq`:
+  a curve factoring through the orbit torus by an orientation-preserving local diffeomorphism with
+  $`k` sheets has $`\Omega`-area $`k d`.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_integralTopForm_mpullback_suspensionForm_eq_ncard_mul)}`exists_integralTopForm_mpullback_suspensionForm_eq_ncard_mul`:
+  an immersed curve of zero vertical area has $`\Omega`-area $`k d`, where $`k \ge 1` is the number
+  of sheets with which it covers its image and $`d` the least period of its closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt)}`exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`:
+  the factor through the orbit torus of a nonconstant horizontal pseudoholomorphic curve has
+  positive degree.
+* {forward (full := TauCeti.SmoothMappingTorus.exists_degree_pos_orbitTorus_comp_eq_of_integralTopForm_eq_zero)}`exists_degree_pos_orbitTorus_comp_eq_of_integralTopForm_eq_zero`:
+  a nonconstant pseudoholomorphic curve of zero vertical area covers its orbit torus with positive
+  degree $`k` and has $`\Omega`-area $`k d`.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_eq_degree_mul)}`integralTopForm_mpullback_suspensionForm_eq_degree_mul`:
+  a curve through the orbit torus of a point of period $`d` has $`\Omega`-area $`\deg(v) \cdot d`.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionForm)}`integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionForm`:
+  the $`k`-fold cover of an orbit torus of period $`d` through the covering map of the time circles
+  has $`\Omega`-area $`k d`.
 
 ## References
 
-* Eleny-Nicoleta Ionel and Thomas H. Parker, *Gromov invariants and symplectic maps*,
+* Eleny-Nicoleta Ionel and Thomas H. Parker, _Gromov invariants and symplectic maps_,
   Mathematische Annalen 314 (1999), 127–158 (pseudoholomorphic tori over periodic orbits in
-  `S¹ × Y_φ`).
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+  $`S^1 \times Y_{\varphi}`).
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354.
 -/
 
@@ -148,10 +166,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type*}
   {u : C → UnitAddCircle × SmoothMappingTorus φ} {v : C → UnitAddCircle × AddCircle (d : ℝ)}
   {c : C}
 
-/-- **The Cauchy–Riemann equation on the standard frame of the orbit torus.** Let `u = τ ∘ v` be
-a pseudoholomorphic map at `c` that factors through the orbit torus `τ` by a map `v`
-differentiable at `c`, and let `J` have block form `J ∂_s = T` at `u c`. If `dv e = (1, 0)`, then
-`dv (j e) = (0, 1)`. -/
+/-- *The Cauchy–Riemann equation on the standard frame of the orbit torus.* Let $`u = \tau \circ v`
+be a pseudoholomorphic map at {lean}`c` that factors through the orbit torus $`\tau` by a map
+{lean}`v` differentiable at {lean}`c`, and let {lean}`J` have block form $`J \partial_s = T` at
+{lean}`u c`. If $`\operatorname{dv}(e) = (1, 0)`, then $`\operatorname{dv}(j(e)) = (0, 1)`. -/
 theorem mfderiv_apply_almostComplex_eq_of_orbitTorus_comp_eq
     (hv : MDifferentiableAt I' (𝓘(ℝ).prod 𝓘(ℝ)) v c) (hτv : orbitTorus φ h ∘ v = u)
     (hhol : IsPseudoholomorphicAt j J u c)
@@ -193,11 +211,12 @@ theorem mfderiv_apply_almostComplex_eq_of_orbitTorus_comp_eq
 
 variable [FiniteDimensional ℝ E'] {o : Manifold.Orientation I' C (Fin 2)}
 
-/-- **The factor through the orbit torus preserves orientation.** Let `u = τ ∘ v` be a
-pseudoholomorphic map at `c` that factors through the orbit torus `τ` by a map `v` with invertible
-differential at `c`, let `J` have block form `J ∂_s = T` at `u c`, and orient `C` so that the
-frames `(e, j e)` at `c` are positive. Then `v` preserves orientation at `c`, for the product of
-the positive orientations of the two circles of the torus. -/
+/-- *The factor through the orbit torus preserves orientation.* Let $`u = \tau \circ v` be a
+pseudoholomorphic map at {lean}`c` that factors through the orbit torus $`\tau` by a map {lean}`v`
+with invertible differential at {lean}`c`, let {lean}`J` have block form $`J \partial_s = T` at
+{lean}`u c`, and orient {lean}`C` so that the frames $`(e, j(e))` at {lean}`c` are positive. Then
+{lean}`v` preserves orientation at {lean}`c`, for the product of the positive orientations of the
+two circles of the torus. -/
 theorem isOrientationPreservingAt_of_orbitTorus_comp_eq
     (hτv : orbitTorus φ h ∘ v = u) (hhol : IsPseudoholomorphicAt j J u c)
     (hS : J (u c) ((Manifold.tangentSpaceProdEquiv (u c)).symm ((1 : ℝ), 0)) =
@@ -231,8 +250,8 @@ theorem isOrientationPreservingAt_of_orbitTorus_comp_eq
 
 variable {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
 
-/-- The orbit torus pulls the suspension form `Ω` back to a form of total area `d` on the
-positively oriented torus. -/
+/-- The orbit torus pulls the suspension form $`\Omega` back to a form of total area {lean}`d` on
+the positively oriented torus. -/
 private theorem integralTopForm_mpullback_orbitTorus_suspensionForm :
     integralTopForm ((AddCircle.orientation (1 : ℝ)).prod (AddCircle.orientation (d : ℝ)))
       (SmoothForm.mpullback (orbitTorus φ h) (contMDiff_orbitTorus h)
@@ -240,10 +259,11 @@ private theorem integralTopForm_mpullback_orbitTorus_suspensionForm :
   simpa only [periodicTorus_eq_orbitTorus] using
     integralTopForm_mpullback_periodicTorus_suspensionForm h (σ := σ) (hσ := hσ)
 
-/-- **The `Ω`-area of an oriented orbit-torus parametrization.** Let `u = τ ∘ Φ` for the orbit
-torus `τ` of a point of period `d` and an orientation-preserving diffeomorphism
-`Φ : C ≃ (ℝ / ℤ) × (ℝ / dℤ)`, for the product of the positive orientations of the two circles.
-Then the suspension form `Ω = ds ∧ dt + σ_v` integrates to `d` over `C`. -/
+/-- *The $`\Omega`-area of an oriented orbit-torus parametrization.* Let $`u = \tau \circ \Phi` for
+the orbit torus $`\tau` of a point of period {lean}`d` and an orientation-preserving diffeomorphism
+$`\Phi : C \simeq (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`, for the product of
+the positive orientations of the two circles. Then the suspension form
+$`\Omega = ds \land dt + \sigma_v` integrates to {lean}`d` over {lean}`C`. -/
 theorem integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq
     (Φ : C ≃ₘ⟮I', 𝓘(ℝ).prod 𝓘(ℝ)⟯ UnitAddCircle × AddCircle (d : ℝ))
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (hτΦ : orbitTorus φ h ∘ Φ = u)
@@ -258,13 +278,14 @@ theorem integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq
     integralTopForm_mpullback_orbitTorus_suspensionForm h]
 
 omit [IsManifold I' ∞ C] in
-/-- **A horizontal curve is a multiple of its orbit torus.** Let `u = τ ∘ v` for the orbit torus
-`τ` of a point of period `d` and a `C¹` local diffeomorphism `v : C → (ℝ / ℤ) × (ℝ / dℤ)` from a
-compact Hausdorff `C¹` surface that preserves orientation at every point, for the product of the
-positive orientations of the two circles. Then for every point `p` of the torus, `u` integrates
-every two-form `β` on `X_φ` whose pullback `τ^* β` is integrable as `|v⁻¹(p)|` times the orbit
-torus does: `∫_C u^* β = |v⁻¹(p)| ∫ τ^* β`. Here `|v⁻¹(p)|` is the degree of `v`, so it does not
-depend on `p`. -/
+/-- *A horizontal curve is a multiple of its orbit torus.* Let $`u = \tau \circ v` for the orbit
+torus $`\tau` of a point of period {lean}`d` and a $`C^1` local diffeomorphism
+$`v : C \to (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` from a compact Hausdorff
+$`C^1` surface that preserves orientation at every point, for the product of the positive
+orientations of the two circles. Then for every point {lean}`p` of the torus, {lean}`u` integrates
+every two-form {lean}`β` on $`X_{\varphi}` whose pullback $`\tau^* \beta` is integrable as
+$`|v^{-1}(p)|` times the orbit torus does: $`\int_C u^* \beta = |v^{-1}(p)| \int \tau^* \beta`. Here
+$`|v^{-1}(p)|` is the degree of {lean}`v`, so it does not depend on {lean}`p`. -/
 theorem integralTopForm_mpullback_eq_ncard_mul_of_orbitTorus_comp_eq [IsManifold I' 1 C]
     [CompactSpace C] [T2Space C] (hv : IsLocalDiffeomorph I' (𝓘(ℝ).prod 𝓘(ℝ)) 1 v)
     (hτv : orbitTorus φ h ∘ v = u)
@@ -285,11 +306,12 @@ theorem integralTopForm_mpullback_eq_ncard_mul_of_orbitTorus_comp_eq [IsManifold
       p hβ]
 
 omit [IsManifold I' ∞ C] in
-/-- **The `Ω`-area of a horizontal curve covering its orbit torus.** Let `u = τ ∘ v` for the orbit
-torus `τ` of a point of period `d` and a `C¹` local diffeomorphism `v : C → (ℝ / ℤ) × (ℝ / dℤ)`
-from a compact Hausdorff `C¹` surface that preserves orientation at every point, for the product of
-the positive orientations of the two circles. Then for every point `p` of the torus the pullback of
-the suspension form `Ω = ds ∧ dt + σ_v` integrates to `|v⁻¹(p)| d` over `C`. -/
+/-- *The $`\Omega`-area of a horizontal curve covering its orbit torus.* Let $`u = \tau \circ v` for
+the orbit torus $`\tau` of a point of period {lean}`d` and a $`C^1` local diffeomorphism
+$`v : C \to (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` from a compact Hausdorff
+$`C^1` surface that preserves orientation at every point, for the product of the positive
+orientations of the two circles. Then for every point {lean}`p` of the torus the pullback of the
+suspension form $`\Omega = ds \land dt + \sigma_v` integrates to $`|v^{-1}(p)| d` over {lean}`C`. -/
 theorem integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp_eq
     [IsManifold I' 1 C] [CompactSpace C] [T2Space C]
     (hv : IsLocalDiffeomorph I' (𝓘(ℝ).prod 𝓘(ℝ)) 1 v) (hτv : orbitTorus φ h ∘ v = u)
@@ -310,14 +332,15 @@ theorem integralTopForm_mpullback_suspensionForm_eq_ncard_mul_of_orbitTorus_comp
 variable [I.Boundaryless] [FiniteDimensional ℝ E] [I'.Boundaryless] [CompactSpace C]
   [ConnectedSpace C]
 
-/-- **Oriented parametrization of a curve of zero vertical area.** Let `u` be a smooth
+/-- *Oriented parametrization of a curve of zero vertical area.* Let {lean}`u` be a smooth
 pseudoholomorphic map with injective differential from a compact connected boundaryless surface
-`C`, oriented so that the frames `(e, j e)` are positive, into `X_φ` with an almost complex
-structure of block form along the image of `u` whose vertical restriction is tamed by `ω_v`. If
-the vertical area `∫_C u^* ω_v` vanishes, let `(s, [t, x])` be a value of `u`, where `x` has least
-period `d`. Then `u = τ ∘ v` for the orbit torus `τ` of the primitive closed orbit through `x` and
-a surjective local diffeomorphism `v : C → (ℝ / ℤ) × (ℝ / dℤ)` that preserves orientation at every
-point, for the product of the positive orientations of the two circles. -/
+{lean}`C`, oriented so that the frames $`(e, j(e))` are positive, into $`X_{\varphi}` with an almost
+complex structure of block form along the image of {lean}`u` whose vertical restriction is tamed by
+$`\omega_v`. If the vertical area $`\int_C u^* \omega_v` vanishes, let $`(s, [t, x])` be a value of
+{lean}`u`, where {lean}`x` has least period {lean}`d`. Then $`u = \tau \circ v` for the orbit torus
+$`\tau` of the primitive closed orbit through {lean}`x` and a surjective local diffeomorphism
+$`v : C \to (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` that preserves orientation
+at every point, for the product of the positive orientations of the two circles. -/
 theorem exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -346,10 +369,11 @@ theorem exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero
   exact ⟨v, hloc, hsurj, hτv, fun c' ↦ isOrientationPreservingAt_of_orbitTorus_comp_eq h hτv
     (hhol c') (hS c') (hloc.isInvertible_mfderiv (by simp) c') (ho c')⟩
 
-/-- **Oriented parametrization of an embedded curve of zero vertical area.** Under the hypotheses
-of `exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`, if `u` is moreover
-injective, then `u = τ ∘ Φ` for an orientation-preserving diffeomorphism
-`Φ : C ≃ (ℝ / ℤ) × (ℝ / dℤ)` onto the orbit torus of the primitive closed orbit. -/
+/-- *Oriented parametrization of an embedded curve of zero vertical area.* Under the hypotheses of
+{name}`exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`, if {lean}`u` is
+moreover injective, then $`u = \tau \circ \Phi` for an orientation-preserving diffeomorphism
+$`\Phi : C \simeq (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` onto the orbit torus
+of the primitive closed orbit. -/
 theorem exists_diffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (hu₁ : Injective u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -380,13 +404,14 @@ theorem exists_diffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero
   rw [hΦ]
   exact hor c'
 
-/-- **The `Ω`-area of an embedded curve of zero vertical area.** Let `u` be an injective smooth
-pseudoholomorphic map with injective differential from a compact connected boundaryless surface
-`C`, oriented so that the frames `(e, j e)` are positive, into `X_φ` with an almost complex
-structure of block form along the image of `u` whose vertical restriction is tamed by `ω_v`. If
-the vertical area `∫_C u^* ω_v` vanishes, let `(s, [t, x])` be a value of `u`. Then the
-`Ω`-area `∫_C u^* Ω` of `u` is the least period of `x`, the period of the primitive closed orbit
-`γ` whose orbit torus `(ℝ / ℤ) × γ` is the image of `u`. -/
+/-- *The $`\Omega`-area of an embedded curve of zero vertical area.* Let {lean}`u` be an injective
+smooth pseudoholomorphic map with injective differential from a compact connected boundaryless
+surface {lean}`C`, oriented so that the frames $`(e, j(e))` are positive, into $`X_{\varphi}` with
+an almost complex structure of block form along the image of {lean}`u` whose vertical restriction is
+tamed by $`\omega_v`. If the vertical area $`\int_C u^* \omega_v` vanishes, let $`(s, [t, x])` be a
+value of {lean}`u`. Then the $`\Omega`-area $`\int_C u^* \Omega` of {lean}`u` is the least period of
+{lean}`x`, the period of the primitive closed orbit $`\gamma` whose orbit torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` is the image of {lean}`u`. -/
 theorem integralTopForm_mpullback_suspensionForm_of_integralTopForm_eq_zero
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (hu₁ : Injective u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -412,14 +437,16 @@ theorem integralTopForm_mpullback_suspensionForm_of_integralTopForm_eq_zero
     (isPeriodicPt_minimalPeriod φ x) hu hu₁ ho hhol hS hV htame h0 hinj hc rfl
   exact integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq _ Φ hu hτΦ hΦ
 
-/-- **The `Ω`-area of an immersed curve of zero vertical area.** Under the hypotheses of
-`exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`, with `C` moreover
-Hausdorff, let `(s, [t, x])` be a value of `u`, where `x` has least period `d`. Then `u = τ ∘ v` for
-the orbit torus `τ` of the primitive closed orbit through `x` and a surjective local diffeomorphism
-`v : C → (ℝ / ℤ) × (ℝ / dℤ)` that preserves orientation at every point, for the product of the
-positive orientations of the two circles, and for every point `p` of the torus the `Ω`-area of `u`
-is `k d`,
-where `k = |v⁻¹(p)| ≥ 1` is the number of sheets with which `u` covers its image `(ℝ / ℤ) × γ`. -/
+/-- *The $`\Omega`-area of an immersed curve of zero vertical area.* Under the hypotheses of
+{name}`exists_isLocalDiffeomorph_orbitTorus_comp_eq_of_integralTopForm_eq_zero`, with {lean}`C`
+moreover Hausdorff, let $`(s, [t, x])` be a value of {lean}`u`, where {lean}`x` has least period
+{lean}`d`. Then $`u = \tau \circ v` for the orbit torus $`\tau` of the primitive closed orbit
+through {lean}`x` and a surjective local diffeomorphism
+$`v : C \to (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` that preserves orientation
+at every point, for the product of the positive orientations of the two circles, and for every point
+$`p` of the torus the $`\Omega`-area of {lean}`u` is $`k d`, where $`k = |v^{-1}(p)| \ge 1` is the
+number of sheets with which {lean}`u` covers its image $`(\mathbb{R} / \mathbb{Z}) \times \gamma`.
+-/
 theorem exists_integralTopForm_mpullback_suspensionForm_eq_ncard_mul [T2Space C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -473,14 +500,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {u : C → UnitAddCircle × SmoothMappingTorus φ} {d : ℕ} [Fact (0 < (d : ℝ))] {x : M}
   {v : C → UnitAddCircle × AddCircle (d : ℝ)}
 
-/-- **The area of a curve through an orbit torus.** Let `u = τ ∘ v` be a smooth map from a compact
-oriented boundaryless surface `C` through the orbit torus `τ` of a periodic point of period `d`,
-with `v` smooth and `C` modelled on the plane `ℝ × ℝ`. Orient the parameter torus as the product
-of the positive orientations of its circles. Then the area of `u` for the suspension form
-`Ω = ds ∧ dt + σ_v` is `deg(v) · d`, by the degree formula
-`TauCeti.integralTopForm_mpullback_eq_degree_mul` for `v` applied to `τ^* Ω`, whose integral over
-the parameter torus is `d`. When `v` is an orientation-preserving diffeomorphism this is
-`integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq`, which needs no compactness. -/
+/-- *The area of a curve through an orbit torus.* Let $`u = \tau \circ v` be a smooth map from a
+compact oriented boundaryless surface {lean}`C` through the orbit torus $`\tau` of a periodic point
+of period {lean}`d`, with {lean}`v` smooth and {lean}`C` modelled on the plane
+$`\mathbb{R} \times \mathbb{R}`. Orient the parameter torus as the product of the positive
+orientations of its circles. Then the area of {lean}`u` for the suspension form
+$`\Omega = ds \land dt + \sigma_v` is $`\deg(v) \cdot d`, by the degree formula
+{name}`TauCeti.integralTopForm_mpullback_eq_degree_mul` for {lean}`v` applied to $`\tau^* \Omega`,
+whose integral over the parameter torus is {lean}`d`. When {lean}`v` is an orientation-preserving
+diffeomorphism this is {name}`integralTopForm_mpullback_suspensionForm_of_orbitTorus_comp_eq`, which
+needs no compactness. -/
 theorem integralTopForm_mpullback_suspensionForm_eq_degree_mul
     [BoundarylessManifold I' C] {σ : SmoothTwoForm I M}
     {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
@@ -493,13 +522,19 @@ theorem integralTopForm_mpullback_suspensionForm_eq_degree_mul
     mpullback_orbitTorus_suspensionForm, integralTopForm_mpullback_wedge_timeForm_eq_degree_mul hv,
     one_mul]
 
-/-- **Multiple covers of an orbit torus.** Let `x` have period `d`, and let `m = k d` for a natural
-number `k`. The `k`-fold cover of the orbit torus `τ` of period `d`, parametrized by
-`τ ∘ (id × coverMap) : (ℝ / ℤ) × (ℝ / mℤ) → X_φ` through the covering map of the time circles, has
-`Ω`-area `k d` for the product of the positive orientations of the two circles: the map
-`id × coverMap` has degree `k` (`AddCircle.degree_prodMap_id_coverMap`). This cover is the orbit
-torus of `x` with period `m` (`orbitTorus_comp_prodMap_coverMap`); it has the image of `τ`, and
-its integral class is `k` times that of `τ` (`orbitTorusHomologyClass_const_mul`). -/
+/-- *Multiple covers of an orbit torus.* Let {lean}`x` have period {lean}`d`, and let
+{lean}`(m : ℝ) = k * d` for a natural number {lean}`k`. The {lean}`k`-fold cover of the orbit torus
+$`\tau` of period {lean}`d`, parametrized by
+$`\tau \circ (\operatorname{id} \times \operatorname{coverMap}) : (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / m\mathbb{Z}) \to X_{\varphi}`
+through the covering map of the time circles, has $`\Omega`-area $`k d` for the product of the
+positive orientations of the two circles: the map
+$`\operatorname{id} \times \operatorname{coverMap}` has degree {lean}`k`
+({name}`AddCircle.degree_prodMap_id_coverMap`). This cover is the orbit torus of {lean}`x` with
+period {lean}`m`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Naturality")}`TauCeti.SmoothMappingTorus.orbitTorus_comp_prodMap_coverMap`);
+it has the image of $`\tau`, and its integral class is {lean}`k` times that of $`\tau`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Homology")}`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_const_mul`).
+-/
 theorem integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionForm
     {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ} {m k : ℕ}
     [Fact (0 < (m : ℝ))] (h : IsPeriodicPt φ d x)
@@ -512,17 +547,18 @@ theorem integralTopForm_mpullback_orbitTorus_comp_prodMap_coverMap_suspensionFor
     (contMDiff_id.prodMap (AddCircle.contMDiff_coverMap hdm ∞)) h rfl,
     AddCircle.degree_prodMap_id_coverMap hdm _ hmk, Int.cast_natCast]
 
-/-- **Nonconstant pseudoholomorphic horizontal curves cover their orbit torus with positive
-degree.** Let `u` be a smooth pseudoholomorphic map from a compact connected boundaryless surface
-`C`, modelled on the plane `ℝ × ℝ` and oriented so that the frames `(e, j e)` are positive, into
-`X_φ` with an almost complex structure satisfying `J ∂_s = T` along the image of `u`, and let every
-tangent image of `u` lie in the horizontal plane `span(∂_s, T)`. Suppose the differential of `u` is
-nonzero somewhere, and let `(s, [t, x])` be a value of `u`, where `x` has least period `d`. Then
-`u = τ ∘ v` for the orbit torus `τ` and a smooth pseudoholomorphic map `v` of positive degree. By
-`TauCeti.degree_eq_ncard_of_isPseudoholomorphicAt_addCircleProd` this degree is the number of
-preimages under `v` of each regular value, and by the degree formula
-`TauCeti.integralTopForm_mpullback_eq_degree_mul` for `v` it is the multiplicity with which `u`
-covers the embedded torus `(ℝ / ℤ) × γ` as a current. -/
+/-- *Nonconstant pseudoholomorphic horizontal curves cover their orbit torus with positive degree.*
+Let {lean}`u` be a smooth pseudoholomorphic map from a compact connected boundaryless surface
+{lean}`C`, modelled on the plane $`\mathbb{R} \times \mathbb{R}` and oriented so that the frames
+$`(e, j(e))` are positive, into $`X_{\varphi}` with an almost complex structure satisfying
+$`J \partial_s = T` along the image of {lean}`u`, and let every tangent image of {lean}`u` lie in
+the horizontal plane $`\operatorname{span}(\partial_s, T)`. Suppose the differential of {lean}`u` is
+nonzero somewhere, and let $`(s, [t, x])` be a value of {lean}`u`, where {lean}`x` has least period
+{lean}`d`. Then $`u = \tau \circ v` for the orbit torus $`\tau` and a smooth pseudoholomorphic map
+$`v` of positive degree. By {name}`TauCeti.degree_eq_ncard_of_isPseudoholomorphicAt_addCircleProd`
+this degree is the number of preimages under $`v` of each regular value, and by the degree formula
+{name}`TauCeti.integralTopForm_mpullback_eq_degree_mul` for $`v` it is the multiplicity with which
+{lean}`u` covers the embedded torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` as a current. -/
 theorem exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt [I.Boundaryless]
     [FiniteDimensional ℝ E] [I'.Boundaryless] [PreconnectedSpace C]
     {J : SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
@@ -551,14 +587,15 @@ theorem exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt [I.Boundar
     (hv.mdifferentiableAt (by simp)), h0, ContinuousLinearMap.comp_zero]
 
 
-/-- **Nonconstant pseudoholomorphic curves of zero vertical area cover their orbit torus.** Let
-`u` be a smooth pseudoholomorphic map from a compact connected boundaryless surface `C`, modelled
-on the plane `ℝ × ℝ` and oriented so that the frames `(e, j e)` are positive, into `X_φ` with an
-almost complex structure of block form along the image of `u` whose vertical restriction is tamed
-by `ω_v`. Suppose the vertical area `∫_C u^* ω_v` vanishes and the differential of `u` is nonzero
-somewhere, and let `(s, [t, x])` be a value of `u`, where `x` has least period `d`. Then `u = τ ∘ v`
-for the orbit torus `τ` of `x` and a smooth map `v` of positive degree `k`, and the `Ω`-area of `u`
-is `k d`. -/
+/-- *Nonconstant pseudoholomorphic curves of zero vertical area cover their orbit torus.* Let
+{lean}`u` be a smooth pseudoholomorphic map from a compact connected boundaryless surface {lean}`C`,
+modelled on the plane $`\mathbb{R} \times \mathbb{R}` and oriented so that the frames $`(e, j(e))`
+are positive, into $`X_{\varphi}` with an almost complex structure of block form along the image of
+{lean}`u` whose vertical restriction is tamed by $`\omega_v`. Suppose the vertical area
+$`\int_C u^* \omega_v` vanishes and the differential of {lean}`u` is nonzero somewhere, and let
+$`(s, [t, x])` be a value of {lean}`u`, where {lean}`x` has least period {lean}`d`. Then
+$`u = \tau \circ v` for the orbit torus $`\tau` of {lean}`x` and a smooth map $`v` of positive
+degree $`k`, and the $`\Omega`-area of {lean}`u` is $`k d`. -/
 theorem exists_degree_pos_orbitTorus_comp_eq_of_integralTopForm_eq_zero [I.Boundaryless]
     [FiniteDimensional ℝ E] [I'.Boundaryless] [PreconnectedSpace C]
     {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}

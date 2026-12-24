@@ -7,47 +7,51 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Quotient
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic forms on quotients by discrete groups
 
-Let a group `G` act freely and properly discontinuously by smooth maps on a Hausdorff, locally
-compact smooth manifold `M`. The orbit space `M ⧸ G` is then a smooth manifold and the orbit
-projection `q : M → M ⧸ G` is a surjective smooth local diffeomorphism
-(`TauCeti.isLocalDiffeomorph_quotientMk`). It is Hausdorff by Mathlib's
-`t2Space_of_properlyDiscontinuousSMul_of_t2Space`, and second countable when `M` is, by
-`ContinuousConstSMul.secondCountableTopology`.
+Let a group $`G` act freely and properly discontinuously by smooth maps on a Hausdorff, locally
+compact smooth manifold $`M`. The orbit space $`M / G` is then a smooth manifold and the orbit
+projection $`q : M \to M / G` is a surjective smooth local diffeomorphism
+({name}`TauCeti.isLocalDiffeomorph_quotientMk`). It is Hausdorff by Mathlib's
+{name}`t2Space_of_properlyDiscontinuousSMul_of_t2Space`, and second countable when $`M` is, by
+{name}`ContinuousConstSMul.secondCountableTopology`.
 
-If `G` acts by symplectomorphisms of a symplectic form `σ`, that is `g^* σ = σ` for every `g`, then
-`σ` descends: the descent `TauCeti.SmoothForm.descend σ hσ` of
-`TauCeti.Geometry.Manifold.DifferentialForm.Quotient` is the unique two-form `ω` on `M ⧸ G` with
-`q^* ω = σ` (`TauCeti.SmoothForm.eq_descend_iff`). This file proves that `ω` is symplectic exactly
-when `σ` is (`TauCeti.SmoothTwoForm.isSymplectic_descend_iff`). Closedness is
-`TauCeti.SmoothForm.isClosed_descend_iff`; nondegeneracy holds because `q` is a surjective local
-diffeomorphism, so its differentials identify the tangent spaces of `M` with those of `M ⧸ G`
-(`IsLocalDiffeomorph.isNondegenerate_mpullback_iff`).
+If $`G` acts by symplectomorphisms of a symplectic form $`\sigma`, that is $`g^* \sigma = \sigma`
+for every $`g`, then $`\sigma` descends: the descent {name}`TauCeti.SmoothForm.descend` applied to σ
+and hσ of {module}`TauCeti.Geometry.Manifold.DifferentialForm.Quotient` is the unique two-form
+$`\omega` on $`M / G` with $`q^* \omega = \sigma` ({name}`TauCeti.SmoothForm.eq_descend_iff`). This
+file proves that $`\omega` is symplectic exactly when $`\sigma` is
+({forward}`TauCeti.SmoothTwoForm.isSymplectic_descend_iff`). Closedness is
+{name}`TauCeti.SmoothForm.isClosed_descend_iff`; nondegeneracy holds because $`q` is a surjective
+local diffeomorphism, so its differentials identify the tangent spaces of $`M` with those of
+$`M / G` ({name}`IsLocalDiffeomorph.isNondegenerate_mpullback_iff`).
 
 The same criterion is stated for an arbitrary surjective local diffeomorphism, such as a covering
-map (`IsLocalDiffeomorph.isSymplectic_mpullback_iff`).
+map ({name}`IsLocalDiffeomorph.isSymplectic_mpullback_iff`).
 
 The descent criteria also hold for additive groups acting additively, such as lattices acting by
-translations (`TauCeti.SmoothTwoForm.isNondegenerate_addDescend_iff`,
-`TauCeti.SmoothTwoForm.isSymplectic_addDescend_iff`).
+translations ({forward}`TauCeti.SmoothTwoForm.isNondegenerate_addDescend_iff`,
+{forward}`TauCeti.SmoothTwoForm.isSymplectic_addDescend_iff`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.isNondegenerate_descend_iff`,
-  `TauCeti.SmoothTwoForm.isSymplectic_descend_iff`: the descent of an invariant two-form to the
-  orbit space is nondegenerate, respectively symplectic, exactly when the form is.
-* `TauCeti.SmoothTwoForm.isNondegenerate_addDescend_iff`,
-  `TauCeti.SmoothTwoForm.isSymplectic_addDescend_iff`: the same for additive group actions.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_descend_iff`,
+  {forward}`TauCeti.SmoothTwoForm.isSymplectic_descend_iff`: the descent of an invariant two-form to
+  the orbit space is nondegenerate, respectively symplectic, exactly when the form is.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_addDescend_iff`,
+  {forward}`TauCeti.SmoothTwoForm.isSymplectic_addDescend_iff`: the same for additive group actions.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions) and
   Chapter 22 (symplectic manifolds).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 1.2 (symplectic manifolds) and Homework 1 (symplectic tori).
 -/
 
@@ -69,8 +73,8 @@ variable {G : Type*} [Group G] [MulAction G M] [ProperlyDiscontinuousSMul G M]
   [ContMDiffConstSMul I ∞ G M] {σ : SmoothTwoForm I M}
   {hσ : ∀ g : G, SmoothForm.mpullback (g • ·) (contMDiff_const_smul g) σ = σ}
 
-/-- The descent of a `G`-invariant two-form to the orbit space of `G` is nondegenerate exactly when
-the form is. -/
+/-- The descent of a {lean}`G`-invariant two-form to the orbit space of {lean}`G` is nondegenerate
+exactly when the form is. -/
 @[to_additive (attr := simp) isNondegenerate_addDescend_iff /-- The descent of a two-form invariant
 under an additive group to its orbit space is nondegenerate exactly when the form is. -/]
 theorem isNondegenerate_descend_iff :
@@ -78,11 +82,11 @@ theorem isNondegenerate_descend_iff :
   rw [← isLocalDiffeomorph_quotientMk.isNondegenerate_mpullback_iff
     Quotient.mk_surjective, SmoothForm.mpullback_quotientMk_descend]
 
-/-- **Symplectic quotients by discrete groups.** The descent of a two-form invariant under a free,
+/-- *Symplectic quotients by discrete groups.* The descent of a two-form invariant under a free,
 properly discontinuous group of diffeomorphisms is a symplectic form on the orbit space exactly
 when the form is symplectic. -/
-@[to_additive (attr := simp) isSymplectic_addDescend_iff /-- **Symplectic quotients by discrete
-additive groups.** The descent of a two-form invariant under a free, properly discontinuous additive
+@[to_additive (attr := simp) isSymplectic_addDescend_iff /-- *Symplectic quotients by discrete
+additive groups.* The descent of a two-form invariant under a free, properly discontinuous additive
 group of diffeomorphisms is a symplectic form on the orbit space exactly when the form is
 symplectic. -/]
 theorem isSymplectic_descend_iff :

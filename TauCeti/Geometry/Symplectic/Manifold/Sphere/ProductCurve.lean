@@ -10,72 +10,79 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.RiemannSphe
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Prod.Area
 import TauCeti.Algebra.Order.Ring.Int.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudoholomorphic spheres in `S² × S²` for the product structure
+# Pseudoholomorphic spheres in $`S^2 \times S^2` for the product structure
 
-Let `S² = OnePoint ℂ` be the Riemann sphere with its Fubini–Study form `ω_FS` of total area one
-(`OnePoint.integralTopForm_fubiniStudyForm`), and give `S² × S²` the split form
-`ω_{a,b} = pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)`. The two **ruling classes** are
-`A = [S² × pt]` and `B = [pt × S²]`, of areas `a` and `b`. This file computes the areas of
-surfaces in `S² × S²` and identifies the pseudoholomorphic spheres of the two ruling classes for
-the product `J₀ = i × i` of the complex structures of the factors.
+Let $`S^2 = ` {lean}`OnePoint ℂ` be the Riemann sphere with its Fubini–Study form $`\omega_{FS}` of
+total area one ({name}`OnePoint.integralTopForm_fubiniStudyForm`), and give $`S^2 \times S^2` the
+split form $`\omega_{a,b} = pr_1^*(a \cdot \omega_{FS}) + pr_2^*(b \cdot \omega_{FS})`. The two
+*ruling classes* are $`A = [S^2 \times pt]` and $`B = [pt \times S^2]`, of areas $`a` and $`b`. This
+file computes the areas of surfaces in $`S^2 \times S^2` and identifies the pseudoholomorphic
+spheres of the two ruling classes for the product $`J_0 = i \times i` of the complex structures of
+the factors.
 
-**Areas.** For a smooth map `u : C → S × N` from a compact oriented boundaryless surface to a
-product of two connected oriented boundaryless surfaces, and compactly supported two-forms `σ`
-and `τ`, the degree formula applied to each component gives
-`∫_C u^*(pr₁^*σ + pr₂^*τ) = deg(pr₁ ∘ u) ∫_S σ + deg(pr₂ ∘ u) ∫_N τ`
-(`TauCeti.integralTopForm_mpullback_prod_eq_degree_mul_add_degree_mul`, in
-`TauCeti.Geometry.Symplectic.Manifold.Prod.Area`). On `S² × S²` the area of `u` is
-therefore `deg(pr₁ ∘ u) a + deg(pr₂ ∘ u) b`
-(`TauCeti.integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_degree_mul_add_degree_mul`). In
-the equal-area case `a = b` every area is an integer multiple of `a`, so a positive area is at
-least `a`
-(`TauCeti.le_integralTopForm_mpullback_prod_smul_fubiniStudyForm`). For `a > 0` the ruling
-classes, of area `a`, therefore have the minimum positive area. This is the area gap which
-prevents the spheres of the ruling classes from bubbling.
+*Areas.* For a smooth map $`u : C \to S \times N` from a compact oriented boundaryless surface to a
+product of two connected oriented boundaryless surfaces, and compactly supported two-forms $`\sigma`
+and $`\tau`, the degree formula applied to each component gives
+$`\int_C u^*(pr_1^*\sigma + pr_2^*\tau) = \deg(pr_1 \circ u) \int_S \sigma + \deg(pr_2 \circ u) \int_N \tau`
+({name}`TauCeti.integralTopForm_mpullback_prod_eq_degree_mul_add_degree_mul`, in
+{module}`TauCeti.Geometry.Symplectic.Manifold.Prod.Area`). On $`S^2 \times S^2` the area of $`u` is
+therefore $`\deg(pr_1 \circ u) a + \deg(pr_2 \circ u) b`
+({forward}`TauCeti.integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_degree_mul_add_degree_mul`).
+In the equal-area case $`a = b` every area is an integer multiple of $`a`, so a positive area is at
+least $`a` ({forward}`TauCeti.le_integralTopForm_mpullback_prod_smul_fubiniStudyForm`). For $`a > 0`
+the ruling classes, of area $`a`, therefore have the minimum positive area. This is the area gap
+which prevents the spheres of the ruling classes from bubbling.
 
-**Pseudoholomorphic spheres.** A `J₀`-holomorphic sphere `u : S² → S² × S²` has holomorphic
-components, so both degrees are nonnegative, and each vanishes exactly when its component is
-constant. Hence:
+*Pseudoholomorphic spheres.* A $`J_0`-holomorphic sphere $`u : S^2 \to S^2 \times S^2` has
+holomorphic components, so both degrees are nonnegative, and each vanishes exactly when its
+component is constant. Hence:
 
-* for `a, b ≥ 0`, a nonconstant `J₀`-holomorphic sphere has area at least `min a b`
-  (`TauCeti.min_le_integralTopForm_mpullback_prod_smul_fubiniStudyForm`), and for `a, b > 0` it
-  has area zero exactly when it is constant
-  (`TauCeti.integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_zero_iff`);
-* the `J₀`-holomorphic spheres with component degrees `(1, 0)`, the class `A`, are exactly the
-  maps `z ↦ (g • z, w)` for a Möbius transformation `g` and a point `w`
-  (`TauCeti.degree_fst_comp_eq_one_and_degree_snd_comp_eq_zero_iff_exists_smul`), and those of
-  class `B` are exactly the maps `z ↦ (w, g • z)`
-  (`TauCeti.degree_fst_comp_eq_zero_and_degree_snd_comp_eq_one_iff_exists_smul`);
-* for equal areas `a = b ≠ 0`, the `J₀`-holomorphic spheres of area `a` are exactly the spheres
-  of these two forms
-  (`TauCeti.integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_iff_exists_smul_or_exists_smul`).
+* for $`a, b \ge 0`, a nonconstant $`J_0`-holomorphic sphere has area at least $`\min(a, b)`
+  ({forward}`TauCeti.min_le_integralTopForm_mpullback_prod_smul_fubiniStudyForm`), and for
+  $`a, b > 0` it has area zero exactly when it is constant
+  ({forward}`TauCeti.integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_zero_iff`);
+* the $`J_0`-holomorphic spheres with component degrees $`(1, 0)`, the class $`A`, are exactly the
+  maps $`z \mapsto (g \cdot z, w)` for a Möbius transformation $`g` and a point $`w`
+  ({forward}`TauCeti.degree_fst_comp_eq_one_and_degree_snd_comp_eq_zero_iff_exists_smul`), and those
+  of class $`B` are exactly the maps $`z \mapsto (w, g \cdot z)`
+  ({forward}`TauCeti.degree_fst_comp_eq_zero_and_degree_snd_comp_eq_one_iff_exists_smul`);
+* for equal areas $`a = b \ne 0`, the $`J_0`-holomorphic spheres of area $`a` are exactly the
+  spheres of these two forms
+  ({forward}`TauCeti.integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_iff_exists_smul_or_exists_smul`).
 
-The maps `z ↦ (g • z, w)` and `z ↦ (w, g • z)` are themselves smooth and pseudoholomorphic
-(`TauCeti.contMDiff_smul_prodMk_const`, `TauCeti.isPseudoholomorphic_smul_prodMk_const`,
-`TauCeti.contMDiff_const_prodMk_smul`, `TauCeti.isPseudoholomorphic_const_prodMk_smul`, stated for
-any target `M` in place of the other factor), in particular the leaf maps `z ↦ (z, w)` and
-`z ↦ (w, z)` (`TauCeti.isPseudoholomorphic_prodMk_const`,
-`TauCeti.isPseudoholomorphic_const_prodMk`), and a Möbius reparametrization `u ∘ (g • ·)` of a
-pseudoholomorphic sphere `u` into any almost complex manifold is again pseudoholomorphic
-(`TauCeti.IsPseudoholomorphic.comp_smul`).
+The maps $`z \mapsto (g \cdot z, w)` and $`z \mapsto (w, g \cdot z)` are themselves smooth and
+pseudoholomorphic ({forward}`TauCeti.contMDiff_smul_prodMk_const`,
+{forward}`TauCeti.isPseudoholomorphic_smul_prodMk_const`,
+{forward}`TauCeti.contMDiff_const_prodMk_smul`,
+{forward}`TauCeti.isPseudoholomorphic_const_prodMk_smul`, stated for any target $`M` in place of the
+other factor), in particular the leaf maps $`z \mapsto (z, w)` and $`z \mapsto (w, z)`
+({forward}`TauCeti.isPseudoholomorphic_prodMk_const`,
+{forward}`TauCeti.isPseudoholomorphic_const_prodMk`), and a Möbius reparametrization
+$`u \circ (g \cdot \cdot)` of a pseudoholomorphic sphere $`u` into any almost complex manifold is
+again pseudoholomorphic ({forward}`TauCeti.IsPseudoholomorphic.comp_smul`).
 
-**Leaves.** Since a Möbius transformation is surjective (`MulAction.surjective`), the image of
-`z ↦ (g • z, w)` is the horizontal leaf `S² × {w}` and that of `z ↦ (w, g • z)` the vertical leaf
-`{w} × S²` (`Set.range_prodMk_const`, `Set.range_const_prodMk`). So two spheres of one ruling
-class have equal or disjoint images, every point of `S² × S²` lies on the image of a sphere of
-each class, and a sphere of class `A` meets a sphere of class `B` in exactly one point
-(`Set.range_prodMk_const_inter_range_const_prodMk`). These are the two rulings of
-`S² × S²` for `J₀`, the standard seeds from which Gromov's argument continues the rulings to an
-arbitrary tame almost complex structure.
+*Leaves.* Since a Möbius transformation is surjective ({name}`MulAction.surjective`), the image of
+$`z \mapsto (g \cdot z, w)` is the horizontal leaf $`S^2 \times \{w\}` and that of
+$`z \mapsto (w, g \cdot z)` the vertical leaf $`\{w\} \times S^2`
+({name (scope := "TauCeti.Data.Set.Prod")}`Set.range_prodMk_const`,
+{name (scope := "TauCeti.Data.Set.Prod")}`Set.range_const_prodMk`). So two spheres of one ruling
+class have equal or disjoint images, every point of $`S^2 \times S^2` lies on the image of a sphere
+of each class, and a sphere of class $`A` meets a sphere of class $`B` in exactly one point
+({name (scope := "TauCeti.Data.Set.Prod")}`Set.range_prodMk_const_inter_range_const_prodMk`). These
+are the two rulings of $`S^2 \times S^2` for $`J_0`, the standard seeds from which Gromov's argument
+continues the rulings to an arbitrary tame almost complex structure.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §2.4 (the rulings of `S² × S²` and its symplectomorphism group).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications 52, 2012, Section 9.4 (the rulings of `S² × S²`).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §2.4 (the rulings of $`S^2 \times S^2` and its symplectomorphism group).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications 52, 2012, Section 9.4 (the rulings of $`S^2 \times S^2`).
 -/
 
 public section
@@ -89,7 +96,7 @@ namespace TauCeti
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-! ### Areas in `S² × S²` -/
+/-! ### Areas in $`S^2 \times S^2` -/
 
 section Area
 
@@ -99,10 +106,11 @@ variable {E H C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (o : Manifold.Orientation I C (Fin 2)) {u : C → OnePoint ℂ × OnePoint ℂ}
   (hu : ContMDiff I (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ u)
 
-/-- **The area of a surface in `S² × S²`.** For a smooth map `u` from a compact oriented
-boundaryless surface to `S² × S²`, the area for the split form
-`pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)` is `deg(pr₁ ∘ u) a + deg(pr₂ ∘ u) b`, for the canonical
-orientation of the Riemann sphere. -/
+/-- *The area of a surface in $`S^2 \times S^2`.* For a smooth map {lean}`u` from a compact oriented
+boundaryless surface to $`S^2 \times S^2`, the area for the split form
+$`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(b \cdot \omega_{FS})` is
+$`\deg(pr_1 \circ u) a + \deg(pr_2 \circ u) b`, for the canonical orientation of the Riemann sphere.
+-/
 theorem integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_degree_mul_add_degree_mul
     (a b : ℝ) :
     integralTopForm o (SmoothForm.mpullback u hu
@@ -120,9 +128,10 @@ theorem integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_degree_mul_add_de
     SmoothForm.smul_toRoughForm, SmoothForm.smul_toRoughForm, integralTopForm_smul,
     integralTopForm_smul, OnePoint.integralTopForm_fubiniStudyForm, mul_one, mul_one]
 
-/-- **Areas in equal-area `S² × S²` are integer multiples of `a`.** For a smooth map `u` from a
-compact oriented boundaryless surface to `S² × S²` with the split form
-`pr₁^*(a • ω_FS) + pr₂^*(a • ω_FS)`, the area of `u` is `(deg(pr₁ ∘ u) + deg(pr₂ ∘ u)) a`. -/
+/-- *Areas in equal-area $`S^2 \times S^2` are integer multiples of {lean}`a`.* For a smooth map
+{lean}`u` from a compact oriented boundaryless surface to $`S^2 \times S^2` with the split form
+$`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(a \cdot \omega_{FS})`, the area of {lean}`u` is
+$`(\deg(pr_1 \circ u) + \deg(pr_2 \circ u)) a`. -/
 theorem exists_integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_intCast_mul (a : ℝ) :
     ∃ m : ℤ, integralTopForm o (SmoothForm.mpullback u hu
         ((a • OnePoint.fubiniStudyForm).prod (a • OnePoint.fubiniStudyForm))).val = m * a := by
@@ -130,14 +139,14 @@ theorem exists_integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_intCast_mu
     ← add_mul, ← Int.cast_add]
   exact ⟨_, rfl⟩
 
-/-- **A positive area of equal-area `S² × S²` is at least `a`.** For a smooth map `u` from a
-compact oriented boundaryless surface to `S² × S²` with the split form
-`pr₁^*(a • ω_FS) + pr₂^*(a • ω_FS)`, a positive area is at least `a`, whatever the sign of `a`:
-it is a positive integer multiple of `a`. For `a > 0` the bound is attained by the spheres of the
-ruling classes `[S² × pt]` and `[pt × S²]`
-(`integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_iff_exists_smul_or_exists_smul`, with
-`isPseudoholomorphic_smul_prodMk_const` and `isPseudoholomorphic_const_prodMk_smul`), so it is
-then the minimum positive area. -/
+/-- *A positive area of equal-area $`S^2 \times S^2` is at least {lean}`a`.* For a smooth map
+{lean}`u` from a compact oriented boundaryless surface to $`S^2 \times S^2` with the split form
+$`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(a \cdot \omega_{FS})`, a positive area is at least {lean}`a`,
+whatever the sign of {lean}`a`: it is a positive integer multiple of {lean}`a`. For $`a > 0` the
+bound is attained by the spheres of the ruling classes $`[S^2 \times pt]` and $`[pt \times S^2]`
+({forward}`integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_iff_exists_smul_or_exists_smul`,
+with {forward}`isPseudoholomorphic_smul_prodMk_const` and
+{forward}`isPseudoholomorphic_const_prodMk_smul`), so it is then the minimum positive area. -/
 theorem le_integralTopForm_mpullback_prod_smul_fubiniStudyForm {a : ℝ}
     (hpos : 0 < integralTopForm o (SmoothForm.mpullback u hu
         ((a • OnePoint.fubiniStudyForm).prod (a • OnePoint.fubiniStudyForm))).val) :
@@ -161,21 +170,21 @@ variable {u : OnePoint ℂ → OnePoint ℂ × OnePoint ℂ}
       (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))) u)
 include hhol
 
-/-- The first component of a pseudoholomorphic sphere in `S² × S²` is holomorphic. -/
+/-- The first component of a pseudoholomorphic sphere in $`S^2 \times S^2` is holomorphic. -/
 private theorem mdifferentiable_fst_comp :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Prod.fst ∘ u) :=
   isPseudoholomorphic_ofComplexManifold_iff.1
     (SmoothAlmostComplexStructure.isPseudoholomorphic_prod_iff.1 hhol).1
 
-/-- The second component of a pseudoholomorphic sphere in `S² × S²` is holomorphic. -/
+/-- The second component of a pseudoholomorphic sphere in $`S^2 \times S^2` is holomorphic. -/
 private theorem mdifferentiable_snd_comp :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Prod.snd ∘ u) :=
   isPseudoholomorphic_ofComplexManifold_iff.1
     (SmoothAlmostComplexStructure.isPseudoholomorphic_prod_iff.1 hhol).2
 
-/-- **The spheres of class `A`.** A map `u : S² → S² × S²`, pseudoholomorphic for the product
-of the complex structures of the two factors, has component degrees `(1, 0)` exactly when
-it is `z ↦ (g • z, w)` for a Möbius transformation `g` and a point `w`. -/
+/-- *The spheres of class $`A`.* A map $`u : S^2 \to S^2 \times S^2`, pseudoholomorphic for the
+product of the complex structures of the two factors, has component degrees $`(1, 0)` exactly when
+it is $`z \mapsto (g \cdot z, w)` for a Möbius transformation $`g` and a point $`w`. -/
 theorem degree_fst_comp_eq_one_and_degree_snd_comp_eq_zero_iff_exists_smul :
     degree ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
         (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex)))
@@ -198,9 +207,9 @@ theorem degree_fst_comp_eq_one_and_degree_snd_comp_eq_zero_iff_exists_smul :
   · rintro ⟨g, w, rfl⟩
     exact ⟨⟨g, rfl⟩, fun _ _ ↦ rfl⟩
 
-/-- **The spheres of class `B`.** A map `u : S² → S² × S²`, pseudoholomorphic for the product
-of the complex structures of the two factors, has component degrees `(0, 1)` exactly when
-it is `z ↦ (w, g • z)` for a point `w` and a Möbius transformation `g`. -/
+/-- *The spheres of class $`B`.* A map $`u : S^2 \to S^2 \times S^2`, pseudoholomorphic for the
+product of the complex structures of the two factors, has component degrees $`(0, 1)` exactly when
+it is $`z \mapsto (w, g \cdot z)` for a point $`w` and a Möbius transformation $`g`. -/
 theorem degree_fst_comp_eq_zero_and_degree_snd_comp_eq_one_iff_exists_smul :
     degree ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
         (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex)))
@@ -224,8 +233,8 @@ theorem degree_fst_comp_eq_zero_and_degree_snd_comp_eq_one_iff_exists_smul :
     exact ⟨fun _ _ ↦ rfl, ⟨g, rfl⟩⟩
 
 include hu in
-/-- The area of a pseudoholomorphic sphere in `S² × S²` is `m a + n b` for the nonnegative
-component degrees `m` and `n`, which both vanish exactly when the sphere is constant. -/
+/-- The area of a pseudoholomorphic sphere in $`S^2 \times S^2` is $`m a + n b` for the nonnegative
+component degrees $`m` and $`n`, which both vanish exactly when the sphere is constant. -/
 private theorem exists_integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq (a b : ℝ) :
     ∃ m n : ℤ, 0 ≤ m ∧ 0 ≤ n ∧ ((m = 0 ∧ n = 0) ↔ ∀ z z', u z = u z') ∧
       integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -242,10 +251,10 @@ private theorem exists_integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq (a
     fun h ↦ ⟨fun z z' ↦ congrArg Prod.fst (h z z'), fun z z' ↦ congrArg Prod.snd (h z z')⟩⟩
 
 include hu in
-/-- **Nonconstant pseudoholomorphic spheres in `S² × S²` have area at least `min a b`.** For
-`a, b ≥ 0`, a nonconstant smooth map `u : S² → S² × S²`, pseudoholomorphic for the product of the
-complex structures of the two factors, has area at least `min a b` for the split form
-`pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)`. -/
+/-- *Nonconstant pseudoholomorphic spheres in $`S^2 \times S^2` have area at least {lean}`min a b`.*
+For $`a, b \ge 0`, a nonconstant smooth map $`u : S^2 \to S^2 \times S^2`, pseudoholomorphic for the
+product of the complex structures of the two factors, has area at least {lean}`min a b` for the
+split form $`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(b \cdot \omega_{FS})`. -/
 theorem min_le_integralTopForm_mpullback_prod_smul_fubiniStudyForm {a b : ℝ} (ha : 0 ≤ a)
     (hb : 0 ≤ b) (hne : ∃ z z', u z ≠ u z') :
     min a b ≤ integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -268,10 +277,10 @@ theorem min_le_integralTopForm_mpullback_prod_smul_fubiniStudyForm {a b : ℝ} (
     nlinarith [min_le_right a b]
 
 include hu in
-/-- **Pseudoholomorphic spheres of area zero are constant.** For `a, b > 0`, a smooth map
-`u : S² → S² × S²`, pseudoholomorphic for the product of the complex structures of the two
-factors, has area zero for the split form `pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)` exactly when it is
-constant. -/
+/-- *Pseudoholomorphic spheres of area zero are constant.* For $`a, b > 0`, a smooth map
+$`u : S^2 \to S^2 \times S^2`, pseudoholomorphic for the product of the complex structures of the
+two factors, has area zero for the split form
+$`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(b \cdot \omega_{FS})` exactly when it is constant. -/
 theorem integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_zero_iff {a b : ℝ} (ha : 0 < a)
     (hb : 0 < b) :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -294,11 +303,12 @@ theorem integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_zero_iff {a b : �
     simp
 
 include hu in
-/-- **The pseudoholomorphic spheres of minimal area in equal-area `S² × S²`.** For `a ≠ 0`, a
-smooth map `u : S² → S² × S²`, pseudoholomorphic for the product of the complex structures of the
-two factors, has area `a` for the split form `pr₁^*(a • ω_FS) + pr₂^*(a • ω_FS)` exactly when it
-is `z ↦ (g • z, w)` or `z ↦ (w, g • z)` for a Möbius transformation `g` and a point `w`: a sphere
-of one of the two ruling classes. -/
+/-- *The pseudoholomorphic spheres of minimal area in equal-area $`S^2 \times S^2`.* For $`a \ne 0`,
+a smooth map $`u : S^2 \to S^2 \times S^2`, pseudoholomorphic for the product of the complex
+structures of the two factors, has area {lean}`a` for the split form
+$`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(a \cdot \omega_{FS})` exactly when it is
+$`z \mapsto (g \cdot z, w)` or $`z \mapsto (w, g \cdot z)` for a Möbius transformation $`g` and a
+point $`w`: a sphere of one of the two ruling classes. -/
 theorem integralTopForm_mpullback_prod_smul_fubiniStudyForm_eq_iff_exists_smul_or_exists_smul
     {a : ℝ} (ha : a ≠ 0) :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -326,13 +336,14 @@ section Smooth
 variable {F H' M : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ F H'} [TopologicalSpace M] [ChartedSpace H' M]
 
-/-- The maps `z ↦ (g • z, t)` from the Riemann sphere to `S² × M` are smooth. -/
+/-- The maps $`z \mapsto (g \cdot z, t)` from the Riemann sphere to $`S^2 \times M` are smooth. -/
 theorem contMDiff_smul_prodMk_const (g : GL (Fin 2) ℂ) (t : M) :
     ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod I') ∞ (fun z : OnePoint ℂ ↦ (g • z, t)) :=
   (contMDiff_const_smul g).prodMk contMDiff_const
 
-/-- The maps `z ↦ (g • z, t)` from the Riemann sphere to `S² × M` are pseudoholomorphic for the
-product of the complex structure of the sphere and any almost complex structure `L` on `M`. -/
+/-- The maps $`z \mapsto (g \cdot z, t)` from the Riemann sphere to $`S^2 \times M` are
+pseudoholomorphic for the product of the complex structure of the sphere and any almost complex
+structure {lean}`L` on {lean}`M`. -/
 theorem isPseudoholomorphic_smul_prodMk_const [FiniteDimensional ℝ F] [IsManifold I' ∞ M]
     (L : SmoothAlmostComplexStructure I' M) (g : GL (Fin 2) ℂ) (t : M) :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -343,9 +354,10 @@ theorem isPseudoholomorphic_smul_prodMk_const [FiniteDimensional ℝ F] [IsManif
       ((contMDiff_const_smul (I := 𝓘(ℂ)) (n := ∞) g).mdifferentiable (by simp)),
       isPseudoholomorphic_const _ _ t⟩
 
-/-- The horizontal leaf maps `z ↦ (z, t)` from the Riemann sphere to `S² × M` are pseudoholomorphic
-for the product of the complex structure of the sphere and any almost complex structure `L` on `M`:
-the case `g = 1` of `TauCeti.isPseudoholomorphic_smul_prodMk_const`. -/
+/-- The horizontal leaf maps $`z \mapsto (z, t)` from the Riemann sphere to $`S^2 \times M` are
+pseudoholomorphic for the product of the complex structure of the sphere and any almost complex
+structure {lean}`L` on {lean}`M`: the case $`g = 1` of
+{name}`TauCeti.isPseudoholomorphic_smul_prodMk_const`. -/
 theorem isPseudoholomorphic_prodMk_const [FiniteDimensional ℝ F] [IsManifold I' ∞ M]
     (L : SmoothAlmostComplexStructure I' M) (t : M) :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -353,13 +365,14 @@ theorem isPseudoholomorphic_prodMk_const [FiniteDimensional ℝ F] [IsManifold I
       (fun z : OnePoint ℂ ↦ (z, t)) := by
   simpa only [one_smul] using isPseudoholomorphic_smul_prodMk_const L 1 t
 
-/-- The maps `z ↦ (w, g • z)` from the Riemann sphere to `M × S²` are smooth. -/
+/-- The maps $`z \mapsto (w, g \cdot z)` from the Riemann sphere to $`M \times S^2` are smooth. -/
 theorem contMDiff_const_prodMk_smul (w : M) (g : GL (Fin 2) ℂ) :
     ContMDiff 𝓘(ℝ, ℂ) (I'.prod 𝓘(ℝ, ℂ)) ∞ (fun z : OnePoint ℂ ↦ (w, g • z)) :=
   contMDiff_const.prodMk (contMDiff_const_smul g)
 
-/-- The maps `z ↦ (w, g • z)` from the Riemann sphere to `M × S²` are pseudoholomorphic for the
-product of any almost complex structure `L` on `M` and the complex structure of the sphere. -/
+/-- The maps $`z \mapsto (w, g \cdot z)` from the Riemann sphere to $`M \times S^2` are
+pseudoholomorphic for the product of any almost complex structure {lean}`L` on {lean}`M` and the
+complex structure of the sphere. -/
 theorem isPseudoholomorphic_const_prodMk_smul [FiniteDimensional ℝ F] [IsManifold I' ∞ M]
     (L : SmoothAlmostComplexStructure I' M) (w : M) (g : GL (Fin 2) ℂ) :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -370,9 +383,10 @@ theorem isPseudoholomorphic_const_prodMk_smul [FiniteDimensional ℝ F] [IsManif
       isPseudoholomorphic_ofComplexManifold_iff.2
         ((contMDiff_const_smul (I := 𝓘(ℂ)) (n := ∞) g).mdifferentiable (by simp))⟩
 
-/-- The vertical leaf maps `z ↦ (w, z)` from the Riemann sphere to `M × S²` are pseudoholomorphic
-for the product of any almost complex structure `L` on `M` and the complex structure of the sphere:
-the case `g = 1` of `TauCeti.isPseudoholomorphic_const_prodMk_smul`. -/
+/-- The vertical leaf maps $`z \mapsto (w, z)` from the Riemann sphere to $`M \times S^2` are
+pseudoholomorphic for the product of any almost complex structure {lean}`L` on {lean}`M` and the
+complex structure of the sphere: the case $`g = 1` of
+{name}`TauCeti.isPseudoholomorphic_const_prodMk_smul`. -/
 theorem isPseudoholomorphic_const_prodMk [FiniteDimensional ℝ F] [IsManifold I' ∞ M]
     (L : SmoothAlmostComplexStructure I' M) (w : M) :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -381,9 +395,10 @@ theorem isPseudoholomorphic_const_prodMk [FiniteDimensional ℝ F] [IsManifold I
   simpa only [one_smul] using isPseudoholomorphic_const_prodMk_smul L w 1
 
 open scoped MatrixGroups in
-/-- **Möbius reparametrization preserves pseudoholomorphicity.** If a sphere
-`u : OnePoint ℂ → M` is pseudoholomorphic for an almost complex structure `L` on `M`, then so is
-its reparametrization `u ∘ (g • ·)` by a Möbius transformation `g ∈ PSL(2, ℂ)`. -/
+/-- *Möbius reparametrization preserves pseudoholomorphicity.* If a sphere
+{lean}`u : OnePoint ℂ → M` is pseudoholomorphic for an almost complex structure {lean}`L` on
+{lean}`M`, then so is its reparametrization $`u \circ (g \cdot \cdot)` by a Möbius transformation
+$`g \in \operatorname{PSL}(2, \mathbb{C})`. -/
 theorem IsPseudoholomorphic.comp_smul [IsManifold I' ∞ M]
     {L : SmoothAlmostComplexStructure I' M} {u : OnePoint ℂ → M}
     (hu : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) L u)

@@ -9,71 +9,77 @@ public import TauCeti.Geometry.Symplectic.Manifold.EmbeddedCurve.Area
 public import TauCeti.Geometry.Symplectic.Manifold.ComassBound
 import TauCeti.Geometry.Manifold.Morse.CWModel
 import TauCeti.Geometry.Manifold.SmoothSingular.DeRham.PrescribedPeriods
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gromov's finiteness for configurations of embedded pseudoholomorphic curves
 
-Let `X` be a compact boundaryless manifold with a smooth almost complex structure `J`, tamed by a
-closed two-form `σ`. Taubes's count of embedded `J`-holomorphic curves runs over the
-configurations `TauCeti.embeddedCurveConfigurations J A`: finite families of pairwise disjoint
-embedded pseudoholomorphic images `S` with positive multiplicities `l S` and
-`∑ l S • [S] = A` in `H₂(X; ℤ)`. Before the count in a class `A` is a finite sum, one needs the
-bounded-window compactness of these configurations at the level of classes: Gromov's finiteness.
-This file proves it for the actual embedded curves of `X`, with every torsion class kept.
+Let $`X` be a compact boundaryless manifold with a smooth almost complex structure $`J`, tamed by a
+closed two-form $`\sigma`. Taubes's count of embedded $`J`-holomorphic curves runs over the
+configurations {name}`TauCeti.embeddedCurveConfigurations` of $`J` and $`A`: finite families of
+pairwise disjoint embedded pseudoholomorphic images $`S` with positive multiplicities $`l(S)` and
+$`\sum l(S) \cdot [S] = A` in $`H_2(X; \mathbb{Z})`. Before the count in a class $`A` is a finite
+sum, one needs the bounded-window compactness of these configurations at the level of classes:
+Gromov's finiteness. This file proves it for the actual embedded curves of $`X`, with every torsion
+class kept.
 
-The area of an embedded image is `|⟨[σ], [S]⟩|`, the class read with integer chain coefficients
-through `TauCeti.uliftIntHomologyIso`. The periods on the classes of embedded curves are
-`-∫_Σ u^* β`
-(`TauCeti.EmbeddedPseudoholomorphicCurve.`
-`closedFormHomologyPeriod_homologyClass_eq_neg_integralTopForm`),
-and `σ` restricts to a positive area form on each complex tangent line. So:
+The area of an embedded image is $`|\langle[\sigma], [S]\rangle|`, the class read with integer chain
+coefficients through {name}`TauCeti.uliftIntHomologyIso`. The periods on the classes of embedded
+curves are $`-\int_\Sigma u^* \beta` ({name}`TauCeti.EmbeddedPseudoholomorphicCurve`
+{name (full := TauCeti.EmbeddedPseudoholomorphicCurve.closedFormHomologyPeriod_homologyClass_eq_neg_integralTopForm)}`closedFormHomologyPeriod_homologyClass_eq_neg_integralTopForm`),
+and $`\sigma` restricts to a positive area form on each complex tangent line. So:
 
-* **Comass bound.** For every closed two-form `θ` there is a constant `K`, independent of the
-  curve, with `|⟨[θ], [S]⟩| ≤ K |⟨[σ], [S]⟩|` for every embedded image `S`
-  (`TauCeti.SmoothTwoForm.Tames.exists_abs_closedFormHomologyPeriod_embeddedCurveClass_le_mul`),
-  because `|θ(v, J v)| ≤ K σ(v, J v)` on the compact `X`
-  (`TauCeti.SmoothTwoForm.Tames.exists_abs_eval₂_le_mul_eval₂`). The classes `[S]` therefore form
-  a comass bounded set (`TauCeti.IsComassBounded`), for the area `-⟨[σ], ·⟩` and finitely many
-  closed forms whose periods have injective real extension, which exist by de Rham's theorem on
-  periods because `H₂(X; ℤ)` is finitely generated.
+* *Comass bound.* For every closed two-form $`\theta` there is a constant $`K`, independent of the
+  curve, with $`|\langle[\theta], [S]\rangle| \le K |\langle[\sigma], [S]\rangle|` for every
+  embedded image $`S`
+  ({forward}`TauCeti.SmoothTwoForm.Tames.exists_abs_closedFormHomologyPeriod_embeddedCurveClass_le_mul`),
+  because $`|\theta(v, J v)| \le K \sigma(v, J v)` on the compact $`X`
+  ({name}`TauCeti.SmoothTwoForm.Tames.exists_abs_eval₂_le_mul_eval₂`). The classes $`[S]` therefore
+  form a comass bounded set ({name}`TauCeti.IsComassBounded`), for the area
+  $`-\langle[\sigma], \cdot\rangle` and finitely many closed forms whose periods have injective real
+  extension, which exist by de Rham's theorem on periods because $`H_2(X; \mathbb{Z})` is finitely
+  generated.
 
-The finiteness statements of `TauCeti.IsComassBounded` then give, on the compact boundaryless `X`:
+The finiteness statements of {name}`TauCeti.IsComassBounded` then give, on the compact boundaryless
+$`X`:
 
-* only finitely many classes of embedded images have area at most `R`
-  (`TauCeti.SmoothTwoForm.Tames.finite_setOf_embeddedCurveClass_abs_closedFormHomologyPeriod_le`);
+* only finitely many classes of embedded images have area at most $`R`
+  ({forward}`TauCeti.SmoothTwoForm.Tames.finite_setOf_embeddedCurveClass_abs_closedFormHomologyPeriod_le`);
 * the areas of the embedded images are bounded below by a positive constant
-  (`TauCeti.SmoothTwoForm.Tames.`
-  `exists_pos_forall_le_abs_closedFormHomologyPeriod_embeddedCurveClass`);
-* the total multiplicity `∑ l S` of a positive cycle of embedded images in class `A`, disjoint or
-  not, is bounded in terms of `A`
-  (`TauCeti.SmoothTwoForm.Tames.exists_forall_sum_le_of_linearCombination_embeddedCurveClass_eq`),
-  so the number of components and the multiplicities of the configurations in class `A` are
-  bounded (`TauCeti.SmoothTwoForm.Tames.exists_forall_sum_le_of_mem_embeddedCurveConfigurations`);
-* the class profiles `∑ l S • δ_[S]` of these cycles, which record the component classes with
-  their multiplicities and forget the images, form a finite set
-  (`TauCeti.SmoothTwoForm.Tames.finite_image_mapDomain_embeddedCurveClass`).
+  ({name}`TauCeti.SmoothTwoForm.Tames`
+  {forward (full := TauCeti.SmoothTwoForm.Tames.exists_pos_forall_le_abs_closedFormHomologyPeriod_embeddedCurveClass)}`exists_pos_forall_le_abs_closedFormHomologyPeriod_embeddedCurveClass`);
+* the total multiplicity $`\sum l(S)` of a positive cycle of embedded images in class $`A`, disjoint
+  or not, is bounded in terms of $`A`
+  ({forward}`TauCeti.SmoothTwoForm.Tames.exists_forall_sum_le_of_linearCombination_embeddedCurveClass_eq`),
+  so the number of components and the multiplicities of the configurations in class $`A` are bounded
+  ({forward}`TauCeti.SmoothTwoForm.Tames.exists_forall_sum_le_of_mem_embeddedCurveConfigurations`);
+* the class profiles $`\sum l(S) \cdot \delta_{[S]}` of these cycles, which record the component
+  classes with their multiplicities and forget the images, form a finite set
+  ({forward}`TauCeti.SmoothTwoForm.Tames.finite_image_mapDomain_embeddedCurveClass`).
 
 Finiteness of the configurations themselves needs a further input, because a class can contain
-infinitely many embedded images, for instance a family of square-zero tori. For a set `s` of
+infinitely many embedded images, for instance a family of square-zero tori. For a set $`s` of
 candidate images with finitely many members in each class, such as the images through generic
-point constraints for a count-admissible `J`:
+point constraints for a count-admissible $`J`:
 
-* only finitely many candidates have area at most `R`
-  (`TauCeti.SmoothTwoForm.Tames.finite_sep_abs_closedFormHomologyPeriod_embeddedCurveClass_le`);
-* in each class there are only finitely many compatible configurations of candidates from `s`
-  (`TauCeti.SmoothTwoForm.Tames.finite_compatibleConfigurations_embeddedCurveClass`), so the
-  weighted count `TauCeti.configurationCount` in each class is a finite sum, and in particular
-  there are only finitely many configurations of embedded curves in each class when every class
-  contains finitely many embedded images
-  (`TauCeti.SmoothTwoForm.Tames.finite_embeddedCurveConfigurations`).
+* only finitely many candidates have area at most $`R`
+  ({forward}`TauCeti.SmoothTwoForm.Tames.finite_sep_abs_closedFormHomologyPeriod_embeddedCurveClass_le`);
+* in each class there are only finitely many compatible configurations of candidates from $`s`
+  ({forward}`TauCeti.SmoothTwoForm.Tames.finite_compatibleConfigurations_embeddedCurveClass`), so
+  the weighted count {name}`TauCeti.configurationCount` in each class is a finite sum, and in
+  particular there are only finitely many configurations of embedded curves in each class when every
+  class contains finitely many embedded images
+  ({forward}`TauCeti.SmoothTwoForm.Tames.finite_embeddedCurveConfigurations`).
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347, §1.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893, §2.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2.
 -/
 
@@ -96,8 +102,9 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 namespace SmoothTwoForm.Tames
 
 open EmbeddedPseudoholomorphicCurve in
-/-- The periods of `σ` on the classes of embedded curves are minus their positive areas,
-`-⟨[σ], [S]⟩ = |⟨[σ], [S]⟩|`, which bound the periods of every closed two-form. -/
+/-- The periods of {lean}`σ` on the classes of embedded curves are minus their positive areas,
+$`-\langle[\sigma], [S]\rangle = |\langle[\sigma], [S]\rangle|`, which bound the periods of every
+closed two-form. -/
 private theorem forall_abs_le_mul (hσ : SmoothTwoForm.Tames σ.val J) :
     (∀ S, IsEmbeddedPseudoholomorphicImage J S →
         0 < -closedFormHomologyPeriod σ
@@ -147,10 +154,11 @@ private theorem forall_abs_le_mul (hσ : SmoothTwoForm.Tames σ.val J) :
       ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex))
     (isPseudoholomorphic_iff.1 C.isPseudoholomorphic) fun c v ↦ hθ (C.toFun c) v
 
-/-- **Periods of embedded curves are bounded by their area.** On a compact manifold, let the closed
-two-form `σ` tame `J`. For every closed two-form `θ` there is a constant `K ≥ 0`, independent of
-the curve, such that `|⟨[θ], [S]⟩| ≤ K |⟨[σ], [S]⟩|` for every embedded pseudoholomorphic image
-`S`, the classes read with integer chain coefficients. -/
+/-- *Periods of embedded curves are bounded by their area.* On a compact manifold, let the closed
+two-form {lean}`σ` tame {lean}`J`. For every closed two-form {lean}`θ` there is a constant
+$`K \ge 0`, independent of the curve, such that
+$`|\langle[\theta], [S]\rangle| \le K |\langle[\sigma], [S]\rangle|` for every embedded
+pseudoholomorphic image $`S`, the classes read with integer chain coefficients. -/
 theorem exists_abs_closedFormHomologyPeriod_embeddedCurveClass_le_mul
     (hσ : SmoothTwoForm.Tames σ.val J) (θ : closedForms I X 2) :
     ∃ K, 0 ≤ K ∧ ∀ S, IsEmbeddedPseudoholomorphicImage J S →
@@ -161,10 +169,10 @@ theorem exists_abs_closedFormHomologyPeriod_embeddedCurveClass_le_mul
   (forall_abs_le_mul hσ).2.2 θ
 
 /-- The comass bound of the classes of embedded images, read with integer chain coefficients, for
-the area `-⟨[σ], ·⟩`, and its consequences: on these classes the area
-is `|⟨[σ], ·⟩|`, only finitely many classes have area at most `R`, the areas are bounded below by a
-positive constant, and the cycles of these classes in a class `A` have bounded total multiplicity
-and are finitely many. -/
+the area $`-\langle[\sigma], \cdot\rangle`, and its consequences: on these classes the area is
+$`|\langle[\sigma], \cdot\rangle|`, only finitely many classes have area at most $`R`, the areas are
+bounded below by a positive constant, and the cycles of these classes in a class $`A` have bounded
+total multiplicity and are finitely many. -/
 private theorem exists_area_consequences (hσ : SmoothTwoForm.Tames σ.val J) :
     ∃ area : ((singularChains ℤ).obj (TopCat.of X)).homology 2 →+ ℝ,
       (∀ S, IsEmbeddedPseudoholomorphicImage J S →
@@ -214,9 +222,9 @@ private theorem exists_area_consequences (hσ : SmoothTwoForm.Tames σ.val J) :
     hcomass.finite_setOf_sum_smul_eq hs⟩
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space X] [CompactSpace X] in
-/-- The class profile of a positive cycle `∑ l S • [S] = A` of embedded images, with the classes
-read with integer chain coefficients, is a positive cycle of classes of embedded images in the
-class of `A`. -/
+/-- The class profile of a positive cycle $`\sum l(S) \cdot [S] = A` of embedded images, with the
+classes read with integer chain coefficients, is a positive cycle of classes of embedded images in
+the class of {lean}`A`. -/
 private theorem mapDomain_mem_setOf_sum_smul_eq {A : secondHomology X} {l : Set X →₀ ℕ}
     (hl : ↑l.support ⊆ {S | IsEmbeddedPseudoholomorphicImage J S})
     (hlA : Finsupp.linearCombination ℕ (embeddedCurveClass J) l = A) :
@@ -241,8 +249,8 @@ private theorem mapDomain_mem_setOf_sum_smul_eq {A : secondHomology X} {l : Set 
     rw [← hlA, Finsupp.linearCombination_apply]
     exact (Finsupp.sum_congr fun _ _ ↦ (map_nsmul φ _ _).symm).trans (map_finsuppSum φ l _).symm
 
-/-- An additive area on `H₂(X; ℤ)` whose value on the class of every embedded image `S` is
-`|⟨[σ], [S]⟩|`, which is positive. -/
+/-- An additive area on $`H_2(X; \mathbb{Z})` whose value on the class of every embedded image $`S`
+is $`|\langle[\sigma], [S]\rangle|`, which is positive. -/
 private theorem exists_addMonoidHom_eq_abs (hσ : SmoothTwoForm.Tames σ.val J) :
     ∃ area : secondHomology X →+ ℝ, ∀ S, IsEmbeddedPseudoholomorphicImage J S →
       area (embeddedCurveClass J S) = |closedFormHomologyPeriod σ
@@ -261,9 +269,10 @@ private theorem exists_addMonoidHom_eq_abs (hσ : SmoothTwoForm.Tames σ.val J) 
   · rw [harea']
     exact hδ.trans_le (hδS S hS)
 
-/-- **Gromov's finiteness of the classes of embedded curves.** On a compact boundaryless manifold,
-let the closed two-form `σ` tame `J`. Only finitely many classes of embedded pseudoholomorphic
-images `S` have area `|⟨[σ], [S]⟩| ≤ R`, torsion classes included. -/
+/-- *Gromov's finiteness of the classes of embedded curves.* On a compact boundaryless manifold, let
+the closed two-form {lean}`σ` tame {lean}`J`. Only finitely many classes of embedded
+pseudoholomorphic images $`S` have area $`|\langle[\sigma], [S]\rangle| \le R`, torsion classes
+included. -/
 theorem finite_setOf_embeddedCurveClass_abs_closedFormHomologyPeriod_le
     (hσ : SmoothTwoForm.Tames σ.val J) (R : ℝ) :
     {B | ∃ S, IsEmbeddedPseudoholomorphicImage J S ∧ embeddedCurveClass J S = B ∧
@@ -275,9 +284,9 @@ theorem finite_setOf_embeddedCurveClass_abs_closedFormHomologyPeriod_le
   rintro _ ⟨S, hS, rfl, hR⟩
   exact ⟨⟨S, hS, rfl⟩, (habs S hS).trans_le hR⟩
 
-/-- **Uniform positive area of embedded curves.** On a compact boundaryless manifold, let the
-closed two-form `σ` tame `J`. The areas `|⟨[σ], [S]⟩|` of the embedded pseudoholomorphic images
-are bounded below by a positive constant. -/
+/-- *Uniform positive area of embedded curves.* On a compact boundaryless manifold, let the closed
+two-form {lean}`σ` tame {lean}`J`. The areas $`|\langle[\sigma], [S]\rangle|` of the embedded
+pseudoholomorphic images are bounded below by a positive constant. -/
 theorem exists_pos_forall_le_abs_closedFormHomologyPeriod_embeddedCurveClass
     (hσ : SmoothTwoForm.Tames σ.val J) :
     ∃ δ > 0, ∀ S, IsEmbeddedPseudoholomorphicImage J S →
@@ -286,10 +295,10 @@ theorem exists_pos_forall_le_abs_closedFormHomologyPeriod_embeddedCurveClass
   obtain ⟨area, habs, -, ⟨δ, hδ, hδS⟩, -⟩ := exists_area_consequences hσ
   exact ⟨δ, hδ, fun S hS ↦ (hδS S hS).trans_eq (habs S hS)⟩
 
-/-- **Bounded multiplicity of cycles of embedded curves.** On a compact boundaryless manifold, let
-the closed two-form `σ` tame `J`. The total multiplicity `∑ l S` of a positive cycle
-`∑ l S • [S] = A` of embedded pseudoholomorphic images, disjoint or not, is bounded in terms of the
-class `A`. -/
+/-- *Bounded multiplicity of cycles of embedded curves.* On a compact boundaryless manifold, let the
+closed two-form {lean}`σ` tame {lean}`J`. The total multiplicity $`\sum l(S)` of a positive cycle
+$`\sum l(S) \cdot [S] = A` of embedded pseudoholomorphic images, disjoint or not, is bounded in
+terms of the class {lean}`A`. -/
 theorem exists_forall_sum_le_of_linearCombination_embeddedCurveClass_eq
     (hσ : SmoothTwoForm.Tames σ.val J) (A : secondHomology X) :
     ∃ N : ℕ, ∀ l : Set X →₀ ℕ, ↑l.support ⊆ {S | IsEmbeddedPseudoholomorphicImage J S} →
@@ -302,10 +311,10 @@ theorem exists_forall_sum_le_of_linearCombination_embeddedCurveClass_eq
   exact ((Finsupp.sum_mapDomain_index (fun _ ↦ rfl) fun _ _ _ ↦ rfl).symm).trans_le
     (hN _ hsupp hclass)
 
-/-- **Bounded multiplicity of configurations of embedded curves.** On a compact boundaryless
-manifold, let the closed two-form `σ` tame `J`. The total multiplicity of the configurations of
-embedded pseudoholomorphic curves in a class `A` is bounded: so are their numbers of components
-and their multiplicities. -/
+/-- *Bounded multiplicity of configurations of embedded curves.* On a compact boundaryless manifold,
+let the closed two-form {lean}`σ` tame {lean}`J`. The total multiplicity of the configurations of
+embedded pseudoholomorphic curves in a class {lean}`A` is bounded: so are their numbers of
+components and their multiplicities. -/
 theorem exists_forall_sum_le_of_mem_embeddedCurveConfigurations
     (hσ : SmoothTwoForm.Tames σ.val J) (A : secondHomology X) :
     ∃ N : ℕ, ∀ l ∈ embeddedCurveConfigurations J A, (l.sum fun _ k ↦ k) ≤ N := by
@@ -314,10 +323,11 @@ theorem exists_forall_sum_le_of_mem_embeddedCurveConfigurations
   rw [embeddedCurveConfigurations_def, mem_compatibleConfigurations] at hl
   exact hN l hl.1 hl.2.2
 
-/-- **Finitely many class profiles of cycles of embedded curves.** On a compact boundaryless
-manifold, let the closed two-form `σ` tame `J`. The positive cycles `∑ l S • [S] = A` of embedded
-pseudoholomorphic images have only finitely many class profiles `∑ l S • δ_[S]`: the lists of
-component classes with their multiplicities, the images forgotten. -/
+/-- *Finitely many class profiles of cycles of embedded curves.* On a compact boundaryless manifold,
+let the closed two-form {lean}`σ` tame {lean}`J`. The positive cycles $`\sum l(S) \cdot [S] = A` of
+embedded pseudoholomorphic images have only finitely many class profiles
+$`\sum l(S) \cdot \delta_{[S]}`: the lists of component classes with their multiplicities, the
+images forgotten. -/
 theorem finite_image_mapDomain_embeddedCurveClass (hσ : SmoothTwoForm.Tames σ.val J)
     (A : secondHomology X) :
     (Finsupp.mapDomain (embeddedCurveClass J) ''
@@ -334,9 +344,10 @@ theorem finite_image_mapDomain_embeddedCurveClass (hσ : SmoothTwoForm.Tames σ.
   rw [Set.mem_preimage, ← Finsupp.mapDomain_comp]
   exact mapDomain_mem_setOf_sum_smul_eq hl hlA
 
-/-- **Finitely many candidates below an area bound.** On a compact boundaryless manifold, let the
-closed two-form `σ` tame `J`. If a set `s` of embedded pseudoholomorphic images has only finitely
-many members in each class, then only finitely many of them have area `|⟨[σ], [S]⟩| ≤ R`. -/
+/-- *Finitely many candidates below an area bound.* On a compact boundaryless manifold, let the
+closed two-form {lean}`σ` tame {lean}`J`. If a set {lean}`s` of embedded pseudoholomorphic images
+has only finitely many members in each class, then only finitely many of them have area
+$`|\langle[\sigma], [S]\rangle| \le R`. -/
 theorem finite_sep_abs_closedFormHomologyPeriod_embeddedCurveClass_le
     (hσ : SmoothTwoForm.Tames σ.val J) {s : Set (Set X)}
     (hs : ∀ S ∈ s, IsEmbeddedPseudoholomorphicImage J S)
@@ -347,11 +358,11 @@ theorem finite_sep_abs_closedFormHomologyPeriod_embeddedCurveClass_le
     fun B _ ↦ hfin B).subset fun S ⟨hS, hR⟩ ↦ ?_
   exact Set.mem_iUnion₂.2 ⟨embeddedCurveClass J S, ⟨S, hs S hS, rfl, hR⟩, hS, rfl⟩
 
-/-- **Finitely many configurations of candidate embedded curves.** On a compact boundaryless
-manifold, let the closed two-form `σ` tame `J`. If a set `s` of embedded pseudoholomorphic images
-has only finitely many members in each class, then for every compatibility relation there are only
-finitely many compatible configurations of candidates from `s` in each class `A`, so the weighted
-count `TauCeti.configurationCount` in class `A` is a finite sum. -/
+/-- *Finitely many configurations of candidate embedded curves.* On a compact boundaryless manifold,
+let the closed two-form {lean}`σ` tame {lean}`J`. If a set {lean}`s` of embedded pseudoholomorphic
+images has only finitely many members in each class, then for every compatibility relation there are
+only finitely many compatible configurations of candidates from {lean}`s` in each class {lean}`A`,
+so the weighted count {name}`TauCeti.configurationCount` in class {lean}`A` is a finite sum. -/
 theorem finite_compatibleConfigurations_embeddedCurveClass (hσ : SmoothTwoForm.Tames σ.val J)
     {r : Set X → Set X → Prop} {s : Set (Set X)}
     (hs : ∀ S ∈ s, IsEmbeddedPseudoholomorphicImage J S)
@@ -363,10 +374,10 @@ theorem finite_compatibleConfigurations_embeddedCurveClass (hσ : SmoothTwoForm.
     (area A)).subset fun S ⟨hS, hSA⟩ ↦ ⟨hS, ?_⟩
   rwa [← (harea S (hs S hS)).1]
 
-/-- **Finitely many configurations of embedded curves.** On a compact boundaryless manifold, let
-the closed two-form `σ` tame `J`. If every class contains only finitely many embedded
+/-- *Finitely many configurations of embedded curves.* On a compact boundaryless manifold, let
+the closed two-form {lean}`σ` tame {lean}`J`. If every class contains only finitely many embedded
 pseudoholomorphic images, then there are only finitely many configurations of embedded
-pseudoholomorphic curves in each class `A`. -/
+pseudoholomorphic curves in each class {lean}`A`. -/
 theorem finite_embeddedCurveConfigurations (hσ : SmoothTwoForm.Tames σ.val J)
     (hfin : ∀ B, {S | IsEmbeddedPseudoholomorphicImage J S ∧ embeddedCurveClass J S = B}.Finite)
     (A : secondHomology X) : (embeddedCurveConfigurations J A).Finite := by

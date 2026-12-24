@@ -7,49 +7,56 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Moser
 public import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moser isotopy
 
-Let `σ` be a smooth two-form on `ℝ × M` with slices `σ_t = ι_t^* σ`, and let `α` be a smooth
-one-form on `ℝ × M` with slices `α_t`. The **Moser vector field**
-`TauCeti.SmoothTwoForm.moserVectorField σ α` is `X_t = (σ_t♭)⁻¹ (-α_t)`: wherever `σ_t` is
-nondegenerate it is the unique solution of Moser's equation `ι_{X_t} σ_t = -α_t`
-(`TauCeti.SmoothTwoForm.eq_moserVectorField_iff`). Where `σ_t` is nondegenerate, it vanishes
-exactly where `α_t` does (`TauCeti.SmoothTwoForm.moserVectorField_eq_zero_iff`), and it depends
-smoothly on `(t, x)` when every slice `σ_t` is nondegenerate
-(`TauCeti.SmoothTwoForm.contMDiff_moserVectorField`).
+Let $`\sigma` be a smooth two-form on $`\mathbb{R} \times M` with slices
+$`\sigma_t = \iota_t^* \sigma`, and let $`\alpha` be a smooth one-form on $`\mathbb{R} \times M`
+with slices $`\alpha_t`. The *Moser vector field* {name}`TauCeti.SmoothTwoForm.moserVectorField` σ α
+is $`X_t = (\sigma_t^\flat)^{-1}(-\alpha_t)`: wherever $`\sigma_t` is nondegenerate it is the unique
+solution of Moser's equation $`\iota_{X_t} \sigma_t = -\alpha_t`
+({name}`TauCeti.SmoothTwoForm.eq_moserVectorField_iff`). Where $`\sigma_t` is nondegenerate, it
+vanishes exactly where $`\alpha_t` does
+({name}`TauCeti.SmoothTwoForm.moserVectorField_eq_zero_iff`), and it depends smoothly on $`(t, x)`
+when every slice $`\sigma_t` is nondegenerate
+({name}`TauCeti.SmoothTwoForm.contMDiff_moserVectorField`).
 
 On a compact manifold without boundary its time-dependent flow is defined for all times, and the
-flow from time `s` to time `t` is a diffeomorphism, the **Moser isotopy**
-`TauCeti.SmoothTwoForm.moserDiffeomorph`. When the slices `σ_t` are closed and the `α_t` are
-primitives of their velocity, `ι_t^* L_{∂_t} σ = dα_t`, it pulls `σ_t` back to `σ_s`
-(`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph`). Unlike the existence statements of
-`TauCeti.Geometry.Symplectic.Manifold.Moser`, the isotopy here is a definite function of the data
-`(σ, α)`: in particular it is the identity when `α = 0`
-(`TauCeti.SmoothTwoForm.moserDiffeomorph_zero_primitive`), and more generally it fixes every
-point at which `α_t` vanishes for all `t`. Its maps from time `0` give **Moser's stability
-theorem** on a compact manifold (`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq`).
+flow from time $`s` to time $`t` is a diffeomorphism, the *Moser isotopy*
+{forward}`TauCeti.SmoothTwoForm.moserDiffeomorph`. When the slices $`\sigma_t` are closed and the
+$`\alpha_t` are primitives of their velocity, $`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`, it
+pulls $`\sigma_t` back to $`\sigma_s` ({forward}`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph`).
+Unlike the existence statements of {module}`TauCeti.Geometry.Symplectic.Manifold.Moser`, the isotopy
+here is a definite function of the data $`(\sigma, \alpha)`: in particular it is the identity when
+$`\alpha = 0` ({forward}`TauCeti.SmoothTwoForm.moserDiffeomorph_zero_primitive`), and more generally
+it fixes every point at which $`\alpha_t` vanishes for all $`t`. Its maps from time $`0` give
+*Moser's stability theorem* on a compact manifold
+({forward}`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.moserDiffeomorph`: on a compact manifold, the flow of the Moser vector
-  field from `s` to `t`.
+* {forward}`TauCeti.SmoothTwoForm.moserDiffeomorph`: on a compact manifold, the flow of the Moser
+  vector field from $`s` to $`t`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph`: the Moser isotopy pulls `σ_t` back to `σ_s`.
-* `TauCeti.SmoothTwoForm.moserDiffeomorph_apply_eq_self_of_forall_eq_zero`,
-  `TauCeti.SmoothTwoForm.moserDiffeomorph_zero_primitive`: it fixes the common zeros of the `α_t`,
-  and it is the identity for `α = 0`.
-* `TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq`: Moser's stability theorem on a compact
-  manifold.
+* {forward}`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph`: the Moser isotopy pulls $`\sigma_t`
+  back to $`\sigma_s`.
+* {forward}`TauCeti.SmoothTwoForm.moserDiffeomorph_apply_eq_self_of_forall_eq_zero`,
+  {forward}`TauCeti.SmoothTwoForm.moserDiffeomorph_zero_primitive`: it fixes the common zeros of the
+  $`\alpha_t`, and it is the identity for $`\alpha = 0`.
+* {forward}`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq`: Moser's stability theorem on a
+  compact manifold.
 
 ## References
 
-* J. Moser, *On the volume elements on a manifold*, Transactions of the American Mathematical
+* J. Moser, _On the volume elements on a manifold_, Transactions of the American Mathematical
   Society 120 (1965), 286–294.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser isotopy).
 -/
 
@@ -87,11 +94,12 @@ theorem isCompleteVectorField_timeDependentSuspensionField_moserVectorField :
   isCompleteVectorField_timeDependentSuspensionField_of_compactSpace
     ((contMDiff_moserVectorField hσ).of_le (by simp))
 
-/-- **The Moser isotopy.** On a compact manifold without boundary, the time-dependent flow of the
-Moser vector field `(σ_t♭)⁻¹ (-α_t)` of a family of nondegenerate two-forms `σ_t` and a family of
-one-forms `α_t`, from time `s` to time `t`, as a diffeomorphism. When the `σ_t` are closed and the
-`α_t` are primitives of their velocity, it pulls `σ_t` back to `σ_s`
-(`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph`). -/
+/-- *The Moser isotopy.* On a compact manifold without boundary, the time-dependent flow of the
+Moser vector field $`(\sigma_t^\flat)^{-1}(-\alpha_t)` of a family of nondegenerate two-forms
+$`\sigma_t` and a family of one-forms $`\alpha_t`, from time {lean}`s` to time {lean}`t`, as a
+diffeomorphism. When the $`\sigma_t` are closed and the $`\alpha_t` are primitives of their
+velocity, it pulls $`\sigma_t` back to $`\sigma_s`
+({forward}`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph`). -/
 def moserDiffeomorph (s t : ℝ) : M ≃ₘ⟮I, I⟯ M :=
   timeDependentFlowDiffeomorph
     (isCompleteVectorField_timeDependentSuspensionField_moserVectorField hσ α) le_top
@@ -117,8 +125,8 @@ theorem moserDiffeomorph_self (s : ℝ) : moserDiffeomorph hσ α s s = Diffeomo
   Diffeomorph.ext fun x ↦ by
     rw [moserDiffeomorph_apply, timeDependentFlowOf_self, Diffeomorph.coe_refl, id]
 
-/-- The Moser isotopy composes: flowing from `r` to `s` and then from `s` to `t` is flowing from
-`r` to `t`. -/
+/-- The Moser isotopy composes: flowing from {lean}`r` to {lean}`s` and then from {lean}`s` to
+{lean}`t` is flowing from {lean}`r` to {lean}`t`. -/
 @[simp]
 theorem moserDiffeomorph_moserDiffeomorph (r s t : ℝ) (x : M) :
     moserDiffeomorph hσ α s t (moserDiffeomorph hσ α r s x) = moserDiffeomorph hσ α r t x := by
@@ -127,7 +135,8 @@ theorem moserDiffeomorph_moserDiffeomorph (r s t : ℝ) (x : M) :
     (isCompleteVectorField_timeDependentSuspensionField_moserVectorField hσ α)
     ((contMDiff_moserVectorField hσ).of_le (by simp)) r s t x
 
-/-- The inverse of the Moser isotopy from `s` to `t` is the Moser isotopy from `t` to `s`. -/
+/-- The inverse of the Moser isotopy from {lean}`s` to {lean}`t` is the Moser isotopy from {lean}`t`
+to {lean}`s`. -/
 @[simp]
 theorem moserDiffeomorph_symm (s t : ℝ) :
     (moserDiffeomorph hσ α s t).symm = moserDiffeomorph hσ α t s :=
@@ -135,7 +144,7 @@ theorem moserDiffeomorph_symm (s t : ℝ) :
     (timeDependentFlowDiffeomorph_symm_apply _ _ _ s t x).trans
       (moserDiffeomorph_apply hσ α t s x).symm
 
-/-- The Moser isotopy fixes every point at which `α_u` vanishes for all `u`. -/
+/-- The Moser isotopy fixes every point at which $`\alpha_u` vanishes for all $`u`. -/
 theorem moserDiffeomorph_apply_eq_self_of_forall_eq_zero {x : M}
     (hx : ∀ u, (SmoothForm.mpullback (Prod.mk u) (contMDiff_const.prodMk contMDiff_id) α).val x = 0)
     (s t : ℝ) : moserDiffeomorph hσ α s t x = x := by
@@ -153,9 +162,9 @@ theorem moserDiffeomorph_zero_primitive (s t : ℝ) :
 
 variable {α}
 
-/-- **Moser's theorem for the Moser isotopy.** Let the slices `σ_t` be closed and nondegenerate,
-and the `α_t` primitives of their velocity, `ι_t^* L_{∂_t} σ = dα_t`. Then the Moser isotopy
-`φ_{s,t}` pulls `σ_t` back to `σ_s`. -/
+/-- *Moser's theorem for the Moser isotopy.* Let the slices $`\sigma_t` be closed and nondegenerate,
+and the $`\alpha_t` primitives of their velocity, $`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`.
+Then the Moser isotopy $`\varphi_{s,t}` pulls $`\sigma_t` back to $`\sigma_s`. -/
 theorem mpullback_moserDiffeomorph
     (hcl : ∀ t, SmoothForm.IsClosed
       (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ))
@@ -174,12 +183,13 @@ theorem mpullback_moserDiffeomorph
 
 end Isotopy
 
-/-- **Moser's stability theorem.** Let `σ` be a smooth two-form on `ℝ × M`, for a compact
-boundaryless manifold `M`, whose slices `σ_t = ι_t^* σ` are symplectic, and let `α` be a smooth
-one-form on `ℝ × M` whose slices are primitives of the velocity, `ι_t^* L_{∂_t} σ = dα_t`. Then
-there is an isotopy `ψ_t` of `M`, jointly smooth in `(t, x)`, with `ψ_0 = id` and
-`ψ_t^* σ_t = σ_0` for every `t`, which fixes every point at which `α_t` vanishes for all `t`:
-the Moser isotopy `TauCeti.SmoothTwoForm.moserDiffeomorph` from time `0`. -/
+/-- *Moser's stability theorem.* Let {lean}`σ` be a smooth two-form on $`\mathbb{R} \times M`, for a
+compact boundaryless manifold {lean}`M`, whose slices $`\sigma_t = \iota_t^* \sigma` are symplectic,
+and let {lean}`α` be a smooth one-form on $`\mathbb{R} \times M` whose slices are primitives of the
+velocity, $`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`. Then there is an isotopy $`\psi_t` of
+{lean}`M`, jointly smooth in $`(t, x)`, with $`\psi_0 = id` and $`\psi_t^* \sigma_t = \sigma_0` for
+every $`t`, which fixes every point at which $`\alpha_t` vanishes for all $`t`: the Moser isotopy
+{name}`TauCeti.SmoothTwoForm.moserDiffeomorph` from time $`0`. -/
 theorem exists_isotopy_mpullback_eq [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
     [CompactSpace M]
     (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 2) (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 1)

@@ -9,43 +9,47 @@ public import TauCeti.Analysis.Real.Sqrt
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chern.PartialDiffeomorph
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.CapCompactification.Seed
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.Chern
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The seed spheres of the capped manifold have first Chern number `2`
+# The seed spheres of the capped manifold have first Chern number $`2`
 
-Let `X′` be the capped manifold `TauCeti.IsStandardEnd.CapCompactification` of a four-manifold `X`
-with a standard end and a nondegenerate two-form, glued from a core of `X` and the cap of
-`S²(a) × S²(a)` outside a closed polydisc of radius `r`. The leaves `S² × {w}` and `{w} × S²` of
-the cap, for `w` outside the closed disc of radius `r`, and in particular the two spheres at
-infinity, seed the moduli spaces of holomorphic spheres in the two ruling classes of `X′`. This
-file shows that they have first Chern number `2` for the two-form of `X′`
-(`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_prodMk_const` and
-`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_const_prodMk`). This is
-the value `c₁ = 2` of the two ruling classes, which gives their one-marked moduli spaces the
-expected dimension `2n + 2 c₁ - 4 = 4`, the dimension of `X′`.
+Let $`X'` be the capped manifold {name}`TauCeti.IsStandardEnd.CapCompactification` of a
+four-manifold $`X` with a standard end and a nondegenerate two-form, glued from a core of $`X` and
+the cap of $`S^2(a) \times S^2(a)` outside a closed polydisc of radius $`r`. The leaves
+$`S^2 \times \{w\}` and $`\{w\} \times S^2` of the cap, for $`w` outside the closed disc of radius
+$`r`, and in particular the two spheres at infinity, seed the moduli spaces of holomorphic spheres
+in the two ruling classes of $`X'`. This file shows that they have first Chern number $`2` for the
+two-form of $`X'`
+({forward}`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_prodMk_const` and
+{forward}`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_const_prodMk`).
+This is the value $`c_1 = 2` of the two ruling classes, which gives their one-marked moduli spaces
+the expected dimension $`2n + 2 c_1 - 4 = 4`, the dimension of $`X'`.
 
-The inclusion of the cap into `X′` is symplectic for the product form
-(`TauCeti.IsStandardEnd.eval₂_capCompactificationForm_capMap`), so it preserves the first Chern
-numbers of spheres in the cap
-(`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_eval₂_mfderiv_eq`,
-`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap`), and the leaves
-of `S²(a) × S²(a)` have first Chern number `2`
-(`TauCeti.firstChernHom_smul_fubiniStudyForm_prod_map_prodMk_const`).
+The inclusion of the cap into $`X'` is symplectic for the product form
+({name}`TauCeti.IsStandardEnd.eval₂_capCompactificationForm_capMap`), so it preserves the first
+Chern numbers of spheres in the cap
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_eval₂_mfderiv_eq`,
+{forward}`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap`), and the leaves
+of $`S^2(a) \times S^2(a)` have first Chern number $`2`
+({name}`TauCeti.firstChernHom_smul_fubiniStudyForm_prod_map_prodMk_const`).
 
 ## Main results
 
-* `TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap`: the inclusion of the
-  cap into `X′` preserves first Chern numbers of spheres in the cap.
-* `TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_prodMk_const`: the
-  horizontal leaves `S² × {w}` of the cap have first Chern number `2` in `X′`.
-* `TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_const_prodMk`: the
-  vertical leaves `{w} × S²` of the cap have first Chern number `2` in `X′`.
+* {forward}`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap`: the inclusion
+  of the cap into $`X'` preserves first Chern numbers of spheres in the cap.
+* {forward}`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_prodMk_const`:
+  the horizontal leaves $`S^2 \times \{w\}` of the cap have first Chern number $`2` in $`X'`.
+* {forward}`TauCeti.IsStandardEnd.firstChernHom_capCompactificationForm_map_capMap_const_prodMk`:
+  the vertical leaves $`\{w\} \times S^2` of the cap have first Chern number $`2` in $`X'`.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347 (the recognition of the standard symplectic `ℝ⁴`).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347 (the recognition of the standard symplectic $`\mathbb{R}^4`).
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52, 2012, proof of Theorem 9.4.7.
 -/
 
@@ -70,10 +74,11 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace (ModelProd ℂ ℂ) X] [T
   (hσn : σ.IsNondegenerate) {w : OnePoint ℂ}
   (hw : w ∈ (OnePoint.areaDiscChart a).source → r < ‖OnePoint.areaDiscChart a w‖)
 
-/-- **The inclusion of the cap preserves first Chern numbers.** Let `f : Y → S²(a) × S²(a)` be
-continuous with values in the cap, and `g = capMap ∘ f` its image in `X′`. Then the first Chern
-number of the two-form of `X′` on the image under `g` of a class `b ∈ π₂(Y, y)` is that of the
-product form of `S²(a) × S²(a)` on its image under `f`. -/
+/-- *The inclusion of the cap preserves first Chern numbers.* Let $`f : Y \to S^2(a) \times S^2(a)`
+be continuous with values in the cap, and {lean}`⇑g = hφ.capMap hr hR₀ hrR hRa ∘ f` its image in
+$`X'`. Then the first Chern number of the two-form of $`X'` on the image under {lean}`g` of a class
+$`b \in \pi_2(Y, y)` is that of the product form of $`S^2(a) \times S^2(a)` on its image under
+{lean}`f`. -/
 theorem firstChernHom_capCompactificationForm_map_capMap {Y : Type*} [TopologicalSpace Y]
     (f : C(Y, OnePoint ℂ × OnePoint ℂ)) (g : C(Y, hφ.CapCompactification hr hR₀ hrR hRa))
     (hf : ∀ y, f y ∈ polydiscCap (hrR.trans hRa)) (hg : ∀ y, g y = hφ.capMap hr hR₀ hrR hRa (f y))
@@ -88,10 +93,10 @@ theorem firstChernHom_capCompactificationForm_map_capMap {Y : Type*} [Topologica
       (by rwa [capMap_source] at hy))
     f g (fun y ↦ by rw [capMap_source]; exact hf y) hg y b
 
-/-- **The horizontal seed spheres have first Chern number `2`.** For `w` outside the closed disc
-of radius `r`, the image `z ↦ capMap (z, w)` in `X′` of the leaf `S² × {w}` of the cap, for
-instance the sphere `S² × {∞}` at infinity, has first Chern number `2` for the two-form of
-`X′`. -/
+/-- *The horizontal seed spheres have first Chern number $`2`.* For {lean}`w` outside the closed
+disc of radius {lean}`r`, the image {lean}`fun z ↦ hφ.capMap hr hR₀ hrR hRa (z, w)` in $`X'` of the
+leaf $`S^2 \times \{w\}` of the cap, for instance the sphere $`S^2 \times \{\infty\}` at infinity,
+has first Chern number $`2` for the two-form of $`X'`. -/
 theorem firstChernHom_capCompactificationForm_map_capMap_prodMk_const :
     (hφ.isNondegenerate_capCompactificationForm hr hR₀ hrR hRa hσ hσn).firstChernHom
         (hφ.capMap hr hR₀ hrR hRa (OnePoint.infty, w))
@@ -107,9 +112,11 @@ theorem firstChernHom_capCompactificationForm_map_capMap_prodMk_const :
       (firstChernHom_smul_fubiniStudyForm_prod_map_prodMk_const ha
         (OnePoint.isSymplectic_fubiniStudyForm.isNondegenerate.smul a ha.ne') w)
 
-/-- **The vertical seed spheres have first Chern number `2`.** For `w` outside the closed disc of
-radius `r`, the image `z ↦ capMap (w, z)` in `X′` of the leaf `{w} × S²` of the cap, for instance
-the sphere `{∞} × S²` at infinity, has first Chern number `2` for the two-form of `X′`. -/
+/-- *The vertical seed spheres have first Chern number $`2`.* For {lean}`w` outside the closed disc
+of radius {lean}`r`, the image {lean}`fun z ↦ hφ.capMap hr hR₀ hrR hRa (w, z)` in $`X'` of the leaf
+$`\{w\} \times S^2` of the cap, for instance the sphere $`\{\infty\} \times S^2` at infinity, has
+first Chern number $`2` for the two-form of $`X'`.
+-/
 theorem firstChernHom_capCompactificationForm_map_capMap_const_prodMk :
     (hφ.isNondegenerate_capCompactificationForm hr hR₀ hrR hRa hσ hσn).firstChernHom
         (hφ.capMap hr hR₀ hrR hRa (w, OnePoint.infty))

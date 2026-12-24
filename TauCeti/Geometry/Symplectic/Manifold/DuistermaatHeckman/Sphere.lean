@@ -22,89 +22,96 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Symplectic.Manifold.Sphere.Area
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Duistermaat–Heckman measures of the two-sphere and of `S² × S²`
+# The Duistermaat–Heckman measures of the two-sphere and of $`S^2 \times S^2`
 
-Let `S² ⊂ ℝ³` be the unit sphere with its area form `σ_x(v, w) = x ⬝ (v × w)`
-(`TauCeti.sphereAreaForm`). The rotations about the vertical axis are the Hamiltonian flow of the
-height `h(x) = x₃` (`TauCeti.mvfderiv_hamiltonianVectorField_sphereAreaForm`), so `h` is the moment
-map of this circle action. This file computes its Duistermaat–Heckman measure, the pushforward of
-the area measure `|σ|` along `h`:
+Let $`S^2 \subset \mathbb{R}^3` be the unit sphere with its area form
+$`\sigma_x(v, w) = x \cdot (v \times w)` ({name}`TauCeti.sphereAreaForm`). The rotations about the
+vertical axis are the Hamiltonian flow of the height $`h(x) = x_3`
+({name (scope := "TauCeti.Geometry.Symplectic.Coadjoint.Sphere")}`TauCeti.mvfderiv_hamiltonianVectorField_sphereAreaForm`),
+so $`h` is the moment map of this circle action. This file computes its Duistermaat–Heckman measure,
+the pushforward of the area measure $`|\sigma|` along $`h`:
 
-`h_* |σ| = 2π · Lebesgue` on `[-1, 1]`
+$`h_* |\sigma| = 2\pi \cdot \operatorname{Lebesgue}` on $`[-1, 1]`
 
-(`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_height`). This is Archimedes' theorem that a
-band of the sphere between two heights has the area of the band of the circumscribed cylinder
-between the same heights: between the heights `-1 ≤ a ≤ b ≤ 1` it is `2π (b - a)`
-(`TauCeti.liouvilleMeasure_sphereAreaForm_setOf_mem_Icc`). A constant moment map, such as that of
-the trivial circle action, has Duistermaat–Heckman measure `4π δ_c`
-(`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_const`), since the sphere has area `4π`
-(`Orientation.liouvilleMeasure_sphereVolumeForm_univ`).
+({forward}`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_height`). This is Archimedes' theorem
+that a band of the sphere between two heights has the area of the band of the circumscribed cylinder
+between the same heights: between the heights $`-1 \le a \le b \le 1` it is $`2\pi (b - a)`
+({forward}`TauCeti.liouvilleMeasure_sphereAreaForm_setOf_mem_Icc`). A constant moment map, such as
+that of the trivial circle action, has Duistermaat–Heckman measure $`4\pi \delta_c`
+({forward}`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_const`), since the sphere has area
+$`4\pi` ({name}`Orientation.liouvilleMeasure_sphereVolumeForm_univ`).
 
-Rescaling changes the interval but not the density. For the form `r σ`, of area `4π |r|`, the
-rotations are the Hamiltonian flow of `r h`, whose Duistermaat–Heckman measure is `2π` times
-Lebesgue measure on `[-|r|, |r|]`
-(`TauCeti.duistermaatHeckmanMeasure_smul_sphereAreaForm_mul_height`). On `S² × S²` with the
-product of the forms `r σ` and `s σ`, the torus rotating the two factors has moment map
-`(x, y) ↦ (r h(x), s h(y))`, and its Duistermaat–Heckman measure is `(2π)²` times Lebesgue measure
-on the rectangle `[-|r|, |r|] × [-|s|, |s|]`, its moment polytope
-(`TauCeti.duistermaatHeckmanMeasure_prod_sphereAreaForm_mul_height`), because the Liouville measure
-of a product is the product of the Liouville measures
-(`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_prod`). So the points whose two heights lie in
-`[a, b]` and `[c, d]` have symplectic volume `(2π)² (b - a) (d - c)`
-(`TauCeti.liouvilleMeasure_prod_sphereAreaForm_setOf_mem_Icc`).
+Rescaling changes the interval but not the density. For the form $`r \sigma`, of area $`4\pi |r|`,
+the rotations are the Hamiltonian flow of $`r h`, whose Duistermaat–Heckman measure is $`2\pi` times
+Lebesgue measure on $`[-|r|, |r|]`
+({forward}`TauCeti.duistermaatHeckmanMeasure_smul_sphereAreaForm_mul_height`). On $`S^2 \times S^2`
+with the product of the forms $`r \sigma` and $`s \sigma`, the torus rotating the two factors has
+moment map $`(x, y) \mapsto (r h(x), s h(y))`, and its Duistermaat–Heckman measure is $`(2\pi)^2`
+times Lebesgue measure on the rectangle $`[-|r|, |r|] \times [-|s|, |s|]`, its moment polytope
+({forward}`TauCeti.duistermaatHeckmanMeasure_prod_sphereAreaForm_mul_height`), because the Liouville
+measure of a product is the product of the Liouville measures
+({name}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure_prod`). So the points whose two heights lie
+in $`[a, b]` and $`[c, d]` have symplectic volume $`(2\pi)^2 (b - a) (d - c)`
+({forward}`TauCeti.liouvilleMeasure_prod_sphereAreaForm_setOf_mem_Icc`).
 
-The computation uses longitude and height as coordinates. On the strip `(a, a + 2π) × (-1, 1)`
-(`TauCeti.longitudeHeightStrip a`) the parametrization
+The computation uses longitude and height as coordinates. On the strip
+$`(a, a + 2\pi) \times (-1, 1)` ({forward_lean}`TauCeti.longitudeHeightStrip a`) the parametrization
 
-`(θ, h) ↦ (√(1 - h²) cos θ, √(1 - h²) sin θ, h)`
+$`(\theta, h) \mapsto (\sqrt{1 - h^2} \cos \theta, \sqrt{1 - h^2} \sin \theta, h)`
 
-(`TauCeti.sphereLongitudeHeight a`) is a smooth injective map into `S²`, and it pulls `σ` back to
-`dθ ∧ dh` (`TauCeti.mpullback_sphereLongitudeHeight_sphereAreaForm`): its two partial derivatives
-`∂_θ` and `∂_h` have triple product `1` with the point. So it carries Lebesgue measure on the strip
-to the area measure on its image (`TauCeti.map_volume_sphereLongitudeHeight`). The image misses
-only the meridian at longitude `a`, with both poles. That meridian is null: off the poles it lies
-in the image of the strip starting at `a - π`, where it is the preimage of the segment `θ = a`,
-and points are null for the Liouville measure
-(`TauCeti.SmoothTwoForm.nullSingletonClass_liouvilleMeasure`).
-Hence the area measure is the image of Lebesgue measure on `(0, 2π) × (-1, 1)`
-(`TauCeti.liouvilleMeasure_sphereAreaForm`), and projecting to the height gives the
+({forward_lean}`TauCeti.sphereLongitudeHeight a`) is a smooth injective map into $`S^2`, and it
+pulls $`\sigma` back to $`d\theta \wedge dh`
+({forward}`TauCeti.mpullback_sphereLongitudeHeight_sphereAreaForm`): its two partial derivatives
+$`\partial_\theta` and $`\partial_h` have triple product $`1` with the point. So it carries Lebesgue
+measure on the strip to the area measure on its image
+({forward}`TauCeti.map_volume_sphereLongitudeHeight`). The image misses only the meridian at
+longitude $`a`, with both poles. That meridian is null: off the poles it lies in the image of the
+strip starting at $`a - \pi`, where it is the preimage of the segment $`\theta = a`, and points are
+null for the Liouville measure ({name}`TauCeti.SmoothTwoForm.nullSingletonClass_liouvilleMeasure`).
+Hence the area measure is the image of Lebesgue measure on $`(0, 2\pi) \times (-1, 1)`
+({forward}`TauCeti.liouvilleMeasure_sphereAreaForm`), and projecting to the height gives the
 Duistermaat–Heckman measure.
 
 ## Main definitions
 
-* `TauCeti.longitudeHeightStrip a`: the open strip `(a, a + 2π) × (-1, 1)` in `ℝ²`.
-* `TauCeti.sphereLongitudeHeight a`: the longitude–height parametrization of `S²` on that strip.
+* {forward_lean}`TauCeti.longitudeHeightStrip a`: the open strip $`(a, a + 2\pi) \times (-1, 1)` in
+  $`\mathbb{R}^2`.
+* {forward_lean}`TauCeti.sphereLongitudeHeight a`: the longitude–height parametrization of $`S^2` on
+  that strip.
 
 ## Main results
 
-* `TauCeti.mpullback_sphereLongitudeHeight_sphereAreaForm`: in longitude–height coordinates the
-  area form is `dθ ∧ dh`.
-* `TauCeti.map_volume_sphereLongitudeHeight`: the parametrization carries Lebesgue measure to the
-  area measure on its image.
-* `TauCeti.liouvilleMeasure_sphereAreaForm`: the area measure of `S²` is the image of Lebesgue
-  measure on `(0, 2π) × (-1, 1)`.
-* `TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_height`: the Duistermaat–Heckman measure of the
-  height is `2π` times Lebesgue measure on `[-1, 1]`.
-* `TauCeti.liouvilleMeasure_sphereAreaForm_setOf_mem_Icc`: **Archimedes' theorem**, the zone of
-  `S²` between the heights `-1 ≤ a ≤ b ≤ 1` has area `2π (b - a)`.
-* `TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_const`: a constant moment map has
-  Duistermaat–Heckman measure `4π δ_c`.
-* `TauCeti.duistermaatHeckmanMeasure_smul_sphereAreaForm_mul_height`: for the form `r σ` and the
-  moment map `r h`, it is `2π` times Lebesgue measure on `[-|r|, |r|]`.
-* `TauCeti.duistermaatHeckmanMeasure_prod_sphereAreaForm_mul_height`: on `S² × S²` it is `(2π)²`
-  times Lebesgue measure on the rectangle `[-|r|, |r|] × [-|s|, |s|]`.
-* `TauCeti.liouvilleMeasure_prod_sphereAreaForm_setOf_mem_Icc`: the product of two zones has
-  volume `(2π)² (b - a) (d - c)`.
+* {forward}`TauCeti.mpullback_sphereLongitudeHeight_sphereAreaForm`: in longitude–height coordinates
+  the area form is $`d\theta \wedge dh`.
+* {forward}`TauCeti.map_volume_sphereLongitudeHeight`: the parametrization carries Lebesgue measure
+  to the area measure on its image.
+* {forward}`TauCeti.liouvilleMeasure_sphereAreaForm`: the area measure of $`S^2` is the image of
+  Lebesgue measure on $`(0, 2\pi) \times (-1, 1)`.
+* {forward}`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_height`: the Duistermaat–Heckman
+  measure of the height is $`2\pi` times Lebesgue measure on $`[-1, 1]`.
+* {forward}`TauCeti.liouvilleMeasure_sphereAreaForm_setOf_mem_Icc`: *Archimedes' theorem*, the zone
+  of $`S^2` between the heights $`-1 \le a \le b \le 1` has area $`2\pi (b - a)`.
+* {forward}`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_const`: a constant moment map has
+  Duistermaat–Heckman measure $`4\pi \delta_c`.
+* {forward}`TauCeti.duistermaatHeckmanMeasure_smul_sphereAreaForm_mul_height`: for the form
+  $`r \sigma` and the moment map $`r h`, it is $`2\pi` times Lebesgue measure on $`[-|r|, |r|]`.
+* {forward}`TauCeti.duistermaatHeckmanMeasure_prod_sphereAreaForm_mul_height`: on $`S^2 \times S^2`
+  it is $`(2\pi)^2` times Lebesgue measure on the rectangle $`[-|r|, |r|] \times [-|s|, |s|]`.
+* {forward}`TauCeti.liouvilleMeasure_prod_sphereAreaForm_setOf_mem_Icc`: the product of two zones
+  has volume $`(2\pi)^2 (b - a) (d - c)`.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Section 30.1 (the Duistermaat–Heckman measure, and the height function on `S²`).
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Section 30.1 (the Duistermaat–Heckman measure, and the height function on $`S^2`).
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* Archimedes, *On the Sphere and Cylinder*, Book I, Propositions 33 and 42–43.
+* Archimedes, _On the Sphere and Cylinder_, Book I, Propositions 33 and 42–43.
 -/
 
 public section
@@ -124,8 +131,9 @@ namespace TauCeti
 
 /-! ### The longitude–height parametrization -/
 
-/-- The longitude–height parametrization `(θ, h) ↦ (√(1 - h²) cos θ, √(1 - h²) sin θ, h)` as a map
-to `ℝ³`. -/
+/-- The longitude–height parametrization
+$`(\theta, h) \mapsto (\sqrt{1 - h^2} \cos \theta, \sqrt{1 - h^2} \sin \theta, h)` as a map to
+$`\mathbb{R}^3`. -/
 private def lhVec (y : ℝ²) : ℝ³ :=
   WithLp.toLp 2 ![√(1 - y 1 ^ 2) * cos (y 0), √(1 - y 1 ^ 2) * sin (y 0), y 1]
 
@@ -160,7 +168,7 @@ private theorem contDiffAt_lhVec {y : ℝ²} (hy : y 1 ^ 2 < 1) : ContDiffAt ℝ
   · exact hr.mul (Real.contDiff_sin.contDiffAt.comp y (hc 0))
   · exact hc 1
 
-/-- The derivative of the longitude–height parametrization at a point with `|h| < 1`. -/
+/-- The derivative of the longitude–height parametrization at a point with $`|h| < 1`. -/
 private theorem fderiv_lhVec_apply {y : ℝ²} (hy : y 1 ^ 2 < 1) (v : ℝ²) :
     fderiv ℝ lhVec y v = WithLp.toLp 2
       ![-(v 0 * √(1 - y 1 ^ 2) * sin (y 0)) - v 1 * (y 1 / √(1 - y 1 ^ 2)) * cos (y 0),
@@ -184,7 +192,8 @@ private theorem fderiv_lhVec_apply {y : ℝ²} (hy : y 1 ^ 2 < 1) (v : ℝ²) :
   · refine (key 2 _ (PiLp.hasFDerivAt_apply (𝕜 := ℝ) 2 y 1)).trans ?_
     simp
 
-/-- The triple product of the parametrization with two of its derivatives is `dθ ∧ dh`. -/
+/-- The triple product of the parametrization with two of its derivatives is $`d\theta \wedge dh`.
+-/
 private theorem dotProduct_cross_fderiv_lhVec {y : ℝ²} (hy : y 1 ^ 2 < 1) (v w : ℝ²) :
     (lhVec y).ofLp ⬝ᵥ (fderiv ℝ lhVec y v).ofLp ⨯₃ (fderiv ℝ lhVec y w).ofLp =
       v 0 * w 1 - v 1 * w 0 := by
@@ -201,14 +210,15 @@ private theorem dotProduct_cross_fderiv_lhVec {y : ℝ²} (hy : y 1 ^ 2 < 1) (v 
 
 /-! ### The strip and the parametrization of the sphere -/
 
-/-- The open strip `(a, a + 2π) × (-1, 1)` of longitudes `θ` and heights `h`. -/
+/-- The open strip $`(a, a + 2\pi) \times (-1, 1)` of longitudes $`\theta` and heights $`h`. -/
 def longitudeHeightStrip (a : ℝ) : TopologicalSpace.Opens ℝ² where
   carrier := {y | y 0 ∈ Ioo a (a + 2 * π) ∧ y 1 ∈ Ioo (-1) 1}
   is_open' :=
     (isOpen_Ioo.preimage (EuclideanSpace.proj (0 : Fin 2) : ℝ² →L[ℝ] ℝ).continuous).inter
       (isOpen_Ioo.preimage (EuclideanSpace.proj (1 : Fin 2) : ℝ² →L[ℝ] ℝ).continuous)
 
-/-- A point lies in the strip when its longitude is in `(a, a + 2π)` and its height in `(-1, 1)`. -/
+/-- A point lies in the strip when its longitude is in $`(a, a + 2\pi)` and its height in
+$`(-1, 1)`. -/
 @[simp]
 theorem mem_longitudeHeightStrip {a : ℝ} {y : ℝ²} :
     y ∈ longitudeHeightStrip a ↔ y 0 ∈ Ioo a (a + 2 * π) ∧ y 1 ∈ Ioo (-1) 1 :=
@@ -222,16 +232,17 @@ private theorem sq_lt_one_of_mem_longitudeHeightStrip {a : ℝ} (y : longitudeHe
     (y : ℝ²) 1 ^ 2 < 1 :=
   sq_lt_one_iff_abs_lt_one _ |>.2 (abs_lt.2 y.property.2)
 
-/-- The **longitude–height parametrization** of the unit sphere,
-`(θ, h) ↦ (√(1 - h²) cos θ, √(1 - h²) sin θ, h)`, on the strip `(a, a + 2π) × (-1, 1)`. It is
-smooth and injective (`TauCeti.contMDiff_sphereLongitudeHeight`,
-`TauCeti.sphereLongitudeHeight_injective`), and it pulls the area form back to `dθ ∧ dh`
-(`TauCeti.mpullback_sphereLongitudeHeight_sphereAreaForm`). -/
+/-- The *longitude–height parametrization* of the unit sphere,
+$`(\theta, h) \mapsto (\sqrt{1 - h^2} \cos \theta, \sqrt{1 - h^2} \sin \theta, h)`, on the strip
+$`(a, a + 2\pi) \times (-1, 1)`. It is smooth and injective
+({forward}`TauCeti.contMDiff_sphereLongitudeHeight`,
+{forward}`TauCeti.sphereLongitudeHeight_injective`), and it pulls the area form back to
+$`d\theta \wedge dh` ({forward}`TauCeti.mpullback_sphereLongitudeHeight_sphereAreaForm`). -/
 def sphereLongitudeHeight (a : ℝ) : longitudeHeightStrip a → S² :=
   Set.codRestrict (fun y : longitudeHeightStrip a ↦ lhVec y) _ fun y ↦
     lhVec_mem_sphere (sq_lt_one_of_mem_longitudeHeightStrip y).le
 
-/-- The longitude–height parametrization, read in `ℝ³`. -/
+/-- The longitude–height parametrization, read in $`\mathbb{R}^3`. -/
 @[simp]
 theorem coe_sphereLongitudeHeight (a : ℝ) (y : longitudeHeightStrip a) :
     (sphereLongitudeHeight a y : ℝ³) =
@@ -246,7 +257,7 @@ theorem contMDiff_sphereLongitudeHeight (a : ℝ) :
   exact ((contDiffAt_lhVec (sq_lt_one_of_mem_longitudeHeightStrip y)).contMDiffAt).comp y
     contMDiff_subtypeVal.contMDiffAt
 
-/-- The longitude–height parametrization is injective: on a strip of width `2π`, the longitude is
+/-- The longitude–height parametrization is injective: on a strip of width $`2\pi`, the longitude is
 determined by its cosine and sine. -/
 theorem sphereLongitudeHeight_injective (a : ℝ) : Function.Injective (sphereLongitudeHeight a) := by
   intro y z h
@@ -285,7 +296,8 @@ theorem measurableEmbedding_sphereLongitudeHeight (a : ℝ) :
   (contMDiff_sphereLongitudeHeight a).continuous.measurableEmbedding
     (sphereLongitudeHeight_injective a)
 
-/-- Read in `ℝ³`, the differential of the parametrization is the derivative of its formula. -/
+/-- Read in $`\mathbb{R}^3`, the differential of the parametrization is the derivative of its
+formula. -/
 private theorem mvfderiv_coe_mfderiv_sphereLongitudeHeight (a : ℝ) (y : longitudeHeightStrip a)
     (v : TangentSpace (𝓡 2) y) :
     mvfderiv (𝓡 2) ((↑) : S² → ℝ³) (sphereLongitudeHeight a y)
@@ -302,9 +314,10 @@ private theorem mvfderiv_coe_mfderiv_sphereLongitudeHeight (a : ℝ) (y : longit
     Manifold.mfderiv_subtype_val, ContinuousLinearEquiv.coe_coe,
     Manifold.tangentSpaceOpenEquiv_apply]
 
-/-- **The area form in longitude–height coordinates is `dθ ∧ dh`.** The parametrization
-`sphereLongitudeHeight a` pulls the area form of `S²` back to the restriction to the strip of the
-standard area form `dθ ∧ dh` of the `(θ, h)`-plane, the determinant form of the standard basis. -/
+/-- *The area form in longitude–height coordinates is $`d\theta \wedge dh`.* The parametrization
+{lean}`sphereLongitudeHeight a` pulls the area form of $`S^2` back to the restriction to the strip
+of the standard area form $`d\theta \wedge dh` of the $`(\theta, h)`-plane, the determinant form of
+the standard basis. -/
 theorem mpullback_sphereLongitudeHeight_sphereAreaForm (a : ℝ) :
     SmoothForm.mpullback (sphereLongitudeHeight a) (contMDiff_sphereLongitudeHeight a)
         sphereAreaForm =
@@ -330,10 +343,10 @@ theorem mpullback_sphereLongitudeHeight_sphereAreaForm (a : ℝ) :
 
 /-! ### The area measure in longitude–height coordinates -/
 
-/-- **Lebesgue measure on the strip is the area measure of its image.** The parametrization
-`sphereLongitudeHeight a` carries Lebesgue measure on the strip `(a, a + 2π) × (-1, 1)` to the
-Liouville measure `|σ|` of the area form of the unit sphere, restricted to the image of the
-strip. -/
+/-- *Lebesgue measure on the strip is the area measure of its image.* The parametrization
+{lean}`sphereLongitudeHeight a` carries Lebesgue measure on the strip
+$`(a, a + 2\pi) \times (-1, 1)` to the Liouville measure $`|\sigma|` of the area form of the unit
+sphere, restricted to the image of the strip. -/
 theorem map_volume_sphereLongitudeHeight (a : ℝ) :
     (volume.comap ((↑) : longitudeHeightStrip a → ℝ²)).map (sphereLongitudeHeight a) =
       (sphereAreaForm.liouvilleMeasure 1).restrict (range (sphereLongitudeHeight a)) := by
@@ -347,7 +360,7 @@ theorem map_volume_sphereLongitudeHeight (a : ℝ) :
 /-! ### The meridian is null -/
 
 /-- A point of the sphere off the vertical axis is covered by one of the strips starting at
-longitudes `0` and `-π`. -/
+longitudes $`0` and $`-\pi`. -/
 private theorem mem_range_sphereLongitudeHeight_of_ne (x : S²)
     (hx : (x : ℝ³) 0 ≠ 0 ∨ (x : ℝ³) 1 ≠ 0) :
     x ∈ range (sphereLongitudeHeight 0) ∪ range (sphereLongitudeHeight (-π)) := by
@@ -380,7 +393,8 @@ private theorem mem_range_sphereLongitudeHeight_of_ne (x : S²)
   · exact Or.inl (hmk 0 ⟨h ▸ Real.pi_pos, by linarith [h, Real.pi_pos]⟩)
   · exact Or.inr (hmk (-π) ⟨Complex.neg_pi_lt_arg z, by linarith⟩)
 
-/-- Off the meridian `θ = 0`, the strip starting at `-π` is covered by the strip starting at `0`. -/
+/-- Off the meridian $`\theta = 0`, the strip starting at $`-\pi` is covered by the strip starting
+at $`0`. -/
 private theorem mem_range_sphereLongitudeHeight_zero (y : longitudeHeightStrip (-π))
     (hy : (y : ℝ²) 0 ≠ 0) :
     sphereLongitudeHeight (-π) y ∈ range (sphereLongitudeHeight 0) := by
@@ -416,8 +430,8 @@ private theorem liouvilleMeasure_poles :
     · exact hx1.trans hx1'.symm
     · exact h
 
-/-- The complement of the image of the strip starting at longitude `0`, the meridian through
-`(1, 0, 0)` with both poles, is null for the area measure. -/
+/-- The complement of the image of the strip starting at longitude $`0`, the meridian through
+$`(1, 0, 0)` with both poles, is null for the area measure. -/
 private theorem liouvilleMeasure_compl_range_sphereLongitudeHeight :
     sphereAreaForm.liouvilleMeasure 1 (range (sphereLongitudeHeight 0))ᶜ = 0 := by
   set μ := sphereAreaForm.liouvilleMeasure 1
@@ -446,9 +460,9 @@ private theorem liouvilleMeasure_compl_range_sphereLongitudeHeight :
 
 /-! ### The area measure and the Duistermaat–Heckman measure of the height -/
 
-/-- **The area measure of `S²` in longitude–height coordinates.** The Liouville measure `|σ|` of
-the area form of the unit sphere is the image of Lebesgue measure on the strip
-`(0, 2π) × (-1, 1)` under the longitude–height parametrization: the meridian it misses is
+/-- *The area measure of $`S^2` in longitude–height coordinates.* The Liouville measure $`|\sigma|`
+of the area form of the unit sphere is the image of Lebesgue measure on the strip
+$`(0, 2\pi) \times (-1, 1)` under the longitude–height parametrization: the meridian it misses is
 null. -/
 theorem liouvilleMeasure_sphereAreaForm :
     sphereAreaForm.liouvilleMeasure 1 =
@@ -457,8 +471,8 @@ theorem liouvilleMeasure_sphereAreaForm :
   exact measure_eq_zero_iff_ae_notMem.1 liouvilleMeasure_compl_range_sphereLongitudeHeight
     |>.mono fun _ h ↦ not_not.1 h
 
-/-- Projecting Lebesgue measure on the strip `(0, 2π) × (-1, 1)` to the height gives `2π` times
-Lebesgue measure on `(-1, 1)`. -/
+/-- Projecting Lebesgue measure on the strip $`(0, 2\pi) \times (-1, 1)` to the height gives $`2\pi`
+times Lebesgue measure on $`(-1, 1)`. -/
 private theorem map_restrict_longitudeHeightStrip_zero :
     (volume.restrict (longitudeHeightStrip 0 : Set ℝ²)).map (fun y : ℝ² ↦ y 1) =
       ENNReal.ofReal (2 * π) • volume.restrict (Ioo (-1) 1) := by
@@ -476,12 +490,12 @@ private theorem map_restrict_longitudeHeightStrip_zero :
 private theorem measurable_height : Measurable fun x : S² ↦ (x : ℝ³) 2 :=
   ((EuclideanSpace.proj (2 : Fin 3) : ℝ³ →L[ℝ] ℝ).continuous.comp continuous_subtypeVal).measurable
 
-/-- **The Duistermaat–Heckman measure of the height on `S²` is `2π` times Lebesgue measure.** The
-height `h(x) = x₃` generates the rotations of the unit sphere about the vertical axis with its area
-form `σ`. Its Duistermaat–Heckman measure, the pushforward of the area measure `|σ|` along `h`, is
-`2π` times Lebesgue measure on the interval `[-1, 1]` of heights. This is Archimedes' theorem that
-the band of the sphere between two heights has the area of the corresponding band of the
-circumscribed cylinder. -/
+/-- *The Duistermaat–Heckman measure of the height on $`S^2` is $`2\pi` times Lebesgue measure.* The
+height $`h(x) = x_3` generates the rotations of the unit sphere about the vertical axis with its
+area form $`\sigma`. Its Duistermaat–Heckman measure, the pushforward of the area measure
+$`|\sigma|` along $`h`, is $`2\pi` times Lebesgue measure on the interval $`[-1, 1]` of heights.
+This is Archimedes' theorem that the band of the sphere between two heights has the area of the
+corresponding band of the circumscribed cylinder. -/
 theorem duistermaatHeckmanMeasure_sphereAreaForm_height :
     sphereAreaForm.duistermaatHeckmanMeasure 1 (fun x : S² ↦ (x : ℝ³) 2) =
       ENNReal.ofReal (2 * π) • volume.restrict (Icc (-1) 1) := by
@@ -497,8 +511,8 @@ theorem duistermaatHeckmanMeasure_sphereAreaForm_height :
     Subtype.range_coe, map_restrict_longitudeHeightStrip_zero,
     Measure.restrict_congr_set Ioo_ae_eq_Icc]
 
-/-- **Archimedes' theorem on zones of the sphere.** The zone of the unit sphere between the heights
-`a` and `b`, with `-1 ≤ a` and `b ≤ 1`, has area `2π (b - a)`. -/
+/-- *Archimedes' theorem on zones of the sphere.* The zone of the unit sphere between the heights
+{lean}`a` and {lean}`b`, with $`-1 \le a` and $`b \le 1`, has area $`2\pi (b - a)`. -/
 theorem liouvilleMeasure_sphereAreaForm_setOf_mem_Icc {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
     sphereAreaForm.liouvilleMeasure 1 {x : S² | (x : ℝ³) 2 ∈ Icc a b} =
       ENNReal.ofReal (2 * π * (b - a)) := by
@@ -508,25 +522,26 @@ theorem liouvilleMeasure_sphereAreaForm_setOf_mem_Icc {a b : ℝ} (ha : -1 ≤ a
     Measure.restrict_apply measurableSet_Icc, inter_eq_left.2 (Icc_subset_Icc ha hb),
     Real.volume_Icc, smul_eq_mul, ← ENNReal.ofReal_mul (by positivity)]
 
-/-- **The Duistermaat–Heckman measure of a constant moment map on `S²`.** A constant map, such as
+/-- *The Duistermaat–Heckman measure of a constant moment map on $`S^2`.* A constant map, such as
 the moment map of the trivial circle action, pushes the area measure of the unit sphere forward to
-the point mass `4π δ_c`. -/
+the point mass $`4\pi \delta_c`. -/
 theorem duistermaatHeckmanMeasure_sphereAreaForm_const {F : Type*} [MeasurableSpace F] (c : F) :
     sphereAreaForm.duistermaatHeckmanMeasure 1 (fun _ : S² ↦ c) =
       ENNReal.ofReal (4 * π) • Measure.dirac c := by
   rw [SmoothTwoForm.duistermaatHeckmanMeasure_const, sphereAreaForm_eq_sphereVolumeForm,
     Orientation.liouvilleMeasure_sphereVolumeForm_univ]
 
-/-! ### Rescaled spheres and the product `S² × S²` -/
+/-! ### Rescaled spheres and the product $`S^2 \times S^2` -/
 
 private theorem measurable_const_mul_height (r : ℝ) : Measurable fun x : S² ↦ r * (x : ℝ³) 2 :=
   (measurable_const_mul r).comp measurable_height
 
-/-- **The Duistermaat–Heckman measure of a rescaled sphere.** For a real number `r`, the rotations
-of `S²` about the vertical axis are the Hamiltonian flow of `r h` for the form `r σ`, of area
-`4π |r|`. Its Duistermaat–Heckman measure is `2π` times Lebesgue measure on `[-|r|, |r|]`:
-rescaling the form multiplies the measure by `|r|`, and rescaling the moment map spreads it over an
-interval `|r|` times as long, so the density `2π` is unchanged. For `r = 0` both sides vanish. -/
+/-- *The Duistermaat–Heckman measure of a rescaled sphere.* For a real number {lean}`r`, the
+rotations of $`S^2` about the vertical axis are the Hamiltonian flow of $`r h` for the form
+$`r \sigma`, of area $`4\pi |r|`. Its Duistermaat–Heckman measure is $`2\pi` times Lebesgue measure
+on $`[-|r|, |r|]`: rescaling the form multiplies the measure by $`|r|`, and rescaling the moment map
+spreads it over an interval $`|r|` times as long, so the density $`2\pi` is unchanged. For $`r = 0`
+both sides vanish. -/
 theorem duistermaatHeckmanMeasure_smul_sphereAreaForm_mul_height (r : ℝ) :
     (r • sphereAreaForm).duistermaatHeckmanMeasure 1 (fun x : S² ↦ r * (x : ℝ³) 2) =
       ENNReal.ofReal (2 * π) • volume.restrict (Icc (-|r|) |r|) := by
@@ -554,11 +569,12 @@ theorem duistermaatHeckmanMeasure_smul_sphereAreaForm_mul_height (r : ℝ) :
   rw [abs_inv]
   field_simp
 
-/-- **The Duistermaat–Heckman measure of `S² × S²`.** Let the torus `S¹ × S¹` rotate the two
-factors of `S² × S²` about their vertical axes, with the product of the forms `r σ` and `s σ` of
-areas `4π |r|` and `4π |s|`. Its moment map `(x, y) ↦ (r h(x), s h(y))` has Duistermaat–Heckman
-measure `(2π)²` times Lebesgue measure on the rectangle `[-|r|, |r|] × [-|s|, |s|]`, the moment
-polytope: the product of the Duistermaat–Heckman measures of the two factors. -/
+/-- *The Duistermaat–Heckman measure of $`S^2 \times S^2`.* Let the torus $`S^1 \times S^1` rotate
+the two factors of $`S^2 \times S^2` about their vertical axes, with the product of the forms
+$`r \sigma` and $`s \sigma` of areas $`4\pi |r|` and $`4\pi |s|`. Its moment map
+$`(x, y) \mapsto (r h(x), s h(y))` has Duistermaat–Heckman measure $`(2\pi)^2` times Lebesgue
+measure on the rectangle $`[-|r|, |r|] \times [-|s|, |s|]`, the moment polytope: the product of the
+Duistermaat–Heckman measures of the two factors. -/
 theorem duistermaatHeckmanMeasure_prod_sphereAreaForm_mul_height (r s : ℝ) :
     ((r • sphereAreaForm).prod (s • sphereAreaForm)).duistermaatHeckmanMeasure (1 + 1)
         (Prod.map (fun x : S² ↦ r * (x : ℝ³) 2) fun y : S² ↦ s * (y : ℝ³) 2) =
@@ -569,10 +585,10 @@ theorem duistermaatHeckmanMeasure_prod_sphereAreaForm_mul_height (r s : ℝ) :
     duistermaatHeckmanMeasure_smul_sphereAreaForm_mul_height, Measure.prod_smul_left,
     Measure.prod_smul_right, smul_smul, Measure.prod_restrict, ← Measure.volume_eq_prod, sq]
 
-/-- **Archimedes' theorem on `S² × S²`.** For the product of the forms `r σ` and `s σ`, the set of
-points whose heights `r h(x)` and `s h(y)` lie in intervals `[a, b] ⊆ [-|r|, |r|]` and
-`[c, d] ⊆ [-|s|, |s|]` has symplectic volume `(2π)² (b - a) (d - c)`, the product of the areas of
-the two zones. -/
+/-- *Archimedes' theorem on $`S^2 \times S^2`.* For the product of the forms $`r \sigma` and
+$`s \sigma`, the set of points whose heights $`r h(x)` and $`s h(y)` lie in intervals
+$`[a, b] \subseteq [-|r|, |r|]` and $`[c, d] \subseteq [-|s|, |s|]` has symplectic volume
+$`(2\pi)^2 (b - a) (d - c)`, the product of the areas of the two zones. -/
 theorem liouvilleMeasure_prod_sphereAreaForm_setOf_mem_Icc {r s a b c d : ℝ} (ha : -|r| ≤ a)
     (hb : b ≤ |r|) (hc : -|s| ≤ c) (hd : d ≤ |s|) :
     ((r • sphereAreaForm).prod (s • sphereAreaForm)).liouvilleMeasure (1 + 1)

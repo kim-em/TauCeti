@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open restrictions of finite-regularity almost complex structures
@@ -16,9 +19,9 @@ Both ordinary structures and jointly domain-dependent vertical structures restri
 submanifolds through the canonical tangent-space equivalences. The regularity order is unchanged;
 zero and infinite regularity are included. No nonempty-domain assumption is used.
 
-For a smooth almost complex structure `J` on `M` and an open `U ⊆ M`, the inclusion `U → M` is
-pseudoholomorphic from the restricted structure `J.restrictOpen U` to `J`
-(`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_subtype_val`).
+For a smooth almost complex structure $`J` on $`M` and an open $`U \subseteq M`, the inclusion
+$`U \to M` is pseudoholomorphic from the restricted structure $`J|_U` to $`J`
+({forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_subtype_val`).
 -/
 
 public noncomputable section

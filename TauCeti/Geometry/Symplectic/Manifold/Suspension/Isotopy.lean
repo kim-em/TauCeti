@@ -8,71 +8,86 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.MappingTorus.Isotopy
 public import TauCeti.Geometry.Symplectic.Flux.Hamiltonian.MappingTorus
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic suspensions of isotopic symplectomorphisms
 
-Let `φ, ψ : M ≃ₘ⟮I, I⟯ M` preserve a two-form `σ`, and let `Φ` be a diffeotopy of `M` through
-diffeomorphisms preserving `σ`, with `ψ ∘ Φ₁ = φ`, for instance a Hamiltonian isotopy of a
-symplectic surface. The diffeotopy induces a diffeomorphism `G : Y_φ ≃ Y_ψ`, `[t, x] ↦ [t, g_t x]`,
-over the circle (`TauCeti.SmoothMappingTorus.congrDiffeotopy`), and with it the diffeomorphism
-`id × G` of the symplectic suspensions `X_φ = (ℝ / ℤ)_s × Y_φ` and `X_ψ = (ℝ / ℤ)_s × Y_ψ`. This
-file compares the suspension form `Ω_ψ = ds ∧ dt + σ_v` of `ψ`, pulled back along `id × G`, with
-the suspension form `Ω_φ` of `φ`, and joins them by symplectic forms on the fixed manifold `X_φ`.
+Let the diffeomorphisms $`\varphi, \psi` of $`M` (smooth with respect to the model $`I`) preserve a
+two-form $`\sigma`, and let $`\Phi` be a diffeotopy of $`M` through diffeomorphisms preserving
+$`\sigma`, with $`\psi \circ \Phi_1 = \varphi`, for instance a Hamiltonian isotopy of a symplectic
+surface. The diffeotopy induces a diffeomorphism $`G : Y_{\varphi} \simeq Y_{\psi}`,
+$`[t, x] \mapsto [t, g_t x]`, over the circle ({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`),
+and with it the diffeomorphism $`id \times G` of the symplectic suspensions
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` and
+$`X_{\psi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\psi}`. This file compares the suspension form
+$`\Omega_{\psi} = ds \land dt + \sigma_v` of $`\psi`, pulled back along $`id \times G`, with the
+suspension form $`\Omega_{\varphi}` of $`\varphi`, and joins them by symplectic forms on the fixed
+manifold $`X_{\varphi}`.
 
-**The pulled back form.** Since `G` lies over the circle, `id × G` pulls `Ω_ψ` back to
-`ds ∧ dt + G^* σ_v` (`TauCeti.SmoothMappingTorus.mpullback_prodMap_congrDiffeotopy_suspensionForm`).
-The two-form `G^* σ_v` on `Y_φ` restricts to `σ` on every fibre, like the fiber form of `σ` on
-`Y_φ`, but it need not equal that fiber form: the two differ by terms containing `dt`. So `id × G`
-is in general not a symplectomorphism from `Ω_φ` to `Ω_ψ`.
+*The pulled back form.* Since $`G` lies over the circle, $`id \times G` pulls $`\Omega_{\psi}` back
+to $`ds \land dt + G^{*} \sigma_v`
+({forward}`TauCeti.SmoothMappingTorus.mpullback_prodMap_congrDiffeotopy_suspensionForm`). The
+two-form $`G^{*} \sigma_v` on $`Y_{\varphi}` restricts to $`\sigma` on every fibre, like the fiber
+form of $`\sigma` on $`Y_{\varphi}`, but it need not equal that fiber form: the two differ by terms
+containing $`dt`. So $`id \times G` is in general not a symplectomorphism from $`\Omega_{\varphi}`
+to $`\Omega_{\psi}`.
 
-**A criterion.** For any two-form `τ` on `Y_φ`, the form `ds ∧ dt + τ` on `X_φ` is closed exactly
-when `τ` is (`TauCeti.SmoothMappingTorus.isClosed_wedge_timeForm_add_mpullback_snd_iff`), and it is
-nondegenerate exactly when `τ` restricts to a nondegenerate form on every fibre of `Y_φ`
-(`TauCeti.SmoothMappingTorus.isNondegenerate_wedge_timeForm_add_mpullback_snd_iff`).
+*A criterion.* For any two-form $`\tau` on $`Y_{\varphi}`, the form $`ds \land dt + \tau` on
+$`X_{\varphi}` is closed exactly when $`\tau` is
+({name}`TauCeti.SmoothMappingTorus.isClosed_wedge_timeForm_add_mpullback_snd_iff`), and it is
+nondegenerate exactly when $`\tau` restricts to a nondegenerate form on every fibre of
+$`Y_{\varphi}`
+({name}`TauCeti.SmoothMappingTorus.isNondegenerate_wedge_timeForm_add_mpullback_snd_iff`).
 
-**The isotopy of forms.** For every real `s` the two-form
+*The isotopy of forms.* For every real $`s` the two-form
 
-`Ω_s = Ω_φ + s (G^* σ_v - σ_v)`
+$`\Omega_s = \Omega_{\varphi} + s (G^{*} \sigma_v - \sigma_v)`
 
-on `X_φ`, with the difference pulled back from `Y_φ`
-(`TauCeti.SmoothMappingTorus.suspensionIsotopyForm`), is `ds ∧ dt + τ_s` for a two-form
-`τ_s = (1 - s) σ_v + s G^* σ_v` on `Y_φ` restricting to `σ` on every fibre. By the criterion, `Ω_s`
-is closed exactly when `σ` is
-(`TauCeti.SmoothMappingTorus.isClosed_suspensionIsotopyForm_iff`), nondegenerate exactly when `σ`
-is (`TauCeti.SmoothMappingTorus.isNondegenerate_suspensionIsotopyForm_iff`), and so symplectic
-exactly when `σ` is (`TauCeti.SmoothMappingTorus.isSymplectic_suspensionIsotopyForm_iff`). It
-starts at `Ω_0 = Ω_φ` (`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_zero`) and ends at
-`Ω_1 = (id × G)^* Ω_ψ` (`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_one`). So a perturbation
-of the monodromy through an isotopy of symplectomorphisms is realized, after the diffeomorphism
-`id × G`, as an affine path of symplectic forms on the fixed suspension `X_φ`.
+on $`X_{\varphi}`, with the difference pulled back from $`Y_{\varphi}`
+({forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm`), is $`ds \land dt + \tau_s` for a
+two-form $`\tau_s = (1 - s) \sigma_v + s G^{*} \sigma_v` on $`Y_{\varphi}` restricting to $`\sigma`
+on every fibre. By the criterion, $`\Omega_s` is closed exactly when $`\sigma` is
+({forward}`TauCeti.SmoothMappingTorus.isClosed_suspensionIsotopyForm_iff`), nondegenerate exactly
+when $`\sigma` is ({forward}`TauCeti.SmoothMappingTorus.isNondegenerate_suspensionIsotopyForm_iff`),
+and so symplectic exactly when $`\sigma` is
+({forward}`TauCeti.SmoothMappingTorus.isSymplectic_suspensionIsotopyForm_iff`). It starts at
+$`\Omega_0 = \Omega_{\varphi}` ({forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_zero`)
+and ends at $`\Omega_1 = (id \times G)^{*} \Omega_{\psi}`
+({forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_one`). So a perturbation of the
+monodromy through an isotopy of symplectomorphisms is realized, after the diffeomorphism
+$`id \times G`, as an affine path of symplectic forms on the fixed suspension $`X_{\varphi}`.
 
-**Hamiltonian isotopies.** When `Φ` is a Hamiltonian diffeotopy, `G^* σ_v - σ_v` is exact, so the
-forms `Ω_s` all have one de Rham class
-(`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms`): the
-path stays in a single cohomology class, that of `Ω_φ`.
+*Hamiltonian isotopies.* When $`\Phi` is a Hamiltonian diffeotopy, $`G^{*} \sigma_v - \sigma_v` is
+exact, so the forms $`\Omega_s` all have one de Rham class
+({forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms`):
+the path stays in a single cohomology class, that of $`\Omega_{\varphi}`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.suspensionIsotopyForm`: the forms `Ω_s = Ω_φ + s (G^* σ_v - σ_v)`
-  on `X_φ`.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm`: the forms
+  $`\Omega_s = \Omega_{\varphi} + s (G^{*} \sigma_v - \sigma_v)` on $`X_{\varphi}`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mpullback_prodMap_congrDiffeotopy_suspensionForm`:
-  `(id × G)^* Ω_ψ = ds ∧ dt + G^* σ_v`.
-* `TauCeti.SmoothMappingTorus.suspensionIsotopyForm_zero`,
-  `TauCeti.SmoothMappingTorus.suspensionIsotopyForm_one`: `Ω_0 = Ω_φ` and `Ω_1 = (id × G)^* Ω_ψ`.
-* `TauCeti.SmoothMappingTorus.isSymplectic_suspensionIsotopyForm_iff`: every `Ω_s` is symplectic
-  exactly when `σ` is.
-* `TauCeti.SmoothMappingTorus.suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms`: along
-  a Hamiltonian isotopy, the forms `Ω_s` differ by exact forms.
+* {forward}`TauCeti.SmoothMappingTorus.mpullback_prodMap_congrDiffeotopy_suspensionForm`:
+  $`(id \times G)^{*} \Omega_{\psi} = ds \land dt + G^{*} \sigma_v`.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_zero`,
+  {forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_one`: $`\Omega_0 = \Omega_{\varphi}`
+  and $`\Omega_1 = (id \times G)^{*} \Omega_{\psi}`.
+* {forward}`TauCeti.SmoothMappingTorus.isSymplectic_suspensionIsotopyForm_iff`: every $`\Omega_s` is
+  symplectic exactly when $`\sigma` is.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms`:
+  along a Hamiltonian isotopy, the forms $`\Omega_s` differ by exact forms.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354 (the form `ds ∧ dt + ω_φ` on `ℝ × Y_φ`).
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
+  Geometric Topology 5 (2005), 301–354 (the form $`ds \land dt + \omega_{\varphi}` on
+  $`\mathbb{R} \times Y_{\varphi}`).
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 6.3 (symplectic mapping tori).
 -/
 
@@ -92,9 +107,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {hφ : SmoothForm.mpullback φ φ.contMDiff σ = σ} {hψ : SmoothForm.mpullback ψ ψ.contMDiff σ = σ}
 
 include hΦ in
-/-- The diffeomorphism `(θ, [t, x]) ↦ (θ, [t, g_t x])` of symplectic suspensions induced by a
-diffeotopy `Φ` with `ψ ∘ Φ₁ = φ` pulls the form `Ω = ds ∧ dt + σ_v` of `ψ` back to
-`ds ∧ dt + G^* σ_v`, where `G` is the induced diffeomorphism of mapping tori. -/
+/-- The diffeomorphism $`(\theta, [t, x]) \mapsto (\theta, [t, g_t x])` of symplectic suspensions
+induced by a diffeotopy {lean}`Φ` with $`\psi \circ \Phi_1 = \varphi` pulls the form
+$`\Omega = ds \land dt + \sigma_v` of {lean}`ψ` back to $`ds \land dt + G^{*} \sigma_v`, where $`G`
+is the induced diffeomorphism of mapping tori. -/
 theorem mpullback_prodMap_congrDiffeotopy_suspensionForm :
     SmoothForm.mpullback (Prod.map id (congrDiffeotopy Φ hΦ le_rfl))
         (contMDiff_id.prodMap (congrDiffeotopy Φ hΦ le_rfl).contMDiff) (suspensionForm ψ σ hψ) =
@@ -111,19 +127,22 @@ theorem mpullback_prodMap_congrDiffeotopy_suspensionForm :
   rw [SmoothForm.mpullback_id, LinearMap.id_apply, mpullback_congrDiffeotopy_timeForm]
 
 variable (Φ σ hφ hψ) in
-/-- The two-forms `Ω_s = Ω_φ + s (G^* σ_v - σ_v)` on `(ℝ / ℤ) × Y_φ`, `s ∈ ℝ`, joining the
-suspension form `Ω_φ` of `φ` (at `s = 0`) to the pullback of the suspension form `Ω_ψ` of `ψ` along
-the diffeomorphism `id × G` induced by a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ` (at `s = 1`). Here `σ_v`
-is the fiber form of `σ` on `Y_φ` and `G^* σ_v` the pullback of the fiber form of `σ` on `Y_ψ`.
-When `σ` is symplectic and preserved by every time slice of `Φ`, all of them are symplectic
-(`TauCeti.SmoothMappingTorus.isSymplectic_suspensionIsotopyForm_iff`). -/
+/-- The two-forms $`\Omega_s = \Omega_{\varphi} + s (G^{*} \sigma_v - \sigma_v)` on
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, $`s \in \mathbb{R}`, joining the suspension form
+$`\Omega_{\varphi}` of {lean}`φ` (at $`s = 0`) to the pullback of the suspension form
+$`\Omega_{\psi}` of {lean}`ψ` along the diffeomorphism $`id \times G` induced by a diffeotopy
+{lean}`Φ` with $`\psi \circ \Phi_1 = \varphi` (at $`s = 1`). Here $`\sigma_v` is the fiber form of
+{lean}`σ` on $`Y_{\varphi}` and $`G^{*} \sigma_v` the pullback of the fiber form of {lean}`σ` on
+$`Y_{\psi}`. When {lean}`σ` is symplectic and preserved by every time slice of {lean}`Φ`, all of
+them are symplectic ({forward}`TauCeti.SmoothMappingTorus.isSymplectic_suspensionIsotopyForm_iff`).
+-/
 def suspensionIsotopyForm (s : ℝ) :
     SmoothTwoForm (𝓘(ℝ).prod (𝓘(ℝ).prod I)) (UnitAddCircle × SmoothMappingTorus φ) :=
   suspensionForm φ σ hφ + s • SmoothForm.mpullback Prod.snd contMDiff_snd
     (SmoothForm.mpullback (congrDiffeotopy Φ hΦ le_rfl) (congrDiffeotopy Φ hΦ le_rfl).contMDiff
       (fiberForm ψ σ hψ) - fiberForm φ σ hφ)
 
-/-- The form `Ω_s` is `Ω_φ + s (G^* σ_v - σ_v)`. -/
+/-- The form $`\Omega_s` is $`\Omega_{\varphi} + s (G^{*} \sigma_v - \sigma_v)`. -/
 theorem suspensionIsotopyForm_def (s : ℝ) :
     suspensionIsotopyForm Φ hΦ σ hφ hψ s =
       suspensionForm φ σ hφ + s • SmoothForm.mpullback Prod.snd contMDiff_snd
@@ -131,14 +150,15 @@ theorem suspensionIsotopyForm_def (s : ℝ) :
           (congrDiffeotopy Φ hΦ le_rfl).contMDiff (fiberForm ψ σ hψ) - fiberForm φ σ hφ) :=
   (rfl)
 
-/-- At `s = 0` the form `Ω_s` is the suspension form `Ω_φ` of `φ`. -/
+/-- At $`s = 0` the form $`\Omega_s` is the suspension form $`\Omega_{\varphi}` of {lean}`φ`. -/
 @[simp]
 theorem suspensionIsotopyForm_zero :
     suspensionIsotopyForm Φ hΦ σ hφ hψ 0 = suspensionForm φ σ hφ := by
   rw [suspensionIsotopyForm_def, zero_smul, add_zero]
 
-/-- At `s = 1` the form `Ω_s` is the pullback of the suspension form `Ω_ψ` of `ψ` along the
-diffeomorphism `id × G` of symplectic suspensions induced by the diffeotopy. -/
+/-- At $`s = 1` the form $`\Omega_s` is the pullback of the suspension form $`\Omega_{\psi}` of
+{lean}`ψ` along the diffeomorphism $`id \times G` of symplectic suspensions induced by the
+diffeotopy. -/
 @[simp]
 theorem suspensionIsotopyForm_one :
     suspensionIsotopyForm Φ hΦ σ hφ hψ 1 =
@@ -147,7 +167,8 @@ theorem suspensionIsotopyForm_one :
   rw [suspensionIsotopyForm_def, one_smul, mpullback_prodMap_congrDiffeotopy_suspensionForm,
     suspensionForm_def, map_sub, add_add_sub_cancel]
 
-/-- The form `Ω_s` is `ds ∧ dt + τ_s` for the two-form `τ_s = σ_v + s (G^* σ_v - σ_v)` on `Y_φ`. -/
+/-- The form $`\Omega_s` is $`ds \land dt + \tau_s` for the two-form
+$`\tau_s = \sigma_v + s (G^{*} \sigma_v - \sigma_v)` on $`Y_{\varphi}`. -/
 private theorem suspensionIsotopyForm_eq_wedge_add (s : ℝ) :
     suspensionIsotopyForm Φ hΦ σ hφ hψ s =
       SmoothForm.wedge (SmoothForm.mpullback Prod.fst contMDiff_fst (AddCircle.timeForm 1))
@@ -157,7 +178,7 @@ private theorem suspensionIsotopyForm_eq_wedge_add (s : ℝ) :
             (congrDiffeotopy Φ hΦ le_rfl).contMDiff (fiberForm ψ σ hψ) - fiberForm φ σ hφ)) := by
   rw [suspensionIsotopyForm_def, suspensionForm_def, map_add, map_smul, add_assoc]
 
-/-- The form `Ω_s` is closed exactly when `σ` is. -/
+/-- The form $`\Omega_s` is closed exactly when {lean}`σ` is. -/
 @[simp]
 theorem isClosed_suspensionIsotopyForm_iff (s : ℝ) :
     (suspensionIsotopyForm Φ hΦ σ hφ hψ s).IsClosed ↔ σ.IsClosed := by
@@ -170,11 +191,14 @@ theorem isClosed_suspensionIsotopyForm_iff (s : ℝ) :
   · have hφv : (fiberForm φ σ hφ).IsClosed := isClosed_fiberForm_iff.2 h
     exact hφv.add ((((isClosed_fiberForm_iff.2 h).mpullback _ _).sub hφv).smul s)
 
-/-- **Along a Hamiltonian isotopy the forms `Ω_s` are cohomologous.** If `Φ` is a Hamiltonian
-diffeotopy of `(M, σ)`, then `G^* σ_v - σ_v` is exact on `Y_φ`
-(`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_fiberForm_sub_mem_exactForms`), so any two of
-the forms `Ω_s = Ω_φ + s (G^* σ_v - σ_v)` differ by an exact form: all of them, and in particular
-`Ω_φ = Ω_0` and `(id × G)^* Ω_ψ = Ω_1`, have the same de Rham class. -/
+/-- *Along a Hamiltonian isotopy the forms $`\Omega_s` are cohomologous.* If {lean}`Φ` is a
+Hamiltonian diffeotopy of $`(M, \sigma)`, then $`G^{*} \sigma_v - \sigma_v` is exact on
+$`Y_{\varphi}`
+({name}`TauCeti.SmoothMappingTorus.mpullback_congrDiffeotopy_fiberForm_sub_mem_exactForms`), so any
+two of the forms $`\Omega_s = \Omega_{\varphi} + s (G^{*} \sigma_v - \sigma_v)` differ by an exact
+form: all of them, and in particular $`\Omega_{\varphi} = \Omega_0` and
+$`(id \times G)^{*} \Omega_{\psi} = \Omega_1`, have the same de Rham class.
+-/
 theorem suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms (hH : Φ.IsHamiltonian σ)
     (s s' : ℝ) :
     suspensionIsotopyForm Φ hΦ σ hφ hψ s - suspensionIsotopyForm Φ hΦ σ hφ hψ s' ∈
@@ -193,8 +217,8 @@ theorem suspensionIsotopyForm_sub_suspensionIsotopyForm_mem_exactForms (hH : Φ.
 variable (hΦσ : ∀ s, SmoothForm.mpullback (Φ.timeSlice s) (Φ.timeSlice s).contMDiff σ = σ)
 include hΦσ
 
-/-- If every time slice of the diffeotopy preserves `σ`, then the form `Ω_s` is nondegenerate
-exactly when `σ` is. -/
+/-- If every time slice of the diffeotopy preserves {lean}`σ`, then the form $`\Omega_s` is
+nondegenerate exactly when {lean}`σ` is. -/
 theorem isNondegenerate_suspensionIsotopyForm_iff (s : ℝ) :
     (suspensionIsotopyForm Φ hΦ σ hφ hψ s).IsNondegenerate ↔ σ.IsNondegenerate := by
   rw [suspensionIsotopyForm_eq_wedge_add, isNondegenerate_wedge_timeForm_add_mpullback_snd_iff]
@@ -203,10 +227,10 @@ theorem isNondegenerate_suspensionIsotopyForm_iff (s : ℝ) :
     mpullback_mk_mpullback_congrDiffeotopy_fiberForm hΦ hψ hΦσ, sub_self, smul_zero, add_zero,
     forall_const]
 
-/-- If every time slice of the diffeotopy preserves `σ`, then the form `Ω_s` is symplectic exactly
-when `σ` is. So a diffeotopy through symplectomorphisms of `(M, σ)` joins the suspension form of
-`φ` to the pullback of the suspension form of `ψ` along `id × G` by symplectic forms on
-`(ℝ / ℤ) × Y_φ`. -/
+/-- If every time slice of the diffeotopy preserves {lean}`σ`, then the form $`\Omega_s` is
+symplectic exactly when {lean}`σ` is. So a diffeotopy through symplectomorphisms of $`(M, \sigma)`
+joins the suspension form of {lean}`φ` to the pullback of the suspension form of {lean}`ψ` along
+$`id \times G` by symplectic forms on $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`. -/
 theorem isSymplectic_suspensionIsotopyForm_iff (s : ℝ) :
     (suspensionIsotopyForm Φ hΦ σ hφ hψ s).IsSymplectic ↔ σ.IsSymplectic :=
   ⟨fun h ↦ ⟨(isClosed_suspensionIsotopyForm_iff hΦ s).1 h.isClosed,

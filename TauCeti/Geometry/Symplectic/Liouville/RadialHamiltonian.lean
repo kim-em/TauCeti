@@ -17,95 +17,104 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
 import TauCeti.Geometry.Symplectic.Manifold.Rescale
 import TauCeti.Geometry.Symplectic.Manifold.StronglyNondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial Hamiltonians on the cylindrical end of a Liouville completion
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`), for the
-form `ω` with primitive `α`, Liouville field `Z` (`ι_Z ω = α`) and Liouville flow `ψ`, and let
-`r = TauCeti.liouvilleRadialCoordinate Z W` be the radial coordinate of its cylindrical end
-`M \ W`. Symplectic homology is built from Hamiltonians which are functions `φ ∘ r` of the radial
-coordinate on the cylindrical end, typically linear at infinity, `φ(r) = a r + b`
-(`TauCeti.IsLinearAtInfinity`). This file computes the Hamiltonian dynamics of such functions
-there, with the convention `ι_{X_H} ω = dH`.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`), for the form $`\omega` with primitive $`\alpha`, Liouville
+field $`Z` ($`\iota_Z \omega = \alpha`) and Liouville flow $`\psi`, and let
+$`r = \operatorname{liouvilleRadialCoordinate}(Z, W)` ({name}`TauCeti.liouvilleRadialCoordinate`) be
+the radial coordinate of its cylindrical end $`M \setminus W`. Symplectic homology is built from
+Hamiltonians which are functions $`\varphi \circ r` of the radial coordinate on the cylindrical end,
+typically linear at infinity, $`\varphi(r) = a r + b` ({name}`TauCeti.IsLinearAtInfinity`). This
+file computes the Hamiltonian dynamics of such functions there, with the convention
+$`\iota_{X_H} \omega = dH`.
 
-The radial coordinate is a radial function of `Z` on the cylindrical end, `dr(Z) = r`
-(`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleRadialCoordinate_apply`), so the results on
+The radial coordinate is a radial function of $`Z` on the cylindrical end,
+$`\operatorname{dr}(Z) = r`
+({name}`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleRadialCoordinate_apply`), so the results on
 Hamiltonians that are functions of a radial function in
-`TauCeti.Geometry.Symplectic.Liouville.RadialFunction` apply there.
+{module}`TauCeti.Geometry.Symplectic.Liouville.RadialFunction` apply there.
 
-The basic field is the Hamiltonian vector field `X_r` of the radial coordinate. On the cylindrical
+The basic field is the Hamiltonian vector field $`X_r` of the radial coordinate. On the cylindrical
 end:
 
-* `α(X_r) = -r`, since `α(X_r) = ω(Z, X_r) = -dr(Z)` and `dr(Z) = r`
-  (`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`); in
-  particular `X_r` vanishes nowhere there;
-* `X_r` is tangent to the levels of `r`, `dr(X_r) = 0`, as for every Hamiltonian vector field;
-* `X_r` is smooth on the cylindrical end
-  (`TauCeti.IsLiouvilleCompletion.contMDiffAt_hamiltonianVectorField_liouvilleRadialCoordinate`);
-* `X_{φ ∘ r} = φ'(r) X_r` wherever the Hamiltonian agrees with `φ ∘ r` near the point
-  (`TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`), so that
-  `α(X_{φ ∘ r}) = -r φ'(r)`;
-* `X_r` is invariant under the Liouville flow, `dψ_s(X_r) = X_r ∘ ψ_s`, as long as both points lie
-  on the cylindrical end
-  (`TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_hamiltonianVectorField_liouvilleRadialCoordinate`):
-  `ψ_s` multiplies both `ω` and `r` by `e^s`.
+* $`\alpha(X_r) = -r`, since $`\alpha(X_r) = \omega(Z, X_r) = -dr(Z)` and
+  $`\operatorname{dr}(Z) = r`
+  ({forward}`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`);
+  in particular $`X_r` vanishes nowhere there;
+* $`X_r` is tangent to the levels of $`r`, $`dr(X_r) = 0`, as for every Hamiltonian vector field;
+* $`X_r` is smooth on the cylindrical end
+  ({forward}`TauCeti.IsLiouvilleCompletion.contMDiffAt_hamiltonianVectorField_liouvilleRadialCoordinate`);
+* $`X_{\varphi \circ r} = \varphi'(r) X_r` wherever the Hamiltonian agrees with $`\varphi \circ r`
+  near the point
+  ({forward}`TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`), so that
+  $`\alpha(X_{\varphi \circ r}) = -r \varphi'(r)`;
+* $`X_r` is invariant under the Liouville flow, $`d\psi_s(X_r) = X_r \circ \psi_s`, as long as both
+  points lie on the cylindrical end
+  ({forward}`TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_hamiltonianVectorField_liouvilleRadialCoordinate`):
+  $`\psi_s` multiplies both $`\omega` and $`r` by $`e^s`.
 
-On the level `{r = c}` the field `X_r` is `-c` times the Reeb field of the contact form that `α`
-restricts to, and the Liouville flow identifies these levels with the boundary `∂W`, conjugating
-`X_r` with minus the Reeb field of `α|∂W`. The results below are stated for the intrinsic field
-`X_r`; the identification with the Reeb field is in
-`TauCeti.Geometry.Symplectic.Liouville.Reeb`.
+On the level $`\{r = c\}` the field $`X_r` is $`-c` times the Reeb field of the contact form that
+$`\alpha` restricts to, and the Liouville flow identifies these levels with the boundary
+$`\partial W`, conjugating $`X_r` with minus the Reeb field of $`\alpha|\partial W`. The results
+below are stated for the intrinsic field $`X_r`; the identification with the Reeb field is in
+{module -checked}`TauCeti.Geometry.Symplectic.Liouville.Reeb`.
 
-The integral curves of the Hamiltonian vector field of a function `H` with `H = φ ∘ r` on a region
-`{r > R}`, `R ≥ 1`, stay on the levels of `r` they start on
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_eq_of_isMIntegralCurve`), and on the
-level `c` they are the integral curves of `X_r` run at the constant speed `φ'(c)`. Although
-`X_r` is smooth only on the cylindrical end, its orbits on a level `c > 1` are determined by
-their initial point
-(`IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate`),
-as are the orbits outside `W` of every function smooth there
-(`IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`).
-Since the Liouville flow conjugates `X_r` on different levels, the periods of the closed orbits of
-`X_r` do not depend on the level
-(`IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_liouvilleRadialCoordinate_iff`).
-Hence, when `φ'(c) ≠ 0`, `H` has a `1`-periodic orbit on the level `c > R` exactly when `X_r` has
-a closed orbit of period `φ'(c)`, on any level
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`). For a Hamiltonian
-linear at infinity with a slope `a ≠ 0` that is not such a period, all `1`-periodic orbits lie in
-a compact set (`TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem`). This is the condition on
-the slopes imposed in the construction of symplectic homology; finiteness of the generators of the
-Floer complexes additionally needs a nondegeneracy assumption on the orbits, not treated here.
+The integral curves of the Hamiltonian vector field of a function $`H` with $`H = \varphi \circ r`
+on a region $`\{r > R\}`, $`R \ge 1`, stay on the levels of $`r` they start on
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_eq_of_isMIntegralCurve`), and on
+the level $`c` they are the integral curves of $`X_r` run at the constant speed $`\varphi'(c)`.
+Although $`X_r` is smooth only on the cylindrical end, its orbits on a level $`c > 1` are determined
+by their initial point
+({forward (full := TauCeti.IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate)}`IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate`),
+as are the orbits outside $`W` of every function smooth there
+({forward (full := TauCeti.IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem)}`IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`).
+Since the Liouville flow conjugates $`X_r` on different levels, the periods of the closed orbits of
+$`X_r` do not depend on the level
+({forward (full := TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_liouvilleRadialCoordinate_iff)}`IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_liouvilleRadialCoordinate_iff`).
+Hence, when $`\varphi'(c) \ne 0`, $`H` has a $`1`-periodic orbit on the level $`c > R` exactly when
+$`X_r` has a closed orbit of period $`\varphi'(c)`, on any level
+({forward}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`). For a
+Hamiltonian linear at infinity with a slope $`a \ne 0` that is not such a period, all $`1`-periodic
+orbits lie in a compact set ({forward}`TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem`).
+This is the condition on the slopes imposed in the construction of symplectic homology; finiteness
+of the generators of the Floer complexes additionally needs a nondegeneracy assumption on the
+orbits, not treated here.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`:
-  `α(X_r) = -r` on the cylindrical end.
-* `TauCeti.IsLiouvilleCompletion.contMDiffAt_hamiltonianVectorField_liouvilleRadialCoordinate`:
-  `X_r` is smooth on the cylindrical end.
-* `TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`:
-  `X_{φ ∘ r} = φ'(r) X_r` on the cylindrical end.
-* `TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_hamiltonianVectorField_liouvilleRadialCoordinate`:
-  the Liouville flow preserves `X_r` on the cylindrical end.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_eq_of_isMIntegralCurve`: the orbits
-  of a radial Hamiltonian stay on the levels of `r`.
-* `IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`: the orbits
-  outside `W` of a function smooth outside `W` are determined by their initial point.
-* `IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate`:
-  the orbits of `X_r` on a level `c > 1` are determined by their initial point.
-* `TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`: if `φ'(c) ≠ 0`, the
-  `1`-periodic orbits of `φ ∘ r` on the level `c` correspond to the closed orbits of `X_r` of period
-  `φ'(c)`.
-* `TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem`: the `1`-periodic orbits of a
-  Hamiltonian linear at infinity whose slope is not a period of `X_r` lie in a compact set.
+* {forward}`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`:
+  $`\alpha(X_r) = -r` on the cylindrical end.
+* {forward}`TauCeti.IsLiouvilleCompletion.contMDiffAt_hamiltonianVectorField_liouvilleRadialCoordinate`:
+  $`X_r` is smooth on the cylindrical end.
+* {forward}`TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`:
+  $`X_{\varphi \circ r} = \varphi'(r) X_r` on the cylindrical end.
+* {forward}`TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_hamiltonianVectorField_liouvilleRadialCoordinate`:
+  the Liouville flow preserves $`X_r` on the cylindrical end.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_eq_of_isMIntegralCurve`: the
+  orbits of a radial Hamiltonian stay on the levels of $`r`.
+* {forward (full := TauCeti.IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem)}`IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`:
+  the orbits outside $`W` of a function smooth outside $`W` are determined by their initial point.
+* {forward (full := TauCeti.IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate)}`IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate`:
+  the orbits of $`X_r` on a level $`c > 1` are determined by their initial point.
+* {forward}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`: if
+  $`\varphi'(c) \ne 0`, the $`1`-periodic orbits of $`\varphi \circ r` on the level $`c` correspond
+  to the closed orbits of $`X_r` of period $`\varphi'(c)`.
+* {forward}`TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem`: the $`1`-periodic orbits of a
+  Hamiltonian linear at infinity whose slope is not a period of $`X_r` lie in a compact set.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Hamiltonians linear at infinity and their periodic orbits).
 * A. Oancea, *A survey of Floer homology for manifolds with contact type boundary or symplectic
   homology*, Ensaios Matemáticos 7 (2004), Section 3.
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1.
 -/
 
@@ -124,9 +133,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M} {Z : (x : M) → TangentSpace I x}
   {x : M} {F : M → ℝ} {φ : ℝ → ℝ}
 
-/-- **The primitive on the radial field.** On the cylindrical end of a completion, the primitive
-`α` takes the value `-r` on the Hamiltonian vector field `X_r` of the radial coordinate:
-`α(X_r) = ω(Z, X_r) = -dr(Z) = -r`. -/
+/-- *The primitive on the radial field.* On the cylindrical end of a completion, the primitive
+{lean}`α` takes the value $`-r` on the Hamiltonian vector field $`X_r` of the radial coordinate:
+$`\alpha(X_r) = \omega(Z, X_r) = -dr(Z) = -r`. -/
 theorem apply_hamiltonianVectorField_liouvilleRadialCoordinate (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W) :
     α.val x ![ω.hamiltonianVectorField (liouvilleRadialCoordinate Z W) x] =
@@ -145,8 +154,8 @@ theorem hamiltonianVectorField_liouvilleRadialCoordinate_ne_zero
   rw [h0, ← SmoothForm.degreeOneEquiv_coe_apply, map_zero] at this
   linarith [one_le_liouvilleRadialCoordinate Z W x]
 
-/-- The Hamiltonian vector field `X_r` of the radial coordinate is smooth on the cylindrical end
-`M \ W` of a completion. -/
+/-- The Hamiltonian vector field $`X_r` of the radial coordinate is smooth on the cylindrical end
+$`M \setminus W` of a completion. -/
 theorem contMDiffAt_hamiltonianVectorField_liouvilleRadialCoordinate
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W) :
     ContMDiffAt I I.tangent (⊤ : ℕ∞)
@@ -156,8 +165,9 @@ theorem contMDiffAt_hamiltonianVectorField_liouvilleRadialCoordinate
       ((h.contMDiffAt_liouvilleRadialCoordinate hZ hx).of_le (by simp)))).congr_of_eventuallyEq
     (.of_forall fun y ↦ by simp only [SmoothTwoForm.hamiltonianVectorField_def])
 
-/-- **Hamiltonian vector fields of radial functions.** On the cylindrical end of a completion,
-if a Hamiltonian `F` agrees with `φ ∘ r` near `x`, then `X_F(x) = φ'(r x) X_r(x)`. -/
+/-- *Hamiltonian vector fields of radial functions.* On the cylindrical end of a completion, if a
+Hamiltonian {lean}`F` agrees with $`\varphi \circ r` near {lean}`x`, then
+$`X_F(x) = \varphi'(r x) X_r(x)`. -/
 theorem hamiltonianVectorField_eq_smul_of_eventuallyEq (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W)
     (hF : F =ᶠ[𝓝 x] φ ∘ liouvilleRadialCoordinate Z W)
@@ -168,8 +178,9 @@ theorem hamiltonianVectorField_eq_smul_of_eventuallyEq (h : IsLiouvilleCompletio
   rw [hF.hamiltonianVectorField_eq, SmoothTwoForm.hamiltonianVectorField_comp hφ
     ((h.contMDiffAt_liouvilleRadialCoordinate hZ hx).mdifferentiableAt (by simp))]
 
-/-- **The primitive on the field of a radial Hamiltonian.** On the cylindrical end of a
-completion, if a Hamiltonian `F` agrees with `φ ∘ r` near `x`, then `α(X_F) = -r φ'(r)` at `x`. -/
+/-- *The primitive on the field of a radial Hamiltonian.* On the cylindrical end of a completion, if
+a Hamiltonian {lean}`F` agrees with $`\varphi \circ r` near {lean}`x`, then
+$`\alpha(X_F) = -r \varphi'(r)` at {lean}`x`. -/
 theorem apply_hamiltonianVectorField_of_eventuallyEq (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W)
     (hF : F =ᶠ[𝓝 x] φ ∘ liouvilleRadialCoordinate Z W)
@@ -180,10 +191,11 @@ theorem apply_hamiltonianVectorField_of_eventuallyEq (h : IsLiouvilleCompletion 
     ((h.contMDiffAt_liouvilleRadialCoordinate hZ hx).mdifferentiableAt (by simp))
     (h.mvfderiv_liouvilleRadialCoordinate_apply hZ hx) hF hφ
 
-/-- **The Liouville flow preserves the radial field.** On a completion, the time-`s` map `ψ_s` of
-the Liouville flow carries the Hamiltonian vector field of the radial coordinate at a point `x` of
-the cylindrical end to the same field at `ψ_s x`, provided `ψ_s x` also lies on the cylindrical
-end: `ψ_s` multiplies both `ω` and `r` by `e^s` there, and `X^{e^s ω}_{e^s r} = X^ω_r`. -/
+/-- *The Liouville flow preserves the radial field.* On a completion, the time-{lean}`s` map
+$`\psi_s` of the Liouville flow carries the Hamiltonian vector field of the radial coordinate at a
+point {lean}`x` of the cylindrical end to the same field at $`\psi_s x`, provided $`\psi_s x` also
+lies on the cylindrical end: $`\psi_s` multiplies both {lean}`ω` and $`r` by $`e^s` there, and
+$`X^{e^s \omega}_{e^s r} = X^{\omega}_r`. -/
 theorem mfderiv_flowOf_hamiltonianVectorField_liouvilleRadialCoordinate
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {s : ℝ}
     (hx : x ∉ W) (hsx : flowOf Z s x ∉ W) :
@@ -212,10 +224,11 @@ theorem mfderiv_flowOf_hamiltonianVectorField_liouvilleRadialCoordinate
   rw [hψ]
   exact hnat
 
-/-- **The Liouville flow maps orbits of the radial field to orbits of the radial field.** On a
-completion, if `γ` is an integral curve of the Hamiltonian vector field `X_r` of the radial
-coordinate along the cylindrical end, and its image under the time-`s` map `ψ_s` of the Liouville
-flow also lies on the cylindrical end, then `ψ_s ∘ γ` is an integral curve of `X_r`. -/
+/-- *The Liouville flow maps orbits of the radial field to orbits of the radial field.* On a
+completion, if {lean}`γ` is an integral curve of the Hamiltonian vector field $`X_r` of the radial
+coordinate along the cylindrical end, and its image under the time-{lean}`s` map $`\psi_s` of the
+Liouville flow also lies on the cylindrical end, then $`\psi_s \circ \gamma` is an integral curve of
+$`X_r`. -/
 theorem isMIntegralCurve_flowOf_comp (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {s : ℝ} {γ : ℝ → M}
     (hγ : IsMIntegralCurve γ (ω.hamiltonianVectorField (liouvilleRadialCoordinate Z W)))
@@ -228,10 +241,10 @@ theorem isMIntegralCurve_flowOf_comp (h : IsLiouvilleCompletion ω α W)
   rw [h.flowOf_eq_globalFlowDiffeomorph hZ s]
   exact (Diffeomorph.contMDiff _).mdifferentiableAt (by simp)
 
-/-- **The periods of the radial field do not depend on the level.** On a completion, for levels
-`c, c' > 1` of the radial coordinate, the Hamiltonian vector field `X_r` of the radial coordinate
-has a `T`-periodic integral curve on the level `c` exactly when it has one on the level `c'`: the
-Liouville flow `ψ_{log (c' / c)}` carries one to the other. -/
+/-- *The periods of the radial field do not depend on the level.* On a completion, for levels
+$`c, c' > 1` of the radial coordinate, the Hamiltonian vector field $`X_r` of the radial coordinate
+has a {lean}`T`-periodic integral curve on the level {lean}`c` exactly when it has one on the level
+{lean}`c'`: the Liouville flow $`\psi_{\log (c' / c)}` carries one to the other. -/
 theorem exists_periodic_hamiltonianVectorField_liouvilleRadialCoordinate_iff
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {c c' T : ℝ}
     (hc : 1 < c) (hc' : 1 < c') :
@@ -264,8 +277,8 @@ theorem exists_periodic_hamiltonianVectorField_liouvilleRadialCoordinate_iff
 
 variable {R c : ℝ}
 
-/-- A function that agrees with `φ ∘ r` on the region `{r > R}` agrees with it near each point of
-that region. -/
+/-- A function that agrees with $`\varphi \circ r` on the region $`\{r > R\}` agrees with it near
+each point of that region. -/
 theorem eventuallyEq_comp_liouvilleRadialCoordinate_of_lt (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -274,8 +287,9 @@ theorem eventuallyEq_comp_liouvilleRadialCoordinate_of_lt (h : IsLiouvilleComple
   filter_upwards [(isOpen_lt continuous_const (h.continuous_liouvilleRadialCoordinate hZ)).mem_nhds
     hx] with y hy using hF y hy
 
-/-- On the region `{r > R}`, `R ≥ 1`, where a Hamiltonian agrees with `φ ∘ r`, its Hamiltonian
-vector field is `φ'(r) X_r` at each point `x` with `φ` differentiable at `r(x)`. -/
+/-- On the region $`\{r > R\}`, $`R \ge 1`, where a Hamiltonian agrees with $`\varphi \circ r`, its
+Hamiltonian vector field is $`\varphi'(r) X_r` at each point {lean}`x` with {lean}`φ` differentiable
+at $`r(x)`. -/
 theorem hamiltonianVectorField_eq_smul_of_lt (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -288,8 +302,8 @@ theorem hamiltonianVectorField_eq_smul_of_lt (h : IsLiouvilleCompletion ω α W)
     (h.notMem_of_lt_liouvilleRadialCoordinate hZ hR hx)
     (h.eventuallyEq_comp_liouvilleRadialCoordinate_of_lt hZ hF hx) hφ
 
-/-- The part of a level `c` of the radial coordinate inside a region `{r > R}` with `R < c` is the
-whole level `{r = c}`, so it is closed. -/
+/-- The part of a level {lean}`c` of the radial coordinate inside a region $`\{r > R\}` with
+$`R < c` is the whole level $`\{r = c\}`, so it is closed. -/
 theorem isClosed_setOf_lt_and_liouvilleRadialCoordinate_eq (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : R < c) :
     IsClosed {y | R < liouvilleRadialCoordinate Z W y ∧ liouvilleRadialCoordinate Z W y = c} := by
@@ -300,11 +314,12 @@ theorem isClosed_setOf_lt_and_liouvilleRadialCoordinate_eq (h : IsLiouvilleCompl
   rintro rfl
   exact hc
 
-/-- **Orbits of radial Hamiltonians stay on the levels of the radial coordinate.** On a
-completion, let `F` agree with `φ ∘ r` on the region `{r > R}`, `R ≥ 1`, with `φ` differentiable
-on `(R, ∞)`. Then an integral curve of the Hamiltonian vector field of `F` which meets the region
-`{r > R}` stays on the level of `r` it meets it on: the radial coordinate is a radial function on
-that region (`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`). -/
+/-- *Orbits of radial Hamiltonians stay on the levels of the radial coordinate.* On a completion,
+let {lean}`F` agree with $`\varphi \circ r` on the region $`\{r > R\}`, $`R \ge 1`, with {lean}`φ`
+differentiable on $`(R, \infty)`. Then an integral curve of the Hamiltonian vector field of
+{lean}`F` which meets the region $`\{r > R\}` stays on the level of $`r` it meets it on: the radial
+coordinate is a radial function on that region
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`). -/
 theorem liouvilleRadialCoordinate_eq_of_isMIntegralCurve (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -321,11 +336,11 @@ theorem liouvilleRadialCoordinate_eq_of_isMIntegralCurve (h : IsLiouvilleComplet
     (h.isClosed_setOf_lt_and_liouvilleRadialCoordinate_eq hZ ht₀) t).2
 
 omit [I.Boundaryless] in
-/-- **Uniqueness of Hamiltonian orbits on the cylindrical end.** Let `K` be `C²` at every point
-outside the Liouville domain, such as the radial coordinate or a function of it. Two integral curves
-of the Hamiltonian vector field `X_K` which agree at time `0` agree everywhere, as soon as the first
-stays outside the Liouville domain: `X_K` need not be smooth on `W`, but it is `C¹` along that
-curve, which is all that uniqueness of integral curves uses. -/
+/-- *Uniqueness of Hamiltonian orbits on the cylindrical end.* Let {lean}`K` be $`C^2` at every
+point outside the Liouville domain, such as the radial coordinate or a function of it. Two integral
+curves of the Hamiltonian vector field $`X_K` which agree at time $`0` agree everywhere, as soon as
+the first stays outside the Liouville domain: $`X_K` need not be smooth on {lean}`W`, but it is
+$`C^1` along that curve, which is all that uniqueness of integral curves uses. -/
 theorem eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem
     (h : IsLiouvilleCompletion ω α W) {K : M → ℝ} (hK : ∀ y ∉ W, ContMDiffAt I 𝓘(ℝ) 2 K y)
     {δ δ' : ℝ → M} (hδ : IsMIntegralCurve δ (ω.hamiltonianVectorField K))
@@ -341,10 +356,10 @@ theorem eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem
   exact (h.isNondegenerate.contMDiffAt_hamiltonianVectorField_uncurry (by simp) hH).comp (δ t)
     (contMDiffAt_const.prodMk contMDiffAt_id)
 
-/-- **Uniqueness of the orbits of the radial field.** Two integral curves of the radial field
-`X_r` which agree at time `0` agree everywhere, as soon as the first stays on a level `c > 1` of
-the radial coordinate. The field `X_r` is smooth only on the cylindrical end, which that level
-lies in (`eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`). -/
+/-- *Uniqueness of the orbits of the radial field.* Two integral curves of the radial field
+$`X_r` which agree at time $`0` agree everywhere, as soon as the first stays on a level $`c > 1` of
+the radial coordinate. The field $`X_r` is smooth only on the cylindrical end, which that level
+lies in ({name}`eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`). -/
 theorem eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (hc : 1 < c)
     {δ δ' : ℝ → M}
@@ -355,12 +370,13 @@ theorem eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleRadialCoordinate
     (fun _ hy ↦ (h.contMDiffAt_liouvilleRadialCoordinate hZ hy).of_le (by simp)) hδ hδ'
     (fun τ ↦ (h.one_lt_liouvilleRadialCoordinate_iff hZ).1 ((hδc τ).symm ▸ hc)) h0
 
-/-- **Periodic orbits of radial Hamiltonians.** On a completion, let `F` agree with `φ ∘ r` on
-the region `{r > R}`, `R ≥ 1`, and let `c > R` be a level at which `φ` is differentiable with
-`φ'(c) ≠ 0`. Then `F` has a `1`-periodic orbit on the level `c` of the radial coordinate exactly
-when the Hamiltonian vector field `X_r` of the radial coordinate has a `φ'(c)`-periodic integral
-curve on some, equivalently any, level `c' > 1`. On the level `c` the orbits of `F` are those of
-`X_r` run at speed `φ'(c)`, and the Liouville flow moves them between levels. -/
+/-- *Periodic orbits of radial Hamiltonians.* On a completion, let {lean}`F` agree with
+$`\varphi \circ r` on the region $`\{r > R\}`, $`R \ge 1`, and let $`c > R` be a level at which
+{lean}`φ` is differentiable with $`\varphi'(c) \ne 0`. Then {lean}`F` has a $`1`-periodic orbit on
+the level {lean}`c` of the radial coordinate exactly when the Hamiltonian vector field $`X_r` of the
+radial coordinate has a $`\varphi'(c)`-periodic integral curve on some, equivalently any, level
+$`c' > 1`. On the level {lean}`c` the orbits of {lean}`F` are those of $`X_r` run at speed
+$`\varphi'(c)`, and the Liouville flow moves them between levels. -/
 theorem exists_periodic_hamiltonianVectorField_iff (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -386,11 +402,11 @@ theorem exists_periodic_hamiltonianVectorField_iff (h : IsLiouvilleCompletion ω
 
 end IsLiouvilleCompletion
 
-/-- **Periodic orbits of Hamiltonians linear at infinity lie in a compact set** when the slope is
-not a period. On a completion of the Liouville domain `W`, let `F` be linear at infinity with
-slope `a ≠ 0`, and suppose that the Hamiltonian vector field `X_r` of the radial coordinate has no
-`a`-periodic integral curve on some level `c' > 1` (equivalently, on any such level). Then a
-compact set contains every `1`-periodic orbit of `F`. -/
+/-- *Periodic orbits of Hamiltonians linear at infinity lie in a compact set* when the slope is not
+a period. On a completion of the Liouville domain {lean}`W`, let {lean}`F` be linear at infinity
+with slope $`a \ne 0`, and suppose that the Hamiltonian vector field $`X_r` of the radial coordinate
+has no {lean}`a`-periodic integral curve on some level $`c' > 1` (equivalently, on any such level).
+Then a compact set contains every $`1`-periodic orbit of {lean}`F`. -/
 theorem IsLinearAtInfinity.exists_isCompact_forall_mem {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I (⊤ : ℕ∞) M]

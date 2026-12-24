@@ -8,49 +8,53 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.ConnectedFiber
 public import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Submersion
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic forms descended along submersions
 
-Let `f : M → M'` be a surjective smooth submersion from a boundaryless manifold, and let `σ` be a
-smooth two-form on `M` that is basic for `f` (`TauCeti.RoughForm.IsBasic`). Then `σ` is the
-pullback of a unique smooth two-form `β` on `M'`, its descent
-`TauCeti.SmoothForm.descendedForm`. This file determines when `β` is symplectic.
+Let $`f : M \to M'` be a surjective smooth submersion from a boundaryless manifold, and let
+$`\sigma` be a smooth two-form on $`M` that is basic for $`f` ({name}`TauCeti.RoughForm.IsBasic`).
+Then $`\sigma` is the pullback of a unique smooth two-form $`\beta` on $`M'`, its descent
+{name}`TauCeti.SmoothForm.descendedForm`. This file determines when $`\beta` is symplectic.
 
-Since `σ_x(u, w) = β_(f x)(df_x u, df_x w)` and `df_x` is surjective, a vector `u` lies in the
-kernel of `σ_x` exactly when `df_x u` lies in the kernel of `β_(f x)`. So `β` is nondegenerate
-exactly when the kernel of `σ_x` is the kernel of `df_x` at every point
-(`TauCeti.SmoothTwoForm.isNondegenerate_descendedForm_iff`). As descent detects closedness, `β` is
-symplectic exactly when `σ` is closed and has these kernels
-(`TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`).
+Since $`\sigma_x(u, w) = \beta_{f x}(df_x u, df_x w)` and $`df_x` is surjective, a vector $`u` lies
+in the kernel of $`\sigma_x` exactly when $`df_x u` lies in the kernel of $`\beta_{f x}`. So
+$`\beta` is nondegenerate exactly when the kernel of $`\sigma_x` is the kernel of $`df_x` at every
+point ({forward}`TauCeti.SmoothTwoForm.isNondegenerate_descendedForm_iff`). As descent detects
+closedness, $`\beta` is symplectic exactly when $`\sigma` is closed and has these kernels
+({forward}`TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`).
 
-This is the final step of symplectic reduction: on a regular level `Z = μ⁻¹(c)` of a moment map
-with free and proper stabilizer action, the restriction of the symplectic form is closed, basic for
-the orbit projection `Z → Z / G_c`, and has kernel the tangent spaces of the orbits, which are the
-kernels of the derivative of the projection; its descent is the reduced symplectic form.
+This is the final step of symplectic reduction: on a regular level $`Z = \mu^{-1}(c)` of a moment
+map with free and proper stabilizer action, the restriction of the symplectic form is closed, basic
+for the orbit projection $`Z \to Z / G_c`, and has kernel the tangent spaces of the orbits, which
+are the kernels of the derivative of the projection; its descent is the reduced symplectic form.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.isBasic_of_mpullback_eq_of_ker_mfderiv_le`: an invariant two-form whose
-  kernels contain the vertical vectors is basic.
-* `TauCeti.SmoothTwoForm.existsUnique_isSymplectic_mpullback_eq_of_isPreconnected`: along a
+* {forward}`TauCeti.SmoothTwoForm.isBasic_of_mpullback_eq_of_ker_mfderiv_le`: an invariant two-form
+  whose kernels contain the vertical vectors is basic.
+* {forward}`TauCeti.SmoothTwoForm.existsUnique_isSymplectic_mpullback_eq_of_isPreconnected`: along a
   surjective submersion with preconnected fibres, a closed two-form whose kernels are the vertical
   spaces descends to a unique symplectic form, with no group action along the fibres.
-* `TauCeti.SmoothTwoForm.existsUnique_isSymplectic_mpullback_eq`: a closed basic two-form with
-  these kernels descends to a unique symplectic form.
-* `TauCeti.SmoothTwoForm.eval₂_descendedForm_mfderiv`: the descent evaluates on images under the
-  derivative of `f` as the form.
-* `TauCeti.SmoothTwoForm.isNondegenerate_descendedForm_iff`: the descent of a basic two-form is
-  nondegenerate exactly when the kernel of the form is the kernel of the derivative of `f`.
-* `TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`: the descent is symplectic exactly when
-  the form is moreover closed.
+* {forward}`TauCeti.SmoothTwoForm.existsUnique_isSymplectic_mpullback_eq`: a closed basic two-form
+  with these kernels descends to a unique symplectic form.
+* {forward}`TauCeti.SmoothTwoForm.eval₂_descendedForm_mfderiv`: the descent evaluates on images
+  under the derivative of $`f` as the form.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_descendedForm_iff`: the descent of a basic
+  two-form is nondegenerate exactly when the kernel of the form is the kernel of the derivative of
+  $`f`.
+* {forward}`TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`: the descent is symplectic exactly
+  when the form is moreover closed.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 23 (the Marsden–Weinstein–Meyer theorem: the reduced form as the
   descent of the restricted form).
-* Jerrold Marsden and Alan Weinstein, *Reduction of symplectic manifolds with symmetry*, Reports
+* Jerrold Marsden and Alan Weinstein, _Reduction of symplectic manifolds with symmetry_, Reports
   on Mathematical Physics 5 (1974), 121–130.
 -/
 
@@ -72,18 +76,19 @@ variable {E H M E' H' M' : Type*}
   [TopologicalSpace M'] [ChartedSpace H' M'] {I' : ModelWithCorners ℝ E' H'}
   [IsManifold I ∞ M] {f : M → M'}
 
-/-- A two-form whose null space at `x` contains the kernel of the derivative of `f` at `x` vanishes
-at `x` as soon as one of its two arguments is vertical. -/
+/-- A two-form whose null space at {lean}`x` contains the kernel of the derivative of {lean}`f` at
+{lean}`x` vanishes at {lean}`x` as soon as one of its two arguments is vertical. -/
 theorem apply_eq_zero_of_ker_mfderiv_le {σ : SmoothTwoForm I M} {x : M}
     (hker : (mfderiv I I' f x).ker ≤ LinearMap.ker (σ.bilinFormAt x))
     (v : Fin 2 → TangentSpace I x) {j : Fin 2} (hj : mfderiv I I' f x (v j) = 0) :
     σ.val x v = 0 :=
   apply_eq_zero_of_le_ker_bilinFormAt hker v hj
 
-/-- **Invariant two-forms with vertical null directions are basic.** Let `f` be differentiable and
-let `τ` be a family of differentiable self-maps of `M` over `f` (`f ∘ τ i = f`) that is transitive
-on the fibres of `f`. A two-form `σ` invariant under every `τ i` whose kernel at each point contains
-the kernel of the derivative of `f` is basic for `f`. -/
+/-- *Invariant two-forms with vertical null directions are basic.* Let {lean}`f` be differentiable
+and let {lean}`τ` be a family of differentiable self-maps of {lean}`M` over {lean}`f`
+($`f \circ \tau i = f`) that is transitive on the fibres of {lean}`f`. A two-form {lean}`σ`
+invariant under every $`\tau i` whose kernel at each point contains the kernel of the derivative of
+{lean}`f` is basic for {lean}`f`. -/
 theorem isBasic_of_mpullback_eq_of_ker_mfderiv_le {ι : Type*} {τ : ι → M → M}
     (hf : MDifferentiable I I' f) (hτ : ∀ i, MDifferentiable I I (τ i)) (hfτ : ∀ i, f ∘ τ i = f)
     (hτf : ∀ x y, f x = f y → x = y ∨ ∃ i, τ i x = y) {σ : SmoothTwoForm I M}
@@ -106,17 +111,17 @@ variable {E H M E' H' M' : Type*}
   {f : M → M'} {hf : IsSubmersion I I' ∞ f} {hsurj : Surjective f} {σ : SmoothTwoForm I M}
   {hσ : RoughForm.IsBasic (V := ℝ) I' f σ.val}
 
-/-- The descent `β` of a basic two-form `σ` evaluates on images under the derivative of `f` as
-`σ`: `σ_x(u, w) = β_(f x)(df_x u, df_x w)`. -/
+/-- The descent $`\beta` of a basic two-form {lean}`σ` evaluates on images under the derivative of
+{lean}`f` as {lean}`σ`: $`\sigma_x(u, w) = \beta_{f x}(df_x u, df_x w)`. -/
 theorem eval₂_descendedForm_mfderiv (x : M) (u w : TangentSpace I x) :
     SmoothBundleForm.eval₂ (SmoothForm.descendedForm hf hsurj σ hσ) (f x)
         (mfderiv I I' f x u) (mfderiv I I' f x w) =
       SmoothBundleForm.eval₂ σ x u w := by
   rw [← SmoothForm.eval₂_mpullback f hf.contMDiff, SmoothForm.mpullback_descendedForm]
 
-/-- **The descended form is nondegenerate exactly when the kernels match.** The descent of a
-two-form `σ` basic for a surjective smooth submersion `f` is nondegenerate exactly when, at every
-point `x`, the kernel of `σ_x` is the kernel of the derivative of `f` at `x`. -/
+/-- *The descended form is nondegenerate exactly when the kernels match.* The descent of a two-form
+{lean}`σ` basic for a surjective smooth submersion {lean}`f` is nondegenerate exactly when, at every
+point $`x`, the kernel of $`\sigma_x` is the kernel of the derivative of {lean}`f` at $`x`. -/
 theorem isNondegenerate_descendedForm_iff :
     IsNondegenerate (SmoothForm.descendedForm hf hsurj σ hσ) ↔
       ∀ x, LinearMap.ker (σ.bilinFormAt x) = (mfderiv I I' f x).ker := by
@@ -125,9 +130,9 @@ theorem isNondegenerate_descendedForm_iff :
       (η := SmoothForm.descendedForm hf hsurj σ hσ) hf.contMDiff hsurj
       (hf.surjective_mfderiv (by simp)))
 
-/-- **Symplectic descent.** The descent of a two-form `σ` basic for a surjective smooth
-submersion `f` is symplectic exactly when `σ` is closed and, at every point `x`, the kernel of
-`σ_x` is the kernel of the derivative of `f` at `x`. -/
+/-- *Symplectic descent.* The descent of a two-form {lean}`σ` basic for a surjective smooth
+submersion {lean}`f` is symplectic exactly when {lean}`σ` is closed and, at every point $`x`, the
+kernel of $`\sigma_x` is the kernel of the derivative of {lean}`f` at $`x`. -/
 theorem isSymplectic_descendedForm_iff :
     IsSymplectic (SmoothForm.descendedForm hf hsurj σ hσ) ↔
       SmoothForm.IsClosed σ ∧
@@ -148,10 +153,10 @@ variable {E H Z E' H' Q : Type*}
 
 variable [I.Boundaryless]
 
-/-- **Existence and uniqueness of the descended symplectic form.** For a surjective smooth
-submersion `p` out of a manifold whose model has no boundary, and a closed basic two-form `σ`
-whose null space at every point is the kernel of the derivative of `p`, there is exactly one
-symplectic two-form `η` with `p^* η = σ`. -/
+/-- *Existence and uniqueness of the descended symplectic form.* For a surjective smooth submersion
+{lean}`p` out of a manifold whose model has no boundary, and a closed basic two-form {lean}`σ` whose
+null space at every point is the kernel of the derivative of {lean}`p`, there is exactly one
+symplectic two-form $`\eta` with $`p^* \eta = \sigma`. -/
 theorem existsUnique_isSymplectic_mpullback_eq (hp : IsSubmersion I J ∞ p)
     (hsurj : Surjective p) (hσ : σ.IsClosed)
     (hbasic : RoughForm.IsBasic (V := ℝ) (k := 2) J p σ.val)
@@ -162,12 +167,13 @@ theorem existsUnique_isSymplectic_mpullback_eq (hp : IsSubmersion I J ∞ p)
       SmoothForm.mpullback_descendedForm⟩,
     fun _ h ↦ SmoothForm.eq_descendedForm_iff.mpr h.2⟩
 
-/-- **Symplectic descent along a submersion with connected fibres.** For a surjective smooth
-submersion `p` out of a manifold whose model has no boundary, with preconnected fibres, and a
-closed two-form `σ` whose null space at every point is the kernel of the derivative of `p`, there
-is exactly one symplectic two-form `η` with `p^* η = σ`. No symmetry along the fibres is assumed:
-closedness makes `σ` basic (`TauCeti.SmoothForm.IsClosed.isBasic`). This is the reduction of a
-presymplectic form by its characteristic foliation when the leaves are the fibres of `p`. -/
+/-- *Symplectic descent along a submersion with connected fibres.* For a surjective smooth
+submersion {lean}`p` out of a manifold whose model has no boundary, with preconnected fibres, and a
+closed two-form {lean}`σ` whose null space at every point is the kernel of the derivative of
+{lean}`p`, there is exactly one symplectic two-form $`\eta` with $`p^* \eta = \sigma`. No symmetry
+along the fibres is assumed: closedness makes {lean}`σ` basic
+({name}`TauCeti.SmoothForm.IsClosed.isBasic`). This is the reduction of a presymplectic form by its
+characteristic foliation when the leaves are the fibres of {lean}`p`. -/
 theorem existsUnique_isSymplectic_mpullback_eq_of_isPreconnected (hp : IsSubmersion I J ∞ p)
     (hsurj : Surjective p) (hconn : ∀ q, IsPreconnected (p ⁻¹' {q})) (hσ : σ.IsClosed)
     (hker : ∀ z, LinearMap.ker (σ.bilinFormAt z) = (mfderiv I J p z).ker) :

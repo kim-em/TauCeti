@@ -17,16 +17,17 @@ set_option doc.verso true
 
 Let $`V \subseteq M` be a Liouville subdomain of a symplectic manifold, with Liouville field $`Z`,
 and let $`\rho` be the radial coordinate of a collar $`U` of its boundary
-({name}`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`): $`d\rho(Z) = \rho` on $`U`, and a point of
-$`U` lies in $`V` exactly when $`\rho \le 1`. For a profile $`\varphi : \mathbb{R} \to \mathbb{R}`
-that is constant on $`(-\infty, a]` and on $`[b, \infty)`, with $`a \le 1 \le b`, the *step
-Hamiltonian* ({forward}`TauCeti.stepHamiltonian`) is $`\varphi \circ \rho` on $`U`, $`\varphi a` on
-the rest of $`V` and $`\varphi b` outside $`V \cup U`. It is nearly constant inside $`V`, rises
-across the collar and is constant outside: it is the Hamiltonian from which the Viterbo transfer map
-of the subdomain $`V` is built.
+({name}`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`): $`d\rho(Z) = \rho` on $`U`, and a
+point of $`U` lies in $`V` exactly when $`\rho \le 1`. For a profile
+$`\varphi : \mathbb{R} \to \mathbb{R}` that is constant on $`(-\infty, a]` and on $`[b, \infty)`,
+with $`a \le 1 \le b`, the *step Hamiltonian* ({forward}`TauCeti.stepHamiltonian`) is
+$`\varphi \circ \rho` on $`U`, $`\varphi a` on the rest of $`V` and $`\varphi b` outside
+$`V \cup U`. It is nearly constant inside $`V`, rises across the collar and is constant outside: it
+is the Hamiltonian from which the Viterbo transfer map of the subdomain $`V` is built.
 
-When the band $`\{a \le \rho \le b\}` of $`U` is closed and $`\partial V \subseteq U`, the step Hamiltonian is
-locally constant off $`U` ({forward}`TauCeti.stepHamiltonian_eventuallyEq_of_notMem_of_mem`,
+When the band $`\{a \le \rho \le b\}` of $`U` is closed and $`\partial V \subseteq U`, the step
+Hamiltonian is locally constant off $`U`
+({forward}`TauCeti.stepHamiltonian_eventuallyEq_of_notMem_of_mem`,
 {forward}`TauCeti.stepHamiltonian_eventuallyEq_of_notMem_of_notMem`), hence as smooth as $`\varphi`
 and $`\rho` ({forward}`TauCeti.contMDiff_stepHamiltonian`). The collar of a Liouville domain whose
 boundary is the image of a compact hypersurface satisfies these hypotheses for every band inside the
@@ -42,14 +43,16 @@ and let $`l` be a threshold with $`-\varphi b < l < -\varphi a` that the action 
 bends clear at the periods of the closed orbits of $`X_{\rho}` on the levels of $`U`
 ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_gt_of_convexOn`,
 {name}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_eq_or_lt_of_concaveOn`).
-Then the action $`-\int_\gamma \alpha - \int_0^1 F(\gamma(t))\,dt` of a $`1`-periodic orbit $`\gamma` is greater than $`l`
-exactly when $`\gamma` lies in the inner region $`(V \setminus U) \cup \{x \in U \mid \rho(x) \le c_0\}`, and less than $`l`
-exactly when it lies outside it
+Then the action $`-\int_\gamma \alpha - \int_0^1 F(\gamma(t))\,dt` of a $`1`-periodic orbit
+$`\gamma` is greater than $`l` exactly when $`\gamma` lies in the inner region
+$`(V \setminus U) \cup \{x \in U \mid \rho(x) \le c_0\}`, and less than $`l` exactly when it lies
+outside it
 ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.lt_neg_pathIntegral_sub_integral_stepHamiltonian_iff`,
 {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_stepHamiltonian_lt_iff`).
 This separation of the generators by action lets the action filtration of the Floer complex of the
-step Hamiltonian split off the generators in the inner region $`(V \setminus U) \cup \{x \in U \mid \rho(x) \le c_0\}`, which
-approximates $`V` when $`c_0` is close to $`1`, as the Viterbo transfer map requires.
+step Hamiltonian split off the generators in the inner region
+$`(V \setminus U) \cup \{x \in U \mid \rho(x) \le c_0\}`, which approximates $`V` when $`c_0` is
+close to $`1`, as the Viterbo transfer map requires.
 
 ## Main definitions
 
@@ -212,11 +215,11 @@ variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [IsManifold I (�
 domain with Liouville field {lean}`Z`, and let $`\iota : S \to M` be a smooth injective immersion of
 a nonempty compact boundaryless manifold of one dimension less onto the boundary of {lean}`V`. Then
 for some $`\varepsilon > 0` the boundary has an open collar $`U` with a radial function $`\rho` of
-{lean}`Z`, smooth on $`U`, with $`\rho = 1` on $`\partial V`, $`V \cap U = \{\rho \le 1\}`, compact levels
-$`\{y \in U \mid \rho(y) = c\}` and compact bands $`\{y \in U \mid c \le \rho(y) \le d\}` for $`e^{-\varepsilon} < c` and
-$`d < e^{\varepsilon}`, such that for every smooth profile $`\varphi` constant on $`(-\infty, a]`
-and on $`[b, \infty)`, with $`e^{-\varepsilon} < a \le 1 \le b < e^{\varepsilon}`, the step
-Hamiltonian is smooth. -/
+{lean}`Z`, smooth on $`U`, with $`\rho = 1` on $`\partial V`, $`V \cap U = \{\rho \le 1\}`, compact
+levels $`\{y \in U \mid \rho(y) = c\}` and compact bands $`\{y \in U \mid c \le \rho(y) \le d\}` for
+$`e^{-\varepsilon} < c` and $`d < e^{\varepsilon}`, such that for every smooth profile $`\varphi`
+constant on $`(-\infty, a]` and on $`[b, \infty)`, with
+$`e^{-\varepsilon} < a \le 1 \le b < e^{\varepsilon}`, the step Hamiltonian is smooth. -/
 theorem exists_contMDiff_stepHamiltonian [Nonempty S] [CompactSpace S]
     (h : IsLiouvilleDomain ω α V) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιs : ∀ s, Injective (mfderiv J I ι s)) (hιi : Injective ι)
@@ -252,11 +255,11 @@ variable [FiniteDimensional ℝ E] [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothT
 {lean}`ρ` be differentiable on {lean}`U` with closed levels in {lean}`U`, and {lean}`φ` be
 differentiable on $`\rho(U)`, constant on $`(-\infty, a]` and on $`[b, \infty)` with
 $`a \le 1 \le b`. Let {lean}`V` be closed with $`\partial V \subseteq U`, let a point of {lean}`U`
-lie in {lean}`V` exactly when $`\rho \le 1`, and let the band {lean}`{x ∈ U | a ≤ ρ x ≤ b}` be closed. An
-integral curve of the Hamiltonian vector field of the step Hamiltonian off {lean}`U` at one time is
-constant: it never enters {lean}`U`, since an orbit meeting {lean}`U` stays on a level of {lean}`ρ`
-in {lean}`U`, and off {lean}`U` the Hamiltonian is locally constant, so its vector field vanishes
-along the curve. -/
+lie in {lean}`V` exactly when $`\rho \le 1`, and let the band
+$`\{x \in U \mid a \le \rho(x) \le b\}` be closed. An integral curve of the Hamiltonian vector field
+of the step Hamiltonian off {lean}`U` at one time is constant: it never enters {lean}`U`, since an
+orbit meeting {lean}`U` stays on a level of {lean}`ρ` in {lean}`U`, and off {lean}`U` the
+Hamiltonian is locally constant, so its vector field vanishes along the curve. -/
 theorem apply_eq_of_isMIntegralCurve_stepHamiltonian (hω : ω.IsNondegenerate) (hU : IsOpen U)
     (hρ : ∀ y ∈ U, MDifferentiableAt I 𝓘(ℝ) ρ y) (hφ : ∀ y ∈ U, DifferentiableAt ℝ φ (ρ y))
     (hlev : ∀ c, IsClosed {y | y ∈ U ∧ ρ y = c}) (hφa : ∀ r ≤ a, φ r = φ a)
@@ -353,11 +356,11 @@ include hZ in
 /-- *The orbits of the step Hamiltonian with action above the threshold are those in the inner
 region.* Let {lean}`V` be closed with $`\partial V \subseteq U`, where {lean}`U` is open and a point
 of {lean}`U` lies in {lean}`V` exactly when $`\rho \le 1`. Let {lean}`ρ` be a radial function of the
-Liouville field on {lean}`U`, $`d\rho(Z) = \rho`, with closed levels and closed band $`\{a \le \rho \le b\}` in
-{lean}`U`. Let the profile {lean}`φ` be differentiable on $`\rho(U)`, constant on $`(-\infty, a]`
-and on $`[b, \infty)`, convex and nondecreasing on $`[a, c_0]` and concave and nondecreasing on
-$`[c_0, b]`, where $`a < c_0 < b` and $`a \le 1 \le b`. Let {lean}`l` be a threshold with
-$`-\varphi b < l < -\varphi a` that the action bounds of the two bends clear:
+Liouville field on {lean}`U`, $`d\rho(Z) = \rho`, with closed levels and closed band
+$`\{a \le \rho \le b\}` in {lean}`U`. Let the profile {lean}`φ` be differentiable on $`\rho(U)`,
+constant on $`(-\infty, a]` and on $`[b, \infty)`, convex and nondecreasing on $`[a, c_0]` and
+concave and nondecreasing on $`[c_0, b]`, where $`a < c_0 < b` and $`a \le 1 \le b`. Let {lean}`l`
+be a threshold with $`-\varphi b < l < -\varphi a` that the action bounds of the two bends clear:
 $`l < a \varphi'(c) - \varphi(a)` for every level $`c \in [a, c_0]`, and
 $`b \varphi'(c) - \varphi(b) < l` for every level $`c \in [c_0, b]`, on which $`\varphi'(c) > 0` and
 {lean}`U` carries a $`\varphi'(c)`-periodic orbit of $`X_{\rho}`. Then a $`1`-periodic orbit

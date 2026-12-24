@@ -15,93 +15,97 @@ public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.LinearAlgebra.Complex.LinearPart
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise and integrated energy for curves into almost complex manifolds
 
-This file lifts the energy theory of $J$-holomorphic curves from normed vector spaces
-(`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Basic` and `Integral.lean`) to smooth manifolds.
-Given a manifold $M$ carrying a smooth two-form $\omega$ (`TauCeti.SmoothTwoForm`) and a smooth
-almost complex structure $J$ (`TauCeti.SmoothAlmostComplexStructure`), we define:
+This file lifts the energy theory of $`J`-holomorphic curves from normed vector spaces
+({module}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Basic` and the companion integral file of
+the same directory) to smooth manifolds. Given a manifold $`M` carrying a smooth two-form $`\omega`
+({name}`TauCeti.SmoothTwoForm`) and a smooth almost complex structure $`J`
+({name}`TauCeti.SmoothAlmostComplexStructure`), we define:
 
-1. **Pointwise energy density.** For a real-linear map $F : \mathbb{R}^2 \to T_x M$ from the
+1. *Pointwise energy density.* For a real-linear map $`F : \mathbb{R}^2 \to T_x M` from the
    standard complex line into a tangent space, its metric energy density is
-   $$e(F) = \omega_x(F(\partial_s), J_x(F(\partial_s))) +
-     \omega_x(F(\partial_t), J_x(F(\partial_t))).$$
-   When $\omega$ is fiberwise nondegenerate, this agrees with
-   `TauCeti.SymplecticForm.stdComplexLineEnergyDensity` on the tangent space $T_x M$.
+   $$`e(F) = \omega_x(F(\partial_s), J_x(F(\partial_s))) + \omega_x(F(\partial_t), J_x(F(\partial_t))).`
+   When $`\omega` is fiberwise nondegenerate, this agrees with
+   {name}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity` on the tangent space $`T_x M`.
 
-2. **The energy--area identity.** When $F$ is complex-linear (or when $u : \mathbb{R}^2 \to M$ is
-   pseudoholomorphic at $z$), the energy density equals twice the symplectic area density:
-   $$e(du_z) = 2 \omega_{u(z)}(du_z(\partial_s), du_z(\partial_t)).$$
+2. *The energy--area identity.* When $`F` is complex-linear (or when $`u : \mathbb{R}^2 \to M` is
+   pseudoholomorphic at $`z`), the energy density equals twice the symplectic area density:
+   $$`e(du_z) = 2 \omega_{u(z)}(du_z(\partial_s), du_z(\partial_t)).`
 
-3. **The Wirtinger identity and inequality on manifolds.** For an invariant pair,
-   $$e(F) - 2 \omega_x(F(\partial_s), F(\partial_t)) =
-     \omega_x(F(\partial_s) + J_x(F(\partial_t)), J_x(F(\partial_s) + J_x(F(\partial_t)))),$$
+3. *The Wirtinger identity and inequality on manifolds.* For an invariant pair,
+   $$`e(F) - 2 \omega_x(F(\partial_s), F(\partial_t)) = \omega_x(F(\partial_s) + J_x(F(\partial_t)), J_x(F(\partial_s) + J_x(F(\partial_t)))),`
    which under tameness/compatibility yields the pointwise bound
-   $2 \omega_x(F(\partial_s), F(\partial_t)) \le e(F)$, with equality if and only if $F$ satisfies
-   the Cauchy--Riemann equation $F(\partial_t) = J_x(F(\partial_s))$.
+   $`2 \omega_x(F(\partial_s), F(\partial_t)) \le e(F)`, with equality if and only if $`F` satisfies
+   the Cauchy--Riemann equation $`F(\partial_t) = J_x(F(\partial_s))`.
 
-4. **Integrated energy.** For a curve $u : \mathbb{R}^2 \to M$, a field of candidate
-   differentials $du_z$, and a measure $\mu$, its energy is the lower integral of the positive part
-   $$E(u,du) = \int^\ast \operatorname{ofReal}\!\left(\frac{1}{2} e(du_z)\right) \, d\mu(z).$$
+4. *Integrated energy.* For a curve $`u : \mathbb{R}^2 \to M`, a field of candidate differentials
+   $`du_z`, and a measure $`\mu`, its energy is the lower integral of the positive part
+   $$`E(u,du) = \int^\ast \operatorname{ofReal}\!\left(\frac{1}{2} e(du_z)\right) \, d\mu(z).`
    For an almost-everywhere complex-linear differential, this equals the lower integral of the
    positive part of the symplectic area density
-   $\operatorname{ofReal}(\omega_{u(z)}(du_z(\partial_s),du_z(\partial_t)))$. Under tameness,
+   $`\operatorname{ofReal}(\omega_{u(z)}(du_z(\partial_s),du_z(\partial_t)))`. Under tameness,
    nothing is truncated on the energy side, and zero energy detects an almost-everywhere vanishing
-   differential, assuming the energy integrand is almost everywhere measurable. The area density
-   of an arbitrary differential can still be negative even for a compatible pair. The differential
-   is kept explicit because Mathlib defines `mfderiv` to be zero where differentiability fails;
-   consumers using `mfderiv` must assume differentiability separately when that convention matters.
+   differential, assuming the energy integrand is almost everywhere measurable. The area density of
+   an arbitrary differential can still be negative even for a compatible pair. The differential is
+   kept explicit because Mathlib defines {name}`mfderiv` to be zero where differentiability fails;
+   consumers using {name}`mfderiv` must assume differentiability separately when that convention
+   matters.
 
 These are the first manifold-level energy statements needed before the local theory of
-$J$-holomorphic curves.
+$`J`-holomorphic curves.
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.stdComplexLineEnergyDensity`: the pointwise metric energy density of a
-  real-linear map into a tangent fiber.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.stdComplexLineEnergyDensity_eq`: identification with the
-  linear symplectic energy density when the two-form is fiberwise nondegenerate.
-* `TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergyDensity_nonneg`,
-  `TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergyDensity_pos`,
-  `TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergyDensity_eq_zero_iff`: nonnegativity, positivity,
-  and exact nondegeneracy of the density under tameness.
-* `TauCeti.IsComplexLinearMap.stdComplexLineEnergyDensity_eq_two_mul_twoForm`: for a complex-linear
-  map into a tangent fiber, energy density is twice the symplectic area density.
-* `TauCeti.IsPseudoholomorphicAt.mfderiv_stdComplexLineEnergyDensity_eq_two_mul_twoForm`:
+* {forward}`TauCeti.SmoothTwoForm.stdComplexLineEnergyDensity`: the pointwise metric energy density
+  of a real-linear map into a tangent fiber.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.stdComplexLineEnergyDensity_eq`: identification
+  with the linear symplectic energy density when the two-form is fiberwise nondegenerate.
+* {forward}`TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergyDensity_nonneg`,
+  {forward}`TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergyDensity_pos`,
+  {forward}`TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergyDensity_eq_zero_iff`: nonnegativity,
+  positivity, and exact nondegeneracy of the density under tameness.
+* {forward}`TauCeti.IsComplexLinearMap.stdComplexLineEnergyDensity_eq_two_mul_twoForm`: for a
+  complex-linear map into a tangent fiber, energy density is twice the symplectic area density.
+* {forward}`TauCeti.IsPseudoholomorphicAt.mfderiv_stdComplexLineEnergyDensity_eq_two_mul_twoForm`:
   energy--area identity for the manifold derivative of a pseudoholomorphic curve.
-* `IsPseudoholomorphicWithinAt.mfderivWithin_stdComplexLineEnergyDensity_eq_two_mul_twoForm`:
+* {forward (full := TauCeti.IsPseudoholomorphicWithinAt.mfderivWithin_stdComplexLineEnergyDensity_eq_two_mul_twoForm)}`IsPseudoholomorphicWithinAt.mfderivWithin_stdComplexLineEnergyDensity_eq_two_mul_twoForm`:
   energy--area identity for the within-set derivative of a pseudoholomorphic curve.
-* `TauCeti.SmoothTwoForm.Tames.eval₂_mfderiv_nonneg`: under tameness, the symplectic area density
-  of a curve satisfying the Cauchy--Riemann equation is nonnegative.
-* `TauCeti.SmoothTwoForm.Tames.exists_pos_eval₂_mfderiv`: under tameness, a nonconstant
+* {forward}`TauCeti.SmoothTwoForm.Tames.eval₂_mfderiv_nonneg`: under tameness, the symplectic area
+  density of a curve satisfying the Cauchy--Riemann equation is nonnegative.
+* {forward}`TauCeti.SmoothTwoForm.Tames.exists_pos_eval₂_mfderiv`: under tameness, a nonconstant
   differentiable curve satisfying the Cauchy--Riemann equation has positive symplectic area
   density somewhere.
-* `TauCeti.SmoothTwoForm.continuous_eval₂_mfderiv`: continuity of the symplectic area density
-  of a `C¹` curve.
-* `TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_sub_two_mul_twoForm`: the Wirtinger
-  identity on manifolds, and
-  `TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_eq_two_mul_twoForm_add`: its
-  refinement `e(F) = 2 ω(F ∂s, F ∂t) + 2 e(∂bar F)` through the complex-antilinear part of `F`.
-* `TauCeti.SmoothTwoForm.Compatible.two_mul_twoForm_le_stdComplexLineEnergyDensity`: the Wirtinger
-  inequality on manifolds, and
-  `TauCeti.SmoothTwoForm.Compatible.stdComplexLineEnergyDensity_eq_two_mul_twoForm_iff`:
+* {forward}`TauCeti.SmoothTwoForm.continuous_eval₂_mfderiv`: continuity of the symplectic area
+  density of a $`C^1` curve.
+* {forward}`TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_sub_two_mul_twoForm`: the
+  Wirtinger identity on manifolds, and
+  {forward}`TauCeti.SmoothTwoForm.Invariant.stdComplexLineEnergyDensity_eq_two_mul_twoForm_add`: its
+  refinement $`e(F) = 2 \omega(F \partial s, F \partial t) + 2 e(\partial\operatorname{bar}(F))`
+  through the complex-antilinear part of $`F`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.two_mul_twoForm_le_stdComplexLineEnergyDensity`: the
+  Wirtinger inequality on manifolds, and
+  {forward}`TauCeti.SmoothTwoForm.Compatible.stdComplexLineEnergyDensity_eq_two_mul_twoForm_iff`:
   characterization of equality in the Wirtinger inequality.
-* `TauCeti.SmoothTwoForm.stdComplexLineEnergy`: the integrated energy of a field of differentials
-  along a curve $u : \mathbb{R}^2 \to M$.
-* `TauCeti.SmoothTwoForm.Compatible.lintegral_twoForm_le_stdComplexLineEnergy`: the integrated
-  Wirtinger inequality.
-* `TauCeti.SmoothTwoForm.stdComplexLineEnergy_eq_lintegral_twoForm`: equality of integrated energy
-  and symplectic area for an almost-everywhere complex-linear differential.
-* `TauCeti.SmoothTwoForm.mfderiv_stdComplexLineEnergy_eq_lintegral_twoForm`: the specialization to
-  an almost-everywhere pseudoholomorphic curve.
-* `TauCeti.SmoothTwoForm.stdComplexLineEnergy_eq_zero_of_ae_eq_zero`: zero energy for an almost
-  everywhere vanishing differential.
-* `TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergy_eq_zero_iff`: under tameness, zero energy
-  characterizes an almost everywhere vanishing differential.
+* {forward}`TauCeti.SmoothTwoForm.stdComplexLineEnergy`: the integrated energy of a field of
+  differentials along a curve $`u : \mathbb{R}^2 \to M`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.lintegral_twoForm_le_stdComplexLineEnergy`: the
+  integrated Wirtinger inequality.
+* {forward}`TauCeti.SmoothTwoForm.stdComplexLineEnergy_eq_lintegral_twoForm`: equality of integrated
+  energy and symplectic area for an almost-everywhere complex-linear differential.
+* {forward}`TauCeti.SmoothTwoForm.mfderiv_stdComplexLineEnergy_eq_lintegral_twoForm`: the
+  specialization to an almost-everywhere pseudoholomorphic curve.
+* {forward}`TauCeti.SmoothTwoForm.stdComplexLineEnergy_eq_zero_of_ae_eq_zero`: zero energy for an
+  almost everywhere vanishing differential.
+* {forward}`TauCeti.SmoothTwoForm.Tames.stdComplexLineEnergy_eq_zero_iff`: under tameness, zero
+  energy characterizes an almost everywhere vanishing differential.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*, Section 2.1.
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_, Section 2.1.
 -/
 
 public section
@@ -123,10 +127,11 @@ namespace SmoothTwoForm
 variable {form : SmoothTwoForm I M} {J : SmoothAlmostComplexStructure I M} {x : M}
 
 /-- The pointwise metric energy density of a real-linear map from the standard complex line into
-the tangent space at `x`.
+the tangent space at {lean}`x`.
 
-For a compatible pair `(form, J)`, this is `g(F ∂s, F ∂s) + g(F ∂t, F ∂t)`, where
-`g(v, w) = form x v (J x w)`. -/
+For a compatible pair {lean}`(form, J)`, this is
+$`g(F \partial s, F \partial s) + g(F \partial t, F \partial t)`, where
+$`g(v, w) = \operatorname{form}(x, v, J(x, w))`. -/
 def stdComplexLineEnergyDensity (form : SmoothTwoForm I M) (J : SmoothAlmostComplexStructure I M)
     (x : M) (F : (ℝ × ℝ) →ₗ[ℝ] TangentSpace I x) : ℝ :=
   SmoothBundleForm.eval₂ form x (F stdComplexLineReal)
@@ -323,9 +328,10 @@ namespace SmoothTwoForm
 
 variable {form : SmoothTwoForm I M} {J : SmoothAlmostComplexStructure I M} {x : M}
 
-/-- Under tameness, the symplectic area density `ω(∂ₛu, ∂ₜu)` of a curve `u` satisfying the
-Cauchy--Riemann equation `∂ₜu = J(u) ∂ₛu` at `z` is nonnegative. No differentiability is assumed:
-the equation is stated for `mfderiv`, which is zero where `u` is not differentiable. -/
+/-- Under tameness, the symplectic area density $`\omega(\partial_s u, \partial_t u)` of a curve
+{lean}`u` satisfying the Cauchy--Riemann equation $`\partial_t u = J(u)\, \partial_s u` at {lean}`z`
+is nonnegative. No differentiability is assumed: the equation is stated for {name}`mfderiv`, which
+is zero where {lean}`u` is not differentiable. -/
 lemma Tames.eval₂_mfderiv_nonneg (htame : form.Tames J) {u : ℝ × ℝ → M} {z : ℝ × ℝ}
     (hCR : mfderiv (modelWithCornersSelf ℝ (ℝ × ℝ)) I u z stdComplexLineImag =
       J (u z) (mfderiv (modelWithCornersSelf ℝ (ℝ × ℝ)) I u z stdComplexLineReal)) :
@@ -338,8 +344,9 @@ lemma Tames.eval₂_mfderiv_nonneg (htame : form.Tames J) {u : ℝ × ℝ → M}
     |>.stdComplexLineEnergyDensity_eq_two_mul_twoForm] at h
   exact (mul_nonneg_iff_of_pos_left two_pos).1 h
 
-/-- Under tameness, a nonconstant differentiable curve `u` satisfying the Cauchy--Riemann equation
-`∂ₜu = J(u) ∂ₛu` has positive symplectic area density `ω(∂ₛu, ∂ₜu)` somewhere. -/
+/-- Under tameness, a nonconstant differentiable curve {lean}`u` satisfying the Cauchy--Riemann
+equation $`\partial_t u = J(u)\, \partial_s u` has positive symplectic area density
+$`\omega(\partial_s u, \partial_t u)` somewhere. -/
 theorem Tames.exists_pos_eval₂_mfderiv (htame : form.Tames J) {u : ℝ × ℝ → M}
     (hu : MDifferentiable (modelWithCornersSelf ℝ (ℝ × ℝ)) I u)
     (hCR : ∀ z, mfderiv (modelWithCornersSelf ℝ (ℝ × ℝ)) I u z stdComplexLineImag =
@@ -358,7 +365,8 @@ theorem Tames.exists_pos_eval₂_mfderiv (htame : form.Tames J) {u : ℝ × ℝ 
   obtain ⟨z, w, hzw⟩ := hnc
   exact hzw (hu.apply_eq_of_mfderiv_eq_zero hzero z w)
 
-/-- For a `C¹` map `u`, the area density `ω(∂ₛu, ∂ₜu)` is continuous. -/
+/-- For a $`C^1` map {lean}`u`, the area density $`\omega(\partial_s u, \partial_t u)` is
+continuous. -/
 theorem continuous_eval₂_mfderiv (form : SmoothTwoForm I M) {u : ℝ × ℝ → M}
     (hu : ContMDiff (modelWithCornersSelf ℝ (ℝ × ℝ)) I 1 u) :
     Continuous fun z ↦ SmoothBundleForm.eval₂ form (u z)
@@ -367,10 +375,10 @@ theorem continuous_eval₂_mfderiv (form : SmoothTwoForm I M) {u : ℝ × ℝ �
   ((form.isSmoothForm.of_le (by simp)).continuous_apply_mfderiv hu (1, 0) (0, 1)).congr fun z ↦ by
     simp [SmoothBundleForm.eval₂_apply, stdComplexLineReal_eq, stdComplexLineImag_eq]
 
-/-- **Wirtinger identity on manifolds.** For an invariant pair `(form, J)`, the standard energy
+/-- *Wirtinger identity on manifolds.* For an invariant pair {lean}`(form, J)`, the standard energy
 density minus twice the symplectic area density is the Cauchy--Riemann defect square:
-$$e(F) - 2 \omega_x(F \partial_s, F \partial_t) =
-  \omega_x(F \partial_s + J_x F \partial_t, J_x(F \partial_s + J_x F \partial_t)).$$ -/
+$$`e(F) - 2 \omega_x(F \partial_s, F \partial_t) = \omega_x(F \partial_s + J_x F \partial_t, J_x(F \partial_s + J_x F \partial_t)).`
+-/
 lemma Invariant.stdComplexLineEnergyDensity_sub_two_mul_twoForm (hinv : form.Invariant J)
     (x : M) (F : (ℝ × ℝ) →ₗ[ℝ] TangentSpace I x) :
     form.stdComplexLineEnergyDensity J x F -
@@ -417,10 +425,10 @@ lemma Invariant.stdComplexLineEnergyDensity_sub_two_mul_twoForm (hinv : form.Inv
   simp only [SmoothForm.bilinFormAt_apply] at halt1 halt2
   linarith
 
-/-- The energy density of a real-linear map `F` from the standard complex line into a tangent
-space, for a two-form invariant under `J`, is twice its symplectic area density plus twice the
+/-- The energy density of a real-linear map {lean}`F` from the standard complex line into a tangent
+space, for a two-form invariant under {lean}`J`, is twice its symplectic area density plus twice the
 energy density of its complex-antilinear part:
-`e(F) = 2 ω(F ∂s, F ∂t) + 2 e(∂bar F)`. -/
+$`e(F) = 2 \omega(F \partial s, F \partial t) + 2 e(\partial\operatorname{bar}(F))`. -/
 lemma Invariant.stdComplexLineEnergyDensity_eq_two_mul_twoForm_add (hinv : form.Invariant J)
     (x : M) (F : (ℝ × ℝ) →ₗ[ℝ] TangentSpace I x) :
     form.stdComplexLineEnergyDensity J x F =
@@ -461,8 +469,9 @@ lemma Invariant.stdComplexLineEnergyDensity_eq_two_mul_twoForm_add (hinv : form.
   rw [hneg, hb]
   linarith
 
-/-- **Wirtinger inequality on manifolds.** For a compatible pair `(form, J)`, twice the symplectic
-area density of any real-linear map into a tangent fiber is at most its standard energy density. -/
+/-- *Wirtinger inequality on manifolds.* For a compatible pair {lean}`(form, J)`, twice the
+symplectic area density of any real-linear map into a tangent fiber is at most its standard energy
+density. -/
 lemma Compatible.two_mul_twoForm_le_stdComplexLineEnergyDensity (hcompat : form.Compatible J)
     (x : M) (F : (ℝ × ℝ) →ₗ[ℝ] TangentSpace I x) :
     2 * SmoothBundleForm.eval₂ form x (F stdComplexLineReal)
@@ -475,7 +484,7 @@ lemma Compatible.two_mul_twoForm_le_stdComplexLineEnergyDensity (hcompat : form.
   exact hlin
 
 /-- The Wirtinger inequality is an equality exactly when the linear map is complex-linear with
-respect to `AlmostComplexStructure.product ℝ` and `J.almostComplexStructureAt x`. -/
+respect to {lean}`AlmostComplexStructure.product ℝ` and {lean}`J.almostComplexStructureAt x`. -/
 lemma Compatible.stdComplexLineEnergyDensity_eq_two_mul_twoForm_iff (hcompat : form.Compatible J)
     (x : M) (F : (ℝ × ℝ) →ₗ[ℝ] TangentSpace I x) :
     form.stdComplexLineEnergyDensity J x F =
@@ -495,10 +504,10 @@ lemma Compatible.stdComplexLineEnergyDensity_eq_two_mul_twoForm_iff (hcompat : f
 line into a manifold: the lower Lebesgue integral of the positive part of half the pointwise
 energy density.
 
-Nothing here relates `form` and `J`. For a taming pair the density is nonnegative, so the positive
-part loses nothing; for a general pair it can be negative, and `ENNReal.ofReal` truncates it. The
-differential field is explicit rather than fixed to `mfderiv`, which Mathlib defines to be zero
-where differentiability fails. -/
+Nothing here relates {lean}`form` and {lean}`J`. For a taming pair the density is nonnegative, so
+the positive part loses nothing; for a general pair it can be negative, and {name}`ENNReal.ofReal`
+truncates it. The differential field is explicit rather than fixed to {name}`mfderiv`, which Mathlib
+defines to be zero where differentiability fails. -/
 noncomputable def stdComplexLineEnergy (form : SmoothTwoForm I M)
     (J : SmoothAlmostComplexStructure I M) (u : (ℝ × ℝ) → M)
     (du : ∀ z, (ℝ × ℝ) →ₗ[ℝ] TangentSpace I (u z)) (μ : Measure (ℝ × ℝ)) : ℝ≥0∞ :=
@@ -554,7 +563,7 @@ lemma stdComplexLineEnergy_const (form : SmoothTwoForm I M)
       ENNReal.ofReal (form.stdComplexLineEnergyDensity J c F / 2) * μ Set.univ := by
   rw [stdComplexLineEnergy_def, lintegral_const]
 
-/-- **Integrated Wirtinger inequality on manifolds.** For a compatible pair `(form, J)`, the
+/-- *Integrated Wirtinger inequality on manifolds.* For a compatible pair {lean}`(form, J)`, the
 integral of the positive part of the symplectic area density is bounded by the integrated energy. -/
 lemma Compatible.lintegral_twoForm_le_stdComplexLineEnergy (hcompat : form.Compatible J)
     (u : ℝ × ℝ → M) (du : ∀ z, (ℝ × ℝ) →ₗ[ℝ] TangentSpace I (u z))
@@ -570,7 +579,7 @@ lemma Compatible.lintegral_twoForm_le_stdComplexLineEnergy (hcompat : form.Compa
   have hpoint := hcompat.two_mul_twoForm_le_stdComplexLineEnergyDensity (u z) (du z)
   linarith
 
-/-- **Equality in the integrated Wirtinger inequality on manifolds.** A differential field that is
+/-- *Equality in the integrated Wirtinger inequality on manifolds.* A differential field that is
 complex linear almost everywhere has energy equal to the lower integral of the positive part of
 its symplectic area density. For a taming pair the common density is nonnegative, so neither side
 is truncated. -/
@@ -590,8 +599,8 @@ lemma stdComplexLineEnergy_eq_lintegral_twoForm
   congr 1
   ring
 
-/-- The energy of an almost-everywhere pseudoholomorphic curve, computed using `mfderiv`, equals
-the lower integral of the positive part of its symplectic area density. -/
+/-- The energy of an almost-everywhere pseudoholomorphic curve, computed using {name}`mfderiv`,
+equals the lower integral of the positive part of its symplectic area density. -/
 lemma mfderiv_stdComplexLineEnergy_eq_lintegral_twoForm
     {u : ℝ × ℝ → M} {μ : Measure (ℝ × ℝ)}
     (hu : ∀ᵐ z ∂μ, IsPseudoholomorphicAt (SmoothAlmostComplexStructure.product ℝ) J u z) :
@@ -627,7 +636,7 @@ lemma stdComplexLineEnergy_eq_zero_of_ae_eq_zero (form : SmoothTwoForm I M)
     form.stdComplexLineEnergy J u du μ = 0 :=
   (stdComplexLineEnergy_congr_ae hdu).trans (stdComplexLineEnergy_zero form J u μ)
 
-/-- A constant curve has zero energy when its differential field is `mfderiv`. -/
+/-- A constant curve has zero energy when its differential field is {name}`mfderiv`. -/
 lemma mfderiv_stdComplexLineEnergy_const (form : SmoothTwoForm I M)
     (J : SmoothAlmostComplexStructure I M) (c : M) (μ : Measure (ℝ × ℝ)) :
     form.stdComplexLineEnergy J (fun _ ↦ c)
@@ -641,8 +650,9 @@ lemma mfderiv_stdComplexLineEnergy_const (form : SmoothTwoForm I M)
 /-- Under tameness, integrated energy vanishes exactly when the differential field vanishes almost
 everywhere, assuming the energy integrand is almost everywhere measurable.
 
-For a field built from `mfderiv`, this detects `mfderiv = 0` almost everywhere, not genuine local
-constancy: Mathlib assigns `mfderiv` the value zero wherever differentiability fails. -/
+For a field built from {name}`mfderiv`, this detects {name}`mfderiv` being zero almost everywhere,
+not genuine local constancy: Mathlib assigns {name}`mfderiv` the value zero wherever
+differentiability fails. -/
 lemma Tames.stdComplexLineEnergy_eq_zero_iff (htame : form.Tames J)
     {u : ℝ × ℝ → M} {du : ∀ z, (ℝ × ℝ) →ₗ[ℝ] TangentSpace I (u z)}
     {μ : Measure (ℝ × ℝ)}

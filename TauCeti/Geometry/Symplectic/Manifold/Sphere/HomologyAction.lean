@@ -17,87 +17,100 @@ public import TauCeti.Geometry.Diffeomorphism.Inversion
 public import TauCeti.Topology.Algebra.Group.OpenSubgroup.Complement
 import Mathlib.RingTheory.Flat.TorsionFree
 import TauCeti.GroupTheory.Complement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Equal-area symplectomorphisms of `S² × S²` act on homology by the identity or the swap
+# Equal-area symplectomorphisms of $`S^2 \times S^2` act on homology by the identity or the swap
 
-Let `S² = OnePoint ℂ` be the Riemann sphere and `σ` a two-form on `S²` of nonzero total area, such
-as `a • ω_FS` for `a ≠ 0`. On `S² × S²` consider the equal-area split form
-`σ ⊕ σ = pr₁^*σ + pr₂^*σ` (`TauCeti.SmoothTwoForm.prod`). This file shows that every
-diffeomorphism preserving `σ ⊕ σ` acts on `H₂(S² × S²; ℝ)` either as the identity or as the factor
-swap `(x, y) ↦ (y, x)`, and the same on `H²(S² × S²; ℝ)` and on de Rham cohomology. Consequently
-the symplectomorphisms acting trivially on `H₂(S² × S²; ℝ)` form a subgroup of index two of the
-symplectomorphism group
-(`TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_prod_self_onePoint`).
+Let $`S^2 = \operatorname{OnePoint}(\mathbb{C})` be the Riemann sphere and $`\sigma` a two-form on
+$`S^2` of nonzero total area, such as $`a \cdot \omega_{FS}` for $`a \ne 0`. On $`S^2 \times S^2`
+consider the equal-area split form
+$`\sigma \oplus \sigma = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\sigma`
+({name}`TauCeti.SmoothTwoForm.prod`). This file shows that every diffeomorphism preserving
+$`\sigma \oplus \sigma` acts on $`H_2(S^2 \times S^2; \mathbb{R})` either as the identity or as the
+factor swap $`(x, y) \mapsto (y, x)`, and the same on $`H^2(S^2 \times S^2; \mathbb{R})` and on de
+Rham cohomology. Consequently the symplectomorphisms acting trivially on
+$`H_2(S^2 \times S^2; \mathbb{R})` form a subgroup of index two of the symplectomorphism group
+({forward}`TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_prod_self_onePoint`).
 
-The proof is cohomological and works for every continuous self-map `g` of `S² × S²` whose pullback
-fixes the real class `[σ ⊕ σ] = pr₁^*[σ] + pr₂^*[σ]` (`TauCeti.deRhamHom`), not only for
-symplectomorphisms. Since `∫ σ ≠ 0`, the class `[σ]` is a nonzero multiple of the generator of
-`H²(S²; ℝ) = ℝ`, so under the stereographic homeomorphism of `S²` with the unit sphere of `ℝ³`
-(`TauCeti.onePointHomeomorphTopCatSphere`) the class `[σ ⊕ σ]` is a nonzero multiple of the sum
-`a₀ + a₁` of the two factor classes of `H²(S² × S²; ℝ)`. Cup squares are natural, and in the
-hyperbolic plane spanned by `a₀` and `a₁` the classes of square zero are the multiples of `a₀` and
-of `a₁`; so a self-map fixing `a₀ + a₁` permutes `a₀` and `a₁`
-(`TauCeti.singularCohomologyMap_smul_add_sphereSelfProdBasis_eq_iff`). Over the field `ℝ`
-cohomology is the dual of homology, naturally (`TopCat.singularCohomologyDualEquiv`), which turns
-the statement about `H²` into one about `H₂`.
+The proof is cohomological and works for every continuous self-map $`g` of $`S^2 \times S^2` whose
+pullback fixes the real class
+$`[\sigma \oplus \sigma] = \operatorname{pr}_1^*[\sigma] + \operatorname{pr}_2^*[\sigma]`
+({name}`TauCeti.deRhamHom`), not only for symplectomorphisms. Since $`\int \sigma \ne 0`, the class
+$`[\sigma]` is a nonzero multiple of the generator of $`H^2(S^2; \mathbb{R}) = \mathbb{R}`, so under
+the stereographic homeomorphism of $`S^2` with the unit sphere of $`\mathbb{R}^3`
+({name}`TauCeti.onePointHomeomorphTopCatSphere`) the class $`[\sigma \oplus \sigma]` is a nonzero
+multiple of the sum $`a_0 + a_1` of the two factor classes of $`H^2(S^2 \times S^2; \mathbb{R})`.
+Cup squares are natural, and in the hyperbolic plane spanned by $`a_0` and $`a_1` the classes of
+square zero are the multiples of $`a_0` and of $`a_1`; so a self-map fixing $`a_0 + a_1` permutes
+$`a_0` and $`a_1` ({name}`TauCeti.singularCohomologyMap_smul_add_sphereSelfProdBasis_eq_iff`). Over
+the field $`\mathbb{R}` cohomology is the dual of homology, naturally
+({name}`TopCat.singularCohomologyDualEquiv`), which turns the statement about $`H^2` into one about
+$`H_2`.
 
 The identity component of the symplectomorphism group acts trivially on homology
-(`TauCeti.SmoothForm.coe_mem_homologicallyTrivialStabilizer_of_joined`), while the swap does not,
-since `H₂(S²; ℝ)` is nontrivial
-(`Diffeomorph.singularHomologyAction_toHomeomorphHom_prodComm_ne_one`).
+({name}`TauCeti.SmoothForm.coe_mem_homologicallyTrivialStabilizer_of_joined`), while the swap does
+not, since $`H_2(S^2; \mathbb{R})` is nontrivial
+({name}`Diffeomorph.singularHomologyAction_toHomeomorphHom_prodComm_ne_one`).
 
-Gromov's group `G₀` is the kernel of the action on integral homology `H₂(S² × S²; ℤ)`. Since the
-integral homology of `S² × S²` is free, two homeomorphisms act in the same way on it exactly when
-they act in the same way on real homology
-(`Homeomorph.singularHomologyAction_onePoint_prod_eq_iff_of_flat`); in particular a
+Gromov's group $`G_0` is the kernel of the action on integral homology
+$`H_2(S^2 \times S^2; \mathbb{Z})`. Since the integral homology of $`S^2 \times S^2` is free, two
+homeomorphisms act in the same way on it exactly when they act in the same way on real homology
+({name}`Homeomorph.singularHomologyAction_onePoint_prod_eq_iff_of_flat`); in particular a
 diffeomorphism acts trivially on integral homology exactly when it acts trivially on real homology
-(`TauCeti.SmoothForm.homologicallyTrivialStabilizer_onePoint_prod_eq_of_flat`). So the real
-computation gives the same conclusions on `H₂(S² × S²; ℤ)`: equal-area symplectomorphisms act on it
-as the identity or as the swap
-(`TauCeti.SmoothTwoForm.singularHomologyAction_int_eq_one_or_eq_prodComm_onePoint`), and `G₀` has
-index two in the symplectomorphism group
-(`TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_int_prod_self_onePoint`).
+({name}`TauCeti.SmoothForm.homologicallyTrivialStabilizer_onePoint_prod_eq_of_flat`). So the real
+computation gives the same conclusions on $`H_2(S^2 \times S^2; \mathbb{Z})`: equal-area
+symplectomorphisms act on it as the identity or as the swap
+({forward}`TauCeti.SmoothTwoForm.singularHomologyAction_int_eq_one_or_eq_prodComm_onePoint`), and
+$`G_0` has index two in the symplectomorphism group
+({forward}`TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_int_prod_self_onePoint`).
 
-The factor swap `τ` has order two and lies outside `G₀`, so it generates a complement of `G₀`
-(`TauCeti.SmoothTwoForm.isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm`): every
-equal-area symplectomorphism is uniquely `φ₀` or `φ₀ * τ` with `φ₀ ∈ G₀`, and the
-symplectomorphism group is the semidirect product `G₀ ⋊ ℤ/2`. This splitting is also topological.
-For the weak Whitney topology `G₀` is open
-(`TauCeti.SmoothForm.isClopen_homologicallyTrivialStabilizer_onePoint_prod`), so the
-symplectomorphism group is homeomorphic to the product of `G₀` with the discrete group of order two
-generated by `τ` (`TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph`). The homotopy type of the
-whole group is therefore that of two copies of `G₀`.
+The factor swap $`\tau` has order two and lies outside $`G_0`, so it generates a complement of
+$`G_0`
+({forward}`TauCeti.SmoothTwoForm.isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm`):
+every equal-area symplectomorphism is uniquely $`\varphi_0` or $`\varphi_0 \cdot \tau` with
+$`\varphi_0 \in G_0`, and the symplectomorphism group is the semidirect product
+$`G_0 \rtimes \mathbb{Z}/2`. This splitting is also topological. For the weak Whitney topology
+$`G_0` is open ({name}`TauCeti.SmoothForm.isClopen_homologicallyTrivialStabilizer_onePoint_prod`),
+so the symplectomorphism group is homeomorphic to the product of $`G_0` with the discrete group of
+order two generated by $`\tau` ({forward}`TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph`). The
+homotopy type of the whole group is therefore that of two copies of $`G_0`.
 
 ## Main results
 
-* `TauCeti.singularCohomologyMap_onePointProd_eq_id_or_eq_swap`: a continuous self-map of
-  `S² × S²` fixing `[σ ⊕ σ]` acts on `H²(S² × S²; ℝ)` as the identity or as the swap.
-* `TauCeti.singularHomologyMap_onePointProd_eq_id_or_eq_swap`: the same on `H₂(S² × S²; ℝ)`.
-* `TauCeti.deRhamCohomology.map_onePointProd_eq_id_or_eq_swap`: a smooth self-map of `S² × S²`
-  pulling `σ ⊕ σ` back to a cohomologous form acts on `H²_dR(S² × S²)` as the identity or as the
-  swap.
-* `TauCeti.SmoothTwoForm.singularHomologyAction_eq_one_or_eq_prodComm_onePoint`: a
-  symplectomorphism of `σ ⊕ σ` acts on `H₂(S² × S²; ℝ)` as the identity or as the swap.
-* `TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_prod_self_onePoint`: the
-  symplectomorphisms acting trivially on `H₂(S² × S²; ℝ)` have index two in the symplectomorphism
-  group.
-* `TauCeti.SmoothTwoForm.singularHomologyAction_int_eq_one_or_eq_prodComm_onePoint`: a
-  symplectomorphism of `σ ⊕ σ` acts on `H₂(S² × S²; ℤ)` as the identity or as the swap.
-* `TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_int_prod_self_onePoint`: Gromov's
-  group `G₀`, of the symplectomorphisms acting trivially on `H₂(S² × S²; ℤ)`, has index two in the
+* {forward}`TauCeti.singularCohomologyMap_onePointProd_eq_id_or_eq_swap`: a continuous self-map of
+  $`S^2 \times S^2` fixing $`[\sigma \oplus \sigma]` acts on $`H^2(S^2 \times S^2; \mathbb{R})` as
+  the identity or as the swap.
+* {forward}`TauCeti.singularHomologyMap_onePointProd_eq_id_or_eq_swap`: the same on
+  $`H_2(S^2 \times S^2; \mathbb{R})`.
+* {forward}`TauCeti.deRhamCohomology.map_onePointProd_eq_id_or_eq_swap`: a smooth self-map of
+  $`S^2 \times S^2` pulling $`\sigma \oplus \sigma` back to a cohomologous form acts on
+  $`H^2_{dR}(S^2 \times S^2)` as the identity or as the swap.
+* {forward}`TauCeti.SmoothTwoForm.singularHomologyAction_eq_one_or_eq_prodComm_onePoint`: a
+  symplectomorphism of $`\sigma \oplus \sigma` acts on $`H_2(S^2 \times S^2; \mathbb{R})` as the
+  identity or as the swap.
+* {forward}`TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_prod_self_onePoint`: the
+  symplectomorphisms acting trivially on $`H_2(S^2 \times S^2; \mathbb{R})` have index two in the
   symplectomorphism group.
-* `TauCeti.SmoothTwoForm.isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm`: the
-  factor swap generates a complement of `G₀` in the symplectomorphism group.
-* `TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph`: the symplectomorphism group is homeomorphic
-  to the product of `G₀` with the group of order two generated by the swap.
+* {forward}`TauCeti.SmoothTwoForm.singularHomologyAction_int_eq_one_or_eq_prodComm_onePoint`: a
+  symplectomorphism of $`\sigma \oplus \sigma` acts on $`H_2(S^2 \times S^2; \mathbb{Z})` as the
+  identity or as the swap.
+* {forward}`TauCeti.SmoothTwoForm.relIndex_homologicallyTrivialStabilizer_int_prod_self_onePoint`:
+  Gromov's group $`G_0`, of the symplectomorphisms acting trivially on
+  $`H_2(S^2 \times S^2; \mathbb{Z})`, has index two in the symplectomorphism group.
+* {forward}`TauCeti.SmoothTwoForm.isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm`:
+  the factor swap generates a complement of $`G_0` in the symplectomorphism group.
+* {forward}`TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph`: the symplectomorphism group is
+  homeomorphic to the product of $`G_0` with the group of order two generated by the swap.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347, §2.4 (the symplectomorphism group of `S² × S²`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52** (2012), §9.5.
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347, §2.4 (the symplectomorphism group of $`S^2 \times S^2`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52* (2012), §9.5.
 -/
 
 public section
@@ -111,19 +124,20 @@ namespace TauCeti
 
 open deRhamCohomology
 
-/-- The homeomorphism of `S² × S²` with the product of two standard `2`-spheres. -/
+/-- The homeomorphism of $`S^2 \times S^2` with the product of two standard $`2`-spheres. -/
 private abbrev onePointProdIso :
     TopCat.of (OnePoint ℂ × OnePoint ℂ) ≅ TopCat.sphere.{0} 2 ⊗ TopCat.sphere.{0} 2 :=
   TopCat.isoOfHomeo (onePointHomeomorphTopCatSphere.prodCongr onePointHomeomorphTopCatSphere)
 
-/-- The orientation of `S²` by its complex structure, indexed by `Fin 2`. -/
+/-- The orientation of $`S^2` by its complex structure, indexed by {lean}`Fin 2`. -/
 private abbrev onePointOrientation :=
   (complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
     (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex))
 
-/-- **The real class of the equal-area form is diagonal.** If `σ` has nonzero total area, the real
-cohomology class of `σ ⊕ σ` is, through the homeomorphism of `S² × S²` with the product of two
-standard spheres, a nonzero multiple of the sum of the two factor classes. -/
+/-- *The real class of the equal-area form is diagonal.* If {lean}`σ` has nonzero total area, the
+real cohomology class of $`\sigma \oplus \sigma` is, through the homeomorphism of $`S^2 \times S^2`
+with the product of two standard spheres, a nonzero multiple of the sum of the two factor classes.
+-/
 private theorem exists_deRhamHom_prod_self_eq_smul {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm onePointOrientation σ.val ≠ 0) :
     ∃ c : ℝ, c ≠ 0 ∧
@@ -188,11 +202,13 @@ private theorem exists_deRhamHom_prod_self_eq_smul {σ : SmoothTwoForm 𝓘(ℝ,
   -- `𝟙_ (ModuleCat ℝ)` and `ModuleCat.of ℝ ℝ`, and of the degrees `1 + 1` and `2`.
   rw [hfst, hsnd]
 
-/-- **A self-map fixing the equal-area class acts on `H²(S² × S²; ℝ)` as the identity or the
-swap.** Let `σ` be a two-form of nonzero total area on the Riemann sphere `S²`. A continuous
-self-map `g` of `S² × S²` whose pullback fixes the real cohomology class of the split form
-`σ ⊕ σ = pr₁^*σ + pr₂^*σ` acts on `H²(S² × S²; ℝ)` either as the identity or as the factor swap
-`(x, y) ↦ (y, x)`. -/
+/-- *A self-map fixing the equal-area class acts on $`H^2(S^2 \times S^2; \mathbb{R})` as the
+identity or the swap.* Let {lean}`σ` be a two-form of nonzero total area on the Riemann sphere
+$`S^2`. A continuous self-map {lean}`g` of $`S^2 \times S^2` whose pullback fixes the real
+cohomology class of the split form
+$`\sigma \oplus \sigma = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\sigma` acts on
+$`H^2(S^2 \times S^2; \mathbb{R})` either as the identity or as the factor swap
+$`(x, y) \mapsto (y, x)`. -/
 theorem singularCohomologyMap_onePointProd_eq_id_or_eq_swap
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -244,11 +260,13 @@ theorem singularCohomologyMap_onePointProd_eq_id_or_eq_swap
       · exact onePointHomeomorphTopCatSphere.symm_apply_apply x₁
     rw [h, ← TopCat.singularCohomologyMap_comp, ← TopCat.singularCohomologyMap_comp, hswap]
 
-/-- **A self-map fixing the equal-area class acts on `H₂(S² × S²; ℝ)` as the identity or the
-swap.** Let `σ` be a two-form of nonzero total area on the Riemann sphere `S²`. A continuous
-self-map `g` of `S² × S²` whose pullback fixes the real cohomology class of the split form
-`σ ⊕ σ = pr₁^*σ + pr₂^*σ` acts on `H₂(S² × S²; ℝ)` either as the identity or as the factor swap
-`(x, y) ↦ (y, x)`. -/
+/-- *A self-map fixing the equal-area class acts on $`H_2(S^2 \times S^2; \mathbb{R})` as the
+identity or the swap.* Let {lean}`σ` be a two-form of nonzero total area on the Riemann sphere
+$`S^2`. A continuous self-map {lean}`g` of $`S^2 \times S^2` whose pullback fixes the real
+cohomology class of the split form
+$`\sigma \oplus \sigma = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\sigma` acts on
+$`H_2(S^2 \times S^2; \mathbb{R})` either as the identity or as the factor swap
+$`(x, y) \mapsto (y, x)`. -/
 theorem singularHomologyMap_onePointProd_eq_id_or_eq_swap
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -272,8 +290,8 @@ theorem singularHomologyMap_onePointProd_eq_id_or_eq_swap
     TopCat.singularCohomologyMap_eq_singularCohomologyMap_iff,
     TopCat.singularCohomologyMap_eq_singularCohomologyMap_iff, CategoryTheory.Functor.map_id] at h
 
-/-- A smooth self-map of `S² × S²` pulling the split form `σ ⊕ σ` back to a cohomologous form fixes
-the real singular cohomology class of `σ ⊕ σ`. -/
+/-- A smooth self-map of $`S^2 \times S^2` pulling the split form $`\sigma \oplus \sigma` back to a
+cohomologous form fixes the real singular cohomology class of $`\sigma \oplus \sigma`. -/
 private theorem singularCohomologyMap_deRhamHom_prod_self
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     {g : OnePoint ℂ × OnePoint ℂ → OnePoint ℂ × OnePoint ℂ}
@@ -294,10 +312,12 @@ private theorem singularCohomologyMap_deRhamHom_prod_self
   rw [← sub_eq_zero, ← map_sub, mk_eq_zero_iff]
   simpa [closedForms.coe_mpullback] using hgω
 
-/-- **A smooth self-map preserving the equal-area class acts on de Rham cohomology as the identity
-or the swap.** Let `σ` be a two-form of nonzero total area on the Riemann sphere `S²`. A smooth
-self-map `g` of `S² × S²` that pulls the split form `σ ⊕ σ = pr₁^*σ + pr₂^*σ` back to a cohomologous
-form acts on `H²_dR(S² × S²)` either as the identity or as the factor swap `(x, y) ↦ (y, x)`. -/
+/-- *A smooth self-map preserving the equal-area class acts on de Rham cohomology as the identity or
+the swap.* Let {lean}`σ` be a two-form of nonzero total area on the Riemann sphere $`S^2`. A smooth
+self-map {lean}`g` of $`S^2 \times S^2` that pulls the split form
+$`\sigma \oplus \sigma = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\sigma` back to a
+cohomologous form acts on $`H^2_{dR}(S^2 \times S^2)` either as the identity or as the factor swap
+$`(x, y) \mapsto (y, x)`. -/
 theorem deRhamCohomology.map_onePointProd_eq_id_or_eq_swap
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -320,10 +340,13 @@ theorem deRhamCohomology.map_onePointProd_eq_id_or_eq_swap
 
 namespace SmoothTwoForm
 
-/-- **Equal-area symplectomorphisms of `S² × S²` act on `H₂(S² × S²; ℝ)` as the identity or the
-swap.** Let `σ` be a two-form of nonzero total area on the Riemann sphere `S²`, such as `a • ω_FS`
-for `a ≠ 0`. A diffeomorphism of `S² × S²` preserving the split form `σ ⊕ σ = pr₁^*σ + pr₂^*σ` acts
-on `H₂(S² × S²; ℝ)` either as the identity or as the factor swap `(x, y) ↦ (y, x)`. -/
+/-- *Equal-area symplectomorphisms of $`S^2 \times S^2` act on $`H_2(S^2 \times S^2; \mathbb{R})` as
+the identity or the swap.* Let {lean}`σ` be a two-form of nonzero total area on the Riemann sphere
+$`S^2`, such as $`a \cdot \omega_{FS}` for $`a \ne 0`. A diffeomorphism of $`S^2 \times S^2`
+preserving the split form
+$`\sigma \oplus \sigma = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\sigma` acts on
+$`H_2(S^2 \times S^2; \mathbb{R})` either as the identity or as the factor swap
+$`(x, y) \mapsto (y, x)`. -/
 theorem singularHomologyAction_eq_one_or_eq_prodComm_onePoint
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -356,10 +379,10 @@ theorem singularHomologyAction_eq_one_or_eq_prodComm_onePoint
     rw [Diffeomorph.singularHomologyAction_toHomeomorphHom_apply,
       Diffeomorph.singularHomologyAction_toHomeomorphHom_apply, h, hswap]
 
-/-- **The homologically trivial equal-area symplectomorphisms have index two.** Let `σ` be a
-two-form of nonzero total area on the Riemann sphere `S²`. Among the diffeomorphisms of `S² × S²`
-preserving the split form `σ ⊕ σ`, those acting trivially on `H₂(S² × S²; ℝ)` form a subgroup of
-index two. -/
+/-- *The homologically trivial equal-area symplectomorphisms have index two.* Let {lean}`σ` be a
+two-form of nonzero total area on the Riemann sphere $`S^2`. Among the diffeomorphisms of
+$`S^2 \times S^2` preserving the split form $`\sigma \oplus \sigma`, those acting trivially on
+$`H_2(S^2 \times S^2; \mathbb{R})` form a subgroup of index two. -/
 theorem relIndex_homologicallyTrivialStabilizer_prod_self_onePoint
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -408,11 +431,13 @@ theorem relIndex_homologicallyTrivialStabilizer_prod_self_onePoint
   · rw [show A φ = A τ from h.trans hAτ.symm, hττ]
     simp [hτ]
 
-/-- **Equal-area symplectomorphisms of `S² × S²` act on `H₂(S² × S²; ℤ)` as the identity or the
-swap.** Let `σ` be a two-form of nonzero total area on the Riemann sphere `S²`, such as `a • ω_FS`
-for `a ≠ 0`. A diffeomorphism of `S² × S²` preserving the split form `σ ⊕ σ = pr₁^*σ + pr₂^*σ`
-acts on integral homology `H₂(S² × S²; ℤ)` either as the identity or as the factor swap
-`(x, y) ↦ (y, x)`. -/
+/-- *Equal-area symplectomorphisms of $`S^2 \times S^2` act on $`H_2(S^2 \times S^2; \mathbb{Z})` as
+the identity or the swap.* Let {lean}`σ` be a two-form of nonzero total area on the Riemann sphere
+$`S^2`, such as $`a \cdot \omega_{FS}` for $`a \ne 0`. A diffeomorphism of $`S^2 \times S^2`
+preserving the split form
+$`\sigma \oplus \sigma = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\sigma` acts on integral
+homology $`H_2(S^2 \times S^2; \mathbb{Z})` either as the identity or as the factor swap
+$`(x, y) \mapsto (y, x)`. -/
 theorem singularHomologyAction_int_eq_one_or_eq_prodComm_onePoint
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -436,9 +461,10 @@ theorem singularHomologyAction_int_eq_one_or_eq_prodComm_onePoint
     exact .inl (SmoothForm.mem_homologicallyTrivialStabilizer.1 hφ₀).2
   · exact .inr ((Homeomorph.singularHomologyAction_onePoint_prod_eq_iff_of_flat ℝ 2 _ _).2 h)
 
-/-- **Gromov's group `G₀` has index two.** Let `σ` be a two-form of nonzero total area on the
-Riemann sphere `S²`. Among the diffeomorphisms of `S² × S²` preserving the split form `σ ⊕ σ`,
-those acting trivially on `H₂(S² × S²; ℤ)` form a subgroup of index two. -/
+/-- *Gromov's group $`G_0` has index two.* Let {lean}`σ` be a two-form of nonzero total area on the
+Riemann sphere $`S^2`. Among the diffeomorphisms of $`S^2 \times S^2` preserving the split form
+$`\sigma \oplus \sigma`, those acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})` form a
+subgroup of index two. -/
 theorem relIndex_homologicallyTrivialStabilizer_int_prod_self_onePoint
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -448,12 +474,13 @@ theorem relIndex_homologicallyTrivialStabilizer_int_prod_self_onePoint
   rw [SmoothForm.homologicallyTrivialStabilizer_onePoint_prod_eq_of_flat ℝ]
   exact relIndex_homologicallyTrivialStabilizer_prod_self_onePoint hσ
 
-/-- **The factor swap complements `G₀` in the equal-area symplectomorphism group.** Let `σ` be a
-two-form of nonzero total area on the Riemann sphere `S²`. In the group of diffeomorphisms of
-`S² × S²` preserving `σ ⊕ σ`, the subgroup of order two generated by the factor swap is a
-complement of Gromov's group `G₀`, of those acting trivially on `H₂(S² × S²; ℤ)`. Since `G₀` is
-normal, the symplectomorphism group is the semidirect product `G₀ ⋊ ℤ/2`
-(`SemidirectProduct.mulEquivSubgroup`). -/
+/-- *The factor swap complements $`G_0` in the equal-area symplectomorphism group.* Let {lean}`σ` be
+a two-form of nonzero total area on the Riemann sphere $`S^2`. In the group of diffeomorphisms of
+$`S^2 \times S^2` preserving $`\sigma \oplus \sigma`, the subgroup of order two generated by the
+factor swap is a complement of Gromov's group $`G_0`, of those acting trivially on
+$`H_2(S^2 \times S^2; \mathbb{Z})`. Since $`G_0` is normal, the symplectomorphism group is the
+semidirect product $`G_0 \rtimes \mathbb{Z}/2`
+({name (scope := "Mathlib.GroupTheory.SemidirectProduct")}`SemidirectProduct.mulEquivSubgroup`). -/
 theorem isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm
     {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -469,12 +496,14 @@ theorem isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm
     (Subtype.ext <| Diffeomorph.ext fun x ↦ by simp [sq])
 
 open scoped TauCeti.DiffeomorphWeakWhitney in
-/-- **The equal-area symplectomorphism group of `S² × S²` is two copies of `G₀`.** Let `σ` be a
-two-form of nonzero total area on the Riemann sphere `S²`. For the weak Whitney topology, the group
-of diffeomorphisms of `S² × S²` preserving `σ ⊕ σ` is homeomorphic to the product of Gromov's group
-`G₀`, of those acting trivially on `H₂(S² × S²; ℤ)`, with the discrete group of order two
-generated by the factor swap `τ`: a symplectomorphism `φ` corresponds to the pair `(φ₀, τᵏ)` with
-`φ = φ₀ * τᵏ` (`TauCeti.SmoothTwoForm.coe_prodSelfStabilizerHomeomorph_symm_apply`). -/
+/-- *The equal-area symplectomorphism group of $`S^2 \times S^2` is two copies of $`G_0`.* Let
+{lean}`σ` be a two-form of nonzero total area on the Riemann sphere $`S^2`. For the weak Whitney
+topology, the group of diffeomorphisms of $`S^2 \times S^2` preserving $`\sigma \oplus \sigma` is
+homeomorphic to the product of Gromov's group $`G_0`, of those acting trivially on
+$`H_2(S^2 \times S^2; \mathbb{Z})`, with the discrete group of order two generated by the factor
+swap $`\tau`: a symplectomorphism $`\varphi` corresponds to the pair $`(\varphi_0, \tau^k)` with
+$`\varphi = \varphi_0 \cdot \tau^k`
+({forward}`TauCeti.SmoothTwoForm.coe_prodSelfStabilizerHomeomorph_symm_apply`). -/
 noncomputable def prodSelfStabilizerHomeomorph {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
       (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex))) σ.val ≠ 0) :
@@ -489,8 +518,9 @@ noncomputable def prodSelfStabilizerHomeomorph {σ : SmoothTwoForm 𝓘(ℝ, ℂ
     (SmoothForm.isClopen_homologicallyTrivialStabilizer_onePoint_prod _ 2 (σ.prod σ)).isOpen
 
 open scoped TauCeti.DiffeomorphWeakWhitney in
-/-- Under `TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph`, a symplectomorphism `φ` corresponds
-to its decomposition `φ = φ₀ * τᵏ` along the complement of `G₀` generated by the factor swap. -/
+/-- Under {name}`TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph`, a symplectomorphism {lean}`φ`
+corresponds to its decomposition $`\varphi = \varphi_0 \cdot \tau^k` along the complement of $`G_0`
+generated by the factor swap. -/
 @[simp]
 theorem prodSelfStabilizerHomeomorph_apply {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -502,8 +532,9 @@ theorem prodSelfStabilizerHomeomorph_apply {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (O
   exact Subgroup.IsComplement'.homeomorphOfIsOpen_apply _ _ φ
 
 open scoped TauCeti.DiffeomorphWeakWhitney in
-/-- The symplectomorphism corresponding to the pair `(φ₀, τᵏ)` under
-`TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph` is the product `φ₀ * τᵏ`. -/
+/-- The symplectomorphism corresponding to the pair $`(\varphi_0, \tau^k)` under
+{name}`TauCeti.SmoothTwoForm.prodSelfStabilizerHomeomorph` is the product $`\varphi_0 \cdot \tau^k`.
+-/
 @[simp]
 theorem coe_prodSelfStabilizerHomeomorph_symm_apply {σ : SmoothTwoForm 𝓘(ℝ, ℂ) (OnePoint ℂ)}
     (hσ : integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex

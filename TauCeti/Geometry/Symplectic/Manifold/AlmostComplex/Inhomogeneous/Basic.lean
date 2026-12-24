@@ -9,19 +9,22 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Restriction
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Pullback
 
+set_option doc.verso true
+
 /-!
 # Finite-regularity inhomogeneous terms
 
-An inhomogeneous term is a native `Cⁿ` section of the Hom bundle from the pulled-back domain
+An inhomogeneous term is a native $`C^n` section of the Hom bundle from the pulled-back domain
 tangent bundle to the vertical target tangent bundle, constrained by the existing pointwise
 complex-antilinearity predicate. The constraint defines a submodule of the ambient section
 space. No smooth bundle of antilinear maps is assumed for a merely finite-regularity structure.
 
-The projection onto these sections lifts the existing `complexAntilinearPart` operator.
+The projection onto these sections lifts the existing {name}`TauCeti.complexAntilinearPart`
+operator.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (inhomogeneous Cauchy--Riemann equations).
 -/
 
@@ -170,8 +173,10 @@ theorem contMDiff_tangentHom (A : DomainDependentHomSection I M IP P n) :
           verticalTangentBundle I M IP P q) q (A.tangentHom q)) := by
   exact A.contMDiff.congr fun _ ↦ rfl
 
-/-- Evaluating a native Hom section along a `Cⁿ` map `b` on a `Cⁿ` field `ξ` of domain tangent
-vectors over `(b y).1` gives a `Cⁿ` field of target tangent vectors over `(b y).2`. -/
+/-- Evaluating a native Hom section along a $`C^n` map {lean}`b` on a $`C^n` field {lean}`ξ` of
+domain tangent vectors over $`(b(y))_1` gives a $`C^n` field of target tangent vectors over
+$`(b(y))_2`.
+-/
 theorem contMDiff_apply {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] (A : DomainDependentHomSection I M IP P n) {b : N → P × M}
@@ -187,8 +192,8 @@ theorem contMDiff_apply {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace �
   exact (Pullback.contMDiff_lift (ContMDiffMap.snd : C^∞⟮IP.prod I, P × M; I, M⟯)
     contMDiff_snd).comp ((A.contMDiff.comp hb).clm_bundle_apply hξ')
 
-/-- A native Hom section read in the tangent trivializations at `x` and `y` is `Cⁿ` on the product
-of the chart sources at `x` and `y`. -/
+/-- A native Hom section read in the tangent trivializations at {lean}`x` and {lean}`y` is $`C^n` on
+the product of the chart sources at {lean}`x` and {lean}`y`. -/
 theorem contMDiffOn_inCoordinates (A : DomainDependentHomSection I M IP P n) (x : P) (y : M) :
     ContMDiffOn (IP.prod I) 𝓘(ℝ, EP →L[ℝ] E) n
       (fun q : P × M ↦ ContinuousLinearMap.inCoordinates EP (TangentSpace IP) E
@@ -242,7 +247,7 @@ section Model
 variable {D V : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- A genuinely jointly `Cⁿ` operator field on model spaces gives a native tangent Hom section. -/
+/-- A genuinely jointly $`C^n` operator field on model spaces gives a native tangent Hom section. -/
 def ofContDiff (A : D × V → D →L[ℝ] V) (hA : ContDiff ℝ n A) :
     DomainDependentHomSection 𝓘(ℝ, V) V 𝓘(ℝ, D) D n := by
   refine ⟨A, fun q ↦ ?_⟩
@@ -387,9 +392,9 @@ theorem ofLE_neg (ν : InhomogeneousTerm j J) {m : ℕ∞} (hmn : m ≤ n) :
 theorem ofLE_sub (ν μ : InhomogeneousTerm j J) {m : ℕ∞} (hmn : m ≤ n) :
     (ν - μ).ofLE hmn = ν.ofLE hmn - μ.ofLE hmn := (rfl)
 
-/-- Regard a forcing term for `(j, J)` as one for equal structures `(j', J')`, keeping its
+/-- Regard a forcing term for $`(j, J)` as one for equal structures $`(j', J')`, keeping its
 underlying section. For instance, after a regularity downgrade of a term whose domain structure
-is a smooth structure `j₀` viewed as `C^n`, this gives a term for `j₀` viewed as `C^m`. -/
+is a smooth structure $`j_0` viewed as $`C^n`, this gives a term for $`j_0` viewed as $`C^m`. -/
 def ofEq (ν : InhomogeneousTerm j J) {j' : ContMDiffAlmostComplexStructure IP n P}
     {J' : ContMDiffAlmostComplexStructureFamily I M IP P n} (hj : j = j') (hJ : J = J') :
     InhomogeneousTerm j' J' :=
@@ -436,7 +441,7 @@ theorem ofEq_sub (ν μ : InhomogeneousTerm j J) {j' : ContMDiffAlmostComplexStr
     (ν - μ).ofEq hj hJ = ν.ofEq hj hJ - μ.ofEq hj hJ := (rfl)
 
 /-- Forgetting no regularity leaves a forcing term unchanged, up to the equalities
-`j.ofLE le_rfl = j` and `J.ofLE le_rfl = J` of its structures. -/
+{lean}`j.ofLE le_rfl = j` and {lean}`J.ofLE le_rfl = J` of its structures. -/
 @[simp]
 theorem ofLE_refl (ν : InhomogeneousTerm j J) :
     ν.ofLE le_rfl = ν.ofEq j.ofLE_refl.symm J.ofLE_refl.symm := by
@@ -529,7 +534,7 @@ theorem restrictOpen_val_apply (ν : InhomogeneousTerm j J) (U : TopologicalSpac
   rw [DomainDependentHomSection.tangentHom_apply]
 
 /-- The canonical finite-regularity projection of an ambient Hom section to forcing terms.
-Its fibrewise linear map is the existing `complexAntilinearPart` operator. -/
+Its fibrewise linear map is the existing {name}`complexAntilinearPart` operator. -/
 def project (j : ContMDiffAlmostComplexStructure IP n P)
     (J : ContMDiffAlmostComplexStructureFamily I M IP P n)
     (A : DomainDependentHomSection I M IP P n) : InhomogeneousTerm j J := by

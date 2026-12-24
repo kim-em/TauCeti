@@ -10,82 +10,92 @@ public import TauCeti.Geometry.Symplectic.Cayley.Smooth
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 import TauCeti.Geometry.Symplectic.Cayley.Bundle.Smooth
 import TauCeti.Topology.VectorBundle.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth Cayley paths of almost complex structures
 
-Let `σ` be a smooth two-form on a finite-dimensional manifold `M`, let `J₀` be a smooth almost
-complex structure compatible with `σ` and let `J₁` be a smooth almost complex structure tamed by
-`σ`. At each point `x`, the Cayley chart based at the compatible structure `J₀ x` identifies the
-`σ_x`-tame complex structures on `T_x M` with a balanced convex ball containing `0`, and its
-`σ_x`-compatible structures with a convex subset. `TauCeti.SymplecticForm.Compatible.cayleyPath`
-joins `J₀ x` to `J₁ x` by scaling the Cayley coordinate of `J₁ x` with `smoothTransition t`. This
-file assembles these pointwise paths into the family of smooth almost complex structures
+Let $`\sigma` be a smooth two-form on a finite-dimensional manifold $`M`, let $`J_0` be a smooth
+almost complex structure compatible with $`\sigma` and let $`J_1` be a smooth almost complex
+structure tamed by $`\sigma`. At each point $`x`, the Cayley chart based at the compatible structure
+$`J_0 x` identifies the $`\sigma_x`-tame complex structures on $`T_x M` with a balanced convex ball
+containing $`0`, and its $`\sigma_x`-compatible structures with a convex subset.
+{name}`TauCeti.SymplecticForm.Compatible.cayleyPath` joins $`J_0 x` to $`J_1 x` by scaling the
+Cayley coordinate of $`J_1 x` with $`\operatorname{smoothTransition}(t)`. This file assembles these
+pointwise paths into the family of smooth almost complex structures
 
-`J_t = TauCeti.SmoothTwoForm.Compatible.cayleyPath h₀ h₁ t`
+$`J_t` given by {forward}`TauCeti.SmoothTwoForm.Compatible.cayleyPath` applied to $`h_0`, $`h_1` and
+$`t`
 
-on `M`, where `h₀ : σ.Compatible J₀` and `h₁ : σ.Tames J₁`. Each `J_t` is tamed by `σ`, and is
-compatible with `σ` when `J₁` is. Further `J_t = J₀` for `t ≤ 0` and `J_t = J₁` for `t ≥ 1`, and
-the family is jointly smooth on `ℝ × M` as a section of the endomorphism bundle of the tangent
-bundle along `(t, x) ↦ x`. So the path is smooth across both endpoints and constant in `t`
-outside `(0, 1)`. Tameness and compatibility of `J₁` are kept as distinct hypotheses.
+on $`M`, where $`h_0` witnesses that $`J_0` is {name}`TauCeti.SmoothTwoForm.Compatible` with
+$`\sigma` and $`h_1` witnesses that $`J_1` is {name}`TauCeti.SmoothTwoForm.Tames` by $`\sigma`. Each
+$`J_t` is tamed by $`\sigma`, and is compatible with $`\sigma` when $`J_1` is. Further $`J_t = J_0`
+for $`t \le 0` and $`J_t = J_1` for $`t \ge 1`, and the family is jointly smooth on
+$`\mathbb{R} \times M` as a section of the endomorphism bundle of the tangent bundle along
+$`(t, x) \mapsto x`. So the path is smooth across both endpoints and constant in $`t` outside
+$`(0, 1)`. Tameness and compatibility of $`J_1` are kept as distinct hypotheses.
 
-Read with the time reversed, the path `t ↦ J_{1 - t}` runs from `J₁` to `J₀` through tame
-structures, through compatible structures when `J₁` is compatible, and is constant when
-`J₁ = J₀`. At each point it is the path traced by `J₁ x` under the linear contraction
-`TauCeti.SymplecticForm.Compatible.cayleyContraction` of the tame complex structures on a
-symplectic vector space. This file only constructs these paths and their smooth
-finite-parameter families; it does not topologize the space of smooth almost complex
-structures.
+Read with the time reversed, the path $`t \mapsto J_{1 - t}` runs from $`J_1` to $`J_0` through tame
+structures, through compatible structures when $`J_1` is compatible, and is constant when
+$`J_1 = J_0`. At each point it is the path traced by $`J_1 x` under the linear contraction
+{name (scope := "TauCeti.Geometry.Symplectic.Cayley.Contractible")}`TauCeti.SymplecticForm.Compatible.cayleyContraction`
+of the tame complex structures on a symplectic vector space. This file only constructs these paths
+and their smooth finite-parameter families; it does not topologize the space of smooth almost
+complex structures.
 
-Smoothness is checked in the trivializations of the tangent bundle. The value of `J_t` at `x` is
-the rational expression `J₀ (1 + β C) (1 - β C)⁻¹` in `J₀ x` and `J₁ x`, where
-`C = -(1 + J₀ J₁)(1 - J₀ J₁)⁻¹` is the Cayley coordinate of `J₁ x` and `β = smoothTransition t`.
-Both inverses exist because `J₀ x` is compatible and `J₁ x` is tame. Reading a fibre
-endomorphism in a trivialization is conjugation by a continuous linear equivalence, an algebra
-isomorphism, so it commutes with this expression; and inversion is smooth at invertible
-operators. No compactness of `M` and no closedness of `σ` is used.
+Smoothness is checked in the trivializations of the tangent bundle. The value of $`J_t` at $`x` is
+the rational expression $`J_0 (1 + \beta C) (1 - \beta C)^{-1}` in $`J_0 x` and $`J_1 x`, where
+$`C = -(1 + J_0 J_1)(1 - J_0 J_1)^{-1}` is the Cayley coordinate of $`J_1 x` and
+$`\beta = \operatorname{smoothTransition}(t)`. Both inverses exist because $`J_0 x` is compatible
+and $`J_1 x` is tame. Reading a fibre endomorphism in a trivialization is conjugation by a
+continuous linear equivalence, an algebra isomorphism, so it commutes with this expression; and
+inversion is smooth at invertible operators. No compactness of $`M` and no closedness of $`\sigma`
+is used.
 
 Such collar-constant families are the input for extending prescribed almost complex structures
-across collars, for instance for building a structure on a mapping torus out of `J₀` and its
-pullback by the monodromy. Since the path is a rational expression in `J₀` and `J₁`, it depends
+across collars, for instance for building a structure on a mapping torus out of $`J_0` and its
+pullback by the monodromy. Since the path is a rational expression in $`J_0` and $`J_1`, it depends
 only on the two endpoints and is natural: pulling it back along a diffeomorphism gives the path
 between the pulled-back structures, for the pulled-back form.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.Compatible.cayleyPath h₀ h₁ t`: the smooth almost complex structure
-  that is the linear Cayley path from `J₀` to `J₁` at time `t` at every point.
+* $`\operatorname{cayleyPath}(h_0, h_1, t)`: the smooth almost complex structure
+  that is the linear Cayley path from $`J_0` to $`J_1` at time $`t` at every point.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_cayleyPath`: at each point, `J_t`
-  is the linear Cayley path from `J₀ x` to `J₁ x`.
-* `TauCeti.SmoothTwoForm.Compatible.cayley_almostComplexStructureAt_cayleyPath` and
-  `TauCeti.SmoothTwoForm.Compatible.eq_cayleyPath_of_cayley_eq`: the Cayley coordinate of `J_t`
-  relative to `J₀` at each point, which characterizes the path.
-* `TauCeti.SmoothTwoForm.Compatible.tames_cayleyPath`: every `J_t` is tamed by `σ`.
-* `TauCeti.SmoothTwoForm.Compatible.compatible_cayleyPath`: for compatible `J₁`, every `J_t` is
-  compatible with `σ`.
-* `TauCeti.SmoothTwoForm.Compatible.cayleyPath_of_nonpos`,
-  `TauCeti.SmoothTwoForm.Compatible.cayleyPath_of_one_le`: the path is `J₀` for `t ≤ 0` and `J₁`
-  for `1 ≤ t`.
-* `TauCeti.SmoothTwoForm.Compatible.cayleyPath_self`: the path from `J₀` to itself is constant.
-* `TauCeti.SmoothTwoForm.Compatible.contMDiff_cayleyPath`: the family is jointly smooth in
-  `(t, x)`.
-* `TauCeti.SmoothTwoForm.Compatible.contMDiff_cayleyPath_family`: for endpoints and a time
+* {forward}`TauCeti.SmoothTwoForm.Compatible.almostComplexStructureAt_cayleyPath`: at each point,
+  $`J_t` is the linear Cayley path from $`J_0 x` to $`J_1 x`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.cayley_almostComplexStructureAt_cayleyPath` and
+  {forward}`TauCeti.SmoothTwoForm.Compatible.eq_cayleyPath_of_cayley_eq`: the Cayley coordinate of
+  $`J_t` relative to $`J_0` at each point, which characterizes the path.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.tames_cayleyPath`: every $`J_t` is tamed by $`\sigma`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.compatible_cayleyPath`: for compatible $`J_1`, every
+  $`J_t` is compatible with $`\sigma`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.cayleyPath_of_nonpos`,
+  {forward}`TauCeti.SmoothTwoForm.Compatible.cayleyPath_of_one_le`: the path is $`J_0` for
+  $`t \le 0` and $`J_1` for $`1 \le t`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.cayleyPath_self`: the path from $`J_0` to itself is
+  constant.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.contMDiff_cayleyPath`: the family is jointly smooth in
+  $`(t, x)`.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.contMDiff_cayleyPath_family`: for endpoints and a time
   depending smoothly on a parameter, the paths depend smoothly on the parameter and the point.
-* `TauCeti.SmoothTwoForm.Compatible.cayleyPath_congr`: the path depends only on its endpoints.
-* `TauCeti.SmoothTwoForm.Compatible.pullback_cayleyPath`: naturality under diffeomorphisms.
-* `TauCeti.SmoothTwoForm.Compatible.contMDiffAt_of_cayley_eq_sum`: a family of tame structures
-  whose Cayley coordinates relative to `J₀` are weighted sums of the Cayley coordinates of smooth
-  tame families, with smooth weights, is smooth. Domain-dependent structures interpolating
-  between prescribed structures, such as those on the ends of punctured Riemann surfaces, are
-  built this way.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.cayleyPath_congr`: the path depends only on its
+  endpoints.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.pullback_cayleyPath`: naturality under diffeomorphisms.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.contMDiffAt_of_cayley_eq_sum`: a family of tame
+  structures whose Cayley coordinates relative to $`J_0` are weighted sums of the Cayley coordinates
+  of smooth tame families, with smooth weights, is smooth. Domain-dependent structures interpolating
+  between prescribed structures, such as those on the ends of punctured Riemann surfaces, are built
+  this way.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Proposition 2.5.13 and Sections 2.5 and 4.1 (the Cayley chart on tame
   and compatible complex structures, and the contractibility of the spaces of tame and of
   compatible almost complex structures on a symplectic manifold).
@@ -115,9 +125,9 @@ section Family
 variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
 
-/-- For a compatible endpoint family `K₀ p`, a tame endpoint family `K₁ p`, both depending
-smoothly on a parameter `p`, and a smooth time `τ p`, the Cayley path expressions in `K₀ p x`
-and `K₁ p x` form a jointly smooth family of tangent endomorphisms over `P × M`. -/
+/-- For a compatible endpoint family $`K_0 p`, a tame endpoint family $`K_1 p`, both depending
+smoothly on a parameter $`p`, and a smooth time $`\tau p`, the Cayley path expressions in $`K_0 p x`
+and $`K_1 p x` form a jointly smooth family of tangent endomorphisms over $`P \times M`. -/
 private theorem contMDiff_cayleyPathFormula_family
     {K₀ K₁ : P → SmoothAlmostComplexStructure I M}
     (hc₀ : ∀ p, σ.Compatible (K₀ p)) (hc₁ : ∀ p, σ.Tames (K₁ p))
@@ -154,8 +164,8 @@ private theorem contMDiff_cayleyPathFormula_family
 end Family
 
 include h₀ h₁ in
-/-- The Cayley path expressions in `J₀ x` and `J₁ x` at all times and points form a jointly
-smooth family of tangent endomorphisms over `ℝ × M`. -/
+/-- The Cayley path expressions in $`J_0 x` and $`J_1 x` at all times and points form a jointly
+smooth family of tangent endomorphisms over $`\mathbb{R} \times M`. -/
 private theorem contMDiff_cayleyPathFormula :
     ContMDiff (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -167,14 +177,14 @@ private theorem contMDiff_cayleyPathFormula :
     (fun _ ↦ h₀) (fun _ ↦ h₁) (J₀.toEndomorphism.contMDiff.comp contMDiff_snd)
     (J₁.toEndomorphism.contMDiff.comp contMDiff_snd) contMDiff_id
 
-/-- The pointwise linear Cayley path at `x`. It is formed on the model space `E = T_x M`, which
-carries the norm required by the linear Cayley chart. -/
+/-- The pointwise linear Cayley path at {lean}`x`. It is formed on the model space $`E = T_x M`,
+which carries the norm required by the linear Cayley chart. -/
 private def cayleyPathAt (t : ℝ) (x : M) : AlmostComplexStructure (TangentSpace I x) :=
   SymplecticForm.Compatible.cayleyPath (V := E) (h₀.compatibleAt x)
     (h₀.isNondegenerate.tames_iff.mp h₁ x) t
 
 /-- In operator-norm coordinates the pointwise path is the Cayley path expression in the fibre
-values of `J₀` and `J₁`. -/
+values of {lean}`J₀` and {lean}`J₁`. -/
 private theorem toContinuousLinearMap_cayleyPathAt (t : ℝ) (x : M) :
     LinearMap.toContinuousLinearMap (cayleyPathAt h₀ h₁ t x).toLinearMap =
       cayleyPathFormula (smoothTransition t) (J₀.toEndomorphism x) (J₁.toEndomorphism x) :=
@@ -182,10 +192,10 @@ private theorem toContinuousLinearMap_cayleyPathAt (t : ℝ) (x : M) :
     (J₀.almostComplexStructureAt_toLinearMap x).symm
     (J₁.almostComplexStructureAt_toLinearMap x).symm
 
-/-- The Cayley path from the compatible structure `J₀` to the tame structure `J₁` at time `t`, as
-a smooth almost complex structure on `M`: at each point `x` it is the tame structure whose Cayley
-coordinate relative to `J₀ x` is `smoothTransition t` times that of `J₁ x`. It is `J₀` for `t ≤ 0`
-and `J₁` for `1 ≤ t`. -/
+/-- The Cayley path from the compatible structure {lean}`J₀` to the tame structure {lean}`J₁` at
+time {lean}`t`, as a smooth almost complex structure on {lean}`M`: at each point $`x` it is the tame
+structure whose Cayley coordinate relative to $`J_0 x` is {lean}`smoothTransition t` times that of
+$`J_1 x`. It is {lean}`J₀` for $`t \le 0` and {lean}`J₁` for $`1 \le t`. -/
 def cayleyPath (t : ℝ) : SmoothAlmostComplexStructure I M where
   toEndomorphism := ⟨fun x ↦
       cayleyPathFormula (smoothTransition t) (J₀.toEndomorphism x) (J₁.toEndomorphism x),
@@ -196,8 +206,8 @@ def cayleyPath (t : ℝ) : SmoothAlmostComplexStructure I M where
     ext v
     exact AlmostComplexStructure.apply_apply _ v
 
-/-- The endomorphism of `T_x M` underlying the path is the Cayley path expression in the fibre
-values of `J₀` and `J₁`. -/
+/-- The endomorphism of $`T_x M` underlying the path is the Cayley path expression in the fibre
+values of {lean}`J₀` and {lean}`J₁`. -/
 @[simp]
 theorem cayleyPath_toEndomorphism (t : ℝ) (x : M) :
     (h₀.cayleyPath h₁ t).toEndomorphism x =
@@ -228,9 +238,9 @@ theorem cayleyPath_apply (t : ℝ) (x : M) (v : TangentSpace I x) :
     almostComplexStructureAt_cayleyPath]
   rfl
 
-/-- At every point, the Cayley coordinate of `J_t` relative to `J₀` is the Cayley coordinate of
-`J₁` scaled by `smoothTransition t`. Since tame structures are determined by their Cayley
-coordinate relative to a compatible structure, this characterizes the path. -/
+/-- At every point, the Cayley coordinate of $`J_t` relative to {lean}`J₀` is the Cayley coordinate
+of {lean}`J₁` scaled by {lean}`smoothTransition t`. Since tame structures are determined by their
+Cayley coordinate relative to a compatible structure, this characterizes the path. -/
 @[simp]
 theorem cayley_almostComplexStructureAt_cayleyPath (t : ℝ) (x : M) :
     (J₀.almostComplexStructureAt x).cayley ((h₀.cayleyPath h₁ t).almostComplexStructureAt x) =
@@ -239,14 +249,14 @@ theorem cayley_almostComplexStructureAt_cayleyPath (t : ℝ) (x : M) :
   rw [almostComplexStructureAt_cayleyPath]
   exact SymplecticForm.Compatible.cayley_cayleyPath (V := E) _ _ t
 
-/-- Every structure on the path is tamed by `σ`. -/
+/-- Every structure on the path is tamed by {lean}`σ`. -/
 theorem tames_cayleyPath (t : ℝ) : σ.Tames (h₀.cayleyPath h₁ t) :=
   h₀.isNondegenerate.tames_iff.2 fun x ↦ by
     rw [almostComplexStructureAt_cayleyPath]
     exact SymplecticForm.Compatible.tames_cayleyPath (V := E) _ _ t
 
 /-- A tame smooth almost complex structure with the prescribed Cayley coordinate at every point
-is the path at time `t`. -/
+is the path at time {lean}`t`. -/
 theorem eq_cayleyPath_of_cayley_eq {t : ℝ} {J : SmoothAlmostComplexStructure I M}
     (hJ : σ.Tames J)
     (h : ∀ x, (J₀.almostComplexStructureAt x).cayley (J.almostComplexStructureAt x) =
@@ -259,7 +269,7 @@ theorem eq_cayleyPath_of_cayley_eq {t : ℝ} {J : SmoothAlmostComplexStructure I
         (h₀.tames_cayleyPath h₁ t) x)
       ((h x).trans (cayley_almostComplexStructureAt_cayleyPath h₀ h₁ t x).symm)
 
-/-- For a compatible endpoint, every structure on the path is compatible with `σ`. -/
+/-- For a compatible endpoint, every structure on the path is compatible with {lean}`σ`. -/
 theorem compatible_cayleyPath (h₁ : σ.Compatible J₁) (t : ℝ) :
     σ.Compatible (h₀.cayleyPath h₁.tames t) :=
   h₀.isNondegenerate.compatible_iff.2 fun x ↦ by
@@ -267,13 +277,13 @@ theorem compatible_cayleyPath (h₁ : σ.Compatible J₁) (t : ℝ) :
     exact SymplecticForm.Compatible.compatible_cayleyPath (V := E) (h₀.compatibleAt x)
       (h₁.compatibleAt x) t
 
-/-- The path agrees with `J₀` on the whole incoming collar `t ≤ 0`. -/
+/-- The path agrees with {lean}`J₀` on the whole incoming collar $`t \le 0`. -/
 @[simp]
 theorem cayleyPath_of_nonpos {t : ℝ} (ht : t ≤ 0) : h₀.cayleyPath h₁ t = J₀ :=
   (h₀.eq_cayleyPath_of_cayley_eq h₁ h₀.tames fun x ↦ by
     rw [smoothTransition.zero_of_nonpos ht, zero_smul, AlmostComplexStructure.cayley_self]).symm
 
-/-- The path agrees with `J₁` on the whole outgoing collar `1 ≤ t`. -/
+/-- The path agrees with {lean}`J₁` on the whole outgoing collar $`1 \le t`. -/
 @[simp]
 theorem cayleyPath_of_one_le {t : ℝ} (ht : 1 ≤ t) : h₀.cayleyPath h₁ t = J₁ :=
   (h₀.eq_cayleyPath_of_cayley_eq h₁ h₁ fun x ↦ by
@@ -285,8 +295,8 @@ theorem cayleyPath_self (t : ℝ) : h₀.cayleyPath h₀.tames t = J₀ :=
   (h₀.eq_cayleyPath_of_cayley_eq h₀.tames h₀.tames fun x ↦ by
     rw [AlmostComplexStructure.cayley_self, smul_zero]).symm
 
-/-- The Cayley path is jointly smooth in time and space: `(t, x) ↦ J_t x` is a smooth section of
-the tangent endomorphism bundle along the projection `ℝ × M → M`. -/
+/-- The Cayley path is jointly smooth in time and space: $`(t, x) \mapsto J_t x` is a smooth section
+of the tangent endomorphism bundle along the projection $`\mathbb{R} \times M \to M`. -/
 theorem contMDiff_cayleyPath :
     ContMDiff (𝓘(ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -294,10 +304,10 @@ theorem contMDiff_cayleyPath :
         p.2 ((h₀.cayleyPath h₁ p.1).toEndomorphism p.2)) :=
   contMDiff_cayleyPathFormula h₀ h₁
 
-/-- For a compatible endpoint family `K₀ p` and a tame endpoint family `K₁ p` depending smoothly
-on a parameter `p` in a manifold `P`, and a smooth time `τ p`, the Cayley paths
-`(p, x) ↦ cayleyPath (K₀ p) (K₁ p) (τ p) x` form a smooth section of the tangent endomorphism
-bundle along the projection `P × M → M`. -/
+/-- For a compatible endpoint family $`K_0 p` and a tame endpoint family $`K_1 p` depending smoothly
+on a parameter $`p` in a manifold {lean}`P`, and a smooth time $`\tau p`, the Cayley paths
+$`(p, x) \mapsto \operatorname{cayleyPath}(K_0(p), K_1(p), \tau(p))(x)` form a smooth section of the
+tangent endomorphism bundle along the projection $`P \times M \to M`. -/
 theorem contMDiff_cayleyPath_family {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP]
     [TopologicalSpace HP] {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
     {K₀ K₁ : P → SmoothAlmostComplexStructure I M}
@@ -345,9 +355,9 @@ theorem pullback_cayleyPath {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSp
 
 /-! ### Smoothness from weighted sums of Cayley coordinates -/
 
-/-- A tame structure on a tangent space whose Cayley coordinate at `J₀` is a weighted sum of the
-Cayley coordinates of smooth structures is the inverse Cayley expression of the weighted sum
-of their Cayley formulas, as continuous endomorphisms. -/
+/-- A tame structure on a tangent space whose Cayley coordinate at {lean}`J₀` is a weighted sum of
+the Cayley coordinates of smooth structures is the inverse Cayley expression of the weighted sum of
+their Cayley formulas, as continuous endomorphisms. -/
 private theorem toContinuousLinearMap_eq_of_cayley_eq_sum {ι : Type*} [Fintype ι] (x : M)
     {K : AlmostComplexStructure (TangentSpace I x)}
     (hK : (h₀.isNondegenerate.symplecticFormAt x).Tames K)
@@ -392,11 +402,13 @@ private theorem toContinuousLinearMap_eq_of_cayley_eq_sum {ι : Type*} [Fintype 
       Ring.inverse (1 - LinearMap.toContinuousLinearMap
         ((J₀.almostComplexStructureAt x).cayley K))) hbase)
 
-/-- **Smoothness from Cayley coordinates.** Let `K y` be tame structures on the tangent spaces at
-the points `b y` of a `C^n` family, for `y` in a manifold `N`. If the Cayley coordinate of each
-`K y` relative to `J₀` is a weighted sum `∑ i, a i y • cayley (L i y)` of the Cayley coordinates of
-smooth tame structures `L i y`, with weights and sections `y ↦ L i y (b y)` that are `C^n` at `y₀`,
-then `y ↦ K y` is a `C^n` section of the tangent endomorphism bundle along `b` at `y₀`. -/
+/-- *Smoothness from Cayley coordinates.* Let $`K(y)` be tame structures on the tangent spaces at
+the points $`b(y)` of a $`C^n` family, for $`y` in a manifold {lean}`N`. If the Cayley coordinate of
+each $`K(y)` relative to {lean}`J₀` is a weighted sum
+$`\sum_i a(i, y) \cdot \operatorname{cayley}(L(i, y))` of the Cayley coordinates of smooth tame
+structures $`L(i, y)`, with weights and sections $`y \mapsto L(i, y)(b(y))` that are $`C^n` at
+{lean}`y₀`, then $`y \mapsto K y` is a $`C^n` section of the tangent endomorphism bundle along
+{lean}`b` at {lean}`y₀`. -/
 theorem contMDiffAt_of_cayley_eq_sum {ι : Type*} [Fintype ι]
     {F G N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace G]
     {IN : ModelWithCorners ℝ F G} [TopologicalSpace N] [ChartedSpace G N]

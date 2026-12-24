@@ -8,54 +8,63 @@ module
 public import TauCeti.Geometry.Manifold.Diffeomorph.StripReparam
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Surface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strip reparametrization keeps a product form positive on the coordinate planes
 
-Let `σ` be a two-form on a surface `M` and `ω = pr₁*σ + pr₂*σ` the product form on `M × M`
-(`TauCeti.SmoothTwoForm.prod`). Let `F` be a self-map of `M × M` and `U ⊆ M` open. On the
-horizontal strip `M × U` the strip reparametrization `F' = TauCeti.stripReparam U ρ F` is
-`F' (z, w) = (φ (z, ρ w), w)` for the first component `φ` of `F`, and on the vertical strip
-`U × M`, when `F` preserves the strip leaves, it is `F' (z, w) = (z, θ (ρ z, w))` for the second
-component `θ` of `F`. This file computes the pullback `F'^* ω` on the two coordinate planes
-`T_z M × 0` and `0 × T_w M` of a point `(z, w)` of a strip, and shows that it stays positive there
-under the hypotheses of the recognition argument.
+Let $`\sigma` be a two-form on a surface $`M` and $`\omega = pr_1\cdot\sigma + pr_2\cdot\sigma` the
+product form on $`M \times M` ({name}`TauCeti.SmoothTwoForm.prod`). Let $`F` be a self-map of
+$`M \times M` and $`U \subseteq M` open. On the horizontal strip $`M \times U` the strip
+reparametrization {forward_lean}`F' = TauCeti.stripReparam U ρ F` is
+$`F'(z, w) = (\varphi(z, \rho(w)), w)` for the first component $`\varphi` of $`F`, and on the
+vertical strip $`U \times M`, when $`F` preserves the strip leaves, it is
+$`F'(z, w) = (z, \theta(\rho(z), w))` for the second component $`\theta` of $`F`. This file computes
+the pullback $`F'^* \omega` on the two coordinate planes $`T_z M \times 0` and $`0 \times T_w M` of
+a point $`(z, w)` of a strip, and shows that it stays positive there under the hypotheses of the
+recognition argument.
 
-On the horizontal strip the derivative of `F'` is
-`(v, b) ↦ (∂₁φ v + ∂₂φ (dρ b), b)` (`TauCeti.mfderiv_stripReparam_of_mem_right`), so
+On the horizontal strip the derivative of $`F'` is
+$`(v, b) \mapsto (\partial_1\varphi(v) + \partial_2\varphi(d\rho(b)), b)`
+({name}`TauCeti.mfderiv_stripReparam_of_mem_right`), so
 
-* on the first plane `F'^* ω (v, v') = σ(∂₁φ v, ∂₁φ v')`
-  (`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inl_of_mem_right`), which is positive
-  when the leaf map `φ (·, ρ w)` preserves the orientation of `σ`;
-* on the second plane `F'^* ω (b, b') = σ(∂₂φ (dρ b), ∂₂φ (dρ b')) + σ(b, b')`
-  (`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inr_of_mem_right`). In dimension two,
-  if `σ` tames an almost complex structure `J` for which `φ (z, ·)` is holomorphic at `ρ w`, its
-  derivative pulls `σ` back to a nonnegative multiple of `σ`
-  (`TauCeti.SmoothTwoForm.Tames.exists_nonneg_eval₂_map_eq_mul`). If moreover `ρ` has
-  nonnegative Jacobian for the orientation of `σ`, the first term is nonnegative and the sum is
-  positive.
+* on the first plane $`F'^* \omega(v, v') = \sigma(\partial_1\varphi(v), \partial_1\varphi(v'))`
+  ({forward}`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inl_of_mem_right`), which is
+  positive when the leaf map $`\varphi(\cdot, \rho(w))` preserves the orientation of $`\sigma`;
+* on the second plane
+  $`F'^* \omega(b, b') = \sigma(\partial_2\varphi(d\rho(b)), \partial_2\varphi(d\rho(b'))) + \sigma(b, b')`
+  ({forward}`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inr_of_mem_right`). In dimension
+  two, if $`\sigma` tames an almost complex structure $`J` for which $`\varphi (z, \cdot)` is
+  holomorphic at $`\rho w`, its derivative pulls $`\sigma` back to a nonnegative multiple of
+  $`\sigma` ({name}`TauCeti.SmoothTwoForm.Tames.exists_nonneg_eval₂_map_eq_mul`). If moreover
+  $`\rho` has nonnegative Jacobian for the orientation of $`\sigma`, the first term is nonnegative
+  and the sum is positive.
 
 Together these give positivity on both planes
-(`TauCeti.SmoothTwoForm.eval₂_mpullback_prod_stripReparam_pos_of_mem_right`). The vertical strip
-is symmetric, with the roles of the two planes exchanged
-(`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inl_of_mem_left`,
-`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inr_of_mem_left` and
-`TauCeti.SmoothTwoForm.eval₂_mpullback_prod_stripReparam_pos_of_mem_left`). On `U × U` both
-descriptions apply.
+({forward}`TauCeti.SmoothTwoForm.eval₂_mpullback_prod_stripReparam_pos_of_mem_right`). The vertical
+strip is symmetric, with the roles of the two planes exchanged
+({forward}`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inl_of_mem_left`,
+{forward}`TauCeti.SmoothTwoForm.eval₂_prod_mfderiv_stripReparam_inr_of_mem_left` and
+{forward}`TauCeti.SmoothTwoForm.eval₂_mpullback_prod_stripReparam_pos_of_mem_left`). On
+$`U \times U` both descriptions apply.
 
 This is the positivity step of the relative adjustment in Gromov's recognition of the standard
-symplectic `ℝ⁴` among symplectic four-manifolds standard at infinity: `M = S²`, `F` is the
-diffeomorphism of `S² × S²` built from the two families of holomorphic spheres, `ρ` is a radial
-map collapsing a small disc about `∞` (`TauCeti.radialRescale`), and the positivity of `F'^* ω` on
-both coordinate planes is the pair of hypotheses `hβ₁`, `hβ₂` of
-`ContinuousAlternatingMap.pairedWedge_mul_apply_pos_of_cross_eq_zero` and
-`ContinuousAlternatingMap.nondegenerate_of_mem_segment` for `β = F'^* ω`. Together with
-`β ∧ β > 0` and the cross conditions, they make every form on the segment from `ω` to `F'^* ω`
-nondegenerate.
+symplectic $`\mathbb{R}^4` among symplectic four-manifolds standard at infinity: $`M = S^2`, $`F` is
+the diffeomorphism of $`S^2 \times S^2` built from the two families of holomorphic spheres, $`\rho`
+is a radial map collapsing a small disc about $`\infty`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Radial.Rescale")}`TauCeti.radialRescale`), and
+the positivity of $`F'^* \omega` on both coordinate planes is the pair of hypotheses hβ₁, hβ₂ of
+{name (scope := "TauCeti.Geometry.Symplectic.MixedWedge")}`ContinuousAlternatingMap.pairedWedge_mul_apply_pos_of_cross_eq_zero`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.MixedWedge")}`ContinuousAlternatingMap.nondegenerate_of_mem_segment`
+for $`\beta = F'^* \omega`. Together with $`\beta \land \beta > 0` and the cross conditions, they
+make every form on the segment from $`\omega` to $`F'^* \omega` nondegenerate.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, proof of Theorem 9.4.7 (ii).
 -/
 
@@ -78,7 +87,8 @@ variable (hU : IsOpen U) (hw : w ∈ U) (hF : MDifferentiableAt (I.prod I) (I.pr
 include hU hw hF hρ
 
 /-- On the horizontal strip, the reparametrization pulls the product form back on the first
-coordinate plane to the pullback of `σ` along the horizontal leaf map `φ (·, ρ w)`. -/
+coordinate plane to the pullback of {lean}`σ` along the horizontal leaf map
+$`\varphi(\cdot, \rho(w))`. -/
 theorem eval₂_prod_mfderiv_stripReparam_inl_of_mem_right (v v' : TangentSpace I z) :
     (σ.prod σ).eval₂ (stripReparam U ρ F (z, w))
         (mfderiv (I.prod I) (I.prod I) (stripReparam U ρ F) (z, w) (v, 0))
@@ -91,7 +101,8 @@ theorem eval₂_prod_mfderiv_stripReparam_inl_of_mem_right (v v' : TangentSpace 
     stripReparam_of_mem_right hw]
 
 /-- On the horizontal strip, the reparametrization pulls the product form back on the second
-coordinate plane to `σ` plus the pullback of `σ` along the derivative of `φ (z, ·) ∘ ρ`. -/
+coordinate plane to {lean}`σ` plus the pullback of {lean}`σ` along the derivative of
+$`\varphi (z, \cdot) \circ \rho`. -/
 theorem eval₂_prod_mfderiv_stripReparam_inr_of_mem_right (b b' : TangentSpace I w) :
     (σ.prod σ).eval₂ (stripReparam U ρ F (z, w))
         (mfderiv (I.prod I) (I.prod I) (stripReparam U ρ F) (z, w) (0, b))
@@ -105,13 +116,14 @@ theorem eval₂_prod_mfderiv_stripReparam_inr_of_mem_right (b b' : TangentSpace 
     mfderiv_stripReparam_inr_of_mem_right hU hw hF hρ, stripReparam_of_mem_right hw]
 
 omit hU hw hF hρ in
-/-- **Positivity on the horizontal strip.** Let `F'` be the reparametrization of `F` by `ρ`, and
-`(z, w)` a point with `w` in the open set `U`. Suppose that the horizontal leaf map `φ (·, ρ w)`
-preserves the orientation of `σ` at `z`, that `σ` tames an almost complex structure `J` on the
-surface `M` for which `φ (z, ·)` is holomorphic at `ρ w`, and that `ρ` has nonnegative Jacobian at
-`w` for the orientation of `σ`. Then `F'^* ω`, for the product form `ω = σ ⊕ σ`, is positive on
-both coordinate planes at `(z, w)`: on pairs `(v, 0), (v', 0)` and `(0, b), (0, b')` whose
-components are positively oriented for `σ`. -/
+/-- *Positivity on the horizontal strip.* Let $`F'` be the reparametrization of {lean}`F` by
+{lean}`ρ`, and $`(z, w)` a point with {lean}`w` in the open set {lean}`U`. Suppose that the
+horizontal leaf map $`\varphi(\cdot, \rho(w))` preserves the orientation of {lean}`σ` at {lean}`z`,
+that {lean}`σ` tames an almost complex structure {lean}`J` on the surface {lean}`M` for which
+$`\varphi (z, \cdot)` is holomorphic at {lean}`ρ w`, and that {lean}`ρ` has nonnegative Jacobian at
+{lean}`w` for the orientation of {lean}`σ`. Then $`F'^* \omega`, for the product form
+$`\omega = \sigma \oplus \sigma`, is positive on both coordinate planes at $`(z, w)`: on pairs
+$`(v, 0), (v', 0)` and $`(0, b), (0, b')` whose components are positively oriented for {lean}`σ`. -/
 theorem eval₂_mpullback_prod_stripReparam_pos_of_mem_right
     {J : SmoothAlmostComplexStructure I M} (hσ : σ.Tames J) (hE : Module.finrank ℝ E = 2)
     (hU : IsOpen U) (hw : w ∈ U) (hF : MDifferentiableAt (I.prod I) (I.prod I) F (z, ρ w))
@@ -147,8 +159,9 @@ variable (hFU : PreservesStripLeaves U F) (hU : IsOpen U) (hz : z ∈ U)
   (hF : MDifferentiableAt (I.prod I) (I.prod I) F (ρ z, w)) (hρ : MDifferentiableAt I I ρ z)
 include hFU hU hz hF hρ
 
-/-- On the vertical strip, the reparametrization pulls the product form back on the first
-coordinate plane to `σ` plus the pullback of `σ` along the derivative of `θ (·, w) ∘ ρ`. -/
+/-- On the vertical strip, the reparametrization pulls the product form back on the first coordinate
+plane to {lean}`σ` plus the pullback of {lean}`σ` along the derivative of
+$`\theta (\cdot, w) \circ \rho`. -/
 theorem eval₂_prod_mfderiv_stripReparam_inl_of_mem_left (v v' : TangentSpace I z) :
     (σ.prod σ).eval₂ (stripReparam U ρ F (z, w))
         (mfderiv (I.prod I) (I.prod I) (stripReparam U ρ F) (z, w) (v, 0))
@@ -162,7 +175,8 @@ theorem eval₂_prod_mfderiv_stripReparam_inl_of_mem_left (v v' : TangentSpace I
     mfderiv_stripReparam_inl_of_mem_left hFU hU hz hF hρ, stripReparam_of_mem_left hFU hz]
 
 /-- On the vertical strip, the reparametrization pulls the product form back on the second
-coordinate plane to the pullback of `σ` along the vertical leaf map `θ (ρ z, ·)`. -/
+coordinate plane to the pullback of {lean}`σ` along the vertical leaf map $`\theta(\rho(z), \cdot)`.
+-/
 theorem eval₂_prod_mfderiv_stripReparam_inr_of_mem_left (b b' : TangentSpace I w) :
     (σ.prod σ).eval₂ (stripReparam U ρ F (z, w))
         (mfderiv (I.prod I) (I.prod I) (stripReparam U ρ F) (z, w) (0, b))
@@ -175,12 +189,13 @@ theorem eval₂_prod_mfderiv_stripReparam_inr_of_mem_left (b b' : TangentSpace I
     stripReparam_of_mem_left hFU hz]
 
 omit hFU hU hz hF hρ in
-/-- **Positivity on the vertical strip.** Let `F` preserve the strip leaves over the open set `U`,
-let `F'` be its reparametrization by `ρ`, and `(z, w)` a point with `z ∈ U`. Suppose that the
-vertical leaf map `θ (ρ z, ·)` preserves the orientation of `σ` at `w`, that `σ` tames an almost
-complex structure `J` on the surface `M` for which `θ (·, w)` is holomorphic at `ρ z`, and that
-`ρ` has nonnegative Jacobian at `z` for the orientation of `σ`. Then `F'^* ω`, for the product
-form `ω = σ ⊕ σ`, is positive on both coordinate planes at `(z, w)`. -/
+/-- *Positivity on the vertical strip.* Let {lean}`F` preserve the strip leaves over the open set
+{lean}`U`, let $`F'` be its reparametrization by {lean}`ρ`, and $`(z, w)` a point with $`z \in U`.
+Suppose that the vertical leaf map $`\theta(\rho(z), \cdot)` preserves the orientation of {lean}`σ`
+at {lean}`w`, that {lean}`σ` tames an almost complex structure {lean}`J` on the surface {lean}`M`
+for which $`\theta (\cdot, w)` is holomorphic at {lean}`ρ z`, and that {lean}`ρ` has nonnegative
+Jacobian at {lean}`z` for the orientation of {lean}`σ`. Then $`F'^* \omega`, for the product form
+$`\omega = \sigma \oplus \sigma`, is positive on both coordinate planes at $`(z, w)`. -/
 theorem eval₂_mpullback_prod_stripReparam_pos_of_mem_left
     {J : SmoothAlmostComplexStructure I M} (hσ : σ.Tames J) (hE : Module.finrank ℝ E = 2)
     (hFU : PreservesStripLeaves U F) (hU : IsOpen U) (hz : z ∈ U)

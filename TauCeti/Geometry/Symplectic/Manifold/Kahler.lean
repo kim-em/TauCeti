@@ -11,46 +11,50 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis.Pullback
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.Geometry.Symplectic.Standard.Compatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kähler condition on the real carrier
 
-A smooth real two-form `ω` on a manifold is **Kähler** for a smooth almost complex structure `J`
-when `ω` is closed, `ω` is compatible with `J` (invariant under `J` and positive on complex lines,
-`TauCeti.SmoothTwoForm.Compatible`), and the Nijenhuis tensor of `J` vanishes. On a manifold
-without boundary (`BoundarylessManifold I M`), the Newlander–Nirenberg theorem says that the last
-condition makes `J` come from a complex atlas; the first two then say that the Hermitian metric
-`g(u, v) = ω(u, J v)` of that complex structure has a closed fundamental form `ω`. The predicate
-itself does not assume boundarylessness, and without it there need be no complex atlas: the
-closed half-plane with its standard form and complex structure satisfies all three conditions,
-but a boundary point has no neighbourhood homeomorphic to an open subset of `ℂ`. The predicate
-is stated on the real carrier `SmoothTwoForm I M` with `TauCeti.SmoothForm.IsClosed`,
-`TauCeti.SmoothTwoForm.Compatible` and `TauCeti.SmoothAlmostComplexStructure.nijenhuis`.
+A smooth real two-form $`\omega` on a manifold is *Kähler* for a smooth almost complex structure
+$`J` when $`\omega` is closed, $`\omega` is compatible with $`J` (invariant under $`J` and positive
+on complex lines, {name}`TauCeti.SmoothTwoForm.Compatible`), and the Nijenhuis tensor of $`J`
+vanishes. On a manifold without boundary ({name}`BoundarylessManifold` for $`I` and $`M`), the
+Newlander–Nirenberg theorem says that the last condition makes $`J` come from a complex atlas; the
+first two then say that the Hermitian metric $`g(u, v) = \omega(u, J v)` of that complex structure
+has a closed fundamental form $`\omega`. The predicate itself does not assume boundarylessness, and
+without it there need be no complex atlas: the closed half-plane with its standard form and complex
+structure satisfies all three conditions, but a boundary point has no neighbourhood homeomorphic to
+an open subset of $`\mathbb{C}`. The predicate is stated on the real carrier
+{name}`TauCeti.SmoothTwoForm` for $`I` and $`M` with {name}`TauCeti.SmoothForm.IsClosed`,
+{name}`TauCeti.SmoothTwoForm.Compatible` and {name}`TauCeti.SmoothAlmostComplexStructure.nijenhuis`.
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.IsKahler`: the Kähler condition on a two-form and an almost complex
-  structure.
-* `TauCeti.SmoothTwoForm.isKahler_iff`: it is the conjunction of the three conditions.
-* `TauCeti.SmoothTwoForm.IsKahler.isSymplectic`: a Kähler form is symplectic.
-* `TauCeti.SmoothTwoForm.isKahler_ofComplexManifold_iff`: on a complex manifold, a two-form is
-  Kähler for the almost complex structure of the manifold exactly when it is closed and
+* {forward}`TauCeti.SmoothTwoForm.IsKahler`: the Kähler condition on a two-form and an almost
+  complex structure.
+* {forward}`TauCeti.SmoothTwoForm.isKahler_iff`: it is the conjunction of the three conditions.
+* {forward}`TauCeti.SmoothTwoForm.IsKahler.isSymplectic`: a Kähler form is symplectic.
+* {forward}`TauCeti.SmoothTwoForm.isKahler_ofComplexManifold_iff`: on a complex manifold, a two-form
+  is Kähler for the almost complex structure of the manifold exactly when it is closed and
   compatible, since that structure is integrable.
-* `TauCeti.SmoothTwoForm.IsKahler.pullback`: Kähler pairs pull back along diffeomorphisms, possibly
-  between manifolds with different models.
-* `TauCeti.SmoothTwoForm.IsKahler.mpullback_ofComplexManifold`: the pullback of a Kähler form
-  along a holomorphic immersion of complex manifolds, in particular its restriction to a complex
-  submanifold, is Kähler.
-* `TauCeti.SymplecticForm.isKahler_constSmooth_iff`: a constant pair on a vector space is Kähler
-  exactly when the underlying linear pair is compatible.
-* `TauCeti.isKahler_constSmooth_stdSymplecticForm_product`: the flat Kähler structure
-  `(ω₀, J₀)` on `W × W`, in particular on `ℝ²ⁿ = ℂⁿ`.
+* {forward}`TauCeti.SmoothTwoForm.IsKahler.pullback`: Kähler pairs pull back along diffeomorphisms,
+  possibly between manifolds with different models.
+* {forward}`TauCeti.SmoothTwoForm.IsKahler.mpullback_ofComplexManifold`: the pullback of a Kähler
+  form along a holomorphic immersion of complex manifolds, in particular its restriction to a
+  complex submanifold, is Kähler.
+* {forward}`TauCeti.SymplecticForm.isKahler_constSmooth_iff`: a constant pair on a vector space is
+  Kähler exactly when the underlying linear pair is compatible.
+* {forward}`TauCeti.isKahler_constSmooth_stdSymplecticForm_product`: the flat Kähler structure
+  $`(\omega_0, J_0)` on $`W \times W`, in particular on $`\mathbb{R}^{2n} = \mathbb{C}^n`.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 3.1.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, Section 2.2.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, Section 2.2.
 -/
 
 public section
@@ -68,13 +72,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {form : SmoothTwoForm I M} {J : SmoothAlmostComplexStructure I M}
 
-/-- The **Kähler condition** on the real carrier: a closed real two-form compatible with a smooth
-almost complex structure (invariant and positive on complex lines) whose Nijenhuis tensor
-vanishes. When `M` has no boundary (`BoundarylessManifold I M`), the Newlander–Nirenberg theorem
-makes `J` the almost complex structure of a complex manifold, on which the condition says that
-`g(u, v) = ω(u, J v)` is a Kähler metric. Boundarylessness is not part of the predicate: on the
-closed half-plane the standard form and complex structure satisfy all three conditions, but a
-boundary point has no neighbourhood homeomorphic to an open subset of `ℂ`. -/
+/-- The *Kähler condition* on the real carrier: a closed real two-form compatible with a smooth
+almost complex structure (invariant and positive on complex lines) whose Nijenhuis tensor vanishes.
+When {lean}`M` has no boundary ({lean}`BoundarylessManifold I M`), the Newlander–Nirenberg theorem
+makes {lean}`J` the almost complex structure of a complex manifold, on which the condition says that
+$`g(u, v) = \omega(u, J v)` is a Kähler metric. Boundarylessness is not part of the predicate: on
+the closed half-plane the standard form and complex structure satisfy all three conditions, but a
+boundary point has no neighbourhood homeomorphic to an open subset of $`\mathbb{C}`. -/
 structure IsKahler (form : SmoothTwoForm I M) (J : SmoothAlmostComplexStructure I M) : Prop where
   /-- A Kähler form is closed. -/
   isClosed : form.IsClosed
@@ -93,7 +97,7 @@ theorem isKahler_iff :
 theorem IsKahler.isNondegenerate (h : form.IsKahler J) : form.IsNondegenerate :=
   h.compatible.isNondegenerate
 
-/-- **A Kähler form is symplectic.** -/
+/-- *A Kähler form is symplectic.* -/
 theorem IsKahler.isSymplectic (h : form.IsKahler J) : form.IsSymplectic :=
   ⟨h.isClosed, h.isNondegenerate⟩
 
@@ -101,8 +105,9 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I' ∞ N] {σ : SmoothTwoForm I' N} {K : SmoothAlmostComplexStructure I' N}
 
-/-- **Kähler pairs pull back along diffeomorphisms**: if `(σ, K)` is a Kähler pair on `N` and
-`h : M ≃ₘ N` is a diffeomorphism, then `(h^* σ, h^* K)` is a Kähler pair on `M`. -/
+/-- *Kähler pairs pull back along diffeomorphisms*: if $`(\sigma, K)` is a Kähler pair on {lean}`N`
+and {lean}`(h : M ≃ₘ⟮I, I'⟯ N)` is a diffeomorphism, then $`(h^* \sigma, h^* K)` is a Kähler pair on
+{lean}`M`. -/
 theorem IsKahler.pullback (hσ : σ.IsKahler K) (h : M ≃ₘ⟮I, I'⟯ N) :
     IsKahler (SmoothForm.mpullback h h.contMDiff σ) (K.pullback h) :=
   ⟨hσ.isClosed.mpullback h h.contMDiff, hσ.compatible.pullback h,
@@ -117,7 +122,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
   {form : SmoothTwoForm 𝓘(ℝ, E) M}
 
 /-- On a complex manifold, whose almost complex structure is integrable, a real two-form is Kähler
-exactly when it is closed and compatible with multiplication by `i`. -/
+exactly when it is closed and compatible with multiplication by $`i`. -/
 theorem isKahler_ofComplexManifold_iff :
     form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M) ↔
       form.IsClosed ∧ form.Compatible (SmoothAlmostComplexStructure.ofComplexManifold E M) := by
@@ -127,10 +132,10 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [FiniteDimens
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace E' M'] [IsManifold 𝓘(ℂ, E') ∞ M']
   {u : M' → M}
 
-/-- **Kähler forms pull back along holomorphic immersions.** If `form` is a Kähler form on the
-complex manifold `M` and `u : M' → M` is a holomorphic map of complex manifolds whose real
-derivative is injective at every point, then `u^* form` is a Kähler form on `M'`. In particular the
-restriction of a Kähler form to a complex submanifold is Kähler. -/
+/-- *Kähler forms pull back along holomorphic immersions.* If {lean}`form` is a Kähler form on the
+complex manifold {lean}`M` and $`u : M' \to M` is a holomorphic map of complex manifolds whose real
+derivative is injective at every point, then $`u^*` {lean}`form` is a Kähler form on {lean}`M'`. In
+particular the restriction of a Kähler form to a complex submanifold is Kähler. -/
 theorem IsKahler.mpullback_ofComplexManifold
     (hform : form.IsKahler (SmoothAlmostComplexStructure.ofComplexManifold E M))
     (hu : ContMDiff 𝓘(ℝ, E') 𝓘(ℝ, E) ∞ u) (hhol : MDifferentiable 𝓘(ℂ, E') 𝓘(ℂ, E) u)
@@ -157,10 +162,10 @@ theorem isKahler_constSmooth_iff {omegaForm : SymplecticForm V} {J : AlmostCompl
 
 end SymplecticForm
 
-/-- **Flat Kähler space.** On the doubled space `W × W` of a finite-dimensional real inner product
-space, the constant standard symplectic form `ω₀` is Kähler for the constant product almost complex
-structure `J₀(x, y) = (-y, x)`. For `W = ℝⁿ` this is the standard Kähler structure on
-`ℝ²ⁿ = ℂⁿ`. -/
+/-- *Flat Kähler space.* On the doubled space $`W \times W` of a finite-dimensional real inner
+product space, the constant standard symplectic form $`\omega_0` is Kähler for the constant product
+almost complex structure $`J_0(x, y) = (-y, x)`. For $`W = \mathbb{R}^n` this is the standard Kähler
+structure on $`\mathbb{R}^{2n} = \mathbb{C}^n`. -/
 theorem isKahler_constSmooth_stdSymplecticForm_product {W : Type*} [NormedAddCommGroup W]
     [InnerProductSpace ℝ W] [FiniteDimensional ℝ W] :
     (stdSymplecticForm (V := W)).constSmooth.IsKahler

@@ -12,78 +12,91 @@ import TauCeti.Geometry.Contact.Flat
 import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reeb.Liouville
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville graph as a level set
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`), for the
-form `ω` with primitive `α`, Liouville field `Z` (`ι_Z ω = α`) and Liouville flow `ψ`, and let
-`ι : S → M` be a smooth injective immersion from a manifold of one dimension less onto the frontier
-`∂W`, so that `ι^* α` is a contact form on `S`. For a smooth function `f > 1` on `S`, the
-**Liouville graph** `j(s) = ψ_{log f(s)}(ι s)` (`TauCeti.liouvilleGraph`) embeds `S` into the
-cylindrical end as a hypersurface `Σ_f` with `j^* α = f ι^* α`
-(`TauCeti.mpullback_liouvilleGraph_apply`). Every contact form `f ι^* α` with `f > 1` defining
-the same cooriented contact structure as `ι^* α` is thereby realized as the restriction of the
-single ambient primitive `α` to a hypersurface.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`), for the form $`\omega` with primitive $`\alpha`, Liouville
+field $`Z` ($`\iota_Z \omega = \alpha`) and Liouville flow $`\psi`, and let $`\iota : S \to M` be a
+smooth injective immersion from a manifold of one dimension less onto the frontier $`\partial W`, so
+that $`\iota^* \alpha` is a contact form on $`S`. For a smooth function $`f > 1` on $`S`, the
+*Liouville graph* $`j(s) = \psi_{\log f(s)}(\iota s)` ({name}`TauCeti.liouvilleGraph`) embeds $`S`
+into the cylindrical end as a hypersurface $`\Sigma_f` with $`j^* \alpha = f \iota^* \alpha`
+({name}`TauCeti.mpullback_liouvilleGraph_apply`). Every contact form $`f \iota^* \alpha` with
+$`f > 1` defining the same cooriented contact structure as $`\iota^* \alpha` is thereby realized as
+the restriction of the single ambient primitive $`\alpha` to a hypersurface.
 
-This file shows that `Σ_f` is a regular level of a function on `M` whose Hamiltonian flow along
-`Σ_f` is the Reeb flow of `f ι^* α`, run backwards. Every point `x` of the cylindrical end `M \ W`
-is `ψ_t(ι s)` for exactly one `s ∈ S` and one `t > 0`, and the **defining function** of the graph
-(`TauCeti.liouvilleGraphFunction`) is
+This file shows that $`\Sigma_f` is a regular level of a function on $`M` whose Hamiltonian flow
+along $`\Sigma_f` is the Reeb flow of $`f \iota^* \alpha`, run backwards. Every point $`x` of the
+cylindrical end $`M \setminus W` is $`\psi_t(\iota s)` for exactly one $`s \in S` and one $`t > 0`,
+and the *defining function* of the graph ({forward}`TauCeti.liouvilleGraphFunction`) is
 
-`F(x) = r(x) / f(s) = e^t / f(s)`,
+$`F(x) = r(x) / f(s) = e^t / f(s)`,
 
-where `r` is the radial coordinate of the end. Its level `1` is exactly `Σ_f`
-(`TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_eq_one_iff`). It is smooth on `M \ W`, since
-the Liouville flow map `(t, s) ↦ ψ_t(ι s)` is a diffeomorphism from `(0, ∞) × S` onto `M \ W`
-(`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph`), whose inverse reads off `s`
-(`TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleGraphFunction`). It is homogeneous of degree
-one along the Liouville flow, `F(ψ_τ x) = e^τ F(x)`, so `dF(Z) = F`
-(`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleGraphFunction_apply`) and `α(X_F) = -F`. On
-`Σ_f`, where `F = 1`, the energy-hypersurface identity for `θ = -α`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`) therefore gives
+where $`r` is the radial coordinate of the end. Its level $`1` is exactly $`\Sigma_f`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_eq_one_iff`). It is smooth on
+$`M \setminus W`, since the Liouville flow map $`(t, s) \mapsto \psi_t(\iota s)` is a diffeomorphism
+from $`(0, \infty) \times S` onto $`M \setminus W`
+({name}`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph`), whose inverse reads off
+$`s` ({forward}`TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleGraphFunction`). It is
+homogeneous of degree one along the Liouville flow, $`F(\psi_{\tau} x) = e^{\tau} F(x)`, so
+$`\operatorname{dF}(Z) = F`
+({forward}`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleGraphFunction_apply`) and
+$`\alpha(X_F) = -F`. On $`\Sigma_f`, where $`F = 1`, the energy-hypersurface identity for
+$`\theta = -\alpha`
+({name}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_reebVectorField_mpullback`) therefore gives
 
-`dj(R_{j^* α}) = -X_F`
+$`dj(R_{j^* \alpha}) = -X_F`
 
-(`TauCeti.IsLiouvilleCompletion.mfderiv_liouvilleGraph_reebVectorField`), where `j^* α` is a
-contact form (`TauCeti.IsLiouvilleCompletion.isContactForm_mpullback_liouvilleGraph`). So `j`
-carries the Reeb orbits of `f ι^* α`, run backwards, to the orbits of `X_F` on `Σ_f`, which are
-determined by their initial point since `F` is smooth near `Σ_f`
-(`TauCeti.IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`), and
-when `S` is compact the periodic orbits correspond with the same periods
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_liouvilleGraphFunction_iff`).
-For constant `f = c` the defining function is `r / c` and this is the correspondence on the levels
+({forward}`TauCeti.IsLiouvilleCompletion.mfderiv_liouvilleGraph_reebVectorField`), where
+$`j^* \alpha` is a contact form
+({name}`TauCeti.IsLiouvilleCompletion.isContactForm_mpullback_liouvilleGraph`). So $`j` carries the
+Reeb orbits of $`f \iota^* \alpha`, run backwards, to the orbits of $`X_F` on $`\Sigma_f`, which are
+determined by their initial point since $`F` is smooth near $`\Sigma_f`
+({name}`TauCeti.IsLiouvilleCompletion.eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`), and
+when $`S` is compact the periodic orbits correspond with the same periods
+({forward}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_liouvilleGraphFunction_iff`).
+For constant $`f = c` the defining function is $`r / c` and this is the correspondence on the levels
 of the radial coordinate
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
+({name}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
 
 In the proof of Corollary E of Barraud, Damian, Humilière and Oancea, the closed Reeb orbits of an
-arbitrary contact form `f ι^* α` defining the contact structure of `∂W` are obtained as closed
-characteristics of the hypersurface `Σ_f`; this file identifies the two kinds of orbits.
+arbitrary contact form $`f \iota^* \alpha` defining the contact structure of $`\partial W` are
+obtained as closed characteristics of the hypersurface $`\Sigma_f`; this file identifies the two
+kinds of orbits.
 
 ## Main definitions
 
-* `TauCeti.liouvilleGraphFunction`: the defining function `r / f` of the Liouville graph of `f`.
+* {forward}`TauCeti.liouvilleGraphFunction`: the defining function $`r / f` of the Liouville graph
+  of $`f`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_flowOf`: `F(ψ_t(ι s)) = e^t / f(s)`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_eq_one_iff`: the level `1` of `F` is the
-  Liouville graph.
-* `TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleGraphFunction`: `F` is smooth outside `W`.
-* `TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleGraphFunction_apply`: `dF(Z) = F` outside `W`.
-* `TauCeti.IsLiouvilleCompletion.range_mfderiv_liouvilleGraph`: the tangent spaces of the graph
-  are the kernels of `dF`.
-* `TauCeti.IsLiouvilleCompletion.mfderiv_liouvilleGraph_reebVectorField`: the graph carries the
-  Reeb field of `j^* α` to `-X_F`.
-* `TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_liouvilleGraphFunction_iff`:
-  the periods of `X_F` on the graph are the Reeb periods of `j^* α = f ι^* α`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_flowOf`:
+  $`F(\psi_t(\iota s)) = e^t / f(s)`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_eq_one_iff`: the level $`1` of $`F`
+  is the Liouville graph.
+* {forward}`TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleGraphFunction`: $`F` is smooth
+  outside $`W`.
+* {forward}`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleGraphFunction_apply`:
+  $`\operatorname{dF}(Z) = F` outside $`W`.
+* {forward}`TauCeti.IsLiouvilleCompletion.range_mfderiv_liouvilleGraph`: the tangent spaces of the
+  graph are the kernels of $`dF`.
+* {forward}`TauCeti.IsLiouvilleCompletion.mfderiv_liouvilleGraph_reebVectorField`: the graph carries
+  the Reeb field of $`j^* \alpha` to $`-X_F`.
+* {forward}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_liouvilleGraphFunction_iff`:
+  the periods of $`X_F` on the graph are the Reeb periods of $`j^* \alpha = f \iota^* \alpha`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Corollary E and its proof (the graph of a
   contact form in the symplectization of a hypersurface of restricted contact type).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type and their characteristic line fields).
 -/
 
@@ -99,19 +112,20 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Z : (x : M) → TangentSpace I x} {W : Set M} {ι : S → M} {f : S → ℝ} {x : M}
 
 variable (Z W ι f) in
-/-- The **defining function of the Liouville graph** of `f` over `ι : S → M`, on a completion of
-the Liouville domain `W` whose boundary `ι` parametrizes: a point `x = ψ_t(ι s)` of the
-cylindrical end, reached from the boundary point `ι s` by the Liouville flow `ψ` in time `t > 0`,
-goes to `r(x) / f(s) = e^t / f(s)`, where `r` is the radial coordinate. Its level `1` is the
-Liouville graph `s ↦ ψ_{log f(s)}(ι s)` when `f > 1`
-(`TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_eq_one_iff`). On `W` itself, where `r = 1`,
-its values are not meaningful. -/
+/-- The *defining function of the Liouville graph* of {lean}`f` over $`\iota : S \to M`, on a
+completion of the Liouville domain {lean}`W` whose boundary {lean}`ι` parametrizes: a point
+$`x = \psi_t(\iota s)` of the cylindrical end, reached from the boundary point $`\iota s` by the
+Liouville flow $`\psi` in time $`t > 0`, goes to $`r(x) / f(s) = e^t / f(s)`, where $`r` is the
+radial coordinate. Its level $`1` is the Liouville graph $`s \mapsto \psi_{\log f(s)}(\iota s)` when
+$`f > 1` ({forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphFunction_eq_one_iff`). On {lean}`W`
+itself, where $`r = 1`, its values are not meaningful. -/
 noncomputable def liouvilleGraphFunction [Nonempty S] (x : M) : ℝ :=
   liouvilleRadialCoordinate Z W x /
     f (invFunOn (fun q : ℝ × S ↦ flowOf Z q.1 (ι q.2)) (Ioi 0 ×ˢ univ) x).2
 
-/-- The defining function of the Liouville graph is the radial coordinate divided by `f` at the
-`S`-coordinate of the inverse of the Liouville flow map `(t, s) ↦ ψ_t(ι s)` on `(0, ∞) × S`. -/
+/-- The defining function of the Liouville graph is the radial coordinate divided by {lean}`f` at
+the {lean}`S`-coordinate of the inverse of the Liouville flow map $`(t, s) \mapsto \psi_t(\iota s)`
+on $`(0, \infty) \times S`. -/
 theorem liouvilleGraphFunction_def [Nonempty S] (x : M) :
     liouvilleGraphFunction Z W ι f x = liouvilleRadialCoordinate Z W x /
       f (invFunOn (fun q : ℝ × S ↦ flowOf Z q.1 (ι q.2)) (Ioi 0 ×ˢ univ) x).2 :=
@@ -119,7 +133,7 @@ theorem liouvilleGraphFunction_def [Nonempty S] (x : M) :
 
 variable (Z W ι f) in
 /-- The defining function of the Liouville graph is the radial coordinate divided by a value of
-`f`. -/
+{lean}`f`. -/
 theorem exists_liouvilleGraphFunction_eq_div [Nonempty S] (x : M) :
     ∃ s, liouvilleGraphFunction Z W ι f x = liouvilleRadialCoordinate Z W x / f s :=
   ⟨_, liouvilleGraphFunction_def x⟩
@@ -135,8 +149,9 @@ namespace IsLiouvilleCompletion
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [T2Space M]
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1}
 
-/-- **The defining function of the Liouville graph on the cylindrical end.** At the point
-`ψ_t(ι s)`, `t > 0`, the defining function of the Liouville graph of `f` is `e^t / f(s)`. -/
+/-- *The defining function of the Liouville graph on the cylindrical end.* At the point
+$`\psi_t(\iota s)`, $`t > 0`, the defining function of the Liouville graph of {lean}`f` is
+$`e^t / f(s)`. -/
 theorem liouvilleGraphFunction_flowOf [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hιW : ∀ s, ι s ∈ frontier W) (hinj : Injective ι)
     {t : ℝ} (ht : 0 < t) (s : S) :
@@ -147,8 +162,9 @@ theorem liouvilleGraphFunction_flowOf [Nonempty S] (h : IsLiouvilleCompletion ω
   simp only at hp
   rw [hp]
 
-/-- **The Liouville graph lies on the level `1`** of its defining function: at a point `s` with
-`f s > 1`, the graph point `ψ_{log f(s)}(ι s)` has value `e^{log f(s)} / f(s) = 1`. -/
+/-- *The Liouville graph lies on the level $`1`* of its defining function: at a point {lean}`s` with
+{lean}`f s > 1`, the graph point $`\psi_{\log f(s)}(\iota s)` has value $`e^{\log f(s)} / f(s) = 1`.
+-/
 theorem liouvilleGraphFunction_liouvilleGraph [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hιW : ∀ s, ι s ∈ frontier W) (hinj : Injective ι)
     {s : S} (hfs : 1 < f s) :
@@ -156,18 +172,18 @@ theorem liouvilleGraphFunction_liouvilleGraph [Nonempty S] (h : IsLiouvilleCompl
   rw [liouvilleGraph_apply, h.liouvilleGraphFunction_flowOf hZ hιW hinj (Real.log_pos hfs),
     Real.exp_log (one_pos.trans hfs), div_self (one_pos.trans hfs).ne']
 
-/-- On the Liouville domain, where the radial coordinate is `1`, the defining function of the
-Liouville graph of a function `f > 1` is below `1`. -/
+/-- On the Liouville domain, where the radial coordinate is $`1`, the defining function of the
+Liouville graph of a function $`f > 1` is below $`1`. -/
 theorem liouvilleGraphFunction_lt_one_of_mem [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hf : ∀ s, 1 < f s) (hx : x ∈ W) :
     liouvilleGraphFunction Z W ι f x < 1 := by
   rw [liouvilleGraphFunction_def, (h.liouvilleRadialCoordinate_eq_one_iff hZ).2 hx]
   exact (div_lt_one (one_pos.trans (hf _))).2 (hf _)
 
-/-- **The level `1` of the defining function is the Liouville graph.** Let `ι` be an injective
-parametrization of the boundary of the Liouville domain and `f > 1`. A point lies on the level `1`
-of the defining function of the Liouville graph of `f` exactly when it is a point
-`ψ_{log f(s)}(ι s)` of the graph. -/
+/-- *The level $`1` of the defining function is the Liouville graph.* Let {lean}`ι` be an injective
+parametrization of the boundary of the Liouville domain and $`f > 1`. A point lies on the level $`1`
+of the defining function of the Liouville graph of {lean}`f` exactly when it is a point
+$`\psi_{\log f(s)}(\iota s)` of the graph. -/
 theorem liouvilleGraphFunction_eq_one_iff [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hinj : Injective ι) (hιW : range ι = frontier W)
     (hf : ∀ s, 1 < f s) :
@@ -182,9 +198,10 @@ theorem liouvilleGraphFunction_eq_one_iff [Nonempty S] (h : IsLiouvilleCompletio
   · rintro ⟨s, rfl⟩
     exact h.liouvilleGraphFunction_liouvilleGraph hZ hιW' hinj (hf s)
 
-/-- **The defining function is homogeneous along the Liouville flow.** On the cylindrical end,
-the Liouville flow multiplies the defining function of the Liouville graph by `e^τ`:
-`F(ψ_τ x) = e^τ F(x)` whenever `x` and `ψ_τ x` both lie outside the Liouville domain. -/
+/-- *The defining function is homogeneous along the Liouville flow.* On the cylindrical end, the
+Liouville flow multiplies the defining function of the Liouville graph by $`e^{\tau}`:
+$`F(\psi_{\tau} x) = e^{\tau} F(x)` whenever {lean}`x` and $`\psi_{\tau} x` both lie outside the
+Liouville domain. -/
 theorem liouvilleGraphFunction_flowOf_eq_exp_mul [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hinj : Injective ι) (hιW : range ι = frontier W)
     (hx : x ∉ W) {τ : ℝ} (hτ : flowOf Z τ x ∉ W) :
@@ -204,12 +221,13 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   {J : ModelWithCorners ℝ E' H'} [J.Boundaryless] [TopologicalSpace S] [ChartedSpace H' S]
   [IsManifold J (⊤ : ℕ∞) S]
 
-/-- **The defining function of the Liouville graph is smooth on the cylindrical end.** Let
-`ι : S → M` be a smooth injective immersion onto the frontier of the Liouville domain, from a
-manifold of one dimension less, and let `f` be smooth and nowhere zero. Then the defining function
-of the Liouville graph of `f` is smooth at every point outside the Liouville domain: there its
-`S`-coordinate is read off by the inverse of the diffeomorphism
-`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph` from `(0, ∞) × S` onto `M \ W`. -/
+/-- *The defining function of the Liouville graph is smooth on the cylindrical end.* Let
+$`\iota : S \to M` be a smooth injective immersion onto the frontier of the Liouville domain, from a
+manifold of one dimension less, and let {lean}`f` be smooth and nowhere zero. Then the defining
+function of the Liouville graph of {lean}`f` is smooth at every point outside the Liouville domain:
+there its {lean}`S`-coordinate is read off by the inverse of the diffeomorphism
+{name}`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph` from $`(0, \infty) \times S`
+onto $`M \setminus W`. -/
 theorem contMDiffAt_liouvilleGraphFunction [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιs : ∀ s, Injective (mfderiv J I ι s)) (hinj : Injective ι) (hιW : range ι = frontier W)
@@ -230,9 +248,9 @@ theorem contMDiffAt_liouvilleGraphFunction [Nonempty S] (h : IsLiouvilleCompleti
   exact (h.contMDiffAt_liouvilleRadialCoordinate hZ hx).div₀
     ((hf _).comp x (contMDiffAt_snd.comp x hpx)) (hf₀ _)
 
-/-- **The Liouville field differentiates the defining function to itself.** Outside the Liouville
-domain, `dF(Z) = F` for the defining function `F` of the Liouville graph of `f`: it is the
-infinitesimal form of `F(ψ_τ x) = e^τ F(x)`. -/
+/-- *The Liouville field differentiates the defining function to itself.* Outside the Liouville
+domain, $`\operatorname{dF}(Z) = F` for the defining function $`F` of the Liouville graph of
+{lean}`f`: it is the infinitesimal form of $`F(\psi_{\tau} x) = e^{\tau} F(x)`. -/
 theorem mvfderiv_liouvilleGraphFunction_apply [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιs : ∀ s, Injective (mfderiv J I ι s)) (hinj : Injective ι) (hιW : range ι = frontier W)
@@ -258,9 +276,9 @@ theorem mvfderiv_liouvilleGraphFunction_apply [Nonempty S] (h : IsLiouvilleCompl
   refine hcurve.unique (HasDerivAt.congr_of_eventuallyEq ?_ heq)
   simpa using (Real.hasDerivAt_exp 0).mul_const (F x)
 
-/-- **The primitive on the field of the defining function.** Outside the Liouville domain, the
-primitive takes the value `-F` on the Hamiltonian vector field `X_F` of the defining function `F`
-of the Liouville graph: `α(X_F) = ω(Z, X_F) = -dF(Z) = -F`. -/
+/-- *The primitive on the field of the defining function.* Outside the Liouville domain, the
+primitive takes the value $`-F` on the Hamiltonian vector field $`X_F` of the defining function $`F`
+of the Liouville graph: $`\alpha(X_F) = \omega(Z, X_F) = -\operatorname{dF}(Z) = -F`. -/
 theorem apply_hamiltonianVectorField_liouvilleGraphFunction [Nonempty S]
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιs : ∀ s, Injective (mfderiv J I ι s))
@@ -272,10 +290,10 @@ theorem apply_hamiltonianVectorField_liouvilleGraphFunction [Nonempty S]
       (fun v ↦ by rw [← hZ, RoughForm.interior_apply]),
     h.mvfderiv_liouvilleGraphFunction_apply hZ hι hιs hinj hιW hdim hf hf₀ hx]
 
-/-- **The Liouville graph is a level of its defining function, infinitesimally.** Let `ι` be a
+/-- *The Liouville graph is a level of its defining function, infinitesimally.* Let {lean}`ι` be a
 smooth injective immersion onto the frontier of the Liouville domain, from a manifold of one
-dimension less, and `f > 1` smooth. The image of the differential of the Liouville graph `j` of
-`f` at `s` is the kernel of the differential of its defining function at `j(s)`. -/
+dimension less, and $`f > 1` smooth. The image of the differential of the Liouville graph $`j` of
+{lean}`f` at {lean}`s` is the kernel of the differential of its defining function at $`j(s)`. -/
 theorem range_mfderiv_liouvilleGraph [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιs : ∀ s, Injective (mfderiv J I ι s)) (hinj : Injective ι) (hιW : range ι = frontier W)
@@ -304,11 +322,11 @@ theorem range_mfderiv_liouvilleGraph [Nonempty S] (h : IsLiouvilleCompletion ω 
       (h.isTransverseAlong hZ (hι.mdifferentiable (by simp)) hιW'))
     (by rwa [Module.finrank_self])
 
-/-- **The Reeb field of the Liouville graph is minus the field of its defining function.** Let `ι`
-be a smooth injective immersion onto the frontier of the Liouville domain, from a manifold of one
-dimension less, and `f > 1` smooth. The differential of the Liouville graph `j` of `f` sends the
-Reeb vector field of the contact form `j^* α`, which is `f ι^* α`, to `-X_F` at `j(s)`, where `F`
-is the defining function of the graph. -/
+/-- *The Reeb field of the Liouville graph is minus the field of its defining function.* Let
+{lean}`ι` be a smooth injective immersion onto the frontier of the Liouville domain, from a manifold
+of one dimension less, and $`f > 1` smooth. The differential of the Liouville graph $`j` of
+{lean}`f` sends the Reeb vector field of the contact form $`j^* \alpha`, which is
+$`f \iota^* \alpha`, to $`-X_F` at $`j(s)`, where $`F` is the defining function of the graph. -/
 theorem mfderiv_liouvilleGraph_reebVectorField [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιs : ∀ s, Injective (mfderiv J I ι s)) (hinj : Injective ι) (hιW : range ι = frontier W)
@@ -331,11 +349,12 @@ theorem mfderiv_liouvilleGraph_reebVectorField [Nonempty S] (h : IsLiouvilleComp
     h.mvfderiv_liouvilleGraphFunction_apply hZ hι hιs hinj hιW hdim hf hf₀ hx,
     h.liouvilleGraphFunction_liouvilleGraph hZ hιW' hinj (hf1 s), inv_one, neg_smul, one_smul]
 
-/-- **The Liouville graph carries reversed Reeb orbits to orbits of its defining function.** Let
-`ι` be a smooth injective immersion onto the frontier of the Liouville domain, from a manifold of
-one dimension less, `f > 1` smooth, and `γ` an integral curve of the Reeb field of the contact
-form `j^* α = f ι^* α` of the Liouville graph `j` of `f`. Then `τ ↦ j(γ(-τ))`, on the level `1` of
-the defining function `F` of the graph, is an integral curve of `X_F`. -/
+/-- *The Liouville graph carries reversed Reeb orbits to orbits of its defining function.* Let
+{lean}`ι` be a smooth injective immersion onto the frontier of the Liouville domain, from a manifold
+of one dimension less, $`f > 1` smooth, and {lean}`γ` an integral curve of the Reeb field of the
+contact form $`j^* \alpha = f \iota^* \alpha` of the Liouville graph $`j` of {lean}`f`. Then
+$`\tau \mapsto j(\gamma(-\tau))`, on the level $`1` of the defining function $`F` of the graph, is
+an integral curve of $`X_F`. -/
 theorem isMIntegralCurve_liouvilleGraph_reebVectorField [Nonempty S]
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιs : ∀ s, Injective (mfderiv J I ι s))
@@ -356,12 +375,12 @@ theorem isMIntegralCurve_liouvilleGraph_reebVectorField [Nonempty S]
         hdim hf hf1, neg_one_smul, neg_neg, comp_apply])
   simpa [comp_def] using hmap
 
-/-- **The orbits of the defining function on the Liouville graph are determined by their initial
-point.** Let `ι` be a smooth injective immersion onto the frontier of the Liouville domain, from
-a manifold of one dimension less, and `f > 1` smooth. Two integral curves of `X_F`, for the
-defining function `F` of the Liouville graph of `f`, which agree at time `0` are equal, as soon as
-the first stays on the level `1`. That level lies outside the Liouville domain, where `F` is
-smooth (`eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`). -/
+/-- *The orbits of the defining function on the Liouville graph are determined by their initial
+point.* Let {lean}`ι` be a smooth injective immersion onto the frontier of the Liouville domain,
+from a manifold of one dimension less, and $`f > 1` smooth. Two integral curves of $`X_F`, for the
+defining function $`F` of the Liouville graph of {lean}`f`, which agree at time $`0` are equal, as
+soon as the first stays on the level $`1`. That level lies outside the Liouville domain, where $`F`
+is smooth ({name}`eq_of_isMIntegralCurve_hamiltonianVectorField_of_notMem`). -/
 theorem eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleGraphFunction [Nonempty S]
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιs : ∀ s, Injective (mfderiv J I ι s))
@@ -375,13 +394,13 @@ theorem eq_of_isMIntegralCurve_hamiltonianVectorField_liouvilleGraphFunction [No
       (fun s ↦ (one_pos.trans (hf1 s)).ne') hy).of_le (by simp)) hδ hδ'
     (fun τ hτ ↦ (h.liouvilleGraphFunction_lt_one_of_mem hZ hf1 hτ).ne (hδc τ)) h0
 
-/-- **The periods of the defining function on the Liouville graph are the Reeb periods of
-`f ι^* α`.** Let `ι : S → M` be a smooth injective immersion from a compact boundaryless manifold
-of one dimension less onto the frontier of the Liouville domain, and `f > 1` smooth. The
-Hamiltonian vector field `X_F` of the defining function `F` of the Liouville graph `j` of `f` has
-a `T`-periodic integral curve on the level `1` exactly when the Reeb field of the contact form
-`j^* α = f ι^* α` has a `T`-periodic integral curve: `j` carries the reversed Reeb orbits onto the
-orbits of `X_F` on the graph. -/
+/-- *The periods of the defining function on the Liouville graph are the Reeb periods of
+$`f \iota^* \alpha`.* Let $`\iota : S \to M` be a smooth injective immersion from a compact
+boundaryless manifold of one dimension less onto the frontier of the Liouville domain, and $`f > 1`
+smooth. The Hamiltonian vector field $`X_F` of the defining function $`F` of the Liouville graph
+$`j` of {lean}`f` has a {lean}`T`-periodic integral curve on the level $`1` exactly when the Reeb
+field of the contact form $`j^* \alpha = f \iota^* \alpha` has a {lean}`T`-periodic integral curve:
+$`j` carries the reversed Reeb orbits onto the orbits of $`X_F` on the graph. -/
 theorem exists_periodic_hamiltonianVectorField_liouvilleGraphFunction_iff
     [FiniteDimensional ℝ E'] [CompactSpace S] [Nonempty S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)

@@ -7,60 +7,67 @@ module
 
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient.Homotopy
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.LevelFlow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology transport between reduced spaces does not depend on the level homotopy
 
-Let a compact Lie group `G` act smoothly on a manifold `M` with a `G`-invariant moment map
-`μ : M → 𝔤*` for the fundamental vector fields of a two-form `σ`, `ι_{ξ_M} σ = d μ_ξ`, proper when
-read in a basis of `𝔤`, and let `c₀, c₁ ∈ 𝔤*` be joined by a segment of regular values. Let `G` act
-freely and properly on manifolds `P₀` and `P₁`, where `P₁` presents the level `μ⁻¹(c₁)` through a
-`G`-equivariant smooth embedding `i₁ : P₁ → M`.
+Let a compact Lie group $`G` act smoothly on a manifold $`M` with a $`G`-invariant moment map
+$`\mu : M \to \mathfrak{g}^*` for the fundamental vector fields of a two-form $`\sigma`,
+$`\iota_{\xi_M} \sigma = d \mu_{\xi}`, proper when read in a basis of $`\mathfrak{g}`, and let
+$`c_0, c_1 \in \mathfrak{g}^*` be joined by a segment of regular values. Let $`G` act freely and
+properly on manifolds $`P_0` and $`P_1`, where $`P_1` presents the level $`\mu^{-1}(c_1)` through a
+$`G`-equivariant smooth embedding $`i_1 : P_1 \to M`.
 
-The Duistermaat–Heckman comparison of the reduced spaces `P₀ ⧸ G` and `P₁ ⧸ G`
-(`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`) runs through
-a *level transport*: a `G`-equivariant diffeomorphism `e : P₀ ≃ P₁` together with a smooth
-`G`-equivariant homotopy `Φ : P₀ × [0, 1] → M` from a map `P₀ → M` to `i₁ ∘ e`, along which `μ`
-moves linearly from `c₀` to `c₁`, `μ (Φ (p, t)) = c₀ + t (c₁ - c₀)`. Such a transport exists
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`) but is a
-choice. This file proves that the induced identification in cohomology is not:
-two level transports `(e, Φ)` and `(e', Φ')` whose homotopies start at the same map induce the same
-isomorphism
+The Duistermaat–Heckman comparison of the reduced spaces $`P_0 / G` and $`P_1 / G`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedSpace")}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`)
+runs through a _level transport_: a $`G`-equivariant diffeomorphism $`e : P_0 \simeq P_1` together
+with a smooth $`G`-equivariant homotopy $`\Phi : P_0 \times [0, 1] \to M` from a map $`P_0 \to M` to
+$`i_1 \circ e`, along which $`\mu` moves linearly from $`c_0` to $`c_1`,
+$`\mu (\Phi (p, t)) = c_0 + t (c_1 - c_0)`. Such a transport exists
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`) but is a
+choice. This file proves that the induced identification in cohomology is not: two level transports
+$`(e, \Phi)` and $`(e', \Phi')` whose homotopies start at the same map induce the same isomorphism
 
-`Θ_e^* = Θ_{e'}^* : H^k(P₁ ⧸ G) ≃ H^k(P₀ ⧸ G)`
+$`\Theta_e^* = \Theta_{e'}^* : H^k(P_1 / G) \simeq H^k(P_0 / G)`
 
-in every degree `k`, where `Θ_e : P₀ ⧸ G ≃ P₁ ⧸ G` is the diffeomorphism of reduced spaces induced
-by `e` (`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq`).
-So the real cohomology transport between the reduced spaces over a segment of regular values, the
+in every degree $`k`, where $`\Theta_e : P_0 / G \simeq P_1 / G` is the diffeomorphism of reduced
+spaces induced by $`e`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq`). So
+the real cohomology transport between the reduced spaces over a segment of regular values, the
 Gauss–Manin transport of the Duistermaat–Heckman theorem, is well defined, and the variation
-`Θ^* [ω₁] = [ω₀] + [F]` holds for it whichever level transport computes it.
+$`\Theta^* [\omega_1] = [\omega_0] + [F]` holds for it whichever level transport computes it.
 
-The proof pushes every level homotopy into the level `μ⁻¹(c₁)`. Let `ψ` be a smooth `G`-equivariant
-flow moving the levels over the segment along it at unit speed
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`). Since
-`Φ (p, t)` lies over `c₀ + t (c₁ - c₀)`, the point `ψ_(1 - t) (Φ (p, t))` lies over `c₁`, so it is
-`i₁ (L (p, t))` for a unique `L (p, t) ∈ P₁`. The map `L : P₀ × [0, 1] → P₁` is smooth, because
-`i₁` is a smooth embedding, and `G`-equivariant, and it joins the map `p ↦ i₁⁻¹ (ψ_1 (Φ (p, 0)))`,
-which depends only on the starting map of `Φ`, to `e`. A diffeomorphism of orbit spaces induced by
-an equivariant diffeomorphism acts on de Rham cohomology as the map induced by any equivariant map
+The proof pushes every level homotopy into the level $`\mu^{-1}(c_1)`. Let $`\psi` be a smooth
+$`G`-equivariant flow moving the levels over the segment along it at unit speed
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_flow_apply_eq_add_smul`). Since
+$`\Phi (p, t)` lies over $`c_0 + t (c_1 - c_0)`, the point $`\psi_{1 - t} (\Phi (p, t))` lies over
+$`c_1`, so it is $`i_1 (L (p, t))` for a unique $`L (p, t) \in P_1`. The map
+$`L : P_0 \times [0, 1] \to P_1` is smooth, because $`i_1` is a smooth embedding, and
+$`G`-equivariant, and it joins the map $`p \mapsto i_1^{-1} (\psi_1 (\Phi (p, 0)))`, which depends
+only on the starting map of $`\Phi`, to $`e`. A diffeomorphism of orbit spaces induced by an
+equivariant diffeomorphism acts on de Rham cohomology as the map induced by any equivariant map
 equivariantly homotopic to it
-(`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_of_homotopy`),
-so `Θ_e^*` and `Θ_{e'}^*` both equal the map induced by this common starting map.
+({name}`ProperSMul.deRhamCohomology_equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq_map_of_homotopy`),
+so $`\Theta_e^*` and $`\Theta_{e'}^*` both equal the map induced by this common starting map.
 
-Neither closedness nor nondegeneracy of `σ`, nor compactness of `M`, is used, and the presentation
-of the level `μ⁻¹(c₀)` plays no role beyond the common starting map of the two homotopies.
+Neither closedness nor nondegeneracy of $`\sigma`, nor compactness of $`M`, is used, and the
+presentation of the level $`\mu^{-1}(c_0)` plays no role beyond the common starting map of the two
+homotopies.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq`: two
-  level transports with the same starting map induce the same isomorphism between the de Rham
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq`:
+  two level transports with the same starting map induce the same isomorphism between the de Rham
   cohomology groups of the reduced spaces.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Inventiones Mathematicae 69 (1982), 259–268, Section 2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3.
 -/
 
@@ -89,10 +96,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P₀ : Type*} [TopologicalSpace P₀] [ChartedSpace H' P₀] [MulAction G P₀]
   {P₁ : Type*} [TopologicalSpace P₁] [ChartedSpace H' P₁] [MulAction G P₁]
 
-/-- Pushing a level homotopy `Ψ` into the level over `c₁` by a flow `ψ` that moves the levels over
-the segment at unit speed, `(p, t) ↦ ψ_(1 - t) (Ψ (p, t))`, and lifting the result through the
-embedding `i₁` gives a smooth equivariant homotopy in `P₁` from the lift of `ψ_1 ∘ Ψ (·, 0)` to
-the end map `f`. -/
+/-- Pushing a level homotopy {lean}`Ψ` into the level over {lean}`c₁` by a flow {lean}`ψ` that moves
+the levels over the segment at unit speed, $`(p, t) \mapsto \psi_{1 - t} (\Psi (p, t))`, and lifting
+the result through the embedding {lean}`i₁` gives a smooth equivariant homotopy in {lean}`P₁` from
+the lift of $`\psi_1 \circ \Psi (\cdot, 0)` to the end map {lean}`f`. -/
 private theorem exists_lift_flow_comp_homotopy {ψ : Flow ℝ M}
     (hψ : ContMDiff (𝓘(ℝ).prod J) J ∞ (fun p : ℝ × M ↦ ψ p.1 p.2))
     (hψμ : ∀ x {s t : ℝ}, s ∈ Icc (0 : ℝ) 1 → t ∈ Icc (0 : ℝ) 1 → μ x = c₀ + s • (c₁ - c₀) →
@@ -127,19 +134,21 @@ variable [FiniteDimensional ℝ E] [LieGroup I ∞ G] [CompactSpace G] [T2Space 
   [IsManifold I' ∞ P₀] [ContMDiffSMul I I' ∞ G P₀] [ProperSMul G P₀] [IsCancelSMul G P₀]
   [IsManifold I' ∞ P₁] [ContMDiffSMul I I' ∞ G P₁] [ProperSMul G P₁] [IsCancelSMul G P₁]
 
-/-- **The Gauss–Manin transport between reduced spaces is well defined.** Let a compact Lie group
-`G` act smoothly on `M` with a `G`-invariant moment map `μ`, proper when read in a basis `b` of `𝔤`,
-and let `dμ_x` be surjective wherever `μ x` lies on the segment from `c₀` to `c₁`. Let `G` act
-freely and properly on `P₀` and `P₁`, and let `i₁ : P₁ → M` be a `G`-equivariant smooth embedding
-whose image contains the level `μ⁻¹(c₁)`.
+/-- *The Gauss–Manin transport between reduced spaces is well defined.* Let a compact Lie group
+{lean}`G` act smoothly on {lean}`M` with a {lean}`G`-invariant moment map {lean}`μ`, proper when
+read in a basis {lean}`b` of $`\mathfrak{g}`, and let $`d\mu_x` be surjective wherever $`\mu x` lies
+on the segment from {lean}`c₀` to {lean}`c₁`. Let {lean}`G` act freely and properly on {lean}`P₀`
+and {lean}`P₁`, and let $`i_1 : P_1 \to M` be a {lean}`G`-equivariant smooth embedding whose image
+contains the level $`\mu^{-1}(c_1)`.
 
-Let `e, e' : P₀ ≃ P₁` be `G`-equivariant diffeomorphisms, and let `Φ, Φ' : P₀ × [0, 1] → M` be
-smooth `G`-equivariant homotopies along which `μ` moves linearly from `c₀` to `c₁`, starting at the
-same map, `Φ (p, 0) = Φ' (p, 0)`, and ending at `Φ (p, 1) = i₁ (e p)` and
-`Φ' (p, 1) = i₁ (e' p)`, as given by
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`. Then the
-diffeomorphisms `P₀ ⧸ G ≃ P₁ ⧸ G` of reduced spaces induced by `e` and `e'` induce the same
-isomorphism on de Rham cohomology in every degree. -/
+Let $`e, e' : P_0 \simeq P_1` be {lean}`G`-equivariant diffeomorphisms, and let
+$`\Phi, \Phi' : P_0 \times [0, 1] \to M` be smooth {lean}`G`-equivariant homotopies along which
+{lean}`μ` moves linearly from {lean}`c₀` to {lean}`c₁`, starting at the same map,
+$`\Phi (p, 0) = \Phi' (p, 0)`, and ending at $`\Phi (p, 1) = i_1 (e p)` and
+$`\Phi' (p, 1) = i_1 (e' p)`, as given by
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_and_homotopy`. Then the
+diffeomorphisms $`P_0 / G \simeq P_1 / G` of reduced spaces induced by {lean}`e` and {lean}`e'`
+induce the same isomorphism on de Rham cohomology in every degree. -/
 theorem equivOfDiffeomorph_orbitRelQuotientDiffeomorph_eq
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ)
     (hμG : ∀ (g : G) x, μ (g • x) = μ x) {ι : Type*} [Finite ι]

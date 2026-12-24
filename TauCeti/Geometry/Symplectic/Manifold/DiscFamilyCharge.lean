@@ -7,71 +7,77 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.PositiveCohomologyAssignment
 import TauCeti.Topology.Compactness.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the charges along a family of discs
 
-Taubes reconstructs a pseudoholomorphic curve from a positive cohomology assignment `I` to a
-closed set `Z` in an almost complex manifold `(Y, J)` (`TauCeti.PositiveCohomologyAssignment`).
-Near a point of `Z` he foliates a neighbourhood by discs `σ_w`, indexed by a transverse parameter
-`w`, and reads the curve off the intersection points of `Z` with the leaves, weighted by their
-local charges. This file proves the local statements, near each intersection point, behind the
-continuity of these weighted intersections in `w`: the analogue, for positive cohomology
+Taubes reconstructs a pseudoholomorphic curve from a positive cohomology assignment $`I` to a closed
+set $`Z` in an almost complex manifold $`(Y, J)` ({name}`TauCeti.PositiveCohomologyAssignment`).
+Near a point of $`Z` he foliates a neighbourhood by discs $`\sigma_w`, indexed by a transverse
+parameter $`w`, and reads the curve off the intersection points of $`Z` with the leaves, weighted by
+their local charges. This file proves the local statements, near each intersection point, behind the
+continuity of these weighted intersections in $`w`: the analogue, for positive cohomology
 assignments, of Hurwitz's theorem on the zeros of a convergent sequence of holomorphic functions.
 
-The family is a continuous map `u : P × 𝔻 → Y`, with leaves `σ_w = u (w, ·)`
-(`ContinuousMap.curry`), and the hypothesis is that near a parameter `w₀` the leaves meet `Z` only
-inside a fixed compact set `K ⊆ 𝔻`, the open-disc form of a boundary staying away from `Z`. Then,
-as `w` tends to `w₀`:
+The family is a continuous map $`u : P \times \mathbb{D} \to Y`, with leaves
+$`\sigma_w = u (w, \cdot)` ({name}`ContinuousMap.curry`), and the hypothesis is that near a
+parameter $`w_0` the leaves meet $`Z` only inside a fixed compact set $`K \subseteq \mathbb{D}`, the
+open-disc form of a boundary staying away from $`Z`. Then, as $`w` tends to $`w_0`:
 
-* **The intersection points converge.** `σ_w⁻¹(Z)` lies in any prescribed open neighbourhood of
-  `σ_{w₀}⁻¹(Z)`: this is `IsClosed.eventually_preimage_prodMk_subset` for the closed set `u⁻¹(Z)`,
-  and only uses that `Z` is closed.
-* **The integer is locally constant.** Two leaves joined by a path of leaves meeting `Z` inside `K`
+* *The intersection points converge.* $`\sigma_w^{-1}(Z)` lies in any prescribed open neighbourhood
+  of $`\sigma_{w_0}^{-1}(Z)`: this is {name}`IsClosed.eventually_preimage_prodMk_subset` for the
+  closed set $`u^{-1}(Z)`, and only uses that $`Z` is closed.
+* *The integer is locally constant.* Two leaves joined by a path of leaves meeting $`Z` inside $`K`
   have the same integer, by the homotopy law
-  (`TauCeti.PositiveCohomologyAssignment.charge_eq_of_path`). So when `P` is locally path
-  connected, `I(σ_w) = I(σ_{w₀})` for `w` near `w₀`
-  (`TauCeti.PositiveCohomologyAssignment.eventually_charge_eq`).
-* **Local charges are conserved.** Let `z₀` be an isolated point of `σ_{w₀}⁻¹(Z)`, alone in its
-  disc `B(z₀, R)`, and let `0 < r < R`. For `w` near `w₀` the integer of `σ_w` on the round disc
-  `B(z₀, r)` is the local charge of `σ_{w₀}` at `z₀`
-  (`TauCeti.PositiveCohomologyAssignment.eventually_exists_charge_comp_subdisc_eq_localCharge`).
-  When `σ_w⁻¹(Z)` is finite, this says that the local charges of `σ_w` at its points inside
-  `B(z₀, r)` add up to the local charge of `σ_{w₀}` at `z₀`
-  (`TauCeti.PositiveCohomologyAssignment.eventually_sum_localCharge_eq`).
-* **Zeros are retained.** If that local charge is nonzero, every leaf near `σ_{w₀}` meets `Z` in
-  `B(z₀, r)`
-  (`TauCeti.PositiveCohomologyAssignment.eventually_exists_mem_ball_of_localCharge_ne_zero`).
-  By `TauCeti.PositiveCohomologyAssignment.localCharge_pos`, this applies when `σ_{w₀}` extends to
-  a map `ℂ → Y` that is `J`-holomorphic on the unit disc, and `σ_{w₀}` is not constant near `z₀`.
-* **Counting.** If moreover the leaf `σ_w` is `J`-holomorphic and constant near none of the
-  finitely many points of `σ_w⁻¹(Z)`, it meets `Z` inside `B(z₀, r)` in at most as many points as
-  the local charge of `σ_{w₀}` at `z₀`
-  (`TauCeti.PositiveCohomologyAssignment.eventually_card_le_localCharge`).
+  ({forward}`TauCeti.PositiveCohomologyAssignment.charge_eq_of_path`). So when $`P` is locally path
+  connected, $`I(\sigma_w) = I(\sigma_{w_0})` for $`w` near $`w_0`
+  ({forward}`TauCeti.PositiveCohomologyAssignment.eventually_charge_eq`).
+* *Local charges are conserved.* Let $`z_0` be an isolated point of $`\sigma_{w_0}^{-1}(Z)`, alone
+  in its disc $`B(z_0, R)`, and let $`0 < r < R`. For $`w` near $`w_0` the integer of $`\sigma_w` on
+  the round disc $`B(z_0, r)` is the local charge of $`\sigma_{w_0}` at $`z_0`
+  ({forward}`TauCeti.PositiveCohomologyAssignment.eventually_exists_charge_comp_subdisc_eq_localCharge`).
+  When $`\sigma_w^{-1}(Z)` is finite, this says that the local charges of $`\sigma_w` at its points
+  inside $`B(z_0, r)` add up to the local charge of $`\sigma_{w_0}` at $`z_0`
+  ({forward}`TauCeti.PositiveCohomologyAssignment.eventually_sum_localCharge_eq`).
+* *Zeros are retained.* If that local charge is nonzero, every leaf near $`\sigma_{w_0}` meets $`Z`
+  in $`B(z_0, r)`
+  ({forward}`TauCeti.PositiveCohomologyAssignment.eventually_exists_mem_ball_of_localCharge_ne_zero`).
+  By {name}`TauCeti.PositiveCohomologyAssignment.localCharge_pos`, this applies when $`\sigma_{w_0}`
+  extends to a map $`\mathbb{C} \to Y` that is $`J`-holomorphic on the unit disc, and
+  $`\sigma_{w_0}` is not constant near $`z_0`.
+* *Counting.* If moreover the leaf $`\sigma_w` is $`J`-holomorphic and constant near none of the
+  finitely many points of $`\sigma_w^{-1}(Z)`, it meets $`Z` inside $`B(z_0, r)` in at most as many
+  points as the local charge of $`\sigma_{w_0}` at $`z_0`
+  ({forward}`TauCeti.PositiveCohomologyAssignment.eventually_card_le_localCharge`).
 
-These are statements about one point of `σ_{w₀}⁻¹(Z)` at a time. Applying them at each point of a
-finite `σ_{w₀}⁻¹(Z)`, `TauCeti.Geometry.Symplectic.Manifold.ChargeDivisor` proves that the
-intersection points of `σ_w` with `Z`, weighted by their local charges, converge to those of
-`σ_{w₀}` as `w` tends to `w₀` (`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`,
-`TauCeti.PositiveCohomologyAssignment.tendsto_esymm_chargeMultiset`). This is how the leaves of a
-foliation assemble into the branches of the reconstructed curve.
+These are statements about one point of $`\sigma_{w_0}^{-1}(Z)` at a time. Applying them at each
+point of a finite $`\sigma_{w_0}^{-1}(Z)`,
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.ChargeDivisor` proves that the intersection
+points of $`\sigma_w` with $`Z`, weighted by their local charges, converge to those of
+$`\sigma_{w_0}` as $`w` tends to $`w_0`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.ChargeDivisor")}`TauCeti.PositiveCohomologyAssignment.tendsto_chargeSum`,
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.ChargeDivisor")}`TauCeti.PositiveCohomologyAssignment.tendsto_esymm_chargeMultiset`).
+This is how the leaves of a foliation assemble into the branches of the reconstructed curve.
 
 ## Main results
 
-* `TauCeti.PositiveCohomologyAssignment.charge_eq_of_path`,
-  `TauCeti.PositiveCohomologyAssignment.eventually_charge_eq`: the integer of the leaves is
-  constant along paths and near `w₀`.
-* `TauCeti.PositiveCohomologyAssignment.eventually_exists_charge_comp_subdisc_eq_localCharge`,
-  `TauCeti.PositiveCohomologyAssignment.eventually_sum_localCharge_eq`: conservation of local
-  charges.
-* `TauCeti.PositiveCohomologyAssignment.eventually_exists_mem_ball_of_localCharge_ne_zero`:
+* {forward}`TauCeti.PositiveCohomologyAssignment.charge_eq_of_path`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.eventually_charge_eq`: the integer of the leaves is
+  constant along paths and near $`w_0`.
+* {forward}`TauCeti.PositiveCohomologyAssignment.eventually_exists_charge_comp_subdisc_eq_localCharge`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.eventually_sum_localCharge_eq`: conservation of
+  local charges.
+* {forward}`TauCeti.PositiveCohomologyAssignment.eventually_exists_mem_ball_of_localCharge_ne_zero`:
   retention of charged intersection points.
-* `TauCeti.PositiveCohomologyAssignment.eventually_card_le_localCharge`: the counting bound for
-  `J`-holomorphic leaves.
+* {forward}`TauCeti.PositiveCohomologyAssignment.eventually_card_le_localCharge`: the counting bound
+  for $`J`-holomorphic leaves.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
 -/
 
@@ -90,16 +96,16 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [IsManifold I ∞ Y] {J : SmoothAlmostComplexStructure I Y} {Z : Set Y}
   (A : PositiveCohomologyAssignment J Z) (u : C(P × 𝔻, Y))
 
-/-- A leaf of a continuous family of discs that meets the closed set `Z` only inside a compact set
-`K` has compact preimage of `Z`. -/
+/-- A leaf of a continuous family of discs that meets the closed set {lean}`Z` only inside a compact
+set {lean}`K` has compact preimage of {lean}`Z`. -/
 private theorem isCompact_curry_preimage (hZ : IsClosed Z) {K : Set 𝔻} (hK : IsCompact K) {w : P}
     (hw : ∀ z, u (w, z) ∈ Z → z ∈ K) : IsCompact (u.curry w ⁻¹' Z) :=
   hK.of_isClosed_subset (hZ.preimage (u.curry w).continuous) hw
 
-/-- **The integer is constant along paths of leaves.** If `γ` is a path from `w` to `w'` in the
-parameter space of a continuous family of discs `u`, and every leaf `u (γ t, ·)` meets the closed
-set `Z` only inside a fixed compact set `K ⊆ 𝔻`, then the leaves over `w` and `w'` have the same
-integer. -/
+/-- *The integer is constant along paths of leaves.* If {lean}`γ` is a path from {lean}`w` to
+{lean}`w'` in the parameter space of a continuous family of discs {lean}`u`, and every leaf
+$`u(\gamma(t), \cdot)` meets the closed set {lean}`Z` only inside a fixed compact set
+$`K \subseteq \mathbb{D}`, then the leaves over {lean}`w` and {lean}`w'` have the same integer. -/
 theorem charge_eq_of_path (hZ : IsClosed Z) {K : Set 𝔻} (hK : IsCompact K) {w w' : P}
     (γ : Path w w') (hγ : ∀ t z, u (γ t, z) ∈ Z → z ∈ K) (h : IsCompact (u.curry w ⁻¹' Z))
     (h' : IsCompact (u.curry w' ⁻¹' Z)) : A.charge (u.curry w) h = A.charge (u.curry w') h' := by
@@ -113,10 +119,10 @@ theorem charge_eq_of_path (hZ : IsClosed Z) {K : Set 𝔻} (hK : IsCompact K) {w
   exact (isCompact_univ.prod hK).of_isClosed_subset (hZ.preimage F.continuous)
     fun p hp ↦ ⟨trivial, hγ p.1 p.2 hp⟩
 
-/-- **The integer is locally constant.** Let `u` be a continuous family of discs over a locally
-path connected parameter space, and suppose that for `w` near `w₀` the leaf `u (w, ·)` meets the
-closed set `Z` only inside a fixed compact set `K ⊆ 𝔻`. Then for `w` near `w₀` the leaf over `w`
-has the same integer as the leaf over `w₀`. -/
+/-- *The integer is locally constant.* Let {lean}`u` be a continuous family of discs over a locally
+path connected parameter space, and suppose that for $`w` near {lean}`w₀` the leaf $`u (w, \cdot)`
+meets the closed set {lean}`Z` only inside a fixed compact set $`K \subseteq \mathbb{D}`. Then for
+$`w` near {lean}`w₀` the leaf over $`w` has the same integer as the leaf over {lean}`w₀`. -/
 theorem eventually_charge_eq [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : Set 𝔻}
     (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K)
     (h₀ : IsCompact (u.curry w₀ ⁻¹' Z)) :
@@ -127,12 +133,13 @@ theorem eventually_charge_eq [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K 
   have h := isCompact_curry_preimage u hZ hK (hVK hw)
   exact ⟨h, (A.charge_eq_of_path u hZ hK hγ.somePath (fun t ↦ hVK (hγ.somePath_mem t)) h₀ h).symm⟩
 
-/-- **Conservation of local charges.** Let `u` be a continuous family of discs over a locally path
-connected parameter space, and suppose that for `w` near `w₀` the leaf `u (w, ·)` meets the closed
-set `Z` only inside a fixed compact set `K ⊆ 𝔻`. Let `z₀` be a point which is alone in its disc
-`B(z₀, R)` among the points of the leaf over `w₀` lying in `Z`, and let `0 < r < R` with
-`B(z₀, r) ⊆ 𝔻`. Then for `w` near `w₀`, the restriction of the leaf over `w` to `B(z₀, r)` has
-compact preimage of `Z`, and its integer is the local charge at `z₀` of the leaf over `w₀`. -/
+/-- *Conservation of local charges.* Let {lean}`u` be a continuous family of discs over a locally
+path connected parameter space, and suppose that for $`w` near {lean}`w₀` the leaf $`u (w, \cdot)`
+meets the closed set {lean}`Z` only inside a fixed compact set $`K \subseteq \mathbb{D}`. Let
+{lean}`z₀` be a point which is alone in its disc $`B(z_0, R)` among the points of the leaf over
+{lean}`w₀` lying in {lean}`Z`, and let $`0 < r < R` with $`B(z_0, r) \subseteq \mathbb{D}`. Then for
+$`w` near {lean}`w₀`, the restriction of the leaf over $`w` to $`B(z_0, r)` has compact preimage of
+{lean}`Z`, and its integer is the local charge at {lean}`z₀` of the leaf over {lean}`w₀`. -/
 theorem eventually_exists_charge_comp_subdisc_eq_localCharge [LocallyPathConnectedSpace P]
     (hZ : IsClosed Z) {K : Set 𝔻} (hK : IsCompact K) {w₀ : P}
     (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K) {z₀ : 𝔻} {r R : ℝ}
@@ -171,10 +178,11 @@ theorem eventually_exists_charge_comp_subdisc_eq_localCharge [LocallyPathConnect
     (A.localCharge_eq_charge_comp_subdisc hc hr hrR hiso).symm
 
 open Classical in
-/-- **Conservation of local charges, in terms of the local charges of nearby leaves.** Under the
-hypotheses of `eventually_exists_charge_comp_subdisc_eq_localCharge`, for every `w` near `w₀`
-whose leaf meets `Z` in a finite set `s`, the local charges of the leaf over `w` at the points of
-`s` inside `B(z₀, r)` add up to the local charge at `z₀` of the leaf over `w₀`. -/
+/-- *Conservation of local charges, in terms of the local charges of nearby leaves.* Under the
+hypotheses of {name}`eventually_exists_charge_comp_subdisc_eq_localCharge`, for every $`w` near
+{lean}`w₀` whose leaf meets {lean}`Z` in a finite set $`s`, the local charges of the leaf over $`w`
+at the points of $`s` inside $`B(z_0, r)` add up to the local charge at {lean}`z₀` of the leaf over
+{lean}`w₀`. -/
 theorem eventually_sum_localCharge_eq [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : Set 𝔻}
     (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K) {z₀ : 𝔻}
     {r R : ℝ} (hc : ‖(z₀ : ℂ)‖ + r ≤ 1) (hr : 0 < r) (hrR : r < R)
@@ -186,9 +194,10 @@ theorem eventually_sum_localCharge_eq [LocallyPathConnectedSpace P] (hZ : IsClos
     hiso] with w ⟨h', hw⟩ s hs
   rw [← hw, A.charge_comp_subdisc_eq_sum_localCharge s hs hc hr h']
 
-/-- **Retention of charged intersection points.** Under the hypotheses of
-`eventually_exists_charge_comp_subdisc_eq_localCharge`, if the leaf over `w₀` has nonzero local
-charge at `z₀`, then every leaf near it meets `Z` inside the disc `B(z₀, r)`. -/
+/-- *Retention of charged intersection points.* Under the hypotheses of
+{name}`eventually_exists_charge_comp_subdisc_eq_localCharge`, if the leaf over {lean}`w₀` has
+nonzero local charge at {lean}`z₀`, then every leaf near it meets {lean}`Z` inside the disc
+$`B(z_0, r)`. -/
 theorem eventually_exists_mem_ball_of_localCharge_ne_zero [LocallyPathConnectedSpace P]
     (hZ : IsClosed Z) {K : Set 𝔻} (hK : IsCompact K) {w₀ : P}
     (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K) {z₀ : 𝔻} {r R : ℝ}
@@ -205,11 +214,12 @@ theorem eventually_exists_mem_ball_of_localCharge_ne_zero [LocallyPathConnectedS
   exact A.charge_eq_zero _ h' fun ζ hζ ↦ hmiss _ hζ (mem_range_subdisc.1 ⟨ζ, rfl⟩)
 
 open Classical in
-/-- **Counting bound near a charged point.** Under the hypotheses of
-`eventually_exists_charge_comp_subdisc_eq_localCharge`, let `v w : ℂ → Y` extend the leaf over `w`.
-For every `w` near `w₀` such that `v w` is `J`-holomorphic on the unit disc, the leaf over `w`
-meets `Z` in a finite set `s`, and the leaf is constant near no point of `s`, the leaf meets `Z`
-inside `B(z₀, r)` in at most as many points as the local charge at `z₀` of the leaf over `w₀`. -/
+/-- *Counting bound near a charged point.* Under the hypotheses of
+{name}`eventually_exists_charge_comp_subdisc_eq_localCharge`, let $`v w : \mathbb{C} \to Y` extend
+the leaf over $`w`. For every $`w` near {lean}`w₀` such that $`v(w)` is {lean}`J`-holomorphic on the
+unit disc, the leaf over $`w` meets {lean}`Z` in a finite set $`s`, and the leaf is constant near no
+point of $`s`, the leaf meets {lean}`Z` inside $`B(z_0, r)` in at most as many points as the local
+charge at {lean}`z₀` of the leaf over {lean}`w₀`. -/
 theorem eventually_card_le_localCharge [LocallyPathConnectedSpace P] (hZ : IsClosed Z) {K : Set 𝔻}
     (hK : IsCompact K) {w₀ : P} (hKZ : ∀ᶠ w in 𝓝 w₀, ∀ z, u (w, z) ∈ Z → z ∈ K) {z₀ : 𝔻}
     {r R : ℝ} (hc : ‖(z₀ : ℂ)‖ + r ≤ 1) (hr : 0 < r) (hrR : r < R)

@@ -8,49 +8,56 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chern
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 import TauCeti.Topology.VectorBundle.Complex.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of a product on the classes of its factors
 
-Let `σ` and `τ` be fiberwise nondegenerate two-forms on manifolds `P` and `M`, and give `P × M` the
-product form `σ × τ = pr₁^*σ + pr₂^*τ` (`TauCeti.SmoothTwoForm.prod`). A sphere in `P` at height
-`m ∈ M`, that is the image of a class `a ∈ π₂(P, x)` under `y ↦ (y, m)`, has the first Chern
-number of `σ` on `a`:
+Let $`\sigma` and $`\tau` be fiberwise nondegenerate two-forms on manifolds $`P` and $`M`, and give
+$`P \times M` the product form
+$`\sigma \times \tau = \operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau`
+({name}`TauCeti.SmoothTwoForm.prod`). A sphere in $`P` at height $`m \in M`, that is the image of a
+class $`a \in \pi_2(P, x)` under $`y \mapsto (y, m)`, has the first Chern number of $`\sigma` on
+$`a`:
 
-`c₁(σ × τ)[a × m] = c₁(σ)[a]`
+$`c_1(\sigma \times \tau)[a \times m] = c_1(\sigma)[a]`
 
-(`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_prodMk_const`), and symmetrically
-`c₁(σ × τ)[m × b] = c₁(τ)[b]` for `b ∈ π₂(M, z)` and `m ∈ P`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_const_prodMk`).
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_prodMk_const`), and
+symmetrically $`c_1(\sigma \times \tau)[m \times b] = c_1(\tau)[b]` for $`b \in \pi_2(M, z)` and
+$`m \in P` ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_const_prodMk`).
 
-Choose almost complex structures `J` and `L` compatible with `σ` and `τ`. Their product `J × L`
-(`TauCeti.SmoothAlmostComplexStructure.prod`) is compatible with `σ × τ`, so it computes the first
-Chern number of the product. Along the slice `P × {m}` the complex tangent bundle
-`(T(P × M), J × L)` is isomorphic to the direct sum of `(TP, J)` with the trivial bundle of fibre
-`(T_m M, L_m)`, by the identity of tangent vectors
-(`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`). Naturality of clutching numbers under
-bundle isomorphisms (`TauCeti.clutchingNumber_map_of_continuousLinearEquiv`), the Whitney sum
-formula (`TauCeti.clutchingNumber_prod`) and the vanishing on trivial bundles
-(`TauCeti.clutchingNumber_trivial`) give the formula. The swap of the factors, a symplectomorphism
-from `τ × σ` to `σ × τ` (`TauCeti.SmoothTwoForm.mpullback_prodComm_prod`), turns it into the formula
-for spheres of the second factor.
+Choose almost complex structures $`J` and $`L` compatible with $`\sigma` and $`\tau`. Their product
+$`J \times L` ({name}`TauCeti.SmoothAlmostComplexStructure.prod`) is compatible with
+$`\sigma \times \tau`, so it computes the first Chern number of the product. Along the slice
+$`P \times \{m\}` the complex tangent bundle $`(T(P \times M), J \times L)` is isomorphic to the
+direct sum of $`(TP, J)` with the trivial bundle of fibre $`(T_m M, L_m)`, by the identity of
+tangent vectors ({name}`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`). Naturality of
+clutching numbers under bundle isomorphisms
+({name}`TauCeti.clutchingNumber_map_of_continuousLinearEquiv`), the Whitney sum formula
+({name}`TauCeti.clutchingNumber_prod`) and the vanishing on trivial bundles
+({name}`TauCeti.clutchingNumber_trivial`) give the formula. The swap of the factors, a
+symplectomorphism from $`\tau \times \sigma` to $`\sigma \times \tau`
+({name}`TauCeti.SmoothTwoForm.mpullback_prodComm_prod`), turns it into the formula for spheres of
+the second factor.
 
-The ruling classes of `S² × S²`, and the class `[S² × pt]` of `S²(a) × T` in Gromov's proof of
-the nonsqueezing theorem, are of this form, and the formula computes their first Chern number from
-that of the sphere, which is `2`.
+The ruling classes of $`S^2 \times S^2`, and the class $`[S^2 \times pt]` of $`S^2(a) \times T` in
+Gromov's proof of the nonsqueezing theorem, are of this form, and the formula computes their first
+Chern number from that of the sphere, which is $`2`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_prodMk_const`:
-  `c₁(σ × τ)[a × m] = c₁(σ)[a]`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_const_prodMk`:
-  `c₁(σ × τ)[m × b] = c₁(τ)[b]`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_prodMk_const`:
+  $`c_1(\sigma \times \tau)[a \times m] = c_1(\sigma)[a]`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_prod_map_const_prodMk`:
+  $`c_1(\sigma \times \tau)[m \times b] = c_1(\tau)[b]`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a surface by clutching).
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the Whitney sum formula).
 -/
 
@@ -79,8 +86,8 @@ variable (J : SmoothAlmostComplexStructure I P) (L : SmoothAlmostComplexStructur
   [FiniteDimensional ℂ G₂] [Fact (finrank ℝ F = 2 * finrank ℂ G₂)]
   [Fact (finrank ℝ (E × F) = 2 * finrank ℂ (G₁ × G₂))]
 
-/-- On a sphere `p` in `P` at height `m`, the product structure `J × L` has the clutching number of
-`J` on `p`. -/
+/-- On a sphere {lean}`p` in {lean}`P` at height {lean}`m`, the product structure $`J \times L` has
+the clutching number of {lean}`J` on {lean}`p`. -/
 private theorem clutchingNumber_prod_map_prodMk_const {x : P} (m : M) (p : Ω^ (Fin 2) P x) :
     clutchingNumber (G₁ × G₂) ((prod J L).toContMDiff ⊤).toContinuousComplexStructure.Fiber
         (GenLoop.map ⟨(·, m), continuous_id.prodMk continuous_const⟩ rfl p) =
@@ -136,9 +143,10 @@ namespace SmoothTwoForm.IsNondegenerate
 variable [T2Space P] [SigmaCompactSpace P] [T2Space M] [SigmaCompactSpace M]
   {σ : SmoothTwoForm I P} {τ : SmoothTwoForm I' M}
 
-/-- **The first Chern number of a product on a sphere of the first factor.** For nondegenerate
-two-forms `σ` on `P` and `τ` on `M`, the first Chern number of the product form `σ × τ` on the
-image of a class `a ∈ π₂(P, x)` under `y ↦ (y, m)` is the first Chern number of `σ` on `a`. -/
+/-- *The first Chern number of a product on a sphere of the first factor.* For nondegenerate
+two-forms {lean}`σ` on {lean}`P` and {lean}`τ` on {lean}`M`, the first Chern number of the product
+form $`\sigma \times \tau` on the image of a class $`a \in \pi_2(P, x)` under $`y \mapsto (y, m)` is
+the first Chern number of {lean}`σ` on {lean}`a`. -/
 theorem firstChernHom_prod_map_prodMk_const (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate)
     (x : P) (m : M) (a : π_ 2 P x) :
     (hσ.prod hτ).firstChernHom (x, m)
@@ -162,9 +170,10 @@ theorem firstChernHom_prod_map_prodMk_const (hσ : σ.IsNondegenerate) (hτ : τ
       firstChernHom_apply_mk (EuclideanSpace ℂ (Fin (finrank ℝ E / 2))) hσ hJ.tames ⊤]
     exact J.clutchingNumber_prod_map_prodMk_const L m p
 
-/-- **The first Chern number of a product on a sphere of the second factor.** For nondegenerate
-two-forms `σ` on `P` and `τ` on `M`, the first Chern number of the product form `σ × τ` on the
-image of a class `b ∈ π₂(M, x)` under `z ↦ (m, z)` is the first Chern number of `τ` on `b`. -/
+/-- *The first Chern number of a product on a sphere of the second factor.* For nondegenerate
+two-forms {lean}`σ` on {lean}`P` and {lean}`τ` on {lean}`M`, the first Chern number of the product
+form $`\sigma \times \tau` on the image of a class $`b \in \pi_2(M, x)` under $`z \mapsto (m, z)` is
+the first Chern number of {lean}`τ` on {lean}`b`. -/
 theorem firstChernHom_prod_map_const_prodMk (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate)
     (m : P) (x : M) (b : π_ 2 M x) :
     (hσ.prod hτ).firstChernHom (m, x)

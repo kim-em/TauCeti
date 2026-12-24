@@ -10,68 +10,74 @@ public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Cross.PoincareDual
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Cross.Zeta
 
 import TauCeti.Dynamics.PeriodicPts.PeriodicPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's count of embedded curves in the cross classes of a symplectic suspension
 
-Let `φ` be a diffeomorphism of a surface `M` preserving a closed two-form `σ`, let `Y_φ` be its
-mapping torus and let `X_φ = (ℝ / ℤ)_s × Y_φ` carry `Ω = ds ∧ dt + ω_v`. Let `J` be an almost
-complex structure on `X_φ` of block form everywhere: `J ∂_s = T`, `J` preserves the vertical
-subbundle `V`, and `ω_v` tames the restriction of `J` to `V`. Taubes's weighted count `Gr_J(A)` of
-embedded `J`-holomorphic curves in a class `A ∈ H₂(X_φ; ℤ)` runs over all configurations of
-pairwise disjoint embedded `J`-holomorphic images in class `A`
-(`TauCeti.embeddedCurveConfigurations`): its candidates are all embedded pseudoholomorphic images
-`{S | IsEmbeddedPseudoholomorphicImage J S}`. This file computes it in the classes
-`χ c = -[ℝ / ℤ] × c` of the cross summand, for `c ∈ H₁(Y_φ; ℤ)`
-(`TauCeti.SmoothMappingTorus.circleCrossHom`), torsion classes included.
+Let $`\varphi` be a diffeomorphism of a surface $`M` preserving a closed two-form $`\sigma`, let
+$`Y_{\varphi}` be its mapping torus and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry
+$`\Omega = ds \land dt + \omega_v`. Let $`J` be an almost complex structure on $`X_{\varphi}` of
+block form everywhere: $`J \partial_s = T`, $`J` preserves the vertical subbundle $`V`, and
+$`\omega_v` tames the restriction of $`J` to $`V`. Taubes's weighted count $`\operatorname{Gr}_J(A)`
+of embedded $`J`-holomorphic curves in a class $`A \in H_2(X_{\varphi}; \mathbb{Z})` runs over all
+configurations of pairwise disjoint embedded $`J`-holomorphic images in class $`A`
+({name}`TauCeti.embeddedCurveConfigurations`): its candidates are all embedded pseudoholomorphic
+images $`\{S \mid \operatorname{IsEmbeddedPseudoholomorphicImage}(J, S)\}`. This file computes it in
+the classes $`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` of the cross summand, for
+$`c \in H_1(Y_{\varphi}; \mathbb{Z})` ({name}`TauCeti.SmoothMappingTorus.circleCrossHom`), torsion
+classes included.
 
-**Reduction to chosen orbit tori.** Let `x i` be points of least periods `d i > 0` such that every
-periodic point of `φ` lies on the orbit of some `x i`. If `ω_v` has zero period on `A`, every
-component of a configuration of embedded curves in class `A` is the orbit torus `(ℝ / ℤ) × γ` over
-a closed orbit `γ` of positive period
-(`TauCeti.SmoothMappingTorus.eq_range_orbitTorus_of_mem_embeddedCurveConfigurations`,
-`TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mem_embeddedCurveConfigurations`), and that orbit
-passes through some `x i`, so the component is the orbit torus of `x i`. Hence the configurations
-of embedded curves in class `A` are exactly the configurations of the orbit tori of the `x i`
-(`TauCeti.SmoothMappingTorus.`
-`embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus`),
-and for all weights Taubes's count in class `A` is the count of these orbit tori
-(`TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq`). The vertical form has zero
-period on every cross class `χ c`
-(`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_verticalForm_circleCrossHom`).
+*Reduction to chosen orbit tori.* Let $`x(i)` be points of least periods $`d(i) > 0` such that every
+periodic point of $`\varphi` lies on the orbit of some $`x(i)`. If $`\omega_v` has zero period on
+$`A`, every component of a configuration of embedded curves in class $`A` is the orbit torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` over a closed orbit $`\gamma` of positive period
+({name}`TauCeti.SmoothMappingTorus.eq_range_orbitTorus_of_mem_embeddedCurveConfigurations`,
+{name}`TauCeti.SmoothMappingTorus.minimalPeriod_pos_of_mem_embeddedCurveConfigurations`), and that
+orbit passes through some $`x(i)`, so the component is the orbit torus of $`x(i)`. Hence the
+configurations of embedded curves in class $`A` are exactly the configurations of the orbit tori of
+the $`x(i)` (
+{forward (full := TauCeti.SmoothMappingTorus.embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus)}`embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus`),
+and for all weights Taubes's count in class $`A` is the count of these orbit tori
+({forward}`TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq`). The vertical form
+has zero period on every cross class $`\chi c`
+({name}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_verticalForm_circleCrossHom`).
 
-**The count is the zeta function.** Let `M` be a compact surface, `σ` nondegenerate and `φ`
-nondegenerate up to every period, let the `x i` be one point on each periodic orbit, and let each
-orbit torus carry the four-twist weights of the label read off from its linearized return map
-`D i = d(φ^[d i])_(x i)`. The counts of the orbit tori of the `x i` in the classes `χ c` are the
-coefficients of the Euler product and of the zeta function of the closed orbits
-(`TauCeti.SmoothMappingTorus.configurationCount_circleCrossHom_eq_coeff_eulerProduct`,
-`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`). With the
-reduction above, Taubes's count of all embedded curves in the class `χ c` is the coefficient at `c`
-of the integral Euler product
-`∏ᵢ (1 - σ' i e^[γ_(x i)]) ^ (-(ε i σ' i))`, with `ε i = sgn det (1 - D i)` and `σ' i = -1` if
-`det (1 + D i) < 0`, `σ' i = 1` otherwise
-(`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct`),
-and over every `ℚ`-algebra the coefficient at `c` of the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` in
-`Nov(K, H₁(Y_φ; ℤ), N)`
-(`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`).
-Since every closed orbit has period at least one, the count vanishes in every nonzero class `c`
-of nonpositive integral time period
-(`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_zero_of_nonpos`).
-In a class of zero vertical period off the range of `χ`, the count vanishes whatever the weights
-(`configurationCount_isEmbeddedPseudoholomorphicImage_eq_zero_of_notMem_range_circleCrossHom`),
+*The count is the zeta function.* Let $`M` be a compact surface, $`\sigma` nondegenerate and
+$`\varphi` nondegenerate up to every period, let the $`x(i)` be one point on each periodic orbit,
+and let each orbit torus carry the four-twist weights of the label read off from its linearized
+return map $`D(i) = d(\varphi^{[d(i)]})_{x(i)}`. The counts of the orbit tori of the $`x(i)` in the
+classes $`\chi c` are the coefficients of the Euler product and of the zeta function of the closed
+orbits ({name}`TauCeti.SmoothMappingTorus.configurationCount_circleCrossHom_eq_coeff_eulerProduct`,
+{name}`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`).
+With the reduction above, Taubes's count of all embedded curves in the class $`\chi c` is the
+coefficient at $`c` of the integral Euler product
+$`\prod_i (1 - \sigma'(i) e^{[\gamma_{x(i)}]})^{-(\varepsilon(i) \sigma'(i))}`, with
+$`\varepsilon(i) = \operatorname{sgn} \det(1 - D(i))` and $`\sigma' i = -1` if
+$`\det(1 + D(i)) < 0`, $`\sigma' i = 1` otherwise
+({forward (full := TauCeti.SmoothMappingTorus.configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct)}`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct`),
+and over every $`\mathbb{Q}`-algebra the coefficient at $`c` of the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) n]})_{x(i)}) \frac{e^{n [\gamma_{x(i)}]}}{n}\right)`
+in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`
+({forward (full := TauCeti.SmoothMappingTorus.intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta)}`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`).
+Since every closed orbit has period at least one, the count vanishes in every nonzero class $`c` of
+nonpositive integral time period
+({forward (full := TauCeti.SmoothMappingTorus.configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_zero_of_nonpos)}`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_zero_of_nonpos`).
+In a class of zero vertical period off the range of $`\chi`, the count vanishes whatever the weights
+({forward (full := TauCeti.SmoothMappingTorus.configurationCount_isEmbeddedPseudoholomorphicImage_eq_zero_of_notMem_range_circleCrossHom)}`configurationCount_isEmbeddedPseudoholomorphicImage_eq_zero_of_notMem_range_circleCrossHom`),
 with no hypothesis on the periodic points.
 
-**Pulled-back classes.** For a homological orientation of the closed three-manifold `Y_φ` and the
-product orientation of `X_φ`, the Poincaré dual of a class `pr₂^* ψ` pulled back from
-`ψ ∈ H²(Y_φ; ℤ)` is `-χ (PD_Y(ψ))`
-(`TauCeti.SmoothMappingTorus.`
-`secondPoincareDualEquiv_singularCohomologyMap_snd_eq_neg_circleCrossHom`).
-So Taubes's count in the class `PD_X(pr₂^* ψ)` of a pulled-back label is the coefficient at
-`-PD_Y(ψ)` of the zeta function
-(`TauCeti.SmoothMappingTorus.`
-`intCast_configurationCount_secondPoincareDualEquiv_eq_coeff_orbitZeta`).
+*Pulled-back classes.* For a homological orientation of the closed three-manifold $`Y_{\varphi}` and
+the product orientation of $`X_{\varphi}`, the Poincaré dual of a class
+$`\operatorname{pr}_2^* \psi` pulled back from $`\psi \in H^2(Y_{\varphi}; \mathbb{Z})` is
+$`-\chi(\operatorname{PD}_Y(\psi))` (
+{forward (full := TauCeti.SmoothMappingTorus.secondPoincareDualEquiv_singularCohomologyMap_snd_eq_neg_circleCrossHom)}`secondPoincareDualEquiv_singularCohomologyMap_snd_eq_neg_circleCrossHom`).
+So Taubes's count in the class $`\operatorname{PD}_X(\operatorname{pr}_2^* \psi)` of a pulled-back
+label is the coefficient at $`-\operatorname{PD}_Y(\psi)` of the zeta function (
+{forward (full := TauCeti.SmoothMappingTorus.intCast_configurationCount_secondPoincareDualEquiv_eq_coeff_orbitZeta)}`intCast_configurationCount_secondPoincareDualEquiv_eq_coeff_orbitZeta`).
 
 These are the counts at a block almost complex structure, with the labels of the orbit tori
 prescribed by their return maps. The comparison of these labels with the determinant signs of the
@@ -79,36 +85,31 @@ twisted normal operators of the orbit tori is not made here.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.`
-  `embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus`:
+* {forward (full := TauCeti.SmoothMappingTorus.embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus)}`embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus`:
   in a class of zero vertical period, the configurations of embedded curves are the configurations
   of the orbit tori of points meeting every periodic orbit.
-* `TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq`: so is the weighted count.
-* `TauCeti.SmoothMappingTorus.`
-  `configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct`,
-  `TauCeti.SmoothMappingTorus.`
-  `intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`:
-  Taubes's count of embedded curves in the class `χ c` is the coefficient at `c` of the Euler
+* {forward}`TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq`: so is the weighted
+  count.
+* {forward (full := TauCeti.SmoothMappingTorus.configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct)}`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct`,
+  
+  {forward (full := TauCeti.SmoothMappingTorus.intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta)}`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`:
+  Taubes's count of embedded curves in the class $`\chi c` is the coefficient at $`c` of the Euler
   product and of the zeta function of the closed orbits.
-* `TauCeti.SmoothMappingTorus.`
-  `configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_zero_of_nonpos`:
-  it vanishes in every nonzero class `χ c` of nonpositive integral time period.
-* `TauCeti.SmoothMappingTorus.`
-  `configurationCount_isEmbeddedPseudoholomorphicImage_eq_zero_of_notMem_range_circleCrossHom`:
-  it vanishes in every class of zero vertical period off the range of `χ`.
-* `TauCeti.SmoothMappingTorus.`
-  `secondPoincareDualEquiv_singularCohomologyMap_snd_eq_neg_circleCrossHom`:
-  `PD_X(pr₂^* ψ) = -χ (PD_Y(ψ))`.
-* `TauCeti.SmoothMappingTorus.`
-  `intCast_configurationCount_secondPoincareDualEquiv_eq_coeff_orbitZeta`:
-  Taubes's count in the class `PD_X(pr₂^* ψ)` is the coefficient at `-PD_Y(ψ)` of the zeta
-  function.
+* {forward (full := TauCeti.SmoothMappingTorus.configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_zero_of_nonpos)}`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_zero_of_nonpos`:
+  it vanishes in every nonzero class $`\chi c` of nonpositive integral time period.
+* {forward (full := TauCeti.SmoothMappingTorus.configurationCount_isEmbeddedPseudoholomorphicImage_eq_zero_of_notMem_range_circleCrossHom)}`configurationCount_isEmbeddedPseudoholomorphicImage_eq_zero_of_notMem_range_circleCrossHom`:
+  it vanishes in every class of zero vertical period off the range of $`\chi`.
+* {forward (full := TauCeti.SmoothMappingTorus.secondPoincareDualEquiv_singularCohomologyMap_snd_eq_neg_circleCrossHom)}`secondPoincareDualEquiv_singularCohomologyMap_snd_eq_neg_circleCrossHom`:
+  $`\operatorname{PD}_X(\operatorname{pr}_2^* \psi) = -\chi(\operatorname{PD}_Y(\psi))`.
+* {forward (full := TauCeti.SmoothMappingTorus.intCast_configurationCount_secondPoincareDualEquiv_eq_coeff_orbitZeta)}`intCast_configurationCount_secondPoincareDualEquiv_eq_coeff_orbitZeta`:
+  Taubes's count in the class $`\operatorname{PD}_X(\operatorname{pr}_2^* \psi)` is the coefficient
+  at $`-\operatorname{PD}_Y(\psi)` of the zeta function.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158 (the tori of the periodic orbits of a surface map and the zeta function).
 -/
 
@@ -146,12 +147,14 @@ variable {ι : Type*} {x : ι → M} {d : ι → ℕ} (hxd : ∀ i, IsPeriodicPt
     ((uliftIntHomologyIso (TopCat.of (UnitAddCircle × SmoothMappingTorus φ)) 2).hom.hom A) = 0)
 
 include hJs hJV hJtame hd hmin hcov hA in
-/-- **The configurations of zero vertical period are configurations of chosen orbit tori.** Let
-`J` be an almost complex structure on `X_φ = (ℝ / ℤ) × Y_φ` of block form everywhere with vertical
-restriction tamed by `ω_v`, let `ω_v` have zero period on `A ∈ H₂(X_φ; ℤ)`, and let `x i` be points
-of least periods `d i > 0` such that every periodic point of `φ` lies on the orbit of some `x i`.
-Then the configurations of embedded `J`-holomorphic curves in class `A` are exactly the
-configurations in class `A` of the orbit tori `(ℝ / ℤ) × γ_(x i)` of the `x i`. -/
+/-- *The configurations of zero vertical period are configurations of chosen orbit tori.* Let
+{lean}`J` be an almost complex structure on
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` of block form everywhere with vertical
+restriction tamed by $`\omega_v`, let $`\omega_v` have zero period on
+$`A \in H_2(X_{\varphi}; \mathbb{Z})`, and let $`x(i)` be points of least periods $`d(i) > 0` such
+that every periodic point of {lean}`φ` lies on the orbit of some $`x(i)`. Then the configurations of
+embedded {lean}`J`-holomorphic curves in class {lean}`A` are exactly the configurations in class
+{lean}`A` of the orbit tori $`(\mathbb{R} / \mathbb{Z}) \times \gamma_{x i}` of the $`x(i)`. -/
 theorem embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus :
     embeddedCurveConfigurations J A =
       compatibleConfigurations Disjoint (embeddedCurveClass J)
@@ -173,13 +176,12 @@ theorem embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus
   exact ⟨i, (range_orbitTorus_eq_iff (hxd i) (isPeriodicPt_minimalPeriod φ y)).2 ⟨j, hj⟩⟩
 
 include hJs hJV hJtame hd hmin hcov hA in
-/-- **Taubes's count in a class of zero vertical period is a count of chosen orbit tori.** Under
-the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus`,
-for all weights `w`, the weighted count of the configurations of the orbit tori of the `x i` in
-class `A` is the weighted count of all configurations of embedded `J`-holomorphic curves in class
-`A`. -/
+/-- *Taubes's count in a class of zero vertical period is a count of chosen orbit tori.* Under the
+hypotheses of 
+{name}`embeddedCurveConfigurations_eq_compatibleConfigurations_range_orbitTorus`, for all weights
+{lean}`w`, the weighted count of the configurations of the orbit tori of the $`x(i)` in class
+{lean}`A` is the weighted count of all configurations of embedded {lean}`J`-holomorphic curves in
+class {lean}`A`. -/
 theorem configurationCount_range_orbitTorus_eq {R : Type*} [CommSemiring R]
     {w : Set (UnitAddCircle × SmoothMappingTorus φ) → ℕ → R} :
     configurationCount Disjoint (embeddedCurveClass J) w
@@ -193,12 +195,14 @@ theorem configurationCount_range_orbitTorus_eq {R : Type*} [CommSemiring R]
 end Reduction
 
 include hJs hJV hJtame in
-/-- **Taubes's count vanishes off the cross classes.** Let `J` be an almost complex structure on
-`X_φ = (ℝ / ℤ) × Y_φ` of block form everywhere with vertical restriction tamed by `ω_v`, and let
-`ω_v` have zero period on `A ∈ H₂(X_φ; ℤ)`. If `A` is not of the form `χ c = -[ℝ / ℤ] × c` for a
-class `c ∈ H₁(Y_φ; ℤ)`, that is (`TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`), if
-its image in `H₂(Y_φ; ℤ)` does not vanish, then the weighted count of the configurations of
-embedded `J`-holomorphic curves in class `A` vanishes, whatever the weights. -/
+/-- *Taubes's count vanishes off the cross classes.* Let {lean}`J` be an almost complex structure on
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` of block form everywhere with vertical
+restriction tamed by $`\omega_v`, and let $`\omega_v` have zero period on
+$`A \in H_2(X_{\varphi}; \mathbb{Z})`. If {lean}`A` is not of the form
+$`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` for a class $`c \in H_1(Y_{\varphi}; \mathbb{Z})`,
+that is ({name}`TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`), if its image in
+$`H_2(Y_{\varphi}; \mathbb{Z})` does not vanish, then the weighted count of the configurations of
+embedded {lean}`J`-holomorphic curves in class {lean}`A` vanishes, whatever the weights. -/
 theorem configurationCount_isEmbeddedPseudoholomorphicImage_eq_zero_of_notMem_range_circleCrossHom
     {R : Type*} [CommSemiring R] {w : Set (UnitAddCircle × SmoothMappingTorus φ) → ℕ → R}
     {hσc : σ.IsClosed} {A : secondHomology (UnitAddCircle × SmoothMappingTorus φ)}
@@ -235,8 +239,9 @@ variable {ι : Type*} {x : ι → M} {d : ι → ℕ} (hxd : ∀ i, IsPeriodicPt
         then 1 else 0))
 
 include hJs hJV hJtame hd hmin hrep in
-/-- With one point `x i` on each periodic orbit, the weighted count of the orbit tori of the `x i`
-in a class `χ c` is Taubes's count of all embedded `J`-holomorphic curves in `χ c`. -/
+/-- With one point $`x(i)` on each periodic orbit, the weighted count of the orbit tori of the
+$`x(i)` in a class $`\chi c` is Taubes's count of all embedded {lean}`J`-holomorphic curves in
+$`\chi c`. -/
 private theorem configurationCount_range_orbitTorus_circleCrossHom_eq (hσc : σ.IsClosed)
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
     configurationCount Disjoint (embeddedCurveClass J) w
@@ -247,18 +252,21 @@ private theorem configurationCount_range_orbitTorus_circleCrossHom_eq (hσc : σ
     (closedFormHomologyPeriod_verticalForm_circleCrossHom hσ hσc c)
 
 include hJs hJV hJtame hφ hd hmin hrep hw in
-/-- **Taubes's count in the class `χ c` is a coefficient of the Euler product of the closed
-orbits.** Let `φ` be a diffeomorphism of a compact surface preserving a closed nondegenerate
-two-form `σ`, nondegenerate up to every period, and let `J` be an almost complex structure on
-`X_φ = (ℝ / ℤ) × Y_φ` of block form everywhere with vertical restriction tamed by `ω_v`. Let `x i`
-be points of least periods `d i > 0`, one on each periodic orbit of `φ`, and let the orbit torus of
-each `x i` carry the four-twist weights of the label read off from its linearized return map
-`D i = d(φ^[d i])_(x i)`, the other embedded images carrying arbitrary weights. Then for every class
-`c ∈ H₁(Y_φ; ℤ)`, torsion classes included, the weighted count of the configurations of embedded
-`J`-holomorphic curves in the class `χ c = -[ℝ / ℤ] × c` is the coefficient at `c` of the Euler
-product `∏ᵢ (1 - σ' i e^[γ_(x i)]) ^ (-(ε i σ' i))` of the closed orbits in
-`Nov(ℤ, H₁(Y_φ; ℤ), N)`, with `ε i = sgn det (1 - D i)` and `σ' i = -1` if `det (1 + D i) < 0`,
-`σ' i = 1` otherwise. -/
+/-- *Taubes's count in the class $`\chi c` is a coefficient of the Euler product of the closed
+orbits.* Let {lean}`φ` be a diffeomorphism of a compact surface preserving a closed nondegenerate
+two-form {lean}`σ`, nondegenerate up to every period, and let {lean}`J` be an almost complex
+structure on $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` of block form everywhere
+with vertical restriction tamed by $`\omega_v`. Let $`x(i)` be points of least periods $`d(i) > 0`,
+one on each periodic orbit of {lean}`φ`, and let the orbit torus of each $`x(i)` carry the
+four-twist weights of the label read off from its linearized return map
+$`D(i) = d(\varphi^{[d(i)]})_{x(i)}`, the other embedded images carrying arbitrary weights. Then for
+every class $`c \in H_1(Y_{\varphi}; \mathbb{Z})`, torsion classes included, the weighted count of
+the configurations of embedded {lean}`J`-holomorphic curves in the class
+$`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` is the coefficient at {lean}`c` of the Euler product
+$`\prod_i (1 - \sigma'(i) e^{[\gamma_{x(i)}]})^{-(\varepsilon(i) \sigma'(i))}` of the closed orbits
+in $`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)`, with
+$`\varepsilon(i) = \operatorname{sgn} \det(1 - D(i))` and $`\sigma' i = -1` if
+$`\det(1 + D(i)) < 0`, $`\sigma' i = 1` otherwise. -/
 theorem configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct
     [CompactSpace M] (hE : Module.finrank ℝ E = 2) (hσc : σ.IsClosed) (hσn : σ.IsNondegenerate)
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
@@ -287,15 +295,15 @@ theorem configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_co
     hE hσn hw c
 
 include hJs hJV hJtame hφ hd hmin hrep hw in
-/-- **Taubes's count in the class `χ c` is a coefficient of the zeta function.** Under the
+/-- *Taubes's count in the class $`\chi c` is a coefficient of the zeta function.* Under the
 hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct`,
-over any `ℚ`-algebra `K` and for every class `c ∈ H₁(Y_φ; ℤ)`, torsion classes included, the
-weighted count of the configurations of embedded `J`-holomorphic curves in the class
-`χ c = -[ℝ / ℤ] × c` is the coefficient at `c` of the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` of the closed orbits in
-`Nov(K, H₁(Y_φ; ℤ), N)`. -/
+{name}`configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_eulerProduct`,
+over any $`\mathbb{Q}`-algebra {lean}`K` and for every class $`c \in H_1(Y_{\varphi}; \mathbb{Z})`,
+torsion classes included, the weighted count of the configurations of embedded {lean}`J`-holomorphic
+curves in the class $`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` is the coefficient at {lean}`c`
+of the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) n]})_{x(i)}) \frac{e^{n [\gamma_{x(i)}]}}{n}\right)`
+of the closed orbits in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`. -/
 theorem
     intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta
     [CompactSpace M] (hE : Module.finrank ℝ E = 2) (hσc : σ.IsClosed) (hσn : σ.IsNondegenerate)
@@ -318,13 +326,13 @@ theorem
     hE hσn hw K c
 
 include hJs hJV hJtame hφ hd hmin hrep hw in
-/-- **Taubes's count vanishes in nonpositive period.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`,
-the weighted count of the configurations of embedded `J`-holomorphic curves in the class `χ c`
-vanishes for every nonzero class `c ∈ H₁(Y_φ; ℤ)` of integral time period
-(`TauCeti.SmoothMappingTorus.intTimePeriodHom`) at most `0`: the orbit zeta function is `1` plus
-classes of period at least `1`. -/
+/-- *Taubes's count vanishes in nonpositive period.* Under the hypotheses of
+
+{name}`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`,
+the weighted count of the configurations of embedded {lean}`J`-holomorphic curves in the class
+$`\chi c` vanishes for every nonzero class $`c \in H_1(Y_{\varphi}; \mathbb{Z})` of integral time
+period ({name}`TauCeti.SmoothMappingTorus.intTimePeriodHom`) at most $`0`: the orbit zeta function
+is $`1` plus classes of period at least $`1`. -/
 theorem configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_zero_of_nonpos
     [CompactSpace M] (hE : Module.finrank ℝ E = 2) (hσc : σ.IsClosed) (hσn : σ.IsNondegenerate)
     {c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1}
@@ -363,10 +371,11 @@ variable [CompactSpace M] {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
   (oN : HomologicalOrientation (SmoothMappingTorus φ) F 3) (hN : finrank ℝ F = 3)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I ∞ M] [SigmaCompactSpace M] in
-/-- **The Poincaré dual of a pulled-back class is a cross class.** For a homological orientation
-of the closed three-manifold `Y_φ` and the product orientation of `X_φ = (ℝ / ℤ) × Y_φ`, the
-Poincaré dual in `X_φ` of the pullback `pr₂^* ψ` of a class `ψ ∈ H²(Y_φ; ℤ)` is
-`-χ (PD_Y(ψ)) = [ℝ / ℤ] × PD_Y(ψ)`. -/
+/-- *The Poincaré dual of a pulled-back class is a cross class.* For a homological orientation of
+the closed three-manifold $`Y_{\varphi}` and the product orientation of
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, the Poincaré dual in $`X_{\varphi}`
+of the pullback $`\operatorname{pr}_2^* \psi` of a class $`\psi \in H^2(Y_{\varphi}; \mathbb{Z})` is
+$`-\chi(\operatorname{PD}_Y(\psi)) = [\mathbb{R} / \mathbb{Z}] \times \operatorname{PD}_Y(\psi)`. -/
 theorem secondPoincareDualEquiv_singularCohomologyMap_snd_eq_neg_circleCrossHom
     (ψ : (TopCat.of (SmoothMappingTorus φ)).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
       (𝟙_ (ModuleCat.{0} ℤ)) 2) :
@@ -399,16 +408,17 @@ variable {ι : Type*} {x : ι → M} {d : ι → ℕ}
         then 1 else 0))
 
 include hJs hJV hJtame hφ hd hmin hrep hw in
-/-- **Taubes's count in the Poincaré dual of a pulled-back class is a coefficient of the zeta
-function.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`,
-give the closed three-manifold `Y_φ` a homological orientation and `X_φ = (ℝ / ℤ) × Y_φ` the
-product orientation. Then over any `ℚ`-algebra `K` and for every class `ψ ∈ H²(Y_φ; ℤ)`, torsion
-classes included, the weighted count of the configurations of embedded `J`-holomorphic curves in
-the class `PD_X(pr₂^* ψ)` is the coefficient at `-PD_Y(ψ)` of the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` of the closed orbits in
-`Nov(K, H₁(Y_φ; ℤ), N)`. -/
+/-- *Taubes's count in the Poincaré dual of a pulled-back class is a coefficient of the zeta
+function.* Under the hypotheses of
+{name}`intCast_configurationCount_isEmbeddedPseudoholomorphicImage_circleCrossHom_eq_coeff_orbitZeta`,
+give the closed three-manifold $`Y_{\varphi}` a homological orientation and
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` the product orientation. Then over any
+$`\mathbb{Q}`-algebra {lean}`K` and for every class $`\psi \in H^2(Y_{\varphi}; \mathbb{Z})`,
+torsion classes included, the weighted count of the configurations of embedded {lean}`J`-holomorphic
+curves in the class $`\operatorname{PD}_X(\operatorname{pr}_2^* \psi)` is the coefficient at
+$`-\operatorname{PD}_Y(\psi)` of the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d(i) n]})_{x(i)}) \frac{e^{n [\gamma_{x(i)}]}}{n}\right)`
+of the closed orbits in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`. -/
 theorem intCast_configurationCount_secondPoincareDualEquiv_eq_coeff_orbitZeta
     (hE : Module.finrank ℝ E = 2) (hσc : σ.IsClosed) (hσn : σ.IsNondegenerate)
     (K : Type*) [CommRing K] [Algebra ℚ K]

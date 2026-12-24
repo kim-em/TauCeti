@@ -7,74 +7,79 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Relative
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Admissible.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block structures of a symplectic suspension relative to parameter faces and spatial regions
 
-Let `φ` be a diffeomorphism of a finite-dimensional manifold `M` preserving a nondegenerate
-two-form `σ`, let `Y_φ` be its smooth mapping torus, and let `X_φ = (ℝ / ℤ)_s × Y_φ` carry
-`Ω = ds ∧ dt + σ_v`. Fix `n ≤ ∞`. The block `C^n` almost complex structures on `X_φ` with
-`ω_v`-compatible vertical part (`TauCeti.SmoothMappingTorus.compatibleBlockStructures`) act as an
-`ω_v`-compatible complex structure on the vertical bundle `V`, send `∂_s` to the suspension field
-`T` and `T` to `-∂_s`. With the `C^n` topology on almost complex structures they form a
+Let $`\varphi` be a diffeomorphism of a finite-dimensional manifold $`M` preserving a nondegenerate
+two-form $`\sigma`, let $`Y_{\varphi}` be its smooth mapping torus, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry
+$`\Omega = ds \land dt + \sigma_v`. Fix $`n \le \infty`. The block $`C^n` almost complex structures
+on $`X_{\varphi}` with $`\omega_v`-compatible vertical part
+({name}`TauCeti.SmoothMappingTorus.compatibleBlockStructures`) act as an $`\omega_v`-compatible
+complex structure on the vertical bundle $`V`, send $`\partial_s` to the suspension field $`T` and
+$`T` to $`-\partial_s`. With the $`C^n` topology on almost complex structures they form a
 contractible space
-(`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_frameTopology`). This
-file proves the relative forms of this statement, for prescriptions on closed regions of `X_φ`
-and on closed faces of a parameter space.
+({name}`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_frameTopology`). This
+file proves the relative forms of this statement, for prescriptions on closed regions of
+$`X_{\varphi}` and on closed faces of a parameter space.
 
-Two block structures agree at a point of `X_φ` exactly when their vertical parts do
-(`TauCeti.SmoothMappingTorus.blockOfCompatible_apply_inj`), and taking block structures is a
-homeomorphism onto the block structures for the `C^n` topologies
-(`TauCeti.SmoothMappingTorus.blockOfCompatibleHomeomorph`). So the Cayley
-homotopies of complex structures on `V` relative to parameters and to regions of the base
-(`TauCeti.Bundle.compatibleCayleyHomotopy`) carry over to block structures:
+Two block structures agree at a point of $`X_{\varphi}` exactly when their vertical parts do
+({name}`TauCeti.SmoothMappingTorus.blockOfCompatible_apply_inj`), and taking block structures is a
+homeomorphism onto the block structures for the $`C^n` topologies
+({name}`TauCeti.SmoothMappingTorus.blockOfCompatibleHomeomorph`). So the Cayley
+homotopies of complex structures on $`V` relative to parameters and to regions of the base
+({name}`TauCeti.Bundle.compatibleCayleyHomotopy`) carry over to block structures:
 
-* **Spatial regions.** For a block structure `J₀` with `ω_v`-compatible vertical part and any set
-  `C ⊆ X_φ`, the block structures with `ω_v`-compatible vertical part that agree with `J₀` on `C`
-  form a contractible space; this is
-  `TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_eqOn_frameTopology`, in
-  the file on contractibility.
-* **Parameter faces.** Two continuous families `f`, `g` of such block structures over a parameter
-  space `X` are joined by a homotopy through such block structures which is stationary at every
-  parameter `p` with `f p = g p`, for instance on a closed face of `X` on which both families take
-  the prescribed values, and which keeps at every time the common value of `f p` and `g p` at each
-  point of `X_φ` where they agree
-  (`TauCeti.SmoothMappingTorus.exists_homotopyRel_compatibleBlockStructures`).
+* *Spatial regions.* For a block structure $`J_0` with $`\omega_v`-compatible vertical part and any
+  set $`C \subseteq X_{\varphi}`, the block structures with $`\omega_v`-compatible vertical part
+  that agree with $`J_0` on $`C` form a contractible space; this is
+  {name}`TauCeti.SmoothMappingTorus.contractibleSpace_compatibleBlockStructures_eqOn_frameTopology`,
+  in the file on contractibility.
+* *Parameter faces.* Two continuous families $`f`, $`g` of such block structures over a parameter
+  space $`X` are joined by a homotopy through such block structures which is stationary at every
+  parameter $`p` with $`f(p) = g(p)`, for instance on a closed face of $`X` on which both families
+  take the prescribed values, and which keeps at every time the common value of $`f(p)` and $`g(p)`
+  at each point of $`X_{\varphi}` where they agree
+  ({forward}`TauCeti.SmoothMappingTorus.exists_homotopyRel_compatibleBlockStructures`).
 
-The homotopy statement concerns families that are continuous into the `C^n` topology. Smooth
+The homotopy statement concerns families that are continuous into the $`C^n` topology. Smooth
 constructions with parameters, such as the cutoff construction
-(`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`), produce instead
-families `J p` of smooth almost complex structures that are jointly smooth in the parameter and
-the point of `X_φ`. Such a family, if each `J p` sends `∂_s` to `T` and is compatible with `Ω`,
-consists of block structures with `ω_v`-compatible vertical part
-(`TauCeti.SmoothMappingTorus.toContMDiff_mem_compatibleBlockStructures`), and joint `C^n`
-regularity makes it continuous into the `C^n` topology
-(`TauCeti.SmoothMappingTorus.continuous_toContMDiff_compatibleBlockStructures`), by the continuity
-of jointly `C^n` families of sections
-(`ContMDiffSection.continuous_frameTopology_of_contMDiff`). So two such families over a parameter
-manifold are joined by a homotopy of block structures which is stationary where they agree and
-keeps their common values on `X_φ`
-(`TauCeti.SmoothMappingTorus.exists_homotopy_compatibleBlockStructures_of_contMDiff`). No
-`φ`-invariant structure, no σ-compactness and no compactness of `M` is used.
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Prescribed")}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`),
+produce instead families $`J(p)` of smooth almost complex structures that are jointly smooth in the
+parameter and the point of $`X_{\varphi}`. Such a family, if each $`J(p)` sends $`\partial_s` to
+$`T` and is compatible with $`\Omega`, consists of block structures with $`\omega_v`-compatible
+vertical part ({name}`TauCeti.SmoothMappingTorus.toContMDiff_mem_compatibleBlockStructures`), and
+joint $`C^n` regularity makes it continuous into the $`C^n` topology
+({forward}`TauCeti.SmoothMappingTorus.continuous_toContMDiff_compatibleBlockStructures`), by the
+continuity of jointly $`C^n` families of sections
+({name}`ContMDiffSection.continuous_frameTopology_of_contMDiff`). So two such families over a
+parameter manifold are joined by a homotopy of block structures which is stationary where they agree
+and keeps their common values on $`X_{\varphi}`
+({forward}`TauCeti.SmoothMappingTorus.exists_homotopy_compatibleBlockStructures_of_contMDiff`). No
+$`\varphi`-invariant structure, no σ-compactness and no compactness of $`M` is used.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.exists_homotopyRel_compatibleBlockStructures`: two continuous
+* {forward}`TauCeti.SmoothMappingTorus.exists_homotopyRel_compatibleBlockStructures`: two continuous
   families of such block structures are homotopic through such block structures relative to the
-  parameters where they agree, keeping their common values on `X_φ`.
-* `TauCeti.SmoothMappingTorus.continuous_toContMDiff_compatibleBlockStructures`: a jointly `C^n`
-  family of smooth block structures compatible with `Ω` is a continuous family of block `C^n`
-  structures with `ω_v`-compatible vertical part.
-* `TauCeti.SmoothMappingTorus.exists_homotopy_compatibleBlockStructures_of_contMDiff`: two such
-  jointly `C^n` families are homotopic through such block structures relative to the parameters
-  where they agree, keeping their common values on `X_φ`.
+  parameters where they agree, keeping their common values on $`X_{\varphi}`.
+* {forward}`TauCeti.SmoothMappingTorus.continuous_toContMDiff_compatibleBlockStructures`: a jointly
+  $`C^n` family of smooth block structures compatible with $`\Omega` is a continuous family of block
+  $`C^n` structures with $`\omega_v`-compatible vertical part.
+* {forward}`TauCeti.SmoothMappingTorus.exists_homotopy_compatibleBlockStructures_of_contMDiff`: two
+  such jointly $`C^n` families are homotopic through such block structures relative to the
+  parameters where they agree, keeping their common values on $`X_{\varphi}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Sections 2.6 and 4.1 (contractibility of spaces of compatible complex
   structures, and compatible structures with prescribed values on a closed set).
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
   symplectic mapping tori).
 -/
@@ -107,13 +112,13 @@ variable {κ : Type*}
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Families of block structures are homotopic relative to faces and regions.** Let `σ` be a
-nondegenerate two-form preserved by `φ` and let `n ≤ ∞`. For the `C^n` topology of any covering
-frame system of the tangent endomorphism bundle of `X_φ`, any two continuous families `f`, `g`
-over `X` of block `C^n` almost complex structures with `ω_v`-compatible vertical part are joined by
-a homotopy through such block structures which is stationary at every parameter `p` with
-`f p = g p`, and which at every time and parameter `p` agrees with `f p` at each point of `X_φ`
-where `f p` and `g p` agree. -/
+/-- *Families of block structures are homotopic relative to faces and regions.* Let {lean}`σ` be a
+nondegenerate two-form preserved by {lean}`φ` and let $`n \le \infty`. For the $`C^n` topology of
+any covering frame system of the tangent endomorphism bundle of $`X_{\varphi}`, any two continuous
+families {lean}`f`, {lean}`g` over {lean}`X` of block $`C^n` almost complex structures with
+$`\omega_v`-compatible vertical part are joined by a homotopy through such block structures which is
+stationary at every parameter $`p` with $`f(p) = g(p)`, and which at every time and parameter $`p`
+agrees with $`f(p)` at each point of $`X_{\varphi}` where $`f(p)` and $`g(p)` agree. -/
 theorem exists_homotopyRel_compatibleBlockStructures (hσn : σ.IsNondegenerate)
     (hcover' : ∀ q, ∃ j, q ∈ U' j) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e' U' hU'
@@ -180,12 +185,14 @@ section Family
 variable {EP HP P : Type*} [NormedAddCommGroup EP] [NormedSpace ℝ EP] [TopologicalSpace HP]
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P] [IsManifold IP n P]
 
-/-- **Jointly `C^n` families of block structures are continuous.** Let `σ` be nondegenerate and
-`n ≤ ∞`. Let `J p` be smooth almost complex structures on `X_φ`, indexed by a `C^n` manifold `P`,
-such that `(p, y) ↦ J p y` is `C^n` from `P × X_φ` to the total space of the tangent endomorphism
-bundle, and such that each `J p` sends `∂_s` to the suspension vector field `T` and is compatible
-with `Ω = ds ∧ dt + σ_v`. Then, viewed as block `C^n` structures with `ω_v`-compatible vertical
-part, they depend continuously on `p` for the `C^n` topology of any frame system. -/
+/-- *Jointly $`C^n` families of block structures are continuous.* Let {lean}`σ` be nondegenerate and
+$`n \le \infty`. Let $`J(p)` be smooth almost complex structures on $`X_{\varphi}`, indexed by a
+$`C^n` manifold {lean}`P`, such that $`(p, y) \mapsto J p y` is $`C^n` from $`P \times X_{\varphi}`
+to the total space of the tangent endomorphism bundle, and such that each $`J(p)` sends
+$`\partial_s` to the suspension vector field $`T` and is compatible with
+$`\Omega = ds \land dt + \sigma_v`. Then, viewed as block $`C^n` structures with
+$`\omega_v`-compatible vertical part, they depend continuously on $`p` for the $`C^n` topology of
+any frame system. -/
 theorem continuous_toContMDiff_compatibleBlockStructures (hσn : σ.IsNondegenerate)
     {J : P → SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       (UnitAddCircle × SmoothMappingTorus φ)}
@@ -210,16 +217,17 @@ theorem continuous_toContMDiff_compatibleBlockStructures (hσn : σ.IsNondegener
     (J := fun p ↦ (J p).toContMDiff n)
     (by simpa only [SmoothAlmostComplexStructure.toContMDiff_toEndomorphism_apply] using hJ)
 
-/-- **Jointly `C^n` families of block structures are homotopic relative to faces and regions.**
-Let `σ` be nondegenerate and `n ≤ ∞`, and let `J₀ p` and `J₁ p` be two families of smooth almost
-complex structures on `X_φ` over a `C^n` manifold `P`, each jointly `C^n` on `P × X_φ`, sending
-`∂_s` to the suspension vector field `T` and compatible with `Ω = ds ∧ dt + σ_v`. For the `C^n`
-topology of any covering frame system, there is a homotopy `H (t, p)` from `J₀` to `J₁` through
-block `C^n` structures with `ω_v`-compatible vertical part which, at every time and parameter
-`p`, agrees with `J₀ p` at each point of `X_φ` where `J₀ p` and `J₁ p` agree. In particular it
-is stationary at every parameter where the two families agree, for instance on a closed face of
-`P` on which both take prescribed values, and it keeps the common value on any region of `X_φ`
-where they agree. -/
+/-- *Jointly $`C^n` families of block structures are homotopic relative to faces and regions.* Let
+{lean}`σ` be nondegenerate and $`n \le \infty`, and let $`J_0 p` and $`J_1 p` be two families of
+smooth almost complex structures on $`X_{\varphi}` over a $`C^n` manifold {lean}`P`, each jointly
+$`C^n` on $`P \times X_{\varphi}`, sending $`\partial_s` to the suspension vector field $`T` and
+compatible with $`\Omega = ds \land dt + \sigma_v`. For the $`C^n` topology of any covering frame
+system, there is a homotopy $`H(t, p)` from {lean}`J₀` to {lean}`J₁` through block $`C^n` structures
+with $`\omega_v`-compatible vertical part which, at every time and parameter $`p`, agrees with
+$`J_0 p` at each point of $`X_{\varphi}` where $`J_0 p` and $`J_1 p` agree. In particular it is
+stationary at every parameter where the two families agree, for instance on a closed face of
+{lean}`P` on which both take prescribed values, and it keeps the common value on any region of
+$`X_{\varphi}` where they agree. -/
 theorem exists_homotopy_compatibleBlockStructures_of_contMDiff (hσn : σ.IsNondegenerate)
     (hcover' : ∀ q, ∃ j, q ∈ U' j)
     {J₀ J₁ : P → SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))

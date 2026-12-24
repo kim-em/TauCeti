@@ -13,67 +13,77 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.ConfigurationCount
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Connected
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedded pseudoholomorphic curves, their classes and their configurations
 
-Taubes's count of pseudoholomorphic curves in a symplectic four-manifold `X` with a compatible
-almost complex structure `J` runs over *configurations*: finite unordered families `{(C_a, m_a)}`
-of distinct, mutually disjoint, connected, closed, embedded `J`-holomorphic images `C_a` with
-positive integer multiplicities `m_a`, whose total class `∑ m_a [C_a]` is a given integral class
-`A ∈ H₂(X; ℤ)`. A configuration records images, not parametrizations, so the class `[C_a]` of an
-image has to be read off any of its parametrizations. This file constructs these objects for an
-almost complex manifold `(X, J)` modelled on a real normed space.
+Taubes's count of pseudoholomorphic curves in a symplectic four-manifold $`X` with a compatible
+almost complex structure $`J` runs over _configurations_: finite unordered families
+$`\{(C_a, m_a)\}` of distinct, mutually disjoint, connected, closed, embedded $`J`-holomorphic
+images $`C_a` with positive integer multiplicities $`m_a`, whose total class $`\sum m_a [C_a]` is a
+given integral class $`A \in H_2(X; \mathbb{Z})`. A configuration records images, not
+parametrizations, so the class $`[C_a]` of an image has to be read off any of its parametrizations.
+This file constructs these objects for an almost complex manifold $`(X, J)` modelled on a real
+normed space.
 
-* An **embedded pseudoholomorphic curve** (`TauCeti.EmbeddedPseudoholomorphicCurve J`) is a
-  compact connected Riemann surface `Σ` with an injective `C¹` immersion `u : Σ → X` which is
-  `J`-holomorphic. Since `Σ` is compact, `u` is a `C¹` embedding as soon as `X` is Hausdorff
-  (`TauCeti.EmbeddedPseudoholomorphicCurve.isSmoothEmbedding`). Its class is
-  `u_*[Σ] ∈ H₂(X; ℤ)` (`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass`), the image of the
-  fundamental class of `Σ` for its complex orientation (`TauCeti.complexFundamentalClass`). Read
-  with integer coefficients it is the image `u_*[Σ]_ℤ` of the integral fundamental class
-  (`TauCeti.EmbeddedPseudoholomorphicCurve.uliftIntHomologyIso_homologyClass`).
-* **Two parametrizations of one image differ by a biholomorphism.** If `u : Σ → X` and
-  `u' : Σ' → X` are embedded pseudoholomorphic curves with the same image, then `e = u'⁻¹ ∘ u` is
-  a homeomorphism; it is `C¹` because `u'` is an immersion (`ContMDiff.iff_comp_isImmersion`),
-  and its derivative is complex linear because `du' ∘ de = du` intertwines the complex structures
-  of `Σ` and `Σ'` with `J` and `du'` is injective (`TauCeti.IsPseudoholomorphicAt.of_comp`). So
-  `e` is a biholomorphism `Σ ≃ Σ'` with `u' ∘ e = u`
-  (`TauCeti.EmbeddedPseudoholomorphicCurve.reparam`). Biholomorphisms preserve the complex
-  orientation, hence the fundamental class, so **the class depends only on the image**:
-  `u_*[Σ] = u'_*[Σ']` (`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_eq_of_range_eq`).
-  Here the `J`-holomorphicity of both maps matters: it makes the reparametrization holomorphic,
-  hence orientation preserving, and not merely a diffeomorphism.
-* An **embedded pseudoholomorphic image** (`TauCeti.IsEmbeddedPseudoholomorphicImage J S`) is a
-  subset `S ⊆ X` which is the image of an embedded pseudoholomorphic curve. It is nonempty,
-  infinite (`TauCeti.IsEmbeddedPseudoholomorphicImage.infinite`), compact and connected, and
-  closed when `X` is Hausdorff. Its class
-  `TauCeti.embeddedCurveClass J S` is the class of any of its parametrizations
-  (`TauCeti.embeddedCurveClass_range`).
-* **Classes are carried by images.** Since `u` factors through its image, `u_*[Σ]` is the image
-  of a class of `H₂(u(Σ); ℤ)` (`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_mem_range`),
-  so the class of every subset `S` is the image of a class of `H₂(S; ℤ)`
-  (`TauCeti.embeddedCurveClass_mem_range`).
-* The **configurations** in class `A` (`TauCeti.embeddedCurveConfigurations J A`) are the
-  multiplicity functions `l : Set X →₀ ℕ` whose support consists of pairwise disjoint embedded
-  pseudoholomorphic images with `∑ l S • [S] = A`
-  (`TauCeti.mem_embeddedCurveConfigurations`). This is the set
-  `TauCeti.compatibleConfigurations` of the abstract weighted count
-  (`TauCeti.configurationCount`), with the images as candidates, their classes and disjointness
-  as compatibility. An image `S` taken with multiplicity `m` is a configuration in class
-  `m • [S]` (`TauCeti.single_mem_embeddedCurveConfigurations_iff`); it is a different
-  configuration from a single embedded image whose class is the divisible class `m • [S]`.
+* An *embedded pseudoholomorphic curve* ({forward}`TauCeti.EmbeddedPseudoholomorphicCurve` of $`J`)
+  is a compact connected Riemann surface $`\Sigma` with an injective $`C^1` immersion
+  $`u : \Sigma \to X` which is $`J`-holomorphic. Since $`\Sigma` is compact, $`u` is a $`C^1`
+  embedding as soon as $`X` is Hausdorff
+  ({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.isSmoothEmbedding`). Its class is
+  $`u_*[\Sigma] \in H_2(X; \mathbb{Z})`
+  ({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass`), the image of the fundamental
+  class of $`\Sigma` for its complex orientation ({name}`TauCeti.complexFundamentalClass`). Read
+  with integer coefficients it is the image $`u_*[\Sigma]_{\mathbb{Z}}` of the integral fundamental
+  class ({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.uliftIntHomologyIso_homologyClass`).
+* *Two parametrizations of one image differ by a biholomorphism.* If $`u : \Sigma \to X` and
+  $`u' : \Sigma' \to X` are embedded pseudoholomorphic curves with the same image, then
+  $`e = u'^{-1} \circ u` is a homeomorphism; it is $`C^1` because $`u'` is an immersion
+  ({name}`ContMDiff.iff_comp_isImmersion`), and its derivative is complex linear because
+  $`du' \circ de = du` intertwines the complex structures of $`\Sigma` and $`\Sigma'` with $`J` and
+  $`du'` is injective ({name}`TauCeti.IsPseudoholomorphicAt.of_comp`). So $`e` is a biholomorphism
+  $`\Sigma \simeq \Sigma'` with $`u' \circ e = u`
+  ({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.reparam`). Biholomorphisms preserve the complex
+  orientation, hence the fundamental class, so *the class depends only on the image*:
+  $`u_*[\Sigma] = u'_*[\Sigma']`
+  ({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_eq_of_range_eq`). Here the
+  $`J`-holomorphicity of both maps matters: it makes the reparametrization holomorphic, hence
+  orientation preserving, and not merely a diffeomorphism.
+* An *embedded pseudoholomorphic image* ({forward}`TauCeti.IsEmbeddedPseudoholomorphicImage` for
+  $`J` and $`S`) is a subset $`S \subseteq X` which is the image of an embedded pseudoholomorphic
+  curve. It is nonempty, infinite ({forward}`TauCeti.IsEmbeddedPseudoholomorphicImage.infinite`),
+  compact and connected, and closed when $`X` is Hausdorff. Its class
+  {forward}`TauCeti.embeddedCurveClass` for $`J` and $`S` is the class of any of its
+  parametrizations ({forward}`TauCeti.embeddedCurveClass_range`).
+* *Classes are carried by images.* Since $`u` factors through its image, $`u_*[\Sigma]` is the image
+  of a class of $`H_2(u(\Sigma); \mathbb{Z})`
+  ({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_mem_range`), so the class of every
+  subset $`S` is the image of a class of $`H_2(S; \mathbb{Z})`
+  ({forward}`TauCeti.embeddedCurveClass_mem_range`).
+* The *configurations* in class $`A` ({forward}`TauCeti.embeddedCurveConfigurations` for $`J` and
+  $`A`) are the multiplicity functions $`l : \operatorname{Set}(X) \to_0 \mathbb{N}` whose support
+  consists of pairwise disjoint embedded pseudoholomorphic images with $`\sum_S l(S) \cdot [S] = A`
+  ({forward}`TauCeti.mem_embeddedCurveConfigurations`). This is the set
+  {name}`TauCeti.compatibleConfigurations` of the abstract weighted count
+  ({name}`TauCeti.configurationCount`), with the images as candidates, their classes and
+  disjointness as compatibility. An image $`S` taken with multiplicity $`m` is a configuration in
+  class $`m \cdot [S]` ({forward}`TauCeti.single_mem_embeddedCurveConfigurations_iff`); it is a
+  different configuration from a single embedded image whose class is the divisible class
+  $`m \cdot [S]`.
 
 Every compact connected Riemann surface is an embedded pseudoholomorphic curve in itself, through
 the identity, with class its fundamental class
-(`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_id`).
+({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_id`).
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893, §1.
-* D. McDuff, *Lectures on Gromov invariants for symplectic 4-manifolds*, arXiv:dg-ga/9606005.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff, _Lectures on Gromov invariants for symplectic 4-manifolds_, arXiv:dg-ga/9606005.
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), §2.1.
 -/
 
@@ -94,9 +104,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
 
 variable (J : SmoothAlmostComplexStructure I X)
 
-/-- An **embedded closed pseudoholomorphic curve** in an almost complex manifold `(X, J)`: a
-compact connected Riemann surface `Σ` with an injective immersion `u : Σ → X` which is
-`J`-holomorphic for the complex structure of `Σ`. -/
+/-- An *embedded closed pseudoholomorphic curve* in an almost complex manifold $`(X, J)`: a
+compact connected Riemann surface $`\Sigma` with an injective immersion $`u : \Sigma \to X` which is
+{lean}`J`-holomorphic for the complex structure of $`\Sigma`. -/
 structure EmbeddedPseudoholomorphicCurve where
   /-- The parametrizing Riemann surface. -/
   carrier : Type
@@ -114,11 +124,11 @@ structure EmbeddedPseudoholomorphicCurve where
   [connectedSpace : ConnectedSpace carrier]
   /-- The parametrization. -/
   toFun : carrier → X
-  /-- The parametrization is a `C¹` immersion of the underlying real surface. -/
+  /-- The parametrization is a $`C^1` immersion of the underlying real surface. -/
   isImmersion : Manifold.IsImmersion 𝓘(ℝ, ℂ) I 1 toFun
   /-- The parametrization is injective. -/
   injective : Function.Injective toFun
-  /-- The parametrization is `J`-holomorphic. -/
+  /-- The parametrization is {lean}`J`-holomorphic. -/
   isPseudoholomorphic : IsPseudoholomorphic (ofComplexManifold ℂ carrier) J toFun
 
 namespace EmbeddedPseudoholomorphicCurve
@@ -143,8 +153,9 @@ def toContinuousMap : C(C.carrier, X) :=
 theorem coe_toContinuousMap : ⇑C.toContinuousMap = C.toFun :=
   (rfl)
 
-/-- The **homology class** `u_*[Σ] ∈ H₂(X; ℤ)` of an embedded pseudoholomorphic curve: the image
-of the fundamental class of the parametrizing Riemann surface, for its complex orientation. -/
+/-- The *homology class* $`u_*[\Sigma] \in H_2(X; \mathbb{Z})` of an embedded pseudoholomorphic
+curve: the image of the fundamental class of the parametrizing Riemann surface, for its complex
+orientation. -/
 def homologyClass : secondHomology X :=
   (complexHomologicalOrientation C.carrier).mapFundamentalClass Complex.finrank_real_complex
     C.toContinuousMap
@@ -155,7 +166,7 @@ theorem homologyClass_def :
   (rfl)
 
 /-- The class of an embedded pseudoholomorphic curve, read with integer coefficients, is the image
-`u_*[Σ]_ℤ` of the integral fundamental class of its parametrizing surface. -/
+$`u_*[\Sigma]_{\mathbb{Z}}` of the integral fundamental class of its parametrizing surface. -/
 theorem uliftIntHomologyIso_homologyClass :
     (uliftIntHomologyIso (TopCat.of X) 2).hom.hom C.homologyClass =
       ContinuousMap.singularHomologyMap ℤ 2 C.toContinuousMap
@@ -167,8 +178,9 @@ theorem uliftIntHomologyIso_homologyClass :
   exact (complexHomologicalOrientation C.carrier).map_uliftIntIso_mapFundamentalClass _
     C.toContinuousMap
 
-/-- **The class of an embedded pseudoholomorphic curve is carried by its image**: `u_*[Σ]` is the
-image of a class of `H₂(u(Σ); ℤ)` under the inclusion, since `u` factors through its image. -/
+/-- *The class of an embedded pseudoholomorphic curve is carried by its image*: $`u_*[\Sigma]` is
+the image of a class of $`H_2(u(\Sigma); \mathbb{Z})` under the inclusion, since $`u` factors
+through its image. -/
 theorem homologyClass_mem_range :
     C.homologyClass ∈ range
       (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ (ULift.{0} ℤ))).map
@@ -183,10 +195,10 @@ theorem homologyClass_mem_range :
     Complex.finrank_real_complex g, ?_⟩
   rw [← HomologicalOrientation.mapFundamentalClass_comp, hg, homologyClass_def]
 
-/-- A map `e` between the parametrizing surfaces of two embedded pseudoholomorphic curves with
-`u' ∘ e = u` is holomorphic, as soon as it is continuous: the immersion `u'` makes `e` a `C¹` map,
-and the Cauchy–Riemann equations of `u` and `u'` together with the injectivity of `du'` make its
-derivative complex linear. -/
+/-- A map {lean}`e` between the parametrizing surfaces of two embedded pseudoholomorphic curves with
+$`u' \circ e = u` is holomorphic, as soon as it is continuous: the immersion $`u'` makes {lean}`e` a
+$`C^1` map, and the Cauchy–Riemann equations of $`u` and $`u'` together with the injectivity of
+$`du'` make its derivative complex linear. -/
 theorem mdifferentiable_of_toFun_comp_eq {e : C.carrier → C'.carrier} (he : Continuous e)
     (hcomp : C'.toFun ∘ e = C.toFun) : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) e := fun x ↦ by
   refine isPseudoholomorphicAt_ofComplexManifold_iff.1 ?_
@@ -200,7 +212,7 @@ theorem mdifferentiable_of_toFun_comp_eq {e : C.carrier → C'.carrier} (he : Co
 
 variable [T2Space X]
 
-/-- The parametrization of an embedded pseudoholomorphic curve is a `C¹` embedding: an injective
+/-- The parametrization of an embedded pseudoholomorphic curve is a $`C^1` embedding: an injective
 continuous map from a compact space to a Hausdorff one is a topological embedding. -/
 theorem isSmoothEmbedding : Manifold.IsSmoothEmbedding 𝓘(ℝ, ℂ) I 1 C.toFun :=
   ⟨C.isImmersion, (C.continuous.isClosedEmbedding C.injective).isEmbedding⟩
@@ -218,9 +230,10 @@ private theorem toFun_reparamHomeomorph (h : range C.toFun = range C'.toFun) (x 
     ((C'.continuous.isClosedEmbedding C'.injective).isEmbedding.toHomeomorph.apply_symm_apply
       ⟨C.toFun x, h ▸ mem_range_self x⟩)
 
-/-- **Parametrizations of an embedded image differ by a biholomorphism.** Two embedded
-pseudoholomorphic curves `u : Σ → X` and `u' : Σ' → X` with the same image are related by the
-biholomorphism `u'⁻¹ ∘ u : Σ ≃ Σ'` (`TauCeti.EmbeddedPseudoholomorphicCurve.toFun_reparam`). -/
+/-- *Parametrizations of an embedded image differ by a biholomorphism.* Two embedded
+pseudoholomorphic curves $`u : \Sigma \to X` and $`u' : \Sigma' \to X` with the same image are
+related by the biholomorphism $`u'^{-1} \circ u : \Sigma \simeq \Sigma'`
+({forward}`TauCeti.EmbeddedPseudoholomorphicCurve.toFun_reparam`). -/
 def reparam (h : range C.toFun = range C'.toFun) :
     C.carrier ≃ₘ^ω⟮𝓘(ℂ), 𝓘(ℂ)⟯ C'.carrier where
   toEquiv := (reparamHomeomorph C C' h).toEquiv
@@ -232,20 +245,21 @@ def reparam (h : range C.toFun = range C'.toFun) :
     funext y
     rw [Function.comp_apply, ← toFun_reparamHomeomorph C C' h, Homeomorph.apply_symm_apply]
 
-/-- The reparametrization `e : Σ ≃ Σ'` between two parametrizations of one image satisfies
-`u' ∘ e = u`. -/
+/-- The reparametrization $`e : \Sigma \simeq \Sigma'` between two parametrizations of one image
+satisfies $`u' \circ e = u`. -/
 @[simp]
 theorem toFun_reparam (h : range C.toFun = range C'.toFun) (x : C.carrier) :
     C'.toFun (reparam C C' h x) = C.toFun x :=
   toFun_reparamHomeomorph C C' h x
 
-/-- The inverse of the reparametrization `e : Σ ≃ Σ'` satisfies `u ∘ e⁻¹ = u'`. -/
+/-- The inverse of the reparametrization $`e : \Sigma \simeq \Sigma'` satisfies
+$`u \circ e^{-1} = u'`. -/
 @[simp]
 theorem toFun_reparam_symm (h : range C.toFun = range C'.toFun) (y : C'.carrier) :
     C.toFun ((reparam C C' h).symm y) = C'.toFun y := by
   rw [← toFun_reparam C C' h, Diffeomorph.apply_symm_apply]
 
-/-- **The class of an embedded curve depends only on its image.** Two embedded pseudoholomorphic
+/-- *The class of an embedded curve depends only on its image.* Two embedded pseudoholomorphic
 curves with the same image have the same homology class. -/
 theorem homologyClass_eq_of_range_eq (h : range C.toFun = range C'.toFun) :
     C.homologyClass = C'.homologyClass := by
@@ -258,8 +272,9 @@ theorem homologyClass_eq_of_range_eq (h : range C.toFun = range C'.toFun) :
   exact (reparam C C' h).mapFundamentalClass_complexHomologicalOrientation_comp
     C'.toContinuousMap
 
-/-- **A compact connected Riemann surface in itself.** The identity of a compact connected Riemann
-surface `Σ` is an embedded pseudoholomorphic curve for the almost complex structure of `Σ`. -/
+/-- *A compact connected Riemann surface in itself.* The identity of a compact connected Riemann
+surface $`\Sigma` is an embedded pseudoholomorphic curve for the almost complex structure of
+$`\Sigma`. -/
 protected def id (S : Type) [TopologicalSpace S] [T2Space S] [ChartedSpace ℂ S]
     [IsManifold 𝓘(ℂ) ∞ S] [CompactSpace S] [ConnectedSpace S] :
     EmbeddedPseudoholomorphicCurve (ofComplexManifold ℂ S) where
@@ -284,23 +299,25 @@ end EmbeddedPseudoholomorphicCurve
 
 /-! ### Embedded pseudoholomorphic images -/
 
-/-- A subset `S` of `X` is an **embedded pseudoholomorphic image** when it is the image of an
-embedded pseudoholomorphic curve: a connected closed embedded `J`-holomorphic curve, with its
-parametrization forgotten. -/
+/-- A subset {lean}`S` of {lean}`X` is an *embedded pseudoholomorphic image* when it is the image of
+an embedded pseudoholomorphic curve: a connected closed embedded {lean}`J`-holomorphic curve, with
+its parametrization forgotten. -/
 def IsEmbeddedPseudoholomorphicImage (S : Set X) : Prop :=
   ∃ C : EmbeddedPseudoholomorphicCurve J, range C.toFun = S
 
-/-- The **class** `[S] ∈ H₂(X; ℤ)` of an embedded pseudoholomorphic image `S`: the class `u_*[Σ]`
-of any embedded pseudoholomorphic curve `u : Σ → X` with image `S` when `X` is Hausdorff
-(`TauCeti.embeddedCurveClass_range`). It is `0` for a subset which is not such an image. -/
+/-- The *class* $`[S] \in H_2(X; \mathbb{Z})` of an embedded pseudoholomorphic image {lean}`S`: the
+class $`u_*[\Sigma]` of any embedded pseudoholomorphic curve $`u : \Sigma \to X` with image
+{lean}`S` when {lean}`X` is Hausdorff ({forward}`TauCeti.embeddedCurveClass_range`). It is $`0` for
+a subset which is not such an image. -/
 def embeddedCurveClass (S : Set X) : secondHomology X :=
   open Classical in
   if h : IsEmbeddedPseudoholomorphicImage J S then h.choose.homologyClass else 0
 
-/-- The **configurations of embedded pseudoholomorphic curves** in class `A ∈ H₂(X; ℤ)`: the finite
-unordered families `{(C_a, m_a)}` of distinct, mutually disjoint embedded pseudoholomorphic
-images `C_a` with positive multiplicities `m_a` and `∑ m_a [C_a] = A`. A configuration is recorded
-as its multiplicity function `Set X →₀ ℕ`, which forgets the parametrizations of the images. -/
+/-- The *configurations of embedded pseudoholomorphic curves* in class $`A \in H_2(X; \mathbb{Z})`:
+the finite unordered families $`\{(C_a, m_a)\}` of distinct, mutually disjoint embedded
+pseudoholomorphic images $`C_a` with positive multiplicities $`m_a` and $`\sum m_a [C_a] = A`. A
+configuration is recorded as its multiplicity function {lean}`Set X →₀ ℕ`, which forgets the
+parametrizations of the images. -/
 def embeddedCurveConfigurations (A : secondHomology X) : Set (Set X →₀ ℕ) :=
   compatibleConfigurations Disjoint (embeddedCurveClass J)
     {S | IsEmbeddedPseudoholomorphicImage J S} A
@@ -364,9 +381,9 @@ theorem embeddedCurveClass_of_not {S : Set X} (hS : ¬IsEmbeddedPseudoholomorphi
 
 variable {A : secondHomology X} {l : Set X →₀ ℕ}
 
-/-- A configuration in class `A` is a finitely supported multiplicity function on pairwise
+/-- A configuration in class {lean}`A` is a finitely supported multiplicity function on pairwise
 disjoint embedded pseudoholomorphic images, the sum of whose classes with these multiplicities
-is `A`. -/
+is {lean}`A`. -/
 @[simp]
 theorem mem_embeddedCurveConfigurations :
     l ∈ embeddedCurveConfigurations J A ↔
@@ -376,20 +393,22 @@ theorem mem_embeddedCurveConfigurations :
   simp only [embeddedCurveConfigurations, mem_compatibleConfigurations, Set.subset_def,
     Finset.mem_coe, Set.mem_ofPred_eq, Finsupp.linearCombination_apply, Finsupp.sum]
 
-/-- The empty configuration is a configuration exactly in class `0`. -/
+/-- The empty configuration is a configuration exactly in class $`0`. -/
 theorem zero_mem_embeddedCurveConfigurations_iff : 0 ∈ embeddedCurveConfigurations J A ↔ A = 0 :=
   zero_mem_compatibleConfigurations_iff
 
-/-- A single image `S` taken with multiplicity `m ≠ 0` is a configuration exactly in the class
-`m • [S]`. -/
+/-- A single image {lean}`S` taken with multiplicity $`m \ne 0` is a configuration exactly in the
+class $`m \cdot [S]`. -/
 theorem single_mem_embeddedCurveConfigurations_iff {S : Set X} {m : ℕ} (hm : m ≠ 0) :
     Finsupp.single S m ∈ embeddedCurveConfigurations J A ↔
       IsEmbeddedPseudoholomorphicImage J S ∧ m • embeddedCurveClass J S = A := by
   simp [mem_embeddedCurveConfigurations, Finsupp.support_single _ hm]
 
-/-- **The class of a subset is carried by it**: `TauCeti.embeddedCurveClass J S` is the image of a
-class of `H₂(S; ℤ)` under the inclusion. For an embedded pseudoholomorphic image this is
-`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_mem_range`; otherwise the class is `0`. -/
+/-- *The class of a subset is carried by it*: {lean}`TauCeti.embeddedCurveClass J S` is the image of
+a class of $`H_2(S; \mathbb{Z})` under the inclusion. For an embedded pseudoholomorphic image this
+is {name}`TauCeti.EmbeddedPseudoholomorphicCurve.homologyClass_mem_range`; otherwise the class is
+$`0`.
+-/
 theorem embeddedCurveClass_mem_range (S : Set X) :
     embeddedCurveClass J S ∈ range
       (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ (ULift.{0} ℤ))).map

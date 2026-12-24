@@ -19,76 +19,83 @@ import TauCeti.Geometry.Symplectic.Manifold.NeighborhoodGerm
 import TauCeti.Geometry.Symplectic.Manifold.PrescribedDerivative.Equivariant
 import TauCeti.Topology.Algebra.ConstMulAction
 import TauCeti.Topology.Algebra.ProperAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant symplectic neighbourhoods of orbits of compact group actions
 
-Let a compact Lie group `G` act smoothly on symplectic manifolds `(M₁, σ₁)` and `(M₂, σ₂)`,
-preserving the forms, and let `x₁ ∈ M₁` and `x₂ ∈ M₂` be points with the same stabilizer `K`. This
-file proves that a neighbourhood of the orbit `G • x₁` is determined, up to equivariant
-symplectomorphism, by linear data at the single point `x₁`
-(`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq`): every linear
-symplectic isomorphism `A : T_{x₁} M₁ ≃ T_{x₂} M₂` which sends each orbit direction `ξ_{M₁}(x₁)` to
-`ξ_{M₂}(x₂)` and intertwines the tangent representations of `K` is the differential at `x₁` of a
-`G`-equivariant partial diffeomorphism `Φ` from a `G`-invariant neighbourhood of `x₁` into `M₂`,
-with `Φ x₁ = x₂` and `Φ^* σ₂ = σ₁`. This is the comparison step of the local normal form of
-Marle and of Guillemin and Sternberg: once a model of the orbit has the same symplectic linear
-data at one point, it is equivariantly symplectomorphic to the actual neighbourhood.
+Let a compact Lie group $`G` act smoothly on symplectic manifolds $`(M_1, \sigma_1)` and
+$`(M_2, \sigma_2)`, preserving the forms, and let $`x_1 \in M_1` and $`x_2 \in M_2` be points with
+the same stabilizer $`K`. This file proves that a neighbourhood of the orbit $`G \cdot x_1` is
+determined, up to equivariant symplectomorphism, by linear data at the single point $`x_1`
+({forward}`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq`): every linear
+symplectic isomorphism $`A : T_{x_1} M_1 \simeq T_{x_2} M_2` which sends each orbit direction
+$`\xi_{M_1}(x_1)` to $`\xi_{M_2}(x_2)` and intertwines the tangent representations of $`K` is the
+differential at $`x_1` of a $`G`-equivariant partial diffeomorphism $`\Phi` from a $`G`-invariant
+neighbourhood of $`x_1` into $`M_2`, with $`\Phi x_1 = x_2` and $`\Phi^* \sigma_2 = \sigma_1`. This
+is the comparison step of the local normal form of Marle and of Guillemin and Sternberg: once a
+model of the orbit has the same symplectic linear data at one point, it is equivariantly
+symplectomorphic to the actual neighbourhood.
 
 The proof has two steps.
 
-* **The tubular comparison.** A linear slice `L : Z → T_{x₁} M₁`, an injective `K`-equivariant
-  map from a smooth representation `Z` of `K` onto a complement of the orbit tangent space, is the
-  differential of a `G`-equivariant tube `Φ₁ : G ×_K V ≅ G • ι₁(V)` around the orbit of `x₁`
-  (`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`). Since `A`
-  matches the orbit directions and the actions of `K`, the composite `A ∘ L` is a linear slice at
-  `x₂` (`TauCeti.isCompl_orbitTangent_range_comp`, `TauCeti.comp_smul_eq_mfderiv_smul_comp`),
-  which gives a tube `Φ₂` around the orbit of `x₂`. At `y₀ = [1, 0]` the differential of
-  `Φ₂` is `A` composed with that of `Φ₁`, so the two pulled back forms `Φ₁^* σ₁` and `Φ₂^* σ₂` on
-  the balanced product agree at `y₀`.
-* **Moser's argument along the orbit.** By invariance and equivariance, `Φ₂` matches `σ₂` with
-  `Φ₁^* σ₁`, and `Φ₁^* σ₁` is nondegenerate, along the whole orbit of `y₀`, the image of the
-  smooth embedding of the compact manifold `G ⧸ G_{y₀}`. The equivariant Moser correction of a
-  partial diffeomorphism along a compact embedded submanifold
-  (`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`) turns `Φ₂`
-  into an equivariant diffeomorphism `φ` between invariant open neighbourhoods of the orbit in the
-  balanced product and of the orbit of `x₂`, with `φ^* σ₂ = Φ₁^* σ₁` and the same value and
-  differential as `Φ₂` along the orbit. The required map is `Φ = φ ∘ Φ₁⁻¹`, restricted to the
-  image of an invariant open neighbourhood of the orbit in the balanced product.
+* *The tubular comparison.* A linear slice $`L : Z \to T_{x_1} M_1`, an injective $`K`-equivariant
+  map from a smooth representation $`Z` of $`K` onto a complement of the orbit tangent space, is the
+  differential of a $`G`-equivariant tube $`\Phi_1 : G \times_K V \cong G \cdot \iota_1(V)` around
+  the orbit of $`x_1`
+  ({name}`TauCeti.BalancedProduct.exists_partialDiffeomorph_liftRightTranslation_mfderiv_eq`). Since
+  $`A` matches the orbit directions and the actions of $`K`, the composite $`A \circ L` is a linear
+  slice at $`x_2` ({name}`TauCeti.isCompl_orbitTangent_range_comp`,
+  {name}`TauCeti.comp_smul_eq_mfderiv_smul_comp`), which gives a tube $`\Phi_2` around the orbit of
+  $`x_2`. At $`y_0 = [1, 0]` the differential of $`\Phi_2` is $`A` composed with that of $`\Phi_1`,
+  so the two pulled back forms $`\Phi_1^* \sigma_1` and $`\Phi_2^* \sigma_2` on the balanced product
+  agree at $`y_0`.
+* *Moser's argument along the orbit.* By invariance and equivariance, $`\Phi_2` matches $`\sigma_2`
+  with $`\Phi_1^* \sigma_1`, and $`\Phi_1^* \sigma_1` is nondegenerate, along the whole orbit of
+  $`y_0`, the image of the smooth embedding of the compact manifold $`G / G_{y_0}`. The equivariant
+  Moser correction of a partial diffeomorphism along a compact embedded submanifold
+  ({name}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_opens_mfderiv_eq_of_eval₂_eq`) turns
+  $`\Phi_2` into an equivariant diffeomorphism $`\varphi` between invariant open neighbourhoods of
+  the orbit in the balanced product and of the orbit of $`x_2`, with
+  $`\varphi^* \sigma_2 = \Phi_1^* \sigma_1` and the same value and differential as $`\Phi_2` along
+  the orbit. The required map is $`\Phi = \varphi \circ \Phi_1^{-1}`, restricted to the image of an
+  invariant open neighbourhood of the orbit in the balanced product.
 
-The linear slice `L` is taken as data, as in the tube theorem: the smooth representation `Z` of
-`K` and the map `L` are those of a chosen model, such as the slice `𝔪* × V` of the local normal
-form. Compactness of `G` is used for the invariant neighbourhoods and the averaging in Moser's
-argument.
+The linear slice $`L` is taken as data, as in the tube theorem: the smooth representation $`Z` of
+$`K` and the map $`L` are those of a chosen model, such as the slice $`\mathfrak{m}^* \times V` of
+the local normal form. Compactness of $`G` is used for the invariant neighbourhoods and the
+averaging in Moser's argument.
 
-The Moser step is also available on its own, for a partial diffeomorphism `Ψ` from a manifold
-with a closed invariant form `θ` which carries the forms into each other along a compact orbit
-(`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_eval₂_eq`): it is
-corrected, without changing it to first order along the orbit, to an equivariant partial
+The Moser step is also available on its own, for a partial diffeomorphism $`\Psi` from a manifold
+with a closed invariant form $`\theta` which carries the forms into each other along a compact orbit
+({forward}`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_eval₂_eq`): it
+is corrected, without changing it to first order along the orbit, to an equivariant partial
 diffeomorphism pulling the forms back into each other on its whole invariant source.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_partialDiffeomorph_of_eval₂_eq`: two equivariant maps from a
-  common model, the first smooth, partial diffeomorphisms near an orbit, whose pulled back forms
+* {forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_of_eval₂_eq`: two equivariant maps from
+  a common model, the first smooth, partial diffeomorphisms near an orbit, whose pulled back forms
   agree at one point of it, give equivariantly symplectomorphic neighbourhoods of the two image
   orbits.
-* `TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_eval₂_eq`: Moser's
-  argument along a compact orbit, for an equivariant partial diffeomorphism matching the forms
-  along that orbit.
-* `TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq`: orbits with the same
-  stabilizer and linear symplectic data have equivariantly symplectomorphic neighbourhoods, by a
-  map with the prescribed differential.
+* {forward}`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq_of_eval₂_eq`:
+  Moser's argument along a compact orbit, for an equivariant partial diffeomorphism matching the
+  forms along that orbit.
+* {forward}`TauCeti.SmoothTwoForm.exists_equivariant_partialDiffeomorph_mfderiv_eq`: orbits with the
+  same stabilizer and linear symplectic data have equivariantly symplectomorphic neighbourhoods, by
+  a map with the prescribed differential.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin and S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin and S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics* (S. Sternberg, ed.), Reidel, 1984, 161–175.
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J.
   Math. 181 (1997), 201–229, §2.
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Progress in
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Progress in
   Mathematics 222, Birkhäuser, 2004, Section 7.2.
 -/
 
@@ -126,10 +133,12 @@ omit [FiniteDimensional ℝ E] [TopologicalSpace G] [I.Boundaryless] [LieGroup I
   [ContMDiffSMul I J ∞ G Y]
   [FiniteDimensional ℝ E₁] [I₁.Boundaryless] [T2Space M₁] [ContMDiffSMul I I₁ ∞ G M₁]
   [FiniteDimensional ℝ E₂] [I₂.Boundaryless] [T2Space M₂] [ContMDiffSMul I I₂ ∞ G M₂] in
-/-- **Gluing along a common model.** Let `Φ₁` and `Ψ` be partial diffeomorphisms from `Y` into
-`M₁` and `M₂`, equivariant on an invariant open set `W` of both sources, along which `Ψ^* σ₂` and
-`Φ₁^* σ₁` agree. Then `Ψ ∘ Φ₁⁻¹`, restricted to `Φ₁(W)`, is an equivariant partial diffeomorphism
-pulling `σ₂` back to `σ₁`, whose differential at `Φ₁ y` is `dΨ_y ∘ (dΦ₁_y)⁻¹`. -/
+/-- *Gluing along a common model.* Let {lean}`Φ₁` and {lean}`Ψ` be partial diffeomorphisms from
+{lean}`Y` into {lean}`M₁` and {lean}`M₂`, equivariant on an invariant open set {lean}`W` of both
+sources, along which $`\Psi^* \sigma_2` and $`\Phi_1^* \sigma_1` agree. Then
+$`\Psi \circ \Phi_1^{-1}`, restricted to $`\Phi_1(W)`, is an equivariant partial diffeomorphism
+pulling {lean}`σ₂` back to {lean}`σ₁`, whose differential at $`\Phi_1 y` is
+$`d\Psi_y \circ (d\Phi_{1,y})^{-1}`. -/
 theorem exists_equivariant_partialDiffeomorph_eval₂_eq_of_eval₂_eq_on
     {σ₁ : SmoothTwoForm I₁ M₁} {σ₂ : SmoothTwoForm I₂ M₂} (Φ₁ : PartialDiffeomorph J I₁ Y M₁ ∞)
     (Ψ : PartialDiffeomorph J I₂ Y M₂ ∞) {W : Set Y} (hW : IsOpen W)
@@ -183,12 +192,13 @@ theorem exists_equivariant_partialDiffeomorph_eval₂_eq_of_eval₂_eq_on
 
 omit [FiniteDimensional ℝ E₂] [I₂.Boundaryless] [T2Space M₂] in
 include I in
-/-- **Moser's argument along an orbit.** Let `θ` be a closed invariant two-form on `Y`,
-nondegenerate at `y₀`, and let `Ψ` be a partial diffeomorphism from `Y` into a manifold with a
-closed invariant two-form `σ₂`, equivariant on its source, whose source contains the orbit of `y₀`
-and whose differential carries `σ₂` to `θ` along that orbit. Then an equivariant diffeomorphism
-`φ` between invariant open neighbourhoods of the orbits of `y₀` and `Ψ y₀` pulls `σ₂` back to `θ`
-and agrees with `Ψ` to first order along the orbit. -/
+/-- *Moser's argument along an orbit.* Let {lean}`θ` be a closed invariant two-form on {lean}`Y`,
+nondegenerate at {lean}`y₀`, and let {lean}`Ψ` be a partial diffeomorphism from {lean}`Y` into a
+manifold with a closed invariant two-form {lean}`σ₂`, equivariant on its source, whose source
+contains the orbit of {lean}`y₀` and whose differential carries {lean}`σ₂` to {lean}`θ` along that
+orbit. Then an equivariant diffeomorphism $`\varphi` between invariant open neighbourhoods of the
+orbits of {lean}`y₀` and {lean}`Ψ y₀` pulls {lean}`σ₂` back to {lean}`θ` and agrees with {lean}`Ψ`
+to first order along the orbit. -/
 private theorem exists_equivariant_diffeomorph_opens_of_eval₂_eq [SecondCountableTopology Y]
     {θ : SmoothTwoForm J Y} (hθ : θ.IsClosed)
     (hθG : ∀ g : G, mpullback J J (g • ·) θ.val = θ.val) {σ₂ : SmoothTwoForm I₂ M₂}
@@ -241,13 +251,13 @@ private theorem exists_equivariant_diffeomorph_opens_of_eval₂_eq [SecondCounta
 
 omit [FiniteDimensional ℝ E₂] [I₂.Boundaryless] [T2Space M₂] in
 include I in
-/-- **Moser's argument along an orbit, for a partial diffeomorphism.** Let `θ` be a closed
-invariant two-form on `Y`, nondegenerate at `y₀`, and let `Ψ` be a partial diffeomorphism from `Y`
-into a manifold with a closed invariant two-form `σ₂`, equivariant on its source, whose source
-contains the orbit of `y₀` and whose differential carries `σ₂` to `θ` at every point of that orbit.
-Then there is a `G`-equivariant partial diffeomorphism `Φ` with invariant source containing the
-orbit, which pulls `σ₂` back to `θ` on its whole source and agrees with `Ψ` to first order along
-the orbit. -/
+/-- *Moser's argument along an orbit, for a partial diffeomorphism.* Let {lean}`θ` be a closed
+invariant two-form on {lean}`Y`, nondegenerate at {lean}`y₀`, and let {lean}`Ψ` be a partial
+diffeomorphism from {lean}`Y` into a manifold with a closed invariant two-form {lean}`σ₂`,
+equivariant on its source, whose source contains the orbit of {lean}`y₀` and whose differential
+carries {lean}`σ₂` to {lean}`θ` at every point of that orbit. Then there is a {lean}`G`-equivariant
+partial diffeomorphism $`\Phi` with invariant source containing the orbit, which pulls {lean}`σ₂`
+back to {lean}`θ` on its whole source and agrees with {lean}`Ψ` to first order along the orbit. -/
 theorem exists_equivariant_partialDiffeomorph_mfderiv_eq_of_eval₂_eq [SecondCountableTopology Y]
     {θ : SmoothTwoForm J Y} (hθ : θ.IsClosed)
     (hθG : ∀ g : G, SmoothForm.mpullback (fun y : Y ↦ g • y)
@@ -295,11 +305,12 @@ theorem exists_equivariant_partialDiffeomorph_mfderiv_eq_of_eval₂_eq [SecondCo
 omit [FiniteDimensional ℝ E₁] [I₁.Boundaryless] [T2Space M₁] [FiniteDimensional ℝ E₂]
   [I₂.Boundaryless] [T2Space M₂] in
 include I in
-/-- **Two equivariant charts with the same symplectic first-order data along an orbit.** Let
-`Φ₁ : Y → M₁` and `Φ₂ : Y → M₂` be equivariant maps which are partial diffeomorphisms near
-the orbit of `y₀`, with `Φ₁` smooth, and whose pullbacks of the invariant forms agree at `y₀`. Then
-the two images of the orbit have equivariantly symplectomorphic neighbourhoods, by a map sending
-`Φ₁ y₀` to `Φ₂ y₀` with differential `dΦ₂ ∘ dΦ₁⁻¹` there. -/
+/-- *Two equivariant charts with the same symplectic first-order data along an orbit.* Let
+$`\Phi_1 : Y \to M_1` and $`\Phi_2 : Y \to M_2` be equivariant maps which are partial
+diffeomorphisms near the orbit of {lean}`y₀`, with {lean}`Φ₁` smooth, and whose pullbacks of the
+invariant forms agree at {lean}`y₀`. Then the two images of the orbit have equivariantly
+symplectomorphic neighbourhoods, by a map sending {lean}`Φ₁ y₀` to {lean}`Φ₂ y₀` with differential
+$`d\Phi_2 \circ d\Phi_1^{-1}` there. -/
 theorem exists_partialDiffeomorph_of_eval₂_eq [SecondCountableTopology Y]
     {σ₁ : SmoothTwoForm I₁ M₁} {σ₂ : SmoothTwoForm I₂ M₂} (hσ₁ : σ₁.IsClosed)
     (hσ₂ : σ₂.IsClosed)
@@ -364,19 +375,19 @@ variable {K : Subgroup G} [IsClosed (K : Set G)]
 
 omit [IsClosed (K : Set G)] in
 include F in
-/-- **Orbits with the same linear symplectic data have equivariantly symplectomorphic
-neighbourhoods.** Let a compact Lie group `G` act smoothly on boundaryless Hausdorff manifolds
-`M₁` and `M₂`, preserving closed two-forms `σ₁` and `σ₂`. Let `x₁ ∈ M₁` and `x₂ ∈ M₂` have the same
-stabilizer `K`, with a Lie group structure, let `σ₁` be nondegenerate
-at `x₁`, and let
-`L : Z → T_{x₁} M₁` be a linear slice at `x₁`: an injective linear map from a smooth
-representation `Z` of `K`, intertwining the action of `K` on `Z` with its tangent representation,
-whose range is a complement of the orbit tangent space `𝔤 · x₁`. Let
-`A : T_{x₁} M₁ ≃ T_{x₂} M₂` be a linear isomorphism which sends `ξ_{M₁}(x₁)` to `ξ_{M₂}(x₂)`
-for every `ξ ∈ 𝔤`, intertwines the tangent representations of `K`, and pulls `σ₂` back to `σ₁`.
-Then there is a `G`-equivariant partial diffeomorphism `Φ` from a `G`-invariant neighbourhood of
-`x₁` into `M₂`, with `Φ x₁ = x₂`, which pulls `σ₂` back to `σ₁` and whose differential at `x₁`
-is `A`. -/
+/-- *Orbits with the same linear symplectic data have equivariantly symplectomorphic
+neighbourhoods.* Let a compact Lie group {lean}`G` act smoothly on boundaryless Hausdorff manifolds
+{lean}`M₁` and {lean}`M₂`, preserving closed two-forms {lean}`σ₁` and {lean}`σ₂`. Let $`x_1 \in M_1`
+and $`x_2 \in M_2` have the same stabilizer {lean}`K`, with a Lie group structure, let {lean}`σ₁` be
+nondegenerate at {lean}`x₁`, and let $`L : Z \to T_{x_1} M_1` be a linear slice at {lean}`x₁`: an
+injective linear map from a smooth representation $`Z` of {lean}`K`, intertwining the action of
+{lean}`K` on $`Z` with its tangent representation, whose range is a complement of the orbit tangent
+space $`\mathfrak{g} \cdot x_1`. Let $`A : T_{x_1} M_1 \simeq T_{x_2} M_2` be a linear isomorphism
+which sends $`\xi_{M_1}(x_1)` to $`\xi_{M_2}(x_2)` for every $`\xi \in \mathfrak{g}`, intertwines
+the tangent representations of {lean}`K`, and pulls {lean}`σ₂` back to {lean}`σ₁`. Then there is a
+{lean}`G`-equivariant partial diffeomorphism $`\Phi` from a {lean}`G`-invariant neighbourhood of
+{lean}`x₁` into {lean}`M₂`, with $`\Phi x_1 = x_2`, which pulls {lean}`σ₂` back to {lean}`σ₁` and
+whose differential at {lean}`x₁` is {lean}`A`. -/
 theorem exists_equivariant_partialDiffeomorph_mfderiv_eq {σ₁ : SmoothTwoForm I₁ M₁}
     {σ₂ : SmoothTwoForm I₂ M₂} (hσ₁ : σ₁.IsClosed) (hσ₂ : σ₂.IsClosed)
     (hG₁ : ∀ g : G, SmoothForm.mpullback (fun x : M₁ ↦ g • x)

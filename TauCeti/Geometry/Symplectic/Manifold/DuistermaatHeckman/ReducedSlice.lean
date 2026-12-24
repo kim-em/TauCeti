@@ -9,82 +9,86 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Density
 
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slices of a moment level read in the reduced space
 
-Let a Lie group `G` act smoothly and properly on a manifold `M`, preserving a two-form `σ`, with
-coadjoint-equivariant moment map `μ : M → 𝔤*`, and let `c` be a regular value of `μ` such that the
-coadjoint stabilizer `G_c` acts freely on the level `Z = μ⁻¹(c)`. The reduced space `Z / G_c` is
-then a smooth manifold
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`), and a two-form `τ`
-on it with `π^* τ = i^* σ`, for the orbit projection `π` and the inclusion `i` of the level, is
-its reduced form
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`).
+Let a Lie group $`G` act smoothly and properly on a manifold $`M`, preserving a two-form $`\sigma`,
+with coadjoint-equivariant moment map $`\mu : M \to \mathfrak{g}^*`, and let $`c` be a regular value
+of $`\mu` such that the coadjoint stabilizer $`G_c` acts freely on the level $`Z = \mu^{-1}(c)`. The
+reduced space $`Z / G_c` is then a smooth manifold
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.orbitRelQuotientChartedSpace`), and a two-form
+$`\tau` on it with $`\pi^* \tau = i^* \sigma`, for the orbit projection $`\pi` and the inclusion
+$`i` of the level, is its reduced form
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.existsUnique_isSymplectic_mpullback_quotientMk_eq_mpullback`).
 
-The Duistermaat–Heckman measure of the saturation of a section `s` of the moment map is computed
-in `TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Density` through maps `q_c` that read
-the slices `b ↦ s (a, b)` of the section in manifolds `X_c` of dimension `2 r`, pulling a form
-`τ_c` on `X_c` back to the form that the slice pulls `σ` back to. This file shows that the reduced
-space itself, with its reduced form and `q = π ∘ s (a, ·)`, is such a reading, and identifies the
-fibre volume of the section over a level with a reduced volume.
+The Duistermaat–Heckman measure of the saturation of a section $`s` of the moment map is computed in
+{module}`TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Density` through maps $`q_c` that
+read the slices $`b \mapsto s (a, b)` of the section in manifolds $`X_c` of dimension $`2r`, pulling
+a form $`\tau_c` on $`X_c` back to the form that the slice pulls $`\sigma` back to. This file shows
+that the reduced space itself, with its reduced form and $`q = \pi \circ s (a, \cdot)`, is such a
+reading, and identifies the fibre volume of the section over a level with a reduced volume.
 
-* **Slices in the reduced space.** For a map `t` into the level, smooth at `x` as a map into `M`,
-  the composite `π ∘ t` pulls `τ` back to the pullback of `σ` along `i ∘ t` at `x`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_comp_eq`, in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`). Hence, for
-  `s : F' × ℝ^{2r} → M` smooth at the points `(a, b)`, `b ∈ V`, of an open set `V`, with
-  `μ (s (a, b)) = c`, the classes of the points `s (a, b)` form a map `q : ℝ^{2r} → Z / G_c`,
-  differentiable on `V`, which pulls `τ` back to the form that the slice pulls `σ` back to
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mdifferentiableOn_mpullback_eq_quotientMk`).
-* **The fibre volume is the reduced volume of the slice.** Suppose moreover that no element of
-  `G` carries one point `s (a, b)` to another. Then for every measurable `S ⊆ V` the integral over
-  `S` of the absolute fibre volume density `|J(a, b)|` of `s`
-  (`TauCeti.SmoothTwoForm.fiberVolumeDensity`) is the Liouville volume `|τ^r / r!|` of the image
-  of `s (a, S)` in `Z / G_c`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk`).
-* **The whole reduced space.** For countably many such maps `s_i` and measurable sets
-  `S_i ⊆ V_i` such that every point of the level lies on the orbit of a point `s_i (a, b)`,
-  `b ∈ S_i`, for exactly one `i`, the integrals of `|J_i(a, ·)|` over the `S_i` add up to the
-  total reduced volume `|τ^r / r!|(Z / G_c)`
-  (`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.tsum_lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`).
+* *Slices in the reduced space.* For a map $`t` into the level, smooth at $`x` as a map into $`M`,
+  the composite $`\pi \circ t` pulls $`\tau` back to the pullback of $`\sigma` along $`i \circ t` at
+  $`x` ({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.mpullback_quotientMk_comp_eq`, in
+  {module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.ReducedSpace`). Hence, for
+  $`s : F' \times \mathbb{R}^{2r} \to M` smooth at the points $`(a, b)`, $`b \in V`, of an open set
+  $`V`, with $`\mu (s (a, b)) = c`, the classes of the points $`s(a, b)` form a map
+  $`q : \mathbb{R}^{2r} \to Z / G_c`, differentiable on $`V`, which pulls $`\tau` back to the form
+  that the slice pulls $`\sigma` back to
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mdifferentiableOn_mpullback_eq_quotientMk`).
+* *The fibre volume is the reduced volume of the slice.* Suppose moreover that no element of $`G`
+  carries one point $`s(a, b)` to another. Then for every measurable $`S \subseteq V` the integral
+  over $`S` of the absolute fibre volume density $`|J(a, b)|` of $`s`
+  ({name}`TauCeti.SmoothTwoForm.fiberVolumeDensity`) is the Liouville volume $`|\tau^r / r!|` of the
+  image of $`s(a, S)` in $`Z / G_c`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk`).
+* *The whole reduced space.* For countably many such maps $`s_i` and measurable sets
+  $`S_i \subseteq V_i` such that every point of the level lies on the orbit of a point
+  $`s_i (a, b)`, $`b \in S_i`, for exactly one $`i`, the integrals of $`|J_i(a, \cdot)|` over the
+  $`S_i` add up to the total reduced volume $`|\tau^r / r!|(Z / G_c)`
+  ({forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.tsum_lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`).
   For one slice meeting every orbit of the level this is
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`.
+  {forward}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`.
 
-Two points of the level have the same image in `Z / G_c` exactly when they lie in one `G`-orbit
-(`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_levelSubMulAction`),
-so the readings `π ∘ s_i (a, ·)` of several sections are compatible with their orbits. For a
-Hamiltonian torus action,
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq` writes the
-Duistermaat–Heckman measure of the saturation of a section as `(2π)ⁿ` times the image of
-`|J(a, b)| da db`; the results here identify the integral of `|J(a, ·)|` over each level with a
-volume of the actual reduced space. The countable sum is the form needed over a set of free
-values, which a single section does not cover: there the moment map has countably many families
-of sections through free orbits
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`),
+Two points of the level have the same image in $`Z / G_c` exactly when they lie in one $`G`-orbit
+({name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.quotientMk_eq_quotientMk_iff_levelSubMulAction`),
+so the readings $`\pi \circ s_i (a, \cdot)` of several sections are compatible with their orbits.
+For a Hamiltonian torus action,
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq` writes the
+Duistermaat–Heckman measure of the saturation of a section as $`(2\pi)^n` times the image of
+$`|J(a, b)| \, da \, db`; the results here identify the integral of $`|J(a, \cdot)|` over each level
+with a volume of the actual reduced space. The countable sum is the form needed over a set of free
+values, which a single section does not cover: there the moment map has countably many families of
+sections through free orbits
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Section.Family")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`),
 and removing from each saturation those of its predecessors leaves Borel sets of parameters of the
 kind above.
 
 ## Main results
 
-All in the namespace `TauCeti.SmoothTwoForm.IsEquivariantMomentMap`:
+All in the namespace {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap`:
 
-* `exists_mdifferentiableOn_mpullback_eq_quotientMk`: a slice of the level, read in the reduced
-  space.
-* `lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk`: the fibre volume of a
-  section over a measurable set of parameters of the level is the reduced Liouville volume of its
-  slice.
-* `tsum_lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`: for countably many slices meeting
-  every orbit of the level exactly once, the fibre volumes add up to the total reduced Liouville
-  volume.
-* `lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`: the case of one slice meeting every
-  orbit of the level.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_mdifferentiableOn_mpullback_eq_quotientMk)}`exists_mdifferentiableOn_mpullback_eq_quotientMk`:
+  a slice of the level, read in the reduced space.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk)}`lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk`:
+  the fibre volume of a section over a measurable set of parameters of the level is the reduced
+  Liouville volume of its slice.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.tsum_lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ)}`tsum_lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`:
+  for countably many slices meeting every orbit of the level exactly once, the fibre volumes add up
+  to the total reduced Liouville volume.
+* {forward (full := TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ)}`lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ`:
+  the case of one slice meeting every orbit of the level.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268, Section 2.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30 (Theorem 30.3 and its proof).
 -/
 
@@ -121,13 +125,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 variable {r : ℕ} {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
   {s : F' × (Fin (2 * r) → ℝ) → M} {a : F'} {V : Set (Fin (2 * r) → ℝ)}
 
-/-- **A slice of the level read in the reduced space.** Let `τ` be a two-form on the reduced space
-`μ⁻¹(c) / G_c` with `π^* τ = i^* σ`, such as the reduced symplectic form, and let
-`s : F' × ℝ^{2r} → M` be smooth at the points `(a, b)` with `b` in an open set `V`, with values
-`s (a, b)` in the level `μ⁻¹(c)`. Then there is a map `q : ℝ^{2r} → μ⁻¹(c) / G_c`, differentiable
-on `V`, sending each `b ∈ V` to the class of `s (a, b)` and pulling `τ` back to the form that the
-slice `b ↦ s (a, b)` pulls `σ` back to. The map `q` is injective on `V` as soon as no two of the
-points `s (a, b)`, `b ∈ V`, lie in one `G`-orbit. -/
+/-- *A slice of the level read in the reduced space.* Let {lean}`τ` be a two-form on the reduced
+space $`\mu^{-1}(c) / G_c` with $`\pi^* \tau = i^* \sigma`, such as the reduced symplectic form, and
+let $`s : F' \times \mathbb{R}^{2r} \to M` be smooth at the points $`(a, b)` with $`b` in an open
+set {lean}`V`, with values $`s(a, b)` in the level $`\mu^{-1}(c)`. Then there is a map
+$`q : \mathbb{R}^{2r} \to \mu^{-1}(c) / G_c`, differentiable on {lean}`V`, sending each $`b \in V`
+to the class of $`s(a, b)` and pulling {lean}`τ` back to the form that the slice
+$`b \mapsto s (a, b)` pulls {lean}`σ` back to. The map $`q` is injective on {lean}`V` as soon as no
+two of the points $`s(a, b)`, $`b \in V`, lie in one {lean}`G`-orbit. -/
 theorem exists_mdifferentiableOn_mpullback_eq_quotientMk
     (τ : letI := h.orbitRelQuotientChartedSpace c hreg hn d
       haveI := h.isManifold_orbitRelQuotient hreg hn d
@@ -199,13 +204,13 @@ variable [SecondCountableTopology M]
   [BorelSpace (MulAction.orbitRel.Quotient ((Lie.coadjointRepresentation ℝ I G).stabilizer c)
     (h.levelSubMulAction c))]
 
-/-- **The fibre volume of a section over a level is the reduced volume of its slice.** Let `τ`
-be a two-form on the reduced space `μ⁻¹(c) / G_c` with `π^* τ = i^* σ`, such as the reduced
-symplectic form, and let `s : F' × ℝ^{2r} → M` be smooth at the points `(a, b)` with `b` in an
-open set `V`, with values `s (a, b)` in the level `μ⁻¹(c)`, no two of which lie in one `G`-orbit.
-Then for every measurable `S ⊆ V` the integral over `S` of the absolute value of the fibre volume
-density of `s` is the Liouville volume `|τ^r / r!|` of the image in the reduced space of the slice
-`s (a, S)`. -/
+/-- *The fibre volume of a section over a level is the reduced volume of its slice.* Let {lean}`τ`
+be a two-form on the reduced space $`\mu^{-1}(c) / G_c` with $`\pi^* \tau = i^* \sigma`, such as the
+reduced symplectic form, and let $`s : F' \times \mathbb{R}^{2r} \to M` be smooth at the points
+$`(a, b)` with $`b` in an open set {lean}`V`, with values $`s(a, b)` in the level $`\mu^{-1}(c)`, no
+two of which lie in one {lean}`G`-orbit. Then for every measurable $`S \subseteq V` the integral
+over {lean}`S` of the absolute value of the fibre volume density of {lean}`s` is the Liouville
+volume $`|\tau^r / r!|` of the image in the reduced space of the slice $`s(a, S)`. -/
 theorem lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk
     (τ : letI := h.orbitRelQuotientChartedSpace c hreg hn d
       haveI := h.isManifold_orbitRelQuotient hreg hn d
@@ -248,14 +253,14 @@ theorem lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk
   exact SmoothTwoForm.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image hV hq (hqinj hinj)
     hS hSV (fun b hb ↦ (hs b (hSV hb)).mdifferentiableAt (by simp)) fun b hb ↦ hqτ b (hSV hb)
 
-/-- **The reduced volume as a countable sum of slice volumes.** Let `τ` be a two-form on the
-reduced space `μ⁻¹(c) / G_c` with `π^* τ = i^* σ`, such as the reduced symplectic form, and let
-`s_i : F' × ℝ^{2r} → M`, for `i` in a countable type, be smooth at the points `(a, b)` with `b` in
-open sets `V_i`, with values in the level `μ⁻¹(c)`, no two of which lie in one `G`-orbit. Let
-measurable sets `S_i ⊆ V_i` be such that every point of the level lies on the orbit of a point
-`s_i (a, b)`, `b ∈ S_i`, for exactly one `i`. Then the integrals over the `S_i` of the absolute
-fibre volume densities of the `s_i` add up to the total Liouville volume `|τ^r / r!|` of the
-reduced space. -/
+/-- *The reduced volume as a countable sum of slice volumes.* Let {lean}`τ` be a two-form on the
+reduced space $`\mu^{-1}(c) / G_c` with $`\pi^* \tau = i^* \sigma`, such as the reduced symplectic
+form, and let $`s_i : F' \times \mathbb{R}^{2r} \to M`, for $`i` in a countable type, be smooth at
+the points $`(a, b)` with $`b` in open sets $`V_i`, with values in the level $`\mu^{-1}(c)`, no two
+of which lie in one {lean}`G`-orbit. Let measurable sets $`S_i \subseteq V_i` be such that every
+point of the level lies on the orbit of a point $`s_i (a, b)`, $`b \in S_i`, for exactly one $`i`.
+Then the integrals over the $`S_i` of the absolute fibre volume densities of the $`s_i` add up to
+the total Liouville volume $`|\tau^r / r!|` of the reduced space. -/
 theorem tsum_lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ {ι : Type*} [Countable ι]
     (τ : letI := h.orbitRelQuotientChartedSpace c hreg hn d
       haveI := h.isManifold_orbitRelQuotient hreg hn d
@@ -315,11 +320,11 @@ theorem tsum_lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ {ι : Type*} 
     obtain ⟨g, hg⟩ := (h.quotientMk_eq_quotientMk_iff_levelSubMulAction _ _).1 hbb'
     exact hij (hdisj i j b hb b' hb' g hg)
 
-/-- **The fibre volume of a section over a level is the reduced volume.** If, in
-`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk`,
-every point of the level `μ⁻¹(c)` is a `G`-translate of a point `s (a, b)` with `b ∈ V`, then the
-integral over `V` of the absolute fibre volume density of `s` is the total Liouville volume
-`|τ^r / r!|` of the reduced space `μ⁻¹(c) / G_c`. -/
+/-- *The fibre volume of a section over a level is the reduced volume.* If, in
+{name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image_quotientMk`,
+every point of the level $`\mu^{-1}(c)` is a {lean}`G`-translate of a point $`s(a, b)` with
+$`b \in V`, then the integral over {lean}`V` of the absolute fibre volume density of {lean}`s` is
+the total Liouville volume $`|\tau^r / r!|` of the reduced space $`\mu^{-1}(c) / G_c`. -/
 theorem lintegral_fiberVolumeDensity_eq_liouvilleMeasure_univ
     (τ : letI := h.orbitRelQuotientChartedSpace c hreg hn d
       haveI := h.isManifold_orbitRelQuotient hreg hn d

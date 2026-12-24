@@ -12,49 +12,54 @@ import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Pullback
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Prod
 import TauCeti.Geometry.Symplectic.JHolomorphic.Prod.Linearization
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearized operator of a curve in a product
 
-Let `f₁ : S → P` and `f₂ : S → M` be smooth curves from a Riemann surface `S`, and let `J` and `L`
-be smooth almost complex structures on the boundaryless manifolds `P` and `M`. The curve
-`f = (f₁, f₂) : S → P × M` has the product structure `J × L`
-(`TauCeti.SmoothAlmostComplexStructure.prod`) on its target. This file proves that the linearized
-operator of `f` is the direct sum of the linearized operators of its components: for sections
-`ξ₁` along `f₁` and `ξ₂` along `f₂`, differentiable at `x`,
+Let $`f_1 : S \to P` and $`f_2 : S \to M` be smooth curves from a Riemann surface $`S`, and let $`J`
+and $`L` be smooth almost complex structures on the boundaryless manifolds $`P` and $`M`. The curve
+$`f = (f_1, f_2) : S \to P \times M` has the product structure $`J \times L`
+({name}`TauCeti.SmoothAlmostComplexStructure.prod`) on its target. This file proves that the
+linearized operator of $`f` is the direct sum of the linearized operators of its components: for
+sections $`\xi_1` along $`f_1` and $`\xi_2` along $`f_2`, differentiable at $`x`,
 
-`D_f (ξ₁, ξ₂) = (D_{f₁} ξ₁, D_{f₂} ξ₂)` at `x`.
+$`D_f (\xi_1, \xi_2) = (D_{f_1} \xi_1, D_{f_2} \xi_2)` at $`x`.
 
 It is stated for the normalized linearization, read in the real pullback bundles
-(`TauCeti.normalizedManifoldCauchyRiemannLinearization_prodMk`), and for the linearized
-Cauchy–Riemann operator on the complex bundles `f^*(T(P × M), J × L)`, whose fibres are the
-products of the fibres of `f₁^*(TP, J)` and `f₂^*(TM, L)` under
-`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`
-(`TauCeti.linearizedCauchyRiemannOperator_prodMk`). No Cauchy–Riemann equation is assumed: both
-operators are given by the chart formula at every point.
+({forward}`TauCeti.normalizedManifoldCauchyRiemannLinearization_prodMk`), and for the linearized
+Cauchy–Riemann operator on the complex bundles $`f^*(T(P \times M), J \times L)`, whose fibres are
+the products of the fibres of $`f_1^*(TP, J)` and $`f_2^*(TM, L)` under
+{name}`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`
+({forward}`TauCeti.linearizedCauchyRiemannOperator_prodMk`). No Cauchy–Riemann equation is assumed:
+both operators are given by the chart formula at every point.
 
-The proof reads everything in the product chart at `f x`. There the coordinate expression of `f`
-is the pair of the coordinate expressions of `f₁` and `f₂`, the coordinates of `(ξ₁, ξ₂)` are the
-pair of the coordinates of `ξ₁` and `ξ₂`
-(`TauCeti.Manifold.sectionCoord_prod_eventuallyEq`), and `J × L` is the block field
-of `J` and `L` read in the charts of the factors
-(`TauCeti.SmoothAlmostComplexStructure.eqOn_inChart_prod`), so the coordinate linearization splits
-(`TauCeti.normalizedCauchyRiemannLinearization_prodMk`).
+The proof reads everything in the product chart at $`f(x)`. There the coordinate expression of $`f`
+is the pair of the coordinate expressions of $`f_1` and $`f_2`, the coordinates of $`(\xi_1, \xi_2)`
+are the pair of the coordinates of $`\xi_1` and $`\xi_2`
+({name}`TauCeti.Manifold.sectionCoord_prod_eventuallyEq`), and $`J \times L` is the block field of
+$`J` and $`L` read in the charts of the factors
+({name}`TauCeti.SmoothAlmostComplexStructure.eqOn_inChart_prod`), so the coordinate linearization
+splits ({name}`TauCeti.normalizedCauchyRiemannLinearization_prodMk`).
 
 This splitting reduces the linearized operator of a curve in a product, such as a sphere
-`z ↦ (g • z, t)` in `S² × T` for a product structure, to those of its two components.
+$`z \mapsto (g \cdot z, t)` in $`S^2 \times T` for a product structure, to those of its two
+components.
 
 ## Main results
 
-* `TauCeti.normalizedManifoldCauchyRiemannLinearization_prodMk`: the normalized linearization of
-  a curve in a product is the pair of the normalized linearizations of its components.
-* `TauCeti.linearizedCauchyRiemannOperator_prodMk`: the linearized operator of a curve in a
+* {forward}`TauCeti.normalizedManifoldCauchyRiemannLinearization_prodMk`: the normalized
+  linearization of a curve in a product is the pair of the normalized linearizations of its
+  components.
+* {forward}`TauCeti.linearizedCauchyRiemannOperator_prodMk`: the linearized operator of a curve in a
   product is the direct sum of the linearized operators of its components.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Section 3.1 (the linearized operator `D_u`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  Section 3.1 (the linearized operator $`D_u`).
 -/
 
 public noncomputable section
@@ -81,10 +86,10 @@ local notation "Vf" => (((f₁.prodMk f₂ : C^∞⟮𝓘(ℝ, ℂ), S; I.prod I
   (TangentSpace (I.prod I')))
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] [I'.Boundaryless] [IsManifold I' ∞ M] in
-/-- The coordinate data of the linearization of a single curve at `x`: the chart expression of `f₁`
-sends the chart image of `x` to that of `f₁ x`, and `J` read in the chart at `f₁ x`, the chart
-expression of `f₁` and the coordinates of a section differentiable at `x` are differentiable
-there. -/
+/-- The coordinate data of the linearization of a single curve at {lean}`x`: the chart expression of
+{lean}`f₁` sends the chart image of {lean}`x` to that of {lean}`f₁ x`, and {lean}`J` read in the
+chart at {lean}`f₁ x`, the chart expression of {lean}`f₁` and the coordinates of a section
+differentiable at {lean}`x` are differentiable there. -/
 private theorem differentiableAt_coordinates {ξ₁ : ∀ y : S, V₁ y} {x : S}
     (hξ₁ : MDifferentiableAt 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, E))
       (fun y ↦ TotalSpace.mk' E (E := V₁) y (ξ₁ y)) x) :
@@ -101,11 +106,12 @@ private theorem differentiableAt_coordinates {ξ₁ : ∀ y : S, V₁ y} {x : S}
     (Manifold.mdifferentiableAt_sectionCoord_of_mdifferentiableAt_pullback f₁.toContinuousMap hξ₁
       ).differentiableAt_comp_extChartAt_symm⟩
 
-/-- **The normalized linearization of a curve in a product.** For smooth curves `f₁` in `P` and
-`f₂` in `M` and sections `ξ₁` along `f₁` and `ξ₂` along `f₂` differentiable at `x`, the normalized
-linearization of `(f₁, f₂)` for `J × L` in the direction `(ξ₁, ξ₂)` is, at `x`, the pair of the
-normalized linearizations of `f₁` for `J` in the direction `ξ₁` and of `f₂` for `L` in the
-direction `ξ₂`. -/
+/-- *The normalized linearization of a curve in a product.* For smooth curves {lean}`f₁` in
+{lean}`P` and {lean}`f₂` in {lean}`M` and sections {lean}`ξ₁` along {lean}`f₁` and {lean}`ξ₂` along
+{lean}`f₂` differentiable at {lean}`x`, the normalized linearization of $`(f_1, f_2)` for
+$`J \times L` in the direction $`(\xi_1, \xi_2)` is, at {lean}`x`, the pair of the normalized
+linearizations of {lean}`f₁` for {lean}`J` in the direction {lean}`ξ₁` and of {lean}`f₂` for
+{lean}`L` in the direction {lean}`ξ₂`. -/
 theorem normalizedManifoldCauchyRiemannLinearization_prodMk {ξ₁ : ∀ y : S, V₁ y}
     {ξ₂ : ∀ y : S, V₂ y} {x : S}
     (hξ₁ : MDifferentiableAt 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, E))
@@ -171,8 +177,8 @@ theorem normalizedManifoldCauchyRiemannLinearization_prodMk {ξ₁ : ∀ y : S, 
 
 omit [I.Boundaryless] [I'.Boundaryless] in
 open Bundle.ContinuousComplexStructure in
-/-- The section `(v₁, v₂)` of `f^*(T(P × M), J × L)` at `y`, read in the real bundle
-`f *ᵖ T(P × M)`, is the pair of the real readings of `v₁` and `v₂`. -/
+/-- The section $`(v_1, v_2)` of $`f^*(T(P \times M), J \times L)` at {lean}`y`, read in the real
+bundle $`f^{*} T(P \times M)`, is the pair of the real readings of {lean}`v₁` and {lean}`v₂`. -/
 private theorem fiberEquiv_prodFiberEquiv (y : S) (v₁ : (J.pullbackComplexStructure f₁).Fiber y)
     (v₂ : (L.pullbackComplexStructure f₂).Fiber y) :
     ((J.prod L).pullbackComplexStructure (f₁.prodMk f₂)).fiberEquiv y
@@ -191,12 +197,14 @@ private theorem fiberEquiv_prodFiberEquiv (y : S) (v₁ : (J.pullbackComplexStru
         (Manifold.tangentSpaceProdEquiv_symm_apply _ _).symm
 
 open Bundle.ContinuousComplexStructure in
-/-- **The linearized operator of a curve in a product is the direct sum of the linearized operators
-of its components.** For smooth curves `f₁` in `P` and `f₂` in `M` and sections `ξ₁` of
-`f₁^*(TP, J)` and `ξ₂` of `f₂^*(TM, L)` differentiable at `x`, the operator `D_f` of `f = (f₁, f₂)`
-for `J × L`, applied at `x` to the section `(ξ₁, ξ₂)` of `f^*(T(P × M), J × L)`, is the pair
-`(D_{f₁} ξ₁, D_{f₂} ξ₂)`, the fibres of `f^*(T(P × M), J × L)` being the products of those of
-`f₁^*(TP, J)` and `f₂^*(TM, L)` (`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`). -/
+/-- *The linearized operator of a curve in a product is the direct sum of the linearized operators
+of its components.* For smooth curves {lean}`f₁` in {lean}`P` and {lean}`f₂` in {lean}`M` and
+sections {lean}`ξ₁` of $`f_1^*(TP, J)` and {lean}`ξ₂` of $`f_2^*(TM, L)` differentiable at
+{lean}`x`, the operator $`D_f` of $`f = (f_1, f_2)` for $`J \times L`, applied at {lean}`x` to the
+section $`(\xi_1, \xi_2)` of $`f^*(T(P \times M), J \times L)`, is the pair
+$`(D_{f_1} \xi_1, D_{f_2} \xi_2)`, the fibres of $`f^*(T(P \times M), J \times L)` being the
+products of those of $`f_1^*(TP, J)` and $`f_2^*(TM, L)`
+({name}`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`). -/
 theorem linearizedCauchyRiemannOperator_prodMk
     {ξ₁ : ∀ y : S, (J.pullbackComplexStructure f₁).Fiber y}
     {ξ₂ : ∀ y : S, (L.pullbackComplexStructure f₂).Fiber y} {x : S}

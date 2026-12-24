@@ -8,54 +8,60 @@ module
 public import TauCeti.Geometry.Manifold.DeRham.Integration.WedgePow
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedSpace
 public import TauCeti.Geometry.Symplectic.Manifold.Volume.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced volumes are polynomial over a star-shaped set of regular values
 
-Let a compact Lie group `G` act smoothly on a manifold `M`, preserving a closed two-form `σ`, with a
-`G`-invariant moment map `μ : M → 𝔤*` for the fundamental vector fields, `ι_{ξ_M} σ = d μ_ξ`, as
-for a Hamiltonian torus action. Suppose that `μ` is proper, read in a basis `b` of `𝔤`, and let `U`
-be a set of values, star-shaped about a value `c₀`, over which every point is a regular point of
-`μ`, such as a chamber of regular values of a torus moment map containing `c₀`. Assume that
-`c - c₀` is fixed by the coadjoint action of `G` for every `c ∈ U` (automatic for a torus). Fix a
-presentation `i₀ : P₀ → M` of the level `μ⁻¹(c₀)` on which `G` acts freely and properly, so that
-the reduced space `B₀ = P₀ ⧸ G` is a compact manifold, oriented by `o` in dimension `2 n`, with
-reduced form `ω₀`. Let `A` be a connection form of the principal bundle `P₀ → B₀`, and let
-`F₁, …, F_r` be closed two-forms on `B₀` whose pullbacks to `P₀` are the components `⟨b_i^*, F_A⟩`
-of its curvature in the basis `b`.
+Let a compact Lie group $`G` act smoothly on a manifold $`M`, preserving a closed two-form
+$`\sigma`, with a $`G`-invariant moment map $`\mu : M \to \mathfrak{g}^*` for the fundamental vector
+fields, $`\iota_{\xi_M} \sigma = d \mu_{\xi}`, as for a Hamiltonian torus action. Suppose that
+$`\mu` is proper, read in a basis $`b` of $`\mathfrak{g}`, and let $`U` be a set of values,
+star-shaped about a value $`c_0`, over which every point is a regular point of $`\mu`, such as a
+chamber of regular values of a torus moment map containing $`c_0`. Assume that $`c - c_0` is fixed
+by the coadjoint action of $`G` for every $`c \in U` (automatic for a torus). Fix a presentation
+$`i_0 : P_0 \to M` of the level $`\mu^{-1}(c_0)` on which $`G` acts freely and properly, so that the
+reduced space $`B_0 = P_0 / G` is a compact manifold, oriented by $`o` in dimension $`2n`, with
+reduced form $`\omega_0`. Let $`A` be a connection form of the principal bundle $`P_0 \to B_0`, and
+let $`F_1, \ldots, F_r` be closed two-forms on $`B_0` whose pullbacks to $`P_0` are the components
+$`\langle b_i^*, F_A \rangle` of its curvature in the basis $`b`.
 
 The Duistermaat–Heckman variation
-(`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`) identifies,
-through a diffeomorphism `Θ_c : B₀ ≃ B_c` of reduced spaces induced by an equivariant
-diffeomorphism of levels, the reduced class at `c ∈ U` with the affine class
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`)
+identifies, through a diffeomorphism $`\Theta_c : B_0 \simeq B_c` of reduced spaces induced by an
+equivariant diffeomorphism of levels, the reduced class at $`c \in U` with the affine class
 
-`Θ_c^* [ω_c] = [ω₀] + Σ (c - c₀)(b i) [F_i]`.
+$`\Theta_c^* [\omega_c] = [\omega_0] + \sum_i (c - c_0)(b(i)) [F_i]`.
 
-The symplectic volume `∫ ω^n / n!` of a closed two-form on a compact oriented manifold only depends
-on its de Rham class, so the volume of `B_c`, computed on `B₀` through `Θ_c`, is the volume of this
-affine class (`TauCeti.SmoothTwoForm.IsMomentMap.integralTopForm_mpullback_volumeForm_eq_add`), and
-expanding the `n`-th power of the class shows that it is a polynomial of total degree at most `n` in
-the coordinates `c (b i)` of `c`
-(`exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval`, in the namespace
-`TauCeti.SmoothTwoForm.IsMomentMap`).
-The polynomial is the same for every `c ∈ U`, every presentation of the level `μ⁻¹(c)` and every
-reduced form on it. For a free Hamiltonian action of an `r`-dimensional torus on a `2 N`-dimensional
-symplectic manifold, `n = N - r`.
+The symplectic volume $`\int \omega^n / n!` of a closed two-form on a compact oriented manifold only
+depends on its de Rham class, so the volume of $`B_c`, computed on $`B_0` through $`\Theta_c`, is
+the volume of this affine class
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.integralTopForm_mpullback_volumeForm_eq_add`), and
+expanding the $`n`-th power of the class shows that it is a polynomial of total degree at most $`n`
+in the coordinates $`c(b(i))` of $`c`
+({forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval)}`exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). The polynomial is the same for every
+$`c \in U`, every presentation of the level $`\mu^{-1}(c)` and every reduced form on it. For a free
+Hamiltonian action of an $`r`-dimensional torus on a $`2N`-dimensional symplectic manifold,
+$`n = N - r`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.integralTopForm_mpullback_volumeForm_eq_add`: along an
-  identification of reduced spaces through a level homotopy, the reduced volume at `c₁` is the
-  volume of the class `[ω₀] + [F]` of the Duistermaat–Heckman variation.
-* `exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval`, in the namespace
-  `TauCeti.SmoothTwoForm.IsMomentMap`: over a star-shaped set of regular values, the reduced volumes
-  are given by one polynomial of total degree at most half the dimension of the reduced spaces.
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.integralTopForm_mpullback_volumeForm_eq_add`: along an
+  identification of reduced spaces through a level homotopy, the reduced volume at $`c_1` is the
+  volume of the class $`[\omega_0] + [F]` of the Duistermaat–Heckman variation.
+* {forward (full := TauCeti.SmoothTwoForm.IsMomentMap.exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval)}`exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`: over a star-shaped set of regular
+  values, the reduced volumes are given by one polynomial of total degree at most half the dimension
+  of the reduced spaces.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Inventiones Mathematicae 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3.
 -/
 
@@ -95,12 +101,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 namespace IsMomentMap
 
-/-- **Reduced volumes through a level homotopy.** In the setting of the Duistermaat–Heckman
-variation `TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`, let
-the reduced space `P₀ ⧸ G` be compact, oriented by `o` in dimension `2 n`. Then the symplectic
-volume of the reduced form `ω₁` at `c₁`, computed on `P₀ ⧸ G` through the induced diffeomorphism
-`Θ : P₀ ⧸ G ≃ P₁ ⧸ G`, is the volume of the class `[ω₀] + [F]`:
-`∫ Θ^* (ω₁ ^ n / n!) = ∫ (ω₀ + F) ^ n / n!`. -/
+/-- *Reduced volumes through a level homotopy.* In the setting of the Duistermaat–Heckman variation
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.equivOfDiffeomorph_mk_eq_add_of_isConnectionForm`, let the
+reduced space $`P_0 / G` be compact, oriented by {lean}`o` in dimension $`2n`. Then the symplectic
+volume of the reduced form {lean}`ω₁` at {lean}`c₁`, computed on $`P_0 / G` through the induced
+diffeomorphism $`\Theta : P_0 / G \simeq P_1 / G`, is the volume of the class $`[\omega_0] + [F]`:
+$`\int \Theta^* (\omega_1^n / n!) = \int (\omega_0 + F)^n / n!`. -/
 theorem integralTopForm_mpullback_volumeForm_eq_add
     [CompactSpace (MulAction.orbitRel.Quotient G P₀)]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ) (hσ : σ.IsClosed)
@@ -163,21 +169,23 @@ theorem integralTopForm_mpullback_volumeForm_eq_add
     integralTopForm_smul] at key
   exact mul_left_cancel₀ (by positivity) key
 
-/-- **Reduced volumes are polynomial over a star-shaped set of regular values.** Let a compact Lie
-group `G` act on `M`, preserving a closed two-form `σ`, with a `G`-invariant moment map `μ`, proper
-when read in a basis `b` of `𝔤`. Let `U` be a set of values, star-shaped about `c₀` (for instance a
-convex set containing `c₀`), over which every point is a regular point of `μ`, with `c - c₀` fixed
-by the coadjoint action for `c ∈ U`, as for every value of a torus. Let the level `μ⁻¹(c₀)` be
-presented by a `G`-equivariant smooth embedding `i₀ : P₀ → M` on which `G` acts freely and
-properly, let `o` orient the reduced space `P₀ ⧸ G` in dimension `2 n`, let `ω₀` be its reduced
-form, and let `F_i` be closed two-forms on it whose pullbacks are the components `⟨b_i^*, F_A⟩` of
-the curvature of a connection form `A` of `P₀ → P₀ ⧸ G`.
+/-- *Reduced volumes are polynomial over a star-shaped set of regular values.* Let a compact Lie
+group {lean}`G` act on {lean}`M`, preserving a closed two-form {lean}`σ`, with a {lean}`G`-invariant
+moment map {lean}`μ`, proper when read in a basis {lean}`b` of $`\mathfrak{g}`. Let {lean}`U` be a
+set of values, star-shaped about {lean}`c₀` (for instance a convex set containing {lean}`c₀`), over
+which every point is a regular point of {lean}`μ`, with $`c - c_0` fixed by the coadjoint action for
+$`c \in U`, as for every value of a torus. Let the level $`\mu^{-1}(c_0)` be presented by a
+{lean}`G`-equivariant smooth embedding $`i_0 : P_0 \to M` on which {lean}`G` acts freely and
+properly, let {lean}`o` orient the reduced space $`P_0 / G` in dimension $`2n`, let {lean}`ω₀` be
+its reduced form, and let $`F_i` be closed two-forms on it whose pullbacks are the components
+$`\langle b_i^*, F_A \rangle` of the curvature of a connection form {lean}`A` of $`P_0 \to P_0 / G`.
 
-Then there is a polynomial `P` of total degree at most `n` in the coordinates `c (b i)` such that
-for every `c ∈ U` and every presentation `i₁ : P₁ → M` of the level `μ⁻¹(c)` of the same kind, some
-`G`-equivariant diffeomorphism `e : P₀ ≃ P₁` induces a diffeomorphism `Θ : P₀ ⧸ G ≃ P₁ ⧸ G` of
-reduced spaces through which the symplectic volume of every reduced form `ω₁` on `P₁ ⧸ G` is `P(c)`:
-`∫ Θ^* (ω₁ ^ n / n!) = P (c (b ·))`. -/
+Then there is a polynomial $`P` of total degree at most {lean}`n` in the coordinates $`c(b(i))` such
+that for every $`c \in U` and every presentation $`i_1 : P_1 \to M` of the level $`\mu^{-1}(c)` of
+the same kind, some {lean}`G`-equivariant diffeomorphism $`e : P_0 \simeq P_1` induces a
+diffeomorphism $`\Theta : P_0 / G \simeq P_1 / G` of reduced spaces through which the symplectic
+volume of every reduced form $`\omega_1` on $`P_1 / G` is $`P(c)`:
+$`\int \Theta^* (\omega_1^n / n!) = P(c(b(\cdot)))`. -/
 theorem exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval [T2Space M]
     [BoundarylessManifold J M] [SigmaCompactSpace M] [CompactSpace G] [T2Space G]
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ) (hσ : σ.IsClosed)

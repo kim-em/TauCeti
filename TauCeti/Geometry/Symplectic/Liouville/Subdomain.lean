@@ -12,51 +12,58 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Topology
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville subdomains
 
-Let `φ` be an exact codimension-zero embedding of a Liouville domain `(W, α)` into a Liouville
-domain `(W', α')` (`TauCeti.IsExactLiouvilleEmbedding`), with primitive `h`: near `W`,
-`φ^* α' = α + dh`. Viterbo's transfer map `SH(W') → SH(W)` is built from Hamiltonians on `W'`
-that are functions of a radial coordinate of the Liouville field of `α'` near the boundary of
-`φ(W)`. For these to exist, `φ(W)` has to be a *Liouville subdomain* of `W'`: a Liouville domain
-for the same one-form `α'`, so that the Liouville field of `α'` points out of `φ(W)`. This file
-shows that this can always be arranged without changing `ω'` or `W'`.
+Let $`\varphi` be an exact codimension-zero embedding of a Liouville domain $`(W, \alpha)` into a
+Liouville domain $`(W', \alpha')` ({name}`TauCeti.IsExactLiouvilleEmbedding`), with primitive $`h`:
+near $`W`, $`\varphi^* \alpha' = \alpha + dh`. Viterbo's transfer map $`SH(W') \to SH(W)` is built
+from Hamiltonians on $`W'` that are functions of a radial coordinate of the Liouville field of
+$`\alpha'` near the boundary of $`\varphi(W)`. For these to exist, $`\varphi(W)` has to be a
+_Liouville subdomain_ of $`W'`: a Liouville domain for the same one-form $`\alpha'`, so that the
+Liouville field of $`\alpha'` points out of $`\varphi(W)`. This file shows that this can always be
+arranged without changing $`\omega'` or $`W'`.
 
-* If the primitive is `0`, then `φ(W)` is a Liouville domain for `α'`
-  (`TauCeti.IsExactLiouvilleEmbedding.isLiouvilleDomain_image`). Near `W`, `φ` pulls back both
-  `ω' = dα'` and `α'` to `ω = dα` and `α`, so it carries the Liouville field `Z` of `α` to the
-  Liouville field `Z'` of `α'`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_apply_eq_of_interior_eq`). A function cutting
-  out `W` with `Z` pointing outwards along its level, read through the inverse of `φ` and cut off
-  away from `φ(W)`, then cuts out `φ(W)` with `Z'` pointing outwards along its level.
-* Replacing `α'` by `α' - dk`, for a smooth function `k` supported in the interior of `W'`,
-  keeps `W'` a Liouville domain (`TauCeti.IsLiouvilleDomain.sub_mextDerivₗ`): it does not change
-  `ω' = dα'`, it changes the Liouville field by the Hamiltonian vector field of `k`, and that
-  field vanishes along the boundary of `W'`, which the support of `k` does not meet.
-* It changes the primitive of `φ` to `h - k ∘ φ`
-  (`TauCeti.IsExactLiouvilleEmbedding.sub_mextDerivₗ`). Taking `k` equal to `h ∘ φ⁻¹` near
-  `φ(W)`, cut off inside `φ(U) ∩ interior W'` for a neighbourhood `U` of `W` on which `φ` is
-  injective, makes the primitive `0` near `W`. Hence, for this `k`, `W'` and `φ(W)` are both
-  Liouville domains for `α' - dk`, and `φ` is an exact embedding with primitive `0`
-  (`TauCeti.IsExactLiouvilleEmbedding.exists_isLiouvilleDomain_image`).
+* If the primitive is $`0`, then $`\varphi(W)` is a Liouville domain for $`\alpha'`
+  ({forward}`TauCeti.IsExactLiouvilleEmbedding.isLiouvilleDomain_image`). Near $`W`, $`\varphi`
+  pulls back both $`\omega' = d\alpha'` and $`\alpha'` to $`\omega = d\alpha` and $`\alpha`, so it
+  carries the Liouville field $`Z` of $`\alpha` to the Liouville field $`Z'` of $`\alpha'`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.mfderiv_apply_eq_of_interior_eq`). A function
+  cutting out $`W` with $`Z` pointing outwards along its level, read through the inverse of
+  $`\varphi` and cut off away from $`\varphi(W)`, then cuts out $`\varphi(W)` with $`Z'` pointing
+  outwards along its level.
+* Replacing $`\alpha'` by $`\alpha' - dk`, for a smooth function $`k` supported in the interior of
+  $`W'`, keeps $`W'` a Liouville domain ({forward}`TauCeti.IsLiouvilleDomain.sub_mextDerivₗ`): it
+  does not change $`\omega' = d\alpha'`, it changes the Liouville field by the Hamiltonian vector
+  field of $`k`, and that field vanishes along the boundary of $`W'`, which the support of $`k` does
+  not meet.
+* It changes the primitive of $`\varphi` to $`h - k \circ \varphi`
+  ({name}`TauCeti.IsExactLiouvilleEmbedding.sub_mextDerivₗ`). Taking $`k` equal to
+  $`h \circ \varphi^{-1}` near $`\varphi(W)`, cut off inside
+  $`\varphi(U) \cap \operatorname{interior}(W')` for a neighbourhood $`U` of $`W` on which
+  $`\varphi` is injective, makes the primitive $`0` near $`W`. Hence, for this $`k`, $`W'` and
+  $`\varphi(W)` are both Liouville domains for $`\alpha' - dk`, and $`\varphi` is an exact embedding
+  with primitive $`0` ({forward}`TauCeti.IsExactLiouvilleEmbedding.exists_isLiouvilleDomain_image`).
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.sub_mextDerivₗ`: changing the primitive by the differential of a
-  function supported in the interior keeps a Liouville domain.
-* `TauCeti.IsExactLiouvilleEmbedding.isLiouvilleDomain_image`: the image of an exact embedding
-  with primitive `0` is a Liouville subdomain.
-* `TauCeti.IsExactLiouvilleEmbedding.exists_isLiouvilleDomain_image`: after changing the
+* {forward}`TauCeti.IsLiouvilleDomain.sub_mextDerivₗ`: changing the primitive by the differential of
+  a function supported in the interior keeps a Liouville domain.
+* {forward}`TauCeti.IsExactLiouvilleEmbedding.isLiouvilleDomain_image`: the image of an exact
+  embedding with primitive $`0` is a Liouville subdomain.
+* {forward}`TauCeti.IsExactLiouvilleEmbedding.exists_isLiouvilleDomain_image`: after changing the
   primitive of the target by the differential of a function supported in its interior, the image
-  of any exact embedding is a Liouville subdomain, and the embedding has primitive `0`.
+  of any exact embedding is a Liouville subdomain, and the embedding has primitive $`0`.
 
 ## References
 
-* C. Viterbo, *Functors and computations in Floer homology with applications. I*, Geom. Funct.
+* C. Viterbo, _Functors and computations in Floer homology with applications. I_, Geom. Funct.
   Anal. 9 (1999), Sections 1 and 2 (exact embeddings and the transfer map).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 7 (Viterbo functoriality).
 -/
 
@@ -77,10 +84,10 @@ variable {E H M E' H' M' : Type*}
   {α : SmoothForm I M ℝ 1} {W : Set M} {α' : SmoothForm I' M' ℝ 1} {W' : Set M'} {φ : M → M'}
   {h : M → ℝ}
 
-/-- **Changing the primitive of a Liouville domain inside the domain.** If `W` is a Liouville
-domain for the primitive `α` and `k` is a smooth function supported in the interior of `W`, then
-`W` is a Liouville domain for `α - dk`. Its Liouville field is `Z - X_k`, which agrees with the
-Liouville field `Z` of `α` along the boundary. -/
+/-- *Changing the primitive of a Liouville domain inside the domain.* If {lean}`W` is a Liouville
+domain for the primitive {lean}`α` and {lean}`k` is a smooth function supported in the interior of
+{lean}`W`, then {lean}`W` is a Liouville domain for $`\alpha - dk`. Its Liouville field is
+$`Z - X_k`, which agrees with the Liouville field $`Z` of {lean}`α` along the boundary. -/
 theorem IsLiouvilleDomain.sub_mextDerivₗ [FiniteDimensional ℝ E] (hW : IsLiouvilleDomain ω α W)
     (k : C^(⊤ : ℕ∞)⟮I, M; ℝ⟯) (hk : tsupport k ⊆ interior W) :
     IsLiouvilleDomain ω (α - mextDerivₗ I 0 (SmoothForm.ofFunction k)) W := by
@@ -111,9 +118,10 @@ namespace IsExactLiouvilleEmbedding
 
 variable [T2Space M'] [FiniteDimensional ℝ E']
 
-/-- **The image of an exact embedding with primitive `0` is a Liouville subdomain.** If `φ` is an
-exact codimension-zero embedding of the Liouville domain `(W, α)` into the Liouville domain
-`(W', α')` with `φ^* α' = α` near `W`, then `φ(W)` is a Liouville domain for `α'`. -/
+/-- *The image of an exact embedding with primitive $`0` is a Liouville subdomain.* If {lean}`φ` is
+an exact codimension-zero embedding of the Liouville domain $`(W, \alpha)` into the Liouville domain
+$`(W', \alpha')` with $`\varphi^* \alpha' = \alpha` near {lean}`W`, then $`\varphi(W)` is a
+Liouville domain for {lean}`α'`. -/
 theorem isLiouvilleDomain_image (hφ : IsExactLiouvilleEmbedding α W α' W' φ 0)
     (hW : IsLiouvilleDomain ω α W) (hW' : IsLiouvilleDomain ω' α' W') :
     IsLiouvilleDomain ω' α' (φ '' W) := by
@@ -156,14 +164,14 @@ theorem isLiouvilleDomain_image (hφ : IsExactLiouvilleEmbedding α W α' W' φ 
   rwa [← hcomp.mvfderiv_eq, mvfderiv_comp_apply x (hf's.mdifferentiableAt (by simp))
     (hφ.contMDiff.mdifferentiable (by simp) x), hZφ] at hpos
 
-/-- **Every exact embedding is a Liouville subdomain after a change of primitive.** If `φ` is an
-exact codimension-zero embedding of the Liouville domain `(W, α)` into the Liouville domain
-`(W', α')`, with primitive `h`, then there is a smooth function `k`, supported in the interior of
-`W'` and equal to `h ∘ φ⁻¹` near `φ(W)`, such that for the one-form `α' - dk`, which has the same
-differential `ω'` as `α'`:
-* `W'` is a Liouville domain;
-* `φ` is an exact codimension-zero embedding with primitive `0`;
-* `φ(W)` is a Liouville domain. -/
+/-- *Every exact embedding is a Liouville subdomain after a change of primitive.* If {lean}`φ` is an
+exact codimension-zero embedding of the Liouville domain $`(W, \alpha)` into the Liouville domain
+$`(W', \alpha')`, with primitive {lean}`h`, then there is a smooth function $`k`, supported in the
+interior of {lean}`W'` and equal to $`h \circ \varphi^{-1}` near $`\varphi(W)`, such that for the
+one-form $`\alpha' - dk`, which has the same differential {lean}`ω'` as {lean}`α'`:
+* {lean}`W'` is a Liouville domain;
+* {lean}`φ` is an exact codimension-zero embedding with primitive $`0`;
+* $`\varphi(W)` is a Liouville domain. -/
 theorem exists_isLiouvilleDomain_image (hφ : IsExactLiouvilleEmbedding α W α' W' φ h)
     (hW : IsLiouvilleDomain ω α W) (hW' : IsLiouvilleDomain ω' α' W') :
     ∃ k : C^(⊤ : ℕ∞)⟮I', M'; ℝ⟯, tsupport k ⊆ interior W' ∧ (∀ᶠ x in 𝓝ˢ W, k (φ x) = h x) ∧

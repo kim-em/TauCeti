@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Coordinates
 import TauCeti.Topology.VectorBundle.Hom
 
+set_option doc.verso true
+
 /-!
 # Finite almost complex structures in a tangent trivialization
 

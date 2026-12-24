@@ -10,51 +10,55 @@ public import TauCeti.Geometry.Symplectic.Manifold.PeriodPerturbation
 import Mathlib.Dynamics.FixedPoints.Topology
 import TauCeti.Geometry.Manifold.FixedPointIndex.Homotopy
 import TauCeti.Geometry.Manifold.FixedPointIndex.Persistence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate perturbations of a symplectic surface map count compact fixed sets by their index
 
-Let `(M, σ)` be a boundaryless Hausdorff symplectic surface and `φ` a smooth map preserving `σ`.
-Robinson's argument finds an element `Φ` of the compactly supported Hamiltonian group
-`Ham_c(M, σ)` making every point of a compact set `K` of period at most a cutoff `N`
-nondegenerate for `φ ∘ Φ`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`).
-The periodic points of `φ` itself may be degenerate, and need not even be isolated. This file adds
-the control of the fixed-point index: the perturbation can be chosen so that, for finitely many
-compact isolated parts of the fixed sets of the iterates `φ^[k]`, `k ≤ N`, the signed count of the
-fixed points of `(φ ∘ Φ)^[k]` in each part is the fixed-point index of `φ^[k]` there
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_sum_fixedPointSign_eq_retractFixedPointIndex`).
+Let $`(M, \sigma)` be a boundaryless Hausdorff symplectic surface and $`\varphi` a smooth map
+preserving $`\sigma`. Robinson's argument finds an element $`\Phi` of the compactly supported
+Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)` making every point of a compact set $`K` of
+period at most a cutoff $`N` nondegenerate for $`\varphi \circ \Phi`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_forall_mem_Icc_isNondegenerateFixedPt_iterate_comp`).
+The periodic points of $`\varphi` itself may be degenerate, and need not even be isolated. This file
+adds the control of the fixed-point index: the perturbation can be chosen so that, for finitely many
+compact isolated parts of the fixed sets of the iterates $`\varphi^k`, $`k \le N`, the signed count
+of the fixed points of $`(\varphi \circ \Phi)^k` in each part is the fixed-point index of
+$`\varphi^k` there
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_sum_fixedPointSign_eq_retractFixedPointIndex`).
 
-An isolated part is given by an open set `W` with compact closure inside `K` whose frontier carries
-no fixed point of `φ^[k]`; the fixed-point index of `φ^[k]` on `W`
-(`ContinuousMap.retractFixedPointIndex`) is defined although the fixed points in `W` may be
+An isolated part is given by an open set $`W` with compact closure inside $`K` whose frontier
+carries no fixed point of $`\varphi^k`; the fixed-point index of $`\varphi^k` on $`W`
+({name}`ContinuousMap.retractFixedPointIndex`) is defined although the fixed points in $`W` may be
 degenerate, and it is the number with which they are counted. On a closed surface, for a degenerate
-area-preserving map, this computes the index of each compact isolated fixed set of an iterate,
-for instance the fixed points of a given homology class in the mapping torus, by the nondegenerate
-fixed points of a Hamiltonian perturbation, each counted with its Lefschetz sign
-`sgn det (1 - d((φ ∘ Φ)^[k])_x)`.
+area-preserving map, this computes the index of each compact isolated fixed set of an iterate, for
+instance the fixed points of a given homology class in the mapping torus, by the nondegenerate fixed
+points of a Hamiltonian perturbation, each counted with its Lefschetz sign
+$`\operatorname{sgn} \det (1 - d((\varphi \circ \Phi)^k)_x)`.
 
-**The proof.** That `φ^[k]` has no fixed point on the frontier of `W` and has a given index on `W`
-is stable under perturbations in charts
-(`TauCeti.isStableUnderChartPerturbation_retractFixedPointIndex_iterate`), and so are finitely
-many such conditions together. Robinson's perturbation keeps every such property, so `(φ ∘ Φ)^[k]`
-has the index of `φ^[k]` on `W` and no fixed point on its frontier. Its fixed points in `W` are
-then those in the compact closure of `W`, inside `K`, so they are nondegenerate, hence finitely
-many, and the index on `W` is the sum of their Lefschetz signs
-(`TauCeti.retractFixedPointIndex_comp_subtypeVal_eq_sum_fixedPointSign`).
+*The proof.* That $`\varphi^k` has no fixed point on the frontier of $`W` and has a given index on
+$`W` is stable under perturbations in charts
+({name}`TauCeti.isStableUnderChartPerturbation_retractFixedPointIndex_iterate`), and so are finitely
+many such conditions together. Robinson's perturbation keeps every such property, so
+$`(\varphi \circ \Phi)^k` has the index of $`\varphi^k` on $`W` and no fixed point on its frontier.
+Its fixed points in $`W` are then those in the compact closure of $`W`, inside $`K`, so they are
+nondegenerate, hence finitely many, and the index on $`W` is the sum of their Lefschetz signs
+({name}`TauCeti.retractFixedPointIndex_comp_subtypeVal_eq_sum_fixedPointSign`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_sum_fixedPointSign_eq_retractFixedPointIndex`:
-  a Hamiltonian perturbation making the periodic points of period at most `N` in `K`
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_sum_fixedPointSign_eq_retractFixedPointIndex`:
+  a Hamiltonian perturbation making the periodic points of period at most $`N` in $`K`
   nondegenerate and counting each given compact isolated part of the fixed set of an iterate by
   its fixed-point index.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5.
 -/
 
 public section
@@ -69,15 +73,18 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [ChartedSpace H M] [IsManifold I ∞ M] [I.Boundaryless] [IsEuclideanNeighborhoodRetract M]
   {σ : SmoothTwoForm I M}
 
-/-- **Nondegenerate perturbations count compact isolated fixed sets by their index.** Let
-`(M, σ)` be a boundaryless symplectic surface that is a Euclidean neighbourhood retract,
-such as a closed symplectic surface, `φ : M → M` a smooth map preserving `σ`, `K ⊆ M` compact, `U`
-an open neighbourhood of `K` and `N` a period cutoff. Let `W i`, `i ∈ s`, be finitely many open sets
-with closure in `K`, with periods `1 ≤ k i ≤ N`, such that `φ^[k i]` has no fixed point on the
-frontier of `W i`. Then some element `Φ` of `Ham_c(M, σ)`, the identity outside a compact subset
-of `U`, makes every point of `K` of period `1 ≤ j ≤ N` a nondegenerate fixed point of
-`(φ ∘ Φ)^[j]`, and for every `i ∈ s` the fixed points of `(φ ∘ Φ)^[k i]` in `W i` are finitely many,
-with `∑ sgn det (1 - d((φ ∘ Φ)^[k i])_x)` equal to the fixed-point index of `φ^[k i]` on `W i`. -/
+/-- *Nondegenerate perturbations count compact isolated fixed sets by their index.* Let
+$`(M, \sigma)` be a boundaryless symplectic surface that is a Euclidean neighbourhood retract, such
+as a closed symplectic surface, $`\varphi : M \to M` a smooth map preserving {lean}`σ`,
+$`K \subseteq M` compact, {lean}`U` an open neighbourhood of {lean}`K` and {lean}`N` a period
+cutoff. Let $`W(i)`, $`i \in s`, be finitely many open sets with closure in {lean}`K`, with periods
+$`1 \le k i \le N`, such that $`\varphi^{k(i)}` has no fixed point on the frontier of $`W(i)`. Then
+some element $`\Phi` of $`\operatorname{Ham}_c(M, \sigma)`, the identity outside a compact subset of
+{lean}`U`, makes every point of {lean}`K` of period $`1 \le j \le N` a nondegenerate fixed point of
+$`(\varphi \circ \Phi)^j`, and for every $`i \in s` the fixed points of
+$`(\varphi \circ \Phi)^{k(i)}` in $`W(i)` are finitely many, with
+$`\sum \operatorname{sgn} \det(1 - d((\varphi \circ \Phi)^{k(i)})_x)` equal to the fixed-point index
+of $`\varphi^{k(i)}` on $`W(i)`. -/
 theorem IsSymplectic.exists_sum_fixedPointSign_eq_retractFixedPointIndex
     (hσ : σ.IsSymplectic) (hE : Module.finrank ℝ E = 2) {φ : M → M} (hφ : ContMDiff I I ∞ φ)
     (hφσ : SmoothForm.mpullback φ hφ σ = σ) {K U : Set M} (hK : IsCompact K) (hU : IsOpen U)

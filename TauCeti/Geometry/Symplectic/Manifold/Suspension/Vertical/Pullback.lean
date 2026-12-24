@@ -9,87 +9,96 @@ public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Prescribed
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Vertical.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex structures on the vertical bundle of a mapping torus as seam families
 
-Let `φ` be a diffeomorphism of a finite-dimensional locally compact Hausdorff manifold `M`, let
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping torus, with projection
-`p : Y_φ → ℝ / ℤ`, and let `X_φ = (ℝ / ℤ)_s × Y_φ`. Block almost complex structures on `X_φ` are
-built upstairs on `(ℝ × ℝ) × M`, from vertical families `K_((s,t),x)` of complex structures on
-`T_x M` which are periodic in `s` and satisfy the seam identity
-`dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). This file connects such families
-with data given on the mapping torus itself: complex structures on its vertical tangent bundle
-`V_Y = ker dp`.
+Let $`\varphi` be a diffeomorphism of a finite-dimensional locally compact Hausdorff manifold $`M`,
+let $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth
+mapping torus, with projection $`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. Block almost complex structures on
+$`X_{\varphi}` are built upstairs on $`(\mathbb{R} \times \mathbb{R}) \times M`, from vertical
+families $`K_{(s,t),x}` of complex structures on $`T_x M` which are periodic in $`s` and satisfy the
+seam identity
+$`d\varphi^{-1} \circ K_{(s, t), x} = K_{(s, t + 1), \varphi^{-1} x} \circ d\varphi^{-1}`
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). This file connects such
+families with data given on the mapping torus itself: complex structures on its vertical tangent
+bundle $`V_Y = \ker dp`.
 
-The differential of the fibre inclusion `ι_t : x ↦ [t, x]` is an isomorphism of `T_x M` onto the
-vertical tangent space at `[t, x]` (`TauCeti.SmoothMappingTorus.mfderivMkEquiv`). So a complex
-structure `J` on `V_Y` pulls back to the family
+The differential of the fibre inclusion $`\iota_t : x \mapsto [t, x]` is an isomorphism of $`T_x M`
+onto the vertical tangent space at $`[t, x]` ({name}`TauCeti.SmoothMappingTorus.mfderivMkEquiv`). So
+a complex structure $`J` on $`V_Y` pulls back to the family
 
-`K_(t, x) = (dι_t)⁻¹ ∘ J_[t, x] ∘ dι_t`
+$`K_{(t, x)} = (d\iota_t)^{-1} \circ J_{[t, x]} \circ d\iota_t`
 
-of complex structures on the tangent spaces of `M`
-(`TauCeti.SmoothMappingTorus.verticalPullback`), the unique family for which every `dι_t` is
-complex linear (`TauCeti.SmoothMappingTorus.eq_verticalPullback_iff`). Since
-`[t + 1, φ⁻¹ x] = [t, x]`, it satisfies the seam identity
-(`TauCeti.SmoothMappingTorus.mfderiv_symm_verticalPullback`), and since the fibre inclusions pull
-the fiber form `σ_v` back to `σ`, it is compatible with `σ` exactly where `J` is compatible with
-`σ_v` on `V_Y` (`TauCeti.SmoothMappingTorus.compatible_verticalPullback_iff`). It is smooth
-wherever `J` is a smooth section of the endomorphism bundle of `V_Y`, jointly with a parameter
-(`TauCeti.SmoothMappingTorus.contMDiffAt_verticalPullback`): near `(t, x)` it is read through a
-local inverse of the covering map `(t, x) ↦ [t, x]`. Hence spatial data on the vertical symplectic
-bundle `(V_Y, σ_v)` over an open set of `Y_φ` pull back to deck-compatible tensors over its
-preimage in `ℝ × M`.
+of complex structures on the tangent spaces of $`M`
+({forward}`TauCeti.SmoothMappingTorus.verticalPullback`), the unique family for which every
+$`d\iota_t` is complex linear ({forward}`TauCeti.SmoothMappingTorus.eq_verticalPullback_iff`). Since
+$`[t + 1, \varphi^{-1} x] = [t, x]`, it satisfies the seam identity
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_symm_verticalPullback`), and since the fibre
+inclusions pull the fiber form $`\sigma_v` back to $`\sigma`, it is compatible with $`\sigma`
+exactly where $`J` is compatible with $`\sigma_v` on $`V_Y`
+({forward}`TauCeti.SmoothMappingTorus.compatible_verticalPullback_iff`). It is smooth wherever $`J`
+is a smooth section of the endomorphism bundle of $`V_Y`, jointly with a parameter
+({forward}`TauCeti.SmoothMappingTorus.contMDiffAt_verticalPullback`): near $`(t, x)` it is read
+through a local inverse of the covering map $`(t, x) \mapsto [t, x]`. Hence spatial data on the
+vertical symplectic bundle $`(V_Y, \sigma_v)` over an open set of $`Y_{\varphi}` pull back to
+deck-compatible tensors over its preimage in $`\mathbb{R} \times M`.
 
 Combined with the relative construction of seam-compatible families
-(`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`), this prescribes block
-structures on closed regions of the mapping torus by complex structures on its vertical bundle.
-Let `J λ` be `σ_v`-compatible complex structures on `V_Y`, smooth in `(λ, y)` over an open set
-`W ⊆ Λ × Y_φ`, and let `C ⊆ W` be closed; `C` may be a closed parameter face `F × Y_φ`, a closed
-spatial region `Λ × C'` of `Y_φ`, or a union of such sets. Then there is a smooth family of
-almost complex structures on `X_φ`, compatible with `Ω = ds ∧ dt + σ_v`, sending `∂_s` to the
-suspension vector field, acting as `J λ` on the vertical vectors over `C` and as a prescribed
-background family outside `W`
-(`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_verticalPullback`).
-No `φ`-invariant structure on `M` is needed, and the prescribed data need not extend beyond `W`.
+({name}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`), this prescribes
+block structures on closed regions of the mapping torus by complex structures on its vertical
+bundle. Let $`J(\lambda)` be $`\sigma_v`-compatible complex structures on $`V_Y`, smooth in
+$`(\lambda, y)` over an open set $`W \subseteq \Lambda \times Y_{\varphi}`, and let $`C \subseteq W`
+be closed; $`C` may be a closed parameter face $`F \times Y_{\varphi}`, a closed spatial region
+$`\Lambda \times C'` of $`Y_{\varphi}`, or a union of such sets. Then there is a smooth family of
+almost complex structures on $`X_{\varphi}`, compatible with $`\Omega = ds \land dt + \sigma_v`,
+sending $`\partial_s` to the suspension vector field, acting as $`J(\lambda)` on the vertical
+vectors over $`C` and as a prescribed background family outside $`W`
+({forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_verticalPullback`).
+No $`\varphi`-invariant structure on $`M` is needed, and the prescribed data need not extend beyond
+$`W`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.verticalPullback J`: the pullback of a complex structure `J` on the
-  vertical tangent bundle of the mapping torus to the fibres, a family of complex structures on
-  the tangent spaces of `M` indexed by `ℝ × M`.
+* {forward}`TauCeti.SmoothMappingTorus.verticalPullback` applied to $`J`: the pullback of a complex
+  structure $`J` on the vertical tangent bundle of the mapping torus to the fibres, a family of
+  complex structures on the tangent spaces of $`M` indexed by $`\mathbb{R} \times M`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mfderiv_mk_verticalPullback_apply`,
-  `TauCeti.SmoothMappingTorus.eq_verticalPullback_iff`: the differentials of the fibre
-  inclusions are complex linear from the pullback to `J`, and this characterizes the pullback.
-* `TauCeti.SmoothMappingTorus.mfderiv_symm_verticalPullback`: the seam identity.
-* `TauCeti.SmoothMappingTorus.compatible_verticalPullback_iff`,
-  `TauCeti.SmoothMappingTorus.tames_verticalPullback_iff`: compatibility with, and taming by, `σ`
-  are those of `J` with `σ_v` on the vertical tangent spaces.
-* `TauCeti.SmoothMappingTorus.contMDiffAt_verticalPullback`: the pullback of a smooth family is
-  smooth.
-* `TauCeti.SmoothMappingTorus.continuous_verticalPullback_apply`: the pullback of a smooth complex
-  structure carries continuous families of tangent vectors to continuous families.
-* `TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_verticalPullback`:
-  compatible block structures on `X_φ` with vertical part prescribed by complex structures on the
-  vertical bundle of `Y_φ` over a closed set.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_mk_verticalPullback_apply`,
+  {forward}`TauCeti.SmoothMappingTorus.eq_verticalPullback_iff`: the differentials of the fibre
+  inclusions are complex linear from the pullback to $`J`, and this characterizes the pullback.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_symm_verticalPullback`: the seam identity.
+* {forward}`TauCeti.SmoothMappingTorus.compatible_verticalPullback_iff`,
+  {forward}`TauCeti.SmoothMappingTorus.tames_verticalPullback_iff`: compatibility with, and taming
+  by, $`\sigma` are those of $`J` with $`\sigma_v` on the vertical tangent spaces.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiffAt_verticalPullback`: the pullback of a smooth
+  family is smooth.
+* {forward}`TauCeti.SmoothMappingTorus.continuous_verticalPullback_apply`: the pullback of a smooth
+  complex structure carries continuous families of tangent vectors to continuous families.
+* {forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_verticalPullback`:
+  compatible block structures on $`X_{\varphi}` with vertical part prescribed by complex structures
+  on the vertical bundle of $`Y_{\varphi}` over a closed set.
 
 ## Implementation notes
 
-The fibre and vector bundle structures of `V_Y` come from its smooth distribution structure, which
-chooses local frames, so they are not instances. The statements bind them with `letI`, exactly as
-`TauCeti.SmoothMappingTorus.exists_compatible_restrictSymplecticForm_fiberForm_contMDiff` does, so
-that its output can be passed to them directly.
+The fibre and vector bundle structures of $`V_Y` come from its smooth distribution structure, which
+chooses local frames, so they are not instances. The statements bind them with {tactic}`letI`,
+exactly as
+{name}`TauCeti.SmoothMappingTorus.exists_compatible_restrictSymplecticForm_fiberForm_contMDiff`
+does, so that its output can be passed to them directly.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
   symplectic mapping tori).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Sections 2.6 and 4.1 (compatible complex structures on symplectic vector
   bundles and their relative extension).
 -/
@@ -110,9 +119,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable (J : ∀ y : SmoothMappingTorus φ,
   AlmostComplexStructure (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker)
 
-/-- The pullback of a complex structure `J` on the vertical tangent bundle `ker dp` of the mapping
-torus to the fibres: at `(t, x)` it is the complex structure `(dι_t)⁻¹ ∘ J_[t, x] ∘ dι_t` on
-`T_x M`, where `ι_t : x ↦ [t, x]` is the inclusion of a fibre. -/
+/-- The pullback of a complex structure {lean}`J` on the vertical tangent bundle $`\ker dp` of the
+mapping torus to the fibres: at $`(t, x)` it is the complex structure
+$`(d\iota_t)^{-1} \circ J_{[t, x]} \circ d\iota_t` on $`T_x M`, where $`\iota_t : x \mapsto [t, x]`
+is the inclusion of a fibre. -/
 def verticalPullback (p : ℝ × M) : AlmostComplexStructure (TangentSpace I p.2) :=
   (J (mk φ p.1 p.2)).transport (mfderivMkEquiv φ p.1 p.2).symm
 
@@ -121,24 +131,24 @@ theorem verticalPullback_apply (t : ℝ) (x : M) (v : TangentSpace I x) :
       (mfderivMkEquiv φ t x).symm (J (mk φ t x) (mfderivMkEquiv φ t x v)) :=
   (rfl)
 
-/-- The pullback of `J` at `(t, x)` corresponds to `J` at `[t, x]` under the differential of the
-fibre inclusion. -/
+/-- The pullback of {lean}`J` at $`(t, x)` corresponds to {lean}`J` at $`[t, x]` under the
+differential of the fibre inclusion. -/
 @[simp]
 theorem mfderivMkEquiv_verticalPullback_apply (t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderivMkEquiv φ t x (verticalPullback J (t, x) v) = J (mk φ t x) (mfderivMkEquiv φ t x v) :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- **The fibre inclusions are complex linear.** Every differential of a fibre inclusion
-`x ↦ [t, x]` is complex linear from the pullback of `J` to `J`. -/
+/-- *The fibre inclusions are complex linear.* Every differential of a fibre inclusion
+$`x \mapsto [t, x]` is complex linear from the pullback of {lean}`J` to {lean}`J`. -/
 @[simp]
 theorem mfderiv_mk_verticalPullback_apply (t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ t) x (verticalPullback J (t, x) v) =
       J (mk φ t x) (mfderivMkEquiv φ t x v) := by
   rw [← coe_mfderivMkEquiv_apply, mfderivMkEquiv_verticalPullback_apply]
 
-/-- **The pullback is characterized by the fibre inclusions.** The pullback of `J` is the only
-family of complex structures on the tangent spaces of `M` for which every differential of a fibre
-inclusion `x ↦ [t, x]` is complex linear to `J`. -/
+/-- *The pullback is characterized by the fibre inclusions.* The pullback of {lean}`J` is the only
+family of complex structures on the tangent spaces of {lean}`M` for which every differential of a
+fibre inclusion $`x \mapsto [t, x]` is complex linear to {lean}`J`. -/
 theorem eq_verticalPullback_iff (K : ∀ p : ℝ × M, AlmostComplexStructure (TangentSpace I p.2)) :
     K = verticalPullback J ↔
       ∀ (t : ℝ) (x : M) (v : TangentSpace I x),
@@ -149,8 +159,8 @@ theorem eq_verticalPullback_iff (K : ∀ p : ℝ × M, AlmostComplexStructure (T
   rw [h, mfderiv_mk_verticalPullback_apply]
 
 omit [IsManifold I ∞ M] in
-/-- The vertical vector `J_y w` only depends on the point `y` and the tangent vector `w`, not on
-how `y` is written. -/
+/-- The vertical vector $`J_y w` only depends on the point {lean}`y` and the tangent vector
+{lean}`w`, not on how {lean}`y` is written. -/
 private theorem coe_apply_congr {y y' : SmoothMappingTorus φ} (h : y = y')
     (w : (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker)
     (w' : (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y').ker)
@@ -159,8 +169,9 @@ private theorem coe_apply_congr {y y' : SmoothMappingTorus φ} (h : y = y')
   subst h
   rw [Subtype.ext hw]
 
-/-- **The seam identity.** The pullback of `J` satisfies
-`dφ⁻¹ ∘ K_(t, x) = K_(t + 1, φ⁻¹ x) ∘ dφ⁻¹`, since `[t + 1, φ⁻¹ x] = [t, x]`. -/
+/-- *The seam identity.* The pullback of {lean}`J` satisfies
+$`d\varphi^{-1} \circ K_{(t, x)} = K_{(t + 1, \varphi^{-1} x)} \circ d\varphi^{-1}`, since
+$`[t + 1, \varphi^{-1} x] = [t, x]`. -/
 theorem mfderiv_symm_verticalPullback (t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I I φ.symm x (verticalPullback J (t, x) v) =
       verticalPullback J (t + 1, φ.symm x) (mfderiv I I φ.symm x v) := by
@@ -178,8 +189,8 @@ section Compatible
 variable {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
   (hσn : σ.IsNondegenerate)
 
-/-- The symplectic form `σ_x` is the transport of the restriction of the fiber form to the
-vertical tangent space at `[t, x]` along the inverse of the differential of the fibre inclusion. -/
+/-- The symplectic form $`\sigma_x` is the transport of the restriction of the fiber form to the
+vertical tangent space at $`[t, x]` along the inverse of the differential of the fibre inclusion. -/
 private theorem symplecticFormAt_eq_transport (t : ℝ) (x : M) :
     hσn.symplecticFormAt x =
       (SmoothTwoForm.restrictSymplecticForm (fiberForm φ σ hσ) (mk φ t x) _
@@ -190,9 +201,9 @@ private theorem symplecticFormAt_eq_transport (t : ℝ) (x : M) :
     LinearEquiv.symm_symm, SmoothTwoForm.restrictSymplecticForm_apply, coe_mfderivMkEquiv_apply,
     eval₂_fiberForm_mfderiv_mk]
 
-/-- **Compatibility of the pullback.** The pullback of `J` is compatible with `σ` at `(t, x)`
-exactly when `J` is compatible at `[t, x]` with the restriction of the fiber form `σ_v` to the
-vertical tangent space. -/
+/-- *Compatibility of the pullback.* The pullback of {lean}`J` is compatible with {lean}`σ` at
+$`(t, x)` exactly when {lean}`J` is compatible at $`[t, x]` with the restriction of the fiber form
+$`\sigma_v` to the vertical tangent space. -/
 theorem compatible_verticalPullback_iff (t : ℝ) (x : M) :
     (hσn.symplecticFormAt x).Compatible (verticalPullback J (t, x)) ↔
       (SmoothTwoForm.restrictSymplecticForm (fiberForm φ σ hσ) (mk φ t x) _
@@ -201,8 +212,9 @@ theorem compatible_verticalPullback_iff (t : ℝ) (x : M) :
   rw [symplecticFormAt_eq_transport hσn t x, verticalPullback,
     SymplecticForm.compatible_transport_iff]
 
-/-- **Tameness of the pullback.** The pullback of `J` is tamed by `σ` at `(t, x)` exactly when `J`
-is tamed at `[t, x]` by the restriction of the fiber form `σ_v` to the vertical tangent space. -/
+/-- *Tameness of the pullback.* The pullback of {lean}`J` is tamed by {lean}`σ` at $`(t, x)` exactly
+when {lean}`J` is tamed at $`[t, x]` by the restriction of the fiber form $`\sigma_v` to the
+vertical tangent space. -/
 theorem tames_verticalPullback_iff (t : ℝ) (x : M) :
     (hσn.symplecticFormAt x).Tames (verticalPullback J (t, x)) ↔
       (SmoothTwoForm.restrictSymplecticForm (fiberForm φ σ hσ) (mk φ t x) _
@@ -221,8 +233,9 @@ variable [FiniteDimensional ℝ E]
 variable {EΛ HΛ Λ : Type*} [NormedAddCommGroup EΛ] [NormedSpace ℝ EΛ] [TopologicalSpace HΛ]
   {IΛ : ModelWithCorners ℝ EΛ HΛ} [TopologicalSpace Λ] [ChartedSpace HΛ Λ]
 
-/-- The pullback of a smooth family, as a family over `M` with parameters `(λ, t)`: near
-`(t, x)`, it is read through the differential of a local inverse of `(t, x) ↦ [t, x]`. -/
+/-- The pullback of a smooth family, as a family over {lean}`M` with parameters $`(\lambda, t)`:
+near $`(t, x)`, it is read through the differential of a local inverse of $`(t, x) \mapsto [t, x]`.
+-/
 private theorem contMDiffAt_verticalPullback_prod
     {J : Λ → ∀ y : SmoothMappingTorus φ,
       AlmostComplexStructure (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker}
@@ -296,10 +309,11 @@ private theorem contMDiffAt_verticalPullback_prod
   exact (congrArg Prod.snd hv).symm
 
 
-/-- **Smoothness of the pullback.** Let `J λ` be complex structures on the vertical tangent bundle
-of the mapping torus, depending on a parameter `λ`. If `(λ, y) ↦ J λ y` is a smooth section of the
-endomorphism bundle of `ker dp` at `(λ, [t, x])`, then the pullbacks `(λ, (t, x)) ↦ K_(t, x)` of
-`J λ` form a smooth section of the tangent endomorphism bundle of `M` at `(λ, (t, x))`. -/
+/-- *Smoothness of the pullback.* Let $`J(\lambda)` be complex structures on the vertical tangent
+bundle of the mapping torus, depending on a parameter $`\lambda`. If
+$`(\lambda, y) \mapsto J(\lambda)(y)` is a smooth section of the endomorphism bundle of $`\ker dp`
+at $`(\lambda, [t, x])`, then the pullbacks $`(\lambda, (t, x)) \mapsto K_{(t, x)}` of $`J(\lambda)`
+form a smooth section of the tangent endomorphism bundle of {lean}`M` at $`(\lambda, (t, x))`. -/
 theorem contMDiffAt_verticalPullback
     {J : Λ → ∀ y : SmoothMappingTorus φ,
       AlmostComplexStructure (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker}
@@ -327,10 +341,10 @@ theorem contMDiffAt_verticalPullback
       (contMDiff_snd.comp contMDiff_snd)
   exact (contMDiffAt_verticalPullback_prod hJ).comp (l, p) (hre _)
 
-/-- **Continuity of the pullback.** If `J` is a smooth section of the endomorphism bundle of
-`ker dp`, its pullback carries continuous families of tangent vectors to continuous families: along
-a continuous map `g` to `ℝ × M`, if `x ↦ v x ∈ T_(g x).2 M` is continuous into the tangent bundle,
-so is `x ↦ K_(g x) (v x)`. -/
+/-- *Continuity of the pullback.* If {lean}`J` is a smooth section of the endomorphism bundle of
+$`\ker dp`, its pullback carries continuous families of tangent vectors to continuous families:
+along a continuous map {lean}`g` to $`\mathbb{R} \times M`, if $`x \mapsto v(x) \in T_{g(x)_2} M` is
+continuous into the tangent bundle, so is $`x \mapsto K_{g x} (v x)`. -/
 theorem continuous_verticalPullback_apply
     (hJ :
       letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
@@ -365,7 +379,7 @@ theorem continuous_verticalPullback_apply
 
 /-! ### Prescribed vertical structures over closed regions of the mapping torus -/
 
-/-- The smooth sections of the endomorphism bundle of `ker dp` over an open set of parameters and
+/-- The smooth sections of the endomorphism bundle of $`\ker dp` over an open set of parameters and
 points of the mapping torus pull back to smooth families on the covering space. -/
 private theorem contMDiffOn_verticalPullback_comp
     {J : Λ → ∀ y : SmoothMappingTorus φ,
@@ -413,19 +427,21 @@ variable {σ : SmoothTwoForm I M} (hσn : σ.IsNondegenerate)
   (hK₀c : ∀ l p, (hσn.symplecticFormAt p.2).Compatible (K₀ l p))
 
 include hK₀ hs₀ ht₀ hK₀c in
-/-- **Compatible block structures with vertical part prescribed on the mapping torus.** Let `φ`
-preserve a nondegenerate two-form `σ`, and let `K₀ λ` be a background family of vertical
-structures on `(ℝ × ℝ) × M`, jointly smooth in `(λ, ((s, t), x))`, periodic in `s`,
-seam-compatible and `σ`-compatible. Let `W ⊆ Λ × Y_φ` be open and let `J λ` be complex structures
-on the vertical tangent bundle `ker dp` of the mapping torus which are a smooth section of its
-endomorphism bundle over `W` and compatible there with the fiber form `σ_v`. For a closed set
-`C ⊆ W`, on a Hausdorff second-countable finite-dimensional parameter manifold and for a
-second-countable `M`, there is a family `J' λ` of almost complex structures on
-`X_φ = (ℝ / ℤ) × Y_φ`, jointly smooth in `(λ, q)` and each compatible with `Ω = ds ∧ dt + σ_v`,
-which sends `∂_s` to the suspension vector field, acts as `J λ y` on the vertical vectors
-`0 ∂_s + w`, `w ∈ ker dp_y`, at every point `(θ, y)` with `(λ, y) ∈ C`, and, outside `W`, sends
-`a ∂_s + b ∂_t + v` at `([s], [t, x])` to `-b ∂_s + a ∂_t + K₀ λ ((s, t), x) v` in the coordinates
-`(s, t, x)`. -/
+/-- *Compatible block structures with vertical part prescribed on the mapping torus.* Let {lean}`φ`
+preserve a nondegenerate two-form {lean}`σ`, and let $`K_0(\lambda)` be a background family of
+vertical structures on $`(\mathbb{R} \times \mathbb{R}) \times M`, jointly smooth in
+$`(\lambda, ((s, t), x))`, periodic in $`s`, seam-compatible and {lean}`σ`-compatible. Let
+$`W \subseteq \Lambda \times Y_{\varphi}` be open and let $`J(\lambda)` be complex structures on the
+vertical tangent bundle $`\ker dp` of the mapping torus which are a smooth section of its
+endomorphism bundle over {lean}`W` and compatible there with the fiber form $`\sigma_v`. For a
+closed set $`C \subseteq W`, on a Hausdorff second-countable finite-dimensional parameter manifold
+and for a second-countable {lean}`M`, there is a family $`J'(\lambda)` of almost complex structures
+on $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, jointly smooth in $`(\lambda, q)`
+and each compatible with $`\Omega = ds \land dt + \sigma_v`, which sends $`\partial_s` to the
+suspension vector field, acts as $`J(\lambda)(y)` on the vertical vectors $`0\,\partial_s + w`,
+$`w \in \ker dp_y`, at every point $`(\theta, y)` with $`(\lambda, y) \in C`, and, outside
+{lean}`W`, sends $`a\,\partial_s + b\,\partial_t + v` at $`([s], [t, x])` to
+$`-b\,\partial_s + a\,\partial_t + K_0(\lambda)((s, t), x)(v)` in the coordinates $`(s, t, x)`. -/
 theorem exists_suspensionAlmostComplexStructure_eqOn_verticalPullback [IsManifold IΛ ∞ Λ]
     [FiniteDimensional ℝ EΛ] [T2Space Λ] [SecondCountableTopology Λ] [SecondCountableTopology M]
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) {W : Set (Λ × SmoothMappingTorus φ)}

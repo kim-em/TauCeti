@@ -9,135 +9,154 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.ClosedOrbit
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.OrbitTorusCount
 import TauCeti.AlgebraicTopology.Singular.Kunneth.AddCircle
 import TauCeti.Dynamics.PeriodicPts.PeriodicPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The orbit-torus count of a symplectic suspension as the image of the zeta function of `H₁`
+# The orbit-torus count of a symplectic suspension as the image of the zeta function of $`H_1`
 
-Let `φ` be a diffeomorphism of a surface `M` preserving a closed two-form `σ`, let `Y_φ` be its
-mapping torus and let `X_φ = (ℝ / ℤ)_s × Y_φ` carry `Ω = ds ∧ dt + ω_v`. Two Novikov completions
-carry the series of Taubes's count on `X_φ`:
+Let $`\varphi` be a diffeomorphism of a surface $`M` preserving a closed two-form $`\sigma`, let
+$`Y_{\varphi}` be its mapping torus and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry
+$`\Omega = ds \land dt + \omega_v`. Two Novikov completions carry the series of Taubes's count on
+$`X_{\varphi}`:
 
-* the weighted counts `Gr(A)` of the configurations of embedded orbit tori, for
-  `A ∈ H₂(X_φ; ℤ)`, are collected in `Nov(ℤ, H₂(X_φ; ℤ), area)`, along the area `A ↦ -⟨[Ω], A⟩`
-  (`TauCeti.areaHom` of `TauCeti.SmoothMappingTorus.suspensionClosedForm`), where they form the
-  product of the local multiplicity series of the orbit tori
-  (`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`);
-* the orbit zeta function of `φ`, with the classes `[γ] ∈ H₁(Y_φ; ℤ)` of its closed orbits, lives
-  in `Nov(K, H₁(Y_φ; ℤ), N)`, along the time period `N(c) = ∫_c dt`
-  (`TauCeti.SmoothMappingTorus.timePeriodHom`), where it is the product of the same local series
-  substituted at `t = e^[γ]` (`SmoothMappingTorus.`
-  `orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`).
+* the weighted counts $`\operatorname{Gr}(A)` of the configurations of embedded orbit tori, for
+  $`A \in H_2(X_{\varphi}; \mathbb{Z})`, are collected in
+  $`\operatorname{Nov}(\mathbb{Z}, H_2(X_{\varphi}; \mathbb{Z}), \operatorname{area})`, along the
+  area $`A \mapsto -\langle[\Omega], A\rangle` ({name}`TauCeti.areaHom` of
+  {name}`TauCeti.SmoothMappingTorus.suspensionClosedForm`), where they form the product of the local
+  multiplicity series of the orbit tori
+  ({name}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_eulerProduct`);
+* the orbit zeta function of $`\varphi`, with the classes
+  $`[\gamma] \in H_1(Y_{\varphi}; \mathbb{Z})` of its closed orbits, lives in
+  $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`, along the time period
+  $`N(c) = \int_c dt` ({name}`TauCeti.SmoothMappingTorus.timePeriodHom`), where it is the product of
+  the same local series substituted at {forward_lean}`t = e^[γ]`
+  ({name (full := TauCeti.SmoothMappingTorus)}`SmoothMappingTorus`.
+  {name (full := TauCeti.SmoothMappingTorus.orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative)}`orbitZeta_closedOrbitHomologyClass_eq_mapRingHom_tprod_fixedPointDerivative`).
 
 This file constructs the map of exponents between them and shows that it carries the second
 series to the first.
 
-**The cross map.** The cross product with the circuit class of the circle gives the additive map
-(`TauCeti.SmoothMappingTorus.circleCrossHom`)
+*The cross map.* The cross product with the circuit class of the circle gives the additive map
+({forward}`TauCeti.SmoothMappingTorus.circleCrossHom`)
 
-`χ : H₁(Y_φ; ℤ) → H₂(X_φ; ℤ)`,  `c ↦ -[ℝ / ℤ] × c`.
+$`\chi : H_1(Y_{\varphi}; \mathbb{Z}) \to H_2(X_{\varphi}; \mathbb{Z})`,
+$`c \mapsto -[\mathbb{R} / \mathbb{Z}] \times c`.
 
-The sign is that of the complex orientation of the orbit tori: the embedded pseudoholomorphic
-orbit torus `(ℝ / ℤ) × γ` over a closed orbit `γ` of least period has class `χ [γ]`
-(`TauCeti.SmoothMappingTorus.circleCrossHom_closedOrbitHomologyClass`), since its class is minus
-the class `[ℝ / ℤ] × [γ]` of the parametrized torus
-(`TauCeti.SmoothMappingTorus.uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus`).
+The sign is that of the complex orientation of the orbit tori: the embedded pseudoholomorphic orbit
+torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` over a closed orbit $`\gamma` of least period has
+class $`\chi [\gamma]`
+({forward}`TauCeti.SmoothMappingTorus.circleCrossHom_closedOrbitHomologyClass`), since its class is
+minus the class $`[\mathbb{R} / \mathbb{Z}] \times [\gamma]` of the parametrized torus
+({name}`TauCeti.SmoothMappingTorus.uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus`).
 
-**Areas are time periods.** The area of `χ c` is the time period of `c`
-(`TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_circleCrossHom`): the vertical form
-`ω_v` has zero period on the cross summand, and the period of `ds ∧ dt` on `[ℝ / ℤ] × c` is `N(c)`
-(`closedFormHomologyPeriod_wedgeTimeForm_singularHomologyCrossBilinear_fundamentalClass`). So
-`χ` is compatible with the two period homomorphisms, and pushing forward along it is a continuous
-ring map `Nov(K, H₁(Y_φ; ℤ), N) → Nov(K, H₂(X_φ; ℤ), area)` (`TauCeti.NovikovSeries.mapRingHom`).
+*Areas are time periods.* The area of $`\chi c` is the time period of $`c`
+({forward}`TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_circleCrossHom`): the vertical
+form $`\omega_v` has zero period on the cross summand, and the period of $`ds \land dt` on
+$`[\mathbb{R} / \mathbb{Z}] \times c` is $`N(c)`
+({name (full := TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_wedgeTimeForm_singularHomologyCrossBilinear_fundamentalClass)}`closedFormHomologyPeriod_wedgeTimeForm_singularHomologyCrossBilinear_fundamentalClass`).
+So $`\chi` is compatible with the two period homomorphisms, and pushing forward along it is a
+continuous ring map
+$`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N) \to \operatorname{Nov}(K, H_2(X_{\varphi}; \mathbb{Z}), \operatorname{area})`
+({name}`TauCeti.NovikovSeries.mapRingHom`).
 
-**The count.** Let `x i` be points on distinct periodic orbits of `φ`, of least periods `d i`, and
-let each orbit torus carry the four-twist weights of the label read off from its linearized return
-map `D i = d(φ^[d i])_(x i)`. When `M` is a surface, `σ` is nondegenerate and `φ` is nondegenerate
-up to every period, the generating series `∑_A Gr(A) e^A` of the counts of the configurations of
-these orbit tori is the image under `χ` of the integral Euler product of the closed orbits in
-`Nov(ℤ, H₁(Y_φ; ℤ), N)`
-(`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`),
-and over a `ℚ`-algebra `K` the image under `χ` of the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)`
-(`SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbitZeta`).
-For finitely many orbit tori no nondegeneracy is needed to push forward the product: the series
-of their counts is the image under `χ` of the product of their local series substituted at
-`t = e^[γ_(x i)]` (`TauCeti.SmoothMappingTorus.`
-`configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_torusWeightSeries`).
-When the `x i` are one point on each periodic orbit and `M` is compact, this is the image under
-`χ` of `exp (∑_{n > 0} ∑_{φ^[n] y = y} sgn det (1 - d(φ^[n])_y) / n · e^[γ_(y, n)])`, a sum over
-the fixed points of the iterates of `φ`
-(`SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_exp`).
-In this form the series of the count of `X_φ` is the pushforward along `χ` of a series indexed by
-the classes of `H₁(Y_φ; ℤ)`, torsion included, as the zeta function of `φ` is.
+*The count.* Let $`x_i` be points on distinct periodic orbits of $`\varphi`, of least periods
+$`d_i`, and let each orbit torus carry the four-twist weights of the label read off from its
+linearized return map $`D_i = d(\varphi^{[d_i]})_{x_i}`. When $`M` is a surface, $`\sigma` is
+nondegenerate and $`\varphi` is nondegenerate up to every period, the generating series
+$`\sum_A \operatorname{Gr}(A) e^A` of the counts of the configurations of these orbit tori is the
+image under $`\chi` of the integral Euler product of the closed orbits in
+$`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)`
+({forward}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`),
+and over a $`\mathbb{Q}`-algebra $`K` the image under $`\chi` of the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d_i \cdot n]})_{x_i}) e^{n [\gamma_{x_i}]} / n\right)`
+({forward (full := TauCeti.SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbitZeta)}`SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbitZeta`).
+For finitely many orbit tori no nondegeneracy is needed to push forward the product: the series of
+their counts is the image under $`\chi` of the product of their local series substituted at
+$`t = e^{[\gamma_{x_i}]}` ({name (full := TauCeti.SmoothMappingTorus)}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_torusWeightSeries)}`configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_torusWeightSeries`).
+When the $`x_i` are one point on each periodic orbit and $`M` is compact, this is the image under
+$`\chi` of
+$`\exp\left(\sum_{n > 0} \sum_{\varphi^{[n]}(y) = y} \operatorname{sgn} \det(1 - d(\varphi^{[n]})_y) / n \cdot e^{[\gamma_{y, n}]}\right)`,
+a sum over the fixed points of the iterates of $`\varphi`
+({forward (full := TauCeti.SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_exp)}`SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_exp`).
+In this form the series of the count of $`X_{\varphi}` is the pushforward along $`\chi` of a series
+indexed by the classes of $`H_1(Y_{\varphi}; \mathbb{Z})`, torsion included, as the zeta function of
+$`\varphi` is.
 
-**The counts by classes of `H₁`.** The cross map is injective, torsion classes included
-(`TauCeti.SmoothMappingTorus.circleCrossHom_injective`), by the Künneth splitting of the homology
-of a product with a circle
-(`TopCat.injective_singularHomologyCrossBilinear_addCircleFundamentalClass`). A pushforward along
-an injective map of exponents moves each coefficient to the image exponent and vanishes off its
-range, so the identities of series become identities of the individual counts. The weighted count
-in the class `χ c` of the orbit tori is the coefficient at `c` of the integral Euler product of the
-closed orbits
-(`TauCeti.SmoothMappingTorus.configurationCount_circleCrossHom_eq_coeff_eulerProduct`), and over a
-`ℚ`-algebra the coefficient at `c` of the orbit zeta function
-(`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`).
-For finitely many orbit tori the same holds when `M` is compact and `φ` is nondegenerate only up to
-a period `T`, at every class of time period at most `T`
-(`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_le`):
-below the period `T + 1` the zeta function agrees with the product of the local series.
-Whatever the weights, the count vanishes in every class outside the range of `χ`
-(`TauCeti.SmoothMappingTorus.configurationCount_eq_zero_of_notMem_range_circleCrossHom`), since the
-class of every orbit torus lies in it; by the Künneth splitting, these are the classes whose image
-in `H₂(Y_φ; ℤ)` does not vanish (`TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`). So
-the counts `Gr(A)` of the orbit tori of `X_φ` are indexed by the classes of `H₁(Y_φ; ℤ)`, torsion
-included, and there they are the coefficients of the zeta function of `φ`. The comparison of the
-labels of the orbit tori with the determinant signs of their twisted normal operators is not made
-here.
+*The counts by classes of $`H_1`.* The cross map is injective, torsion classes included
+({forward}`TauCeti.SmoothMappingTorus.circleCrossHom_injective`), by the Künneth splitting of the
+homology of a product with a circle
+({name}`TopCat.injective_singularHomologyCrossBilinear_addCircleFundamentalClass`). A pushforward
+along an injective map of exponents moves each coefficient to the image exponent and vanishes off
+its range, so the identities of series become identities of the individual counts. The weighted
+count in the class $`\chi c` of the orbit tori is the coefficient at $`c` of the integral Euler
+product of the closed orbits
+({forward}`TauCeti.SmoothMappingTorus.configurationCount_circleCrossHom_eq_coeff_eulerProduct`), and
+over a $`\mathbb{Q}`-algebra the coefficient at $`c` of the orbit zeta function
+({forward}`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`).
+For finitely many orbit tori the same holds when $`M` is compact and $`\varphi` is nondegenerate
+only up to a period $`T`, at every class of time period at most $`T`
+({forward}`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_le`):
+below the period $`T + 1` the zeta function agrees with the product of the local series. Whatever
+the weights, the count vanishes in every class outside the range of $`\chi`
+({forward}`TauCeti.SmoothMappingTorus.configurationCount_eq_zero_of_notMem_range_circleCrossHom`),
+since the class of every orbit torus lies in it; by the Künneth splitting, these are the classes
+whose image in $`H_2(Y_{\varphi}; \mathbb{Z})` does not vanish
+({forward}`TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`). So the counts
+$`\operatorname{Gr}(A)` of the orbit tori of $`X_{\varphi}` are indexed by the classes of
+$`H_1(Y_{\varphi}; \mathbb{Z})`, torsion included, and there they are the coefficients of the zeta
+function of $`\varphi`. The comparison of the labels of the orbit tori with the determinant signs of
+their twisted normal operators is not made here.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.circleCrossHom`: the cross map `c ↦ -[ℝ / ℤ] × c` from
-  `H₁(Y_φ; ℤ)` to `H₂((ℝ / ℤ) × Y_φ; ℤ)`.
+* {forward}`TauCeti.SmoothMappingTorus.circleCrossHom`: the cross map
+  $`c \mapsto -[\mathbb{R} / \mathbb{Z}] \times c` from $`H_1(Y_{\varphi}; \mathbb{Z})` to
+  $`H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.circleCrossHom_injective`: the cross map is injective.
-* `TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`: its range is the kernel of the
-  projection to `H₂(Y_φ; ℤ)`.
-* `TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_circleCrossHom`: the area of `χ c` is
-  the time period of `c`.
-* `TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_verticalForm_circleCrossHom`: the vertical
-  form `ω_v` has zero period on `χ c`.
-* `TauCeti.SmoothMappingTorus.circleCrossHom_closedOrbitHomologyClass`: `χ` sends the class of a
-  closed orbit of least period to the class of its embedded orbit torus.
-* `TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`:
+* {forward}`TauCeti.SmoothMappingTorus.circleCrossHom_injective`: the cross map is injective.
+* {forward}`TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`: its range is the kernel of the
+  projection to $`H_2(Y_{\varphi}; \mathbb{Z})`.
+* {forward}`TauCeti.SmoothMappingTorus.areaHom_suspensionClosedForm_circleCrossHom`: the area of
+  $`\chi c` is the time period of $`c`.
+* {forward}`TauCeti.SmoothMappingTorus.closedFormHomologyPeriod_verticalForm_circleCrossHom`: the
+  vertical form $`\omega_v` has zero period on $`\chi c`.
+* {forward}`TauCeti.SmoothMappingTorus.circleCrossHom_closedOrbitHomologyClass`: $`\chi` sends the
+  class of a closed orbit of least period to the class of its embedded orbit torus.
+* {forward}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`:
   the count of the orbit tori is the image of the integral Euler product of the closed orbits.
-* `TauCeti.SmoothMappingTorus.`
-  `configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_torusWeightSeries`:
-  with no nondegeneracy, the count of finitely many orbit tori is the image of the product of
-  their local series at the classes of the closed orbits.
-* `SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbitZeta`,
-  `SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_exp`: it is
-  the image of the orbit zeta function of `φ`, and of the exponential of the signed fixed points of
-  its iterates.
-* `TauCeti.SmoothMappingTorus.configurationCount_circleCrossHom_eq_coeff_eulerProduct`,
-  `TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`,
-  `TauCeti.SmoothMappingTorus.configurationCount_eq_zero_of_notMem_range_circleCrossHom`: the count
-  in the class `χ c` is the coefficient at `c` of the Euler product and of the zeta function, and
-  for any weights the count vanishes off the range of `χ`.
-* `TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_le`:
-  for finitely many orbit tori and a map nondegenerate up to period `T`, the same for the classes
-  of time period at most `T`.
+* {name (full := TauCeti.SmoothMappingTorus)}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_torusWeightSeries)}`configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_torusWeightSeries`:
+  with no nondegeneracy, the count of finitely many orbit tori is the image of the product of their
+  local series at the classes of the closed orbits.
+* {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbitZeta)}`SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbitZeta`,
+  {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_exp)}`SmoothMappingTorus.mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_exp`:
+  it is the image of the orbit zeta function of $`\varphi`, and of the exponential of the signed
+  fixed points of its iterates.
+* {forward}`TauCeti.SmoothMappingTorus.configurationCount_circleCrossHom_eq_coeff_eulerProduct`,
+  {forward}`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`,
+  {forward}`TauCeti.SmoothMappingTorus.configurationCount_eq_zero_of_notMem_range_circleCrossHom`:
+  the count in the class $`\chi c` is the coefficient at $`c` of the Euler product and of the zeta
+  function, and for any weights the count vanishes off the range of $`\chi`.
+* {forward}`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_le`:
+  for finitely many orbit tori and a map nondegenerate up to period $`T`, the same for the classes
+  of time period at most $`T`.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818--893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127--158 (the tori of the periodic orbits of a surface map and the zeta function).
 * M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory, Reidemeister torsion, and
   Seiberg–Witten invariants of 3-manifolds*, Topology 38 (1999), 861--888 (the zeta function
-  indexed by `H₁` of a mapping torus).
+  indexed by $`H_1` of a mapping torus).
 -/
 
 public section
@@ -157,10 +176,12 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
 /-! ### The cross map -/
 
 variable (φ) in
-/-- The **cross map** `χ : H₁(Y_φ; ℤ) → H₂((ℝ / ℤ) × Y_φ; ℤ)`, `c ↦ -[ℝ / ℤ] × c`: minus the cross
-product with the circuit class of the circle, read with coefficients `ℤ`. The sign makes `χ` send
-the class of a closed orbit of least period to the class of its embedded pseudoholomorphic orbit
-torus (`TauCeti.SmoothMappingTorus.circleCrossHom_closedOrbitHomologyClass`). -/
+/-- The *cross map*
+$`\chi : H_1(Y_{\varphi}; \mathbb{Z}) \to H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`,
+$`c \mapsto -[\mathbb{R} / \mathbb{Z}] \times c`: minus the cross product with the circuit class of
+the circle, read with coefficients $`\mathbb{Z}`. The sign makes $`\chi` send the class of a closed
+orbit of least period to the class of its embedded pseudoholomorphic orbit torus
+({forward}`TauCeti.SmoothMappingTorus.circleCrossHom_closedOrbitHomologyClass`). -/
 noncomputable def circleCrossHom :
     ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1 →+
       secondHomology (UnitAddCircle × SmoothMappingTorus φ) :=
@@ -182,7 +203,7 @@ theorem circleCrossHom_apply
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   [SigmaCompactSpace M] in
-/-- Read with integer coefficients, `χ c` is `-[ℝ / ℤ] × c`. -/
+/-- Read with integer coefficients, $`\chi c` is $`-[\mathbb{R} / \mathbb{Z}] \times c`. -/
 @[simp]
 theorem uliftIntHomologyIso_hom_circleCrossHom
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
@@ -193,8 +214,9 @@ theorem uliftIntHomologyIso_hom_circleCrossHom
   rw [circleCrossHom_apply, map_neg]
   exact congrArg Neg.neg (CategoryTheory.Iso.inv_hom_id_apply _ _)
 
-/-- **The area of `χ c` is the time period of `c`.** For a class `c ∈ H₁(Y_φ; ℤ)`, the area
-`-⟨[Ω], χ c⟩` of `χ c = -[ℝ / ℤ] × c` is the time period `N(c) = ∫_c dt`. -/
+/-- *The area of $`\chi c` is the time period of {lean}`c`.* For a class
+$`c \in H_1(Y_{\varphi}; \mathbb{Z})`, the area $`-\langle[\Omega], \chi c\rangle` of
+$`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` is the time period $`N(c) = \int_c dt`. -/
 @[simp]
 theorem areaHom_suspensionClosedForm_circleCrossHom
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (hσc : σ.IsClosed)
@@ -203,8 +225,9 @@ theorem areaHom_suspensionClosedForm_circleCrossHom
   rw [areaHom_apply, uliftIntHomologyIso_hom_circleCrossHom, map_neg, neg_neg,
     closedFormHomologyPeriod_suspensionClosedForm_singularHomologyCrossBilinear_fundamentalClass]
 
-/-- **The vertical form has zero period on `χ c`.** For a class `c ∈ H₁(Y_φ; ℤ)`, the fiber form
-`ω_v` has zero period on `χ c = -[ℝ / ℤ] × c`. -/
+/-- *The vertical form has zero period on $`\chi c`.* For a class
+$`c \in H_1(Y_{\varphi}; \mathbb{Z})`, the fiber form $`\omega_v` has zero period on
+$`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c`. -/
 theorem closedFormHomologyPeriod_verticalForm_circleCrossHom
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (hσc : σ.IsClosed)
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
@@ -218,9 +241,9 @@ theorem closedFormHomologyPeriod_verticalForm_circleCrossHom
 variable (φ) in
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   [SigmaCompactSpace M] in
-/-- **The cross map is injective**, torsion classes included: by the Künneth splitting of
-`H₂((ℝ / ℤ) × Y_φ; ℤ)`, crossing with the circuit class of the circle is injective on
-`H₁(Y_φ; ℤ)`. -/
+/-- *The cross map is injective*, torsion classes included: by the Künneth splitting of
+$`H_2((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})`, crossing with the circuit class of
+the circle is injective on $`H_1(Y_{\varphi}; \mathbb{Z})`. -/
 theorem circleCrossHom_injective : Function.Injective (circleCrossHom φ) := fun c c' h ↦ by
   have h' := congrArg
     (uliftIntHomologyIso (TopCat.of (UnitAddCircle × SmoothMappingTorus φ)) 2).hom.hom h
@@ -232,9 +255,10 @@ theorem circleCrossHom_injective : Function.Injective (circleCrossHom φ) := fun
 variable (φ) in
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   [SigmaCompactSpace M] in
-/-- **The range of the cross map is the kernel of the projection.** A class `A ∈ H₂(X_φ; ℤ)` is
-`χ c` for some `c ∈ H₁(Y_φ; ℤ)` exactly when its image in `H₂(Y_φ; ℤ)` under the projection
-`pr₂ : X_φ → Y_φ` vanishes. -/
+/-- *The range of the cross map is the kernel of the projection.* A class
+$`A \in H_2(X_{\varphi}; \mathbb{Z})` is $`\chi c` for some $`c \in H_1(Y_{\varphi}; \mathbb{Z})`
+exactly when its image in $`H_2(Y_{\varphi}; \mathbb{Z})` under the projection
+$`pr_2 : X_{\varphi} \to Y_{\varphi}` vanishes. -/
 theorem mem_range_circleCrossHom_iff (A : secondHomology (UnitAddCircle × SmoothMappingTorus φ)) :
     A ∈ range (circleCrossHom φ) ↔
       (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj
@@ -278,11 +302,12 @@ variable {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ} {hσc : σ.IsClose
     (UnitAddCircle × SmoothMappingTorus φ)}
 
 omit [SigmaCompactSpace M] in
-/-- **The cross map sends a closed orbit to its embedded orbit torus.** Let `x` be a periodic point
-of `φ` of least period `d > 0`, and `J` an almost complex structure on `(ℝ / ℤ) × Y_φ` sending
-`∂_s` to the suspension vector field `T` along the orbit torus of `x`. Then `χ` sends the class
-`[γ_x]` of the closed orbit of `x` to the class of the embedded `J`-holomorphic image
-`(ℝ / ℤ) × γ_x`. -/
+/-- *The cross map sends a closed orbit to its embedded orbit torus.* Let {lean}`x` be a periodic
+point of {lean}`φ` of least period $`d > 0`, and {lean}`J` an almost complex structure on
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` sending $`\partial_s` to the suspension vector field
+$`T` along the orbit torus of {lean}`x`. Then $`\chi` sends the class $`[\gamma_x]` of the closed
+orbit of {lean}`x` to the class of the embedded {lean}`J`-holomorphic image
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma_x`. -/
 theorem circleCrossHom_closedOrbitHomologyClass [I.Boundaryless] {d : ℕ} {x : M}
     (hx : IsPeriodicPt φ d x) (hd : 0 < d) (hmin : minimalPeriod φ x = d)
     (hJ : ∀ y ∈ range (orbitTorus φ hx),
@@ -326,15 +351,19 @@ private theorem tendsto_timePeriodHom_closedOrbitHomologyClass_of_finite [I.Boun
     areaHom_suspensionClosedForm_circleCrossHom]
 
 include hφ hd hmin horb hJ in
-/-- **The count of the orbit tori is the image of the Euler product of the closed orbits.** Let `φ`
-be a diffeomorphism of a surface preserving a closed nondegenerate two-form `σ`, nondegenerate up to
-every period, and let `x i` be points on distinct periodic orbits, of least periods `d i > 0`, with
-linearized return maps `D i = d(φ^[d i])_(x i)`. Let each orbit torus carry the four-twist weights
-of the label read off from `D i`, and `J` send `∂_s` to `T` along the orbit tori. Then the
-generating series `∑_A Gr(A) e^A` of the weighted counts of the configurations of these orbit
-tori, in `Nov(ℤ, H₂(X_φ; ℤ), area)`, is the image under the cross map `χ` of the Euler product
-`∏ᵢ (1 - σ' i e^[γ_(x i)]) ^ (-(ε i σ' i))` of the closed orbits in `Nov(ℤ, H₁(Y_φ; ℤ), N)`, with
-`ε i = sgn det (1 - D i)` and `σ' i = -1` if `det (1 + D i) < 0`, `σ' i = 1` otherwise. -/
+/-- *The count of the orbit tori is the image of the Euler product of the closed orbits.* Let
+{lean}`φ` be a diffeomorphism of a surface preserving a closed nondegenerate two-form {lean}`σ`,
+nondegenerate up to every period, and let $`x_i` be points on distinct periodic orbits, of least
+periods $`d_i > 0`, with linearized return maps $`D_i = d(\varphi^{[d_i]})_{x_i}`. Let each orbit
+torus carry the four-twist weights of the label read off from $`D_i`, and {lean}`J` send
+$`\partial_s` to $`T` along the orbit tori. Then the generating series
+$`\sum_A \operatorname{Gr}(A) e^A` of the weighted counts of the configurations of these orbit tori,
+in $`\operatorname{Nov}(\mathbb{Z}, H_2(X_{\varphi}; \mathbb{Z}), \operatorname{area})`, is the
+image under the cross map $`\chi` of the Euler product
+$`\prod_i (1 - \sigma'_i e^{[\gamma_{x_i}]})^{-(\varepsilon_i \sigma'_i)}` of the closed orbits in
+$`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)`, with
+$`\varepsilon_i = \operatorname{sgn} \det(1 - D_i)` and $`\sigma' i = -1` if $`\det(1 + D(i)) < 0`,
+$`\sigma' i = 1` otherwise. -/
 theorem configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct [I.Boundaryless]
     (hE : Module.finrank ℝ E = 2) (hσn : σ.IsNondegenerate)
     (hw : ∀ i, w (range (orbitTorus φ (hxd i))) =
@@ -368,15 +397,17 @@ theorem configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct [I.
   exact (circleCrossHom_closedOrbitHomologyClass (hxd i) (hd i) (hmin i) (hJ i)).symm
 
 include hd hmin horb hJ in
-/-- **The count of finitely many orbit tori is the image of the product of their local series.**
-Let `x i`, for `i` in a finite type, be points of least periods `d i > 0` on distinct periodic
-orbits of `φ`, let `J` send `∂_s` to the suspension vector field along their orbit tori, and let
-the orbit torus of each `x i` carry the four-twist weights of the label read off from its
-linearized return map `D i = d(φ^[d i])_(x i)`. Then the generating series `∑_A Gr(A) e^A` of the
-weighted counts of the configurations of these orbit tori, in `Nov(ℤ, H₂(X_φ; ℤ), area)`, is the
-image under the cross map `χ` of the product over `i` of their local series, substituted at
-`t = e^[γ_(x i)]` for the classes of the closed orbits in `Nov(ℤ, H₁(Y_φ; ℤ), N)`. No
-nondegeneracy of `φ` is needed. -/
+/-- *The count of finitely many orbit tori is the image of the product of their local series.* Let
+$`x_i`, for $`i` in a finite type, be points of least periods $`d_i > 0` on distinct periodic orbits
+of {lean}`φ`, let {lean}`J` send $`\partial_s` to the suspension vector field along their orbit
+tori, and let the orbit torus of each $`x_i` carry the four-twist weights of the label read off from
+its linearized return map $`D_i = d(\varphi^{[d_i]})_{x_i}`. Then the generating series
+$`\sum_A \operatorname{Gr}(A) e^A` of the weighted counts of the configurations of these orbit tori,
+in $`\operatorname{Nov}(\mathbb{Z}, H_2(X_{\varphi}; \mathbb{Z}), \operatorname{area})`, is the
+image under the cross map $`\chi` of the product over $`i` of their local series, substituted at
+$`t = e^{[\gamma_{x_i}]}` for the classes of the closed orbits in
+$`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)`. No nondegeneracy of {lean}`φ` is
+needed. -/
 theorem
 configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_torusWeightSeries
     [I.Boundaryless] [Finite ι]
@@ -409,13 +440,13 @@ configurationCountSeries_range_orbitTorus_eq_mapRingHom_tprod_ofPowerSeries_toru
   exact (circleCrossHom_closedOrbitHomologyClass (hxd i) (hd i) (hmin i) (hJ i)).symm
 
 include hφ hd hmin horb hJ in
-/-- **The count of the orbit tori is the image of the orbit zeta function.** Under the hypotheses
-of
-`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`,
-over any `ℚ`-algebra `K` the generating series `∑_A Gr(A) e^A` of the weighted counts of the
-configurations of the orbit tori is the image under the cross map `χ` of the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` of the closed orbits
-in `Nov(K, H₁(Y_φ; ℤ), N)`. -/
+/-- *The count of the orbit tori is the image of the orbit zeta function.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`,
+over any $`\mathbb{Q}`-algebra {lean}`K` the generating series $`\sum_A \operatorname{Gr}(A) e^A` of
+the weighted counts of the configurations of the orbit tori is the image under the cross map $`\chi`
+of the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d_i \cdot n]})_{x_i}) e^{n [\gamma_{x_i}]} / n\right)`
+of the closed orbits in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`. -/
 theorem mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbitZeta
     [I.Boundaryless] (hE : Module.finrank ℝ E = 2) (hσn : σ.IsNondegenerate)
     (hw : ∀ i, w (range (orbitTorus φ (hxd i))) =
@@ -441,12 +472,14 @@ theorem mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_orbit
   exact (circleCrossHom_closedOrbitHomologyClass (hxd i) (hd i) (hmin i) (hJ i)).symm
 
 include hφ hd hmin horb hJ hpos hfin in
-/-- **The counts of the orbit tori by classes of `H₁(Y_φ; ℤ)`.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`,
-for every class `c ∈ H₁(Y_φ; ℤ)`, torsion classes included, the weighted count `Gr(χ c)` of the
-configurations of the orbit tori in the class `χ c = -[ℝ / ℤ] × c` is the coefficient at `c` of the
-Euler product `∏ᵢ (1 - σ' i e^[γ_(x i)]) ^ (-(ε i σ' i))` of the closed orbits in
-`Nov(ℤ, H₁(Y_φ; ℤ), N)`. -/
+/-- *The counts of the orbit tori by classes of $`H_1(Y_{\varphi}; \mathbb{Z})`.* Under the
+hypotheses of
+{name}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`,
+for every class $`c \in H_1(Y_{\varphi}; \mathbb{Z})`, torsion classes included, the weighted count
+$`\operatorname{Gr}(\chi c)` of the configurations of the orbit tori in the class
+$`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` is the coefficient at {lean}`c` of the Euler product
+$`\prod_i (1 - \sigma'_i e^{[\gamma_{x_i}]})^{-(\varepsilon_i \sigma'_i)}` of the closed orbits in
+$`\operatorname{Nov}(\mathbb{Z}, H_1(Y_{\varphi}; \mathbb{Z}), N)`. -/
 theorem configurationCount_circleCrossHom_eq_coeff_eulerProduct [I.Boundaryless]
     (hE : Module.finrank ℝ E = 2) (hσn : σ.IsNondegenerate)
     (hw : ∀ i, w (range (orbitTorus φ (hxd i))) =
@@ -477,12 +510,14 @@ theorem configurationCount_circleCrossHom_eq_coeff_eulerProduct [I.Boundaryless]
 
 omit [SigmaCompactSpace M] in
 include hd hmin hJ in
-/-- **The orbit tori have no count off the range of the cross map.** Let `x i` be periodic points
-of `φ` of least periods `d i > 0`, and `J` send `∂_s` to `T` along their orbit tori. Then, whatever
-the weights, the weighted count of the configurations of these orbit tori vanishes in every class
-`A ∈ H₂(X_φ; ℤ)` that is not of the form `χ c = -[ℝ / ℤ] × c` for a class `c ∈ H₁(Y_φ; ℤ)`, that is
-(`TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`), whose image in `H₂(Y_φ; ℤ)` does not
-vanish: the class of every orbit torus is in the range of `χ`. -/
+/-- *The orbit tori have no count off the range of the cross map.* Let $`x_i` be periodic points of
+{lean}`φ` of least periods $`d_i > 0`, and {lean}`J` send $`\partial_s` to $`T` along their orbit
+tori. Then, whatever the weights, the weighted count of the configurations of these orbit tori
+vanishes in every class $`A \in H_2(X_{\varphi}; \mathbb{Z})` that is not of the form
+$`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` for a class $`c \in H_1(Y_{\varphi}; \mathbb{Z})`,
+that is ({name}`TauCeti.SmoothMappingTorus.mem_range_circleCrossHom_iff`), whose image in
+$`H_2(Y_{\varphi}; \mathbb{Z})` does not vanish: the class of every orbit torus is in the range of
+$`\chi`. -/
 theorem configurationCount_eq_zero_of_notMem_range_circleCrossHom [I.Boundaryless] {R : Type*}
     [CommSemiring R] {w : Set (UnitAddCircle × SmoothMappingTorus φ) → ℕ → R}
     {A : secondHomology (UnitAddCircle × SmoothMappingTorus φ)}
@@ -495,14 +530,15 @@ theorem configurationCount_eq_zero_of_notMem_range_circleCrossHom [I.Boundaryles
   exact ⟨_, circleCrossHom_closedOrbitHomologyClass (hxd i) (hd i) (hmin i) (hJ i)⟩
 
 include hφ hd hmin horb hJ hpos hfin in
-/-- **The counts of the orbit tori are the coefficients of the zeta function.** Under the
-hypotheses of
-`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`,
-over any `ℚ`-algebra `K` and for every class `c ∈ H₁(Y_φ; ℤ)`, torsion classes included, the
-weighted count `Gr(χ c)` of the configurations of the orbit tori in the class
-`χ c = -[ℝ / ℤ] × c` is the coefficient at `c` of the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` of the closed orbits
-in `Nov(K, H₁(Y_φ; ℤ), N)`. -/
+/-- *The counts of the orbit tori are the coefficients of the zeta function.* Under the hypotheses
+of
+{name}`TauCeti.SmoothMappingTorus.configurationCountSeries_range_orbitTorus_eq_mapRingHom_eulerProduct`,
+over any $`\mathbb{Q}`-algebra {lean}`K` and for every class $`c \in H_1(Y_{\varphi}; \mathbb{Z})`,
+torsion classes included, the weighted count $`\operatorname{Gr}(\chi c)` of the configurations of
+the orbit tori in the class $`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` is the coefficient at
+{lean}`c` of the orbit zeta function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d_i \cdot n]})_{x_i}) e^{n [\gamma_{x_i}]} / n\right)`
+of the closed orbits in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`. -/
 theorem intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta [I.Boundaryless]
     (hE : Module.finrank ℝ E = 2) (hσn : σ.IsNondegenerate)
     (hw : ∀ i, w (range (orbitTorus φ (hxd i))) =
@@ -529,17 +565,20 @@ theorem intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta [I.Boundary
 
 variable (hσ) in
 include hσ hd hmin horb hJ in
-/-- **Below a period cutoff, the counts of finitely many orbit tori are coefficients of the zeta
-function.** Let `φ` be a diffeomorphism of a compact surface preserving a closed nondegenerate
-two-form `σ`, nondegenerate up to period `T`. Let `x i`, for `i` in a finite type, be points of
-least periods `d i > 0` on distinct periodic orbits, let `J` send `∂_s` to the suspension vector
-field along their orbit tori, and let the orbit torus of each `x i` carry the four-twist weights of
-the label read off from its linearized return map `D i = d(φ^[d i])_(x i)`. Then over any
-`ℚ`-algebra `K` and for every class `c ∈ H₁(Y_φ; ℤ)` of time period at most `T`, torsion classes
-included, the weighted count of the configurations of these orbit tori in the class
-`χ c = -[ℝ / ℤ] × c` is the coefficient at `c` of the orbit zeta function
-`exp (∑ᵢ ∑_{n ≥ 1} sgn det (1 - d(φ^[d i * n])_(x i)) e^(n [γ_(x i)]) / n)` of the `x i` in
-`Nov(K, H₁(Y_φ; ℤ), N)`. Periodic points of period above `T` may be degenerate. -/
+/-- *Below a period cutoff, the counts of finitely many orbit tori are coefficients of the zeta
+function.* Let {lean}`φ` be a diffeomorphism of a compact surface preserving a closed nondegenerate
+two-form {lean}`σ`, nondegenerate up to period {lean}`T`. Let $`x_i`, for $`i` in a finite type, be
+points of least periods $`d_i > 0` on distinct periodic orbits, let {lean}`J` send $`\partial_s` to
+the suspension vector field along their orbit tori, and let the orbit torus of each $`x_i` carry the
+four-twist weights of the label read off from its linearized return map
+$`D_i = d(\varphi^{[d_i]})_{x_i}`. Then over any $`\mathbb{Q}`-algebra {lean}`K` and for every class
+$`c \in H_1(Y_{\varphi}; \mathbb{Z})` of time period at most {lean}`T`, torsion classes included,
+the weighted count of the configurations of these orbit tori in the class
+$`\chi c = -[\mathbb{R} / \mathbb{Z}] \times c` is the coefficient at {lean}`c` of the orbit zeta
+function
+$`\exp\left(\sum_i \sum_{n \ge 1} \operatorname{sgn} \det(1 - d(\varphi^{[d_i \cdot n]})_{x_i}) e^{n [\gamma_{x_i}]} / n\right)`
+of the $`x_i` in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`. Periodic points of
+period above {lean}`T` may be degenerate. -/
 theorem intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_le [I.Boundaryless]
     [Finite ι] [CompactSpace M] {T : ℕ} (hφT : IsNondegenerateUpToPeriod I φ T)
     (hE : Module.finrank ℝ E = 2) (hσc : σ.IsClosed) (hσn : σ.IsNondegenerate)
@@ -579,15 +618,16 @@ theorem intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_le [I.Bo
   simp
 
 include hφ hd hmin hJ in
-/-- **The count of the orbit tori as the image of a sum over fixed points.** Let `φ` be a
-diffeomorphism of a compact surface preserving a closed nondegenerate two-form `σ`, nondegenerate up
-to every period, and let `x i` be points of least periods `d i > 0` such that every periodic point
-of `φ` lies on the orbit of exactly one `x i`. Let each orbit torus carry the four-twist weights of
-the label read off from its linearized return map, and `J` send `∂_s` to `T` along the orbit tori.
-Then over any `ℚ`-algebra `K` the generating series `∑_A Gr(A) e^A` of the weighted counts of the
-configurations of the orbit tori is the image under the cross map `χ` of
-`exp (∑_{n > 0} ∑_{φ^[n] y = y} sgn det (1 - d(φ^[n])_y) / n · e^[γ_(y, n)])` in
-`Nov(K, H₁(Y_φ; ℤ), N)`. -/
+/-- *The count of the orbit tori as the image of a sum over fixed points.* Let {lean}`φ` be a
+diffeomorphism of a compact surface preserving a closed nondegenerate two-form {lean}`σ`,
+nondegenerate up to every period, and let $`x_i` be points of least periods $`d_i > 0` such that
+every periodic point of {lean}`φ` lies on the orbit of exactly one $`x_i`. Let each orbit torus
+carry the four-twist weights of the label read off from its linearized return map, and {lean}`J`
+send $`\partial_s` to $`T` along the orbit tori. Then over any $`\mathbb{Q}`-algebra {lean}`K` the
+generating series $`\sum_A \operatorname{Gr}(A) e^A` of the weighted counts of the configurations of
+the orbit tori is the image under the cross map $`\chi` of
+$`\exp\left(\sum_{n > 0} \sum_{\varphi^{[n]}(y) = y} \operatorname{sgn} \det(1 - d(\varphi^{[n]})_y) / n \cdot e^{[\gamma_{y, n}]}\right)`
+in $`\operatorname{Nov}(K, H_1(Y_{\varphi}; \mathbb{Z}), N)`. -/
 theorem mapRingHom_configurationCountSeries_range_orbitTorus_eq_mapRingHom_exp [CompactSpace M]
     [I.Boundaryless] (hrep : ∀ y ∈ periodicPts φ, ∃! i, ∃ j, (⇑φ)^[j] (x i) = y)
     (hE : Module.finrank ℝ E = 2) (hσn : σ.IsNondegenerate)

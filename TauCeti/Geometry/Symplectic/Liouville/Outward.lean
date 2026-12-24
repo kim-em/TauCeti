@@ -11,49 +11,56 @@ public import TauCeti.Geometry.Symplectic.Manifold.LiouvilleMeasure
 import TauCeti.Geometry.Manifold.VectorField.Transverse
 import TauCeti.Geometry.Symplectic.ExistsCompatible
 import TauCeti.Geometry.Symplectic.Liouville.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Liouville field transverse to a connected hypersurface points outwards
 
-Let `ω` be a nondegenerate two-form on a finite-dimensional manifold `M` without boundary, with a
-primitive `α`, `dα = ω`, and let `Z` be its Liouville field, `ι_Z ω = α`, assumed complete. Let
-`W = {f ≤ c}` be compact, with `f` smooth along the level `Σ = f⁻¹(c)`, and suppose that `Z` is
-transverse to `Σ`, `df(Z) ≠ 0` there. Then `Z` points into `W` along some components of `Σ` and out
-of it along the others. If `Σ` is connected, it points outwards everywhere, so `W` is a Liouville
-domain (`TauCeti.isLiouvilleDomain_setOf_le_of_isPreconnected`): the outward direction, part of
-the definition of a Liouville domain `TauCeti.IsLiouvilleDomain`, follows from transversality.
+Let $`\omega` be a nondegenerate two-form on a finite-dimensional manifold $`M` without boundary,
+with a primitive $`\alpha`, $`d\alpha = \omega`, and let $`Z` be its Liouville field,
+$`\iota_Z \omega = \alpha`, assumed complete. Let $`W = \{f \le c\}` be compact, with $`f` smooth
+along the level $`\Sigma = f^{-1}(c)`, and suppose that $`Z` is transverse to $`\Sigma`,
+$`df(Z) \ne 0` there. Then $`Z` points into $`W` along some components of $`\Sigma` and out of it
+along the others. If $`\Sigma` is connected, it points outwards everywhere, so $`W` is a Liouville
+domain ({forward}`TauCeti.isLiouvilleDomain_setOf_le_of_isPreconnected`): the outward direction,
+part of the definition of a Liouville domain {name}`TauCeti.IsLiouvilleDomain`, follows from
+transversality.
 
-The argument is by volume. On a preconnected level crossed transversally, `df(Z)` has a constant
-sign (`TauCeti.forall_pos_or_forall_neg_mvfderiv_of_isPreconnected`). If `Z` pointed into `W`
-along `Σ`, the forward flow `ψ` of `Z` would carry `W` into itself
-(`TauCeti.apply_flowOf_lt_of_apply_le`). But a Liouville flow expands volume: since
-`ψₜ^* ω = e^t ω`, it multiplies the Liouville measure `|ωⁿ / n!|` by `e^{n t}`
-(`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_globalFlow`), and a compact set with
-nonempty interior has finite positive Liouville measure. So no such set is carried into itself by
-a Liouville flow in positive time (`TauCeti.IsLiouvilleVectorField.not_mapsTo_globalFlow`). This
-replaces the usual appeal to Stokes' theorem, `∫_Σ ι_Z(ωⁿ) = n ∫_W ωⁿ > 0`.
+The argument is by volume. On a preconnected level crossed transversally, $`\operatorname{df}(Z)`
+has a constant sign ({name}`TauCeti.forall_pos_or_forall_neg_mvfderiv_of_isPreconnected`). If $`Z`
+pointed into $`W` along $`\Sigma`, the forward flow $`\psi` of $`Z` would carry $`W` into itself
+({name}`TauCeti.apply_flowOf_lt_of_apply_le`). But a Liouville flow expands volume: since
+$`\psi_t^* \omega = e^t \omega`, it multiplies the Liouville measure $`|\omega^n / n!|` by
+$`e^{n t}` ({forward}`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_globalFlow`), and a
+compact set with nonempty interior has finite positive Liouville measure. So no such set is carried
+into itself by a Liouville flow in positive time
+({forward}`TauCeti.IsLiouvilleVectorField.not_mapsTo_globalFlow`). This replaces the usual appeal to
+Stokes' theorem, $`\int_{\Sigma} \iota_Z(\omega^n) = n \int_W \omega^n > 0`.
 
 Connectedness cannot be dropped. In the cotangent bundle of a closed manifold with the Liouville
-field `p ∂_p`, the shell `{1/2 ≤ |p| ≤ 2}` is compact, and its boundary, two cosphere bundles, is
-transverse to `p ∂_p`, which points into the shell along the inner one.
+field $`p \, \partial_p`, the shell $`\{1/2 \le |p| \le 2\}` is compact, and its boundary, two
+cosphere bundles, is transverse to $`p \, \partial_p`, which points into the shell along the inner
+one.
 
-The Liouville measure is built on Lindelöf manifolds, hence the Lindelöf hypothesis on `M`.
+The Liouville measure is built on Lindelöf manifolds, hence the Lindelöf hypothesis on $`M`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_globalFlow`: the time-`t` map of a
-  complete Liouville flow multiplies the Liouville measure by `e^{n t}` (the global-flow form of
-  `TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_flowOf`).
-* `TauCeti.IsLiouvilleVectorField.not_mapsTo_globalFlow`: no compact set with nonempty interior is
-  carried into itself by a Liouville flow in positive time.
-* `TauCeti.isLiouvilleDomain_setOf_le_of_isPreconnected`: a compact sublevel set whose level is
-  preconnected and transverse to a complete Liouville field is a Liouville domain.
+* {forward}`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_globalFlow`: the time-$`t` map of
+  a complete Liouville flow multiplies the Liouville measure by $`e^{n t}` (the global-flow form of
+  {name}`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_flowOf`).
+* {forward}`TauCeti.IsLiouvilleVectorField.not_mapsTo_globalFlow`: no compact set with nonempty
+  interior is carried into itself by a Liouville flow in positive time.
+* {forward}`TauCeti.isLiouvilleDomain_setOf_le_of_isPreconnected`: a compact sublevel set whose
+  level is preconnected and transverse to a complete Liouville field is a Liouville domain.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Remark 1.3.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 3.5 (hypersurfaces of contact type).
 -/
 
@@ -75,10 +82,11 @@ section Volume
 variable [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
   {ω : SmoothTwoForm I M}
 
-/-- **A Liouville flow expands the Liouville measure.** Let `Z` be a complete `C¹` Liouville
-vector field of the smooth two-form `ω`, `L_Z ω = ω`, on a Lindelöf manifold of dimension `2 * n`.
-The time-`t` map `ψₜ` of its flow satisfies `ψₜ^* ω = e^t ω`, so it multiplies the Liouville
-measure `|ωⁿ / n!|` by `e^{n t}`: `μ(ψₜ(s)) = e^{n t} μ(s)` for every set `s`. -/
+/-- *A Liouville flow expands the Liouville measure.* Let {lean}`Z` be a complete $`C^1` Liouville
+vector field of the smooth two-form {lean}`ω`, $`L_Z \omega = \omega`, on a Lindelöf manifold of
+dimension $`2 \cdot n`. The time-{lean}`t` map $`\psi_t` of its flow satisfies
+$`\psi_t^* \omega = e^t \omega`, so it multiplies the Liouville measure $`|\omega^n / n!|` by
+$`e^{n t}`: $`\mu(\psi_t(s)) = e^{n t} \mu(s)` for every set {lean}`s`. -/
 theorem IsLiouvilleVectorField.liouvilleMeasure_image_globalFlow [MeasurableSpace M]
     [BorelSpace M] [LindelofSpace M] {n : ℕ} [Fact (finrank ℝ E = 2 * n)]
     (hZω : IsLiouvilleVectorField ω.val Z) (hc : IsCompleteVectorField Z)
@@ -88,10 +96,10 @@ theorem IsLiouvilleVectorField.liouvilleMeasure_image_globalFlow [MeasurableSpac
   rw [← flowOf_eq_globalFlow hZ hc]
   exact hZω.liouvilleMeasure_image_flowOf hc hZ t s
 
-/-- **No compact set is carried into itself by a Liouville flow.** Let `ω` be a nondegenerate
-smooth two-form on a Lindelöf manifold of positive dimension, and `Z` a complete `C¹` Liouville
-vector field of `ω`. Its flow expands the Liouville measure, so for `t > 0` the time-`t` map does
-not carry a compact set with nonempty interior into itself. -/
+/-- *No compact set is carried into itself by a Liouville flow.* Let {lean}`ω` be a nondegenerate
+smooth two-form on a Lindelöf manifold of positive dimension, and {lean}`Z` a complete $`C^1`
+Liouville vector field of {lean}`ω`. Its flow expands the Liouville measure, so for $`t > 0` the
+time-{lean}`t` map does not carry a compact set with nonempty interior into itself. -/
 theorem IsLiouvilleVectorField.not_mapsTo_globalFlow [LindelofSpace M] [Nontrivial E]
     (hω : ω.IsNondegenerate) (hZω : IsLiouvilleVectorField ω.val Z) (hc : IsCompleteVectorField Z)
     (hZ : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, Z y⟩ : TangentBundle I M))) {K : Set M}
@@ -127,12 +135,13 @@ section Domain
 variable [IsManifold I (⊤ : ℕ∞) M] [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M]
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {f : M → ℝ} {c : ℝ}
 
-/-- **A Liouville field transverse to a connected level points outwards.** Let `ω` be a
-nondegenerate two-form on a Lindelöf manifold without boundary, `α` a primitive, `dα = ω`, and
-`Z` its Liouville field, `ι_Z ω = α`, smooth and complete. Let `W = {f ≤ c}` be compact, with `f`
-continuous, smooth along the level `f⁻¹(c)`, and `Z` transverse to that level, `df(Z) ≠ 0` there.
-If the level is preconnected, then `Z` points out of `W` along it, so `W` is a Liouville domain.
-Without connectedness this fails: `Z` may point into `W` along some components of the level. -/
+/-- *A Liouville field transverse to a connected level points outwards.* Let {lean}`ω` be a
+nondegenerate two-form on a Lindelöf manifold without boundary, {lean}`α` a primitive,
+$`d\alpha = \omega`, and {lean}`Z` its Liouville field, $`\iota_Z \omega = \alpha`, smooth and
+complete. Let $`W = \{f \le c\}` be compact, with {lean}`f` continuous, smooth along the level
+$`f^{-1}(c)`, and {lean}`Z` transverse to that level, $`df(Z) \ne 0` there. If the level is
+preconnected, then {lean}`Z` points out of $`W` along it, so $`W` is a Liouville domain. Without
+connectedness this fails: {lean}`Z` may point into $`W` along some components of the level. -/
 theorem isLiouvilleDomain_setOf_le_of_isPreconnected [LindelofSpace M] (hω : ω.IsNondegenerate)
     (hdα : mextDeriv α.val = ω.val) (hZ : ContMDiff I I.tangent (⊤ : ℕ∞) (T% Z))
     (hZα : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) (hf : Continuous f)

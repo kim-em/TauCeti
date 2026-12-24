@@ -9,37 +9,45 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
 import TauCeti.Geometry.Manifold.Complex.Isothermal
 import TauCeti.Geometry.Manifold.Sobolev.Pseudoholomorphic.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smoothness of `C¹` pseudoholomorphic curves from almost complex surfaces
+# Smoothness of $`C^1` pseudoholomorphic curves from almost complex surfaces
 
-Let `M` be a smooth real surface equipped with a smooth almost complex structure `j`, and let `M'`
-be a finite-dimensional smooth manifold without boundary equipped with a smooth almost complex
-structure `J`. This file proves that every `C¹` `(j, J)`-holomorphic map `u : M → M'` on an open
-subset of `M` is smooth (`C^∞`, McDuff–Salamon, Theorem B.4.1 and Remark B.4.3).
+Let $`M` be a smooth real surface equipped with a smooth almost complex structure $`j`, and let
+$`M'` be a finite-dimensional smooth manifold without boundary equipped with a smooth almost complex
+structure $`J`. This file proves that every $`C^1` $`(j, J)`-holomorphic map $`u : M \to M'` on an
+open subset of $`M` is smooth ($`C^{\infty}`, McDuff–Salamon, Theorem B.4.1 and Remark B.4.3).
 
-For a general almost complex surface `(M, j)`, pulling `u` back along the isothermal homeomorphism
-`TauCeti.IsothermalSurface.homeomorph j` turns `u` into a pseudoholomorphic curve on the complex
-curve `TauCeti.IsothermalSurface j`. Comparing with `TauCeti.IsWeakPseudoholomorphicOn`
-(`TauCeti.isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn`) and applying weak interior
-regularity (`TauCeti.IsWeakPseudoholomorphicOn.contMDiffOn`), then composing back with
-`(TauCeti.IsothermalSurface.homeomorph j).symm`, gives smoothness on `M`.
+For a general almost complex surface $`(M, j)`, pulling $`u` back along the isothermal homeomorphism
+{name}`TauCeti.IsothermalSurface.homeomorph` $`j` turns $`u` into a pseudoholomorphic curve on the
+complex curve {name}`TauCeti.IsothermalSurface` $`j`. Comparing with
+{name}`TauCeti.IsWeakPseudoholomorphicOn`
+({name}`TauCeti.isWeakPseudoholomorphicOn_iff_isPseudoholomorphicOn`) and applying weak interior
+regularity ({name}`TauCeti.IsWeakPseudoholomorphicOn.contMDiffOn`), then composing back with the
+inverse {name}`Homeomorph.symm` of {name}`TauCeti.IsothermalSurface.homeomorph` $`j`, gives
+smoothness on $`M`.
 
 ## Main results
 
-* `TauCeti.IsPseudoholomorphicOn.contMDiffOn`, `TauCeti.IsPseudoholomorphic.contMDiff`: a `C¹`
-  pseudoholomorphic map from an open subset (or all) of an almost complex surface `(M, j)` into a
-  finite-dimensional smooth almost complex manifold without boundary is smooth. In particular it
-  is `C²` (`TauCeti.IsPseudoholomorphic.contMDiff_two`).
-* `TauCeti.IsPseudoholomorphicOn.contDiffOn`, `TauCeti.IsPseudoholomorphic.contDiff`: the planar
-  specializations for maps `ℂ → V` into a finite-dimensional real normed space `V`.
-* `TauCeti.contMDiffOn_of_mfderiv_stdComplexLineImag_eq`,
-  `TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`: the same for a map of the plane `ℝ × ℝ`
-  solving `∂ₜu = J(u) ∂ₛu`, the form in which bubbles of Floer solutions arise.
+* {forward}`TauCeti.IsPseudoholomorphicOn.contMDiffOn`,
+  {forward}`TauCeti.IsPseudoholomorphic.contMDiff`: a $`C^1` pseudoholomorphic map from an open
+  subset (or all) of an almost complex surface $`(M, j)` into a finite-dimensional smooth almost
+  complex manifold without boundary is smooth. In particular it is $`C^2`
+  ({forward}`TauCeti.IsPseudoholomorphic.contMDiff_two`).
+* {forward}`TauCeti.IsPseudoholomorphicOn.contDiffOn`,
+  {forward}`TauCeti.IsPseudoholomorphic.contDiff`: the planar specializations for maps
+  $`\mathbb{C} \to V` into a finite-dimensional real normed space $`V`.
+* {forward}`TauCeti.contMDiffOn_of_mfderiv_stdComplexLineImag_eq`,
+  {forward}`TauCeti.contMDiff_of_mfderiv_stdComplexLineImag_eq`: the same for a map of the plane
+  $`\mathbb{R} \times \mathbb{R}` solving $`\partial_t u = J(u)\, \partial_s u`, the form in which
+  bubbles of Floer solutions arise.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (Theorem B.4.1 and Remark B.4.3).
 -/
 
@@ -50,11 +58,11 @@ open scoped ContDiff Manifold
 
 namespace TauCeti
 
-/-- **Smoothness of `C¹` pseudoholomorphic curves from almost complex surfaces.** Let `M` be a
-smooth real surface carrying a smooth almost complex structure `j`, and let `M'` be a
-finite-dimensional smooth manifold without boundary carrying a smooth almost complex structure `J`.
-If `u : M → M'` is `C¹` and `(j, J)`-holomorphic on an open set `s ⊆ M`, then `u` is smooth on
-`s` (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3). -/
+/-- *Smoothness of $`C^1` pseudoholomorphic curves from almost complex surfaces.* Let {lean}`M` be a
+smooth real surface carrying a smooth almost complex structure {lean}`j`, and let {lean}`M'` be a
+finite-dimensional smooth manifold without boundary carrying a smooth almost complex structure
+{lean}`J`. If $`u : M \to M'` is $`C^1` and $`(j, J)`-holomorphic on an open set $`s \subseteq M`,
+then {lean}`u` is smooth on {lean}`s` (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3). -/
 theorem IsPseudoholomorphicOn.contMDiffOn
     {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℝ, ℂ) ∞ M]
     {j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) M}
@@ -84,10 +92,10 @@ theorem IsPseudoholomorphicOn.contMDiffOn
   exact (h_comp_smooth.comp (IsothermalSurface.contMDiff_homeomorph_symm j).contMDiffOn
     (fun x hx => by simpa [φ] using hx)).congr fun x _ => by simp [φ]
 
-/-- **Smoothness of global `C¹` pseudoholomorphic curves from almost complex surfaces.** If `M`
-is a smooth real surface with a smooth almost complex structure `j`, `M'` is a finite-dimensional
-smooth manifold without boundary with a smooth almost complex structure `J`, and `u : M → M'` is
-`C¹` and `(j, J)`-holomorphic, then `u` is smooth. -/
+/-- *Smoothness of global $`C^1` pseudoholomorphic curves from almost complex surfaces.* If
+{lean}`M` is a smooth real surface with a smooth almost complex structure {lean}`j`, {lean}`M'` is a
+finite-dimensional smooth manifold without boundary with a smooth almost complex structure
+{lean}`J`, and $`u : M \to M'` is $`C^1` and $`(j, J)`-holomorphic, then {lean}`u` is smooth. -/
 theorem IsPseudoholomorphic.contMDiff
     {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℝ, ℂ) ∞ M]
     {j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) M}
@@ -101,8 +109,8 @@ theorem IsPseudoholomorphic.contMDiff
   contMDiffOn_univ.1 <|
     (h.isPseudoholomorphicOn univ).contMDiffOn isOpen_univ hu.contMDiffOn
 
-/-- A global `C¹` pseudoholomorphic curve from an almost complex surface is `C²`. This is the
-form of `TauCeti.IsPseudoholomorphic.contMDiff` used by constructions that require `C²`
+/-- A global $`C^1` pseudoholomorphic curve from an almost complex surface is $`C^2`. This is the
+form of {name}`TauCeti.IsPseudoholomorphic.contMDiff` used by constructions that require $`C^2`
 regularity. -/
 theorem IsPseudoholomorphic.contMDiff_two
     {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℝ, ℂ) ∞ M]
@@ -120,10 +128,11 @@ section Planar
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Smoothness of `C¹` pseudoholomorphic maps on planar open sets.** If `j` is a smooth almost
-complex structure on `ℂ`, `J` is a smooth almost complex structure on a finite-dimensional real
-normed space `V`, and `u : ℂ → V` is `C¹` and `(j, J)`-holomorphic on an open set `s ⊆ ℂ`, then
-`u` is smooth on `s`. -/
+/-- *Smoothness of $`C^1` pseudoholomorphic maps on planar open sets.* If {lean}`j` is a smooth
+almost complex structure on $`\mathbb{C}`, {lean}`J` is a smooth almost complex structure on a
+finite-dimensional real normed space {lean}`V`, and $`u : \mathbb{C} \to V` is $`C^1` and
+$`(j, J)`-holomorphic on an open set $`s \subseteq \mathbb{C}`, then {lean}`u` is smooth on
+{lean}`s`. -/
 theorem IsPseudoholomorphicOn.contDiffOn [FiniteDimensional ℝ V]
     {j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) ℂ}
     {J : SmoothAlmostComplexStructure 𝓘(ℝ, V) V} {s : Set ℂ} {u : ℂ → V}
@@ -131,9 +140,10 @@ theorem IsPseudoholomorphicOn.contDiffOn [FiniteDimensional ℝ V]
     ContDiffOn ℝ ∞ u s :=
   contMDiffOn_iff_contDiffOn.1 (h.contMDiffOn hs (contMDiffOn_iff_contDiffOn.2 hu))
 
-/-- **Smoothness of global `C¹` pseudoholomorphic maps from `ℂ`.** If `j` is a smooth almost
-complex structure on `ℂ`, `J` is a smooth almost complex structure on a finite-dimensional real
-normed space `V`, and `u : ℂ → V` is `C¹` and `(j, J)`-holomorphic, then `u` is smooth. -/
+/-- *Smoothness of global $`C^1` pseudoholomorphic maps from $`\mathbb{C}`.* If {lean}`j` is a
+smooth almost complex structure on $`\mathbb{C}`, {lean}`J` is a smooth almost complex structure on
+a finite-dimensional real normed space {lean}`V`, and $`u : \mathbb{C} \to V` is $`C^1` and
+$`(j, J)`-holomorphic, then {lean}`u` is smooth. -/
 theorem IsPseudoholomorphic.contDiff [FiniteDimensional ℝ V]
     {j : SmoothAlmostComplexStructure 𝓘(ℝ, ℂ) ℂ}
     {J : SmoothAlmostComplexStructure 𝓘(ℝ, V) V} {u : ℂ → V}
@@ -149,11 +159,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-/-- **`C¹` pseudoholomorphic maps of the plane are smooth.** Let `J₀` be a smooth almost complex
-structure on `M`. A map `u : ℝ × ℝ → M` of class `C¹` on an open set `U` which solves the
-Cauchy–Riemann equation `∂ₜu = J₀(u) ∂ₛu` on `U` is smooth on `U`. This is
-`TauCeti.IsPseudoholomorphicOn.contMDiffOn` for the Riemann surface `ℂ`, read in the real
-coordinates `Complex.equivRealProdCLM`. -/
+/-- *$`C^1` pseudoholomorphic maps of the plane are smooth.* Let {lean}`J₀` be a smooth almost
+complex structure on {lean}`M`. A map $`u : \mathbb{R} \times \mathbb{R} \to M` of class $`C^1` on
+an open set {lean}`U` which solves the Cauchy–Riemann equation
+$`\partial_t u = J_0(u)\, \partial_s u` on {lean}`U` is smooth on {lean}`U`. This is
+{name}`TauCeti.IsPseudoholomorphicOn.contMDiffOn` for the Riemann surface $`\mathbb{C}`, read in the
+real coordinates {name}`Complex.equivRealProdCLM`. -/
 theorem contMDiffOn_of_mfderiv_stdComplexLineImag_eq {J₀ : SmoothAlmostComplexStructure I M}
     {u : ℝ × ℝ → M} {U : Set (ℝ × ℝ)} (hU : IsOpen U) (hu : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) I 1 u U)
     (hCR : ∀ z ∈ U, mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineImag =
@@ -175,9 +186,9 @@ theorem contMDiffOn_of_mfderiv_stdComplexLineImag_eq {J₀ : SmoothAlmostComplex
   exact (hsmooth.comp e.symm.contDiff.contMDiff.contMDiffOn fun y hy ↦ by simpa using hy).congr
     fun y _ ↦ by simp
 
-/-- **`C¹` pseudoholomorphic planes are smooth.** Let `J₀` be a smooth almost complex structure
-on `M`. A `C¹` map `u : ℝ × ℝ → M` solving the Cauchy–Riemann equation `∂ₜu = J₀(u) ∂ₛu` is
-smooth. -/
+/-- *$`C^1` pseudoholomorphic planes are smooth.* Let {lean}`J₀` be a smooth almost complex
+structure on {lean}`M`. A $`C^1` map $`u : \mathbb{R} \times \mathbb{R} \to M` solving the
+Cauchy–Riemann equation $`\partial_t u = J_0(u)\, \partial_s u` is smooth. -/
 theorem contMDiff_of_mfderiv_stdComplexLineImag_eq {J₀ : SmoothAlmostComplexStructure I M}
     {u : ℝ × ℝ → M} (hu : ContMDiff 𝓘(ℝ, ℝ × ℝ) I 1 u)
     (hCR : ∀ z, mfderiv 𝓘(ℝ, ℝ × ℝ) I u z stdComplexLineImag =

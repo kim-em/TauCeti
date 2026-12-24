@@ -9,50 +9,53 @@ public import TauCeti.Geometry.Symplectic.Manifold.PositiveCohomologyAssignment
 public import Mathlib.MeasureTheory.Measure.Hausdorff
 import TauCeti.Geometry.Symplectic.JHolomorphic.Disc.Pencil
 import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudoholomorphic discs through the points of a set of finite area
 
-Let `(Y, J)` be an almost complex manifold without boundary, modelled on a finite-dimensional
-real normed space `E` of dimension at least `4`, such as an almost complex four-manifold, and let
-`Z ⊆ Y` have finite two-dimensional Hausdorff measure near a point `y`, read in the extended
-chart at `y`. Then some nonconstant `J`-holomorphic disc `u` through `y` meets `Z` only inside a
-compact subdisc of its domain, and stays in any prescribed neighbourhood of `y`
-(`TauCeti.exists_isPseudoholomorphicOn_and_norm_le_of_mem`). In the chart, the structure `J`
-reads as a smooth field of complex structures on `E`, and
-`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem_of_four_le_finrank`
+Let $`(Y, J)` be an almost complex manifold without boundary, modelled on a finite-dimensional real
+normed space $`E` of dimension at least $`4`, such as an almost complex four-manifold, and let
+$`Z \subseteq Y` have finite two-dimensional Hausdorff measure near a point $`y`, read in the
+extended chart at $`y`. Then some nonconstant $`J`-holomorphic disc $`u` through $`y` meets $`Z`
+only inside a compact subdisc of its domain, and stays in any prescribed neighbourhood of $`y`
+({forward}`TauCeti.exists_isPseudoholomorphicOn_and_norm_le_of_mem`). In the chart, the structure
+$`J` reads as a smooth field of complex structures on $`E`, and
+{name}`TauCeti.exists_fderiv_one_add_apply_fderiv_I_eq_zero_and_norm_le_of_mem_of_four_le_finrank`
 gives such a disc in coordinates; a coordinate solution of the Cauchy–Riemann equation is
-pseudoholomorphic on `Y` (`TauCeti.isPseudoholomorphicAt_extChartAt_symm_comp`).
+pseudoholomorphic on $`Y` ({name}`TauCeti.isPseudoholomorphicAt_extChartAt_symm_comp`).
 
-When `Z` is closed, the disc restricted to `𝔻` is a continuous disc `σ : 𝔻 → Y` with compact
-preimage `σ⁻¹(Z)`, nonconstant, pseudoholomorphic, meeting `Z` at `σ 0 = y` and with image in
-the prescribed neighbourhood (`TauCeti.exists_isCompact_preimage_and_isPseudoholomorphicOn`):
-exactly the kind of disc on which a positive cohomology assignment
-(`TauCeti.PositiveCohomologyAssignment`) to `Z` must be positive. So a positive cohomology
-assignment to a closed set `Z` of locally finite area has a disc of positive charge through every
-point of `Z`, inside any neighbourhood of it
-(`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_of_mem`), and all its charges vanish
-exactly when `Z` is empty (`TauCeti.PositiveCohomologyAssignment.forall_charge_eq_zero_iff`). In
-Taubes's analysis of the large-parameter limits of the Seiberg–Witten equations, this is how a
-limit whose charges all vanish, as for a label of zero symplectic area, is shown to have empty
-support.
+When $`Z` is closed, the disc restricted to $`\mathbb{D}` is a continuous disc
+$`\sigma : \mathbb{D} \to Y` with compact preimage $`\sigma^{-1}(Z)`, nonconstant,
+pseudoholomorphic, meeting $`Z` at $`\sigma 0 = y` and with image in the prescribed neighbourhood
+({forward}`TauCeti.exists_isCompact_preimage_and_isPseudoholomorphicOn`): exactly the kind of disc
+on which a positive cohomology assignment ({name}`TauCeti.PositiveCohomologyAssignment`) to $`Z`
+must be positive. So a positive cohomology assignment to a closed set $`Z` of locally finite area
+has a disc of positive charge through every point of $`Z`, inside any neighbourhood of it
+({forward}`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_of_mem`), and all its charges
+vanish exactly when $`Z` is empty
+({forward}`TauCeti.PositiveCohomologyAssignment.forall_charge_eq_zero_iff`). In Taubes's analysis of
+the large-parameter limits of the Seiberg–Witten equations, this is how a limit whose charges all
+vanish, as for a label of zero symplectic area, is shown to have empty support.
 
 ## Main results
 
-* `TauCeti.exists_isPseudoholomorphicOn_and_norm_le_of_mem`: a nonconstant `J`-holomorphic disc
-  through `y` whose preimage of `Z` lies in a closed disc of radius less than `1`.
-* `TauCeti.exists_isCompact_preimage_and_isPseudoholomorphicOn`: for closed `Z`, a
-  nonconstant pseudoholomorphic disc `σ : 𝔻 → Y` through `y`, with image in a prescribed
-  neighbourhood of `y` and compact preimage of `Z`.
-* `TauCeti.PositiveCohomologyAssignment.exists_charge_pos_of_mem`: a disc of positive charge
-  through every point of the support.
-* `TauCeti.PositiveCohomologyAssignment.forall_charge_eq_zero_iff`: the charges of a positive
-  cohomology assignment to a closed set of locally finite area all vanish exactly when the set is
-  empty.
+* {forward}`TauCeti.exists_isPseudoholomorphicOn_and_norm_le_of_mem`: a nonconstant $`J`-holomorphic
+  disc through $`y` whose preimage of $`Z` lies in a closed disc of radius less than $`1`.
+* {forward}`TauCeti.exists_isCompact_preimage_and_isPseudoholomorphicOn`: for closed $`Z`, a
+  nonconstant pseudoholomorphic disc $`\sigma : \mathbb{D} \to Y` through $`y`, with image in a
+  prescribed neighbourhood of $`y` and compact preimage of $`Z`.
+* {forward}`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_of_mem`: a disc of positive
+  charge through every point of the support.
+* {forward}`TauCeti.PositiveCohomologyAssignment.forall_charge_eq_zero_iff`: the charges of a
+  positive cohomology assignment to a closed set of locally finite area all vanish exactly when the
+  set is empty.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
 -/
 
@@ -70,13 +73,13 @@ variable {E H Y : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [I.Boundaryless] [TopologicalSpace Y] [ChartedSpace H Y] [IsManifold I ∞ Y]
   {J : SmoothAlmostComplexStructure I Y} {Z : Set Y}
 
-/-- **A pseudoholomorphic disc through a point meeting a set of finite area in a compact set.**
-Let `(Y, J)` be an almost complex manifold without boundary, modelled on a finite-dimensional
-space `E` of dimension at least `4`, let `U` be a neighbourhood of `y` and let the image of
-`Z ∩ U` in the extended chart at `y` have finite two-dimensional Hausdorff measure. Then there is
-a map `u : ℂ → Y` with `u 0 = y`, pseudoholomorphic on the unit disc for multiplication by `i`,
-not constant on it and mapping it into `U`, together with `ρ < 1` such that every `z` in the unit
-disc with `u z ∈ Z` has `‖z‖ ≤ ρ`. -/
+/-- *A pseudoholomorphic disc through a point meeting a set of finite area in a compact set.* Let
+$`(Y, J)` be an almost complex manifold without boundary, modelled on a finite-dimensional space
+{lean}`E` of dimension at least $`4`, let {lean}`U` be a neighbourhood of {lean}`y` and let the
+image of $`Z \cap U` in the extended chart at {lean}`y` have finite two-dimensional Hausdorff
+measure. Then there is a map $`u : \mathbb{C} \to Y` with $`u(0) = y`, pseudoholomorphic on the unit
+disc for multiplication by $`i`, not constant on it and mapping it into {lean}`U`, together with
+$`\rho < 1` such that every $`z` in the unit disc with $`u z \in Z` has $`\|z\| \le \rho`. -/
 theorem exists_isPseudoholomorphicOn_and_norm_le_of_mem (hE : 4 ≤ finrank ℝ E)
     (J : SmoothAlmostComplexStructure I Y) {y : Y} {U : Set Y} (hU : U ∈ 𝓝 y)
     (hZ : μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) :
@@ -114,14 +117,15 @@ theorem exists_isPseudoholomorphicOn_and_norm_le_of_mem (hE : 4 ≤ finrank ℝ 
     rw [hconst.fderiv_eq]
     simp
 
-/-- **A pseudoholomorphic disc through a point of a closed set of finite area.** Let `(Y, J)` be
-an almost complex manifold without boundary, modelled on a finite-dimensional space of dimension
-at least `4`, and let `Z ⊆ Y` be closed, with image of `Z ∩ U` in the extended chart at `y ∈ Y`
-of finite two-dimensional Hausdorff measure for some neighbourhood `U` of `y`. Then some
-continuous disc `σ : 𝔻 → Y` with `σ 0 = y` has compact preimage `σ⁻¹(Z)`, is not constant, and
-is the restriction of a map `u : ℂ → Y` pseudoholomorphic on the unit disc for multiplication by
-`i`, and its image lies in `U`. These are the discs on which a positive cohomology assignment to
-`Z` is positive when `y ∈ Z`. -/
+/-- *A pseudoholomorphic disc through a point of a closed set of finite area.* Let $`(Y, J)` be an
+almost complex manifold without boundary, modelled on a finite-dimensional space of dimension at
+least $`4`, and let $`Z \subseteq Y` be closed, with image of $`Z \cap U` in the extended chart at
+$`y \in Y` of finite two-dimensional Hausdorff measure for some neighbourhood {lean}`U` of
+{lean}`y`. Then some continuous disc $`\sigma : \mathbb{D} \to Y` with $`\sigma 0 = y` has compact
+preimage $`\sigma^{-1}(Z)`, is not constant, and is the restriction of a map $`u : \mathbb{C} \to Y`
+pseudoholomorphic on the unit disc for multiplication by $`i`, and its image lies in {lean}`U`.
+These are the discs on which a positive cohomology assignment to {lean}`Z` is positive when
+$`y \in Z`. -/
 theorem exists_isCompact_preimage_and_isPseudoholomorphicOn (hE : 4 ≤ finrank ℝ E)
     (J : SmoothAlmostComplexStructure I Y) (hZc : IsClosed Z) {y : Y} {U : Set Y} (hU : U ∈ 𝓝 y)
     (hZ : μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) :
@@ -145,12 +149,12 @@ namespace PositiveCohomologyAssignment
 
 variable (A : PositiveCohomologyAssignment J Z)
 
-/-- **A disc of positive charge through every point of the support.** Let `A` be a positive
-cohomology assignment to a closed subset `Z` of an almost complex manifold without boundary,
-modelled on a finite-dimensional space of dimension at least `4`, and let `y ∈ Z`, with image of
-`Z ∩ U` in the extended chart at `y` of finite two-dimensional Hausdorff measure for some
-neighbourhood `U` of `y`. Then some disc `σ` through `y` with image in `U` and compact preimage of
-`Z` has positive charge. -/
+/-- *A disc of positive charge through every point of the support.* Let {lean}`A` be a positive
+cohomology assignment to a closed subset {lean}`Z` of an almost complex manifold without boundary,
+modelled on a finite-dimensional space of dimension at least $`4`, and let $`y \in Z`, with image of
+$`Z \cap U` in the extended chart at {lean}`y` of finite two-dimensional Hausdorff measure for some
+neighbourhood {lean}`U` of {lean}`y`. Then some disc $`\sigma` through {lean}`y` with image in
+{lean}`U` and compact preimage of {lean}`Z` has positive charge. -/
 theorem exists_charge_pos_of_mem (hE : 4 ≤ finrank ℝ E) (hZc : IsClosed Z) {y : Y} (hy : y ∈ Z)
     {U : Set Y} (hU : U ∈ 𝓝 y) (hZ : μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) :
     ∃ (σ : C(𝔻, Y)) (h : IsCompact (σ ⁻¹' Z)), σ 0 = y ∧ range σ ⊆ U ∧ 0 < A.charge σ h := by
@@ -158,11 +162,11 @@ theorem exists_charge_pos_of_mem (hE : 4 ≤ finrank ℝ E) (hZc : IsClosed Z) {
     exists_isCompact_preimage_and_isPseudoholomorphicOn hE J hZc hU hZ
   exact ⟨σ, hσ, hσ0, hσU, A.charge_pos σ hσ u hu hhol hnc ⟨0, hσ0 ▸ hy⟩⟩
 
-/-- **The charges vanish exactly on the empty set.** The charges of a positive cohomology
-assignment to a closed subset `Z` of an almost complex manifold without boundary, modelled on a
-finite-dimensional space of dimension at least `4`, all vanish if and only if `Z` is empty,
-provided that every point `y ∈ Z` has a neighbourhood `U` such that the image of `Z ∩ U` in the
-extended chart at `y` has finite two-dimensional Hausdorff measure. -/
+/-- *The charges vanish exactly on the empty set.* The charges of a positive cohomology assignment
+to a closed subset {lean}`Z` of an almost complex manifold without boundary, modelled on a
+finite-dimensional space of dimension at least $`4`, all vanish if and only if {lean}`Z` is empty,
+provided that every point $`y \in Z` has a neighbourhood $`U` such that the image of $`Z \cap U` in
+the extended chart at $`y` has finite two-dimensional Hausdorff measure. -/
 theorem forall_charge_eq_zero_iff (hE : 4 ≤ finrank ℝ E) (hZc : IsClosed Z)
     (hZ : ∀ y ∈ Z, ∃ U ∈ 𝓝 y, μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) :
     (∀ σ h, A.charge σ h = 0) ↔ Z = ∅ := by

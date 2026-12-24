@@ -8,50 +8,55 @@ module
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Map
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chern
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Vertical.Transgression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chern transgression of the identity
 
-Let `σ` be a nondegenerate two-form on a σ-compact manifold `M`, and let
-`Y = (ℝ × M) / ((t + 1, x) ∼ (t, x))` be the smooth mapping torus of the identity of `M`, the
-product of the circle with `M`. The projection `[t, x] ↦ x`, induced by the identity of `M`
-(`TauCeti.SmoothMappingTorus.liftOfInvariant`), restricts on every vertical tangent space
-`V_[t, x] = ker dp` to the inverse of the differential of the fibre inclusion `x ↦ [t, x]`, so it
-identifies the vertical bundle `(V, σ_v)` with the pullback of `(TM, σ)`. Hence the first Chern
-number of `(V, σ_v)` on a map `u` of the torus into `Y` is the first Chern number of `(TM, σ)` on
-its projection to `M` (`TauCeti.SmoothMappingTorus.verticalTorusChernNumber_refl`), the torus
-clutching number of `TM` for any almost complex structure tamed by `σ`.
+Let $`\sigma` be a nondegenerate two-form on a σ-compact manifold $`M`, and let
+$`Y = (\mathbb{R} \times M) / ((t + 1, x) \sim (t, x))` be the smooth mapping torus of the identity
+of $`M`, the product of the circle with $`M`. The projection $`[t, x] \mapsto x`, induced by the
+identity of $`M` ({name}`TauCeti.SmoothMappingTorus.liftOfInvariant`), restricts on every vertical
+tangent space $`V_{[t, x]} = \ker dp` to the inverse of the differential of the fibre inclusion
+$`x \mapsto [t, x]`, so it identifies the vertical bundle $`(V, \sigma_v)` with the pullback of
+$`(TM, \sigma)`. Hence the first Chern number of $`(V, \sigma_v)` on a map $`u` of the torus into
+$`Y` is the first Chern number of $`(TM, \sigma)` on its projection to $`M`
+({forward}`TauCeti.SmoothMappingTorus.verticalTorusChernNumber_refl`), the torus clutching number of
+$`TM` for any almost complex structure tamed by $`\sigma`.
 
-The seamed paths of the identity are the free loops of `M`, and a loop `s ↦ γ_s` of them sweeps
-the torus `(t, s) ↦ [t, γ_s t]` in `Y`, whose projection to `M` is `(t, s) ↦ γ_s t`. So the Chern
-transgression of a loop of free loops is the first Chern number of `(TM, σ)` on the torus
-`(t, s) ↦ γ_s t` it sweeps in `M`
-(`TauCeti.SmoothMappingTorus.chernTransgression_refl_ofMul_mk`). In particular, the loop of free
-loops `t ↦ (s ↦ p (s, t))` traced by a sphere `p` at `x` (`TauCeti.SeamedPath.sphereLoop`) has
-Chern transgression the first Chern number of `σ` on the class of `p` in `π₂(M, x)`
-(`TauCeti.SmoothMappingTorus.chernTransgression_refl_sphereLoop`). For `M = S²` and a sphere of
-degree one this is `c₁(TS²)[S²] = 2`, the Chern half `ψ_c(A) = 2` of the index shift of the class
-`A = [S²]` of `S² × S¹` in the Floer theory of the identity.
+The seamed paths of the identity are the free loops of $`M`, and a loop $`s \mapsto \gamma_s` of
+them sweeps the torus $`(t, s) \mapsto [t, \gamma_s t]` in $`Y`, whose projection to $`M` is
+$`(t, s) \mapsto \gamma_s t`. So the Chern transgression of a loop of free loops is the first Chern
+number of $`(TM, \sigma)` on the torus $`(t, s) \mapsto \gamma_s t` it sweeps in $`M`
+({forward}`TauCeti.SmoothMappingTorus.chernTransgression_refl_ofMul_mk`). In particular, the loop of
+free loops $`t \mapsto (s \mapsto p (s, t))` traced by a sphere $`p` at $`x`
+({name}`TauCeti.SeamedPath.sphereLoop`) has Chern transgression the first Chern number of $`\sigma`
+on the class of $`p` in $`\pi_2(M, x)`
+({forward}`TauCeti.SmoothMappingTorus.chernTransgression_refl_sphereLoop`). For $`M = S^2` and a
+sphere of degree one this is $`c_1(TS^2)[S^2] = 2`, the Chern half $`\psi_c(A) = 2` of the index
+shift of the class $`A = [S^2]` of $`S^2 \times S^1` in the Floer theory of the identity.
 
-The swept torus of a loop of free loops is not homotopic, through maps of the torus, to a torus in
-a single fibre of `Y`: its edge `t ↦ [t, γ_0 t]` winds once around the circle. So the fibrewise
-comparison `TauCeti.SmoothMappingTorus.verticalTorusChernNumber_comp_mk` does not apply to it, and
-the projection to `M` is used instead.
+The swept torus of a loop of free loops is not homotopic, through maps of the torus, to a torus in a
+single fibre of $`Y`: its edge $`t \mapsto [t, \gamma_0 t]` winds once around the circle. So the
+fibrewise comparison {name}`TauCeti.SmoothMappingTorus.verticalTorusChernNumber_comp_mk` does not
+apply to it, and the projection to $`M` is used instead.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.verticalTorusChernNumber_refl`: the vertical Chern number of the
-  mapping torus of the identity is the first Chern number of `M` on the projection to `M`.
-* `TauCeti.SmoothMappingTorus.chernTransgression_refl_ofMul_mk`: the Chern transgression of a loop
-  of free loops is the first Chern number of `M` on the torus it sweeps out.
-* `TauCeti.SmoothMappingTorus.chernTransgression_refl_sphereLoop`: on the loop of free loops traced
-  by a sphere, it is the first Chern number of the sphere.
+* {forward}`TauCeti.SmoothMappingTorus.verticalTorusChernNumber_refl`: the vertical Chern number of
+  the mapping torus of the identity is the first Chern number of $`M` on the projection to $`M`.
+* {forward}`TauCeti.SmoothMappingTorus.chernTransgression_refl_ofMul_mk`: the Chern transgression of
+  a loop of free loops is the first Chern number of $`M` on the torus it sweeps out.
+* {forward}`TauCeti.SmoothMappingTorus.chernTransgression_refl_sphereLoop`: on the loop of free
+  loops traced by a sphere, it is the first Chern number of the sphere.
 
 ## References
 
-* A. Floer, *Symplectic fixed points and holomorphic spheres*, Comm. Math. Phys. 120 (1989),
+* A. Floer, _Symplectic fixed points and holomorphic spheres_, Comm. Math. Phys. 120 (1989),
   575–611.
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic &
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
   Geometric Topology 5 (2005), 301–354, Section 2 (the vertical tangent bundle of a mapping torus).
 -/
 
@@ -76,10 +81,10 @@ variable [FiniteDimensional ℝ E] [SigmaCompactSpace M] {σ : SmoothTwoForm I M
   (h : σ.IsNondegenerate) (G : Type*) [NormedAddCommGroup G] [NormedSpace ℂ G]
   [FiniteDimensional ℂ G] [Fact (finrank ℝ (Fin (finrank ℝ E) → ℝ) = 2 * finrank ℂ G)]
 
-/-- **The vertical Chern number of the mapping torus of the identity.** On a map `u` of the torus
-into the mapping torus of the identity of `M`, the vertical Chern number is the torus clutching
-number of `(TM, J)` on the projection of `u` to `M`, for every almost complex structure `J` on `M`
-tamed by `σ`, with any complex model fibre `G'`. -/
+/-- *The vertical Chern number of the mapping torus of the identity.* On a map {lean}`u` of the
+torus into the mapping torus of the identity of {lean}`M`, the vertical Chern number is the torus
+clutching number of $`(TM, J)` on the projection of {lean}`u` to {lean}`M`, for every almost complex
+structure {lean}`J` on {lean}`M` tamed by {lean}`σ`, with any complex model fibre {lean}`G'`. -/
 theorem verticalTorusChernNumber_refl {J : SmoothAlmostComplexStructure I M} (hJ : σ.Tames J)
     (G' : Type*) [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
     [Fact (finrank ℝ E = 2 * finrank ℂ G')]
@@ -123,10 +128,11 @@ theorem verticalTorusChernNumber_refl {J : SmoothAlmostComplexStructure I M} (hJ
 
 /-! ### The Chern transgression -/
 
-/-- **The Chern transgression of a loop of free loops.** For the identity of `M`, whose seamed
-paths are the free loops, the Chern transgression of a loop `s ↦ γ_s` is the torus clutching number
-of `(TM, J)` on the torus `u (t, s) = γ_s t` it sweeps out in `M`, for every almost complex
-structure `J` on `M` tamed by `σ`, with any complex model fibre `G'`. -/
+/-- *The Chern transgression of a loop of free loops.* For the identity of {lean}`M`, whose seamed
+paths are the free loops, the Chern transgression of a loop $`s \mapsto \gamma_s` is the torus
+clutching number of $`(TM, J)` on the torus $`u (t, s) = \gamma_s t` it sweeps out in {lean}`M`, for
+every almost complex structure {lean}`J` on {lean}`M` tamed by {lean}`σ`, with any complex model
+fibre {lean}`G'`. -/
 theorem chernTransgression_refl_ofMul_mk {J : SmoothAlmostComplexStructure I M} (hJ : σ.Tames J)
     (G' : Type*) [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
     [Fact (finrank ℝ E = 2 * finrank ℂ G')]
@@ -144,9 +150,9 @@ theorem chernTransgression_refl_ofMul_mk {J : SmoothAlmostComplexStructure I M} 
     GenLoop.coe_map, seamedPathLoop_unitToCircle]
   exact liftOfInvariant_mk _ (fun _ ↦ rfl) _ _
 
-/-- **The Chern transgression of a sphere.** For the identity of `M`, the Chern transgression of
-the loop of free loops `t ↦ (s ↦ p (s, t))` traced by a sphere `p` at `x` is the first Chern
-number of `σ` on the class of `p` in `π₂(M, x)`. -/
+/-- *The Chern transgression of a sphere.* For the identity of {lean}`M`, the Chern transgression of
+the loop of free loops $`t \mapsto (s \mapsto p (s, t))` traced by a sphere {lean}`p` at {lean}`x`
+is the first Chern number of {lean}`σ` on the class of {lean}`p` in $`\pi_2(M, x)`. -/
 theorem chernTransgression_refl_sphereLoop {x : M} (p : Ω^ (Fin 2) M x) :
     chernTransgression hσ h G (SeamedPath.const x (isFixedPt_refl_symm x))
         (Additive.ofMul ⟦SeamedPath.sphereLoop (isFixedPt_refl_symm x) p⟧) =

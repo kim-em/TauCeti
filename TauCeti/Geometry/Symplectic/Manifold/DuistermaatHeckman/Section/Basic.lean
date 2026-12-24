@@ -18,98 +18,109 @@ import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
 import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Basic
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville measure in angle coordinates over a parametrized section
 
-Let a connected commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, with `n = dim G`,
-so that every element of `G` is an exponential `exp ξ`, act smoothly on a manifold `M` of dimension
-`2 (r + n)`, preserving a two-form `σ`, with moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Let `s : 𝔤* × ℝ^{2r} → M` be a smooth
-*section* of the moment map over an open set `U`: `μ (s (c, b)) = c`, with free orbits through its
-values, meeting every orbit at most once. The extra coordinates `b ∈ ℝ^{2r}` parametrize the section
-within each level, as a chart of the reduced space does.
+Let a connected commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, with
+$`n = \dim G`, so that every element of $`G` is an exponential $`\exp \xi`, act smoothly on a
+manifold $`M` of dimension $`2(r + n)`, preserving a two-form $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Let
+$`s : \mathfrak{g}^* \times \mathbb{R}^{2r} \to M` be a smooth _section_ of the moment map over an
+open set $`U`: $`\mu (s (c, b)) = c`, with free orbits through its values, meeting every orbit at
+most once. The extra coordinates $`b \in \mathbb{R}^{2r}` parametrize the section within each level,
+as a chart of the reduced space does.
 
-Fix vectors `Rᵢ` of the Lie algebra forming a basis of the period lattice
-`{ξ | exp (2π ξ) = 1}`, and the dual covectors `Dⱼ`. The **angle map** of the section
-(`TauCeti.sectionAngleMap`) is
+Fix vectors $`R_i` of the Lie algebra forming a basis of the period lattice
+$`\{\xi \mid \exp(2\pi \xi) = 1\}`, and the dual covectors $`D_j`. The *angle map* of the section
+({forward}`TauCeti.sectionAngleMap`) is
 
-`Φ(θ, a, b) = exp (∑ᵢ θᵢ Rᵢ) • s (∑ⱼ aⱼ Dⱼ, b)`.
+$`\Phi(\theta, a, b) = \exp\left(\sum_i \theta_i R_i\right) \cdot s\left(\sum_j a_j D_j, b\right)`.
 
-It is the angle map `TauCeti.torusAngleMap` of `s` read in the linear coordinates
-`(θ, a, b) ↦ (∑ᵢ θᵢ Rᵢ, ∑ⱼ aⱼ Dⱼ, b)`, and sweeps the section around by the group. This file
-computes the Liouville measure `|σ^(r+n)| / (r+n)!` of the saturation `{g • s p | p ∈ U}` of the
-section in these coordinates
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`): it is
-the image under `Φ` of Lebesgue measure on
+It is the angle map {name}`TauCeti.torusAngleMap` of $`s` read in the linear coordinates
+$`(\theta, a, b) \mapsto \left(\sum_i \theta_i R_i, \sum_j a_j D_j, b\right)`, and sweeps the
+section around by the group. This file computes the Liouville measure $`|\sigma^{r+n}| / (r+n)!` of
+the saturation $`\{g \cdot s(p) \mid p \in U\}` of the section in these coordinates
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`):
+it is the image under $`\Phi` of Lebesgue measure on
 
-`{(θ, a, b) | θ ∈ (0, 2π)ⁿ, (∑ⱼ aⱼ Dⱼ, b) ∈ U}`
+$`\{(\theta, a, b) \mid \theta \in (0, 2\pi)^n, \left(\sum_j a_j D_j, b\right) \in U\}`
 
-weighted by the *fibre volume density* `|J(∑ⱼ aⱼ Dⱼ, b)|`, where `J(p)` is the symplectic volume
-`σ^r / r!` at `s p` of the images under `ds_p` of the standard basis of the parameter directions
-(`TauCeti.SmoothTwoForm.fiberVolumeDensity`). Pushing forward along the moment map, the
-Duistermaat–Heckman measure of the saturation is `(2π)ⁿ` times the image under
-`(a, b) ↦ ∑ⱼ aⱼ Dⱼ` of the measure `|J(∑ⱼ aⱼ Dⱼ, b)| da db`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`): the orbits
-contribute the volume `(2π)ⁿ` of the box of angles, and the parameter directions the fibre volume.
+weighted by the _fibre volume density_ $`\left|J\left(\sum_j a_j D_j, b\right)\right|`, where
+$`J(p)` is the symplectic volume $`\sigma^r / r!` at $`s(p)` of the images under $`ds_p` of the
+standard basis of the parameter directions ({forward}`TauCeti.SmoothTwoForm.fiberVolumeDensity`).
+Pushing forward along the moment map, the Duistermaat–Heckman measure of the saturation is
+$`(2\pi)^n` times the image under $`(a, b) \mapsto \sum_j a_j D_j` of the measure
+$`\left|J\left(\sum_j a_j D_j, b\right)\right| \, da \, db`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`): the orbits
+contribute the volume $`(2\pi)^n` of the box of angles, and the parameter directions the fibre
+volume.
 
-The computation is pointwise. In the frame `(∂_θ₁, ∂_a₁, …, ∂_θₙ, ∂_aₙ, ∂_b₁, …, ∂_b₂ᵣ)`, the
-differential of `Φ` sends `∂_θᵢ` to the fundamental vector field of `Rᵢ`, and `∂_aⱼ` and `∂_bₗ`
-to the images under the action of `ds(Dⱼ, 0)` and `ds(0, eₗ)`. The orbits are isotropic, since
-`μ` is invariant, and an orbit direction `ξ_M` pairs with the image of `ds u` to
-`dμ(ds u)(ξ) = u.1 ξ`, since `μ ∘ s` is the first projection. So the angle directions pair with
-the action directions by `Dⱼ(Rᵢ) = δᵢⱼ` and vanish against the parameter directions, and the
-symplectic volume on this frame is the volume `σ^r / r!` of the parameter directions
-(`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_append`), moved back to the section
-by the invariance of `σ`. On the open box `θ ∈ (0, 2π)ⁿ` the angle map is injective
-(`TauCeti.injOn_sectionAngleMap`), since two angles with the same image differ by a period, whose
-coordinates are integers; it covers the saturation up to the image of the boundary of the box
-(`TauCeti.setOf_smul_subset_image_sectionAngleMap`), which is Liouville-null.
+The computation is pointwise. In the frame
+$`(\partial_{\theta_1}, \partial_{a_1}, \dots, \partial_{\theta_n}, \partial_{a_n}, \partial_{b_1}, \dots, \partial_{b_{2r}})`,
+the differential of $`\Phi` sends $`\partial_{\theta_i}` to the fundamental vector field of $`R_i`,
+and $`\partial_{a_j}` and $`\partial_{b_l}` to the images under the action of $`ds(D_j, 0)` and
+$`ds(0, e_l)`. The orbits are isotropic, since $`\mu` is invariant, and an orbit direction $`\xi_M`
+pairs with the image of $`\operatorname{ds}(u)` to $`d\mu(ds(u))(\xi) = u_1(\xi)`, since
+$`\mu \circ s` is the first projection. So the angle directions pair with the action directions by
+$`D_j(R_i) = \delta_{ij}` and vanish against the parameter directions, and the symplectic volume on
+this frame is the volume $`\sigma^r / r!` of the parameter directions
+({name}`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_append`), moved back to the
+section by the invariance of $`\sigma`. On the open box $`\theta \in (0, 2\pi)^n` the angle map is
+injective ({forward}`TauCeti.injOn_sectionAngleMap`), since two angles with the same image differ by
+a period, whose coordinates are integers; it covers the saturation up to the image of the boundary
+of the box ({forward}`TauCeti.setOf_smul_subset_image_sectionAngleMap`), which is Liouville-null.
 
-For `r = 0`, when the fibre volume density is `1` (`TauCeti.SmoothTwoForm.fiberVolumeDensity_zero`),
-this computes the Duistermaat–Heckman measure of a symplectic toric manifold over the interior of
-its moment polytope
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_eq_smul_restrict`). When the
-parameters `b` chart the reduced spaces of the levels, the density `J` is the density of their
-reduced volumes, which is the local content of the Duistermaat–Heckman theorem that the density of
-the Duistermaat–Heckman measure over a set of regular values with free action is `(2π)ⁿ` times the
-reduced volume.
+For $`r = 0`, when the fibre volume density is $`1`
+({forward}`TauCeti.SmoothTwoForm.fiberVolumeDensity_zero`), this computes the Duistermaat–Heckman
+measure of a symplectic toric manifold over the interior of its moment polytope
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Toric")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_eq_smul_restrict`).
+When the parameters $`b` chart the reduced spaces of the levels, the density $`J` is the density of
+their reduced volumes, which is the local content of the Duistermaat–Heckman theorem that the
+density of the Duistermaat–Heckman measure over a set of regular values with free action is
+$`(2\pi)^n` times the reduced volume.
 
 ## Main definitions
 
-* `TauCeti.sectionAngleMap I G R D s`: the angle map `(θ, a, b) ↦ exp (∑ᵢ θᵢ Rᵢ) • s (∑ⱼ aⱼ Dⱼ, b)`
-  of a map `s : 𝔤* × ℝ^{2r} → M`.
-* `TauCeti.SmoothTwoForm.fiberVolumeDensity σ r s p`: the symplectic volume `σ^r / r!` at `s p` of
-  the images under `ds_p` of the standard basis of the parameter directions.
+* {forward}`TauCeti.sectionAngleMap` applied to $`I`, $`G`, $`R`, $`D`, $`s`: the angle map
+  $`(\theta, a, b) \mapsto \exp\left(\sum_i \theta_i R_i\right) \cdot s\left(\sum_j a_j D_j, b\right)`
+  of a map $`s : \mathfrak{g}^* \times \mathbb{R}^{2r} \to M`.
+* {forward_lean}`TauCeti.SmoothTwoForm.fiberVolumeDensity σ r s p`: the symplectic volume
+  $`\sigma^r / r!` at $`s(p)` of the images under $`ds_p` of the standard basis
+  of the parameter directions.
 
 ## Main results
 
-* `TauCeti.mfderiv_sectionAngleMap_angle`, `TauCeti.mfderiv_sectionAngleMap_section`: the
-  differential of the angle map.
-* `TauCeti.SmoothTwoForm.continuousOn_fiberVolumeDensity`: the fibre volume density is continuous.
-* `TauCeti.SmoothTwoForm.measurableSet_and_aemeasurable_fiberVolumeDensity`: the parameters at
-  which a section lands in a measurable set are measurable, and the fibre volume density is almost
-  everywhere measurable on them.
-* `TauCeti.injOn_sectionAngleMap`: the angle map is injective on the open box of angles.
-* `TauCeti.setOf_smul_subset_image_sectionAngleMap`: the angle map covers the saturation of the
-  section.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`: the
-  Liouville measure of the saturation of the section is the image under the angle map of Lebesgue
-  measure on the box, weighted by the fibre volume density.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`: the
+* {forward}`TauCeti.mfderiv_sectionAngleMap_angle`,
+  {forward}`TauCeti.mfderiv_sectionAngleMap_section`: the differential of the angle map.
+* {forward}`TauCeti.SmoothTwoForm.continuousOn_fiberVolumeDensity`: the fibre volume density is
+  continuous.
+* {forward}`TauCeti.SmoothTwoForm.measurableSet_and_aemeasurable_fiberVolumeDensity`: the parameters
+  at which a section lands in a measurable set are measurable, and the fibre volume density is
+  almost everywhere measurable on them.
+* {forward}`TauCeti.injOn_sectionAngleMap`: the angle map is injective on the open box of angles.
+* {forward}`TauCeti.setOf_smul_subset_image_sectionAngleMap`: the angle map covers the saturation of
+  the section.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`:
+  the Liouville measure of the saturation of the section is the image under the angle map of
+  Lebesgue measure on the box, weighted by the fibre volume density.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq`: the
   Duistermaat–Heckman measure of the saturation of the section.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_inter_eq_map_withDensity`,
-  `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq`: the same
-  for the part of the saturation in a measurable invariant set, which lets measures of overlapping
-  saturations be glued.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_inter_eq_map_withDensity`,
+  {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq`: the
+  same for the part of the saturation in a measurable invariant set, which lets measures of
+  overlapping saturations be glued.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 2.
 -/
 
@@ -135,17 +146,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 /-! ### The angle map of a parametrized section -/
 
 variable (I G) in
-/-- The **angle map** `(θ, a, b) ↦ exp (∑ᵢ θᵢ Rᵢ) • s (∑ⱼ aⱼ Dⱼ, b)` of a map
-`s : 𝔤* × ℝ^{2r} → M`, typically a section of a moment map, for vectors `Rᵢ` of the Lie algebra
-`𝔤 = E` and covectors `Dⱼ` of `𝔤*`: the angle map `TauCeti.torusAngleMap` of `s` in the linear
-coordinates `(θ, a, b) ↦ (∑ᵢ θᵢ Rᵢ, ∑ⱼ aⱼ Dⱼ, b)`. -/
+/-- The *angle map*
+$`(\theta, a, b) \mapsto \exp\left(\sum_i \theta_i R_i\right) \cdot s\left(\sum_j a_j D_j, b\right)`
+of a map $`s : \mathfrak{g}^* \times \mathbb{R}^{2r} \to M`, typically a section of a moment map,
+for vectors $`R_i` of the Lie algebra $`\mathfrak{g} = E` and covectors $`D_j` of $`\mathfrak{g}^*`:
+the angle map {name}`TauCeti.torusAngleMap` of {lean}`s` in the linear coordinates
+$`(\theta, a, b) \mapsto \left(\sum_i \theta_i R_i, \sum_j a_j D_j, b\right)`. -/
 def sectionAngleMap (R : Fin n → E) (D : Fin n → StrongDual ℝ E)
     (s : StrongDual ℝ E × (Fin (2 * r) → ℝ) → M)
     (w : (Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)) : M :=
   mulInvariantExp (I := I) (G := G) (∑ i, w.1 i • R i : E) • s (∑ j, w.2.1 j • D j, w.2.2)
 
 omit [TopologicalSpace M] in
-/-- The angle map sends `(θ, a, b)` to `exp (∑ᵢ θᵢ Rᵢ) • s (∑ⱼ aⱼ Dⱼ, b)`. -/
+/-- The angle map sends $`(\theta, a, b)` to
+$`\exp\left(\sum_i \theta_i R_i\right) \cdot s\left(\sum_j a_j D_j, b\right)`. -/
 @[simp]
 theorem sectionAngleMap_apply (R : Fin n → E) (D : Fin n → StrongDual ℝ E)
     (s : StrongDual ℝ E × (Fin (2 * r) → ℝ) → M) (θ a : Fin n → ℝ) (b : Fin (2 * r) → ℝ) :
@@ -156,8 +170,10 @@ theorem sectionAngleMap_apply (R : Fin n → E) (D : Fin n → StrongDual ℝ E)
 variable {R : Fin n → E} {D : Fin n → StrongDual ℝ E}
   {s : StrongDual ℝ E × (Fin (2 * r) → ℝ) → M} {U : Set (StrongDual ℝ E × (Fin (2 * r) → ℝ))}
 
-/-- The linear coordinates `(θ, a, b) ↦ (∑ᵢ θᵢ Rᵢ, ∑ⱼ aⱼ Dⱼ, b)` of `𝔤 × 𝔤* × ℝ^{2r}` given by
-vectors `Rᵢ` of the Lie algebra `𝔤` and covectors `Dⱼ` of `𝔤*`. -/
+/-- The linear coordinates
+$`(\theta, a, b) \mapsto \left(\sum_i \theta_i R_i, \sum_j a_j D_j, b\right)` of
+$`\mathfrak{g} \times \mathfrak{g}^* \times \mathbb{R}^{2r}` given by vectors $`R_i` of the Lie
+algebra $`\mathfrak{g}` and covectors $`D_j` of $`\mathfrak{g}^*`. -/
 private def angleCoord (R : Fin n → E) (D : Fin n → StrongDual ℝ E) :
     ((Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)) →L[ℝ]
       E × StrongDual ℝ E × (Fin (2 * r) → ℝ) :=
@@ -165,13 +181,14 @@ private def angleCoord (R : Fin n → E) (D : Fin n → StrongDual ℝ E) :
     ((Fintype.linearCombination ℝ D).prodMap LinearMap.id))
 
 omit [FiniteDimensional ℝ E] in
-/-- The linear coordinates send `(θ, a, b)` to `(∑ᵢ θᵢ Rᵢ, ∑ⱼ aⱼ Dⱼ, b)`. -/
+/-- The linear coordinates send $`(\theta, a, b)` to
+$`\left(\sum_i \theta_i R_i, \sum_j a_j D_j, b\right)`. -/
 private theorem angleCoord_apply (w : (Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)) :
     angleCoord R D w = (∑ i, w.1 i • R i, ∑ j, w.2.1 j • D j, w.2.2) :=
   rfl
 
 omit [TopologicalSpace M] in
-/-- The angle map is `TauCeti.torusAngleMap` read in the linear coordinates. -/
+/-- The angle map is {name}`TauCeti.torusAngleMap` read in the linear coordinates. -/
 private theorem sectionAngleMap_eq_comp :
     sectionAngleMap I G R D s = torusAngleMap I G s ∘ angleCoord R D :=
   funext fun _ ↦ (torusAngleMap_apply (I := I) (G := G) s _ _).symm
@@ -198,7 +215,7 @@ theorem mdifferentiableAt_sectionAngleMap (hU : IsOpen U)
 
 omit [FiniteDimensional ℝ E'] [IsManifold 𝓘(ℝ, E') ∞ M] in
 /-- By the chain rule, the differential of the angle map is the differential of
-`TauCeti.torusAngleMap` read in the linear coordinates. -/
+{name}`TauCeti.torusAngleMap` read in the linear coordinates. -/
 private theorem mfderiv_sectionAngleMap (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') ∞ s U)
     {w : (Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)} (hw : (∑ j, w.2.1 j • D j, w.2.2) ∈ U)
@@ -214,8 +231,8 @@ private theorem mfderiv_sectionAngleMap (hU : IsOpen U)
         E × StrongDual ℝ E × (Fin (2 * r) → ℝ) ↦ L v) ((angleCoord R D).mfderiv_eq (x := w))))
 
 omit [FiniteDimensional ℝ E'] [IsManifold 𝓘(ℝ, E') ∞ M] in
-/-- **The angle directions.** In a direction `(θ', 0, 0)`, the angle map moves its points along
-the fundamental vector field of `∑ᵢ θ'ᵢ Rᵢ`. -/
+/-- *The angle directions.* In a direction $`(\theta', 0, 0)`, the angle map moves its points along
+the fundamental vector field of $`\sum_i \theta'_i R_i`. -/
 theorem mfderiv_sectionAngleMap_angle (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') ∞ s U)
     {w : (Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)} (hw : (∑ j, w.2.1 j • D j, w.2.2) ∈ U)
@@ -231,9 +248,9 @@ theorem mfderiv_sectionAngleMap_angle (hU : IsOpen U)
   exact mfderiv_torusAngleMap_inl hU hs hw _ _
 
 omit [FiniteDimensional ℝ E'] [IsManifold 𝓘(ℝ, E') ∞ M] in
-/-- **The section directions.** In a direction `(0, a', b')`, the angle map at `(θ, a, b)` is the
-section followed by the action of `exp (∑ᵢ θᵢ Rᵢ)`: its differential is the image under that
-action of `ds (∑ⱼ a'ⱼ Dⱼ, b')`. -/
+/-- *The section directions.* In a direction $`(0, a', b')`, the angle map at $`(\theta, a, b)` is
+the section followed by the action of $`\exp\left(\sum_i \theta_i R_i\right)`: its differential is
+the image under that action of $`ds\left(\sum_j a'_j D_j, b'\right)`. -/
 theorem mfderiv_sectionAngleMap_section (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') ∞ s U)
     {w : (Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)} (hw : (∑ j, w.2.1 j • D j, w.2.2) ∈ U)
@@ -257,10 +274,10 @@ namespace SmoothTwoForm
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
 variable (r) in
-/-- The **fibre volume density** of a map `s : F × ℝ^{2r} → M` at `p`: the symplectic volume
-`σ^r / r!` at `s p` of the images under `ds_p` of the standard basis `(0, eₗ)` of the parameter
-directions `ℝ^{2r}`. For a section of a moment map whose parameters run through a level, it is the
-density of the reduced volume in these parameters. -/
+/-- The *fibre volume density* of a map $`s : F \times \mathbb{R}^{2r} \to M` at {lean}`p`: the
+symplectic volume $`\sigma^r / r!` at {lean}`s p` of the images under $`ds_p` of the standard basis
+$`(0, e_l)` of the parameter directions $`\mathbb{R}^{2r}`. For a section of a moment map whose
+parameters run through a level, it is the density of the reduced volume in these parameters. -/
 def fiberVolumeDensity (σ : SmoothTwoForm 𝓘(ℝ, E') M) (s : F × (Fin (2 * r) → ℝ) → M)
     (p : F × (Fin (2 * r) → ℝ)) : ℝ :=
   (σ.volumeForm r).val (s p) fun l ↦
@@ -276,7 +293,7 @@ theorem fiberVolumeDensity_apply (σ : SmoothTwoForm 𝓘(ℝ, E') M) (s : F × 
   (rfl)
 
 omit [FiniteDimensional ℝ E'] in
-/-- With no parameter directions, the fibre volume density is the constant `1`, the value of the
+/-- With no parameter directions, the fibre volume density is the constant $`1`, the value of the
 empty wedge power. -/
 @[simp]
 theorem fiberVolumeDensity_zero (σ : SmoothTwoForm 𝓘(ℝ, E') M) (s : F × (Fin (2 * 0) → ℝ) → M)
@@ -286,7 +303,7 @@ theorem fiberVolumeDensity_zero (σ : SmoothTwoForm 𝓘(ℝ, E') M) (s : F × (
   simp
 
 omit [FiniteDimensional ℝ E'] in
-/-- **The fibre volume density is continuous** on an open set on which `s` is `C¹`. -/
+/-- *The fibre volume density is continuous* on an open set on which {lean}`s` is $`C^1`. -/
 theorem continuousOn_fiberVolumeDensity (σ : SmoothTwoForm 𝓘(ℝ, E') M)
     {s : F × (Fin (2 * r) → ℝ) → M} {U : Set (F × (Fin (2 * r) → ℝ))} (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, F × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') 1 s U) :
@@ -296,9 +313,9 @@ theorem continuousOn_fiberVolumeDensity (σ : SmoothTwoForm 𝓘(ℝ, E') M)
     (mpullback_apply s (σ.volumeForm r).val p fun l ↦ (0, Pi.single l 1)).symm
 
 omit [FiniteDimensional ℝ E'] in
-/-- Read through a continuous map `K`, the parameters `q` at which a map `s`, `C¹` on an open set
-`U`, lands in a measurable set `T` form a measurable set, on which the absolute fibre volume
-density `|J (K q)|` is almost everywhere measurable for every measure. -/
+/-- Read through a continuous map {lean}`K`, the parameters $`q` at which a map {lean}`s`, $`C^1` on
+an open set {lean}`U`, lands in a measurable set {lean}`T` form a measurable set, on which the
+absolute fibre volume density $`|J(K(q))|` is almost everywhere measurable for every measure. -/
 theorem measurableSet_and_aemeasurable_fiberVolumeDensity [MeasurableSpace M] [BorelSpace M]
     (σ : SmoothTwoForm 𝓘(ℝ, E') M) {s : F × (Fin (2 * r) → ℝ) → M}
     {U : Set (F × (Fin (2 * r) → ℝ))} (hU : IsOpen U)
@@ -321,21 +338,21 @@ end SmoothTwoForm
 
 /-! ### The coordinate frame -/
 
-/-- The standard frame `(e₁, f₁, …, eₙ, fₙ)` of `ℝⁿ × ℝⁿ`, indexed by pairs: `(i, 0) ↦ (eᵢ, 0)` and
-`(i, 1) ↦ (0, eᵢ)`. -/
+/-- The standard frame $`(e_1, f_1, \ldots, e_n, f_n)` of $`\mathbb{R}^n \times \mathbb{R}^n`,
+indexed by pairs: $`(i, 0) \mapsto (e_i, 0)` and $`(i, 1) \mapsto (0, e_i)`. -/
 private def stdFrame (p : Fin n × Fin 2) : (Fin n → ℝ) × (Fin n → ℝ) :=
   if p.2 = 0 then (Pi.single p.1 1, 0) else (0, Pi.single p.1 1)
 
-/-- The frame vector `(i, 0)` is the angle direction `(eᵢ, 0)`. -/
+/-- The frame vector $`(i, 0)` is the angle direction $`(e_i, 0)`. -/
 private theorem stdFrame_zero (i : Fin n) : stdFrame (i, 0) = (Pi.single i 1, 0) := by
   simp [stdFrame]
 
-/-- The frame vector `(j, 1)` is the action direction `(0, eⱼ)`. -/
+/-- The frame vector $`(j, 1)` is the action direction $`(0, e_j)`. -/
 private theorem stdFrame_one (j : Fin n) : stdFrame (j, 1) = (0, Pi.single j 1) := by
   simp [stdFrame]
 
 variable (n) in
-/-- The standard frame `(eᵢ, 0), (0, eᵢ)` of `ℝⁿ × ℝⁿ` as a basis. -/
+/-- The standard frame $`(e_i, 0), (0, e_i)` of $`\mathbb{R}^n \times \mathbb{R}^n` as a basis. -/
 private def stdBasis : Basis (Fin n × Fin 2) ℝ ((Fin n → ℝ) × (Fin n → ℝ)) :=
   ((Pi.basisFun ℝ (Fin n)).prod (Pi.basisFun ℝ (Fin n))).reindex
     ((Equiv.prodCongr (Equiv.refl (Fin n)) finTwoEquiv).trans
@@ -351,15 +368,16 @@ private theorem addHaar_stdBasis : (stdBasis n).addHaar = volume := by
     Measure.volume_eq_prod]
 
 variable (n r) in
-/-- The indices of the coordinate frame: the `n` pairs `(θᵢ, aᵢ)` in the interleaved order, then
-the `2r` parameters. -/
+/-- The indices of the coordinate frame: the {lean}`n` pairs $`(\theta_i, a_i)` in the interleaved
+order, then the $`2r` parameters. -/
 private def frameEquiv : (Fin n × Fin 2) ⊕ Fin (2 * r) ≃ Fin (2 * (r + n)) :=
   (Equiv.sumCongr (finProdFinEquiv.trans (finCongr (Nat.mul_comm n 2))) (Equiv.refl _)).trans
     (finSumFinEquiv.trans (finCongr (by omega)))
 
 variable (n r) in
-/-- The coordinate frame `(∂_θ₁, ∂_a₁, …, ∂_θₙ, ∂_aₙ, ∂_b₁, …, ∂_b₂ᵣ)` of the angle coordinates
-`(θ, a, b)`. -/
+/-- The coordinate frame
+$`(\partial_{\theta_1}, \partial_{a_1}, \dots, \partial_{\theta_n}, \partial_{a_n}, \partial_{b_1}, \dots, \partial_{b_{2r}})`
+of the angle coordinates $`(\theta, a, b)`. -/
 private def frameBasis :
     Basis (Fin (2 * (r + n))) ℝ ((Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)) :=
   (((stdBasis n).prod (Pi.basisFun ℝ (Fin (2 * r)))).reindex (frameEquiv n r)).map
@@ -373,8 +391,8 @@ private theorem addHaar_frameBasis : (frameBasis n r).addHaar = volume := by
   exact Measure.prodAssoc_prod (μ := (volume : Measure (Fin n → ℝ)))
     (ν := (volume : Measure (Fin n → ℝ))) (τ := (volume : Measure (Fin (2 * r) → ℝ)))
 
-/-- The coordinate frame lists the pairs of the standard frame of `ℝⁿ × ℝⁿ`, followed by the
-standard basis of the parameters. -/
+/-- The coordinate frame lists the pairs of the standard frame of
+$`\mathbb{R}^n \times \mathbb{R}^n`, followed by the standard basis of the parameters. -/
 private theorem frameBasis_apply (t : Fin (2 * (r + n))) :
     frameBasis n r t = Fin.append
       (fun t' ↦ (((stdFrame (finProdFinEquiv.symm (Fin.cast (Nat.mul_comm 2 n) t'))).1,
@@ -411,10 +429,10 @@ private theorem frameBasis_apply (t : Fin (2 * (r + n))) :
 /-! ### The angle map over a fundamental box -/
 
 omit [TopologicalSpace M] in
-/-- **The angle map is injective on a fundamental box.** Over a set `U` on which the map `s` lands
-in free orbits and meets every orbit at most once, two points with angles in `(0, 2π)ⁿ` and the
-same image agree: their points of `U` agree, and their angles differ by a period of the exponential,
-whose coordinates are integers. -/
+/-- *The angle map is injective on a fundamental box.* Over a set {lean}`U` on which the map
+{lean}`s` lands in free orbits and meets every orbit at most once, two points with angles in
+$`(0, 2\pi)^n` and the same image agree: their points of {lean}`U` agree, and their angles differ by
+a period of the exponential, whose coordinates are integers. -/
 theorem injOn_sectionAngleMap (hfree : ∀ p ∈ U, MulAction.stabilizer G (s p) = ⊥)
     (hinj : ∀ p ∈ U, ∀ p' ∈ U, ∀ g : G, g • s p = s p' → p = p')
     (hRD : ∀ i j, D j (R i) = if i = j then 1 else 0)
@@ -459,9 +477,9 @@ theorem injOn_sectionAngleMap (hfree : ∀ p ∈ U, MulAction.stabilizer G (s p)
   exact sub_eq_zero.1 (hk.resolve_left Real.two_pi_pos.ne')
 
 omit [TopologicalSpace M] in
-/-- **The angle map covers the saturation of `s(U)`.** If every group element is an exponential,
-every point `g • s p` with `p ∈ U` is the image of a point with angles in `[0, 2π)ⁿ`: reduce the
-coordinates of the exponent modulo the periods. -/
+/-- *The angle map covers the saturation of $`s(U)`.* If every group element is an exponential,
+every point $`g \cdot s p` with $`p \in U` is the image of a point with angles in $`[0, 2\pi)^n`:
+reduce the coordinates of the exponent modulo the periods. -/
 theorem setOf_smul_subset_image_sectionAngleMap
     (hexp : ∀ g : G, ∃ ξ : E, mulInvariantExp (I := I) (G := G) ξ = g)
     (hper : ∀ i, mulInvariantExp (I := I) (G := G) ((2 * Real.pi) • R i : E) = 1)
@@ -501,8 +519,9 @@ variable {σ : SmoothTwoForm 𝓘(ℝ, E') M} {μ : M → Module.Dual ℝ (Group
 
 omit [I.Boundaryless] [T2Space G] [FiniteDimensional ℝ E] [CommGroup G] [LieGroup I ∞ G]
   [IsManifold 𝓘(ℝ, E') ∞ M] [MulAction G M] [ContMDiffSMul I 𝓘(ℝ, E') ∞ G M] in
-/-- A linear map applied to the coordinate frame lists the images of the pairs of the standard
-frame of `ℝⁿ × ℝⁿ`, followed by the images of the standard basis of the parameters. -/
+/-- A linear map applied to the coordinate frame lists the images of the pairs of the standard frame
+of $`\mathbb{R}^n \times \mathbb{R}^n`, followed by the images of the standard basis of the
+parameters. -/
 private theorem apply_frameBasis {V : Type*} [AddCommGroup V] [Module ℝ V]
     (L : ((Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)) →ₗ[ℝ] V) :
     (fun t ↦ L (frameBasis n r t)) = fun t ↦ Fin.append
@@ -514,8 +533,8 @@ private theorem apply_frameBasis {V : Type*} [AddCommGroup V] [Module ℝ V]
   exact congrFun (Fin.comp_append_comp_cast L _ _ (by omega)) t
 
 omit [FiniteDimensional ℝ E'] [IsManifold 𝓘(ℝ, E') ∞ M] in
-/-- The angle direction `(i, 0)` of the coordinate frame is sent to the fundamental vector field
-of `Rᵢ`. -/
+/-- The angle direction $`(i, 0)` of the coordinate frame is sent to the fundamental vector field
+of $`R_i`. -/
 private theorem mfderiv_sectionAngleMap_stdFrame_zero (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') ∞ s U)
     {w : (Fin n → ℝ) × (Fin n → ℝ) × (Fin (2 * r) → ℝ)} (hw : (∑ j, w.2.1 j • D j, w.2.2) ∈ U)
@@ -530,7 +549,7 @@ private theorem mfderiv_sectionAngleMap_stdFrame_zero (hU : IsOpen U)
   simp
 
 omit [FiniteDimensional ℝ E'] [IsManifold 𝓘(ℝ, E') ∞ M] in
-/-- The action direction `(j, 1)` of the coordinate frame is sent to the image of `ds (Dⱼ, 0)`
+/-- The action direction $`(j, 1)` of the coordinate frame is sent to the image of $`ds (D_j, 0)`
 under the action. -/
 private theorem mfderiv_sectionAngleMap_stdFrame_one (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') ∞ s U)
@@ -549,11 +568,11 @@ private theorem mfderiv_sectionAngleMap_stdFrame_one (hU : IsOpen U)
   congr 3
   simp
 
-/-- **The symplectic volume in angle coordinates.** At a point over the open domain `U` of a
-section `s` of the moment map, with the `Dⱼ` dual to the `Rᵢ`, the symplectic volume form
-`σ^(r+n) / (r+n)!` takes on the image of the coordinate frame under the differential of the angle
-map the value of the fibre volume density: the angle directions span an isotropic subspace, pair
-with the action directions by `δᵢⱼ` and vanish against the parameter directions. -/
+/-- *The symplectic volume in angle coordinates.* At a point over the open domain {lean}`U` of a
+section {lean}`s` of the moment map, with the $`D_j` dual to the $`R_i`, the symplectic volume form
+$`\sigma^{r+n} / (r+n)!` takes on the image of the coordinate frame under the differential of the
+angle map the value of the fibre volume density: the angle directions span an isotropic subspace,
+pair with the action directions by $`\delta_{ij}` and vanish against the parameter directions. -/
 private theorem volumeForm_sectionAngleMap (h : σ.HamiltonianTorusData μ) (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') ∞ s U)
     (hμs : ∀ p ∈ U, (LinearMap.toContinuousLinearMap (μ (s p)) : StrongDual ℝ E) = p.1)
@@ -618,8 +637,8 @@ private theorem volumeForm_sectionAngleMap (h : σ.HamiltonianTorusData μ) (hU 
 
 /-! ### The Liouville measure in angle coordinates -/
 
-/-- **The boundary of the fundamental box is Liouville-null**: its image under the smooth angle
-map is a null set of `M`. -/
+/-- *The boundary of the fundamental box is Liouville-null*: its image under the smooth angle
+map is a null set of {lean}`M`. -/
 private theorem liouvilleMeasure_image_sectionAngleMap_eq_zero [MeasurableSpace M] [BorelSpace M]
     [LindelofSpace M] [Fact (finrank ℝ E' = 2 * (r + n))]
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × (Fin (2 * r) → ℝ)) 𝓘(ℝ, E') ∞ s U) :
@@ -650,8 +669,8 @@ private theorem liouvilleMeasure_image_sectionAngleMap_eq_zero [MeasurableSpace 
   exact RoughForm.measure_eq_zero_of_isNullSet _ (hnull.image_of_mdifferentiableOn hdim
     (((contMDiffOn_sectionAngleMap hs).mdifferentiableOn (by simp)).mono fun _ hw ↦ hw.2))
 
-/-- **The Liouville measure in angle coordinates.** On an open set `W` of angle coordinates over
-`U` on which it is injective, the angle map carries Lebesgue measure, weighted by the absolute
+/-- *The Liouville measure in angle coordinates.* On an open set {lean}`W` of angle coordinates over
+{lean}`U` on which it is injective, the angle map carries Lebesgue measure, weighted by the absolute
 value of the fibre volume density, to the Liouville measure of its image. -/
 private theorem map_withDensity_restrict_sectionAngleMap [T2Space M] [MeasurableSpace M]
     [BorelSpace M] [LindelofSpace M] [Fact (finrank ℝ E' = 2 * (r + n))]
@@ -677,16 +696,18 @@ private theorem map_withDensity_restrict_sectionAngleMap [T2Space M] [Measurable
 
 end SmoothTwoForm.HamiltonianTorusData
 
-/-- **The Liouville measure of the saturation of a section in angle coordinates.** Let `s` be a
-smooth section of the moment map over an open set `U ⊆ 𝔤* × ℝ^{2r}`, `μ (s p) = p.1`, landing in
-free orbits and meeting every orbit at most once, on a manifold of dimension `2 N` with
-`N = r + n`, `n = dim G`, and suppose that every element of `G` is an exponential. Let the `Rᵢ` be
-a basis of the period lattice `{ξ | exp (2π ξ) = 1}`
-and `B` the dual basis of `𝔤*`. Then
-the Liouville measure `|σ^N| / N!` of the saturation `{g • s p | p ∈ U}` is the image under
-the angle map `(θ, a, b) ↦ exp (∑ᵢ θᵢ Rᵢ) • s (∑ⱼ aⱼ Bⱼ, b)` of Lebesgue measure on the box
-`θ ∈ (0, 2π)ⁿ`, `(∑ⱼ aⱼ Bⱼ, b) ∈ U`, weighted by the absolute value of the fibre volume density
-`σ^r / r!` of the parameter directions. -/
+/-- *The Liouville measure of the saturation of a section in angle coordinates.* Let {lean}`s` be a
+smooth section of the moment map over an open set
+$`U \subseteq \mathfrak{g}^* \times \mathbb{R}^{2r}`, $`\mu(s(p)) = p_1`, landing in free orbits and
+meeting every orbit at most once, on a manifold of dimension $`2N` with $`N = r + n`, $`n = \dim G`,
+and suppose that every element of {lean}`G` is an exponential. Let the $`R_i` be a basis of the
+period lattice $`\{\xi \mid \exp(2\pi \xi) = 1\}` and {lean}`B` the dual basis of $`\mathfrak{g}^*`.
+Then the Liouville measure $`|\sigma^N| / N!` of the saturation $`\{g \cdot s(p) \mid p \in U\}` is
+the image under the angle map
+$`(\theta, a, b) \mapsto \exp\left(\sum_i \theta_i R_i\right) \cdot s\left(\sum_j a_j B_j, b\right)`
+of Lebesgue measure on the box $`\theta \in (0, 2\pi)^n`, $`\left(\sum_j a_j B_j, b\right) \in U`,
+weighted by the absolute value of the fibre volume density $`\sigma^r / r!` of the parameter
+directions. -/
 theorem SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] {σ : SmoothTwoForm 𝓘(ℝ, E') M}
@@ -730,13 +751,13 @@ theorem SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_with
     obtain ⟨⟨⟨θ, a, b⟩, ⟨-, hp⟩, rfl⟩, hx⟩ := hx
     exact (hx ⟨_, _, hp, rfl⟩).elim
 
-/-- **The Liouville measure of an invariant part of the saturation of a section in angle
-coordinates.** In the setting of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`, let `T`
-be a measurable `G`-invariant set. Then the Liouville measure of the part of the saturation
-`{g • s p | p ∈ U}` in `T` is the image under the angle map of the same weighted Lebesgue measure,
-restricted to the angle coordinates `(θ, a, b)` whose section point `s (∑ⱼ aⱼ Bⱼ, b)` lies in
-`T`. -/
+/-- *The Liouville measure of an invariant part of the saturation of a section in angle
+coordinates.* In the setting of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`, let
+{lean}`T` be a measurable {lean}`G`-invariant set. Then the Liouville measure of the part of the
+saturation $`\{g \cdot s(p) \mid p \in U\}` in {lean}`T` is the image under the angle map of the
+same weighted Lebesgue measure, restricted to the angle coordinates $`(\theta, a, b)` whose section
+point $`s\left(\sum_j a_j B_j, b\right)` lies in {lean}`T`. -/
 theorem SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_inter_eq_map_withDensity
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] {σ : SmoothTwoForm 𝓘(ℝ, E') M}
@@ -779,14 +800,15 @@ theorem SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_inter_eq_ma
       (withDensity_absolutelyContinuous _ _)
     exact (contMDiffOn_sectionAngleMap hs).continuousOn.mono fun _ hw ↦ hw.2
 
-/-- **The Duistermaat–Heckman measure of an invariant part of the saturation of a section.** In
-the setting of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`, let `T`
-be a measurable `G`-invariant set. Then the pushforward along the momentum map of the Liouville
-measure of the part of the saturation `{g • s p | p ∈ U}` in `T` is `(2π)ⁿ` times the image under
-`(a, b) ↦ ∑ⱼ aⱼ Bⱼ` of Lebesgue measure on `{(a, b) | (∑ⱼ aⱼ Bⱼ, b) ∈ U, s (∑ⱼ aⱼ Bⱼ, b) ∈ T}`
+/-- *The Duistermaat–Heckman measure of an invariant part of the saturation of a section.* In the
+setting of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`, let
+{lean}`T` be a measurable {lean}`G`-invariant set. Then the pushforward along the momentum map of
+the Liouville measure of the part of the saturation $`\{g \cdot s(p) \mid p \in U\}` in {lean}`T` is
+$`(2\pi)^n` times the image under $`(a, b) \mapsto \sum_j a_j B_j` of Lebesgue measure on
+$`\{(a, b) \mid \left(\sum_j a_j B_j, b\right) \in U, s\left(\sum_j a_j B_j, b\right) \in T\}`
 weighted by the absolute value of the fibre volume density: the orbits contribute the volume
-`(2π)ⁿ` of the angle box, and the parameter directions the fibre volume. -/
+$`(2\pi)^n` of the angle box, and the parameter directions the fibre volume. -/
 theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] [MeasurableSpace (StrongDual ℝ E)]
@@ -857,13 +879,14 @@ theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_e
   · simp [Finset.prod_const]
   · exact hL.measurable.aemeasurable
 
-/-- **The Duistermaat–Heckman measure of the saturation of a section.** In the setting of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`, the
-pushforward along the moment map of the Liouville measure of the saturation `{g • s p | p ∈ U}` is
-`(2π)ⁿ` times the image under `(a, b) ↦ ∑ⱼ aⱼ Bⱼ` of Lebesgue measure on
-`{(a, b) | (∑ⱼ aⱼ Bⱼ, b) ∈ U}` weighted by the absolute value of the fibre volume density: the
-orbits contribute the volume `(2π)ⁿ` of the angle box, and the parameter directions the fibre
-volume. -/
+/-- *The Duistermaat–Heckman measure of the saturation of a section.* In the setting of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.liouvilleMeasure_restrict_eq_map_withDensity`, the
+pushforward along the moment map of the Liouville measure of the saturation
+$`\{g \cdot s(p) \mid p \in U\}` is $`(2\pi)^n` times the image under
+$`(a, b) \mapsto \sum_j a_j B_j` of Lebesgue measure on
+$`\{(a, b) \mid \left(\sum_j a_j B_j, b\right) \in U\}` weighted by the absolute value of the fibre
+volume density: the orbits contribute the volume $`(2\pi)^n` of the angle box, and the parameter
+directions the fibre volume. -/
 theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] [MeasurableSpace (StrongDual ℝ E)]

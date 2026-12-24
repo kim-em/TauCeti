@@ -8,62 +8,76 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation
 
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covering multiplicity of a horizontal curve over its orbit torus
 
-Let `φ` be a diffeomorphism of a locally compact Hausdorff smooth manifold `M`, let `Y_φ` be its
-smooth mapping torus, with suspension vector field `T = ∂_t`, and `X_φ = (ℝ / ℤ)_s × Y_φ`. A
-`φ`-invariant closed two-form `σ` on `M` descends to the fiber form `σ_v` on `Y_φ`, and
-`Ω = ds ∧ dt + σ_v` is the corresponding closed two-form on `X_φ` (`suspensionForm`). Let `J` be an
-almost complex structure on `X_φ`, and let `u : C → X_φ` be a compact connected pseudoholomorphic
-curve with nonzero differential somewhere, whose tangent planes are horizontal and along whose image
-`J ∂_s = T`. Suppose `u` meets the suspension orbit of a point `x` of least period `d`, at a value
-`(s, [t, x])`. Then `u = τ ∘ v` for the orbit torus `τ : (ℝ / ℤ) × (ℝ / dℤ) → X_φ`,
-`(s, θ) ↦ (s, [θ, x])`, and a surjective pseudoholomorphic map `v`
-(`exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt`).
-Several integers attached to such a curve must be kept apart: the least period `d` of the orbit,
-the number of times `v` covers the orbit torus, and the pairing of `u` with `Ω`. This file computes
-how they are related.
+Let $`\varphi` be a diffeomorphism of a locally compact Hausdorff smooth manifold $`M`, let
+$`Y_{\varphi}` be its smooth mapping torus, with suspension vector field $`T = \partial_t`, and
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. A $`\varphi`-invariant closed
+two-form $`\sigma` on $`M` descends to the fiber form $`\sigma_v` on $`Y_{\varphi}`, and
+$`\Omega = ds \land dt + \sigma_v` is the corresponding closed two-form on $`X_{\varphi}`
+({name}`TauCeti.SmoothMappingTorus.suspensionForm`). Let $`J` be an almost complex structure on
+$`X_{\varphi}`, and let $`u : C \to X_{\varphi}` be a compact connected pseudoholomorphic curve with
+nonzero differential somewhere, whose tangent planes are horizontal and along whose image
+$`J \partial_s = T`. Suppose $`u` meets the suspension orbit of a point $`x` of least period $`d`,
+at a value $`(s, [t, x])`. Then $`u = \tau \circ v` for the orbit torus
+$`\tau : (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z}) \to X_{\varphi}`,
+$`(s, \theta) \mapsto (s, [\theta, x])`, and a surjective pseudoholomorphic map $`v`
+({name (full := TauCeti.SmoothMappingTorus.exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt)}`exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt`).
+Several integers attached to such a curve must be kept apart: the least period $`d` of the orbit,
+the number of times $`v` covers the orbit torus, and the pairing of $`u` with $`\Omega`. This file
+computes how they are related.
 
-Take `C` modelled on `ℝ × ℝ`, like the torus, compact and boundaryless, and orient `C` so that the
-frames `(e, j e)` are positive and the torus as the product of the positive orientations of its two
-circles. The **covering multiplicity** of `u` is the mapping degree `m = deg v` (`TauCeti.degree`).
-The degree formula along `v` (`TauCeti.integralTopForm_mpullback_comp_eq_degree_mul`) computes every
-integral over `C` of a two-form pulled back from `X_φ`:
+Take $`C` modelled on $`\mathbb{R} \times \mathbb{R}`, like the torus, compact and boundaryless, and
+orient $`C` so that the frames $`(e, j e)` are positive and the torus as the product of the positive
+orientations of its two circles. The *covering multiplicity* of $`u` is the mapping degree
+$`m = \deg v` ({name}`TauCeti.degree`). The degree formula along $`v`
+({name}`TauCeti.integralTopForm_mpullback_comp_eq_degree_mul`) computes every integral over $`C` of
+a two-form pulled back from $`X_{\varphi}`:
 
-`∫_C u^* β = m ∫_{(ℝ / ℤ) × (ℝ / dℤ)} τ^* β`
+$`\int_C u^* \beta = m \int_{(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})} \tau^* \beta`
 
-(`integralTopForm_mpullback_eq_degree_mul_of_orbitTorus_comp_eq`), so `u` represents `m` times the
-orbit torus for de Rham pairings. For `β = Ω` this is the `Ω`-area `m d`
-(`integralTopForm_mpullback_suspensionForm_eq_degree_mul`), and for a nonconstant
-pseudoholomorphic horizontal curve the multiplicity is positive
-(`exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`).
+({forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_eq_degree_mul_of_orbitTorus_comp_eq)}`integralTopForm_mpullback_eq_degree_mul_of_orbitTorus_comp_eq`),
+so $`u` represents $`m` times the orbit torus for de Rham pairings. For $`\beta = \Omega` this is
+the $`\Omega`-area $`m d`
+({name (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_eq_degree_mul)}`integralTopForm_mpullback_suspensionForm_eq_degree_mul`),
+and for a nonconstant pseudoholomorphic horizontal curve the multiplicity is positive
+({name (full := TauCeti.SmoothMappingTorus.exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt)}`exists_degree_pos_orbitTorus_comp_eq_of_isPseudoholomorphicAt`).
 
-When `u` is moreover immersed, `v` is a local diffeomorphism that preserves orientation at every
-point, so all orientation signs in the degree are `+1`. Then every point of the orbit torus has
-exactly `m` preimages under `v` (`degree_eq_ncard_of_orbitTorus_comp_eq`): the multiplicity is the
-number of sheets of `C` over the embedded torus `(ℝ / ℤ) × γ`. Since `τ` is injective, `u` is
-injective exactly when `m = 1` (`injective_iff_degree_eq_one_of_orbitTorus_comp_eq`), the embedded
-case, whose `Ω`-area is the least period `d`
-(`integralTopForm_mpullback_suspensionForm_eq_degree_mul` with `m = 1`).
+When $`u` is moreover immersed, $`v` is a local diffeomorphism that preserves orientation at every
+point, so all orientation signs in the degree are $`+1`. Then every point of the orbit torus has
+exactly $`m` preimages under $`v`
+({forward (full := TauCeti.SmoothMappingTorus.degree_eq_ncard_of_orbitTorus_comp_eq)}`degree_eq_ncard_of_orbitTorus_comp_eq`):
+the multiplicity is the number of sheets of $`C` over the embedded torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma`. Since $`\tau` is injective, $`u` is injective exactly
+when $`m = 1`
+({forward (full := TauCeti.SmoothMappingTorus.injective_iff_degree_eq_one_of_orbitTorus_comp_eq)}`injective_iff_degree_eq_one_of_orbitTorus_comp_eq`),
+the embedded case, whose $`\Omega`-area is the least period $`d`
+({name (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_eq_degree_mul)}`integralTopForm_mpullback_suspensionForm_eq_degree_mul`
+with $`m = 1`).
 
 ## Main results
 
-* `integralTopForm_mpullback_eq_degree_mul_of_orbitTorus_comp_eq`: integrals of pulled back
-  two-forms over a curve `u = τ ∘ v` are `deg v` times the integrals over the orbit torus.
-* `degree_eq_ncard_of_orbitTorus_comp_eq`: if a nonconstant compact connected pseudoholomorphic
-  horizontal curve is immersed, every point of its orbit torus has `deg v` preimages.
-* `injective_iff_degree_eq_one_of_orbitTorus_comp_eq`: an immersed such curve is injective exactly
-  when its covering multiplicity is one.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_eq_degree_mul_of_orbitTorus_comp_eq)}`integralTopForm_mpullback_eq_degree_mul_of_orbitTorus_comp_eq`:
+  integrals of pulled back two-forms over a curve $`u = \tau \circ v` are $`\deg v` times the
+  integrals over the orbit torus.
+* {forward (full := TauCeti.SmoothMappingTorus.degree_eq_ncard_of_orbitTorus_comp_eq)}`degree_eq_ncard_of_orbitTorus_comp_eq`:
+  if a nonconstant compact connected pseudoholomorphic horizontal curve is immersed, every point of
+  its orbit torus has $`\deg v` preimages.
+* {forward (full := TauCeti.SmoothMappingTorus.injective_iff_degree_eq_one_of_orbitTorus_comp_eq)}`injective_iff_degree_eq_one_of_orbitTorus_comp_eq`:
+  an immersed such curve is injective exactly when its covering multiplicity is one.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893 (multiply covered tori and their multiplicities).
-* Eleny-Nicoleta Ionel and Thomas H. Parker, *Gromov invariants and symplectic maps*,
+* Eleny-Nicoleta Ionel and Thomas H. Parker, _Gromov invariants and symplectic maps_,
   Mathematische Annalen 314 (1999), 127–158 (pseudoholomorphic tori over periodic orbits in
-  `S¹ × Y_φ`).
+  $`S^1 \times Y_{\varphi}`).
 -/
 
 public section
@@ -86,11 +100,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [CompactSpace C] {o : Manifold.Orientation I' C (Fin 2)}
   {u : C → UnitAddCircle × SmoothMappingTorus φ} {v : C → UnitAddCircle × AddCircle (d : ℝ)}
 
-/-- **Integrals over a curve through an orbit torus are multiplied by the covering degree.** Let
-`u = τ ∘ v` for the orbit torus `τ` of a point of period `d` and a smooth map `v` from a compact
-boundaryless surface modelled on `ℝ × ℝ`. Then for every smooth two-form `β` on `X_φ`, the integral
-of `u^* β` over `C` is `deg v` times the integral of `τ^* β` over the torus, for the product of the
-positive orientations of the two circles. -/
+/-- *Integrals over a curve through an orbit torus are multiplied by the covering degree.* Let
+$`u = \tau \circ v` for the orbit torus $`\tau` of a point of period {lean}`d` and a smooth map
+{lean}`v` from a compact boundaryless surface modelled on $`\mathbb{R} \times \mathbb{R}`. Then for
+every smooth two-form {lean}`β` on $`X_{\varphi}`, the integral of $`u^* \beta` over {lean}`C` is
+$`\deg v` times the integral of $`\tau^* \beta` over the torus, for the product of the positive
+orientations of the two circles. -/
 theorem integralTopForm_mpullback_eq_degree_mul_of_orbitTorus_comp_eq
     [BoundarylessManifold I' C] (hv : ContMDiff I' (𝓘(ℝ).prod 𝓘(ℝ)) ∞ v)
     (hτv : orbitTorus φ h ∘ v = u)
@@ -111,7 +126,7 @@ variable [I'.Boundaryless] [I.Boundaryless] [FiniteDimensional ℝ E] [Preconnec
 
 /-- The factor through the orbit torus of a nonconstant pseudoholomorphic horizontal curve is
 smooth and pseudoholomorphic: by the injectivity of the orbit torus over a primitive orbit, it is
-the factor constructed in `exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt`. -/
+the factor constructed in {name}`exists_surjective_orbitTorus_comp_eq_of_isPseudoholomorphicAt`. -/
 private theorem contMDiff_and_isPseudoholomorphicAt_of_orbitTorus_comp_eq
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -134,12 +149,14 @@ private theorem contMDiff_and_isPseudoholomorphicAt_of_orbitTorus_comp_eq
   have hv' : v' = v := ((injective_orbitTorus_iff h).2 hd).comp_left (hτv'.trans hτv.symm)
   exact hv' ▸ ⟨hv'd, hv'hol⟩
 
-/-- **An immersed pseudoholomorphic horizontal curve has `deg v` sheets over its orbit torus.**
-Let `u` be a smooth pseudoholomorphic immersion of a compact connected boundaryless surface `C`
-modelled on `ℝ × ℝ`, oriented so that the frames `(e, j e)` are positive, into `X_φ` with an almost
-complex structure of block form `J ∂_s = T` along the image of `u`, with horizontal tangent images.
-Let `x` have least period `d`, and let `u = τ ∘ v` for the orbit torus `τ` of `x` and a map `v`.
-Then every point of the torus `(ℝ / ℤ) × (ℝ / dℤ)` has exactly `deg v` preimages under `v`. -/
+/-- *An immersed pseudoholomorphic horizontal curve has $`\deg v` sheets over its orbit torus.* Let
+{lean}`u` be a smooth pseudoholomorphic immersion of a compact connected boundaryless surface
+{lean}`C` modelled on $`\mathbb{R} \times \mathbb{R}`, oriented so that the frames $`(e, j e)` are
+positive, into $`X_{\varphi}` with an almost complex structure of block form $`J \partial_s = T`
+along the image of {lean}`u`, with horizontal tangent images. Let {lean}`x` have least period
+{lean}`d`, and let $`u = \tau \circ v` for the orbit torus $`\tau` of {lean}`x` and a map {lean}`v`.
+Then every point of the torus $`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` has
+exactly $`\deg v` preimages under {lean}`v`. -/
 theorem degree_eq_ncard_of_orbitTorus_comp_eq
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -167,12 +184,14 @@ theorem degree_eq_ncard_of_orbitTorus_comp_eq
         ((contMDiff_orbitTorus h).mdifferentiableAt (by simp)) (hv.1.mdifferentiableAt (by simp))
         (hτv ▸ hinj c)) y
 
-/-- **An immersed pseudoholomorphic horizontal curve is embedded exactly when its covering
-multiplicity is one.** Let `u` be a smooth pseudoholomorphic immersion of a compact connected
-boundaryless surface `C` modelled on `ℝ × ℝ`, oriented so that the frames `(e, j e)` are positive,
-into `X_φ` with an almost complex structure of block form `J ∂_s = T` along the image of `u`, with
-horizontal tangent images. Let `C` be nonempty, let `x` have least period `d`, and let `u = τ ∘ v`
-for the orbit torus `τ` of `x` and a map `v`. Then `u` is injective if and only if `deg v = 1`. -/
+/-- *An immersed pseudoholomorphic horizontal curve is embedded exactly when its covering
+multiplicity is one.* Let {lean}`u` be a smooth pseudoholomorphic immersion of a compact connected
+boundaryless surface {lean}`C` modelled on $`\mathbb{R} \times \mathbb{R}`, oriented so that the
+frames $`(e, j e)` are positive, into $`X_{\varphi}` with an almost complex structure of block form
+$`J \partial_s = T` along the image of {lean}`u`, with horizontal tangent images. Let {lean}`C` be
+nonempty, let {lean}`x` have least period {lean}`d`, and let $`u = \tau \circ v` for the orbit torus
+$`\tau` of {lean}`x` and a map {lean}`v`. Then {lean}`u` is injective if and only if $`\deg v = 1`.
+-/
 theorem injective_iff_degree_eq_one_of_orbitTorus_comp_eq [Nonempty C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →

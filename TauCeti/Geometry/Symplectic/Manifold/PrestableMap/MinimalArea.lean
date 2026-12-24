@@ -11,63 +11,69 @@ public import TauCeti.Geometry.Manifold.Complex.Analytic
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere
 public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
 public import TauCeti.Geometry.Symplectic.Manifold.PrestableMap.Area
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus-zero pseudoholomorphic maps of minimal area
 
-Let `X` be a compact boundaryless manifold with an almost complex structure `J` tamed by a closed
-two-form `σ`, and let `a` be a lower bound for the areas of the nonconstant pseudoholomorphic
-spheres: every smooth `J`-holomorphic map `w : ℂℙ¹ → X` which is not constant has
-`a ≤ ∫ w^* σ`, the integral of `σ` over its class in `π₂`. For instance `a = σ(A)` for a class `A`
-of minimal area among the classes of nonconstant `J`-spheres, such as the class `[S² × pt]` of
-`S²(a) × T²ⁿ⁻²` in Gromov's proof of the nonsqueezing theorem, or the line class of complex
-projective space. This file proves that the area bound leaves room for exactly one nonconstant
-component, which carries all the area, in every genus-zero configuration of total area less than
-`2 a`, and that a sphere `v ∘ f` of area less than `2 a`, with `v` pseudoholomorphic and `f`
-holomorphic, is not a multiple cover: `f` is a Möbius transformation. These are the steps of the
-compactness theorem for the moduli space of `J`-spheres in a class of minimal area which do not
-involve analysis: they describe the possible limits.
+Let $`X` be a compact boundaryless manifold with an almost complex structure $`J` tamed by a closed
+two-form $`\sigma`, and let $`a` be a lower bound for the areas of the nonconstant pseudoholomorphic
+spheres: every smooth $`J`-holomorphic map $`w : \mathbb{CP}^1 \to X` which is not constant has
+$`a \le \int w^* \sigma`, the integral of $`\sigma` over its class in $`\pi_2`. For instance
+$`a = \sigma(A)` for a class $`A` of minimal area among the classes of nonconstant $`J`-spheres,
+such as the class $`[S^2 \times pt]` of $`S^2(a) \times T^{2n-2}` in Gromov's proof of the
+nonsqueezing theorem, or the line class of complex projective space. This file proves that the area
+bound leaves room for exactly one nonconstant component, which carries all the area, in every
+genus-zero configuration of total area less than $`2 a`, and that a sphere $`v \circ f` of area less
+than $`2 a`, with $`v` pseudoholomorphic and $`f` holomorphic, is not a multiple cover: $`f` is a
+Möbius transformation. These are the steps of the compactness theorem for the moduli space of
+$`J`-spheres in a class of minimal area which do not involve analysis: they describe the possible
+limits.
 
-* **Families of spheres.** If the areas of finitely many pseudoholomorphic spheres add up to less
-  than `2 a`, at most one of them is not constant, and then its area is the total area
-  (`TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt`); if moreover the total area is
+* *Families of spheres.* If the areas of finitely many pseudoholomorphic spheres add up to less than
+  $`2 a`, at most one of them is not constant, and then its area is the total area
+  ({name}`TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt`); if moreover the total area is
   positive, exactly one is not constant
-  (`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`). These results live in
-  `TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere`, beside the positivity of the area of a
-  nonconstant pseudoholomorphic sphere on which they rest.
-* **Multiple covers.** Precomposing a sphere `v` with a holomorphic map `f` of the Riemann sphere
-  multiplies its area by the degree of `f`
-  (`TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul_of_mdifferentiable`), which is positive
-  unless `f` is constant. So if `v` is a nonconstant pseudoholomorphic sphere and `v ∘ f` has area
-  less than `2 a`, then `f` has degree one: it is a Möbius transformation
-  (`TauCeti.exists_eq_smul_of_sphereIntegral_comp_lt`). A sphere of area less than `2 a` is not a
-  multiple cover.
-* **Genus-zero maps.** Let `u : Σ i, C i → X` be a map from the normalization of a nodal curve whose
-  components are Riemann spheres, through biholomorphisms `e i : ℂℙ¹ ≃ C i`, pseudoholomorphic on
-  every component, such as a genus-zero prestable map. If its class is the class `v_*[S²]` of a
-  sphere `v` of area in `(0, 2 a)`, the areas of its components add up to the area of `v`
-  (`TauCeti.sum_sphereIntegral_comp_eq_of_normalizationClass_eq`). So exactly one component is not
-  constant (`TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt`), and its area is
-  the area of `v` (`TauCeti.sphereIntegral_eq_of_normalizationClass_eq_of_lt`).
-* **Stable maps with at most one mark.** If moreover the Serre graph of the curve is a tree, as in
-  genus zero, the curve carries at most one mark, and every component on which `u` is constant
-  carries at least three special points, as for a stable map, then the curve has a single
-  component (`TauCeti.subsingleton_of_normalizationClass_eq_of_lt`) and no node
-  (`TauCeti.isEmpty_of_normalizationClass_eq_of_lt`): there is no stable constant subtree, by
-  `TauCeti.NodalGluing.eq_of_isTree_of_injective_comp_point`. So a genus-zero stable map with at
-  most one mark in a class of minimal area is a single sphere carrying all the area. If that
-  sphere factors as `v ∘ f`, with `v` pseudoholomorphic and `f` holomorphic, then `f` is a Möbius
-  transformation, by the multiple-cover item.
+  ({name}`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`). These results live in
+  {module}`TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere`, beside the positivity of the area of
+  a nonconstant pseudoholomorphic sphere on which they rest.
+* *Multiple covers.* Precomposing a sphere $`v` with a holomorphic map $`f` of the Riemann sphere
+  multiplies its area by the degree of $`f`
+  ({name}`TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul_of_mdifferentiable`), which is
+  positive unless $`f` is constant. So if $`v` is a nonconstant pseudoholomorphic sphere and
+  $`v \circ f` has area less than $`2 a`, then $`f` has degree one: it is a Möbius transformation
+  ({forward}`TauCeti.exists_eq_smul_of_sphereIntegral_comp_lt`). A sphere of area less than $`2 a`
+  is not a multiple cover.
+* *Genus-zero maps.* Let $`u : \Sigma i, C i \to X` be a map from the normalization of a nodal curve
+  whose components are Riemann spheres, through biholomorphisms $`e_i : \mathbb{CP}^1 \simeq C_i`,
+  pseudoholomorphic on every component, such as a genus-zero prestable map. If its class is the
+  class $`v_*[S^2]` of a sphere $`v` of area in $`(0, 2 a)`, the areas of its components add up to
+  the area of $`v` ({name}`TauCeti.sum_sphereIntegral_comp_eq_of_normalizationClass_eq`). So exactly
+  one component is not constant
+  ({forward}`TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt`), and its area is
+  the area of $`v` ({forward}`TauCeti.sphereIntegral_eq_of_normalizationClass_eq_of_lt`).
+* *Stable maps with at most one mark.* If moreover the Serre graph of the curve is a tree, as in
+  genus zero, the curve carries at most one mark, and every component on which $`u` is constant
+  carries at least three special points, as for a stable map, then the curve has a single component
+  ({forward}`TauCeti.subsingleton_of_normalizationClass_eq_of_lt`) and no node
+  ({forward}`TauCeti.isEmpty_of_normalizationClass_eq_of_lt`): there is no stable constant subtree,
+  by {name}`TauCeti.NodalGluing.eq_of_isTree_of_injective_comp_point`. So a genus-zero stable map
+  with at most one mark in a class of minimal area is a single sphere carrying all the area. If that
+  sphere factors as $`v \circ f`, with $`v` pseudoholomorphic and $`f` holomorphic, then $`f` is a
+  Möbius transformation, by the multiple-cover item.
 
-For the line class of complex projective space, of area `1` for the Fubini–Study form, the first
-item gives `TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one`.
+For the line class of complex projective space, of area $`1` for the Fubini–Study form, the first
+item gives
+{name (scope := "TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.HolomorphicSphere")}`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52 (2012), Chapter 4 (Gromov compactness), §5.1 (stable maps and their classes) and
   §9.3 (the minimal-area argument in the proof of the nonsqueezing theorem).
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
   (1985), 307–347, §0.3.A.
 -/
 
@@ -90,11 +96,12 @@ section MultipleCover
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X] [CompactSpace X]
   [T2Space X] {σ : SmoothTwoForm I X} {J : SmoothAlmostComplexStructure I X} {a : ℝ}
 
-/-- **Spheres of area less than `2 a` are not multiply covered.** Let `a` bound from below the
-areas of the nonconstant pseudoholomorphic spheres for an almost complex structure `J` tamed by a
-closed two-form `σ`. Let `v` be a smooth pseudoholomorphic sphere and `f` a holomorphic map of the
-Riemann sphere to itself such that `v ∘ f` is not constant. If the area of `v ∘ f` is less than
-`2 a`, then `f` is a Möbius transformation `z ↦ g • z`. -/
+/-- *Spheres of area less than $`2 a` are not multiply covered.* Let {lean}`a` bound from below the
+areas of the nonconstant pseudoholomorphic spheres for an almost complex structure {lean}`J` tamed
+by a closed two-form {lean}`σ`. Let {lean}`v` be a smooth pseudoholomorphic sphere and {lean}`f` a
+holomorphic map of the Riemann sphere to itself such that $`v \circ f` is not constant. If the area
+of $`v \circ f` is less than $`2 a`, then {lean}`f` is a Möbius transformation
+$`z \mapsto g \cdot z`. -/
 theorem exists_eq_smul_of_sphereIntegral_comp_lt (htame : σ.Tames J) (hσ : σ.IsClosed)
     (ha : ∀ (w : OnePoint ℂ → X) (hw : ContMDiff 𝓘(ℝ, ℂ) I ∞ w),
       IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J w →
@@ -156,12 +163,13 @@ variable [Finite ι] (hu : ∀ i, ContMDiff 𝓘(ℝ, ℂ) I ∞ fun z : C i ↦
   (hlt : sphereIntegral σ.val (v OnePoint.infty) (map v rfl ⟦riemannSphereSquare⟧) < 2 * a)
 include e hu hhol htame hσ ha h hlt
 
-/-- **A genus-zero pseudoholomorphic map of area in `(0, 2 a)` has exactly one nonconstant
-component.** Let `a` bound from below the areas of the nonconstant pseudoholomorphic spheres for an
-almost complex structure `J` tamed by a closed two-form `σ`, and let `u` be a map from the
-normalization of a nodal curve whose components are Riemann spheres, through biholomorphisms `e i`,
-smooth and pseudoholomorphic on every component. If the class of `u` is the class `v_*[S²]` of a
-sphere `v` of area in `(0, 2 a)`, then exactly one component of `u` is not constant. -/
+/-- *A genus-zero pseudoholomorphic map of area in $`(0, 2 a)` has exactly one nonconstant
+component.* Let {lean}`a` bound from below the areas of the nonconstant pseudoholomorphic spheres
+for an almost complex structure {lean}`J` tamed by a closed two-form {lean}`σ`, and let {lean}`u` be
+a map from the normalization of a nodal curve whose components are Riemann spheres, through
+biholomorphisms $`e(i)`, smooth and pseudoholomorphic on every component. If the class of {lean}`u`
+is the class $`v_*[S^2]` of a sphere {lean}`v` of area in $`(0, 2 a)`, then exactly one component of
+{lean}`u` is not constant. -/
 theorem existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt
     (hpos : 0 < sphereIntegral σ.val (v OnePoint.infty) (map v rfl ⟦riemannSphereSquare⟧)) :
     ∃! i, ¬ ∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩ := by
@@ -174,10 +182,11 @@ theorem existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt
     (fun i ↦ isPseudoholomorphic_comp_sigmaMk_comp e (hhol i)) htame hσ ha (hsum ▸ hlt)
     (hsum ▸ hpos)
 
-/-- **The nonconstant component of a genus-zero map of area less than `2 a` has the area of its
-class.** Under the hypotheses of `TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt`
-except for positivity of the area, a nonconstant component `u ∘ e i` has the area of the sphere
-`v` whose class is the class of `u`. -/
+/-- *The nonconstant component of a genus-zero map of area less than $`2 a` has the area of its
+class.* Under the hypotheses of
+{name}`TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt` except for positivity of
+the area, a nonconstant component $`u \circ e i` has the area of the sphere {lean}`v` whose class is
+the class of {lean}`u`. -/
 theorem sphereIntegral_eq_of_normalizationClass_eq_of_lt {i : ι}
     (hi : ¬ ∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩) :
     sphereIntegral σ.val (u ⟨i, e i OnePoint.infty⟩)
@@ -195,8 +204,9 @@ theorem sphereIntegral_eq_of_normalizationClass_eq_of_lt {i : ι}
 
 /-! ### Stable maps with at most one mark -/
 
-/-- Under the hypotheses of `TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt`,
-`u` is constant on every component but one. -/
+/-- Under the hypotheses of
+{name}`TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt`, {lean}`u` is constant on
+every component but one. -/
 private theorem exists_forall_ne_forall_eq_of_normalizationClass_eq_of_lt
     (hpos : 0 < sphereIntegral σ.val (v OnePoint.infty) (map v rfl ⟦riemannSphereSquare⟧)) :
     ∃ i₀ : ι, ∀ i ≠ i₀, ∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩ := by
@@ -206,9 +216,10 @@ private theorem exists_forall_ne_forall_eq_of_normalizationClass_eq_of_lt
 
 variable {Flag L : Type*} [Subsingleton L] {d : FlagPairData ι Flag C} {m : Marking d L}
 
-/-- Under the hypotheses of `TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt`, on
-a curve with at most one mark whose Serre graph is a tree and whose components on which `u` is
-constant carry at least three special points, every component is the nonconstant one. -/
+/-- Under the hypotheses of
+{name}`TauCeti.existsUnique_not_forall_eq_of_normalizationClass_eq_of_lt`, on a curve with at most
+one mark whose Serre graph is a tree and whose components on which {lean}`u` is constant carry at
+least three special points, every component is the nonconstant one. -/
 private theorem eq_of_normalizationClass_eq_of_lt
     (hpos : 0 < sphereIntegral σ.val (v OnePoint.infty) (map v rfl ⟦riemannSphereSquare⟧))
     (hT : (serreGraph d).IsTree)
@@ -220,14 +231,14 @@ private theorem eq_of_normalizationClass_eq_of_lt
   exact ⟨i₀, eq_of_isTree_of_injective_comp_point (m := m) (u := u) hT
     (Function.injective_of_subsingleton _) hconst fun i hi ↦ hstab i (hconst i hi)⟩
 
-/-- **A genus-zero stable map with at most one mark and area in `(0, 2 a)` has one component.** Let
-`a` bound from below the areas of the nonconstant pseudoholomorphic spheres for an almost complex
-structure `J` tamed by a closed two-form `σ`, and let `u` be a map from the normalization of a
-marked nodal curve whose components are Riemann spheres, through biholomorphisms `e i`, smooth and
-pseudoholomorphic on every component, with the class `v_*[S²]` of a sphere `v` of area in
-`(0, 2 a)`. If the curve carries at most one mark, its Serre graph is a tree and every component on
-which `u` is constant carries at least three special points, then the curve has a single
-component. -/
+/-- *A genus-zero stable map with at most one mark and area in $`(0, 2 a)` has one component.* Let
+{lean}`a` bound from below the areas of the nonconstant pseudoholomorphic spheres for an almost
+complex structure {lean}`J` tamed by a closed two-form {lean}`σ`, and let {lean}`u` be a map from
+the normalization of a marked nodal curve whose components are Riemann spheres, through
+biholomorphisms $`e(i)`, smooth and pseudoholomorphic on every component, with the class $`v_*[S^2]`
+of a sphere {lean}`v` of area in $`(0, 2 a)`. If the curve carries at most one mark, its Serre graph
+is a tree and every component on which {lean}`u` is constant carries at least three special points,
+then the curve has a single component. -/
 theorem subsingleton_of_normalizationClass_eq_of_lt
     (hpos : 0 < sphereIntegral σ.val (v OnePoint.infty) (map v rfl ⟦riemannSphereSquare⟧))
     (hT : (serreGraph d).IsTree)
@@ -236,8 +247,8 @@ theorem subsingleton_of_normalizationClass_eq_of_lt
   obtain ⟨i₀, hi₀⟩ := eq_of_normalizationClass_eq_of_lt e hu hhol htame hσ ha h hlt hpos hT hstab
   exact ⟨fun i j ↦ (hi₀ i).trans (hi₀ j).symm⟩
 
-/-- **A genus-zero stable map with at most one mark and area in `(0, 2 a)` has no node.** Under the
-hypotheses of `TauCeti.subsingleton_of_normalizationClass_eq_of_lt`, the curve has no flag
+/-- *A genus-zero stable map with at most one mark and area in $`(0, 2 a)` has no node.* Under the
+hypotheses of {name}`TauCeti.subsingleton_of_normalizationClass_eq_of_lt`, the curve has no flag
 pair. -/
 theorem isEmpty_of_normalizationClass_eq_of_lt
     (hpos : 0 < sphereIntegral σ.val (v OnePoint.infty) (map v rfl ⟦riemannSphereSquare⟧))

@@ -9,110 +9,120 @@ public import TauCeti.Geometry.Symplectic.Liouville.CylindricalEnd
 public import TauCeti.Geometry.Symplectic.Manifold.MaximumPrinciple
 import TauCeti.Analysis.Complex.HorizontalStrip
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# No escape for `J`-holomorphic strips in a Liouville completion
+# No escape for $`J`-holomorphic strips in a Liouville completion
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` for the symplectic form `ω = dα`, and let
-`r = TauCeti.liouvilleRadialCoordinate Z W` be the radial coordinate of its cylindrical end
-`M \ W`, smooth there by `TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleRadialCoordinate`.
-An almost complex structure `J` is of contact type on the part `{r > R}` of the end when
-`dr ∘ J = -α` there.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M` for the symplectic form
+$`\omega = d\alpha`, and let $`r` = {name}`TauCeti.liouvilleRadialCoordinate` applied to $`Z` and
+$`W` be the radial coordinate of its cylindrical end $`M \setminus W`, smooth there by
+{name}`TauCeti.IsLiouvilleCompletion.contMDiffAt_liouvilleRadialCoordinate`. An almost complex
+structure $`J` is of contact type on the part $`\{r > R\}` of the end when $`dr \circ J = -\alpha`
+there.
 
-This file proves that holomorphic strips cannot escape into the cylindrical end. Let `J_w` be a
-family of almost complex structures depending on the point `w` of the strip, as for continuation
-strips and parametrized families of strips. If every `J_w` is of contact type and tamed by `ω` on
-`{r > R}`, for some `R ≥ 1`, then a strip `ℝ × [0, 1] → M` which solves `∂ₜu = J_w(u) ∂ₛu` where
-it enters `{r > R}`, and whose two boundary lines and two ends `|ℜ z| ≥ T` lie in `{r ≤ R}`, lies
-entirely in `{r ≤ R}`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`).
+This file proves that holomorphic strips cannot escape into the cylindrical end. Let $`J_w` be a
+family of almost complex structures depending on the point $`w` of the strip, as for continuation
+strips and parametrized families of strips. If every $`J_w` is of contact type and tamed by
+$`\omega` on $`\{r > R\}`, for some $`R \ge 1`, then a strip $`\mathbb{R} \times [0, 1] \to M` which
+solves $`\partial_t u = J_w(u)\, \partial_s u` where it enters $`\{r > R\}`, and whose two boundary
+lines and two ends $`|\mathfrak{R} z| \ge T` lie in $`\{r \le R\}`, lies entirely in $`\{r \le R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`).
 This is the a priori bound on the images of Floer strips between exact Lagrangians contained in
-`{r ≤ R}`, needed before compactness for holomorphic curves can be applied. It is the maximum
-principle `TauCeti.Pseudoholomorphic.comp_le_of_comp_le_strip_boundary_of_comp_le_ends` for the
-radial coordinate and the Liouville primitive, whose exterior derivative is `ω`.
+$`\{r \le R\}`, needed before compactness for holomorphic curves can be applied. It is the maximum
+principle {name}`TauCeti.Pseudoholomorphic.comp_le_of_comp_le_strip_boundary_of_comp_le_ends` for
+the radial coordinate and the Liouville primitive, whose exterior derivative is $`\omega`.
 
-The equation is only required at the points which `u` maps into `{r > R}`. So the bound applies to
-Floer strips `∂ₜu = J_w(u) ∂ₛu + X_w(u)` whose Hamiltonian vector fields `X_w` vanish on
-`{r > R}`, for instance continuation strips between Hamiltonians which are constant outside a
-compact subset of `{r ≤ R}`, with the same `R` for every member of a family of such strips.
+The equation is only required at the points which $`u` maps into $`\{r > R\}`. So the bound applies
+to Floer strips $`\partial_t u = J_w(u)\, \partial_s u + X_w(u)` whose Hamiltonian vector fields
+$`X_w` vanish on $`\{r > R\}`, for instance continuation strips between Hamiltonians which are
+constant outside a compact subset of $`\{r \le R\}`, with the same $`R` for every member of a family
+of such strips.
 
-The boundary lines of a Floer strip need not stay in `{r ≤ R}`: they lie on two exact Lagrangians,
-which are only required to be cylindrical at infinity. A set `L` is cylindrical on `{r > R}` when
-every Liouville trajectory through a point of `L` in `{r > R}` stays in `L` as long as it stays in
-`{r > R}`, so that `L ∩ {r > R}` is the cone over a subset of a level of `r`. The Liouville field
-`Z` is then tangent to `L`, and if `L` is isotropic, in the sense that `ω` vanishes on pairs of
-vectors of its tangent cones, the Liouville primitive vanishes on these tangent cones,
-`α(v) = ω(Z, v) = 0` (`TauCeti.IsLiouvilleCompletion.apply_eq_zero_of_mem_mtangentConeAt`). Along
-a boundary line mapped into such a Lagrangian the Cauchy--Riemann equation then gives the Neumann
-condition `∂ₜ(r ∘ u) = -α(∂ₛu) = 0` of
-`TauCeti.Pseudoholomorphic.comp_le_of_mapsTo_of_comp_le_strip_ends`. The ends of a Floer strip
-converge to Hamiltonian chords, and if these chords lie in `{r ≤ R}`, then for every `R' > R` the
-ends `|ℜ z| ≥ T` of the strip lie in `{r < R'}` once `T` is large
-(`TauCeti.exists_forall_mem_of_tendsto_strip_ends`). So a strip between two exact Lagrangians
-cylindrical on `{r > R}`, whose ends converge to chords in `{r ≤ R}`, lies in the compact set
-`{r ≤ R}`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`).
+The boundary lines of a Floer strip need not stay in $`\{r \le R\}`: they lie on two exact
+Lagrangians, which are only required to be cylindrical at infinity. A set $`L` is cylindrical on
+$`\{r > R\}` when every Liouville trajectory through a point of $`L` in $`\{r > R\}` stays in $`L`
+as long as it stays in $`\{r > R\}`, so that $`L \cap \{r > R\}` is the cone over a subset of a
+level of $`r`. The Liouville field $`Z` is then tangent to $`L`, and if $`L` is isotropic, in the
+sense that $`\omega` vanishes on pairs of vectors of its tangent cones, the Liouville primitive
+vanishes on these tangent cones, $`\alpha(v) = \omega(Z, v) = 0`
+({forward}`TauCeti.IsLiouvilleCompletion.apply_eq_zero_of_mem_mtangentConeAt`). Along a boundary
+line mapped into such a Lagrangian the Cauchy--Riemann equation then gives the Neumann condition
+$`\partial_t(r \circ u) = -\alpha(\partial_s u) = 0` of
+{name}`TauCeti.Pseudoholomorphic.comp_le_of_mapsTo_of_comp_le_strip_ends`. The ends of a Floer strip
+converge to Hamiltonian chords, and if these chords lie in $`\{r \le R\}`, then for every $`R' > R`
+the ends $`|\mathfrak{R} z| \ge T` of the strip lie in $`\{r < R'\}` once $`T` is large
+({name}`TauCeti.exists_forall_mem_of_tendsto_strip_ends`). So a strip between two exact Lagrangians
+cylindrical on $`\{r > R\}`, whose ends converge to chords in $`\{r \le R\}`, lies in the compact
+set $`\{r \le R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`).
 
 For the end chords themselves, suppose that the two Lagrangians have no common point in
-`{r > R}`, and that the Hamiltonians are constant on `{r > R}`, so that their Hamiltonian vector
-fields vanish there. A chord entering `{r > R}` would then have zero velocity there, so it would
-stay at a single point of `{r > R}` lying on both Lagrangians. Hence every chord lies in `{r ≤ R}`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_hasMFDerivWithinAt`). For sets
-cylindrical on `{r > R}` this disjointness only has to be checked on one level of `r`, where the
-Lagrangians meet it in their Legendrian ends: the Liouville flow carries a common point in
-`{r > R}` to a common point on any level above `R`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_mem`). So for a pair of
-exact Lagrangians cylindrical on `{r > R}` with disjoint Legendrian ends, every strip whose ends
-converge to chords of Hamiltonians constant on `{r > R}` lies in `{r ≤ R}`, with no hypothesis on
-where its ends lie
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_chord_ends`).
+$`\{r > R\}`, and that the Hamiltonians are constant on $`\{r > R\}`, so that their Hamiltonian
+vector fields vanish there. A chord entering $`\{r > R\}` would then have zero velocity there, so it
+would stay at a single point of $`\{r > R\}` lying on both Lagrangians. Hence every chord lies in
+$`\{r \le R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_hasMFDerivWithinAt`). For
+sets cylindrical on $`\{r > R\}` this disjointness only has to be checked on one level of $`r`,
+where the Lagrangians meet it in their Legendrian ends: the Liouville flow carries a common point in
+$`\{r > R\}` to a common point on any level above $`R`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_mem`). So for a pair
+of exact Lagrangians cylindrical on $`\{r > R\}` with disjoint Legendrian ends, every strip whose
+ends converge to chords of Hamiltonians constant on $`\{r > R\}` lies in $`\{r \le R\}`, with no
+hypothesis on where its ends lie
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_chord_ends`).
 The bound depends only on the pair and on the region where the Hamiltonians and almost complex
 structures vary, so it holds uniformly for the differential and continuation strips of the pair.
 
-**Moving Lagrangian boundary.** Continuation strips between the Floer complexes of `(L₀, L₁)` and
+*Moving Lagrangian boundary.* Continuation strips between the Floer complexes of $`(L_0, L_1)` and
 of its image under compactly supported Hamiltonian isotopies have boundary conditions
-`u(s) ∈ Λ₀ s` and `u(s + i) ∈ Λ₁ s` which move with the parameter `s`. If the moving sets agree
-with fixed sets `L₀` and `L₁`, cylindrical and isotropic, on `{r > R}`, the same bound holds
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_strip_ends`,
-`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_chord_ends`): the
-boundary lines lie in the fixed sets `Lᵢ ∪ {r ≤ R}`, which are cylindrical and isotropic on
-`{r > R}` since they agree there with `Lᵢ`. This covers the images `φ s (L)` of `L` under injective
-maps fixing `{r > R}` pointwise, such as the time slices of a Hamiltonian isotopy whose
-Hamiltonians are constant on `{r > R}`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_image_of_tendsto_chord_ends`):
-an injective map fixing `{r > R}` pointwise maps no point of `{r ≤ R}` into `{r > R}`.
+$`u(s) \in \Lambda_0 s` and $`u(s + i) \in \Lambda_1 s` which move with the parameter $`s`. If the
+moving sets agree with fixed sets $`L_0` and $`L_1`, cylindrical and isotropic, on $`\{r > R\}`, the
+same bound holds
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_strip_ends`,
+{forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_chord_ends`):
+the boundary lines lie in the fixed sets $`L_i \cup \{r \le R\}`, which are cylindrical and
+isotropic on $`\{r > R\}` since they agree there with $`L_i`. This covers the images
+$`\varphi s (L)` of $`L` under injective maps fixing $`\{r > R\}` pointwise, such as the time slices
+of a Hamiltonian isotopy whose Hamiltonians are constant on $`\{r > R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_image_of_tendsto_chord_ends`):
+an injective map fixing $`\{r > R\}` pointwise maps no point of $`\{r \le R\}` into $`\{r > R\}`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`:
-  a `J`-holomorphic strip with boundary lines and ends in `{r ≤ R}` lies in `{r ≤ R}`.
-* `TauCeti.IsLiouvilleDomain.apply_eq_zero_of_eventually_flowOf_mem`: the Liouville primitive
-  vanishes on the tangent cone of an isotropic set containing the Liouville trajectories through a
-  point for small times.
-* `TauCeti.IsLiouvilleCompletion.apply_eq_zero_of_mem_mtangentConeAt`: the Liouville primitive
-  vanishes on the tangent cones of an isotropic set cylindrical on `{r > R}`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`:
-  a `J`-holomorphic strip with boundary lines on isotropic sets cylindrical on `{r > R}`, and
-  ends converging to chords in `{r ≤ R}`, lies in `{r ≤ R}`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_mem`: two sets cylindrical
-  on `{r > R}` without common point on one level above `R` have no common point in `{r > R}`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_hasMFDerivWithinAt`: chords,
-  between two sets without common point in `{r > R}`, of vector fields vanishing on `{r > R}` lie
-  in `{r ≤ R}`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_chord_ends`:
-  a strip between two such Lagrangians, whose ends converge to such chords, lies in `{r ≤ R}`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_strip_ends`,
-  `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_chord_ends`: the
-  same bounds for strips whose boundary conditions move inside `{r ≤ R}` with the parameter `s`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_image_of_tendsto_chord_ends`:
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends`:
+  a $`J`-holomorphic strip with boundary lines and ends in $`\{r \le R\}` lies in $`\{r \le R\}`.
+* {forward}`TauCeti.IsLiouvilleDomain.apply_eq_zero_of_eventually_flowOf_mem`: the Liouville
+  primitive vanishes on the tangent cone of an isotropic set containing the Liouville trajectories
+  through a point for small times.
+* {forward}`TauCeti.IsLiouvilleCompletion.apply_eq_zero_of_mem_mtangentConeAt`: the Liouville
+  primitive vanishes on the tangent cones of an isotropic set cylindrical on $`\{r > R\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`:
+  a $`J`-holomorphic strip with boundary lines on isotropic sets cylindrical on $`\{r > R\}`, and
+  ends converging to chords in $`\{r \le R\}`, lies in $`\{r \le R\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_mem`: two sets
+  cylindrical on $`\{r > R\}` without common point on one level above $`R` have no common point in
+  $`\{r > R\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_hasMFDerivWithinAt`:
+  chords, between two sets without common point in $`\{r > R\}`, of vector fields vanishing on
+  $`\{r > R\}` lie in $`\{r \le R\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_chord_ends`:
+  a strip between two such Lagrangians, whose ends converge to such chords, lies in $`\{r \le R\}`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_strip_ends`,
+  {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_tendsto_chord_ends`:
+  the same bounds for strips whose boundary conditions move inside $`\{r \le R\}` with the parameter
+  $`s`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_image_of_tendsto_chord_ends`:
   the bound for continuation strips with boundary on the images of the pair under injective maps
-  fixing `{r > R}`, such as a compactly supported Hamiltonian isotopy.
+  fixing $`\{r > R\}`, such as a compactly supported Hamiltonian isotopy.
 
 ## References
 
-* M. Abouzaid and P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol.
-  **14** (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2.
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* M. Abouzaid and P. Seidel, _An open string analogue of Viterbo functoriality_, Geom. Topol.
+  *14* (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2.
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (completions and almost complex structures of contact type).
 -/
 
@@ -131,14 +141,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M} {Z : (x : M) → TangentSpace I x}
   {J : ℂ → SmoothAlmostComplexStructure I M} {u : ℂ → M} {z : ℂ}
 
-/-- **No escape for strips in a Liouville completion.** Let `r` be the radial coordinate of a
-completion of the Liouville domain `W`, let `R ≥ 1`, and let `J_w` be a family of almost complex
-structures depending on the point `w` of the strip. Suppose that on `{r > R}` every `J_w` is of
-contact type, `dr ∘ J_w = -α`, and is tamed by `ω`, that is `ω(v, J_w v) ≥ 0`. Let `r ∘ u` be
-continuous on the closed strip `ℝ × [0, 1]`, and let `u` be `C²` and solve
-`∂ₜu = J_w(u) ∂ₛu` at the points `w` of the open strip `ℝ × (0, 1)` which it maps into
-`{r > R}`. If `u` maps both boundary lines `ℑ z = 0` and `ℑ z = 1` into `{r ≤ R}`, and also the
-two ends `|ℜ z| ≥ T` of the strip for some `T`, then `u` maps the whole strip into `{r ≤ R}`. -/
+/-- *No escape for strips in a Liouville completion.* Let $`r` be the radial coordinate of a
+completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let $`J_w` be a family of almost
+complex structures depending on the point $`w` of the strip. Suppose that on $`\{r > R\}` every
+$`J_w` is of contact type, $`dr \circ J_w = -\alpha`, and is tamed by {lean}`ω`, that is
+$`\omega(v, J_w v) \ge 0`. Let $`r \circ u` be continuous on the closed strip
+$`\mathbb{R} \times [0, 1]`, and let {lean}`u` be $`C^2` and solve
+$`\partial_t u = J_w(u)\, \partial_s u` at the points $`w` of the open strip
+$`\mathbb{R} \times (0, 1)` which it maps into $`\{r > R\}`. If {lean}`u` maps both boundary lines
+$`\mathfrak{I} z = 0` and $`\mathfrak{I} z = 1` into $`\{r \le R\}`, and also the two ends
+$`|\mathfrak{R} z| \ge T` of the strip for some {lean}`T`, then {lean}`u` maps the whole strip into
+$`\{r \le R\}`. -/
 theorem liouvilleRadialCoordinate_le_of_le_strip_boundary_of_le_ends
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R T : ℝ}
     (hR : 1 ≤ R)
@@ -177,11 +190,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M} {Z : (x : M) → TangentSpace I x}
   {L : Set M} {x : M} {v : TangentSpace I x}
 
-/-- **The Liouville primitive vanishes on isotropic sets swept out by the Liouville flow.** Let
-`L` be a set containing the Liouville trajectory through `x` for all small times, and suppose that
-`ω` vanishes on pairs of vectors of the tangent cone of `L` at `x`, as it does on the tangent
-spaces of a Lagrangian. Then the Liouville primitive `α` vanishes on that tangent cone: the
-Liouville field `Z` is tangent to `L`, so `α(v) = ω(Z, v) = 0`. -/
+/-- *The Liouville primitive vanishes on isotropic sets swept out by the Liouville flow.* Let
+{lean}`L` be a set containing the Liouville trajectory through {lean}`x` for all small times, and
+suppose that {lean}`ω` vanishes on pairs of vectors of the tangent cone of {lean}`L` at {lean}`x`,
+as it does on the tangent spaces of a Lagrangian. Then the Liouville primitive {lean}`α` vanishes on
+that tangent cone: the Liouville field {lean}`Z` is tangent to {lean}`L`, so
+$`\alpha(v) = \omega(Z, v) = 0`. -/
 theorem apply_eq_zero_of_eventually_flowOf_mem (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hL : ∀ᶠ t in 𝓝 0, flowOf Z t x ∈ L)
     (hiso : ∀ v ∈ mtangentConeAt I L x, ∀ w ∈ mtangentConeAt I L x, ω.eval₂ x v w = 0)
@@ -208,13 +222,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {J : ℂ → SmoothAlmostComplexStructure I M} {u : ℂ → M} {z : ℂ}
   {L : Set M} {x : M} {v : TangentSpace I x}
 
-/-- **The Liouville primitive vanishes on Lagrangians cylindrical at infinity.** Let `r` be the
-radial coordinate of a completion of the Liouville domain `W`, and let `L` be cylindrical on the
-region `{r > R}`: every Liouville trajectory through a point of `L` in `{r > R}` stays in `L` as
-long as it stays in `{r > R}`, so that `L ∩ {r > R}` is the cone over a subset of a level of `r`.
-If `ω` vanishes on pairs of vectors of the tangent cone of `L` at a point `x` with `r x > R`, then
-the Liouville primitive `α` vanishes on that tangent cone. This is the condition `α|TL = 0` on the
-cylindrical end of an exact Lagrangian. -/
+/-- *The Liouville primitive vanishes on Lagrangians cylindrical at infinity.* Let $`r` be the
+radial coordinate of a completion of the Liouville domain {lean}`W`, and let {lean}`L` be
+cylindrical on the region $`\{r > R\}`: every Liouville trajectory through a point of {lean}`L` in
+$`\{r > R\}` stays in {lean}`L` as long as it stays in $`\{r > R\}`, so that $`L \cap \{r > R\}` is
+the cone over a subset of a level of $`r`. If {lean}`ω` vanishes on pairs of vectors of the tangent
+cone of {lean}`L` at a point {lean}`x` with $`r(x) > R`, then the Liouville primitive {lean}`α`
+vanishes on that tangent cone. This is the condition $`\alpha|_{TL} = 0` on the cylindrical end of
+an exact Lagrangian.
+-/
 theorem apply_eq_zero_of_mem_mtangentConeAt (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
     (hL : ∀ t, R < liouvilleRadialCoordinate Z W (flowOf Z t x) → flowOf Z t x ∈ L)
@@ -231,24 +247,27 @@ theorem apply_eq_zero_of_mem_mtangentConeAt (h : IsLiouvilleCompletion ω α W)
   exact h.toIsLiouvilleDomain.apply_eq_zero_of_eventually_flowOf_mem hZ
     (hev.mono fun t ht ↦ hL t ht) hiso hv
 
-/-- **No escape for strips between exact Lagrangians cylindrical at infinity.** Let `r` be the
-radial coordinate of a completion of the Liouville domain `W`, let `R ≥ 1`, and let `J_w` be a
-family of almost complex structures depending on the point `w` of the strip which, on `{r > R}`,
-are of contact type, `dr ∘ J_w = -α`, and tamed by `ω`. Let `L₀` and `L₁` be cylindrical on
-`{r > R}`, every Liouville trajectory through a point of `Lᵢ` in `{r > R}` staying in `Lᵢ` as long
-as it stays in `{r > R}`, and isotropic there in the sense that `ω` vanishes on pairs of vectors of
-their tangent cones, as for exact Lagrangians cylindrical at infinity.
+/-- *No escape for strips between exact Lagrangians cylindrical at infinity.* Let $`r` be the radial
+coordinate of a completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let $`J_w` be a
+family of almost complex structures depending on the point $`w` of the strip which, on $`\{r > R\}`,
+are of contact type, $`dr \circ J_w = -\alpha`, and tamed by {lean}`ω`. Let {lean}`L₀` and
+{lean}`L₁` be cylindrical on $`\{r > R\}`, every Liouville trajectory through a point of $`L_i` in
+$`\{r > R\}` staying in $`L_i` as long as it stays in $`\{r > R\}`, and isotropic there in the sense
+that {lean}`ω` vanishes on pairs of vectors of their tangent cones, as for exact Lagrangians
+cylindrical at infinity.
 
-Let `u` map the boundary line `ℑ z = 0` into `L₀` and the line `ℑ z = 1` into `L₁`, with `r ∘ u`
-continuous on the closed strip `ℝ × [0, 1]`. Suppose that at the points of the open strip which it
-maps into `{r > R}`, `u` is `C²` and solves `∂ₜu = J_w(u) ∂ₛu`, and that at the points of the
-boundary lines which it maps into `{r > R}`, it has a derivative `Du z` within the closed strip
-satisfying the Cauchy--Riemann equation `Du z I = J z (u z) (Du z 1)`. Finally suppose that as
-`s → -∞` and `s → +∞` the maps `t ↦ u (s + i t)` converge, jointly in `s` and `t ∈ [0, 1]`, to
-chords `p` and `q` lying in `{r ≤ R}`. Then `u` maps the whole strip into `{r ≤ R}`.
+Let {lean}`u` map the boundary line $`\mathfrak{I} z = 0` into {lean}`L₀` and the line
+$`\mathfrak{I} z = 1` into {lean}`L₁`, with $`r \circ u` continuous on the closed strip
+$`\mathbb{R} \times [0, 1]`. Suppose that at the points of the open strip which it maps into
+$`\{r > R\}`, {lean}`u` is $`C^2` and solves $`\partial_t u = J_w(u)\, \partial_s u`, and that at
+the points of the boundary lines which it maps into $`\{r > R\}`, it has a derivative {lean}`Du z`
+within the closed strip satisfying the Cauchy--Riemann equation $`Du(z)(I) = J(z, u(z))(Du(z)(1))`.
+Finally suppose that as $`s \to -\infty` and $`s \to +\infty` the maps $`t \mapsto u(s + i t)`
+converge, jointly in $`s` and $`t \in [0, 1]`, to chords {lean}`p` and {lean}`q` lying in
+$`\{r \le R\}`. Then {lean}`u` maps the whole strip into $`\{r \le R\}`.
 
-The equation is only required at the points which `u` maps into `{r > R}`, so this applies to Floer
-strips whose Hamiltonian vector fields vanish there. -/
+The equation is only required at the points which {lean}`u` maps into $`\{r > R\}`, so this applies
+to Floer strips whose Hamiltonian vector fields vanish there. -/
 theorem liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
     (hR : 1 ≤ R) {L₀ L₁ : Set M} {p q : ℝ → M} {Du : (z : ℂ) → ℂ →L[ℝ] TangentSpace I (u z)}
@@ -308,14 +327,15 @@ theorem liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends
 
 /-! ### Pairs with disjoint ends and their chords -/
 
-/-- **Cylindrical sets with disjoint ends are disjoint on the cylindrical end.** Let `r` be the
-radial coordinate of a completion of the Liouville domain `W`, let `1 ≤ R < R'`, and let `L₀` and
-`L₁` be cylindrical on `{r > R}`: every Liouville trajectory through a point of `Lᵢ` in
-`{r > R}` stays in `Lᵢ` as long as it stays in `{r > R}`. If `L₀` and `L₁` have no common point
-on the level `{r = R'}`, then they have no common point in `{r > R}`. For exact Lagrangians
-cylindrical at infinity this says that the pair is disjoint on the cylindrical end as soon as its
-Legendrian ends, the intersections with one level of `r`, are disjoint: the Liouville flow
-carries a common point in `{r > R}` to a common point on the level `{r = R'}`. -/
+/-- *Cylindrical sets with disjoint ends are disjoint on the cylindrical end.* Let $`r` be the
+radial coordinate of a completion of the Liouville domain {lean}`W`, let $`1 \le R < R'`, and let
+{lean}`L₀` and {lean}`L₁` be cylindrical on $`\{r > R\}`: every Liouville trajectory through a point
+of $`L_i` in $`\{r > R\}` stays in $`L_i` as long as it stays in $`\{r > R\}`. If {lean}`L₀` and
+{lean}`L₁` have no common point on the level $`\{r = R'\}`, then they have no common point in
+$`\{r > R\}`. For exact Lagrangians cylindrical at infinity this says that the pair is disjoint on
+the cylindrical end as soon as its Legendrian ends, the intersections with one level of $`r`, are
+disjoint: the Liouville flow carries a common point in $`\{r > R\}` to a common point on the level
+$`\{r = R'\}`. -/
 theorem liouvilleRadialCoordinate_le_of_mem_of_mem (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R R' : ℝ} (hR : 1 ≤ R) (hRR' : R < R')
     {L₀ L₁ : Set M}
@@ -342,14 +362,15 @@ theorem liouvilleRadialCoordinate_le_of_mem_of_mem (h : IsLiouvilleCompletion ω
     exact hRR'
   exact hR' _ (hcyl₀ x hx₀ hxR _ hRt) (hcyl₁ x hx₁ hxR _ hRt) hflow
 
-/-- **Chords of a pair disjoint at infinity stay in a compact region.** Let `r` be the radial
-coordinate of a completion of the Liouville domain `W`, and let `L₀` and `L₁` have no common
-point in `{r > R}`. Let `X_t` be time-dependent vector fields vanishing on `{r > R}`, such as the
-Hamiltonian vector fields of Hamiltonians which are constant there
-(`TauCeti.SmoothTwoForm.hamiltonianVectorField_eq_zero_of_eventuallyEq`). Then a chord `γ` from
-`L₀` to `L₁`, with `γ'(t) = X_t(γ(t))` for `t ∈ [0, 1]`, velocities taken within `[0, 1]`, lies
-in `{r ≤ R}`: on entering `{r > R}` it would stop, so it would stay at one point of `{r > R}`
-common to `L₀` and `L₁` (`IsOpen.apply_notMem_of_hasMFDerivWithinAt_of_eq_zero`). -/
+/-- *Chords of a pair disjoint at infinity stay in a compact region.* Let $`r` be the radial
+coordinate of a completion of the Liouville domain {lean}`W`, and let {lean}`L₀` and {lean}`L₁` have
+no common point in $`\{r > R\}`. Let $`X_t` be time-dependent vector fields vanishing on
+$`\{r > R\}`, such as the Hamiltonian vector fields of Hamiltonians which are constant there
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.Manifold")}`TauCeti.SmoothTwoForm.hamiltonianVectorField_eq_zero_of_eventuallyEq`).
+Then a chord {lean}`γ` from {lean}`L₀` to {lean}`L₁`, with $`\gamma'(t) = X_t(\gamma(t))` for
+$`t \in [0, 1]`, velocities taken within $`[0, 1]`, lies in $`\{r \le R\}`: on entering $`\{r > R\}`
+it would stop, so it would stay at one point of $`\{r > R\}` common to {lean}`L₀` and {lean}`L₁`
+({name}`IsOpen.apply_notMem_of_hasMFDerivWithinAt_of_eq_zero`). -/
 theorem liouvilleRadialCoordinate_le_of_hasMFDerivWithinAt (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ} {L₀ L₁ : Set M}
     {X : ℝ → (x : M) → TangentSpace I x} {γ : ℝ → M}
@@ -364,24 +385,25 @@ theorem liouvilleRadialCoordinate_le_of_hasMFDerivWithinAt (h : IsLiouvilleCompl
     (isOpen_lt continuous_const (h.continuous_liouvilleRadialCoordinate hZ))
     (fun x hx₀ hx₁ ↦ (hL x hx₀ hx₁).not_gt) hX hγ h₀ h₁ ht
 
-/-- **No escape for Floer strips between exact Lagrangians disjoint at infinity.** Let `r` be
-the radial coordinate of a completion of the Liouville domain `W`, let `R ≥ 1`, and let `J_w` be a
-family of almost complex structures depending on the point `w` of the strip which, on `{r > R}`,
-are of contact type, `dr ∘ J_w = -α`, and tamed by `ω`. Let `L₀` and `L₁` be cylindrical and
-isotropic on `{r > R}`, as in
-`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`, and
-without common point in `{r > R}`; by
-`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_mem` it suffices that their
-ends are disjoint on one level of `r`.
+/-- *No escape for Floer strips between exact Lagrangians disjoint at infinity.* Let $`r` be the
+radial coordinate of a completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let $`J_w`
+be a family of almost complex structures depending on the point $`w` of the strip which, on
+$`\{r > R\}`, are of contact type, $`dr \circ J_w = -\alpha`, and tamed by {lean}`ω`. Let {lean}`L₀`
+and {lean}`L₁` be cylindrical and isotropic on $`\{r > R\}`, as in
+{name}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`,
+and without common point in $`\{r > R\}`; by
+{name}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_of_mem` it suffices that
+their ends are disjoint on one level of $`r`.
 
-Let `u` map the boundary line `ℑ z = 0` into `L₀` and the line `ℑ z = 1` into `L₁`, satisfy the
-Cauchy--Riemann equation `∂ₜu = J_w(u) ∂ₛu` at the points of the closed strip which it maps into
-`{r > R}`, and converge as `s → -∞` and `s → +∞` to paths `p` and `q`. If `p` and `q` are chords
-from `L₀` to `L₁` of time-dependent vector fields `X_t` and `Y_t` vanishing on `{r > R}`, for
-instance of the Hamiltonians at the two ends of a Floer or continuation strip, constant on
-`{r > R}`, then `u` maps the whole strip into the compact set `{r ≤ R}`. The bound `R` depends
-only on the pair and on the region where the data vary, so it is uniform over every family of
-such strips. -/
+Let {lean}`u` map the boundary line $`\mathfrak{I} z = 0` into {lean}`L₀` and the line
+$`\mathfrak{I} z = 1` into {lean}`L₁`, satisfy the Cauchy--Riemann equation
+$`\partial_t u = J_w(u)\, \partial_s u` at the points of the closed strip which it maps into
+$`\{r > R\}`, and converge as $`s \to -\infty` and $`s \to +\infty` to paths {lean}`p` and
+{lean}`q`. If {lean}`p` and {lean}`q` are chords from {lean}`L₀` to {lean}`L₁` of time-dependent
+vector fields $`X_t` and $`Y_t` vanishing on $`\{r > R\}`, for instance of the Hamiltonians at the
+two ends of a Floer or continuation strip, constant on $`\{r > R\}`, then {lean}`u` maps the whole
+strip into the compact set $`\{r \le R\}`. The bound {lean}`R` depends only on the pair and on the
+region where the data vary, so it is uniform over every family of such strips. -/
 theorem liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_chord_ends
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
     (hR : 1 ≤ R) {L₀ L₁ : Set M} {p q : ℝ → M} {X Y : ℝ → (x : M) → TangentSpace I x}
@@ -429,7 +451,7 @@ theorem liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_chord_ends
 /-! ### Moving Lagrangian boundary -/
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [T2Space M] in
-/-- A set whose points in `{r > R}` lie in `L` is contained in `L ∪ {r ≤ R}`. -/
+/-- A set whose points in $`\{r > R\}` lie in {lean}`L` is contained in $`L \cup \{r \le R\}`. -/
 private theorem subset_union_setOf_le {R : ℝ} {L' : Set M}
     (hL' : ∀ x ∈ L', R < liouvilleRadialCoordinate Z W x → x ∈ L) :
     L' ⊆ L ∪ {x | liouvilleRadialCoordinate Z W x ≤ R} := by
@@ -438,14 +460,14 @@ private theorem subset_union_setOf_le {R : ℝ} {L' : Set M}
   exacts [Or.inr hxR, Or.inl (hL' x hx hxR)]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [T2Space M] in
-/-- The points of `L ∪ {r ≤ R}` in `{r > R}` are those of `L`. -/
+/-- The points of $`L \cup \{r \le R\}` in $`\{r > R\}` are those of {lean}`L`. -/
 private theorem mem_of_mem_union_setOf_le {R : ℝ}
     (hx : x ∈ L ∪ {x | liouvilleRadialCoordinate Z W x ≤ R})
     (hxR : R < liouvilleRadialCoordinate Z W x) : x ∈ L :=
   hx.resolve_right hxR.not_ge
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [T2Space M] in
-/-- If `L` is cylindrical on `{r > R}`, so is `L ∪ {r ≤ R}`. -/
+/-- If {lean}`L` is cylindrical on $`\{r > R\}`, so is $`L \cup \{r \le R\}`. -/
 private theorem union_setOf_le_cylindrical {R : ℝ}
     (hcyl : ∀ x ∈ L, R < liouvilleRadialCoordinate Z W x → ∀ t,
       R < liouvilleRadialCoordinate Z W (flowOf Z t x) → flowOf Z t x ∈ L) :
@@ -454,8 +476,8 @@ private theorem union_setOf_le_cylindrical {R : ℝ}
         flowOf Z t x ∈ L ∪ {x | liouvilleRadialCoordinate Z W x ≤ R} :=
   fun x hx hxR t htR ↦ Or.inl (hcyl x (mem_of_mem_union_setOf_le hx hxR) hxR t htR)
 
-/-- If `L` is isotropic on `{r > R}`, so is `L ∪ {r ≤ R}`: near a point of `{r > R}`, which is
-open, the two sets agree, so they have the same tangent cone there. -/
+/-- If {lean}`L` is isotropic on $`\{r > R\}`, so is $`L \cup \{r \le R\}`: near a point of
+$`\{r > R\}`, which is open, the two sets agree, so they have the same tangent cone there. -/
 private theorem union_setOf_le_isotropic (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
     (hiso : ∀ x ∈ L, R < liouvilleRadialCoordinate Z W x →
@@ -474,23 +496,26 @@ private theorem union_setOf_le_isotropic (h : IsLiouvilleCompletion ω α W)
     exact mem_of_mem_union_setOf_le hy hyR
   exact hiso x (mem_of_mem_union_setOf_le hx hxR) hxR v (hsub hv) w (hsub hw)
 
-/-- **No escape for strips with moving Lagrangian boundary.** Let `r` be the radial coordinate of
-a completion of the Liouville domain `W`, let `R ≥ 1`, and let `J_w` be a family of almost complex
-structures depending on the point `w` of the strip which, on `{r > R}`, are of contact type,
-`dr ∘ J_w = -α`, and tamed by `ω`. Let `L₀` and `L₁` be cylindrical and isotropic on `{r > R}`,
-as in `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`,
-and let `Λ₀ s` and `Λ₁ s`, `s ∈ ℝ`, be families of sets moving only in `{r ≤ R}`: their points in
-`{r > R}` lie in `L₀` and `L₁`. This is the case for the images of `L₀` and `L₁` under a
-Hamiltonian isotopy fixing `{r > R}`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_image_of_tendsto_chord_ends`).
+/-- *No escape for strips with moving Lagrangian boundary.* Let $`r` be the radial coordinate of a
+completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let $`J_w` be a family of almost
+complex structures depending on the point $`w` of the strip which, on $`\{r > R\}`, are of contact
+type, $`dr \circ J_w = -\alpha`, and tamed by {lean}`ω`. Let {lean}`L₀` and {lean}`L₁` be
+cylindrical and isotropic on $`\{r > R\}`, as in
+{name}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mapsTo_of_tendsto_strip_ends`,
+and let $`\Lambda_0 s` and $`\Lambda_1 s`, $`s \in \mathbb{R}`, be families of sets moving only in
+$`\{r \le R\}`: their points in $`\{r > R\}` lie in {lean}`L₀` and {lean}`L₁`. This is the case for
+the images of {lean}`L₀` and {lean}`L₁` under a Hamiltonian isotopy fixing $`\{r > R\}`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_le_of_mem_image_of_tendsto_chord_ends`).
 
-Let `u` map each point `s` of the boundary line `ℑ z = 0` into `Λ₀ s` and each point `s + i` of
-the line `ℑ z = 1` into `Λ₁ s`, with `r ∘ u` continuous on the closed strip `ℝ × [0, 1]`. Suppose
-that at the points of the closed strip which it maps into `{r > R}`, `u` satisfies the
-Cauchy--Riemann equation `∂ₜu = J_w(u) ∂ₛu`, `C²` in the interior and with a derivative `Du z`
-within the closed strip on the boundary lines. Finally suppose that as `s → -∞` and `s → +∞` the
-maps `t ↦ u (s + i t)` converge, jointly in `s` and `t ∈ [0, 1]`, to paths `p` and `q` lying in
-`{r ≤ R}`. Then `u` maps the whole strip into `{r ≤ R}`. -/
+Let {lean}`u` map each point $`s` of the boundary line $`\mathfrak{I} z = 0` into $`\Lambda_0 s` and
+each point $`s + i` of the line $`\mathfrak{I} z = 1` into $`\Lambda_1 s`, with $`r \circ u`
+continuous on the closed strip $`\mathbb{R} \times [0, 1]`. Suppose that at the points of the closed
+strip which it maps into $`\{r > R\}`, {lean}`u` satisfies the Cauchy--Riemann equation
+$`\partial_t u = J_w(u)\, \partial_s u`, $`C^2` in the interior and with a derivative {lean}`Du z`
+within the closed strip on the boundary lines. Finally suppose that as $`s \to -\infty` and
+$`s \to +\infty` the maps $`t \mapsto u(s + i t)` converge, jointly in $`s` and $`t \in [0, 1]`, to
+paths {lean}`p` and {lean}`q` lying in $`\{r \le R\}`. Then {lean}`u` maps the whole strip into
+$`\{r \le R\}`. -/
 theorem liouvilleRadialCoordinate_le_of_mem_of_tendsto_strip_ends
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
     (hR : 1 ≤ R) {L₀ L₁ : Set M} {Λ₀ Λ₁ : ℝ → Set M} {p q : ℝ → M}
@@ -533,21 +558,24 @@ theorem liouvilleRadialCoordinate_le_of_mem_of_tendsto_strip_ends
     hCRbdry (fun z hz ↦ subset_union_setOf_le (hΛ₀ z.re) (hu₀ z hz))
     (fun z hz ↦ subset_union_setOf_le (hΛ₁ z.re) (hu₁ z hz)) hp hq hup huq hz₀ hz₁
 
-/-- **No escape for continuation strips with moving Lagrangian boundary, for a pair disjoint at
-infinity.** Let `r` be the radial coordinate of a completion of the Liouville domain `W`, let
-`R ≥ 1`, and let `J_w` be a family of almost complex structures depending on the point `w` of the
-strip which, on `{r > R}`, are of contact type, `dr ∘ J_w = -α`, and tamed by `ω`. Let `L₀` and
-`L₁` be cylindrical and isotropic on `{r > R}`, without common point in `{r > R}`, and let
-`Λ₀ s` and `Λ₁ s`, `s ∈ ℝ`, be families of sets whose points in `{r > R}` lie in `L₀` and `L₁`.
+/-- *No escape for continuation strips with moving Lagrangian boundary, for a pair disjoint at
+infinity.* Let $`r` be the radial coordinate of a completion of the Liouville domain {lean}`W`, let
+$`R \ge 1`, and let $`J_w` be a family of almost complex structures depending on the point $`w` of
+the strip which, on $`\{r > R\}`, are of contact type, $`dr \circ J_w = -\alpha`, and tamed by
+{lean}`ω`. Let {lean}`L₀` and {lean}`L₁` be cylindrical and isotropic on $`\{r > R\}`, without
+common point in $`\{r > R\}`, and let $`\Lambda_0 s` and $`\Lambda_1 s`, $`s \in \mathbb{R}`, be
+families of sets whose points in $`\{r > R\}` lie in {lean}`L₀` and {lean}`L₁`.
 
-Let `u` map each point `s` of the boundary line `ℑ z = 0` into `Λ₀ s` and each point `s + i` of
-the line `ℑ z = 1` into `Λ₁ s`, satisfy the Cauchy--Riemann equation `∂ₜu = J_w(u) ∂ₛu` at the
-points of the closed strip which it maps into `{r > R}`, and converge as `s → -∞` and `s → +∞` to
-paths `p` and `q`. If `p` is a chord from `Λ₀ a` to `Λ₁ a` and `q` a chord from `Λ₀ b` to `Λ₁ b`,
-for some parameters `a` and `b`, of time-dependent vector fields `X_t` and `Y_t` vanishing on
-`{r > R}`, then `u` maps the whole strip into the compact set `{r ≤ R}`. These are the
-continuation strips whose boundary moves with the parameter `s` inside `{r ≤ R}`, between the
-Floer complexes of `(Λ₀ a, Λ₁ a)` and `(Λ₀ b, Λ₁ b)`; the bound `R` depends only on the pair at
+Let {lean}`u` map each point $`s` of the boundary line $`\mathfrak{I} z = 0` into $`\Lambda_0 s` and
+each point $`s + i` of the line $`\mathfrak{I} z = 1` into $`\Lambda_1 s`, satisfy the
+Cauchy--Riemann equation $`\partial_t u = J_w(u)\, \partial_s u` at the points of the closed strip
+which it maps into $`\{r > R\}`, and converge as $`s \to -\infty` and $`s \to +\infty` to paths
+{lean}`p` and {lean}`q`. If {lean}`p` is a chord from {lean}`Λ₀ a` to {lean}`Λ₁ a` and {lean}`q` a
+chord from {lean}`Λ₀ b` to {lean}`Λ₁ b`, for some parameters {lean}`a` and {lean}`b`, of
+time-dependent vector fields $`X_t` and $`Y_t` vanishing on $`\{r > R\}`, then {lean}`u` maps the
+whole strip into the compact set $`\{r \le R\}`. These are the continuation strips whose boundary
+moves with the parameter $`s` inside $`\{r \le R\}`, between the Floer complexes of
+{lean}`(Λ₀ a, Λ₁ a)` and {lean}`(Λ₀ b, Λ₁ b)`; the bound {lean}`R` depends only on the pair at
 infinity and on the region where the data move. -/
 theorem liouvilleRadialCoordinate_le_of_mem_of_tendsto_chord_ends
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
@@ -603,24 +631,27 @@ theorem liouvilleRadialCoordinate_le_of_mem_of_tendsto_chord_ends
     (subset_union_setOf_le (hΛ₀ a) hp₀) (subset_union_setOf_le (hΛ₁ a) hp₁)
     (subset_union_setOf_le (hΛ₀ b) hq₀) (subset_union_setOf_le (hΛ₁ b) hq₁) hup huq hz₀ hz₁
 
-/-- **No escape for continuation strips with boundary on a compactly supported isotopy.** Let `r`
-be the radial coordinate of a completion of the Liouville domain `W`, let `R ≥ 1`, and let `J_w`
-be a family of almost complex structures depending on the point `w` of the strip which, on
-`{r > R}`, are of contact type, `dr ∘ J_w = -α`, and tamed by `ω`. Let `L₀` and `L₁` be
-cylindrical and isotropic on `{r > R}`, without common point in `{r > R}`, and let `φ₀ s` and
-`φ₁ s`, `s ∈ ℝ`, be injective maps of `M` fixing every point of `{r > R}`. Such are the maps
-`x ↦ Φ (β s, x)` for a time reparametrization `β` and a diffeotopy `Φ` whose velocity field
-vanishes on `{r > R}` (`TauCeti.Diffeotopy.apply_eq_self_of_velocity_eq_zero`), as for an isotopy
-generated by Hamiltonians constant on `{r > R}`.
+/-- *No escape for continuation strips with boundary on a compactly supported isotopy.* Let $`r` be
+the radial coordinate of a completion of the Liouville domain {lean}`W`, let $`R \ge 1`, and let
+$`J_w` be a family of almost complex structures depending on the point $`w` of the strip which, on
+$`\{r > R\}`, are of contact type, $`dr \circ J_w = -\alpha`, and tamed by {lean}`ω`. Let {lean}`L₀`
+and {lean}`L₁` be cylindrical and isotropic on $`\{r > R\}`, without common point in $`\{r > R\}`,
+and let $`\varphi_0 s` and $`\varphi_1 s`, $`s \in \mathbb{R}`, be injective maps of {lean}`M`
+fixing every point of $`\{r > R\}`. Such are the maps $`x \mapsto \Phi(\beta(s), x)` for a time
+reparametrization $`\beta` and a diffeotopy $`\Phi` whose velocity field vanishes on $`\{r > R\}`
+({name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.Velocity.Basic")}`TauCeti.Diffeotopy.apply_eq_self_of_velocity_eq_zero`),
+as for an isotopy generated by Hamiltonians constant on $`\{r > R\}`.
 
-Let `u` map each point `s` of the boundary line `ℑ z = 0` into `φ₀ s (L₀)` and each point `s + i`
-of the line `ℑ z = 1` into `φ₁ s (L₁)`, satisfy the Cauchy--Riemann equation
-`∂ₜu = J_w(u) ∂ₛu` at the points of the closed strip which it maps into `{r > R}`, and converge
-as `s → -∞` and `s → +∞` to paths `p` and `q`. If `p` is a chord from `φ₀ a (L₀)` to `φ₁ a (L₁)`
-and `q` a chord from `φ₀ b (L₀)` to `φ₁ b (L₁)` of time-dependent vector fields `X_t` and `Y_t`
-vanishing on `{r > R}`, then `u` maps the whole strip into the compact set `{r ≤ R}`. An
-injective map fixing `{r > R}` pointwise maps no point of `{r ≤ R}` into `{r > R}`, so the moved
-sets `φᵢ s (Lᵢ)` agree with `Lᵢ` on `{r > R}`. -/
+Let {lean}`u` map each point $`s` of the boundary line $`\mathfrak{I} z = 0` into
+$`\varphi_0 s (L_0)` and each point $`s + i` of the line $`\mathfrak{I} z = 1` into
+$`\varphi_1 s (L_1)`, satisfy the Cauchy--Riemann equation $`\partial_t u = J_w(u)\, \partial_s u`
+at the points of the closed strip which it maps into $`\{r > R\}`, and converge as $`s \to -\infty`
+and $`s \to +\infty` to paths {lean}`p` and {lean}`q`. If {lean}`p` is a chord from
+$`\varphi_0 a (L_0)` to $`\varphi_1 a (L_1)` and {lean}`q` a chord from $`\varphi_0 b (L_0)` to
+$`\varphi_1 b (L_1)` of time-dependent vector fields $`X_t` and $`Y_t` vanishing on $`\{r > R\}`,
+then {lean}`u` maps the whole strip into the compact set $`\{r \le R\}`. An injective map fixing
+$`\{r > R\}` pointwise maps no point of $`\{r \le R\}` into $`\{r > R\}`, so the moved sets
+$`\varphi_i s (L_i)` agree with $`L_i` on $`\{r > R\}`. -/
 theorem liouvilleRadialCoordinate_le_of_mem_image_of_tendsto_chord_ends
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) {R : ℝ}
     (hR : 1 ≤ R) {L₀ L₁ : Set M} {φ₀ φ₁ : ℝ → M → M} {a b : ℝ} {p q : ℝ → M}

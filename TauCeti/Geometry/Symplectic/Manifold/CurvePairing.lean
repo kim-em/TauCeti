@@ -22,71 +22,85 @@ import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 import TauCeti.Geometry.Manifold.TwoForm.Closed
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pairings of two-forms with pseudoholomorphic curves
 
-Let `u : (C, j) → (X, J)` be a smooth pseudoholomorphic map from a surface, oriented so that the
-frames `(e, j e)` are positive, and let `θ` and `σ` be two-forms on `X`. Pulled back along `u`, a
-two-form is determined on each tangent plane of `C` by its value on one frame `(e, j e)`, and by
-the Cauchy–Riemann equation `du (j e) = J (du e)` that value is `θ(du e, J (du e))`. Hence:
+Let $`u : (C, j) \to (X, J)` be a smooth pseudoholomorphic map from a surface, oriented so that the
+frames $`(e, j(e))` are positive, and let $`\theta` and $`\sigma` be two-forms on $`X`. Pulled back
+along $`u`, a two-form is determined on each tangent plane of $`C` by its value on one frame
+$`(e, j(e))`, and by the Cauchy–Riemann equation
+$`\operatorname{du}(j(e)) = J(\operatorname{du}(e))` that value is $`\theta(du(e), J(du(e)))`.
+Hence:
 
-* if `θ(v, J v) ≥ 0` for every tangent vector `v` along `u`, then `u^* θ` is a nonnegative top
-  form and `∫_C u^* θ ≥ 0` (`TauCeti.integralTopForm_mpullback_nonneg`, from the pointwise
-  `TauCeti.SmoothAlmostComplexStructure.apply_basis_nonneg_of_forall_nonneg`);
-* if `|θ(v, J v)| ≤ K σ(v, J v)` along `u`, then for compact `C`,
-  `|∫_C u^* θ| ≤ K ∫_C u^* σ` (`TauCeti.abs_integralTopForm_mpullback_le`).
+* if $`\theta(v, J v) \ge 0` for every tangent vector $`v` along $`u`, then $`u^* \theta` is a
+  nonnegative top form and $`\int_C u^* \theta \ge 0`
+  ({forward}`TauCeti.integralTopForm_mpullback_nonneg`, from the pointwise
+  {name}`TauCeti.SmoothAlmostComplexStructure.apply_basis_nonneg_of_forall_nonneg`);
+* if $`|\theta(v, J v)| \le K \sigma(v, J v)` along $`u`, then for compact $`C`,
+  $`\left|\int_C u^* \theta\right| \le K \int_C u^* \sigma`
+  ({forward}`TauCeti.abs_integralTopForm_mpullback_le`).
 
-When `σ` is a symplectic form compatible with `J` and `g = σ(·, J ·)` is the associated metric,
-the vectors `v` and `J v` are `g`-orthogonal of equal length, so `σ(v, J v) = |v|²` while
-`|θ(v, J v)| ≤ ‖θ_x‖ |v| |J v| = ‖θ_x‖ |v|²` for the comass `‖θ_x‖` of `θ` at `x`
-(`ContinuousAlternatingMap.le_opNorm`, with the operator norm identified with the comass by
-`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`). On a compact `X` the second hypothesis
-therefore holds with `K` the maximal comass of `θ`: the integral `∫_C u^* θ` over a closed
-pseudoholomorphic curve is bounded by the comass of `θ` times the symplectic area `∫_C u^* σ`.
+When $`\sigma` is a symplectic form compatible with $`J` and $`g = \sigma(\cdot, J \cdot)` is the
+associated metric, the vectors $`v` and $`J v` are $`g`-orthogonal of equal length, so
+$`\sigma(v, J v) = |v|^2` while
+$`|\theta(v, J v)| \le \|\theta_x\| \, |v| \, |J v| = \|\theta_x\| \, |v|^2` for the comass
+$`\|\theta_x\|` of $`\theta` at $`x` ({name}`ContinuousAlternatingMap.le_opNorm`, with the operator
+norm identified with the comass by
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Comass")}`ContinuousAlternatingMap.opNorm_le_iff_le_mul_norm_ιMulti`).
+On a compact $`X` the second hypothesis therefore holds with $`K` the maximal comass of $`\theta`:
+the integral $`\int_C u^* \theta` over a closed pseudoholomorphic curve is bounded by the comass of
+$`\theta` times the symplectic area $`\int_C u^* \sigma`.
 
-The application bounds, for closed two-forms whose periods span, every real pairing of the
-homology class of a curve of bounded area, which leaves only finitely many possible classes
-(`TauCeti.SmoothTwoForm.Tames.finite_setOf_isCurveClass_closedFormHomologyPeriod_le`). That step
-identifies `∫_C u^* θ` with the pairing of `[θ]` with the class of the curve, and uses de Rham's
-theorem on periods (`TauCeti.exists_closedFormHomologyPeriod_eq`).
+The application bounds, for closed two-forms whose periods span, every real pairing of the homology
+class of a curve of bounded area, which leaves only finitely many possible classes
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.ComassBound")}`TauCeti.SmoothTwoForm.Tames.finite_setOf_isCurveClass_closedFormHomologyPeriod_le`).
+That step identifies $`\int_C u^* \theta` with the pairing of $`[\theta]` with the class of the
+curve, and uses de Rham's theorem on periods
+({name (scope := "TauCeti.Geometry.Manifold.SmoothSingular.DeRham.PrescribedPeriods")}`TauCeti.exists_closedFormHomologyPeriod_eq`).
 
-If `θ` tames `J` strictly along `u`, that is `θ(v, J v) > 0` for every nonzero tangent vector `v`
-at a point of the image, the pairing also detects whether `u` is constant: the integrand
-`θ(du e, J du e)` is positive wherever `du` is nonzero, so `∫_C u^* θ = 0` forces `du = 0`
-(`TauCeti.mfderiv_eq_zero_of_integralTopForm_mpullback_eq_zero`), so for compact connected `C`
-the curve is constant (`TauCeti.apply_eq_of_integralTopForm_mpullback_eq_zero`). When `C` is closed
-and connected and `u^* θ` is exact, Stokes' theorem gives `∫_C u^* θ = 0`, so `u` is constant
-(`TauCeti.apply_eq_of_mpullback_mem_exactForms`). This applies when `θ` itself is exact
-(`TauCeti.apply_eq_of_mem_exactForms`), and so, by the Poincaré lemma, to every closed taming form
-on a real normed space (`TauCeti.apply_eq_of_mem_closedForms_normedSpace`). In particular a closed
-connected curve that is pseudoholomorphic for a constant linear complex structure `J₀` on a normed
-space, tamed by an alternating bilinear form, is constant
-(`TauCeti.apply_eq_of_isPseudoholomorphicAt_const`).
+If $`\theta` tames $`J` strictly along $`u`, that is $`\theta(v, J v) > 0` for every nonzero tangent
+vector $`v` at a point of the image, the pairing also detects whether $`u` is constant: the
+integrand $`\theta(du e, J du e)` is positive wherever $`du` is nonzero, so $`\int_C u^* \theta = 0`
+forces $`du = 0` ({forward}`TauCeti.mfderiv_eq_zero_of_integralTopForm_mpullback_eq_zero`), so for
+compact connected $`C` the curve is constant
+({forward}`TauCeti.apply_eq_of_integralTopForm_mpullback_eq_zero`). When $`C` is closed and
+connected and $`u^* \theta` is exact, Stokes' theorem gives $`\int_C u^* \theta = 0`, so $`u` is
+constant ({forward}`TauCeti.apply_eq_of_mpullback_mem_exactForms`). This applies when $`\theta`
+itself is exact ({forward}`TauCeti.apply_eq_of_mem_exactForms`), and so, by the Poincaré lemma, to
+every closed taming form on a real normed space
+({forward}`TauCeti.apply_eq_of_mem_closedForms_normedSpace`). In particular a closed connected curve
+that is pseudoholomorphic for a constant linear complex structure $`J_0` on a normed space, tamed by
+an alternating bilinear form, is constant
+({forward}`TauCeti.apply_eq_of_isPseudoholomorphicAt_const`).
 
-The same argument excludes closed curves in the fibres of a product `B × W` with a block almost
-complex structure `J`, one for which the projection to `B` is pseudoholomorphic for a constant
-structure `i` (`TauCeti.ComplexStructureFamily`). The fibres are then `J`-complex, and the fibre
-component of a curve in the fibre over `b` is pseudoholomorphic for the fibre structure
-`TauCeti.ComplexStructureFamily.fiberAlmostComplexStructure` over `b`. So a closed connected curve
-in one fibre is constant as soon as the fibre structure is tamed by a closed two-form
-(`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphicAt_of_forall_fst_eq`). If moreover
-`i` is tamed, the base component of every closed connected curve is constant, so the curve lies in
-one fibre: closed connected curves in `B × W` are constant
-(`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphic_fst`). This applies to the
+The same argument excludes closed curves in the fibres of a product $`B \times W` with a block
+almost complex structure $`J`, one for which the projection to $`B` is pseudoholomorphic for a
+constant structure $`i` ({forward}`TauCeti.ComplexStructureFamily`). The fibres are then
+$`J`-complex, and the fibre component of a curve in the fibre over $`b` is pseudoholomorphic for the
+fibre structure {name}`TauCeti.ComplexStructureFamily.fiberAlmostComplexStructure` over $`b`. So a
+closed connected curve in one fibre is constant as soon as the fibre structure is tamed by a closed
+two-form
+({forward}`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphicAt_of_forall_fst_eq`). If
+moreover $`i` is tamed, the base component of every closed connected curve is constant, so the curve
+lies in one fibre: closed connected curves in $`B \times W` are constant
+({forward}`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphic_fst`). This applies to the
 vertical curves of the normal model of an embedded pseudoholomorphic curve, whose almost complex
-structure `J_N` is a block structure over the base with the standard structure on every normal
+structure $`J_N` is a block structure over the base with the standard structure on every normal
 fibre.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347, §1.
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893, §2.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (energy of closed curves for exact forms).
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -108,9 +122,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {J : SmoothAlmostComplexStructure I X} {j : SmoothAlmostComplexStructure I' C}
   {o : Manifold.Orientation I' C (Fin 2)} {u : C → X}
 
-/-- **Nonnegativity of the pairing with a pseudoholomorphic curve.** Let `u` be a smooth
-pseudoholomorphic map from a surface `C`, oriented so that the frames `(e, j e)` are positive. If
-`θ(v, J v) ≥ 0` for every tangent vector `v` along `u`, then `∫_C u^* θ ≥ 0`. -/
+/-- *Nonnegativity of the pairing with a pseudoholomorphic curve.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a surface {lean}`C`, oriented so that the frames $`(e, j(e))` are
+positive. If $`\theta(v, J v) \ge 0` for every tangent vector $`v` along {lean}`u`, then
+$`\int_C u^* \theta \ge 0`. -/
 theorem integralTopForm_mpullback_nonneg (hu : ContMDiff I' I ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -123,11 +138,12 @@ theorem integralTopForm_mpullback_nonneg (hu : ContMDiff I' I ∞ u)
         (hhol c).mfderiv_apply_commute]
       exact hθ c _) b hb
 
-/-- **Pairings with a pseudoholomorphic curve are bounded by area.** Let `u` be a smooth
-pseudoholomorphic map from a compact surface `C`, oriented so that the frames `(e, j e)` are
-positive. If `|θ(v, J v)| ≤ K σ(v, J v)` for every tangent vector `v` along `u`, then
-`|∫_C u^* θ| ≤ K ∫_C u^* σ`. For a symplectic form `σ` compatible with `J`, the hypothesis holds
-with `K` any bound for the comass of `θ` in the metric `σ(·, J ·)`. -/
+/-- *Pairings with a pseudoholomorphic curve are bounded by area.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a compact surface {lean}`C`, oriented so that the frames $`(e, j(e))` are
+positive. If $`|\theta(v, J v)| \le K \sigma(v, J v)` for every tangent vector $`v` along {lean}`u`,
+then $`\left|\int_C u^* \theta\right| \le K \int_C u^* \sigma`. For a symplectic form {lean}`σ`
+compatible with {lean}`J`, the hypothesis holds with {lean}`K` any bound for the comass of {lean}`θ`
+in the metric $`\sigma(\cdot, J \cdot)`. -/
 theorem abs_integralTopForm_mpullback_le [CompactSpace C] (hu : ContMDiff I' I ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -164,10 +180,11 @@ theorem abs_integralTopForm_mpullback_le [CompactSpace C] (hu : ContMDiff I' I �
 
 /-! ### Closed curves with exact pairing are constant -/
 
-/-- **A taming form with vanishing pairing kills the differential.** Let `u` be a smooth
-pseudoholomorphic map from a compact surface `C`, oriented so that the frames `(e, j e)` are
-positive, and let `θ` tame `J` along `u`: `θ(v, J v) > 0` for every nonzero tangent vector `v` at a
-point of the image. If `∫_C u^* θ = 0`, then the differential of `u` vanishes everywhere. -/
+/-- *A taming form with vanishing pairing kills the differential.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a compact surface {lean}`C`, oriented so that the frames $`(e, j(e))` are
+positive, and let {lean}`θ` tame {lean}`J` along {lean}`u`: $`\theta(v, J v) > 0` for every nonzero
+tangent vector $`v` at a point of the image. If $`\int_C u^* \theta = 0`, then the differential of
+{lean}`u` vanishes everywhere. -/
 theorem mfderiv_eq_zero_of_integralTopForm_mpullback_eq_zero [CompactSpace C]
     (hu : ContMDiff I' I ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -199,9 +216,10 @@ theorem mfderiv_eq_zero_of_integralTopForm_mpullback_eq_zero [CompactSpace C]
     ((SmoothForm.isSmoothForm _).of_le (by simp))
     (isClosed_tsupport _).isCompact hnn hpos).ne' h
 
-/-- **Closed pseudoholomorphic curves of zero pairing are constant.** Let `u` be a smooth
-pseudoholomorphic map from a compact connected surface `C`, oriented so that the frames `(e, j e)`
-are positive, and let `θ` tame `J` along `u`. If `∫_C u^* θ = 0`, then `u` is constant. -/
+/-- *Closed pseudoholomorphic curves of zero pairing are constant.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a compact connected surface {lean}`C`, oriented so that the frames
+$`(e, j(e))` are positive, and let {lean}`θ` tame {lean}`J` along {lean}`u`. If
+$`\int_C u^* \theta = 0`, then {lean}`u` is constant. -/
 theorem apply_eq_of_integralTopForm_mpullback_eq_zero [CompactSpace C] [PreconnectedSpace C]
     (hu : ContMDiff I' I ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -215,11 +233,11 @@ theorem apply_eq_of_integralTopForm_mpullback_eq_zero [CompactSpace C] [Preconne
 
 variable [BoundarylessManifold I' C] [T2Space C] [CompactSpace C] [PreconnectedSpace C]
 
-/-- **Closed pseudoholomorphic curves with exact pairing are constant.** Let `u` be a smooth
-pseudoholomorphic map from a closed connected surface `C`, oriented so that the frames `(e, j e)`
-are positive, and let `θ` tame `J` along `u`. If the pullback `u^* θ` is exact, then `u` is
-constant: by Stokes' theorem `∫_C u^* θ = 0`, while the integrand is positive wherever the
-differential of `u` is nonzero. -/
+/-- *Closed pseudoholomorphic curves with exact pairing are constant.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a closed connected surface {lean}`C`, oriented so that the frames
+$`(e, j(e))` are positive, and let {lean}`θ` tame {lean}`J` along {lean}`u`. If the pullback
+$`u^* \theta` is exact, then {lean}`u` is constant: by Stokes' theorem $`\int_C u^* \theta = 0`,
+while the integrand is positive wherever the differential of {lean}`u` is nonzero. -/
 theorem apply_eq_of_mpullback_mem_exactForms (hu : ContMDiff I' I ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -230,7 +248,7 @@ theorem apply_eq_of_mpullback_mem_exactForms (hu : ContMDiff I' I ∞ u)
   apply_eq_of_integralTopForm_mpullback_eq_zero hu ho hhol hθ
     (integralTopForm_eq_zero_of_mem_exactForms o hex) c c'
 
-/-- **Pseudoholomorphic curves are constant for exact taming forms.** A smooth pseudoholomorphic
+/-- *Pseudoholomorphic curves are constant for exact taming forms.* A smooth pseudoholomorphic
 map from a closed connected surface into an almost complex manifold tamed along the map by an
 exact two-form is constant. -/
 theorem apply_eq_of_mem_exactForms (hu : ContMDiff I' I ∞ u)
@@ -243,10 +261,10 @@ theorem apply_eq_of_mem_exactForms (hu : ContMDiff I' I ∞ u)
   refine apply_eq_of_mpullback_mem_exactForms hu ho hhol hθ ?_ c c'
   simpa using closedForms.mpullback_mem_exactForms u hu 2 ⟨θ, exactForms_le_closedForms I 2 hex⟩ hex
 
-/-- **Closed pseudoholomorphic curves in a normed space are constant.** On a real normed space `V`
-with an almost complex structure tamed along the map by a closed two-form, every smooth
-pseudoholomorphic map from a closed connected surface is constant. By the Poincaré lemma the
-taming form is exact. -/
+/-- *Closed pseudoholomorphic curves in a normed space are constant.* On a real normed space
+{lean}`V` with an almost complex structure tamed along the map by a closed two-form, every smooth
+pseudoholomorphic map from a closed connected surface is constant. By the Poincaré lemma the taming
+form is exact. -/
 theorem apply_eq_of_mem_closedForms_normedSpace {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {J : SmoothAlmostComplexStructure 𝓘(ℝ, V) V} {u : C → V}
     (hu : ContMDiff I' 𝓘(ℝ, V) ∞ u)
@@ -259,14 +277,15 @@ theorem apply_eq_of_mem_closedForms_normedSpace {V : Type*} [NormedAddCommGroup 
   apply_eq_of_mem_exactForms hu ho hhol hθ
     ((exactForms_succ_eq_closedForms_normedSpace V 1).ge hcl) c c'
 
-/-- **Closed pseudoholomorphic curves for a tamed constant complex structure are constant.** Let
-`Jc` be a linear complex structure on a real normed space `V`, tamed by an alternating bilinear
-form `B`: `B v (Jc v) > 0` for `v ≠ 0`. Every smooth map from a closed connected surface that is
-pseudoholomorphic for the constant structure `Jc` is constant.
+/-- *Closed pseudoholomorphic curves for a tamed constant complex structure are constant.* Let
+{lean}`Jc` be a linear complex structure on a real normed space {lean}`V`, tamed by an alternating
+bilinear form {lean}`B`: {lean}`fun v : V => B v (Jc v) > 0` for $`v \ne 0`. Every smooth map from a
+closed connected surface that is pseudoholomorphic for the constant structure {lean}`Jc` is
+constant.
 
 For curves in the fibres of a block almost complex structure on a product, see
-`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphicAt_of_forall_fst_eq` and
-`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphic_fst`. -/
+{forward}`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphicAt_of_forall_fst_eq` and
+{forward}`TauCeti.ComplexStructureFamily.apply_eq_of_isPseudoholomorphic_fst`. -/
 theorem apply_eq_of_isPseudoholomorphicAt_const {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {Jc : V →L[ℝ] V} (hJc : ∀ v, Jc (Jc v) = -v) {B : V →L[ℝ] V →L[ℝ] ℝ}
     (hB : ∀ v, B v v = 0) (hBJ : ∀ v, v ≠ 0 → 0 < B v (Jc v)) {u : C → V}
@@ -289,11 +308,11 @@ theorem apply_eq_of_isPseudoholomorphicAt_const {V : Type*} [NormedAddCommGroup 
 
 namespace ComplexStructureFamily
 
-/-- **Closed vertical curves are constant.** Let `K` be a block almost complex structure on
-`B × W`, one for which the projection to `B` is pseudoholomorphic for a constant structure `i`, and
-let `v` be a smooth pseudoholomorphic map from a closed connected surface into the fibre over `b`.
-If the fibre structure over `b` is tamed along `v` by a closed two-form on `W`, then `v` is
-constant. -/
+/-- *Closed vertical curves are constant.* Let {lean}`K` be a block almost complex structure on
+$`B \times W`, one for which the projection to {lean}`B` is pseudoholomorphic for a constant
+structure {lean}`i`, and let {lean}`v` be a smooth pseudoholomorphic map from a closed connected
+surface into the fibre over {lean}`b`. If the fibre structure over {lean}`b` is tamed along
+{lean}`v` by a closed two-form on {lean}`W`, then {lean}`v` is constant. -/
 theorem apply_eq_of_isPseudoholomorphicAt_of_forall_fst_eq {B W : Type*} [NormedAddCommGroup B]
     [NormedSpace ℝ B] [NormedAddCommGroup W] [NormedSpace ℝ W]
     {K : SmoothAlmostComplexStructure 𝓘(ℝ, B × W) (B × W)} {i : B →L[ℝ] B}
@@ -313,13 +332,13 @@ theorem apply_eq_of_isPseudoholomorphicAt_of_forall_fst_eq {B W : Type*} [Normed
   exact Prod.ext ((hb c).trans (hb c').symm) (apply_eq_of_mem_closedForms_normedSpace hsnd ho
     (fun c ↦ (hhol c).snd_of_forall_fst_eq hK hb) hθ hcl c c')
 
-/-- **Closed curves in a tamed block structure are constant.** Let `K` be a block almost
-complex structure on `B × W`, one for which the projection to `B` is pseudoholomorphic for a
-constant structure `i`. Suppose that `i` is tamed by an alternating bilinear form and that the
-fibre structure over every point of `B` is tamed by a closed two-form on `W`. Then every smooth
-pseudoholomorphic map from a closed connected surface to `B × W` is constant: its base component
-is a closed curve for the constant structure `i`, hence constant, and the map is then a closed
-curve in one fibre. -/
+/-- *Closed curves in a tamed block structure are constant.* Let {lean}`K` be a block almost complex
+structure on $`B \times W`, one for which the projection to {lean}`B` is pseudoholomorphic for a
+constant structure {lean}`i`. Suppose that {lean}`i` is tamed by an alternating bilinear form and
+that the fibre structure over every point of {lean}`B` is tamed by a closed two-form on {lean}`W`.
+Then every smooth pseudoholomorphic map from a closed connected surface to $`B \times W` is
+constant: its base component is a closed curve for the constant structure {lean}`i`, hence constant,
+and the map is then a closed curve in one fibre. -/
 theorem apply_eq_of_isPseudoholomorphic_fst {B W : Type*} [NormedAddCommGroup B]
     [NormedSpace ℝ B] [NormedAddCommGroup W] [NormedSpace ℝ W]
     {K : SmoothAlmostComplexStructure 𝓘(ℝ, B × W) (B × W)} {i : B →L[ℝ] B}

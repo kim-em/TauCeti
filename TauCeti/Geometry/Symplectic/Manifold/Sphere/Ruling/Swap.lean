@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.Ruling.Moduli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The factor swap of `S² × S²` exchanges the two ruling moduli spaces
+# The factor swap of $`S^2 \times S^2` exchanges the two ruling moduli spaces
 
-Let `σ(x, y) = (y, x)` be the factor swap of `S² × S²`, for `S² = OnePoint ℂ` the Riemann sphere,
-and `J` an almost complex structure on `S² × S²`. Composing a sphere `u` with `σ` exchanges its
-two components, so it exchanges the two degrees of its bidegree, and it turns `J`-holomorphic
-spheres into spheres which are holomorphic for the structure `σ^* J` (pulled back along `σ`, which
-is its own inverse). On one-marked unparametrized spheres `[u, z]`, change of target along `σ`
-(`TauCeti.MarkedUnparametrizedMap.mapHomeomorph`) therefore carries the one-marked moduli space of
-bidegree `(m, n)` for `J` onto that of bidegree `(n, m)` for `σ^* J`
-(`TauCeti.image_mapHomeomorph_prodComm_bidegreeMarkedSphereModuli`). In particular it carries the
-spheres of the ruling class `A = [S² × pt]` for `J` onto those of the other ruling class
-`B = [pt × S²]` for `σ^* J`. On the standard seeds this is the exchange of the marked horizontal
-and vertical leaves (`TauCeti.MarkedUnparametrizedMap.mapHomeomorph_prodComm_horizontalLeaf`).
+Let $`\sigma(x, y) = (y, x)` be the factor swap of $`S^2 \times S^2`, for $`S^2 =`
+{lean}`OnePoint ℂ` the Riemann sphere, and $`J` an almost complex structure on $`S^2 \times S^2`.
+Composing a sphere $`u` with $`\sigma` exchanges its two components, so it exchanges the two degrees
+of its bidegree, and it turns $`J`-holomorphic spheres into spheres which are holomorphic for the
+structure $`\sigma^* J` (pulled back along $`\sigma`, which is its own inverse). On one-marked
+unparametrized spheres $`[u, z]`, change of target along $`\sigma`
+({name}`TauCeti.MarkedUnparametrizedMap.mapHomeomorph`) therefore carries the one-marked moduli
+space of bidegree $`(m, n)` for $`J` onto that of bidegree $`(n, m)` for $`\sigma^* J`
+({forward}`TauCeti.image_mapHomeomorph_prodComm_bidegreeMarkedSphereModuli`). In particular it
+carries the spheres of the ruling class $`A = [S^2 \times pt]` for $`J` onto those of the other
+ruling class $`B = [pt \times S^2]` for $`\sigma^* J`. On the standard seeds this is the exchange of
+the marked horizontal and vertical leaves
+({name}`TauCeti.MarkedUnparametrizedMap.mapHomeomorph_prodComm_horizontalLeaf`).
 
 This is the target-change comparison of the ruling moduli spaces along the factor exchange, the
-symplectomorphism of the equal-area `S² × S²` which generates the complement of Gromov's group
-`G₀` (`TauCeti.SmoothTwoForm.isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm`).
-It transfers every statement about the moduli spaces of the class `A`, for all almost complex
-structures at once, to the class `B`.
+symplectomorphism of the equal-area $`S^2 \times S^2` which generates the complement of Gromov's
+group $`G_0`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Sphere.HomologyAction")}`TauCeti.SmoothTwoForm.isComplement'_homologicallyTrivialStabilizer_int_zpowers_prodComm`).
+It transfers every statement about the moduli spaces of the class $`A`, for all almost complex
+structures at once, to the class $`B`.
 
 ## Main results
 
-* `TauCeti.mapHomeomorph_prodComm_mem_bidegreeMarkedSphereModuli_pullback_iff`: `[σ ∘ u, z]` lies
-  in the moduli space of bidegree `(n, m)` for `σ^* J` exactly when `[u, z]` lies in that of
-  bidegree `(m, n)` for `J`.
-* `TauCeti.image_mapHomeomorph_prodComm_bidegreeMarkedSphereModuli`: the swap maps the moduli space
-  of bidegree `(m, n)` for `J` onto that of bidegree `(n, m)` for `σ^* J`.
+* {forward}`TauCeti.mapHomeomorph_prodComm_mem_bidegreeMarkedSphereModuli_pullback_iff`:
+  $`[\sigma \circ u, z]` lies in the moduli space of bidegree $`(n, m)` for $`\sigma^* J` exactly
+  when $`[u, z]` lies in that of bidegree $`(m, n)` for $`J`.
+* {forward}`TauCeti.image_mapHomeomorph_prodComm_bidegreeMarkedSphereModuli`: the swap maps the
+  moduli space of bidegree $`(m, n)` for $`J` onto that of bidegree $`(n, m)` for $`\sigma^* J`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications 52, 2012, Section 9.4 (the rulings of `S² × S²` and the equal-area
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications 52, 2012, Section 9.4 (the rulings of $`S^2 \times S^2` and the equal-area
   symplectomorphism group).
 -/
 
@@ -56,9 +62,10 @@ namespace TauCeti
 variable {J : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ)}
   {m n : ℤ}
 
-/-- **The swap exchanges the bidegree moduli spaces.** For the factor swap `σ` of `S² × S²`, the
-class `[σ ∘ u, z]` lies in the one-marked moduli space of bidegree `(n, m)` for `σ^* J` exactly when
-`[u, z]` lies in that of bidegree `(m, n)` for `J`. -/
+/-- *The swap exchanges the bidegree moduli spaces.* For the factor swap $`\sigma` of
+$`S^2 \times S^2`, the class $`[\sigma \circ u, z]` lies in the one-marked moduli space of bidegree
+$`(n, m)` for $`\sigma^* J` exactly when $`[u, z]` lies in that of bidegree $`(m, n)` for {lean}`J`.
+-/
 theorem mapHomeomorph_prodComm_mem_bidegreeMarkedSphereModuli_pullback_iff
     {x : MarkedUnparametrizedMap PSL(2, ℂ) (OnePoint ℂ) (OnePoint ℂ × OnePoint ℂ)} :
     MarkedUnparametrizedMap.mapHomeomorph PSL(2, ℂ) (OnePoint ℂ)
@@ -91,11 +98,11 @@ theorem mapHomeomorph_prodComm_mem_bidegreeMarkedSphereModuli_pullback_iff
     simp only [hσ, comp_def, Prod.fst_swap, Prod.snd_swap]
     exact and_comm
 
-/-- **The swap carries the moduli space of bidegree `(m, n)` onto that of bidegree `(n, m)`.**
-Change of target along the factor swap `σ` of `S² × S²` maps the one-marked moduli space of
-bidegree `(m, n)` for `J` onto the one-marked moduli space of bidegree `(n, m)` for `σ^* J`. For
-`(m, n) = (1, 0)`, it carries the spheres of the class `A` for `J` onto those of the class `B` for
-`σ^* J`. -/
+/-- *The swap carries the moduli space of bidegree $`(m, n)` onto that of bidegree $`(n, m)`.*
+Change of target along the factor swap $`\sigma` of $`S^2 \times S^2` maps the one-marked moduli
+space of bidegree $`(m, n)` for {lean}`J` onto the one-marked moduli space of bidegree $`(n, m)` for
+$`\sigma^* J`. For $`(m, n) = (1, 0)`, it carries the spheres of the class $`A` for {lean}`J` onto
+those of the class $`B` for $`\sigma^* J`. -/
 theorem image_mapHomeomorph_prodComm_bidegreeMarkedSphereModuli :
     MarkedUnparametrizedMap.mapHomeomorph PSL(2, ℂ) (OnePoint ℂ)
         (Homeomorph.prodComm (OnePoint ℂ) (OnePoint ℂ)) '' bidegreeMarkedSphereModuli J m n =

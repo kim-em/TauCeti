@@ -8,42 +8,48 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family.Chart
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back domain-dependent almost complex structures along diffeomorphisms
 
-A `Cʳ` diffeomorphism `g : M → N` of targets pulls a jointly `Cⁿ` domain-dependent almost complex
-structure `J` on `N`, parametrized by `P`, back to a jointly `Cⁿ` domain-dependent structure on
-`M` whenever `n + 1 ≤ r`:
+A $`C^r` diffeomorphism $`g : M \to N` of targets pulls a jointly $`C^n` domain-dependent almost
+complex structure $`J` on $`N`, parametrized by $`P`, back to a jointly $`C^n` domain-dependent
+structure on $`M` whenever $`n + 1 \le r`:
 
-`(g^* J)(p, x) = (dg_x)⁻¹ ∘ J(p, g x) ∘ dg_x`.
+$`(g^* J)(p, x) = (dg_x)^{-1} \circ J(p, g(x)) \circ dg_x`.
 
-Freezing the domain point gives the pullback `TauCeti.ContMDiffAlmostComplexStructure.pullback`
-of the frozen structure, which supplies the regularity of the family through
-`TauCeti.ContMDiffAlmostComplexStructure.contMDiff_pullback_family`. Read in a chart `ψ` of `N`
-and the chart `g ≫ ψ` of `M`, the pulled-back structure is the original one read in `ψ`.
+Freezing the domain point gives the pullback
+{name}`TauCeti.ContMDiffAlmostComplexStructure.pullback` of the frozen structure, which supplies the
+regularity of the family through
+{name}`TauCeti.ContMDiffAlmostComplexStructure.contMDiff_pullback_family`. Read in a chart $`\psi`
+of $`N` and the chart $`g \gg \psi` of $`M`, the pulled-back structure is the original one read in
+$`\psi`.
 
 ## Main declarations
 
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.pullback`: the pulled-back family, with
-  identity and composition laws `TauCeti.ContMDiffAlmostComplexStructureFamily.pullback_refl`
-  and `TauCeti.ContMDiffAlmostComplexStructureFamily.pullback_trans`.
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.mfderiv_pullback_apply`: the differentials of
-  `g` are complex linear from `g^* J` to `J`, and `g^* J` is the only such family
-  (`TauCeti.ContMDiffAlmostComplexStructureFamily.eq_pullback_iff`).
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.freeze_pullback`: freezing commutes with
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.pullback`: the pulled-back family, with
+  identity and composition laws
+  {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.pullback_refl` and
+  {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.pullback_trans`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.mfderiv_pullback_apply`: the differentials
+  of $`g` are complex linear from $`g^* J` to $`J`, and $`g^* J` is the only such family
+  ({forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.eq_pullback_iff`).
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.freeze_pullback`: freezing commutes with
   pullback.
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.pullback_const`: pulling back commutes with
-  regarding a structure as a domain-independent family.
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_pullback`,
-  `TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_pullback_trans`: `g^* J` read in a
-  chart `χ = ψ ∘ g` of `M`, such as `g ≫ ψ`, is `J` read in `ψ`. No differentiability of the
-  charts is needed, by the chain rules `IsLocalDiffeomorphAt.mfderiv_comp` and
-  `Diffeomorph.mfderiv_diffeomorph_comp`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.pullback_const`: pulling back commutes
+  with regarding a structure as a domain-independent family.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_pullback`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.chartField_pullback_trans`: $`g^* J` read
+  in a chart $`\chi = \psi \circ g` of $`M`, such as $`g \gg \psi`, is $`J` read in $`\psi`. No
+  differentiability of the charts is needed, by the chain rules
+  {name}`IsLocalDiffeomorphAt.mfderiv_comp` and {name}`Diffeomorph.mfderiv_diffeomorph_comp`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.2 and Appendix B.
 -/
 
@@ -67,8 +73,8 @@ variable {E H M E' H' N EP HP P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   {IP : ModelWithCorners ℝ EP HP} [TopologicalSpace P] [ChartedSpace HP P]
   {n r : ℕ∞}
 
-/-- The pullback `g^* J` of a domain-dependent structure along a `Cʳ` diffeomorphism `g` of the
-targets with `n + 1 ≤ r`: `(g^* J)(p, x) = (dg_x)⁻¹ ∘ J(p, g x) ∘ dg_x`. -/
+/-- The pullback $`g^* J` of a domain-dependent structure along a $`C^r` diffeomorphism {lean}`g` of
+the targets with $`n + 1 \le r`: $`(g^* J)(p, x) = (dg_x)^{-1} \circ J(p, g(x)) \circ dg_x`. -/
 def pullback (g : M ≃ₘ^r⟮I, I'⟯ N) (J : ContMDiffAlmostComplexStructureFamily I' N IP P n)
     (hnr : n + 1 ≤ r) : ContMDiffAlmostComplexStructureFamily I M IP P n :=
   ofContMDiff
@@ -111,14 +117,14 @@ theorem pullback_trans (h : M ≃ₘ^r⟮I, I'⟯ N) (g : N ≃ₘ^r⟮I', I''�
 
 end Composition
 
-/-- The pulled-back family at `(p, x)` is `(dg_x)⁻¹ ∘ J(p, g x) ∘ dg_x`. -/
+/-- The pulled-back family at $`(p, x)` is $`(dg_x)^{-1} \circ J(p, g x) \circ dg_x`. -/
 theorem pullback_tangentEndomorphism_apply (q : P × M) (v : TangentSpace I q.2) :
     (J.pullback g hnr).tangentEndomorphism q v =
       (mfderiv I I' g q.2).inverse (J.tangentEndomorphism (q.1, g q.2) (mfderiv I I' g q.2 v)) := by
   rw [← freeze_apply, freeze_pullback, ContMDiffAlmostComplexStructure.pullback_apply,
     freeze_apply]
 
-/-- The differentials of `g` are complex linear from `g^* J` to `J`. -/
+/-- The differentials of {lean}`g` are complex linear from $`g^* J` to {lean}`J`. -/
 @[simp]
 theorem mfderiv_pullback_apply (q : P × M) (v : TangentSpace I q.2) :
     mfderiv I I' g q.2 ((J.pullback g hnr).tangentEndomorphism q v) =
@@ -126,8 +132,8 @@ theorem mfderiv_pullback_apply (q : P × M) (v : TangentSpace I q.2) :
   rw [← freeze_apply, freeze_pullback, ContMDiffAlmostComplexStructure.mfderiv_pullback_apply,
     freeze_apply]
 
-/-- **Characterisation of the pullback.** `g^* J` is the only family for which the differentials
-of `g` are complex linear to `J`. -/
+/-- *Characterisation of the pullback.* $`g^* J` is the only family for which the differentials
+of {lean}`g` are complex linear to {lean}`J`. -/
 theorem eq_pullback_iff {K : ContMDiffAlmostComplexStructureFamily I M IP P n} :
     K = J.pullback g hnr ↔ ∀ (q : P × M) (v : TangentSpace I q.2),
       mfderiv I I' g q.2 (K.tangentEndomorphism q v) =
@@ -152,9 +158,10 @@ section ChartField
 
 variable {D G : Type*} [TopologicalSpace D] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-/-- **Transport in charts.** Let `χ` be a chart of `M` and `ψ` a chart of `N` with
-`χ = ψ ∘ g` and `χ⁻¹ = g⁻¹ ∘ ψ⁻¹`, such as `g ≫ ψ`. Read in a chart `φ` of the domain and in
-`χ`, the pulled-back structure `g^* J` is `J` read in `φ` and `ψ`. -/
+/-- *Transport in charts.* Let {lean}`χ` be a chart of {lean}`M` and {lean}`ψ` a chart of {lean}`N`
+with $`\chi = \psi \circ g` and $`\chi^{-1} = g^{-1} \circ \psi^{-1}`, such as $`g \gg \psi`. Read
+in a chart {lean}`φ` of the domain and in {lean}`χ`, the pulled-back structure $`g^* J` is {lean}`J`
+read in {lean}`φ` and {lean}`ψ`. -/
 theorem chartField_pullback (φ : OpenPartialHomeomorph P D) {χ : OpenPartialHomeomorph M G}
     {ψ : OpenPartialHomeomorph N G} (hχ : ⇑χ = ψ ∘ g) (hχs : ⇑χ.symm = g.symm ∘ ψ.symm) :
     (J.pullback g hnr).chartField φ χ = J.chartField φ ψ := by
@@ -182,8 +189,8 @@ theorem chartField_pullback (φ : OpenPartialHomeomorph P D) {χ : OpenPartialHo
   rw [ContMDiffAlmostComplexStructure.mfderiv_pullback_apply, ← hy,
     Diffeomorph.mfderiv_apply_mfderiv_symm_apply g hr]
 
-/-- **Transport in charts.** Read in a chart `φ` of the domain and the chart `g ≫ ψ` of `M`, the
-pulled-back structure `g^* J` is `J` read in `φ` and `ψ`. -/
+/-- *Transport in charts.* Read in a chart {lean}`φ` of the domain and the chart $`g \gg \psi` of
+{lean}`M`, the pulled-back structure $`g^* J` is {lean}`J` read in {lean}`φ` and {lean}`ψ`. -/
 @[simp]
 theorem chartField_pullback_trans (φ : OpenPartialHomeomorph P D)
     (ψ : OpenPartialHomeomorph N G) :

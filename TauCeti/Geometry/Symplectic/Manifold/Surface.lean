@@ -15,6 +15,9 @@ import TauCeti.Geometry.Symplectic.Finrank
 import TauCeti.Geometry.Symplectic.Plane
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic and almost complex geometry on surfaces
@@ -23,57 +26,57 @@ On a two-dimensional manifold, both the symplectic condition on a two-form and t
 integrability condition on an almost complex structure simplify:
 
 * a smooth two-form is closed automatically, because a three-form on a two-dimensional space
-  vanishes (`TauCeti.SmoothForm.isClosed_of_finrank_le`), and an alternating form on a
+  vanishes ({name}`TauCeti.SmoothForm.isClosed_of_finrank_le`), and an alternating form on a
   two-dimensional space is nondegenerate exactly when it is nonzero
-  (`LinearMap.BilinForm.IsAlt.nondegenerate_iff_ne_zero_of_finrank_eq_two`);
-* the Nijenhuis tensor of every smooth almost complex structure `J` vanishes identically: it
-  vanishes on `(v, v)` by skew-symmetry and on `(v, J v)` by anticommutation with `J`, and every
-  nonzero vector `v` together with `J v` spans a two-dimensional tangent space.
+  ({name}`LinearMap.BilinForm.IsAlt.nondegenerate_iff_ne_zero_of_finrank_eq_two`);
+* the Nijenhuis tensor of every smooth almost complex structure $`J` vanishes identically: it
+  vanishes on $`(v, v)` by skew-symmetry and on $`(v, J(v))` by anticommutation with $`J`, and every
+  nonzero vector $`v` together with $`J(v)` spans a two-dimensional tangent space.
 
 So every surface carrying a nowhere-vanishing two-form is a symplectic manifold, and every smooth
 almost complex structure on a manifold of dimension at most two has vanishing Nijenhuis tensor.
 
 The symplectic orientation of such an area form is its orientation as a top form
-(`TauCeti.Manifold.Orientation.ofTopForm`), in which a tangent basis `(e₀, e₁)` is positive
-exactly when `σ(e₀, e₁) > 0`. Conversely, every orientation of a Hausdorff σ-compact surface is
-the orientation of a nowhere-vanishing smooth top form
-(`TauCeti.Manifold.Orientation.exists_ofTopForm_eq`), hence the symplectic orientation of an area
-form. So such a surface is orientable exactly when it carries a symplectic form. Rescaling an area
-form by a constant `c ≠ 0` keeps or reverses its symplectic orientation according to the sign of
-`c`.
+({name}`TauCeti.Manifold.Orientation.ofTopForm`), in which a tangent basis $`(e_0, e_1)` is positive
+exactly when $`\sigma(e_0, e_1) > 0`. Conversely, every orientation of a Hausdorff σ-compact surface
+is the orientation of a nowhere-vanishing smooth top form
+({name}`TauCeti.Manifold.Orientation.exists_ofTopForm_eq`), hence the symplectic orientation of an
+area form. So such a surface is orientable exactly when it carries a symplectic form. Rescaling an
+area form by a constant $`c \ne 0` keeps or reverses its symplectic orientation according to the
+sign of $`c`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.isNondegenerate_iff_forall_ne_zero_of_finrank_eq_two`: on a surface, a
-  smooth two-form is fiberwise nondegenerate exactly when it vanishes nowhere.
-* `TauCeti.SmoothTwoForm.isSymplectic_iff_forall_ne_zero_of_finrank_eq_two`: on a surface, a
-  smooth two-form is symplectic exactly when it vanishes nowhere.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.orientation_eq_ofTopForm`: on a surface, the symplectic
-  orientation of an area form is its orientation as a top form.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.orientation_smul_of_neg`: on a surface, rescaling an area
-  form by `c < 0` reverses its symplectic orientation (rescaling by `c > 0` keeps it, by the
-  general `TauCeti.SmoothTwoForm.IsNondegenerate.orientation_smul_of_pos`).
-* `TauCeti.SmoothTwoForm.Tames.exists_nonneg_eval₂_map_eq_mul`: on a surface, a linear map between
-  tangent spaces intertwining a tamed structure pulls the taming form back to a nonnegative
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_iff_forall_ne_zero_of_finrank_eq_two`: on a
+  surface, a smooth two-form is fiberwise nondegenerate exactly when it vanishes nowhere.
+* {forward}`TauCeti.SmoothTwoForm.isSymplectic_iff_forall_ne_zero_of_finrank_eq_two`: on a surface,
+  a smooth two-form is symplectic exactly when it vanishes nowhere.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.orientation_eq_ofTopForm`: on a surface, the
+  symplectic orientation of an area form is its orientation as a top form.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.orientation_smul_of_neg`: on a surface, rescaling
+  an area form by $`c < 0` reverses its symplectic orientation (rescaling by $`c > 0` keeps it, by
+  the general {name}`TauCeti.SmoothTwoForm.IsNondegenerate.orientation_smul_of_pos`).
+* {forward}`TauCeti.SmoothTwoForm.Tames.exists_nonneg_eval₂_map_eq_mul`: on a surface, a linear map
+  between tangent spaces intertwining a tamed structure pulls the taming form back to a nonnegative
   multiple of itself.
-* `TauCeti.SmoothTwoForm.Tames.eval₂_map_nonneg_of_det_nonneg`: on a Riemann surface, a real-linear
-  map of nonnegative determinant between tangent planes keeps a two-form taming the complex
-  structure nonnegative on the images of positively oriented pairs.
-* `TauCeti.exists_isSymplectic_orientation_eq_of_finrank_eq_two`: every orientation of a
+* {forward}`TauCeti.SmoothTwoForm.Tames.eval₂_map_nonneg_of_det_nonneg`: on a Riemann surface, a
+  real-linear map of nonnegative determinant between tangent planes keeps a two-form taming the
+  complex structure nonnegative on the images of positively oriented pairs.
+* {forward}`TauCeti.exists_isSymplectic_orientation_eq_of_finrank_eq_two`: every orientation of a
   Hausdorff σ-compact surface is the symplectic orientation of an area form.
-* `TauCeti.orientable_iff_exists_isSymplectic_of_finrank_eq_two`: a Hausdorff σ-compact surface
-  is orientable exactly when it carries a symplectic form.
-* `TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_zero_of_finrank_le_two` and
-  `TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_zero_of_finrank_eq_two`: on a manifold of
-  real dimension at most two (in particular on any surface), the Nijenhuis tensor vanishes.
+* {forward}`TauCeti.orientable_iff_exists_isSymplectic_of_finrank_eq_two`: a Hausdorff σ-compact
+  surface is orientable exactly when it carries a symplectic form.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_zero_of_finrank_le_two` and
+  {forward}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_eq_zero_of_finrank_eq_two`: on a manifold
+  of real dimension at most two (in particular on any surface), the Nijenhuis tensor vanishes.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 1.3 (area forms on oriented surfaces).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.1.
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   Appendix C.6 (integrability in real dimension two).
 -/
 
@@ -105,7 +108,7 @@ theorem isNondegenerate_iff_forall_ne_zero_of_finrank_eq_two (hE : Module.finran
     exact h x
   exact hnd.1 v fun w ↦ by rw [SmoothForm.bilinFormAt_apply, hv w]
 
-/-- **Area forms on surfaces are symplectic.** On a two-dimensional manifold, a smooth two-form is
+/-- *Area forms on surfaces are symplectic.* On a two-dimensional manifold, a smooth two-form is
 symplectic exactly when it vanishes nowhere: closedness is automatic in dimension two. -/
 theorem isSymplectic_iff_forall_ne_zero_of_finrank_eq_two (hE : Module.finrank ℝ E = 2) :
     σ.IsSymplectic ↔ ∀ x, σ.val x ≠ 0 := by
@@ -113,10 +116,10 @@ theorem isSymplectic_iff_forall_ne_zero_of_finrank_eq_two (hE : Module.finrank �
   rw [← isNondegenerate_iff_forall_ne_zero_of_finrank_eq_two hE]
   exact ⟨IsSymplectic.isNondegenerate, fun h ↦ ⟨SmoothForm.isClosed_of_finrank_le hE.le σ, h⟩⟩
 
-/-- **The symplectic orientation of an area form.** On a two-dimensional manifold, the symplectic
-orientation of a nondegenerate two-form `σ` is its orientation as a nowhere-vanishing top form
-(`TauCeti.Manifold.Orientation.ofTopForm`): a tangent basis `(e₀, e₁)` is positive exactly when
-`σ(e₀, e₁) > 0`. -/
+/-- *The symplectic orientation of an area form.* On a two-dimensional manifold, the symplectic
+orientation of a nondegenerate two-form {lean}`σ` is its orientation as a nowhere-vanishing top form
+({name}`TauCeti.Manifold.Orientation.ofTopForm`): a tangent basis $`(e_0, e_1)` is positive exactly
+when $`\sigma(e_0, e_1) > 0`. -/
 theorem IsNondegenerate.orientation_eq_ofTopForm [FiniteDimensional ℝ E] (hσ : σ.IsNondegenerate)
     (hE : Module.finrank ℝ E = 2) :
     hσ.orientation hE = Manifold.Orientation.ofTopForm hE σ.val (σ.isSmoothForm.of_le zero_le)
@@ -138,9 +141,9 @@ theorem IsNondegenerate.orientation_eq_ofTopForm [FiniteDimensional ℝ E] (hσ 
   rw [← hb, Manifold.Orientation.orientation_eq_orientationAt_ofTopForm_iff]
   exact hpos
 
-/-- **Rescaling an area form by a negative constant.** On a two-dimensional manifold, the
-symplectic orientation of `c σ`, `c < 0`, is the opposite of the symplectic orientation of
-`σ`. -/
+/-- *Rescaling an area form by a negative constant.* On a two-dimensional manifold, the
+symplectic orientation of $`c \sigma`, $`c < 0`, is the opposite of the symplectic orientation of
+{lean}`σ`. -/
 theorem IsNondegenerate.orientation_smul_of_neg [FiniteDimensional ℝ E] (hσ : σ.IsNondegenerate)
     (hE : Module.finrank ℝ E = 2) {c : ℝ} (hc : c < 0) :
     (hσ.smul c hc.ne).orientation hE = -hσ.orientation hE := by
@@ -148,10 +151,10 @@ theorem IsNondegenerate.orientation_smul_of_neg [FiniteDimensional ℝ E] (hσ :
   exact Manifold.Orientation.ofTopForm_eq_neg_of_eq_smul _ _ _ _ _ (c := fun _ ↦ c) (fun _ ↦ hc)
     fun _ ↦ by rw [Submodule.coe_smul, Pi.smul_apply]
 
-/-- **Maps intertwining a tamed structure on a surface.** A linear map
-`T : T_x M → T_y M` intertwining an almost complex structure `J` tamed by `σ`, for instance
-the derivative of a holomorphic map, pulls `σ` at `y` back to a nonnegative multiple of `σ`
-at `x`. -/
+/-- *Maps intertwining a tamed structure on a surface.* A linear map $`T : T_x M \to T_y M`
+intertwining an almost complex structure {lean}`J` tamed by {lean}`σ`, for instance the derivative
+of a holomorphic map, pulls {lean}`σ` at {lean}`y` back to a nonnegative multiple of {lean}`σ` at
+{lean}`x`. -/
 theorem Tames.exists_nonneg_eval₂_map_eq_mul {J : SmoothAlmostComplexStructure I M}
     (h : σ.Tames J) (hE : Module.finrank ℝ E = 2) {x y : M}
     (T : TangentSpace I x →L[ℝ] TangentSpace I y) (hT : ∀ u, T (J x u) = J y (T u)) :
@@ -162,10 +165,10 @@ theorem Tames.exists_nonneg_eval₂_map_eq_mul {J : SmoothAlmostComplexStructure
   exact (σ.val x).exists_nonneg_apply_map_eq_mul hE (σ.val y) hx hy T hT
 
 open scoped TauCeti.ComplexManifold in
-/-- **Maps of nonnegative Jacobian and taming forms.** Let `σ` be a two-form taming the complex
-structure of a Riemann surface. A real-linear map `T` between tangent planes `T_x N` and `T_y N`,
-both the plane `ℂ`, of nonnegative determinant sends every pair `(v, v')` with
-`σ_x(v, v') > 0` to a pair with `σ_y(T v, T v') ≥ 0`. -/
+/-- *Maps of nonnegative Jacobian and taming forms.* Let {lean}`σ` be a two-form taming the complex
+structure of a Riemann surface. A real-linear map {lean}`T` between tangent planes $`T_x N` and
+$`T_y N`, both the plane $`\mathbb{C}`, of nonnegative determinant sends every pair $`(v, v')` with
+$`\sigma_x(v, v') > 0` to a pair with $`\sigma_y(T v, T v') \ge 0`. -/
 theorem Tames.eval₂_map_nonneg_of_det_nonneg {N : Type*} [TopologicalSpace N] [ChartedSpace ℂ N]
     [IsManifold 𝓘(ℂ) ∞ N] {σ : SmoothTwoForm 𝓘(ℝ, ℂ) N}
     (hσ : σ.Tames (SmoothAlmostComplexStructure.ofComplexManifold ℂ N)) {x y : N}
@@ -185,7 +188,7 @@ theorem Tames.eval₂_map_nonneg_of_det_nonneg {N : Type*} [TopologicalSpace N] 
 
 end SmoothTwoForm
 
-/-- **Area forms on oriented surfaces.** Every orientation of a Hausdorff σ-compact
+/-- *Area forms on oriented surfaces.* Every orientation of a Hausdorff σ-compact
 two-dimensional manifold is the symplectic orientation of a symplectic form, a nowhere-vanishing
 smooth two-form positive on the positively oriented tangent bases. -/
 theorem exists_isSymplectic_orientation_eq_of_finrank_eq_two [FiniteDimensional ℝ E] [T2Space M]
@@ -196,7 +199,7 @@ theorem exists_isSymplectic_orientation_eq_of_finrank_eq_two [FiniteDimensional 
     (SmoothTwoForm.isSymplectic_iff_forall_ne_zero_of_finrank_eq_two hE).2 h0
   exact ⟨σ, hσ, (hσ.isNondegenerate.orientation_eq_ofTopForm hE).trans hσo⟩
 
-/-- **Orientable surfaces are the symplectic surfaces.** A Hausdorff σ-compact two-dimensional
+/-- *Orientable surfaces are the symplectic surfaces.* A Hausdorff σ-compact two-dimensional
 manifold is orientable exactly when it carries a symplectic form. -/
 theorem orientable_iff_exists_isSymplectic_of_finrank_eq_two [FiniteDimensional ℝ E] [T2Space M]
     [SigmaCompactSpace M] (hE : Module.finrank ℝ E = 2) :
@@ -219,7 +222,7 @@ theorem nijenhuis_eq_zero_of_finrank_le_two [FiniteDimensional ℝ E]
       (hE : Module.finrank ℝ (TangentSpace I x) ≤ 2) (fun u ↦ J.nijenhuis_self u) (by simp)
   exact LinearMap.congr_fun₂ hB v w
 
-/-- **Every almost complex structure on a surface has vanishing Nijenhuis tensor.** -/
+/-- *Every almost complex structure on a surface has vanishing Nijenhuis tensor.* -/
 theorem nijenhuis_eq_zero_of_finrank_eq_two [FiniteDimensional ℝ E]
     (J : SmoothAlmostComplexStructure I M) (hE : Module.finrank ℝ E = 2) :
     J.nijenhuis = 0 :=

@@ -7,55 +7,63 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Positivity
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Horizontal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertical area of pseudoholomorphic curves in a symplectic suspension
 
-Let `φ` be a diffeomorphism of a locally compact Hausdorff smooth manifold `M` preserving a
-two-form `σ`, let `X_φ = (ℝ / ℤ)_s × Y_φ` be the product of a circle with the smooth mapping torus
-of `φ`, and let `ω_v` be the fiber form `σ_v` pulled back to `X_φ`. Let `u : (C, j) → (X_φ, J)` be
-a smooth pseudoholomorphic map from a surface, where along the image of `u` the almost complex
-structure `J` has block form (`J ∂_s = T`, and `J` preserves the vertical space `V`) and its
-vertical restriction is tamed by `ω_v`. Orient `C` so that every frame `(e, j e)` is positive.
+Let $`\varphi` be a diffeomorphism of a locally compact Hausdorff smooth manifold $`M` preserving a
+two-form $`\sigma`, let $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` be the
+product of a circle with the smooth mapping torus of $`\varphi`, and let $`\omega_v` be the fiber
+form $`\sigma_v` pulled back to $`X_{\varphi}`. Let $`u : (C, j) \to (X_{\varphi}, J)` be a smooth
+pseudoholomorphic map from a surface, where along the image of $`u` the almost complex structure
+$`J` has block form ($`J \partial_s = T`, and $`J` preserves the vertical space $`V`) and its
+vertical restriction is tamed by $`\omega_v`. Orient $`C` so that every frame $`(e, j e)` is
+positive.
 
-Pointwise, `(u^* ω_v)(e, j e) = ω_v((du e)_V, J (du e)_V) ≥ 0`, with equality exactly when `du e`
-lies in the horizontal plane `span(∂_s, T)`
-(`TauCeti.SmoothMappingTorus.eval₂_mpullback_mpullback_snd_fiberForm_apply_eq_zero_iff`). On a
-positively oriented frame `(a, b)` of a tangent plane of `C`, the top form `u^* ω_v` is
-`(u^* ω_v)(a, j a)` times the positive determinant of `(a, b)` in the frame `(a, j a)`. So
-`u^* ω_v` is a nonnegative top form
-(`TauCeti.SmoothMappingTorus.mpullback_mpullback_snd_fiberForm_apply_basis_nonneg`), and the
-*vertical area* `∫_C u^* ω_v` is nonnegative. When `C` is compact, the integral of a continuous
-nonnegative top form is positive as soon as the form is positive somewhere, so
+Pointwise, $`(u^* \omega_v)(e, j e) = \omega_v((du(e))_V, J (du(e))_V) \ge 0`, with equality exactly
+when $`\operatorname{du}(e)` lies in the horizontal plane $`\operatorname{span}(\partial_s, T)`
+({name}`TauCeti.SmoothMappingTorus.eval₂_mpullback_mpullback_snd_fiberForm_apply_eq_zero_iff`). On a
+positively oriented frame $`(a, b)` of a tangent plane of $`C`, the top form $`u^* \omega_v` is
+$`(u^* \omega_v)(a, j a)` times the positive determinant of $`(a, b)` in the frame $`(a, j a)`. So
+$`u^* \omega_v` is a nonnegative top form
+({name}`TauCeti.SmoothMappingTorus.mpullback_mpullback_snd_fiberForm_apply_basis_nonneg`), and the
+_vertical area_ $`\int_C u^* \omega_v` is nonnegative. When $`C` is compact, the integral of a
+continuous nonnegative top form is positive as soon as the form is positive somewhere, so
 
-`∫_C u^* ω_v = 0 ↔ du (T_c C) ⊆ span(∂_s, T)` for every `c ∈ C`.
+$`\int_C u^* \omega_v = 0 \iff du(T_c C) \subseteq \operatorname{span}(\partial_s, T)` for every
+$`c \in C`.
 
 Thus a compact pseudoholomorphic curve of zero vertical area is tangent to the horizontal plane
-everywhere, and its tangent plane at each immersed point is exactly `span(∂_s, T)`. Conversely,
-`ω_v` pulls back to zero along every map with horizontal tangent images
-(`TauCeti.SmoothMappingTorus.mpullback_mpullback_snd_fiberForm_eq_zero`).
-This is the integration step in the classification of compact pseudoholomorphic curves in `X_φ`
-with zero `ω_v`-area as the tori `(ℝ / ℤ) × γ` over closed orbits `γ` of the suspension flow.
-Neither compactness of `M` nor nondegeneracy or closedness of `σ` is used.
+everywhere, and its tangent plane at each immersed point is exactly
+$`\operatorname{span}(\partial_s, T)`. Conversely, $`\omega_v` pulls back to zero along every map
+with horizontal tangent images
+({name}`TauCeti.SmoothMappingTorus.mpullback_mpullback_snd_fiberForm_eq_zero`). This is the
+integration step in the classification of compact pseudoholomorphic curves in $`X_{\varphi}` with
+zero $`\omega_v`-area as the tori $`(\mathbb{R} / \mathbb{Z}) \times \gamma` over closed orbits
+$`\gamma` of the suspension flow. Neither compactness of $`M` nor nondegeneracy or closedness of
+$`\sigma` is used.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.integralTopForm_mpullback_mpullback_snd_fiberForm_nonneg`: the
-  vertical area is nonnegative.
-* `TauCeti.SmoothMappingTorus.integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff`: for a
-  compact source, the vertical area vanishes exactly when every tangent image is horizontal.
-* `TauCeti.SmoothMappingTorus.range_mfderiv_eq_suspensionHorizontalSubspace`: for a compact source
-  of zero vertical area, the tangent image at every immersed point is the horizontal plane.
+* {forward}`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_mpullback_snd_fiberForm_nonneg`:
+  the vertical area is nonnegative.
+* {forward}`TauCeti.SmoothMappingTorus.integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff`:
+  for a compact source, the vertical area vanishes exactly when every tangent image is horizontal.
+* {forward}`TauCeti.SmoothMappingTorus.range_mfderiv_eq_suspensionHorizontalSubspace`: for a compact
+  source of zero vertical area, the tangent image at every immersed point is the horizontal plane.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354 (nonnegativity of `ω_φ` on holomorphic curves in
-  `ℝ × Y_φ`, and the curves on which it vanishes).
-* Eleny-Nicoleta Ionel and Thomas H. Parker, *Gromov invariants and symplectic maps*,
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
+  Geometric Topology 5 (2005), 301–354 (nonnegativity of $`\omega_{\varphi}` on holomorphic curves
+  in $`\mathbb{R} \times Y_{\varphi}`, and the curves on which it vanishes).
+* Eleny-Nicoleta Ionel and Thomas H. Parker, _Gromov invariants and symplectic maps_,
   Mathematische Annalen 314 (1999), 127–158 (pseudoholomorphic tori over periodic orbits in
-  `S¹ × Y_φ`).
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+  $`S^1 \times Y_{\varphi}`).
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Proposition 16.6 (positivity of the integral).
 -/
 
@@ -83,10 +91,10 @@ variable [FiniteDimensional ℝ E'] {σ : SmoothTwoForm I M}
     (UnitAddCircle × SmoothMappingTorus φ)}
   {j : SmoothAlmostComplexStructure I' C} {o : Manifold.Orientation I' C (Fin 2)}
 
-/-- **Nonnegativity of the vertical area.** Let `u` be a smooth pseudoholomorphic map from a
-surface `C`, oriented so that the frames `(e, j e)` are positive, into `X_φ` with an almost complex
-structure of block form along the image of `u` whose vertical restriction is tamed by `ω_v`. Then
-the vertical area `∫_C u^* ω_v` is nonnegative. -/
+/-- *Nonnegativity of the vertical area.* Let {lean}`u` be a smooth pseudoholomorphic map from a
+surface {lean}`C`, oriented so that the frames $`(e, j e)` are positive, into $`X_{\varphi}` with an
+almost complex structure of block form along the image of {lean}`u` whose vertical restriction is
+tamed by $`\omega_v`. Then the vertical area $`\int_C u^* \omega_v` is nonnegative. -/
 theorem integralTopForm_mpullback_mpullback_snd_fiberForm_nonneg
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -104,11 +112,12 @@ theorem integralTopForm_mpullback_mpullback_snd_fiberForm_nonneg
   integralTopForm_nonneg o fun c b hb ↦
     mpullback_mpullback_snd_fiberForm_apply_basis_nonneg hu ho (hhol c) (hS c) (hV c) (htame c) b hb
 
-/-- **Curves of zero vertical area are horizontal.** Let `u` be a smooth pseudoholomorphic map
-from a compact surface `C`, oriented so that the frames `(e, j e)` are positive, into `X_φ` with an
-almost complex structure of block form along the image of `u` whose vertical restriction is tamed
-by `ω_v`. Then the vertical area `∫_C u^* ω_v` vanishes exactly when every tangent image
-`du (T_c C)` lies in the horizontal plane `span(∂_s, T)`. -/
+/-- *Curves of zero vertical area are horizontal.* Let {lean}`u` be a smooth pseudoholomorphic map
+from a compact surface {lean}`C`, oriented so that the frames $`(e, j e)` are positive, into
+$`X_{\varphi}` with an almost complex structure of block form along the image of {lean}`u` whose
+vertical restriction is tamed by $`\omega_v`. Then the vertical area $`\int_C u^* \omega_v` vanishes
+exactly when every tangent image $`du(T_c C)` lies in the horizontal plane
+$`\operatorname{span}(\partial_s, T)`. -/
 theorem integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff [CompactSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -143,11 +152,12 @@ theorem integralTopForm_mpullback_mpullback_snd_fiberForm_eq_zero_iff [CompactSp
   · rw [mpullback_mpullback_snd_fiberForm_eq_zero hu hH]
     exact integralTopForm_zero o
 
-/-- **The tangent planes of a curve of zero vertical area are horizontal.** Let `u` be a smooth
-pseudoholomorphic map from a compact surface `C`, oriented so that the frames `(e, j e)` are
-positive, into `X_φ` with an almost complex structure of block form along the image of `u` whose
-vertical restriction is tamed by `ω_v`. If the vertical area `∫_C u^* ω_v` vanishes, then at every
-point where `u` is an immersion its tangent image is the horizontal plane `span(∂_s, T)`. -/
+/-- *The tangent planes of a curve of zero vertical area are horizontal.* Let {lean}`u` be a smooth
+pseudoholomorphic map from a compact surface {lean}`C`, oriented so that the frames $`(e, j e)` are
+positive, into $`X_{\varphi}` with an almost complex structure of block form along the image of
+{lean}`u` whose vertical restriction is tamed by $`\omega_v`. If the vertical area
+$`\int_C u^* \omega_v` vanishes, then at every point where {lean}`u` is an immersion its tangent
+image is the horizontal plane $`\operatorname{span}(\partial_s, T)`. -/
 theorem range_mfderiv_eq_suspensionHorizontalSubspace [CompactSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →

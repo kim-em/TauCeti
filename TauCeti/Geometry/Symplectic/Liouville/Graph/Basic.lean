@@ -13,82 +13,95 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.Reeb.Basic
 public import TauCeti.Geometry.Symplectic.Liouville.ContactType
 import TauCeti.Geometry.Manifold.ContMDiff.Log
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reeb.ClosedCharacteristic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs over the boundary of a Liouville domain
 
-Let `Z` be a smooth complete vector field on a manifold `M`, the Liouville field of a one-form `α`,
-`ι_Z dα = α`, with flow `φ`, and let `ι : S → M` be a smooth map, typically the inclusion of the
-boundary `Σ` of a Liouville domain `W`. For a smooth positive function `f` on `S`, the
-**Liouville graph** of `f` (`TauCeti.liouvilleGraph`) is the map
+Let $`Z` be a smooth complete vector field on a manifold $`M`, the Liouville field of a one-form
+$`\alpha`, $`\iota_Z d\alpha = \alpha`, with flow $`\varphi`, and let $`\iota : S \to M` be a smooth
+map, typically the inclusion of the boundary $`\Sigma` of a Liouville domain $`W`. For a smooth
+positive function $`f` on $`S`, the *Liouville graph* of $`f` ({forward}`TauCeti.liouvilleGraph`) is
+the map
 
-`j_f : S → M`,  `j_f(s) = φ_{log f(s)}(ι s)`,
+$`j_f : S \to M`,  $`j_f(s) = \varphi_{\log f(s)}(\iota s)`,
 
-which pushes each point of `ι` along its Liouville trajectory to the radius `r = f(s)` of the
-symplectization `((0, ∞) × Σ, d(r α|_Σ))`, the coordinate `r` being `eᵗ` for the time `t` of the
-flow. Since the flow rescales the primitive and the primitive vanishes on its Liouville field, the
-graph pulls `α` back to `f` times its restriction to `ι`
-(`TauCeti.mpullback_liouvilleGraph_apply`):
+which pushes each point of $`\iota` along its Liouville trajectory to the radius $`r = f(s)` of the
+symplectization $`((0, \infty) \times \Sigma, d(r \alpha|_{\Sigma}))`, the coordinate $`r` being
+$`e^t` for the time $`t` of the flow. Since the flow rescales the primitive and the primitive
+vanishes on its Liouville field, the graph pulls $`\alpha` back to $`f` times its restriction to
+$`\iota` ({forward}`TauCeti.mpullback_liouvilleGraph_apply`):
 
-`j_f^* α = f ι^* α`.
+$`j_f^* \alpha = f \iota^* \alpha`.
 
-So every contact form `f ι^* α` defining the same cooriented contact structure as `ι^* α` is the
-restriction of the single ambient primitive `α` to the graph `j_f`. This is the graph
-construction of Barraud, Damian, Humilière and Oancea in their proof of Corollary E, which turns
-a closed Reeb orbit of `f ι^* α` into a closed characteristic of the hypersurface `j_f(S)`.
+So every contact form $`f \iota^* \alpha` defining the same cooriented contact structure as
+$`\iota^* \alpha` is the restriction of the single ambient primitive $`\alpha` to the graph $`j_f`.
+This is the graph construction of Barraud, Damian, Humilière and Oancea in their proof of Corollary
+E, which turns a closed Reeb orbit of $`f \iota^* \alpha` into a closed characteristic of the
+hypersurface $`j_f(S)`.
 
-The graph keeps the transversality of the Liouville field: if `ι` is an immersion and `Z` is
-transverse to it, then `j_f` is an immersion (`TauCeti.injective_mfderiv_liouvilleGraph`) and `Z`
-is transverse to it (`TauCeti.isTransverseAlong_liouvilleGraph`). Indeed the differential of
-`j_f` at `s` is `w ↦ dφₜ(d(log f)(w) Z + dι(w))`, and `dφₜ` carries `Z` to `Z`. For the boundary
-of a Liouville domain `W`, along which `Z` points outwards, transversality along `ι` is automatic
-(`TauCeti.IsLiouvilleDomain.isTransverseAlong`), and the graph is of restricted contact type with
-the same primitive and the same Liouville field
-(`TauCeti.IsLiouvilleDomain.isRestrictedContactType_liouvilleGraph`); on a completion of `W` the
-restriction of the primitive to it is a contact form
-(`TauCeti.IsLiouvilleCompletion.isContactForm_mpullback_liouvilleGraph`). For `f > 1` it lies
-outside `W` (`TauCeti.IsLiouvilleDomain.liouvilleGraph_notMem`), it is injective when `ι` is
-(`TauCeti.IsLiouvilleDomain.injective_liouvilleGraph`), hence a closed embedding when `S` is
-compact (`TauCeti.IsLiouvilleDomain.isClosedEmbedding_liouvilleGraph`). On a completion of `W`,
-the graph over a boundary point `ι s` with `f s ≥ 1` lies on the level `f s` of the radial
-coordinate (`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_liouvilleGraph`). Moving `f`
-linearly to the constant `1` deforms the graph back to `ι` through the graphs of the functions
-`(1 - τ) f + τ` (`TauCeti.liouvilleGraphHomotopy`).
+The graph keeps the transversality of the Liouville field: if $`\iota` is an immersion and $`Z` is
+transverse to it, then $`j_f` is an immersion ({forward}`TauCeti.injective_mfderiv_liouvilleGraph`)
+and $`Z` is transverse to it ({forward}`TauCeti.isTransverseAlong_liouvilleGraph`). Indeed the
+differential of $`j_f` at $`s` is $`w \mapsto d\varphi_t(d(\log f)(w) Z + d\iota(w))`, and
+$`d\varphi_t` carries $`Z` to $`Z`. For the boundary of a Liouville domain $`W`, along which $`Z`
+points outwards, transversality along $`\iota` is automatic
+({name}`TauCeti.IsLiouvilleDomain.isTransverseAlong`), and the graph is of restricted contact type
+with the same primitive and the same Liouville field
+({forward}`TauCeti.IsLiouvilleDomain.isRestrictedContactType_liouvilleGraph`); on a completion of
+$`W` the restriction of the primitive to it is a contact form
+({forward}`TauCeti.IsLiouvilleCompletion.isContactForm_mpullback_liouvilleGraph`). For $`f > 1` it
+lies outside $`W` ({forward}`TauCeti.IsLiouvilleDomain.liouvilleGraph_notMem`), it is injective when
+$`\iota` is ({forward}`TauCeti.IsLiouvilleDomain.injective_liouvilleGraph`), hence a closed
+embedding when $`S` is compact
+({forward}`TauCeti.IsLiouvilleDomain.isClosedEmbedding_liouvilleGraph`). On a completion of $`W`,
+the graph over a boundary point $`\iota s` with $`f s \ge 1` lies on the level $`f(s)` of the radial
+coordinate ({forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_liouvilleGraph`).
+Moving $`f` linearly to the constant $`1` deforms the graph back to $`\iota` through the graphs of
+the functions $`(1 - \tau) f + \tau` ({forward}`TauCeti.liouvilleGraphHomotopy`).
 
-Closed characteristics of the graph come from closed Reeb orbits of `f ι^* α`. Let `S` be compact,
-of one dimension less than `M`, let `ι` be an injective immersion into the boundary of `W`, and let
-the graph be a regular level `K⁻¹(c)`. If this level carries a closed characteristic, contractible
-in some set, then the contact form `j_f^* α = f ι^* α` has a closed Reeb orbit `γ` whose loop
-`ι ∘ γ` on `Σ`, run at another speed, is contractible in `M`; see
-`IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`.
-This is how Corollary E brings a closed characteristic of the hypersurface `Σ_α = j_f(S)` back to
-a closed Reeb orbit of the contact form `f ι^* α` on `Σ`, contractible in the ambient manifold.
+Closed characteristics of the graph come from closed Reeb orbits of $`f \iota^* \alpha`. Let $`S` be
+compact, of one dimension less than $`M`, let $`\iota` be an injective immersion into the boundary
+of $`W`, and let the graph be a regular level $`K^{-1}(c)`. If this level carries a closed
+characteristic, contractible in some set, then the contact form $`j_f^* \alpha = f \iota^* \alpha`
+has a closed Reeb orbit $`\gamma` whose loop $`\iota \circ \gamma` on $`\Sigma`, run at another
+speed, is contractible in $`M`; see
+{forward (full := TauCeti.IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic)}`IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`.
+This is how Corollary E brings a closed characteristic of the hypersurface
+$`\Sigma_{\alpha} = j_f(S)` back to a closed Reeb orbit of the contact form $`f \iota^* \alpha` on
+$`\Sigma`, contractible in the ambient manifold.
 
 ## Main definitions
 
-* `TauCeti.liouvilleGraph Z ι f`: the map `s ↦ φ_{log f(s)}(ι s)`.
-* `TauCeti.liouvilleGraphHomotopy`: the homotopy from `j_f` to `ι` through the graphs of the
-  functions `(1 - τ) f + τ`.
+* $`\operatorname{liouvilleGraph}(Z, \iota, f)`: the map $`s \mapsto \varphi_{\log f(s)}(\iota s)`.
+* {forward}`TauCeti.liouvilleGraphHomotopy`: the homotopy from $`j_f` to $`\iota` through the graphs
+  of the functions $`(1 - \tau) f + \tau`.
 
 ## Main results
 
-* `TauCeti.mfderiv_liouvilleGraph_apply`: the differential `w ↦ dφₜ(d(log f)(w) Z + dι(w))`.
-* `TauCeti.mpullback_liouvilleGraph_apply`: `j_f^* α = f ι^* α`.
-* `TauCeti.injective_mfderiv_liouvilleGraph`, `TauCeti.isTransverseAlong_liouvilleGraph`: the
-  graph of an immersion transverse to `Z` is an immersion transverse to `Z`.
-* `TauCeti.IsLiouvilleDomain.isRestrictedContactType_liouvilleGraph`: a graph over the boundary of
-  a Liouville domain is of restricted contact type.
-* `TauCeti.IsLiouvilleCompletion.isContactForm_mpullback_liouvilleGraph`: on a completion, the
-  primitive restricts to a contact form on a graph over the boundary.
-* `TauCeti.IsLiouvilleDomain.liouvilleGraph_notMem`,
-  `TauCeti.IsLiouvilleDomain.injective_liouvilleGraph`,
-  `TauCeti.IsLiouvilleDomain.isClosedEmbedding_liouvilleGraph`: for `f > 1` it is an injective map
-  into the complement of the domain, and a closed embedding of a compact boundary.
-* `TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_liouvilleGraph`: on a completion, for a
-  boundary point `ι s` and `f s ≥ 1`, the radial coordinate of `j_f(s)` is `f(s)`.
-* `IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`
-  in `TauCeti`: a contractible closed characteristic of a graph which is a regular level comes
-  from a closed Reeb orbit `γ` of `f ι^* α` whose loop `ι ∘ γ` is contractible in `M`.
+* {forward}`TauCeti.mfderiv_liouvilleGraph_apply`: the differential
+  $`w \mapsto d\varphi_t(d(\log f)(w) Z + d\iota(w))`.
+* {forward}`TauCeti.mpullback_liouvilleGraph_apply`: $`j_f^* \alpha = f \iota^* \alpha`.
+* {forward}`TauCeti.injective_mfderiv_liouvilleGraph`,
+  {forward}`TauCeti.isTransverseAlong_liouvilleGraph`: the graph of an immersion transverse to $`Z`
+  is an immersion transverse to $`Z`.
+* {forward}`TauCeti.IsLiouvilleDomain.isRestrictedContactType_liouvilleGraph`: a graph over the
+  boundary of a Liouville domain is of restricted contact type.
+* {forward}`TauCeti.IsLiouvilleCompletion.isContactForm_mpullback_liouvilleGraph`: on a completion,
+  the primitive restricts to a contact form on a graph over the boundary.
+* {forward}`TauCeti.IsLiouvilleDomain.liouvilleGraph_notMem`,
+  {forward}`TauCeti.IsLiouvilleDomain.injective_liouvilleGraph`,
+  {forward}`TauCeti.IsLiouvilleDomain.isClosedEmbedding_liouvilleGraph`: for $`f > 1` it is an
+  injective map into the complement of the domain, and a closed embedding of a compact boundary.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_liouvilleGraph`: on a
+  completion, for a boundary point $`\iota s` and $`f s \ge 1`, the radial coordinate of $`j_f(s)`
+  is $`f(s)`.
+* {forward (full := TauCeti.IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic)}`IsLiouvilleDomain.exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic`
+  in the TauCeti namespace: a contractible closed characteristic of a graph which is a regular level
+  comes from a closed Reeb orbit $`\gamma` of $`f \iota^* \alpha` whose loop $`\iota \circ \gamma`
+  is contractible in $`M`.
 
 ## References
 
@@ -110,9 +123,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} {ι : S → M} {f : S → ℝ}
 
 variable (Z ι f) in
-/-- The **Liouville graph** of a function `f` over a map `ι : S → M`: the point `ι s` flowed along
-the vector field `Z` for the time `log f(s)`. For the Liouville field of a primitive `α` and
-positive `f`, it pulls `α` back to `f ι^* α` (`TauCeti.mpullback_liouvilleGraph_apply`). -/
+/-- The *Liouville graph* of a function {lean}`f` over a map $`\iota : S \to M`: the point
+{lean}`ι s` flowed along the vector field {lean}`Z` for the time $`\log f(s)`. For the Liouville
+field of a primitive $`\alpha` and positive {lean}`f`, it pulls $`\alpha` back to
+$`f \iota^* \alpha` ({forward}`TauCeti.mpullback_liouvilleGraph_apply`). -/
 noncomputable def liouvilleGraph (s : S) : M :=
   flowOf Z (Real.log (f s)) (ι s)
 
@@ -120,11 +134,11 @@ noncomputable def liouvilleGraph (s : S) : M :=
 theorem liouvilleGraph_apply (s : S) : liouvilleGraph Z ι f s = flowOf Z (Real.log (f s)) (ι s) :=
   (rfl)
 
-/-- The Liouville graph as a function: `s ↦ φ_{log f(s)}(ι s)`. -/
+/-- The Liouville graph as a function: $`s \mapsto \varphi_{\log f(s)}(\iota s)`. -/
 theorem liouvilleGraph_def : liouvilleGraph Z ι f = fun s ↦ flowOf Z (Real.log (f s)) (ι s) :=
   funext liouvilleGraph_apply
 
-/-- The Liouville graph of the constant function `1` is the map itself. -/
+/-- The Liouville graph of the constant function $`1` is the map itself. -/
 @[simp]
 theorem liouvilleGraph_one : liouvilleGraph Z ι (fun _ ↦ 1) = ι :=
   funext fun s ↦ by simp
@@ -138,17 +152,19 @@ namespace IsLiouvilleDomain
 
 variable [I.Boundaryless]
 
-/-- **A graph over the boundary of a Liouville domain lies outside the domain.** If `ι s` is not an
-interior point of the Liouville domain `W` and `f s > 1`, then the Liouville graph of `f` at `s`,
-the point `ι s` flowed for the positive time `log f(s)`, is not in `W`. -/
+/-- *A graph over the boundary of a Liouville domain lies outside the domain.* If {lean}`ι s` is not
+an interior point of the Liouville domain {lean}`W` and {lean}`f s > 1`, then the Liouville graph of
+{lean}`f` at {lean}`s`, the point {lean}`ι s` flowed for the positive time $`\log f(s)`, is not in
+{lean}`W`. -/
 theorem liouvilleGraph_notMem (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {s : S}
     (hp : (Real.log (f s), ι s) ∈ flowDomain Z) (hιW : ι s ∉ interior W) (hfs : 1 < f s) :
     liouvilleGraph Z ι f s ∉ W :=
   h.flowOf_notMem hZ hιW (Real.log_pos hfs) hp
 
-/-- **A graph over the boundary of a Liouville domain is injective** when the boundary map `ι` is,
-since the Liouville flow-out `(t, s) ↦ φₜ(ι s)` of the boundary is injective. -/
+/-- *A graph over the boundary of a Liouville domain is injective* when the boundary map {lean}`ι`
+is, since the Liouville flow-out $`(t, s) \mapsto \varphi_t(\iota s)` of the boundary is injective.
+-/
 theorem injective_liouvilleGraph (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) (hι : Injective ι)
     (hιW : ∀ s, ι s ∈ frontier W) : Injective (liouvilleGraph Z ι f) := fun s s' hss' ↦
@@ -157,9 +173,9 @@ theorem injective_liouvilleGraph (h : IsLiouvilleDomain ω α W)
 
 end IsLiouvilleDomain
 
-/-- **A graph over the boundary lies on the level `f` of the radial coordinate.** On a completion of
-the Liouville domain `W`, the radial coordinate of the Liouville graph of `f` at a boundary point
-`ι s` is `f s`, as soon as `f s ≥ 1`. -/
+/-- *A graph over the boundary lies on the level {lean}`f` of the radial coordinate.* On a
+completion of the Liouville domain {lean}`W`, the radial coordinate of the Liouville graph of
+{lean}`f` at a boundary point {lean}`ι s` is {lean}`f s`, as soon as {lean}`f s ≥ 1`. -/
 theorem IsLiouvilleCompletion.liouvilleRadialCoordinate_liouvilleGraph [FiniteDimensional ℝ E]
     [I.Boundaryless] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) {s : S} (hιW : ι s ∈ frontier W) (hfs : 1 ≤ f s) :
@@ -185,10 +201,11 @@ theorem continuous_liouvilleGraph (hι : Continuous ι) (hf : Continuous f) (hf�
   rw [liouvilleGraph_def]
   exact (continuous_flowOf_comp hc hZ hι).comp ((hf.log hf₀).prodMk continuous_id)
 
-/-- **The radial homotopy.** For a continuous positive function `f`, the Liouville graphs of the
-functions `(1 - τ) f + τ`, `τ ∈ [0, 1]`, form a homotopy from the Liouville graph of `f` to the map
-`ι` itself, the graph of the constant `1`. Composed with a loop of `S`, it joins the loop of the
-graph to the loop of `ι` along the trajectories of `Z`. -/
+/-- *The radial homotopy.* For a continuous positive function {lean}`f`, the Liouville graphs of the
+functions $`(1 - \tau) f + \tau`, $`\tau \in [0, 1]`, form a homotopy from the Liouville graph of
+{lean}`f` to the map {lean}`ι` itself, the graph of the constant $`1`. Composed with a loop of
+{lean}`S`, it joins the loop of the graph to the loop of {lean}`ι` along the trajectories of
+{lean}`Z`. -/
 noncomputable def liouvilleGraphHomotopy (hι : Continuous ι) (hf : Continuous f)
     (hf₀ : ∀ s, 0 < f s) :
     ContinuousMap.Homotopy ⟨liouvilleGraph Z ι f,
@@ -211,9 +228,10 @@ theorem liouvilleGraphHomotopy_apply (hι : Continuous ι) (hf : Continuous f) (
   (rfl)
 
 omit hc in
-/-- **The differential of the Liouville graph.** At a point `s` where `ι` and `f` are
-differentiable and `f s ≠ 0`, it sends `w` to `dφₜ(d(log f)(w) Z + dι(w))`, where
-`t = log f(s)`, provided `ι s` stays in the flow domain up to time `t`. -/
+/-- *The differential of the Liouville graph.* At a point {lean}`s` where {lean}`ι` and {lean}`f`
+are differentiable and {lean}`f s ≠ 0`, it sends {lean}`w` to
+$`d\varphi_t(d(\log f)(w) Z + d\iota(w))`, where $`t = \log f(s)`, provided {lean}`ι s` stays in the
+flow domain up to time $`t`. -/
 theorem mfderiv_liouvilleGraph_apply {s : S} (hp : (Real.log (f s), ι s) ∈ flowDomain Z)
     (hι : MDifferentiableAt J I ι s) (hf : MDifferentiableAt J 𝓘(ℝ) f s) (hf₀ : f s ≠ 0)
     (w : TangentSpace J s) :
@@ -225,9 +243,10 @@ theorem mfderiv_liouvilleGraph_apply {s : S} (hp : (Real.log (f s), ι s) ∈ fl
   rw [liouvilleGraph_def, mfderiv_flowOf_comp_prodMk_apply hZ hτ hι hp w,
     map_add, map_smul, mfderiv_flowOf_apply_self hZ hp]
 
-/-- **The graph of an immersion is an immersion.** Let `ι` be transverse to `Z`, and at `s` let
-`ι` have injective differential, `f` be differentiable and `f s ≠ 0`. Then the Liouville graph of
-`f` over `ι` has injective differential at `s`. -/
+/-- *The graph of an immersion is an immersion.* Let {lean}`ι` be transverse to {lean}`Z`, and at
+{lean}`s` let {lean}`ι` have injective differential, {lean}`f` be differentiable and
+{lean}`f s ≠ 0`. Then the Liouville graph of {lean}`f` over {lean}`ι` has injective differential at
+{lean}`s`. -/
 theorem injective_mfderiv_liouvilleGraph {s : S} (hι : MDifferentiableAt J I ι s)
     (hf : MDifferentiableAt J 𝓘(ℝ) f s) (hf₀ : f s ≠ 0) (hιs : Injective (mfderiv J I ι s))
     (hZι : IsTransverseAlong J Z ι) : Injective (mfderiv J I (liouvilleGraph Z ι f) s) := by
@@ -236,9 +255,9 @@ theorem injective_mfderiv_liouvilleGraph {s : S} (hι : MDifferentiableAt J I ι
   exact (hZι.eq_zero_of_smul_add_eq_zero hιs <| (bijective_mfderiv_flowOf hZ
     (hc.mem_flowDomain (Real.log (f s)) (ι s))).1 (hw.trans (map_zero _).symm)).2
 
-/-- **The graph keeps transversality.** If `ι` is a differentiable immersion transverse to `Z`,
-then `Z` is transverse to the Liouville graph of every differentiable nowhere vanishing function
-over `ι`. -/
+/-- *The graph keeps transversality.* If {lean}`ι` is a differentiable immersion transverse to
+{lean}`Z`, then {lean}`Z` is transverse to the Liouville graph of every differentiable nowhere
+vanishing function over {lean}`ι`. -/
 theorem isTransverseAlong_liouvilleGraph (hι : MDifferentiable J I ι)
     (hf : MDifferentiable J 𝓘(ℝ) f) (hf₀ : ∀ s, f s ≠ 0)
     (hιs : ∀ s, Injective (mfderiv J I ι s)) (hZι : IsTransverseAlong J Z ι) :
@@ -263,12 +282,14 @@ theorem isTransverseAlong_liouvilleGraph (hι : MDifferentiable J I ι)
 
 end Flow
 
-/-- **The graph restricts the primitive to `f` times its restriction.** If `Z` is the Liouville
-field of a differentiable one-form `α`, `ι_Z dα = α`, then the Liouville graph
-`s ↦ φ_{log f(s)}(ι s)` pulls `α` back to `f ι^* α` at every point `s` where `ι` and `f` are
-differentiable, `f s > 0` and `ι s` stays in the flow domain up to time `log f(s)`: the flow
-rescales the primitive by `e^{log f} = f`, and the primitive vanishes on its Liouville field. For a
-smooth form `α`, apply it to `α.val` with `α.mdifferentiable`. -/
+/-- *The graph restricts the primitive to {lean}`f` times its restriction.* If {lean}`Z` is the
+Liouville field of a differentiable one-form {lean}`α`, $`\iota_Z d\alpha = \alpha`, then the
+Liouville graph $`s \mapsto \varphi_{\log f(s)}(\iota s)` pulls {lean}`α` back to
+$`f \iota^* \alpha` at every point {lean}`s` where {lean}`ι` and {lean}`f` are differentiable,
+{lean}`f s > 0` and {lean}`ι s` stays in the flow domain up to time $`\log f(s)`: the flow rescales
+the primitive by $`e^{\log f} = f`, and the primitive vanishes on its Liouville field. For a smooth
+form {lean}`α`, apply it to the underlying rough form of $`\alpha` with
+{name}`SmoothForm.mdifferentiable` of α. -/
 theorem mpullback_liouvilleGraph_apply [IsManifold I 2 M] (hZ : ContMDiff I I.tangent 1 (T% Z))
     {α : RoughForm I M ℝ 1} {σ : RoughForm I M ℝ 2}
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
@@ -290,8 +311,8 @@ theorem mpullback_liouvilleGraph_apply [IsManifold I 2 M] (hZ : ContMDiff I I.ta
   simp [Real.exp_log hfs, ContinuousAlternatingMap.vecCons_add,
     ContinuousAlternatingMap.vecCons_smul, RoughForm.apply_eq_zero_of_interior_eq hZα]
 
-/-- The Liouville graph of a `C^n` nowhere vanishing function over a `C^n` map, for a complete
-`C^n` field `Z` and `1 ≤ n`, is `C^n`. -/
+/-- The Liouville graph of a $`C^n` nowhere vanishing function over a $`C^n` map, for a complete
+$`C^n` field {lean}`Z` and $`1 \le n`, is $`C^n`. -/
 theorem contMDiff_liouvilleGraph {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I 1 M] [IsManifold I n M]
     (hZ : ContMDiff I I.tangent n (T% Z)) (hc : IsCompleteVectorField Z) (hι : ContMDiff J I n ι)
     (hf : ContMDiff J 𝓘(ℝ) n f) (hf₀ : ∀ s, f s ≠ 0) :
@@ -302,11 +323,12 @@ namespace IsLiouvilleDomain
 
 variable [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M}
 
-/-- **A graph over the boundary of a Liouville domain is of restricted contact type.** Let `ι` be a
-differentiable immersion into the frontier of a Liouville domain `W` whose Liouville field `Z` is
-complete. For every differentiable nowhere vanishing function `f`, the Liouville graph of `f` over
-`ι` is of restricted contact type, with the same primitive `α` and the same Liouville field `Z`.
-For positive `f` its restriction of `α` is `f ι^* α` (`TauCeti.mpullback_liouvilleGraph_apply`). -/
+/-- *A graph over the boundary of a Liouville domain is of restricted contact type.* Let {lean}`ι`
+be a differentiable immersion into the frontier of a Liouville domain {lean}`W` whose Liouville
+field {lean}`Z` is complete. For every differentiable nowhere vanishing function {lean}`f`, the
+Liouville graph of {lean}`f` over {lean}`ι` is of restricted contact type, with the same primitive
+{lean}`α` and the same Liouville field {lean}`Z`. For positive {lean}`f` its restriction of
+{lean}`α` is $`f \iota^* \alpha` ({name}`TauCeti.mpullback_liouvilleGraph_apply`). -/
 theorem isRestrictedContactType_liouvilleGraph (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z)
     (hι : MDifferentiable J I ι) (hιs : ∀ s, Injective (mfderiv J I ι s))
@@ -316,10 +338,10 @@ theorem isRestrictedContactType_liouvilleGraph (h : IsLiouvilleDomain ω α W)
     isTransverseAlong_liouvilleGraph ((h.contMDiff_of_interior_eq hZ).of_le (by simp)) hc hι hf
       hf₀ hιs (h.isTransverseAlong hZ hι hιW)⟩
 
-/-- **A graph over a compact boundary is a closed embedding.** If `S` is compact and `ι` is an
-injective continuous map into the frontier of a Liouville domain whose Liouville field `Z` is
-smooth and complete, then the Liouville graph of every continuous nowhere vanishing function over
-`ι` is a closed embedding of `S` into `M`. -/
+/-- *A graph over a compact boundary is a closed embedding.* If {lean}`S` is compact and {lean}`ι`
+is an injective continuous map into the frontier of a Liouville domain whose Liouville field
+{lean}`Z` is smooth and complete, then the Liouville graph of every continuous nowhere vanishing
+function over {lean}`ι` is a closed embedding of {lean}`S` into {lean}`M`. -/
 theorem isClosedEmbedding_liouvilleGraph [CompactSpace S] (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) (hι : Continuous ι)
     (hιi : Injective ι) (hιW : ∀ s, ι s ∈ frontier W) (hf : Continuous f) (hf₀ : ∀ s, f s ≠ 0) :
@@ -334,8 +356,8 @@ section ClosedCharacteristic
 variable [BoundarylessManifold J S] [CompactSpace S] [IsManifold J (⊤ : ℕ∞) S]
 
 /-- A contractible map into a set, with values on a Liouville graph over a compact boundary, lifts
-through the graph to a map into `S` whose composite with `ι` is contractible in `M`: the radial
-homotopy joins the two composites. -/
+through the graph to a map into {lean}`S` whose composite with {lean}`ι` is contractible in
+{lean}`M`: the radial homotopy joins the two composites. -/
 private theorem exists_nullhomotopic_of_forall_mem_range_liouvilleGraph
     (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hc : IsCompleteVectorField Z) (hι : Continuous ι) (hιi : Injective ι)
@@ -356,18 +378,19 @@ private theorem exists_nullhomotopic_of_forall_mem_range_liouvilleGraph
   ext x
   exact hℓ x
 
-/-- **Closed characteristics of a Liouville graph come from contractible closed Reeb orbits.**
-Let `ι` be a smooth injective immersion of a compact manifold `S`, of one dimension less than `M`,
-into the frontier of a Liouville domain `W` with complete Liouville field `Z`, let `f > 0` be
-smooth, and let the Liouville graph `j_f` of `f` over `ι` be the regular level `K⁻¹(c)` of a `C²`
-function `K`. If this level carries a closed characteristic, contractible in some set `V`, then
-the contact form `j_f^* α`, which is `f ι^* α` (`TauCeti.mpullback_liouvilleGraph_apply`), has a
-closed Reeb orbit `γ` whose loop `ι ∘ γ` on the boundary of `W`, run at another speed, is
-contractible in `M`.
+/-- *Closed characteristics of a Liouville graph come from contractible closed Reeb orbits.* Let
+{lean}`ι` be a smooth injective immersion of a compact manifold {lean}`S`, of one dimension less
+than {lean}`M`, into the frontier of a Liouville domain {lean}`W` with complete Liouville field
+{lean}`Z`, let $`f > 0` be smooth, and let the Liouville graph $`j_f` of {lean}`f` over {lean}`ι` be
+the regular level $`K^{-1}(c)` of a $`C^2` function {lean}`K`. If this level carries a closed
+characteristic, contractible in some set {lean}`V`, then the contact form $`j_f^* \alpha`, which is
+$`f \iota^* \alpha` ({name}`TauCeti.mpullback_liouvilleGraph_apply`), has a closed Reeb orbit
+$`\gamma` whose loop $`\iota \circ \gamma` on the boundary of {lean}`W`, run at another speed, is
+contractible in {lean}`M`.
 
-This is the step of the proof of Corollary E of Barraud–Damian–Humilière–Oancea that brings a
-closed characteristic of the graph `Σ_α` back to a closed Reeb orbit of the contact form
-`f ι^* α` on `Σ`. -/
+This is the step of the proof of Corollary E of Barraud–Damian–Humilière–Oancea that brings a closed
+characteristic of the graph $`\Sigma_{\alpha}` back to a closed Reeb orbit of the contact form
+$`f \iota^* \alpha` on $`\Sigma`. -/
 theorem exists_isMIntegralCurve_reebVectorField_of_hasContractibleClosedCharacteristic
     (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hc : IsCompleteVectorField Z) (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιi : Injective ι)
@@ -433,11 +456,12 @@ theorem contMDiff_liouvilleGraph (h : IsLiouvilleCompletion ω α W)
   TauCeti.contMDiff_liouvilleGraph le_top (h.contMDiff_of_interior_eq hZ)
     (h.isCompleteVectorField hZ) hι hf hf₀
 
-/-- **A graph over the boundary of a Liouville domain is a contact hypersurface.** Let `ι` be a
-smooth immersion into the frontier of a Liouville domain `W`, from a manifold of one dimension
-less, on a completion of `W`. For every smooth nowhere vanishing function `f`, the restriction
-`j^* α` of the primitive to the Liouville graph `j` of `f` over `ι` is a contact form; for positive
-`f` it is `f ι^* α` (`TauCeti.mpullback_liouvilleGraph_apply`). -/
+/-- *A graph over the boundary of a Liouville domain is a contact hypersurface.* Let {lean}`ι` be a
+smooth immersion into the frontier of a Liouville domain {lean}`W`, from a manifold of one dimension
+less, on a completion of {lean}`W`. For every smooth nowhere vanishing function {lean}`f`, the
+restriction $`j^* \alpha` of the primitive to the Liouville graph $`j` of {lean}`f` over {lean}`ι`
+is a contact form; for positive {lean}`f` it is $`f \iota^* \alpha`
+({name}`TauCeti.mpullback_liouvilleGraph_apply`). -/
 theorem isContactForm_mpullback_liouvilleGraph [IsManifold J (⊤ : ℕ∞) S]
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιW : ∀ s, ι s ∈ frontier W)

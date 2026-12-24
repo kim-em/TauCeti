@@ -18,60 +18,70 @@ public import TauCeti.Geometry.Symplectic.Liouville.Completion
 public import TauCeti.Geometry.Symplectic.Liouville.Flow.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.Flat
 public import TauCeti.Geometry.Symplectic.Manifold.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion of a Liouville domain glued along its Liouville collar
 
-Let `X` be a manifold, to be thought of as the interior of a compact manifold with boundary `W`,
-with a one-form `α` whose exterior derivative is nondegenerate, and let `S` be a manifold, to be
-thought of as `∂W`, with a one-form `β`. A **Liouville collar** is a partial diffeomorphism
-`Φ : ℝ × S ⇀ X` with source `(-∞, 0) × S` that pulls `α` back to the symplectization form
-`eᵗ β` (`TauCeti.SmoothForm.symplectization`). For a Liouville domain `W` it is
-`(t, s) ↦ φ_t(s)`, the backward flow of the Liouville field from the boundary, in the coordinate
-`t = log r` of the radial coordinate `r`.
+Let $`X` be a manifold, to be thought of as the interior of a compact manifold with boundary $`W`,
+with a one-form $`\alpha` whose exterior derivative is nondegenerate, and let $`S` be a manifold, to
+be thought of as $`\partial W`, with a one-form $`\beta`. A *Liouville collar* is a partial
+diffeomorphism $`\Phi : \mathbb{R} \times S \rightharpoonup X` with source $`(-\infty, 0) \times S`
+that pulls $`\alpha` back to the symplectization form $`e^t \beta`
+({name}`TauCeti.SmoothForm.symplectization`). For a Liouville domain $`W` it is
+$`(t, s) \mapsto \varphi_t(s)`, the backward flow of the Liouville field from the boundary, in the
+coordinate $`t = \log r` of the radial coordinate $`r`.
 
-Gluing `X` and the cylinder `ℝ × S` along `Φ` (`OpenPartialHomeomorph.glueData`) continues the
-collar coordinate `t` to all of `ℝ`, and gives the manifold `M = W ∪ ([0, ∞) × S)`
-(`OpenPartialHomeomorph.bijOn_glueInr_compl_source`). The forms `α` and `eᵗ β` glue to a smooth
-one-form `α̂` on `M` (`PartialDiffeomorph.glueForm`), which is `r β` on the end in the radial
-coordinate `r = eᵗ`. This file proves that `M` is the completion of the copy of `W` in it,
-the complement of the open end `(0, ∞) × S`
-(`PartialDiffeomorph.isLiouvilleCompletion_glueForm`), as soon as `S` is compact, `M` is
-Hausdorff, and the part of `X` outside a collar `(c, 0) × S` is compact.
+Gluing $`X` and the cylinder $`\mathbb{R} \times S` along $`\Phi`
+({name}`OpenPartialHomeomorph.glueData`) continues the collar coordinate $`t` to all of
+$`\mathbb{R}`, and gives the manifold $`M = W \cup ([0, \infty) \times S)`
+({name}`OpenPartialHomeomorph.bijOn_glueInr_compl_source`). The forms $`\alpha` and $`e^t \beta`
+glue to a smooth one-form $`\hat{\alpha}` on $`M` ({name}`PartialDiffeomorph.glueForm`), which is
+$`r \beta` on the end in the radial coordinate $`r = e^t`. This file proves that $`M` is the
+completion of the copy of $`W` in it, the complement of the open end $`(0, \infty) \times S`
+({forward}`PartialDiffeomorph.isLiouvilleCompletion_glueForm`), as soon as $`S` is compact, $`M` is
+Hausdorff, and the part of $`X` outside a collar $`(c, 0) \times S` is compact.
 
-The boundary form `β` of a Liouville collar is automatically a contact form, since `d(eᵗ β)` is the
-pullback of the nondegenerate form `dα`
-(`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`), so the glued form `dα̂` is
-nondegenerate (`PartialDiffeomorph.isNondegenerate_mextDerivₗ_glueForm`).
+The boundary form $`\beta` of a Liouville collar is automatically a contact form, since
+$`d(e^t \beta)` is the pullback of the nondegenerate form $`d\alpha`
+({name}`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`), so the glued form
+$`d\hat{\alpha}` is nondegenerate
+({forward}`PartialDiffeomorph.isNondegenerate_mextDerivₗ_glueForm`).
 
-On the end, the Liouville field of `α̂`, the vector field `Z` with `ι_Z dα̂ = α̂`, is the unit
-field `∂_t` (`PartialDiffeomorph.mfderiv_glueInr_apply_prodVectorField`), whose integral curves
-are the lines `τ ↦ (t + τ, s)` (`PartialDiffeomorph.isMIntegralCurve_glueInr`). So the Liouville
-flow on the end is translation of the collar coordinate (`PartialDiffeomorph.flowOf_glueInr`), and
-a trajectory of `Z` that never meets the end stays in the compact complement of the cylinder.
-Hence `Z` is complete (`PartialDiffeomorph.isCompleteVectorField_of_interior_glueForm`), and
-carries every point into `W`. The function equal to `max t c` on the cylinder and to `c` elsewhere
-is continuous on `M`, has the domain as its sublevel set `{≤ 0}`, and is the collar coordinate
-near its level `0`, along which `Z` increases it at unit rate: so `Z` points strictly outwards
-along the boundary `{0} × S`.
+On the end, the Liouville field of $`\hat{\alpha}`, the vector field $`Z` with
+$`\iota_Z d\hat{\alpha} = \hat{\alpha}`, is the unit field $`\partial_t`
+({forward}`PartialDiffeomorph.mfderiv_glueInr_apply_prodVectorField`), whose integral curves are the
+lines $`\tau \mapsto (t + \tau, s)` ({forward}`PartialDiffeomorph.isMIntegralCurve_glueInr`). So the
+Liouville flow on the end is translation of the collar coordinate
+({forward}`PartialDiffeomorph.flowOf_glueInr`), and a trajectory of $`Z` that never meets the end
+stays in the compact complement of the cylinder. Hence $`Z` is complete
+({forward}`PartialDiffeomorph.isCompleteVectorField_of_interior_glueForm`), and carries every point
+into $`W`. The function equal to $`\max(t, c)` on the cylinder and to $`c` elsewhere is continuous
+on $`M`, has the domain as its sublevel set $`\{\le 0\}`, and is the collar coordinate near its
+level $`0`, along which $`Z` increases it at unit rate: so $`Z` points strictly outwards along the
+boundary $`\{0\} \times S`.
 
 ## Main results
 
-* `PartialDiffeomorph.isNondegenerate_mextDerivₗ_glueForm`: the glued two-form is nondegenerate.
-* `PartialDiffeomorph.mfderiv_glueInr_apply_prodVectorField`: on the end, the Liouville field of
-  the glued primitive is `∂_t`.
-* `PartialDiffeomorph.isMIntegralCurve_glueInr`, `PartialDiffeomorph.flowOf_glueInr`: the
-  Liouville flow on the end translates the collar coordinate.
-* `PartialDiffeomorph.isCompleteVectorField_of_interior_glueForm`: the Liouville field of the
-  glued primitive is complete.
-* `PartialDiffeomorph.isLiouvilleCompletion_glueForm`: the glued manifold is a completion of the
-  Liouville domain it contains.
+* {forward}`PartialDiffeomorph.isNondegenerate_mextDerivₗ_glueForm`: the glued two-form is
+  nondegenerate.
+* {forward}`PartialDiffeomorph.mfderiv_glueInr_apply_prodVectorField`: on the end, the Liouville
+  field of the glued primitive is $`\partial_t`.
+* {forward}`PartialDiffeomorph.isMIntegralCurve_glueInr`,
+  {forward}`PartialDiffeomorph.flowOf_glueInr`: the Liouville flow on the end translates the collar
+  coordinate.
+* {forward}`PartialDiffeomorph.isCompleteVectorField_of_interior_glueForm`: the Liouville field of
+  the glued primitive is complete.
+* {forward}`PartialDiffeomorph.isLiouvilleCompletion_glueForm`: the glued manifold is a completion
+  of the Liouville domain it contains.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   §2(a) (the completion of a Liouville domain).
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1 (Liouville domains and their completions).
 -/
 
@@ -92,13 +102,13 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSp
 
 /-! ### The domain inside the glued manifold -/
 
-/-- The image of the end `(0, ∞) × S` of the cylinder is open in the glued manifold. -/
+/-- The image of the end $`(0, \infty) \times S` of the cylinder is open in the glued manifold. -/
 private theorem isOpen_image_glueInr_Ioi :
     IsOpen (Φ.toOpenPartialHomeomorph.glueInr '' (Prod.fst ⁻¹' Ioi (0 : ℝ))) :=
   (isOpenEmbedding_glueInr _).isOpenMap _ (isOpen_Ioi.preimage continuous_fst)
 
-/-- The complement of the open end `(0, ∞) × S` in the glued manifold is compact, when `S` is
-compact and the part of `X` outside the collar `(c, 0) × S` is compact. -/
+/-- The complement of the open end $`(0, \infty) \times S` in the glued manifold is compact, when
+{lean}`S` is compact and the part of {lean}`X` outside the collar $`(c, 0) \times S` is compact. -/
 private theorem isCompact_compl_image_glueInr_Ioi [CompactSpace S]
     (hsource : Φ.source = Prod.fst ⁻¹' Iio 0) {c : ℝ} (hc : c < 0)
     (hK : IsCompact (Φ '' (Prod.fst ⁻¹' Ioo c 0))ᶜ) :
@@ -126,9 +136,9 @@ private theorem isCompact_compl_image_glueInr_Ioi [CompactSpace S]
       rw [Φ.injOn hy's hys hyy'] at hy'
       exact hy'.1.le
 
-/-- The function equal to `max t c` on the cylinder `ℝ × S` and to `c` on the rest of the glued
-manifold is continuous, for `c ≤ 0`: it is constant outside the image of the closed half-cylinder
-`[c, ∞) × S`. -/
+/-- The function equal to $`\max(t, c)` on the cylinder $`\mathbb{R} \times S` and to {lean}`c` on
+the rest of the glued manifold is continuous, for $`c \le 0`: it is constant outside the image of
+the closed half-cylinder $`[c, \infty) \times S`. -/
 private theorem continuous_extend_glueInr [CompactSpace S]
     [T2Space Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued]
     (hsource : Φ.source = Prod.fst ⁻¹' Iio 0) {c : ℝ} (hc : c ≤ 0) :
@@ -162,9 +172,9 @@ private theorem continuous_extend_glueInr [CompactSpace S]
       exact (max_eq_right (not_le.1 fun h ↦ hq ⟨y, h, rfl⟩).le).symm
     · rw [extend_apply' _ _ _ hq']
 
-/-- The collar may be shrunk to one of negative depth: if the part of `X` outside the image of
-`(c, 0) × S` is compact, so is the part outside the image of `(c', 0) × S` for some `c' < 0`, a
-closed subset of it. -/
+/-- The collar may be shrunk to one of negative depth: if the part of {lean}`X` outside the image of
+$`(c, 0) \times S` is compact, so is the part outside the image of $`(c', 0) \times S` for some
+$`c' < 0`, a closed subset of it. -/
 private theorem exists_neg_isCompact_compl_image (hsource : Φ.source = Prod.fst ⁻¹' Iio 0)
     {c : ℝ} (hK : IsCompact (Φ '' (Prod.fst ⁻¹' Ioo c 0))ᶜ) :
     ∃ c' < 0, IsCompact (Φ '' (Prod.fst ⁻¹' Ioo c' 0))ᶜ := by
@@ -178,8 +188,9 @@ private theorem exists_neg_isCompact_compl_image (hsource : Φ.source = Prod.fst
   exact (Φ.toOpenPartialHomeomorph.isOpen_image_source_inter
     (isOpen_Ioo.preimage continuous_fst)).isClosed_compl
 
-/-- For `c ≤ 0`, the complement of the open end `(0, ∞) × S` is the sublevel set `{f ≤ 0}` of the
-function `f` equal to `max t c` on the cylinder and to `c` elsewhere. -/
+/-- For $`c \le 0`, the complement of the open end $`(0, \infty) \times S` is the sublevel set
+$`\{f \le 0\}` of the function $`f` equal to $`\max(t, c)` on the cylinder and to {lean}`c`
+elsewhere. -/
 private theorem compl_image_glueInr_Ioi_eq_setOf_extend_le {c : ℝ} (hc : c ≤ 0) :
     (Φ.toOpenPartialHomeomorph.glueInr '' (Prod.fst ⁻¹' Ioi 0))ᶜ =
       {p | extend Φ.toOpenPartialHomeomorph.glueInr (fun y : ℝ × S ↦ max y.1 c) (fun _ ↦ c) p ≤
@@ -208,10 +219,11 @@ variable [ChartedSpace (ModelProd ℝ G) Φ.toOpenPartialHomeomorph.glueData.toG
 
 /-! ### The Liouville field on the end -/
 
-/-- **On the end, the Liouville field of the glued primitive is `∂_t`.** If the exterior
-derivative of the glued primitive `α̂` is nondegenerate and `ι_Z dα̂ = α̂`, then the canonical map
-of the cylinder `ℝ × S` carries the unit field `∂_t` along `ℝ` to `Z`: the symplectization form
-`eᵗ β` has Liouville field `∂_t`. -/
+/-- *On the end, the Liouville field of the glued primitive is $`\partial_t`.* If the exterior
+derivative of the glued primitive $`\hat{\alpha}` is nondegenerate and
+$`\iota_Z d\hat{\alpha} = \hat{\alpha}`, then the canonical map of the cylinder
+$`\mathbb{R} \times S` carries the unit field $`\partial_t` along $`\mathbb{R}` to {lean}`Z`: the
+symplectization form $`e^t \beta` has Liouville field $`\partial_t`. -/
 theorem mfderiv_glueInr_apply_prodVectorField
     (hω : SmoothTwoForm.IsNondegenerate
       (mextDerivₗ (𝓘(ℝ).prod J) 1 (Φ.glueForm hl hr α β.symplectization hαβ)))
@@ -229,8 +241,8 @@ theorem mfderiv_glueInr_apply_prodVectorField
   · rw [mextDerivₗ_apply]
     exact SmoothForm.interior_mextDeriv_symplectization β
 
-/-- **The integral curves of the Liouville field on the end** are the lines `τ ↦ (t + τ, s)` of
-the cylinder, read in the glued manifold. -/
+/-- *The integral curves of the Liouville field on the end* are the lines
+$`\tau \mapsto (t + \tau, s)` of the cylinder, read in the glued manifold. -/
 theorem isMIntegralCurve_glueInr
     (hω : SmoothTwoForm.IsNondegenerate
       (mextDerivₗ (𝓘(ℝ).prod J) 1 (Φ.glueForm hl hr α β.symplectization hαβ)))
@@ -248,9 +260,10 @@ theorem isMIntegralCurve_glueInr
   exact hline.map_of_mfderiv_eq (fun _ _ ↦ (hr _).mdifferentiableAt (by simp))
     fun τ _ ↦ mfderiv_glueInr_apply_prodVectorField hω hZ _
 
-/-- **The glued symplectic form is nondegenerate**: `dα̂` restricts to the nondegenerate `dα` on
-`X` and to `d(eᵗ β)` on the cylinder, which is nondegenerate since `β` is a contact form
-(`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`). -/
+/-- *The glued symplectic form is nondegenerate*: $`d\hat{\alpha}` restricts to the nondegenerate
+$`d\alpha` on {lean}`X` and to $`d(e^t \beta)` on the cylinder, which is nondegenerate since
+{lean}`β` is a contact form
+({name}`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`). -/
 theorem isNondegenerate_mextDerivₗ_glueForm
     (hα : SmoothTwoForm.IsNondegenerate (mextDerivₗ (𝓘(ℝ).prod J) 1 α))
     (hs : ∀ s : S, ∃ t : ℝ, (t, s) ∈ Φ.source) :
@@ -260,9 +273,9 @@ theorem isNondegenerate_mextDerivₗ_glueForm
   exact ⟨hα, SmoothForm.isNondegenerate_mextDerivₗ_symplectization_iff.2
     (isContactForm_of_mpullback_eq_symplectization hα hαβ hs)⟩
 
-/-- Near a point `(t, s)` of the cylinder with `t > c`, the function equal to `max t c` on the
-cylinder and to `c` elsewhere is the collar coordinate `t`: it is smooth there, and the Liouville
-field increases it at unit rate. -/
+/-- Near a point $`(t, s)` of the cylinder with $`t > c`, the function equal to $`\max(t, c)` on the
+cylinder and to {lean}`c` elsewhere is the collar coordinate $`t`: it is smooth there, and the
+Liouville field increases it at unit rate. -/
 private theorem contMDiffAt_extend_glueInr_and_mvfderiv
     (hω : SmoothTwoForm.IsNondegenerate
       (mextDerivₗ (𝓘(ℝ).prod J) 1 (Φ.glueForm hl hr α β.symplectization hαβ)))
@@ -304,8 +317,9 @@ private theorem contMDiffAt_extend_glueInr_and_mvfderiv
 
 variable [T2Space Φ.toOpenPartialHomeomorph.glueData.toGlueData.glued] [J.Boundaryless]
 
-/-- **The Liouville flow on the end translates the collar coordinate**:
-`φ_τ (t, s) = (t + τ, s)` on the cylinder `ℝ × S`, read in the glued manifold. -/
+/-- *The Liouville flow on the end translates the collar coordinate*:
+$`\varphi_{\tau} (t, s) = (t + \tau, s)` on the cylinder $`\mathbb{R} \times S`, read in the glued
+manifold. -/
 theorem flowOf_glueInr
     (hω : SmoothTwoForm.IsNondegenerate
       (mextDerivₗ (𝓘(ℝ).prod J) 1 (Φ.glueForm hl hr α β.symplectization hαβ)))
@@ -320,10 +334,11 @@ theorem flowOf_glueInr
 
 /-! ### Completeness of the Liouville field -/
 
-/-- **The Liouville field of the glued primitive is complete**, when the part of `X` outside the
-image of the collar is compact. On the end its trajectories are the lines `τ ↦ (t + τ, s)`. A
-trajectory through any other point never meets the cylinder, since it would then be one of these
-lines, so it stays in the compact complement of the cylinder and is defined for all time. -/
+/-- *The Liouville field of the glued primitive is complete*, when the part of {lean}`X` outside the
+image of the collar is compact. On the end its trajectories are the lines
+$`\tau \mapsto (t + \tau, s)`. A trajectory through any other point never meets the cylinder, since
+it would then be one of these lines, so it stays in the compact complement of the cylinder and is
+defined for all time. -/
 theorem isCompleteVectorField_of_interior_glueForm [CompleteSpace F]
     (hω : SmoothTwoForm.IsNondegenerate
       (mextDerivₗ (𝓘(ℝ).prod J) 1 (Φ.glueForm hl hr α β.symplectization hαβ)))
@@ -354,15 +369,17 @@ theorem isCompleteVectorField_of_interior_glueForm [CompleteSpace F]
 
 /-! ### The Liouville domain and its completion -/
 
-/-- **The completion of a Liouville domain glued along its Liouville collar.** Let `Φ` be a
-partial diffeomorphism from the cylinder `ℝ × S` to `X`, with source `(-∞, 0) × S`, pulling the
-one-form `α` back to the symplectization form `eᵗ β`, where `dα` is nondegenerate, so that `β` is
-a contact form (`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`). If `S` is
-compact, the part of `X` outside the collar `(c, 0) × S` is compact for some `c`, and the gluing
-`M` of `X` and `ℝ × S` along `Φ` is Hausdorff, then `M`, with the glued primitive `α̂` of `α` and
-`eᵗ β`, is a completion of the complement of the open end `(0, ∞) × S` in `M`: this complement is
-a Liouville domain for `dα̂` with primitive `α̂`, the Liouville field of `α̂` is complete, and its
-flow carries every point into the domain. -/
+/-- *The completion of a Liouville domain glued along its Liouville collar.* Let {lean}`Φ` be a
+partial diffeomorphism from the cylinder $`\mathbb{R} \times S` to {lean}`X`, with source
+$`(-\infty, 0) \times S`, pulling the one-form {lean}`α` back to the symplectization form
+$`e^t \beta`, where $`d\alpha` is nondegenerate, so that {lean}`β` is a contact form
+({name}`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`). If {lean}`S` is compact,
+the part of {lean}`X` outside the collar $`(c, 0) \times S` is compact for some {lean}`c`, and the
+gluing $`M` of {lean}`X` and $`\mathbb{R} \times S` along {lean}`Φ` is Hausdorff, then $`M`, with
+the glued primitive $`\hat{\alpha}` of {lean}`α` and $`e^t \beta`, is a completion of the complement
+of the open end $`(0, \infty) \times S` in $`M`: this complement is a Liouville domain for
+$`d\hat{\alpha}` with primitive $`\hat{\alpha}`, the Liouville field of $`\hat{\alpha}` is complete,
+and its flow carries every point into the domain. -/
 theorem isLiouvilleCompletion_glueForm [FiniteDimensional ℝ F] [CompactSpace S]
     (hsource : Φ.source = Prod.fst ⁻¹' Iio 0)
     (hα : SmoothTwoForm.IsNondegenerate (mextDerivₗ (𝓘(ℝ).prod J) 1 α)) {c : ℝ}

@@ -9,80 +9,92 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Descent
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Cover
 import TauCeti.Geometry.Manifold.MFDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block almost complex structures on a symplectic suspension
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` be a diffeomorphism of a locally compact Hausdorff smooth manifold
-preserving a two-form `σ`, and let `X_φ = (ℝ / ℤ)_s × Y_φ` be the product of a circle with the
-mapping torus `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))`, carrying the form
-`Ω = ds ∧ dt + σ_v` (`TauCeti.SmoothMappingTorus.suspensionForm`). The map
+Let $`\varphi : M \to M` be a diffeomorphism of a locally compact Hausdorff smooth manifold
+preserving a two-form $`\sigma`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` be the product of a circle with the
+mapping torus $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))`,
+carrying the form $`\Omega = ds \land dt + \sigma_v`
+({name}`TauCeti.SmoothMappingTorus.suspensionForm`). The map
 
-`q : (ℝ × ℝ) × M → X_φ`, `((s, t), x) ↦ ([s], [t, x])`
+$`q : (\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`, $`((s, t), x) \mapsto ([s], [t, x])`
 
-(`TauCeti.SmoothMappingTorus.suspensionCover φ`) is a surjective smooth local diffeomorphism, and
-it pulls `Ω` back to the product form `ds ∧ dt + σ` of `(ℝ × ℝ) × M`.
+({name}`TauCeti.SmoothMappingTorus.suspensionCover` φ) is a surjective smooth local diffeomorphism,
+and it pulls $`\Omega` back to the product form $`ds \land dt + \sigma` of
+$`(\mathbb{R} \times \mathbb{R}) \times M`.
 
-On `(ℝ × ℝ) × M`, a jointly smooth family `K_((s,t),x)` of almost complex structures on the tangent
-spaces of `M` gives the block structure `J'(a ∂_s + b ∂_t + v) = -b ∂_s + a ∂_t + K v`
-(`TauCeti.SmoothAlmostComplexStructure.prodFamily`). This file descends it along `q`. The descent
-needs two identities, which say that `J'` is invariant under the deck transformations generating
-the fibres of `q`:
+On $`(\mathbb{R} \times \mathbb{R}) \times M`, a jointly smooth family $`K_{(s,t),x}` of almost
+complex structures on the tangent spaces of $`M` gives the block structure
+$`J'(a\,\partial_s + b\,\partial_t + v) = -b\,\partial_s + a\,\partial_t + K v`
+({name}`TauCeti.SmoothAlmostComplexStructure.prodFamily`). This file descends it along $`q`. The
+descent needs two identities, which say that $`J'` is invariant under the deck transformations
+generating the fibres of $`q`:
 
-* periodicity in `s`, `K_((s + 1, t), x) = K_((s, t), x)`;
-* the seam identity in `t`, `dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`.
+* periodicity in $`s`, $`K_{(s + 1, t), x} = K_{(s, t), x}`;
+* the seam identity in $`t`,
+  $`d\varphi^{-1} \circ K_{(s, t), x} = K_{(s, t + 1), \varphi^{-1} x} \circ d\varphi^{-1}`.
 
-No `φ`-invariant almost complex structure on `M` is needed: the vertical family may vary with
-`t` and only its values at times one apart are related. The descended structure
-`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` acts on `a ∂_s + b ∂_t + v` at
-`([s], [t, x])` as `J'` does, sending `∂_s` to the suspension vector field `T = ∂_t` and `T` to
-`-∂_s`. Its quadratic form against `Ω` is `Ω(w, J w) = a² + b² + σ(v, K v)` for
-`w = a ∂_s + b ∂_t + v`, and when each `K_((s,t),x)` is compatible with `σ`, the descended
-structure is compatible with `Ω`.
+No $`\varphi`-invariant almost complex structure on $`M` is needed: the vertical family may vary
+with $`t` and only its values at times one apart are related. The descended structure
+{forward}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` acts on
+$`a\,\partial_s + b\,\partial_t + v` at $`([s], [t, x])` as $`J'` does, sending $`\partial_s` to the
+suspension vector field $`T = \partial_t` and $`T` to $`-\partial_s`. Its quadratic form against
+$`\Omega` is $`\Omega(w, J w) = a^2 + b^2 + \sigma(v, K v)` for
+$`w = a\,\partial_s + b\,\partial_t + v`, and when each $`K_{(s,t),x}` is compatible with $`\sigma`,
+the descended structure is compatible with $`\Omega`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.suspensionCover φ`: the covering map `(ℝ × ℝ) × M → X_φ`.
-* `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`: the block almost complex
-  structure on `X_φ` descended from a periodic family satisfying the seam identity.
+* {name}`TauCeti.SmoothMappingTorus.suspensionCover` φ: the covering map
+  $`(\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`: the block almost complex
+  structure on $`X_{\varphi}` descended from a periodic family satisfying the seam identity.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.isLocalDiffeomorph_suspensionCover`,
-  `TauCeti.SmoothMappingTorus.suspensionCover_surjective`: the covering map is a surjective
+* {name}`TauCeti.SmoothMappingTorus.isLocalDiffeomorph_suspensionCover`,
+  {name}`TauCeti.SmoothMappingTorus.suspensionCover_surjective`: the covering map is a surjective
   smooth local diffeomorphism.
-* `TauCeti.SmoothMappingTorus.suspensionCover_eq_suspensionCover_iff`: its fibres are the orbits
-  of the deck transformations `((s, t), x) ↦ ((s + n, t + k), φ ^ (-k) x)`.
-* `TauCeti.SmoothMappingTorus.mfderiv_suspensionCover_apply`: its differential in the coordinates
-  `(s, t, x)`.
-* `TauCeti.SmoothMappingTorus.mpullback_suspensionCover_suspensionForm`: it pulls `Ω` back to
-  `ds ∧ dt + σ`.
-* `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_apply_mfderiv`: the differential of
-  the covering map is complex linear for the block structure and its descent.
-* `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_mk`: the descended structure in the
-  coordinates `(s, t, x)`.
-* `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_apply_symm_one_zero`: the
-  descended structure sends `∂_s` to `T` at every point.
-* `TauCeti.SmoothMappingTorus.eval₂_suspensionForm_suspensionAlmostComplexStructure`:
-  `Ω(w, J w) = a² + b² + σ(v, K v)`.
-* `TauCeti.SmoothMappingTorus.tames_suspensionAlmostComplexStructure`: vertical tameness descends.
-* `TauCeti.SmoothMappingTorus.compatible_suspensionAlmostComplexStructure`: a family of
-  `σ`-compatible structures descends to an `Ω`-compatible structure.
-* `TauCeti.SmoothMappingTorus.contMDiff_suspensionAlmostComplexStructure_family`: vertical
+* {name}`TauCeti.SmoothMappingTorus.suspensionCover_eq_suspensionCover_iff`: its fibres are the
+  orbits of the deck transformations $`((s, t), x) \mapsto ((s + n, t + k), \varphi^{-k} x)`.
+* {name}`TauCeti.SmoothMappingTorus.mfderiv_suspensionCover_apply`: its differential in the
+  coordinates $`(s, t, x)`.
+* {name}`TauCeti.SmoothMappingTorus.mpullback_suspensionCover_suspensionForm`: it pulls $`\Omega`
+  back to $`ds \land dt + \sigma`.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_apply_mfderiv`: the
+  differential of the covering map is complex linear for the block structure and its descent.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_mk`: the descended structure
+  in the coordinates $`(s, t, x)`.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_apply_symm_one_zero`: the
+  descended structure sends $`\partial_s` to $`T` at every point.
+* {forward}`TauCeti.SmoothMappingTorus.eval₂_suspensionForm_suspensionAlmostComplexStructure`:
+  $`\Omega(w, J w) = a^2 + b^2 + \sigma(v, K v)`.
+* {forward}`TauCeti.SmoothMappingTorus.tames_suspensionAlmostComplexStructure`: vertical tameness
+  descends.
+* {forward}`TauCeti.SmoothMappingTorus.compatible_suspensionAlmostComplexStructure`: a family of
+  $`\sigma`-compatible structures descends to an $`\Omega`-compatible structure.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_suspensionAlmostComplexStructure_family`: vertical
   families depending smoothly on a parameter descend to structures depending smoothly on it.
-* `TauCeti.SmoothMappingTorus.mfderiv_iterate_symm_apply_eq_apply_mfderiv`: the seam identity
-  of any family of maps `A_(q, y)` of the tangent spaces iterates along orbits,
-  `dφ⁻ʲ ∘ A_(q, y) = A_(q + (0, j), φ⁻ʲ y) ∘ dφ⁻ʲ`.
-* `TauCeti.SmoothMappingTorus.apply_apply_add_eq_apply_apply_of_hasMFDerivAt_iterate`: at a
-  periodic point `x` of period `d`, the linearized return map `P = dφ^d_x` satisfies
-  `P ∘ K_((s, t + d), x) = K_((s, t), x) ∘ P`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_iterate_symm_apply_eq_apply_mfderiv`: the seam
+  identity of any family of maps $`A_{q, y}` of the tangent spaces iterates along orbits,
+  $`d\varphi^{-j} \circ A_{(q, y)} = A_{(q + (0, j), \varphi^{-j} y)} \circ d\varphi^{-j}`.
+* {forward}`TauCeti.SmoothMappingTorus.apply_apply_add_eq_apply_apply_of_hasMFDerivAt_iterate`: at a
+  periodic point $`x` of period $`d`, the linearized return map $`P = d\varphi^d_x` satisfies
+  $`P \circ K_{(s, t + d), x} = K_{(s, t), x} \circ P`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form `ds ∧ dt + ω_φ` and the
-  admissible almost complex structures on `ℝ × Y_φ`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
+  Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form
+  $`ds \land dt + \omega_{\varphi}` and the admissible almost complex structures on
+  $`\mathbb{R} \times Y_{\varphi}`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.2 (compatible almost complex structures).
 -/
 
@@ -97,12 +109,12 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   (φ : M ≃ₘ⟮I, I⟯ M)
 
-/-- The two generating deck transformations of the covering map, `((s, t), x) ↦ ((s + 1, t), x)` and
-`((s, t), x) ↦ ((s, t + 1), φ⁻¹ x)`. -/
+/-- The two generating deck transformations of the covering map,
+$`((s, t), x) \mapsto ((s + 1, t), x)` and $`((s, t), x) \mapsto ((s, t + 1), \varphi^{-1} x)`. -/
 private def DeckStep (p p' : (ℝ × ℝ) × M) : Prop :=
   p' = (p.1 + (1, 0), p.2) ∨ p' = (p.1 + (0, 1), φ.symm p.2)
 
-/-- Iterates of the deck transformation `((s, t), x) ↦ ((s + 1, t), x)`. -/
+/-- Iterates of the deck transformation $`((s, t), x) \mapsto ((s + 1, t), x)`. -/
 private theorem eqvGen_deckStep_add_fst (n : ℤ) :
     ∀ p : (ℝ × ℝ) × M, Relation.EqvGen (DeckStep φ) p (p.1 + ((n : ℝ), 0), p.2) := by
   induction n using Int.induction_on with
@@ -116,7 +128,7 @@ private theorem eqvGen_deckStep_add_fst (n : ℤ) :
     refine (ih p).trans _ _ _ (Relation.EqvGen.symm _ _ (Relation.EqvGen.rel _ _ (Or.inl ?_)))
     ext <;> simp [add_assoc]
 
-/-- Iterates of the deck transformation `((s, t), x) ↦ ((s, t + 1), φ⁻¹ x)`. -/
+/-- Iterates of the deck transformation $`((s, t), x) \mapsto ((s, t + 1), \varphi^{-1} x)`. -/
 private theorem eqvGen_deckStep_add_snd (k : ℤ) :
     ∀ p : (ℝ × ℝ) × M,
       Relation.EqvGen (DeckStep φ) p (p.1 + (0, (k : ℝ)), (φ ^ (-k)) p.2) := by
@@ -167,7 +179,7 @@ variable (hs : ∀ p : (ℝ × ℝ) × M, K (p.1 + (1, 0), p.2) = K p)
 
 omit [T2Space M] [LocallyCompactSpace M] in
 include hs ht in
-/-- Under periodicity in `s` and the seam identity in `t`, the two generating deck transformations
+/-- Under periodicity in $`s` and the seam identity in $`t`, the two generating deck transformations
 of the covering map preserve the block structure. -/
 private theorem exists_deck_of_deckStep (p p' : (ℝ × ℝ) × M) (h : DeckStep φ p p') :
     ∃ g : (ℝ × ℝ) × M → (ℝ × ℝ) × M, g p = p' ∧
@@ -197,11 +209,13 @@ private theorem exists_deck_of_deckStep (p p' : (ℝ × ℝ) × M) (h : DeckStep
     funext ⟨⟨s, t⟩, x⟩
     simp [mk_add_one]
 
-/-- The block almost complex structure on `(ℝ / ℤ) × Y_φ` descended from the block structure
-`a ∂_s + b ∂_t + v ↦ -b ∂_s + a ∂_t + K v` on `(ℝ × ℝ) × M`. The vertical family `K` must be
-periodic in `s` and satisfy the seam identity `dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`
-in `t`, so that the block structure is invariant under the deck transformations of the covering
-map. -/
+/-- The block almost complex structure on $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` descended
+from the block structure
+$`a\,\partial_s + b\,\partial_t + v \mapsto -b\,\partial_s + a\,\partial_t + K v` on
+$`(\mathbb{R} \times \mathbb{R}) \times M`. The vertical family {lean}`K` must be periodic in $`s`
+and satisfy the seam identity
+$`d\varphi^{-1} \circ K_{(s, t), x} = K_{(s, t + 1), \varphi^{-1} x} \circ d\varphi^{-1}` in $`t`,
+so that the block structure is invariant under the deck transformations of the covering map. -/
 def suspensionAlmostComplexStructure :
     SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
       (UnitAddCircle × SmoothMappingTorus φ) :=
@@ -213,7 +227,8 @@ def suspensionAlmostComplexStructure :
       (eqvGen_deckStep_of_suspensionCover_eq φ h) v v' hv
 
 /-- The differential of the covering map is complex linear for the block structure on
-`(ℝ × ℝ) × M` and the descended structure on `(ℝ / ℤ) × Y_φ`. -/
+$`(\mathbb{R} \times \mathbb{R}) \times M` and the descended structure on
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`. -/
 @[simp]
 theorem suspensionAlmostComplexStructure_apply_mfderiv (p : (ℝ × ℝ) × M)
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I) p) :
@@ -225,9 +240,10 @@ theorem suspensionAlmostComplexStructure_apply_mfderiv (p : (ℝ × ℝ) × M)
   SmoothAlmostComplexStructure.descend_apply_mfderiv (isLocalDiffeomorph_suspensionCover φ)
     (suspensionCover_surjective φ) _ _ p v
 
-/-- In the coordinates `(s, t, x)`, the descended structure sends `a ∂_s + b ∂_t + v` at
-`([s], [t, x])` to `-b ∂_s + a ∂_t + K_((s, t), x) v`. In particular it sends `∂_s` to the
-suspension vector field `T = ∂_t` and `T` to `-∂_s`. -/
+/-- In the coordinates $`(s, t, x)`, the descended structure sends
+$`a\,\partial_s + b\,\partial_t + v` at $`([s], [t, x])` to
+$`-b\,\partial_s + a\,\partial_t + K_{(s, t), x} v`. In particular it sends $`\partial_s` to the
+suspension vector field $`T = \partial_t` and $`T` to $`-\partial_s`. -/
 theorem suspensionAlmostComplexStructure_mk (s t : ℝ) (x : M) (a b : ℝ) (v : TangentSpace I x) :
     suspensionAlmostComplexStructure φ hK hs ht ((s : UnitAddCircle), mk φ t x)
         ((Manifold.tangentSpaceProdEquiv _).symm
@@ -252,8 +268,8 @@ theorem suspensionAlmostComplexStructure_mk (s t : ℝ) (x : M) (a b : ℝ) (v :
   rw [SmoothAlmostComplexStructure.prodFamily_apply]
   simp only [ContinuousLinearEquiv.apply_symm_apply, hJ]
 
-/-- The descended structure is of block form everywhere: it sends the direction `∂_s` of the circle
-factor to the suspension vector field `T = ∂_t`. -/
+/-- The descended structure is of block form everywhere: it sends the direction $`\partial_s` of the
+circle factor to the suspension vector field $`T = \partial_t`. -/
 theorem suspensionAlmostComplexStructure_apply_symm_one_zero
     (y : UnitAddCircle × SmoothMappingTorus φ) :
     suspensionAlmostComplexStructure φ hK hs ht y
@@ -269,8 +285,9 @@ theorem suspensionAlmostComplexStructure_apply_symm_one_zero
   rw [suspensionCover_apply, timeVectorField_mk]
   exact h
 
-/-- The quadratic form of `Ω` and the descended structure: at `([s], [t, x])`,
-`Ω(w, J w) = a² + b² + σ(v, K_((s, t), x) v)` for `w = a ∂_s + b ∂_t + v`. -/
+/-- The quadratic form of $`\Omega` and the descended structure: at $`([s], [t, x])`,
+$`\Omega(w, J w) = a^2 + b^2 + \sigma(v, K_{(s, t), x} v)` for
+$`w = a\,\partial_s + b\,\partial_t + v`. -/
 theorem eval₂_suspensionForm_suspensionAlmostComplexStructure (s t : ℝ) (x : M) (a b : ℝ)
     (v : TangentSpace I x) :
     (suspensionForm φ σ hσ).eval₂ ((s : UnitAddCircle), mk φ t x)
@@ -296,8 +313,8 @@ theorem tames_suspensionAlmostComplexStructure
   exact SmoothAlmostComplexStructure.tames_prodFamily _ K hK
     (SymplecticForm.compatible_constSmooth_iff.2 stdSymplecticForm_compatible_product).tames htame
 
-/-- If every member of the vertical family is compatible with the nondegenerate form `σ`, the
-descended block structure is compatible with `Ω = ds ∧ dt + σ_v`. -/
+/-- If every member of the vertical family is compatible with the nondegenerate form {lean}`σ`, the
+descended block structure is compatible with $`\Omega = ds \land dt + \sigma_v`. -/
 theorem compatible_suspensionAlmostComplexStructure (hσn : σ.IsNondegenerate)
     (hcompat : ∀ p : (ℝ × ℝ) × M, (hσn.symplecticFormAt p.2).Compatible (K p)) :
     (suspensionForm φ σ hσ).Compatible (suspensionAlmostComplexStructure φ hK hs ht) := by
@@ -306,10 +323,13 @@ theorem compatible_suspensionAlmostComplexStructure (hσn : σ.IsNondegenerate)
   exact SmoothAlmostComplexStructure.compatible_prodFamily _ K hK
     (SymplecticForm.compatible_constSmooth_iff.2 stdSymplecticForm_compatible_product) hσn hcompat
 
-/-- For vertical families `K λ` depending smoothly on a parameter `λ` in a manifold `Λ`, each
-periodic in `s` and satisfying the seam identity in `t`, the descended block structures on
-`(ℝ / ℤ) × Y_φ` depend smoothly on the parameter: `(λ, y) ↦ (J_λ)_y` is a smooth section of the
-tangent endomorphism bundle along the projection `Λ × ((ℝ / ℤ) × Y_φ) → (ℝ / ℤ) × Y_φ`. -/
+/-- For vertical families $`K(\lambda)` depending smoothly on a parameter $`\lambda` in a manifold
+{lean}`Λ`, each periodic in $`s` and satisfying the seam identity in $`t`, the descended block
+structures on $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` depend smoothly on the parameter:
+$`(\lambda, y) \mapsto (J_\lambda)_y` is a smooth section of the tangent endomorphism bundle along
+the projection
+$`\Lambda \times ((\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}) \to (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`.
+-/
 theorem contMDiff_suspensionAlmostComplexStructure_family {EΛ HΛ Λ : Type*}
     [NormedAddCommGroup EΛ] [NormedSpace ℝ EΛ] [TopologicalSpace HΛ]
     {IΛ : ModelWithCorners ℝ EΛ HΛ} [TopologicalSpace Λ] [ChartedSpace HΛ Λ]
@@ -349,10 +369,11 @@ variable {φ}
 
 omit [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] [FiniteDimensional ℝ E]
 
-/-- **The seam identity along an orbit.** If a family `A_(q, y)` of maps of the tangent spaces of
-`M`, indexed by the time plane, satisfies the seam identity
-`dφ⁻¹ ∘ A_(q, y) = A_(q + (0, 1), φ⁻¹ y) ∘ dφ⁻¹`, then for every `j : ℕ` the differential of `φ⁻ʲ`
-intertwines `A_(q, y)` with `A_(q + (0, j), φ⁻ʲ y)`. -/
+/-- *The seam identity along an orbit.* If a family $`A_{q, y}` of maps of the tangent spaces of
+{lean}`M`, indexed by the time plane, satisfies the seam identity
+$`d\varphi^{-1} \circ A_{(q, y)} = A_{(q + (0, 1), \varphi^{-1} y)} \circ d\varphi^{-1}`, then for
+every $`j : \mathbb{N}` the differential of $`\varphi^{-j}` intertwines $`A_{q, y}` with
+$`A_{q + (0, j), \varphi^{-j} y}`. -/
 theorem mfderiv_iterate_symm_apply_eq_apply_mfderiv {A : ℝ × ℝ → M → E → E}
     (hA : ∀ q y (v : TangentSpace I y),
       mfderiv I I φ.symm y (A q y v) = A (q + (0, 1)) (φ.symm y) (mfderiv I I φ.symm y v))
@@ -374,10 +395,10 @@ theorem mfderiv_iterate_symm_apply_eq_apply_mfderiv {A : ℝ × ℝ → M → E 
 
 include ht
 
-/-- **The seam identity of the return map.** Let `K` be a vertical family satisfying the seam
-identity, let `x` be a periodic point of `φ` of period `d`, and let `P` be the differential of
-`φ^d` at `x`, the linearized return map of the orbit of `x`. Then
-`P ∘ K_((s, t + d), x) = K_((s, t), x) ∘ P`. -/
+/-- *The seam identity of the return map.* Let {lean}`K` be a vertical family satisfying the seam
+identity, let {lean}`x` be a periodic point of {lean}`φ` of period {lean}`d`, and let {lean}`P` be
+the differential of $`\varphi^d` at {lean}`x`, the linearized return map of the orbit of {lean}`x`.
+Then $`P \circ K_{(s, t + d), x} = K_{(s, t), x} \circ P`. -/
 theorem apply_apply_add_eq_apply_apply_of_hasMFDerivAt_iterate {d : ℕ} {x : M}
     (hx : IsPeriodicPt φ d x) {P : E →L[ℝ] E} (hP : HasMFDerivAt I I (⇑φ)^[d] x P) (s t : ℝ)
     (v : E) :

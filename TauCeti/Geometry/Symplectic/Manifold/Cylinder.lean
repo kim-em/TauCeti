@@ -10,35 +10,41 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.AddCircle
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 import TauCeti.Geometry.Manifold.DeRham.Wedge
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The area form of the cylinder
 
-For a positive period `p`, the cylinder `ℝ × AddCircle p` has coordinates `(r, θ)` and tangent
-spaces `ℝ × ℝ`. Its **area form** is
+For a positive period $`p`, the cylinder {forward_lean (ns := TauCeti)}`ℝ × AddCircle (p : ℝ)` has
+coordinates $`(r, \theta)` and tangent spaces $`\mathbb{R} \times \mathbb{R}`. Its *area form* is
 
-`ω = dr ∧ dθ` (`TauCeti.cylinderAreaForm p`),
+$`\omega = dr \wedge d\theta` ({forward}`TauCeti.cylinderAreaForm` applied to $`p`),
 
 the wedge of the coordinate form of the line with the time form of the circle. It pairs the
-tangent vectors `v` and `w` to the determinant `v₁ w₂ - w₁ v₂`, and it is closed, as is every
+tangent vectors $`v` and $`w` to the determinant $`v_1 w_2 - w_1 v_2`, and it is closed, as is every
 two-form on a surface.
 
 ## Main definitions
 
-* `TauCeti.cylinderAreaForm p`: the area form `dr ∧ dθ` of `ℝ × AddCircle p`.
-* `TauCeti.cylinderAreaClosedForm p`: the same form, bundled as a closed form.
+* {forward}`TauCeti.cylinderAreaForm` applied to $`p`: the area form $`dr \wedge d\theta` of
+  {forward_lean (ns := TauCeti)}`ℝ × AddCircle (p : ℝ)`.
+* {forward}`TauCeti.cylinderAreaClosedForm` applied to $`p`: the same form, bundled as a closed
+  form.
 
 ## Main results
 
-* `TauCeti.eval₂_cylinderAreaForm`, `TauCeti.cylinderAreaForm_apply`: the area form evaluates as
-  the determinant of two tangent vectors.
-* `TauCeti.isClosed_cylinderAreaForm`: the area form is closed.
-* `TauCeti.isNondegenerate_cylinderAreaForm`: the area form is nondegenerate.
-* `TauCeti.cylinderAreaForm_mem_exactForms`: the area form is exact, `dr ∧ dθ = d(r dθ)`.
+* {forward}`TauCeti.eval₂_cylinderAreaForm`, {forward}`TauCeti.cylinderAreaForm_apply`: the area
+  form evaluates as the determinant of two tangent vectors.
+* {forward}`TauCeti.isClosed_cylinderAreaForm`: the area form is closed.
+* {forward}`TauCeti.isNondegenerate_cylinderAreaForm`: the area form is nondegenerate.
+* {forward}`TauCeti.cylinderAreaForm_mem_exactForms`: the area form is exact,
+  $`dr \wedge d\theta = d(r\, d\theta)`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford
   University Press, 2017, Section 3.1 (area forms on surfaces).
 -/
 
@@ -52,20 +58,21 @@ namespace TauCeti
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- The **area form** `dr ∧ dθ` of the cylinder `ℝ × AddCircle p`: the wedge of the coordinate
-form of the line with the time form of the circle. -/
+/-- The *area form* $`dr \wedge d\theta` of the cylinder {lean}`ℝ × AddCircle p`: the wedge of the
+coordinate form of the line with the time form of the circle. -/
 def cylinderAreaForm : SmoothForm (𝓘(ℝ).prod 𝓘(ℝ)) (ℝ × AddCircle p) ℝ 2 :=
   SmoothForm.wedge (SmoothForm.mpullback Prod.fst contMDiff_fst SmoothForm.realLineCoordForm)
     (SmoothForm.mpullback Prod.snd contMDiff_snd (AddCircle.timeForm p))
 
-/-- The area form `dr ∧ dθ` evaluates as the determinant of the two tangent vectors. -/
+/-- The area form $`dr \wedge d\theta` evaluates as the determinant of the two tangent vectors. -/
 theorem eval₂_cylinderAreaForm (y : ℝ × AddCircle p) (v w : TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) y) :
     SmoothBundleForm.eval₂ (cylinderAreaForm p) y v w = v.1 * w.2 - w.1 * v.2 := by
   simp only [cylinderAreaForm, SmoothForm.eval₂_wedge_one_one, SmoothForm.mpullback_fst_apply,
     SmoothForm.mpullback_snd_apply, AddCircle.timeForm_apply, SmoothForm.realLineCoordForm_apply,
     Manifold.tangentSpaceProdEquiv_apply, Matrix.cons_val_zero]
 
-/-- The area form `dr ∧ dθ` on a pair of tangent vectors, given as a family indexed by `Fin 2`. -/
+/-- The area form $`dr \wedge d\theta` on a pair of tangent vectors, given as a family indexed by
+{lean}`Fin 2`. -/
 theorem cylinderAreaForm_apply (y : ℝ × AddCircle p)
     (v : Fin 2 → TangentSpace (𝓘(ℝ).prod 𝓘(ℝ)) y) :
     (cylinderAreaForm p).val y v = (v 0).1 * (v 1).2 - (v 1).1 * (v 0).2 := by
@@ -78,8 +85,8 @@ theorem cylinderAreaForm_apply (y : ℝ × AddCircle p)
 theorem isClosed_cylinderAreaForm : (cylinderAreaForm p).IsClosed :=
   SmoothForm.isClosed_of_finrank_le (by simp) _
 
-/-- The area form `dr ∧ dθ` of the cylinder is nondegenerate: a tangent vector `v` pairs with
-`∂_θ` to `v₁` and with `∂_r` to `-v₂`. -/
+/-- The area form $`dr \wedge d\theta` of the cylinder is nondegenerate: a tangent vector $`v` pairs
+with $`\partial_\theta` to $`v_1` and with $`\partial_r` to $`-v_2`. -/
 theorem isNondegenerate_cylinderAreaForm :
     SmoothTwoForm.IsNondegenerate (cylinderAreaForm p) := by
   refine SmoothTwoForm.isNondegenerate_iff_separatingLeft.2 fun y v hv ↦ ?_
@@ -88,18 +95,18 @@ theorem isNondegenerate_cylinderAreaForm :
   simp only [mul_one, mul_zero, sub_zero, zero_mul, one_mul, zero_sub, neg_eq_zero] at h₁ h₂
   exact Prod.ext h₁ h₂
 
-/-- The area form `dr ∧ dθ` of the cylinder, as a closed form. -/
+/-- The area form $`dr \wedge d\theta` of the cylinder, as a closed form. -/
 def cylinderAreaClosedForm : closedForms (𝓘(ℝ).prod 𝓘(ℝ)) (ℝ × AddCircle p) 2 :=
   ⟨cylinderAreaForm p, (mem_closedForms _ _).mpr
     ((SmoothForm.isClosed_def _).mp (isClosed_cylinderAreaForm p))⟩
 
-/-- The underlying form of the closed area form is `dr ∧ dθ`. -/
+/-- The underlying form of the closed area form is $`dr \wedge d\theta`. -/
 @[simp]
 theorem coe_cylinderAreaClosedForm : (cylinderAreaClosedForm p).val = cylinderAreaForm p :=
   (rfl)
 
-/-- **The area form of the cylinder is exact**: it is the exterior derivative of the one-form
-`r dθ`, the coordinate function `r` of the line times the time form of the circle. -/
+/-- *The area form of the cylinder is exact*: it is the exterior derivative of the one-form
+$`r\, d\theta`, the coordinate function $`r` of the line times the time form of the circle. -/
 theorem cylinderAreaForm_mem_exactForms :
     cylinderAreaForm p ∈ exactForms (𝓘(ℝ).prod 𝓘(ℝ)) (ℝ × AddCircle p) 2 := by
   let r : C^∞⟮𝓘(ℝ).prod 𝓘(ℝ), ℝ × AddCircle p; ℝ⟯ := ⟨Prod.fst, contMDiff_fst⟩

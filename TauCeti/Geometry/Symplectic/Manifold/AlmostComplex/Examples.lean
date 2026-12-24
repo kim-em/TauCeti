@@ -7,28 +7,34 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chart
 public import TauCeti.Analysis.Calculus.BumpFunction.UnitDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples and non-examples of finite-regularity almost complex structures
 
-On a complex normed space `V`, multiplication by `i` is the smooth structure
-`SmoothAlmostComplexStructure.ofComplexManifold V V`, so it is a structure of every regularity
-`ℓ`. Its chart expression is the constant map `i`
-(`SmoothAlmostComplexStructure.inChart_ofComplexManifold_self`, beside the structure in
-`TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure`).
+On a complex normed space $`V`, multiplication by $`i` is the smooth structure
+{name (scope := "TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure")}`SmoothAlmostComplexStructure.ofComplexManifold`
+applied to $`V` and $`V`, so it is a structure of every regularity $`\mathcal{l}`. Its chart
+expression is the constant map $`i`
+({name (scope := "TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure")}`SmoothAlmostComplexStructure.inChart_ofComplexManifold_self`,
+beside the structure in
+{module -checked}`TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure`).
 
-The identity endomorphism is never an almost complex structure: `id ∘ id = id`, while
-`-id ≠ id` on a nontrivial real vector space
-(`ContMDiffAlmostComplexStructure.toEndomorphism_ne_id`). In particular a smooth endomorphism
-field on `ℂ` equal to `i` on the closed unit disc and to `id` outside the disc of radius `2`
-squares to `-1` on the unit disc but is not the field of any structure: the square identity
-`J ∘ J = -1` is required at every point, not only on an open set.
+The identity endomorphism is never an almost complex structure: $`id \circ id = id`, while
+$`-id \ne id` on a nontrivial real vector space
+({name (full := TauCeti.ContMDiffAlmostComplexStructure.toEndomorphism_ne_id)}`ContMDiffAlmostComplexStructure.toEndomorphism_ne_id`).
+In particular a smooth endomorphism field on $`\mathbb{C}` equal to $`i` on the closed unit disc and
+to {name}`id` outside the disc of radius $`2` squares to $`-1` on the unit disc but is not the field
+of any structure: the square identity $`J \circ J = -1` is required at every point, not only on an
+open set.
 
 ## Main declarations
 
-* `ContMDiffAlmostComplexStructure.cutoffSection`,
-  `ContMDiffAlmostComplexStructure.not_exists_toEndomorphism_eq_cutoffSection`: the cut-off
-  section and its rejection.
+* {forward (full := TauCeti.ContMDiffAlmostComplexStructure.cutoffSection)}`ContMDiffAlmostComplexStructure.cutoffSection`,
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructure.not_exists_toEndomorphism_eq_cutoffSection)}`ContMDiffAlmostComplexStructure.not_exists_toEndomorphism_eq_cutoffSection`:
+  the cut-off section and its rejection.
 -/
 
 public noncomputable section
@@ -42,8 +48,8 @@ namespace ContMDiffAlmostComplexStructure
 
 section Cutoff
 
-/-- The endomorphism field `χ • i + (1 - χ) • id` on `ℂ`, where `χ` is
-`TauCeti.unitDiscCutoff`. -/
+/-- The endomorphism field $`\chi \cdot i + (1 - \chi) \cdot id` on $`\mathbb{C}`, where $`\chi` is
+{name}`TauCeti.unitDiscCutoff`. -/
 def cutoffField (z : ℂ) : ℂ →L[ℝ] ℂ :=
   unitDiscCutoff z • (Complex.I • ContinuousLinearMap.id ℝ ℂ) +
     (1 - unitDiscCutoff z) • ContinuousLinearMap.id ℝ ℂ
@@ -71,7 +77,7 @@ theorem cutoffField_cutoffField_of_norm_le_one {z : ℂ} (hz : ‖z‖ ≤ 1) (v
   rw [cutoffField_of_norm_le_one hz]
   simp [← mul_assoc]
 
-/-- Outside the disc of radius `2` the cut-off field fails the square identity. -/
+/-- Outside the disc of radius $`2` the cut-off field fails the square identity. -/
 theorem cutoffField_comp_ne_neg_id {z : ℂ} (hz : 2 ≤ ‖z‖) :
     (cutoffField z).comp (cutoffField z) ≠ -ContinuousLinearMap.id ℝ ℂ := by
   rw [cutoffField_of_two_le_norm hz]
@@ -79,7 +85,7 @@ theorem cutoffField_comp_ne_neg_id {z : ℂ} (hz : 2 ≤ ‖z‖) :
   have h1 := congrArg (fun A : ℂ →L[ℝ] ℂ ↦ A 1) h
   norm_num at h1
 
-/-- The cut-off field as a smooth section of the tangent endomorphism bundle of `ℂ`. -/
+/-- The cut-off field as a smooth section of the tangent endomorphism bundle of $`\mathbb{C}`. -/
 def cutoffSection :
     ContMDiffSection 𝓘(ℝ, ℂ) (ℂ →L[ℝ] ℂ) ∞
       (fun z : ℂ ↦ TangentSpace 𝓘(ℝ, ℂ) z →L[ℝ] TangentSpace 𝓘(ℝ, ℂ) z) :=
@@ -89,9 +95,9 @@ def cutoffSection :
 theorem cutoffSection_apply (z : ℂ) : cutoffSection z = cutoffField z :=
   Manifold.tangentEndomorphismOfModel_apply _ _ z
 
-/-- The smooth cut-off section is not the field of an almost complex structure of any regularity:
-it squares to `-1` on the unit disc, but equals `id` outside radius `2`, and the square identity
-`J ∘ J = -1` is required at every point, not only on an open set. -/
+/-- The smooth cut-off section is not the field of an almost complex structure of any regularity: it
+squares to $`-1` on the unit disc, but equals {name}`id` outside radius $`2`, and the square
+identity $`J \circ J = -1` is required at every point, not only on an open set. -/
 theorem not_exists_toEndomorphism_eq_cutoffSection {n : ℕ∞} :
     ¬∃ J : ContMDiffAlmostComplexStructure 𝓘(ℝ, ℂ) n ℂ,
       ∀ z, J.toEndomorphism z = cutoffSection z := by

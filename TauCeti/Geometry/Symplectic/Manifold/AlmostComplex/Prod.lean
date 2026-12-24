@@ -14,21 +14,24 @@ public import TauCeti.Geometry.Symplectic.Standard.Compatible
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-regularity block almost complex structures
 
-On `P × M`, combine a `Cⁿ` almost complex structure on `P` with a jointly `Cⁿ` family
-of almost complex structures on `T_x M`, allowed to depend on both `p` and `x`. The result
-acts diagonally under the canonical product tangent identification. In particular, for
-`P = ℝ × ℝ` with its standard structure, it sends `(a, b, v)` to `(-b, a, J_(s,t,x) v)`.
-The order `n : ℕ∞` includes continuous structures and the smooth endpoint. The vertical
-regularity is that of an endomorphism section along `P × M → M`; it does not assert an almost
-complex structure on the full product tangent bundle. `familySlice` restricts it to a native
-structure on `M` at each parameter. The block construction combines it with the chosen
-horizontal structure. This permits time-dependent vertical structures in suspensions without
-requiring
-the monodromy to preserve one fixed almost complex structure.
+On $`P \times M`, combine a $`C^n` almost complex structure on $`P` with a jointly $`C^n` family of
+almost complex structures on $`T_x M`, allowed to depend on both $`p` and $`x`. The result acts
+diagonally under the canonical product tangent identification. In particular, for
+$`P = \mathbb{R} \times \mathbb{R}` with its standard structure, it sends $`(a, b, v)` to
+$`(-b, a, J_{s,t,x} v)`. The order $`n \in \mathbb{N}_\infty` includes continuous structures and the
+smooth endpoint. The vertical regularity is that of an endomorphism section along
+$`P \times M \to M`; it does not assert an almost complex structure on the full product tangent
+bundle. {forward (full := TauCeti.ContMDiffAlmostComplexStructure.familySlice)}`familySlice`
+restricts it to a native structure on $`M` at each parameter. The block construction combines it
+with the chosen horizontal structure. This permits time-dependent vertical structures in suspensions
+without requiring the monodromy to preserve one fixed almost complex structure.
 
 The native finite construction has evaluation, square, downgrade, negation and ordinary-product
 APIs, and preserves joint parameter dependence without derivative loss. The existing smooth
@@ -36,30 +39,30 @@ construction specializes this one at infinite order. The evaluation formula spli
 form into horizontal and vertical
 terms. Compatible vertical families therefore give a compatible block structure for the
 product two-form. When the vertical family also depends smoothly on a parameter, so does the
-block structure (`TauCeti.SmoothAlmostComplexStructure.contMDiff_prodFamily_family`).
+block structure ({forward}`TauCeti.SmoothAlmostComplexStructure.contMDiff_prodFamily_family`).
 Equivariance under a product map reduces to equivariance of its two blocks; for a translation
-and a monodromy map this is precisely the vertical seam equation. The projection to `P` is
+and a monodromy map this is precisely the vertical seam equation. The projection to $`P` is
 pseudoholomorphic from a block structure to its horizontal block
-(`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_fst_prodFamily`).
+({forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_fst_prodFamily`).
 
-The smooth product `TauCeti.SmoothAlmostComplexStructure.prod` of two smooth almost complex
+The smooth product {forward}`TauCeti.SmoothAlmostComplexStructure.prod` of two smooth almost complex
 structures is the block structure with a vertical block independent of the domain point. It is
 compatible with the product of two compatible forms
-(`TauCeti.SmoothAlmostComplexStructure.compatible_prod`), it is the finite-regularity product at
-every finite order (`TauCeti.SmoothAlmostComplexStructure.prod_toContMDiff`), and a map into the
-product is pseudoholomorphic for it exactly when both of its components are
-(`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_prod_iff`): the two projections are
-pseudoholomorphic, and the differential of a map into a product is the pair of the differentials
-of its components.
-As complex vector bundles, the fibre of `(T(P × M), J × L)` at `(y, z)` is the product of the
-fibres of `(TP, J)` at `y` and of `(TM, L)` at `z`, by the identity of tangent vectors
-(`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`).
+({forward}`TauCeti.SmoothAlmostComplexStructure.compatible_prod`), it is the finite-regularity
+product at every finite order ({forward}`TauCeti.SmoothAlmostComplexStructure.prod_toContMDiff`),
+and a map into the product is pseudoholomorphic for it exactly when both of its components are
+({forward}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphicAt_prod_iff`): the two
+projections are pseudoholomorphic, and the differential of a map into a product is the pair of the
+differentials of its components. As complex vector bundles, the fibre of
+$`(T(P \times M), J \times L)` at $`(y, z)` is the product of the fibres of $`(TP, J)` at $`y` and
+of $`(TM, L)` at $`z`, by the identity of tangent vectors
+({forward}`TauCeti.SmoothAlmostComplexStructure.prodFiberEquiv`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.2 (compatible almost complex structures).
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*,
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_,
   Algebraic & Geometric Topology 5 (2005), 301–354 (block structures on suspensions).
 -/
 
@@ -95,7 +98,7 @@ section Family
 variable {EΛ HΛ Λ : Type*} [NormedAddCommGroup EΛ] [NormedSpace ℝ EΛ] [TopologicalSpace HΛ]
   {IΛ : ModelWithCorners ℝ EΛ HΛ} [TopologicalSpace Λ] [ChartedSpace HΛ Λ]
 
-/-- The block endomorphism preserves joint `Cⁿ` regularity in the parameter and base point. -/
+/-- The block endomorphism preserves joint $`C^n` regularity in the parameter and base point. -/
 private theorem contMDiff_prodFamilyEndomorphism_family
     {K : Λ → ∀ p : P × M, AlmostComplexStructure (TangentSpace I' p.2)}
     (hK : ContMDiff (IΛ.prod (I.prod I')) (I'.prod 𝓘(ℝ, F →L[ℝ] F)) n
@@ -129,8 +132,8 @@ private theorem contMDiff_prodFamilyEndomorphism :
   (contMDiff_prodFamilyEndomorphism_family J (IΛ := I.prod I') (K := fun _ : P × M ↦ K)
     (hK.comp contMDiff_snd)).comp (contMDiff_id.prodMk contMDiff_id)
 
-/-- The `Cⁿ` block structure on `P × M` with horizontal block `J` and a jointly `Cⁿ`
-vertical family `K_(p,x)`. The vertical block may depend on both coordinates. -/
+/-- The $`C^n` block structure on $`P \times M` with horizontal block {lean}`J` and a jointly $`C^n`
+vertical family $`K_{p,x}`. The vertical block may depend on both coordinates. -/
 def prodFamily : ContMDiffAlmostComplexStructure (I.prod I') n (P × M) where
   toEndomorphism := ⟨prodFamilyEndomorphism J K, contMDiff_prodFamilyEndomorphism J K hK⟩
   square_neg := by
@@ -138,8 +141,9 @@ def prodFamily : ContMDiffAlmostComplexStructure (I.prod I') n (P × M) where
     ext v
     exact Prod.ext (J.apply_apply p.1 v.1) ((K p).apply_apply v.2)
 
-/-- A jointly `Cⁿ` vertical family gives a jointly `Cⁿ` block family as a tangent-endomorphism
-section along `Λ × (P × M) → P × M`. No derivatives are lost, including at `n = 0`. -/
+/-- A jointly $`C^n` vertical family gives a jointly $`C^n` block family as a tangent-endomorphism
+section along $`\Lambda \times (P \times M) \to P \times M`. No derivatives are lost, including at
+$`n = 0`. -/
 theorem contMDiff_prodFamily_family {EΛ HΛ Λ : Type*} [NormedAddCommGroup EΛ]
     [NormedSpace ℝ EΛ] [TopologicalSpace HΛ] {IΛ : ModelWithCorners ℝ EΛ HΛ} [TopologicalSpace Λ]
     [ChartedSpace HΛ Λ] {K : Λ → ∀ p : P × M, AlmostComplexStructure (TangentSpace I' p.2)}
@@ -168,9 +172,9 @@ theorem prodFamily_toEndomorphism_apply (p : P × M) :
     (prodFamily J K hK).toEndomorphism p =
       (J.toEndomorphism p.1).prodMap (K p).toLinearMap.toContinuousLinearMap := (rfl)
 
-/-- A domain-dependent structure over `P` restricts at each parameter to a native `Cⁿ`
-structure on `M`. Its joint regularity is along `P × M → M`, not on the full tangent bundle
-of `P × M`. -/
+/-- A domain-dependent structure over {lean}`P` restricts at each parameter to a native $`C^n`
+structure on {lean}`M`. Its joint regularity is along $`P \times M \to M`, not on the full tangent
+bundle of $`P \times M`. -/
 def familySlice (p : P) : ContMDiffAlmostComplexStructure I' n M where
   toEndomorphism := ⟨fun x ↦ (K (p, x)).toLinearMap.toContinuousLinearMap,
     hK.comp (contMDiff_const.prodMk contMDiff_id)⟩
@@ -278,10 +282,10 @@ theorem eval₂_prod_prodFamily (σ : SmoothTwoForm I P) (τ : SmoothTwoForm I' 
         (K p (Manifold.tangentSpaceProdEquiv p v).2) := by
   rw [SmoothTwoForm.eval₂_prod, prodFamily_apply, ContinuousLinearEquiv.apply_symm_apply]
 
-/-- A product map `f × g : P × M → P × N` intertwines the block structures with vertical families
-`K` and `K'` at a point precisely when its horizontal differential intertwines `J` and its
-vertical differential intertwines the corresponding members of `K` and `K'`. In a suspension the
-second condition is the seam equation. -/
+/-- A product map $`f \times g : P \times M \to P \times N` intertwines the block structures with
+vertical families {lean}`K` and {lean}`K'` at a point precisely when its horizontal differential
+intertwines {lean}`J` and its vertical differential intertwines the corresponding members of
+{lean}`K` and {lean}`K'`. In a suspension the second condition is the seam equation. -/
 theorem mfderiv_prodMap_prodFamily_iff {F' H'' N : Type*} [NormedAddCommGroup F']
     [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] [TopologicalSpace H'']
     {I'' : ModelWithCorners ℝ F' H''} [TopologicalSpace N] [ChartedSpace H'' N]
@@ -373,8 +377,8 @@ theorem prodFamily_apply (p : P × M) (v : TangentSpace (I.prod I') p) :
     toContMDiff_toEndomorphism_apply] using
     ContMDiffAlmostComplexStructure.prodFamily_apply (J.toContMDiff ⊤) K hK p v
 
-/-- The vertical component of a smooth block structure applied to `a` is the vertical block applied
-to the vertical component of `a`. -/
+/-- The vertical component of a smooth block structure applied to {lean}`a` is the vertical block
+applied to the vertical component of {lean}`a`. -/
 theorem snd_prodFamily_apply (p : P × M) (a : E × F) :
     (prodFamily J K hK p a : E × F).2 = K p a.2 := by
   rw [prodFamily_apply J K hK p a, Manifold.tangentSpaceProdEquiv_symm_apply]
@@ -452,10 +456,10 @@ theorem compatible_prodFamily {σ : SmoothTwoForm I P} {τ : SmoothTwoForm I' M}
     simpa only [SmoothTwoForm.IsNondegenerate.symplecticFormAt_apply] using
       (hcompat p).tames v hv
 
-/-- A product map `f × g : P × M → P × N` intertwines the block structures with vertical families
-`K` and `K'` at a point precisely when its horizontal differential intertwines `J` and its
-vertical differential intertwines the corresponding members of `K` and `K'`. In a suspension the
-second condition is the seam equation. -/
+/-- A product map $`f \times g : P \times M \to P \times N` intertwines the block structures with
+vertical families {lean}`K` and {lean}`K'` at a point precisely when its horizontal differential
+intertwines {lean}`J` and its vertical differential intertwines the corresponding members of
+{lean}`K` and {lean}`K'`. In a suspension the second condition is the seam equation. -/
 theorem mfderiv_prodMap_prodFamily_iff {F' H'' N : Type*} [NormedAddCommGroup F']
     [NormedSpace ℝ F'] [FiniteDimensional ℝ F'] [TopologicalSpace H'']
     {I'' : ModelWithCorners ℝ F' H''} [TopologicalSpace N] [ChartedSpace H'' N]
@@ -479,8 +483,8 @@ theorem mfderiv_prodMap_prodFamily_iff {F' H'' N : Type*} [NormedAddCommGroup F'
     ContMDiffAlmostComplexStructure.mfderiv_prodMap_prodFamily_iff
       (J.toContMDiff ⊤) K hK K' hK' p hf hg
 
-/-- The first projection `P × M → P` is pseudoholomorphic from a block structure to its
-horizontal block `J`, whatever the vertical family `K`. -/
+/-- The first projection $`P \times M \to P` is pseudoholomorphic from a block structure to its
+horizontal block {lean}`J`, whatever the vertical family {lean}`K`. -/
 theorem isPseudoholomorphic_fst_prodFamily :
     IsPseudoholomorphic (prodFamily J K hK) J (Prod.fst : P × M → P) :=
   isPseudoholomorphic_iff.2 fun p ↦
@@ -504,9 +508,9 @@ variable {F H' M : Type*}
       (E := fun x : M ↦ TangentSpace I' x →L[ℝ] TangentSpace I' x)
       p.2 (K p).toLinearMap.toContinuousLinearMap))
 
-/-- For the standard horizontal block `J∂s = ∂t`, `J∂t = -∂s`, the quadratic form of
-`ds ∧ dt + τ` is `a² + b² + τ(v, K v)`. The vertical family is arbitrary and may depend on
-both time coordinates. -/
+/-- For the standard horizontal block $`J\partial s = \partial t`, $`J\partial t = -\partial s`, the
+quadratic form of $`ds \land dt + \tau` is $`a^2 + b^2 + \tau(v, K v)`. The vertical family is
+arbitrary and may depend on both time coordinates. -/
 theorem eval₂_prod_prodFamily_standard (τ : SmoothTwoForm I' M) (p : (ℝ × ℝ) × M)
     (v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I') p) :
     ((stdSymplecticForm (V := ℝ)).constSmooth.prod τ).eval₂ p v
@@ -519,10 +523,10 @@ theorem eval₂_prod_prodFamily_standard (τ : SmoothTwoForm I' M) (p : (ℝ × 
     AlmostComplexStructure.fromTangentSpace_constSmooth_apply, stdSymplecticForm_apply_product_self]
   simp only [real_inner_self_eq_norm_sq, Real.norm_eq_abs, sq_abs]
 
-/-- Under a translation of the time plane and a fibre diffeomorphism `g`, the standard block
+/-- Under a translation of the time plane and a fibre diffeomorphism {lean}`g`, the standard block
 structure is invariant exactly when its vertical family obeys the seam equation. Taking
-`c = (0, 1)` and `g = φ.symm` gives the mapping-torus deck generator; taking `c = (1, 0)` and
-`g = Diffeomorph.refl I' M ∞` gives the other time-circle generator. -/
+$`c = (0, 1)` and $`g = \varphi^{-1}` gives the mapping-torus deck generator; taking $`c = (1, 0)`
+and {lean}`g = Diffeomorph.refl I' M ∞` gives the other time-circle generator. -/
 theorem mfderiv_translation_prodFamily_iff (c : ℝ × ℝ) (g : M ≃ₘ⟮I', I'⟯ M)
     (p : (ℝ × ℝ) × M) :
     (∀ v : TangentSpace (𝓘(ℝ, ℝ × ℝ).prod I') p,
@@ -565,10 +569,10 @@ variable {E H P F H' M : Type*}
   [TopologicalSpace M] [ChartedSpace H' M] [IsManifold I' ∞ M]
   (J : SmoothAlmostComplexStructure I P) (L : SmoothAlmostComplexStructure I' M)
 
-/-- The product `J × L` of smooth almost complex structures on `P` and `M`: the smooth almost
-complex structure on `P × M` acting by `J` on the first and by `L` on the second tangent component
-(`TauCeti.SmoothAlmostComplexStructure.prod_apply`). It is the block structure with the vertical
-family `(p, x) ↦ L_x`, independent of `p`. -/
+/-- The product $`J \times L` of smooth almost complex structures on {lean}`P` and {lean}`M`: the
+smooth almost complex structure on $`P \times M` acting by {lean}`J` on the first and by {lean}`L`
+on the second tangent component ({forward}`TauCeti.SmoothAlmostComplexStructure.prod_apply`). It is
+the block structure with the vertical family $`(p, x) \mapsto L_x`, independent of $`p`. -/
 def prod : SmoothAlmostComplexStructure (I.prod I') (P × M) :=
   prodFamily J (fun p ↦ L.almostComplexStructureAt p.2)
     (by
@@ -592,9 +596,10 @@ theorem prod_toContMDiff (n : ℕ∞) :
   ext p v
   simp only [toContMDiff_apply, prod_apply, ContMDiffAlmostComplexStructure.prod_apply]
 
-/-- **The fibres of `J × L`.** The identity of tangent vectors, as a complex-linear isomorphism
-from the product of the tangent spaces of `P` at `y` and of `M` at `z`, with the complex structures
-`J` and `L`, to the tangent space of `P × M` at `(y, z)` with the product structure `J × L`. -/
+/-- *The fibres of $`J \times L`.* The identity of tangent vectors, as a complex-linear isomorphism
+from the product of the tangent spaces of {lean}`P` at {lean}`y` and of {lean}`M` at {lean}`z`, with
+the complex structures {lean}`J` and {lean}`L`, to the tangent space of $`P \times M` at $`(y, z)`
+with the product structure $`J \times L`. -/
 def prodFiberEquiv (y : P) (z : M) :
     ((J.toContMDiff ⊤).toContinuousComplexStructure.Fiber y ×
       (L.toContMDiff ⊤).toContinuousComplexStructure.Fiber z) ≃L[ℂ]
@@ -609,7 +614,7 @@ def prodFiberEquiv (y : P) (z : M) :
       apply (Manifold.tangentSpaceProdEquiv (I := I) (J := I') (y, z)).injective
       simp
 
-/-- The fibre isomorphism `J.prodFiberEquiv L y z` pairs the two tangent vectors. -/
+/-- The fibre isomorphism {lean}`J.prodFiberEquiv L y z` pairs the two tangent vectors. -/
 @[simp]
 theorem prodFiberEquiv_apply (y : P) (z : M)
     (v : (J.toContMDiff ⊤).toContinuousComplexStructure.Fiber y ×
@@ -622,8 +627,8 @@ theorem prodFiberEquiv_apply (y : P) (z : M)
     ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.prodCongr_apply]
   exact congrArg _ (Manifold.tangentSpaceProdEquiv_symm_apply _ _)
 
-/-- The inverse of the fibre isomorphism `J.prodFiberEquiv L y z` splits a tangent vector of
-`P × M` into its two components. -/
+/-- The inverse of the fibre isomorphism {lean}`J.prodFiberEquiv L y z` splits a tangent vector of
+$`P \times M` into its two components. -/
 @[simp]
 theorem prodFiberEquiv_symm_apply (y : P) (z : M)
     (w : ((prod J L).toContMDiff ⊤).toContinuousComplexStructure.Fiber (y, z)) :
@@ -640,18 +645,21 @@ theorem prodFiberEquiv_symm_apply (y : P) (z : M)
 
 variable {J L}
 
-/-- **Products of compatible pairs are compatible.** If `σ` is compatible with `J` and `τ` with
-`L`, the product form `pr₁^*σ + pr₂^*τ` is compatible with `J × L`. -/
+/-- *Products of compatible pairs are compatible.* If {lean}`σ` is compatible with {lean}`J` and
+{lean}`τ` with {lean}`L`, the product form
+$`\operatorname{pr}_1^*\sigma + \operatorname{pr}_2^*\tau` is compatible with $`J \times L`. -/
 theorem compatible_prod {σ : SmoothTwoForm I P} {τ : SmoothTwoForm I' M} (hσ : σ.Compatible J)
     (hτ : τ.Compatible L) : (σ.prod τ).Compatible (prod J L) :=
   compatible_prodFamily J _ _ hσ hτ.isNondegenerate fun p ↦ hτ.compatibleAt p.2
 
-/-- The first projection `P × M → P` is pseudoholomorphic from `J × L` to `J`. -/
+/-- The first projection $`P \times M \to P` is pseudoholomorphic from $`J \times L` to {lean}`J`.
+-/
 theorem isPseudoholomorphic_fst_prod :
     IsPseudoholomorphic (prod J L) J (Prod.fst : P × M → P) :=
   isPseudoholomorphic_fst_prodFamily J _ _
 
-/-- The second projection `P × M → M` is pseudoholomorphic from `J × L` to `L`. -/
+/-- The second projection $`P \times M \to M` is pseudoholomorphic from $`J \times L` to {lean}`L`.
+-/
 theorem isPseudoholomorphic_snd_prod :
     IsPseudoholomorphic (prod J L) L (Prod.snd : P × M → M) :=
   isPseudoholomorphic_iff.2 fun p ↦
@@ -665,8 +673,9 @@ variable {E'' H'' C : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [Top
   {I'' : ModelWithCorners ℝ E'' H''} [TopologicalSpace C] [ChartedSpace H'' C]
   [IsManifold I'' ∞ C] {j : SmoothAlmostComplexStructure I'' C} {u : C → P × M} {c : C}
 
-/-- **Maps into a product.** A map `u : C → P × M` is pseudoholomorphic at `c` for `J × L` exactly
-when its components `pr₁ ∘ u` and `pr₂ ∘ u` are pseudoholomorphic at `c` for `J` and `L`. -/
+/-- *Maps into a product.* A map $`u : C \to P \times M` is pseudoholomorphic at {lean}`c` for
+$`J \times L` exactly when its components $`pr_1 \circ u` and $`pr_2 \circ u` are pseudoholomorphic
+at {lean}`c` for {lean}`J` and {lean}`L`. -/
 theorem isPseudoholomorphicAt_prod_iff :
     IsPseudoholomorphicAt j (prod J L) u c ↔
       IsPseudoholomorphicAt j J (Prod.fst ∘ u) c ∧ IsPseudoholomorphicAt j L (Prod.snd ∘ u) c := by
@@ -678,15 +687,15 @@ theorem isPseudoholomorphicAt_prod_iff :
     Manifold.tangentSpaceProdEquiv_symm_apply]
   exact congrArg₂ Prod.mk (h₁.mfderiv_apply_commute w) (h₂.mfderiv_apply_commute w)
 
-/-- A map `u : C → P × M` is pseudoholomorphic for `J × L` exactly when its components are
-pseudoholomorphic for `J` and `L`. -/
+/-- A map $`u : C \to P \times M` is pseudoholomorphic for $`J \times L` exactly when its components
+are pseudoholomorphic for {lean}`J` and {lean}`L`. -/
 theorem isPseudoholomorphic_prod_iff :
     IsPseudoholomorphic j (prod J L) u ↔
       IsPseudoholomorphic j J (Prod.fst ∘ u) ∧ IsPseudoholomorphic j L (Prod.snd ∘ u) := by
   simp only [isPseudoholomorphic_iff, isPseudoholomorphicAt_prod_iff, forall_and]
 
-/-- **The factor swap exchanges the factors of a product structure.** Pulling `L × J` back along
-the swap `P × M → M × P` gives `J × L`. -/
+/-- *The factor swap exchanges the factors of a product structure.* Pulling $`L \times J` back along
+the swap $`P \times M \to M \times P` gives $`J \times L`. -/
 @[simp]
 theorem pullback_prodComm_prod :
     (prod L J).pullback (Diffeomorph.prodComm I I' P M ∞) = prod J L := by

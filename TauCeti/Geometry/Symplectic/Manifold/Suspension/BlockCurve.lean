@@ -7,69 +7,77 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Seam.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Curves of zero vertical area for the descended block structures of a symplectic suspension
 
-Let `φ` be a diffeomorphism of a locally compact Hausdorff smooth manifold `M` preserving a
-two-form `σ`, let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping torus, with
-projection `p : Y_φ → ℝ / ℤ` and vector field `T = ∂_t`, and let `X_φ = (ℝ / ℤ)_s × Y_φ`, with
-`ω_v` the fiber form `σ_v` pulled back to `X_φ` and `V = pr_Y^* ker dp` the vertical subbundle
-(`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`).
+Let $`\varphi` be a diffeomorphism of a locally compact Hausdorff smooth manifold $`M` preserving a
+two-form $`\sigma`, let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus, with projection $`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}` and vector field
+$`T = \partial_t`, and let $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`, with
+$`\omega_v` the fiber form $`\sigma_v` pulled back to $`X_{\varphi}` and
+$`V = \operatorname{pr}_Y^* \ker dp` the vertical subbundle
+({name}`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`).
 
-The classification of compact pseudoholomorphic curves of zero `ω_v`-area as the tori
-`(ℝ / ℤ) × γ` over primitive closed orbits `γ`, in
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Leaf` and
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation`, takes three pointwise hypotheses
-on the almost complex structure `J` of `X_φ`: `J ∂_s = T`, `J` preserves `V`, and `ω_v` tames the
-restriction of `J` to `V`. This file shows that the block structures descended from vertical
-families satisfy all three, and states the classification for them with hypotheses on the
-vertical family alone.
+The classification of compact pseudoholomorphic curves of zero $`\omega_v`-area as the tori
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` over primitive closed orbits $`\gamma`, in
+{module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Leaf` and
+{module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Orientation`, takes three pointwise
+hypotheses on the almost complex structure $`J` of $`X_{\varphi}`: $`J \partial_s = T`, $`J`
+preserves $`V`, and $`\omega_v` tames the restriction of $`J` to $`V`. This file shows that the
+block structures descended from vertical families satisfy all three, and states the classification
+for them with hypotheses on the vertical family alone.
 
-In the coordinates `(s, t, x)`, the tangent vector `a ∂_s + b ∂_t + v` at `([s], [t, x])` is
-vertical exactly when `a = b = 0`
-(`TauCeti.SmoothMappingTorus.symm_tangentSpaceProdEquiv_mem_suspensionVerticalSubspace_iff`), and
-`ω_v` pairs `a ∂_s + b ∂_t + v` with `a' ∂_s + b' ∂_t + v'` to `σ(v, v')`
-(`TauCeti.SmoothMappingTorus.eval₂_mpullback_snd_fiberForm_mk`). The block structure
-`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` descended from a vertical family
-`K_((s,t),x)`, periodic in `s` and satisfying the seam identity in `t`, sends `∂_s` to `T` by
-construction and sends `0 ∂_s + 0 ∂_t + v` to `0 ∂_s + 0 ∂_t + K v`. So it preserves `V`, and for
-a vertical vector `ξ = 0 ∂_s + 0 ∂_t + v` the value `ω_v(ξ, J ξ)` is `σ(v, K v)`, positive for
-`v ≠ 0` when `σ` tames every `K_((s,t),x)`. Hence for such a structure a compact connected
-nonconstant pseudoholomorphic curve of zero vertical area has image the orbit torus
-`(ℝ / ℤ) × γ` over a primitive closed orbit, and an embedded one has `Ω`-area the least period of
-that orbit.
+In the coordinates $`(s, t, x)`, the tangent vector $`a \partial_s + b \partial_t + v` at
+$`([s], [t, x])` is vertical exactly when $`a = b = 0`
+({name}`TauCeti.SmoothMappingTorus.symm_tangentSpaceProdEquiv_mem_suspensionVerticalSubspace_iff`),
+and $`\omega_v` pairs $`a \partial_s + b \partial_t + v` with $`a' \partial_s + b' \partial_t + v'`
+to $`\sigma(v, v')` ({name}`TauCeti.SmoothMappingTorus.eval₂_mpullback_snd_fiberForm_mk`). The block
+structure {name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` descended from a
+vertical family $`K_{(s,t),x}`, periodic in $`s` and satisfying the seam identity in $`t`, sends
+$`\partial_s` to $`T` by construction and sends $`0 \partial_s + 0 \partial_t + v` to
+$`0 \partial_s + 0 \partial_t + K v`. So it preserves $`V`, and for a vertical vector
+$`\xi = 0 \partial_s + 0 \partial_t + v` the value $`\omega_v(\xi, J \xi)` is $`\sigma(v, K v)`,
+positive for $`v \ne 0` when $`\sigma` tames every $`K_{(s,t),x}`. Hence for such a structure a
+compact connected nonconstant pseudoholomorphic curve of zero vertical area has image the orbit
+torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` over a primitive closed orbit, and an embedded one
+has $`\Omega`-area the least period of that orbit.
 
-The same holds for the seam structure `TauCeti.SmoothMappingTorus.seamAlmostComplexStructure`
-built from a single `σ`-compatible almost complex structure `J₀` on `M`, with no further
-hypothesis, since every member of its vertical family is `σ`-compatible. No `φ`-invariant almost
-complex structure on `M` and no compactness of `M` is needed.
+The same holds for the seam structure {name}`TauCeti.SmoothMappingTorus.seamAlmostComplexStructure`
+built from a single $`\sigma`-compatible almost complex structure $`J_0` on $`M`, with no further
+hypothesis, since every member of its vertical family is $`\sigma`-compatible. No
+$`\varphi`-invariant almost complex structure on $`M` and no compactness of $`M` is needed.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothMappingTorus`.
+All declarations are in the namespace {name}`TauCeti.SmoothMappingTorus`.
 
-* `suspensionAlmostComplexStructure_apply_mem_suspensionVerticalSubspace`,
-  `seamAlmostComplexStructure_apply_mem_suspensionVerticalSubspace`: the descended block
-  structures preserve `V`.
-* `eval₂_mpullback_snd_fiberForm_suspensionAlmostComplexStructure_pos`,
-  `eval₂_mpullback_snd_fiberForm_seamAlmostComplexStructure_pos`: their restrictions to `V` are
-  tamed by `ω_v`.
-* `range_eq_range_orbitTorus_of_suspensionAlmostComplexStructure`,
-  `range_eq_range_orbitTorus_of_seamAlmostComplexStructure`: a compact connected nonconstant
-  pseudoholomorphic curve of zero vertical area fills an orbit torus.
-* `integralTopForm_mpullback_suspensionForm_of_suspensionAlmostComplexStructure`,
-  `integralTopForm_mpullback_suspensionForm_of_seamAlmostComplexStructure`: an embedded one has
-  `Ω`-area the least period of its closed orbit.
+* {forward (full := TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_apply_mem_suspensionVerticalSubspace)}`suspensionAlmostComplexStructure_apply_mem_suspensionVerticalSubspace`,
+  {forward (full := TauCeti.SmoothMappingTorus.seamAlmostComplexStructure_apply_mem_suspensionVerticalSubspace)}`seamAlmostComplexStructure_apply_mem_suspensionVerticalSubspace`:
+  the descended block structures preserve $`V`.
+* {forward (full := TauCeti.SmoothMappingTorus.eval₂_mpullback_snd_fiberForm_suspensionAlmostComplexStructure_pos)}`eval₂_mpullback_snd_fiberForm_suspensionAlmostComplexStructure_pos`,
+  {forward (full := TauCeti.SmoothMappingTorus.eval₂_mpullback_snd_fiberForm_seamAlmostComplexStructure_pos)}`eval₂_mpullback_snd_fiberForm_seamAlmostComplexStructure_pos`:
+  their restrictions to $`V` are tamed by $`\omega_v`.
+* {forward (full := TauCeti.SmoothMappingTorus.range_eq_range_orbitTorus_of_suspensionAlmostComplexStructure)}`range_eq_range_orbitTorus_of_suspensionAlmostComplexStructure`,
+  {forward (full := TauCeti.SmoothMappingTorus.range_eq_range_orbitTorus_of_seamAlmostComplexStructure)}`range_eq_range_orbitTorus_of_seamAlmostComplexStructure`:
+  a compact connected nonconstant pseudoholomorphic curve of zero vertical area fills an orbit
+  torus.
+* {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_of_suspensionAlmostComplexStructure)}`integralTopForm_mpullback_suspensionForm_of_suspensionAlmostComplexStructure`,
+  {forward (full := TauCeti.SmoothMappingTorus.integralTopForm_mpullback_suspensionForm_of_seamAlmostComplexStructure)}`integralTopForm_mpullback_suspensionForm_of_seamAlmostComplexStructure`:
+  an embedded one has $`\Omega`-area the least period of its closed orbit.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
-  `ℝ × Y_φ` and holomorphic curves on which `ω_φ` vanishes).
-* Eleny-Nicoleta Ionel and Thomas H. Parker, *Gromov invariants and symplectic maps*,
+  $`\mathbb{R} \times Y_{\varphi}` and holomorphic curves on which $`\omega_{\varphi}` vanishes).
+* Eleny-Nicoleta Ionel and Thomas H. Parker, _Gromov invariants and symplectic maps_,
   Mathematische Annalen 314 (1999), 127–158 (pseudoholomorphic tori over periodic orbits in
-  `S¹ × Y_φ`).
+  $`S^1 \times Y_{\varphi}`).
 -/
 
 public section
@@ -100,7 +108,7 @@ variable [FiniteDimensional ℝ E]
     mfderiv I I φ.symm p.2 (K p v) = K (p.1 + (0, 1), φ.symm p.2) (mfderiv I I φ.symm p.2 v))
 
 /-- The block structure descended from a vertical family preserves the vertical subspace
-`V = pr_Y^* ker dp` of `X_φ`. -/
+$`V = \operatorname{pr}_Y^* \ker dp` of $`X_{\varphi}`. -/
 theorem suspensionAlmostComplexStructure_apply_mem_suspensionVerticalSubspace
     (q : UnitAddCircle × SmoothMappingTorus φ) {ξ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q}
     (hξ : ξ ∈ suspensionVerticalSubspace φ q) :
@@ -111,8 +119,8 @@ theorem suspensionAlmostComplexStructure_apply_mem_suspensionVerticalSubspace
   rw [suspensionAlmostComplexStructure_mk, neg_zero]
   exact mem_suspensionVerticalSubspace_mk_iff.2 ⟨_, rfl⟩
 
-/-- If `σ` tames every member of the vertical family, then `ω_v` tames the restriction to the
-vertical subspace of the descended block structure. -/
+/-- If {lean}`σ` tames every member of the vertical family, then $`\omega_v` tames the restriction
+to the vertical subspace of the descended block structure. -/
 theorem eval₂_mpullback_snd_fiberForm_suspensionAlmostComplexStructure_pos
     {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
     (htame : ∀ (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2), v ≠ 0 →
@@ -137,13 +145,14 @@ variable [I.Boundaryless] {E' H' C : Type*} [NormedAddCommGroup E'] [NormedSpace
   {j : SmoothAlmostComplexStructure I' C}
   {o : Manifold.Orientation I' C (Fin 2)} {u : C → UnitAddCircle × SmoothMappingTorus φ}
 
-/-- **Curves of zero vertical area for a descended block structure fill an orbit torus.** Let `J`
-be the block structure on `X_φ` descended from a vertical family `K`, periodic in `s`, satisfying
-the seam identity in `t`, and tamed by `σ`. Let `u` be a smooth `J`-holomorphic map from a compact
-connected boundaryless surface `C`, oriented so that the frames `(e, j e)` are positive, that is
-not constant. If the vertical area `∫_C u^* ω_v` vanishes, then for every value `(s, [t, x])` of
-`u`, the image of `u` is the orbit torus `(ℝ / ℤ) × γ` of the primitive closed orbit `γ` through
-`[0, x]`. -/
+/-- *Curves of zero vertical area for a descended block structure fill an orbit torus.* Let $`J` be
+the block structure on $`X_{\varphi}` descended from a vertical family {lean}`K`, periodic in $`s`,
+satisfying the seam identity in {lean}`t`, and tamed by {lean}`σ`. Let {lean}`u` be a smooth
+$`J`-holomorphic map from a compact connected boundaryless surface {lean}`C`, oriented so that the
+frames $`(e, j e)` are positive, that is not constant. If the vertical area $`\int_C u^* \omega_v`
+vanishes, then for every value $`(s, [t, x])` of {lean}`u`, the image of {lean}`u` is the orbit
+torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the primitive closed orbit $`\gamma` through
+$`[0, x]`. -/
 theorem range_eq_range_orbitTorus_of_suspensionAlmostComplexStructure [T2Space C]
     [PreconnectedSpace C] {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
     (htame : ∀ (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2), v ≠ 0 →
@@ -166,12 +175,13 @@ theorem range_eq_range_orbitTorus_of_suspensionAlmostComplexStructure [T2Space C
         hv₀)
     h0 hne hc
 
-/-- **The `Ω`-area of an embedded curve of zero vertical area for a descended block structure.**
-Let `J` be the block structure on `X_φ` descended from a vertical family `K`, periodic in `s`,
-satisfying the seam identity in `t`, and tamed by `σ`. Let `u` be an injective smooth
-`J`-holomorphic map with injective differential from a compact connected boundaryless surface `C`,
-oriented so that the frames `(e, j e)` are positive. If the vertical area `∫_C u^* ω_v` vanishes,
-then for every value `(s, [t, x])` of `u`, the `Ω`-area `∫_C u^* Ω` is the least period of `x`. -/
+/-- *The $`\Omega`-area of an embedded curve of zero vertical area for a descended block structure.*
+Let $`J` be the block structure on $`X_{\varphi}` descended from a vertical family {lean}`K`,
+periodic in $`s`, satisfying the seam identity in {lean}`t`, and tamed by {lean}`σ`. Let {lean}`u`
+be an injective smooth $`J`-holomorphic map with injective differential from a compact connected
+boundaryless surface {lean}`C`, oriented so that the frames $`(e, j e)` are positive. If the
+vertical area $`\int_C u^* \omega_v` vanishes, then for every value $`(s, [t, x])` of {lean}`u`, the
+$`\Omega`-area $`\int_C u^* \Omega` is the least period of {lean}`x`. -/
 theorem integralTopForm_mpullback_suspensionForm_of_suspensionAlmostComplexStructure
     [ConnectedSpace C] {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
     (htame : ∀ (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2), v ≠ 0 →
@@ -206,14 +216,15 @@ variable [FiniteDimensional ℝ E] {σ : SmoothTwoForm I M}
   (hJ₀ : σ.Compatible J₀)
 
 omit [T2Space M] [LocallyCompactSpace M] in
-/-- Every member of the seam family built from a `σ`-compatible structure `J₀` is tamed by `σ`. -/
+/-- Every member of the seam family built from a {lean}`σ`-compatible structure {lean}`J₀` is tamed
+by {lean}`σ`. -/
 private theorem eval₂_seamFamily_pos (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2) (hv : v ≠ 0) :
     0 < SmoothBundleForm.eval₂ σ p.2 v (seamFamily hσ hJ₀ p v) := by
   simpa only [SmoothTwoForm.IsNondegenerate.symplecticFormAt_apply] using
     (compatible_seamFamily hσ hJ₀ hJ₀.isNondegenerate p).tames v hv
 
-/-- The seam structure built from a `σ`-compatible structure `J₀` preserves the vertical subspace
-`V = pr_Y^* ker dp` of `X_φ`. -/
+/-- The seam structure built from a {lean}`σ`-compatible structure {lean}`J₀` preserves the vertical
+subspace $`V = \operatorname{pr}_Y^* \ker dp` of $`X_{\varphi}`. -/
 theorem seamAlmostComplexStructure_apply_mem_suspensionVerticalSubspace
     (q : UnitAddCircle × SmoothMappingTorus φ) {ξ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q}
     (hξ : ξ ∈ suspensionVerticalSubspace φ q) :
@@ -221,8 +232,8 @@ theorem seamAlmostComplexStructure_apply_mem_suspensionVerticalSubspace
   rw [seamAlmostComplexStructure_def]
   exact suspensionAlmostComplexStructure_apply_mem_suspensionVerticalSubspace _ _ _ q hξ
 
-/-- The restriction of the seam structure built from a `σ`-compatible structure `J₀` to the
-vertical subspace of `X_φ` is tamed by `ω_v`. -/
+/-- The restriction of the seam structure built from a {lean}`σ`-compatible structure {lean}`J₀` to
+the vertical subspace of $`X_{\varphi}` is tamed by $`\omega_v`. -/
 theorem eval₂_mpullback_snd_fiberForm_seamAlmostComplexStructure_pos
     (q : UnitAddCircle × SmoothMappingTorus φ) {ξ : TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q}
     (hξ : ξ ∈ suspensionVerticalSubspace φ q) (hξ₀ : ξ ≠ 0) :
@@ -240,12 +251,13 @@ variable [I.Boundaryless] {E' H' C : Type*} [NormedAddCommGroup E'] [NormedSpace
   {j : SmoothAlmostComplexStructure I' C}
   {o : Manifold.Orientation I' C (Fin 2)} {u : C → UnitAddCircle × SmoothMappingTorus φ}
 
-/-- **Curves of zero vertical area for the seam structure fill an orbit torus.** Let `J` be the
-seam structure on `X_φ` built from a `σ`-compatible structure `J₀` on `M`, and let `u` be a smooth
-`J`-holomorphic map from a compact connected boundaryless surface `C`, oriented so that the frames
-`(e, j e)` are positive, that is not constant. If the vertical area `∫_C u^* ω_v` vanishes, then
-for every value `(s, [t, x])` of `u`, the image of `u` is the orbit torus `(ℝ / ℤ) × γ` of the
-primitive closed orbit `γ` through `[0, x]`. -/
+/-- *Curves of zero vertical area for the seam structure fill an orbit torus.* Let $`J` be the seam
+structure on $`X_{\varphi}` built from a {lean}`σ`-compatible structure {lean}`J₀` on {lean}`M`, and
+let {lean}`u` be a smooth $`J`-holomorphic map from a compact connected boundaryless surface
+{lean}`C`, oriented so that the frames $`(e, j e)` are positive, that is not constant. If the
+vertical area $`\int_C u^* \omega_v` vanishes, then for every value $`(s, [t, x])` of {lean}`u`, the
+image of {lean}`u` is the orbit torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the primitive
+closed orbit $`\gamma` through $`[0, x]`. -/
 theorem range_eq_range_orbitTorus_of_seamAlmostComplexStructure [T2Space C] [PreconnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -260,12 +272,12 @@ theorem range_eq_range_orbitTorus_of_seamAlmostComplexStructure [T2Space C] [Pre
   exact range_eq_range_orbitTorus_of_suspensionAlmostComplexStructure _ _ _
     (eval₂_seamFamily_pos hσ hJ₀) hu ho hhol h0 hne hc
 
-/-- **The `Ω`-area of an embedded curve of zero vertical area for the seam structure.** Let `J` be
-the seam structure on `X_φ` built from a `σ`-compatible structure `J₀` on `M`, and let `u` be an
-injective smooth `J`-holomorphic map with injective differential from a compact connected
-boundaryless surface `C`, oriented so that the frames `(e, j e)` are positive. If the vertical area
-`∫_C u^* ω_v` vanishes, then for every value `(s, [t, x])` of `u`, the `Ω`-area `∫_C u^* Ω` is the
-least period of `x`. -/
+/-- *The $`\Omega`-area of an embedded curve of zero vertical area for the seam structure.* Let $`J`
+be the seam structure on $`X_{\varphi}` built from a {lean}`σ`-compatible structure {lean}`J₀` on
+{lean}`M`, and let {lean}`u` be an injective smooth $`J`-holomorphic map with injective differential
+from a compact connected boundaryless surface {lean}`C`, oriented so that the frames $`(e, j e)` are
+positive. If the vertical area $`\int_C u^* \omega_v` vanishes, then for every value $`(s, [t, x])`
+of {lean}`u`, the $`\Omega`-area $`\int_C u^* \Omega` is the least period of {lean}`x`. -/
 theorem integralTopForm_mpullback_suspensionForm_of_seamAlmostComplexStructure [ConnectedSpace C]
     (hu : ContMDiff I' (𝓘(ℝ).prod (𝓘(ℝ).prod I)) ∞ u) (hu₁ : Injective u)
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →

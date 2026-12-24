@@ -16,18 +16,19 @@ set_option doc.verso true
 
 Let $`W \subseteq M` be a Liouville domain ({name}`TauCeti.IsLiouvilleDomain`) in a
 finite-dimensional manifold without boundary, for the symplectic form $`\omega` with primitive
-$`\alpha`, $`d\alpha = \omega`, whose Liouville field $`Z`, $`\iota_Z \omega = \alpha`, crosses the boundary
-$`\partial W` outwards. Let $`\iota : S \to M` parametrize part of the boundary: a smooth injective
-immersion into $`\partial W` of a nonempty compact boundaryless manifold of one dimension less, such
-as the inclusion of the regular level $`\{f = c\}` of a defining function $`W = \{f \le c\}`
-({name}`TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`). Then $`\iota^* \alpha` is a contact form
-({name}`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`), and this file proves that a
-neighbourhood of $`\iota(S)` is a collar in the symplectization of $`(S, \iota^* \alpha)` that lies on the
-correct side of the boundary. For some $`\varepsilon > 0` the local Liouville flow map
-$`\Phi(t, s) = \varphi_t(\iota s)` is a diffeomorphism from $`(-\varepsilon, \varepsilon) \times S`
-onto an open neighbourhood of $`\iota(S)` with
+$`\alpha`, $`d\alpha = \omega`, whose Liouville field $`Z`, $`\iota_Z \omega = \alpha`, crosses the
+boundary $`\partial W` outwards. Let $`\iota : S \to M` parametrize part of the boundary: a smooth
+injective immersion into $`\partial W` of a nonempty compact boundaryless manifold of one dimension
+less, such as the inclusion of the regular level $`\{f = c\}` of a defining function
+$`W = \{f \le c\}` ({name}`TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`). Then
+$`\iota^* \alpha` is a contact form ({name}`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`), and
+this file proves that a neighbourhood of $`\iota(S)` is a collar in the symplectization of
+$`(S, \iota^* \alpha)` that lies on the correct side of the boundary. For some $`\varepsilon > 0`
+the local Liouville flow map $`\Phi(t, s) = \varphi_t(\iota s)` is a diffeomorphism from
+$`(-\varepsilon, \varepsilon) \times S` onto an open neighbourhood of $`\iota(S)` with
 
-* $`\Phi(0, s) = \iota s`, $`\Phi^* \alpha = e^t \iota^* \alpha` and $`\Phi^* \omega = d(e^t \iota^* \alpha)`;
+* $`\Phi(0, s) = \iota s`, $`\Phi^* \alpha = e^t \iota^* \alpha` and
+  $`\Phi^* \omega = d(e^t \iota^* \alpha)`;
 * the trajectory of each $`\iota s` is defined on $`(-\varepsilon, \varepsilon)`;
 * $`\Phi(t, s) \in W` exactly when $`t \le 0`, and $`\Phi(t, s)` lies in the interior of $`W`
   exactly when $`t < 0`
@@ -43,22 +44,23 @@ $`W` at every positive time at which it is defined
 
 ## Sign conventions
 
-These are the conventions $`\omega = d\alpha` and $`\iota_Z \omega = \alpha` of Liouville domains in Floer
-theory, as in Barraud, Damian, Humilière and Oancea. In the convention $`\omega = -d\lambda` of an exact
-symplectic manifold, used for the canonical form of a cotangent bundle, the Liouville field
-satisfies $`\iota_Z \omega = -\lambda`. The primitive of the Liouville domain is then $`\alpha = -\lambda`, its boundary contact
-form is $`-\lambda|_{\partial W}`, with the same Reeb field, since it is the same form, and the collar identity reads
-$`\Phi^* (-\lambda) = e^t (-\lambda)|_{\partial W}`. For the unit codisc bundle $`D\cdot Q` of a compact Riemannian manifold
-$`Q`, which is a Liouville domain for the primitive $`-\lambda`
-({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain")}`TauCeti.CotangentBundle.isLiouvilleDomain_codiscBundle`), the boundary form is $`\alpha_b = -\lambda|_{S^*Q}`. Its
-collar is the radial diffeomorphism $`(t, z) \mapsto e^t z`, defined for all $`t`, which pulls $`-\lambda`
-back to $`e^t \alpha_b`
-({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.Symplectization")}`TauCeti.CotangentBundle.mpullback_cosphereSymplectizationDiffeomorph_neg_liouvilleForm`) and lands
-in $`D\cdot Q` exactly at the times $`t \le 0`
-({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.Symplectization")}`TauCeti.CotangentBundle.coe_cosphereSymplectizationDiffeomorph_mem_codiscBundle_iff`). The
-opposite form $`\lambda|_{S^*Q}` is also a contact form, but with the opposite Reeb field
-({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cogeodesic")}`TauCeti.CotangentBundle.mfderiv_coe_reebVectorField_neg_cosphereBundle`), and no set is a
-Liouville domain for the primitive $`\lambda`
+These are the conventions $`\omega = d\alpha` and $`\iota_Z \omega = \alpha` of Liouville domains in
+Floer theory, as in Barraud, Damian, Humilière and Oancea. In the convention $`\omega = -d\lambda`
+of an exact symplectic manifold, used for the canonical form of a cotangent bundle, the Liouville
+field satisfies $`\iota_Z \omega = -\lambda`. The primitive of the Liouville domain is then
+$`\alpha = -\lambda`, its boundary contact form is $`-\lambda|_{\partial W}`, with the same Reeb
+field, since it is the same form, and the collar identity reads
+$`\Phi^* (-\lambda) = e^t (-\lambda)|_{\partial W}`. For the unit codisc bundle $`D\cdot Q` of a
+compact Riemannian manifold $`Q`, which is a Liouville domain for the primitive $`-\lambda`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain")}`TauCeti.CotangentBundle.isLiouvilleDomain_codiscBundle`),
+the boundary form is $`\alpha_b = -\lambda|_{S^*Q}`. Its collar is the radial diffeomorphism
+$`(t, z) \mapsto e^t z`, defined for all $`t`, which pulls $`-\lambda` back to $`e^t \alpha_b`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.Symplectization")}`TauCeti.CotangentBundle.mpullback_cosphereSymplectizationDiffeomorph_neg_liouvilleForm`)
+and lands in $`D\cdot Q` exactly at the times $`t \le 0`
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cosphere.Symplectization")}`TauCeti.CotangentBundle.coe_cosphereSymplectizationDiffeomorph_mem_codiscBundle_iff`).
+The opposite form $`\lambda|_{S^*Q}` is also a contact form, but with the opposite Reeb field
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Cogeodesic")}`TauCeti.CotangentBundle.mfderiv_coe_reebVectorField_neg_cosphereBundle`),
+and no set is a Liouville domain for the primitive $`\lambda`
 ({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain")}`TauCeti.CotangentBundle.not_isLiouvilleDomain_liouvilleForm`).
 
 ## Main results
@@ -102,13 +104,15 @@ $`\iota_Z \omega = \alpha`, and let $`\iota : S \to M` be a smooth injective imm
 boundary of {lean}`W` of a nonempty compact boundaryless manifold of one dimension less. Then for
 some $`\varepsilon > 0` the local flow map $`\Phi(t, s) = \varphi_t(\iota s)` of {lean}`Z`, so with
 $`\Phi(0, s) = \iota s`, is a diffeomorphism from $`(-\varepsilon, \varepsilon) \times S` onto an
-open subset of {lean}`M`, which pulls {lean}`α` back to the symplectization form $`e^t \iota^* \alpha` of the
-contact form $`\iota^* \alpha` and {lean}`ω` back to $`d(e^t \iota^* \alpha)`. The trajectory of each $`\iota s` is
-defined on $`(-\varepsilon, \varepsilon)`. The point $`\Phi(t, s)` lies in {lean}`W` exactly when
-$`t \le 0`, and in the interior of {lean}`W` exactly when $`t < 0`.
+open subset of {lean}`M`, which pulls {lean}`α` back to the symplectization form
+$`e^t \iota^* \alpha` of the contact form $`\iota^* \alpha` and {lean}`ω` back to
+$`d(e^t \iota^* \alpha)`. The trajectory of each $`\iota s` is defined on
+$`(-\varepsilon, \varepsilon)`. The point $`\Phi(t, s)` lies in {lean}`W` exactly when $`t \le 0`,
+and in the interior of {lean}`W` exactly when $`t < 0`.
 
-In the convention $`\omega = -d\lambda`, where the Liouville field satisfies $`\iota_Z \omega = -\lambda`, the primitive is
-$`\alpha = -\lambda`, and $`\Phi` pulls $`-\lambda` back to $`e^t (-\lambda)|_S`. -/
+In the convention $`\omega = -d\lambda`, where the Liouville field satisfies
+$`\iota_Z \omega = -\lambda`, the primitive is $`\alpha = -\lambda`, and $`\Phi` pulls $`-\lambda`
+back to $`e^t (-\lambda)|_S`. -/
 theorem exists_pos_partialDiffeomorph_mpullback_eq_symplectization [Nonempty S] [CompactSpace S]
     (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι)

@@ -8,63 +8,69 @@ module
 public import TauCeti.Geometry.Manifold.Flow.FlowOut
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 public import TauCeti.Geometry.Symplectic.Liouville.LinearAtInfinity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cylindrical end of a completion as a half-symplectization
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`), with
-Liouville field `Z` and Liouville flow `ψ`, on a finite-dimensional boundaryless manifold. The
-boundary `∂W` is parametrized by a smooth immersion `ι : S → M` of a boundaryless manifold of one
-dimension less, injective with image the frontier of `W`; for instance the inclusion of a regular
-level of a defining function.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`), with Liouville field $`Z` and Liouville flow $`\psi`, on a
+finite-dimensional boundaryless manifold. The boundary $`\partial W` is parametrized by a smooth
+immersion $`\iota : S \to M` of a boundaryless manifold of one dimension less, injective with image
+the frontier of $`W`; for instance the inclusion of a regular level of a defining function.
 
-The Liouville field crosses the boundary outwards, so it is transverse along `ι`
-(`TauCeti.IsLiouvilleDomain.isTransverseAlong`), so the primitive restricts to a contact form
-`ι^* α` on `S` (`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`), and by the flow-out theorem
-(`TauCeti.isLocalDiffeomorph_globalFlow_comp`) the map `Φ (t, s) = ψₜ (ι s)` is a local
-diffeomorphism `ℝ × S → M` (`TauCeti.IsLiouvilleDomain.isLocalDiffeomorph_flowOf_comp`). Distinct
-Liouville trajectories through the boundary are disjoint, so `Φ` is injective
-(`TauCeti.IsLiouvilleDomain.injective_flowOf_comp`). So the whole symplectization `ℝ × S` embeds
-openly in `M` along the Liouville flow (`TauCeti.IsLiouvilleDomain.isOpenEmbedding_flowOf_comp`),
-and `Φ` maps `(0, ∞) × S` bijectively onto the complement of `W`
-(`TauCeti.IsLiouvilleCompletion.bijOn_flowOf_comp`).
+The Liouville field crosses the boundary outwards, so it is transverse along $`\iota`
+({forward}`TauCeti.IsLiouvilleDomain.isTransverseAlong`), so the primitive restricts to a contact
+form $`\iota^* \alpha` on $`S` ({forward}`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`), and
+by the flow-out theorem ({name}`TauCeti.isLocalDiffeomorph_globalFlow_comp`) the map
+$`\Phi(t, s) = \psi_t(\iota(s))` is a local diffeomorphism $`\mathbb{R} \times S \to M`
+({forward}`TauCeti.IsLiouvilleDomain.isLocalDiffeomorph_flowOf_comp`). Distinct Liouville
+trajectories through the boundary are disjoint, so $`\Phi` is injective
+({forward}`TauCeti.IsLiouvilleDomain.injective_flowOf_comp`). So the whole symplectization
+$`\mathbb{R} \times S` embeds openly in $`M` along the Liouville flow
+({forward}`TauCeti.IsLiouvilleDomain.isOpenEmbedding_flowOf_comp`), and $`\Phi` maps
+$`(0, \infty) \times S` bijectively onto the complement of $`W`
+({forward}`TauCeti.IsLiouvilleCompletion.bijOn_flowOf_comp`).
 
-Hence `Φ` restricts to a diffeomorphism from `(0, ∞) × S` onto `M \ W`
-(`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph`). Together with
-`TauCeti.mpullback_globalFlow_comp_eq_symplectization`, which shows `Φ^* α = eᵗ ι^* α`, this
-identifies the cylindrical end of the completion, in the coordinate `r = eᵗ`, with the end
-`(1, ∞) × ∂W` of the symplectization of the contact boundary `(∂W, ι^* α)`, smoothly in both
-directions. The inverse sends a point `x ∉ W` to the logarithm of its radial coordinate and the
-boundary point it flows out of.
+Hence $`\Phi` restricts to a diffeomorphism from $`(0, \infty) \times S` onto $`M \setminus W`
+({forward}`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph`). Together with
+{name (scope := "TauCeti.Geometry.Symplectic.Liouville.Symplectization")}`TauCeti.mpullback_globalFlow_comp_eq_symplectization`,
+which shows $`\Phi^* \alpha = e^t \iota^* \alpha`, this identifies the cylindrical end of the
+completion, in the coordinate $`r = e^t`, with the end $`(1, \infty) \times \partial W` of the
+symplectization of the contact boundary $`(\partial W, \iota^* \alpha)`, smoothly in both
+directions. The inverse sends a point $`x \notin W` to the logarithm of its radial coordinate and
+the boundary point it flows out of.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.isTransverseAlong`: the Liouville field is transverse along every
-  differentiable map into the boundary.
-* `TauCeti.IsLiouvilleDomain.isContactForm_mpullback`: the primitive restricts to a contact form
-  on every immersed boundary of one dimension less.
-* `TauCeti.IsLiouvilleDomain.isLocalDiffeomorph_flowOf_comp`: the Liouville flow-out of an
+* {forward}`TauCeti.IsLiouvilleDomain.isTransverseAlong`: the Liouville field is transverse along
+  every differentiable map into the boundary.
+* {forward}`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`: the primitive restricts to a contact
+  form on every immersed boundary of one dimension less.
+* {forward}`TauCeti.IsLiouvilleDomain.isLocalDiffeomorph_flowOf_comp`: the Liouville flow-out of an
   immersed boundary is a local diffeomorphism.
-* `TauCeti.IsLiouvilleDomain.isOpenEmbedding_flowOf_comp`: the flow-out of an injectively
-  immersed boundary is an open embedding of `ℝ × S`.
-* `TauCeti.IsLiouvilleDomain.compactSpace_of_range_eq_frontier`: the boundary parameter space
-  is compact when the injective immersion covers the frontier.
-* `TauCeti.IsLiouvilleCompletion.bijOn_flowOf_comp`: on a completion, the flow-out maps
-  `(0, ∞) × S` bijectively onto the complement of `W`.
-* `TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph`: the Liouville flow-out of the
-  boundary, as a diffeomorphism from `(0, ∞) × S` onto the complement of `W`.
-* `TauCeti.IsLiouvilleCompletion.coe_cylindricalEndPartialDiffeomorph_symm`: its inverse is the
-  inverse of the flow-out on `(0, ∞) × S`.
-* `TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph_symm_apply_fst`: its inverse
-  reads off the logarithm of the radial coordinate.
+* {forward}`TauCeti.IsLiouvilleDomain.isOpenEmbedding_flowOf_comp`: the flow-out of an injectively
+  immersed boundary is an open embedding of $`\mathbb{R} \times S`.
+* {forward}`TauCeti.IsLiouvilleDomain.compactSpace_of_range_eq_frontier`: the boundary parameter
+  space is compact when the injective immersion covers the frontier.
+* {forward}`TauCeti.IsLiouvilleCompletion.bijOn_flowOf_comp`: on a completion, the flow-out maps
+  $`(0, \infty) \times S` bijectively onto the complement of $`W`.
+* {forward}`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph`: the Liouville flow-out
+  of the boundary, as a diffeomorphism from $`(0, \infty) \times S` onto the complement of $`W`.
+* {forward}`TauCeti.IsLiouvilleCompletion.coe_cylindricalEndPartialDiffeomorph_symm`: its inverse is
+  the inverse of the flow-out on $`(0, \infty) \times S`.
+* {forward}`TauCeti.IsLiouvilleCompletion.cylindricalEndPartialDiffeomorph_symm_apply_fst`: its
+  inverse reads off the logarithm of the radial coordinate.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Liouville domains and their completions).
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.20 (the flow-out theorem).
 -/
 
@@ -85,9 +91,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-! ### Injectivity and image of the flow-out -/
 
 omit [FiniteDimensional ℝ E] in
-/-- **The Liouville trajectories through an injectively parametrized boundary are disjoint.** If
-the Liouville field of a Liouville domain is complete and `ι : S → M` is an injective map into
-the boundary, then `(t, s) ↦ ψₜ (ι s)` is injective on `ℝ × S`. -/
+/-- *The Liouville trajectories through an injectively parametrized boundary are disjoint.* If the
+Liouville field of a Liouville domain is complete and $`\iota : S \to M` is an injective map into
+the boundary, then $`(t, s) \mapsto \psi_t(\iota(s))` is injective on $`\mathbb{R} \times S`. -/
 theorem IsLiouvilleDomain.injective_flowOf_comp (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z) (hιinj : Injective ι)
     (hιW : ∀ s, ι s ∈ frontier W) :
@@ -97,10 +103,10 @@ theorem IsLiouvilleDomain.injective_flowOf_comp (h : IsLiouvilleDomain ω α W)
   simp only [Prod.mk.injEq] at this
   exact Prod.ext this.2 (hιinj this.1)
 
-/-- **The cylindrical end of a completion in boundary coordinates.** Let `M` be a completion of
-the Liouville domain `W`, with Liouville flow `ψ`, and let `ι : S → M` be an injective map onto
-the boundary of `W`. Then `(t, s) ↦ ψₜ (ι s)` is a bijection from `(0, ∞) × S` onto the
-complement of `W`. -/
+/-- *The cylindrical end of a completion in boundary coordinates.* Let {lean}`M` be a completion of
+the Liouville domain {lean}`W`, with Liouville flow $`\psi`, and let $`\iota : S \to M` be an
+injective map onto the boundary of {lean}`W`. Then $`(t, s) \mapsto \psi_t(\iota(s))` is a bijection
+from $`(0, \infty) \times S` onto the complement of {lean}`W`. -/
 theorem IsLiouvilleCompletion.bijOn_flowOf_comp (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hιinj : Injective ι) (hιW : range ι = frontier W) :
     BijOn (fun p : ℝ × S ↦ flowOf Z p.1 (ι p.2)) (Ioi 0 ×ˢ univ) Wᶜ := by
@@ -110,9 +116,10 @@ theorem IsLiouvilleCompletion.bijOn_flowOf_comp (h : IsLiouvilleCompletion ω α
     rwa [image_univ, hιW] at this
   exact (h.bijOn_flowOf_Ioi_prod_frontier hZ).comp hmap
 
-/-- **Every point of the cylindrical end flows out of the boundary.** Let `M` be a completion of
-the Liouville domain `W`, with Liouville flow `ψ`, and let `ι : S → M` be a map whose range
-contains the boundary of `W`. Then every point `x ∉ W` is `ψₜ (ι s)` for some `t > 0` and `s`. -/
+/-- *Every point of the cylindrical end flows out of the boundary.* Let {lean}`M` be a completion of
+the Liouville domain {lean}`W`, with Liouville flow $`\psi`, and let $`\iota : S \to M` be a map
+whose range contains the boundary of {lean}`W`. Then every point $`x \notin W` is
+$`\psi_t(\iota(s))` for some $`t > 0` and $`s`. -/
 theorem IsLiouvilleCompletion.exists_flowOf_eq_of_notMem (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hιW : frontier W ⊆ range ι)
     {x : M} (hx : x ∉ W) : ∃ t > 0, ∃ s, flowOf Z t (ι s) = x := by
@@ -127,10 +134,10 @@ variable [TopologicalSpace S] [ChartedSpace H' S]
 namespace IsLiouvilleDomain
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **The Liouville field is transverse to the boundary.** If `ι : S → M` is a differentiable map
-into the boundary of a Liouville domain, then the Liouville field is transverse along `ι`: at
-every point of `S` it does not lie in the image of the differential of `ι`, since it crosses the
-boundary strictly outwards. -/
+/-- *The Liouville field is transverse to the boundary.* If $`\iota : S \to M` is a differentiable
+map into the boundary of a Liouville domain, then the Liouville field is transverse along {lean}`ι`:
+at every point of {lean}`S` it does not lie in the image of the differential of {lean}`ι`, since it
+crosses the boundary strictly outwards. -/
 theorem isTransverseAlong (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
     (hι : MDifferentiable J I ι) (hιW : ∀ s, ι s ∈ frontier W) :
     IsTransverseAlong J Z ι := by
@@ -150,10 +157,10 @@ theorem isTransverseAlong (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interi
   exact (hfc _ (hιW s)).2.ne' h0
 
 omit [FiniteDimensional ℝ E] [T2Space M] in
-/-- **The boundary of a Liouville domain is a contact manifold.** Let `ι : S → M` be a smooth map
-with injective differentials into the boundary of the Liouville domain `W`, from a manifold of one
-dimension less. Then the restriction `ι^* α` of the primitive is a contact form on `S`. The
-Liouville field need not be complete. -/
+/-- *The boundary of a Liouville domain is a contact manifold.* Let $`\iota : S \to M` be a smooth
+map with injective differentials into the boundary of the Liouville domain {lean}`W`, from a
+manifold of one dimension less. Then the restriction $`\iota^* \alpha` of the primitive is a contact
+form on {lean}`S`. The Liouville field need not be complete. -/
 theorem isContactForm_mpullback [IsManifold J 2 S] (h : IsLiouvilleDomain ω α W)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (hιW : ∀ s, ι s ∈ frontier W)
     (hιs : ∀ s, Injective (mfderiv J I ι s)) (hdim : finrank ℝ E' + 1 = finrank ℝ E) :
@@ -166,10 +173,10 @@ theorem isContactForm_mpullback [IsManifold J 2 S] (h : IsLiouvilleDomain ω α 
 
 variable [IsManifold J (⊤ : ℕ∞) S] [BoundarylessManifold J S]
 
-/-- **The Liouville flow-out of the boundary is a local diffeomorphism.** Let `W` be a Liouville
-domain whose Liouville field `Z` is complete, with flow `ψ`, and let `ι : S → M` be a smooth
-immersion into the boundary of `W` of a boundaryless manifold of one dimension less. Then
-`(t, s) ↦ ψₜ (ι s)` is a local diffeomorphism `ℝ × S → M`. -/
+/-- *The Liouville flow-out of the boundary is a local diffeomorphism.* Let {lean}`W` be a Liouville
+domain whose Liouville field {lean}`Z` is complete, with flow $`\psi`, and let $`\iota : S \to M` be
+a smooth immersion into the boundary of {lean}`W` of a boundaryless manifold of one dimension less.
+Then $`(t, s) \mapsto \psi_t(\iota(s))` is a local diffeomorphism $`\mathbb{R} \times S \to M`. -/
 theorem isLocalDiffeomorph_flowOf_comp (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (himm : ∀ s, Injective (mfderiv J I ι s))
@@ -180,10 +187,11 @@ theorem isLocalDiffeomorph_flowOf_comp (h : IsLiouvilleDomain ω α W)
   exact isLocalDiffeomorph_globalFlow_comp hc le_top hZs hι himm
     (h.isTransverseAlong hZ (hι.mdifferentiable (by simp)) hιW) hdim
 
-/-- **The symplectization of the boundary embeds along the Liouville flow.** Let `W` be a
-Liouville domain whose Liouville field is complete, with flow `ψ`, and let `ι : S → M` be a smooth
-injective immersion into the boundary of `W` of a boundaryless manifold of one dimension less.
-Then `(t, s) ↦ ψₜ (ι s)` is an open embedding of `ℝ × S` into `M`. -/
+/-- *The symplectization of the boundary embeds along the Liouville flow.* Let {lean}`W` be a
+Liouville domain whose Liouville field is complete, with flow $`\psi`, and let $`\iota : S \to M` be
+a smooth injective immersion into the boundary of {lean}`W` of a boundaryless manifold of one
+dimension less. Then $`(t, s) \mapsto \psi_t(\iota(s))` is an open embedding of
+$`\mathbb{R} \times S` into {lean}`M`. -/
 theorem isOpenEmbedding_flowOf_comp (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hc : IsCompleteVectorField Z)
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (himm : ∀ s, Injective (mfderiv J I ι s))
@@ -216,11 +224,12 @@ namespace IsLiouvilleCompletion
 
 variable [IsManifold J (⊤ : ℕ∞) S] [BoundarylessManifold J S] [Nonempty S]
 
-/-- **The cylindrical end of a completion is the positive half of the symplectization of the
-boundary.** Let `M` be a completion of the Liouville domain `W`, on a finite-dimensional
-boundaryless manifold, with Liouville flow `ψ`, and let `ι : S → M` be a smooth injective
-immersion onto the boundary of `W`, from a boundaryless manifold of one dimension less. Then
-`(t, s) ↦ ψₜ (ι s)` restricts to a diffeomorphism from `(0, ∞) × S` onto the complement of `W`. -/
+/-- *The cylindrical end of a completion is the positive half of the symplectization of the
+boundary.* Let {lean}`M` be a completion of the Liouville domain {lean}`W`, on a finite-dimensional
+boundaryless manifold, with Liouville flow $`\psi`, and let $`\iota : S \to M` be a smooth injective
+immersion onto the boundary of {lean}`W`, from a boundaryless manifold of one dimension less. Then
+$`(t, s) \mapsto \psi_t(\iota(s))` restricts to a diffeomorphism from $`(0, \infty) \times S` onto
+the complement of {lean}`W`. -/
 noncomputable def cylindricalEndPartialDiffeomorph (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (himm : ∀ s, Injective (mfderiv J I ι s)) (hιinj : Injective ι) (hιW : range ι = frontier W)
@@ -234,7 +243,7 @@ variable (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val =
   (hι : ContMDiff J I (⊤ : ℕ∞) ι) (himm : ∀ s, Injective (mfderiv J I ι s)) (hιinj : Injective ι)
   (hιW : range ι = frontier W) (hdim : finrank ℝ E = finrank ℝ E' + 1)
 
-/-- The diffeomorphism `cylindricalEndPartialDiffeomorph` is the Liouville flow-out of the
+/-- The diffeomorphism {name}`cylindricalEndPartialDiffeomorph` is the Liouville flow-out of the
 boundary. -/
 @[simp]
 theorem coe_cylindricalEndPartialDiffeomorph :
@@ -242,30 +251,31 @@ theorem coe_cylindricalEndPartialDiffeomorph :
       fun p : ℝ × S ↦ flowOf Z p.1 (ι p.2) :=
   IsLocalDiffeomorphOn.coe_partialDiffeomorphOfInjOn ..
 
-/-- The inverse of `cylindricalEndPartialDiffeomorph` is the inverse of the Liouville flow-out of
-the boundary on `(0, ∞) × S`: it sends `ψₜ (ι s)`, `t > 0`, to `(t, s)`. -/
+/-- The inverse of {name}`cylindricalEndPartialDiffeomorph` is the inverse of the Liouville flow-out
+of the boundary on $`(0, \infty) \times S`: it sends $`\psi_t(\iota(s))`, $`t > 0`, to $`(t, s)`. -/
 theorem coe_cylindricalEndPartialDiffeomorph_symm :
     ⇑(h.cylindricalEndPartialDiffeomorph hZ hι himm hιinj hιW hdim).symm =
       invFunOn (fun p : ℝ × S ↦ flowOf Z p.1 (ι p.2)) (Ioi 0 ×ˢ univ) :=
   funext fun _ ↦ IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn_symm_apply ..
 
-/-- The source of `cylindricalEndPartialDiffeomorph` is `(0, ∞) × S`. -/
+/-- The source of {name}`cylindricalEndPartialDiffeomorph` is $`(0, \infty) \times S`. -/
 @[simp]
 theorem cylindricalEndPartialDiffeomorph_source :
     (h.cylindricalEndPartialDiffeomorph hZ hι himm hιinj hιW hdim).source = Ioi 0 ×ˢ univ :=
   IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn_source ..
 
-/-- The target of `cylindricalEndPartialDiffeomorph` is the complement of the Liouville domain. -/
+/-- The target of {name}`cylindricalEndPartialDiffeomorph` is the complement of the Liouville
+domain. -/
 @[simp]
 theorem cylindricalEndPartialDiffeomorph_target :
     (h.cylindricalEndPartialDiffeomorph hZ hι himm hιinj hιW hdim).target = Wᶜ := by
   rw [cylindricalEndPartialDiffeomorph, IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn_target,
     (h.bijOn_flowOf_comp hZ hιinj hιW).image_eq]
 
-/-- **The time coordinate of the end is the logarithm of the radial coordinate.** The inverse of
-`cylindricalEndPartialDiffeomorph` sends a point `x` outside the Liouville domain to
-`(log r(x), s)`, where `r` is the radial coordinate of the completion and `ι s` is the boundary
-point `x` flows out of. -/
+/-- *The time coordinate of the end is the logarithm of the radial coordinate.* The inverse of
+{name}`cylindricalEndPartialDiffeomorph` sends a point {lean}`x` outside the Liouville domain to
+$`(\log r(x), s)`, where $`r` is the radial coordinate of the completion and $`\iota s` is the
+boundary point {lean}`x` flows out of. -/
 theorem cylindricalEndPartialDiffeomorph_symm_apply_fst {x : M} (hx : x ∉ W) :
     ((h.cylindricalEndPartialDiffeomorph hZ hι himm hιinj hιW hdim).symm x).1 =
       Real.log (liouvilleRadialCoordinate Z W x) := by

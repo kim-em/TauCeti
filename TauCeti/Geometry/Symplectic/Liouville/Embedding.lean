@@ -9,64 +9,70 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Geometry.Symplectic.Liouville.LinearAtInfinity
 import TauCeti.Geometry.Manifold.DifferentialForm.Naturality
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact codimension-zero embeddings of Liouville domains
 
-Let `(W, α)` and `(W', α')` be Liouville domains. An **exact codimension-zero embedding** of `W`
-into `W'` is a smooth embedding `φ` of `W` into the interior of `W'`, between manifolds of the
-same dimension, that pulls the Liouville primitive back to the Liouville primitive up to an exact
-form: `φ^* α' = α + dh` for a smooth function `h`, the **primitive** of `φ`. It then pulls
-`ω' = dα'` back to `ω = dα`, so it is a codimension-zero symplectic embedding. These are the maps
-along which symplectic homology has Viterbo's transfer maps `SH(W') → SH(W)`.
+Let $`(W, \alpha)` and $`(W', \alpha')` be Liouville domains. An *exact codimension-zero embedding*
+of $`W` into $`W'` is a smooth embedding $`\varphi` of $`W` into the interior of $`W'`, between
+manifolds of the same dimension, that pulls the Liouville primitive back to the Liouville primitive
+up to an exact form: $`\varphi^* \alpha' = \alpha + dh` for a smooth function $`h`, the *primitive*
+of $`\varphi`. It then pulls $`\omega' = d\alpha'` back to $`\omega = d\alpha`, so it is a
+codimension-zero symplectic embedding. These are the maps along which symplectic homology has
+Viterbo's transfer maps $`\operatorname{SH}(W') \to \operatorname{SH}(W)`.
 
 Liouville domains are realized as compact subsets of ambient manifolds
-(`TauCeti.IsLiouvilleDomain`), and so are these embeddings
-(`TauCeti.IsExactLiouvilleEmbedding`): `φ : M → M'` is a smooth map of the ambient manifolds, a
-local diffeomorphism at every point of `W`, injective on `W`, and carrying `W` into the interior of
-`W'`, and `φ^* α' = α + dh` holds on a neighbourhood of `W`. Apart from the smoothness of `φ`,
-required on the whole ambient manifold, these conditions only involve `φ` near `W`. By compactness
-of `W`, the map `φ` is then an injective local diffeomorphism on an open neighbourhood of `W`
-(`TauCeti.IsExactLiouvilleEmbedding.exists_isOpen_injOn`), that is, a diffeomorphism of that
-neighbourhood onto an open subset of `M'`. As for exact Lagrangian maps, the primitive `h` is part
-of the data: it measures how the embedding shifts actions of periodic orbits.
+({name}`TauCeti.IsLiouvilleDomain`), and so are these embeddings
+({forward}`TauCeti.IsExactLiouvilleEmbedding`): $`\varphi : M \to M'` is a smooth map of the ambient
+manifolds, a local diffeomorphism at every point of $`W`, injective on $`W`, and carrying $`W` into
+the interior of $`W'`, and $`\varphi^* \alpha' = \alpha + dh` holds on a neighbourhood of $`W`.
+Apart from the smoothness of $`\varphi`, required on the whole ambient manifold, these conditions
+only involve $`\varphi` near $`W`. By compactness of $`W`, the map $`\varphi` is then an injective
+local diffeomorphism on an open neighbourhood of $`W`
+({forward}`TauCeti.IsExactLiouvilleEmbedding.exists_isOpen_injOn`), that is, a diffeomorphism of
+that neighbourhood onto an open subset of $`M'`. As for exact Lagrangian maps, the primitive $`h` is
+part of the data: it measures how the embedding shifts actions of periodic orbits.
 
 Exact codimension-zero embeddings compose, with primitives adding along the composition
-(`TauCeti.IsExactLiouvilleEmbedding.comp`), and a Liouville domain lying in the interior of
+({forward}`TauCeti.IsExactLiouvilleEmbedding.comp`), and a Liouville domain lying in the interior of
 another one for the same primitive embeds into it by the identity
-(`TauCeti.isExactLiouvilleEmbedding_id`). For instance, a Liouville domain `W` embeds in this way
-into each truncation `{r ≤ c}`, `c > 1`, of its completion: `W` lies in its interior
-(`TauCeti.IsLiouvilleCompletion.subset_interior_setOf_liouvilleRadialCoordinate_le`), and it is
-again a Liouville domain
-(`TauCeti.IsLiouvilleCompletion.isLiouvilleDomain_setOf_liouvilleRadialCoordinate_le`).
+({forward}`TauCeti.isExactLiouvilleEmbedding_id`). For instance, a Liouville domain $`W` embeds in
+this way into each truncation $`\{r \le c\}`, $`c > 1`, of its completion: $`W` lies in its interior
+({name}`TauCeti.IsLiouvilleCompletion.subset_interior_setOf_liouvilleRadialCoordinate_le`), and it
+is again a Liouville domain
+({name}`TauCeti.IsLiouvilleCompletion.isLiouvilleDomain_setOf_liouvilleRadialCoordinate_le`).
 
-Replacing the one-form `α'` of the target by `α' - dk` for a smooth function `k` replaces the
-primitive `h` by `h - k ∘ φ` (`TauCeti.IsExactLiouvilleEmbedding.sub_mextDerivₗ`), and only the
-germ of the primitive along `W` matters (`TauCeti.IsExactLiouvilleEmbedding.congr_primitive`).
+Replacing the one-form $`\alpha'` of the target by $`\alpha' - dk` for a smooth function $`k`
+replaces the primitive $`h` by $`h - k \circ \varphi`
+({forward}`TauCeti.IsExactLiouvilleEmbedding.sub_mextDerivₗ`), and only the germ of the primitive
+along $`W` matters ({forward}`TauCeti.IsExactLiouvilleEmbedding.congr_primitive`).
 
 ## Main definitions
 
-* `TauCeti.IsExactLiouvilleEmbedding`: exact codimension-zero embeddings, with a specified
+* {forward}`TauCeti.IsExactLiouvilleEmbedding`: exact codimension-zero embeddings, with a specified
   primitive.
 
 ## Main results
 
-* `TauCeti.IsExactLiouvilleEmbedding.eventually_mpullback_mextDeriv_eq`: an exact
-  codimension-zero embedding pulls `dα'` back to `dα` near `W`.
-* `TauCeti.IsExactLiouvilleEmbedding.exists_isOpen_injOn`: it is an injective local
-  diffeomorphism on an open neighbourhood of `W`.
-* `TauCeti.isExactLiouvilleEmbedding_id`, `TauCeti.IsExactLiouvilleEmbedding.comp`: identities
-  and composites.
-* `TauCeti.IsExactLiouvilleEmbedding.sub_mextDerivₗ`,
-  `TauCeti.IsExactLiouvilleEmbedding.congr_primitive`: changing the one-form of the target by an
-  exact form `dk` changes the primitive by `k ∘ φ`, and only the germ of the primitive along the
-  domain matters.
+* {forward}`TauCeti.IsExactLiouvilleEmbedding.eventually_mpullback_mextDeriv_eq`: an exact
+  codimension-zero embedding pulls $`d\alpha'` back to $`d\alpha` near $`W`.
+* {forward}`TauCeti.IsExactLiouvilleEmbedding.exists_isOpen_injOn`: it is an injective local
+  diffeomorphism on an open neighbourhood of $`W`.
+* {forward}`TauCeti.isExactLiouvilleEmbedding_id`,
+  {forward}`TauCeti.IsExactLiouvilleEmbedding.comp`: identities and composites.
+* {forward}`TauCeti.IsExactLiouvilleEmbedding.sub_mextDerivₗ`,
+  {forward}`TauCeti.IsExactLiouvilleEmbedding.congr_primitive`: changing the one-form of the target
+  by an exact form $`dk` changes the primitive by $`k \circ \varphi`, and only the germ of the
+  primitive along the domain matters.
 
 ## References
 
-* C. Viterbo, *Functors and computations in Floer homology with applications. I*, Geom. Funct.
+* C. Viterbo, _Functors and computations in Floer homology with applications. I_, Geom. Funct.
   Anal. 9 (1999), Section 2 (exact embeddings and the transfer map).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Liouville domains and their completions).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953.
@@ -93,11 +99,13 @@ variable {E H M E' H' M' E'' H'' M'' : Type*}
   {h : M → ℝ} {h' : M' → ℝ}
 
 variable (α W α' W') in
-/-- A map `φ : M → M'` is an **exact codimension-zero embedding** of `W ⊆ M`, with one-form `α`,
-into `W' ⊆ M'`, with one-form `α'`, with **primitive** `h : M → ℝ`, when `φ` is smooth, a local
-diffeomorphism at every point of `W`, injective on `W`, and carries `W` into the interior of `W'`,
-and when `h` is smooth and `φ^* α' = α + dh` on a neighbourhood of `W`. It is meant for Liouville
-domains `W` and `W'` with Liouville primitives `α` and `α'` (`TauCeti.IsLiouvilleDomain`). -/
+/-- A map $`\varphi : M \to M'` is an *exact codimension-zero embedding* of $`W \subseteq M`, with
+one-form {lean}`α`, into $`W' \subseteq M'`, with one-form {lean}`α'`, with *primitive*
+$`h : M \to \mathbb{R}`, when {lean}`φ` is smooth, a local diffeomorphism at every point of
+{lean}`W`, injective on {lean}`W`, and carries {lean}`W` into the interior of {lean}`W'`, and when
+{lean}`h` is smooth and $`\varphi^* \alpha' = \alpha + dh` on a neighbourhood of {lean}`W`. It is
+meant for Liouville domains {lean}`W` and {lean}`W'` with Liouville primitives {lean}`α` and
+{lean}`α'` ({name}`TauCeti.IsLiouvilleDomain`). -/
 structure IsExactLiouvilleEmbedding (φ : M → M') (h : M → ℝ) : Prop where
   /-- An exact codimension-zero embedding is a smooth map of the ambient manifolds. -/
   contMDiff : ContMDiff I I' (⊤ : ℕ∞) φ
@@ -109,7 +117,8 @@ structure IsExactLiouvilleEmbedding (φ : M → M') (h : M → ℝ) : Prop where
   mapsTo_interior : MapsTo φ W (interior W')
   /-- The primitive of an exact codimension-zero embedding is smooth. -/
   contMDiff_primitive : ContMDiff I 𝓘(ℝ) (⊤ : ℕ∞) h
-  /-- Near the domain, an exact codimension-zero embedding pulls `α'` back to `α + dh`. -/
+  /-- Near the domain, an exact codimension-zero embedding pulls {lean}`α'` back to $`\alpha + dh`.
+-/
   eventually_mpullback_eq : ∀ᶠ x in 𝓝ˢ W,
     mpullback I I' φ α'.val x = α.val x + mextDeriv (RoughForm.ofFunction I h) x
 
@@ -122,9 +131,9 @@ theorem isExactLiouvilleEmbedding_iff : IsExactLiouvilleEmbedding α W α' W' φ
       hφ.contMDiff_primitive, hφ.eventually_mpullback_eq⟩,
     fun hφ ↦ ⟨hφ.1, hφ.2.1, hφ.2.2.1, hφ.2.2.2.1, hφ.2.2.2.2.1, hφ.2.2.2.2.2⟩⟩
 
-/-- **The identity is an exact embedding.** If `W` lies in the interior of `W'`, then the identity
-of `M` is an exact codimension-zero embedding of `W` into `W'` for the same one-form, with
-primitive `0`. -/
+/-- *The identity is an exact embedding.* If {lean}`W` lies in the interior of $`W'`, then the
+identity of {lean}`M` is an exact codimension-zero embedding of {lean}`W` into $`W'` for the same
+one-form, with primitive $`0`. -/
 theorem isExactLiouvilleEmbedding_id {V : Set M} (hW : W ⊆ interior V) :
     IsExactLiouvilleEmbedding α W α V id 0 where
   contMDiff := contMDiff_id
@@ -143,9 +152,9 @@ namespace IsExactLiouvilleEmbedding
 theorem mapsTo (hφ : IsExactLiouvilleEmbedding α W α' W' φ h) : MapsTo φ W W' :=
   hφ.mapsTo_interior.mono_right interior_subset
 
-/-- **Exact embeddings are symplectic.** Near the domain, an exact codimension-zero embedding
-pulls `dα'` back to `dα`. For Liouville domains, where `dα = ω` and `dα' = ω'`, it pulls the
-symplectic form `ω'` back to `ω`. -/
+/-- *Exact embeddings are symplectic.* Near the domain, an exact codimension-zero embedding pulls
+$`d\alpha'` back to $`d\alpha`. For Liouville domains, where $`d\alpha = \omega` and
+$`d\alpha' = \omega'`, it pulls the symplectic form $`\omega'` back to $`\omega`. -/
 theorem eventually_mpullback_mextDeriv_eq (hφ : IsExactLiouvilleEmbedding α W α' W' φ h) :
     ∀ᶠ x in 𝓝ˢ W, mpullback I I' φ (mextDeriv α'.val) x = mextDeriv α.val x := by
   have hdh : IsSmoothForm I (⊤ : ℕ∞) (mextDeriv (RoughForm.ofFunction I h)) :=
@@ -160,18 +169,19 @@ theorem eventually_mpullback_mextDeriv_eq (hφ : IsExactLiouvilleEmbedding α W 
     mextDeriv_mextDeriv_ofFunction (hφ.contMDiff_primitive.of_le (by simp)), Pi.zero_apply,
     add_zero]
 
-/-- **An exact embedding is an embedding of a neighbourhood.** An exact codimension-zero
-embedding of a compact domain `W` into a Hausdorff manifold is injective, and a local
-diffeomorphism, on an open neighbourhood of `W`. -/
+/-- *An exact embedding is an embedding of a neighbourhood.* An exact codimension-zero
+embedding of a compact domain {lean}`W` into a Hausdorff manifold is injective, and a local
+diffeomorphism, on an open neighbourhood of {lean}`W`. -/
 theorem exists_isOpen_injOn [T2Space M'] (hφ : IsExactLiouvilleEmbedding α W α' W' φ h)
     (hW : IsCompact W) :
     ∃ U, IsOpen U ∧ W ⊆ U ∧ InjOn φ U ∧ IsLocalDiffeomorphOn I I' (⊤ : ℕ∞) φ U :=
   hφ.injOn.exists_isOpen_superset_isLocalDiffeomorphOn hW fun x hx ↦
     hφ.isLocalDiffeomorphOn ⟨x, hx⟩
 
-/-- **Composition of exact embeddings.** If `φ` is an exact codimension-zero embedding of `W`
-into `W'` with primitive `h`, and `φ'` one of `W'` into `W''` with primitive `h'`, then `φ' ∘ φ`
-is one of `W` into `W''`, with primitive `h + h' ∘ φ`. -/
+/-- *Composition of exact embeddings.* If {lean}`φ` is an exact codimension-zero embedding of
+{lean}`W` into {lean}`W'` with primitive {lean}`h`, and {lean}`φ'` one of {lean}`W'` into
+{lean}`W''` with primitive {lean}`h'`, then $`\varphi' \circ \varphi` is one of {lean}`W` into
+{lean}`W''`, with primitive $`h + h' \circ \varphi`. -/
 theorem comp (hφ' : IsExactLiouvilleEmbedding α' W' α'' W'' φ' h')
     (hφ : IsExactLiouvilleEmbedding α W α' W' φ h) :
     IsExactLiouvilleEmbedding α W α'' W'' (φ' ∘ φ) (h + h' ∘ φ) where
@@ -202,10 +212,11 @@ theorem comp (hφ' : IsExactLiouvilleEmbedding α' W' α'' W'' φ' h')
       map_add, Pi.add_apply, hx, mpullback_mextDeriv_ofFunction_apply (hφd x) (hh'd _),
       mextDeriv_ofFunction_add hhd (hh'd.comp hφd), Pi.add_apply, add_assoc]
 
-/-- **Changing the primitive of the target by an exact form.** If `φ` is an exact codimension-zero
-embedding of `W` into `W'` with primitive `h`, and `k` is a smooth function on the ambient manifold
-of `W'`, then `φ` is also one for the one-form `α' - dk` on the target, with primitive `h - k ∘ φ`:
-`φ^* (α' - dk) = α + dh - d(k ∘ φ)`. -/
+/-- *Changing the primitive of the target by an exact form.* If {lean}`φ` is an exact
+codimension-zero embedding of {lean}`W` into {lean}`W'` with primitive {lean}`h`, and {lean}`k` is a
+smooth function on the ambient manifold of {lean}`W'`, then {lean}`φ` is also one for the one-form
+$`\alpha' - dk` on the target, with primitive $`h - k \circ \varphi`:
+$`\varphi^* (\alpha' - dk) = \alpha + dh - d(k \circ \varphi)`. -/
 theorem sub_mextDerivₗ (hφ : IsExactLiouvilleEmbedding α W α' W' φ h)
     (k : C^(⊤ : ℕ∞)⟮I', M'; ℝ⟯) :
     IsExactLiouvilleEmbedding α W (α' - mextDerivₗ I' 0 (SmoothForm.ofFunction k)) W' φ
@@ -226,9 +237,9 @@ theorem sub_mextDerivₗ (hφ : IsExactLiouvilleEmbedding α W α' W' φ h)
     ext v
     simp [mextDeriv_ofFunction, mvfderiv_sub (hhd x) ((hkd.comp hφd) x), add_sub_assoc]
 
-/-- **Only the germ of the primitive along the domain matters.** If `φ` is an exact
-codimension-zero embedding with primitive `h`, then it is one with any smooth primitive `h'` that
-agrees with `h` on a neighbourhood of `W`. -/
+/-- *Only the germ of the primitive along the domain matters.* If {lean}`φ` is an exact
+codimension-zero embedding with primitive {lean}`h`, then it is one with any smooth primitive
+{lean}`h'` that agrees with {lean}`h` on a neighbourhood of {lean}`W`. -/
 theorem congr_primitive {h' : M → ℝ} (hφ : IsExactLiouvilleEmbedding α W α' W' φ h)
     (hh : h =ᶠ[𝓝ˢ W] h') (hh' : ContMDiff I 𝓘(ℝ) (⊤ : ℕ∞) h') :
     IsExactLiouvilleEmbedding α W α' W' φ h' where

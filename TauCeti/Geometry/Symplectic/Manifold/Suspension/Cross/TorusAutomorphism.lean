@@ -10,85 +10,103 @@ public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Cross.Zeta
 import TauCeti.Dynamics.PeriodicPts.PeriodicPair
 import TauCeti.LinearAlgebra.Matrix.CokernelIndex
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit-torus counts of the suspension of a linear automorphism of the two-torus
 
-Let `A ∈ GL(2, ℤ)` act on the torus `T² = Fin 2 → ℝ / pℤ` by a diffeomorphism `φ(y) = A • y`,
-with `det (1 - Aⁿ) ≠ 0` for every `n ≥ 1`, preserving a closed nondegenerate two-form `σ`, and let
-`X_φ = (ℝ / ℤ) × Y_φ` be its symplectic suspension. Let `J` send `∂_s` to the suspension vector
-field along the orbit tori of the periodic orbits of `φ`, each carrying the four-twist weights of
-the label read off from its linearized return map. This file computes Taubes's weighted counts
-`Gr(B)` of the configurations of these orbit tori in every class `B ∈ H₂(X_φ; ℤ)`.
+Let $`A \in \operatorname{GL}(2, \mathbb{Z})` act on the torus
+$`T^2 = \operatorname{Fin} 2 \to \mathbb{R} / p\mathbb{Z}` by a diffeomorphism
+$`\varphi(y) = A \cdot y`, with $`\det (1 - A^n) \ne 0` for every $`n \ge 1`, preserving a closed
+nondegenerate two-form $`\sigma`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` be its symplectic suspension. Let $`J`
+send $`\partial_s` to the suspension vector field along the orbit tori of the periodic orbits of
+$`\varphi`, each carrying the four-twist weights of the label read off from its linearized return
+map. This file computes Taubes's weighted counts $`\operatorname{Gr}(B)` of the configurations of
+these orbit tori in every class $`B \in H_2(X_{\varphi}; \mathbb{Z})`.
 
-Write `[γ₀] ∈ H₁(Y_φ; ℤ)` for the class of the closed orbit of period `1` through the fixed point
-`0`, `j : ℤ² / (1 - A) ℤ² → H₁(Y_φ; ℤ)` for the map induced by the inclusion of the fibre
-(`TauCeti.SmoothMappingTorus.fiberCokernelHom`) and `χ : H₁(Y_φ; ℤ) → H₂(X_φ; ℤ)` for the cross
-map `c ↦ -[ℝ / ℤ] × c` (`TauCeti.SmoothMappingTorus.circleCrossHom`), which sends the class of a
-closed orbit to the class of its orbit torus. The count of each class of `H₁(Y_φ; ℤ)` is the
+Write $`[\gamma_0] \in H_1(Y_{\varphi}; \mathbb{Z})` for the class of the closed orbit of period
+$`1` through the fixed point $`0`,
+$`j : \mathbb{Z}^2 / (1 - A) \mathbb{Z}^2 \to H_1(Y_{\varphi}; \mathbb{Z})` for the map induced by
+the inclusion of the fibre ({name}`TauCeti.SmoothMappingTorus.fiberCokernelHom`) and
+$`\chi : H_1(Y_{\varphi}; \mathbb{Z}) \to H_2(X_{\varphi}; \mathbb{Z})` for the cross map
+$`c \mapsto -[\mathbb{R} / \mathbb{Z}] \times c`
+({name}`TauCeti.SmoothMappingTorus.circleCrossHom`), which sends the class of a closed orbit to the
+class of its orbit torus. The count of each class of $`H_1(Y_{\varphi}; \mathbb{Z})` is the
 coefficient there of the orbit zeta function
-(`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`), and
-for a linear map that coefficient is known
-(`TauCeti.SmoothMappingTorus.coeff_orbitZeta_of_coe_eq_smul`). So:
+({name}`TauCeti.SmoothMappingTorus.intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta`),
+and for a linear map that coefficient is known
+({name}`TauCeti.SmoothMappingTorus.coeff_orbitZeta_of_coe_eq_smul`). So:
 
-* for `k ≥ 1` and every torsion label `c`, `Gr(χ (k [γ₀] - j c)) = [tᵏ] ζ_A / |det (1 - A)|`,
-  where `ζ_A = exp (∑_{n ≥ 1} det (1 - Aⁿ) tⁿ / n)`
-  (`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`);
-* `Gr(B) = 0` at every class `B` not of the form `χ (k [γ₀] - j c)` with `k ≥ 0`
-  (`configurationCount_range_orbitTorus_eq_zero_of_coe_eq_smul`);
-* `Gr(χ (j c)) = 0` for every nonzero torsion label `c`
-  (`configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_zero_of_coe_eq_smul`),
-  while `Gr(0) = 1` is the weight of the empty configuration (`TauCeti.configurationCount_zero`).
+* for $`k \ge 1` and every torsion label $`c`,
+  $`\operatorname{Gr}(\chi(k [\gamma_0] - j(c))) = [t^k] \zeta_A / |\det (1 - A)|`, where
+  $`\zeta_A = \exp (\sum_{n \ge 1} \det (1 - A^n) t^n / n)`
+  ({forward (full := TauCeti.SmoothMappingTorus.intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul)}`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`);
+* $`\operatorname{Gr}(B) = 0` at every class $`B` not of the form $`\chi(k [\gamma_0] - j(c))` with
+  $`k \ge 0`
+  ({forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq_zero_of_coe_eq_smul)}`configurationCount_range_orbitTorus_eq_zero_of_coe_eq_smul`);
+* $`\operatorname{Gr}(\chi(j(c))) = 0` for every nonzero torsion label $`c`
+  ({forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_zero_of_coe_eq_smul)}`configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_zero_of_coe_eq_smul`),
+  while $`\operatorname{Gr}(0) = 1` is the weight of the empty configuration
+  ({name}`TauCeti.configurationCount_zero`).
 
-When `det A = 1`, that is when `φ` preserves orientation, `ζ_A = det (1 - t A) / (1 - t)²` has
-coefficient `det (1 - A) · k` at `tᵏ`, `k ≥ 1`, and the count is an integer that does not depend on
-the torsion label:
+When $`\det A = 1`, that is when $`\varphi` preserves orientation,
+$`\zeta_A = \det (1 - t A) / (1 - t)^2` has coefficient $`\det (1 - A) \cdot k` at $`t^k`,
+$`k \ge 1`, and the count is an integer that does not depend on the torsion label:
 
-* `Gr(χ (k [γ₀] - j c)) = sgn det (1 - A) · k` for `k ≥ 1` and every torsion label `c`
-  (`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`); this is `-k` when
-  `tr A > 2` and `k` when `tr A < -2`
-  (`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_two_lt_trace`,
-  `configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_trace_lt_neg_two`).
+* $`\operatorname{Gr}(\chi(k [\gamma_0] - j(c))) = \operatorname{sgn} \det (1 - A) \cdot k` for
+  $`k \ge 1` and every torsion label $`c`
+  ({forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul)}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`);
+  this is $`-k` when $`\operatorname{tr} A > 2` and $`k` when $`\operatorname{tr} A < -2`
+  ({forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_two_lt_trace)}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_two_lt_trace`,
+  {forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_trace_lt_neg_two)}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_trace_lt_neg_two`).
 
-Summed over the `|det (1 - A)|` torsion labels, the counts in period `k` give
-`det (1 - A) · k`, the coefficient `det (1 - P) (a + 1 - g)` at `a = k` of
-`det (1 - t P) / (1 - t)²` for the action `P = A` of `φ` on the first cohomology of the fibre of
-genus `g = 1` (Ionel–Parker); the statements above keep each torsion label separately.
+Summed over the $`|\det (1 - A)|` torsion labels, the counts in period $`k` give
+$`\det (1 - A) \cdot k`, the coefficient $`\det(1 - P, a + 1 - g)` at $`a = k` of
+$`\det (1 - t P) / (1 - t)^2` for the action $`P = A` of $`\varphi` on the first cohomology of the
+fibre of genus $`g = 1` (Ionel–Parker); the statements above keep each torsion label separately.
 
-For Arnold's cat map `P = !![2, 1; 1, 1]` every iterate is nondegenerate and `det (1 - P) = -1`, so
-the torsion group is trivial, and the counts are those of the series
-`(1 - 3 t + t²) / (1 - t)² = 1 - t - 2 t² - 3 t³ - ⋯` placed on the multiples of the class of the
-orbit torus through `0`: `Gr(χ (n [γ₀])) = -n` for `n ≥ 1`, with vacuum coefficient `Gr(0) = 1`
-(`configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul`), and
-`Gr(B) = 0` at every other class
-(`configurationCount_range_orbitTorus_eq_zero_of_coe_eq_catMapUnit_smul`). These are the counts at a
-block almost complex structure, with the labels prescribed by the return maps; the comparison with
-the determinant signs of the twisted normal operators of the orbit tori is not treated here.
+For Arnold's cat map {forward_lean}`P = !![2, 1; 1, 1]` every iterate is nondegenerate and
+$`\det (1 - P) = -1`, so the torsion group is trivial, and the counts are those of the series
+$`(1 - 3 t + t^2) / (1 - t)^2 = 1 - t - 2 t^2 - 3 t^3 - \cdots` placed on the multiples of the class
+of the orbit torus through $`0`: $`\operatorname{Gr}(\chi(n [\gamma_0])) = -n` for $`n \ge 1`, with
+vacuum coefficient $`\operatorname{Gr}(0) = 1`
+({forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul)}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul`),
+and $`\operatorname{Gr}(B) = 0` at every other class
+({forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq_zero_of_coe_eq_catMapUnit_smul)}`configurationCount_range_orbitTorus_eq_zero_of_coe_eq_catMapUnit_smul`).
+These are the counts at a block almost complex structure, with the labels prescribed by the return
+maps; the comparison with the determinant signs of the twisted normal operators of the orbit tori is
+not treated here.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.`
-  `intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`: the count
-  of the orbit tori in the class `χ (k [γ₀] - j c)`, `k ≥ 1`, is `[tᵏ] ζ_A / |det (1 - A)|`.
-* `TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq_zero_of_coe_eq_smul`: it
-  vanishes at every class not of this form.
-* `TauCeti.SmoothMappingTorus.`
-  `configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_zero_of_coe_eq_smul`: it
-  vanishes at the classes of the nonzero torsion labels.
-* `TauCeti.SmoothMappingTorus.`
-  `configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`: for `det A = 1`
-  the count in the class `χ (k [γ₀] - j c)`, `k ≥ 1`, is the integer `sgn det (1 - A) · k`.
-* `TauCeti.SmoothMappingTorus.`
-  `configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul`,
-  `TauCeti.SmoothMappingTorus.`
-  `configurationCount_range_orbitTorus_eq_zero_of_coe_eq_catMapUnit_smul`:
-  for the cat map the counts are `1, -1, -2, -3, …` on the multiples of `χ [γ₀]` and `0` elsewhere.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul)}`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`:
+  the count of the orbit tori in the class $`\chi(k [\gamma_0] - j(c))`, $`k \ge 1`, is
+  $`[t^k] \zeta_A / |\det (1 - A)|`.
+* {forward}`TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq_zero_of_coe_eq_smul`:
+  it vanishes at every class not of this form.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_zero_of_coe_eq_smul)}`configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_zero_of_coe_eq_smul`:
+  it vanishes at the classes of the nonzero torsion labels.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul)}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`:
+  for $`\det A = 1` the count in the class $`\chi(k [\gamma_0] - j(c))`, $`k \ge 1`, is the integer
+  $`\operatorname{sgn} \det (1 - A) \cdot k`.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul)}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul`,
+  {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.configurationCount_range_orbitTorus_eq_zero_of_coe_eq_catMapUnit_smul)}`configurationCount_range_orbitTorus_eq_zero_of_coe_eq_catMapUnit_smul`:
+  for the cat map the counts are $`1, -1, -2, -3, \ldots` on the multiples of $`\chi [\gamma_0]` and
+  $`0` elsewhere.
 
 ## References
 
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158 (the Gromov series of a mapping torus is its Lefschetz zeta function, Theorem 0.1).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
 -/
 
@@ -133,9 +151,9 @@ variable {p : ℝ} [Fact (0 < p)] {A : GL (Fin 2) ℤ}
         then 1 else 0))
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- The count of the orbit tori in each class `χ c` is, over `ℚ`, the coefficient at `c` of the
-orbit zeta function, for the suspension of a linear automorphism of the two-torus with
-nondegenerate iterates. -/
+/-- The count of the orbit tori in each class $`\chi c` is, over $`\mathbb{Q}`, the coefficient at
+{lean}`c` of the orbit zeta function, for the suspension of a linear automorphism of the two-torus
+with nondegenerate iterates. -/
 private theorem intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_coe_eq_smul
     (hφ : ⇑φ = fun y ↦ A • y) (hA : ∀ n, 0 < n → (1 - (A : Matrix (Fin 2) (Fin 2) ℤ) ^ n).det ≠ 0)
     (c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) :
@@ -155,16 +173,18 @@ private theorem intCast_configurationCount_circleCrossHom_eq_coeff_orbitZeta_of_
     hfin (by simp) hσn hw ℚ c
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The orbit-torus counts of the suspension of a linear torus automorphism.** Let `A ∈ GL(2, ℤ)`
-act on the torus `Fin 2 → ℝ / pℤ` by a diffeomorphism `φ(y) = A • y` preserving a closed
-nondegenerate two-form, with `det (1 - Aⁿ) ≠ 0` for every `n ≥ 1`, and let `x i` be points of least
-periods `d i`, one on each periodic orbit of `φ`. Let each orbit torus carry the four-twist weights
-of the label read off from its linearized return map, and `J` send `∂_s` to the suspension vector
-field along the orbit tori. For `k ≥ 1` and every class `c ∈ ℤ² / (1 - A) ℤ²`, the weighted count
-of the configurations of the orbit tori in the class `χ (k [γ₀] - j c)` is
-`[tᵏ] ζ_A / |det (1 - A)|`, where `ζ_A = exp (∑_{n ≥ 1} det (1 - Aⁿ) tⁿ / n)`, `[γ₀]` is the class
-of the closed orbit of period `1` through `0` and `j` is
-`TauCeti.SmoothMappingTorus.fiberCokernelHom`. -/
+/-- *The orbit-torus counts of the suspension of a linear torus automorphism.* Let
+$`A \in \operatorname{GL}(2, \mathbb{Z})` act on the torus
+$`\operatorname{Fin} 2 \to \mathbb{R} / p\mathbb{Z}` by a diffeomorphism $`\varphi(y) = A \cdot y`
+preserving a closed nondegenerate two-form, with $`\det (1 - A^n) \ne 0` for every $`n \ge 1`, and
+let $`x(i)` be points of least periods $`d(i)`, one on each periodic orbit of {lean}`φ`. Let each
+orbit torus carry the four-twist weights of the label read off from its linearized return map, and
+{lean}`J` send $`\partial_s` to the suspension vector field along the orbit tori. For $`k \ge 1` and
+every class $`c \in \mathbb{Z}^2 / (1 - A) \mathbb{Z}^2`, the weighted count of the configurations
+of the orbit tori in the class $`\chi(k [\gamma_0] - j(c))` is $`[t^k] \zeta_A / |\det (1 - A)|`,
+where $`\zeta_A = \exp (\sum_{n \ge 1} \det (1 - A^n) t^n / n)`, $`[\gamma_0]` is the class of the
+closed orbit of period $`1` through $`0` and $`j` is
+{name}`TauCeti.SmoothMappingTorus.fiberCokernelHom`. -/
 theorem intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul
     (hφ : ⇑φ = fun y ↦ A • y) (hA : ∀ n, 0 < n → (1 - (A : Matrix (Fin 2) (Fin 2) ℤ) ^ n).det ≠ 0)
     (c : (Fin 2 → ℤ) ⧸
@@ -184,12 +204,12 @@ theorem intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_
     Algebra.algebraMap_self, RingHom.id_apply]
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The orbit-torus counts of the suspension of a linear torus automorphism vanish off the
-orbit classes.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`, the weighted
-count of the configurations of the orbit tori vanishes at every class `B ∈ H₂(X_φ; ℤ)` that is not
-of the form `χ (k [γ₀] - j c)` with `k ≥ 0`. -/
+/-- *The orbit-torus counts of the suspension of a linear torus automorphism vanish off the orbit
+classes.* Under the hypotheses of {name}`TauCeti.SmoothMappingTorus`.
+{name}`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`, the
+weighted count of the configurations of the orbit tori vanishes at every class
+$`B \in H_2(X_{\varphi}; \mathbb{Z})` that is not of the form $`\chi(k [\gamma_0] - j(c))` with
+$`k \ge 0`. -/
 theorem configurationCount_range_orbitTorus_eq_zero_of_coe_eq_smul
     (hφ : ⇑φ = fun y ↦ A • y) (hA : ∀ n, 0 < n → (1 - (A : Matrix (Fin 2) (Fin 2) ℤ) ^ n).det ≠ 0)
     {B : secondHomology (UnitAddCircle × SmoothMappingTorus φ)}
@@ -209,14 +229,13 @@ theorem configurationCount_range_orbitTorus_eq_zero_of_coe_eq_smul
   · exact configurationCount_eq_zero_of_notMem_range_circleCrossHom hxd hd hmin hJ hBχ
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The orbit-torus counts of the suspension of a linear torus automorphism vanish at the
-nonzero torsion classes.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`, the
-weighted count of the configurations of the orbit tori vanishes in the class `χ (j c)` of every
-nonzero torsion label `c`. With the count `Gr(0) = 1` of the empty configuration
-(`TauCeti.configurationCount_zero`), this determines the counts in the classes `χ (j c)` of time
-period `0`. -/
+/-- *The orbit-torus counts of the suspension of a linear torus automorphism vanish at the nonzero
+torsion classes.* Under the hypotheses of {name}`TauCeti.SmoothMappingTorus`.
+{name}`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`, the
+weighted count of the configurations of the orbit tori vanishes in the class $`\chi(j(c))` of every
+nonzero torsion label {lean}`c`. With the count $`\operatorname{Gr}(0) = 1` of the empty
+configuration ({name}`TauCeti.configurationCount_zero`), this determines the counts in the classes
+$`\chi(j(c))` of time period $`0`. -/
 theorem configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_zero_of_coe_eq_smul
     (hφ : ⇑φ = fun y ↦ A • y) (hA : ∀ n, 0 < n → (1 - (A : Matrix (Fin 2) (Fin 2) ℤ) ^ n).det ≠ 0)
     {c : (Fin 2 → ℤ) ⧸
@@ -231,14 +250,14 @@ theorem configurationCount_range_orbitTorus_circleCrossHom_fiberCokernelHom_eq_z
   exact_mod_cast h
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The integral orbit-torus counts of the suspension of an area-preserving linear torus
-automorphism.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`, if moreover
-`det A = 1`, then for `k ≥ 1` and every torsion label `c ∈ ℤ² / (1 - A) ℤ²` the weighted count of
-the configurations of the orbit tori in the class `χ (k [γ₀] - j c)` is `sgn det (1 - A) · k`.
-Every torsion label receives the same count, and the `|det (1 - A)|` labels together receive
-`det (1 - A) · k`, the coefficient of `tᵏ` in `ζ_A = det (1 - t A) / (1 - t)²`. -/
+/-- *The integral orbit-torus counts of the suspension of an area-preserving linear torus
+automorphism.* Under the hypotheses of {name}`TauCeti.SmoothMappingTorus`.
+{name}`intCast_configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul`, if
+moreover $`\det A = 1`, then for $`k \ge 1` and every torsion label
+$`c \in \mathbb{Z}^2 / (1 - A) \mathbb{Z}^2` the weighted count of the configurations of the orbit
+tori in the class $`\chi(k [\gamma_0] - j(c))` is $`\operatorname{sgn} \det (1 - A) \cdot k`. Every
+torsion label receives the same count, and the $`|\det (1 - A)|` labels together receive
+$`\det (1 - A) \cdot k`, the coefficient of $`t^k` in $`\zeta_A = \det (1 - t A) / (1 - t)^2`. -/
 theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul
     (hφ : ⇑φ = fun y ↦ A • y) (hA₁ : (A : Matrix (Fin 2) (Fin 2) ℤ).det = 1)
     (hA : ∀ n, 0 < n → (1 - (A : Matrix (Fin 2) (Fin 2) ℤ) ^ n).det ≠ 0)
@@ -265,13 +284,12 @@ theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_s
   ring
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The integral orbit-torus counts of the suspension of a positive hyperbolic linear torus
-automorphism.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul` without the
-nondegeneracy of the iterates, if `tr A > 2`, then for `k ≥ 1` and every torsion label
-`c` the weighted count of the configurations of the orbit tori in the class `χ (k [γ₀] - j c)` is
-`-k`, since `det (1 - A) = 2 - tr A < 0`. -/
+/-- *The integral orbit-torus counts of the suspension of a positive hyperbolic linear torus
+automorphism.* Under the hypotheses of {name}`TauCeti.SmoothMappingTorus`.
+{name}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul` without the
+nondegeneracy of the iterates, if $`\operatorname{tr} A > 2`, then for $`k \ge 1` and every torsion
+label {lean}`c` the weighted count of the configurations of the orbit tori in the class
+$`\chi(k [\gamma_0] - j(c))` is $`-k`, since $`\det (1 - A) = 2 - \operatorname{tr} A < 0`. -/
 theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_two_lt_trace
     (hφ : ⇑φ = fun y ↦ A • y) (hA₁ : (A : Matrix (Fin 2) (Fin 2) ℤ).det = 1)
     (htr : 2 < (A : Matrix (Fin 2) (Fin 2) ℤ).trace)
@@ -290,13 +308,12 @@ theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_two_lt_t
   simp
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The integral orbit-torus counts of the suspension of a negative hyperbolic linear torus
-automorphism.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul` without the
-nondegeneracy of the iterates, if `tr A < -2`, then for `k ≥ 1` and every torsion label
-`c` the weighted count of the configurations of the orbit tori in the class `χ (k [γ₀] - j c)` is
-`k`, since `det (1 - A) = 2 - tr A > 0`. -/
+/-- *The integral orbit-torus counts of the suspension of a negative hyperbolic linear torus
+automorphism.* Under the hypotheses of {name}`TauCeti.SmoothMappingTorus`.
+{name}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_coe_eq_smul` without the
+nondegeneracy of the iterates, if $`\operatorname{tr} A < -2`, then for $`k \ge 1` and every torsion
+label {lean}`c` the weighted count of the configurations of the orbit tori in the class
+$`\chi(k [\gamma_0] - j(c))` is {lean}`k`, since $`\det (1 - A) = 2 - \operatorname{tr} A > 0`. -/
 theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_trace_lt_neg_two
     (hφ : ⇑φ = fun y ↦ A • y) (hA₁ : (A : Matrix (Fin 2) (Fin 2) ℤ).det = 1)
     (htr : (A : Matrix (Fin 2) (Fin 2) ℤ).trace < -2)
@@ -315,14 +332,15 @@ theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_sub_of_trace_lt
   simp
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The orbit-torus counts of the suspension of Arnold's cat map.** Let `φ` be the cat map
-`y ↦ P • y` of the torus `Fin 2 → ℝ / pℤ`, `P = !![2, 1; 1, 1]`, preserving a closed nondegenerate
-two-form, and let `x i` be points of least periods `d i`, one on each periodic orbit of `φ`. Let
-each orbit torus carry the four-twist weights of the label read off from its linearized return map,
-and `J` send `∂_s` to the suspension vector field along the orbit tori. Then the weighted count of
-the configurations of the orbit tori in the class `χ (n [γ₀])` is `1` for `n = 0` and `-n` for
-`n ≥ 1`, the coefficients of `(1 - 3 t + t²) / (1 - t)² = 1 - t - 2 t² - 3 t³ - ⋯`, where `[γ₀]` is
-the class of the closed orbit of period `1` through `0`. -/
+/-- *The orbit-torus counts of the suspension of Arnold's cat map.* Let {lean}`φ` be the cat map
+$`y \mapsto P \cdot y` of the torus $`\operatorname{Fin} 2 \to \mathbb{R} / p\mathbb{Z}`,
+{forward_lean}`P = !![2, 1; 1, 1]`, preserving a closed nondegenerate two-form, and let $`x(i)` be
+points of least periods $`d(i)`, one on each periodic orbit of {lean}`φ`. Let each orbit torus carry
+the four-twist weights of the label read off from its linearized return map, and {lean}`J` send
+$`\partial_s` to the suspension vector field along the orbit tori. Then the weighted count of the
+configurations of the orbit tori in the class $`\chi (n [\gamma_0])` is $`1` for $`n = 0` and $`-n`
+for $`n \ge 1`, the coefficients of $`(1 - 3 t + t^2) / (1 - t)^2 = 1 - t - 2 t^2 - 3 t^3 - \cdots`,
+where $`[\gamma_0]` is the class of the closed orbit of period $`1` through $`0`. -/
 theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul
     (hφ : ⇑φ = fun y ↦ catMapUnit • y) (n : ℕ) :
     configurationCount Disjoint (embeddedCurveClass J) w
@@ -340,12 +358,12 @@ theorem configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMa
     rwa [map_zero, sub_zero] at h
 
 include hxd hd hmin hrep hJ hpos hfin hσn hw in
-/-- **The orbit-torus counts of the suspension of the cat map vanish off the multiples of the
-fixed orbit.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.`
-`configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul`, the weighted
-count of the configurations of the orbit tori vanishes at every class `B ∈ H₂(X_φ; ℤ)` that is not
-of the form `χ (n [γ₀])` with `n ≥ 0`. -/
+/-- *The orbit-torus counts of the suspension of the cat map vanish off the multiples of the fixed
+orbit.* Under the hypotheses of {name}`TauCeti.SmoothMappingTorus`.
+{name}`configurationCount_range_orbitTorus_circleCrossHom_nsmul_of_coe_eq_catMapUnit_smul`, the
+weighted count of the configurations of the orbit tori vanishes at every class
+$`B \in H_2(X_{\varphi}; \mathbb{Z})` that is not of the form $`\chi (n [\gamma_0])` with
+$`n \ge 0`. -/
 theorem configurationCount_range_orbitTorus_eq_zero_of_coe_eq_catMapUnit_smul
     (hφ : ⇑φ = fun y ↦ catMapUnit • y)
     {B : secondHomology (UnitAddCircle × SmoothMappingTorus φ)}

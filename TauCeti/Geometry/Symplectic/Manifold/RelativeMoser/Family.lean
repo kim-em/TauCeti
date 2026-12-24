@@ -9,53 +9,59 @@ public import TauCeti.Geometry.Symplectic.Manifold.Moser
 public import TauCeti.Geometry.Symplectic.Manifold.Opens
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.RelativePoincare
 import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family.Closed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moser's lemma relative to a submanifold
 
-Let `σ` be a smooth two-form on `ℝ × M` whose slices `σ_t = ι_t^* σ` are symplectic, and let
-`f : Q → M` be a smooth embedding along which the family does not move: the velocity
-`∂_t σ_t = ι_t^* L_{∂_t} σ` pulls back to zero along `f`, that is, `f^* σ_t` does not depend on
-`t`. This file proves Moser's lemma for this family relative to the image of `f`
-(`TauCeti.SmoothTwoForm.exists_opens_mpullback_timeDependentFlowOf_apply_eq`). Every open
-neighbourhood `O` of `f(Q)` contains an open neighbourhood `W` of `f(Q)` carrying a smooth
-time-dependent vector field `X` with these properties:
+Let $`\sigma` be a smooth two-form on $`\mathbb{R} \times M` whose slices
+$`\sigma_t = \iota_t^* \sigma` are symplectic, and let $`f : Q \to M` be a smooth embedding along
+which the family does not move: the velocity
+$`\partial_t \sigma_t = \iota_t^* L_{\partial_t} \sigma` pulls back to zero along $`f`, that is,
+$`f^* \sigma_t` does not depend on $`t`. This file proves Moser's lemma for this family relative to
+the image of $`f`
+({forward}`TauCeti.SmoothTwoForm.exists_opens_mpullback_timeDependentFlowOf_apply_eq`). Every open
+neighbourhood $`O` of $`f(Q)` contains an open neighbourhood $`W` of $`f(Q)` carrying a smooth
+time-dependent vector field $`X` with these properties:
 
-* `X_t` vanishes at every point of `f(Q)`, at every time, so the time-dependent flow `φ_{s,t}` of
-  `X` is defined at every point of `f(Q)` for all times and fixes it;
-* wherever the flow `φ_{s,t}` is defined, it pulls the restriction of `σ_t` to `W` back to the
-  restriction of `σ_s`: `(φ_{s,t}^* σ_t)ₓ = (σ_s)ₓ`.
+* $`X_t` vanishes at every point of $`f(Q)`, at every time, so the time-dependent flow
+  $`\varphi_{s,t}` of $`X` is defined at every point of $`f(Q)` for all times and fixes it;
+* wherever the flow $`\varphi_{s,t}` is defined, it pulls the restriction of $`\sigma_t` to $`W`
+  back to the restriction of $`\sigma_s`: $`(\varphi_{s,t}^* \sigma_t)_x = (\sigma_s)_x`.
 
-No compactness of `Q` or of `M`, and no completeness of the flow, is assumed: the conclusion holds
-along the domain of the flow, which is open and contains every `((s, t), f q)`. The parent module
-`TauCeti.Geometry.Symplectic.Manifold.RelativeMoser` treats instead the affine path between two
-forms near a compact submanifold.
+No compactness of $`Q` or of $`M`, and no completeness of the flow, is assumed: the conclusion holds
+along the domain of the flow, which is open and contains every $`((s, t), f(q))`. The parent module
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.RelativeMoser` treats instead the affine path
+between two forms near a compact submanifold.
 
-The proof feeds relative primitives of the velocity into Moser's field. The slices of the
-velocity are closed, since the slices of `σ` are
-(`TauCeti.SmoothForm.isClosed_mpullback_prodMk_timeDeriv`), and they pull back to zero along `f`.
-By the relative Poincaré lemma for families near an embedded submanifold
-(`TauCeti.SmoothEmbedding.exists_isSmoothForm_family_relative_primitive`), on a tubular
-neighbourhood `W ⊆ O` of `f(Q)` they are the exterior derivatives `dβ_t` of the slices of a
-smooth one-form `β` on `ℝ × W` which vanishes at every point `(t, f q)`. Moser's lemma along the
-domain of the flow
-(`TauCeti.SmoothTwoForm.exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq`), applied to
-the restriction of `σ` to `ℝ × W` and the primitives `β_t`, gives the Moser field
-`X_t = (σ_t♭)⁻¹ (-β_t)` on `W`: it is smooth in `(t, x)`, its flow pulls `σ_t` back to `σ_s`
-wherever it is defined, and it vanishes where `β_t` does, on `f(Q)`.
+The proof feeds relative primitives of the velocity into Moser's field. The slices of the velocity
+are closed, since the slices of $`\sigma` are
+({name}`TauCeti.SmoothForm.isClosed_mpullback_prodMk_timeDeriv`), and they pull back to zero along
+$`f`. By the relative Poincaré lemma for families near an embedded submanifold
+({name}`TauCeti.SmoothEmbedding.exists_isSmoothForm_family_relative_primitive`), on a tubular
+neighbourhood $`W \subseteq O` of $`f(Q)` they are the exterior derivatives $`d\beta_t` of the
+slices of a smooth one-form $`\beta` on $`\mathbb{R} \times W` which vanishes at every point
+$`(t, f(q))`. Moser's lemma along the domain of the flow
+({name}`TauCeti.SmoothTwoForm.exists_contMDiff_mpullback_timeDependentFlowOf_apply_eq`), applied to
+the restriction of $`\sigma` to $`\mathbb{R} \times W` and the primitives $`\beta_t`, gives the
+Moser field $`X_t = (\sigma_t^\flat)^{-1}(-\beta_t)` on $`W`: it is smooth in $`(t, x)`, its flow
+pulls $`\sigma_t` back to $`\sigma_s` wherever it is defined, and it vanishes where $`\beta_t` does,
+on $`f(Q)`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_opens_mpullback_timeDependentFlowOf_apply_eq`: Moser's lemma for a
-  family of symplectic forms which does not move along an embedded submanifold, with a Moser
-  flow fixing the submanifold.
+* {forward}`TauCeti.SmoothTwoForm.exists_opens_mpullback_timeDependentFlowOf_apply_eq`: Moser's
+  lemma for a family of symplectic forms which does not move along an embedded submanifold, with a
+  Moser flow fixing the submanifold.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Proposition 6.8 and Theorem 7.4 (the relative Poincaré lemma and the relative
   Moser theorem).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser isotopy).
 -/
 
@@ -78,13 +84,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ EQ HQ} [IQ.Boundaryless]
   [TopologicalSpace Q] [ChartedSpace HQ Q] [IsManifold IQ ∞ Q]
 
-/-- **Moser's lemma relative to a submanifold.** Let `σ` be a smooth two-form on `ℝ × M` whose
-slices `σ_t` are symplectic, and let `f : Q → M` be a smooth embedding along which the velocity of
-the slices pulls back to zero, `f^* (ι_t^* L_{∂_t} σ) = 0` for every `t`. Then every open
-neighbourhood `O` of `f(Q)` contains an open neighbourhood `W` of `f(Q)` with a smooth
-time-dependent vector field `X` on `W` that vanishes on `f(Q)` at all times, whose time-dependent
-flow `φ_{s,t}` is defined on `f(Q)` and fixes it, and which pulls the restriction of `σ_t` to `W`
-back to that of `σ_s` at every point `x` of `W` where `φ_{s,t} x` is defined. -/
+/-- *Moser's lemma relative to a submanifold.* Let {lean}`σ` be a smooth two-form on
+$`\mathbb{R} \times M` whose slices $`\sigma_t` are symplectic, and let $`f : Q \to M` be a smooth
+embedding along which the velocity of the slices pulls back to zero,
+$`f^* (\iota_t^* L_{\partial_t} \sigma) = 0` for every $`t`. Then every open neighbourhood {lean}`O`
+of $`f(Q)` contains an open neighbourhood $`W` of $`f(Q)` with a smooth time-dependent vector field
+$`X` on $`W` that vanishes on $`f(Q)` at all times, whose time-dependent flow $`\varphi_{s,t}` is
+defined on $`f(Q)` and fixes it, and which pulls the restriction of $`\sigma_t` to $`W` back to that
+of $`\sigma_s` at every point $`x` of $`W` where $`\varphi_{s,t} x` is defined. -/
 theorem exists_opens_mpullback_timeDependentFlowOf_apply_eq (f : SmoothEmbedding IQ I ∞ Q M)
     (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 2)
     (hσ : ∀ t, IsSymplectic

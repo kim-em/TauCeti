@@ -10,41 +10,45 @@ public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis
 
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Involutivity of the eigenbundles of an almost complex structure
 
-Let `J` be a smooth almost complex structure on a finite-dimensional manifold `M`. Its
-complex-linear extension to the complexified tangent spaces `ℂ ⊗[ℝ] T_x M` splits them into the
-`i`-eigenspaces `T^(1,0)_x M` and the `-i`-eigenspaces `T^(0,1)_x M`. These eigenbundles are
-complex distributions, and this file proves that each of them is involutive for the complex Lie
-bracket of complex vector fields exactly when the Nijenhuis tensor `N_J` vanishes. Involutivity of
-`T^(0,1) M` is the form of the integrability condition used in the Newlander–Nirenberg theorem
-(not proved here), which says that `J` is induced by a complex atlas exactly when `N_J = 0`.
+Let $`J` be a smooth almost complex structure on a finite-dimensional manifold $`M`. Its
+complex-linear extension to the complexified tangent spaces $`\mathbb{C} \otimes_{\mathbb{R}} T_x M`
+splits them into the $`i`-eigenspaces $`T^{1,0}_x M` and the $`-i`-eigenspaces $`T^{0,1}_x M`. These
+eigenbundles are complex distributions, and this file proves that each of them is involutive for the
+complex Lie bracket of complex vector fields exactly when the Nijenhuis tensor $`N_J` vanishes.
+Involutivity of $`T^{0,1} M` is the form of the integrability condition used in the
+Newlander–Nirenberg theorem (not proved here), which says that $`J` is induced by a complex atlas
+exactly when $`N_J = 0`.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_I_iff`:
-  `T^(1,0) M` is involutive exactly when `N_J = 0`.
-* `TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff`:
-  `T^(0,1) M` is involutive exactly when `N_J = 0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_I_iff`:
+  $`T^{1,0} M` is involutive exactly when $`N_J = 0`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isInvolutiveComplexDistribution_eigenspace_neg_I_iff`:
+  $`T^{0,1} M` is involutive exactly when $`N_J = 0`.
 
 ## Implementation notes
 
-The local sections of `T^(1,0) M` are the complex vector fields `X - i J X` for real vector fields
-`X` (`TauCeti.AlmostComplexStructure.one_tmul_add_I_tmul_mem_eigenspace_baseChange_I_iff`). With
-`B = [X, Y]`, `A = [JX, JY]`, `C = [JX, Y]` and `D = [X, JY]`, the complex Lie bracket of
-`X - i J X` and `Y - i J Y` is `(B - A) - i (C + D)`, which is again of this form exactly when
-`J (B - A) = C + D`; applying `J`, this says `A - B - J C - J D = 0`, that is,
-`N_J(X, Y) = 0`. The case of `T^(0,1) M` is the case of `T^(1,0) M` for the almost complex
-structure `-J` (`TauCeti.AlmostComplexStructure.eigenspace_neg_baseChange_I`), which has the same
-Nijenhuis tensor.
+The local sections of $`T^{1,0} M` are the complex vector fields $`X - i J X` for real vector fields
+$`X` ({name}`TauCeti.AlmostComplexStructure.one_tmul_add_I_tmul_mem_eigenspace_baseChange_I_iff`).
+With $`B = [X, Y]`, $`A = [JX, JY]`, $`C = [JX, Y]` and $`D = [X, JY]`, the complex Lie bracket of
+$`X - i J X` and $`Y - i J Y` is $`(B - A) - i(C + D)`, which is again of this form exactly when
+$`J(B - A) = C + D`; applying $`J`, this says $`A - B - J C - J D = 0`, that is, $`N_J(X, Y) = 0`.
+The case of $`T^{0,1} M` is the case of $`T^{1,0} M` for the almost complex structure $`-J`
+({name}`TauCeti.AlmostComplexStructure.eigenspace_neg_baseChange_I`), which has the same Nijenhuis
+tensor.
 
 ## References
 
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 2.6.
-* Shoshichi Kobayashi and Katsumi Nomizu, *Foundations of Differential Geometry*, Vol. II,
+* Shoshichi Kobayashi and Katsumi Nomizu, _Foundations of Differential Geometry_, Vol. II,
   Interscience, 1969, Chapter IX, Section 2.
 -/
 
@@ -60,8 +64,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   (J : SmoothAlmostComplexStructure I M)
 
-/-- The complex Lie bracket of the sections `X - i J X` and `Y - i J Y` of `T^(1,0) M` lies in
-`T^(1,0)_x M` exactly when `N_J(X, Y)` vanishes at `x`. -/
+/-- The complex Lie bracket of the sections $`X - i J X` and $`Y - i J Y` of $`T^{1,0} M` lies in
+$`T^{1,0}_x M` exactly when $`N_J(X, Y)` vanishes at {lean}`x`. -/
 private lemma complexMlieBracket_mem_eigenspace_I_iff {X Y : Π x : M, TangentSpace I x} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x) :
     complexMlieBracket I (fun y ↦ (1 : ℂ) ⊗ₜ[ℝ] X y + Complex.I ⊗ₜ[ℝ] (-J) y (X y))
@@ -90,8 +94,8 @@ private lemma complexMlieBracket_mem_eigenspace_I_iff {X Y : Π x : M, TangentSp
     simp only [map_sub, apply_apply, map_zero] at hJ
     linear_combination (norm := module) -hJ
 
-/-- **Integrability of `T^(1,0)`.** The eigenbundle `T^(1,0) M` of the `i`-eigenspaces of the
-complexified almost complex structure is involutive exactly when the Nijenhuis tensor of `J`
+/-- *Integrability of $`T^{1,0}`.* The eigenbundle $`T^{1,0} M` of the $`i`-eigenspaces of the
+complexified almost complex structure is involutive exactly when the Nijenhuis tensor of {lean}`J`
 vanishes. -/
 theorem isInvolutiveComplexDistribution_eigenspace_I_iff :
     IsInvolutiveComplexDistribution I
@@ -143,8 +147,8 @@ theorem isInvolutiveComplexDistribution_eigenspace_I_iff :
       ((hWre x hx).mdifferentiableAt (hU.mem_nhds hx))).2 ?_
     simp [hN]
 
-/-- **Integrability of `T^(0,1)`.** The eigenbundle `T^(0,1) M` of the `-i`-eigenspaces of the
-complexified almost complex structure is involutive exactly when the Nijenhuis tensor of `J`
+/-- *Integrability of $`T^{0,1}`.* The eigenbundle $`T^{0,1} M` of the $`-i`-eigenspaces of the
+complexified almost complex structure is involutive exactly when the Nijenhuis tensor of {lean}`J`
 vanishes. -/
 theorem isInvolutiveComplexDistribution_eigenspace_neg_I_iff :
     IsInvolutiveComplexDistribution I

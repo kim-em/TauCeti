@@ -13,92 +13,105 @@ public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 public import TauCeti.Analysis.Normed.Module.Alternating.TopDegree
 
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville measure of a symplectic manifold
 
-Let `σ` be a smooth two-form on a manifold `M` modelled on a space of dimension `2 * n`. The
-**Liouville measure** of `σ` (`TauCeti.SmoothTwoForm.liouvilleMeasure σ n`) is the measure
-`|σⁿ / n!|` of its symplectic volume form: in each chart it is Lebesgue measure weighted by the
-absolute value of the coefficient of `σⁿ / n!`
-(`TauCeti.SmoothTwoForm.liouvilleMeasure_apply_of_subset`), where `σⁿ / n!` is normalized to take
-the value `1` on Darboux bases. The measure is built on the Borel `σ`-algebra of any Lindelöf
-manifold, uses no orientation and no Riemannian metric, and allows boundary and corners.
+Let $`\sigma` be a smooth two-form on a manifold $`M` modelled on a space of dimension $`2 \cdot n`.
+The *Liouville measure* of $`\sigma`
+({forward_lean}`TauCeti.SmoothTwoForm.liouvilleMeasure n σ`) is the measure $`|\sigma^n / n!|` of
+its symplectic volume form: in each chart it is Lebesgue measure weighted by
+the absolute value of the coefficient of $`\sigma^n / n!`
+({forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_apply_of_subset`), where $`\sigma^n / n!` is
+normalized to take the value $`1` on Darboux bases. The measure is built on the Borel
+$`\sigma`-algebra of any Lindelöf manifold, uses no orientation and no Riemannian metric, and allows
+boundary and corners.
 
-The Liouville measure is locally finite, so it is a finite measure on a compact manifold. When `σ`
-is nondegenerate, the volume form vanishes nowhere and every nonempty open set has positive
-Liouville measure. If a differentiable homeomorphism `Φ` satisfies `Φ^* τ = σ`, then `Φ` carries
-the Liouville measure of `σ` to that of `τ`; in particular symplectomorphisms preserve the
-Liouville measure. Since Hamiltonian flows preserve a symplectic form, this gives
-**Liouville's theorem**: the time-`t` maps of a complete Hamiltonian flow preserve the Liouville
-measure
-(`TauCeti.SmoothTwoForm.IsSymplectic.measurePreserving_globalFlowDiffeomorph_liouvilleMeasure`).
+The Liouville measure is locally finite, so it is a finite measure on a compact manifold. When
+$`\sigma` is nondegenerate, the volume form vanishes nowhere and every nonempty open set has
+positive Liouville measure. If a differentiable homeomorphism $`\Phi` satisfies
+$`\Phi^* \tau = \sigma`, then $`\Phi` carries the Liouville measure of $`\sigma` to that of $`\tau`;
+in particular symplectomorphisms preserve the Liouville measure. Since Hamiltonian flows preserve a
+symplectic form, this gives *Liouville's theorem*: the time-$`t` maps of a complete Hamiltonian flow
+preserve the Liouville measure
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.measurePreserving_globalFlowDiffeomorph_liouvilleMeasure`).
 
 The Liouville measure is also natural for embeddings and rescalings. A differentiable measurable
-embedding `f : M → N` between manifolds of the same dimension with `f^* τ = σ`, such as a symplectic
-open embedding, carries the Liouville measure of `σ` to the restriction of that of `τ` to the
-range of `f` (`MeasurableEmbedding.map_liouvilleMeasure`). In particular the
-Liouville measure of the restriction of `σ` to an open subset `U` is the restriction of the
-Liouville measure of `σ` to `U`
-(`TauCeti.SmoothTwoForm.map_liouvilleMeasure_mpullback_subtypeVal`). Replacing `σ` by `r • σ`
-multiplies the Liouville measure by `|r|ⁿ` (`TauCeti.SmoothTwoForm.liouvilleMeasure_smul`). On a
-nonempty compact manifold the total mass is finite and positive, so a nondegenerate form `σ` is
-symplectomorphic to `r • σ` only if `|r|ⁿ = 1` (`Homeomorph.abs_pow_eq_one_of_mpullback_smul_eq`).
+embedding $`f : M \to N` between manifolds of the same dimension with $`f^* \tau = \sigma`, such as
+a symplectic open embedding, carries the Liouville measure of $`\sigma` to the restriction of that
+of $`\tau` to the range of $`f` ({forward}`MeasurableEmbedding.map_liouvilleMeasure`). In particular
+the Liouville measure of the restriction of $`\sigma` to an open subset $`U` is the restriction of
+the Liouville measure of $`\sigma` to $`U`
+({forward}`TauCeti.SmoothTwoForm.map_liouvilleMeasure_mpullback_subtypeVal`). Replacing $`\sigma` by
+$`r \cdot \sigma` multiplies the Liouville measure by $`|r|^n`
+({forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_smul`). On a nonempty compact manifold the total
+mass is finite and positive, so a nondegenerate form $`\sigma` is symplectomorphic to
+$`r \cdot \sigma` only if $`|r|^n = 1` ({forward}`Homeomorph.abs_pow_eq_one_of_mpullback_smul_eq`).
 
-On a symplectic vector space `(V, σ)`, regarded as a manifold with the constant form `σ`, the
-Liouville measure is the Haar measure normalized by any Darboux basis
-(`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth`). In particular the Liouville measure of
-the standard form `Σ dq_i ∧ dp_i` on `ℂ^ι = EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` is Lebesgue
-measure (`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`). Likewise on a
+On a symplectic vector space $`(V, \sigma)`, regarded as a manifold with the constant form
+$`\sigma`, the Liouville measure is the Haar measure normalized by any Darboux basis
+({forward}`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth`). In particular the Liouville
+measure of the standard form $`\Sigma dq_i \land dp_i` on
+$`\mathbb{C}^{\iota} = \operatorname{EuclideanSpace}(\mathbb{R}, \iota) \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`
+is Lebesgue measure
+({forward}`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`). Likewise on a
 plane the Liouville measure of the determinant form of a basis is the Haar measure of that basis
-(`TauCeti.SmoothTwoForm.liouvilleMeasure_const_continuousDet`), so the area form `dx ∧ dy` of `ℝ²`
-has Liouville measure Lebesgue measure. Consequently the inverse of a Darboux chart, a partial
-homeomorphism to `ℂ^ι` whose inverse pulls `σ` back to the standard form, carries Lebesgue
-measure on the target of the chart to the Liouville measure of `σ` on its source
-(`OpenPartialHomeomorph.map_symm_volume_restrict_target`).
+({forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_const_continuousDet`), so the area form
+$`dx \land dy` of $`\mathbb{R}^2` has Liouville measure Lebesgue measure. Consequently the inverse
+of a Darboux chart, a partial homeomorphism to $`\mathbb{C}^{\iota}` whose inverse pulls $`\sigma`
+back to the standard form, carries Lebesgue measure on the target of the chart to the Liouville
+measure of $`\sigma` on its source
+({forward}`OpenPartialHomeomorph.map_symm_volume_restrict_target`).
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.liouvilleMeasure σ n`: the Liouville measure `|σⁿ / n!|`.
+* {forward_lean}`TauCeti.SmoothTwoForm.liouvilleMeasure n σ`: the Liouville measure
+  $`|\sigma^n / n!|`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.liouvilleMeasure_apply_of_subset`: the Liouville measure in a chart.
-* `TauCeti.SmoothTwoForm.liouvilleMeasure_one`: on a surface it is the measure `|σ|` of `σ`.
-* `TauCeti.SmoothTwoForm.isLocallyFiniteMeasure_liouvilleMeasure`: it is locally finite.
-* `TauCeti.SmoothTwoForm.nullSingletonClass_liouvilleMeasure`: in positive dimension points are
-  null.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isOpenPosMeasure_liouvilleMeasure`: for nondegenerate
-  `σ` it is positive on nonempty open sets.
-* `Homeomorph.measurePreserving_liouvilleMeasure`: maps pulling `τ` back to `σ` carry the
-  Liouville measure of `σ` to that of `τ`.
-* `Homeomorph.abs_pow_eq_one_of_mpullback_smul_eq`: on a nonempty compact manifold, a nondegenerate
-  form `σ` is symplectomorphic to `r • σ` only if `|r|ⁿ = 1`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.measurePreserving_globalFlowDiffeomorph_liouvilleMeasure`:
+* {forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_apply_of_subset`: the Liouville measure in a
+  chart.
+* {forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_one`: on a surface it is the measure $`|\sigma|`
+  of $`\sigma`.
+* {forward}`TauCeti.SmoothTwoForm.isLocallyFiniteMeasure_liouvilleMeasure`: it is locally finite.
+* {forward}`TauCeti.SmoothTwoForm.nullSingletonClass_liouvilleMeasure`: in positive dimension points
+  are null.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isOpenPosMeasure_liouvilleMeasure`: for
+  nondegenerate $`\sigma` it is positive on nonempty open sets.
+* {forward}`Homeomorph.measurePreserving_liouvilleMeasure`: maps pulling $`\tau` back to $`\sigma`
+  carry the Liouville measure of $`\sigma` to that of $`\tau`.
+* {forward}`Homeomorph.abs_pow_eq_one_of_mpullback_smul_eq`: on a nonempty compact manifold, a
+  nondegenerate form $`\sigma` is symplectomorphic to $`r \cdot \sigma` only if $`|r|^n = 1`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.measurePreserving_globalFlowDiffeomorph_liouvilleMeasure`:
   Liouville's theorem, Hamiltonian flows preserve the Liouville measure.
-* `MeasurableEmbedding.map_liouvilleMeasure`, `MeasurableEmbedding.liouvilleMeasure_eq_comap`:
-  embeddings pulling `τ` back to `σ` carry the Liouville measure of `σ` to the restriction of that
-  of `τ` to their range.
-* `TauCeti.SmoothTwoForm.liouvilleMeasure_mpullback_subtypeVal`,
-  `TauCeti.SmoothTwoForm.map_liouvilleMeasure_mpullback_subtypeVal`: the Liouville measure of the
-  restriction to an open subset is the restricted Liouville measure.
-* `TauCeti.SmoothTwoForm.liouvilleMeasure_smul`: the Liouville measure of `r • σ` is `|r|ⁿ` times
-  that of `σ`.
-* `TauCeti.SymplecticForm.liouvilleMeasure_constSmooth`: the Liouville measure of a constant
-  symplectic form is the Haar measure of a Darboux basis.
-* `TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`: the Liouville measure of
-  the standard symplectic form on `ℂ^ι` is Lebesgue measure.
-* `TauCeti.SmoothTwoForm.liouvilleMeasure_const_continuousDet`: on a plane, the Liouville measure
-  of the determinant form of a basis is the Haar measure of that basis.
-* `OpenPartialHomeomorph.map_symm_volume_restrict_target`: the inverse of a Darboux chart carries
-  Lebesgue measure on its target to the Liouville measure on its source.
+* {forward}`MeasurableEmbedding.map_liouvilleMeasure`,
+  {forward}`MeasurableEmbedding.liouvilleMeasure_eq_comap`: embeddings pulling $`\tau` back to
+  $`\sigma` carry the Liouville measure of $`\sigma` to the restriction of that of $`\tau` to their
+  range.
+* {forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_mpullback_subtypeVal`,
+  {forward}`TauCeti.SmoothTwoForm.map_liouvilleMeasure_mpullback_subtypeVal`: the Liouville measure
+  of the restriction to an open subset is the restricted Liouville measure.
+* {forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_smul`: the Liouville measure of $`r \cdot \sigma`
+  is $`|r|^n` times that of $`\sigma`.
+* {forward}`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth`: the Liouville measure of a
+  constant symplectic form is the Haar measure of a Darboux basis.
+* {forward}`TauCeti.SymplecticForm.liouvilleMeasure_constSmooth_stdSymplecticForm`: the Liouville
+  measure of the standard symplectic form on $`\mathbb{C}^{\iota}` is Lebesgue measure.
+* {forward}`TauCeti.SmoothTwoForm.liouvilleMeasure_const_continuousDet`: on a plane, the Liouville
+  measure of the determinant form of a basis is the Haar measure of that basis.
+* {forward}`OpenPartialHomeomorph.map_symm_volume_restrict_target`: the inverse of a Darboux chart
+  carries Lebesgue measure on its target to the Liouville measure on its source.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 16 (Liouville's theorem).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
-  Press, 2017, Chapter 3 (the volume form `ωⁿ / n!` of a symplectic manifold).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
+  Press, 2017, Chapter 3 (the volume form $`\omega^n / n!` of a symplectic manifold).
 -/
 
 public section
@@ -124,9 +137,9 @@ namespace SmoothTwoForm
 variable {σ : SmoothTwoForm I M}
 
 variable (σ n) in
-/-- The **Liouville measure** of a two-form `σ` on a manifold modelled on a space of dimension
-`2 * n`: the measure `|σⁿ / n!|` of its symplectic volume form. For a symplectic form this is the
-canonical volume of the symplectic manifold. -/
+/-- The *Liouville measure* of a two-form {lean}`σ` on a manifold modelled on a space of dimension
+$`2 \cdot n`: the measure $`|\sigma^n / n!|` of its symplectic volume form. For a symplectic form
+this is the canonical volume of the symplectic manifold. -/
 def liouvilleMeasure : Measure M :=
   RoughForm.measure (σ.volumeForm n).val
 
@@ -135,14 +148,15 @@ variable (σ n) in
 theorem liouvilleMeasure_def : σ.liouvilleMeasure n = RoughForm.measure (σ.volumeForm n).val :=
   (rfl)
 
-/-- On a surface the Liouville measure of `σ` is the measure `|σ|` of the two-form itself. -/
+/-- On a surface the Liouville measure of {lean}`σ` is the measure $`|\sigma|` of the two-form
+itself. -/
 theorem liouvilleMeasure_one [Fact (finrank ℝ E = 2 * 1)] (σ : SmoothTwoForm I M) :
     σ.liouvilleMeasure 1 = RoughForm.measure σ.val := by
   rw [liouvilleMeasure_def, volumeForm_one]
 
-/-- **The Liouville measure in coordinates.** The Liouville measure of a measurable subset of a
+/-- *The Liouville measure in coordinates.* The Liouville measure of a measurable subset of a
 chart source is the integral over its coordinate image of the absolute value of the coefficient of
-`σⁿ / n!` in that chart. -/
+$`\sigma^n / n!` in that chart. -/
 theorem liouvilleMeasure_apply_of_subset {α : M} {s : Set M} (hs : MeasurableSet s)
     (hsub : s ⊆ (extChartAt I α).source) :
     σ.liouvilleMeasure n s =
@@ -168,7 +182,8 @@ theorem IsNondegenerate.isOpenPosMeasure_liouvilleMeasure (h : σ.IsNondegenerat
   RoughForm.isOpenPosMeasure_measure ((σ.volumeForm n).isSmoothForm.of_le bot_le)
     (h.volumeForm_apply_ne_zero hn.out)
 
-/-- **Rescaling the form.** Replacing `σ` by `r • σ` multiplies the Liouville measure by `|r|ⁿ`. -/
+/-- *Rescaling the form.* Replacing {lean}`σ` by $`r \cdot \sigma` multiplies the Liouville measure
+by $`|r|^n`. -/
 @[simp]
 theorem liouvilleMeasure_smul (r : ℝ) (σ : SmoothTwoForm I M) :
     (r • σ).liouvilleMeasure n = ENNReal.ofReal (|r| ^ n) • σ.liouvilleMeasure n := by
@@ -186,9 +201,9 @@ open TauCeti
 variable {H' N : Type*} [TopologicalSpace H'] {J : ModelWithCorners ℝ E H'} [TopologicalSpace N]
   [ChartedSpace H' N] [IsManifold J ∞ N] [MeasurableSpace N] [BorelSpace N] [LindelofSpace N]
 
-/-- **Maps pulling back the two-form preserve the Liouville measure.** A differentiable
-homeomorphism `Φ : M → N` with `Φ^* τ = σ` carries the Liouville measure of `σ` to that of `τ`. In
-particular a symplectomorphism preserves the Liouville measure. -/
+/-- *Maps pulling back the two-form preserve the Liouville measure.* A differentiable homeomorphism
+$`\Phi : M \to N` with $`\Phi^* \tau = \sigma` carries the Liouville measure of {lean}`σ` to that of
+{lean}`τ`. In particular a symplectomorphism preserves the Liouville measure. -/
 theorem measurePreserving_liouvilleMeasure {σ : SmoothTwoForm I M} {τ : SmoothTwoForm J N}
     (Φ : M ≃ₜ N) (hΦ : MDifferentiable I J Φ) (h : mpullback I J Φ τ.val = σ.val) :
     MeasurePreserving Φ (σ.liouvilleMeasure n) (τ.liouvilleMeasure n) := by
@@ -196,11 +211,11 @@ theorem measurePreserving_liouvilleMeasure {σ : SmoothTwoForm I M} {τ : Smooth
     ← SmoothTwoForm.mpullback_volumeForm h]
   exact Φ.measurePreserving_measure_mpullback hΦ _
 
-/-- **Rescaling changes the symplectic volume.** On a nonempty compact manifold, if a
-differentiable homeomorphism `Φ` pulls `r • σ` back to a nondegenerate two-form `σ`, then
-`|r|ⁿ = 1`. Indeed `Φ` carries the Liouville measure of `σ`, of finite positive total mass, to that
-of `r • σ`, which is `|r|ⁿ` times it. So `σ` and `r • σ` are not symplectomorphic when
-`|r|ⁿ ≠ 1`. -/
+/-- *Rescaling changes the symplectic volume.* On a nonempty compact manifold, if a differentiable
+homeomorphism {lean}`Φ` pulls $`r \cdot \sigma` back to a nondegenerate two-form {lean}`σ`, then
+$`|r|^n = 1`. Indeed {lean}`Φ` carries the Liouville measure of {lean}`σ`, of finite positive total
+mass, to that of $`r \cdot \sigma`, which is $`|r|^n` times it. So {lean}`σ` and $`r \cdot \sigma`
+are not symplectomorphic when $`|r|^n \ne 1`. -/
 theorem abs_pow_eq_one_of_mpullback_smul_eq [CompactSpace M] [Nonempty M] (Φ : M ≃ₜ M)
     (hΦ : MDifferentiable I I Φ) {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate) {r : ℝ}
     (h : mpullback I I Φ (r • σ).val = σ.val) : |r| ^ n = 1 := by
@@ -226,10 +241,10 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N] [MeasurableSpace N] [BorelSpace N]
   [LindelofSpace N] {σ : SmoothTwoForm I M} {τ : SmoothTwoForm J N} {f : M → N}
 
-/-- **Embeddings pulling back the two-form carry Liouville measure to Liouville measure.** A
-differentiable measurable embedding `f : M → N` between manifolds of the same dimension with
-`f^* τ = σ`, such as a symplectic open embedding, carries the Liouville measure of `σ` to the
-restriction of the Liouville measure of `τ` to the range of `f`. -/
+/-- *Embeddings pulling back the two-form carry Liouville measure to Liouville measure.* A
+differentiable measurable embedding $`f : M \to N` between manifolds of the same dimension with
+$`f^* \tau = \sigma`, such as a symplectic open embedding, carries the Liouville measure of
+{lean}`σ` to the restriction of the Liouville measure of {lean}`τ` to the range of {lean}`f`. -/
 theorem map_liouvilleMeasure (hf : MeasurableEmbedding f) (hfd : MDifferentiable I J f)
     (h : mpullback I J f τ.val = σ.val) :
     (σ.liouvilleMeasure n).map f = (τ.liouvilleMeasure n).restrict (range f) := by
@@ -237,9 +252,9 @@ theorem map_liouvilleMeasure (hf : MeasurableEmbedding f) (hfd : MDifferentiable
     ← SmoothTwoForm.mpullback_volumeForm h]
   exact hf.map_measure_mpullback hfd _
 
-/-- If a differentiable measurable embedding `f : M → N` between manifolds of the same dimension
-pulls `τ` back to `σ`, then the Liouville measure of `σ` gives a set `s` the Liouville measure of
-`τ` of its image `f '' s`. -/
+/-- If a differentiable measurable embedding $`f : M \to N` between manifolds of the same dimension
+pulls {lean}`τ` back to {lean}`σ`, then the Liouville measure of {lean}`σ` gives a set $`s` the
+Liouville measure of {lean}`τ` of its image $`f '' s`. -/
 theorem liouvilleMeasure_eq_comap (hf : MeasurableEmbedding f) (hfd : MDifferentiable I J f)
     (h : mpullback I J f τ.val = σ.val) : σ.liouvilleMeasure n = (τ.liouvilleMeasure n).comap f
         := by
@@ -255,8 +270,8 @@ open TopologicalSpace
 
 variable {σ : SmoothTwoForm I M} (U : Opens M) [LindelofSpace U]
 
-/-- **The Liouville measure of an open subset.** The Liouville measure of the restriction of `σ` to
-an open subset `U` gives a subset of `U` its Liouville measure in `M`. -/
+/-- *The Liouville measure of an open subset.* The Liouville measure of the restriction of {lean}`σ`
+to an open subset {lean}`U` gives a subset of {lean}`U` its Liouville measure in {lean}`M`. -/
 theorem liouvilleMeasure_mpullback_subtypeVal :
     liouvilleMeasure n (SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtypeVal σ) =
       (σ.liouvilleMeasure n).comap Subtype.val := by
@@ -265,9 +280,9 @@ theorem liouvilleMeasure_mpullback_subtypeVal :
   exact hU.liouvilleMeasure_eq_comap (contMDiff_subtypeVal.mdifferentiable one_ne_zero)
     (SmoothForm.coe_mpullback _ _ _).symm
 
-/-- **Restriction of the Liouville measure to an open subset.** Pushed forward to `M`, the Liouville
-measure of the restriction of `σ` to an open subset `U` is the restriction to `U` of the Liouville
-measure of `σ`. -/
+/-- *Restriction of the Liouville measure to an open subset.* Pushed forward to {lean}`M`, the
+Liouville measure of the restriction of {lean}`σ` to an open subset {lean}`U` is the restriction to
+{lean}`U` of the Liouville measure of {lean}`σ`. -/
 theorem map_liouvilleMeasure_mpullback_subtypeVal :
     (liouvilleMeasure n (SmoothForm.mpullback (Subtype.val : U → M) contMDiff_subtypeVal σ)).map
       Subtype.val = (σ.liouvilleMeasure n).restrict U := by
@@ -282,9 +297,9 @@ namespace TauCeti.SmoothTwoForm.IsSymplectic
 
 variable [T2Space M] [I.Boundaryless] {σ : SmoothTwoForm I M} {f : M → ℝ}
 
-/-- **Liouville's theorem.** For a symplectic form `σ` and a smooth function `f` with complete
-Hamiltonian vector field, every time-`t` map of the Hamiltonian flow of `f` preserves the Liouville
-measure. -/
+/-- *Liouville's theorem.* For a symplectic form {lean}`σ` and a smooth function {lean}`f` with
+complete Hamiltonian vector field, every time-{lean}`t` map of the Hamiltonian flow of {lean}`f`
+preserves the Liouville measure. -/
 theorem measurePreserving_globalFlowDiffeomorph_liouvilleMeasure (hσ : σ.IsSymplectic)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (hc : IsCompleteVectorField (σ.hamiltonianVectorField f)) (t : ℝ) :
@@ -311,10 +326,10 @@ namespace TauCeti.SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] {m : ℕ} [Fact (finrank ℝ V = 2 * m)]
 
-/-- **The Liouville measure of a constant symplectic form.** On a symplectic vector space
-`(V, σ)`, regarded as a manifold with the constant form `σ`, the Liouville measure `|σᵐ / m!|` is
-the Haar measure normalized by any Darboux basis: it gives the parallelepiped spanned by a Darboux
-basis measure one. -/
+/-- *The Liouville measure of a constant symplectic form.* On a symplectic vector space
+$`(V, \sigma)`, regarded as a manifold with the constant form {lean}`σ`, the Liouville measure
+$`|\sigma^m / m!|` is the Haar measure normalized by any Darboux basis: it gives the parallelepiped
+spanned by a Darboux basis measure one. -/
 theorem liouvilleMeasure_constSmooth (σ : SymplecticForm V) {b : Basis (Fin m × Fin 2) ℝ V}
     (hb : σ.IsDarbouxBasis b) : σ.constSmooth.liouvilleMeasure m = b.addHaar := by
   set e := finProdFinEquiv.trans (finCongr (Nat.mul_comm m 2))
@@ -325,10 +340,10 @@ theorem liouvilleMeasure_constSmooth (σ : SymplecticForm V) {b : Basis (Fin m �
   rw [SmoothTwoForm.liouvilleMeasure_def, RoughForm.measure_eq_smul_addHaar (c := 1) _ hval,
     abs_one, ENNReal.ofReal_one, one_smul, Basis.addHaar_reindex]
 
-/-- **The Liouville measure of the standard symplectic form is Lebesgue measure.** On
-`ℂ^ι = EuclideanSpace ℝ ι × EuclideanSpace ℝ ι`, written in the real coordinates
-`z_i = q_i + i p_i`, the Liouville measure of the standard form `Σ dq_i ∧ dp_i` is the Lebesgue
-measure `volume`. -/
+/-- *The Liouville measure of the standard symplectic form is Lebesgue measure.* On
+$`\mathbb{C}^{\iota} = \operatorname{EuclideanSpace}(\mathbb{R}, \iota) \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`,
+written in the real coordinates $`z_i = q_i + i p_i`, the Liouville measure of the standard form
+$`\Sigma dq_i \land dp_i` is the Lebesgue measure {name}`volume`. -/
 theorem liouvilleMeasure_constSmooth_stdSymplecticForm {ι : Type*} [Fintype ι] :
     (stdSymplecticForm (V := EuclideanSpace ℝ ι)).constSmooth.liouvilleMeasure (Fintype.card ι) =
       volume := by
@@ -356,11 +371,13 @@ open TauCeti TopologicalSpace
 
 variable {ι : Type*} [Fintype ι] [Fact (finrank ℝ E = 2 * Fintype.card ι)] {σ : SmoothTwoForm I M}
 
-/-- **Darboux charts carry Lebesgue measure to the Liouville measure.** Let `e` be a partial
-homeomorphism from `M` to `ℂ^ι = EuclideanSpace ℝ ι × EuclideanSpace ℝ ι` whose inverse is smooth
-on the target of `e` and pulls `σ` back to the standard symplectic form `Σ dq_i ∧ dp_i` there. Then
-the inverse of `e` carries Lebesgue measure on the target of `e` to the Liouville measure of `σ` on
-the source of `e`. -/
+/-- *Darboux charts carry Lebesgue measure to the Liouville measure.* Let {lean}`e` be a partial
+homeomorphism from {lean}`M` to
+$`\mathbb{C}^{\iota} = \operatorname{EuclideanSpace}(\mathbb{R}, \iota) \times \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`
+whose inverse is smooth on the target of {lean}`e` and pulls {lean}`σ` back to the standard
+symplectic form $`\Sigma dq_i \land dp_i` there. Then the inverse of {lean}`e` carries Lebesgue
+measure on the target of {lean}`e` to the Liouville measure of {lean}`σ` on the source of {lean}`e`.
+-/
 theorem map_symm_volume_restrict_target
     (e : OpenPartialHomeomorph M (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι))
     (he : ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) I ∞ e.symm e.target)
@@ -420,8 +437,8 @@ end OpenPartialHomeomorph
 
 namespace TauCeti
 
-/-- `ℝ²` has dimension `2 * 1`: it is the model space of symplectic surfaces, such as the
-two-sphere, whose Liouville measure `|σ¹ / 1!|` is built on it. -/
+/-- $`\mathbb{R}^2` has dimension $`2 \cdot 1`: it is the model space of symplectic surfaces, such
+as the two-sphere, whose Liouville measure $`|\sigma^1 / 1!|` is built on it. -/
 instance fact_finrank_euclideanSpace_fin_two :
     Fact (finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2 * 1) :=
   ⟨by simp⟩
@@ -429,10 +446,10 @@ instance fact_finrank_euclideanSpace_fin_two :
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   [MeasurableSpace V] [BorelSpace V] [Fact (finrank ℝ V = 2 * 1)]
 
-/-- **The Liouville measure of a constant area form on a plane.** On a two-dimensional space `V`,
-the constant two-form given by the determinant form of a basis `b` has Liouville measure the Haar
-measure normalized by `b`. For the standard basis of `ℝ²`, the form `dx ∧ dy`, this is Lebesgue
-measure. -/
+/-- *The Liouville measure of a constant area form on a plane.* On a two-dimensional space
+{lean}`V`, the constant two-form given by the determinant form of a basis {lean}`b` has Liouville
+measure the Haar measure normalized by {lean}`b`. For the standard basis of $`\mathbb{R}^2`, the
+form $`dx \land dy`, this is Lebesgue measure. -/
 theorem SmoothTwoForm.liouvilleMeasure_const_continuousDet {b : Basis (Fin 2) ℝ V} :
     SmoothTwoForm.liouvilleMeasure 1 (SmoothForm.const b.continuousDet) = b.addHaar := by
   set b' := b.reindex (finCongr (by norm_num : 2 = 2 * 1))

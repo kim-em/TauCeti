@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.Geometry.Symplectic.Rescale
 
+set_option doc.verso true
+
 /-!
 # Constant rescaling of smooth symplectic forms
 
@@ -19,9 +21,9 @@ positive multiples preserve tameness and compatibility.
 This comparison allows the linear rescaling API to apply directly to tangent images of immersed
 or embedded submanifolds, including when the scale is negative.
 
-Primitives scale by the same constant, with the convention `σ = -dθ`.
+Primitives scale by the same constant, with the convention $`\sigma = -d\theta`.
 
-The conventions follow McDuff--Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+The conventions follow McDuff--Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public section
@@ -49,18 +51,18 @@ theorem IsNondegenerate.smul (hσ : σ.IsNondegenerate) (c : ℝ) (hc : c ≠ 0)
     (c • σ).IsNondegenerate :=
   (isNondegenerate_smul_iff c hc).2 hσ
 
-/-- A positive multiple of a two-form taming `J` tames `J`. -/
+/-- A positive multiple of a two-form taming {lean}`J` tames {lean}`J`. -/
 theorem Tames.smul {J : SmoothAlmostComplexStructure I M} (h : σ.Tames J) {c : ℝ} (hc : 0 < c) :
     (c • σ).Tames J := tames_iff.2 fun x v hv ↦ by
   rw [SmoothForm.eval₂_smul, smul_eq_mul]
   exact mul_pos hc (tames_iff.1 h x v hv)
 
-/-- Every constant multiple of a two-form invariant under `J` is invariant under `J`. -/
+/-- Every constant multiple of a two-form invariant under {lean}`J` is invariant under {lean}`J`. -/
 theorem Invariant.smul {J : SmoothAlmostComplexStructure I M} (h : σ.Invariant J) (c : ℝ) :
     (c • σ).Invariant J := invariant_iff.2 fun x v w ↦ by
   rw [SmoothForm.eval₂_smul, SmoothForm.eval₂_smul, invariant_iff.1 h]
 
-/-- A positive multiple of a two-form compatible with `J` is compatible with `J`. -/
+/-- A positive multiple of a two-form compatible with {lean}`J` is compatible with {lean}`J`. -/
 theorem Compatible.smul {J : SmoothAlmostComplexStructure I M} (h : σ.Compatible J) {c : ℝ}
     (hc : 0 < c) : (c • σ).Compatible J :=
   ⟨h.invariant.smul c, h.tames.smul hc⟩

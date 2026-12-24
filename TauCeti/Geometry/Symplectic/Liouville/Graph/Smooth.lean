@@ -10,85 +10,94 @@ public import TauCeti.Geometry.Symplectic.Liouville.ClosedCharacteristic
 public import TauCeti.Geometry.Symplectic.Liouville.Graph.Level
 public import TauCeti.Geometry.Symplectic.Liouville.Graph.Region
 import TauCeti.Geometry.Manifold.ContMDiff.Log
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A smooth defining function of a Liouville graph
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`), with
-Liouville field `Z`, Liouville flow `ψ` and radial coordinate `r`, let `ι : S → M` be a smooth
-injective immersion of a compact manifold of one dimension less onto the frontier `∂W`, and let
-`f > 1` be smooth on `S`. The Liouville graph `Σ_f = {ψ_{log f(s)}(ι s)}`
-(`TauCeti.liouvilleGraph`) is the level `1` of its defining function `F`
-(`TauCeti.liouvilleGraphFunction`), which is `r / f(s)` at the point `ψ_t(ι s)` of the cylindrical
-end. But `F` is only smooth outside `W`, and on `W` its values are not meaningful. An almost
-existence theorem, such as Theorem A of Barraud, Damian, Humilière and Oancea, applies to a smooth
-function on all of `M` with compact sublevel sets and a regular level.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`), with Liouville field $`Z`, Liouville flow $`\psi` and
+radial coordinate $`r`, let $`\iota : S \to M` be a smooth injective immersion of a compact manifold
+of one dimension less onto the frontier $`\partial W`, and let $`f > 1` be smooth on $`S`. The
+Liouville graph $`\Sigma_f = \{\psi_{\log f(s)}(\iota(s))\}` ({name}`TauCeti.liouvilleGraph`) is the
+level $`1` of its defining function $`F` ({name}`TauCeti.liouvilleGraphFunction`), which is
+$`r / f(s)` at the point $`\psi_t(\iota s)` of the cylindrical end. But $`F` is only smooth outside
+$`W`, and on $`W` its values are not meaningful. An almost existence theorem, such as Theorem A of
+Barraud, Damian, Humilière and Oancea, applies to a smooth function on all of $`M` with compact
+sublevel sets and a regular level.
 
-This file constructs such a function. Fix levels `a < b < 0` with `e^{-a} < f`. The function
-`TauCeti.smoothLogLiouvilleGraphFunction Z W ι f a b` is `log F` cut off below at `a`:
+This file constructs such a function. Fix levels $`a < b < 0` with $`e^{-a} < f`. The function
+{forward_lean}`TauCeti.smoothLogLiouvilleGraphFunction Z W ι f a b` is $`\log F` cut off below at
+$`a`:
 
-`G = a + τ((log F - a) / (b - a)) (log F - a)`,
+$`G = a + \tau((\log F - a) / (b - a)) (\log F - a)`,
 
-for the smooth transition `τ` from `0` to `1` (`Real.smoothTransition`), that is, the smooth lower
-truncation `TauCeti.smoothLowerTruncation a b` applied to `log F`. Since `log F < a` on a
-neighbourhood of `W`, where `G` is the constant `a`, and `log F` is smooth outside `W`, the function
-`G` is smooth on all of `M`
-(`TauCeti.IsLiouvilleCompletion.contMDiff_smoothLogLiouvilleGraphFunction`). It agrees with `log F`
-where `log F ≥ b` (`TauCeti.smoothLogLiouvilleGraphFunction_eq_of_right_le`), a neighbourhood of
-the graph, and it has:
+for the smooth transition $`\tau` from $`0` to $`1` ({name}`Real.smoothTransition`), that is, the
+smooth lower truncation {forward_lean}`TauCeti.smoothLowerTruncation a b` applied to $`\log F`.
+Since $`\log F < a` on a neighbourhood of $`W`, where $`G` is the constant $`a`, and $`\log F` is
+smooth outside $`W`, the function $`G` is smooth on all of $`M`
+({forward}`TauCeti.IsLiouvilleCompletion.contMDiff_smoothLogLiouvilleGraphFunction`). It agrees with
+$`\log F` where $`\log F \ge b` ({forward}`TauCeti.smoothLogLiouvilleGraphFunction_eq_of_right_le`),
+a neighbourhood of the graph, and it has:
 
-* **compact sublevel sets**
-  (`TauCeti.IsLiouvilleCompletion.isCompact_setOf_smoothLogLiouvilleGraphFunction_le`);
-* **the graph as its level `0`**
-  (`TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_eq_zero`);
-* **the region bounded by the graph as its sublevel set `{G < 0}`**
-  (`TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_lt_zero`), the open set
-  `W ∪ {ψ_t(ι s) | t < log f(s)}` (`TauCeti.liouvilleGraphRegion`), which contains `W` and
-  deformation retracts onto it;
-* **the Liouville flow as a translation** above `b`, `G(ψ_t x) = G(x) + t`
-  (`TauCeti.IsLiouvilleCompletion.smoothLogLiouvilleGraphFunction_flowOf`), so that every value
-  above `b`, `0` in particular, is regular
-  (`TauCeti.IsLiouvilleCompletion.isRegularValue_smoothLogLiouvilleGraphFunction`).
+* *compact sublevel sets*
+  ({forward}`TauCeti.IsLiouvilleCompletion.isCompact_setOf_smoothLogLiouvilleGraphFunction_le`);
+* *the graph as its level $`0`*
+  ({forward}`TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_eq_zero`);
+* *the region bounded by the graph as its sublevel set $`\{G < 0\}`*
+  ({forward}`TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_lt_zero`), the open
+  set $`W \cup \{\psi_t(\iota(s)) \mid t < \log f(s)\}` ({name}`TauCeti.liouvilleGraphRegion`),
+  which contains $`W` and deformation retracts onto it;
+* *the Liouville flow as a translation* above $`b`, $`G(\psi_t x) = G(x) + t`
+  ({forward}`TauCeti.IsLiouvilleCompletion.smoothLogLiouvilleGraphFunction_flowOf`), so that every
+  value above $`b`, $`0` in particular, is regular
+  ({forward}`TauCeti.IsLiouvilleCompletion.isRegularValue_smoothLogLiouvilleGraphFunction`).
 
-So `e^G` is a smooth function with compact sublevel sets whose regular level `1` is `Σ_f`, which
-bounds `{e^G < 1}`, and which equals `r / f` near `Σ_f`: the function `F_α` of the graph
-construction in the proof of Corollary E of Barraud, Damian, Humilière and Oancea.
+So $`e^G` is a smooth function with compact sublevel sets whose regular level $`1` is $`\Sigma_f`,
+which bounds $`\{e^G < 1\}`, and which equals $`r / f` near $`\Sigma_f`: the function $`F_{\alpha}`
+of the graph construction in the proof of Corollary E of Barraud, Damian, Humilière and Oancea.
 
-Since the Liouville flow translates `G` near its level `0`, the almost existence property of that
+Since the Liouville flow translates $`G` near its level $`0`, the almost existence property of that
 level gives a closed characteristic on the graph
-(`IsLiouvilleCompletion.hasContractibleClosedCharacteristic_univ_smoothLogLiouvilleGraphFunction`
-in `TauCeti`), and that closed characteristic comes from a closed Reeb orbit of the contact form
-`f ι^* α` whose loop on `∂W` is contractible in `M`
-(`IsLiouvilleCompletion.exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence`
-in `TauCeti`).
-This is the step of Corollary E from almost existence to closed Reeb orbits, for the contact forms
-`f ι^* α`.
+({forward (full := TauCeti.IsLiouvilleCompletion.hasContractibleClosedCharacteristic_univ_smoothLogLiouvilleGraphFunction)}`IsLiouvilleCompletion.hasContractibleClosedCharacteristic_univ_smoothLogLiouvilleGraphFunction`
+in the namespace TauCeti), and that closed characteristic comes from a closed Reeb orbit of the
+contact form $`f \iota^* \alpha` whose loop on $`\partial W` is contractible in $`M`
+({forward (full := TauCeti.IsLiouvilleCompletion.exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence)}`IsLiouvilleCompletion.exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence`
+in the namespace TauCeti). This is the step of Corollary E from almost existence to closed Reeb
+orbits, for the contact forms $`f \iota^* \alpha`.
 
 ## Main definitions
 
-* `TauCeti.smoothLogLiouvilleGraphFunction Z W ι f a b`: the logarithm of the defining function of
-  the Liouville graph of `f`, cut off below at `a`.
+* {forward_lean}`TauCeti.smoothLogLiouvilleGraphFunction Z W ι f a b`: the logarithm of the defining
+  function of the Liouville graph of $`f`, cut off below at $`a`.
 
 ## Main results
 
-In the namespace `TauCeti.IsLiouvilleCompletion`:
+In the namespace {name}`TauCeti.IsLiouvilleCompletion`:
 
-* `contMDiff_smoothLogLiouvilleGraphFunction`: it is smooth.
-* `isCompact_setOf_smoothLogLiouvilleGraphFunction_le`: its sublevel sets are compact.
-* `setOf_smoothLogLiouvilleGraphFunction_eq_zero`: its level `0` is the Liouville graph.
-* `setOf_smoothLogLiouvilleGraphFunction_lt_zero`: its sublevel set `{G < 0}` is the region
-  bounded by the graph.
-* `isRegularValue_smoothLogLiouvilleGraphFunction`: its values above `b` are regular.
-* `exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence`: if its level `0`
-  has the contractible almost existence property in `M`, the contact form `f ι^* α` has a closed
-  Reeb orbit `γ` whose loop `ι ∘ γ` is contractible in `M`.
+* {forward (full := TauCeti.IsLiouvilleCompletion.contMDiff_smoothLogLiouvilleGraphFunction)}`contMDiff_smoothLogLiouvilleGraphFunction`:
+  it is smooth.
+* {forward (full := TauCeti.IsLiouvilleCompletion.isCompact_setOf_smoothLogLiouvilleGraphFunction_le)}`isCompact_setOf_smoothLogLiouvilleGraphFunction_le`:
+  its sublevel sets are compact.
+* {forward (full := TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_eq_zero)}`setOf_smoothLogLiouvilleGraphFunction_eq_zero`:
+  its level $`0` is the Liouville graph.
+* {forward (full := TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_lt_zero)}`setOf_smoothLogLiouvilleGraphFunction_lt_zero`:
+  its sublevel set $`\{G < 0\}` is the region bounded by the graph.
+* {forward (full := TauCeti.IsLiouvilleCompletion.isRegularValue_smoothLogLiouvilleGraphFunction)}`isRegularValue_smoothLogLiouvilleGraphFunction`:
+  its values above $`b` are regular.
+* {forward (full := TauCeti.IsLiouvilleCompletion.exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence)}`exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence`:
+  if its level $`0` has the contractible almost existence property in $`M`, the contact form
+  $`f \iota^* \alpha` has a closed Reeb orbit $`\gamma` whose loop $`\iota \circ \gamma` is
+  contractible in $`M`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, Corollary E and its proof (the hypersurface
-  `Σ_α` as the regular level of a smooth function with compact sublevel sets).
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+  $`\Sigma_{\alpha}` as the regular level of a smooth function with compact sublevel sets).
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 4.2 (existence of closed characteristics on hypersurfaces of contact type from the
   almost existence theorem).
 -/
@@ -107,17 +116,17 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 /-! ### The smoothed logarithm of the defining function -/
 
 variable (Z W ι f) in
-/-- **A smooth defining function of the Liouville graph** of `f` over `ι`, on a completion of the
-Liouville domain `W`: the logarithm of the defining function `F` of the graph
-(`TauCeti.liouvilleGraphFunction`), cut off below at the level `a` by the smooth lower truncation
-`TauCeti.smoothLowerTruncation a b`, `a + τ((log F - a) / (b - a)) (log F - a)` for the smooth
-transition `τ` from `0` to `1`. It is `log F` where `log F ≥ b`, the constant `a` where
-`log F ≤ a`, and below `b` where `log F < b`. For levels `a < b < 0` with
-`e^{-a} < f`, it is smooth with compact sublevel sets
-(`TauCeti.IsLiouvilleCompletion.contMDiff_smoothLogLiouvilleGraphFunction`,
-`TauCeti.IsLiouvilleCompletion.isCompact_setOf_smoothLogLiouvilleGraphFunction_le`), and its
-regular level `0` is the Liouville graph
-(`TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_eq_zero`). -/
+/-- *A smooth defining function of the Liouville graph* of {lean}`f` over {lean}`ι`, on a completion
+of the Liouville domain {lean}`W`: the logarithm of the defining function $`F` of the graph
+({name}`TauCeti.liouvilleGraphFunction`), cut off below at the level {lean}`a` by the smooth lower
+truncation {lean}`TauCeti.smoothLowerTruncation a b`,
+$`a + \tau((\log F - a) / (b - a)) (\log F - a)` for the smooth transition $`\tau` from $`0` to
+$`1`. It is $`\log F` where $`\log F \ge b`, the constant {lean}`a` where $`\log F \le a`, and below
+{lean}`b` where $`\log F < b`. For levels $`a < b < 0` with $`e^{-a} < f`, it is smooth with compact
+sublevel sets ({forward}`TauCeti.IsLiouvilleCompletion.contMDiff_smoothLogLiouvilleGraphFunction`,
+{forward}`TauCeti.IsLiouvilleCompletion.isCompact_setOf_smoothLogLiouvilleGraphFunction_le`), and
+its regular level $`0` is the Liouville graph
+({forward}`TauCeti.IsLiouvilleCompletion.setOf_smoothLogLiouvilleGraphFunction_eq_zero`). -/
 noncomputable def smoothLogLiouvilleGraphFunction [Nonempty S] (a b : ℝ) (x : M) : ℝ :=
   smoothLowerTruncation a b (Real.log (liouvilleGraphFunction Z W ι f x))
 
@@ -135,50 +144,50 @@ private theorem one_lt_of_exp_neg_lt (ha : ∀ s, Real.exp (-a) < f s) (ha₀ : 
 
 variable [Nonempty S]
 
-/-- Where `log F ≥ b`, the smoothed logarithm of the defining function `F` of the Liouville graph
-is `log F`. -/
+/-- Where $`\log F \ge b`, the smoothed logarithm of the defining function $`F` of the Liouville
+graph is $`\log F`. -/
 theorem smoothLogLiouvilleGraphFunction_eq_of_right_le (hab : a < b)
     (hx : b ≤ Real.log (liouvilleGraphFunction Z W ι f x)) :
     smoothLogLiouvilleGraphFunction Z W ι f a b x =
       Real.log (liouvilleGraphFunction Z W ι f x) :=
   smoothLowerTruncation_of_right_le hab hx
 
-/-- Where `log F ≤ a`, the smoothed logarithm of the defining function `F` of the Liouville graph is
-the constant `a`. -/
+/-- Where $`\log F \le a`, the smoothed logarithm of the defining function $`F` of the Liouville
+graph is the constant {lean}`a`. -/
 theorem smoothLogLiouvilleGraphFunction_eq_of_le_left (hab : a ≤ b)
     (hx : Real.log (liouvilleGraphFunction Z W ι f x) ≤ a) :
     smoothLogLiouvilleGraphFunction Z W ι f a b x = a :=
   smoothLowerTruncation_of_le_left hab hx
 
-/-- The smoothed logarithm of the defining function of the Liouville graph is at least `a`. -/
+/-- The smoothed logarithm of the defining function of the Liouville graph is at least {lean}`a`. -/
 theorem le_smoothLogLiouvilleGraphFunction (hab : a ≤ b) (x : M) :
     a ≤ smoothLogLiouvilleGraphFunction Z W ι f a b x :=
   le_smoothLowerTruncation hab _
 
-/-- Where `log F < b`, the smoothed logarithm of the defining function `F` of the Liouville graph is
-below `b`. -/
+/-- Where $`\log F < b`, the smoothed logarithm of the defining function $`F` of the Liouville graph
+is below {lean}`b`. -/
 theorem smoothLogLiouvilleGraphFunction_lt_of_lt (hab : a < b)
     (hx : Real.log (liouvilleGraphFunction Z W ι f x) < b) :
     smoothLogLiouvilleGraphFunction Z W ι f a b x < b :=
   smoothLowerTruncation_lt_of_lt hab hx
 
-/-- Where the smoothed logarithm of the defining function `F` of the Liouville graph exceeds `b`,
-it is `log F`. -/
+/-- Where the smoothed logarithm of the defining function $`F` of the Liouville graph exceeds
+{lean}`b`, it is $`\log F`. -/
 theorem smoothLogLiouvilleGraphFunction_eq_of_lt (hab : a < b)
     (hx : b < smoothLogLiouvilleGraphFunction Z W ι f a b x) :
     smoothLogLiouvilleGraphFunction Z W ι f a b x = Real.log (liouvilleGraphFunction Z W ι f x) :=
   smoothLogLiouvilleGraphFunction_eq_of_right_le hab
     (not_lt.1 fun hlt ↦ (smoothLogLiouvilleGraphFunction_lt_of_lt hab hlt).not_gt hx)
 
-/-- Above `b`, the sublevel sets of the smoothed logarithm of the defining function `F` of the
-Liouville graph are those of `log F`. -/
+/-- Above {lean}`b`, the sublevel sets of the smoothed logarithm of the defining function $`F` of
+the Liouville graph are those of $`\log F`. -/
 theorem smoothLogLiouvilleGraphFunction_lt_iff (hab : a < b) (hc : b ≤ c) :
     smoothLogLiouvilleGraphFunction Z W ι f a b x < c ↔
       Real.log (liouvilleGraphFunction Z W ι f x) < c :=
   smoothLowerTruncation_lt_iff hab hc
 
-/-- Above `b`, the levels of the smoothed logarithm of the defining function `F` of the Liouville
-graph are those of `log F`. -/
+/-- Above {lean}`b`, the levels of the smoothed logarithm of the defining function $`F` of the
+Liouville graph are those of $`\log F`. -/
 theorem smoothLogLiouvilleGraphFunction_eq_iff (hab : a < b) (hc : b ≤ c) :
     smoothLogLiouvilleGraphFunction Z W ι f a b x = c ↔
       Real.log (liouvilleGraphFunction Z W ι f x) = c :=
@@ -195,8 +204,8 @@ variable (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val =
   (ha : ∀ s, Real.exp (-a) < f s)
 include h hZ ha
 
-/-- **On the Liouville domain, the smoothed logarithm of the defining function of the Liouville
-graph is the constant `a`**, when `e^{-a} < f`. -/
+/-- *On the Liouville domain, the smoothed logarithm of the defining function of the Liouville
+graph is the constant {lean}`a`*, when $`e^{-a} < f`. -/
 theorem smoothLogLiouvilleGraphFunction_of_mem (hab : a ≤ b) (hx : x ∈ W) :
     smoothLogLiouvilleGraphFunction Z W ι f a b x = a := by
   refine smoothLogLiouvilleGraphFunction_eq_of_le_left hab ?_
@@ -207,9 +216,9 @@ theorem smoothLogLiouvilleGraphFunction_of_mem (hab : a ≤ b) (hx : x ∈ W) :
 variable (hinj : Injective ι) (hιW : range ι = frontier W)
 include hinj hιW
 
-/-- **The Liouville flow translates the smoothed logarithm of the defining function of the
-Liouville graph above `b`**: if `b < G(x)` and `b < G(x) + t`, then `G(ψ_t x) = G(x) + t`, when
-`e^{-a} < f` and `a < b`. -/
+/-- *The Liouville flow translates the smoothed logarithm of the defining function of the Liouville
+graph above {lean}`b`*: if $`b < G(x)` and $`b < G(x) + t`, then $`G(\psi_t x) = G(x) + t`, when
+$`e^{-a} < f` and $`a < b`. -/
 theorem smoothLogLiouvilleGraphFunction_flowOf (hab : a < b) {t : ℝ}
     (hx : b < smoothLogLiouvilleGraphFunction Z W ι f a b x)
     (hxt : b < smoothLogLiouvilleGraphFunction Z W ι f a b x + t) :
@@ -236,8 +245,8 @@ theorem smoothLogLiouvilleGraphFunction_flowOf (hab : a < b) {t : ℝ}
   ring
 
 omit ha in
-/-- **The level `0` of the smoothed logarithm of the defining function is the Liouville graph**,
-for levels `a < b ≤ 0` and `1 < f`. -/
+/-- *The level $`0` of the smoothed logarithm of the defining function is the Liouville graph*,
+for levels $`a < b \le 0` and $`1 < f`. -/
 theorem setOf_smoothLogLiouvilleGraphFunction_eq_zero (hf1 : ∀ s, 1 < f s) (hab : a < b)
     (hb : b ≤ 0) :
     {x | smoothLogLiouvilleGraphFunction Z W ι f a b x = 0} = range (liouvilleGraph Z ι f) := by
@@ -249,9 +258,9 @@ theorem setOf_smoothLogLiouvilleGraphFunction_eq_zero (hf1 : ∀ s, 1 < f s) (ha
     fun h1 ↦ by rw [h1, Real.log_one]⟩
 
 omit ha in
-/-- **The sublevel set `{G < 0}` of the smoothed logarithm of the defining function is the region
-bounded by the Liouville graph**, `W ∪ {ψ_t(ι s) | t < log f(s)}`, for levels `a < b ≤ 0` and
-`1 < f`. -/
+/-- *The sublevel set $`\{G < 0\}` of the smoothed logarithm of the defining function is the region
+bounded by the Liouville graph*, $`W \cup \{\psi_t(\iota(s)) \mid t < \log f(s)\}`, for levels
+$`a < b \le 0` and $`1 < f`. -/
 theorem setOf_smoothLogLiouvilleGraphFunction_lt_zero (hf1 : ∀ s, 1 < f s) (hab : a < b)
     (hb : b ≤ 0) :
     {x | smoothLogLiouvilleGraphFunction Z W ι f a b x < 0} = liouvilleGraphRegion Z W ι f := by
@@ -285,10 +294,11 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologic
   (hf : ContMDiff J 𝓘(ℝ) (⊤ : ℕ∞) f) (ha : ∀ s, Real.exp (-a) < f s)
 include h hZ hι hιs hinj hιW hdim hf ha
 
-/-- **The smoothed logarithm of the defining function of the Liouville graph is smooth.** Let `ι`
-be a smooth injective immersion of a compact manifold of one dimension less onto the frontier of
-the Liouville domain, `f` smooth and `e^{-a} < f`. Then the logarithm of the defining function `F`
-of the Liouville graph of `f`, cut off below at `a`, is smooth on `M`. -/
+/-- *The smoothed logarithm of the defining function of the Liouville graph is smooth.* Let
+{lean}`ι` be a smooth injective immersion of a compact manifold of one dimension less onto the
+frontier of the Liouville domain, {lean}`f` smooth and $`e^{-a} < f`. Then the logarithm of the
+defining function $`F` of the Liouville graph of {lean}`f`, cut off below at {lean}`a`, is smooth on
+{lean}`M`. -/
 theorem contMDiff_smoothLogLiouvilleGraphFunction (hab : a ≤ b) :
     ContMDiff I 𝓘(ℝ) (⊤ : ℕ∞) (smoothLogLiouvilleGraphFunction Z W ι f a b) := by
   have hf₀ := pos_of_exp_neg_lt ha
@@ -318,8 +328,8 @@ theorem contMDiff_smoothLogLiouvilleGraphFunction (hab : a ≤ b) :
       ((h.contMDiffAt_liouvilleGraphFunction hZ hι hιs hinj hιW hdim hf (fun s ↦ (hf₀ s).ne')
         hxW).log (liouvilleGraphFunction_pos hf₀ _).ne')
 
-/-- **The sublevel sets of the smoothed logarithm of the defining function of the Liouville graph
-are compact**, for levels `a < b` with `e^{-a} < f`. -/
+/-- *The sublevel sets of the smoothed logarithm of the defining function of the Liouville graph
+are compact*, for levels $`a < b` with $`e^{-a} < f`. -/
 theorem isCompact_setOf_smoothLogLiouvilleGraphFunction_le (hab : a < b) (c : ℝ) :
     IsCompact {x | smoothLogLiouvilleGraphFunction Z W ι f a b x ≤ c} := by
   have hf₀ := pos_of_exp_neg_lt ha
@@ -338,9 +348,9 @@ theorem isCompact_setOf_smoothLogLiouvilleGraphFunction_le (hab : a < b) (c : �
   rw [hs, div_le_iff₀ (hf₀ s)] at hFx
   exact hFx.trans (mul_le_mul_of_nonneg_left (hB (mem_range_self _)) (Real.exp_pos _).le)
 
-/-- **The values above `b` of the smoothed logarithm of the defining function of the Liouville graph
-are regular**, for levels `a < b` with `e^{-a} < f`. In particular, for `b < 0` the level `0`,
-the Liouville graph, is regular. -/
+/-- *The values above {lean}`b` of the smoothed logarithm of the defining function of the Liouville
+graph are regular*, for levels $`a < b` with $`e^{-a} < f`. In particular, for $`b < 0` the level
+$`0`, the Liouville graph, is regular. -/
 theorem isRegularValue_smoothLogLiouvilleGraphFunction (hab : a < b) (hc : b < c) :
     IsRegularValue I 𝓘(ℝ) (smoothLogLiouvilleGraphFunction Z W ι f a b) c := by
   have hZ1 : ContMDiff I I.tangent 1 (T% Z) := (h.contMDiff_of_interior_eq hZ).of_le (by simp)
@@ -349,10 +359,10 @@ theorem isRegularValue_smoothLogLiouvilleGraphFunction (hab : a < b) (hc : b < c
     (fun x _ ↦ (hG x).mdifferentiableAt (by simp)) (fun x t hx hxt ↦ ?_) ⟨hc, by linarith⟩
   exact h.smoothLogLiouvilleGraphFunction_flowOf hZ ha hinj hιW hab hx.1 hxt.1
 
-/-- **Almost existence gives existence on a Liouville graph**, for contractibility in the
-completion: for levels `a < b < 0` with `e^{-a} < f`, if the level `0` of the smoothed logarithm of
-the defining function of the Liouville graph has the contractible almost existence property in
-`M`, then the graph carries a closed characteristic contractible in `M`. -/
+/-- *Almost existence gives existence on a Liouville graph*, for contractibility in the completion:
+for levels $`a < b < 0` with $`e^{-a} < f`, if the level $`0` of the smoothed logarithm of the
+defining function of the Liouville graph has the contractible almost existence property in
+{lean}`M`, then the graph carries a closed characteristic contractible in {lean}`M`. -/
 theorem hasContractibleClosedCharacteristic_univ_smoothLogLiouvilleGraphFunction (hab : a < b)
     (hb : b < 0)
     (hae : ω.HasContractibleAlmostExistence univ (smoothLogLiouvilleGraphFunction Z W ι f a b) 0) :
@@ -364,15 +374,16 @@ theorem hasContractibleClosedCharacteristic_univ_smoothLogLiouvilleGraphFunction
     (fun x t hx hxt ↦ h.smoothLogLiouvilleGraphFunction_flowOf hZ ha hinj hιW hab
       (by linarith [hx.1]) (by linarith [hxt.1])) hae
 
-/-- **Almost existence on a Liouville graph gives a contractible closed Reeb orbit**, the step
-from almost existence to closed Reeb orbits in Corollary E of Barraud–Damian–Humilière–Oancea.
-Let `M` be a completion of the Liouville domain `W` with primitive `α`, let `ι` be a smooth
-injective immersion of a compact manifold of one dimension less onto the frontier of `W`, and let
-`f` be smooth with `e^{-a} < f`, for levels `a < b < 0`. If the level `0` of the smoothed
-logarithm of the defining function of the Liouville graph of `f` has the contractible almost
-existence property in `M`, then the contact form `j^* α = f ι^* α` of the graph `j`
-(`TauCeti.mpullback_liouvilleGraph_apply`) has a closed Reeb orbit `γ` whose loop `ι ∘ γ` on the
-boundary of `W`, run at another speed, is contractible in `M`. -/
+/-- *Almost existence on a Liouville graph gives a contractible closed Reeb orbit*, the step from
+almost existence to closed Reeb orbits in Corollary E of Barraud–Damian–Humilière–Oancea. Let
+{lean}`M` be a completion of the Liouville domain {lean}`W` with primitive {lean}`α`, let {lean}`ι`
+be a smooth injective immersion of a compact manifold of one dimension less onto the frontier of
+{lean}`W`, and let {lean}`f` be smooth with $`e^{-a} < f`, for levels $`a < b < 0`. If the level
+$`0` of the smoothed logarithm of the defining function of the Liouville graph of {lean}`f` has the
+contractible almost existence property in {lean}`M`, then the contact form
+$`j^* \alpha = f \iota^* \alpha` of the graph $`j` ({name}`TauCeti.mpullback_liouvilleGraph_apply`)
+has a closed Reeb orbit $`\gamma` whose loop $`\iota \circ \gamma` on the boundary of {lean}`W`, run
+at another speed, is contractible in {lean}`M`. -/
 theorem exists_isMIntegralCurve_reebVectorField_of_hasContractibleAlmostExistence (hab : a < b)
     (hb : b < 0)
     (hae : ω.HasContractibleAlmostExistence univ (smoothLogLiouvilleGraphFunction Z W ι f a b) 0) :

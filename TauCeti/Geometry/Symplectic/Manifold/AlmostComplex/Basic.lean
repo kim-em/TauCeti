@@ -11,63 +11,76 @@ public import Mathlib.Geometry.Manifold.VectorBundle.Hom
 public import Mathlib.Geometry.Manifold.VectorBundle.Tangent
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 import TauCeti.Topology.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth almost complex structures on manifolds
 
-This file lifts the pointwise linear algebra of `TauCeti.AlmostComplexStructure` to smooth
+This file lifts the pointwise linear algebra of {name}`TauCeti.AlmostComplexStructure` to smooth
 manifolds. A smooth almost complex structure is a smooth section of the endomorphism bundle of the
 tangent bundle whose square is fiberwise minus the identity. Its value at each point is a pointwise
 almost complex structure on that tangent space.
 
 The smoothness is part of the structure itself, while relations to a symplectic form are not fields
-of it. Tameness and compatibility with a smooth two-form are `TauCeti.SmoothTwoForm.Tames` and
-`TauCeti.SmoothTwoForm.Compatible` in `TauCeti.Geometry.Symplectic.Manifold.TwoForm`. For a
-fiberwise nondegenerate form, `TauCeti.SmoothTwoForm.IsNondegenerate.tames_iff` and
-`TauCeti.SmoothTwoForm.IsNondegenerate.compatible_iff` reduce them to the pointwise
-`TauCeti.SymplecticForm.Tames` and `TauCeti.SymplecticForm.Compatible` for the tangent-fiber
-structures produced by `almostComplexStructureAt`. Manifold-valued `J`-holomorphic maps
-(`TauCeti.Geometry.Symplectic.Manifold.JHolomorphic`) are stated with this definition.
+of it. Tameness and compatibility with a smooth two-form are
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.TwoForm")}`TauCeti.SmoothTwoForm.Tames` and
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.TwoForm")}`TauCeti.SmoothTwoForm.Compatible`
+in {module -checked}`TauCeti.Geometry.Symplectic.Manifold.TwoForm`. For a fiberwise nondegenerate
+form,
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.TwoForm")}`TauCeti.SmoothTwoForm.IsNondegenerate.tames_iff`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.TwoForm")}`TauCeti.SmoothTwoForm.IsNondegenerate.compatible_iff`
+reduce them to the pointwise {name}`TauCeti.SymplecticForm.Tames` and
+{name}`TauCeti.SymplecticForm.Compatible` for the tangent-fiber structures produced by
+{forward (full := TauCeti.SmoothAlmostComplexStructure.almostComplexStructureAt)}`almostComplexStructureAt`.
+Manifold-valued $`J`-holomorphic maps
+({module -checked}`TauCeti.Geometry.Symplectic.Manifold.JHolomorphic`) are stated with this
+definition.
 
 ## Main declarations
 
-* `TauCeti.SmoothAlmostComplexStructure`: a smooth tangent-bundle endomorphism squaring to `-1`.
-* `TauCeti.SmoothAlmostComplexStructure.almostComplexStructureAt`: the pointwise almost complex
-  structure on a tangent space, with model-space complex-linearity bridge
-  `TauCeti.SmoothAlmostComplexStructure.isComplexLinearMap_almostComplexStructureAt_model_iff`.
-* `TauCeti.SmoothAlmostComplexStructure.tangentEquiv`: the structure as a fibrewise continuous
-  linear automorphism of the tangent spaces, a `C^n` section of the endomorphism bundle by
-  `TauCeti.SmoothAlmostComplexStructure.contMDiff_tangentEquiv`, with inverse the automorphism of
-  `-J` (`TauCeti.SmoothAlmostComplexStructure.neg_tangentEquiv`).
-* `TauCeti.trans_symm_apply_map_of_intertwine`: the change between two real frames of tangent
-  spaces at equal points that intertwine a model map `j` with the same maps of the tangent spaces
-  commutes with `j`, and `TauCeti.map_trans_symm_eq_of_map_eq`: if both frames carry a subspace
-  of the model onto the same subspaces of the tangent spaces, the change preserves it.
-* `TauCeti.SmoothAlmostComplexStructure.trans_symm_I_smul`: the change between two real frames of
-  a tangent space that carry multiplication by `i` to `J` is complex linear.
-* `TauCeti.SmoothAlmostComplexStructure.contMDiff_apply`: applying the structure to a `C^n` vector
-  field along a `C^n` map gives a `C^n` vector field along that map.
-* `TauCeti.SmoothAlmostComplexStructure.mdifferentiableAt_apply`: the pointwise differentiable
-  counterpart.
-* `TauCeti.SmoothAlmostComplexStructure.neg`: the negative of a smooth almost complex structure.
-* `TauCeti.SmoothAlmostComplexStructure.const`: a continuous endomorphism of a real normed space
-  squaring to `-1` gives the constant smooth almost complex structure on that model manifold.
-* `TauCeti.SmoothAlmostComplexStructure.contDiff_toEndomorphism`: on a self-modelled normed space,
-  the endomorphism section is `C^∞` in the normed-space sense.
-* `TauCeti.AlmostComplexStructure.constSmooth`: a pointwise almost complex structure on a
+* {forward}`TauCeti.SmoothAlmostComplexStructure`: a smooth tangent-bundle endomorphism squaring to
+  $`-1`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.almostComplexStructureAt`: the pointwise almost
+  complex structure on a tangent space, with model-space complex-linearity bridge
+  {forward}`TauCeti.SmoothAlmostComplexStructure.isComplexLinearMap_almostComplexStructureAt_model_iff`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.tangentEquiv`: the structure as a fibrewise
+  continuous linear automorphism of the tangent spaces, a $`C^n` section of the endomorphism bundle
+  by {forward}`TauCeti.SmoothAlmostComplexStructure.contMDiff_tangentEquiv`, with inverse the
+  automorphism of $`-J` ({forward}`TauCeti.SmoothAlmostComplexStructure.neg_tangentEquiv`).
+* {forward}`TauCeti.trans_symm_apply_map_of_intertwine`: the change between two real frames of
+  tangent spaces at equal points that intertwine a model map $`j` with the same maps of the tangent
+  spaces commutes with $`j`, and {forward}`TauCeti.map_trans_symm_eq_of_map_eq`: if both frames
+  carry a subspace of the model onto the same subspaces of the tangent spaces, the change preserves
+  it.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.trans_symm_I_smul`: the change between two real
+  frames of a tangent space that carry multiplication by $`i` to $`J` is complex linear.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.contMDiff_apply`: applying the structure to a
+  $`C^n` vector field along a $`C^n` map gives a $`C^n` vector field along that map.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mdifferentiableAt_apply`: the pointwise
+  differentiable counterpart.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.neg`: the negative of a smooth almost complex
+  structure.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.const`: a continuous endomorphism of a real normed
+  space squaring to $`-1` gives the constant smooth almost complex structure on that model manifold.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.contDiff_toEndomorphism`: on a self-modelled normed
+  space, the endomorphism section is $`C^{\infty}` in the normed-space sense.
+* {forward}`TauCeti.AlmostComplexStructure.constSmooth`: a pointwise almost complex structure on a
   finite-dimensional real normed space gives the constant smooth almost complex structure on that
   model manifold.
-* `TauCeti.SmoothAlmostComplexStructure.product`: the standard smooth almost complex structure on
-  `V × V`, sending `(v, w)` to `(-w, v)`.
-* `TauCeti.SmoothAlmostComplexStructure.product_eq_constSmooth`: for finite-dimensional `V` it is
-  the constant structure of `TauCeti.AlmostComplexStructure.product V`.
-* `TauCeti.SmoothAlmostComplexStructure.ofTangentCoordChangeISMul`: multiplication by `i` on the
-  tangent spaces of a manifold modelled on a complex normed space, as a smooth almost complex
-  structure, when the tangent coordinate changes commute with multiplication by `i`. The almost
-  complex structures of a complex manifold and of a Riemann surface with boundary are built from
-  it.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.product`: the standard smooth almost complex
+  structure on $`V \times V`, sending $`(v, w)` to $`(-w, v)`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.product_eq_constSmooth`: for finite-dimensional
+  $`V` it is the constant structure of {name}`TauCeti.AlmostComplexStructure.product` applied to
+  $`V`.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.ofTangentCoordChangeISMul`: multiplication by $`i`
+  on the tangent spaces of a manifold modelled on a complex normed space, as a smooth almost complex
+  structure, when the tangent coordinate changes commute with multiplication by $`i`. The almost
+  complex structures of a complex manifold and of a Riemann surface with boundary are built from it.
 
-The definition follows McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The definition follows McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Section 2.2.
 -/
 
@@ -86,9 +99,10 @@ variable [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
 omit [IsManifold I ∞ M] in
-/-- **The change between two intertwining frames commutes with the model map.** If real frames `φ`
-and `ψ` of the tangent spaces at equal points `a = b` intertwine a map `j` of the model with the
-same family `K` of maps of the tangent spaces, then so does their change of frame `ψ⁻¹ ∘ φ`. -/
+/-- *The change between two intertwining frames commutes with the model map.* If real frames
+{lean}`φ` and {lean}`ψ` of the tangent spaces at equal points $`a = b` intertwine a map {lean}`j` of
+the model with the same family {lean}`K` of maps of the tangent spaces, then so does their change of
+frame $`\psi^{-1} \circ \varphi`. -/
 theorem trans_symm_apply_map_of_intertwine {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {a b : M} (hab : a = b) {φ : G ≃L[ℝ] TangentSpace I a} {ψ : G ≃L[ℝ] TangentSpace I b}
     {j : G → G} {K : ∀ x : M, TangentSpace I x → TangentSpace I x}
@@ -100,10 +114,10 @@ theorem trans_symm_apply_map_of_intertwine {G : Type*} [NormedAddCommGroup G] [N
     ContinuousLinearEquiv.trans_apply, ContinuousLinearEquiv.apply_symm_apply]
 
 omit [IsManifold I ∞ M] in
-/-- **The change between two frames carrying a subspace onto the same subspaces preserves it.** If
-real frames `φ` and `ψ` of the tangent spaces at equal points `a = b` carry a subspace `L₀` of the
-model onto the same family `V` of subspaces of the tangent spaces, then their change of frame
-`ψ⁻¹ ∘ φ` carries `L₀` onto itself. -/
+/-- *The change between two frames carrying a subspace onto the same subspaces preserves it.* If
+real frames {lean}`φ` and {lean}`ψ` of the tangent spaces at equal points $`a = b` carry a subspace
+{lean}`L₀` of the model onto the same family {lean}`V` of subspaces of the tangent spaces, then
+their change of frame $`\psi^{-1} \circ \varphi` carries {lean}`L₀` onto itself. -/
 theorem map_trans_symm_eq_of_map_eq {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {a b : M} (hab : a = b) {φ : G ≃L[ℝ] TangentSpace I a} {ψ : G ≃L[ℝ] TangentSpace I b}
     {L₀ : Submodule ℝ G} {V : ∀ x : M, Submodule ℝ (TangentSpace I x)}
@@ -117,15 +131,16 @@ theorem map_trans_symm_eq_of_map_eq {G : Type*} [NormedAddCommGroup G] [NormedSp
 /-- A smooth almost complex structure on a manifold is a smooth tangent-bundle endomorphism
 whose square is fiberwise minus the identity.
 
-The endomorphism is bundled as a smooth section of `End(TM)`. Tameness, compatibility with a
-symplectic form, and integrability are deliberately not fields of this structure. -/
+The endomorphism is bundled as a smooth section of $`\operatorname{End}(TM)`. Tameness,
+compatibility with a symplectic form, and integrability are deliberately not fields of this
+structure. -/
 structure SmoothAlmostComplexStructure (I : ModelWithCorners ℝ E H) (M : Type*)
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] where
   /-- The underlying smooth section of the tangent endomorphism bundle. -/
   toEndomorphism :
     ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x)
-  /-- The defining identity `J² = -1` on every tangent fiber. -/
+  /-- The defining identity $`J^2 = -1` on every tangent fiber. -/
   square_neg : ∀ x, (toEndomorphism x).comp (toEndomorphism x) = -ContinuousLinearMap.id ℝ _
 
 namespace SmoothAlmostComplexStructure
@@ -142,22 +157,22 @@ theorem toEndomorphism_injective :
   subst h
   rfl
 
-/-- A smooth almost complex structure is applied as `J x v`, evaluating its endomorphism of the
-tangent space at `x` on the tangent vector `v`. -/
+/-- A smooth almost complex structure is applied as $`J(x)(v)`, evaluating its endomorphism of the
+tangent space at $`x` on the tangent vector $`v`. -/
 instance : CoeFun (SmoothAlmostComplexStructure I M) fun _ =>
     (x : M) → TangentSpace I x → TangentSpace I x :=
   ⟨fun J x ↦ J.toEndomorphism x⟩
 
-/-- A smooth almost complex structure takes the same values at equal points `a = b`. The vector
-`v` is read in both tangent spaces `TangentSpace I a` and `TangentSpace I b`, which are
-definitionally the model space `E`. -/
+/-- A smooth almost complex structure takes the same values at equal points $`a = b`. The vector
+{lean}`v` is read in both tangent spaces {lean}`TangentSpace I a` and {lean}`TangentSpace I b`,
+which are definitionally the model space {lean}`E`. -/
 theorem apply_congr (J : SmoothAlmostComplexStructure I M) {a b : M} (h : a = b) (v : E) :
     J a v = J b v := by
   subst h
   rfl
 
 /-- The value of a smooth almost complex structure at a point, as a pointwise
-`AlmostComplexStructure` on that tangent space. -/
+{name}`AlmostComplexStructure` on that tangent space. -/
 def almostComplexStructureAt (J : SmoothAlmostComplexStructure I M) (x : M) :
     AlmostComplexStructure (TangentSpace I x) where
   toLinearMap := (J.toEndomorphism x).toLinearMap
@@ -180,8 +195,8 @@ lemma almostComplexStructureAt_apply (J : SmoothAlmostComplexStructure I M) (x :
     J.almostComplexStructureAt x v = J x v :=
   (rfl)
 
-/-- On a finite-dimensional model, the pointwise almost complex structure at `x`, as a continuous
-linear map, is the endomorphism of the smooth structure at `x`. -/
+/-- On a finite-dimensional model, the pointwise almost complex structure at {lean}`x`, as a
+continuous linear map, is the endomorphism of the smooth structure at {lean}`x`. -/
 lemma toContinuousLinearMap_almostComplexStructureAt [FiniteDimensional ℝ E]
     (J : SmoothAlmostComplexStructure I M) (x : M) :
     (J.almostComplexStructureAt x).toLinearMap.toContinuousLinearMap = J.toEndomorphism x :=
@@ -189,9 +204,11 @@ lemma toContinuousLinearMap_almostComplexStructureAt [FiniteDimensional ℝ E]
     rw [LinearMap.coe_toContinuousLinearMap']
     exact J.almostComplexStructureAt_apply x v
 
-/-- On self-modelled normed spaces, `IsComplexLinearMap` between `almostComplexStructureAt` values
-is pointwise intertwining of `toEndomorphism` on the model spaces (bridging `TangentSpace 𝓘(ℝ, V) x`
-and `V`, where `rw` cannot match `.toLinearMap` at `implicit` transparency). -/
+/-- On self-modelled normed spaces, {name}`IsComplexLinearMap` between
+{name}`almostComplexStructureAt` values is pointwise intertwining of {name}`toEndomorphism` on the
+model spaces (bridging {lean}`fun x : V => TangentSpace 𝓘(ℝ, V) x` and {lean}`V`, where {tactic}`rw`
+cannot match {name}`ContinuousLinearMap.toLinearMap` at {name}`Lean.Meta.TransparencyMode.implicit`
+transparency). -/
 theorem isComplexLinearMap_almostComplexStructureAt_model_iff
     {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
     (J₁ : SmoothAlmostComplexStructure 𝓘(ℝ, V) V) (J₂ : SmoothAlmostComplexStructure 𝓘(ℝ, W) W)
@@ -238,7 +255,7 @@ lemma ext_almostComplexStructureAt
   ext fun x v => congrArg (fun A : AlmostComplexStructure (TangentSpace I x) => A v) (h x)
 
 /-- A smooth almost complex structure as a fibrewise continuous linear automorphism of the
-tangent spaces, with inverse `-J`. -/
+tangent spaces, with inverse $`-J`. -/
 def tangentEquiv (J : SmoothAlmostComplexStructure I M) (x : M) :
     TangentSpace I x ≃L[ℝ] TangentSpace I x :=
   ContinuousLinearEquiv.ofContinuousLinearMap (J.toEndomorphism x) (-J.toEndomorphism x)
@@ -255,20 +272,21 @@ theorem tangentEquiv_symm_apply (J : SmoothAlmostComplexStructure I M) (x : M)
     (v : TangentSpace I x) : (J.tangentEquiv x).symm v = -J x v :=
   (rfl)
 
-/-- As a continuous linear map, the tangent automorphism of `J` at `x` is `J` at `x`. -/
+/-- As a continuous linear map, the tangent automorphism of {lean}`J` at {lean}`x` is {lean}`J` at
+{lean}`x`. -/
 @[simp]
 theorem tangentEquiv_toContinuousLinearMap (J : SmoothAlmostComplexStructure I M) (x : M) :
     (J.tangentEquiv x).toContinuousLinearMap = J.toEndomorphism x :=
   (rfl)
 
-/-- As a linear equivalence, the tangent automorphism of `J` at `x` is the linear equivalence of the
-pointwise almost complex structure. -/
+/-- As a linear equivalence, the tangent automorphism of {lean}`J` at {lean}`x` is the linear
+equivalence of the pointwise almost complex structure. -/
 @[simp]
 theorem tangentEquiv_toLinearEquiv (J : SmoothAlmostComplexStructure I M) (x : M) :
     (J.tangentEquiv x).toLinearEquiv = (J.almostComplexStructureAt x).linearEquiv :=
   LinearEquiv.ext fun _ ↦ rfl
 
-/-- The tangent automorphisms `J` form a `C^n` section of the endomorphism bundle. -/
+/-- The tangent automorphisms {lean}`J` form a $`C^n` section of the endomorphism bundle. -/
 theorem contMDiff_tangentEquiv {n : ℕ∞ω} [ENat.LEInfty n] (J : SmoothAlmostComplexStructure I M) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E)) n
       (fun x ↦ (⟨x, (J.tangentEquiv x).toContinuousLinearMap⟩ :
@@ -276,10 +294,10 @@ theorem contMDiff_tangentEquiv {n : ℕ∞ω} [ENat.LEInfty n] (J : SmoothAlmost
   simp_rw [tangentEquiv_toContinuousLinearMap]
   exact J.toEndomorphism.contMDiff.of_le ENat.LEInfty.out
 
-/-- **The change between two complex frames is complex linear.** Let `φ` and `φ'` be real-linear
-isomorphisms from a complex normed space `G` to the tangent space at `x` which carry
-multiplication by `i` to `J`. Then the change of frame `φ'⁻¹ ∘ φ` commutes with multiplication by
-`i`. -/
+/-- *The change between two complex frames is complex linear.* Let {lean}`φ` and {lean}`φ'` be
+real-linear isomorphisms from a complex normed space {lean}`G` to the tangent space at {lean}`x`
+which carry multiplication by $`i` to {lean}`J`. Then the change of frame
+$`\varphi'^{-1} \circ \varphi` commutes with multiplication by $`i`. -/
 theorem trans_symm_I_smul {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G] {x : M}
     {φ φ' : G ≃L[ℝ] TangentSpace I x} (hφ : ∀ v, φ (Complex.I • v) = J x (φ v))
     (hφ' : ∀ v, φ' (Complex.I • v) = J x (φ' v)) (v : G) :
@@ -297,9 +315,9 @@ section ContMDiffApply
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- Applying a smooth almost complex structure along a `C^n` map `b` to a `C^n` vector field along
-`b` gives a `C^n` vector field along `b`. Taking `b = id` this says that `J` preserves `C^n`
-vector fields on `M`. -/
+/-- Applying a smooth almost complex structure along a $`C^n` map {lean}`b` to a $`C^n` vector field
+along {lean}`b` gives a $`C^n` vector field along {lean}`b`. Taking $`b = \operatorname{id}` this
+says that {lean}`J` preserves $`C^n` vector fields on {lean}`M`. -/
 lemma contMDiff_apply {n : ℕ∞ω} [ENat.LEInfty n] (J : SmoothAlmostComplexStructure I M)
     {b : N → M} {V : ∀ y : N, TangentSpace I (b y)}
     (hV : ContMDiff I' I.tangent n (fun y ↦ TotalSpace.mk' E (b y) (V y))) :
@@ -307,9 +325,10 @@ lemma contMDiff_apply {n : ℕ∞ω} [ENat.LEInfty n] (J : SmoothAlmostComplexSt
   ((J.toEndomorphism.contMDiff.of_le ENat.LEInfty.out).comp
     ((contMDiff_proj (TangentSpace I)).comp hV)).clm_bundle_apply hV
 
-/-- Applying a smooth almost complex structure to a vector field along a map `b`, differentiable at
-`y₀` as a map into the tangent bundle, gives a vector field along `b` differentiable at `y₀`.
-Taking `b = id` this says that `J` preserves vector fields differentiable at a point. -/
+/-- Applying a smooth almost complex structure to a vector field along a map {lean}`b`,
+differentiable at {lean}`y₀` as a map into the tangent bundle, gives a vector field along {lean}`b`
+differentiable at {lean}`y₀`. Taking $`b = \operatorname{id}` this says that {lean}`J` preserves
+vector fields differentiable at a point. -/
 lemma mdifferentiableAt_apply (J : SmoothAlmostComplexStructure I M) {b : N → M} {y₀ : N}
     {V : ∀ y : N, TangentSpace I (b y)}
     (hV : MDifferentiableAt I' I.tangent (fun y ↦ TotalSpace.mk' E (b y) (V y)) y₀) :
@@ -317,9 +336,9 @@ lemma mdifferentiableAt_apply (J : SmoothAlmostComplexStructure I M) {b : N → 
   ((J.toEndomorphism.contMDiff.mdifferentiableAt (by simp)).comp y₀
     ((mdifferentiableAt_totalSpace_iff _ _).1 hV).1).clm_bundle_apply hV
 
-/-- A family of smooth almost complex structures which equals a fixed `J` near `y₀`, read along a
-map `b` which is `C^n` at `y₀`, is `C^n` at `y₀` as a section of the tangent endomorphism bundle
-along `b`. -/
+/-- A family of smooth almost complex structures which equals a fixed {lean}`J` near {lean}`y₀`,
+read along a map {lean}`b` which is $`C^n` at {lean}`y₀`, is $`C^n` at {lean}`y₀` as a section of
+the tangent endomorphism bundle along {lean}`b`. -/
 lemma contMDiffAt_toEndomorphism_of_eventuallyEq {n : ℕ∞ω} [ENat.LEInfty n]
     {J' : N → SmoothAlmostComplexStructure I M} {b : N → M} {y₀ : N}
     (hb : ContMDiffAt I' I n b y₀) (hJ' : ∀ᶠ y in nhds y₀, J' y = J) :
@@ -368,14 +387,14 @@ lemma neg_almostComplexStructureAt (J : SmoothAlmostComplexStructure I M) (x : M
   ext v
   simp
 
-/-- The tangent automorphisms of `-J` are the inverses of those of `J`. -/
+/-- The tangent automorphisms of $`-J` are the inverses of those of {lean}`J`. -/
 @[simp]
 lemma neg_tangentEquiv (J : SmoothAlmostComplexStructure I M) (x : M) :
     (-J).tangentEquiv x = (J.tangentEquiv x).symm := by
   ext v
   simp
 
-/-- A continuous endomorphism of a normed space squaring to `-1` defines a constant smooth almost
+/-- A continuous endomorphism of a normed space squaring to $`-1` defines a constant smooth almost
 complex structure on the corresponding model manifold. -/
 def const {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (Jc : V →L[ℝ] V) (hJc : ∀ v, Jc (Jc v) = -v) :
@@ -412,8 +431,8 @@ lemma const_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     const Jc hJc x v = Jc v :=
   congrArg (fun A : V →L[ℝ] V ↦ A v) (const_toEndomorphism_apply Jc hJc x)
 
-/-- On a self-modelled normed space, the endomorphism field of a `SmoothAlmostComplexStructure` is
-smooth in the normed-space sense. -/
+/-- On a self-modelled normed space, the endomorphism field of a
+{name}`SmoothAlmostComplexStructure` is smooth in the normed-space sense. -/
 theorem contDiff_toEndomorphism {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, V) V) :
     ContDiff ℝ (E := V) (F := V →L[ℝ] V) ∞ (fun x ↦ J.toEndomorphism x) := by
@@ -474,7 +493,8 @@ end AlmostComplexStructure
 
 namespace SmoothAlmostComplexStructure
 
-/-- The standard smooth almost complex structure on `V × V`, sending `(v, w)` to `(-w, v)`. -/
+/-- The standard smooth almost complex structure on $`V \times V`, sending $`(v, w)` to $`(-w, v)`.
+-/
 noncomputable def product (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] :
     SmoothAlmostComplexStructure (modelWithCornersSelf ℝ (V × V)) (V × V) :=
   const ((-ContinuousLinearMap.snd ℝ V V).prod (ContinuousLinearMap.fst ℝ V V))
@@ -493,8 +513,9 @@ lemma product_almostComplexStructureAt {V : Type*} [NormedAddCommGroup V] [Norme
   ext v
   exact product_apply x v
 
-/-- On a finite-dimensional space `V`, the standard smooth almost complex structure on `V × V` is
-the constant structure made from the pointwise structure `AlmostComplexStructure.product V`. -/
+/-- On a finite-dimensional space {lean}`V`, the standard smooth almost complex structure on
+$`V \times V` is the constant structure made from the pointwise structure
+{lean}`AlmostComplexStructure.product V`. -/
 lemma product_eq_constSmooth {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] : product V = (AlmostComplexStructure.product V).constSmooth :=
   ext fun x v ↦ (product_apply x v).trans
@@ -502,7 +523,7 @@ lemma product_eq_constSmooth {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ
 
 end SmoothAlmostComplexStructure
 
-/-! ### Multiplication by `i` on a manifold modelled on a complex normed space -/
+/-! ### Multiplication by $`i` on a manifold modelled on a complex normed space -/
 
 namespace SmoothAlmostComplexStructure
 
@@ -510,9 +531,9 @@ variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℂ E'] [Topologic
   (I' : ModelWithCorners ℝ E' H') (N : Type*) [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold I' ∞ N]
 
-/-- In the tangent coordinates of the chart at `x₀`, multiplication by `i` on the tangent spaces
-is multiplication by `i`, on the whole chart domain, when the tangent coordinate changes commute
-with multiplication by `i`. -/
+/-- In the tangent coordinates of the chart at {lean}`x₀`, multiplication by $`i` on the tangent
+spaces is multiplication by $`i`, on the whole chart domain, when the tangent coordinate changes
+commute with multiplication by $`i`. -/
 private theorem inTangentCoordinates_I_smul_id
     (h : ∀ {x y z : N}, z ∈ (chartAt H' x).source ∩ (chartAt H' y).source → ∀ v : E',
       tangentCoordChange I' x y z (Complex.I • v) = Complex.I • tangentCoordChange I' x y z v)
@@ -531,9 +552,9 @@ private theorem inTangentCoordinates_I_smul_id
     (congrArg (Complex.I • ·)
       ((tangentCoordChange_comp hx').trans (tangentCoordChange_self (by simp [hx]))))
 
-/-- Multiplication by `i` on the tangent spaces of a manifold `N` modelled on a complex normed
-space `E'`, as a smooth almost complex structure, when the tangent coordinate changes of `N`
-commute with multiplication by `i`. -/
+/-- Multiplication by $`i` on the tangent spaces of a manifold {lean}`N` modelled on a complex
+normed space {lean}`E'`, as a smooth almost complex structure, when the tangent coordinate changes
+of {lean}`N` commute with multiplication by $`i`. -/
 def ofTangentCoordChangeISMul
     (h : ∀ {x y z : N}, z ∈ (chartAt H' x).source ∩ (chartAt H' y).source → ∀ v : E',
       tangentCoordChange I' x y z (Complex.I • v) = Complex.I • tangentCoordChange I' x y z v) :
@@ -558,22 +579,22 @@ variable {I' N}
 variable (h : ∀ {x y z : N}, z ∈ (chartAt H' x).source ∩ (chartAt H' y).source → ∀ v : E',
   tangentCoordChange I' x y z (Complex.I • v) = Complex.I • tangentCoordChange I' x y z v)
 
-/-- The almost complex structure `ofTangentCoordChangeISMul` is multiplication by `i` on every
-tangent space. -/
+/-- The almost complex structure {name}`ofTangentCoordChangeISMul` is multiplication by $`i` on
+every tangent space. -/
 @[simp]
 theorem ofTangentCoordChangeISMul_apply (x : N) (v : E') :
     ofTangentCoordChangeISMul I' N h x v = Complex.I • v :=
   (rfl)
 
-/-- The almost complex structure `ofTangentCoordChangeISMul` is multiplication by `i` on every
-tangent space, as an endomorphism. -/
+/-- The almost complex structure {name}`ofTangentCoordChangeISMul` is multiplication by $`i` on
+every tangent space, as an endomorphism. -/
 theorem toEndomorphism_ofTangentCoordChangeISMul (x : N) :
     (ofTangentCoordChangeISMul I' N h).toEndomorphism x =
       (Complex.I • ContinuousLinearMap.id ℝ E' : TangentSpace I' x →L[ℝ] TangentSpace I' x) :=
   ContinuousLinearMap.ext fun v ↦ ofTangentCoordChangeISMul_apply h x v
 
-/-- In the tangent coordinates of the chart at any point `x₀`, the almost complex structure
-`ofTangentCoordChangeISMul` is multiplication by `i` on the whole chart domain. -/
+/-- In the tangent coordinates of the chart at any point {lean}`x₀`, the almost complex structure
+{name}`ofTangentCoordChangeISMul` is multiplication by $`i` on the whole chart domain. -/
 theorem inTangentCoordinates_ofTangentCoordChangeISMul {x₀ x : N}
     (hx : x ∈ (chartAt H' x₀).source) :
     inTangentCoordinates I' I' id id

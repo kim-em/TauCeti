@@ -9,58 +9,62 @@ public import TauCeti.Geometry.Symplectic.Liouville.ContactType
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Manifold.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville domains
 
-A **Liouville domain** is a compact exact symplectic manifold with boundary whose Liouville vector
-field points outwards along the boundary. Here it is a compact domain `W` with smooth boundary
-in the interior of an ambient manifold `M`, carrying a nondegenerate two-form `ω` and a primitive
-`α`, `dα = ω` (`TauCeti.IsLiouvilleDomain`):
+A *Liouville domain* is a compact exact symplectic manifold with boundary whose Liouville vector
+field points outwards along the boundary. Here it is a compact domain $`W` with smooth boundary in
+the interior of an ambient manifold $`M`, carrying a nondegenerate two-form $`\omega` and a
+primitive $`\alpha`, $`d\alpha = \omega` ({forward}`TauCeti.IsLiouvilleDomain`):
 
-* the smooth vector field `Z` with `ι_Z ω = α`, the **Liouville field** of `α`, exists;
-* `W = {f ≤ c}` for a continuous function `f`, smooth at the points of the level `f⁻¹(c)`, with
-  `df(Z) > 0` along that level.
+* the smooth vector field $`Z` with $`\iota_Z \omega = \alpha`, the *Liouville field* of $`\alpha`,
+  exists;
+* $`W = \{f \le c\}` for a continuous function $`f`, smooth at the points of the level $`f^{-1}(c)`,
+  with $`\operatorname{df}(Z) > 0` along that level.
 
-The last condition says that `Z` points strictly outwards along `f⁻¹(c)`, and makes `c` a regular
-value of `f`. So `f⁻¹(c)` is a smooth hypersurface, and it is the boundary of `W`: on a manifold
-without boundary, the frontier of `W` is exactly the level
-(`TauCeti.frontier_setOf_le_eq_of_mvfderiv_pos`). The primitive is part of the data, as for
-hypersurfaces of contact type, and the ambient form `ω` is then symplectic
-(`TauCeti.IsLiouvilleDomain.isSymplectic`). Since `ω` is smooth and closed, the Liouville field
-of `α` is a Liouville vector field of `ω`, `L_Z ω = ω`
-(`TauCeti.IsLiouvilleDomain.isLiouvilleVectorField`, from
-`TauCeti.isLiouvilleVectorField_mextDeriv_of_interior_eq`).
+The last condition says that $`Z` points strictly outwards along $`f^{-1}(c)`, and makes $`c` a
+regular value of $`f`. So $`f^{-1}(c)` is a smooth hypersurface, and it is the boundary of $`W`: on
+a manifold without boundary, the frontier of $`W` is exactly the level
+({name}`TauCeti.frontier_setOf_le_eq_of_mvfderiv_pos`). The primitive is part of the data, as for
+hypersurfaces of contact type, and the ambient form $`\omega` is then symplectic
+({forward}`TauCeti.IsLiouvilleDomain.isSymplectic`). Since $`\omega` is smooth and closed, the
+Liouville field of $`\alpha` is a Liouville vector field of $`\omega`, $`L_Z \omega = \omega`
+({forward}`TauCeti.IsLiouvilleDomain.isLiouvilleVectorField`, from
+{name}`TauCeti.isLiouvilleVectorField_mextDeriv_of_interior_eq`).
 
 The boundary of a Liouville domain, with the atlas of a regular level, is a hypersurface of
-restricted contact type with primitive `α`
-(`TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`). The basic example is the unit
-codisc bundle of a compact Riemannian manifold, with the canonical symplectic form and the
-primitive `-λ` of the cotangent bundle
-(`TauCeti.CotangentBundle.isLiouvilleDomain_codiscBundle`).
+restricted contact type with primitive $`\alpha`
+({forward}`TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`). The basic example is the unit
+codisc bundle of a compact Riemannian manifold, with the canonical symplectic form and the primitive
+$`-\lambda` of the cotangent bundle
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Bundle.Domain")}`TauCeti.CotangentBundle.isLiouvilleDomain_codiscBundle`).
 
 ## Main definitions
 
-* `TauCeti.IsLiouvilleDomain`: a compact domain whose boundary is crossed outwards by the
+* {forward}`TauCeti.IsLiouvilleDomain`: a compact domain whose boundary is crossed outwards by the
   Liouville field of an explicit primitive of a nondegenerate form.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.isSymplectic`: the ambient form is symplectic.
-* `TauCeti.IsLiouvilleDomain.isLiouvilleVectorField`: the Liouville field of `α` is a Liouville
-  vector field of `ω`.
-* `TauCeti.IsLiouvilleDomain.exists_sublevel_of_interior_eq`: every vector field `Z` with
-  `ι_Z ω = α` points strictly out of a Liouville domain along its boundary.
-* `TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`: the boundary is a regular level of
-  a defining function, and is of restricted contact type.
-* `TauCeti.not_isLiouvilleDomain_neg_of_mextDeriv_eq`: if `dα = ω`, then `-α` is not the primitive
-  of any Liouville domain for `ω`.
+* {forward}`TauCeti.IsLiouvilleDomain.isSymplectic`: the ambient form is symplectic.
+* {forward}`TauCeti.IsLiouvilleDomain.isLiouvilleVectorField`: the Liouville field of $`\alpha` is a
+  Liouville vector field of $`\omega`.
+* {forward}`TauCeti.IsLiouvilleDomain.exists_sublevel_of_interior_eq`: every vector field $`Z` with
+  $`\iota_Z \omega = \alpha` points strictly out of a Liouville domain along its boundary.
+* {forward}`TauCeti.IsLiouvilleDomain.exists_isRestrictedContactType`: the boundary is a regular
+  level of a defining function, and is of restricted contact type.
+* {forward}`TauCeti.not_isLiouvilleDomain_neg_of_mextDeriv_eq`: if $`d\alpha = \omega`, then
+  $`-\alpha` is not the primitive of any Liouville domain for $`\omega`.
 
 ## References
 
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1 (Liouville domains).
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Liouville domains and their completions).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.2.
@@ -78,13 +82,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I (⊤ : ℕ∞) M] {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M}
   {Z : (x : M) → TangentSpace I x}
 
-/-- A subset `W` of a manifold `M` is a **Liouville domain** for the smooth two-form `ω`, with
-primitive `α`, when `ω` is nondegenerate, `dα = ω`, `W` is compact and lies in the interior of
-`M`, and the Liouville field of `α` points strictly outwards along the boundary of `W`: some smooth
-vector field `Z` with `ι_Z ω = α` and some continuous function `f` and value `c` satisfy
-`W = {f ≤ c}`, with `f` smooth and `df(Z) > 0` at every point of the level `f⁻¹(c)`. The
-nondegeneracy of `ω` makes `Z` unique, and the condition along `f⁻¹(c)` makes `c` a regular value
-of `f`, so that `W` is a compact domain with smooth boundary `f⁻¹(c)`. -/
+/-- A subset {lean}`W` of a manifold {lean}`M` is a *Liouville domain* for the smooth two-form
+{lean}`ω`, with primitive {lean}`α`, when {lean}`ω` is nondegenerate, $`d\alpha = \omega`, {lean}`W`
+is compact and lies in the interior of {lean}`M`, and the Liouville field of {lean}`α` points
+strictly outwards along the boundary of {lean}`W`: some smooth vector field $`Z` with
+$`\iota_Z \omega = \alpha` and some continuous function $`f` and value $`c` satisfy
+$`W = \{f \le c\}`, with $`f` smooth and $`\operatorname{df}(Z) > 0` at every point of the level
+$`f^{-1}(c)`. The nondegeneracy of {lean}`ω` makes $`Z` unique, and the condition along $`f^{-1}(c)`
+makes $`c` a regular value of $`f`, so that {lean}`W` is a compact domain with smooth boundary
+$`f^{-1}(c)`. -/
 structure IsLiouvilleDomain (ω : SmoothTwoForm I M) (α : SmoothForm I M ℝ 1) (W : Set M) :
     Prop where
   /-- The two-form of a Liouville domain is nondegenerate. -/
@@ -96,7 +102,8 @@ structure IsLiouvilleDomain (ω : SmoothTwoForm I M) (α : SmoothForm I M ℝ 1)
   /-- A Liouville domain lies in the interior of the ambient manifold. -/
   subset_interior : W ⊆ I.interior M
   /-- The Liouville field of the primitive points strictly outwards along the boundary, the level
-  `f⁻¹(c)` of a continuous function `f` with `W = {f ≤ c}` that is smooth along the level. -/
+  $`f^{-1}(c)` of a continuous function $`f` with $`W = \{f \le c\}` that is smooth along the level.
+-/
   exists_liouville_outward : ∃ Z : (x : M) → TangentSpace I x,
     ContMDiff I I.tangent (⊤ : ℕ∞) (T% Z) ∧ RoughForm.interior Z ω.val = α.val ∧
       ∃ (f : M → ℝ) (c : ℝ), Continuous f ∧ W = {x | f x ≤ c} ∧
@@ -104,7 +111,7 @@ structure IsLiouvilleDomain (ω : SmoothTwoForm I M) (α : SmoothForm I M ℝ 1)
 
 namespace IsLiouvilleDomain
 
-/-- **The ambient form of a Liouville domain is symplectic**: it is nondegenerate by definition,
+/-- *The ambient form of a Liouville domain is symplectic*: it is nondegenerate by definition,
 and closed because it is exact. -/
 theorem isSymplectic (h : IsLiouvilleDomain ω α W) : ω.IsSymplectic where
   isClosed := by rw [SmoothForm.isClosed_def, ← h.mextDeriv_eq, SmoothForm.mextDeriv_mextDeriv]
@@ -115,24 +122,26 @@ theorem isClosed (h : IsLiouvilleDomain ω α W) : IsClosed W := by
   obtain ⟨-, -, -, f, c, hf, rfl, -⟩ := h.exists_liouville_outward
   exact isClosed_le hf continuous_const
 
-/-- **The Liouville field of a Liouville domain is smooth**: the vector field `Z` with
-`ι_Z ω = α`, unique since `ω` is nondegenerate, is a smooth section of the tangent bundle. -/
+/-- *The Liouville field of a Liouville domain is smooth*: the vector field {lean}`Z` with
+$`\iota_Z \omega = \alpha`, unique since {lean}`ω` is nondegenerate, is a smooth section of the
+tangent bundle. -/
 theorem contMDiff_of_interior_eq (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) :
     ContMDiff I I.tangent (⊤ : ℕ∞) (T% Z) := by
   obtain ⟨Z', hZ's, hZ', -⟩ := h.exists_liouville_outward
   rwa [h.isNondegenerate.interior_injective (hZ.trans hZ'.symm)]
 
-/-- **The Liouville field of a Liouville domain is a Liouville vector field** of the ambient form,
-`L_Z ω = ω`: the form is exact, `ω = dα`, and `ι_Z dα = α`. -/
+/-- *The Liouville field of a Liouville domain is a Liouville vector field* of the ambient form,
+$`L_Z \omega = \omega`: the form is exact, $`\omega = d\alpha`, and $`\iota_Z d\alpha = \alpha`. -/
 theorem isLiouvilleVectorField (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) : IsLiouvilleVectorField ω.val Z := by
   have := isLiouvilleVectorField_mextDeriv_of_interior_eq (α.isSmoothForm.of_le (by simp))
     ((h.contMDiff_of_interior_eq hZ).mdifferentiable (by simp)) (by rw [h.mextDeriv_eq, hZ])
   rwa [h.mextDeriv_eq] at this
 
-/-- **The Liouville field points out of a Liouville domain.** If `ι_Z ω = α`, then `W = {f ≤ c}`
-for a continuous function `f`, smooth along the level `f⁻¹(c)`, with `df(Z) > 0` there. -/
+/-- *The Liouville field points out of a Liouville domain.* If $`\iota_Z \omega = \alpha`, then
+$`W = \{f \le c\}` for a continuous function $`f`, smooth along the level $`f^{-1}(c)`, with
+$`\operatorname{df}(Z) > 0` there. -/
 theorem exists_sublevel_of_interior_eq (h : IsLiouvilleDomain ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) :
     ∃ (f : M → ℝ) (c : ℝ), Continuous f ∧ W = {x | f x ≤ c} ∧
@@ -140,11 +149,12 @@ theorem exists_sublevel_of_interior_eq (h : IsLiouvilleDomain ω α W)
   obtain ⟨Z', -, hZ', hout⟩ := h.exists_liouville_outward
   rwa [h.isNondegenerate.interior_injective (hZ.trans hZ'.symm)]
 
-/-- **The boundary of a Liouville domain is of restricted contact type.** On a finite-dimensional
-manifold without boundary, a Liouville domain `W` is the sublevel set `{f ≤ c}` of a function `f`,
-`C¹` along the level `f⁻¹(c)`, of which `c` is a regular value; the frontier of `W` is exactly the
-level; and the level, with its atlas `TauCeti.regularLevelChartedSpace`, is a hypersurface
-of restricted contact type for the primitive `α`. -/
+/-- *The boundary of a Liouville domain is of restricted contact type.* On a finite-dimensional
+manifold without boundary, a Liouville domain {lean}`W` is the sublevel set $`\{f \le c\}` of a
+function $`f`, $`C^1` along the level $`f^{-1}(c)`, of which $`c` is a regular value; the frontier
+of {lean}`W` is exactly the level; and the level, with its atlas
+{name}`TauCeti.regularLevelChartedSpace`, is a hypersurface of restricted contact type for the
+primitive {lean}`α`. -/
 theorem exists_isRestrictedContactType [I.Boundaryless] [FiniteDimensional ℝ E]
     (h : IsLiouvilleDomain ω α W) :
     ∃ (f : M → ℝ) (c : ℝ) (hf : ∀ x, f x = c → ContMDiffAt I 𝓘(ℝ) 1 f x)
@@ -169,10 +179,10 @@ theorem exists_isRestrictedContactType [I.Boundaryless] [FiniteDimensional ℝ E
 
 end IsLiouvilleDomain
 
-/-- **The sign of the primitive matters.** If `dα = ω` for a two-form `ω` on a nonempty manifold of
-positive dimension, then no set is a Liouville domain for `ω` with the primitive `-α`: its
-differential is `-ω`, which is not `ω` since the two-form of a Liouville domain is
-nondegenerate. -/
+/-- *The sign of the primitive matters.* If $`d\alpha = \omega` for a two-form {lean}`ω` on a
+nonempty manifold of positive dimension, then no set is a Liouville domain for {lean}`ω` with the
+primitive $`-\alpha`: its differential is $`-\omega`, which is not {lean}`ω` since the two-form of a
+Liouville domain is nondegenerate. -/
 theorem not_isLiouvilleDomain_neg_of_mextDeriv_eq [Nonempty M] [Nontrivial E]
     (hα : mextDeriv α.val = ω.val) (W : Set M) :
     ¬ IsLiouvilleDomain ω (-α) W := by

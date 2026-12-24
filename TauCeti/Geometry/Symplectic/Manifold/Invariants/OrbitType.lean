@@ -8,47 +8,50 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.Invariants.FixedLocus
 
 import TauCeti.Geometry.Manifold.GroupAction.Slice.OrbitType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit-type pieces of proper symplectic actions are symplectic submanifolds
 
-Let a finite-dimensional real Lie group `G` act smoothly and properly on a manifold `M` with a
-nondegenerate two-form `σ`, for instance a symplectic form, and let `K` be a subgroup of `G`. The
-points of `M` whose stabilizer is exactly `K` form the orbit-type piece
-`M_K = {y | G_y = K}`. It lies in the fixed set `M^K` of `K`, and it is open there
-(`ProperSMul.isOpen_preimage_setOf_stabilizer_eq`): near a point with stabilizer `K`, the
-stabilizers are conjugate to subgroups of `K`, and a compact subgroup of a Lie group is not
+Let a finite-dimensional real Lie group $`G` act smoothly and properly on a manifold $`M` with a
+nondegenerate two-form $`\sigma`, for instance a symplectic form, and let $`K` be a subgroup of
+$`G`. The points of $`M` whose stabilizer is exactly $`K` form the orbit-type piece
+$`M_K = \{y \mid G_y = K\}`. It lies in the fixed set $`M^K` of $`K`, and it is open there
+({name}`ProperSMul.isOpen_preimage_setOf_stabilizer_eq`): near a point with stabilizer $`K`, the
+stabilizers are conjugate to subgroups of $`K`, and a compact subgroup of a Lie group is not
 conjugate to a proper subgroup of itself.
 
-Suppose that `K` acts by isometries of a Riemannian metric on `M` and preserves `σ`; for a compact
-`K`, such as a stabilizer of the proper action, averaging any metric gives such a metric
-(`TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`). The fixed set `M^K` is then a union of
-embedded submanifolds, one for each dimension `d` of the space of fixed tangent vectors, on each of
-which `σ` restricts to a nondegenerate form
-(`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_of_subset_fixedPointsOfFinrank`), and
-`M_K`, being open in `M^K`, inherits this structure: its points at which the fixed tangent
-subspace has dimension `d` form an embedded submanifold of `M` whose tangent spaces are the fixed
-tangent subspaces and whose inclusion is a symplectic submanifold embedding, so that `σ` restricts
-to a nondegenerate form on it
-(`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`). When `σ` is
-symplectic, so is the restricted form
-(`IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback`), and these are the
-symplectic pieces from which, for a Hamiltonian action, the strata of the singular reduced spaces
-are obtained by reduction.
+Suppose that $`K` acts by isometries of a Riemannian metric on $`M` and preserves $`\sigma`; for a
+compact $`K`, such as a stabilizer of the proper action, averaging any metric gives such a metric
+({name (scope := "TauCeti.Geometry.Manifold.Riemannian.Invariant")}`TauCeti.exists_contMDiffRiemannianMetric_inner_mfderiv`).
+The fixed set $`M^K` is then a union of embedded submanifolds, one for each dimension $`d` of the
+space of fixed tangent vectors, on each of which $`\sigma` restricts to a nondegenerate form
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_of_subset_fixedPointsOfFinrank)}`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_of_subset_fixedPointsOfFinrank`),
+and $`M_K`, being open in $`M^K`, inherits this structure: its points at which the fixed tangent
+subspace has dimension $`d` form an embedded submanifold of $`M` whose tangent spaces are the fixed
+tangent subspaces and whose inclusion is a symplectic submanifold embedding, so that $`\sigma`
+restricts to a nondegenerate form on it
+({forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq)}`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`).
+When $`\sigma` is symplectic, so is the restricted form
+({name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback)}`IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback`),
+and these are the symplectic pieces from which, for a Hamiltonian action, the strata of the singular
+reduced spaces are obtained by reduction.
 
 ## Main results
 
-* `IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`, in the namespace
-  `TauCeti.SmoothTwoForm`: the points of a proper action with stabilizer `K` and fixed tangent
-  subspace of dimension `d` form an embedded submanifold on which `σ` restricts to a nondegenerate
-  form (symplectic when `σ` is, by
-  `IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback`).
+* {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq)}`IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq`,
+  in the namespace {name}`TauCeti.SmoothTwoForm`: the points of a proper action with stabilizer $`K`
+  and fixed tangent subspace of dimension $`d` form an embedded submanifold on which $`\sigma`
+  restricts to a nondegenerate form (symplectic when $`\sigma` is, by
+  {name (full := TauCeti.SmoothTwoForm.IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback)}`IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback`).
 
 ## References
 
-* E. Lerman and R. Sjamaar, *Stratified symplectic spaces and reduction*, Ann. of Math. (2) 134
+* E. Lerman and R. Sjamaar, _Stratified symplectic spaces and reduction_, Ann. of Math. (2) 134
   (1991), 375–422, Section 2.
-* L. Bates and E. Lerman, *Proper group actions and symplectic stratified spaces*, Pacific J. Math.
+* L. Bates and E. Lerman, _Proper group actions and symplectic stratified spaces_, Pacific J. Math.
   181 (1997), 201–229, Section 2.
 -/
 
@@ -71,14 +74,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {σ : SmoothTwoForm I' M}
 
 variable (I) in
-/-- **Orbit-type pieces of a proper symplectic action are symplectic submanifolds.** Let a
-finite-dimensional real Lie group `G` act smoothly and properly on `M`, and let a subgroup `K`
-act by isometries preserving a nondegenerate two-form `σ`. For a subspace `L` of the model of
-dimension `d`, the points whose stabilizer is exactly `K` and at which the fixed tangent subspace
-of `K` has dimension `d` form a smooth manifold modelled on `L` whose inclusion into `M` is a
-symplectic submanifold embedding, with tangent image the fixed tangent subspace at every
-point. So `σ` restricts to a nondegenerate form on these points, which is symplectic when `σ` is
-(`IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback`). -/
+/-- *Orbit-type pieces of a proper symplectic action are symplectic submanifolds.* Let a
+finite-dimensional real Lie group {lean}`G` act smoothly and properly on {lean}`M`, and let a
+subgroup {lean}`K` act by isometries preserving a nondegenerate two-form {lean}`σ`. For a subspace
+{lean}`L` of the model of dimension {lean}`d`, the points whose stabilizer is exactly {lean}`K` and
+at which the fixed tangent subspace of {lean}`K` has dimension {lean}`d` form a smooth manifold
+modelled on {lean}`L` whose inclusion into {lean}`M` is a symplectic submanifold embedding, with
+tangent image the fixed tangent subspace at every point. So {lean}`σ` restricts to a nondegenerate
+form on these points, which is symplectic when {lean}`σ` is
+({name}`IsNondegenerate.IsSymplecticSubmanifoldEmbedding.isSymplectic_mpullback`). -/
 theorem IsNondegenerate.exists_isSymplecticSubmanifoldEmbedding_setOf_stabilizer_eq
     (hσ : σ.IsNondegenerate) (K : Subgroup G)
     (hK : ∀ k ∈ K, ∀ (x : M) (u w : TangentSpace I' x),

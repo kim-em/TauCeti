@@ -9,42 +9,47 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic
 public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.BoundarylessStokes
 public import TauCeti.Geometry.Manifold.DifferentialForm.Wedge.Leibniz
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Orientation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harmonic functions on compact almost complex surfaces are constant
 
-Let `(C, j)` be a surface with a smooth almost complex structure, oriented so that every frame
-`(e, j e)` is positive. A real function `τ` on `C` is harmonic when its *conjugate differential*
-`dτ ∘ j` is closed. For instance, if `σ + i τ` is holomorphic, then `dτ (j e) = dσ e`, so
-`dτ ∘ j = dσ` is closed. Here `σ` may take values in a circle, so that `dσ` is a closed one-form
-which need not be exact; this is the case of a holomorphic map to the cylinder `(ℝ / ℤ) × ℝ`.
+Let $`(C, j)` be a surface with a smooth almost complex structure, oriented so that every frame
+$`(e, j e)` is positive. A real function $`\tau` on $`C` is harmonic when its _conjugate
+differential_ $`d\tau \circ j` is closed. For instance, if $`\sigma + i \tau` is holomorphic, then
+$`d\tau(j e) = d\sigma(e)`, so $`d\tau \circ j = d\sigma` is closed. Here $`\sigma` may take values
+in a circle, so that $`d\sigma` is a closed one-form which need not be exact; this is the case of a
+holomorphic map to the cylinder $`(\mathbb{R} / \mathbb{Z}) \times \mathbb{R}`.
 
-On a compact boundaryless surface, a `C¹` function whose conjugate differential is a closed smooth
+On a compact boundaryless surface, a $`C^1` function whose conjugate differential is a closed smooth
 one-form is locally constant
-(`TauCeti.SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`). Write `β = dτ ∘ j` for the
-closed conjugate differential. By the Leibniz rule,
+({forward}`TauCeti.SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`). Write
+$`\beta = d\tau \circ j` for the closed conjugate differential. By the Leibniz rule,
 
-`d(τ β)(e, j e) = dτ(e) β(j e) - dτ(j e) β(e) = -(dτ(e)² + dτ(j e)²)`,
+$`d(\tau \beta)(e, j e) = d\tau(e) \beta(j e) - d\tau(j e) \beta(e) = -(d\tau(e)^2 + d\tau(j e)^2)`,
 
-since `β(j e) = dτ(j (j e)) = -dτ(e)` and `β(e) = dτ(j e)`. So `-d(τ β)` is a nonnegative top
-form, positive wherever `dτ ≠ 0`, and Stokes' theorem gives `∫_C d(τ β) = 0`. Hence `dτ = 0`
-everywhere. No integrable complex coordinates on `C` are used, and `τ` need only be `C¹`.
+since $`\beta(j e) = d\tau(j(j e)) = -d\tau(e)` and $`\beta(e) = d\tau(j e)`. So $`-d(\tau \beta)`
+is a nonnegative top form, positive wherever $`d\tau \ne 0`, and Stokes' theorem gives
+$`\int_C d(\tau \beta) = 0`. Hence $`d\tau = 0` everywhere. No integrable complex coordinates on
+$`C` are used, and $`\tau` need only be $`C^1`.
 
 The positivity step,
-`TauCeti.SmoothAlmostComplexStructure.integralTopForm_pos_of_forall_nonneg`, turns the sign of
-`-d(τ β)` on the frames `(e, j e)` into the sign of its integral.
+{name}`TauCeti.SmoothAlmostComplexStructure.integralTopForm_pos_of_forall_nonneg`, turns the sign of
+$`-d(\tau \beta)` on the frames $`(e, j e)` into the sign of its integral.
 
 ## Main results
 
-* `TauCeti.SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`: a `C¹` function on a
-  compact boundaryless surface whose conjugate differential `dτ ∘ j` is a closed smooth one-form
-  has zero differential.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.mvfderiv_eq_zero_of_isClosed`: a $`C^1` function on
+  a compact boundaryless surface whose conjugate differential $`d\tau \circ j` is a closed smooth
+  one-form has zero differential.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  Sections 9 and 19 (harmonic functions and the conjugate differential `*dτ`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  Sections 9 and 19 (harmonic functions and the conjugate differential $`* d\tau`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (energy of holomorphic curves and Stokes'
   theorem).
 -/
@@ -64,10 +69,10 @@ variable {E H C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace C] [ChartedSpace H C]
   [IsManifold I ∞ C] (j : SmoothAlmostComplexStructure I C) {o : Manifold.Orientation I C (Fin 2)}
 
-/-- **Harmonic functions on compact surfaces are constant.** Let `C` be a compact boundaryless
-surface with an almost complex structure `j`, oriented so that the frames `(e, j e)` are positive,
-and let `τ` be a `C¹` function whose conjugate differential `dτ ∘ j` is a closed smooth one-form
-`β`. Then `τ` has zero differential at every point. -/
+/-- *Harmonic functions on compact surfaces are constant.* Let {lean}`C` be a compact boundaryless
+surface with an almost complex structure {lean}`j`, oriented so that the frames $`(e, j e)` are
+positive, and let {lean}`τ` be a $`C^1` function whose conjugate differential $`d\tau \circ j` is a
+closed smooth one-form {lean}`β`. Then {lean}`τ` has zero differential at every point. -/
 theorem mvfderiv_eq_zero_of_isClosed [T2Space C] [CompactSpace C] [BoundarylessManifold I C]
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)

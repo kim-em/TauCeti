@@ -11,66 +11,75 @@ public import TauCeti.Geometry.Manifold.VectorField.AddCircle
 public import TauCeti.Geometry.Manifold.VectorField.MappingTorus
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.SymplecticOrientation
 import TauCeti.Geometry.Symplectic.Plane
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The canonical `Spinᶜ` structure of a symplectic suspension
+# The canonical $`\operatorname{Spin}^c` structure of a symplectic suspension
 
-Let `φ` be a diffeomorphism of a surface `M` preserving a nondegenerate two-form `σ`, let `Y_φ` be
-its mapping torus, with suspension vector field `T = ∂_t` and vertical plane field `V`, oriented by
-`dt` followed by the symplectic orientation of `σ` (`TauCeti.SmoothMappingTorus.orientation`), and
-let `X_φ = (ℝ / ℤ)_s × Y_φ` carry the block almost complex structure `J`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`), which sends `∂_s` to `T` and acts
-on vertical vectors by a family `K` of almost complex structures of `TM`. This file identifies the
-canonical `Spinᶜ` structure of `J` with the `Spinᶜ` structure of the oriented plane field
-`T^⊥ = V` of `Y_φ`, pulled back along `pr₂ : X_φ → Y_φ` and stabilized by the line `ℝ ∂_s`
-(`TauCeti.SmoothMappingTorus.suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv`). The
-`Spinᶜ` structures of `X_φ` relative to which Seiberg–Witten labels are pulled back from `Y_φ` are
-the twists of this one; equality of the determinant lines alone would not identify them.
+Let $`\varphi` be a diffeomorphism of a surface $`M` preserving a nondegenerate two-form $`\sigma`,
+let $`Y_{\varphi}` be its mapping torus, with suspension vector field $`T = \partial_t` and vertical
+plane field $`V`, oriented by $`dt` followed by the symplectic orientation of $`\sigma`
+({name}`TauCeti.SmoothMappingTorus.orientation`), and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}` carry the block almost complex
+structure $`J` ({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`), which sends
+$`\partial_s` to $`T` and acts on vertical vectors by a family $`K` of almost complex structures of
+$`TM`. This file identifies the canonical $`\operatorname{Spin}^c` structure of $`J` with the
+$`\operatorname{Spin}^c` structure of the oriented plane field $`T^{\perp} = V` of $`Y_{\varphi}`,
+pulled back along $`pr_2 : X_{\varphi} \to Y_{\varphi}` and stabilized by the line
+$`\mathbb{R} \partial_s`
+({forward}`TauCeti.SmoothMappingTorus.suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv`).
+The $`\operatorname{Spin}^c` structures of $`X_{\varphi}` relative to which Seiberg–Witten labels
+are pulled back from $`Y_{\varphi}` are the twists of this one; equality of the determinant lines
+alone would not identify them.
 
-The metrics are those of the symplectic form `Ω = ds ∧ dt + σ_v`: `X_φ` carries a metric with
-`g(u, w) = Ω(u, J w)`, and `Y_φ` the metric it induces on the slices `{s} × Y_φ`. Such metrics
-exist when the family `K` does not depend on `s` and is compatible with `σ`. The identification is
-the comparison `TauCeti.OrthonormalFrameBundle.stabilizedPullbackPlaneFieldSpinCStructureEquiv` of
-an abstract rank-four bundle, applied to the tangent bundle of `X_φ`, the unit section `∂_s` and
-the inclusion `w ↦ (0, w)` of `pr₂^* T Y_φ` (`TauCeti.Manifold.tangentSpaceProdInrOfInner`). Its
-hypotheses are checked here.
+The metrics are those of the symplectic form $`\Omega = ds \land dt + \sigma_v`: $`X_{\varphi}`
+carries a metric with $`g(u, w) = \Omega(u, J w)`, and $`Y_{\varphi}` the metric it induces on the
+slices $`\{s\} \times Y_{\varphi}`. Such metrics exist when the family $`K` does not depend on $`s`
+and is compatible with $`\sigma`. The identification is the comparison
+{name}`TauCeti.OrthonormalFrameBundle.stabilizedPullbackPlaneFieldSpinCStructureEquiv` of an
+abstract rank-four bundle, applied to the tangent bundle of $`X_{\varphi}`, the unit section
+$`\partial_s` and the inclusion $`w \mapsto (0, w)` of $`pr_2^* T Y_{\varphi}`
+({name}`TauCeti.Manifold.tangentSpaceProdInrOfInner`). Its hypotheses are checked here.
 
-* **Unit fields.** In the coordinates `(s, t, x)` the metric of `X_φ` is
-  `g(a ∂_s + b ∂_t + v, a' ∂_s + b' ∂_t + v') = a a' + b b' + σ(v, K v')`
-  (`TauCeti.SmoothMappingTorus.inner_tangentSpaceProdEquiv_symm_mk_of_inner_eq`). So `∂_s` and `T`
-  are unit vectors, `∂_s` is orthogonal to `T Y_φ`, and the vectors orthogonal to `T` are the
-  vertical ones.
-* **The plane field.** For a positively oriented orthonormal frame `(T, f₁, f₂)` of `Y_φ`, the
-  vectors `f₁ = v₁` and `f₂ = v₂` are vertical and orthonormal for `σ(·, K ·)`, and
-  `σ(v₁, v₂) > 0` (`TauCeti.SmoothMappingTorus.pos_eval₂_of_basis_orientation`). In the plane `V`,
-  this forces `K v₁ = v₂` (`TauCeti.SymplecticForm.apply_eq_of_apply_apply_eq_one`), so `J` turns
-  the plane field positively: `J f₁ = f₂`
-  (`TauCeti.SmoothMappingTorus.`
-  `suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq`).
+* *Unit fields.* In the coordinates $`(s, t, x)` the metric of $`X_{\varphi}` is
+  $`g(a \partial_s + b \partial_t + v, a' \partial_s + b' \partial_t + v') = a a' + b b' + \sigma(v, K v')`
+  ({forward}`TauCeti.SmoothMappingTorus.inner_tangentSpaceProdEquiv_symm_mk_of_inner_eq`). So
+  $`\partial_s` and $`T` are unit vectors, $`\partial_s` is orthogonal to $`T Y_{\varphi}`, and the
+  vectors orthogonal to $`T` are the vertical ones.
+* *The plane field.* For a positively oriented orthonormal frame $`(T, f_1, f_2)` of $`Y_{\varphi}`,
+  the vectors $`f_1 = v_1` and $`f_2 = v_2` are vertical and orthonormal for
+  $`\sigma(\cdot, K \cdot)`, and $`\sigma(v_1, v_2) > 0`
+  ({name}`TauCeti.SmoothMappingTorus.pos_eval₂_of_basis_orientation`). In the plane $`V`, this
+  forces $`K v_1 = v_2` ({name}`TauCeti.SymplecticForm.apply_eq_of_apply_apply_eq_one`), so $`J`
+  turns the plane field positively: $`J f_1 = f_2` ({name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq)}`suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq`).
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv`: the
-  equivalence of the stabilized pullback of the plane-field `Spinᶜ` structure of `Y_φ` with the
-  canonical `Spinᶜ` structure of the block structure `J` on `X_φ`.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv`:
+  the equivalence of the stabilized pullback of the plane-field $`\operatorname{Spin}^c` structure
+  of $`Y_{\varphi}` with the canonical $`\operatorname{Spin}^c` structure of the block structure
+  $`J` on $`X_{\varphi}`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq`:
-  `J` sends the second vector of a positively oriented orthonormal frame `(T, f₁, f₂)` of `Y_φ` to
-  the third.
-* `TauCeti.SmoothMappingTorus.`
-  `suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv_toEquiv_inl`:
-  the equivalence sends the point over an adapted frame `(T, f₁, f₂)` to the point over the unitary
-  frame `(∂_s, T, f₁, f₂)`.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq`:
+  $`J` sends the second vector of a positively oriented orthonormal frame $`(T, f_1, f_2)` of
+  $`Y_{\varphi}` to the third.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv_toEquiv_inl)}`suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv_toEquiv_inl`:
+  the equivalence sends the point over an adapted frame $`(T, f_1, f_2)` to the point over the
+  unitary frame $`(\partial_s, T, f_1, f_2)`.
 
 ## References
 
-* P. B. Kronheimer and T. S. Mrowka, *Monopoles and contact structures*, Inventiones
-  Mathematicae 130 (1997), 209–255 (the canonical `Spinᶜ` structure of an oriented plane field and
-  of an almost complex structure).
-* C. H. Taubes, *The Seiberg–Witten invariants and 4-manifolds with essential tori*, Geometry &
-  Topology 5 (2001), 441–519 (the symplectic suspension `S¹ × Y_φ`).
+* P. B. Kronheimer and T. S. Mrowka, _Monopoles and contact structures_, Inventiones Mathematicae
+  130 (1997), 209–255 (the canonical $`\operatorname{Spin}^c` structure of an oriented plane field
+  and of an almost complex structure).
+* C. H. Taubes, _The Seiberg–Witten invariants and 4-manifolds with essential tori_, Geometry &
+  Topology 5 (2001), 441–519 (the symplectic suspension $`S^1 \times Y_{\varphi}`).
 -/
 
 public section
@@ -97,7 +106,7 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   {ht : ∀ (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2),
     mfderiv I I φ.symm p.2 (K p v) = K (p.1 + (0, 1), φ.symm p.2) (mfderiv I I φ.symm p.2 v)}
 
-/-! ### The metric `Ω(·, J ·)` in coordinates -/
+/-! ### The metric $`\Omega(\cdot, J \cdot)` in coordinates -/
 
 section Metric
 
@@ -107,8 +116,9 @@ variable [RiemannianBundle
     (suspensionForm φ σ hσ).eval₂ q u (suspensionAlmostComplexStructure φ hK hs ht q w))
 
 include hg in
-/-- **The metric `g = Ω(·, J ·)` in the coordinates `(s, t, x)`**:
-`g(a ∂_s + b ∂_t + v, a' ∂_s + b' ∂_t + v') = a a' + b b' + σ(v, K v')`. -/
+/-- *The metric $`g = \Omega(\cdot, J \cdot)` in the coordinates $`(s, t, x)`*:
+$`g(a \partial_s + b \partial_t + v, a' \partial_s + b' \partial_t + v') = a a' + b b' + \sigma(v, K v')`.
+-/
 theorem inner_tangentSpaceProdEquiv_symm_mk_of_inner_eq (s t : ℝ) (x : M) (a a' b b' : ℝ)
     (v v' : TangentSpace I x) :
     ⟪(Manifold.tangentSpaceProdEquiv (I := 𝓘(ℝ)) (J := 𝓘(ℝ).prod I)
@@ -124,8 +134,8 @@ theorem inner_tangentSpaceProdEquiv_symm_mk_of_inner_eq (s t : ℝ) (x : M) (a a
   ring
 
 include hg in
-/-- For the metric `g = Ω(·, J ·)`, the circle direction `∂_s` is orthogonal to the tangent
-vectors of `Y_φ`: `g(∂_s, a ∂_s + w) = a`. -/
+/-- For the metric $`g = \Omega(\cdot, J \cdot)`, the circle direction $`\partial_s` is orthogonal
+to the tangent vectors of $`Y_{\varphi}`: $`g(\partial_s, a \partial_s + w) = a`. -/
 theorem inner_tangentSpaceProdEquiv_symm_one_zero_of_inner_eq
     (q : UnitAddCircle × SmoothMappingTorus φ) (a : ℝ) (w : TangentSpace (𝓘(ℝ).prod I) q.2) :
     ⟪(Manifold.tangentSpaceProdEquiv (I := 𝓘(ℝ)) (J := 𝓘(ℝ).prod I) q).symm ((1 : ℝ), 0),
@@ -144,7 +154,8 @@ theorem inner_tangentSpaceProdEquiv_symm_one_zero_of_inner_eq
   ring
 
 include hg in
-/-- For the metric `g = Ω(·, J ·)`, the circle direction `∂_s` is a unit vector. -/
+/-- For the metric $`g = \Omega(\cdot, J \cdot)`, the circle direction $`\partial_s` is a unit
+vector. -/
 theorem norm_tangentSpaceProdEquiv_symm_one_zero_of_inner_eq
     (q : UnitAddCircle × SmoothMappingTorus φ) :
     ‖(Manifold.tangentSpaceProdEquiv (I := 𝓘(ℝ)) (J := 𝓘(ℝ).prod I) q).symm
@@ -163,8 +174,10 @@ variable [RiemannianBundle (fun y : SmoothMappingTorus φ ↦ TangentSpace (𝓘
         (Manifold.tangentSpaceProdEquiv (I := 𝓘(ℝ)) (J := 𝓘(ℝ).prod I) q).symm (0, w')⟫)
 
 include hg hY in
-/-- **The induced metric of `Y_φ` in the coordinates `(t, x)`**:
-`g(b ∂_t + v, b' ∂_t + v') = b b' + σ(v, K v')`, for the structure `K` at any time `s`. -/
+/-- *The induced metric of $`Y_{\varphi}` in the coordinates $`(t, x)`*:
+$`g(b \partial_t + v, b' \partial_t + v') = b b' + \sigma(v, K v')`, for the structure {lean}`K` at
+any time {lean}`s`.
+-/
 theorem inner_mfderiv_uncurry_mk_of_inner_eq (s t : ℝ) (x : M) (b b' : ℝ)
     (v v' : TangentSpace I x) :
     ⟪(mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)) (t, x)
@@ -177,7 +190,8 @@ theorem inner_mfderiv_uncurry_mk_of_inner_eq (s t : ℝ) (x : M) (b b' : ℝ)
     ((inner_tangentSpaceProdEquiv_symm_mk_of_inner_eq hg s t x 0 0 b b' v v').trans (by ring))
 
 include hg hY in
-/-- For the induced metric of `Y_φ`, the suspension vector field `T` is a unit vector field. -/
+/-- For the induced metric of $`Y_{\varphi}`, the suspension vector field $`T` is a unit vector
+field. -/
 theorem norm_timeVectorField_of_inner_eq (y : SmoothMappingTorus φ) :
     ‖timeVectorField φ y‖ = 1 := by
   obtain ⟨⟨t, x⟩, rfl⟩ : ∃ p : ℝ × M, mk φ p.1 p.2 = y := uncurry_mk_surjective φ y
@@ -190,8 +204,8 @@ theorem norm_timeVectorField_of_inner_eq (y : SmoothMappingTorus φ) :
   nlinarith [norm_nonneg (timeVectorField φ (mk φ t x))]
 
 include hg hY in
-/-- For the induced metric of `Y_φ`, a tangent vector orthogonal to the suspension vector field
-`T` is vertical. -/
+/-- For the induced metric of $`Y_{\varphi}`, a tangent vector orthogonal to the suspension vector
+field $`T` is vertical. -/
 theorem exists_mfderiv_uncurry_mk_eq_of_inner_timeVectorField_eq_zero (t : ℝ) (x : M)
     (w : TangentSpace (𝓘(ℝ).prod I) (mk φ t x)) (hw : ⟪timeVectorField φ (mk φ t x), w⟫ = 0) :
     ∃ v : TangentSpace I x, mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)) (t, x)
@@ -203,10 +217,10 @@ theorem exists_mfderiv_uncurry_mk_eq_of_inner_timeVectorField_eq_zero (t : ℝ) 
   exact ⟨v, by rw [hb]⟩
 
 include hg hY in
-/-- **The block structure turns the plane field positively.** Let `σ` be nondegenerate on a
-surface. For a positively oriented orthonormal frame `(T, f₁, f₂)` of the mapping torus, for the
-induced metric and the orientation `dt` followed by the symplectic orientation of `σ`, the block
-structure sends `(0, f₁)` to `(0, f₂)`. -/
+/-- *The block structure turns the plane field positively.* Let {lean}`σ` be nondegenerate on a
+surface. For a positively oriented orthonormal frame $`(T, f_1, f_2)` of the mapping torus, for the
+induced metric and the orientation $`dt` followed by the symplectic orientation of {lean}`σ`, the
+block structure sends $`(0, f_1)` to $`(0, f_2)`. -/
 theorem suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq
     (hσn : σ.IsNondegenerate) (hE : finrank ℝ E = 2) (q : UnitAddCircle × SmoothMappingTorus φ)
     (f : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] TangentSpace (𝓘(ℝ).prod I) q.2)
@@ -265,7 +279,7 @@ theorem suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq
 /-! ### The slice inclusion -/
 
 include hg in
-/-- The circle direction `∂_s` is orthogonal to the image of the slice inclusion. -/
+/-- The circle direction $`\partial_s` is orthogonal to the image of the slice inclusion. -/
 theorem inner_tangentSpaceProdEquiv_symm_one_zero_tangentSpaceProdInrOfInner
     (q : UnitAddCircle × SmoothMappingTorus φ)
     (w : ((ContinuousMap.snd : C(UnitAddCircle × SmoothMappingTorus φ, SmoothMappingTorus φ)) *ᵖ
@@ -275,8 +289,8 @@ theorem inner_tangentSpaceProdEquiv_symm_one_zero_tangentSpaceProdInrOfInner
   rw [Manifold.tangentSpaceProdInrOfInner_apply]
   exact inner_tangentSpaceProdEquiv_symm_one_zero_of_inner_eq hg q 0 w
 
-/-- The block structure sends the circle direction `∂_s` to the image of the suspension vector
-field `T` under the slice inclusion. -/
+/-- The block structure sends the circle direction $`\partial_s` to the image of the suspension
+vector field $`T` under the slice inclusion. -/
 theorem suspensionAlmostComplexStructure_apply_symm_one_zero_eq_tangentSpaceProdInrOfInner
     (q : UnitAddCircle × SmoothMappingTorus φ) :
     suspensionAlmostComplexStructure φ hK hs ht q
@@ -286,9 +300,9 @@ theorem suspensionAlmostComplexStructure_apply_symm_one_zero_eq_tangentSpaceProd
     (Manifold.tangentSpaceProdInrOfInner_apply hY q _).symm
 
 include hg hY in
-/-- The hypothesis on the plane field of the comparison of `Spinᶜ` structures: `J` sends the second
-vector of a positively oriented orthonormal frame `(T, f₁, f₂)` of `pr₂^* T Y_φ` to the third,
-through the slice inclusion. -/
+/-- The hypothesis on the plane field of the comparison of $`\operatorname{Spin}^c` structures: $`J`
+sends the second vector of a positively oriented orthonormal frame $`(T, f_1, f_2)` of
+$`pr_2^* T Y_{\varphi}` to the third, through the slice inclusion. -/
 theorem tangentLinearIsometryEquiv_tangentSpaceProdInrOfInner_of_orientation
     (hσn : σ.IsNondegenerate) (hE : finrank ℝ E = 2) (q : UnitAddCircle × SmoothMappingTorus φ)
     (f : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ]
@@ -309,7 +323,7 @@ theorem tangentLinearIsometryEquiv_tangentSpaceProdInrOfInner_of_orientation
     Manifold.Orientation.toVectorBundleOrientation_apply] at ho
   exact suspensionAlmostComplexStructure_tangentSpaceProdEquiv_symm_zero_eq hg hY hσn hE q f hf₀ ho
 
-/-! ### The canonical `Spinᶜ` structure -/
+/-! ### The canonical $`\operatorname{Spin}^c` structure -/
 
 variable [IsContinuousRiemannianBundle (ℝ × (ℝ × E))
     (fun q : UnitAddCircle × SmoothMappingTorus φ ↦ TangentSpace (𝓘(ℝ).prod (𝓘(ℝ).prod I)) q)]
@@ -324,14 +338,17 @@ variable [IsContinuousRiemannianBundle (ℝ × (ℝ × E))
   (h₂ : (J₀ : EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4))
     (EuclideanSpace.basisFun (Fin 4) ℝ 2) = EuclideanSpace.basisFun (Fin 4) ℝ 3)
 
-/-- **The canonical `Spinᶜ` structure of a symplectic suspension is the stabilized pullback of the
-`Spinᶜ` structure of the plane field of the mapping torus.** Let `σ` be nondegenerate on a surface,
-let `X_φ = (ℝ / ℤ) × Y_φ` carry a metric with `g(u, w) = Ω(u, J w)` for the block structure `J`,
-and let `Y_φ` carry the metric induced on the slices `{s} × Y_φ`. Then the canonical `Spinᶜ`
-structure of `J`, for the model complex structure `J₀` with `J₀ e₀ = e₁` and `J₀ e₂ = e₃`, is
-equivalent to the pullback along `pr₂ : X_φ → Y_φ` of the `Spinᶜ` structure of the oriented plane
-field `T^⊥` of `Y_φ`, oriented by `dt` followed by the symplectic orientation of `σ`, stabilized by
-the line `ℝ ∂_s` with `pr₂^* T Y_φ` included as the vectors `(0, w)`. -/
+/-- *The canonical $`\operatorname{Spin}^c` structure of a symplectic suspension is the stabilized
+pullback of the $`\operatorname{Spin}^c` structure of the plane field of the mapping torus.* Let
+{lean}`σ` be nondegenerate on a surface, let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` carry a metric with
+$`g(u, w) = \Omega(u, J w)` for the block structure $`J`, and let $`Y_{\varphi}` carry the metric
+induced on the slices $`\{s\} \times Y_{\varphi}`. Then the canonical $`\operatorname{Spin}^c`
+structure of $`J`, for the model complex structure {lean}`J₀` with $`J_0 e_0 = e_1` and
+$`J_0 e_2 = e_3`, is equivalent to the pullback along $`pr_2 : X_{\varphi} \to Y_{\varphi}` of the
+$`\operatorname{Spin}^c` structure of the oriented plane field $`T^{\perp}` of $`Y_{\varphi}`,
+oriented by $`dt` followed by the symplectic orientation of {lean}`σ`, stabilized by the line
+$`\mathbb{R} \partial_s` with $`pr_2^* T Y_{\varphi}` included as the vectors $`(0, w)`. -/
 def suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv :
     (SpinCStructure.stabilize (norm_tangentSpaceProdEquiv_symm_one_zero_of_inner_eq hg)
         (inner_tangentSpaceProdEquiv_symm_one_zero_tangentSpaceProdInrOfInner hg hY)
@@ -375,10 +392,11 @@ def suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv :
         hY q))
     (tangentLinearIsometryEquiv_tangentSpaceProdInrOfInner_of_orientation hg hY hσn hE)
 
-/-- The equivalence `suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv` sends the point
-`[[p, 1], 1]`, for an adapted frame `p = (T, f₁, f₂)` of `pr₂^* T Y_φ` read as an adapted frame of
-`T Y_φ`, to the point `[p', 1]` of the canonical `Spinᶜ` structure over the unitary frame
-`p' = (∂_s, (0, T), (0, f₁), (0, f₂))`. -/
+/-- The equivalence {name}`suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv` sends the
+point $`[[p, 1], 1]`, for an adapted frame $`p = (T, f_1, f_2)` of $`pr_2^* T Y_{\varphi}` read as
+an adapted frame of $`T Y_{\varphi}`, to the point $`[p', 1]` of the canonical
+$`\operatorname{Spin}^c` structure over the unitary frame
+$`p' = (\partial_s, (0, T), (0, f_1), (0, f_2))`. -/
 -- Not `@[simp]`, as for `stabilizedPullbackPlaneFieldSpinCStructureEquiv_toEquiv_inl`.
 theorem suspensionStabilizedPullbackPlaneFieldSpinCStructureEquiv_toEquiv_inl
     (q : UnitAddCircle × SmoothMappingTorus φ)

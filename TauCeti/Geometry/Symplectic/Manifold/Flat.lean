@@ -17,76 +17,85 @@ import TauCeti.Geometry.Manifold.VectorBundle.LocalFrame
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat map of a two-form on a manifold
 
-A two-form `σ` on a manifold `M` gives at each point its **flat map**
-`σ♭_x : T_x M → T_x^* M`, `v ↦ ι_v σ = σ(v, ·)` (`TauCeti.SmoothTwoForm.flat`), the continuous
-form of the algebraic bilinear form `TauCeti.SmoothForm.bilinFormAt`. The flat maps of a smooth
-two-form form a smooth section of the bundle `Hom(TM, Hom(TM, ℝ))`
-(`TauCeti.SmoothTwoForm.contMDiff_flat`). On a finite-dimensional manifold, the form is
+A two-form $`\sigma` on a manifold $`M` gives at each point its *flat map*
+$`\sigma^\flat_x : T_x M \to T_x^* M`, $`v \mapsto \iota_v \sigma = \sigma(v, \cdot)`
+({forward}`TauCeti.SmoothTwoForm.flat`), the continuous form of the algebraic bilinear form
+{name}`TauCeti.SmoothForm.bilinFormAt`. The flat maps of a smooth two-form form a smooth section of
+the bundle $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \mathbb{R}))`
+({forward}`TauCeti.SmoothTwoForm.contMDiff_flat`). On a finite-dimensional manifold, the form is
 nondegenerate exactly when every flat map is invertible
-(`TauCeti.SmoothTwoForm.isNondegenerate_iff_isInvertible_flat`); the inverse maps then form a
-smooth section as well, by `ContMDiff.clm_bundle_inverse`.
+({forward}`TauCeti.SmoothTwoForm.isNondegenerate_iff_isInvertible_flat`); the inverse maps then form
+a smooth section as well, by {name}`ContMDiff.clm_bundle_inverse`.
 
 Inverting the flat map turns covector fields into vector fields: a Hamiltonian vector field is
-`(σ♭)⁻¹ df`, and the Liouville field of a primitive `α` is `(σ♭)⁻¹ α`. For a nondegenerate form,
-in any dimension, a vector field is determined by its contraction with the form
-(`TauCeti.SmoothTwoForm.IsNondegenerate.interior_injective`), and a linear map between two tangent
-spaces of `M` that preserves the form is surjective in finite dimensions
-(`TauCeti.SmoothTwoForm.IsNondegenerate.surjective_of_eval₂_map`).
+$`(\sigma^\flat)^{-1} df`, and the Liouville field of a primitive $`\alpha` is
+$`(\sigma^\flat)^{-1} \alpha`. For a nondegenerate form, in any dimension, a vector field is
+determined by its contraction with the form
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.interior_injective`), and a linear map between two
+tangent spaces of $`M` that preserves the form is surjective in finite dimensions
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.surjective_of_eval₂_map`).
 
-On smooth sections, contraction `X ↦ ι_X σ` is a linear map from smooth vector fields to smooth
-one-forms (`TauCeti.SmoothTwoForm.interiorₗ`). For a nondegenerate form on a finite-dimensional
-manifold it is a linear equivalence (`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`), whose
-inverse sends a one-form `α` to the vector field `(σ♭)⁻¹ α`.
+On smooth sections, contraction $`X \mapsto \iota_X \sigma` is a linear map from smooth vector
+fields to smooth one-forms ({forward}`TauCeti.SmoothTwoForm.interiorₗ`). For a nondegenerate form on
+a finite-dimensional manifold it is a linear equivalence
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`), whose inverse sends a one-form
+$`\alpha` to the vector field $`(\sigma^\flat)^{-1} \alpha`.
 
-Inverting the flat map also projects an endomorphism `C` of a tangent space to its `σ`-skew part
-`(σ♭)⁻¹ ∘ (β + βᵀ) / 2`, where `β = σ(C ·, ·)` (`TauCeti.SmoothTwoForm.skewPartAt`), a smooth
-map of the total space of `End(TM)`, and so a section of `End(TM)` to the section of its skew
-parts (`TauCeti.SmoothTwoForm.IsNondegenerate.skewPart`). Skew-adjointness for a varying form is
-a pointwise condition, so this is how a section with a skew-adjoint value at one point is made
-skew-adjoint everywhere without changing that value.
+Inverting the flat map also projects an endomorphism $`C` of a tangent space to its $`\sigma`-skew
+part $`(\sigma^\flat)^{-1} \circ (\beta + \beta^T) / 2`, where $`\beta = \sigma(C \cdot, \cdot)`
+({forward}`TauCeti.SmoothTwoForm.skewPartAt`), a smooth map of the total space of
+$`\operatorname{End}(TM)`, and so a section of $`\operatorname{End}(TM)` to the section of its skew
+parts ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.skewPart`). Skew-adjointness for a varying
+form is a pointwise condition, so this is how a section with a skew-adjoint value at one point is
+made skew-adjoint everywhere without changing that value.
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.flat`: the flat map `v ↦ σ(v, ·)` at a point.
-* `TauCeti.SmoothTwoForm.interior_apply_eq_ofSubsingleton_flat`: the interior product `ι_X σ` is
-  the flat map applied to `X`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.interior_injective`: for a nondegenerate form,
-  `X ↦ ι_X σ` is injective.
-* `TauCeti.SmoothTwoForm.contMDiff_flat`: the flat maps form a smooth section.
-* `TauCeti.SmoothTwoForm.contMDiff_precomp_comp_flat_comp`: the pullback of a two-form to a
-  smooth vector bundle along `C^m` fibrewise linear maps into the tangent bundle is a `C^m` section
-  of bilinear forms.
-* `TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flatL` and
-  `TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flat`: the flat maps of a smooth family of
-  two-forms along a map depend smoothly on the parameter.
-* `TauCeti.SmoothTwoForm.isNondegenerate_iff_isInvertible_flat`,
-  `TauCeti.SmoothTwoForm.isInvertible_flat_iff`: nondegeneracy is invertibility of the flat maps,
-  globally and at each point, in finite dimensions.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.surjective_of_eval₂_map`: a linear map between tangent
-  spaces preserving a nondegenerate form is surjective, in finite dimensions.
-* `TauCeti.SmoothTwoForm.flat_const_apply_apply`,
-  `TauCeti.SmoothTwoForm.surjective_flat_const_iff`: the flat maps of the constant two-form of a
-  bilinear form `B` are `B`, and they are onto the continuous dual exactly when `B` is.
-* `TauCeti.SmoothTwoForm.interiorₗ`: contraction of smooth vector fields, as a linear map to smooth
-  one-forms.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`: for a nondegenerate form in finite
+* {forward}`TauCeti.SmoothTwoForm.flat`: the flat map $`v \mapsto \sigma(v, \cdot)` at a point.
+* {forward}`TauCeti.SmoothTwoForm.interior_apply_eq_ofSubsingleton_flat`: the interior product
+  $`\iota_X \sigma` is the flat map applied to $`X`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.interior_injective`: for a nondegenerate form,
+  $`X \mapsto \iota_X \sigma` is injective.
+* {forward}`TauCeti.SmoothTwoForm.contMDiff_flat`: the flat maps form a smooth section.
+* {forward}`TauCeti.SmoothTwoForm.contMDiff_precomp_comp_flat_comp`: the pullback of a two-form to a
+  smooth vector bundle along $`C^m` fibrewise linear maps into the tangent bundle is a $`C^m`
+  section of bilinear forms.
+* {forward}`TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flatL` and
+  {forward}`TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flat`: the flat maps of a smooth family
+  of two-forms along a map depend smoothly on the parameter.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_iff_isInvertible_flat`,
+  {forward}`TauCeti.SmoothTwoForm.isInvertible_flat_iff`: nondegeneracy is invertibility of the flat
+  maps, globally and at each point, in finite dimensions.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.surjective_of_eval₂_map`: a linear map between
+  tangent spaces preserving a nondegenerate form is surjective, in finite dimensions.
+* {forward}`TauCeti.SmoothTwoForm.flat_const_apply_apply`,
+  {forward}`TauCeti.SmoothTwoForm.surjective_flat_const_iff`: the flat maps of the constant two-form
+  of a bilinear form $`B` are $`B`, and they are onto the continuous dual exactly when $`B` is.
+* {forward}`TauCeti.SmoothTwoForm.interiorₗ`: contraction of smooth vector fields, as a linear map
+  to smooth one-forms.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv`: for a nondegenerate form in finite
   dimensions, contraction identifies smooth vector fields with smooth one-forms. The vector field
-  `(σ♭)⁻¹ α` vanishes exactly where `α` does
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv_symm_apply_eq_zero_iff`).
-* `TauCeti.SmoothTwoForm.flatComp`: the bilinear forms `σ(C ·, ·)` of a section of `End(TM)`.
-* `TauCeti.SmoothTwoForm.skewPartAt`: the `σ`-skew part of an endomorphism of a tangent space,
-  smooth on the total space of `End(TM)`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_skewPartAt`).
-* `TauCeti.SmoothTwoForm.IsNondegenerate.skewPart`: the `σ`-skew part of a section of `End(TM)`,
-  skew-adjoint at every point and equal to `C` wherever `C` is already skew-adjoint.
+  $`(\sigma^\flat)^{-1} \alpha` vanishes exactly where $`\alpha` does
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.interiorEquiv_symm_apply_eq_zero_iff`).
+* {forward}`TauCeti.SmoothTwoForm.flatComp`: the bilinear forms $`\sigma(C \cdot, \cdot)` of a
+  section of $`\operatorname{End}(TM)`.
+* {forward}`TauCeti.SmoothTwoForm.skewPartAt`: the $`\sigma`-skew part of an endomorphism of a
+  tangent space, smooth on the total space of $`\operatorname{End}(TM)`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_skewPartAt`).
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.skewPart`: the $`\sigma`-skew part of a section of
+  $`\operatorname{End}(TM)`, skew-adjoint at every point and equal to $`C` wherever $`C` is already
+  skew-adjoint.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.1.
 -/
 
@@ -105,14 +114,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {σ : SmoothTwoForm I M}
 
-/-- The **flat map** of a two-form at a point: the contraction `v ↦ ι_v σ = σ(v, ·)`, as a
-continuous linear map from the tangent space to its dual. -/
+/-- The *flat map* of a two-form at a point: the contraction
+$`v \mapsto \iota_v \sigma = \sigma(v, \cdot)`, as a continuous linear map from the tangent space to
+its dual. -/
 def flat (σ : SmoothTwoForm I M) (x : M) : TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ :=
   -- The tangent space is the model space `E`, whose norm gives continuous currying.
   ContinuousAlternatingMap.flatL ℝ E ℝ (σ.val x)
 
-/-- The flat map at a point is the currying `ContinuousAlternatingMap.flatL` of the value of the
-form there. -/
+/-- The flat map at a point is the currying {name}`ContinuousAlternatingMap.flatL` of the value of
+the form there. -/
 theorem flat_def (σ : SmoothTwoForm I M) (x : M) :
     σ.flat x = ContinuousAlternatingMap.flatL ℝ E ℝ (σ.val x) :=
   (rfl)
@@ -124,12 +134,13 @@ theorem flat_apply (σ : SmoothTwoForm I M) (x : M) (v w : TangentSpace I x) :
   rw [SmoothBundleForm.eval₂_apply]
   exact ContinuousAlternatingMap.flatL_apply_apply (E := E) (σ.val x) v w
 
-/-- The flat map of a two-form is alternating: `σ(v, w) = -σ(w, v)`. -/
+/-- The flat map of a two-form is alternating: $`\sigma(v, w) = -\sigma(w, v)`. -/
 theorem flat_apply_swap (σ : SmoothTwoForm I M) (x : M) (v w : TangentSpace I x) :
     σ.flat x v w = -σ.flat x w v := by
   simpa only [flat_apply] using SmoothBundleForm.eval₂_swap σ x v w
 
-/-- The interior product `ι_X σ` at a point is the flat map applied to `X`, read as a one-form. -/
+/-- The interior product $`\iota_X \sigma` at a point is the flat map applied to {lean}`X`, read as
+a one-form. -/
 theorem interior_apply_eq_ofSubsingleton_flat (σ : SmoothTwoForm I M)
     (X : (x : M) → TangentSpace I x) (x : M) :
     RoughForm.interior X σ.val x =
@@ -137,8 +148,9 @@ theorem interior_apply_eq_ofSubsingleton_flat (σ : SmoothTwoForm I M)
   rw [RoughForm.interior_apply_eq_curryLeft]
   exact (ContinuousAlternatingMap.ofSubsingleton_flatL_apply (E := E) (σ.val x) (X x)).symm
 
-/-- For a nondegenerate two-form, a vector field is determined by its contraction with the form:
-if `ι_X σ = ι_Y σ`, then `X = Y`. In particular, the Liouville field of a primitive is unique. -/
+/-- For a nondegenerate two-form, a vector field is determined by its contraction with the form: if
+$`\iota_X \sigma = \iota_Y \sigma`, then $`X = Y`. In particular, the Liouville field of a primitive
+is unique. -/
 theorem IsNondegenerate.interior_injective (h : σ.IsNondegenerate) :
     Function.Injective fun X : (x : M) → TangentSpace I x ↦ RoughForm.interior X σ.val := by
   intro X Y hXY
@@ -149,9 +161,10 @@ theorem IsNondegenerate.interior_injective (h : σ.IsNondegenerate) :
   rw [← flat_apply, map_sub, sub_apply, sub_eq_zero]
   simpa [interior_apply_eq_ofSubsingleton_flat] using congr($hXY x ![w])
 
-/-- **Flat maps of a smooth family of two-forms.** Let `σ m` be alternating two-forms on the
-tangent spaces `T_(b m) M` along a map `b : N → M`, depending `C^n` on `m`. Then their flat maps
-`v ↦ σ m (v, ·)` depend `C^n` on `m`, as a section of `Hom(TM, Hom(TM, ℝ))` along `b`. -/
+/-- *Flat maps of a smooth family of two-forms.* Let $`\sigma m` be alternating two-forms on the
+tangent spaces $`T_{b m} M` along a map $`b : N \to M`, depending $`C^n` on $`m`. Then their flat
+maps $`v \mapsto \sigma m (v, \cdot)` depend $`C^n` on $`m`, as a section of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \mathbb{R}))` along {lean}`b`. -/
 theorem contMDiffAt_sectionAlong_flatL {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {n : WithTop ℕ∞} {b : N → M}
@@ -190,10 +203,11 @@ theorem contMDiffAt_sectionAlong_flatL {EN HN N : Type*} [NormedAddCommGroup EN]
   ext i
   fin_cases i <;> exact (Trivialization.symmL_apply _ hm _).symm
 
-/-- **Flat maps of a smooth family of smooth two-forms.** Let `σ m` be smooth two-forms on `M`
-depending on a parameter `m ∈ N`, and let `b : N → M`. If the values `(σ m)_(b m)` depend `C^n` on
-`m`, as a section along `b`, then so do the flat maps `(σ m)♭_(b m)`. This is
-`TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flatL` stated with `TauCeti.SmoothTwoForm.flat`. -/
+/-- *Flat maps of a smooth family of smooth two-forms.* Let $`\sigma m` be smooth two-forms on
+{lean}`M` depending on a parameter $`m \in N`, and let $`b : N \to M`. If the values
+$`(\sigma m)_{b m}` depend $`C^n` on $`m`, as a section along {lean}`b`, then so do the flat maps
+$`(\sigma m)^\flat_{b m}`. This is {name}`TauCeti.SmoothTwoForm.contMDiffAt_sectionAlong_flatL`
+stated with {name}`TauCeti.SmoothTwoForm.flat`. -/
 theorem contMDiffAt_sectionAlong_flat {EN HN N : Type*} [NormedAddCommGroup EN]
     [NormedSpace ℝ EN] [TopologicalSpace HN] {J : ModelWithCorners ℝ EN HN} [TopologicalSpace N]
     [ChartedSpace HN N] {n : WithTop ℕ∞} {b : N → M} {σ : N → SmoothTwoForm I M} {m₀ : N}
@@ -207,14 +221,15 @@ theorem contMDiffAt_sectionAlong_flat {EN HN N : Type*} [NormedAddCommGroup EN]
         ((σ m).flat (b m))) m₀ :=
   contMDiffAt_sectionAlong_flatL hσ
 
-/-- **The flat maps of a two-form form a smooth section** of the bundle `Hom(TM, Hom(TM, ℝ))`. -/
+/-- *The flat maps of a two-form form a smooth section* of the bundle
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \mathbb{R}))`. -/
 theorem contMDiff_flat (σ : SmoothTwoForm I M) :
     ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun x ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
         (E := fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ) x (σ.flat x)) :=
   fun x₀ ↦ contMDiffAt_sectionAlong_flatL (b := id) (σ.contMDiff x₀)
 
-/-- The flat map is the continuous form of the algebraic bilinear form of `σ` at a point. -/
+/-- The flat map is the continuous form of the algebraic bilinear form of {lean}`σ` at a point. -/
 theorem toBilinForm_flat (σ : SmoothTwoForm I M) (x : M) :
     (σ.flat x).toBilinForm = σ.bilinFormAt x := by
   ext v w
@@ -232,10 +247,11 @@ variable {E' H' M' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topolo
   [ContMDiffVectorBundle m P W I']
 
 variable (σ) in
-/-- **Pulling a two-form back to a vector bundle is smooth.** Let `W` be a `C^m` vector bundle
-over `M'`, with `m` finite or `∞`, and let `L x : W x →L[ℝ] T_(f x) M` be fibrewise linear maps
-whose total-space map `w ↦ L x w` into `TM` is `C^m`. Then the pullbacks `σ_(f x)(L x ·, L x ·)`
-are a `C^m` section of the bundle of bilinear forms on `W`. -/
+/-- *Pulling a two-form back to a vector bundle is smooth.* Let {lean}`W` be a $`C^m` vector bundle
+over {lean}`M'`, with {lean}`m` finite or $`\infty`, and let $`L x`, continuous $`\mathbb{R}`-linear
+maps from $`W x` to $`T_{f x} M`, be fibrewise linear maps whose total-space map $`w \mapsto L x w`
+into $`TM` is $`C^m`. Then the pullbacks $`\sigma_{f x}(L x \cdot, L x \cdot)` are a $`C^m` section
+of the bundle of bilinear forms on {lean}`W`. -/
 theorem contMDiff_precomp_comp_flat_comp [ENat.LEInfty m]
     {f : M' → M} (L : ∀ x, W x →L[ℝ] TangentSpace I (f x))
     (hL : ContMDiff (I'.prod 𝓘(ℝ, P)) (I.prod 𝓘(ℝ, E)) m
@@ -264,7 +280,7 @@ theorem contMDiff_precomp_comp_flat_comp [ENat.LEInfty m]
 
 end Pullback
 
-/-- A two-form is nondegenerate exactly when all its flat maps are injective. This is *weak*
+/-- A two-form is nondegenerate exactly when all its flat maps are injective. This is _weak_
 nondegeneracy; in infinite dimensions the flat maps need not be onto the continuous dual. -/
 theorem isNondegenerate_iff_injective_flat :
     σ.IsNondegenerate ↔ ∀ x, Function.Injective (σ.flat x) := by
@@ -297,9 +313,10 @@ theorem IsNondegenerate.isInvertible_flat [FiniteDimensional ℝ E] (h : σ.IsNo
     (x : M) : (σ.flat x).IsInvertible :=
   isNondegenerate_iff_isInvertible_flat.1 h x
 
-/-- **Linear maps preserving a nondegenerate form are surjective.** A linear map `D` from the
-tangent space at `x` to the tangent space at `y` with `σ_y(D u, D v) = σ_x(u, v)` is injective
-because `σ` is nondegenerate, hence surjective in finite dimension. -/
+/-- *Linear maps preserving a nondegenerate form are surjective.* A linear map {lean}`D` from the
+tangent space at {lean}`x` to the tangent space at {lean}`y` with
+$`\sigma_y(D u, D v) = \sigma_x(u, v)` is injective because {lean}`σ` is nondegenerate, hence
+surjective in finite dimension. -/
 theorem IsNondegenerate.surjective_of_eval₂_map [FiniteDimensional ℝ E] (h : σ.IsNondegenerate)
     {x y : M} {D : TangentSpace I x →L[ℝ] TangentSpace I y}
     (hD : ∀ u v, SmoothBundleForm.eval₂ σ y (D u) (D v) = SmoothBundleForm.eval₂ σ x u v) :
@@ -316,17 +333,18 @@ section Const
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The flat map of the constant two-form of an alternating continuous bilinear form `B` is `B`,
-read through the identification `NormedSpace.fromTangentSpace` of the tangent space with `V`. -/
+/-- The flat map of the constant two-form of an alternating continuous bilinear form {lean}`B` is
+{lean}`B`, read through the identification {name}`NormedSpace.fromTangentSpace` of the tangent space
+with {lean}`V`. -/
 theorem flat_const_apply_apply (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v, B v v = 0) (x : V)
     (v w : TangentSpace 𝓘(ℝ, V) x) :
     (const B).flat x v w =
       B (NormedSpace.fromTangentSpace x v) (NormedSpace.fromTangentSpace x w) := by
   rw [flat_apply, const_apply B hB]
 
-/-- **Strong nondegeneracy of a constant two-form.** The flat map at any point of the constant
-two-form of an alternating continuous bilinear form `B` is onto the continuous dual exactly when
-`B` is: it is `B` composed with continuous linear equivalences. -/
+/-- *Strong nondegeneracy of a constant two-form.* The flat map at any point of the constant
+two-form of an alternating continuous bilinear form {lean}`B` is onto the continuous dual exactly
+when {lean}`B` is: it is {lean}`B` composed with continuous linear equivalences. -/
 theorem surjective_flat_const_iff (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v, B v v = 0) (x : V) :
     Function.Surjective ((const B).flat x) ↔ Function.Surjective B := by
   let e := NormedSpace.fromTangentSpace (𝕜 := ℝ) x
@@ -340,8 +358,8 @@ end Const
 /-! ### Contraction of smooth vector fields -/
 
 variable (σ) in
-/-- Contraction `X ↦ ι_X σ = σ(X, ·)` of smooth vector fields into a two-form, as a linear map to
-smooth one-forms. -/
+/-- Contraction $`X \mapsto \iota_X \sigma = \sigma(X, \cdot)` of smooth vector fields into a
+two-form, as a linear map to smooth one-forms. -/
 def interiorₗ : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯ →ₗ[ℝ] SmoothForm I M ℝ 1 where
   toFun X := ⟨RoughForm.interior X σ.val, by
     rw [funext (σ.interior_apply_eq_ofSubsingleton_flat X)]
@@ -350,13 +368,14 @@ def interiorₗ : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯ →ₗ[ℝ] Smooth
   map_add' X Y := Subtype.ext (RoughForm.interior_add_field _ _ σ.val)
   map_smul' c X := Subtype.ext (RoughForm.interior_smul_field (fun _ ↦ c) X σ.val)
 
-/-- The one-form `ι_X σ` is the interior product of `σ` with `X`. -/
+/-- The one-form $`\iota_X \sigma` is the interior product of {lean}`σ` with {lean}`X`. -/
 @[simp]
 theorem coe_interiorₗ (X : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯) :
     (σ.interiorₗ X : RoughForm I M ℝ 1) = RoughForm.interior X σ.val :=
   (rfl)
 
-/-- As a section of the bundle of covectors, `ι_X σ` is the flat map applied to `X`. -/
+/-- As a section of the bundle of covectors, $`\iota_X \sigma` is the flat map applied to {lean}`X`.
+-/
 @[simp]
 theorem degreeOneEquiv_interiorₗ (X : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯) (x : M) :
     SmoothForm.degreeOneEquiv (σ.interiorₗ X) x = σ.flat x (X x) := by
@@ -364,9 +383,10 @@ theorem degreeOneEquiv_interiorₗ (X : Cₛ^∞⟮I; E, TangentSpace I (M := M)
   rw [SmoothForm.degreeOneEquiv_apply_apply, coe_interiorₗ,
     interior_apply_eq_ofSubsingleton_flat, ContinuousAlternatingMap.ofSubsingleton_apply_apply]
 
-/-- For a nondegenerate two-form on a finite-dimensional manifold, contraction `X ↦ ι_X σ` is a
-linear equivalence between smooth vector fields and smooth one-forms. Its inverse sends a one-form
-`α` to the vector field `(σ♭)⁻¹ α`. -/
+/-- For a nondegenerate two-form on a finite-dimensional manifold, contraction
+$`X \mapsto \iota_X \sigma` is a linear equivalence between smooth vector fields and smooth
+one-forms. Its inverse sends a one-form $`\alpha` to the vector field $`(\sigma^\flat)^{-1} \alpha`.
+-/
 def IsNondegenerate.interiorEquiv [FiniteDimensional ℝ E] (h : σ.IsNondegenerate) :
     Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯ ≃ₗ[ℝ] SmoothForm I M ℝ 1 where
   __ := σ.interiorₗ
@@ -386,27 +406,28 @@ theorem IsNondegenerate.interiorEquiv_apply [FiniteDimensional ℝ E] (h : σ.Is
     (X : Cₛ^∞⟮I; E, TangentSpace I (M := M)⟯) : h.interiorEquiv X = σ.interiorₗ X :=
   (rfl)
 
-/-- The vector field contracting to a one-form `α` is `(σ♭)⁻¹ α`. -/
+/-- The vector field contracting to a one-form {lean}`α` is $`(\sigma^\flat)^{-1} \alpha`. -/
 @[simp]
 theorem IsNondegenerate.interiorEquiv_symm_apply [FiniteDimensional ℝ E]
     (h : σ.IsNondegenerate) (α : SmoothForm I M ℝ 1) (x : M) :
     h.interiorEquiv.symm α x = (σ.flat x).inverse (SmoothForm.degreeOneEquiv α x) :=
   (rfl)
 
-/-- The vector field `(σ♭)⁻¹ α` contracts to `α`. -/
+/-- The vector field $`(\sigma^\flat)^{-1} \alpha` contracts to {lean}`α`. -/
 @[simp]
 theorem IsNondegenerate.interiorₗ_interiorEquiv_symm [FiniteDimensional ℝ E]
     (h : σ.IsNondegenerate) (α : SmoothForm I M ℝ 1) : σ.interiorₗ (h.interiorEquiv.symm α) = α :=
   h.interiorEquiv.apply_symm_apply α
 
-/-- The vector field `(σ♭)⁻¹ α` contracts to `α`, as rough forms: `ι_((σ♭)⁻¹ α) σ = α`. -/
+/-- The vector field $`(\sigma^\flat)^{-1} \alpha` contracts to {lean}`α`, as rough forms:
+$`\iota_{(\sigma^\flat)^{-1} \alpha} \sigma = \alpha`. -/
 @[simp]
 theorem IsNondegenerate.interior_interiorEquiv_symm [FiniteDimensional ℝ E]
     (h : σ.IsNondegenerate) (α : SmoothForm I M ℝ 1) :
     RoughForm.interior (h.interiorEquiv.symm α) σ.val = α.val :=
   congrArg Subtype.val (h.interiorₗ_interiorEquiv_symm α)
 
-/-- The vector field `(σ♭)⁻¹ α` vanishes exactly where `α` does. -/
+/-- The vector field $`(\sigma^\flat)^{-1} \alpha` vanishes exactly where {lean}`α` does. -/
 theorem IsNondegenerate.interiorEquiv_symm_apply_eq_zero_iff [FiniteDimensional ℝ E]
     (h : σ.IsNondegenerate) (α : SmoothForm I M ℝ 1) (x : M) :
     h.interiorEquiv.symm α x = 0 ↔ α.val x = 0 := by
@@ -418,15 +439,16 @@ theorem IsNondegenerate.interiorEquiv_symm_apply_eq_zero_iff [FiniteDimensional 
 
 section SkewPart
 
-/-- Mathlib's derived `IsNormableSpace` instance on `TangentSpace I x` is stated with the model
-space's `Module` instance instead of the tangent space's own one, so instance search never finds
-it; restate it against the tangent space's structure. It is needed to transpose sections of
-`Hom(TM, Hom(TM, ℝ))`. -/
+/-- Mathlib's derived {name}`IsNormableSpace` instance on {lean}`TangentSpace I x` is stated with
+the model space's {name}`Module` instance instead of the tangent space's own one, so instance search
+never finds it; restate it against the tangent space's structure. It is needed to transpose sections
+of $`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \mathbb{R}))`. -/
 local instance (x : M) : IsNormableSpace ℝ (TangentSpace I x) :=
   instIsNormableSpaceTangentSpace I x
 
-/-- The bilinear forms `σ(C ·, ·)` of a section `C` of `End(TM)`, as a smooth section of
-`Hom(TM, Hom(TM, ℝ))`. -/
+/-- The bilinear forms $`\sigma(C \cdot, \cdot)` of a section {lean}`C` of
+$`\operatorname{End}(TM)`, as a smooth section of
+$`\operatorname{Hom}(TM, \operatorname{Hom}(TM, \mathbb{R}))`. -/
 def flatComp (σ : SmoothTwoForm I M)
     (C : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) :
     Cₛ^∞⟮I; E →L[ℝ] E →L[ℝ] ℝ,
@@ -434,34 +456,37 @@ def flatComp (σ : SmoothTwoForm I M)
   (⟨σ.flat, σ.contMDiff_flat⟩ : Cₛ^∞⟮I; E →L[ℝ] E →L[ℝ] ℝ,
       fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ⟯).clmComp C
 
-/-- The bilinear form `σ(C ·, ·)` at a point is the flat map composed with `C`. -/
+/-- The bilinear form $`\sigma(C \cdot, \cdot)` at a point is the flat map composed with {lean}`C`.
+-/
 @[simp]
 theorem flatComp_apply (σ : SmoothTwoForm I M)
     (C : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) (x : M) :
     σ.flatComp C x = (σ.flat x).comp (C x) :=
   ContMDiffSection.clmComp_apply _ C x
 
-/-- `C ↦ σ(C ·, ·)` is additive. -/
+/-- $`C \mapsto \sigma(C \cdot, \cdot)` is additive. -/
 theorem flatComp_add (σ : SmoothTwoForm I M)
     (C D : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) :
     σ.flatComp (C + D) = σ.flatComp C + σ.flatComp D := by
   ext1 x
   simp [ContinuousLinearMap.comp_add]
 
-/-- `C ↦ σ(C ·, ·)` commutes with scalar multiplication. -/
+/-- $`C \mapsto \sigma(C \cdot, \cdot)` commutes with scalar multiplication. -/
 theorem flatComp_smul (σ : SmoothTwoForm I M) (a : ℝ)
     (C : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) :
     σ.flatComp (a • C) = a • σ.flatComp C := by
   ext1 x
   simp
 
-/-- The `σ`-skew part `(C - C^†) / 2` of an endomorphism `C` of the tangent space at `x`, where
-`C^†` is the adjoint for `σ`: it is `(σ♭)⁻¹ ∘ (β + βᵀ) / 2` for the bilinear form `β = σ(C ·, ·)`.
-For a nondegenerate `σ` on a finite-dimensional manifold it is skew-adjoint for `σ`
-(`TauCeti.SmoothTwoForm.IsNondegenerate.skewPartAt_skew`), fixes every endomorphism which is
-already skew-adjoint (`TauCeti.SmoothTwoForm.IsNondegenerate.skewPartAt_of_skew`), and acts on the
-fibres of `End(TM)` by a smooth map of the total space
-(`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_skewPartAt`). -/
+/-- The {lean}`σ`-skew part $`(C - C^\dagger) / 2` of an endomorphism {lean}`C` of the tangent space
+at {lean}`x`, where $`C^\dagger` is the adjoint for {lean}`σ`: it is
+$`(\sigma^\flat)^{-1} \circ (\beta + \beta^T) / 2` for the bilinear form
+$`\beta = \sigma(C \cdot, \cdot)`. For a nondegenerate {lean}`σ` on a finite-dimensional manifold it
+is skew-adjoint for {lean}`σ` ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.skewPartAt_skew`),
+fixes every endomorphism which is already skew-adjoint
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.skewPartAt_of_skew`), and acts on the fibres of
+$`\operatorname{End}(TM)` by a smooth map of the total space
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_skewPartAt`). -/
 def skewPartAt (σ : SmoothTwoForm I M) (x : M) (C : TangentSpace I x →L[ℝ] TangentSpace I x) :
     TangentSpace I x →L[ℝ] TangentSpace I x :=
   (2⁻¹ : ℝ) • (σ.flat x).inverse.comp ((σ.flat x).comp C + ((σ.flat x).comp C).flip)
@@ -490,13 +515,14 @@ theorem skewPartAt_zero (σ : SmoothTwoForm I M) (x : M) : σ.skewPartAt x 0 = 0
 
 variable [FiniteDimensional ℝ E]
 
-/-- The defining identity of the skew part: `σ(S v, w) = (σ(C v, w) + σ(C w, v)) / 2`. -/
+/-- The defining identity of the skew part:
+$`\sigma(S v, w) = (\sigma(C v, w) + \sigma(C w, v)) / 2`. -/
 theorem IsNondegenerate.flat_skewPartAt_apply (hσ : σ.IsNondegenerate) (x : M)
     (C : TangentSpace I x →L[ℝ] TangentSpace I x) (v w : TangentSpace I x) :
     σ.flat x (σ.skewPartAt x C v) w = 2⁻¹ * (σ.flat x (C v) w + σ.flat x (C w) v) := by
   simp [skewPartAt, (hσ.isInvertible_flat x).self_apply_inverse, mul_add]
 
-/-- The skew part is skew-adjoint for `σ`. -/
+/-- The skew part is skew-adjoint for {lean}`σ`. -/
 theorem IsNondegenerate.skewPartAt_skew (hσ : σ.IsNondegenerate) (x : M)
     (C : TangentSpace I x →L[ℝ] TangentSpace I x) (v w : TangentSpace I x) :
     hσ.symplecticFormAt x (σ.skewPartAt x C v) w + hσ.symplecticFormAt x v (σ.skewPartAt x C w) =
@@ -505,7 +531,7 @@ theorem IsNondegenerate.skewPartAt_skew (hσ : σ.IsNondegenerate) (x : M)
   rw [σ.flat_apply_swap x v, hσ.flat_skewPartAt_apply, hσ.flat_skewPartAt_apply]
   ring
 
-/-- The skew part fixes every endomorphism which is already skew-adjoint for `σ`. -/
+/-- The skew part fixes every endomorphism which is already skew-adjoint for {lean}`σ`. -/
 theorem IsNondegenerate.skewPartAt_of_skew (hσ : σ.IsNondegenerate) {x : M}
     {C : TangentSpace I x →L[ℝ] TangentSpace I x}
     (hC : ∀ v w, hσ.symplecticFormAt x (C v) w + hσ.symplecticFormAt x v (C w) = 0) :
@@ -524,8 +550,9 @@ theorem IsNondegenerate.skewPartAt_skewPartAt (hσ : σ.IsNondegenerate) (x : M)
     σ.skewPartAt x (σ.skewPartAt x C) = σ.skewPartAt x C :=
   hσ.skewPartAt_of_skew (hσ.skewPartAt_skew x C)
 
-/-- **The skew part is smooth on the endomorphism bundle**: for a nondegenerate `σ`, the fibre maps
-`C ↦ σ.skewPartAt x C` form a smooth map of the total space of `End(TM)` over the identity. -/
+/-- *The skew part is smooth on the endomorphism bundle*: for a nondegenerate {lean}`σ`, the fibre
+maps $`C \mapsto` {name}`TauCeti.SmoothTwoForm.skewPartAt` of {lean}`σ` at $`x` applied to $`C` form
+a smooth map of the total space of $`\operatorname{End}(TM)` over the identity. -/
 theorem IsNondegenerate.contMDiff_skewPartAt (hσ : σ.IsNondegenerate) :
     ContMDiff (I.prod 𝓘(ℝ, E →L[ℝ] E)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p : TotalSpace (E →L[ℝ] E) (fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x) ↦
@@ -563,11 +590,13 @@ theorem IsNondegenerate.contMDiff_skewPartAt (hσ : σ.IsNondegenerate) :
     (V₂ := fun x : M ↦ TangentSpace I x →L[ℝ] ℝ) hΩi hS
   exact contMDiff_const.smul_totalSpace hP (a := fun _ ↦ (2⁻¹ : ℝ))
 
-/-- The `σ`-skew part `(C - C^†) / 2` of a section `C` of `End(TM)`, where `C^†` is the adjoint
-for a nondegenerate two-form `σ`: its value at `x` is the skew part `σ.skewPartAt x (C x)`. It is
-skew-adjoint for `σ` at every point (`TauCeti.SmoothTwoForm.IsNondegenerate.skewPart_skew`) and
-keeps every value of `C` which is already skew-adjoint
-(`TauCeti.SmoothTwoForm.IsNondegenerate.skewPart_apply_of_skew`). -/
+/-- The {lean}`σ`-skew part $`(C - C^\dagger) / 2` of a section {lean}`C` of
+$`\operatorname{End}(TM)`, where $`C^\dagger` is the adjoint for a nondegenerate two-form {lean}`σ`:
+its value at $`x` is the skew part {name}`TauCeti.SmoothTwoForm.skewPartAt` of {lean}`σ` at $`x`
+applied to $`C(x)`. It is skew-adjoint for {lean}`σ` at every point
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.skewPart_skew`) and keeps every value of {lean}`C`
+which is already skew-adjoint
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.skewPart_apply_of_skew`). -/
 def IsNondegenerate.skewPart (hσ : σ.IsNondegenerate)
     (C : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) :
     Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯ :=
@@ -580,14 +609,15 @@ theorem IsNondegenerate.skewPart_apply (hσ : σ.IsNondegenerate)
     hσ.skewPart C x = σ.skewPartAt x (C x) :=
   (rfl)
 
-/-- The defining identity of the skew part: `σ(S v, w) = (σ(C v, w) + σ(C w, v)) / 2`. -/
+/-- The defining identity of the skew part:
+$`\sigma(S v, w) = (\sigma(C v, w) + \sigma(C w, v)) / 2`. -/
 theorem IsNondegenerate.flat_skewPart_apply (hσ : σ.IsNondegenerate)
     (C : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) (x : M)
     (v w : TangentSpace I x) :
     σ.flat x (hσ.skewPart C x v) w = 2⁻¹ * (σ.flat x (C x v) w + σ.flat x (C x w) v) :=
   hσ.flat_skewPartAt_apply x (C x) v w
 
-/-- The skew part of a section is skew-adjoint for `σ` at every point. -/
+/-- The skew part of a section is skew-adjoint for {lean}`σ` at every point. -/
 theorem IsNondegenerate.skewPart_skew (hσ : σ.IsNondegenerate)
     (C : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) (x : M)
     (v w : TangentSpace I x) :
@@ -595,7 +625,7 @@ theorem IsNondegenerate.skewPart_skew (hσ : σ.IsNondegenerate)
       0 :=
   hσ.skewPartAt_skew x (C x) v w
 
-/-- The skew part does not change a value which is already skew-adjoint for `σ`. -/
+/-- The skew part does not change a value which is already skew-adjoint for {lean}`σ`. -/
 theorem IsNondegenerate.skewPart_apply_of_skew (hσ : σ.IsNondegenerate)
     (C : Cₛ^∞⟮I; E →L[ℝ] E, fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x⟯) {x : M}
     (hC : ∀ v w, hσ.symplecticFormAt x (C x v) w + hσ.symplecticFormAt x v (C x w) = 0) :

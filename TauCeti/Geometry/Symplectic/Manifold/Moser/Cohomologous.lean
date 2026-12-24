@@ -7,63 +7,70 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Moser.Path
 public import TauCeti.Geometry.Manifold.DeRham.Harmonic.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Moser isotopy of cohomologous forms, with the coexact primitives
 
-Let `M` be a compact oriented Riemannian manifold without boundary, of dimension `m ≥ 3`, and let
-`σ₀`, `σ₁` be smooth two-forms with `σ₀` closed and `σ₁ - σ₀` exact, such that the segment
-`σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate. Moser's argument along the segment needs a
-primitive of `σ₁ - σ₀`. Hodge theory supplies a canonical one, the coexact primitive
-`S (σ₁ - σ₀)` given by the primitive selector `S = d* ∘ G` (`TauCeti.primitiveSelector`), which
-is a linear right inverse of `d` on exact forms. With this primitive the Moser isotopy of the
-segment (`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph`) is a definite function of the pair
-`(σ₀, σ₁)`, and:
+Let $`M` be a compact oriented Riemannian manifold without boundary, of dimension $`m \ge 3`, and
+let $`\sigma_0`, $`\sigma_1` be smooth two-forms with $`\sigma_0` closed and $`\sigma_1 - \sigma_0`
+exact, such that the segment $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is
+nondegenerate. Moser's argument along the segment needs a primitive of $`\sigma_1 - \sigma_0`. Hodge
+theory supplies a canonical one, the coexact primitive $`S (\sigma_1 - \sigma_0)` given by the
+primitive selector $`S = d^* \circ G` ({name}`TauCeti.primitiveSelector`), which is a linear right
+inverse of $`d` on exact forms. With this primitive the Moser isotopy of the segment
+({name}`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph`) is a definite function of the pair
+$`(\sigma_0, \sigma_1)`, and:
 
-* it pulls `σ₀ + c(t) (σ₁ - σ₀)` back to `σ₀`, where `c = Real.smoothTransition`, and its time-one
-  map pulls `σ₁` back to `σ₀`
-  (`TauCeti.SmoothTwoForm.mpullback_segmentMoserDiffeomorph_primitiveSelector`,
-  `TauCeti.SmoothTwoForm.mpullback_segmentMoserDiffeomorph_primitiveSelector_one`);
-* it is the identity when `σ₁ = σ₀`, because `S` is linear, so `S 0 = 0`
-  (`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_primitiveSelector_self`);
-* it is the Moser isotopy of any coexact primitive of `σ₁ - σ₀`, since that primitive is
-  `S (σ₁ - σ₀)` (`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_eq_of_mem_coexactForms`).
+* it pulls $`\sigma_0 + c(t) (\sigma_1 - \sigma_0)` back to $`\sigma_0`, where
+  {forward_lean}`c = Real.smoothTransition`, and its time-one map pulls $`\sigma_1` back to
+  $`\sigma_0` ({forward}`TauCeti.SmoothTwoForm.mpullback_segmentMoserDiffeomorph_primitiveSelector`,
+  {forward}`TauCeti.SmoothTwoForm.mpullback_segmentMoserDiffeomorph_primitiveSelector_one`);
+* it is the identity when $`\sigma_1 = \sigma_0`, because $`S` is linear, so $`S(0) = 0`
+  ({forward}`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_primitiveSelector_self`);
+* it is the Moser isotopy of any coexact primitive of $`\sigma_1 - \sigma_0`, since that primitive
+  is $`S (\sigma_1 - \sigma_0)`
+  ({forward}`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_eq_of_mem_coexactForms`).
 
 Such a canonical choice is what turns Moser's theorem into a construction on spaces of forms: for
-instance, a symplectomorphism `g` of `(M, ω)` has `g^* ω = ω`, so the Moser isotopy from `ω` to
-`g^* ω` is the identity.
+instance, a symplectomorphism $`g` of $`(M, \omega)` has $`g^* \omega = \omega`, so the Moser
+isotopy from $`\omega` to $`g^* \omega` is the identity.
 
-**Families.** The same choice works for a smooth family of cohomologous symplectic forms, given
-as a smooth two-form `σ` on `ℝ × M` whose slices `σ_t` are closed, nondegenerate and pairwise
-cohomologous. Their velocities `∂_t σ_t` are exact, and the coexact primitives `S (∂_t σ_t)` form
-a smooth one-form on `ℝ × M` (`TauCeti.primitiveSelectorFamily`). The Moser isotopy
-(`TauCeti.SmoothTwoForm.moserDiffeomorph`) with these primitives pulls `σ_t` back to `σ_s`
-(`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph_primitiveSelectorFamily`), and it is the
-identity when the family does not move
-(`TauCeti.SmoothTwoForm.moserDiffeomorph_primitiveSelectorFamily_eq_refl`).
-Equal de Rham classes of the slices are needed at every time, not only at the ends of the path.
+*Families.* The same choice works for a smooth family of cohomologous symplectic forms, given as a
+smooth two-form $`\sigma` on $`\mathbb{R} \times M` whose slices $`\sigma_t` are closed,
+nondegenerate and pairwise cohomologous. Their velocities $`\partial_t \sigma_t` are exact, and the
+coexact primitives $`S(\partial_t \sigma_t)` form a smooth one-form on $`\mathbb{R} \times M`
+({name}`TauCeti.primitiveSelectorFamily`). The Moser isotopy
+({name}`TauCeti.SmoothTwoForm.moserDiffeomorph`) with these primitives pulls $`\sigma_t` back to
+$`\sigma_s` ({forward}`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph_primitiveSelectorFamily`),
+and it is the identity when the family does not move
+({forward}`TauCeti.SmoothTwoForm.moserDiffeomorph_primitiveSelectorFamily_eq_refl`). Equal de Rham
+classes of the slices are needed at every time, not only at the ends of the path.
 
-The degree of `σ₁ - σ₀`, and of the velocities, must be an intermediate degree for
-`TauCeti.primitiveSelector`, which is why the dimension is `m = 3 + l`.
+The degree of $`\sigma_1 - \sigma_0`, and of the velocities, must be an intermediate degree for
+{name}`TauCeti.primitiveSelector`, which is why the dimension is $`m = 3 + l`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.mpullback_segmentMoserDiffeomorph_primitiveSelector`: Moser's theorem
-  along an exact segment, with the coexact primitive.
-* `TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_primitiveSelector_self`: for `σ₁ = σ₀` the
-  isotopy is the identity.
-* `TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_eq_of_mem_coexactForms`: any coexact primitive
-  gives the same isotopy.
-* `TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph_primitiveSelectorFamily`: Moser's theorem for a
-  smooth family of cohomologous symplectic forms, with the coexact primitives of the velocities.
-* `TauCeti.SmoothTwoForm.moserDiffeomorph_primitiveSelectorFamily_eq_refl`: for a family with zero
-  velocities the isotopy is the identity.
+* {forward}`TauCeti.SmoothTwoForm.mpullback_segmentMoserDiffeomorph_primitiveSelector`: Moser's
+  theorem along an exact segment, with the coexact primitive.
+* {forward}`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_primitiveSelector_self`: for
+  $`\sigma_1 = \sigma_0` the isotopy is the identity.
+* {forward}`TauCeti.SmoothTwoForm.segmentMoserDiffeomorph_eq_of_mem_coexactForms`: any coexact
+  primitive gives the same isotopy.
+* {forward}`TauCeti.SmoothTwoForm.mpullback_moserDiffeomorph_primitiveSelectorFamily`: Moser's
+  theorem for a smooth family of cohomologous symplectic forms, with the coexact primitives of the
+  velocities.
+* {forward}`TauCeti.SmoothTwoForm.moserDiffeomorph_primitiveSelectorFamily_eq_refl`: for a family
+  with zero velocities the isotopy is the identity.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser isotopy).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Graduate Texts in
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Graduate Texts in
   Mathematics 94, Springer (1983), §6.10 (the Green operator).
 -/
 
@@ -89,10 +96,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {σ₀ σ₁ : SmoothTwoForm 𝓘(ℝ, CoordinateSpace n) M}
   (hσ : ∀ s ∈ Icc (0 : ℝ) 1, IsNondegenerate (σ₀ + s • (σ₁ - σ₀)))
 
-/-- **Moser's theorem along an exact segment, with the coexact primitive.** Let `σ₀` be closed,
-`σ₁ - σ₀` exact, and the segment `σ₀ + s (σ₁ - σ₀)` nondegenerate for `s ∈ [0, 1]`. Then the
-Moser isotopy `ψ_t` of the segment with the primitive `S (σ₁ - σ₀)` pulls `σ₀ + c(t) (σ₁ - σ₀)`
-back to `σ₀`, where `c = Real.smoothTransition`. -/
+/-- *Moser's theorem along an exact segment, with the coexact primitive.* Let {lean}`σ₀` be closed,
+$`\sigma_1 - \sigma_0` exact, and the segment $`\sigma_0 + s (\sigma_1 - \sigma_0)` nondegenerate
+for $`s \in [0, 1]`. Then the Moser isotopy $`\psi_t` of the segment with the primitive
+$`S (\sigma_1 - \sigma_0)` pulls $`\sigma_0 + c(t) (\sigma_1 - \sigma_0)` back to {lean}`σ₀`, where
+{forward_lean}`c = Real.smoothTransition`. -/
 theorem mpullback_segmentMoserDiffeomorph_primitiveSelector (hσ₀ : σ₀.IsClosed)
     (hex : σ₁ - σ₀ ∈ exactForms 𝓘(ℝ, CoordinateSpace n) M 2) (t : ℝ) :
     SmoothForm.mpullback
@@ -102,10 +110,10 @@ theorem mpullback_segmentMoserDiffeomorph_primitiveSelector (hσ₀ : σ₀.IsCl
   mpullback_segmentMoserDiffeomorph hσ hσ₀
     (by rw [← mextDerivₗ_apply, mextDerivₗ_primitiveSelector_of_mem_exactForms o hkl hkl' hex]) t
 
-/-- **Moser's theorem for cohomologous forms, with the coexact primitive.** Let `σ₀` be closed,
-`σ₁ - σ₀` exact, and the segment `σ₀ + s (σ₁ - σ₀)` nondegenerate for `s ∈ [0, 1]`. Then the
-time-one map of the Moser isotopy of the segment with the primitive `S (σ₁ - σ₀)` pulls `σ₁` back
-to `σ₀`. -/
+/-- *Moser's theorem for cohomologous forms, with the coexact primitive.* Let {lean}`σ₀` be closed,
+$`\sigma_1 - \sigma_0` exact, and the segment $`\sigma_0 + s (\sigma_1 - \sigma_0)` nondegenerate
+for $`s \in [0, 1]`. Then the time-one map of the Moser isotopy of the segment with the primitive
+$`S (\sigma_1 - \sigma_0)` pulls {lean}`σ₁` back to {lean}`σ₀`. -/
 theorem mpullback_segmentMoserDiffeomorph_primitiveSelector_one (hσ₀ : σ₀.IsClosed)
     (hex : σ₁ - σ₀ ∈ exactForms 𝓘(ℝ, CoordinateSpace n) M 2) :
     SmoothForm.mpullback
@@ -114,9 +122,9 @@ theorem mpullback_segmentMoserDiffeomorph_primitiveSelector_one (hσ₀ : σ₀.
         σ₁ = σ₀ := by
   simpa using mpullback_segmentMoserDiffeomorph_primitiveSelector o hkl hkl' hσ hσ₀ hex 1
 
-/-- **A coexact primitive gives the canonical Moser isotopy.** If `β` is a coexact primitive of
-`σ₁ - σ₀`, then the Moser isotopy of the segment with the primitive `β` is the one with the
-primitive `S (σ₁ - σ₀)`. -/
+/-- *A coexact primitive gives the canonical Moser isotopy.* If {lean}`β` is a coexact primitive of
+$`\sigma_1 - \sigma_0`, then the Moser isotopy of the segment with the primitive {lean}`β` is the
+one with the primitive $`S (\sigma_1 - \sigma_0)`. -/
 theorem segmentMoserDiffeomorph_eq_of_mem_coexactForms (hkl'' : 1 + (l + 1 + 1) = m)
     {β : SmoothForm 𝓘(ℝ, CoordinateSpace n) M ℝ 1} (hβ : β ∈ coexactForms o hkl'')
     (hdβ : mextDerivₗ 𝓘(ℝ, CoordinateSpace n) 1 β = σ₁ - σ₀) (t : ℝ) :
@@ -126,9 +134,9 @@ theorem segmentMoserDiffeomorph_eq_of_mem_coexactForms (hkl'' : 1 + (l + 1 + 1) 
 
 variable {σ : SmoothTwoForm 𝓘(ℝ, CoordinateSpace n) M}
 
-/-- **The canonical Moser isotopy from a form to itself is the identity.** For a form `σ`, the
-Moser isotopy of the constant segment from `σ` to `σ` with the primitive `S (σ - σ) = S 0 = 0` is
-the identity. -/
+/-- *The canonical Moser isotopy from a form to itself is the identity.* For a form {lean}`σ`, the
+Moser isotopy of the constant segment from {lean}`σ` to {lean}`σ` with the primitive
+$`S (\sigma - \sigma) = S 0 = 0` is the identity. -/
 theorem segmentMoserDiffeomorph_primitiveSelector_self
     (hσ : ∀ s ∈ Icc (0 : ℝ) 1, IsNondegenerate (σ + s • (σ - σ))) (t : ℝ) :
     segmentMoserDiffeomorph σ σ (primitiveSelector o hkl hkl' (σ - σ)) hσ t =
@@ -144,10 +152,11 @@ variable [NeZero n] {σ : SmoothForm (𝓘(ℝ, ℝ).prod 𝓘(ℝ, CoordinateSp
   (hσ : ∀ t, IsNondegenerate (SmoothForm.mpullback (Prod.mk t)
     (contMDiff_const.prodMk contMDiff_id) σ))
 
-/-- **Moser's theorem for a family of cohomologous forms, with the coexact primitives.** Let `σ` be
-a smooth two-form on `ℝ × M` whose slices `σ_t` are closed, nondegenerate and pairwise
-cohomologous. Then the Moser isotopy `φ_{s,t}` of `σ` with the coexact primitives `S (∂_t σ_t)` of
-the velocities (`TauCeti.primitiveSelectorFamily`) pulls `σ_t` back to `σ_s`. -/
+/-- *Moser's theorem for a family of cohomologous forms, with the coexact primitives.* Let {lean}`σ`
+be a smooth two-form on $`\mathbb{R} \times M` whose slices $`\sigma_t` are closed, nondegenerate
+and pairwise cohomologous. Then the Moser isotopy $`\varphi_{s,t}` of {lean}`σ` with the coexact
+primitives $`S(\partial_t \sigma_t)` of the velocities ({name}`TauCeti.primitiveSelectorFamily`)
+pulls $`\sigma_t` back to $`\sigma_s`. -/
 theorem mpullback_moserDiffeomorph_primitiveSelectorFamily
     (hcl : ∀ t, (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ).IsClosed)
     (hex : ∀ s t, SmoothForm.mpullback (Prod.mk s) (contMDiff_const.prodMk contMDiff_id) σ -
@@ -162,9 +171,10 @@ theorem mpullback_moserDiffeomorph_primitiveSelectorFamily
       mextDerivₗ_primitiveSelector_mpullback_prodMk_timeDeriv o hkl hkl' σ hcl hex u,
       SmoothForm.coe_mpullback, SmoothForm.coe_timeDeriv]) s t
 
-/-- **The canonical Moser isotopy of a family that does not move is the identity.** If every
-velocity `∂_t σ_t` of the family vanishes, the coexact primitives `S (∂_t σ_t) = S 0` vanish, and
-so the Moser isotopy with these primitives is the identity. -/
+/-- *The canonical Moser isotopy of a family that does not move is the identity.* If every velocity
+$`\partial_t \sigma_t` of the family vanishes, the coexact primitives
+$`S(\partial_t \sigma_t) = S(0)` vanish, and so the Moser isotopy with these primitives is the
+identity. -/
 theorem moserDiffeomorph_primitiveSelectorFamily_eq_refl
     (h : ∀ t,
       SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ.timeDeriv = 0)

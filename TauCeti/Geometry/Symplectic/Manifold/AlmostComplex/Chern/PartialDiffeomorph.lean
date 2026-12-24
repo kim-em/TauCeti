@@ -9,54 +9,59 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Chern
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pushforward
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Restriction
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number is local
 
-The first Chern number of a symplectic manifold on a sphere only depends on the symplectic form
-near the sphere. Precisely, let `φ` be a partial diffeomorphism from `M'` to `M` pulling a
-nondegenerate two-form `σ` on `M` back to a nondegenerate two-form `σ'` on its source, for
-instance the inclusion of a symplectic manifold as an open piece of another one. Then for a sphere
-`f : Y → M'` with values in the source of `φ`, the first Chern numbers of `σ'` on `f` and of `σ` on
-`φ ∘ f` agree
-(`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_eval₂_mfderiv_eq`).
-This extends `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq`, which is
+The first Chern number of a symplectic manifold on a sphere only depends on the symplectic form near
+the sphere. Precisely, let $`\varphi` be a partial diffeomorphism from $`M'` to $`M` pulling a
+nondegenerate two-form $`\sigma` on $`M` back to a nondegenerate two-form $`\sigma'` on its source,
+for instance the inclusion of a symplectic manifold as an open piece of another one. Then for a
+sphere $`f : Y \to M'` with values in the source of $`\varphi`, the first Chern numbers of
+$`\sigma'` on $`f` and of $`\sigma` on $`\varphi \circ f` agree
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_eval₂_mfderiv_eq`). This
+extends {name}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_mpullback_eq`, which is
 the case of a global diffeomorphism.
 
 The proof goes through almost complex structures.
 
-* **Pseudoholomorphic local diffeomorphisms.** If a local diffeomorphism `ψ : M → N` is
-  pseudoholomorphic from `J` to `K`, its differentials are complex-linear isomorphisms
-  `(T_x M, J) ≃ (T_(ψ x) N, K)`, continuous on total spaces, so the clutching numbers of `(TM, J)`
-  on a sphere `p` and of `(TN, K)` on `ψ ∘ p` agree
-  (`TauCeti.IsPseudoholomorphic.clutchingNumber_map_of_isLocalDiffeomorph`). The inclusion of an
-  open submanifold, with the restricted structure, is an example.
-* **Pseudoholomorphic partial diffeomorphisms near a sphere.** If a partial diffeomorphism `φ` is
-  pseudoholomorphic from `J` to `K` on an open set `U` of its source containing a sphere `p`, the
-  clutching numbers of `(TM, J)` on `p` and of `(TN, K)` on `φ ∘ p` agree
-  (`PartialDiffeomorph.clutchingNumber_eq_of_isPseudoholomorphicAt`): restrict `J` to `U`, and
-  compare both sides with the clutching number on `U` through the two pseudoholomorphic local
-  diffeomorphisms `U → M` and `φ : U → N`.
-* **Symplectic partial diffeomorphisms.** Given `J'` compatible with `σ'`, the relative extension
-  of compatible structures (`PartialDiffeomorph.exists_compatible_mfderiv_apply_eq`) gives a
-  structure `J` compatible with `σ` for which `φ` is pseudoholomorphic on a compact neighbourhood
-  of the sphere, and the first Chern numbers are the clutching numbers for `J'` and `J`.
+* *Pseudoholomorphic local diffeomorphisms.* If a local diffeomorphism $`\psi : M \to N` is
+  pseudoholomorphic from $`J` to $`K`, its differentials are complex-linear isomorphisms
+  $`(T_x M, J) \simeq (T_{\psi x} N, K)`, continuous on total spaces, so the clutching numbers of
+  $`(TM, J)` on a sphere $`p` and of $`(TN, K)` on $`\psi \circ p` agree
+  ({forward}`TauCeti.IsPseudoholomorphic.clutchingNumber_map_of_isLocalDiffeomorph`). The inclusion
+  of an open submanifold, with the restricted structure, is an example.
+* *Pseudoholomorphic partial diffeomorphisms near a sphere.* If a partial diffeomorphism $`\varphi`
+  is pseudoholomorphic from $`J` to $`K` on an open set $`U` of its source containing a sphere $`p`,
+  the clutching numbers of $`(TM, J)` on $`p` and of $`(TN, K)` on $`\varphi \circ p` agree
+  ({forward}`PartialDiffeomorph.clutchingNumber_eq_of_isPseudoholomorphicAt`): restrict $`J` to
+  $`U`, and compare both sides with the clutching number on $`U` through the two pseudoholomorphic
+  local diffeomorphisms $`U \to M` and $`\varphi : U \to N`.
+* *Symplectic partial diffeomorphisms.* Given $`J'` compatible with $`\sigma'`, the relative
+  extension of compatible structures ({name}`PartialDiffeomorph.exists_compatible_mfderiv_apply_eq`)
+  gives a structure $`J` compatible with $`\sigma` for which $`\varphi` is pseudoholomorphic on a
+  compact neighbourhood of the sphere, and the first Chern numbers are the clutching numbers for
+  $`J'` and $`J`.
 
 ## Main results
 
-* `TauCeti.IsPseudoholomorphic.clutchingNumber_map_of_isLocalDiffeomorph`: a pseudoholomorphic
-  local diffeomorphism preserves clutching numbers of almost complex tangent bundles.
-* `PartialDiffeomorph.clutchingNumber_eq_of_isPseudoholomorphicAt`: so does a partial
+* {forward}`TauCeti.IsPseudoholomorphic.clutchingNumber_map_of_isLocalDiffeomorph`: a
+  pseudoholomorphic local diffeomorphism preserves clutching numbers of almost complex tangent
+  bundles.
+* {forward}`PartialDiffeomorph.clutchingNumber_eq_of_isPseudoholomorphicAt`: so does a partial
   diffeomorphism on spheres in an open set where it is pseudoholomorphic.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_eval₂_mfderiv_eq`: a partial
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_map_of_eval₂_mfderiv_eq`: a partial
   diffeomorphism which is symplectic on its source preserves first Chern numbers of spheres in
   its source.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a surface by clutching).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford (2017),
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford (2017),
   Section 2.6 (the first Chern class of a symplectic manifold) and Section 4.1 (relative existence
   of compatible almost complex structures).
 -/
@@ -82,11 +87,11 @@ variable {E H M E' H' N : Type*}
 
 namespace TauCeti.IsPseudoholomorphic
 
-/-- **Pseudoholomorphic local diffeomorphisms preserve clutching numbers.** If a `C^k` local
-diffeomorphism `ψ : M → N`, `k ≥ 1`, is pseudoholomorphic from `J` to `K`, then the clutching
-number of the tangent bundle `(TN, K)` on the image `ψ ∘ p` of a sphere `p` is the clutching
-number of `(TM, J)` on `p`, for any complex model fibres and any smoothness levels at which `J`
-and `K` are regarded. -/
+/-- *Pseudoholomorphic local diffeomorphisms preserve clutching numbers.* If a $`C^k` local
+diffeomorphism $`\psi : M \to N`, $`k \ge 1`, is pseudoholomorphic from {lean}`J` to {lean}`K`, then
+the clutching number of the tangent bundle $`(TN, K)` on the image $`\psi \circ p` of a sphere
+{lean}`p` is the clutching number of $`(TM, J)` on {lean}`p`, for any complex model fibres and any
+smoothness levels at which {lean}`J` and {lean}`K` are regarded. -/
 theorem clutchingNumber_map_of_isLocalDiffeomorph {ψ : C(M, N)} (hψ : IsPseudoholomorphic J K ψ)
     {k : WithTop ℕ∞} (hψl : IsLocalDiffeomorph I I' k ψ) (hk : 1 ≤ k) (n m : ℕ∞) {x : M} {y : N}
     (hxy : ψ x = y) (p : Ω^ (Fin 2) M x) :
@@ -118,11 +123,12 @@ namespace PartialDiffeomorph
 
 open TauCeti
 
-/-- **Pseudoholomorphic partial diffeomorphisms preserve clutching numbers of nearby spheres.** Let
-`φ` be a `C^k` partial diffeomorphism from `M` to `N`, `k ≥ 1`, which is pseudoholomorphic from
-`J` to `K` at every point of an open subset `U` of its source. For a sphere `p` in `U` and its
-image `q = φ ∘ p`, the clutching numbers of `(TM, J)` on `p` and of `(TN, K)` on `q` agree, for any
-complex model fibres and any smoothness levels at which `J` and `K` are regarded. -/
+/-- *Pseudoholomorphic partial diffeomorphisms preserve clutching numbers of nearby spheres.* Let
+{lean}`φ` be a $`C^k` partial diffeomorphism from {lean}`M` to {lean}`N`, $`k \ge 1`, which is
+pseudoholomorphic from {lean}`J` to {lean}`K` at every point of an open subset {lean}`U` of its
+source. For a sphere {lean}`p` in {lean}`U` and its image $`q = \varphi \circ p`, the clutching
+numbers of $`(TM, J)` on {lean}`p` and of $`(TN, K)` on {lean}`q` agree, for any complex model
+fibres and any smoothness levels at which {lean}`J` and {lean}`K` are regarded. -/
 theorem clutchingNumber_eq_of_isPseudoholomorphicAt {k : WithTop ℕ∞}
     (φ : PartialDiffeomorph I I' M N k) (hk : 1 ≤ k) {U : Set M} (hU : IsOpen U)
     (hUs : U ⊆ φ.source)
@@ -163,11 +169,12 @@ namespace TauCeti.SmoothTwoForm.IsNondegenerate
 variable [T2Space M] [SigmaCompactSpace M] [T2Space N] [SigmaCompactSpace N]
   {σ : SmoothTwoForm I M} {τ : SmoothTwoForm I' N}
 
-/-- **Symplectic partial diffeomorphisms preserve first Chern numbers.** Let `φ` be a partial
-diffeomorphism from `M` to `N` pulling the nondegenerate two-form `τ` on `N` back to the
-nondegenerate two-form `σ` on `M` at every point of its source. Let `f : Y → M` be continuous with
-values in the source of `φ`, and `g = φ ∘ f`. Then the first Chern number of `τ` on the image under
-`g` of a class `a ∈ π₂(Y, y)` is the first Chern number of `σ` on its image under `f`. -/
+/-- *Symplectic partial diffeomorphisms preserve first Chern numbers.* Let {lean}`φ` be a partial
+diffeomorphism from {lean}`M` to {lean}`N` pulling the nondegenerate two-form {lean}`τ` on {lean}`N`
+back to the nondegenerate two-form {lean}`σ` on {lean}`M` at every point of its source. Let
+$`f : Y \to M` be continuous with values in the source of {lean}`φ`, and $`g = \varphi \circ f`.
+Then the first Chern number of {lean}`τ` on the image under {lean}`g` of a class
+$`a \in \pi_2(Y, y)` is the first Chern number of {lean}`σ` on its image under {lean}`f`. -/
 theorem firstChernHom_map_of_eval₂_mfderiv_eq (hσ : σ.IsNondegenerate)
     (hτ : τ.IsNondegenerate) (φ : PartialDiffeomorph I I' M N ∞)
     (hφ : ∀ x ∈ φ.source, ∀ v w : TangentSpace I x,

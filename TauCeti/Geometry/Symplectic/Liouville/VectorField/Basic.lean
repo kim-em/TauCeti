@@ -10,52 +10,61 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Squared
 public import TauCeti.Geometry.Symplectic.Cotangent.Fiberwise
 public import TauCeti.Geometry.Symplectic.Liouville.Plane
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville vector fields
 
-A vector field `Z` on a manifold carrying a two-form `ω` is a **Liouville vector field** when
-`L_Z ω = ω`. For a closed form, Cartan's formula `L_Z ω = ι_Z dω + d (ι_Z ω)` shows that this
-holds exactly when `ι_Z ω` is a primitive of `ω`
-(`TauCeti.isLiouvilleVectorField_iff_mextDeriv_interior_eq`). In particular, if `λ` is a
-primitive of `ω` and `ι_Z ω = λ`, then `Z` is a Liouville vector field
-(`TauCeti.isLiouvilleVectorField_mextDeriv_of_interior_eq`). This is the Liouville field of the
-primitive `λ`, the kind of vector field used to define Liouville domains and hypersurfaces of
-contact type. On a normed space the same characterization is stated with the flat exterior
-derivative (`TauCeti.isLiouvilleVectorField_extDeriv_iff`).
+A vector field $`Z` on a manifold carrying a two-form $`\omega` is a *Liouville vector field* when
+$`L_Z \omega = \omega`. For a closed form, Cartan's formula
+$`L_Z \omega = \iota_Z d\omega + d(\iota_Z \omega)` shows that this holds exactly when
+$`\iota_Z \omega` is a primitive of $`\omega`
+({forward}`TauCeti.isLiouvilleVectorField_iff_mextDeriv_interior_eq`). In particular, if $`\lambda`
+is a primitive of $`\omega` and $`\iota_Z \omega = \lambda`, then $`Z` is a Liouville vector field
+({forward}`TauCeti.isLiouvilleVectorField_mextDeriv_of_interior_eq`). This is the Liouville field of
+the primitive $`\lambda`, the kind of vector field used to define Liouville domains and
+hypersurfaces of contact type. On a normed space the same characterization is stated with the flat
+exterior derivative ({forward}`TauCeti.isLiouvilleVectorField_extDeriv_iff`).
 
-The converse fails for a fixed primitive: a Liouville vector field `Z` only determines its own
-primitive `ι_Z ω`, which need not be the given one. On the plane, with `λ = x dy` and
-`ω = dλ = dx ∧ dy`, the field `Z = x ∂_x + ∂_y` is a Liouville vector field, but
-`ι_Z ω = λ - dx` (`Prod.isLiouvilleVectorField_extDeriv_realPlaneXDy`,
-`Prod.curryLeft_extDeriv_realPlaneXDy`). In cotangent notation, with `(x, y) = (p, q)`, this
-is `λ = p dq` and `Z = p ∂_p + ∂_q`.
+The converse fails for a fixed primitive: a Liouville vector field $`Z` only determines its own
+primitive $`\iota_Z \omega`, which need not be the given one. On the plane, with $`\lambda = x\, dy`
+and $`\omega = d\lambda = dx \land dy`, the field $`Z = x \partial_x + \partial_y` is a Liouville
+vector field, but $`\iota_Z \omega = \lambda - dx`
+({forward}`Prod.isLiouvilleVectorField_extDeriv_realPlaneXDy`,
+{name}`Prod.curryLeft_extDeriv_realPlaneXDy`). In cotangent notation, with $`(x, y) = (p, q)`, this
+is $`\lambda = p\, dq` and $`Z = p \partial_p + \partial_q`.
 
-On the linear cotangent space, with the tautological form `λ = p dq` and the canonical symplectic
-form `-dλ`, the radial field `p ∂_p` is the Liouville field of the primitive `-λ`
-(`TauCeti.isLiouvilleVectorField_cotangentLiouvilleField`).
+On the linear cotangent space, with the tautological form $`\lambda = p\, dq` and the canonical
+symplectic form $`-d\lambda`, the radial field $`p \partial_p` is the Liouville field of the
+primitive $`-\lambda` ({forward}`TauCeti.isLiouvilleVectorField_cotangentLiouvilleField`).
 
 ## Main declarations
 
-* `TauCeti.IsLiouvilleVectorField`: the property `L_Z ω = ω`.
-* `TauCeti.isLiouvilleVectorField_iff_mextDeriv_interior_eq`: for a closed form, `Z` is a
-  Liouville vector field exactly when `d (ι_Z ω) = ω`.
-* `TauCeti.isLiouvilleVectorField_mextDeriv_of_interior_eq`: `ι_Z dλ = λ` implies
-  `L_Z dλ = dλ`.
-* `TauCeti.mlieDerivForm_apply_eq_self_of_eventually_interior_eq`: if `ω` is closed and
-  `ι_Z ω` is a primitive of `ω` near a point, then `L_Z ω = ω` at that point.
-* `TauCeti.mlieDerivForm_apply_eq_self_of_isOpen`: if `dα = ω` and `ι_Z ω = α` on an open set,
-  then `L_Z ω = ω` at each point of it where `Z` is differentiable.
-* `TauCeti.mlieDerivForm_eq_self_of_interior_eq`: `ι_Z dλ = λ` implies `L_Z λ = λ`.
-* `TauCeti.isLiouvilleVectorField_extDeriv_iff`: the characterization on a normed space.
-* `TauCeti.isLiouvilleVectorField_cotangentLiouvilleField`: the radial field of the linear
+* {forward}`TauCeti.IsLiouvilleVectorField`: the property $`L_Z \omega = \omega`.
+* {forward}`TauCeti.isLiouvilleVectorField_iff_mextDeriv_interior_eq`: for a closed form, $`Z` is a
+  Liouville vector field exactly when $`d(\iota_Z \omega) = \omega`.
+* {forward}`TauCeti.isLiouvilleVectorField_mextDeriv_of_interior_eq`: $`\iota_Z d\lambda = \lambda`
+  implies $`L_Z d\lambda = d\lambda`.
+* {forward}`TauCeti.mlieDerivForm_apply_eq_self_of_eventually_interior_eq`: if $`\omega` is closed
+  and $`\iota_Z \omega` is a primitive of $`\omega` near a point, then $`L_Z \omega = \omega` at
+  that point.
+* {forward}`TauCeti.mlieDerivForm_apply_eq_self_of_isOpen`: if $`d\alpha = \omega` and
+  $`\iota_Z \omega = \alpha` on an open set, then $`L_Z \omega = \omega` at each point of it where
+  $`Z` is differentiable.
+* {forward}`TauCeti.mlieDerivForm_eq_self_of_interior_eq`: $`\iota_Z d\lambda = \lambda` implies
+  $`L_Z \lambda = \lambda`.
+* {forward}`TauCeti.isLiouvilleVectorField_extDeriv_iff`: the characterization on a normed space.
+* {forward}`TauCeti.isLiouvilleVectorField_cotangentLiouvilleField`: the radial field of the linear
   cotangent space.
-* `Prod.isLiouvilleVectorField_extDeriv_realPlaneXDy`, `Prod.curryLeft_extDeriv_realPlaneXDy_ne`:
-  a Liouville vector field of `d(x dy)` that is not the Liouville field of `x dy`.
+* {forward}`Prod.isLiouvilleVectorField_extDeriv_realPlaneXDy`,
+  {name}`Prod.curryLeft_extDeriv_realPlaneXDy_ne`: a Liouville vector field of $`d(x\, dy)` that is
+  not the Liouville field of $`x\, dy`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Chapter 3 (Liouville vector fields and hypersurfaces of contact type).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.2.
@@ -73,8 +82,8 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A vector field `Z` is a **Liouville vector field** for a two-form `ω` when the Lie derivative
-of `ω` along `Z` is `ω` itself, `L_Z ω = ω`. -/
+/-- A vector field {lean}`Z` is a *Liouville vector field* for a two-form {lean}`ω` when the Lie
+derivative of {lean}`ω` along {lean}`Z` is {lean}`ω` itself, $`L_Z \omega = \omega`. -/
 def IsLiouvilleVectorField (ω : RoughForm I M ℝ 2) (Z : (x : M) → TangentSpace I x) : Prop :=
   mlieDerivForm Z ω = ω
 
@@ -83,8 +92,8 @@ theorem isLiouvilleVectorField_iff {ω : RoughForm I M ℝ 2} {Z : (x : M) → T
     IsLiouvilleVectorField ω Z ↔ mlieDerivForm Z ω = ω :=
   Iff.rfl
 
-/-- For a differentiable closed two-form `ω` and a differentiable vector field `Z`, `Z` is a
-Liouville vector field exactly when `ι_Z ω` is a primitive of `ω`. -/
+/-- For a differentiable closed two-form {lean}`ω` and a differentiable vector field {lean}`Z`,
+{lean}`Z` is a Liouville vector field exactly when $`\iota_Z \omega` is a primitive of {lean}`ω`. -/
 theorem isLiouvilleVectorField_iff_mextDeriv_interior_eq [IsManifold I 1 M]
     {ω : RoughForm I M ℝ 2} {Z : (x : M) → TangentSpace I x}
     (hω : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] ℝ))
@@ -94,8 +103,9 @@ theorem isLiouvilleVectorField_iff_mextDeriv_interior_eq [IsManifold I 1 M]
     IsLiouvilleVectorField ω Z ↔ mextDeriv (ω.interior Z) = ω := by
   rw [isLiouvilleVectorField_iff, mlieDerivForm_eq_mextDeriv_interior hω hZ hdω]
 
-/-- For a `C²` one-form `α` and a differentiable vector field `Z`, `Z` is a Liouville vector
-field of `dα` exactly when `ι_Z dα` is again a primitive of `dα`. -/
+/-- For a $`C^2` one-form {lean}`α` and a differentiable vector field {lean}`Z`, {lean}`Z` is a
+Liouville vector field of $`d\alpha` exactly when $`\iota_Z d\alpha` is again a primitive of
+$`d\alpha`. -/
 theorem isLiouvilleVectorField_mextDeriv_iff [IsManifold I 2 M] {α : RoughForm I M ℝ 1}
     {Z : (x : M) → TangentSpace I x} (hα : IsSmoothForm I 2 α)
     (hZ : MDifferentiable I I.tangent (fun y ↦ (Z y : TangentBundle I M))) :
@@ -108,8 +118,10 @@ theorem isLiouvilleVectorField_mextDeriv_iff [IsManifold I 2 M] {α : RoughForm 
       (isSmoothBundleForm_mextDeriv α hα' (n := 1) (by norm_num))).mdifferentiable one_ne_zero) hZ
     (mextDeriv_mextDeriv α hα')
 
-/-- **The Liouville field of a primitive.** If `α` is a `C²` one-form and the differentiable
-vector field `Z` satisfies `ι_Z dα = α`, then `Z` is a Liouville vector field of `dα`. -/
+/-- *The Liouville field of a primitive.* If {lean}`α` is a $`C^2` one-form and the differentiable
+vector field {lean}`Z` satisfies $`\iota_Z d\alpha = \alpha`, then {lean}`Z` is a Liouville vector
+field of $`d\alpha`.
+-/
 theorem isLiouvilleVectorField_mextDeriv_of_interior_eq [IsManifold I 2 M]
     {α : RoughForm I M ℝ 1} {Z : (x : M) → TangentSpace I x} (hα : IsSmoothForm I 2 α)
     (hZ : MDifferentiable I I.tangent (fun y ↦ (Z y : TangentBundle I M)))
@@ -117,10 +129,11 @@ theorem isLiouvilleVectorField_mextDeriv_of_interior_eq [IsManifold I 2 M]
     IsLiouvilleVectorField (mextDeriv α) Z := by
   rw [isLiouvilleVectorField_mextDeriv_iff hα hZ, h]
 
-/-- **A Liouville field at a point, from a primitive near it.** Let `ω` be a two-form with
-`dω = 0` at `x`, and `α` a one-form with `dα = ω` at `x`. If `ι_Z ω = α` near `x`, then
-`L_Z ω = ω` at `x`, by Cartan's formula `L_Z ω = ι_Z dω + d (ι_Z ω)`. Nothing is assumed away from
-a neighbourhood of `x`, as for the Liouville field of a hypersurface of contact type. -/
+/-- *A Liouville field at a point, from a primitive near it.* Let {lean}`ω` be a two-form with
+$`d\omega = 0` at {lean}`x`, and {lean}`α` a one-form with $`d\alpha = \omega` at {lean}`x`. If
+$`\iota_Z \omega = \alpha` near {lean}`x`, then $`L_Z \omega = \omega` at {lean}`x`, by Cartan's
+formula $`L_Z \omega = \iota_Z d\omega + d(\iota_Z \omega)`. Nothing is assumed away from a
+neighbourhood of {lean}`x`, as for the Liouville field of a hypersurface of contact type. -/
 theorem mlieDerivForm_apply_eq_self_of_eventually_interior_eq [IsManifold I 1 M]
     {ω : RoughForm I M ℝ 2} {α : RoughForm I M ℝ 1} {Z : (x : M) → TangentSpace I x} {x : M}
     (hω : MDifferentiableAt I (I.prod 𝓘(ℝ, E [⋀^Fin 2]→L[ℝ] ℝ))
@@ -131,10 +144,11 @@ theorem mlieDerivForm_apply_eq_self_of_eventually_interior_eq [IsManifold I 1 M]
     mlieDerivForm Z ω x = ω x := by
   rw [mlieDerivForm_eq_mextDeriv_interior_apply hω hZ hdω, mextDeriv_congr_of_eventuallyEq h, hdα]
 
-/-- **A Liouville field on an open set.** Let `α` be a smooth one-form and `ω` a two-form with
-`dα = ω` and `ι_Z ω = α` on an open set `U`. If `x ∈ U` and `Z` is differentiable at `x`, then
-`L_Z ω = ω` at `x`. The proof uses that `dω = 0` and that `ω` is differentiable near `x`, both of
-which follow from `dα = ω` on `U`. -/
+/-- *A Liouville field on an open set.* Let {lean}`α` be a smooth one-form and {lean}`ω` a two-form
+with $`d\alpha = \omega` and $`\iota_Z \omega = \alpha` on an open set {lean}`U`. If $`x \in U` and
+{lean}`Z` is differentiable at {lean}`x`, then $`L_Z \omega = \omega` at {lean}`x`. The proof uses
+that $`d\omega = 0` and that {lean}`ω` is differentiable near {lean}`x`, both of which follow from
+$`d\alpha = \omega` on {lean}`U`. -/
 theorem mlieDerivForm_apply_eq_self_of_isOpen [IsManifold I 2 M] {ω : RoughForm I M ℝ 2}
     {α : SmoothForm I M ℝ 1} {Z : (x : M) → TangentSpace I x} {U : Set M} (hU : IsOpen U)
     (hdα : ∀ x ∈ U, mextDeriv α.val x = ω x) (hZα : ∀ x ∈ U, ω.interior Z x = α.val x) {x : M}
@@ -154,9 +168,11 @@ theorem mlieDerivForm_apply_eq_self_of_isOpen [IsManifold I 2 M] {ω : RoughForm
   exact mlieDerivForm_apply_eq_self_of_eventually_interior_eq hω hZ hdω (hdα x hx)
     (Filter.eventually_of_mem (hU.mem_nhds hx) hZα)
 
-/-- **A primitive has Lie derivative equal to itself along its Liouville field.** If the
-differentiable vector field `Z` satisfies `ι_Z dλ = λ` for a differentiable one-form `λ`, then
-`L_Z λ = λ`: by Cartan's formula `L_Z λ = ι_Z dλ + d (ι_Z λ)`, and `ι_Z λ = dλ (Z, Z) = 0`. -/
+/-- *A primitive has Lie derivative equal to itself along its Liouville field.* If the
+differentiable vector field {lean}`Z` satisfies $`\iota_Z d\lambda = \lambda` for a differentiable
+one-form $`\lambda`, then $`L_Z \lambda = \lambda`: by Cartan's formula
+$`L_Z \lambda = \iota_Z d\lambda + d(\iota_Z \lambda)`, and $`\iota_Z \lambda = d\lambda(Z, Z) = 0`.
+-/
 theorem mlieDerivForm_eq_self_of_interior_eq [IsManifold I 1 M] {α : RoughForm I M ℝ 1}
     {Z : (x : M) → TangentSpace I x}
     (hα : MDifferentiable I (I.prod 𝓘(ℝ, E [⋀^Fin 1]→L[ℝ] ℝ))
@@ -173,9 +189,9 @@ section ModelSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- On a normed space, for a `C²` one-form `α` and a differentiable vector field `Z`, `Z` is a
-Liouville vector field of `dα` exactly when the one-form `x ↦ ι_{Z x} dα_x` is again a primitive
-of `dα`. -/
+/-- On a normed space, for a $`C^2` one-form {lean}`α` and a differentiable vector field {lean}`Z`,
+{lean}`Z` is a Liouville vector field of $`d\alpha` exactly when the one-form
+$`x \mapsto \iota_{Z(x)} d\alpha_x` is again a primitive of $`d\alpha`. -/
 theorem isLiouvilleVectorField_extDeriv_iff {α : E → E [⋀^Fin 1]→L[ℝ] ℝ} {Z : E → E}
     (hα : ContDiff ℝ 2 α) (hZ : Differentiable ℝ Z) :
     IsLiouvilleVectorField (I := 𝓘(ℝ, E)) (extDeriv α) Z ↔
@@ -201,8 +217,9 @@ section Cotangent
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- On the linear cotangent space, the radial field `p ∂_p` is a Liouville vector field of the
-canonical symplectic form `d(-λ) = -dλ`, as the Liouville field of its primitive `-λ`. -/
+/-- On the linear cotangent space, the radial field $`p \partial_p` is a Liouville vector field of
+the canonical symplectic form $`d(-\lambda) = -d\lambda`, as the Liouville field of its primitive
+$`-\lambda`. -/
 theorem isLiouvilleVectorField_cotangentLiouvilleField :
     IsLiouvilleVectorField (I := 𝓘(ℝ, V × StrongDual ℝ V)) (extDeriv (-cotangentLiouvilleForm))
       cotangentLiouvilleField :=
@@ -219,10 +236,10 @@ end TauCeti
 
 namespace Prod
 
-/-- On the plane, the vector field `Z = x ∂_x + ∂_y` is a Liouville vector field of
-`d(x dy) = dx ∧ dy`, although it is not the Liouville field of the primitive `x dy`
-(`Prod.curryLeft_extDeriv_realPlaneXDy_ne`): it is the Liouville field of the primitive
-`x dy - dx`. -/
+/-- On the plane, the vector field $`Z = x \partial_x + \partial_y` is a Liouville vector field of
+$`d(x dy) = dx \land dy`, although it is not the Liouville field of the primitive $`x\, dy`
+({name}`Prod.curryLeft_extDeriv_realPlaneXDy_ne`): it is the Liouville field of the primitive
+$`x\, dy - dx`. -/
 theorem isLiouvilleVectorField_extDeriv_realPlaneXDy :
     TauCeti.IsLiouvilleVectorField (I := 𝓘(ℝ, ℝ × ℝ)) (extDeriv realPlaneXDy)
       fun p ↦ (p.1, 1) := by

@@ -19,76 +19,89 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Analysis.Calculus.FDeriv.Perturbation
 import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Geometry.Symplectic.Manifold.ReturnMapPerturbation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian twists of a symplectic surface and nondegenerate periodic orbits
 
-Let `(M, σ)` be a boundaryless Hausdorff symplectic surface and `p` a point of `M`. This file
-builds, for every angle `θ`, a **compactly supported Hamiltonian diffeomorphism** `Φ` of `M`,
-an element of `Ham_c(M, σ)` (`TauCeti.SmoothForm.compactHamiltonianGroup`), which fixes `p`, is the
-identity outside a compact subset of a prescribed neighbourhood of `p`, and whose derivative at
-`p` is the rotation by `θ` read through a fixed identification of `T_p M` with `ℂ`
-(`IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamiltonianGroup`, in the
-namespace `TauCeti.SmoothTwoForm` like the other results of this file).
+Let $`(M, \sigma)` be a boundaryless Hausdorff symplectic surface and $`p` a point of $`M`. This
+file builds, for every angle $`\theta`, a *compactly supported Hamiltonian diffeomorphism* $`\Phi`
+of $`M`, an element of $`\operatorname{Ham}_c(M, \sigma)`
+({name}`TauCeti.SmoothForm.compactHamiltonianGroup`), which fixes $`p`, is the identity outside a
+compact subset of a prescribed neighbourhood of $`p`, and whose derivative at $`p` is the rotation
+by $`\theta` read through a fixed identification of $`T_p M` with $`\mathbb{C}`
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamiltonianGroup)}`IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamiltonianGroup`,
+in the namespace {name}`TauCeti.SmoothTwoForm` like the other results of this file).
 
-As a consequence, a periodic orbit of a map `φ : M → M` whose linearized return map has determinant
-one can be made nondegenerate in all iterates by composing `φ` with such a `Φ`
-(`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate`). This is the
-Hamiltonian form of
-`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_isNondegenerateFixedPt_iterate`, which
-produces a symplectic diffeomorphism without an isotopy. The perturbation `φ ∘ Φ` differs from `φ`
-by the endpoint of a compactly supported Hamiltonian isotopy. So when `φ` is a diffeomorphism, the
-mapping tori of `φ` and `φ ∘ Φ` are diffeomorphic over the circle, through that isotopy
-(`TauCeti.SmoothMappingTorus.congrDiffeotopy`).
+As a consequence, a periodic orbit of a map $`\varphi : M \to M` whose linearized return map has
+determinant one can be made nondegenerate in all iterates by composing $`\varphi` with such a
+$`\Phi`
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate)}`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate`).
+This is the Hamiltonian form of
+{name}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_isNondegenerateFixedPt_iterate`, which
+produces a symplectic diffeomorphism without an isotopy. The perturbation $`\varphi \circ \Phi`
+differs from $`\varphi` by the endpoint of a compactly supported Hamiltonian isotopy. So when
+$`\varphi` is a diffeomorphism, the mapping tori of $`\varphi` and $`\varphi \circ \Phi` are
+diffeomorphic over the circle, through that isotopy
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.Isotopy")}`TauCeti.SmoothMappingTorus.congrDiffeotopy`).
 
-Twists at distinct orbits can be supported away from each other's orbits, so finitely many
-periodic orbits are made nondegenerate in all iterates by a single element of `Ham_c(M, σ)`, the
-product of one twist at a point of each orbit, which fixes the points of these orbits
-(`IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate`).
+Twists at distinct orbits can be supported away from each other's orbits, so finitely many periodic
+orbits are made nondegenerate in all iterates by a single element of
+$`\operatorname{Ham}_c(M, \sigma)`, the product of one twist at a point of each orbit, which fixes
+the points of these orbits
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate)}`IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate`).
 
-**The construction.** Take a Darboux chart `κ : M → ℂ` centred at `p`, with `κ^* ω = σ` for the
-standard area form `ω(z, w) = Re z Im w - Im z Re w` (`TauCeti.stdComplexSymplecticForm`). For a
-smooth cutoff `k` equal to the identity near `0` and vanishing on `[ρ² / 4, ∞)`, the radial
-Hamiltonian `-(θ / 2) k(‖z‖²)` of the profile `θ k` (`TauCeti.radialHamiltonian`) is supported
-in a disc inside the target of `κ`, and its Hamiltonian flow on `ℂ` rotates the smaller disc where
-`k` is the identity by the angle `θ` at time one (`TauCeti.hamiltonianFlow_radialHamiltonian`).
-Read through `κ`, this time-one map is an element `Φ` of `Ham_c(M, σ)`
-(`IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`), so
-`Φ = κ⁻¹ ∘ (exp (i θ) ·) ∘ κ` near `p`, and its derivative at `p` is the rotation by `θ` read
-through `dκ_p` (`PartialDiffeomorph.exists_pos_continuousLinearEquiv_forall_hasMFDerivAt_rotation`).
-Only countably many angles make some nonzero power of the perturbed return map have the eigenvalue
-`1` (`TauCeti.exists_forall_isNondegenerateFixedPt_iterate_comp`).
+*The construction.* Take a Darboux chart $`\kappa : M \to \mathbb{C}` centred at $`p`, with
+$`\kappa^* \omega = \sigma` for the standard area form
+$`\omega(z, w) = \operatorname{Re} z \operatorname{Im} w - \operatorname{Im} z \operatorname{Re} w`
+({name}`TauCeti.stdComplexSymplecticForm`). For a smooth cutoff $`k` equal to the identity near $`0`
+and vanishing on $`[\rho^2 / 4, \infty)`, the radial Hamiltonian $`-(\theta / 2) k(\|z\|^2)` of the
+profile $`\theta k` ({name}`TauCeti.radialHamiltonian`) is supported in a disc inside the target of
+$`\kappa`, and its Hamiltonian flow on $`\mathbb{C}` rotates the smaller disc where $`k` is the
+identity by the angle $`\theta` at time one ({name}`TauCeti.hamiltonianFlow_radialHamiltonian`).
+Read through $`\kappa`, this time-one map is an element $`\Phi` of
+$`\operatorname{Ham}_c(M, \sigma)`
+({name (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow)}`IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`),
+so $`\Phi = \kappa^{-1} \circ (\exp(i(\theta)) \cdot) \circ \kappa` near $`p`, and its derivative at
+$`p` is the rotation by $`\theta` read through $`d\kappa_p`
+({name}`PartialDiffeomorph.exists_pos_continuousLinearEquiv_forall_hasMFDerivAt_rotation`). Only
+countably many angles make some nonzero power of the perturbed return map have the eigenvalue $`1`
+({name}`TauCeti.exists_forall_isNondegenerateFixedPt_iterate_comp`).
 
-**Small twists.** When a twist has to keep properties reached before, as in an induction over the
+*Small twists.* When a twist has to keep properties reached before, as in an induction over the
 periods that makes all periodic points up to a cutoff nondegenerate, it has to be small. The twist
-by a small angle is close to the identity in `C¹`, read in a chart fixed before the angle is chosen
-(`TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`), and the countably many degenerate angles
-leave arbitrarily small admissible ones
-(`IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup`). The chart
-is the Darboux chart into `ℂ` read in the model space `E` through a linear isomorphism, as the
-properties stable under perturbations in charts (`TauCeti.IsStableUnderChartPerturbation`) are
-measured in charts with values in `E`.
+by a small angle is close to the identity in $`C^1`, read in a chart fixed before the angle is
+chosen ({name}`TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`), and the countably many
+degenerate angles leave arbitrarily small admissible ones
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup)}`IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup`).
+The chart is the Darboux chart into $`\mathbb{C}` read in the model space $`E` through a linear
+isomorphism, as the properties stable under perturbations in charts
+({name (scope := "TauCeti.Geometry.Manifold.MFDeriv.FixedPoint.Persistence")}`TauCeti.IsStableUnderChartPerturbation`)
+are measured in charts with values in $`E`.
 
 ## Main results
 
-* `IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamiltonianGroup`:
-  compactly supported Hamiltonian twists at `p` realizing every rotation of `T_p M ≅ ℂ`.
-* `IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate`: a compactly
-  supported Hamiltonian diffeomorphism supported near a periodic point makes its orbit
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamiltonianGroup)}`IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamiltonianGroup`:
+  compactly supported Hamiltonian twists at $`p` realizing every rotation of
+  $`T_p M \cong \mathbb{C}`.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate)}`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate`:
+  a compactly supported Hamiltonian diffeomorphism supported near a periodic point makes its orbit
   nondegenerate in all iterates.
-* `IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate`: one
-  compactly supported Hamiltonian diffeomorphism makes finitely many periodic orbits nondegenerate
-  in all iterates at once.
-* `IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup`: such a twist
-  can be taken arbitrarily close to the identity in `C¹` in a chart fixed beforehand, so that it
-  keeps any property stable under perturbations in charts
-  (`TauCeti.IsStableUnderChartPerturbation`).
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate)}`IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate`:
+  one compactly supported Hamiltonian diffeomorphism makes finitely many periodic orbits
+  nondegenerate in all iterates at once.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup)}`IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup`:
+  such a twist can be taken arbitrarily close to the identity in $`C^1` in a chart fixed beforehand,
+  so that it keeps any property stable under perturbations in charts
+  ({name (scope := "TauCeti.Geometry.Manifold.MFDeriv.FixedPoint.Persistence")}`TauCeti.IsStableUnderChartPerturbation`).
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.2 (Darboux charts) and Section 10.2 (the Hamiltonian group).
 -/
 
@@ -107,12 +120,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
 
-/-- **A Hamiltonian twist in a Darboux chart.** Let `κ` be a Darboux chart to `ℂ` for a symplectic
-form `σ`, and let the disc of radius `ρ` about `0` lie in its target, over `U`. For every angle `θ`
-some element of `Ham_c(M, σ)` is the identity outside a compact subset of `U`, and agrees with the
-rotation `κ⁻¹ ∘ (exp (i θ) ·) ∘ κ` over the disc of radius `ρ / 4`: the time-one map of the
-Hamiltonian flow of the radial Hamiltonian `-(θ / 2) k(‖z‖²)` (`TauCeti.radialHamiltonian`), for a
-cutoff `k` equal to the identity near `0` and vanishing for `|s| ≥ ρ² / 4`, read through `κ`. -/
+/-- *A Hamiltonian twist in a Darboux chart.* Let {lean}`κ` be a Darboux chart to $`\mathbb{C}` for
+a symplectic form {lean}`σ`, and let the disc of radius {lean}`ρ` about $`0` lie in its target, over
+{lean}`U`. For every angle {lean}`θ` some element of $`\operatorname{Ham}_c(M, \sigma)` is the
+identity outside a compact subset of {lean}`U`, and agrees with the rotation
+$`\kappa^{-1} \circ (\exp(i(\theta)) \cdot) \circ \kappa` over the disc of radius $`\rho / 4`: the
+time-one map of the Hamiltonian flow of the radial Hamiltonian $`-(\theta / 2) k(\|z\|^2)`
+({name}`TauCeti.radialHamiltonian`), for a cutoff $`k` equal to the identity near $`0` and vanishing
+for $`|s| \ge \rho^2 / 4`, read through {lean}`κ`. -/
 private theorem exists_mem_compactHamiltonianGroup_of_darbouxChart [FiniteDimensional ℝ E]
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) {κ : PartialDiffeomorph I 𝓘(ℝ, ℂ) M ℂ ∞}
     (hκσ : ∀ x ∈ κ.source, ∀ v w : TangentSpace I x,
@@ -153,11 +168,12 @@ private theorem exists_mem_compactHamiltonianGroup_of_darbouxChart [FiniteDimens
   rw [hΦκ x hxs, hamiltonianFlow_radialHamiltonian hX hGd.differentiableAt, hGd.deriv]
   simp [mul_comm]
 
-/-- **Hamiltonian twists of a surface at a point.** Let `(M, σ)` be a boundaryless Hausdorff
-symplectic surface, `p` a point and `U` a neighbourhood of `p`. There is a real-linear
-identification `L` of `T_p M` with `ℂ` such that, for every angle `θ`, some element `Φ` of the
-compactly supported Hamiltonian group `Ham_c(M, σ)` fixes `p` and every point outside a compact
-subset of `U`, and has derivative at `p` the rotation by `θ` read through `L`. -/
+/-- *Hamiltonian twists of a surface at a point.* Let $`(M, \sigma)` be a boundaryless Hausdorff
+symplectic surface, {lean}`p` a point and {lean}`U` a neighbourhood of {lean}`p`. There is a
+real-linear identification $`L` of $`T_p M` with $`\mathbb{C}` such that, for every angle $`\theta`,
+some element $`\Phi` of the compactly supported Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)`
+fixes {lean}`p` and every point outside a compact subset of {lean}`U`, and has derivative at
+{lean}`p` the rotation by $`\theta` read through $`L`. -/
 theorem IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamiltonianGroup
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) (hE : finrank ℝ E = 2) {p : M} {U : Set M}
     (hU : IsOpen U) (hpU : p ∈ U) :
@@ -183,15 +199,17 @@ theorem IsSymplectic.exists_continuousLinearEquiv_forall_exists_mem_compactHamil
   exact ⟨Φ, hΦ, hΦK, hL θ Φ <| eventually_of_mem (hW.mem_nhds ⟨hpκ, by simp [hκp, hρ]⟩)
     fun x hx ↦ hΦrot x hx.1 (by simpa using hx.2)⟩
 
-/-- **Making a periodic orbit nondegenerate in all iterates by a Hamiltonian twist.** Let
-`(M, σ)` be a boundaryless Hausdorff symplectic surface and `p` a periodic point of period `k > 0`
-of a map `φ : M → M`, whose linearized return map `A`, the derivative of `φ^[k]` at `p`, has
-determinant one, as for an area-preserving map. Let `U` be a neighbourhood of `p` containing no
-other point of its orbit. Then some element `Φ` of the compactly supported Hamiltonian group
-`Ham_c(M, σ)`, fixing `p` and every point outside a compact subset of `U`, makes the orbit
-nondegenerate in all iterates: `p` is a nondegenerate fixed point of `(φ ∘ Φ)^[k * n]` for every
-`n > 0`. Since `Φ` preserves `σ`, the perturbed map `φ ∘ Φ` is area preserving whenever `φ` is,
-and it differs from `φ` by the endpoint of a compactly supported Hamiltonian isotopy. -/
+/-- *Making a periodic orbit nondegenerate in all iterates by a Hamiltonian twist.* Let
+$`(M, \sigma)` be a boundaryless Hausdorff symplectic surface and {lean}`p` a periodic point of
+period $`k > 0` of a map $`\varphi : M \to M`, whose linearized return map {lean}`A`, the derivative
+of $`\varphi^k` at {lean}`p`, has determinant one, as for an area-preserving map. Let {lean}`U` be a
+neighbourhood of {lean}`p` containing no other point of its orbit. Then some element $`\Phi` of the
+compactly supported Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)`, fixing {lean}`p` and every
+point outside a compact subset of {lean}`U`, makes the orbit nondegenerate in all iterates:
+{lean}`p` is a nondegenerate fixed point of {forward_lean}`(φ ∘ Φ)^[k * n]` for every $`n > 0`.
+Since $`\Phi` preserves {lean}`σ`, the perturbed map $`\varphi \circ \Phi` is area preserving
+whenever {lean}`φ` is, and it differs from {lean}`φ` by the endpoint of a compactly supported
+Hamiltonian isotopy. -/
 theorem IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) (hE : finrank ℝ E = 2)
     {φ : M → M} {p : M} {k : ℕ} (hk : 0 < k) (hp : φ^[k] p = p)
@@ -207,9 +225,10 @@ theorem IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_i
   exact exists_forall_isNondegenerateFixedPt_iterate_comp (· ∈ SmoothForm.compactHamiltonianGroup σ)
     hk hp hA hdet hφ horb L hL
 
-/-- A smooth Hamiltonian on `ℂ` vanishing at distance at least `r` from `0`, with the closed disc of
-radius `r` inside the target of a Darboux chart `κ` to `ℂ`, has a time-one map that is, read
-through `κ`, an element of `Ham_c(M, σ)` equal to the identity outside the preimage of that disc. -/
+/-- A smooth Hamiltonian on $`\mathbb{C}` vanishing at distance at least {lean}`r` from $`0`, with
+the closed disc of radius {lean}`r` inside the target of a Darboux chart {lean}`κ` to $`\mathbb{C}`,
+has a time-one map that is, read through {lean}`κ`, an element of $`\operatorname{Ham}_c(M, \sigma)`
+equal to the identity outside the preimage of that disc. -/
 private theorem exists_mem_compactHamiltonianGroup_of_forall_le_norm [FiniteDimensional ℝ E]
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) {κ : PartialDiffeomorph I 𝓘(ℝ, ℂ) M ℂ ∞}
     (hκσ : ∀ x ∈ κ.source, ∀ v w : TangentSpace I x,
@@ -228,15 +247,16 @@ private theorem exists_mem_compactHamiltonianGroup_of_forall_le_norm [FiniteDime
     hσ.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow hκσ hHc hHs (hHB.trans hr) hX 1
   exact ⟨Φ, hΦ, fun x hx ↦ hΦS x fun h ↦ hx (image_mono hHB h), hΦκ⟩
 
-/-- **Small Hamiltonian twists in a chart.** On a boundaryless symplectic surface, for a point `p`
-and an open neighbourhood `U` of `p`, there are an identification `L'` of `T_p M` with `ℂ`, a smooth
-chart `κ` with values in the model space `E` and a compact set `L ⊆ U` inside its source such
-that, for every `ε > 0` and every small enough angle `θ > 0`, some element `Φ` of `Ham_c(M, σ)`, the
-identity outside `L` and read through `κ` as a map `ψ` within `ε` of the identity in value and
-derivative, fixes `p` and has derivative at `p` the rotation by `θ` read through `L'`. It is the
-time-one map of a radial Hamiltonian in Darboux coordinates at `p`
-(`TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`), read in `E` through a linear isomorphism
-with `ℂ`. -/
+/-- *Small Hamiltonian twists in a chart.* On a boundaryless symplectic surface, for a point
+{lean}`p` and an open neighbourhood {lean}`U` of {lean}`p`, there are an identification $`L'` of
+$`T_p M` with $`\mathbb{C}`, a smooth chart $`\kappa` with values in the model space {lean}`E` and a
+compact set $`L \subseteq U` inside its source such that, for every $`\varepsilon > 0` and every
+small enough angle $`\theta > 0`, some element $`\Phi` of $`\operatorname{Ham}_c(M, \sigma)`, the
+identity outside $`L` and read through $`\kappa` as a map $`\psi` within $`\varepsilon` of the
+identity in value and derivative, fixes {lean}`p` and has derivative at {lean}`p` the rotation by
+$`\theta` read through $`L'`. It is the time-one map of a radial Hamiltonian in Darboux coordinates
+at {lean}`p` ({name}`TauCeti.exists_hamiltonianFlow_eventuallyEq_rotation`), read in {lean}`E`
+through a linear isomorphism with $`\mathbb{C}`. -/
 private theorem exists_forall_exists_mem_compactHamiltonianGroup_hasMFDerivAt
     [FiniteDimensional ℝ E] {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) (hE : finrank ℝ E = 2)
     {p : M} {U : Set M}
@@ -304,23 +324,26 @@ private theorem exists_forall_exists_mem_compactHamiltonianGroup_hasMFDerivAt
   · exact (e.norm_apply_apply_symm_sub_le (fun w ↦ by simpa using hdisp w) z).trans hθ₁.le
   · exact (e.norm_fderiv_comp_comp_symm_sub_id_le hderiv z).trans ((Eq.le (by ring)).trans hθ₂.le)
 
-/-- **A small Hamiltonian twist in a chart makes a periodic orbit nondegenerate in all
-iterates.** Let `(M, σ)` be a boundaryless symplectic surface, `p` a periodic point of period
-`k > 0` of a map `φ`, continuous along the orbit, whose linearized return map `A` has determinant
-one, and `U` an open neighbourhood of `p` containing no other point of the orbit. There are a
-smooth chart `κ` of `M` with values in the model space `E` and a compact set `L ⊆ U` inside its
-source such that, for every `ε > 0`, some element `Φ` of the compactly supported Hamiltonian
-group `Ham_c(M, σ)` (`TauCeti.SmoothForm.compactHamiltonianGroup`), the identity outside `L` and
-read through `κ` as a map `ψ` of `E` within `ε` of the identity in value and derivative, fixes `p`
-and makes `p` a nondegenerate fixed point of `(φ ∘ Φ)^[k * n]` for every `n > 0`.
+/-- *A small Hamiltonian twist in a chart makes a periodic orbit nondegenerate in all iterates.* Let
+$`(M, \sigma)` be a boundaryless symplectic surface, {lean}`p` a periodic point of period $`k > 0`
+of a map {lean}`φ`, continuous along the orbit, whose linearized return map {lean}`A` has
+determinant one, and {lean}`U` an open neighbourhood of {lean}`p` containing no other point of the
+orbit. There are a smooth chart $`\kappa` of {lean}`M` with values in the model space {lean}`E` and
+a compact set $`L \subseteq U` inside its source such that, for every $`\varepsilon > 0`, some
+element $`\Phi` of the compactly supported Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)`
+({name}`TauCeti.SmoothForm.compactHamiltonianGroup`), the identity outside $`L` and read through
+$`\kappa` as a map $`\psi` of {lean}`E` within $`\varepsilon` of the identity in value and
+derivative, fixes {lean}`p` and makes {lean}`p` a nondegenerate fixed point of
+{forward_lean}`(φ ∘ Φ)^[k * n]` for every $`n > 0`.
 
-The chart and the compact set are chosen before `ε`, so the smallness of the twist can be measured
-against any finitely many conditions that hold for perturbations small enough in this chart, such
-as properties stable under perturbations in charts (`TauCeti.IsStableUnderChartPerturbation`).
-The twist rotates a small disc about `p` in Darboux coordinates by an angle `θ` outside the
-countable set of angles that leave the orbit degenerate
-(`TauCeti.exists_countable_forall_isNondegenerateFixedPt_iterate_comp`), with `θ` so small that the
-twist is `ε`-close to the identity. -/
+The chart and the compact set are chosen before $`\varepsilon`, so the smallness of the twist can be
+measured against any finitely many conditions that hold for perturbations small enough in this
+chart, such as properties stable under perturbations in charts
+({name (scope := "TauCeti.Geometry.Manifold.MFDeriv.FixedPoint.Persistence")}`TauCeti.IsStableUnderChartPerturbation`).
+The twist rotates a small disc about {lean}`p` in Darboux coordinates by an angle $`\theta` outside
+the countable set of angles that leave the orbit degenerate
+({name}`TauCeti.exists_countable_forall_isNondegenerateFixedPt_iterate_comp`), with $`\theta` so
+small that the twist is $`\varepsilon`-close to the identity. -/
 theorem IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamiltonianGroup
     [FiniteDimensional ℝ E] {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic)
     (hE : finrank ℝ E = 2) {φ : M → M} {p : M} {k : ℕ} (hk : 0 < k) (hp : φ^[k] p = p)
@@ -347,12 +370,13 @@ theorem IsSymplectic.exists_partialDiffeomorph_forall_exists_mem_compactHamilton
   exact eventually_of_mem (hLc.isClosed.isOpen_compl.mem_nhds fun h ↦ horb j hj hjk (hLU h)) hΦL
 
 /-- The inductive step of
-`IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate`. Let `O`
-be a finite set of orbit points and `Φt ∈ Ham_c(M, σ)` fix `O`, be supported away from the points
-of `O` other than the `p i`, `i ∈ t`, and make the orbits of these `p i` nondegenerate. If `a ∉ t`
-indexes a periodic point whose orbit lies in `O` and avoids the `p i`, `i ∈ t`, and their orbits
-avoid `p a`, then a twist at `p a` composed with `Φt` makes the orbits of the `p i`,
-`i ∈ insert a t`, nondegenerate. -/
+{forward}`IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate`.
+Let {lean}`O` be a finite set of orbit points and $`\Phi_t \in \operatorname{Ham}_c(M, \sigma)` fix
+{lean}`O`, be supported away from the points of {lean}`O` other than the $`p(i)`, $`i \in t`, and
+make the orbits of these $`p(i)` nondegenerate. If $`a \notin t` indexes a periodic point whose
+orbit lies in {lean}`O` and avoids the $`p(i)`, $`i \in t`, and their orbits avoid {lean}`p a`, then
+a twist at {lean}`p a` composed with {lean}`Φt` makes the orbits of the $`p(i)`,
+$`i \in \operatorname{insert}(a, t)`, nondegenerate. -/
 private theorem exists_mul_mem_compactHamiltonianGroup_insert [DecidableEq M] {ι : Type*}
     [DecidableEq ι] {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) (hE : finrank ℝ E = 2)
     {φ : M → M} {p : ι → M} {k : ι → ℕ} {O : Finset M} {t : Finset ι} {a : ι} {U : Set M}
@@ -419,24 +443,26 @@ private theorem exists_mul_mem_compactHamiltonianGroup_insert [DecidableEq M] {�
     rw [horb i hi]
     exact hΦa_id (hOt i hit j)
 
-/-- **Making finitely many periodic orbits nondegenerate at once.** Let `(M, σ)` be a boundaryless
-Hausdorff symplectic surface, `φ : M → M` a map and `p i` finitely many periodic points of `φ`,
-of periods `k i > 0`. The only orbit point `φ^[j] (p i')`, `j < k i'`, equal to some `p i` is
-`p i'` itself, at `j = 0`: the `p i` lie on pairwise distinct orbits, of least periods `k i`.
-Suppose that each linearized return map, the derivative of `φ^[k i]` at `p i`, has determinant
-one, as for an area-preserving map, that `φ` is continuous along the orbits, and let `U` be an
-open set containing the `p i`. Then some element `Φ` of the compactly supported Hamiltonian group
-`Ham_c(M, σ)`, fixing every point outside a compact subset of `U`, fixes the points of these
-orbits and makes all of them nondegenerate in all iterates: each `p i` is a nondegenerate fixed
-point of `(φ ∘ Φ)^[k i * n]` for every `n > 0`. Since `Φ` fixes the orbits, they are also the
-orbits of `φ ∘ Φ` (`Function.iterate_comp_apply_eq_of_forall_apply_iterate_eq`).
+/-- *Making finitely many periodic orbits nondegenerate at once.* Let $`(M, \sigma)` be a
+boundaryless Hausdorff symplectic surface, $`\varphi : M \to M` a map and $`p(i)` finitely many
+periodic points of {lean}`φ`, of periods $`k(i) > 0`. The only orbit point $`\varphi^j (p i')`,
+$`j < k(i')`, equal to some $`p(i)` is $`p(i')` itself, at $`j = 0`: the $`p(i)` lie on pairwise
+distinct orbits, of least periods $`k(i)`. Suppose that each linearized return map, the derivative
+of $`\varphi^{k(i)}` at $`p(i)`, has determinant one, as for an area-preserving map, that {lean}`φ`
+is continuous along the orbits, and let {lean}`U` be an open set containing the $`p(i)`. Then some
+element $`\Phi` of the compactly supported Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)`,
+fixing every point outside a compact subset of {lean}`U`, fixes the points of these orbits and makes
+all of them nondegenerate in all iterates: each $`p(i)` is a nondegenerate fixed point of
+$`(\varphi \circ \Phi)^{k(i) n}` for every $`n > 0`. Since $`\Phi` fixes the orbits, they are also
+the orbits of $`\varphi \circ \Phi`
+({name}`Function.iterate_comp_apply_eq_of_forall_apply_iterate_eq`).
 
-`Φ` is a product of Hamiltonian twists at the points `p i`
-(`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate`), each supported
-away from the other orbit points, so that it changes the linearized return map of its own orbit
-only. This is the surface counterpart of
-`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite` on `ℂ`, without its
-`C¹` bounds. -/
+$`\Phi` is a product of Hamiltonian twists at the points $`p(i)`
+({name}`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate`), each
+supported away from the other orbit points, so that it changes the linearized return map of its own
+orbit only. This is the surface counterpart of
+{name}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero_of_finite` on $`\mathbb{C}`,
+without its $`C^1` bounds. -/
 theorem IsSymplectic.exists_mem_compactHamiltonianGroup_forall_isNondegenerateFixedPt_iterate
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) (hE : finrank ℝ E = 2) {ι : Type*} [Finite ι]
     {φ : M → M} {p : ι → M} {k : ι → ℕ} (hk : ∀ i, 0 < k i) (hp : ∀ i, φ^[k i] (p i) = p i)

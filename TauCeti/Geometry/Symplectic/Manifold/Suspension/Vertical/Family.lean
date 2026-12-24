@@ -7,75 +7,86 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.BlockCurve
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block almost complex structures on a symplectic suspension come from vertical families
 
-Let `φ` be a diffeomorphism of a finite-dimensional locally compact Hausdorff smooth manifold `M`,
-let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its smooth mapping torus, with vector field
-`T = ∂_t`, and let `X_φ = (ℝ / ℤ)_s × Y_φ`, with covering map
-`q : (ℝ × ℝ) × M → X_φ`, `((s, t), x) ↦ ([s], [t, x])`
-(`TauCeti.SmoothMappingTorus.suspensionCover`) and vertical subbundle `V = pr_Y^* ker dp`
-(`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`).
+Let $`\varphi` be a diffeomorphism of a finite-dimensional locally compact Hausdorff smooth manifold
+$`M`, let $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its
+smooth mapping torus, with vector field $`T = \partial_t`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`, with covering map
+$`q : (\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`, $`((s, t), x) \mapsto ([s], [t, x])`
+({name}`TauCeti.SmoothMappingTorus.suspensionCover`) and vertical subbundle
+$`V = \operatorname{pr}_Y^* \ker dp`
+({name}`TauCeti.SmoothMappingTorus.suspensionVerticalSubspace`).
 
-A smooth vertical family `K_((s,t),x)` of complex structures on `T_x M`, periodic in `s` and
-satisfying the seam identity `dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`, descends to
-the block almost complex structure `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` on
-`X_φ`, which sends `∂_s` to `T` and preserves `V`. This file proves the converse: every smooth
-almost complex structure `J` on `X_φ` with
+A smooth vertical family $`K_{(s,t),x}` of complex structures on $`T_x M`, periodic in $`s` and
+satisfying the seam identity
+$`d\varphi^{-1} \circ K_{(s, t), x} = K_{(s, t + 1), \varphi^{-1} x} \circ d\varphi^{-1}`, descends
+to the block almost complex structure
+{name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` on $`X_{\varphi}`, which sends
+$`\partial_s` to $`T` and preserves $`V`. This file proves the converse: every smooth almost complex
+structure $`J` on $`X_{\varphi}` with
 
-`J ∂_s = T` and `J V ⊆ V` at every point
+$`J \partial_s = T` and $`J V \subseteq V` at every point
 
-is the descent of exactly such a family. The family is read off from the pullback `q^* J` of `J`
-along the covering map (`TauCeti.SmoothAlmostComplexStructure.localPullback`): since `dq` sends the
-vertical vectors `0 ∂_s + 0 ∂_t + v` of `(ℝ × ℝ) × M` onto `V`, the structure `q^* J` preserves
-them, and its vertical block
+is the descent of exactly such a family. The family is read off from the pullback $`q^* J` of $`J`
+along the covering map ({name}`TauCeti.SmoothAlmostComplexStructure.localPullback`): since $`dq`
+sends the vertical vectors $`0 \partial_s + 0 \partial_t + v` of
+$`(\mathbb{R} \times \mathbb{R}) \times M` onto $`V`, the structure $`q^* J` preserves them, and its
+vertical block
 
-`K_((s,t),x) v = (q^* J (0 ∂_s + 0 ∂_t + v))_M`
+$`K_{(s,t),x} v = (q^* J (0 \partial_s + 0 \partial_t + v))_M`
 
-(`TauCeti.SmoothMappingTorus.verticalFamily`) is a complex structure on `T_x M`, so that
-`J (0, [0, v]) = (0, [0, K v])` in the coordinates `(s, t, x)`
-(`TauCeti.SmoothMappingTorus.apply_mk_eq_verticalFamily`). It is smooth because `q^* J` is. It is
-periodic and satisfies the seam identity because the deck transformations
-`((s, t), x) ↦ ((s + 1, t), x)` and `((s, t), x) ↦ ((s, t + 1), φ⁻¹ x)` of `q` are complex linear
-for `q^* J`. Finally `J ∂_s = T` makes `q^* J` the standard structure `∂_s ↦ ∂_t ↦ -∂_s` on the
-`(s, t)`-plane, so `q^* J` is the block structure of `K`, and its descent is `J`.
+({forward}`TauCeti.SmoothMappingTorus.verticalFamily`) is a complex structure on $`T_x M`, so that
+$`J(0, [0, v]) = (0, [0, K v])` in the coordinates $`(s, t, x)`
+({forward}`TauCeti.SmoothMappingTorus.apply_mk_eq_verticalFamily`). It is smooth because $`q^* J`
+is. It is periodic and satisfies the seam identity because the deck transformations
+$`((s, t), x) \mapsto ((s + 1, t), x)` and $`((s, t), x) \mapsto ((s, t + 1), \varphi^{-1} x)` of
+$`q` are complex linear for $`q^* J`. Finally $`J \partial_s = T` makes $`q^* J` the standard
+structure $`\partial_s \mapsto \partial_t \mapsto -\partial_s` on the $`(s, t)`-plane, so $`q^* J`
+is the block structure of $`K`, and its descent is $`J`.
 
-The structure `J` is compatible with `Ω = ds ∧ dt + σ_v` exactly when every member of its
-vertical family is compatible with `σ`, and similarly for tameness. Hence the `Ω`-compatible block
-structures on `X_φ`, which the classification of curves of zero vertical area takes as input, are
-exactly the descents of the `σ`-compatible seam-compatible vertical families. In particular,
-spatial data on `X_φ` given by a block structure pull back to deck-compatible tensors on
-`(ℝ × ℝ) × M`.
+The structure $`J` is compatible with $`\Omega = ds \land dt + \sigma_v` exactly when every member
+of its vertical family is compatible with $`\sigma`, and similarly for tameness. Hence the
+$`\Omega`-compatible block structures on $`X_{\varphi}`, which the classification of curves of zero
+vertical area takes as input, are exactly the descents of the $`\sigma`-compatible seam-compatible
+vertical families. In particular, spatial data on $`X_{\varphi}` given by a block structure pull
+back to deck-compatible tensors on $`(\mathbb{R} \times \mathbb{R}) \times M`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.verticalFamily J hJV`: the vertical family of an almost complex
-  structure `J` on `X_φ` preserving `V`.
+* {forward}`TauCeti.SmoothMappingTorus.verticalFamily`, applied to $`J` and a proof that $`J`
+  preserves $`V`: the vertical family of an almost complex structure $`J` on $`X_{\varphi}`
+  preserving $`V`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.apply_mk_eq_verticalFamily`,
-  `TauCeti.SmoothMappingTorus.verticalFamily_eq_iff`: `J` acts on `V` through its vertical family,
-  which is determined by this action.
-* `TauCeti.SmoothMappingTorus.verticalFamily_suspensionAlmostComplexStructure`: the vertical family
-  of the descent of a vertical family `K` is `K`.
-* `TauCeti.SmoothMappingTorus.contMDiff_verticalFamily`,
-  `TauCeti.SmoothMappingTorus.verticalFamily_add_fst`,
-  `TauCeti.SmoothMappingTorus.mfderiv_symm_verticalFamily`: the vertical family is smooth,
-  periodic in `s` and satisfies the seam identity.
-* `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_verticalFamily`: if also
-  `J ∂_s = T`, then `J` is the descent of its vertical family.
-* `TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eq_iff`: the descended block
-  structures are exactly the smooth almost complex structures with `J ∂_s = T` and `J V ⊆ V`.
-* `TauCeti.SmoothMappingTorus.tames_suspensionForm_iff_verticalFamily`,
-  `TauCeti.SmoothMappingTorus.compatible_suspensionForm_iff_verticalFamily`: `J` is tamed by, or
-  compatible with, `Ω` exactly when every member of its vertical family is tamed by, or compatible
-  with, `σ`.
+* {forward}`TauCeti.SmoothMappingTorus.apply_mk_eq_verticalFamily`,
+  {forward}`TauCeti.SmoothMappingTorus.verticalFamily_eq_iff`: $`J` acts on $`V` through its
+  vertical family, which is determined by this action.
+* {forward}`TauCeti.SmoothMappingTorus.verticalFamily_suspensionAlmostComplexStructure`: the
+  vertical family of the descent of a vertical family $`K` is $`K`.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_verticalFamily`,
+  {forward}`TauCeti.SmoothMappingTorus.verticalFamily_add_fst`,
+  {forward}`TauCeti.SmoothMappingTorus.mfderiv_symm_verticalFamily`: the vertical family is smooth,
+  periodic in $`s` and satisfies the seam identity.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure_verticalFamily`: if also
+  $`J \partial_s = T`, then $`J` is the descent of its vertical family.
+* {forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eq_iff`: the
+  descended block structures are exactly the smooth almost complex structures with
+  $`J \partial_s = T` and $`J V \subseteq V`.
+* {forward}`TauCeti.SmoothMappingTorus.tames_suspensionForm_iff_verticalFamily`,
+  {forward}`TauCeti.SmoothMappingTorus.compatible_suspensionForm_iff_verticalFamily`: $`J` is tamed
+  by, or compatible with, $`\Omega` exactly when every member of its vertical family is tamed by, or
+  compatible with, $`\sigma`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
   symplectic mapping tori).
 -/
@@ -91,12 +102,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] {φ : M ≃ₘ⟮I, I⟯ M}
 
-/-! ### The pullback of a structure on `X_φ` -/
+/-! ### The pullback of a structure on $`X_{\varphi}` -/
 
 variable (J : SmoothAlmostComplexStructure (𝓘(ℝ).prod (𝓘(ℝ).prod I))
   (UnitAddCircle × SmoothMappingTorus φ))
 
-/-- The pullback `q^* J` of `J` along the covering map `q : (ℝ × ℝ) × M → X_φ`. -/
+/-- The pullback $`q^* J` of {lean}`J` along the covering map
+$`q : (\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`. -/
 private def coverStructure : SmoothAlmostComplexStructure (𝓘(ℝ, ℝ × ℝ).prod I) ((ℝ × ℝ) × M) :=
   SmoothAlmostComplexStructure.localPullback (isLocalDiffeomorph_suspensionCover φ) J
 
@@ -108,7 +120,8 @@ private theorem mfderiv_coverStructure_apply (p : (ℝ × ℝ) × M)
         (mfderiv (𝓘(ℝ, ℝ × ℝ).prod I) (𝓘(ℝ).prod (𝓘(ℝ).prod I)) (suspensionCover φ) p w) :=
   SmoothAlmostComplexStructure.mfderiv_localPullback_apply _ J p w
 
-/-- The vertical block `v ↦ (q^* J (0 ∂_s + 0 ∂_t + v))_M` of the pullback of `J`. -/
+/-- The vertical block $`v \mapsto (q^* J (0 \partial_s + 0 \partial_t + v))_M` of the pullback of
+{lean}`J`. -/
 private def verticalEndomorphism (p : (ℝ × ℝ) × M) :
     TangentSpace I p.2 →L[ℝ] TangentSpace I p.2 :=
   ContinuousLinearMap.snd ℝ (TangentSpace 𝓘(ℝ, ℝ × ℝ) p.1) (TangentSpace I p.2) ∘L
@@ -129,7 +142,8 @@ variable (hJV : ∀ (y : UnitAddCircle × SmoothMappingTorus φ)
     ξ ∈ suspensionVerticalSubspace φ y → J y ξ ∈ suspensionVerticalSubspace φ y)
 
 include hJV in
-/-- If `J` preserves `V`, then `q^* J` preserves the vertical vectors `0 ∂_s + 0 ∂_t + v`. -/
+/-- If {lean}`J` preserves $`V`, then $`q^* J` preserves the vertical vectors
+$`0 \partial_s + 0 \partial_t + v`. -/
 private theorem coverStructure_symm_zero (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2) :
     coverStructure J p ((Manifold.tangentSpaceProdEquiv p).symm (0, v)) =
       (Manifold.tangentSpaceProdEquiv p).symm (0, verticalEndomorphism J p v) := by
@@ -159,11 +173,12 @@ private theorem verticalEndomorphism_comp_square (p : (ℝ × ℝ) × M) :
     congrArg (fun w ↦ (Manifold.tangentSpaceProdEquiv p w).2) h
 
 variable (J) in
-/-- The vertical family of a smooth almost complex structure `J` on `X_φ` preserving the vertical
-subbundle `V`: the complex structure `K_((s,t),x)` on `T_x M` through which `J` acts on the
-vertical vectors at `([s], [t, x])`, `J (0, [0, v]) = (0, [0, K v])`
-(`TauCeti.SmoothMappingTorus.apply_mk_eq_verticalFamily`). It is the vertical block of the pullback
-of `J` along the covering map `(ℝ × ℝ) × M → X_φ`. -/
+/-- The vertical family of a smooth almost complex structure {lean}`J` on $`X_{\varphi}` preserving
+the vertical subbundle $`V`: the complex structure $`K_{(s,t),x}` on $`T_x M` through which
+{lean}`J` acts on the vertical vectors at $`([s], [t, x])`, $`J(0, [0, v]) = (0, [0, K v])`
+({forward}`TauCeti.SmoothMappingTorus.apply_mk_eq_verticalFamily`). It is the vertical block of the
+pullback of {lean}`J` along the covering map
+$`(\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`. -/
 def verticalFamily (p : (ℝ × ℝ) × M) : AlmostComplexStructure (TangentSpace I p.2) where
   toLinearMap := (verticalEndomorphism J p).toLinearMap
   square_neg := by
@@ -183,9 +198,9 @@ private theorem verticalFamily_apply' (p : (ℝ × ℝ) × M) (v : TangentSpace 
   -- The zero of `T_c (ℝ × ℝ)` is the zero of `ℝ × ℝ`.
   rfl
 
-/-- **`J` acts on the vertical subbundle through its vertical family.** In the coordinates
-`(s, t, x)`, `J` sends the vertical vector `0 ∂_s + 0 T + v` at `([s], [t, x])` to
-`0 ∂_s + 0 T + K_((s,t),x) v`. -/
+/-- *{lean}`J` acts on the vertical subbundle through its vertical family.* In the coordinates
+$`(s, t, x)`, {lean}`J` sends the vertical vector $`0 \partial_s + 0 T + v` at $`([s], [t, x])` to
+$`0 \partial_s + 0 T + K_{(s,t),x} v`. -/
 theorem apply_mk_eq_verticalFamily (s t : ℝ) (x : M) (v : TangentSpace I x) :
     J ((s : UnitAddCircle), mk φ t x)
         ((Manifold.tangentSpaceProdEquiv _).symm
@@ -199,8 +214,8 @@ theorem apply_mk_eq_verticalFamily (s t : ℝ) (x : M) (v : TangentSpace I x) :
     verticalFamily_apply, ← coverStructure_symm_zero hJV, mfderiv_coverStructure_apply,
     suspensionCover_apply]
 
-/-- The vertical family of `J` is uniquely determined by the action of `J` on the vertical
-subbundle. -/
+/-- The vertical family of {lean}`J` is uniquely determined by the action of {lean}`J` on the
+vertical subbundle. -/
 theorem verticalFamily_eq_iff (K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2)) :
     verticalFamily J hJV = K ↔
       ∀ (s t : ℝ) (x : M) (v : TangentSpace I x),
@@ -223,7 +238,8 @@ theorem verticalFamily_eq_iff (K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStruc
   simpa only [ContinuousLinearEquiv.apply_symm_apply] using h''
 
 omit hJV in
-/-- The vertical family of the block structure descended from a vertical family `K` is `K`. -/
+/-- The vertical family of the block structure descended from a vertical family {lean}`K` is
+{lean}`K`. -/
 @[simp]
 theorem verticalFamily_suspensionAlmostComplexStructure
     {K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2)}
@@ -245,8 +261,8 @@ theorem verticalFamily_suspensionAlmostComplexStructure
 /-! ### Smoothness, periodicity and the seam identity -/
 
 include hJV in
-/-- The vertical family of `J` is smooth: it is a smooth section of the tangent endomorphism
-bundle along the projection `(ℝ × ℝ) × M → M`. -/
+/-- The vertical family of {lean}`J` is smooth: it is a smooth section of the tangent endomorphism
+bundle along the projection $`(\mathbb{R} \times \mathbb{R}) \times M \to M`. -/
 theorem contMDiff_verticalFamily :
     ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun p ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -273,8 +289,8 @@ theorem contMDiff_verticalFamily :
   exact congrArg (fun u ↦ (⟨x, u⟩ : TangentBundle I M)) (verticalFamily_apply' hJV (c, x) v)
 
 include hJV in
-/-- A deck transformation `((s, t), x) ↦ ((s, t) + c, g x)` of the covering map is complex linear
-for the vertical family of `J`. -/
+/-- A deck transformation $`((s, t), x) \mapsto ((s, t) + c, g x)` of the covering map is complex
+linear for the vertical family of {lean}`J`. -/
 private theorem mfderiv_verticalFamily_of_deck (c : ℝ × ℝ) (g : M ≃ₘ⟮I, I⟯ M)
     (hg : suspensionCover φ ∘ Prod.map (fun r ↦ r + c) g = suspensionCover φ)
     (p : (ℝ × ℝ) × M) (w : TangentSpace I p.2) :
@@ -300,7 +316,7 @@ private theorem mfderiv_verticalFamily_of_deck (c : ℝ × ℝ) (g : M ≃ₘ⟮
   exact h'
 
 include hJV in
-/-- The vertical family of `J` is periodic in `s`. -/
+/-- The vertical family of {lean}`J` is periodic in $`s`. -/
 theorem verticalFamily_add_fst (p : (ℝ × ℝ) × M) :
     verticalFamily J hJV (p.1 + (1, 0), p.2) = verticalFamily J hJV p := by
   ext w
@@ -310,22 +326,22 @@ theorem verticalFamily_add_fst (p : (ℝ × ℝ) × M) :
   exact h.symm
 
 include hJV in
-/-- The vertical family of `J` satisfies the seam identity
-`dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`. -/
+/-- The vertical family of {lean}`J` satisfies the seam identity
+$`d\varphi^{-1} \circ K_{(s, t), x} = K_{(s, t + 1), \varphi^{-1} x} \circ d\varphi^{-1}`. -/
 theorem mfderiv_symm_verticalFamily (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2) :
     mfderiv I I φ.symm p.2 (verticalFamily J hJV p v) =
       verticalFamily J hJV (p.1 + (0, 1), φ.symm p.2) (mfderiv I I φ.symm p.2 v) :=
   mfderiv_verticalFamily_of_deck hJV (0, 1) φ.symm
     (funext fun p ↦ suspensionCover_add_snd_symm φ p) p v
 
-/-! ### Recovering `J` from its vertical family -/
+/-! ### Recovering $`J` from its vertical family -/
 
 variable (hJs : ∀ y : UnitAddCircle × SmoothMappingTorus φ,
   J y ((Manifold.tangentSpaceProdEquiv y).symm ((1 : ℝ), 0)) =
     (Manifold.tangentSpaceProdEquiv y).symm ((0 : ℝ), timeVectorField φ y.2))
 
 include hJs in
-/-- If `J ∂_s = T`, then `q^* J` sends `∂_s` to `∂_t`. -/
+/-- If $`J \partial_s = T`, then $`q^* J` sends $`\partial_s` to $`\partial_t`. -/
 private theorem coverStructure_symm_one_zero (p : (ℝ × ℝ) × M) :
     coverStructure J p ((Manifold.tangentSpaceProdEquiv p).symm
         ((NormedSpace.fromTangentSpace (𝕜 := ℝ) p.1).symm (1, 0), 0)) =
@@ -345,8 +361,8 @@ private theorem coverStructure_symm_one_zero (p : (ℝ × ℝ) × M) :
   exact h
 
 include hJs hJV in
-/-- If `J ∂_s = T` and `J V ⊆ V`, then `q^* J` is the block structure of the vertical family of
-`J`. -/
+/-- If $`J \partial_s = T` and $`J V \subseteq V`, then $`q^* J` is the block structure of the
+vertical family of {lean}`J`. -/
 private theorem coverStructure_eq_prodFamily :
     coverStructure J = SmoothAlmostComplexStructure.prodFamily
       (AlmostComplexStructure.product ℝ).constSmooth (verticalFamily J hJV)
@@ -388,10 +404,11 @@ private theorem coverStructure_eq_prodFamily :
   · simp
 
 include hJs hJV in
-/-- **A block almost complex structure on `X_φ` is the descent of its vertical family.** If `J`
-sends `∂_s` to the suspension vector field `T` and preserves the vertical subbundle `V`, then `J`
-is the block structure `TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` descended from
-its vertical family. -/
+/-- *A block almost complex structure on $`X_{\varphi}` is the descent of its vertical family.* If
+{lean}`J` sends $`\partial_s` to the suspension vector field $`T` and preserves the vertical
+subbundle $`V`, then {lean}`J` is the block structure
+{name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure` descended from its vertical
+family. -/
 theorem suspensionAlmostComplexStructure_verticalFamily :
     suspensionAlmostComplexStructure φ (contMDiff_verticalFamily hJV)
       (verticalFamily_add_fst hJV) (mfderiv_symm_verticalFamily hJV) = J := by
@@ -403,10 +420,11 @@ theorem suspensionAlmostComplexStructure_verticalFamily :
     mfderiv_coverStructure_apply]
 
 variable (J) in
-/-- **The descended block structures on `X_φ` are exactly the block almost complex structures.** A
-smooth almost complex structure `J` on `X_φ` is the descent of a smooth vertical family, periodic in
-`s` and satisfying the seam identity in `t`, exactly when it sends `∂_s` to the suspension vector
-field `T` and preserves the vertical subbundle `V`. -/
+/-- *The descended block structures on $`X_{\varphi}` are exactly the block almost complex
+structures.* A smooth almost complex structure {lean}`J` on $`X_{\varphi}` is the descent of a
+smooth vertical family, periodic in $`s` and satisfying the seam identity in $`t`, exactly when it
+sends $`\partial_s` to the suspension vector field $`T` and preserves the vertical subbundle $`V`.
+-/
 theorem exists_suspensionAlmostComplexStructure_eq_iff :
     (∃ (K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2))
       (hK : ContMDiff (𝓘(ℝ, ℝ × ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -436,8 +454,9 @@ theorem exists_suspensionAlmostComplexStructure_eq_iff :
 variable {σ : SmoothTwoForm I M} {hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ}
 
 include hJs hJV in
-/-- A block almost complex structure on `X_φ` is tamed by `Ω = ds ∧ dt + σ_v` exactly when `σ`
-tames every member of its vertical family. -/
+/-- A block almost complex structure on $`X_{\varphi}` is tamed by
+$`\Omega = ds \land dt + \sigma_v` exactly when {lean}`σ` tames every member of its vertical family.
+-/
 theorem tames_suspensionForm_iff_verticalFamily :
     (suspensionForm φ σ hσ).Tames J ↔
       ∀ (p : (ℝ × ℝ) × M) (v : TangentSpace I p.2), v ≠ 0 →
@@ -454,8 +473,9 @@ theorem tames_suspensionForm_iff_verticalFamily :
     exact tames_suspensionAlmostComplexStructure φ _ _ _ h
 
 include hJs hJV in
-/-- A block almost complex structure on `X_φ` is compatible with `Ω = ds ∧ dt + σ_v` exactly when
-every member of its vertical family is compatible with the nondegenerate form `σ`. -/
+/-- A block almost complex structure on $`X_{\varphi}` is compatible with
+$`\Omega = ds \land dt + \sigma_v` exactly when every member of its vertical family is compatible
+with the nondegenerate form {lean}`σ`. -/
 theorem compatible_suspensionForm_iff_verticalFamily (hσn : σ.IsNondegenerate) :
     (suspensionForm φ σ hσ).Compatible J ↔
       ∀ p : (ℝ × ℝ) × M, (hσn.symplecticFormAt p.2).Compatible (verticalFamily J hJV p) := by

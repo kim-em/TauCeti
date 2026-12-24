@@ -8,69 +8,74 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Family
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Extension
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending smooth families of tame and compatible almost complex structures
 
-Let `σ` be a nondegenerate smooth two-form on a manifold `M` with finite-dimensional model, and let
-`P` be a parameter manifold, possibly with boundary or corners. A smooth family of almost complex
-structures on `M` parametrized by `P` is a
-`TauCeti.ContMDiffAlmostComplexStructureFamily I M IP P ⊤`: a structure `J(p, x)` on `T_x M` for
-every `(p, x) ∈ P × M`, jointly smooth as a section of the endomorphism bundle of the vertical
-tangent bundle.
+Let $`\sigma` be a nondegenerate smooth two-form on a manifold $`M` with finite-dimensional model,
+and let $`P` be a parameter manifold, possibly with boundary or corners. A smooth family of almost
+complex structures on $`M` parametrized by $`P` is a
+{name}`TauCeti.ContMDiffAlmostComplexStructureFamily` (with arguments $`I`, $`M`, $`IP`, $`P` and
+smoothness $`\top`): a structure $`J(p, x)` on $`T_x M` for every $`(p, x) \in P \times M`, jointly
+smooth as a section of the endomorphism bundle of the vertical tangent bundle.
 
-This file proves the relative extension theorem for such families. Fix a background family
-`J₀` that is `σ`-compatible at every point. Prescribe structures `K(p, x)` on an open set
-`U ⊆ P × M`, smooth there and tamed by `σ`. For every closed set `A ⊆ U` there is a smooth
-family `J` that is
+This file proves the relative extension theorem for such families. Fix a background family $`J_0`
+that is $`\sigma`-compatible at every point. Prescribe structures $`K(p, x)` on an open set
+$`U \subseteq P \times M`, smooth there and tamed by $`\sigma`. For every closed set
+$`A \subseteq U` there is a smooth family $`J` that is
 
-* tamed by `σ` at every point, and compatible with `σ` at every point where `K` is (and outside
-  `U`);
-* equal to `K` on `A`;
-* equal to `J₀` outside `U`, and wherever `K` already is `J₀`
+* tamed by $`\sigma` at every point, and compatible with $`\sigma` at every point where $`K` is (and
+  outside $`U`);
+* equal to $`K` on $`A`;
+* equal to $`J_0` outside $`U`, and wherever $`K` already is $`J_0`
 
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eqOn`). Compatibility of the
+({forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eqOn`). Compatibility of the
 prescribed data is a separate hypothesis, so the same construction extends compatible families to
-compatible families (`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_compatible_eqOn`).
+compatible families
+({forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_compatible_eqOn`).
 
-The closed set `A` may constrain parameters and points of `M` at once. Two cases are the ones used
+The closed set $`A` may constrain parameters and points of $`M` at once. Two cases are the ones used
 for generic paths and families of almost complex structures in transversality arguments:
 
-* **closed parameter faces:** `A = F ×ˢ univ` for a closed set `F ⊆ P`, such as the endpoints of
-  an interval of parameters, with data prescribed on `W ×ˢ univ` for an open `W ⊇ F`;
-* **closed spatial regions:** `A = univ ×ˢ C` for a closed set `C ⊆ M`, such as a neighbourhood
-  of a region where the structure is already fixed, with data prescribed on `univ ×ˢ V` for an
-  open `V ⊇ C`.
+* *closed parameter faces:* $`A = F \times \operatorname{univ}` for a closed set $`F \subseteq P`,
+  such as the endpoints of an interval of parameters, with data prescribed on
+  $`W \times \operatorname{univ}` for an open $`W \supseteq F`;
+* *closed spatial regions:* $`A = \operatorname{univ} \times C` for a closed set $`C \subseteq M`,
+  such as a neighbourhood of a region where the structure is already fixed, with data prescribed on
+  $`\operatorname{univ} \times V` for an open $`V \supseteq C`.
 
 Their union is again closed, so both kinds of constraint can be imposed together. Prescribing one
-field `K` on a neighbourhood of all of `A` encodes the agreement of the data on overlaps.
+field $`K` on a neighbourhood of all of $`A` encodes the agreement of the data on overlaps.
 
-The family is the cutoff interpolation `TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp` along
-the projection `P × M → M`: in the Cayley chart of the compatible structure `J₀(p, x)` on
-`T_x M`, the Cayley coordinate of `K(p, x)` is multiplied by the value `ρ(p, x)` of a smooth
-cutoff equal to one exactly on `A`. The Cayley balls of tame and of compatible structures are
-convex and contain zero, so tameness and compatibility are preserved pointwise, and the cutoff
-having topological support in `U` makes the family smooth even where `K` is not
-(`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eq_of_cutoff` for a given cutoff).
-Neither closedness of `σ` nor compactness of `M`, `P` or `A` is used.
+The family is the cutoff interpolation {name}`TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp`
+along the projection $`P \times M \to M`: in the Cayley chart of the compatible structure
+$`J_0(p, x)` on $`T_x M`, the Cayley coordinate of $`K(p, x)` is multiplied by the value
+$`\rho(p, x)` of a smooth cutoff equal to one exactly on $`A`. The Cayley balls of tame and of
+compatible structures are convex and contain zero, so tameness and compatibility are preserved
+pointwise, and the cutoff having topological support in $`U` makes the family smooth even where $`K`
+is not ({forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eq_of_cutoff` for a
+given cutoff). Neither closedness of $`\sigma` nor compactness of $`M`, $`P` or $`A` is used.
 
 ## Main results
 
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eq_of_cutoff`: the smooth tame
-  family equal to the prescribed one where a given cutoff is one and to the background where it
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eq_of_cutoff`: the smooth
+  tame family equal to the prescribed one where a given cutoff is one and to the background where it
   vanishes.
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eqOn`: relative extension of tame
-  families from a closed subset of `P × M`.
-* `TauCeti.ContMDiffAlmostComplexStructureFamily.exists_compatible_eqOn`: relative extension of
-  compatible families from a closed subset of `P × M`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_tames_eqOn`: relative extension of
+  tame families from a closed subset of $`P \times M`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructureFamily.exists_compatible_eqOn`: relative
+  extension of compatible families from a closed subset of $`P \times M`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Proposition 2.5.13 and Section 4.1 (the Cayley chart on tame and
   compatible complex structures, and relative extension of compatible structures).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  AMS Colloquium Publications **52**, 2012, Section 3.2 (spaces and paths of tame almost complex
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  AMS Colloquium Publications *52*, 2012, Section 3.2 (spaces and paths of tame almost complex
   structures in transversality arguments).
 -/
 
@@ -93,12 +98,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   (hK : ∀ q ∈ U, (hσn.symplecticFormAt q.2).Tames (K q))
 
 include hJ₀ hK in
-/-- **Extension of a smooth family through a given cutoff.** Let `J₀` be a smooth family of
-`σ`-compatible structures on `M` parametrized by `P`, and let `K` be structures prescribed on an
-open set `U ⊆ P × M`, smooth there and tamed by `σ`. For a smooth cutoff `ρ` with values in
-`[0, 1]` and topological support in `U` there is a smooth family `J` tamed by `σ`, compatible with
-`σ` wherever `K` is, equal to `K` where `ρ` is one, and equal to `J₀` where `ρ` vanishes and
-wherever `K` is `J₀`. -/
+/-- *Extension of a smooth family through a given cutoff.* Let {lean}`J₀` be a smooth family of
+{lean}`σ`-compatible structures on {lean}`M` parametrized by {lean}`P`, and let {lean}`K` be
+structures prescribed on an open set $`U \subseteq P \times M`, smooth there and tamed by {lean}`σ`.
+For a smooth cutoff {lean}`ρ` with values in $`[0, 1]` and topological support in {lean}`U` there is
+a smooth family $`J` tamed by {lean}`σ`, compatible with {lean}`σ` wherever {lean}`K` is, equal to
+{lean}`K` where {lean}`ρ` is one, and equal to {lean}`J₀` where {lean}`ρ` vanishes and wherever
+{lean}`K` is {lean}`J₀`. -/
 theorem exists_tames_eq_of_cutoff (hU : IsOpen U)
     (hs : ContMDiffOn (IP.prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun q : P × M ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -144,12 +150,14 @@ theorem exists_tames_eq_of_cutoff (hU : IsOpen U)
   · exact hσn.cutoffInterp_of_eq hJ₀ hK ρ hρ hq
 
 include hJ₀ hK in
-/-- **Relative extension of smooth tame families.** Let `J₀` be a smooth family of
-`σ`-compatible structures on `M` parametrized by `P`, and let `K` be structures prescribed on an
-open set `U ⊆ P × M`, smooth there and tamed by `σ`. For every closed set `A ⊆ U`, for instance
-`F ×ˢ univ` for a closed set of parameters `F` or `univ ×ˢ C` for a closed region `C ⊆ M`, there
-is a smooth family `J` tamed by `σ`, compatible with `σ` wherever `K` is, equal to `K` on `A`,
-equal to `J₀` outside `U`, and equal to `J₀` wherever `K` is `J₀`. -/
+/-- *Relative extension of smooth tame families.* Let {lean}`J₀` be a smooth family of
+{lean}`σ`-compatible structures on {lean}`M` parametrized by {lean}`P`, and let {lean}`K` be
+structures prescribed on an open set $`U \subseteq P \times M`, smooth there and tamed by {lean}`σ`.
+For every closed set $`A \subseteq U`, for instance {forward_lean}`F ×ˢ univ` for a closed set of
+parameters $`F` or {forward_lean}`univ ×ˢ C` for a closed region $`C \subseteq M`, there is a smooth
+family $`J` tamed by {lean}`σ`, compatible with {lean}`σ` wherever {lean}`K` is, equal to {lean}`K`
+on {lean}`A`, equal to {lean}`J₀` outside {lean}`U`, and equal to {lean}`J₀` wherever {lean}`K` is
+{lean}`J₀`. -/
 theorem exists_tames_eqOn [T2Space (P × M)] [SigmaCompactSpace (P × M)]
     [IsManifold IP ∞ P] [FiniteDimensional ℝ EP] (hU : IsOpen U)
     {A : Set (P × M)} (hA : IsClosed A) (hAU : A ⊆ U)
@@ -173,11 +181,12 @@ theorem exists_tames_eqOn [T2Space (P × M)] [SigmaCompactSpace (P × M)]
   exact Function.notMem_support.mp fun h ↦ hq (ht (subset_tsupport ρ h))
 
 include hJ₀ in
-/-- **Relative extension of smooth compatible families.** Let `J₀` be a smooth family of
-`σ`-compatible structures on `M` parametrized by `P`, and let `K` be `σ`-compatible structures
-prescribed smoothly on an open set `U ⊆ P × M`. For every closed set `A ⊆ U` there is a smooth
-family `J` of `σ`-compatible structures equal to `K` on `A`, equal to `J₀` outside `U`, and equal
-to `J₀` wherever `K` is `J₀`. -/
+/-- *Relative extension of smooth compatible families.* Let {lean}`J₀` be a smooth family of
+{lean}`σ`-compatible structures on {lean}`M` parametrized by {lean}`P`, and let {lean}`K` be
+{lean}`σ`-compatible structures prescribed smoothly on an open set $`U \subseteq P \times M`. For
+every closed set $`A \subseteq U` there is a smooth family $`J` of {lean}`σ`-compatible structures
+equal to {lean}`K` on {lean}`A`, equal to {lean}`J₀` outside {lean}`U`, and equal to {lean}`J₀`
+wherever {lean}`K` is {lean}`J₀`. -/
 theorem exists_compatible_eqOn [T2Space (P × M)] [SigmaCompactSpace (P × M)]
     [IsManifold IP ∞ P] [FiniteDimensional ℝ EP]
     (hK : ∀ q ∈ U, (hσn.symplecticFormAt q.2).Compatible (K q)) (hU : IsOpen U)

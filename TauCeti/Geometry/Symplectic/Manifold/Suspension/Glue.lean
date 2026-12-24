@@ -6,68 +6,75 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.ParameterFace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing prescriptions that agree on overlaps for seam-compatible families
 
-Let `φ` be a diffeomorphism of a finite-dimensional manifold `M` with nondegenerate two-form `σ`,
-let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its mapping torus and `X_φ = (ℝ / ℤ)_s × Y_φ`,
-with covering map `q : (ℝ × ℝ) × M → X_φ`, `((s, t), x) ↦ ([s], [t, x])`
-(`TauCeti.SmoothMappingTorus.suspensionCover`). Block almost complex structures on `X_φ` descend
-from *vertical families* `K_((s,t),x)` of complex structures on `T_x M` which are smooth, periodic
-in `s` and satisfy the seam identity `dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
+Let $`\varphi` be a diffeomorphism of a finite-dimensional manifold $`M` with nondegenerate two-form
+$`\sigma`, let $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its
+mapping torus and $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`, with covering map
+$`q : (\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`, $`((s, t), x) \mapsto ([s], [t, x])`
+({name}`TauCeti.SmoothMappingTorus.suspensionCover`). Block almost complex structures on
+$`X_{\varphi}` descend from _vertical families_ $`K_{(s,t),x}` of complex structures on $`T_x M`
+which are smooth, periodic in $`s` and satisfy the seam identity
+$`d\varphi^{-1} \circ K_{((s, t), x)} = K_{((s, t + 1), \varphi^{-1}(x))} \circ d\varphi^{-1}`
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
 
-The relative constructions of `TauCeti.Geometry.Symplectic.Manifold.Suspension.Prescribed` and
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.ParameterFace` take *one* prescribed family over
-*one* open set. In practice the data come in pieces: a family `K i` for each closed parameter face
-`F i` or each closed spatial region, given over an open neighbourhood `U i` of it, with the pieces
-agreeing wherever two neighbourhoods overlap. This file glues such pieces into one prescribed
-family over `⋃ i, U i` and then applies the relative constructions to it.
+The relative constructions of {module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Prescribed`
+and {module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.ParameterFace` take _one_ prescribed
+family over _one_ open set. In practice the data come in pieces: a family $`K(i)` for each closed
+parameter face $`F(i)` or each closed spatial region, given over an open neighbourhood $`U(i)` of
+it, with the pieces agreeing wherever two neighbourhoods overlap. This file glues such pieces into
+one prescribed family over $`\bigcup i, U i` and then applies the relative constructions to it.
 
-The glued family is `K i` over `U i`, which is well defined because of the agreement on overlaps,
-and an arbitrary fallback family outside `⋃ i, U i`. It is smooth over `⋃ i, U i` because smoothness
-is local and each `U i` is open, and it is periodic, seam-compatible and `σ`-compatible there
-because each `K i` is so over `U i` and each `U i` is invariant under the deck transformations
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_iUnion`). For a locally finite family of closed
-sets `A i ⊆ U i`, the union `⋃ i, A i` is closed, so the relative constructions give a jointly
-smooth, periodic, seam-compatible and `σ`-compatible family equal to `K i` over each `A i` and to
-the background outside `⋃ i, U i`:
+The glued family is $`K(i)` over $`U(i)`, which is well defined because of the agreement on
+overlaps, and an arbitrary fallback family outside $`\bigcup i, U i`. It is smooth over
+$`\bigcup i, U i` because smoothness is local and each $`U(i)` is open, and it is periodic,
+seam-compatible and $`\sigma`-compatible there because each $`K(i)` is so over $`U(i)` and each
+$`U(i)` is invariant under the deck transformations
+({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_iUnion`). For a locally finite family of
+closed sets $`A i \subseteq U i`, the union $`\bigcup i, A i` is closed, so the relative
+constructions give a jointly smooth, periodic, seam-compatible and $`\sigma`-compatible family equal
+to $`K(i)` over each $`A(i)` and to the background outside $`\bigcup i, U i`:
 
-* for closed regions `A i` of `Λ × X_φ`, which may be parameter faces `F × X_φ`, spatial regions
-  `Λ × C` or any mixture
-  (`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn_iUnion`), together with the descended
-  `Ω`-compatible block structures on `X_φ`
-  (`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_iUnion`);
-* for closed sets `F i` of parameters, such as closed faces of a compact parameter manifold with
-  corners, for a diffeomorphism `Φ λ` varying with the parameter and without separation or
-  countability assumptions on `M`
-  (`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_iUnion`).
+* for closed regions $`A(i)` of $`\Lambda \times X_{\varphi}`, which may be parameter faces
+  $`F \times X_{\varphi}`, spatial regions $`\Lambda \times C` or any mixture
+  ({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn_iUnion`), together with the
+  descended $`\Omega`-compatible block structures on $`X_{\varphi}`
+  ({forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_iUnion`);
+* for closed sets $`F(i)` of parameters, such as closed faces of a compact parameter manifold with
+  corners, for a diffeomorphism $`\Phi(\lambda)` varying with the parameter and without separation
+  or countability assumptions on $`M`
+  ({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_iUnion`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_iUnion`: prescribed families over
-  deck-invariant open sets of `Λ × ((ℝ × ℝ) × M)` which agree on overlaps glue to one prescribed
-  family over the union.
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn_iUnion`: relative seam-compatible
-  families with prescribed values on a locally finite family of closed regions of `Λ × X_φ`.
-* `TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_iUnion`: the
-  descended compatible block structures on `X_φ` with these prescribed vertical parts.
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_iUnion`: relative parametrized
-  seam-compatible families with prescribed values on a locally finite family of closed sets of
-  parameters.
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_iUnion`: prescribed families over
+  deck-invariant open sets of $`\Lambda \times ((\mathbb{R} \times \mathbb{R}) \times M)` which
+  agree on overlaps glue to one prescribed family over the union.
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn_iUnion`: relative seam-compatible
+  families with prescribed values on a locally finite family of closed regions of
+  $`\Lambda \times X_{\varphi}`.
+* {forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn_iUnion`: the
+  descended compatible block structures on $`X_{\varphi}` with these prescribed vertical parts.
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_family_eqOn_iUnion`: relative
+  parametrized seam-compatible families with prescribed values on a locally finite family of closed
+  sets of parameters.
 
 ## Implementation notes
 
-Mathlib's `Set.iUnionLift` glues functions on the pieces of a cover with a fixed codomain. Here
-the value at `p` is a complex structure on `T_{p.2} M`, so the codomain depends on the point, and
-the glued family is built directly by choosing a piece containing each point.
+Mathlib's {name}`Set.iUnionLift` glues functions on the pieces of a cover with a fixed codomain.
+Here the value at $`p` is a complex structure on $`T_{p_2} M`, so the codomain depends on the point,
+and the glued family is built directly by choosing a piece containing each point.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 4.1 (relative extension of compatible structures).
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
   symplectic mapping tori).
 -/
@@ -95,8 +102,8 @@ variable {Φ : Λ → M ≃ₘ⟮I, I⟯ M}
   (K : ι → Λ → ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2))
 
 open Classical in
-/-- The family equal to `K i` over `V i`, and to `K₀` outside `⋃ i, V i`. It is well defined
-when the families `K i` agree on the overlaps of the sets `V i`. -/
+/-- The family equal to $`K(i)` over $`V(i)`, and to {lean}`K₀` outside {lean}`⋃ i, V i`. It is well
+defined when the families $`K(i)` agree on the overlaps of the sets $`V(i)`. -/
 private def gluedFamily (l : Λ) (p : (ℝ × ℝ) × M) : AlmostComplexStructure (TangentSpace I p.2) :=
   if h : ∃ i, (l, p) ∈ V i then K h.choose l p else K₀ l p
 
@@ -118,13 +125,15 @@ private theorem gluedFamily_of_notMem {l : Λ} {p : (ℝ × ℝ) × M} (h : (l, 
 
 variable (K₀) in
 include hσn in
-/-- **Gluing prescribed vertical families.** Let `Φ λ` be diffeomorphisms of `M`, and let `K i λ`
-be families of vertical structures, each jointly smooth in `(λ, ((s, t), x))`, periodic in `s`,
-satisfying the seam identity of `Φ λ` and `σ`-compatible over an open set
-`V i ⊆ Λ × ((ℝ × ℝ) × M)` which is mapped into itself by the deck transformations
-`((s, t), x) ↦ ((s + 1, t), x)` and `((s, t), x) ↦ ((s, t + 1), (Φ λ)⁻¹ x)`. If the families agree
-on the overlaps of these sets, there is one family `L λ` with all these properties over
-`⋃ i, V i`, equal to `K i` over each `V i` and to a given family `K₀` outside `⋃ i, V i`. -/
+/-- *Gluing prescribed vertical families.* Let $`\Phi(\lambda)` be diffeomorphisms of {lean}`M`, and
+let $`K(i, \lambda)` be families of vertical structures, each jointly smooth in
+$`(\lambda, ((s, t), x))`, periodic in $`s`, satisfying the seam identity of $`\Phi(\lambda)` and
+{lean}`σ`-compatible over an open set
+$`V i \subseteq \Lambda \times ((\mathbb{R} \times \mathbb{R}) \times M)` which is mapped into
+itself by the deck transformations $`((s, t), x) \mapsto ((s + 1, t), x)` and
+$`((s, t), x) \mapsto ((s, t + 1), \Phi(\lambda)^{-1}(x))`. If the families agree on the overlaps of
+these sets, there is one family $`L(\lambda)` with all these properties over {lean}`⋃ i, V i`, equal
+to $`K(i)` over each $`V(i)` and to a given family {lean}`K₀` outside {lean}`⋃ i, V i`. -/
 theorem exists_verticalFamily_iUnion (hV : ∀ i, IsOpen (V i))
     (hVs : ∀ i l (p : (ℝ × ℝ) × M), (l, p) ∈ V i → (l, (p.1 + (1, 0), p.2)) ∈ V i)
     (hVt : ∀ i l (p : (ℝ × ℝ) × M), (l, p) ∈ V i → (l, (p.1 + (0, 1), (Φ l).symm p.2)) ∈ V i)
@@ -173,7 +182,7 @@ theorem exists_verticalFamily_iUnion (hV : ∀ i, IsOpen (V i))
 
 end Cover
 
-/-! ### Prescriptions on closed regions of `Λ × X_φ` -/
+/-! ### Prescriptions on closed regions of $`\Lambda \times X_{\varphi}` -/
 
 section Region
 
@@ -198,8 +207,9 @@ variable [T2Space M] [LocallyCompactSpace M] {φ : M ≃ₘ⟮I, I⟯ M}
     K i l p = K j l p)
 
 include hU hK hs ht hc hagree in
-/-- Prescriptions over open sets `U i` of `Λ × X_φ` which agree on overlaps glue to one
-prescription over `⋃ i, U i`, equal to `K i` over each `U i` and to `K₀` outside the union. -/
+/-- Prescriptions over open sets $`U(i)` of $`\Lambda \times X_{\varphi}` which agree on overlaps
+glue to one prescription over {lean}`⋃ i, U i`, equal to $`K(i)` over each $`U(i)` and to {lean}`K₀`
+outside the union. -/
 private theorem exists_prescribedFamily_iUnion :
     ∃ L : Λ → ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I p.2),
       ContMDiffOn (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -245,15 +255,17 @@ variable (hK₀ : ContMDiff (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod �
   (hK₀c : ∀ l p, (hσn.symplecticFormAt p.2).Compatible (K₀ l p))
 
 include hU hK hs ht hc hagree hK₀ hs₀ ht₀ hK₀c in
-/-- **Relative seam-compatible families on several closed regions.** Let `K₀ λ` be a background
-family of vertical structures, jointly smooth in `(λ, ((s, t), x))`, periodic in `s`,
-seam-compatible and `σ`-compatible, on a Hausdorff second-countable finite-dimensional parameter
-manifold `Λ`, for a second-countable `M`. Let `K i λ` be prescribed families with these properties
-over the preimages of open sets `U i ⊆ Λ × X_φ`, agreeing on the preimages of the overlaps, and let
-`A i ⊆ U i` be a locally finite family of closed sets, for instance closed parameter faces
-`F × X_φ` and closed spatial regions `Λ × C`. There is a jointly smooth, periodic, seam-compatible
-and `σ`-compatible family `K' λ` equal to `K i` over each `A i` and to `K₀` outside `⋃ i, U i`, and
-equal to `K₀` wherever every `K i` defined there already is. -/
+/-- *Relative seam-compatible families on several closed regions.* Let $`K_0(\lambda)` be a
+background family of vertical structures, jointly smooth in $`(\lambda, ((s, t), x))`, periodic in
+$`s`, seam-compatible and {lean}`σ`-compatible, on a Hausdorff second-countable finite-dimensional
+parameter manifold {lean}`Λ`, for a second-countable {lean}`M`. Let $`K(i, \lambda)` be prescribed
+families with these properties over the preimages of open sets
+$`U i \subseteq \Lambda \times X_{\varphi}`, agreeing on the preimages of the overlaps, and let
+$`A i \subseteq U i` be a locally finite family of closed sets, for instance closed parameter faces
+$`F \times X_{\varphi}` and closed spatial regions $`\Lambda \times C`. There is a jointly smooth,
+periodic, seam-compatible and {lean}`σ`-compatible family $`K'(\lambda)` equal to $`K(i)` over each
+$`A(i)` and to {lean}`K₀` outside {lean}`⋃ i, U i`, and equal to {lean}`K₀` wherever every $`K(i)`
+defined there already is. -/
 theorem exists_verticalFamily_eqOn_iUnion [IsManifold IΛ ∞ Λ] [FiniteDimensional ℝ EΛ]
     [T2Space Λ] [SecondCountableTopology Λ] [SecondCountableTopology M]
     {A : ι → Set (Λ × (UnitAddCircle × SmoothMappingTorus φ))} (hA : ∀ i, IsClosed (A i))
@@ -281,13 +293,16 @@ theorem exists_verticalFamily_eqOn_iUnion [IsManifold IΛ ∞ Λ] [FiniteDimensi
     rw [hLK i l p hi, h i hi]
 
 include hU hK hs ht hc hagree hK₀ hs₀ ht₀ hK₀c in
-/-- **Compatible block structures with vertical parts prescribed on several closed regions.** Let
-`φ` preserve `σ`. With the hypotheses of `exists_verticalFamily_eqOn_iUnion`, there is a family
-`J λ` of almost complex structures on `X_φ = (ℝ / ℤ) × Y_φ`, jointly smooth in `(λ, y)` and each
-compatible with `Ω = ds ∧ dt + σ_v`, which in the coordinates `(s, t, x)` sends
-`a ∂_s + b ∂_t + v` to `-b ∂_s + a ∂_t + K i λ ((s, t), x) v` over each closed set `A i`, and to
-`-b ∂_s + a ∂_t + K₀ λ ((s, t), x) v` outside `⋃ i, U i` and wherever every `K i λ` defined there is
-`K₀ λ`. Every `J λ` sends `∂_s` to the suspension vector field. -/
+/-- *Compatible block structures with vertical parts prescribed on several closed regions.* Let
+{lean}`φ` preserve {lean}`σ`. With the hypotheses of {name}`exists_verticalFamily_eqOn_iUnion`,
+there is a family $`J(\lambda)` of almost complex structures on
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, jointly smooth in $`(\lambda, y)` and
+each compatible with $`\Omega = ds \land dt + \sigma_v`, which in the coordinates $`(s, t, x)` sends
+$`a \partial_s + b \partial_t + v` to
+$`-b \partial_s + a \partial_t + K(i, \lambda, ((s, t), x))(v)` over each closed set $`A(i)`, and to
+$`-b \partial_s + a \partial_t + K_0(\lambda, ((s, t), x))(v)` outside {lean}`⋃ i, U i` and wherever
+every $`K(i, \lambda)` defined there is $`K_0(\lambda)`. Every $`J(\lambda)` sends $`\partial_s` to
+the suspension vector field. -/
 theorem exists_suspensionAlmostComplexStructure_eqOn_iUnion [IsManifold IΛ ∞ Λ]
     [FiniteDimensional ℝ EΛ] [T2Space Λ] [SecondCountableTopology Λ] [SecondCountableTopology M]
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)
@@ -359,15 +374,16 @@ variable [IsManifold IΛ ∞ Λ] [FiniteDimensional ℝ EΛ] [T2Space Λ] [Sigma
   (hL : ∀ i, ∀ l ∈ W i, ∀ p, (hσn.symplecticFormAt p.2).Compatible (L i l p))
 
 include hK hL in
-/-- **Parametrized seam-compatible vertical families with values prescribed on several closed
-sets of parameters.** Let `Φ l` be diffeomorphisms of `M` and let `K l` be a family, over a
-Hausdorff σ-compact finite-dimensional manifold `Λ`, of `σ`-compatible vertical families on
-`(ℝ × ℝ) × M`, jointly smooth in `(l, ((s, t), x))`, periodic in `s` and satisfying the seam
-identity of `Φ l`. Let `L i l` be families with these properties for the parameters `l` in open
-sets `W i`, with `L i l = L j l` for `l ∈ W i ∩ W j`, and let `F i ⊆ W i` be a locally finite family
-of closed sets, for instance the closed faces of a compact manifold with corners. There is a family
-`K' l` with these properties for every `l`, which is `L i l` for `l ∈ F i`, is `K l` for `l` outside
-`⋃ i, W i`, and agrees with `K l` at every point where every `L i l` defined there does. -/
+/-- *Parametrized seam-compatible vertical families with values prescribed on several closed sets of
+parameters.* Let $`\Phi l` be diffeomorphisms of {lean}`M` and let $`K(l)` be a family, over a
+Hausdorff σ-compact finite-dimensional manifold {lean}`Λ`, of {lean}`σ`-compatible vertical families
+on $`(\mathbb{R} \times \mathbb{R}) \times M`, jointly smooth in $`(l, ((s, t), x))`, periodic in
+$`s` and satisfying the seam identity of $`\Phi l`. Let $`L(i, l)` be families with these properties
+for the parameters $`l` in open sets $`W(i)`, with $`L(i, l) = L(j, l)` for $`l \in W i \cap W j`,
+and let $`F i \subseteq W i` be a locally finite family of closed sets, for instance the closed
+faces of a compact manifold with corners. There is a family $`K'(l)` with these properties for every
+$`l`, which is $`L(i, l)` for $`l \in F i`, is $`K(l)` for $`l` outside {lean}`⋃ i, W i`, and agrees
+with $`K(l)` at every point where every $`L(i, l)` defined there does. -/
 theorem exists_verticalFamily_family_eqOn_iUnion
     (hKs : ContMDiff (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun r : Λ × ((ℝ × ℝ) × M) ↦ TotalSpace.mk' (E →L[ℝ] E)

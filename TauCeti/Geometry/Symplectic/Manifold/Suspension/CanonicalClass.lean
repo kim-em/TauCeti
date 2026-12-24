@@ -9,102 +9,112 @@ public import TauCeti.AlgebraicTopology.Cohomology.IntegralCup
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.SecondCohomology
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.EmbeddedTorus
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.FirstChernClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical class of a symplectic suspension
 
-Let `φ` be an orientation-preserving diffeomorphism of a closed connected oriented surface `M`,
-let `Y_φ` be its smooth mapping torus, with vertical bundle `V`, and let `X_φ = (ℝ / ℤ) × Y_φ`
-carry the block almost complex structure `J`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`) descended from a periodic,
-seam-compatible family `K` of almost complex structures on `TM` inducing the orientation of `M`.
-The canonical line of `(X_φ, J)` is the dual of the complex determinant line of `(T X_φ, J)`, so
-its first Chern class is the **canonical class** `κ = -c₁(T X_φ, J)`. This file defines it as an
-integral class, `κ ∈ H²(X_φ; ℤ)` (`TauCeti.SmoothMappingTorus.suspensionCanonicalClass`): the
-first Chern class lives in cohomology with values in `ULift ℤ`, and its values are changed along
-`ULift ℤ ≅ ℤ` (`TopCat.singularCohomologyValueMap`) to land in `TopCat.integralCohomology`, where
-the integral cup product and the intersection pairing live.
+Let $`\varphi` be an orientation-preserving diffeomorphism of a closed connected oriented surface
+$`M`, let $`Y_{\varphi}` be its smooth mapping torus, with vertical bundle $`V`, and let
+$`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` carry the block almost complex
+structure $`J` ({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`) descended from
+a periodic, seam-compatible family $`K` of almost complex structures on $`TM` inducing the
+orientation of $`M`. The canonical line of $`(X_{\varphi}, J)` is the dual of the complex
+determinant line of $`(T X_{\varphi}, J)`, so its first Chern class is the *canonical class*
+$`\kappa = -c_1(T X_{\varphi}, J)`. This file defines it as an integral class,
+$`\kappa \in H^2(X_{\varphi}; \mathbb{Z})`
+({forward}`TauCeti.SmoothMappingTorus.suspensionCanonicalClass`): the first Chern class lives in
+cohomology with values in {lean}`ULift ℤ`, and its values are changed along {lean}`ULift ℤ ≅ ℤ`
+({name}`TopCat.singularCohomologyValueMap`) to land in {name}`TopCat.integralCohomology`, where the
+integral cup product and the intersection pairing live.
 
-Since `c₁(T X_φ, J) = pr₂^* e(V)`
-(`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`), the canonical
-class is pulled back from `Y_φ` (`TauCeti.SmoothMappingTorus.suspensionCanonicalClass_eq`), and it
-evaluates on the image of each fibre inclusion `x ↦ ([s], [t, x])` to `-χ(M)`, which is `2g - 2`
-for a surface of genus `g`
-(`TauCeti.SmoothMappingTorus.evalFundamentalClass_suspensionCanonicalClass`).
+Since $`c_1(T X_{\varphi}, J) = pr_2^* e(V)`
+({name}`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`), the canonical
+class is pulled back from $`Y_{\varphi}`
+({forward}`TauCeti.SmoothMappingTorus.suspensionCanonicalClass_eq`), and it evaluates on the image
+of each fibre inclusion $`x \mapsto ([s], [t, x])` to $`-\chi(M)`, which is $`2g - 2` for a surface
+of genus $`g` ({forward}`TauCeti.SmoothMappingTorus.evalFundamentalClass_suspensionCanonicalClass`).
 
-**The canonical class modulo torsion.** When `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`, so that
-`b₁(Y_φ) = 1`, a class of `H²(Y_φ; ℤ)` is determined modulo torsion by its pairing with the fibre
-class `ι_*[M]` (`TauCeti.SmoothMappingTorus.`
-`isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero`).
-So for every `v ∈ H²(Y_φ; ℤ)` pairing to one with the fibre class, the canonical class is
-`κ = (2g - 2) pr₂^* v` modulo torsion
-(`TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`). This is the form
-in which the line labels and chambers of the suspension
-(`TauCeti.SmoothMappingTorus.apply_self_sub_apply_canonical_eq` and the other results of
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`) and its Seiberg–Witten wall class
-(`TauCeti.Geometry.Symplectic.Manifold.Suspension.WallClass`) take the canonical class.
+*The canonical class modulo torsion.* When $`\det(1 - \varphi_*) \neq 0` on $`H_1(M; \mathbb{Z})`,
+so that $`b_1(Y_{\varphi}) = 1`, a class of $`H^2(Y_{\varphi}; \mathbb{Z})` is determined modulo
+torsion by its pairing with the fibre class $`\iota_*[M]` ({name}`TauCeti.SmoothMappingTorus`.
+{name (full := TauCeti.SmoothMappingTorus.isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero)}`isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero`).
+So for every $`v \in H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with the fibre class, the
+canonical class is $`\kappa = (2g - 2)\, pr_2^* v` modulo torsion
+({forward}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`). This is
+the form in which the line labels and chambers of the suspension
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber")}`TauCeti.SmoothMappingTorus.apply_self_sub_apply_canonical_eq`
+and the other results of {module -checked}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`)
+and its Seiberg–Witten wall class
+({module -checked}`TauCeti.Geometry.Symplectic.Manifold.Suspension.WallClass`) take the canonical
+class.
 
-**The cross summand and orbit tori.** The projection `pr₂` kills every cross product
-`α × c` of a class `α ∈ H₁(ℝ / ℤ; ℤ)` with a class `c ∈ H₁(Y_φ; ℤ)`, and `κ` is pulled back along
-`pr₂`, so `κ` evaluates to zero on every class of `H₂(X_φ; ℤ)` which, read with chain coefficients
-`ℤ`, is such a cross product
-(`TauCeti.SmoothMappingTorus.`
-`singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomologyCrossBilinear`). For a
-periodic point `x` of least period `d > 0`, the orbit torus `(ℝ / ℤ) × γ` over its closed orbit `γ`
-is an embedded pseudoholomorphic curve whose class, read with chain coefficients `ℤ`, is minus the
-cross product `[ℝ / ℤ] × [γ]`
-(`TauCeti.SmoothMappingTorus.`
-`uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus_suspensionAlmostComplexStructure`). So
-`κ` evaluates to zero on the class of every orbit torus
-(`TauCeti.SmoothMappingTorus.`
-`singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbitTorus_eq_zero`). This
-is the condition `κ · [C] = 0` under which Taubes's count admits the torus `C` with multiplicities
-above one.
+*The cross summand and orbit tori.* The projection $`pr_2` kills every cross product
+$`\alpha \times c` of a class $`\alpha \in H_1(\mathbb{R} / \mathbb{Z}; \mathbb{Z})` with a class
+$`c \in H_1(Y_{\varphi}; \mathbb{Z})`, and $`\kappa` is pulled back along $`pr_2`, so $`\kappa`
+evaluates to zero on every class of $`H_2(X_{\varphi}; \mathbb{Z})` which, read with chain
+coefficients $`\mathbb{Z}`, is such a cross product ({name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomologyCrossBilinear)}`singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomologyCrossBilinear`).
+For a periodic point $`x` of least period $`d > 0`, the orbit torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` over its closed orbit $`\gamma` is an embedded
+pseudoholomorphic curve whose class, read with chain coefficients $`\mathbb{Z}`, is minus the cross
+product $`[\mathbb{R} / \mathbb{Z}] \times [\gamma]` ({name}`TauCeti.SmoothMappingTorus`.
+{name (full := TauCeti.SmoothMappingTorus.uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus_suspensionAlmostComplexStructure)}`uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus_suspensionAlmostComplexStructure`).
+So $`\kappa` evaluates to zero on the class of every orbit torus
+({name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbitTorus_eq_zero)}`singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbitTorus_eq_zero`).
+This is the condition $`\kappa \cdot [C] = 0` under which Taubes's count admits the torus $`C` with
+multiplicities above one.
 
-**Naturality.** A family `g t : M → N` with `ψ ∘ g (t + 1) = g t ∘ φ`, jointly `C¹` and
-orientation-preserving, induces `G : Y_φ → Y_ψ`, `[t, x] ↦ [t, g t x]`, which matches the vertical
-Euler classes
-(`TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`).
-Since `κ = -pr₂^* e(V)` on both sides, `id × G` pulls the canonical class of `X_ψ` back to that of
-`X_φ`, torsion included, whatever families `K` and `K'` induce the orientations
-(`TauCeti.SmoothMappingTorus.singularCohomologyMap_prodMap_mapFamily_suspensionCanonicalClass`).
-In particular the diffeomorphism induced by a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ`, which realizes a
-perturbation of the monodromy within its isotopy class, keeps the canonical class
-(`TauCeti.SmoothMappingTorus.`
-`singularCohomologyMap_prodMap_congrDiffeotopy_suspensionCanonicalClass`).
+*Naturality.* A family $`g t : M \to N` with $`\psi \circ g (t + 1) = g t \circ \varphi`, jointly
+$`C^1` and orientation-preserving, induces $`G : Y_{\varphi} \to Y_{\psi}`,
+$`[t, x] \mapsto [t, g t x]`, which matches the vertical Euler classes
+({name}`TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`).
+Since $`\kappa = -pr_2^* e(V)` on both sides, $`id \times G` pulls the canonical class of
+$`X_{\psi}` back to that of $`X_{\varphi}`, torsion included, whatever families $`K` and $`K'`
+induce the orientations
+({forward}`TauCeti.SmoothMappingTorus.singularCohomologyMap_prodMap_mapFamily_suspensionCanonicalClass`).
+In particular the diffeomorphism induced by a diffeotopy $`\Phi` with
+$`\psi \circ \Phi_1 = \varphi`, which realizes a perturbation of the monodromy within its isotopy
+class, keeps the canonical class ({name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.singularCohomologyMap_prodMap_congrDiffeotopy_suspensionCanonicalClass)}`singularCohomologyMap_prodMap_congrDiffeotopy_suspensionCanonicalClass`).
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.suspensionCanonicalClass`: the canonical class
-  `κ = -c₁(T X_φ, J)` of a symplectic suspension, in integral cohomology.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionCanonicalClass`: the canonical class
+  $`\kappa = -c_1(T X_{\varphi}, J)` of a symplectic suspension, in integral cohomology.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.suspensionCanonicalClass_eq`: `κ` is the pullback along
-  `pr₂ : X_φ → Y_φ` of minus the Euler class of the vertical bundle, with values in `ℤ`.
-* `TauCeti.SmoothMappingTorus.evalFundamentalClass_suspensionCanonicalClass`: `κ` evaluates on the
-  image of each fibre inclusion to `-χ(M)`.
-* `TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`: if
-  `b₁(Y_φ) = 1`, then `κ - (2g - 2) pr₂^* v` has finite order for every `v ∈ H²(Y_φ; ℤ)` pairing to
-  one with the fibre class.
-* `TauCeti.SmoothMappingTorus.`
-  `singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomologyCrossBilinear`: `κ`
-  evaluates to zero on the cross summand `H₁(ℝ / ℤ; ℤ) × H₁(Y_φ; ℤ)`.
-* `TauCeti.SmoothMappingTorus.`
-  `singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbitTorus_eq_zero`: `κ`
-  evaluates to zero on the class of every orbit torus.
-* `TauCeti.SmoothMappingTorus.singularCohomologyMap_prodMap_mapFamily_suspensionCanonicalClass`,
-  `TauCeti.SmoothMappingTorus.`
-  `singularCohomologyMap_prodMap_congrDiffeotopy_suspensionCanonicalClass`: maps of mapping tori
-  induced by orientation-preserving families, for instance by diffeotopies, pull the canonical class
-  back to the canonical class.
+* {forward}`TauCeti.SmoothMappingTorus.suspensionCanonicalClass_eq`: $`\kappa` is the pullback along
+  $`pr_2 : X_{\varphi} \to Y_{\varphi}` of minus the Euler class of the vertical bundle, with values
+  in $`\mathbb{Z}`.
+* {forward}`TauCeti.SmoothMappingTorus.evalFundamentalClass_suspensionCanonicalClass`: $`\kappa`
+  evaluates on the image of each fibre inclusion to $`-\chi(M)`.
+* {forward}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_suspensionCanonicalClass_sub_smul`: if
+  $`b_1(Y_{\varphi}) = 1`, then $`\kappa - (2g - 2)\, pr_2^* v` has finite order for every
+  $`v \in H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with the fibre class.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomologyCrossBilinear)}`singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomologyCrossBilinear`:
+  $`\kappa` evaluates to zero on the cross summand
+  $`H_1(\mathbb{R} / \mathbb{Z}; \mathbb{Z}) \times H_1(Y_{\varphi}; \mathbb{Z})`.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbitTorus_eq_zero)}`singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbitTorus_eq_zero`:
+  $`\kappa` evaluates to zero on the class of every orbit torus.
+* {forward}`TauCeti.SmoothMappingTorus.singularCohomologyMap_prodMap_mapFamily_suspensionCanonicalClass`,
+  {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.singularCohomologyMap_prodMap_congrDiffeotopy_suspensionCanonicalClass)}`singularCohomologyMap_prodMap_congrDiffeotopy_suspensionCanonicalClass`:
+  maps of mapping tori induced by orientation-preserving families, for instance by diffeotopies,
+  pull the canonical class back to the canonical class.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
-  & Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form `ds ∧ dt + ω_φ` and its
-  almost complex structures).
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
+  Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic form
+  $`ds \land dt + \omega_{\varphi}` and its almost complex structures).
 -/
 
 public noncomputable section
@@ -131,10 +141,12 @@ variable {E M : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
   (G : Type) [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ (ℝ × (ℝ × E)) = 2 * finrank ℂ G)]
 
-/-- **The canonical class of a symplectic suspension**: `κ = -c₁(T X_φ, J) ∈ H²(X_φ; ℤ)`, the first
-Chern class of the canonical line of `X_φ = (ℝ / ℤ) × Y_φ` with the block almost complex structure
-`J` descended from `K`, as an integral class. The first Chern class of `(T X_φ, J)` has values in
-`ULift ℤ`; they are changed along `ULift ℤ ≅ ℤ`. -/
+/-- *The canonical class of a symplectic suspension*:
+$`\kappa = -c_1(T X_{\varphi}, J) \in H^2(X_{\varphi}; \mathbb{Z})`, the first Chern class of the
+canonical line of $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` with the block
+almost complex structure $`J` descended from {lean}`K`, as an integral class. The first Chern class
+of $`(T X_{\varphi}, J)` has values in {lean}`ULift ℤ`; they are changed along {lean}`ULift ℤ ≅ ℤ`.
+-/
 def suspensionCanonicalClass :
     (TopCat.of (UnitAddCircle × SmoothMappingTorus φ)).integralCohomology 2 :=
   -(TopCat.of (UnitAddCircle × SmoothMappingTorus φ)).singularCohomologyValueMap ℤ uliftIntIso.hom 2
@@ -149,10 +161,11 @@ theorem suspensionCanonicalClass_def :
             ⊤).toContinuousComplexStructure.Fiber) :=
   (rfl)
 
-/-- **The canonical class is pulled back from the mapping torus.** If every `K_p` induces the
-orientation `o` of `M`, preserved by `φ`, the canonical class of the suspension is the pullback
-along `pr₂ : X_φ → Y_φ` of minus the Euler class of the vertical bundle of `Y_φ`, with its values
-changed from `ULift ℤ` to `ℤ`: `κ = -pr₂^* e(V)`. -/
+/-- *The canonical class is pulled back from the mapping torus.* If every $`K_p` induces the
+orientation {lean}`o` of {lean}`M`, preserved by {lean}`φ`, the canonical class of the suspension is
+the pullback along $`pr_2 : X_{\varphi} \to Y_{\varphi}` of minus the Euler class of the vertical
+bundle of $`Y_{\varphi}`, with its values changed from {lean}`ULift ℤ` to $`\mathbb{Z}`:
+$`\kappa = -pr_2^* e(V)`. -/
 theorem suspensionCanonicalClass_eq {o : Manifold.Orientation 𝓘(ℝ, E) M (Fin 2)}
     (hφ : ∀ x, IsOrientationPreservingAt o o φ x) (hE : finrank ℝ E = 2)
     (hKo : ∀ p, (K p).orientation hE = o.orientationAt p.2) :
@@ -166,10 +179,11 @@ theorem suspensionCanonicalClass_eq {o : Manifold.Orientation 𝓘(ℝ, E) M (Fi
   rw [suspensionCanonicalClass_def, firstChernClass_suspensionAlmostComplexStructure G hφ hE hKo,
     TopCat.singularCohomologyValueMap_singularCohomologyMap_apply, map_neg]
 
-/-- **The canonical number of a symplectic suspension on a fibre.** If every `K_p` induces the
-orientation `o` of the compact surface `M`, preserved by `φ`, the canonical class of the suspension
-evaluates on the image of the fundamental class of `M` under each fibre inclusion
-`x ↦ ([s], [t, x])` to `-χ(M)`, which is `2g - 2` for a surface of genus `g`. -/
+/-- *The canonical number of a symplectic suspension on a fibre.* If every $`K_p` induces the
+orientation {lean}`o` of the compact surface {lean}`M`, preserved by {lean}`φ`, the canonical class
+of the suspension evaluates on the image of the fundamental class of {lean}`M` under each fibre
+inclusion $`x \mapsto ([s], [t, x])` to $`-\chi(M)`, which is $`2g - 2` for a surface of genus $`g`.
+-/
 theorem evalFundamentalClass_suspensionCanonicalClass [CompactSpace M]
     {o : Manifold.Orientation 𝓘(ℝ, E) M (Fin 2)} (hφ : ∀ x, IsOrientationPreservingAt o o φ x)
     (hE : finrank ℝ E = 2) (hKo : ∀ p, (K p).orientation hE = o.orientationAt p.2) (s t : ℝ) :
@@ -183,12 +197,12 @@ theorem evalFundamentalClass_suspensionCanonicalClass [CompactSpace M]
     HomologicalOrientation.evalFundamentalClass_singularCohomologyValueMap, uliftIntIso_hom_apply,
     evalFundamentalClass_firstChernClass_suspensionAlmostComplexStructure G hφ hE hKo]
 
-/-- **The canonical class of a symplectic suspension modulo torsion.** Let `φ` be an
-orientation-preserving diffeomorphism of a closed connected oriented surface `M` of genus `g`,
-`χ(M) = 2 - 2g`, with `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`, so that `b₁(Y_φ) = 1`, and let every
-`K_p` induce the orientation of `M`. For every class `v ∈ H²(Y_φ; ℤ)` pairing to one with the
-fibre class `ι_*[M]`, the canonical class of the suspension is `κ = (2g - 2) pr₂^* v` modulo
-torsion. -/
+/-- *The canonical class of a symplectic suspension modulo torsion.* Let {lean}`φ` be an
+orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` of genus
+{lean}`g`, $`\chi(M) = 2 - 2g`, with $`\det(1 - \varphi_*) \neq 0` on $`H_1(M; \mathbb{Z})`, so that
+$`b_1(Y_{\varphi}) = 1`, and let every $`K_p` induce the orientation of {lean}`M`. For every class
+$`v \in H^2(Y_{\varphi}; \mathbb{Z})` pairing to one with the fibre class $`\iota_*[M]`, the
+canonical class of the suspension is $`\kappa = (2g - 2)\, pr_2^* v` modulo torsion. -/
 theorem isOfFinAddOrder_suspensionCanonicalClass_sub_smul [CompactSpace M] [ConnectedSpace M]
     [Module.Free ℤ ((((AlgebraicTopology.singularChainComplexFunctor (ModuleCat.{0} ℤ)).obj
       (ModuleCat.of ℤ ℤ)).obj (TopCat.of M)).homology 1)]
@@ -230,11 +244,13 @@ theorem isOfFinAddOrder_suspensionCanonicalClass_sub_smul [CompactSpace M] [Conn
   rwa [LinearMap.toAddMonoidHom_coe, map_sub, map_zsmul,
     ← suspensionCanonicalClass_eq hK hs ht G hφ hE hKo] at h
 
-/-- **The canonical class vanishes on the cross summand.** If every `K_p` induces the orientation
-`o` of `M`, preserved by `φ`, then the canonical class `κ` of the suspension evaluates to zero on
-every class `A ∈ H₂(X_φ; ℤ)` which, read with chain coefficients `ℤ`, is a cross product `α × c` of
-a class `α ∈ H₁(ℝ / ℤ; ℤ)` with a class `c ∈ H₁(Y_φ; ℤ)`: `κ` is pulled back along `pr₂`, which
-kills such a cross product. -/
+/-- *The canonical class vanishes on the cross summand.* If every $`K_p` induces the orientation
+{lean}`o` of {lean}`M`, preserved by {lean}`φ`, then the canonical class $`\kappa` of the suspension
+evaluates to zero on every class $`A \in H_2(X_{\varphi}; \mathbb{Z})` which, read with chain
+coefficients $`\mathbb{Z}`, is a cross product $`\alpha \times c` of a class
+$`\alpha \in H_1(\mathbb{R} / \mathbb{Z}; \mathbb{Z})` with a class
+$`c \in H_1(Y_{\varphi}; \mathbb{Z})`: $`\kappa` is pulled back along $`pr_2`, which kills such a
+cross product. -/
 theorem singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomologyCrossBilinear
     {o : Manifold.Orientation 𝓘(ℝ, E) M (Fin 2)} (hφ : ∀ x, IsOrientationPreservingAt o o φ x)
     (hE : finrank ℝ E = 2) (hKo : ∀ p, (K p).orientation hE = o.orientationAt p.2)
@@ -260,11 +276,12 @@ theorem singularKronecker_suspensionCanonicalClass_eq_zero_of_eq_singularHomolog
   exact (congrArg _ ((homologyMap_apply_eq_zero_iff_uliftIntHomologyIso_hom _ 2 _).2 hcross)).trans
     (map_zero _)
 
-/-- **The canonical class vanishes on orbit tori.** If every `K_p` induces the orientation `o` of
-`M`, preserved by `φ`, then for a periodic point `x` of least period `d > 0`, the canonical class
-`κ` of the suspension evaluates to zero on the class of the orbit torus `(ℝ / ℤ) × γ` over the
-closed orbit `γ` of `x`, an embedded pseudoholomorphic curve for the block almost complex
-structure: `κ · [(ℝ / ℤ) × γ] = 0`. -/
+/-- *The canonical class vanishes on orbit tori.* If every $`K_p` induces the orientation {lean}`o`
+of {lean}`M`, preserved by {lean}`φ`, then for a periodic point {lean}`x` of least period $`d > 0`,
+the canonical class $`\kappa` of the suspension evaluates to zero on the class of the orbit torus
+$`(\mathbb{R} / \mathbb{Z}) \times \gamma` over the closed orbit $`\gamma` of {lean}`x`, an embedded
+pseudoholomorphic curve for the block almost complex structure:
+$`\kappa \cdot [(\mathbb{R} / \mathbb{Z}) \times \gamma] = 0`. -/
 theorem singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbitTorus_eq_zero
     {o : Manifold.Orientation 𝓘(ℝ, E) M (Fin 2)} (hφ : ∀ x, IsOrientationPreservingAt o o φ x)
     (hE : finrank ℝ E = 2) (hKo : ∀ p, (K p).orientation hE = o.orientationAt p.2) {d : ℕ}
@@ -281,16 +298,18 @@ theorem singularKronecker_suspensionCanonicalClass_embeddedCurveClass_range_orbi
     ((uliftIntHomologyIso_embeddedCurveClass_range_orbitTorus_suspensionAlmostComplexStructure
       hx hmin).trans (by rw [orbitTorusHomologyClass_def, map_neg]))
 
-/-- **Naturality of the canonical class.** Let `ψ` be an orientation-preserving diffeomorphism of a
-second oriented surface `N`, with a periodic, seam-compatible family `K'` of almost complex
-structures inducing its orientation, and let `g t : M → N` be a family with
-`ψ ∘ g (t + 1) = g t ∘ φ`, jointly `C¹` in `(t, x)`, each member preserving orientation. Then the
-map `id × G` of the suspensions, where `G : Y_φ → Y_ψ` is `[t, x] ↦ [t, g t x]`, pulls the canonical
-class of `X_ψ` back to the canonical class of `X_φ`, torsion included. Both are pulled back from
-the vertical Euler classes, which `G` matches
-(`TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`).
-For the diffeomorphism induced by a diffeotopy (`TauCeti.SmoothMappingTorus.congrDiffeotopy`) this
-says that a perturbation of the monodromy within its isotopy class keeps the canonical label. -/
+/-- *Naturality of the canonical class.* Let {lean}`ψ` be an orientation-preserving diffeomorphism
+of a second oriented surface {lean}`N`, with a periodic, seam-compatible family {lean}`K'` of almost
+complex structures inducing its orientation, and let $`g t : M \to N` be a family with
+$`\psi \circ g (t + 1) = g t \circ \varphi`, jointly $`C^1` in $`(t, x)`, each member preserving
+orientation. Then the map $`id \times G` of the suspensions, where $`G : Y_{\varphi} \to Y_{\psi}`
+is $`[t, x] \mapsto [t, g t x]`, pulls the canonical class of $`X_{\psi}` back to the canonical
+class of $`X_{\varphi}`, torsion included. Both are pulled back from the vertical Euler classes,
+which {lean}`G` matches
+({name}`TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`).
+For the diffeomorphism induced by a diffeotopy ({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`)
+this says that a perturbation of the monodromy within its isotopy class keeps the canonical label.
+-/
 theorem singularCohomologyMap_prodMap_mapFamily_suspensionCanonicalClass
     {E' N : Type} [NormedAddCommGroup E'] [InnerProductSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace N] [ChartedSpace E' N] [T2Space N] [LocallyCompactSpace N]
@@ -334,11 +353,12 @@ theorem singularCohomologyMap_prodMap_mapFamily_suspensionCanonicalClass
     ← TopCat.singularCohomologyValueMap_singularCohomologyMap_apply,
     ← eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily hg hφ hψ hgo, map_neg]
 
-/-- **Isotopic monodromies have the same canonical class.** For a diffeotopy `Φ` of `M` with
-`ψ ∘ Φ₁ = φ`, where `φ` and `ψ` preserve the orientation `o` of `M` and the periodic,
-seam-compatible families `K` and `K'` induce it, the diffeomorphism `id × G` of the suspensions,
-with `G : Y_φ ≃ Y_ψ` induced by `Φ` (`TauCeti.SmoothMappingTorus.congrDiffeotopy`), pulls the
-canonical class of `X_ψ` back to the canonical class of `X_φ`, torsion included. -/
+/-- *Isotopic monodromies have the same canonical class.* For a diffeotopy {lean}`Φ` of {lean}`M`
+with $`\psi \circ \Phi_1 = \varphi`, where {lean}`φ` and {lean}`ψ` preserve the orientation
+{lean}`o` of {lean}`M` and the periodic, seam-compatible families {lean}`K` and {lean}`K'` induce
+it, the diffeomorphism $`id \times G` of the suspensions, with $`G : Y_{\varphi} \simeq Y_{\psi}`
+induced by {lean}`Φ` ({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`), pulls the canonical class
+of $`X_{\psi}` back to the canonical class of $`X_{\varphi}`, torsion included. -/
 theorem singularCohomologyMap_prodMap_congrDiffeotopy_suspensionCanonicalClass
     {ψ : M ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M}
     {K' : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace 𝓘(ℝ, E) p.2)}

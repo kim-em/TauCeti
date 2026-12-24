@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Hom
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion
 
+set_option doc.verso true
+
 /-!
 # Covariant derivative formula for the Nijenhuis tensor
 

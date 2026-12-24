@@ -11,75 +11,83 @@ import TauCeti.AlgebraicTopology.Cohomology.Excision
 import TauCeti.AlgebraicTopology.Cohomology.Local.Orientation
 import TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Disjoint
 import TauCeti.AlgebraicTopology.Cohomology.ProdThomPair.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative classes on the cores of framed tubes are determined by their charges
 
-Let `τ : S × ℂ → Y` be a framed tube around `f : S → Y` (`TauCeti.IsFramedTube`) whose core `f(S)`
-is closed, as it is when `S` is compact and `Y` Hausdorff. Its **normal discs**
-`z ↦ τ (x, z)`, for `x ∈ S` (`TauCeti.IsFramedTube.normalDisc`), meet the core exactly at their
-centre, so every class `c ∈ H²(Y, Y ∖ f(S); ℤ)` has a charge on each of them
-(`TauCeti.relativeCharge`, the relative Euler degree of `c` along the disc). This file shows that
-these charges determine `c`, and computes `c` from them.
+Let $`\tau : S \times \mathbb{C} \to Y` be a framed tube around $`f : S \to Y`
+({name}`TauCeti.IsFramedTube`) whose core $`f(S)` is closed, as it is when $`S` is compact and $`Y`
+Hausdorff. Its *normal discs* $`z \mapsto \tau (x, z)`, for $`x \in S`
+({forward}`TauCeti.IsFramedTube.normalDisc`), meet the core exactly at their centre, so every class
+$`c \in H^2(Y, Y \setminus f(S); \mathbb{Z})` has a charge on each of them
+({name}`TauCeti.relativeCharge`, the relative Euler degree of $`c` along the disc). This file shows
+that these charges determine $`c`, and computes $`c` from them.
 
-* **The charge of a normal disc is read on the fibre.** The tube is a map of pairs from the Thom
-  pair `(S × ℂ, S × (ℂ ∖ {0}))` of the product bundle to `(Y, Y ∖ f(S))`, and the normal disc at
-  `x` is the unit disc of the fibre over `x`. So the charge of `c` on it is the charge on the unit
-  disc of `ℂ` of the restriction of `c` to the fibre pair `(ℂ, ℂ ∖ {0})` over `x`
-  (`TauCeti.IsFramedTube.framingPairMap`), that is, its pairing with the local orientation of `ℂ`
-  (`TauCeti.relativeCharge_coe_eq_singularKronecker_localOrientation`,
-  `TauCeti.IsFramedTube.relativeCharge_normalDisc_eq_singularKronecker`).
-* **Classes are determined by their charges on normal discs.** By excision along the open tube,
-  `H²(Y, Y ∖ f(S))` is the second cohomology of the Thom pair of the product bundle, whose classes
-  are determined on the fibres (`TauCeti.singularCohomology_prodThomPair_ext`), and a class of
-  `H²(ℂ, ℂ ∖ {0}; ℤ)` is determined by its pairing with the local orientation. Hence two classes
-  with the same charges on all normal discs are equal
-  (`TauCeti.IsFramedTube.singularCohomology_ext_relativeCharge`).
-* **Charges are constant along a connected core.** A path in `S` moves one normal disc to another
-  through discs meeting the core only at their centres, so when `S` is path-connected every
-  normal disc has the same charge (`TauCeti.IsFramedTube.relativeCharge_normalDisc_eq`).
-* **The Thom class of the tube has charge one.** Assume now that `S` is compact and `Y` Hausdorff,
-  so that the collapse below is defined. Let `θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting
-  to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation, and
-  `c_τ : (Y, Y ∖ f(S)) → (ℂ⁺, ℂ⁺ ∖ 0)` the Pontryagin–Thom collapse of the tube. Then `c_τ^* θ`
-  has charge `1` on every normal disc
-  (`TauCeti.IsFramedTube.relativeCharge_singularCohomologyMap_pontryaginThomCollapsePairMap`),
-  since the collapse reads on the normal disc as the inclusion of the unit disc into `ℂ`.
+* *The charge of a normal disc is read on the fibre.* The tube is a map of pairs from the Thom pair
+  $`(S \times \mathbb{C}, S \times (\mathbb{C} \setminus \{0\}))` of the product bundle to
+  $`(Y, Y \setminus f(S))`, and the normal disc at $`x` is the unit disc of the fibre over $`x`. So
+  the charge of $`c` on it is the charge on the unit disc of $`\mathbb{C}` of the restriction of
+  $`c` to the fibre pair $`(\mathbb{C}, \mathbb{C} \setminus \{0\})` over $`x`
+  ({name}`TauCeti.IsFramedTube.framingPairMap`), that is, its pairing with the local orientation of
+  $`\mathbb{C}` ({name}`TauCeti.relativeCharge_coe_eq_singularKronecker_localOrientation`,
+  {forward}`TauCeti.IsFramedTube.relativeCharge_normalDisc_eq_singularKronecker`).
+* *Classes are determined by their charges on normal discs.* By excision along the open tube,
+  $`H^2(Y, Y \setminus f(S))` is the second cohomology of the Thom pair of the product bundle, whose
+  classes are determined on the fibres ({name}`TauCeti.singularCohomology_prodThomPair_ext`), and a
+  class of $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` is determined by its pairing
+  with the local orientation. Hence two classes with the same charges on all normal discs are equal
+  ({forward}`TauCeti.IsFramedTube.singularCohomology_ext_relativeCharge`).
+* *Charges are constant along a connected core.* A path in $`S` moves one normal disc to another
+  through discs meeting the core only at their centres, so when $`S` is path-connected every
+  normal disc has the same charge ({forward}`TauCeti.IsFramedTube.relativeCharge_normalDisc_eq`).
+* *The Thom class of the tube has charge one.* Assume now that $`S` is compact and $`Y` Hausdorff,
+  so that the collapse below is defined. Let $`\theta` be a class of
+  $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+  $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation,
+  and $`c_{\tau} : (Y, Y \setminus f(S)) \to (\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` the
+  Pontryagin–Thom collapse of the tube. Then $`c_{\tau}^* \theta` has charge $`1` on every normal
+  disc
+  ({forward}`TauCeti.IsFramedTube.relativeCharge_singularCohomologyMap_pontryaginThomCollapsePairMap`),
+  since the collapse reads on the normal disc as the inclusion of the unit disc into $`\mathbb{C}`.
 
-Consequently, for a compact path-connected `S` and a Hausdorff `Y`, every class of
-`H²(Y, Y ∖ f(S); ℤ)` is its charge on any normal disc times the Thom class `c_τ^* θ`
-(`TauCeti.IsFramedTube.eq_relativeCharge_normalDisc_smul`).
+Consequently, for a compact path-connected $`S` and a Hausdorff $`Y`, every class of
+$`H^2(Y, Y \setminus f(S); \mathbb{Z})` is its charge on any normal disc times the Thom class
+$`c_{\tau}^* \theta` ({forward}`TauCeti.IsFramedTube.eq_relativeCharge_normalDisc_smul`).
 
-**Finitely many tubes.** Let `τ i : S i × ℂ → Y` be framed tubes around path-connected compact
-cores `f i (S i)` in a Hausdorff space, the image of each tube missing the cores of the others, and
-let `Z = ⋃ i, f i (S i)`. A relative class
-supported on `Z` splits as a sum of classes supported on the separate cores
-(`TopCat.exists_eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`), and the normal discs
-of one tube miss the other cores. So every `c ∈ H²(Y, Y ∖ Z; ℤ)` is
+*Finitely many tubes.* Let $`\tau i : S i \times \mathbb{C} \to Y` be framed tubes around
+path-connected compact cores $`f_i(S_i)` in a Hausdorff space, the image of each tube missing the
+cores of the others, and let $`Z = \bigcup_i f_i(S_i)`. A relative class supported on $`Z` splits as
+a sum of classes supported on the separate cores
+({name}`TopCat.exists_eq_sum_singularCohomologyComplRestrict_of_pairwise_disjoint`), and the normal
+discs of one tube miss the other cores. So every $`c \in H^2(Y, Y \setminus Z; \mathbb{Z})` is
 
-`c = ∑ i, m i • c_(τ i)^* θ`,   `m i` the charge of `c` on a normal disc of `τ i`
+$`c = \sum_i m_i \cdot c_{\tau i}^* \theta`, $`m_i` the charge of $`c` on a normal disc of $`\tau i`
 
-(`TauCeti.eq_sum_relativeCharge_normalDisc_smul`), and its image in `H²(Y; ℤ)` is the same sum of
-the absolute Thom classes of the tubes
-(`TauCeti.singularCohomologyπ_eq_sum_relativeCharge_normalDisc_smul`). The Thom class of `τ i` has
-charge `1` on the normal discs of `τ i` and charge `0` on those of the other tubes
-(`TauCeti.relativeCharge_singularCohomologyComplRestrict_pontryaginThomCollapsePairMap_self`,
-`TauCeti.relativeCharge_singularCohomologyComplRestrict_normalDisc_of_ne`), so
-the charges of `c` are constant along each core (`TauCeti.relativeCharge_normalDisc_iUnion_eq`).
+({forward}`TauCeti.eq_sum_relativeCharge_normalDisc_smul`), and its image in $`H^2(Y; \mathbb{Z})`
+is the same sum of the absolute Thom classes of the tubes
+({forward}`TauCeti.singularCohomologyπ_eq_sum_relativeCharge_normalDisc_smul`). The Thom class of
+$`\tau i` has charge $`1` on the normal discs of $`\tau i` and charge $`0` on those of the other
+tubes
+({forward}`TauCeti.relativeCharge_singularCohomologyComplRestrict_pontryaginThomCollapsePairMap_self`,
+{forward}`TauCeti.relativeCharge_singularCohomologyComplRestrict_normalDisc_of_ne`), so the charges
+of $`c` are constant along each core ({forward}`TauCeti.relativeCharge_normalDisc_iUnion_eq`).
 
-For a complex line bundle with a section whose zero set is `Z`, given framed tubes as above around
-the components of `Z`, the relative Euler class of the section has as charges the zero charges of
-the section (`ContinuousMap.sectionZeroCharge_eq_relativeCharge`), and its image in `H²(Y; ℤ)` is
-the Euler class. Combining this with the results above expresses the Euler class as the sum of the
-Thom classes of the tubes, each weighted by the winding number of the section around the
-corresponding component
-(`TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`).
+For a complex line bundle with a section whose zero set is $`Z`, given framed tubes as above around
+the components of $`Z`, the relative Euler class of the section has as charges the zero charges of
+the section ({name}`ContinuousMap.sectionZeroCharge_eq_relativeCharge`), and its image in
+$`H^2(Y; \mathbb{Z})` is the Euler class. Combining this with the results above expresses the Euler
+class as the sum of the Thom classes of the tubes, each weighted by the winding number of the
+section around the corresponding component
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.KroneckerCharge.FirstChernClass")}`TauCeti.lineFirstChernClass_eq_sum_sectionZeroCharge_smul_pontryaginThomCollapse`).
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Sections 5 and 6.
-* R. Bott, L. W. Tu, *Differential Forms in Algebraic Topology*, Graduate Texts in Mathematics 82,
+* R. Bott, L. W. Tu, _Differential Forms in Algebraic Topology_, Graduate Texts in Mathematics 82,
   Springer (1982), §6 (the Thom class of a tubular neighbourhood).
 -/
 
@@ -98,13 +106,13 @@ variable {S Y : Type} [TopologicalSpace S] [TopologicalSpace Y] {f : S → Y} {�
 
 /-! ### Normal discs -/
 
-/-- The **normal disc** of a framed tube `τ : S × ℂ → Y` at `x ∈ S`: the unit disc
-`z ↦ τ (x, z)` of the fibre of the tube over `x`. It meets the core `f(S)` only at its centre
-(`TauCeti.IsFramedTube.preimage_normalDisc_range`). -/
+/-- The *normal disc* of a framed tube $`\tau : S \times \mathbb{C} \to Y` at $`x \in S`: the unit
+disc $`z \mapsto \tau (x, z)` of the fibre of the tube over {lean}`x`. It meets the core $`f(S)`
+only at its centre ({forward}`TauCeti.IsFramedTube.preimage_normalDisc_range`). -/
 def normalDisc (h : IsFramedTube f τ) (x : S) : C(𝔻, Y) :=
   (h.framing x).comp ⟨(↑), Complex.UnitDisc.continuous_coe⟩
 
-/-- The normal disc at `x` sends `z` to `τ (x, z)`. -/
+/-- The normal disc at {lean}`x` sends {lean}`z` to {lean}`τ (x, z)`. -/
 @[simp]
 theorem normalDisc_apply (h : IsFramedTube f τ) (x : S) (z : 𝔻) :
     h.normalDisc x z = τ (x, (z : ℂ)) :=
@@ -125,15 +133,16 @@ theorem isCompact_preimage_normalDisc_range (h : IsFramedTube f τ) (x : S) :
 
 /-! ### The charge of a normal disc -/
 
-/-- The framed tube as a map of pairs from the Thom pair `(S × ℂ, S × (ℂ ∖ {0}))` of the product
-bundle to `(Y, Y ∖ f(S))`. -/
+/-- The framed tube as a map of pairs from the Thom pair
+$`(S \times \mathbb{C}, S \times (\mathbb{C} \setminus \{0\}))` of the product bundle to
+$`(Y, Y \setminus f(S))`. -/
 private def prodThomPairTubeMap (h : IsFramedTube f τ) :
     prodThomPair S ℂ ⟶ TopPair.ofSubset (X := TopCat.of Y) (range f)ᶜ :=
   TopPair.ofSubsetMap (TopCat.ofHom ⟨τ, h.isOpenEmbedding.continuous⟩) fun ⟨_, _⟩ hp hpf ↦ hp <|
     h.apply_mem_range_iff.1 <| by
       simpa only [ConcreteCategory.hom_ofHom, ContinuousMap.coe_mk] using hpf
 
-/-- The tube restricted to the fibre pair over `x` is the framing at `x`. -/
+/-- The tube restricted to the fibre pair over {lean}`x` is the framing at {lean}`x`. -/
 private theorem prodThomPairFiberMap_comp_prodThomPairTubeMap (h : IsFramedTube f τ) (x : S) :
     prodThomPairFiberMap ℂ x ≫ h.prodThomPairTubeMap = h.framingPairMap x :=
   TopPair.hom_ext_of_fst _ (ConcreteCategory.hom_ext _ _ fun v ↦ by
@@ -159,10 +168,12 @@ private theorem isIso_singularCohomologyMap_prodThomPairTubeMap (h : IsFramedTub
       obtain ⟨x, rfl⟩ := not_not.1 hy
       exact ⟨(x, 0), h.apply_zero x⟩) 2
 
-/-- The charge of a class of `(ℂ, ℂ ∖ {0})` on the unit disc `𝔻 ↪ ℂ`, written as a pairing with the
-fundamental class of the disc along any set `A` equal to its centre. This transports
-`TauCeti.relativeCharge_eq_singularKronecker_singularCohomologyMap` along the equation for `A`: the
-preimage of the core under a normal disc is the centre of the disc only propositionally. -/
+/-- The charge of a class of $`(\mathbb{C}, \mathbb{C} \setminus \{0\})` on the unit disc
+$`\mathbb{D} \hookrightarrow \mathbb{C}`, written as a pairing with the fundamental class of the
+disc along any set {lean}`A` equal to its centre. This transports
+{name}`TauCeti.relativeCharge_eq_singularKronecker_singularCohomologyMap` along the equation for
+{lean}`A`: the preimage of the core under a normal disc is the centre of the disc only
+propositionally. -/
 private theorem singularKronecker_ofSubsetMap_coe {A : Set 𝔻}
     (hA : A = (⟨(↑), Complex.UnitDisc.continuous_coe⟩ : C(𝔻, ℂ)) ⁻¹' {0}) (hAc : IsCompact A)
     (hmaps : MapsTo (TopCat.ofHom ⟨((↑) : 𝔻 → ℂ), Complex.UnitDisc.continuous_coe⟩) Aᶜ
@@ -182,9 +193,10 @@ private theorem singularKronecker_ofSubsetMap_coe {A : Set 𝔻}
 variable (a : (TopPair.ofSubset ((range f)ᶜ : Set (TopCat.of Y))).singularCohomology
   (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2)
 
-/-- **The charge of a normal disc is read on the fibre.** The charge of a class
-`a ∈ H²(Y, Y ∖ f(S); ℤ)` on the normal disc at `x` is the pairing of the restriction of `a` to the
-fibre pair `(ℂ, ℂ ∖ {0})` over `x` with the local orientation of `ℂ`. -/
+/-- *The charge of a normal disc is read on the fibre.* The charge of a class
+$`a \in H^2(Y, Y \setminus f(S); \mathbb{Z})` on the normal disc at {lean}`x` is the pairing of the
+restriction of {lean}`a` to the fibre pair $`(\mathbb{C}, \mathbb{C} \setminus \{0\})` over
+{lean}`x` with the local orientation of $`\mathbb{C}`. -/
 theorem relativeCharge_normalDisc_eq_singularKronecker (h : IsFramedTube f τ) (x : S) :
     relativeCharge a (h.normalDisc x) (h.isCompact_preimage_normalDisc_range x) =
       (((TopPair.ofSubset ({0}ᶜ : Set (TopCat.of ℂ))).singularKronecker ℤ 2
@@ -211,9 +223,9 @@ theorem relativeCharge_normalDisc_eq_singularKronecker (h : IsFramedTube f τ) (
     TopPair.singularCohomologyMap_comp_apply, singularKronecker_ofSubsetMap_coe hA,
     relativeCharge_coe_eq_singularKronecker_localOrientation]
 
-/-- **Classes on the core of a framed tube are determined by their charges.** Two classes of
-`H²(Y, Y ∖ f(S); ℤ)` with the same charge on every normal disc of a framed tube around `f` with
-closed core are equal. -/
+/-- *Classes on the core of a framed tube are determined by their charges.* Two classes of
+$`H^2(Y, Y \setminus f(S); \mathbb{Z})` with the same charge on every normal disc of a framed tube
+around {lean}`f` with closed core are equal. -/
 theorem singularCohomology_ext_relativeCharge (h : IsFramedTube f τ) (hf : IsClosed (range f))
     {a₁ a₂ : (TopPair.ofSubset ((range f)ᶜ : Set (TopCat.of Y))).singularCohomology
       (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ (ULift.{0} ℤ)) 2}
@@ -233,9 +245,9 @@ theorem singularCohomology_ext_relativeCharge (h : IsFramedTube f τ) (hf : IsCl
   rwa [relativeCharge_normalDisc_eq_singularKronecker,
     relativeCharge_normalDisc_eq_singularKronecker] at hx
 
-/-- **Charges are constant along paths in the core.** Normal discs at points `x` and `y` of `S`
-joined by a path have the same charge for every class: the path moves one disc to the other
-through normal discs, which meet the core only at their centres. -/
+/-- *Charges are constant along paths in the core.* Normal discs at points {lean}`x` and {lean}`y`
+of {lean}`S` joined by a path have the same charge for every class: the path moves one disc to the
+other through normal discs, which meet the core only at their centres. -/
 theorem relativeCharge_normalDisc_eq_of_joined (h : IsFramedTube f τ) {x y : S}
     (hxy : Joined x y) :
     relativeCharge a (h.normalDisc x) (h.isCompact_preimage_normalDisc_range x) =
@@ -259,8 +271,8 @@ theorem relativeCharge_normalDisc_eq_of_joined (h : IsFramedTube f τ) {x y : S}
   rw [hF]
   exact isCompact_univ.prod isCompact_singleton
 
-/-- **Charges are constant along a path-connected core.** When `S` is path-connected, all normal
-discs of a framed tube around `f` have the same charge for every class. -/
+/-- *Charges are constant along a path-connected core.* When {lean}`S` is path-connected, all normal
+discs of a framed tube around {lean}`f` have the same charge for every class. -/
 theorem relativeCharge_normalDisc_eq [PathConnectedSpace S] (h : IsFramedTube f τ) (x y : S) :
     relativeCharge a (h.normalDisc x) (h.isCompact_preimage_normalDisc_range x) =
       relativeCharge a (h.normalDisc y) (h.isCompact_preimage_normalDisc_range y) :=
@@ -268,11 +280,13 @@ theorem relativeCharge_normalDisc_eq [PathConnectedSpace S] (h : IsFramedTube f 
 
 variable [CompactSpace S] [T2Space Y]
 
-/-- **The Thom class of a framed tube has charge one.** Let `θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)`
-restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation. Its
-pull-back along the Pontryagin–Thom collapse `(Y, Y ∖ f(S)) → (ℂ⁺, ℂ⁺ ∖ 0)` of a framed tube has
-charge `1` on every normal disc of the tube, since the collapse reads on the normal disc as the
-inclusion of the unit disc into `ℂ`. -/
+/-- *The Thom class of a framed tube has charge one.* Let {lean}`θ` be a class of
+$`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation. Its
+pull-back along the Pontryagin–Thom collapse
+$`(Y, Y \setminus f(S)) \to (\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` of a framed tube has charge
+$`1` on every normal disc of the tube, since the collapse reads on the normal disc as the inclusion
+of the unit disc into $`\mathbb{C}`. -/
 theorem relativeCharge_singularCohomologyMap_pontryaginThomCollapsePairMap
     (h : IsFramedTube f τ)
     {θ : (onePointThomPair ℂ).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -285,11 +299,12 @@ theorem relativeCharge_singularCohomologyMap_pontryaginThomCollapsePairMap
     h.framingPairMap_comp_pontryaginThomCollapsePairMap, hθ,
     Orientation.kronecker_localCohomologyClass, ULift.one_down]
 
-/-- **A class on the core of a framed tube is a multiple of its Thom class.** Let `S` be compact and
-path-connected and `Y` Hausdorff, and let `θ` be a class of `(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the
-generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex orientation. Every class
-`a ∈ H²(Y, Y ∖ f(S); ℤ)` is its charge on any normal disc of the tube times the pull-back of `θ`
-along the Pontryagin–Thom collapse of the tube. -/
+/-- *A class on the core of a framed tube is a multiple of its Thom class.* Let {lean}`S` be compact
+and path-connected and {lean}`Y` Hausdorff, and let {lean}`θ` be a class of
+$`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)` restricting to the generator of
+$`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by the complex orientation.
+Every class $`a \in H^2(Y, Y \setminus f(S); \mathbb{Z})` is its charge on any normal disc of the
+tube times the pull-back of {lean}`θ` along the Pontryagin–Thom collapse of the tube. -/
 theorem eq_relativeCharge_normalDisc_smul [PathConnectedSpace S] (h : IsFramedTube f τ)
     {θ : (onePointThomPair ℂ).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2}
@@ -333,10 +348,11 @@ theorem isCompact_preimage_normalDisc_iUnion_range
   rw [preimage_normalDisc_iUnion_range h hd]
   exact isCompact_singleton
 
-/-- **A class on one core has charge zero on the normal discs of the other tubes.** For a family of
-framed tubes `τ i`, the image of each tube missing the cores of the others, `j ≠ i` and a class
-`a ∈ H²(Y, Y ∖ f j (S j); ℤ)`, the restriction of `a` to `H²(Y, Y ∖ ⋃ k, f k (S k); ℤ)` has
-charge `0` on every normal disc of `τ i`, which misses the core of `τ j`. -/
+/-- *A class on one core has charge zero on the normal discs of the other tubes.* For a family of
+framed tubes {lean}`τ i`, the image of each tube missing the cores of the others, $`j \ne i` and a
+class $`a \in H^2(Y, Y \setminus f_j(S_j); \mathbb{Z})`, the restriction of {lean}`a` to
+$`H^2(Y, Y \setminus \bigcup_k f_k(S_k); \mathbb{Z})` has charge $`0` on every normal disc of
+{lean}`τ i`, which misses the core of {lean}`τ j`. -/
 theorem relativeCharge_singularCohomologyComplRestrict_normalDisc_of_ne
     (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j))) {i j : ι} (hij : i ≠ j)
@@ -356,14 +372,15 @@ theorem relativeCharge_singularCohomologyComplRestrict_normalDisc_of_ne
 
 variable [T2Space Y] [Fintype ι] [∀ i, CompactSpace (S i)] [∀ i, PathConnectedSpace (S i)]
 
-/-- **A class on the cores of framed tubes is the sum of their Thom classes weighted by its
-charges.** Let `τ i : S i × ℂ → Y` be finitely many framed tubes around compact path-connected
-cores `f i (S i)` in a Hausdorff space `Y`, the image of each tube missing the cores of the others,
-and let `θ` be a class of
-`(ℂ⁺, ℂ⁺ ∖ 0)` restricting to the generator of `H²(ℂ, ℂ ∖ {0}; ℤ)` selected by the complex
-orientation. Every class `c ∈ H²(Y, Y ∖ ⋃ i, f i (S i); ℤ)` is the sum over `i` of its charge on a
-normal disc of `τ i`, at any point `x i`, times the pull-back of `θ` along the Pontryagin–Thom
-collapse of `τ i`, restricted to `H²(Y, Y ∖ ⋃ i, f i (S i); ℤ)`. -/
+/-- *A class on the cores of framed tubes is the sum of their Thom classes weighted by its charges.*
+Let $`\tau i : S i \times \mathbb{C} \to Y` be finitely many framed tubes around compact
+path-connected cores $`f_i(S_i)` in a Hausdorff space {lean}`Y`, the image of each tube missing the
+cores of the others, and let {lean}`θ` be a class of $`(\mathbb{C}^+, \mathbb{C}^+ \setminus 0)`
+restricting to the generator of $`H^2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected
+by the complex orientation. Every class $`c \in H^2(Y, Y \setminus \bigcup_i f_i(S_i); \mathbb{Z})`
+is the sum over $`i` of its charge on a normal disc of $`\tau i`, at any point $`x_i`, times the
+pull-back of {lean}`θ` along the Pontryagin–Thom collapse of $`\tau i`, restricted to
+$`H^2(Y, Y \setminus \bigcup_i f_i(S_i); \mathbb{Z})`. -/
 theorem eq_sum_relativeCharge_normalDisc_smul (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))
     {θ : (onePointThomPair ℂ).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -403,10 +420,11 @@ theorem eq_sum_relativeCharge_normalDisc_smul (h : ∀ i, IsFramedTube (f i) (τ
   rw [hcharge, ← map_zsmul, ← (h i).eq_relativeCharge_normalDisc_smul (a i) hθ (x i)]
 
 omit [Fintype ι] [∀ i, PathConnectedSpace (S i)] in
-/-- **The Thom class of a tube has charge one on its own normal discs.** Under the hypotheses of
-`TauCeti.eq_sum_relativeCharge_normalDisc_smul`, the pull-back of `θ` along the Pontryagin–Thom
-collapse of `τ i`, restricted to `H²(Y, Y ∖ ⋃ j, f j (S j); ℤ)`, has charge `1` on every normal disc
-of `τ i`. -/
+/-- *The Thom class of a tube has charge one on its own normal discs.* Under the hypotheses of
+{name}`TauCeti.eq_sum_relativeCharge_normalDisc_smul`, the pull-back of {lean}`θ` along the
+Pontryagin–Thom collapse of {lean}`τ i`, restricted to
+$`H^2(Y, Y \setminus \bigcup_j f_j(S_j); \mathbb{Z})`, has charge $`1` on every normal disc of
+{lean}`τ i`. -/
 theorem relativeCharge_singularCohomologyComplRestrict_pontryaginThomCollapsePairMap_self
     (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))
@@ -423,9 +441,10 @@ theorem relativeCharge_singularCohomologyComplRestrict_pontryaginThomCollapsePai
     ((h i).relativeCharge_singularCohomologyMap_pontryaginThomCollapsePairMap hθ x)
 
 omit [Fintype ι] in
-/-- **Charges are constant along each core of a family of tubes.** Under the hypotheses of
-`TauCeti.eq_sum_relativeCharge_normalDisc_smul`, a class `c ∈ H²(Y, Y ∖ ⋃ i, f i (S i); ℤ)` has the
-same charge on all normal discs of each tube `τ i`. -/
+/-- *Charges are constant along each core of a family of tubes.* Under the hypotheses of
+{name}`TauCeti.eq_sum_relativeCharge_normalDisc_smul`, a class
+$`c \in H^2(Y, Y \setminus \bigcup_i f_i(S_i); \mathbb{Z})` has the same charge on all normal discs
+of each tube {lean}`τ i`. -/
 theorem relativeCharge_normalDisc_iUnion_eq [Finite ι] (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))
     (c : (TopPair.ofSubset ((⋃ i, range (f i))ᶜ : Set (TopCat.of Y))).singularCohomology
@@ -455,11 +474,11 @@ theorem relativeCharge_normalDisc_iUnion_eq [Finite ι] (h : ∀ i, IsFramedTube
     · exact fun hi ↦ (hi (Finset.mem_univ i)).elim
   rw [key x, key y]
 
-/-- **The absolute class of a relative class on the cores of framed tubes.** Under the hypotheses of
-`TauCeti.eq_sum_relativeCharge_normalDisc_smul`, the image in `H²(Y; ℤ)` of a class
-`c ∈ H²(Y, Y ∖ ⋃ i, f i (S i); ℤ)` is the sum over `i` of its charge on a normal disc of `τ i` times
-the pull-back of `θ` along the Pontryagin–Thom collapse `Y → ℂ⁺` of `τ i`, the Thom class of the
-tube. -/
+/-- *The absolute class of a relative class on the cores of framed tubes.* Under the hypotheses of
+{name}`TauCeti.eq_sum_relativeCharge_normalDisc_smul`, the image in $`H^2(Y; \mathbb{Z})` of a class
+$`c \in H^2(Y, Y \setminus \bigcup_i f_i(S_i); \mathbb{Z})` is the sum over $`i` of its charge on a
+normal disc of $`\tau i` times the pull-back of {lean}`θ` along the Pontryagin–Thom collapse
+$`Y \to \mathbb{C}^+` of $`\tau i`, the Thom class of the tube. -/
 theorem singularCohomologyπ_eq_sum_relativeCharge_normalDisc_smul
     (h : ∀ i, IsFramedTube (f i) (τ i))
     (hd : Pairwise fun i j ↦ Disjoint (range (τ i)) (range (f j)))

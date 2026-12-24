@@ -9,59 +9,66 @@ public import TauCeti.Geometry.Manifold.DeRham.Map
 public import TauCeti.Geometry.Manifold.GroupAction.Quotient.Descent
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.LevelTransport
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman variation of reduced classes over a segment of regular values
 
-Let a compact Lie group `G` act smoothly on a σ-compact boundaryless manifold `M`, preserving a
-closed two-form `σ`, with moment map `μ : M → 𝔤*` for the fundamental vector fields,
-`ι_{ξ_M} σ = d μ_ξ`, which is `G`-invariant, as for a torus, and proper. Let the segment
-`[c₀, c₁]` of `𝔤*` lie in an open set of values over which every point is a regular point of `μ`,
-such as a chamber of regular values. The levels `L₀ = μ⁻¹(c₀)` and `L₁ = μ⁻¹(c₁)` are then
-embedded submanifolds on which `G` acts; when it acts freely, the reduced spaces `B_i = L_i ⧸ G`
-are manifolds carrying the reduced forms `ω_i`, with `π_i^* ω_i = ι_i^* σ` for the orbit
-projections `π_i` and the inclusions `ι_i`.
+Let a compact Lie group $`G` act smoothly on a σ-compact boundaryless manifold $`M`, preserving a
+closed two-form $`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*` for the fundamental vector
+fields, $`\iota_{\xi_M} \sigma = d \mu_{\xi}`, which is $`G`-invariant, as for a torus, and proper.
+Let the segment $`[c_0, c_1]` of $`\mathfrak{g}^*` lie in an open set of values over which every
+point is a regular point of $`\mu`, such as a chamber of regular values. The levels
+$`L_0 = \mu^{-1}(c_0)` and $`L_1 = \mu^{-1}(c_1)` are then embedded submanifolds on which $`G` acts;
+when it acts freely, the reduced spaces $`B_i = L_i / G` are manifolds carrying the reduced forms
+$`\omega_i`, with $`\pi_i^* \omega_i = \iota_i^* \sigma` for the orbit projections $`\pi_i` and the
+inclusions $`\iota_i`.
 
 This file identifies the two reduced spaces and compares the two reduced classes. The equivariant
 transport of levels along the segment
-(`TauCeti.Manifold.exists_equivariant_diffeomorph_levels`, read for the moment map in
-`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_levels`) gives a `G`-equivariant
-diffeomorphism
-`e : L₀ ≃ L₁` and a smooth equivariant homotopy `Φ : L₀ × [0, 1] → M` from `ι_0` to `ι_1 ∘ e`
-along which `μ` moves linearly, `μ (Φ (z, t)) = c₀ + t (c₁ - c₀)`. The diffeomorphism `e` descends
-to a diffeomorphism `Ψ : B₀ ≃ B₁` of the reduced spaces
-(`ProperSMul.orbitRelQuotientDiffeomorph`), and the homotopy `Φ` is the level homotopy of
+({name}`TauCeti.Manifold.exists_equivariant_diffeomorph_levels`, read for the moment map in
+{name}`TauCeti.SmoothTwoForm.IsMomentMap.exists_equivariant_diffeomorph_levels`) gives a
+$`G`-equivariant diffeomorphism $`e : L_0 \simeq L_1` and a smooth equivariant homotopy
+$`\Phi : L_0 \times [0, 1] \to M` from $`\iota_0` to $`\iota_1 \circ e` along which $`\mu` moves
+linearly, $`\mu (\Phi (z, t)) = c_0 + t (c_1 - c_0)`. The diffeomorphism $`e` descends to a
+diffeomorphism $`\Psi : B_0 \simeq B_1` of the reduced spaces
+({name}`ProperSMul.orbitRelQuotientDiffeomorph`), and the homotopy $`\Phi` is the level homotopy of
 the Duistermaat–Heckman variation of reduced forms
-(`TauCeti.SmoothTwoForm.IsMomentMap.deRhamCohomology_mk_eq_add_of_isConnectionForm`). Hence, for
-a connection form `A` of the principal bundle `L₀ → B₀` with curvature `F_A`, and when `c₁ - c₀` is
-fixed by the coadjoint action, as for every value of a torus,
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.deRhamCohomology_mk_eq_add_of_isConnectionForm`). Hence,
+for a connection form $`A` of the principal bundle $`L_0 \to B_0` with curvature $`F_A`, and when
+$`c_1 - c_0` is fixed by the coadjoint action, as for every value of a torus,
 
-`Ψ^* [ω₁] = [ω₀] + [⟨c₁ - c₀, F_A⟩]`
+$`\Psi^* [\omega_1] = [\omega_0] + [\langle c_1 - c_0, F_A\rangle]`
 
-in the de Rham cohomology of `B₀`
-(`TauCeti.SmoothTwoForm.IsMomentMap.exists_deRhamCohomology_map_eq_add_of_isConnectionForm`). This
-is the variation `[ω_{c₁}] = [ω_{c₀}] + ⟨c₁ - c₀, [F]⟩` of Duistermaat and Heckman, read through
-the identification `Ψ` of the reduced spaces, with the sign of the conventions
-`ι_{ξ_M} σ = d μ_ξ` and `A(ξ_P) = -ξ` on the fundamental vector fields of the left action.
+in the de Rham cohomology of $`B_0`
+({forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_deRhamCohomology_map_eq_add_of_isConnectionForm`).
+This is the variation $`[\omega_{c_1}] = [\omega_{c_0}] + \langle c_1 - c_0, [F]\rangle` of
+Duistermaat and Heckman, read through the identification $`\Psi` of the reduced spaces, with the
+sign of the conventions $`\iota_{\xi_M} \sigma = d \mu_{\xi}` and $`A(\xi_P) = -\xi` on the
+fundamental vector fields of the left action.
 
-The moment map is read in the continuous dual `StrongDual ℝ E` of the Lie algebra, where
-properness and regularity make sense, through `LinearMap.toContinuousLinearMap`. Neither
-nondegeneracy of `σ` nor compactness of `M` is used, and the levels may carry any manifold
-structures for which their inclusions are smooth embeddings, such as the regular-level atlases
-`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`.
+The moment map is read in the continuous dual $`\operatorname{StrongDual}(\mathbb{R}, E)` of the Lie
+algebra, where properness and regularity make sense, through
+{name}`LinearMap.toContinuousLinearMap`. Neither nondegeneracy of $`\sigma` nor compactness of $`M`
+is used, and the levels may carry any manifold structures for which their inclusions are smooth
+embeddings, such as the regular-level atlases
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Submanifold")}`TauCeti.SmoothTwoForm.IsMomentMap.levelChartedSpace`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsMomentMap.exists_deRhamCohomology_map_eq_add_of_isConnectionForm`: the
-  reduced spaces over the ends of a segment of regular values are diffeomorphic, by a
+* {forward}`TauCeti.SmoothTwoForm.IsMomentMap.exists_deRhamCohomology_map_eq_add_of_isConnectionForm`:
+  the reduced spaces over the ends of a segment of regular values are diffeomorphic, by a
   diffeomorphism induced by an equivariant diffeomorphism of the levels, and it pulls the reduced
-  class at `c₁` back to the reduced class at `c₀` plus the curvature class `⟨c₁ - c₀, [F_A]⟩`.
+  class at $`c_1` back to the reduced class at $`c_0` plus the curvature class
+  $`\langle c_1 - c_0, [F_A]\rangle`.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Inventiones Mathematicae 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3 (Proposition 30.7 and Theorem 30.8).
 -/
 
@@ -107,21 +114,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
       (ManifoldTotalSpace G (orbitRelFiber G {x : M // μ x = c₀})) E 1}
   {β : E →L[ℝ] E →L[ℝ] E}
 
-/-- **The Duistermaat–Heckman variation over a segment of regular values.** Let a compact Lie group
-`G` act smoothly on a σ-compact boundaryless manifold `M`, preserving a closed two-form `σ`, with a
-`G`-invariant moment map `μ` for the fundamental vector fields which is proper when read in the
-continuous dual `𝔤*`. Let the segment `[c₀, c₁]` lie in an open set `U` of values over which every
-point is a regular point of `μ`, and let `G` act freely on the levels `L_i = μ⁻¹(c_i)`, which
-carry manifold structures for which their inclusions are equivariant smooth embeddings.
+/-- *The Duistermaat–Heckman variation over a segment of regular values.* Let a compact Lie group
+{lean}`G` act smoothly on a σ-compact boundaryless manifold {lean}`M`, preserving a closed two-form
+{lean}`σ`, with a {lean}`G`-invariant moment map {lean}`μ` for the fundamental vector fields which
+is proper when read in the continuous dual $`\mathfrak{g}^*`. Let the segment $`[c_0, c_1]` lie in
+an open set {lean}`U` of values over which every point is a regular point of {lean}`μ`, and let
+{lean}`G` act freely on the levels $`L_i = \mu^{-1}(c_i)`, which carry manifold structures for which
+their inclusions are equivariant smooth embeddings.
 
-Then there is a `G`-equivariant diffeomorphism `e : L₀ ≃ L₁` such that a smooth equivariant
-homotopy `Φ : L₀ × [0, 1] → M` through the levels, `μ (Φ (z, t)) = c₀ + t (c₁ - c₀)`, joins the
-inclusion of `L₀` to the inclusion of `L₁` composed with `e`, and such that the diffeomorphism
-`Ψ : L₀ ⧸ G ≃ L₁ ⧸ G` of reduced spaces induced by `e` satisfies the following. Let `ω_i` be the
-reduced forms, with `π_i^* ω_i = ι_i^* σ` for the orbit projections `π_i` and the inclusions `ι_i`,
-let `A` be a connection form of the principal bundle `L₀ → L₀ ⧸ G`, and let `F` be the two-form on
-`L₀ ⧸ G` whose pullback is the pairing `⟨c₁ - c₀, F_A⟩` with the curvature of `A`. If `c₁ - c₀` is
-fixed by the coadjoint action, as for every value of a torus, then `Ψ^* [ω₁] = [ω₀] + [F]`. -/
+Then there is a {lean}`G`-equivariant diffeomorphism $`e : L_0 \simeq L_1` such that a smooth
+equivariant homotopy $`\Phi : L_0 \times [0, 1] \to M` through the levels,
+$`\mu (\Phi (z, t)) = c_0 + t (c_1 - c_0)`, joins the inclusion of $`L_0` to the inclusion of $`L_1`
+composed with $`e`, and such that the diffeomorphism $`\Psi : L_0 / G \simeq L_1 / G` of reduced
+spaces induced by $`e` satisfies the following. Let $`\omega_i` be the reduced forms, with
+$`\pi_i^* \omega_i = \iota_i^* \sigma` for the orbit projections $`\pi_i` and the inclusions
+$`\iota_i`, let {lean}`A` be a connection form of the principal bundle $`L_0 \to L_0 / G`, and let
+{lean}`F` be the two-form on $`L_0 / G` whose pullback is the pairing
+$`\langle c_1 - c_0, F_A\rangle` with the curvature of {lean}`A`. If $`c_1 - c_0` is fixed by the
+coadjoint action, as for every value of a torus, then $`\Psi^* [\omega_1] = [\omega_0] + [F]`. -/
 theorem exists_deRhamCohomology_map_eq_add_of_isConnectionForm
     (h : σ.IsMomentMap (InfinitesimalAction.fundamental I G J M) μ) (hσ : σ.IsClosed)
     (hσinv : ∀ g : G, SmoothForm.mpullback (fun x : M ↦ g • x)

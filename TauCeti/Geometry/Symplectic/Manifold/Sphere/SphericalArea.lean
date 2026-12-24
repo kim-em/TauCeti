@@ -17,66 +17,74 @@ import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius
 import TauCeti.Topology.Homotopy.Cube.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic area of spheres in the two-sphere
 
-Let `S² ⊂ ℝ³` be the unit sphere with its area form `σ_x(v, w) = x ⬝ (v × w)`
-(`TauCeti.sphereAreaForm`), of total area `4π`. This file computes the integral of `σ` over the
-second homotopy group (`TauCeti.sphereIntegral`): it is injective on `π₂(S², x)`, with image the
-multiples of `4π`, at every base point `x`
-(`TauCeti.sphereIntegral_sphereAreaForm_injective`, `TauCeti.range_sphereIntegral_sphereAreaForm`).
-In particular the tautological sphere `TauCeti.sphereGenLoop 2`, whose Hurewicz class generates
-`H₂(S²; ℤ)`, has area `±4π` (`TauCeti.abs_sphereIntegral_sphereAreaForm_sphereGenLoop`).
+Let $`S^2 \subset \mathbb{R}^3` be the unit sphere with its area form
+$`\sigma_x(v, w) = x \cdot (v \times w)` ({name}`TauCeti.sphereAreaForm`), of total area $`4\pi`.
+This file computes the integral of $`\sigma` over the second homotopy group
+({name}`TauCeti.sphereIntegral`): it is injective on $`\pi_2(S^2, x)`, with image the multiples of
+$`4\pi`, at every base point $`x` ({forward}`TauCeti.sphereIntegral_sphereAreaForm_injective`,
+{forward}`TauCeti.range_sphereIntegral_sphereAreaForm`). In particular the tautological sphere
+{lean}`TauCeti.sphereGenLoop 2`, whose Hurewicz class generates $`H_2(S^2; \mathbb{Z})`, has area
+$`\pm4\pi` ({forward}`TauCeti.abs_sphereIntegral_sphereAreaForm_sphereGenLoop`).
 
-Since `S²` is simply connected, the Hurewicz map `π₂(S², x) → H₂(S²; ℤ)` is an isomorphism, so the
-area descends (`TauCeti.homologySphereIntegralHom`) to a homomorphism
-`TauCeti.sphereAreaHom : H₂(S²; ℤ) → ℝ` that agrees with the integral of `σ` on the Hurewicz class
-of every sphere, at every base point (`TauCeti.sphereAreaHom_hurewiczIntHom`). This is the area
-period of the two-sphere in the form that capped Hamiltonian Floer theory takes it: a homomorphism
-on `H₂(M; ℤ)` together with its agreement with the sphere integral.
+Since $`S^2` is simply connected, the Hurewicz map $`\pi_2(S^2, x) \to H_2(S^2; \mathbb{Z})` is an
+isomorphism, so the area descends ({name}`TauCeti.homologySphereIntegralHom`) to a homomorphism
+{forward}`TauCeti.sphereAreaHom` $`: H_2(S^2; \mathbb{Z}) \to \mathbb{R}` that agrees with the
+integral of $`\sigma` on the Hurewicz class of every sphere, at every base point
+({forward}`TauCeti.sphereAreaHom_hurewiczIntHom`). This is the area period of the two-sphere in
+the form that capped Hamiltonian Floer theory takes it: a homomorphism on $`H_2(M; \mathbb{Z})`
+together with its agreement with the sphere integral.
 
-The computation uses one explicit sphere. On the plane put `a = p₁² + p₂²`, let
-`G(a) = β(1 - a)` for the smooth transition `β` (so `G > 0` for `a < 1` and `G = 0` for `a ≥ 1`),
-and let
+The computation uses one explicit sphere. On the plane put $`a = p_1^2 + p_2^2`, let
+$`G(a) = \beta(1 - a)` for the smooth transition $`\beta` (so $`G > 0` for $`a < 1` and $`G = 0` for
+$`a \ge 1`), and let
 
-`Φ(p) = (2 G p₁, 2 G p₂, a - G²) / (a + G²)`.
+$`\Phi(p) = (2 G p_1, 2 G p_2, a - G^2) / (a + G^2)`.
 
-This is a smooth map of the plane into `S²`. It sends the outside of the open unit disc to the
+This is a smooth map of the plane into $`S^2`. It sends the outside of the open unit disc to the
 north pole, and the open disc bijectively onto the rest of the sphere: there it is the inverse
-stereographic projection of `p / G(a)`. Writing `Φ(p) = (A(a) p, B(a))`, the identity
-`A² a + B² = 1` and its derivative show that `Φ` pulls `σ` back to `-2 B'(a) dp₁ ∧ dp₂`. Pushing
-planar Lebesgue measure forward along `a / 2` (`TauCeti.map_volume_half_sq_add_sq`), its integral
-is `-2π (B(1) - B(0)) = -4π`. Precomposed with `z ↦ 2 z - 1` it gives a generalized loop of the
-unit square, of area `-4π`.
+stereographic projection of $`p / G(a)`. Writing $`\Phi(p) = (A(a) p, B(a))`, the identity
+$`A^2 a + B^2 = 1` and its derivative show that $`\Phi` pulls $`\sigma` back to
+$`-2 B'(a) dp_1 \land dp_2`. Pushing planar Lebesgue measure forward along $`a / 2`
+({name}`TauCeti.map_volume_half_sq_add_sq`), its integral is $`-2\pi (B(1) - B(0)) = -4\pi`.
+Precomposed with $`z \mapsto 2 z - 1` it gives a generalized loop of the unit square, of area
+$`-4\pi`.
 
-Its class generates `π₂(S²)`. The loop covers the complement of the north pole once, since `Φ` is
-injective on the open disc, so it has a generating Hurewicz class
-(`GenLoop.isIso_hurewicz_of_bijOn_toSphere`). By the Hurewicz theorem every class of `π₂(S²)` is an
-integer multiple of this one, and its area is the corresponding multiple of `-4π`.
+Its class generates $`\pi_2(S^2)`. The loop covers the complement of the north pole once, since
+$`\Phi` is injective on the open disc, so it has a generating Hurewicz class
+({name}`GenLoop.isIso_hurewicz_of_bijOn_toSphere`). By the Hurewicz theorem every class of
+$`\pi_2(S^2)` is an integer multiple of this one, and its area is the corresponding multiple of
+$`-4\pi`.
 
 ## Main definitions
 
-* `TauCeti.sphereAreaHom`: the area of the round two-sphere as a homomorphism on `H₂(S²; ℤ)`.
+* {forward}`TauCeti.sphereAreaHom`: the area of the round two-sphere as a homomorphism on
+  $`H_2(S^2; \mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.sphereIntegral_sphereAreaForm_injective`: a sphere class in `S²` is determined by its
-  area.
-* `TauCeti.range_sphereIntegral_sphereAreaForm`: the areas of the sphere classes in `S²` are the
-  multiples of `4π`.
-* `TauCeti.abs_sphereIntegral_sphereAreaForm_sphereGenLoop`: the tautological sphere has area
-  `±4π`.
-* `TauCeti.sphereAreaHom_hurewiczIntHom`: the area homomorphism on `H₂(S²; ℤ)` agrees with the
-  integral of `σ` on Hurewicz classes.
-* `TauCeti.abs_sphereAreaHom_hurewicz_sphereGenLoop`: its value on the generator of `H₂(S²; ℤ)`
-  is `±4π`.
+* {forward}`TauCeti.sphereIntegral_sphereAreaForm_injective`: a sphere class in $`S^2` is determined
+  by its area.
+* {forward}`TauCeti.range_sphereIntegral_sphereAreaForm`: the areas of the sphere classes in $`S^2`
+  are the multiples of $`4\pi`.
+* {forward}`TauCeti.abs_sphereIntegral_sphereAreaForm_sphereGenLoop`: the tautological sphere has
+  area $`\pm4\pi`.
+* {forward}`TauCeti.sphereAreaHom_hurewiczIntHom`: the area homomorphism on $`H_2(S^2; \mathbb{Z})`
+  agrees with the integral of $`\sigma` on Hurewicz classes.
+* {forward}`TauCeti.abs_sphereAreaHom_hurewicz_sphereGenLoop`: its value on the generator of
+  $`H_2(S^2; \mathbb{Z})` is $`\pm4\pi`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
-  Section 11.1 (the symplectic area of spherical classes and the Novikov ring of `CP¹`).
-* A. Hatcher, *Algebraic Topology*, Section 4.2 (the Hurewicz theorem).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
+  Section 11.1 (the symplectic area of spherical classes and the Novikov ring of $`\mathbb{CP}^1`).
+* A. Hatcher, _Algebraic Topology_, Section 4.2 (the Hurewicz theorem).
 -/
 
 public section
@@ -94,14 +102,14 @@ namespace TauCeti
 
 /-! ### The radial profile -/
 
-/-- The radial profile `G(a) = β(1 - a)`: positive for `a < 1`, zero for `a ≥ 1`, and `1` for
-`a ≤ 0`. -/
+/-- The radial profile $`G(a) = \beta(1 - a)`: positive for $`a < 1`, zero for $`a \ge 1`, and $`1`
+for $`a \le 0`. -/
 private def discProfile (a : ℝ) : ℝ := smoothTransition (1 - a)
 
-/-- The horizontal factor `A(a) = 2 G / (a + G²)` of the collapse map. -/
+/-- The horizontal factor $`A(a) = 2 G / (a + G^2)` of the collapse map. -/
 private def horizontalFactor (a : ℝ) : ℝ := 2 * discProfile a / (a + discProfile a ^ 2)
 
-/-- The height `B(a) = (a - G²) / (a + G²)` of the collapse map. -/
+/-- The height $`B(a) = (a - G^2) / (a + G^2)` of the collapse map. -/
 private def heightProfile (a : ℝ) : ℝ := (a - discProfile a ^ 2) / (a + discProfile a ^ 2)
 
 private theorem discProfile_of_nonpos {a : ℝ} (ha : a ≤ 0) : discProfile a = 1 :=
@@ -147,7 +155,7 @@ private theorem heightProfile_of_one_le {a : ℝ} (ha : 1 ≤ a) : heightProfile
 private theorem heightProfile_zero : heightProfile 0 = -1 := by
   simp [heightProfile, discProfile_of_nonpos le_rfl]
 
-/-- The derivative of `A² a + B² = 1`. -/
+/-- The derivative of $`A^2 a + B^2 = 1`. -/
 private theorem horizontalFactor_sq_add_deriv {a : ℝ} (ha : -1 < a) :
     horizontalFactor a ^ 2 + 2 * a * horizontalFactor a * deriv horizontalFactor a +
       2 * heightProfile a * deriv heightProfile a = 0 := by
@@ -195,7 +203,7 @@ private theorem continuousAt_deriv_heightProfile {a : ℝ} (ha : -1 < a) :
 
 /-! ### The collapse map of the plane onto the sphere -/
 
-/-- The squared Euclidean norm `p₁² + p₂²` of a point of the plane. -/
+/-- The squared Euclidean norm $`p_1^2 + p_2^2` of a point of the plane. -/
 private def radSq (p : ℝ × ℝ) : ℝ := p.1 ^ 2 + p.2 ^ 2
 
 private theorem radSq_nonneg (p : ℝ × ℝ) : 0 ≤ radSq p := by
@@ -205,7 +213,7 @@ private theorem radSq_nonneg (p : ℝ × ℝ) : 0 ≤ radSq p := by
 private theorem neg_one_lt_radSq (p : ℝ × ℝ) : -1 < radSq p := by
   linarith [radSq_nonneg p]
 
-/-- The collapse map `Φ(p) = (A(a) p, B(a))`, `a = p₁² + p₂²`, read in `ℝ³`. -/
+/-- The collapse map $`\Phi(p) = (A(a) p, B(a))`, $`a = p_1^2 + p_2^2`, read in $`\mathbb{R}^3`. -/
 private def collapseVec (p : ℝ × ℝ) : ℝ³ :=
   WithLp.toLp 2 ![horizontalFactor (radSq p) * p.1, horizontalFactor (radSq p) * p.2,
     heightProfile (radSq p)]
@@ -260,8 +268,8 @@ private theorem fderiv_collapseVec_apply (p v : ℝ × ℝ) :
       ContinuousLinearMap.coe_snd', smul_eq_mul, Fin.reduceFinMk, Matrix.cons_val] <;>
     ring
 
-/-- The triple product of the collapse map with two of its derivatives: `Φ` pulls the area form
-back to `-2 B'(a) dp₁ ∧ dp₂`. -/
+/-- The triple product of the collapse map with two of its derivatives: $`\Phi` pulls the area form
+back to $`-2 B'(a) dp_1 \land dp_2`. -/
 private theorem dotProduct_cross_fderiv_collapseVec (p v w : ℝ × ℝ) :
     (collapseVec p).ofLp ⬝ᵥ (fderiv ℝ collapseVec p v).ofLp ⨯₃ (fderiv ℝ collapseVec p w).ofLp =
       -2 * deriv heightProfile (radSq p) * (v.1 * w.2 - v.2 * w.1) := by
@@ -338,7 +346,7 @@ private theorem exists_collapse_eq {s : S²} (hs : s ≠ sphereNorthPole 2) :
 
 /-! ### The smooth sphere and its area -/
 
-/-- The affine map `z ↦ 2 z - 1`, carrying the unit square onto `[-1, 1]²`. -/
+/-- The affine map $`z \mapsto 2 z - 1`, carrying the unit square onto $`[-1, 1]^2`. -/
 private def squareCoord (z : ℝ × ℝ) : ℝ × ℝ := (2 * z.1 - 1, 2 * z.2 - 1)
 
 private theorem contDiff_squareCoord : ContDiff ℝ ∞ squareCoord :=
@@ -355,8 +363,8 @@ private theorem fderiv_squareCoord_apply (z w : ℝ × ℝ) :
   rw [h.fderiv]
   ext <;> simp
 
-/-- The smooth sphere `z ↦ Φ(2 z - 1)` of the plane; it sends the boundary of the unit square to the
-north pole. -/
+/-- The smooth sphere $`z \mapsto \Phi(2 z - 1)` of the plane; it sends the boundary of the unit
+square to the north pole. -/
 private def collapseSphere (z : ℝ × ℝ) : S² := collapse (squareCoord z)
 
 private theorem contMDiff_collapseSphere : ContMDiff 𝓘(ℝ, ℝ × ℝ) (𝓡 2) ∞ collapseSphere :=
@@ -401,7 +409,7 @@ private theorem integral_comp_squareCoord (f : ℝ × ℝ → ℝ) :
     Module.finrank_prod, Module.finrank_self, smul_eq_mul]
   norm_num
 
-/-- `∫₀^∞ B'(2 s) ds = (B(1) - B(0)) / 2 = 1`. -/
+/-- $`\int_0^\infty B'(2 s)\, ds = (B(1) - B(0)) / 2 = 1`. -/
 private theorem integral_deriv_heightProfile_two_mul :
     ∫ s in Ici (0 : ℝ), deriv heightProfile (2 * s) = 1 := by
   have hsplit : ∫ s in Ici (0 : ℝ), deriv heightProfile (2 * s) =
@@ -427,8 +435,8 @@ private theorem integral_deriv_heightProfile_two_mul :
     exact ((continuousAt_deriv_heightProfile (a := 2 * s) (by linarith [hs.1])).comp
       (continuous_const_mul 2).continuousAt).continuousWithinAt
 
-/-- `∫ B'(p₁² + p₂²) dp = 2π ∫₀^∞ B'(2 s) ds = 2π`: half the squared radius pushes planar Lebesgue
-measure forward to `2π` times Lebesgue measure on `[0, ∞)`. -/
+/-- $`\int B'(p_1^2 + p_2^2)\, dp = 2\pi \int_0^\infty B'(2 s)\, ds = 2\pi`: half the squared radius
+pushes planar Lebesgue measure forward to $`2\pi` times Lebesgue measure on $`[0, \infty)`. -/
 private theorem integral_deriv_heightProfile_radSq :
     ∫ p, deriv heightProfile (radSq p) = 2 * π := by
   have h (p : ℝ × ℝ) : deriv heightProfile (radSq p) =
@@ -441,7 +449,7 @@ private theorem integral_deriv_heightProfile_radSq :
     map_volume_half_sq_add_sq, integral_smul_measure, ENNReal.toReal_ofReal (by positivity),
     integral_deriv_heightProfile_two_mul, smul_eq_mul, mul_one]
 
-/-- **The smooth sphere has area `-4π`.** -/
+/-- *The smooth sphere has area $`-4\pi`.* -/
 private theorem rectangleIntegral_collapseSphere :
     rectangleIntegral sphereAreaForm.val collapseSphere (0, 0) (1, 1) = -4 * π := by
   rw [← IsSmoothForm.setIntegral_eq_rectangleIntegral (sphereAreaForm.isSmoothForm.of_le
@@ -463,9 +471,10 @@ private theorem norm_sq_le_radSq (p : ℝ × ℝ) : ‖p‖ ^ 2 ≤ radSq p := b
   · rw [max_eq_left h, sq_abs]
     nlinarith [sq_nonneg p.2]
 
-/-- A point of the cube `I²` as a point of the square `[-1, 1]²`, through the affine homeomorphism
-`TauCeti.cubeHomeomorphClosedBall` onto the closed unit ball of the sup norm and the isometry
-`IsometryEquiv.piFinTwo` from `Fin 2 → ℝ` to `ℝ × ℝ`. -/
+/-- A point of the cube $`I^2` as a point of the square $`[-1, 1]^2`, through the affine
+homeomorphism {name}`TauCeti.cubeHomeomorphClosedBall` onto the closed unit ball of the sup norm and
+the isometry {name}`IsometryEquiv.piFinTwo` from {lean}`Fin 2 → ℝ` to
+$`\mathbb{R} \times \mathbb{R}`. -/
 private def cubeSquare (y : Fin 2 → I) : ℝ × ℝ :=
   IsometryEquiv.piFinTwo (fun _ ↦ ℝ) (cubeHomeomorphClosedBall (Fin 2) y)
 
@@ -486,7 +495,7 @@ private theorem cubeSquare_injective : Function.Injective cubeSquare :=
   (IsometryEquiv.piFinTwo fun _ ↦ ℝ).injective.comp
     (Subtype.val_injective.comp (cubeHomeomorphClosedBall (Fin 2)).injective)
 
-/-- The generalized loop of the smooth sphere `collapseSphere`. -/
+/-- The generalized loop of the smooth sphere {name}`collapseSphere`. -/
 private def collapseLoop : Ω^ (Fin 2) S² (sphereNorthPole 2) :=
   ⟨⟨fun y ↦ collapse (cubeSquare y), continuous_collapse.comp continuous_cubeSquare⟩,
     fun y hy ↦ collapse_eq_sphereNorthPole_iff.2 (by
@@ -495,8 +504,8 @@ private def collapseLoop : Ω^ (Fin 2) S² (sphereNorthPole 2) :=
 private theorem collapseLoop_apply (y : Fin 2 → I) : collapseLoop y = collapse (cubeSquare y) :=
   (rfl)
 
-/-- `collapseLoop` covers the complement of the north pole once: off the boundary of the cube it is
-injective, and every other point of `S²` is the image of a point of the open disc. -/
+/-- {name}`collapseLoop` covers the complement of the north pole once: off the boundary of the cube
+it is injective, and every other point of $`S^2` is the image of a point of the open disc. -/
 private theorem bijOn_toSphere_collapseLoop :
     BijOn (GenLoop.toSphere collapseLoop) (GenLoop.toSphere collapseLoop ⁻¹' {sphereNorthPole 2}ᶜ)
       {sphereNorthPole 2}ᶜ := by
@@ -520,12 +529,12 @@ private theorem bijOn_toSphere_collapseLoop :
     · rwa [mem_preimage, GenLoop.toSphere_cubeToSphere, hy]
     · rw [GenLoop.toSphere_cubeToSphere, hy]
 
-/-! ### A generator of `π₂(S²)` and its area -/
+/-! ### A generator of $`\pi_2(S^2)` and its area -/
 
-/-- The class of `collapseLoop`, a generator of `π₂(S²)`. -/
+/-- The class of {name}`collapseLoop`, a generator of $`\pi_2(S^2)`. -/
 private def collapseClass : HomotopyGroup (Fin 2) S² (sphereNorthPole 2) := ⟦collapseLoop⟧
 
-/-- Every class of `π₂(S²)` is a unique integer multiple of `collapseClass`. -/
+/-- Every class of $`\pi_2(S^2)` is a unique integer multiple of {name}`collapseClass`. -/
 private theorem bijective_zmultiplesHom_collapseClass :
     Function.Bijective (zmultiplesHom (Additive (π_ 2 S² (sphereNorthPole 2)))
       (Additive.ofMul collapseClass)) :=
@@ -568,8 +577,8 @@ private theorem sphereIntegral_sphereAreaForm_eq_comp (x : S²) :
 
 /-! ### Main results -/
 
-/-- **A sphere class in the two-sphere is determined by its area.** The integral of the area form
-of `S²` over the second homotopy group is injective, at every base point. -/
+/-- *A sphere class in the two-sphere is determined by its area.* The integral of the area form
+of $`S^2` over the second homotopy group is injective, at every base point. -/
 theorem sphereIntegral_sphereAreaForm_injective (x : S²) :
     Function.Injective (sphereIntegral sphereAreaForm.val x) := by
   rw [sphereIntegral_sphereAreaForm_eq_comp]
@@ -580,7 +589,7 @@ theorem sphereIntegral_sphereAreaForm_injective (x : S²) :
   have hkm : k = m := by exact_mod_cast mul_left_cancel₀ (by positivity : -4 * π ≠ 0) hab
   rw [hkm]
 
-/-- **The areas of the sphere classes in the two-sphere are the multiples of `4π`**, at every base
+/-- *The areas of the sphere classes in the two-sphere are the multiples of $`4\pi`*, at every base
 point. -/
 theorem range_sphereIntegral_sphereAreaForm (x : S²) :
     Set.range (sphereIntegral sphereAreaForm.val x) = AddSubgroup.zmultiples (4 * π) := by
@@ -600,8 +609,8 @@ theorem range_sphereIntegral_sphereAreaForm (x : S²) :
     push_cast
     ring
 
-/-- **The tautological sphere has area `±4π`.** The class of `TauCeti.sphereGenLoop 2`, which
-generates `π₂(S²)`, has area `4π` or `-4π` for the area form of `S²`. -/
+/-- *The tautological sphere has area $`\pm4\pi`.* The class of {lean}`TauCeti.sphereGenLoop 2`,
+which generates $`\pi_2(S^2)`, has area $`4\pi` or $`-4\pi` for the area form of $`S^2`. -/
 theorem abs_sphereIntegral_sphereAreaForm_sphereGenLoop :
     |sphereIntegral sphereAreaForm.val (sphereNorthPole 2) ⟦sphereGenLoop 2⟧| = 4 * π := by
   -- Both classes generate `π₂(S²)` freely, so each is `±1` times the other.
@@ -622,25 +631,27 @@ theorem abs_sphereIntegral_sphereAreaForm_sphereGenLoop :
   rw [hS, abs_mul, abs_mul, abs_neg, abs_of_pos Real.pi_pos]
   rcases Int.eq_one_or_neg_one_of_mul_eq_one hkm with rfl | rfl <;> norm_num
 
-/-- **The area of the two-sphere on `H₂(S²; ℤ)`.** The integral of the area form of `S²` on
-`H₂(S²; ℤ)` (`TauCeti.homologySphereIntegralHom`), defined since the sphere is simply connected. It
-agrees with the integral of the area form on the Hurewicz class of every sphere, at every base point
-(`TauCeti.sphereAreaHom_hurewiczIntHom`). -/
+/-- *The area of the two-sphere on $`H_2(S^2; \mathbb{Z})`.* The integral of the area form of $`S^2`
+on $`H_2(S^2; \mathbb{Z})` ({name}`TauCeti.homologySphereIntegralHom`), defined since the sphere is
+simply connected. It agrees with the integral of the area form on the Hurewicz class of every
+sphere, at every base point ({forward}`TauCeti.sphereAreaHom_hurewiczIntHom`). -/
 def sphereAreaHom :
     ((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).obj (ModuleCat.of ℤ ℤ)).obj (TopCat.of S²) →+
       ℝ :=
   homologySphereIntegralHom isSmoothForm_sphereAreaForm mextDeriv_sphereAreaForm
 
-/-- **The area homomorphism of the two-sphere is the sphere integral on Hurewicz classes**, at
-every base point. This is the hypothesis under which the capped action of the area form descends to
-cap classes (`TauCeti.Floer.SphericalCapClass.action`). -/
+/-- *The area homomorphism of the two-sphere is the sphere integral on Hurewicz classes*, at every
+base point. This is the hypothesis under which the capped action of the area form descends to cap
+classes
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.Action")}`TauCeti.Floer.SphericalCapClass.action`).
+-/
 @[simp]
 theorem sphereAreaHom_hurewiczIntHom (x : S²) (a : Additive (HomotopyGroup (Fin 2) S² x)) :
     sphereAreaHom (hurewiczIntHom S² x 1 a) =
       sphereIntegralHom x isSmoothForm_sphereAreaForm mextDeriv_sphereAreaForm a :=
   homologySphereIntegralHom_hurewiczIntHom _ _ x a
 
-/-- **The generator of `H₂(S²; ℤ)` has area `±4π`.** -/
+/-- *The generator of $`H_2(S^2; \mathbb{Z})` has area $`\pm4\pi`.* -/
 theorem abs_sphereAreaHom_hurewicz_sphereGenLoop :
     |sphereAreaHom ((GenLoop.hurewicz (ModuleCat.of ℤ ℤ) (sphereGenLoop 2)).hom 1)| = 4 * π := by
   have h : (GenLoop.hurewicz (ModuleCat.of ℤ ℤ) (sphereGenLoop 2)).hom 1 =

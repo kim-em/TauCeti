@@ -8,63 +8,72 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.FixedLocus
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff.Topology
 import Mathlib.Topology.MetricSpace.Polish
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost complex structures with prescribed values on a set
 
-Transversality arguments for pseudoholomorphic curves perturb the almost complex structure only
-away from a prescribed region: near the ends of a symplectic manifold with cylindrical ends, on
-closed collars of a boundary, or on a neighbourhood of a seam or of a submanifold where a
-structure has already been chosen. The parameter space of such an argument is the set
-`TauCeti.ContMDiffAlmostComplexStructure.fixedOn J₀ S` of the `Cⁿ` almost complex structures equal
-to a given structure `J₀` at every point of a set `S`. To prescribe the structure near a closed
-set `A`, take for `S` an open neighbourhood of `A`; for `S = univ` the set is the single structure
-`J₀` (`TauCeti.ContMDiffAlmostComplexStructure.fixedOn_univ`).
+Transversality arguments for pseudoholomorphic curves perturb the almost complex structure only away
+from a prescribed region: near the ends of a symplectic manifold with cylindrical ends, on closed
+collars of a boundary, or on a neighbourhood of a seam or of a submanifold where a structure has
+already been chosen. The parameter space of such an argument is the set
+{forward_lean}`TauCeti.ContMDiffAlmostComplexStructure.fixedOn J₀ S` of the $`C^n` almost complex
+structures equal to a given structure $`J_0` at every point of a set $`S`. To prescribe the
+structure near a closed set $`A`, take for $`S` an open neighbourhood of $`A`; for
+{forward_lean}`(S : Set _) = Set.univ` the set is the single structure $`J_0`
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.fixedOn_univ`).
 
 It is the preimage, under the endomorphism section, of the closed affine subspace of the sections
-equal to that of `J₀` on `S` (`ContMDiffSection.fixedOn`,
-`TauCeti.ContMDiffAlmostComplexStructure.fixedOn_eq_preimage`). It is closed for the `Cⁿ` topology
-of any covering frame system (`TauCeti.ContMDiffAlmostComplexStructure.isClosed_fixedOn`), so on a
-Lindelöf manifold with finite-dimensional model it is completely metrizable and a Baire space
-(`TauCeti.ContMDiffAlmostComplexStructure.isCompletelyMetrizableSpace_fixedOn`,
-`TauCeti.ContMDiffAlmostComplexStructure.baireSpace_fixedOn`). For a nondegenerate smooth two-form
-`σ`, the structures tamed by `σ` and those compatible with `σ` form `G_δ` sets, so their
-intersections with `fixedOn J₀ S` are completely metrizable Baire spaces as well
-(`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_tames_fixedOn`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_compatible_fixedOn`). These are the parameter
-spaces of tame and of compatible `Cⁿ` structures with prescribed values. Their charts, the Cayley
-charts restricted to the sections vanishing on `S`, are in
-`TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.FixedLocus`.
+equal to that of $`J_0` on $`S` ({name}`ContMDiffSection.fixedOn`,
+{forward}`TauCeti.ContMDiffAlmostComplexStructure.fixedOn_eq_preimage`). It is closed for the $`C^n`
+topology of any covering frame system
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.isClosed_fixedOn`), so on a Lindelöf manifold
+with finite-dimensional model it is completely metrizable and a Baire space
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.isCompletelyMetrizableSpace_fixedOn`,
+{forward}`TauCeti.ContMDiffAlmostComplexStructure.baireSpace_fixedOn`). For a nondegenerate smooth
+two-form $`\sigma`, the structures tamed by $`\sigma` and those compatible with $`\sigma` form
+$`G_{\delta}` sets, so their intersections with
+{forward_lean (ns := TauCeti.ContMDiffAlmostComplexStructure)}`fixedOn J₀ S` are completely
+metrizable Baire spaces as well
+({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_tames_fixedOn`,
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_compatible_fixedOn`). These are the
+parameter spaces of tame and of compatible $`C^n` structures with prescribed values. Their charts,
+the Cayley charts restricted to the sections vanishing on $`S`, are in
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.FixedLocus`.
 
-The construction adapts the formalization of the Riemannian metrics with prescribed values on a
-set, `Bundle.ContMDiffRiemannianMetric.fixedOn` in
-`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.FixedLocus`, to almost complex structures.
+The construction adapts the formalization of the Riemannian metrics with prescribed values on a set,
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Riemannian.FixedLocus")}`Bundle.ContMDiffRiemannianMetric.fixedOn`
+in {module -checked}`TauCeti.Geometry.Manifold.VectorBundle.Riemannian.FixedLocus`, to almost
+complex structures.
 
 ## Main definitions
 
-* `TauCeti.ContMDiffAlmostComplexStructure.fixedOn J₀ S`: the `Cⁿ` almost complex structures equal
-  to `J₀` on `S`.
+* {forward_lean}`TauCeti.ContMDiffAlmostComplexStructure.fixedOn J₀ S`: the $`C^n` almost complex
+  structures equal to $`J_0` on $`S`.
 
 ## Main results
 
-* `TauCeti.ContMDiffAlmostComplexStructure.fixedOn_eq_preimage`: these are the structures whose
-  endomorphism section is equal to that of `J₀` on `S`.
-* `TauCeti.ContMDiffAlmostComplexStructure.fixedOn_univ`: prescribing the values everywhere leaves
-  only `J₀`.
-* `TauCeti.ContMDiffAlmostComplexStructure.isClosed_fixedOn`: `fixedOn J₀ S` is closed in the `Cⁿ`
-  topology.
-* `TauCeti.ContMDiffAlmostComplexStructure.isCompletelyMetrizableSpace_fixedOn`,
-  `TauCeti.ContMDiffAlmostComplexStructure.baireSpace_fixedOn`: on a Lindelöf manifold with
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.fixedOn_eq_preimage`: these are the structures
+  whose endomorphism section is equal to that of $`J_0` on $`S`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.fixedOn_univ`: prescribing the values everywhere
+  leaves only $`J_0`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isClosed_fixedOn`:
+  {forward_lean (ns := TauCeti.ContMDiffAlmostComplexStructure)}`fixedOn J₀ S` is closed in the
+  $`C^n` topology.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isCompletelyMetrizableSpace_fixedOn`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructure.baireSpace_fixedOn`: on a Lindelöf manifold with
   finite-dimensional model, it is completely metrizable, hence a Baire space.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isCompletelyMetrizableSpace_tames_fixedOn`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_tames_fixedOn`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.isCompletelyMetrizableSpace_compatible_fixedOn`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_compatible_fixedOn`: so are its tame and its
-  compatible structures.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isCompletelyMetrizableSpace_tames_fixedOn`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_tames_fixedOn`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isCompletelyMetrizableSpace_compatible_fixedOn`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_compatible_fixedOn`: so are its tame
+  and its compatible structures.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.2
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.2
   (spaces of almost complex structures of finite regularity).
 -/
 
@@ -85,8 +94,8 @@ namespace ContMDiffAlmostComplexStructure
 
 /-! ### Structures with prescribed values on a set -/
 
-/-- The `Cⁿ` almost complex structures equal to the structure `J₀` at every point of the set
-`S`. -/
+/-- The $`C^n` almost complex structures equal to the structure {lean}`J₀` at every point of the set
+{lean}`S`. -/
 def fixedOn (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     Set (ContMDiffAlmostComplexStructure I n M) :=
   {J | ∀ x ∈ S, J.toEndomorphism x = J₀.toEndomorphism x}
@@ -100,20 +109,20 @@ theorem self_mem_fixedOn (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set
     J₀ ∈ fixedOn J₀ S :=
   fun _ _ ↦ rfl
 
-/-- Equality on `S` is symmetric. -/
+/-- Equality on {lean}`S` is symmetric. -/
 theorem mem_fixedOn_comm {J₀ J : ContMDiffAlmostComplexStructure I n M} {S : Set M} :
     J ∈ fixedOn J₀ S ↔ J₀ ∈ fixedOn J S :=
   forall₂_congr fun _ _ ↦ eq_comm
 
-/-- The structures equal to `J₀` on `S` are the structures whose endomorphism section is equal to
-that of `J₀` on `S`. -/
+/-- The structures equal to {lean}`J₀` on {lean}`S` are the structures whose endomorphism section is
+equal to that of {lean}`J₀` on {lean}`S`. -/
 theorem fixedOn_eq_preimage (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     fixedOn J₀ S =
       toEndomorphism ⁻¹' (ContMDiffSection.fixedOn J₀.toEndomorphism S : Set _) := by
   ext J
   simp
 
-/-- Prescribing the values everywhere leaves only `J₀`. -/
+/-- Prescribing the values everywhere leaves only {lean}`J₀`. -/
 @[simp]
 theorem fixedOn_univ (J₀ : ContMDiffAlmostComplexStructure I n M) : fixedOn J₀ univ = {J₀} := by
   ext J
@@ -136,7 +145,7 @@ theorem fixedOn_union (J₀ : ContMDiffAlmostComplexStructure I n M) (S T : Set 
   rw [fixedOn_eq_preimage, ContMDiffSection.fixedOn_union, AffineSubspace.coe_inf, preimage_inter,
     ← fixedOn_eq_preimage, ← fixedOn_eq_preimage]
 
-/-- Any structure equal to `J₀` on `S` prescribes the same values on `S`. -/
+/-- Any structure equal to {lean}`J₀` on {lean}`S` prescribes the same values on {lean}`S`. -/
 theorem fixedOn_eq_of_mem {J₀ J₁ : ContMDiffAlmostComplexStructure I n M} {S : Set M}
     (h : J₁ ∈ fixedOn J₀ S) : fixedOn J₁ S = fixedOn J₀ S := by
   rw [fixedOn_eq_preimage, fixedOn_eq_preimage,
@@ -150,8 +159,8 @@ variable {ι : Type*}
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- For a covering frame system, the `Cⁿ` almost complex structures equal to `J₀` on a set form a
-closed set in the `Cⁿ` topology. -/
+/-- For a covering frame system, the $`C^n` almost complex structures equal to {lean}`J₀` on a set
+form a closed set in the $`C^n` topology. -/
 theorem isClosed_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i) (J₀ : ContMDiffAlmostComplexStructure I n M)
     (S : Set M) :
     let _ := frameTopology (n := n) e U hU
@@ -164,9 +173,9 @@ theorem isClosed_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i) (J₀ : ContMDiffAlm
 
 variable [FiniteDimensional ℝ E] [LindelofSpace M]
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures equal
-to `J₀` on a set form a completely metrizable space for the `Cⁿ` topology of any covering frame
-system. -/
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures equal
+to {lean}`J₀` on a set form a completely metrizable space for the $`C^n` topology of any covering
+frame system. -/
 theorem isCompletelyMetrizableSpace_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     let _ := frameTopology (n := n) e U hU
@@ -175,9 +184,9 @@ theorem isCompletelyMetrizableSpace_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
   have := isCompletelyMetrizableSpace_frameTopology (n := n) e U hU hcover
   exact (isClosed_fixedOn e U hU hcover J₀ S).isCompletelyMetrizableSpace
 
-/-- **Structures with prescribed values form a Baire space.** On a Lindelöf manifold with
-finite-dimensional model, the `Cⁿ` almost complex structures equal to `J₀` on a set form a Baire
-space for the `Cⁿ` topology of any covering frame system. -/
+/-- *Structures with prescribed values form a Baire space.* On a Lindelöf manifold with
+finite-dimensional model, the $`C^n` almost complex structures equal to {lean}`J₀` on a set form a
+Baire space for the $`C^n` topology of any covering frame system. -/
 theorem baireSpace_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     let _ := frameTopology (n := n) e U hU
@@ -202,9 +211,9 @@ variable {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
   [FiniteDimensional ℝ E] [LindelofSpace M]
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures tamed
-by a nondegenerate smooth two-form and equal to `J₀` on a set form a completely metrizable space
-for the `Cⁿ` topology of any covering frame system. -/
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures tamed
+by a nondegenerate smooth two-form and equal to {lean}`J₀` on a set form a completely metrizable
+space for the $`C^n` topology of any covering frame system. -/
 theorem isCompletelyMetrizableSpace_tames_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     let _ := frameTopology (n := n) e U hU
@@ -217,9 +226,9 @@ theorem isCompletelyMetrizableSpace_tames_fixedOn (hcover : ∀ x, ∃ i, x ∈ 
     ((isGδ_setOf_tames_frameTopology e U hU hσ hcover).inter
       (isClosed_fixedOn e U hU hcover J₀ S).isGδ)
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures
-compatible with a nondegenerate smooth two-form and equal to `J₀` on a set form a completely
-metrizable space for the `Cⁿ` topology of any covering frame system. -/
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures
+compatible with a nondegenerate smooth two-form and equal to {lean}`J₀` on a set form a completely
+metrizable space for the $`C^n` topology of any covering frame system. -/
 theorem isCompletelyMetrizableSpace_compatible_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     let _ := frameTopology (n := n) e U hU
@@ -233,10 +242,10 @@ theorem isCompletelyMetrizableSpace_compatible_fixedOn (hcover : ∀ x, ∃ i, x
     ((isGδ_setOf_compatible_frameTopology e U hU hσ hcover).inter
       (isClosed_fixedOn e U hU hcover J₀ S).isGδ)
 
-/-- **Tame structures with prescribed values form a Baire space.** On a Lindelöf manifold with
-finite-dimensional model, the `Cⁿ` almost complex structures tamed by a nondegenerate smooth
-two-form and equal to `J₀` on a set form a Baire space for the `Cⁿ` topology of any covering frame
-system. -/
+/-- *Tame structures with prescribed values form a Baire space.* On a Lindelöf manifold with
+finite-dimensional model, the $`C^n` almost complex structures tamed by a nondegenerate smooth
+two-form and equal to {lean}`J₀` on a set form a Baire space for the $`C^n` topology of any covering
+frame system. -/
 theorem baireSpace_tames_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     let _ := frameTopology (n := n) e U hU
@@ -246,10 +255,10 @@ theorem baireSpace_tames_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
   have := isCompletelyMetrizableSpace_tames_fixedOn hσ e U hU hcover J₀ S
   infer_instance
 
-/-- **Compatible structures with prescribed values form a Baire space.** On a Lindelöf manifold
-with finite-dimensional model, the `Cⁿ` almost complex structures compatible with a nondegenerate
-smooth two-form and equal to `J₀` on a set form a Baire space for the `Cⁿ` topology of any covering
-frame system. -/
+/-- *Compatible structures with prescribed values form a Baire space.* On a Lindelöf manifold with
+finite-dimensional model, the $`C^n` almost complex structures compatible with a nondegenerate
+smooth two-form and equal to {lean}`J₀` on a set form a Baire space for the $`C^n` topology of any
+covering frame system. -/
 theorem baireSpace_compatible_fixedOn (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M) (S : Set M) :
     let _ := frameTopology (n := n) e U hU

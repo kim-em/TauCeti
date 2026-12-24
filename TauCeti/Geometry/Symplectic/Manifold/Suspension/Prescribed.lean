@@ -8,86 +8,97 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Extension
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Seam.Family
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seam-compatible families with prescribed values on closed regions
 
-Let `φ` be a diffeomorphism of a finite-dimensional manifold `M` with nondegenerate two-form `σ`,
-let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its mapping torus and `X_φ = (ℝ / ℤ)_s × Y_φ`,
-with covering map `q : (ℝ × ℝ) × M → X_φ`, `((s, t), x) ↦ ([s], [t, x])`
-(`TauCeti.SmoothMappingTorus.suspensionCover`). A block almost complex structure on `X_φ` descends
-from a *vertical family* `K_((s,t),x)` of complex structures on `T_x M` which is smooth, periodic in
-`s` and satisfies the seam identity `dφ⁻¹ ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹`
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
+Let $`\varphi` be a diffeomorphism of a finite-dimensional manifold $`M` with nondegenerate two-form
+$`\sigma`, let $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its
+mapping torus and $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`, with covering map
+$`q : (\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`, $`((s, t), x) \mapsto ([s], [t, x])`
+({name}`TauCeti.SmoothMappingTorus.suspensionCover`). A block almost complex structure on
+$`X_{\varphi}` descends from a _vertical family_ $`K_{(s,t),x}` of complex structures on $`T_x M`
+which is smooth, periodic in $`s` and satisfies the seam identity
+$`d\varphi^{-1} \circ K_{((s, t), x)} = K_{((s, t + 1), \varphi^{-1}(x))} \circ d\varphi^{-1}`
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
 
 This file builds such families relative to prescribed data, for families depending on a parameter
-`λ` in a manifold `Λ`. The data are:
+$`\lambda` in a manifold $`\Lambda`. The data are:
 
-* a *background* family `K₀ λ`: jointly smooth in `(λ, ((s, t), x))`, periodic, seam-compatible
-  and `σ`-compatible everywhere, for instance the families built from one compatible structure by
-  `TauCeti.SmoothMappingTorus.seamFamily`;
-* an open set `U ⊆ Λ × X_φ` and a *prescribed* family `K₁ λ` which is jointly smooth,
-  `σ`-compatible, periodic and seam-compatible only over the preimage of `U` under
-  `(λ, p) ↦ (λ, q p)`. Over that preimage the seam identity holds on an open set, so the prescribed
-  data match across the seam to every order.
+* a _background_ family $`K_0(\lambda)`: jointly smooth in $`(\lambda, ((s, t), x))`, periodic,
+  seam-compatible and $`\sigma`-compatible everywhere, for instance the families built from one
+  compatible structure by {name}`TauCeti.SmoothMappingTorus.seamFamily`;
+* an open set $`U \subseteq \Lambda \times X_{\varphi}` and a _prescribed_ family $`K_1(\lambda)`
+  which is jointly smooth, $`\sigma`-compatible, periodic and seam-compatible only over the preimage
+  of $`U` under $`(\lambda, p) \mapsto (\lambda, q(p))`. Over that preimage the seam identity holds
+  on an open set, so the prescribed data match across the seam to every order.
 
-A closed region `A ⊆ U` of `Λ × X_φ` can be of the form `F × X_φ` for a closed face `F` of the
-parameter space, of the form `Λ × C` for a closed region `C` of `X_φ`, or a union of such sets;
+A closed region $`A \subseteq U` of $`\Lambda \times X_{\varphi}` can be of the form
+$`F \times X_{\varphi}` for a closed face $`F` of the parameter space, of the form
+$`\Lambda \times C` for a closed region $`C` of $`X_{\varphi}`, or a union of such sets;
 prescriptions on several regions which agree on the overlaps of their open neighbourhoods form one
 prescribed family on the union of those neighbourhoods.
 
-Given a smooth cutoff `ρ : Λ × X_φ → [0, 1]` with topological support in `U`, the family
+Given a smooth cutoff $`\rho : \Lambda \times X_{\varphi} \to [0, 1]` with topological support in
+$`U`, the family
 
-`K λ p = cayleyInterp (K₀ λ p) (ρ (λ, q p)) (K₁ λ p)` over the preimage of `U`, `K₀ λ p` elsewhere,
+$`K(\lambda, p) = \operatorname{cayleyInterp}(K_0(\lambda, p), \rho(\lambda, q(p)), K_1(\lambda, p))`
+over the preimage of $`U`, $`K_0(\lambda, p)` elsewhere,
 
 interpolates in the compatible Cayley chart centred at the background structure
-(`TauCeti.SymplecticForm.Compatible.cayleyInterp`), which keeps every value `σ`-compatible. It is
-the cutoff interpolation `TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp` along
-`(λ, ((s, t), x)) ↦ x`, shared with the extension of compatible structures on `M`. It is
-jointly smooth, because the Cayley interpolation is a rational expression in its endpoints
-(`TauCeti.cayleyPathFormula`). It is periodic and seam-compatible, because the cutoff is pulled
-back from the quotient and the Cayley interpolation commutes with conjugation by the linear
-isomorphisms `dφ⁻¹`. It equals `K₁` where `ρ = 1` and `K₀` where `ρ = 0`
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_cutoff`). The construction only uses
-that the preimage of `U` and the pulled back cutoff are invariant under the deck transformations,
-so it is carried out on `Λ × ((ℝ × ℝ) × M)` for any invariant open set and cutoff, and for a
-diffeomorphism `Φ λ` varying with the parameter
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff`). On a Hausdorff
-second-countable finite-dimensional parameter manifold, with `M` second-countable, a closed set
-`A ⊆ U` of `Λ × X_φ` admits such a cutoff equal to one exactly on `A`
-(`IsClosed.exists_contMDiff_tsupport_subset_eq_one_iff`), so the family equals `K₁` over `A` and
-`K₀` outside `U`
-(`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn`). Descending, the block structures `J λ` on
-`X_φ` depend smoothly on `λ`, are compatible with `Ω = ds ∧ dt + σ_v` when `φ` preserves `σ`, and
-have vertical part `K₁` over `A` and `K₀` outside `U` and wherever `K₁` is `K₀`
-(`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`).
+({name}`TauCeti.SymplecticForm.Compatible.cayleyInterp`), which keeps every value
+$`\sigma`-compatible. It is the cutoff interpolation
+{name}`TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp` along
+$`(\lambda, ((s, t), x)) \mapsto x`, shared with the extension of compatible structures on $`M`. It
+is jointly smooth, because the Cayley interpolation is a rational expression in its endpoints
+({name}`TauCeti.cayleyPathFormula`). It is periodic and seam-compatible, because the cutoff is
+pulled back from the quotient and the Cayley interpolation commutes with conjugation by the linear
+isomorphisms $`d\varphi^{-1}`. It equals $`K_1` where $`\rho = 1` and $`K_0` where $`\rho = 0`
+({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_cutoff`). The construction only
+uses that the preimage of $`U` and the pulled back cutoff are invariant under the deck
+transformations, so it is carried out on $`\Lambda \times ((\mathbb{R} \times \mathbb{R}) \times M)`
+for any invariant open set and cutoff, and for a diffeomorphism $`\Phi(\lambda)` varying with the
+parameter ({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff`). On a
+Hausdorff second-countable finite-dimensional parameter manifold, with $`M` second-countable, a
+closed set $`A \subseteq U` of $`\Lambda \times X_{\varphi}` admits such a cutoff equal to one
+exactly on $`A` ({name}`IsClosed.exists_contMDiff_tsupport_subset_eq_one_iff`), so the family equals
+$`K_1` over $`A` and $`K_0` outside $`U`
+({forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn`). Descending, the block structures
+$`J(\lambda)` on $`X_{\varphi}` depend smoothly on $`\lambda`, are compatible with
+$`\Omega = ds \land dt + \sigma_v` when $`\varphi` preserves $`\sigma`, and have vertical part
+$`K_1` over $`A` and $`K_0` outside $`U` and wherever $`K_1` is $`K_0`
+({forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`).
 
-No `φ`-invariant structure is needed, and the prescribed family need not extend smoothly beyond
-`U`.
+No $`\varphi`-invariant structure is needed, and the prescribed family need not extend smoothly
+beyond $`U`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff`: a periodic,
-  seam-compatible, `σ`-compatible smooth family equal to the prescribed one where a given
-  deck-invariant cutoff on `Λ × ((ℝ × ℝ) × M)` is one and to the background where it vanishes.
-  `TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff_of_contMDiffOn` is
-  its form for data that are jointly smooth only on an open set, such as a slab of times.
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_cutoff`: a periodic, seam-compatible,
-  `σ`-compatible smooth family equal to the prescribed one where a given cutoff is one and to the
-  background where it vanishes.
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn`: the same for a closed region of
-  `Λ × X_φ`, constructing the cutoff.
-* `TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn_seamFamily`: the same with background
-  the seam path construction from a smooth family of compatible structures on `M`.
-* `TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`: the descended
-  compatible block structures on `X_φ` with prescribed vertical part over a closed region.
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff`: a periodic,
+  seam-compatible, $`\sigma`-compatible smooth family equal to the prescribed one where a given
+  deck-invariant cutoff on $`\Lambda \times ((\mathbb{R} \times \mathbb{R}) \times M)` is one and to
+  the background where it vanishes.
+  {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_invariant_cutoff_of_contMDiffOn`
+  is its form for data that are jointly smooth only on an open set, such as a slab of times.
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eq_of_cutoff`: a periodic,
+  seam-compatible, $`\sigma`-compatible smooth family equal to the prescribed one where a given
+  cutoff is one and to the background where it vanishes.
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn`: the same for a closed region of
+  $`\Lambda \times X_{\varphi}`, constructing the cutoff.
+* {forward}`TauCeti.SmoothMappingTorus.exists_verticalFamily_eqOn_seamFamily`: the same with
+  background the seam path construction from a smooth family of compatible structures on $`M`.
+* {forward}`TauCeti.SmoothMappingTorus.exists_suspensionAlmostComplexStructure_eqOn`: the descended
+  compatible block structures on $`X_{\varphi}` with prescribed vertical part over a closed region.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition,
   Sections 2.5 and 4.1 (compatible Cayley charts and relative extension of compatible
   structures).
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
   symplectic mapping tori).
 -/
@@ -115,8 +126,9 @@ variable {Φ : Λ → M ≃ₘ⟮I, I⟯ M}
   (hK₁c : ∀ l p, (l, p) ∈ V → (hσn.symplecticFormAt p.2).Compatible (K₁ l p))
   (ρ : Λ × ((ℝ × ℝ) × M) → ℝ) (hρ : ∀ r, ρ r ∈ Icc 0 1)
 
-/-- The cutoff interpolation `TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp` along
-`(λ, ((s, t), x)) ↦ x`, over `V` and with weight `ρ`, curried in the parameter. -/
+/-- The cutoff interpolation {name}`TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp` along
+$`(\lambda, ((s, t), x)) \mapsto x`, over {lean}`V` and with weight {lean}`ρ`, curried in the
+parameter. -/
 private def cutoffFamily (l : Λ) (p : (ℝ × ℝ) × M) :
     AlmostComplexStructure (TangentSpace I p.2) :=
   hσn.cutoffInterp (f := fun r : Λ × ((ℝ × ℝ) × M) ↦ r.2.2) (W := V) (fun r ↦ hK₀c r.1 r.2)
@@ -154,8 +166,8 @@ private theorem cutoffFamily_of_eq {l : Λ} {p : (ℝ × ℝ) × M}
     cutoffFamily hσn hK₀c hK₁c ρ hρ l p = K₀ l p :=
   hσn.cutoffInterp_of_eq _ _ _ _ (n := (l, p)) h
 
-/-- Over `V`, the cutoff family acts by the Cayley path expression in the operators of `K₀` and
-`K₁`. -/
+/-- Over {lean}`V`, the cutoff family acts by the Cayley path expression in the operators of
+{lean}`K₀` and {lean}`K₁`. -/
 private theorem cutoffFamily_apply_of_mem {l : Λ} {p : (ℝ × ℝ) × M} (h : (l, p) ∈ V)
     (v : TangentSpace I p.2) :
     cutoffFamily hσn hK₀c hK₁c ρ hρ l p v =
@@ -165,7 +177,7 @@ private theorem cutoffFamily_apply_of_mem {l : Λ} {p : (ℝ × ℝ) × M} (h : 
   unfold cutoffFamily
   exact DFunLike.congr_fun (hσn.toContinuousLinearMap_cutoffInterp _ _ _ _ (n := (l, p)) h) v
 
-/-- The cutoff family is periodic in `s`. -/
+/-- The cutoff family is periodic in $`s`. -/
 private theorem cutoffFamily_add_fst
     (hVs : ∀ l (p : (ℝ × ℝ) × M), (l, (p.1 + (1, 0), p.2)) ∈ V ↔ (l, p) ∈ V)
     (hρs : ∀ l (p : (ℝ × ℝ) × M), ρ (l, (p.1 + (1, 0), p.2)) = ρ (l, p))
@@ -184,7 +196,7 @@ private theorem cutoffFamily_add_fst
   · rw [cutoffFamily_of_notMem hσn hK₀c hK₁c ρ hρ (mt (hVs l p).1 h),
       cutoffFamily_of_notMem hσn hK₀c hK₁c ρ hρ h, hs₀ l p]
 
-/-- The cutoff family satisfies the seam identity of `Φ λ`. -/
+/-- The cutoff family satisfies the seam identity of $`\Phi(\lambda)`. -/
 private theorem mfderiv_symm_cutoffFamily
     (hVt : ∀ l (p : (ℝ × ℝ) × M), (l, (p.1 + (0, 1), (Φ l).symm p.2)) ∈ V ↔ (l, p) ∈ V)
     (hρt : ∀ l (p : (ℝ × ℝ) × M), ρ (l, (p.1 + (0, 1), (Φ l).symm p.2)) = ρ (l, p))
@@ -215,8 +227,8 @@ private theorem mfderiv_symm_cutoffFamily
 variable {EΛ HΛ : Type*} [NormedAddCommGroup EΛ] [NormedSpace ℝ EΛ] [TopologicalSpace HΛ]
   {IΛ : ModelWithCorners ℝ EΛ HΛ} [TopologicalSpace Λ] [ChartedSpace HΛ Λ]
 
-/-- The cutoff family is jointly smooth in the parameter and the point on every open set `S` where
-the background is, and where the prescribed family is over `V`. -/
+/-- The cutoff family is jointly smooth in the parameter and the point on every open set {lean}`S`
+where the background is, and where the prescribed family is over {lean}`V`. -/
 private theorem contMDiffOn_cutoffFamily (hV : IsOpen V) {S : Set (Λ × ((ℝ × ℝ) × M))}
     (hS : IsOpen S)
     (hK₀ : ContMDiffOn (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -238,19 +250,21 @@ private theorem contMDiffOn_cutoffFamily (hV : IsOpen V) {S : Set (Λ × ((ℝ �
     (hsρ r) hsupp).contMDiffWithinAt
 
 include hK₀c hK₁c hρ in
-/-- **Relative seam-compatible families from an invariant cutoff, smooth on an open set.** Let
-`Φ λ` be diffeomorphisms of `M`. Let `K₀ λ` be a background family of vertical structures,
-periodic in `s`, satisfying the seam identity of `Φ λ` and `σ`-compatible, and let `K₁ λ` be a
-prescribed family with these properties over an open set `V ⊆ Λ × ((ℝ × ℝ) × M)` invariant under
-the deck transformations `((s, t), x) ↦ ((s + 1, t), x)` and
-`((s, t), x) ↦ ((s, t + 1), (Φ λ)⁻¹ x)`. Let `S` be an open set on which `K₀` is jointly smooth
-in `(λ, ((s, t), x))`, and over whose intersection with `V` the prescribed family is. For a
-smooth cutoff `ρ` with values in `[0, 1]`, invariant under the same deck transformations and with
-topological support in `V`, there is a family `K λ`, periodic, seam-compatible and
-`σ`-compatible everywhere and jointly smooth on `S`, equal to `K₁` where `ρ` is one and to `K₀`
-where `ρ` vanishes, and equal to `K₀` wherever `K₁` already is. The set `S` need not be
-invariant: for a diffeomorphism `Φ λ` varying with the parameter, the background may be jointly
-smooth only on a slab of times. -/
+/-- *Relative seam-compatible families from an invariant cutoff, smooth on an open set.* Let
+$`\Phi(\lambda)` be diffeomorphisms of {lean}`M`. Let $`K_0(\lambda)` be a background family of
+vertical structures, periodic in $`s`, satisfying the seam identity of $`\Phi(\lambda)` and
+{lean}`σ`-compatible, and let $`K_1(\lambda)` be a prescribed family with these properties over an
+open set $`V \subseteq \Lambda \times ((\mathbb{R} \times \mathbb{R}) \times M)` invariant under the
+deck transformations $`((s, t), x) \mapsto ((s + 1, t), x)` and
+$`((s, t), x) \mapsto ((s, t + 1), \Phi(\lambda)^{-1}(x))`. Let {lean}`S` be an open set on which
+{lean}`K₀` is jointly smooth in $`(\lambda, ((s, t), x))`, and over whose intersection with
+{lean}`V` the prescribed family is. For a smooth cutoff {lean}`ρ` with values in $`[0, 1]`,
+invariant under the same deck transformations and with topological support in {lean}`V`, there is a
+family $`K(\lambda)`, periodic, seam-compatible and {lean}`σ`-compatible everywhere and jointly
+smooth on {lean}`S`, equal to {lean}`K₁` where {lean}`ρ` is one and to {lean}`K₀` where {lean}`ρ`
+vanishes, and equal to {lean}`K₀` wherever {lean}`K₁` already is. The set {lean}`S` need not be
+invariant: for a diffeomorphism $`\Phi(\lambda)` varying with the parameter, the background may be
+jointly smooth only on a slab of times. -/
 theorem exists_verticalFamily_eq_of_invariant_cutoff_of_contMDiffOn
     {S : Set (Λ × ((ℝ × ℝ) × M))} (hS : IsOpen S)
     (hK₀ : ContMDiffOn (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
@@ -298,16 +312,19 @@ theorem exists_verticalFamily_eq_of_invariant_cutoff_of_contMDiffOn
     fun _ _ ↦ cutoffFamily_of_eq hσn hK₀c hK₁c ρ hρ⟩
 
 include hK₀c hK₁c hρ in
-/-- **Relative seam-compatible families from an invariant cutoff.** Let `Φ λ` be diffeomorphisms
-of `M`. Let `K₀ λ` be a background family of vertical structures, jointly smooth in
-`(λ, ((s, t), x))`, periodic in `s`, satisfying the seam identity of `Φ λ` and `σ`-compatible,
-and let `K₁ λ` be a prescribed family with these properties over an open set
-`V ⊆ Λ × ((ℝ × ℝ) × M)` invariant under the deck transformations `((s, t), x) ↦ ((s + 1, t), x)`
-and `((s, t), x) ↦ ((s, t + 1), (Φ λ)⁻¹ x)`. For a smooth cutoff `ρ` with values in `[0, 1]`,
-invariant under the same deck transformations and with topological support in `V`, there is a
-family `K λ` with all these properties everywhere, equal to `K₁` where `ρ` is one and to `K₀`
-where `ρ` vanishes, and equal to `K₀` wherever `K₁` already is. The construction stays on
-`Λ × ((ℝ × ℝ) × M)`, so no separation or local compactness of `M` is needed. -/
+/-- *Relative seam-compatible families from an invariant cutoff.* Let $`\Phi(\lambda)` be
+diffeomorphisms of {lean}`M`. Let $`K_0(\lambda)` be a background family of vertical structures,
+jointly smooth in $`(\lambda, ((s, t), x))`, periodic in $`s`, satisfying the seam identity of
+$`\Phi(\lambda)` and {lean}`σ`-compatible, and let $`K_1(\lambda)` be a prescribed family with these
+properties over an open set $`V \subseteq \Lambda \times ((\mathbb{R} \times \mathbb{R}) \times M)`
+invariant under the deck transformations $`((s, t), x) \mapsto ((s + 1, t), x)` and
+$`((s, t), x) \mapsto ((s, t + 1), \Phi(\lambda)^{-1}(x))`. For a smooth cutoff {lean}`ρ` with
+values in $`[0, 1]`, invariant under the same deck transformations and with topological support in
+{lean}`V`, there is a family $`K(\lambda)` with all these properties everywhere, equal to {lean}`K₁`
+where {lean}`ρ` is one and to {lean}`K₀` where {lean}`ρ` vanishes, and equal to {lean}`K₀` wherever
+{lean}`K₁` already is. The construction stays on
+$`\Lambda \times ((\mathbb{R} \times \mathbb{R}) \times M)`, so no separation or local compactness
+of {lean}`M` is needed. -/
 theorem exists_verticalFamily_eq_of_invariant_cutoff
     (hK₀ : ContMDiff (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun r : Λ × ((ℝ × ℝ) × M) ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -381,19 +398,22 @@ variable [T2Space M] [LocallyCompactSpace M] {EΛ HΛ : Type*} [NormedAddCommGro
     (hσn.symplecticFormAt p.2).Compatible (K₁ l p))
 
 omit [FiniteDimensional ℝ E] in
-/-- The parametrized covering map `(λ, p) ↦ (λ, q p)` is smooth. -/
+/-- The parametrized covering map $`(\lambda, p) \mapsto (\lambda, q(p))` is smooth. -/
 private theorem contMDiff_prodMap_suspensionCover :
     ContMDiff (IΛ.prod (𝓘(ℝ, ℝ × ℝ).prod I)) (IΛ.prod (𝓘(ℝ).prod (𝓘(ℝ).prod I))) ∞
       (fun r : Λ × ((ℝ × ℝ) × M) ↦ (r.1, suspensionCover φ r.2)) :=
   contMDiff_fst.prodMk ((isLocalDiffeomorph_suspensionCover φ).contMDiff.comp contMDiff_snd)
 
 include hK₀ hs₀ ht₀ hK₀c hU hK₁ hs₁ ht₁ hK₁c in
-/-- **Relative seam-compatible families.** Let `K₀ λ` be a background family of vertical
-structures, jointly smooth in `(λ, ((s, t), x))`, periodic in `s`, seam-compatible and
-`σ`-compatible, and let `K₁ λ` be a prescribed family with these properties over the preimage of an
-open set `U ⊆ Λ × X_φ`. For a smooth cutoff `ρ : Λ × X_φ → [0, 1]` with topological support in
-`U`, there is a family `K λ` with all these properties everywhere, equal to `K₁` where the pulled
-back cutoff is one and to `K₀` where it vanishes, and equal to `K₀` wherever `K₁` already is. -/
+/-- *Relative seam-compatible families.* Let $`K_0(\lambda)` be a background family of vertical
+structures, jointly smooth in $`(\lambda, ((s, t), x))`, periodic in $`s`, seam-compatible and
+{lean}`σ`-compatible, and let $`K_1(\lambda)` be a prescribed family with these properties over the
+preimage of an open set $`U \subseteq \Lambda \times X_{\varphi}`. For a smooth cutoff
+$`\rho : \Lambda \times X_{\varphi} \to [0, 1]` with topological support in {lean}`U`, there is a
+family $`K(\lambda)` with all these properties everywhere, equal to {lean}`K₁` where the pulled back
+cutoff is one and to {lean}`K₀` where it vanishes, and equal to {lean}`K₀` wherever {lean}`K₁`
+already is.
+-/
 theorem exists_verticalFamily_eq_of_cutoff (ρ : Λ × (UnitAddCircle × SmoothMappingTorus φ) → ℝ)
     (hρ : ∀ y, ρ y ∈ Icc 0 1) (hsρ : ContMDiff (IΛ.prod (𝓘(ℝ).prod (𝓘(ℝ).prod I))) 𝓘(ℝ) ∞ ρ)
     (hsupp : tsupport ρ ⊆ U) :
@@ -423,12 +443,14 @@ theorem exists_verticalFamily_eq_of_cutoff (ρ : Λ × (UnitAddCircle × SmoothM
     (fun l p ↦ by simp only [suspensionCover_add_snd_symm])
 
 include hK₀ hs₀ ht₀ hK₀c hU hK₁ hs₁ ht₁ hK₁c in
-/-- **Relative seam-compatible families on closed regions.** With the hypotheses of
-`exists_verticalFamily_eq_of_cutoff`, on a Hausdorff second-countable finite-dimensional parameter
-manifold and for a second-countable `M`, let `A ⊆ U` be a closed set of `Λ × X_φ`. There is a
-jointly smooth, periodic, seam-compatible and `σ`-compatible family `K λ` equal to the prescribed
-family `K₁` over `A` and to the background `K₀` outside `U`, and equal to `K₀` wherever `K₁`
-already is. -/
+/-- *Relative seam-compatible families on closed regions.* With the hypotheses of
+{name}`exists_verticalFamily_eq_of_cutoff`, on a Hausdorff second-countable finite-dimensional
+parameter manifold and for a second-countable {lean}`M`, let $`A \subseteq U` be a closed set of
+$`\Lambda \times X_{\varphi}`. There is a jointly smooth, periodic, seam-compatible and
+{lean}`σ`-compatible family $`K(\lambda)` equal to the prescribed family {lean}`K₁` over {lean}`A`
+and to the background {lean}`K₀` outside {lean}`U`, and equal to {lean}`K₀` wherever {lean}`K₁`
+already is.
+-/
 theorem exists_verticalFamily_eqOn [IsManifold IΛ ∞ Λ] [FiniteDimensional ℝ EΛ] [T2Space Λ]
     [SecondCountableTopology Λ] [SecondCountableTopology M]
     {A : Set (Λ × (UnitAddCircle × SmoothMappingTorus φ))} (hA : IsClosed A) (hAU : A ⊆ U) :
@@ -459,13 +481,15 @@ theorem exists_verticalFamily_eqOn [IsManifold IΛ ∞ Λ] [FiniteDimensional �
   exact Function.notMem_support.mp fun h' ↦ h (hsupp (subset_tsupport ρ h'))
 
 include hU hK₁ hs₁ ht₁ hK₁c in
-/-- **Relative seam-compatible families over the seam path construction.** With the hypotheses of
-`exists_verticalFamily_eqOn` on the prescribed family `K₁`, take as background the
-seam-compatible families built from a smooth family `J₀ λ` of `σ`-compatible structures on `M`
-(`TauCeti.SmoothMappingTorus.seamFamily`), for a `σ` preserved by `φ`. There is a jointly smooth,
-periodic, seam-compatible and `σ`-compatible family equal to `K₁` over `A` and, outside `U`, to the
-Cayley path from `(φ ^ k)^* J₀ λ` to `(φ ^ (k + 1))^* J₀ λ` on each time interval `[k, k + 1]`; in
-particular to `J₀ λ` there for `|t| ≤ 1/3`. It also equals the seam family wherever `K₁` does. -/
+/-- *Relative seam-compatible families over the seam path construction.* With the hypotheses of
+{name}`exists_verticalFamily_eqOn` on the prescribed family {lean}`K₁`, take as background the
+seam-compatible families built from a smooth family $`J_0(\lambda)` of {lean}`σ`-compatible
+structures on {lean}`M` ({name}`TauCeti.SmoothMappingTorus.seamFamily`), for a {lean}`σ` preserved
+by {lean}`φ`. There is a jointly smooth, periodic, seam-compatible and {lean}`σ`-compatible family
+equal to {lean}`K₁` over {lean}`A` and, outside {lean}`U`, to the Cayley path from
+$`(\varphi^k)^* J_0(\lambda)` to $`(\varphi^{k + 1})^* J_0(\lambda)` on each time interval
+$`[k, k + 1]`; in particular to $`J_0(\lambda)` there for $`|t| \le 1/3`. It also equals the seam
+family wherever {lean}`K₁` does. -/
 theorem exists_verticalFamily_eqOn_seamFamily [IsManifold IΛ ∞ Λ] [FiniteDimensional ℝ EΛ]
     [T2Space Λ] [SecondCountableTopology Λ] [SecondCountableTopology M]
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) {J₀ : Λ → SmoothAlmostComplexStructure I M}
@@ -494,13 +518,15 @@ theorem exists_verticalFamily_eqOn_seamFamily [IsManifold IΛ ∞ Λ] [FiniteDim
     (fun l ↦ compatible_seamFamily hσ (hJ₀ l) hσn) hU hK₁ hs₁ ht₁ hK₁c hA hAU
 
 include hK₀ hs₀ ht₀ hK₀c hU hK₁ hs₁ ht₁ hK₁c in
-/-- **Compatible block structures with prescribed vertical part.** Let `φ` preserve `σ`. With the
-hypotheses of `exists_verticalFamily_eqOn`, there is a family `J λ` of almost complex structures on
-`X_φ = (ℝ / ℤ) × Y_φ`, jointly smooth in `(λ, y)` and each compatible with
-`Ω = ds ∧ dt + σ_v`, which in the coordinates `(s, t, x)` sends `a ∂_s + b ∂_t + v` to
-`-b ∂_s + a ∂_t + K₁ λ ((s, t), x) v` over the closed set `A`, and to
-`-b ∂_s + a ∂_t + K₀ λ ((s, t), x) v` outside `U` and wherever `K₁ λ` is `K₀ λ`. Every `J λ`
-sends `∂_s` to the suspension vector field. -/
+/-- *Compatible block structures with prescribed vertical part.* Let {lean}`φ` preserve {lean}`σ`.
+With the hypotheses of {name}`exists_verticalFamily_eqOn`, there is a family $`J(\lambda)` of almost
+complex structures on $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`, jointly smooth
+in $`(\lambda, y)` and each compatible with $`\Omega = ds \land dt + \sigma_v`, which in the
+coordinates $`(s, t, x)` sends $`a \partial_s + b \partial_t + v` to
+$`-b \partial_s + a \partial_t + K_1(\lambda, ((s, t), x))(v)` over the closed set {lean}`A`, and to
+$`-b \partial_s + a \partial_t + K_0(\lambda, ((s, t), x))(v)` outside {lean}`U` and wherever
+$`K_1(\lambda)` is $`K_0(\lambda)`. Every $`J(\lambda)` sends $`\partial_s` to the suspension vector
+field. -/
 theorem exists_suspensionAlmostComplexStructure_eqOn [IsManifold IΛ ∞ Λ] [FiniteDimensional ℝ EΛ]
     [T2Space Λ] [SecondCountableTopology Λ] [SecondCountableTopology M]
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ)

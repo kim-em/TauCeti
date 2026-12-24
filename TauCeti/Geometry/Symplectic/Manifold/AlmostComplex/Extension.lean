@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Path
 import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Symplectic.Cayley.Bundle.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending compatible almost complex structures from a closed region
@@ -23,34 +26,35 @@ not by averaging almost complex structures. The convexity of the compatible Cayl
 preserves compatibility. A cutoff whose topological support lies in the open set makes the
 result smooth even where the prescribed field is not defined smoothly.
 The coordinate smoothness argument uses the pointwise tangent-bundle Cayley formula lemma in
-`TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Path`, requiring regularity only
+{module}`TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Path`, requiring regularity only
 on the open region where the local field is used.
 
-The cutoff interpolation is defined pointwise for structures along any map `f : N → M`, so the
-same construction serves parametrized families of structures on `M`. It only needs the prescribed
+The cutoff interpolation is defined pointwise for structures along any map $`f : N \to M`, so the
+same construction serves parametrized families of structures on $`M`. It only needs the prescribed
 structures to be tamed by the form: the Cayley ball of tame structures is convex too, so the
 interpolation is tame everywhere, and compatible wherever the prescribed structure is.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp`: Cayley interpolation from a compatible
-  background towards prescribed tame structures, with a given weight, along a map `f : N → M`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.tames_cutoffInterp`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.compatible_cutoffInterp`: it is tame everywhere, and
-  compatible wherever the prescribed structure is.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffAt_cutoffInterp`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_cutoffInterp`: it is smooth along a smooth
-  `f` for a smooth weight with topological support where the prescribed structures are smooth,
-  at a point or everywhere.
-* `TauCeti.SmoothTwoForm.Compatible.exists_compatible_eq_of_cutoff`: extend using a specified
-  smooth cutoff with topological support in the prescribed open set.
-* `TauCeti.SmoothTwoForm.Compatible.exists_compatible_eqOn`: extend from an arbitrary closed
-  set in a Hausdorff sigma-compact manifold, constructing the cutoff with
-  `IsClosed.exists_contMDiff_tsupport_subset_eq_one_iff`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.cutoffInterp`: Cayley interpolation from a
+  compatible background towards prescribed tame structures, with a given weight, along a map
+  $`f : N \to M`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tames_cutoffInterp`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatible_cutoffInterp`: it is tame everywhere,
+  and compatible wherever the prescribed structure is.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiffAt_cutoffInterp`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.contMDiff_cutoffInterp`: it is smooth along a
+  smooth $`f` for a smooth weight with topological support where the prescribed structures are
+  smooth, at a point or everywhere.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.exists_compatible_eq_of_cutoff`: extend using a
+  specified smooth cutoff with topological support in the prescribed open set.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.exists_compatible_eqOn`: extend from an arbitrary
+  closed set in a Hausdorff sigma-compact manifold, constructing the cutoff with
+  {name}`IsClosed.exists_contMDiff_tsupport_subset_eq_one_iff`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition,
   Sections 2.5 and 4.1 (compatible Cayley charts and relative extension).
 -/
 
@@ -75,19 +79,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   (ρ : N → ℝ) (hρ : ∀ n, ρ n ∈ Icc 0 1)
 
 open Classical in
-/-- Cutoff interpolation of structures along a map `f : N → M`: over `W`, the Cayley
-interpolation from the compatible background `K₀ n` towards the tame prescribed `K₁ n` with
-weight `ρ n`; elsewhere, `K₀ n`. -/
+/-- Cutoff interpolation of structures along a map $`f : N \to M`: over {lean}`W`, the Cayley
+interpolation from the compatible background {lean}`K₀ n` towards the tame prescribed {lean}`K₁ n`
+with weight {lean}`ρ n`; elsewhere, {lean}`K₀ n`. -/
 def cutoffInterp (n : N) : AlmostComplexStructure (TangentSpace I (f n)) :=
   if h : n ∈ W then (hK₀ n).cayleyInterp (V := E) (hK₁ n h) (hρ n) else K₀ n
 
-/-- Over `W`, cutoff interpolation is the Cayley interpolation from the compatible background
-`K₀ n` towards the tame prescribed `K₁ n` with weight `ρ n`. -/
+/-- Over {lean}`W`, cutoff interpolation is the Cayley interpolation from the compatible background
+{lean}`K₀ n` towards the tame prescribed {lean}`K₁ n` with weight {lean}`ρ n`. -/
 theorem cutoffInterp_of_mem {n : N} (h : n ∈ W) :
     cutoffInterp hσn hK₀ hK₁ ρ hρ n = (hK₀ n).cayleyInterp (V := E) (hK₁ n h) (hρ n) :=
   dite_eq_left h
 
-/-- Outside `W`, cutoff interpolation is the background structure. -/
+/-- Outside {lean}`W`, cutoff interpolation is the background structure. -/
 @[simp]
 theorem cutoffInterp_of_notMem {n : N} (h : n ∉ W) :
     cutoffInterp hσn hK₀ hK₁ ρ hρ n = K₀ n :=
@@ -102,7 +106,8 @@ theorem tames_cutoffInterp (n : N) :
   · rw [cutoffInterp_of_notMem hσn hK₀ hK₁ ρ hρ h]
     exact (hK₀ n).tames
 
-/-- Cutoff interpolation is compatible wherever the prescribed structure is, and outside `W`. -/
+/-- Cutoff interpolation is compatible wherever the prescribed structure is, and outside {lean}`W`.
+-/
 theorem compatible_cutoffInterp (n : N)
     (hn : n ∈ W → (hσn.symplecticFormAt (f n)).Compatible (K₁ n)) :
     (hσn.symplecticFormAt (f n)).Compatible (cutoffInterp hσn hK₀ hK₁ ρ hρ n) := by
@@ -122,7 +127,7 @@ theorem cutoffInterp_of_eq_zero {n : N} (h : ρ n = 0) :
     exact (hK₀ n).cayleyInterp_zero (V := E) (hK₁ n hW)
   · exact cutoffInterp_of_notMem hσn hK₀ hK₁ ρ hρ hW
 
-/-- Over `W`, where the weight is one, cutoff interpolation is the prescribed structure. -/
+/-- Over {lean}`W`, where the weight is one, cutoff interpolation is the prescribed structure. -/
 @[simp]
 theorem cutoffInterp_of_eq_one {n : N} (hW : n ∈ W) (h : ρ n = 1) :
     cutoffInterp hσn hK₀ hK₁ ρ hρ n = K₁ n := by
@@ -130,8 +135,8 @@ theorem cutoffInterp_of_eq_one {n : N} (hW : n ∈ W) (h : ρ n = 1) :
   simp only [h]
   exact (hK₀ n).cayleyInterp_one (V := E) (hK₁ n hW)
 
-/-- Where the prescribed structure is the background one, or outside `W`, cutoff interpolation is
-the background structure. -/
+/-- Where the prescribed structure is the background one, or outside {lean}`W`, cutoff interpolation
+is the background structure. -/
 @[simp]
 theorem cutoffInterp_of_eq {n : N} (h : n ∈ W → K₁ n = K₀ n) :
     cutoffInterp hσn hK₀ hK₁ ρ hρ n = K₀ n := by
@@ -143,8 +148,8 @@ theorem cutoffInterp_of_eq {n : N} (h : n ∈ W → K₁ n = K₀ n) :
     exact fun h₁ => (hK₀ n).cayleyInterp_self (V := E) h₁ (hρ n)
   · exact cutoffInterp_of_notMem hσn hK₀ hK₁ ρ hρ hW
 
-/-- Over `W`, cutoff interpolation is the Cayley path expression in the operators of `K₀` and
-`K₁`. -/
+/-- Over {lean}`W`, cutoff interpolation is the Cayley path expression in the operators of
+{lean}`K₀` and {lean}`K₁`. -/
 theorem toContinuousLinearMap_cutoffInterp {n : N} (h : n ∈ W) :
     LinearMap.toContinuousLinearMap (cutoffInterp hσn hK₀ hK₁ ρ hρ n).toLinearMap =
       cayleyPathFormula (ρ n) (LinearMap.toContinuousLinearMap (K₀ n).toLinearMap)
@@ -153,10 +158,11 @@ theorem toContinuousLinearMap_cutoffInterp {n : N} (h : n ∈ W) :
   exact (hK₀ n).toContinuousLinearMap_cayleyInterp (V := E) (hK₁ n h) (hρ n)
     (LinearMap.coe_toContinuousLinearMap _) (LinearMap.coe_toContinuousLinearMap _)
 
-/-- **Smoothness of cutoff interpolation at a point.** Along a map `f : N → M` smooth at `n₀`, let
-the background be smooth at `n₀`, and the prescribed structures smooth at `n₀` if `n₀` lies in the
-open set `W`. For a weight smooth at `n₀` with topological support in `W`, the cutoff
-interpolation is smooth at `n₀` as a section of the tangent endomorphism bundle along `f`. -/
+/-- *Smoothness of cutoff interpolation at a point.* Along a map $`f : N \to M` smooth at
+{lean}`n₀`, let the background be smooth at {lean}`n₀`, and the prescribed structures smooth at
+{lean}`n₀` if {lean}`n₀` lies in the open set {lean}`W`. For a weight smooth at {lean}`n₀` with
+topological support in {lean}`W`, the cutoff interpolation is smooth at {lean}`n₀` as a section of
+the tangent endomorphism bundle along {lean}`f`. -/
 theorem contMDiffAt_cutoffInterp {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
     [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
     {n₀ : N} (hf : ContMDiffAt IN I ∞ f n₀) (hW : IsOpen W)
@@ -196,10 +202,10 @@ theorem contMDiffAt_cutoffInterp {EN HN : Type*} [NormedAddCommGroup EN] [Normed
     filter_upwards [hz] with n hn
     rw [cutoffInterp_of_eq_zero hσn hK₀ hK₁ ρ hρ hn]
 
-/-- **Smoothness of cutoff interpolation.** Along a smooth map `f : N → M`, let the background
-be smooth everywhere and the prescribed structures smooth on an open set `W`. For a smooth weight
-with topological support in `W`, the cutoff interpolation is smooth as a section of the tangent
-endomorphism bundle along `f`. -/
+/-- *Smoothness of cutoff interpolation.* Along a smooth map $`f : N \to M`, let the background be
+smooth everywhere and the prescribed structures smooth on an open set {lean}`W`. For a smooth weight
+with topological support in {lean}`W`, the cutoff interpolation is smooth as a section of the
+tangent endomorphism bundle along {lean}`f`. -/
 theorem contMDiff_cutoffInterp {EN HN : Type*} [NormedAddCommGroup EN] [NormedSpace ℝ EN]
     [TopologicalSpace HN] {IN : ModelWithCorners ℝ EN HN} [TopologicalSpace N] [ChartedSpace HN N]
     (hf : ContMDiff IN I ∞ f) (hW : IsOpen W)

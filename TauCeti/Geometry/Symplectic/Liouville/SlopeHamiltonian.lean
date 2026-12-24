@@ -8,89 +8,103 @@ module
 public import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Integral
 public import TauCeti.Geometry.Symplectic.Liouville.OrbitAction
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial Hamiltonians of a given slope on a Liouville completion
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`), with
-Liouville field `Z` and radial coordinate `r = TauCeti.liouvilleRadialCoordinate Z W`, which is
-`1` on `W` and grows like `eᵗ` along the Liouville flow on the cylindrical end. Symplectic
-homology is the direct limit, as the slope `a` tends to infinity, of the Floer homologies of
-Hamiltonians linear at infinity of slope `a`. This file constructs such Hamiltonians, one for each
-slope, and determines their `1`-periodic orbits and the actions of these orbits.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`), with Liouville field $`Z` and radial coordinate $`r`, given
+by {name}`TauCeti.liouvilleRadialCoordinate` applied to $`Z` and $`W`, which is $`1` on $`W` and
+grows like $`e^t` along the Liouville flow on the cylindrical end. Symplectic homology is the direct
+limit, as the slope $`a` tends to infinity, of the Floer homologies of Hamiltonians linear at
+infinity of slope $`a`. This file constructs such Hamiltonians, one for each slope, and determines
+their $`1`-periodic orbits and the actions of these orbits.
 
-For levels `1 < R₀ < R` of the radial coordinate and a slope `a`, the **slope Hamiltonian**
-(`TauCeti.liouvilleSlopeHamiltonian`) is
+For levels $`1 < R_0 < R` of the radial coordinate and a slope $`a`, the *slope Hamiltonian*
+({forward}`TauCeti.liouvilleSlopeHamiltonian`) is
 
-`H_a = a (R - R₀) G ((r - R₀) / (R - R₀))`,
+$`H_a = a (R - R_0) G ((r - R_0) / (R - R_0))`,
 
-built from the primitive `G = TauCeti.smoothTransitionIntegral` of the smooth transition function,
-which vanishes on `(-∞, 0]` and has slope `1` on `[1, ∞)`. It vanishes on `{r ≤ R₀}`, which
-contains a neighbourhood of `W`, it equals `a r + b` on `{r ≥ R}`, and for `a ≥ 0` it is a convex
-nondecreasing function of `r`. Hence `H_a` is smooth, although `r` is not smooth along the boundary
-of `W`; it is linear at infinity with slope `a`; and `H_a = a H_1` is nondecreasing in the slope,
-so that the homotopies between the Hamiltonians of increasing slopes can be chosen nondecreasing
-in the homotopy parameter.
+built from the primitive {forward_lean}`G = TauCeti.smoothTransitionIntegral` of the smooth
+transition function, which vanishes on $`(-\infty, 0]` and has slope $`1` on $`[1, \infty)`. It
+vanishes on $`\{r \le R_0\}`, which contains a neighbourhood of $`W`, it equals $`a r + b` on
+$`\{r \ge R\}`, and for $`a \ge 0` it is a convex nondecreasing function of $`r`. Hence $`H_a` is
+smooth, although $`r` is not smooth along the boundary of $`W`; it is linear at infinity with slope
+$`a`; and $`H_a = a H_1` is nondecreasing in the slope, so that the homotopies between the
+Hamiltonians of increasing slopes can be chosen nondecreasing in the homotopy parameter.
 
-**The `1`-periodic orbits.** The Hamiltonian vector field of `H_a` is `a σ X_r` off `W`, with
-`σ = smoothTransition ((r - R₀) / (R - R₀)) ∈ [0, 1]`, and it vanishes on `{r ≤ R₀}`. So an
-integral curve of `X_{H_a}` meeting `{r ≤ R₀}` is constant, and a `1`-periodic orbit meeting
-`{r > R₀}` lies on a level `c > R₀`, where `T = a σ(c) ∈ (0, a]` is the period of a closed orbit of
-`X_r`, that is, of the Reeb flow of the boundary of `W`
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`), and
-its action `-∫_γ α - ∫₀¹ H_a(γ(t)) dt` is at least `R₀ T`, because the profile of `H_a` is convex
-and vanishes at `R₀`. Consequently:
+*The $`1`-periodic orbits.* The Hamiltonian vector field of $`H_a` is $`a \sigma X_r` off $`W`, with
+$`\sigma = \operatorname{smoothTransition}((r - R_0) / (R - R_0)) \in [0, 1]`, and it vanishes on
+$`\{r \le R_0\}`. So an integral curve of $`X_{H_a}` meeting $`\{r \le R_0\}` is constant, and a
+$`1`-periodic orbit meeting $`\{r > R_0\}` lies on a level $`c > R_0`, where
+$`T = a \sigma(c) \in (0, a]` is the period of a closed orbit of $`X_r`, that is, of the Reeb flow
+of the boundary of $`W`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Reeb")}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`),
+and its action $`-\int_\gamma \alpha - \int_0^1 H_a(\gamma(t))\,dt` is at least $`R_0 T`, because
+the profile of $`H_a` is convex and vanishes at $`R_0`. Consequently:
 
-* **Action windows.** If `ε < R₀ T` for every period `T ∈ (0, a]` of a closed orbit of `X_r`, every
-  `1`-periodic orbit is either constant, with action `0`, or has action greater than `ε`. This
-  splits the `1`-periodic orbits into the constant ones, of action `0`, and the nonconstant ones,
-  of action greater than `ε`, as the zero-energy part and the positive part of symplectic homology
-  require.
-* **Confinement.** If the slope `a` is not the period of a closed orbit of `X_r`, every
-  `1`-periodic orbit lies in the region `{r < R}`, whose closure `{r ≤ R}` is compact.
+* *Action windows.* If $`\varepsilon < R_0 T` for every period $`T \in (0, a]` of a closed orbit of
+  $`X_r`, every $`1`-periodic orbit is either constant, with action $`0`, or has action greater than
+  $`\varepsilon`. This splits the $`1`-periodic orbits into the constant ones, of action $`0`, and
+  the nonconstant ones, of action greater than $`\varepsilon`, as the zero-energy part and the
+  positive part of symplectic homology require.
+* *Confinement.* If the slope $`a` is not the period of a closed orbit of $`X_r`, every
+  $`1`-periodic orbit lies in the region $`\{r < R\}`, whose closure $`\{r \le R\}` is compact.
 
-The constant orbits of `H_a` fill the whole region `{r ≤ R₀}`, so they are degenerate. The orbits
-of a Hamiltonian that is a `C²`-small function on a truncation `{r ≤ R₀}` and radial beyond it are
-treated by `IsLiouvilleCompletion.exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt`
-in `TauCeti.Geometry.Symplectic.Liouville.OrbitAction`.
+The constant orbits of $`H_a` fill the whole region $`\{r \le R_0\}`, so they are degenerate. The
+orbits of a Hamiltonian that is a $`C^2`-small function on a truncation $`\{r \le R_0\}` and radial
+beyond it are treated by
+{name (full := TauCeti.IsLiouvilleCompletion.exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt)}`IsLiouvilleCompletion.exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt`
+in {module}`TauCeti.Geometry.Symplectic.Liouville.OrbitAction`.
 
 ## Main definitions
 
-* `TauCeti.liouvilleSlopeHamiltonian Z W R₀ R a`: the Hamiltonian
-  `a (R - R₀) G ((r - R₀) / (R - R₀))` of slope `a`, for `G = TauCeti.smoothTransitionIntegral`.
-* `TauCeti.liouvilleSlopeProfile R₀ R a`: its radial profile
-  `s ↦ a (R - R₀) G ((s - R₀) / (R - R₀))`.
+* $`\operatorname{liouvilleSlopeHamiltonian}(Z, W, R_0, R, a)`: the Hamiltonian
+  $`a (R - R_0) G ((r - R_0) / (R - R_0))` of slope $`a`, for
+  {forward_lean}`G = TauCeti.smoothTransitionIntegral`.
+* {forward_lean}`TauCeti.liouvilleSlopeProfile R₀ R a`: its radial profile
+  $`s \mapsto a (R - R_0) G ((s - R_0) / (R - R_0))`.
 
 ## Main results
 
-* `TauCeti.liouvilleSlopeHamiltonian_eq_comp`: the slope Hamiltonian is its radial profile
-  composed with `r`; `TauCeti.deriv_liouvilleSlopeProfile`,
-  `TauCeti.convexOn_liouvilleSlopeProfile` and `TauCeti.monotone_liouvilleSlopeProfile` give the
-  derivative, convexity and monotonicity of the profile.
-* `TauCeti.liouvilleSlopeHamiltonian_eq_zero_iff`, `TauCeti.liouvilleSlopeHamiltonian_of_ge`: the
-  slope Hamiltonian vanishes exactly on `{r ≤ R₀}` and is affine of slope `a` on `{r ≥ R}`.
-* `TauCeti.liouvilleSlopeHamiltonian_eq_mul`, `TauCeti.monotone_liouvilleSlopeHamiltonian_slope`:
-  `H_a = a H_1`, and it is nondecreasing in the slope.
+* {forward}`TauCeti.liouvilleSlopeHamiltonian_eq_comp`: the slope Hamiltonian is its radial profile
+  composed with $`r`; {forward}`TauCeti.deriv_liouvilleSlopeProfile`,
+  {forward}`TauCeti.convexOn_liouvilleSlopeProfile` and
+  {forward}`TauCeti.monotone_liouvilleSlopeProfile` give the derivative, convexity and monotonicity
+  of the profile.
+* {forward}`TauCeti.liouvilleSlopeHamiltonian_eq_zero_iff`,
+  {forward}`TauCeti.liouvilleSlopeHamiltonian_of_ge`: the slope Hamiltonian vanishes exactly on
+  $`\{r \le R_0\}` and is affine of slope $`a` on $`\{r \ge R\}`.
+* {forward}`TauCeti.liouvilleSlopeHamiltonian_eq_mul`,
+  {forward}`TauCeti.monotone_liouvilleSlopeHamiltonian_slope`: $`H_a = a H_1`, and it is
+  nondecreasing in the slope.
 
-In the namespace `TauCeti.IsLiouvilleCompletion`:
+In the namespace {name}`TauCeti.IsLiouvilleCompletion`:
 
-* `contMDiff_liouvilleSlopeHamiltonian`: the slope Hamiltonian is smooth.
-* `isLinearAtInfinity_liouvilleSlopeHamiltonian`: it is linear at infinity with slope `a`.
-* `hamiltonianVectorField_liouvilleSlopeHamiltonian`,
-  `hamiltonianVectorField_liouvilleSlopeHamiltonian_eq_zero`: its Hamiltonian vector field is
-  `a σ X_r` on the cylindrical end and vanishes on `{r ≤ R₀}`.
-* `apply_eq_of_isMIntegralCurve_liouvilleSlopeHamiltonian`: its orbits meeting `{r ≤ R₀}` are
-  constant.
-* `exists_periodic_and_mul_le_neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian`: a
-  `1`-periodic orbit meeting `{r > R₀}` gives a closed orbit of `X_r` of period `T ∈ (0, a]`, and
-  has action at least `R₀ T`.
-* `neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian_eq_zero_or_gt`: the action windows.
-* `liouvilleRadialCoordinate_lt_of_isMIntegralCurve_liouvilleSlopeHamiltonian`: the confinement of
-  the `1`-periodic orbits when the slope is not a period.
+* {forward (full := TauCeti.IsLiouvilleCompletion.contMDiff_liouvilleSlopeHamiltonian)}`contMDiff_liouvilleSlopeHamiltonian`:
+  the slope Hamiltonian is smooth.
+* {forward (full := TauCeti.IsLiouvilleCompletion.isLinearAtInfinity_liouvilleSlopeHamiltonian)}`isLinearAtInfinity_liouvilleSlopeHamiltonian`:
+  it is linear at infinity with slope $`a`.
+* {forward (full := TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_liouvilleSlopeHamiltonian)}`hamiltonianVectorField_liouvilleSlopeHamiltonian`,
+  {forward (full := TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_liouvilleSlopeHamiltonian_eq_zero)}`hamiltonianVectorField_liouvilleSlopeHamiltonian_eq_zero`:
+  its Hamiltonian vector field is $`a \sigma X_r` on the cylindrical end and vanishes on
+  $`\{r \le R_0\}`.
+* {forward (full := TauCeti.IsLiouvilleCompletion.apply_eq_of_isMIntegralCurve_liouvilleSlopeHamiltonian)}`apply_eq_of_isMIntegralCurve_liouvilleSlopeHamiltonian`:
+  its orbits meeting $`\{r \le R_0\}` are constant.
+* {forward (full := TauCeti.IsLiouvilleCompletion.exists_periodic_and_mul_le_neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian)}`exists_periodic_and_mul_le_neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian`:
+  a $`1`-periodic orbit meeting $`\{r > R_0\}` gives a closed orbit of $`X_r` of period
+  $`T \in (0, a]`, and has action at least $`R_0 T`.
+* {forward (full := TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian_eq_zero_or_gt)}`neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian_eq_zero_or_gt`:
+  the action windows.
+* {forward (full := TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_lt_of_isMIntegralCurve_liouvilleSlopeHamiltonian)}`liouvilleRadialCoordinate_lt_of_isMIntegralCurve_liouvilleSlopeHamiltonian`:
+  the confinement of the $`1`-periodic orbits when the slope is not a period.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Hamiltonians linear at infinity and the direct limit over the slope).
 * A. Oancea, *A survey of Floer homology for manifolds with contact type boundary or symplectic
   homology*, Ensaios Matemáticos 7 (2004), Section 3 (radial Hamiltonians and the actions of
@@ -110,9 +124,9 @@ section Profile
 
 variable {R₀ R a : ℝ}
 
-/-- The radial profile `s ↦ a (R - R₀) G ((s - R₀) / (R - R₀))` of the slope Hamiltonian, where
-`G = TauCeti.smoothTransitionIntegral`: the slope Hamiltonian is this profile composed with the
-radial coordinate (`TauCeti.liouvilleSlopeHamiltonian_eq_comp`). -/
+/-- The radial profile $`s \mapsto a (R - R_0) G ((s - R_0) / (R - R_0))` of the slope Hamiltonian,
+where {forward_lean}`G = TauCeti.smoothTransitionIntegral`: the slope Hamiltonian is this profile
+composed with the radial coordinate ({forward}`TauCeti.liouvilleSlopeHamiltonian_eq_comp`). -/
 noncomputable def liouvilleSlopeProfile (R₀ R a s : ℝ) : ℝ :=
   a * ((R - R₀) * smoothTransitionIntegral ((s - R₀) / (R - R₀)))
 
@@ -122,8 +136,8 @@ theorem liouvilleSlopeProfile_def (s : ℝ) :
       a * ((R - R₀) * smoothTransitionIntegral ((s - R₀) / (R - R₀))) :=
   (rfl)
 
-/-- The derivative of the radial profile is `a ψ ((s - R₀) / (R - R₀))`, for the smooth transition
-function `ψ = Real.smoothTransition`. -/
+/-- The derivative of the radial profile is $`a \psi ((s - R_0) / (R - R_0))`, for the smooth
+transition function {forward_lean}`ψ = Real.smoothTransition`. -/
 theorem hasDerivAt_liouvilleSlopeProfile (s : ℝ) :
     HasDerivAt (liouvilleSlopeProfile R₀ R a)
       (a * Real.smoothTransition ((s - R₀) / (R - R₀))) s := by
@@ -150,13 +164,13 @@ theorem contDiff_liouvilleSlopeProfile {n : ℕ∞} : ContDiff ℝ n (liouvilleS
 theorem differentiable_liouvilleSlopeProfile : Differentiable ℝ (liouvilleSlopeProfile R₀ R a) :=
   contDiff_liouvilleSlopeProfile.differentiable one_ne_zero
 
-/-- The radial profile vanishes on `(-∞, R₀]`. -/
+/-- The radial profile vanishes on $`(-\infty, R_0]`. -/
 theorem liouvilleSlopeProfile_of_le (hR : R₀ ≤ R) {s : ℝ} (hs : s ≤ R₀) :
     liouvilleSlopeProfile R₀ R a s = 0 := by
   rw [liouvilleSlopeProfile_def, smoothTransitionIntegral_of_nonpos
     (div_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 hs) (sub_nonneg.2 hR)), mul_zero, mul_zero]
 
-/-- The radial profile is affine of slope `a` on `[R, ∞)`. -/
+/-- The radial profile is affine of slope {lean}`a` on $`[R, \infty)`. -/
 theorem liouvilleSlopeProfile_of_ge (hR : R₀ < R) {s : ℝ} (hs : R ≤ s) :
     liouvilleSlopeProfile R₀ R a s = a * (s - R + (R - R₀) * smoothTransitionIntegral 1) := by
   have hR' : 0 < R - R₀ := sub_pos.2 hR
@@ -165,7 +179,7 @@ theorem liouvilleSlopeProfile_of_ge (hR : R₀ < R) {s : ℝ} (hs : R ≤ s) :
   field_simp
   ring
 
-/-- For `a ≥ 0` the radial profile is convex, since `G` is. -/
+/-- For $`a \ge 0` the radial profile is convex, since $`G` is. -/
 theorem convexOn_liouvilleSlopeProfile (hR : R₀ ≤ R) (ha : 0 ≤ a) :
     ConvexOn ℝ univ (liouvilleSlopeProfile R₀ R a) :=
   ((convexOn_smoothTransitionIntegral.comp_affineMap
@@ -173,7 +187,7 @@ theorem convexOn_liouvilleSlopeProfile (hR : R₀ ≤ R) (ha : 0 ≤ a) :
       (mul_nonneg ha (sub_nonneg.2 hR))).congr fun s _ ↦ by
     simp [liouvilleSlopeProfile_def, div_eq_inv_mul, mul_assoc]
 
-/-- For `a ≥ 0` the radial profile is nondecreasing, since `G` is. -/
+/-- For $`a \ge 0` the radial profile is nondecreasing, since $`G` is. -/
 theorem monotone_liouvilleSlopeProfile (hR : R₀ ≤ R) (ha : 0 ≤ a) :
     Monotone (liouvilleSlopeProfile R₀ R a) :=
   ((monotone_smoothTransitionIntegral.comp fun _ _ hst ↦
@@ -188,12 +202,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {Z : (x : M) → TangentSpace I x} {W : Set M} {R₀ R a : ℝ} {x : M}
 
-/-- The **slope Hamiltonian** of slope `a` on a completion of the Liouville domain `W` with
-Liouville field `Z`: `a (R - R₀) G ((r - R₀) / (R - R₀))`, where `r` is the radial coordinate
-`TauCeti.liouvilleRadialCoordinate Z W` and `G = TauCeti.smoothTransitionIntegral` is the primitive
-of the smooth transition function; that is, the radial profile `TauCeti.liouvilleSlopeProfile`
-evaluated at `r`. For `1 < R₀ < R` and `a ≥ 0` it is a smooth convex function of `r`, vanishing on
-`{r ≤ R₀}` and linear at infinity with slope `a`. -/
+/-- The *slope Hamiltonian* of slope {lean}`a` on a completion of the Liouville domain {lean}`W`
+with Liouville field {lean}`Z`: $`a (R - R_0) G ((r - R_0) / (R - R_0))`, where $`r` is the radial
+coordinate {lean}`TauCeti.liouvilleRadialCoordinate Z W` and
+{forward_lean}`G = TauCeti.smoothTransitionIntegral` is the primitive of the smooth transition
+function; that is, the radial profile {name}`TauCeti.liouvilleSlopeProfile` evaluated at $`r`. For
+$`1 < R_0 < R` and $`a \ge 0` it is a smooth convex function of $`r`, vanishing on $`\{r \le R_0\}`
+and linear at infinity with slope {lean}`a`. -/
 noncomputable def liouvilleSlopeHamiltonian (Z : (x : M) → TangentSpace I x) (W : Set M)
     (R₀ R a : ℝ) (x : M) : ℝ :=
   liouvilleSlopeProfile R₀ R a (liouvilleRadialCoordinate Z W x)
@@ -211,30 +226,31 @@ theorem liouvilleSlopeHamiltonian_eq_comp :
       liouvilleSlopeProfile R₀ R a ∘ liouvilleRadialCoordinate Z W :=
   (rfl)
 
-/-- The slope Hamiltonian vanishes on `{r ≤ R₀}`. -/
+/-- The slope Hamiltonian vanishes on $`\{r \le R_0\}`. -/
 theorem liouvilleSlopeHamiltonian_eq_zero (hR : R₀ ≤ R)
     (hx : liouvilleRadialCoordinate Z W x ≤ R₀) : liouvilleSlopeHamiltonian Z W R₀ R a x = 0 :=
   liouvilleSlopeProfile_of_le hR hx
 
-/-- **The slope Hamiltonian vanishes exactly on `{r ≤ R₀}`**, for a nonzero slope. -/
+/-- *The slope Hamiltonian vanishes exactly on $`\{r \le R_0\}`*, for a nonzero slope. -/
 theorem liouvilleSlopeHamiltonian_eq_zero_iff (hR : R₀ < R) (ha : a ≠ 0) :
     liouvilleSlopeHamiltonian Z W R₀ R a x = 0 ↔ liouvilleRadialCoordinate Z W x ≤ R₀ := by
   simp [liouvilleSlopeHamiltonian_def, ha, (sub_pos.2 hR).ne', div_nonpos_iff, (sub_pos.2 hR).le,
     not_le.2 (sub_pos.2 hR)]
 
-/-- **The slope Hamiltonian is affine of slope `a` on `{r ≥ R}`**: there it is
-`a (r - R + (R - R₀) G(1))`, for `G = TauCeti.smoothTransitionIntegral`. -/
+/-- *The slope Hamiltonian is affine of slope {lean}`a` on $`\{r \ge R\}`*: there it is
+$`a (r - R + (R - R_0) G(1))`, for {forward_lean}`G = TauCeti.smoothTransitionIntegral`. -/
 theorem liouvilleSlopeHamiltonian_of_ge (hR : R₀ < R) (hx : R ≤ liouvilleRadialCoordinate Z W x) :
     liouvilleSlopeHamiltonian Z W R₀ R a x =
       a * (liouvilleRadialCoordinate Z W x - R + (R - R₀) * smoothTransitionIntegral 1) :=
   liouvilleSlopeProfile_of_ge hR hx
 
-/-- The slope Hamiltonian of slope `a` is `a` times the slope Hamiltonian of slope `1`. -/
+/-- The slope Hamiltonian of slope {lean}`a` is {lean}`a` times the slope Hamiltonian of slope $`1`.
+-/
 theorem liouvilleSlopeHamiltonian_eq_mul (x : M) :
     liouvilleSlopeHamiltonian Z W R₀ R a x = a * liouvilleSlopeHamiltonian Z W R₀ R 1 x := by
   rw [liouvilleSlopeHamiltonian_def, liouvilleSlopeHamiltonian_def, one_mul]
 
-/-- The slope Hamiltonian of slope `0` is zero. -/
+/-- The slope Hamiltonian of slope $`0` is zero. -/
 @[simp]
 theorem liouvilleSlopeHamiltonian_zero_slope : liouvilleSlopeHamiltonian Z W R₀ R 0 = 0 :=
   funext fun _ ↦ zero_mul _
@@ -244,7 +260,7 @@ theorem liouvilleSlopeHamiltonian_nonneg (hR : R₀ ≤ R) (ha : 0 ≤ a) (x : M
     0 ≤ liouvilleSlopeHamiltonian Z W R₀ R a x :=
   mul_nonneg ha (mul_nonneg (sub_nonneg.2 hR) (smoothTransitionIntegral_nonneg _))
 
-/-- **The slope Hamiltonian is nondecreasing in the slope.** -/
+/-- *The slope Hamiltonian is nondecreasing in the slope.* -/
 theorem monotone_liouvilleSlopeHamiltonian_slope (hR : R₀ ≤ R) (x : M) :
     Monotone fun a ↦ liouvilleSlopeHamiltonian Z W R₀ R a x :=
   fun _ _ haa' ↦
@@ -256,7 +272,7 @@ namespace IsLiouvilleCompletion
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [IsManifold I (⊤ : ℕ∞) M] [T2Space M]
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1}
 
-/-- **The slope Hamiltonian is smooth.** -/
+/-- *The slope Hamiltonian is smooth.* -/
 theorem contMDiff_liouvilleSlopeHamiltonian (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (h₁ : 1 < R₀) (hR : R₀ ≤ R) :
     ContMDiff I 𝓘(ℝ) (⊤ : ℕ∞) (liouvilleSlopeHamiltonian Z W R₀ R a) := by
@@ -265,7 +281,7 @@ theorem contMDiff_liouvilleSlopeHamiltonian (h : IsLiouvilleCompletion ω α W)
     fun s hs ↦ ?_
   rw [liouvilleSlopeProfile_of_le hR hs.2, liouvilleSlopeProfile_of_le hR h₁.le]
 
-/-- **The slope Hamiltonian is linear at infinity with slope `a`.** -/
+/-- *The slope Hamiltonian is linear at infinity with slope {lean}`a`.* -/
 theorem isLinearAtInfinity_liouvilleSlopeHamiltonian (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : R₀ < R) :
     IsLinearAtInfinity Z W (liouvilleSlopeHamiltonian Z W R₀ R a) a :=
@@ -273,8 +289,8 @@ theorem isLinearAtInfinity_liouvilleSlopeHamiltonian (h : IsLiouvilleCompletion 
     rw [liouvilleSlopeHamiltonian_of_ge hR hx]
     ring⟩
 
-/-- **The Hamiltonian vector field of the slope Hamiltonian on the cylindrical end** is
-`a σ X_r` with `σ = smoothTransition ((r - R₀) / (R - R₀))`. -/
+/-- *The Hamiltonian vector field of the slope Hamiltonian on the cylindrical end* is
+$`a \sigma X_r` with $`\sigma = \operatorname{smoothTransition}((r - R_0) / (R - R_0))`. -/
 theorem hamiltonianVectorField_liouvilleSlopeHamiltonian (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hx : x ∉ W) :
     ω.hamiltonianVectorField (liouvilleSlopeHamiltonian Z W R₀ R a) x =
@@ -284,7 +300,7 @@ theorem hamiltonianVectorField_liouvilleSlopeHamiltonian (h : IsLiouvilleComplet
     (Eventually.of_forall fun _ ↦ congrFun liouvilleSlopeHamiltonian_eq_comp _)
     differentiable_liouvilleSlopeProfile.differentiableAt, deriv_liouvilleSlopeProfile]
 
-/-- **The Hamiltonian vector field of the slope Hamiltonian vanishes on `{r ≤ R₀}`.** -/
+/-- *The Hamiltonian vector field of the slope Hamiltonian vanishes on $`\{r \le R_0\}`.* -/
 theorem hamiltonianVectorField_liouvilleSlopeHamiltonian_eq_zero (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (h₁ : 1 < R₀) (hR : R₀ ≤ R)
     (hx : liouvilleRadialCoordinate Z W x ≤ R₀) :
@@ -304,9 +320,10 @@ theorem hamiltonianVectorField_liouvilleSlopeHamiltonian_eq_zero (h : IsLiouvill
 
 variable {γ : ℝ → M}
 
-/-- **An orbit of the slope Hamiltonian meeting `{r ≤ R₀}` is constant.** An integral curve of
-the Hamiltonian vector field of the slope Hamiltonian stays on a level of `r` once it meets
-`{r > R₀}`, so an integral curve meeting `{r ≤ R₀}` stays there, where the field vanishes. -/
+/-- *An orbit of the slope Hamiltonian meeting $`\{r \le R_0\}` is constant.* An integral curve of
+the Hamiltonian vector field of the slope Hamiltonian stays on a level of $`r` once it meets
+$`\{r > R_0\}`, so an integral curve meeting $`\{r \le R_0\}` stays there, where the field vanishes.
+-/
 theorem apply_eq_of_isMIntegralCurve_liouvilleSlopeHamiltonian (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (h₁ : 1 < R₀) (hR : R₀ ≤ R)
     (hγ : IsMIntegralCurve γ (ω.hamiltonianVectorField (liouvilleSlopeHamiltonian Z W R₀ R a)))
@@ -320,9 +337,9 @@ theorem apply_eq_of_isMIntegralCurve_liouvilleSlopeHamiltonian (h : IsLiouvilleC
   exact IsMIntegralCurve.apply_eq_of_forall_eq_zero hγ
     (fun s ↦ h.hamiltonianVectorField_liouvilleSlopeHamiltonian_eq_zero hZ h₁ hR (hle s)) t₀ t
 
-/-- A `1`-periodic orbit of the slope Hamiltonian meeting `{r > R₀}` on the level `c` gives a
-closed orbit of `X_r` of period `a σ(c)`, with `σ = smoothTransition ((r - R₀) / (R - R₀))`, on
-every level `c' > 1`. -/
+/-- A $`1`-periodic orbit of the slope Hamiltonian meeting $`\{r > R_0\}` on the level $`c` gives a
+closed orbit of $`X_r` of period $`a \sigma(c)`, with
+$`\sigma = \operatorname{smoothTransition}((r - R_0) / (R - R_0))`, on every level $`c' > 1`. -/
 private theorem exists_periodic_of_isMIntegralCurve_liouvilleSlopeHamiltonian
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (h₁ : 1 < R₀)
     (hR : R₀ < R) (ha : a ≠ 0)
@@ -345,12 +362,13 @@ private theorem exists_periodic_of_isMIntegralCurve_liouvilleSlopeHamiltonian
       differentiable_liouvilleSlopeProfile.differentiableOn hγ ht₀⟩
   rwa [deriv_liouvilleSlopeProfile] at this
 
-/-- **The nonconstant orbits of the slope Hamiltonian.** Let `γ` be a `1`-periodic orbit of the
-Hamiltonian vector field of the slope Hamiltonian of slope `a > 0` that meets `{r > R₀}`. Then
-there is `T ∈ (0, a]` that is the period of a closed orbit of `X_r` on any given level `c' > 1`,
-and the action of `γ` is at least `R₀ T`. The number `T` is `a σ(c)` for the level `c` of `γ`,
-with `σ = smoothTransition ((r - R₀) / (R - R₀))`, and the bound holds because the profile of the
-slope Hamiltonian is convex and vanishes at `R₀`. -/
+/-- *The nonconstant orbits of the slope Hamiltonian.* Let {lean}`γ` be a $`1`-periodic orbit of the
+Hamiltonian vector field of the slope Hamiltonian of slope $`a > 0` that meets $`\{r > R_0\}`. Then
+there is $`T \in (0, a]` that is the period of a closed orbit of $`X_r` on any given level
+$`c' > 1`, and the action of {lean}`γ` is at least $`R_0 T`. The number $`T` is $`a \sigma(c)` for
+the level $`c` of {lean}`γ`, with
+$`\sigma = \operatorname{smoothTransition}((r - R_0) / (R - R_0))`, and the bound holds because the
+profile of the slope Hamiltonian is convex and vanishes at {lean}`R₀`. -/
 theorem exists_periodic_and_mul_le_neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (h₁ : 1 < R₀)
     (hR : R₀ < R) (ha : 0 < a)
@@ -373,11 +391,11 @@ theorem exists_periodic_and_mul_le_neg_pathIntegral_sub_integral_liouvilleSlopeH
     ((convexOn_liouvilleSlopeProfile hR.le ha.le).subset (subset_univ _) (convex_Ici _)) hγ ht₀
   rwa [deriv_liouvilleSlopeProfile, liouvilleSlopeProfile_of_le hR.le le_rfl, sub_zero] at this
 
-/-- **The action windows of the slope Hamiltonian.** Let `ε` be such that `ε < R₀ T` for every
-period `T ∈ (0, a]` of a closed orbit of `X_r` on some level `c' > 1`, that is, of the Reeb flow
-of the boundary of `W`. Then every `1`-periodic orbit of the Hamiltonian vector field of the slope
-Hamiltonian of slope `a > 0` is either constant, with action `0`, or has action greater than
-`ε`. -/
+/-- *The action windows of the slope Hamiltonian.* Let {lean}`ε` be such that $`\varepsilon < R_0 T`
+for every period $`T \in (0, a]` of a closed orbit of $`X_r` on some level $`c' > 1`, that is, of
+the Reeb flow of the boundary of {lean}`W`. Then every $`1`-periodic orbit of the Hamiltonian vector
+field of the slope Hamiltonian of slope $`a > 0` is either constant, with action $`0`, or has action
+greater than {lean}`ε`. -/
 theorem neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian_eq_zero_or_gt
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (h₁ : 1 < R₀)
     (hR : R₀ < R) (ha : 0 < a) {ε c' : ℝ} (hc' : 1 < c')
@@ -402,11 +420,13 @@ theorem neg_pathIntegral_sub_integral_liouvilleSlopeHamiltonian_eq_zero_or_gt
     rw [show γ = fun _ ↦ γ 0 from funext hc, pathIntegral_const_curve]
     simp [liouvilleSlopeHamiltonian_eq_zero hR.le (hend 0)]
 
-/-- **The orbits of the slope Hamiltonian are confined.** If the slope `a ≠ 0` is not the period of
-a closed orbit of `X_r` on some level `c' > 1`, that is, of the Reeb flow of the boundary of `W`,
-then every `1`-periodic orbit of the Hamiltonian vector field of the slope Hamiltonian lies in the
-region `{r < R}`, whose closure `{r ≤ R}` is compact: on `{r ≥ R}` the Hamiltonian is `a r + b`,
-whose nonconstant `1`-periodic orbits are closed orbits of `X_r` of period `a`. -/
+/-- *The orbits of the slope Hamiltonian are confined.* If the slope $`a \ne 0` is not the period of
+a closed orbit of $`X_r` on some level $`c' > 1`, that is, of the Reeb flow of the boundary of
+{lean}`W`, then every $`1`-periodic orbit of the Hamiltonian vector field of the slope Hamiltonian
+lies in the region $`\{r < R\}`, whose closure $`\{r \le R\}` is compact: on $`\{r \ge R\}` the
+Hamiltonian is $`a r + b`, whose nonconstant $`1`-periodic orbits are closed orbits of $`X_r` of
+period {lean}`a`.
+-/
 theorem liouvilleRadialCoordinate_lt_of_isMIntegralCurve_liouvilleSlopeHamiltonian
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (h₁ : 1 < R₀)
     (hR : R₀ < R) (ha : a ≠ 0) {c' : ℝ} (hc' : 1 < c')

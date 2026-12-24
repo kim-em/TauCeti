@@ -11,73 +11,80 @@ public import TauCeti.Topology.VectorBundle.Complex.TorusClutching
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.UnitaryFrame
 import TauCeti.Geometry.Symplectic.WittExtension
 import TauCeti.Topology.VectorBundle.Complex.RectangleTrans
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Conley–Zehnder index through two cylinders and the torus they bound
 
-Let `(M, σ)` be a symplectic manifold, `γ₀` a reference loop with a periodic symplectic frame `φ₀`
-of the tangent bundle along it, and `γ` a loop, for instance a one-periodic orbit of a
-Hamiltonian in the free homotopy class of `γ₀`. A smooth cylinder `u` from `γ` to `γ₀` grades a
-continuous family `Φ` of linear symplectic maps along `γ`, such as the linearized flow along the
-orbit, by the Conley–Zehnder index of `Φ` read in a frame of the cylinder extending `φ₀`
-(`TauCeti.IsSmoothCylinder.conleyZehnderIndex`). Two cylinders `u` and `u'` from `γ` to `γ₀` glue,
-`u` run backwards followed by `u'`, to a map of the torus
+Let $`(M, \sigma)` be a symplectic manifold, $`\gamma_0` a reference loop with a periodic symplectic
+frame $`\varphi_0` of the tangent bundle along it, and $`\gamma` a loop, for instance a one-periodic
+orbit of a Hamiltonian in the free homotopy class of $`\gamma_0`. A smooth cylinder $`u` from
+$`\gamma` to $`\gamma_0` grades a continuous family $`\Phi` of linear symplectic maps along
+$`\gamma`, such as the linearized flow along the orbit, by the Conley–Zehnder index of $`\Phi` read
+in a frame of the cylinder extending $`\varphi_0`
+({name}`TauCeti.IsSmoothCylinder.conleyZehnderIndex`). Two cylinders $`u` and $`u'` from $`\gamma`
+to $`\gamma_0` glue, $`u` run backwards followed by $`u'`, to a map of the torus
 
-`w = rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`,
+{forward_lean (ns := TauCeti.IsSmoothCylinder)}`w = rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'`,
 
-which runs along `γ₀` on the edges `s = 0` and `s = 1` of the unit square and along `γ` on its
-middle line `s = 1/2`. This file proves the **cylinder-change law**
-(`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber`):
+which runs along $`\gamma_0` on the edges $`s = 0` and $`s = 1` of the unit square and along
+$`\gamma` on its middle line $`s = 1/2`. This file proves the *cylinder-change law*
+({forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber`):
 
-`CZ(Φ; u') = CZ(Φ; u) - 2 c₁(w)`,
+$`\operatorname{CZ}(\Phi; u') = \operatorname{CZ}(\Phi; u) - 2 c_1(w)`,
 
-where `c₁(w)` is the first Chern number of the tangent bundle on the torus `w`, its clutching number
-(`TauCeti.torusClutchingNumber`) for any almost complex structure tamed by `σ`. So when the first
-Chern number vanishes on tori, the Chern half of symplectic atoroidality, the index does not depend
-on the cylinder (`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_of_torusClutchingNumber_eq_zero`):
-for a fixed reference frame, the grading of a one-periodic orbit through a cylinder to `γ₀` is
+where $`c_1(w)` is the first Chern number of the tangent bundle on the torus $`w`, its clutching
+number ({name}`TauCeti.torusClutchingNumber`) for any almost complex structure tamed by $`\sigma`.
+So when the first Chern number vanishes on tori, the Chern half of symplectic atoroidality, the
+index does not depend on the cylinder
+({forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_of_torusClutchingNumber_eq_zero`): for a
+fixed reference frame, the grading of a one-periodic orbit through a cylinder to $`\gamma_0` is
 independent of the cylinder.
 
 The proof follows the recapping law for capped loops
-(`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom`), with the
-sphere glued from two caps replaced by the torus glued from two cylinders.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.Cap.ConleyZehnder")}`TauCeti.Floer.IsSmoothBasedCap.conleyZehnderIndex_eq_sub_two_mul_firstChernHom`),
+with the sphere glued from two caps replaced by the torus glued from two cylinders.
 
-* **Clutching** (`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`, in
-  `TauCeti.Topology.VectorBundle.Complex.RectangleTrans`). Let `φ` and `φ'` be continuous frames
-  of a complex vector bundle along `u` and `u'`, periodic on the loops of the cylinders and equal
-  along `γ₀`, which differ along `γ` by a loop `k` of automorphisms of the model,
-  `φ (0, t) = φ' (0, t) ∘ k t`. They glue to a frame `Ψ` over the square of `w` with
-  `Ψ (1, t) = Ψ (0, t) ∘ k t`, so the clutching number of `w` is `-wind(det k)`
-  (`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_frame`).
-* **Unitary frames.** For a compatible almost complex structure `J`, the tangent bundle has a
-  periodic unitary frame along `γ₀`
-  (`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame_loop`), and every smooth
+* *Clutching* ({name}`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_rectangleTrans`, in
+  {module}`TauCeti.Topology.VectorBundle.Complex.RectangleTrans`). Let $`\varphi` and $`\varphi'` be
+  continuous frames of a complex vector bundle along $`u` and $`u'`, periodic on the loops of the
+  cylinders and equal along $`\gamma_0`, which differ along $`\gamma` by a loop $`k` of
+  automorphisms of the model, $`\varphi (0, t) = \varphi' (0, t) \circ k t`. They glue to a frame
+  $`\Psi` over the square of $`w` with $`\Psi (1, t) = \Psi (0, t) \circ k t`, so the clutching
+  number of $`w` is $`-\operatorname{wind}(\det k)`
+  ({name}`TauCeti.torusClutchingNumber_mul_two_pi_eq_of_frame`).
+* *Unitary frames.* For a compatible almost complex structure $`J`, the tangent bundle has a
+  periodic unitary frame along $`\gamma_0`
+  ({name}`TauCeti.SmoothTwoForm.Compatible.exists_continuous_unitary_frame_loop`), and every smooth
   cylinder has a unitary frame extending it
-  (`TauCeti.IsSmoothCylinder.exists_unitary_isCylinderFrame`). Along `γ` two such frames differ
-  by a loop `k` of unitary maps, and the index read in them changes by twice the winding of
-  `det k` (`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_mul_two_pi_eq_of_complex`).
-* **Reference frames.** Changing the reference frame shifts the indices through `u` and `u'` by the
-  same amount (`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_add_maslovIndex`), so the law for a
-  unitary reference frame gives it for every reference frame.
+  ({forward}`TauCeti.IsSmoothCylinder.exists_unitary_isCylinderFrame`). Along $`\gamma` two such
+  frames differ by a loop $`k` of unitary maps, and the index read in them changes by twice the
+  winding of $`\det k`
+  ({name}`TauCeti.SmoothTwoForm.frameConleyZehnderIndex_mul_two_pi_eq_of_complex`).
+* *Reference frames.* Changing the reference frame shifts the indices through $`u` and $`u'` by the
+  same amount ({name}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_add_maslovIndex`), so the law
+  for a unitary reference frame gives it for every reference frame.
 
 ## Main results
 
-* `TauCeti.IsSmoothCylinder.exists_unitary_isCylinderFrame`: unitary frames of a cylinder extending
-  a periodic unitary reference frame.
-* `TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber`: the
+* {forward}`TauCeti.IsSmoothCylinder.exists_unitary_isCylinderFrame`: unitary frames of a cylinder
+  extending a periodic unitary reference frame.
+* {forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber`: the
   cylinder-change law.
-* `TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_of_torusClutchingNumber_eq_zero`: under the
-  Chern condition on tori the index does not depend on the cylinder.
+* {forward}`TauCeti.IsSmoothCylinder.conleyZehnderIndex_eq_of_torusClutchingNumber_eq_zero`: under
+  the Chern condition on tori the index does not depend on the cylinder.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7**, AMS, 1999, Lecture 2 (the Conley–Zehnder index in a trivialization along a
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7*, AMS, 1999, Lecture 2 (the Conley–Zehnder index in a trivialization along a
   periodic orbit and its change with the trivialization).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §3.2 (the grading of noncontractible
-  orbits through reference loops, which needs `f^*(2c₁) = 0` on tori).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+  orbits through reference loops, which needs $`f^*(2c_1) = 0` on tori).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a closed surface by clutching).
 -/
 
@@ -101,12 +108,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] {σ : SmoothTwoForm I M} {J : SmoothAlmostComplexStructure I M}
   {γ γ₀ : ℝ → M} {u u' : ℝ × ℝ → M}
 
-/-- **Unitary frames of a cylinder.** Let `J` be an almost complex structure compatible with `σ`,
-`G` a complex inner product space of half the real dimension of `M`, and `ψ₀` a unitary frame of
-the tangent bundle along the reference loop `γ₀`, complex linear for `J`, carrying
-`Im ⟪·, ·⟫` to `σ` and periodic, `ψ₀ 0 = ψ₀ 1`. Then every smooth cylinder `u` from `γ` to `γ₀`
-carries a frame along `u` on the whole plane, complex linear for `J` and carrying `Im ⟪·, ·⟫` to
-`σ`, whose restriction to the unit square is a frame of the cylinder extending `ψ₀`. -/
+/-- *Unitary frames of a cylinder.* Let {lean}`J` be an almost complex structure compatible with
+{lean}`σ`, {lean}`G` a complex inner product space of half the real dimension of {lean}`M`, and
+{lean}`ψ₀` a unitary frame of the tangent bundle along the reference loop {lean}`γ₀`, complex linear
+for {lean}`J`, carrying $`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`σ` and periodic,
+{lean}`ψ₀ 0 = ψ₀ 1`. Then every smooth cylinder {lean}`u` from {lean}`γ` to {lean}`γ₀` carries a
+frame along {lean}`u` on the whole plane, complex linear for {lean}`J` and carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`σ`, whose restriction to the unit square
+is a frame of the cylinder extending {lean}`ψ₀`. -/
 theorem IsSmoothCylinder.exists_unitary_isCylinderFrame {G : Type*} [NormedAddCommGroup G]
     [InnerProductSpace ℂ G] [FiniteDimensional ℂ G] [Fact (finrank ℝ E = 2 * finrank ℂ G)]
     (hJ : σ.Compatible J) (hu : IsSmoothCylinder I γ γ₀ u)
@@ -126,11 +135,12 @@ theorem IsSmoothCylinder.exists_unitary_isCylinderFrame {G : Type*} [NormedAddCo
 
 /-! ### The cylinder-change law -/
 
-/-- **The torus clutching number from complex frames of two cylinders.** For smooth cylinders `u`
-and `u'` from `γ` to `γ₀`, complex frames `χ` and `χ'` of `(TM, J)` along them, periodic on the
-loops of the cylinders and equal along `γ₀`, that differ along `γ` by a loop `k` of complex
-automorphisms of the model, the torus `w` glued from the two cylinders has `2π` times its
-clutching number equal to minus the winding of `det k`. -/
+/-- *The torus clutching number from complex frames of two cylinders.* For smooth cylinders
+{lean}`u` and {lean}`u'` from {lean}`γ` to {lean}`γ₀`, complex frames {lean}`χ` and {lean}`χ'` of
+$`(TM, J)` along them, periodic on the loops of the cylinders and equal along {lean}`γ₀`, that
+differ along {lean}`γ` by a loop {lean}`k` of complex automorphisms of the model, the torus
+{lean}`w` glued from the two cylinders has $`2\pi` times its clutching number equal to minus the
+winding of $`\det k`. -/
 private theorem torusClutchingNumber_mul_two_pi_eq_of_complex_frames {G : Type*}
     [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
     [Fact (finrank ℝ E = 2 * finrank ℂ G)] (hu : IsSmoothCylinder I γ γ₀ u)
@@ -169,12 +179,13 @@ private theorem torusClutchingNumber_mul_two_pi_eq_of_complex_frames {G : Type*}
       (heq_of_eq (hend t ht v))
   · exact TotalSpace.ext ((hu.apply_zero t).trans (hu'.apply_zero t).symm) (heq_of_eq (hχk t v))
 
-/-- **The cylinder-change law for unitary frames.** Let `χ` and `χ'` be frames along smooth
-cylinders `u` and `u'` from `γ` to `γ₀`, complex linear for an almost complex structure `J` tamed by
-`σ` and carrying `Im ⟪·, ·⟫` to `σ`, whose restrictions to the unit square are frames of the
-cylinders extending the same reference frame `ψ₀`. Then the Conley–Zehnder index of `Φ` read in
-`χ'` along `γ` is its index read in `χ` minus twice the torus clutching number of the torus glued
-from the two cylinders. -/
+/-- *The cylinder-change law for unitary frames.* Let {lean}`χ` and {lean}`χ'` be frames along
+smooth cylinders {lean}`u` and {lean}`u'` from {lean}`γ` to {lean}`γ₀`, complex linear for an almost
+complex structure {lean}`J` tamed by {lean}`σ` and carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`σ`, whose restrictions to the unit
+square are frames of the cylinders extending the same reference frame {lean}`ψ₀`. Then the
+Conley–Zehnder index of {lean}`Φ` read in {lean}`χ'` along {lean}`γ` is its index read in {lean}`χ`
+minus twice the torus clutching number of the torus glued from the two cylinders. -/
 private theorem frameConleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber {G : Type*}
     [NormedAddCommGroup G] [InnerProductSpace ℂ G] [FiniteDimensional ℂ G]
     [Fact (finrank ℝ E = 2 * finrank ℂ G)] (hu : IsSmoothCylinder I γ γ₀ u)
@@ -231,9 +242,9 @@ private theorem frameConleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber {G :
   linear_combination hm + 2 * hc
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-/-- The square glued from two smooth cylinders from `γ` to `γ₀`, `u` run backwards followed by
-`u'`, is a map of the torus: it agrees on its left and right edges, where it runs along `γ₀`, and on
-its top and bottom edges, since the loops of the cylinders close up. -/
+/-- The square glued from two smooth cylinders from {lean}`γ` to {lean}`γ₀`, {lean}`u` run backwards
+followed by {lean}`u'`, is a map of the torus: it agrees on its left and right edges, where it runs
+along {lean}`γ₀`, and on its top and bottom edges, since the loops of the cylinders close up. -/
 private theorem IsSmoothCylinder.rectangleTrans_apply_eq (hu : IsSmoothCylinder I γ γ₀ u)
     (hu' : IsSmoothCylinder I γ γ₀ u') {w : C(Fin 2 → unitInterval, M)}
     (hw : ∀ y, w y = rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u' ((y 0 : ℝ), (y 1 : ℝ))) :
@@ -248,14 +259,16 @@ variable [T2Space M] [SigmaCompactSpace M] {W : Type*} [NormedAddCommGroup W] [N
   [FiniteDimensional ℝ W] {ω₀ : SymplecticForm W}
   {φ₀ : ∀ t : unitInterval, W ≃L[ℝ] TangentSpace I (γ₀ t)}
 
-/-- **The cylinder-change law for the Conley–Zehnder index.** Let `σ` be a fiberwise nondegenerate
-two-form, `γ₀` a reference loop with a symplectic frame `φ₀` of the tangent bundle along it,
-`φ₀ 0 = φ₀ 1`, and `u`, `u'` two smooth cylinders from a loop `γ` to `γ₀`. Let `w` be the torus
-`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'` glued from them, `u` run backwards followed
-by `u'`. Then for every continuous family `Φ` of linear maps along `γ` preserving `σ`, the
-Conley–Zehnder index of `Φ` through `u'` is its index through `u` minus twice the first Chern
-number of the tangent bundle on `w`: its torus clutching number for any almost complex structure
-`J` tamed by `σ` and any complex model fibre `G`. -/
+/-- *The cylinder-change law for the Conley–Zehnder index.* Let {lean}`σ` be a fiberwise
+nondegenerate two-form, {lean}`γ₀` a reference loop with a symplectic frame {lean}`φ₀` of the
+tangent bundle along it, {lean}`φ₀ 0 = φ₀ 1`, and {lean}`u`, {lean}`u'` two smooth cylinders from a
+loop {lean}`γ` to {lean}`γ₀`. Let {lean}`w` be the torus
+{lean}`rectangleTrans (u ∘ Prod.map (fun s ↦ 1 - s) id) u'` glued from them, {lean}`u` run backwards
+followed by {lean}`u'`. Then for every continuous family {lean}`Φ` of linear maps along {lean}`γ`
+preserving {lean}`σ`, the Conley–Zehnder index of {lean}`Φ` through {lean}`u'` is its index through
+{lean}`u` minus twice the first Chern number of the tangent bundle on {lean}`w`: its torus clutching
+number for any almost complex structure {lean}`J` tamed by {lean}`σ` and any complex model fibre
+{lean}`G`. -/
 theorem IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber
     (h : σ.IsNondegenerate) (hu : IsSmoothCylinder I γ γ₀ u) (hu' : IsSmoothCylinder I γ γ₀ u')
     (hφ₀ : IsSymplecticFrame σ ω₀ (fun t : unitInterval ↦ γ₀ t) φ₀) (hφ₀₁ : ∀ v, φ₀ 0 v = φ₀ 1 v)
@@ -302,11 +315,12 @@ theorem IsSmoothCylinder.conleyZehnderIndex_eq_sub_two_mul_torusClutchingNumber
     hu.conleyZehnderIndex_eq h hψ₀ hψ₀₁ hχ, hlaw]
   ring
 
-/-- **Independence of the cylinder under the Chern condition on tori.** If the first Chern number of
+/-- *Independence of the cylinder under the Chern condition on tori.* If the first Chern number of
 the tangent bundle vanishes on every map of the torus, that is, the torus clutching number of
-`(TM, J)` vanishes for an almost complex structure `J` tamed by `σ`, then the Conley–Zehnder index
-of a continuous family `Φ` of linear maps along `γ` preserving `σ` is the same through every smooth
-cylinder from `γ` to the reference loop `γ₀`. -/
+$`(TM, J)` vanishes for an almost complex structure {lean}`J` tamed by {lean}`σ`, then the
+Conley–Zehnder index of a continuous family {lean}`Φ` of linear maps along {lean}`γ` preserving
+{lean}`σ` is the same through every smooth cylinder from {lean}`γ` to the reference loop {lean}`γ₀`.
+-/
 theorem IsSmoothCylinder.conleyZehnderIndex_eq_of_torusClutchingNumber_eq_zero
     (h : σ.IsNondegenerate) (hu : IsSmoothCylinder I γ γ₀ u) (hu' : IsSmoothCylinder I γ γ₀ u')
     (hφ₀ : IsSymplecticFrame σ ω₀ (fun t : unitInterval ↦ γ₀ t) φ₀) (hφ₀₁ : ∀ v, φ₀ 0 v = φ₀ 1 v)

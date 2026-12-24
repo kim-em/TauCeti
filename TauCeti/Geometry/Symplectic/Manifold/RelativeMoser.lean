@@ -24,128 +24,140 @@ import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Symplectic.Manifold.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Moser theorem
 
-Let `σ₀`, `σ₁` be closed two-forms on a boundaryless Hausdorff second-countable manifold `M` which
-agree, as bilinear forms on the full tangent spaces of `M`, at every point of a compact embedded
-submanifold `f : Q → M`, with `σ₀` nondegenerate along `f(Q)`. The **relative Moser theorem**
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`) gives a
-diffeomorphism `Φ` of `M` which fixes every point of `f(Q)`, moves only the points of a compact
-set, and pulls `σ₁` back to `σ₀` on a neighbourhood of `f(Q)`. Between neighbourhoods, the
-theorem needs no compactness of `Q`: there are open neighbourhoods `U₀` and `U₁` of `f(Q)` and a
-diffeomorphism `U₀ → U₁` which fixes `f(Q)` pointwise and carries `σ₀` on `U₀` to `σ₁` on `U₁`
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_eq_along`). Both diffeomorphisms fix `f(Q)` to
-first order: their differential at every point of `f(Q)` is the identity of the full ambient
-tangent space. This first-order statement needs the agreement of the full ambient forms along
-`f(Q)`; agreement of their pullbacks to `Q` is a weaker condition.
+Let $`\sigma_0`, $`\sigma_1` be closed two-forms on a boundaryless Hausdorff second-countable
+manifold $`M` which agree, as bilinear forms on the full tangent spaces of $`M`, at every point of a
+compact embedded submanifold $`f : Q \to M`, with $`\sigma_0` nondegenerate along $`f(Q)`. The
+*relative Moser theorem*
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`) gives a
+diffeomorphism $`\Phi` of $`M` which fixes every point of $`f(Q)`, moves only the points of a
+compact set, and pulls $`\sigma_1` back to $`\sigma_0` on a neighbourhood of $`f(Q)`. Between
+neighbourhoods, the theorem needs no compactness of $`Q`: there are open neighbourhoods $`U_0` and
+$`U_1` of $`f(Q)` and a diffeomorphism $`U_0 \to U_1` which fixes $`f(Q)` pointwise and carries
+$`\sigma_0` on $`U_0` to $`\sigma_1` on $`U_1`
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_eq_along`). Both diffeomorphisms fix
+$`f(Q)` to first order: their differential at every point of $`f(Q)` is the identity of the full
+ambient tangent space. This first-order statement needs the agreement of the full ambient forms
+along $`f(Q)`; agreement of their pullbacks to $`Q` is a weaker condition.
 
 Agreement of the pullbacks still suffices for the rest, provided the affine path
-`σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate at every point of `f(Q)`
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`,
-and for a possibly noncompact submanifold, as a partial diffeomorphism of `M`,
-`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq`).
-The resulting diffeomorphism fixes `f(Q)` pointwise and has identity differential exactly at the
-points where the two forms agree on the full ambient tangent space. Along a coisotropic
-submanifold, for instance, two symplectic forms with the same pullback need not agree on the
-ambient tangent space, while their path can still be nondegenerate there.
+$`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate at every point of $`f(Q)`
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`,
+and for a possibly noncompact submanifold, as a partial diffeomorphism of $`M`,
+{forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq`).
+The resulting diffeomorphism fixes $`f(Q)` pointwise and has identity differential exactly at the
+points where the two forms agree on the full ambient tangent space. Along a coisotropic submanifold,
+for instance, two symplectic forms with the same pullback need not agree on the ambient tangent
+space, while their path can still be nondegenerate there.
 
 The proof is Moser's argument relative to a compact set
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub`).
-Suppose `σ₁ - σ₀ = dβ` for a smooth one-form `β` which vanishes on a compact set `K`, and the path
-`σ_s = σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate along `K`. Since nondegeneracy is an open
-condition and `[0, 1] × K` is compact, the path stays nondegenerate on a neighbourhood `N` of `K`.
-Reparametrize the path by the smooth step function `c = Real.smoothTransition`, which is `0` for
-`t ≤ 0` and `1` for `t ≥ 1`, and cut the Moser field off by a smooth function `ρ` which equals `1`
-near `K` and has compact support in `N`:
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub`).
+Suppose $`\sigma_1 - \sigma_0 = d\beta` for a smooth one-form $`\beta` which vanishes on a compact
+set $`K`, and the path $`\sigma_s = \sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is
+nondegenerate along $`K`. Since nondegeneracy is an open condition and $`[0, 1] \times K` is
+compact, the path stays nondegenerate on a neighbourhood $`N` of $`K`. Reparametrize the path by the
+smooth step function {forward_lean}`c = Real.smoothTransition`, which is $`0` for $`t \le 0` and
+$`1` for $`t \ge 1`, and cut the Moser field off by a smooth function $`\rho` which equals $`1` near
+$`K` and has compact support in $`N`:
 
-`X_t = ρ (σ_{c(t)}♭)⁻¹ (-c'(t) β)`.
+$`X_t = \rho (\sigma_{c(t)}^\flat)^{-1} (-c'(t) \beta)`.
 
-This time-dependent field is smooth and compactly supported, so its flow `φ_{0,t}` is defined for
-all times; it vanishes on `K`, which the flow therefore fixes. Where `ρ = 1`, Cartan's formula gives
-Moser's equation `∂_t σ_{c(t)} + L_{X_t} σ_{c(t)} = c'(t) dβ - c'(t) dβ = 0`. Trajectories starting
-near `K` stay in this region up to time `1`, and along them the pullbacks `φ_{0,t}^* σ_{c(t)}` are
-constant (`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc`).
-So `Φ = φ_{0,1}` pulls `σ₁` back to `σ₀` near `K`.
+This time-dependent field is smooth and compactly supported, so its flow $`\varphi_{0,t}` is defined
+for all times; it vanishes on $`K`, which the flow therefore fixes. Where $`\rho = 1`, Cartan's
+formula gives Moser's equation
+$`\partial_t \sigma_{c(t)} + L_{X_t} \sigma_{c(t)} = c'(t) d\beta - c'(t) d\beta = 0`. Trajectories
+starting near $`K` stay in this region up to time $`1`, and along them the pullbacks
+$`\varphi_{0,t}^* \sigma_{c(t)}` are constant
+({name}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc`). So
+$`\Phi = \varphi_{0,1}` pulls $`\sigma_1` back to $`\sigma_0` near $`K`.
 
-If moreover `β` has zero first jet at a point `x` of `K`, so has every `X_t`: in the chart at `x`,
-`ι_{X_t} σ_{c(t)} = -ρ c'(t) β` expresses the coordinate field as the image of the coordinate
-expression of `β` under the inverse flat map of the slice, which stays bounded near `x`. At a
-common rest point of a field with zero first jet the linearized flow is constant
-(`TauCeti.mfderiv_timeDependentFlowOf_eq_id_of_forall_eq_zero`), so the differential of `Φ` at `x`
-is the identity.
+If moreover $`\beta` has zero first jet at a point $`x` of $`K`, so has every $`X_t`: in the chart
+at $`x`, $`\iota_{X_t} \sigma_{c(t)} = -\rho c'(t) \beta` expresses the coordinate field as the
+image of the coordinate expression of $`\beta` under the inverse flat map of the slice, which stays
+bounded near $`x`. At a common rest point of a field with zero first jet the linearized flow is
+constant ({name}`TauCeti.mfderiv_timeDependentFlowOf_eq_id_of_forall_eq_zero`), so the differential
+of $`\Phi` at $`x` is the identity.
 
-The construction is natural. With the cut-off `ρ` given rather than chosen
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff`), it only needs
-`dβ = σ₁ - σ₀` on the support of `ρ`, and `Φ` commutes with every diffeomorphism `g` which
-preserves `σ₀`, `σ₁`, `β` and `ρ`: such a `g` carries the Moser field to itself, so it commutes with
-its flow (`MDifferentiable.apply_timeDependentFlowOf`). This is the input of the equivariant
-relative Moser theorem, in `TauCeti.Geometry.Symplectic.Manifold.RelativeMoser.Equivariant`.
+The construction is natural. With the cut-off $`\rho` given rather than chosen
+({forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff`), it only
+needs $`d\beta = \sigma_1 - \sigma_0` on the support of $`\rho`, and $`\Phi` commutes with every
+diffeomorphism $`g` which preserves $`\sigma_0`, $`\sigma_1`, $`\beta` and $`\rho`: such a $`g`
+carries the Moser field to itself, so it commutes with its flow
+({name}`MDifferentiable.apply_timeDependentFlowOf`). This is the input of the equivariant relative
+Moser theorem, in {module -checked}`TauCeti.Geometry.Symplectic.Manifold.RelativeMoser.Equivariant`.
 
-No cut-off is needed at all if one only asks for a partial diffeomorphism. When `dβ = σ₁ - σ₀`
-and the path `σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate on all of `M`, the uncut Moser
-field is smooth, and its time-one map, defined on the open set of points whose trajectory exists up
-to time one, is a partial diffeomorphism `Φ`
-(`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_mextDeriv_eq_sub`). Its
-source and target contain every zero of `β`, which `Φ` fixes, since the Moser field vanishes there
-and those trajectories are stationary, and Moser's equation holds along every trajectory, so `Φ`
-pulls `σ₁` back to `σ₀` on its whole source. Uniqueness of solutions makes `Φ` natural: a
-diffeomorphism `g` preserving `σ₀`, `σ₁` and `β` carries the Moser field to itself, so it maps the
-source of `Φ` into itself and commutes with `Φ` there
-(`MDifferentiable.mem_timeDependentFlowDomain`, `MDifferentiable.apply_timeDependentFlowOf`).
-Neither `M` nor the zero set of `β` need be compact.
-Run on an open subset `W` of `M` where these hypotheses hold and read in `M`
-(`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_opens`),
-this gives a germ of diffeomorphisms along the zero set `K` of `β`, fixing `K` and pulling `σ₁`
-back to `σ₀`, which commutes with every symmetry of the data. This is Moser's argument along an
-orbit `K` of a proper group action, which may be noncompact, on an invariant neighbourhood of `K`
-where an invariant primitive is given and the path stays nondegenerate.
+No cut-off is needed at all if one only asks for a partial diffeomorphism. When
+$`d\beta = \sigma_1 - \sigma_0` and the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`,
+is nondegenerate on all of $`M`, the uncut Moser field is smooth, and its time-one map, defined on
+the open set of points whose trajectory exists up to time one, is a partial diffeomorphism $`\Phi`
+({forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_mextDeriv_eq_sub`).
+Its source and target contain every zero of $`\beta`, which $`\Phi` fixes, since the Moser field
+vanishes there and those trajectories are stationary, and Moser's equation holds along every
+trajectory, so $`\Phi` pulls $`\sigma_1` back to $`\sigma_0` on its whole source. Uniqueness of
+solutions makes $`\Phi` natural: a diffeomorphism $`g` preserving $`\sigma_0`, $`\sigma_1` and
+$`\beta` carries the Moser field to itself, so it maps the source of $`\Phi` into itself and
+commutes with $`\Phi` there ({name}`MDifferentiable.mem_timeDependentFlowDomain`,
+{name}`MDifferentiable.apply_timeDependentFlowOf`). Neither $`M` nor the zero set of $`\beta` need
+be compact. Run on an open subset $`W` of $`M` where these hypotheses hold and read in $`M`
+({forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_opens`), this gives a
+germ of diffeomorphisms along the zero set $`K` of $`\beta`, fixing $`K` and pulling $`\sigma_1`
+back to $`\sigma_0`, which commutes with every symmetry of the data. This is Moser's argument along
+an orbit $`K` of a proper group action, which may be noncompact, on an invariant neighbourhood of
+$`K` where an invariant primitive is given and the path stays nondegenerate.
 
 For the submanifold version, the relative Poincaré lemma
-(`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`) writes `σ₁ - σ₀`, whose
-pullback along `f` vanishes, as `dβ` on a tubular neighbourhood `W` of `f(Q)`, with `β` vanishing
-along `f(Q)`. At the points where `σ₁ - σ₀` itself vanishes as a full ambient tensor, `β` has zero
-first jet (`TauCeti.SmoothTwoForm.exists_relative_primitive_sub_of_mpullback_eq`, shared with the
-equivariant version). For compact `Q`, Moser's argument on the open submanifold `W` gives a
-compactly supported diffeomorphism of `W`, which extends by the identity to `M`. For arbitrary `Q`,
-the path is nondegenerate on an open neighbourhood of `f(Q)`, since it is near each point of
-`f(Q)` by compactness of `[0, 1]` (`TauCeti.SmoothTwoForm.exists_isOpen_forall_nondegenerate`);
-choosing `W` inside it, the uncut Moser flow on `W` gives the partial diffeomorphism.
+({name}`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`) writes
+$`\sigma_1 - \sigma_0`, whose pullback along $`f` vanishes, as $`d\beta` on a tubular neighbourhood
+$`W` of $`f(Q)`, with $`\beta` vanishing along $`f(Q)`. At the points where $`\sigma_1 - \sigma_0`
+itself vanishes as a full ambient tensor, $`\beta` has zero first jet
+({forward}`TauCeti.SmoothTwoForm.exists_relative_primitive_sub_of_mpullback_eq`, shared with the
+equivariant version). For compact $`Q`, Moser's argument on the open submanifold $`W` gives a
+compactly supported diffeomorphism of $`W`, which extends by the identity to $`M`. For arbitrary
+$`Q`, the path is nondegenerate on an open neighbourhood of $`f(Q)`, since it is near each point of
+$`f(Q)` by compactness of $`[0, 1]`
+({forward}`TauCeti.SmoothTwoForm.exists_isOpen_forall_nondegenerate`); choosing $`W` inside it, the
+uncut Moser flow on $`W` gives the partial diffeomorphism.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_isOpen_forall_nondegenerate`: a path of two-forms nondegenerate
-  along a set stays nondegenerate on a neighbourhood of it.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff`: Moser's theorem
-  with a given primitive and cut-off, commuting with the diffeomorphisms preserving these data.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub`:
-  Moser's theorem relative to a compact set along which a given primitive of `σ₁ - σ₀` vanishes,
-  with identity differential wherever the primitive has zero first jet.
-* `TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_mextDeriv_eq_sub`: Moser's
-  theorem on the domain of the uncut Moser flow, with no compactness, natural with respect to the
-  diffeomorphisms preserving the data.
-* `TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_opens`: the
+* {forward}`TauCeti.SmoothTwoForm.exists_isOpen_forall_nondegenerate`: a path of two-forms
+  nondegenerate along a set stays nondegenerate on a neighbourhood of it.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff`: Moser's
+  theorem with a given primitive and cut-off, commuting with the diffeomorphisms preserving these
+  data.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub`:
+  Moser's theorem relative to a compact set along which a given primitive of $`\sigma_1 - \sigma_0`
+  vanishes, with identity differential wherever the primitive has zero first jet.
+* {forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_mextDeriv_eq_sub`:
+  Moser's theorem on the domain of the uncut Moser flow, with no compactness, natural with respect
+  to the diffeomorphisms preserving the data.
+* {forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_mpullback_eq_of_opens`: the
   same theorem on an open subset, read in the ambient manifold.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`:
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`:
   the relative Moser theorem for closed two-forms with equal pullbacks to a compact embedded
   submanifold, joined by a path nondegenerate along it.
-* `TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq`:
+* {forward}`TauCeti.SmoothTwoForm.exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq`:
   the same theorem along an embedded submanifold, compact or not, as a partial diffeomorphism.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`: the relative
-  Moser theorem for closed two-forms agreeing along a compact embedded submanifold, with identity
-  differential along it.
-* `TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_eq_along`: the relative Moser theorem as a
-  diffeomorphism between open neighbourhoods of an embedded submanifold, compact or not.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`: the
+  relative Moser theorem for closed two-forms agreeing along a compact embedded submanifold, with
+  identity differential along it.
+* {forward}`TauCeti.SmoothTwoForm.exists_diffeomorph_opens_of_eq_along`: the relative Moser theorem
+  as a diffeomorphism between open neighbourhoods of an embedded submanifold, compact or not.
 
 ## References
 
-* J. Moser, *On the volume elements on a manifold*, Trans. Amer. Math. Soc. 120 (1965), 286–294.
-* A. Weinstein, *Symplectic manifolds and their Lagrangian submanifolds*, Advances in Mathematics
+* J. Moser, _On the volume elements on a manifold_, Trans. Amer. Math. Soc. 120 (1965), 286–294.
+* A. Weinstein, _Symplectic manifolds and their Lagrangian submanifolds_, Advances in Mathematics
   6 (1971), 329–346.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 7.4 (the relative Moser theorem) and Proposition 6.8.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 3.2.
 -/
 
@@ -164,8 +176,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The Moser family and the cut-off Moser field -/
 
-/-- The smooth path `σ₀ + c(t) (σ₁ - σ₀)` of two-forms, as a form on `ℝ × M`, where `c` is the
-smooth step function `Real.smoothTransition`. -/
+/-- The smooth path $`\sigma_0 + c(t) (\sigma_1 - \sigma_0)` of two-forms, as a form on
+$`\mathbb{R} \times M`, where $`c` is the smooth step function {name}`Real.smoothTransition`. -/
 private def moserFamily (σ₀ σ₁ : SmoothTwoForm I M) :
     SmoothForm (𝓘(ℝ, ℝ).prod I) (ℝ × M) ℝ 2 :=
   SmoothForm.lineMapFamily σ₀ σ₁ (Real.smoothTransition.contDiff (n := ⊤))
@@ -177,18 +189,18 @@ private theorem mpullback_prodMk_moserFamily_coe (σ₀ σ₁ : SmoothTwoForm I 
   (SmoothForm.coe_mpullback _ _ _).symm.trans
     (congrArg Subtype.val (SmoothForm.mpullback_prodMk_lineMapFamily σ₀ σ₁ _ t))
 
-/-- The time-`0` slice of the Moser family is `σ₀`. -/
+/-- The time-$`0` slice of the Moser family is {lean}`σ₀`. -/
 private theorem mpullback_prodMk_zero_moserFamily_coe (σ₀ σ₁ : SmoothTwoForm I M) :
     mpullback I (𝓘(ℝ, ℝ).prod I) (Prod.mk 0) (moserFamily σ₀ σ₁).val = σ₀.val := by
   rw [mpullback_prodMk_moserFamily_coe, Real.smoothTransition.zero, zero_smul, add_zero]
 
-/-- The time-`1` slice of the Moser family is `σ₁`. -/
+/-- The time-$`1` slice of the Moser family is {lean}`σ₁`. -/
 private theorem mpullback_prodMk_one_moserFamily_coe (σ₀ σ₁ : SmoothTwoForm I M) :
     mpullback I (𝓘(ℝ, ℝ).prod I) (Prod.mk 1) (moserFamily σ₀ σ₁).val = σ₁.val := by
   rw [mpullback_prodMk_moserFamily_coe, Real.smoothTransition.one, one_smul, add_sub_cancel]
 
-/-- Where `σ₁` agrees with `σ₀`, every point of the path `σ₀ + s (σ₁ - σ₀)` has the bilinear form of
-`σ₀`. -/
+/-- Where {lean}`σ₁` agrees with {lean}`σ₀`, every point of the path
+$`\sigma_0 + s (\sigma_1 - \sigma_0)` has the bilinear form of {lean}`σ₀`. -/
 theorem bilinFormAt_add_smul_sub_of_eq {σ₀ σ₁ : SmoothTwoForm I M} {x : M}
     (h : σ₁.val x = σ₀.val x) (s : ℝ) :
     (σ₀ + s • (σ₁ - σ₀)).bilinFormAt x = σ₀.bilinFormAt x := by
@@ -198,8 +210,8 @@ theorem bilinFormAt_add_smul_sub_of_eq {σ₀ σ₁ : SmoothTwoForm I M} {x : M}
     SmoothForm.add_toRoughForm, Pi.add_apply, SetLike.val_smul, Pi.smul_apply, h, smul_zero,
     add_zero]
 
-/-- The Moser vector field of the path `σ₀ + c(t) (σ₁ - σ₀)` and the primitive `β`, cut off by
-`ρ`: `X_t = ρ (σ_t♭)⁻¹ (-c'(t) β)`. -/
+/-- The Moser vector field of the path $`\sigma_0 + c(t) (\sigma_1 - \sigma_0)` and the primitive
+{lean}`β`, cut off by {lean}`ρ`: $`X_t = \rho (\sigma_t^\flat)^{-1} (-c'(t) \beta)`. -/
 private def moserField (σ₀ σ₁ : SmoothTwoForm I M) (β : SmoothForm I M ℝ 1) (ρ : M → ℝ)
     (t : ℝ) (x : M) : TangentSpace I x :=
   ρ x • ((σ₀ + Real.smoothTransition t • (σ₁ - σ₀)).flat x).inverse
@@ -213,7 +225,8 @@ private theorem moserField_eq_zero {σ₀ σ₁ : SmoothTwoForm I M} {β : Smoot
       Pi.zero_apply, zero_apply]
   simp [moserField, h]
 
-/-- Where the slice is nondegenerate, the Moser field satisfies `ι_{X_t} σ_t = -ρ c'(t) β`. -/
+/-- Where the slice is nondegenerate, the Moser field satisfies
+$`\iota_{X_t} \sigma_t = -\rho c'(t) \beta`. -/
 private theorem interior_moserField {σ₀ σ₁ : SmoothTwoForm I M} (β : SmoothForm I M ℝ 1)
     (ρ : M → ℝ) {t : ℝ} {x : M}
     (hx : ((σ₀ + Real.smoothTransition t • (σ₁ - σ₀)).flat x).IsInvertible) :
@@ -225,8 +238,9 @@ private theorem interior_moserField {σ₀ σ₁ : SmoothTwoForm I M} (β : Smoo
   rw [hv]
   simp [mul_assoc]
 
-/-- When the slices are nondegenerate on the support of `ρ`, the Moser field satisfies
-`ι_{X_t} σ_t = -ρ c'(t) β` everywhere: off the support of `ρ` both sides vanish. -/
+/-- When the slices are nondegenerate on the support of {lean}`ρ`, the Moser field satisfies
+$`\iota_{X_t} \sigma_t = -\rho c'(t) \beta` everywhere: off the support of {lean}`ρ` both sides
+vanish. -/
 private theorem interior_moserField_eq {σ₀ σ₁ : SmoothTwoForm I M} (β : SmoothForm I M ℝ 1)
     {ρ : M → ℝ}
     (hinv : ∀ t, ∀ x ∈ tsupport ρ,
@@ -242,8 +256,9 @@ private theorem interior_moserField_eq {σ₀ σ₁ : SmoothTwoForm I M} (β : S
     ext v
     simp
 
-/-- **The Moser field is natural.** A diffeomorphism which preserves `σ₀`, `σ₁`, the primitive
-`β` and the cut-off `ρ` carries the Moser field to itself: `dg (X_t x) = X_t (g x)`. -/
+/-- *The Moser field is natural.* A diffeomorphism which preserves {lean}`σ₀`, {lean}`σ₁`, the
+primitive {lean}`β` and the cut-off {lean}`ρ` carries the Moser field to itself:
+$`dg(X_t(x)) = X_t(g(x))`. -/
 private theorem mfderiv_moserField {σ₀ σ₁ : SmoothTwoForm I M} {β : SmoothForm I M ℝ 1}
     {ρ : M → ℝ}
     (hinv : ∀ t, ∀ x ∈ tsupport ρ,
@@ -276,9 +291,10 @@ private theorem mfderiv_moserField {σ₀ σ₁ : SmoothTwoForm I M} {β : Smoot
   simp only [moserField, hgρ, map_smul]
   rw [hv]
 
-/-- In the chart at `x`, the identity `ι_{X_t} σ_t = -ρ c'(t) β` of the Moser field gives the norm
-of the flat map of the coordinate expression `σ'_t` applied to the coordinate expression `X'_t`:
-`‖σ'_t♭(z) (X'_t(z))‖ = ‖ρ c'(t)‖ ‖β'(z)‖` at every point `z` of the chart target. -/
+/-- In the chart at {lean}`x`, the identity $`\iota_{X_t} \sigma_t = -\rho c'(t) \beta` of the Moser
+field gives the norm of the flat map of the coordinate expression $`\sigma'_t` applied to the
+coordinate expression $`X'_t`: $`\|\sigma'^\flat_t(z) (X'_t(z))\| = \|\rho c'(t)\| \|\beta'(z)\|` at
+every point {lean}`z` of the chart target. -/
 private theorem norm_flatL_inChartAt_mpullbackWithin_moserField [IsManifold I 1 M]
     {σ₀ σ₁ : SmoothTwoForm I M} (β : SmoothForm I M ℝ 1) {ρ : M → ℝ}
     (hinv : ∀ t, ∀ x ∈ tsupport ρ,
@@ -298,7 +314,7 @@ private theorem norm_flatL_inChartAt_mpullbackWithin_moserField [IsManifold I 1 
     ((congrArg norm h.symm).trans (norm_smul _ _))
 
 /-- The flat maps of the slices of the Moser family form a smooth section along the projection
-`ℝ × M → M`. -/
+$`\mathbb{R} \times M \to M`. -/
 private theorem contMDiff_flat_moserFamily (σ₀ σ₁ : SmoothTwoForm I M) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) (I.prod 𝓘(ℝ, E →L[ℝ] E →L[ℝ] ℝ)) ∞
       (fun p : ℝ × M ↦ TotalSpace.mk' (E →L[ℝ] E →L[ℝ] ℝ)
@@ -311,9 +327,9 @@ private theorem contMDiff_flat_moserFamily (σ₀ σ₁ : SmoothTwoForm I M) :
 
 variable [FiniteDimensional ℝ E]
 
-/-- The Moser field `(t, x) ↦ X_t(x)` is jointly smooth when the slices are nondegenerate on the
-support of `ρ`: near that support it is built from smooth sections by fibrewise inversion and
-evaluation, and away from it it vanishes. -/
+/-- The Moser field $`(t, x) \mapsto X_t(x)` is jointly smooth when the slices are nondegenerate on
+the support of {lean}`ρ`: near that support it is built from smooth sections by fibrewise inversion
+and evaluation, and away from it it vanishes. -/
 private theorem contMDiff_moserField {σ₀ σ₁ : SmoothTwoForm I M} (β : SmoothForm I M ℝ 1)
     {ρ : M → ℝ} (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ)
     (hinv : ∀ t, ∀ x ∈ tsupport ρ,
@@ -347,9 +363,9 @@ private theorem contMDiff_moserField {σ₀ σ₁ : SmoothTwoForm I M} (β : Smo
     -- The zero section at `p.2` is the pair `⟨p.2, 0⟩` by definition.
     rfl
 
-/-- If the path `σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate along a compact set `K`, it is
-nondegenerate on a whole open neighbourhood of `K`, and so are all the slices of the Moser family
-there. -/
+/-- If the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate along a
+compact set {lean}`K`, it is nondegenerate on a whole open neighbourhood of {lean}`K`, and so are
+all the slices of the Moser family there. -/
 private theorem exists_isOpen_isInvertible_flat {σ₀ σ₁ : SmoothTwoForm I M} {K : Set M}
     (hK : IsCompact K)
     (hnd : ∀ x ∈ K, ∀ s ∈ Icc (0 : ℝ) 1, ((σ₀ + s • (σ₁ - σ₀)).bilinFormAt x).Nondegenerate) :
@@ -370,8 +386,8 @@ private theorem exists_isOpen_isInvertible_flat {σ₀ σ₁ : SmoothTwoForm I M
   have h := huN (mk_mem_prod (hu (projIcc (0 : ℝ) 1 zero_le_one t).property) hx)
   simpa only [O, mem_ofPred_eq, Real.smoothTransition.projIcc] using h
 
-/-- If the path `σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate along a set `K`, compact or
-not, it stays nondegenerate on an open neighbourhood of `K`. -/
+/-- If the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate along a set
+{lean}`K`, compact or not, it stays nondegenerate on an open neighbourhood of {lean}`K`. -/
 theorem exists_isOpen_forall_nondegenerate {σ₀ σ₁ : SmoothTwoForm I M} {K : Set M}
     (hnd : ∀ x ∈ K, ∀ s ∈ Icc (0 : ℝ) 1, ((σ₀ + s • (σ₁ - σ₀)).bilinFormAt x).Nondegenerate) :
     ∃ N, IsOpen N ∧ K ⊆ N ∧
@@ -393,14 +409,15 @@ theorem exists_isOpen_forall_nondegenerate {σ₀ σ₁ : SmoothTwoForm I M} {K 
 
 variable [I.Boundaryless]
 
-/-- **The Moser field inherits a zero first jet from the primitive.** If `β` vanishes at `x`,
-its coordinate expression in the chart at `x` has zero derivative there, and the slice `σ_t` is
-nondegenerate at `x`, then the coordinate expression of the Moser field `X_t` in the chart at `x`
-also has zero derivative at the chart point of `x`.
+/-- *The Moser field inherits a zero first jet from the primitive.* If {lean}`β` vanishes at
+{lean}`x`, its coordinate expression in the chart at {lean}`x` has zero derivative there, and the
+slice $`\sigma_t` is nondegenerate at {lean}`x`, then the coordinate expression of the Moser field
+$`X_t` in the chart at {lean}`x` also has zero derivative at the chart point of {lean}`x`.
 
-Write `σ'_t`, `X'_t` and `β'` for the coordinate expressions in the chart at `x`. There
-`ι_{X_t} σ_t = -ρ c'(t) β` reads `σ'_t♭(z) (X'_t(z)) = -ρ c'(t) β'(z)`, and the inverse of
-`σ'_t♭(z)` stays bounded near the chart point `z₀` of `x`, so `X'_t = O(β') = o(z - z₀)`. -/
+Write $`\sigma'_t`, $`X'_t` and $`\beta'` for the coordinate expressions in the chart at {lean}`x`.
+There $`\iota_{X_t} \sigma_t = -\rho c'(t) \beta` reads
+$`\sigma'^\flat_t(z) (X'_t(z)) = -\rho c'(t) \beta'(z)`, and the inverse of $`\sigma'^\flat_t(z)`
+stays bounded near the chart point $`z_0` of {lean}`x`, so $`X'_t = O(\beta') = o(z - z_0)`. -/
 private theorem hasFDerivAt_mpullbackWithin_moserField
     {σ₀ σ₁ : SmoothTwoForm I M} {β : SmoothForm I M ℝ 1} {ρ : M → ℝ}
     (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ)
@@ -463,9 +480,10 @@ private theorem hasFDerivAt_mpullbackWithin_moserField
   simp only [hβ₀, sub_zero, zero_apply] at hβo
   exact .of_isLittleO (by simpa only [hV₀, sub_zero, zero_apply] using hbig.trans_isLittleO hβo)
 
-/-- **Moser's equation for the cut-off Moser field.** Near a point around which `ρ = 1`, the rate
-`∂_t σ_t + L_{X_t} σ_t` of the Moser family vanishes: `∂_t σ_t = c'(t) dβ`, while Cartan's formula
-gives `L_{X_t} σ_t = d (ι_{X_t} σ_t) = -c'(t) dβ`. -/
+/-- *Moser's equation for the cut-off Moser field.* Near a point around which $`\rho = 1`, the rate
+$`\partial_t \sigma_t + L_{X_t} \sigma_t` of the Moser family vanishes:
+$`\partial_t \sigma_t = c'(t) d\beta`, while Cartan's formula gives
+$`L_{X_t} \sigma_t = d (\iota_{X_t} \sigma_t) = -c'(t) d\beta`. -/
 private theorem moserRate_eq_zero {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ₀.IsClosed)
     (h₁ : σ₁.IsClosed) {β : SmoothForm I M ℝ 1} {ρ : M → ℝ}
     (hβ : ∀ x ∈ tsupport ρ, mextDeriv β.val x = (σ₁ - σ₀).val x)
@@ -511,8 +529,8 @@ private theorem moserRate_eq_zero {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ�
 
 variable [T2Space M]
 
-/-- The flow of the Moser field fixes to first order every point of the support of `ρ` at which
-`β` vanishes with zero first jet: its differential there is the identity. -/
+/-- The flow of the Moser field fixes to first order every point of the support of {lean}`ρ` at
+which {lean}`β` vanishes with zero first jet: its differential there is the identity. -/
 private theorem mfderiv_timeDependentFlowOf_moserField_eq_id {σ₀ σ₁ : SmoothTwoForm I M}
     {β : SmoothForm I M ℝ 1} {ρ : M → ℝ} (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ)
     (hinv : ∀ t, ∀ x ∈ tsupport ρ,
@@ -526,17 +544,19 @@ private theorem mfderiv_timeDependentFlowOf_moserField_eq_id {σ₀ σ₁ : Smoo
     ((contMDiff_moserField β hρ hinv).of_le (by simp)) (moserField_eq_zero ρ hβx) fun u _ ↦
       (hasFDerivAt_mpullbackWithin_moserField hρ hinv hx hβx hβ u).fderiv
 
-/-- **Moser's theorem relative to a compact set, with a given primitive and cut-off.** Let `σ₀`,
-`σ₁` be closed two-forms on a boundaryless manifold, let `ρ` be a smooth compactly supported
-function, equal to `1` near a compact set `K`, and let `β` be a smooth one-form with `dβ = σ₁ - σ₀`
-on the support of `ρ`, vanishing along `K`. Suppose the path `σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is
-nondegenerate on the support of `ρ`. Then there is a diffeomorphism `Φ` of the manifold which fixes
-every point of `K` and every point off the support of `ρ`, and pulls `σ₁` back to `σ₀` on a
-neighbourhood of `K`. It fixes to first order every point of `K` at which `β` has zero first jet.
+/-- *Moser's theorem relative to a compact set, with a given primitive and cut-off.* Let {lean}`σ₀`,
+{lean}`σ₁` be closed two-forms on a boundaryless manifold, let {lean}`ρ` be a smooth compactly
+supported function, equal to $`1` near a compact set {lean}`K`, and let {lean}`β` be a smooth
+one-form with $`d\beta = \sigma_1 - \sigma_0` on the support of {lean}`ρ`, vanishing along
+{lean}`K`. Suppose the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate
+on the support of {lean}`ρ`. Then there is a diffeomorphism $`\Phi` of the manifold which fixes
+every point of {lean}`K` and every point off the support of {lean}`ρ`, and pulls {lean}`σ₁` back to
+{lean}`σ₀` on a neighbourhood of {lean}`K`. It fixes to first order every point of {lean}`K` at
+which {lean}`β` has zero first jet.
 
-The diffeomorphism is natural: it commutes with every diffeomorphism `g` which preserves `σ₀`,
-`σ₁`, `β` and `ρ`. This is how the equivariant relative Moser theorem is obtained, from invariant
-primitives and cut-offs. -/
+The diffeomorphism is natural: it commutes with every diffeomorphism $`g` which preserves
+{lean}`σ₀`, {lean}`σ₁`, {lean}`β` and {lean}`ρ`. This is how the equivariant relative Moser theorem
+is obtained, from invariant primitives and cut-offs. -/
 theorem exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff {σ₀ σ₁ : SmoothTwoForm I M}
     (h₀ : σ₀.IsClosed) (h₁ : σ₁.IsClosed) {β : SmoothForm I M ℝ 1} {ρ : M → ℝ}
     (hρ : ContMDiff I 𝓘(ℝ) ∞ ρ) (hρc : HasCompactSupport ρ)
@@ -602,14 +622,15 @@ theorem exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff {σ₀ σ₁ : 
   rw [SmoothForm.coe_mpullback, hΦ]
   exact h
 
-/-- **Moser's theorem relative to a compact set, with a given primitive.** Let `σ₀`, `σ₁` be
-two-forms on a boundaryless manifold, with `σ₀` closed and `σ₁ - σ₀ = dβ` for a smooth one-form
-`β`. Let `K` be a compact set along which `β` vanishes and along which the path
-`σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, stays nondegenerate. Then there is a diffeomorphism `Φ` of the
-manifold which fixes every point of `K`, moves only the points of a compact set, and pulls `σ₁`
-back to `σ₀` on a neighbourhood of `K`. Moreover `Φ` fixes to first order every point of `K` at
-which `β` has zero first jet: where the coordinate expression of `β` in the chart at `x` has zero
-derivative at the chart point of `x`, the differential of `Φ` at `x` is the identity. -/
+/-- *Moser's theorem relative to a compact set, with a given primitive.* Let {lean}`σ₀`, {lean}`σ₁`
+be two-forms on a boundaryless manifold, with {lean}`σ₀` closed and $`\sigma_1 - \sigma_0 = d\beta`
+for a smooth one-form {lean}`β`. Let {lean}`K` be a compact set along which {lean}`β` vanishes and
+along which the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, stays nondegenerate.
+Then there is a diffeomorphism $`\Phi` of the manifold which fixes every point of {lean}`K`, moves
+only the points of a compact set, and pulls {lean}`σ₁` back to {lean}`σ₀` on a neighbourhood of
+{lean}`K`. Moreover $`\Phi` fixes to first order every point of {lean}`K` at which {lean}`β` has
+zero first jet: where the coordinate expression of {lean}`β` in the chart at $`x` has zero
+derivative at the chart point of $`x`, the differential of $`\Phi` at $`x` is the identity. -/
 theorem exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub
     {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ₀.IsClosed) {β : SmoothForm I M ℝ 1}
     (hβ : mextDeriv β.val = (σ₁ - σ₀).val)
@@ -629,21 +650,25 @@ theorem exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub
 
 /-! ### Moser's argument on the domain of the flow -/
 
-/-- **Moser's theorem on the domain of the flow.** Let `σ₀`, `σ₁` be closed two-forms on a
-boundaryless Hausdorff manifold `M`, with `σ₁ - σ₀ = dβ` for a smooth one-form `β`, and suppose
-that the path `σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate at every point of `M`. Then there
-is a smooth partial diffeomorphism `Φ` of `M` such that
+/-- *Moser's theorem on the domain of the flow.* Let {lean}`σ₀`, {lean}`σ₁` be closed two-forms on a
+boundaryless Hausdorff manifold {lean}`M`, with $`\sigma_1 - \sigma_0 = d\beta` for a smooth
+one-form {lean}`β`, and suppose that the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`,
+$`s \in [0, 1]`, is nondegenerate at every point of {lean}`M`. Then there is a smooth partial
+diffeomorphism $`\Phi` of {lean}`M` such that
 
-* its source and its target contain every zero of `β`, and `Φ` fixes every zero of `β`;
-* `Φ` pulls `σ₁` back to `σ₀` at every point of its source;
-* at a zero of `β` where `β` has zero first jet, the differential of `Φ` is the identity;
-* `Φ` is natural: for every diffeomorphism `g` of `M` preserving `σ₀`, `σ₁` and `β`, the source of
-  `Φ` is invariant under `g` and `Φ ∘ g = g ∘ Φ` there.
+* its source and its target contain every zero of {lean}`β`, and $`\Phi` fixes every zero of
+  {lean}`β`;
+* $`\Phi` pulls {lean}`σ₁` back to {lean}`σ₀` at every point of its source;
+* at a zero of {lean}`β` where {lean}`β` has zero first jet, the differential of $`\Phi` is the
+  identity;
+* $`\Phi` is natural: for every diffeomorphism $`g` of {lean}`M` preserving {lean}`σ₀`, {lean}`σ₁`
+  and {lean}`β`, the source of $`\Phi` is invariant under $`g` and $`\Phi \circ g = g \circ \Phi`
+  there.
 
-Neither `M` nor the zero set of `β` need be compact, and no cut-off is used: `Φ` is the time-one map
-of the uncut Moser flow, defined on the open set of points whose trajectory exists up to time
-one. This is the form of Moser's argument along a noncompact orbit of a proper group action, on an
-invariant neighbourhood of the orbit where the path is nondegenerate. -/
+Neither {lean}`M` nor the zero set of {lean}`β` need be compact, and no cut-off is used: $`\Phi` is
+the time-one map of the uncut Moser flow, defined on the open set of points whose trajectory exists
+up to time one. This is the form of Moser's argument along a noncompact orbit of a proper group
+action, on an invariant neighbourhood of the orbit where the path is nondegenerate. -/
 theorem exists_partialDiffeomorph_fix_mpullback_eq_of_mextDeriv_eq_sub
     {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ₀.IsClosed) {β : SmoothForm I M ℝ 1}
     (hβ : mextDeriv β.val = (σ₁ - σ₀).val)
@@ -702,24 +727,28 @@ theorem exists_partialDiffeomorph_fix_mpullback_eq_of_mextDeriv_eq_sub
       (hgX g hg₀ hg₁ hgβ) (hsrc.1 hx)).symm
 
 open TopologicalSpace in
-/-- **Moser's theorem on the domain of the flow, in an open subset.** Let `σ₀`, `σ₁` be two-forms
-on a boundaryless Hausdorff manifold `M`, with `σ₀` closed, and let `W` be an open subset of `M` on
-which `σ₁ - σ₀ = dβ` for a smooth one-form `β` on `W` and the path `σ₀ + s (σ₁ - σ₀)`,
-`s ∈ [0, 1]`, is nondegenerate at every point. Then there is a smooth partial diffeomorphism `Φ`
-of `M`, with source and target in `W`, such that
+/-- *Moser's theorem on the domain of the flow, in an open subset.* Let {lean}`σ₀`, {lean}`σ₁` be
+two-forms on a boundaryless Hausdorff manifold {lean}`M`, with {lean}`σ₀` closed, and let {lean}`W`
+be an open subset of {lean}`M` on which $`\sigma_1 - \sigma_0 = d\beta` for a smooth one-form
+{lean}`β` on {lean}`W` and the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is
+nondegenerate at every point. Then there is a smooth partial diffeomorphism $`\Phi` of {lean}`M`,
+with source and target in {lean}`W`, such that
 
-* its source and its target contain every zero of `β`, and `Φ` fixes every zero of `β`;
-* `Φ` pulls `σ₁` back to `σ₀` at every point of its source;
-* at a zero of `β` where `β` has zero first jet, the differential of `Φ` is the identity;
-* `Φ` is natural: for every diffeomorphism `g` of `M` preserving `σ₀`, `σ₁` and `W`, and whose
-  restriction to `W` preserves `β`, the source of `Φ` is invariant under `g` and `Φ ∘ g = g ∘ Φ`
-  there.
+* its source and its target contain every zero of {lean}`β`, and $`\Phi` fixes every zero of
+  {lean}`β`;
+* $`\Phi` pulls {lean}`σ₁` back to {lean}`σ₀` at every point of its source;
+* at a zero of {lean}`β` where {lean}`β` has zero first jet, the differential of $`\Phi` is the
+  identity;
+* $`\Phi` is natural: for every diffeomorphism $`g` of {lean}`M` preserving {lean}`σ₀`, {lean}`σ₁`
+  and {lean}`W`, and whose restriction to {lean}`W` preserves {lean}`β`, the source of $`\Phi` is
+  invariant under $`g` and $`\Phi \circ g = g \circ \Phi` there.
 
-So near the zero set `K` of `β`, `σ₁` pulls back to `σ₀` by a germ of diffeomorphisms fixing `K`
-pointwise, which commutes with every symmetry of the data. In particular, if a group acts on
-`M` by diffeomorphisms preserving `σ₀`, `σ₁` and `W`, and on `W` by maps preserving `β`, the source
-of `Φ` is an invariant open neighbourhood of `K` and `Φ` commutes with the action. Neither `W` nor
-`K` need be compact: `K` may be a noncompact orbit of a proper action. -/
+So near the zero set $`K` of {lean}`β`, {lean}`σ₁` pulls back to {lean}`σ₀` by a germ of
+diffeomorphisms fixing $`K` pointwise, which commutes with every symmetry of the data. In
+particular, if a group acts on {lean}`M` by diffeomorphisms preserving {lean}`σ₀`, {lean}`σ₁` and
+{lean}`W`, and on {lean}`W` by maps preserving {lean}`β`, the source of $`\Phi` is an invariant open
+neighbourhood of $`K` and $`\Phi` commutes with the action. Neither {lean}`W` nor $`K` need be
+compact: $`K` may be a noncompact orbit of a proper action. -/
 theorem exists_partialDiffeomorph_fix_mpullback_eq_of_opens (W : Opens M)
     {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ₀.IsClosed) {β : SmoothForm I W ℝ 1}
     (hβ : mextDeriv β.val = mpullback I I (Subtype.val : W → M) (σ₁ - σ₀).val)
@@ -780,11 +809,12 @@ theorem exists_partialDiffeomorph_fix_mpullback_eq_of_opens (W : Opens M)
     rw [← g.subtype_apply_coe hgW y, Ψ.liftOpens_apply_coe, Ψ.liftOpens_apply_coe,
       hΨgy, g.subtype_apply_coe hgW]
 
-/-- **A primitive of `σ₁ - σ₀` near a submanifold along which the pullbacks agree.** Let `σ₀`,
-`σ₁` be closed two-forms on a boundaryless second-countable Hausdorff manifold `M` whose pullbacks
-along an embedded submanifold `f : Q → M` agree, and let `O` be an open set containing `f(Q)`. Then
-on an open neighbourhood `W ⊆ O` of `f(Q)` the restriction of `σ₁ - σ₀` has a smooth primitive `β`
-which vanishes along `f(Q)` and has zero first jet at every point `f q` where `σ₁ - σ₀` vanishes. -/
+/-- *A primitive of $`\sigma_1 - \sigma_0` near a submanifold along which the pullbacks agree.* Let
+{lean}`σ₀`, {lean}`σ₁` be closed two-forms on a boundaryless second-countable Hausdorff manifold
+{lean}`M` whose pullbacks along an embedded submanifold $`f : Q \to M` agree, and let {lean}`O` be
+an open set containing $`f(Q)`. Then on an open neighbourhood $`W \subseteq O` of $`f(Q)` the
+restriction of $`\sigma_1 - \sigma_0` has a smooth primitive $`\beta` which vanishes along $`f(Q)`
+and has zero first jet at every point $`f(q)` where $`\sigma_1 - \sigma_0` vanishes. -/
 theorem exists_relative_primitive_sub_of_mpullback_eq [SecondCountableTopology M]
     {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
@@ -810,14 +840,15 @@ theorem exists_relative_primitive_sub_of_mpullback_eq [SecondCountableTopology M
   exact ⟨W, hWO, hfW, hprim (k := 1) (r := ⊤) le_top (σ₁ - σ₀).isSmoothForm
     ((SmoothForm.isClosed_def _).1 (h₁.sub h₀)) hpull⟩
 
-/-- **The relative Moser theorem along a possibly noncompact submanifold.** Let `σ₀`, `σ₁` be
-closed two-forms on a boundaryless second-countable Hausdorff manifold `M` whose pullbacks along an
-embedded submanifold `f : Q → M` agree, and suppose that the path `σ₀ + s (σ₁ - σ₀)`,
-`s ∈ [0, 1]`, is nondegenerate at every point of `f(Q)`. Then there is a partial diffeomorphism
-`Φ` of `M` whose source and target contain `f(Q)`, which fixes every point of `f(Q)`, and which
-pulls `σ₁` back to `σ₀` at every point of its source. Its differential is the identity at every
-point `f q` at which `σ₁` and `σ₀` agree as bilinear forms on the full ambient tangent space.
-Neither `Q` nor `M` need be compact. -/
+/-- *The relative Moser theorem along a possibly noncompact submanifold.* Let {lean}`σ₀`, {lean}`σ₁`
+be closed two-forms on a boundaryless second-countable Hausdorff manifold {lean}`M` whose pullbacks
+along an embedded submanifold $`f : Q \to M` agree, and suppose that the path
+$`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate at every point of $`f(Q)`.
+Then there is a partial diffeomorphism $`\Phi` of {lean}`M` whose source and target contain $`f(Q)`,
+which fixes every point of $`f(Q)`, and which pulls {lean}`σ₁` back to {lean}`σ₀` at every point of
+its source. Its differential is the identity at every point $`f(q)` at which {lean}`σ₁` and
+{lean}`σ₀` agree as bilinear forms on the full ambient tangent space. Neither {lean}`Q` nor
+{lean}`M` need be compact. -/
 theorem exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq
     [SecondCountableTopology M]
     {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -846,14 +877,14 @@ theorem exists_partialDiffeomorph_fix_embedding_mpullback_eq_of_mpullback_eq
   refine hΦ1 ⟨f q, hfW (mem_range_self q)⟩ (hβW0 q) (hβW1 q ?_)
   rw [AddSubgroupClass.coe_sub, Pi.sub_apply, hq, sub_self]
 
-/-- **The relative Moser theorem for forms with equal pullbacks.** Let `σ₀`, `σ₁` be closed
-two-forms on a boundaryless second-countable Hausdorff manifold `M` whose pullbacks along a compact
-embedded submanifold `f : Q → M` agree, and suppose that the path `σ₀ + s (σ₁ - σ₀)`,
-`s ∈ [0, 1]`, is nondegenerate at every point of `f(Q)`. Then there is a diffeomorphism `Φ` of `M`
-which fixes every point of `f(Q)`, moves only the points of a compact set, and pulls `σ₁` back to
-`σ₀` on a neighbourhood of `f(Q)`. Moreover `Φ` fixes to first order every point `f q` at which
-`σ₁` and `σ₀` agree as bilinear forms on the full ambient tangent space: its differential there is
-the identity. -/
+/-- *The relative Moser theorem for forms with equal pullbacks.* Let {lean}`σ₀`, {lean}`σ₁` be
+closed two-forms on a boundaryless second-countable Hausdorff manifold {lean}`M` whose pullbacks
+along a compact embedded submanifold $`f : Q \to M` agree, and suppose that the path
+$`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate at every point of $`f(Q)`.
+Then there is a diffeomorphism $`\Phi` of {lean}`M` which fixes every point of $`f(Q)`, moves only
+the points of a compact set, and pulls {lean}`σ₁` back to {lean}`σ₀` on a neighbourhood of $`f(Q)`.
+Moreover $`\Phi` fixes to first order every point $`f(q)` at which {lean}`σ₁` and {lean}`σ₀` agree
+as bilinear forms on the full ambient tangent space: its differential there is the identity. -/
 theorem exists_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq
     [SecondCountableTopology M]
     {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -902,13 +933,13 @@ theorem exists_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq
     hrange ▸ SmoothForm.eventually_mpullback_eq_of_subtype_val_comp_eq Φ.contMDiff Ψ.contMDiff
       hcomp hΨ, hΦ1⟩
 
-/-- **The relative Moser theorem.** Let `σ₀`, `σ₁` be closed two-forms on a boundaryless
-second-countable Hausdorff manifold `M` which agree, as bilinear forms on the full tangent spaces of
-`M`, at every point of a compact embedded submanifold `f : Q → M`, and let `σ₀` be nondegenerate
-along it. Then there is a diffeomorphism `Φ` of `M` which fixes every point of `f(Q)`, moves only
-the points of a compact set, and pulls `σ₁` back to `σ₀` on a neighbourhood of `f(Q)`. Moreover
-`Φ` fixes `f(Q)` to first order: its differential at every point of `f(Q)` is the identity of the
-full ambient tangent space. -/
+/-- *The relative Moser theorem.* Let {lean}`σ₀`, {lean}`σ₁` be closed two-forms on a boundaryless
+second-countable Hausdorff manifold {lean}`M` which agree, as bilinear forms on the full tangent
+spaces of {lean}`M`, at every point of a compact embedded submanifold $`f : Q \to M`, and let
+{lean}`σ₀` be nondegenerate along it. Then there is a diffeomorphism $`\Phi` of {lean}`M` which
+fixes every point of $`f(Q)`, moves only the points of a compact set, and pulls {lean}`σ₁` back to
+{lean}`σ₀` on a neighbourhood of $`f(Q)`. Moreover $`\Phi` fixes $`f(Q)` to first order: its
+differential at every point of $`f(Q)` is the identity of the full ambient tangent space. -/
 theorem exists_diffeomorph_fix_embedding_eventually_mpullback_eq [SecondCountableTopology M]
     {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
@@ -927,13 +958,14 @@ theorem exists_diffeomorph_fix_embedding_eventually_mpullback_eq [SecondCountabl
   exact ⟨Φ, hΦf, hΦC, hΦ, fun q ↦ hΦ1 q (heq q)⟩
 
 open TopologicalSpace in
-/-- **The relative Moser theorem between neighbourhoods** (Cannas da Silva, Theorem 7.4). Let `σ₀`,
-`σ₁` be closed two-forms on a boundaryless second-countable Hausdorff manifold `M` which agree, as
-bilinear forms on the full tangent spaces of `M`, at every point of an embedded submanifold
-`f : Q → M`, compact or not, and let `σ₀` be nondegenerate along it. Then there are open
-neighbourhoods `U₀`, `U₁` of `f(Q)` and a diffeomorphism `φ : U₀ → U₁` which fixes every point of
-`f(Q)` and pulls the restriction of `σ₁` to `U₁` back to the restriction of `σ₀` to `U₀`. Its
-differential at every point of `f(Q)` is the identity of the full ambient tangent space. -/
+/-- *The relative Moser theorem between neighbourhoods* (Cannas da Silva, Theorem 7.4). Let
+{lean}`σ₀`, {lean}`σ₁` be closed two-forms on a boundaryless second-countable Hausdorff manifold
+{lean}`M` which agree, as bilinear forms on the full tangent spaces of {lean}`M`, at every point of
+an embedded submanifold $`f : Q \to M`, compact or not, and let {lean}`σ₀` be nondegenerate along
+it. Then there are open neighbourhoods $`U_0`, $`U_1` of $`f(Q)` and a diffeomorphism
+$`\varphi : U_0 \to U_1` which fixes every point of $`f(Q)` and pulls the restriction of {lean}`σ₁`
+to $`U_1` back to the restriction of {lean}`σ₀` to $`U_0`. Its differential at every point of
+$`f(Q)` is the identity of the full ambient tangent space. -/
 theorem exists_diffeomorph_opens_of_eq_along [SecondCountableTopology M]
     {E' H' Q : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]

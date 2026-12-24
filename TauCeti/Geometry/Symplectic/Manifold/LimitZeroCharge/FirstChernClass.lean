@@ -9,60 +9,65 @@ public import TauCeti.Geometry.Symplectic.Manifold.KroneckerCharge
 public import TauCeti.Geometry.Symplectic.Manifold.LimitZeroCharge
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass
 public import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern class of a line bundle along a zero-charge limit of its sections
 
-Let `L → Y` be a complex line bundle and let `s k` be continuous sections of `L` along a filter `l`
-which form a section zero-charge limit with support `Z` (`TauCeti.IsSectionZeroChargeLimit`): on
-every compact set missing `Z` they eventually vanish nowhere, and the zero charges of discs
-stabilize. For the framing sections `α` of Seiberg–Witten solutions at large parameter on a closed
-symplectic four-manifold, `L` is the twisting line `E` of the `Spinᶜ` structure and `Z` is the limit
-of the zero sets of the `α`, the support of the pseudoholomorphic cycle the limit charges
-reconstruct. This file relates the first Chern class `c₁(L) ∈ H²(Y; ℤ)`
-(`TauCeti.lineFirstChernClass`) to such a limit. Fix a set `S ⊇ Z` with compact complement, for
-instance any open neighbourhood of `Z` in a compact `Y`.
+Let $`L \to Y` be a complex line bundle and let $`s_k` be continuous sections of $`L` along a filter
+$`l` which form a section zero-charge limit with support $`Z`
+({name}`TauCeti.IsSectionZeroChargeLimit`): on every compact set missing $`Z` they eventually vanish
+nowhere, and the zero charges of discs stabilize. For the framing sections $`\alpha` of
+Seiberg–Witten solutions at large parameter on a closed symplectic four-manifold, $`L` is the
+twisting line $`E` of the $`\mathrm{Spin}^c` structure and $`Z` is the limit of the zero sets of the
+$`\alpha`, the support of the pseudoholomorphic cycle the limit charges reconstruct. This file
+relates the first Chern class $`c_1(L) \in H^2(Y; \mathbb{Z})` ({name}`TauCeti.lineFirstChernClass`)
+to such a limit. Fix a set $`S \supseteq Z` with compact complement, for instance any open
+neighbourhood of $`Z` in a compact $`Y`.
 
-* **Vacuum off `S`.** The sections eventually vanish nowhere off `S`
-  (`TauCeti.IsSectionZeroChargeLimit.eventually_forall_ne_zero`, in
-  `TauCeti.Geometry.Symplectic.Manifold.LimitZeroCharge`).
-* **The first Chern class is supported near `Z`.** Hence `c₁(L)` is the image of a class of
-  `H²(Y, Y ∖ S; ℤ)`, the relative Euler class `s_k^* U` of one of the sections, the pull-back of
-  the Thom class `U` of `L`
-  (`TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_mem_range_singularCohomologyπ`).
-* **A limit with empty support forces the line to be trivial.** On a compact space, if `Z` is
-  empty, the sections eventually vanish nowhere, so `L` has a linear trivialization over all of
-  `Y` (`TauCeti.IsSectionZeroChargeLimit.exists_trivialization_baseSet_eq_univ`) and `c₁(L) = 0`
-  (`TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_eq_zero`). Every class is kept, torsion
-  included: if `c₁(L) ≠ 0`, for instance if it is a nonzero torsion class, the support of every
-  such limit is nonempty
-  (`TauCeti.IsSectionZeroChargeLimit.nonempty_of_lineFirstChernClass_ne_zero`), although every
-  real characteristic number of `L` may vanish.
-* **Limit charges are charges of lifts of `c₁(L)`.** Eventually along `l`, the zero charges of the
-  section `s k` on all discs `σ` with compact `σ⁻¹(S)` are the charges
-  (`TauCeti.relativeCharge`) of one class of `H²(Y, Y ∖ S; ℤ)` lifting `c₁(L)`, its relative Euler
-  class
-  (`TauCeti.IsSectionZeroChargeLimit.eventually_exists_singularCohomologyπ_eq_and_sectionZeroCharge_eq`).
-  So the limit zero charge of a disc is the charge of a lift of `c₁(L)` to `H²(Y, Y ∖ S; ℤ)`
-  (`TauCeti.IsSectionZeroChargeLimit.exists_singularCohomologyπ_eq_and_limitSectionZeroCharge_eq`):
-  the integers from which the limiting cycle is reconstructed are pairings with a relative class
-  of `c₁(L)` supported near that cycle.
+* *Vacuum off $`S`.* The sections eventually vanish nowhere off $`S`
+  ({name}`TauCeti.IsSectionZeroChargeLimit.eventually_forall_ne_zero`, in
+  {module}`TauCeti.Geometry.Symplectic.Manifold.LimitZeroCharge`).
+* *The first Chern class is supported near $`Z`.* Hence $`c_1(L)` is the image of a class of
+  $`H^2(Y, Y \setminus S; \mathbb{Z})`, the relative Euler class $`s_k^* U` of one of the sections,
+  the pull-back of the Thom class $`U` of $`L`
+  ({forward}`TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_mem_range_singularCohomologyπ`).
+* *A limit with empty support forces the line to be trivial.* On a compact space, if $`Z` is empty,
+  the sections eventually vanish nowhere, so $`L` has a linear trivialization over all of $`Y`
+  ({forward}`TauCeti.IsSectionZeroChargeLimit.exists_trivialization_baseSet_eq_univ`) and
+  $`c_1(L) = 0` ({forward}`TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_eq_zero`). Every
+  class is kept, torsion included: if $`c_1(L) \ne 0`, for instance if it is a nonzero torsion
+  class, the support of every such limit is nonempty
+  ({forward}`TauCeti.IsSectionZeroChargeLimit.nonempty_of_lineFirstChernClass_ne_zero`), although
+  every real characteristic number of $`L` may vanish.
+* *Limit charges are charges of lifts of $`c_1(L)`.* Eventually along $`l`, the zero charges of the
+  section $`s_k` on all discs $`\sigma` with compact $`\sigma^{-1}(S)` are the charges
+  ({name}`TauCeti.relativeCharge`) of one class of $`H^2(Y, Y \setminus S; \mathbb{Z})` lifting
+  $`c_1(L)`, its relative Euler class
+  ({forward}`TauCeti.IsSectionZeroChargeLimit.eventually_exists_singularCohomologyπ_eq_and_sectionZeroCharge_eq`).
+  So the limit zero charge of a disc is the charge of a lift of $`c_1(L)` to
+  $`H^2(Y, Y \setminus S; \mathbb{Z})`
+  ({forward}`TauCeti.IsSectionZeroChargeLimit.exists_singularCohomologyπ_eq_and_limitSectionZeroCharge_eq`):
+  the integers from which the limiting cycle is reconstructed are pairings with a relative class of
+  $`c_1(L)` supported near that cycle.
 
 Only the vacuum half of the definition of a zero-charge limit enters the first three items.
 
 ## Main results
 
-* `TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_mem_range_singularCohomologyπ`: `c₁(L)`
-  lifts to `H²(Y, Y ∖ S; ℤ)`.
-* `TauCeti.IsSectionZeroChargeLimit.exists_trivialization_baseSet_eq_univ`,
-  `TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_eq_zero`: with empty support on a compact
-  space, `L` is trivial.
-* `TauCeti.IsSectionZeroChargeLimit.exists_singularCohomologyπ_eq_and_limitSectionZeroCharge_eq`:
-  the limit zero charges are charges of lifts of `c₁(L)`.
+* {forward}`TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_mem_range_singularCohomologyπ`:
+  $`c_1(L)` lifts to $`H^2(Y, Y \setminus S; \mathbb{Z})`.
+* {forward}`TauCeti.IsSectionZeroChargeLimit.exists_trivialization_baseSet_eq_univ`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.lineFirstChernClass_eq_zero`: with empty support on a
+  compact space, $`L` is trivial.
+* {forward}`TauCeti.IsSectionZeroChargeLimit.exists_singularCohomologyπ_eq_and_limitSectionZeroCharge_eq`:
+  the limit zero charges are charges of lifts of $`c_1(L)`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Sections 5 and 6.
 -/
 
@@ -85,8 +90,8 @@ variable {Y : Type*} [TopologicalSpace Y]
   [∀ y, IsTopologicalAddGroup (L y)] [∀ y, ContinuousSMul ℂ (L y)]
   {s : ι → ∀ y, L y} {hs : ∀ k, Continuous fun y ↦ TotalSpace.mk' ℂ y (s k y)}
 
-/-- **A limit with empty support forces the line to be trivial.** On a compact space, if the
-sections `s k` form a section zero-charge limit with empty support, then `L` has a linear
+/-- *A limit with empty support forces the line to be trivial.* On a compact space, if the
+sections $`s_k` form a section zero-charge limit with empty support, then {lean}`L` has a linear
 trivialization over the whole space: eventually the sections vanish nowhere. -/
 theorem exists_trivialization_baseSet_eq_univ [CompactSpace Y] [l.NeBot]
     (h : IsSectionZeroChargeLimit l (fun k ↦ ⟨fun y ↦ TotalSpace.mk' ℂ y (s k y), hs k⟩) ∅) :
@@ -97,7 +102,7 @@ theorem exists_trivialization_baseSet_eq_univ [CompactSpace Y] [l.NeBot]
 
 end
 
-/-! The cohomological results below live in universe `0`, where singular cohomology is taken. -/
+/-! The cohomological results below live in universe $`0`, where singular cohomology is taken. -/
 
 variable {Y : Type} [TopologicalSpace Y]
   {L : Y → Type} [∀ y, AddCommGroup (L y)] [∀ y, Module ℂ (L y)] [∀ y, TopologicalSpace (L y)]
@@ -108,10 +113,11 @@ variable {Y : Type} [TopologicalSpace Y]
 
 local instance : VectorBundle ℝ ℂ L := VectorBundle.restrictScalars ℝ ℂ ℂ L
 
-/-- **The first Chern class of the line is supported near the support of the limit.** If the
-sections `s k` form a section zero-charge limit with support `Z`, and `S ⊇ Z` has compact
-complement, then `c₁(L)` is the image in `H²(Y; ℤ)` of a class of `H²(Y, Y ∖ S; ℤ)`: the relative
-Euler class of a section vanishing nowhere off `S`. -/
+/-- *The first Chern class of the line is supported near the support of the limit.* If the sections
+$`s_k` form a section zero-charge limit with support {lean}`Z`, and $`S \supseteq Z` has compact
+complement, then $`c_1(L)` is the image in $`H^2(Y; \mathbb{Z})` of a class of
+$`H^2(Y, Y \setminus S; \mathbb{Z})`: the relative Euler class of a section vanishing nowhere off
+{lean}`S`. -/
 theorem lineFirstChernClass_mem_range_singularCohomologyπ [l.NeBot]
     (h : IsSectionZeroChargeLimit l (fun k ↦ ⟨fun y ↦ TotalSpace.mk' ℂ y (s k y), hs k⟩) Z)
     (hS : IsCompact Sᶜ) (hZS : Z ⊆ S) :
@@ -122,9 +128,9 @@ theorem lineFirstChernClass_mem_range_singularCohomologyπ [l.NeBot]
   rw [lineFirstChernClass_def]
   exact complexEulerClass_mem_range_singularCohomologyπ ℂ L (finrank_self ℂ) (hs k) hk
 
-/-- **A limit with empty support forces `c₁(L) = 0`.** On a compact space, if the sections `s k`
-form a section zero-charge limit with empty support, the first Chern class of `L` vanishes, as an
-integral class, torsion included. -/
+/-- *A limit with empty support forces $`c_1(L) = 0`.* On a compact space, if the sections $`s_k`
+form a section zero-charge limit with empty support, the first Chern class of {lean}`L` vanishes, as
+an integral class, torsion included. -/
 theorem lineFirstChernClass_eq_zero [CompactSpace Y] [l.NeBot]
     (h : IsSectionZeroChargeLimit l (fun k ↦ ⟨fun y ↦ TotalSpace.mk' ℂ y (s k y), hs k⟩) ∅) :
     lineFirstChernClass ℂ L (finrank_self ℂ) = 0 := by
@@ -132,9 +138,9 @@ theorem lineFirstChernClass_eq_zero [CompactSpace Y] [l.NeBot]
   rw [lineFirstChernClass_def]
   exact complexEulerClass_eq_zero_of_forall_ne_zero ℂ L (finrank_self ℂ) (hs k) hk
 
-/-- **A line with nonzero first Chern class gives limits with nonempty support.** On a compact
-space, if `c₁(L) ≠ 0`, for instance if `c₁(L)` is a nonzero torsion class, every section
-zero-charge limit of sections of `L` has nonempty support. -/
+/-- *A line with nonzero first Chern class gives limits with nonempty support.* On a compact
+space, if $`c_1(L) \ne 0`, for instance if $`c_1(L)` is a nonzero torsion class, every section
+zero-charge limit of sections of {lean}`L` has nonempty support. -/
 theorem nonempty_of_lineFirstChernClass_ne_zero [CompactSpace Y] [l.NeBot]
     (h : IsSectionZeroChargeLimit l (fun k ↦ ⟨fun y ↦ TotalSpace.mk' ℂ y (s k y), hs k⟩) Z)
     (hL : lineFirstChernClass ℂ L (finrank_self ℂ) ≠ 0) : Z.Nonempty := by
@@ -142,11 +148,11 @@ theorem nonempty_of_lineFirstChernClass_ne_zero [CompactSpace Y] [l.NeBot]
   rintro rfl
   exact hL h.lineFirstChernClass_eq_zero
 
-/-- **Zero charges along the limit are charges of lifts of `c₁(L)`.** If the sections `s k` form a
-section zero-charge limit with support `Z`, and `S ⊇ Z` has compact complement, then eventually
-along `l` there is a class `c ∈ H²(Y, Y ∖ S; ℤ)` with image `c₁(L)` in `H²(Y; ℤ)` whose charge on
-every disc `σ` with compact `σ⁻¹(S)` is the zero charge of `σ` for `s k`: the relative Euler class
-of `s k`. -/
+/-- *Zero charges along the limit are charges of lifts of $`c_1(L)`.* If the sections $`s_k` form a
+section zero-charge limit with support {lean}`Z`, and $`S \supseteq Z` has compact complement, then
+eventually along {lean}`l` there is a class $`c \in H^2(Y, Y \setminus S; \mathbb{Z})` with image
+$`c_1(L)` in $`H^2(Y; \mathbb{Z})` whose charge on every disc $`\sigma` with compact
+$`\sigma^{-1}(S)` is the zero charge of $`\sigma` for $`s_k`: the relative Euler class of $`s_k`. -/
 theorem eventually_exists_singularCohomologyπ_eq_and_sectionZeroCharge_eq
     (h : IsSectionZeroChargeLimit l (fun k ↦ ⟨fun y ↦ TotalSpace.mk' ℂ y (s k y), hs k⟩) Z)
     (hS : IsCompact Sᶜ) (hZS : Z ⊆ S) :
@@ -165,11 +171,12 @@ theorem eventually_exists_singularCohomologyπ_eq_and_sectionZeroCharge_eq
   exact (VectorBundleOrientation.eulerClass_eq_singularCohomologyπ_thomPairMapOfNeZero _ _
     (hs k) hk).symm
 
-/-- **Limit zero charges are charges of lifts of `c₁(L)`.** Let the sections `s k` form a section
-zero-charge limit with support `Z`, and let `S ⊇ Z` have compact complement. Let `σ` be a disc
-sending no point of norm at least `ρ₀ < ρ < 1` into `Z`, cut off at radius `ρ` by the radial
-retraction `D_ρ` so that `(σ ∘ D_ρ)⁻¹(S)` is compact. Then the limit zero charge of `σ` is the
-charge on `σ ∘ D_ρ` of a class of `H²(Y, Y ∖ S; ℤ)` with image `c₁(L)` in `H²(Y; ℤ)`. -/
+/-- *Limit zero charges are charges of lifts of $`c_1(L)`.* Let the sections $`s_k` form a section
+zero-charge limit with support {lean}`Z`, and let $`S \supseteq Z` have compact complement. Let
+{lean}`σ` be a disc sending no point of norm at least $`\rho_0 < \rho < 1` into {lean}`Z`, cut off
+at radius {lean}`ρ` by the radial retraction $`D_{\rho}` so that $`(\sigma \circ D_{\rho})^{-1}(S)`
+is compact. Then the limit zero charge of {lean}`σ` is the charge on $`\sigma \circ D_{\rho}` of a
+class of $`H^2(Y, Y \setminus S; \mathbb{Z})` with image $`c_1(L)` in $`H^2(Y; \mathbb{Z})`. -/
 theorem exists_singularCohomologyπ_eq_and_limitSectionZeroCharge_eq [l.NeBot]
     (h : IsSectionZeroChargeLimit l (fun k ↦ ⟨fun y ↦ TotalSpace.mk' ℂ y (s k y), hs k⟩) Z)
     (hS : IsCompact Sᶜ) (hZS : Z ⊆ S) {σ : C(𝔻, Y)} {ρ₀ ρ : ℝ} (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1)

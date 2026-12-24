@@ -13,12 +13,15 @@ public import TauCeti.Analysis.InnerProductSpace.NormPow
 public import TauCeti.Analysis.SpecialFunctions.Pow.Regularity
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
+set_option doc.verso true
+
 /-!
 # Almost complex structures with exactly finite regularity
 
 In Euclidean complex dimension two, rotate the real coordinate plane through angle
-`‖z‖^(ℓ+1/2)`, fixing its imaginary orthogonal complement, and conjugate multiplication by `i`.
-This construction detects the strict distinction between successive finite regularity classes.
+$`\|z\|^{\mathcal{l}+1/2}`, fixing its imaginary orthogonal complement, and conjugate multiplication
+by $`i`. This construction detects the strict distinction between successive finite regularity
+classes.
 -/
 
 public noncomputable section
@@ -51,13 +54,13 @@ theorem realPlaneEmbedding_apply_zero (z : ℂ) : realPlaneEmbedding z 0 = (z.re
 theorem realPlaneEmbedding_apply_one (z : ℂ) : realPlaneEmbedding z 1 = (z.im : ℂ) := by
   simp [realPlaneEmbedding]
 
-/-- The first real coordinate vector is the image of `1`. -/
+/-- The first real coordinate vector is the image of $`1`. -/
 @[simp]
 theorem realPlaneEmbedding_one : realPlaneEmbedding 1 = EuclideanSpace.single 0 1 := by
   ext i
   fin_cases i <;> simp
 
-/-- The second real coordinate vector is the image of `i` in the parametrizing plane. -/
+/-- The second real coordinate vector is the image of $`i` in the parametrizing plane. -/
 @[simp]
 theorem realPlaneEmbedding_I : realPlaneEmbedding I = EuclideanSpace.single 1 1 := by
   ext i
@@ -137,7 +140,7 @@ theorem contDiff_realPlaneRotation {n : ℕ∞ω} :
 def planeRotated (θ : ℝ) : AlmostComplexStructure V :=
   (ofComplexModule V).transport (realPlaneRotation θ).toLinearEquiv
 
-/-- The transported structure acts by conjugation of multiplication by `i`. -/
+/-- The transported structure acts by conjugation of multiplication by $`i`. -/
 theorem planeRotated_apply (θ : ℝ) (v : V) :
     planeRotated θ v = realPlaneRotation θ (I • (realPlaneRotation θ).symm v) := by
   simp [planeRotated, ofComplexModule_apply]
@@ -159,7 +162,7 @@ def planeRotatedEndomorphism (θ : ℝ) : V →L[ℝ] V :=
 theorem planeRotatedEndomorphism_apply (θ : ℝ) (v : V) :
     planeRotatedEndomorphism θ v = planeRotated θ v := by rfl
 
-/-- The endomorphism is the composite of the two inverse rotations and multiplication by `i`. -/
+/-- The endomorphism is the composite of the two inverse rotations and multiplication by $`i`. -/
 theorem planeRotatedEndomorphism_eq (θ : ℝ) :
     planeRotatedEndomorphism θ =
       ((realPlaneRotation θ).toContinuousLinearEquiv.toContinuousLinearMap).comp
@@ -185,7 +188,7 @@ theorem planeRotatedEndomorphism_apply_apply (θ : ℝ) (v : V) :
   simp only [planeRotatedEndomorphism_apply]
   exact (planeRotated θ).apply_apply v
 
-/-- The zero angle gives multiplication by `i`. -/
+/-- The zero angle gives multiplication by $`i`. -/
 @[simp]
 theorem planeRotatedEndomorphism_zero :
     planeRotatedEndomorphism 0 = I • ContinuousLinearMap.id ℝ V := by
@@ -232,7 +235,8 @@ open AlmostComplexStructure
 
 local notation "V" => EuclideanSpace ℂ (Fin 2)
 
-/-- The radial angle used to separate the `ℓ`-th and `(ℓ+1)`-st regularity classes. -/
+/-- The radial angle used to separate the {lean}`ℓ`-th and $`(\mathcal{l}+1)`-st regularity classes.
+-/
 def radialAngle (ℓ : ℕ) (z : V) : ℝ := ‖z‖ ^ ((ℓ : ℝ) + 1 / 2)
 
 /-- The angle is the specified Euclidean radial power at every point. -/
@@ -255,7 +259,7 @@ theorem contDiff_radialAngle (ℓ : ℕ) : ContDiff ℝ ℓ (radialAngle ℓ) :=
   contDiff_norm_rpow_of_lt (by linarith)
 
 /-- The exact radial-rotation almost complex structure in Euclidean complex dimension two.
-Its order is arbitrary finite `ℓ`, including zero. -/
+Its order is arbitrary finite {lean}`ℓ`, including zero. -/
 def radialRotation (ℓ : ℕ) :
     ContMDiffAlmostComplexStructure 𝓘(ℝ, V) ℓ V :=
   ContMDiffAlmostComplexStructure.ofModel
@@ -299,7 +303,8 @@ theorem not_contDiffAt_radialAngle (ℓ : ℕ) :
     (by linarith) (by linarith)
   simpa only [Function.comp_def, v, radialAngle_real_line] using hh
 
-/-- The endomorphism field of the exact radial rotation fails to have order `ℓ+1` at zero. -/
+/-- The endomorphism field of the exact radial rotation fails to have order $`\mathcal{l}+1` at
+zero. -/
 theorem not_contDiffAt_radialRotation_field (ℓ : ℕ) :
     ¬ ContDiffAt ℝ (ℓ + 1)
       (fun z : V ↦ planeRotatedEndomorphism (radialAngle ℓ z)) 0 := by

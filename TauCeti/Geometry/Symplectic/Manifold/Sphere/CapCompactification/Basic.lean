@@ -16,91 +16,107 @@ public import TauCeti.Geometry.Symplectic.Manifold.Rescale
 import Mathlib.Topology.Maps.Proper.CompactlyGenerated
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Topology.ContinuousOn.ClosedGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Capping a standard end of a four-manifold by `S² × S²`
+# Capping a standard end of a four-manifold by $`S^2 \times S^2`
 
-Let `X` be a manifold modelled on `ℂ × ℂ = ℝ⁴` which is standard at infinity: a partial
-diffeomorphism `φ : ℂ × ℂ ⇀ X` has image a neighbourhood of infinity of `X`, and `φ` and its inverse
-send infinity to infinity (`TauCeti.IsStandardEnd`). Precisely, the part of `X` outside the image of
-`φ` is compact, and `φ` and its inverse both send points near infinity to points near infinity.
-The last two conditions are not implied by the first: the inverse stereographic chart
-`ℂ × ℂ → S⁴` satisfies it but sends infinity to the north pole, and so does a radial
-diffeomorphism of `ℂ × ℂ` minus a closed ball onto itself exchanging the sphere with infinity.
-None of the conditions asks `φ` to be defined near infinity of `ℂ × ℂ`; the constructions below
-assume this separately.
+Let $`X` be a manifold modelled on $`\mathbb{C} \times \mathbb{C} = \mathbb{R}^4` which is standard
+at infinity: a partial diffeomorphism $`\varphi : \mathbb{C} \times \mathbb{C} \rightharpoonup X`
+has image a neighbourhood of infinity of $`X`, and $`\varphi` and its inverse send infinity to
+infinity ({forward}`TauCeti.IsStandardEnd`). Precisely, the part of $`X` outside the image of
+$`\varphi` is compact, and $`\varphi` and its inverse both send points near infinity to points near
+infinity. The last two conditions are not implied by the first: the inverse stereographic chart
+$`\mathbb{C} \times \mathbb{C} \to S^4` satisfies it but sends infinity to the north pole, and so
+does a radial diffeomorphism of $`\mathbb{C} \times \mathbb{C}` minus a closed ball onto itself
+exchanging the sphere with infinity. None of the conditions asks $`\varphi` to be defined near
+infinity of $`\mathbb{C} \times \mathbb{C}`; the constructions below assume this separately.
 
-This file compactifies `X` by cutting off its end and capping it with `S²(a) × S²(a)`, the product
-of two spheres of area `a`, as in Gromov's recognition of the standard symplectic `ℝ⁴`. The norm of
-`ℂ × ℂ` is the maximum of the norms of the coordinates, so its balls are polydiscs. The **polydisc
-chart** `TauCeti.areaPolydiscChart a` of `S²(a) × S²(a)`, the product of two disc charts
-`OnePoint.areaDiscChart a`, maps `(S² ∖ ∞) × (S² ∖ ∞)` onto the polydisc of radius `√(a / π)`. It
-pulls the standard form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` back to the product form `a • ω_FS ⊕ a • ω_FS`
-(`TauCeti.eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart`).
+This file compactifies $`X` by cutting off its end and capping it with $`S^2(a) \times S^2(a)`, the
+product of two spheres of area $`a`, as in Gromov's recognition of the standard symplectic
+$`\mathbb{R}^4`. The norm of $`\mathbb{C} \times \mathbb{C}` is the maximum of the norms of the
+coordinates, so its balls are polydiscs. The *polydisc chart*
+{forward_lean}`TauCeti.areaPolydiscChart a` of $`S^2(a) \times S^2(a)`, the product of two disc
+charts {forward_lean}`OnePoint.areaDiscChart a`, maps
+$`(S^2 \setminus \infty) \times (S^2 \setminus \infty)` onto the polydisc of radius
+$`\sqrt{a / \pi}`. It pulls the standard form $`dx_1 \land dy_1 + dx_2 \land dy_2` back to the
+product form $`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}`
+({forward}`TauCeti.eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart`).
 
-Choose radii `r < R` with `R > 0` such that `φ` is defined at every point of norm greater than `r`,
-and an area `a` with `R < √(a / π)`, that is `π R² < a`. The two pieces are open:
+Choose radii $`r < R` with $`R > 0` such that $`\varphi` is defined at every point of norm greater
+than $`r`, and an area $`a` with $`R < \sqrt{a / \pi}`, that is $`\pi R^2 < a`. The two pieces are
+open:
 
-* the **core** `TauCeti.IsStandardEnd.core`: the points of `X` which are not of the form `φ z` with
-  `‖z‖ ≥ R`. The image under `φ` of `{‖z‖ ≥ R}` is closed in `X`
-  (`TauCeti.IsStandardEnd.isClosed_image`), because `φ` sends infinity to infinity;
-* the **cap** `TauCeti.polydiscCap`: the points of `S²(a) × S²(a)` outside the closed polydisc of
-  radius `r`. It contains the two spheres `{∞} × S²` and `S² × {∞}`.
+* the *core* {forward}`TauCeti.IsStandardEnd.core`: the points of $`X` which are not of the form
+  $`\varphi z` with $`\|z\| \ge R`. The image under $`\varphi` of $`\{\|z\| \ge R\}` is closed in
+  $`X` ({forward}`TauCeti.IsStandardEnd.isClosed_image`), because $`\varphi` sends infinity to
+  infinity;
+* the *cap* {forward}`TauCeti.polydiscCap`: the points of $`S^2(a) \times S^2(a)` outside the closed
+  polydisc of radius $`r`. It contains the two spheres $`\{\infty\} \times S^2` and
+  $`S^2 \times \{\infty\}`.
 
-They are glued along the annulus `r < ‖z‖ < R`, identifying the point of the cap with polydisc
-coordinate `z` with the point `φ z` of the core (`TauCeti.IsStandardEnd.capGlueMap`). The result is
-the **capped manifold** `TauCeti.IsStandardEnd.CapCompactification`. It is a smooth manifold, by the
-gluing of manifolds along a partial diffeomorphism. It is Hausdorff: the overlap is cut along the
-closed polydisc of radius `r` on the cap side and along the sphere of radius `R` on the core side,
-so the gluing map extends continuously to the cap points with `‖z‖ ≤ R`, and the extension sends
-the sphere `‖z‖ = R` outside the core (`TauCeti.isClosed_graphOn_of_continuousOn`). Gluing the open
-pieces along their common open annulus without these cuts would not be Hausdorff. It is compact,
-being covered by the part `‖φ⁻¹ x‖ ≤ ρ` of the core and the part `‖z‖ ≥ ρ` of the cap, for any
-`r < ρ < R`. The first is compact because the complement of the end is compact and `φ⁻¹` sends
-infinity to infinity, the second because it is closed in `S²(a) × S²(a)`.
+They are glued along the annulus $`r < \|z\| < R`, identifying the point of the cap with polydisc
+coordinate $`z` with the point $`\varphi z` of the core
+({forward}`TauCeti.IsStandardEnd.capGlueMap`). The result is the *capped manifold*
+{forward}`TauCeti.IsStandardEnd.CapCompactification`. It is a smooth manifold, by the gluing of
+manifolds along a partial diffeomorphism. It is Hausdorff: the overlap is cut along the closed
+polydisc of radius $`r` on the cap side and along the sphere of radius $`R` on the core side, so the
+gluing map extends continuously to the cap points with $`\|z\| \le R`, and the extension sends the
+sphere $`\|z\| = R` outside the core ({name}`TauCeti.isClosed_graphOn_of_continuousOn`). Gluing the
+open pieces along their common open annulus without these cuts would not be Hausdorff. It is
+compact, being covered by the part $`\|\varphi^{-1} x\| \le \rho` of the core and the part
+$`\|z\| \ge \rho` of the cap, for any $`r < \rho < R`. The first is compact because the complement
+of the end is compact and $`\varphi^{-1}` sends infinity to infinity, the second because it is
+closed in $`S^2(a) \times S^2(a)`.
 
-If `φ` pulls a two-form `σ` on `X` back to the standard form, then on the overlap the gluing map
-pulls the restriction of `σ` to the core back to the restriction of the product form to the cap
-(`TauCeti.IsStandardEnd.mpullback_capGlueMap_apply`). The two restrictions therefore glue to a
-two-form `TauCeti.IsStandardEnd.capCompactificationForm` on the capped manifold, symplectic when
-`σ` is (`TauCeti.IsStandardEnd.isSymplectic_capCompactificationForm`). This is the closed
-symplectic manifold `X′` of the relative form of Gromov's theorem, whose two spheres at infinity
+If $`\varphi` pulls a two-form $`\sigma` on $`X` back to the standard form, then on the overlap the
+gluing map pulls the restriction of $`\sigma` to the core back to the restriction of the product
+form to the cap ({forward}`TauCeti.IsStandardEnd.mpullback_capGlueMap_apply`). The two restrictions
+therefore glue to a two-form {forward}`TauCeti.IsStandardEnd.capCompactificationForm` on the capped
+manifold, symplectic when $`\sigma` is
+({forward}`TauCeti.IsStandardEnd.isSymplectic_capCompactificationForm`). This is the closed
+symplectic manifold $`X'` of the relative form of Gromov's theorem, whose two spheres at infinity
 seed the rulings by holomorphic spheres.
 
 ## Main definitions
 
-* `TauCeti.areaPolydiscChart`: the polydisc chart of `S²(a) × S²(a)`.
-* `TauCeti.IsStandardEnd`: the image of `φ` is a neighbourhood of infinity of `X`, and `φ` and
-  its inverse send infinity to infinity.
-* `TauCeti.IsStandardEnd.core`, `TauCeti.polydiscCap`: the two open pieces.
-* `TauCeti.IsStandardEnd.capGlueMap`: the partial diffeomorphism along which they are glued.
-* `TauCeti.IsStandardEnd.CapCompactification`: the capped manifold, a compact Hausdorff smooth
-  manifold.
-* `TauCeti.IsStandardEnd.capCompactificationForm`: the glued two-form.
+* {forward}`TauCeti.areaPolydiscChart`: the polydisc chart of $`S^2(a) \times S^2(a)`.
+* {forward}`TauCeti.IsStandardEnd`: the image of $`\varphi` is a neighbourhood of infinity of $`X`,
+  and $`\varphi` and its inverse send infinity to infinity.
+* {forward}`TauCeti.IsStandardEnd.core`, {forward}`TauCeti.polydiscCap`: the two open pieces.
+* {forward}`TauCeti.IsStandardEnd.capGlueMap`: the partial diffeomorphism along which they are
+  glued.
+* {forward}`TauCeti.IsStandardEnd.CapCompactification`: the capped manifold, a compact Hausdorff
+  smooth manifold.
+* {forward}`TauCeti.IsStandardEnd.capCompactificationForm`: the glued two-form.
 
 ## Main results
 
-* `TauCeti.eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart`: the polydisc chart is
-  symplectic.
-* `TauCeti.prodMk_mem_polydiscCap_of_snd`, `TauCeti.prodMk_mem_polydiscCap_of_fst`: the leaves
-  of `S² × S²` near infinity lie in the cap.
-* `TauCeti.IsStandardEnd.isClosed_image`: the part of the end beyond any radius is closed.
-* `TauCeti.IsStandardEnd.mem_capGlueMap_source`, `TauCeti.IsStandardEnd.coe_capGlueMap_apply`:
-  the overlap is the annulus, and the gluing map is `φ` in polydisc coordinates.
-* `TauCeti.IsStandardEnd.isClosed_graphOn_capGlueMap`: the gluing map has closed graph, so the
-  capped manifold is Hausdorff.
-* `TauCeti.IsStandardEnd.exists_isCompact_union_eq_univ`: the capped manifold is covered by two
-  compact pieces, so it is compact.
-* `TauCeti.IsStandardEnd.mpullback_capGlueMap_apply`: the gluing map is symplectic.
-* `TauCeti.IsStandardEnd.isNondegenerate_capCompactificationForm`,
-  `TauCeti.IsStandardEnd.isSymplectic_capCompactificationForm`: the glued form is nondegenerate,
-  respectively symplectic, when the form of `X` is.
+* {forward}`TauCeti.eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart`: the polydisc
+  chart is symplectic.
+* {forward}`TauCeti.prodMk_mem_polydiscCap_of_snd`,
+  {forward}`TauCeti.prodMk_mem_polydiscCap_of_fst`: the leaves of $`S^2 \times S^2` near infinity
+  lie in the cap.
+* {forward}`TauCeti.IsStandardEnd.isClosed_image`: the part of the end beyond any radius is closed.
+* {forward}`TauCeti.IsStandardEnd.mem_capGlueMap_source`,
+  {forward}`TauCeti.IsStandardEnd.coe_capGlueMap_apply`: the overlap is the annulus, and the gluing
+  map is $`\varphi` in polydisc coordinates.
+* {forward}`TauCeti.IsStandardEnd.isClosed_graphOn_capGlueMap`: the gluing map has closed graph, so
+  the capped manifold is Hausdorff.
+* {forward}`TauCeti.IsStandardEnd.exists_isCompact_union_eq_univ`: the capped manifold is covered by
+  two compact pieces, so it is compact.
+* {forward}`TauCeti.IsStandardEnd.mpullback_capGlueMap_apply`: the gluing map is symplectic.
+* {forward}`TauCeti.IsStandardEnd.isNondegenerate_capCompactificationForm`,
+  {forward}`TauCeti.IsStandardEnd.isSymplectic_capCompactificationForm`: the glued form is
+  nondegenerate, respectively symplectic, when the form of $`X` is.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347 (the recognition of the standard symplectic `ℝ⁴`).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347 (the recognition of the standard symplectic $`\mathbb{R}^4`).
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52, 2012, proof of Theorem 9.4.7.
 -/
 
@@ -113,18 +129,20 @@ open scoped Manifold ContDiff TauCeti.ComplexManifold
 
 namespace TauCeti
 
-/-! ### The polydisc chart of `S²(a) × S²(a)` -/
+/-! ### The polydisc chart of $`S^2(a) \times S^2(a)` -/
 
 section Cap
 
 variable (a : ℝ)
 
-/-- **The polydisc chart of `S²(a) × S²(a)`**: the product of two copies of the disc chart
-`OnePoint.areaDiscChart a` of the sphere of area `a`. For `a > 0` it maps `(S² ∖ ∞) × (S² ∖ ∞)`
-onto the polydisc `ball 0 √(a / π)` of `ℂ × ℂ` (`TauCeti.areaPolydiscChart_target`), whose norm is
-the maximum of the norms of the coordinates, and it pulls the standard form
-`dx₁ ∧ dy₁ + dx₂ ∧ dy₂` back to the product form `a • ω_FS ⊕ a • ω_FS`
-(`TauCeti.eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart`). -/
+/-- *The polydisc chart of $`S^2(a) \times S^2(a)`*: the product of two copies of the disc chart
+{lean}`OnePoint.areaDiscChart a` of the sphere of area {lean}`a`. For $`a > 0` it maps
+$`(S^2 \setminus \infty) \times (S^2 \setminus \infty)` onto the polydisc
+{forward_lean}`ball 0 √(a / π)` of $`\mathbb{C} \times \mathbb{C}`
+({forward}`TauCeti.areaPolydiscChart_target`), whose norm is the maximum of the norms of the
+coordinates, and it pulls the standard form $`dx_1 \land dy_1 + dx_2 \land dy_2` back to the product
+form $`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}`
+({forward}`TauCeti.eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart`). -/
 def areaPolydiscChart :
     PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ))
       (OnePoint ℂ × OnePoint ℂ) (ℂ × ℂ) ∞ :=
@@ -138,9 +156,9 @@ theorem areaPolydiscChart_apply (y : OnePoint ℂ × OnePoint ℂ) :
     areaPolydiscChart a y = (OnePoint.areaDiscChart a y.1, OnePoint.areaDiscChart a y.2) :=
   PartialDiffeomorph.prod_apply _ _ y
 
-/-- The inverse of the polydisc chart is the inverse of the disc chart on each factor. It is
-stated for `(areaPolydiscChart a).toPartialEquiv.symm`, the form to which `simp` rewrites
-`(areaPolydiscChart a).symm` by `PartialDiffeomorph.symm_toPartialEquiv`. -/
+/-- The inverse of the polydisc chart is the inverse of the disc chart on each factor. It is stated
+for {lean}`(areaPolydiscChart a).toPartialEquiv.symm`, the form to which {tactic}`simp` rewrites
+{lean}`(areaPolydiscChart a).symm` by {name}`PartialDiffeomorph.symm_toPartialEquiv`. -/
 @[simp]
 theorem areaPolydiscChart_toPartialEquiv_symm_apply (z : ℂ × ℂ) :
     (areaPolydiscChart a).toPartialEquiv.symm z =
@@ -148,7 +166,7 @@ theorem areaPolydiscChart_toPartialEquiv_symm_apply (z : ℂ × ℂ) :
   rw [← PartialDiffeomorph.symm_toPartialEquiv, areaPolydiscChart, PartialDiffeomorph.prod_symm,
     PartialDiffeomorph.prod_apply]
 
-/-- The source of the polydisc chart is the product of two spheres minus `∞`. -/
+/-- The source of the polydisc chart is the product of two spheres minus $`\infty`. -/
 @[simp]
 theorem areaPolydiscChart_source :
     (areaPolydiscChart a).source =
@@ -162,21 +180,22 @@ theorem mem_areaPolydiscChart_source_iff {y : OnePoint ℂ × OnePoint ℂ} :
       y.1 ∈ (OnePoint.areaDiscChart a).source ∧ y.2 ∈ (OnePoint.areaDiscChart a).source := by
   rw [areaPolydiscChart, PartialDiffeomorph.prod_source, mem_prod]
 
-/-- For `a > 0`, the target of the polydisc chart is the polydisc of radius `√(a / π)`. -/
+/-- For $`a > 0`, the target of the polydisc chart is the polydisc of radius $`\sqrt{a / \pi}`. -/
 theorem areaPolydiscChart_target (ha : 0 < a) :
     (areaPolydiscChart a).target = ball 0 √(a / Real.pi) := by
   rw [areaPolydiscChart, PartialDiffeomorph.prod_target, OnePoint.areaDiscChart_target ha,
     ball_prod_same, Prod.mk_zero_zero]
 
-/-- For `a > 0`, a point lies in the target of the polydisc chart exactly when its norm, the
-maximum of the norms of its coordinates, is less than `√(a / π)`. -/
+/-- For $`a > 0`, a point lies in the target of the polydisc chart exactly when its norm, the
+maximum of the norms of its coordinates, is less than $`\sqrt{a / \pi}`. -/
 theorem mem_areaPolydiscChart_target (ha : 0 < a) {z : ℂ × ℂ} :
     z ∈ (areaPolydiscChart a).target ↔ ‖z‖ < √(a / Real.pi) := by
   rw [areaPolydiscChart_target ha, mem_ball_zero_iff]
 
-/-- **The polydisc chart is symplectic.** For `a > 0`, at every point of its source the polydisc
-chart pulls the standard form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` of `ℂ × ℂ` back to the product form
-`a • ω_FS ⊕ a • ω_FS` of `S²(a) × S²(a)`. -/
+/-- *The polydisc chart is symplectic.* For $`a > 0`, at every point of its source the polydisc
+chart pulls the standard form $`dx_1 \land dy_1 + dx_2 \land dy_2` of
+$`\mathbb{C} \times \mathbb{C}` back to the product form
+$`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}` of $`S^2(a) \times S^2(a)`. -/
 theorem eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart (ha : 0 < a)
     {y : OnePoint ℂ × OnePoint ℂ} (hy : y ∈ (areaPolydiscChart a).source)
     (v w : TangentSpace (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) y) :
@@ -204,15 +223,17 @@ theorem eval₂_prod_smul_fubiniStudyForm_eq_mfderiv_areaPolydiscChart (ha : 0 <
     (OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart ha y.1 hy₁ _ _)
     (OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart ha y.2 hy₂ _ _)
 
-/-- The product form `a • ω_FS ⊕ a • ω_FS` on `S²(a) × S²(a)` is symplectic for `a ≠ 0`. -/
+/-- The product form $`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}` on $`S^2(a) \times S^2(a)` is
+symplectic for $`a \ne 0`.
+-/
 theorem isSymplectic_prod_smul_fubiniStudyForm (ha : a ≠ 0) :
     ((a • OnePoint.fubiniStudyForm).prod (a • OnePoint.fubiniStudyForm)).IsSymplectic :=
   (OnePoint.isSymplectic_fubiniStudyForm.smul a ha).prod
     (OnePoint.isSymplectic_fubiniStudyForm.smul a ha)
 
-/-- For `ρ < √(a / π)`, the points of `S²(a) × S²(a)` with polydisc coordinate of norm at most `ρ`
-form the image of the closed polydisc of radius `ρ` under the inverse of the polydisc chart, a
-compact set. -/
+/-- For $`\rho < \sqrt{a / \pi}`, the points of $`S^2(a) \times S^2(a)` with polydisc coordinate of
+norm at most {lean}`ρ` form the image of the closed polydisc of radius {lean}`ρ` under the inverse
+of the polydisc chart, a compact set. -/
 private theorem isCompact_setOf_mem_source_and_norm_le {ρ : ℝ} (hρ : ρ < √(a / Real.pi)) :
     IsCompact {y | y ∈ (areaPolydiscChart a).source ∧ ‖areaPolydiscChart a y‖ ≤ ρ} := by
   have hsub : closedBall (0 : ℂ × ℂ) ρ ⊆ (areaPolydiscChart a).target := fun z hz ↦ by
@@ -228,10 +249,10 @@ private theorem isCompact_setOf_mem_source_and_norm_le {ρ : ℝ} (hρ : ρ < �
   ext y
   simp only [mem_ofPred_eq, mem_inter_iff, mem_preimage, mem_closedBall_zero_iff]
 
-/-- The points of `S²(a) × S²(a)` outside the source of the polydisc chart or with polydisc
-coordinate of norm at least `ρ` form a compact set: its complement is open. This set is
-`(U × S²) ∪ (S² × U)`, where `U` is the set of points of the sphere outside the source of the disc
-chart or with disc coordinate of norm at least `ρ`. -/
+/-- The points of $`S^2(a) \times S^2(a)` outside the source of the polydisc chart or with polydisc
+coordinate of norm at least {lean}`ρ` form a compact set: its complement is open. This set is
+$`(U \times S^2) \cup (S^2 \times U)`, where $`U` is the set of points of the sphere outside the
+source of the disc chart or with disc coordinate of norm at least {lean}`ρ`. -/
 theorem isCompact_setOf_imp_le_norm_areaPolydiscChart (ρ : ℝ) :
     IsCompact {y | y ∈ (areaPolydiscChart a).source → ρ ≤ ‖areaPolydiscChart a y‖} := by
   have ho : IsOpen ((areaPolydiscChart a).source ∩
@@ -244,10 +265,11 @@ theorem isCompact_setOf_imp_le_norm_areaPolydiscChart (ρ : ℝ) :
     simp only [mem_ofPred_eq, mem_compl_iff, mem_inter_iff, mem_preimage, not_and, not_lt]
   exact (heq ▸ ho.isClosed_compl).isCompact
 
-/-- **The cap `S²(a) × S²(a)` minus the closed polydisc of radius `r`**: the points outside the
-source of the polydisc chart, which form the two spheres `{∞} × S²` and `S² × {∞}`, together with
-the points whose polydisc coordinate has norm greater than `r`. It is open when `r < √(a / π)`,
-the closed polydisc of radius `r` then being a compact subset of the target of the chart. -/
+/-- *The cap $`S^2(a) \times S^2(a)` minus the closed polydisc of radius {lean}`r`*: the points
+outside the source of the polydisc chart, which form the two spheres $`\{\infty\} \times S^2` and
+$`S^2 \times \{\infty\}`, together with the points whose polydisc coordinate has norm greater than
+{lean}`r`. It is open when $`r < \sqrt{a / \pi}`, the closed polydisc of radius {lean}`r` then being
+a compact subset of the target of the chart. -/
 def polydiscCap {r : ℝ} (hr : r < √(a / Real.pi)) : Opens (OnePoint ℂ × OnePoint ℂ) where
   carrier := {y | y ∈ (areaPolydiscChart a).source → r < ‖areaPolydiscChart a y‖}
   is_open' := by
@@ -256,29 +278,31 @@ def polydiscCap {r : ℝ} (hr : r < √(a / Real.pi)) : Opens (OnePoint ℂ × O
     simp only [mem_ofPred_eq, mem_compl_iff, not_and, not_le]
 
 /-- A point lies in the cap exactly when it is outside the source of the polydisc chart or its
-polydisc coordinate has norm greater than `r`. -/
+polydisc coordinate has norm greater than {lean}`r`. -/
 @[simp]
 theorem mem_polydiscCap {r : ℝ} (hr : r < √(a / Real.pi)) {y : OnePoint ℂ × OnePoint ℂ} :
     y ∈ polydiscCap hr ↔ (y ∈ (areaPolydiscChart a).source → r < ‖areaPolydiscChart a y‖) :=
   Iff.rfl
 
-/-- The two spheres `{∞} × S²` and `S² × {∞}` at infinity lie in the cap. -/
+/-- The two spheres $`\{\infty\} \times S^2` and $`S^2 \times \{\infty\}` at infinity lie in the
+cap. -/
 theorem mem_polydiscCap_of_notMem_source {r : ℝ} (hr : r < √(a / Real.pi))
     {y : OnePoint ℂ × OnePoint ℂ} (hy : y ∉ (areaPolydiscChart a).source) :
     y ∈ polydiscCap hr :=
   fun h ↦ (hy h).elim
 
-/-- The cap is nonempty: it contains the point `(∞, ∞)`. -/
+/-- The cap is nonempty: it contains the point $`(\infty, \infty)`. -/
 instance {r : ℝ} (hr : r < √(a / Real.pi)) : Nonempty (polydiscCap hr) :=
   ⟨⟨(OnePoint.infty, OnePoint.infty), mem_polydiscCap_of_notMem_source hr fun h ↦ by
     rw [areaPolydiscChart_source] at h
     exact h.1 rfl⟩⟩
 
-/-! ### Leaves of `S²(a) × S²(a)` in the cap -/
+/-! ### Leaves of $`S^2(a) \times S^2(a)` in the cap -/
 
-/-- Let `p` be an upward closed condition on norms. If `w` is outside the source of the disc chart
-or its disc coordinate has norm satisfying `p`, then every point of the horizontal leaf `S² × {w}`
-is outside the source of the polydisc chart or its polydisc coordinate has norm satisfying `p`. -/
+/-- Let {lean}`p` be an upward closed condition on norms. If {lean}`w` is outside the source of the
+disc chart or its disc coordinate has norm satisfying {lean}`p`, then every point of the horizontal
+leaf $`S^2 \times \{w\}` is outside the source of the polydisc chart or its polydisc coordinate has
+norm satisfying {lean}`p`. -/
 theorem prodMk_imp_norm_areaPolydiscChart_of_snd {p : ℝ → Prop} (hp : Monotone p)
     {w : OnePoint ℂ}
     (hw : w ∈ (OnePoint.areaDiscChart a).source → p ‖OnePoint.areaDiscChart a w‖)
@@ -288,9 +312,10 @@ theorem prodMk_imp_norm_areaPolydiscChart_of_snd {p : ℝ → Prop} (hp : Monoto
     norm_snd_le (OnePoint.areaDiscChart a z, OnePoint.areaDiscChart a w))
     (hw (mem_areaPolydiscChart_source_iff.1 h).2)
 
-/-- Let `p` be an upward closed condition on norms. If `w` is outside the source of the disc chart
-or its disc coordinate has norm satisfying `p`, then every point of the vertical leaf `{w} × S²`
-is outside the source of the polydisc chart or its polydisc coordinate has norm satisfying `p`. -/
+/-- Let {lean}`p` be an upward closed condition on norms. If {lean}`w` is outside the source of the
+disc chart or its disc coordinate has norm satisfying {lean}`p`, then every point of the vertical
+leaf $`\{w\} \times S^2` is outside the source of the polydisc chart or its polydisc coordinate has
+norm satisfying {lean}`p`. -/
 theorem prodMk_imp_norm_areaPolydiscChart_of_fst {p : ℝ → Prop} (hp : Monotone p)
     {w : OnePoint ℂ}
     (hw : w ∈ (OnePoint.areaDiscChart a).source → p ‖OnePoint.areaDiscChart a w‖)
@@ -304,15 +329,15 @@ variable {r : ℝ} (hr : r < √(a / Real.pi)) {w : OnePoint ℂ}
   (hw : w ∈ (OnePoint.areaDiscChart a).source → r < ‖OnePoint.areaDiscChart a w‖)
 
 include hw in
-/-- **The horizontal leaves near infinity lie in the cap**: if `w` is outside the closed disc of
-radius `r` of the disc chart, the leaf `S² × {w}` lies in the cap. -/
+/-- *The horizontal leaves near infinity lie in the cap*: if {lean}`w` is outside the closed disc of
+radius {lean}`r` of the disc chart, the leaf $`S^2 \times \{w\}` lies in the cap. -/
 theorem prodMk_mem_polydiscCap_of_snd (z : OnePoint ℂ) : (z, w) ∈ polydiscCap hr :=
   (mem_polydiscCap hr).2 <|
     prodMk_imp_norm_areaPolydiscChart_of_snd (fun _ _ h hs ↦ hs.trans_le h) hw z
 
 include hw in
-/-- **The vertical leaves near infinity lie in the cap**: if `w` is outside the closed disc of
-radius `r` of the disc chart, the leaf `{w} × S²` lies in the cap. -/
+/-- *The vertical leaves near infinity lie in the cap*: if {lean}`w` is outside the closed disc of
+radius {lean}`r` of the disc chart, the leaf $`\{w\} \times S^2` lies in the cap. -/
 theorem prodMk_mem_polydiscCap_of_fst (z : OnePoint ℂ) : (w, z) ∈ polydiscCap hr :=
   (mem_polydiscCap hr).2 <|
     prodMk_imp_norm_areaPolydiscChart_of_fst (fun _ _ h hs ↦ hs.trans_le h) hw z
@@ -325,24 +350,26 @@ section StandardEnd
 
 variable {X : Type*} [TopologicalSpace X] [ChartedSpace (ModelProd ℂ ℂ) X]
 
-/-- **`φ` is a standard end of `X`**: the part of `X` outside the target of `φ` is compact, so the
-image of `φ` is a neighbourhood of infinity of `X`, and `φ` and its inverse send points near
-infinity to points near infinity. The last two conditions exclude the inverse stereographic chart
-`ℂ × ℂ → S⁴`, which sends infinity to the north pole, and a radial diffeomorphism of `ℂ × ℂ` minus
-a closed ball onto itself exchanging the sphere with infinity. The source of `φ` need not contain a
-neighbourhood of infinity of `ℂ × ℂ`: the constructions on a standard end assume separately that
-`φ` is defined at every point of norm greater than some radius. -/
+/-- *{lean}`φ` is a standard end of {lean}`X`*: the part of {lean}`X` outside the target of
+{lean}`φ` is compact, so the image of {lean}`φ` is a neighbourhood of infinity of {lean}`X`, and
+{lean}`φ` and its inverse send points near infinity to points near infinity. The last two conditions
+exclude the inverse stereographic chart $`\mathbb{C} \times \mathbb{C} \to S^4`, which sends
+infinity to the north pole, and a radial diffeomorphism of $`\mathbb{C} \times \mathbb{C}` minus a
+closed ball onto itself exchanging the sphere with infinity. The source of {lean}`φ` need not
+contain a neighbourhood of infinity of $`\mathbb{C} \times \mathbb{C}`: the constructions on a
+standard end assume separately that {lean}`φ` is defined at every point of norm greater than some
+radius. -/
 structure IsStandardEnd
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (ℂ × ℂ) X ∞) :
     Prop where
-  /-- The part of `X` outside the end is compact. -/
+  /-- The part of {lean}`X` outside the end is compact. -/
   isCompact_compl_target : IsCompact φ.targetᶜ
-  /-- `φ` sends infinity to infinity. -/
+  /-- {lean}`φ` sends infinity to infinity. -/
   tendsto_cocompact : Tendsto φ (cocompact (ℂ × ℂ)) (cocompact X)
-  /-- The inverse of `φ` sends infinity to infinity. -/
+  /-- The inverse of {lean}`φ` sends infinity to infinity. -/
   tendsto_symm_cocompact : Tendsto φ.symm (cocompact X) (cocompact (ℂ × ℂ))
 
-/-- The identity of `ℂ × ℂ` is a standard end. -/
+/-- The identity of $`\mathbb{C} \times \mathbb{C}` is a standard end. -/
 theorem isStandardEnd_refl :
     IsStandardEnd (Diffeomorph.refl (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (ℂ × ℂ) ∞).toPartialDiffeomorph where
   isCompact_compl_target := by simp
@@ -353,9 +380,10 @@ variable {φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ
 
 namespace IsStandardEnd
 
-/-- **The part of a standard end beyond a radius is closed.** If `φ` is defined at every point of
-norm at least `R`, the image under `φ` of `{‖z‖ ≥ R}` is closed in `X`: since `φ` sends infinity
-to infinity, near any point of `X` only a compact part of `{‖z‖ ≥ R}` is seen. -/
+/-- *The part of a standard end beyond a radius is closed.* If {lean}`φ` is defined at every point
+of norm at least {lean}`R`, the image under {lean}`φ` of $`\{\|z\| \ge R\}` is closed in {lean}`X`:
+since {lean}`φ` sends infinity to infinity, near any point of {lean}`X` only a compact part of
+$`\{\|z\| \ge R\}` is seen. -/
 theorem isClosed_image [T2Space X] (hφ : IsStandardEnd φ) {R : ℝ}
     (hR : ∀ z : ℂ × ℂ, R ≤ ‖z‖ → z ∈ φ.source) : IsClosed (φ '' {z | R ≤ ‖z‖}) := by
   have : LocallyCompactSpace (ModelProd ℂ ℂ) := inferInstanceAs (LocallyCompactSpace (ℂ × ℂ))
@@ -369,10 +397,10 @@ theorem isClosed_image [T2Space X] (hφ : IsStandardEnd φ) {R : ℝ}
         hφ.tendsto_cocompact.comp hA.isClosedEmbedding_subtypeVal.tendsto_cocompact⟩
   simpa only [range_domRestrict] using hP.isClosed_range
 
-/-- **The core of `X` below radius `R`**: the points of `X` which are not of the form `φ z` with
-`‖z‖ ≥ R`, that is, the points outside the end together with the points of the end whose
-coordinate has norm less than `R`. It is open when `φ` is defined at every point of norm at least
-`R` (`TauCeti.IsStandardEnd.isClosed_image`). -/
+/-- *The core of {lean}`X` below radius {lean}`R`*: the points of {lean}`X` which are not of the
+form $`\varphi z` with $`\|z\| \ge R`, that is, the points outside the end together with the points
+of the end whose coordinate has norm less than {lean}`R`. It is open when {lean}`φ` is defined at
+every point of norm at least {lean}`R` ({name}`TauCeti.IsStandardEnd.isClosed_image`). -/
 def core [T2Space X] (hφ : IsStandardEnd φ) {R : ℝ}
     (hR : ∀ z : ℂ × ℂ, R ≤ ‖z‖ → z ∈ φ.source) : Opens X where
   carrier := {x | x ∈ φ.target → ‖φ.symm x‖ < R}
@@ -391,13 +419,13 @@ def core [T2Space X] (hφ : IsStandardEnd φ) {R : ℝ}
 variable [T2Space X] (hφ : IsStandardEnd φ)
 
 /-- A point lies in the core exactly when it is outside the end or its coordinate has norm less
-than `R`. -/
+than {lean}`R`. -/
 @[simp]
 theorem mem_core {R : ℝ} {hR : ∀ z : ℂ × ℂ, R ≤ ‖z‖ → z ∈ φ.source} {x : X} :
     x ∈ hφ.core hR ↔ (x ∈ φ.target → ‖φ.symm x‖ < R) :=
   Iff.rfl
 
-/-- A point `φ z` of the end lies in the core exactly when `‖z‖ < R`. -/
+/-- A point {lean}`φ z` of the end lies in the core exactly when $`\|z\| < R`. -/
 theorem apply_mem_core_iff {R : ℝ} {hR : ∀ z : ℂ × ℂ, R ≤ ‖z‖ → z ∈ φ.source} {z : ℂ × ℂ}
     (hz : z ∈ φ.source) : φ z ∈ hφ.core hR ↔ ‖z‖ < R := by
   have hinv : φ.symm (φ z) = z := φ.left_inv hz
@@ -406,9 +434,9 @@ theorem apply_mem_core_iff {R : ℝ} {hR : ∀ z : ℂ × ℂ, R ≤ ‖z‖ →
 
 omit [T2Space X] in
 include hφ in
-/-- The points of `X` outside the end or with coordinate of norm at most `ρ` form a compact set: it
-is closed, and lies in the compact complement of the end together with a compact set outside which
-`φ⁻¹` has norm greater than `ρ`. -/
+/-- The points of {lean}`X` outside the end or with coordinate of norm at most {lean}`ρ` form a
+compact set: it is closed, and lies in the compact complement of the end together with a compact set
+outside which $`\varphi^{-1}` has norm greater than {lean}`ρ`. -/
 private theorem isCompact_setOf_imp_norm_symm_le (ρ : ℝ) :
     IsCompact {x | x ∈ φ.target → ‖φ.symm x‖ ≤ ρ} := by
   have ho : IsOpen (φ.target ∩ φ.symm ⁻¹' {z : ℂ × ℂ | ρ < ‖z‖}) :=
@@ -443,9 +471,10 @@ private theorem nonempty_core :
   exact ⟨⟨φ (s, 0), (hφ.apply_mem_core_iff hsrc).2 (by rwa [hs])⟩⟩
 
 include hR₀ in
-/-- **The gluing map** from the cap of `S²(a) × S²(a)` outside the closed polydisc of radius `r` to
-the core of `X` below radius `R`: the point of the cap with polydisc coordinate `z` goes to `φ z`.
-It is defined on the annulus `r < ‖z‖ < R` (`TauCeti.IsStandardEnd.mem_capGlueMap_source`). -/
+/-- *The gluing map* from the cap of $`S^2(a) \times S^2(a)` outside the closed polydisc of radius
+{lean}`r` to the core of {lean}`X` below radius {lean}`R`: the point of the cap with polydisc
+coordinate $`z` goes to $`\varphi z`. It is defined on the annulus $`r < \|z\| < R`
+({forward}`TauCeti.IsStandardEnd.mem_capGlueMap_source`). -/
 def capGlueMap :
     PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ))
       (polydiscCap (hrR.trans hRa)) (hφ.core fun z hz ↦ hr z (hrR.trans_le hz)) ∞ :=
@@ -453,9 +482,9 @@ def capGlueMap :
     ((areaPolydiscChart a).trans φ)).trans
       (PartialDiffeomorph.subtypeVal _ ∞ _ (nonempty_core hφ hr hR₀ hrR)).symm
 
-/-- **The overlap is the annulus `r < ‖z‖ < R`.** A point of the cap lies in the source of the
+/-- *The overlap is the annulus $`r < \|z\| < R`.* A point of the cap lies in the source of the
 gluing map exactly when it lies in the source of the polydisc chart and its polydisc coordinate has
-norm less than `R`; its norm is then greater than `r`, the point being in the cap. -/
+norm less than {lean}`R`; its norm is then greater than {lean}`r`, the point being in the cap. -/
 @[simp]
 theorem mem_capGlueMap_source {y : polydiscCap (hrR.trans hRa)} :
     y ∈ (hφ.capGlueMap hr hR₀ hrR hRa).source ↔
@@ -471,7 +500,7 @@ theorem mem_capGlueMap_source {y : polydiscCap (hrR.trans hRa)} :
   have h₂' : areaPolydiscChart a y ∈ φ.source := hr _ (y.property h₁)
   exact ⟨⟨h₁, h₂'⟩, (hφ.apply_mem_core_iff h₂').2 h₂⟩
 
-/-- The gluing map sends the point with polydisc coordinate `z` to `φ z`. -/
+/-- The gluing map sends the point with polydisc coordinate $`z` to $`\varphi z`. -/
 theorem coe_capGlueMap_apply {y : polydiscCap (hrR.trans hRa)}
     (hy : y ∈ (hφ.capGlueMap hr hR₀ hrR hRa).source) :
     (hφ.capGlueMap hr hR₀ hrR hRa y : X) = φ (areaPolydiscChart a y) := by
@@ -482,9 +511,9 @@ theorem coe_capGlueMap_apply {y : polydiscCap (hrR.trans hRa)}
     PartialDiffeomorph.coe_subtypeVal, PartialDiffeomorph.symm_toPartialEquiv]
   rw [PartialDiffeomorph.subtypeVal_symm_apply _ _ hmem]
 
-/-- **The gluing map has closed graph.** It extends continuously to the points of the cap with
-polydisc coordinate of norm at most `R`, by `z ↦ φ z`, and the points of norm exactly `R` go
-outside the core. Hence the capped manifold is Hausdorff. -/
+/-- *The gluing map has closed graph.* It extends continuously to the points of the cap with
+polydisc coordinate of norm at most {lean}`R`, by $`z \mapsto \varphi z`, and the points of norm
+exactly {lean}`R` go outside the core. Hence the capped manifold is Hausdorff. -/
 theorem isClosed_graphOn_capGlueMap :
     IsClosed ((hφ.capGlueMap hr hR₀ hrR hRa).source.graphOn (hφ.capGlueMap hr hR₀ hrR hRa)) := by
   set F : Set (polydiscCap (hrR.trans hRa)) :=
@@ -509,9 +538,9 @@ theorem isClosed_graphOn_capGlueMap :
     rw [SetLike.mem_coe, hφ.apply_mem_core_iff (hr _ (y.property h₁)), hR]
     exact lt_irrefl R
 
-/-- **The derivative of the gluing map** at a point of the overlap with polydisc coordinate `z` is
-the derivative of `φ` at `z` after the derivative of the polydisc chart: near the point, the gluing
-map is `φ` after the polydisc chart. -/
+/-- *The derivative of the gluing map* at a point of the overlap with polydisc coordinate $`z` is
+the derivative of {lean}`φ` at $`z` after the derivative of the polydisc chart: near the point, the
+gluing map is {lean}`φ` after the polydisc chart. -/
 theorem mfderiv_capGlueMap_apply {y : polydiscCap (hrR.trans hRa)}
     (hy : y ∈ (hφ.capGlueMap hr hR₀ hrR hRa).source)
     (v : TangentSpace (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) y) :
@@ -537,10 +566,12 @@ theorem mfderiv_capGlueMap_apply {y : polydiscCap (hrR.trans hRa)}
   -- only definitionally equal.
   exact ContinuousLinearMap.comp_apply _ _ _
 
-/-- **The gluing map is symplectic.** If `φ` pulls a two-form `σ` on `X` back to the standard form
-of `ℂ × ℂ`, then on the overlap the gluing map pulls the restriction of `σ` to the core back to the
-restriction of the product form `a • ω_FS ⊕ a • ω_FS` to the cap, which the polydisc chart also
-pulls back from the standard form. -/
+/-- *The gluing map is symplectic.* If {lean}`φ` pulls a two-form {lean}`σ` on {lean}`X` back to the
+standard form of $`\mathbb{C} \times \mathbb{C}`, then on the overlap the gluing map pulls the
+restriction of {lean}`σ` to the core back to the restriction of the product form
+$`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}` to the cap, which the polydisc chart also pulls
+back from the standard form.
+-/
 theorem mpullback_capGlueMap_apply [IsManifold (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ X]
     {σ : SmoothTwoForm (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) X}
     (hσ : ∀ z ∈ φ.source, ∀ v w : ℂ × ℂ,
@@ -586,8 +617,8 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace (ModelProd ℂ ℂ) X] [T
 
 namespace IsStandardEnd
 
-/-- A point `x = φ z` of the core with `‖z‖ > ρ`, for some `ρ > r`, is identified with the point of
-the cap with polydisc coordinate `z`, whose norm is at least `ρ`. -/
+/-- A point $`x = \varphi z` of the core with $`\|z\| > \rho`, for some $`\rho > r`, is identified
+with the point of the cap with polydisc coordinate $`z`, whose norm is at least {lean}`ρ`. -/
 private theorem exists_glueInr_eq_glueInl {ρ : ℝ} (hrρ : r < ρ)
     {x : hφ.core fun z hz ↦ hr z (hrR.trans_le hz)} (hxt : (x : X) ∈ φ.target)
     (hρz : ρ < ‖φ.symm x‖) :
@@ -615,8 +646,8 @@ private theorem exists_glueInr_eq_glueInl {ρ : ℝ} (hrρ : r < ρ)
     hφ.coe_capGlueMap_apply hr hR₀ hrR hRa hys, hinv]
   exact φ.right_inv hxt
 
-/-- A point of the cap with polydisc coordinate `z`, `‖z‖ < ρ` for some `ρ < R`, is identified with
-the point `φ z` of the core. -/
+/-- A point of the cap with polydisc coordinate $`z`, $`\|z\| < \rho` for some $`\rho < R`, is
+identified with the point $`\varphi z` of the core. -/
 private theorem exists_glueInl_eq_glueInr {ρ : ℝ} (hρR : ρ < R)
     {y : polydiscCap (hrR.trans hRa)} (hys : (y : OnePoint ℂ × OnePoint ℂ) ∈
       (areaPolydiscChart a).source) (hρz : ‖areaPolydiscChart a y‖ < ρ) :
@@ -633,11 +664,11 @@ private theorem exists_glueInl_eq_glueInr {ρ : ℝ} (hρR : ρ < R)
   rw [hφ.coe_capGlueMap_apply hr hR₀ hrR hRa hy, hinv]
   exact hρz.le
 
-/-- **The capped manifold is covered by two compact pieces**: for `r < ρ < R`, the points of the
-core whose coordinate has norm at most `ρ`, and the points of the cap whose polydisc coordinate has
-norm at least `ρ`. Every other point of the core is identified with a point of the cap whose
-polydisc coordinate has norm in `(ρ, R)`, and every other point of the cap with a point of the core
-whose coordinate has norm in `(r, ρ)`. -/
+/-- *The capped manifold is covered by two compact pieces*: for $`r < \rho < R`, the points of the
+core whose coordinate has norm at most $`\rho`, and the points of the cap whose polydisc coordinate
+has norm at least $`\rho`. Every other point of the core is identified with a point of the cap whose
+polydisc coordinate has norm in $`(\rho, R)`, and every other point of the cap with a point of the
+core whose coordinate has norm in $`(r, \rho)`. -/
 theorem exists_isCompact_union_eq_univ :
     ∃ (K : Set (hφ.core fun z hz ↦ hr z (hrR.trans_le hz)))
       (L : Set (polydiscCap (hrR.trans hRa))), IsCompact K ∧ IsCompact L ∧
@@ -669,10 +700,12 @@ theorem exists_isCompact_union_eq_univ :
     obtain ⟨x, hx, hxy⟩ := hφ.exists_glueInl_eq_glueInr hr hR₀ hrR hRa hρR hy.1 hy.2
     exact Or.inl ⟨x, hx, hxy⟩
 
-/-- **The capped manifold `X′`**: the core of `X` below radius `R` and the cap of `S²(a) × S²(a)`
-outside the closed polydisc of radius `r`, glued along the annulus `r < ‖z‖ < R` by identifying the
-point of the cap with polydisc coordinate `z` with `φ z`. It is a compact Hausdorff smooth manifold
-modelled on `ℂ × ℂ`, containing the core of `X` and the two spheres `{∞} × S²` and `S² × {∞}`. -/
+/-- *The capped manifold $`X'`*: the core of {lean}`X` below radius {lean}`R` and the cap of
+$`S^2(a) \times S^2(a)` outside the closed polydisc of radius {lean}`r`, glued along the annulus
+$`r < \|z\| < R` by identifying the point of the cap with polydisc coordinate $`z` with
+$`\varphi z`. It is a compact Hausdorff smooth manifold modelled on $`\mathbb{C} \times \mathbb{C}`,
+containing the core of {lean}`X` and the two spheres $`\{\infty\} \times S^2` and
+$`S^2 \times \{\infty\}`. -/
 abbrev CapCompactification : Type :=
   (hφ.capGlueMap hr hR₀ hrR hRa).toOpenPartialHomeomorph.glueData.toGlueData.glued
 
@@ -680,19 +713,19 @@ abbrev CapCompactification : Type :=
 instance : ChartedSpace (ModelProd ℂ ℂ) (hφ.CapCompactification hr hR₀ hrR hRa) :=
   (hφ.capGlueMap hr hR₀ hrR hRa).toOpenPartialHomeomorph.glueData.chartedSpace (ModelProd ℂ ℂ)
 
-/-- **The capped manifold is a smooth manifold**, glued from the core and the cap along the
-partial diffeomorphism `TauCeti.IsStandardEnd.capGlueMap`. -/
+/-- *The capped manifold is a smooth manifold*, glued from the core and the cap along the
+partial diffeomorphism {name}`TauCeti.IsStandardEnd.capGlueMap`. -/
 instance [IsManifold (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ X] :
     IsManifold (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ (hφ.CapCompactification hr hR₀ hrR hRa) :=
   (hφ.capGlueMap hr hR₀ hrR hRa).isManifold_glueData
 
-/-- **The capped manifold is Hausdorff**, since the gluing map has closed graph
-(`TauCeti.IsStandardEnd.isClosed_graphOn_capGlueMap`). -/
+/-- *The capped manifold is Hausdorff*, since the gluing map has closed graph
+({name}`TauCeti.IsStandardEnd.isClosed_graphOn_capGlueMap`). -/
 instance : T2Space (hφ.CapCompactification hr hR₀ hrR hRa) :=
   t2Space_glueData (hφ.isClosed_graphOn_capGlueMap hr hR₀ hrR hRa)
 
-/-- **The capped manifold is compact**, being covered by two compact pieces
-(`TauCeti.IsStandardEnd.exists_isCompact_union_eq_univ`). -/
+/-- *The capped manifold is compact*, being covered by two compact pieces
+({name}`TauCeti.IsStandardEnd.exists_isCompact_union_eq_univ`). -/
 instance : CompactSpace (hφ.CapCompactification hr hR₀ hrR hRa) := by
   obtain ⟨K, L, hK, hL, h⟩ := hφ.exists_isCompact_union_eq_univ hr hR₀ hrR hRa
   exact ⟨h ▸ (hK.image (glueInl _).continuous).union (hL.image (glueInr _).continuous)⟩
@@ -703,11 +736,11 @@ variable [IsManifold (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ X] {σ : SmoothTwo
         (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) φ z w) =
       stdComplexSymplecticForm.prod stdComplexSymplecticForm v w)
 
-/-- **The two-form of the capped manifold**: if `φ` pulls the two-form `σ` on `X` back to the
-standard form of `ℂ × ℂ`, the restriction of `σ` to the core and the restriction of the product form
-`a • ω_FS ⊕ a • ω_FS` to the cap agree on the overlap
-(`TauCeti.IsStandardEnd.mpullback_capGlueMap_apply`), and glue to a smooth two-form on the capped
-manifold. -/
+/-- *The two-form of the capped manifold*: if {lean}`φ` pulls the two-form {lean}`σ` on {lean}`X`
+back to the standard form of $`\mathbb{C} \times \mathbb{C}`, the restriction of {lean}`σ` to the
+core and the restriction of the product form $`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}` to
+the cap agree on the overlap ({name}`TauCeti.IsStandardEnd.mpullback_capGlueMap_apply`), and glue to
+a smooth two-form on the capped manifold. -/
 def capCompactificationForm :
     SmoothTwoForm (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (hφ.CapCompactification hr hR₀ hrR hRa) :=
   (hφ.capGlueMap hr hR₀ hrR hRa).glueForm
@@ -718,7 +751,7 @@ def capCompactificationForm :
       ((a • OnePoint.fubiniStudyForm).prod (a • OnePoint.fubiniStudyForm)))
     fun _ hy ↦ hφ.mpullback_capGlueMap_apply hr hR₀ hrR hRa hσ hy
 
-/-- On the core of `X`, the two-form of the capped manifold is `σ`. -/
+/-- On the core of {lean}`X`, the two-form of the capped manifold is {lean}`σ`. -/
 @[simp]
 theorem mpullback_glueInl_capCompactificationForm :
     SmoothForm.mpullback (hφ.capGlueMap hr hR₀ hrR hRa).toOpenPartialHomeomorph.glueInl
@@ -727,7 +760,8 @@ theorem mpullback_glueInl_capCompactificationForm :
       SmoothForm.mpullback Subtype.val contMDiff_subtypeVal σ :=
   PartialDiffeomorph.mpullback_glueInl_glueForm
 
-/-- On the cap, the two-form of the capped manifold is the product form `a • ω_FS ⊕ a • ω_FS`. -/
+/-- On the cap, the two-form of the capped manifold is the product form
+$`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}`. -/
 @[simp]
 theorem mpullback_glueInr_capCompactificationForm :
     SmoothForm.mpullback (hφ.capGlueMap hr hR₀ hrR hRa).toOpenPartialHomeomorph.glueInr
@@ -737,8 +771,8 @@ theorem mpullback_glueInr_capCompactificationForm :
         ((a • OnePoint.fubiniStudyForm).prod (a • OnePoint.fubiniStudyForm)) :=
   PartialDiffeomorph.mpullback_glueInr_glueForm
 
-/-- The two-form of the capped manifold is nondegenerate when `σ` is, the product form of
-`S²(a) × S²(a)` being nondegenerate. -/
+/-- The two-form of the capped manifold is nondegenerate when {lean}`σ` is, the product form of
+$`S^2(a) \times S^2(a)` being nondegenerate. -/
 theorem isNondegenerate_capCompactificationForm (hσn : σ.IsNondegenerate) :
     (hφ.capCompactificationForm hr hR₀ hrR hRa hσ).IsNondegenerate :=
   PartialDiffeomorph.isNondegenerate_glueForm_iff.2
@@ -746,8 +780,8 @@ theorem isNondegenerate_capCompactificationForm (hσn : σ.IsNondegenerate) :
       (isSymplectic_prod_smul_fubiniStudyForm (Real.pos_of_lt_sqrt_div Real.pi_pos hR₀.le
         hRa).ne').isNondegenerate.mpullback_subtype_val _⟩
 
-/-- **The capped manifold is symplectic**: if `σ` is symplectic, so is the glued two-form, the
-product form of `S²(a) × S²(a)` being symplectic. -/
+/-- *The capped manifold is symplectic*: if {lean}`σ` is symplectic, so is the glued two-form, the
+product form of $`S^2(a) \times S^2(a)` being symplectic. -/
 theorem isSymplectic_capCompactificationForm (hσs : σ.IsSymplectic) :
     (hφ.capCompactificationForm hr hR₀ hrR hRa hσ).IsSymplectic :=
   PartialDiffeomorph.isSymplectic_glueForm_iff.2

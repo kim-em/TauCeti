@@ -10,36 +10,38 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Topology
 import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.MetricSpace.Polish
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CompletelyMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete metrizability of spaces of smooth almost complex structures
 
-The smooth almost complex structures on a Lindelöf manifold with finite-dimensional model, with
-the `C^∞` topology `TauCeti.SmoothAlmostComplexStructure.frameTopology` of a covering frame
-system, are a closed subspace of the smooth sections of `End(TM)`, which form a completely
-metrizable space
-(`ContMDiffSection.isCompletelyMetrizableSpace_frameTopology`). So they form a completely
-metrizable space and a Baire space. For a smooth two-form `ω`, tameness is a `G_δ` condition and
-invariance a closed condition in this topology
-(`TauCeti.SmoothTwoForm.isGδ_setOf_tames_frameTopology`,
-`TauCeti.SmoothTwoForm.isClosed_setOf_invariant_frameTopology`), so the spaces of smooth `ω`-tame
-and of smooth `ω`-compatible almost complex structures are also completely metrizable and Baire
-spaces. These are the parameter spaces of the genericity theorems of pseudoholomorphic curve
-theory.
+The smooth almost complex structures on a Lindelöf manifold with finite-dimensional model, with the
+$`C^{\infty}` topology {name}`TauCeti.SmoothAlmostComplexStructure.frameTopology` of a covering
+frame system, are a closed subspace of the smooth sections of $`\operatorname{End}(TM)`, which form
+a completely metrizable space ({name}`ContMDiffSection.isCompletelyMetrizableSpace_frameTopology`).
+So they form a completely metrizable space and a Baire space. For a smooth two-form $`\omega`,
+tameness is a $`G_{\delta}` condition and invariance a closed condition in this topology
+({name}`TauCeti.SmoothTwoForm.isGδ_setOf_tames_frameTopology`,
+{name}`TauCeti.SmoothTwoForm.isClosed_setOf_invariant_frameTopology`), so the spaces of smooth
+$`\omega`-tame and of smooth $`\omega`-compatible almost complex structures are also completely
+metrizable and Baire spaces. These are the parameter spaces of the genericity theorems of
+pseudoholomorphic curve theory.
 
 ## Main declarations
 
-* `TauCeti.SmoothAlmostComplexStructure.isCompletelyMetrizableSpace_frameTopology`,
-  `TauCeti.SmoothAlmostComplexStructure.baireSpace_frameTopology`: on a Lindelöf manifold with
-  finite-dimensional model, the smooth almost complex structures form a completely metrizable
+* {forward}`TauCeti.SmoothAlmostComplexStructure.isCompletelyMetrizableSpace_frameTopology`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.baireSpace_frameTopology`: on a Lindelöf manifold
+  with finite-dimensional model, the smooth almost complex structures form a completely metrizable
   space and a Baire space.
-* `TauCeti.SmoothTwoForm.baireSpace_tames_frameTopology`,
-  `TauCeti.SmoothTwoForm.baireSpace_compatible_frameTopology`: on such a manifold, the smooth tame
-  and the smooth compatible structures form Baire spaces.
+* {forward}`TauCeti.SmoothTwoForm.baireSpace_tames_frameTopology`,
+  {forward}`TauCeti.SmoothTwoForm.baireSpace_compatible_frameTopology`: on such a manifold, the
+  smooth tame and the smooth compatible structures form Baire spaces.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.2.
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.2.
 -/
 
 public section
@@ -66,7 +68,7 @@ variable [FiniteDimensional ℝ E] [LindelofSpace M]
 namespace SmoothAlmostComplexStructure
 
 /-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures with
-the `C^∞` topology of any covering frame system form a completely metrizable space. -/
+the $`C^{\infty}` topology of any covering frame system form a completely metrizable space. -/
 theorem isCompletelyMetrizableSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology e U hU
     IsCompletelyMetrizableSpace (SmoothAlmostComplexStructure I M) := by
@@ -77,7 +79,7 @@ theorem isCompletelyMetrizableSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ 
   exact (isClosedEmbedding_toEndomorphism_frameTopology e U hU hcover).IsCompletelyMetrizableSpace
 
 /-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures with
-the `C^∞` topology of any covering frame system form a Baire space. -/
+the $`C^{\infty}` topology of any covering frame system form a Baire space. -/
 theorem baireSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology e U hU
     BaireSpace (SmoothAlmostComplexStructure I M) := by
@@ -89,9 +91,9 @@ end SmoothAlmostComplexStructure
 
 namespace SmoothTwoForm
 
-/-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures
-tamed by a smooth two-form, with the `C^∞` topology of any covering frame system, form a completely
-metrizable space. -/
+/-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures tamed
+by a smooth two-form, with the $`C^{\infty}` topology of any covering frame system, form a
+completely metrizable space. -/
 theorem isCompletelyMetrizableSpace_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (form : SmoothTwoForm I M) :
     let _ := SmoothAlmostComplexStructure.frameTopology e U hU
@@ -101,8 +103,8 @@ theorem isCompletelyMetrizableSpace_tames_frameTopology (hcover : ∀ x, ∃ i, 
   exact (isGδ_setOf_tames_frameTopology e U hU hcover form).isCompletelyMetrizableSpace
 
 /-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures
-compatible with a smooth two-form, with the `C^∞` topology of any covering frame system, form a
-completely metrizable space. -/
+compatible with a smooth two-form, with the $`C^{\infty}` topology of any covering frame system,
+form a completely metrizable space. -/
 theorem isCompletelyMetrizableSpace_compatible_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (form : SmoothTwoForm I M) :
     let _ := SmoothAlmostComplexStructure.frameTopology e U hU
@@ -119,8 +121,8 @@ theorem isCompletelyMetrizableSpace_compatible_frameTopology (hcover : ∀ x, �
       (isClosed_setOf_invariant_frameTopology e U hU hcover form).isGδ
   exact hG.isCompletelyMetrizableSpace
 
-/-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures
-tamed by a smooth two-form, with the `C^∞` topology of any covering frame system, form a Baire
+/-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures tamed
+by a smooth two-form, with the $`C^{\infty}` topology of any covering frame system, form a Baire
 space. -/
 theorem baireSpace_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (form : SmoothTwoForm I M) :
@@ -131,8 +133,8 @@ theorem baireSpace_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
   infer_instance
 
 /-- On a Lindelöf manifold with finite-dimensional model, the smooth almost complex structures
-compatible with a smooth two-form, with the `C^∞` topology of any covering frame system, form a
-Baire space. -/
+compatible with a smooth two-form, with the $`C^{\infty}` topology of any covering frame system,
+form a Baire space. -/
 theorem baireSpace_compatible_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (form : SmoothTwoForm I M) :
     let _ := SmoothAlmostComplexStructure.frameTopology e U hU

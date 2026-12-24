@@ -8,34 +8,41 @@ module
 public import TauCeti.Geometry.Manifold.DifferentialForm.Interior
 public import TauCeti.Geometry.Symplectic.Liouville.Linear
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radial Liouville structure of a symplectic vector space
 
-Let `ω` be a linear symplectic form on a finite-dimensional real vector space `V`, regarded as the
-constant symplectic form `TauCeti.SymplecticForm.constSmooth ω` on `V`. Its **radial primitive**
-(`TauCeti.SymplecticForm.radialPrimitive`) is the smooth one-form
+Let $`\omega` be a linear symplectic form on a finite-dimensional real vector space $`V`, regarded
+as the constant symplectic form {name}`TauCeti.SymplecticForm.constSmooth` applied to $`\omega`
+on $`V`. Its *radial primitive* ({forward}`TauCeti.SymplecticForm.radialPrimitive`) is the smooth
+one-form
 
-`λₓ(v) = ω(x, v) / 2`,
+$`\lambda_x(v) = \omega(x, v) / 2`,
 
-with `dλ = ω` (`TauCeti.SymplecticForm.mextDeriv_radialPrimitive`). Its Liouville field is half
-the position field, `ι_Z ω = λ` for `Z(x) = x / 2`
-(`TauCeti.SymplecticForm.constSmooth_interior_two_inv_smul`).
+with $`d\lambda = \omega` ({forward}`TauCeti.SymplecticForm.mextDeriv_radialPrimitive`). Its
+Liouville field is half the position field, $`\iota_Z \omega = \lambda` for $`Z(x) = x / 2`
+({forward}`TauCeti.SymplecticForm.constSmooth_interior_two_inv_smul`).
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.radialPrimitive`: the one-form `λₓ(v) = ω(x, v) / 2`.
+* {forward}`TauCeti.SymplecticForm.radialPrimitive`: the one-form
+  $`\lambda_x(v) = \omega(x, v) / 2`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.mextDeriv_radialPrimitive`: `dλ = ω`; as smooth forms,
-  `TauCeti.SymplecticForm.mextDerivₗ_radialPrimitive`.
-* `TauCeti.SymplecticForm.constSmooth_interior_two_inv_smul`: `ι_Z ω = λ` for `Z(x) = x / 2`.
-* `TauCeti.SymplecticForm.mpullback_radialPrimitive`: linear symplectic maps preserve `λ`.
+* {forward}`TauCeti.SymplecticForm.mextDeriv_radialPrimitive`: $`d\lambda = \omega`; as smooth
+  forms, {forward}`TauCeti.SymplecticForm.mextDerivₗ_radialPrimitive`.
+* {forward}`TauCeti.SymplecticForm.constSmooth_interior_two_inv_smul`: $`\iota_Z \omega = \lambda`
+  for $`Z(x) = x / 2`.
+* {forward}`TauCeti.SymplecticForm.mpullback_radialPrimitive`: linear symplectic maps preserve
+  $`\lambda`.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (the radial Liouville vector field of a symplectic vector space).
 -/
 
@@ -52,9 +59,9 @@ namespace SymplecticForm
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   (ω : SymplecticForm V)
 
-/-- The **radial primitive** `λₓ(v) = ω(x, v) / 2` of a linear symplectic form `ω`, as a smooth
-one-form on `V`. Its exterior derivative is the constant form `ω`
-(`TauCeti.SymplecticForm.mextDeriv_radialPrimitive`). -/
+/-- The *radial primitive* $`\lambda_x(v) = \omega(x, v) / 2` of a linear symplectic form {lean}`ω`,
+as a smooth one-form on {lean}`V`. Its exterior derivative is the constant form {lean}`ω`
+({forward}`TauCeti.SymplecticForm.mextDeriv_radialPrimitive`). -/
 def radialPrimitive : SmoothForm 𝓘(ℝ, V) V ℝ 1 :=
   ⟨fun x ↦ ContinuousLinearMap.liouvilleFormCLM ω.toBilinForm.toContinuousBilinearMap x,
     (isSmoothForm_modelSpace_iff.mpr
@@ -65,7 +72,7 @@ private theorem radialPrimitive_toRoughForm :
       fun x ↦ ContinuousLinearMap.liouvilleFormCLM ω.toBilinForm.toContinuousBilinearMap x :=
   (rfl)
 
-/-- The radial primitive evaluates as `λₓ(v) = ω(x, v) / 2`. -/
+/-- The radial primitive evaluates as $`\lambda_x(v) = \omega(x, v) / 2`. -/
 @[simp]
 theorem radialPrimitive_apply (x : V) (v : TangentSpace 𝓘(ℝ, V) x) :
     ω.radialPrimitive.val x ![v] = 2⁻¹ * ω x v := by
@@ -76,7 +83,7 @@ theorem radialPrimitive_apply (x : V) (v : TangentSpace 𝓘(ℝ, V) x) :
   -- in `V` while `v` lives in `TangentSpace 𝓘(ℝ, V) x`.
   rfl
 
-/-- **The radial primitive is a primitive**: `dλ = ω`. -/
+/-- *The radial primitive is a primitive*: $`d\lambda = \omega`. -/
 @[simp]
 theorem mextDeriv_radialPrimitive : mextDeriv ω.radialPrimitive.val = ω.constSmooth.val := by
   funext x
@@ -92,14 +99,14 @@ theorem mextDeriv_radialPrimitive : mextDeriv ω.radialPrimitive.val = ω.constS
   conv_rhs => rw [hv]
   exact h.symm
 
-/-- **The radial primitive is a primitive**, as smooth forms: `dλ = ω`. -/
+/-- *The radial primitive is a primitive*, as smooth forms: $`d\lambda = \omega`. -/
 @[simp]
 theorem mextDerivₗ_radialPrimitive : mextDerivₗ 𝓘(ℝ, V) 1 ω.radialPrimitive = ω.constSmooth :=
   Subtype.ext ((mextDerivₗ_apply (I := 𝓘(ℝ, V)) 1 _).trans ω.mextDeriv_radialPrimitive)
 
-/-- **Linear symplectic maps preserve the radial primitive.** A continuous linear map `R` with
-`ω(R v, R w) = ω(v, w)` pulls `λₓ(v) = ω(x, v) / 2` back to itself, since
-`λ_{R x}(R v) = ω(R x, R v) / 2 = ω(x, v) / 2`. -/
+/-- *Linear symplectic maps preserve the radial primitive.* A continuous linear map {lean}`R` with
+$`\omega(R v, R w) = \omega(v, w)` pulls $`\lambda_x(v) = \omega(x, v) / 2` back to itself, since
+$`\lambda_{R x}(R v) = \omega(R x, R v) / 2 = \omega(x, v) / 2`. -/
 theorem mpullback_radialPrimitive (R : V →L[ℝ] V) (hR : ∀ v w, ω (R v) (R w) = ω v w) :
     SmoothForm.mpullback R R.contMDiff ω.radialPrimitive = ω.radialPrimitive := by
   refine Subtype.ext (funext fun x ↦ ContinuousAlternatingMap.ext fun v ↦ ?_)
@@ -112,7 +119,7 @@ theorem mpullback_radialPrimitive (R : V →L[ℝ] V) (hR : ∀ v w, ω (R v) (R
   exact congrArg (2⁻¹ * ·) (hR x (v 0))
 
 /-- The Liouville field of the radial primitive is half the position field:
-`ι_Z ω = λ` for `Z(x) = x / 2`. -/
+$`\iota_Z \omega = \lambda` for $`Z(x) = x / 2`. -/
 theorem constSmooth_interior_two_inv_smul :
     RoughForm.interior (I := 𝓘(ℝ, V)) (fun x : V ↦ (2⁻¹ : ℝ) • x) ω.constSmooth.val =
       ω.radialPrimitive.val := by

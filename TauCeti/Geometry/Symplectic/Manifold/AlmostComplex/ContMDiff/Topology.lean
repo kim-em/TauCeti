@@ -11,80 +11,87 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Topology
 import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.MetricSpace.Polish
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CompletelyMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Cⁿ` topology on almost complex structures of finite regularity
+# The $`C^n` topology on almost complex structures of finite regularity
 
-A `Cⁿ` almost complex structure (`TauCeti.ContMDiffAlmostComplexStructure I n M`) is a `Cⁿ`
-section of the tangent endomorphism bundle `End(TM)` squaring to `-1`.
-`TauCeti.ContMDiffAlmostComplexStructure.frameTopology` is the subspace topology induced by the
-compact derivative topology `ContMDiffSection.frameTopology` on these sections: convergence of the
-derivatives of order at most `n` of the frame coefficients, uniformly on compact coordinate sets.
-For finite `n` this is the `Cⁿ` topology on the spaces of almost complex structures of finite
-regularity that serve as parameter spaces in transversality arguments, where the Sard–Smale
-theorem needs a Baire space of parameters of finite differentiability; for `n = ∞` it is the `C^∞`
-topology `TauCeti.SmoothAlmostComplexStructure.frameTopology`, through the identification
-`TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv`.
+A $`C^n` almost complex structure ({name}`TauCeti.ContMDiffAlmostComplexStructure` of $`I`, $`n` and
+$`M`) is a $`C^n` section of the tangent endomorphism bundle $`\operatorname{End}(TM)` squaring to
+$`-1`. {forward}`TauCeti.ContMDiffAlmostComplexStructure.frameTopology` is the subspace topology
+induced by the compact derivative topology {name}`ContMDiffSection.frameTopology` on these sections:
+convergence of the derivatives of order at most $`n` of the frame coefficients, uniformly on compact
+coordinate sets. For finite $`n` this is the $`C^n` topology on the spaces of almost complex
+structures of finite regularity that serve as parameter spaces in transversality arguments, where
+the Sard–Smale theorem needs a Baire space of parameters of finite differentiability; for
+$`n = \infty` it is the $`C^{\infty}` topology
+{name}`TauCeti.SmoothAlmostComplexStructure.frameTopology`, through the identification
+{name}`TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv`.
 
-As for smooth structures, the topology is supplied explicitly, since the frame domains of `End(TM)`
-are parameters. For a covering frame system the endomorphism section is a closed embedding, since
-`J² = -1` is a closed condition on sections. Hence the topology is Hausdorff, does not depend on the
-covering frames when the model space is locally compact, and, on a Lindelöf manifold with
-finite-dimensional model, is completely metrizable, so that the `Cⁿ` almost complex structures form
-a Baire space.
+As for smooth structures, the topology is supplied explicitly, since the frame domains of
+$`\operatorname{End}(TM)` are parameters. For a covering frame system the endomorphism section is a
+closed embedding, since $`J^2 = -1` is a closed condition on sections. Hence the topology is
+Hausdorff, does not depend on the covering frames when the model space is locally compact, and, on a
+Lindelöf manifold with finite-dimensional model, is completely metrizable, so that the $`C^n` almost
+complex structures form a Baire space.
 
-Let `σ` be a nondegenerate smooth two-form. For a finite-dimensional model, the `Cⁿ` almost complex
-structures tamed by `σ` at every point form an open set on a compact manifold and a `G_δ` set on a
-Lindelöf manifold. Those leaving `σ` invariant at every point form a closed set. So, on a Lindelöf
-manifold with finite-dimensional model, the `Cⁿ` structures tamed by `σ` and those compatible with
-`σ` are completely metrizable Baire spaces. These are the spaces of structures that the Cayley
-charts `TauCeti.ContMDiffAlmostComplexStructure.tameCayleyEquiv` and
-`TauCeti.ContMDiffAlmostComplexStructure.compatibleCayleyEquiv` parametrize. The sections of
-`End(TM)` anticommuting with a structure `J₀` at every point, the model of its Cayley chart, form a
-closed set, and so do those that are moreover skew-adjoint for `σ`, the variations of `J₀` among
-the structures compatible with `σ`.
+Let $`\sigma` be a nondegenerate smooth two-form. For a finite-dimensional model, the $`C^n` almost
+complex structures tamed by $`\sigma` at every point form an open set on a compact manifold and a
+$`G_{\delta}` set on a Lindelöf manifold. Those leaving $`\sigma` invariant at every point form a
+closed set. So, on a Lindelöf manifold with finite-dimensional model, the $`C^n` structures tamed by
+$`\sigma` and those compatible with $`\sigma` are completely metrizable Baire spaces. These are the
+spaces of structures that the Cayley charts
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Chart")}`TauCeti.ContMDiffAlmostComplexStructure.tameCayleyEquiv`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Chart")}`TauCeti.ContMDiffAlmostComplexStructure.compatibleCayleyEquiv`
+parametrize. The sections of $`\operatorname{End}(TM)` anticommuting with a structure $`J_0` at
+every point, the model of its Cayley chart, form a closed set, and so do those that are moreover
+skew-adjoint for $`\sigma`, the variations of $`J_0` among the structures compatible with $`\sigma`.
 
 ## Main declarations
 
-* `TauCeti.ContMDiffAlmostComplexStructure.frameTopology`: the `Cⁿ` topology on `Cⁿ` almost complex
-  structures in specified frames of `End(TM)`.
-* `TauCeti.ContMDiffAlmostComplexStructure.isClosedEmbedding_toEndomorphism_frameTopology`: for a
-  covering frame system, the endomorphism section is a closed embedding.
-* `TauCeti.ContMDiffAlmostComplexStructure.continuous_frameTopology_of_contMDiff`: a family of
-  `Cⁿ` almost complex structures that is jointly `Cⁿ` in a parameter and the point of `M` is
-  continuous for the `Cⁿ` topology.
-* `TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_smoothEquiv_frameTopology`: for `n = ∞`,
-  the identification with smooth almost complex structures is a homeomorphism for the `C^∞`
-  topology.
-* `TauCeti.SmoothAlmostComplexStructure.toContMDiffHomeomorph`,
-  `TauCeti.SmoothAlmostComplexStructure.toContMDiffSubtypeHomeomorph`: so viewing smooth almost
-  complex structures at regularity `∞` is a homeomorphism, also on the structures satisfying any
-  pointwise condition.
-* `TauCeti.ContMDiffAlmostComplexStructure.isCompletelyMetrizableSpace_frameTopology`,
-  `TauCeti.ContMDiffAlmostComplexStructure.baireSpace_frameTopology`: on a Lindelöf manifold with
-  finite-dimensional model, the `Cⁿ` almost complex structures form a completely metrizable space
-  and a Baire space.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isOpen_setOf_tames_frameTopology`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.isGδ_setOf_tames_frameTopology`: for a finite-dimensional
-  model, tameness is open on a compact manifold and `G_δ` on a Lindelöf manifold.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_setOf_invariant_frameTopology`: invariance is
-  closed.
-* In the namespace `TauCeti.ContMDiffAlmostComplexStructure`,
-  `isClosed_setOf_forall_mem_tangentSpace_contMDiffSection_frameTopology`, and in the namespace
-  `TauCeti.SmoothTwoForm.IsNondegenerate`,
-  `isClosed_setOf_forall_mem_compatibleTangentSpace_contMDiffSection_frameTopology`: the
-  variations of a structure, and its variations among compatible structures, form closed sets of
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.frameTopology`: the $`C^n` topology on $`C^n`
+  almost complex structures in specified frames of $`\operatorname{End}(TM)`.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isClosedEmbedding_toEndomorphism_frameTopology`:
+  for a covering frame system, the endomorphism section is a closed embedding.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.continuous_frameTopology_of_contMDiff`: a family
+  of $`C^n` almost complex structures that is jointly $`C^n` in a parameter and the point of $`M` is
+  continuous for the $`C^n` topology.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_smoothEquiv_frameTopology`: for
+  $`n = \infty`, the identification with smooth almost complex structures is a homeomorphism for the
+  $`C^{\infty}` topology.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.toContMDiffHomeomorph`,
+  {forward}`TauCeti.SmoothAlmostComplexStructure.toContMDiffSubtypeHomeomorph`: so viewing smooth
+  almost complex structures at regularity $`\infty` is a homeomorphism, also on the structures
+  satisfying any pointwise condition.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isCompletelyMetrizableSpace_frameTopology`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructure.baireSpace_frameTopology`: on a Lindelöf
+  manifold with finite-dimensional model, the $`C^n` almost complex structures form a completely
+  metrizable space and a Baire space.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isOpen_setOf_tames_frameTopology`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isGδ_setOf_tames_frameTopology`: for a
+  finite-dimensional model, tameness is open on a compact manifold and $`G_{\delta}` on a Lindelöf
+  manifold.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_setOf_invariant_frameTopology`:
+  invariance is closed.
+* In the namespace {name}`TauCeti.ContMDiffAlmostComplexStructure`,
+  {forward (full := TauCeti.ContMDiffAlmostComplexStructure.isClosed_setOf_forall_mem_tangentSpace_contMDiffSection_frameTopology)}`isClosed_setOf_forall_mem_tangentSpace_contMDiffSection_frameTopology`,
+  and in the namespace {name}`TauCeti.SmoothTwoForm.IsNondegenerate`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.isClosed_setOf_forall_mem_compatibleTangentSpace_contMDiffSection_frameTopology)}`isClosed_setOf_forall_mem_compatibleTangentSpace_contMDiffSection_frameTopology`:
+  the variations of a structure, and its variations among compatible structures, form closed sets of
   sections.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_tames_frameTopology`,
-  `TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_compatible_frameTopology`: on a Lindelöf
-  manifold with finite-dimensional model, the tame and the compatible `Cⁿ` structures form Baire
-  spaces.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_tames_frameTopology`,
+  {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.baireSpace_compatible_frameTopology`: on a
+  Lindelöf manifold with finite-dimensional model, the tame and the compatible $`C^n` structures
+  form Baire spaces.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Section 3.2 and
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Section 3.2 and
   Appendix B (spaces of almost complex structures of finite regularity).
-* M. Hirsch, *Differential Topology*, GTM 33, Chapter 2, §1.
+* M. Hirsch, _Differential Topology_, GTM 33, Chapter 2, §1.
 -/
 
 public section
@@ -109,14 +116,14 @@ variable {n : ℕ∞}
 
 namespace ContMDiffAlmostComplexStructure
 
-/-- The `Cⁿ` topology on `Cⁿ` almost complex structures: the topology induced by the compact
-derivative topology `ContMDiffSection.frameTopology` on `Cⁿ` sections of `End(TM)`, in the
-specified frames. -/
+/-- The $`C^n` topology on $`C^n` almost complex structures: the topology induced by the compact
+derivative topology {name}`ContMDiffSection.frameTopology` on $`C^n` sections of
+$`\operatorname{End}(TM)`, in the specified frames. -/
 @[instance_reducible]
 def frameTopology : TopologicalSpace (ContMDiffAlmostComplexStructure I n M) :=
   .induced toEndomorphism (ContMDiffSection.frameTopology (I := I) (n := n) e U hU)
 
-/-- The endomorphism section is an embedding for the `Cⁿ` topology. -/
+/-- The endomorphism section is an embedding for the $`C^n` topology. -/
 theorem isEmbedding_toEndomorphism_frameTopology :
     let _ := ContMDiffSection.frameTopology (I := I) (n := n) e U hU
     let _ := frameTopology (n := n) e U hU
@@ -125,7 +132,7 @@ theorem isEmbedding_toEndomorphism_frameTopology :
   let _ := frameTopology (n := n) e U hU
   exact ⟨.induced _, toEndomorphism_injective⟩
 
-/-- A family of `Cⁿ` almost complex structures is continuous exactly when its family of
+/-- A family of $`C^n` almost complex structures is continuous exactly when its family of
 endomorphism sections is continuous. -/
 theorem continuous_frameTopology_iff {P : Type*} [TopologicalSpace P]
     {J : P → ContMDiffAlmostComplexStructure I n M} :
@@ -136,10 +143,11 @@ theorem continuous_frameTopology_iff {P : Type*} [TopologicalSpace P]
   let _ := frameTopology (n := n) e U hU
   exact (isEmbedding_toEndomorphism_frameTopology e U hU).isInducing.continuous_iff
 
-/-- **Jointly `Cⁿ` families of almost complex structures are continuous.** A family `J p` of `Cⁿ`
-almost complex structures on `M`, indexed by a `Cⁿ` manifold `P`, such that `(p, x) ↦ J p x` is
-`Cⁿ` from `P × M` to the total space of `End(TM)`, depends continuously on `p` for the `Cⁿ`
-topology of any frame system. -/
+/-- *Jointly $`C^n` families of almost complex structures are continuous.* A family $`J(p)` of
+$`C^n` almost complex structures on {lean}`M`, indexed by a $`C^n` manifold {lean}`P`, such that
+$`(p, x) \mapsto J p x` is $`C^n` from $`P \times M` to the total space of
+$`\operatorname{End}(TM)`, depends continuously on $`p` for the $`C^n` topology of any frame system.
+-/
 theorem continuous_frameTopology_of_contMDiff {E' H' P : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace P]
     [ChartedSpace H' P] [IsManifold I' n P] {J : P → ContMDiffAlmostComplexStructure I n M}
@@ -153,7 +161,7 @@ theorem continuous_frameTopology_of_contMDiff {E' H' P : Type*} [NormedAddCommGr
   exact (continuous_frameTopology_iff e U hU).2
     (ContMDiffSection.continuous_frameTopology_of_contMDiff e U hU hJ)
 
-/-- Convergence of `Cⁿ` almost complex structures is convergence of their endomorphism
+/-- Convergence of $`C^n` almost complex structures is convergence of their endomorphism
 sections. -/
 theorem tendsto_frameTopology_iff {P : Type*} {l : Filter P}
     {J : P → ContMDiffAlmostComplexStructure I n M} {J₀ : ContMDiffAlmostComplexStructure I n M} :
@@ -164,7 +172,7 @@ theorem tendsto_frameTopology_iff {P : Type*} {l : Filter P}
   let _ := frameTopology (n := n) e U hU
   exact (isEmbedding_toEndomorphism_frameTopology e U hU).isInducing.tendsto_nhds_iff
 
-/-- For a covering frame system, evaluating a `Cⁿ` almost complex structure at a point is
+/-- For a covering frame system, evaluating a $`C^n` almost complex structure at a point is
 continuous into the endomorphisms of that tangent space. -/
 theorem continuous_toEndomorphism_apply_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) (x : M) :
     let _ := frameTopology (n := n) e U hU
@@ -174,8 +182,8 @@ theorem continuous_toEndomorphism_apply_frameTopology (hcover : ∀ x, ∃ i, x 
   exact (ContMDiffSection.continuous_eval_const (I := I) (n := n) e U hU hcover x).comp
     (isEmbedding_toEndomorphism_frameTopology e U hU).continuous
 
-/-- For a covering frame system and a locally compact model space, applying a `Cⁿ` almost complex
-structure to a tangent vector is jointly continuous in the structure, for the `Cⁿ` topology, and
+/-- For a covering frame system and a locally compact model space, applying a $`C^n` almost complex
+structure to a tangent vector is jointly continuous in the structure, for the $`C^n` topology, and
 the tangent vector. -/
 theorem continuous_apply_frameTopology [LocallyCompactSpace E] (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology (n := n) e U hU
@@ -191,8 +199,8 @@ theorem continuous_apply_frameTopology [LocallyCompactSpace E] (hcover : ∀ x, 
         ((FiberBundle.continuous_proj E (TangentSpace I)).comp continuous_snd))
   exact hϕ.clm_bundle_apply (v := fun p ↦ p.2.snd) continuous_snd
 
-/-- For a covering frame system, the `Cⁿ` sections of `End(TM)` squaring to `-1` form a closed set,
-so the endomorphism section is a closed embedding for the `Cⁿ` topology. -/
+/-- For a covering frame system, the $`C^n` sections of $`\operatorname{End}(TM)` squaring to $`-1`
+form a closed set, so the endomorphism section is a closed embedding for the $`C^n` topology. -/
 theorem isClosedEmbedding_toEndomorphism_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := I) (n := n) e U hU
     let _ := frameTopology (n := n) e U hU
@@ -207,7 +215,8 @@ theorem isClosedEmbedding_toEndomorphism_frameTopology (hcover : ∀ x, ∃ i, x
   rw [hrange]
   exact isClosed_setOf_forall_comp_self_eq_neg_contMDiffSection_frameTopology e U hU hcover
 
-/-- A covering frame system gives a Hausdorff `Cⁿ` topology on `Cⁿ` almost complex structures. -/
+/-- A covering frame system gives a Hausdorff $`C^n` topology on $`C^n` almost complex structures.
+-/
 theorem t2Space_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology (n := n) e U hU
     T2Space (ContMDiffAlmostComplexStructure I n M) := by
@@ -216,9 +225,9 @@ theorem t2Space_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
   let _ := ContMDiffSection.t2Space_frameTopology (I := I) (n := n) e U hU hcover
   exact (isEmbedding_toEndomorphism_frameTopology e U hU).t2Space
 
-/-- For a locally compact model space `E` (in particular a finite-dimensional one), the `Cⁿ`
-topology on `Cⁿ` almost complex structures does not depend on the covering frames of
-`End(TM)`. -/
+/-- For a locally compact model space {lean}`E` (in particular a finite-dimensional one), the $`C^n`
+topology on $`C^n` almost complex structures does not depend on the covering frames of
+$`\operatorname{End}(TM)`. -/
 theorem frameTopology_eq_of_covers [LocallyCompactSpace E] (hcover : ∀ x, ∃ i, x ∈ U i)
     {κ : Type*}
     (e' : κ → Trivialization (E →L[ℝ] E)
@@ -230,7 +239,7 @@ theorem frameTopology_eq_of_covers [LocallyCompactSpace E] (hcover : ∀ x, ∃ 
   unfold frameTopology
   rw [ContMDiffSection.frameTopology_eq_of_covers e U hU hcover e' U' hU' hcover']
 
-/-- Negation of `Cⁿ` almost complex structures is continuous for the `Cⁿ` topology. -/
+/-- Negation of $`C^n` almost complex structures is continuous for the $`C^n` topology. -/
 theorem continuous_neg_frameTopology :
     let _ := frameTopology (n := n) e U hU
     Continuous (fun J : ContMDiffAlmostComplexStructure I n M ↦ -J) := by
@@ -241,10 +250,11 @@ theorem continuous_neg_frameTopology :
   simp only [neg_toEndomorphism]
   exact continuous_neg.comp (isEmbedding_toEndomorphism_frameTopology e U hU).continuous
 
-/-- **The `C^∞` structures are the smooth structures, topologically.** For `n = ∞`, the
-identification `TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv` with smooth almost complex
-structures is a homeomorphism from the `C^∞` topology `frameTopology` to the `C^∞` topology
-`TauCeti.SmoothAlmostComplexStructure.frameTopology`: both are induced by the same sections. -/
+/-- *The $`C^{\infty}` structures are the smooth structures, topologically.* For $`n = \infty`, the
+identification {name}`TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv` with smooth almost
+complex structures is a homeomorphism from the $`C^{\infty}` topology {name}`frameTopology` to the
+$`C^{\infty}` topology {name}`TauCeti.SmoothAlmostComplexStructure.frameTopology`: both are induced
+by the same sections. -/
 theorem isHomeomorph_smoothEquiv_frameTopology :
     let _ := frameTopology (n := ⊤) e U hU
     let _ := SmoothAlmostComplexStructure.frameTopology e U hU
@@ -262,10 +272,12 @@ theorem isHomeomorph_smoothEquiv_frameTopology :
     rw [Equiv.invFun_as_coe, smoothEquiv_symm_apply,
       SmoothAlmostComplexStructure.toContMDiff_toEndomorphism_apply]
 
-/-- For a covering frame system, the `Cᵐ` sections `Y` of `End(TM)` anticommuting with a `Cⁿ`
-almost complex structure `J₀` at every point, `Y J₀ + J₀ Y = 0`, form a closed set in the compact
-derivative topology. These sections are the variations of `J₀` and the model of its Cayley chart
-(`TauCeti.ContMDiffAlmostComplexStructure.cayleyEquiv`). -/
+/-- For a covering frame system, the $`C^m` sections $`Y` of $`\operatorname{End}(TM)` anticommuting
+with a $`C^n` almost complex structure {lean}`J₀` at every point, $`Y J_0 + J_0 Y = 0`, form a
+closed set in the compact derivative topology. These sections are the variations of {lean}`J₀` and
+the model of its Cayley chart
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Chart")}`TauCeti.ContMDiffAlmostComplexStructure.cayleyEquiv`).
+-/
 theorem isClosed_setOf_forall_mem_tangentSpace_contMDiffSection_frameTopology {m : ℕ∞}
     (J₀ : ContMDiffAlmostComplexStructure I n M) (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := I) (n := m) e U hU
@@ -291,9 +303,9 @@ section Lindelof
 
 variable [FiniteDimensional ℝ E] [LindelofSpace M]
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures with
-the `Cⁿ` topology of any covering frame system form a completely metrizable space: a closed
-subspace of the `Cⁿ` sections of `End(TM)`. -/
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures with
+the $`C^n` topology of any covering frame system form a completely metrizable space: a closed
+subspace of the $`C^n` sections of $`\operatorname{End}(TM)`. -/
 theorem isCompletelyMetrizableSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology (n := n) e U hU
     IsCompletelyMetrizableSpace (ContMDiffAlmostComplexStructure I n M) := by
@@ -303,8 +315,8 @@ theorem isCompletelyMetrizableSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ 
     hcover
   exact (isClosedEmbedding_toEndomorphism_frameTopology e U hU hcover).IsCompletelyMetrizableSpace
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures with
-the `Cⁿ` topology of any covering frame system form a Baire space. -/
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures with
+the $`C^n` topology of any covering frame system form a Baire space. -/
 theorem baireSpace_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := frameTopology (n := n) e U hU
     BaireSpace (ContMDiffAlmostComplexStructure I n M) := by
@@ -318,10 +330,10 @@ end ContMDiffAlmostComplexStructure
 
 namespace SmoothAlmostComplexStructure
 
-/-- **Smooth structures as structures of regularity `⊤`.** For the `C^∞` topologies of a frame
-system of `End(TM)`, viewing a smooth almost complex structure as one of regularity `⊤`
-(`TauCeti.SmoothAlmostComplexStructure.toContMDiff`) is a homeomorphism, the inverse of
-`TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv`. -/
+/-- *Smooth structures as structures of regularity {lean}`(⊤ : ℕ∞)`.* For the $`C^{\infty}`
+topologies of a frame system of $`\operatorname{End}(TM)`, viewing a smooth almost complex structure
+as one of regularity {lean}`(⊤ : ℕ∞)` ({name}`TauCeti.SmoothAlmostComplexStructure.toContMDiff`) is
+a homeomorphism, the inverse of {name}`TauCeti.ContMDiffAlmostComplexStructure.smoothEquiv`. -/
 def toContMDiffHomeomorph :
     let _ := frameTopology e U hU
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := ⊤) e U hU
@@ -334,7 +346,8 @@ def toContMDiffHomeomorph :
     continuous_invFun :=
       (ContMDiffAlmostComplexStructure.isHomeomorph_smoothEquiv_frameTopology e U hU).continuous }
 
-/-- The homeomorphism `toContMDiffHomeomorph` views a smooth structure at regularity `⊤`. -/
+/-- The homeomorphism {name}`toContMDiffHomeomorph` views a smooth structure at regularity
+{lean}`(⊤ : ℕ∞)`. -/
 @[simp]
 theorem toContMDiffHomeomorph_apply (J : SmoothAlmostComplexStructure I M) :
     let _ := frameTopology e U hU
@@ -342,8 +355,8 @@ theorem toContMDiffHomeomorph_apply (J : SmoothAlmostComplexStructure I M) :
     toContMDiffHomeomorph e U hU J = J.toContMDiff ⊤ :=
   ContMDiffAlmostComplexStructure.smoothEquiv_symm_apply J
 
-/-- The inverse of `toContMDiffHomeomorph` views a structure of regularity `⊤` as a smooth
-structure. -/
+/-- The inverse of {name}`toContMDiffHomeomorph` views a structure of regularity {lean}`(⊤ : ℕ∞)` as
+a smooth structure. -/
 @[simp]
 theorem toContMDiffHomeomorph_symm_apply (J : ContMDiffAlmostComplexStructure I ⊤ M) :
     let _ := frameTopology e U hU
@@ -351,9 +364,9 @@ theorem toContMDiffHomeomorph_symm_apply (J : ContMDiffAlmostComplexStructure I 
     (toContMDiffHomeomorph e U hU).symm J = J.toSmooth :=
   ContMDiffAlmostComplexStructure.smoothEquiv_apply J
 
-/-- **Smooth structures as structures of regularity `⊤`, on a subtype.** The homeomorphism
-`toContMDiffHomeomorph` restricts to a homeomorphism between the structures satisfying any
-pointwise condition `P`. -/
+/-- *Smooth structures as structures of regularity {lean}`(⊤ : ℕ∞)`, on a subtype.* The
+homeomorphism {name}`toContMDiffHomeomorph` restricts to a homeomorphism between the structures
+satisfying any pointwise condition {lean}`P`. -/
 def toContMDiffSubtypeHomeomorph (P : ∀ x, AlmostComplexStructure (TangentSpace I x) → Prop) :
     let _ := frameTopology e U hU
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := ⊤) e U hU
@@ -364,7 +377,8 @@ def toContMDiffSubtypeHomeomorph (P : ∀ x, AlmostComplexStructure (TangentSpac
   (toContMDiffHomeomorph e U hU).subtype fun J ↦ by
     rw [toContMDiffHomeomorph_apply, toContMDiff_almostComplexStructureAt]
 
-/-- The homeomorphism `toContMDiffSubtypeHomeomorph` views a smooth structure at regularity `⊤`. -/
+/-- The homeomorphism {name}`toContMDiffSubtypeHomeomorph` views a smooth structure at regularity
+{lean}`(⊤ : ℕ∞)`. -/
 @[simp]
 theorem coe_toContMDiffSubtypeHomeomorph_apply
     (P : ∀ x, AlmostComplexStructure (TangentSpace I x) → Prop)
@@ -375,8 +389,8 @@ theorem coe_toContMDiffSubtypeHomeomorph_apply
       J.val.toContMDiff ⊤ :=
   toContMDiffHomeomorph_apply e U hU J.val
 
-/-- The inverse of `toContMDiffSubtypeHomeomorph` views a structure of regularity `⊤` as a smooth
-structure. -/
+/-- The inverse of {name}`toContMDiffSubtypeHomeomorph` views a structure of regularity
+{lean}`(⊤ : ℕ∞)` as a smooth structure. -/
 @[simp]
 theorem coe_toContMDiffSubtypeHomeomorph_symm_apply
     (P : ∀ x, AlmostComplexStructure (TangentSpace I x) → Prop)
@@ -393,8 +407,8 @@ namespace SmoothTwoForm.IsNondegenerate
 
 variable {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
 
-/-- The `Cⁿ` almost complex structures leaving a nondegenerate smooth two-form `σ` invariant at
-every point are the endomorphism sections preserving `σ`. -/
+/-- The $`C^n` almost complex structures leaving a nondegenerate smooth two-form {lean}`σ` invariant
+at every point are the endomorphism sections preserving {lean}`σ`. -/
 private theorem setOf_invariant_eq_preimage :
     {J : ContMDiffAlmostComplexStructure I n M |
         ∀ x, (hσ.symplecticFormAt x).Invariant (J.almostComplexStructureAt x)} =
@@ -404,9 +418,9 @@ private theorem setOf_invariant_eq_preimage :
   simp only [mem_ofPred_eq, mem_preimage, SymplecticForm.invariant_iff, symplecticFormAt_apply,
     ContMDiffAlmostComplexStructure.almostComplexStructureAt_apply]
 
-/-- Over a set `K` of base points, the `Cⁿ` almost complex structures tamed by a
-nondegenerate smooth two-form `σ` over `K` are the endomorphism sections `s` with `σ(v, s v)`
-positive on the nonzero tangent vectors over `K`. -/
+/-- Over a set {lean}`K` of base points, the $`C^n` almost complex structures tamed by a
+nondegenerate smooth two-form {lean}`σ` over {lean}`K` are the endomorphism sections $`s` with
+$`\sigma(v, s v)` positive on the nonzero tangent vectors over {lean}`K`. -/
 private theorem setOf_forall_mem_tames_eq_preimage (K : Set M) :
     {J : ContMDiffAlmostComplexStructure I n M |
         ∀ x ∈ K, (hσ.symplecticFormAt x).Tames (J.almostComplexStructureAt x)} =
@@ -416,8 +430,8 @@ private theorem setOf_forall_mem_tames_eq_preimage (K : Set M) :
   simp only [mem_ofPred_eq, mem_preimage, SymplecticForm.Tames, symplecticFormAt_apply,
     ContMDiffAlmostComplexStructure.almostComplexStructureAt_apply]
 
-/-- For a covering frame system, the `Cⁿ` almost complex structures leaving a nondegenerate smooth
-two-form `σ` invariant at every point form a closed set in the `Cⁿ` topology. -/
+/-- For a covering frame system, the $`C^n` almost complex structures leaving a nondegenerate smooth
+two-form {lean}`σ` invariant at every point form a closed set in the $`C^n` topology. -/
 theorem isClosed_setOf_invariant_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
     IsClosed {J : ContMDiffAlmostComplexStructure I n M |
@@ -429,11 +443,11 @@ theorem isClosed_setOf_invariant_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i
     σ).preimage (ContMDiffAlmostComplexStructure.isEmbedding_toEndomorphism_frameTopology e U
       hU).continuous
 
-/-- For a covering frame system, the `Cᵐ` sections `Y` of `End(TM)` lying at every point in the
-compatible tangent space of a `Cⁿ` almost complex structure `J₀` for a nondegenerate smooth
-two-form `σ`, that is anticommuting with `J₀` and skew-adjoint for `σ`, form a closed set in the
-compact derivative topology. These sections are the variations of `J₀` among the structures
-compatible with `σ`. -/
+/-- For a covering frame system, the $`C^m` sections $`Y` of $`\operatorname{End}(TM)` lying at
+every point in the compatible tangent space of a $`C^n` almost complex structure {lean}`J₀` for a
+nondegenerate smooth two-form {lean}`σ`, that is anticommuting with {lean}`J₀` and skew-adjoint for
+{lean}`σ`, form a closed set in the compact derivative topology. These sections are the variations
+of {lean}`J₀` among the structures compatible with {lean}`σ`. -/
 theorem isClosed_setOf_forall_mem_compatibleTangentSpace_contMDiffSection_frameTopology {m : ℕ∞}
     (J₀ : ContMDiffAlmostComplexStructure I n M) (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffSection.frameTopology (I := I) (n := m) e U hU
@@ -469,8 +483,8 @@ theorem isClosed_setOf_forall_mem_compatibleTangentSpace_contMDiffSection_frameT
 variable [FiniteDimensional ℝ E]
 
 /-- For a covering frame system and a finite-dimensional model, tameness by a nondegenerate smooth
-two-form `σ` over a compact set `K` of base points is an open condition on `Cⁿ` almost complex
-structures in the `Cⁿ` topology. -/
+two-form {lean}`σ` over a compact set {lean}`K` of base points is an open condition on $`C^n` almost
+complex structures in the $`C^n` topology. -/
 theorem isOpen_setOf_forall_mem_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) {K : Set M}
     (hK : IsCompact K) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
@@ -483,8 +497,8 @@ theorem isOpen_setOf_forall_mem_tames_frameTopology (hcover : ∀ x, ∃ i, x �
     hcover σ hK).preimage
       (ContMDiffAlmostComplexStructure.isEmbedding_toEndomorphism_frameTopology e U hU).continuous
 
-/-- On a compact manifold with finite-dimensional model, for a covering frame system, tameness by
-a nondegenerate smooth two-form is an open condition on `Cⁿ` almost complex structures in the `Cⁿ`
+/-- On a compact manifold with finite-dimensional model, for a covering frame system, tameness by a
+nondegenerate smooth two-form is an open condition on $`C^n` almost complex structures in the $`C^n`
 topology. -/
 theorem isOpen_setOf_tames_frameTopology [CompactSpace M] (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
@@ -496,9 +510,9 @@ theorem isOpen_setOf_tames_frameTopology [CompactSpace M] (hcover : ∀ x, ∃ i
 
 variable [LindelofSpace M]
 
-/-- On a Lindelöf manifold with finite-dimensional model, for a covering frame system, tameness by
-a nondegenerate smooth two-form is a `G_δ` condition on `Cⁿ` almost complex structures in the `Cⁿ`
-topology. -/
+/-- On a Lindelöf manifold with finite-dimensional model, for a covering frame system, tameness by a
+nondegenerate smooth two-form is a $`G_{\delta}` condition on $`C^n` almost complex structures in
+the $`C^n` topology. -/
 theorem isGδ_setOf_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
     IsGδ {J : ContMDiffAlmostComplexStructure I n M |
@@ -512,9 +526,9 @@ theorem isGδ_setOf_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     σ).preimage (ContMDiffAlmostComplexStructure.isEmbedding_toEndomorphism_frameTopology e U
       hU).continuous
 
-/-- On a Lindelöf manifold with finite-dimensional model, for a covering frame system,
-compatibility with a nondegenerate smooth two-form is a `G_δ` condition on `Cⁿ` almost complex
-structures in the `Cⁿ` topology: tameness is `G_δ` and invariance is closed. -/
+/-- On a Lindelöf manifold with finite-dimensional model, for a covering frame system, compatibility
+with a nondegenerate smooth two-form is a $`G_{\delta}` condition on $`C^n` almost complex
+structures in the $`C^n` topology: tameness is $`G_{\delta}` and invariance is closed. -/
 theorem isGδ_setOf_compatible_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
     IsGδ {J : ContMDiffAlmostComplexStructure I n M |
@@ -534,8 +548,8 @@ theorem isGδ_setOf_compatible_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) 
   exact (isGδ_setOf_tames_frameTopology e U hU hσ hcover).inter
     (isClosed_setOf_invariant_frameTopology e U hU hσ hcover).isGδ
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures tamed
-by a nondegenerate smooth two-form, with the `Cⁿ` topology of any covering frame system, form a
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures tamed
+by a nondegenerate smooth two-form, with the $`C^n` topology of any covering frame system, form a
 completely metrizable space. -/
 theorem isCompletelyMetrizableSpace_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
@@ -546,8 +560,8 @@ theorem isCompletelyMetrizableSpace_tames_frameTopology (hcover : ∀ x, ∃ i, 
     hU hcover
   exact (isGδ_setOf_tames_frameTopology e U hU hσ hcover).isCompletelyMetrizableSpace
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures
-compatible with a nondegenerate smooth two-form, with the `Cⁿ` topology of any covering frame
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures
+compatible with a nondegenerate smooth two-form, with the $`C^n` topology of any covering frame
 system, form a completely metrizable space. -/
 theorem isCompletelyMetrizableSpace_compatible_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
@@ -558,8 +572,8 @@ theorem isCompletelyMetrizableSpace_compatible_frameTopology (hcover : ∀ x, �
     hU hcover
   exact (isGδ_setOf_compatible_frameTopology e U hU hσ hcover).isCompletelyMetrizableSpace
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures tamed
-by a nondegenerate smooth two-form, with the `Cⁿ` topology of any covering frame system, form a
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures tamed
+by a nondegenerate smooth two-form, with the $`C^n` topology of any covering frame system, form a
 Baire space. -/
 theorem baireSpace_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU
@@ -569,8 +583,8 @@ theorem baireSpace_tames_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
   have := isCompletelyMetrizableSpace_tames_frameTopology (n := n) e U hU hσ hcover
   infer_instance
 
-/-- On a Lindelöf manifold with finite-dimensional model, the `Cⁿ` almost complex structures
-compatible with a nondegenerate smooth two-form, with the `Cⁿ` topology of any covering frame
+/-- On a Lindelöf manifold with finite-dimensional model, the $`C^n` almost complex structures
+compatible with a nondegenerate smooth two-form, with the $`C^n` topology of any covering frame
 system, form a Baire space. -/
 theorem baireSpace_compatible_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i) :
     let _ := ContMDiffAlmostComplexStructure.frameTopology (n := n) e U hU

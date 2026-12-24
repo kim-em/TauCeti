@@ -13,65 +13,71 @@ import TauCeti.Geometry.Manifold.RegularValue
 import TauCeti.Geometry.Symplectic.Hamiltonian.Reeb.Liouville
 import TauCeti.Geometry.Symplectic.Liouville.Flow.Out
 import TauCeti.Geometry.Symplectic.Liouville.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radial field of a completion and the Reeb flow of the boundary
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`), for the
-form `ω` with primitive `α`, Liouville field `Z` (`ι_Z ω = α`) and Liouville flow `ψ`, and let
-`r = TauCeti.liouvilleRadialCoordinate Z W` be the radial coordinate of its cylindrical end. The
-`1`-periodic orbits of a Hamiltonian linear at infinity with slope `a` on the cylindrical end are
-the closed orbits of the Hamiltonian vector field `X_r` of period `a`
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`). This file identifies
-those closed orbits with the closed orbits of the Reeb flow of the boundary `∂W`, with the
-convention `ι_{X_H} ω = dH`.
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`), for the form $`\omega` with primitive $`\alpha`, Liouville
+field $`Z` ($`\iota_Z \omega = \alpha`) and Liouville flow $`\psi`, and let $`r`, given by
+{name}`TauCeti.liouvilleRadialCoordinate` applied to $`Z` and $`W`, be the radial coordinate of its
+cylindrical end. The $`1`-periodic orbits of a Hamiltonian linear at infinity with slope $`a` on the
+cylindrical end are the closed orbits of the Hamiltonian vector field $`X_r` of period $`a`
+({name}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`). This file
+identifies those closed orbits with the closed orbits of the Reeb flow of the boundary
+$`\partial W`, with the convention $`\iota_{X_H} \omega = dH`.
 
-The boundary is described by a smooth map `ι : S → M` with injective differentials into the
-frontier of `W`, from a manifold of one dimension less, typically the inclusion of the boundary
-`∂W`, a regular level of a defining function, with its regular-level atlas. For `t > 0` the map
-`ψ_t ∘ ι` lands on the level `{r = e^t}`, its differential is onto the kernel of `dr`
-(`TauCeti.IsLiouvilleCompletion.range_mfderiv_flowOf_comp`), and it pulls `α` back to `e^t ι^* α`.
-So the Liouville field, along which `dr(Z) = r` does not vanish, is transverse to it, and the
-restriction `ι^* α` is a contact form (`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`):
-the boundary of a Liouville domain is a contact manifold. Since `α(X_r) = -r` on the
-cylindrical end, the Reeb field `R` of `ι^* α` is carried to minus the radial field,
+The boundary is described by a smooth map $`\iota : S \to M` with injective differentials into the
+frontier of $`W`, from a manifold of one dimension less, typically the inclusion of the boundary
+$`\partial W`, a regular level of a defining function, with its regular-level atlas. For $`t > 0`
+the map $`\psi_t \circ \iota` lands on the level $`\{r = e^t\}`, its differential is onto the kernel
+of $`dr` ({forward}`TauCeti.IsLiouvilleCompletion.range_mfderiv_flowOf_comp`), and it pulls
+$`\alpha` back to $`e^t \iota^* \alpha`. So the Liouville field, along which
+$`\operatorname{dr}(Z) = r` does not vanish, is transverse to it, and the restriction
+$`\iota^* \alpha` is a contact form ({name}`TauCeti.IsLiouvilleDomain.isContactForm_mpullback`): the
+boundary of a Liouville domain is a contact manifold. Since $`\alpha(X_r) = -r` on the cylindrical
+end, the Reeb field $`R` of $`\iota^* \alpha` is carried to minus the radial field,
 
-`d(ψ_t ∘ ι)(R) = -X_r`
+$`d(\psi_t \circ \iota)(R) = -X_r`
 
-(`TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_comp_reebVectorField`). Hence the Liouville flow
-carries the Reeb orbits of `∂W`, run backwards, to the orbits of `X_r` on each level `{r = c}`,
-`c > 1` (`TauCeti.IsLiouvilleCompletion.isMIntegralCurve_flowOf_comp_reebVectorField`). When `S`
-is compact, `ι` is injective and its image is the whole frontier of `W`, every orbit of `X_r` on
-the level `c` arises this way, so `X_r` has a `T`-periodic orbit on the level `c` exactly when
-the Reeb field of `ι^* α` has a `T`-periodic orbit
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
+({forward}`TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_comp_reebVectorField`). Hence the Liouville
+flow carries the Reeb orbits of $`\partial W`, run backwards, to the orbits of $`X_r` on each level
+$`\{r = c\}`, $`c > 1`
+({forward}`TauCeti.IsLiouvilleCompletion.isMIntegralCurve_flowOf_comp_reebVectorField`). When $`S`
+is compact, $`\iota` is injective and its image is the whole frontier of $`W`, every orbit of $`X_r`
+on the level $`c` arises this way, so $`X_r` has a $`T`-periodic orbit on the level $`c` exactly
+when the Reeb field of $`\iota^* \alpha` has a $`T`-periodic orbit
+({forward}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
 
-The slope condition of symplectic homology therefore reads as usual: if the slope `a ≠ 0` of a
-Hamiltonian linear at infinity is not the period of a closed Reeb orbit of `∂W`, then all its
-`1`-periodic orbits lie in a compact set
-(`TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem_of_reebVectorField`).
+The slope condition of symplectic homology therefore reads as usual: if the slope $`a \ne 0` of a
+Hamiltonian linear at infinity is not the period of a closed Reeb orbit of $`\partial W`, then all
+its $`1`-periodic orbits lie in a compact set
+({forward}`TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem_of_reebVectorField`).
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.range_mfderiv_flowOf_comp`: the flow-out `ψ_t ∘ ι` of the
-  boundary is tangent to the kernel of `dr`.
-* `TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_comp_reebVectorField`: the Liouville flow carries
-  the Reeb field of the boundary to `-X_r`.
-* `TauCeti.IsLiouvilleCompletion.isMIntegralCurve_flowOf_comp_reebVectorField`: it carries
-  reversed Reeb orbits to orbits of `X_r`.
-* `TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`: the
-  periods of `X_r` on a level are the periods of the Reeb field of the boundary.
-* `TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem_of_reebVectorField`: the `1`-periodic
-  orbits of a Hamiltonian linear at infinity whose slope is not a Reeb period of the boundary lie
-  in a compact set.
+* {forward}`TauCeti.IsLiouvilleCompletion.range_mfderiv_flowOf_comp`: the flow-out
+  $`\psi_t \circ \iota` of the boundary is tangent to the kernel of $`dr`.
+* {forward}`TauCeti.IsLiouvilleCompletion.mfderiv_flowOf_comp_reebVectorField`: the Liouville flow
+  carries the Reeb field of the boundary to $`-X_r`.
+* {forward}`TauCeti.IsLiouvilleCompletion.isMIntegralCurve_flowOf_comp_reebVectorField`: it carries
+  reversed Reeb orbits to orbits of $`X_r`.
+* {forward}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`:
+  the periods of $`X_r` on a level are the periods of the Reeb field of the boundary.
+* {forward}`TauCeti.IsLinearAtInfinity.exists_isCompact_forall_mem_of_reebVectorField`: the
+  $`1`-periodic orbits of a Hamiltonian linear at infinity whose slope is not a Reeb period of the
+  boundary lie in a compact set.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Hamiltonians linear at infinity and the Reeb periods of the boundary).
 * A. Oancea, *A survey of Floer homology for manifolds with contact type boundary or symplectic
   homology*, Ensaios Matemáticos 7 (2004), Section 3.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.5 (hypersurfaces of contact type and their characteristic line fields).
 -/
 
@@ -93,7 +99,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ι : S → M} {t : ℝ}
 
 omit [IsManifold J (⊤ : ℕ∞) S] in
-/-- The time-`t` map of the Liouville flow of a completion composed with a smooth map is
+/-- The time-{lean}`t` map of the Liouville flow of a completion composed with a smooth map is
 smooth. -/
 private theorem contMDiff_flowOf_comp (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι) (t : ℝ) :
@@ -101,7 +107,8 @@ private theorem contMDiff_flowOf_comp (h : IsLiouvilleCompletion ω α W)
   rw [h.flowOf_eq_globalFlowDiffeomorph hZ t]
   exact (Diffeomorph.contMDiff _).comp hι
 
-/-- The Liouville flow rescales the restriction of the primitive, `(ψ_t ∘ ι)^* α = e^t ι^* α`. -/
+/-- The Liouville flow rescales the restriction of the primitive,
+$`(\psi_t \circ \iota)^* \alpha = e^t \iota^* \alpha`. -/
 private theorem mpullback_flowOf_comp (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι) (t : ℝ) :
     SmoothForm.mpullback (flowOf Z t ∘ ι) (h.contMDiff_flowOf_comp hZ hι t) α =
@@ -118,7 +125,7 @@ private theorem mpullback_flowOf_comp (h : IsLiouvilleCompletion ω α W)
       (hZs.of_le (by simp)) α.mdifferentiable h.mextDeriv_eq hZ t, mpullback_smul]
 
 omit [TopologicalSpace S] in
-/-- For `t > 0` the Liouville flow carries the boundary of the Liouville domain into the
+/-- For $`t > 0` the Liouville flow carries the boundary of the Liouville domain into the
 cylindrical end. -/
 private theorem flowOf_comp_notMem (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hιW : ∀ s, ι s ∈ frontier W) (ht : 0 < t) (s : S) :
@@ -128,7 +135,7 @@ private theorem flowOf_comp_notMem (h : IsLiouvilleCompletion ω α W)
   exact Real.one_lt_exp_iff.2 ht
 
 omit [IsManifold J (⊤ : ℕ∞) S] in
-/-- The differential of `ψ_t ∘ ι` is injective when that of `ι` is. -/
+/-- The differential of $`\psi_t \circ \iota` is injective when that of {lean}`ι` is. -/
 private theorem injective_mfderiv_flowOf_comp (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιs : ∀ s, Function.Injective (mfderiv J I ι s)) (t : ℝ) (s : S) :
@@ -141,10 +148,11 @@ private theorem injective_mfderiv_flowOf_comp (h : IsLiouvilleCompletion ω α W
     ((h.isCompleteVectorField hZ).mem_flowDomain t (ι s))).1.comp (hιs s)
 
 omit [IsManifold J (⊤ : ℕ∞) S] in
-/-- **The flow-out of the boundary is a level of the radial coordinate, infinitesimally.** Let
-`ι : S → M` be a smooth map with injective differentials into the frontier of the Liouville
-domain, from a manifold of one dimension less. For `t > 0` the image of the differential of
-`ψ_t ∘ ι` at `s` is the kernel of the differential of the radial coordinate at `ψ_t (ι s)`. -/
+/-- *The flow-out of the boundary is a level of the radial coordinate, infinitesimally.* Let
+$`\iota : S \to M` be a smooth map with injective differentials into the frontier of the Liouville
+domain, from a manifold of one dimension less. For $`t > 0` the image of the differential of
+$`\psi_t \circ \iota` at {lean}`s` is the kernel of the differential of the radial coordinate at
+$`\psi_t(\iota(s))`. -/
 theorem range_mfderiv_flowOf_comp (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιW : ∀ s, ι s ∈ frontier W)
@@ -164,10 +172,11 @@ theorem range_mfderiv_flowOf_comp (h : IsLiouvilleCompletion ω α W)
     (Filter.Eventually.of_forall fun s' ↦ h.liouvilleRadialCoordinate_flowOf hZ (hιW s') ht.le)
     (h.injective_mfderiv_flowOf_comp hZ hι hιs t s) (by rwa [Module.finrank_self])
 
-/-- **The Liouville flow carries the Reeb field of the boundary to minus the radial field.** Let
-`ι : S → M` be a smooth map with injective differentials into the frontier of the Liouville
-domain, from a manifold of one dimension less. For `t > 0`, the differential of `ψ_t ∘ ι` sends
-the Reeb vector field of the contact form `ι^* α` to `-X_r` at `ψ_t (ι s)`. -/
+/-- *The Liouville flow carries the Reeb field of the boundary to minus the radial field.* Let
+$`\iota : S \to M` be a smooth map with injective differentials into the frontier of the Liouville
+domain, from a manifold of one dimension less. For $`t > 0`, the differential of
+$`\psi_t \circ \iota` sends the Reeb vector field of the contact form $`\iota^* \alpha` to $`-X_r`
+at $`\psi_t(\iota(s))`. -/
 theorem mfderiv_flowOf_comp_reebVectorField (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιW : ∀ s, ι s ∈ frontier W)
@@ -190,11 +199,12 @@ theorem mfderiv_flowOf_comp_reebVectorField (h : IsLiouvilleCompletion ω α W)
     h.liouvilleRadialCoordinate_flowOf hZ (hιW s) ht.le, neg_smul, ← smul_neg] at key
   exact smul_right_injective _ (inv_ne_zero het) key
 
-/-- **The Liouville flow carries reversed Reeb orbits of the boundary to orbits of the radial
-field.** Let `ι : S → M` be a smooth map with injective differentials into the frontier of the
-Liouville domain, from a manifold of one dimension less, and let `γ` be an integral curve of the
-Reeb field of `ι^* α`. For `t > 0`, the curve `τ ↦ ψ_t (ι (γ (-τ)))`, on the level `e^t` of the
-radial coordinate, is an integral curve of `X_r`. -/
+/-- *The Liouville flow carries reversed Reeb orbits of the boundary to orbits of the radial field.*
+Let $`\iota : S \to M` be a smooth map with injective differentials into the frontier of the
+Liouville domain, from a manifold of one dimension less, and let {lean}`γ` be an integral curve of
+the Reeb field of $`\iota^* \alpha`. For $`t > 0`, the curve
+$`\tau \mapsto \psi_t (\iota (\gamma (-\tau)))`, on the level $`e^t` of the radial coordinate, is an
+integral curve of $`X_r`. -/
 theorem isMIntegralCurve_flowOf_comp_reebVectorField (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (hιW : ∀ s, ι s ∈ frontier W)
@@ -212,13 +222,13 @@ theorem isMIntegralCurve_flowOf_comp_reebVectorField (h : IsLiouvilleCompletion 
         neg_one_smul, neg_neg, comp_apply])
   simpa [comp_def] using hmap
 
-/-- **The periods of the radial field are the Reeb periods of the boundary.** Let `ι : S → M` be
-an injective smooth map with injective differentials from a compact boundaryless manifold of one
-dimension less onto the frontier of the Liouville domain. For a level `c > 1` of the radial
-coordinate, the Hamiltonian vector field `X_r` has a `T`-periodic integral curve on the level `c`
-exactly when the Reeb field of the contact form `ι^* α` has a `T`-periodic integral curve: the
-Liouville flow `ψ_{log c} ∘ ι` carries the reversed Reeb orbits onto the orbits of `X_r` on the
-level `c`. -/
+/-- *The periods of the radial field are the Reeb periods of the boundary.* Let $`\iota : S \to M`
+be an injective smooth map with injective differentials from a compact boundaryless manifold of one
+dimension less onto the frontier of the Liouville domain. For a level $`c > 1` of the radial
+coordinate, the Hamiltonian vector field $`X_r` has a {lean}`T`-periodic integral curve on the level
+{lean}`c` exactly when the Reeb field of the contact form $`\iota^* \alpha` has a {lean}`T`-periodic
+integral curve: the Liouville flow $`\psi_{\log c} \circ \iota` carries the reversed Reeb orbits
+onto the orbits of $`X_r` on the level {lean}`c`. -/
 theorem exists_periodic_hamiltonianVectorField_iff_reebVectorField [FiniteDimensional ℝ E']
     [BoundarylessManifold J S] [CompactSpace S] (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hι : ContMDiff J I (⊤ : ℕ∞) ι)
@@ -270,12 +280,13 @@ theorem exists_periodic_hamiltonianVectorField_iff_reebVectorField [FiniteDimens
 
 end IsLiouvilleCompletion
 
-/-- **Periodic orbits of Hamiltonians linear at infinity lie in a compact set** when the slope is
-not a Reeb period of the boundary. On a completion of the Liouville domain `W`, let `ι : S → M`
-be an injective smooth map with injective differentials from a compact boundaryless manifold of
-one dimension less onto the frontier of `W`. If `F` is linear at infinity with slope `a ≠ 0`, and
-the Reeb field of the contact form `ι^* α` has no `a`-periodic integral curve, then a compact set
-contains every `1`-periodic orbit of `F`. -/
+/-- *Periodic orbits of Hamiltonians linear at infinity lie in a compact set* when the slope is not
+a Reeb period of the boundary. On a completion of the Liouville domain {lean}`W`, let
+$`\iota : S \to M` be an injective smooth map with injective differentials from a compact
+boundaryless manifold of one dimension less onto the frontier of {lean}`W`. If {lean}`F` is linear
+at infinity with slope $`a \ne 0`, and the Reeb field of the contact form $`\iota^* \alpha` has no
+{lean}`a`-periodic integral curve, then a compact set contains every $`1`-periodic orbit of
+{lean}`F`. -/
 theorem IsLinearAtInfinity.exists_isCompact_forall_mem_of_reebVectorField {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace H]
     {I : ModelWithCorners ℝ E H} [I.Boundaryless] [TopologicalSpace M] [ChartedSpace H M]

@@ -8,24 +8,27 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann
 public import TauCeti.Geometry.Symplectic.Manifold.Nijenhuis
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Preferred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy–Riemann linearization in manifold charts and the Nijenhuis tensor
 
-Let `f : M → X` be pseudoholomorphic at `x` for smooth almost complex structures `j` and `J`, with
-coordinate expression `u` in the charts at `x` and at `f x`, and let `J'` be `J` read in the chart
-at `f x`. For a vector field `ξ` along `u` differentiable at the chart centre, the Cauchy–Riemann
-linearization of `u` in the direction `z ↦ J' (u z) (ξ z)` is, at the chart centre,
-`J (L ξ) + N_J (df v, ξ c)`, where `L ξ` is the linearization in the direction `ξ` and `N_J` the
-Nijenhuis tensor of `J` at `f x`
-(`TauCeti.IsPseudoholomorphicAt.cauchyRiemannLinearization_writtenInExtChartAt_clm_apply`). This is
-the coordinate identity `TauCeti.cauchyRiemannLinearization_clm_apply` combined with the Nijenhuis
-tensor read in the chart
-(`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`).
+Let $`f : M \to X` be pseudoholomorphic at $`x` for smooth almost complex structures $`j` and $`J`,
+with coordinate expression $`u` in the charts at $`x` and at $`f(x)`, and let $`J'` be $`J` read in
+the chart at $`f(x)`. For a vector field $`\xi` along $`u` differentiable at the chart centre, the
+Cauchy–Riemann linearization of $`u` in the direction $`z \mapsto J'(u(z))(\xi(z))` is, at the chart
+centre, $`J(L \xi) + N_J(df(v), \xi(c))`, where $`L \xi` is the linearization in the direction
+$`\xi` and $`N_J` the Nijenhuis tensor of $`J` at $`f(x)`
+({forward}`TauCeti.IsPseudoholomorphicAt.cauchyRiemannLinearization_writtenInExtChartAt_clm_apply`).
+This is the coordinate identity {name}`TauCeti.cauchyRiemannLinearization_clm_apply` combined with
+the Nijenhuis tensor read in the chart
+({name}`TauCeti.SmoothAlmostComplexStructure.nijenhuis_apply_eq_fderivWithin_inChart`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 (the linearized operator, its complex antilinear part and the Nijenhuis tensor).
 -/
 
@@ -45,12 +48,13 @@ variable {E V H H' M X : Type*}
   [TopologicalSpace X] [ChartedSpace H' X] [IsManifold I' ∞ X]
   {j : SmoothAlmostComplexStructure I M} {J : SmoothAlmostComplexStructure I' X} {f : M → X}
 
-/-- **The linearization in a chart on `J ξ`.** Let `f` be pseudoholomorphic at `x`, with
-coordinate expression `u` in the charts at `x` and at `f x`, let `J'` be `J` read in the chart at
-`f x`, and `ξ` a vector field along `u` differentiable at the chart centre `c`. Then the
-Cauchy–Riemann linearization of `u` in the direction `z ↦ J' (u z) (ξ z)` is, at `c`,
-`J (L ξ) + N_J (df v, ξ c)`, where `L ξ` is the linearization in the direction `ξ` and `N_J` the
-Nijenhuis tensor of `J` at `f x`. -/
+/-- *The linearization in a chart on $`J \xi`.* Let {lean}`f` be pseudoholomorphic at {lean}`x`,
+with coordinate expression $`u` in the charts at {lean}`x` and at {lean}`f x`, let $`J'` be
+{lean}`J` read in the chart at {lean}`f x`, and {lean}`ξ` a vector field along $`u` differentiable
+at the chart centre $`c`. Then the Cauchy–Riemann linearization of $`u` in the direction
+$`z \mapsto J'(u(z))(\xi(z))` is, at $`c`, $`J(L \xi) + N_J(df(v), \xi(c))`, where $`L \xi` is the
+linearization in the direction {lean}`ξ` and $`N_J` the Nijenhuis tensor of {lean}`J` at
+{lean}`f x`. -/
 theorem IsPseudoholomorphicAt.cauchyRiemannLinearization_writtenInExtChartAt_clm_apply {x : M}
     (hfx : IsPseudoholomorphicAt j J f x) {ξ : E → V}
     (hξ : DifferentiableAt ℝ ξ (extChartAt I x x)) (v : E) :

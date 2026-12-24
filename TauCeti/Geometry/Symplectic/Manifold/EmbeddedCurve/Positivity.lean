@@ -17,58 +17,64 @@ import TauCeti.Geometry.Symplectic.Orientation.Plane
 import TauCeti.LinearAlgebra.Orientation.Basic
 import TauCeti.Topology.VectorBundle.Complex.Orientation
 import TauCeti.Topology.VectorBundle.Orientation.ComplexFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct embedded pseudoholomorphic curves with intersection number zero are disjoint
 
-Let `X` be a closed four-manifold with an almost complex structure `J`, oriented by a homological
-orientation, and let `C`, `D` be embedded `J`-holomorphic curves with distinct images. They meet
-in finitely many points (`TauCeti.EmbeddedPseudoholomorphicCurve.finite_inter_range_or_range_eq`),
-and the intersection number `[C] · [D]` is, up to one global sign, the sum of the local
-evaluations along `D` of a Thom class of a tube around `C`
-(`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`). This file shows
-that for the normal tube of `C` (`TauCeti.SmoothEmbedding.tube`) and the Thom class of the complex
-orientation of the normal bundle `N_C`, with the complex structure `J_N [w] = [J w]`
-(`TauCeti.SmoothEmbedding.normalComplexStructure`), each of these local evaluations is a local
-intersection number of `D` with `C` measured by a normal coordinate oriented like `J`, hence
-positive (`TauCeti.localEval_tubeCohomologyIso_inv_thomClass_pos_of_isPseudoholomorphic`).
+Let $`X` be a closed four-manifold with an almost complex structure $`J`, oriented by a homological
+orientation, and let $`C`, $`D` be embedded $`J`-holomorphic curves with distinct images. They meet
+in finitely many points
+({name}`TauCeti.EmbeddedPseudoholomorphicCurve.finite_inter_range_or_range_eq`), and the
+intersection number $`[C] \cdot [D]` is, up to one global sign, the sum of the local evaluations
+along $`D` of a Thom class of a tube around $`C`
+({name}`TauCeti.abs_intersectionPairing_map_intFundamentalClass_eq_abs_sum_localEval`). This file
+shows that for the normal tube of $`C` ({name}`TauCeti.SmoothEmbedding.tube`) and the Thom class of
+the complex orientation of the normal bundle $`N_C`, with the complex structure $`J_N [w] = [J w]`
+({name}`TauCeti.SmoothEmbedding.normalComplexStructure`), each of these local evaluations is a local
+intersection number of $`D` with $`C` measured by a normal coordinate oriented like $`J`, hence
+positive ({name}`TauCeti.localEval_tubeCohomologyIso_inv_thomClass_pos_of_isPseudoholomorphic`).
 
-The normal coordinate near a point `C a₀` is the coordinate `ν` of the inverse of the tube in a
-frame of `N_C` near `a₀`, composed with the identity or with conjugation so that the frame carries
-`Complex.orientation` to the complex orientation of `N_C`
-(`TauCeti.VectorBundleOrientation.exists_isOpen_map_orientation`). It is smooth because the tube
-is a diffeomorphism onto its open image (`TauCeti.SmoothEmbedding.exists_diffeomorph_eq_tube`), and
-it vanishes along `C`. Its derivative is oriented like `J` because the differential of the tube
-along the zero section is a positive multiple of the identity on normal classes
-(`TauCeti.SmoothEmbedding.exists_pos_normalClass_mfderiv_tube`): on the image `n` of a vertical
-vector `v`, `dν n` is the coordinate of `v`
-(`TauCeti.Bundle.mvfderiv_mfderiv_zeroSectionTangentEquiv_symm`), and `J n` has the normal class
-of the image of `J_N v`, so `dν (J n)` is the coordinate of `J_N v`
-(`Manifold.IsImmersion.mvfderiv_eq_of_normalClass_eq`). The frame preserves complex orientations,
-which is the positivity of `Im (conj (dν n) * dν (J n))`
-(`TauCeti.AlmostComplexStructure.map_orientation_eq_complex_orientation_iff`).
+The normal coordinate near a point $`C a_0` is the coordinate $`\nu` of the inverse of the tube in a
+frame of $`N_C` near $`a_0`, composed with the identity or with conjugation so that the frame
+carries {name}`Complex.orientation` to the complex orientation of $`N_C`
+({name}`TauCeti.VectorBundleOrientation.exists_isOpen_map_orientation`). It is smooth because the
+tube is a diffeomorphism onto its open image
+({name}`TauCeti.SmoothEmbedding.exists_diffeomorph_eq_tube`), and it vanishes along $`C`. Its
+derivative is oriented like $`J` because the differential of the tube along the zero section is a
+positive multiple of the identity on normal classes
+({name}`TauCeti.SmoothEmbedding.exists_pos_normalClass_mfderiv_tube`): on the image $`n` of a
+vertical vector $`v`, $`d\nu(n)` is the coordinate of $`v`
+({name}`TauCeti.Bundle.mvfderiv_mfderiv_zeroSectionTangentEquiv_symm`), and $`J(n)` has the normal
+class of the image of $`J_N v`, so $`d\nu(J(n))` is the coordinate of $`J_N v`
+({name}`Manifold.IsImmersion.mvfderiv_eq_of_normalClass_eq`). The frame preserves complex
+orientations, which is the positivity of $`\operatorname{Im}(\overline{d\nu(n)} \cdot d\nu(J(n)))`
+({name}`TauCeti.AlmostComplexStructure.map_orientation_eq_complex_orientation_iff`).
 
 ## Main results
 
-* `TauCeti.EmbeddedPseudoholomorphicCurve.`
-  `ncard_range_inter_range_le_abs_intersectionForm_homologyClass`: embedded curves with distinct
-  images meet in at most `|[C] · [D]|` points.
-* `TauCeti.EmbeddedPseudoholomorphicCurve.`
-  `disjoint_range_of_intersectionForm_homologyClass_eq_zero_of_range_ne`: if moreover
-  `[C] · [D] = 0`, they are disjoint.
-* `TauCeti.HomologicalOrientation.intersectionForm_embeddedCurveClass_eq_zero_iff_disjoint`: two
-  distinct embedded pseudoholomorphic images are disjoint exactly when their intersection number
+* {name}`TauCeti.EmbeddedPseudoholomorphicCurve`.
+  {forward (full := TauCeti.EmbeddedPseudoholomorphicCurve.ncard_range_inter_range_le_abs_intersectionForm_homologyClass)}`ncard_range_inter_range_le_abs_intersectionForm_homologyClass`:
+  embedded curves with distinct images meet in at most $`|[C] \cdot [D]|` points.
+* {name}`TauCeti.EmbeddedPseudoholomorphicCurve`.
+  {forward (full := TauCeti.EmbeddedPseudoholomorphicCurve.disjoint_range_of_intersectionForm_homologyClass_eq_zero_of_range_ne)}`disjoint_range_of_intersectionForm_homologyClass_eq_zero_of_range_ne`:
+  if moreover $`[C] \cdot [D] = 0`, they are disjoint.
+* {forward}`TauCeti.HomologicalOrientation.intersectionForm_embeddedCurveClass_eq_zero_iff_disjoint`:
+  two distinct embedded pseudoholomorphic images are disjoint exactly when their intersection number
   vanishes.
-* `TauCeti.HomologicalOrientation.pairwise_disjoint_of_embeddedCurveClass_eq_nsmul`: embedded
-  pseudoholomorphic images whose classes are multiples of one class `A₀` with `A₀ · A₀ = 0`, such as
-  the tori on a square-zero homology ray in Taubes's count, are pairwise disjoint. This supplies the
-  compatibility hypothesis of `LinearMap.BilinForm.pairwise_of_apply_self_eq_zero`.
+* {forward}`TauCeti.HomologicalOrientation.pairwise_disjoint_of_embeddedCurveClass_eq_nsmul`:
+  embedded pseudoholomorphic images whose classes are multiples of one class $`A_0` with
+  $`A_0 \cdot A_0 = 0`, such as the tori on a square-zero homology ray in Taubes's count, are
+  pairwise disjoint. This supplies the compatibility hypothesis of
+  {name}`LinearMap.BilinForm.pairwise_of_apply_self_eq_zero`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.6 (positivity of intersections).
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893, §1.
 -/
 
@@ -89,14 +95,15 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {I : ModelWithCor
 
 variable [I.Boundaryless] [IsManifold I ∞ X] {J : SmoothAlmostComplexStructure I X}
 
-/-- **Positivity through the coordinate of a trivialization.** Let `Φ` be a tube around
-`f : B → X` on a bundle with fibre `ℂ` and orientation `oF`, and let `g : S → X` be
-pseudoholomorphic, meeting `f(B)` at an isolated point `z` of `g⁻¹(f(B))`, with `g z = f a₀`.
-Read the tube near `a₀` through the trivialization `e` at `a₀` composed with `σ`, which carries
-`Complex.orientation` to `oF` near `a₀`, so that `ν = σ⁻¹ ∘ pr₂ ∘ e ∘ Φ⁻¹` is a normal coordinate.
-If the core is traced near `f a₀` by an immersed pseudoholomorphic curve `u₀` along which `ν`
-vanishes, and `dν` orients the normal directions like `J`, the local evaluation of the Thom class
-of `oF` along `g` at `z` is positive. -/
+/-- *Positivity through the coordinate of a trivialization.* Let {lean}`Φ` be a tube around
+$`f : B \to X` on a bundle with fibre $`\mathbb{C}` and orientation {lean}`oF`, and let
+$`g : S \to X` be pseudoholomorphic, meeting $`f(B)` at an isolated point {lean}`z` of
+$`g^{-1}(f(B))`, with {lean}`g z = f a₀`. Read the tube near {lean}`a₀` through the trivialization
+$`e` at {lean}`a₀` composed with {lean}`σ`, which carries {name}`Complex.orientation` to {lean}`oF`
+near {lean}`a₀`, so that $`\nu = \sigma^{-1} \circ pr_2 \circ e \circ \Phi^{-1}` is a normal
+coordinate. If the core is traced near {lean}`f a₀` by an immersed pseudoholomorphic curve
+{lean}`u₀` along which {lean}`ν` vanishes, and $`d\nu` orients the normal directions like {lean}`J`,
+the local evaluation of the Thom class of {lean}`oF` along {lean}`g` at {lean}`z` is positive. -/
 private theorem localEval_pos_of_trivialization (hE : finrank ℝ E = 4) {B : Type}
     [TopologicalSpace B] {F : B → Type} [TopologicalSpace (TotalSpace ℂ F)]
     [∀ b, AddCommMonoid (F b)] [∀ b, Module ℝ (F b)] [∀ b, TopologicalSpace (F b)]
@@ -178,11 +185,12 @@ local instance isManifoldRestrictScalarsCarrier (C : EmbeddedPseudoholomorphicCu
 
 private theorem infty_ne_zero : (∞ : ℕ∞ω) ≠ 0 := by simp
 
-/-- **The normal coordinate of an embedded curve is oriented like `J`.** Let `σ` compose with the
-inverse of the trivialization at `a₀` of the normal bundle of `C` to a frame carrying
-`Complex.orientation` to the complex orientation of `N_C` at `a₀`, and let `ν : X → ℂ` vanish
-along `C` near `a₀` and read the normal tube as `σ⁻¹ ∘ pr₂ ∘ e`. Then, for the image `n` of a
-vertical vector, `Im (conj (dν n) * dν (J n)) > 0`. -/
+/-- *The normal coordinate of an embedded curve is oriented like {lean}`J`.* Let {lean}`σ` compose
+with the inverse of the trivialization at {lean}`a₀` of the normal bundle of {lean}`C` to a frame
+carrying {name}`Complex.orientation` to the complex orientation of $`N_C` at {lean}`a₀`, and let
+$`\nu : X \to \mathbb{C}` vanish along {lean}`C` near {lean}`a₀` and read the normal tube as
+$`\sigma^{-1} \circ pr_2 \circ e`. Then, for the image $`n` of a vertical vector,
+$`\operatorname{Im}(\overline{d\nu(n)} \cdot d\nu(J(n))) > 0`. -/
 private theorem exists_im_conj_mul_pos [SecondCountableTopology X]
     (C : EmbeddedPseudoholomorphicCurve J) (hdim : finrank ℝ ℂ = finrank ℝ E - finrank ℝ ℂ)
     (hJ : ∀ x, MapsTo (J (C.toSmoothEmbedding x))
@@ -254,11 +262,11 @@ private theorem exists_im_conj_mul_pos [SecondCountableTopology X]
   rw [(hvert v).trans (L₀.symm_apply_apply 1), hJn]
   simpa [v, Bundle.ContinuousComplexStructure.almostComplexStructureAt_apply] using h4
 
-/-- **Local intersection numbers with the normal tube of an embedded curve are positive.** Let
-`g : S → X` be a pseudoholomorphic map from a Riemann surface into a four-manifold, meeting the
-embedded curve `C` at an isolated point `z` of `g⁻¹(C)`. The local evaluation along `g` at `z` of
-the Thom class of the complex orientation of the normal bundle of `C`, extended through the normal
-tube of `C`, is positive. -/
+/-- *Local intersection numbers with the normal tube of an embedded curve are positive.* Let
+$`g : S \to X` be a pseudoholomorphic map from a Riemann surface into a four-manifold, meeting the
+embedded curve {lean}`C` at an isolated point {lean}`z` of $`g^{-1}(C)`. The local evaluation along
+{lean}`g` at {lean}`z` of the Thom class of the complex orientation of the normal bundle of
+{lean}`C`, extended through the normal tube of {lean}`C`, is positive. -/
 private theorem localEval_normalTube_pos (hE : finrank ℝ E = 4)
     (C : EmbeddedPseudoholomorphicCurve J)
     (hdim : finrank ℝ ℂ = finrank ℝ E - finrank ℝ ℂ)
@@ -332,8 +340,8 @@ private theorem localEval_normalTube_pos (hE : finrank ℝ E = 4)
     ((congrFun C.coe_toSmoothEmbedding a₀).trans ((congrFun C.coe_toContinuousMap a₀).symm.trans
       ha₀)) (hν.of_le (by simp)) hν₀ hn
 
-/-- Embedded curves with distinct images meet in finitely many points, and `D` maps finitely many
-points into the image of `C`. -/
+/-- Embedded curves with distinct images meet in finitely many points, and {lean}`D` maps finitely
+many points into the image of {lean}`C`. -/
 private theorem finite_preimage_range (C D : EmbeddedPseudoholomorphicCurve J)
     (hCD : range C.toFun ≠ range D.toFun) : (D.toFun ⁻¹' range C.toFun).Finite := by
   have h := (C.finite_inter_range_or_range_eq D).resolve_right hCD
@@ -344,9 +352,9 @@ section Compact
 
 variable [CompactSpace X]
 
-/-- **Embedded curves meet in at most `|[C] · [D]|` points.** On a closed oriented four-manifold
+/-- *Embedded curves meet in at most $`|[C] \cdot [D]|` points.* On a closed oriented four-manifold
 with an almost complex structure, two embedded pseudoholomorphic curves with distinct images meet
-in at most `|[C] · [D]|` points. -/
+in at most $`|[C] \cdot [D]|` points. -/
 theorem ncard_range_inter_range_le_abs_intersectionForm_homologyClass
     (o : HomologicalOrientation X E 4) (hE : finrank ℝ E = 4)
     (C D : EmbeddedPseudoholomorphicCurve J)
@@ -388,9 +396,9 @@ theorem ncard_range_inter_range_le_abs_intersectionForm_homologyClass
   -- `D` is injective, so it maps `D⁻¹(C)` bijectively onto the intersection.
   rwa [inter_comm, ← image_preimage_eq_range_inter, ncard_image_of_injective _ D.injective]
 
-/-- **Embedded curves with intersection number zero are disjoint.** On a closed oriented
+/-- *Embedded curves with intersection number zero are disjoint.* On a closed oriented
 four-manifold with an almost complex structure, two embedded pseudoholomorphic curves with
-distinct images and `[C] · [D] = 0` do not meet. -/
+distinct images and $`[C] \cdot [D] = 0` do not meet. -/
 theorem disjoint_range_of_intersectionForm_homologyClass_eq_zero_of_range_ne
     (o : HomologicalOrientation X E 4) (hE : finrank ℝ E = 4)
     (C D : EmbeddedPseudoholomorphicCurve J)
@@ -413,8 +421,8 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensiona
   [CompactSpace X] [ChartedSpace E X] [IsManifold I ∞ X] {J : SmoothAlmostComplexStructure I X}
   (o : HomologicalOrientation X E 4) (hE : finrank ℝ E = 4)
 
-/-- **Distinct embedded pseudoholomorphic images are disjoint exactly when their intersection
-number vanishes**, on a closed oriented four-manifold with an almost complex structure. -/
+/-- *Distinct embedded pseudoholomorphic images are disjoint exactly when their intersection
+number vanishes*, on a closed oriented four-manifold with an almost complex structure. -/
 theorem intersectionForm_embeddedCurveClass_eq_zero_iff_disjoint {S T : Set X}
     (hS : IsEmbeddedPseudoholomorphicImage J S) (hT : IsEmbeddedPseudoholomorphicImage J T)
     (hST : S ≠ T) :
@@ -426,10 +434,10 @@ theorem intersectionForm_embeddedCurveClass_eq_zero_iff_disjoint {S T : Set X}
   rw [embeddedCurveClass_range, embeddedCurveClass_range] at h0
   exact C.disjoint_range_of_intersectionForm_homologyClass_eq_zero_of_range_ne o hE D hST h0
 
-/-- **Embedded images on a square-zero ray are pairwise disjoint.** On a closed oriented
-four-manifold with an almost complex structure, embedded pseudoholomorphic images whose classes
-are multiples `m S • A₀` of one class `A₀` with `A₀ · A₀ = 0` are pairwise disjoint. These are the
-tori on a square-zero homology ray in Taubes's count, which are thus pairwise compatible
+/-- *Embedded images on a square-zero ray are pairwise disjoint.* On a closed oriented four-manifold
+with an almost complex structure, embedded pseudoholomorphic images whose classes are multiples
+$`m S \cdot A_0` of one class {lean}`A₀` with $`A_0 \cdot A_0 = 0` are pairwise disjoint. These are
+the tori on a square-zero homology ray in Taubes's count, which are thus pairwise compatible
 configuration candidates. -/
 theorem pairwise_disjoint_of_embeddedCurveClass_eq_nsmul {T : Set (Set X)}
     (hT : ∀ S ∈ T, IsEmbeddedPseudoholomorphicImage J S) {A₀ : secondHomology X}

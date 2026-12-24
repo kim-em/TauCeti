@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Geometry.Manifold.DifferentialForm.Gluing
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing symplectic forms along a partial diffeomorphism
 
-Let `Z` be the gluing of two manifolds `X` and `Y` along a partial diffeomorphism `Φ : Y ⇀ X`,
-with a manifold structure for which the canonical maps `ι_X : X → Z` and `ι_Y : Y → Z` are local
-diffeomorphisms. Two smooth two-forms `α` on `X` and `β` on `Y` with `Φ^* α = β` on the source of
-`Φ` glue to a smooth two-form on `Z` (`PartialDiffeomorph.glueForm`). Nondegeneracy is a pointwise
-condition, the canonical maps are local diffeomorphisms and together they cover `Z`, so the glued
-form is nondegenerate exactly when `α` and `β` are
-(`PartialDiffeomorph.isNondegenerate_glueForm_iff`). Since closedness also glues
-(`PartialDiffeomorph.isClosed_glueForm_iff`), the glued form is symplectic exactly when `α` and
-`β` are (`PartialDiffeomorph.isSymplectic_glueForm_iff`).
+Let $`Z` be the gluing of two manifolds $`X` and $`Y` along a partial diffeomorphism
+$`\Phi : Y \rightharpoonup X`, with a manifold structure for which the canonical maps
+$`\iota_X : X \to Z` and $`\iota_Y : Y \to Z` are local diffeomorphisms. Two smooth two-forms
+$`\alpha` on $`X` and $`\beta` on $`Y` with $`\Phi^* \alpha = \beta` on the source of $`\Phi` glue
+to a smooth two-form on $`Z` ({name}`PartialDiffeomorph.glueForm`). Nondegeneracy is a pointwise
+condition, the canonical maps are local diffeomorphisms and together they cover $`Z`, so the glued
+form is nondegenerate exactly when $`\alpha` and $`\beta` are
+({forward}`PartialDiffeomorph.isNondegenerate_glueForm_iff`). Since closedness also glues
+({name}`PartialDiffeomorph.isClosed_glueForm_iff`), the glued form is symplectic exactly when
+$`\alpha` and $`\beta` are ({forward}`PartialDiffeomorph.isSymplectic_glueForm_iff`).
 
-For the completion of a Liouville domain `W`, glued from the interior of `W` and the cylinder over
+For the completion of a Liouville domain $`W`, glued from the interior of $`W` and the cylinder over
 its boundary along the Liouville flow, this makes the exterior derivative of the glued primitive a
-symplectic form: by `PartialDiffeomorph.mextDerivₗ_glueForm` it is the gluing of the symplectic
-form of `W` and of the symplectic form `d(eᵗ λ|_{∂W})` of the symplectization of the contact
-boundary (`TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`).
+symplectic form: by {name}`PartialDiffeomorph.mextDerivₗ_glueForm` it is the gluing of the
+symplectic form of $`W` and of the symplectic form $`d(e^t \lambda|_{\partial W})` of the
+symplectization of the contact boundary
+({name (scope := "TauCeti.Geometry.Contact.Symplectization.Basic")}`TauCeti.SmoothForm.isSymplectic_mextDerivₗ_symplectization_iff`).
 
 ## Main results
 
-* `PartialDiffeomorph.isNondegenerate_glueForm_iff`: the glued two-form is nondegenerate exactly
+* {forward}`PartialDiffeomorph.isNondegenerate_glueForm_iff`: the glued two-form is nondegenerate
+  exactly when both forms are.
+* {forward}`PartialDiffeomorph.isSymplectic_glueForm_iff`: the glued two-form is symplectic exactly
   when both forms are.
-* `PartialDiffeomorph.isSymplectic_glueForm_iff`: the glued two-form is symplectic exactly when
-  both forms are.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   §2(a) (the completion of a Liouville domain).
 -/
 
@@ -63,7 +68,7 @@ variable {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y] [ChartedSpace 
   {α : SmoothTwoForm I X} {β : SmoothTwoForm I Y}
   {hαβ : ∀ y ∈ Φ.source, mpullback I I Φ α.val y = β.val y}
 
-/-- **The glued two-form is nondegenerate exactly when both forms are.** -/
+/-- *The glued two-form is nondegenerate exactly when both forms are.* -/
 @[simp]
 theorem isNondegenerate_glueForm_iff :
     SmoothTwoForm.IsNondegenerate (Φ.glueForm hl hr α β hαβ) ↔
@@ -79,7 +84,7 @@ theorem isNondegenerate_glueForm_iff :
   · exact hl.eq_zero_of_isNondegenerate_mpullback (by rwa [mpullback_glueInl_glueForm]) x v hv
   · exact hr.eq_zero_of_isNondegenerate_mpullback (by rwa [mpullback_glueInr_glueForm]) y v hv
 
-/-- **The glued two-form is symplectic exactly when both forms are.** -/
+/-- *The glued two-form is symplectic exactly when both forms are.* -/
 @[simp]
 theorem isSymplectic_glueForm_iff :
     SmoothTwoForm.IsSymplectic (Φ.glueForm hl hr α β hαβ) ↔

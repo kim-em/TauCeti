@@ -10,75 +10,82 @@ public import TauCeti.Geometry.Symplectic.Liouville.Graph.Basic
 public import TauCeti.Geometry.Symplectic.Liouville.Retraction
 public import TauCeti.Topology.Homotopy.DeformationRetract
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The domain bounded by a Liouville graph
 
-Let `M` be a completion of the Liouville domain `W` (`TauCeti.IsLiouvilleCompletion`), with
-Liouville field `Z`, Liouville flow `ψ` and radial coordinate `r`
-(`TauCeti.liouvilleRadialCoordinate`), and let `π` be the Liouville retraction
-(`TauCeti.liouvilleRetraction`), which sends a point of the cylindrical end `M \ int W` to the
-boundary point of its Liouville trajectory and is the identity on `W`.
+Let $`M` be a completion of the Liouville domain $`W` ({name}`TauCeti.IsLiouvilleCompletion`), with
+Liouville field $`Z`, Liouville flow $`\psi` and radial coordinate $`r`
+({name}`TauCeti.liouvilleRadialCoordinate`), and let $`\pi` be the Liouville retraction
+({name}`TauCeti.liouvilleRetraction`), which sends a point of the cylindrical end
+$`M \setminus \operatorname{int} W` to the boundary point of its Liouville trajectory and is the
+identity on $`W`.
 
-For a function `f` on `M`, positive on `W`, the **Liouville domain function**
-(`TauCeti.liouvilleDomainFunction`) is
+For a function $`f` on $`M`, positive on $`W`, the *Liouville domain function*
+({forward}`TauCeti.liouvilleDomainFunction`) is
 
-`F(x) = r(x) / f(π(x))`.
+$`F(x) = r(x) / f(\pi(x))`.
 
-On the cylindrical end, in the coordinates `(r, y) ↦ ψ_{log r}(y)` of the symplectization of `∂W`,
-it is `r / f(y)`: the Liouville flow multiplies it by `e^t`
-(`TauCeti.IsLiouvilleCompletion.liouvilleDomainFunction_flowOf_of_notMem_interior`), and the
-Liouville field differentiates it to itself
-(`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleDomainFunction_apply`). Its level `1` meets the
-end in the Liouville graph `y ↦ ψ_{log f(y)}(y)` of `f` over `∂W` (`TauCeti.liouvilleGraph`). If
-`f` is continuous on `W` and greater than `1` there, then:
+On the cylindrical end, in the coordinates $`(r, y) \mapsto \psi_{\log r}(y)` of the symplectization
+of $`\partial W`, it is $`r / f(y)`: the Liouville flow multiplies it by $`e^t`
+({forward}`TauCeti.IsLiouvilleCompletion.liouvilleDomainFunction_flowOf_of_notMem_interior`), and
+the Liouville field differentiates it to itself
+({forward}`TauCeti.IsLiouvilleCompletion.mvfderiv_liouvilleDomainFunction_apply`). Its level $`1`
+meets the end in the Liouville graph $`y \mapsto \psi_{\log f(y)}(y)` of $`f` over $`\partial W`
+({name}`TauCeti.liouvilleGraph`). If $`f` is continuous on $`W` and greater than $`1` there, then:
 
-* the level `{F = 1}` is exactly the Liouville graph of `f` over `∂W`
-  (`TauCeti.IsLiouvilleCompletion.setOf_liouvilleDomainFunction_eq_one`), and it is the frontier of
-  the sublevel set `{F ≤ 1}`
-  (`TauCeti.IsLiouvilleCompletion.frontier_setOf_liouvilleDomainFunction_le`), whose interior is
-  `{F < 1}` (`TauCeti.IsLiouvilleCompletion.interior_setOf_liouvilleDomainFunction_le`) and
-  contains `W` (`TauCeti.IsLiouvilleCompletion.subset_interior_setOf_liouvilleDomainFunction_le`);
-* all sublevel sets of `F` are compact
-  (`TauCeti.IsLiouvilleCompletion.isCompact_setOf_liouvilleDomainFunction_le`), and the deformation
-  retraction onto `W` does not increase `F`
-  (`TauCeti.IsLiouvilleCompletion.liouvilleDomainFunction_liouvilleRetractionHomotopy_le`), so it
-  restricts to a deformation retraction of `{F ≤ 1}` and of `{F < 1}` onto `W`
-  (`TauCeti.IsLiouvilleCompletion.liouvilleGraphSublevelHomotopy`,
-  `TauCeti.IsLiouvilleCompletion.liouvilleGraphStrictSublevelHomotopy`);
-* when `f` is moreover smooth along `∂W`, the sublevel set `{F ≤ 1}` is a Liouville domain for
-  the same form and primitive
-  (`TauCeti.IsLiouvilleCompletion.isLiouvilleDomain_setOf_liouvilleDomainFunction_le`);
-* when `f` is differentiable along `∂W`, the logarithm `log F` is translated by the Liouville flow
-  near its level `0`, so the contact-type argument applies to the graph: if this level has the
-  contractible almost existence property in `U`, then the graph carries a closed characteristic
-  contractible in `ψ_t(U)` for some time `t`
-  (`IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction`).
+* the level $`\{F = 1\}` is exactly the Liouville graph of $`f` over $`\partial W`
+  ({forward}`TauCeti.IsLiouvilleCompletion.setOf_liouvilleDomainFunction_eq_one`), and it is the
+  frontier of the sublevel set $`\{F \le 1\}`
+  ({forward}`TauCeti.IsLiouvilleCompletion.frontier_setOf_liouvilleDomainFunction_le`), whose
+  interior is $`\{F < 1\}`
+  ({forward}`TauCeti.IsLiouvilleCompletion.interior_setOf_liouvilleDomainFunction_le`) and contains
+  $`W` ({forward}`TauCeti.IsLiouvilleCompletion.subset_interior_setOf_liouvilleDomainFunction_le`);
+* all sublevel sets of $`F` are compact
+  ({forward}`TauCeti.IsLiouvilleCompletion.isCompact_setOf_liouvilleDomainFunction_le`), and the
+  deformation retraction onto $`W` does not increase $`F`
+  ({forward}`TauCeti.IsLiouvilleCompletion.liouvilleDomainFunction_liouvilleRetractionHomotopy_le`),
+  so it restricts to a deformation retraction of $`\{F \le 1\}` and of $`\{F < 1\}` onto $`W`
+  ({forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphSublevelHomotopy`,
+  {forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphStrictSublevelHomotopy`);
+* when $`f` is moreover smooth along $`\partial W`, the sublevel set $`\{F \le 1\}` is a Liouville
+  domain for the same form and primitive
+  ({forward}`TauCeti.IsLiouvilleCompletion.isLiouvilleDomain_setOf_liouvilleDomainFunction_le`);
+* when $`f` is differentiable along $`\partial W`, the logarithm $`\log F` is translated by the
+  Liouville flow near its level $`0`, so the contact-type argument applies to the graph: if this
+  level has the contractible almost existence property in $`U`, then the graph carries a closed
+  characteristic contractible in $`\psi_t(U)` for some time $`t`
+  ({forward (full := TauCeti.IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction)}`IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction`).
 
-The graph pulls the primitive back to `f` times its restriction to `∂W`
-(`TauCeti.mpullback_liouvilleGraph_apply`), so the primitive restricts on the boundary of this
-domain to the contact form `f α|∂W`. This is the graph construction of Barraud, Damian, Humilière
-and Oancea in their proof of Corollary E: the domain `{F < 1}`, which contains `W` and retracts
-onto it, is bounded by a regular level of a function with compact sublevel sets that equals `r / f`
-on the cylindrical end. The matching of the closed characteristics of the graph with the closed
-Reeb orbits of `f α|∂W`, which that proof also uses, is not part of this file.
+The graph pulls the primitive back to $`f` times its restriction to $`\partial W`
+({name}`TauCeti.mpullback_liouvilleGraph_apply`), so the primitive restricts on the boundary of this
+domain to the contact form $`f \alpha|\partial W`. This is the graph construction of Barraud,
+Damian, Humilière and Oancea in their proof of Corollary E: the domain $`\{F < 1\}`, which contains
+$`W` and retracts onto it, is bounded by a regular level of a function with compact sublevel sets
+that equals $`r / f` on the cylindrical end. The matching of the closed characteristics of the graph
+with the closed Reeb orbits of $`f \alpha|\partial W`, which that proof also uses, is not part of
+this file.
 
 ## Main definitions
 
-* `TauCeti.liouvilleDomainFunction Z W f`: the function `x ↦ r(x) / f(π(x))`.
-* `TauCeti.IsLiouvilleCompletion.liouvilleGraphSublevelHomotopy`,
-  `TauCeti.IsLiouvilleCompletion.liouvilleGraphStrictSublevelHomotopy`: the deformation
-  retractions of the sublevel sets `{F ≤ c}` and `{F < c}`.
+* {forward}`TauCeti.liouvilleDomainFunction` applied to $`Z`, $`W` and $`f`: the function
+  $`x \mapsto r(x) / f(\pi(x))`.
+* {forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphSublevelHomotopy`,
+  {forward}`TauCeti.IsLiouvilleCompletion.liouvilleGraphStrictSublevelHomotopy`: the deformation
+  retractions of the sublevel sets $`\{F \le c\}` and $`\{F < c\}`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.isLiouvilleDomain_setOf_liouvilleDomainFunction_le`: the domain
-  bounded by a Liouville graph is a Liouville domain.
-* `TauCeti.IsLiouvilleCompletion.frontier_setOf_liouvilleDomainFunction_le`: its boundary is the
-  graph.
-* `TauCeti.IsLiouvilleCompletion.isCompact_setOf_liouvilleDomainFunction_le`: the graph function
-  has compact sublevel sets.
-* `IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction`:
+* {forward}`TauCeti.IsLiouvilleCompletion.isLiouvilleDomain_setOf_liouvilleDomainFunction_le`: the
+  domain bounded by a Liouville graph is a Liouville domain.
+* {forward}`TauCeti.IsLiouvilleCompletion.frontier_setOf_liouvilleDomainFunction_le`: its boundary
+  is the graph.
+* {forward}`TauCeti.IsLiouvilleCompletion.isCompact_setOf_liouvilleDomainFunction_le`: the graph
+  function has compact sublevel sets.
+* {forward (full := TauCeti.IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction)}`IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction`:
   almost existence near the graph gives a closed characteristic on the graph.
 
 ## References
@@ -99,13 +106,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Z : (x : M) → TangentSpace I x} {W : Set M} {f : M → ℝ}
 
 variable (Z W f) in
-/-- The **Liouville domain function** of `f` on a completion of the Liouville domain `W` with
-Liouville field `Z`: the radial coordinate divided by the value of `f` at the Liouville
-retraction. On the cylindrical end it is `r / f(y)` at the point `ψ_{log r}(y)`, `y ∈ ∂W`, so for
-`f > 1` on `W` its level `1` is the Liouville graph of `f` over `∂W`
-(`TauCeti.IsLiouvilleCompletion.setOf_liouvilleDomainFunction_eq_one`). It is the analogue of
-`TauCeti.liouvilleGraphFunction`, which is parametrized by the boundary rather than through the
-Liouville retraction. -/
+/-- The *Liouville domain function* of {lean}`f` on a completion of the Liouville domain {lean}`W`
+with Liouville field {lean}`Z`: the radial coordinate divided by the value of {lean}`f` at the
+Liouville retraction. On the cylindrical end it is $`r / f(y)` at the point $`\psi_{\log r}(y)`,
+$`y \in \partial W`, so for $`f > 1` on {lean}`W` its level $`1` is the Liouville graph of {lean}`f`
+over $`\partial W` ({forward}`TauCeti.IsLiouvilleCompletion.setOf_liouvilleDomainFunction_eq_one`).
+It is the analogue of
+{name (scope := "TauCeti.Geometry.Symplectic.Liouville.Graph.Level")}`TauCeti.liouvilleGraphFunction`,
+which is parametrized by the boundary rather than through the Liouville retraction. -/
 noncomputable def liouvilleDomainFunction (x : M) : ℝ :=
   liouvilleRadialCoordinate Z W x / f (liouvilleRetraction Z W x)
 
@@ -126,15 +134,15 @@ section GraphFunction
 variable (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
 include h hZ
 
-/-- On the Liouville domain, the Liouville domain function of `f` is `1 / f`. -/
+/-- On the Liouville domain, the Liouville domain function of {lean}`f` is $`1 / f`. -/
 theorem liouvilleDomainFunction_of_mem (hx : x ∈ W) :
     liouvilleDomainFunction Z W f x = (f x)⁻¹ := by
   rw [liouvilleDomainFunction_apply, h.liouvilleRetraction_of_mem hZ hx,
     (h.liouvilleRadialCoordinate_eq_one_iff hZ).2 hx, one_div]
 
-/-- **The Liouville flow rescales the Liouville domain function** on the cylindrical end: if `x`
-lies outside the interior of the Liouville domain and `0 ≤ log r(x) + t`, then
-`F(ψ_t x) = e^t F(x)`. -/
+/-- *The Liouville flow rescales the Liouville domain function* on the cylindrical end: if {lean}`x`
+lies outside the interior of the Liouville domain and $`0 \le \log r(x) + t`, then
+$`F(\psi_t x) = e^t F(x)`. -/
 theorem liouvilleDomainFunction_flowOf_of_notMem_interior (hx : x ∉ interior W)
     (ht : 0 ≤ Real.log (liouvilleRadialCoordinate Z W x) + t) :
     liouvilleDomainFunction Z W f (flowOf Z t x) =
@@ -147,8 +155,9 @@ theorem liouvilleDomainFunction_flowOf_of_notMem_interior (hx : x ∉ interior W
   rw [liouvilleDomainFunction_apply, liouvilleDomainFunction_apply, hr,
     h.liouvilleRetraction_flowOf_of_notMem_interior hZ hx ht, mul_div_assoc]
 
-/-- **The Liouville graph lies on the level `1`.** At the point of the Liouville graph of `f` over a
-boundary point `y` with `f(y) ≥ 1`, the Liouville domain function of `f` is `1`. -/
+/-- *The Liouville graph lies on the level $`1`.* At the point of the Liouville graph of {lean}`f`
+over a boundary point {lean}`y` with $`f(y) \ge 1`, the Liouville domain function of {lean}`f` is
+$`1`. -/
 theorem liouvilleDomainFunction_liouvilleGraph (hy : y ∈ frontier W) (hfy : 1 ≤ f y) :
     liouvilleDomainFunction Z W f (liouvilleGraph Z id f y) = 1 := by
   have hpos : 0 < f y := zero_lt_one.trans_le hfy
@@ -164,8 +173,8 @@ theorem continuous_liouvilleDomainFunction (hf : ContinuousOn f W) (hf₀ : ∀ 
     (hf.comp_continuous (h.continuous_liouvilleRetraction hZ) (h.liouvilleRetraction_mem hZ))
     fun x ↦ hf₀ _ (h.liouvilleRetraction_mem hZ x)
 
-/-- The Liouville domain function is `C^n` at every point outside the Liouville domain whose
-retraction is a point where `f` is `C^n` and nonzero. -/
+/-- The Liouville domain function is $`C^n` at every point outside the Liouville domain whose
+retraction is a point where {lean}`f` is $`C^n` and nonzero. -/
 theorem contMDiffAt_liouvilleDomainFunction {n : ℕ∞} (hx : x ∉ W)
     (hf : ContMDiffAt I 𝓘(ℝ) n f (liouvilleRetraction Z W x))
     (hf₀ : f (liouvilleRetraction Z W x) ≠ 0) :
@@ -174,7 +183,7 @@ theorem contMDiffAt_liouvilleDomainFunction {n : ℕ∞} (hx : x ∉ W)
     (hf.comp x ((h.contMDiffAt_liouvilleRetraction hZ hx).of_le (by exact_mod_cast le_top))) hf₀
 
 /-- The Liouville domain function is differentiable at every point outside the Liouville domain
-whose retraction is a point where `f` is differentiable and nonzero. -/
+whose retraction is a point where {lean}`f` is differentiable and nonzero. -/
 theorem mdifferentiableAt_liouvilleDomainFunction (hx : x ∉ W)
     (hf : MDifferentiableAt I 𝓘(ℝ) f (liouvilleRetraction Z W x))
     (hf₀ : f (liouvilleRetraction Z W x) ≠ 0) :
@@ -186,9 +195,9 @@ theorem mdifferentiableAt_liouvilleDomainFunction (hx : x ∉ W)
     (((h.contMDiffAt_liouvilleRadialCoordinate hZ hx).mdifferentiableAt (by simp)).prodMk_space
       (hf.comp x ((h.contMDiffAt_liouvilleRetraction hZ hx).mdifferentiableAt (by simp))))
 
-/-- **The Liouville field differentiates the Liouville domain function to itself** outside the
-Liouville domain, `dF(Z) = F`, at a point whose retraction is a point where `f` is
-differentiable. -/
+/-- *The Liouville field differentiates the Liouville domain function to itself* outside the
+Liouville domain, $`\operatorname{dF}(Z) = F`, at a point whose retraction is a point where
+{lean}`f` is differentiable. -/
 theorem mvfderiv_liouvilleDomainFunction_apply (hx : x ∉ W)
     (hf : MDifferentiableAt I 𝓘(ℝ) f (liouvilleRetraction Z W x)) :
     mvfderiv I (liouvilleDomainFunction Z W f) x (Z x) = liouvilleDomainFunction Z W f x := by
@@ -211,7 +220,7 @@ theorem mvfderiv_liouvilleDomainFunction_apply (hx : x ∉ W)
   exact h.liouvilleDomainFunction_flowOf_of_notMem_interior hZ (fun hi ↦ hx (interior_subset hi))
     (by linarith [mem_Ioi.1 hs])
 
-/-- **The sublevel sets of a Liouville domain function are compact**, when `f` is continuous and
+/-- *The sublevel sets of a Liouville domain function are compact*, when {lean}`f` is continuous and
 positive on the Liouville domain: they lie in sublevel sets of the radial coordinate. -/
 theorem isCompact_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
     (hf₀ : ∀ x ∈ W, 0 < f x) (c : ℝ) :
@@ -228,9 +237,9 @@ theorem isCompact_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
   exact hx.trans ((mul_le_mul_of_nonneg_right (le_max_left c 0) hfx.le).trans
     (mul_le_mul_of_nonneg_left hfB (le_max_right c 0)))
 
-/-- **The Liouville deformation retraction does not increase the Liouville domain function**, when
-`f` is nonnegative on the Liouville domain. So it maps every sublevel set `{F ≤ c}` and every strict
-sublevel set `{F < c}` into itself. -/
+/-- *The Liouville deformation retraction does not increase the Liouville domain function*, when
+{lean}`f` is nonnegative on the Liouville domain. So it maps every sublevel set $`\{F \le c\}` and
+every strict sublevel set $`\{F < c\}` into itself. -/
 theorem liouvilleDomainFunction_liouvilleRetractionHomotopy_le (hf₀ : ∀ x ∈ W, 0 ≤ f x)
     (p : unitInterval × M) :
     liouvilleDomainFunction Z W f (h.liouvilleRetractionHomotopy hZ p) ≤
@@ -244,10 +253,10 @@ theorem liouvilleDomainFunction_liouvilleRetractionHomotopy_le (hf₀ : ∀ x �
   exact mul_le_of_le_one_left (Real.log_nonneg (one_le_liouvilleRadialCoordinate Z W p.2))
     (sub_le_self _ (unitInterval.nonneg p.1))
 
-/-- **The deformation retraction of a sublevel set of a Liouville domain function.** When `f` is
-nonnegative on the Liouville domain `W`, the Liouville deformation retraction maps the sublevel set
-`{F ≤ c}` into itself, and restricts there to a homotopy from the identity to the Liouville
-retraction, relative to the points of `W`. -/
+/-- *The deformation retraction of a sublevel set of a Liouville domain function.* When {lean}`f` is
+nonnegative on the Liouville domain {lean}`W`, the Liouville deformation retraction maps the
+sublevel set $`\{F \le c\}` into itself, and restricts there to a homotopy from the identity to the
+Liouville retraction, relative to the points of {lean}`W`. -/
 noncomputable def liouvilleGraphSublevelHomotopy (hf₀ : ∀ x ∈ W, 0 ≤ f x) (c : ℝ) :
     ContinuousMap.HomotopyRel (ContinuousMap.id {x | liouvilleDomainFunction Z W f x ≤ c})
       ((h.liouvilleRetractionHomotopy hZ).restrictInvariantEnd fun s x hx ↦
@@ -262,10 +271,10 @@ theorem coe_liouvilleGraphSublevelHomotopy_apply (hf₀ : ∀ x ∈ W, 0 ≤ f x
       h.liouvilleRetractionHomotopy hZ (p.1, p.2) :=
   ContinuousMap.HomotopyRel.coe_restrictInvariant_apply _ _ p
 
-/-- **The deformation retraction of a strict sublevel set of a Liouville domain function.** When `f`
-is nonnegative on the Liouville domain `W`, the Liouville deformation retraction maps the strict
-sublevel set `{F < c}` into itself, and restricts there to a homotopy from the identity to the
-Liouville retraction, relative to the points of `W`. -/
+/-- *The deformation retraction of a strict sublevel set of a Liouville domain function.* When
+{lean}`f` is nonnegative on the Liouville domain {lean}`W`, the Liouville deformation retraction
+maps the strict sublevel set $`\{F < c\}` into itself, and restricts there to a homotopy from the
+identity to the Liouville retraction, relative to the points of {lean}`W`. -/
 noncomputable def liouvilleGraphStrictSublevelHomotopy (hf₀ : ∀ x ∈ W, 0 ≤ f x) (c : ℝ) :
     ContinuousMap.HomotopyRel (ContinuousMap.id {x | liouvilleDomainFunction Z W f x < c})
       ((h.liouvilleRetractionHomotopy hZ).restrictInvariantEnd fun s x hx ↦
@@ -289,19 +298,19 @@ section Domain
 variable (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val)
 include h hZ
 
-/-- If `f > 1` on the Liouville domain, the Liouville domain function is less than `1` there. -/
+/-- If $`f > 1` on the Liouville domain, the Liouville domain function is less than $`1` there. -/
 private theorem liouvilleDomainFunction_lt_one_of_mem (hf1 : ∀ x ∈ W, 1 < f x) (hx : x ∈ W) :
     liouvilleDomainFunction Z W f x < 1 := by
   rw [h.liouvilleDomainFunction_of_mem hZ hx]
   exact inv_lt_one_of_one_lt₀ (hf1 x hx)
 
-/-- If `f > 1` on the Liouville domain, a point of the level `1` of the Liouville domain function
+/-- If $`f > 1` on the Liouville domain, a point of the level $`1` of the Liouville domain function
 lies outside the Liouville domain. -/
 private theorem notMem_of_liouvilleDomainFunction_eq_one (hf1 : ∀ x ∈ W, 1 < f x)
     (hx : liouvilleDomainFunction Z W f x = 1) : x ∉ W :=
   fun hxW ↦ (h.liouvilleDomainFunction_lt_one_of_mem hZ hf1 hxW).ne hx
 
-/-- If `f > 1` on the Liouville domain, a point of the level `1` of the Liouville domain function
+/-- If $`f > 1` on the Liouville domain, a point of the level $`1` of the Liouville domain function
 retracts to the boundary of the Liouville domain. -/
 private theorem liouvilleRetraction_mem_frontier_of_liouvilleDomainFunction_eq_one
     (hf1 : ∀ x ∈ W, 1 < f x) (hx : liouvilleDomainFunction Z W f x = 1) :
@@ -309,15 +318,16 @@ private theorem liouvilleRetraction_mem_frontier_of_liouvilleDomainFunction_eq_o
   h.liouvilleRetraction_mem_frontier hZ fun hi ↦
     h.notMem_of_liouvilleDomainFunction_eq_one hZ hf1 hx (interior_subset hi)
 
-/-- If `f` is continuous on the Liouville domain and greater than `1` there, the Liouville graph
-function is continuous. -/
+/-- If {lean}`f` is continuous on the Liouville domain and greater than $`1` there, the Liouville
+graph function is continuous. -/
 private theorem continuous_liouvilleDomainFunction_of_one_lt (hf : ContinuousOn f W)
     (hf1 : ∀ x ∈ W, 1 < f x) : Continuous (liouvilleDomainFunction Z W f) :=
   h.continuous_liouvilleDomainFunction hZ hf fun x hx ↦ (zero_lt_one.trans (hf1 x hx)).ne'
 
-/-- **The level `1` of a Liouville domain function is the Liouville graph.** If `f > 1` on the
-Liouville domain `W`, the points where the Liouville domain function of `f` equals `1` are exactly
-the points `ψ_{log f(y)}(y)` of the Liouville graph of `f` over the boundary of `W`. -/
+/-- *The level $`1` of a Liouville domain function is the Liouville graph.* If $`f > 1` on the
+Liouville domain {lean}`W`, the points where the Liouville domain function of {lean}`f` equals $`1`
+are exactly the points $`\psi_{\log f(y)}(y)` of the Liouville graph of {lean}`f` over the boundary
+of {lean}`W`. -/
 theorem setOf_liouvilleDomainFunction_eq_one (hf1 : ∀ x ∈ W, 1 < f x) :
     {x | liouvilleDomainFunction Z W f x = 1} = liouvilleGraph Z id f '' frontier W := by
   refine Subset.antisymm (fun x (hx : _ = 1) ↦ ?_) ?_
@@ -333,11 +343,11 @@ theorem setOf_liouvilleDomainFunction_eq_one (hf1 : ∀ x ∈ W, 1 < f x) :
     exact h.liouvilleDomainFunction_liouvilleGraph hZ hy
       (hf1 y (h.isClosed.frontier_subset hy)).le
 
-/-- **The boundary of the domain bounded by a Liouville graph is the graph.** If `f` is continuous
-on the Liouville domain `W` and greater than `1` there, the frontier of the sublevel set `{F ≤ 1}`
-of the Liouville domain function is its level `1`, the Liouville graph of `f` over the boundary of
-`W`: the Liouville flow multiplies `F` by `e^t`, so it pushes every point of the level out of the
-sublevel set. -/
+/-- *The boundary of the domain bounded by a Liouville graph is the graph.* If {lean}`f` is
+continuous on the Liouville domain {lean}`W` and greater than $`1` there, the frontier of the
+sublevel set $`\{F \le 1\}` of the Liouville domain function is its level $`1`, the Liouville graph
+of {lean}`f` over the boundary of {lean}`W`: the Liouville flow multiplies $`F` by $`e^t`, so it
+pushes every point of the level out of the sublevel set. -/
 theorem frontier_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
     (hf1 : ∀ x ∈ W, 1 < f x) :
     frontier {x | liouvilleDomainFunction Z W f x ≤ 1} = liouvilleGraph Z id f '' frontier W := by
@@ -361,9 +371,9 @@ theorem frontier_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
       (by linarith), hx, mul_one]
   exact Real.one_lt_exp_iff.2 ht
 
-/-- **The interior of the domain bounded by a Liouville graph** is the strict sublevel set
-`{F < 1}` of the Liouville domain function, if `f` is continuous on the Liouville domain and
-greater than `1` there. -/
+/-- *The interior of the domain bounded by a Liouville graph* is the strict sublevel set
+$`\{F < 1\}` of the Liouville domain function, if {lean}`f` is continuous on the Liouville domain
+and greater than $`1` there. -/
 theorem interior_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
     (hf1 : ∀ x ∈ W, 1 < f x) :
     interior {x | liouvilleDomainFunction Z W f x ≤ 1} =
@@ -373,19 +383,19 @@ theorem interior_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
   ext x
   simp [lt_iff_le_and_ne]
 
-/-- **The domain bounded by a Liouville graph contains the Liouville domain in its interior**, when
-`f` is continuous on the Liouville domain and greater than `1` there. -/
+/-- *The domain bounded by a Liouville graph contains the Liouville domain in its interior*, when
+{lean}`f` is continuous on the Liouville domain and greater than $`1` there. -/
 theorem subset_interior_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
     (hf1 : ∀ x ∈ W, 1 < f x) : W ⊆ interior {x | liouvilleDomainFunction Z W f x ≤ 1} :=
   fun _ hx ↦ interior_maximal (fun _ hy ↦ le_of_lt hy)
     (isOpen_lt (h.continuous_liouvilleDomainFunction_of_one_lt hZ hf hf1) continuous_const)
     (h.liouvilleDomainFunction_lt_one_of_mem hZ hf1 hx)
 
-/-- **The domain bounded by a Liouville graph is a Liouville domain.** Let `M` be a completion of
-the Liouville domain `W` and let `f` be continuous on `W`, smooth along its boundary and
-greater than `1` on `W`. Then the sublevel set `{F ≤ 1}` of the Liouville domain function of `f`,
-bounded by the Liouville graph of `f` over the boundary of `W`, is a Liouville domain for the same
-form and primitive. -/
+/-- *The domain bounded by a Liouville graph is a Liouville domain.* Let {lean}`M` be a completion
+of the Liouville domain {lean}`W` and let {lean}`f` be continuous on {lean}`W`, smooth along its
+boundary and greater than $`1` on {lean}`W`. Then the sublevel set $`\{F \le 1\}` of the Liouville
+domain function of {lean}`f`, bounded by the Liouville graph of {lean}`f` over the boundary of
+{lean}`W`, is a Liouville domain for the same form and primitive. -/
 theorem isLiouvilleDomain_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f W)
     (hfs : ∀ y ∈ frontier W, ContMDiffAt I 𝓘(ℝ) (⊤ : ℕ∞) f y) (hf1 : ∀ x ∈ W, 1 < f x) :
     IsLiouvilleDomain ω α {x | liouvilleDomainFunction Z W f x ≤ 1} := by
@@ -405,12 +415,13 @@ theorem isLiouvilleDomain_setOf_liouvilleDomainFunction_le (hf : ContinuousOn f 
     ((hfs _ hπ).mdifferentiableAt (by simp)), hx]
   exact zero_lt_one
 
-/-- **Almost existence gives existence on a Liouville graph.** Let `M` be a completion of the
-Liouville domain `W`, with Liouville flow `ψ`, and let `f` be continuous on `W`, differentiable
-along its boundary and greater than `1` on `W`. The logarithm of the Liouville domain function of
-`f` is translated by the Liouville flow near its level `0`, the Liouville graph of `f` over the
-boundary of `W`. So if this level has the contractible almost existence property in `U`, then it
-carries a closed characteristic contractible in `ψ_t(U)` for some time `t`. -/
+/-- *Almost existence gives existence on a Liouville graph.* Let {lean}`M` be a completion of the
+Liouville domain {lean}`W`, with Liouville flow $`\psi`, and let {lean}`f` be continuous on
+{lean}`W`, differentiable along its boundary and greater than $`1` on {lean}`W`. The logarithm of
+the Liouville domain function of {lean}`f` is translated by the Liouville flow near its level $`0`,
+the Liouville graph of {lean}`f` over the boundary of {lean}`W`. So if this level has the
+contractible almost existence property in {lean}`U`, then it carries a closed characteristic
+contractible in $`\psi_t(U)` for some time $`t`. -/
 theorem exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction
     (hf : ContinuousOn f W) (hfs : ∀ y ∈ frontier W, MDifferentiableAt I 𝓘(ℝ) f y)
     (hf1 : ∀ x ∈ W, 1 < f x) {U : Set M}
@@ -461,11 +472,11 @@ theorem exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction
       h.isNondegenerate (h.isCompleteVectorField hZ) (h.contMDiff_of_interior_eq hZ) hε hF hFZ hae
   exact ⟨t, ht⟩
 
-/-- **Almost existence gives existence on a Liouville graph**, for contractibility in the
-completion: under the hypotheses of
-`IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction`, if
-the level `0` of `log F` has the contractible almost existence property in `M`, then the
-Liouville graph of `f` carries a closed characteristic contractible in `M`. -/
+/-- *Almost existence gives existence on a Liouville graph*, for contractibility in the completion:
+under the hypotheses of
+{name}`IsLiouvilleCompletion.exists_hasContractibleClosedCharacteristic_log_liouvilleDomainFunction`,
+if the level $`0` of $`\log F` has the contractible almost existence property in {lean}`M`, then the
+Liouville graph of {lean}`f` carries a closed characteristic contractible in {lean}`M`. -/
 theorem hasContractibleClosedCharacteristic_univ_log_liouvilleDomainFunction
     (hf : ContinuousOn f W) (hfs : ∀ y ∈ frontier W, MDifferentiableAt I 𝓘(ℝ) f y)
     (hf1 : ∀ x ∈ W, 1 < f x)

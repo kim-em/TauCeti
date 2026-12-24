@@ -7,62 +7,70 @@ module
 
 public import TauCeti.Geometry.Symplectic.Liouville.Graph.Basic
 public import TauCeti.Topology.Homotopy.DeformationRetract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The region bounded by a Liouville graph
 
-Let `W ⊆ M` be a Liouville domain (`TauCeti.IsLiouvilleDomain`) whose Liouville field `Z` is
-complete, with flow `φ`, and let `ι : S → M` be an injective parametrization of its boundary `∂W`.
-For a function `f > 1` on `S`, the Liouville graph `j_f(s) = φ_{log f(s)}(ι s)`
-(`TauCeti.liouvilleGraph`) is a hypersurface outside `W` on which the primitive restricts to
-`f ι^* α`. The **region bounded by the graph** (`TauCeti.liouvilleGraphRegion`) is
+Let $`W \subseteq M` be a Liouville domain ({name}`TauCeti.IsLiouvilleDomain`) whose Liouville field
+$`Z` is complete, with flow $`\varphi`, and let $`\iota : S \to M` be an injective parametrization
+of its boundary $`\partial W`. For a function $`f > 1` on $`S`, the Liouville graph
+$`j_f(s) = \varphi_{\log f(s)}(\iota s)` ({name}`TauCeti.liouvilleGraph`) is a hypersurface outside
+$`W` on which the primitive restricts to $`f \, \iota^* \alpha`. The *region bounded by the graph*
+({forward}`TauCeti.liouvilleGraphRegion`) is
 
-`U_f = W ∪ {φ_t(ι s) | t < log f(s)}`,
+$`U_f = W \cup \{\varphi_t(\iota s) \mid t < \log f(s)\}`,
 
-the union of `W` with the part of the flow-out of `∂W` below the graph. In the coordinates
-`(r, s) = (eᵗ, s)` of the symplectization `((0, ∞) × ∂W, d(r α|∂W))`, which the Liouville flow
-embeds in `M`, it is `W` together with the points `1 ≤ r < f(s)`.
+the union of $`W` with the part of the flow-out of $`\partial W` below the graph. In the coordinates
+$`(r, s) = (e^t, s)` of the symplectization
+$`((0, \infty) \times \partial W, d(r \alpha|\partial W))`, which the Liouville flow embeds in $`M`,
+it is $`W` together with the points $`1 \le r < f(s)`.
 
 This is the domain of the graph construction of Barraud, Damian, Humilière and Oancea in their
 proof of Corollary E. Their argument applies an almost existence theorem to the hypersurface
-`j_f(S)`, which needs it to bound a relatively compact domain containing `W` that deformation
-retracts onto `W`. We prove these properties:
+$`j_f(S)`, which needs it to bound a relatively compact domain containing $`W` that deformation
+retracts onto $`W`. We prove these properties:
 
 * the graph lies outside the region
-  (`TauCeti.IsLiouvilleDomain.liouvilleGraph_notMem_liouvilleGraphRegion`), since the trajectories
-  through the boundary are disjoint and leave `W` at positive times;
-* the region is open, when `ι` is a smooth injective immersion onto `∂W` of a boundaryless manifold
-  of one dimension less (`TauCeti.IsLiouvilleDomain.isOpen_liouvilleGraphRegion`), because the
-  flow-out `(t, s) ↦ φ_t(ι s)` is then an open embedding of `ℝ × S`;
-* for compact `S`, its closure is the region together with the graph
-  (`TauCeti.IsLiouvilleDomain.closure_liouvilleGraphRegion`), it is relatively compact
-  (`TauCeti.IsLiouvilleDomain.isCompact_closure_liouvilleGraphRegion`), and its frontier is the
-  graph (`TauCeti.IsLiouvilleDomain.frontier_liouvilleGraphRegion`);
-* it deformation retracts onto `W`
-  (`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`), by pulling each point
-  `φ_t(ι s)` with `t > 0` back along its trajectory, `φ_{τ t}(ι s)` for `τ ∈ [0, 1]`, and fixing
-  `W`; so the inclusion of `W` is a homotopy equivalence
-  (`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_homotopyEquiv`).
+  ({forward}`TauCeti.IsLiouvilleDomain.liouvilleGraph_notMem_liouvilleGraphRegion`), since the
+  trajectories through the boundary are disjoint and leave $`W` at positive times;
+* the region is open, when $`\iota` is a smooth injective immersion onto $`\partial W` of a
+  boundaryless manifold of one dimension less
+  ({forward}`TauCeti.IsLiouvilleDomain.isOpen_liouvilleGraphRegion`), because the flow-out
+  $`(t, s) \mapsto \varphi_t(\iota s)` is then an open embedding of $`\mathbb{R} \times S`;
+* for compact $`S`, its closure is the region together with the graph
+  ({forward}`TauCeti.IsLiouvilleDomain.closure_liouvilleGraphRegion`), it is relatively compact
+  ({forward}`TauCeti.IsLiouvilleDomain.isCompact_closure_liouvilleGraphRegion`), and its frontier is
+  the graph ({forward}`TauCeti.IsLiouvilleDomain.frontier_liouvilleGraphRegion`);
+* it deformation retracts onto $`W`
+  ({forward}`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`), by pulling each
+  point $`\varphi_t(\iota s)` with $`t > 0` back along its trajectory, $`\varphi_{\tau t}(\iota s)`
+  for $`\tau \in [0, 1]`, and fixing $`W`; so the inclusion of $`W` is a homotopy equivalence
+  ({forward}`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_homotopyEquiv`).
 
 The proofs use only the point-set description of the flow-out: a trajectory through the boundary
-lies in `W` exactly at nonpositive times
-(`TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier`), and the flow-out is an open
-embedding (`TauCeti.IsLiouvilleDomain.isOpenEmbedding_flowOf_comp`). A smooth function with the
-graph as a regular level is not constructed here.
+lies in $`W` exactly at nonpositive times
+({name}`TauCeti.IsLiouvilleDomain.flowOf_mem_iff_of_mem_frontier`), and the flow-out is an open
+embedding ({name}`TauCeti.IsLiouvilleDomain.isOpenEmbedding_flowOf_comp`). A smooth function with
+the graph as a regular level is not constructed here.
 
 ## Main definitions
 
-* `TauCeti.liouvilleGraphRegion Z W ι f`: the set `W ∪ {φ_t(ι s) | t < log f(s)}`.
+* {forward_lean}`TauCeti.liouvilleGraphRegion Z W ι f`: the set
+  $`W \cup \{\varphi_t(\iota s) \mid t < \log f(s)\}`.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleDomain.isOpen_liouvilleGraphRegion`: the region is open.
-* `TauCeti.IsLiouvilleDomain.closure_liouvilleGraphRegion`,
-  `TauCeti.IsLiouvilleDomain.frontier_liouvilleGraphRegion`: its closure adds the graph, which is
-  its frontier.
-* `TauCeti.IsLiouvilleDomain.isCompact_closure_liouvilleGraphRegion`: it is relatively compact.
-* `TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`: it deformation retracts
-  onto the Liouville domain.
+* {forward}`TauCeti.IsLiouvilleDomain.isOpen_liouvilleGraphRegion`: the region is open.
+* {forward}`TauCeti.IsLiouvilleDomain.closure_liouvilleGraphRegion`,
+  {forward}`TauCeti.IsLiouvilleDomain.frontier_liouvilleGraphRegion`: its closure adds the graph,
+  which is its frontier.
+* {forward}`TauCeti.IsLiouvilleDomain.isCompact_closure_liouvilleGraphRegion`: it is relatively
+  compact.
+* {forward}`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`: it deformation
+  retracts onto the Liouville domain.
 
 ## References
 
@@ -84,12 +92,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {Z : (x : M) → TangentSpace I x} {W : Set M} {S : Type*} {ι : S → M} {f : S → ℝ}
 
 variable (Z W ι f) in
-/-- The **region bounded by the Liouville graph** of `f` over `ι : S → M`: the union of `W` with
-the points `φ_t(ι s)` that the flow `φ` of `Z` reaches from `ι s` before the time `log f(s)` of the
-graph. For a Liouville domain `W` with complete Liouville field, an injective immersion `ι` of a
-compact manifold onto its boundary and `f > 1`, it is an open set bounded by the graph
-(`TauCeti.IsLiouvilleDomain.frontier_liouvilleGraphRegion`) which deformation retracts onto `W`
-(`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`). -/
+/-- The *region bounded by the Liouville graph* of {lean}`f` over $`\iota : S \to M`: the union of
+{lean}`W` with the points $`\varphi_t(\iota s)` that the flow $`\varphi` of {lean}`Z` reaches from
+$`\iota s` before the time $`\log f(s)` of the graph. For a Liouville domain {lean}`W` with complete
+Liouville field, an injective immersion {lean}`ι` of a compact manifold onto its boundary and
+$`f > 1`, it is an open set bounded by the graph
+({forward}`TauCeti.IsLiouvilleDomain.frontier_liouvilleGraphRegion`) which deformation retracts onto
+{lean}`W` ({forward}`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`). -/
 noncomputable def liouvilleGraphRegion : Set M :=
   W ∪ (fun p : ℝ × S ↦ flowOf Z p.1 (ι p.2)) '' {p | p.1 < Real.log (f p.2)}
 
@@ -99,21 +108,21 @@ theorem mem_liouvilleGraphRegion {x : M} :
       x ∈ W ∨ ∃ t s, t < Real.log (f s) ∧ flowOf Z t (ι s) = x := by
   simp only [liouvilleGraphRegion, mem_union, mem_image, mem_ofPred_eq, Prod.exists]
 
-/-- The region bounded by a Liouville graph over `W` contains `W`. -/
+/-- The region bounded by a Liouville graph over {lean}`W` contains {lean}`W`. -/
 theorem subset_liouvilleGraphRegion : W ⊆ liouvilleGraphRegion Z W ι f :=
   subset_union_left
 
-/-- The point `φ_t(ι s)` lies in the region bounded by the Liouville graph of `f` when
-`t < log f(s)`. -/
+/-- The point $`\varphi_t(\iota s)` lies in the region bounded by the Liouville graph of {lean}`f`
+when $`t < \log f(s)`. -/
 theorem flowOf_mem_liouvilleGraphRegion {t : ℝ} {s : S} (ht : t < Real.log (f s)) :
     flowOf Z t (ι s) ∈ liouvilleGraphRegion Z W ι f :=
   mem_liouvilleGraphRegion.2 (Or.inr ⟨t, s, ht, rfl⟩)
 
 /-! ### Set-theoretic description -/
 
-/-- For `f > 1`, the region bounded by a Liouville graph over a parametrization `ι` of the boundary
-of `W` is the interior of `W` together with the flow-out of the times `t < log f(s)`: every
-boundary point `ι s` is the flow-out at the time `0 < log f(s)`. -/
+/-- For $`f > 1`, the region bounded by a Liouville graph over a parametrization {lean}`ι` of the
+boundary of {lean}`W` is the interior of {lean}`W` together with the flow-out of the times
+$`t < \log f(s)`: every boundary point $`\iota s` is the flow-out at the time $`0 < \log f(s)`. -/
 private theorem liouvilleGraphRegion_eq_interior_union (hιW : range ι = frontier W)
     (hf₁ : ∀ s, 1 < f s) :
     liouvilleGraphRegion Z W ι f = interior W ∪
@@ -165,9 +174,9 @@ variable (h : IsLiouvilleDomain ω α W) (hZ : RoughForm.interior Z ω.val = α.
 include h hZ hc
 
 omit [TopologicalSpace S] [FiniteDimensional ℝ E] in
-/-- **The region outside the domain is swept by the flow-out at positive times.** A point of the
-region bounded by a Liouville graph over the boundary of `W` that is not in `W` is `φ_t(ι s)` for a
-time `0 < t < log f(s)`. -/
+/-- *The region outside the domain is swept by the flow-out at positive times.* A point of the
+region bounded by a Liouville graph over the boundary of {lean}`W` that is not in {lean}`W` is
+$`\varphi_t(\iota s)` for a time $`0 < t < \log f(s)`. -/
 theorem exists_flowOf_eq_of_mem_liouvilleGraphRegion (hιW : ∀ s, ι s ∈ frontier W) {x : M}
     (hx : x ∈ liouvilleGraphRegion Z W ι f) (hxW : x ∉ W) :
     ∃ t s, 0 < t ∧ t < Real.log (f s) ∧ flowOf Z t (ι s) = x := by
@@ -177,9 +186,10 @@ theorem exists_flowOf_eq_of_mem_liouvilleGraphRegion (hιW : ∀ s, ι s ∈ fro
       ht, rfl⟩
 
 omit [TopologicalSpace S] [FiniteDimensional ℝ E] in
-/-- **The Liouville graph lies outside the region it bounds.** If `ι` is injective into the
-boundary of `W` and `f s > 1`, then `j_f(s)` is not in the region bounded by the Liouville graph of
-`f`: it is outside `W`, and it lies on the trajectory through `ι s` at the time `log f(s)` itself.
+/-- *The Liouville graph lies outside the region it bounds.* If {lean}`ι` is injective into the
+boundary of {lean}`W` and {lean}`f s > 1`, then $`j_f(s)` is not in the region bounded by the
+Liouville graph of {lean}`f`: it is outside {lean}`W`, and it lies on the trajectory through
+{lean}`ι s` at the time $`\log f(s)` itself.
 -/
 theorem liouvilleGraph_notMem_liouvilleGraphRegion (hιinj : Injective ι)
     (hιW : ∀ s, ι s ∈ frontier W) {s : S} (hfs : 1 < f s) :
@@ -199,11 +209,11 @@ theorem liouvilleGraph_notMem_liouvilleGraphRegion (hιinj : Injective ι)
 variable {E' H' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [ChartedSpace H' S]
 
-/-- **The region bounded by a Liouville graph is open.** Let `ι : S → M` be a smooth injective
-immersion onto the boundary of `W` of a boundaryless manifold of one dimension less, and `f > 1`
-continuous. Then the region bounded by the Liouville graph of `f` is open: it is the interior of
-`W` together with the image of an open set under the flow-out `(t, s) ↦ φ_t(ι s)`, an open
-embedding. -/
+/-- *The region bounded by a Liouville graph is open.* Let $`\iota : S \to M` be a smooth injective
+immersion onto the boundary of {lean}`W` of a boundaryless manifold of one dimension less, and
+$`f > 1` continuous. Then the region bounded by the Liouville graph of {lean}`f` is open: it is the
+interior of {lean}`W` together with the image of an open set under the flow-out
+$`(t, s) \mapsto \varphi_t(\iota s)`, an open embedding. -/
 theorem isOpen_liouvilleGraphRegion [IsManifold J (⊤ : ℕ∞) S] [BoundarylessManifold J S]
     (hι : ContMDiff J I (⊤ : ℕ∞) ι) (himm : ∀ s, Injective (mfderiv J I ι s))
     (hιinj : Injective ι) (hιW : range ι = frontier W) (hdim : finrank ℝ E = finrank ℝ E' + 1)
@@ -216,8 +226,8 @@ theorem isOpen_liouvilleGraphRegion [IsManifold J (⊤ : ℕ∞) S] [Boundaryles
 /-! ### Closure and compactness -/
 
 omit [TopologicalSpace S] [FiniteDimensional ℝ E] in
-/-- The region bounded by a Liouville graph lies in `W` together with the flow-out of the times
-between the boundary and the graph: the flow-out at negative times stays in `W`. -/
+/-- The region bounded by a Liouville graph lies in {lean}`W` together with the flow-out of the
+times between the boundary and the graph: the flow-out at negative times stays in {lean}`W`. -/
 private theorem liouvilleGraphRegion_subset_union (hιW : ∀ s, ι s ∈ frontier W) :
     liouvilleGraphRegion Z W ι f ⊆ W ∪
       (fun p : ℝ × S ↦ flowOf Z p.1 (ι p.2)) '' {p | 0 ≤ p.1 ∧ p.1 ≤ Real.log (f p.2)} := by
@@ -227,10 +237,10 @@ private theorem liouvilleGraphRegion_subset_union (hιW : ∀ s, ι s ∈ fronti
   · exact Or.inl ((h.flowOf_mem_iff_of_mem_frontier hZ hc (hιW s)).2 h0)
   · exact Or.inr ⟨(t, s), ⟨h0.le, ht.le⟩, rfl⟩
 
-/-- **The closure of the region bounded by a Liouville graph adds the graph.** If `S` is compact,
-`ι` is a continuous map into the boundary of `W` and `f` is continuous and nowhere zero, then the
-closure of the region bounded by the Liouville graph of `f` is the region together with the
-graph. -/
+/-- *The closure of the region bounded by a Liouville graph adds the graph.* If {lean}`S` is
+compact, {lean}`ι` is a continuous map into the boundary of {lean}`W` and {lean}`f` is continuous
+and nowhere zero, then the closure of the region bounded by the Liouville graph of {lean}`f` is the
+region together with the graph. -/
 theorem closure_liouvilleGraphRegion [CompactSpace S] (hι : Continuous ι)
     (hιW : ∀ s, ι s ∈ frontier W) (hf : Continuous f) (hf₀ : ∀ s, f s ≠ 0) :
     closure (liouvilleGraphRegion Z W ι f) =
@@ -249,9 +259,9 @@ theorem closure_liouvilleGraphRegion [CompactSpace S] (hι : Continuous ι)
   rintro _ ⟨t, ht, rfl⟩
   exact flowOf_mem_liouvilleGraphRegion ht
 
-/-- **The region bounded by a Liouville graph is relatively compact.** If `S` is compact, `ι` is a
-continuous map into the boundary of `W` and `f` is continuous and nowhere zero, then the closure of
-the region bounded by the Liouville graph of `f` is compact. -/
+/-- *The region bounded by a Liouville graph is relatively compact.* If {lean}`S` is compact,
+{lean}`ι` is a continuous map into the boundary of {lean}`W` and {lean}`f` is continuous and nowhere
+zero, then the closure of the region bounded by the Liouville graph of {lean}`f` is compact. -/
 theorem isCompact_closure_liouvilleGraphRegion [CompactSpace S] (hι : Continuous ι)
     (hιW : ∀ s, ι s ∈ frontier W) (hf : Continuous f) (hf₀ : ∀ s, f s ≠ 0) :
     IsCompact (closure (liouvilleGraphRegion Z W ι f)) := by
@@ -261,10 +271,10 @@ theorem isCompact_closure_liouvilleGraphRegion [CompactSpace S] (hι : Continuou
     (closure_minimal (h.liouvilleGraphRegion_subset_union hZ hc hιW)
       (h.isClosed.union hK.isClosed))
 
-/-- **The Liouville graph is the frontier of the region it bounds.** Let `S` be a compact
-boundaryless manifold of one dimension less than `M`, `ι : S → M` a smooth injective immersion
-onto the boundary of `W`, and `f > 1` continuous. Then the frontier of the region bounded by the
-Liouville graph of `f` is the image of the graph. -/
+/-- *The Liouville graph is the frontier of the region it bounds.* Let {lean}`S` be a compact
+boundaryless manifold of one dimension less than {lean}`M`, $`\iota : S \to M` a smooth injective
+immersion onto the boundary of {lean}`W`, and $`f > 1` continuous. Then the frontier of the region
+bounded by the Liouville graph of {lean}`f` is the image of the graph. -/
 theorem frontier_liouvilleGraphRegion [IsManifold J (⊤ : ℕ∞) S] [BoundarylessManifold J S]
     [CompactSpace S] (hι : ContMDiff J I (⊤ : ℕ∞) ι) (himm : ∀ s, Injective (mfderiv J I ι s))
     (hιinj : Injective ι) (hιW : range ι = frontier W) (hdim : finrank ℝ E = finrank ℝ E' + 1)
@@ -280,11 +290,11 @@ theorem frontier_liouvilleGraphRegion [IsManifold J (⊤ : ℕ∞) S] [Boundaryl
 
 /-! ### The deformation retraction onto the Liouville domain -/
 
-/-- **The region bounded by a Liouville graph deformation retracts onto the Liouville domain.**
-Let `ι : S → M` be a smooth injective immersion onto the boundary of `W` of a boundaryless manifold
-of one dimension less, and `f > 1`. Then there is a retraction `r` of the region bounded
-by the Liouville graph of `f` onto `W`, and a homotopy from its composite with the inclusion to the
-identity that fixes `W` pointwise. -/
+/-- *The region bounded by a Liouville graph deformation retracts onto the Liouville domain.* Let
+$`\iota : S \to M` be a smooth injective immersion onto the boundary of {lean}`W` of a boundaryless
+manifold of one dimension less, and $`f > 1`. Then there is a retraction $`r` of the region bounded
+by the Liouville graph of {lean}`f` onto {lean}`W`, and a homotopy from its composite with the
+inclusion to the identity that fixes {lean}`W` pointwise. -/
 theorem exists_liouvilleGraphRegion_deformation [IsManifold J (⊤ : ℕ∞) S]
     [BoundarylessManifold J S] (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (himm : ∀ s, Injective (mfderiv J I ι s)) (hιinj : Injective ι) (hιW : range ι = frontier W)
@@ -333,11 +343,11 @@ theorem exists_liouvilleGraphRegion_deformation [IsManifold J (⊤ : ℕ∞) S]
   simp only [ContinuousMap.comp_apply, ContinuousMap.coe_mk, ContinuousMap.inclusion_apply_coe]
   rw [min_eq_left hp, min_eq_left (by nlinarith [unitInterval.le_one τ])]
 
-/-- **The inclusion of the Liouville domain into the region bounded by a Liouville graph is a
-homotopy equivalence.** Under the hypotheses of
-`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`, there is a homotopy
-equivalence between `W` and the region bounded by the Liouville graph of `f` whose forward map is
-the inclusion. -/
+/-- *The inclusion of the Liouville domain into the region bounded by a Liouville graph is a
+homotopy equivalence.* Under the hypotheses of
+{name}`TauCeti.IsLiouvilleDomain.exists_liouvilleGraphRegion_deformation`, there is a homotopy
+equivalence between {lean}`W` and the region bounded by the Liouville graph of {lean}`f` whose
+forward map is the inclusion. -/
 theorem exists_liouvilleGraphRegion_homotopyEquiv [IsManifold J (⊤ : ℕ∞) S]
     [BoundarylessManifold J S] (hι : ContMDiff J I (⊤ : ℕ∞) ι)
     (himm : ∀ s, Injective (mfderiv J I ι s)) (hιinj : Injective ι) (hιW : range ι = frontier W)

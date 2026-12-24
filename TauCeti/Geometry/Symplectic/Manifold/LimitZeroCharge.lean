@@ -10,112 +10,125 @@ public import TauCeti.Analysis.Complex.UnitDisc.Subdisc
 public import TauCeti.Geometry.Symplectic.Manifold.SectionZeroCharge
 public import TauCeti.Geometry.Symplectic.Manifold.ZeroCharge
 import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of zero charges along a family of functions or sections
 
-Let `α k : Y → ℂ` be a family of continuous functions along a filter `l`, for instance the framing
-sections `α` of a sequence of Seiberg–Witten solutions, and let `Z ⊆ Y`. The zero charges
-`ContinuousMap.zeroCharge (α k) σ` of discs `σ : 𝔻 → Y` count the zeros of `α k ∘ σ`. In the limit
-the zeros of `α k` concentrate on `Z`, and the integers to keep are the eventual values of these
-charges. This file constructs those eventual values and proves that they obey the laws of a
-positive cohomology assignment to `Z` (`TauCeti.PositiveCohomologyAssignment`) other than
-positivity.
+Let $`\alpha k : Y \to \mathbb{C}` be a family of continuous functions along a filter $`l`, for
+instance the framing sections $`\alpha` of a sequence of Seiberg–Witten solutions, and let
+$`Z \subseteq Y`. The zero charges $`\operatorname{zeroCharge}(\alpha k, \sigma)` of discs
+$`\sigma : \mathbb{D} \to Y` count the zeros of $`\alpha k \circ \sigma`. In the limit the zeros of
+$`\alpha k` concentrate on $`Z`, and the integers to keep are the eventual values of these charges.
+This file constructs those eventual values and proves that they obey the laws of a positive
+cohomology assignment to $`Z` ({name}`TauCeti.PositiveCohomologyAssignment`) other than positivity.
 
-Away from `σ⁻¹(Z)` nothing controls the zeros of `α k ∘ σ` near the boundary of `𝔻`, so the charge
-is read on a closed subdisc. For `0 ≤ ρ < 1` let `D_ρ : 𝔻 → 𝔻` be the radial retraction onto the
-closed disc of radius `ρ` (`TauCeti.Complex.UnitDisc.discRetraction`). If `σ⁻¹(Z)` lies in the open
-disc of radius `ρ₀ < ρ`, the disc `σ ∘ D_ρ` has compact image, it agrees with `σ` near `σ⁻¹(Z)`, and
-it is what the charge reads.
+Away from $`\sigma^{-1}(Z)` nothing controls the zeros of $`\alpha k \circ \sigma` near the boundary
+of $`\mathbb{D}`, so the charge is read on a closed subdisc. For $`0 \le \rho < 1` let
+$`D_{\rho} : \mathbb{D} \to \mathbb{D}` be the radial retraction onto the closed disc of radius
+$`\rho` ({name}`TauCeti.Complex.UnitDisc.discRetraction`). If $`\sigma^{-1}(Z)` lies in the open
+disc of radius $`\rho_0 < \rho`, the disc $`\sigma \circ D_{\rho}` has compact image, it agrees with
+$`\sigma` near $`\sigma^{-1}(Z)`, and it is what the charge reads.
 
-The family is a **zero-charge limit** with support `Z` (`TauCeti.IsZeroChargeLimit`) if
+The family is a *zero-charge limit* with support $`Z` ({forward}`TauCeti.IsZeroChargeLimit`) if
 
-* **vacuum**: on every compact set missing `Z`, the functions `α k` eventually have no zero; and
-* **stabilization**: for every disc `σ` with `σ⁻¹(Z)` in the open disc of radius `ρ₀ < ρ < 1`, the
-  zero charges of `σ ∘ D_ρ` are eventually constant.
+* *vacuum*: on every compact set missing $`Z`, the functions $`\alpha k` eventually have no zero;
+  and
+* *stabilization*: for every disc $`\sigma` with $`\sigma^{-1}(Z)` in the open disc of radius
+  $`\rho_0 < \rho < 1`, the zero charges of $`\sigma \circ D_{\rho}` are eventually constant.
 
-The **limit zero charge** `TauCeti.limitZeroCharge l α Z σ` is then the eventual value of the
-zero charges of `σ ∘ D_ρ`. It does not depend on `ρ`
-(`TauCeti.IsZeroChargeLimit.eventually_zeroCharge_eq_limitZeroCharge`): by vacuum, the zeros of
-`α k ∘ σ ∘ D_ρ` eventually lie in the disc of radius `ρ₀`, where the retractions do not move
-anything. The same localization gives the laws, for discs with compact `σ⁻¹(Z)`:
+The *limit zero charge* $`\operatorname{limitZeroCharge}(l, \alpha, Z, \sigma)` is then the eventual
+value of the zero charges of $`\sigma \circ D_{\rho}`. It does not depend on $`\rho`
+({forward}`TauCeti.IsZeroChargeLimit.eventually_zeroCharge_eq_limitZeroCharge`): by vacuum, the
+zeros of $`\alpha k \circ \sigma \circ D_{\rho}` eventually lie in the disc of radius $`\rho_0`,
+where the retractions do not move anything. The same localization gives the laws, for discs with
+compact $`\sigma^{-1}(Z)`:
 
-* **vacuum**: the limit zero charge of a disc missing `Z` is zero
-  (`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero`); so is that of a disc with compact
-  `σ⁻¹(Z)` missing a set `Z'` off which the family eventually vanishes nowhere on compact sets
-  (`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero_of_eventually_ne_zero`);
-* **homotopy**: it is constant along a homotopy with compact total preimage of `Z`
-  (`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_of_homotopy`);
-* **degree**: it multiplies by the degree of a proper reparametrization `θ : 𝔻 → 𝔻`
-  (`TauCeti.IsZeroChargeLimit.limitZeroCharge_comp`);
-* **additivity**: it is the sum of the limit zero charges of finitely many disjoint subdiscs
-  containing `σ⁻¹(Z)`, parametrized by orientation-preserving open embeddings `𝔻 → 𝔻`, the empty
-  family included (`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum_of_isOpenEmbedding`), in
-  particular of round subdiscs (`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum`).
+* *vacuum*: the limit zero charge of a disc missing $`Z` is zero
+  ({forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero`); so is that of a disc with compact
+  $`\sigma^{-1}(Z)` missing a set $`Z'` off which the family eventually vanishes nowhere on compact
+  sets ({forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero_of_eventually_ne_zero`);
+* *homotopy*: it is constant along a homotopy with compact total preimage of $`Z`
+  ({forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_of_homotopy`);
+* *degree*: it multiplies by the degree of a proper reparametrization
+  $`\theta : \mathbb{D} \to \mathbb{D}` ({forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_comp`);
+* *additivity*: it is the sum of the limit zero charges of finitely many disjoint subdiscs
+  containing $`\sigma^{-1}(Z)`, parametrized by orientation-preserving open embeddings
+  $`\mathbb{D} \to \mathbb{D}`, the empty family included
+  ({forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum_of_isOpenEmbedding`), in particular of
+  round subdiscs ({forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum`).
 
 On an almost complex manifold, a zero-charge limit whose limit zero charges are positive on
-nonconstant pseudoholomorphic discs meeting `Z` gives a positive cohomology assignment to `Z`
-(`TauCeti.PositiveCohomologyAssignment.ofIsZeroChargeLimit`). Positivity is not a consequence of
-the limit: it comes from the equations the family solves.
+nonconstant pseudoholomorphic discs meeting $`Z` gives a positive cohomology assignment to $`Z`
+({forward}`TauCeti.PositiveCohomologyAssignment.ofIsZeroChargeLimit`). Positivity is not a
+consequence of the limit: it comes from the equations the family solves.
 
-A constant family `α k = f` is a zero-charge limit with support `f⁻¹(0)`
-(`TauCeti.isZeroChargeLimit_const`), whose limit zero charge is the zero charge of `f`
-(`TauCeti.limitZeroCharge_const`).
+A constant family $`\alpha k = f` is a zero-charge limit with support $`f^{-1}(0)`
+({forward}`TauCeti.isZeroChargeLimit_const`), whose limit zero charge is the zero charge of $`f`
+({forward}`TauCeti.limitZeroCharge_const`).
 
-**Sections of a line bundle.** On a four-manifold the framing `α` of a Seiberg–Witten solution is
-a section of a complex line bundle `L`, not a function. For a family of continuous maps
-`s k : Y → L` to its total space, the zero charges of discs are
-`ContinuousMap.sectionZeroCharge (s k) σ`, and the same two conditions define a **section
-zero-charge limit** (`TauCeti.IsSectionZeroChargeLimit`) and its **limit zero charge**
-(`TauCeti.limitSectionZeroCharge`). Its laws are not proved again: along a disc `σ`, or along a
-homotopy `F : [0, 1] × 𝔻 → Y`, the bundle has a frame, since the domain is contractible, and in
-it `s k` becomes a function `c k`. These functions form a zero-charge limit with support
-`σ⁻¹(Z)`, respectively `F⁻¹(Z)`, with the same limit zero charges
-(`TauCeti.IsSectionZeroChargeLimit.exists_isZeroChargeLimit`), and each law for `s` is the law for
-`c`. So a section zero-charge limit with positive charges on pseudoholomorphic discs also gives a
-positive cohomology assignment (`TauCeti.PositiveCohomologyAssignment.ofIsSectionZeroChargeLimit`).
-The limit zero charges do not change when each `s k` is multiplied by a function that vanishes
-nowhere, such as a gauge transformation (`TauCeti.limitSectionZeroCharge_eq_of_eq_smul`), and
-section zero-charge limits are preserved by it (`TauCeti.IsSectionZeroChargeLimit.of_eq_smul`).
+*Sections of a line bundle.* On a four-manifold the framing $`\alpha` of a Seiberg–Witten solution
+is a section of a complex line bundle $`L`, not a function. For a family of continuous maps
+$`s k : Y \to L` to its total space, the zero charges of discs are
+$`\operatorname{sectionZeroCharge}(s k, \sigma)`, and the same two conditions define a *section
+zero-charge limit* ({forward}`TauCeti.IsSectionZeroChargeLimit`) and its *limit zero charge*
+({forward}`TauCeti.limitSectionZeroCharge`). Its laws are not proved again: along a disc $`\sigma`,
+or along a homotopy $`F : [0, 1] \times \mathbb{D} \to Y`, the bundle has a frame, since the domain
+is contractible, and in it $`s k` becomes a function $`c k`. These functions form a zero-charge
+limit with support $`\sigma^{-1}(Z)`, respectively $`F^{-1}(Z)`, with the same limit zero charges
+({forward}`TauCeti.IsSectionZeroChargeLimit.exists_isZeroChargeLimit`), and each law for $`s` is the
+law for $`c`. So a section zero-charge limit with positive charges on pseudoholomorphic discs also
+gives a positive cohomology assignment
+({forward}`TauCeti.PositiveCohomologyAssignment.ofIsSectionZeroChargeLimit`). The limit zero charges
+do not change when each $`s k` is multiplied by a function that vanishes nowhere, such as a gauge
+transformation ({forward}`TauCeti.limitSectionZeroCharge_eq_of_eq_smul`), and section zero-charge
+limits are preserved by it ({forward}`TauCeti.IsSectionZeroChargeLimit.of_eq_smul`).
 
 ## Main definitions
 
-* `TauCeti.limitZeroCharge l α Z σ`: the eventual zero charge of `σ` along the family `α`.
-* `TauCeti.IsZeroChargeLimit l α Z`: the family `α` has vacuum off `Z` and stable zero charges.
-* `TauCeti.PositiveCohomologyAssignment.ofIsZeroChargeLimit`: the positive cohomology assignment of
-  a zero-charge limit with positive charges on pseudoholomorphic discs.
-* `TauCeti.limitSectionZeroCharge l s Z σ`, `TauCeti.IsSectionZeroChargeLimit l s Z`,
-  `TauCeti.PositiveCohomologyAssignment.ofIsSectionZeroChargeLimit`: the same for a family of
-  sections of a complex line bundle.
+* $`\operatorname{limitZeroCharge}(l, \alpha, Z, \sigma)`: the eventual zero charge of $`\sigma`
+  along the family $`\alpha`.
+* $`\operatorname{IsZeroChargeLimit}(l, \alpha, Z)`: the family $`\alpha` has vacuum off $`Z` and
+  stable zero charges.
+* {forward}`TauCeti.PositiveCohomologyAssignment.ofIsZeroChargeLimit`: the positive cohomology
+  assignment of a zero-charge limit with positive charges on pseudoholomorphic discs.
+* $`\operatorname{limitSectionZeroCharge}(l, s, Z, \sigma)`,
+  $`\operatorname{IsSectionZeroChargeLimit}(l, s, Z)`,
+  {forward}`TauCeti.PositiveCohomologyAssignment.ofIsSectionZeroChargeLimit`: the same for a family
+  of sections of a complex line bundle.
 
 ## Main results
 
-* `TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero`,
-  `TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_of_homotopy`,
-  `TauCeti.IsZeroChargeLimit.limitZeroCharge_comp`,
-  `TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum_of_isOpenEmbedding`: the vacuum, homotopy,
-  degree and additivity laws of the limit zero charge;
-  `TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum` is additivity over round subdiscs.
-* `TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero_of_eventually_ne_zero`,
-  `TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_zero_of_eventually_ne_zero`: vacuum
-  off a second set `Z'`, for discs with compact preimage of `Z` missing `Z'`.
-* `TauCeti.IsSectionZeroChargeLimit.eventually_forall_ne_zero`,
-  `TauCeti.IsSectionZeroChargeLimit.eventually_forall_ne_zero_of_eq_empty`: section zero-charge
-  limits eventually vanish nowhere off a set containing the support with compact complement, and
-  everywhere on a compact space if the support is empty.
-* `TauCeti.IsSectionZeroChargeLimit.exists_isZeroChargeLimit`: along a map from a contractible
-  space, a section zero-charge limit is a zero-charge limit of functions.
-* `TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_zero`,
-  `TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_of_homotopy`,
-  `TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_comp`,
-  `TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_sum_of_isOpenEmbedding`,
-  `TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_sum`: the same laws for sections.
-* `TauCeti.limitSectionZeroCharge_eq_of_eq_smul`, `TauCeti.IsSectionZeroChargeLimit.of_eq_smul`:
-  gauge invariance of the limit zero charge and of section zero-charge limits.
+* {forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero`,
+  {forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_of_homotopy`,
+  {forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_comp`,
+  {forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum_of_isOpenEmbedding`: the vacuum,
+  homotopy, degree and additivity laws of the limit zero charge;
+  {forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_sum` is additivity over round subdiscs.
+* {forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero_of_eventually_ne_zero`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_zero_of_eventually_ne_zero`:
+  vacuum off a second set $`Z'`, for discs with compact preimage of $`Z` missing $`Z'`.
+* {forward}`TauCeti.IsSectionZeroChargeLimit.eventually_forall_ne_zero`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.eventually_forall_ne_zero_of_eq_empty`: section
+  zero-charge limits eventually vanish nowhere off a set containing the support with compact
+  complement, and everywhere on a compact space if the support is empty.
+* {forward}`TauCeti.IsSectionZeroChargeLimit.exists_isZeroChargeLimit`: along a map from a
+  contractible space, a section zero-charge limit is a zero-charge limit of functions.
+* {forward}`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_zero`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_of_homotopy`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_comp`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_sum_of_isOpenEmbedding`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_sum`: the same laws for
+  sections.
+* {forward}`TauCeti.limitSectionZeroCharge_eq_of_eq_smul`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.of_eq_smul`: gauge invariance of the limit zero charge
+  and of section zero-charge limits.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Proposition 5.6 and Section 6.
 -/
 
@@ -134,10 +147,11 @@ variable {ι Y : Type*} [TopologicalSpace Y] {l : Filter ι} {α : ι → C(Y, �
 
 /-! ### Localization of zeros -/
 
-/-- **Zeros localize near `Z`.** Suppose that on every compact set missing `Z` the functions `α k`
-eventually have no zero. Let `σ : X → Y` be continuous, `A ⊆ X` compact and `N ⊆ X` open,
-containing every point of `A` that `σ` sends into `Z`. Then eventually every zero of `α k ∘ σ` in
-`A` lies in `N`. -/
+/-- *Zeros localize near {lean}`Z`.* Suppose that on every compact set missing {lean}`Z` the
+functions $`\alpha k` eventually have no zero. Let $`\sigma : X \to Y` be continuous,
+$`A \subseteq X` compact and $`N \subseteq X` open, containing every point of {lean}`A` that
+{lean}`σ` sends into {lean}`Z`. Then eventually every zero of $`\alpha k \circ \sigma` in {lean}`A`
+lies in {lean}`N`. -/
 theorem eventually_forall_mem_of_apply_eq_zero {X : Type*} [TopologicalSpace X]
     (hne : ∀ ⦃K : Set Y⦄, IsCompact K → Disjoint K Z → ∀ᶠ k in l, ∀ y ∈ K, α k y ≠ 0)
     {σ : C(X, Y)} {A N : Set X} (hA : IsCompact A) (hN : IsOpen N)
@@ -151,11 +165,11 @@ theorem eventually_forall_mem_of_apply_eq_zero {X : Type*} [TopologicalSpace X]
   by_contra hxN
   exact hk _ ⟨x, ⟨hx, hxN⟩, rfl⟩ hzero
 
-/-- **Zeros of a disc cut off at radius `ρ`.** Suppose that on every compact set missing `Z` the
-functions `α k` eventually have no zero, and let `N ⊆ 𝔻` be an open set of points of norm less than
-`ρ` containing every point that `σ` sends into `Z`. Then eventually every zero of
-`α k ∘ σ ∘ D_ρ` lies in `N`, where `D_ρ` is the radial retraction onto the closed disc of
-radius `ρ`. -/
+/-- *Zeros of a disc cut off at radius {lean}`ρ`.* Suppose that on every compact set missing
+{lean}`Z` the functions $`\alpha k` eventually have no zero, and let $`N \subseteq \mathbb{D}` be an
+open set of points of norm less than {lean}`ρ` containing every point that {lean}`σ` sends into
+{lean}`Z`. Then eventually every zero of $`\alpha k \circ \sigma \circ D_{\rho}` lies in {lean}`N`,
+where $`D_{\rho}` is the radial retraction onto the closed disc of radius {lean}`ρ`. -/
 theorem eventually_forall_mem_of_apply_discRetraction_eq_zero
     (hne : ∀ ⦃K : Set Y⦄, IsCompact K → Disjoint K Z → ∀ᶠ k in l, ∀ y ∈ K, α k y ≠ 0)
     {σ : C(𝔻, Y)} {ρ : ℝ} (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1) {N : Set 𝔻} (hN : IsOpen N)
@@ -166,7 +180,8 @@ theorem eventually_forall_mem_of_apply_discRetraction_eq_zero
   have hmem := hk _ (norm_coe_discRetraction_apply_le z) hz
   rwa [(discRetraction_apply_eq_and_norm_lt (hNρ _ hmem) le_rfl).1] at hmem
 
-/-- If every zero of `f ∘ σ` has norm less than `s < 1`, the zeros of `f ∘ σ` form a compact set. -/
+/-- If every zero of $`f \circ \sigma` has norm less than $`s < 1`, the zeros of $`f \circ \sigma`
+form a compact set. -/
 private theorem isCompact_preimage_zero_of_forall_norm_lt {f : C(Y, ℂ)} {σ : C(𝔻, Y)} {s : ℝ}
     (hs : s < 1) (h : ∀ z, f (σ z) = 0 → ‖(z : ℂ)‖ < s) : IsCompact (σ ⁻¹' (f ⁻¹' {0})) :=
   (Complex.UnitDisc.isCompact_setOf_norm_le hs).of_isClosed_subset
@@ -175,44 +190,48 @@ private theorem isCompact_preimage_zero_of_forall_norm_lt {f : C(Y, ℂ)} {σ : 
 /-! ### The limit zero charge -/
 
 open scoped Classical in
-/-- The **limit zero charge** of a disc `σ : 𝔻 → Y` along a family of continuous functions
-`α k : Y → ℂ`, with support `Z`: the eventual value along `l` of the zero charges of
-`σ ∘ D_ρ`, where `D_ρ` is the radial retraction onto the closed disc of radius `ρ`, chosen
-between `1` and a radius `ρ₀` with `σ⁻¹(Z)` in the open disc of radius `ρ₀`. For a zero-charge
-limit this value exists and does not depend on the choice of `ρ`
-(`TauCeti.IsZeroChargeLimit.eventually_zeroCharge_eq_limitZeroCharge`). It is `0` when no such
-`ρ₀` exists (`TauCeti.limitZeroCharge_of_not_exists`). -/
+/-- The *limit zero charge* of a disc $`\sigma : \mathbb{D} \to Y` along a family of continuous
+functions $`\alpha k : Y \to \mathbb{C}`, with support {lean}`Z`: the eventual value along {lean}`l`
+of the zero charges of $`\sigma \circ D_{\rho}`, where $`D_{\rho}` is the radial retraction onto the
+closed disc of radius $`\rho`, chosen between $`1` and a radius $`\rho_0` with $`\sigma^{-1}(Z)` in
+the open disc of radius $`\rho_0`. For a zero-charge limit this value exists and does not depend on
+the choice of $`\rho`
+({forward}`TauCeti.IsZeroChargeLimit.eventually_zeroCharge_eq_limitZeroCharge`). It is $`0` when no
+such $`\rho_0` exists ({forward}`TauCeti.limitZeroCharge_of_not_exists`). -/
 def limitZeroCharge (l : Filter ι) (α : ι → C(Y, ℂ)) (Z : Set Y) (σ : C(𝔻, Y)) : ℤ :=
   if h : ∃ ρ₀, 0 ≤ ρ₀ ∧ ρ₀ < 1 ∧ ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀ then
     limUnder l fun k ↦ (α k).zeroCharge (σ.comp (discRetraction ((h.choose + 1) / 2)
       (by linarith [h.choose_spec.1]) (by linarith [h.choose_spec.2.1])))
   else 0
 
-/-- The limit zero charge vanishes on a disc that sends points of norm arbitrarily close to `1`
-into `Z`. -/
+/-- The limit zero charge vanishes on a disc that sends points of norm arbitrarily close to $`1`
+into {lean}`Z`. -/
 theorem limitZeroCharge_of_not_exists {σ : C(𝔻, Y)}
     (h : ¬∃ ρ₀, 0 ≤ ρ₀ ∧ ρ₀ < 1 ∧ ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) :
     limitZeroCharge l α Z σ = 0 := by
   simp [limitZeroCharge, h]
 
-/-- A family of continuous functions `α k : Y → ℂ` along a filter `l` is a **zero-charge limit
-with support `Z`** if it is eventually nonvanishing on every compact set missing `Z`, and if the
-zero charges of every disc cut off at a radius `ρ < 1` are eventually constant, as soon as the
-disc sends no point of norm at least `ρ₀ < ρ` into `Z`. -/
+/-- A family of continuous functions $`\alpha k : Y \to \mathbb{C}` along a filter {lean}`l` is a
+*zero-charge limit with support {lean}`Z`* if it is eventually nonvanishing on every compact set
+missing {lean}`Z`, and if the zero charges of every disc cut off at a radius $`\rho < 1` are
+eventually constant, as soon as the disc sends no point of norm at least $`\rho_0 < \rho` into
+{lean}`Z`. -/
 structure IsZeroChargeLimit (l : Filter ι) (α : ι → C(Y, ℂ)) (Z : Set Y) : Prop where
-  /-- On every compact set missing `Z`, the functions `α k` eventually have no zero. -/
+  /-- On every compact set missing {lean}`Z`, the functions $`\alpha k` eventually have no zero. -/
   eventually_ne_zero ⦃K : Set Y⦄ : IsCompact K → Disjoint K Z → ∀ᶠ k in l, ∀ y ∈ K, α k y ≠ 0
-  /-- The zero charges of a disc cut off at radius `ρ` are eventually constant, if the disc sends
-  no point of norm at least `ρ₀ < ρ` into `Z`. -/
+  /-- The zero charges of a disc cut off at radius {lean}`ρ` are eventually constant, if the disc
+  sends no point of norm at least $`\rho_0 < \rho` into {lean}`Z`. -/
   exists_eventually_zeroCharge_eq (σ : C(𝔻, Y)) {ρ₀ ρ : ℝ} (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (hρ₀ : ρ₀ < ρ) (hσ : ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) :
     ∃ n : ℤ, ∀ᶠ k in l, (α k).zeroCharge (σ.comp (discRetraction ρ hρ hρ₁)) = n
 
-/-- Cutting off a disc `σ` at radius `ρ` and then precomposing with a disc map `s`, or precomposing
-`σ` with `s` and then cutting off at radius `t`, gives discs with the same zero charge, as long as
-the zeros of both lie where neither retraction moves anything. Precisely: `N ⊆ 𝔻` consists of
-points of norm less than `ρ`, `s` sends only points of norm less than `t₀ ≤ t` into `N`, and the
-zeros of `f ∘ σ ∘ D_ρ`, and those of `f ∘ σ ∘ s` of norm at most `t`, lie in `N`. -/
+/-- Cutting off a disc {lean}`σ` at radius {lean}`ρ` and then precomposing with a disc map
+{lean}`s`, or precomposing {lean}`σ` with {lean}`s` and then cutting off at radius {lean}`t`, gives
+discs with the same zero charge, as long as the zeros of both lie where neither retraction moves
+anything. Precisely: $`N \subseteq \mathbb{D}` consists of points of norm less than {lean}`ρ`,
+{lean}`s` sends only points of norm less than $`t_0 \le t` into {lean}`N`, and the zeros of
+$`f \circ \sigma \circ D_{\rho}`, and those of $`f \circ \sigma \circ s` of norm at most {lean}`t`,
+lie in {lean}`N`. -/
 private theorem zeroCharge_comp_discRetraction_comp_eq {f : C(Y, ℂ)} {σ : C(𝔻, Y)}
     {s : C(𝔻, 𝔻)} {ρ t t₀ : ℝ} (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1) (ht : 0 ≤ t) (ht₁ : t < 1)
     (ht₀ : t₀ ≤ t) {N : Set 𝔻} (hNρ : ∀ z ∈ N, ‖(z : ℂ)‖ < ρ)
@@ -240,8 +259,8 @@ namespace IsZeroChargeLimit
 variable (h : IsZeroChargeLimit l α Z)
 include h
 
-/-- The zero charges of a disc cut off at two radii `ρ` and `ρ'` eventually agree, if the disc
-sends no point of norm at least `ρ₀ < ρ, ρ'` into `Z`. -/
+/-- The zero charges of a disc cut off at two radii {lean}`ρ` and {lean}`ρ'` eventually agree, if
+the disc sends no point of norm at least $`\rho_0 < \rho, \rho'` into {lean}`Z`. -/
 private theorem eventually_zeroCharge_comp_discRetraction_eq {σ : C(𝔻, Y)} {ρ₀ ρ ρ' : ℝ}
     (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1) (hρ' : 0 ≤ ρ') (hρ'₁ : ρ' < 1) (hρ₀ : ρ₀ < ρ) (hρ₀' : ρ₀ < ρ')
     (hσ : ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) :
@@ -256,9 +275,9 @@ private theorem eventually_zeroCharge_comp_discRetraction_eq {σ : C(𝔻, Y)} {
   rw [discRetraction_apply_of_norm_le ((le_of_lt hz).trans hρ₀.le),
     discRetraction_apply_of_norm_le ((le_of_lt hz).trans hρ₀'.le)]
 
-/-- **The limit zero charge is the eventual zero charge.** If the zero charges of `σ` cut off at
-radius `ρ < 1` are eventually `n`, and `σ` sends no point of norm at least `ρ₀ < ρ` into `Z`, then
-the limit zero charge of `σ` is `n`. -/
+/-- *The limit zero charge is the eventual zero charge.* If the zero charges of {lean}`σ` cut off at
+radius $`\rho < 1` are eventually {lean}`n`, and {lean}`σ` sends no point of norm at least
+$`\rho_0 < \rho` into {lean}`Z`, then the limit zero charge of {lean}`σ` is {lean}`n`. -/
 theorem limitZeroCharge_eq_of_eventually [l.NeBot] {σ : C(𝔻, Y)} {ρ₀ ρ : ℝ} (hρ : 0 ≤ ρ)
     (hρ₁ : ρ < 1) (hρ₀ : ρ₀ < ρ) (hσ : ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) {n : ℤ}
     (hn : ∀ᶠ k in l, (α k).zeroCharge (σ.comp (discRetraction ρ hρ hρ₁)) = n) :
@@ -275,9 +294,9 @@ theorem limitZeroCharge_eq_of_eventually [l.NeBot] {σ : C(𝔻, Y)} {ρ₀ ρ :
     ((min_le_left _ _).trans_lt hρ₀) fun z hz ↦ lt_min (hσ z hz) (hcσ z hz)] with k hk hk'
   rw [hk', hk]
 
-/-- **The zero charges of a disc converge to its limit zero charge.** If `σ` sends no point of norm
-at least `ρ₀ < ρ` into `Z`, then the zero charges of `σ` cut off at radius `ρ < 1` are eventually
-the limit zero charge of `σ`. -/
+/-- *The zero charges of a disc converge to its limit zero charge.* If {lean}`σ` sends no point of
+norm at least $`\rho_0 < \rho` into {lean}`Z`, then the zero charges of {lean}`σ` cut off at radius
+$`\rho < 1` are eventually the limit zero charge of {lean}`σ`. -/
 theorem eventually_zeroCharge_eq_limitZeroCharge [l.NeBot] {σ : C(𝔻, Y)} {ρ₀ ρ : ℝ}
     (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1) (hρ₀ : ρ₀ < ρ) (hσ : ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) :
     ∀ᶠ k in l, (α k).zeroCharge (σ.comp (discRetraction ρ hρ hρ₁)) = limitZeroCharge l α Z σ := by
@@ -286,10 +305,11 @@ theorem eventually_zeroCharge_eq_limitZeroCharge [l.NeBot] {σ : C(𝔻, Y)} {ρ
 
 /-! ### The laws of the limit zero charge -/
 
-/-- **Vacuum off a second set.** If the functions `α k` eventually vanish nowhere on every compact
-set missing `Z'`, the limit zero charge of a disc `σ` missing `Z'`, with compact preimage `σ⁻¹(Z)`,
-vanishes. For `Z' = Z` this is `TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero`, where the
-compactness of `σ⁻¹(Z) = ∅` is automatic. -/
+/-- *Vacuum off a second set.* If the functions $`\alpha k` eventually vanish nowhere on every
+compact set missing {lean}`Z'`, the limit zero charge of a disc {lean}`σ` missing {lean}`Z'`, with
+compact preimage $`\sigma^{-1}(Z)`, vanishes. For $`Z' = Z` this is
+{forward}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero`, where the compactness of
+$`\sigma^{-1}(Z) = \emptyset` is automatic. -/
 theorem limitZeroCharge_eq_zero_of_eventually_ne_zero [l.NeBot] {Z' : Set Y}
     (hne : ∀ ⦃K : Set Y⦄, IsCompact K → Disjoint K Z' → ∀ᶠ k in l, ∀ y ∈ K, α k y ≠ 0)
     {σ : C(𝔻, Y)} (hσ : IsCompact (σ ⁻¹' Z)) (hσ' : ∀ z, σ z ∉ Z') :
@@ -302,14 +322,14 @@ theorem limitZeroCharge_eq_zero_of_eventually_ne_zero [l.NeBot] {Z' : Set Y}
   rw [← hk]
   exact ContinuousMap.zeroCharge_eq_zero_of_forall_ne_zero fun z hz ↦ hk' z hz
 
-/-- **Vacuum.** The limit zero charge of a disc missing `Z` vanishes. -/
+/-- *Vacuum.* The limit zero charge of a disc missing {lean}`Z` vanishes. -/
 theorem limitZeroCharge_eq_zero [l.NeBot] {σ : C(𝔻, Y)} (hσ : ∀ z, σ z ∉ Z) :
     limitZeroCharge l α Z σ = 0 :=
   h.limitZeroCharge_eq_zero_of_eventually_ne_zero h.eventually_ne_zero
     ((Set.eq_empty_of_forall_notMem hσ : σ ⁻¹' Z = ∅) ▸ isCompact_empty) hσ
 
-/-- **Homotopy invariance.** The limit zero charge is constant along a homotopy of discs whose total
-preimage of `Z` in `[0, 1] × 𝔻` is compact. -/
+/-- *Homotopy invariance.* The limit zero charge is constant along a homotopy of discs whose total
+preimage of {lean}`Z` in $`[0, 1] \times \mathbb{D}` is compact. -/
 theorem limitZeroCharge_eq_of_homotopy [l.NeBot] {σ₀ σ₁ : C(𝔻, Y)} (F : σ₀.Homotopy σ₁)
     (hF : IsCompact ((F : unitInterval × 𝔻 → Y) ⁻¹' Z)) :
     limitZeroCharge l α Z σ₀ = limitZeroCharge l α Z σ₁ := by
@@ -337,9 +357,10 @@ theorem limitZeroCharge_eq_of_homotopy [l.NeBot] {σ₀ σ₁ : C(𝔻, Y)} (F :
   have hmem := hk (p.1, D p.2) ⟨mem_univ _, norm_coe_discRetraction_apply_le p.2⟩ hp
   exact (discRetraction_apply_eq_and_norm_lt hmem.2 hρ₀ρ.le).2.le
 
-/-- **The degree law.** For a proper reparametrization `θ : 𝔻 → 𝔻` of a disc `σ` with compact
-preimage `σ⁻¹(Z)`, the limit zero charge of `σ ∘ θ` is `deg θ` times that of `σ`, the degree
-being taken for any orientation `o` of `𝔻` on both sides. -/
+/-- *The degree law.* For a proper reparametrization $`\theta : \mathbb{D} \to \mathbb{D}` of a disc
+{lean}`σ` with compact preimage $`\sigma^{-1}(Z)`, the limit zero charge of $`\sigma \circ \theta`
+is $`\deg \theta` times that of {lean}`σ`, the degree being taken for any orientation {lean}`o` of
+$`\mathbb{D}` on both sides. -/
 theorem limitZeroCharge_comp [l.NeBot] (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(𝔻, Y)}
     (hσ : IsCompact (σ ⁻¹' Z)) {θ : C(𝔻, 𝔻)} (hθ : IsProperMap θ) :
     limitZeroCharge l α Z (σ.comp θ) =
@@ -368,11 +389,12 @@ theorem limitZeroCharge_comp [l.NeBot] (o : HomologicalOrientation 𝔻 ℂ 2) {
     hs₀s.le (fun z hz ↦ hz.trans hρ₀ρ) (fun w hw ↦ hθ' w hw) h₃
     fun w hw hz ↦ h₄ _ ⟨w, hw, rfl⟩ hz).symm
 
-/-- **Additivity over embedded subdiscs.** Let `eᵢ : 𝔻 → 𝔻` be finitely many orientation-preserving
-open embeddings with pairwise disjoint images containing the compact preimage `σ⁻¹(Z)`. Then the
-limit zero charge of `σ` is the sum of the limit zero charges of its restrictions `σ ∘ eᵢ`.
-Orientation-preserving means that `eᵢ` read in `ℂ` pulls the canonical orientation of `ℂ` back to
-its restriction to `𝔻`. The family may be empty. -/
+/-- *Additivity over embedded subdiscs.* Let $`e_i : \mathbb{D} \to \mathbb{D}` be finitely many
+orientation-preserving open embeddings with pairwise disjoint images containing the compact preimage
+$`\sigma^{-1}(Z)`. Then the limit zero charge of {lean}`σ` is the sum of the limit zero charges of
+its restrictions $`\sigma \circ e_i`. Orientation-preserving means that $`e_i` read in $`\mathbb{C}`
+pulls the canonical orientation of $`\mathbb{C}` back to its restriction to $`\mathbb{D}`. The
+family may be empty. -/
 theorem limitZeroCharge_eq_sum_of_isOpenEmbedding [l.NeBot] {κ : Type} [Fintype κ]
     {σ : C(𝔻, Y)} (hσ : IsCompact (σ ⁻¹' Z)) (e : κ → C(𝔻, 𝔻)) (he : ∀ i, IsOpenEmbedding (e i))
     (ho : ∀ i, (complexHomologicalOrientation ℂ).comap
@@ -423,10 +445,10 @@ theorem limitZeroCharge_eq_sum_of_isOpenEmbedding [l.NeBot] {κ : Type} [Fintype
   · obtain ⟨j, w, -, rfl⟩ := mem_iUnion.1 (hconf z hz).2
     exact ⟨j, w, rfl⟩
 
-/-- **Additivity.** If finitely many disjoint round discs `B(cᵢ, rᵢ) ⊆ 𝔻` contain the compact
-preimage `σ⁻¹(Z)`, the limit zero charge of `σ` is the sum of the limit zero charges of its
-restrictions `σ ∘ sᵢ` to them, where `sᵢ = TauCeti.Complex.UnitDisc.subdisc cᵢ rᵢ`. The family may
-be empty. -/
+/-- *Additivity.* If finitely many disjoint round discs $`B(c_i, r_i) \subseteq \mathbb{D}` contain
+the compact preimage $`\sigma^{-1}(Z)`, the limit zero charge of {lean}`σ` is the sum of the limit
+zero charges of its restrictions $`\sigma \circ s_i` to them, where $`s_i` =
+{name}`TauCeti.Complex.UnitDisc.subdisc` applied to $`c_i` and $`r_i`. The family may be empty. -/
 theorem limitZeroCharge_eq_sum [l.NeBot] {κ : Type} [Fintype κ] {σ : C(𝔻, Y)}
     (hσ : IsCompact (σ ⁻¹' Z)) (c : κ → ℂ) (r : κ → ℝ) (hc : ∀ i, ‖c i‖ + r i ≤ 1)
     (hr : ∀ i, 0 < r i) (hdisj : Pairwise fun i j ↦ Disjoint (ball (c i) (r i)) (ball (c j) (r j)))
@@ -442,13 +464,14 @@ end IsZeroChargeLimit
 
 /-! ### Constant families -/
 
-/-- A constant family `α k = f` is a zero-charge limit with support the zero set of `f`. -/
+/-- A constant family $`\alpha k = f` is a zero-charge limit with support the zero set of {lean}`f`.
+-/
 theorem isZeroChargeLimit_const (l : Filter ι) (f : C(Y, ℂ)) :
     IsZeroChargeLimit l (fun _ ↦ f) (f ⁻¹' {0}) where
   eventually_ne_zero _ _ hK := Eventually.of_forall fun _ _ hy hfy ↦ Set.disjoint_left.1 hK hy hfy
   exists_eventually_zeroCharge_eq _ _ _ _ _ _ _ := ⟨_, Eventually.of_forall fun _ ↦ rfl⟩
 
-/-- The limit zero charge of a constant family `α k = f` is the zero charge of `f`. -/
+/-- The limit zero charge of a constant family $`\alpha k = f` is the zero charge of {lean}`f`. -/
 theorem limitZeroCharge_const [l.NeBot] {f : C(Y, ℂ)} {σ : C(𝔻, Y)}
     (hσ : IsCompact (σ ⁻¹' (f ⁻¹' {0}))) :
     limitZeroCharge l (fun _ ↦ f) (f ⁻¹' {0}) σ = f.zeroCharge σ := by
@@ -470,11 +493,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} [ChartedSpace H Y] [IsManifold I ∞ Y]
   {J : SmoothAlmostComplexStructure I Y}
 
-/-- **The positive cohomology assignment of a zero-charge limit.** On an almost complex manifold
-`(Y, J)`, the limit zero charges of a zero-charge limit with support `Z` form a positive cohomology
-assignment to `Z`, provided they are positive on nonconstant `J`-holomorphic discs meeting `Z`.
-The other laws hold for every zero-charge limit; positivity depends on the equations the family
-solves. -/
+/-- *The positive cohomology assignment of a zero-charge limit.* On an almost complex manifold
+$`(Y, J)`, the limit zero charges of a zero-charge limit with support {lean}`Z` form a positive
+cohomology assignment to {lean}`Z`, provided they are positive on nonconstant {lean}`J`-holomorphic
+discs meeting {lean}`Z`. The other laws hold for every zero-charge limit; positivity depends on the
+equations the family solves. -/
 def PositiveCohomologyAssignment.ofIsZeroChargeLimit [l.NeBot] (h : IsZeroChargeLimit l α Z)
     (hpos : ∀ (σ : C(𝔻, Y)), IsCompact (σ ⁻¹' Z) → ∀ u : ℂ → Y, (∀ z : 𝔻, u z = σ z) →
       IsPseudoholomorphicOn (AlmostComplexStructure.ofComplexModule ℂ).constSmooth J u
@@ -512,14 +535,16 @@ variable {L : Y → Type*} [∀ y, AddCommGroup (L y)] [∀ y, Module ℂ (L y)]
   {s : ι → C(Y, TotalSpace ℂ L)}
 
 open scoped Classical in
-/-- The **limit zero charge** of a disc `σ : 𝔻 → Y` along a family of continuous maps `s k` to the
-total space of a complex line bundle `L`, for instance sections, with support `Z`: the eventual
-value along `l` of the zero charges `ContinuousMap.sectionZeroCharge (s k)` of `σ ∘ D_ρ`, where
-`D_ρ` is the radial retraction onto the closed disc of radius `ρ`, chosen between `1` and a radius
-`ρ₀` with `σ⁻¹(Z)` in the open disc of radius `ρ₀`. For a section zero-charge limit this value
-exists and does not depend on the choice of `ρ`
-(`TauCeti.IsSectionZeroChargeLimit.eventually_sectionZeroCharge_eq_limitSectionZeroCharge`). It
-is `0` when no such `ρ₀` exists (`TauCeti.limitSectionZeroCharge_of_not_exists`). -/
+/-- The *limit zero charge* of a disc $`\sigma : \mathbb{D} \to Y` along a family of continuous maps
+$`s k` to the total space of a complex line bundle {lean}`L`, for instance sections, with support
+{lean}`Z`: the eventual value along {lean}`l` of the zero charges
+$`\operatorname{sectionZeroCharge}(s k)` of $`\sigma \circ D_{\rho}`, where $`D_{\rho}` is the
+radial retraction onto the closed disc of radius $`\rho`, chosen between $`1` and a radius $`\rho_0`
+with $`\sigma^{-1}(Z)` in the open disc of radius $`\rho_0`. For a section zero-charge limit this
+value exists and does not depend on the choice of $`\rho`
+({forward}`TauCeti.IsSectionZeroChargeLimit.eventually_sectionZeroCharge_eq_limitSectionZeroCharge`).
+It is $`0` when no such $`\rho_0` exists ({forward}`TauCeti.limitSectionZeroCharge_of_not_exists`).
+-/
 def limitSectionZeroCharge (l : Filter ι) (s : ι → C(Y, TotalSpace ℂ L)) (Z : Set Y)
     (σ : C(𝔻, Y)) : ℤ :=
   if h : ∃ ρ₀, 0 ≤ ρ₀ ∧ ρ₀ < 1 ∧ ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀ then
@@ -528,37 +553,38 @@ def limitSectionZeroCharge (l : Filter ι) (s : ι → C(Y, TotalSpace ℂ L)) (
   else 0
 
 /-- The limit zero charge along a family of maps to a line bundle vanishes on a disc that sends
-points of norm arbitrarily close to `1` into `Z`. -/
+points of norm arbitrarily close to $`1` into {lean}`Z`. -/
 theorem limitSectionZeroCharge_of_not_exists {σ : C(𝔻, Y)}
     (h : ¬∃ ρ₀, 0 ≤ ρ₀ ∧ ρ₀ < 1 ∧ ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) :
     limitSectionZeroCharge l s Z σ = 0 := by
   simp [limitSectionZeroCharge, h]
 
-/-- A family of continuous maps `s k` to the total space of a complex line bundle `L` along a filter
-`l`, for instance the framing sections of a sequence of Seiberg–Witten solutions, is a **section
-zero-charge limit with support `Z`** if it eventually vanishes nowhere on every compact set missing
-`Z`, and if the zero charges of every disc cut off at a radius `ρ < 1` are eventually constant, as
-soon as the disc sends no point of norm at least `ρ₀ < ρ` into `Z`. -/
+/-- A family of continuous maps $`s k` to the total space of a complex line bundle {lean}`L` along a
+filter {lean}`l`, for instance the framing sections of a sequence of Seiberg–Witten solutions, is a
+*section zero-charge limit with support {lean}`Z`* if it eventually vanishes nowhere on every
+compact set missing {lean}`Z`, and if the zero charges of every disc cut off at a radius $`\rho < 1`
+are eventually constant, as soon as the disc sends no point of norm at least $`\rho_0 < \rho` into
+{lean}`Z`. -/
 structure IsSectionZeroChargeLimit (l : Filter ι) (s : ι → C(Y, TotalSpace ℂ L)) (Z : Set Y) :
     Prop where
-  /-- On every compact set missing `Z`, the maps `s k` eventually have no zero. -/
+  /-- On every compact set missing {lean}`Z`, the maps $`s k` eventually have no zero. -/
   eventually_ne_zero ⦃K : Set Y⦄ : IsCompact K → Disjoint K Z →
     ∀ᶠ k in l, ∀ y ∈ K, (s k y).snd ≠ 0
-  /-- The zero charges of a disc cut off at radius `ρ` are eventually constant, if the disc sends
-  no point of norm at least `ρ₀ < ρ` into `Z`. -/
+  /-- The zero charges of a disc cut off at radius {lean}`ρ` are eventually constant, if the disc
+  sends no point of norm at least $`\rho_0 < \rho` into {lean}`Z`. -/
   exists_eventually_sectionZeroCharge_eq (σ : C(𝔻, Y)) {ρ₀ ρ : ℝ} (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1)
     (hρ₀ : ρ₀ < ρ) (hσ : ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) :
     ∃ n : ℤ, ∀ᶠ k in l, (s k).sectionZeroCharge (σ.comp (discRetraction ρ hρ hρ₁)) = n
 
-/-- **Vacuum off a neighbourhood of the support.** If `s` is a section zero-charge limit with
-support `Z`, and `S ⊇ Z` has compact complement, the maps `s k` eventually vanish nowhere off
-`S`. -/
+/-- *Vacuum off a neighbourhood of the support.* If {lean}`s` is a section zero-charge limit with
+support {lean}`Z`, and $`S \supseteq Z` has compact complement, the maps $`s k` eventually vanish
+nowhere off {lean}`S`. -/
 theorem IsSectionZeroChargeLimit.eventually_forall_ne_zero (h : IsSectionZeroChargeLimit l s Z)
     {S : Set Y} (hS : IsCompact Sᶜ) (hZS : Z ⊆ S) : ∀ᶠ k in l, ∀ y ∉ S, (s k y).snd ≠ 0 :=
   h.eventually_ne_zero hS (disjoint_compl_left_iff_subset.2 hZS)
 
-/-- **Vacuum everywhere for an empty support.** On a compact space, if `s` is a section zero-charge
-limit with empty support, the maps `s k` eventually vanish nowhere. -/
+/-- *Vacuum everywhere for an empty support.* On a compact space, if {lean}`s` is a section
+zero-charge limit with empty support, the maps $`s k` eventually vanish nowhere. -/
 theorem IsSectionZeroChargeLimit.eventually_forall_ne_zero_of_eq_empty [CompactSpace Y]
     (h : IsSectionZeroChargeLimit l s Z) (hZ : Z = ∅) : ∀ᶠ k in l, ∀ y, (s k y).snd ≠ 0 := by
   filter_upwards [h.eventually_forall_ne_zero (S := ∅) (by simpa using isCompact_univ)
@@ -566,9 +592,10 @@ theorem IsSectionZeroChargeLimit.eventually_forall_ne_zero_of_eq_empty [CompactS
 
 /-! #### Pulling back to functions along a map -/
 
-/-- **Limit zero charges along a map.** Let `G : B → Y` be continuous and `c k : B → ℂ` functions
-whose zero charges are those of `s k` along `G`. Then the limit zero charge of a disc `G ∘ τ` along
-`s` is the limit zero charge of `τ` along `c`, with support `G⁻¹(Z)`. -/
+/-- *Limit zero charges along a map.* Let $`G : B \to Y` be continuous and $`c k : B \to \mathbb{C}`
+functions whose zero charges are those of $`s k` along {lean}`G`. Then the limit zero charge of a
+disc $`G \circ \tau` along {lean}`s` is the limit zero charge of {lean}`τ` along {lean}`c`, with
+support $`G^{-1}(Z)`. -/
 theorem limitSectionZeroCharge_comp_eq_limitZeroCharge {B : Type*} [TopologicalSpace B]
     {G : C(B, Y)} {c : ι → C(B, ℂ)}
     (hc : ∀ k (τ : C(𝔻, B)), (s k).sectionZeroCharge (G.comp τ) = (c k).zeroCharge τ)
@@ -580,10 +607,10 @@ theorem limitSectionZeroCharge_comp_eq_limitZeroCharge {B : Type*} [TopologicalS
   -- depend on the proof of the condition.
   rfl
 
-/-- **Pulling back a section zero-charge limit.** Let `G : B → Y` be continuous and `c k : B → ℂ`
-functions whose zero charges are those of `s k` along `G`, and which vanish only where `s k ∘ G`
-does. If `s` is a section zero-charge limit with support `Z`, then `c` is a zero-charge limit with
-support `G⁻¹(Z)`. -/
+/-- *Pulling back a section zero-charge limit.* Let $`G : B \to Y` be continuous and
+$`c k : B \to \mathbb{C}` functions whose zero charges are those of $`s k` along {lean}`G`, and
+which vanish only where $`s k \circ G` does. If {lean}`s` is a section zero-charge limit with
+support {lean}`Z`, then {lean}`c` is a zero-charge limit with support $`G^{-1}(Z)`. -/
 theorem IsSectionZeroChargeLimit.isZeroChargeLimit (h : IsSectionZeroChargeLimit l s Z)
     {B : Type*} [TopologicalSpace B] {G : C(B, Y)} {c : ι → C(B, ℂ)}
     (hc : ∀ k (τ : C(𝔻, B)), (s k).sectionZeroCharge (G.comp τ) = (c k).zeroCharge τ)
@@ -598,12 +625,12 @@ theorem IsSectionZeroChargeLimit.isZeroChargeLimit (h : IsSectionZeroChargeLimit
     refine ⟨n, hn.mono fun k hk ↦ ?_⟩
     rwa [← hc, ← ContinuousMap.comp_assoc]
 
-/-- **A section zero-charge limit along a contractible space is a zero-charge limit.** Along a
-continuous map `G : B → Y` from a contractible paracompact R₁ space, for instance a disc or a
-cylinder `[0, 1] × 𝔻`, a section zero-charge limit `s` with support `Z` is read through functions
-`c k : B → ℂ`, the coordinates of `s k ∘ G` in frames along `G`: they form a zero-charge limit with
-support `G⁻¹(Z)`, and the limit zero charge of a disc `G ∘ τ` along `s` is that of `τ` along
-`c`. -/
+/-- *A section zero-charge limit along a contractible space is a zero-charge limit.* Along a
+continuous map $`G : B \to Y` from a contractible paracompact R₁ space, for instance a disc or a
+cylinder $`[0, 1] \times \mathbb{D}`, a section zero-charge limit {lean}`s` with support {lean}`Z`
+is read through functions $`c k : B \to \mathbb{C}`, the coordinates of $`s k \circ G` in frames
+along {lean}`G`: they form a zero-charge limit with support $`G^{-1}(Z)`, and the limit zero charge
+of a disc $`G \circ \tau` along {lean}`s` is that of $`\tau` along $`c`. -/
 theorem IsSectionZeroChargeLimit.exists_isZeroChargeLimit (h : IsSectionZeroChargeLimit l s Z)
     {B : Type*} [TopologicalSpace B] [R1Space B] [ParacompactSpace B] [ContractibleSpace B]
     (G : C(B, Y)) :
@@ -620,10 +647,10 @@ namespace IsSectionZeroChargeLimit
 variable (h : IsSectionZeroChargeLimit l s Z)
 include h
 
-/-- Along a disc `σ`, a section zero-charge limit is read through a zero-charge limit `c` on `𝔻`
-with support `σ⁻¹(Z)`, whose limit zero charge at the identity is that of `σ`. Here `c k` is the
-coordinate of `s k ∘ σ` in a frame, so it has the same zero charges and vanishes only where
-`s k ∘ σ` does. -/
+/-- Along a disc {lean}`σ`, a section zero-charge limit is read through a zero-charge limit $`c` on
+$`\mathbb{D}` with support $`\sigma^{-1}(Z)`, whose limit zero charge at the identity is that of
+{lean}`σ`. Here $`c k` is the coordinate of $`s k \circ \sigma` in a frame, so it has the same zero
+charges and vanishes only where $`s k \circ \sigma` does. -/
 private theorem exists_isZeroChargeLimit_disc (σ : C(𝔻, Y)) :
     ∃ c : ι → C(𝔻, ℂ), IsZeroChargeLimit l c (σ ⁻¹' Z) ∧
       limitSectionZeroCharge l s Z σ = limitZeroCharge l c (σ ⁻¹' Z) (ContinuousMap.id 𝔻) ∧
@@ -638,9 +665,9 @@ private theorem exists_isZeroChargeLimit_disc (σ : C(𝔻, Y)) :
   exact ⟨c, h.isZeroChargeLimit hc fun k b ↦ (hc₀ k b).1,
     by simpa using hlim (ContinuousMap.id 𝔻), hlim, hc, fun k b ↦ (hc₀ k b).1⟩
 
-/-- **The zero charges of a disc converge to its limit zero charge.** If `σ` sends no point of norm
-at least `ρ₀ < ρ` into `Z`, then the zero charges of `σ` cut off at radius `ρ < 1` are eventually
-the limit zero charge of `σ`. -/
+/-- *The zero charges of a disc converge to its limit zero charge.* If {lean}`σ` sends no point of
+norm at least $`\rho_0 < \rho` into {lean}`Z`, then the zero charges of {lean}`σ` cut off at radius
+$`\rho < 1` are eventually the limit zero charge of {lean}`σ`. -/
 theorem eventually_sectionZeroCharge_eq_limitSectionZeroCharge [l.NeBot] {σ : C(𝔻, Y)}
     {ρ₀ ρ : ℝ} (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1) (hρ₀ : ρ₀ < ρ)
     (hσ : ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) :
@@ -652,9 +679,9 @@ theorem eventually_sectionZeroCharge_eq_limitSectionZeroCharge [l.NeBot] {σ : C
     hσ] with k hk
   rw [← hk, ContinuousMap.id_comp, ← hc]
 
-/-- **The limit zero charge is the eventual zero charge.** If the zero charges of `σ` cut off at
-radius `ρ < 1` are eventually `n`, and `σ` sends no point of norm at least `ρ₀ < ρ` into `Z`, then
-the limit zero charge of `σ` is `n`. -/
+/-- *The limit zero charge is the eventual zero charge.* If the zero charges of {lean}`σ` cut off at
+radius $`\rho < 1` are eventually {lean}`n`, and {lean}`σ` sends no point of norm at least
+$`\rho_0 < \rho` into {lean}`Z`, then the limit zero charge of {lean}`σ` is {lean}`n`. -/
 theorem limitSectionZeroCharge_eq_of_eventually [l.NeBot] {σ : C(𝔻, Y)} {ρ₀ ρ : ℝ}
     (hρ : 0 ≤ ρ) (hρ₁ : ρ < 1) (hρ₀ : ρ₀ < ρ) (hσ : ∀ z : 𝔻, σ z ∈ Z → ‖(z : ℂ)‖ < ρ₀) {n : ℤ}
     (hn : ∀ᶠ k in l, (s k).sectionZeroCharge (σ.comp (discRetraction ρ hρ hρ₁)) = n) :
@@ -663,9 +690,9 @@ theorem limitSectionZeroCharge_eq_of_eventually [l.NeBot] {σ : C(𝔻, Y)} {ρ�
     (hn.and (h.eventually_sectionZeroCharge_eq_limitSectionZeroCharge hρ hρ₁ hρ₀ hσ)).exists
   rw [← hk', hk]
 
-/-- **Vacuum off a second set.** If the maps `s k` eventually vanish nowhere on every compact set
-missing `Z'`, the limit zero charge of a disc `σ` missing `Z'`, with compact preimage `σ⁻¹(Z)`,
-vanishes. -/
+/-- *Vacuum off a second set.* If the maps $`s k` eventually vanish nowhere on every compact set
+missing {lean}`Z'`, the limit zero charge of a disc {lean}`σ` missing {lean}`Z'`, with compact
+preimage $`\sigma^{-1}(Z)`, vanishes. -/
 theorem limitSectionZeroCharge_eq_zero_of_eventually_ne_zero [l.NeBot] {Z' : Set Y}
     (hne : ∀ ⦃K : Set Y⦄, IsCompact K → Disjoint K Z' → ∀ᶠ k in l, ∀ y ∈ K, (s k y).snd ≠ 0)
     {σ : C(𝔻, Y)} (hσ : IsCompact (σ ⁻¹' Z)) (hσ' : ∀ z, σ z ∉ Z') :
@@ -678,14 +705,14 @@ theorem limitSectionZeroCharge_eq_zero_of_eventually_ne_zero [l.NeBot] {Z' : Set
   filter_upwards [hne (hK.image σ.continuous) hσK] with k hk b hb hcb
   exact hk _ ⟨b, hb, rfl⟩ (hc₀ k b hcb)
 
-/-- **Vacuum.** The limit zero charge of a disc missing `Z` vanishes. -/
+/-- *Vacuum.* The limit zero charge of a disc missing {lean}`Z` vanishes. -/
 theorem limitSectionZeroCharge_eq_zero [l.NeBot] {σ : C(𝔻, Y)} (hσ : ∀ z, σ z ∉ Z) :
     limitSectionZeroCharge l s Z σ = 0 :=
   h.limitSectionZeroCharge_eq_zero_of_eventually_ne_zero h.eventually_ne_zero
     ((Set.eq_empty_of_forall_notMem hσ : σ ⁻¹' Z = ∅) ▸ isCompact_empty) hσ
 
-/-- **Homotopy invariance.** The limit zero charge is constant along a homotopy of discs whose total
-preimage of `Z` in `[0, 1] × 𝔻` is compact. -/
+/-- *Homotopy invariance.* The limit zero charge is constant along a homotopy of discs whose total
+preimage of {lean}`Z` in $`[0, 1] \times \mathbb{D}` is compact. -/
 theorem limitSectionZeroCharge_eq_of_homotopy [l.NeBot] {σ₀ σ₁ : C(𝔻, Y)} (F : σ₀.Homotopy σ₁)
     (hF : IsCompact ((F : unitInterval × 𝔻 → Y) ⁻¹' Z)) :
     limitSectionZeroCharge l s Z σ₀ = limitSectionZeroCharge l s Z σ₁ := by
@@ -702,9 +729,10 @@ theorem limitSectionZeroCharge_eq_of_homotopy [l.NeBot] {σ₀ σ₁ : C(𝔻, Y
   have hH := hc.limitZeroCharge_eq_of_homotopy H hF
   rwa [← hlim, ← hlim, hj₀, hj₁] at hH
 
-/-- **The degree law.** For a proper reparametrization `θ : 𝔻 → 𝔻` of a disc `σ` with compact
-preimage `σ⁻¹(Z)`, the limit zero charge of `σ ∘ θ` is `deg θ` times that of `σ`, the degree
-being taken for any orientation `o` of `𝔻` on both sides. -/
+/-- *The degree law.* For a proper reparametrization $`\theta : \mathbb{D} \to \mathbb{D}` of a disc
+{lean}`σ` with compact preimage $`\sigma^{-1}(Z)`, the limit zero charge of $`\sigma \circ \theta`
+is $`\deg \theta` times that of {lean}`σ`, the degree being taken for any orientation {lean}`o` of
+$`\mathbb{D}` on both sides. -/
 theorem limitSectionZeroCharge_comp [l.NeBot] (o : HomologicalOrientation 𝔻 ℂ 2) {σ : C(𝔻, Y)}
     (hσ : IsCompact (σ ⁻¹' Z)) {θ : C(𝔻, 𝔻)} (hθ : IsProperMap θ) :
     limitSectionZeroCharge l s Z (σ.comp θ) =
@@ -713,11 +741,12 @@ theorem limitSectionZeroCharge_comp [l.NeBot] (o : HomologicalOrientation 𝔻 �
   rw [hid, hlim]
   simpa using hc.limitZeroCharge_comp o (σ := ContinuousMap.id 𝔻) hσ hθ
 
-/-- **Additivity over embedded subdiscs.** Let `eᵢ : 𝔻 → 𝔻` be finitely many orientation-preserving
-open embeddings with pairwise disjoint images containing the compact preimage `σ⁻¹(Z)`. Then the
-limit zero charge of `σ` is the sum of the limit zero charges of its restrictions `σ ∘ eᵢ`.
-Orientation-preserving means that `eᵢ` read in `ℂ` pulls the canonical orientation of `ℂ` back to
-its restriction to `𝔻`. The family may be empty. -/
+/-- *Additivity over embedded subdiscs.* Let $`e_i : \mathbb{D} \to \mathbb{D}` be finitely many
+orientation-preserving open embeddings with pairwise disjoint images containing the compact preimage
+$`\sigma^{-1}(Z)`. Then the limit zero charge of {lean}`σ` is the sum of the limit zero charges of
+its restrictions $`\sigma \circ e_i`. Orientation-preserving means that $`e_i` read in $`\mathbb{C}`
+pulls the canonical orientation of $`\mathbb{C}` back to its restriction to $`\mathbb{D}`. The
+family may be empty. -/
 theorem limitSectionZeroCharge_eq_sum_of_isOpenEmbedding [l.NeBot] {κ : Type} [Fintype κ]
     {σ : C(𝔻, Y)} (hσ : IsCompact (σ ⁻¹' Z)) (e : κ → C(𝔻, 𝔻)) (he : ∀ i, IsOpenEmbedding (e i))
     (ho : ∀ i, (complexHomologicalOrientation ℂ).comap
@@ -731,10 +760,10 @@ theorem limitSectionZeroCharge_eq_sum_of_isOpenEmbedding [l.NeBot] {κ : Type} [
     hcov]
   simp only [ContinuousMap.id_comp, hlim]
 
-/-- **Additivity.** If finitely many disjoint round discs `B(cᵢ, rᵢ) ⊆ 𝔻` contain the compact
-preimage `σ⁻¹(Z)`, the limit zero charge of `σ` is the sum of the limit zero charges of its
-restrictions `σ ∘ sᵢ` to them, where `sᵢ = TauCeti.Complex.UnitDisc.subdisc cᵢ rᵢ`. The family may
-be empty. -/
+/-- *Additivity.* If finitely many disjoint round discs $`B(c_i, r_i) \subseteq \mathbb{D}` contain
+the compact preimage $`\sigma^{-1}(Z)`, the limit zero charge of {lean}`σ` is the sum of the limit
+zero charges of its restrictions $`\sigma \circ s_i` to them, where $`s_i` =
+{name}`TauCeti.Complex.UnitDisc.subdisc` applied to $`c_i` and $`r_i`. The family may be empty. -/
 theorem limitSectionZeroCharge_eq_sum [l.NeBot] {κ : Type} [Fintype κ] {σ : C(𝔻, Y)}
     (hσ : IsCompact (σ ⁻¹' Z)) (c : κ → ℂ) (r : κ → ℝ) (hc : ∀ i, ‖c i‖ + r i ≤ 1)
     (hr : ∀ i, 0 < r i) (hdisj : Pairwise fun i j ↦ Disjoint (ball (c i) (r i)) (ball (c j) (r j)))
@@ -746,9 +775,9 @@ theorem limitSectionZeroCharge_eq_sum [l.NeBot] {κ : Type} [Fintype κ] {σ : C
     (fun _ _ hij ↦ disjoint_range_subdisc (hdisj hij)) fun z hz ↦
       (hcov z hz).imp fun _ ↦ mem_range_subdisc.2
 
-/-- **Gauge invariance.** Multiplying each `s k` by a continuous function `u k : Y → ℂ` that
-vanishes nowhere, for instance a unitary gauge transformation, gives a section zero-charge limit
-with the same support. -/
+/-- *Gauge invariance.* Multiplying each $`s k` by a continuous function $`u k : Y \to \mathbb{C}`
+that vanishes nowhere, for instance a unitary gauge transformation, gives a section zero-charge
+limit with the same support. -/
 theorem of_eq_smul {t : ι → C(Y, TotalSpace ℂ L)} {u : ι → C(Y, ℂ)}
     (ht : ∀ k y, t k y = TotalSpace.mk' ℂ (s k y).proj (u k y • (s k y).snd))
     (hu : ∀ k y, u k y ≠ 0) : IsSectionZeroChargeLimit l t Z where
@@ -765,10 +794,10 @@ theorem of_eq_smul {t : ι → C(Y, TotalSpace ℂ L)} {u : ι → C(Y, ℂ)}
 
 end IsSectionZeroChargeLimit
 
-/-- **Gauge invariance.** Multiplying each `s k` by a continuous function `u k : Y → ℂ` that
-vanishes nowhere, for instance a unitary gauge transformation, does not change the limit zero
+/-- *Gauge invariance.* Multiplying each $`s k` by a continuous function $`u k : Y \to \mathbb{C}`
+that vanishes nowhere, for instance a unitary gauge transformation, does not change the limit zero
 charges. This holds for every family, since it holds for the zero charge of every disc
-(`ContinuousMap.sectionZeroCharge_eq_of_eq_smul`). -/
+({name}`ContinuousMap.sectionZeroCharge_eq_of_eq_smul`). -/
 theorem limitSectionZeroCharge_eq_of_eq_smul {t : ι → C(Y, TotalSpace ℂ L)} {u : ι → C(Y, ℂ)}
     (ht : ∀ k y, t k y = TotalSpace.mk' ℂ (s k y).proj (u k y • (s k y).snd))
     (hu : ∀ k y, u k y ≠ 0) (σ : C(𝔻, Y)) :
@@ -780,13 +809,14 @@ theorem limitSectionZeroCharge_eq_of_eq_smul {t : ι → C(Y, TotalSpace ℂ L)}
 
 /-! #### Constant families -/
 
-/-- A constant family `s k = t` is a section zero-charge limit with support the zero set of `t`. -/
+/-- A constant family $`s k = t` is a section zero-charge limit with support the zero set of
+{lean}`t`. -/
 theorem isSectionZeroChargeLimit_const (l : Filter ι) (t : C(Y, TotalSpace ℂ L)) :
     IsSectionZeroChargeLimit l (fun _ ↦ t) {y | (t y).snd = 0} where
   eventually_ne_zero _ _ hK := Eventually.of_forall fun _ _ hy hty ↦ Set.disjoint_left.1 hK hy hty
   exists_eventually_sectionZeroCharge_eq _ _ _ _ _ _ _ := ⟨_, Eventually.of_forall fun _ ↦ rfl⟩
 
-/-- The limit zero charge of a constant family `s k = t` is the zero charge of `t`. -/
+/-- The limit zero charge of a constant family $`s k = t` is the zero charge of {lean}`t`. -/
 theorem limitSectionZeroCharge_const [l.NeBot] {t : C(Y, TotalSpace ℂ L)} {σ : C(𝔻, Y)}
     (hσ : IsCompact (σ ⁻¹' {y | (t y).snd = 0})) :
     limitSectionZeroCharge l (fun _ ↦ t) {y | (t y).snd = 0} σ = t.sectionZeroCharge σ := by
@@ -809,11 +839,11 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   {I : ModelWithCorners ℝ E H} [ChartedSpace H Y] [IsManifold I ∞ Y]
   {J : SmoothAlmostComplexStructure I Y}
 
-/-- **The positive cohomology assignment of a section zero-charge limit.** On an almost complex
-manifold `(Y, J)`, the limit zero charges of a section zero-charge limit `s` of a complex line
-bundle with support `Z` form a positive cohomology assignment to `Z`, provided they are positive on
-nonconstant `J`-holomorphic discs meeting `Z`. The other laws hold for every section zero-charge
-limit; positivity depends on the equations the family solves. -/
+/-- *The positive cohomology assignment of a section zero-charge limit.* On an almost complex
+manifold $`(Y, J)`, the limit zero charges of a section zero-charge limit {lean}`s` of a complex
+line bundle with support {lean}`Z` form a positive cohomology assignment to {lean}`Z`, provided they
+are positive on nonconstant {lean}`J`-holomorphic discs meeting {lean}`Z`. The other laws hold for
+every section zero-charge limit; positivity depends on the equations the family solves. -/
 def PositiveCohomologyAssignment.ofIsSectionZeroChargeLimit [l.NeBot]
     (h : IsSectionZeroChargeLimit l s Z)
     (hpos : ∀ (σ : C(𝔻, Y)), IsCompact (σ ⁻¹' Z) → ∀ u : ℂ → Y, (∀ z : 𝔻, u z = σ z) →

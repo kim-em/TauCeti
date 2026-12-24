@@ -8,66 +8,70 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.Riemannian
 public import TauCeti.Geometry.Symplectic.Manifold.Orientation
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.NormalBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex orientation along an embedded pseudoholomorphic curve
 
-Let `f : M → N` be a pseudoholomorphic embedding of an almost complex manifold `(M, j)`, for
-instance a Riemann surface, into an almost complex manifold `(N, J)`. At a point `x` the ambient
+Let $`f : M \to N` be a pseudoholomorphic embedding of an almost complex manifold $`(M, j)`, for
+instance a Riemann surface, into an almost complex manifold $`(N, J)`. At a point $`x` the ambient
 tangent space sits in the exact sequence
 
-`0 → T_x M → T_{f x} N → N_x → 0`
+$`0 \to T_x M \to T_{f x} N \to N_x \to 0`
 
-of the differential and the projection to the normal space `N_x = T_{f x} N ⧸ range (df_x)`
-(`Manifold.IsImmersion.exact_mfderiv_normalClass`). Both maps are complex linear, for `j`, `J`
-and the normal complex structure `J_N [v] = [J v]`
-(`TauCeti.SmoothEmbedding.normalComplexStructureAt_normalClass`). This file compares the
-orientations: for every real-linear lift `l : N_x → T_{f x} N` of the normal projection, the
+of the differential and the projection to the normal space
+$`N_x = T_{f(x)} N / \operatorname{range}(df_x)`
+({name}`Manifold.IsImmersion.exact_mfderiv_normalClass`). Both maps are complex linear, for $`j`,
+$`J` and the normal complex structure $`J_N [v] = [J v]`
+({name}`TauCeti.SmoothEmbedding.normalComplexStructureAt_normalClass`). This file compares the
+orientations: for every real-linear lift $`l : N_x \to T_{f x} N` of the normal projection, the
 splitting
 
-`T_x M × N_x ≃ T_{f x} N`,  `(v, ν) ↦ df_x v + l ν`,
+$`T_x M \times N_x \simeq T_{f x} N`,  $`(v, \nu) \mapsto df_x v + l \nu`,
 
-carries the complex orientation of `T_x M` followed by the complex orientation of `N_x` to the
-complex orientation of `T_{f x} N`
-(`TauCeti.SmoothEmbedding.map_prod_orientation_of_isPseudoholomorphicAt`). The lift need not be
-complex linear, so neither the metric nor the tube defining it has to be adapted to `J`. In
+carries the complex orientation of $`T_x M` followed by the complex orientation of $`N_x` to the
+complex orientation of $`T_{f x} N`
+({forward}`TauCeti.SmoothEmbedding.map_prod_orientation_of_isPseudoholomorphicAt`). The lift need
+not be complex linear, so neither the metric nor the tube defining it has to be adapted to $`J`. In
 particular the orthogonal splitting of a Riemannian metric
-(`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`) has this property for every metric, without
-asking `J` to be orthogonal
-(`TauCeti.SmoothEmbedding.map_tangentProdNormalEquiv_prod_orientation_of_isPseudoholomorphicAt`).
-When the tangent spaces of `f` are `J`-invariant, the normal bundle is a complex vector bundle
-(`TauCeti.SmoothEmbedding.normalComplexStructure`), and the same splitting carries the complex
-orientation of `T_x M` followed by the complex orientation of this bundle, the orientation that
-the Euler class of a complex bundle uses, to the complex orientation of `T_{f x} N`
-(`TauCeti.SmoothEmbedding.map_prod_normalComplexStructure_orientation_of_isPseudoholomorphicAt`).
+({name}`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`) has this property for every metric, without
+asking $`J` to be orthogonal
+({forward}`TauCeti.SmoothEmbedding.map_tangentProdNormalEquiv_prod_orientation_of_isPseudoholomorphicAt`).
+When the tangent spaces of $`f` are $`J`-invariant, the normal bundle is a complex vector bundle
+({name}`TauCeti.SmoothEmbedding.normalComplexStructure`), and the same splitting carries the complex
+orientation of $`T_x M` followed by the complex orientation of this bundle, the orientation that the
+Euler class of a complex bundle uses, to the complex orientation of $`T_{f x} N`
+({forward}`TauCeti.SmoothEmbedding.map_prod_normalComplexStructure_orientation_of_isPseudoholomorphicAt`).
 
-For an embedded pseudoholomorphic curve in an almost complex four-manifold, the derivative along
-the zero section of a tube around the curve, whose fibre derivative lifts the normal projection, is
-such a splitting. So such a tube carries the orientation of the curve followed by the complex
-orientation of the normal line to the orientation of the four-manifold at every point of the
-curve. This is the pointwise orientation condition under which the curve, with its complex
-orientation, is the zero cycle of a section of its normal line, and its self-intersection is the
-normal Chern number in the adjunction formula `2g - 2 = A · A + κ · A`; those comparisons in
-homology are not made here.
+For an embedded pseudoholomorphic curve in an almost complex four-manifold, the derivative along the
+zero section of a tube around the curve, whose fibre derivative lifts the normal projection, is such
+a splitting. So such a tube carries the orientation of the curve followed by the complex orientation
+of the normal line to the orientation of the four-manifold at every point of the curve. This is the
+pointwise orientation condition under which the curve, with its complex orientation, is the zero
+cycle of a section of its normal line, and its self-intersection is the normal Chern number in the
+adjunction formula $`2g - 2 = A \cdot A + \kappa \cdot A`; those comparisons in homology are not
+made here.
 
-The linear algebra is `TauCeti.AlmostComplexStructure.map_prod_orientation_of_ker_le_range`.
+The linear algebra is {name}`TauCeti.AlmostComplexStructure.map_prod_orientation_of_ker_le_range`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.map_prod_orientation_of_isPseudoholomorphicAt`: a splitting of the
-  tangent space of the target along a lift of the normal projection carries the product of the
+* {forward}`TauCeti.SmoothEmbedding.map_prod_orientation_of_isPseudoholomorphicAt`: a splitting of
+  the tangent space of the target along a lift of the normal projection carries the product of the
   complex orientations of the curve and of the normal space to the complex orientation of the
   target.
-* `TauCeti.SmoothEmbedding.map_tangentProdNormalEquiv_prod_orientation_of_isPseudoholomorphicAt`:
+* {forward}`TauCeti.SmoothEmbedding.map_tangentProdNormalEquiv_prod_orientation_of_isPseudoholomorphicAt`:
   the same for the orthogonal splitting of any Riemannian metric.
-* `TauCeti.SmoothEmbedding.map_prod_normalComplexStructure_orientation_of_isPseudoholomorphicAt`:
-  when the tangent spaces of `f` are `J`-invariant, the same splitting carries the product of the
+* {forward}`TauCeti.SmoothEmbedding.map_prod_normalComplexStructure_orientation_of_isPseudoholomorphicAt`:
+  when the tangent spaces of $`f` are $`J`-invariant, the same splitting carries the product of the
   complex orientation of the curve and the complex orientation of the normal bundle
-  `TauCeti.SmoothEmbedding.normalComplexStructure` to the complex orientation of the target.
+  {name}`TauCeti.SmoothEmbedding.normalComplexStructure` to the complex orientation of the target.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.6 (the adjunction formula and the orientation of
   the normal bundle).
 -/
@@ -92,12 +96,13 @@ variable {E V H G M N : Type*}
   {j : SmoothAlmostComplexStructure I M} {J : SmoothAlmostComplexStructure I' N} {x : M}
   {K : AlmostComplexStructure (f.isImmersion.NormalSpace x hn)} {m k : ℕ}
 
-/-- **The complex orientation splits along a pseudoholomorphic embedding.** Let `f` be
-pseudoholomorphic at `x`, let `K` be a complex structure on the normal space `N_x` making the
-normal projection complex linear, such as the normal complex structure `J_N [v] = [J v]`, and let
-`l` be a real-linear lift of the normal projection. Then the splitting
-`T : T_x M × N_x ≃ T_{f x} N`, `(v, ν) ↦ df_x v + l ν`, carries the complex orientation of `j` at
-`x` followed by the complex orientation of `K` to the complex orientation of `J` at `f x`. -/
+/-- *The complex orientation splits along a pseudoholomorphic embedding.* Let {lean}`f` be
+pseudoholomorphic at {lean}`x`, let {lean}`K` be a complex structure on the normal space $`N_x`
+making the normal projection complex linear, such as the normal complex structure
+$`J_N [v] = [J v]`, and let {lean}`l` be a real-linear lift of the normal projection. Then the
+splitting $`T : T_x M \times N_x \simeq T_{f x} N`, $`(v, \nu) \mapsto df_x v + l \nu`, carries the
+complex orientation of {lean}`j` at {lean}`x` followed by the complex orientation of {lean}`K` to
+the complex orientation of {lean}`J` at {lean}`f x`. -/
 theorem map_prod_orientation_of_isPseudoholomorphicAt (hf : IsPseudoholomorphicAt j J f x)
     (hK : IsComplexLinearMap (J.almostComplexStructureAt (f x)) K (f.isImmersion.normalClass x hn))
     {l : f.isImmersion.NormalSpace x hn →ₗ[ℝ] TangentSpace I' (f x)}
@@ -114,13 +119,13 @@ theorem map_prod_orientation_of_isPseudoholomorphicAt (hf : IsPseudoholomorphicA
     hf.mfderiv_isComplexLinear hK ?_ hl hm hk hmk
   rw [Manifold.IsImmersion.normalClass_ker, Manifold.IsImmersion.tangentRange_def]
 
-/-- **The orthogonal splitting along a pseudoholomorphic embedding preserves complex
-orientations.** For any Riemannian metric on `N` and `f` pseudoholomorphic at `x`, the orthogonal
-splitting `T_x M × N_x ≃ T_{f x} N`, `(v, ν) ↦ df_x v + r(ν)`
-(`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`), carries the complex orientation of `j` at `x`
-followed by the complex orientation of a complex structure `K` on `N_x` making the normal
-projection complex linear to the complex orientation of `J` at `f x`. The metric need not make `J`
-orthogonal. -/
+/-- *The orthogonal splitting along a pseudoholomorphic embedding preserves complex orientations.*
+For any Riemannian metric on {lean}`N` and {lean}`f` pseudoholomorphic at {lean}`x`, the orthogonal
+splitting $`T_x M \times N_x \simeq T_{f x} N`, $`(v, \nu) \mapsto df_x v + r(\nu)`
+({name}`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`), carries the complex orientation of
+{lean}`j` at {lean}`x` followed by the complex orientation of a complex structure {lean}`K` on
+$`N_x` making the normal projection complex linear to the complex orientation of {lean}`J` at
+{lean}`f x`. The metric need not make {lean}`J` orthogonal. -/
 theorem map_tangentProdNormalEquiv_prod_orientation_of_isPseudoholomorphicAt
     [RiemannianBundle (fun y : N ↦ TangentSpace I' y)] (hf : IsPseudoholomorphicAt j J f x)
     (hK : IsComplexLinearMap (J.almostComplexStructureAt (f x)) K (f.isImmersion.normalClass x hn))
@@ -132,13 +137,14 @@ theorem map_tangentProdNormalEquiv_prod_orientation_of_isPseudoholomorphicAt
   map_prod_orientation_of_isPseudoholomorphicAt hf hK (l := (f.normalRepresentative x hn))
     (f.normalClass_normalRepresentative x hn) _ (tangentProdNormalEquiv_apply f hn x) hm hk hmk
 
-/-- **The complex orientation of the normal bundle.** Let the tangent spaces of `f` be
-`J`-invariant, so that the normal bundle with model fibre `P` is a complex vector bundle
-(`TauCeti.SmoothEmbedding.normalComplexStructure`), and let `f` be pseudoholomorphic at `x`. For
-every real-linear lift `l` of the normal projection, the splitting `(v, ν) ↦ df_x v + l ν` carries
-the complex orientation of `j` at `x` followed by the complex orientation of the normal bundle at
-`x` (`TauCeti.Bundle.ContinuousComplexStructure.orientation`) to the complex orientation of `J`
-at `f x`. -/
+/-- *The complex orientation of the normal bundle.* Let the tangent spaces of {lean}`f` be
+{lean}`J`-invariant, so that the normal bundle with model fibre {lean}`P` is a complex vector bundle
+({name}`TauCeti.SmoothEmbedding.normalComplexStructure`), and let {lean}`f` be pseudoholomorphic at
+{lean}`x`. For every real-linear lift {lean}`l` of the normal projection, the splitting
+$`(v, \nu) \mapsto df_x v + l \nu` carries the complex orientation of {lean}`j` at {lean}`x`
+followed by the complex orientation of the normal bundle at {lean}`x`
+({name}`TauCeti.Bundle.ContinuousComplexStructure.orientation`) to the complex orientation of
+{lean}`J` at {lean}`f x`. -/
 theorem map_prod_normalComplexStructure_orientation_of_isPseudoholomorphicAt {P : Type*}
     [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hdim : finrank ℝ P = finrank ℝ V - finrank ℝ E)

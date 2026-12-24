@@ -11,85 +11,101 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pullback
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.ProductRotation
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.Ruling.Incidence
 import Mathlib.RingTheory.Flat.TorsionFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gromov's group `G₀` acts on incident ruling spheres
+# Gromov's group $`G_0` acts on incident ruling spheres
 
-Let `S² = OnePoint ℂ` be the Riemann sphere and `p₀` a point of it. The incidence space
-`TauCeti.rulingIncidence J p₀` of an almost complex structure `J` on `S² × S²` consists of the
-pairs `(u, v)` of smooth `J`-holomorphic spheres of bidegrees `(1, 0)` and `(0, 1)`, the classes
-`A = [S² × pt]` and `B = [pt × S²]`, with `u p₀ = v p₀`. For a two-form `Ω` on `S² × S²`, the
-**incidence bundle** `TauCeti.rulingIncidenceBundle Ω p₀` consists of the triples `(J, u, v)` with
-`J` tamed by `Ω` and `(u, v)` in the incidence space of `J`. This is the space `E` through which
-Gromov compares the group `G₀` of symplectomorphisms of the equal-area `S² × S²` acting trivially
-on `H₂(S² × S²; ℤ)` with the rotation group `SO(3) × SO(3)`.
+Let $`S^2 = \operatorname{OnePoint}(\mathbb{C})` be the Riemann sphere and $`p_0` a point of it. The
+incidence space {forward_lean}`TauCeti.rulingIncidence J p₀` of an almost complex structure $`J` on
+$`S^2 \times S^2` consists of the pairs $`(u, v)` of smooth $`J`-holomorphic spheres of bidegrees
+$`(1, 0)` and $`(0, 1)`, the classes $`A = [S^2 \times pt]` and $`B = [pt \times S^2]`, with
+$`u p_0 = v p_0`. For a two-form $`\Omega` on $`S^2 \times S^2`, the *incidence bundle*
+{forward_lean}`TauCeti.rulingIncidenceBundle Ω p₀` consists of the triples $`(J, u, v)` with $`J`
+tamed by $`\Omega` and $`(u, v)` in the incidence space of $`J`. This is the space $`E` through
+which Gromov compares the group $`G_0` of symplectomorphisms of the equal-area $`S^2 \times S^2`
+acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})` with the rotation group
+$`\operatorname{SO}(3) \times \operatorname{SO}(3)`.
 
-**Bidegrees.** The bidegree of a sphere `u` is the pair of mapping degrees of its components
-`pr₁ ∘ u` and `pr₂ ∘ u`. If a smooth self-map `g` of `S² × S²` acts trivially on
-`H₂(S² × S²; ℝ)`, then `pr₁ ∘ g` and `pr₁` induce the same map `H₂(S² × S²; ℝ) → H₂(S²; ℝ)`, and
-likewise for `pr₂`, so `g ∘ u` has the same bidegree as `u`: the degree of `p ∘ g ∘ u` only depends
-on the homology map of `g`
-(`TauCeti.degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq`). If instead `g` acts on
-`H₂(S² × S²; ℝ)` as the factor swap does, then composing with `g` exchanges the two degrees. A
-diffeomorphism `φ` acting on `H₂(S² × S²; ℤ)` as the identity or as the swap acts on
-`H₂(S² × S²; ℝ)` in the same way
-(`Diffeomorph.singularHomologyMap_onePoint_prod_eq_of_singularHomologyAction_eq`), and by
-`TauCeti.SmoothTwoForm.singularHomologyAction_eq_one_or_eq_prodComm_onePoint` every
-symplectomorphism of the equal-area form is of one of these two kinds.
+*Bidegrees.* The bidegree of a sphere $`u` is the pair of mapping degrees of its components
+$`pr_1 \circ u` and $`pr_2 \circ u`. If a smooth self-map $`g` of $`S^2 \times S^2` acts trivially
+on $`H_2(S^2 \times S^2; \mathbb{R})`, then $`pr_1 \circ g` and $`pr_1` induce the same map
+$`H_2(S^2 \times S^2; \mathbb{R}) \to H_2(S^2; \mathbb{R})`, and likewise for $`pr_2`, so
+$`g \circ u` has the same bidegree as $`u`: the degree of $`p \circ g \circ u` only depends on the
+homology map of $`g`
+({name}`TauCeti.degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq`). If instead $`g`
+acts on $`H_2(S^2 \times S^2; \mathbb{R})` as the factor swap does, then composing with $`g`
+exchanges the two degrees. A diffeomorphism $`\varphi` acting on $`H_2(S^2 \times S^2; \mathbb{Z})`
+as the identity or as the swap acts on $`H_2(S^2 \times S^2; \mathbb{R})` in the same way
+({name}`Diffeomorph.singularHomologyMap_onePoint_prod_eq_of_singularHomologyAction_eq`), and by
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.Sphere.HomologyAction")}`TauCeti.SmoothTwoForm.singularHomologyAction_eq_one_or_eq_prodComm_onePoint`
+every symplectomorphism of the equal-area form is of one of these two kinds.
 
-**The action on incidence data.** A diffeomorphism `φ` of `S² × S²` pushes a triple `(J, u, v)`
-forward to `φ • (J, u, v) = (φ_* J, φ ∘ u, φ ∘ v)`, where `φ_* J = (φ⁻¹)^* J`
-(`TauCeti.rulingPushforward`). This is an action of the diffeomorphism group
-(`TauCeti.rulingPushforward_one`, `TauCeti.rulingPushforward_mul`), and `φ` is pseudoholomorphic
-from `J` to `φ_* J`, so composing with `φ` turns `J`-holomorphic spheres into `φ_* J`-holomorphic
-ones and back (`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_comp_iff`). When `φ` acts
-trivially on `H₂(S² × S²; ℤ)` it preserves bidegrees, so it maps the incidence space of `J` onto
-that of `φ_* J` (`TauCeti.rulingPushforward_mem_rulingIncidence_iff`), and the two incidence spaces
-are homeomorphic for the compact-open topology (`TauCeti.rulingIncidenceHomeomorphPullbackSymm`);
-a diffeomorphism acting on homology as the swap maps it onto the incidence space of `φ_* J` with
-the two spheres exchanged (`TauCeti.comp_swap_mem_rulingIncidence_pullback_symm_iff`). When
-moreover `φ` preserves `Ω`, it maps tame structures to tame structures
-(`TauCeti.SmoothTwoForm.tames_pullback_symm_iff`), so `G₀` acts on the incidence bundle
-(`TauCeti.rulingPushforward_mem_rulingIncidenceBundle_iff`).
+*The action on incidence data.* A diffeomorphism $`\varphi` of $`S^2 \times S^2` pushes a triple
+$`(J, u, v)` forward to
+$`\varphi \cdot (J, u, v) = (\varphi_* J, \varphi \circ u, \varphi \circ v)`, where
+$`\varphi_* J = (\varphi^{-1})^* J` ({forward}`TauCeti.rulingPushforward`). This is an action of the
+diffeomorphism group ({forward}`TauCeti.rulingPushforward_one`,
+{forward}`TauCeti.rulingPushforward_mul`), and $`\varphi` is pseudoholomorphic from $`J` to
+$`\varphi_* J`, so composing with $`\varphi` turns $`J`-holomorphic spheres into
+$`\varphi_* J`-holomorphic ones and back
+({name}`TauCeti.SmoothAlmostComplexStructure.isPseudoholomorphic_comp_iff`). When $`\varphi` acts
+trivially on $`H_2(S^2 \times S^2; \mathbb{Z})` it preserves bidegrees, so it maps the incidence
+space of $`J` onto that of $`\varphi_* J`
+({forward}`TauCeti.rulingPushforward_mem_rulingIncidence_iff`), and the two incidence spaces are
+homeomorphic for the compact-open topology
+({forward}`TauCeti.rulingIncidenceHomeomorphPullbackSymm`); a diffeomorphism acting on homology as
+the swap maps it onto the incidence space of $`\varphi_* J` with the two spheres exchanged
+({forward}`TauCeti.comp_swap_mem_rulingIncidence_pullback_symm_iff`). When moreover $`\varphi`
+preserves $`\Omega`, it maps tame structures to tame structures
+({name}`TauCeti.SmoothTwoForm.tames_pullback_symm_iff`), so $`G_0` acts on the incidence bundle
+({forward}`TauCeti.rulingPushforward_mem_rulingIncidenceBundle_iff`).
 
-**The pushforward of the standard data.** For the product structure `J₀ = i × i`, the standard
-leaves `z ↦ (z, p₀)` and `w ↦ (p₀, w)` form an incident pair. Pushing this triple forward along
-`φ ∈ G₀` gives Gromov's map `A : G₀ → E`, `A(φ) = (φ_* J₀, φ ∘ u₀, φ ∘ v₀)`
-(`TauCeti.rulingStandardPushforward`), defined whenever `Ω` tames `J₀`. It sends the identity to
-the standard triple (`TauCeti.coe_rulingStandardPushforward_one`), it is equivariant, being the
-orbit map of the standard triple (`TauCeti.coe_rulingStandardPushforward_mul`), and on the product
-rotations `(x, y) ↦ (g • x, h • y)` of the split form `pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)`, which
-preserve `J₀` (`TauCeti.pullback_moebiusProdHom_ofComplexManifold_prod`), it is the
-parametrization `TauCeti.rulingLeafPair p₀ (g, h)` of the fibre over `J₀`
-(`TauCeti.coe_rulingStandardPushforward_moebiusProdHom`).
+*The pushforward of the standard data.* For the product structure $`J_0 = i \times i`, the standard
+leaves $`z \mapsto (z, p_0)` and $`w \mapsto (p_0, w)` form an incident pair. Pushing this triple
+forward along $`\varphi \in G_0` gives Gromov's map $`A : G_0 \to E`,
+$`A(\varphi) = (\varphi_* J_0, \varphi \circ u_0, \varphi \circ v_0)`
+({forward}`TauCeti.rulingStandardPushforward`), defined whenever $`\Omega` tames $`J_0`. It sends
+the identity to the standard triple ({forward}`TauCeti.coe_rulingStandardPushforward_one`), it is
+equivariant, being the orbit map of the standard triple
+({forward}`TauCeti.coe_rulingStandardPushforward_mul`), and on the product rotations
+$`(x, y) \mapsto (g \cdot x, h \cdot y)` of the split form
+$`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(b \cdot \omega_{FS})`, which preserve $`J_0`
+({name}`TauCeti.pullback_moebiusProdHom_ofComplexManifold_prod`), it is the parametrization
+{forward_lean}`TauCeti.rulingLeafPair p₀ (g, h)` of the fibre over $`J_0`
+({forward}`TauCeti.coe_rulingStandardPushforward_moebiusProdHom`).
 
 ## Main definitions
 
-* `TauCeti.rulingIncidenceBundle Ω p₀`: the triples `(J, u, v)` with `J` tamed by `Ω` and `(u, v)`
-  incident ruling spheres for `J`.
-* `TauCeti.rulingPushforward φ`: the pushforward `(J, u, v) ↦ (φ_* J, φ ∘ u, φ ∘ v)`.
-* `TauCeti.rulingStandardPushforward`: Gromov's map `A : G₀ → E`, the pushforward of the standard
-  triple.
+* {forward_lean}`TauCeti.rulingIncidenceBundle Ω p₀`: the triples $`(J, u, v)` with $`J` tamed by
+  $`\Omega` and $`(u, v)` incident ruling spheres for $`J`.
+* {forward_lean}`TauCeti.rulingPushforward φ`: the pushforward
+  $`(J, u, v) \mapsto (\varphi_* J, \varphi \circ u, \varphi \circ v)`.
+* {forward}`TauCeti.rulingStandardPushforward`: Gromov's map $`A : G_0 \to E`, the pushforward of
+  the standard triple.
 
 ## Main results
 
-* `TauCeti.rulingPushforward_mem_rulingIncidence_iff`,
-  `TauCeti.comp_swap_mem_rulingIncidence_pullback_symm_iff`: diffeomorphisms acting on
-  `H₂(S² × S²; ℤ)` as the identity preserve the incidence spaces, and those acting as the swap
-  exchange the two spheres.
-* `TauCeti.rulingIncidenceHomeomorphPullbackSymm`: the homeomorphism of incidence spaces induced
-  by a diffeomorphism acting trivially on `H₂(S² × S²; ℤ)`.
-* `TauCeti.rulingPushforward_mem_rulingIncidenceBundle_iff`: `G₀` acts on the incidence bundle.
-* `TauCeti.coe_rulingStandardPushforward_mul`,
-  `TauCeti.coe_rulingStandardPushforward_moebiusProdHom`: `A` is the orbit map of the standard
-  triple, and it parametrizes the fibre over `J₀` on the product rotations.
+* {forward}`TauCeti.rulingPushforward_mem_rulingIncidence_iff`,
+  {forward}`TauCeti.comp_swap_mem_rulingIncidence_pullback_symm_iff`: diffeomorphisms acting on
+  $`H_2(S^2 \times S^2; \mathbb{Z})` as the identity preserve the incidence spaces, and those acting
+  as the swap exchange the two spheres.
+* {forward}`TauCeti.rulingIncidenceHomeomorphPullbackSymm`: the homeomorphism of incidence spaces
+  induced by a diffeomorphism acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})`.
+* {forward}`TauCeti.rulingPushforward_mem_rulingIncidenceBundle_iff`: $`G_0` acts on the incidence
+  bundle.
+* {forward}`TauCeti.coe_rulingStandardPushforward_mul`,
+  {forward}`TauCeti.coe_rulingStandardPushforward_moebiusProdHom`: $`A` is the orbit map of the
+  standard triple, and it parametrizes the fibre over $`J_0` on the product rotations.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §2.4 (the symplectomorphism group of `S² × S²`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications 52, 2012, Section 9.5 (the symplectomorphism group of `S² × S²`).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §2.4 (the symplectomorphism group of $`S^2 \times S^2`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications 52, 2012, Section 9.5 (the symplectomorphism group of $`S^2 \times S^2`).
 -/
 
 public section
@@ -107,10 +123,10 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 section Pushforward
 
-/-- **The pushforward of incidence data along a diffeomorphism.** A diffeomorphism `φ` of
-`S² × S²` sends a triple `(J, u, v)` of an almost complex structure and two spheres to
-`(φ_* J, φ ∘ u, φ ∘ v)`, where `φ_* J = (φ⁻¹)^* J` is the structure for which `φ` is
-pseudoholomorphic from `J`. -/
+/-- *The pushforward of incidence data along a diffeomorphism.* A diffeomorphism {lean}`φ` of
+$`S^2 \times S^2` sends a triple $`(J, u, v)` of an almost complex structure and two spheres to
+$`(\varphi_* J, \varphi \circ u, \varphi \circ v)`, where $`\varphi_* J = (\varphi^{-1})^* J` is the
+structure for which {lean}`φ` is pseudoholomorphic from $`J`. -/
 def rulingPushforward
     (φ : (OnePoint ℂ × OnePoint ℂ) ≃ₘ⟮𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)⟯
       (OnePoint ℂ × OnePoint ℂ))
@@ -149,8 +165,8 @@ theorem rulingPushforward_one : rulingPushforward 1 x = x := by
         SmoothAlmostComplexStructure.pullback_one])
     (Prod.ext (ContinuousMap.ext fun _ ↦ rfl) (ContinuousMap.ext fun _ ↦ rfl))
 
-/-- **The pushforward is an action of the diffeomorphism group**:
-`(φ ψ) • (J, u, v) = φ • (ψ • (J, u, v))`. -/
+/-- *The pushforward is an action of the diffeomorphism group*:
+$`(\varphi \psi) \cdot (J, u, v) = \varphi \cdot (\psi \cdot (J, u, v))`. -/
 theorem rulingPushforward_mul :
     rulingPushforward (φ * ψ) x = rulingPushforward φ (rulingPushforward ψ x) := by
   -- `(φ ψ)⁻¹ = ψ⁻¹ φ⁻¹`, and pulling back is a right action.
@@ -160,9 +176,9 @@ theorem rulingPushforward_mul :
         SmoothAlmostComplexStructure.pullback_mul])
     (Prod.ext (ContinuousMap.ext fun _ ↦ rfl) (ContinuousMap.ext fun _ ↦ rfl))
 
-/-- Composing a sphere `w` with a diffeomorphism `φ` preserves smoothness and turns
-`J`-holomorphic spheres into `φ_* J`-holomorphic spheres, and back; `P` and `P'` are conditions
-which agree for smooth `w`. -/
+/-- Composing a sphere {lean}`w` with a diffeomorphism {lean}`φ` preserves smoothness and turns
+{lean}`J`-holomorphic spheres into $`\varphi_* J`-holomorphic spheres, and back; {lean}`P` and
+{lean}`P'` are conditions which agree for smooth {lean}`w`. -/
 private theorem comp_sphere_iff
     {J : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ)}
     {w : OnePoint ℂ → OnePoint ℂ × OnePoint ℂ} {P P' : Prop}
@@ -178,10 +194,11 @@ private theorem comp_sphere_iff
     SmoothAlmostComplexStructure.pullback_pullback_symm]
   exact and_congr_right fun hw ↦ and_congr_right fun _ ↦ hP hw
 
-/-- **Diffeomorphisms acting trivially on integral homology act on incident pairs.** If a
-diffeomorphism `φ` of `S² × S²` acts trivially on `H₂(S² × S²; ℤ)`, it pushes the incidence space
-of `J` onto that of `φ_* J`: `(φ ∘ u, φ ∘ v)` is an incident pair of ruling spheres for `φ_* J`
-exactly when `(u, v)` is one for `J`. -/
+/-- *Diffeomorphisms acting trivially on integral homology act on incident pairs.* If a
+diffeomorphism {lean}`φ` of $`S^2 \times S^2` acts trivially on $`H_2(S^2 \times S^2; \mathbb{Z})`,
+it pushes the incidence space of $`J` onto that of $`\varphi_* J`:
+$`(\varphi \circ u, \varphi \circ v)` is an incident pair of ruling spheres for $`\varphi_* J`
+exactly when $`(u, v)` is one for $`J`. -/
 theorem rulingPushforward_mem_rulingIncidence_iff
     (hφ : Homeomorph.singularHomologyAction (ModuleCat.of ℤ (ULift.{0} ℤ)) 2
       (Diffeomorph.toHomeomorphHom φ) = 1) {p₀ : OnePoint ℂ} :
@@ -200,10 +217,11 @@ theorem rulingPushforward_mem_rulingIncidence_iff
     degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq _ _ contMDiff_snd
       φ.contMDiff (Diffeomorph.contMDiff 1) hH ‹_›, Diffeomorph.coe_one, Function.id_comp]
 
-/-- **Diffeomorphisms acting as the swap exchange the incident pairs.** If a diffeomorphism `φ`
-of `S² × S²` acts on `H₂(S² × S²; ℤ)` as the factor swap does, then `(φ ∘ v, φ ∘ u)` is an incident
-pair of ruling spheres for `φ_* J` exactly when `(u, v)` is one for `J`: composing with `φ`
-exchanges the two ruling classes. -/
+/-- *Diffeomorphisms acting as the swap exchange the incident pairs.* If a diffeomorphism {lean}`φ`
+of $`S^2 \times S^2` acts on $`H_2(S^2 \times S^2; \mathbb{Z})` as the factor swap does, then
+$`(\varphi \circ v, \varphi \circ u)` is an incident pair of ruling spheres for $`\varphi_* J`
+exactly when $`(u, v)` is one for {lean}`J`: composing with {lean}`φ` exchanges the two ruling
+classes. -/
 theorem comp_swap_mem_rulingIncidence_pullback_symm_iff
     (hφ : Homeomorph.singularHomologyAction (ModuleCat.of ℤ (ULift.{0} ℤ)) 2
       (Diffeomorph.toHomeomorphHom φ) =
@@ -239,10 +257,10 @@ theorem comp_swap_mem_rulingIncidence_pullback_symm_iff
     degree_comp_comp_eq_degree_comp_comp_of_singularHomologyMap_eq _ _ contMDiff_snd
       φ.contMDiff (Diffeomorph.contMDiff _) hH ‹_›, hfst, hsnd, and_comm]
 
-/-- **The homeomorphism of incidence spaces induced by a homologically trivial diffeomorphism.**
-Postcomposition with a diffeomorphism `φ` of `S² × S²` acting trivially on `H₂(S² × S²; ℤ)`
-identifies the incident pairs of `J`-holomorphic ruling spheres with those of
-`φ_* J`-holomorphic ruling spheres, for the compact-open topology. -/
+/-- *The homeomorphism of incidence spaces induced by a homologically trivial diffeomorphism.*
+Postcomposition with a diffeomorphism {lean}`φ` of $`S^2 \times S^2` acting trivially on
+$`H_2(S^2 \times S^2; \mathbb{Z})` identifies the incident pairs of {lean}`J`-holomorphic ruling
+spheres with those of $`\varphi_* J`-holomorphic ruling spheres, for the compact-open topology. -/
 def rulingIncidenceHomeomorphPullbackSymm
     (hφ : Homeomorph.singularHomologyAction (ModuleCat.of ℤ (ULift.{0} ℤ)) 2
       (Diffeomorph.toHomeomorphHom φ) = 1)
@@ -253,7 +271,8 @@ def rulingIncidenceHomeomorphPullbackSymm
     ((Homeomorph.refl _).arrowCongr φ.toHomeomorph)).subtype fun e ↦
       (rulingPushforward_mem_rulingIncidence_iff (x := (J, e)) hφ).symm
 
-/-- `TauCeti.rulingIncidenceHomeomorphPullbackSymm` composes both spheres of the pair with `φ`. -/
+/-- {name}`TauCeti.rulingIncidenceHomeomorphPullbackSymm` composes both spheres of the pair with
+{lean}`φ`. -/
 @[simp]
 theorem coe_rulingIncidenceHomeomorphPullbackSymm_apply
     (hφ : Homeomorph.singularHomologyAction (ModuleCat.of ℤ (ULift.{0} ℤ)) 2
@@ -265,8 +284,8 @@ theorem coe_rulingIncidenceHomeomorphPullbackSymm_apply
       ((⟨φ, φ.continuous⟩ : C(_, _)).comp e.val.1, (⟨φ, φ.continuous⟩ : C(_, _)).comp e.val.2) :=
   Prod.ext (ContinuousMap.ext fun _ ↦ rfl) (ContinuousMap.ext fun _ ↦ rfl)
 
-/-- The inverse of `TauCeti.rulingIncidenceHomeomorphPullbackSymm` composes both spheres of the
-pair with `φ⁻¹`. -/
+/-- The inverse of {name}`TauCeti.rulingIncidenceHomeomorphPullbackSymm` composes both spheres of
+the pair with $`\varphi^{-1}`. -/
 @[simp]
 theorem coe_rulingIncidenceHomeomorphPullbackSymm_symm_apply
     (hφ : Homeomorph.singularHomologyAction (ModuleCat.of ℤ (ULift.{0} ℤ)) 2
@@ -285,10 +304,11 @@ end Pushforward
 
 section Bundle
 
-/-- **The incidence bundle of the rulings of `S² × S²`.** For a two-form `Ω` on `S² × S²` and a
-base point `p₀` of the Riemann sphere, the triples `(J, u, v)` of an almost complex structure `J`
-tamed by `Ω` and a pair `(u, v)` in the incidence space `TauCeti.rulingIncidence J p₀`: smooth
-`J`-holomorphic spheres of the ruling classes `A` and `B` agreeing at `p₀`. -/
+/-- *The incidence bundle of the rulings of $`S^2 \times S^2`.* For a two-form {lean}`Ω` on
+$`S^2 \times S^2` and a base point {lean}`p₀` of the Riemann sphere, the triples $`(J, u, v)` of an
+almost complex structure $`J` tamed by {lean}`Ω` and a pair $`(u, v)` in the incidence space
+{forward_lean}`TauCeti.rulingIncidence J p₀`: smooth $`J`-holomorphic spheres of the ruling classes
+$`A` and $`B` agreeing at {lean}`p₀`. -/
 def rulingIncidenceBundle
     (Ω : SmoothTwoForm (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ)) (p₀ : OnePoint ℂ) :
     Set (SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (OnePoint ℂ × OnePoint ℂ) ×
@@ -305,10 +325,10 @@ theorem mem_rulingIncidenceBundle_iff :
     x ∈ rulingIncidenceBundle Ω p₀ ↔ Ω.Tames x.1 ∧ x.2 ∈ rulingIncidence x.1 p₀ :=
   Iff.rfl
 
-/-- **`G₀` acts on the incidence bundle.** A diffeomorphism `φ` of `S² × S²` preserving `Ω` and
-acting trivially on `H₂(S² × S²; ℤ)`, that is, an element of Gromov's group `G₀` when `Ω` is the
-equal-area form, pushes a triple `(J, u, v)` forward into the incidence bundle exactly when the
-triple lies in it. -/
+/-- *$`G_0` acts on the incidence bundle.* A diffeomorphism {lean}`φ` of $`S^2 \times S^2`
+preserving {lean}`Ω` and acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})`, that is, an element
+of Gromov's group $`G_0` when {lean}`Ω` is the equal-area form, pushes a triple $`(J, u, v)` forward
+into the incidence bundle exactly when the triple lies in it. -/
 theorem rulingPushforward_mem_rulingIncidenceBundle_iff
     (hφ : φ ∈ Ω.homologicallyTrivialStabilizer (ModuleCat.of ℤ (ULift.{0} ℤ)) 2) :
     rulingPushforward φ x ∈ rulingIncidenceBundle Ω p₀ ↔ x ∈ rulingIncidenceBundle Ω p₀ := by
@@ -316,11 +336,12 @@ theorem rulingPushforward_mem_rulingIncidenceBundle_iff
   exact and_congr (SmoothTwoForm.tames_pullback_symm_iff hφ.1)
     (rulingPushforward_mem_rulingIncidence_iff hφ.2)
 
-/-- **Gromov's map `A : G₀ → E`, the pushforward of the standard data.** If `Ω` tames the product
-structure `J₀ = i × i`, an element `φ` of the group of diffeomorphisms preserving `Ω` and acting
-trivially on `H₂(S² × S²; ℤ)` is sent to the triple `(φ_* J₀, φ ∘ u₀, φ ∘ v₀)` of the incidence
-bundle, where `u₀ = (z ↦ (z, p₀))` and `v₀ = (w ↦ (p₀, w))` are the standard leaves through
-`(p₀, p₀)`. -/
+/-- *Gromov's map $`A : G_0 \to E`, the pushforward of the standard data.* If {lean}`Ω` tames the
+product structure $`J_0 = i \times i`, an element {lean}`φ` of the group of diffeomorphisms
+preserving {lean}`Ω` and acting trivially on $`H_2(S^2 \times S^2; \mathbb{Z})` is sent to the
+triple $`(\varphi_* J_0, \varphi \circ u_0, \varphi \circ v_0)` of the incidence bundle, where
+$`u_0 = (z \mapsto (z, p_0))` and $`v_0 = (w \mapsto (p_0, w))` are the standard leaves through
+$`(p_0, p_0)`. -/
 def rulingStandardPushforward
     (hω : Ω.Tames ((SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)).prod
       (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))))
@@ -343,8 +364,8 @@ theorem coe_rulingStandardPushforward
         (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)), rulingLeafPair p₀ 1) :=
   (rfl)
 
-/-- **`A` sends the identity to the standard data**: the product structure with the standard
-leaves through `(p₀, p₀)`. -/
+/-- *$`A` sends the identity to the standard data*: the product structure with the standard
+leaves through $`(p_0, p_0)`. -/
 @[simp]
 theorem coe_rulingStandardPushforward_one :
     (rulingStandardPushforward hω p₀ 1 : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ))
@@ -354,7 +375,8 @@ theorem coe_rulingStandardPushforward_one :
         (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)), rulingLeafPair p₀ 1) :=
   rulingPushforward_one
 
-/-- **`A` is equivariant**: it is the orbit map of the standard data, `A(φ ψ) = φ • A(ψ)`. -/
+/-- *$`A` is equivariant*: it is the orbit map of the standard data,
+$`A(\varphi \psi) = \varphi \cdot A(\psi)`. -/
 theorem coe_rulingStandardPushforward_mul
     (φ ψ : Ω.homologicallyTrivialStabilizer (ModuleCat.of ℤ (ULift.{0} ℤ)) 2) :
     (rulingStandardPushforward hω p₀ (φ * ψ) : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ))
@@ -363,10 +385,12 @@ theorem coe_rulingStandardPushforward_mul
       rulingPushforward φ (rulingStandardPushforward hω p₀ ψ) :=
   rulingPushforward_mul
 
-/-- **On the product rotations, `A` parametrizes the fibre over the product structure.** For the
-split form `pr₁^*(a • ω_FS) + pr₂^*(b • ω_FS)` and rotations `g`, `h` in `PSU(2)`, the image under
-`A` of the product rotation `(x, y) ↦ (g • x, h • y)` is the product structure with the pair of
-leaves `(z ↦ (g • z, h • p₀), w ↦ (g • p₀, h • w))` (`TauCeti.rulingLeafPair`). -/
+/-- *On the product rotations, $`A` parametrizes the fibre over the product structure.* For the
+split form $`pr_1^*(a \cdot \omega_{FS}) + pr_2^*(b \cdot \omega_{FS})` and rotations {lean}`g`,
+$`h` in $`\operatorname{PSU}(2)`, the image under $`A` of the product rotation
+$`(x, y) \mapsto (g \cdot x, h \cdot y)` is the product structure with the pair of leaves
+$`(z \mapsto (g \cdot z, h \cdot p_0), w \mapsto (g \cdot p_0, h \cdot w))`
+({name}`TauCeti.rulingLeafPair`). -/
 theorem coe_rulingStandardPushforward_moebiusProdHom {a b : ℝ}
     {hω : ((a • OnePoint.fubiniStudyForm).prod (b • OnePoint.fubiniStudyForm)).Tames
       ((SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)).prod

@@ -15,62 +15,71 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.MatrixFinTwo.Nondegenerate
 import Mathlib.Topology.Algebra.Module.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Making a periodic orbit of an area-preserving surface map nondegenerate
 
-Let `(M, σ)` be a boundaryless symplectic surface, `φ : M → M` a map and `p` a periodic point of
-`φ` of period `k > 0` whose linearized return map `A = d(φ^[k])_p` has determinant one, as for an
-area-preserving map. The orbit is *nondegenerate in all iterates* when `p` is a nondegenerate fixed
-point (`TauCeti.IsNondegenerateFixedPt`) of every iterate `φ^[k * n]`, `n > 0`, that is, when no
-nonzero power of `A` has the eigenvalue `1`. This is the condition under which the periodic orbits
-of an area-preserving surface map give the orbit tori, with their four-twist labels, in Taubes's
-count of pseudoholomorphic curves in the product of a circle with the mapping torus of `φ`.
+Let $`(M, \sigma)` be a boundaryless symplectic surface, $`\varphi : M \to M` a map and $`p` a
+periodic point of $`\varphi` of period $`k > 0` whose linearized return map $`A = d(\varphi^k)_p`
+has determinant one, as for an area-preserving map. The orbit is _nondegenerate in all iterates_
+when $`p` is a nondegenerate fixed point ({name}`TauCeti.IsNondegenerateFixedPt`) of every iterate
+{forward_lean}`φ^[k * n]`, $`n > 0`, that is, when no nonzero power of $`A` has the eigenvalue $`1`.
+This is the condition under which the periodic orbits of an area-preserving surface map give the
+orbit tori, with their four-twist labels, in Taubes's count of pseudoholomorphic curves in the
+product of a circle with the mapping torus of $`\varphi`.
 
-This file shows that the condition can be reached by composing `φ` with a symplectic
-diffeomorphism `Φ` of `M` supported in an arbitrarily small neighbourhood of `p`
-(`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_isNondegenerateFixedPt_iterate`). When `φ`
-preserves `σ`, so does `φ ∘ Φ`. The perturbation fixes `p` and the other points of its orbit, so
-the orbit is unchanged and only its linearized return map changes. It is the transplant to `M` of
-the planar construction of `TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero`.
+This file shows that the condition can be reached by composing $`\varphi` with a symplectic
+diffeomorphism $`\Phi` of $`M` supported in an arbitrarily small neighbourhood of $`p`
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_isNondegenerateFixedPt_iterate`).
+When $`\varphi` preserves $`\sigma`, so does $`\varphi \circ \Phi`. The perturbation fixes $`p` and
+the other points of its orbit, so the orbit is unchanged and only its linearized return map changes.
+It is the transplant to $`M` of the planar construction of
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.ReturnMapPerturbation")}`TauCeti.exists_hamiltonianFlow_forall_det_one_sub_pow_ne_zero`.
 
-In a Darboux chart at `p`, read in `ℂ` through a linear symplectomorphism, `Φ` is the
-area-preserving diffeomorphism `TauCeti.exists_diffeomorph_eventuallyEq_rotation`. It rotates a
-small disc about `p` by an angle `θ` near its centre and is the identity outside it; it is extended
-to `M` by the identity (`PartialDiffeomorph.exists_diffeomorph_eq_symm_apply_apply`). Its
-derivative at `p` is the rotation by `θ` read through a fixed identification `L` of `T_p M` with `ℂ`
-(`PartialDiffeomorph.exists_pos_continuousLinearEquiv_forall_hasMFDerivAt_rotation`,
-`TauCeti.SmoothTwoForm.IsSymplectic.exists_continuousLinearEquiv_forall_exists_diffeomorph`).
-Away from `p` the twist is the identity near the other points of the orbit, so the return map of
-`φ ∘ Φ` at `p` is the rotation by `θ` followed by `A`, and `L` conjugates it to `B e^(iθ)` with
-`det B = 1`. Only countably many angles make some nonzero power of `B e^(iθ)` have the eigenvalue
-`1` (`LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`), so some angle
-makes the orbit nondegenerate in all iterates. This last step uses nothing about `σ`: it holds for
+In a Darboux chart at $`p`, read in $`\mathbb{C}` through a linear symplectomorphism, $`\Phi` is the
+area-preserving diffeomorphism {name}`TauCeti.exists_diffeomorph_eventuallyEq_rotation`. It rotates
+a small disc about $`p` by an angle $`\theta` near its centre and is the identity outside it; it is
+extended to $`M` by the identity
+({name}`PartialDiffeomorph.exists_diffeomorph_eq_symm_apply_apply`). Its derivative at $`p` is the
+rotation by $`\theta` read through a fixed identification $`L` of $`T_p M` with $`\mathbb{C}`
+({forward}`PartialDiffeomorph.exists_pos_continuousLinearEquiv_forall_hasMFDerivAt_rotation`,
+{forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_continuousLinearEquiv_forall_exists_diffeomorph`).
+Away from $`p` the twist is the identity near the other points of the orbit, so the return map of
+$`\varphi \circ \Phi` at $`p` is the rotation by $`\theta` followed by $`A`, and $`L` conjugates it
+to $`B e^{i\theta}` with $`\det B = 1`. Only countably many angles make some nonzero power of
+$`B e^{i\theta}` have the eigenvalue $`1`
+({name}`LinearMap.countable_setOf_exists_det_one_sub_pow_mul_lmul_exp_eq_zero`), so some angle makes
+the orbit nondegenerate in all iterates. This last step uses nothing about $`\sigma`: it holds for
 any twist with that derivative
-(`TauCeti.exists_countable_forall_isNondegenerateFixedPt_iterate_comp`), so a family of twists
-realizing every angle contains one making the orbit nondegenerate
-(`TauCeti.exists_forall_isNondegenerateFixedPt_iterate_comp`).
+({forward}`TauCeti.exists_countable_forall_isNondegenerateFixedPt_iterate_comp`), so a family of
+twists realizing every angle contains one making the orbit nondegenerate
+({forward}`TauCeti.exists_forall_isNondegenerateFixedPt_iterate_comp`).
 
 ## Main results
 
-* `TauCeti.exists_countable_forall_isNondegenerateFixedPt_iterate_comp`: for all but countably many
-  angles, a twist at `p` with the rotation by that angle as derivative makes the orbit
-  nondegenerate in all iterates.
-* `TauCeti.exists_forall_isNondegenerateFixedPt_iterate_comp`: among twists near `p` realizing
-  every angle, one makes the orbit nondegenerate in all iterates.
-* `PartialDiffeomorph.exists_pos_continuousLinearEquiv_forall_hasMFDerivAt_rotation`: a rotation
-  about `p` in a chart read in `ℂ` has as derivative at `p` the rotation read through `T_p M ≅ ℂ`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_continuousLinearEquiv_forall_exists_diffeomorph`:
-  compactly supported symplectic twists at `p` realizing every rotation of `T_p M ≅ ℂ`.
-* `TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_isNondegenerateFixedPt_iterate`: a
+* {forward}`TauCeti.exists_countable_forall_isNondegenerateFixedPt_iterate_comp`: for all but
+  countably many angles, a twist at $`p` with the rotation by that angle as derivative makes the
+  orbit nondegenerate in all iterates.
+* {forward}`TauCeti.exists_forall_isNondegenerateFixedPt_iterate_comp`: among twists near $`p`
+  realizing every angle, one makes the orbit nondegenerate in all iterates.
+* {forward}`PartialDiffeomorph.exists_pos_continuousLinearEquiv_forall_hasMFDerivAt_rotation`: a
+  rotation about $`p` in a chart read in $`\mathbb{C}` has as derivative at $`p` the rotation read
+  through $`T_p M \cong \mathbb{C}`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_continuousLinearEquiv_forall_exists_diffeomorph`:
+  compactly supported symplectic twists at $`p` realizing every rotation of
+  $`T_p M \cong \mathbb{C}`.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic.exists_diffeomorph_isNondegenerateFixedPt_iterate`: a
   symplectic diffeomorphism supported near a periodic point makes its orbit nondegenerate in all
   iterates.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*,
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_,
   J. Differential Geom. 44 (1996), 818–893.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.2 (Darboux charts) and Chapter 11 (nondegenerate fixed points
   of symplectomorphisms).
 -/
@@ -87,13 +96,14 @@ namespace TauCeti
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Rotation twists make a periodic orbit nondegenerate for all but countably many angles.**
-Let `p` be a periodic point of period `k > 0` of a map `φ : M → M`, whose linearized return map
-`A`, the derivative of `φ^[k]` at `p`, has determinant one, and let `L` identify `T_p M` with `ℂ`.
-Outside a countable set of angles `θ`, every map `Φ` fixing `p`, equal to the identity near the
-other points of the orbit and with derivative at `p` the rotation by `θ` read through `L`, makes the
-orbit nondegenerate in all iterates: `p` is a nondegenerate fixed point of `(φ ∘ Φ)^[k * n]` for
-every `n > 0`. -/
+/-- *Rotation twists make a periodic orbit nondegenerate for all but countably many angles.* Let
+{lean}`p` be a periodic point of period $`k > 0` of a map $`\varphi : M \to M`, whose linearized
+return map {lean}`A`, the derivative of $`\varphi^k` at {lean}`p`, has determinant one, and let
+{lean}`L` identify $`T_p M` with $`\mathbb{C}`. Outside a countable set of angles $`\theta`, every
+map $`\Phi` fixing {lean}`p`, equal to the identity near the other points of the orbit and with
+derivative at {lean}`p` the rotation by $`\theta` read through {lean}`L`, makes the orbit
+nondegenerate in all iterates: {lean}`p` is a nondegenerate fixed point of
+{forward_lean}`(φ ∘ Φ)^[k * n]` for every $`n > 0`. -/
 theorem exists_countable_forall_isNondegenerateFixedPt_iterate_comp
     {φ : M → M} {p : M} {k : ℕ} (hk : 0 < k) (hp : φ^[k] p = p)
     {A : TangentSpace I p →L[ℝ] TangentSpace I p} (hA : HasMFDerivAt I I φ^[k] p A)
@@ -144,14 +154,15 @@ theorem exists_countable_forall_isNondegenerateFixedPt_iterate_comp
     exact congrArg L hv.symm
   simpa using hLv
 
-/-- **A rotation twist making a periodic orbit nondegenerate in all iterates.** Let `p` be a
-periodic point of period `k > 0` of a map `φ : M → M`, whose linearized return map `A`, the
-derivative of `φ^[k]` at `p`, has determinant one, and let `U` be a neighbourhood of `p` containing
-no other point of its orbit. Suppose that, for every angle `θ`, some map `Φ` with a property `P`
-fixes `p` and every point outside a compact subset of `U`, and has derivative at `p` the rotation by
-`θ` read through an identification `L` of `T_p M` with `ℂ`. Then one of these maps makes the orbit
-nondegenerate in all iterates: `p` is a nondegenerate fixed point of `(φ ∘ Φ)^[k * n]` for every
-`n > 0`. -/
+/-- *A rotation twist making a periodic orbit nondegenerate in all iterates.* Let {lean}`p` be a
+periodic point of period $`k > 0` of a map $`\varphi : M \to M`, whose linearized return map
+{lean}`A`, the derivative of $`\varphi^k` at {lean}`p`, has determinant one, and let {lean}`U` be a
+neighbourhood of {lean}`p` containing no other point of its orbit. Suppose that, for every angle
+$`\theta`, some map $`\Phi` with a property {lean}`P` fixes {lean}`p` and every point outside a
+compact subset of {lean}`U`, and has derivative at {lean}`p` the rotation by $`\theta` read through
+an identification {lean}`L` of $`T_p M` with $`\mathbb{C}`. Then one of these maps makes the orbit
+nondegenerate in all iterates: {lean}`p` is a nondegenerate fixed point of
+{forward_lean}`(φ ∘ Φ)^[k * n]` for every $`n > 0`. -/
 theorem exists_forall_isNondegenerateFixedPt_iterate_comp [T2Space M] {F : Type*} [FunLike F M M]
     (P : F → Prop) {φ : M → M} {p : M} {k : ℕ} (hk : 0 < k) (hp : φ^[k] p = p)
     {A : TangentSpace I p →L[ℝ] TangentSpace I p} (hA : HasMFDerivAt I I φ^[k] p A)
@@ -180,12 +191,14 @@ variable {E F H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAdd
   [NormedSpace ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
   [ChartedSpace H M]
 
-/-- **Rotations about a point in a chart read in `ℂ`.** Let `κ` be a smooth chart of `M` with
-values in `F`, centred at `p` (`κ p = 0`) and read in `ℂ` through a linear isomorphism `e`, and let
-`U` be a neighbourhood of `p`. Some disc of radius `ρ` about `0` lies, in the coordinates `e ∘ κ`,
-in the target of `κ` and over `U`. There is a real-linear identification `L` of `T_p M` with `ℂ`
-such that every map `Φ` equal near `p` to the rotation `κ⁻¹ ∘ e⁻¹ ∘ (exp (i θ) ·) ∘ e ∘ κ` fixes
-`p` and has derivative at `p` the rotation by `θ` read through `L`. -/
+/-- *Rotations about a point in a chart read in $`\mathbb{C}`.* Let {lean}`κ` be a smooth chart of
+{lean}`M` with values in {lean}`F`, centred at {lean}`p` ({lean}`κ p = 0`) and read in $`\mathbb{C}`
+through a linear isomorphism {lean}`e`, and let {lean}`U` be a neighbourhood of {lean}`p`. Some disc
+of radius $`\rho` about $`0` lies, in the coordinates $`e \circ \kappa`, in the target of {lean}`κ`
+and over {lean}`U`. There is a real-linear identification $`L` of $`T_p M` with $`\mathbb{C}` such
+that every map $`\Phi` equal near {lean}`p` to the rotation
+$`\kappa^{-1} \circ e^{-1} \circ (\exp(i(\theta)) \cdot) \circ e \circ \kappa` fixes {lean}`p` and
+has derivative at {lean}`p` the rotation by $`\theta` read through $`L`. -/
 theorem exists_pos_continuousLinearEquiv_forall_hasMFDerivAt_rotation
     (κ : PartialDiffeomorph I 𝓘(ℝ, F) M F ∞) (e : F ≃L[ℝ] ℂ) {p : M} (hpκ : p ∈ κ.source)
     (hκp : κ p = 0) {U : Set M} (hU : IsOpen U) (hpU : p ∈ U) :
@@ -256,9 +269,10 @@ namespace SmoothTwoForm
 
 variable [IsManifold I ∞ M]
 
-/-- The twist of `TauCeti.exists_diffeomorph_eventuallyEq_rotation`, read on a plane `E` through a
-linear symplectomorphism `e` onto `ℂ`: it preserves the form, is the identity where `‖e ·‖ ≥ R`, and
-near `0` it is the rotation by `θ` read through `e`. -/
+/-- The twist of {name}`TauCeti.exists_diffeomorph_eventuallyEq_rotation`, read on a plane {lean}`E`
+through a linear symplectomorphism {lean}`e` onto $`\mathbb{C}`: it preserves the form, is the
+identity where $`\|e \cdot\| \ge R`, and near $`0` it is the rotation by {lean}`θ` read through
+{lean}`e`. -/
 private theorem exists_diffeomorph_of_symplectomorphism {ω₀ : SymplecticForm E} (e : E ≃L[ℝ] ℂ)
     (he : ∀ v w, stdComplexSymplecticForm (e v) (e w) = ω₀ v w) {R : ℝ} (hR : 0 < R) (θ : ℝ) :
     ∃ ψ : E ≃ₘ⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E,
@@ -287,8 +301,8 @@ private theorem exists_diffeomorph_of_symplectomorphism {ω₀ : SymplecticForm 
 variable [BoundarylessManifold I M] [T2Space M]
 
 omit [BoundarylessManifold I M] in
-/-- The twist by `θ` of a small disc about `κ p = 0` in Darboux coordinates `e ∘ κ`, extended to
-`M` by the identity. -/
+/-- The twist by {lean}`θ` of a small disc about {lean}`κ p = 0` in Darboux coordinates
+$`e \circ \kappa`, extended to {lean}`M` by the identity. -/
 private theorem exists_diffeomorph_of_darbouxChart {σ : SmoothTwoForm I M}
     {κ : PartialDiffeomorph I 𝓘(ℝ, E) M E ∞} {ω₁ : SymplecticForm E}
     (hκσ : ∀ x ∈ κ.source, ∀ v w : TangentSpace I x,
@@ -328,11 +342,12 @@ private theorem exists_diffeomorph_of_darbouxChart {σ : SmoothTwoForm I M}
     filter_upwards [κ.open_source.mem_nhds hpκ, hκ0.eventually hψrot] with x hx hxr
     rw [hΦs x hx, hxr]
 
-/-- **Symplectic twists of a surface at a point.** Let `(M, σ)` be a boundaryless symplectic
-surface, `p` a point and `U` a neighbourhood of `p`. There is a real-linear identification `L` of
-`T_p M` with `ℂ` such that, for every angle `θ`, some diffeomorphism `Φ` of `M` preserving `σ`
-fixes `p` and every point outside a compact subset of `U`, and has derivative at `p` the rotation
-by `θ` read through `L`. -/
+/-- *Symplectic twists of a surface at a point.* Let $`(M, \sigma)` be a boundaryless symplectic
+surface, {lean}`p` a point and {lean}`U` a neighbourhood of {lean}`p`. There is a real-linear
+identification $`L` of $`T_p M` with $`\mathbb{C}` such that, for every angle $`\theta`, some
+diffeomorphism $`\Phi` of {lean}`M` preserving {lean}`σ` fixes {lean}`p` and every point outside a
+compact subset of {lean}`U`, and has derivative at {lean}`p` the rotation by $`\theta` read through
+$`L`. -/
 theorem IsSymplectic.exists_continuousLinearEquiv_forall_exists_diffeomorph
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) (hE : finrank ℝ E = 2) {p : M} {U : Set M}
     (hU : IsOpen U) (hpU : p ∈ U) :
@@ -355,14 +370,15 @@ theorem IsSymplectic.exists_continuousLinearEquiv_forall_exists_diffeomorph
   obtain ⟨Φ, hΦσ, hΦK, hΦrot⟩ := exists_diffeomorph_of_darbouxChart hκσ he hpκ hκp hρ hρV θ
   exact ⟨Φ, hΦσ, hΦK, hL θ Φ hΦrot⟩
 
-/-- **Making a periodic orbit nondegenerate in all iterates by a symplectic twist.** Let
-`(M, σ)` be a boundaryless symplectic surface and `p` a periodic point of period `k > 0` of a map
-`φ : M → M`, whose linearized return map `A`, the derivative of `φ^[k]` at `p`, has determinant
-one, as for an area-preserving map. Let `U` be a neighbourhood of `p` containing no other point of
-its orbit. Then some diffeomorphism `Φ` of `M` preserving `σ`, fixing `p` and every point outside a
-compact subset of `U`, makes the orbit nondegenerate in all iterates: `p` is a nondegenerate fixed
-point of `(φ ∘ Φ)^[k * n]` for every `n > 0`. Since `Φ` preserves `σ`, the perturbed map `φ ∘ Φ`
-is area preserving whenever `φ` is. -/
+/-- *Making a periodic orbit nondegenerate in all iterates by a symplectic twist.* Let
+$`(M, \sigma)` be a boundaryless symplectic surface and {lean}`p` a periodic point of period
+$`k > 0` of a map $`\varphi : M \to M`, whose linearized return map {lean}`A`, the derivative of
+$`\varphi^k` at {lean}`p`, has determinant one, as for an area-preserving map. Let {lean}`U` be a
+neighbourhood of {lean}`p` containing no other point of its orbit. Then some diffeomorphism $`\Phi`
+of {lean}`M` preserving {lean}`σ`, fixing {lean}`p` and every point outside a compact subset of
+{lean}`U`, makes the orbit nondegenerate in all iterates: {lean}`p` is a nondegenerate fixed point
+of {forward_lean}`(φ ∘ Φ)^[k * n]` for every $`n > 0`. Since $`\Phi` preserves {lean}`σ`, the
+perturbed map $`\varphi \circ \Phi` is area preserving whenever {lean}`φ` is. -/
 theorem IsSymplectic.exists_diffeomorph_isNondegenerateFixedPt_iterate
     {σ : SmoothTwoForm I M} (hσ : σ.IsSymplectic) (hE : finrank ℝ E = 2)
     {φ : M → M} {p : M} {k : ℕ} (hk : 0 < k) (hp : φ^[k] p = p)

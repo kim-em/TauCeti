@@ -10,93 +10,100 @@ public import TauCeti.AlgebraicTopology.Cohomology.AddCircle.CupPairing
 public import TauCeti.AlgebraicTopology.Cohomology.InsertionForm
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.CircleProduct
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Seiberg–Witten wall class of a symplectic suspension with `b₁ = 1`
+# The Seiberg–Witten wall class of a symplectic suspension with $`b_1 = 1`
 
-On a closed oriented four-manifold `X`, the wall-crossing formula of Seiberg–Witten theory with
-`b₁(X) > 0` involves the class
+On a closed oriented four-manifold $`X`, the wall-crossing formula of Seiberg–Witten theory with
+$`b_1(X) > 0` involves the class
 
 `u = ½ Σ_(i<j) ⟨l ⌣ αᵢ ⌣ αⱼ, [X]⟩ νᵢ νⱼ`
 
-on the Picard torus, where `l` is the first Chern class of the determinant line of the `Spinᶜ`
-structure, `α₁, …, α_b` is a basis of `H¹(X; ℤ)` and `ν₁, …, ν_b` the dual coordinates. Its
-coefficients are the values of the integral alternating form
-`TauCeti.HomologicalOrientation.halfCupInsertionForm`, `(a, b) ↦ ⟨l ⌣ a ⌣ b, [X]⟩ / 2`, which is
-defined when `l` is characteristic for the cup pairing.
+on the Picard torus, where $`l` is the first Chern class of the determinant line of the `Spinᶜ`
+structure, $`\alpha_1, \ldots, \alpha_b` is a basis of `H¹(X; ℤ)` and $`\nu_1, \ldots, \nu_b` the
+dual coordinates. Its coefficients are the values of the integral alternating form
+{name}`TauCeti.HomologicalOrientation.halfCupInsertionForm`, `(a, b) ↦ ⟨l ⌣ a ⌣ b, [X]⟩ / 2`, which
+is defined when $`l` is characteristic for the cup pairing.
 
-This file computes `u` for the labels of a symplectic suspension, in the notation of
-`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`. Let `φ` be an area-preserving
-diffeomorphism of a closed connected oriented surface of genus `g` whose mapping torus `Y_φ` has
-`b₁(Y_φ) = 1`, and let `X = (ℝ / ℤ)_s × Y_φ`. Then `H¹(X; ℤ)` has the basis `aₛ = [ds]`,
-`aₜ = [dt]`, and the class `t = [ds ∧ dt]` is the cup product `aₛ ⌣ aₜ`. With a lift `v` of the
-fibre class, `v · t = 1`, `t · t = 0`, the canonical class `κ = (2g - 2) v` and a label
-`e = a v + c t`, both modulo torsion, the determinant class `l = 2e - κ` gives
+This file computes $`u` for the labels of a symplectic suspension, in the notation of
+{module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`. Let $`\varphi` be an
+area-preserving diffeomorphism of a closed connected oriented surface of genus $`g` whose mapping
+torus $`Y_{\varphi}` has $`b_1(Y_{\varphi}) = 1`, and let
+$`X = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. Then `H¹(X; ℤ)` has the basis $`a_s = [ds]`,
+$`a_t = [dt]`, and the class $`t = [ds \land dt]` is the cup product `aₛ ⌣ aₜ`. With a lift $`v` of
+the fibre class, $`v \cdot t = 1`, $`t \cdot t = 0`, the canonical class $`\kappa = (2g - 2) v` and
+a label `e = a v + c t`, both modulo torsion, the determinant class $`l = 2e - \kappa` gives
 
-`⟨l ⌣ aₛ ⌣ aₜ, [X]⟩ = l · t = 2q`,  `q = a + 1 - g`
+`⟨l ⌣ aₛ ⌣ aₜ, [X]⟩ = l · t = 2q`,  $`q = a + 1 - g`
 
-(`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_apply_eq`). Since an alternating
-form on a free module of rank two is determined by its value on a basis, the wall class is
+({forward}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_apply_eq`). Since an
+alternating form on a free module of rank two is determined by its value on a basis, the wall class
+is
 
-`u = q νₛ νₜ`
+$`u = q \nu_s \nu_t`
 
-(`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`): the half insertion
-form is `q` times the determinant form of the basis `(aₛ, aₜ)`. Explicitly
-`(x, y) ↦ q (νₛ(x) νₜ(y) - νₜ(x) νₛ(y))`
-(`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_apply`), and `u` vanishes exactly
-when `q = 0` (`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_zero_iff`).
+({forward}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`): the half
+insertion form is $`q` times the determinant form of the basis $`(a_s, a_t)`. Explicitly
+$`(x, y) \mapsto q (\nu_s(x) \nu_t(y) - \nu_t(x) \nu_s(y))`
+({forward}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_apply`), and $`u` vanishes
+exactly when $`q = 0`
+({forward}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_zero_iff`).
 
-The order `(aₛ, aₜ)` is the order of the product homology orientation `e₀ ∧ i[ds] ∧ i[dt] ∧ e₊`.
-The half insertion form needs `l = 2e - κ` to be characteristic for the cup pairing. For an
-abstract four-manifold `f : N → X` this, the cup pairing values `t · t = 0` and `v · t = 1`, the
-cup product `aₛ ⌣ aₜ = t` and the coordinates of `e` and `κ` are hypotheses. Torsion is retained,
-since `e` and `κ` are only assumed to agree with their coordinate expressions up to elements of
-finite order.
+The order $`(a_s, a_t)` is the order of the product homology orientation
+$`e_0 \land i[ds] \land i[dt] \land e_+`. The half insertion form needs $`l = 2e - \kappa` to be
+characteristic for the cup pairing. For an abstract four-manifold $`f : N \to X` this, the cup
+pairing values $`t \cdot t = 0` and $`v \cdot t = 1`, the cup product `aₛ ⌣ aₜ = t` and the
+coordinates of $`e` and $`\kappa` are hypotheses. Torsion is retained, since $`e` and $`\kappa` are
+only assumed to agree with their coordinate expressions up to elements of finite order.
 
-**The product `(ℝ / pℤ) × Y_φ`.** For the product itself the topological hypotheses are theorems.
-Let `φ` be a homeomorphism of a closed connected surface `F` with `det (1 - φ_*) ≠ 0` on
+*The product `(ℝ / pℤ) × Y_φ`.* For the product itself the topological hypotheses are theorems. Let
+$`\varphi` be a homeomorphism of a closed connected surface $`F` with `det (1 - φ_*) ≠ 0` on
 `H₁(F; ℤ)`, let `y ∈ H₃(Y_φ; ℤ)`, and let `f : N → (ℝ / pℤ) × Y_φ` be a closed oriented
 four-manifold with `f_*[N]_ℤ = [ℝ / pℤ] × y`. When `y = u_*[N₃]_ℤ` is the fundamental class carried
 by a homeomorphism `u : N₃ ≃ₜ Y_φ` from a closed oriented three-manifold, this holds for
-`N = (ℝ / pℤ) × N₃` with the product of the orientation of the circle whose fundamental class is
-the circuit class `[ℝ / pℤ]` and the orientation of `N₃`, and `f = 𝟙 × u`
+`N = (ℝ / pℤ) × N₃` with the product of the orientation of the circle whose fundamental class is the
+circuit class `[ℝ / pℤ]` and the orientation of $`N_3`, and $`f = 𝟙 \times u`
 (`AddCircle.map_prodMap_intFundamentalClass_prod`). Through
-`TauCeti.HomologicalOrientation.cupPairing_apply_eq_singularCupPairing` the cup pairing against
-`f_*[N]` is then the pairing against `[ℝ / pℤ] × y` computed in
-`TauCeti.AlgebraicTopology.Cohomology.AddCircle`. So:
+{name}`TauCeti.HomologicalOrientation.cupPairing_apply_eq_singularCupPairing` the cup pairing
+against `f_*[N]` is then the pairing against `[ℝ / pℤ] × y` computed in
+{module}`TauCeti.AlgebraicTopology.Cohomology.AddCircle`. So:
 
-* the cup pairing is even (`TauCeti.HomologicalOrientation.even_cupPairing_self_addCircleProd`),
-  hence `l = 2e - κ` is characteristic whenever `κ = (2g - 2) v` modulo torsion
-  (`TauCeti.SmoothMappingTorus.isCharacteristic_two_smul_sub`);
-* for the basis `(aₛ, aₜ) = ([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)`
-  (`TauCeti.MappingTorus.integralBasisAddCircleProd`) and `t = aₛ ⌣ aₜ`, `t · t = 0`
-  (`TauCeti.SmoothMappingTorus.cupPairing_integralCup_integralBasisAddCircleProd_self`),
+* the cup pairing is even
+  ({name}`TauCeti.HomologicalOrientation.even_cupPairing_self_addCircleProd`), hence
+  $`l = 2e - \kappa` is characteristic whenever $`\kappa = (2g - 2) v` modulo torsion
+  ({name}`TauCeti.SmoothMappingTorus.isCharacteristic_two_smul_sub`);
+* for the basis $`(a_s, a_t) = ([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)`
+  ({name}`TauCeti.MappingTorus.integralBasisAddCircleProd`) and `t = aₛ ⌣ aₜ`, $`t \cdot t = 0`
+  ({forward}`TauCeti.SmoothMappingTorus.cupPairing_integralCup_integralBasisAddCircleProd_self`),
   `pr₂^* v · t = ⟨v ⌣ [dt], y⟩`
-  (`TauCeti.SmoothMappingTorus.cupPairing_snd_integralCup_integralBasisAddCircleProd`), and
-  classes pulled back from `Y_φ` pair to zero, `pr₂^* v · pr₂^* v' = 0`
-  (`TauCeti.SmoothMappingTorus.cupPairing_snd_snd_addCircleProd`).
+  ({forward}`TauCeti.SmoothMappingTorus.cupPairing_snd_integralCup_integralBasisAddCircleProd`), and
+  classes pulled back from $`Y_{\varphi}` pair to zero, `pr₂^* v · pr₂^* v' = 0`
+  ({forward}`TauCeti.SmoothMappingTorus.cupPairing_snd_snd_addCircleProd`).
 
-For `y = [Y_φ]` and `v` pairing to one with the fibre class, `⟨v ⌣ [dt], [Y_φ]⟩ = ±1`
+For $`y = [Y_{\varphi}]` and $`v` pairing to one with the fibre class, `⟨v ⌣ [dt], [Y_φ]⟩ = ±1`
 (`TauCeti.MappingTorus.singularCupPairing_baseClass_eq_one_or_eq_neg_one`), and reversing the
-orientation of `N₃` changes the sign. In the orientation where it is `1`, the wall class of the
-product is `u = q νₛ νₜ` with only the coordinates of `e` and `κ` as hypotheses
-(`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_addCircleProd_eq_smul_det`).
+orientation of $`N_3` changes the sign. In the orientation where it is $`1`, the wall class of the
+product is $`u = q \nu_s \nu_t` with only the coordinates of $`e` and $`\kappa` as hypotheses
+({forward}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_addCircleProd_eq_smul_det`).
 
-**The chamber of a label.** If moreover `φ` is orientation-preserving on a closed connected
-oriented surface and `v` pairs to one with the fibre class, then `pr₂^* v` and `t` span
+*The chamber of a label.* If moreover $`\varphi` is orientation-preserving on a closed connected
+oriented surface and $`v` pairs to one with the fibre class, then `pr₂^* v` and $`t` span
 `H²((ℝ / pℤ) × Y_φ; ℤ)` modulo torsion (`TauCeti.MappingTorus.`
-`exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd`), so the chamber
-computation of `TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber` applies: for a label
-with `c ≠ 0` and `d(e) ≥ 0`, the pairing `l · z` has the sign of `c` for every real class `z` with
-`z · z > 0` and `z · t > 0`
-(`TauCeti.SmoothMappingTorus.sign_baseChange_tmul_two_smul_sub_addCircleProd_apply_of_pos`).
+{name (full := TauCeti.MappingTorus.exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd)}`exists_isOfFinAddOrder_sub_smul_add_smul_integralCup_integralBasisAddCircleProd`),
+so the chamber computation of {module}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`
+applies: for a label with $`c \ne 0` and $`d(e) \ge 0`, the pairing $`l \cdot z` has the sign of
+$`c` for every real class $`z` with $`z \cdot z > 0` and $`z \cdot t > 0`
+({forward}`TauCeti.SmoothMappingTorus.sign_baseChange_tmul_two_smul_sub_addCircleProd_apply_of_pos`).
 
 ## References
 
-* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with `b₊ = 1`, and the
+* C. Okonek and A. Teleman, *Seiberg–Witten invariants for manifolds with $`b_+ = 1`, and the
   universal wall crossing formula*, Internat. J. Math. 7 (1996), 811–832.
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158.
 -/
 
@@ -120,10 +127,10 @@ variable {N E : Type} [TopologicalSpace N] [T2Space N]
   (he : IsOfFinAddOrder (e - (a • v + c • t))) (hκ : IsOfFinAddOrder (κ - (2 * g - 2) • v))
 include ht hvt he hκ
 
-/-- **The wall class on the product pair.** Let `l = 2e - κ` with `e = a v + c t` and
-`κ = (2g - 2) v` modulo torsion, `l` characteristic for the cup pairing, `v · t = 1` and
-`t · t = 0`. If `t = aₛ ⌣ aₜ`, the half insertion form of `l` takes the value `q = a + 1 - g` on
-`(aₛ, aₜ)`: `⟨l ⌣ aₛ ⌣ aₜ, f_*[N]⟩ / 2 = q`. -/
+/-- *The wall class on the product pair.* Let $`l = 2e - \kappa` with `e = a v + c t` and
+$`\kappa = (2g - 2) v` modulo torsion, $`l` characteristic for the cup pairing, $`v \cdot t = 1` and
+$`t \cdot t = 0`. If `t = aₛ ⌣ aₜ`, the half insertion form of $`l` takes the value $`q = a + 1 - g`
+on $`(a_s, a_t)`: `⟨l ⌣ aₛ ⌣ aₜ, f_*[N]⟩ / 2 = q`. -/
 theorem halfCupInsertionForm_two_smul_sub_apply_eq
     {aₛ aₜ : (TopCat.of X).integralCohomology 1}
     (hst : (TopCat.of X).integralCup 1 1 2 rfl aₛ aₜ = t) :
@@ -134,10 +141,10 @@ theorem halfCupInsertionForm_two_smul_sub_apply_eq
     hst, apply_two_smul_sub_right_eq ht hvt he hκ] at h2
   linarith
 
-/-- **The wall class is `q νₛ νₜ`.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_apply_eq`, for a basis `b` of
-`H¹(X; ℤ)` with `b 0 ⌣ b 1 = t`, the half insertion form of `l = 2e - κ` is `q = a + 1 - g` times
-the determinant form of `b`. -/
+/-- *The wall class is $`q \nu_s \nu_t`.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_apply_eq`, for a basis {lean}`b`
+of `H¹(X; ℤ)` with `b 0 ⌣ b 1 = t`, the half insertion form of $`l = 2e - \kappa` is
+$`q = a + 1 - g` times the determinant form of {lean}`b`. -/
 theorem halfCupInsertionForm_two_smul_sub_eq_smul_det
     (b : Module.Basis (Fin 2) ℤ ((TopCat.of X).integralCohomology 1))
     (hst : (TopCat.of X).integralCup 1 1 2 rfl (b 0) (b 1) = t) :
@@ -151,10 +158,10 @@ theorem halfCupInsertionForm_two_smul_sub_eq_smul_det
   rw [hb]
   exact halfCupInsertionForm_two_smul_sub_apply_eq o hn f h hl ht hvt he hκ hst
 
-/-- **Coordinates of the wall class.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`, with `νₛ` and `νₜ`
-the coordinates of the basis `b`, the half insertion form of `l = 2e - κ` is
-`(x, y) ↦ q (νₛ(x) νₜ(y) - νₜ(x) νₛ(y))`, `q = a + 1 - g`. -/
+/-- *Coordinates of the wall class.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`, with $`\nu_s` and
+$`\nu_t` the coordinates of the basis {lean}`b`, the half insertion form of $`l = 2e - \kappa` is
+$`(x, y) \mapsto q (\nu_s(x) \nu_t(y) - \nu_t(x) \nu_s(y))`, $`q = a + 1 - g`. -/
 theorem halfCupInsertionForm_two_smul_sub_apply
     (b : Module.Basis (Fin 2) ℤ ((TopCat.of X).integralCohomology 1))
     (hst : (TopCat.of X).integralCup 1 1 2 rfl (b 0) (b 1) = t)
@@ -167,9 +174,9 @@ theorem halfCupInsertionForm_two_smul_sub_apply
     Matrix.cons_val_one]
   ring
 
-/-- **Vanishing of the wall class.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`, the half insertion
-form of `l = 2e - κ` vanishes exactly when `q = a + 1 - g` does. -/
+/-- *Vanishing of the wall class.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.halfCupInsertionForm_two_smul_sub_eq_smul_det`, the half insertion
+form of $`l = 2e - \kappa` vanishes exactly when $`q = a + 1 - g` does. -/
 theorem halfCupInsertionForm_two_smul_sub_eq_zero_iff
     (b : Module.Basis (Fin 2) ℤ ((TopCat.of X).integralCohomology 1))
     (hst : (TopCat.of X).integralCup 1 1 2 rfl (b 0) (b 1) = t) :
@@ -211,7 +218,7 @@ section Integral
 structure `CategoryTheory.Linear.preadditiveIntLinear`. -/
 attribute [local instance 1200] Linear.preadditiveIntLinear
 
-/-- **`pr₂^* v · pr₂^* v' = 0` on `(ℝ / pℤ) × Y_φ`.** For a compact oriented four-manifold
+/-- *`pr₂^* v · pr₂^* v' = 0` on `(ℝ / pℤ) × Y_φ`.* For a compact oriented four-manifold
 `f : N → (ℝ / pℤ) × Y_φ` with `f_*[N]_ℤ = [ℝ / pℤ] × y` for a class `y ∈ H₃(Y_φ; ℤ)`, two classes
 of `H²(Y_φ; ℤ)` pulled back to the product pair to zero. -/
 theorem cupPairing_snd_snd_addCircleProd
@@ -234,7 +241,7 @@ variable [PathConnectedSpace F]
   (hdet : (LinearMap.id -
       (HomologicalComplex.homologyMap (monodromyChainMap φ (ModuleCat.of ℤ ℤ)) 1).hom).det ≠ 0)
 
-/-- **`t · t = 0` on `(ℝ / pℤ) × Y_φ`.** For a compact oriented four-manifold
+/-- *$`t \cdot t = 0` on `(ℝ / pℤ) × Y_φ`.* For a compact oriented four-manifold
 `f : N → (ℝ / pℤ) × Y_φ` with `f_*[N]_ℤ = [ℝ / pℤ] × y` for a class `y ∈ H₃(Y_φ; ℤ)`, the cup
 product `t = aₛ ⌣ aₜ` of the basis `([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)` has square zero. -/
 theorem cupPairing_integralCup_integralBasisAddCircleProd_self :
@@ -248,10 +255,10 @@ theorem cupPairing_integralCup_integralBasisAddCircleProd_self :
     integralCohomologyEquiv_integralCup_integralBasisAddCircleProd]
   exact TopCat.singularCupPairing_fst_snd_fst_snd_addCircle_singularHomologyCross _ _ _
 
-/-- **`pr₂^* v · t = ⟨v ⌣ [dt], y⟩` on `(ℝ / pℤ) × Y_φ`.** For a compact oriented four-manifold
+/-- *`pr₂^* v · t = ⟨v ⌣ [dt], y⟩` on `(ℝ / pℤ) × Y_φ`.* For a compact oriented four-manifold
 `f : N → (ℝ / pℤ) × Y_φ` with `f_*[N]_ℤ = [ℝ / pℤ] × y` for a class `y ∈ H₃(Y_φ; ℤ)`, a class
 `v ∈ H²(Y_φ; ℤ)` pulled back to the product pairs with `t = aₛ ⌣ aₜ` as `v ⌣ [dt]` does with
-`y`. -/
+{lean}`y`. -/
 theorem cupPairing_snd_integralCup_integralBasisAddCircleProd
     (v : (TopCat.of (MappingTorus φ)).integralCohomology 2) :
     o.cupPairing hn f 2 rfl
@@ -267,12 +274,12 @@ theorem cupPairing_snd_integralCup_integralBasisAddCircleProd
     integralCohomologyEquiv_integralCup_integralBasisAddCircleProd]
   exact TopCat.singularCupPairing_snd_fst_snd_addCircle_singularHomologyCross _ _ _
 
-/-- **The wall class of `(ℝ / pℤ) × Y_φ` is `q νₛ νₜ`.** Let `f : N → (ℝ / pℤ) × Y_φ` be a closed
-oriented four-manifold with `f_*[N]_ℤ = [ℝ / pℤ] × y` for a class `y ∈ H₃(Y_φ; ℤ)`, and let
+/-- *The wall class of `(ℝ / pℤ) × Y_φ` is $`q \nu_s \nu_t`.* Let `f : N → (ℝ / pℤ) × Y_φ` be a
+closed oriented four-manifold with `f_*[N]_ℤ = [ℝ / pℤ] × y` for a class `y ∈ H₃(Y_φ; ℤ)`, and let
 `v ∈ H²(Y_φ; ℤ)` with `⟨v ⌣ [dt], y⟩ = 1`. Write `t = aₛ ⌣ aₜ` for the basis
-`(aₛ, aₜ) = ([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)`. If `e = a v + c t` and `κ = (2g - 2) v`
-modulo torsion, then `l = 2e - κ` is characteristic for the cup pairing and its half insertion form
-is `q = a + 1 - g` times the determinant form of the basis. -/
+$`(a_s, a_t) = ([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)`. If `e = a v + c t` and
+$`\kappa = (2g - 2) v` modulo torsion, then $`l = 2e - \kappa` is characteristic for the cup pairing
+and its half insertion form is $`q = a + 1 - g` times the determinant form of the basis. -/
 theorem halfCupInsertionForm_two_smul_sub_addCircleProd_eq_smul_det
     {v : (TopCat.of (MappingTorus φ)).integralCohomology 2}
     {e κ : (TopCat.of (AddCircle p) ⊗ TopCat.of (MappingTorus φ)).integralCohomology 2}
@@ -294,18 +301,19 @@ theorem halfCupInsertionForm_two_smul_sub_addCircleProd_eq_smul_det
     ((cupPairing_snd_integralCup_integralBasisAddCircleProd φ p y o hn f hf hdet v).trans hY)
     he hκ _ rfl
 
-/-- **The chamber of a nonpullback label of `(ℝ / pℤ) × Y_φ`.** Let `φ` be an
-orientation-preserving homeomorphism of a closed connected oriented surface `F` with
+/-- *The chamber of a nonpullback label of `(ℝ / pℤ) × Y_φ`.* Let {lean}`φ` be an
+orientation-preserving homeomorphism of a closed connected oriented surface {lean}`F` with
 `det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, let `v ∈ H²(Y_φ; ℤ)` pair to one with the fibre class, and let
 the cup pairing be taken against `f_*[N]_ℤ = [ℝ / pℤ] × y` with `⟨v ⌣ [dt], y⟩ = 1`. Write
-`t = aₛ ⌣ aₜ` for the basis `(aₛ, aₜ) = ([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)`. If
-`e = a v + c t` and `κ = (2g - 2) v` modulo torsion, with `c ≠ 0` and `d(e) = e · e - κ · e ≥ 0`,
-then `l = 2e - κ` pairs with the sign of `c` with every class `z` of `𝕜 ⊗[ℤ] H²` with `z · z > 0`
-and `z · t > 0`.
+`t = aₛ ⌣ aₜ` for the basis $`(a_s, a_t) = ([ds], [dt])` of `H¹((ℝ / pℤ) × Y_φ; ℤ)`. If
+`e = a v + c t` and $`\kappa = (2g - 2) v` modulo torsion, with $`c \ne 0` and
+$`d(e) = e \cdot e - \kappa \cdot e \ge 0`, then $`l = 2e - \kappa` pairs with the sign of {lean}`c`
+with every class {lean}`z` of $`\mathbb{k} \otimes_{\mathbb{Z}} H^2` with $`z \cdot z > 0` and
+$`z \cdot t > 0`.
 
-For `𝕜 = ℝ` and `z` the class of a self-dual harmonic form of a metric, normalized so that
-`z · t > 0`, this says that the unperturbed equations of `e` lie in the chamber where the wall
-coordinate has the sign of `-c`. -/
+For $`\mathbb{k} = \mathbb{R}` and {lean}`z` the class of a self-dual harmonic form of a metric,
+normalized so that $`z \cdot t > 0`, this says that the unperturbed equations of {lean}`e` lie in
+the chamber where the wall coordinate has the sign of $`-c`. -/
 theorem sign_baseChange_tmul_two_smul_sub_addCircleProd_apply_of_pos
     {E : Type} [T2Space F] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [ChartedSpace E F] [CompactSpace F] (oF : HomologicalOrientation F E 2)

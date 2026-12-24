@@ -10,74 +10,80 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pushforward
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.CapCompactification.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.Sphere.ProductCurve
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The seed spheres of the capped manifold
 
-Let `X′` be the capped manifold `TauCeti.IsStandardEnd.CapCompactification` of a four-manifold `X`
-with a standard end, glued from a core of `X` and the cap of `S²(a) × S²(a)` outside a closed
-polydisc of radius `r`. The cap contains the two spheres `S² × {∞}` and `{∞} × S²` at infinity,
-which meet once, at `(∞, ∞)`. In Gromov's recognition of the standard symplectic `ℝ⁴` they seed
-the two moduli spaces of holomorphic spheres of the ruling classes of `X′`. This file constructs
+Let $`X'` be the capped manifold {name}`TauCeti.IsStandardEnd.CapCompactification` of a
+four-manifold $`X` with a standard end, glued from a core of $`X` and the cap of
+$`S^2(a) \times S^2(a)` outside a closed polydisc of radius $`r`. The cap contains the two spheres
+$`S^2 \times \{\infty\}` and $`\{\infty\} \times S^2` at infinity, which meet once, at
+$`(\infty, \infty)`. In Gromov's recognition of the standard symplectic $`\mathbb{R}^4` they seed
+the two moduli spaces of holomorphic spheres of the ruling classes of $`X'`. This file constructs
 the seeds.
 
-**The cap in `X′`.** The inclusion of the cap into `X′` is the partial diffeomorphism
-`TauCeti.IsStandardEnd.capMap` from `S² × S²` to `X′` with source the cap
-(`TauCeti.IsStandardEnd.capMap_source`) and target the image of the cap in `X′`
-(`TauCeti.IsStandardEnd.capMap_target`). It is the canonical map of the gluing on the cap
-(`TauCeti.IsStandardEnd.capMap_apply`), so it pulls the two-form of `X′` back to the product form
-`a • ω_FS ⊕ a • ω_FS` (`TauCeti.IsStandardEnd.eval₂_capCompactificationForm_capMap`), also along
-any smooth map with values in the cap (`TauCeti.IsStandardEnd.mpullback_capMap_comp`).
+*The cap in $`X'`.* The inclusion of the cap into $`X'` is the partial diffeomorphism
+{forward}`TauCeti.IsStandardEnd.capMap` from $`S^2 \times S^2` to $`X'` with source the cap
+({forward}`TauCeti.IsStandardEnd.capMap_source`) and target the image of the cap in $`X'`
+({forward}`TauCeti.IsStandardEnd.capMap_target`). It is the canonical map of the gluing on the cap
+({forward}`TauCeti.IsStandardEnd.capMap_apply`), so it pulls the two-form of $`X'` back to the
+product form $`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}`
+({forward}`TauCeti.IsStandardEnd.eval₂_capCompactificationForm_capMap`), also along any smooth map
+with values in the cap ({forward}`TauCeti.IsStandardEnd.mpullback_capMap_comp`).
 
-**The leaves of the cap.** Let `w` be a point of the sphere outside the closed disc of radius `r`
-of the disc chart of `S²(a)`, for instance `w = ∞`. The horizontal leaf `S² × {w}` and the vertical
-leaf `{w} × S²` lie in the cap (`TauCeti.prodMk_mem_polydiscCap_of_snd`,
-`TauCeti.prodMk_mem_polydiscCap_of_fst`), and their images `z ↦ capMap (z, w)` and
-`z ↦ capMap (w, z)` in `X′` are smooth (`TauCeti.IsStandardEnd.contMDiff_capMap_prodMk_const`) and
-injective. For a second such point `w'`, the leaves `S² × {w}` and `{w'} × S²` meet in `X′` exactly
-at `capMap (w', w)`
-(`TauCeti.IsStandardEnd.range_capMap_prodMk_const_inter_range_capMap_const_prodMk`). The leaves
-have area `a` for the two-form of `X′`
-(`TauCeti.IsStandardEnd.integralTopForm_mpullback_capMap_prodMk_const`), the area of the ruling
-classes, which is the minimum positive area of a sphere in `S²(a) × S²(a)`.
+*The leaves of the cap.* Let $`w` be a point of the sphere outside the closed disc of radius $`r` of
+the disc chart of $`S^2(a)`, for instance $`w = \infty`. The horizontal leaf $`S^2 \times \{w\}` and
+the vertical leaf $`\{w\} \times S^2` lie in the cap ({name}`TauCeti.prodMk_mem_polydiscCap_of_snd`,
+{name}`TauCeti.prodMk_mem_polydiscCap_of_fst`), and their images
+$`z \mapsto \operatorname{capMap}(z, w)` and $`z \mapsto \operatorname{capMap}(w, z)` in $`X'` are
+smooth ({forward}`TauCeti.IsStandardEnd.contMDiff_capMap_prodMk_const`) and injective. For a second
+such point $`w'`, the leaves $`S^2 \times \{w\}` and $`\{w'\} \times S^2` meet in $`X'` exactly at
+$`\operatorname{capMap}(w', w)`
+({forward}`TauCeti.IsStandardEnd.range_capMap_prodMk_const_inter_range_capMap_const_prodMk`). The
+leaves have area $`a` for the two-form of $`X'`
+({forward}`TauCeti.IsStandardEnd.integralTopForm_mpullback_capMap_prodMk_const`), the area of the
+ruling classes, which is the minimum positive area of a sphere in $`S^2(a) \times S^2(a)`.
 
-**A seed almost complex structure.** Let `ρ > r`. If the form of `X` is nondegenerate, there is an
-almost complex structure `J` on `X′`, compatible with its two-form, for which the inclusion of the
-cap is pseudoholomorphic from the product `J₀ = i × i` of the complex structures of the spheres at
-every point of `(U × S²) ∪ (S² × U)`, where now `U` is the closed disc of points outside the
-source of the disc chart or with disc coordinate of norm at least `ρ`
-(`TauCeti.IsStandardEnd.exists_compatible_isPseudoholomorphicAt_capMap`). The structure `J` is
-the push-forward of `J₀` there, extended by the relative existence of compatible structures. For
-such a `J`, every leaf of the cap through `U`, and in particular each of the two spheres at
-infinity, is a smooth `J`-holomorphic sphere
-(`TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_prodMk_const`,
-`TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_const_prodMk`).
+*A seed almost complex structure.* Let $`\rho > r`. If the form of $`X` is nondegenerate, there is
+an almost complex structure $`J` on $`X'`, compatible with its two-form, for which the inclusion of
+the cap is pseudoholomorphic from the product $`J_0 = i \times i` of the complex structures of the
+spheres at every point of $`(U \times S^2) \cup (S^2 \times U)`, where now $`U` is the closed disc
+of points outside the source of the disc chart or with disc coordinate of norm at least $`\rho`
+({forward}`TauCeti.IsStandardEnd.exists_compatible_isPseudoholomorphicAt_capMap`). The structure
+$`J` is the push-forward of $`J_0` there, extended by the relative existence of compatible
+structures. For such a $`J`, every leaf of the cap through $`U`, and in particular each of the two
+spheres at infinity, is a smooth $`J`-holomorphic sphere
+({forward}`TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_prodMk_const`,
+{forward}`TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_const_prodMk`).
 
 ## Main definitions
 
-* `TauCeti.IsStandardEnd.capMap`: the inclusion of the cap into the capped manifold.
+* {forward}`TauCeti.IsStandardEnd.capMap`: the inclusion of the cap into the capped manifold.
 
 ## Main results
 
-* `TauCeti.IsStandardEnd.eval₂_capCompactificationForm_capMap`,
-  `TauCeti.IsStandardEnd.mpullback_capMap_comp`: the inclusion of the cap is symplectic for the
-  product form.
-* `TauCeti.IsStandardEnd.range_capMap_prodMk_const_inter_range_capMap_const_prodMk`: a horizontal
-  and a vertical leaf of the cap meet exactly once.
-* `TauCeti.IsStandardEnd.integralTopForm_mpullback_capMap_prodMk_const`,
-  `TauCeti.IsStandardEnd.integralTopForm_mpullback_capMap_const_prodMk`: the leaves of the cap
-  have area `a`.
-* `TauCeti.IsStandardEnd.exists_compatible_isPseudoholomorphicAt_capMap`: a compatible almost
-  complex structure on `X′` which is the product structure near the spheres at infinity.
-* `TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_prodMk_const`,
-  `TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_const_prodMk`: for it, the leaves of the cap
-  near infinity are pseudoholomorphic.
+* {forward}`TauCeti.IsStandardEnd.eval₂_capCompactificationForm_capMap`,
+  {forward}`TauCeti.IsStandardEnd.mpullback_capMap_comp`: the inclusion of the cap is symplectic for
+  the product form.
+* {forward}`TauCeti.IsStandardEnd.range_capMap_prodMk_const_inter_range_capMap_const_prodMk`: a
+  horizontal and a vertical leaf of the cap meet exactly once.
+* {forward}`TauCeti.IsStandardEnd.integralTopForm_mpullback_capMap_prodMk_const`,
+  {forward}`TauCeti.IsStandardEnd.integralTopForm_mpullback_capMap_const_prodMk`: the leaves of the
+  cap have area $`a`.
+* {forward}`TauCeti.IsStandardEnd.exists_compatible_isPseudoholomorphicAt_capMap`: a compatible
+  almost complex structure on $`X'` which is the product structure near the spheres at infinity.
+* {forward}`TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_prodMk_const`,
+  {forward}`TauCeti.IsStandardEnd.isPseudoholomorphic_capMap_const_prodMk`: for it, the leaves of
+  the cap near infinity are pseudoholomorphic.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347 (the recognition of the standard symplectic `ℝ⁴`).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347 (the recognition of the standard symplectic $`\mathbb{R}^4`).
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52, 2012, proof of Theorem 9.4.7.
 -/
 
@@ -100,9 +106,9 @@ variable {X : Type} [TopologicalSpace X] [ChartedSpace (ModelProd ℂ ℂ) X] [T
 
 /-! ### The inclusion of the cap -/
 
-/-- **The inclusion of the cap into the capped manifold**, as a partial diffeomorphism from
-`S² × S²` to `X′` whose source is the cap (`TauCeti.IsStandardEnd.capMap_source`). On the cap it is
-the canonical map of the gluing (`TauCeti.IsStandardEnd.capMap_apply`). -/
+/-- *The inclusion of the cap into the capped manifold*, as a partial diffeomorphism from
+$`S^2 \times S^2` to $`X'` whose source is the cap ({forward}`TauCeti.IsStandardEnd.capMap_source`).
+On the cap it is the canonical map of the gluing ({forward}`TauCeti.IsStandardEnd.capMap_apply`). -/
 def capMap :
     PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ))
       (OnePoint ℂ × OnePoint ℂ) (hφ.CapCompactification hr hR₀ hrR hRa) ∞ :=
@@ -153,8 +159,8 @@ variable {σ : SmoothTwoForm (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) X}
         (mfderiv (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) φ z w) =
       stdComplexSymplecticForm.prod stdComplexSymplecticForm v w)
 
-/-- **The inclusion of the cap is symplectic**: at every point of the cap it pulls the two-form
-of the capped manifold back to the product form `a • ω_FS ⊕ a • ω_FS`. -/
+/-- *The inclusion of the cap is symplectic*: at every point of the cap it pulls the two-form of the
+capped manifold back to the product form $`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}`. -/
 theorem eval₂_capCompactificationForm_capMap {y : OnePoint ℂ × OnePoint ℂ}
     (hy : y ∈ polydiscCap (hrR.trans hRa)) (v w : TangentSpace (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) y) :
     (hφ.capCompactificationForm hr hR₀ hrR hRa hσ).eval₂ (hφ.capMap hr hR₀ hrR hRa y)
@@ -189,9 +195,10 @@ theorem contMDiff_capMap_comp :
     rw [capMap_source]
     exact hmem c
 
-/-- **Pulling back along the inclusion of the cap**: for a smooth map `u` with values in the cap,
-the pullback of the two-form of the capped manifold along `capMap ∘ u` is the pullback of the
-product form `a • ω_FS ⊕ a • ω_FS` along `u`. -/
+/-- *Pulling back along the inclusion of the cap*: for a smooth map {lean}`u` with values in the
+cap, the pullback of the two-form of the capped manifold along {name}`capMap` composed with
+{lean}`u` is the pullback of the product form $`a \cdot \omega_{FS} \oplus a \cdot \omega_{FS}`
+along {lean}`u`. -/
 theorem mpullback_capMap_comp [IsManifold I 1 C] :
     SmoothForm.mpullback (hφ.capMap hr hR₀ hrR hRa ∘ u)
         (hφ.contMDiff_capMap_comp hr hR₀ hrR hRa hu hmem)
@@ -216,39 +223,41 @@ variable {w w' : OnePoint ℂ}
   (hw' : w' ∈ (OnePoint.areaDiscChart a).source → r < ‖OnePoint.areaDiscChart a w'‖)
 
 include hw in
-/-- **The horizontal leaves of the cap are smooth**: for `w` outside the closed disc of radius `r`,
-the image `z ↦ capMap (z, w)` of the leaf `S² × {w}` in `X′` is smooth. -/
+/-- *The horizontal leaves of the cap are smooth*: for {lean}`w` outside the closed disc of radius
+{lean}`r`, the image $`z \mapsto \operatorname{capMap}(z, w)` of the leaf $`S^2 \times \{w\}` in
+$`X'` is smooth. -/
 theorem contMDiff_capMap_prodMk_const :
     ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ fun z ↦ hφ.capMap hr hR₀ hrR hRa (z, w) :=
   hφ.contMDiff_capMap_comp hr hR₀ hrR hRa (contMDiff_id.prodMk contMDiff_const)
     (prodMk_mem_polydiscCap_of_snd _ hw)
 
 include hw in
-/-- **The vertical leaves of the cap are smooth**: for `w` outside the closed disc of radius `r`,
-the image `z ↦ capMap (w, z)` of the leaf `{w} × S²` in `X′` is smooth. -/
+/-- *The vertical leaves of the cap are smooth*: for {lean}`w` outside the closed disc of radius
+{lean}`r`, the image $`z \mapsto \operatorname{capMap}(w, z)` of the leaf $`\{w\} \times S^2` in
+$`X'` is smooth. -/
 theorem contMDiff_capMap_const_prodMk :
     ContMDiff 𝓘(ℝ, ℂ) (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ fun z ↦ hφ.capMap hr hR₀ hrR hRa (w, z) :=
   hφ.contMDiff_capMap_comp hr hR₀ hrR hRa (contMDiff_const.prodMk contMDiff_id)
     (prodMk_mem_polydiscCap_of_fst _ hw)
 
 include hw in
-/-- The horizontal leaves of the cap map injectively into `X′`. -/
+/-- The horizontal leaves of the cap map injectively into $`X'`. -/
 theorem injective_capMap_prodMk_const :
     Injective fun z ↦ hφ.capMap hr hR₀ hrR hRa (z, w) := fun _ _ h ↦
   (Prod.mk.inj (hφ.injOn_capMap hr hR₀ hrR hRa (prodMk_mem_polydiscCap_of_snd _ hw _)
     (prodMk_mem_polydiscCap_of_snd _ hw _) h)).1
 
 include hw in
-/-- The vertical leaves of the cap map injectively into `X′`. -/
+/-- The vertical leaves of the cap map injectively into $`X'`. -/
 theorem injective_capMap_const_prodMk :
     Injective fun z ↦ hφ.capMap hr hR₀ hrR hRa (w, z) := fun _ _ h ↦
   (Prod.mk.inj (hφ.injOn_capMap hr hR₀ hrR hRa (prodMk_mem_polydiscCap_of_fst _ hw _)
     (prodMk_mem_polydiscCap_of_fst _ hw _) h)).2
 
 include hw hw' in
-/-- **A horizontal and a vertical leaf of the cap meet exactly once**: the leaves `S² × {w}` and
-`{w'} × S²` meet in `X′` exactly at the image of `(w', w)`. In particular the two spheres at
-infinity meet exactly at the image of `(∞, ∞)`. -/
+/-- *A horizontal and a vertical leaf of the cap meet exactly once*: the leaves $`S^2 \times \{w\}`
+and $`\{w'\} \times S^2` meet in $`X'` exactly at the image of $`(w', w)`. In particular the two
+spheres at infinity meet exactly at the image of $`(\infty, \infty)`. -/
 theorem range_capMap_prodMk_const_inter_range_capMap_const_prodMk :
     ((range fun z ↦ hφ.capMap hr hR₀ hrR hRa (z, w)) ∩
         range fun z ↦ hφ.capMap hr hR₀ hrR hRa (w', z)) =
@@ -264,7 +273,7 @@ theorem range_capMap_prodMk_const_inter_range_capMap_const_prodMk :
     exact ⟨⟨w', rfl⟩, w, rfl⟩
 
 include hw in
-/-- **The horizontal leaves of the cap have area `a`**, the area of the ruling classes, for the
+/-- *The horizontal leaves of the cap have area {lean}`a`*, the area of the ruling classes, for the
 two-form of the capped manifold and the canonical orientation of the sphere. -/
 theorem integralTopForm_mpullback_capMap_prodMk_const :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -285,7 +294,7 @@ theorem integralTopForm_mpullback_capMap_prodMk_const :
   ring
 
 include hw in
-/-- **The vertical leaves of the cap have area `a`**, the area of the ruling classes, for the
+/-- *The vertical leaves of the cap have area {lean}`a`*, the area of the ruling classes, for the
 two-form of the capped manifold and the canonical orientation of the sphere. -/
 theorem integralTopForm_mpullback_capMap_const_prodMk :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
@@ -312,13 +321,14 @@ section Seed
 
 variable {ρ : ℝ}
 
-/-- **A seed almost complex structure on the capped manifold.** Let `ρ > r`, and let `U` be the
+/-- *A seed almost complex structure on the capped manifold.* Let $`\rho > r`, and let $`U` be the
 closed disc of points of the sphere outside the source of the disc chart or with disc coordinate of
-norm at least `ρ`. If the form `σ` of `X` is nondegenerate, there is an almost complex structure
-`J` on `X′`, compatible with its two-form, such that the inclusion of the cap is pseudoholomorphic
-from the product structure `J₀ = i × i` of `S² × S²` to `J` at every point of
-`(U × S²) ∪ (S² × U)`, the points outside the source of the polydisc chart or with polydisc
-coordinate of norm at least `ρ`. There `J` is the push-forward of `J₀`. -/
+norm at least {lean}`ρ`. If the form {lean}`σ` of {lean}`X` is nondegenerate, there is an almost
+complex structure $`J` on $`X'`, compatible with its two-form, such that the inclusion of the cap is
+pseudoholomorphic from the product structure $`J_0 = i \times i` of $`S^2 \times S^2` to $`J` at
+every point of $`(U \times S^2) \cup (S^2 \times U)`, the points outside the source of the polydisc
+chart or with polydisc coordinate of norm at least {lean}`ρ`. There $`J` is the push-forward of
+$`J_0`. -/
 theorem exists_compatible_isPseudoholomorphicAt_capMap (hσn : σ.IsNondegenerate) (hrρ : r < ρ) :
     ∃ J : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ))
         (hφ.CapCompactification hr hR₀ hrR hRa),
@@ -366,10 +376,11 @@ variable {J : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ))
   {w : OnePoint ℂ}
 
 include hJ in
-/-- **The horizontal leaves near infinity are pseudoholomorphic**: if the inclusion of the cap is
-pseudoholomorphic for `J` at the points outside the source of the polydisc chart or with polydisc
-coordinate of norm at least `ρ`, then for every `w` outside the source of the disc chart or with
-disc coordinate of norm at least `ρ`, the leaf `z ↦ capMap (z, w)` is `J`-holomorphic. -/
+/-- *The horizontal leaves near infinity are pseudoholomorphic*: if the inclusion of the cap is
+pseudoholomorphic for {lean}`J` at the points outside the source of the polydisc chart or with
+polydisc coordinate of norm at least {lean}`ρ`, then for every {lean}`w` outside the source of the
+disc chart or with disc coordinate of norm at least {lean}`ρ`, the leaf
+$`z \mapsto \operatorname{capMap}(z, w)` is {lean}`J`-holomorphic. -/
 theorem isPseudoholomorphic_capMap_prodMk_const
     (hw : w ∈ (OnePoint.areaDiscChart a).source → ρ ≤ ‖OnePoint.areaDiscChart a w‖) :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J
@@ -381,10 +392,11 @@ theorem isPseudoholomorphic_capMap_prodMk_const
       (isPseudoholomorphic_iff.1 (isPseudoholomorphic_prodMk_const _ w) z)
 
 include hJ in
-/-- **The vertical leaves near infinity are pseudoholomorphic**: if the inclusion of the cap is
-pseudoholomorphic for `J` at the points outside the source of the polydisc chart or with polydisc
-coordinate of norm at least `ρ`, then for every `w` outside the source of the disc chart or with
-disc coordinate of norm at least `ρ`, the leaf `z ↦ capMap (w, z)` is `J`-holomorphic. -/
+/-- *The vertical leaves near infinity are pseudoholomorphic*: if the inclusion of the cap is
+pseudoholomorphic for {lean}`J` at the points outside the source of the polydisc chart or with
+polydisc coordinate of norm at least {lean}`ρ`, then for every {lean}`w` outside the source of the
+disc chart or with disc coordinate of norm at least {lean}`ρ`, the leaf
+$`z \mapsto \operatorname{capMap}(w, z)` is {lean}`J`-holomorphic. -/
 theorem isPseudoholomorphic_capMap_const_prodMk
     (hw : w ∈ (OnePoint.areaDiscChart a).source → ρ ≤ ‖OnePoint.areaDiscChart a w‖) :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J
@@ -396,8 +408,8 @@ theorem isPseudoholomorphic_capMap_const_prodMk
       (isPseudoholomorphic_iff.1 (isPseudoholomorphic_const_prodMk _ w) z)
 
 include hJ in
-/-- **The horizontal sphere at infinity is pseudoholomorphic**: the seed `z ↦ capMap (z, ∞)` of
-the moduli space of the first ruling class. -/
+/-- *The horizontal sphere at infinity is pseudoholomorphic*: the seed
+$`z \mapsto \operatorname{capMap}(z, \infty)` of the moduli space of the first ruling class. -/
 theorem isPseudoholomorphic_capMap_prodMk_infty :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J
       fun z ↦ hφ.capMap hr hR₀ hrR hRa (z, OnePoint.infty) :=
@@ -405,8 +417,8 @@ theorem isPseudoholomorphic_capMap_prodMk_infty :
     fun h ↦ (OnePoint.infty_notMem_areaDiscChart_source a h).elim
 
 include hJ in
-/-- **The vertical sphere at infinity is pseudoholomorphic**: the seed `z ↦ capMap (∞, z)` of the
-moduli space of the second ruling class. -/
+/-- *The vertical sphere at infinity is pseudoholomorphic*: the seed
+$`z \mapsto \operatorname{capMap}(\infty, z)` of the moduli space of the second ruling class. -/
 theorem isPseudoholomorphic_capMap_infty_prodMk :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J
       fun z ↦ hφ.capMap hr hR₀ hrR hRa (OnePoint.infty, z) :=

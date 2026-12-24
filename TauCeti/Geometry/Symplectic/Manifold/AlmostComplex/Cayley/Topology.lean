@@ -11,63 +11,67 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ContMDiff.Topol
 public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Cayley.Path
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ComplexTangentBundle
 import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure.Cayley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of Cayley charts and Cayley paths of almost complex structures
 
-Let `J₀` be a `Cⁿ` almost complex structure on a manifold `M` with finite-dimensional model. The
-Cayley chart `TauCeti.ContMDiffAlmostComplexStructure.cayleyEquiv` identifies the `J₀`-antilinear
-`Cⁿ` sections `η` of `End(TM)` with `1 + η` invertible everywhere with the `Cⁿ` almost complex
-structures `J` with `J₀ + J` invertible everywhere, through `η ↦ (1 + η)⁻¹ J₀ (1 + η)` and its
-inverse `J ↦ (J₀ - J)(J₀ + J)⁻¹`. This file proves that the chart is a homeomorphism for the `Cⁿ`
-topologies: the compact derivative topology `ContMDiffSection.frameTopology` on sections and the
-induced topology `TauCeti.ContMDiffAlmostComplexStructure.frameTopology` on structures, in any
-covering frame system of `End(TM)`
-(`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_cayleyEquiv_frameTopology`). So do its
-restrictions to the structures tamed by, and to those compatible with, a nondegenerate two-form
-`σ` with which `J₀` is compatible
-(`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_tameCayleyEquiv_frameTopology`,
-`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_compatibleCayleyEquiv_frameTopology`). These
-are the charts of the spaces of tame and of compatible `Cⁿ` almost complex structures used as
-parameter spaces in transversality arguments.
+Let $`J_0` be a $`C^n` almost complex structure on a manifold $`M` with finite-dimensional model.
+The Cayley chart {name}`TauCeti.ContMDiffAlmostComplexStructure.cayleyEquiv` identifies the
+$`J_0`-antilinear $`C^n` sections $`\eta` of $`\operatorname{End}(TM)` with $`1 + \eta` invertible
+everywhere with the $`C^n` almost complex structures $`J` with $`J_0 + J` invertible everywhere,
+through $`\eta \mapsto (1 + \eta)^{-1} J_0 (1 + \eta)` and its inverse
+$`J \mapsto (J_0 - J)(J_0 + J)^{-1}`. This file proves that the chart is a homeomorphism for the
+$`C^n` topologies: the compact derivative topology {name}`ContMDiffSection.frameTopology` on
+sections and the induced topology {name}`TauCeti.ContMDiffAlmostComplexStructure.frameTopology` on
+structures, in any covering frame system of $`\operatorname{End}(TM)`
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_cayleyEquiv_frameTopology`). So do
+its restrictions to the structures tamed by, and to those compatible with, a nondegenerate two-form
+$`\sigma` with which $`J_0` is compatible
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_tameCayleyEquiv_frameTopology`,
+{forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_compatibleCayleyEquiv_frameTopology`).
+These are the charts of the spaces of tame and of compatible $`C^n` almost complex structures used
+as parameter spaces in transversality arguments.
 
 Both maps of the chart are fibrewise operations on tangent endomorphisms that commute with
 conjugation and are analytic on the open sets where they are defined
-(`TauCeti.analyticAt_uncurry_cayleyParam`, `TauCeti.analyticAt_uncurry_cayleyCoord`), so they are
-continuous Nemytskii operators on sections
-(`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom`). They are continuous jointly in the
-base structure `J₀` and in the section or the structure they are applied to
-(`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyParam_frameTopology`,
-`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyCoord_frameTopology`).
+({name}`TauCeti.analyticAt_uncurry_cayleyParam`, {name}`TauCeti.analyticAt_uncurry_cayleyCoord`), so
+they are continuous Nemytskii operators on sections
+({name}`ContMDiffSection.continuous_frameTopology_of_apply_eq_hom`). They are continuous jointly in
+the base structure $`J_0` and in the section or the structure they are applied to
+({forward}`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyParam_frameTopology`,
+{forward}`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyCoord_frameTopology`).
 
-The smooth Cayley paths `TauCeti.SmoothTwoForm.Compatible.cayleyPath` from a structure compatible
-with a two-form to a tamed one are, at every point, the same kind of fibrewise expression in their
-two endpoints, with a smooth function of the time as parameter. So they depend continuously on the
-time and on both endpoints for the `C^∞` topology
-(`TauCeti.SmoothTwoForm.Compatible.continuous_cayleyPath_family_frameTopology`), as Cayley paths of
-complex structures on vector bundles do
-(`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`).
+The smooth Cayley paths {name}`TauCeti.SmoothTwoForm.Compatible.cayleyPath` from a structure
+compatible with a two-form to a tamed one are, at every point, the same kind of fibrewise expression
+in their two endpoints, with a smooth function of the time as parameter. So they depend continuously
+on the time and on both endpoints for the $`C^{\infty}` topology
+({forward}`TauCeti.SmoothTwoForm.Compatible.continuous_cayleyPath_family_frameTopology`), as Cayley
+paths of complex structures on vector bundles do
+({name}`TauCeti.Bundle.ContinuousComplexStructure.continuous_cayleyPath_family_frameTopology`).
 
 ## Main results
 
-* `TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyParam_frameTopology`,
-  `TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyCoord_frameTopology`: the Cayley
-  parametrization and the Cayley coordinate are jointly continuous.
-* `TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_frameTopology_of_coe_eq_cayley`: an
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyParam_frameTopology`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructure.continuous_cayleyCoord_frameTopology`: the
+  Cayley parametrization and the Cayley coordinate are jointly continuous.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_frameTopology_of_coe_eq_cayley`: an
   equivalence of subsets given by the Cayley parametrization and the Cayley coordinate is a
   homeomorphism.
-* `TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_cayleyEquiv_frameTopology`: the Cayley
-  chart is a homeomorphism.
-* `TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_tameCayleyEquiv_frameTopology`,
-  `TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_compatibleCayleyEquiv_frameTopology`: so
-  are its restrictions to tame and to compatible structures.
-* `TauCeti.SmoothTwoForm.Compatible.continuous_cayleyPath_family_frameTopology`: smooth Cayley
-  paths depend continuously on the time and on their endpoints.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_cayleyEquiv_frameTopology`: the
+  Cayley chart is a homeomorphism.
+* {forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_tameCayleyEquiv_frameTopology`,
+  {forward}`TauCeti.ContMDiffAlmostComplexStructure.isHomeomorph_compatibleCayleyEquiv_frameTopology`:
+  so are its restrictions to tame and to compatible structures.
+* {forward}`TauCeti.SmoothTwoForm.Compatible.continuous_cayleyPath_family_frameTopology`: smooth
+  Cayley paths depend continuously on the time and on their endpoints.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 3.2 and Appendix B (the Banach manifolds of almost
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 3.2 and Appendix B (the Banach manifolds of almost
   complex structures of finite regularity and their charts).
 -/
 
@@ -93,10 +97,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-! ### Continuity of the Cayley parametrization and of the Cayley coordinate -/
 
-/-- **The Cayley parametrization is continuous**, jointly in the base structure and the section,
-for the `Cⁿ` topologies of a covering frame system: for continuous families `J₀ p` of `Cⁿ` almost
-complex structures and `η p` of `Cⁿ` sections of `End(TM)` with `1 + η p` invertible everywhere,
-the structures `(1 + η p)⁻¹ J₀ p (1 + η p)` depend continuously on `p`. -/
+/-- *The Cayley parametrization is continuous*, jointly in the base structure and the section, for
+the $`C^n` topologies of a covering frame system: for continuous families $`J_0 p` of $`C^n` almost
+complex structures and $`\eta p` of $`C^n` sections of $`\operatorname{End}(TM)` with $`1 + \eta p`
+invertible everywhere, the structures $`(1 + \eta p)^{-1} J_0 p (1 + \eta p)` depend continuously on
+$`p`. -/
 theorem continuous_cayleyParam_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     {X : Type*} [TopologicalSpace X] {J₀ : X → ContMDiffAlmostComplexStructure I n M}
     {η : X → ContMDiffSection I (E →L[ℝ] E) n
@@ -118,10 +123,10 @@ theorem continuous_cayleyParam_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
       rw [cayleyParam_toEndomorphism_apply (hη p) x, map_cayleyParam, Function.comp_apply,
         Function.uncurry_apply_pair]
 
-/-- **The Cayley coordinate is continuous**, jointly in the two structures, for the `Cⁿ` topologies
-of a covering frame system: for continuous families `J₀ p` and `J p` of `Cⁿ` almost complex
-structures with `J₀ p + J p` invertible everywhere, the sections `(J₀ p - J p)(J₀ p + J p)⁻¹` of
-`End(TM)` depend continuously on `p`. -/
+/-- *The Cayley coordinate is continuous*, jointly in the two structures, for the $`C^n` topologies
+of a covering frame system: for continuous families $`J_0 p` and $`J p` of $`C^n` almost complex
+structures with $`J_0 p + J p` invertible everywhere, the sections
+$`(J_0 p - J p)(J_0 p + J p)^{-1}` of $`\operatorname{End}(TM)` depend continuously on $`p`. -/
 theorem continuous_cayleyCoord_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     {X : Type*} [TopologicalSpace X] {J₀ J : X → ContMDiffAlmostComplexStructure I n M}
     (hJ : ∀ p x, IsUnit ((J₀ p).toEndomorphism x + (J p).toEndomorphism x)) :
@@ -144,11 +149,12 @@ theorem continuous_cayleyCoord_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
 
 /-! ### The Cayley charts are homeomorphisms -/
 
-/-- **A restricted Cayley chart is a homeomorphism.** An equivalence `Φ` between a set of `Cⁿ`
-sections `η` of `End(TM)` with `1 + η` invertible everywhere and a set of `Cⁿ` almost complex
-structures `J` with `J₀ + J` invertible everywhere, given by the Cayley parametrization and with
-inverse the Cayley coordinate, is a homeomorphism for the `Cⁿ` topologies of a covering frame
-system of `End(TM)`, on a manifold with finite-dimensional model. -/
+/-- *A restricted Cayley chart is a homeomorphism.* An equivalence {lean}`Φ` between a set of $`C^n`
+sections $`\eta` of $`\operatorname{End}(TM)` with $`1 + \eta` invertible everywhere and a set of
+$`C^n` almost complex structures $`J` with $`J_0 + J` invertible everywhere, given by the Cayley
+parametrization and with inverse the Cayley coordinate, is a homeomorphism for the $`C^n` topologies
+of a covering frame system of $`\operatorname{End}(TM)`, on a manifold with finite-dimensional
+model. -/
 theorem isHomeomorph_frameTopology_of_coe_eq_cayley (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M)
     {P : ContMDiffSection I (E →L[ℝ] E) n (fun x : M ↦ TangentSpace I x →L[ℝ] TangentSpace I x) →
@@ -173,8 +179,8 @@ theorem isHomeomorph_frameTopology_of_coe_eq_cayley (hcover : ∀ x, ∃ i, x �
   exact (Homeomorph.mk Φ (h₁.subtype_mk fun η ↦ (Φ η).property)
     (h₂.subtype_mk fun J ↦ (Φ.symm J).property)).isHomeomorph
 
-/-- **The Cayley chart is a homeomorphism** for the `Cⁿ` topologies of a covering frame system of
-`End(TM)`, on a manifold with finite-dimensional model. -/
+/-- *The Cayley chart is a homeomorphism* for the $`C^n` topologies of a covering frame system of
+$`\operatorname{End}(TM)`, on a manifold with finite-dimensional model. -/
 theorem isHomeomorph_cayleyEquiv_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M) :
     let _ := ContMDiffSection.frameTopology (I := I) (n := n) e U hU
@@ -185,8 +191,8 @@ theorem isHomeomorph_cayleyEquiv_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i
 
 variable {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
 
-/-- **The Cayley chart of tame structures is a homeomorphism** for the `Cⁿ` topologies of a
-covering frame system of `End(TM)`, on a manifold with finite-dimensional model. -/
+/-- *The Cayley chart of tame structures is a homeomorphism* for the $`C^n` topologies of a
+covering frame system of $`\operatorname{End}(TM)`, on a manifold with finite-dimensional model. -/
 theorem isHomeomorph_tameCayleyEquiv_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M)
     (h₀ : ∀ x, (hσ.symplecticFormAt x).Compatible (J₀.almostComplexStructureAt x)) :
@@ -198,8 +204,8 @@ theorem isHomeomorph_tameCayleyEquiv_frameTopology (hcover : ∀ x, ∃ i, x ∈
     (fun J x ↦ isUnit_add_of_tames hσ (h₀ x).tames (J.property x))
     (coe_tameCayleyEquiv_apply hσ h₀) (coe_tameCayleyEquiv_symm_apply hσ h₀)
 
-/-- **The Cayley chart of compatible structures is a homeomorphism** for the `Cⁿ` topologies of a
-covering frame system of `End(TM)`, on a manifold with finite-dimensional model. -/
+/-- *The Cayley chart of compatible structures is a homeomorphism* for the $`C^n` topologies of a
+covering frame system of $`\operatorname{End}(TM)`, on a manifold with finite-dimensional model. -/
 theorem isHomeomorph_compatibleCayleyEquiv_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     (J₀ : ContMDiffAlmostComplexStructure I n M)
     (h₀ : ∀ x, (hσ.symplecticFormAt x).Compatible (J₀.almostComplexStructureAt x)) :
@@ -226,11 +232,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [∀ i, MemTrivializationAtlas (e i)]
   (U : ι → Opens M) (hU : ∀ i, (U i : Set M) ⊆ (e i).baseSet)
 
-/-- **Smooth Cayley paths depend continuously on the time and the endpoints** for the `C^∞`
-topology of a covering frame system of `End(TM)`. For families `J₀ p` of smooth almost complex
-structures compatible with `σ` and `J₁ p` of smooth structures tamed by `σ`, both continuous in
-`p`, and a continuous time `τ p`, the Cayley paths `cayleyPath (J₀ p) (J₁ p) (τ p)` depend
-continuously on `p`. -/
+/-- *Smooth Cayley paths depend continuously on the time and the endpoints* for the $`C^{\infty}`
+topology of a covering frame system of $`\operatorname{End}(TM)`. For families $`J_0 p` of smooth
+almost complex structures compatible with {lean}`σ` and $`J_1 p` of smooth structures tamed by
+{lean}`σ`, both continuous in $`p`, and a continuous time $`\tau p`, the Cayley paths
+$`\operatorname{cayleyPath}(J_0(p), J_1(p), \tau(p))` depend continuously on $`p`. -/
 theorem continuous_cayleyPath_family_frameTopology (hcover : ∀ x, ∃ i, x ∈ U i)
     {σ : SmoothTwoForm I M} {X : Type*} [TopologicalSpace X]
     {J₀ J₁ : X → SmoothAlmostComplexStructure I M} (h₀ : ∀ p, σ.Compatible (J₀ p))

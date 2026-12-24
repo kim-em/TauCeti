@@ -17,65 +17,72 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Section.Family
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman density over free regular values
 
-Let a commutative Lie group `G` of dimension `n`, every element of which is an exponential, such as
-a torus, act smoothly on a Lindelöf (equivalently, second-countable) manifold `M` of dimension
-`2N = 2 (r + n)`, preserving a nondegenerate two-form `σ`, with momentum map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Let `B` be a basis of `𝔤*` dual to generators `R`
-of the period lattice of the exponential map, and let `C ⊆ 𝔤*` be an open set of values over which
-the action is free. For `c ∈ C` the reduced space `X_c = μ⁻¹(c) / G` has dimension `2r` and carries
-the reduced form `τ_c`. This file proves the theorem of Duistermaat and Heckman over `C`: the
-Duistermaat–Heckman measure `μ_* |σᴺ / N!|` restricted to `C` is the lattice-normalised Lebesgue
-measure, the image of Lebesgue measure under `a ↦ ∑ⱼ aⱼ Bⱼ`, with density
+Let a commutative Lie group $`G` of dimension $`n`, every element of which is an exponential, such
+as a torus, act smoothly on a Lindelöf (equivalently, second-countable) manifold $`M` of dimension
+$`2N = 2(r + n)`, preserving a nondegenerate two-form $`\sigma`, with momentum map
+$`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Let $`B` be a
+basis of $`\mathfrak{g}^*` dual to generators $`R` of the period lattice of the exponential map, and
+let $`C \subseteq \mathfrak{g}^*` be an open set of values over which the action is free. For
+$`c \in C` the reduced space $`X_c = \mu^{-1}(c) / G` has dimension $`2r` and carries the reduced
+form $`\tau_c`. This file proves the theorem of Duistermaat and Heckman over $`C`: the
+Duistermaat–Heckman measure $`\mu_* |\sigma^N / N!|` restricted to $`C` is the lattice-normalised
+Lebesgue measure, the image of Lebesgue measure under $`a \mapsto \sum_j a_j B_j`, with density
 
-`c ↦ (2π)ⁿ vol(X_c, τ_c)`
+$`c \mapsto (2\pi)^n \operatorname{vol}(X_c, \tau_c)`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_restrict_eq_withDensity`).
-The reduced spaces enter only through their defining properties: for each `c ∈ C`, a smooth
-embedding `i_c : P_c → M` onto the level `μ⁻¹(c)` and a differentiable surjection
-`π_c : P_c → X_c` whose fibres are the orbits, with `π_c^* τ_c = i_c^* σ`.
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_restrict_eq_withDensity`).
+The reduced spaces enter only through their defining properties: for each $`c \in C`, a smooth
+embedding $`i_c : P_c \to M` onto the level $`\mu^{-1}(c)` and a differentiable surjection
+$`\pi_c : P_c \to X_c` whose fibres are the orbits, with $`\pi_c^* \tau_c = i_c^* \sigma`.
 
 The proof glues the local formula of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`
-over a cover of `μ⁻¹(C)` by saturations of sections.
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`
+over a cover of $`\mu^{-1}(C)` by saturations of sections.
 
-* **Sections through free points.** Countably many sections of the momentum map over open sets of
-  `𝔤* × ℝ^{2r}`, each meeting every orbit at most once, have open saturations covering `μ⁻¹(C)`
-  (`exists_countable_contMDiffOn_section_prod_iUnion_eq`, in the namespace
-  `TauCeti.SmoothTwoForm.HamiltonianTorusData`).
-* **Gluing.** The disjointed parts of these saturations are measurable and invariant. On each part
-  the local formula computes the Duistermaat–Heckman measure, with density `(2π)ⁿ` times the
-  reduced volume of the slices of the part. Over a level `c`, the slices of the parts, read in
-  `X_c`, are disjoint and cover `X_c`, so these reduced volumes add up to `vol(X_c, τ_c)`.
+* *Sections through free points.* Countably many sections of the momentum map over open sets of
+  $`\mathfrak{g}^* \times \mathbb{R}^{2r}`, each meeting every orbit at most once, have open
+  saturations covering $`\mu^{-1}(C)`
+  ({name (full := TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq)}`exists_countable_contMDiffOn_section_prod_iUnion_eq`,
+  in the namespace {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`).
+* *Gluing.* The disjointed parts of these saturations are measurable and invariant. On each part the
+  local formula computes the Duistermaat–Heckman measure, with density $`(2\pi)^n` times the reduced
+  volume of the slices of the part. Over a level $`c`, the slices of the parts, read in $`X_c`, are
+  disjoint and cover $`X_c`, so these reduced volumes add up to $`\operatorname{vol}(X_c, \tau_c)`.
 
-For `r = 0` the reduced spaces are points, and the theorem recovers the density `2π` of the
+For $`r = 0` the reduced spaces are points, and the theorem recovers the density $`2\pi` of the
 height function on the sphere over the open interval of heights
-(`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_height`) and of the reversed circle action on
-`ℂ` over the positive values, for which `μ⁻¹[0, R]` has area `2πR`
-(`Module.Basis.duistermaatHeckmanMeasure_weightMomentMap_neg`).
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Sphere")}`TauCeti.duistermaatHeckmanMeasure_sphereAreaForm_height`)
+and of the reversed circle action on $`\mathbb{C}` over the positive values, for which
+$`\mu^{-1}[0, R]` has area $`2\pi R`
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.DuistermaatHeckman")}`Module.Basis.duistermaatHeckmanMeasure_weightMomentMap_neg`).
 
-When `μ` is proper, the oriented reduced volumes are given by one polynomial over a star-shaped
-set of regular values (`exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval`, in the
-namespace `TauCeti.SmoothTwoForm.IsMomentMap`). Identifying them with the reduced Liouville volumes
-here, so that the density is a polynomial on such sets, and showing that the critical values form a
-null set are not part of this file.
+When $`\mu` is proper, the oriented reduced volumes are given by one polynomial over a star-shaped
+set of regular values
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ReducedVolume")}`TauCeti.SmoothTwoForm.IsMomentMap.exists_totalDegree_le_integralTopForm_mpullback_volumeForm_eq_eval`,
+in the namespace {name}`TauCeti.SmoothTwoForm.IsMomentMap`). Identifying them with the reduced
+Liouville volumes here, so that the density is a polynomial on such sets, and showing that the
+critical values form a null set are not part of this file.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_restrict_eq_withDensity`:
-  over an open set of values with free action, the Duistermaat–Heckman measure is
-  lattice-normalised Lebesgue measure with density `(2π)ⁿ` times the reduced volume.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.duistermaatHeckmanMeasure_restrict_eq_withDensity`:
+  over an open set of values with free action, the Duistermaat–Heckman measure is lattice-normalised
+  Lebesgue measure with density $`(2\pi)^n` times the reduced volume.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268, Section 3.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30 (Theorem 30.3).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 2.
 -/
 
@@ -109,7 +116,8 @@ variable {σ : SmoothTwoForm 𝓘(ℝ, E') M} {μ : M → Module.Dual ℝ (Group
 /-! ### Gluing the local formula over the levels -/
 
 omit [FiniteDimensional ℝ E] in
-/-- Vectors `Rᵢ` dual to a basis `B` of `𝔤*`, scaled by `2π`, span `𝔤`. -/
+/-- Vectors $`R_i` dual to a basis {lean}`B` of $`\mathfrak{g}^*`, scaled by $`2\pi`, span
+$`\mathfrak{g}`. -/
 private theorem span_range_two_pi_smul_eq_top (B : Basis (Fin n) ℝ (StrongDual ℝ E))
     (hRB : ∀ i j, B j (R i) = if i = j then 1 else 0) :
     Submodule.span ℝ (range fun i ↦ (2 * Real.pi) • R i) = ⊤ := by
@@ -122,11 +130,13 @@ private theorem span_range_two_pi_smul_eq_top (B : Basis (Fin n) ℝ (StrongDual
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [TopologicalSpace G] [T2Space G]
   [FiniteDimensional ℝ E'] [FiniteDimensional ℝ E''] in
-/-- **A slice of a section read in a reduced space.** Let `i : P → M` be a smooth embedding onto
-the level `m⁻¹(c)` and `π : P → X` a differentiable map whose fibres lie in orbits, with
-`π^* τ = i^* σ`. For a section `s` of `m` over an open set `U`, meeting every orbit at most once,
-the slice `b ↦ s (c, b)` read in `X`, `q = π ∘ i⁻¹ ∘ s (c, ·)`, is differentiable and injective
-on `{b | (c, b) ∈ U}`, and there it pulls `τ` back to the form the slice pulls `σ` back to. -/
+/-- *A slice of a section read in a reduced space.* Let $`i : P \to M` be a smooth embedding onto
+the level $`m^{-1}(c)` and $`\pi : P \to X` a differentiable map whose fibres lie in orbits, with
+$`\pi^* \tau = i^* \sigma`. For a section {lean}`s` of {lean}`m` over an open set {lean}`U`, meeting
+every orbit at most once, the slice $`b \mapsto s (c, b)` read in {lean}`X`,
+$`q = \pi \circ i^{-1} \circ s (c, \cdot)`, is differentiable and injective on
+{lean}`{b | (c, b) ∈ U}`, and there it pulls {lean}`τ` back to the form the slice pulls {lean}`σ`
+back to. -/
 private theorem reducedSlice_spec {m : M → StrongDual ℝ E} {σ : SmoothTwoForm 𝓘(ℝ, E') M}
     {P : Type*} [TopologicalSpace P] [ChartedSpace HP P] [Nonempty P]
     {X : Type*} [TopologicalSpace X] [ChartedSpace H'' X] [IsManifold J ∞ X] {i : P → M}
@@ -168,13 +178,13 @@ private theorem reducedSlice_spec {m : M → StrongDual ℝ E} {σ : SmoothTwoFo
     rw [hiℓf.symm.mpullback_eq, mpullback_comp_at hℓ hiℓ, ← hτ, ← mpullback_comp_at hℓ (hπ _)]
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace G] [T2Space G] [FiniteDimensional ℝ E'] in
-/-- **The slices of disjoint invariant pieces of saturations tile a reduced space.** Let
-`i : P → M` be a smooth embedding onto the level `m⁻¹(c)` of an invariant map `m`, and `π : P → X`
-a differentiable map onto a manifold `X` whose fibres are the orbits, with `π^* τ = i^* σ`. Let
-`s k` be sections of `m` over open sets `U k`, meeting every orbit at most once, and `T k` disjoint
-measurable invariant sets in their saturations, covering the level. Then the integrals of the
-absolute fibre volume densities over the slices `{b | (c, b) ∈ U k, s k (c, b) ∈ T k}` add up to
-the Liouville volume of `X`. -/
+/-- *The slices of disjoint invariant pieces of saturations tile a reduced space.* Let
+$`i : P \to M` be a smooth embedding onto the level $`m^{-1}(c)` of an invariant map {lean}`m`, and
+$`\pi : P \to X` a differentiable map onto a manifold {lean}`X` whose fibres are the orbits, with
+$`\pi^* \tau = i^* \sigma`. Let $`s(k)` be sections of {lean}`m` over open sets $`U(k)`, meeting
+every orbit at most once, and $`T(k)` disjoint measurable invariant sets in their saturations,
+covering the level. Then the integrals of the absolute fibre volume densities over the slices
+$`\{b \mid (c, b) \in U(k),\ s(k)(c, b) \in T(k)\}` add up to the Liouville volume of {lean}`X`. -/
 private theorem tsum_setLIntegral_fiberVolumeDensity_eq_liouvilleMeasure_univ
     [Fact (finrank ℝ E'' = 2 * r)] {m : M → StrongDual ℝ E}
     (hm : ∀ (g : G) (x : M), m (g • x) = m x) {σ : SmoothTwoForm 𝓘(ℝ, E') M}
@@ -242,11 +252,11 @@ private theorem tsum_setLIntegral_fiberVolumeDensity_eq_liouvilleMeasure_univ
       ((hq k).2.1.mono fun _ hb ↦ hb.1)
 
 omit [T2Space G] in
-/-- **Countably many sections cover the free regular part.** If every point over an open set `C`
-of values has trivial stabilizer under a proper action, then a sequence of sections of the
-momentum map over open sets of parameters with first coordinates in `C`, each meeting every orbit
-at most once, has open saturations covering `μ⁻¹(C)`: an enumeration of the countable family of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`.
+/-- *Countably many sections cover the free regular part.* If every point over an open set {lean}`C`
+of values has trivial stabilizer under a proper action, then a sequence of sections of the momentum
+map over open sets of parameters with first coordinates in {lean}`C`, each meeting every orbit at
+most once, has open saturations covering $`\mu^{-1}(C)`: an enumeration of the countable family of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`.
 -/
 private theorem exists_seq_section [SecondCountableTopology M] [ProperSMul G M]
     (h : σ.HamiltonianTorusData μ) (hσ : σ.IsNondegenerate)
@@ -278,12 +288,13 @@ private theorem exists_seq_section [SecondCountableTopology M] [ProperSMul G M]
     fun k ↦ (hk k).2.2.1, fun k ↦ (hk k).2.2.2.1, fun k ↦ (hk k).2.2.2.2.2.1,
     fun k ↦ (hk k).2.2.2.2.2.2, by rw [← hcov, biUnion_range]⟩
 
-/-- **Gluing the local formula over disjoint pieces of saturations.** Let `T k` be disjoint
-measurable invariant sets, each in the saturation of a section `s k` as in
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`.
+/-- *Gluing the local formula over disjoint pieces of saturations.* Let $`T(k)` be disjoint
+measurable invariant sets, each in the saturation of a section $`s(k)` as in
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`.
 The pushforward along the momentum map of the Liouville measure of their union is the image under
-`a ↦ ∑ⱼ aⱼ Bⱼ` of Lebesgue measure with density `(2π)ⁿ` times the sum over `k` of the integrals of
-`|J|` over the slices `{b | (c, b) ∈ U k, s k (c, b) ∈ T k}` of the level `c = ∑ⱼ aⱼ Bⱼ`. -/
+$`a \mapsto \sum_j a_j B_j` of Lebesgue measure with density $`(2\pi)^n` times the sum over $`k` of
+the integrals of $`|J|` over the slices $`\{b \mid (c, b) \in U(k),\ s(k)(c, b) \in T(k)\}` of the
+level $`c = \sum_j a_j B_j`. -/
 private theorem map_liouvilleMeasure_restrict_iUnion_eq_withDensity
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)]
@@ -328,8 +339,8 @@ private theorem map_liouvilleMeasure_restrict_iUnion_eq_withDensity
   rw [hk', smul_apply, Measure.map_apply hL hA, withDensity_apply _ (hL hA), smul_eq_mul]
 
 omit [FiniteDimensional ℝ E] [TopologicalSpace M] in
-/-- If no point has momentum in `C`, then every reduced space over `C` is empty: the indicator of
-`C` weighted by the reduced volumes vanishes. -/
+/-- If no point has momentum in {lean}`C`, then every reduced space over {lean}`C` is empty: the
+indicator of {lean}`C` weighted by the reduced volumes vanishes. -/
 private theorem indicator_liouvilleMeasure_univ_eq_zero [Fact (finrank ℝ E'' = 2 * r)]
     {m : M → StrongDual ℝ E} {C : Set (StrongDual ℝ E)}
     {P : StrongDual ℝ E → Type*} {X : StrongDual ℝ E → Type*} [∀ c, TopologicalSpace (X c)]
@@ -347,15 +358,16 @@ private theorem indicator_liouvilleMeasure_univ_eq_zero [Fact (finrank ℝ E'' =
     exact eq_empty_iff_forall_notMem.1 hne (i c p) (mem_preimage.2 (by rw [hm]; exact hc))⟩
   rw [univ_eq_empty_iff.2 this, measure_empty]
 
-/-- **The Duistermaat–Heckman measure over free regular values.** Let `μ` be the momentum map of
-Hamiltonian torus data for a nondegenerate two-form `σ` on a Lindelöf manifold `M` of dimension
-`2N`, `B` a basis of `𝔤*` dual to generators `R` of the period lattice, and `C` an open set of
-values over which the action is free. For each `c ∈ C` let `i c : P c → M` be a smooth embedding
-onto the level `μ⁻¹(c)`, and `π c : P c → X c` a differentiable surjection onto a manifold of
-dimension `2r = 2N - 2n` whose fibres are the orbits, with `(π c)^* (τ c) = (i c)^* σ`: `X c` is
-the reduced space with its reduced form `τ c`. Then the Duistermaat–Heckman measure restricted to
-`C` is the lattice-normalised Lebesgue measure, the image of Lebesgue measure under
-`a ↦ ∑ⱼ aⱼ Bⱼ`, with density `c ↦ (2π)ⁿ vol(X c, τ c)`. -/
+/-- *The Duistermaat–Heckman measure over free regular values.* Let {lean}`μ` be the momentum map of
+Hamiltonian torus data for a nondegenerate two-form {lean}`σ` on a Lindelöf manifold {lean}`M` of
+dimension $`2N`, {lean}`B` a basis of $`\mathfrak{g}^*` dual to generators {lean}`R` of the period
+lattice, and {lean}`C` an open set of values over which the action is free. For each $`c \in C` let
+$`i c : P c \to M` be a smooth embedding onto the level $`\mu^{-1}(c)`, and $`\pi c : P c \to X c` a
+differentiable surjection onto a manifold of dimension $`2r = 2N - 2n` whose fibres are the orbits,
+with $`(\pi(c))^* (\tau(c)) = (i(c))^* \sigma`: $`X(c)` is the reduced space with its reduced form
+$`\tau c`. Then the Duistermaat–Heckman measure restricted to {lean}`C` is the lattice-normalised
+Lebesgue measure, the image of Lebesgue measure under $`a \mapsto \sum_j a_j B_j`, with density
+$`c \mapsto (2\pi)^n \operatorname{vol}(X c, \tau c)`. -/
 theorem duistermaatHeckmanMeasure_restrict_eq_withDensity
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] [Fact (finrank ℝ E'' = 2 * r)]

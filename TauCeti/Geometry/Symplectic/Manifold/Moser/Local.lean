@@ -8,55 +8,61 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.Moser
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype.Cutoff
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moser's lemma for families over an open set of times
 
-Let `J` be an open set of times and `σ` a smooth two-form on `J × M`, representing the family of
-its slices `σ_t = ι_t^* σ` for `t ∈ J`, pulled back along the inclusions `ι_t : x ↦ (t, x)`, and
-let `α` be a smooth one-form on `J × M` whose slices are primitives of the velocity:
-`ι_t^* L_{∂_t} σ = dα_t`. **Moser's lemma** says that a time-dependent vector field `X` solving
-Moser's equation `ι_{X_t} σ_t = -α_t` has a flow `φ_{s,t}` with `φ_{s,t}^* σ_t = σ_s`. This file
-proves it *locally in the domain of the flow*: at every point `x` whose trajectory from time `s`
-exists up to time `t`, with all the times between `s` and `t` in `J`,
-`(φ_{s,t}^* σ_t)ₓ = (σ_s)ₓ` (`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_eq_of_mem`).
-No completeness of the flow and no compactness of `M` are assumed, and the slices need only be
-closed between `s` and `t`: nondegeneracy is used only to solve Moser's equation. The field `X` is a
-time-dependent field on `ℝ × M` in the sense of `TauCeti.timeDependentFlowOf`; only its values at
-the times between `s` and `t` enter, where it solves Moser's equation.
+Let $`J` be an open set of times and $`\sigma` a smooth two-form on $`J \times M`, representing the
+family of its slices $`\sigma_t = \iota_t^* \sigma` for $`t \in J`, pulled back along the inclusions
+$`\iota_t : x \mapsto (t, x)`, and let $`\alpha` be a smooth one-form on $`J \times M` whose slices
+are primitives of the velocity: $`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`. *Moser's lemma* says
+that a time-dependent vector field $`X` solving Moser's equation $`\iota_{X_t} \sigma_t = -\alpha_t`
+has a flow $`\varphi_{s,t}` with $`\varphi_{s,t}^* \sigma_t = \sigma_s`. This file proves it
+_locally in the domain of the flow_: at every point $`x` whose trajectory from time $`s` exists up
+to time $`t`, with all the times between $`s` and $`t` in $`J`,
+$`(\varphi_{s,t}^* \sigma_t)_x = (\sigma_s)_x`
+({forward}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_eq_of_mem`). No completeness of
+the flow and no compactness of $`M` are assumed, and the slices need only be closed between $`s` and
+$`t`: nondegeneracy is used only to solve Moser's equation. The field $`X` is a time-dependent field
+on $`\mathbb{R} \times M` in the sense of {name}`TauCeti.timeDependentFlowOf`; only its values at
+the times between $`s` and $`t` enter, where it solves Moser's equation.
 
-Such fields exist: when the slices are symplectic, for every compact interval of times in `J`
-there is a smooth time-dependent field on `ℝ × M` which solves Moser's equation at the times of
-the interval (`TauCeti.SmoothTwoForm.exists_contMDiff_interior_eq_neg`). On a compact manifold its
-flow is complete, and the time maps form an isotopy `ψ_t` with `ψ_t^* σ_t = σ_a` for the times
-`t` of the interval `[a, b]` (`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_uIcc_subset`).
+Such fields exist: when the slices are symplectic, for every compact interval of times in $`J` there
+is a smooth time-dependent field on $`\mathbb{R} \times M` which solves Moser's equation at the
+times of the interval ({forward}`TauCeti.SmoothTwoForm.exists_contMDiff_interior_eq_neg`). On a
+compact manifold its flow is complete, and the time maps form an isotopy $`\psi_t` with
+$`\psi_t^* \sigma_t = \sigma_a` for the times $`t` of the interval $`[a, b]`
+({forward}`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_uIcc_subset`).
 
-The proof reduces to Moser's principle for families on `ℝ × M`
-(`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc_of_mem`). A
-smooth map `g : ℝ → J` which is the identity near the interval of times
-(`TopologicalSpace.Opens.exists_contMDiff_eventuallyEq_id`) turns `σ` into the form
-`(g × id)^* σ` on `ℝ × M`, whose slices are `σ_{g t}` and whose time derivative near the interval
-is that of `σ`
-(`TauCeti.mpullback_prodMk_mlieDerivForm_mpullback_prodMap`). Along the trajectory the rate
-`ι_t^* L_{∂_t} σ + L_{X_t} σ_t = dα_t + d(ι_{X_t} σ_t)` then vanishes by Cartan's formula for the
-closed slices.
+The proof reduces to Moser's principle for families on $`\mathbb{R} \times M`
+({name}`TauCeti.mpullback_timeDependentFlowOf_mpullback_prodMk_apply_eq_of_forall_mem_uIcc_of_mem`).
+A smooth map $`g : \mathbb{R} \to J` which is the identity near the interval of times
+({name}`TopologicalSpace.Opens.exists_contMDiff_eventuallyEq_id`) turns $`\sigma` into the form
+$`(g \times \operatorname{id})^* \sigma` on $`\mathbb{R} \times M`, whose slices are $`\sigma_{g t}`
+and whose time derivative near the interval is that of $`\sigma`
+({name}`TauCeti.mpullback_prodMk_mlieDerivForm_mpullback_prodMap`). Along the trajectory the rate
+$`\iota_t^* L_{\partial_t} \sigma + L_{X_t} \sigma_t = d\alpha_t + d(\iota_{X_t} \sigma_t)` then
+vanishes by Cartan's formula for the closed slices.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_eq_of_mem`: Moser's lemma along the
-  domain of the flow, for a family over an open set of times.
-* `TauCeti.SmoothTwoForm.exists_contMDiff_interior_eq_neg`: smooth solutions of Moser's equation
-  at the times of a compact interval.
-* `TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_uIcc_subset`: on a compact manifold, the
-  Moser isotopy over a compact interval of times.
+* {forward}`TauCeti.SmoothTwoForm.mpullback_timeDependentFlowOf_apply_eq_of_mem`: Moser's lemma
+  along the domain of the flow, for a family over an open set of times.
+* {forward}`TauCeti.SmoothTwoForm.exists_contMDiff_interior_eq_neg`: smooth solutions of Moser's
+  equation at the times of a compact interval.
+* {forward}`TauCeti.SmoothTwoForm.exists_isotopy_mpullback_eq_of_uIcc_subset`: on a compact
+  manifold, the Moser isotopy over a compact interval of times.
 
 ## References
 
-* J. Moser, *On the volume elements on a manifold*, Transactions of the American Mathematical
+* J. Moser, _On the volume elements on a manifold_, Transactions of the American Mathematical
   Society 120 (1965), 286–294.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.2 (Moser isotopy and Moser stability).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 22.13 and its proof (Moser's argument on the domain of the
   time-dependent flow).
 -/
@@ -76,12 +82,14 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [T2Space M] [IsManifold I ∞ M] {J : Opens ℝ}
 
-/-- **Moser's lemma along the domain of the flow**, for a family over an open set `J` of times.
-Let `σ` be a smooth two-form on `J × M` and `α` a smooth one-form on `J × M` whose slices are
-primitives of the velocity of the slices of `σ`, `ι_u^* L_{∂_t} σ = dα_u`, at the times `u` between
-`s` and `t`, all in `J`, where the slices `σ_u` are moreover closed. Let `X` be a jointly `C²`
-time-dependent vector field solving Moser's equation `ι_{X_u} σ_u = -α_u` at these times. If the
-flow `φ` of `X` from `(s, x)` is defined up to time `t`, then `(φ_{s,t}^* σ_t)ₓ = (σ_s)ₓ`. -/
+/-- *Moser's lemma along the domain of the flow*, for a family over an open set {lean}`J` of times.
+Let {lean}`σ` be a smooth two-form on $`J \times M` and {lean}`α` a smooth one-form on $`J \times M`
+whose slices are primitives of the velocity of the slices of {lean}`σ`,
+$`\iota_u^* L_{\partial_t} \sigma = d\alpha_u`, at the times $`u` between {lean}`s` and {lean}`t`,
+all in {lean}`J`, where the slices $`\sigma_u` are moreover closed. Let {lean}`X` be a jointly
+$`C^2` time-dependent vector field solving Moser's equation $`\iota_{X_u} \sigma_u = -\alpha_u` at
+these times. If the flow $`\varphi` of {lean}`X` from $`(s, x)` is defined up to time {lean}`t`,
+then $`(\varphi_{s,t}^* \sigma_t)_x = (\sigma_s)_x`. -/
 theorem mpullback_timeDependentFlowOf_apply_eq_of_mem
     (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (J × M) ℝ 2) (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (J × M) ℝ 1)
     {s t : ℝ} (hst : uIcc s t ⊆ J)
@@ -135,12 +143,12 @@ theorem mpullback_timeDependentFlowOf_apply_eq_of_mem
   rwa [hslice left_mem_uIcc, hslice right_mem_uIcc] at hP
 
 omit [I.Boundaryless] [T2Space M] in
-/-- **Solutions of Moser's equation over a compact interval of times.** Let `σ` be a smooth
-two-form on `J × M` with nondegenerate slices and `α` a smooth one-form on `J × M`. For every
-compact interval `[[a, b]] ⊆ J` there is a smooth time-dependent vector field `X` on `ℝ × M` with
-`ι_{X_u} σ_u = -α_u` at every time `u` of the interval. For instance, the Moser field
-`(σ_t♭)⁻¹ (-α_t)` read through a smooth map `ℝ → J` which is the identity near the interval is
-such a field. -/
+/-- *Solutions of Moser's equation over a compact interval of times.* Let {lean}`σ` be a smooth
+two-form on $`J \times M` with nondegenerate slices and {lean}`α` a smooth one-form on
+$`J \times M`. For every compact interval $`[[a, b]] \subseteq J` there is a smooth time-dependent
+vector field $`X` on $`\mathbb{R} \times M` with $`\iota_{X_u} \sigma_u = -\alpha_u` at every time
+$`u` of the interval. For instance, the Moser field $`(\sigma_t^\flat)^{-1}(-\alpha_t)` read through
+a smooth map $`\mathbb{R} \to J` which is the identity near the interval is such a field. -/
 theorem exists_contMDiff_interior_eq_neg (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (J × M) ℝ 2)
     (hσ : ∀ t : J, IsNondegenerate
       (SmoothForm.mpullback (Prod.mk t) (contMDiff_const.prodMk contMDiff_id) σ))
@@ -162,12 +170,13 @@ theorem exists_contMDiff_interior_eq_neg (σ : SmoothForm (𝓘(ℝ, ℝ).prod I
   have hgu : g u = ⟨u, hab hu⟩ := Subtype.ext (hgid u hu).self_of_nhds
   rw [← hgu, IsNondegenerate.interior_interiorEquiv_symm, map_neg, Submodule.coe_neg]
 
-/-- **Moser's theorem over a compact interval of times.** Let `M` be a compact manifold, `σ` a
-smooth two-form on `J × M` with symplectic slices, `[[a, b]] ⊆ J` a compact interval of times and
-`α` a smooth one-form on `J × M` whose slices are primitives of the velocity of the slices of `σ`,
-`ι_t^* L_{∂_t} σ = dα_t`, at the times `t` of the interval. Then there is an isotopy `ψ_t` of
-`M`, jointly smooth in `(t, x)`, with `ψ_a = id` and `ψ_t^* σ_t = σ_a` at every time `t` of the
-interval. -/
+/-- *Moser's theorem over a compact interval of times.* Let {lean}`M` be a compact manifold,
+{lean}`σ` a smooth two-form on $`J \times M` with symplectic slices, $`[[a, b]] \subseteq J` a
+compact interval of times and {lean}`α` a smooth one-form on $`J \times M` whose slices are
+primitives of the velocity of the slices of {lean}`σ`,
+$`\iota_t^* L_{\partial_t} \sigma = d\alpha_t`, at the times $`t` of the interval. Then there is an
+isotopy $`\psi_t` of {lean}`M`, jointly smooth in $`(t, x)`, with $`\psi_a = id` and
+$`\psi_t^* \sigma_t = \sigma_a` at every time $`t` of the interval. -/
 theorem exists_isotopy_mpullback_eq_of_uIcc_subset [CompactSpace M]
     (σ : SmoothForm (𝓘(ℝ, ℝ).prod I) (J × M) ℝ 2) (α : SmoothForm (𝓘(ℝ, ℝ).prod I) (J × M) ℝ 1)
     (hσ : ∀ t : J, IsSymplectic

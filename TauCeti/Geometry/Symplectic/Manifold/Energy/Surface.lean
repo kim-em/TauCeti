@@ -16,58 +16,66 @@ public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a map from a surface
 
-Let `(C, j)` be a surface with an almost complex structure, `X` a manifold with a smooth two-form
-`form` and an almost complex structure `J`, and `u : C → X`. The energy of `u` is half the
-integral of `|du|²`, measured with the metric `g(v, w) = form(v, J w)` on `X` and a conformal
-metric on `C`; it does not depend on the conformal metric. This file defines it without choosing
-one. The **energy form** of `u` (`TauCeti.SmoothTwoForm.energyForm`) is the top form
+Let $`(C, j)` be a surface with an almost complex structure, $`X` a manifold with a smooth two-form
+$`\operatorname{form}` and an almost complex structure $`J`, and $`u : C \to X`. The energy of $`u`
+is half the integral of $`|\operatorname{du}|^2`, measured with the metric
+$`g(v, w) = \operatorname{form}(v, J(w))` on $`X` and a conformal metric on $`C`; it does not depend
+on the conformal metric. This file defines it without choosing one. The *energy form* of $`u`
+({forward}`TauCeti.SmoothTwoForm.energyForm`) is the top form
 
-`ε_u(v, w) = ½ (form(du (j v), J du w) - form(du (j w), J du v))`
+$`\varepsilon_u(v, w) = \frac{1}{2} (\operatorname{form}(\operatorname{du}(j(v)), J(\operatorname{du}(w))) - \operatorname{form}(\operatorname{du}(j(w)), J(\operatorname{du}(v))))`
 
-on `C` (`TauCeti.SmoothTwoForm.energyForm_apply`). On a frame `(e, j e)` it is
-`½ (form(du e, J du e) + form(du (j e), J du (j e)))`
-(`TauCeti.SmoothTwoForm.energyForm_apply_frame`), half the energy density
-`TauCeti.SmoothTwoForm.stdComplexLineEnergyDensity` of `du` read in the frame. Since `C` is
-two-dimensional, the energy form depends only on the quadratic form `v ↦ form(v, J v)`, so it is
-the same for the symmetrization of `form(·, J ·)`, the metric associated with a taming form. On a
-surface oriented so that the frames `(e, j e)` are positive, the **energy** of `u`
-(`TauCeti.SmoothTwoForm.energy`) is the integral of its energy form.
+on $`C` ({forward}`TauCeti.SmoothTwoForm.energyForm_apply`). On a frame $`(e, j(e))` it is
+$`\frac{1}{2} (\operatorname{form}(\operatorname{du}(e), J(\operatorname{du}(e))) + \operatorname{form}(\operatorname{du}(j(e)), J(\operatorname{du}(j(e)))))`
+({forward}`TauCeti.SmoothTwoForm.energyForm_apply_frame`), half the energy density
+{name}`TauCeti.SmoothTwoForm.stdComplexLineEnergyDensity` of $`\operatorname{du}` read in the frame.
+Since $`C` is two-dimensional, the energy form depends only on the quadratic form
+$`v \mapsto \operatorname{form}(v, J(v))`, so it is the same for the symmetrization of
+$`\operatorname{form}(\cdot, J \cdot)`, the metric associated with a taming form. On a surface
+oriented so that the frames $`(e, j(e))` are positive, the *energy* of $`u`
+({forward}`TauCeti.SmoothTwoForm.energy`) is the integral of its energy form.
 
-* **The energy identity.** Where `u` is pseudoholomorphic, its energy form is `u^* form`
-  (`TauCeti.SmoothTwoForm.energyForm_eq_mpullback_of_isPseudoholomorphicAt`), so the energy of a
-  pseudoholomorphic map is its symplectic area `∫_C u^* form`
-  (`TauCeti.SmoothTwoForm.energy_eq_integralTopForm_mpullback`). No relation between `form` and
-  `J` is needed.
-* **Positivity.** Under tameness the energy is nonnegative
-  (`TauCeti.SmoothTwoForm.Tames.energy_nonneg`). For a `C¹` map from a compact surface it vanishes
-  exactly when `du = 0` (`TauCeti.SmoothTwoForm.Tames.energy_eq_zero_iff`), and then `u` is
-  constant on a connected surface (`TauCeti.SmoothTwoForm.Tames.apply_eq_of_energy_eq_zero`).
-* **The Wirtinger inequality.** For a compatible pair, the symplectic area of a `C¹` map from a
+* *The energy identity.* Where $`u` is pseudoholomorphic, its energy form is
+  $`u^* \operatorname{form}`
+  ({forward}`TauCeti.SmoothTwoForm.energyForm_eq_mpullback_of_isPseudoholomorphicAt`), so the energy
+  of a pseudoholomorphic map is its symplectic area $`\int_C u^* \operatorname{form}`
+  ({forward}`TauCeti.SmoothTwoForm.energy_eq_integralTopForm_mpullback`). No relation between
+  $`\operatorname{form}` and $`J` is needed.
+* *Positivity.* Under tameness the energy is nonnegative
+  ({forward}`TauCeti.SmoothTwoForm.Tames.energy_nonneg`). For a $`C^1` map from a compact surface it
+  vanishes exactly when $`\operatorname{du} = 0`
+  ({forward}`TauCeti.SmoothTwoForm.Tames.energy_eq_zero_iff`), and then $`u` is constant on a
+  connected surface ({forward}`TauCeti.SmoothTwoForm.Tames.apply_eq_of_energy_eq_zero`).
+* *The Wirtinger inequality.* For a compatible pair, the symplectic area of a $`C^1` map from a
   compact surface is at most its energy
-  (`TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_le_energy`), with equality exactly
-  for pseudoholomorphic maps
-  (`TauCeti.SmoothTwoForm.Compatible.energy_eq_integralTopForm_mpullback_iff`).
-* **Changes of domain.** The energy form is natural under pseudoholomorphic maps of surfaces
-  (`TauCeti.SmoothTwoForm.energyForm_comp_apply`). Hence the energy is invariant under
-  pseudoholomorphic diffeomorphisms (`TauCeti.SmoothTwoForm.energy_comp_diffeomorph`), and
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.integralTopForm_mpullback_le_energy`), with equality
+  exactly for pseudoholomorphic maps
+  ({forward}`TauCeti.SmoothTwoForm.Compatible.energy_eq_integralTopForm_mpullback_iff`).
+* *Changes of domain.* The energy form is natural under pseudoholomorphic maps of surfaces
+  ({forward}`TauCeti.SmoothTwoForm.energyForm_comp_apply`). Hence the energy is invariant under
+  pseudoholomorphic diffeomorphisms ({forward}`TauCeti.SmoothTwoForm.energy_comp_diffeomorph`), and
   precomposing a smooth map, pseudoholomorphic or not, with a proper pseudoholomorphic map
-  multiplies its energy by the degree (`TauCeti.SmoothTwoForm.energy_comp_eq_degree_mul`).
+  multiplies its energy by the degree ({forward}`TauCeti.SmoothTwoForm.energy_comp_eq_degree_mul`).
 
-The energy form of a `Cⁿ` map is `Cᵐ` for `m + 1 ≤ n`
-(`TauCeti.SmoothTwoForm.isSmoothForm_energyForm`), because each value `form(du P, J du Q)` on two
-`Cᵐ` tangent fields is `Cᵐ` (`TauCeti.SmoothTwoForm.contMDiffAt_eval₂_mfderiv`). In particular it
-is continuous for a `C¹` map, so it is integrable on a compact surface; the integral statements
-about compact surfaces rest on this. For a smooth map it is smooth, which is what the degree
-formula needs. The comparison of `∫_C u^* form` with the pairing of `[form]` with the homology
-class of `u` is a de Rham comparison not made here.
+The energy form of a $`C^n` map is $`C^m` for $`m + 1 \le n`
+({forward}`TauCeti.SmoothTwoForm.isSmoothForm_energyForm`), because each value
+$`\operatorname{form}(\operatorname{du}(P), J(\operatorname{du}(Q)))` on two $`C^m` tangent fields
+is $`C^m` ({forward}`TauCeti.SmoothTwoForm.contMDiffAt_eval₂_mfderiv`). In particular it is
+continuous for a $`C^1` map, so it is integrable on a compact surface; the integral statements about
+compact surfaces rest on this. For a smooth map it is smooth, which is what the degree formula
+needs. The comparison of $`\int_C u^* \operatorname{form}` with the pairing of
+$`[\operatorname{form}]` with the homology class of $`u` is a de Rham comparison not made here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (the energy of a map from a Riemann surface, and
   the energy identity of Lemma 2.2.1).
 -/
@@ -90,12 +98,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} {C : Type*} [TopologicalSpace C]
   [ChartedSpace H' C] [IsManifold I' ∞ C]
 
-/-- The **energy form** of a map `u` from a surface `(C, j)` into `X`: the top form
-`ε_u(v, w) = ½ (form(du (j v), J du w) - form(du (j w), J du v))`
-(`TauCeti.SmoothTwoForm.energyForm_apply`). It is the polarization
-`½ ((A + K)^* form - A^* form - K^* form)` of the pullbacks of `form` along `A = du ∘ j` and
-`K = J ∘ du`. On a frame `(e, j e)` of a tangent plane it is half the energy density of `du`
-(`TauCeti.SmoothTwoForm.energyForm_apply_frame`). -/
+/-- The *energy form* of a map {lean}`u` from a surface $`(C, j)` into {lean}`X`: the top form
+$`\varepsilon_u(v, w) = \frac{1}{2} (\operatorname{form}(\operatorname{du}(j(v)), J(\operatorname{du}(w))) - \operatorname{form}(\operatorname{du}(j(w)), J(\operatorname{du}(v))))`
+({forward}`TauCeti.SmoothTwoForm.energyForm_apply`). It is the polarization
+$`\frac{1}{2} ((A + K)^* \operatorname{form} - A^* \operatorname{form} - K^* \operatorname{form})`
+of the pullbacks of {lean}`form` along $`A = du \circ j` and $`K = J \circ du`. On a frame
+$`(e, j(e))` of a tangent plane it is half the energy density of $`\operatorname{du}`
+({forward}`TauCeti.SmoothTwoForm.energyForm_apply_frame`). -/
 def energyForm (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X)
     (j : SmoothAlmostComplexStructure I' C) (u : C → X) : RoughForm I' C ℝ 2 := fun c ↦
   (2⁻¹ : ℝ) • ((form.val (u c)).compContinuousLinearMap
@@ -107,8 +116,9 @@ def energyForm (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X)
 variable {form : SmoothTwoForm I X} {J : SmoothAlmostComplexStructure I X}
   {j : SmoothAlmostComplexStructure I' C} {u : C → X}
 
-/-- The energy form evaluates on `(v, w)` to
-`½ (form(du (j v), J du w) - form(du (j w), J du v))`. -/
+/-- The energy form evaluates on $`(v, w)` to
+$`\frac{1}{2} (\operatorname{form}(\operatorname{du}(j(v)), J(\operatorname{du}(w))) - \operatorname{form}(\operatorname{du}(j(w)), J(\operatorname{du}(v))))`.
+-/
 @[simp]
 theorem energyForm_apply (c : C) (v w : TangentSpace I' c) :
     form.energyForm J j u c ![v, w] = 2⁻¹ *
@@ -133,9 +143,10 @@ theorem energyForm_apply (c : C) (v w : TangentSpace I' c) :
     (mfderiv I' I u c (j.toEndomorphism c w)) (J.toEndomorphism (u c) (mfderiv I' I u c v))
   linarith
 
-/-- On a frame `(e, j e)`, the energy form is
-`½ (form(du e, J du e) + form(du (j e), J du (j e)))`, half the sum of the squared lengths of
-`du e` and `du (j e)` for the metric `form(·, J ·)`. -/
+/-- On a frame $`(e, j(e))`, the energy form is
+$`\frac{1}{2} (\operatorname{form}(\operatorname{du}(e), J(\operatorname{du}(e))) + \operatorname{form}(\operatorname{du}(j(e)), J(\operatorname{du}(j(e)))))`,
+half the sum of the squared lengths of $`\operatorname{du}(e)` and $`\operatorname{du}(j(e))` for
+the metric $`\operatorname{form}(\cdot, J \cdot)`. -/
 theorem energyForm_apply_frame (c : C) (e : TangentSpace I' c) :
     form.energyForm J j u c ![e, j c e] = 2⁻¹ *
       (SmoothBundleForm.eval₂ form (u c) (mfderiv I' I u c e) (J (u c) (mfderiv I' I u c e)) +
@@ -145,8 +156,8 @@ theorem energyForm_apply_frame (c : C) (e : TangentSpace I' c) :
   simp only [map_neg, ← SmoothForm.bilinFormAt_apply, LinearMap.neg_apply]
   ring
 
-/-- The value of the energy form on a frame `(e, j e)` is half the energy density of the map
-`(s, t) ↦ du (s • e + t • j e)` from the standard complex line. -/
+/-- The value of the energy form on a frame $`(e, j(e))` is half the energy density of the map
+$`(s, t) \mapsto \operatorname{du}(s \cdot e + t \cdot j(e))` from the standard complex line. -/
 theorem energyForm_apply_frame_eq_stdComplexLineEnergyDensity (c : C) (e : TangentSpace I' c) :
     form.energyForm J j u c ![e, j c e] = 2⁻¹ * form.stdComplexLineEnergyDensity J (u c)
       ((mfderiv I' I u c).toLinearMap ∘ₗ
@@ -155,7 +166,8 @@ theorem energyForm_apply_frame_eq_stdComplexLineEnergyDensity (c : C) (e : Tange
   simp [stdComplexLineReal, stdComplexLineImag]
 
 omit [IsManifold I ∞ X] in
-/-- The map `(s, t) ↦ du (s • e + t • j e)` sends the real unit `(1, 0)` to `du e`. -/
+/-- The map $`(s, t) \mapsto \operatorname{du}(s \cdot e + t \cdot j(e))` sends the real unit
+$`(1, 0)` to $`\operatorname{du}(e)`. -/
 private theorem frameMap_apply_stdComplexLineReal (c : C) (e : TangentSpace I' c) :
     ((mfderiv I' I u c).toLinearMap ∘ₗ
       (LinearMap.toSpanSingleton ℝ _ e).coprod (LinearMap.toSpanSingleton ℝ _ (j c e)))
@@ -163,17 +175,20 @@ private theorem frameMap_apply_stdComplexLineReal (c : C) (e : TangentSpace I' c
   simp [stdComplexLineReal]
 
 omit [IsManifold I ∞ X] in
-/-- The map `(s, t) ↦ du (s • e + t • j e)` sends the imaginary unit `(0, 1)` to `du (j e)`. -/
+/-- The map $`(s, t) \mapsto \operatorname{du}(s \cdot e + t \cdot j(e))` sends the imaginary unit
+$`(0, 1)` to $`\operatorname{du}(j(e))`. -/
 private theorem frameMap_apply_stdComplexLineImag (c : C) (e : TangentSpace I' c) :
     ((mfderiv I' I u c).toLinearMap ∘ₗ
       (LinearMap.toSpanSingleton ℝ _ e).coprod (LinearMap.toSpanSingleton ℝ _ (j c e)))
         stdComplexLineImag = mfderiv I' I u c (j c e) := by
   simp [stdComplexLineImag]
 
-/-- **The energy form of a pseudoholomorphic map is the pulled-back form.** At a point `c` of a
-surface where `u` is pseudoholomorphic, the energy form of `u` is `u^* form`. Both are top forms on
-the tangent plane at `c`, and they agree on a frame `(e, j e)`, where both equal
-`form (du e, J du e)`. No relation between `form` and `J` is needed. -/
+/-- *The energy form of a pseudoholomorphic map is the pulled-back form.* At a point {lean}`c` of a
+surface where {lean}`u` is pseudoholomorphic, the energy form of {lean}`u` is
+$`u^* \operatorname{form}`. Both are top forms on the tangent plane at {lean}`c`, and they agree on
+a frame $`(e, j(e))`, where both equal
+$`\operatorname{form}(\operatorname{du}(e), J(\operatorname{du}(e)))`. No relation between
+{lean}`form` and {lean}`J` is needed. -/
 theorem energyForm_eq_mpullback_of_isPseudoholomorphicAt {c : C}
     (hc : finrank ℝ (TangentSpace I' c) = 2) (hu : IsPseudoholomorphicAt j J u c) :
     form.energyForm J j u c = mpullback I' I u form.val c := by
@@ -189,13 +204,13 @@ theorem energyForm_eq_mpullback_of_isPseudoholomorphicAt {c : C}
   simp only [← SmoothForm.bilinFormAt_apply, map_neg] at halt ⊢
   linarith
 
-/-- Under tameness, the energy form is nonnegative on every frame `(e, j e)`. -/
+/-- Under tameness, the energy form is nonnegative on every frame $`(e, j(e))`. -/
 theorem Tames.energyForm_apply_frame_nonneg (htame : form.Tames J) (c : C)
     (e : TangentSpace I' c) : 0 ≤ form.energyForm J j u c ![e, j c e] := by
   rw [energyForm_apply_frame_eq_stdComplexLineEnergyDensity]
   exact mul_nonneg (by norm_num) (htame.stdComplexLineEnergyDensity_nonneg _ _)
 
-/-- Under tameness, the energy form is positive on a frame `(e, j e)` with `du e ≠ 0`. -/
+/-- Under tameness, the energy form is positive on a frame $`(e, j(e))` with $`du e \ne 0`. -/
 theorem Tames.energyForm_apply_frame_pos (htame : form.Tames J) {c : C}
     {e : TangentSpace I' c} (he : mfderiv I' I u c e ≠ 0) :
     0 < form.energyForm J j u c ![e, j c e] := by
@@ -203,8 +218,9 @@ theorem Tames.energyForm_apply_frame_pos (htame : form.Tames J) {c : C}
   refine mul_pos (by norm_num) (htame.stdComplexLineEnergyDensity_pos _ fun h ↦ he ?_)
   simpa [stdComplexLineReal] using LinearMap.congr_fun h stdComplexLineReal
 
-/-- **The pointwise Wirtinger inequality for a map from a surface.** For a compatible pair, the
-pulled-back form `u^* form` is at most the energy form on every frame `(e, j e)`. -/
+/-- *The pointwise Wirtinger inequality for a map from a surface.* For a compatible pair, the
+pulled-back form $`u^* \operatorname{form}` is at most the energy form on every frame $`(e, j(e))`.
+-/
 theorem Compatible.mpullback_apply_frame_le_energyForm_apply_frame (hcompat : form.Compatible J)
     (c : C) (e : TangentSpace I' c) :
     mpullback I' I u form.val c ![e, j c e] ≤ form.energyForm J j u c ![e, j c e] := by
@@ -216,8 +232,9 @@ theorem Compatible.mpullback_apply_frame_le_energyForm_apply_frame (hcompat : fo
     ← SmoothBundleForm.eval₂_apply]
   linarith
 
-/-- **The equality case of the pointwise Wirtinger inequality.** For a compatible pair, the energy
-form and `u^* form` agree on a frame `(e, j e)` exactly when `du (j e) = J du e`. -/
+/-- *The equality case of the pointwise Wirtinger inequality.* For a compatible pair, the energy
+form and $`u^* \operatorname{form}` agree on a frame $`(e, j(e))` exactly when
+$`\operatorname{du}(j(e)) = J(\operatorname{du}(e))`. -/
 theorem Compatible.energyForm_apply_frame_eq_mpullback_apply_frame_iff
     (hcompat : form.Compatible J) (c : C) (e : TangentSpace I' c) :
     form.energyForm J j u c ![e, j c e] = mpullback I' I u form.val c ![e, j c e] ↔
@@ -234,8 +251,10 @@ theorem Compatible.energyForm_apply_frame_eq_mpullback_apply_frame_iff
     ← SmoothBundleForm.eval₂_apply, ← h]
   constructor <;> intro h' <;> linarith
 
-/-- Along a `Cⁿ` map `u`, the function `y ↦ form(du (P y), J du (Q y))` of two tangent fields `P`
-and `Q` that are `Cᵐ` at `x` is `Cᵐ` at `x`, whenever `m + 1 ≤ n`. -/
+/-- Along a $`C^n` map {lean}`u`, the function
+$`y \mapsto \operatorname{form}(\operatorname{du}(P(y)), J(\operatorname{du}(Q(y))))` of two tangent
+fields {lean}`P` and {lean}`Q` that are $`C^m` at {lean}`x` is $`C^m` at {lean}`x`, whenever
+$`m + 1 \le n`. -/
 theorem contMDiffAt_eval₂_mfderiv {m n : WithTop ℕ∞} [ENat.LEInfty m] (hu : ContMDiff I' I n u)
     (hmn : m + 1 ≤ n) {x : C} {P Q : ∀ y, TangentSpace I' y}
     (hP : ContMDiffAt I' I'.tangent m (fun y ↦ (⟨y, P y⟩ : TangentBundle I' C)) x)
@@ -255,8 +274,8 @@ theorem contMDiffAt_eval₂_mfderiv {m n : WithTop ℕ∞} [ENat.LEInfty m] (hu 
   exact (Bundle.Trivial.contMDiffAt_mk_iff.1
     (SmoothBundleForm.contMDiffAt_eval₂ form (hdu hP) hJdu)).2
 
-/-- **Regularity of the energy form.** The energy form of a `Cⁿ` map is `Cᵐ` whenever
-`m + 1 ≤ n`; in particular it is continuous for a `C¹` map and smooth for a smooth map. -/
+/-- *Regularity of the energy form.* The energy form of a $`C^n` map is $`C^m` whenever
+$`m + 1 \le n`; in particular it is continuous for a $`C^1` map and smooth for a smooth map. -/
 theorem isSmoothForm_energyForm [FiniteDimensional ℝ E'] {m n : WithTop ℕ∞} [ENat.LEInfty m]
     (hu : ContMDiff I' I n u) (hmn : m + 1 ≤ n) :
     IsSmoothForm I' m (form.energyForm J j u) := by
@@ -289,11 +308,11 @@ theorem isSmoothForm_energyForm [FiniteDimensional ℝ E'] {m n : WithTop ℕ∞
 
 variable [FiniteDimensional ℝ E'] {o : Manifold.Orientation I' C (Fin 2)}
 
-/-- The **energy** of a map `u` from an oriented surface `(C, j)` into `X`: the integral of its
-energy form `TauCeti.SmoothTwoForm.energyForm` against the orientation `o`. For a compact
-surface oriented so that the frames `(e, j e)` are positive and a `C¹` map, this is half the
-integral of `|du|²`. As for every top-form integral, it is `0` when the energy form is not
-integrable. -/
+/-- The *energy* of a map {lean}`u` from an oriented surface $`(C, j)` into {lean}`X`: the integral
+of its energy form {name}`TauCeti.SmoothTwoForm.energyForm` against the orientation {lean}`o`. For a
+compact surface oriented so that the frames $`(e, j(e))` are positive and a $`C^1` map, this is half
+the integral of $`|\operatorname{du}|^2`. As for every top-form integral, it is $`0` when the energy
+form is not integrable. -/
 def energy (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X)
     (j : SmoothAlmostComplexStructure I' C) (o : Manifold.Orientation I' C (Fin 2)) (u : C → X) :
     ℝ :=
@@ -303,16 +322,17 @@ def energy (form : SmoothTwoForm I X) (J : SmoothAlmostComplexStructure I X)
 theorem energy_def : form.energy J j o u = integralTopForm o (form.energyForm J j u) :=
   (rfl)
 
-/-- **The energy identity.** The energy of a pseudoholomorphic map from an oriented surface is its
-symplectic area `∫_C u^* form`. No relation between `form` and `J` is needed. -/
+/-- *The energy identity.* The energy of a pseudoholomorphic map from an oriented surface is its
+symplectic area $`\int_C u^* \operatorname{form}`. No relation between {lean}`form` and {lean}`J` is
+needed. -/
 theorem energy_eq_integralTopForm_mpullback (hhol : ∀ c, IsPseudoholomorphicAt j J u c) :
     form.energy J j o u = integralTopForm o (mpullback I' I u form.val) := by
   rw [energy, show form.energyForm J j u = mpullback I' I u form.val from funext fun c ↦
     energyForm_eq_mpullback_of_isPseudoholomorphicAt (by simpa using o.finrank_tangentSpace_eq c)
       (hhol c)]
 
-/-- **Nonnegativity of energy.** Under tameness, the energy of every map from a surface oriented
-so that the frames `(e, j e)` are positive is nonnegative. -/
+/-- *Nonnegativity of energy.* Under tameness, the energy of every map from a surface oriented
+so that the frames $`(e, j(e))` are positive is nonnegative. -/
 theorem Tames.energy_nonneg (htame : form.Tames J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c) :
@@ -324,9 +344,9 @@ section Compact
 
 variable [CompactSpace C]
 
-/-- **The Wirtinger inequality for maps from a closed surface.** For a compatible pair, the
-symplectic area `∫_C u^* form` of a `C¹` map from a compact surface, oriented so that the frames
-`(e, j e)` are positive, is at most its energy. -/
+/-- *The Wirtinger inequality for maps from a closed surface.* For a compatible pair, the symplectic
+area $`\int_C u^* \operatorname{form}` of a $`C^1` map from a compact surface, oriented so that the
+frames $`(e, j(e))` are positive, is at most its energy. -/
 theorem Compatible.integralTopForm_mpullback_le_energy (hcompat : form.Compatible J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -335,8 +355,8 @@ theorem Compatible.integralTopForm_mpullback_le_energy (hcompat : form.Compatibl
   j.integralTopForm_le_of_forall_le_of_compactSpace ho (isSmoothForm_mpullback hu)
     (isSmoothForm_energyForm hu le_rfl) hcompat.mpullback_apply_frame_le_energyForm_apply_frame
 
-/-- **The equality case of the Wirtinger inequality.** For a compatible pair, a `C¹` map from a
-compact surface, oriented so that the frames `(e, j e)` are positive, has energy equal to its
+/-- *The equality case of the Wirtinger inequality.* For a compatible pair, a $`C^1` map from a
+compact surface, oriented so that the frames $`(e, j(e))` are positive, has energy equal to its
 symplectic area exactly when it is pseudoholomorphic. -/
 theorem Compatible.energy_eq_integralTopForm_mpullback_iff (hcompat : form.Compatible J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
@@ -352,8 +372,8 @@ theorem Compatible.energy_eq_integralTopForm_mpullback_iff (hcompat : form.Compa
     hcompat.mpullback_apply_frame_le_energyForm_apply_frame] at h
   exact (hcompat.energyForm_apply_frame_eq_mpullback_apply_frame_iff c e).1 (h c e).symm
 
-/-- **Zero energy.** Under tameness, a `C¹` map from a compact surface, oriented so that the frames
-`(e, j e)` are positive, has zero energy exactly when its differential vanishes everywhere. -/
+/-- *Zero energy.* Under tameness, a $`C^1` map from a compact surface, oriented so that the frames
+$`(e, j(e))` are positive, has zero energy exactly when its differential vanishes everywhere. -/
 theorem Tames.energy_eq_zero_iff (htame : form.Tames J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -372,8 +392,8 @@ theorem Tames.energy_eq_zero_iff (htame : form.Tames J)
     rw [show v = ![v 0, v 1] from (FinVec.etaExpand_eq v).symm, energyForm_apply, h c]
     simp
 
-/-- **Zero energy forces constancy.** Under tameness, a `C¹` map of zero energy from a compact
-connected surface, oriented so that the frames `(e, j e)` are positive, is constant. -/
+/-- *Zero energy forces constancy.* Under tameness, a $`C^1` map of zero energy from a compact
+connected surface, oriented so that the frames $`(e, j(e))` are positive, is constant. -/
 theorem Tames.apply_eq_of_energy_eq_zero [PreconnectedSpace C] (htame : form.Tames J)
     (ho : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I' c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)
@@ -393,8 +413,9 @@ variable {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [FiniteDim
   {j' : SmoothAlmostComplexStructure I'' C'} {o' : Manifold.Orientation I'' C' (Fin 2)}
 
 omit [FiniteDimensional ℝ E'] [FiniteDimensional ℝ E''] in
-/-- If `φ` is pseudoholomorphic at `c'` and the chain rule holds for `u ∘ φ` at `c'`, the energy
-form of `u ∘ φ` at `c'` is the pullback by `φ` of the energy form of `u`. -/
+/-- If {lean}`φ` is pseudoholomorphic at {lean}`c'` and the chain rule holds for $`u \circ \varphi`
+at {lean}`c'`, the energy form of $`u \circ \varphi` at {lean}`c'` is the pullback by {lean}`φ` of
+the energy form of {lean}`u`. -/
 private theorem energyForm_comp_apply_of_mfderiv_comp {φ : C' → C} {c' : C'}
     (hφ : IsPseudoholomorphicAt j' j φ c')
     (hd : mfderiv I'' I (u ∘ φ) c' = (mfderiv I' I u (φ c')).comp (mfderiv I'' I' φ c')) :
@@ -405,17 +426,17 @@ private theorem energyForm_comp_apply_of_mfderiv_comp {φ : C' → C} {c' : C'}
   simp only [ContinuousLinearMap.comp_apply, hφ.mfderiv_apply_commute, Function.comp_apply]
 
 omit [FiniteDimensional ℝ E'] [FiniteDimensional ℝ E''] in
-/-- **Naturality of the energy form.** If `φ` is pseudoholomorphic at `c'` and `u` is
-differentiable at `φ c'`, the energy form of `u ∘ φ` at `c'` is the pullback by `φ` of the
-energy form of `u`. -/
+/-- *Naturality of the energy form.* If {lean}`φ` is pseudoholomorphic at {lean}`c'` and {lean}`u`
+is differentiable at {lean}`φ c'`, the energy form of $`u \circ \varphi` at {lean}`c'` is the
+pullback by {lean}`φ` of the energy form of {lean}`u`. -/
 theorem energyForm_comp_apply {φ : C' → C} {c' : C'} (hφ : IsPseudoholomorphicAt j' j φ c')
     (hu : MDifferentiableAt I' I u (φ c')) :
     form.energyForm J j' (u ∘ φ) c' = mpullback I'' I' φ (form.energyForm J j u) c' :=
   energyForm_comp_apply_of_mfderiv_comp hφ (mfderiv_comp c' hu hφ.mdifferentiableAt)
 
-/-- **Conformal invariance of energy.** Let `Φ` be a pseudoholomorphic `C^n` diffeomorphism,
-`n ≠ 0`, between surfaces oriented so that their frames `(e, j e)` are positive. Then for every
-map `u`, the energy of `u ∘ Φ` is the energy of `u`. -/
+/-- *Conformal invariance of energy.* Let {lean}`Φ` be a pseudoholomorphic $`C^n` diffeomorphism,
+$`n \ne 0`, between surfaces oriented so that their frames $`(e, j(e))` are positive. Then for every
+map {lean}`u`, the energy of $`u \circ \Phi` is the energy of {lean}`u`. -/
 theorem energy_comp_diffeomorph
     (ho' : ∀ c (b : Basis (Fin 2) ℝ (TangentSpace I'' c)), b 1 = j' c (b 0) →
       b.orientation = o'.orientationAt c)
@@ -444,10 +465,10 @@ variable {H'' : Type*} [TopologicalSpace H''] {I'' : ModelWithCorners ℝ E' H''
   [TopologicalSpace C'] [ChartedSpace H'' C'] [IsManifold I'' ∞ C']
   {j' : SmoothAlmostComplexStructure I'' C'} {o' : Manifold.Orientation I'' C' (Fin 2)}
 
-/-- **Degree scaling of energy.** Let `u` be a smooth map from a compact connected boundaryless
-surface `C`, and `φ : C' → C` a proper smooth pseudoholomorphic map from a boundaryless surface.
-Then the energy of `u ∘ φ` is the degree of `φ` times the energy of `u`. The map `u` need not be
-pseudoholomorphic. -/
+/-- *Degree scaling of energy.* Let {lean}`u` be a smooth map from a compact connected boundaryless
+surface {lean}`C`, and $`\varphi : C' \to C` a proper smooth pseudoholomorphic map from a
+boundaryless surface. Then the energy of $`u \circ \varphi` is the degree of {lean}`φ` times the
+energy of {lean}`u`. The map {lean}`u` need not be pseudoholomorphic. -/
 theorem energy_comp_eq_degree_mul [BoundarylessManifold I'' C'] [T2Space C']
     [BoundarylessManifold I' C] [T2Space C] [CompactSpace C] [ConnectedSpace C] {φ : C' → C}
     (hφ : ContMDiff I'' I' ∞ φ) (hφp : IsProperMap φ)

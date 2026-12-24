@@ -10,41 +10,47 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Section.Family
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 import TauCeti.MeasureTheory.MeasurableSpace.Disjointed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman measure of the free locus over an open set of values
 
-Let a commutative Lie group `G`, such as a torus, with `n = dim G`, act smoothly and properly on a
-second countable manifold `M` of dimension `2 (r + n)`, preserving a nondegenerate two-form `σ`,
-with moment map `μ : M → 𝔤*` (`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and let `C ⊆ 𝔤*` be
-open. This file computes the Duistermaat–Heckman measure of the *free locus over `C`*, the set
-`F_C` of points with trivial stabilizer and moment value in `C`, by cutting it into pieces on which
-the measure is computed in angle coordinates.
+Let a commutative Lie group $`G`, such as a torus, with $`n = \dim G`, act smoothly and properly on
+a second countable manifold $`M` of dimension $`2(r + n)`, preserving a nondegenerate two-form
+$`\sigma`, with moment map $`\mu : M \to \mathfrak{g}^*`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`), and let $`C \subseteq \mathfrak{g}^*` be open.
+This file computes the Duistermaat–Heckman measure of the _free locus over $`C`_, the set $`F_C` of
+points with trivial stabilizer and moment value in $`C`, by cutting it into pieces on which the
+measure is computed in angle coordinates.
 
 The free locus is swept out by the saturations of countably many families of sections
-`s_z : 𝔤* × ℝ^{2r} → M` of the moment map over open sets `U_z ⊆ C × ℝ^{2r}`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`).
+$`s_z : \mathfrak{g}^* \times \mathbb{R}^{2r} \to M` of the moment map over open sets
+$`U_z \subseteq C \times \mathbb{R}^{2r}`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`).
 Enumerating them and removing from each saturation those of its predecessors
-(`Set.Countable.exists_measurableSet_pairwiseDisjoint_biUnion_eq`) leaves disjoint invariant Borel
-pieces `A_z`, and `A_z` is the saturation of the Borel part `W_z = {p ∈ U_z | s_z p ∈ A_z}` of the
-parameters. So every free orbit over `C` meets `s_z(W_z)` for exactly one `z`, and in exactly one
-point. Over each piece the measure is
-computed by `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq`,
-which gives
+({name}`Set.Countable.exists_measurableSet_pairwiseDisjoint_biUnion_eq`) leaves disjoint invariant
+Borel pieces $`A_z`, and $`A_z` is the saturation of the Borel part
+$`W_z = \{p \in U_z \mid s_z(p) \in A_z\}` of the parameters. So every free orbit over $`C` meets
+$`s_z(W_z)` for exactly one $`z`, and in exactly one point. Over each piece the measure is computed
+by {name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq`, which
+gives
 
-`μ_* (|σ^(r+n)| / (r+n)!)|_{F_C} = ∑_z (2π)ⁿ L_* (|J_z(∑ⱼ aⱼ Bⱼ, b)| da db)|_{W_z}`
+$`\mu_* \left(\frac{|\sigma^{r+n}|}{(r+n)!}\right)\Big|_{F_C} = \sum_z (2\pi)^n L_* \left(\Big|J_z\Big(\sum_j a_j B_j, b\Big)\Big| \, da \, db\right)\Big|_{W_z}`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_map_liouvilleMeasure_restrict_eq_sum`), for a
-basis `B` of `𝔤*` dual to a basis of the period lattice, where `L (a, b) = ∑ⱼ aⱼ Bⱼ`, the
-restriction to `W_z` means to the parameters `(a, b)` with `(∑ⱼ aⱼ Bⱼ, b) ∈ W_z`, and `J_z` is the
-fibre volume density of `s_z` (`TauCeti.SmoothTwoForm.fiberVolumeDensity`). At a value `c ∈ C`,
-the slices `b ↦ s_z (c, b)` over the sets `{b | (c, b) ∈ W_z}` together meet every free orbit of
-the level `μ⁻¹(c)` exactly once.
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_map_liouvilleMeasure_restrict_eq_sum`),
+for a basis $`B` of $`\mathfrak{g}^*` dual to a basis of the period lattice, where
+$`L(a, b) = \sum_j a_j B_j`, the restriction to $`W_z` means to the parameters $`(a, b)` with
+$`\left(\sum_j a_j B_j, b\right) \in W_z`, and $`J_z` is the fibre volume density of $`s_z`
+({name}`TauCeti.SmoothTwoForm.fiberVolumeDensity`). At a value $`c \in C`, the slices
+$`b \mapsto s_z (c, b)` over the sets $`\{b \mid (c, b) \in W_z\}` together meet every free orbit of
+the level $`\mu^{-1}(c)` exactly once.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_map_liouvilleMeasure_restrict_eq_sum`: the
-  Duistermaat–Heckman measure of the free locus over an open set of values is a countable sum of
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_map_liouvilleMeasure_restrict_eq_sum`:
+  the Duistermaat–Heckman measure of the free locus over an open set of values is a countable sum of
   Duistermaat–Heckman measures of sections over Borel parameter sets, whose saturations meet every
   free orbit over these values exactly once.
 
@@ -52,7 +58,7 @@ the level `μ⁻¹(c)` exactly once.
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268, Section 3.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.
 -/
 
@@ -75,18 +81,20 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [MulAction G M] [ContMDiffSMul I 𝓘(ℝ, E') ∞ G M]
   {n r : ℕ} {R : Fin n → E}
 
-/-- **The Duistermaat–Heckman measure of the free locus over an open set of values.** Let a
-commutative Lie group `G` act properly on a Hausdorff second countable manifold `M` of dimension
-`2 N`, `N = r + n`, with Hamiltonian torus data `(σ, μ)` and `σ` nondegenerate, and suppose that
-every element of `G` is an exponential. Let the `Rᵢ` be a basis of the period lattice
-`{ξ | exp (2π ξ) = 1}` and `B` the dual basis of `𝔤*`, and let `C ⊆ 𝔤*` be open. Then there are a
-countable set `T ⊆ M` and, for `z ∈ T`, smooth families `s z` of sections of the moment map over
-open sets `U z ⊆ C × ℝ^{2r}`, landing in free orbits and meeting every orbit at most once, and Borel
-sets `W z ⊆ U z`, such that every point with trivial stabilizer and moment value in `C` is
-`g • s z p` with `p ∈ W z` for exactly one `z ∈ T`, and the pushforward along `μ` of the Liouville
-measure of these points is the sum over `z ∈ T` of `(2π)ⁿ` times the image under
-`(a, b) ↦ ∑ⱼ aⱼ Bⱼ` of Lebesgue measure on `{(a, b) | (∑ⱼ aⱼ Bⱼ, b) ∈ W z}` weighted by the
-absolute value of the fibre volume density of `s z`. -/
+/-- *The Duistermaat–Heckman measure of the free locus over an open set of values.* Let a
+commutative Lie group {lean}`G` act properly on a Hausdorff second countable manifold {lean}`M` of
+dimension $`2N`, $`N = r + n`, with Hamiltonian torus data $`(\sigma, \mu)` and {lean}`σ`
+nondegenerate, and suppose that every element of {lean}`G` is an exponential. Let the $`R_i` be a
+basis of the period lattice $`\{\xi \mid \exp(2\pi \xi) = 1\}` and {lean}`B` the dual basis of
+$`\mathfrak{g}^*`, and let $`C \subseteq \mathfrak{g}^*` be open. Then there are a countable set
+$`T \subseteq M` and, for $`z \in T`, smooth families $`s(z)` of sections of the moment map over
+open sets $`U z \subseteq C \times \mathbb{R}^{2r}`, landing in free orbits and meeting every orbit
+at most once, and Borel sets $`W z \subseteq U z`, such that every point with trivial stabilizer and
+moment value in {lean}`C` is $`g \cdot s z p` with $`p \in W z` for exactly one $`z \in T`, and the
+pushforward along {lean}`μ` of the Liouville measure of these points is the sum over $`z \in T` of
+$`(2\pi)^n` times the image under $`(a, b) \mapsto \sum_j a_j B_j` of Lebesgue measure on
+$`\{(a, b) \mid (\sum_j a_j B_j, b) \in W(z)\}` weighted by the absolute value of the fibre volume
+density of $`s(z)`. -/
 theorem SmoothTwoForm.HamiltonianTorusData.exists_map_liouvilleMeasure_restrict_eq_sum
     [ProperSMul G M] [T2Space M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] [MeasurableSpace (StrongDual ℝ E)]

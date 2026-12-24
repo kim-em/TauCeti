@@ -12,86 +12,95 @@ import TauCeti.Topology.Algebra.Module.Alternating.Wedge.Pow.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Measure.Parametrization
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Duistermaat–Heckman formula for a free torus action
 
-Let a commutative Lie group `G` with Lie algebra `𝔤`, such as a torus, act smoothly on a manifold
-`M` with a two-form `σ`, preserving it, with moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Let `F` be a vector space, the model of a slice
-transverse to the orbits inside the levels of `μ`, and let `s : 𝔤* × F → M` be a *family of
-sections* of `μ` over an open set `U ⊆ 𝔤* × F`: a map, smooth on `U`, with `μ (s (c, y)) = c`.
-Its angle map, the **angle–slice map**
+Let a commutative Lie group $`G` with Lie algebra $`\mathfrak{g}`, such as a torus, act smoothly on
+a manifold $`M` with a two-form $`\sigma`, preserving it, with moment map
+$`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Let $`F` be a
+vector space, the model of a slice transverse to the orbits inside the levels of $`\mu`, and let
+$`s : \mathfrak{g}^* \times F \to M` be a *family of sections* of $`\mu` over an open set
+$`U \subseteq \mathfrak{g}^* \times F`: a map, smooth on $`U`, with $`\mu (s (c, y)) = c`. Its angle
+map, the *angle–slice map*
 
-`Φ_s(X, c, y) = exp X • s (c, y)`, for `(X, (c, y)) ∈ 𝔤 × U`
+$`\Phi_s(X, c, y) = \exp X \cdot s (c, y)`, for $`(X, (c, y)) \in \mathfrak{g} \times U`
 
-(`TauCeti.torusAngleMap` with parameter space `𝔤* × F`), sweeps every slice `y ↦ s (c, y)` of
-the level `μ⁻¹(c)` around by the group. When the action is free near the image, these are the
-coordinates in which the Duistermaat–Heckman measure `μ_* |σᴺ / N!|` is computed: angles along the
-orbits, the moment value `c`, and a slice of the reduced space `μ⁻¹(c) / G`.
+({name}`TauCeti.torusAngleMap` with parameter space $`\mathfrak{g}^* \times F`), sweeps every slice
+$`y \mapsto s (c, y)` of the level $`\mu^{-1}(c)` around by the group. When the action is free near
+the image, these are the coordinates in which the Duistermaat–Heckman measure
+$`\mu_* |\sigma^N / N!|` is computed: angles along the orbits, the moment value $`c`, and a slice of
+the reduced space $`\mu^{-1}(c) / G`.
 
-**The pairing with the orbits.** Since the orbits are isotropic and `μ ∘ Φ_s` is the projection to
-`c`, an orbit direction pairs with every vector by its action component:
+*The pairing with the orbits.* Since the orbits are isotropic and $`\mu \circ \Phi_s` is the
+projection to $`c`, an orbit direction pairs with every vector by its action component:
 
-`σ(Y_M, dΦ_s(Z, b, w)) = b Y`
+$`\sigma(Y_M, d\Phi_s(Z, b, w)) = b(Y)`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_fundamentalVectorField_mfderiv_torusAngleMap`),
-and `dΦ_s(Y, 0, 0) = Y_M` (`TauCeti.mfderiv_torusAngleMap_inl`). So in these coordinates `σ` is
-`∑ᵢ dXᵢ ∧ dcᵢ + β` for a two-form `β` with no `dXᵢ` component.
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.eval₂_fundamentalVectorField_mfderiv_torusAngleMap`),
+and $`d\Phi_s(Y, 0, 0) = Y_M` ({name}`TauCeti.mfderiv_torusAngleMap_inl`). So in these coordinates
+$`\sigma` is $`\sum_i dX_i \wedge dc_i + \beta` for a two-form $`\beta` with no $`dX_i` component.
 
-**The volume form.** Let `Rᵢ ∈ 𝔤` and `Dⱼ ∈ 𝔤*` be dual bases, `Dⱼ Rᵢ = δᵢⱼ`, of dimension `m`,
-and `t` a family of `n` pairs of vectors of `F`. On the frame consisting of the pairs
-`(Rᵢ, 0, 0), (0, Dᵢ, 0)` followed by the pairs `(0, 0, t)` (`TauCeti.torusSliceFrame`), the
-pullback of the symplectic volume form `σ ^ (n + m) / (n + m)!` is the value on `t` of the volume
-form `σ ^ n / n!` pulled back along the slice `y ↦ s (c, y)`:
+*The volume form.* Let $`R_i \in \mathfrak{g}` and $`D_j \in \mathfrak{g}^*` be dual bases,
+$`D_j R_i = \delta_{ij}`, of dimension $`m`, and $`t` a family of $`n` pairs of vectors of $`F`. On
+the frame consisting of the pairs $`(R_i, 0, 0), (0, D_i, 0)` followed by the pairs $`(0, 0, t)`
+({forward}`TauCeti.torusSliceFrame`), the pullback of the symplectic volume form
+$`\sigma^{n + m} / (n + m)!` is the value on $`t` of the volume form $`\sigma^n / n!` pulled back
+along the slice $`y \mapsto s (c, y)`:
 
-`(Φ_s^* (σ ^ (n + m) / (n + m)!))(R, D, t) = (s(c, ·)^* (σ ^ n / n!))(t)`
+$`(\Phi_s^* (\sigma^{n + m} / (n + m)!))(R, D, t) = (s(c, \cdot)^* (\sigma^n / n!))(t)`
 
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.volumeForm_mfderiv_torusSliceFrame`). Only the pairs
-`dXᵢ ∧ dcᵢ` and the slice part of `β` contribute to the top power
-(`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv`), and `G`
-preserves `σ`. The pullback along the slice is the reduced symplectic form of `μ⁻¹(c) / G` read in
-the slice, since the reduced form pulls back to the restriction of `σ` to the level.
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.volumeForm_mfderiv_torusSliceFrame`). Only the
+pairs $`dX_i \wedge dc_i` and the slice part of $`\beta` contribute to the top power
+({name}`ContinuousAlternatingMap.inv_factorial_mul_wedgePow_add_apply_finProdFinEquiv`), and $`G`
+preserves $`\sigma`. The pullback along the slice is the reduced symplectic form of
+$`\mu^{-1}(c) / G` read in the slice, since the reduced form pulls back to the restriction of
+$`\sigma` to the level.
 
-**The measure.** For bases `R` of `𝔤`, `D` of `𝔤*` and `t` of `F`, the frame is a basis of
-`𝔤 × 𝔤* × F` (`TauCeti.torusSliceBasis`). On an open set `W` of coordinates on which `Φ_s` is
-injective, the Liouville measure of `Φ_s(W)` is the image of the Haar measure of this basis
-weighted by the absolute value of the slice density (`TauCeti.SmoothTwoForm.sliceDensity`)
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_withDensity_restrict_torusAngleMap`), and the
-Duistermaat–Heckman measure of the part of `M` covered by `Φ_s(W)` is its image under
-`(X, c, y) ↦ c`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_restrict_liouvilleMeasure_image_torusAngleMap`).
-This is the local computation behind the Duistermaat–Heckman theorem for a free action. Since
-the density does not depend on the angles, integrating out a box of angles of volume `v`, a
-Fubini step not carried out here, leaves the density `v` times the reduced symplectic volume of
-the slice. For
-`F = 0` and `n = 0` the slice is a point, and the frame is the standard frame of the angle
-coordinates of a symplectic toric manifold, on which the volume form takes the value `1`.
+*The measure.* For bases $`R` of $`\mathfrak{g}`, $`D` of $`\mathfrak{g}^*` and $`t` of $`F`, the
+frame is a basis of $`\mathfrak{g} \times \mathfrak{g}^* \times F`
+({forward}`TauCeti.torusSliceBasis`). On an open set $`W` of coordinates on which $`\Phi_s` is
+injective, the Liouville measure of $`\Phi_s(W)` is the image of the Haar measure of this basis
+weighted by the absolute value of the slice density ({forward}`TauCeti.SmoothTwoForm.sliceDensity`)
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_withDensity_restrict_torusAngleMap`), and
+the Duistermaat–Heckman measure of the part of $`M` covered by $`\Phi_s(W)` is its image under
+$`(X, c, y) \mapsto c`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_restrict_liouvilleMeasure_image_torusAngleMap`).
+This is the local computation behind the Duistermaat–Heckman theorem for a free action. Since the
+density does not depend on the angles, integrating out a box of angles of volume $`v`, a Fubini step
+not carried out here, leaves the density $`v` times the reduced symplectic volume of the slice. For
+$`F = 0` and $`n = 0` the slice is a point, and the frame is the standard frame of the angle
+coordinates of a symplectic toric manifold, on which the volume form takes the value $`1`.
 
 ## Main definitions
 
-* `TauCeti.torusSliceFrame R D t`: the frame of `𝔤 × 𝔤* × F` made of the pairs
-  `(Rᵢ, 0, 0), (0, Dᵢ, 0)` followed by the pairs `(0, 0, t)`.
-* `TauCeti.torusSliceBasis m n R D t`: this frame as a basis, for bases `R`, `D` and `t`.
-* `TauCeti.SmoothTwoForm.sliceDensity σ s t`: the volume density of the slices of a family of
-  sections.
+* {forward}`TauCeti.torusSliceFrame` applied to $`R`, $`D` and $`t`: the frame of
+  $`\mathfrak{g} \times \mathfrak{g}^* \times F` made of the pairs $`(R_i, 0, 0), (0, D_i, 0)`
+  followed by the pairs $`(0, 0, t)`.
+* {forward}`TauCeti.torusSliceBasis` applied to $`m`, $`n`, $`R`, $`D` and $`t`: this frame as a
+  basis, for bases $`R`, $`D` and $`t`.
+* {forward}`TauCeti.SmoothTwoForm.sliceDensity` applied to $`\sigma`, $`s` and $`t`: the volume
+  density of the slices of a family of sections.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.volumeForm_mfderiv_torusSliceFrame`: the symplectic
-  volume form in angle–slice coordinates is the volume form of the slice.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_withDensity_restrict_torusAngleMap`: the
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.volumeForm_mfderiv_torusSliceFrame`: the
+  symplectic volume form in angle–slice coordinates is the volume form of the slice.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_withDensity_restrict_torusAngleMap`: the
   Liouville measure in angle–slice coordinates.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_restrict_liouvilleMeasure_image_torusAngleMap`:
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_restrict_liouvilleMeasure_image_torusAngleMap`:
   the Duistermaat–Heckman measure in angle–slice coordinates.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Progress in Mathematics 122, Birkhäuser, 1994, Chapter 2.
 -/
 
@@ -119,9 +128,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 variable {m n : ℕ}
 
-/-- The **angle–slice frame** of `𝔤 × 𝔤* × F`, a family of `n + m` pairs of vectors: for `i < m`
-the pair `(Rᵢ, 0, 0), (0, Dᵢ, 0)` of an angle and an action direction, and for `i = m + j` the
-pair `(0, 0, t (j, 0)), (0, 0, t (j, 1))` of slice directions. -/
+/-- The *angle–slice frame* of $`\mathfrak{g} \times \mathfrak{g}^* \times F`, a family of $`n + m`
+pairs of vectors: for $`i < m` the pair $`(R_i, 0, 0), (0, D_i, 0)` of an angle and an action
+direction, and for $`i = m + j` the pair $`(0, 0, t(j, 0)), (0, 0, t(j, 1))` of slice directions. -/
 def torusSliceFrame (R : Fin m → E) (D : Fin m → StrongDual ℝ E) (t : Fin n × Fin 2 → F)
     (p : Fin (n + m) × Fin 2) : E × (StrongDual ℝ E × F) :=
   if hp : (p.1 : ℕ) < m then
@@ -151,7 +160,7 @@ theorem torusSliceFrame_add (R : Fin m → E) (D : Fin m → StrongDual ℝ E)
   simp [torusSliceFrame]
 
 omit [FiniteDimensional ℝ E] [NormedSpace ℝ F] in
-/-- The action component of a vector of the angle–slice frame: `Dᵢ` on the action vectors and `0`
+/-- The action component of a vector of the angle–slice frame: $`D_i` on the action vectors and $`0`
 on the angle and slice vectors. -/
 theorem torusSliceFrame_snd_fst (R : Fin m → E) (D : Fin m → StrongDual ℝ E)
     (t : Fin n × Fin 2 → F) (j : Fin (n + m)) (k : Fin 2) :
@@ -160,8 +169,9 @@ theorem torusSliceFrame_snd_fst (R : Fin m → E) (D : Fin m → StrongDual ℝ 
   unfold torusSliceFrame
   split_ifs <;> rfl
 
-/-- The index equivalence of the angle–slice frame: the pair `i < m` corresponds to the `i`-th
-vectors of the bases of `𝔤` and `𝔤*`, and the pair `m + j` to the pair `j` of the slice basis. -/
+/-- The index equivalence of the angle–slice frame: the pair $`i < m` corresponds to the $`i`-th
+vectors of the bases of $`\mathfrak{g}` and $`\mathfrak{g}^*`, and the pair $`m + j` to the pair
+$`j` of the slice basis. -/
 def torusSliceFrameEquiv (m n : ℕ) :
     Fin (n + m) × Fin 2 ≃ Fin m ⊕ (Fin m ⊕ (Fin n × Fin 2)) where
   toFun p := if hp : (p.1 : ℕ) < m then
@@ -180,31 +190,31 @@ def torusSliceFrameEquiv (m n : ℕ) :
   right_inv := by
     rintro (i | i | ⟨j, k⟩) <;> simp
 
-/-- The index equivalence of the angle–slice frame sends an angle index `(i, 0)`, `i < m`, to the
-`i`-th vector of the basis of `𝔤`. -/
+/-- The index equivalence of the angle–slice frame sends an angle index $`(i, 0)`, $`i < m`, to the
+{lean}`i`-th vector of the basis of $`\mathfrak{g}`. -/
 theorem torusSliceFrameEquiv_apply_zero {i : Fin (n + m)} (hi : (i : ℕ) < m) :
     torusSliceFrameEquiv m n (i, 0) = .inl ⟨i, hi⟩ := by
   simp [torusSliceFrameEquiv, hi]
 
-/-- The index equivalence of the angle–slice frame sends an action index `(i, 1)`, `i < m`, to
-the `i`-th vector of the basis of `𝔤*`. -/
+/-- The index equivalence of the angle–slice frame sends an action index $`(i, 1)`, $`i < m`, to
+the {lean}`i`-th vector of the basis of $`\mathfrak{g}^*`. -/
 theorem torusSliceFrameEquiv_apply_one {i : Fin (n + m)} (hi : (i : ℕ) < m) :
     torusSliceFrameEquiv m n (i, 1) = .inr (.inl ⟨i, hi⟩) := by
   simp [torusSliceFrameEquiv, hi]
 
-/-- The index equivalence of the angle–slice frame sends a slice index `(m + j, k)` to the pair
-`(j, k)` of the slice basis. -/
+/-- The index equivalence of the angle–slice frame sends a slice index $`(m + j, k)` to the pair
+$`(j, k)` of the slice basis. -/
 @[simp]
 theorem torusSliceFrameEquiv_apply_add (j : Fin n) (k : Fin 2) :
     torusSliceFrameEquiv m n (⟨m + j, by omega⟩, k) = .inr (.inr (j, k)) := by
   simp [torusSliceFrameEquiv]
 
-/-- The inverse index equivalence of the angle–slice frame on the basis of `𝔤`. -/
+/-- The inverse index equivalence of the angle–slice frame on the basis of $`\mathfrak{g}`. -/
 @[simp]
 theorem torusSliceFrameEquiv_symm_apply_inl (i : Fin m) :
     (torusSliceFrameEquiv m n).symm (.inl i) = (⟨i, by omega⟩, 0) := (rfl)
 
-/-- The inverse index equivalence of the angle–slice frame on the basis of `𝔤*`. -/
+/-- The inverse index equivalence of the angle–slice frame on the basis of $`\mathfrak{g}^*`. -/
 @[simp]
 theorem torusSliceFrameEquiv_symm_apply_inr_inl (i : Fin m) :
     (torusSliceFrameEquiv m n).symm (.inr (.inl i)) = (⟨i, by omega⟩, 1) := (rfl)
@@ -216,7 +226,7 @@ theorem torusSliceFrameEquiv_symm_apply_inr_inr (j : Fin n) (k : Fin 2) :
 
 omit [FiniteDimensional ℝ E] in
 /-- The angle–slice frame is the product of the three bases, reindexed by
-`TauCeti.torusSliceFrameEquiv`. -/
+{name}`TauCeti.torusSliceFrameEquiv`. -/
 theorem torusSliceFrame_eq (R : Basis (Fin m) ℝ E) (D : Basis (Fin m) ℝ (StrongDual ℝ E))
     (t : Basis (Fin n × Fin 2) ℝ F) (p : Fin (n + m) × Fin 2) :
     torusSliceFrame R D t p = R.prod (D.prod t) (torusSliceFrameEquiv m n p) := by
@@ -229,9 +239,10 @@ theorem torusSliceFrame_eq (R : Basis (Fin m) ℝ E) (D : Basis (Fin m) ℝ (Str
   · simp
 
 variable (m n) in
-/-- The **angle–slice basis** of `𝔤 × 𝔤* × F` built from bases `R` of `𝔤`, `D` of `𝔤*` and `t` of
-`F`: the angle–slice frame `TauCeti.torusSliceFrame R D t`, listed in the interleaved order of
-`finProdFinEquiv`. -/
+/-- The *angle–slice basis* of $`\mathfrak{g} \times \mathfrak{g}^* \times F` built from bases
+{lean}`R` of $`\mathfrak{g}`, {lean}`D` of $`\mathfrak{g}^*` and {lean}`t` of {lean}`F`: the
+angle–slice frame {lean}`TauCeti.torusSliceFrame R D t`, listed in the interleaved order of
+{name}`finProdFinEquiv`. -/
 def torusSliceBasis (R : Basis (Fin m) ℝ E) (D : Basis (Fin m) ℝ (StrongDual ℝ E))
     (t : Basis (Fin n × Fin 2) ℝ F) : Basis (Fin (2 * (n + m))) ℝ (E × (StrongDual ℝ E × F)) :=
   ((R.prod (D.prod t)).reindex (torusSliceFrameEquiv m n).symm).reindex
@@ -252,18 +263,18 @@ namespace SmoothTwoForm
 
 variable (σ : SmoothTwoForm I' M) (s : StrongDual ℝ E × F → M) {n : ℕ} (t : Fin n × Fin 2 → F)
 
-/-- The **slice density** of a family `s : 𝔤* × F → M` at `(X, (c, y))`: the value on the `n`
-pairs of vectors `t` of the volume form `σ ^ n / n!` pulled back along the slice `y ↦ s (c, y)`.
-For a family of sections of a moment map whose slices are transverse to the orbits in the levels,
-this is the density of the reduced symplectic volume at level `c`, read through the slice. It does
-not depend on `X`. -/
+/-- The *slice density* of a family $`s : \mathfrak{g}^* \times F \to M` at $`(X, (c, y))`: the
+value on the {lean}`n` pairs of vectors {lean}`t` of the volume form $`\sigma^n / n!` pulled back
+along the slice $`y \mapsto s (c, y)`. For a family of sections of a moment map whose slices are
+transverse to the orbits in the levels, this is the density of the reduced symplectic volume at
+level $`c`, read through the slice. It does not depend on $`X`. -/
 def sliceDensity (p : E × (StrongDual ℝ E × F)) : ℝ :=
   TauCeti.mpullback 𝓘(ℝ, F) I' (fun y' ↦ s (p.2.1, y')) (σ.volumeForm n).val p.2.2
     (fun r ↦ t (finProdFinEquiv.symm (Fin.cast (Nat.mul_comm 2 n) r)))
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- The slice density at `(X, (c, y))` is the volume form `σ ^ n / n!` at `s (c, y)` on the
-images of `t` under the differential of the slice `y ↦ s (c, y)`. -/
+/-- The slice density at $`(X, (c, y))` is the volume form $`\sigma^n / n!` at {lean}`s (c, y)` on
+the images of {lean}`t` under the differential of the slice $`y \mapsto s (c, y)`. -/
 theorem sliceDensity_apply (X : E) (c : StrongDual ℝ E) (y : F) :
     σ.sliceDensity s t (X, (c, y)) =
       (σ.volumeForm n).val (s (c, y)) (fun r ↦ mfderiv 𝓘(ℝ, F) I' (fun y' ↦ s (c, y')) y
@@ -279,11 +290,13 @@ namespace SmoothTwoForm.HamiltonianTorusData
 variable {σ : SmoothTwoForm I' M} {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)}
   {s : StrongDual ℝ E × F → M} {U : Set (StrongDual ℝ E × F)}
 
-/-- **The symplectic volume form in angle–slice coordinates.** Let `s` be a family of sections of
-the moment map over an open set `U`, let `Rᵢ ∈ 𝔤` and `Dⱼ ∈ 𝔤*` be dual, `Dⱼ Rᵢ = δᵢⱼ`, and let
-`t` be `n` pairs of vectors of `F`. At `(X, (c, y))` with `(c, y) ∈ U`, the volume form
-`σ ^ (n + m) / (n + m)!` takes on the image of the angle–slice frame the value on `t` of the
-volume form `σ ^ n / n!` pulled back along the slice `y ↦ s (c, y)`, the slice density. -/
+/-- *The symplectic volume form in angle–slice coordinates.* Let {lean}`s` be a family of sections
+of the moment map over an open set {lean}`U`, let $`R_i \in \mathfrak{g}` and
+$`D_j \in \mathfrak{g}^*` be dual, $`D_j R_i = \delta_{ij}`, and let {lean}`t` be {lean}`n` pairs of
+vectors of {lean}`F`. At $`(X, (c, y))` with $`(c, y) \in U`, the volume form
+$`\sigma^{n + m} / (n + m)!` takes on the image of the angle–slice frame the value on {lean}`t` of
+the volume form $`\sigma^n / n!` pulled back along the slice $`y \mapsto s (c, y)`, the slice
+density. -/
 theorem volumeForm_mfderiv_torusSliceFrame (h : σ.HamiltonianTorusData μ) (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × F) I' ∞ s U)
     (hμs : ∀ q ∈ U, (LinearMap.toContinuousLinearMap (μ (s q)) : StrongDual ℝ E) = q.1)
@@ -350,12 +363,13 @@ theorem volumeForm_mfderiv_torusSliceFrame (h : σ.HamiltonianTorusData μ) (hU 
 variable [FiniteDimensional ℝ F] [MeasurableSpace M] [BorelSpace M] [T2Space M] [LindelofSpace M]
   [MeasurableSpace (E × (StrongDual ℝ E × F))] [BorelSpace (E × (StrongDual ℝ E × F))]
 
-/-- **The Liouville measure in angle–slice coordinates.** Let `s` be a family of sections of the
-moment map over an open set `U`, on a manifold of dimension `2 (n + m)`, let `R` and `D` be dual
-bases of `𝔤` and `𝔤*`, and let `t` be a basis of `F` indexed by `n` pairs. On an open set `W` of
-coordinates over `U` on which the angle–slice map is injective, it carries the Haar measure of
-the angle–slice basis (`TauCeti.torusSliceBasis`), weighted by the absolute value of the slice
-density, to the Liouville measure of its image. -/
+/-- *The Liouville measure in angle–slice coordinates.* Let {lean}`s` be a family of sections of the
+moment map over an open set {lean}`U`, on a manifold of dimension {lean}`2 * (n + m)`, let {lean}`R`
+and {lean}`D` be dual bases of $`\mathfrak{g}` and $`\mathfrak{g}^*`, and let {lean}`t` be a basis
+of {lean}`F` indexed by {lean}`n` pairs. On an open set {lean}`W` of coordinates over {lean}`U` on
+which the angle–slice map is injective, it carries the Haar measure of the angle–slice basis
+({name}`TauCeti.torusSliceBasis`), weighted by the absolute value of the slice density, to the
+Liouville measure of its image. -/
 theorem map_withDensity_restrict_torusAngleMap {m n : ℕ} [Fact (finrank ℝ E' = 2 * (n + m))]
     (h : σ.HamiltonianTorusData μ) (hU : IsOpen U)
     (hs : ContMDiffOn 𝓘(ℝ, StrongDual ℝ E × F) I' ∞ s U)
@@ -377,11 +391,11 @@ theorem map_withDensity_restrict_torusAngleMap {m n : ℕ} [Fact (finrank ℝ E'
   simp_rw [torusSliceBasis_apply,
     h.volumeForm_mfderiv_torusSliceFrame hU hs hμs R D hRD t (hWU _ hp)]
 
-/-- **The local Duistermaat–Heckman formula.** Under the hypotheses of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_withDensity_restrict_torusAngleMap`, the image
-under the moment map of the Liouville measure of the part of `M` covered by the angle–slice
-coordinates `W` is the image under `(X, (c, y)) ↦ c` of the Haar measure of the angle–slice basis,
-weighted by the absolute value of the slice density. -/
+/-- *The local Duistermaat–Heckman formula.* Under the hypotheses of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_withDensity_restrict_torusAngleMap`, the image
+under the moment map of the Liouville measure of the part of {lean}`M` covered by the angle–slice
+coordinates {lean}`W` is the image under $`(X, (c, y)) \mapsto c` of the Haar measure of the
+angle–slice basis, weighted by the absolute value of the slice density. -/
 theorem map_restrict_liouvilleMeasure_image_torusAngleMap {m n : ℕ}
     [Fact (finrank ℝ E' = 2 * (n + m))] [MeasurableSpace (StrongDual ℝ E)]
     [BorelSpace (StrongDual ℝ E)] (h : σ.HamiltonianTorusData μ) (hU : IsOpen U)

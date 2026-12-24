@@ -16,58 +16,63 @@ import TauCeti.Geometry.Manifold.GroupAction.Restrict
 import TauCeti.Geometry.Symplectic.Manifold.Opens
 import TauCeti.RepresentationTheory.Compact.Haar
 import TauCeti.Topology.Algebra.ConstMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant relative Moser theorem
 
-Let a compact group `G`, itself a smooth manifold, act smoothly on a boundaryless Hausdorff manifold
-`M`, modelled on a finite-dimensional space, preserving two closed two-forms `σ₀` and `σ₁`. Let `K`
-be an invariant compact set, and suppose that near `K` the difference `σ₁ - σ₀ = dβ` is exact, for a
-smooth one-form `β` vanishing along `K` which need not be invariant, and that the path
-`σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate along `K`. The **equivariant relative Moser
-theorem** (`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_eventually_mpullback_eq`)
-gives a diffeomorphism `Φ` of `M` which
+Let a compact group $`G`, itself a smooth manifold, act smoothly on a boundaryless Hausdorff
+manifold $`M`, modelled on a finite-dimensional space, preserving two closed two-forms $`\sigma_0`
+and $`\sigma_1`. Let $`K` be an invariant compact set, and suppose that near $`K` the difference
+$`\sigma_1 - \sigma_0 = d\beta` is exact, for a smooth one-form $`\beta` vanishing along $`K` which
+need not be invariant, and that the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is
+nondegenerate along $`K`. The *equivariant relative Moser theorem*
+({forward}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_eventually_mpullback_eq`) gives
+a diffeomorphism $`\Phi` of $`M` which
 
-* fixes every point of `K` and moves only the points of a compact set,
-* pulls `σ₁` back to `σ₀` on a neighbourhood of `K`,
-* has identity differential at each point of `K` along whose orbit `β` has zero first jet,
-* and commutes with the action: `Φ (a • x) = a • Φ x`.
+* fixes every point of $`K` and moves only the points of a compact set,
+* pulls $`\sigma_1` back to $`\sigma_0` on a neighbourhood of $`K`,
+* has identity differential at each point of $`K` along whose orbit $`\beta` has zero first jet,
+* and commutes with the action: $`\Phi (a \cdot x) = a \cdot \Phi x`.
 
 The proof makes every ingredient of Moser's argument invariant. The primitive is replaced by its
-average `β' = ∫ a^* β da` over the normalized Haar measure
-(`TauCeti.SmoothForm.measureAverage`), which is invariant, still vanishes along the invariant set
-`K`, keeps a zero first jet at a point when `β` has one along its orbit, and still satisfies
-`dβ' = σ₁ - σ₀` on the largest invariant open subset of the region where `dβ = σ₁ - σ₀`, since
-averaging commutes with `d` and fixes the invariant form `σ₁ - σ₀`. The Moser field is cut off
-by an invariant function
-(`IsCompact.exists_contMDiff_one_nhds_tsupport_subset_of_smul_mem`). The diffeomorphism given by
-Moser's theorem with a given primitive and cut-off
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff`) commutes with
-every diffeomorphism preserving these data, in particular with every element of `G`.
+average $`\beta' = \int a^* \beta \, da` over the normalized Haar measure
+({name}`TauCeti.SmoothForm.measureAverage`), which is invariant, still vanishes along the invariant
+set $`K`, keeps a zero first jet at a point when $`\beta` has one along its orbit, and still
+satisfies $`d\beta' = \sigma_1 - \sigma_0` on the largest invariant open subset of the region where
+$`d\beta = \sigma_1 - \sigma_0`, since averaging commutes with $`d` and fixes the invariant form
+$`\sigma_1 - \sigma_0`. The Moser field is cut off by an invariant function
+({name}`IsCompact.exists_contMDiff_one_nhds_tsupport_subset_of_smul_mem`). The diffeomorphism given
+by Moser's theorem with a given primitive and cut-off
+({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_cutoff`) commutes
+with every diffeomorphism preserving these data, in particular with every element of $`G`.
 
-Now let `f : Q → M` be a compact embedded submanifold with invariant image, such as a compact
-submanifold of fixed points, and let `M` be second countable. If `σ₀` and `σ₁` agree, as bilinear
-forms on the full tangent spaces of `M`, at every point of `f(Q)`, and `σ₀` is nondegenerate
-there, the **equivariant relative Moser theorem along a submanifold**
-(`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq`)
-gives a diffeomorphism `Φ` as above which fixes `f(Q)` pointwise, with identity differential at
-every point of `f(Q)`, and pulls `σ₁` back to `σ₀` on a neighbourhood of `f(Q)`. If only the
-pullbacks of `σ₀` and `σ₁` to `Q` agree, but the path `σ₀ + s (σ₁ - σ₀)` is nondegenerate along
-`f(Q)`, the same holds except that the differential of `Φ` is the identity only at the points where
-the two forms agree on the full ambient tangent space
-(`exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`).
+Now let $`f : Q \to M` be a compact embedded submanifold with invariant image, such as a compact
+submanifold of fixed points, and let $`M` be second countable. If $`\sigma_0` and $`\sigma_1` agree,
+as bilinear forms on the full tangent spaces of $`M`, at every point of $`f(Q)`, and $`\sigma_0` is
+nondegenerate there, the *equivariant relative Moser theorem along a submanifold*
+({forward}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq`)
+gives a diffeomorphism $`\Phi` as above which fixes $`f(Q)` pointwise, with identity differential at
+every point of $`f(Q)`, and pulls $`\sigma_1` back to $`\sigma_0` on a neighbourhood of $`f(Q)`. If
+only the pullbacks of $`\sigma_0` and $`\sigma_1` to $`Q` agree, but the path
+$`\sigma_0 + s (\sigma_1 - \sigma_0)` is nondegenerate along $`f(Q)`, the same holds except that the
+differential of $`\Phi` is the identity only at the points where the two forms agree on the full
+ambient tangent space
+({forward (full := TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq)}`exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`).
 So an invariant symplectic form near such a submanifold is determined, up to an equivariant
-diffeomorphism fixing the submanifold, by its values along it: it can be compared with any
-invariant closed form agreeing with it there, for instance a model form on an equivariant tubular
+diffeomorphism fixing the submanifold, by its values along it: it can be compared with any invariant
+closed form agreeing with it there, for instance a model form on an equivariant tubular
 neighbourhood of a compact submanifold of fixed points.
 
 The primitive comes from the relative Poincaré lemma
-(`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`), on a tubular neighbourhood `W`
-of `f(Q)` which need not be invariant. Moser's argument therefore runs on the largest invariant open
-subset `{x | ∀ a, a • x ∈ W}` of `W` (`TopologicalSpace.Opens.invariantCore`), open since `G` is
-compact, which still contains `f(Q)` and on which `G` still acts smoothly. The resulting compactly
-supported equivariant diffeomorphism of that open subset extends by the identity to an equivariant
-diffeomorphism of `M`.
+({name}`TauCeti.SmoothEmbedding.exists_isSmoothForm_relative_primitive`), on a tubular neighbourhood
+$`W` of $`f(Q)` which need not be invariant. Moser's argument therefore runs on the largest
+invariant open subset $`\{x \mid \forall a, a \cdot x \in W\}` of $`W`
+({name}`TopologicalSpace.Opens.invariantCore`), open since $`G` is compact, which still contains
+$`f(Q)` and on which $`G` still acts smoothly. The resulting compactly supported equivariant
+diffeomorphism of that open subset extends by the identity to an equivariant diffeomorphism of $`M`.
 
 Equivariant relative Moser theorems are the input of the equivariant normal forms of Hamiltonian
 group actions: near a fixed point (equivariant Darboux), along a submanifold of fixed points, and
@@ -75,20 +80,20 @@ along an orbit (the Marle–Guillemin–Sternberg local model).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_eventually_mpullback_eq`: the
+* {forward}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_eventually_mpullback_eq`: the
   equivariant relative Moser theorem along an invariant compact set, with a given primitive.
-* `exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`:
+* {forward (full := TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq)}`exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq`:
   the equivariant relative Moser theorem for invariant closed two-forms with equal pullbacks to a
   compact embedded submanifold with invariant image, joined by a path nondegenerate along it.
-* `TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq`:
+* {forward}`TauCeti.SmoothTwoForm.exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq`:
   the equivariant relative Moser theorem for invariant closed two-forms agreeing along such a
   submanifold, with identity differential along it.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Symplectic Techniques in Physics*, Cambridge University Press,
+* V. Guillemin and S. Sternberg, _Symplectic Techniques in Physics_, Cambridge University Press,
   1984, Section 22 (equivariant Moser and Darboux theorems).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 7.4 and Homework 21.
 -/
 
@@ -111,14 +116,15 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable (G IG) in
 include IG in
-/-- **The equivariant relative Moser theorem.** Let a compact Lie group `G` act smoothly on a
-boundaryless Hausdorff manifold, preserving closed two-forms `σ₀` and `σ₁`. Let `K` be an invariant
-compact set and `β` a smooth one-form, vanishing along `K`, with `dβ = σ₁ - σ₀` on an open
-neighbourhood `U` of `K`, and suppose the path `σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate
-along `K`. Then there is a diffeomorphism `Φ` which commutes with the action, fixes every point of
-`K`, moves only the points of a compact set and pulls `σ₁` back to `σ₀` on a neighbourhood of `K`.
-At each point of `K` along whose orbit `β` has zero first jet, the differential of `Φ` is the
-identity. -/
+/-- *The equivariant relative Moser theorem.* Let a compact Lie group {lean}`G` act smoothly on a
+boundaryless Hausdorff manifold, preserving closed two-forms {lean}`σ₀` and {lean}`σ₁`. Let
+{lean}`K` be an invariant compact set and {lean}`β` a smooth one-form, vanishing along {lean}`K`,
+with $`d\beta = \sigma_1 - \sigma_0` on an open neighbourhood {lean}`U` of {lean}`K`, and suppose
+the path $`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate along {lean}`K`.
+Then there is a diffeomorphism $`\Phi` which commutes with the action, fixes every point of
+{lean}`K`, moves only the points of a compact set and pulls {lean}`σ₁` back to {lean}`σ₀` on a
+neighbourhood of {lean}`K`. At each point of {lean}`K` along whose orbit {lean}`β` has zero first
+jet, the differential of $`\Phi` is the identity. -/
 theorem exists_equivariant_diffeomorph_fix_eventually_mpullback_eq {σ₀ σ₁ : SmoothTwoForm I M}
     (h₀ : σ₀.IsClosed) (h₁ : σ₁.IsClosed)
     (hG₀ : ∀ a : G, mpullback I I (a • ·) σ₀.val = σ₀.val)
@@ -170,10 +176,10 @@ theorem exists_equivariant_diffeomorph_fix_eventually_mpullback_eq {σ₀ σ₁ 
 
 variable (G IG) in
 include IG in
-/-- Moser's argument on the largest invariant open subset `U` of an open set `W`, with a primitive
-defined only on `U`: the compactly supported equivariant diffeomorphism of `U` given by the
-equivariant relative Moser theorem extends by the identity to an equivariant diffeomorphism of
-`M`. -/
+/-- Moser's argument on the largest invariant open subset $`U` of an open set {lean}`W`, with a
+primitive defined only on $`U`: the compactly supported equivariant diffeomorphism of $`U` given by
+the equivariant relative Moser theorem extends by the identity to an equivariant diffeomorphism of
+{lean}`M`. -/
 private theorem exists_equivariant_diffeomorph_of_opens [ContinuousSMul G M] (W : Opens M)
     {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ₀.IsClosed) (h₁ : σ₁.IsClosed)
     (hG₀ : ∀ a : G, mpullback I I (a • ·) σ₀.val = σ₀.val)
@@ -233,16 +239,17 @@ variable [SecondCountableTopology M]
 
 variable (G IG) in
 include IG in
-/-- **The equivariant relative Moser theorem for forms with equal pullbacks.** Let a compact Lie
-group `G` act smoothly on a boundaryless second-countable Hausdorff manifold `M`, preserving closed
-two-forms `σ₀` and `σ₁`, and let `f : Q → M` be a compact embedded submanifold whose image is
-invariant, such as a compact submanifold of fixed points. Suppose that the pullbacks of `σ₀` and
-`σ₁` along `f` agree and that the path `σ₀ + s (σ₁ - σ₀)`, `s ∈ [0, 1]`, is nondegenerate at every
-point of `f(Q)`. Then there is a diffeomorphism `Φ` of `M` which commutes with the action, fixes
-every point of `f(Q)`, moves only the points of a compact set, and pulls `σ₁` back to `σ₀` on a
-neighbourhood of `f(Q)`. Moreover `Φ` fixes to first order every point `f q` at which `σ₁` and `σ₀`
-agree as bilinear forms on the full ambient tangent space: its differential there is the
-identity. -/
+/-- *The equivariant relative Moser theorem for forms with equal pullbacks.* Let a compact Lie group
+{lean}`G` act smoothly on a boundaryless second-countable Hausdorff manifold {lean}`M`, preserving
+closed two-forms {lean}`σ₀` and {lean}`σ₁`, and let $`f : Q \to M` be a compact embedded submanifold
+whose image is invariant, such as a compact submanifold of fixed points. Suppose that the pullbacks
+of {lean}`σ₀` and {lean}`σ₁` along {lean}`f` agree and that the path
+$`\sigma_0 + s (\sigma_1 - \sigma_0)`, $`s \in [0, 1]`, is nondegenerate at every point of $`f(Q)`.
+Then there is a diffeomorphism $`\Phi` of {lean}`M` which commutes with the action, fixes every
+point of $`f(Q)`, moves only the points of a compact set, and pulls {lean}`σ₁` back to {lean}`σ₀` on
+a neighbourhood of $`f(Q)`. Moreover $`\Phi` fixes to first order every point $`f(q)` at which
+{lean}`σ₁` and {lean}`σ₀` agree as bilinear forms on the full ambient tangent space: its
+differential there is the identity. -/
 theorem exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_mpullback_eq
     (f : SmoothEmbedding J I ∞ Q M) (hfG : ∀ (a : G) (q : Q), a • f q ∈ range f)
     {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ₀.IsClosed) (h₁ : σ₁.IsClosed)
@@ -298,15 +305,15 @@ theorem exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq_of_
 
 variable (G IG) in
 include IG in
-/-- **The equivariant relative Moser theorem along a submanifold.** Let a compact Lie group `G`
-act smoothly on a boundaryless second-countable Hausdorff manifold `M`, preserving closed
-two-forms `σ₀` and `σ₁`, and let `f : Q → M` be a compact embedded submanifold whose image is
-invariant, such as a compact submanifold of fixed points. Suppose that `σ₀` and `σ₁` agree, as
-bilinear forms on the full tangent spaces of `M`, at every point of `f(Q)`, and that `σ₀` is
-nondegenerate along it. Then there is a diffeomorphism `Φ` of `M` which commutes with the action,
-fixes every point of `f(Q)`, moves only the points of a compact set and pulls `σ₁` back to `σ₀`
-on a neighbourhood of `f(Q)`. Its differential at every point of `f(Q)` is the identity of the
-full ambient tangent space. -/
+/-- *The equivariant relative Moser theorem along a submanifold.* Let a compact Lie group {lean}`G`
+act smoothly on a boundaryless second-countable Hausdorff manifold {lean}`M`, preserving closed
+two-forms {lean}`σ₀` and {lean}`σ₁`, and let $`f : Q \to M` be a compact embedded submanifold whose
+image is invariant, such as a compact submanifold of fixed points. Suppose that {lean}`σ₀` and
+{lean}`σ₁` agree, as bilinear forms on the full tangent spaces of {lean}`M`, at every point of
+$`f(Q)`, and that {lean}`σ₀` is nondegenerate along it. Then there is a diffeomorphism $`\Phi` of
+{lean}`M` which commutes with the action, fixes every point of $`f(Q)`, moves only the points of a
+compact set and pulls {lean}`σ₁` back to {lean}`σ₀` on a neighbourhood of $`f(Q)`. Its differential
+at every point of $`f(Q)` is the identity of the full ambient tangent space. -/
 theorem exists_equivariant_diffeomorph_fix_embedding_eventually_mpullback_eq
     (f : SmoothEmbedding J I ∞ Q M) (hfG : ∀ (a : G) (q : Q), a • f q ∈ range f)
     {σ₀ σ₁ : SmoothTwoForm I M} (h₀ : σ₀.IsClosed) (h₁ : σ₁.IsClosed)

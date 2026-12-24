@@ -10,47 +10,53 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Extension
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Polar
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pushing almost complex structures forward along partial diffeomorphisms
 
-A partial diffeomorphism `φ : M' → M` carries a smooth almost complex structure `J'` on `M'` to
-the endomorphism field
+A partial diffeomorphism $`\varphi : M' \to M` carries a smooth almost complex structure $`J'` on
+$`M'` to the endomorphism field
 
-`(φ_* J')_y = dφ_(φ⁻¹ y) ∘ J'_(φ⁻¹ y) ∘ d(φ⁻¹)_y`
+$`(\varphi_* J')_y = d\varphi_{\varphi^{-1}(y)} \circ J'_{\varphi^{-1}(y)} \circ d(\varphi^{-1})_y`
 
-on `M` (`PartialDiffeomorph.pushforwardEndomorphism`). The formula is total, but only its values
-on the target of `φ` are meaningful: there it is a smooth section of the tangent endomorphism
-bundle (`PartialDiffeomorph.contMDiffOn_pushforwardEndomorphism`) squaring to `-1`
-(`PartialDiffeomorph.pushforwardEndomorphism_apply_pushforwardEndomorphism`), and it is the unique
-field on the target making every differential of `φ` complex linear
-(`PartialDiffeomorph.pushforwardEndomorphism_mfderiv_apply` and
-`PartialDiffeomorph.eq_pushforwardEndomorphism_of_mfderiv_apply`). Where `φ` pulls a
-nondegenerate two-form `σ` on `M` back to forms compatible with `J'`, the pushed-forward field is
-compatible with `σ` (`PartialDiffeomorph.compatible_pushforwardAt`).
+on $`M` ({forward}`PartialDiffeomorph.pushforwardEndomorphism`). The formula is total, but only its
+values on the target of $`\varphi` are meaningful: there it is a smooth section of the tangent
+endomorphism bundle ({forward}`PartialDiffeomorph.contMDiffOn_pushforwardEndomorphism`) squaring to
+$`-1` ({forward}`PartialDiffeomorph.pushforwardEndomorphism_apply_pushforwardEndomorphism`), and it
+is the unique field on the target making every differential of $`\varphi` complex linear
+({forward}`PartialDiffeomorph.pushforwardEndomorphism_mfderiv_apply` and
+{forward}`PartialDiffeomorph.eq_pushforwardEndomorphism_of_mfderiv_apply`). Where $`\varphi` pulls a
+nondegenerate two-form $`\sigma` on $`M` back to forms compatible with $`J'`, the pushed-forward
+field is compatible with $`\sigma` ({forward}`PartialDiffeomorph.compatible_pushforwardAt`).
 
 Combined with the relative extension of compatible structures
-(`TauCeti.SmoothTwoForm.Compatible.exists_compatible_eqOn`), this gives a global smooth
-`σ`-compatible structure on `M` for which `φ` is pseudoholomorphic on any prescribed compact set
-where `φ` is symplectic (`PartialDiffeomorph.exists_compatible_mfderiv_apply_eq`). This is the
-relative extension of the pushed-forward standard structure from an embedded ball used in
-Gromov's proof of the nonsqueezing theorem.
+({name}`TauCeti.SmoothTwoForm.Compatible.exists_compatible_eqOn`), this gives a global smooth
+$`\sigma`-compatible structure on $`M` for which $`\varphi` is pseudoholomorphic on any prescribed
+compact set where $`\varphi` is symplectic
+({forward}`PartialDiffeomorph.exists_compatible_mfderiv_apply_eq`). This is the relative extension
+of the pushed-forward standard structure from an embedded ball used in Gromov's proof of the
+nonsqueezing theorem.
 
 ## Main results
 
-* `PartialDiffeomorph.pushforwardEndomorphism`: the field `dφ ∘ J' ∘ dφ⁻¹`.
-* `PartialDiffeomorph.pushforwardEndomorphism_mfderiv_apply`: `(φ_* J') ∘ dφ = dφ ∘ J'`.
-* `PartialDiffeomorph.eq_pushforwardEndomorphism_of_mfderiv_apply`: the intertwining identity
-  characterizes it on the target.
-* `PartialDiffeomorph.contMDiffOn_pushforwardEndomorphism`: it is smooth on the target.
-* `PartialDiffeomorph.exists_compatible_mfderiv_apply_eq`: the relative extension of the
+* {forward}`PartialDiffeomorph.pushforwardEndomorphism`: the field
+  $`d\varphi \circ J' \circ d\varphi^{-1}`.
+* {forward}`PartialDiffeomorph.pushforwardEndomorphism_mfderiv_apply`:
+  $`(\varphi_* J') \circ d\varphi = d\varphi \circ J'`.
+* {forward}`PartialDiffeomorph.eq_pushforwardEndomorphism_of_mfderiv_apply`: the intertwining
+  identity characterizes it on the target.
+* {forward}`PartialDiffeomorph.contMDiffOn_pushforwardEndomorphism`: it is smooth on the target.
+* {forward}`PartialDiffeomorph.exists_compatible_mfderiv_apply_eq`: the relative extension of the
   pushed-forward structure from a compact set to a global compatible structure.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 9.3 (the structure extending the pushed-forward standard structure on an embedded ball).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Section 4.1
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Section 4.1
   (relative existence of compatible almost complex structures).
 -/
 
@@ -70,9 +76,10 @@ variable {E H M E' H' M' : Type*}
   [TopologicalSpace M'] [ChartedSpace H' M'] [IsManifold I' ∞ M']
   (φ : PartialDiffeomorph I' I M' M ∞) (J' : SmoothAlmostComplexStructure I' M')
 
-/-- The endomorphism field `dφ_(φ⁻¹ y) ∘ J'_(φ⁻¹ y) ∘ d(φ⁻¹)_y` obtained by pushing an almost
-complex structure `J'` forward along a partial diffeomorphism `φ`. It is meaningful on the target
-of `φ`, where it is a smooth almost complex structure. -/
+/-- The endomorphism field
+$`d\varphi_{\varphi^{-1}(y)} \circ J'_{\varphi^{-1}(y)} \circ d(\varphi^{-1})_y` obtained by pushing
+an almost complex structure {lean}`J'` forward along a partial diffeomorphism {lean}`φ`. It is
+meaningful on the target of {lean}`φ`, where it is a smooth almost complex structure. -/
 def pushforwardEndomorphism (y : M) : TangentSpace I y →L[ℝ] TangentSpace I y :=
   mfderiv I' I φ (φ.symm y) ∘L J'.toEndomorphism (φ.symm y) ∘L mfderiv I I' φ.symm y
 
@@ -82,8 +89,8 @@ theorem pushforwardEndomorphism_apply (y : M) (v : TangentSpace I y) :
       mfderiv I' I φ (φ.symm y) (J' (φ.symm y) (mfderiv I I' φ.symm y v)) :=
   (rfl)
 
-/-- **The pushed-forward field makes `φ` complex linear**: on the source of `φ`,
-`(φ_* J')_(φ x) ∘ dφ_x = dφ_x ∘ J'_x`. -/
+/-- *The pushed-forward field makes {lean}`φ` complex linear*: on the source of {lean}`φ`,
+$`(\varphi_* J')_{\varphi(x)} \circ d\varphi_x = d\varphi_x \circ J'_x`. -/
 @[simp]
 theorem pushforwardEndomorphism_mfderiv_apply {x : M'} (hx : x ∈ φ.source)
     (v : TangentSpace I' x) :
@@ -96,7 +103,7 @@ theorem pushforwardEndomorphism_mfderiv_apply {x : M'} (hx : x ∈ φ.source)
     rfl
   exact key _ (φ.left_inv hx) v
 
-/-- On the target of `φ`, the pushed-forward field squares to `-1`. -/
+/-- On the target of {lean}`φ`, the pushed-forward field squares to $`-1`. -/
 theorem pushforwardEndomorphism_apply_pushforwardEndomorphism {y : M} (hy : y ∈ φ.target)
     (v : TangentSpace I y) :
     φ.pushforwardEndomorphism J' y (φ.pushforwardEndomorphism J' y v) = -v := by
@@ -104,8 +111,8 @@ theorem pushforwardEndomorphism_apply_pushforwardEndomorphism {y : M} (hy : y �
   obtain ⟨w, rfl⟩ := (φ.isInvertible_mfderiv (by simp) hx).surjective v
   simp [hx]
 
-/-- **Uniqueness of the pushed-forward field**: at a point `φ x` of the target, an endomorphism
-`A` with `A ∘ dφ_x = dφ_x ∘ J'_x` is `(φ_* J')_(φ x)`. -/
+/-- *Uniqueness of the pushed-forward field*: at a point {lean}`φ x` of the target, an endomorphism
+{lean}`A` with $`A \circ d\varphi_x = d\varphi_x \circ J'_x` is $`(\varphi_* J')_{\varphi(x)}`. -/
 theorem eq_pushforwardEndomorphism_of_mfderiv_apply {x : M'} (hx : x ∈ φ.source)
     {A : TangentSpace I (φ x) →L[ℝ] TangentSpace I (φ x)}
     (hA : ∀ v : TangentSpace I' x, A (mfderiv I' I φ x v) = mfderiv I' I φ x (J' x v)) :
@@ -114,15 +121,15 @@ theorem eq_pushforwardEndomorphism_of_mfderiv_apply {x : M'} (hx : x ∈ φ.sour
   obtain ⟨w, rfl⟩ := (φ.isInvertible_mfderiv (by simp) hx).surjective v
   rw [hA, pushforwardEndomorphism_mfderiv_apply φ J' hx]
 
-/-- The pushed-forward structure at a point of the target of `φ`, as an almost complex structure
-on the tangent space. -/
+/-- The pushed-forward structure at a point of the target of {lean}`φ`, as an almost complex
+structure on the tangent space. -/
 def pushforwardAt {y : M} (hy : y ∈ φ.target) : AlmostComplexStructure (TangentSpace I y) where
   toLinearMap := (φ.pushforwardEndomorphism J' y).toLinearMap
   square_neg := by
     ext v
     exact φ.pushforwardEndomorphism_apply_pushforwardEndomorphism J' hy v
 
-/-- The pushed-forward structure at `y` is the pushed-forward field at `y`. -/
+/-- The pushed-forward structure at {lean}`y` is the pushed-forward field at {lean}`y`. -/
 theorem pushforwardAt_toLinearMap {y : M} (hy : y ∈ φ.target) :
     (φ.pushforwardAt J' hy).toLinearMap = (φ.pushforwardEndomorphism J' y).toLinearMap :=
   (rfl)
@@ -133,9 +140,9 @@ theorem pushforwardAt_apply {y : M} (hy : y ∈ φ.target) (v : TangentSpace I y
     φ.pushforwardAt J' hy v = φ.pushforwardEndomorphism J' y v :=
   (rfl)
 
-/-- **Compatibility of the pushed-forward structure.** If the differential of `φ` at `x` pulls
-the two-form `σ` back to a form `τ` compatible with `J'_x`, then `σ` is compatible with the
-pushed-forward structure at `φ x`. -/
+/-- *Compatibility of the pushed-forward structure.* If the differential of {lean}`φ` at {lean}`x`
+pulls the two-form {lean}`σ` back to a form {lean}`τ` compatible with $`J'_x`, then {lean}`σ` is
+compatible with the pushed-forward structure at {lean}`φ x`. -/
 theorem compatible_pushforwardAt [IsManifold I ∞ M] {σ : SmoothTwoForm I M}
     (hσ : σ.IsNondegenerate) {x : M'} (hx : x ∈ φ.source)
     {τ : SymplecticForm (TangentSpace I' x)} (hτ : τ.Compatible (J'.almostComplexStructureAt x))
@@ -161,8 +168,9 @@ theorem compatible_pushforwardAt [IsManifold I ∞ M] {σ : SmoothTwoForm I M}
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] [IsManifold I ∞ M]
 
-/-- **The pushed-forward field is smooth on the target of `φ`**, as a section of the tangent
-endomorphism bundle. On total spaces it is the composite `Tφ ∘ J' ∘ T(φ⁻¹)` of tangent maps. -/
+/-- *The pushed-forward field is smooth on the target of {lean}`φ`*, as a section of the tangent
+endomorphism bundle. On total spaces it is the composite $`T\varphi \circ J' \circ T(\varphi^{-1})`
+of tangent maps. -/
 theorem contMDiffOn_pushforwardEndomorphism :
     ContMDiffOn I (I.prod 𝓘(ℝ, E →L[ℝ] E)) ∞
       (fun y ↦ TotalSpace.mk' (E →L[ℝ] E)
@@ -194,12 +202,14 @@ theorem contMDiffOn_pushforwardEndomorphism :
     rfl
   exact (key _ (φ.right_inv hp) _).symm
 
-/-- **Relative extension of a pushed-forward structure.** Let `φ : M' → M` be a partial
-diffeomorphism into a Hausdorff σ-compact manifold with a nondegenerate two-form `σ`, and let
-`W` be an open subset of the source on which `φ` pulls `σ` back to forms `τ x` compatible with a
-smooth almost complex structure `J'` on `M'`. For every compact `K ⊆ W` there is a smooth
-`σ`-compatible almost complex structure `J` on `M` for which `φ` is pseudoholomorphic at the
-points of `K`: `dφ_x ∘ J'_x = J_(φ x) ∘ dφ_x`. -/
+/-- *Relative extension of a pushed-forward structure.* Let $`\varphi : M' \to M` be a partial
+diffeomorphism into a Hausdorff σ-compact manifold with a nondegenerate two-form {lean}`σ`, and let
+{lean}`W` be an open subset of the source on which {lean}`φ` pulls {lean}`σ` back to forms $`\tau x`
+compatible with a smooth almost complex structure {lean}`J'` on {lean}`M'`. For every compact
+$`K \subseteq W` there is a smooth {lean}`σ`-compatible almost complex structure $`J` on {lean}`M`
+for which {lean}`φ` is pseudoholomorphic at the points of {lean}`K`:
+$`d\varphi_x \circ J'_x = J_{\varphi(x)} \circ d\varphi_x`.
+-/
 theorem exists_compatible_mfderiv_apply_eq [T2Space M] [SigmaCompactSpace M]
     {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate) {W : Set M'} (hW : IsOpen W)
     (hWs : W ⊆ φ.source) (τ : ∀ x : M', SymplecticForm (TangentSpace I' x))

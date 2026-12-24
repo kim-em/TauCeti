@@ -15,37 +15,38 @@ set_option doc.verso true
 # The radial function on the boundary collar of a Liouville domain
 
 Let $`W \subseteq M` be a Liouville domain ({name}`TauCeti.IsLiouvilleDomain`) for the form
-$`\omega` with primitive $`\alpha`, $`d\alpha = \omega`, and Liouville field $`Z`, $`\iota_Z \omega = \alpha`,
-and let $`\iota : S \to M` parametrize part of its boundary by a compact manifold. The boundary
-collar
+$`\omega` with primitive $`\alpha`, $`d\alpha = \omega`, and Liouville field $`Z`,
+$`\iota_Z \omega = \alpha`, and let $`\iota : S \to M` parametrize part of its boundary by a compact
+manifold. The boundary collar
 ({name}`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`) is
 the local flow map $`\Phi(t, s) = \varphi_t(\iota s)` of $`Z`, a diffeomorphism from
 $`(-\varepsilon, \varepsilon) \times S` onto an open neighbourhood $`U` of $`\iota(S)`. Its radial
 coordinate $`\rho = e^t \circ \Phi^{-1}` is a radial function of $`Z` on $`U`
 ({forward}`TauCeti.IsLiouvilleDomain.exists_collarRadialFunction`):
 
-* $`\rho` is smooth on $`U` and $`d\rho(Z) = \rho` there, since $`\rho(\varphi_u x) = e^u \rho(x)` for
-  small $`u`;
+* $`\rho` is smooth on $`U` and $`d\rho(Z) = \rho` there, since $`\rho(\varphi_u x) = e^u \rho(x)`
+  for small $`u`;
 * $`\rho = 1` on $`\iota(S)`, and a point of $`U` lies in $`W` exactly when $`\rho \le 1`, in the
   interior of $`W` exactly when $`\rho < 1`;
-* $`\rho` takes its values in $`(e^{-\varepsilon}, e^{\varepsilon})`, and each level $`\{\rho = c\}` of
-  $`U` is compact, the image of $`\{\log c\} \times S`, as is each band $`\{c \le \rho \le d\}` of $`U` with
-  $`e^{-\varepsilon} < c` and $`d < e^{\varepsilon}`, the image of $`[\log c, \log d] \times S`.
+* $`\rho` takes its values in $`(e^{-\varepsilon}, e^{\varepsilon})`, and each level $`\{\rho = c\}`
+  of $`U` is compact, the image of $`\{\log c\} \times S`, as is each band $`\{c \le \rho \le d\}`
+  of $`U` with $`e^{-\varepsilon} < c` and $`d < e^{\varepsilon}`, the image of
+  $`[\log c, \log d] \times S`.
 
 So the results on Hamiltonians that are functions of a radial function, in
 {module -checked}`TauCeti.Geometry.Symplectic.Liouville.RadialFunction`, apply on $`U`, on both
 sides of the boundary. For a Hamiltonian that is a function $`\varphi \circ \rho` on $`U`, its
 orbits meeting $`U` stay on the compact, hence closed, levels of $`\rho`
-({name (scope := "TauCeti.Geometry.Symplectic.Liouville.RadialFunction")}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`), and an orbit on the
-level $`c` has action $`c \varphi'(c) - \varphi(c)`
-({name (scope := "TauCeti.Geometry.Symplectic.Liouville.RadialFunction")}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`). This is
-the computation behind the Viterbo transfer map $`SH_*(W) \to SH_*(V)` of a Liouville subdomain
-$`V \subseteq W`: it is defined through Hamiltonians on the completion of $`W` that are functions of
-the radial coordinate of a collar of $`\partial V` inside $`W`, rising steeply across the collar,
-whose $`1`-periodic orbits on the collar are separated by these actions. Unlike the radial
-coordinate of the cylindrical end of a completion ({name}`TauCeti.liouvilleRadialCoordinate`), this
-one is defined near a boundary that may lie inside a larger symplectic manifold, and the Liouville
-field need not be complete.
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.RadialFunction")}`TauCeti.SmoothTwoForm.IsNondegenerate.mem_and_apply_eq_of_isMIntegralCurve`),
+and an orbit on the level $`c` has action $`c \varphi'(c) - \varphi(c)`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.RadialFunction")}`TauCeti.SmoothTwoForm.IsNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve`).
+This is the computation behind the Viterbo transfer map $`SH_*(W) \to SH_*(V)` of a Liouville
+subdomain $`V \subseteq W`: it is defined through Hamiltonians on the completion of $`W` that are
+functions of the radial coordinate of a collar of $`\partial V` inside $`W`, rising steeply across
+the collar, whose $`1`-periodic orbits on the collar are separated by these actions. Unlike the
+radial coordinate of the cylindrical end of a completion
+({name}`TauCeti.liouvilleRadialCoordinate`), this one is defined near a boundary that may lie inside
+a larger symplectic manifold, and the Liouville field need not be complete.
 
 ## Main results
 
@@ -106,8 +107,8 @@ omit [FiniteDimensional ℝ E'] [J.Boundaryless] [IsManifold J (⊤ : ℕ∞) S]
 include hs hΦ hD hv in
 /-- The radial coordinate $`\rho = e^t \circ \Phi^{-1}` of a collar
 $`\Phi(t, s) = \varphi_t(\iota s)` of the field {lean}`Z`, along whose trajectories {lean}`Φ` is
-defined, is a radial function of {lean}`Z`, $`d\rho(Z) = \rho`, since $`\rho(\varphi_u x) = e^u \rho(x)`
-for small $`u`. -/
+defined, is a radial function of {lean}`Z`, $`d\rho(Z) = \rho`, since
+$`\rho(\varphi_u x) = e^u \rho(x)` for small $`u`. -/
 private theorem mvfderiv_collarRadial_apply :
     ∀ x ∈ Φ.target,
       mvfderiv I (fun x ↦ Real.exp (Φ.symm x).1) x (Z x) = Real.exp (Φ.symm x).1 := by
@@ -187,9 +188,9 @@ smooth on $`U`, such that
 * $`d\rho(Z) = \rho` on $`U`, and $`\rho = 1` on $`\iota(S)`;
 * a point of $`U` lies in {lean}`W` exactly when $`\rho \le 1`, and in the interior of {lean}`W`
   exactly when $`\rho < 1`;
-* $`\rho` maps $`U` onto $`(e^{-\varepsilon}, e^{\varepsilon})`, and the part $`\{x \in U \mid \rho(x) = c\}` of
-  each of its levels is compact, as is each band {lean}`{x ∈ U | c ≤ ρ x ∧ ρ x ≤ d}` with
-  $`e^{-\varepsilon} < c` and $`d < e^{\varepsilon}`.
+* $`\rho` maps $`U` onto $`(e^{-\varepsilon}, e^{\varepsilon})`, and the part
+  $`\{x \in U \mid \rho(x) = c\}` of each of its levels is compact, as is each band
+  $`\{x \in U \mid c \le \rho(x) \le d\}` with $`e^{-\varepsilon} < c` and $`d < e^{\varepsilon}`.
 
 It is $`e^t \circ \Phi^{-1}` for the collar $`\Phi(t, s) = \varphi_t(\iota s)` of
 {name}`TauCeti.IsLiouvilleDomain.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`. -/

@@ -10,50 +10,54 @@ public import TauCeti.Geometry.Symplectic.Manifold.LiouvilleMeasure
 import TauCeti.Geometry.Manifold.Flow.Complete
 import TauCeti.Geometry.Symplectic.ExistsCompatible
 import TauCeti.Geometry.Symplectic.Liouville.Scaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville flows expand volume, and closed manifolds carry no exact symplectic form
 
-Let `σ` be a smooth two-form on a manifold of dimension `2 n` and `Z` a complete `C¹` Liouville
-vector field of `σ`, `L_Z σ = σ`, with flow `ψ`. The flow is conformally symplectic,
-`ψ_t^* σ = e^t σ`, so it multiplies the Liouville measure `|σⁿ / n!|` by `e^{n t}`: for every set
-`s`, the Liouville measure of `ψ_t(s)` is `e^{n t}` times that of `s`
-(`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_flowOf`). Since `ψ_t` is a bijection of the
-whole manifold, in positive dimension the total Liouville measure is then `0` or `∞`
-(`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_univ_eq_zero_or_eq_top`).
+Let $`\sigma` be a smooth two-form on a manifold of dimension $`2 n` and $`Z` a complete $`C^1`
+Liouville vector field of $`\sigma`, $`L_Z \sigma = \sigma`, with flow $`\psi`. The flow is
+conformally symplectic, $`\psi_t^* \sigma = e^t \sigma`, so it multiplies the Liouville measure
+$`|\sigma^n / n!|` by $`e^{n t}`: for every set $`s`, the Liouville measure of $`\psi_t(s)` is
+$`e^{n t}` times that of $`s`
+({forward}`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_flowOf`). Since $`\psi_t` is a
+bijection of the whole manifold, in positive dimension the total Liouville measure is then $`0` or
+$`\infty` ({forward}`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_univ_eq_zero_or_eq_top`).
 
 On a compact manifold without boundary every smooth vector field is complete, and for a
-nondegenerate two-form `σ` with a primitive `α`, `dα = σ`, the vector field `Z = (σ♭)⁻¹ α`
-contracting to `α` is a smooth Liouville vector field of `σ`. Its Liouville measure is finite, by
-compactness, and positive, by nondegeneracy. So a nonempty compact manifold without boundary, of
-positive dimension, carries no exact nondegenerate two-form
-(`TauCeti.SmoothTwoForm.IsNondegenerate.mextDeriv_ne`): an exact symplectic form forces
-`∫ σⁿ = 0`, which a nondegenerate form on a closed manifold cannot satisfy. The argument by the
-expanding flow replaces Stokes' theorem and needs no orientation.
+nondegenerate two-form $`\sigma` with a primitive $`\alpha`, $`d\alpha = \sigma`, the vector field
+$`Z = (\sigma^\flat)^{-1} \alpha` contracting to $`\alpha` is a smooth Liouville vector field of
+$`\sigma`. Its Liouville measure is finite, by compactness, and positive, by nondegeneracy. So a
+nonempty compact manifold without boundary, of positive dimension, carries no exact nondegenerate
+two-form ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mextDeriv_ne`): an exact symplectic form
+forces $`\int \sigma^n = 0`, which a nondegenerate form on a closed manifold cannot satisfy. The
+argument by the expanding flow replaces Stokes' theorem and needs no orientation.
 
 Restricted to an open subset, this shows that a nonempty Liouville domain is never open, so that
-its boundary is nonempty (`TauCeti.IsLiouvilleDomain.not_isOpen`); in particular a closed
-symplectic manifold is not a Liouville domain. In dimension `0` this fails: every finite discrete
-manifold is a Liouville domain in itself, with `σ = 0`, `α = 0` and a constant defining
+its boundary is nonempty ({forward}`TauCeti.IsLiouvilleDomain.not_isOpen`); in particular a closed
+symplectic manifold is not a Liouville domain. In dimension $`0` this fails: every finite discrete
+manifold is a Liouville domain in itself, with $`\sigma = 0`, $`\alpha = 0` and a constant defining
 function.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_flowOf`: the time-`t` map of a Liouville
-  flow multiplies the Liouville measure by `e^{n t}`.
-* `TauCeti.IsLiouvilleVectorField.liouvilleMeasure_univ_eq_zero_or_eq_top`: a manifold of positive
-  dimension with a complete Liouville vector field has Liouville volume `0` or `∞`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.mextDeriv_ne`: a nondegenerate two-form on a nonempty
-  closed manifold of positive dimension is not exact.
-* `TauCeti.IsLiouvilleDomain.not_isOpen`: a nonempty Liouville domain is not open, so it has
-  nonempty boundary; a closed symplectic manifold is not a Liouville domain.
+* {forward}`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_image_flowOf`: the time-$`t` map of a
+  Liouville flow multiplies the Liouville measure by $`e^{n t}`.
+* {forward}`TauCeti.IsLiouvilleVectorField.liouvilleMeasure_univ_eq_zero_or_eq_top`: a manifold of
+  positive dimension with a complete Liouville vector field has Liouville volume $`0` or $`\infty`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.mextDeriv_ne`: a nondegenerate two-form on a
+  nonempty closed manifold of positive dimension is not exact.
+* {forward}`TauCeti.IsLiouvilleDomain.not_isOpen`: a nonempty Liouville domain is not open, so it
+  has nonempty boundary; a closed symplectic manifold is not a Liouville domain.
 
 ## References
 
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
-  Chapter 3 (the volume form `ωⁿ / n!` of a symplectic manifold) and Section 3.5 (Liouville
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
+  Chapter 3 (the volume form $`\omega^n / n!` of a symplectic manifold) and Section 3.5 (Liouville
   vector fields and hypersurfaces of contact type).
-* K. Cieliebak, Y. Eliashberg, *From Stein to Weinstein and Back*, AMS Colloquium Publications 59,
+* K. Cieliebak, Y. Eliashberg, _From Stein to Weinstein and Back_, AMS Colloquium Publications 59,
   2012, Section 11.1 (Liouville domains).
 -/
 
@@ -81,10 +85,10 @@ variable [MeasurableSpace M] [BorelSpace M] [LindelofSpace M] {n : ℕ}
   (hZ : ContMDiff I I.tangent 1 (T% Z))
 include hZσ hc hZ
 
-/-- **A Liouville flow expands the Liouville measure.** Let `Z` be a complete `C¹` Liouville
-vector field of a smooth two-form `σ` on a manifold of dimension `2 n`, `L_Z σ = σ`, with flow
-`ψ`. Then for every set `s`, the Liouville measure of `ψ_t(s)` is `e^{n t}` times the Liouville
-measure of `s`. -/
+/-- *A Liouville flow expands the Liouville measure.* Let {lean}`Z` be a complete $`C^1` Liouville
+vector field of a smooth two-form {lean}`σ` on a manifold of dimension $`2 n`,
+$`L_Z \sigma = \sigma`, with flow $`\psi`. Then for every set {lean}`s`, the Liouville measure of
+$`\psi_t(s)` is $`e^{n t}` times the Liouville measure of {lean}`s`. -/
 theorem liouvilleMeasure_image_flowOf (t : ℝ) (s : Set M) :
     σ.liouvilleMeasure n (flowOf Z t '' s) =
       ENNReal.ofReal (Real.exp (n * t)) * σ.liouvilleMeasure n s := by
@@ -104,9 +108,9 @@ theorem liouvilleMeasure_image_flowOf (t : ℝ) (s : Set M) :
   -- What remains is the scalar identity `|e^t|^n = e^{n t}`.
   simp [abs_of_pos (Real.exp_pos t), ← Real.exp_natCast_mul]
 
-/-- **A manifold with a complete Liouville vector field has Liouville volume `0` or `∞`.** In
-positive dimension `2 n`, the time-one map of the flow of a complete `C¹` Liouville vector field
-of `σ` is a bijection of the manifold multiplying the Liouville measure by `eⁿ ≠ 1`. -/
+/-- *A manifold with a complete Liouville vector field has Liouville volume $`0` or $`\infty`.* In
+positive dimension $`2 n`, the time-one map of the flow of a complete $`C^1` Liouville vector field
+of {lean}`σ` is a bijection of the manifold multiplying the Liouville measure by $`e^n \ne 1`. -/
 theorem liouvilleMeasure_univ_eq_zero_or_eq_top (hn : n ≠ 0) :
     σ.liouvilleMeasure n univ = 0 ∨ σ.liouvilleMeasure n univ = ⊤ := by
   have himage : flowOf Z 1 '' univ = univ := by
@@ -128,11 +132,11 @@ end IsLiouvilleVectorField
 
 namespace SmoothTwoForm
 
-/-- **A closed manifold carries no exact symplectic form.** On a nonempty compact manifold
-without boundary, of positive dimension, no nondegenerate two-form `σ` has a primitive: for every
-smooth one-form `α`, `dα ≠ σ`. Otherwise the vector field `(σ♭)⁻¹ α`, complete by compactness,
-would be a Liouville vector field of `σ`, and its flow would expand the finite positive Liouville
-volume of the manifold. -/
+/-- *A closed manifold carries no exact symplectic form.* On a nonempty compact manifold without
+boundary, of positive dimension, no nondegenerate two-form {lean}`σ` has a primitive: for every
+smooth one-form {lean}`α`, $`d\alpha \ne \sigma`. Otherwise the vector field
+$`(\sigma^\flat)^{-1} \alpha`, complete by compactness, would be a Liouville vector field of
+{lean}`σ`, and its flow would expand the finite positive Liouville volume of the manifold. -/
 theorem IsNondegenerate.mextDeriv_ne [CompactSpace M] [Nonempty M] [Nontrivial E]
     (h : σ.IsNondegenerate) (α : SmoothForm I M ℝ 1) : mextDeriv α.val ≠ σ.val := by
   intro hα
@@ -167,12 +171,12 @@ end SmoothTwoForm
 
 namespace IsLiouvilleDomain
 
-/-- **A nonempty Liouville domain is not open**, so its boundary is nonempty: in a manifold
-without boundary, of positive dimension, an open Liouville domain `W` would be a nonempty
-compact manifold without boundary carrying the exact nondegenerate form `σ = dα`. Taking `W` to
-be the whole manifold, a closed symplectic manifold is not a Liouville domain. In dimension `0`
-the statement fails: every finite discrete manifold is a Liouville domain in itself, with
-`σ = 0`, `α = 0` and a constant defining function. -/
+/-- *A nonempty Liouville domain is not open*, so its boundary is nonempty: in a manifold without
+boundary, of positive dimension, an open Liouville domain {lean}`W` would be a nonempty compact
+manifold without boundary carrying the exact nondegenerate form $`\sigma = d\alpha`. Taking
+{lean}`W` to be the whole manifold, a closed symplectic manifold is not a Liouville domain. In
+dimension $`0` the statement fails: every finite discrete manifold is a Liouville domain in itself,
+with $`\sigma = 0`, $`\alpha = 0` and a constant defining function. -/
 theorem not_isOpen [Nontrivial E] {α : SmoothForm I M ℝ 1} {W : Set M}
     (h : IsLiouvilleDomain σ α W) (hW : W.Nonempty) : ¬ IsOpen W := by
   intro ho

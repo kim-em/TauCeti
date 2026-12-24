@@ -12,75 +12,81 @@ public import TauCeti.Geometry.Manifold.VectorBundle.ComplexStructure
 public import TauCeti.Topology.VectorBundle.Complex.Structure.Prod
 public import TauCeti.Topology.VectorBundle.Orientation.Complex.FirstChernClass.Additive
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent and normal bundles of a pseudoholomorphic embedding
 
-Let `f : M → N` be a pseudoholomorphic embedding of an almost complex manifold `(M, j)` into an
-almost complex manifold `(N, J)`, for instance an embedded `J`-holomorphic curve `C` in an almost
-complex four-manifold. Its tangent spaces are `J`-invariant, so `J` descends to a complex structure
-`J_N` on the intrinsic normal bundle `N_f = f^* TN / df(TM)`
-(`TauCeti.SmoothEmbedding.normalComplexStructure`). This file shows that the restricted tangent
-bundle splits as a sum of complex vector bundles,
+Let $`f : M \to N` be a pseudoholomorphic embedding of an almost complex manifold $`(M, j)` into an
+almost complex manifold $`(N, J)`, for instance an embedded $`J`-holomorphic curve $`C` in an almost
+complex four-manifold. Its tangent spaces are $`J`-invariant, so $`J` descends to a complex
+structure $`J_N` on the intrinsic normal bundle $`N_f = f^* TN / df(TM)`
+({name}`TauCeti.SmoothEmbedding.normalComplexStructure`). This file shows that the restricted
+tangent bundle splits as a sum of complex vector bundles,
 
-`f^* (TN, J) ≃ (TM, j) ⊕ (N_f, J_N)`,
+$`f^* (TN, J) \simeq (TM, j) \oplus (N_f, J_N)`,
 
-and derives the corresponding identity of first Chern classes in `H²(M; ℤ)`.
+and derives the corresponding identity of first Chern classes in $`H^2(M; \mathbb{Z})`.
 
-**The splitting.** For a Riemannian metric on `TN`, every normal class `ν ∈ N_f` has a unique
-representative `r(ν)` orthogonal to `df(TM)` (`TauCeti.SmoothEmbedding.normalRepresentative`), and
+*The splitting.* For a Riemannian metric on $`TN`, every normal class $`\nu \in N_f` has a unique
+representative $`r(\nu)` orthogonal to $`df(TM)`
+({name}`TauCeti.SmoothEmbedding.normalRepresentative`), and
 
-`(v, ν) ↦ df_x v + r(ν)`
+$`(v, \nu) \mapsto df_x v + r(\nu)`
 
-is a real linear isomorphism `T_x M × (N_f)_x ≃ T_(f x) N`
-(`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`), the orthogonal splitting of the exact sequence
-`0 → TM → f^* TN → N_f → 0`. When `J` is orthogonal for the metric, the orthogonal complement of
-the `J`-invariant subspace `df(TM)` is `J`-invariant, so `r ∘ J_N = J ∘ r`, while the
-Cauchy–Riemann equation gives `df ∘ j = J ∘ df`. So the splitting intertwines `j × J_N` with `J`
-(`TauCeti.SmoothEmbedding.tangentProdNormalEquiv_apply_commute`) and is a complex linear
-isomorphism of fibres (`TauCeti.SmoothEmbedding.tangentProdNormalComplexEquiv`). It is continuous
-on total spaces (`TauCeti.SmoothEmbedding.continuous_tangentProdNormalComplexEquiv`), because the
-tangent map of `f` and the orthogonal representatives are.
+is a real linear isomorphism $`T_x M \times (N_f)_x \simeq T_{f x} N`
+({name}`TauCeti.SmoothEmbedding.tangentProdNormalEquiv`), the orthogonal splitting of the exact
+sequence $`0 \to TM \to f^* TN \to N_f \to 0`. When $`J` is orthogonal for the metric, the
+orthogonal complement of the $`J`-invariant subspace $`df(TM)` is $`J`-invariant, so
+$`r \circ J_N = J \circ r`, while the Cauchy–Riemann equation gives $`df \circ j = J \circ df`. So
+the splitting intertwines $`j \times J_N` with $`J`
+({name}`TauCeti.SmoothEmbedding.tangentProdNormalEquiv_apply_commute`) and is a complex linear
+isomorphism of fibres ({forward}`TauCeti.SmoothEmbedding.tangentProdNormalComplexEquiv`). It is
+continuous on total spaces
+({forward}`TauCeti.SmoothEmbedding.continuous_tangentProdNormalComplexEquiv`), because the tangent
+map of $`f` and the orthogonal representatives are.
 
-**First Chern classes.** Metrics for which `J` is orthogonal exist on a Hausdorff σ-compact `N`
-(`TauCeti.SmoothAlmostComplexStructure.exists_contMDiffRiemannianMetric_compatible`). By
+*First Chern classes.* Metrics for which $`J` is orthogonal exist on a Hausdorff σ-compact $`N`
+({name}`TauCeti.SmoothAlmostComplexStructure.exists_contMDiffRiemannianMetric_compatible`). By
 naturality of the first Chern class under complex linear bundle maps,
 
-`c₁((TM, j) ⊕ (N_f, J_N)) = f^* c₁(TN, J)`
+$`c_1((TM, j) \oplus (N_f, J_N)) = f^* c_1(TN, J)`
 
-(`TauCeti.SmoothEmbedding.firstChernClass_prod_normal_eq_singularCohomologyMap`), with no
-condition on the dimension of `M`. The Whitney sum formula (`TauCeti.firstChernClass_prod_eq_add`)
-splits the left side:
+({forward}`TauCeti.SmoothEmbedding.firstChernClass_prod_normal_eq_singularCohomologyMap`), with no
+condition on the dimension of $`M`. The Whitney sum formula
+({name}`TauCeti.firstChernClass_prod_eq_add`) splits the left side:
 
-`c₁(TM, j) + c₁(N_f, J_N) = f^* c₁(TN, J)`
+$`c_1(TM, j) + c_1(N_f, J_N) = f^* c_1(TN, J)`
 
-(`TauCeti.SmoothEmbedding.firstChernClass_add_firstChernClass_normal_eq_singularCohomologyMap`).
+({forward}`TauCeti.SmoothEmbedding.firstChernClass_add_firstChernClass_normal_eq_singularCohomologyMap`).
 This is the identity of characteristic classes behind the adjunction formula for an embedded
-pseudoholomorphic curve `C` of genus `g` in a symplectic four-manifold with canonical class `κ`:
-evaluated on the fundamental class of `C`, its left side is `(2 - 2g) + C · C` and its right side
-is `-κ · C`. The evaluation of the tangent term is
-`TauCeti.SmoothEmbedding.evalFundamentalClass_firstChernClass_eq_eulerChar_add_normal`; the
-identification of the normal term with `C · C` is not made there.
+pseudoholomorphic curve $`C` of genus $`g` in a symplectic four-manifold with canonical class
+$`\kappa`: evaluated on the fundamental class of $`C`, its left side is $`(2 - 2g) + C \cdot C` and
+its right side is $`-\kappa \cdot C`. The evaluation of the tangent term is
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.NormalBundle.Adjunction")}`TauCeti.SmoothEmbedding.evalFundamentalClass_firstChernClass_eq_eulerChar_add_normal`;
+the identification of the normal term with $`C \cdot C` is not made there.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.tangentProdNormalComplexEquiv`: the same splitting as a complex linear
-  isomorphism of the fibres of `(TM, j) ⊕ (N_f, J_N)` and `f^* (TN, J)`.
+* {forward}`TauCeti.SmoothEmbedding.tangentProdNormalComplexEquiv`: the same splitting as a complex
+  linear isomorphism of the fibres of $`(TM, j) \oplus (N_f, J_N)` and $`f^* (TN, J)`.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.continuous_tangentProdNormalComplexEquiv`: the complex splitting is
-  continuous on total spaces.
-* `TauCeti.SmoothEmbedding.firstChernClass_prod_normal_eq_singularCohomologyMap`:
-  `c₁((TM, j) ⊕ (N_f, J_N)) = f^* c₁(TN, J)`.
-* `TauCeti.SmoothEmbedding.firstChernClass_add_firstChernClass_normal_eq_singularCohomologyMap`:
-  `c₁(TM, j) + c₁(N_f, J_N) = f^* c₁(TN, J)`.
+* {forward}`TauCeti.SmoothEmbedding.continuous_tangentProdNormalComplexEquiv`: the complex splitting
+  is continuous on total spaces.
+* {forward}`TauCeti.SmoothEmbedding.firstChernClass_prod_normal_eq_singularCohomologyMap`:
+  $`c_1((TM, j) \oplus (N_f, J_N)) = f^* c_1(TN, J)`.
+* {forward}`TauCeti.SmoothEmbedding.firstChernClass_add_firstChernClass_normal_eq_singularCohomologyMap`:
+  $`c_1(TM, j) + c_1(N_f, J_N) = f^* c_1(TN, J)`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Section 2.6 (the adjunction formula).
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (naturality and the Whitney sum formula for Chern classes).
 -/
 
@@ -114,10 +120,10 @@ section Metric
 variable [RiemannianBundle (fun y : N ↦ TangentSpace I' y)]
   (hJg : ∀ y (v w : TangentSpace I' y), inner ℝ (J y v) (J y w) = inner ℝ v w)
 
-/-- **The complex splitting of the restricted tangent bundle of a pseudoholomorphic embedding**:
-for a metric on `TN` for which `J` is orthogonal, the orthogonal splitting
-`(v, ν) ↦ df_x v + r(ν)` as a complex linear isomorphism from the fibre of
-`(TM, j) ⊕ (N_f, J_N)` at `x` to the fibre of `(TN, J)` at `f x`. -/
+/-- *The complex splitting of the restricted tangent bundle of a pseudoholomorphic embedding*:
+for a metric on $`TN` for which {lean}`J` is orthogonal, the orthogonal splitting
+$`(v, \nu) \mapsto df_x v + r(\nu)` as a complex linear isomorphism from the fibre of
+$`(TM, j) \oplus (N_f, J_N)` at {lean}`x` to the fibre of $`(TN, J)` at {lean}`f x`. -/
 def tangentProdNormalComplexEquiv (x : M) :
     letI := f.normalSpaceFiberBundle hn hdim
     letI := f.normalSpaceVectorBundle hn hdim
@@ -133,7 +139,8 @@ def tangentProdNormalComplexEquiv (x : M) :
         SmoothAlmostComplexStructure.toContMDiff_apply, normalComplexStructure_apply] using
         tangentProdNormalEquiv_apply_commute (hf.isPseudoholomorphicAt x) (hJg (f x)) (v, ν)) x
 
-/-- The complex splitting is `(v, ν) ↦ df_x v + r(ν)` on the underlying tangent vectors. -/
+/-- The complex splitting is $`(v, \nu) \mapsto df_x v + r(\nu)` on the underlying tangent vectors.
+-/
 @[simp]
 theorem fiberEquiv_tangentProdNormalComplexEquiv (x : M)
     (p : (j.toContMDiff k).toContinuousComplexStructure.Fiber x ×
@@ -163,8 +170,8 @@ variable [IsContMDiffRiemannianBundle I' 0 V (fun y : N ↦ TangentSpace I' y)]
   (G' : Type*) [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
   [Fact (finrank ℝ V = 2 * finrank ℂ G')]
 
-/-- The complex splitting is continuous on total spaces, from `(TM, j) ⊕ (N_f, J_N)` to
-`(TN, J)` over `f`, for a continuous metric on `TN` and any complex model fibres. -/
+/-- The complex splitting is continuous on total spaces, from $`(TM, j) \oplus (N_f, J_N)` to
+$`(TN, J)` over {lean}`f`, for a continuous metric on $`TN` and any complex model fibres. -/
 theorem continuous_tangentProdNormalComplexEquiv :
     letI := f.normalSpaceFiberBundle hn hdim
     letI := f.normalSpaceVectorBundle hn hdim
@@ -200,9 +207,10 @@ variable [T2Space N] [SigmaCompactSpace N]
   (G' : Type*) [NormedAddCommGroup G'] [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
   [Fact (finrank ℝ V = 2 * finrank ℂ G')]
 
-/-- **The first Chern class of the restricted tangent bundle of a pseudoholomorphic embedding**:
-for a pseudoholomorphic embedding `f : (M, j) → (N, J)` into a Hausdorff σ-compact manifold,
-`c₁((TM, j) ⊕ (N_f, J_N)) = f^* c₁(TN, J)` in `H²(M; ℤ)`, for any complex model fibres. -/
+/-- *The first Chern class of the restricted tangent bundle of a pseudoholomorphic embedding*: for a
+pseudoholomorphic embedding $`f : (M, j) \to (N, J)` into a Hausdorff σ-compact manifold,
+$`c_1((TM, j) \oplus (N_f, J_N)) = f^* c_1(TN, J)` in $`H^2(M; \mathbb{Z})`, for any complex model
+fibres. -/
 theorem firstChernClass_prod_normal_eq_singularCohomologyMap :
     letI := f.normalSpaceFiberBundle hn hdim
     letI := f.normalSpaceVectorBundle hn hdim
@@ -220,9 +228,10 @@ theorem firstChernClass_prod_normal_eq_singularCohomologyMap :
   exact firstChernClass_eq_singularCohomologyMap_of_fiberwise
     (continuous_tangentProdNormalComplexEquiv hn hdim hf hg G₁ G₂ G')
 
-/-- **Tangent and normal first Chern classes of a pseudoholomorphic embedding.** For a
-pseudoholomorphic embedding `f : (M, j) → (N, J)` into a Hausdorff σ-compact manifold, such as an
-embedded pseudoholomorphic curve, `c₁(TM, j) + c₁(N_f, J_N) = f^* c₁(TN, J)` in `H²(M; ℤ)`. -/
+/-- *Tangent and normal first Chern classes of a pseudoholomorphic embedding.* For a
+pseudoholomorphic embedding $`f : (M, j) \to (N, J)` into a Hausdorff σ-compact manifold, such as an
+embedded pseudoholomorphic curve, $`c_1(TM, j) + c_1(N_f, J_N) = f^* c_1(TN, J)` in
+$`H^2(M; \mathbb{Z})`. -/
 theorem firstChernClass_add_firstChernClass_normal_eq_singularCohomologyMap :
     letI := f.normalSpaceFiberBundle hn hdim
     letI := f.normalSpaceVectorBundle hn hdim

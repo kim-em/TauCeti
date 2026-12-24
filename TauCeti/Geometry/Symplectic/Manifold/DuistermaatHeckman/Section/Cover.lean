@@ -8,66 +8,72 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.Density
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.LocallyFree
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman density over a countable family of sections
 
-Let a connected commutative Lie group `G`, such as a torus, with `n = dim G`, act smoothly on a
-manifold `M` of dimension `2 (r + n)`, preserving a two-form `σ`, with moment map `μ : M → 𝔤*`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Over the saturation of one section
-`s : 𝔤* × ℝ^{2r} → M` of the moment map, whose slices `b ↦ s (c, b)` are read in manifolds `X_c`
-with two-forms `τ_c` by maps `q_c`, the Duistermaat–Heckman measure has density `(2π)ⁿ` times the
-volume `|τ_c^r / r!|` of the slice image
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`). A
+Let a connected commutative Lie group $`G`, such as a torus, with $`n = \dim G`, act smoothly on a
+manifold $`M` of dimension $`2(r + n)`, preserving a two-form $`\sigma`, with moment map
+$`\mu : M \to \mathfrak{g}^*` ({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData`). Over the
+saturation of one section $`s : \mathfrak{g}^* \times \mathbb{R}^{2r} \to M` of the moment map,
+whose slices $`b \mapsto s (c, b)` are read in manifolds $`X_c` with two-forms $`\tau_c` by maps
+$`q_c`, the Duistermaat–Heckman measure has density $`(2\pi)^n` times the volume $`|\tau_c^r / r!|`
+of the slice image
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`). A
 single section rarely meets every orbit over a set of values: the reduced spaces need several
 charts. This file glues countably many sections.
 
-Let `s_i`, for `i` in a countable index type `ι`, be sections over open sets `U_i`, each with free
-orbits and meeting every orbit at most once, and let `q_{i,c}`, given whenever the slice domain
-`V_{i,c} = {b | (c, b) ∈ U_i}` is nonempty (so `X_c` may be empty at levels no section reaches),
-read the slices of `s_i` in the same `X_c`, compatibly with the orbits: two slice points of the
-level `c` have the same image in `X_c` exactly when they lie on the same orbit. This is the
-situation of the reduced spaces `X_c = μ⁻¹(c) / G` with `q_{i,c} = π ∘ s_i (c, ·)` for the orbit
-projection `π`. Then the Duistermaat–Heckman measure of the union of the saturations has density
-`(2π)ⁿ` times the volume of the union of the slice images `⋃ᵢ q_{i,c}(V_{i,c})`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity`).
-When the slice images cover every `X_c`, the Duistermaat–Heckman measure of the union of the
-saturations has density `(2π)ⁿ` times the total volume of `X_c`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity_univ`).
-This is the reduced-volume form of the density on the union of the saturations. For a proper
-action and a nondegenerate `σ`, countably many sections whose saturations are exactly the free
-points over an open set of values exist
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`).
-Read in the reduced spaces `X_c = μ⁻¹(c) / G`, the statement becomes the theorem of Duistermaat
-and Heckman that over values with free action the density of the Duistermaat–Heckman measure is
-`(2π)ⁿ` times the reduced volume; that reading, a family of manifold structures on the reduced
-spaces indexed by the values, is not set up here.
+Let $`s_i`, for $`i` in a countable index type $`\iota`, be sections over open sets $`U_i`, each
+with free orbits and meeting every orbit at most once, and let $`q_{i,c}`, given whenever the slice
+domain $`V_{i,c} = \{b \mid (c, b) \in U_i\}` is nonempty (so $`X_c` may be empty at levels no
+section reaches), read the slices of $`s_i` in the same $`X_c`, compatibly with the orbits: two
+slice points of the level $`c` have the same image in $`X_c` exactly when they lie on the same
+orbit. This is the situation of the reduced spaces $`X_c = \mu^{-1}(c) / G` with
+$`q_{i,c} = \pi \circ s_i (c, \cdot)` for the orbit projection $`\pi`. Then the Duistermaat–Heckman
+measure of the union of the saturations has density $`(2\pi)^n` times the volume of the union of the
+slice images $`\bigcup_i q_{i,c}(V_{i,c})`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity`).
+When the slice images cover every $`X_c`, the Duistermaat–Heckman measure of the union of the
+saturations has density $`(2\pi)^n` times the total volume of $`X_c`
+({forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity_univ`).
+This is the reduced-volume form of the density on the union of the saturations. For a proper action
+and a nondegenerate $`\sigma`, countably many sections whose saturations are exactly the free points
+over an open set of values exist
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Section.Family")}`TauCeti.SmoothTwoForm.HamiltonianTorusData.exists_countable_contMDiffOn_section_prod_iUnion_eq`).
+Read in the reduced spaces $`X_c = \mu^{-1}(c) / G`, the statement becomes the theorem of
+Duistermaat and Heckman that over values with free action the density of the Duistermaat–Heckman
+measure is $`(2\pi)^n` times the reduced volume; that reading, a family of manifold structures on
+the reduced spaces indexed by the values, is not set up here.
 
-The saturations may overlap. They are measurable (`IsOpen.measurableSet_setOf_smul`: `G` is
-σ-compact, as the image of its Lie algebra under the exponential) and `G`-invariant. For an
-injection `e : ι → ℕ`, the sets `D_i = Sat_i ∖ ⋃_{e j < e i} Sat_j` (the disjointed sequence of the
-saturations reindexed along `e`) are disjoint invariant measurable sets with the same union. The
-part of `Sat_i` in `D_i` has density `(2π)ⁿ` times the volume of the image of the parameters `b`
-with `s_i (c, b) ∈ D_i`
-(`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`
-and `TauCeti.SmoothTwoForm.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image`). By the orbit
-compatibility of the `q_{i,c}`, these images are disjoint for different `i` and together cover the
-union of the slice images, so the densities add up.
+The saturations may overlap. They are measurable ({name}`IsOpen.measurableSet_setOf_smul`: $`G` is
+σ-compact, as the image of its Lie algebra under the exponential) and $`G`-invariant. For an
+injection $`e : \iota \to \mathbb{N}`, the sets
+$`D_i = \operatorname{Sat}_i \setminus \bigcup_{e(j) < e(i)} \operatorname{Sat}_j` (the disjointed
+sequence of the saturations reindexed along $`e`) are disjoint invariant measurable sets with the
+same union. The part of $`\operatorname{Sat}_i` in $`D_i` has density $`(2\pi)^n` times the volume
+of the image of the parameters $`b` with $`s_i (c, b) \in D_i`
+({name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_inter_eq_withDensity`
+and {name}`TauCeti.SmoothTwoForm.lintegral_fiberVolumeDensity_eq_liouvilleMeasure_image`). By the
+orbit compatibility of the $`q_{i,c}`, these images are disjoint for different $`i` and together
+cover the union of the slice images, so the densities add up.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity`:
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity`:
   the Duistermaat–Heckman measure of the union of the saturations of countably many sections has
-  density `(2π)ⁿ` times the volume of the union of the slice images.
-* `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity_univ`:
-  when the slice images cover every `X_c`, the Duistermaat–Heckman measure of the union of the
-  saturations has density `(2π)ⁿ` times the total volume of `X_c`.
+  density $`(2\pi)^n` times the volume of the union of the slice images.
+* {forward}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity_univ`:
+  when the slice images cover every $`X_c`, the Duistermaat–Heckman measure of the union of the
+  saturations has density $`(2\pi)^n` times the total volume of $`X_c`.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30 (Theorem 30.3 and its proof).
 -/
 
@@ -94,10 +100,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 attribute [local instance] LieGroup.minSmoothness_of_isRCLikeNormedField
 
 omit [I.Boundaryless] [T2Space G] in
-/-- **The slice volumes over one level add up.** Let disjoint invariant measurable pieces `D i`,
-the `i`-th contained in the saturation of `s_i`, cover the slice points of the level `c`. Then the
-integrals of the fibre volume densities of the `s_i` over the parameters `b` with `s_i (c, b) ∈ D i`
-add up to the volume of the union of the slice images in `X_c`. -/
+/-- *The slice volumes over one level add up.* Let disjoint invariant measurable pieces $`D(i)`, the
+$`i`-th contained in the saturation of $`s_i`, cover the slice points of the level {lean}`c`. Then
+the integrals of the fibre volume densities of the $`s_i` over the parameters $`b` with
+$`s_i (c, b) \in D i` add up to the volume of the union of the slice images in $`X_c`. -/
 private theorem tsum_lintegral_fiberVolumeDensity_eq [MeasurableSpace M] [BorelSpace M]
     [Fact (finrank ℝ E'' = 2 * r)] {σ : SmoothTwoForm 𝓘(ℝ, E') M}
     {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} (h : σ.HamiltonianTorusData μ)
@@ -153,10 +159,10 @@ private theorem tsum_lintegral_fiberVolumeDensity_eq [MeasurableSpace M] [BorelS
     ((horbit i j b b' hb hp').2 ⟨k⁻¹, by rw [← hkp, inv_smul_smul]⟩).symm⟩
 
 omit [I.Boundaryless] [T2Space G] in
-/-- **The slice volumes over one level add up, for readings on nonempty slice domains.** The same
-as `tsum_lintegral_fiberVolumeDensity_eq`, with the reading `q_i` given only when the slice domain
-`{b | (c, b) ∈ U_i}` is nonempty, so that `X_c` may be empty when no section reaches the level
-`c`. -/
+/-- *The slice volumes over one level add up, for readings on nonempty slice domains.* The same as
+{name}`tsum_lintegral_fiberVolumeDensity_eq`, with the reading $`q_i` given only when the slice
+domain $`\{b \mid (c, b) \in U_i\}` is nonempty, so that $`X_c` may be empty when no section reaches
+the level {lean}`c`. -/
 private theorem tsum_lintegral_fiberVolumeDensity_eq_of_exists [MeasurableSpace M] [BorelSpace M]
     [Fact (finrank ℝ E'' = 2 * r)] {σ : SmoothTwoForm 𝓘(ℝ, E') M}
     {μ : M → Module.Dual ℝ (GroupLieAlgebra I G)} (h : σ.HamiltonianTorusData μ)
@@ -203,11 +209,11 @@ private theorem tsum_lintegral_fiberVolumeDensity_eq_of_exists [MeasurableSpace 
     (fun i j b b' hb hb' ↦ by rw [hq' i ⟨b, hb⟩, hq' j ⟨b', hb'⟩]; exact horbit i j b b' hb hb')
     hD hDdisj hDG hcov hDsub
 
-/-- **Disjoint pieces of the saturations of countably many sections.** If every element of `G` is
-an exponential, the saturations `{g • s_i p | p ∈ U_i}` of maps continuous on open sets, indexed
-by a countable type, contain disjoint measurable `G`-invariant sets `D_i` with the same union. For
-an injection `e` of the indices into `ℕ`, `D_i` is the `e i`-th term of the disjointed sequence of
-the saturations reindexed along `e`. -/
+/-- *Disjoint pieces of the saturations of countably many sections.* If every element of {lean}`G`
+is an exponential, the saturations $`\{g \cdot s_i(p) \mid p \in U_i\}` of maps continuous on open
+sets, indexed by a countable type, contain disjoint measurable {lean}`G`-invariant sets $`D_i` with
+the same union. For an injection $`e` of the indices into $`\mathbb{N}`, $`D_i` is the $`e(i)`-th
+term of the disjointed sequence of the saturations reindexed along $`e`. -/
 private theorem exists_pairwise_disjoint_subset_setOf_smul [ContinuousSMul G M] [T2Space M]
     [MeasurableSpace M] [BorelSpace M] {s : ι → StrongDual ℝ E × (Fin (2 * r) → ℝ) → M}
     (hU : ∀ i, IsOpen (U i)) (hs : ∀ i, ContinuousOn (s i) (U i))
@@ -242,17 +248,19 @@ private theorem exists_pairwise_disjoint_subset_setOf_smul [ContinuousSMul G M] 
   obtain ⟨j, rfl, -⟩ := mem_iUnion₂.1 (disjointed_subset S n hn)
   exact mem_iUnion.2 ⟨j, hn⟩
 
-/-- **The Duistermaat–Heckman measure over countably many sections.** Let `s_i : 𝔤* × ℝ^{2r} → M`,
-for `i` in a countable index type `ι`, be smooth sections of the moment map over open sets `U_i`,
-as in `TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`.
-For each level `c` let maps `q_{i,c} : ℝ^{2r} → X_c` into a manifold of dimension `2 r` with a
-two-form `τ_c`, given whenever the slice domain `V_{i,c} = {b | (c, b) ∈ U_i}` is nonempty (so
-`X_c` may be empty at levels no section reaches) and differentiable on it, read the slices of `s_i`
-(they pull `σ` and `τ_c` back to the same form), compatibly with the orbits: `q_{i,c} b` and
-`q_{j,c} b'` agree exactly when `s_i (c, b)` and `s_j (c, b')` lie on the same orbit, as for the
-reduced spaces `μ⁻¹(c) / G`. Then the pushforward along the moment map of the Liouville measure of
-the union of the saturations `{g • s_i p | p ∈ U_i}` is the image under `a ↦ ∑ⱼ aⱼ Bⱼ` of Lebesgue
-measure with density `(2π)ⁿ |τ_c^r / r!|(⋃ᵢ q_{i,c}(V_{i,c}))` at `c = ∑ⱼ aⱼ Bⱼ`. -/
+/-- *The Duistermaat–Heckman measure over countably many sections.* Let
+$`s_i : \mathfrak{g}^* \times \mathbb{R}^{2r} \to M`, for $`i` in a countable index type {lean}`ι`,
+be smooth sections of the moment map over open sets $`U_i`, as in
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_eq_withDensity`. For
+each level $`c` let maps $`q_{i,c} : \mathbb{R}^{2r} \to X_c` into a manifold of dimension $`2r`
+with a two-form $`\tau_c`, given whenever the slice domain $`V_{i,c} = \{b \mid (c, b) \in U_i\}` is
+nonempty (so $`X_c` may be empty at levels no section reaches) and differentiable on it, read the
+slices of $`s_i` (they pull {lean}`σ` and $`\tau_c` back to the same form), compatibly with the
+orbits: $`q_{i,c} b` and $`q_{j,c} b'` agree exactly when $`s_i (c, b)` and $`s_j (c, b')` lie on
+the same orbit, as for the reduced spaces $`\mu^{-1}(c) / G`. Then the pushforward along the moment
+map of the Liouville measure of the union of the saturations $`\{g \cdot s_i(p) \mid p \in U_i\}` is
+the image under $`a \mapsto \sum_j a_j B_j` of Lebesgue measure with density
+$`(2\pi)^n |\tau_c^r / r!|\left(\bigcup_i q_{i,c}(V_{i,c})\right)` at $`c = \sum_j a_j B_j`. -/
 theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] [Fact (finrank ℝ E'' = 2 * r)]
@@ -332,14 +340,14 @@ theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_
         ((hs i).of_le (by simp)) (hD i)).restrict, heval]
   exact congrArg _ (setLIntegral_congr_fun hLT fun a _ ↦ hpoint a)
 
-/-- **The Duistermaat–Heckman density over a cover of the slice spaces is `(2π)ⁿ` times their
-volume.** In the setting of
-`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity`,
-suppose that the slice images cover every `X_c`, as when the sections chart the reduced spaces
-`μ⁻¹(c) / G` (empty at the levels no section reaches). Then the pushforward along the moment map
-of the Liouville measure of the union of the saturations is the image under `a ↦ ∑ⱼ aⱼ Bⱼ` of
-Lebesgue measure with density `(2π)ⁿ` times the total volume `|τ_c^r / r!|(X_c)` at
-`c = ∑ⱼ aⱼ Bⱼ`. -/
+/-- *The Duistermaat–Heckman density over a cover of the slice spaces is $`(2\pi)^n` times their
+volume.* In the setting of
+{name}`TauCeti.SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity`,
+suppose that the slice images cover every $`X_c`, as when the sections chart the reduced spaces
+$`\mu^{-1}(c) / G` (empty at the levels no section reaches). Then the pushforward along the moment
+map of the Liouville measure of the union of the saturations is the image under
+$`a \mapsto \sum_j a_j B_j` of Lebesgue measure with density $`(2\pi)^n` times the total volume
+$`|\tau_c^r / r!|(X_c)` at $`c = \sum_j a_j B_j`. -/
 theorem SmoothTwoForm.HamiltonianTorusData.map_liouvilleMeasure_restrict_iUnion_eq_withDensity_univ
     [T2Space M] [MeasurableSpace M] [BorelSpace M] [LindelofSpace M]
     {N : ℕ} [Fact (finrank ℝ E' = 2 * N)] [Fact (finrank ℝ E'' = 2 * r)]

@@ -6,71 +6,80 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.Seam.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the block almost complex structures of symplectic suspensions
 
-Let `φ : M ≃ₘ⟮I, I⟯ M` and `ψ : N ≃ₘ⟮J, J⟯ N` be diffeomorphisms and let `g : M → N` be a smooth map
-intertwining them, `g ∘ φ = ψ ∘ g`. It induces the map `[t, x] ↦ [t, g x]` of mapping tori
-(`TauCeti.SmoothMappingTorus.map`), and with it the map
+Let $`\varphi : M \simeq_{I, I} M` and $`\psi : N \simeq_{J, J} N` be diffeomorphisms and let
+$`g : M \to N` be a smooth map intertwining them, $`g \circ \varphi = \psi \circ g`. It induces the
+map $`[t, x] \mapsto [t, g x]` of mapping tori ({name}`TauCeti.SmoothMappingTorus.map`), and with it
+the map
 
-`F : (ℝ / ℤ) × Y_φ → (ℝ / ℤ) × Y_ψ`, `(θ, [t, x]) ↦ (θ, [t, g x])`
+$`F : (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi} \to (\mathbb{R} / \mathbb{Z}) \times Y_{\psi}`,
+$`(\theta, [t, x]) \mapsto (\theta, [t, g x])`
 
-of symplectic suspensions, which pulls `Ω = ds ∧ dt + τ_v` back to `ds ∧ dt + (g^* τ)_v`
-(`TauCeti.SmoothMappingTorus.mpullback_prodMap_map_suspensionForm`). This file proves the
+of symplectic suspensions, which pulls $`\Omega = ds \land dt + \tau_v` back to
+$`ds \land dt + (g^* \tau)_v`
+({name}`TauCeti.SmoothMappingTorus.mpullback_prodMap_map_suspensionForm`). This file proves the
 corresponding law for the block almost complex structures descended from vertical families
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`).
 
-Let `K_((s,t),x)` be a vertical family for `φ` and `K'_((s,t),y)` one for `ψ`, both periodic in `s`
-and seam compatible. Then `F` is pseudoholomorphic for the two descended structures exactly when
-the differentials of `g` intertwine the vertical families,
+Let $`K_{(s,t),x}` be a vertical family for $`\varphi` and $`K'_{(s,t),y}` one for $`\psi`, both
+periodic in $`s` and seam compatible. Then $`F` is pseudoholomorphic for the two descended
+structures exactly when the differentials of $`g` intertwine the vertical families,
 
-`dg_x ∘ K_((s,t),x) = K'_((s,t),g x) ∘ dg_x`
+$`dg_x \circ K_{(s,t),x} = K'_{(s,t),g x} \circ dg_x`
 
-(`TauCeti.SmoothMappingTorus.isPseudoholomorphic_prodMap_map_suspensionAlmostComplexStructure_iff`).
-The proof works upstairs. On `(ℝ × ℝ) × M` the map `id × g` intertwines the block structures
-`a ∂_s + b ∂_t + v ↦ -b ∂_s + a ∂_t + K v` and `a ∂_s + b ∂_t + w ↦ -b ∂_s + a ∂_t + K' w` exactly
-when `dg` intertwines `K` and `K'`
-(`TauCeti.SmoothAlmostComplexStructure.mfderiv_prodMap_prodFamily_iff`). The covering maps are
-complex linear local diffeomorphisms onto the descended structures, and `F` composed with the
-covering map of `φ` is the covering map of `ψ` composed with `id × g`
-(`TauCeti.SmoothMappingTorus.prodMap_map_suspensionCover`), so the Cauchy–Riemann equation of `F`
-at the image of a point is that of `id × g` at the point.
+({forward}`TauCeti.SmoothMappingTorus.isPseudoholomorphic_prodMap_map_suspensionAlmostComplexStructure_iff`).
+The proof works upstairs. On $`(\mathbb{R} \times \mathbb{R}) \times M` the map $`id \times g`
+intertwines the block structures
+$`a \partial_s + b \partial_t + v \mapsto -b \partial_s + a \partial_t + K(v)` and
+$`a \partial_s + b \partial_t + w \mapsto -b \partial_s + a \partial_t + K'(w)` exactly when $`dg`
+intertwines $`K` and $`K'`
+({name}`TauCeti.SmoothAlmostComplexStructure.mfderiv_prodMap_prodFamily_iff`). The covering maps are
+complex linear local diffeomorphisms onto the descended structures, and $`F` composed with the
+covering map of $`\varphi` is the covering map of $`\psi` composed with $`id \times g`
+({name}`TauCeti.SmoothMappingTorus.prodMap_map_suspensionCover`), so the Cauchy–Riemann equation of
+$`F` at the image of a point is that of $`id \times g` at the point.
 
-For the seam structures (`TauCeti.SmoothMappingTorus.seamAlmostComplexStructure`) the
-intertwining needs no hypothesis beyond the conjugacy. Let `e : M ≃ₘ⟮I, J⟯ N` conjugate `φ` to
-`ψ` and pull the almost complex structure `J₀'`, compatible with a `ψ`-invariant form `τ`, back to
-the structure `J₀`, compatible with a `φ`-invariant form `σ`. Pulling back along `e` commutes with
-the pullbacks along the powers of `φ` and `ψ` and with the Cayley path, so `de` intertwines the
-seam family of `(φ, J₀)` with the seam family of `(ψ, J₀')`
-(`TauCeti.SmoothMappingTorus.mfderiv_seamFamily_of_semiconj`). Hence the induced diffeomorphism
-of suspensions is pseudoholomorphic from the seam structure of `(φ, J₀)` to the seam structure of
-`(ψ, J₀')`
-(`TauCeti.SmoothMappingTorus.isPseudoholomorphic_prodMap_map_seamAlmostComplexStructure`).
-When moreover `e^* τ = σ`, it also pulls `ds ∧ dt + τ_v` back to `ds ∧ dt + σ_v`
-(`TauCeti.SmoothMappingTorus.mpullback_prodMap_map_suspensionForm`). Composing with it carries
-the pseudoholomorphic curves of one suspension to those of the other
-(`TauCeti.IsPseudoholomorphic.comp`).
+For the seam structures ({name}`TauCeti.SmoothMappingTorus.seamAlmostComplexStructure`) the
+intertwining needs no hypothesis beyond the conjugacy. Let $`e : M \simeq_{I, J} N` conjugate
+$`\varphi` to $`\psi` and pull the almost complex structure $`J_0'`, compatible with a
+$`\psi`-invariant form $`\tau`, back to the structure $`J_0`, compatible with a $`\varphi`-invariant
+form $`\sigma`. Pulling back along $`e` commutes with the pullbacks along the powers of $`\varphi`
+and $`\psi` and with the Cayley path, so $`de` intertwines the seam family of $`(\varphi, J_0)` with
+the seam family of $`(\psi, J_0')`
+({name}`TauCeti.SmoothMappingTorus.mfderiv_seamFamily_of_semiconj`). Hence the induced
+diffeomorphism of suspensions is pseudoholomorphic from the seam structure of $`(\varphi, J_0)` to
+the seam structure of $`(\psi, J_0')`
+({forward}`TauCeti.SmoothMappingTorus.isPseudoholomorphic_prodMap_map_seamAlmostComplexStructure`).
+When moreover $`e^* \tau = \sigma`, it also pulls $`ds \land dt + \tau_v` back to
+$`ds \land dt + \sigma_v` ({name}`TauCeti.SmoothMappingTorus.mpullback_prodMap_map_suspensionForm`).
+Composing with it carries the pseudoholomorphic curves of one suspension to those of the other
+({name}`TauCeti.IsPseudoholomorphic.comp`).
 
 ## Main results
 
-All declarations are in the namespace `TauCeti.SmoothMappingTorus`.
+All declarations are in the namespace {name}`TauCeti.SmoothMappingTorus`.
 
-* `isPseudoholomorphicAt_prodMap_map_suspensionCover_iff`,
-  `isPseudoholomorphic_prodMap_map_suspensionAlmostComplexStructure_iff`: the induced map of
-  suspensions is pseudoholomorphic for the descended block structures, at a point or everywhere,
-  exactly when `dg` intertwines the vertical families there or everywhere.
-* `isPseudoholomorphic_prodMap_map_seamAlmostComplexStructure`: for a conjugacy `e` pulling
-  `J₀'` back to `J₀`, the induced diffeomorphism of suspensions is pseudoholomorphic
-  from the seam structure of `(φ, J₀)` to that of `(ψ, J₀')`.
+* {forward (full := TauCeti.SmoothMappingTorus.isPseudoholomorphicAt_prodMap_map_suspensionCover_iff)}`isPseudoholomorphicAt_prodMap_map_suspensionCover_iff`,
+  {forward (full := TauCeti.SmoothMappingTorus.isPseudoholomorphic_prodMap_map_suspensionAlmostComplexStructure_iff)}`isPseudoholomorphic_prodMap_map_suspensionAlmostComplexStructure_iff`:
+  the induced map of suspensions is pseudoholomorphic for the descended block structures, at a point
+  or everywhere, exactly when $`dg` intertwines the vertical families there or everywhere.
+* {forward (full := TauCeti.SmoothMappingTorus.isPseudoholomorphic_prodMap_map_seamAlmostComplexStructure)}`isPseudoholomorphic_prodMap_map_seamAlmostComplexStructure`:
+  for a conjugacy $`e` pulling $`J_0'` back to $`J_0`, the induced diffeomorphism of suspensions is
+  pseudoholomorphic from the seam structure of $`(\varphi, J_0)` to that of $`(\psi, J_0')`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*,
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_,
   Algebraic & Geometric Topology 5 (2005), 301–354, Section 2 (the symplectic suspension and its
   almost complex structures).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  Section 2.2 (the action `J ↦ φ^* J` of symplectomorphisms on almost complex structures).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, Section
+  2.2 (the action $`J \mapsto \varphi^* J` of symplectomorphisms on almost complex structures).
 -/
 
 public noncomputable section
@@ -111,10 +120,10 @@ variable {K : ∀ p : (ℝ × ℝ) × M, AlmostComplexStructure (TangentSpace I 
   {ht' : ∀ (p : (ℝ × ℝ) × N) (v : TangentSpace J p.2),
     mfderiv J J ψ.symm p.2 (K' p v) = K' (p.1 + (0, 1), ψ.symm p.2) (mfderiv J J ψ.symm p.2 v)}
 
-/-- For a smooth map `g` intertwining the monodromies `φ` and `ψ`, the induced map
-`(θ, [t, x]) ↦ (θ, [t, g x])` is pseudoholomorphic at `([s], [t, x])`, from the block structure
-descended from `K` to the block structure descended from `K'`, exactly when `dg_x` intertwines
-`K_((s,t),x)` with `K'_((s,t),g x)`. -/
+/-- For a smooth map {lean}`g` intertwining the monodromies {lean}`φ` and {lean}`ψ`, the induced map
+$`(\theta, [t, x]) \mapsto (\theta, [t, g x])` is pseudoholomorphic at $`([s], [t, x])`, from the
+block structure descended from {lean}`K` to the block structure descended from {lean}`K'`, exactly
+when $`dg_x` intertwines $`K_{(s,t),x}` with $`K'_{(s,t),g x}`. -/
 theorem isPseudoholomorphicAt_prodMap_map_suspensionCover_iff {g : M → N}
     (h : Semiconj g φ ψ) (hg : ContMDiff I J ∞ g) (p : (ℝ × ℝ) × M) :
     IsPseudoholomorphicAt (suspensionAlmostComplexStructure φ hK hs ht)
@@ -159,11 +168,11 @@ theorem isPseudoholomorphicAt_prodMap_map_suspensionCover_iff {g : M → N}
     suspensionAlmostComplexStructure_apply_mfderiv ψ hK' hs' ht' (Prod.map id g p)]
   exact (hqψ.isInvertible_mfderiv (by simp)).injective.eq_iff
 
-/-- For a smooth map `g` intertwining the monodromies `φ` and `ψ`, the induced map
-`(θ, [t, x]) ↦ (θ, [t, g x])` is pseudoholomorphic from the suspension of `φ` with the block
-structure descended from `K` to the suspension of `ψ` with the block structure descended from `K'`
-exactly when the differentials of `g` intertwine the vertical families,
-`dg_x ∘ K_((s,t),x) = K'_((s,t),g x) ∘ dg_x`. -/
+/-- For a smooth map {lean}`g` intertwining the monodromies {lean}`φ` and {lean}`ψ`, the induced map
+$`(\theta, [t, x]) \mapsto (\theta, [t, g x])` is pseudoholomorphic from the suspension of {lean}`φ`
+with the block structure descended from {lean}`K` to the suspension of {lean}`ψ` with the block
+structure descended from {lean}`K'` exactly when the differentials of {lean}`g` intertwine the
+vertical families, $`dg_x \circ K_{(s,t),x} = K'_{(s,t),g x} \circ dg_x`. -/
 theorem isPseudoholomorphic_prodMap_map_suspensionAlmostComplexStructure_iff {g : M → N}
     (h : Semiconj g φ ψ) (hg : ContMDiff I J ∞ g) :
     IsPseudoholomorphic (suspensionAlmostComplexStructure φ hK hs ht)
@@ -185,9 +194,10 @@ variable {σ : SmoothTwoForm I M} (hσ : SmoothForm.mpullback φ φ.contMDiff σ
   {J₀' : SmoothAlmostComplexStructure J N} (hJ₀' : τ.Compatible J₀')
   (e : M ≃ₘ⟮I, J⟯ N) (h : Semiconj e φ ψ)
 
-/-- For a conjugacy `e` from `φ` to `ψ` pulling `J₀'` back to `J₀`, the induced diffeomorphism
-`(θ, [t, x]) ↦ (θ, [t, e x])` of suspensions is pseudoholomorphic from the seam structure of
-`(φ, J₀)` to the seam structure of `(ψ, J₀')`. -/
+/-- For a conjugacy {lean}`e` from {lean}`φ` to {lean}`ψ` pulling {lean}`J₀'` back to {lean}`J₀`,
+the induced diffeomorphism $`(\theta, [t, x]) \mapsto (\theta, [t, e x])` of suspensions is
+pseudoholomorphic from the seam structure of $`(\varphi, J_0)` to the seam structure of
+$`(\psi, J_0')`. -/
 theorem isPseudoholomorphic_prodMap_map_seamAlmostComplexStructure (heJ : J₀'.pullback e = J₀) :
     IsPseudoholomorphic (seamAlmostComplexStructure hσ hJ₀) (seamAlmostComplexStructure hτ hJ₀')
       (Prod.map id (map φ ψ e h)) := by

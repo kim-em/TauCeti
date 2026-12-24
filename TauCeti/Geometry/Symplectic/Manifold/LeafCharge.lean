@@ -7,48 +7,55 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.PositiveCohomologyAssignment
 public import TauCeti.MeasureTheory.Function.Coarea.Eilenberg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost every leaf of a family of discs meets a set of locally finite area finitely
 
-Taubes reconstructs a pseudoholomorphic curve from a positive cohomology assignment `I` to a
-closed set `Z` with locally finite two-dimensional Hausdorff measure in an almost complex
-four-manifold `(Y, J)`. Near a point of `Z` he foliates a neighborhood by `J`-holomorphic discs
-and reads the curve off the intersections of `Z` with the leaves. The first step is that almost
-every leaf meets `Z` in finitely many points. The integer of such a leaf is then the sum of its
+Taubes reconstructs a pseudoholomorphic curve from a positive cohomology assignment $`I` to a
+closed set $`Z` with locally finite two-dimensional Hausdorff measure in an almost complex
+four-manifold $`(Y, J)`. Near a point of $`Z` he foliates a neighborhood by $`J`-holomorphic discs
+and reads the curve off the intersections of $`Z` with the leaves. The first step is that almost
+every leaf meets $`Z` in finitely many points. The integer of such a leaf is then the sum of its
 local charges at these points, and it bounds their number.
 
-This file proves that step for a family of discs `σ_w : 𝔻 → Y` parametrized by a
-finite-dimensional real normed space `P` with an additive Haar measure `ν`; for a foliation of a
-four-manifold `P = ℂ` is the transverse coordinate. The family is given by a map
-`u : P × ℂ → Y` with `σ_w z = u (w, z)` for `z ∈ 𝔻`. The hypothesis is on the pulled-back set
-`S = {(w, z) | ‖z‖ < 1, u (w, z) ∈ Z} ⊆ P × ℂ`: every point of `S` has a neighborhood `U` with
-`μH[dim P] (u⁻¹(Z) ∩ U) < ∞`. This holds, for instance, when near each such point `u` is a
-diffeomorphism onto an open subset of `Y` in which `Z` has finite `H²` for a Riemannian distance:
-the local inverses of `u` are Lipschitz, and Lipschitz maps do not increase `μH[2]` by more than a
-constant factor (`LipschitzOnWith.hausdorffMeasure_image_le`).
+This file proves that step for a family of discs $`\sigma_w : \mathbb{D} \to Y` parametrized by a
+finite-dimensional real normed space $`P` with an additive Haar measure $`\nu`; for a foliation of a
+four-manifold $`P = \mathbb{C}` is the transverse coordinate. The family is given by a map
+$`u : P \times \mathbb{C} \to Y` with $`\sigma_w z = u (w, z)` for $`z \in \mathbb{D}`. The
+hypothesis is on the pulled-back set
+$`S = \{(w, z) \mid \|z\| < 1,\ u(w, z) \in Z\} \subseteq P \times \mathbb{C}`: every point of $`S`
+has a neighborhood $`U` with $`\mu_H^{\dim P}(u^{-1}(Z) \cap U) < \infty`. This holds, for instance,
+when near each such point $`u` is a diffeomorphism onto an open subset of $`Y` in which $`Z` has
+finite $`H^2` for a Riemannian distance: the local inverses of $`u` are Lipschitz, and Lipschitz
+maps do not increase $`\mu_H^{2}` by more than a constant factor
+({name}`LipschitzOnWith.hausdorffMeasure_image_le`).
 
-By Eilenberg's inequality, for almost every `w` the slice of `S` over `w` is discrete
-(`TauCeti.ae_isDiscrete_preimage_prodMk`). When `σ_w⁻¹(Z)` is compact it is therefore finite, and
-the integer of the leaf is the sum of its local charges over it
-(`TauCeti.PositiveCohomologyAssignment.ae_charge_eq_sum_localCharge`). When moreover the leaf is
-`J`-holomorphic and constant near none of the points of `σ_w⁻¹(Z)`, the integer is at least the
-number of these points (`TauCeti.PositiveCohomologyAssignment.ae_card_le_charge`).
+By Eilenberg's inequality, for almost every $`w` the slice of $`S` over $`w` is discrete
+({name}`TauCeti.ae_isDiscrete_preimage_prodMk`). When $`\sigma_w^{-1}(Z)` is compact it is therefore
+finite, and the integer of the leaf is the sum of its local charges over it
+({forward}`TauCeti.PositiveCohomologyAssignment.ae_charge_eq_sum_localCharge`). When moreover the
+leaf is $`J`-holomorphic and constant near none of the points of $`\sigma_w^{-1}(Z)`, the integer is
+at least the number of these points
+({forward}`TauCeti.PositiveCohomologyAssignment.ae_card_le_charge`).
 
 ## Main results
 
-* `TauCeti.PositiveCohomologyAssignment.ae_charge_eq_sum_localCharge`: for almost every `w` with
-  `σ_w⁻¹(Z)` compact, `σ_w⁻¹(Z)` is finite and the integer of `σ_w` is the sum of its local
-  charges over it.
-* `TauCeti.PositiveCohomologyAssignment.ae_card_le_charge`: for almost every `w` such that
-  `σ_w⁻¹(Z)` is compact and `σ_w` is `J`-holomorphic and constant near no point of `σ_w⁻¹(Z)`,
-  the finite set `σ_w⁻¹(Z)` has at most as many points as the integer of `σ_w`.
+* {forward}`TauCeti.PositiveCohomologyAssignment.ae_charge_eq_sum_localCharge`: for almost every
+  $`w` with $`\sigma_w^{-1}(Z)` compact, $`\sigma_w^{-1}(Z)` is finite and the integer of
+  $`\sigma_w` is the sum of its local charges over it.
+* {forward}`TauCeti.PositiveCohomologyAssignment.ae_card_le_charge`: for almost every $`w` such that
+  $`\sigma_w^{-1}(Z)` is compact and $`\sigma_w` is $`J`-holomorphic and constant near no point of
+  $`\sigma_w^{-1}(Z)`, the finite set $`\sigma_w^{-1}(Z)` has at most as many points as the integer
+  of $`\sigma_w`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
-* H. Federer, *Geometric Measure Theory*, 2.10.25.
+* H. Federer, _Geometric Measure Theory_, 2.10.25.
 -/
 
 public section
@@ -66,11 +73,12 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimension
   [IsManifold I ∞ Y] {J : SmoothAlmostComplexStructure I Y} {Z : Set Y}
   (A : PositiveCohomologyAssignment J Z) {σ : P → C(𝔻, Y)} {u : P × ℂ → Y}
 
-/-- **Local charges of almost every leaf.** Let `σ_w = u (w, ·)` on `𝔻` be a family of discs
-parametrized by a finite-dimensional real normed space `P` with an additive Haar measure `ν`, and
-suppose that every point `(w, z)` of `u⁻¹(Z)` with `‖z‖ < 1` has a neighborhood `U` with
-`μH[dim P] (u⁻¹(Z) ∩ U) < ∞`. Then for `ν`-almost every `w` with `σ_w⁻¹(Z)` compact, `σ_w⁻¹(Z)`
-is a finite set `s` and the integer of `σ_w` is the sum of its local charges over `s`. -/
+/-- *Local charges of almost every leaf.* Let $`\sigma_w = u (w, \cdot)` on $`\mathbb{D}` be a
+family of discs parametrized by a finite-dimensional real normed space {lean}`P` with an additive
+Haar measure {lean}`ν`, and suppose that every point $`(w, z)` of $`u^{-1}(Z)` with $`\|z\| < 1` has
+a neighborhood $`U` with $`\mu_H^{\dim P}(u^{-1}(Z) \cap U) < \infty`. Then for {lean}`ν`-almost
+every $`w` with $`\sigma_w^{-1}(Z)` compact, $`\sigma_w^{-1}(Z)` is a finite set $`s` and the
+integer of $`\sigma_w` is the sum of its local charges over $`s`. -/
 theorem ae_charge_eq_sum_localCharge (hu : ∀ w (z : 𝔻), u (w, z) = σ w z)
     (hS : ∀ p ∈ u ⁻¹' Z, ‖p.2‖ < 1 → ∃ U ∈ 𝓝 p, μH[finrank ℝ P] (u ⁻¹' Z ∩ U) ≠ ⊤) :
     ∀ᵐ w ∂ν, ∀ h : IsCompact (σ w ⁻¹' Z), ∃ s : Finset 𝔻, (∀ z, σ w z ∈ Z ↔ z ∈ s) ∧
@@ -90,13 +98,13 @@ theorem ae_charge_eq_sum_localCharge (hu : ∀ w (z : 𝔻), u (w, z) = σ w z)
   have hs (z : 𝔻) : σ w z ∈ Z ↔ z ∈ hfin.toFinset := by simp
   exact ⟨hfin.toFinset, hs, A.charge_eq_sum_localCharge h _ hs⟩
 
-/-- **Counting bound for almost every leaf.** Let `σ_w = u (w, ·)` on `𝔻` be a family of discs
-parametrized by a finite-dimensional real normed space `P` with an additive Haar measure `ν`, and
-suppose that every point `(w, z)` of `u⁻¹(Z)` with `‖z‖ < 1` has a neighborhood `U` with
-`μH[dim P] (u⁻¹(Z) ∩ U) < ∞`. Then for `ν`-almost every `w` such that `σ_w⁻¹(Z)` is compact,
-`u (w, ·)` is `J`-holomorphic on the unit disc and `σ_w` is constant near no point of
-`σ_w⁻¹(Z)`, the set `σ_w⁻¹(Z)` is finite and has at most as many points as the integer of
-`σ_w`. -/
+/-- *Counting bound for almost every leaf.* Let $`\sigma_w = u (w, \cdot)` on $`\mathbb{D}` be a
+family of discs parametrized by a finite-dimensional real normed space {lean}`P` with an additive
+Haar measure {lean}`ν`, and suppose that every point $`(w, z)` of $`u^{-1}(Z)` with $`\|z\| < 1` has
+a neighborhood $`U` with $`\mu_H^{\dim P}(u^{-1}(Z) \cap U) < \infty`. Then for {lean}`ν`-almost
+every $`w` such that $`\sigma_w^{-1}(Z)` is compact, $`u (w, \cdot)` is {lean}`J`-holomorphic on the
+unit disc and $`\sigma_w` is constant near no point of $`\sigma_w^{-1}(Z)`, the set
+$`\sigma_w^{-1}(Z)` is finite and has at most as many points as the integer of $`\sigma_w`. -/
 theorem ae_card_le_charge (hu : ∀ w (z : 𝔻), u (w, z) = σ w z)
     (hS : ∀ p ∈ u ⁻¹' Z, ‖p.2‖ < 1 → ∃ U ∈ 𝓝 p, μH[finrank ℝ P] (u ⁻¹' Z ∩ U) ≠ ⊤) :
     ∀ᵐ w ∂ν, ∀ h : IsCompact (σ w ⁻¹' Z),

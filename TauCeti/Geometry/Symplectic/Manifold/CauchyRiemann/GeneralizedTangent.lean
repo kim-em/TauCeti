@@ -9,32 +9,36 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.GeneralizedTangent
 public import TauCeti.Geometry.Symplectic.Manifold.CauchyRiemann.Linearization
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Pullback
 import TauCeti.Geometry.Symplectic.JHolomorphic.TangentialLinearization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linearization along a curve preserves its generalized tangent bundle
 
-Let `u : S → N` be a nonconstant smooth pseudoholomorphic curve from a connected Riemann surface,
-and `D_u` the normalized linearization of the Cauchy–Riemann operator along `u`
-(`TauCeti.normalizedManifoldCauchyRiemannLinearization`), acting on sections of `u*TN`. Its
-generalized tangent bundle `T_u ⊆ u*TN` (`TauCeti.generalizedTangentSpace`) is the image of `du`
-at regular points and the line of the leading factor of `du` at critical points.
+Let $`u : S \to N` be a nonconstant smooth pseudoholomorphic curve from a connected Riemann surface,
+and $`D_u` the normalized linearization of the Cauchy–Riemann operator along $`u`
+({name}`TauCeti.normalizedManifoldCauchyRiemannLinearization`), acting on sections of $`u^*TN`. Its
+generalized tangent bundle $`T_u \subseteq u^*TN` ({name}`TauCeti.generalizedTangentSpace`) is the
+image of $`du` at regular points and the line of the leading factor of $`du` at critical points.
 
-This file shows that `D_u` maps sections of `T_u` to one-forms with values in `T_u`, critical points
-included (`TauCeti.normalizedManifoldCauchyRiemannLinearization_apply_mem_generalizedTangentSpace`),
-and that it commutes with the almost complex structure on these sections, `D_u (J ξ) = J D_u ξ`
-(`TauCeti.normalizedManifoldCauchyRiemannLinearization_commutes_on_generalizedTangentSpace`).
-These are the facts that make the restriction `D_u^T` of `D_u` to `T_u` a complex-linear operator,
-and the operator that `D_u` induces on the generalized normal bundle `u*TN / T_u` well defined;
-neither operator is constructed here.
+This file shows that $`D_u` maps sections of $`T_u` to one-forms with values in $`T_u`, critical
+points included
+({forward}`TauCeti.normalizedManifoldCauchyRiemannLinearization_apply_mem_generalizedTangentSpace`),
+and that it commutes with the almost complex structure on these sections, $`D_u(J \xi) = J D_u \xi`
+({forward}`TauCeti.normalizedManifoldCauchyRiemannLinearization_commutes_on_generalizedTangentSpace`).
+These are the facts that make the restriction $`D_u^T` of $`D_u` to $`T_u` a complex-linear
+operator, and the operator that $`D_u` induces on the generalized normal bundle $`u^*TN / T_u` well
+defined; neither operator is constructed here.
 
-In the preferred charts at `x` and `u x`, the derivative of the coordinate expression of `u`
-factors as `F z ∘ (z - a) ^ k` near the chart image `a` of `x`
-(`TauCeti.exists_fderiv_writtenInExtChartAt_eq_comp_lsmul_sub_pow`), and the coordinates of `T_u`
-are the ranges of `F` (`TauCeti.mem_generalizedTangentSpace_iff_trivializationAt`). The two claims
-are then the coordinate statements
-`TauCeti.normalizedCauchyRiemannLinearization_range_le_of_fderiv_eq` and
-`TauCeti.normalizedCauchyRiemannLinearization_commutes_on_tangent`, for the coordinate reading of
-the section in the trivialization of the tangent bundle at `u x`.
+In the preferred charts at $`x` and $`u(x)`, the derivative of the coordinate expression of $`u`
+factors as $`F z \circ (z - a)^k` near the chart image $`a` of $`x`
+({name}`TauCeti.exists_fderiv_writtenInExtChartAt_eq_comp_lsmul_sub_pow`), and the coordinates of
+$`T_u` are the ranges of $`F` ({name}`TauCeti.mem_generalizedTangentSpace_iff_trivializationAt`).
+The two claims are then the coordinate statements
+{name}`TauCeti.normalizedCauchyRiemannLinearization_range_le_of_fderiv_eq` and
+{name}`TauCeti.normalizedCauchyRiemannLinearization_commutes_on_tangent`, for the coordinate reading
+of the section in the trivialization of the tangent bundle at $`u(x)`.
 
 ## References
 
@@ -62,12 +66,13 @@ local notation "V" => ((f : S → N) *ᵖ (TangentSpace I))
 
 local notation "j" => (lsmul ℝ ℂ Complex.I : ℂ →L[ℝ] ℂ)
 
-/-- The coordinate data behind both theorems of this file. In the preferred charts at `x` and
-`f x`, write `g` for the coordinate expression of `f` and `σ` for the coordinate reading of a
-section `ξ` lying in the generalized tangent bundle near `x`. On an open set `Ω` about the chart
-image `a` of `x`, `g` is a `C²` solution of the Cauchy–Riemann equation for the structure read in
-the chart, `σ` is `C¹`, the derivative of `g` factors as `F z ∘ (z - a) ^ k` with `F z` injective,
-and `σ` takes values in the ranges of `F`, whose value at `a` is the generalized tangent space. -/
+/-- The coordinate data behind both theorems of this file. In the preferred charts at {lean}`x` and
+{lean}`f x`, write $`g` for the coordinate expression of {lean}`f` and $`\sigma` for the coordinate
+reading of a section {lean}`ξ` lying in the generalized tangent bundle near {lean}`x`. On an open
+set $`\Omega` about the chart image $`a` of {lean}`x`, $`g` is a $`C^2` solution of the
+Cauchy–Riemann equation for the structure read in the chart, $`\sigma` is $`C^1`, the derivative of
+$`g` factors as $`F z \circ (z - a)^k` with $`F z` injective, and $`\sigma` takes values in the
+ranges of $`F`, whose value at $`a` is the generalized tangent space. -/
 private theorem exists_opens_chart_generalizedTangentSpace (J : SmoothAlmostComplexStructure I N)
     (hJf : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ S) J f)
     (hne : ∃ x₁ x₂, f x₁ ≠ f x₂) {ξ : ∀ y : S, V y} {x : S}
@@ -133,10 +138,11 @@ private theorem exists_opens_chart_generalizedTangentSpace (J : SmoothAlmostComp
     Manifold.sectionCoord_apply (𝕜 := ℝ) (F := E) (f : S → N) ξ (f x) (φ.symm z)]
   exact h
 
-/-- **The linearization preserves the generalized tangent bundle.** Along a nonconstant smooth
-pseudoholomorphic curve `f` on a connected Riemann surface, the normalized linearization at `x` of
-a section of `f*TN` that is `C¹` near `x` and lies in the generalized tangent bundle near `x` takes
-values in the generalized tangent space at `x`, also when `x` is a critical point of `f`. -/
+/-- *The linearization preserves the generalized tangent bundle.* Along a nonconstant smooth
+pseudoholomorphic curve {lean}`f` on a connected Riemann surface, the normalized linearization at
+{lean}`x` of a section of $`f^*TN` that is $`C^1` near {lean}`x` and lies in the generalized tangent
+bundle near {lean}`x` takes values in the generalized tangent space at {lean}`x`, also when
+{lean}`x` is a critical point of {lean}`f`. -/
 theorem normalizedManifoldCauchyRiemannLinearization_apply_mem_generalizedTangentSpace
     (J : SmoothAlmostComplexStructure I N)
     (hJf : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ S) J f)
@@ -152,11 +158,11 @@ theorem normalizedManifoldCauchyRiemannLinearization_apply_mem_generalizedTangen
   exact normalizedCauchyRiemannLinearization_range_le_of_fderiv_eq haΩ hg hJ hσ hcr hF
     (hinj _ haΩ) hfac (fun z hz _ ↦ hσF z hz) (LinearMap.mem_range_self _ v)
 
-/-- **The linearization is complex linear on the generalized tangent bundle.** Along a nonconstant
-smooth pseudoholomorphic curve `f` on a connected Riemann surface, the normalized linearization at
-`x` commutes with the almost complex structure on sections of `f*TN` that are `C¹` near `x` and
-lie in the generalized tangent bundle near `x`, also when `x` is a critical point of `f`:
-`D_f (J ξ) = J D_f ξ`. -/
+/-- *The linearization is complex linear on the generalized tangent bundle.* Along a nonconstant
+smooth pseudoholomorphic curve {lean}`f` on a connected Riemann surface, the normalized
+linearization at {lean}`x` commutes with the almost complex structure on sections of $`f^*TN` that
+are $`C^1` near {lean}`x` and lie in the generalized tangent bundle near {lean}`x`, also when
+{lean}`x` is a critical point of {lean}`f`: $`D_f(J \xi) = J D_f \xi`. -/
 theorem normalizedManifoldCauchyRiemannLinearization_commutes_on_generalizedTangentSpace
     (J : SmoothAlmostComplexStructure I N)
     (hJf : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ S) J f)

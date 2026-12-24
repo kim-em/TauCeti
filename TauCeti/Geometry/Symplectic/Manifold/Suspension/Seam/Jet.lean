@@ -11,90 +11,110 @@ public import TauCeti.Geometry.Diffeomorphism.Group
 public import TauCeti.Geometry.Symplectic.Manifold.Suspension.AlmostComplex
 import TauCeti.Geometry.Manifold.Diffeomorph.Endomorphism
 import TauCeti.Geometry.Manifold.Diffeomorph.IteratedFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The seam identities to every order, and smoothness along the seams
 
-Let `φ` be a diffeomorphism of a manifold `M` and let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))`
-be its mapping torus, with `X_φ = (ℝ / ℤ)_s × Y_φ`. A block almost complex structure on `X_φ`
-descends from a vertical family `K_((s,t),x)` of almost complex structures on `T_x M` which is
-periodic in `s`, `K_((s + 1, t), x) = K_((s, t), x)`, and satisfies the *seam identity*
+Let $`\varphi` be a diffeomorphism of a manifold $`M` and let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its mapping torus,
+with $`X_{\varphi} = (\mathbb{R} / \mathbb{Z})_s \times Y_{\varphi}`. A block almost complex
+structure on $`X_{\varphi}` descends from a vertical family $`K_{(s,t),x}` of almost complex
+structures on $`T_x M` which is periodic in $`s`, $`K_{(s + 1, t), x} = K_{(s, t), x}`, and
+satisfies the _seam identity_
 
-`dφ⁻¹_x ∘ K_((s, t), x) = K_((s, t + 1), φ⁻¹ x) ∘ dφ⁻¹_x`
+$`d\varphi^{-1}_x \circ K_{((s, t), x)} = K_{((s, t + 1), \varphi^{-1} x)} \circ d\varphi^{-1}_x`
 
-(`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). Relative constructions prescribe
-such families only over deck-invariant open subsets of `(ℝ × ℝ) × M`, with the seam identity
-required there (`TauCeti.SmoothMappingTorus.exists_verticalFamily_iUnion`).
+({name}`TauCeti.SmoothMappingTorus.suspensionAlmostComplexStructure`). Relative constructions
+prescribe such families only over deck-invariant open subsets of
+$`(\mathbb{R} \times \mathbb{R}) \times M`, with the seam identity required there
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.Glue")}`TauCeti.SmoothMappingTorus.exists_verticalFamily_iUnion`).
 
 This file shows that the seam identity then holds for the whole time-jet of the family, to every
-order. The statements concern an arbitrary family `A_(q, x)` of endomorphisms of the tangent
-spaces of `M`, indexed by the time plane `q = (s, t) ∈ ℝ × ℝ`, so that they apply to vertical
-complex structures, `A_(q, x) = K_(q, x)`, as well as to other prescribed vertical tensors. Fix `x`
-and read the family over `x` as the map `q ↦ A_(q, x)` from the time plane to the endomorphisms of
-`T_x M`. Its `k`-th iterated derivative `D^k A_(·, x)(q)`, a `k`-linear map on `ℝ × ℝ`
-with values in `End(T_x M)`, is its jet of order `k` at `q`. If the seam identity holds at all times
-near `q`, then for every `k`, all directions `m = (m₁, …, m_k)` and all `v ∈ T_x M`
+order. The statements concern an arbitrary family $`A_{q, x}` of endomorphisms of the tangent spaces
+of $`M`, indexed by the time plane $`q = (s, t) \in \mathbb{R} \times \mathbb{R}`, so that they
+apply to vertical complex structures, $`A_{q, x} = K_{q, x}`, as well as to other prescribed
+vertical tensors. Fix $`x` and read the family over $`x` as the map $`q \mapsto A_{q, x}` from the
+time plane to the endomorphisms of $`T_x M`. Its $`k`-th iterated derivative $`D^k A_{\cdot, x}(q)`,
+a $`k`-linear map on $`\mathbb{R} \times \mathbb{R}` with values in $`\operatorname{End}(T_x M)`, is
+its jet of order $`k` at $`q`. If the seam identity holds at all times near $`q`, then for every
+$`k`, all directions $`m = (m_1, \ldots, m_k)` and all $`v \in T_x M`
 
-`dφ⁻¹_x (D^k A_(·, x)(q)(m) v) = D^k A_(·, φ⁻¹ x)(q + (0, 1))(m) (dφ⁻¹_x v)`
+$`d\varphi^{-1}_x(D^k A_{(\cdot, x)}(q)(m)(v)) = D^k A_{(\cdot, \varphi^{-1} x)}(q + (0, 1))(m)(d\varphi^{-1}_x(v))`
 
-(`TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedFDeriv_apply_of_eventually`): the seam identity
-for the jets, with the same conjugation by `dφ⁻¹_x` at every order. Near `q` the seam identity says
-`A_(q' + (0, 1), φ⁻¹ x) = dφ⁻¹_x ∘ A_(q', x) ∘ (dφ⁻¹_x)⁻¹`, so the family over `φ⁻¹ x`, translated
-by `(0, 1)`, is the family over `x` followed by a continuous linear automorphism of the space of
-operators, conjugation by the invertible `dφ⁻¹_x`; iterated derivatives commute with translations
-of the variable and with continuous linear equivalences. No smoothness of the family is needed,
-and the argument works for any diffeomorphism `ψ` of `M`, any parameter space and any shift `c`
-(`Diffeomorph.mfderiv_iteratedFDeriv_apply_of_eventually`). The same holds on any open set `V`,
-deck-invariant or not (`TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedFDeriv_apply_of_isOpen`),
-where conversely the identity of order zero is the seam identity itself, so the seam identity on
-`V` is equivalent to the seam identity for the jets of every order on `V`
-(`forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply`, in the namespace
-`TauCeti.SmoothMappingTorus`). The derivatives `∂_t^k A` in the time `t` alone satisfy the seam
-identity too (`TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedDeriv_apply_of_eventually`).
-Periodicity in `s` passes to the jets by `Function.Periodic.iteratedFDeriv`.
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedFDeriv_apply_of_eventually`): the seam
+identity for the jets, with the same conjugation by $`d\varphi^{-1}_x` at every order. Near $`q` the
+seam identity says
+$`A_{(q' + (0, 1), \varphi^{-1} x)} = d\varphi^{-1}_x \circ A_{(q', x)} \circ (d\varphi^{-1}_x)^{-1}`,
+so the family over $`\varphi^{-1} x`, translated by $`(0, 1)`, is the family over $`x` followed by a
+continuous linear automorphism of the space of operators, conjugation by the invertible
+$`d\varphi^{-1}_x`; iterated derivatives commute with translations of the variable and with
+continuous linear equivalences. No smoothness of the family is needed, and the argument works for
+any diffeomorphism $`\psi` of $`M`, any parameter space and any shift $`c`
+({name}`Diffeomorph.mfderiv_iteratedFDeriv_apply_of_eventually`). The same holds on any open set
+$`V`, deck-invariant or not
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedFDeriv_apply_of_isOpen`), where
+conversely the identity of order zero is the seam identity itself, so the seam identity on $`V` is
+equivalent to the seam identity for the jets of every order on $`V`
+({forward (full := TauCeti.SmoothMappingTorus.forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply)}`forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply`,
+in the namespace {name}`TauCeti.SmoothMappingTorus`). The derivatives $`\partial_t^k A` in the time
+$`t` alone satisfy the seam identity too
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedDeriv_apply_of_eventually`). Periodicity
+in $`s` passes to the jets by
+{name (scope := "TauCeti.Analysis.Calculus.PeriodicDeriv")}`Function.Periodic.iteratedFDeriv`.
 
 When the seam identity holds everywhere, it propagates along the forward iterates of the seam:
-`d(φ^(-k))_x ∘ A_(q, x) = A_(q + (0, k), φ^(-k) x) ∘ d(φ^(-k))_x` for `k ∈ ℕ`
-(`TauCeti.SmoothMappingTorus.mfderiv_iterate_symm_apply_eq_apply_mfderiv`). Together with
-periodicity in `s`, the jets are then compatible with every deck transformation
-`((s, t), x) ↦ ((s + n, t + k), φ^(-k) x)` of the covering `(ℝ × ℝ) × M → X_φ`: the jet at
-`(q + (n, k), φ^(-k) x)` is the jet at `(q, x)` conjugated by `d(φ^(-k))_x`
-(`TauCeti.SmoothMappingTorus.mfderiv_inv_pow_iteratedFDeriv_apply_of_seam`); exchanging the two
-points covers `k < 0`. So the time-jets at the seams `t ∈ ℤ` of the mapping torus are all
-determined by the jets at `t = 0`, through the seam rule.
+$`d(\varphi^{-k})_x \circ A_{q, x} = A_{q + (0, k), \varphi^{-k} x} \circ d(\varphi^{-k})_x` for
+$`k \in \mathbb{N}`
+({name}`TauCeti.SmoothMappingTorus.mfderiv_iterate_symm_apply_eq_apply_mfderiv`). Together with
+periodicity in $`s`, the jets are then compatible with every deck transformation
+$`((s, t), x) \mapsto ((s + n, t + k), \varphi^{-k} x)` of the covering
+$`(\mathbb{R} \times \mathbb{R}) \times M \to X_{\varphi}`: the jet at
+$`(q + (n, k), \varphi^{-k} x)` is the jet at $`(q, x)` conjugated by $`d(\varphi^{-k})_x`
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_inv_pow_iteratedFDeriv_apply_of_seam`); exchanging the
+two points covers $`k < 0`. So the time-jets at the seams $`t \in \mathbb{Z}` of the mapping torus
+are all determined by the jets at $`t = 0`, through the seam rule.
 
-The same conjugation propagates smoothness. The seam identity says that `dφ⁻¹_x` conjugates the
-family at `(q, x)` to the family at `(q + (0, 1), φ⁻¹ x)`, and conversely `dφ_x` conjugates it to
-the family at `(q - (0, 1), φ x)`
-(`TauCeti.SmoothMappingTorus.mfderiv_apply_eq_apply_mfderiv_of_seam`). Smoothness of the family,
-as a section of the endomorphism bundle along `(ℝ × ℝ) × M → M`, near one point therefore gives
-smoothness near the other (`Diffeomorph.contMDiffAt_of_mfderiv_apply_eq`). Every time is an
-integer translate of a time in a slab `a < t < b` of width more than one, so a seam-compatible
-family which is smooth on such a slab is smooth everywhere
-(`TauCeti.SmoothMappingTorus.contMDiff_of_seam_of_contMDiffOn_Ioo`).
+The same conjugation propagates smoothness. The seam identity says that $`d\varphi^{-1}_x`
+conjugates the family at $`(q, x)` to the family at $`(q + (0, 1), \varphi^{-1} x)`, and conversely
+$`d\varphi_x` conjugates it to the family at $`(q - (0, 1), \varphi x)`
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_apply_eq_apply_mfderiv_of_seam`). Smoothness of the
+family, as a section of the endomorphism bundle along
+$`(\mathbb{R} \times \mathbb{R}) \times M \to M`, near one point therefore gives smoothness near the
+other ({name}`Diffeomorph.contMDiffAt_of_mfderiv_apply_eq`). Every time is an integer translate of a
+time in a slab $`a < t < b` of width more than one, so a seam-compatible family which is smooth on
+such a slab is smooth everywhere
+({forward}`TauCeti.SmoothMappingTorus.contMDiff_of_seam_of_contMDiffOn_Ioo`).
 
 ## Main results
 
-The declarations are in the namespace `TauCeti.SmoothMappingTorus`.
+The declarations are in the namespace {name}`TauCeti.SmoothMappingTorus`.
 
-* `mfderiv_symm_iteratedFDeriv_apply_of_eventually`: the seam identity near a time `q` gives the
-  seam identity for the jets of every order at `q`; `mfderiv_symm_iteratedFDeriv_apply_of_seam`
-  and `mfderiv_symm_iteratedFDeriv_apply_of_isOpen` are its global and open-set forms.
-* `forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply`: on an open set, the
-  seam identity is equivalent to the seam identity for the jets of every order.
-* `mfderiv_symm_iteratedDeriv_apply_of_eventually`: the same for the derivatives in the time `t`
-  alone.
-* `mfderiv_inv_pow_iteratedFDeriv_apply_of_seam`: with periodicity in `s`, the jets of a
-  seam-compatible family are compatible with every deck transformation.
-* `mfderiv_apply_eq_apply_mfderiv_of_seam`: the seam identity read backwards, through `dφ`.
-* `contMDiff_of_seam_of_contMDiffOn_Ioo`: a seam-compatible family smooth on a slab of times of
-  width more than one is smooth everywhere.
+* {forward (full := TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedFDeriv_apply_of_eventually)}`mfderiv_symm_iteratedFDeriv_apply_of_eventually`:
+  the seam identity near a time $`q` gives the seam identity for the jets of every order at $`q`;
+  {forward (full := TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedFDeriv_apply_of_seam)}`mfderiv_symm_iteratedFDeriv_apply_of_seam`
+  and
+  {forward (full := TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedFDeriv_apply_of_isOpen)}`mfderiv_symm_iteratedFDeriv_apply_of_isOpen`
+  are its global and open-set forms.
+* {forward (full := TauCeti.SmoothMappingTorus.forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply)}`forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply`:
+  on an open set, the seam identity is equivalent to the seam identity for the jets of every order.
+* {forward (full := TauCeti.SmoothMappingTorus.mfderiv_symm_iteratedDeriv_apply_of_eventually)}`mfderiv_symm_iteratedDeriv_apply_of_eventually`:
+  the same for the derivatives in the time $`t` alone.
+* {forward (full := TauCeti.SmoothMappingTorus.mfderiv_inv_pow_iteratedFDeriv_apply_of_seam)}`mfderiv_inv_pow_iteratedFDeriv_apply_of_seam`:
+  with periodicity in $`s`, the jets of a seam-compatible family are compatible with every deck
+  transformation.
+* {forward (full := TauCeti.SmoothMappingTorus.mfderiv_apply_eq_apply_mfderiv_of_seam)}`mfderiv_apply_eq_apply_mfderiv_of_seam`:
+  the seam identity read backwards, through $`d\varphi`.
+* {forward (full := TauCeti.SmoothMappingTorus.contMDiff_of_seam_of_contMDiffOn_Ioo)}`contMDiff_of_seam_of_contMDiffOn_Ioo`:
+  a seam-compatible family smooth on a slab of times of width more than one is smooth everywhere.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2 (admissible almost complex structures on
-  `ℝ × Y_φ`).
+  $`\mathbb{R} \times Y_{\varphi}`).
 -/
 
 public noncomputable section
@@ -114,11 +134,13 @@ section Seam
 
 variable {A : ℝ × ℝ → M → E →L[ℝ] E} {φ}
 
-/-- **The seam identity to every order.** If a family `A_(q, x)` of endomorphisms of the tangent
-spaces of `M`, indexed by the time plane, satisfies the seam identity
-`dφ⁻¹_x ∘ A_(q', x) = A_(q' + (0, 1), φ⁻¹ x) ∘ dφ⁻¹_x` for all times `q'` near `q`, its jets of
-every order `k` in the time plane satisfy it at `q`:
-`dφ⁻¹_x ∘ D^k A_(·, x)(q)(m) = D^k A_(·, φ⁻¹ x)(q + (0, 1))(m) ∘ dφ⁻¹_x`. -/
+/-- *The seam identity to every order.* If a family $`A_{q, x}` of endomorphisms of the tangent
+spaces of {lean}`M`, indexed by the time plane, satisfies the seam identity
+$`d\varphi^{-1}_x \circ A_{(q', x)} = A_{(q' + (0, 1), \varphi^{-1} x)} \circ d\varphi^{-1}_x` for
+all times $`q'` near {lean}`q`, its jets of every order {lean}`k` in the time plane satisfy it at
+{lean}`q`:
+$`d\varphi^{-1}_x \circ D^k A_{(\cdot, x)}(q)(m) = D^k A_{(\cdot, \varphi^{-1} x)}(q + (0, 1))(m) \circ d\varphi^{-1}_x`.
+-/
 theorem mfderiv_symm_iteratedFDeriv_apply_of_eventually {q : ℝ × ℝ} {x : M}
     (h : ∀ᶠ q' in 𝓝 q, ∀ v : TangentSpace I x, mfderiv I I φ.symm x (A q' x v) =
       A (q' + (0, 1)) (φ.symm x) (mfderiv I I φ.symm x v))
@@ -127,7 +149,7 @@ theorem mfderiv_symm_iteratedFDeriv_apply_of_eventually {q : ℝ × ℝ} {x : M}
       iteratedFDeriv ℝ k (fun q' ↦ A q' (φ.symm x)) (q + (0, 1)) m (mfderiv I I φ.symm x v) :=
   φ.symm.mfderiv_iteratedFDeriv_apply_of_eventually (by simp) h k m v
 
-/-- **The seam identity to every order, everywhere.** For a family satisfying the seam identity
+/-- *The seam identity to every order, everywhere.* For a family satisfying the seam identity
 at all points, the jets of every order satisfy it at all points. -/
 theorem mfderiv_symm_iteratedFDeriv_apply_of_seam
     (ht : ∀ q x (v : TangentSpace I x),
@@ -137,8 +159,9 @@ theorem mfderiv_symm_iteratedFDeriv_apply_of_seam
       iteratedFDeriv ℝ k (fun q' ↦ A q' (φ.symm x)) (q + (0, 1)) m (mfderiv I I φ.symm x v) :=
   mfderiv_symm_iteratedFDeriv_apply_of_eventually (Eventually.of_forall fun q' ↦ ht q' x) k m v
 
-/-- If a family satisfies the seam identity on an open set `V ⊆ (ℝ × ℝ) × M`, the seam identity
-for its jets of every order holds at every point of `V`. -/
+/-- If a family satisfies the seam identity on an open set
+$`V \subseteq (\mathbb{R} \times \mathbb{R}) \times M`, the seam identity for its jets of every
+order holds at every point of {lean}`V`. -/
 theorem mfderiv_symm_iteratedFDeriv_apply_of_isOpen {V : Set ((ℝ × ℝ) × M)} (hV : IsOpen V)
     (ht : ∀ p ∈ V, ∀ v : TangentSpace I p.2, mfderiv I I φ.symm p.2 (A p.1 p.2 v) =
       A (p.1 + (0, 1)) (φ.symm p.2) (mfderiv I I φ.symm p.2 v))
@@ -150,8 +173,9 @@ theorem mfderiv_symm_iteratedFDeriv_apply_of_isOpen {V : Set ((ℝ × ℝ) × M)
     (eventually_of_mem (hV'.mem_nhds hqx) fun q' hq' ↦ ht (q', x) hq') k m v
 
 variable (φ) in
-/-- On an open set `V ⊆ (ℝ × ℝ) × M`, a family satisfies the seam identity exactly when its jets
-of every order satisfy it: the identity of order zero is the seam identity. -/
+/-- On an open set $`V \subseteq (\mathbb{R} \times \mathbb{R}) \times M`, a family satisfies the
+seam identity exactly when its jets of every order satisfy it: the identity of order zero is the
+seam identity. -/
 theorem forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply
     {V : Set ((ℝ × ℝ) × M)} (hV : IsOpen V) :
     (∀ p ∈ V, ∀ v : TangentSpace I p.2, mfderiv I I φ.symm p.2 (A p.1 p.2 v) =
@@ -164,9 +188,9 @@ theorem forall_mfderiv_symm_apply_iff_forall_mfderiv_symm_iteratedFDeriv_apply
     fun h p hp v ↦ ?_⟩
   simpa only [iteratedFDeriv_zero_apply] using h p hp 0 ![] v
 
-/-- **The seam identity for the time derivatives.** If a family satisfies the seam identity at the
-times `(s, t')` for `t'` near `t`, its derivatives of every order `k` in the time `t` alone satisfy
-it at `(s, t)`. -/
+/-- *The seam identity for the time derivatives.* If a family satisfies the seam identity at the
+times $`(s, t')` for $`t'` near {lean}`t`, its derivatives of every order {lean}`k` in the time
+{lean}`t` alone satisfy it at $`(s, t)`. -/
 theorem mfderiv_symm_iteratedDeriv_apply_of_eventually {s t : ℝ} {x : M}
     (h : ∀ᶠ t' in 𝓝 t, ∀ v : TangentSpace I x, mfderiv I I φ.symm x (A (s, t') x v) =
       A (s, t' + 1) (φ.symm x) (mfderiv I I φ.symm x v))
@@ -186,11 +210,11 @@ section Deck
 variable {A : ℝ × ℝ → M → E →L[ℝ] E}
 variable {φ}
 
-/-- **The jets along every seam.** For a family periodic in `s` and seam-compatible, the jets of
+/-- *The jets along every seam.* For a family periodic in $`s` and seam-compatible, the jets of
 every order are compatible with every deck transformation
-`((s, t), x) ↦ ((s + n, t + k), φ^(-k) x)`, `n ∈ ℤ`, `k ∈ ℕ`: the jet at `(q + (n, k), φ^(-k) x)`
-is the jet at `(q, x)` conjugated by `d(φ^(-k))_x`. Exchanging the two points covers the deck
-transformations with `k < 0`. -/
+$`((s, t), x) \mapsto ((s + n, t + k), \varphi^{-k} x)`, $`n \in \mathbb{Z}`, $`k \in \mathbb{N}`:
+the jet at $`(q + (n, k), \varphi^{-k} x)` is the jet at $`(q, x)` conjugated by
+$`d(\varphi^{-k})_x`. Exchanging the two points covers the deck transformations with $`k < 0`. -/
 theorem mfderiv_inv_pow_iteratedFDeriv_apply_of_seam (hs : ∀ q x, A (q + (1, 0)) x = A q x)
     (ht : ∀ q x (v : TangentSpace I x),
       mfderiv I I φ.symm x (A q x v) = A (q + (0, 1)) (φ.symm x) (mfderiv I I φ.symm x v))
@@ -217,8 +241,9 @@ section Slab
 
 variable {A : ℝ × ℝ → M → E →L[ℝ] E} {φ}
 
-/-- A family satisfying the seam identity of `φ` is intertwined by `dφ` with its translate by one
-unit of time backwards: `dφ_x ∘ A_(q, x) = A_(q - (0, 1), φ x) ∘ dφ_x`. -/
+/-- A family satisfying the seam identity of {lean}`φ` is intertwined by $`d\varphi` with its
+translate by one unit of time backwards:
+$`d\varphi_x \circ A_{(q, x)} = A_{(q - (0, 1), \varphi x)} \circ d\varphi_x`. -/
 theorem mfderiv_apply_eq_apply_mfderiv_of_seam
     (ht : ∀ q x (v : TangentSpace I x),
       mfderiv I I φ.symm x (A q x v) = A (q + (0, 1)) (φ.symm x) (mfderiv I I φ.symm x v))
@@ -232,12 +257,14 @@ theorem mfderiv_apply_eq_apply_mfderiv_of_seam
 
 variable [FiniteDimensional ℝ E] [IsManifold I ∞ M]
 
-/-- **Smoothness spreads from a slab of times along the seams.** Let a family `A_(q, x)` of
-endomorphisms of the tangent spaces of `M`, indexed by the time plane `q = (s, t)`, satisfy the
-seam identity `dφ⁻¹_x ∘ A_(q, x) = A_(q + (0, 1), φ⁻¹ x) ∘ dφ⁻¹_x`. If it is `C^n`, as a section of
-the endomorphism bundle along `(ℝ × ℝ) × M → M`, on a slab `a < t < b` of width more than one, it
-is `C^n` everywhere: each time is an integer translate of a time in the slab, and the seam
-identity conjugates the family there by the differential of a power of `φ`. -/
+/-- *Smoothness spreads from a slab of times along the seams.* Let a family $`A_{q, x}` of
+endomorphisms of the tangent spaces of {lean}`M`, indexed by the time plane $`q = (s, t)`, satisfy
+the seam identity
+$`d\varphi^{-1}_x \circ A_{(q, x)} = A_{(q + (0, 1), \varphi^{-1} x)} \circ d\varphi^{-1}_x`. If it
+is $`C^n`, as a section of the endomorphism bundle along
+$`(\mathbb{R} \times \mathbb{R}) \times M \to M`, on a slab $`a < t < b` of width more than one, it
+is $`C^n` everywhere: each time is an integer translate of a time in the slab, and the seam identity
+conjugates the family there by the differential of a power of {lean}`φ`. -/
 theorem contMDiff_of_seam_of_contMDiffOn_Ioo {n : ℕ∞}
     (ht : ∀ q x (v : TangentSpace I x),
       mfderiv I I φ.symm x (A q x v) = A (q + (0, 1)) (φ.symm x) (mfderiv I I φ.symm x v))

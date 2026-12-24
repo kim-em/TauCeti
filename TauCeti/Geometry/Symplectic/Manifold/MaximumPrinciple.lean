@@ -12,79 +12,89 @@ public import TauCeti.Geometry.Manifold.TangentCone.Basic
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximum principle for `J`-holomorphic curves in an almost complex manifold
+# The maximum principle for $`J`-holomorphic curves in an almost complex manifold
 
-Let `M` be a manifold without boundary carrying a smooth almost complex structure `J`, a one-form
-`α` and a function `ρ : M → ℝ` with
+Let $`M` be a manifold without boundary carrying a smooth almost complex structure $`J`, a one-form
+$`\alpha` and a function $`\rho : M \to \mathbb{R}` with
 
-`dρ ∘ J = -α`.
+$`d\rho \circ J = -\alpha`.
 
-On the cylindrical end of a Liouville completion, `ρ` is the radial coordinate and `α` the Liouville
-primitive, and this is the condition that `J` is of contact type. A map `u : ℂ → M`, with
-`s + i t` the coordinate on `ℂ`, is `J`-holomorphic when it solves the Cauchy--Riemann equation
-`∂ₜu = J_z(u) ∂ₛu`, written here with the manifold derivative of `u`. The almost complex structure
-`J_z` may depend on the point `z` of the domain, with no regularity in `z`, as for continuation
-strips and parametrized families of Floer strips. For such a curve
+On the cylindrical end of a Liouville completion, $`\rho` is the radial coordinate and $`\alpha` the
+Liouville primitive, and this is the condition that $`J` is of contact type. A map
+$`u : \mathbb{C} \to M`, with $`s + i t` the coordinate on $`\mathbb{C}`, is $`J`-holomorphic when
+it solves the Cauchy--Riemann equation $`\partial_t u = J_z(u) \, \partial_s u`, written here with
+the manifold derivative of $`u`. The almost complex structure $`J_z` may depend on the point $`z` of
+the domain, with no regularity in $`z`, as for continuation strips and parametrized families of
+Floer strips. For such a curve
 
-`Δ(ρ ∘ u) = dα(∂ₛu, ∂ₜu) = dα(∂ₛu, J ∂ₛu)`
+$`\Delta(\rho \circ u) = d\alpha(\partial_s u, \partial_t u) = d\alpha(\partial_s u, J \, \partial_s u)`
 
-(`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mvfderiv_comp_eq_neg`), so `ρ ∘ u` is
-subharmonic where `dα` tames `J`
-(`TauCeti.Pseudoholomorphic.laplacian_comp_nonneg_of_mvfderiv_comp_eq_neg`).
-The proof reads `u`, `ρ`, `α` and `J` in the extended chart at `u z` and applies the computation
-in local coordinates, `TauCeti.JHolomorphic.laplacian_comp_eq_of_fderiv_comp_eq_neg`; the
-exterior derivative of `α` at `u z` is computed in that same chart.
+({forward}`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mvfderiv_comp_eq_neg`), so $`\rho \circ u`
+is subharmonic where $`d\alpha` tames $`J`
+({forward}`TauCeti.Pseudoholomorphic.laplacian_comp_nonneg_of_mvfderiv_comp_eq_neg`). The proof
+reads $`u`, $`\rho`, $`\alpha` and $`J` in the extended chart at $`u(z)` and applies the computation
+in local coordinates, {name}`TauCeti.JHolomorphic.laplacian_comp_eq_of_fderiv_comp_eq_neg`; the
+exterior derivative of $`\alpha` at $`u(z)` is computed in that same chart.
 
-The weak maximum principle then confines `J`-holomorphic curves to `{ρ ≤ R}` when the conditions
-above hold on `{ρ > R}`: a curve on a compact domain whose boundary is mapped into `{ρ ≤ R}`
-(`TauCeti.Pseudoholomorphic.comp_le_of_comp_le_frontier`), and a strip `ℝ × [0, 1]` whose two
-boundary lines and two ends `|ℜ z| ≥ T` are mapped into `{ρ ≤ R}`
-(`TauCeti.Pseudoholomorphic.comp_le_of_comp_le_strip_boundary_of_comp_le_ends`).
+The weak maximum principle then confines $`J`-holomorphic curves to $`\{\rho \le R\}` when the
+conditions above hold on $`\{\rho > R\}`: a curve on a compact domain whose boundary is mapped into
+$`\{\rho \le R\}` ({forward}`TauCeti.Pseudoholomorphic.comp_le_of_comp_le_frontier`), and a strip
+$`\mathbb{R} \times [0, 1]` whose two boundary lines and two ends $`|\mathfrak{R} z| \ge T` are
+mapped into $`\{\rho \le R\}`
+({forward}`TauCeti.Pseudoholomorphic.comp_le_of_comp_le_strip_boundary_of_comp_le_ends`).
 
-The boundary lines of a strip need not stay in `{ρ ≤ R}`. On the cylindrical end, a Lagrangian
-which is cylindrical at infinity is tangent to the Liouville field, so the Liouville primitive `α`
-vanishes on it. If a boundary line of the strip is mapped into such a Lagrangian, then `∂ₛu` is
-tangent to it, and the Cauchy--Riemann equation gives the Neumann condition
-`∂ₜ(ρ ∘ u) = dρ(J ∂ₛu) = -α(∂ₛu) = 0` along that line, which excludes a maximum of `ρ ∘ u` above
-`R` on the boundary. So a strip whose ends lie in `{ρ ≤ R}` lies in `{ρ ≤ R}` when its boundary
-lines move, outside `{ρ ≤ R}`, only in directions on which `α` vanishes
-(`TauCeti.Pseudoholomorphic.comp_le_of_neumann_of_comp_le_strip_ends`), in particular when each
-boundary line is mapped into a set on whose tangent cones `TauCeti.mtangentConeAt` the form `α`
-vanishes outside `{ρ ≤ R}` (`TauCeti.Pseudoholomorphic.comp_le_of_mapsTo_of_comp_le_strip_ends`).
-Along the boundary lines `u` is only asked to have a derivative within the closed strip, as a
-solution smooth up to the boundary does.
+The boundary lines of a strip need not stay in $`\{\rho \le R\}`. On the cylindrical end, a
+Lagrangian which is cylindrical at infinity is tangent to the Liouville field, so the Liouville
+primitive $`\alpha` vanishes on it. If a boundary line of the strip is mapped into such a
+Lagrangian, then $`\partial_s u` is tangent to it, and the Cauchy--Riemann equation gives the
+Neumann condition $`\partial_t(\rho \circ u) = d\rho(J \, \partial_s u) = -\alpha(\partial_s u) = 0`
+along that line, which excludes a maximum of $`\rho \circ u` above $`R` on the boundary. So a strip
+whose ends lie in $`\{\rho \le R\}` lies in $`\{\rho \le R\}` when its boundary lines move, outside
+$`\{\rho \le R\}`, only in directions on which $`\alpha` vanishes
+({forward}`TauCeti.Pseudoholomorphic.comp_le_of_neumann_of_comp_le_strip_ends`), in particular when
+each boundary line is mapped into a set on whose tangent cones {name}`TauCeti.mtangentConeAt` the
+form $`\alpha` vanishes outside $`\{\rho \le R\}`
+({forward}`TauCeti.Pseudoholomorphic.comp_le_of_mapsTo_of_comp_le_strip_ends`). Along the boundary
+lines $`u` is only asked to have a derivative within the closed strip, as a solution smooth up to
+the boundary does.
 
 These are the manifold forms of the statements in local coordinates in
-`TauCeti/Geometry/Symplectic/JHolomorphic/MaximumPrinciple.lean`. The curve need only be `C²` and
-solve the Cauchy--Riemann equation at the points which it maps into `{ρ > R}`, so the statements
-apply to Floer strips whose Hamiltonian vector fields vanish on `{ρ > R}`.
+{module}`TauCeti.Geometry.Symplectic.JHolomorphic.MaximumPrinciple`. The curve need only be $`C^2`
+and solve the Cauchy--Riemann equation at the points which it maps into $`\{\rho > R\}`, so the
+statements apply to Floer strips whose Hamiltonian vector fields vanish on $`\{\rho > R\}`.
 
-The results live in the organisational namespace `TauCeti.Pseudoholomorphic`, the manifold
-counterpart of `TauCeti.JHolomorphic` (see `TauCeti/Geometry/Symplectic/Manifold/JHolomorphic.lean`
-for the naming).
+The results live in the organisational namespace TauCeti.Pseudoholomorphic, the manifold
+counterpart of TauCeti.JHolomorphic (see
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.JHolomorphic` for the naming).
 
 ## Main results
 
-* `TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mvfderiv_comp_eq_neg`:
-  `Δ(ρ ∘ u) = dα(∂ₛu, ∂ₜu)` for a `J`-holomorphic curve when `dρ ∘ J = -α`.
-* `TauCeti.Pseudoholomorphic.laplacian_comp_nonneg_of_mvfderiv_comp_eq_neg`: if moreover `dα`
-  tames `J`, then `ρ ∘ u` is subharmonic.
-* `TauCeti.Pseudoholomorphic.comp_le_of_comp_le_frontier`: a `J`-holomorphic curve on a compact
-  domain with boundary in `{ρ ≤ R}` lies in `{ρ ≤ R}`.
-* `TauCeti.Pseudoholomorphic.comp_le_of_comp_le_strip_boundary_of_comp_le_ends`: the same for a
-  strip whose boundary lines and ends lie in `{ρ ≤ R}`.
-* `TauCeti.Pseudoholomorphic.comp_le_of_neumann_of_comp_le_strip_ends`: the same for a strip
-  whose ends lie in `{ρ ≤ R}` and whose boundary lines satisfy `α(∂ₛu) = 0` outside `{ρ ≤ R}`.
-* `TauCeti.Pseudoholomorphic.comp_le_of_mapsTo_of_comp_le_strip_ends`: the same for a strip whose
-  ends lie in `{ρ ≤ R}` and whose boundary lines are mapped into sets on whose tangent cones `α`
-  vanishes outside `{ρ ≤ R}`, such as exact Lagrangians cylindrical at infinity.
+* {forward}`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mvfderiv_comp_eq_neg`:
+  $`\Delta(\rho \circ u) = d\alpha(\partial_s u, \partial_t u)` for a $`J`-holomorphic curve when
+  $`d\rho \circ J = -\alpha`.
+* {forward}`TauCeti.Pseudoholomorphic.laplacian_comp_nonneg_of_mvfderiv_comp_eq_neg`: if moreover
+  $`d\alpha` tames $`J`, then $`\rho \circ u` is subharmonic.
+* {forward}`TauCeti.Pseudoholomorphic.comp_le_of_comp_le_frontier`: a $`J`-holomorphic curve on a
+  compact domain with boundary in $`\{\rho \le R\}` lies in $`\{\rho \le R\}`.
+* {forward}`TauCeti.Pseudoholomorphic.comp_le_of_comp_le_strip_boundary_of_comp_le_ends`: the same
+  for a strip whose boundary lines and ends lie in $`\{\rho \le R\}`.
+* {forward}`TauCeti.Pseudoholomorphic.comp_le_of_neumann_of_comp_le_strip_ends`: the same for a
+  strip whose ends lie in $`\{\rho \le R\}` and whose boundary lines satisfy
+  $`\alpha(\partial_s u) = 0` outside $`\{\rho \le R\}`.
+* {forward}`TauCeti.Pseudoholomorphic.comp_le_of_mapsTo_of_comp_le_strip_ends`: the same for a strip
+  whose ends lie in $`\{\rho \le R\}` and whose boundary lines are mapped into sets on whose tangent
+  cones $`\alpha` vanishes outside $`\{\rho \le R\}`, such as exact Lagrangians cylindrical at
+  infinity.
 
 ## References
 
-* M. Abouzaid and P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol.
-  **14** (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2 (the maximum principle for the radial
+* M. Abouzaid and P. Seidel, _An open string analogue of Viterbo functoriality_, Geom. Topol.
+  *14* (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2 (the maximum principle for the radial
   coordinate on the cylindrical end).
 -/
 
@@ -100,15 +110,16 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I ∞ M] {J : ℂ → SmoothAlmostComplexStructure I M} {α : RoughForm I M ℝ 1}
   {ρ : M → ℝ} {u : ℂ → M} {z : ℂ}
 
-/-- **The Laplacian of `ρ` along a `J`-holomorphic curve in a manifold.** Let `u : ℂ → M` be
-`C²` at `z` and solve the Cauchy--Riemann equation `∂ₜu = J_w(u) ∂ₛu` near `z`, for a family of
-almost complex structures `J_w` depending on the point `w` of the domain. Let `α` be a one-form
-differentiable at `u z` and `ρ` a function `C²` at `u z` with `dρ ∘ J_w = -α` at `u w` for `w`
-near `z`. Then
+/-- *The Laplacian of {lean}`ρ` along a {lean}`J`-holomorphic curve in a manifold.* Let
+$`u : \mathbb{C} \to M` be $`C^2` at {lean}`z` and solve the Cauchy--Riemann equation
+$`\partial_t u = J_w(u) \, \partial_s u` near {lean}`z`, for a family of almost complex structures
+$`J_w` depending on the point $`w` of the domain. Let {lean}`α` be a one-form differentiable at
+{lean}`u z` and {lean}`ρ` a function $`C^2` at {lean}`u z` with $`d\rho \circ J_w = -\alpha` at
+$`u(w)` for $`w` near {lean}`z`. Then
 
-`Δ(ρ ∘ u)(z) = dα(∂ₛu, ∂ₜu)`.
+$`\Delta(\rho \circ u)(z) = d\alpha(\partial_s u, \partial_t u)`.
 
-No regularity of `J_w` in `w` is needed. -/
+No regularity of $`J_w` in $`w` is needed. -/
 theorem laplacian_comp_eq_of_mvfderiv_comp_eq_neg
     (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hCR : ∀ᶠ w in 𝓝 z,
@@ -194,10 +205,10 @@ theorem laplacian_comp_eq_of_mvfderiv_comp_eq_neg
   rw [(laplacian_congr_nhds heq).self_of_nhds, hloc, hDα, hDα, hD₀, hD₀]
   exact (hR _ _).symm
 
-/-- **The radial coordinate is subharmonic along a `J`-holomorphic curve in a manifold.** Under
-the hypotheses of `TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mvfderiv_comp_eq_neg`, if the
-exterior derivative `dα` tames `J_z` at `u z`, that is `dα(v, J_z v) ≥ 0` for every `v`, then
-`Δ(ρ ∘ u)(z) ≥ 0`. -/
+/-- *The radial coordinate is subharmonic along a {lean}`J`-holomorphic curve in a manifold.* Under
+the hypotheses of {name}`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mvfderiv_comp_eq_neg`, if
+the exterior derivative $`d\alpha` tames $`J_z` at {lean}`u z`, that is $`d\alpha(v, J_z v) \ge 0`
+for every $`v`, then $`\Delta(\rho \circ u)(z) \ge 0`. -/
 theorem laplacian_comp_nonneg_of_mvfderiv_comp_eq_neg (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hCR : ∀ᶠ w in 𝓝 z,
       mfderiv 𝓘(ℝ, ℂ) I u w (Complex.I : ℂ) = J w (u w) (mfderiv 𝓘(ℝ, ℂ) I u w (1 : ℂ)))
@@ -210,9 +221,10 @@ theorem laplacian_comp_nonneg_of_mvfderiv_comp_eq_neg (hu : ContMDiffAt 𝓘(ℝ
   rw [laplacian_comp_eq_of_mvfderiv_comp_eq_neg hu hCR hρ hα hρJ, hCR.self_of_nhds]
   exact htame _
 
-/-- `ρ ∘ u` is `C²` and subharmonic at a point of an open set `U` at which it exceeds `R`, provided
-`u` is `C²` and `J`-holomorphic at the points of `U` which it maps into `{ρ > R}`, and the
-hypotheses of the maximum principle hold on `{ρ > R}` for every `J_w`. -/
+/-- $`\rho \circ u` is $`C^2` and subharmonic at a point of an open set {lean}`U` at which it
+exceeds {lean}`R`, provided {lean}`u` is $`C^2` and {lean}`J`-holomorphic at the points of {lean}`U`
+which it maps into $`\{\rho > R\}`, and the hypotheses of the maximum principle hold on
+$`\{\rho > R\}` for every $`J_w`. -/
 private theorem contDiffAt_and_laplacian_nonneg {R : ℝ} {U : Set ℂ} (hU : IsOpen U) (hz : z ∈ U)
     (hu : ∀ z ∈ U, R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hCR : ∀ z ∈ U, R < ρ (u z) →
@@ -232,13 +244,14 @@ private theorem contDiffAt_and_laplacian_nonneg {R : ℝ} {U : Set ℂ} (hU : Is
     (hnear.mono fun y hy ↦ hCR y hy.1 hy.2) (hρ _ hRz) (hα _ hRz)
     (hnear.mono fun y hy ↦ hρJ y (u y) hy.2) (htame z (u z) hRz)⟩
 
-/-- **The maximum principle for `J`-holomorphic curves in a manifold.** Let `J_w` be a family of
-almost complex structures depending on the point `w` of the domain. Suppose that on the region
-`{ρ > R}` the function `ρ` is `C²`, and for every `w`, `dρ ∘ J_w = -α` for a one-form `α`
-differentiable there, and `dα` tames `J_w`. Let `K ⊆ ℂ` be compact, with `ρ ∘ u` continuous on
-`K`, and let `u` be `C²` and solve `∂ₜu = J_w(u) ∂ₛu` at the points `w` of the interior of `K`
-which it maps into `{ρ > R}`. If `u` maps the frontier of `K` into `{ρ ≤ R}`, then it maps all of
-`K` into `{ρ ≤ R}`. -/
+/-- *The maximum principle for {lean}`J`-holomorphic curves in a manifold.* Let $`J_w` be a family
+of almost complex structures depending on the point $`w` of the domain. Suppose that on the region
+$`\{\rho > R\}` the function {lean}`ρ` is $`C^2`, and for every $`w`, $`d\rho \circ J_w = -\alpha`
+for a one-form {lean}`α` differentiable there, and $`d\alpha` tames $`J_w`. Let
+$`K \subseteq \mathbb{C}` be compact, with $`\rho \circ u` continuous on {lean}`K`, and let
+{lean}`u` be $`C^2` and solve $`\partial_t u = J_w(u) \, \partial_s u` at the points $`w` of the
+interior of {lean}`K` which it maps into $`\{\rho > R\}`. If {lean}`u` maps the frontier of
+{lean}`K` into $`\{\rho \le R\}`, then it maps all of {lean}`K` into $`\{\rho \le R\}`. -/
 theorem comp_le_of_comp_le_frontier {R : ℝ} {K : Set ℂ} (hK : IsCompact K)
     (hf : ContinuousOn (ρ ∘ u) K)
     (hu : ∀ z ∈ interior K, R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
@@ -257,16 +270,19 @@ theorem comp_le_of_comp_le_frontier {R : ℝ} {K : Set ℂ} (hK : IsCompact K)
       hRw).2)
     (fun w hw ↦ hbdry w hw) hz
 
-/-- **No escape for strips in a manifold with Neumann boundary conditions.** Let `J_w` be a family
-of almost complex structures depending on the point `w` of the strip. Suppose that on the region
-`{ρ > R}` the function `ρ` is `C²`, and for every `w`, `dρ ∘ J_w = -α` for a one-form `α`
-differentiable there, and `dα` tames `J_w`. Let `ρ ∘ u` be continuous on the closed strip
-`ℝ × [0, 1]`, let `u` be `C²` and solve `∂ₜu = J_w(u) ∂ₛu` at the points `w` of the open strip
-`ℝ × (0, 1)` which it maps into `{ρ > R}`, and suppose that `u` maps the two ends `|ℜ z| ≥ T` of
-the strip into `{ρ ≤ R}`. Suppose that at every point `z` of a boundary line `ℑ z = 0` or
-`ℑ z = 1` which `u` maps into `{ρ > R}`, the map `u` has a derivative `Du z` within the closed
-strip satisfying the Cauchy--Riemann equation `Du z I = J z (u z) (Du z 1)`, and `α` vanishes on
-its boundary direction `Du z 1`. Then `u` maps the whole strip into `{ρ ≤ R}`. -/
+/-- *No escape for strips in a manifold with Neumann boundary conditions.* Let $`J_w` be a family of
+almost complex structures depending on the point $`w` of the strip. Suppose that on the region
+$`\{\rho > R\}` the function {lean}`ρ` is $`C^2`, and for every $`w`, $`d\rho \circ J_w = -\alpha`
+for a one-form {lean}`α` differentiable there, and $`d\alpha` tames $`J_w`. Let $`\rho \circ u` be
+continuous on the closed strip $`\mathbb{R} \times [0, 1]`, let {lean}`u` be $`C^2` and solve
+$`\partial_t u = J_w(u) \, \partial_s u` at the points $`w` of the open strip
+$`\mathbb{R} \times (0, 1)` which it maps into $`\{\rho > R\}`, and suppose that {lean}`u` maps the
+two ends $`|\mathfrak{R} z| \ge T` of the strip into $`\{\rho \le R\}`. Suppose that at every point
+{lean}`z` of a boundary line $`\mathfrak{I} z = 0` or $`\mathfrak{I} z = 1` which {lean}`u` maps
+into $`\{\rho > R\}`, the map {lean}`u` has a derivative {lean}`Du z` within the closed strip
+satisfying the Cauchy--Riemann equation {lean}`Du z Complex.I = J z (u z) (Du z 1)`, and {lean}`α`
+vanishes on its boundary direction {lean}`Du z 1`. Then {lean}`u` maps the whole strip into
+$`\{\rho \le R\}`. -/
 theorem comp_le_of_neumann_of_comp_le_strip_ends {R T : ℝ}
     {Du : (z : ℂ) → ℂ →L[ℝ] TangentSpace I (u z)}
     (hf : ContinuousOn (ρ ∘ u) (univ ×ℂ Icc 0 1))
@@ -300,13 +316,16 @@ theorem comp_le_of_neumann_of_comp_le_strip_ends {R T : ℝ}
         (hDu w hw hRw))
   · rw [ContinuousLinearMap.comp_apply, hCRbdry w hw hRw, hρJ w _ hRw, hαbdry w hw hRw, neg_zero]
 
-/-- **No escape for strips in a manifold.** Let `J_w` be a family of almost complex structures
-depending on the point `w` of the strip. Suppose that on the region `{ρ > R}` the function `ρ` is
-`C²`, and for every `w`, `dρ ∘ J_w = -α` for a one-form `α` differentiable there, and `dα` tames
-`J_w`. Let `ρ ∘ u` be continuous on the closed strip `ℝ × [0, 1]`, and let `u` be `C²` and solve
-`∂ₜu = J_w(u) ∂ₛu` at the points `w` of the open strip `ℝ × (0, 1)` which it maps into
-`{ρ > R}`. If `u` maps both boundary lines `ℑ z = 0` and `ℑ z = 1` into `{ρ ≤ R}`, and also the
-two ends `|ℜ z| ≥ T` of the strip for some `T`, then `u` maps the whole strip into `{ρ ≤ R}`. -/
+/-- *No escape for strips in a manifold.* Let $`J_w` be a family of almost complex structures
+depending on the point $`w` of the strip. Suppose that on the region $`\{\rho > R\}` the function
+{lean}`ρ` is $`C^2`, and for every $`w`, $`d\rho \circ J_w = -\alpha` for a one-form {lean}`α`
+differentiable there, and $`d\alpha` tames $`J_w`. Let $`\rho \circ u` be continuous on the closed
+strip $`\mathbb{R} \times [0, 1]`, and let {lean}`u` be $`C^2` and solve
+$`\partial_t u = J_w(u) \, \partial_s u` at the points $`w` of the open strip
+$`\mathbb{R} \times (0, 1)` which it maps into $`\{\rho > R\}`. If {lean}`u` maps both boundary
+lines $`\mathfrak{I} z = 0` and $`\mathfrak{I} z = 1` into $`\{\rho \le R\}`, and also the two ends
+$`|\mathfrak{R} z| \ge T` of the strip for some {lean}`T`, then {lean}`u` maps the whole strip into
+$`\{\rho \le R\}`. -/
 theorem comp_le_of_comp_le_strip_boundary_of_comp_le_ends {R T : ℝ}
     (hf : ContinuousOn (ρ ∘ u) (univ ×ℂ Icc 0 1))
     (hu : ∀ z : ℂ, 0 < z.im → z.im < 1 → R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
@@ -327,19 +346,22 @@ theorem comp_le_of_comp_le_strip_boundary_of_comp_le_ends {R T : ℝ}
     (fun w hw hRw ↦ (hbdry w hw hRw).elim) (fun w hw hRw ↦ (hbdry w hw hRw).elim)
     (fun w hw hRw ↦ (hbdry w hw hRw).elim) hends hz₀ hz₁
 
-/-- **No escape for strips in a manifold with boundary on exact cylindrical Lagrangians.** Let
-`J_w` be a family of almost complex structures depending on the point `w` of the strip. Suppose
-that on the region `{ρ > R}` the function `ρ` is `C²`, and for every `w`, `dρ ∘ J_w = -α` for a
-one-form `α` differentiable there, and `dα` tames `J_w`. Let `ρ ∘ u` be continuous on the closed
-strip `ℝ × [0, 1]`, let `u` be `C²` and solve `∂ₜu = J_w(u) ∂ₛu` at the points `w` of the open
-strip `ℝ × (0, 1)` which it maps into `{ρ > R}`, and suppose that `u` maps the two ends
-`|ℜ z| ≥ T` of the strip into `{ρ ≤ R}`. Let `u` map the boundary line `ℑ z = 0` into `L₀` and the
-line `ℑ z = 1` into `L₁`, where at every point `x` of `Lᵢ` with `R < ρ x` the form `α x` vanishes
-on the tangent cone `TauCeti.mtangentConeAt I Lᵢ x`, as the Liouville primitive does on an exact
-Lagrangian which is cylindrical at infinity. Suppose that at every point `z` of a boundary line
-which `u` maps into `{ρ > R}`, the map `u` has a derivative `Du z` within the closed strip
-satisfying the Cauchy--Riemann equation `Du z I = J z (u z) (Du z 1)`. Then `u` maps the whole
-strip into `{ρ ≤ R}`. -/
+/-- *No escape for strips in a manifold with boundary on exact cylindrical Lagrangians.* Let $`J_w`
+be a family of almost complex structures depending on the point $`w` of the strip. Suppose that on
+the region $`\{\rho > R\}` the function {lean}`ρ` is $`C^2`, and for every $`w`,
+$`d\rho \circ J_w = -\alpha` for a one-form {lean}`α` differentiable there, and $`d\alpha` tames
+$`J_w`. Let $`\rho \circ u` be continuous on the closed strip $`\mathbb{R} \times [0, 1]`, let
+{lean}`u` be $`C^2` and solve $`\partial_t u = J_w(u) \, \partial_s u` at the points $`w` of the
+open strip $`\mathbb{R} \times (0, 1)` which it maps into $`\{\rho > R\}`, and suppose that
+{lean}`u` maps the two ends $`|\mathfrak{R} z| \ge T` of the strip into $`\{\rho \le R\}`. Let
+{lean}`u` map the boundary line $`\mathfrak{I} z = 0` into {lean}`L₀` and the line
+$`\mathfrak{I} z = 1` into {lean}`L₁`, where at every point $`x` of $`L_i` with $`R < \rho x` the
+form $`\alpha x` vanishes on the tangent cone $`\operatorname{mtangentConeAt}(I, L_i, x)`, as the
+Liouville primitive does on an exact Lagrangian which is cylindrical at infinity. Suppose that at
+every point {lean}`z` of a boundary line which {lean}`u` maps into $`\{\rho > R\}`, the map
+{lean}`u` has a derivative {lean}`Du z` within the closed strip satisfying the Cauchy--Riemann
+equation {lean}`Du z Complex.I = J z (u z) (Du z 1)`. Then {lean}`u` maps the whole strip into
+$`\{\rho \le R\}`. -/
 theorem comp_le_of_mapsTo_of_comp_le_strip_ends {R T : ℝ} {L₀ L₁ : Set M}
     {Du : (z : ℂ) → ℂ →L[ℝ] TangentSpace I (u z)}
     (hf : ContinuousOn (ρ ∘ u) (univ ×ℂ Icc 0 1))

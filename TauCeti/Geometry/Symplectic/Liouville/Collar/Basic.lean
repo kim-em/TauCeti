@@ -23,26 +23,28 @@ set_option doc.verso true
 # The local Liouville flow out of a hypersurface
 
 Let $`Z` be a smooth vector field on a manifold $`M` which is the Liouville field of a one-form
-$`\alpha`, `ι_Z dα = α`, and let $`\iota : S \to M` be a smooth map, typically the inclusion of a
-hypersurface. No completeness of $`Z` is assumed. The *local Liouville flow map* is
+$`\alpha`, $`\iota_Z d\alpha = \alpha`, and let $`\iota : S \to M` be a smooth map, typically the
+inclusion of a hypersurface. No completeness of $`Z` is assumed. The *local Liouville flow map* is
 $`\Phi(t, s) = \varphi_t(\iota s)`, where $`\varphi` is the maximal flow of $`Z`
-({name}`TauCeti.flowOf`). It is defined on the open set `D = {(t, s) | φₜ(ι s) is defined}` of
-$`\mathbb{R} \times S`, which contains `{0} × S`; its slice over each $`s` is an open interval
-around $`0` whose length varies with $`s`. On this domain:
+({name}`TauCeti.flowOf`). It is defined on the open set
+$`D = \{(t, s) \mid \varphi_t(\iota s) \text{ is defined}\}` of $`\mathbb{R} \times S`, which
+contains $`\{0\} \times S`; its slice over each $`s` is an open interval around $`0` whose length
+varies with $`s`. On this domain:
 
-* $`\Phi` pulls $`\alpha` back to the symplectization form `eᵗ ι^* α`
-  ({forward}`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`), and `dα` back to
-  `d(eᵗ ι^* α)` ({forward}`TauCeti.mpullback_flowOf_comp_mextDeriv_apply`). In the convention
-  `ω = -dλ` of an exact symplectic manifold, whose Liouville field satisfies `ι_Z ω = -λ`, this says
-  `Φ^*(-λ) = eᵗ (-λ)|_S` and `Φ^* ω = d(eᵗ (-λ)|_S)`, taking `α = -λ`.
-* If `ι^* α` is a contact form, then $`\Phi` pulls `dα` back to the symplectic form `d(eᵗ ι^* α)`,
-  so its differential is injective at every point of $`D`
+* $`\Phi` pulls $`\alpha` back to the symplectization form $`e^t \iota^* \alpha`
+  ({forward}`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`), and $`d\alpha` back to
+  $`d(e^t \iota^* \alpha)` ({forward}`TauCeti.mpullback_flowOf_comp_mextDeriv_apply`). In the
+  convention $`\omega = -d\lambda` of an exact symplectic manifold, whose Liouville field satisfies
+  $`\iota_Z \omega = -\lambda`, this says $`\Phi^*(-\lambda) = e^t (-\lambda)|_S` and
+  $`\Phi^* \omega = d(e^t (-\lambda)|_S)`, taking $`\alpha = -\lambda`.
+* If $`\iota^* \alpha` is a contact form, then $`\Phi` pulls $`d\alpha` back to the symplectic form
+  $`d(e^t \iota^* \alpha)`, so its differential is injective at every point of $`D`
   ({forward}`TauCeti.injective_mfderiv_flowOf_comp`). When $`S` has one dimension less than $`M`,
   $`\Phi` is therefore a local diffeomorphism at every point of $`D`
   ({forward}`TauCeti.isLocalDiffeomorphAt_flowOf_comp`).
 * If moreover $`\iota` is a topological embedding, then $`\Phi` is injective and a local
-  diffeomorphism on a collar `{(t, s) | |t| < ε s}` of `{0} × S` inside $`D`, whose width
-  $`\varepsilon` is a positive continuous function on $`S`
+  diffeomorphism on a collar $`\{(t, s) \mid |t| < \varepsilon s\}` of $`\{0\} \times S` inside
+  $`D`, whose width $`\varepsilon` is a positive continuous function on $`S`
   ({forward}`TauCeti.exists_continuous_pos_injOn_flowOf_comp`). So $`\Phi` is a diffeomorphism from
   this collar onto an open neighbourhood of the image of $`\iota`. No compactness of $`S` is needed,
   only that $`S` and $`M` are pseudometrizable, as second countable Hausdorff manifolds are.
@@ -50,37 +52,41 @@ around $`0` whose length varies with $`s`. On this domain:
   injective and a local diffeomorphism on $`(-\varepsilon, \varepsilon) \times S` for some
   $`\varepsilon > 0` ({forward}`TauCeti.exists_pos_injOn_flowOf_comp`).
 
-A hypersurface transverse to the Liouville field of a nondegenerate `dα` carries the contact form
-`ι^* α` ({name}`TauCeti.IsContactType.isContactForm_mpullback`), so for such a hypersurface the
-local Liouville flow map is a local diffeomorphism on its whole domain
+A hypersurface transverse to the Liouville field of a nondegenerate $`d\alpha` carries the contact
+form $`\iota^* \alpha` ({name}`TauCeti.IsContactType.isContactForm_mpullback`), so for such a
+hypersurface the local Liouville flow map is a local diffeomorphism on its whole domain
 ({forward}`TauCeti.isLocalDiffeomorphAt_flowOf_comp_of_isTransverseAlong`). For a complete Liouville
-field, the identity `Φ^* α = eᵗ ι^* α` holds on all of $`\mathbb{R} \times S`
-(`TauCeti.mpullback_globalFlow_comp_eq_symplectization`).
+field, the identity $`\Phi^* \alpha = e^t \iota^* \alpha` holds on all of $`\mathbb{R} \times S`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Symplectization")}`TauCeti.mpullback_globalFlow_comp_eq_symplectization`).
 
 Packaging the collar map with its smooth inverse gives the collar neighbourhood theorem. For an
-embedded hypersurface $`\iota` with `ι^* α` contact, $`\Phi` is a diffeomorphism
-({name}`PartialDiffeomorph`) from a collar `{(t, s) | |t| < ε s}` onto an open neighbourhood of the
-image of $`\iota`, pulling $`\alpha` back to `eᵗ ι^* α` and `dα` back to `d(eᵗ ι^* α)`
+embedded hypersurface $`\iota` with $`\iota^* \alpha` contact, $`\Phi` is a diffeomorphism
+({name}`PartialDiffeomorph`) from a collar $`\{(t, s) \mid |t| < \varepsilon s\}` onto an open
+neighbourhood of the image of $`\iota`, pulling $`\alpha` back to $`e^t \iota^* \alpha` and
+$`d\alpha` back to $`d(e^t \iota^* \alpha)`
 ({forward}`TauCeti.exists_continuous_pos_partialDiffeomorph_flowOf_comp`; with constant width for
 compact $`S`, {forward}`TauCeti.exists_pos_partialDiffeomorph_flowOf_comp`). For a hypersurface of
-restricted contact type in a symplectic manifold `(M, σ = dα)` this identifies a neighbourhood of
-the hypersurface with a collar of `{0} × S` in the symplectization `(ℝ × S, d(eᵗ ι^* α))` of its
-contact form
+restricted contact type in a symplectic manifold $`(M, \sigma = d\alpha)` this identifies a
+neighbourhood of the hypersurface with a collar of $`\{0\} \times S` in the symplectization
+$`(\mathbb{R} \times S, d(e^t \iota^* \alpha))` of its contact form
 ({forward (full := TauCeti.IsRestrictedContactType.exists_continuous_pos_partialDiffeomorph_mpullback_eq_symplectization)}`IsRestrictedContactType.exists_continuous_pos_partialDiffeomorph_mpullback_eq_symplectization`
-in the `TauCeti` namespace). The inverse needs a nonempty $`S`, since $`M` maps back into
+in the TauCeti namespace). The inverse needs a nonempty $`S`, since $`M` maps back into
 $`\mathbb{R} \times S`.
 
-Conversely, the boundary form $`\beta` of any partial diffeomorphism `Φ : ℝ × S ⇀ X` pulling a
-one-form $`\alpha` with nondegenerate `dα` back to $`e^t \beta` is a contact form, as soon as the
-source of $`\Phi` meets every line `ℝ × {s}`
+Conversely, the boundary form $`\beta` of any partial diffeomorphism
+$`\Phi : \mathbb{R} \times S \rightharpoonup X` pulling a one-form $`\alpha` with nondegenerate
+$`d\alpha` back to $`e^t \beta` is a contact form, as soon as the source of $`\Phi` meets every line
+$`\mathbb{R} \times \{s\}`
 ({forward}`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`).
 
 ## Main results
 
-* {forward}`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`: `Φ^* α = eᵗ ι^* α` on $`D`.
-* {forward}`TauCeti.mpullback_flowOf_comp_mextDeriv_apply`: `Φ^* dα = d(eᵗ ι^* α)` on $`D`.
-* {forward}`TauCeti.injective_mfderiv_flowOf_comp`: for a contact form `ι^* α`, $`\Phi` is an
-  immersion on $`D`.
+* {forward}`TauCeti.mpullback_flowOf_comp_apply_eq_symplectization`:
+  $`\Phi^* \alpha = e^t \iota^* \alpha` on $`D`.
+* {forward}`TauCeti.mpullback_flowOf_comp_mextDeriv_apply`:
+  $`\Phi^* d\alpha = d(e^t \iota^* \alpha)` on $`D`.
+* {forward}`TauCeti.injective_mfderiv_flowOf_comp`: for a contact form $`\iota^* \alpha`, $`\Phi` is
+  an immersion on $`D`.
 * {forward}`TauCeti.isLocalDiffeomorphAt_flowOf_comp`,
   {forward}`TauCeti.isLocalDiffeomorphAt_flowOf_comp_of_isTransverseAlong`: for a hypersurface,
   $`\Phi` is a local diffeomorphism at every point of $`D`.
@@ -92,10 +98,10 @@ source of $`\Phi` meets every line `ℝ × {s}`
   where it is injective and a local diffeomorphism, the collar map is a partial diffeomorphism.
 * {forward}`TauCeti.exists_continuous_pos_partialDiffeomorph_flowOf_comp`,
   {forward}`TauCeti.exists_pos_partialDiffeomorph_flowOf_comp`: the collar map as a diffeomorphism
-  onto an open neighbourhood of the hypersurface, pulling $`\alpha` back to `eᵗ ι^* α`.
+  onto an open neighbourhood of the hypersurface, pulling $`\alpha` back to $`e^t \iota^* \alpha`.
 * {forward (full := TauCeti.IsRestrictedContactType.exists_continuous_pos_partialDiffeomorph_mpullback_eq_symplectization)}`IsRestrictedContactType.exists_continuous_pos_partialDiffeomorph_mpullback_eq_symplectization`,
   {forward (full := TauCeti.IsRestrictedContactType.exists_pos_partialDiffeomorph_mpullback_eq_symplectization)}`IsRestrictedContactType.exists_pos_partialDiffeomorph_mpullback_eq_symplectization`
-  (in the `TauCeti` namespace): a neighbourhood of a hypersurface of restricted contact type is
+  (in the TauCeti namespace): a neighbourhood of a hypersurface of restricted contact type is
   symplectomorphic to a collar in the symplectization of its contact form.
 * {forward}`PartialDiffeomorph.isContactForm_of_mpullback_eq_symplectization`: the boundary form of
   a Liouville collar is a contact form.
@@ -135,10 +141,10 @@ private theorem contMDiffAt_flowOf_comp_uncurry {p : ℝ × S} (hp : (p.1, ι p.
 variable [IsManifold J ∞ S] {α : SmoothForm I M ℝ 1}
 
 /-- *The local Liouville flow map pulls the primitive back to the symplectization form.* Let the
-smooth vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`, and
-let $`\iota : S \to M` be smooth. At every point of its domain, the local flow map
-$`(t, s) \mapsto \varphi_t(\iota s)` pulls {lean}`α` back to the symplectization form `eᵗ ι^* α` of
-the restricted form. -/
+smooth vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`,
+$`\iota_Z d\alpha = \alpha`, and let $`\iota : S \to M` be smooth. At every point of its domain, the
+local flow map $`(t, s) \mapsto \varphi_t(\iota s)` pulls {lean}`α` back to the symplectization form
+$`e^t \iota^* \alpha` of the restricted form. -/
 theorem mpullback_flowOf_comp_apply_eq_symplectization (hZα : (mextDeriv α.val).interior Z = α.val)
     {p : ℝ × S} (hp : (p.1, ι p.2) ∈ flowDomain Z) :
     mpullback (𝓘(ℝ).prod J) I (fun q : ℝ × S ↦ flowOf Z q.1 (ι q.2)) α.val p =
@@ -159,10 +165,11 @@ theorem mpullback_flowOf_comp_apply_eq_symplectization (hZα : (mextDeriv α.val
     RoughForm.apply_eq_zero_of_interior_eq hZα, smul_zero, zero_add,
     Manifold.tangentSpaceProdEquiv_apply, hs]
 
-/-- *The local Liouville flow map pulls `dα` back to `d(eᵗ ι^* α)`.* Let the smooth vector field
-{lean}`Z` be the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`, and let $`\iota : S \to M`
-be smooth. At every point of its domain, the local flow map $`(t, s) \mapsto \varphi_t(\iota s)`
-pulls `dα` back to the exterior derivative of the symplectization form `eᵗ ι^* α`. -/
+/-- *The local Liouville flow map pulls $`d\alpha` back to $`d(e^t \iota^* \alpha)`.* Let the smooth
+vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`,
+$`\iota_Z d\alpha = \alpha`, and let $`\iota : S \to M` be smooth. At every point of its domain, the
+local flow map $`(t, s) \mapsto \varphi_t(\iota s)` pulls $`d\alpha` back to the exterior derivative
+of the symplectization form $`e^t \iota^* \alpha`. -/
 theorem mpullback_flowOf_comp_mextDeriv_apply (hZα : (mextDeriv α.val).interior Z = α.val)
     {p : ℝ × S} (hp : (p.1, ι p.2) ∈ flowDomain Z) :
     mpullback (𝓘(ℝ).prod J) I (fun q : ℝ × S ↦ flowOf Z q.1 (ι q.2)) (mextDeriv α.val) p =
@@ -176,10 +183,10 @@ theorem mpullback_flowOf_comp_mextDeriv_apply (hZα : (mextDeriv α.val).interio
   exact mpullback_flowOf_comp_apply_eq_symplectization hZ hι hZα hq
 
 /-- *The local Liouville flow map is an immersion.* Let the smooth vector field {lean}`Z` be the
-Liouville field of the one-form {lean}`α`, `ι_Z dα = α`, and let $`\iota : S \to M` be smooth with
-`ι^* α` a contact form. Then the local flow map $`(t, s) \mapsto \varphi_t(\iota s)` has injective
-differential at every point of its domain, since it pulls `dα` back to the symplectic form
-`d(eᵗ ι^* α)`. -/
+Liouville field of the one-form {lean}`α`, $`\iota_Z d\alpha = \alpha`, and let $`\iota : S \to M`
+be smooth with $`\iota^* \alpha` a contact form. Then the local flow map
+$`(t, s) \mapsto \varphi_t(\iota s)` has injective differential at every point of its domain, since
+it pulls $`d\alpha` back to the symplectic form $`d(e^t \iota^* \alpha)`. -/
 theorem injective_mfderiv_flowOf_comp (hZα : (mextDeriv α.val).interior Z = α.val)
     (hα : (SmoothForm.mpullback ι hι α).IsContactForm) {p : ℝ × S}
     (hp : (p.1, ι p.2) ∈ flowDomain Z) :
@@ -192,9 +199,10 @@ theorem injective_mfderiv_flowOf_comp (hZα : (mextDeriv α.val).interior Z = α
   exact (mextDeriv α.val _).map_coord_zero 0 rfl
 
 /-- *The local Liouville flow map is a local diffeomorphism.* Let the smooth vector field {lean}`Z`
-be the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`, and let $`\iota : S \to M` be smooth
-from a boundaryless manifold of one dimension less, with `ι^* α` a contact form. Then the local flow
-map $`(t, s) \mapsto \varphi_t(\iota s)` is a local diffeomorphism at every point of its domain. -/
+be the Liouville field of the one-form {lean}`α`, $`\iota_Z d\alpha = \alpha`, and let
+$`\iota : S \to M` be smooth from a boundaryless manifold of one dimension less, with
+$`\iota^* \alpha` a contact form. Then the local flow map $`(t, s) \mapsto \varphi_t(\iota s)` is a
+local diffeomorphism at every point of its domain. -/
 theorem isLocalDiffeomorphAt_flowOf_comp [FiniteDimensional ℝ E'] [J.Boundaryless]
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) (hZα : (mextDeriv α.val).interior Z = α.val)
     (hα : (SmoothForm.mpullback ι hι α).IsContactForm) {p : ℝ × S}
@@ -214,12 +222,12 @@ theorem isLocalDiffeomorphAt_flowOf_comp [FiniteDimensional ℝ E'] [J.Boundaryl
     (ContinuousLinearMap.ext fun w ↦ LinearMap.linearEquivOfInjective_apply hinj hdim' w)
 
 /-- *The Liouville collar of a compact hypersurface has uniform width.* Let the smooth vector field
-{lean}`Z` be the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`, and let $`\iota : S \to M`
-be a smooth injective map from a compact boundaryless manifold of one dimension less, with `ι^* α` a
-contact form. Then for some $`\varepsilon > 0` the flow $`\varphi_t(\iota s)` is defined for
-$`|t| < \varepsilon`, and on the collar $`(-\varepsilon, \varepsilon) \times S` the local flow map
-$`(t, s) \mapsto \varphi_t(\iota s)` is injective and a local diffeomorphism, that is, a
-diffeomorphism onto an open subset of {lean}`M`. -/
+{lean}`Z` be the Liouville field of the one-form {lean}`α`, $`\iota_Z d\alpha = \alpha`, and let
+$`\iota : S \to M` be a smooth injective map from a compact boundaryless manifold of one dimension
+less, with $`\iota^* \alpha` a contact form. Then for some $`\varepsilon > 0` the flow
+$`\varphi_t(\iota s)` is defined for $`|t| < \varepsilon`, and on the collar
+$`(-\varepsilon, \varepsilon) \times S` the local flow map $`(t, s) \mapsto \varphi_t(\iota s)` is
+injective and a local diffeomorphism, that is, a diffeomorphism onto an open subset of {lean}`M`. -/
 theorem exists_pos_injOn_flowOf_comp [FiniteDimensional ℝ E'] [J.Boundaryless] [CompactSpace S]
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) (hZα : (mextDeriv α.val).interior Z = α.val)
     (hα : (SmoothForm.mpullback ι hι α).IsContactForm) (hιi : Function.Injective ι) :
@@ -253,15 +261,16 @@ theorem exists_pos_injOn_flowOf_comp [FiniteDimensional ℝ E'] [J.Boundaryless]
     fun p ↦ hloc ⟨p, (hsub p.property).1⟩⟩
 
 /-- *The Liouville collar of a noncompact hypersurface.* Let the smooth vector field {lean}`Z` be
-the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`, and let $`\iota : S \to M` be a smooth
-topological embedding of a boundaryless manifold of one dimension less, with `ι^* α` a contact form.
-Then for some positive continuous width $`\varepsilon : S \to \mathbb{R}` the flow
-$`\varphi_t(\iota s)` is defined for $`|t| < \varepsilon s`, and on the collar
-`{(t, s) | |t| < ε s}` of `{0} × S` the local flow map $`(t, s) \mapsto \varphi_t(\iota s)` is
-injective and a local diffeomorphism, that is, a diffeomorphism onto an open subset of {lean}`M`.
+the Liouville field of the one-form {lean}`α`, $`\iota_Z d\alpha = \alpha`, and let
+$`\iota : S \to M` be a smooth topological embedding of a boundaryless manifold of one dimension
+less, with $`\iota^* \alpha` a contact form. Then for some positive continuous width
+$`\varepsilon : S \to \mathbb{R}` the flow $`\varphi_t(\iota s)` is defined for
+$`|t| < \varepsilon s`, and on the collar $`\{(t, s) \mid |t| < \varepsilon s\}` of
+$`\{0\} \times S` the local flow map $`(t, s) \mapsto \varphi_t(\iota s)` is injective and a local
+diffeomorphism, that is, a diffeomorphism onto an open subset of {lean}`M`.
 
 No compactness of {lean}`S` is needed. The embedding hypothesis is necessary: the collar map is a
-homeomorphism onto its open image and restricts to {lean}`ι` on `{0} × S`. -/
+homeomorphism onto its open image and restricts to {lean}`ι` on $`\{0\} \times S`. -/
 theorem exists_continuous_pos_injOn_flowOf_comp [FiniteDimensional ℝ E'] [J.Boundaryless]
     [TopologicalSpace.PseudoMetrizableSpace M] [TopologicalSpace.PseudoMetrizableSpace S]
     (hdim : finrank ℝ E' + 1 = finrank ℝ E) (hZα : (mextDeriv α.val).interior Z = α.val)
@@ -296,10 +305,11 @@ theorem exists_continuous_pos_injOn_flowOf_comp [FiniteDimensional ℝ E'] [J.Bo
     (hemb.injective (a₁ := ⟨p, hsub hp⟩) (a₂ := ⟨q, hsub hq⟩) hpq)
 
 /-- *The Liouville collar of a transverse hypersurface is locally diffeomorphic.* Let the smooth
-vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`, with `dα`
-nondegenerate, and let $`\iota : S \to M` be a smooth immersion of a boundaryless manifold of one
-dimension less, to which {lean}`Z` is transverse. Then `ι^* α` is a contact form, and the local flow
-map $`(t, s) \mapsto \varphi_t(\iota s)` is a local diffeomorphism at every point of its domain. -/
+vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`,
+$`\iota_Z d\alpha = \alpha`, with $`d\alpha` nondegenerate, and let $`\iota : S \to M` be a smooth
+immersion of a boundaryless manifold of one dimension less, to which {lean}`Z` is transverse. Then
+$`\iota^* \alpha` is a contact form, and the local flow map $`(t, s) \mapsto \varphi_t(\iota s)` is
+a local diffeomorphism at every point of its domain. -/
 theorem isLocalDiffeomorphAt_flowOf_comp_of_isTransverseAlong [FiniteDimensional ℝ E']
     [J.Boundaryless] (hdim : finrank ℝ E' + 1 = finrank ℝ E)
     (hσ : SmoothTwoForm.IsNondegenerate (mextDerivₗ I 1 α)) (hZα : (mextDeriv α.val).interior Z =
@@ -319,7 +329,8 @@ theorem isLocalDiffeomorphAt_flowOf_comp_of_isTransverseAlong [FiniteDimensional
 /-- *The local Liouville flow map as a partial diffeomorphism.* On an open set {lean}`U` of its
 domain where it is injective and a local diffeomorphism, the local Liouville flow map
 $`(t, s) \mapsto \varphi_t(\iota s)` is a partial diffeomorphism with source {lean}`U`, and it pulls
-{lean}`α` and `dα` back to the symplectization form `eᵗ ι^* α` and its exterior derivative there. -/
+{lean}`α` and $`d\alpha` back to the symplectization form $`e^t \iota^* \alpha` and its exterior
+derivative there. -/
 theorem exists_partialDiffeomorph_flowOf_comp_of_injOn [Nonempty S]
     (hZα : (mextDeriv α.val).interior Z = α.val)
     {U : Set (ℝ × S)} (hU : IsOpen U) (hUD : U ⊆ {p : ℝ × S | (p.1, ι p.2) ∈ flowDomain Z})
@@ -340,13 +351,14 @@ theorem exists_partialDiffeomorph_flowOf_comp_of_injOn [Nonempty S]
   · exact mpullback_flowOf_comp_mextDeriv_apply hZ hι hZα (hUD (hs ▸ hp))
 
 /-- *The Liouville collar of an embedded hypersurface is a diffeomorphism onto a neighbourhood.* Let
-the smooth vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`,
-and let $`\iota : S \to M` be a smooth topological embedding of a boundaryless manifold of one
-dimension less, with `ι^* α` a contact form. Then for some positive continuous width
-$`\varepsilon : S \to \mathbb{R}` the local flow map $`\Phi(t, s) = \varphi_t(\iota s)` is a
-diffeomorphism from the collar `{(t, s) | |t| < ε s}` onto an open subset of {lean}`M`, which
-contains the image of {lean}`ι` since $`\Phi(0, s) = \iota s`. On the collar $`\Phi` pulls {lean}`α`
-back to the symplectization form `eᵗ ι^* α`, and `dα` back to `d(eᵗ ι^* α)`.
+the smooth vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`,
+$`\iota_Z d\alpha = \alpha`, and let $`\iota : S \to M` be a smooth topological embedding of a
+boundaryless manifold of one dimension less, with $`\iota^* \alpha` a contact form. Then for some
+positive continuous width $`\varepsilon : S \to \mathbb{R}` the local flow map
+$`\Phi(t, s) = \varphi_t(\iota s)` is a diffeomorphism from the collar
+$`\{(t, s) \mid |t| < \varepsilon s\}` onto an open subset of {lean}`M`, which contains the image of
+{lean}`ι` since $`\Phi(0, s) = \iota s`. On the collar $`\Phi` pulls {lean}`α` back to the
+symplectization form $`e^t \iota^* \alpha`, and $`d\alpha` back to $`d(e^t \iota^* \alpha)`.
 
 No compactness of {lean}`S` is needed; {lean}`S` and {lean}`M` only need to be pseudometrizable, as
 second countable Hausdorff manifolds are. -/
@@ -367,13 +379,14 @@ theorem exists_continuous_pos_partialDiffeomorph_flowOf_comp [Nonempty S] [Finit
     hloc⟩
 
 /-- *The Liouville collar of a compact hypersurface is a diffeomorphism onto a neighbourhood.* Let
-the smooth vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`, `ι_Z dα = α`,
-and let $`\iota : S \to M` be a smooth injective map from a compact boundaryless manifold of one
-dimension less, with `ι^* α` a contact form. Then for some $`\varepsilon > 0` the local flow map
-$`\Phi(t, s) = \varphi_t(\iota s)` is a diffeomorphism from $`(-\varepsilon, \varepsilon) \times S`
-onto an open subset of {lean}`M`, which contains the image of {lean}`ι` since
-$`\Phi(0, s) = \iota s`. On $`(-\varepsilon, \varepsilon) \times S` it pulls {lean}`α` back to the
-symplectization form `eᵗ ι^* α`, and `dα` back to `d(eᵗ ι^* α)`. -/
+the smooth vector field {lean}`Z` be the Liouville field of the one-form {lean}`α`,
+$`\iota_Z d\alpha = \alpha`, and let $`\iota : S \to M` be a smooth injective map from a compact
+boundaryless manifold of one dimension less, with $`\iota^* \alpha` a contact form. Then for some
+$`\varepsilon > 0` the local flow map $`\Phi(t, s) = \varphi_t(\iota s)` is a diffeomorphism from
+$`(-\varepsilon, \varepsilon) \times S` onto an open subset of {lean}`M`, which contains the image
+of {lean}`ι` since $`\Phi(0, s) = \iota s`. On $`(-\varepsilon, \varepsilon) \times S` it pulls
+{lean}`α` back to the symplectization form $`e^t \iota^* \alpha`, and $`d\alpha` back to
+$`d(e^t \iota^* \alpha)`. -/
 theorem exists_pos_partialDiffeomorph_flowOf_comp [Nonempty S] [FiniteDimensional ℝ E']
     [J.Boundaryless]
     [CompactSpace S] (hdim : finrank ℝ E' + 1 = finrank ℝ E)
@@ -393,20 +406,22 @@ end FlowMap
 
 /-! ### Collars of hypersurfaces of restricted contact type -/
 
-/-- *Collar neighbourhood of a hypersurface of restricted contact type.* Let `σ = dα` be a
-symplectic form with primitive {lean}`α` on {lean}`M`, and let $`\iota : S \to M` be a smooth
+/-- *Collar neighbourhood of a hypersurface of restricted contact type.* Let $`\sigma = d\alpha` be
+a symplectic form with primitive {lean}`α` on {lean}`M`, and let $`\iota : S \to M` be a smooth
 embedding of a boundaryless manifold of one dimension less, of restricted contact type: some smooth
 Liouville field $`Z` of {lean}`σ`, $`\iota_Z \sigma = \alpha`, is transverse along {lean}`ι`. Then
-`ι^* α` is a contact form ({name}`TauCeti.IsContactType.isContactForm_mpullback`), and a
+$`\iota^* \alpha` is a contact form ({name}`TauCeti.IsContactType.isContactForm_mpullback`), and a
 neighbourhood of the hypersurface is a collar in its symplectization: for some positive continuous
 width $`\varepsilon : S \to \mathbb{R}` there is a diffeomorphism $`\Phi` from
-`{(t, s) | |t| < ε s}` onto an open subset of {lean}`M` with $`\Phi(0, s) = \iota s`, which pulls
-{lean}`α` back to `eᵗ ι^* α` and {lean}`σ` back to the symplectic form `d(eᵗ ι^* α)`. It is the
-local flow map $`(t, s) \mapsto \varphi_t(\iota s)` of $`Z`
+$`\{(t, s) \mid |t| < \varepsilon s\}` onto an open subset of {lean}`M` with
+$`\Phi(0, s) = \iota s`, which pulls {lean}`α` back to $`e^t \iota^* \alpha` and {lean}`σ` back to
+the symplectic form $`d(e^t \iota^* \alpha)`. It is the local flow map
+$`(t, s) \mapsto \varphi_t(\iota s)` of $`Z`
 ({name}`TauCeti.exists_continuous_pos_partialDiffeomorph_flowOf_comp`).
 
-In the convention `ω = -dλ` of an exact symplectic manifold, with `α = -λ`, this says that $`\Phi`
-pulls `-λ` back to `eᵗ (-λ)|_S` and $`\omega` back to `d(eᵗ (-λ)|_S)`. -/
+In the convention $`\omega = -d\lambda` of an exact symplectic manifold, with $`\alpha = -\lambda`,
+this says that $`\Phi` pulls $`-\lambda` back to $`e^t (-\lambda)|_S` and $`\omega` back to
+$`d(e^t (-\lambda)|_S)`. -/
 theorem
     IsRestrictedContactType.exists_continuous_pos_partialDiffeomorph_mpullback_eq_symplectization
     [IsManifold J ∞ S] [Nonempty S] [FiniteDimensional ℝ E'] [J.Boundaryless]
@@ -429,14 +444,15 @@ theorem
   rw [← hdα]
   exact hΦdα
 
-/-- *Collar neighbourhood of a compact hypersurface of restricted contact type.* Let `σ = dα` be a
-symplectic form with primitive {lean}`α` on {lean}`M`, and let $`\iota : S \to M` be a smooth
-injective immersion of a compact boundaryless manifold of one dimension less, of restricted contact
-type: some smooth Liouville field $`Z` of {lean}`σ`, $`\iota_Z \sigma = \alpha`, is transverse along
-{lean}`ι`. Then for some $`\varepsilon > 0` there is a diffeomorphism $`\Phi` from
-$`(-\varepsilon, \varepsilon) \times S` onto an open subset of {lean}`M` with
-$`\Phi(0, s) = \iota s`, which pulls {lean}`α` back to `eᵗ ι^* α` and {lean}`σ` back to the
-symplectic form `d(eᵗ ι^* α)`. It is the local flow map $`(t, s) \mapsto \varphi_t(\iota s)` of $`Z`
+/-- *Collar neighbourhood of a compact hypersurface of restricted contact type.* Let
+$`\sigma = d\alpha` be a symplectic form with primitive {lean}`α` on {lean}`M`, and let
+$`\iota : S \to M` be a smooth injective immersion of a compact boundaryless manifold of one
+dimension less, of restricted contact type: some smooth Liouville field $`Z` of {lean}`σ`,
+$`\iota_Z \sigma = \alpha`, is transverse along {lean}`ι`. Then for some $`\varepsilon > 0` there is
+a diffeomorphism $`\Phi` from $`(-\varepsilon, \varepsilon) \times S` onto an open subset of
+{lean}`M` with $`\Phi(0, s) = \iota s`, which pulls {lean}`α` back to $`e^t \iota^* \alpha` and
+{lean}`σ` back to the symplectic form $`d(e^t \iota^* \alpha)`. It is the local flow map
+$`(t, s) \mapsto \varphi_t(\iota s)` of $`Z`
 ({name}`TauCeti.exists_pos_partialDiffeomorph_flowOf_comp`). -/
 theorem IsRestrictedContactType.exists_pos_partialDiffeomorph_mpullback_eq_symplectization
     [IsManifold J ∞ S] [Nonempty S] [FiniteDimensional ℝ E'] [J.Boundaryless] [CompactSpace S]
@@ -473,9 +489,10 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSp
   {α : SmoothForm (𝓘(ℝ).prod J) X ℝ 1} {β : SmoothForm J S ℝ 1}
 
 /-- *The boundary form of a Liouville collar is a contact form.* If {lean}`Φ` pulls {lean}`α` back
-to the symplectization form $`e^t \beta` on its source, `dα` is nondegenerate, and the source meets
-every line `ℝ × {s}`, then {lean}`β` is a contact form: at a point of the source, $`d(e^t \beta)` is
-the pullback of the nondegenerate form `dα` along a local diffeomorphism. -/
+to the symplectization form $`e^t \beta` on its source, $`d\alpha` is nondegenerate, and the source
+meets every line $`\mathbb{R} \times \{s\}`, then {lean}`β` is a contact form: at a point of the
+source, $`d(e^t \beta)` is the pullback of the nondegenerate form $`d\alpha` along a local
+diffeomorphism. -/
 theorem isContactForm_of_mpullback_eq_symplectization
     (hα : SmoothTwoForm.IsNondegenerate (mextDerivₗ (𝓘(ℝ).prod J) 1 α))
     (hαβ : ∀ y ∈ Φ.source,

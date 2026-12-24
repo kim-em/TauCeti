@@ -9,19 +9,21 @@ public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 public import TauCeti.Analysis.Normed.Module.Alternating.Bilinear
 
+set_option doc.verso true
+
 /-!
 # The radial primitive of a constant two-form
 
 Every continuous bilinear form on a normed space over a nontrivially normed field determines a
-linear one-form by `λₓ(v) = B(x, v) / 2`. Its exterior derivative is one half of the
-alternatization of `B`; when
-`B` is skew-symmetric and `(2 : 𝕜) ≠ 0`, this says that the corresponding constant two-form is
-exact. This is the explicit primitive for the constant model form in the local Darboux
-construction.
+linear one-form by $`\lambda_x(v) = B(x, v) / 2`. Its exterior derivative is one half of the
+alternatization of $`B`; when $`B` is skew-symmetric and $`(2 : \mathbb{k}) \ne 0`, this says that
+the corresponding constant two-form is exact. This is the explicit primitive for the constant model
+form in the local Darboux construction.
 
 The coordinate calculation follows the convention for exterior derivatives in
-`Mathlib.Analysis.Calculus.DifferentialForm.Basic` and parallels the evaluation calculation for the
-cotangent Liouville form in `TauCeti/Geometry/Symplectic/Cotangent/Liouville.lean`.
+{module}`Mathlib.Analysis.Calculus.DifferentialForm.Basic` and parallels the evaluation calculation
+for the cotangent Liouville form in
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Liouville`.
 -/
 
 public section
@@ -36,21 +38,21 @@ variable {𝕜 V F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup V] [NormedSpace 𝕜 V]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The radial one-form associated to a continuous bilinear form `B`, given by
-`λₓ(v) = B(x, v) / 2`. -/
+/-- The radial one-form associated to a continuous bilinear form {lean}`B`, given by
+$`\lambda_x(v) = B(x, v) / 2`. -/
 def liouvilleFormCLM (B : V →L[𝕜] V →L[𝕜] F) :
     V →L[𝕜] V [⋀^Fin 1]→L[𝕜] F :=
   (ContinuousAlternatingMap.ofSubsingletonLIE (𝕜 := 𝕜) (E := V) (F := F)
   (0 : Fin 1)).toContinuousLinearEquiv.toContinuousLinearMap.comp ((2⁻¹ : 𝕜) • B)
 
-/-- The radial one-form evaluates by `λₓ(v) = B(x, v) / 2`. -/
+/-- The radial one-form evaluates by $`\lambda_x(v) = B(x, v) / 2`. -/
 @[simp]
 lemma liouvilleFormCLM_apply (B : V →L[𝕜] V →L[𝕜] F) (x : V) (v : Fin 1 → V) :
     liouvilleFormCLM B x v = (2⁻¹ : 𝕜) • B x (v 0) := by
   simp [liouvilleFormCLM]
 
-/-- The exterior derivative of the radial one-form of `B` is one half of the alternatization of
-`B`: `dλₓ(v, w) = (B(v, w) - B(w, v)) / 2`. -/
+/-- The exterior derivative of the radial one-form of {lean}`B` is one half of the alternatization
+of {lean}`B`: $`d\lambda_x(v, w) = (B(v, w) - B(w, v)) / 2`. -/
 lemma extDeriv_liouvilleFormCLM (B : V →L[𝕜] V →L[𝕜] F) (x : V) :
     extDeriv (liouvilleFormCLM B) x =
       (2⁻¹ : 𝕜) • TauCeti.ContinuousAlternatingMap.alternatizeBilinCLM 𝕜 V F B := by
@@ -59,8 +61,8 @@ lemma extDeriv_liouvilleFormCLM (B : V →L[𝕜] V →L[𝕜] F) (x : V) :
     (TauCeti.ContinuousAlternatingMap.alternatizeUncurryFin_ofSubsingletonLIE_comp
       ((2⁻¹ : 𝕜) • B))
 
-/-- The exterior derivative of the radial one-form of `B` evaluates by
-`dλₓ(v, w) = (B(v, w) - B(w, v)) / 2`. -/
+/-- The exterior derivative of the radial one-form of {lean}`B` evaluates by
+$`d\lambda_x(v, w) = (B(v, w) - B(w, v)) / 2`. -/
 lemma extDeriv_liouvilleFormCLM_apply (B : V →L[𝕜] V →L[𝕜] F) (x : V)
     (v : Fin 2 → V) :
     extDeriv (liouvilleFormCLM B) x v =
@@ -68,8 +70,8 @@ lemma extDeriv_liouvilleFormCLM_apply (B : V →L[𝕜] V →L[𝕜] F) (x : V)
   rw [extDeriv_liouvilleFormCLM]
   simp [TauCeti.ContinuousAlternatingMap.alternatizeBilinCLM_apply]
 
-/-- If `B` is skew-symmetric and `(2 : 𝕜) ≠ 0`, the radial one-form
-`λₓ(v) = B(x, v) / 2` is a primitive of the constant two-form `B`. -/
+/-- If {lean}`B` is skew-symmetric and $`(2 : \mathbb{k}) \ne 0`, the radial one-form
+$`\lambda_x(v) = B(x, v) / 2` is a primitive of the constant two-form {lean}`B`. -/
 lemma extDeriv_liouvilleFormCLM_apply_of_skew (B : V →L[𝕜] V →L[𝕜] F)
     (h2 : (2 : 𝕜) ≠ 0) (hB : ∀ v w, B v w = -B w v) (x : V) (v : Fin 2 → V) :
     extDeriv (liouvilleFormCLM B) x v = B (v 0) (v 1) := by

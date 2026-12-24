@@ -9,27 +9,32 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.ConleyZehnder
 public import TauCeti.Topology.PathSpace.CollaredTrans
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ComplexTangentBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frames along the collared concatenation of two paths
 
-The collared concatenation `Path.collaredTrans γ₁ γ₂` of two paths runs through `γ₁` along
-`t ↦ β (6 t - 1)` on `[0, 1/2]` and through `γ₂` along `t ↦ β (6 t - 4)` on `(1/2, 1]`, with
-`β = unitInterval.smoothTransition` (`Path.collaredTrans_apply_of_le'`,
-`Path.collaredTrans_apply_of_lt'`). This file is about frames `ψ` of the tangent bundle along a map
-`f` running through `γ₁` and `γ₂` in this way, which run through frames `ψ₁` along `γ₁` and `ψ₂`
-along `γ₂` in the same way. Such a frame along the input end of a pair of pants is the frame in
+The collared concatenation {forward_lean}`Path.collaredTrans γ₁ γ₂` of two paths runs through
+$`\gamma_1` along $`t \mapsto \beta (6 t - 1)` on $`[0, 1/2]` and through $`\gamma_2` along
+$`t \mapsto \beta (6 t - 4)` on $`(1/2, 1]`, with {forward_lean}`β = unitInterval.smoothTransition`
+({name}`Path.collaredTrans_apply_of_le'`, {name}`Path.collaredTrans_apply_of_lt'`). This file is
+about frames $`\psi` of the tangent bundle along a map $`f` running through $`\gamma_1` and
+$`\gamma_2` in this way, which run through frames $`\psi_1` along $`\gamma_1` and $`\psi_2` along
+$`\gamma_2` in the same way. Such a frame along the input end of a pair of pants is the frame in
 which the Riemann–Roch formula for the pair of pants reads the two inputs.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsSymplecticFrame.collared`: if `ψ₁` and `ψ₂` are symplectic frames
-  meeting where the paths meet, `ψ` is a symplectic frame.
-* `TauCeti.SmoothAlmostComplexStructure.apply_I_smul_of_collared`: if `ψ₁` and `ψ₂` are complex
-  linear for an almost complex structure `J`, so is `ψ`.
-* `TauCeti.SmoothTwoForm.frame_apply_halves_of_collared`: on the two halves `t ↦ t / 2` and
-  `t ↦ (1 + t) / 2` of the unit interval, `ψ` runs through `ψ₁` and `ψ₂` along `t ↦ β (3 t - 1)`,
-  and it is periodic when `ψ₁` and `ψ₂` are periodic and agree at the start.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplecticFrame.collared`: if $`\psi_1` and $`\psi_2` are
+  symplectic frames meeting where the paths meet, $`\psi` is a symplectic frame.
+* {forward}`TauCeti.SmoothAlmostComplexStructure.apply_I_smul_of_collared`: if $`\psi_1` and
+  $`\psi_2` are complex linear for an almost complex structure $`J`, so is $`\psi`.
+* {forward}`TauCeti.SmoothTwoForm.frame_apply_halves_of_collared`: on the two halves
+  $`t \mapsto t / 2` and $`t \mapsto (1 + t) / 2` of the unit interval, $`\psi` runs through
+  $`\psi_1` and $`\psi_2` along $`t \mapsto \beta (3 t - 1)`, and it is periodic when $`\psi_1` and
+  $`\psi_2` are periodic and agree at the start.
 -/
 
 public section
@@ -93,13 +98,14 @@ theorem IsSymplecticFrame.collared {a b c : M} {γ₁ : Path a b} {γ₂ : Path 
       exact hψ₂.apply_apply _ v w
 
 omit [IsManifold I ∞ M] in
-/-- Let `ψ` be a frame along a map running through two maps `γ₁` and `γ₂` of the unit interval as
-their collared concatenation would, which runs through frames `ψ₁` along `γ₁` and `ψ₂` along `γ₂`
-in the same way. Assume that `ψ₁` and `ψ₂` are periodic and agree at the start, so that `ψ₁` ends
-where `ψ₂` starts. Then on the two halves `t ↦ t / 2` and `t ↦ (1 + t) / 2` of the unit interval
-`ψ` reads as `ψ₁` and `ψ₂` reparametrized by `t ↦ β (3 t - 1)`, `β = unitInterval.smoothTransition`;
-moreover `ψ` is periodic and takes the same value at the start of the two halves,
-`ψ 0 = ψ (b 0)`. -/
+/-- Let {lean}`ψ` be a frame along a map running through two maps {lean}`γ₁` and {lean}`γ₂` of the
+unit interval as their collared concatenation would, which runs through frames {lean}`ψ₁` along
+{lean}`γ₁` and {lean}`ψ₂` along {lean}`γ₂` in the same way. Assume that {lean}`ψ₁` and {lean}`ψ₂`
+are periodic and agree at the start, so that {lean}`ψ₁` ends where {lean}`ψ₂` starts. Then on the
+two halves $`t \mapsto t / 2` and $`t \mapsto (1 + t) / 2` of the unit interval {lean}`ψ` reads as
+{lean}`ψ₁` and {lean}`ψ₂` reparametrized by $`t \mapsto \beta (3 t - 1)`,
+{forward_lean}`β = unitInterval.smoothTransition`; moreover {lean}`ψ` is periodic and takes the same
+value at the start of the two halves, {lean}`ψ 0 = ψ (b 0)`. -/
 theorem frame_apply_halves_of_collared {γ₁ γ₂ : unitInterval → M}
     {ψ : ∀ t, W ≃L[ℝ] TangentSpace I (f t)}
     {ψ₁ : ∀ t, W ≃L[ℝ] TangentSpace I (γ₁ t)} {ψ₂ : ∀ t, W ≃L[ℝ] TangentSpace I (γ₂ t)}
@@ -137,9 +143,10 @@ namespace SmoothAlmostComplexStructure
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℂ G]
 
-/-- A frame along a map running through two maps `γ₁` and `γ₂` of the unit interval as their
-collared concatenation would, which runs through frames along `γ₁` and `γ₂` complex linear for an
-almost complex structure `J` in the same way, is complex linear for `J`. -/
+/-- A frame along a map running through two maps {lean}`γ₁` and {lean}`γ₂` of the unit interval as
+their collared concatenation would, which runs through frames along {lean}`γ₁` and {lean}`γ₂`
+complex linear for an almost complex structure {lean}`J` in the same way, is complex linear for
+{lean}`J`. -/
 theorem apply_I_smul_of_collared (J : SmoothAlmostComplexStructure I M)
     {γ₁ γ₂ : unitInterval → M}
     (hf₁ : ∀ t : unitInterval, (t : ℝ) ≤ 1 / 2 →

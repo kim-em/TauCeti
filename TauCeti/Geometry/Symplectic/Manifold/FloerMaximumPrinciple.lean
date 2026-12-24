@@ -13,109 +13,131 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple
 import TauCeti.Geometry.Manifold.ContMDiff.Defs
 import TauCeti.Geometry.Manifold.DifferentialForm.Plane.Pullback
 import TauCeti.Geometry.Manifold.DifferentialForm.Pullback.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximum principle for solutions of Floer equations
 
-Let `M` be a manifold carrying a family `J_w` of almost complex structures, a one-form `α`, a
-function `ρ` and a vector field `X`, with
+Let $`M` be a manifold carrying a family $`J_w` of almost complex structures, a one-form $`\alpha`,
+a function $`\rho` and a vector field $`X`, with
 
-* `dρ ∘ J_w = -α`,
-* `α(X) = -ρ` and `ι_X dα = dρ`.
+* $`d\rho \circ J_w = -\alpha`,
+* $`\alpha(X) = -\rho` and $`\iota_X d\alpha = d\rho`.
 
-On the cylindrical end of a Liouville completion, `ρ` is the radial coordinate, `α` the Liouville
-primitive, `J_w` an almost complex structure of contact type and `X` the Hamiltonian vector field
-of `ρ` (`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`).
-The Hamiltonian vector field of `c ρ + b` is `c X`, so the Floer equation of a Hamiltonian which is
-linear at infinity, with slope `c(w)` depending on the point `w = s + i t` of the domain, is
+On the cylindrical end of a Liouville completion, $`\rho` is the radial coordinate, $`\alpha` the
+Liouville primitive, $`J_w` an almost complex structure of contact type and $`X` the Hamiltonian
+vector field of $`\rho`
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.RadialHamiltonian")}`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_liouvilleRadialCoordinate`).
+The Hamiltonian vector field of $`c \rho + b` is $`c X`, so the Floer equation of a Hamiltonian
+which is linear at infinity, with slope $`c(w)` depending on the point $`w = s + i t` of the domain,
+is
 
-`∂ₜu = J_w(u) ∂ₛu + c(w) X(u)`
+$`\partial_t u = J_w(u) \partial_s u + c(w) X(u)`
 
-on `{ρ > R}`. For a solution, the first derivatives of `ρ ∘ u` are `∂ₜ(ρ ∘ u) = -α(∂ₛu)` and
-`∂ₛ(ρ ∘ u) = α(∂ₜu) + c ρ(u)`, and the curl of the pullback of `α`
-(`TauCeti.mextDeriv_apply_mfderiv_eq_fderiv_sub_fderiv`) gives
+on $`\{\rho > R\}`. For a solution, the first derivatives of $`\rho \circ u` are
+$`\partial_t(\rho \circ u) = -\alpha(\partial_s u)` and
+$`\partial_s(\rho \circ u) = \alpha(\partial_t u) + c \rho(u)`, and the curl of the pullback of
+$`\alpha` ({name}`TauCeti.mextDeriv_apply_mfderiv_eq_fderiv_sub_fderiv`) gives
 
-`Δ(ρ ∘ u) = dα(∂ₛu, J ∂ₛu) + ∂ₛc ρ(u)`
+$`\Delta(\rho \circ u) = d\alpha(\partial_s u, J \partial_s u) + \partial_s c \, \rho(u)`
 
-(`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`). The term `c ∂ₛ(ρ ∘ u)`
-coming from the Hamiltonian cancels against `c dα(∂ₛu, X)`, so the Hamiltonian enters only through
-the variation of the slope in `s`. Where `dα` tames `J` and the slope does not decrease in `s`,
-`ρ ∘ u` is therefore subharmonic, and the weak maximum principle confines solutions to `{ρ ≤ R}`:
-on a compact domain whose boundary is mapped into `{ρ ≤ R}`
-(`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_frontier`), and on a cylinder
-`ℝ × (ℝ ⧸ ℤ)` whose two ends are mapped into `{ρ ≤ R}`
-(`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`).
+({forward}`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`). The term
+$`c \partial_s(\rho \circ u)` coming from the Hamiltonian cancels against
+$`c \, d\alpha(\partial_s u, X)`, so the Hamiltonian enters only through the variation of the slope
+in $`s`. Where $`d\alpha` tames $`J` and the slope does not decrease in $`s`, $`\rho \circ u` is
+therefore subharmonic, and the weak maximum principle confines solutions to $`\{\rho \le R\}`: on a
+compact domain whose boundary is mapped into $`\{\rho \le R\}`
+({forward}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_frontier`), and on a
+cylinder $`\mathbb{R} \times (\mathbb{R} / \mathbb{Z})` whose two ends are mapped into
+$`\{\rho \le R\}`
+({forward}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`).
 
-With `c = 0` the equation is the Cauchy--Riemann equation of
-`TauCeti/Geometry/Symplectic/Manifold/MaximumPrinciple.lean`. A constant slope covers Floer
-cylinders of a Hamiltonian linear at infinity, and a slope nondecreasing in `s` covers the
+With $`c = 0` the equation is the Cauchy--Riemann equation of
+{module}`TauCeti.Geometry.Symplectic.Manifold.MaximumPrinciple`. A constant slope covers Floer
+cylinders of a Hamiltonian linear at infinity, and a slope nondecreasing in $`s` covers the
 continuation cylinders from a smaller slope to a larger one, the maps along which symplectic
-homology is a direct limit. Where the slope decreases in `s`, the term `∂ₛc ρ(u)` is negative and
-the identity gives no bound.
+homology is a direct limit. Where the slope decreases in $`s`, the term $`\partial_s c \, \rho(u)`
+is negative and the identity gives no bound.
 
-The slope may also depend on the solution itself. The Hamiltonian vector field of `φ ∘ ρ`, for a
-`C²` profile `φ`, is `φ'(ρ) X`, so a solution has the slope `c = φ' ∘ ρ ∘ u` and
-`∂ₛc = φ''(ρ ∘ u) ∂ₛ(ρ ∘ u)`. More generally, if `k ∂ₛ(ρ ∘ u) ≤ ∂ₛc`, the identity gives
-`Δ(ρ ∘ u) - k ρ(u) ∂ₛ(ρ ∘ u) ≥ 0`
-(`TauCeti.Pseudoholomorphic.laplacian_comp_sub_mul_fderiv_nonneg_of_mfderiv_eq_add_smul`): `ρ ∘ u`
-is a subsolution of the elliptic operator `Δ + b·∇` with the drift `b = -k ρ(u)` in the direction
-of `s`. The weak maximum principle with a bounded drift then gives the same confinement whatever
-the sign of `k`, so for every profile `φ`, convex, concave or neither (in the namespace
-`TauCeti.Pseudoholomorphic`, `comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier`
-and `comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends`). The confinement
-for a slope nondecreasing in `s` is the case `k = 0`.
+The slope may also depend on the solution itself. The Hamiltonian vector field of
+$`\varphi \circ \rho`, for a $`C^2` profile $`\varphi`, is $`\varphi'(\rho) X`, so a solution has
+the slope $`c = \varphi' \circ \rho \circ u` and
+$`\partial_s c = \varphi''(\rho \circ u) \partial_s(\rho \circ u)`. More generally, if
+$`k \partial_s(\rho \circ u) \le \partial_s c`, the identity gives
+$`\Delta(\rho \circ u) - k \rho(u) \partial_s(\rho \circ u) \ge 0`
+({forward}`TauCeti.Pseudoholomorphic.laplacian_comp_sub_mul_fderiv_nonneg_of_mfderiv_eq_add_smul`):
+$`\rho \circ u` is a subsolution of the elliptic operator $`\Delta + b\cdot\nabla` with the drift
+$`b = -k \rho(u)` in the direction of $`s`. The weak maximum principle with a bounded drift then
+gives the same confinement whatever the sign of $`k`, so for every profile $`\varphi`, convex,
+concave or neither (in the namespace TauCeti.Pseudoholomorphic,
+{forward (full := TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier)}`comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier`
+and
+{forward (full := TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends)}`comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends`).
+The confinement for a slope nondecreasing in $`s` is the case $`k = 0`.
 
-**The integrated maximum principle.** The pointwise argument needs the Hamiltonian to be a
-function of `ρ` on all of `{ρ > a}`. For the Viterbo transfer to a subdomain the Hamiltonian is a
-function `h(ρ)` of `ρ` only on a band `{a < ρ < b}` around the boundary of the subdomain, and
-arbitrary beyond it. Abouzaid and Seidel's integrated maximum principle still confines Floer
-cylinders: if the structures are of contact type and the Hamiltonian is `h ∘ ρ` on the band, and
-`dα` tames the structures on `{ρ > a}`, a Floer cylinder whose ends lie in `{ρ ≤ a}` lies in
-`{ρ ≤ a}` (`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_of_comp_le_cylinder_ends`). Here
-`ρ` need not be nonnegative. The same holds for the continuation cylinders
-`∂ₜu = J_w(u) ∂ₛu + κ(w) Y(u)` between the Hamiltonians `κ K` at the two ends, provided `∂ₛκ` has
-the sign of `K` on `{ρ > a}` and the sign opposite to `h(x) - x h'(x)` on the band
-(`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_band_of_comp_le_cylinder_ends`); for
-`κ` nondecreasing in `s` this asks `K ≥ 0` beyond `a` and `h(x) ≤ x h'(x)` on the band. The proof
-integrates the energy density against a cutoff of `ρ ∘ u`
-(`TauCeti.le_of_curl_nonneg_of_le_cylinder_ends`): the one-form `θ = u^*α + κ K(u) dt` has curl
-`dα(∂ₛu, J ∂ₛu) + ∂ₛκ K(u)`, and on the band
-`θ = -∂ₜ(ρ ∘ u) ds + (∂ₛ(ρ ∘ u) + κ Ψ(ρ ∘ u)) dt` with `Ψ(x) = h(x) - x h'(x)`.
+*The integrated maximum principle.* The pointwise argument needs the Hamiltonian to be a function of
+$`\rho` on all of $`\{\rho > a\}`. For the Viterbo transfer to a subdomain the Hamiltonian is a
+function $`h(\rho)` of $`\rho` only on a band $`\{a < \rho < b\}` around the boundary of the
+subdomain, and arbitrary beyond it. Abouzaid and Seidel's integrated maximum principle still
+confines Floer cylinders: if the structures are of contact type and the Hamiltonian is
+$`h \circ \rho` on the band, and $`d\alpha` tames the structures on $`\{\rho > a\}`, a Floer
+cylinder whose ends lie in $`\{\rho \le a\}` lies in $`\{\rho \le a\}`
+({forward}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_of_comp_le_cylinder_ends`). Here
+$`\rho` need not be nonnegative. The same holds for the continuation cylinders
+$`\partial_t u = J_w(u) \partial_s u + \kappa(w) Y(u)` between the Hamiltonians $`\kappa K` at the
+two ends, provided $`\partial_s \kappa` has the sign of $`K` on $`\{\rho > a\}` and the sign
+opposite to $`h(x) - x h'(x)` on the band
+({forward}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_band_of_comp_le_cylinder_ends`);
+for $`\kappa` nondecreasing in $`s` this asks $`K \ge 0` beyond $`a` and $`h(x) \le x h'(x)` on the
+band. The proof integrates the energy density against a cutoff of $`\rho \circ u`
+({name}`TauCeti.le_of_curl_nonneg_of_le_cylinder_ends`): the one-form
+$`\theta = u^*\alpha + \kappa K(u) dt` has curl
+$`d\alpha(\partial_s u, J \partial_s u) + \partial_s \kappa \, K(u)`, and on the band
+$`\theta = -\partial_t(\rho \circ u) ds + (\partial_s(\rho \circ u) + \kappa \Psi(\rho \circ u)) dt`
+with $`\Psi(x) = h(x) - x h'(x)`.
 
 ## Main results
 
-* `TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`:
-  `Δ(ρ ∘ u) = dα(∂ₛu, J ∂ₛu) + ∂ₛc ρ(u)` for a solution of the Floer equation.
-* `TauCeti.Pseudoholomorphic.laplacian_comp_sub_mul_fderiv_nonneg_of_mfderiv_eq_add_smul`: if
-  moreover `dα` tames `J`, `k ∂ₛ(ρ ∘ u) ≤ ∂ₛc` and `ρ ≥ 0`, then
-  `Δ(ρ ∘ u) - k ρ(u) ∂ₛ(ρ ∘ u) ≥ 0`.
-* `TauCeti.Pseudoholomorphic.laplacian_comp_nonneg_of_mfderiv_eq_add_smul`: if moreover `dα`
-  tames `J`, `∂ₛc ≥ 0` and `ρ ≥ 0`, then `ρ ∘ u` is subharmonic.
-* `TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_frontier`: a solution on a
-  compact domain with boundary in `{ρ ≤ R}` lies in `{ρ ≤ R}`.
-* `TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`: a solution
-  on a cylinder whose ends lie in `{ρ ≤ R}` lies in `{ρ ≤ R}`.
+* {forward}`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`:
+  $`\Delta(\rho \circ u) = d\alpha(\partial_s u, J \partial_s u) + \partial_s c \, \rho(u)` for a
+  solution of the Floer equation.
+* {forward}`TauCeti.Pseudoholomorphic.laplacian_comp_sub_mul_fderiv_nonneg_of_mfderiv_eq_add_smul`:
+  if moreover $`d\alpha` tames $`J`, $`k \partial_s(\rho \circ u) \le \partial_s c` and
+  $`\rho \ge 0`, then $`\Delta(\rho \circ u) - k \rho(u) \partial_s(\rho \circ u) \ge 0`.
+* {forward}`TauCeti.Pseudoholomorphic.laplacian_comp_nonneg_of_mfderiv_eq_add_smul`: if moreover
+  $`d\alpha` tames $`J`, $`\partial_s c \ge 0` and $`\rho \ge 0`, then $`\rho \circ u` is
+  subharmonic.
+* {forward}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_frontier`: a
+  solution on a compact domain with boundary in $`\{\rho \le R\}` lies in $`\{\rho \le R\}`.
+* {forward}`TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends`: a
+  solution on a cylinder whose ends lie in $`\{\rho \le R\}` lies in $`\{\rho \le R\}`.
 
-In the namespace `TauCeti.Pseudoholomorphic`, the same confinement when only
-`k ∂ₛ(ρ ∘ u) ≤ ∂ₛc`, for a bounded `k` of either sign:
+In the namespace TauCeti.Pseudoholomorphic, the same confinement when only
+$`k \partial_s(\rho \circ u) \le \partial_s c`, for a bounded $`k` of either sign:
 
-* `comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier`: on a compact domain;
-* `comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends`: on a cylinder.
+* {forward (full := TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier)}`comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier`:
+  on a compact domain;
+* {forward (full := TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends)}`comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends`:
+  on a cylinder.
 
-The integrated maximum principle, in the namespace `TauCeti.Pseudoholomorphic`:
+The integrated maximum principle, in the namespace TauCeti.Pseudoholomorphic:
 
-* `comp_le_of_mfderiv_eq_add_smul_of_band_of_comp_le_cylinder_ends`: a continuation cylinder of
-  the Hamiltonians `κ K`, with `K` a function of `ρ` on the band `{a < ρ < b}` and `∂ₛκ` of the
-  right sign, with ends in `{ρ ≤ a}`, lies in `{ρ ≤ a}`.
-* `comp_le_of_mfderiv_eq_add_of_comp_le_cylinder_ends`: the case `κ = 1` of Floer cylinders.
+* {forward (full := TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_smul_of_band_of_comp_le_cylinder_ends)}`comp_le_of_mfderiv_eq_add_smul_of_band_of_comp_le_cylinder_ends`:
+  a continuation cylinder of the Hamiltonians $`\kappa K`, with $`K` a function of $`\rho` on the
+  band $`\{a < \rho < b\}` and $`\partial_s \kappa` of the right sign, with ends in
+  $`\{\rho \le a\}`, lies in $`\{\rho \le a\}`.
+* {forward (full := TauCeti.Pseudoholomorphic.comp_le_of_mfderiv_eq_add_of_comp_le_cylinder_ends)}`comp_le_of_mfderiv_eq_add_of_comp_le_cylinder_ends`:
+  the case $`\kappa = 1` of Floer cylinders.
 
 ## References
 
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (the maximum principle for Floer cylinders of Hamiltonians linear at infinity).
-* M. Abouzaid and P. Seidel, *An open string analogue of Viterbo functoriality*, Geom. Topol.
-  **14** (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* M. Abouzaid and P. Seidel, _An open string analogue of Viterbo functoriality_, Geom. Topol.
+  *14* (2010), 627--718; arXiv:0712.3177v2, Lemma 7.2.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer, Chapter 3 (the weak maximum principle for operators with first-order terms).
 -/
 
@@ -131,8 +153,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [IsManifold I ∞ M] {J : ℂ → SmoothAlmostComplexStructure I M} {α : RoughForm I M ℝ 1}
   {ρ : M → ℝ} {u : ℂ → M} {z : ℂ} {c : ℂ → ℝ} {X : (x : M) → TangentSpace I x}
 
-/-- The first derivatives of `ρ ∘ u` along a solution of the Floer equation: near `z`, the chain
-rule holds, `∂ₜ(ρ ∘ u) = -α(∂ₛu)` and `∂ₛ(ρ ∘ u) = α(∂ₜu) + c ρ(u)`. -/
+/-- The first derivatives of $`\rho \circ u` along a solution of the Floer equation: near {lean}`z`,
+the chain rule holds, $`\partial_t(\rho \circ u) = -\alpha(\partial_s u)` and
+$`\partial_s(\rho \circ u) = \alpha(\partial_t u) + c \rho(u)`. -/
 private theorem eventually_fderiv_comp_of_mfderiv_eq_add_smul
     (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hF : ∀ᶠ w in 𝓝 z, mfderiv 𝓘(ℝ, ℂ) I u w (Complex.I : ℂ) =
@@ -176,21 +199,24 @@ private theorem eventually_fderiv_comp_of_mfderiv_eq_add_smul
     simp only [smul_eq_mul]
     ring
 
-/-- **The Laplacian of `ρ` along a solution of a Floer equation.** Let `u : ℂ → M` be `C²` at `z`
-and solve `∂ₜu = J_w(u) ∂ₛu + c(w) X(u)` near `z`, for a family of almost complex structures
-`J_w`, a vector field `X` and a function `c` differentiable at `z`. Let `α` be a one-form which is
-`C¹` at `u z` and `ρ` a function which is `C²` at `u z`, such that near `u z`
+/-- *The Laplacian of {lean}`ρ` along a solution of a Floer equation.* Let $`u : \mathbb{C} \to M`
+be $`C^2` at {lean}`z` and solve $`\partial_t u = J_w(u) \partial_s u + c(w) X(u)` near {lean}`z`,
+for a family of almost complex structures $`J_w`, a vector field {lean}`X` and a function {lean}`c`
+differentiable at {lean}`z`. Let {lean}`α` be a one-form which is $`C^1` at {lean}`u z` and
+{lean}`ρ` a function which is $`C^2` at {lean}`u z`, such that near {lean}`u z`
 
-* `dρ ∘ J_w = -α` (the structures `J_w` are of contact type),
-* `α(X) = -ρ`,
-* `dα(v, X) = -dρ(v)`, that is `ι_X dα = dρ`: `X` is the Hamiltonian vector field of `ρ` for `dα`.
+* $`d\rho \circ J_w = -\alpha` (the structures $`J_w` are of contact type),
+* $`\alpha(X) = -\rho`,
+* $`d\alpha(v, X) = -d\rho(v)`, that is $`\iota_X d\alpha = d\rho`: {lean}`X` is the Hamiltonian
+  vector field of {lean}`ρ` for $`d\alpha`.
 
 Then
 
-`Δ(ρ ∘ u)(z) = dα(∂ₛu, J_z ∂ₛu) + ∂ₛc(z) ρ(u z)`.
+$`\Delta(\rho \circ u)(z) = d\alpha(\partial_s u, J_z \partial_s u) + \partial_s c(z) \rho(u(z))`.
 
-On the cylindrical end of a Liouville completion, with `ρ` the radial coordinate and `α` the
-Liouville primitive, this is the equation of Floer cylinders for Hamiltonians `c(w) ρ + b(w)`. -/
+On the cylindrical end of a Liouville completion, with {lean}`ρ` the radial coordinate and {lean}`α`
+the Liouville primitive, this is the equation of Floer cylinders for Hamiltonians
+$`c(w) \rho + b(w)`. -/
 theorem laplacian_comp_eq_of_mfderiv_eq_add_smul
     (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hF : ∀ᶠ w in 𝓝 z, mfderiv 𝓘(ℝ, ℂ) I u w (Complex.I : ℂ) =
@@ -250,14 +276,16 @@ theorem laplacian_comp_eq_of_mfderiv_eq_add_smul
   simp only [add_apply, smul_apply, smul_eq_mul, f, Function.comp_apply] at hcurl ⊢
   linear_combination hcurl
 
-/-- **A drift inequality for `ρ` along a solution of a Floer equation.** Under the hypotheses of
-`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`, suppose that `dα` tames `J_z`
-at `u z`, that `ρ(u z) ≥ 0`, and that the variation of the slope in `s` is bounded below by a
-multiple of the variation of `ρ ∘ u`, `k ∂ₛ(ρ ∘ u)(z) ≤ ∂ₛc(z)`. Then
-`Δ(ρ ∘ u)(z) - k ρ(u z) ∂ₛ(ρ ∘ u)(z) ≥ 0`.
+/-- *A drift inequality for {lean}`ρ` along a solution of a Floer equation.* Under the hypotheses of
+{name}`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`, suppose that $`d\alpha`
+tames $`J_z` at {lean}`u z`, that $`\rho(u z) \ge 0`, and that the variation of the slope in $`s` is
+bounded below by a multiple of the variation of $`\rho \circ u`,
+$`k \partial_s(\rho \circ u)(z) \le \partial_s c(z)`. Then
+$`\Delta(\rho \circ u)(z) - k \rho(u(z)) \partial_s(\rho \circ u)(z) \ge 0`.
 
-For the Hamiltonian `φ ∘ ρ` of a `C²` profile `φ`, the Floer equation has the slope
-`c = φ' ∘ ρ ∘ u`, which depends on the solution, and the hypothesis holds with `k = φ''(ρ(u z))`. -/
+For the Hamiltonian $`\varphi \circ \rho` of a $`C^2` profile $`\varphi`, the Floer equation has the
+slope $`c = \varphi' \circ \rho \circ u`, which depends on the solution, and the hypothesis holds
+with $`k = \varphi''(\rho(u z))`. -/
 theorem laplacian_comp_sub_mul_fderiv_nonneg_of_mfderiv_eq_add_smul
     (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hF : ∀ᶠ w in 𝓝 z, mfderiv 𝓘(ℝ, ℂ) I u w (Complex.I : ℂ) =
@@ -274,9 +302,10 @@ theorem laplacian_comp_sub_mul_fderiv_nonneg_of_mfderiv_eq_add_smul
   rw [laplacian_comp_eq_of_mfderiv_eq_add_smul hu hF hc hρ hα hρJ hαX hdαX]
   nlinarith [htame (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)), mul_le_mul_of_nonneg_right hcs hρ₀]
 
-/-- **The function `ρ` is subharmonic along a solution of a Floer equation.** Under the
-hypotheses of `TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`, if `dα` tames
-`J_z` at `u z`, `∂ₛc(z) ≥ 0` and `ρ(u z) ≥ 0`, then `Δ(ρ ∘ u)(z) ≥ 0`. -/
+/-- *The function {lean}`ρ` is subharmonic along a solution of a Floer equation.* Under the
+hypotheses of {name}`TauCeti.Pseudoholomorphic.laplacian_comp_eq_of_mfderiv_eq_add_smul`, if
+$`d\alpha` tames $`J_z` at {lean}`u z`, $`\partial_s c(z) \ge 0` and $`\rho(u z) \ge 0`, then
+$`\Delta(\rho \circ u)(z) \ge 0`. -/
 theorem laplacian_comp_nonneg_of_mfderiv_eq_add_smul
     (hu : ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
     (hF : ∀ᶠ w in 𝓝 z, mfderiv 𝓘(ℝ, ℂ) I u w (Complex.I : ℂ) =
@@ -292,16 +321,18 @@ theorem laplacian_comp_nonneg_of_mfderiv_eq_add_smul
   simpa using laplacian_comp_sub_mul_fderiv_nonneg_of_mfderiv_eq_add_smul hu hF hc hρ hα hρJ hαX
     hdαX htame (k := 0) (by simpa using hcs) hρ₀
 
-/-- The drift `-k ρ`, read in `ℂ`, has norm at most `β F` when `|k| ≤ β` and `‖ρ‖ ≤ F`. -/
+/-- The drift $`-k \rho`, read in $`\mathbb{C}`, has norm at most $`\beta F` when $`|k| \le \beta`
+and $`\|\rho\| \le F`. -/
 private theorem norm_ofReal_neg_mul_le {k ρ β F : ℝ} (hk : |k| ≤ β) (hρ : ‖ρ‖ ≤ F) :
     ‖((-(k * ρ) : ℝ) : ℂ)‖ ≤ β * F := by
   rw [Complex.norm_real, norm_neg, norm_mul, Real.norm_eq_abs]
   exact mul_le_mul hk hρ (norm_nonneg _) ((abs_nonneg _).trans hk)
 
-/-- `ρ ∘ u` is `C²` and a subsolution of `Δ + b·∇` for the drift `b = -k ρ(u)` along the real
-direction, at a point of an open set `U` at which it exceeds `R ≥ 0`, provided `u` is `C²` and
-solves the Floer equation at the points of `U` which it maps into `{ρ > R}`, with
-`k ∂ₛ(ρ ∘ u) ≤ ∂ₛc` there, and the hypotheses of the maximum principle hold on `{ρ > R}`. -/
+/-- $`\rho \circ u` is $`C^2` and a subsolution of $`\Delta + b\cdot\nabla` for the drift
+$`b = -k \rho(u)` along the real direction, at a point of an open set {lean}`U` at which it exceeds
+$`R \ge 0`, provided {lean}`u` is $`C^2` and solves the Floer equation at the points of {lean}`U`
+which it maps into $`\{\rho > R\}`, with $`k \partial_s(\rho \circ u) \le \partial_s c` there, and
+the hypotheses of the maximum principle hold on $`\{\rho > R\}`. -/
 private theorem contDiffAt_and_laplacian_add_fderiv_nonneg_of_mfderiv_eq_add_smul {R : ℝ}
     (hR : 0 ≤ R) {U : Set ℂ} (hU : IsOpen U) (hz : z ∈ U) {k : ℂ → ℝ}
     (hu : ∀ z ∈ U, R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
@@ -334,17 +365,20 @@ private theorem contDiffAt_and_laplacian_add_fderiv_nonneg_of_mfderiv_eq_add_smu
     simp [Complex.real_smul], map_smul, smul_eq_mul]
   linarith
 
-/-- **The maximum principle for solutions of a Floer equation with a solution-dependent slope.**
-Let `R ≥ 0`. Suppose that on the region `{ρ > R}` the function `ρ` is `C²`, the one-form `α` is
-`C¹`, `α(X) = -ρ`, `dα(v, X) = -dρ(v)`, and for every `w` the structure `J_w` satisfies
-`dρ ∘ J_w = -α` and is tamed by `dα`. Let `K ⊆ ℂ` be compact, with `ρ ∘ u` continuous on `K`, and
-let `u` be `C²` and solve `∂ₜu = J_w(u) ∂ₛu + c(w) X(u)` at the points `w` of the interior of `K`
-which it maps into `{ρ > R}`, where `c` is differentiable and its variation in `s` is bounded
-below by a bounded multiple of that of `ρ ∘ u`: `k ∂ₛ(ρ ∘ u) ≤ ∂ₛc` with `|k| ≤ β`. If `u` maps
-the frontier of `K` into `{ρ ≤ R}`, then it maps all of `K` into `{ρ ≤ R}`.
+/-- *The maximum principle for solutions of a Floer equation with a solution-dependent slope.* Let
+$`R \ge 0`. Suppose that on the region $`\{\rho > R\}` the function {lean}`ρ` is $`C^2`, the
+one-form {lean}`α` is $`C^1`, $`\alpha(X) = -\rho`, $`d\alpha(v, X) = -d\rho(v)`, and for every $`w`
+the structure $`J_w` satisfies $`d\rho \circ J_w = -\alpha` and is tamed by $`d\alpha`. Let
+$`K \subseteq \mathbb{C}` be compact, with $`\rho \circ u` continuous on {lean}`K`, and let
+{lean}`u` be $`C^2` and solve $`\partial_t u = J_w(u) \partial_s u + c(w) X(u)` at the points $`w`
+of the interior of {lean}`K` which it maps into $`\{\rho > R\}`, where {lean}`c` is differentiable
+and its variation in $`s` is bounded below by a bounded multiple of that of $`\rho \circ u`:
+$`k \partial_s(\rho \circ u) \le \partial_s c` with $`|k| \le \beta`. If {lean}`u` maps the frontier
+of {lean}`K` into $`\{\rho \le R\}`, then it maps all of {lean}`K` into $`\{\rho \le R\}`.
 
-The slope of the Hamiltonian `φ ∘ ρ` along `u` is `φ' ∘ ρ ∘ u`, which satisfies the hypothesis
-with `k = φ'' ∘ ρ ∘ u`, whatever the sign of `φ''`. -/
+The slope of the Hamiltonian $`\varphi \circ \rho` along {lean}`u` is
+$`\varphi' \circ \rho \circ u`, which satisfies the hypothesis with
+$`k = \varphi'' \circ \rho \circ u`, whatever the sign of $`\varphi''`. -/
 theorem comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier {R β : ℝ}
     (hR : 0 ≤ R) {K : Set ℂ} (hK : IsCompact K) (hf : ContinuousOn (ρ ∘ u) K) {k : ℂ → ℝ}
     (hu : ∀ z ∈ interior K, R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
@@ -370,13 +404,15 @@ theorem comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_frontier {R �
     (fun w hw hRw ↦ norm_ofReal_neg_mul_le (hk w hw hRw) (hFK w (interior_subset hw)))
     (fun _ hw hRw ↦ (key hw hRw).2) (fun w hw ↦ hbdry w hw) hz
 
-/-- **The maximum principle for solutions of a Floer equation.** Let `R ≥ 0`. Suppose that on the
-region `{ρ > R}` the function `ρ` is `C²`, the one-form `α` is `C¹`, `α(X) = -ρ`,
-`dα(v, X) = -dρ(v)`, and for every `w` the structure `J_w` satisfies `dρ ∘ J_w = -α` and is tamed
-by `dα`. Let `K ⊆ ℂ` be compact, with `ρ ∘ u` continuous on `K`, and let `u` be `C²` and solve
-`∂ₜu = J_w(u) ∂ₛu + c(w) X(u)` at the points `w` of the interior of `K` which it maps into
-`{ρ > R}`, where `c` is differentiable with `∂ₛc ≥ 0`. If `u` maps the frontier of `K` into
-`{ρ ≤ R}`, then it maps all of `K` into `{ρ ≤ R}`. -/
+/-- *The maximum principle for solutions of a Floer equation.* Let $`R \ge 0`. Suppose that on the
+region $`\{\rho > R\}` the function {lean}`ρ` is $`C^2`, the one-form {lean}`α` is $`C^1`,
+$`\alpha(X) = -\rho`, $`d\alpha(v, X) = -d\rho(v)`, and for every $`w` the structure $`J_w`
+satisfies $`d\rho \circ J_w = -\alpha` and is tamed by $`d\alpha`. Let $`K \subseteq \mathbb{C}` be
+compact, with $`\rho \circ u` continuous on {lean}`K`, and let {lean}`u` be $`C^2` and solve
+$`\partial_t u = J_w(u) \partial_s u + c(w) X(u)` at the points $`w` of the interior of {lean}`K`
+which it maps into $`\{\rho > R\}`, where {lean}`c` is differentiable with $`\partial_s c \ge 0`. If
+{lean}`u` maps the frontier of {lean}`K` into $`\{\rho \le R\}`, then it maps all of {lean}`K` into
+$`\{\rho \le R\}`. -/
 theorem comp_le_of_mfderiv_eq_add_smul_of_comp_le_frontier {R : ℝ} (hR : 0 ≤ R) {K : Set ℂ}
     (hK : IsCompact K) (hf : ContinuousOn (ρ ∘ u) K)
     (hu : ∀ z ∈ interior K, R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
@@ -396,15 +432,17 @@ theorem comp_le_of_mfderiv_eq_add_smul_of_comp_le_frontier {R : ℝ} (hR : 0 ≤
     hF hc (fun _ _ _ ↦ by simp) (fun w hw hRw ↦ by simpa using hcs w hw hRw) hρ hα hρJ hαX hdαX
     htame hbdry hz
 
-/-- **No escape for cylinders solving a Floer equation with a solution-dependent slope.** Let
-`R ≥ 0`. Suppose that on the region `{ρ > R}` the function `ρ` is `C²`, the one-form `α` is `C¹`,
-`α(X) = -ρ`, `dα(v, X) = -dρ(v)`, and for every `w` the structure `J_w` satisfies
-`dρ ∘ J_w = -α` and is tamed by `dα`. Let `u : ℂ → M` be periodic of period `I`, a map from the
-cylinder `ℝ × (ℝ ⧸ ℤ)`, with `ρ ∘ u` continuous, and let `u` be `C²` and solve
-`∂ₜu = J_w(u) ∂ₛu + c(w) X(u)` at the points `w` which it maps into `{ρ > R}`, where `c` is
-differentiable and `k ∂ₛ(ρ ∘ u) ≤ ∂ₛc` for a function `k` bounded at these points on each band
-`|ℜ w| ≤ S`. If `u` maps the two ends `|ℜ z| ≥ T` of the cylinder into `{ρ ≤ R}`, then it maps
-the whole cylinder into `{ρ ≤ R}`. -/
+/-- *No escape for cylinders solving a Floer equation with a solution-dependent slope.* Let
+$`R \ge 0`. Suppose that on the region $`\{\rho > R\}` the function {lean}`ρ` is $`C^2`, the
+one-form {lean}`α` is $`C^1`, $`\alpha(X) = -\rho`, $`d\alpha(v, X) = -d\rho(v)`, and for every $`w`
+the structure $`J_w` satisfies $`d\rho \circ J_w = -\alpha` and is tamed by $`d\alpha`. Let
+$`u : \mathbb{C} \to M` be periodic of period {name}`I`, a map from the cylinder
+$`\mathbb{R} \times (\mathbb{R} / \mathbb{Z})`, with $`\rho \circ u` continuous, and let {lean}`u`
+be $`C^2` and solve $`\partial_t u = J_w(u) \partial_s u + c(w) X(u)` at the points $`w` which it
+maps into $`\{\rho > R\}`, where {lean}`c` is differentiable and
+$`k \partial_s(\rho \circ u) \le \partial_s c` for a function {lean}`k` bounded at these points on
+each band $`|\mathfrak{R} w| \le S`. If {lean}`u` maps the two ends $`|\mathfrak{R} z| \ge T` of the
+cylinder into $`\{\rho \le R\}`, then it maps the whole cylinder into $`\{\rho \le R\}`. -/
 theorem comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends {R T : ℝ}
     (hR : 0 ≤ R) (hper : Function.Periodic u Complex.I) (hf : Continuous (ρ ∘ u)) {k : ℂ → ℝ}
     (hu : ∀ z, R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
@@ -434,13 +472,16 @@ theorem comp_le_of_mfderiv_eq_add_smul_of_mul_fderiv_le_of_comp_le_cylinder_ends
   exact ⟨β * F, fun w hw hRw ↦
     norm_ofReal_neg_mul_le (hβ w hw hRw) (hFS w ⟨abs_le.1 hw, mem_univ _⟩)⟩
 
-/-- **No escape for cylinders solving a Floer equation.** Let `R ≥ 0`. Suppose that on the region
-`{ρ > R}` the function `ρ` is `C²`, the one-form `α` is `C¹`, `α(X) = -ρ`, `dα(v, X) = -dρ(v)`,
-and for every `w` the structure `J_w` satisfies `dρ ∘ J_w = -α` and is tamed by `dα`. Let
-`u : ℂ → M` be periodic of period `I`, a map from the cylinder `ℝ × (ℝ ⧸ ℤ)`, with `ρ ∘ u`
-continuous, and let `u` be `C²` and solve `∂ₜu = J_w(u) ∂ₛu + c(w) X(u)` at the points `w` which
-it maps into `{ρ > R}`, where `c` is differentiable with `∂ₛc ≥ 0`. If `u` maps the two ends
-`|ℜ z| ≥ T` of the cylinder into `{ρ ≤ R}`, then it maps the whole cylinder into `{ρ ≤ R}`. -/
+/-- *No escape for cylinders solving a Floer equation.* Let $`R \ge 0`. Suppose that on the region
+$`\{\rho > R\}` the function {lean}`ρ` is $`C^2`, the one-form {lean}`α` is $`C^1`,
+$`\alpha(X) = -\rho`, $`d\alpha(v, X) = -d\rho(v)`, and for every $`w` the structure $`J_w`
+satisfies $`d\rho \circ J_w = -\alpha` and is tamed by $`d\alpha`. Let $`u : \mathbb{C} \to M` be
+periodic of period {name}`I`, a map from the cylinder
+$`\mathbb{R} \times (\mathbb{R} / \mathbb{Z})`, with $`\rho \circ u` continuous, and let {lean}`u`
+be $`C^2` and solve $`\partial_t u = J_w(u) \partial_s u + c(w) X(u)` at the points $`w` which it
+maps into $`\{\rho > R\}`, where {lean}`c` is differentiable with $`\partial_s c \ge 0`. If
+{lean}`u` maps the two ends $`|\mathfrak{R} z| \ge T` of the cylinder into $`\{\rho \le R\}`, then
+it maps the whole cylinder into $`\{\rho \le R\}`. -/
 theorem comp_le_of_mfderiv_eq_add_smul_of_comp_le_cylinder_ends {R T : ℝ} (hR : 0 ≤ R)
     (hper : Function.Periodic u Complex.I) (hf : Continuous (ρ ∘ u))
     (hu : ∀ z, R < ρ (u z) → ContMDiffAt 𝓘(ℝ, ℂ) I 2 u z)
@@ -466,9 +507,10 @@ section Integrated
 
 variable {K : M → ℝ} {Y : (x : M) → TangentSpace I x} {h : ℝ → ℝ} {κ : ℂ → ℝ}
 
-/-- **The energy identity.** Along a solution of the Floer equation `∂ₜu = J(u) ∂ₛu + κ Y(u)` at
-`w`, where `ι_Y dα = dK`, the curl of the one-form `θ = u^*α + κ K(u) dt` is the energy density
-`dα(∂ₛu, J ∂ₛu)` plus `∂ₛκ K(u)`. -/
+/-- *The energy identity.* Along a solution of the Floer equation
+$`\partial_t u = J(u) \partial_s u + \kappa Y(u)` at {lean}`w`, where $`\iota_Y d\alpha = dK`, the
+curl of the one-form $`\theta = u^*\alpha + \kappa K(u) dt` is the energy density
+$`d\alpha(\partial_s u, J \partial_s u)` plus $`\partial_s \kappa \, K(u)`. -/
 private theorem fderiv_add_mul_comp_sub_fderiv_eq (hα : IsSmoothForm I 1 α)
     (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u) (hK : ContMDiff I 𝓘(ℝ) 1 K) {w : ℂ}
     (hκ : DifferentiableAt ℝ κ w)
@@ -501,10 +543,11 @@ private theorem fderiv_add_mul_comp_sub_fderiv_eq (hα : IsSmoothForm I 1 α)
   simp only [add_apply, smul_apply, smul_eq_mul, hKs 1, Function.comp_apply]
   linarith
 
-/-- **The one-form `θ = u^*α + κ K(u) dt` on the band.** Where `u` maps a neighbourhood of `w` into
-`{a < ρ < b}`, on which the Hamiltonian is `h ∘ ρ`, the structures are of contact type and `X` is
-the Hamiltonian vector field of `ρ`, the coefficients of `θ` are `-∂ₜ(ρ ∘ u)` and
-`∂ₛ(ρ ∘ u) + κ (h(ρ ∘ u) - (ρ ∘ u) h'(ρ ∘ u))`. -/
+/-- *The one-form $`\theta = u^*\alpha + \kappa K(u) dt` on the band.* Where {lean}`u` maps a
+neighbourhood of {lean}`w` into $`\{a < \rho < b\}`, on which the Hamiltonian is $`h \circ \rho`,
+the structures are of contact type and {lean}`X` is the Hamiltonian vector field of {lean}`ρ`, the
+coefficients of $`\theta` are $`-\partial_t(\rho \circ u)` and
+$`\partial_s(\rho \circ u) + \kappa (h(\rho \circ u) - (\rho \circ u) h'(\rho \circ u))`. -/
 private theorem apply_mfderiv_eq_of_band {a b : ℝ} (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hρ : ContMDiff I 𝓘(ℝ) 2 ρ) {w : ℂ} (hband : ∀ᶠ y in 𝓝 w, a < ρ (u y) ∧ ρ (u y) < b)
     (hF : ∀ w, a < ρ (u w) → mfderiv 𝓘(ℝ, ℂ) I u w (Complex.I : ℂ) =
@@ -531,23 +574,27 @@ private theorem apply_mfderiv_eq_of_band {a b : ℝ} (hu : ContMDiff 𝓘(ℝ, �
   rw [hKw, hs']
   ring
 
-/-- **The integrated maximum principle for Floer and continuation cylinders.** Let `u : ℂ → M` be
-a `C²` map, periodic of period `I` (a map from the cylinder `ℝ × (ℝ ⧸ ℤ)`), solving the equation
-`∂ₜu = J_w(u) ∂ₛu + κ(w) Y(u)` at the points it maps into `{ρ > a}`, for a `C¹` function `κ` on the
-cylinder. Here `Y` is the Hamiltonian vector field of a `C¹` function `K` for the exact form `dα`,
-`ι_Y dα = dK`, and `dα` tames every `J_w` on `{ρ > a}`. Suppose that on the band `{a < ρ < b}` the
-structures `J_w` are of contact type, `dρ ∘ J_w = -α`, the vector field `X` satisfies `α(X) = -ρ`
-and `ι_X dα = dρ`, and the Hamiltonian is a function of `ρ` there: `K = h ∘ ρ` and `Y = h'(ρ) X`
-for a `C¹` function `h`. Suppose finally that at every `w` with `ρ(u w) > a`,
-`∂ₛκ(w) K(u w) ≥ 0` and `(h(x) - x h'(x)) ∂ₛκ(w) ≤ 0` for every `x` in `(a, b)`. If `u` maps the
-ends `|ℜ z| ≥ T` of the cylinder into `{ρ ≤ a}`, it maps the whole cylinder into `{ρ ≤ a}`.
+/-- *The integrated maximum principle for Floer and continuation cylinders.* Let
+$`u : \mathbb{C} \to M` be a $`C^2` map, periodic of period {name}`I` (a map from the cylinder
+$`\mathbb{R} \times (\mathbb{R} / \mathbb{Z})`), solving the equation
+$`\partial_t u = J_w(u) \partial_s u + \kappa(w) Y(u)` at the points it maps into $`\{\rho > a\}`,
+for a $`C^1` function {lean}`κ` on the cylinder. Here {lean}`Y` is the Hamiltonian vector field of a
+$`C^1` function {lean}`K` for the exact form $`d\alpha`, $`\iota_Y d\alpha = dK`, and $`d\alpha`
+tames every $`J_w` on $`\{\rho > a\}`. Suppose that on the band $`\{a < \rho < b\}` the structures
+$`J_w` are of contact type, $`d\rho \circ J_w = -\alpha`, the vector field {lean}`X` satisfies
+$`\alpha(X) = -\rho` and $`\iota_X d\alpha = d\rho`, and the Hamiltonian is a function of {lean}`ρ`
+there: $`K = h \circ \rho` and $`Y = h'(\rho) X` for a $`C^1` function {lean}`h`. Suppose finally
+that at every $`w` with $`\rho(u w) > a`, $`\partial_s \kappa(w) K(u(w)) \ge 0` and
+$`(h(x) - x h'(x)) \partial_s \kappa(w) \le 0` for every $`x` in $`(a, b)`. If {lean}`u` maps the
+ends $`|\mathfrak{R} z| \ge T` of the cylinder into $`\{\rho \le a\}`, it maps the whole cylinder
+into $`\{\rho \le a\}`.
 
-With `κ` nondecreasing in `s`, the sign conditions hold when `K ≥ 0` on `{ρ > a}` and
-`h(x) ≤ x h'(x)` on the band; this covers continuation cylinders between the Hamiltonians `κ K` at
-the two ends. Beyond these signs, the
-equation, `ι_Y dα = dK` and tameness, nothing is assumed about `K`, `Y` or `J_w` on `{ρ ≥ b}`:
-the band is a wall which these cylinders cannot cross. This is Lemma 7.2 of Abouzaid and Seidel
-for the one-form `κ dt` on the cylinder. -/
+With {lean}`κ` nondecreasing in $`s`, the sign conditions hold when $`K \ge 0` on $`\{\rho > a\}`
+and $`h(x) \le x h'(x)` on the band; this covers continuation cylinders between the Hamiltonians
+$`\kappa K` at the two ends. Beyond these signs, the equation, $`\iota_Y d\alpha = dK` and tameness,
+nothing is assumed about {lean}`K`, {lean}`Y` or $`J_w` on $`\{\rho \ge b\}`: the band is a wall
+which these cylinders cannot cross. This is Lemma 7.2 of Abouzaid and Seidel for the one-form
+$`\kappa dt` on the cylinder. -/
 theorem comp_le_of_mfderiv_eq_add_smul_of_band_of_comp_le_cylinder_ends {a b T : ℝ} (hab : a < b)
     (hper : Function.Periodic u Complex.I) (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hα : IsSmoothForm I 1 α) (hρ : ContMDiff I 𝓘(ℝ) 2 ρ) (hK : ContMDiff I 𝓘(ℝ) 1 K)
@@ -584,18 +631,23 @@ theorem comp_le_of_mfderiv_eq_add_smul_of_band_of_comp_le_cylinder_ends {a b T :
       ((hG.continuous.continuousAt.eventually (lt_mem_nhds hw₁)).and
         (hG.continuous.continuousAt.eventually (gt_mem_nhds hw₂))) hF hKh hYX hρJ hαX hdαX
 
-/-- **The integrated maximum principle for Floer cylinders.** Let `u : ℂ → M` be a `C²` map,
-periodic of period `I` (a map from the cylinder `ℝ × (ℝ ⧸ ℤ)`), solving the Floer equation
-`∂ₜu = J_w(u) ∂ₛu + Y(u)` at the points it maps into `{ρ > a}`, where `Y` is the Hamiltonian vector
-field of a `C¹` function `K` for the exact form `dα`, `ι_Y dα = dK`, and `dα` tames every `J_w` on
-`{ρ > a}`. Suppose that on the band `{a < ρ < b}` the structures `J_w` are of contact type,
-`dρ ∘ J_w = -α`, the vector field `X` satisfies `α(X) = -ρ` and `ι_X dα = dρ`, and the Hamiltonian
-is a function of `ρ` there: `K = h ∘ ρ` and `Y = h'(ρ) X` for a `C¹` function `h`. If `u` maps the
-ends `|ℜ z| ≥ T` of the cylinder into `{ρ ≤ a}`, it maps the whole cylinder into `{ρ ≤ a}`.
+/-- *The integrated maximum principle for Floer cylinders.* Let $`u : \mathbb{C} \to M` be a $`C^2`
+map, periodic of period {name}`I` (a map from the cylinder
+$`\mathbb{R} \times (\mathbb{R} / \mathbb{Z})`), solving the Floer equation
+$`\partial_t u = J_w(u) \partial_s u + Y(u)` at the points it maps into $`\{\rho > a\}`, where
+{lean}`Y` is the Hamiltonian vector field of a $`C^1` function {lean}`K` for the exact form
+$`d\alpha`, $`\iota_Y d\alpha = dK`, and $`d\alpha` tames every $`J_w` on $`\{\rho > a\}`. Suppose
+that on the band $`\{a < \rho < b\}` the structures $`J_w` are of contact type,
+$`d\rho \circ J_w = -\alpha`, the vector field {lean}`X` satisfies $`\alpha(X) = -\rho` and
+$`\iota_X d\alpha = d\rho`, and the Hamiltonian is a function of {lean}`ρ` there:
+$`K = h \circ \rho` and $`Y = h'(\rho) X` for a $`C^1` function {lean}`h`. If {lean}`u` maps the
+ends $`|\mathfrak{R} z| \ge T` of the cylinder into $`\{\rho \le a\}`, it maps the whole cylinder
+into $`\{\rho \le a\}`.
 
-Beyond the Floer equation, `ι_Y dα = dK` and tameness, nothing is assumed about `K`, `Y` or `J_w`
-on `{ρ ≥ b}`: the band is a wall which Floer cylinders with ends in `{ρ ≤ a}` cannot cross. This is
-Lemma 7.2 of Abouzaid and Seidel for the closed one-form `dt` on the cylinder. -/
+Beyond the Floer equation, $`\iota_Y d\alpha = dK` and tameness, nothing is assumed about {lean}`K`,
+{lean}`Y` or $`J_w` on $`\{\rho \ge b\}`: the band is a wall which Floer cylinders with ends in
+$`\{\rho \le a\}` cannot cross. This is Lemma 7.2 of Abouzaid and Seidel for the closed one-form
+$`dt` on the cylinder. -/
 theorem comp_le_of_mfderiv_eq_add_of_comp_le_cylinder_ends {a b T : ℝ} (hab : a < b)
     (hper : Function.Periodic u Complex.I) (hu : ContMDiff 𝓘(ℝ, ℂ) I 2 u)
     (hα : IsSmoothForm I 1 α) (hρ : ContMDiff I 𝓘(ℝ) 2 ρ) (hK : ContMDiff I 𝓘(ℝ) 1 K)

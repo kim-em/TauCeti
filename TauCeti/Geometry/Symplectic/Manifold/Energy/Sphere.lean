@@ -12,87 +12,96 @@ public import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.Surface
 import TauCeti.Geometry.Manifold.Complex.Analytic
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy of a pseudoholomorphic sphere is the area of its class
 
-Let `X` be a compact boundaryless manifold with a closed two-form `form` and an almost complex
-structure `J`, and let `u : OnePoint ℂ → X` be a smooth map of the Riemann sphere which is
-pseudoholomorphic for the complex structure of the sphere and `J`. By the energy identity its energy
-is its symplectic area `∫_{S²} u^* form`
-(`TauCeti.SmoothTwoForm.energy_eq_integralTopForm_mpullback`), and the area of a map of the
-Riemann sphere is the integral of `form` over its class `u_*[S²]` in `π₂(X, u ∞)`
-(`TauCeti.integralTopForm_mpullback_eq_sphereIntegral`). So the energy of a pseudoholomorphic
-sphere depends only on its class (`TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`): it is the
-symplectic area `ω(A)` of the class `A = u_*[S²]`, and by
-`TauCeti.integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map` it is the value on the
-homology class of `u` of any homological period of `form`. This is what makes the energy of
-pseudoholomorphic spheres in a fixed class uniformly bounded, the input to Gromov compactness.
+Let $`X` be a compact boundaryless manifold with a closed two-form $`\mathit{form}` and an almost
+complex structure $`J`, and let {forward_lean}`u : OnePoint ℂ → X` be a smooth map of the Riemann
+sphere which is pseudoholomorphic for the complex structure of the sphere and $`J`. By the energy
+identity its energy is its symplectic area $`\int_{S^2} u^* \mathit{form}`
+({name}`TauCeti.SmoothTwoForm.energy_eq_integralTopForm_mpullback`), and the area of a map of the
+Riemann sphere is the integral of $`\mathit{form}` over its class $`u_*[S^2]` in
+$`\pi_2(X, u \infty)` ({name}`TauCeti.integralTopForm_mpullback_eq_sphereIntegral`). So the energy
+of a pseudoholomorphic sphere depends only on its class
+({forward}`TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`): it is the symplectic area $`\omega(A)`
+of the class $`A = u_*[S^2]`, and by
+{name}`TauCeti.integralTopForm_mpullback_eq_apply_singularHomologyFunctor_map` it is the value on
+the homology class of $`u` of any homological period of $`\mathit{form}`. This is what makes the
+energy of pseudoholomorphic spheres in a fixed class uniformly bounded, the input to Gromov
+compactness.
 
-When `form` tames `J`, the energy is nonnegative and vanishes only for constant maps, so the same
-holds for the area of the class of a pseudoholomorphic sphere
-(`TauCeti.SmoothTwoForm.Tames.sphereIntegral_nonneg`,
-`TauCeti.SmoothTwoForm.Tames.sphereIntegral_eq_zero_iff`): a class containing a nonconstant
-pseudoholomorphic sphere has positive area. In particular, if `form` integrates to zero over every
-sphere, every pseudoholomorphic sphere is constant.
+When $`\mathit{form}` tames $`J`, the energy is nonnegative and vanishes only for constant maps, so
+the same holds for the area of the class of a pseudoholomorphic sphere
+({forward}`TauCeti.SmoothTwoForm.Tames.sphereIntegral_nonneg`,
+{forward}`TauCeti.SmoothTwoForm.Tames.sphereIntegral_eq_zero_iff`): a class containing a nonconstant
+pseudoholomorphic sphere has positive area. In particular, if $`\mathit{form}` integrates to zero
+over every sphere, every pseudoholomorphic sphere is constant.
 
-The area of a sphere is computed in the affine coordinate `z = x + iy` of the Riemann sphere, whose
-complement `{∞}` is a null set: the density `form(∂ₓu, ∂ᵧu)` of `u^* form` there is integrable
-over the plane (`TauCeti.SmoothTwoForm.integrable_eval₂_mfderiv_coe`), and its planar integral is
-the area `∫_{S²} u^* form` (`TauCeti.SmoothTwoForm.integralTopForm_mpullback_eq_integral_eval₂`),
-for any two-form on any manifold. For a closed two-form on a compact manifold it is therefore the
-area of the class `u_*[S²]` (`TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂`), and,
-read in the real coordinates `Complex.equivRealProdCLM`, the integral over `ℝ × ℝ` of the area
-density `form(∂ₛw, ∂ₜw)` of the plane `w` that `u` restricts to, which is integrable
-(`TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂_of_forall_eq`,
-`TauCeti.SmoothTwoForm.integrable_eval₂_mfderiv_of_forall_eq`). This is how the area of
-the class of a sphere is read off from a plane, such as a bubble of Gromov compactness, which the
-sphere extends.
+The area of a sphere is computed in the affine coordinate $`z = x + iy` of the Riemann sphere, whose
+complement $`\{\infty\}` is a null set: the density $`\mathit{form}(\partial_x u, \partial_y u)` of
+$`u^* \mathit{form}` there is integrable over the plane
+({forward}`TauCeti.SmoothTwoForm.integrable_eval₂_mfderiv_coe`), and its planar integral is the area
+$`\int_{S^2} u^* \mathit{form}`
+({forward}`TauCeti.SmoothTwoForm.integralTopForm_mpullback_eq_integral_eval₂`), for any two-form on
+any manifold. For a closed two-form on a compact manifold it is therefore the area of the class
+$`u_*[S^2]` ({forward}`TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂`), and, read in the
+real coordinates {name}`Complex.equivRealProdCLM`, the integral over $`\mathbb{R} \times \mathbb{R}`
+of the area density $`\mathit{form}(\partial_s w, \partial_t w)` of the plane $`w` that $`u`
+restricts to, which is integrable
+({forward}`TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂_of_forall_eq`,
+{forward}`TauCeti.SmoothTwoForm.integrable_eval₂_mfderiv_of_forall_eq`). This is how the area of the
+class of a sphere is read off from a plane, such as a bubble of Gromov compactness, which the sphere
+extends.
 
-Precomposing a smooth sphere `v` with a smooth map `f` of the Riemann sphere to itself multiplies
-its area by the mapping degree of `f` (`TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul`),
-by the degree formula `∫ f^* β = deg(f) ∫ β` applied to `β = v^* form`. For a holomorphic `f` the
-degree is the number of preimages of a point counted with multiplicities
-(`MDifferentiable.degree_reindex_complexManifoldOrientation_of_ne`).
+Precomposing a smooth sphere $`v` with a smooth map $`f` of the Riemann sphere to itself multiplies
+its area by the mapping degree of $`f`
+({forward}`TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul`), by the degree formula
+$`\int f^* \beta = \deg(f) \int \beta` applied to $`\beta = v^* \mathit{form}`. For a holomorphic
+$`f` the degree is the number of preimages of a point counted with multiplicities
+({name}`MDifferentiable.degree_reindex_complexManifoldOrientation_of_ne`).
 
-Let `a` bound from below the areas of the nonconstant pseudoholomorphic spheres, for instance
-`a = σ(A)` for a class `A` of minimal area among the classes of nonconstant `J`-spheres. Two
-nonconstant spheres of a finite family have total area at least `2 a`, so if the areas of finitely
-many pseudoholomorphic spheres add up to less than `2 a`, at most one of them is not constant, and
-then its area is the total area (`TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt`); if
-moreover the total area is positive, exactly one is not constant
-(`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`). More generally, for spheres
-pseudoholomorphic for possibly different tame structures, `a` times the number of nonconstant
-spheres is at most the total area (`TauCeti.mul_ncard_le_sum_sphereIntegral`).
+Let $`a` bound from below the areas of the nonconstant pseudoholomorphic spheres, for instance
+$`a = \sigma(A)` for a class $`A` of minimal area among the classes of nonconstant $`J`-spheres. Two
+nonconstant spheres of a finite family have total area at least $`2 a`, so if the areas of finitely
+many pseudoholomorphic spheres add up to less than $`2 a`, at most one of them is not constant, and
+then its area is the total area ({forward}`TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt`);
+if moreover the total area is positive, exactly one is not constant
+({forward}`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`). More generally, for
+spheres pseudoholomorphic for possibly different tame structures, $`a` times the number of
+nonconstant spheres is at most the total area ({forward}`TauCeti.mul_ncard_le_sum_sphereIntegral`).
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`: the energy of a pseudoholomorphic sphere is
-  the integral of `form` over its class in `π₂`.
-* `TauCeti.SmoothTwoForm.Tames.sphereIntegral_nonneg`,
-  `TauCeti.SmoothTwoForm.Tames.sphereIntegral_eq_zero_iff`: for a taming form the class of a
-  pseudoholomorphic sphere has nonnegative area, zero exactly when the sphere is constant.
-* `TauCeti.SmoothTwoForm.integralTopForm_mpullback_eq_integral_eval₂`,
-  `TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂`: the area of a sphere, and of its class,
-  is the planar integral of its area density in the affine coordinate.
-* `TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂_of_forall_eq`,
-  `TauCeti.SmoothTwoForm.integrable_eval₂_mfderiv_of_forall_eq`: the area of the class of a smooth
-  sphere is the planar integral over `ℝ × ℝ` of the area density of its plane chart, which is
-  integrable.
-* `TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul`: the area of `v ∘ f` is the degree of
-  `f` times the area of `v`.
-* `TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul_of_mdifferentiable`: for a holomorphic
-  `f`, the same with the analytic degree of `f`.
-* `TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt`,
-  `TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`: in a family of pseudoholomorphic
-  spheres of total area in `(0, 2 a)`, exactly one sphere is not constant, and it carries all the
-  area.
-* `TauCeti.mul_ncard_le_sum_sphereIntegral`: `a` times the number of nonconstant spheres of a
-  family is at most its total area.
+* {forward}`TauCeti.SmoothTwoForm.energy_eq_sphereIntegral`: the energy of a pseudoholomorphic
+  sphere is the integral of $`\mathit{form}` over its class in $`\pi_2`.
+* {forward}`TauCeti.SmoothTwoForm.Tames.sphereIntegral_nonneg`,
+  {forward}`TauCeti.SmoothTwoForm.Tames.sphereIntegral_eq_zero_iff`: for a taming form the class of
+  a pseudoholomorphic sphere has nonnegative area, zero exactly when the sphere is constant.
+* {forward}`TauCeti.SmoothTwoForm.integralTopForm_mpullback_eq_integral_eval₂`,
+  {forward}`TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂`: the area of a sphere, and of
+  its class, is the planar integral of its area density in the affine coordinate.
+* {forward}`TauCeti.SmoothTwoForm.sphereIntegral_eq_integral_eval₂_of_forall_eq`,
+  {forward}`TauCeti.SmoothTwoForm.integrable_eval₂_mfderiv_of_forall_eq`: the area of the class of a
+  smooth sphere is the planar integral over $`\mathbb{R} \times \mathbb{R}` of the area density of
+  its plane chart, which is integrable.
+* {forward}`TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul`: the area of $`v \circ f` is
+  the degree of $`f` times the area of $`v`.
+* {forward}`TauCeti.SmoothTwoForm.sphereIntegral_comp_eq_degree_mul_of_mdifferentiable`: for a
+  holomorphic $`f`, the same with the analytic degree of $`f`.
+* {forward}`TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt`,
+  {forward}`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`: in a family of
+  pseudoholomorphic spheres of total area in $`(0, 2 a)`, exactly one sphere is not constant, and it
+  carries all the area.
+* {forward}`TauCeti.mul_ncard_le_sum_sphereIntegral`: $`a` times the number of nonconstant spheres
+  of a family is at most its total area.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (Lemma 2.2.1: the energy of a pseudoholomorphic
   sphere is the symplectic area of its homology class).
 -/
@@ -115,11 +124,12 @@ variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H X] [IsManifold I ∞ X] [CompactSpace X] [T2Space X]
   {form : SmoothTwoForm I X} {J : SmoothAlmostComplexStructure I X} {u : OnePoint ℂ → X}
 
-/-- **The energy of a pseudoholomorphic sphere is the area of its class.** For a closed two-form
-`form` on a compact boundaryless manifold `X` and a smooth map `u : OnePoint ℂ → X`,
-pseudoholomorphic for the complex structure of the Riemann sphere and an almost complex structure
-`J` on `X`, the energy of `u` is the integral of `form` over the class `u_*[S²] ∈ π₂(X, u ∞)` of
-the image of the standard sphere `TauCeti.riemannSphereSquare`. -/
+/-- *The energy of a pseudoholomorphic sphere is the area of its class.* For a closed two-form
+{lean}`form` on a compact boundaryless manifold {lean}`X` and a smooth map
+{lean}`u : OnePoint ℂ → X`, pseudoholomorphic for the complex structure of the Riemann sphere and an
+almost complex structure {lean}`J` on {lean}`X`, the energy of {lean}`u` is the integral of
+{lean}`form` over the class $`u_*[S^2] \in \pi_2(X, u(\infty))` of the image of the standard sphere
+{name}`TauCeti.riemannSphereSquare`. -/
 theorem energy_eq_sphereIntegral (hform : form.IsClosed) (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
       J u) :
@@ -131,9 +141,11 @@ theorem energy_eq_sphereIntegral (hform : form.IsClosed) (hu : ContMDiff 𝓘(�
   (energy_eq_integralTopForm_mpullback hhol.isPseudoholomorphicAt).trans
     (integralTopForm_mpullback_eq_sphereIntegral hform hu)
 
-/-- **Pseudoholomorphic spheres have classes of nonnegative area.** If a closed two-form `form`
-on a compact boundaryless manifold tames `J`, the integral of `form` over the class
-`u_*[S²] ∈ π₂(X, u ∞)` of a smooth pseudoholomorphic map `u : OnePoint ℂ → X` is nonnegative. -/
+/-- *Pseudoholomorphic spheres have classes of nonnegative area.* If a closed two-form {lean}`form`
+on a compact boundaryless manifold tames {lean}`J`, the integral of {lean}`form` over the class
+$`u_*[S^2] \in \pi_2(X, u(\infty))` of a smooth pseudoholomorphic map {lean}`u : OnePoint ℂ → X` is
+nonnegative.
+-/
 theorem Tames.sphereIntegral_nonneg (htame : form.Tames J) (hform : form.IsClosed)
     (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -143,10 +155,10 @@ theorem Tames.sphereIntegral_nonneg (htame : form.Tames J) (hform : form.IsClose
   energy_eq_sphereIntegral hform hu hhol ▸ htame.energy_nonneg
     (SmoothAlmostComplexStructure.orientation_eq_orientationAt_of_apply_one_eq_ofComplexManifold _)
 
-/-- **Pseudoholomorphic spheres of zero area are constant.** If a closed two-form `form` on a
-compact boundaryless manifold tames `J`, the integral of `form` over the class
-`u_*[S²] ∈ π₂(X, u ∞)` of a smooth pseudoholomorphic map `u : OnePoint ℂ → X` vanishes exactly
-when `u` is constant. -/
+/-- *Pseudoholomorphic spheres of zero area are constant.* If a closed two-form {lean}`form` on a
+compact boundaryless manifold tames {lean}`J`, the integral of {lean}`form` over the class
+$`u_*[S^2] \in \pi_2(X, u(\infty))` of a smooth pseudoholomorphic map {lean}`u : OnePoint ℂ → X`
+vanishes exactly when {lean}`u` is constant. -/
 theorem Tames.sphereIntegral_eq_zero_iff (htame : form.Tames J) (hform : form.IsClosed)
     (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u)
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -163,11 +175,11 @@ theorem Tames.sphereIntegral_eq_zero_iff (htame : form.Tames J) (hform : form.Is
   rw [show u = fun _ ↦ u OnePoint.infty from funext fun z' ↦ h z' OnePoint.infty]
   exact mfderiv_const
 
-/-- **The area of a sphere precomposed with a map of degree `d` is `d` times its area.** For a
-closed two-form `form` on a compact boundaryless manifold, a smooth map `v : OnePoint ℂ → X` and a
-smooth map `f` of the Riemann sphere to itself, the integral of `form` over the class of `v ∘ f`
-is the mapping degree of `f`, for the orientation of the complex structure, times its integral
-over the class of `v`. -/
+/-- *The area of a sphere precomposed with a map of degree $`d` is $`d` times its area.* For a
+closed two-form {lean}`form` on a compact boundaryless manifold, a smooth map
+{lean}`v : OnePoint ℂ → X` and a smooth map {lean}`f` of the Riemann sphere to itself, the integral
+of {lean}`form` over the class of $`v \circ f` is the mapping degree of {lean}`f`, for the
+orientation of the complex structure, times its integral over the class of {lean}`v`. -/
 theorem sphereIntegral_comp_eq_degree_mul (hform : form.IsClosed) {v : OnePoint ℂ → X}
     (hv : ContMDiff 𝓘(ℝ, ℂ) I ∞ v) {f : OnePoint ℂ → OnePoint ℂ}
     (hf : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ f) :
@@ -184,11 +196,11 @@ theorem sphereIntegral_comp_eq_degree_mul (hform : form.IsClosed) {v : OnePoint 
     ← SmoothForm.coe_mpullback]
   exact integralTopForm_mpullback_comp_eq_degree_mul _ _ hf hf.continuous.isProperMap hv form
 
-/-- **The area of a sphere precomposed with a holomorphic map of degree `d` is `d` times its
-area.** For a closed two-form `form` on a compact boundaryless manifold, a smooth map
-`v : OnePoint ℂ → X` and a holomorphic map `f` of the Riemann sphere to itself, the integral of
-`form` over the class of `v ∘ f` is the analytic degree of `f` times its integral over the class of
-`v`. For a constant `f` both sides are `0`. -/
+/-- *The area of a sphere precomposed with a holomorphic map of degree $`d` is $`d` times its area.*
+For a closed two-form {lean}`form` on a compact boundaryless manifold, a smooth map
+{lean}`v : OnePoint ℂ → X` and a holomorphic map {lean}`f` of the Riemann sphere to itself, the
+integral of {lean}`form` over the class of $`v \circ f` is the analytic degree of {lean}`f` times
+its integral over the class of {lean}`v`. For a constant {lean}`f` both sides are $`0`. -/
 theorem sphereIntegral_comp_eq_degree_mul_of_mdifferentiable (hform : form.IsClosed)
     {v : OnePoint ℂ → X} (hv : ContMDiff 𝓘(ℝ, ℂ) I ∞ v) {f : OnePoint ℂ → OnePoint ℂ}
     (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) :
@@ -208,9 +220,9 @@ theorem sphereIntegral_comp_eq_degree_mul_of_mdifferentiable (hform : form.IsClo
     rw [hf.degree_reindex_complexManifoldOrientation_of_ne hc, Int.cast_natCast]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace X] [T2Space X] in
-/-- In the affine coordinate `z` of the Riemann sphere, the pullback `u^* form` of a two-form along
-a smooth map `u : OnePoint ℂ → X` takes the value `form(∂ₓu, ∂ᵧu)` on the tangent vectors
-`![1, i]`. -/
+/-- In the affine coordinate {lean}`z` of the Riemann sphere, the pullback $`u^* \mathit{form}` of a
+two-form along a smooth map {lean}`u : OnePoint ℂ → X` takes the value
+$`\mathit{form}(\partial_x u, \partial_y u)` on the tangent vectors {forward_lean}`![1, i]`. -/
 private theorem mpullback_apply_coe_one_I (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) (z : ℂ) :
     (SmoothForm.mpullback u hu form).val (z : OnePoint ℂ) ![(1 : ℂ), Complex.I] =
       form.eval₂ (u z) (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I u z (Complex.I : ℂ)) := by
@@ -229,10 +241,10 @@ private theorem integrableTopForm_mpullback (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞
     Complex.basisOneI
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace X] [T2Space X] in
-/-- **The area density of a sphere in the affine coordinate is integrable.** For a two-form `form`
-on a manifold `X` and a smooth map `u : OnePoint ℂ → X`, the density
-`z ↦ form(∂ₓu, ∂ᵧu)` of `u^* form` in the affine coordinate `z = x + iy` of the Riemann sphere is
-integrable over the plane. -/
+/-- *The area density of a sphere in the affine coordinate is integrable.* For a two-form
+{lean}`form` on a manifold {lean}`X` and a smooth map {lean}`u : OnePoint ℂ → X`, the density
+$`z \mapsto \mathit{form}(\partial_x u, \partial_y u)` of $`u^* \mathit{form}` in the affine
+coordinate $`z = x + iy` of the Riemann sphere is integrable over the plane. -/
 theorem integrable_eval₂_mfderiv_coe (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) :
     MeasureTheory.Integrable fun z : ℂ ↦
       form.eval₂ (u z) (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)) (mfderiv 𝓘(ℝ, ℂ) I u z (Complex.I : ℂ)) := by
@@ -240,10 +252,10 @@ theorem integrable_eval₂_mfderiv_coe (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) :
     OnePoint.integrable_apply_coe (integrableTopForm_mpullback (form := form) hu)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace X] [T2Space X] in
-/-- **The area of a sphere in the affine coordinate.** For a two-form `form` on a manifold `X`
-and a smooth map `u : OnePoint ℂ → X`, the integral of `u^* form` over the Riemann sphere, with the
-orientation of its complex structure, is the planar integral of its density `form(∂ₓu, ∂ᵧu)` in
-the affine coordinate `z = x + iy`. -/
+/-- *The area of a sphere in the affine coordinate.* For a two-form {lean}`form` on a manifold
+{lean}`X` and a smooth map {lean}`u : OnePoint ℂ → X`, the integral of $`u^* \mathit{form}` over the
+Riemann sphere, with the orientation of its complex structure, is the planar integral of its density
+$`\mathit{form}(\partial_x u, \partial_y u)` in the affine coordinate $`z = x + iy`. -/
 theorem integralTopForm_mpullback_eq_integral_eval₂ (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) :
     integralTopForm ((complexManifoldOrientation ℂ (OnePoint ℂ)).reindex
         (finCongr ((finrank_real_of_complex ℂ).symm.trans Complex.finrank_real_complex)))
@@ -254,10 +266,12 @@ theorem integralTopForm_mpullback_eq_integral_eval₂ (hu : ContMDiff 𝓘(ℝ, 
     OnePoint.integralTopForm_eq_integral_apply_coe (integrableTopForm_mpullback hu)]
   simp only [mpullback_apply_coe_one_I hu]
 
-/-- **The area of the class of a sphere is the planar integral of its area density.** For a closed
-two-form `form` on a compact boundaryless manifold `X` and a smooth map `u : OnePoint ℂ → X`, the
-integral of `form` over the class `u_*[S²] ∈ π₂(X, u ∞)` is the integral over the plane of the
-density `form(∂ₓu, ∂ᵧu)` of `u` in the affine coordinate `z = x + iy` of the Riemann sphere. -/
+/-- *The area of the class of a sphere is the planar integral of its area density.* For a closed
+two-form {lean}`form` on a compact boundaryless manifold {lean}`X` and a smooth map
+{lean}`u : OnePoint ℂ → X`, the integral of {lean}`form` over the class
+$`u_*[S^2] \in \pi_2(X, u(\infty))` is the integral over the plane of the density
+$`\mathit{form}(\partial_x u, \partial_y u)` of {lean}`u` in the affine coordinate $`z = x + iy` of
+the Riemann sphere. -/
 theorem sphereIntegral_eq_integral_eval₂ (hform : form.IsClosed)
     (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) :
     sphereIntegral form.val (u OnePoint.infty)
@@ -268,9 +282,10 @@ theorem sphereIntegral_eq_integral_eval₂ (hform : form.IsClosed)
     (integralTopForm_mpullback_eq_integral_eval₂ hu)
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace X] [T2Space X] in
-/-- The area density `form(∂ₛw, ∂ₜw)` of the plane `w` that a smooth sphere `u` restricts to is,
-at `y`, the area density `form(∂ₓu, ∂ᵧu)` of `u` in the affine coordinate at the point
-`y.1 + i y.2`. -/
+/-- The area density $`\mathit{form}(\partial_s w, \partial_t w)` of the plane {lean}`w` that a
+smooth sphere {lean}`u` restricts to is, at {lean}`y`, the area density
+$`\mathit{form}(\partial_x u, \partial_y u)` of {lean}`u` in the affine coordinate at the point
+$`y_1 + i y_2`. -/
 private theorem eval₂_mfderiv_eq_of_forall_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) {w : ℝ × ℝ → X}
     (huw : ∀ z : ℂ, u z = w (Complex.equivRealProdCLM z)) (y : ℝ × ℝ) :
     form.eval₂ (w y) (mfderiv 𝓘(ℝ, ℝ × ℝ) I w y stdComplexLineReal)
@@ -300,10 +315,11 @@ private theorem eval₂_mfderiv_eq_of_forall_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I
     equivRealProdCLM_symm_stdComplexLineImag, hwy]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [CompactSpace X] [T2Space X] in
-/-- **The area density of a sphere read on the plane is integrable.** For a two-form `form` on a
-manifold `X` and a smooth map `u : OnePoint ℂ → X` of the Riemann sphere which on the plane is a map
-`w : ℝ × ℝ → X` read in the real coordinates `Complex.equivRealProdCLM`, the area density
-`form(∂ₛw, ∂ₜw)` of `w` is integrable over `ℝ × ℝ`. -/
+/-- *The area density of a sphere read on the plane is integrable.* For a two-form {lean}`form` on a
+manifold {lean}`X` and a smooth map {lean}`u : OnePoint ℂ → X` of the Riemann sphere which on the
+plane is a map $`w : \mathbb{R} \times \mathbb{R} \to X` read in the real coordinates
+{name}`Complex.equivRealProdCLM`, the area density $`\mathit{form}(\partial_s w, \partial_t w)` of
+{lean}`w` is integrable over $`\mathbb{R} \times \mathbb{R}`. -/
 theorem integrable_eval₂_mfderiv_of_forall_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) {w : ℝ × ℝ → X}
     (huw : ∀ z : ℂ, u z = w (Complex.equivRealProdCLM z)) :
     MeasureTheory.Integrable fun y ↦ form.eval₂ (w y)
@@ -313,11 +329,12 @@ theorem integrable_eval₂_mfderiv_of_forall_eq (hu : ContMDiff 𝓘(ℝ, ℂ) I
   exact ((Complex.volume_preserving_equiv_real_prod.symm).integrable_comp_emb
     Complex.measurableEquivRealProd.symm.measurableEmbedding).2 (integrable_eval₂_mfderiv_coe hu)
 
-/-- **The area of the class of a sphere, read on the plane.** Let `form` be a closed two-form on a
-compact boundaryless Hausdorff manifold `X`, and let `u : OnePoint ℂ → X` be a smooth map of the
-Riemann sphere which on the plane is a map `w : ℝ × ℝ → X` read in the real coordinates
-`Complex.equivRealProdCLM`. Then the integral of `form` over the class `u_*[S²] ∈ π₂(X, u ∞)` is
-the integral over `ℝ × ℝ` of the area density `form(∂ₛw, ∂ₜw)` of `w`. -/
+/-- *The area of the class of a sphere, read on the plane.* Let {lean}`form` be a closed two-form on
+a compact boundaryless Hausdorff manifold {lean}`X`, and let {lean}`u : OnePoint ℂ → X` be a smooth
+map of the Riemann sphere which on the plane is a map $`w : \mathbb{R} \times \mathbb{R} \to X` read
+in the real coordinates {name}`Complex.equivRealProdCLM`. Then the integral of {lean}`form` over the
+class $`u_*[S^2] \in \pi_2(X, u(\infty))` is the integral over $`\mathbb{R} \times \mathbb{R}` of
+the area density $`\mathit{form}(\partial_s w, \partial_t w)` of {lean}`w`. -/
 theorem sphereIntegral_eq_integral_eval₂_of_forall_eq (hform : form.IsClosed)
     (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) {w : ℝ × ℝ → X}
     (huw : ∀ z : ℂ, u z = w (Complex.equivRealProdCLM z)) :
@@ -355,7 +372,7 @@ variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
     (HomotopyGroup.map ⟨u i, (hu i).continuous⟩ rfl ⟦riemannSphereSquare⟧) < 2 * a)
 include hhol htame hσ ha hlt
 
-/-- In a family of pseudoholomorphic spheres of total area less than `2 a`, if `u i` is not
+/-- In a family of pseudoholomorphic spheres of total area less than $`2 a`, if {lean}`u i` is not
 constant, every other sphere has area zero. -/
 private theorem sphereIntegral_eq_zero_of_sum_sphereIntegral_lt {i : ι}
     (hi : ¬ ∀ z z', u i z = u i z') {j : ι} (hji : j ≠ i) :
@@ -376,11 +393,11 @@ private theorem sphereIntegral_eq_zero_of_sum_sphereIntegral_lt {i : ι}
     rwa [Finset.sum_pair hji.symm] at h
   linarith [ha _ (hu i) (hhol i) hi, ha _ (hu j) (hhol j) hj]
 
-/-- **A nonconstant sphere of a family of total area less than `2 a` carries all the area.** Let
-`a` bound from below the areas of the nonconstant pseudoholomorphic spheres for an almost complex
-structure `J` tamed by a closed two-form `σ`. If the areas of finitely many smooth pseudoholomorphic
-spheres `u i` add up to less than `2 a`, then a nonconstant `u i` has area the total area: the
-other spheres are constant. -/
+/-- *A nonconstant sphere of a family of total area less than $`2 a` carries all the area.* Let
+{lean}`a` bound from below the areas of the nonconstant pseudoholomorphic spheres for an almost
+complex structure {lean}`J` tamed by a closed two-form {lean}`σ`. If the areas of finitely many
+smooth pseudoholomorphic spheres {lean}`u i` add up to less than $`2 a`, then a nonconstant
+{lean}`u i` has area the total area: the other spheres are constant. -/
 theorem sphereIntegral_eq_sum_of_sum_sphereIntegral_lt {i : ι}
     (hi : ¬ ∀ z z', u i z = u i z') :
     sphereIntegral σ.val (u i OnePoint.infty)
@@ -390,11 +407,12 @@ theorem sphereIntegral_eq_sum_of_sum_sphereIntegral_lt {i : ι}
   (Finset.sum_eq_single_of_mem i (Finset.mem_univ i) fun _ _ hji ↦
     sphereIntegral_eq_zero_of_sum_sphereIntegral_lt hu hhol htame hσ ha hlt hi hji).symm
 
-/-- **Exactly one sphere of a family of total area in `(0, 2 a)` is not constant.** Let `a` bound
-from below the areas of the nonconstant pseudoholomorphic spheres for an almost complex structure
-`J` tamed by a closed two-form `σ`. If the areas of finitely many smooth pseudoholomorphic spheres
-`u i` add up to a positive number less than `2 a`, as for the components of a genus-zero stable map
-in a class of minimal area `a`, then exactly one `u i` is not constant. -/
+/-- *Exactly one sphere of a family of total area in $`(0, 2 a)` is not constant.* Let {lean}`a`
+bound from below the areas of the nonconstant pseudoholomorphic spheres for an almost complex
+structure {lean}`J` tamed by a closed two-form {lean}`σ`. If the areas of finitely many smooth
+pseudoholomorphic spheres $`u(i)` add up to a positive number less than $`2 a`, as for the
+components of a genus-zero stable map in a class of minimal area {lean}`a`, then exactly one $`u(i)`
+is not constant. -/
 theorem existsUnique_not_forall_eq_of_sum_sphereIntegral_lt
     (hpos : 0 < ∑ i, sphereIntegral σ.val (u i OnePoint.infty)
       (HomotopyGroup.map ⟨u i, (hu i).continuous⟩ rfl ⟦riemannSphereSquare⟧)) :
@@ -420,12 +438,12 @@ variable {E H X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [ChartedSpace H X] [IsManifold I ∞ X] [CompactSpace X] [T2Space X]
   {σ : SmoothTwoForm I X} {ι : Type*} [Fintype ι]
 
-/-- **A lower bound for the areas of nonconstant spheres counts them.** Let `u i` be finitely many
-smooth spheres, each pseudoholomorphic for an almost complex structure `J i` tamed by a closed
-two-form `σ`, and let `a` bound from below the areas of those `u i` which are not constant, such as
-the energy threshold of a compact family of structures containing every `J i`. Then `a` times the
-number of nonconstant spheres is at most the total area of the family: the constant spheres have
-area zero, and no sphere has negative area. -/
+/-- *A lower bound for the areas of nonconstant spheres counts them.* Let $`u(i)` be finitely many
+smooth spheres, each pseudoholomorphic for an almost complex structure $`J(i)` tamed by a closed
+two-form {lean}`σ`, and let {lean}`a` bound from below the areas of those $`u(i)` which are not
+constant, such as the energy threshold of a compact family of structures containing every $`J(i)`.
+Then {lean}`a` times the number of nonconstant spheres is at most the total area of the family: the
+constant spheres have area zero, and no sphere has negative area. -/
 theorem mul_ncard_le_sum_sphereIntegral {J : ι → SmoothAlmostComplexStructure I X}
     {u : ι → OnePoint ℂ → X} (hu : ∀ i, ContMDiff 𝓘(ℝ, ℂ) I ∞ (u i))
     (hhol : ∀ i,

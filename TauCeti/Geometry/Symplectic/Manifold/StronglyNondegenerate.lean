@@ -9,62 +9,71 @@ public import TauCeti.Geometry.Symplectic.Manifold.Flat
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strongly nondegenerate two-forms and their contraction inverse
 
-A smooth two-form `σ` on a manifold modelled on a real normed space `E` has at each point the
-flat map `σ♭_x : T_x M → (T_x M →L[ℝ] ℝ)`, `v ↦ σ_x(v, ·)` (`TauCeti.SmoothTwoForm.flat`).
-Nondegeneracy (`TauCeti.SmoothTwoForm.IsNondegenerate`) asks that every flat map be injective;
-this is *weak* nondegeneracy. *Strong* nondegeneracy asks that every flat map be onto the
-continuous dual, and is stated here as the unbundled hypothesis
-`∀ x, Function.Surjective (σ.flat x)`. In finite dimensions the two agree
-(`TauCeti.SmoothTwoForm.isNondegenerate_iff_isInvertible_flat`); in infinite dimensions strong
-nondegeneracy is what makes covectors correspond to vectors. For instance, the canonical form on
-`V × (V →L[ℝ] ℝ)` is always weakly nondegenerate, and strongly nondegenerate exactly when `V` is
-reflexive (`TauCeti.surjective_flat_strongDualCotangentSmoothForm_iff`).
+A smooth two-form $`\sigma` on a manifold modelled on a real normed space $`E` has at each point the
+flat map $`\sigma^\flat_x : T_x M \to (T_x M \to_{L[\mathbb{R}]} \mathbb{R})`,
+$`v \mapsto \sigma_x(v, \cdot)`
+({name}`TauCeti.SmoothTwoForm.flat`). Nondegeneracy ({name}`TauCeti.SmoothTwoForm.IsNondegenerate`)
+asks that every flat map be injective; this is _weak_ nondegeneracy. _Strong_ nondegeneracy asks
+that every flat map be onto the continuous dual, and is stated here as the unbundled hypothesis
+$`\forall x,\ \operatorname{Surjective}(\sigma^\flat_x)`. In finite dimensions the two agree
+({name}`TauCeti.SmoothTwoForm.isNondegenerate_iff_isInvertible_flat`); in infinite dimensions strong
+nondegeneracy is what makes covectors correspond to vectors. For instance, the canonical form on the
+product of $`V` with the space of continuous $`\mathbb{R}`-linear maps $`V \to \mathbb{R}` is always
+weakly nondegenerate, and strongly nondegenerate exactly when $`V` is reflexive
+({name (scope := "TauCeti.Geometry.Symplectic.Cotangent.Reflexive")}`TauCeti.surjective_flat_strongDualCotangentSmoothForm_iff`).
 
 This file develops the strongly nondegenerate case on any model.
 
-* Strong nondegeneracy implies weak nondegeneracy, with no completeness: if `σ_x(w, ·) = 0`, then
-  every `σ_x(v, ·)` vanishes at `w` because `σ` is alternating, hence so does every continuous
-  linear form, and `w = 0` by the Hahn–Banach theorem
-  (`TauCeti.SmoothTwoForm.injective_flat_of_surjective`,
-  `TauCeti.SmoothTwoForm.isNondegenerate_of_surjective_flat`).
+* Strong nondegeneracy implies weak nondegeneracy, with no completeness: if
+  $`\sigma_x(w, \cdot) = 0`, then every $`\sigma_x(v, \cdot)` vanishes at $`w` because $`\sigma` is
+  alternating, hence so does every continuous linear form, and $`w = 0` by the Hahn–Banach theorem
+  ({forward}`TauCeti.SmoothTwoForm.injective_flat_of_surjective`,
+  {forward}`TauCeti.SmoothTwoForm.isNondegenerate_of_surjective_flat`).
 * On a Banach model the flat map at a point is then a continuous linear equivalence with the
-  continuous dual, by the open mapping theorem (`TauCeti.SmoothTwoForm.flatEquiv`,
-  `TauCeti.SmoothTwoForm.isInvertible_flat_iff_surjective`). Its inverse, the **contraction
-  inverse**, acts on arbitrary covectors: `(σ♭_x)⁻¹ α` is the unique vector `v` with
-  `ι_v σ = α`.
-* The contraction inverses depend smoothly on the base point: on a Banach manifold whose flat
-  maps are all invertible, they form a smooth section of the bundle `Hom(T*M, TM)`
-  (`TauCeti.SmoothTwoForm.contMDiff_inverse_flat`), so the vector field `(σ♭)⁻¹ α` of a `C^n`
-  covector field `α` is `C^n` (`TauCeti.SmoothTwoForm.contMDiff_inverse_flat_apply`). This is the
-  regularity of the solution of a contraction equation `ι_X σ = α`, as in Moser's argument, and
-  of Hamiltonian vector fields, the case `α = df`, in
-  `TauCeti.Geometry.Symplectic.Hamiltonian.Manifold`.
+  continuous dual, by the open mapping theorem ({forward}`TauCeti.SmoothTwoForm.flatEquiv`,
+  {forward}`TauCeti.SmoothTwoForm.isInvertible_flat_iff_surjective`). Its inverse, the *contraction
+  inverse*, acts on arbitrary covectors: $`(\sigma^\flat_x)^{-1}(\alpha)` is the unique vector $`v`
+  with $`\iota_v \sigma = \alpha`.
+* The contraction inverses depend smoothly on the base point: on a Banach manifold whose flat maps
+  are all invertible, they form a smooth section of the bundle $`\operatorname{Hom}(T^*M, TM)`
+  ({forward}`TauCeti.SmoothTwoForm.contMDiff_inverse_flat`), so the vector field
+  $`(\sigma^\flat)^{-1}(\alpha)` of a $`C^n` covector field $`\alpha` is $`C^n`
+  ({forward}`TauCeti.SmoothTwoForm.contMDiff_inverse_flat_apply`). This is the regularity of the
+  solution of a contraction equation $`\iota_X \sigma = \alpha`, as in Moser's argument, and of
+  Hamiltonian vector fields, the case $`\alpha = df`, in
+  {module -checked}`TauCeti.Geometry.Symplectic.Hamiltonian.Manifold`.
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.injective_flat_of_surjective`: a flat map onto the dual is injective.
-* `TauCeti.SmoothTwoForm.isNondegenerate_of_surjective_flat`: strongly nondegenerate forms are
-  nondegenerate.
-* `TauCeti.SmoothTwoForm.isInvertible_flat_iff_surjective`: on a Banach model, a flat map is
-  invertible exactly when it is onto the dual.
-* `TauCeti.SmoothTwoForm.flatEquiv`: the flat map at a point where it is onto the dual, as a
-  continuous linear equivalence `T_x M ≃L[ℝ] (T_x M →L[ℝ] ℝ)`.
-* `TauCeti.SmoothTwoForm.contMDiff_inverse_flat`: invertible flat maps have contraction inverses
-  forming a smooth section of `Hom(T*M, TM)`, with the pointwise form
-  `TauCeti.SmoothTwoForm.contMDiffAt_inverse_flat` at a point where the flat map is invertible.
-* `TauCeti.SmoothTwoForm.contMDiff_inverse_flat_apply`: the contraction inverse of a `C^n`
-  covector field is a `C^n` vector field.
+* {forward}`TauCeti.SmoothTwoForm.injective_flat_of_surjective`: a flat map onto the dual is
+  injective.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_of_surjective_flat`: strongly nondegenerate forms
+  are nondegenerate.
+* {forward}`TauCeti.SmoothTwoForm.isInvertible_flat_iff_surjective`: on a Banach model, a flat map
+  is invertible exactly when it is onto the dual.
+* {forward}`TauCeti.SmoothTwoForm.flatEquiv`: the flat map at a point where it is onto the dual, as
+  a continuous linear equivalence between $`T_x M` and the space of continuous $`\mathbb{R}`-linear
+  maps $`T_x M \to \mathbb{R}`.
+* {forward}`TauCeti.SmoothTwoForm.contMDiff_inverse_flat`: invertible flat maps have contraction
+  inverses forming a smooth section of $`\operatorname{Hom}(T^*M, TM)`, with the pointwise form
+  {forward}`TauCeti.SmoothTwoForm.contMDiffAt_inverse_flat` at a point where the flat map is
+  invertible.
+* {forward}`TauCeti.SmoothTwoForm.contMDiff_inverse_flat_apply`: the contraction inverse of a $`C^n`
+  covector field is a $`C^n` vector field.
 
 ## References
 
-* P. R. Chernoff, J. E. Marsden, *Properties of Infinite Dimensional Hamiltonian Systems*,
+* P. R. Chernoff, J. E. Marsden, _Properties of Infinite Dimensional Hamiltonian Systems_,
   Lecture Notes in Mathematics 425, Springer, 1974, Section 1.2 (weak and strong
   nondegeneracy).
-* R. Abraham, J. E. Marsden, *Foundations of Mechanics*, 2nd ed., Addison-Wesley, 1978,
+* R. Abraham, J. E. Marsden, _Foundations of Mechanics_, 2nd ed., Addison-Wesley, 1978,
   Section 3.2.
 -/
 
@@ -83,9 +92,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {σ : SmoothTwoForm I M} {x : M}
 
-/-- **A flat map onto the dual is injective.** If every continuous linear form on `T_x M` is of
-the form `σ_x(v, ·)`, then no nonzero vector `w` has `σ_x(w, ·) = 0`. This holds in any model,
-with no completeness. -/
+/-- *A flat map onto the dual is injective.* If every continuous linear form on $`T_x M` is of the
+form $`\sigma_x(v, \cdot)`, then no nonzero vector $`w` has $`\sigma_x(w, \cdot) = 0`. This holds in
+any model, with no completeness. -/
 theorem injective_flat_of_surjective (hx : Function.Surjective (σ.flat x)) :
     Function.Injective (σ.flat x) := by
   refine (injective_iff_map_eq_zero _).2 fun w hw ↦
@@ -97,7 +106,7 @@ theorem injective_flat_of_surjective (hx : Function.Surjective (σ.flat x)) :
     rw [flat_apply, SmoothBundleForm.eval₂_swap, ← flat_apply, hw, zero_apply, neg_zero]
   exact h
 
-/-- **Strong nondegeneracy implies nondegeneracy.** A two-form whose flat maps are all onto the
+/-- *Strong nondegeneracy implies nondegeneracy.* A two-form whose flat maps are all onto the
 continuous dual is nondegenerate, in any model. -/
 theorem isNondegenerate_of_surjective_flat (h : ∀ x, Function.Surjective (σ.flat x)) :
     σ.IsNondegenerate :=
@@ -117,10 +126,11 @@ theorem isInvertible_flat_iff_surjective :
       ⟨injective_flat_of_surjective h, h⟩⟩
 
 variable (σ x) in
-/-- The **flat map as an isomorphism** with the continuous dual, at a point of a Banach manifold
-where it is onto the dual: `v ↦ σ_x(v, ·)` as a continuous linear equivalence
-`T_x M ≃L[ℝ] (T_x M →L[ℝ] ℝ)`. Its inverse is the contraction inverse, sending a covector `α` to
-the vector `v` with `σ_x(v, ·) = α`. -/
+/-- The *flat map as an isomorphism* with the continuous dual, at a point of a Banach manifold where
+it is onto the dual: $`v \mapsto \sigma_x(v, \cdot)` as a continuous linear equivalence between
+$`T_x M` and the space of continuous $`\mathbb{R}`-linear maps $`T_x M \to \mathbb{R}`. Its inverse
+is the contraction inverse, sending a covector $`\alpha` to the vector $`v` with
+$`\sigma_x(v, \cdot) = \alpha`. -/
 def flatEquiv (hx : Function.Surjective (σ.flat x)) :
     TangentSpace I x ≃L[ℝ] (TangentSpace I x →L[ℝ] ℝ) :=
   .ofBijective (E := E) (F := E →L[ℝ] ℝ) (σ.flat x)
@@ -136,8 +146,8 @@ theorem flatEquiv_apply (hx : Function.Surjective (σ.flat x)) (v : TangentSpace
     σ.flatEquiv x hx v = σ.flat x v :=
   congr($(coe_flatEquiv hx) v)
 
-/-- The inverse of `flatEquiv` is the contraction inverse `(σ♭_x)⁻¹`, Mathlib's inverse of the
-flat map as a continuous linear map. -/
+/-- The inverse of {name}`flatEquiv` is the contraction inverse $`(\sigma^\flat_x)^{-1}`, Mathlib's
+inverse of the flat map as a continuous linear map. -/
 @[simp]
 theorem flatEquiv_symm_apply (hx : Function.Surjective (σ.flat x))
     (α : TangentSpace I x →L[ℝ] ℝ) :
@@ -146,9 +156,11 @@ theorem flatEquiv_symm_apply (hx : Function.Surjective (σ.flat x))
   rw [coe_flatEquiv] at h
   rw [h, ContinuousLinearEquiv.coe_coe]
 
-/-- **Smooth dependence of the contraction inverse at a point.** On a Banach manifold, if the
-flat map of `σ` at `x` is invertible, the contraction inverses `y ↦ (σ♭_y)⁻¹`, as a section of the
-bundle of linear maps from the cotangent bundle to the tangent bundle, are smooth at `x`. -/
+/-- *Smooth dependence of the contraction inverse at a point.* On a Banach manifold, if the flat map
+of {lean}`σ` at {lean}`x` is invertible, the contraction inverses
+$`y \mapsto (\sigma^\flat_y)^{-1}`, as a section of the bundle of linear maps from the cotangent
+bundle to the tangent bundle, are smooth at {lean}`x`.
+-/
 theorem contMDiffAt_inverse_flat (hx : (σ.flat x).IsInvertible) :
     ContMDiffAt I (I.prod 𝓘(ℝ, (E →L[ℝ] ℝ) →L[ℝ] E)) ∞
       (fun y ↦ TotalSpace.mk' ((E →L[ℝ] ℝ) →L[ℝ] E)
@@ -156,9 +168,10 @@ theorem contMDiffAt_inverse_flat (hx : (σ.flat x).IsInvertible) :
         (σ.flat y).inverse) x :=
   σ.contMDiff_flat.contMDiffAt.clm_bundle_inverse hx
 
-/-- **Smooth dependence of the contraction inverse.** On a Banach manifold, if every flat map of
-`σ` is invertible, as for a strongly nondegenerate form (`isInvertible_flat_iff_surjective`), the
-contraction inverses `x ↦ (σ♭_x)⁻¹` form a smooth section of the bundle of linear maps from the
+/-- *Smooth dependence of the contraction inverse.* On a Banach manifold, if every flat map of
+{lean}`σ` is invertible, as for a strongly nondegenerate form
+({name}`isInvertible_flat_iff_surjective`), the contraction inverses
+$`x \mapsto (\sigma^\flat_x)^{-1}` form a smooth section of the bundle of linear maps from the
 cotangent bundle to the tangent bundle. -/
 theorem contMDiff_inverse_flat (h : ∀ x, (σ.flat x).IsInvertible) :
     ContMDiff I (I.prod 𝓘(ℝ, (E →L[ℝ] ℝ) →L[ℝ] E)) ∞
@@ -167,10 +180,11 @@ theorem contMDiff_inverse_flat (h : ∀ x, (σ.flat x).IsInvertible) :
         (σ.flat x).inverse) :=
   fun x ↦ contMDiffAt_inverse_flat (h x)
 
-/-- **The contraction inverse of a smooth covector field is smooth.** On a Banach manifold, if
-every flat map of `σ` is invertible, as for a strongly nondegenerate form, then for a `C^n`
-covector field `α`, `n ≤ ∞`, the vector field `x ↦ (σ♭_x)⁻¹ (α x)`, the unique solution `X` of
-`ι_X σ = α`, is `C^n`. -/
+/-- *The contraction inverse of a smooth covector field is smooth.* On a Banach manifold, if every
+flat map of {lean}`σ` is invertible, as for a strongly nondegenerate form, then for a $`C^n`
+covector field {lean}`α`, $`n \le \infty`, the vector field
+$`x \mapsto (\sigma^\flat_x)^{-1}(\alpha(x))`, the unique solution $`X` of
+$`\iota_X \sigma = \alpha`, is $`C^n`. -/
 theorem contMDiff_inverse_flat_apply (h : ∀ x, (σ.flat x).IsInvertible) {n : WithTop ℕ∞}
     (hn : n ≤ ∞) {α : (x : M) → TangentSpace I x →L[ℝ] ℝ}
     (hα : ContMDiff I (I.prod 𝓘(ℝ, E →L[ℝ] ℝ)) n

@@ -11,89 +11,101 @@ import TauCeti.Geometry.Manifold.Flow.ShortPeriod
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Convex.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of the periodic orbits of radial Hamiltonians
 
-Let `M` be a completion of the Liouville domain `W ⊆ M` (`TauCeti.IsLiouvilleCompletion`) for the
-form `ω = dα`, with Liouville field `Z` and radial coordinate `r = TauCeti.liouvilleRadialCoordinate
-Z W` on the cylindrical end `M \ W`. On an exact symplectic manifold the Hamiltonian action of an
-arbitrary loop `γ` is
+Let $`M` be a completion of the Liouville domain $`W \subseteq M`
+({name}`TauCeti.IsLiouvilleCompletion`) for the form $`\omega = d\alpha`, with Liouville field $`Z`
+and radial coordinate $`r = \operatorname{liouvilleRadialCoordinate}(Z, W)`
+({name}`TauCeti.liouvilleRadialCoordinate`) on the cylindrical end $`M \setminus W`. On an exact
+symplectic manifold the Hamiltonian action of an arbitrary loop $`\gamma` is
 
-`A_F(γ) = -∫_γ α - ∫₀¹ F(γ(t)) dt`,
+$`A_F(\gamma) = -\int_\gamma \alpha - \int_0^1 F(\gamma(t))\, dt`,
 
 the action for which the energy of a Floer cylinder is the drop of the action between its ends
-(`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`); for a
-loop with a cap it is the action `TauCeti.contractibleLoopAction` of contractible loops.
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.CylinderAction")}`TauCeti.SmoothTwoForm.IsNondegenerate.integral_floerEnergyDensity_eq_sub_of_mextDeriv_eq`);
+for a loop with a cap it is the action {name}`TauCeti.contractibleLoopAction` of contractible loops.
 
-This file computes it on the orbits of a Hamiltonian `F` that agrees with `φ ∘ r` on a region
-`{r > R}`, `R ≥ 1`. Such an orbit stays on a level `r = c`
-(`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_eq_of_isMIntegralCurve`) and has velocity
-`φ'(c) X_r` (`TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`), and
-`α(X_r) = -r` there, so `α(X_F) = -c φ'(c)`
-(`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_of_eventuallyEq`): `α` takes this
-constant value on the velocity of the orbit
-(`TauCeti.IsLiouvilleCompletion.apply_curveVelocity_of_isMIntegralCurve`). Hence
+This file computes it on the orbits of a Hamiltonian $`F` that agrees with $`\varphi \circ r` on a
+region $`\{r > R\}`, $`R \ge 1`. Such an orbit stays on a level $`r = c`
+({name}`TauCeti.IsLiouvilleCompletion.liouvilleRadialCoordinate_eq_of_isMIntegralCurve`) and has
+velocity $`\varphi'(c) X_r`
+({name}`TauCeti.IsLiouvilleCompletion.hamiltonianVectorField_eq_smul_of_eventuallyEq`), and
+$`\alpha(X_r) = -r` there, so $`\alpha(X_F) = -c \varphi'(c)`
+({name}`TauCeti.IsLiouvilleCompletion.apply_hamiltonianVectorField_of_eventuallyEq`): $`\alpha`
+takes this constant value on the velocity of the orbit
+({forward}`TauCeti.IsLiouvilleCompletion.apply_curveVelocity_of_isMIntegralCurve`). Hence
 
-`A_F(γ) = c φ'(c) - φ(c)`
+$`A_F(\gamma) = c \varphi'(c) - \varphi(c)`
 
-(`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`), the value at
-`c` of the Legendre-type function `c ↦ c φ'(c) - φ(c)`. For a `1`-periodic orbit with `φ'(c) ≠ 0`
-the number `φ'(c)` is a period of the closed orbits of `X_r` on any level `c' > 1`
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`). Given a
-parametrization `ι` of the boundary `frontier W`, these are the periods of the Reeb flow of the
-boundary
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
+({forward}`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`), the
+value at $`c` of the Legendre-type function $`c \mapsto c \varphi'(c) - \varphi(c)`. For a
+$`1`-periodic orbit with $`\varphi'(c) \ne 0` the number $`\varphi'(c)` is a period of the closed
+orbits of $`X_r` on any level $`c' > 1`
+({name}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff`). Given a
+parametrization $`\iota` of the boundary $`\operatorname{frontier}(W)`, these are the periods of the
+Reeb flow of the boundary
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Reeb")}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
 
-If `φ` is convex, the tangent line at `c` lies below `φ` at `R`, which bounds the action from below
-by `R φ'(c) - φ(R)`
-(`TauCeti.IsLiouvilleCompletion.mul_deriv_sub_le_neg_pathIntegral_sub_integral`). If moreover `φ`
-is nondecreasing, `φ'(c) = 0` forces `φ(c) = φ(R)`. This separates the orbits on the end into two
-**action windows**: an orbit with `φ'(c) = 0`, a constant orbit, has action `-φ(R)`, and every
-other `1`-periodic orbit has action greater than `ε` as soon as `ε + φ(R) < R T` for every period
-`T` of the closed orbits of `X_r`, that is, of the Reeb flow
-(`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_eq_or_gt`); the second case is
-that of the levels with `φ'(c) > 0`
-(`TauCeti.IsLiouvilleCompletion.lt_neg_pathIntegral_sub_integral_of_deriv_pos`). For `R = 1` and
-`|φ(1)| < ε` the first value lies in the window `(-ε, ε)` and the others in `(ε, ∞)`.
+If $`\varphi` is convex, the tangent line at $`c` lies below $`\varphi` at $`R`, which bounds the
+action from below by $`R \varphi'(c) - \varphi(R)`
+({forward}`TauCeti.IsLiouvilleCompletion.mul_deriv_sub_le_neg_pathIntegral_sub_integral`). If
+moreover $`\varphi` is nondecreasing, $`\varphi'(c) = 0` forces $`\varphi(c) = \varphi(R)`. This
+separates the orbits on the end into two *action windows*: an orbit with $`\varphi'(c) = 0`, a
+constant orbit, has action $`-\varphi(R)`, and every other $`1`-periodic orbit has action greater
+than $`\varepsilon` as soon as $`\varepsilon + \varphi(R) < R T` for every period $`T` of the closed
+orbits of $`X_r`, that is, of the Reeb flow
+({forward}`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_eq_or_gt`); the second case
+is that of the levels with $`\varphi'(c) > 0`
+({forward}`TauCeti.IsLiouvilleCompletion.lt_neg_pathIntegral_sub_integral_of_deriv_pos`). For
+$`R = 1` and $`|\varphi(1)| < \varepsilon` the first value lies in the window
+$`(-\varepsilon, \varepsilon)` and the others in $`(\varepsilon, \infty)`.
 
-The orbits that never reach `{r > R}` stay in the compact truncation `{r ≤ R}`. If `F` agrees
-there with `ε f` for a fixed `C²` function `f`, then `X_F = ε X_f` along them, and for `ε` below a
-bound depending only on `f` and `R` they are constant, by Yorke's theorem on short periodic orbits
-(`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact`). On the end, the
-orbits on a level with `φ'(c) = 0` are constant too, since `X_F` vanishes there. Together, for an
-action threshold `ε'`, independent of the scaling `ε`, with `ε' + φ(R) < R T` for every Reeb
-period `T`: every `1`-periodic orbit of such a Hamiltonian is either constant at a point `x`, with
-action `-F(x)`, or has action greater than `ε'`
-(`TauCeti.IsLiouvilleCompletion.exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt`).
-This is the splitting of the generators of the Floer complex of a Hamiltonian that is `C²`-small
-on `W` and convex on the end into constant orbits, of action in `(-ε', ε')` when `|F| < ε'` at the
-zeros of `X_F`, and nonconstant ones, of action greater than `ε'`, along which symplectic homology
-splits into its zero-energy and positive parts.
+The orbits that never reach $`\{r > R\}` stay in the compact truncation $`\{r \le R\}`. If $`F`
+agrees there with $`\varepsilon f` for a fixed $`C^2` function $`f`, then $`X_F = \varepsilon X_f`
+along them, and for $`\varepsilon` below a bound depending only on $`f` and $`R` they are constant,
+by Yorke's theorem on short periodic orbits
+({name}`TauCeti.exists_pos_forall_mem_periodicSolutions_smul_eq_const_of_isCompact`). On the end,
+the orbits on a level with $`\varphi'(c) = 0` are constant too, since $`X_F` vanishes there.
+Together, for an action threshold $`\varepsilon'`, independent of the scaling $`\varepsilon`, with
+$`\varepsilon' + \varphi(R) < R T` for every Reeb period $`T`: every $`1`-periodic orbit of such a
+Hamiltonian is either constant at a point $`x`, with action $`-F(x)`, or has action greater than
+$`\varepsilon'`
+({forward}`TauCeti.IsLiouvilleCompletion.exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt`).
+This is the splitting of the generators of the Floer complex of a Hamiltonian that is $`C^2`-small
+on $`W` and convex on the end into constant orbits, of action in $`(-\varepsilon', \varepsilon')`
+when $`|F| < \varepsilon'` at the zeros of $`X_F`, and nonconstant ones, of action greater than
+$`\varepsilon'`, along which symplectic homology splits into its zero-energy and positive parts.
 
 ## Main results
 
-* `TauCeti.IsLiouvilleCompletion.pathIntegral_of_isMIntegralCurve`: along an orbit on the level
-  `c`, the primitive integrates to `-(b - a) c φ'(c)` over `[a, b]`.
-* `TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`: the action of
-  an orbit on the level `c` is `c φ'(c) - φ(c)`.
-* `TauCeti.IsLiouvilleCompletion.contractibleLoopAction_of_isMIntegralCurve`: the same for the
-  action of a capped orbit.
-* `TauCeti.IsLiouvilleCompletion.mul_deriv_sub_le_neg_pathIntegral_sub_integral`: for convex `φ`
-  the action is at least `R φ'(c) - φ(R)`.
-* `TauCeti.IsLiouvilleCompletion.lt_neg_pathIntegral_sub_integral_of_deriv_pos`: for convex `φ`, a
-  `1`-periodic orbit on a level with `φ'(c) > 0` has action greater than `ε`.
-* `TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_eq_or_gt`: for convex nondecreasing
-  `φ`, a `1`-periodic orbit on the end has action `-φ(R)` or action greater than `ε`.
-* `TauCeti.IsLiouvilleCompletion.exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt`:
-  for `F` a small multiple of a fixed function on `{r ≤ R}` and convex radial beyond, every
-  `1`-periodic orbit is constant or has action greater than `ε'`.
+* {forward}`TauCeti.IsLiouvilleCompletion.pathIntegral_of_isMIntegralCurve`: along an orbit on the
+  level $`c`, the primitive integrates to $`-(b - a) c \varphi'(c)` over $`[a, b]`.
+* {forward}`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`: the
+  action of an orbit on the level $`c` is $`c \varphi'(c) - \varphi(c)`.
+* {forward}`TauCeti.IsLiouvilleCompletion.contractibleLoopAction_of_isMIntegralCurve`: the same for
+  the action of a capped orbit.
+* {forward}`TauCeti.IsLiouvilleCompletion.mul_deriv_sub_le_neg_pathIntegral_sub_integral`: for
+  convex $`\varphi` the action is at least $`R \varphi'(c) - \varphi(R)`.
+* {forward}`TauCeti.IsLiouvilleCompletion.lt_neg_pathIntegral_sub_integral_of_deriv_pos`: for convex
+  $`\varphi`, a $`1`-periodic orbit on a level with $`\varphi'(c) > 0` has action greater than
+  $`\varepsilon`.
+* {forward}`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_eq_or_gt`: for convex
+  nondecreasing $`\varphi`, a $`1`-periodic orbit on the end has action $`-\varphi(R)` or action
+  greater than $`\varepsilon`.
+* {forward}`TauCeti.IsLiouvilleCompletion.exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt`:
+  for $`F` a small multiple of a fixed function on $`\{r \le R\}` and convex radial beyond, every
+  $`1`-periodic orbit is constant or has action greater than $`\varepsilon'`.
 
 ## References
 
-* J. A. Yorke, *Periods of periodic solutions and the Lipschitz constant*, Proc. Amer. Math. Soc.
+* J. A. Yorke, _Periods of periodic solutions and the Lipschitz constant_, Proc. Amer. Math. Soc.
   22 (1969), 509–512.
-* P. Seidel, *A biased view of symplectic cohomology*, Current Developments in Mathematics 2006,
+* P. Seidel, _A biased view of symplectic cohomology_, Current Developments in Mathematics 2006,
   Section 3 (Hamiltonians on the cylindrical end and the actions of their orbits).
 * A. Oancea, *A survey of Floer homology for manifolds with contact type boundary or symplectic
   homology*, Ensaios Matemáticos 7 (2004), Section 3.
@@ -117,9 +129,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   {ω : SmoothTwoForm I M} {α : SmoothForm I M ℝ 1} {W : Set M} {Z : (x : M) → TangentSpace I x}
   {F : M → ℝ} {φ : ℝ → ℝ} {R : ℝ} {γ : ℝ → M} {t₀ : ℝ}
 
-/-- The region `{r > R}`, `R ≥ 1`, of a completion, with the radial coordinate `r` and a
-Hamiltonian `F = φ ∘ r` there, satisfies the hypotheses of the results on radial functions of
-`TauCeti.Geometry.Symplectic.Liouville.RadialFunction`, for an orbit meeting it at time `t₀`. -/
+/-- The region $`\{r > R\}`, $`R \ge 1`, of a completion, with the radial coordinate $`r` and a
+Hamiltonian $`F = \varphi \circ r` there, satisfies the hypotheses of the results on radial
+functions of {module}`TauCeti.Geometry.Symplectic.Liouville.RadialFunction`, for an orbit meeting it
+at time {lean}`t₀`. -/
 private theorem radialFunction_hypotheses (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -142,10 +155,10 @@ private theorem radialFunction_hypotheses (h : IsLiouvilleCompletion ω α W)
     fun _ hy ↦ hφ.differentiableAt (Ioi_mem_nhds hy),
     h.isClosed_setOf_lt_and_liouvilleRadialCoordinate_eq hZ ht₀⟩
 
-/-- **The primitive along an orbit of a radial Hamiltonian.** On a completion, let `F` agree with
-`φ ∘ r` on the region `{r > R}`, `R ≥ 1`, with `φ` differentiable on `(R, ∞)`. Along an integral
-curve `γ` of `X_F` that meets this region on the level `c`, the primitive takes the constant value
-`-c φ'(c)` on the velocity of `γ`. -/
+/-- *The primitive along an orbit of a radial Hamiltonian.* On a completion, let {lean}`F` agree
+with $`\varphi \circ r` on the region $`\{r > R\}`, $`R \ge 1`, with {lean}`φ` differentiable on
+$`(R, \infty)`. Along an integral curve {lean}`γ` of $`X_F` that meets this region on the level
+$`c`, the primitive takes the constant value $`-c \varphi'(c)` on the velocity of {lean}`γ`. -/
 theorem apply_curveVelocity_of_isMIntegralCurve (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -156,10 +169,10 @@ theorem apply_curveVelocity_of_isMIntegralCurve (h : IsLiouvilleCompletion ω α
   obtain ⟨hU, hρ, hρZ, hF', hφ', hK⟩ := radialFunction_hypotheses h hZ hR hF hφ ht₀
   exact h.isNondegenerate.apply_curveVelocity_of_isMIntegralCurve hZ hU hρ hρZ hF' hφ' hγ ht₀ hK t
 
-/-- **The line integral of the primitive along an orbit of a radial Hamiltonian.** Under the
-hypotheses of `TauCeti.IsLiouvilleCompletion.apply_curveVelocity_of_isMIntegralCurve`, the
-integral of the primitive along `γ` over `[a, b]` is `-(b - a) c φ'(c)`, where `c` is the level of
-`γ`. -/
+/-- *The line integral of the primitive along an orbit of a radial Hamiltonian.* Under the
+hypotheses of {name}`TauCeti.IsLiouvilleCompletion.apply_curveVelocity_of_isMIntegralCurve`, the
+integral of the primitive along {lean}`γ` over $`[a, b]` is $`-(b - a) c \varphi'(c)`, where $`c` is
+the level of {lean}`γ`. -/
 theorem pathIntegral_of_isMIntegralCurve (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -171,10 +184,10 @@ theorem pathIntegral_of_isMIntegralCurve (h : IsLiouvilleCompletion ω α W)
   obtain ⟨hU, hρ, hρZ, hF', hφ', hK⟩ := radialFunction_hypotheses h hZ hR hF hφ ht₀
   exact h.isNondegenerate.pathIntegral_of_isMIntegralCurve hZ hU hρ hρZ hF' hφ' hγ ht₀ hK a b
 
-/-- **The action of an orbit of a radial Hamiltonian.** On a completion, let `F` agree with
-`φ ∘ r` on the region `{r > R}`, `R ≥ 1`, with `φ` differentiable on `(R, ∞)`. An integral curve
-`γ` of `X_F` that meets this region on the level `c` has action
-`-∫_γ α - ∫₀¹ F(γ(t)) dt = c φ'(c) - φ(c)`. -/
+/-- *The action of an orbit of a radial Hamiltonian.* On a completion, let {lean}`F` agree with
+$`\varphi \circ r` on the region $`\{r > R\}`, $`R \ge 1`, with {lean}`φ` differentiable on
+$`(R, \infty)`. An integral curve {lean}`γ` of $`X_F` that meets this region on the level $`c` has
+action $`-\int_\gamma \alpha - \int_0^1 F(\gamma(t))\, dt = c \varphi'(c) - \varphi(c)`. -/
 theorem neg_pathIntegral_sub_integral_of_isMIntegralCurve (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -187,9 +200,10 @@ theorem neg_pathIntegral_sub_integral_of_isMIntegralCurve (h : IsLiouvilleComple
   exact h.isNondegenerate.neg_pathIntegral_sub_integral_of_isMIntegralCurve hZ hU hρ hρZ hF' hφ'
     hγ ht₀ hK
 
-/-- **The action of a capped orbit of a radial Hamiltonian.** Under the hypotheses of
-`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if the orbit
-`γ` on the level `c` has a cap, its action as a contractible loop is `c φ'(c) - φ(c)`. -/
+/-- *The action of a capped orbit of a radial Hamiltonian.* Under the hypotheses of
+{name}`TauCeti.IsLiouvilleCompletion.neg_pathIntegral_sub_integral_of_isMIntegralCurve`, if the
+orbit {lean}`γ` on the level $`c` has a cap, its action as a contractible loop is
+$`c \varphi'(c) - \varphi(c)`. -/
 theorem contractibleLoopAction_of_isMIntegralCurve (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -202,9 +216,10 @@ theorem contractibleLoopAction_of_isMIntegralCurve (h : IsLiouvilleCompletion ω
   exact h.isNondegenerate.contractibleLoopAction_of_isMIntegralCurve hZ h.mextDeriv_eq hU hρ hρZ
     hF' hφ' hγ ht₀ hK hu
 
-/-- **The action of an orbit of a convex radial Hamiltonian is bounded below.** If moreover `φ` is
-convex on `[R, ∞)`, an integral curve `γ` of `X_F` meeting the region `{r > R}` on the level `c`
-has action at least `R φ'(c) - φ(R)`: the tangent line of `φ` at `c` lies below `φ` at `R`. -/
+/-- *The action of an orbit of a convex radial Hamiltonian is bounded below.* If moreover {lean}`φ`
+is convex on $`[R, \infty)`, an integral curve {lean}`γ` of $`X_F` meeting the region $`\{r > R\}`
+on the level $`c` has action at least $`R \varphi'(c) - \varphi(R)`: the tangent line of {lean}`φ`
+at $`c` lies below {lean}`φ` at {lean}`R`. -/
 theorem mul_deriv_sub_le_neg_pathIntegral_sub_integral (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -217,11 +232,12 @@ theorem mul_deriv_sub_le_neg_pathIntegral_sub_integral (h : IsLiouvilleCompletio
   exact h.isNondegenerate.mul_deriv_sub_le_neg_pathIntegral_sub_integral hZ hU hρ hρZ hF' hφ' hγ
     ht₀ hK ht₀ (hφc.subset Icc_subset_Ici_self (convex_Icc _ _))
 
-/-- **Nonconstant orbits of a convex radial Hamiltonian have large action.** On a completion, let
-`F` agree with `φ ∘ r` on the region `{r > R}`, `R ≥ 1`, with `φ` convex on `[R, ∞)` and
-differentiable on `(R, ∞)`. Suppose that `ε + φ(R) < R T` for every period `T > 0` of a closed
-orbit of `X_r` on some level `c' > 1`. Then a `1`-periodic orbit of `X_F` on a level `c > R` with
-`φ'(c) > 0` has action greater than `ε`. -/
+/-- *Nonconstant orbits of a convex radial Hamiltonian have large action.* On a completion, let
+{lean}`F` agree with $`\varphi \circ r` on the region $`\{r > R\}`, $`R \ge 1`, with {lean}`φ`
+convex on $`[R, \infty)` and differentiable on $`(R, \infty)`. Suppose that
+$`\varepsilon + \varphi(R) < R T` for every period $`T > 0` of a closed orbit of $`X_r` on some
+level $`c' > 1`. Then a $`1`-periodic orbit of $`X_F` on a level $`c > R` with $`\varphi'(c) > 0`
+has action greater than {lean}`ε`. -/
 theorem lt_neg_pathIntegral_sub_integral_of_deriv_pos (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -238,17 +254,19 @@ theorem lt_neg_pathIntegral_sub_integral_of_deriv_pos (h : IsLiouvilleCompletion
       ⟨γ, hγ, hγ1, h.liouvilleRadialCoordinate_eq_of_isMIntegralCurve hZ hR hF hφ hγ ht₀⟩)
   linarith [h.mul_deriv_sub_le_neg_pathIntegral_sub_integral hZ hR hF hφ hφc hγ ht₀]
 
-/-- **Action windows of a convex radial Hamiltonian.** On a completion, let `F` agree with
-`φ ∘ r` on the region `{r > R}`, `R ≥ 1`, with `φ` convex and nondecreasing on `[R, ∞)` and
-differentiable on `(R, ∞)`. Suppose that `ε + φ(R) < R T` for every period `T > 0` of a closed
-orbit of `X_r` on some level `c' > 1`; given a parametrization `ι` of the boundary `frontier W`,
-these are the periods of the Reeb flow of the boundary
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
-Then every `1`-periodic orbit of `X_F` meeting the region `{r > R}` either has action `-φ(R)`
-or has action greater than `ε`. The first case is that of the levels `c` with `φ'(c) = 0`, on
-which `X_F` vanishes.
+/-- *Action windows of a convex radial Hamiltonian.* On a completion, let {lean}`F` agree with
+$`\varphi \circ r` on the region $`\{r > R\}`, $`R \ge 1`, with {lean}`φ` convex and nondecreasing
+on $`[R, \infty)` and differentiable on $`(R, \infty)`. Suppose that
+$`\varepsilon + \varphi(R) < R T` for every period $`T > 0` of a closed orbit of $`X_r` on some
+level $`c' > 1`; given a parametrization $`\iota` of the boundary {lean}`frontier W`, these are the
+periods of the Reeb flow of the boundary
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Reeb")}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
+Then every $`1`-periodic orbit of $`X_F` meeting the region $`\{r > R\}` either has action
+$`-\varphi(R)` or has action greater than {lean}`ε`. The first case is that of the levels $`c` with
+$`\varphi'(c) = 0`, on which $`X_F` vanishes.
 
-For `R = 1` and `|φ(1)| < ε`, the first window lies in `(-ε, ε)` and the second in `(ε, ∞)`. -/
+For $`R = 1` and $`|\varphi(1)| < \varepsilon`, the first window lies in
+$`(-\varepsilon, \varepsilon)` and the second in $`(\varepsilon, \infty)`. -/
 theorem neg_pathIntegral_sub_integral_eq_or_gt (h : IsLiouvilleCompletion ω α W)
     (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     (hF : ∀ y, R < liouvilleRadialCoordinate Z W y → F y = φ (liouvilleRadialCoordinate Z W y))
@@ -271,21 +289,24 @@ theorem neg_pathIntegral_sub_integral_eq_or_gt (h : IsLiouvilleCompletion ω α 
     (fun hconst ↦ hconst.2) fun ⟨hd, _⟩ ↦
       h.lt_neg_pathIntegral_sub_integral_of_deriv_pos hZ hR hF hφ hφc hc' hper hγ hγ1 ht₀ hd
 
-/-- **The two action windows of a Hamiltonian small on a truncation and radial beyond it.** On a
-completion of the Liouville domain `W`, fix a `C²` function `f` and a level `R ≥ 1` of the radial
-coordinate `r`. There is `ε₀ > 0` with the following property for every `0 < ε ≤ ε₀`. Let `F` be a
-Hamiltonian that agrees with `ε f` near every point of the compact truncation `{r ≤ R}`, and with
-`φ ∘ r` on the region `{r > R}`, where `φ` is convex and nondecreasing on `[R, ∞)` and
-differentiable on `(R, ∞)`. Suppose that `ε' + φ(R) < R T` for every period `T > 0` of a closed
-orbit of `X_r` on some level `c' > 1`, that is, of the Reeb flow of the boundary
-(`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
-Then every `1`-periodic orbit `γ` of `X_F` is either constant, with action `-F(γ 0)`, or has action
-greater than `ε'`. The number `ε₀` depends only on `f` and `R`.
+/-- *The two action windows of a Hamiltonian small on a truncation and radial beyond it.* On a
+completion of the Liouville domain {lean}`W`, fix a $`C^2` function {lean}`f` and a level $`R \ge 1`
+of the radial coordinate $`r`. There is $`\varepsilon_0 > 0` with the following property for every
+$`0 < \varepsilon \le \varepsilon_0`. Let $`F` be a Hamiltonian that agrees with $`\varepsilon f`
+near every point of the compact truncation $`\{r \le R\}`, and with $`\varphi \circ r` on the region
+$`\{r > R\}`, where $`\varphi` is convex and nondecreasing on $`[R, \infty)` and differentiable on
+$`(R, \infty)`. Suppose that $`\varepsilon' + \varphi(R) < R T` for every period $`T > 0` of a
+closed orbit of $`X_r` on some level $`c' > 1`, that is, of the Reeb flow of the boundary
+({name (scope := "TauCeti.Geometry.Symplectic.Liouville.Reeb")}`TauCeti.IsLiouvilleCompletion.exists_periodic_hamiltonianVectorField_iff_reebVectorField`).
+Then every $`1`-periodic orbit $`\gamma` of $`X_F` is either constant, with action $`-F(\gamma 0)`,
+or has action greater than $`\varepsilon'`. The number $`\varepsilon_0` depends only on {lean}`f`
+and {lean}`R`.
 
-So when `|F| < ε'` at the zeros of `X_F`, the actions of the constant orbits lie in the window
-`(-ε', ε')` and those of all other `1`-periodic orbits in `(ε', ∞)`. This is the splitting of the
-generators of the Floer complex of such a Hamiltonian along which symplectic homology splits into
-its zero-energy part, generated by the constant orbits, and its positive part. -/
+So when $`|F| < \varepsilon'` at the zeros of $`X_F`, the actions of the constant orbits lie in the
+window $`(-\varepsilon', \varepsilon')` and those of all other $`1`-periodic orbits in
+$`(\varepsilon', \infty)`. This is the splitting of the generators of the Floer complex of such a
+Hamiltonian along which symplectic homology splits into its zero-energy part, generated by the
+constant orbits, and its positive part. -/
 theorem exists_pos_forall_eq_const_or_neg_pathIntegral_sub_integral_gt
     (h : IsLiouvilleCompletion ω α W) (hZ : RoughForm.interior Z ω.val = α.val) (hR : 1 ≤ R)
     {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) 2 f) :

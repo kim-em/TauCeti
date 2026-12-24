@@ -17,60 +17,68 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Symplectic.Finrank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inhomogeneous terms in charts
 
-Let `ν` be an inhomogeneous term for an almost complex structure `j` on a manifold `P` and a
-domain-dependent almost complex structure `J` on a manifold `M`. Read in a chart `φ` of `P` with
-values in `ℂ` and a chart `ψ` of `M` with values in a normed space, it becomes the map
-`η(z, v) = 2 dψ (ν(φ⁻¹ z, ψ⁻¹ v)(dφ⁻¹ 1))`: twice the value of `ν` on the coordinate vector
-`∂ₛ = dφ⁻¹ 1`, pushed forward along `ψ`. This is the right-hand side of the coordinate form
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)` of the inhomogeneous Cauchy–Riemann equation
-`du + J(z, u) ∘ du ∘ j = 2ν(z, u)`, used to define weak pseudoholomorphic maps chart by chart.
+Let $`\nu` be an inhomogeneous term for an almost complex structure $`j` on a manifold $`P` and a
+domain-dependent almost complex structure $`J` on a manifold $`M`. Read in a chart $`\varphi` of
+$`P` with values in $`\mathbb{C}` and a chart $`\psi` of $`M` with values in a normed space, it
+becomes the map $`\eta(z, v) = 2\, d\psi(\nu(\varphi^{-1} z, \psi^{-1} v)(d\varphi^{-1}(1)))`: twice
+the value of $`\nu` on the coordinate vector $`\partial_s = d\varphi^{-1}(1)`, pushed forward along
+$`\psi`. This is the right-hand side of the coordinate form
+$`\partial_s u + J(z, u) \partial_t u = \eta(z, u)` of the inhomogeneous Cauchy–Riemann equation
+$`du + J(z, u) \circ du \circ j = 2\nu(z, u)`, used to define weak pseudoholomorphic maps chart by
+chart.
 
-On a Riemann surface, whose tangent spaces are `ℂ` with `j` acting as multiplication by `i`, an
-inhomogeneous term is determined at each point by its value on `1`, by complex antilinearity.
-So the equation tested on `∂ₛ` alone loses no information.
+On a Riemann surface, whose tangent spaces are $`\mathbb{C}` with $`j` acting as multiplication by
+$`i`, an inhomogeneous term is determined at each point by its value on $`1`, by complex
+antilinearity. So the equation tested on $`\partial_s` alone loses no information.
 
 ## Main declarations
 
-* `TauCeti.InhomogeneousTerm.chartTerm`: an inhomogeneous term read in charts, with its
+* {forward}`TauCeti.InhomogeneousTerm.chartTerm`: an inhomogeneous term read in charts, with its
   interaction with the module operations, with regularity downgrades, with replacing the
   structures by equal ones and with identity charts.
-* `TauCeti.InhomogeneousTerm.chartTermExtend`: an inhomogeneous term read in an extended chart
-  `φ.extend IQ` of a domain modelled on `ℂ`, possibly with corners such as a Riemann surface with
-  boundary, with the same API as `chartTerm`;
-  `TauCeti.InhomogeneousTerm.chartTermExtend_apply_eq_chartTerm_apply` compares it with
-  `chartTerm` at interior points of the model range.
-* `TauCeti.InhomogeneousTerm.chartTerm_symm_trans_apply`: under a change of chart of `M`, the
-  term read in charts is transported by the derivative of the transition.
-* `TauCeti.InhomogeneousTerm.chartTerm_eq_re_smul_sub_im_smul`: on a Riemann surface, under a
-  change of holomorphic chart with transition derivative `a + b i`, the term read in charts
-  becomes `a η - b J η`.
-* `TauCeti.InhomogeneousTerm.chartTerm_apply_eq_zero_iff`: the term read in charts vanishes at a
-  point exactly when the term vanishes on `∂ₛ` there.
-* `TauCeti.InhomogeneousTerm.contDiffOn_chartTerm_chartAt`: over a domain modelled on `ℂ`, in
-  the preferred charts and on a boundaryless target, the term read in charts is jointly `Cⁿ` on
-  the product of the chart targets. It is twice the term read in the tangent trivializations,
-  applied to `1` (`TauCeti.InhomogeneousTerm.chartTerm_chartAt`), and that reading is `Cⁿ` on
-  the product of the chart sources (`TauCeti.DomainDependentHomSection.contMDiffOn_inCoordinates`).
-* `TauCeti.InhomogeneousTerm.contDiffOn_chartTermExtend_chartAt`: over a domain modelled on `ℂ`
-  with corners, such as a Riemann surface with boundary, the term read in the preferred extended
-  charts is jointly `Cⁿ` on the product of the extended chart targets, which is regularity up to
-  the boundary (`TauCeti.InhomogeneousTerm.chartTermExtend_chartAt` is the reading in the
-  tangent trivializations).
-* `TauCeti.InhomogeneousTerm.tangentHom_eq_zero_iff_apply_eq_zero`: over a two-dimensional domain,
-  an inhomogeneous term vanishes at a point exactly when it vanishes on one nonzero tangent vector
-  there; `TauCeti.InhomogeneousTerm.tangentHom_eq_zero_iff_apply_one_eq_zero` is the case of the
-  vector `1` over a domain modelled on `ℂ`, such as a Riemann surface.
-* `TauCeti.InhomogeneousTerm.contDiffOn_chartTerm_chartAt_refl`: with values in a normed space
-  read in its identity chart, the term read in a preferred chart is jointly `Cⁿ` on the product of
-  the chart target with the whole space.
+* {forward}`TauCeti.InhomogeneousTerm.chartTermExtend`: an inhomogeneous term read in an extended
+  chart $`\varphi` ({name}`OpenPartialHomeomorph.extend`) of a domain modelled on
+  $`\mathbb{C}`, possibly with corners such as a Riemann surface with boundary, with the same API as
+  {forward (full := TauCeti.InhomogeneousTerm.chartTerm)}`chartTerm`;
+  {forward}`TauCeti.InhomogeneousTerm.chartTermExtend_apply_eq_chartTerm_apply` compares it with
+  {forward (full := TauCeti.InhomogeneousTerm.chartTerm)}`chartTerm` at interior points of the model
+  range.
+* {forward}`TauCeti.InhomogeneousTerm.chartTerm_symm_trans_apply`: under a change of chart of $`M`,
+  the term read in charts is transported by the derivative of the transition.
+* {forward}`TauCeti.InhomogeneousTerm.chartTerm_eq_re_smul_sub_im_smul`: on a Riemann surface, under
+  a change of holomorphic chart with transition derivative $`a + b i`, the term read in charts
+  becomes $`a \eta - b J \eta`.
+* {forward}`TauCeti.InhomogeneousTerm.chartTerm_apply_eq_zero_iff`: the term read in charts vanishes
+  at a point exactly when the term vanishes on $`\partial_s` there.
+* {forward}`TauCeti.InhomogeneousTerm.contDiffOn_chartTerm_chartAt`: over a domain modelled on
+  $`\mathbb{C}`, in the preferred charts and on a boundaryless target, the term read in charts is
+  jointly $`C^n` on the product of the chart targets. It is twice the term read in the tangent
+  trivializations, applied to $`1` ({forward}`TauCeti.InhomogeneousTerm.chartTerm_chartAt`), and
+  that reading is $`C^n` on the product of the chart sources
+  ({name}`TauCeti.DomainDependentHomSection.contMDiffOn_inCoordinates`).
+* {forward}`TauCeti.InhomogeneousTerm.contDiffOn_chartTermExtend_chartAt`: over a domain modelled on
+  $`\mathbb{C}` with corners, such as a Riemann surface with boundary, the term read in the
+  preferred extended charts is jointly $`C^n` on the product of the extended chart targets, which is
+  regularity up to the boundary ({forward}`TauCeti.InhomogeneousTerm.chartTermExtend_chartAt` is the
+  reading in the tangent trivializations).
+* {forward}`TauCeti.InhomogeneousTerm.tangentHom_eq_zero_iff_apply_eq_zero`: over a two-dimensional
+  domain, an inhomogeneous term vanishes at a point exactly when it vanishes on one nonzero tangent
+  vector there; {forward}`TauCeti.InhomogeneousTerm.tangentHom_eq_zero_iff_apply_one_eq_zero` is the
+  case of the vector $`1` over a domain modelled on $`\mathbb{C}`, such as a Riemann surface.
+* {forward}`TauCeti.InhomogeneousTerm.contDiffOn_chartTerm_chartAt_refl`: with values in a normed
+  space read in its identity chart, the term read in a preferred chart is jointly $`C^n` on the
+  product of the chart target with the whole space.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B (inhomogeneous Cauchy--Riemann equations).
 -/
 
@@ -93,11 +101,12 @@ variable {E H M EP HP P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {j : ContMDiffAlmostComplexStructure IP n P}
   {J : ContMDiffAlmostComplexStructureFamily I M IP P n}
 
-/-- An inhomogeneous term read in a chart `φ` of `P` with values in `ℂ` and a chart `ψ` of `M`
-with values in a normed space `G`: at `(z, v)`, twice the value of `ν(φ⁻¹ z, ψ⁻¹ v)` on the
-coordinate vector `∂ₛ = dφ⁻¹ 1`, pushed forward along `ψ` (by its derivative read in `G`,
-`mvfderiv`). This is the right-hand side `η` of the coordinate equation
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)`. -/
+/-- An inhomogeneous term read in a chart {lean}`φ` of {lean}`P` with values in $`\mathbb{C}` and a
+chart {lean}`ψ` of {lean}`M` with values in a normed space {lean}`G`: at $`(z, v)`, twice the value
+of $`\nu(\varphi^{-1} z, \psi^{-1} v)` on the coordinate vector $`\partial_s = d\varphi^{-1}(1)`,
+pushed forward along {lean}`ψ` (by its derivative read in {lean}`G`, {name}`mvfderiv`). This is the
+right-hand side $`\eta` of the coordinate equation
+$`\partial_s u + J(z, u) \partial_t u = \eta(z, u)`. -/
 def chartTerm (ν : InhomogeneousTerm j J) (φ : OpenPartialHomeomorph P ℂ)
     (ψ : OpenPartialHomeomorph M G) (z : ℂ) (v : G) : G :=
   (2 : ℝ) • mvfderiv I ψ (ψ.symm v)
@@ -166,7 +175,7 @@ theorem chartTerm_ofEq (ν : InhomogeneousTerm j J) {j' : ContMDiffAlmostComplex
   rw [chartTerm_apply, chartTerm_apply, ofEq_val]
 
 /-- On a normed space, read in the identity chart, an inhomogeneous term is twice its value on
-`∂ₛ` at the domain point `φ⁻¹ z`. -/
+$`\partial_s` at the domain point $`\varphi^{-1} z`. -/
 @[simp]
 theorem chartTerm_refl {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {J : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, F) F IP P n} (ν : InhomogeneousTerm j J)
@@ -181,10 +190,11 @@ theorem chartTerm_refl {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   -- The identity of `F` fixes the tangent vector, read as a vector of `F`.
   rfl
 
-/-- **Changing the chart of the target.** For two charts `ψ₁` and `ψ₂` of `M` with values in
-normed spaces and a point `w` of the source of the transition `Θ = ψ₂ ∘ ψ₁⁻¹`, the term read in `φ`
-and `ψ₂` at `(z, Θ w)` is the derivative of `Θ` at `w` applied to the term read in `φ` and `ψ₁`
-at `(z, w)`, provided `ψ₁` is differentiable at `ψ₁⁻¹ w` and `Θ` at `w`. -/
+/-- *Changing the chart of the target.* For two charts {lean}`ψ₁` and {lean}`ψ₂` of {lean}`M` with
+values in normed spaces and a point {lean}`w` of the source of the transition
+$`\Theta = \psi_2 \circ \psi_1^{-1}`, the term read in {lean}`φ` and {lean}`ψ₂` at $`(z, \Theta w)`
+is the derivative of $`\Theta` at {lean}`w` applied to the term read in {lean}`φ` and {lean}`ψ₁` at
+$`(z, w)`, provided {lean}`ψ₁` is differentiable at $`\psi_1^{-1} w` and $`\Theta` at {lean}`w`. -/
 theorem chartTerm_symm_trans_apply (ν : InhomogeneousTerm j J) (φ : OpenPartialHomeomorph P ℂ)
     (z : ℂ) {G' : Type*} [NormedAddCommGroup G'] [NormedSpace ℝ G']
     {ψ₁ : OpenPartialHomeomorph M G} {ψ₂ : OpenPartialHomeomorph M G'} {w : G}
@@ -198,9 +208,9 @@ theorem chartTerm_symm_trans_apply (ν : InhomogeneousTerm j J) (φ : OpenPartia
   rw [chartTerm_apply, chartTerm_apply, hy, ψ₁.mvfderiv_eq_fderiv_symm_trans_comp hw hψ₁ hΘ,
     ContinuousLinearMap.comp_apply, map_smul]
 
-/-- An inhomogeneous term read in charts vanishes at the value `ψ y` exactly when the term at
-`(φ⁻¹ z, y)` vanishes on `∂ₛ = dφ⁻¹ 1`, for a chart `ψ` differentiable at `y` with inverse
-differentiable at `ψ y`. -/
+/-- An inhomogeneous term read in charts vanishes at the value {lean}`ψ y` exactly when the term at
+$`(\varphi^{-1} z, y)` vanishes on $`\partial_s = d\varphi^{-1}(1)`, for a chart {lean}`ψ`
+differentiable at {lean}`y` with inverse differentiable at {lean}`ψ y`. -/
 theorem chartTerm_apply_eq_zero_iff (ν : InhomogeneousTerm j J) (φ : OpenPartialHomeomorph P ℂ)
     {ψ : OpenPartialHomeomorph M G} {y : M} (hy : y ∈ ψ.source)
     (hψ : MDifferentiableAt I 𝓘(ℝ, G) ψ y) (hψs : MDifferentiableAt 𝓘(ℝ, G) I ψ.symm (ψ y))
@@ -217,8 +227,9 @@ theorem chartTerm_apply_eq_zero_iff (ν : InhomogeneousTerm j J) (φ : OpenParti
   rw [← hinv w, h]
   exact map_zero _
 
-/-- Over a domain of real dimension two, an inhomogeneous term vanishes at a point exactly when
-it vanishes on one nonzero tangent vector there, such as the coordinate vector `∂ₛ` of a chart. -/
+/-- Over a domain of real dimension two, an inhomogeneous term vanishes at a point exactly when it
+vanishes on one nonzero tangent vector there, such as the coordinate vector $`\partial_s` of a
+chart. -/
 theorem tangentHom_eq_zero_iff_apply_eq_zero (ν : InhomogeneousTerm j J)
     (hEP : Module.finrank ℝ EP = 2) (q : P × M) {v : TangentSpace IP q.1} (hv : v ≠ 0) :
     ν.val.tangentHom q = 0 ↔ ν.val.tangentHom q v = 0 := by
@@ -235,9 +246,9 @@ theorem tangentHom_eq_zero_iff_apply_eq_zero (ν : InhomogeneousTerm j J)
   · exact h
   · simpa using hjv
 
-/-- Over a domain modelled on `ℂ`, such as a Riemann surface, an inhomogeneous term vanishes at a
-point exactly when it vanishes on the unit vector `1` of the model tangent space there, the
-coordinate vector `∂ₛ` of the preferred chart. -/
+/-- Over a domain modelled on $`\mathbb{C}`, such as a Riemann surface, an inhomogeneous term
+vanishes at a point exactly when it vanishes on the unit vector $`1` of the model tangent space
+there, the coordinate vector $`\partial_s` of the preferred chart. -/
 theorem tangentHom_eq_zero_iff_apply_one_eq_zero {HX X : Type*} [TopologicalSpace HX]
     {IX : ModelWithCorners ℝ ℂ HX} [TopologicalSpace X] [ChartedSpace HX X] [IsManifold IX ∞ X]
     {jX : ContMDiffAlmostComplexStructure IX n X}
@@ -254,12 +265,13 @@ variable {HQ Q : Type*} [TopologicalSpace HQ] {IQ : ModelWithCorners ℝ ℂ HQ}
   [ChartedSpace HQ Q] [IsManifold IQ ∞ Q] {jQ : ContMDiffAlmostComplexStructure IQ n Q}
   {JQ : ContMDiffAlmostComplexStructureFamily I M IQ Q n}
 
-/-- An inhomogeneous term read in an extended chart `φ.extend IQ` of a domain `Q` modelled on `ℂ`,
-possibly with corners, and a chart `ψ` of `M` with values in a normed space `G`: at `(z, v)`,
-twice the value of `ν((φ.extend IQ)⁻¹ z, ψ⁻¹ v)` on the coordinate vector `∂ₛ`, the image of `1`
-under the derivative of `(φ.extend IQ)⁻¹` within the range of the model, pushed forward along `ψ`.
-At points of the interior of the range it is `chartTerm` for any chart into `ℂ` with the same
-inverse near the point (`chartTermExtend_apply_eq_chartTerm_apply`). -/
+/-- An inhomogeneous term read in an extended chart {lean}`φ.extend IQ` of a domain {lean}`Q`
+modelled on $`\mathbb{C}`, possibly with corners, and a chart {lean}`ψ` of {lean}`M` with values in
+a normed space {lean}`G`: at $`(z, v)`, twice the value of $`\nu` at ({lean}`(φ.extend IQ).symm z`,
+{lean}`ψ.symm v`) on the coordinate vector $`\partial_s`, the image of $`1` under the derivative of
+{lean}`(φ.extend IQ).symm` within the range of the model, pushed forward along {lean}`ψ`. At points
+of the interior of the range it is {name}`chartTerm` for any chart into $`\mathbb{C}` with the same
+inverse near the point ({forward}`chartTermExtend_apply_eq_chartTerm_apply`). -/
 def chartTermExtend (ν : InhomogeneousTerm jQ JQ) (φ : OpenPartialHomeomorph Q HQ)
     (ψ : OpenPartialHomeomorph M G) (z : ℂ) (v : G) : G :=
   (2 : ℝ) • mvfderiv I ψ (ψ.symm v)
@@ -344,7 +356,7 @@ theorem chartTermExtend_ofEq (ν : InhomogeneousTerm jQ JQ)
   rw [chartTermExtend_apply, chartTermExtend_apply, ofEq_val]
 
 /-- On a normed space, read in the identity chart, an inhomogeneous term is twice its value on
-`∂ₛ` at the domain point `(φ.extend IQ)⁻¹ z`. -/
+$`\partial_s` at the image of $`z` under {lean}`(φ.extend IQ).symm`. -/
 @[simp]
 theorem chartTermExtend_refl {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {JQ : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, F) F IQ Q n} (ν : InhomogeneousTerm jQ JQ)
@@ -360,9 +372,9 @@ theorem chartTermExtend_refl {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ
   -- The identity of `F` fixes the tangent vector, read as a vector of `F`.
   rfl
 
-/-- An inhomogeneous term read in extended charts vanishes at the value `ψ y` exactly when the
-term at `((φ.extend IQ)⁻¹ z, y)` vanishes on `∂ₛ`, for a chart `ψ` differentiable at `y` with
-inverse differentiable at `ψ y`. -/
+/-- An inhomogeneous term read in extended charts vanishes at the value {lean}`ψ y` exactly when the
+term at {lean}`((φ.extend IQ).symm z, y)` vanishes on $`\partial_s`, for a chart {lean}`ψ`
+differentiable at {lean}`y` with inverse differentiable at {lean}`ψ y`. -/
 theorem chartTermExtend_apply_eq_zero_iff (ν : InhomogeneousTerm jQ JQ)
     (φ : OpenPartialHomeomorph Q HQ) {ψ : OpenPartialHomeomorph M G} {y : M} (hy : y ∈ ψ.source)
     (hψ : MDifferentiableAt I 𝓘(ℝ, G) ψ y) (hψs : MDifferentiableAt 𝓘(ℝ, G) I ψ.symm (ψ y))
@@ -381,9 +393,10 @@ theorem chartTermExtend_apply_eq_zero_iff (ν : InhomogeneousTerm jQ JQ)
   rw [← hinv w, h]
   exact map_zero _
 
-/-- **Comparison at interior points.** At a point `z` in the interior of the range of the model,
-an inhomogeneous term read in the extended chart `φ.extend IQ` is the term read by `chartTerm` in
-any chart `φ'` into `ℂ` whose inverse agrees with `(φ.extend IQ)⁻¹` near `z`. -/
+/-- *Comparison at interior points.* At a point {lean}`z` in the interior of the range of the model,
+an inhomogeneous term read in the extended chart {lean}`φ.extend IQ` is the term read by
+{name}`chartTerm` in any chart {lean}`φ'` into $`\mathbb{C}` whose inverse agrees with
+{lean}`(φ.extend IQ).symm` near {lean}`z`. -/
 theorem chartTermExtend_apply_eq_chartTerm_apply (ν : InhomogeneousTerm jQ JQ)
     (φ : OpenPartialHomeomorph Q HQ) (φ' : OpenPartialHomeomorph Q ℂ)
     (ψ : OpenPartialHomeomorph M G) {z : ℂ} (hz : Set.range IQ ∈ 𝓝 z)
@@ -396,7 +409,7 @@ theorem chartTermExtend_apply_eq_chartTerm_apply (ν : InhomogeneousTerm jQ JQ)
 
 end Extend
 
-/-! ### Preferred extended charts of a domain modelled on `ℂ` with corners -/
+/-! ### Preferred extended charts of a domain modelled on $`\mathbb{C}` with corners -/
 
 section PreferredChartsExtend
 
@@ -405,9 +418,9 @@ variable [I.Boundaryless] {HQ Q : Type*} [TopologicalSpace HQ] {IQ : ModelWithCo
   {jQ : ContMDiffAlmostComplexStructure IQ n Q}
   {JQ : ContMDiffAlmostComplexStructureFamily I M IQ Q n}
 
-/-- In the preferred extended charts of a domain modelled on `ℂ` with corners, an inhomogeneous
-term read through `chartTermExtend` is twice its reading in the tangent trivializations at `x`
-and `y`, applied to `1`. -/
+/-- In the preferred extended charts of a domain modelled on $`\mathbb{C}` with corners, an
+inhomogeneous term read through {name}`chartTermExtend` is twice its reading in the tangent
+trivializations at {lean}`x` and {lean}`y`, applied to $`1`. -/
 theorem chartTermExtend_chartAt (ν : InhomogeneousTerm jQ JQ) (x : Q) (y : M) {z : ℂ}
     (hz : z ∈ (extChartAt IQ x).target) {v : E} (hv : v ∈ (extChartAt I y).target) :
     ν.chartTermExtend (chartAt HQ x) ((chartAt H y).extendTrans I (Homeomorph.refl E)) z v =
@@ -435,9 +448,9 @@ theorem chartTermExtend_chartAt (ν : InhomogeneousTerm jQ JQ) (x : Q) (y : M) {
   -- tangent vector only up to that identification.
   rfl
 
-/-- In the preferred extended charts of a domain modelled on `ℂ` with corners, an inhomogeneous
-term read through `chartTermExtend` is jointly `Cⁿ` on the product of the extended chart targets.
-Over the closed upper half-plane this is regularity up to the boundary. -/
+/-- In the preferred extended charts of a domain modelled on $`\mathbb{C}` with corners, an
+inhomogeneous term read through {name}`chartTermExtend` is jointly $`C^n` on the product of the
+extended chart targets. Over the closed upper half-plane this is regularity up to the boundary. -/
 theorem contDiffOn_chartTermExtend_chartAt (ν : InhomogeneousTerm jQ JQ) (x : Q) (y : M) :
     ContDiffOn ℝ n (fun q : ℂ × E ↦
         ν.chartTermExtend (chartAt HQ x) ((chartAt H y).extendTrans I (Homeomorph.refl E)) q.1
@@ -461,7 +474,7 @@ theorem contDiffOn_chartTermExtend_chartAt (ν : InhomogeneousTerm jQ JQ) (x : Q
 
 end PreferredChartsExtend
 
-/-! ### Preferred charts of a domain modelled on `ℂ` -/
+/-! ### Preferred charts of a domain modelled on $`\mathbb{C}` -/
 
 section PreferredCharts
 
@@ -470,15 +483,16 @@ variable [I.Boundaryless] {Y : Type*} [TopologicalSpace Y] [ChartedSpace ℂ Y]
   {JY : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) Y n}
 
 omit [I.Boundaryless] in
-/-- In the preferred chart of a domain modelled on `ℂ`, `chartTerm` is `chartTermExtend`. -/
+/-- In the preferred chart of a domain modelled on $`\mathbb{C}`, {name}`chartTerm` is
+{name}`chartTermExtend`. -/
 private theorem chartTerm_chartAt_eq_chartTermExtend (ν : InhomogeneousTerm jY JY) (x : Y)
     (ψ : OpenPartialHomeomorph M G) (z : ℂ) (v : G) :
     ν.chartTerm (chartAt ℂ x) ψ z v = ν.chartTermExtend (chartAt ℂ x) ψ z v :=
   (ν.chartTermExtend_apply_eq_chartTerm_apply _ _ ψ (by simp)
     (Filter.EventuallyEq.of_eq (by simp)) v).symm
 
-/-- In the preferred charts, an inhomogeneous term read through `chartTerm` is twice its reading
-in the tangent trivializations at `x` and `y`, applied to `1`. -/
+/-- In the preferred charts, an inhomogeneous term read through {name}`chartTerm` is twice its
+reading in the tangent trivializations at {lean}`x` and {lean}`y`, applied to $`1`. -/
 theorem chartTerm_chartAt (ν : InhomogeneousTerm jY JY) (x : Y) (y : M) {z : ℂ}
     (hz : z ∈ (chartAt ℂ x).target) {v : E} (hv : v ∈ (extChartAt I y).target) :
     ν.chartTerm (chartAt ℂ x) ((chartAt H y).extendTrans I (Homeomorph.refl E)) z v =
@@ -488,8 +502,8 @@ theorem chartTerm_chartAt (ν : InhomogeneousTerm jY JY) (x : Y) (y : M) {z : �
   rw [chartTerm_chartAt_eq_chartTermExtend]
   simpa using ν.chartTermExtend_chartAt x y (z := z) (by simpa using hz) hv
 
-/-- In the preferred charts, an inhomogeneous term read through `chartTerm` is jointly `Cⁿ` on
-the product of the chart targets. -/
+/-- In the preferred charts, an inhomogeneous term read through {name}`chartTerm` is jointly $`C^n`
+on the product of the chart targets. -/
 theorem contDiffOn_chartTerm_chartAt (ν : InhomogeneousTerm jY JY) (x : Y) (y : M) :
     ContDiffOn ℝ n (fun q : ℂ × E ↦
         ν.chartTerm (chartAt ℂ x) ((chartAt H y).extendTrans I (Homeomorph.refl E)) q.1 q.2)
@@ -504,9 +518,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {Y : Type*} [Top
   [ChartedSpace ℂ Y] [IsManifold 𝓘(ℝ, ℂ) ∞ Y] {jY : ContMDiffAlmostComplexStructure 𝓘(ℝ, ℂ) n Y}
   {JF : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, F) F 𝓘(ℝ, ℂ) Y n}
 
-/-- In a preferred chart of a domain modelled on `ℂ` and the identity chart of a normed space, an
-inhomogeneous term read through `chartTerm` is jointly `Cⁿ` on the product of the chart target
-with the whole space. -/
+/-- In a preferred chart of a domain modelled on $`\mathbb{C}` and the identity chart of a normed
+space, an inhomogeneous term read through {name}`chartTerm` is jointly $`C^n` on the product of the
+chart target with the whole space. -/
 theorem contDiffOn_chartTerm_chartAt_refl (ν : InhomogeneousTerm jY JF) (x : Y) :
     ContDiffOn ℝ n
       (fun q : ℂ × F ↦ ν.chartTerm (chartAt ℂ x) (OpenPartialHomeomorph.refl F) q.1 q.2)
@@ -531,9 +545,10 @@ variable {E H M X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {J : ContMDiffAlmostComplexStructureFamily I M 𝓘(ℝ, ℂ) X ℓ}
   {ν : InhomogeneousTerm ((SmoothAlmostComplexStructure.ofComplexManifold ℂ X).toContMDiff ℓ) J}
 
-/-- The inhomogeneous term evaluated on the coordinate vector `∂ₛ` of a holomorphic chart `φ'`,
-expressed through the coordinate vector `∂ₛ` of a holomorphic chart `φ`: with `a + b i` the
-derivative of the transition `φ ∘ φ'⁻¹`, the vector is `a ∂ₛ + b j ∂ₛ`, and `ν` is antilinear. -/
+/-- The inhomogeneous term evaluated on the coordinate vector $`\partial_s` of a holomorphic chart
+{lean}`φ'`, expressed through the coordinate vector $`\partial_s` of a holomorphic chart {lean}`φ`:
+with $`a + b i` the derivative of the transition $`\varphi \circ \varphi'^{-1}`, the vector is
+$`a \partial_s + b\, j \partial_s`, and {lean}`ν` is antilinear. -/
 private theorem tangentHom_mfderiv_symm_apply_one {φ φ' : OpenPartialHomeomorph X ℂ}
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hφ' : φ' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     {z : ℂ} (hz : z ∈ (φ'.symm.trans φ).source) (y : M) :
@@ -569,13 +584,14 @@ private theorem tangentHom_mfderiv_symm_apply_one {φ φ' : OpenPartialHomeomorp
   rw [SmoothAlmostComplexStructure.toContMDiff_apply] at hj
   rw [hone, hzx, hlin, hI, map_add, map_smul, map_smul, hj, smul_neg, sub_eq_add_neg]
 
-/-- **Changing the holomorphic chart.** Let `φ` and `φ'` be holomorphic charts of `X`, let `z` lie
-in the source of the transition `τ = φ ∘ φ'⁻¹`, and write `τ'(z) = a + b i`. For a chart `ψ` of
-`M` with values in a normed space, differentiable at `ψ⁻¹ v` with inverse differentiable at a point
-`v` of its target, the inhomogeneous term read in `φ'` and `ψ` at `(z, v)` is
-`a η(τ z, v) - b J(τ z, v) η(τ z, v)`, where `η` and `J` are the term and the structure read in
-`φ` and `ψ`. This is the transformation law of the planar weak equation under the biholomorphism
-`τ`. -/
+/-- *Changing the holomorphic chart.* Let {lean}`φ` and {lean}`φ'` be holomorphic charts of
+{lean}`X`, let {lean}`z` lie in the source of the transition $`\tau = \varphi \circ \varphi'^{-1}`,
+and write $`\tau'(z) = a + b i`. For a chart {lean}`ψ` of {lean}`M` with values in a normed space,
+differentiable at $`\psi^{-1} v` with inverse differentiable at a point {lean}`v` of its target, the
+inhomogeneous term read in {lean}`φ'` and {lean}`ψ` at $`(z, v)` is
+$`a \eta(\tau z, v) - b J(\tau z, v) \eta(\tau z, v)`, where $`\eta` and {lean}`J` are the term and
+the structure read in {lean}`φ` and {lean}`ψ`. This is the transformation law of the planar weak
+equation under the biholomorphism $`\tau`. -/
 theorem InhomogeneousTerm.chartTerm_eq_re_smul_sub_im_smul {φ φ' : OpenPartialHomeomorph X ℂ}
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X) (hφ' : φ' ∈ IsManifold.maximalAtlas 𝓘(ℂ) 1 X)
     {z : ℂ} (hz : z ∈ (φ'.symm.trans φ).source) {ψ : OpenPartialHomeomorph M G} {v : G}

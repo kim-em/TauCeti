@@ -7,66 +7,70 @@ module
 
 public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic.Disc
 public import TauCeti.Geometry.Symplectic.Manifold.LimitZeroCharge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The support of a positive cohomology assignment is determined by its charges
 
-Let `(Y, J)` be an almost complex manifold without boundary, modelled on a finite-dimensional
-real normed space of dimension at least `4`, such as an almost complex four-manifold, and let `A`
-be a positive cohomology assignment (`TauCeti.PositiveCohomologyAssignment`) to a closed set
-`Z ⊆ Y` of locally finite two-dimensional Hausdorff measure. In Taubes's reconstruction of a
-pseudoholomorphic curve from the large-parameter limits of Seiberg–Witten solutions, `Z` is the
-support of the limiting curve and the charges of `A` are its intersection numbers with discs. This
-file shows that the charges alone determine `Z`.
+Let $`(Y, J)` be an almost complex manifold without boundary, modelled on a finite-dimensional real
+normed space of dimension at least $`4`, such as an almost complex four-manifold, and let $`A` be a
+positive cohomology assignment ({name}`TauCeti.PositiveCohomologyAssignment`) to a closed set
+$`Z \subseteq Y` of locally finite two-dimensional Hausdorff measure. In Taubes's reconstruction of
+a pseudoholomorphic curve from the large-parameter limits of Seiberg–Witten solutions, $`Z` is the
+support of the limiting curve and the charges of $`A` are its intersection numbers with discs. This
+file shows that the charges alone determine $`Z`.
 
-* **The support is where the charges live.** A point `y` lies in `Z` exactly when every
-  neighbourhood of `y` contains the image of a disc of nonzero charge
-  (`TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`). Off the
-  closed set `Z` the discs near `y` miss `Z` and have charge zero; at a point of `Z` a
-  pseudoholomorphic disc through `y` inside the neighbourhood has positive charge
-  (`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_of_mem`).
-* **Inclusion of supports.** For a closed set `Z'`, `Z ⊆ Z'` exactly when `A` gives charge zero to
-  every disc missing `Z'` (`TauCeti.PositiveCohomologyAssignment.subset_iff_forall_charge_eq_zero`).
-* **Uniqueness.** Two positive cohomology assignments to closed sets `Z` and `Z'` of locally finite
-  area which give the same charge to every disc with compact preimages of `Z` and of `Z'` have the
-  same support (`TauCeti.PositiveCohomologyAssignment.support_eq_of_forall_charge_eq`);
+* *The support is where the charges live.* A point $`y` lies in $`Z` exactly when every
+  neighbourhood of $`y` contains the image of a disc of nonzero charge
+  ({forward}`TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`).
+  Off the closed set $`Z` the discs near $`y` miss $`Z` and have charge zero; at a point of $`Z` a
+  pseudoholomorphic disc through $`y` inside the neighbourhood has positive charge
+  ({name}`TauCeti.PositiveCohomologyAssignment.exists_charge_pos_of_mem`).
+* *Inclusion of supports.* For a closed set $`Z'`, $`Z \subseteq Z'` exactly when $`A` gives charge
+  zero to every disc missing $`Z'`
+  ({forward}`TauCeti.PositiveCohomologyAssignment.subset_iff_forall_charge_eq_zero`).
+* *Uniqueness.* Two positive cohomology assignments to closed sets $`Z` and $`Z'` of locally finite
+  area which give the same charge to every disc with compact preimages of $`Z` and of $`Z'` have the
+  same support ({forward}`TauCeti.PositiveCohomologyAssignment.support_eq_of_forall_charge_eq`);
   assignments to the same set with the same charges are equal
-  (`TauCeti.PositiveCohomologyAssignment.ext`).
+  ({name}`TauCeti.PositiveCohomologyAssignment.ext`).
 
-**Zero-charge limits.** The limit zero charges of a family of functions `α k : Y → ℂ`, or of
-sections of a complex line bundle, which is a zero-charge limit with support `Z`
-(`TauCeti.IsZeroChargeLimit`, `TauCeti.IsSectionZeroChargeLimit`) form a positive cohomology
-assignment as soon as they are positive on pseudoholomorphic discs. A zero-charge limit with
-support `Z` is also one with support any closed `Z' ⊇ Z`, so its support is not determined by the
-family; positivity determines it. The positive support `Z` is contained in every closed set `Z'`
-off which the family eventually vanishes nowhere on compact sets
-(`TauCeti.IsZeroChargeLimit.subset_of_eventually_ne_zero`,
-`TauCeti.IsSectionZeroChargeLimit.subset_of_eventually_ne_zero`): it is the smallest such closed
-set, and two supports of locally finite area with positive limit zero charges coincide
-(`TauCeti.IsZeroChargeLimit.eq_of_isZeroChargeLimit`,
-`TauCeti.IsSectionZeroChargeLimit.eq_of_isSectionZeroChargeLimit`). The input is the vacuum off
-`Z'`, under which the limit zero charges along `Z` of a disc missing `Z'` vanish
-(`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero_of_eventually_ne_zero`,
-`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_zero_of_eventually_ne_zero`).
+*Zero-charge limits.* The limit zero charges of a family of functions
+$`\alpha k : Y \to \mathbb{C}`, or of sections of a complex line bundle, which is a zero-charge
+limit with support $`Z` ({name}`TauCeti.IsZeroChargeLimit`,
+{name}`TauCeti.IsSectionZeroChargeLimit`) form a positive cohomology assignment as soon as they are
+positive on pseudoholomorphic discs. A zero-charge limit with support $`Z` is also one with support
+any closed $`Z' \supseteq Z`, so its support is not determined by the family; positivity determines
+it. The positive support $`Z` is contained in every closed set $`Z'` off which the family eventually
+vanishes nowhere on compact sets ({forward}`TauCeti.IsZeroChargeLimit.subset_of_eventually_ne_zero`,
+{forward}`TauCeti.IsSectionZeroChargeLimit.subset_of_eventually_ne_zero`): it is the smallest such
+closed set, and two supports of locally finite area with positive limit zero charges coincide
+({forward}`TauCeti.IsZeroChargeLimit.eq_of_isZeroChargeLimit`,
+{forward}`TauCeti.IsSectionZeroChargeLimit.eq_of_isSectionZeroChargeLimit`). The input is the vacuum
+off $`Z'`, under which the limit zero charges along $`Z` of a disc missing $`Z'` vanish
+({name}`TauCeti.IsZeroChargeLimit.limitZeroCharge_eq_zero_of_eventually_ne_zero`,
+{name}`TauCeti.IsSectionZeroChargeLimit.limitSectionZeroCharge_eq_zero_of_eventually_ne_zero`).
 
 ## Main results
 
-* `TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`: the points
-  of `Z` are the points near which some disc has nonzero charge.
-* `TauCeti.PositiveCohomologyAssignment.subset_iff_forall_charge_eq_zero`: `Z ⊆ Z'` exactly when
-  the discs missing `Z'` have charge zero.
-* `TauCeti.PositiveCohomologyAssignment.support_eq_of_forall_charge_eq`: assignments with the
-  same charges have the same support.
-* `TauCeti.IsZeroChargeLimit.subset_of_eventually_ne_zero`,
-  `TauCeti.IsZeroChargeLimit.eq_of_isZeroChargeLimit`,
-  `TauCeti.IsSectionZeroChargeLimit.subset_of_eventually_ne_zero`,
-  `TauCeti.IsSectionZeroChargeLimit.eq_of_isSectionZeroChargeLimit`: the support of a zero-charge
-  limit with positive limit zero charges is the smallest closed set off which the family has
-  vacuum, and is unique.
+* {forward}`TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`: the
+  points of $`Z` are the points near which some disc has nonzero charge.
+* {forward}`TauCeti.PositiveCohomologyAssignment.subset_iff_forall_charge_eq_zero`:
+  $`Z \subseteq Z'` exactly when the discs missing $`Z'` have charge zero.
+* {forward}`TauCeti.PositiveCohomologyAssignment.support_eq_of_forall_charge_eq`: assignments with
+  the same charges have the same support.
+* {forward}`TauCeti.IsZeroChargeLimit.subset_of_eventually_ne_zero`,
+  {forward}`TauCeti.IsZeroChargeLimit.eq_of_isZeroChargeLimit`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.subset_of_eventually_ne_zero`,
+  {forward}`TauCeti.IsSectionZeroChargeLimit.eq_of_isSectionZeroChargeLimit`: the support of a
+  zero-charge limit with positive limit zero charges is the smallest closed set off which the family
+  has vacuum, and is unique.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 6.
 -/
 
@@ -86,8 +90,8 @@ namespace PositiveCohomologyAssignment
 
 variable (A : PositiveCohomologyAssignment J Z)
 
-/-- A disc of positive charge inside any neighbourhood of a point of `Z`, when `Z` has locally
-finite area at its points. -/
+/-- A disc of positive charge inside any neighbourhood of a point of {lean}`Z`, when {lean}`Z` has
+locally finite area at its points. -/
 private theorem exists_range_subset_and_charge_pos (hE : 4 ≤ finrank ℝ E) (hZc : IsClosed Z)
     (hZ : ∀ y ∈ Z, ∃ U ∈ 𝓝 y, μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) {y : Y} (hy : y ∈ Z)
     {U : Set Y} (hU : U ∈ 𝓝 y) :
@@ -98,12 +102,12 @@ private theorem exists_range_subset_and_charge_pos (hE : 4 ≤ finrank ℝ E) (h
       (measure_mono (image_mono (inter_subset_inter_right Z inter_subset_right))))
   exact ⟨σ, hσ, hσU.trans inter_subset_left, hpos⟩
 
-/-- **The support is where the charges live.** Let `A` be a positive cohomology assignment to a
-closed subset `Z` of an almost complex manifold without boundary, modelled on a
-finite-dimensional space of dimension at least `4`, such that every point `y ∈ Z` has a
-neighbourhood `U` for which the image of `Z ∩ U` in the extended chart at `y` has finite
-two-dimensional Hausdorff measure. Then a point `y` lies in `Z` if and only if every neighbourhood
-of `y` contains the image of a disc of nonzero charge. -/
+/-- *The support is where the charges live.* Let {lean}`A` be a positive cohomology assignment to a
+closed subset {lean}`Z` of an almost complex manifold without boundary, modelled on a
+finite-dimensional space of dimension at least $`4`, such that every point $`y \in Z` has a
+neighbourhood $`U` for which the image of $`Z \cap U` in the extended chart at {lean}`y` has finite
+two-dimensional Hausdorff measure. Then a point {lean}`y` lies in {lean}`Z` if and only if every
+neighbourhood of {lean}`y` contains the image of a disc of nonzero charge. -/
 theorem mem_iff_forall_mem_nhds_exists_charge_ne_zero (hE : 4 ≤ finrank ℝ E) (hZc : IsClosed Z)
     (hZ : ∀ y ∈ Z, ∃ U ∈ 𝓝 y, μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) {y : Y} :
     y ∈ Z ↔ ∀ U ∈ 𝓝 y, ∃ (σ : C(𝔻, Y)) (h : IsCompact (σ ⁻¹' Z)), range σ ⊆ U ∧
@@ -116,11 +120,12 @@ theorem mem_iff_forall_mem_nhds_exists_charge_ne_zero (hE : 4 ≤ finrank ℝ E)
     obtain ⟨σ, hσ, hσU, hne⟩ := h _ (hZc.isOpen_compl.mem_nhds hy)
     exact hne (A.charge_eq_zero σ hσ fun z ↦ hσU (mem_range_self z))
 
-/-- **Inclusion of supports.** Let `A` be a positive cohomology assignment to a closed subset `Z`
-of an almost complex manifold without boundary, modelled on a finite-dimensional space of
-dimension at least `4`, with `Z` of locally finite area in the charts at its points as in
-`TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`. For a
-closed set `Z'`, `Z ⊆ Z'` if and only if `A` gives charge zero to every disc missing `Z'`. -/
+/-- *Inclusion of supports.* Let {lean}`A` be a positive cohomology assignment to a closed subset
+{lean}`Z` of an almost complex manifold without boundary, modelled on a finite-dimensional space of
+dimension at least $`4`, with {lean}`Z` of locally finite area in the charts at its points as in
+{name}`TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`. For a
+closed set {lean}`Z'`, $`Z \subseteq Z'` if and only if {lean}`A` gives charge zero to every disc
+missing {lean}`Z'`. -/
 theorem subset_iff_forall_charge_eq_zero (hE : 4 ≤ finrank ℝ E) (hZc : IsClosed Z)
     (hZ : ∀ y ∈ Z, ∃ U ∈ 𝓝 y, μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) {Z' : Set Y}
     (hZ'c : IsClosed Z') :
@@ -132,13 +137,13 @@ theorem subset_iff_forall_charge_eq_zero (hE : 4 ≤ finrank ℝ E) (hZc : IsClo
     A.exists_range_subset_and_charge_pos hE hZc hZ hy (hZ'c.isOpen_compl.mem_nhds hy')
   exact hpos.ne' (h σ hσ fun z ↦ hσU (mem_range_self z))
 
-/-- **Charges determine the support.** Let `A` and `A'` be positive cohomology assignments to
-closed subsets `Z` and `Z'` of an almost complex manifold without boundary, modelled on a
-finite-dimensional space of dimension at least `4`, both of locally finite area in the charts at
-their points as in
-`TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`. If `A` and
-`A'` give the same charge to every disc with compact preimages of `Z` and of `Z'`, then
-`Z = Z'`. -/
+/-- *Charges determine the support.* Let {lean}`A` and {lean}`A'` be positive cohomology assignments
+to closed subsets {lean}`Z` and {lean}`Z'` of an almost complex manifold without boundary, modelled
+on a finite-dimensional space of dimension at least $`4`, both of locally finite area in the charts
+at their points as in
+{name}`TauCeti.PositiveCohomologyAssignment.mem_iff_forall_mem_nhds_exists_charge_ne_zero`. If
+{lean}`A` and {lean}`A'` give the same charge to every disc with compact preimages of {lean}`Z` and
+of {lean}`Z'`, then $`Z = Z'`. -/
 theorem support_eq_of_forall_charge_eq (hE : 4 ≤ finrank ℝ E) (hZc : IsClosed Z)
     (hZ : ∀ y ∈ Z, ∃ U ∈ 𝓝 y, μH[2] (extChartAt I y '' (Z ∩ U)) ≠ ⊤) {Z' : Set Y}
     (A' : PositiveCohomologyAssignment J Z') (hZ'c : IsClosed Z')
@@ -163,12 +168,12 @@ namespace IsZeroChargeLimit
 
 variable {α : ι → C(Y, ℂ)}
 
-/-- **The positive support is the smallest vacuum complement.** On an almost complex manifold
-without boundary, modelled on a finite-dimensional space of dimension at least `4`, let `α` be a
-zero-charge limit with support a closed set `Z` of locally finite area in the charts at its points,
-whose limit zero charges are positive on the nonconstant pseudoholomorphic discs meeting `Z`. If
-the functions `α k` eventually vanish nowhere on every compact set missing a closed set `Z'`, then
-`Z ⊆ Z'`. -/
+/-- *The positive support is the smallest vacuum complement.* On an almost complex manifold without
+boundary, modelled on a finite-dimensional space of dimension at least $`4`, let {lean}`α` be a
+zero-charge limit with support a closed set {lean}`Z` of locally finite area in the charts at its
+points, whose limit zero charges are positive on the nonconstant pseudoholomorphic discs meeting
+{lean}`Z`. If the functions $`\alpha k` eventually vanish nowhere on every compact set missing a
+closed set {lean}`Z'`, then $`Z \subseteq Z'`. -/
 theorem subset_of_eventually_ne_zero (h : IsZeroChargeLimit l α Z)
     (hpos : ∀ (σ : C(𝔻, Y)), IsCompact (σ ⁻¹' Z) → ∀ u : ℂ → Y, (∀ z : 𝔻, u z = σ z) →
       IsPseudoholomorphicOn (AlmostComplexStructure.ofComplexModule ℂ).constSmooth J u
@@ -183,11 +188,11 @@ theorem subset_of_eventually_ne_zero (h : IsZeroChargeLimit l α Z)
     rw [PositiveCohomologyAssignment.charge_ofIsZeroChargeLimit]
     exact h.limitZeroCharge_eq_zero_of_eventually_ne_zero hne hσ hσ'
 
-/-- **The positive support of a zero-charge limit is unique.** On an almost complex manifold
-without boundary, modelled on a finite-dimensional space of dimension at least `4`, let `α` be a
-zero-charge limit with support `Z` and with support `Z'`, both closed and of locally finite area in
-the charts at their points, with limit zero charges along each of them positive on the nonconstant
-pseudoholomorphic discs meeting it. Then `Z = Z'`. -/
+/-- *The positive support of a zero-charge limit is unique.* On an almost complex manifold without
+boundary, modelled on a finite-dimensional space of dimension at least $`4`, let {lean}`α` be a
+zero-charge limit with support {lean}`Z` and with support {lean}`Z'`, both closed and of locally
+finite area in the charts at their points, with limit zero charges along each of them positive on
+the nonconstant pseudoholomorphic discs meeting it. Then $`Z = Z'`. -/
 theorem eq_of_isZeroChargeLimit (h : IsZeroChargeLimit l α Z)
     (hpos : ∀ (σ : C(𝔻, Y)), IsCompact (σ ⁻¹' Z) → ∀ u : ℂ → Y, (∀ z : 𝔻, u z = σ z) →
       IsPseudoholomorphicOn (AlmostComplexStructure.ofComplexModule ℂ).constSmooth J u
@@ -213,13 +218,13 @@ variable {L : Y → Type*} [∀ y, AddCommGroup (L y)] [∀ y, Module ℂ (L y)]
   [VectorBundle ℂ ℂ L] [∀ y, IsTopologicalAddGroup (L y)] [∀ y, ContinuousSMul ℂ (L y)]
   {s : ι → C(Y, TotalSpace ℂ L)}
 
-/-- **The positive support is the smallest vacuum complement**, for maps `s k` to the total space
-of a complex line bundle, such as the framing sections of Seiberg–Witten solutions. On an almost
+/-- *The positive support is the smallest vacuum complement*, for maps $`s(k)` to the total space of
+a complex line bundle, such as the framing sections of Seiberg–Witten solutions. On an almost
 complex manifold without boundary, modelled on a finite-dimensional space of dimension at least
-`4`, let `s` be a section zero-charge limit with support a closed set `Z` of locally finite area in
-the charts at its points, whose limit zero charges are positive on the nonconstant
-pseudoholomorphic discs meeting `Z`. If the maps `s k` eventually vanish nowhere on every compact
-set missing a closed set `Z'`, then `Z ⊆ Z'`. -/
+$`4`, let {lean}`s` be a section zero-charge limit with support a closed set {lean}`Z` of locally
+finite area in the charts at its points, whose limit zero charges are positive on the nonconstant
+pseudoholomorphic discs meeting {lean}`Z`. If the maps $`s(k)` eventually vanish nowhere on every
+compact set missing a closed set {lean}`Z'`, then $`Z \subseteq Z'`. -/
 theorem subset_of_eventually_ne_zero (h : IsSectionZeroChargeLimit l s Z)
     (hpos : ∀ (σ : C(𝔻, Y)), IsCompact (σ ⁻¹' Z) → ∀ u : ℂ → Y, (∀ z : 𝔻, u z = σ z) →
       IsPseudoholomorphicOn (AlmostComplexStructure.ofComplexModule ℂ).constSmooth J u
@@ -234,11 +239,11 @@ theorem subset_of_eventually_ne_zero (h : IsSectionZeroChargeLimit l s Z)
     rw [PositiveCohomologyAssignment.charge_ofIsSectionZeroChargeLimit]
     exact h.limitSectionZeroCharge_eq_zero_of_eventually_ne_zero hne hσ hσ'
 
-/-- **The positive support of a section zero-charge limit is unique.** On an almost complex
-manifold without boundary, modelled on a finite-dimensional space of dimension at least `4`, let
-`s` be a section zero-charge limit with support `Z` and with support `Z'`, both closed and of
-locally finite area in the charts at their points, with limit zero charges along each of them
-positive on the nonconstant pseudoholomorphic discs meeting it. Then `Z = Z'`. -/
+/-- *The positive support of a section zero-charge limit is unique.* On an almost complex manifold
+without boundary, modelled on a finite-dimensional space of dimension at least $`4`, let {lean}`s`
+be a section zero-charge limit with support {lean}`Z` and with support {lean}`Z'`, both closed and
+of locally finite area in the charts at their points, with limit zero charges along each of them
+positive on the nonconstant pseudoholomorphic discs meeting it. Then $`Z = Z'`. -/
 theorem eq_of_isSectionZeroChargeLimit (h : IsSectionZeroChargeLimit l s Z)
     (hpos : ∀ (σ : C(𝔻, Y)), IsCompact (σ ⁻¹' Z) → ∀ u : ℂ → Y, (∀ z : 𝔻, u z = σ z) →
       IsPseudoholomorphicOn (AlmostComplexStructure.ofComplexModule ℂ).constSmooth J u
