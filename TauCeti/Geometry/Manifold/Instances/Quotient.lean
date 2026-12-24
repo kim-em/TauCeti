@@ -10,64 +10,71 @@ public import Mathlib.Geometry.Manifold.Instances.Quotient
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Topology.Algebra.GroupAction.FreeLocus
 public import TauCeti.Topology.IsLocalHomeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient manifolds of free properly discontinuous actions
 
 Mathlib equips the orbit space of a free, properly discontinuous action on a charted space with
-charts pushed forward along the orbit projection (`MulAction.instChartedSpaceQuotient`), and shows
-that for an action by `C^n` maps on a `C^n` manifold these charts form a `C^n` manifold. This file
-proves that the orbit projection is then a `C^n` local diffeomorphism, and describes the charts of
-the orbit space.
+charts pushed forward along the orbit projection ({name}`MulAction.instChartedSpaceQuotient`), and
+shows that for an action by $`C^n` maps on a $`C^n` manifold these charts form a $`C^n` manifold.
+This file proves that the orbit projection is then a $`C^n` local diffeomorphism, and describes the
+charts of the orbit space.
 
-The argument is local and applies to any local homeomorphism `f : M → M'` with the pushed-forward
-charts `IsLocalHomeomorph.chartedSpaceOfRightInverse`. The only input is Mathlib's condition
-`ContMDiffTransitions I n f`: whenever `f z = f w`, some map that is `C^n` at `z` sends `z` to `w`
-and commutes with `f` near `z`. Then every composite of a local inverse of `f` with `f` is locally
-such a map, so `f` and its local inverses are `C^n` maps for the manifold structure of
-`IsLocalHomeomorph.isManifold_of_rightInverse`. For an orbit projection the maps are the group
-elements themselves (`MulAction.contMDiffTransitions_quotientMk`).
+The argument is local and applies to any local homeomorphism $`f : M \to M'` with the pushed-forward
+charts {name}`IsLocalHomeomorph.chartedSpaceOfRightInverse`. The only input is Mathlib's condition
+{name}`ContMDiffTransitions` for $`I`, $`n` and $`f`: whenever $`f(z) = f(w)`, some map that is
+$`C^n` at $`z` sends $`z` to $`w` and commutes with $`f` near $`z`. Then every composite of a local
+inverse of $`f` with $`f` is locally such a map, so $`f` and its local inverses are $`C^n` maps for
+the manifold structure of {name}`IsLocalHomeomorph.isManifold_of_rightInverse`. For an orbit
+projection the maps are the group elements themselves
+({name}`MulAction.contMDiffTransitions_quotientMk`).
 
-A properly discontinuous action that is not free is free on its free locus `TauCeti.freeLocus`,
-an open invariant subset. The free locus inherits the charts of the ambient manifold and the
-`C^n` action, so Mathlib's instance makes its orbit space a `C^n` manifold by instance search.
+A properly discontinuous action that is not free is free on its free locus
+{name}`TauCeti.freeLocus`, an open invariant subset. The free locus inherits the charts of the
+ambient manifold and the $`C^n` action, so Mathlib's instance makes its orbit space a $`C^n`
+manifold by instance search.
 
 ## Main results
 
-* `IsLocalHomeomorph.contMDiff_chartedSpaceOfRightInverse`,
-  `IsLocalHomeomorph.isLocalDiffeomorph_chartedSpaceOfRightInverse`: a local homeomorphism
-  satisfying `ContMDiffTransitions` is a `C^n` local diffeomorphism for the charts it pushes
-  forward from a `C^n` manifold.
-* `IsLocalHomeomorph.exists_trans_eq_of_mem_atlas_chartedSpaceOfRightInverse`: every
+* {forward}`IsLocalHomeomorph.contMDiff_chartedSpaceOfRightInverse`,
+  {forward}`IsLocalHomeomorph.isLocalDiffeomorph_chartedSpaceOfRightInverse`: a local homeomorphism
+  satisfying {name}`ContMDiffTransitions` is a $`C^n` local diffeomorphism for the charts it pushes
+  forward from a $`C^n` manifold.
+* {forward}`IsLocalHomeomorph.exists_trans_eq_of_mem_atlas_chartedSpaceOfRightInverse`: every
   pushed-forward chart is a local section of the map followed by a chart of the source.
-* `TauCeti.isLocalDiffeomorph_quotientMk`: the orbit projection of a free, properly
-  discontinuous action by `C^n` maps on a `C^n` manifold is a `C^n` local diffeomorphism.
-* `TauCeti.isLocalDiffeomorph_addQuotientMk`: the same for additive actions, on Mathlib's
-  additive orbit space `AddAction.orbitRel.Quotient`.
-* `TauCeti.mfderiv_quotientMk_smul_apply`: the derivative of the orbit projection is invariant
-  under the derivatives of the group elements.
-* `TauCeti.exists_trans_eq_of_mem_atlas_quotient`,
-  `TauCeti.exists_trans_eq_of_mem_atlas_addQuotient`: every chart of the orbit space is a local
-  section of the orbit projection followed by a chart of `M`.
-* `TauCeti.exists_symm_eq_quotientMk_of_mem_atlas_quotient`,
-  `TauCeti.exists_symm_eq_addQuotientMk_of_mem_atlas_addQuotient`: so the inverse of every chart
-  of the orbit space is the inverse of a chart of `M` followed by the orbit projection.
-* `TauCeti.symm_eq_quotientMk_of_mem_atlas_quotient`,
-  `TauCeti.quotientMk_apply_of_mem_atlas_quotient`, `TauCeti.chartAt_quotient_symm_eq_quotientMk`,
-  `TauCeti.comp_chartAt_quotient_symm_eventuallyEq`, `TauCeti.eventuallyEq_comp_chartAt_quotient`
-  and their additive versions: for an action on the model space itself, the inverse of every chart
-  of the orbit space is the orbit projection, so a function on the orbit space read in a chart is
-  its pullback.
-* `TauCeti.hasMFDerivAt_quotientMk_chartAt_self`, `TauCeti.mfderiv_quotientMk_chartAt_self` and
-  their additive versions: for an action on the model vector space, the orbit projection has
-  derivative the identity at the coordinate of each point in its chart.
-* `TauCeti.freeLocus.instChartedSpace`, `TauCeti.freeLocus.instIsManifold` and
-  `TauCeti.freeLocus.instContMDiffConstSMul`: the free locus of a properly discontinuous action
-  is an open submanifold on which the group acts by `C^n` maps.
+* {forward}`TauCeti.isLocalDiffeomorph_quotientMk`: the orbit projection of a free, properly
+  discontinuous action by $`C^n` maps on a $`C^n` manifold is a $`C^n` local diffeomorphism.
+* {forward}`TauCeti.isLocalDiffeomorph_addQuotientMk`: the same for additive actions, on Mathlib's
+  additive orbit space {name}`AddAction.orbitRel.Quotient`.
+* {forward}`TauCeti.mfderiv_quotientMk_smul_apply`: the derivative of the orbit projection is
+  invariant under the derivatives of the group elements.
+* {forward}`TauCeti.exists_trans_eq_of_mem_atlas_quotient`,
+  {forward}`TauCeti.exists_trans_eq_of_mem_atlas_addQuotient`: every chart of the orbit space is a
+  local section of the orbit projection followed by a chart of $`M`.
+* {forward}`TauCeti.exists_symm_eq_quotientMk_of_mem_atlas_quotient`,
+  {forward}`TauCeti.exists_symm_eq_addQuotientMk_of_mem_atlas_addQuotient`: so the inverse of every
+  chart of the orbit space is the inverse of a chart of $`M` followed by the orbit projection.
+* {forward}`TauCeti.symm_eq_quotientMk_of_mem_atlas_quotient`,
+  {forward}`TauCeti.quotientMk_apply_of_mem_atlas_quotient`,
+  {forward}`TauCeti.chartAt_quotient_symm_eq_quotientMk`,
+  {forward}`TauCeti.comp_chartAt_quotient_symm_eventuallyEq`,
+  {forward}`TauCeti.eventuallyEq_comp_chartAt_quotient` and their additive versions: for an action
+  on the model space itself, the inverse of every chart of the orbit space is the orbit projection,
+  so a function on the orbit space read in a chart is its pullback.
+* {forward}`TauCeti.hasMFDerivAt_quotientMk_chartAt_self`,
+  {forward}`TauCeti.mfderiv_quotientMk_chartAt_self` and their additive versions: for an action on
+  the model vector space, the orbit projection has derivative the identity at the coordinate of each
+  point in its chart.
+* {forward}`TauCeti.freeLocus.instChartedSpace`, {forward}`TauCeti.freeLocus.instIsManifold` and
+  {forward}`TauCeti.freeLocus.instContMDiffConstSMul`: the free locus of a properly discontinuous
+  action is an open submanifold on which the group acts by $`C^n` maps.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -85,8 +92,8 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {M' : Type*} [Topol
   {f : M → M'} (hf : IsLocalHomeomorph f)
 
 include hf in
-/-- If `f` satisfies `ContMDiffTransitions`, then a local inverse of `f` composed with `f` is
-`C^n` wherever it is defined. -/
+/-- If {lean}`f` satisfies {name}`ContMDiffTransitions`, then a local inverse of {lean}`f` composed
+with {lean}`f` is $`C^n` wherever it is defined. -/
 private theorem contMDiffAt_localInverseAt_comp (h : ContMDiffTransitions I n f)
     {x z : M} (hz : f z ∈ (hf.localInverseAt x).source) :
     ContMDiffAt I I n (hf.localInverseAt x ∘ f) z := by
@@ -97,15 +104,16 @@ private theorem contMDiffAt_localInverseAt_comp (h : ContMDiffTransitions I n f)
 
 variable {g : M' → M} (hg : Function.RightInverse g f)
 
-/-- The charts that `f` pushes forward from `M` are the local inverses of `f` at the points chosen
-by the right inverse `g`, followed by the charts of `M` at those points. -/
+/-- The charts that {lean}`f` pushes forward from {lean}`M` are the local inverses of {lean}`f` at
+the points chosen by the right inverse {lean}`g`, followed by the charts of {lean}`M` at those
+points. -/
 theorem atlas_chartedSpaceOfRightInverse :
     letI := hf.chartedSpaceOfRightInverse (H := H) hg
     atlas H M' = range fun q ↦ (hf.localInverseAt (g q)).trans (chartAt H (g q)) :=
   rfl
 
-/-- Every chart that `f` pushes forward from `M` is a local section of `f` followed by a chart
-of `M`. -/
+/-- Every chart that {lean}`f` pushes forward from {lean}`M` is a local section of {lean}`f`
+followed by a chart of {lean}`M`. -/
 theorem exists_trans_eq_of_mem_atlas_chartedSpaceOfRightInverse :
     letI := hf.chartedSpaceOfRightInverse (H := H) hg
     ∀ e ∈ atlas H M', ∃ (s : OpenPartialHomeomorph M' M) (z : M),
@@ -113,8 +121,8 @@ theorem exists_trans_eq_of_mem_atlas_chartedSpaceOfRightInverse :
   rintro _ ⟨q, rfl⟩
   exact ⟨_, _, rfl, fun x hx ↦ hf.apply_localInverseAt_of_mem hx⟩
 
-/-- A local homeomorphism satisfying `ContMDiffTransitions` is `C^n` for the charts it pushes
-forward from a `C^n` manifold. -/
+/-- A local homeomorphism satisfying {name}`ContMDiffTransitions` is $`C^n` for the charts it pushes
+forward from a $`C^n` manifold. -/
 theorem contMDiff_chartedSpaceOfRightInverse [IsManifold I n M] (h : ContMDiffTransitions I n f) :
     letI := hf.chartedSpaceOfRightInverse (H := H) hg
     ContMDiff I I n f := by
@@ -131,8 +139,8 @@ theorem contMDiff_chartedSpaceOfRightInverse [IsManifold I n M] (h : ContMDiffTr
     ⟨hf.continuous.continuousAt, key⟩
 
 include hg in
-/-- A local inverse of a local homeomorphism satisfying `ContMDiffTransitions` is `C^n` on its
-source, for the charts the map pushes forward from a `C^n` manifold. -/
+/-- A local inverse of a local homeomorphism satisfying {name}`ContMDiffTransitions` is $`C^n` on
+its source, for the charts the map pushes forward from a $`C^n` manifold. -/
 private theorem contMDiffOn_localInverseAt_chartedSpaceOfRightInverse [IsManifold I n M]
     (h : ContMDiffTransitions I n f) (x : M) :
     letI := hf.chartedSpaceOfRightInverse (H := H) hg
@@ -161,8 +169,8 @@ private theorem contMDiffOn_localInverseAt_chartedSpaceOfRightInverse [IsManifol
   filter_upwards [La.open_source.mem_nhds hyLa] with y' hy'
   exact congrArg L (hf.apply_localInverseAt_of_mem hy').symm
 
-/-- A local homeomorphism satisfying `ContMDiffTransitions` is a `C^n` local diffeomorphism for
-the charts it pushes forward from a `C^n` manifold. -/
+/-- A local homeomorphism satisfying {name}`ContMDiffTransitions` is a $`C^n` local diffeomorphism
+for the charts it pushes forward from a $`C^n` manifold. -/
 theorem isLocalDiffeomorph_chartedSpaceOfRightInverse [IsManifold I n M]
     (h : ContMDiffTransitions I n f) :
     letI := hf.chartedSpaceOfRightInverse (H := H) hg
@@ -192,10 +200,10 @@ variable [ContMDiffConstSMul I n G M] [ProperlyDiscontinuousSMul G M] [Continuou
   [IsCancelSMul G M] [T2Space M] [LocallyCompactSpace M]
 
 /-- A chart of the orbit space of a free, properly discontinuous action is a local section of the
-orbit projection followed by a chart of `M`. -/
+orbit projection followed by a chart of {lean}`M`. -/
 @[to_additive exists_trans_eq_of_mem_atlas_addQuotient /-- A chart of the orbit space of a free,
 properly discontinuous additive action is a local section of the orbit projection followed by a
-chart of `M`. -/]
+chart of {lean}`M`. -/]
 theorem exists_trans_eq_of_mem_atlas_quotient
     {e : OpenPartialHomeomorph (MulAction.orbitRel.Quotient G M) H}
     (he : e ∈ atlas H (MulAction.orbitRel.Quotient G M)) :
@@ -206,10 +214,10 @@ theorem exists_trans_eq_of_mem_atlas_quotient
       Quotient.out_eq e he
 
 /-- The inverse of a chart of the orbit space of a free, properly discontinuous action is the
-inverse of a chart of `M` followed by the orbit projection. -/
+inverse of a chart of {lean}`M` followed by the orbit projection. -/
 @[to_additive exists_symm_eq_addQuotientMk_of_mem_atlas_addQuotient /-- The inverse of a chart of
-the orbit space of a free, properly discontinuous additive action is the inverse of a chart of `M`
-followed by the orbit projection. -/]
+the orbit space of a free, properly discontinuous additive action is the inverse of a chart of
+{lean}`M` followed by the orbit projection. -/]
 theorem exists_symm_eq_quotientMk_of_mem_atlas_quotient
     {e : OpenPartialHomeomorph (MulAction.orbitRel.Quotient G M) H}
     (he : e ∈ atlas H (MulAction.orbitRel.Quotient G M)) :
@@ -223,10 +231,10 @@ theorem exists_symm_eq_quotientMk_of_mem_atlas_quotient
   rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.coe_trans,
     Function.comp_apply, ← hs _ (s.map_target hw.2), s.right_inv hw.2]
 
-/-- The orbit projection of a free, properly discontinuous action by `C^n` maps on a `C^n` manifold
-is a `C^n` local diffeomorphism. -/
+/-- The orbit projection of a free, properly discontinuous action by $`C^n` maps on a $`C^n`
+manifold is a $`C^n` local diffeomorphism. -/
 @[to_additive isLocalDiffeomorph_addQuotientMk /-- The orbit projection of a free, properly
-discontinuous additive action by `C^n` maps on a `C^n` manifold is a `C^n` local
+discontinuous additive action by $`C^n` maps on a $`C^n` manifold is a $`C^n` local
 diffeomorphism. -/]
 theorem isLocalDiffeomorph_quotientMk [IsManifold I n M] :
     IsLocalDiffeomorph I I n (Quotient.mk (MulAction.orbitRel G M)) :=
@@ -237,11 +245,12 @@ theorem isLocalDiffeomorph_quotientMk [IsManifold I n M] :
 end Quotient
 
 variable [ContMDiffConstSMul I n G M] [ChartedSpace H (MulAction.orbitRel.Quotient G M)] in
-/-- The derivative of the orbit projection at `g • x`, applied to the derivative of `g • ·` at
-`x`, is the derivative of the orbit projection at `x`: the orbit projection is invariant. -/
+/-- The derivative of the orbit projection at $`g \cdot x`, applied to the derivative of
+$`g \cdot \cdot` at {lean}`x`, is the derivative of the orbit projection at {lean}`x`: the orbit
+projection is invariant. -/
 @[to_additive mfderiv_addQuotientMk_vadd_apply /-- The derivative of the additive orbit projection
-at `g +ᵥ x`, applied to the derivative of `g +ᵥ ·` at `x`, is the derivative of the orbit
-projection at `x`: the orbit projection is invariant. -/]
+at {lean}`g +ᵥ x`, applied to the derivative of {lean}`(g +ᵥ · : M → M)` at {lean}`x`, is the
+derivative of the orbit projection at {lean}`x`: the orbit projection is invariant. -/]
 theorem mfderiv_quotientMk_smul_apply (hn : n ≠ 0) {g : G} {x : M}
     (hq : MDifferentiableAt I I (Quotient.mk (MulAction.orbitRel G M)) (g • x))
     (v : TangentSpace I x) :
@@ -260,9 +269,9 @@ section QuotientSelf
 
 /-! ### Orbit spaces of actions on the model space
 
-When the action is on the model space `H` itself, with its identity chart, the inverse of every
+When the action is on the model space $`H` itself, with its identity chart, the inverse of every
 chart of the orbit space is the orbit projection on the chart target. So a function on the orbit
-space, read in a chart, is its pullback to `H`. -/
+space, read in a chart, is its pullback to $`H`. -/
 
 variable [MulAction G H] [ProperlyDiscontinuousSMul G H]
   [ContinuousConstSMul G H] [IsCancelSMul G H] [T2Space H] [LocallyCompactSpace H]
@@ -290,9 +299,9 @@ theorem quotientMk_apply_of_mem_atlas_quotient
     (hx : x ∈ e.source) : Quotient.mk (MulAction.orbitRel G H) (e x) = x := by
   rw [← symm_eq_quotientMk_of_mem_atlas_quotient he (e.map_source hx), e.left_inv hx]
 
-/-- The inverse of the chart at `x` of the orbit space of an action on the model space is the
+/-- The inverse of the chart at {lean}`x` of the orbit space of an action on the model space is the
 orbit projection on the chart target. -/
-@[to_additive chartAt_addQuotient_symm_eq_addQuotientMk /-- The inverse of the chart at `x` of
+@[to_additive chartAt_addQuotient_symm_eq_addQuotientMk /-- The inverse of the chart at {lean}`x` of
 the orbit space of an additive action on the model space is the orbit projection on the chart
 target. -/]
 theorem chartAt_quotient_symm_eq_quotientMk (x : MulAction.orbitRel.Quotient G H) {w : H}
@@ -300,16 +309,16 @@ theorem chartAt_quotient_symm_eq_quotientMk (x : MulAction.orbitRel.Quotient G H
     (chartAt H x).symm w = Quotient.mk (MulAction.orbitRel G H) w :=
   symm_eq_quotientMk_of_mem_atlas_quotient (chart_mem_atlas H x) hw
 
-/-- The coordinate of `x` in its chart is a representative of `x`. -/
-@[to_additive (attr := simp) addQuotientMk_chartAt_self /-- The coordinate of `x` in its chart is
-a representative of `x`. -/]
+/-- The coordinate of {lean}`x` in its chart is a representative of {lean}`x`. -/
+@[to_additive (attr := simp) addQuotientMk_chartAt_self /-- The coordinate of {lean}`x` in its chart
+is a representative of {lean}`x`. -/]
 theorem quotientMk_chartAt_self (x : MulAction.orbitRel.Quotient G H) :
     Quotient.mk (MulAction.orbitRel G H) (chartAt H x x) = x :=
   quotientMk_apply_of_mem_atlas_quotient (chart_mem_atlas H x) (mem_chart_source H x)
 
-/-- Read in the chart at `x`, a function on the orbit space is its pullback to `H`. -/
-@[to_additive comp_chartAt_addQuotient_symm_eventuallyEq /-- Read in the chart at `x`, a function
-on the orbit space is its pullback to `H`. -/]
+/-- Read in the chart at {lean}`x`, a function on the orbit space is its pullback to {lean}`H`. -/
+@[to_additive comp_chartAt_addQuotient_symm_eventuallyEq /-- Read in the chart at {lean}`x`, a
+function on the orbit space is its pullback to {lean}`H`. -/]
 theorem comp_chartAt_quotient_symm_eventuallyEq {F : Type*}
     (f : MulAction.orbitRel.Quotient G H → F) (x : MulAction.orbitRel.Quotient G H) :
     f ∘ (chartAt H x).symm =ᶠ[𝓝 (chartAt H x x)] f ∘ Quotient.mk (MulAction.orbitRel G H) := by
@@ -317,10 +326,10 @@ theorem comp_chartAt_quotient_symm_eventuallyEq {F : Type*}
     ((chartAt H x).map_source (mem_chart_source H x))] with w hw
   simp [chartAt_quotient_symm_eq_quotientMk x hw]
 
-/-- Near `x`, a function on the orbit space is its pullback to `H` composed with the chart at
-`x`. -/
-@[to_additive eventuallyEq_comp_chartAt_addQuotient /-- Near `x`, a function on the orbit space is
-its pullback to `H` composed with the chart at `x`. -/]
+/-- Near {lean}`x`, a function on the orbit space is its pullback to {lean}`H` composed with the
+chart at {lean}`x`. -/
+@[to_additive eventuallyEq_comp_chartAt_addQuotient /-- Near {lean}`x`, a function on the orbit
+space is its pullback to {lean}`H` composed with the chart at {lean}`x`. -/]
 theorem eventuallyEq_comp_chartAt_quotient {F : Type*}
     (f : MulAction.orbitRel.Quotient G H → F) (x : MulAction.orbitRel.Quotient G H) :
     f =ᶠ[𝓝 x] (f ∘ Quotient.mk (MulAction.orbitRel G H)) ∘ chartAt H x := by
@@ -333,16 +342,16 @@ section QuotientModel
 
 /-! ### Orbit spaces of actions on a vector space
 
-For an action on the model vector space `E` itself, the orbit projection is the inverse of a chart
+For an action on the model vector space $`E` itself, the orbit projection is the inverse of a chart
 near the coordinate of each point, so its derivative there is the identity. -/
 
 variable [MulAction G E] [ProperlyDiscontinuousSMul G E] [ContinuousConstSMul G E]
   [IsCancelSMul G E] [LocallyCompactSpace E]
 
-/-- At the coordinate of `x` in its chart, the orbit projection of an action on the model vector
-space has derivative the identity. -/
-@[to_additive hasMFDerivAt_addQuotientMk_chartAt_self /-- At the coordinate of `x` in its chart,
-the orbit projection of an additive action on the model vector space has derivative the
+/-- At the coordinate of {lean}`x` in its chart, the orbit projection of an action on the model
+vector space has derivative the identity. -/
+@[to_additive hasMFDerivAt_addQuotientMk_chartAt_self /-- At the coordinate of {lean}`x` in its
+chart, the orbit projection of an additive action on the model vector space has derivative the
 identity. -/]
 theorem hasMFDerivAt_quotientMk_chartAt_self (x : MulAction.orbitRel.Quotient G E) :
     HasMFDerivAt 𝓘(𝕜, E) 𝓘(𝕜, E) (Quotient.mk (MulAction.orbitRel G E)) (chartAt E x x)
@@ -356,10 +365,10 @@ theorem hasMFDerivAt_quotientMk_chartAt_self (x : MulAction.orbitRel.Quotient G 
     ((chartAt E x).map_source (mem_chart_source E x))] with w hw
   simp [extChartAt, ← chartAt_quotient_symm_eq_quotientMk x hw, (chartAt E x).right_inv hw]
 
-/-- At the coordinate of `x` in its chart, the derivative of the orbit projection of an action on
-the model vector space is the identity. -/
-@[to_additive (attr := simp) mfderiv_addQuotientMk_chartAt_self /-- At the coordinate of `x` in
-its chart, the derivative of the orbit projection of an additive action on the model vector space
+/-- At the coordinate of {lean}`x` in its chart, the derivative of the orbit projection of an action
+on the model vector space is the identity. -/
+@[to_additive (attr := simp) mfderiv_addQuotientMk_chartAt_self /-- At the coordinate of {lean}`x`
+in its chart, the derivative of the orbit projection of an additive action on the model vector space
 is the identity. -/]
 theorem mfderiv_quotientMk_chartAt_self (x : MulAction.orbitRel.Quotient G E) :
     mfderiv 𝓘(𝕜, E) 𝓘(𝕜, E) (Quotient.mk (MulAction.orbitRel G E)) (chartAt E x x) =
@@ -380,11 +389,11 @@ ambient charted space. -/
 noncomputable instance instChartedSpace : ChartedSpace H (freeLocus G M) :=
   inferInstanceAs (ChartedSpace H (⟨_, isOpen_freeLocus G M⟩ : TopologicalSpace.Opens M))
 
-/-- The free locus of a properly discontinuous action on a `C^n` manifold is a `C^n` manifold. -/
+/-- The free locus of a properly discontinuous action on a $`C^n` manifold is a $`C^n` manifold. -/
 instance instIsManifold [IsManifold I n M] : IsManifold I n (freeLocus G M) :=
   inferInstanceAs (IsManifold I n (⟨_, isOpen_freeLocus G M⟩ : TopologicalSpace.Opens M))
 
-/-- An action by `C^n` maps restricts to an action by `C^n` maps on the free locus. -/
+/-- An action by $`C^n` maps restricts to an action by $`C^n` maps on the free locus. -/
 instance instContMDiffConstSMul [ContMDiffConstSMul I n G M] :
     ContMDiffConstSMul I n G (freeLocus G M) where
   contMDiff_const_smul γ := by

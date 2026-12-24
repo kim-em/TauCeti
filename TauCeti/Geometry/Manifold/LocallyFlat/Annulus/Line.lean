@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Basic
 import TauCeti.AlgebraicTopology.Sphere.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-dimensional annulus theorem (on a line)
 
-This file proves the `n = 0` (`ℝ¹`) case of the annulus conjecture without any local flatness
-hypothesis, in any one-dimensional real normed space. Every pair of distinct points is a round
-sphere (`TauCeti.exists_range_eq_sphere_of_finrank_eq_one`), so any two maps of the unit sphere
-`{±u}` with the inner one injective and nested images cobound an annulus
-(`TauCeti.coboundAnnulus_of_finrank_eq_one`), a pair of closed intervals, giving
-`TauCeti.annulusConjecture_zero`.
+This file proves the $`n = 0` ($`\mathbb{R}^1`) case of the annulus conjecture without any local
+flatness hypothesis, in any one-dimensional real normed space. Every pair of distinct points is a
+round sphere ({name}`TauCeti.exists_range_eq_sphere_of_finrank_eq_one`), so any two maps of the unit
+sphere $`\{\pm u\}` with the inner one injective and nested images cobound an annulus
+({forward}`TauCeti.coboundAnnulus_of_finrank_eq_one`), a pair of closed intervals, giving
+{forward}`TauCeti.annulusConjecture_zero`.
 
 ## Main results
 
-* `TauCeti.coboundAnnulus_of_finrank_eq_one`: on a line, two nested pairs of points cobound an
-  annulus.
-* `TauCeti.annulusConjecture_zero`: the annulus conjecture holds for `n = 0`.
+* {forward}`TauCeti.coboundAnnulus_of_finrank_eq_one`: on a line, two nested pairs of points cobound
+  an annulus.
+* {forward}`TauCeti.annulusConjecture_zero`: the annulus conjecture holds for $`n = 0`.
 -/
 
 public section
@@ -35,11 +38,11 @@ open Metric Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The annulus theorem on a line:** in a one-dimensional real normed space, two maps `f` and `g`
-of the unit sphere `{±u}`, with `g` injective and the image of `g` in the open region bounded by the
-image of `f`, cobound an annulus. The two pairs of points are the endpoints of nested intervals,
-and the annulus is the pair of closed intervals between them. Injectivity of `f` is not assumed: a
-map with a single value bounds no region. -/
+/-- *The annulus theorem on a line:* in a one-dimensional real normed space, two maps {lean}`f` and
+{lean}`g` of the unit sphere $`\{\pm u\}`, with {lean}`g` injective and the image of {lean}`g` in
+the open region bounded by the image of {lean}`f`, cobound an annulus. The two pairs of points are
+the endpoints of nested intervals, and the annulus is the pair of closed intervals between them.
+Injectivity of {lean}`f` is not assumed: a map with a single value bounds no region. -/
 theorem coboundAnnulus_of_finrank_eq_one (hE : Module.finrank ℝ E = 1) {f g : sphere (0 : E) 1 → E}
     (hg : Function.Injective g) (hfg : range g ⊆ filledHull (range f) \ range f) :
     CoboundAnnulus f g := by
@@ -75,7 +78,7 @@ theorem coboundAnnulus_of_finrank_eq_one (hE : Module.finrank ℝ E = 1) {f g : 
   · rw [abs_of_nonneg h]
     linarith [(abs_lt.1 hpos).2]
 
-/-- **The annulus theorem for `0`-spheres:** two nested pairs of points on the real line cobound
+/-- *The annulus theorem for $`0`-spheres:* two nested pairs of points on the real line cobound
 an annulus, a pair of closed intervals. Local flatness enters only through the injectivity of the
 inner pair. -/
 theorem annulusConjecture_zero : AnnulusConjecture 0 := by

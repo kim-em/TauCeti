@@ -9,47 +9,63 @@ public import Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass
 public import TauCeti.Geometry.Manifold.Algebra.Quotient
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Topology.Algebra.Group.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The torus `ℝ / pℤ × ℝ / qℤ` as the quotient of `ℂ` by a rectangular lattice
+# The torus $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` as the quotient of
+$`\mathbb{C}` by a rectangular lattice
 
-For positive periods `p` and `q`, the rectangular lattice `Λ = pℤ + qiℤ` of `ℂ`
-(`TauCeti.rectangularLattice p q`) is the period lattice of the period pair `(p, q i)`. The map
-`z ↦ ([Re z], [Im z])` induces an additive isomorphism `ℂ ⧸ Λ ≃ ℝ / pℤ × ℝ / qℤ`
-(`TauCeti.rectangularLatticeQuotientAddEquiv`), which is a `C^n` diffeomorphism for every `n`,
-analytic included (`TauCeti.rectangularLatticeQuotientDiffeomorph`), for the quotient manifold
-structure of `ℂ ⧸ Λ`, modelled on `ℂ` as a real space, and the product of the circle manifolds.
-Both directions are read through the covering maps `ℂ → ℂ ⧸ Λ` and `ℝ × ℝ → ℝ / pℤ × ℝ / qℤ`, which
+For positive periods $`p` and $`q`, the rectangular lattice $`\Lambda = p\mathbb{Z} + q i\mathbb{Z}`
+of $`\mathbb{C}` ({forward}`TauCeti.rectangularLattice` applied to $`p` and $`q`) is the period
+lattice of the period pair $`(p, q i)`. The map
+$`z \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])` induces an additive isomorphism
+$`\mathbb{C} / \Lambda \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`
+({forward}`TauCeti.rectangularLatticeQuotientAddEquiv`), which is a $`C^n` diffeomorphism for every
+$`n`, analytic included ({forward}`TauCeti.rectangularLatticeQuotientDiffeomorph`), for the quotient
+manifold structure of $`\mathbb{C} / \Lambda`, modelled on $`\mathbb{C}` as a real space, and the
+product of the circle manifolds. Both directions are read through the covering maps
+$`\mathbb{C} \to \mathbb{C} / \Lambda` and
+$`\mathbb{R} \times \mathbb{R} \to \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, which
 are local diffeomorphisms; along them the isomorphism is the real-linear identification
-`ℂ ≃ ℝ × ℝ`, `z ↦ (Re z, Im z)`.
+$`\mathbb{C} \simeq \mathbb{R} \times \mathbb{R}`,
+$`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)`.
 
 ## Main definitions
 
-* `TauCeti.rectangularPeriodPair p q`: the period pair `(p, q i)`.
-* `TauCeti.rectangularLattice p q`: the lattice `pℤ + qiℤ` of `ℂ`, the period lattice of
-  `TauCeti.rectangularPeriodPair p q` (`TauCeti.rectangularLattice_eq`).
-* `TauCeti.rectangularLatticeQuotientAddEquiv p q`: the isomorphism `ℂ ⧸ Λ ≃ ℝ / pℤ × ℝ / qℤ`,
-  `[z] ↦ ([Re z], [Im z])`.
-* `TauCeti.rectangularLatticeQuotientDiffeomorph p q n`: the same map as a `C^n` diffeomorphism.
+* {forward}`TauCeti.rectangularPeriodPair` applied to $`p` and $`q`: the period pair $`(p, q i)`.
+* {forward}`TauCeti.rectangularLattice` applied to $`p` and $`q`: the lattice
+  $`p\mathbb{Z} + q i\mathbb{Z}` of $`\mathbb{C}`, the period lattice of
+  {forward}`TauCeti.rectangularPeriodPair` applied to $`p` and $`q`
+  ({forward}`TauCeti.rectangularLattice_eq`).
+* {forward}`TauCeti.rectangularLatticeQuotientAddEquiv` applied to $`p` and $`q`: the isomorphism
+  $`\mathbb{C} / \Lambda \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`,
+  $`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])`.
+* {forward}`TauCeti.rectangularLatticeQuotientDiffeomorph` applied to $`p`, $`q` and $`n`: the same
+  map as a $`C^n` diffeomorphism.
 
 ## Main results
 
-* `TauCeti.mem_rectangularLattice_iff`: `z ∈ Λ` exactly when `[Re z] = 0` and `[Im z] = 0`;
-  `TauCeti.mem_rectangularLattice_iff_exists_int`: `z ∈ Λ` exactly when `z = m p + n q i` for
-  integers `m` and `n`.
-* `TauCeti.ofReal_mem_rectangularLattice`, `TauCeti.ofReal_mul_I_mem_rectangularLattice`: the
-  generators `p` and `q i` lie in `Λ`.
-* `TauCeti.rectangularLatticeQuotientAddEquiv_mk`,
-  `TauCeti.rectangularLatticeQuotientAddEquiv_symm_mk`: the isomorphism and its inverse on
+* {forward}`TauCeti.mem_rectangularLattice_iff`: $`z \in \Lambda` exactly when
+  $`[\operatorname{Re} z] = 0` and $`[\operatorname{Im} z] = 0`;
+  {forward}`TauCeti.mem_rectangularLattice_iff_exists_int`: $`z \in \Lambda` exactly when
+  $`z = m p + n q i` for integers $`m` and $`n`.
+* {forward}`TauCeti.ofReal_mem_rectangularLattice`,
+  {forward}`TauCeti.ofReal_mul_I_mem_rectangularLattice`: the generators $`p` and $`q i` lie in
+  $`\Lambda`.
+* {forward}`TauCeti.rectangularLatticeQuotientAddEquiv_mk`,
+  {forward}`TauCeti.rectangularLatticeQuotientAddEquiv_symm_mk`: the isomorphism and its inverse on
   representatives.
-* `TauCeti.hasMFDerivAt_rectangularLatticeQuotientAddEquiv`: its derivative at every point is
-  `z ↦ (Re z, Im z)`.
-* `TauCeti.mfderiv_rectangularLatticeQuotientAddEquiv`: the same, stated for `mfderiv`.
+* {forward}`TauCeti.hasMFDerivAt_rectangularLatticeQuotientAddEquiv`: its derivative at every point
+  is $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)`.
+* {forward}`TauCeti.mfderiv_rectangularLatticeQuotientAddEquiv`: the same, stated for
+  {name}`mfderiv`.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §1 (tori `ℂ ⧸ Λ` as Riemann surfaces).
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §1 (tori $`\mathbb{C} / \Lambda` as Riemann surfaces).
 -/
 
 public section
@@ -63,7 +79,8 @@ namespace TauCeti
 
 variable (p q : ℝ)
 
-/-- The additive map `z ↦ ([Re z], [Im z])` from `ℂ` onto `ℝ / pℤ × ℝ / qℤ`. -/
+/-- The additive map $`z \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])` from $`\mathbb{C}`
+onto $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`. -/
 private def addCircleProdMk : ℂ →+ AddCircle p × AddCircle q :=
   ((QuotientAddGroup.mk' _).comp Complex.reAddGroupHom).prod
     ((QuotientAddGroup.mk' _).comp Complex.imAddGroupHom)
@@ -80,7 +97,7 @@ private theorem addCircleProdMk_surjective : Surjective (addCircleProdMk p q) :=
 
 variable [hp : Fact (0 < p)] [hq : Fact (0 < q)]
 
-/-- The period pair `(p, q i)`, whose period lattice is `TauCeti.rectangularLattice p q`. -/
+/-- The period pair $`(p, q i)`, whose period lattice is {lean}`TauCeti.rectangularLattice p q`. -/
 def rectangularPeriodPair : PeriodPair where
   ω₁ := p
   ω₂ := q * Complex.I
@@ -101,29 +118,30 @@ theorem rectangularPeriodPair_ω₁ : (rectangularPeriodPair p q).ω₁ = p :=
 theorem rectangularPeriodPair_ω₂ : (rectangularPeriodPair p q).ω₂ = q * Complex.I :=
   (rfl)
 
-/-- The rectangular lattice `pℤ + qiℤ` of `ℂ`, the period lattice of the period pair `(p, q i)`.
-The quotient `ℂ ⧸ (pℤ + qiℤ)` is the torus `ℝ / pℤ × ℝ / qℤ`
-(`TauCeti.rectangularLatticeQuotientAddEquiv`). -/
+/-- The rectangular lattice $`p\mathbb{Z} + q i\mathbb{Z}` of $`\mathbb{C}`, the period lattice of
+the period pair $`(p, q i)`. The quotient $`\mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z})` is the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`
+({forward}`TauCeti.rectangularLatticeQuotientAddEquiv`). -/
 def rectangularLattice : AddSubgroup ℂ :=
   (rectangularPeriodPair p q).lattice.toAddSubgroup
 
-/-- The rectangular lattice is the period lattice of `TauCeti.rectangularPeriodPair p q`, so the
-`PeriodPair` API (Weierstrass functions, lattice bases) applies to it. -/
+/-- The rectangular lattice is the period lattice of {lean}`TauCeti.rectangularPeriodPair p q`, so
+the {name}`PeriodPair` API (Weierstrass functions, lattice bases) applies to it. -/
 theorem rectangularLattice_eq :
     rectangularLattice p q = (rectangularPeriodPair p q).lattice.toAddSubgroup :=
   (rfl)
 
-/-- A complex number lies in the lattice `pℤ + qiℤ` exactly when it is `m p + n q i` for integers
-`m` and `n`. -/
+/-- A complex number lies in the lattice $`p\mathbb{Z} + q i\mathbb{Z}` exactly when it is
+$`m p + n q i` for integers $`m` and $`n`. -/
 theorem mem_rectangularLattice_iff_exists_int {z : ℂ} :
     z ∈ rectangularLattice p q ↔ ∃ m n : ℤ, m * p + n * (q * Complex.I) = z :=
   PeriodPair.mem_lattice
 
-/-- The period `p` lies in the lattice `pℤ + qiℤ`. -/
+/-- The period {lean}`p` lies in the lattice $`p\mathbb{Z} + q i\mathbb{Z}`. -/
 theorem ofReal_mem_rectangularLattice : (p : ℂ) ∈ rectangularLattice p q :=
   (rectangularPeriodPair p q).ω₁_mem_lattice
 
-/-- The period `q i` lies in the lattice `pℤ + qiℤ`. -/
+/-- The period $`q i` lies in the lattice $`p\mathbb{Z} + q i\mathbb{Z}`. -/
 theorem ofReal_mul_I_mem_rectangularLattice : (q : ℂ) * Complex.I ∈ rectangularLattice p q :=
   (rectangularPeriodPair p q).ω₂_mem_lattice
 
@@ -133,9 +151,9 @@ instance : DiscreteTopology (rectangularLattice p q) :=
 instance : IsZLattice ℝ (rectangularLattice p q).toIntSubmodule :=
   inferInstanceAs (IsZLattice ℝ (rectangularPeriodPair p q).lattice)
 
-/-- A complex number lies in the lattice `pℤ + qiℤ` exactly when its real part vanishes in
-`ℝ / pℤ` and its imaginary part in `ℝ / qℤ`, that is, when they are integer multiples of `p` and
-`q`. -/
+/-- A complex number lies in the lattice $`p\mathbb{Z} + q i\mathbb{Z}` exactly when its real part
+vanishes in $`\mathbb{R} / p\mathbb{Z}` and its imaginary part in $`\mathbb{R} / q\mathbb{Z}`, that
+is, when they are integer multiples of {lean}`p` and {lean}`q`. -/
 theorem mem_rectangularLattice_iff {z : ℂ} :
     z ∈ rectangularLattice p q ↔ (z.re : AddCircle p) = 0 ∧ (z.im : AddCircle q) = 0 := by
   rw [rectangularLattice, Submodule.mem_toAddSubgroup, PeriodPair.mem_lattice]
@@ -147,17 +165,19 @@ theorem mem_rectangularLattice_iff {z : ℂ} :
     exact ⟨m, n, Complex.ext (by simp [rectangularPeriodPair, hm])
       (by simp [rectangularPeriodPair, hn])⟩
 
-/-- The lattice `pℤ + qiℤ` is the kernel of `z ↦ ([Re z], [Im z])`. -/
+/-- The lattice $`p\mathbb{Z} + q i\mathbb{Z}` is the kernel of
+$`z \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])`. -/
 private theorem rectangularLattice_eq_ker :
     rectangularLattice p q = (addCircleProdMk p q).ker := by
   ext z
   rw [mem_rectangularLattice_iff, AddMonoidHom.mem_ker, addCircleProdMk_apply, Prod.mk_eq_zero]
 
-/-- **The torus `ℝ / pℤ × ℝ / qℤ` is the complex torus `ℂ ⧸ (pℤ + qiℤ)`.** The map
-`[z] ↦ ([Re z], [Im z])` is an additive isomorphism
-(`TauCeti.rectangularLatticeQuotientAddEquiv_mk`,
-`TauCeti.rectangularLatticeQuotientAddEquiv_symm_mk`); it is a diffeomorphism
-(`TauCeti.rectangularLatticeQuotientDiffeomorph`). -/
+/-- *The torus $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` is the complex torus
+$`\mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z})`.* The map
+$`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])` is an additive isomorphism
+({forward}`TauCeti.rectangularLatticeQuotientAddEquiv_mk`,
+{forward}`TauCeti.rectangularLatticeQuotientAddEquiv_symm_mk`); it is a diffeomorphism
+({forward}`TauCeti.rectangularLatticeQuotientDiffeomorph`). -/
 def rectangularLatticeQuotientAddEquiv : ℂ ⧸ rectangularLattice p q ≃+ AddCircle p × AddCircle q :=
   (QuotientAddGroup.quotientAddEquivOfEq (rectangularLattice_eq_ker p q)).trans
     (QuotientAddGroup.quotientKerEquivOfSurjective _ (addCircleProdMk_surjective p q))
@@ -173,27 +193,34 @@ theorem rectangularLatticeQuotientAddEquiv_symm_mk (s t : ℝ) :
       ((⟨s, t⟩ : ℂ) : ℂ ⧸ rectangularLattice p q) :=
   (AddEquiv.symm_apply_eq _).2 (rectangularLatticeQuotientAddEquiv_mk p q ⟨s, t⟩).symm
 
-/-- Along the covering maps `ℂ → ℂ ⧸ (pℤ + qiℤ)` and `ℝ × ℝ → ℝ / pℤ × ℝ / qℤ`, the isomorphism
-`TauCeti.rectangularLatticeQuotientAddEquiv` is the identification `z ↦ (Re z, Im z)` of `ℂ` with
-`ℝ × ℝ`. -/
+/-- Along the covering maps $`\mathbb{C} \to \mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z})` and
+$`\mathbb{R} \times \mathbb{R} \to \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`, the
+isomorphism {name}`TauCeti.rectangularLatticeQuotientAddEquiv` is the identification
+$`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)` of $`\mathbb{C}` with
+$`\mathbb{R} \times \mathbb{R}`. -/
 theorem rectangularLatticeQuotientAddEquiv_comp_mk :
     rectangularLatticeQuotientAddEquiv p q ∘
         ((↑) : ℂ → ℂ ⧸ rectangularLattice p q) =
       Prod.map ((↑) : ℝ → AddCircle p) ((↑) : ℝ → AddCircle q) ∘ Complex.equivRealProdCLM :=
   funext fun z ↦ rectangularLatticeQuotientAddEquiv_mk p q z
 
-/-- Along the covering maps `ℝ × ℝ → ℝ / pℤ × ℝ / qℤ` and `ℂ → ℂ ⧸ (pℤ + qiℤ)`, the inverse of
-`TauCeti.rectangularLatticeQuotientAddEquiv` is the identification `(a, b) ↦ a + b i` of
-`ℝ × ℝ` with `ℂ`. -/
+/-- Along the covering maps
+$`\mathbb{R} \times \mathbb{R} \to \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` and
+$`\mathbb{C} \to \mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z})`, the inverse of
+{name}`TauCeti.rectangularLatticeQuotientAddEquiv` is the identification $`(a, b) \mapsto a + b i`
+of $`\mathbb{R} \times \mathbb{R}` with $`\mathbb{C}`. -/
 theorem rectangularLatticeQuotientAddEquiv_symm_comp_prodMap :
     (rectangularLatticeQuotientAddEquiv p q).symm ∘
         Prod.map ((↑) : ℝ → AddCircle p) ((↑) : ℝ → AddCircle q) =
       ((↑) : ℂ → ℂ ⧸ rectangularLattice p q) ∘ Complex.equivRealProdCLM.symm :=
   funext fun z ↦ rectangularLatticeQuotientAddEquiv_symm_mk p q z.1 z.2
 
-/-- The isomorphism `ℂ ⧸ (pℤ + qiℤ) ≃ ℝ / pℤ × ℝ / qℤ`, `[z] ↦ ([Re z], [Im z])`, as a `C^n`
-diffeomorphism, for the quotient manifold structure of `ℂ ⧸ (pℤ + qiℤ)`, modelled on `ℂ` as a real
-space, and the product of the circle manifolds. It is analytic for `n = ω`. -/
+/-- The isomorphism
+$`\mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z}) \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`,
+$`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])`, as a $`C^n` diffeomorphism, for the
+quotient manifold structure of $`\mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z})`, modelled on
+$`\mathbb{C}` as a real space, and the product of the circle manifolds. It is analytic for
+$`n = \omega`. -/
 def rectangularLatticeQuotientDiffeomorph (n : ℕ∞ω) :
     Diffeomorph 𝓘(ℝ, ℂ) (𝓘(ℝ).prod 𝓘(ℝ)) (ℂ ⧸ rectangularLattice p q)
       (AddCircle p × AddCircle q) n where
@@ -227,9 +254,12 @@ theorem coe_rectangularLatticeQuotientDiffeomorph_symm (n : ℕ∞ω) :
       (rectangularLatticeQuotientAddEquiv p q).symm :=
   (rfl)
 
-/-- **The derivative of `ℂ ⧸ (pℤ + qiℤ) ≃ ℝ / pℤ × ℝ / qℤ`.** Read in the charts of the quotient
-and of the product of circles, whose tangent spaces are `ℂ` and `ℝ × ℝ`, the isomorphism
-`[z] ↦ ([Re z], [Im z])` has derivative the identification `z ↦ (Re z, Im z)` at every point. -/
+/-- *The derivative of $`\mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z})`
+$`\simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`.*
+Read in the charts of the quotient and of the product of circles, whose tangent spaces are
+$`\mathbb{C}` and $`\mathbb{R} \times \mathbb{R}`, the isomorphism
+$`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])` has derivative the identification
+$`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)` at every point. -/
 theorem hasMFDerivAt_rectangularLatticeQuotientAddEquiv (z : ℂ) :
     HasMFDerivAt 𝓘(ℝ, ℂ) (𝓘(ℝ).prod 𝓘(ℝ)) (rectangularLatticeQuotientAddEquiv p q)
       (z : ℂ ⧸ rectangularLattice p q) (Complex.equivRealProdCLM : ℂ →L[ℝ] ℝ × ℝ) := by
@@ -249,16 +279,21 @@ theorem hasMFDerivAt_rectangularLatticeQuotientAddEquiv (z : ℂ) :
     exact congr($(h₁.mfderiv.symm.trans h₂.mfderiv) v)
   rwa [hd] at hΦ
 
-/-- The isomorphism `ℂ ⧸ (pℤ + qiℤ) ≃ ℝ / pℤ × ℝ / qℤ` is continuous. -/
+/-- The isomorphism
+$`\mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z}) \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`
+is continuous. -/
 @[fun_prop]
 theorem continuous_rectangularLatticeQuotientAddEquiv :
     Continuous (rectangularLatticeQuotientAddEquiv p q) := by
   rw [← coe_rectangularLatticeQuotientDiffeomorph p q 0]
   exact Diffeomorph.continuous _
 
-/-- The differential of `ℂ ⧸ (pℤ + qiℤ) ≃ ℝ / pℤ × ℝ / qℤ` at every point is the real-linear
-identification `z ↦ (Re z, Im z)` of the model `ℂ` with `ℝ × ℝ`, the tangent spaces of both sides
-being read in their quotient charts. -/
+/-- The differential of
+$`\mathbb{C} / (p\mathbb{Z} + q i\mathbb{Z}) \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`
+at every point is the real-linear identification
+$`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)` of the model $`\mathbb{C}` with
+$`\mathbb{R} \times \mathbb{R}`, the tangent spaces of both sides being read in their quotient
+charts. -/
 @[simp]
 theorem mfderiv_rectangularLatticeQuotientAddEquiv (z : ℂ) :
     mfderiv 𝓘(ℝ, ℂ) (𝓘(ℝ).prod 𝓘(ℝ)) (rectangularLatticeQuotientAddEquiv p q)

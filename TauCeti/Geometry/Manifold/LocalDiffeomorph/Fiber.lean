@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Logic.Function.Fiber
 
+set_option doc.verso true
+
 /-!
 # Descent of local diffeomorphisms along fibers
 

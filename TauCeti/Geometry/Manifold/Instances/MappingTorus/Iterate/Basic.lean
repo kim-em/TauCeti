@@ -10,14 +10,16 @@ public import TauCeti.Geometry.Manifold.Instances.MappingTorus
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 
+set_option doc.verso true
+
 /-!
 # Mapping tori of integer iterates
 
-The mapping torus of `φ ^ k` maps naturally to the mapping torus of `φ` by
-`[t, x] ↦ [k * t, x]`. The map intertwines the suspension flows with time multiplied by `k`
-and covers multiplication by `k` on the base circle. It is continuous for every `k`, and for
-`k ≠ 0` it is a surjective local diffeomorphism. Negative iterates reverse time; the zero
-iterate collapses the time direction.
+The mapping torus of $`\varphi^k` maps naturally to the mapping torus of $`\varphi` by
+$`[t, x] \mapsto [k \cdot t, x]`. The map intertwines the suspension flows with time multiplied by
+$`k` and covers multiplication by $`k` on the base circle. It is continuous for every $`k`, and for
+$`k \ne 0` it is a surjective local diffeomorphism. Negative iterates reverse time; the zero iterate
+collapses the time direction.
 
 These comparisons relate periodic trajectories of an iterate to trajectories of the original
 diffeomorphism, without choosing a representative for points in either mapping torus.
@@ -36,8 +38,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω} (φ : M ≃ₘ^n⟮I, I⟯ M) (k : ℤ)
 
-/-- The natural map from the mapping torus of `φ ^ k` to that of `φ`, multiplying time by `k`.
-For nonzero `k` this is a surjective local diffeomorphism. -/
+/-- The natural map from the mapping torus of $`\varphi^k` to that of {lean}`φ`, multiplying time by
+{lean}`k`. For nonzero {lean}`k` this is a surjective local diffeomorphism. -/
 def iterateMap : SmoothMappingTorus (φ ^ k) → SmoothMappingTorus φ :=
   MulAction.orbitRelQuotientLift
     (fun z : Cover (φ ^ k) ↦ mk φ ((k : ℝ) * ((Cover.ofProd (φ ^ k)).symm z).1)
@@ -47,7 +49,8 @@ def iterateMap : SmoothMappingTorus (φ ^ k) → SmoothMappingTorus φ :=
     rw [mul_add, ← Int.cast_mul, mk_add_intCast, ← zpow_mul]
     simp
 
-/-- On representatives, the iterate map multiplies time by `k` and preserves the fiber point. -/
+/-- On representatives, the iterate map multiplies time by {lean}`k` and preserves the fiber point.
+-/
 @[simp]
 theorem iterateMap_mk (t : ℝ) (x : M) :
     iterateMap φ k (mk (φ ^ k) t x) = mk φ ((k : ℝ) * t) x := by
@@ -65,7 +68,7 @@ theorem continuous_iterateMap : Continuous (iterateMap φ k) :=
     ((continuous_const.mul (Cover.continuous_ofProd_symm (φ ^ k)).fst).prodMk
       (Cover.continuous_ofProd_symm (φ ^ k)).snd)
 
-/-- The iterate map covers multiplication by `k` on the unit-period base circle. -/
+/-- The iterate map covers multiplication by {lean}`k` on the unit-period base circle. -/
 @[simp]
 theorem proj_iterateMap (y : SmoothMappingTorus (φ ^ k)) :
     proj φ (iterateMap φ k y) = k • proj (φ ^ k) y := by
@@ -73,14 +76,15 @@ theorem proj_iterateMap (y : SmoothMappingTorus (φ ^ k)) :
   simp only [uncurry_apply_pair, iterateMap_mk, proj_mk]
   simpa only [zsmul_eq_mul] using (AddCircle.coe_zsmul 1 (n := k) (x := t))
 
-/-- The iterate map intertwines the suspension flows with the time rescaling `s ↦ k * s`. -/
+/-- The iterate map intertwines the suspension flows with the time rescaling $`s \mapsto k \cdot s`.
+-/
 @[simp]
 theorem iterateMap_flow (s : ℝ) (y : SmoothMappingTorus (φ ^ k)) :
     iterateMap φ k (flow (φ ^ k) s y) = flow φ ((k : ℝ) * s) (iterateMap φ k y) := by
   obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective (φ ^ k) y
   simp [mul_add]
 
-/-- For nonzero `k`, every point has a preimage under the iterate map. -/
+/-- For nonzero {lean}`k`, every point has a preimage under the iterate map. -/
 theorem iterateMap_surjective (hk : k ≠ 0) : Function.Surjective (iterateMap φ k) := by
   have hk' : (k : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hk
   intro y
@@ -88,8 +92,8 @@ theorem iterateMap_surjective (hk : k ≠ 0) : Function.Surjective (iterateMap �
   refine ⟨mk (φ ^ k) (t / k) x, ?_⟩
   simp only [iterateMap_mk, mul_div_cancel₀ t hk', uncurry_apply_pair]
 
-/-- The fiber over `[t, x]` consists of the classes
-`[(t + j) / k, φ ^ (-j) x]`, for integers `j`. -/
+/-- The fiber over $`[t, x]` consists of the classes
+$`[(t + j) / k, \varphi^{-j} x]`, for integers $`j`. -/
 theorem preimage_iterateMap_mk (hk : k ≠ 0) (t : ℝ) (x : M) :
     iterateMap φ k ⁻¹' {mk φ t x} =
       Set.range (fun j : ℤ ↦ mk (φ ^ k) ((t + j) / k) ((φ ^ (-j)) x)) := by
@@ -107,7 +111,7 @@ theorem preimage_iterateMap_mk (hk : k ≠ 0) (t : ℝ) (x : M) :
 
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M]
 
-/-- The iterate map is `C^n`, including for the zero iterate. -/
+/-- The iterate map is $`C^n`, including for the zero iterate. -/
 theorem contMDiff_iterateMap :
     ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) n (iterateMap φ k) := by
   apply ((isLocalDiffeomorph_uncurry_mk (φ ^ k)).contMDiff_comp_iff
@@ -118,7 +122,7 @@ theorem contMDiff_iterateMap :
       contMDiff_fst).prodMk contMDiff_snd)
 
 /-- For a nonzero integer iterate, the natural map of mapping tori is a local diffeomorphism.
-This uses the explicit inverse time rescaling upstairs, and needs no compactness of `M`. -/
+This uses the explicit inverse time rescaling upstairs, and needs no compactness of {lean}`M`. -/
 theorem isLocalDiffeomorph_iterateMap (hk : k ≠ 0) :
     IsLocalDiffeomorph (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) n (iterateMap φ k) := by
   have hk' : (k : ℝ) ≠ 0 := Int.cast_ne_zero.mpr hk

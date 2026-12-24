@@ -80,11 +80,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### Precomposing with a diffeomorphism -/
 
-/-- Precomposing a $`C^n` immersion with a $`C^m` diffeomorphism `e : M₁ ≃ₘ M`, $`n \le m`,
-preserves the immersion normal form at a point, when the model of {lean}`M₁` is related to that of
-{lean}`M` by a continuous linear equivalence $`A : E_1 \simeq L E` carrying the range of one model
-onto the range of the other. The complement stays the same, and the linear equivalence of the normal
-form is precomposed with $`A \times id`. -/
+/-- Precomposing a $`C^n` immersion with a $`C^m` diffeomorphism
+{lean}`Diffeomorph I₁ I M₁ M m`, $`n \le m`, preserves the immersion normal form at a point, when
+the model of {lean}`M₁` is related to that of {lean}`M` by a continuous linear equivalence
+$`A : E_1 \simeq L E` carrying the range of one model onto the range of the other. The complement
+stays the same, and the linear equivalence of the normal form is precomposed with $`A \times id`. -/
 theorem isImmersionAtOfComplement_comp_diffeomorph_of_image_range_eq [IsManifold I₁ n M₁]
     (A : E₁ ≃L[𝕜] E) (hA : A '' range I₁ = range I) (e : M₁ ≃ₘ^m⟮I₁, I⟯ M) (hnm : n ≤ m)
     {x : M₁}
@@ -138,11 +138,12 @@ theorem isImmersionAt_comp_diffeomorph_of_image_range_eq [IsManifold I₁ n M₁
 
 /-! ### Postcomposing with a diffeomorphism -/
 
-/-- Postcomposing a $`C^n` immersion with a $`C^m` diffeomorphism `e : N ≃ₘ N₁`, $`n \le m`,
-preserves the immersion normal form at a point, when the model of {lean}`N₁` is related to that of
-{lean}`N` by a continuous linear equivalence $`B : E' \simeq L E_1'` carrying the range of one model
-onto the range of the other. The complement stays the same, and the linear equivalence of the normal
-form is followed by {lean}`B`. -/
+/-- Postcomposing a $`C^n` immersion with a $`C^m` diffeomorphism
+{lean}`Diffeomorph J J₁ N N₁ m`, $`n \le m`, preserves the immersion normal form at a point, when
+the model of {lean}`N₁` is related to that of {lean}`N` by a continuous linear equivalence
+$`B : E' \simeq L E_1'` carrying the range of one model onto the range of the other.
+The complement stays the same, and the linear equivalence of the normal form is followed by
+{lean}`B`. -/
 theorem isImmersionAtOfComplement_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁]
     (B : E' ≃L[𝕜] E₁') (hB : B '' range J = range J₁) (e : N ≃ₘ^m⟮J, J₁⟯ N₁) (hnm : n ≤ m)
     {x : M}
@@ -181,10 +182,10 @@ theorem isImmersionAt_diffeomorph_comp_of_image_range_eq [IsManifold J₁ n N₁
 
 /-! ### Changing the charts of the source -/
 
-/-- Following the charts of {lean}`M` with a $`C^m` diffeomorphism of models `Φ : H ≃ₘ H₁`,
-$`n \le m`, preserves the immersion normal form at a point, when the new model is related to the old
-one by a continuous linear equivalence $`A : E_1 \simeq L E` carrying the range of one model onto
-the range of the other. The complement stays the same. -/
+/-- Following the charts of {lean}`M` with a $`C^m` diffeomorphism of models
+{lean}`Diffeomorph I I₁ H H₁ m`, $`n \le m`, preserves the immersion normal form at a point, when
+the new model is related to the old one by a continuous linear equivalence $`A : E_1 \simeq L E`
+carrying the range of one model onto the range of the other. The complement stays the same. -/
 theorem _root_.Diffeomorph.isImmersionAtOfComplement_chartedSpaceComp [IsManifold I m M]
     (Φ : H ≃ₘ^m⟮I, I₁⟯ H₁) (A : E₁ ≃L[𝕜] E) (hA : A '' range I₁ = range I) (hnm : n ≤ m)
     {x : M} (h : IsImmersionAtOfComplement F I J n f x) :

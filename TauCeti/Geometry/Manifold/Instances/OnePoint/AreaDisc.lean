@@ -13,51 +13,57 @@ import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sphere of area `a` minus a point is the disc of area `a`
+# The sphere of area $`a` minus a point is the disc of area $`a`
 
-For `a > 0`, scaling the Fubini–Study form `ω_FS` of the Riemann sphere `OnePoint ℂ`, which has
-total area one, gives the sphere `S²(a)` of area `a` with the symplectic form `a • ω_FS`. This file
-shows that `S²(a)` minus the point `∞` is symplectomorphic to the open disc of area `a` in `ℂ`,
-the disc of radius `√(a / π)`, with its standard area form `dx ∧ dy`
-(`TauCeti.stdComplexSymplecticForm`).
+For $`a > 0`, scaling the Fubini–Study form $`\omega_{FS}` of the Riemann sphere {lean}`OnePoint ℂ`,
+which has total area one, gives the sphere $`S^2(a)` of area $`a` with the symplectic form
+$`a \cdot \omega_{FS}`. This file shows that $`S^2(a)` minus the point $`\infty` is symplectomorphic
+to the open disc of area $`a` in $`\mathbb{C}`, the disc of radius $`\sqrt{a / \pi}`, with its
+standard area form $`dx \land dy` ({name}`TauCeti.stdComplexSymplecticForm`).
 
-The symplectomorphism is the partial diffeomorphism `OnePoint.areaDiscChart a`, defined on the
-complement of `∞`. In the affine coordinate it is the radial map
+The symplectomorphism is the partial diffeomorphism {forward_lean}`OnePoint.areaDiscChart a`,
+defined on the complement of $`\infty`. In the affine coordinate it is the radial map
 
-`z ↦ √(a / π) z / √(1 + |z|²)`  (`OnePoint.areaDiscChart_coe`),
+$`z \mapsto \sqrt{a / \pi}\, z / \sqrt{1 + |z|^2}`  ({forward}`OnePoint.areaDiscChart_coe`),
 
-which is Mathlib's diffeomorphism `OpenPartialHomeomorph.univBall 0 √(a / π)` of `ℂ` onto the open
-disc. Its inverse is `y ↦ y / √(a / π - |y|²)` (`OnePoint.areaDiscChart_symm_apply`). It is a
-Darboux chart: it pulls `dx ∧ dy` back to `a • ω_FS`
-(`OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`). Equivalently, its inverse
-embeds the open disc of area `a` symplectically into `S²(a)`, with image the complement of `∞`
-(`OnePoint.eval₂_smul_fubiniStudyForm_mfderiv_areaDiscChart_symm`).
+which is Mathlib's diffeomorphism {name}`OpenPartialHomeomorph.univBall` (centre $`0`, radius
+$`\sqrt{a / \pi}`) of $`\mathbb{C}` onto the open disc.
+Its inverse is $`y \mapsto y / \sqrt{a / \pi - |y|^2}`
+({forward}`OnePoint.areaDiscChart_symm_apply`). It is a Darboux chart: it pulls $`dx \land dy` back
+to $`a \cdot \omega_{FS}`
+({forward}`OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`). Equivalently, its
+inverse embeds the open disc of area $`a` symplectically into $`S^2(a)`, with image the complement
+of $`\infty` ({forward}`OnePoint.eval₂_smul_fubiniStudyForm_mfderiv_areaDiscChart_symm`).
 
-The computation is in the affine coordinate. Write `t = |z|²` and `r = √(a / π)`. The derivative
-of the radial map is `v ↦ α v - β ⟪z, v⟫ z` with `α = r / √(1 + t)` and `β = r / √(1 + t)³`, and
-such a map scales the area form by `α (α - β t) = r² / (1 + t)²`. Since `r² = a / π`, this is
-`a ρ(z)`, where `ρ(z) = 1 / (π (1 + t)²)` is the density of `ω_FS`.
+The computation is in the affine coordinate. Write $`t = |z|^2` and $`r = \sqrt{a / \pi}`. The
+derivative of the radial map is $`v \mapsto \alpha v - \beta \langle z, v \rangle z` with
+$`\alpha = r / \sqrt{1 + t}` and $`\beta = r / \sqrt{1 + t}^3`, and such a map scales the area form
+by $`\alpha (\alpha - \beta t) = r^2 / (1 + t)^2`. Since $`r^2 = a / \pi`, this is $`a \rho(z)`,
+where $`\rho(z) = 1 / (\pi (1 + t)^2)` is the density of $`\omega_{FS}`.
 
-The disc of radius `R` sits in the sphere `S²(a)` whenever `π R² ≤ a`. This is the
-two-dimensional factor of the symplectic embedding of a ball of radius `R` in the cylinder
-`{z ∈ ℂⁿ | |z₀| < R}` into the product `S²(a) × T²ⁿ⁻²`, through which Gromov's nonsqueezing
-theorem is proved by counting holomorphic spheres.
+The disc of radius $`R` sits in the sphere $`S^2(a)` whenever $`\pi R^2 \le a`. This is the
+two-dimensional factor of the symplectic embedding of a ball of radius $`R` in the cylinder
+$`\{z \in \mathbb{C}^n \mid |z_0| < R\}` into the product $`S^2(a) \times T^{2n-2}`, through which
+Gromov's nonsqueezing theorem is proved by counting holomorphic spheres.
 
 ## Main declarations
 
-* `OnePoint.areaDiscChart`: the partial diffeomorphism of `OnePoint ℂ` minus `∞` onto the disc of
-  area `a`.
-* `OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`: it pulls the standard area form
-  back to `a • ω_FS`.
-* `OnePoint.eval₂_smul_fubiniStudyForm_mfderiv_areaDiscChart_symm`: its inverse embeds the open
-  disc of area `a` symplectically into the sphere of area `a`.
-* `OnePoint.volume_areaDiscChart_target`: the disc it maps onto has area `a`.
+* {forward}`OnePoint.areaDiscChart`: the partial diffeomorphism of {lean}`OnePoint ℂ` minus
+  $`\infty` onto the disc of area $`a`.
+* {forward}`OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`: it pulls the standard
+  area form back to $`a \cdot \omega_{FS}`.
+* {forward}`OnePoint.eval₂_smul_fubiniStudyForm_mfderiv_areaDiscChart_symm`: its inverse embeds the
+  open disc of area $`a` symplectically into the sphere of area $`a`.
+* {forward}`OnePoint.volume_areaDiscChart_target`: the disc it maps onto has area $`a`.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
   307–347, §0.3.A (the nonsqueezing theorem).
 -/
 
@@ -70,13 +76,14 @@ noncomputable section
 
 namespace OnePoint
 
-/-- **The disc chart of the sphere of area `a`.** The partial diffeomorphism of the Riemann sphere
-minus `∞` onto `ℂ` given in the affine coordinate by Mathlib's radial map
-`OpenPartialHomeomorph.univBall 0 √(a / π)`. For `a > 0` it is `z ↦ √(a / π) z / √(1 + |z|²)`
-(`OnePoint.areaDiscChart_coe`), its target is the open disc of radius `√(a / π)`, which has area
-`a` (`OnePoint.volume_areaDiscChart_target`), and it carries `a • ω_FS` to the standard area form
-(`OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`). For `a ≤ 0` it is the affine
-chart. -/
+/-- *The disc chart of the sphere of area {lean}`a`.* The partial diffeomorphism of the Riemann
+sphere minus $`\infty` onto $`\mathbb{C}` given in the affine coordinate by Mathlib's radial map
+{lean}`OpenPartialHomeomorph.univBall (0 : ℂ) √(a / Real.pi)`. For $`a > 0` it is
+$`z \mapsto \sqrt{a / \pi}\, z / \sqrt{1 + |z|^2}` ({forward}`OnePoint.areaDiscChart_coe`), its
+target is the open disc of radius $`\sqrt{a / \pi}`, which has area {lean}`a`
+({forward}`OnePoint.volume_areaDiscChart_target`), and it carries $`a \cdot \omega_{FS}` to the
+standard area form ({forward}`OnePoint.eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`). For
+$`a \le 0` it is the affine chart. -/
 -- The smoothness exponent `((⊤ : ℕ∞) : WithTop ℕ∞)` is the value of the notation `∞` of
 -- `ContDiff`; inside the namespace `OnePoint` the symbol `∞` denotes the point at infinity.
 def areaDiscChart (a : ℝ) :
@@ -112,41 +119,41 @@ def areaDiscChart (a : ℝ) :
     refine (contMDiff_coe_real.comp_contMDiffOn (hs.mono hsub)).congr fun y _ ↦ ?_
     simp [affineChart_symm_apply]
 
-/-- The disc chart is the radial map `OpenPartialHomeomorph.univBall 0 √(a / π)` read in the
-affine coordinate. -/
+/-- The disc chart is the radial map
+{lean}`OpenPartialHomeomorph.univBall (0 : ℂ) √(a / Real.pi)` read in the affine coordinate. -/
 theorem areaDiscChart_apply (a : ℝ) (x : OnePoint ℂ) :
     areaDiscChart a x = OpenPartialHomeomorph.univBall (0 : ℂ) √(a / Real.pi) (affineChart x) :=
   (rfl)
 
 /-- The inverse of the disc chart is the inverse of the radial map, followed by the inclusion of
-`ℂ` in the Riemann sphere. -/
+$`\mathbb{C}` in the Riemann sphere. -/
 theorem areaDiscChart_symm_apply_eq_coe (a : ℝ) (y : ℂ) :
     (areaDiscChart a).symm y =
       ((OpenPartialHomeomorph.univBall (0 : ℂ) √(a / Real.pi)).symm y : OnePoint ℂ) :=
   affineChart_symm_apply _
 
-/-- The disc chart is defined on the complement of `∞`. -/
+/-- The disc chart is defined on the complement of $`\infty`. -/
 @[simp]
 theorem areaDiscChart_source (a : ℝ) : (areaDiscChart a).source = {(∞ : OnePoint ℂ)}ᶜ := by
   simp [areaDiscChart]
 
-/-- The point `∞` is outside the source of the disc chart. -/
+/-- The point $`\infty` is outside the source of the disc chart. -/
 theorem infty_notMem_areaDiscChart_source (a : ℝ) :
     (∞ : OnePoint ℂ) ∉ (areaDiscChart a).source := by
   simp
 
-/-- For `a > 0`, the disc chart maps onto the open disc of radius `√(a / π)`. -/
+/-- For $`a > 0`, the disc chart maps onto the open disc of radius $`\sqrt{a / \pi}`. -/
 theorem areaDiscChart_target {a : ℝ} (ha : 0 < a) :
     (areaDiscChart a).target = ball 0 √(a / Real.pi) := by
   simp [areaDiscChart, OpenPartialHomeomorph.univBall_target _ (Real.sqrt_div_pos ha Real.pi_pos)]
 
-/-- For `a > 0`, a point lies in the target of the disc chart exactly when its norm is less than
-`√(a / π)`. -/
+/-- For $`a > 0`, a point lies in the target of the disc chart exactly when its norm is less than
+$`\sqrt{a / \pi}`. -/
 theorem mem_areaDiscChart_target {a : ℝ} (ha : 0 < a) {y : ℂ} :
     y ∈ (areaDiscChart a).target ↔ ‖y‖ < √(a / Real.pi) := by
   rw [areaDiscChart_target ha, mem_ball_zero_iff]
 
-/-- **The disc of the disc chart has area `a`.** -/
+/-- *The disc of the disc chart has area {lean}`a`.* -/
 theorem volume_areaDiscChart_target {a : ℝ} (ha : 0 < a) :
     MeasureTheory.volume (areaDiscChart a).target = ENNReal.ofReal a := by
   rw [areaDiscChart_target ha, Complex.volume_ball, ← ENNReal.ofReal_pow (Real.sqrt_nonneg _),
@@ -154,22 +161,23 @@ theorem volume_areaDiscChart_target {a : ℝ} (ha : 0 < a) :
   congr 1
   simp [Real.sq_sqrt (div_pos ha Real.pi_pos).le, Real.pi_ne_zero]
 
-/-- The disc chart in the affine coordinate: `z ↦ √(a / π) z / √(1 + |z|²)`. -/
+/-- The disc chart in the affine coordinate: $`z \mapsto \sqrt{a / \pi}\, z / \sqrt{1 + |z|^2}`. -/
 theorem areaDiscChart_coe {a : ℝ} (ha : 0 < a) (z : ℂ) :
     areaDiscChart a z = (√(a / Real.pi) / √(1 + ‖z‖ ^ 2)) • z := by
   rw [areaDiscChart_apply, affineChart_coe,
     OpenPartialHomeomorph.univBall_apply (Real.sqrt_div_pos ha Real.pi_pos), vadd_eq_add, add_zero]
 
-/-- The inverse of the disc chart: `y ↦ y / √(a / π - |y|²)`, a point of the affine part of the
-sphere when `|y| < √(a / π)`. -/
+/-- The inverse of the disc chart: $`y \mapsto y / \sqrt{a / \pi - |y|^2}`, a point of the affine
+part of the sphere when $`|y| < \sqrt{a / \pi}`. -/
 theorem areaDiscChart_symm_apply {a : ℝ} (ha : 0 < a) (y : ℂ) :
     (areaDiscChart a).symm y = (((√(a / Real.pi - ‖y‖ ^ 2))⁻¹ • y : ℂ) : OnePoint ℂ) := by
   rw [areaDiscChart_symm_apply_eq_coe,
     OpenPartialHomeomorph.univBall_symm_apply (Real.sqrt_div_pos ha Real.pi_pos), vsub_eq_sub,
     sub_zero, dist_zero_right, Real.sq_sqrt (div_pos ha Real.pi_pos).le]
 
-/-- **The derivative of the disc chart** at a finite point `z`:
-`v ↦ α v - β ⟪z, v⟫ z` with `α = √(a / π) / √(1 + |z|²)` and `β = √(a / π) / √(1 + |z|²)³`. -/
+/-- *The derivative of the disc chart* at a finite point {lean}`z`:
+$`v \mapsto \alpha v - \beta \langle z, v \rangle z` with
+$`\alpha = \sqrt{a / \pi} / \sqrt{1 + |z|^2}` and $`\beta = \sqrt{a / \pi} / \sqrt{1 + |z|^2}^3`. -/
 theorem mvfderiv_areaDiscChart_coe {a : ℝ} (ha : 0 < a) (z v : ℂ) :
     mvfderiv 𝓘(ℝ, ℂ) (areaDiscChart a) (z : OnePoint ℂ) v =
       (√(a / Real.pi) / √(1 + ‖z‖ ^ 2)) • v -
@@ -194,9 +202,9 @@ theorem mvfderiv_areaDiscChart_coe {a : ℝ} (ha : 0 < a) (z v : ℂ) :
       (√(a / Real.pi) / √(1 + ‖z‖ ^ 2)) • v -
         (√(a / Real.pi) / √(1 + ‖z‖ ^ 2) ^ 3 * ⟪z, v⟫_ℝ) • z)
 
-/-- The pointwise identity behind `eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`, in the
-affine coordinate `z`: `a ρ(z) Im (conj v * w)` is the area of the images of `v` and `w` under the
-derivative of the disc chart. -/
+/-- The pointwise identity behind {forward}`eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart`,
+in the affine coordinate {lean}`z`: $`a \rho(z) \operatorname{Im}(\operatorname{conj}(v) \cdot w)`
+is the area of the images of {lean}`v` and {lean}`w` under the derivative of the disc chart. -/
 private theorem smul_fubiniStudyDensity_mul_eq {a : ℝ} (ha : 0 < a) (z v w : ℂ) :
     a • (fubiniStudyDensity z * (conj v * w).im) =
       stdComplexSymplecticForm
@@ -220,10 +228,11 @@ private theorem smul_fubiniStudyDensity_mul_eq {a : ℝ} (ha : 0 < a) (z v w : �
   rw [hcoef]
   ring
 
-/-- **The disc chart is a Darboux chart for `a • ω_FS`.** For `a > 0`, the standard area form
-`dx ∧ dy` of `ℂ` pulls back along the disc chart to the Fubini–Study form scaled to total area
-`a`: at every point `x ≠ ∞`, `a ω_FS(v, w) = dx ∧ dy (dφ v, dφ w)`. So the sphere of area `a`
-minus a point is symplectomorphic to the open disc of area `a`. -/
+/-- *The disc chart is a Darboux chart for $`a \cdot \omega_{FS}`.* For $`a > 0`, the standard area
+form $`dx \land dy` of $`\mathbb{C}` pulls back along the disc chart to the Fubini–Study form scaled
+to total area {lean}`a`: at every point $`x \ne \infty`,
+$`a \omega_{FS}(v, w) = dx \land dy(d\varphi(v), d\varphi(w))`. So the sphere of area {lean}`a`
+minus a point is symplectomorphic to the open disc of area {lean}`a`. -/
 theorem eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart {a : ℝ} (ha : 0 < a) :
     ∀ x ∈ (areaDiscChart a).source, ∀ v w : TangentSpace 𝓘(ℝ, ℂ) x,
       (a • fubiniStudyForm).eval₂ x v w =
@@ -236,9 +245,9 @@ theorem eval₂_smul_fubiniStudyForm_eq_mvfderiv_areaDiscChart {a : ℝ} (ha : 0
     mvfderiv_areaDiscChart_coe ha z w]
   exact smul_fubiniStudyDensity_mul_eq ha z v w
 
-/-- **The disc of area `a` embeds symplectically into the sphere of area `a`.** For `a > 0` and
-`|y| < √(a / π)`, the inverse of the disc chart pulls `a • ω_FS` back to the standard area form at
-`y`. Its image is the sphere minus `∞`. -/
+/-- *The disc of area {lean}`a` embeds symplectically into the sphere of area {lean}`a`.* For
+$`a > 0` and $`|y| < \sqrt{a / \pi}`, the inverse of the disc chart pulls $`a \cdot \omega_{FS}`
+back to the standard area form at {lean}`y`. Its image is the sphere minus $`\infty`. -/
 theorem eval₂_smul_fubiniStudyForm_mfderiv_areaDiscChart_symm {a : ℝ} (ha : 0 < a) {y : ℂ}
     (hy : ‖y‖ < √(a / Real.pi)) (v w : TangentSpace 𝓘(ℝ, ℂ) y) :
     (a • fubiniStudyForm).eval₂ ((areaDiscChart a).symm y)

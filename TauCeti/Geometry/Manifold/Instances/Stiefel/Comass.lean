@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Alternating
 public import TauCeti.Geometry.Manifold.Instances.Stiefel
 
+set_option doc.verso true
+
 /-!
 # Attainment of comass on the Stiefel manifold
 

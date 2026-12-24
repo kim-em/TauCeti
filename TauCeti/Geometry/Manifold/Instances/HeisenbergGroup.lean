@@ -8,11 +8,14 @@ module
 public import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
 public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical Heisenberg manifold and Lie group
 
-The Heisenberg carrier has global coordinates in `R × R × R`. Over a normed vector space,
+The Heisenberg carrier has global coordinates in $`R \times R \times R`. Over a normed vector space,
 the coordinate homeomorphism is a diffeomorphism at every differentiability order. Over a normed
 algebra, the canonical Heisenberg group is analytic, with its usual polynomial multiplication
 and inversion. For finite-dimensional real coefficients, this structure supplies the Lie algebra
@@ -21,21 +24,28 @@ smoothness of their three coordinate functions.
 
 ## Main declarations
 
-* `TauCeti.HeisenbergGroup.instChartedSpace`, `chartAt_eq`: the full coordinate charts.
-* `TauCeti.HeisenbergGroup.instIsManifold`: the coordinate manifold.
-* `TauCeti.HeisenbergGroup.diffeomorphProd`, `diffeomorphProd_apply`,
-  `diffeomorphProd_symm_apply`, `diffeomorphProd_toHomeomorph`, `diffeomorphProd_toEquiv`:
-  the coordinate diffeomorphism and its computation rules.
-* `TauCeti.HeisenbergGroup.contMDiffWithinAt_iff`, `contMDiffAt_iff`, `contMDiffOn_iff`,
-  `contMDiff_iff`: local and global coordinate criteria for smooth maps.
-* `TauCeti.HeisenbergGroup.contMDiff_x`, `contMDiff_y`, `contMDiff_z`: smooth coordinates.
-* `TauCeti.HeisenbergGroup.instLieGroup`: the analytic group structure.
+* {forward}`TauCeti.HeisenbergGroup.instChartedSpace`,
+  {forward (full := TauCeti.HeisenbergGroup.chartAt_eq)}`chartAt_eq`: the full coordinate charts.
+* {forward}`TauCeti.HeisenbergGroup.instIsManifold`: the coordinate manifold.
+* {forward}`TauCeti.HeisenbergGroup.diffeomorphProd`,
+  {forward (full := TauCeti.HeisenbergGroup.diffeomorphProd_apply)}`diffeomorphProd_apply`,
+  {forward (full := TauCeti.HeisenbergGroup.diffeomorphProd_symm_apply)}`diffeomorphProd_symm_apply`,
+  {forward (full := TauCeti.HeisenbergGroup.diffeomorphProd_toHomeomorph)}`diffeomorphProd_toHomeomorph`,
+  {forward (full := TauCeti.HeisenbergGroup.diffeomorphProd_toEquiv)}`diffeomorphProd_toEquiv`: the
+  coordinate diffeomorphism and its computation rules.
+* {forward}`TauCeti.HeisenbergGroup.contMDiffWithinAt_iff`, {name}`contMDiffAt_iff`,
+  {name}`contMDiffOn_iff`, {name}`contMDiff_iff`: local and global coordinate criteria for smooth
+  maps.
+* {forward}`TauCeti.HeisenbergGroup.contMDiff_x`,
+  {forward (full := TauCeti.HeisenbergGroup.contMDiff_y)}`contMDiff_y`,
+  {forward (full := TauCeti.HeisenbergGroup.contMDiff_z)}`contMDiff_z`: smooth coordinates.
+* {forward}`TauCeti.HeisenbergGroup.instLieGroup`: the analytic group structure.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, GTM 222
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, GTM 222
   (2015), Section 1.2.6, equation (1.13), for the real Heisenberg group.
-* `Homeomorph.pullbackChartedSpace` and `Homeomorph.pullbackDiffeomorph` supply the
+* {name}`Homeomorph.pullbackChartedSpace` and {name}`Homeomorph.pullbackDiffeomorph` supply the
   coordinate manifold and its smooth identification with the product.
 -/
 

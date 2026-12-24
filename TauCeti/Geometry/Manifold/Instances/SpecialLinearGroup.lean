@@ -17,42 +17,52 @@ import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Geometry.Lie.RestrictScalars
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic special linear group
 
-The special linear group over `ℝ` or `ℂ` is an analytic Lie group with its existing subspace
-topology. Its matrix inclusion is an analytic embedding, and the tangent image at the identity
-is exactly the trace-zero matrices. The model has dimension `card n * card n - 1`, including
-the trivial group with empty matrix index.
+The special linear group over $`\mathbb{R}` or $`\mathbb{C}` is an analytic Lie group with its
+existing subspace topology. Its matrix inclusion is an analytic embedding, and the tangent image at
+the identity is exactly the trace-zero matrices. The model has dimension
+$`\operatorname{card} n \cdot \operatorname{card} n - 1`, including the trivial group with empty
+matrix index.
 
 The public atlas is chosen nonconstructively and characterized by its analytic manifold and
-matrix-embedding properties. For a nonempty index, `det = 1` is a regular level; the empty-index
-group admits the discrete singleton atlas. Use `instIsManifold` and `isSmoothEmbedding_subtypeVal`
+matrix-embedding properties. For a nonempty index, $`\det = 1` is a regular level; the empty-index
+group admits the discrete singleton atlas. Use
+{forward (full := Matrix.SpecialLinearGroup.instIsManifold)}`instIsManifold` and
+{forward (full := Matrix.SpecialLinearGroup.isSmoothEmbedding_subtypeVal)}`isSmoothEmbedding_subtypeVal`
 instead of unfolding individual charts.
 
-Matrix-valued maps use the `L∞` operator norm. Enable `open scoped Matrix.Norms.Operator` and
-`attribute [local instance] Matrix.linftyOpTopologicalSpace` when using these results.
+Matrix-valued maps use the $`L^\infty` operator norm. Enable
+{syntax command}`open scoped Matrix.Norms.Operator` and
+{syntax command}`attribute [local instance] Matrix.linftyOpTopologicalSpace` when using these
+results.
 
 ## Main declarations
 
-* `Matrix.SpecialLinearGroup.Model`: the model vector space.
-* `Matrix.SpecialLinearGroup.instChartedSpace`, `Matrix.SpecialLinearGroup.instIsManifold`,
-  `Matrix.SpecialLinearGroup.instLieGroup`: the native analytic structures.
-* `Matrix.SpecialLinearGroup.instRealLieGroup`: the underlying real analytic Lie group
+* {forward}`Matrix.SpecialLinearGroup.Model`: the model vector space.
+* {forward}`Matrix.SpecialLinearGroup.instChartedSpace`,
+  {forward}`Matrix.SpecialLinearGroup.instIsManifold`,
+  {forward}`Matrix.SpecialLinearGroup.instLieGroup`: the native analytic structures.
+* {forward}`Matrix.SpecialLinearGroup.instRealLieGroup`: the underlying real analytic Lie group
   on the same charts.
-* `Matrix.SpecialLinearGroup.isSmoothEmbedding_subtypeVal`: the analytic matrix embedding.
-* `Matrix.SpecialLinearGroup.contMDiff_subtypeVal`, `Matrix.SpecialLinearGroup.contMDiff_toGL`:
-  analytic inclusions into matrices and the general linear group.
-* `Matrix.SpecialLinearGroup.contMDiffAt_iff`: a map into the special linear group is `C^k` at a
-  point exactly when its matrix is.
-* `Matrix.SpecialLinearGroup.range_mvfderiv_subtypeVal_one`: the trace-zero tangent image.
-* `Matrix.SpecialLinearGroup.injective_mvfderiv_subtypeVal`: the differential of the matrix
+* {forward}`Matrix.SpecialLinearGroup.isSmoothEmbedding_subtypeVal`: the analytic matrix embedding.
+* {forward}`Matrix.SpecialLinearGroup.contMDiff_subtypeVal`,
+  {forward}`Matrix.SpecialLinearGroup.contMDiff_toGL`: analytic inclusions into matrices and the
+  general linear group.
+* {forward}`Matrix.SpecialLinearGroup.contMDiffAt_iff`: a map into the special linear group is
+  $`C^k` at a point exactly when its matrix is.
+* {forward}`Matrix.SpecialLinearGroup.range_mvfderiv_subtypeVal_one`: the trace-zero tangent image.
+* {forward}`Matrix.SpecialLinearGroup.injective_mvfderiv_subtypeVal`: the differential of the matrix
   inclusion is injective.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Chapter 5, Corollary 5.14 (Regular Level Set Theorem), and Chapter 7, Example 7.18(c),(e).
 -/
 
@@ -64,7 +74,8 @@ attribute [local instance] Matrix.linftyOpTopologicalSpace
 
 namespace Matrix.SpecialLinearGroup
 
-/-- The model of dimension `card n * card n - 1` for the special linear group. -/
+/-- The model of dimension $`\operatorname{card} n \cdot \operatorname{card} n - 1` for the special
+linear group. -/
 abbrev Model (n : Type*) [Fintype n] (𝕜 : Type*) :=
   Fin (Fintype.card n * Fintype.card n - 1) → 𝕜
 
@@ -113,9 +124,9 @@ private theorem existsSLCharts :
         (by simp) hfm hreg hdim
     exact ⟨c, hm, he⟩
 
-/-- A nonconstructively chosen analytic atlas on the native special linear group.
-Its public properties are `instIsManifold` and `isSmoothEmbedding_subtypeVal`; individual charts
-are not specified. -/
+/-- A nonconstructively chosen analytic atlas on the native special linear group. Its public
+properties are {forward}`instIsManifold` and {forward}`isSmoothEmbedding_subtypeVal`; individual
+charts are not specified. -/
 @[instance_reducible]
 instance instChartedSpace : ChartedSpace (Model n 𝕜) (SpecialLinearGroup n 𝕜) :=
   -- Private witness lookup is unavailable in exported data, and an untyped proof leaves
@@ -151,8 +162,8 @@ theorem contMDiff_toGL {k : ℕ∞ω} :
   simpa only [Function.comp_def, SpecialLinearGroup.coe_GL_coe_matrix] using
     (isSmoothEmbedding_subtypeVal (n := n) (𝕜 := 𝕜)).contMDiff.of_le (show k ≤ ω from le_top)
 
-/-- **Maps into the special linear group.** A map into `SL(n, 𝕜)` is `C^k` at a point exactly when
-its matrix is, since the matrix inclusion is an analytic embedding. -/
+/-- *Maps into the special linear group.* A map into $`\operatorname{SL}(n, \mathbb{k})` is $`C^k`
+at a point exactly when its matrix is, since the matrix inclusion is an analytic embedding. -/
 theorem contMDiffAt_iff {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
     {f : M → SpecialLinearGroup n 𝕜} {x : M} {k : ℕ∞ω} :

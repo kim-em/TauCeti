@@ -10,32 +10,36 @@ public import TauCeti.Analysis.Matrix.Exponential.Log
 public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Analysis.Calculus.ContDiff.Star
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential coordinates on the positive-definite cone
 
 The positive-definite matrices form an open submanifold of the real vector space of Hermitian
-matrices. Over either `ℝ` or `ℂ`, the exponential is a global diffeomorphism from the Hermitian
-matrices onto this cone, with inverse the continuous-functional-calculus logarithm. These are
-the positive-factor coordinates for matrix polar decomposition.
+matrices. Over either $`\mathbb{R}` or $`\mathbb{C}`, the exponential is a global diffeomorphism
+from the Hermitian matrices onto this cone, with inverse the continuous-functional-calculus
+logarithm. These are the positive-factor coordinates for matrix polar decomposition.
 
 The manifold structure is the native structure of an open subset of a normed space. In
 particular it is induced by the Hermitian subspace with the ℓ² operator norm, independently of
-the exponential chart. To state or use `Matrix.hermitianExpDiffeomorph`, first
-`open scoped Matrix.Norms.L2Operator` and enable
-`attribute [local instance] Matrix.l2OpNormedAlgebraReal`.
-The smoothness and inverse identities come from `Matrix.contDiffOn_cfc_log`,
-`Matrix.IsHermitian.cfc_log_exp`, and `Matrix.PosDef.exp_cfc_log`.
+the exponential chart. To state or use {forward}`Matrix.hermitianExpDiffeomorph`, first
+{lit}`open scoped Matrix.Norms.L2Operator` and enable {name}`Matrix.l2OpNormedAlgebraReal` as a
+local instance.
+The smoothness and inverse identities come from {name}`Matrix.contDiffOn_cfc_log`,
+{name}`Matrix.IsHermitian.cfc_log_exp`, and {name}`Matrix.PosDef.exp_cfc_log`.
 
-The unitary group acts on the cone by conjugation: for a unitary (over `ℝ`, orthogonal) matrix `V`,
-`P ↦ V P Vᴴ` is a diffeomorphism of the cone (`Matrix.posDefUnitaryConj`), the restriction of a
-real-linear automorphism of the Hermitian matrices that preserves positive definiteness. This is the
-action on the positive factors under which the polar coordinates of
-`TauCeti.Analysis.Matrix.Polar.Diffeomorph` are equivariant.
+The unitary group acts on the cone by conjugation: for a unitary (over $`\mathbb{R}`, orthogonal)
+matrix $`V`, $`P \mapsto V P V^{\mathsf{H}}` is a diffeomorphism of the cone
+({forward}`Matrix.posDefUnitaryConj`), the restriction of a real-linear automorphism of the
+Hermitian matrices that preserves positive definiteness. This is the action on the positive factors
+under which the polar coordinates of {module -checked}`TauCeti.Analysis.Matrix.Polar.Diffeomorph`
+are equivariant.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Sections 2.3 and 2.5.
 -/
 
@@ -77,10 +81,10 @@ theorem contMDiff_coe_posDefOpens {k : ℕ∞ω} :
 
 variable (n 𝕜) in
 /-- Exponential coordinates on the positive-definite cone: a global real diffeomorphism from
-Hermitian matrices (symmetric matrices over `ℝ`), with inverse the matrix logarithm.
-The regularity order `k` can be arbitrary, including analytic. The Hermitian space carries the
-ℓ² operator norm: users should `open scoped Matrix.Norms.L2Operator` and enable
-`attribute [local instance] Matrix.l2OpNormedAlgebraReal`. -/
+Hermitian matrices (symmetric matrices over $`\mathbb{R}`), with inverse the matrix logarithm.
+The regularity order {lean}`k` can be arbitrary, including analytic. The Hermitian space carries the
+ℓ² operator norm: users should {lit}`open scoped Matrix.Norms.L2Operator` and enable
+{name}`Matrix.l2OpNormedAlgebraReal` as a local instance. -/
 def hermitianExpDiffeomorph (k : ℕ∞ω) :
     selfAdjoint (Matrix n n 𝕜) ≃ₘ^k⟮𝓘(ℝ, selfAdjoint (Matrix n n 𝕜)),
       𝓘(ℝ, selfAdjoint (Matrix n n 𝕜))⟯ posDefOpens n 𝕜 where
@@ -118,7 +122,8 @@ theorem coe_hermitianExpDiffeomorph_symm_apply (k : ℕ∞ω) (P : posDefOpens n
 
 /-! ### Unitary conjugation -/
 
-/-- Conjugation `P ↦ V P Vᴴ` of the positive-definite cone by a unitary matrix `V`. -/
+/-- Conjugation $`P \mapsto V P V^{\mathsf{H}}` of the positive-definite cone by a unitary matrix
+{lean}`V`. -/
 private def unitaryConjAux (V : unitaryGroup n 𝕜) (P : posDefOpens n 𝕜) : posDefOpens n 𝕜 :=
   ⟨⟨V * ((P : selfAdjoint (Matrix n n 𝕜)) : Matrix n n 𝕜) * star (V : Matrix n n 𝕜),
     P.val.prop.conjugate _⟩, (mem_posDefOpens _).2
@@ -143,10 +148,11 @@ private theorem unitaryConjAux_star_unitaryConjAux (V : unitaryGroup n 𝕜) (P 
   rw [mul_assoc, Unitary.coe_star_mul_self, mul_one]
 
 variable (n 𝕜) in
-/-- **Unitary conjugation of the positive-definite cone**: for a unitary matrix `V` (an orthogonal
-matrix when `𝕜 = ℝ`), `P ↦ V P Vᴴ` is a diffeomorphism of the positive-definite cone onto itself,
-whose inverse is conjugation by `Vᴴ`. It is the action of the unitary group on the positive
-factors of polar decompositions. The regularity order `k` can be arbitrary, including analytic. -/
+/-- *Unitary conjugation of the positive-definite cone*: for a unitary matrix {lean}`V` (an
+orthogonal matrix when $`\mathbb{k} = \mathbb{R}`), $`P \mapsto V P V^{\mathsf{H}}` is a
+diffeomorphism of the positive-definite cone onto itself, whose inverse is conjugation by
+$`V^{\mathsf{H}}`. It is the action of the unitary group on the positive factors of polar
+decompositions. The regularity order {lean}`k` can be arbitrary, including analytic. -/
 def posDefUnitaryConj (k : ℕ∞ω) (V : unitaryGroup n 𝕜) :
     posDefOpens n 𝕜 ≃ₘ^k⟮𝓘(ℝ, selfAdjoint (Matrix n n 𝕜)),
       𝓘(ℝ, selfAdjoint (Matrix n n 𝕜))⟯ posDefOpens n 𝕜 where
@@ -158,14 +164,14 @@ def posDefUnitaryConj (k : ℕ∞ω) (V : unitaryGroup n 𝕜) :
   contMDiff_toFun := contMDiff_unitaryConjAux V
   contMDiff_invFun := contMDiff_unitaryConjAux (star V)
 
-/-- The underlying matrix of the conjugate `V P Vᴴ`. -/
+/-- The underlying matrix of the conjugate $`V P V^{\mathsf{H}}`. -/
 @[simp]
 theorem coe_posDefUnitaryConj_apply (k : ℕ∞ω) (V : unitaryGroup n 𝕜) (P : posDefOpens n 𝕜) :
     (((posDefUnitaryConj n 𝕜 k V P : posDefOpens n 𝕜) : selfAdjoint (Matrix n n 𝕜)) :
         Matrix n n 𝕜) =
       V * ((P : selfAdjoint (Matrix n n 𝕜)) : Matrix n n 𝕜) * star (V : Matrix n n 𝕜) := (rfl)
 
-/-- The inverse of conjugation by `V` is conjugation by `Vᴴ`. -/
+/-- The inverse of conjugation by {lean}`V` is conjugation by $`V^{\mathsf{H}}`. -/
 @[simp]
 theorem posDefUnitaryConj_symm_apply (k : ℕ∞ω) (V : unitaryGroup n 𝕜) (P : posDefOpens n 𝕜) :
     (posDefUnitaryConj n 𝕜 k V).symm P = posDefUnitaryConj n 𝕜 k (star V) P := (rfl)
@@ -176,8 +182,8 @@ theorem posDefUnitaryConj_one_apply (k : ℕ∞ω) (P : posDefOpens n 𝕜) :
     posDefUnitaryConj n 𝕜 k 1 P = P :=
   Subtype.ext (Subtype.ext (by simp))
 
-/-- Conjugation is an action of the unitary group: conjugating by `V V'` is conjugating by `V'` and
-then by `V`. -/
+/-- Conjugation is an action of the unitary group: conjugating by {lean}`V * V'` is conjugating by
+{lean}`V'` and then by {lean}`V`. -/
 theorem posDefUnitaryConj_mul_apply (k : ℕ∞ω) (V V' : unitaryGroup n 𝕜) (P : posDefOpens n 𝕜) :
     posDefUnitaryConj n 𝕜 k (V * V') P = posDefUnitaryConj n 𝕜 k V (posDefUnitaryConj n 𝕜 k V' P) :=
   Subtype.ext (Subtype.ext (by simp [star_mul, mul_assoc]))

@@ -11,6 +11,8 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Stereographic balls of a unit sphere
 
@@ -34,14 +36,15 @@ open Metric Module
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {n : ℕ}
   [Fact (finrank ℝ F = n + 1)]
 
-/-- The **coordinate ball of the unit sphere centred at `-v`**: the inverse of the stereographic
-projection `stereographic' n v` from `v`, precomposed with the dilation by `2`. The dilation
-rescales the projection so that inversion in the unit sphere of the model space gives the
-antipodal chart `w ↦ -sphereBall v (-w)` on nonzero coordinates. -/
+/-- The *coordinate ball of the unit sphere centred at $`-v`*: the inverse of the stereographic
+projection {lean}`stereographic' n v` from {lean}`v`, precomposed with the dilation by $`2`. The
+dilation rescales the projection so that inversion in the unit sphere of the model space gives the
+antipodal chart {lean}`fun w : EuclideanSpace ℝ (Fin n) ↦ -sphereBall v (-w)` on nonzero
+coordinates. -/
 def sphereBall (v : sphere (0 : F) 1) (w : EuclideanSpace ℝ (Fin n)) : sphere (0 : F) 1 :=
   (stereographic' n v).symm ((2 : ℝ) • w)
 
-/-- The coordinates of a point of the ball `sphereBall v`, in the ambient space. -/
+/-- The coordinates of a point of the ball {lean}`sphereBall (n := n) v`, in the ambient space. -/
 private theorem coe_sphereBall (v : sphere (0 : F) 1) (w : EuclideanSpace ℝ (Fin n)) :
     (sphereBall v w : F) = (4 * ‖w‖ ^ 2 + 4)⁻¹ • ((8 : ℝ) •
       ((OrthonormalBasis.fromOrthogonalSpanSingleton n (ne_zero_of_mem_unit_sphere v)).repr.symm w
@@ -51,7 +54,7 @@ private theorem coe_sphereBall (v : sphere (0 : F) 1) (w : EuclideanSpace ℝ (F
     LinearIsometryEquiv.norm_map, Real.norm_ofNat, smul_add, smul_smul]
   congr 2 <;> ring
 
-/-- The ball `sphereBall v` is centred at `-v`. -/
+/-- The ball {lean}`sphereBall (n := n) v` is centred at $`-v`. -/
 @[simp]
 theorem sphereBall_zero (v : sphere (0 : F) 1) : sphereBall (n := n) v 0 = -v := by
   ext
@@ -60,8 +63,9 @@ theorem sphereBall_zero (v : sphere (0 : F) 1) : sphereBall (n := n) v 0 = -v :=
     coe_neg_sphere]
   norm_num
 
-/-- Away from its centre, the ball `sphereBall v` read through the inversion in the unit sphere is
-the antipode of the ball `sphereBall v` read through `w ↦ -w`. -/
+/-- Away from its centre, the ball {lean}`sphereBall (n := n) v` read through the inversion in the
+unit sphere is the antipode of the ball {lean}`sphereBall (n := n) v` read through $`w \mapsto -w`.
+-/
 theorem sphereBall_inversion (v : sphere (0 : F) 1) {w : EuclideanSpace ℝ (Fin n)} (hw : w ≠ 0) :
     sphereBall v (inversion 0 1 w) = -sphereBall v (-w) := by
   ext
@@ -74,8 +78,8 @@ theorem sphereBall_inversion (v : sphere (0 : F) 1) {w : EuclideanSpace ℝ (Fin
   · field_simp; ring
   · field_simp; ring
 
-/-- In stereographic coordinates, the antipode of a point with nonzero coordinate `y`
-has coordinate `-(4 / ‖y‖ ^ 2) • y`. -/
+/-- In stereographic coordinates, the antipode of a point with nonzero coordinate {lean}`y`
+has coordinate $`-(4 / \|y\|^2) \cdot y`. -/
 theorem stereographic'_symm_neg_inversion (v : sphere (0 : F) 1)
     {y : EuclideanSpace ℝ (Fin n)} (hy : y ≠ 0) :
     (stereographic' n v).symm (-(4 / ‖y‖ ^ 2) • y) = -(stereographic' n v).symm y := by
@@ -95,7 +99,7 @@ theorem stereographic'_symm_neg_inversion (v : sphere (0 : F) 1)
     norm_num
   simpa only [sphereBall, hinv, hneg] using sphereBall_inversion v hw0
 
-/-- The ball `sphereBall v` covers the sphere except the point `v`. -/
+/-- The ball {lean}`sphereBall (n := n) v` covers the sphere except the point {lean}`v`. -/
 @[simp]
 theorem range_sphereBall (v : sphere (0 : F) 1) : range (sphereBall (n := n) v) = {v}ᶜ := by
   have h2 : range (fun w : EuclideanSpace ℝ (Fin n) ↦ (2 : ℝ) • w) = univ :=
@@ -116,7 +120,7 @@ theorem isOpenEmbedding_neg_sphereBall_neg (v : sphere (0 : F) 1) :
   (Homeomorph.neg _).isOpenEmbedding.comp
     ((isOpenEmbedding_sphereBall v).comp (Homeomorph.neg _).isOpenEmbedding)
 
-/-- The ball `sphereBall v` is a `C^m` local diffeomorphism, for every `m`. -/
+/-- The ball {lean}`sphereBall (n := n) v` is a $`C^m` local diffeomorphism, for every {lean}`m`. -/
 theorem isLocalDiffeomorph_sphereBall (v : sphere (0 : F) 1) (m : ℕ∞ω) :
     IsLocalDiffeomorph (𝓡 n) (𝓡 n) m (sphereBall (n := n) v) := fun w ↦ by
   have : IsManifold (𝓡 n) m (sphere (0 : F) 1) := .of_le le_top
@@ -130,7 +134,8 @@ theorem isLocalDiffeomorph_sphereBall (v : sphere (0 : F) 1) (m : ℕ∞ω) :
   exact (δ.isLocalDiffeomorph w).comp (hg :=
     (stereographic' n v).isLocalDiffeomorphAt_symm_of_mem_maximalAtlas hchart (by simp))
 
-/-- The antipodal ball `w ↦ -sphereBall v (-w)` is a `C^m` local diffeomorphism. -/
+/-- The antipodal ball {lean}`fun w : EuclideanSpace ℝ (Fin n) ↦ -sphereBall v (-w)` is a $`C^m`
+local diffeomorphism. -/
 theorem isLocalDiffeomorph_neg_sphereBall_neg (v : sphere (0 : F) 1) (m : ℕ∞ω) :
     IsLocalDiffeomorph (𝓡 n) (𝓡 n) m fun w ↦ -sphereBall (n := n) v (-w) := fun w ↦ by
   -- The antipodal maps of the model space and of the sphere, as diffeomorphisms.

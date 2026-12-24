@@ -11,20 +11,24 @@ public import TauCeti.Geometry.Manifold.RegularValue.Scalar.Sublevel.Height
 public import TauCeti.Topology.Homeomorph.Prod
 import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 import TauCeti.Geometry.Manifold.ContMDiff.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products with a closed interval as manifolds with boundary
 
-For a boundaryless model `J` of dimension `n`, the product model `J.prod (𝓡∂ 1)` on
-`Y × Icc a b` is convenient for writing maps, but the boundary manifold construction
-uses a single half-space model. `ModelWithCorners.prodIccBandChartedSpace` gives this second
-atlas by pulling back `TauCeti.scalarRegularBandChartedSpace` for the height on `Y × ℝ`.
-In particular the inward coordinate is in slot zero, not the last slot.
+For a boundaryless model $`J` of dimension $`n`, the product model {name}`ModelWithCorners.prod`
+of $`J` with {lean}`modelWithCornersEuclideanHalfSpace 1` on
+$`Y \times \operatorname{Icc}(a, b)` is convenient for writing maps, but the boundary manifold
+construction uses a single half-space model. {forward}`ModelWithCorners.prodIccBandChartedSpace`
+gives this second atlas by pulling back {name}`TauCeti.scalarRegularBandChartedSpace` for the height
+on $`Y \times \mathbb{R}`. In particular the inward coordinate is in slot zero, not the last slot.
 
-Compose with the identity diffeomorphism `J.prodIccBandDiffeomorph` or its inverse to
-check smoothness componentwise in the product model while working with the half-space
-atlas. `J.prodIccBandBoundaryDiffeomorph` identifies the boundary manifold with `Y ⊕ Y`,
-with the lower face on the left.
+Compose with the identity diffeomorphism {forward}`ModelWithCorners.prodIccBandDiffeomorph` of $`J`
+or its inverse to check smoothness componentwise in the product model while working with the
+half-space atlas. {forward}`ModelWithCorners.prodIccBandBoundaryDiffeomorph` of $`J` identifies the
+boundary manifold with $`Y \oplus Y`, with the lower face on the left.
 -/
 
 public section
@@ -41,8 +45,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   (Y : Type*) [TopologicalSpace Y] [ChartedSpace H Y] {n : ℕ} (hn : finrank ℝ E = n)
   (a b : ℝ) [hab : Fact (a < b)] {k : ℕ∞ω}
 
-/-- The half-space atlas on `Y × [a,b]` transported by `Homeomorph.Set.preimageSnd`
-from the regular band of `Prod.snd`. Use as a local instance alongside the usual product atlas. -/
+/-- The half-space atlas on $`Y \times [a,b]` transported by {name}`Homeomorph.Set.preimageSnd` from
+the regular band of {name}`Prod.snd`. Use as a local instance alongside the usual product atlas. -/
 @[instance_reducible]
 def prodIccBandChartedSpace : ChartedSpace (EuclideanHalfSpace (n + 1)) (Y × Icc a b) :=
   letI := scalarRegularBandChartedSpace (M := Y × ℝ) (contMDiff_snd (I := J) (J := 𝓘(ℝ)))
@@ -50,7 +54,8 @@ def prodIccBandChartedSpace : ChartedSpace (EuclideanHalfSpace (n + 1)) (Y × Ic
   (Homeomorph.Set.preimageSnd (X := Y) (Icc a b)).symm.pullbackChartedSpace
 
 /-- The half-space atlas is the pullback of the regular-band atlas by the map
-`(y, t) ↦ ⟨(y, ↑t), t.property⟩`. -/
+{lean}`fun ((y, t) : Y × Icc a b) => (⟨(y, ↑t), t.property⟩ : (Prod.snd ⁻¹' Icc a b : Set (Y × ℝ)))`.
+-/
 theorem prodIccBandChartedSpace_eq :
     letI := scalarRegularBandChartedSpace (M := Y × ℝ) (contMDiff_snd (I := J) (J := 𝓘(ℝ)))
       (finrank_prod_ring hn) (isRegularValue_snd a) (isRegularValue_snd b) hab.out
@@ -70,9 +75,9 @@ theorem isManifold_prodIccBand [IsManifold J k Y] :
     (isRegularValue_snd (I := J) (M := Y) a) (isRegularValue_snd b)
     (ENat.one_le_iff_ne_zero_withTop.mpr hk) contMDiff_snd hab.out
 
-/-- The identity on points in both directions. Composition transfers `C^k` smoothness
+/-- The identity on points in both directions. Composition transfers $`C^k` smoothness
 between the transported half-space atlas and Mathlib's product structure, even before
-establishing smooth compatibility of the charts of `Y`. -/
+establishing smooth compatibility of the charts of {lean}`Y`. -/
 def prodIccBandDiffeomorph :
     letI := J.prodIccBandChartedSpace Y hn a b
     (Y × Icc a b) ≃ₘ^k⟮𝓡∂ (n + 1), J.prod (𝓡∂ 1)⟯ Y × Icc a b := by
@@ -102,8 +107,9 @@ theorem coe_prodIccBandDiffeomorph_symm :
     letI := J.prodIccBandChartedSpace Y hn a b
     ⇑(J.prodIccBandDiffeomorph Y hn a b (k := k)).symm = id := (rfl)
 
-/-- The two ends form the whole boundary for the transported half-space atlas, even
-without differentiability assumptions on `Y`. Here `⊥` and `⊤` are the heights `a` and `b`. -/
+/-- The two ends form the whole boundary for the transported half-space atlas, even without
+differentiability assumptions on {lean}`Y`. Here {lean}`(⊥ : Icc a b)` and {lean}`(⊤ : Icc a b)` are
+the heights {lean}`a` and {lean}`b`. -/
 theorem boundary_prodIccBand :
     letI := J.prodIccBandChartedSpace Y hn a b
     (𝓡∂ (n + 1)).boundary (Y × Icc a b) = univ ×ˢ ({⊥, ⊤} : Set (Icc a b)) := by
@@ -163,7 +169,7 @@ private theorem prodIccBandBoundaryEquiv_symm_apply :
     exact Subtype.ext (Prod.ext rfl ht)
 
 /-- The two endpoint inclusions into the induced boundary manifold, lower end first.
-The inverse projects to `Y` in the summand selected by the endpoint height. -/
+The inverse projects to {lean}`Y` in the summand selected by the endpoint height. -/
 def prodIccBandBoundaryDiffeomorph :
     letI := J.prodIccBandChartedSpace Y hn a b
     (Y ⊕ Y) ≃ₘ^k⟮J, 𝓡 n⟯ ↥((𝓡∂ (n + 1)).boundary (Y × Icc a b)) := by
@@ -198,14 +204,14 @@ def prodIccBandBoundaryDiffeomorph :
       (by simp [hL.frontier_eq])).congr fun x ↦ ?_
     simp [prodIccBandBoundaryEquiv_symm_apply, Set.piecewise, L]
 
-/-- The left summand is the lower face, at height `a`. -/
+/-- The left summand is the lower face, at height {lean}`a`. -/
 @[simp]
 theorem prodIccBandBoundaryDiffeomorph_inl (y : Y) :
     J.prodIccBandBoundaryDiffeomorph Y hn a b (k := k) (.inl y) =
       ⟨(y, ⊥), (J.mem_boundary_prodIccBand Y hn a b _).mpr (.inl rfl)⟩ :=
   J.prodIccBandBoundaryEquiv_inl Y hn a b y
 
-/-- The right summand is the upper face, at height `b`. -/
+/-- The right summand is the upper face, at height {lean}`b`. -/
 @[simp]
 theorem prodIccBandBoundaryDiffeomorph_inr (y : Y) :
     J.prodIccBandBoundaryDiffeomorph Y hn a b (k := k) (.inr y) =

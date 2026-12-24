@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Geometry.Manifold.Lorentzian.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentzian metrics on open submanifolds
 
-The restriction of a Lorentzian metric `g` of class `C^k` on `M` to an open submanifold `U` is
+The restriction of a Lorentzian metric $`g` of class $`C^k` on $`M` to an open submanifold $`U` is
 again Lorentzian, because restricting a nondegenerate metric keeps its signature
-(`TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_restrictOpenTangentSpace`).
+({name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.signature_restrictOpenTangentSpace`).
 
 ## Main definitions
 
-* `TauCeti.Manifold.LorentzianMetric.restrictOpenTangentSpace`: the restriction of a Lorentzian
-  metric to an open submanifold, with
-  `TauCeti.Manifold.LorentzianMetric.restrictOpenTangentSpace_apply`.
+* {forward}`TauCeti.Manifold.LorentzianMetric.restrictOpenTangentSpace`: the restriction of a
+  Lorentzian metric to an open submanifold, with
+  {forward}`TauCeti.Manifold.LorentzianMetric.restrictOpenTangentSpace_apply`.
 
 ## Main results
 
-* `TauCeti.Manifold.LorentzianMetric.apply_mfderiv_subtype_val`: the inclusion of an open
+* {forward}`TauCeti.Manifold.LorentzianMetric.apply_mfderiv_subtype_val`: the inclusion of an open
   submanifold pulls the metric back to its restriction.
 -/
 
@@ -40,9 +43,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {k : ℕ∞ω}
 
-/-- The restriction of a Lorentzian metric of class `C^k` to an open submanifold `U`: at `x ∈ U`
-it pairs tangent vectors as the ambient metric does, through the canonical identification of
-`T_x U` with `T_x M`. -/
+/-- The restriction of a Lorentzian metric of class $`C^k` to an open submanifold {lean}`U`: at
+$`x \in U` it pairs tangent vectors as the ambient metric does, through the canonical identification
+of $`T_x U` with $`T_x M`. -/
 def restrictOpenTangentSpace (g : LorentzianMetric I M k) (U : Opens M) :
     LorentzianMetric I U k :=
   ⟨g.val.restrictOpenTangentSpace U, by
@@ -68,9 +71,9 @@ theorem restrictOpenTangentSpace_apply (g : LorentzianMetric I M k) (U : Opens M
   rw [← val_apply, val_restrictOpenTangentSpace,
     ContMDiffNondegenerateMetric.restrictOpenTangentSpace_apply, val_apply]
 
-/-- The inclusion of an open submanifold `U` pulls `g` back to its restriction to `U`; this is
-`TauCeti.Manifold.ContMDiffNondegenerateMetric.apply_mfderiv_subtype_val` for Lorentzian
-metrics. -/
+/-- The inclusion of an open submanifold {lean}`U` pulls {lean}`g` back to its restriction to
+{lean}`U`; this is {name}`TauCeti.Manifold.ContMDiffNondegenerateMetric.apply_mfderiv_subtype_val`
+for Lorentzian metrics. -/
 theorem apply_mfderiv_subtype_val (g : LorentzianMetric I M k) (U : Opens M) (x : U)
     (v w : TangentSpace I x) :
     g x (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) =

@@ -7,31 +7,36 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing local diffeomorphisms with diffeomorphisms
 
-Precomposing or postcomposing a map with a `C^n` diffeomorphism preserves and reflects being a
-`C^m` local diffeomorphism (`m ≤ n`), at a point, on a set, or globally. These equivalences mirror
-Mathlib's `Diffeomorph.contMDiffAt_comp_diffeomorph_iff` family and require neither `IsManifold`
-nor boundarylessness hypotheses.
+Precomposing or postcomposing a map with a $`C^n` diffeomorphism preserves and reflects being a
+$`C^m` local diffeomorphism ($`m \le n`), at a point, on a set, or globally. These equivalences
+mirror Mathlib's {name}`Diffeomorph.contMDiffAt_comp_diffeomorph_iff` family and require neither
+{name}`IsManifold` nor boundarylessness hypotheses.
 
 ## Main results
 
-* `Diffeomorph.isLocalDiffeomorph_of_le`: a `C^n` diffeomorphism is a `C^m` local diffeomorphism
-  for `m ≤ n`.
-* `Diffeomorph.isLocalDiffeomorphAt_comp_diffeomorph_iff`,
-  `Diffeomorph.isLocalDiffeomorphOn_comp_diffeomorph_iff`,
-  `Diffeomorph.isLocalDiffeomorph_comp_diffeomorph_iff`: precomposing with a diffeomorphism.
-* `Diffeomorph.isLocalDiffeomorphAt_diffeomorph_comp_iff`,
-  `Diffeomorph.isLocalDiffeomorphOn_diffeomorph_comp_iff`,
-  `Diffeomorph.isLocalDiffeomorph_diffeomorph_comp_iff`: postcomposing with a diffeomorphism.
-* `IsLocalDiffeomorphAt.of_comp_diffeomorph_eq`: transporting `IsLocalDiffeomorphAt` along an
-  intertwining equation `f ∘ e₁ = e₂ ∘ g` with diffeomorphisms `e₁`, `e₂`.
+* {forward}`Diffeomorph.isLocalDiffeomorph_of_le`: a $`C^n` diffeomorphism is a $`C^m` local
+  diffeomorphism for $`m \le n`.
+* {forward}`Diffeomorph.isLocalDiffeomorphAt_comp_diffeomorph_iff`,
+  {forward}`Diffeomorph.isLocalDiffeomorphOn_comp_diffeomorph_iff`,
+  {forward}`Diffeomorph.isLocalDiffeomorph_comp_diffeomorph_iff`: precomposing with a
+  diffeomorphism.
+* {forward}`Diffeomorph.isLocalDiffeomorphAt_diffeomorph_comp_iff`,
+  {forward}`Diffeomorph.isLocalDiffeomorphOn_diffeomorph_comp_iff`,
+  {forward}`Diffeomorph.isLocalDiffeomorph_diffeomorph_comp_iff`: postcomposing with a
+  diffeomorphism.
+* {forward}`IsLocalDiffeomorphAt.of_comp_diffeomorph_eq`: transporting {name}`IsLocalDiffeomorphAt`
+  along an intertwining equation $`f \circ e_1 = e_2 \circ g` with diffeomorphisms $`e_1`, $`e_2`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 2.
 -/
 
@@ -54,13 +59,14 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
   {n m : ℕ∞ω}
 
-/-- A `C^n` diffeomorphism is a `C^m` local diffeomorphism for every `m ≤ n`. -/
+/-- A $`C^n` diffeomorphism is a $`C^m` local diffeomorphism for every $`m \le n`. -/
 theorem isLocalDiffeomorph_of_le (h : M ≃ₘ^n⟮I, J⟯ N) (hm : m ≤ n) :
     IsLocalDiffeomorph I J m h :=
   h.isLocalDiffeomorph.of_le hm
 
-/-- Precomposing a map with a `C^n` diffeomorphism `h` is a `C^m` local diffeomorphism at `x`,
-for `m ≤ n`, if and only if the map is a `C^m` local diffeomorphism at `h x`. -/
+/-- Precomposing a map with a $`C^n` diffeomorphism {lean}`h` is a $`C^m` local diffeomorphism at
+{lean}`x`, for $`m \le n`, if and only if the map is a $`C^m` local diffeomorphism at {lean}`h x`.
+-/
 @[simp]
 theorem isLocalDiffeomorphAt_comp_diffeomorph_iff (h : M ≃ₘ^n⟮I, J⟯ N) {f : N → P} {x : M}
     (hm : m ≤ n) :
@@ -72,8 +78,9 @@ theorem isLocalDiffeomorphAt_comp_diffeomorph_iff (h : M ≃ₘ^n⟮I, J⟯ N) {
   have heq : (f ∘ ⇑h) ∘ ⇑h.symm = f := funext fun y ↦ congrArg f (h.apply_symm_apply y)
   rwa [heq] at hcomp
 
-/-- Precomposing a map with a `C^n` diffeomorphism `h` is a `C^m` local diffeomorphism on `s`,
-for `m ≤ n`, if and only if the map is a `C^m` local diffeomorphism on `h.symm ⁻¹' s`. -/
+/-- Precomposing a map with a $`C^n` diffeomorphism {lean}`h` is a $`C^m` local diffeomorphism on
+{lean}`s`, for $`m \le n`, if and only if the map is a $`C^m` local diffeomorphism on
+{lean}`h.symm ⁻¹' s`. -/
 @[simp]
 theorem isLocalDiffeomorphOn_comp_diffeomorph_iff (h : M ≃ₘ^n⟮I, J⟯ N) {f : N → P} {s : Set M}
     (hm : m ≤ n) :
@@ -87,15 +94,15 @@ theorem isLocalDiffeomorphOn_comp_diffeomorph_iff (h : M ≃ₘ^n⟮I, J⟯ N) {
     exact (h.isLocalDiffeomorphAt_comp_diffeomorph_iff (f := f) (x := x) hm).2
       (hf ⟨h x, by simpa only [mem_preimage, h.symm_apply_apply] using hx⟩)
 
-/-- Precomposing a map with a `C^n` diffeomorphism `h` is a `C^m` local diffeomorphism, for
-`m ≤ n`, if and only if the map is a `C^m` local diffeomorphism. -/
+/-- Precomposing a map with a $`C^n` diffeomorphism {lean}`h` is a $`C^m` local diffeomorphism, for
+$`m \le n`, if and only if the map is a $`C^m` local diffeomorphism. -/
 @[simp]
 theorem isLocalDiffeomorph_comp_diffeomorph_iff (h : M ≃ₘ^n⟮I, J⟯ N) {f : N → P} (hm : m ≤ n) :
     IsLocalDiffeomorph I K m (f ∘ h) ↔ IsLocalDiffeomorph J K m f :=
   h.toEquiv.forall_congr fun _ ↦ h.isLocalDiffeomorphAt_comp_diffeomorph_iff hm
 
-/-- Postcomposing a map with a `C^n` diffeomorphism `h` is a `C^m` local diffeomorphism at `x`,
-for `m ≤ n`, if and only if the map is a `C^m` local diffeomorphism at `x`. -/
+/-- Postcomposing a map with a $`C^n` diffeomorphism {lean}`h` is a $`C^m` local diffeomorphism at
+{lean}`x`, for $`m \le n`, if and only if the map is a $`C^m` local diffeomorphism at {lean}`x`. -/
 @[simp]
 theorem isLocalDiffeomorphAt_diffeomorph_comp_iff (h : M ≃ₘ^n⟮I, J⟯ N) {f : P → M} (hm : m ≤ n)
     {x : P} :
@@ -105,23 +112,23 @@ theorem isLocalDiffeomorphAt_diffeomorph_comp_iff (h : M ≃ₘ^n⟮I, J⟯ N) {
   have heq : ⇑h.symm ∘ (⇑h ∘ f) = f := funext fun y ↦ h.symm_apply_apply (f y)
   rwa [heq] at hcomp
 
-/-- Postcomposing a map with a `C^n` diffeomorphism `h` is a `C^m` local diffeomorphism on `s`,
-for `m ≤ n`, if and only if the map is a `C^m` local diffeomorphism on `s`. -/
+/-- Postcomposing a map with a $`C^n` diffeomorphism {lean}`h` is a $`C^m` local diffeomorphism on
+{lean}`s`, for $`m \le n`, if and only if the map is a $`C^m` local diffeomorphism on {lean}`s`. -/
 @[simp]
 theorem isLocalDiffeomorphOn_diffeomorph_comp_iff (h : M ≃ₘ^n⟮I, J⟯ N) {f : P → M} (hm : m ≤ n)
     {s : Set P} :
     IsLocalDiffeomorphOn K J m (h ∘ f) s ↔ IsLocalDiffeomorphOn K I m f s :=
   forall_congr' fun _ ↦ h.isLocalDiffeomorphAt_diffeomorph_comp_iff hm
 
-/-- Postcomposing a map with a `C^n` diffeomorphism `h` is a `C^m` local diffeomorphism, for
-`m ≤ n`, if and only if the map is a `C^m` local diffeomorphism. -/
+/-- Postcomposing a map with a $`C^n` diffeomorphism {lean}`h` is a $`C^m` local diffeomorphism, for
+$`m \le n`, if and only if the map is a $`C^m` local diffeomorphism. -/
 @[simp]
 theorem isLocalDiffeomorph_diffeomorph_comp_iff (h : M ≃ₘ^n⟮I, J⟯ N) {f : P → M} (hm : m ≤ n) :
     IsLocalDiffeomorph K J m (h ∘ f) ↔ IsLocalDiffeomorph K I m f :=
   forall_congr' fun _ ↦ h.isLocalDiffeomorphAt_diffeomorph_comp_iff hm
 
-/-- Transporting `IsLocalDiffeomorphAt` along an intertwining equation `f ∘ e₁ = e₂ ∘ g` with `C^n`
-diffeomorphisms `e₁`, `e₂` (`m ≤ n`). -/
+/-- Transporting {name}`IsLocalDiffeomorphAt` along an intertwining equation
+$`f \circ e_1 = e_2 \circ g` with $`C^n` diffeomorphisms {lean}`e₁`, {lean}`e₂` ($`m \le n`). -/
 theorem _root_.IsLocalDiffeomorphAt.of_comp_diffeomorph_eq
     {E'' : Type*} [NormedAddCommGroup E''] [NormedSpace 𝕜 E'']
     {H''' : Type*} [TopologicalSpace H'''] {K' : ModelWithCorners 𝕜 E'' H'''}

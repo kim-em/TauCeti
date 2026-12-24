@@ -9,15 +9,17 @@ public import TauCeti.Geometry.Manifold.Instances.Sphere.TwoDisc.Cylinder
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.IntervalChart
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Attaching
 
+set_option doc.verso true
+
 /-!
 # Comparing the two-disc sphere complement with a mapping-torus interval cut
 
-The complement of two supplied smooth discs in an `(m + 1)`-sphere maps diffeomorphically to the
-native smooth mapping-torus region over `(0,1)`. Both original collars keep their exact linear
-time coordinates, at times `k * s` and `1 - k * s` inside the cut. For an arbitrary angular
-attaching diffeomorphism `g`, the constructed monodromy satisfies the quotient identity
-`[1 + t, θ₁ z] = [t, θ₀ (g z)]`. The quotient and its smooth interval chart are the native
-mapping-torus APIs.
+The complement of two supplied smooth discs in an $`(m + 1)`-sphere maps diffeomorphically to the
+native smooth mapping-torus region over $`(0,1)`. Both original collars keep their exact linear time
+coordinates, at times $`k \cdot s` and $`1 - k \cdot s` inside the cut. For an arbitrary angular
+attaching diffeomorphism $`g`, the constructed monodromy satisfies the quotient identity
+$`[1 + t, \theta_1(z)] = [t, \theta_0(g(z))]`. The quotient and its smooth interval chart are the
+native mapping-torus APIs.
 
 The collar comparison and angular attaching-monodromy construction are adapted from
 [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture), with

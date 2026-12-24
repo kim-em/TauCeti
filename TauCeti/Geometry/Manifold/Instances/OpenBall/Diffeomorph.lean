@@ -15,33 +15,37 @@ import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 import TauCeti.Geometry.Manifold.Diffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open unit ball is diffeomorphic to the whole space
 
-The open unit ball of a real inner product space `F` is an open subset of `F`, hence a manifold
-modelled on `F`. It is diffeomorphic to `F` itself, by `v ↦ v / √(1 - ‖v‖²)`, with inverse
-`v ↦ v / √(1 + ‖v‖²)`. This is Mathlib's `OpenPartialHomeomorph.univUnitBall`, read as a
-diffeomorphism of manifolds.
+The open unit ball of a real inner product space $`F` is an open subset of $`F`, hence a manifold
+modelled on $`F`. It is diffeomorphic to $`F` itself, by $`v \mapsto v / \sqrt{1 - \|v\|^2}`, with
+inverse $`v \mapsto v / \sqrt{1 + \|v\|^2}`. This is Mathlib's
+{name}`OpenPartialHomeomorph.univUnitBall`, read as a diffeomorphism of manifolds.
 
-In particular, a subset of a manifold that is the image of a smooth embedding of `ℝᵏ` is also the
-image of a smooth embedding of the open unit disc of `ℝᵏ`. Conversely, every interior point of a
-finite-dimensional smooth real manifold has arbitrarily small open neighbourhoods diffeomorphic to
-the whole model vector space, sending the point to `0`.
+In particular, a subset of a manifold that is the image of a smooth embedding of $`\mathbb{R}^k` is
+also the image of a smooth embedding of the open unit disc of $`\mathbb{R}^k`. Conversely, every
+interior point of a finite-dimensional smooth real manifold has arbitrarily small open
+neighbourhoods diffeomorphic to the whole model vector space, sending the point to $`0`.
 
 ## Main definitions
 
-* `TauCeti.unitBallDiffeomorph`: the diffeomorphism between the open unit ball and the whole space.
+* {forward}`TauCeti.unitBallDiffeomorph`: the diffeomorphism between the open unit ball and the
+  whole space.
 
 ## Main results
 
-* `TauCeti.exists_isSmoothEmbedding_unitBall`: the image of a smooth embedding of a real vector
-  space of dimension `k` is the image of a smooth embedding of the open unit disc of `ℝᵏ`, with
-  the centre going to the image of `0`.
-* `TauCeti.exists_diffeomorph_opens_of_isInteriorPoint` and `TauCeti.exists_diffeomorph_opens`:
-  every interior point (hence every point of a boundaryless manifold) has an open neighbourhood
-  inside any given neighbourhood that is smoothly diffeomorphic to the whole model vector space,
-  sending the point to `0`.
+* {forward}`TauCeti.exists_isSmoothEmbedding_unitBall`: the image of a smooth embedding of a real
+  vector space of dimension $`k` is the image of a smooth embedding of the open unit disc of
+  $`\mathbb{R}^k`, with the centre going to the image of $`0`.
+* {forward}`TauCeti.exists_diffeomorph_opens_of_isInteriorPoint` and
+  {forward}`TauCeti.exists_diffeomorph_opens`: every interior point (hence every point of a
+  boundaryless manifold) has an open neighbourhood inside any given neighbourhood that is smoothly
+  diffeomorphic to the whole model vector space, sending the point to $`0`.
 -/
 
 public section
@@ -55,8 +59,8 @@ namespace TauCeti
 
 variable (F : Type*) [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The open unit ball is diffeomorphic to the whole space**, by `v ↦ v / √(1 - ‖v‖²)`, with
-inverse `v ↦ v / √(1 + ‖v‖²)`. -/
+/-- *The open unit ball is diffeomorphic to the whole space*, by
+$`v \mapsto v / \sqrt{1 - \|v\|^2}`, with inverse $`v \mapsto v / \sqrt{1 + \|v\|^2}`. -/
 def unitBallDiffeomorph : unitBallOpens F ≃ₘ^∞⟮𝓘(ℝ, F), 𝓘(ℝ, F)⟯ F where
   toFun v := univUnitBall.symm v
   invFun v := ⟨univUnitBall v, by
@@ -73,26 +77,27 @@ def unitBallDiffeomorph : unitBallOpens F ≃ₘ^∞⟮𝓘(ℝ, F), 𝓘(ℝ, F
 
 variable {F}
 
-/-- The diffeomorphism from the open unit ball to the whole space is `univUnitBall.symm`. -/
+/-- The diffeomorphism from the open unit ball to the whole space is
+{lean}`(univUnitBall : OpenPartialHomeomorph F F).symm`. -/
 theorem unitBallDiffeomorph_apply (v : unitBallOpens F) :
     unitBallDiffeomorph F v = univUnitBall.symm (v : F) := by
   rw [unitBallDiffeomorph]
   rfl
 
-/-- The inverse diffeomorphism is `univUnitBall`. -/
+/-- The inverse diffeomorphism is {name}`univUnitBall`. -/
 theorem coe_unitBallDiffeomorph_symm_apply (v : F) :
     ((unitBallDiffeomorph F).symm v : F) = univUnitBall v := by
   rw [unitBallDiffeomorph]
   rfl
 
-/-- The centre of the ball goes to `0`. -/
+/-- The centre of the ball goes to $`0`. -/
 @[simp]
 theorem unitBallDiffeomorph_zero :
     unitBallDiffeomorph F ⟨0, zero_mem_unitBallOpens _⟩ = 0 := by
   rw [unitBallDiffeomorph_apply, univUnitBall_symm_apply_zero]
 
 /-- The norm of the radial diffeomorphism is the original radius divided by
-`sqrt (1 - r²)`. -/
+$`\operatorname{sqrt}(1 - r^2)`. -/
 theorem norm_unitBallDiffeomorph (p : unitBallOpens F) :
     ‖unitBallDiffeomorph F p‖ = ‖(p : F)‖ / Real.sqrt (1 - ‖(p : F)‖ ^ 2) := by
   have hp : ‖(p : F)‖ < 1 := mem_unitBallOpens.1 p.property
@@ -113,9 +118,9 @@ theorem coe_unitBallDiffeomorph_symm_linearIsometryEquiv_unitBallDiffeomorph (R 
     ← TauCeti.coe_unitBallDiffeomorph_symm_apply, Diffeomorph.symm_apply_apply]
 
 
-/-- **Discs instead of vector spaces.** The image of a smooth embedding `ι` of a real vector space
-`V` of dimension `k` is also the image of a smooth embedding of the open unit disc of `ℝᵏ`, which
-sends the centre to `ι 0`. -/
+/-- *Discs instead of vector spaces.* The image of a smooth embedding {lean}`ι` of a real vector
+space {lean}`V` of dimension {lean}`k` is also the image of a smooth embedding of the open unit disc
+of $`\mathbb{R}^k`, which sends the centre to {lean}`ι 0`. -/
 theorem exists_isSmoothEmbedding_unitBall {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] {k : ℕ} (hk : Module.finrank ℝ V = k)
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
@@ -132,9 +137,10 @@ theorem exists_isSmoothEmbedding_unitBall {V : Type*} [NormedAddCommGroup V] [No
   · exact (e.surjective.comp (unitBallDiffeomorph _).toHomeomorph.surjective).range_comp ι
   · simp
 
-/-- Given an open subset `V` of a finite-dimensional real normed space `E` and `y₀ ∈ V`, there is a
-smooth affine diffeomorphism `T : E ≃ₘ^∞ F` onto `F = EuclideanSpace ℝ (Fin (finrank ℝ E))` sending
-`y₀` to `0` and pulling back the open unit ball inside `V`. -/
+/-- Given an open subset {lean}`V` of a finite-dimensional real normed space {lean}`E` and
+$`y_0 \in V`, there is a smooth affine diffeomorphism $`T : E \simeq_{\mathrm{m}}^{\infty} F` onto
+$`F` = {lean}`EuclideanSpace ℝ (Fin (Module.finrank ℝ E))` sending {lean}`y₀` to $`0` and pulling
+back the open unit ball inside {lean}`V`. -/
 private theorem exists_diffeomorph_unitBallOpens_subset
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {V : Set E} (hV : IsOpen V) {y₀ : E} (hy₀ : y₀ ∈ V) :
@@ -158,10 +164,11 @@ private theorem exists_diffeomorph_unitBallOpens_subset
     simpa [norm_smul, abs_of_pos hr, mul_inv_cancel_left₀ hr.ne'] using hrT
   simpa only [mem_preimage, T₁.symm_apply_apply] using hr_sub (mem_ball_zero_iff.2 hnorm)
 
-/-- **Every interior point has a coordinate neighbourhood diffeomorphic to the whole model space.**
-Inside any neighbourhood `U` of an interior point `x₀` of a finite-dimensional `C^∞` real manifold,
-there exist an open subset `W ⊆ U` containing `x₀` and a smooth diffeomorphism `Ψ : W ≃ₘ^∞ E` onto
-the entire model vector space `E` sending `x₀` to `0`. -/
+/-- *Every interior point has a coordinate neighbourhood diffeomorphic to the whole model space.*
+Inside any neighbourhood {lean}`U` of an interior point {lean}`x₀` of a finite-dimensional
+$`C^{\infty}` real manifold, there exist an open subset $`W \subseteq U` containing {lean}`x₀` and a
+smooth diffeomorphism $`\Psi : W \simeq_{\mathrm{m}}^{\infty} E` onto the entire model vector space
+{lean}`E` sending {lean}`x₀` to $`0`. -/
 theorem exists_diffeomorph_opens_of_isInteriorPoint
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
@@ -208,8 +215,8 @@ theorem exists_diffeomorph_opens_of_isInteriorPoint
       Subtype.ext (by simp [φ₁, hT_x₀])
     simp [h0]
 
-/-- **Every point of a boundaryless manifold has a coordinate neighbourhood diffeomorphic to the
-whole model space.** -/
+/-- *Every point of a boundaryless manifold has a coordinate neighbourhood diffeomorphic to the
+whole model space.* -/
 theorem exists_diffeomorph_opens
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}

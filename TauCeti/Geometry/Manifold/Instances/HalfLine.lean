@@ -7,20 +7,24 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed and open half-lines
 
 This file collects the elementary geometry of the one-dimensional closed half-line
-`EuclideanHalfSpace 1` (`[0, ∞)`) and its open interior `(0, ∞)`
-(`⟨Set.Ioi 0, isOpen_Ioi⟩ : TopologicalSpace.Opens ℝ`):
+{lean}`EuclideanHalfSpace 1` ($`[0, \infty)`) and its open interior $`(0, \infty)`
+({lean}`⟨Set.Ioi 0, isOpen_Ioi⟩ : TopologicalSpace.Opens ℝ`):
 
-* `TauCeti.EuclideanHalfSpace.normalRay`: the inward normal ray `ℝ → EuclideanHalfSpace 1`,
-  sending `r` to the point with zeroth coordinate `max r 0`, and its smoothness on `Ici 0`
-  (`TauCeti.EuclideanHalfSpace.contMDiffOn_normalRay`) and along nonnegative `C^k` functions
-  (`ContMDiff.normalRay`).
-* `TauCeti.openHalfLineInclusion`, `TauCeti.contMDiff_openHalfLineInclusion`: the smooth inclusion
-  of `(0, ∞)` into `EuclideanHalfSpace 1`.
+* {forward}`TauCeti.EuclideanHalfSpace.normalRay`: the inward normal ray
+  {lean}`ℝ → EuclideanHalfSpace 1`, sending $`r` to the point with zeroth coordinate
+  {forward_lean}`max r 0`, and its smoothness on {lean}`Set.Ici (0 : ℝ)`
+  ({forward}`TauCeti.EuclideanHalfSpace.contMDiffOn_normalRay`) and along nonnegative $`C^k`
+  functions ({forward}`ContMDiff.normalRay`).
+* {forward}`TauCeti.openHalfLineInclusion`, {forward}`TauCeti.contMDiff_openHalfLineInclusion`: the
+  smooth inclusion of $`(0, \infty)` into {lean}`EuclideanHalfSpace 1`.
 -/
 
 public section
@@ -35,10 +39,11 @@ namespace TauCeti
 namespace EuclideanHalfSpace
 
 /-- The inward normal ray of the one-dimensional half-space model: the point of
-`EuclideanHalfSpace 1` at normal distance `r` from the boundary, for `r ≤ 0` the origin.
+{lean}`EuclideanHalfSpace 1` at normal distance {lean}`r` from the boundary, for $`r \le 0` the
+origin.
 
-Truncating at `0` is what makes the ray a globally defined continuous map on `ℝ`; it is used
-only for `0 ≤ r`, where `normalRay_normalCoord` inverts it. -/
+Truncating at $`0` is what makes the ray a globally defined continuous map on $`\mathbb{R}`; it is
+used only for $`0 \le r`, where {forward}`normalRay_normalCoord` inverts it. -/
 def normalRay (r : ℝ) : EuclideanHalfSpace 1 := ⟨toLp 2 fun _ ↦ max r 0, le_max_right r 0⟩
 
 /-- The normal coordinate of a point of the normal ray. -/
@@ -69,8 +74,9 @@ theorem normalRay_normalCoord (t : EuclideanHalfSpace 1) : normalRay (t.val 0) =
   rw [Subsingleton.elim i 0]
   simp [normalRay, max_eq_left t.property]
 
-/-- `normalRay` agrees on all reals with the totalized inverse `(𝓡∂ 1).symm` (which clips
-negative coordinates to zero), and is a genuine inverse of `𝓡∂ 1` on the nonnegative reals. -/
+/-- {name}`normalRay` agrees on all reals with the totalized inverse {lean}`(𝓡∂ 1).symm` (which
+clips negative coordinates to zero), and is a genuine inverse of $`\mathcal{R}\partial 1` on the
+nonnegative reals. -/
 theorem normalRay_eq_symm (r : ℝ) :
     normalRay r = (𝓡∂ 1).symm ((PiLp.equivOfUnique 2 ℝ fun _ : Fin 1 ↦ ℝ).symm r) := by
   refine _root_.EuclideanHalfSpace.ext _ _ ?_
@@ -78,7 +84,8 @@ theorem normalRay_eq_symm (r : ℝ) :
   rw [Subsingleton.elim i 0]
   simp [modelWithCornersEuclideanHalfSpace_symm_apply]
 
-/-- The normal coordinate `t ↦ t.val 0` on the one-dimensional half-space model is `C^k`. -/
+/-- The normal coordinate {lean}`fun t : EuclideanHalfSpace 1 ↦ t.val 0` on the one-dimensional
+half-space model is $`C^k`. -/
 theorem contMDiff_val_zero {k : WithTop ℕ∞} :
     ContMDiff (𝓡∂ 1) 𝓘(ℝ) k (fun t : EuclideanHalfSpace 1 ↦ t.val 0) :=
   ((EuclideanSpace.proj (𝕜 := ℝ) (ι := Fin 1) 0).contDiff.contMDiff.comp
@@ -89,7 +96,7 @@ theorem continuous_normalRay : Continuous normalRay := by
   refine Continuous.subtype_mk ?_ _
   fun_prop
 
-/-- The normal ray along a nonnegative `C^k` function is `C^k` into the one-dimensional
+/-- The normal ray along a nonnegative $`C^k` function is $`C^k` into the one-dimensional
 half-space model. -/
 theorem _root_.ContMDiff.normalRay {E' H' M : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M]
@@ -110,7 +117,7 @@ theorem eq_zero_iff {t : EuclideanHalfSpace 1} : t = 0 ↔ t.val 0 = 0 := by
   refine ⟨fun h ↦ by rw [h]; rfl, fun h ↦ ?_⟩
   rw [← normalRay_normalCoord t, h, normalRay_zero]
 
-/-- The normal ray is `C^k` on the nonnegative reals, where it is the inverse of the model with
+/-- The normal ray is $`C^k` on the nonnegative reals, where it is the inverse of the model with
 corners of the half-line. -/
 theorem contMDiffOn_normalRay {k : WithTop ℕ∞} :
     ContMDiffOn 𝓘(ℝ) (𝓡∂ 1) k normalRay (Ici 0) := by
@@ -122,12 +129,13 @@ theorem contMDiffOn_normalRay {k : WithTop ℕ∞} :
 
 end EuclideanHalfSpace
 
-/-- Inclusion of the open half-line `(0, ∞)` into the closed half-line `EuclideanHalfSpace 1`. -/
+/-- Inclusion of the open half-line $`(0, \infty)` into the closed half-line
+{lean}`EuclideanHalfSpace 1`. -/
 def openHalfLineInclusion (y : (⟨Ioi 0, isOpen_Ioi⟩ : TopologicalSpace.Opens ℝ)) :
     EuclideanHalfSpace 1 :=
   EuclideanHalfSpace.normalRay y.val
 
-/-- The `0`-th coordinate of `openHalfLineInclusion y` is `y`. -/
+/-- The $`0`-th coordinate of {lean}`openHalfLineInclusion y` is {lean}`y`. -/
 @[simp]
 theorem coe_openHalfLineInclusion_apply
     (y : (⟨Ioi 0, isOpen_Ioi⟩ : TopologicalSpace.Opens ℝ)) :
@@ -135,7 +143,8 @@ theorem coe_openHalfLineInclusion_apply
   rw [openHalfLineInclusion, EuclideanHalfSpace.normalRay_coe_apply,
     max_eq_left (Set.mem_Ioi.mp y.property).le]
 
-/-- The inclusion `(0, ∞) → [0, ∞)` is smooth with respect to `𝓘(ℝ, ℝ)` and `𝓡∂ 1`. -/
+/-- The inclusion $`(0, \infty) \to [0, \infty)` is smooth with respect to
+$`\mathcal{I}(\mathbb{R}, \mathbb{R})` and $`\mathcal{R}\partial 1`. -/
 theorem contMDiff_openHalfLineInclusion :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 1) ∞ openHalfLineInclusion :=
   contMDiff_subtypeVal.normalRay fun y ↦ (Set.mem_Ioi.mp y.property).le

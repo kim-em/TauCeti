@@ -8,60 +8,68 @@ module
 public import Mathlib.Topology.UniformSpace.UniformApproximation
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.ContinuousSMul
 public import TauCeti.Topology.Compactification.OnePoint.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrizing maps of the Riemann sphere by Möbius transformations
 
-The group `PSL(2, 𝕜)` of Möbius transformations acts on maps `u` out of the projective line
-`OnePoint 𝕜` by precomposition, `(u, g) ↦ u ∘ (g • ·)`. For `𝕜 = ℂ` this is the action of the
+The group $`\operatorname{PSL}(2, \mathbb{k})` of Möbius transformations acts on maps $`u` out of
+the projective line {forward_lean}`OnePoint 𝕜` by precomposition,
+$`(u, g) \mapsto u \circ (g \cdot \cdot)`. For $`\mathbb{k} = \mathbb{C}` this is the action of the
 automorphism group of the Riemann sphere on parametrized spheres, whose quotient is the space of
-unparametrized spheres. This file proves the two properties of this action that make such a
-quotient well behaved: it is free on maps with an injective point, and proper on nonconstant maps.
+unparametrized spheres. This file proves the two properties of this action that make such a quotient
+well behaved: it is free on maps with an injective point, and proper on nonconstant maps.
 
 ## Properness and freeness of the reparametrization action
 
-The properness rests on the way a sequence of Möbius transformations `g n` can leave every
-compact subset of `PSL(2, 𝕜)`: a subsequence converges to a constant `b` away from one point
-`a`, even along moving points (`OnePoint.exists_tendsto_psl_smul_of_tendsto_cocompact`).
-Let `u n → u₀` continuously, that is `u n y' → u₀ y` as `n → ∞` and `y' → y` jointly, and let
-`u n ∘ (g n • ·) → v₀` pointwise, with `v₀` continuous and nonconstant. If the `g n` escaped to
-infinity, the maps `u n ∘ (g n • ·)` would converge to the constant `u₀ b` away from `a`, so `v₀`
-would be constant. Hence a subsequence of `g n` converges, to some `g₀` with
-`v₀ = u₀ ∘ (g₀ • ·)` (`OnePoint.exists_tendsto_psl_of_tendsto`). Uniform convergence `u n → u₀`
-with `u₀` continuous implies continuous convergence, and uniform convergence of the
-reparametrizations makes `v₀` continuous (`OnePoint.exists_tendsto_psl_of_tendstoUniformly`).
-This is the properness of `(u, g) ↦ (u, u ∘ (g • ·))` on nonconstant maps, in the sequential
-form, for `C⁰` convergence; convergence in finer topologies, such as the `C^∞` topology on
+The properness rests on the way a sequence of Möbius transformations $`g n` can leave every compact
+subset of $`\operatorname{PSL}(2, \mathbb{k})`: a subsequence converges to a constant $`b` away from
+one point $`a`, even along moving points
+({name}`OnePoint.exists_tendsto_psl_smul_of_tendsto_cocompact`). Let $`u n \to u_0` continuously,
+that is $`u n y' \to u_0 y` as $`n \to \infty` and $`y' \to y` jointly, and let
+$`u n \circ (g n \cdot \cdot) \to v_0` pointwise, with $`v_0` continuous and nonconstant. If the
+$`g n` escaped to infinity, the maps $`u n \circ (g n \cdot \cdot)` would converge to the constant
+$`u_0 b` away from $`a`, so $`v_0` would be constant. Hence a subsequence of $`g n` converges, to
+some $`g_0` with $`v_0 = u_0 \circ (g_0 \cdot \cdot)`
+({forward}`OnePoint.exists_tendsto_psl_of_tendsto`). Uniform convergence $`u n \to u_0` with $`u_0`
+continuous implies continuous convergence, and uniform convergence of the reparametrizations makes
+$`v_0` continuous ({forward}`OnePoint.exists_tendsto_psl_of_tendstoUniformly`). This is the
+properness of $`(u, g) \mapsto (u, u \circ (g \cdot \cdot))` on nonconstant maps, in the sequential
+form, for $`C^0` convergence; convergence in finer topologies, such as the $`C^{\infty}` topology on
 smooth maps, implies it.
 
-A point `z` is an *injective point* of `u` when `u` is injective near `z` and no other point has
-the same image. For a `C¹` map between manifolds over `ℝ` or `ℂ` with injective derivative at
-`z`, such as a pseudoholomorphic map with nonvanishing derivative, the first condition holds
-automatically (`ContMDiffAt.exists_mem_nhds_injOn`). If `u ∘ (g • ·) = u` and `z` is an injective
-point, then `g` fixes `z`, hence fixes every point near `z`, hence fixes three distinct points,
-so `g = 1` (`Matrix.ProjectiveSpecialLinearGroup.eq_one_of_forall_apply_smul_eq`). So the action
-is free on maps with an injective point
-(`Matrix.ProjectiveSpecialLinearGroup.eq_of_forall_apply_smul_eq_apply_smul`). For
+A point $`z` is an _injective point_ of $`u` when $`u` is injective near $`z` and no other point has
+the same image. For a $`C^1` map between manifolds over $`\mathbb{R}` or $`\mathbb{C}` with
+injective derivative at $`z`, such as a pseudoholomorphic map with nonvanishing derivative, the
+first condition holds automatically
+({name (scope := "TauCeti.Geometry.Manifold.MFDeriv.LocalInjectivity")}`ContMDiffAt.exists_mem_nhds_injOn`).
+If $`u \circ (g \cdot \cdot) = u` and $`z` is an injective point, then $`g` fixes $`z`, hence fixes
+every point near $`z`, hence fixes three distinct points, so $`g = 1`
+({forward}`Matrix.ProjectiveSpecialLinearGroup.eq_one_of_forall_apply_smul_eq`). So the action is
+free on maps with an injective point
+({forward}`Matrix.ProjectiveSpecialLinearGroup.eq_of_forall_apply_smul_eq_apply_smul`). For
 pseudoholomorphic spheres, having an injective point is equivalent to being simple, that is, not
 multiply covered; that equivalence is not proved here.
 
 ## Main results
 
-* `OnePoint.exists_tendsto_psl_of_tendsto`: properness of the reparametrization action on
+* {forward}`OnePoint.exists_tendsto_psl_of_tendsto`: properness of the reparametrization action on
   nonconstant maps, for continuous convergence of the maps and pointwise convergence of their
   reparametrizations.
-* `OnePoint.exists_tendsto_psl_of_tendstoUniformly`: the same for uniform convergence.
-* `Matrix.ProjectiveSpecialLinearGroup.eq_one_of_forall_apply_smul_eq`: a Möbius transformation
-  preserving a map with an injective point is the identity.
-* `Matrix.ProjectiveSpecialLinearGroup.eq_of_forall_apply_smul_eq_apply_smul`: freeness of the
-  reparametrization action on maps with an injective point.
+* {forward}`OnePoint.exists_tendsto_psl_of_tendstoUniformly`: the same for uniform convergence.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.eq_one_of_forall_apply_smul_eq`: a Möbius
+  transformation preserving a map with an injective point is the identity.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.eq_of_forall_apply_smul_eq_apply_smul`: freeness of
+  the reparametrization action on maps with an injective point.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012 (the reparametrization action on simple
   spheres).
-* A. Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer, 1983
+* A. Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer, 1983
   (sequences of Möbius transformations).
 -/
 
@@ -74,11 +82,11 @@ namespace OnePoint
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [ProperSpace 𝕜]
 
-/-- **Properness of the reparametrization action on nonconstant maps.** Let maps `u n` of the
-projective line converge continuously to `u₀`, meaning `u n y' → u₀ y` as `n → ∞` and `y' → y`
-jointly, and let their reparametrizations `u n ∘ (g n • ·)` by Möbius transformations converge
-pointwise to a continuous nonconstant map `v₀`. Then a subsequence of `g n` converges, to a
-Möbius transformation `g₀` with `v₀ = u₀ ∘ (g₀ • ·)`. -/
+/-- *Properness of the reparametrization action on nonconstant maps.* Let maps $`u n` of the
+projective line converge continuously to {lean}`u₀`, meaning $`u n y' \to u_0 y` as $`n \to \infty`
+and $`y' \to y` jointly, and let their reparametrizations $`u n \circ (g n \cdot \cdot)` by Möbius
+transformations converge pointwise to a continuous nonconstant map {lean}`v₀`. Then a subsequence of
+$`g n` converges, to a Möbius transformation $`g_0` with $`v_0 = u_0 \circ (g_0 \cdot \cdot)`. -/
 theorem exists_tendsto_psl_of_tendsto {X : Type*} [TopologicalSpace X] [T2Space X]
     {u : ℕ → OnePoint 𝕜 → X} {u₀ v₀ : OnePoint 𝕜 → X} {g : ℕ → PSL(2, 𝕜)}
     (hu : ∀ y, Tendsto (uncurry u) (atTop ×ˢ 𝓝 y) (𝓝 (u₀ y)))
@@ -105,11 +113,11 @@ theorem exists_tendsto_psl_of_tendsto {X : Type*} [TopologicalSpace X] [T2Space 
     obtain ⟨g₀, -, φ, hφ, hconv⟩ := hK.tendsto_subseq' hfreq
     exact ⟨φ, g₀, hφ, hconv, fun z ↦ hlim hφ (hconv.smul_const z)⟩
 
-/-- **Properness of the reparametrization action on nonconstant maps, for uniform convergence.**
-Let maps `u n` of the projective line converge uniformly to a continuous map `u₀`, and their
-reparametrizations `u n ∘ (g n • ·)` by Möbius transformations converge uniformly to a
-nonconstant map `v₀`. Then a subsequence of `g n` converges, to a Möbius transformation `g₀` with
-`v₀ = u₀ ∘ (g₀ • ·)`. -/
+/-- *Properness of the reparametrization action on nonconstant maps, for uniform convergence.* Let
+maps $`u n` of the projective line converge uniformly to a continuous map {lean}`u₀`, and their
+reparametrizations $`u n \circ (g n \cdot \cdot)` by Möbius transformations converge uniformly to a
+nonconstant map {lean}`v₀`. Then a subsequence of $`g n` converges, to a Möbius transformation
+$`g_0` with $`v_0 = u_0 \circ (g_0 \cdot \cdot)`. -/
 theorem exists_tendsto_psl_of_tendstoUniformly {X : Type*} [UniformSpace X] [T2Space X]
     {u : ℕ → OnePoint 𝕜 → X} {u₀ v₀ : OnePoint 𝕜 → X} {g : ℕ → PSL(2, 𝕜)}
     (hu : TendstoUniformly u u₀ atTop) (hu₀ : Continuous u₀)
@@ -135,9 +143,9 @@ namespace Matrix.ProjectiveSpecialLinearGroup
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [ProperSpace 𝕜]
 
-/-- **A Möbius transformation preserving a map with an injective point is the identity.** Let `u`
-be injective on a neighbourhood `t` of `z`, with no other point having the image `u z`. If
-`u (g • w) = u w` for every `w`, then `g = 1`. -/
+/-- *A Möbius transformation preserving a map with an injective point is the identity.* Let
+{lean}`u` be injective on a neighbourhood {lean}`t` of {lean}`z`, with no other point having the
+image {lean}`u z`. If $`u (g \cdot w) = u w` for every $`w`, then $`g = 1`. -/
 theorem eq_one_of_forall_apply_smul_eq {X : Type*} {u : OnePoint 𝕜 → X} {z : OnePoint 𝕜}
     {t : Set (OnePoint 𝕜)} (ht : t ∈ 𝓝 z) (hinj : Set.InjOn u t) (hfib : ∀ w, u w = u z → w = z)
     {g : PSL(2, 𝕜)} (hg : ∀ w, u (g • w) = u w) : g = 1 := by
@@ -159,8 +167,9 @@ theorem eq_one_of_forall_apply_smul_eq {X : Type*} {u : OnePoint 𝕜 → X} {z 
   rwa [OnePoint.fixingSubgroup_psl_eq_bot (Ne.symm hyx) (Ne.symm hwxy.1) (Ne.symm hwxy.2),
     Subgroup.mem_bot] at hmem
 
-/-- **The reparametrization action is free on maps with an injective point.** If `u` has an
-injective point `z` and `u ∘ (g • ·) = u ∘ (h • ·)`, then `g = h`. -/
+/-- *The reparametrization action is free on maps with an injective point.* If {lean}`u` has an
+injective point {lean}`z` and $`u \circ (g \cdot \cdot) = u \circ (h \cdot \cdot)`, then $`g = h`.
+-/
 theorem eq_of_forall_apply_smul_eq_apply_smul {X : Type*} {u : OnePoint 𝕜 → X} {z : OnePoint 𝕜}
     {t : Set (OnePoint 𝕜)} (ht : t ∈ 𝓝 z) (hinj : Set.InjOn u t) (hfib : ∀ w, u w = u z → w = z)
     {g h : PSL(2, 𝕜)} (hgh : ∀ w, u (g • w) = u (h • w)) : g = h := by

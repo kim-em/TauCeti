@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Analysis.InnerProductSpace.Euclidean.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew-Hermitian matrices move points of the complex unit sphere tangentially
 
-A skew-Hermitian matrix `A`, `Aᴴ = -A`, acts on `ℂⁱ` by a skew-adjoint operator, so the
-quadratic form `⟪y, A y⟫` has zero real part
-(`Matrix.re_inner_toEuclideanCLM_self_eq_zero_of_conjTranspose_eq_neg`). The real inner product
-of `ℂⁱ` is the real part of the complex one, so `A y` is real orthogonal to `y`: it is a tangent
-vector of the unit sphere at `y`
-(`Matrix.exists_mvfderiv_coe_sphere_eq_toEuclideanCLM_of_conjTranspose_eq_neg`).
+A skew-Hermitian matrix $`A`, $`A^{\mathsf{H}} = -A`, acts on $`\mathbb{C}^i` by a skew-adjoint
+operator, so the quadratic form $`\langle y, A y \rangle` has zero real part
+({name}`Matrix.re_inner_toEuclideanCLM_self_eq_zero_of_conjTranspose_eq_neg`). The real inner
+product of $`\mathbb{C}^i` is the real part of the complex one, so $`A y` is real orthogonal to
+$`y`: it is a tangent vector of the unit sphere at $`y`
+({forward}`Matrix.exists_mvfderiv_coe_sphere_eq_toEuclideanCLM_of_conjTranspose_eq_neg`).
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace Matrix
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {n : ℕ}
   [Fact (Module.finrank ℝ (EuclideanSpace ℂ ι) = n + 1)]
 
-/-- For a skew-Hermitian matrix `A`, `Aᴴ = -A`, and a point `y` of the unit sphere of `ℂⁱ`, the
-vector `A y` is the image in `ℂⁱ` of a tangent vector of the sphere at `y`: it is real orthogonal
-to `y`. -/
+/-- For a skew-Hermitian matrix {lean}`A`, {lean}`Aᴴ = -A`, and a point {lean}`y` of the unit sphere
+of $`\mathbb{C}^i`, the vector $`A y` is the image in $`\mathbb{C}^i` of a tangent vector of the
+sphere at {lean}`y`: it is real orthogonal to {lean}`y`. -/
 theorem exists_mvfderiv_coe_sphere_eq_toEuclideanCLM_of_conjTranspose_eq_neg
     {A : Matrix ι ι ℂ} (hA : Aᴴ = -A) (y : sphere (0 : EuclideanSpace ℂ ι) 1) :
     ∃ u : TangentSpace (𝓡 n) y,

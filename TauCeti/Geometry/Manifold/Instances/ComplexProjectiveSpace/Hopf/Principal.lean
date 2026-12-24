@@ -10,27 +10,37 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Hopf.Ba
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Principal
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth principal Hopf bundle
 
-The Hopf projection `mk n` from the unit sphere of `ℂⁿ⁺¹` to `CPⁿ` is a smooth principal
-`Circle`-bundle over the real manifold underlying the homogeneous-ratio atlas. The right action
-is `v · u = u • v`. We use the existing `hopfTrivialization` over each affine open, with
-`hopfSection` as its section of circle coordinate one, and transport this atlas to the fibres of
-`mk n` using `MapFiber.Atlas`. Open the scope `TauCeti.ComplexProjectiveSpace` to use these bundle
-and action instances.
+The Hopf projection {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk n` from the unit sphere
+of $`\mathbb{C}^{n+1}` to $`\mathbb{CP}^n` is a smooth principal {name}`Circle`-bundle over the real
+manifold underlying the homogeneous-ratio atlas. The right action is $`v \cdot u = u \cdot v`. We
+use the existing {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`hopfTrivialization` over each
+affine open, with {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`hopfSection` as its section
+of circle coordinate one, and transport this atlas to the fibres of
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk n` using
+{name (full := TauCeti.MapFiber.Atlas)}`MapFiber.Atlas`. Open the scope
+{name}`TauCeti.ComplexProjectiveSpace` to use these bundle and action instances.
 
-`Circle` unfolds to the carrier of `Submonoid.unitSphere ℂ`, namely `sphere (0 : ℂ) 1`.
-The smooth charts and circle atlas use this same subtype. The right action delegates to the
-unit sphere action, with the same underlying complex scalar in the action and chart proofs.
+{name}`Circle` unfolds to the carrier of {lean}`Submonoid.unitSphere ℂ`, namely
+$`\operatorname{sphere}(0 : \mathbb{C}, 1)`. The smooth charts and circle atlas use this same
+subtype. The right action delegates to the unit sphere action, with the same underlying complex
+scalar in the action and chart proofs.
 
-The transition `hopfTransition i j` takes the section in chart `i` to the section in chart `j`
-by scalar multiplication. On `CP¹` it gives `g₀₁([1:z]) = conj z / ‖z‖` for `z ≠ 0`.
+The transition {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`hopfTransition i j` takes the
+section in chart $`i` to the section in chart $`j` by scalar multiplication. On $`\mathbb{CP}^1` it
+gives $`g_{01}([1:z]) = \overline{z} / \|z\|` for $`z \ne 0`.
 
-The local charts are the topological Hopf charts of `hopfTrivialization` (Hatcher,
-*Algebraic Topology*, §4.2, Example 4.45). The presentation of a principal bundle on the
-fibres of its projection uses `MapFiber.Atlas.principalBundle`.
+The local charts are the topological Hopf charts of
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`hopfTrivialization` (Hatcher, _Algebraic
+Topology_, §4.2, Example 4.45). The presentation of a principal bundle on the fibres of its
+projection uses
+{name (full := TauCeti.MapFiber.Atlas.principalBundle)}`MapFiber.Atlas.principalBundle`.
 -/
 
 public noncomputable section
@@ -77,14 +87,15 @@ private theorem contMDiffOn_hopfTrivialization_snd (k : Fin (n + 1)) :
   simpa only [hopfTrivialization_apply, Function.comp_apply] using
     coe_sphereDirection_of_ne_zero 1 (mem_puncturedSpace.mp (q w).property)
 
-/-- The topological Hopf chart is smooth on its source for the real affine atlas of `CPⁿ`. -/
+/-- The topological Hopf chart is smooth on its source for the real affine atlas of
+$`\mathbb{CP}^n`. -/
 theorem contMDiffOn_hopfTrivialization (k : Fin (n + 1)) :
     ContMDiffOn SI ((ℙI).prod (𝓡 1)) r (hopfTrivialization k)
       (hopfTrivialization k).source :=
   ((contMDiff_mk r).contMDiffOn.prodMk (contMDiffOn_hopfTrivialization_snd k)).congr
     fun v _ ↦ by rw [hopfTrivialization_apply]
 
-/-- The inverse Hopf chart is smooth on its target for the real affine atlas of `CPⁿ`. -/
+/-- The inverse Hopf chart is smooth on its target for the real affine atlas of $`\mathbb{CP}^n`. -/
 theorem contMDiffOn_hopfTrivialization_symm (k : Fin (n + 1)) :
     ContMDiffOn ((ℙI).prod (𝓡 1)) SI r (hopfTrivialization k).toOpenPartialHomeomorph.symm
       (hopfTrivialization k).target := by
@@ -97,7 +108,7 @@ theorem contMDiffOn_hopfTrivialization_symm (k : Fin (n + 1)) :
   · have hb : p.1 ∈ affineOpen k := by simpa using (hopfTrivialization k).mem_target.mp hp
     exact hopfTrivialization_symm_apply hb p.2
 
-/-- The Hopf atlas is smooth for the real affine atlas of `CPⁿ`. -/
+/-- The Hopf atlas is smooth for the real affine atlas of $`\mathbb{CP}^n`. -/
 theorem isContMDiff_hopfAtlas (d : ℕ) (r : ℕ∞ω) :
     (hopfAtlas d).IsContMDiff r 𝓘(ℝ, Fin d → ℂ) (𝓡 1) (𝓡 (2 * d + 1)) where
   contMDiffOn ht := by

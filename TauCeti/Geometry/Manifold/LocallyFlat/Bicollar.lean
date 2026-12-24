@@ -10,77 +10,84 @@ public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Geometry.Manifold.CoordinateBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally flat embeddings are locally bicollared
 
 A locally flat embedding is one that ambient charts flatten onto the standard coordinate slice
-(`TauCeti.IsLocallyFlat`). This file extracts from those charts the structure they were isolated
-to provide: near each point of the domain, an open neighbourhood of the image that is a *product*,
-with the image sitting inside it as the zero slice.
+({name}`TauCeti.IsLocallyFlat`). This file extracts from those charts the structure they were
+isolated to provide: near each point of the domain, an open neighbourhood of the image that is a
+_product_, with the image sitting inside it as the zero slice.
 
-In codimension one that structure is a **bicollar**: an open embedding `b : N × ℝ → M` with
-`b (x, 0) = f x`, so that the image is two-sided inside the open set the collar sweeps out. This
-is the notion Brown's collaring theorem is about, and the reason local flatness is the hypothesis
-under which topological manifolds behave: the Alexander horned sphere is an embedded `2`-sphere in
-`S³` that is *not* locally bicollared because it has wild points at which no neighbourhood pair is
-homeomorphic to the standard coordinate-slice pair.
+In codimension one that structure is a *bicollar*: an open embedding
+$`b : N \times \mathbb{R} \to M` with $`b(x, 0) = f(x)`, so that the image is two-sided inside the
+open set the collar sweeps out. This is the notion Brown's collaring theorem is about, and the
+reason local flatness is the hypothesis under which topological manifolds behave: the Alexander
+horned sphere is an embedded $`2`-sphere in $`S^3` that is _not_ locally bicollared because it has
+wild points at which no neighbourhood pair is homeomorphic to the standard coordinate-slice pair.
 
 The file proves both directions of the comparison.
 
-* **Local flatness gives local bicollars.** The general local-product theorem
-  `TauCeti.IsLocallyFlat.exists_isOpenEmbedding_prod` from `LocallyFlat.Basic`, specialised to a
-  one-dimensional complementary model, gives `TauCeti.IsLocallyFlat.isLocallyBicollared`.
-* **A bicollar is a local flattening.** `TauCeti.IsBicollar.isLocallyFlat` runs the comparison
-  backwards: a collared map factors through the standard slice `N → N × ℝ`, which is locally flat
-  once `N` is charted on `F`, and local flatness is stable under composing with an open embedding.
-  Needing the domain to be charted on `F` is where the "an `(n-1)`-manifold in an `n`-manifold" of
-  the informal statement enters.
+* *Local flatness gives local bicollars.* The general local-product theorem
+  {name}`TauCeti.IsLocallyFlat.exists_isOpenEmbedding_prod` from
+  {module}`TauCeti.Geometry.Manifold.LocallyFlat.Basic`, specialised to a one-dimensional
+  complementary model, gives {forward}`TauCeti.IsLocallyFlat.isLocallyBicollared`.
+* *A bicollar is a local flattening.* {forward}`TauCeti.IsBicollar.isLocallyFlat` runs the
+  comparison backwards: a collared map factors through the standard slice
+  $`N \to N \times \mathbb{R}`, which is locally flat once $`N` is charted on $`F`, and local
+  flatness is stable under composing with an open embedding. Needing the domain to be charted on
+  $`F` is where the "an $`(n-1)`-manifold in an $`n`-manifold" of the informal statement enters.
 
-Together they give `TauCeti.isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared`: over a domain
-charted on `F`, a map is locally flat with one-dimensional complementary model exactly when it is
-an embedding that is locally bicollared. The embedding hypothesis cannot be dropped: a
-figure-eight immersion of a line into the plane is locally bicollared and is not an embedding,
-since bicollars only see the domain locally.
+Together they give {forward}`TauCeti.isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared`: over a
+domain charted on $`F`, a map is locally flat with one-dimensional complementary model exactly when
+it is an embedding that is locally bicollared. The embedding hypothesis cannot be dropped: a
+figure-eight immersion of a line into the plane is locally bicollared and is not an embedding, since
+bicollars only see the domain locally.
 
-The global statement for spheres, Brown's theorem that a locally flat `(n-1)`-sphere in `Sⁿ` is
+The global statement for spheres, Brown's theorem that a locally flat $`(n-1)`-sphere in $`S^n` is
 bicollared, needs a genuinely global collaring argument and is not proved here; it is stated in
-`TauCeti.Geometry.Manifold.LocallyFlat.Sphere`. Positive-codimension normal bundles, the
-companion notion, are not treated here.
+{module -checked}`TauCeti.Geometry.Manifold.LocallyFlat.Sphere`. Positive-codimension normal
+bundles, the companion notion, are not treated here.
 
 ## Main definitions
 
-* `TauCeti.IsBicollar`: an open embedding `N × ℝ → M` whose zero slice is a given map.
-* `TauCeti.IsBicollared`: admitting a bicollar.
-* `TauCeti.IsLocallyBicollared`: every point of the domain has an open neighbourhood on which the
-  restriction is bicollared.
+* {forward}`TauCeti.IsBicollar`: an open embedding $`N \times \mathbb{R} \to M` whose zero slice is
+  a given map.
+* {forward}`TauCeti.IsBicollared`: admitting a bicollar.
+* {forward}`TauCeti.IsLocallyBicollared`: every point of the domain has an open neighbourhood on
+  which the restriction is bicollared.
 
-The last two are `def`s whose bodies the module system does not expose, so
-`TauCeti.isBicollared_iff` and `TauCeti.isLocallyBicollared_iff` are the only way to introduce or
-eliminate them downstream.
+The last two are definitions whose bodies the module system does not expose, so
+{forward}`TauCeti.isBicollared_iff` and {forward}`TauCeti.isLocallyBicollared_iff` are the only way
+to introduce or eliminate them downstream.
 
 ## Main results
 
-* `TauCeti.IsLocallyFlat.isLocallyBicollared`: **a locally flat embedding of codimension one is
-  locally bicollared.**
-* `TauCeti.IsBicollar.isLocallyFlat`, `TauCeti.IsLocallyBicollared.isLocallyFlat` and
-  `TauCeti.isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared`: the converse, and the resulting
-  characterisation.
-* `TauCeti.IsBicollar.range_diff_range_eq_union` and
-  `TauCeti.IsBicollar.disjoint_image_Ioi_Iio`: the two sides of a bicollar are disjoint and cover
-  the complement of the image inside the collar.
-* `TauCeti.IsBicollared.exists_isOpen_sdiff_range_eq_union`: a bicollared map with nonempty
+* {forward}`TauCeti.IsLocallyFlat.isLocallyBicollared`: *a locally flat embedding of codimension one
+  is locally bicollared.*
+* {forward}`TauCeti.IsBicollar.isLocallyFlat`, {forward}`TauCeti.IsLocallyBicollared.isLocallyFlat`
+  and {forward}`TauCeti.isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared`: the converse, and
+  the resulting characterisation.
+* {forward}`TauCeti.IsBicollar.range_diff_range_eq_union` and
+  {forward}`TauCeti.IsBicollar.disjoint_image_Ioi_Iio`: the two sides of a bicollar are disjoint and
+  cover the complement of the image inside the collar.
+* {forward}`TauCeti.IsBicollared.exists_isOpen_sdiff_range_eq_union`: a bicollared map with nonempty
   domain is two-sided.
-* `TauCeti.isBicollared_prodMkRight_of_finrank_eq_one`: a point fiber `Prod.mk x₀ : Y → X × Y` in
-  a product with a 1-manifold `X` is globally bicollared.
-* `TauCeti.IsLocallyBicollared.restrict`, `TauCeti.IsLocallyBicollared.isOpenEmbedding_comp`, and
-  `TauCeti.IsLocallyBicollared.comp_homeomorph`: the local predicate's basic closure API.
+* {forward}`TauCeti.isBicollared_prodMkRight_of_finrank_eq_one`: a point fiber
+  {forward_lean (ns := TauCeti)}`(Prod.mk x₀ : Y → X × Y)` in a product with a 1-manifold $`X` is
+  globally bicollared.
+* {forward}`TauCeti.IsLocallyBicollared.restrict`,
+  {forward}`TauCeti.IsLocallyBicollared.isOpenEmbedding_comp`, and
+  {forward}`TauCeti.IsLocallyBicollared.comp_homeomorph`: the local predicate's basic closure API.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341, for the global collaring theorem this is the local half of.
-* R. Daverman and G. Venema, *Embeddings in Manifolds*, AMS Graduate Studies in Mathematics 106
+* R. Daverman and G. Venema, _Embeddings in Manifolds_, AMS Graduate Studies in Mathematics 106
   (2009), Chapter 2, for bicollars and their role in codimension one.
 -/
 
@@ -97,20 +104,20 @@ variable {M N N' P F F' : Type*} [TopologicalSpace M] [TopologicalSpace N]
 ### Bicollars
 -/
 
-/-- A **bicollar** of a map `f : N → M` is an open embedding `b : N × ℝ → M` whose zero slice is
-`f`. It exhibits an open neighbourhood of the image of `f` as a product of `N` with a line, in
-which the image is the zero slice; in particular the image is two-sided inside that
-neighbourhood. -/
+/-- A *bicollar* of a map $`f : N \to M` is an open embedding $`b : N \times \mathbb{R} \to M` whose
+zero slice is {lean}`f`. It exhibits an open neighbourhood of the image of {lean}`f` as a product of
+{lean}`N` with a line, in which the image is the zero slice; in particular the image is two-sided
+inside that neighbourhood. -/
 structure IsBicollar (f : N → M) (b : N × ℝ → M) : Prop where
   /-- A bicollar is an open embedding of the product of the domain with a line. -/
   isOpenEmbedding : IsOpenEmbedding b
   /-- The zero slice of a bicollar is the map it collars. -/
   apply_zero (x : N) : b (x, 0) = f x
 
-/-- A map is **bicollared** if it admits a bicollar. -/
+/-- A map is *bicollared* if it admits a bicollar. -/
 def IsBicollared (f : N → M) : Prop := ∃ b : N × ℝ → M, IsBicollar f b
 
-/-- A map is **locally bicollared** if every point of its domain has an open neighbourhood on
+/-- A map is *locally bicollared* if every point of its domain has an open neighbourhood on
 which the restriction of the map is bicollared. Unlike being bicollared, this says nothing
 globally: it does not even imply that the map is injective. -/
 def IsLocallyBicollared (f : N → M) : Prop :=
@@ -118,14 +125,15 @@ def IsLocallyBicollared (f : N → M) : Prop :=
 
 variable {f : N → M} {b : N × ℝ → M}
 
-/-- Being bicollared spelled out: some open embedding of `N × ℝ` has `f` as its zero slice. The
-module system does not expose the body of `TauCeti.IsBicollared`, so a downstream file cannot
-unfold it; this lemma is how the definition is introduced and eliminated there. -/
+/-- Being bicollared spelled out: some open embedding of $`N \times \mathbb{R}` has {lean}`f` as its
+zero slice. The module system does not expose the body of {name}`TauCeti.IsBicollared`, so a
+downstream file cannot unfold it; this lemma is how the definition is introduced and eliminated
+there. -/
 theorem isBicollared_iff : IsBicollared f ↔ ∃ b : N × ℝ → M, IsBicollar f b := Iff.rfl
 
 /-- Being locally bicollared spelled out: every point of the domain has an open neighbourhood on
 which the restriction of the map is bicollared. The module system does not expose the body of
-`TauCeti.IsLocallyBicollared`, so a downstream file cannot unfold it; this lemma is how the
+{name}`TauCeti.IsLocallyBicollared`, so a downstream file cannot unfold it; this lemma is how the
 definition is introduced and eliminated there. -/
 theorem isLocallyBicollared_iff : IsLocallyBicollared f ↔
     ∀ x : N, ∃ U : Set N, IsOpen U ∧ x ∈ U ∧ IsBicollared (f ∘ ((↑) : U → N)) := Iff.rfl
@@ -185,8 +193,8 @@ theorem apply_mem_compl_range (h : IsBicollar f b) (a : N) {t : ℝ} (ht : t ≠
     b (a, t) ∈ (range f)ᶜ :=
   fun hf ↦ ht (h.apply_mem_range_iff.mp hf)
 
-/-- Inside a bicollar the complement of the collared image splits into the two sides `t > 0` and
-`t < 0` of the collar. This is what makes the collar two-sided, and it is exactly what fails for
+/-- Inside a bicollar the complement of the collared image splits into the two sides $`t > 0` and
+$`t < 0` of the collar. This is what makes the collar two-sided, and it is exactly what fails for
 a wild embedding. -/
 theorem range_diff_range_eq_union (h : IsBicollar f b) :
     range b \ range f = b '' (univ ×ˢ Ioi (0 : ℝ)) ∪ b '' (univ ×ˢ Iio (0 : ℝ)) := by
@@ -208,7 +216,7 @@ theorem disjoint_image_Ioi_Iio (h : IsBicollar f b) :
   exact absurd (hpos.trans hneg) (lt_irrefl 0)
 
 /-- Every point of the image of a bicollared map is a limit of points of the bicollar at depths
-in `s`, if `0` is in the closure of `s`. -/
+in {lean}`s`, if $`0` is in the closure of {lean}`s`. -/
 theorem apply_mem_closure_image (h : IsBicollar f b) {s : Set ℝ} (hs : (0 : ℝ) ∈ closure s)
     (x : N) : f x ∈ closure (b '' (univ ×ˢ s)) := by
   rw [← h.apply_zero x]
@@ -216,8 +224,8 @@ theorem apply_mem_closure_image (h : IsBicollar f b) {s : Set ℝ} (hs : (0 : �
   rw [closure_prod_eq, closure_univ]
   exact ⟨mem_univ _, hs⟩
 
-/-- The slice of a bicollar through a point `x` of the domain, at a preconnected set `s` of
-nonzero depths, misses the collared image and so lies in a single connected component of its
+/-- The slice of a bicollar through a point {lean}`x` of the domain, at a preconnected set {lean}`s`
+of nonzero depths, misses the collared image and so lies in a single connected component of its
 complement. -/
 theorem image_singleton_prod_subset_connectedComponentIn (h : IsBicollar f b) (x : N)
     {s : Set ℝ} (hs : IsPreconnected s) (h0 : (0 : ℝ) ∉ s) {t : ℝ} (ht : t ∈ s) :
@@ -277,16 +285,16 @@ theorem sigma {ι : Type*} {N : ι → Type*} [∀ i, TopologicalSpace (N i)] {f
 
 end IsBicollar
 
-/-- The standard local model: the inclusion of `N` as the zero slice of `N × ℝ` is bicollared, by
-the identity. -/
+/-- The standard local model: the inclusion of {lean}`N` as the zero slice of $`N \times \mathbb{R}`
+is bicollared, by the identity. -/
 theorem isBicollar_prodMkLeft : IsBicollar (fun x : N => (x, (0 : ℝ))) id where
   isOpenEmbedding := IsOpenEmbedding.id
   apply_zero _ := rfl
 
-/-- **A point fiber in a product with a 1-manifold is globally bicollared.** For any `x₀ : X` in a
-topological space `X` charted on a one-dimensional real normed space `H` (`Module.finrank ℝ H = 1`)
-and any topological space `Y`, the fiber inclusion `Prod.mk x₀ : Y → X × Y` admits a global
-bicollar. -/
+/-- *A point fiber in a product with a 1-manifold is globally bicollared.* For any $`x_0 : X` in a
+topological space {lean}`X` charted on a one-dimensional real normed space {lean}`H`
+({lean}`Module.finrank ℝ H = 1`) and any topological space {lean}`Y`, the fiber inclusion
+{lean}`Prod.mk x₀ : Y → X × Y` admits a global bicollar. -/
 theorem isBicollared_prodMkRight_of_finrank_eq_one {X Y H : Type*}
     [TopologicalSpace X] [TopologicalSpace Y]
     [NormedAddCommGroup H] [NormedSpace ℝ H] [ChartedSpace H X]
@@ -323,7 +331,7 @@ theorem comp_homeomorph (h : IsBicollared f) (e : N' ≃ₜ N) : IsBicollared (f
 theorem isLocallyBicollared (h : IsBicollared f) : IsLocallyBicollared f :=
   fun _ => ⟨univ, isOpen_univ, mem_univ _, h.restrict isOpen_univ⟩
 
-/-- A bicollared map with nonempty domain is **two-sided**: its image has an open neighbourhood
+/-- A bicollared map with nonempty domain is *two-sided*: its image has an open neighbourhood
 whose complement in that neighbourhood is the union of two disjoint nonempty open sets, the two
 sides of a bicollar.  Each side is the collar image of the domain times an open half-line. -/
 theorem exists_isOpen_sdiff_range_eq_union [Nonempty N] (h : IsBicollared f) :
@@ -404,37 +412,37 @@ end IsLocallyBicollared
 ### Local flatness and local bicollaring
 
 A locally flat embedding has local product neighbourhoods by the general theorem in
-`LocallyFlat.Basic`. In codimension one those neighbourhoods are bicollars, and the construction
-reverses.
+{module}`TauCeti.Geometry.Manifold.LocallyFlat.Basic`. In codimension one those neighbourhoods are
+bicollars, and the construction reverses.
 -/
 
 /-!
 ### The codimension-one comparison
 -/
 
-/-- **A locally flat embedding of codimension one is locally bicollared.** Each flattening chart,
+/-- *A locally flat embedding of codimension one is locally bicollared.* Each flattening chart,
 shrunk to a box, is a bicollar of the part of the map it sees. -/
 theorem IsLocallyFlat.isLocallyBicollared (h : IsLocallyFlat F ℝ f) : IsLocallyBicollared f :=
   fun x =>
     let ⟨U, hU, hxU, b, hb, hb0⟩ := h.exists_isOpenEmbedding_prod x
     ⟨U, hU, hxU, b, hb, hb0⟩
 
-/-- A bicollar makes its collared map locally flat, provided the domain is charted on `F`: the
-collar is an open embedding of `N × ℝ`, and the standard slice `N → N × ℝ` is locally flat there
-by `TauCeti.isLocallyFlat_prodMkLeft`. -/
+/-- A bicollar makes its collared map locally flat, provided the domain is charted on {lean}`F`: the
+collar is an open embedding of $`N \times \mathbb{R}`, and the standard slice
+$`N \to N \times \mathbb{R}` is locally flat there by {name}`TauCeti.isLocallyFlat_prodMkLeft`. -/
 theorem IsBicollar.isLocallyFlat [ChartedSpace F N] {b : N × ℝ → M} (h : IsBicollar f b) :
     IsLocallyFlat F ℝ f := by
   have hfb : f = b ∘ fun y : N => (y, (0 : ℝ)) := funext fun y => (h.apply_zero y).symm
   rw [hfb]
   exact isLocallyFlat_prodMkLeft.isOpenEmbedding_comp h.isOpenEmbedding
 
-/-- A bicollared map whose domain is charted on `F` is locally flat with one-dimensional
+/-- A bicollared map whose domain is charted on {lean}`F` is locally flat with one-dimensional
 complementary model. -/
 theorem IsBicollared.isLocallyFlat [ChartedSpace F N] (h : IsBicollared f) :
     IsLocallyFlat F ℝ f :=
   let ⟨_, hb⟩ := h; hb.isLocallyFlat
 
-/-- A locally bicollared *embedding* whose domain is charted on `F` is locally flat with
+/-- A locally bicollared _embedding_ whose domain is charted on {lean}`F` is locally flat with
 one-dimensional complementary model. Being an embedding is a genuine extra hypothesis, since
 bicollars are local data on the domain. -/
 theorem IsLocallyBicollared.isLocallyFlat [ChartedSpace F N] (h : IsLocallyBicollared f)
@@ -444,7 +452,7 @@ theorem IsLocallyBicollared.isLocallyFlat [ChartedSpace F N] (h : IsLocallyBicol
   let _ : ChartedSpace F U := TopologicalSpace.Opens.instChartedSpace ⟨U, hU⟩
   exact ⟨U, hU, hxU, hb.isLocallyFlat⟩
 
-/-- **Local flatness in codimension one is exactly local bicollaring, for an embedding.** The
+/-- *Local flatness in codimension one is exactly local bicollaring, for an embedding.* The
 embedding hypothesis is not automatic: bicollars are local data, so a non-injective immersion of
 a line into the plane is locally bicollared without being an embedding. -/
 theorem isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared [ChartedSpace F N] :

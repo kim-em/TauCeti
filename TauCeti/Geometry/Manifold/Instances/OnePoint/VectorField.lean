@@ -15,53 +15,60 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.RingTheory.Polynomial.Basic
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Basic
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic vector fields on the Riemann sphere
 
-A vector field on the Riemann sphere `OnePoint ℂ` is a section `X` of its holomorphic tangent
-bundle; it is holomorphic when `x ↦ (x, X x)` is a holomorphic map into the tangent bundle. In
-Mathlib the tangent space `TangentSpace 𝓘(ℂ, ℂ) x` is `ℂ`, a tangent vector at `x` being read in
-the preferred chart at `x`, so a vector field is a function `X : OnePoint ℂ → ℂ`. This
-file shows that the holomorphic vector fields are exactly the fields `(a + b z + c z²) ∂_z`: in
-the affine chart `X` reads as a polynomial of degree at most `2`, and its value at `∞`, read in the
-inverted chart `w = z⁻¹`, is `-c` (`OnePoint.mdifferentiable_tangent_iff`). They form a complex
-vector space isomorphic to the polynomials of degree less than `3`
-(`OnePoint.holomorphicVectorFieldsEquiv`), of complex dimension `3` and real dimension `6`.
+A vector field on the Riemann sphere {lean}`OnePoint ℂ` is a section $`X` of its holomorphic tangent
+bundle; it is holomorphic when $`x \mapsto (x, X x)` is a holomorphic map into the tangent bundle.
+In Mathlib the tangent space at $`x`, given by
+{lean}`(TangentSpace (modelWithCornersSelf ℂ ℂ) : OnePoint ℂ → Type)`, is $`\mathbb{C}`, a
+tangent vector at $`x` being read in the preferred chart at $`x`, so a vector field is a function
+$`X` of type {lean}`OnePoint ℂ → ℂ`. This file shows that the holomorphic vector fields are exactly
+the fields $`(a + b z + c z^2)\,\partial_z`: in the affine chart $`X` reads as a polynomial of
+degree at most $`2`, and its value at $`\infty`, read in the inverted chart $`w = z^{-1}`, is $`-c`
+({forward}`OnePoint.mdifferentiable_tangent_iff`). They form a complex vector space isomorphic to
+the polynomials of degree less than $`3` ({forward}`OnePoint.holomorphicVectorFieldsEquiv`), of
+complex dimension $`3` and real dimension $`6`.
 
-The proof reads `X` in the two charts. In the affine chart it is an entire function `f`. In the
-inverted chart the derivative of the transition `z ↦ z⁻¹` is `-z⁻²`, so `X` reads there as
-`h w = -w² f(w⁻¹)` for `w ≠ 0`, and `h` is holomorphic at `0`. Hence `f(z) = -z² h(z⁻¹)` is
-`O(|z|²)` at infinity, and by Liouville's theorem for functions of polynomial growth `f` is a
-polynomial of degree at most `2`. Conversely `-w² (a + b w⁻¹ + c w⁻²) = -(a w² + b w + c)` is
-entire.
+The proof reads $`X` in the two charts. In the affine chart it is an entire function $`f`. In the
+inverted chart the derivative of the transition $`z \mapsto z^{-1}` is $`-z^{-2}`, so $`X` reads
+there as $`h w = -w^2 f(w^{-1})` for $`w \ne 0`, and $`h` is holomorphic at $`0`. Hence
+$`f(z) = -z^2 h(z^{-1})` is $`O(|z|^2)` at infinity, and by Liouville's theorem for functions of
+polynomial growth $`f` is a polynomial of degree at most $`2`. Conversely
+$`-w^2 (a + b w^{-1} + c w^{-2}) = -(a w^2 + b w + c)` is entire.
 
-The holomorphic vector fields form the Lie algebra of `PSL₂(ℂ)`, and they are the kernel of the
-Cauchy–Riemann operator `∂bar` on `TS²`. Their real dimension `6`
-(`OnePoint.finrank_real_holomorphicVectorFields`) agrees with the value
-`n χ + 2 c₁ = 1 · 2 + 2 · 2` of the Riemann–Roch index formula. This file only computes the
-dimension of the kernel: identifying it with the index also needs the vanishing of the cokernel of
-`∂bar` and the evaluation `c₁(TS²)[S²] = 2`. The clutching form of that evaluation, the clutching
-number `2` of `TS²`, is `TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`; neither the
-vanishing of the cokernel nor the comparison of the clutching number with the `c₁` of the index
-formula is proved here.
+The holomorphic vector fields form the Lie algebra of $`\operatorname{PSL}_2(\mathbb{C})`, and they
+are the kernel of the Cauchy–Riemann operator $`\bar\partial` on $`TS^2`. Their real dimension $`6`
+({forward}`OnePoint.finrank_real_holomorphicVectorFields`) agrees with the value
+$`n \chi + 2 c_1 = 1 \cdot 2 + 2 \cdot 2` of the Riemann–Roch index formula. This file only computes
+the dimension of the kernel: identifying it with the index also needs the vanishing of the cokernel
+of $`\bar\partial` and the evaluation $`c_1(TS^2)[S^2] = 2`. The clutching form of that evaluation,
+the clutching number $`2` of $`TS^2`, is
+{name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Clutching")}`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`;
+neither the vanishing of the cokernel nor the comparison of the clutching number with the $`c_1` of
+the index formula is proved here.
 
 ## Main declarations
 
-* `OnePoint.polynomialVectorField`: the vector field `p(z) ∂_z` of a polynomial `p`, with value
-  `-p.coeff 2` at `∞`.
-* `OnePoint.mdifferentiable_tangent_iff`: a vector field is holomorphic exactly when it is
-  `p(z) ∂_z` for a polynomial `p` of degree less than `3`.
-* `OnePoint.holomorphicVectorFields` and `OnePoint.holomorphicVectorFieldsEquiv`: the space of
-  holomorphic vector fields and its isomorphism with `Polynomial.degreeLT ℂ 3`.
-* `OnePoint.finrank_holomorphicVectorFields` and `OnePoint.finrank_real_holomorphicVectorFields`:
-  complex dimension `3` and real dimension `6`.
+* {forward}`OnePoint.polynomialVectorField`: the vector field $`p(z)\,\partial_z` of a polynomial
+  $`p`, with value {forward_lean}`-(p : Polynomial ℂ).coeff 2` at $`\infty`.
+* {forward}`OnePoint.mdifferentiable_tangent_iff`: a vector field is holomorphic exactly when it is
+  $`p(z)\,\partial_z` for a polynomial $`p` of degree less than $`3`.
+* {forward}`OnePoint.holomorphicVectorFields` and {forward}`OnePoint.holomorphicVectorFieldsEquiv`:
+  the space of holomorphic vector fields and its isomorphism with {lean}`Polynomial.degreeLT ℂ 3`.
+* {forward}`OnePoint.finrank_holomorphicVectorFields` and
+  {forward}`OnePoint.finrank_real_holomorphicVectorFields`: complex dimension $`3` and real
+  dimension $`6`.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* Dusa McDuff and Dietmar Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix C.1.
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §1.5 (c).
 -/
 
@@ -77,8 +84,8 @@ namespace OnePoint
 
 /-! ### The tangent bundle read in the two charts -/
 
-/-- A vector field on the Riemann sphere is holomorphic at a finite point `z₀` exactly when its
-coefficient in the affine chart is complex differentiable at `z₀`. -/
+/-- A vector field on the Riemann sphere is holomorphic at a finite point {lean}`z₀` exactly when
+its coefficient in the affine chart is complex differentiable at {lean}`z₀`. -/
 theorem mdifferentiableAt_tangent_coe_iff (X : OnePoint ℂ → ℂ) (z₀ : ℂ) :
     MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ).tangent
         (fun x ↦ (⟨x, X x⟩ : TangentBundle 𝓘(ℂ, ℂ) (OnePoint ℂ))) (z₀ : OnePoint ℂ) ↔
@@ -91,10 +98,10 @@ theorem mdifferentiableAt_tangent_coe_iff (X : OnePoint ℂ → ℂ) (z₀ : ℂ
   rw [Function.comp_apply, hz]
   exact trivializationAt_coe_apply_coe z₀ z (X z)
 
-/-- The coefficient of a vector field on the Riemann sphere in the inverted chart: at `w ≠ 0` it
-is `-w² X(w⁻¹)`, where `z ↦ X z` is the coefficient in the affine chart
-(`OnePoint.invChartCoeff_of_ne_zero`), and at `w = 0` it is the value at `∞`
-(`OnePoint.invChartCoeff_zero`). -/
+/-- The coefficient of a vector field on the Riemann sphere in the inverted chart: at $`w \ne 0` it
+is $`-w^2 X(w^{-1})`, where $`z \mapsto X z` is the coefficient in the affine chart
+({forward}`OnePoint.invChartCoeff_of_ne_zero`), and at $`w = 0` it is the value at $`\infty`
+({forward}`OnePoint.invChartCoeff_zero`). -/
 def invChartCoeff (X : OnePoint ℂ → ℂ) (w : ℂ) : ℂ :=
   (trivializationAt ℂ (TangentSpace 𝓘(ℂ, ℂ)) (∞ : OnePoint ℂ)
     ⟨invChart.symm w, X (invChart.symm w)⟩).2
@@ -109,8 +116,8 @@ theorem invChartCoeff_of_ne_zero (X : OnePoint ℂ → ℂ) {w : ℂ} (hw : w �
   rw [invChartCoeff, invChart_symm_of_ne_zero hw, trivializationAt_infty_apply_coe (inv_ne_zero hw),
     inv_pow, inv_inv]
 
-/-- A vector field on the Riemann sphere is holomorphic at `∞` exactly when its coefficient in the
-inverted chart is complex differentiable at `0`. -/
+/-- A vector field on the Riemann sphere is holomorphic at $`\infty` exactly when its coefficient in
+the inverted chart is complex differentiable at $`0`. -/
 theorem mdifferentiableAt_tangent_infty_iff (X : OnePoint ℂ → ℂ) :
     MDifferentiableAt 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ).tangent
         (fun x ↦ (⟨x, X x⟩ : TangentBundle 𝓘(ℂ, ℂ) (OnePoint ℂ))) (∞ : OnePoint ℂ) ↔
@@ -123,10 +130,11 @@ theorem mdifferentiableAt_tangent_infty_iff (X : OnePoint ℂ → ℂ) :
 
 /-! ### Polynomial vector fields -/
 
-/-- The vector field `p(z) ∂_z` on the Riemann sphere attached to a polynomial `p`: its coefficient
-in the affine chart is `p`, and its value at `∞`, read in the inverted chart, is `-p.coeff 2`. For
-`p = a + b z + c z²` it is the holomorphic vector field `(a + b z + c z²) ∂_z`, which reads as
-`-(a w² + b w + c) ∂_w` in the inverted chart `w = z⁻¹`. -/
+/-- The vector field $`p(z)\,\partial_z` on the Riemann sphere attached to a polynomial $`p`: its
+coefficient in the affine chart is $`p`, and its value at $`\infty`, read in the inverted chart, is
+{forward_lean}`-(p : Polynomial ℂ).coeff 2`. For $`p = a + b z + c z^2` it is the holomorphic vector
+field $`(a + b z + c z^2)\,\partial_z`, which reads as $`-(a w^2 + b w + c)\,\partial_w` in the
+inverted chart $`w = z^{-1}`. -/
 def polynomialVectorField : ℂ[X] →ₗ[ℂ] OnePoint ℂ → ℂ where
   toFun p x := x.elim (-p.coeff 2) p.eval
   map_add' p q := by
@@ -153,8 +161,8 @@ theorem polynomialVectorField_infty (p : ℂ[X]) :
 theorem polynomialVectorField_injective : Injective polynomialVectorField := fun p q h ↦
   Polynomial.funext fun z ↦ by simpa using congrFun h z
 
-/-- The inverted-chart coefficient of `p(z) ∂_z` for `p = a + b z + c z²` is
-`-(a w² + b w + c)`. -/
+/-- The inverted-chart coefficient of $`p(z)\,\partial_z` for $`p = a + b z + c z^2` is
+$`-(a w^2 + b w + c)`. -/
 @[simp]
 theorem invChartCoeff_polynomialVectorField {p : ℂ[X]} (hp : p ∈ degreeLT ℂ 3) (w : ℂ) :
     invChartCoeff (polynomialVectorField p) w =
@@ -168,9 +176,10 @@ theorem invChartCoeff_polynomialVectorField {p : ℂ[X]} (hp : p ∈ degreeLT �
 
 /-! ### Holomorphic vector fields -/
 
-/-- **Holomorphic vector fields on the Riemann sphere.** A vector field `X` on `OnePoint ℂ` is
-holomorphic exactly when it is `p(z) ∂_z` for a polynomial `p = a + b z + c z²` of degree less than
-`3`; at `∞` it then takes the value `-c` in the inverted chart. -/
+/-- *Holomorphic vector fields on the Riemann sphere.* A vector field {name}`X` on
+{lean}`OnePoint ℂ` is holomorphic exactly when it is $`p(z)\,\partial_z` for a polynomial
+$`p = a + b z + c z^2` of degree less than $`3`; at $`\infty` it then takes the value $`-c` in the
+inverted chart. -/
 theorem mdifferentiable_tangent_iff (X : OnePoint ℂ → ℂ) :
     MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ).tangent
         (fun x ↦ (⟨x, X x⟩ : TangentBundle 𝓘(ℂ, ℂ) (OnePoint ℂ))) ↔
@@ -223,8 +232,8 @@ theorem mdifferentiable_tangent_iff (X : OnePoint ℂ → ℂ) :
     rw [funext (invChartCoeff_polynomialVectorField hp)]
     fun_prop
 
-/-- The complex vector space of **holomorphic vector fields** on the Riemann sphere: the vector
-fields `X` for which `x ↦ (x, X x)` is a holomorphic map into the tangent bundle. -/
+/-- The complex vector space of *holomorphic vector fields* on the Riemann sphere: the vector
+fields {name}`X` for which $`x \mapsto (x, X x)` is a holomorphic map into the tangent bundle. -/
 def holomorphicVectorFields : Submodule ℂ (OnePoint ℂ → ℂ) where
   carrier := {X | MDifferentiable 𝓘(ℂ, ℂ) 𝓘(ℂ, ℂ).tangent
     (fun x ↦ (⟨x, X x⟩ : TangentBundle 𝓘(ℂ, ℂ) (OnePoint ℂ)))}
@@ -237,19 +246,20 @@ theorem mem_holomorphicVectorFields {X : OnePoint ℂ → ℂ} :
       (fun x ↦ (⟨x, X x⟩ : TangentBundle 𝓘(ℂ, ℂ) (OnePoint ℂ))) :=
   (Iff.rfl)
 
-/-- The holomorphic vector fields are the images of the polynomials of degree less than `3`. -/
+/-- The holomorphic vector fields are the images of the polynomials of degree less than $`3`. -/
 theorem holomorphicVectorFields_eq_map :
     holomorphicVectorFields = (degreeLT ℂ 3).map polynomialVectorField := by
   ext X
   rw [mem_holomorphicVectorFields, mdifferentiable_tangent_iff, Submodule.mem_map]
 
-/-- The holomorphic vector fields on the Riemann sphere are the fields `(a + b z + c z²) ∂_z`: the
-space they form is isomorphic to the space of polynomials of degree less than `3`. -/
+/-- The holomorphic vector fields on the Riemann sphere are the fields
+$`(a + b z + c z^2)\,\partial_z`: the space they form is isomorphic to the space of polynomials of
+degree less than $`3`. -/
 def holomorphicVectorFieldsEquiv : holomorphicVectorFields ≃ₗ[ℂ] degreeLT ℂ 3 :=
   (LinearEquiv.ofEq _ _ holomorphicVectorFields_eq_map).trans
     (Submodule.equivMapOfInjective _ polynomialVectorField_injective _).symm
 
-/-- The holomorphic vector field corresponding to a polynomial of degree less than `3` is its
+/-- The holomorphic vector field corresponding to a polynomial of degree less than $`3` is its
 polynomial vector field. -/
 @[simp]
 theorem coe_holomorphicVectorFieldsEquiv_symm_apply (p : degreeLT ℂ 3) :
@@ -270,13 +280,13 @@ instance : FiniteDimensional ℂ holomorphicVectorFields :=
   (holomorphicVectorFieldsEquiv.trans (degreeLTEquiv ℂ 3)).symm.finiteDimensional
 
 /-- The holomorphic vector fields on the Riemann sphere form a complex vector space of
-dimension `3`. -/
+dimension $`3`. -/
 theorem finrank_holomorphicVectorFields : Module.finrank ℂ holomorphicVectorFields = 3 := by
   rw [holomorphicVectorFieldsEquiv.finrank_eq, (degreeLTEquiv ℂ 3).finrank_eq,
     Module.finrank_fin_fun]
 
-/-- The holomorphic vector fields on the Riemann sphere form a real vector space of dimension `6`,
-the real dimension of `PSL₂(ℂ)`. -/
+/-- The holomorphic vector fields on the Riemann sphere form a real vector space of dimension $`6`,
+the real dimension of $`\operatorname{PSL}_2(\mathbb{C})`. -/
 theorem finrank_real_holomorphicVectorFields : Module.finrank ℝ holomorphicVectorFields = 6 := by
   rw [finrank_real_of_complex, finrank_holomorphicVectorFields]
 

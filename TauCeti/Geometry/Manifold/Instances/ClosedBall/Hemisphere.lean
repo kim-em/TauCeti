@@ -8,49 +8,61 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed balls as hemispheres of great spheres
 
-Let `ι : F →ₗᵢ[ℝ] E` be a linear isometry of real inner product spaces and `v` a unit vector of
-`E` orthogonal to the range of `ι`. Inverse stereographic projection from `v` (Mathlib's
-`stereoInvFun`) carries the orthogonal complement `vᗮ` onto the unit sphere minus `v`, and the
-sphere of radius `2` in `vᗮ` onto the great sphere `vᗮ ∩ Sⁿ`, by `w ↦ w / 2`. So
+Let $`\iota \colon F \to E` be a linear isometry of real inner product spaces and $`v` a unit vector
+of $`E` orthogonal to the range of $`\iota`. Inverse stereographic projection from $`v` (Mathlib's
+{name}`stereoInvFun`) carries the orthogonal complement $`v^\perp` onto the unit sphere minus $`v`,
+and the sphere of radius $`2` in $`v^\perp` onto the great sphere $`v^\perp \cap S^n`, by
+$`w \mapsto w / 2`. So
 
-`LinearIsometry.closedBallHemisphereMap ι v x = stereoInvFun (2 ι x)`,
+$`\operatorname{closedBallHemisphereMap}(\iota, v)(x) = \operatorname{stereoInvFun}(2\iota(x))`,
 
-which is `(2 ι x + (‖x‖² - 1) v) / (1 + ‖x‖²)`,
+which is $`\frac{2\iota(x) + (\|x\|^2 - 1) v}{1 + \|x\|^2}`,
 
-maps the closed unit ball of `F` onto the closed hemisphere centred at `-v` of the great sphere cut
-out by `ι F ⊕ ℝ v`, and agrees with `ι` on the unit sphere of `F`
-(`LinearIsometry.closedBallHemisphereMap_apply_of_norm_eq_one`). For `F = ℂ` this is a smooth disc
-in the unit sphere bounded by the great circle `ι S¹`, such as a Seifert surface of the unknot.
+maps the closed unit ball of $`F` onto the closed hemisphere centred at $`-v` of the great sphere
+cut out by $`\iota F \oplus \mathbb{R} v`, and agrees with $`\iota` on the unit sphere of $`F`
+({forward}`LinearIsometry.closedBallHemisphereMap_apply_of_norm_eq_one`). For $`F = \mathbb{C}` this
+is a smooth disc in the unit sphere bounded by the great circle $`\iota S^1`, such as a Seifert
+surface of the unknot.
 
-The hemispheres of `TauCeti.prodHemisphereGraph` and `TauCeti.hemisphereHomeomorph` are graphs of
-`u ↦ √(1 - ‖u‖²)`, which is not differentiable on the boundary sphere; inverse stereographic
-projection is analytic up to the boundary.
+The hemispheres of
+{name (scope := "TauCeti.Analysis.Normed.Lp.ProdLp.HemisphereGraph")}`TauCeti.prodHemisphereGraph`
+and {name (scope := "TauCeti.Analysis.InnerProductSpace.Hemisphere")}`TauCeti.hemisphereHomeomorph`
+are graphs of $`u \mapsto \sqrt{1 - \|u\|^2}`, which is not differentiable on the boundary sphere;
+inverse stereographic projection is analytic up to the boundary.
 
 The map is a smooth embedding of the closed ball, a manifold with boundary, into the sphere
-(`LinearIsometry.isSmoothEmbedding_closedBallHemisphereMap`). Read in a chart
-`TauCeti.closedBallChart φ` of the ball, an inversion `y ↦ inversion (-e₀) √2 y` of the model
-half-space followed by `φ.symm`, and in the stereographic chart from `v`, it is
-`y ↦ 2 N (inversion (-e₀) √2 y)` for the linear isometry `N` of model spaces through which the
-stereographic chart reads `ι φ.symm`. Composing that chart of the sphere with the inverse
-rescaled inversion `z ↦ inversion (-e₀) √2 (z / 2)` on the first factor of the decomposition
-`N.prodOrthogonalRangeEquiv` gives a chart of the sphere in which the map reads as the inclusion
-`y ↦ (y, 0)`, so it is an immersion at every point, including on the boundary sphere.
+({forward}`LinearIsometry.isSmoothEmbedding_closedBallHemisphereMap`). Read in a chart
+$`\operatorname{closedBallChart}(\varphi)` of the ball, an inversion
+$`y \mapsto \operatorname{inversion}(-e_0, \sqrt{2}, y)` of the model half-space followed by
+$`\varphi^{-1}`, and in the stereographic chart from $`v`, it is
+$`y \mapsto 2 N(\operatorname{inversion}(-e_0, \sqrt{2}, y))` for the linear isometry $`N` of model
+spaces through which the stereographic chart reads $`\iota \circ \varphi^{-1}`. Composing that chart
+of the sphere with the inverse rescaled inversion
+$`z \mapsto \operatorname{inversion}(-e_0, \sqrt{2}, z / 2)` on the first factor of the
+decomposition
+{name (scope := "TauCeti.Analysis.InnerProductSpace.LinearIsometry")}`LinearIsometry.prodOrthogonalRangeEquiv`
+of $`N` gives a chart of the sphere in which the map reads as the inclusion $`y \mapsto (y, 0)`, so
+it is an immersion at every point, including on the boundary sphere.
 
 ## Main definitions
 
-* `LinearIsometry.closedBallHemisphereMap ι v`: the map `x ↦ stereoInvFun (2 ι x)` from the
-  closed unit ball of `F` to the unit sphere of `E`.
+* {forward}`LinearIsometry.closedBallHemisphereMap` applied to ι and v: the map
+  $`x \mapsto \operatorname{stereoInvFun}(2\iota(x))` from the closed unit ball of $`F` to the unit
+  sphere of $`E`.
 
 ## Main results
 
-* `LinearIsometry.coe_closedBallHemisphereMap_apply`: the formula of the hemisphere map.
-* `LinearIsometry.closedBallHemisphereMap_apply_of_norm_eq_one`: on the unit sphere of `F` it is
-  `ι`.
-* `LinearIsometry.isSmoothEmbedding_closedBallHemisphereMap`: it is a smooth embedding of
+* {forward}`LinearIsometry.coe_closedBallHemisphereMap_apply`: the formula of the hemisphere map.
+* {forward}`LinearIsometry.closedBallHemisphereMap_apply_of_norm_eq_one`: on the unit sphere of $`F`
+  it is $`\iota`.
+* {forward}`LinearIsometry.isSmoothEmbedding_closedBallHemisphereMap`: it is a smooth embedding of
   manifolds with boundary, at every order of differentiability.
 -/
 
@@ -73,9 +85,10 @@ local notation "e₀" => (EuclideanSpace.single (0 : Fin _) (1 : ℝ))
 
 private theorem sqrt_two_ne_zero : (√2 : ℝ) ≠ 0 := by positivity
 
-/-- The rescaled inversion `z ↦ inversion (-e₀) √2 (z / 2)` of `EuclideanSpace ℝ (Fin m)`, as an
-open partial homeomorphism; its inverse is `y ↦ 2 • inversion (-e₀) √2 y`. It undoes the factor
-`2` and the inversion of a closed-ball chart. -/
+/-- The rescaled inversion $`z \mapsto \operatorname{inversion}(-e_0, \sqrt{2}, z / 2)` of
+{lean}`EuclideanSpace ℝ (Fin m)`, as an open partial homeomorphism; its inverse is
+$`y \mapsto 2 \operatorname{inversion}(-e_0, \sqrt{2}, y)`. It undoes the factor $`2` and the
+inversion of a closed-ball chart. -/
 private def rescaledInversion :
     OpenPartialHomeomorph (EuclideanSpace ℝ (Fin m)) (EuclideanSpace ℝ (Fin m)) where
   toFun z := inversion (-e₀) √2 ((2 : ℝ)⁻¹ • z)
@@ -127,8 +140,10 @@ private theorem contDiffOn_rescaledInversion_symm {k : ℕ∞ω} :
 variable {G V : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [NormedAddCommGroup V]
   [NormedSpace ℝ V] (Q : (EuclideanSpace ℝ (Fin m) × G) ≃L[ℝ] V)
 
-/-- Conjugating the product of `rescaledInversion` with the identity of `G` by a continuous linear
-equivalence `Q : ℝᵐ × G ≃L[ℝ] V` gives an open partial homeomorphism of `V`. -/
+/-- Conjugating the product of {name}`rescaledInversion` with the identity of {lean}`G` by a
+continuous linear equivalence $`Q` from $`\mathbb{R}^m \times G` to $`V` gives an open partial
+homeomorphism of {lean}`V`.
+-/
 private def conjRescaledInversion : OpenPartialHomeomorph V V :=
   Q.symm.toHomeomorph.toOpenPartialHomeomorph ≫ₕ
     ((rescaledInversion (m := m)).prod (OpenPartialHomeomorph.refl G)) ≫ₕ
@@ -184,24 +199,25 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ
   [Fact (finrank ℝ E = n + 1)] [NormedAddCommGroup F] [InnerProductSpace ℝ F] {m : ℕ} [NeZero m]
   [Fact (finrank ℝ F = m)] (ι : F →ₗᵢ[ℝ] E) {v : sphere (0 : E) 1}
 
-/-- The vector `2 ι x` lies in the orthogonal complement of a unit vector orthogonal to the range
-of `ι`. -/
+/-- The vector $`2 \iota x` lies in the orthogonal complement of a unit vector orthogonal to the
+range of {lean}`ι`. -/
 private theorem two_smul_mem_orthogonal (hv : ∀ x, ⟪(v : E), ι x⟫_ℝ = 0) (x : F) :
     (2 : ℝ) • ι x ∈ (ℝ ∙ (v : E))ᗮ :=
   Submodule.smul_mem _ _ (Submodule.mem_orthogonal_singleton_iff_inner_right.2 (hv x))
 
 variable (v) in
-/-- The **hemisphere map** of a linear isometry `ι : F →ₗᵢ[ℝ] E` and a unit vector `v` orthogonal
-to its range: inverse stereographic projection from `v` of `2 ι x`, for `x` in the closed unit ball
-of `F`. It maps the closed ball onto the closed hemisphere centred at `-v` of the great sphere cut
-out by `ι F ⊕ ℝ v`, and is `ι` on the unit sphere of `F`. -/
+/-- The *hemisphere map* of a linear isometry {lean}`ι : F →ₗᵢ[ℝ] E` and a unit vector {lean}`v`
+orthogonal to its range: inverse stereographic projection from {lean}`v` of $`2 \iota x`, for $`x`
+in the closed unit ball of {lean}`F`. It maps the closed ball onto the closed hemisphere centred at
+$`-v` of the great sphere cut out by $`\iota F \oplus \mathbb{R} v`, and is {lean}`ι` on the unit
+sphere of {lean}`F`. -/
 def closedBallHemisphereMap (hv : ∀ x, ⟪(v : E), ι x⟫_ℝ = 0) :
     closedBall (0 : F) 1 → sphere (0 : E) 1 :=
   fun x ↦ stereoInvFun (norm_eq_of_mem_sphere v) ⟨(2 : ℝ) • ι x, two_smul_mem_orthogonal ι hv x⟩
 
 variable (hv : ∀ x, ⟪(v : E), ι x⟫_ℝ = 0)
 
-/-- The hemisphere map sends `x` to `(2 ι x + (‖x‖² - 1) v) / (1 + ‖x‖²)`. -/
+/-- The hemisphere map sends {lean}`x` to $`\frac{2\iota(x) + (\|x\|^2 - 1) v}{1 + \|x\|^2}`. -/
 @[simp]
 theorem coe_closedBallHemisphereMap_apply (x : closedBall (0 : F) 1) :
     (ι.closedBallHemisphereMap v hv x : E) =
@@ -214,7 +230,7 @@ theorem coe_closedBallHemisphereMap_apply (x : closedBall (0 : F) 1) :
   simp only [smul_smul, smul_add]
   congr 1 <;> congr 1 <;> field_simp <;> ring
 
-/-- **On the boundary sphere the hemisphere map is `ι`.** -/
+/-- *On the boundary sphere the hemisphere map is {lean}`ι`.* -/
 theorem closedBallHemisphereMap_apply_of_norm_eq_one {x : closedBall (0 : F) 1}
     (hx : ‖(x : F)‖ = 1) : (ι.closedBallHemisphereMap v hv x : E) = ι x := by
   rw [coe_closedBallHemisphereMap_apply, hx]
@@ -248,14 +264,15 @@ section Immersion
 
 local notation "e₀" => (EuclideanSpace.single (0 : Fin _) (1 : ℝ))
 
-/-- The linear isometry `ι` with codomain the orthogonal complement of `v`. -/
+/-- The linear isometry {lean}`ι` with codomain the orthogonal complement of {lean}`v`. -/
 private def codRestrictOrthogonal : F →ₗᵢ[ℝ] (ℝ ∙ (v : E))ᗮ where
   toLinearMap := ι.toLinearMap.codRestrict _ fun x ↦
     Submodule.mem_orthogonal_singleton_iff_inner_right.2 (hv x)
   norm_map' := ι.norm_map
 
-/-- The linear isometry of model spaces through which the chart `closedBallChart φ` of the ball and
-the stereographic chart from `v` of the sphere read `ι`. -/
+/-- The linear isometry of model spaces through which the chart
+$`\operatorname{closedBallChart}(\varphi)` of the ball and the stereographic chart from {lean}`v` of
+the sphere read {lean}`ι`. -/
 private def hemisphereModelMap (φ : F ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)) :
     EuclideanSpace ℝ (Fin m) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n) :=
   (OrthonormalBasis.fromOrthogonalSpanSingleton n
@@ -263,8 +280,8 @@ private def hemisphereModelMap (φ : F ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)
     ((ι.codRestrictOrthogonal hv).comp φ.symm.toLinearIsometry)
 
 omit [NeZero m] [Fact (finrank ℝ F = m)] in
-/-- In the stereographic chart from `v`, the hemisphere map is `x ↦ 2 N (φ x)`, for the model map
-`N` of `ι` attached to `φ`. -/
+/-- In the stereographic chart from {lean}`v`, the hemisphere map is $`x \mapsto 2 N(\varphi(x))`,
+for the model map $`N` of {lean}`ι` attached to {lean}`φ`. -/
 private theorem stereographic'_closedBallHemisphereMap (φ : F ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m))
     (x : closedBall (0 : F) 1) :
     stereographic' n v (ι.closedBallHemisphereMap v hv x) =
@@ -282,10 +299,10 @@ private theorem stereographic'_closedBallHemisphereMap (φ : F ≃ₗᵢ[ℝ] Eu
     LinearIsometryEquiv.symm_apply_apply, ← LinearIsometryEquiv.map_smul]
   congr 1
 
-/-- **The hemisphere map is an immersion at every point**, including on the boundary sphere of the
-ball. In a chart `closedBallChart φ` of the ball and the stereographic chart from `v` followed by
-the inverse of the rescaled inversion on the first factor of `N.prodOrthogonalRangeEquiv`, it
-reads as the inclusion `y ↦ (y, 0)`. -/
+/-- *The hemisphere map is an immersion at every point*, including on the boundary sphere of the
+ball. In a chart $`\operatorname{closedBallChart}(\varphi)` of the ball and the stereographic chart
+from {lean}`v` followed by the inverse of the rescaled inversion on the first factor of
+$`\operatorname{prodOrthogonalRangeEquiv}(N)`, it reads as the inclusion $`y \mapsto (y, 0)`. -/
 theorem isImmersionAt_closedBallHemisphereMap {k : ℕ∞ω} (x : closedBall (0 : F) 1) :
     IsImmersionAt (𝓡∂ m) (𝓡 n) k (ι.closedBallHemisphereMap v hv) x := by
   obtain ⟨φ, hφx, -⟩ := TauCeti.exists_chartAt_closedBall_eq (n := m) x
@@ -332,13 +349,13 @@ theorem isImmersionAt_closedBallHemisphereMap {k : ℕ∞ω} (x : closedBall (0 
     smul_smul, inv_mul_cancel₀ (two_ne_zero : (2 : ℝ) ≠ 0), one_smul,
     inversion_inversion _ sqrt_two_ne_zero]
 
-/-- The hemisphere map is a `C^k` immersion. -/
+/-- The hemisphere map is a $`C^k` immersion. -/
 theorem isImmersion_closedBallHemisphereMap {k : ℕ∞ω} :
     IsImmersion (𝓡∂ m) (𝓡 n) k (ι.closedBallHemisphereMap v hv) :=
   TauCeti.isImmersion_iff_forall_isImmersionAt.2 (ι.isImmersionAt_closedBallHemisphereMap hv)
 
-/-- **The hemisphere map is a smooth embedding** of the closed unit ball of `F`, a manifold with
-boundary, into the unit sphere of `E`, at every order of differentiability. -/
+/-- *The hemisphere map is a smooth embedding* of the closed unit ball of {lean}`F`, a manifold with
+boundary, into the unit sphere of {lean}`E`, at every order of differentiability. -/
 theorem isSmoothEmbedding_closedBallHemisphereMap {k : ℕ∞ω} :
     IsSmoothEmbedding (𝓡∂ m) (𝓡 n) k (ι.closedBallHemisphereMap v hv) :=
   have : FiniteDimensional ℝ F := Module.finite_of_finrank_pos <| by

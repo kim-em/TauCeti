@@ -12,100 +12,106 @@ import TauCeti.Dynamics.PeriodicPts.Finite
 import TauCeti.Dynamics.PeriodicPts.PeriodicPair
 import TauCeti.Geometry.Manifold.EuclideanNeighborhoodRetract
 import TauCeti.Geometry.Manifold.FixedPointIndex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit zeta function of a nondegenerate perturbation and the fixed-point index
 
-Let `M` be a compact boundaryless manifold and `f` a continuous self-map of `M`, possibly with
-degenerate or nonisolated periodic points, such as the identity of a torus. Taubes's count for
-the suspension of `f` is computed through a perturbation: a diffeomorphism `ψ` homotopic to `f`,
-for instance a Hamiltonian perturbation of an area-preserving `f`, whose iterates have only
-nondegenerate fixed points, up to a prescribed period `C` or in every period. The orbit zeta
-function of `ψ`, specialized along the integral time period, has the coefficients
-`a_n = ∑_{ψ^[n] y = y} sgn det (1 - d(ψ^[n])_y)`
-(`TauCeti.SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta`).
+Let $`M` be a compact boundaryless manifold and $`f` a continuous self-map of $`M`, possibly with
+degenerate or nonisolated periodic points, such as the identity of a torus. Taubes's count for the
+suspension of $`f` is computed through a perturbation: a diffeomorphism $`\psi` homotopic to $`f`,
+for instance a Hamiltonian perturbation of an area-preserving $`f`, whose iterates have only
+nondegenerate fixed points, up to a prescribed period $`C` or in every period. The orbit zeta
+function of $`\psi`, specialized along the integral time period, has the coefficients
+$`a_n = \sum_{\psi^n y = y} \operatorname{sgn} \det (1 - d(\psi^n)_y)`
+({name}`TauCeti.SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta`).
 
-This file shows that these coefficients do not depend on the perturbation. When the fixed points
-of `ψ^[n]` are nondegenerate, `a_n` is the fixed-point index of `ψ^[n]`
-(`TauCeti.globalFixedPointIndex_eq_finsum_sign_det`), and the index is a homotopy invariant, so
-`a_n = i(fⁿ)`. Hence:
+This file shows that these coefficients do not depend on the perturbation. When the fixed points of
+$`\psi^n` are nondegenerate, $`a_n` is the fixed-point index of $`\psi^n`
+({name}`TauCeti.globalFixedPointIndex_eq_finsum_sign_det`), and the index is a homotopy invariant,
+so $`a_n = i(f^n)`. Hence:
 
-* if every iterate of `ψ` has only nondegenerate fixed points, the specialized orbit zeta function
-  of `ψ` is the fixed-point index zeta function `exp (∑_{n ≥ 1} i(fⁿ) tⁿ / n)` of `f`
-  (`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`);
-* if the iterates `ψ^[n]`, `0 < n ≤ C`, have only nondegenerate fixed points, the specialized
-  orbit zeta function of the periodic orbits of `ψ` of period at most `C` agrees with that of `f`
-  in every period at most `C`
-  (`TauCeti.SmoothMappingTorus.`
-  `mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFiltration`);
-* so two such perturbations of `f` have specialized orbit zeta functions that agree in every
-  period at most `C`
-  (`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_mapRingHom_orbitZeta_mem_periodFiltration`).
+* if every iterate of $`\psi` has only nondegenerate fixed points, the specialized orbit zeta
+  function of $`\psi` is the fixed-point index zeta function $`\exp (\sum_{n \ge 1} i(f^n) t^n / n)`
+  of $`f`
+  ({forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`);
+* if the iterates $`\psi^n`, $`0 < n \le C`, have only nondegenerate fixed points, the specialized
+  orbit zeta function of the periodic orbits of $`\psi` of period at most $`C` agrees with that of
+  $`f` in every period at most $`C` ({name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFiltration)}`mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFiltration`);
+* so two such perturbations of $`f` have specialized orbit zeta functions that agree in every period
+  at most $`C`
+  ({forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_mapRingHom_orbitZeta_mem_periodFiltration`).
 
-**Classes in `H₁(Y_φ; ℤ)`.** Before specialization, the orbit zeta function is indexed by
-homology classes. For a perturbation `ψ ∘ Φ₁ = φ` of a diffeomorphism `φ` along a diffeotopy `Φ`,
-the diffeomorphism `Y_φ ≃ Y_ψ` induced by `Φ` lies over the circle, so it transports the orbit zeta
-function of `ψ` to the Novikov completion of `H₁(Y_φ; ℤ)` without changing its specialization,
-which is therefore the fixed-point index zeta function of `φ`
-(`TauCeti.SmoothMappingTorus.`
-`mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`, and below a
-cutoff
-`TauCeti.SmoothMappingTorus.`
-`mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_periodFiltration`). When the
-integral time period `H₁(Y_φ; ℤ) → ℤ` is injective, as for a surface diffeomorphism with
-`det (1 - φ_*) = ±1` on `H₁`
-(`TauCeti.SmoothMappingTorus.intTimePeriodHom_injective_iff_isUnit_det`), the specialization is
-injective, so the transported orbit zeta function is determined by its specialization: it is the
-fixed-point index zeta function of `φ` at `t = e^g` for the class `g` of time period one
-(`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`).
+*Classes in $`H_1(Y_{\varphi}; \mathbb{Z})`.* Before specialization, the orbit zeta function is
+indexed by homology classes. For a perturbation $`\psi \circ \Phi_1 = \varphi` of a diffeomorphism
+$`\varphi` along a diffeotopy $`\Phi`, the diffeomorphism $`Y_{\varphi} \simeq Y_{\psi}` induced by
+$`\Phi` lies over the circle, so it transports the orbit zeta function of $`\psi` to the Novikov
+completion of $`H_1(Y_{\varphi}; \mathbb{Z})` without changing its specialization, which is
+therefore the fixed-point index zeta function of $`\varphi` ({name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta)}`mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`,
+and below a cutoff {name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_periodFiltration)}`mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_periodFiltration`).
+When the integral time period $`H_1(Y_{\varphi}; \mathbb{Z}) \to \mathbb{Z}` is injective, as for a
+surface diffeomorphism with $`\det(1 - \varphi_*) = \pm 1` on $`H_1`
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.MappingTorus.TimeClass")}`TauCeti.SmoothMappingTorus.intTimePeriodHom_injective_iff_isUnit_det`),
+the specialization is injective, so the transported orbit zeta function is determined by its
+specialization: it is the fixed-point index zeta function of $`\varphi` at $`t = e^g` for the class
+$`g` of time period one
+({forward}`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`).
 When the time period is not injective, the specialization forgets the components of the classes in
-its kernel, the image of the fibre `H₁(M; ℤ) / (1 - φ_*)`: torsion classes, and also free classes
-when `b₁(Y_φ) > 1`, as for the identity of a torus. The transported orbit zeta functions of two
-perturbations are nevertheless equal in `H₁(Y_φ; ℤ)`, those components included, when both are
-nondegenerate in every period, and agree in every period up to a cutoff when both are
-nondegenerate up to that cutoff, by comparing the fixed points class by class along the isotopy
-(`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy` and
-`TauCeti.SmoothMappingTorus.`
-`orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration`, in
-`TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.IsotopyInvariance`).
+its kernel, the image of the fibre $`H_1(M; \mathbb{Z}) / (1 - \varphi_*)`: torsion classes, and
+also free classes when $`b_1(Y_{\varphi}) > 1`, as for the identity of a torus. The transported
+orbit zeta functions of two perturbations are nevertheless equal in $`H_1(Y_{\varphi}; \mathbb{Z})`,
+those components included, when both are nondegenerate in every period, and agree in every period up
+to a cutoff when both are nondegenerate up to that cutoff, by comparing the fixed points class by
+class along the isotopy
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.IsotopyInvariance")}`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy`
+and {name}`TauCeti.SmoothMappingTorus`.
+{name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.IsotopyInvariance")}`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration`,
+in
+{module -checked}`TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.IsotopyInvariance`).
 
-The fixed-point index zeta function `ContinuousMap.fixedPointIndexZeta` is defined for every
+The fixed-point index zeta function {name}`ContinuousMap.fixedPointIndexZeta` is defined for every
 continuous map and needs no product over primitive periodic orbits, so it is the extension of the
-dynamical zeta function to degenerate maps. The Lefschetz–Hopf theorem identifies `i(fⁿ)` with
-the Lefschetz number `L(fⁿ)`, and so the fixed-point index zeta function with the Lefschetz zeta
-function `ContinuousMap.lefschetzZeta`
-(`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`). So the specialized orbit zeta function of
-a perturbation with nondegenerate periodic points is the Lefschetz zeta function of the
+dynamical zeta function to degenerate maps. The Lefschetz–Hopf theorem identifies $`i(f^n)` with the
+Lefschetz number $`L(f^n)`, and so the fixed-point index zeta function with the Lefschetz zeta
+function {name}`ContinuousMap.lefschetzZeta`
+({name}`ContinuousMap.fixedPointIndexZeta_eq_lefschetzZeta`). So the specialized orbit zeta function
+of a perturbation with nondegenerate periodic points is the Lefschetz zeta function of the
 unperturbed map
-(`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta`), even when
-that map is degenerate.
+({forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta`), even
+when that map is degenerate.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`: the
-  specialized orbit zeta function of a perturbation with nondegenerate periodic points is the
+* {forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`:
+  the specialized orbit zeta function of a perturbation with nondegenerate periodic points is the
   fixed-point index zeta function of the unperturbed map.
-* `TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta`: it is the
-  Lefschetz zeta function of the unperturbed map.
-* `TauCeti.SmoothMappingTorus.`
-  `mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFiltration`: the same
-  below a period cutoff, for a perturbation that is nondegenerate up to the cutoff.
-* `TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_mapRingHom_orbitZeta_mem_periodFiltration`:
+* {forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta`: it is
+  the Lefschetz zeta function of the unperturbed map.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFiltration)}`mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFiltration`:
+  the same below a period cutoff, for a perturbation that is nondegenerate up to the cutoff.
+* {forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_mapRingHom_orbitZeta_mem_periodFiltration`:
   independence of the perturbation below the cutoff.
-* `TauCeti.SmoothMappingTorus.`
-  `mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta` and
-  `TauCeti.SmoothMappingTorus.`
-  `mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_periodFiltration`: the
-  orbit zeta function of an isotopic perturbation, transported to `H₁(Y_φ; ℤ)`, specializes to the
-  fixed-point index zeta function of `φ`, in every period or below a cutoff.
-* `TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`:
-  when the time period of `Y_φ` is injective, the transported orbit zeta function is the
-  fixed-point index zeta function of `φ` at `e^g`, for the class `g` of time period one.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta)}`mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`
+  and {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_periodFiltration)}`mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_periodFiltration`:
+  the orbit zeta function of an isotopic perturbation, transported to
+  $`H_1(Y_{\varphi}; \mathbb{Z})`, specializes to the fixed-point index zeta function of $`\varphi`,
+  in every period or below a cutoff.
+* {forward}`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`:
+  when the time period of $`Y_{\varphi}` is injective, the transported orbit zeta function is the
+  fixed-point index zeta function of $`\varphi` at $`e^g`, for the class $`g` of time period one.
 
 ## References
 
-* A. Dold, *Fixed point indices of iterated maps*, Invent. Math. 74 (1983), 419–435.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* A. Dold, _Fixed point indices of iterated maps_, Invent. Math. 74 (1983), 419–435.
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158, §3 (the zeta function of a symplectic map and its perturbations).
 -/
 
@@ -129,8 +135,8 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   (hrep : ∀ y ∈ periodicPts ψ, ∃! i, ∃ j, (⇑ψ)^[j] (x i) = y)
   (k : Type) [Field k] [Algebra ℚ k]
 
-/-- When the fixed points of `ψ^[n]` are nondegenerate, their signed count is the fixed-point
-index of `ψ^[n]`. -/
+/-- When the fixed points of $`\psi^n` are nondegenerate, their signed count is the fixed-point
+index of $`\psi^n`. -/
 private theorem finsum_sign_det_eq_globalFixedPointIndex {n : ℕ}
     (hnd : ∀ y, (⇑ψ)^[n] y = y → IsNondegenerateFixedPt I (⇑ψ)^[n] y) :
     (∑ᶠ y : {y : M // (⇑ψ)^[n] y = y}, (SignType.sign (LinearMap.det
@@ -141,14 +147,14 @@ private theorem finsum_sign_det_eq_globalFixedPointIndex {n : ℕ}
     hnd).symm
 
 include hxd hd hmin hrep in
-/-- **The orbit zeta function of a nondegenerate perturbation.** Let `ψ` be a diffeomorphism of a
-compact boundaryless manifold all of whose iterates have only nondegenerate fixed points, homotopic
-to a continuous map `f`, and let `x i` be points of least periods `d i > 0` such that every periodic
-point of `ψ` lies on the orbit of exactly one `x i`. Over a field `k` of characteristic zero, the
-pushforward along the integral time period of the orbit zeta function of the periodic orbits of
-`ψ` is the image at `t = e^1` of the fixed-point index zeta function
-`exp (∑_{n ≥ 1} i(fⁿ) tⁿ / n)` of `f`. In particular it depends on `ψ` only through its homotopy
-class. -/
+/-- *The orbit zeta function of a nondegenerate perturbation.* Let {lean}`ψ` be a diffeomorphism of
+a compact boundaryless manifold all of whose iterates have only nondegenerate fixed points,
+homotopic to a continuous map {lean}`f`, and let $`x_i` be points of least periods $`d_i > 0` such
+that every periodic point of {lean}`ψ` lies on the orbit of exactly one $`x_i`. Over a field
+{lean}`k` of characteristic zero, the pushforward along the integral time period of the orbit zeta
+function of the periodic orbits of {lean}`ψ` is the image at $`t = e^1` of the fixed-point index
+zeta function $`\exp (\sum_{n \ge 1} i(f^n) t^n / n)` of {lean}`f`. In particular it depends on
+{lean}`ψ` only through its homotopy class. -/
 theorem mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta
     (hnd : ∀ N, IsNondegenerateUpToPeriod I ψ N)
     {f : C(M, M)} (hf : (⟨ψ, ψ.continuous⟩ : C(M, M)).Homotopic f) :
@@ -167,16 +173,17 @@ theorem mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta
   simp only [ContinuousMap.coe_mk]
 
 include hxd hd hmin hrep in
-/-- **The orbit zeta function of a nondegenerate perturbation is the Lefschetz zeta function.** Let
-`ψ` be a diffeomorphism of a compact boundaryless manifold all of whose iterates have only
-nondegenerate fixed points, homotopic to a continuous map `f`, and let `x i` be points of least
-periods `d i > 0` such that every periodic point of `ψ` lies on the orbit of exactly one `x i`. Over
-a field `k` of characteristic zero, the pushforward along the integral time period of the orbit
-zeta function of the periodic orbits of `ψ` is the image at `t = e^1` of the Lefschetz zeta
-function `exp (∑_{n ≥ 1} L(fⁿ) tⁿ / n)` of `f`, the homological zeta function. For a surface
-diffeomorphism `f` of degree one acting by `P` on `H₁`, the Lefschetz zeta function is
-`det (1 - t P) / (1 - t) ^ 2`
-(`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`). -/
+/-- *The orbit zeta function of a nondegenerate perturbation is the Lefschetz zeta function.* Let
+{lean}`ψ` be a diffeomorphism of a compact boundaryless manifold all of whose iterates have only
+nondegenerate fixed points, homotopic to a continuous map {lean}`f`, and let $`x_i` be points of
+least periods $`d_i > 0` such that every periodic point of {lean}`ψ` lies on the orbit of exactly
+one $`x_i`. Over a field {lean}`k` of characteristic zero, the pushforward along the integral time
+period of the orbit zeta function of the periodic orbits of {lean}`ψ` is the image at $`t = e^1` of
+the Lefschetz zeta function $`\exp (\sum_{n \ge 1} L(f^n) t^n / n)` of {lean}`f`, the homological
+zeta function. For a surface diffeomorphism {lean}`f` of degree one acting by $`P` on $`H_1`, the
+Lefschetz zeta function is $`\det (1 - t P) / (1 - t)^2`
+({name}`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`).
+-/
 theorem mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta
     (hnd : ∀ N, IsNondegenerateUpToPeriod I ψ N)
     {f : C(M, M)} (hf : (⟨ψ, ψ.continuous⟩ : C(M, M)).Homotopic f) :
@@ -190,14 +197,15 @@ theorem mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta
     f.fixedPointIndexZeta_eq_lefschetzZeta]
 
 include hxd hd hmin hrep in
-/-- **The orbit zeta function of a perturbation that is nondegenerate up to a cutoff.** Let `ψ` be
-a diffeomorphism of a compact boundaryless manifold whose iterates `ψ^[n]`, `0 < n ≤ C`, have only
-nondegenerate fixed points, homotopic to a continuous map `f`, and let `x i` be points of least
-periods `d i > 0` such that every periodic point of `ψ` lies on the orbit of exactly one `x i`. Over
-a field `k` of characteristic zero, the pushforward along the integral time period of the orbit
-zeta function of the periodic orbits of `ψ` of period at most `C` agrees with the image at
-`t = e^1` of the fixed-point index zeta function `exp (∑_{n ≥ 1} i(fⁿ) tⁿ / n)` of `f` in every
-period at most `C`. No condition is imposed on the iterates beyond `C`. -/
+/-- *The orbit zeta function of a perturbation that is nondegenerate up to a cutoff.* Let {lean}`ψ`
+be a diffeomorphism of a compact boundaryless manifold whose iterates $`\psi^n`, $`0 < n \le C`,
+have only nondegenerate fixed points, homotopic to a continuous map {lean}`f`, and let $`x_i` be
+points of least periods $`d_i > 0` such that every periodic point of {lean}`ψ` lies on the orbit of
+exactly one $`x_i`. Over a field {lean}`k` of characteristic zero, the pushforward along the
+integral time period of the orbit zeta function of the periodic orbits of {lean}`ψ` of period at
+most {lean}`C` agrees with the image at $`t = e^1` of the fixed-point index zeta function
+$`\exp (\sum_{n \ge 1} i(f^n) t^n / n)` of {lean}`f` in every period at most {lean}`C`. No condition
+is imposed on the iterates beyond {lean}`C`. -/
 theorem mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFiltration {C : ℕ}
     (hnd : IsNondegenerateUpToPeriod I ψ C)
     {f : C(M, M)} (hf : (⟨ψ, ψ.continuous⟩ : C(M, M)).Homotopic f) :
@@ -217,13 +225,13 @@ theorem mapRingHom_orbitZeta_sub_ofPowerSeries_fixedPointIndexZeta_mem_periodFil
   simp only [ContinuousMap.coe_mk]
 
 include hxd hd hmin hrep in
-/-- **Independence of the perturbation.** Let `ψ` and `ψ'` be homotopic diffeomorphisms of a
-compact boundaryless manifold whose iterates up to the period `C` have only nondegenerate fixed
-points, such as two perturbations of one map that are nondegenerate up to `C`, with orbit
-representatives `x i` of least periods `d i` and `x' i` of least periods `d' i`. Over a field `k`
-of characteristic zero, the pushforwards along the integral time periods of the orbit zeta
-functions of their periodic orbits of period at most `C` agree in every period at most `C`: both
-agree there with the fixed-point index zeta function of `ψ`. -/
+/-- *Independence of the perturbation.* Let {lean}`ψ` and {lean}`ψ'` be homotopic diffeomorphisms of
+a compact boundaryless manifold whose iterates up to the period {lean}`C` have only nondegenerate
+fixed points, such as two perturbations of one map that are nondegenerate up to {lean}`C`, with
+orbit representatives $`x_i` of least periods $`d_i` and $`x'_i` of least periods $`d'_i`. Over a
+field {lean}`k` of characteristic zero, the pushforwards along the integral time periods of the
+orbit zeta functions of their periodic orbits of period at most {lean}`C` agree in every period at
+most {lean}`C`: both agree there with the fixed-point index zeta function of {lean}`ψ`. -/
 theorem mapRingHom_orbitZeta_sub_mapRingHom_orbitZeta_mem_periodFiltration {C : ℕ}
     (hnd : IsNondegenerateUpToPeriod I ψ C)
     {ψ' : M ≃ₘ⟮I, I⟯ M} {ι' : Type*} {x' : ι' → M} {d' : ι' → ℕ}
@@ -254,13 +262,14 @@ section Isotopy
 variable {φ : M ≃ₘ⟮I, I⟯ M} (Φ : Diffeotopy I ∞ M) (hΦ : ψ * Φ.final = φ)
 
 include hxd hd hmin hrep in
-/-- **The specialization of the orbit zeta function of an isotopic perturbation.** Let `ψ ∘ Φ₁ = φ`
-for a diffeotopy `Φ` of a compact boundaryless manifold, all iterates of `ψ` having only
-nondegenerate fixed points, and let `x i` be points of least periods `d i > 0`, one on each
-periodic orbit of `ψ`. Transport the orbit zeta function of `ψ` to the Novikov completion of
-`H₁(Y_φ; ℤ)` through the diffeomorphism `Y_φ ≃ Y_ψ` induced by `Φ`. Over a field `k` of
-characteristic zero, its pushforward along the integral time period of `φ` is the image at
-`t = e^1` of the fixed-point index zeta function of `φ`. -/
+/-- *The specialization of the orbit zeta function of an isotopic perturbation.* Let
+$`\psi \circ \Phi_1 = \varphi` for a diffeotopy {lean}`Φ` of a compact boundaryless manifold, all
+iterates of {lean}`ψ` having only nondegenerate fixed points, and let $`x_i` be points of least
+periods $`d_i > 0`, one on each periodic orbit of {lean}`ψ`. Transport the orbit zeta function of
+{lean}`ψ` to the Novikov completion of $`H_1(Y_{\varphi}; \mathbb{Z})` through the diffeomorphism
+$`Y_{\varphi} \simeq Y_{\psi}` induced by {lean}`Φ`. Over a field {lean}`k` of characteristic zero,
+its pushforward along the integral time period of {lean}`φ` is the image at $`t = e^1` of the
+fixed-point index zeta function of {lean}`φ`. -/
 theorem mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta
     (hnd : ∀ N, IsNondegenerateUpToPeriod I ψ N) :
     mapRingHom (RingHom.id k) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
@@ -279,14 +288,15 @@ theorem mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointInd
     (Diffeotopy.continuousMap_homotopic_of_mul_final_eq Φ hΦ)
 
 include hxd hd hmin hrep in
-/-- **The specialization of the orbit zeta function of an isotopic perturbation, below a cutoff.**
-Let `ψ ∘ Φ₁ = φ` for a diffeotopy `Φ` of a compact boundaryless manifold, the iterates `ψ^[n]`,
-`0 < n ≤ C`, having only nondegenerate fixed points, and let `x i` be points of least periods
-`d i > 0`, one on each periodic orbit of `ψ`. Transport the orbit zeta function of the periodic
-orbits of `ψ` of period at most `C` to the Novikov completion of `H₁(Y_φ; ℤ)` through the
-diffeomorphism `Y_φ ≃ Y_ψ` induced by `Φ`. Over a field `k` of characteristic zero, its pushforward
-along the integral time period of `φ` agrees with the image at `t = e^1` of the fixed-point index
-zeta function of `φ` in every period at most `C`. -/
+/-- *The specialization of the orbit zeta function of an isotopic perturbation, below a cutoff.* Let
+$`\psi \circ \Phi_1 = \varphi` for a diffeotopy {lean}`Φ` of a compact boundaryless manifold, the
+iterates $`\psi^n`, $`0 < n \le C`, having only nondegenerate fixed points, and let $`x_i` be points
+of least periods $`d_i > 0`, one on each periodic orbit of {lean}`ψ`. Transport the orbit zeta
+function of the periodic orbits of {lean}`ψ` of period at most {lean}`C` to the Novikov completion
+of $`H_1(Y_{\varphi}; \mathbb{Z})` through the diffeomorphism $`Y_{\varphi} \simeq Y_{\psi}` induced
+by {lean}`Φ`. Over a field {lean}`k` of characteristic zero, its pushforward along the integral time
+period of {lean}`φ` agrees with the image at $`t = e^1` of the fixed-point index zeta function of
+{lean}`φ` in every period at most {lean}`C`. -/
 theorem mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_periodFiltration
     {C : ℕ} (hnd : IsNondegenerateUpToPeriod I ψ C) :
     mapRingHom (RingHom.id k) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
@@ -309,16 +319,18 @@ theorem mapRingHom_orbitZeta_symm_congrDiffeotopy_sub_fixedPointIndexZeta_mem_pe
     hmin hrep k hnd (Diffeotopy.continuousMap_homotopic_of_mul_final_eq Φ hΦ)
 
 include hxd hd hmin hrep in
-/-- **The orbit zeta function of a perturbation when `H₁(Y_φ; ℤ) ≅ ℤ`.** Let `ψ ∘ Φ₁ = φ` for a
-diffeotopy `Φ` of a compact boundaryless manifold, all iterates of `ψ` having only nondegenerate
-fixed points, and let `x i` be points of least periods `d i > 0`, one on each periodic orbit of `ψ`.
-Suppose that the integral time period of `φ` is injective, as for a surface diffeomorphism with
-`det (1 - φ_*) = ±1` on `H₁`
-(`TauCeti.SmoothMappingTorus.intTimePeriodHom_injective_iff_isUnit_det`), and let
-`g ∈ H₁(Y_φ; ℤ)` have time period one. Then over a field `k` of characteristic zero the orbit zeta
-function of `ψ`, transported to the Novikov completion of `H₁(Y_φ; ℤ)` through the diffeomorphism
-`Y_φ ≃ Y_ψ` induced by `Φ`, is the image at `t = e^g` of the fixed-point index zeta function of
-`φ`. In particular it does not depend on the perturbation, its classes included. -/
+/-- *The orbit zeta function of a perturbation when
+$`H_1(Y_{\varphi}; \mathbb{Z}) \cong \mathbb{Z}`.* Let $`\psi \circ \Phi_1 = \varphi` for a
+diffeotopy {lean}`Φ` of a compact boundaryless manifold, all iterates of {lean}`ψ` having only
+nondegenerate fixed points, and let $`x_i` be points of least periods $`d_i > 0`, one on each
+periodic orbit of {lean}`ψ`. Suppose that the integral time period of {lean}`φ` is injective, as for
+a surface diffeomorphism with $`\det(1 - \varphi_*) = \pm 1` on $`H_1`
+({name (scope := "TauCeti.Geometry.Manifold.DeRham.MappingTorus.TimeClass")}`TauCeti.SmoothMappingTorus.intTimePeriodHom_injective_iff_isUnit_det`),
+and let $`g \in H_1(Y_{\varphi}; \mathbb{Z})` have time period one. Then over a field {lean}`k` of
+characteristic zero the orbit zeta function of {lean}`ψ`, transported to the Novikov completion of
+$`H_1(Y_{\varphi}; \mathbb{Z})` through the diffeomorphism $`Y_{\varphi} \simeq Y_{\psi}` induced by
+{lean}`Φ`, is the image at $`t = e^g` of the fixed-point index zeta function of {lean}`φ`. In
+particular it does not depend on the perturbation, its classes included. -/
 theorem orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta
     (hnd : ∀ N, IsNondegenerateUpToPeriod I ψ N) (hinj : Function.Injective (intTimePeriodHom φ))
     {g : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1}

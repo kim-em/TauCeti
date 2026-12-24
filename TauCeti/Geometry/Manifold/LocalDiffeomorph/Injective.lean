@@ -10,6 +10,9 @@ public import TauCeti.Topology.IsLocalHomeomorph.Basic
 public import TauCeti.Geometry.Manifold.Diffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective local diffeomorphisms on open sets
@@ -19,22 +22,23 @@ its image. The inverse is smooth because it agrees near each image point with a 
 smooth inverse.
 
 Main results:
-* `IsLocalDiffeomorphOn.contMDiffOn_invFunOn`: the inverse on an injective open set is smooth.
-* `IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn`: the partial diffeomorphism onto the image,
-  with simp lemmas for its source, target, forward function and inverse.
-* `IsLocalDiffeomorph.diffeomorphOfInjective`: an injective local diffeomorphism as a
+* {forward}`IsLocalDiffeomorphOn.contMDiffOn_invFunOn`: the inverse on an injective open set is
+  smooth.
+* {forward}`IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn`: the partial diffeomorphism onto the
+  image, with simp lemmas for its source, target, forward function and inverse.
+* {forward}`IsLocalDiffeomorph.diffeomorphOfInjective`: an injective local diffeomorphism as a
   diffeomorphism onto its open image.
-* `IsLocalDiffeomorphOn.exists_image_setOf_le_eq`: the image of a compact sublevel contained in
-  the open set is again a sublevel, of a continuous function agreeing with the original one read
-  through the inverse near the image of the level.
-* `IsLocalDiffeomorph.diffeomorphOfInjectiveOfRangeEq`: the same construction onto a
+* {forward}`IsLocalDiffeomorphOn.exists_image_setOf_le_eq`: the image of a compact sublevel
+  contained in the open set is again a sublevel, of a continuous function agreeing with the original
+  one read through the inverse near the image of the level.
+* {forward}`IsLocalDiffeomorph.diffeomorphOfInjectiveOfRangeEq`: the same construction onto a
   specified open range, with forward and inverse computation laws.
 
-The construction extends Mathlib's `IsLocalDiffeomorph.diffeomorphOfBijective`, using
-`Set.InjOn.toPartialEquiv` for the inverse and its inverse laws. Nonemptiness of the domain
+The construction extends Mathlib's {name}`IsLocalDiffeomorph.diffeomorphOfBijective`, using
+{name}`Set.InjOn.toPartialEquiv` for the inverse and its inverse laws. Nonemptiness of the domain
 is required to define the inverse function outside the image, even when the open set is empty.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Proposition 4.6.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Proposition 4.6.
 -/
 
 public section
@@ -57,7 +61,7 @@ namespace IsLocalDiffeomorphOn
 
 variable [Nonempty M]
 
-/-- The inverse of a local diffeomorphism injective on an open set is `C^n` on its image.
+/-- The inverse of a local diffeomorphism injective on an open set is $`C^n` on its image.
 The values chosen outside the image impose no regularity requirement. -/
 theorem contMDiffOn_invFunOn (hf : IsLocalDiffeomorphOn I J n f s)
     (hs : IsOpen s) (hinj : InjOn f s) :
@@ -113,12 +117,13 @@ variable {E F H G M N : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Norme
   [TopologicalSpace N] [ChartedSpace G N] [T2Space N] [IsManifold J ∞ N]
   {n : WithTop ℕ∞} {f : M → N} {s : Set M}
 
-/-- **The image of a compact sublevel is a sublevel.** Let `f` be a local diffeomorphism injective
-on an open set `s` containing the compact sublevel `{g ≤ c}` of a continuous function `g`. Then
-`f '' {g ≤ c}` is the sublevel `{g' ≤ c}` of a continuous function `g'` on the target which takes
-the value `g x` at `f x` for `g x ≤ c`, and agrees with `g` read through the inverse of `f` on `s`
-near the image of each point of the level `g⁻¹(c)`. The function `g'` is `g ∘ f⁻¹` truncated at
-`c + 1` and cut off to the constant `c + 1` away from the image. -/
+/-- *The image of a compact sublevel is a sublevel.* Let {lean}`f` be a local diffeomorphism
+injective on an open set {lean}`s` containing the compact sublevel $`\{g \le c\}` of a continuous
+function {lean}`g`. Then $`f(\{g \le c\})` is the sublevel $`\{g' \le c\}` of a continuous function
+$`g'` on the target which takes the value $`g(x)` at $`f(x)` for $`g x \le c`, and agrees with
+{lean}`g` read through the inverse of {lean}`f` on {lean}`s` near the image of each point of the
+level $`g^{-1}(c)`. The function $`g'` is $`g \circ f^{-1}` truncated at $`c + 1` and cut off to the
+constant $`c + 1` away from the image. -/
 theorem IsLocalDiffeomorphOn.exists_image_setOf_le_eq (hf : IsLocalDiffeomorphOn I J n f s)
     (hs : IsOpen s) (hinj : InjOn f s) {g : M → ℝ} {c : ℝ} (hg : Continuous g)
     (hK : IsCompact {x | g x ≤ c}) (hKs : {x | g x ≤ c} ⊆ s) :
@@ -173,8 +178,8 @@ end Sublevel
 namespace IsLocalDiffeomorph
 
 /-- An injective local diffeomorphism is a diffeomorphism onto its image, the open subset
-`IsLocalDiffeomorph.image` with the charts Mathlib restricts to it. The inverse is smooth because
-it agrees near each image point with a local smooth inverse. -/
+{name}`IsLocalDiffeomorph.image` with the charts Mathlib restricts to it. The inverse is smooth
+because it agrees near each image point with a local smooth inverse. -/
 def diffeomorphOfInjective (hf : IsLocalDiffeomorph I J n f) (hinj : Injective f) :
     M ≃ₘ^n⟮I, J⟯ hf.image where
   toEquiv := Equiv.ofInjective f hinj
@@ -196,7 +201,7 @@ theorem coe_diffeomorphOfInjective_apply (x : M) : (hf.diffeomorphOfInjective hi
 
 /-- The local diffeomorphism undoes the inverse of the diffeomorphism onto its image.
 
-Not `@[simp]`: its left-hand side has the variable head `f`. -/
+Not {attr}`@[simp]`: its left-hand side has the variable head {lean}`f`. -/
 theorem apply_diffeomorphOfInjective_symm (y : hf.image) :
     f ((hf.diffeomorphOfInjective hinj).symm y) = y :=
   Equiv.apply_ofInjective_symm hinj y
@@ -224,7 +229,7 @@ theorem diffeomorphOfInjectiveOfRangeEq_apply_coe
 
 /-- The original map undoes the inverse of the diffeomorphism onto its specified open range.
 
-Not `@[simp]`: its left-hand side has the variable head `f`. -/
+Not {attr}`@[simp]`: its left-hand side has the variable head {lean}`f`. -/
 theorem apply_diffeomorphOfInjectiveOfRangeEq_symm {U : TopologicalSpace.Opens N}
     (hrange : range f = U) (y : U) :
     f ((hf.diffeomorphOfInjectiveOfRangeEq hinj hrange).symm y) = y := by

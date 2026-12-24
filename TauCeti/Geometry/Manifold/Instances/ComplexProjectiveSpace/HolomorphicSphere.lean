@@ -12,77 +12,86 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Unitary
 public import TauCeti.Geometry.Manifold.Projectivization.HolomorphicSphere
 public import TauCeti.Geometry.Symplectic.Manifold.Energy.Sphere
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic spheres in complex projective space and the line class
 
-The Fubini–Study form `ω_FS` of `CPⁿ⁺¹` (`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`) has
-area `1` on the class of a line
-(`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_lineClass`), and the line class
-generates `π₂(CPⁿ⁺¹) ≅ ℤ`. This file draws the consequences for the areas of sphere classes and of
-holomorphic spheres.
+The Fubini–Study form $`\omega_{FS}` of $`\mathrm{CP}^{n+1}`
+({name}`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`) has area $`1` on the class of a line
+({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_lineClass`), and the line
+class generates $`\pi_2(\mathrm{CP}^{n+1}) \cong \mathbb{Z}`. This file draws the consequences for
+the areas of sphere classes and of holomorphic spheres.
 
-* **Areas of sphere classes.** At every base point `[v]`, the area of a class is its image under
-  the isomorphism `π₂(CPⁿ⁺¹, [v]) ≃ ℤ` of the Hopf fibration
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt`). At
-  `[e₁]` this holds because every class is a power of the line class; a unitary matrix carrying
-  `[e₁]` to `[v]` preserves both the area
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_homotopyGroupMap_smul`) and the
-  isomorphism with `ℤ` (`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt_homotopyGroupMap_smul`). So
-  at every base point the area of a sphere class is an integer
-  (`TauCeti.ComplexProjectiveSpace.exists_sphereIntegral_fubiniStudyForm_eq_intCast`) and a sphere
-  class is determined by its area
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_injective`). In particular a
-  class is carried to the line class along a path exactly when its area is `1`
-  (`TauCeti.ComplexProjectiveSpace.homotopyGroupTransport_eq_lineClass_iff`).
-* **Holomorphic spheres.** The form `ω_FS` is compatible with the standard complex structure of
-  `CPⁿ⁺¹`, so the class of a holomorphic sphere `u : OnePoint ℂ → CPⁿ⁺¹` has area its energy,
-  which is nonnegative and vanishes only for constant `u`
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_zero_iff`). Hence the area
-  of a holomorphic sphere is a natural number
-  (`TauCeti.ComplexProjectiveSpace.exists_sphereIntegral_fubiniStudyForm_eq_natCast`), at least
-  `1` when the sphere is not constant
-  (`TauCeti.ComplexProjectiveSpace.one_le_sphereIntegral_fubiniStudyForm`).
-* **The line class is indecomposable.** Since every nonconstant holomorphic sphere has area at
-  least `1`, the results on families of spheres of total area less than twice a minimal area
-  (`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`) apply with minimal area `1`: if
-  the areas of finitely many holomorphic spheres add up to `1`, exactly one of them is not constant
-  (`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one`), and
-  it has area `1`
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_of_sum_eq_one`), so it
-  represents the line class. Since a class is determined by its area, this applies to the
-  components of a genus-zero stable map in the line class of `CPⁿ⁺¹`: the classes of its
-  components add up to the line class, so exactly one component is not constant, and that
+* *Areas of sphere classes.* At every base point $`[v]`, the area of a class is its image under the
+  isomorphism $`\pi_2(\mathrm{CP}^{n+1}, [v]) \simeq \mathbb{Z}` of the Hopf fibration
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt`).
+  At $`[e_1]` this holds because every class is a power of the line class; a unitary matrix carrying
+  $`[e_1]` to $`[v]` preserves both the area
+  ({name}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_homotopyGroupMap_smul`) and
+  the isomorphism with $`\mathbb{Z}`
+  ({name}`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt_homotopyGroupMap_smul`). So at every base
+  point the area of a sphere class is an integer
+  ({forward}`TauCeti.ComplexProjectiveSpace.exists_sphereIntegral_fubiniStudyForm_eq_intCast`) and a
+  sphere class is determined by its area
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_injective`). In
+  particular a class is carried to the line class along a path exactly when its area is $`1`
+  ({forward}`TauCeti.ComplexProjectiveSpace.homotopyGroupTransport_eq_lineClass_iff`).
+* *Holomorphic spheres.* The form $`\omega_{FS}` is compatible with the standard complex structure
+  of $`\mathrm{CP}^{n+1}`, so the class of a holomorphic sphere
+  $`u : \operatorname{OnePoint}(\mathbb{C}) \to \mathrm{CP}^{n+1}` has area its energy, which is
+  nonnegative and vanishes only for constant $`u`
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_zero_iff`). Hence the
+  area of a holomorphic sphere is a natural number
+  ({forward}`TauCeti.ComplexProjectiveSpace.exists_sphereIntegral_fubiniStudyForm_eq_natCast`), at
+  least $`1` when the sphere is not constant
+  ({forward}`TauCeti.ComplexProjectiveSpace.one_le_sphereIntegral_fubiniStudyForm`).
+* *The line class is indecomposable.* Since every nonconstant holomorphic sphere has area at least
+  $`1`, the results on families of spheres of total area less than twice a minimal area
+  ({name}`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt`) apply with minimal area
+  $`1`: if the areas of finitely many holomorphic spheres add up to $`1`, exactly one of them is not
+  constant
+  ({forward}`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one`),
+  and it has area $`1`
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_of_sum_eq_one`),
+  so it represents the line class. Since a class is determined by its area, this applies to the
+  components of a genus-zero stable map in the line class of $`\mathrm{CP}^{n+1}`: the classes of
+  its components add up to the line class, so exactly one component is not constant, and that
   component represents the line class itself.
-* **Spheres of area one are lines.** A continuous map `u` of the Riemann sphere to `CPⁿ⁺¹` given,
-  through `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, by polynomials of degree at
-  most `d` without common zero and with nonzero coefficient vector of `X^d` has area `d`
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_of_polynomial`, stated for
-  `TauCeti.RiemannSurface.polynomialSphere` as
-  `TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_of_eq_polynomialSphere`): the
-  class of a polynomial sphere is `d` times the generator, and the area of a class is its degree.
-  Every holomorphic sphere is polynomial (`TauCeti.RiemannSurface.exists_polynomial_eq_mk`, applied
-  through the biholomorphism `TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization` of the
-  two models of projective space), so a holomorphic sphere has area `1` exactly when it is
-  a line `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, read through the
-  identification `OnePoint.equivProjectivization` of the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)`
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_iff`). A line has area `1`
-  whether or not it is given as a holomorphic map
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_of_eq_map`).
+* *Spheres of area one are lines.* A continuous map $`u` of the Riemann sphere to
+  $`\mathrm{CP}^{n+1}` given, through
+  {name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, by polynomials of degree at
+  most $`d` without common zero and with nonzero coefficient vector of $`X^d` has area $`d`
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_of_polynomial`, stated
+  for {name}`TauCeti.RiemannSurface.polynomialSphere` as
+  {forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_of_eq_polynomialSphere`):
+  the class of a polynomial sphere is $`d` times the generator, and the area of a class is its
+  degree. Every holomorphic sphere is polynomial
+  ({name}`TauCeti.RiemannSurface.exists_polynomial_eq_mk`, applied through the biholomorphism
+  {name}`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization` of the two models of projective
+  space), so a holomorphic sphere has area $`1` exactly when it is a line $`[x] \mapsto [A x]` of an
+  injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read through the identification
+  {name}`OnePoint.equivProjectivization` of the Riemann sphere with
+  $`\mathbb{P}(\operatorname{Fin}(2) \to \mathbb{C})`
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_iff`). A line has
+  area $`1` whether or not it is given as a holomorphic map
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_of_eq_map`).
 
 Together, the last two items say that the one nonconstant component of a genus-zero stable map in
-the line class of `CPⁿ⁺¹` is a line, the other components being constant. This is the description
-of these stable maps on which the regularity of the moduli space of lines and the count of lines
-through two points rest; stable maps themselves are not formalized here.
+the line class of $`\mathrm{CP}^{n+1}` is a line, the other components being constant. This is the
+description of these stable maps on which the regularity of the moduli space of lines and the count
+of lines through two points rest; stable maps themselves are not formalized here.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 2.2 (Lemma 2.2.1: the energy of a holomorphic sphere
   is the symplectic area of its class).
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2, AMS (1997), 45–96, Section 10
-  (stable maps of degree one to projective space and the quantum cohomology of `ℙʳ`).
+  (stable maps of degree one to projective space and the quantum cohomology of $`\mathbb{P}^r`).
 -/
 
 public section
@@ -95,16 +104,18 @@ variable {n : ℕ}
 
 /-! ### Areas of sphere classes -/
 
-/-- **The line class has Fubini–Study area `1`.** It is the class of
-`TauCeti.ComplexProjectiveSpace.lineSquare n`, of area `1`, carried to `[e₁]` by the identity. -/
+/-- *The line class has Fubini–Study area $`1`.* It is the class of
+{lean}`TauCeti.ComplexProjectiveSpace.lineSquare n`, of area $`1`, carried to $`[e_1]` by the
+identity. -/
 theorem sphereIntegral_fubiniStudyForm_lineClass :
     sphereIntegral (fubiniStudyForm (n + 1)).val (mk (n + 1) (affineUnitVector 1 0))
       (lineClass n) = 1 := by
   rw [← pi2MulEquivInt_symm_ofAdd_one]
   exact sphereIntegral_fubiniStudyForm_pi2MulEquivInt_symm_ofAdd_one
 
-/-- At the base point `[e₁] = mk (n + 1) (affineUnitVector 1 0)` the area of a class is its
-degree: every class is a power of the line class, of area `1`, and the area is additive. -/
+/-- At the base point $`[e_1] = mk(n + 1, \operatorname{affineUnitVector}(1, 0))` the area of a
+class is its degree: every class is a power of the line class, of area $`1`, and the area is
+additive. -/
 private theorem sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt_affineUnitVector
     (a : π_ 2 (ComplexProjectiveSpace (n + 1)) (mk (n + 1) (affineUnitVector 1 0))) :
     sphereIntegral (fubiniStudyForm (n + 1)).val (mk (n + 1) (affineUnitVector 1 0)) a =
@@ -118,10 +129,10 @@ private theorem sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt_affineUni
       (isSmoothForm_fubiniStudyForm (n + 1)) (mextDeriv_fubiniStudyForm (n + 1))) k
       (Additive.ofMul (lineClass n))
 
-/-- **The area of a sphere class of `CPⁿ⁺¹` is its degree.** At every base point `[v]`, for a unit
-vector `v` of `ℂⁿ⁺²`, the integral of the Fubini–Study form over a class of `π₂(CPⁿ⁺¹, [v])` is its
-image in `ℤ` under the isomorphism `TauCeti.ComplexProjectiveSpace.pi2MulEquivInt v` of the Hopf
-fibration. -/
+/-- *The area of a sphere class of $`\mathrm{CP}^{n+1}` is its degree.* At every base point $`[v]`,
+for a unit vector {lean}`v` of $`\mathbb{C}^{n+2}`, the integral of the Fubini–Study form over a
+class of $`\pi_2(\mathrm{CP}^{n+1}, [v])` is its image in $`\mathbb{Z}` under the isomorphism
+{lean}`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt v` of the Hopf fibration. -/
 theorem sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt
     (v : Metric.sphere (0 : EuclideanSpace ℂ (Fin (n + 2))) 1)
     (a : π_ 2 (ComplexProjectiveSpace (n + 1)) (mk (n + 1) v)) :
@@ -143,16 +154,16 @@ theorem sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt
     sphereIntegral_fubiniStudyForm_homotopyGroupMap_smul, pi2MulEquivInt_homotopyGroupMap_smul,
     sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt_affineUnitVector]
 
-/-- **Sphere classes of `CPⁿ⁺¹` have integral area.** At every base point `x`, the integral of the
-Fubini–Study form over a class of `π₂(CPⁿ⁺¹, x)` is an integer. -/
+/-- *Sphere classes of $`\mathrm{CP}^{n+1}` have integral area.* At every base point {lean}`x`, the
+integral of the Fubini–Study form over a class of $`\pi_2(\mathrm{CP}^{n+1}, x)` is an integer. -/
 theorem exists_sphereIntegral_fubiniStudyForm_eq_intCast {x : ComplexProjectiveSpace (n + 1)}
     (a : π_ 2 (ComplexProjectiveSpace (n + 1)) x) :
     ∃ k : ℤ, sphereIntegral (fubiniStudyForm (n + 1)).val x a = k := by
   obtain ⟨v, rfl⟩ := mk_surjective (n + 1) x
   exact ⟨_, sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt v a⟩
 
-/-- **A sphere class of `CPⁿ⁺¹` is determined by its area.** At every base point `x`, the integral
-of the Fubini–Study form is injective on `π₂(CPⁿ⁺¹, x)`. -/
+/-- *A sphere class of $`\mathrm{CP}^{n+1}` is determined by its area.* At every base point
+{lean}`x`, the integral of the Fubini–Study form is injective on $`\pi_2(\mathrm{CP}^{n+1}, x)`. -/
 theorem sphereIntegral_fubiniStudyForm_injective (x : ComplexProjectiveSpace (n + 1)) :
     Function.Injective (sphereIntegral (fubiniStudyForm (n + 1)).val x) := by
   obtain ⟨v, rfl⟩ := mk_surjective (n + 1) x
@@ -161,9 +172,9 @@ theorem sphereIntegral_fubiniStudyForm_injective (x : ComplexProjectiveSpace (n 
     sphereIntegral_fubiniStudyForm_eq_toAdd_pi2MulEquivInt, Int.cast_inj] at hab
   exact (pi2MulEquivInt _ _).injective (Multiplicative.toAdd.injective hab)
 
-/-- **The classes of area one are the line class.** A class of `π₂(CPⁿ⁺¹, x)` is carried to the
-line class `TauCeti.ComplexProjectiveSpace.lineClass n` along a path from `x` to its base point
-exactly when its Fubini–Study area is `1`. -/
+/-- *The classes of area one are the line class.* A class of $`\pi_2(\mathrm{CP}^{n+1}, x)` is
+carried to the line class {lean}`TauCeti.ComplexProjectiveSpace.lineClass n` along a path from
+{lean}`x` to its base point exactly when its Fubini–Study area is $`1`. -/
 theorem homotopyGroupTransport_eq_lineClass_iff {x : ComplexProjectiveSpace (n + 1)}
     (γ : Path x (mk (n + 1) (affineUnitVector 1 0))) (a : π_ 2 (ComplexProjectiveSpace (n + 1)) x) :
     homotopyGroupTransport γ a = lineClass n ↔
@@ -182,9 +193,9 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {u : OnePoint ℂ → ComplexProjectiveSpace (n + 1)}
 
-/-- **Holomorphic spheres in `CPⁿ⁺¹` of area zero are constant.** The Fubini–Study area of the
-class `u_*[S²]` of a smooth holomorphic map `u` of the Riemann sphere to `CPⁿ⁺¹` vanishes exactly
-when `u` is constant. -/
+/-- *Holomorphic spheres in $`\mathrm{CP}^{n+1}` of area zero are constant.* The Fubini–Study area
+of the class $`u_*[S^2]` of a smooth holomorphic map {lean}`u` of the Riemann sphere to
+$`\mathrm{CP}^{n+1}` vanishes exactly when {lean}`u` is constant. -/
 theorem sphereIntegral_fubiniStudyForm_eq_zero_iff
     (hu : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) ∞ u)
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -196,9 +207,9 @@ theorem sphereIntegral_fubiniStudyForm_eq_zero_iff
   compatible_fubiniStudyForm.tames.sphereIntegral_eq_zero_iff
     isSymplectic_fubiniStudyForm.isClosed hu hhol
 
-/-- **Holomorphic spheres in `CPⁿ⁺¹` have area a natural number.** The Fubini–Study area of the
-class `u_*[S²]` of a smooth holomorphic map `u` of the Riemann sphere to `CPⁿ⁺¹` is a natural
-number. -/
+/-- *Holomorphic spheres in $`\mathrm{CP}^{n+1}` have area a natural number.* The Fubini–Study area
+of the class $`u_*[S^2]` of a smooth holomorphic map {lean}`u` of the Riemann sphere to
+$`\mathrm{CP}^{n+1}` is a natural number. -/
 theorem exists_sphereIntegral_fubiniStudyForm_eq_natCast
     (hu : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) ∞ u)
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -214,9 +225,9 @@ theorem exists_sphereIntegral_fubiniStudyForm_eq_natCast
   rw [hk, Int.cast_nonneg_iff] at h0
   exact ⟨k.toNat, by rw [hk, ← Int.cast_natCast, Int.toNat_of_nonneg h0]⟩
 
-/-- **Nonconstant holomorphic spheres in `CPⁿ⁺¹` have area at least one.** The Fubini–Study area
-of the class `u_*[S²]` of a smooth holomorphic map `u` of the Riemann sphere to `CPⁿ⁺¹` is at
-least `1` unless `u` is constant. -/
+/-- *Nonconstant holomorphic spheres in $`\mathrm{CP}^{n+1}` have area at least one.* The
+Fubini–Study area of the class $`u_*[S^2]` of a smooth holomorphic map {lean}`u` of the Riemann
+sphere to $`\mathrm{CP}^{n+1}` is at least $`1` unless {lean}`u` is constant. -/
 theorem one_le_sphereIntegral_fubiniStudyForm
     (hu : ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) ∞ u)
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
@@ -248,11 +259,11 @@ variable {ι : Type*} [Fintype ι] {u : ι → OnePoint ℂ → ComplexProjectiv
       (ComplexProjectiveSpace (n + 1))) (u i))
 include hu hhol
 
-/-- **Exactly one sphere of a family of total area one is not constant.** If the Fubini–Study
-areas of finitely many smooth holomorphic maps `uᵢ` of the Riemann sphere to `CPⁿ⁺¹` add up to
-`1`, as for the components of a genus-zero stable map in the line class, exactly one `uᵢ` is not
-constant. This is `TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt` for the minimal
-area `1` (`TauCeti.ComplexProjectiveSpace.one_le_sphereIntegral_fubiniStudyForm`). -/
+/-- *Exactly one sphere of a family of total area one is not constant.* If the Fubini–Study areas of
+finitely many smooth holomorphic maps $`u_i` of the Riemann sphere to $`\mathrm{CP}^{n+1}` add up to
+$`1`, as for the components of a genus-zero stable map in the line class, exactly one $`u_i` is not
+constant. This is {name}`TauCeti.existsUnique_not_forall_eq_of_sum_sphereIntegral_lt` for the
+minimal area $`1` ({name}`TauCeti.ComplexProjectiveSpace.one_le_sphereIntegral_fubiniStudyForm`). -/
 theorem existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one
     (hsum : ∑ i, sphereIntegral (fubiniStudyForm (n + 1)).val (u i OnePoint.infty)
       (HomotopyGroup.map ⟨u i, (hu i).continuous⟩ rfl ⟦riemannSphereSquare⟧) = 1) :
@@ -262,11 +273,12 @@ theorem existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one
     (fun _ hw hwhol hnc ↦ one_le_sphereIntegral_fubiniStudyForm hw hwhol hnc)
     (by rw [hsum]; norm_num) (by rw [hsum]; exact one_pos)
 
-/-- **The nonconstant sphere of a family of total area one has area one.** If the Fubini–Study
-areas of finitely many smooth holomorphic maps `uᵢ` of the Riemann sphere to `CPⁿ⁺¹` add up to
-`1`, a nonconstant `uᵢ` has area `1`: by
-`TauCeti.ComplexProjectiveSpace.homotopyGroupTransport_eq_lineClass_iff`, it represents the line
-class. This is `TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt` for the minimal area `1`. -/
+/-- *The nonconstant sphere of a family of total area one has area one.* If the Fubini–Study areas
+of finitely many smooth holomorphic maps $`u_i` of the Riemann sphere to $`\mathrm{CP}^{n+1}` add up
+to $`1`, a nonconstant $`u_i` has area $`1`: by
+{name}`TauCeti.ComplexProjectiveSpace.homotopyGroupTransport_eq_lineClass_iff`, it represents the
+line class. This is {name}`TauCeti.sphereIntegral_eq_sum_of_sum_sphereIntegral_lt` for the minimal
+area $`1`. -/
 theorem sphereIntegral_fubiniStudyForm_eq_one_of_sum_eq_one
     (hsum : ∑ i, sphereIntegral (fubiniStudyForm (n + 1)).val (u i OnePoint.infty)
       (HomotopyGroup.map ⟨u i, (hu i).continuous⟩ rfl ⟦riemannSphereSquare⟧) = 1)
@@ -286,12 +298,13 @@ section Line
 
 open Polynomial
 
-/-- **The area of a polynomial sphere is its degree.** Let `u : ℂℙ¹ → CPⁿ⁺¹` be a continuous map
-from the Riemann sphere given by polynomials `P₀, …, Pₙ₊₁` of degree at most `d` without common
-zero, `u z = [P₀(z) : ⋯ : Pₙ₊₁(z)]` at `z ∈ ℂ` and `u ∞ = [p_d]` for the nonzero vector `p_d` of
-their coefficients of `X^d`, the points of `CPⁿ⁺¹` read as lines through
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`. Then the Fubini–Study area of the
-class `u_*[S²]` is `d`. -/
+/-- *The area of a polynomial sphere is its degree.* Let $`u : \mathbb{CP}^1 \to \mathrm{CP}^{n+1}`
+be a continuous map from the Riemann sphere given by polynomials $`P_0, \ldots, P_{n+1}` of degree
+at most {lean}`d` without common zero, $`u z = [P_0(z) : \cdots : P_{n+1}(z)]` at
+$`z \in \mathbb{C}` and $`u \infty = [p_d]` for the nonzero vector $`p_d` of their coefficients of
+$`X^d`, the points of $`\mathrm{CP}^{n+1}` read as lines through
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`. Then the Fubini–Study area of the
+class $`u_*[S^2]` is {lean}`d`. -/
 theorem sphereIntegral_fubiniStudyForm_eq_of_polynomial {P : Fin (n + 2) → ℂ[X]} {d : ℕ}
     (hdeg : ∀ j, (P j).natDegree ≤ d) {u : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1))}
     (hinf : ∃ h : (fun j ↦ (P j).coeff d) ≠ 0,
@@ -314,11 +327,12 @@ theorem sphereIntegral_fubiniStudyForm_eq_of_polynomial {P : Fin (n + 2) → ℂ
     pi2MulEquivInt_map_riemannSphereSquare_of_polynomial n.add_one_ne_zero hdeg hinf hfin v
       hv.symm, toAdd_ofAdd, Int.cast_natCast]
 
-/-- **The area of a polynomial sphere is its degree.** If a continuous map `u` of the Riemann
-sphere to `CPⁿ⁺¹` is the polynomial sphere `TauCeti.RiemannSurface.polynomialSphere P d hc hP`
-of polynomials `P₀, …, Pₙ₊₁` of degree at most `d`, read through
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, then the Fubini–Study area of the
-class `u_*[S²]` is `d`. -/
+/-- *The area of a polynomial sphere is its degree.* If a continuous map {lean}`u` of the Riemann
+sphere to $`\mathrm{CP}^{n+1}` is the polynomial sphere
+{lean}`TauCeti.RiemannSurface.polynomialSphere P d hc hP` of polynomials $`P_0, \ldots, P_{n+1}` of
+degree at most {lean}`d`, read through
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, then the Fubini–Study area of the
+class $`u_*[S^2]` is {lean}`d`. -/
 theorem sphereIntegral_fubiniStudyForm_eq_of_eq_polynomialSphere {P : Fin (n + 2) → ℂ[X]}
     {d : ℕ} {hc : (fun j ↦ (P j).coeff d) ≠ 0} {hP : ∀ z : ℂ, (fun j ↦ (P j).eval z) ≠ 0}
     (hdeg : ∀ j, (P j).natDegree ≤ d) {u : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1))}
@@ -330,11 +344,14 @@ theorem sphereIntegral_fubiniStudyForm_eq_of_eq_polynomialSphere {P : Fin (n + 2
     ⟨hc, by rw [hu, RiemannSurface.polynomialSphere_infty]⟩
     fun z ↦ ⟨hP z, by rw [hu, RiemannSurface.polynomialSphere_coe]⟩
 
-/-- **Lines have area one.** If a continuous map `u` of the Riemann sphere to `CPⁿ⁺¹` is the line
-`[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, read through the identifications
-`OnePoint.equivProjectivization` of the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)` and
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of `CPⁿ⁺¹` with
-`ℙ ℂ (Fin (n + 2) → ℂ)`, then the Fubini–Study area of the class `u_*[S²]` is `1`. -/
+/-- *Lines have area one.* If a continuous map {lean}`u` of the Riemann sphere to
+$`\mathrm{CP}^{n+1}` is the line $`[x] \mapsto [A x]` of an injective linear map
+$`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read through the identifications
+{name}`OnePoint.equivProjectivization` of the Riemann sphere with
+$`\mathbb{P}(\operatorname{Fin}(2) \to \mathbb{C})` and
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of $`\mathrm{CP}^{n+1}` with
+$`\mathbb{P}(\operatorname{Fin}(n + 2) \to \mathbb{C})`, then the Fubini–Study area of the class
+$`u_*[S^2]` is $`1`. -/
 theorem sphereIntegral_fubiniStudyForm_eq_one_of_eq_map
     {u : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1))}
     {A : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ} (hA : Function.Injective A)
@@ -372,12 +389,14 @@ theorem sphereIntegral_fubiniStudyForm_eq_one_of_eq_map
 
 attribute [local instance] Complex.finrank_real_complex_fact
 
-/-- **Holomorphic spheres of area one are lines.** A holomorphic map `u` of the Riemann
-sphere to `CPⁿ⁺¹` has Fubini–Study area `1`, that is, represents the line class, exactly when it
-is a line: the map `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, read through the
-identifications `OnePoint.equivProjectivization` of the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)` and
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of `CPⁿ⁺¹` with
-`ℙ ℂ (Fin (n + 2) → ℂ)`. -/
+/-- *Holomorphic spheres of area one are lines.* A holomorphic map {lean}`u` of the Riemann sphere
+to $`\mathrm{CP}^{n+1}` has Fubini–Study area $`1`, that is, represents the line class, exactly when
+it is a line: the map $`[x] \mapsto [A x]` of an injective linear map
+$`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read through the identifications
+{name}`OnePoint.equivProjectivization` of the Riemann sphere with
+$`\mathbb{P}(\operatorname{Fin}(2) \to \mathbb{C})` and
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of $`\mathrm{CP}^{n+1}` with
+$`\mathbb{P}(\operatorname{Fin}(n + 2) \to \mathbb{C})`. -/
 theorem sphereIntegral_fubiniStudyForm_eq_one_iff {u : OnePoint ℂ → ComplexProjectiveSpace (n + 1)}
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
       (SmoothAlmostComplexStructure.ofComplexManifold (Fin (n + 1) → ℂ)

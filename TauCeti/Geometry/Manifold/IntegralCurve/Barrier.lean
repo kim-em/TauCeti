@@ -13,29 +13,36 @@ import Mathlib.Topology.OpenPartialHomeomorph.Continuity
 import Mathlib.Topology.Order.MonotoneConvergence
 -- Private: the crossing estimate for a curve read in the chart.
 import TauCeti.Analysis.ODE.Barrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy barriers for curves on a manifold, read in a chart
 
-Let `z` be a continuous curve in a Hausdorff space `M` along which a function `f` does not increase,
-and let `ψ` be a chart of `M` with values in a proper real inner product space, whose target
-contains the closed ball of radius `r` about `x₀`. Suppose that, read in `ψ` near `x₀`, the function
-`f` is `φ ∘ ψ` and the curve solves `w' = V(w)`, and that `φ` decreases at rate at least `c ‖V‖` on
-the annulus `s < dist w x₀ < r`. Crossing the annulus then costs at least `c * (r - s)` of `f`
-(`TauCeti.mul_sub_le_sub_of_dist_le_of_le_dist`), so a curve that comes within distance `s` of
-`x₀` with less than that to spare stays in the chart, within distance `r` of `x₀`, from then on.
+Let $`z` be a continuous curve in a Hausdorff space $`M` along which a function $`f` does not
+increase, and let $`\psi` be a chart of $`M` with values in a proper real inner product space, whose
+target contains the closed ball of radius $`r` about $`x_0`. Suppose that, read in $`\psi` near
+$`x_0`, the function $`f` is $`\varphi \circ \psi` and the curve solves $`w' = V(w)`, and that
+$`\varphi` decreases at rate at least $`c \|V\|` on the annulus
+$`s < \operatorname{dist} w x_0 < r`. Crossing the annulus then costs at least $`c \cdot (r - s)` of
+$`f` ({name}`TauCeti.mul_sub_le_sub_of_dist_le_of_le_dist`), so a curve that comes within distance
+$`s` of $`x_0` with less than that to spare stays in the chart, within distance $`r` of $`x_0`, from
+then on.
 
-The preimage of the closed ball is compact, and so closed because `M` is Hausdorff, which keeps a
-curve leaving the ball inside the chart until it reaches distance `r`. This is the manifold form of
-the Euclidean barriers `IsIntegralCurve.dist_le_of_lt_add_mul` and
-`IsIntegralCurve.dist_le_of_sub_lt_mul`.
+The preimage of the closed ball is compact, and so closed because $`M` is Hausdorff, which keeps a
+curve leaving the ball inside the chart until it reaches distance $`r`. This is the manifold form of
+the Euclidean barriers
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Stable")}`IsIntegralCurve.dist_le_of_lt_add_mul`
+and
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Stable")}`IsIntegralCurve.dist_le_of_sub_lt_mul`.
 
 ## Main results
 
-* `TauCeti.mem_source_and_dist_le_of_lt_add_mul`: the energy barrier for a curve on a manifold,
-  read in a chart.
-* `TauCeti.mem_source_and_dist_le_of_sub_lt_mul`: the energy barrier for a curve on a manifold
-  joining two points, whose energy is small.
+* {forward}`TauCeti.mem_source_and_dist_le_of_lt_add_mul`: the energy barrier for a curve on a
+  manifold, read in a chart.
+* {forward}`TauCeti.mem_source_and_dist_le_of_sub_lt_mul`: the energy barrier for a curve on a
+  manifold joining two points, whose energy is small.
 -/
 
 public section
@@ -48,14 +55,16 @@ namespace TauCeti
 variable {M : Type*} [TopologicalSpace M] {W : Type*} [NormedAddCommGroup W]
   [InnerProductSpace ℝ W]
 
-/-- **An energy barrier in a chart confines a curve on a manifold.** Let `z` be a continuous curve
-in `M`, along which `f` does not increase and is bounded below by `m`. Let `ψ` be a chart of `M`
-whose target contains the closed ball of radius `r` about `x₀`. Suppose that while `z` is in that
-ball, read in `ψ`, the function `f` is `φ ∘ ψ`, with `φ` differentiable there, and that in the open
-ball `z` solves `w' = V(w)`. If `φ` decreases at rate at least `c` times `‖V‖` on the annulus
-`s < dist w x₀ < r`, and `z a` is within distance `s` of `x₀` at a value below `m + c * (r - s)`,
-then at every later time `z` stays in the chart, within distance `r` of `x₀`: to cross the annulus
-it would have to lose at least `c * (r - s)` of `f`, more than it has to spare above `m`. -/
+/-- *An energy barrier in a chart confines a curve on a manifold.* Let {lean}`z` be a continuous
+curve in {lean}`M`, along which {lean}`f` does not increase and is bounded below by {lean}`m`. Let
+{lean}`ψ` be a chart of {lean}`M` whose target contains the closed ball of radius {lean}`r` about
+{lean}`x₀`. Suppose that while {lean}`z` is in that ball, read in {lean}`ψ`, the function {lean}`f`
+is $`\varphi \circ \psi`, with {lean}`φ` differentiable there, and that in the open ball {lean}`z`
+solves $`w' = V(w)`. If {lean}`φ` decreases at rate at least {lean}`c` times $`\|V\|` on the annulus
+$`s < \operatorname{dist} w x_0 < r`, and {lean}`z a` is within distance {lean}`s` of {lean}`x₀` at
+a value below $`m + c \cdot (r - s)`, then at every later time {lean}`z` stays in the chart, within
+distance {lean}`r` of {lean}`x₀`: to cross the annulus it would have to lose at least
+$`c \cdot (r - s)` of {lean}`f`, more than it has to spare above {lean}`m`. -/
 theorem mem_source_and_dist_le_of_lt_add_mul [T2Space M] [ProperSpace W]
     {ψ : OpenPartialHomeomorph M W} {z : ℝ → M} {f : M → ℝ} {φ : W → ℝ} {V : W → W} {x₀ : W}
     {s r c m a : ℝ} (hz : Continuous z) (hr : Metric.closedBall x₀ r ⊆ ψ.target)
@@ -120,14 +129,16 @@ theorem mem_source_and_dist_le_of_lt_add_mul [T2Space M] [ProperSpace W]
   simp only [comp_apply, ← hfφ' a ⟨le_rfl, hab.le⟩, ← hfφ' b ⟨hab.le, le_rfl⟩] at hcross
   linarith [hm b]
 
-/-- **An energy barrier in a chart confines a connecting curve on a manifold.** Let `z` be a
-continuous curve in `M` from `P` to `P'`, along which `f` does not increase, with `f` continuous at
-`P` and `P'`. Let `ψ` be a chart of `M` whose target contains the closed ball of radius `r` about
-`x₀`. Suppose that while `z` is in that ball, read in `ψ`, the function `f` is `φ ∘ ψ`, with `φ`
-differentiable there, and that in the open ball `z` solves `w' = V(w)`. If `φ` decreases at rate
-at least `c` times `‖V‖` on the annulus `s < dist w x₀ < r`, if `P` lies in the chart within
-distance `s` of `x₀`, and if the energy `f P - f P'` is less than `c * (r - s)`, then `z` stays in
-the chart, within distance `r` of `x₀`, at all times. -/
+/-- *An energy barrier in a chart confines a connecting curve on a manifold.* Let {lean}`z` be a
+continuous curve in {lean}`M` from {lean}`P` to {lean}`P'`, along which {lean}`f` does not increase,
+with {lean}`f` continuous at {lean}`P` and {lean}`P'`. Let {lean}`ψ` be a chart of {lean}`M` whose
+target contains the closed ball of radius {lean}`r` about {lean}`x₀`. Suppose that while {lean}`z`
+is in that ball, read in {lean}`ψ`, the function {lean}`f` is $`\varphi \circ \psi`, with {lean}`φ`
+differentiable there, and that in the open ball {lean}`z` solves $`w' = V(w)`. If {lean}`φ`
+decreases at rate at least {lean}`c` times $`\|V\|` on the annulus
+$`s < \operatorname{dist} w x_0 < r`, if {lean}`P` lies in the chart within distance {lean}`s` of
+{lean}`x₀`, and if the energy {lean}`f P - f P'` is less than $`c \cdot (r - s)`, then {lean}`z`
+stays in the chart, within distance {lean}`r` of {lean}`x₀`, at all times. -/
 theorem mem_source_and_dist_le_of_sub_lt_mul [T2Space M] [ProperSpace W]
     {ψ : OpenPartialHomeomorph M W} {z : ℝ → M} {f : M → ℝ} {φ : W → ℝ} {V : W → W} {x₀ : W}
     {P P' : M} {s r c : ℝ} (hz : Continuous z) (hr : Metric.closedBall x₀ r ⊆ ψ.target)

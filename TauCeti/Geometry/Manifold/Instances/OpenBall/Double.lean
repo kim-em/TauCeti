@@ -9,21 +9,26 @@ public import TauCeti.Analysis.InnerProductSpace.Radial.Reflection
 public import TauCeti.Geometry.Manifold.Gluing.PartialDiffeomorph
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Doubles of open balls
 
-Two open balls of radius `L + ε` glue along the annulus `L - ε < ‖x‖ < L + ε`
-by reflecting the radial coordinate about the sphere of radius `L`. The two inclusions are
-open embeddings and local diffeomorphisms, and their ranges cover the double. The images of
-the two closed cores also cover the double. It is compact when the model space is proper and
-the collar width is positive. Within each ball,
-`mem_doubleCore_iff` characterizes the core by the closed radius bound, and
-`isCompact_doubleCore` gives compactness of each core.
+Two open balls of radius $`L + \varepsilon` glue along the annulus
+$`L - \varepsilon < \|x\| < L + \varepsilon` by reflecting the radial coordinate about the sphere of
+radius $`L`. The two inclusions are open embeddings and local diffeomorphisms, and their ranges
+cover the double. The images of the two closed cores also cover the double. It is compact when the
+model space is proper and the collar width is positive. Within each ball,
+{forward (full := TauCeti.OpenBall.mem_doubleCore_iff)}`mem_doubleCore_iff` characterizes the core
+by the closed radius bound, and
+{forward (full := TauCeti.OpenBall.isCompact_doubleCore)}`isCompact_doubleCore` gives compactness of
+each core.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 12.5.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 12.5.
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -37,7 +42,7 @@ namespace TauCeti.OpenBall
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- The open truncation used for gluing at radius `L`, with collar half-width `ε`. -/
+/-- The open truncation used for gluing at radius {lean}`L`, with collar half-width {lean}`ε`. -/
 def doublePiece (V : Type*) [NormedAddCommGroup V] (L ε : ℝ) : Opens V :=
   ⟨ball 0 (L + ε), isOpen_ball⟩
 
@@ -109,7 +114,8 @@ private theorem contMDiffOn_doubleTransitionFun (hL : 0 ≤ L - ε) :
       contMDiff_subtypeVal.contMDiffAt).contMDiffWithinAt
   · exact fun _ hx ↦ coe_doubleTransitionFun hL hx
 
-/-- Reflect the open annular collar `L - ε < ‖x‖ < L + ε` about the sphere of radius `L`. -/
+/-- Reflect the open annular collar $`L - \varepsilon < \|x\| < L + \varepsilon` about the sphere of
+radius {lean}`L`. -/
 def doubleTransition (hL : 0 ≤ L - ε) :
     PartialDiffeomorph 𝓘(ℝ, V) 𝓘(ℝ, V) (doublePiece V L ε) (doublePiece V L ε) ∞ where
   toFun := doubleTransitionFun hL
@@ -188,7 +194,7 @@ private theorem t2Space_doubleTransition (hL : 0 < L - ε) :
     linarith
 
 /-- The double obtained by identifying the two truncations by radial reflection of the collar
-`L - ε < ‖x‖ < L + ε` about the sphere of radius `L`. -/
+$`L - \varepsilon < \|x\| < L + \varepsilon` about the sphere of radius {lean}`L`. -/
 abbrev Double (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     {L ε : ℝ} (hL : 0 < L - ε) :=
   (doubleTransition (V := V) hL.le).toOpenPartialHomeomorph.glueData.toGlueData.glued
@@ -202,7 +208,7 @@ noncomputable instance (hL : 0 < L - ε) : ChartedSpace V (Double V hL) :=
 instance (hL : 0 < L - ε) : IsManifold 𝓘(ℝ, V) ∞ (Double V hL) :=
   (doubleTransition hL.le).isManifold_glueData
 
-/-- The closed radius-`L` core inside the open truncation of radius `L + ε`. -/
+/-- The closed radius-{lean}`L` core inside the open truncation of radius $`L + \varepsilon`. -/
 def doubleCore (V : Type*) [NormedAddCommGroup V] (L ε : ℝ) :
     Set (doublePiece V L ε) :=
   Subtype.val ⁻¹' closedBall (0 : V) L

@@ -10,33 +10,39 @@ public import TauCeti.Geometry.Manifold.LieAlgebroid.ChevalleyEilenberg
 public import TauCeti.Geometry.Manifold.LieAlgebroid.Tangent
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Hom
 import TauCeti.Geometry.Manifold.DerivationBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of Lie algebroids over the identity
 
-A morphism of Lie algebroids `A₁ → A₂` over the identity of the base `M` is a smooth bundle map
-`φ : V₁ → V₂` over the identity that intertwines the anchors, `ρ₂ ∘ φ = ρ₁`, and the brackets of
-smooth sections, `φ [a, b]₁ = [φ a, φ b]₂` (`TauCeti.LieAlgebroid.Hom`). Morphisms compose and
-have identities, and the anchor of every Lie algebroid is a morphism to the tangent algebroid
-(`TauCeti.LieAlgebroid.anchorHom`). On sections a morphism is a morphism of Lie–Rinehart algebras
-over the identity of `C^∞(M)` (`TauCeti.LieAlgebroid.Hom.toLieRinehartHom`).
+A morphism of Lie algebroids $`A_1 \to A_2` over the identity of the base $`M` is a smooth bundle
+map $`\varphi : V_1 \to V_2` over the identity that intertwines the anchors,
+$`\rho_2 \circ \varphi = \rho_1`, and the brackets of smooth sections,
+$`\varphi [a, b]_1 = [\varphi a, \varphi b]_2` ({forward}`TauCeti.LieAlgebroid.Hom`). Morphisms
+compose and have identities, and the anchor of every Lie algebroid is a morphism to the tangent
+algebroid ({forward}`TauCeti.LieAlgebroid.anchorHom`). On sections a morphism is a morphism of
+Lie–Rinehart algebras over the identity of $`C^{\infty}(M)`
+({forward}`TauCeti.LieAlgebroid.Hom.toLieRinehartHom`).
 
 Pulling back cochains along a morphism commutes with the Chevalley–Eilenberg differentials
-(`TauCeti.LieAlgebroid.Hom.extDeriv_compContinuousLinearMap`). Conversely, a smooth bundle map over
-the identity along which pullback of cochains commutes with the differentials already intertwines
-the anchors and the brackets: degree `0` detects the anchors, because smooth functions separate
-tangent vectors, and degree `1` then detects the brackets, because smooth `1`-forms separate the
-vectors of each fibre (`TauCeti.LieAlgebroid.exists_toBundleMap_eq_iff_forall_extDeriv`). This is
-the description of morphisms through their action on cochains, specialised to the identity of
-the base. Consequently every morphism induces a cochain map between the Chevalley–Eilenberg
-complexes, contravariantly and functorially (`TauCeti.LieAlgebroid.Hom.cochainMap`), and hence
-maps on Lie algebroid cohomology (`TauCeti.LieAlgebroid.Hom.cohomologyMap`).
+({forward}`TauCeti.LieAlgebroid.Hom.extDeriv_compContinuousLinearMap`). Conversely, a smooth bundle
+map over the identity along which pullback of cochains commutes with the differentials already
+intertwines the anchors and the brackets: degree $`0` detects the anchors, because smooth functions
+separate tangent vectors, and degree $`1` then detects the brackets, because smooth $`1`-forms
+separate the vectors of each fibre
+({forward}`TauCeti.LieAlgebroid.exists_toBundleMap_eq_iff_forall_extDeriv`). This is the description
+of morphisms through their action on cochains, specialised to the identity of the base. Consequently
+every morphism induces a cochain map between the Chevalley–Eilenberg complexes, contravariantly and
+functorially ({forward}`TauCeti.LieAlgebroid.Hom.cochainMap`), and hence maps on Lie algebroid
+cohomology ({forward}`TauCeti.LieAlgebroid.Hom.cohomologyMap`).
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §3.3 and §7.1.
-* M. Crainic and R. L. Fernandes, *Lectures on integrability of Lie brackets*, Geom. Topol.
+* M. Crainic and R. L. Fernandes, _Lectures on integrability of Lie brackets_, Geom. Topol.
   Monogr. 17 (2011), 1–107.
 -/
 
@@ -69,9 +75,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [∀ x, TopologicalSpace (V₄ x)] [∀ x, IsTopologicalAddGroup (V₄ x)]
   [∀ x, ContinuousSMul ℝ (V₄ x)] [FiberBundle F₄ V₄] [VectorBundle ℝ F₄ V₄]
 
-/-- A morphism of Lie algebroids `A₁ → A₂` over the identity of the base: a smooth bundle map
-`φ : V₁ → V₂` over the identity that intertwines the anchors, `ρ₂ ∘ φ = ρ₁`, and the brackets of
-smooth sections, `φ [a, b]₁ = [φ a, φ b]₂`. -/
+/-- A morphism of Lie algebroids $`A_1 \to A_2` over the identity of the base: a smooth bundle map
+$`\varphi : V_1 \to V_2` over the identity that intertwines the anchors,
+$`\rho_2 \circ \varphi = \rho_1`, and the brackets of smooth sections,
+$`\varphi [a, b]_1 = [\varphi a, \varphi b]_2`. -/
 @[ext]
 structure Hom (A₁ : LieAlgebroid I F₁ V₁) (A₂ : LieAlgebroid I F₂ V₂) where
   /-- The underlying smooth bundle map over the identity of the base. -/
@@ -126,7 +133,7 @@ theorem anchorDeriv_clmApply (φ : A₁.Hom A₂) (a : Cₛ^∞⟮I; F₁, V₁�
     A₂.anchorDeriv (φ.toBundleMap.clmApply a) f = A₁.anchorDeriv a f :=
   anchorDeriv_clmApply_of_anchor_eq φ.anchor_toBundleMap a f
 
-/-- The composite `ψ ∘ φ` of two morphisms of Lie algebroids. -/
+/-- The composite $`\psi \circ \varphi` of two morphisms of Lie algebroids. -/
 def comp (ψ : A₂.Hom A₃) (φ : A₁.Hom A₂) : A₁.Hom A₃ where
   toBundleMap := ψ.toBundleMap.clmComp φ.toBundleMap
   anchor_toBundleMap x v := by simp
@@ -197,8 +204,9 @@ theorem toLieRinehartHom_id [∀ x, IsTopologicalAddGroup (V₁ x)] [∀ x, Cont
   simp
 
 /-- On sections, the composite of two morphisms acts as the composite of their actions. The two
-sides are stated on coercions, since they lie over the algebra maps `AlgHom.id` and
-`(AlgHom.id).comp AlgHom.id`, which are not syntactically equal. -/
+sides are stated on coercions, since they lie over the algebra maps {name}`AlgHom.id` and
+{name}`AlgHom.comp` of {name}`AlgHom.id` with {name}`AlgHom.id`, which are not syntactically equal.
+-/
 theorem coe_toLieRinehartHom_comp [ContMDiffVectorBundle ∞ F₃ V₃ I] (ψ : A₂.Hom A₃)
     (φ : A₁.Hom A₂) :
     ⇑(ψ.comp φ).toLieRinehartHom = ⇑(φ.toLieRinehartHom.comp ψ.toLieRinehartHom) :=
@@ -238,8 +246,8 @@ local notation "Ω₂[" k "]" => Cₛ^∞⟮I; F₂ [⋀^Fin k]→L[ℝ] ℝ, fu
 
 namespace Hom
 
-/-- **Pullback along a morphism commutes with the Chevalley–Eilenberg differential**:
-`d_{A₁} (φ^* α) = φ^* (d_{A₂} α)`. -/
+/-- *Pullback along a morphism commutes with the Chevalley–Eilenberg differential*:
+$`d_{A_1}(\varphi^* \alpha) = \varphi^*(d_{A_2} \alpha)`. -/
 theorem extDeriv_compContinuousLinearMap (φ : A₁.Hom A₂) (k : ℕ) (α : Ω₂[k]) :
     A₁.extDeriv k (α.compContinuousLinearMap φ.toBundleMap) =
       (A₂.extDeriv k α).compContinuousLinearMap φ.toBundleMap := by
@@ -270,9 +278,9 @@ theorem extDeriv_compContinuousLinearMap (φ : A₁.Hom A₂) (k : ℕ) (α : Ω
 
 end Hom
 
-/-- **Morphisms are detected by cochains.** A smooth bundle map `f : V₁ → V₂` over the identity
-underlies a morphism of Lie algebroids `A₁ → A₂` exactly when pulling back cochains along `f`
-commutes with the Chevalley–Eilenberg differentials in every degree. -/
+/-- *Morphisms are detected by cochains.* A smooth bundle map $`f : V_1 \to V_2` over the identity
+underlies a morphism of Lie algebroids $`A_1 \to A_2` exactly when pulling back cochains along
+{lean}`f` commutes with the Chevalley–Eilenberg differentials in every degree. -/
 theorem exists_toBundleMap_eq_iff_forall_extDeriv
     (f : Cₛ^∞⟮I; F₁ →L[ℝ] F₂, fun x ↦ V₁ x →L[ℝ] V₂ x⟯) :
     (∃ φ : A₁.Hom A₂, φ.toBundleMap = f) ↔
@@ -336,8 +344,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
 
 namespace Hom
 
-/-- The cochain map `Ω^•(A₂) ⟶ Ω^•(A₁)` of Chevalley–Eilenberg complexes induced by a morphism of
-Lie algebroids `φ : A₁ → A₂`: pullback of cochains along `φ`. -/
+/-- The cochain map $`\Omega^\bullet(A_2) \longrightarrow \Omega^\bullet(A_1)` of
+Chevalley–Eilenberg complexes induced by a morphism of Lie algebroids $`\varphi : A_1 \to A_2`:
+pullback of cochains along {lean}`φ`. -/
 def cochainMap (φ : A₁.Hom A₂) : A₂.cochainComplex ⟶ A₁.cochainComplex :=
   CochainComplex.ofHom
     (fun k ↦ (A₂.cochainComplexXIso k).hom ≫ ModuleCat.ofHom
@@ -373,8 +382,8 @@ theorem cochainMap_comp (ψ : A₂.Hom A₃) (φ : A₁.Hom A₂) :
     ContMDiffSection.compContinuousLinearMapLinearMap_clmComp, LinearMap.restrictScalars_comp,
     ModuleCat.ofHom_comp, HomologicalComplex.comp_f, Category.assoc, Iso.inv_hom_id_assoc]
 
-/-- The map `H^k(A₂) ⟶ H^k(A₁)` on Lie algebroid cohomology induced by a morphism of Lie
-algebroids `φ : A₁ → A₂`. -/
+/-- The map $`H^k(A_2) \longrightarrow H^k(A_1)` on Lie algebroid cohomology induced by a morphism
+of Lie algebroids $`\varphi : A_1 \to A_2`. -/
 def cohomologyMap (φ : A₁.Hom A₂) (k : ℕ) : A₂.cohomology k ⟶ A₁.cohomology k :=
   HomologicalComplex.homologyMap φ.cochainMap k
 

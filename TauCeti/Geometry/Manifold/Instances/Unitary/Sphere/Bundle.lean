@@ -16,72 +16,83 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Matrix.UnitaryGroup.Householder
 import TauCeti.Geometry.Manifold.Instances.Unitary.Sphere.Action
 import TauCeti.Topology.FiberBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The smooth sphere bundle `SU(n) → SU(1 + n) → S^(2n+1)`
+# The smooth sphere bundle $`\operatorname{SU}(n) \to \operatorname{SU}(1 + n) \to S^{2n+1}`
 
-The evaluation map `A ↦ A e₀` from `SU(1 + n)` to the unit sphere `S^(2n+1)` of `ℂ^(1 + n)`
-(`TauCeti.specialUnitarySphereMap`) is a locally trivial bundle with fibre `SU(n)`, embedded by
-`B ↦ diag(1, B)` (`TauCeti.exists_trivialization_specialUnitarySphereMap`). This file shows that it
-is a smooth fibre bundle: it has an atlas of trivializations that are diffeomorphisms for the Lie
-group structures of `SU(1 + n)` and `SU(n)` and the manifold structure of the sphere. For `n = 2`
-this is the bundle `SU(2) → SU(3) → S⁵`. The map itself is smooth for every `n`
-(`TauCeti.contMDiff_specialUnitarySphereMap`), and the block embedding `SU(n) → SU(1 + n)` is smooth
-(`Matrix.specialUnitaryGroup.contMDiff_fromBlocksOne`).
+The evaluation map $`A \mapsto A e_0` from $`\operatorname{SU}(1 + n)` to the unit sphere
+$`S^{2n+1}` of $`\mathbb{C}^{1 + n}` ({name}`TauCeti.specialUnitarySphereMap`) is a locally trivial
+bundle with fibre $`\operatorname{SU}(n)`, embedded by $`B \mapsto \operatorname{diag}(1, B)`
+({name}`TauCeti.exists_trivialization_specialUnitarySphereMap`). This file shows that it is a smooth
+fibre bundle: it has an atlas of trivializations that are diffeomorphisms for the Lie group
+structures of $`\operatorname{SU}(1 + n)` and $`\operatorname{SU}(n)` and the manifold structure of
+the sphere. For $`n = 2` this is the bundle
+$`\operatorname{SU}(2) \to \operatorname{SU}(3) \to S^5`. The map itself is smooth for every $`n`
+({forward}`TauCeti.contMDiff_specialUnitarySphereMap`), and the block embedding
+$`\operatorname{SU}(n) \to \operatorname{SU}(1 + n)` is smooth
+({name}`Matrix.specialUnitaryGroup.contMDiff_fromBlocksOne`).
 
-The charts come from explicit smooth local sections. A unit vector `y` with `y₀ ≠ 0` has the phase
-`ω = y₀ / |y₀|`, and `u = ω e₀ + y` satisfies `uᴴ u = 2 + 2 |y₀|`. The Householder reflection
-`R = 1 - (1 + |y₀|)⁻¹ u uᴴ` in `u` sends `-ω e₀` to `y`, because `⟪-ω e₀, y⟫ = -|y₀|` is real,
-and it has determinant `-1`. The diagonal matrix `D = diag(-ω, conj ω, 1, …, 1)` sends `e₀` to
-`-ω e₀` and also has determinant `-1`. So `R D` is a special unitary matrix with first column `y`
-(`Matrix.householderSpecialUnitary`).
-Its coefficients involve `ω` and `(1 + |y₀|)⁻¹` only, so it depends smoothly on `y` on the open set
-`y₀ ≠ 0`, which contains `e₀` (`Matrix.contDiffOn_householderSpecialUnitary`). Translating by
-`g ∈ SU(1 + n)` gives the section `p ↦ g R(gᴴ p) D(gᴴ p)` over the open set `⟪g e₀, p⟫ ≠ 0` of the
-sphere (`TauCeti.specialUnitarySphereLocalSection`). The chart of such a
-section `s` sends `A` to `(A e₀, s(A e₀)⁻¹ A)`, read in `SU(n)` through its lower right block
-(`Subgroup.localSectionTrivializationOfCosetFibers`), and its inverse sends `(p, B)` to
-`s(p) diag(1, B)`. Both are smooth, because the group operations of `SU(1 + n)` are.
+The charts come from explicit smooth local sections. A unit vector $`y` with $`y_0 \ne 0` has the
+phase $`\omega = y_0 / |y_0|`, and $`u = \omega e_0 + y` satisfies $`u^H u = 2 + 2 |y_0|`. The
+Householder reflection $`R = 1 - (1 + |y_0|)^{-1} u u^H` in $`u` sends $`-\omega e_0` to $`y`,
+because $`\langle -\omega e_0, y \rangle = -|y_0|` is real, and it has determinant $`-1`. The
+diagonal matrix $`D = \operatorname{diag}(-\omega, \operatorname{conj}(\omega), 1, \ldots, 1)` sends
+$`e_0` to $`-\omega e_0` and also has determinant $`-1`. So $`R D` is a special unitary matrix with
+first column $`y` ({name}`Matrix.householderSpecialUnitary`). Its coefficients involve $`\omega` and
+$`(1 + |y_0|)^{-1}` only, so it depends smoothly on $`y` on the open set $`y_0 \ne 0`, which
+contains $`e_0` ({name}`Matrix.contDiffOn_householderSpecialUnitary`). Translating by
+$`g \in \operatorname{SU}(1 + n)` gives the section $`p \mapsto g R(g^H p) D(g^H p)` over the open
+set $`\langle g e_0, p \rangle \ne 0` of the sphere
+({forward}`TauCeti.specialUnitarySphereLocalSection`). The chart of such a section $`s` sends $`A`
+to $`(A e_0, s(A e_0)^{-1} A)`, read in $`\operatorname{SU}(n)` through its lower right block
+({name}`Subgroup.localSectionTrivializationOfCosetFibers`), and its inverse sends $`(p, B)` to
+$`s(p) \operatorname{diag}(1, B)`. Both are smooth, because the group operations of
+$`\operatorname{SU}(1 + n)` are.
 
 The smooth bundle structure is the input for pulling a Morse function on the sphere back to a
-Morse–Bott function on `SU(1 + n)` whose critical manifolds are the fibres over its critical
-points.
+Morse–Bott function on $`\operatorname{SU}(1 + n)` whose critical manifolds are the fibres over its
+critical points.
 
 ## Main definitions
 
-* `TauCeti.specialUnitarySphereLocalSection g`: the smooth local section of `A ↦ A e₀` over
-  `⟪g e₀, p⟫ ≠ 0`.
-* `TauCeti.specialUnitarySphereTrivialization g`: the smooth chart over `⟪g e₀, p⟫ ≠ 0`, with fibre
-  `SU(n)`.
-* `TauCeti.specialUnitarySphereAtlas n`: an atlas of these charts, one around each point of the
-  sphere.
+* {forward}`TauCeti.specialUnitarySphereLocalSection` $`g`: the smooth local section of
+  $`A \mapsto A e_0` over $`\langle g e_0, p \rangle \ne 0`.
+* {forward}`TauCeti.specialUnitarySphereTrivialization` $`g`: the smooth chart over
+  $`\langle g e_0, p \rangle \ne 0`, with fibre $`\operatorname{SU}(n)`.
+* {forward}`TauCeti.specialUnitarySphereAtlas` $`n`: an atlas of these charts, one around each point
+  of the sphere.
 
 ## Main results
 
-* `TauCeti.contMDiff_specialUnitarySphereMap`: `A ↦ A e₀` is smooth.
-* `TauCeti.specialUnitarySphereMap_specialUnitarySphereLocalSection`,
-  `TauCeti.contMDiffOn_specialUnitarySphereLocalSection`: the local sections are smooth sections.
-* `TauCeti.specialUnitarySphereTrivialization_symm_apply`,
-  `TauCeti.coe_specialUnitarySphereTrivialization_apply_snd`: the inverse chart is
-  `(p, B) ↦ s(p) diag(1, B)`, and the fibre coordinate of `A` is the lower right block of
-  `s(A e₀)⁻¹ A`.
-* `TauCeti.contMDiffOn_specialUnitarySphereTrivialization`,
-  `TauCeti.contMDiffOn_specialUnitarySphereTrivialization_symm`: the charts are diffeomorphisms
-  between their source and target.
-* `TauCeti.specialUnitarySphereTrivialization_symm_apply_mul`: the inverse charts intertwine right
-  multiplication on `SU(n)` with right multiplication by `diag(1, C)` on `SU(1 + n)`.
-* `TauCeti.isContMDiff_specialUnitarySphereAtlas`: the atlas is smooth.
-* `TauCeti.contMDiffFiberBundle_specialUnitarySphereAtlas`: the fibres of `A ↦ A e₀` form a smooth
-  fibre bundle over `S^(2n+1)` with fibre `SU(n)`.
-* `TauCeti.isRegularPoint_specialUnitarySphereMap`: `A ↦ A e₀` is a submersion.
-* `TauCeti.isRegularValue_specialUnitarySphereMap`: every point of `S^(2n+1)` is a regular value of
-  `A ↦ A e₀`.
+* {forward}`TauCeti.contMDiff_specialUnitarySphereMap`: $`A \mapsto A e_0` is smooth.
+* {forward}`TauCeti.specialUnitarySphereMap_specialUnitarySphereLocalSection`,
+  {forward}`TauCeti.contMDiffOn_specialUnitarySphereLocalSection`: the local sections are smooth
+  sections.
+* {forward}`TauCeti.specialUnitarySphereTrivialization_symm_apply`,
+  {forward}`TauCeti.coe_specialUnitarySphereTrivialization_apply_snd`: the inverse chart is
+  $`(p, B) \mapsto s(p) \operatorname{diag}(1, B)`, and the fibre coordinate of $`A` is the lower
+  right block of $`s(A e_0)^{-1} A`.
+* {forward}`TauCeti.contMDiffOn_specialUnitarySphereTrivialization`,
+  {forward}`TauCeti.contMDiffOn_specialUnitarySphereTrivialization_symm`: the charts are
+  diffeomorphisms between their source and target.
+* {forward}`TauCeti.specialUnitarySphereTrivialization_symm_apply_mul`: the inverse charts
+  intertwine right multiplication on $`\operatorname{SU}(n)` with right multiplication by
+  $`\operatorname{diag}(1, C)` on $`\operatorname{SU}(1 + n)`.
+* {forward}`TauCeti.isContMDiff_specialUnitarySphereAtlas`: the atlas is smooth.
+* {forward}`TauCeti.contMDiffFiberBundle_specialUnitarySphereAtlas`: the fibres of
+  $`A \mapsto A e_0` form a smooth fibre bundle over $`S^{2n+1}` with fibre $`\operatorname{SU}(n)`.
+* {forward}`TauCeti.isRegularPoint_specialUnitarySphereMap`: $`A \mapsto A e_0` is a submersion.
+* {forward}`TauCeti.isRegularValue_specialUnitarySphereMap`: every point of $`S^{2n+1}` is a regular
+  value of $`A \mapsto A e_0`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2 (the fibre bundles
-  `SU(n) → SU(n + 1) → S^(2n+1)`).
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7 (local
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2 (the fibre bundles
+  $`\operatorname{SU}(n) \to \operatorname{SU}(n + 1) \to S^{2n+1}`).
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7 (local
   cross-sections of the coset spaces of the classical groups).
 -/
 
@@ -105,10 +116,10 @@ private theorem natAdd_one_zero_ne_zero [NeZero n] :
     (Fin.natAdd 1 (0 : Fin n) : Fin (1 + n)) ≠ 0 :=
   fun h ↦ by simpa using congrArg Fin.val h
 
-/-! ### Smoothness of `A ↦ A e₀` -/
+/-! ### Smoothness of $`A \mapsto A e_0` -/
 
-/-- The evaluation map `A ↦ A e₀` from `SU(1 + n)` to the unit sphere `S^(2n+1)` of `ℂ^(1 + n)` is
-smooth. -/
+/-- The evaluation map $`A \mapsto A e_0` from $`\operatorname{SU}(1 + n)` to the unit sphere
+$`S^{2n+1}` of $`\mathbb{C}^{1 + n}` is smooth. -/
 theorem contMDiff_specialUnitarySphereMap :
     ContMDiff (specialUnitaryGroup.model (Fin (1 + n)) ℂ) (𝓡 (2 * n + 1)) ∞
       (specialUnitarySphereMap (𝕜 := ℂ) n) := by
@@ -122,13 +133,13 @@ theorem contMDiff_specialUnitarySphereMap :
 
 /-! ### Smooth local sections over the sphere -/
 
-/-- The vector `g⁻¹ x = gᴴ x`. -/
+/-- The vector $`g^{-1} x = g^H x`. -/
 private def sphereRotate (g : specialUnitaryGroup (Fin (1 + n)) ℂ)
     (x : EuclideanSpace ℂ (Fin (1 + n))) : EuclideanSpace ℂ (Fin (1 + n)) :=
   UnitaryGroup.toLinearIsometryEquiv ⟨star (g : Matrix (Fin (1 + n)) (Fin (1 + n)) ℂ),
     Unitary.star_mem g.property.1⟩ x
 
-/-- The first coordinate of `gᴴ x` is `⟪g e₀, x⟫`. -/
+/-- The first coordinate of $`g^H x` is $`\langle g e_0, x \rangle`. -/
 private theorem sphereRotate_apply_zero (g : specialUnitaryGroup (Fin (1 + n)) ℂ)
     (x : EuclideanSpace ℂ (Fin (1 + n))) :
     sphereRotate g x 0 = ⟪(specialUnitarySphereMap n g : EuclideanSpace ℂ (Fin (1 + n))), x⟫_ℂ := by
@@ -145,7 +156,7 @@ private theorem contDiff_sphereRotate (g : specialUnitaryGroup (Fin (1 + n)) ℂ
   (UnitaryGroup.toLinearIsometryEquiv ⟨star (g : Matrix (Fin (1 + n)) (Fin (1 + n)) ℂ),
     Unitary.star_mem g.property.1⟩).toContinuousLinearEquiv.contDiff.restrict_scalars ℝ
 
-/-- The domain `⟪g e₀, p⟫ ≠ 0` of the local section through `g`. -/
+/-- The domain $`\langle g e_0, p \rangle \ne 0` of the local section through {lean}`g`. -/
 private def sphereSectionDomain (g : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     Set (sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1) :=
   {p | ⟪(specialUnitarySphereMap n g : EuclideanSpace ℂ (Fin (1 + n))), p⟫_ℂ ≠ 0}
@@ -159,13 +170,14 @@ private theorem mem_sphereSectionDomain (g : specialUnitaryGroup (Fin (1 + n)) �
   rw [sphereSectionDomain, mem_ofPred_eq, inner_self_eq_norm_sq_to_K, norm_eq_of_mem_sphere]
   simp
 
-/-- Over the domain of the local section through `g`, the first coordinate of `gᴴ p` is nonzero. -/
+/-- Over the domain of the local section through {lean}`g`, the first coordinate of $`g^H p` is
+nonzero. -/
 private theorem sphereRotate_apply_zero_ne_zero {g : specialUnitaryGroup (Fin (1 + n)) ℂ}
     {p : sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1} (hp : p ∈ sphereSectionDomain g) :
     sphereRotate g p 0 ≠ 0 := by
   rwa [sphereRotate_apply_zero]
 
-/-- On the sphere, `gᴴ p` is a unit vector. -/
+/-- On the sphere, $`g^H p` is a unit vector. -/
 private theorem star_ofLp_sphereRotate_dotProduct (g : specialUnitaryGroup (Fin (1 + n)) ℂ)
     (p : sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1) :
     star (WithLp.ofLp (sphereRotate g p)) ⬝ᵥ WithLp.ofLp (sphereRotate g p) = 1 := by
@@ -182,10 +194,11 @@ private theorem ofLp_sphereRotate (g : specialUnitaryGroup (Fin (1 + n)) ℂ)
 variable [NeZero n]
 
 open Classical in
-/-- **A smooth local section of `A ↦ A e₀`** over the open set `⟪g e₀, p⟫ ≠ 0` of the sphere, for
-`g ∈ SU(1 + n)`. It sends `p` to `g R D`, where `R D = Matrix.householderSpecialUnitary` is the
-special unitary matrix with first column `gᴴ p` built from a Householder reflection `R` and a
-diagonal phase correction `D`. Outside this set it is `1`. -/
+/-- *A smooth local section of $`A \mapsto A e_0`* over the open set
+$`\langle g e_0, p \rangle \ne 0` of the sphere, for $`g \in \operatorname{SU}(1 + n)`. It sends
+{lean}`p` to $`g R D`, where $`R D` = {name}`Matrix.householderSpecialUnitary` is the special
+unitary matrix with first column $`g^H p` built from a Householder reflection $`R` and a diagonal
+phase correction $`D`. Outside this set it is $`1`. -/
 def specialUnitarySphereLocalSection (g : specialUnitaryGroup (Fin (1 + n)) ℂ)
     (p : sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1) : specialUnitaryGroup (Fin (1 + n)) ℂ :=
   if hp : p ∈ sphereSectionDomain g then
@@ -201,8 +214,9 @@ private theorem coe_specialUnitarySphereLocalSection_of_mem
       g * householderSpecialUnitary 0 (Fin.natAdd 1 0) (WithLp.ofLp (sphereRotate g p)) := by
   simp [specialUnitarySphereLocalSection, hp]
 
-/-- Over `⟪g e₀, p⟫ ≠ 0`, the local section through `g` is `g R D`, for the special unitary matrix
-`R D = Matrix.householderSpecialUnitary` with first column `gᴴ p`. -/
+/-- Over $`\langle g e_0, p \rangle \ne 0`, the local section through {lean}`g` is $`g R D`, for the
+special unitary matrix $`R D` = {name}`Matrix.householderSpecialUnitary` with first column $`g^H p`.
+-/
 theorem coe_specialUnitarySphereLocalSection {g : specialUnitaryGroup (Fin (1 + n)) ℂ}
     {p : sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1}
     (hp : ⟪(specialUnitarySphereMap n g : EuclideanSpace ℂ (Fin (1 + n))), p⟫_ℂ ≠ 0) :
@@ -212,7 +226,8 @@ theorem coe_specialUnitarySphereLocalSection {g : specialUnitaryGroup (Fin (1 + 
           WithLp.ofLp (p : EuclideanSpace ℂ (Fin (1 + n)))) := by
   rw [coe_specialUnitarySphereLocalSection_of_mem hp, ofLp_sphereRotate]
 
-/-- Over `⟪g e₀, p⟫ ≠ 0`, the local section through `g` is a section of `A ↦ A e₀`. -/
+/-- Over $`\langle g e_0, p \rangle \ne 0`, the local section through {lean}`g` is a section of
+$`A \mapsto A e_0`. -/
 theorem specialUnitarySphereMap_specialUnitarySphereLocalSection
     {g : specialUnitaryGroup (Fin (1 + n)) ℂ} {p : sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1}
     (hp : ⟪(specialUnitarySphereMap n g : EuclideanSpace ℂ (Fin (1 + n))), p⟫_ℂ ≠ 0) :
@@ -249,7 +264,7 @@ private theorem contMDiffOn_specialUnitarySphereLocalSection_sphereSectionDomain
     fun p hp ↦ ?_).congr fun p hp ↦ coe_specialUnitarySphereLocalSection_of_mem hp
   exact sphereRotate_apply_zero_ne_zero hp
 
-/-- The local section through `g` is smooth on `⟪g e₀, p⟫ ≠ 0`. -/
+/-- The local section through {lean}`g` is smooth on $`\langle g e_0, p \rangle \ne 0`. -/
 theorem contMDiffOn_specialUnitarySphereLocalSection (g : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     ContMDiffOn (𝓡 (2 * n + 1)) (specialUnitaryGroup.model (Fin (1 + n)) ℂ) ∞
       (specialUnitarySphereLocalSection g)
@@ -258,10 +273,11 @@ theorem contMDiffOn_specialUnitarySphereLocalSection (g : specialUnitaryGroup (F
 
 /-! ### The smooth charts -/
 
-/-- **A smooth chart of `SU(n) → SU(1 + n) → S^(2n+1)`** over the open set `⟪g e₀, p⟫ ≠ 0` of the
-sphere, for `g ∈ SU(1 + n)`. For the smooth local section `s` of `A ↦ A e₀` through `g` over this
-set, it sends `A` to `(A e₀, B)`, where `diag(1, B) = s(A e₀)⁻¹ A`, and its inverse sends `(p, B)`
-to `s(p) diag(1, B)`. -/
+/-- *A smooth chart of $`\operatorname{SU}(n) \to \operatorname{SU}(1 + n) \to S^{2n+1}`* over the
+open set $`\langle g e_0, p \rangle \ne 0` of the sphere, for $`g \in \operatorname{SU}(1 + n)`. For
+the smooth local section $`s` of $`A \mapsto A e_0` through {lean}`g` over this set, it sends $`A`
+to $`(A e_0, B)`, where $`\operatorname{diag}(1, B) = s(A e_0)^{-1} A`, and its inverse sends
+$`(p, B)` to $`s(p) \operatorname{diag}(1, B)`. -/
 def specialUnitarySphereTrivialization (g : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     Bundle.Trivialization (specialUnitaryGroup (Fin n) ℂ) (specialUnitarySphereMap (𝕜 := ℂ) n) :=
   (Subgroup.localSectionTrivializationOfCosetFibers
@@ -272,7 +288,8 @@ def specialUnitarySphereTrivialization (g : specialUnitaryGroup (Fin (1 + n)) �
     fun _ hp ↦ specialUnitarySphereMap_specialUnitarySphereLocalSection hp).transFiberHomeomorph
     (specialUnitaryStabilizerHomeomorph ℂ 1 n).symm
 
-/-- The chart through `g` lives over the points `p` of the sphere with `⟪g e₀, p⟫ ≠ 0`. -/
+/-- The chart through {lean}`g` lives over the points $`p` of the sphere with
+$`\langle g e_0, p \rangle \ne 0`. -/
 @[simp]
 theorem specialUnitarySphereTrivialization_baseSet (g : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     (specialUnitarySphereTrivialization g).baseSet =
@@ -281,14 +298,14 @@ theorem specialUnitarySphereTrivialization_baseSet (g : specialUnitaryGroup (Fin
   rw [specialUnitarySphereTrivialization, Bundle.Trivialization.transFiberHomeomorph_baseSet,
     Subgroup.localSectionTrivializationOfCosetFibers_baseSet, sphereSectionDomain]
 
-/-- The chart through `g` is defined at `g e₀`. -/
+/-- The chart through {lean}`g` is defined at $`g e_0`. -/
 theorem mem_specialUnitarySphereTrivialization_baseSet (g : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     specialUnitarySphereMap n g ∈ (specialUnitarySphereTrivialization g).baseSet := by
   rw [specialUnitarySphereTrivialization_baseSet]
   exact mem_sphereSectionDomain g
 
-/-- The inverse of the chart through `g` sends `(p, B)` to `s(p) diag(1, B)`, for the local section
-`s = TauCeti.specialUnitarySphereLocalSection g`. -/
+/-- The inverse of the chart through {lean}`g` sends $`(p, B)` to $`s(p) \operatorname{diag}(1, B)`,
+for the local section $`s` = {lean}`TauCeti.specialUnitarySphereLocalSection g`. -/
 @[simp]
 theorem specialUnitarySphereTrivialization_symm_apply
     (g : specialUnitaryGroup (Fin (1 + n)) ℂ)
@@ -299,9 +316,9 @@ theorem specialUnitarySphereTrivialization_symm_apply
     Homeomorph.symm_symm, Subgroup.localSectionTrivializationOfCosetFibers_symm_apply,
     coe_specialUnitaryStabilizerHomeomorph_apply]
 
-/-- **The inverse charts are equivariant**: the inverse of the chart through `g` intertwines right
-multiplication by `C` on the fibre `SU(n)` with right multiplication by `diag(1, C)` on
-`SU(1 + n)`. -/
+/-- *The inverse charts are equivariant*: the inverse of the chart through {lean}`g` intertwines
+right multiplication by {lean}`C` on the fibre $`\operatorname{SU}(n)` with right multiplication by
+$`\operatorname{diag}(1, C)` on $`\operatorname{SU}(1 + n)`. -/
 theorem specialUnitarySphereTrivialization_symm_apply_mul
     (g : specialUnitaryGroup (Fin (1 + n)) ℂ) (p : sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1)
     (B C : specialUnitaryGroup (Fin n) ℂ) :
@@ -311,8 +328,9 @@ theorem specialUnitarySphereTrivialization_symm_apply_mul
   rw [specialUnitarySphereTrivialization_symm_apply, specialUnitarySphereTrivialization_symm_apply,
     map_mul, mul_assoc]
 
-/-- On its source, the chart through `g` sends `A` to `(A e₀, B)`, where `B` is the lower right
-block of `s(A e₀)⁻¹ A`, for the local section `s = TauCeti.specialUnitarySphereLocalSection g`. -/
+/-- On its source, the chart through {lean}`g` sends {lean}`A` to $`(A e_0, B)`, where $`B` is the
+lower right block of $`s(A e_0)^{-1} A`, for the local section
+$`s` = {lean}`TauCeti.specialUnitarySphereLocalSection g`. -/
 theorem coe_specialUnitarySphereTrivialization_apply_snd {g : specialUnitaryGroup (Fin (1 + n)) ℂ}
     {A : specialUnitaryGroup (Fin (1 + n)) ℂ}
     (hA : A ∈ (specialUnitarySphereTrivialization g).source) :
@@ -327,7 +345,8 @@ theorem coe_specialUnitarySphereTrivialization_apply_snd {g : specialUnitaryGrou
   rw [Subgroup.localSectionTrivializationOfCosetFibers_fiberCoordinate
     (π := specialUnitarySphereMap (𝕜 := ℂ) n) (U := sphereSectionDomain g) (g := A) hA]
 
-/-- The chart `A ↦ (A e₀, B)`, with `diag(1, B) = s(A e₀)⁻¹ A`, is smooth on its source. -/
+/-- The chart $`A \mapsto (A e_0, B)`, with $`\operatorname{diag}(1, B) = s(A e_0)^{-1} A`, is
+smooth on its source. -/
 theorem contMDiffOn_specialUnitarySphereTrivialization (g : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     ContMDiffOn (specialUnitaryGroup.model (Fin (1 + n)) ℂ)
       ((𝓡 (2 * n + 1)).prod (specialUnitaryGroup.model (Fin n) ℂ)) ∞
@@ -361,7 +380,7 @@ theorem contMDiffOn_specialUnitarySphereTrivialization (g : specialUnitaryGroup 
     rfl
   exact h₁.prodMk h₂
 
-/-- The inverse chart `(p, B) ↦ s(p) diag(1, B)` is smooth on its source. -/
+/-- The inverse chart $`(p, B) \mapsto s(p) \operatorname{diag}(1, B)` is smooth on its source. -/
 theorem contMDiffOn_specialUnitarySphereTrivialization_symm
     (g : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     ContMDiffOn ((𝓡 (2 * n + 1)).prod (specialUnitaryGroup.model (Fin n) ℂ))
@@ -378,8 +397,9 @@ theorem contMDiffOn_specialUnitarySphereTrivialization_symm
 /-! ### The smooth bundle -/
 
 variable (n) in
-/-- An atlas of smooth charts of `SU(n) → SU(1 + n) → S^(2n+1)`: around `p` it takes the chart
-`TauCeti.specialUnitarySphereTrivialization g` through a chosen `g` with `g e₀ = p`. -/
+/-- An atlas of smooth charts of $`\operatorname{SU}(n) \to \operatorname{SU}(1 + n) \to S^{2n+1}`:
+around $`p` it takes the chart {forward}`TauCeti.specialUnitarySphereTrivialization` $`g` through a
+chosen $`g` with $`g e_0 = p`. -/
 def specialUnitarySphereAtlas :
     MapFiber.Atlas (specialUnitaryGroup (Fin n) ℂ) (specialUnitarySphereMap (𝕜 := ℂ) n) :=
   MapFiber.Atlas.ofTrivAt
@@ -389,7 +409,8 @@ def specialUnitarySphereAtlas :
         mem_specialUnitarySphereTrivialization_baseSet
           (surjective_specialUnitarySphereMap (𝕜 := ℂ) p).choose
 
-/-- The charts of `TauCeti.specialUnitarySphereAtlas` are diffeomorphisms onto their images. -/
+/-- The charts of {name}`TauCeti.specialUnitarySphereAtlas` are diffeomorphisms onto their images.
+-/
 theorem isContMDiff_specialUnitarySphereAtlas :
     (specialUnitarySphereAtlas n).IsContMDiff ∞ (𝓡 (2 * n + 1))
       (specialUnitaryGroup.model (Fin n) ℂ) (specialUnitaryGroup.model (Fin (1 + n)) ℂ) := by
@@ -398,9 +419,10 @@ theorem isContMDiff_specialUnitarySphereAtlas :
   · exact contMDiffOn_specialUnitarySphereTrivialization _
   · exact contMDiffOn_specialUnitarySphereTrivialization_symm _
 
-/-- **`SU(n) → SU(1 + n) → S^(2n+1)` is a smooth fibre bundle.** For `n ≥ 1`, the fibres of
-`A ↦ A e₀` form a smooth fibre bundle over the sphere `S^(2n+1)` with fibre `SU(n)`. For `n = 2`
-this is `SU(2) → SU(3) → S⁵`. -/
+/-- *$`\operatorname{SU}(n) \to \operatorname{SU}(1 + n) \to S^{2n+1}` is a smooth fibre bundle.*
+For $`n \ge 1`, the fibres of $`A \mapsto A e_0` form a smooth fibre bundle over the sphere
+$`S^{2n+1}` with fibre $`\operatorname{SU}(n)`. For $`n = 2` this is
+$`\operatorname{SU}(2) \to \operatorname{SU}(3) \to S^5`. -/
 theorem contMDiffFiberBundle_specialUnitarySphereAtlas :
     letI := (specialUnitarySphereAtlas n).fiberBundle
     ContMDiffFiberBundle ∞ (specialUnitaryGroup (Fin n) ℂ)
@@ -408,15 +430,16 @@ theorem contMDiffFiberBundle_specialUnitarySphereAtlas :
       (specialUnitaryGroup.model (Fin n) ℂ) :=
   MapFiber.Atlas.contMDiffFiberBundle isContMDiff_specialUnitarySphereAtlas
 
-/-- **`A ↦ A e₀` is a submersion.** For `n ≥ 1`, every point of `SU(1 + n)` is a regular point of
-the evaluation map `SU(1 + n) → S^(2n+1)`: its derivative is onto. -/
+/-- *$`A \mapsto A e_0` is a submersion.* For $`n \ge 1`, every point of $`\operatorname{SU}(1 + n)`
+is a regular point of the evaluation map $`\operatorname{SU}(1 + n) \to S^{2n+1}`: its derivative is
+onto. -/
 theorem isRegularPoint_specialUnitarySphereMap (A : specialUnitaryGroup (Fin (1 + n)) ℂ) :
     IsRegularPoint (specialUnitaryGroup.model (Fin (1 + n)) ℂ) (𝓡 (2 * n + 1))
       (specialUnitarySphereMap n) A :=
   isContMDiff_specialUnitarySphereAtlas.isRegularPoint_proj (by simp) A
 
-/-- For `n ≥ 1`, every point of `S^(2n+1)` is a regular value of the evaluation map
-`SU(1 + n) → S^(2n+1)`, `A ↦ A e₀`. -/
+/-- For $`n \ge 1`, every point of $`S^{2n+1}` is a regular value of the evaluation map
+$`\operatorname{SU}(1 + n) \to S^{2n+1}`, $`A \mapsto A e_0`. -/
 theorem isRegularValue_specialUnitarySphereMap
     (c : sphere (0 : EuclideanSpace ℂ (Fin (1 + n))) 1) :
     IsRegularValue (specialUnitaryGroup.model (Fin (1 + n)) ℂ) (𝓡 (2 * n + 1))

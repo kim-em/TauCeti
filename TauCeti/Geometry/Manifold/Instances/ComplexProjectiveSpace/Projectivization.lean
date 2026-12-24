@@ -12,45 +12,51 @@ public import TauCeti.Geometry.Manifold.Instances.Projectivization
 public import TauCeti.Topology.ComplexProjectiveSpace.Projectivization
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
 import TauCeti.Geometry.Manifold.ModelWithCorners.RestrictScalars.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two models of complex projective space are biholomorphic
 
-Tau Ceti has two complex manifold structures on complex projective space: the sphere-quotient
-model `TauCeti.ComplexProjectiveSpace n`, whose homogeneous-ratio charts are those of
-`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic` and which carries the
-Fubini–Study form, and the projectivization `ℙ ℂ (Fin (n + 1) → ℂ)` with the standard affine
-charts of `TauCeti.Geometry.Manifold.Instances.Projectivization`, on which maps given by
+Tau Ceti has two complex manifold structures on complex projective space: the sphere-quotient model
+{forward_lean}`TauCeti.ComplexProjectiveSpace n`, whose homogeneous-ratio charts are those of
+{module}`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic` and which carries the
+Fubini–Study form, and the projectivization
+$`\mathbb{P}\,\mathbb{C}\,(\operatorname{Fin}(n + 1) \to \mathbb{C})` with the standard affine
+charts of {module}`TauCeti.Geometry.Manifold.Instances.Projectivization`, on which maps given by
 homogeneous polynomials live. The homeomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between them, sending the class of a
-unit vector to the line it spans, is a biholomorphism
-(`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`); by `Diffeomorph.restrictScalars`
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` between them, sending the class of
+a unit vector to the line it spans, is a biholomorphism
+({forward}`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`); by
+{name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.RestrictScalars")}`Diffeomorph.restrictScalars`
 it is also a diffeomorphism of the underlying real manifolds, and in particular a local
 diffeomorphism of them
-(`TauCeti.ComplexProjectiveSpace.isLocalDiffeomorph_homeomorphProjectivization`).
+({forward}`TauCeti.ComplexProjectiveSpace.isLocalDiffeomorph_homeomorphProjectivization`).
 
-Both atlases are indexed by the homogeneous coordinate `k` that does not vanish, and the
-homeomorphism matches them chart by chart: the point `[z₀ : ⋯ : 1 : ⋯ : z_{n-1}]` of the
-sphere-quotient model, with `1` in position `k`, goes to the line through `Fin.insertNth k 1 z`
-(`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_affineParam`). So in the charts of
-index `k` both the homeomorphism and its inverse are the identity of `Fin n → ℂ`.
+Both atlases are indexed by the homogeneous coordinate $`k` that does not vanish, and the
+homeomorphism matches them chart by chart: the point $`[z_0 : \cdots : 1 : \cdots : z_{n-1}]` of the
+sphere-quotient model, with $`1` in position $`k`, goes to the line through the vector obtained
+from $`z` by inserting $`1` at position $`k` ({name}`Fin.insertNth`;
+{forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_affineParam`). So in the charts
+of index $`k` both the homeomorphism and its inverse are the identity of {forward_lean}`Fin n → ℂ`.
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_affineParam`: the homeomorphism
-  carries the inverse chart of index `k` of one model to that of the other.
-* `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_mem_affineOpen_iff`: it carries the
-  affine open of index `k` of one model to that of the other.
-* `TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization`,
-  `TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization_symm`: the homeomorphism
-  and its inverse are holomorphic, of every order of smoothness `r`.
-* `TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization_real`,
-  `TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization_symm_real`: the homeomorphism
-  and its inverse are smooth for the underlying real manifolds.
-* `TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`: the homeomorphism as a `C^r`
-  diffeomorphism of complex manifolds, for every `r`.
-* `TauCeti.ComplexProjectiveSpace.isLocalDiffeomorph_homeomorphProjectivization`: the homeomorphism
-  is a smooth local diffeomorphism of the underlying real manifolds.
+* {forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_affineParam`: the
+  homeomorphism carries the inverse chart of index $`k` of one model to that of the other.
+* {forward}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization_mem_affineOpen_iff`: it
+  carries the affine open of index $`k` of one model to that of the other.
+* {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization`,
+  {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization_symm`: the
+  homeomorphism and its inverse are holomorphic, of every order of smoothness $`r`.
+* {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization_real`,
+  {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_homeomorphProjectivization_symm_real`: the
+  homeomorphism and its inverse are smooth for the underlying real manifolds.
+* {forward}`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`: the homeomorphism as a
+  $`C^r` diffeomorphism of complex manifolds, for every $`r`.
+* {forward}`TauCeti.ComplexProjectiveSpace.isLocalDiffeomorph_homeomorphProjectivization`: the
+  homeomorphism is a smooth local diffeomorphism of the underlying real manifolds.
 -/
 
 public section
@@ -61,10 +67,11 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- **The homeomorphism matches the affine charts of the two models.** The point
-`affineParam k z` of the sphere-quotient model, with homogeneous coordinates
-`Fin.insertNth k 1 z`, is sent to the line through `Fin.insertNth k 1 z`, the value at `z` of the
-inverse of the standard affine chart of index `k` of the projectivization. -/
+/-- *The homeomorphism matches the affine charts of the two models.* The point
+{lean}`affineParam k z` of the sphere-quotient model, with homogeneous coordinates
+{lean}`(Fin.insertNth k 1 z : Fin (n + 1) → ℂ)`, is sent to the line through
+{lean}`(Fin.insertNth k 1 z : Fin (n + 1) → ℂ)`, the value at {lean}`z` of the inverse
+of the standard affine chart of index {lean}`k` of the projectivization. -/
 @[simp]
 theorem homeomorphProjectivization_affineParam (k : Fin (n + 1)) (z : Fin n → ℂ) :
     homeomorphProjectivization n (affineParam k z) = (Projectivization.affineChart k).symm z := by
@@ -76,8 +83,9 @@ theorem homeomorphProjectivization_affineParam (k : Fin (n + 1)) (z : Fin n → 
   ext j
   induction j using Fin.succAboveCases k <;> simp
 
-/-- The inverse of the homeomorphism sends the inverse chart of index `k` of the projectivization,
-the line through `Fin.insertNth k 1 z`, to that of the sphere-quotient model. -/
+/-- The inverse of the homeomorphism sends the inverse chart of index {lean}`k` of the
+projectivization, the line through {lean}`(Fin.insertNth k 1 z : Fin (n + 1) → ℂ)`, to that of the
+sphere-quotient model. -/
 @[simp]
 theorem homeomorphProjectivization_symm_mk_insertNth (k : Fin (n + 1)) (z : Fin n → ℂ) :
     (homeomorphProjectivization n).symm
@@ -86,8 +94,8 @@ theorem homeomorphProjectivization_symm_mk_insertNth (k : Fin (n + 1)) (z : Fin 
   rw [Homeomorph.symm_apply_eq, homeomorphProjectivization_affineParam,
     Projectivization.affineChart_symm_apply]
 
-/-- **The homeomorphism matches the affine opens of the two models.** A point of the
-sphere-quotient model lies in the affine open of index `k` exactly when the line it spans does. -/
+/-- *The homeomorphism matches the affine opens of the two models.* A point of the sphere-quotient
+model lies in the affine open of index {lean}`k` exactly when the line it spans does. -/
 @[simp]
 theorem homeomorphProjectivization_mem_affineOpen_iff (k : Fin (n + 1))
     (x : ComplexProjectiveSpace n) :
@@ -96,8 +104,8 @@ theorem homeomorphProjectivization_mem_affineOpen_iff (k : Fin (n + 1))
   rw [homeomorphProjectivization_mk, Projectivization.mk_mem_affineOpen_iff,
     mk_mem_affineOpen_iff]
 
-/-- On the affine open of index `k` of the sphere-quotient model, the homeomorphism is read in the
-charts of index `k` of the two models. -/
+/-- On the affine open of index {lean}`k` of the sphere-quotient model, the homeomorphism is read in
+the charts of index {lean}`k` of the two models. -/
 private theorem homeomorphProjectivization_eq_affineChart_symm_comp {k : Fin (n + 1)}
     {x : ComplexProjectiveSpace n} (hx : x ∈ affineOpen k) :
     homeomorphProjectivization n x =
@@ -105,8 +113,8 @@ private theorem homeomorphProjectivization_eq_affineChart_symm_comp {k : Fin (n 
   rw [← homeomorphProjectivization_affineParam, ← affineChart_symm_apply,
     (affineChart k).left_inv (by rwa [affineChart_source])]
 
-/-- On the affine open of index `k` of the projectivization, the inverse homeomorphism is read in
-the charts of index `k` of the two models. -/
+/-- On the affine open of index {lean}`k` of the projectivization, the inverse homeomorphism is read
+in the charts of index {lean}`k` of the two models. -/
 private theorem homeomorphProjectivization_symm_eq_affineParam_comp {k : Fin (n + 1)}
     {y : ℙ ℂ (Fin (n + 1) → ℂ)} (hy : y ∈ Projectivization.affineOpen k) :
     (homeomorphProjectivization n).symm y =
@@ -114,8 +122,9 @@ private theorem homeomorphProjectivization_symm_eq_affineParam_comp {k : Fin (n 
   rw [← homeomorphProjectivization_symm_mk_insertNth, ← Projectivization.affineChart_symm_apply,
     (Projectivization.affineChart k).left_inv (by rwa [Projectivization.affineChart_source])]
 
-/-- **The homeomorphism `CPⁿ ≃ₜ ℙ ℂ (Fin (n + 1) → ℂ)` is holomorphic**, of every order of
-smoothness `r`, including the analytic order `ω`. -/
+/-- *The homeomorphism
+$`\mathrm{CP}^n \simeq_{t} \mathbb{P}\,\mathbb{C}\,(\operatorname{Fin}(n + 1) \to \mathbb{C})` is
+holomorphic*, of every order of smoothness {lean}`r`, including the analytic order $`\omega`. -/
 theorem contMDiff_homeomorphProjectivization (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin n → ℂ) r (homeomorphProjectivization n) := by
   intro x
@@ -131,8 +140,9 @@ theorem contMDiff_homeomorphProjectivization (r : ℕ∞ω) :
     (Filter.eventually_of_mem ((isOpen_affineOpen _).mem_nhds hx)
       fun _ hy ↦ homeomorphProjectivization_eq_affineChart_symm_comp hy))
 
-/-- **The inverse homeomorphism `ℙ ℂ (Fin (n + 1) → ℂ) ≃ₜ CPⁿ` is holomorphic**, of every order of
-smoothness `r`, including the analytic order `ω`. -/
+/-- *The inverse homeomorphism
+$`\mathbb{P}\,\mathbb{C}\,(\operatorname{Fin}(n + 1) \to \mathbb{C}) \simeq_{t} \mathrm{CP}^n` is
+holomorphic*, of every order of smoothness {lean}`r`, including the analytic order $`\omega`. -/
 theorem contMDiff_homeomorphProjectivization_symm (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ, Fin n → ℂ) 𝓘(ℂ, Fin n → ℂ) r (homeomorphProjectivization n).symm := by
   intro y
@@ -152,56 +162,62 @@ theorem contMDiff_homeomorphProjectivization_symm (r : ℕ∞ω) :
         (affineChart_symm_apply k _).symm)
 
 variable (n) in
-/-- The identification `CPⁿ → ℙ ℂ (Fin (n + 1) → ℂ)` of the two models is smooth for the underlying
-real manifolds, both modelled on `𝓘(ℝ, Fin n → ℂ)`. -/
+/-- The identification
+$`\mathrm{CP}^n \to \mathbb{P}\,\mathbb{C}\,(\operatorname{Fin}(n + 1) \to \mathbb{C})` of the two
+models is smooth for the underlying real manifolds, both modelled on {lean}`𝓘(ℝ, Fin n → ℂ)`. -/
 theorem contMDiff_homeomorphProjectivization_real (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, Fin n → ℂ) r (homeomorphProjectivization n) := by
   simpa only [modelWithCornersSelf_restrictScalars] using
     (contMDiff_homeomorphProjectivization (n := n) r).restrictScalars ℝ
 
 variable (n) in
-/-- The inverse `ℙ ℂ (Fin (n + 1) → ℂ) → CPⁿ` of the biholomorphism between the two models is
-smooth for the underlying real manifolds, both modelled on `𝓘(ℝ, Fin n → ℂ)`. -/
+/-- The inverse
+$`\mathbb{P}\,\mathbb{C}\,(\operatorname{Fin}(n + 1) \to \mathbb{C}) \to \mathrm{CP}^n` of the
+biholomorphism between the two models is smooth for the underlying real manifolds, both modelled on
+{lean}`𝓘(ℝ, Fin n → ℂ)`. -/
 theorem contMDiff_homeomorphProjectivization_symm_real (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, Fin n → ℂ) r (homeomorphProjectivization n).symm := by
   simpa only [modelWithCornersSelf_restrictScalars] using
     (contMDiff_homeomorphProjectivization_symm (n := n) r).restrictScalars ℝ
 
 variable (n) in
-/-- **The two models of complex projective space are biholomorphic.** The homeomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, sending the class of a unit vector to
-the line it spans, as a `C^r` diffeomorphism from the sphere-quotient model `CPⁿ` to the
-projectivization `ℙ ℂ (Fin (n + 1) → ℂ)`, both with their complex manifold structures. -/
+/-- *The two models of complex projective space are biholomorphic.* The homeomorphism
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`, sending the class of a unit
+vector to the line it spans, as a $`C^r` diffeomorphism from the sphere-quotient model
+$`\mathrm{CP}^n` to the projectivization {lean}`ℙ ℂ (Fin (n + 1) → ℂ)`, both with their complex
+manifold structures. -/
 noncomputable def diffeomorphProjectivization (r : ℕ∞ω) :
     ComplexProjectiveSpace n ≃ₘ^r⟮𝓘(ℂ, Fin n → ℂ), 𝓘(ℂ, Fin n → ℂ)⟯ ℙ ℂ (Fin (n + 1) → ℂ) where
   toEquiv := (homeomorphProjectivization n).toEquiv
   contMDiff_toFun := contMDiff_homeomorphProjectivization r
   contMDiff_invFun := contMDiff_homeomorphProjectivization_symm r
 
-/-- The diffeomorphism `diffeomorphProjectivization` is the homeomorphism
-`homeomorphProjectivization`. -/
+/-- The diffeomorphism {name}`diffeomorphProjectivization` is the homeomorphism
+{name}`homeomorphProjectivization`. -/
 @[simp]
 theorem coe_diffeomorphProjectivization (r : ℕ∞ω) :
     ⇑(diffeomorphProjectivization n r) = homeomorphProjectivization n :=
   (rfl)
 
-/-- The inverse of `diffeomorphProjectivization` is the inverse of `homeomorphProjectivization`. -/
+/-- The inverse of {name}`diffeomorphProjectivization` is the inverse of
+{name}`homeomorphProjectivization`. -/
 @[simp]
 theorem coe_diffeomorphProjectivization_symm (r : ℕ∞ω) :
     ⇑(diffeomorphProjectivization n r).symm = (homeomorphProjectivization n).symm :=
   (rfl)
 
-/-- The homeomorphism underlying `diffeomorphProjectivization` is `homeomorphProjectivization`. -/
+/-- The homeomorphism underlying {name}`diffeomorphProjectivization` is
+{name}`homeomorphProjectivization`. -/
 @[simp]
 theorem toHomeomorph_diffeomorphProjectivization (r : ℕ∞ω) :
     (diffeomorphProjectivization n r).toHomeomorph = homeomorphProjectivization n :=
   (rfl)
 
 variable (n) in
-/-- **The two real models of complex projective space are locally diffeomorphic.** The
-homeomorphism `TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` is a `C^r` local
-diffeomorphism of the underlying real manifolds, both modelled on `𝓘(ℝ, Fin n → ℂ)`, for every
-`r`. -/
+/-- *The two real models of complex projective space are locally diffeomorphic.* The
+homeomorphism {name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` is a $`C^r` local
+diffeomorphism of the underlying real manifolds, both modelled on {lean}`𝓘(ℝ, Fin n → ℂ)`, for every
+{lean}`r`. -/
 theorem isLocalDiffeomorph_homeomorphProjectivization (r : ℕ∞ω) :
     IsLocalDiffeomorph 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, Fin n → ℂ) r (homeomorphProjectivization n) :=
   (diffeomorphProjectivization n r).isLocalDiffeomorph.restrictScalars ℝ

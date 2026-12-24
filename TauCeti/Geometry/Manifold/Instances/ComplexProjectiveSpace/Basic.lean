@@ -11,23 +11,29 @@ public import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 public import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 public import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 import TauCeti.Geometry.Manifold.ContMDiff.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard complex manifold structure on complex projective space
 
-The homogeneous-ratio charts on the circle quotient of the unit sphere form the standard
-complex atlas on `ComplexProjectiveSpace n`. Their transition maps are ratios of affine coordinate
-functions with a nonzero denominator, hence holomorphic. This construction uses only the sphere
-quotient and its explicit homogeneous-coordinate charts.
+The homogeneous-ratio charts on the circle quotient of the unit sphere form the standard complex
+atlas on {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`ComplexProjectiveSpace n`. Their
+transition maps are ratios of affine coordinate functions with a nonzero denominator, hence
+holomorphic. This construction uses only the sphere quotient and its explicit homogeneous-coordinate
+charts.
 
 These charts provide the usual complex structure with which to compare realizations of the
-projective-space fan. Restricting scalars, the same charts make `ComplexProjectiveSpace n` a real
-manifold modelled on `𝓘(ℝ, Fin n → ℂ)`, of every order of smoothness: the smooth structure
-underlying its complex structure, in which the charts and their inverses are smooth.
+projective-space fan. Restricting scalars, the same charts make
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`ComplexProjectiveSpace n` a real manifold
+modelled on $`\mathcal{I}(\mathbb{R}, \operatorname{Fin}(n) \to \mathbb{C})`, of every order of
+smoothness: the smooth structure underlying its complex structure, in which the charts and their
+inverses are smooth.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section
@@ -41,15 +47,16 @@ noncomputable section
 
 variable {n : ℕ}
 
-/-- The index of the preferred chart at `x`: a homogeneous coordinate `k` of `x` that is nonzero,
-chosen by `exists_mem_affineOpen x`, so that `x` lies in the affine open `X_k ≠ 0`. -/
+/-- The index of the preferred chart at {lean}`x`: a homogeneous coordinate $`k` of {lean}`x` that
+is nonzero, chosen by {lean}`exists_mem_affineOpen x`, so that {lean}`x` lies in the affine open
+$`X_k \ne 0`. -/
 def chartIndex (x : ComplexProjectiveSpace n) : Fin (n + 1) := (exists_mem_affineOpen x).choose
 
-/-- Every point `x` lies in the affine open of its chart index. -/
+/-- Every point {lean}`x` lies in the affine open of its chart index. -/
 theorem mem_affineOpen_chartIndex (x : ComplexProjectiveSpace n) : x ∈ affineOpen (chartIndex x) :=
   (exists_mem_affineOpen x).choose_spec
 
-/-- The standard atlas consists of the `n + 1` homogeneous-ratio charts. -/
+/-- The standard atlas consists of the $`n + 1` homogeneous-ratio charts. -/
 instance instChartedSpace : ChartedSpace (Fin n → ℂ) (ComplexProjectiveSpace n) where
   atlas := range affineChart
   chartAt p := affineChart (chartIndex p)
@@ -57,7 +64,8 @@ instance instChartedSpace : ChartedSpace (Fin n → ℂ) (ComplexProjectiveSpace
     simpa only [affineChart_source] using mem_affineOpen_chartIndex p
   chart_mem_atlas p := mem_range_self _
 
-/-- By the definition of the atlas, the preferred chart at `x` is `affineChart (chartIndex x)`. -/
+/-- By the definition of the atlas, the preferred chart at {lean}`x` is
+{lean}`affineChart (chartIndex x)`. -/
 theorem chartAt_def (x : ComplexProjectiveSpace n) :
     chartAt (Fin n → ℂ) x = affineChart (chartIndex x) :=
   (rfl)
@@ -68,8 +76,9 @@ theorem mem_atlas_iff (e : OpenPartialHomeomorph (ComplexProjectiveSpace n) (Fin
     e ∈ atlas (Fin n → ℂ) (ComplexProjectiveSpace n) ↔ ∃ k, affineChart k = e :=
   Iff.rfl
 
-/-- The preferred chart at the point `affineParam k 0`, whose only nonzero homogeneous coordinate is
-the coordinate `k`, is the homogeneous-ratio chart `X_k ≠ 0`: it is the only chart containing it. -/
+/-- The preferred chart at the point {lean}`affineParam k 0`, whose only nonzero homogeneous
+coordinate is the coordinate {lean}`k`, is the homogeneous-ratio chart $`X_k \ne 0`: it is the only
+chart containing it. -/
 @[simp]
 theorem chartAt_affineParam_zero (k : Fin (n + 1)) :
     chartAt (Fin n → ℂ) (affineParam k 0) = affineChart k := by
@@ -111,32 +120,33 @@ theorem contMDiff_affineChart_symm (k : Fin (n + 1)) (r : ℕ∞ω) :
   exact contMDiffOn_symm_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas ((mem_atlas_iff _).2 ⟨k, rfl⟩))
 
-/-- With the same homogeneous-ratio charts, complex projective space is a real `C^r` manifold
-modelled on `𝓘(ℝ, Fin n → ℂ)`, for every `r`: the smooth structure underlying its complex
-structure. -/
+/-- With the same homogeneous-ratio charts, complex projective space is a real $`C^r` manifold
+modelled on {lean}`𝓘(ℝ, Fin n → ℂ)`, for every {lean}`r`: the smooth structure underlying its
+complex structure. -/
 instance instIsManifoldReal (r : ℕ∞ω) :
     IsManifold 𝓘(ℝ, Fin n → ℂ) r (ComplexProjectiveSpace n) :=
   (instIsManifold r).restrictScalars ℝ
 
-/-- Each homogeneous-ratio chart lies in the maximal atlas of any `C^r` manifold structure on
+/-- Each homogeneous-ratio chart lies in the maximal atlas of any $`C^r` manifold structure on
 complex projective space built on the homogeneous-ratio atlas, such as the complex structure
-`𝓘(ℂ, Fin n → ℂ)` or the underlying real structure `𝓘(ℝ, Fin n → ℂ)`. -/
+{lean}`𝓘(ℂ, Fin n → ℂ)` or the underlying real structure {lean}`𝓘(ℝ, Fin n → ℂ)`. -/
 theorem affineChart_mem_maximalAtlas {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     [NormedSpace 𝕜 (Fin n → ℂ)] {I : ModelWithCorners 𝕜 (Fin n → ℂ) (Fin n → ℂ)} {r : ℕ∞ω}
     [IsManifold I r (ComplexProjectiveSpace n)] (k : Fin (n + 1)) :
     affineChart k ∈ IsManifold.maximalAtlas I r (ComplexProjectiveSpace n) :=
   IsManifold.subset_maximalAtlas ((mem_atlas_iff _).2 ⟨k, rfl⟩)
 
-/-- The standard affine parametrizations `z ↦ [z₀ : ⋯ : 1 : ⋯ : z_{n-1}]` are `C^r` maps of the
-underlying real manifolds, for every `r`. -/
+/-- The standard affine parametrizations $`z \mapsto [z_0 : \cdots : 1 : \cdots : z_{n-1}]` are
+$`C^r` maps of the underlying real manifolds, for every {lean}`r`. -/
 theorem contMDiff_affineParam_real (k : Fin (n + 1)) (r : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, Fin n → ℂ) 𝓘(ℝ, Fin n → ℂ) r (affineParam (n := n) k) := by
   have h := (contMDiff_affineChart_symm k r).restrictScalars ℝ
   simp only [modelWithCornersSelf_restrictScalars] at h
   exact h.congr fun z ↦ (affineChart_symm_apply k z).symm
 
-/-- The derivative of the parametrization `affineParam k` of the preferred chart `affineChart k`
-at `x`, taken at the chart point of `x`, is the identity in the coordinates of that chart. -/
+/-- The derivative of the parametrization {forward_lean}`affineParam k` of the preferred chart
+{forward_lean}`affineChart k` at {lean}`x`, taken at the chart point of {lean}`x`, is the identity
+in the coordinates of that chart. -/
 @[simp]
 theorem mfderiv_affineParam_chartAt_apply (x : ComplexProjectiveSpace n)
     (v : TangentSpace 𝓘(ℝ, Fin n → ℂ) (chartAt (Fin n → ℂ) x x)) :
@@ -150,7 +160,8 @@ theorem mfderiv_affineParam_chartAt_apply (x : ComplexProjectiveSpace n)
   rw [hf, extChartAt_coe] at h
   exact congrArg (fun L ↦ L v) h
 
-/-- The parametrization of the preferred chart at `x` sends the chart point of `x` back to `x`. -/
+/-- The parametrization of the preferred chart at {lean}`x` sends the chart point of {lean}`x` back
+to {lean}`x`. -/
 @[simp]
 theorem affineParam_chartAt (x : ComplexProjectiveSpace n) :
     affineParam (chartIndex x) (chartAt (Fin n → ℂ) x x) = x := by

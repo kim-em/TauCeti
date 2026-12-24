@@ -7,55 +7,66 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Topology.PunctureFilling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The charted-space structure on a puncture filling
 
-Let `E` be a space charted over `ℂ` and let `φ i : 𝔻* → E` be open embeddings of the punctured
-unit disc `𝔻* = ball 0 1 \ {0}`. Their puncture filling `TauCeti.PunctureFilling φ` adds the
-centre of each punctured disc. It is again locally homeomorphic to `ℂ`
-(`TauCeti.PunctureFilling.chartedSpace`): at a point of `E` the chart is the chart of `E` there,
-and at an added point `center φ i` it is the inverse of the filled disc `disc φ i`, which sends
-`center φ i` to `0`.
+Let $`E` be a space charted over $`\mathbb{C}` and let $`\varphi i : \mathbb{D}^* \to E` be open
+embeddings of the punctured unit disc $`\mathbb{D}^* = \operatorname{ball}(0, 1) \setminus \{0\}`.
+Their puncture filling {forward_lean}`TauCeti.PunctureFilling φ` adds the centre of each punctured
+disc. It is again locally homeomorphic to $`\mathbb{C}`
+({forward}`TauCeti.PunctureFilling.chartedSpace`): at a point of $`E` the chart is the chart of $`E`
+there, and at an added point {forward_lean (ns := TauCeti.PunctureFilling.RestrictsTo)}`center φ i`
+it is the inverse of the filled disc
+{forward_lean (ns := TauCeti.PunctureFilling.RestrictsTo)}`disc φ i`, which sends
+{forward_lean (ns := TauCeti.PunctureFilling.RestrictsTo)}`center φ i` to $`0`.
 
-Away from the added points, the chart at `center φ i` is the inverse of `φ i` read as a chart of
-`E`, `TauCeti.PunctureFilling.puncturedDiscChart`. When every such chart is compatible with the
-charts of `E` for a structure groupoid closed under restriction, the charts of the filling are
-compatible for that groupoid too (`TauCeti.PunctureFilling.hasGroupoid`); in particular, filling
-the punctures of a `C^n` manifold along punctured discs which are `C^n` diffeomorphisms onto
-their images gives a `C^n` manifold (`TauCeti.PunctureFilling.isManifold`). No removable
-singularity theorem is needed: the only chart containing `center φ i` is the chart at that
-point, so every other transition map lives inside `E`.
+Away from the added points, the chart at
+{forward_lean (ns := TauCeti.PunctureFilling.RestrictsTo)}`center φ i` is the inverse of
+$`\varphi i` read as a chart of $`E`, {forward}`TauCeti.PunctureFilling.puncturedDiscChart`. When
+every such chart is compatible with the charts of $`E` for a structure groupoid closed under
+restriction, the charts of the filling are compatible for that groupoid too
+({forward}`TauCeti.PunctureFilling.hasGroupoid`); in particular, filling the punctures of a $`C^n`
+manifold along punctured discs which are $`C^n` diffeomorphisms onto their images gives a $`C^n`
+manifold ({forward}`TauCeti.PunctureFilling.isManifold`). No removable singularity theorem is
+needed: the only chart containing
+{forward_lean (ns := TauCeti.PunctureFilling.RestrictsTo)}`center φ i` is the chart at that point,
+so every other transition map lives inside $`E`.
 
 This is how the compactification of a finite cover of a punctured Riemann surface receives its
-charts: `E` carries the charts pulled back along the covering map, and the punctured discs are the
+charts: $`E` carries the charts pulled back along the covering map, and the punctured discs are the
 components of the preimages of punctured discs about the punctures. The charts are holomorphically
-compatible once these components are biholomorphic to `𝔻*`.
+compatible once these components are biholomorphic to $`\mathbb{D}^*`.
 
 ## Main declarations
 
-* `TauCeti.PunctureFilling.chartedSpace`: the charted space `PunctureFilling φ` over `ℂ`, with
-  preferred charts `TauCeti.PunctureFilling.chartAt_incl` and
-  `TauCeti.PunctureFilling.chartAt_center`.
-* `TauCeti.PunctureFilling.puncturedDiscChart`: the inverse of a punctured disc, as a chart of
-  `E`.
-* `TauCeti.PunctureFilling.hasGroupoid`, `TauCeti.PunctureFilling.isManifold`: compatibility of
-  the charts of the filling.
+* {forward}`TauCeti.PunctureFilling.chartedSpace`: the charted space
+  {forward_lean (ns := TauCeti.PunctureFilling.RestrictsTo)}`PunctureFilling φ` over $`\mathbb{C}`,
+  with preferred charts {forward}`TauCeti.PunctureFilling.chartAt_incl` and
+  {forward}`TauCeti.PunctureFilling.chartAt_center`.
+* {forward}`TauCeti.PunctureFilling.puncturedDiscChart`: the inverse of a punctured disc, as a chart
+  of $`E`.
+* {forward}`TauCeti.PunctureFilling.hasGroupoid`, {forward}`TauCeti.PunctureFilling.isManifold`:
+  compatibility of the charts of the filling.
 
 ## Implementation notes
 
 The charts are assembled by hand, as Mathlib assembles those of a disjoint union
-(`ChartedSpace.sum`), rather than through `TauCeti.chartedSpaceOfIsOpenEmbedding`: that
-construction picks the piece containing a point by choice, so the chart at a point of `E` could be
-a filled disc rather than the chart of `E`, and its gluing condition asks for maps defined on all
-of the unit disc, which `φ i` is not.
+({name}`ChartedSpace.sum`), rather than through
+{name (scope := "TauCeti.Geometry.Manifold.Gluing.Basic")}`TauCeti.chartedSpaceOfIsOpenEmbedding`:
+that construction picks the piece containing a point by choice, so the chart at a point of $`E`
+could be a filled disc rather than the chart of $`E`, and its gluing condition asks for maps defined
+on all of the unit disc, which $`\varphi i` is not.
 
 ## References
 
 * E. Girondo, G. González-Diez, *Introduction to Compact Riemann Surfaces and Dessins
   d'Enfants*, London Mathematical Society Student Texts 79, Cambridge University Press, 2012,
   §1.2.7 (Lemma 1.80: the charts at the added points).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer 1981,
   §8, Theorem 8.4.
 -/
 
@@ -79,7 +90,7 @@ variable {E ι : Type*} [TopologicalSpace E] {φ : ι → 𝔻* → E}
 
 namespace PunctureFilling
 
-/-- The punctured unit disc is an open subset of `ℂ`. -/
+/-- The punctured unit disc is an open subset of $`\mathbb{C}`. -/
 private theorem isOpen_puncturedDisc : IsOpen (ball (0 : ℂ) 1 \ {0}) :=
   isOpen_ball.sdiff isClosed_singleton
 
@@ -87,8 +98,9 @@ private theorem isOpen_puncturedDisc : IsOpen (ball (0 : ℂ) 1 \ {0}) :=
 private theorem nonempty_puncturedDisc : Nonempty 𝔻* :=
   ⟨⟨1 / 2, by norm_num [mem_ball, dist_zero_right]⟩⟩
 
-/-- The inverse of an open embedding `φ i : 𝔻* → E` of the punctured unit disc, as a chart of `E`
-with values in `ℂ`: its source is the image of `φ i` and its target is `𝔻*`. -/
+/-- The inverse of an open embedding {lean}`φ i : 𝔻* → E` of the punctured unit disc, as a chart of
+{lean}`E` with values in $`\mathbb{C}`: its source is the image of {lean}`φ i` and its target is
+$`\mathbb{D}^*`. -/
 def puncturedDiscChart {i : ι} (hi : IsOpenEmbedding (φ i)) : OpenPartialHomeomorph E ℂ :=
   have := nonempty_puncturedDisc
   (isOpen_puncturedDisc.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph _).liftOpenEmbedding hi
@@ -119,17 +131,17 @@ theorem puncturedDiscChart_symm_apply (w : 𝔻*) : (puncturedDiscChart hi).symm
 
 variable (hφ : ∀ i, IsOpenEmbedding (φ i))
 
-/-- The inclusion of the unit disc into `ℂ`, as an open partial homeomorphism. -/
+/-- The inclusion of the unit disc into $`\mathbb{C}`, as an open partial homeomorphism. -/
 private def unitDiscChart : OpenPartialHomeomorph 𝔻 ℂ :=
   isOpen_ball.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph _
 
-/-- The chart at the added point `center φ i`: the inverse of the `i`-th filled disc. -/
+/-- The chart at the added point {lean}`center φ i`: the inverse of the {lean}`i`-th filled disc. -/
 private def centerChart (i : ι) : OpenPartialHomeomorph (PunctureFilling φ) ℂ :=
   unitDiscChart.liftOpenEmbedding (isOpenEmbedding_disc (fun j => (hφ j).continuous) (hφ i))
 
 variable [ChartedSpace ℂ E]
 
-/-- The chart at a point `incl φ x` of `E`: the chart of `E` at `x`. -/
+/-- The chart at a point {lean}`incl φ x` of {lean}`E`: the chart of {lean}`E` at {lean}`x`. -/
 private def inclChart (x : E) : OpenPartialHomeomorph (PunctureFilling φ) ℂ :=
   (chartAt ℂ x).liftOpenEmbedding (isOpenEmbedding_incl fun j => (hφ j).continuous)
 
@@ -149,9 +161,10 @@ private theorem chart_center (i : ι) : chart hφ (center φ i) = centerChart h�
   generalize_proofs hy
   exact congrArg _ (center_injective hy.choose_spec)
 
-/-- **The puncture filling is locally homeomorphic to `ℂ`.** If `E` is charted over `ℂ` and the
-punctured discs `φ i` are open embeddings, the chart at a point of `E` is the chart of `E` there,
-and the chart at the added point `center φ i` is the inverse of the filled disc `disc φ i`. -/
+/-- *The puncture filling is locally homeomorphic to $`\mathbb{C}`.* If {lean}`E` is charted over
+$`\mathbb{C}` and the punctured discs $`\varphi i` are open embeddings, the chart at a point of
+{lean}`E` is the chart of {lean}`E` there, and the chart at the added point
+{forward_lean}`center φ i` is the inverse of the filled disc {forward_lean}`disc φ i`. -/
 @[instance_reducible]
 def chartedSpace : ChartedSpace ℂ (PunctureFilling φ) where
   atlas := range (chart hφ)
@@ -162,14 +175,15 @@ def chartedSpace : ChartedSpace ℂ (PunctureFilling φ) where
     | center i => exact chart_center hφ i ▸ ⟨0, mem_univ _, disc_zero i⟩
   chart_mem_atlas y := mem_range_self y
 
-/-- The chart of the puncture filling at a point of `E` is the chart of `E` at that point. -/
+/-- The chart of the puncture filling at a point of {lean}`E` is the chart of {lean}`E` at that
+point. -/
 theorem chartAt_incl (x : E) :
     @chartAt ℂ _ _ _ (chartedSpace hφ) (incl φ x) =
       (chartAt ℂ x).liftOpenEmbedding (isOpenEmbedding_incl fun j => (hφ j).continuous) :=
   chart_incl hφ x
 
-/-- The chart of the puncture filling at the added point `center φ i` is the inverse of the
-`i`-th filled disc. -/
+/-- The chart of the puncture filling at the added point {lean}`center φ i` is the inverse of the
+{lean}`i`-th filled disc. -/
 theorem chartAt_center (i : ι) :
     @chartAt ℂ _ _ _ (chartedSpace hφ) (center φ i) =
       (isOpen_ball.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph _).liftOpenEmbedding
@@ -225,8 +239,8 @@ theorem chartAt_center_symm_apply (i : ι) (z : 𝔻) :
   rw [chartAt_center, OpenPartialHomeomorph.liftOpenEmbedding_symm, Function.comp_apply,
     IsOpenEmbedding.toOpenPartialHomeomorph_left_inv]
 
-/-- The atlas of the puncture filling consists of the charts of `E` and the inverses of the filled
-discs. -/
+/-- The atlas of the puncture filling consists of the charts of {lean}`E` and the inverses of the
+filled discs. -/
 theorem mem_atlas_iff {e : OpenPartialHomeomorph (PunctureFilling φ) ℂ} :
     e ∈ @atlas ℂ _ _ _ (chartedSpace hφ) ↔
       (∃ x, e = @chartAt ℂ _ _ _ (chartedSpace hφ) (incl φ x)) ∨
@@ -240,8 +254,8 @@ theorem mem_atlas_iff {e : OpenPartialHomeomorph (PunctureFilling φ) ℂ} :
 
 /-! ### Compatibility of the charts -/
 
-/-- The chart `C` of the puncture filling restricts on `E` to the chart `A` of `E`: over the
-points of `E`, `C` is `A` read through the inclusion. -/
+/-- The chart {lean}`C` of the puncture filling restricts on {lean}`E` to the chart {lean}`A` of
+{lean}`E`: over the points of {lean}`E`, {lean}`C` is {lean}`A` read through the inclusion. -/
 private structure RestrictsTo (C : OpenPartialHomeomorph (PunctureFilling φ) ℂ)
     (A : OpenPartialHomeomorph E ℂ) : Prop where
   symm_apply : ∀ z ∈ A.target, z ∈ C.target ∧ C.symm z = incl φ (A.symm z)
@@ -250,8 +264,8 @@ private structure RestrictsTo (C : OpenPartialHomeomorph (PunctureFilling φ) �
   apply : ∀ x ∈ A.source, C (incl φ x) = A x
 
 omit [ChartedSpace ℂ E] in
-/-- Over points of `E`, the transition map between two charts of the puncture filling is the
-transition map between the charts of `E` they restrict to. -/
+/-- Over points of {lean}`E`, the transition map between two charts of the puncture filling is the
+transition map between the charts of {lean}`E` they restrict to. -/
 private theorem RestrictsTo.symm_trans_eqOnSource
     {C C' : OpenPartialHomeomorph (PunctureFilling φ) ℂ} {A A' : OpenPartialHomeomorph E ℂ}
     (h : RestrictsTo C A) (h' : RestrictsTo C' A')
@@ -318,7 +332,7 @@ private theorem restrictsTo_chartAt_incl (x : E) :
     apply := fun _ _ => OpenPartialHomeomorph.liftOpenEmbedding_apply _ _ }
 
 omit [TopologicalSpace E] in
-/-- A point lying on two different filled discs lies in `E`. -/
+/-- A point lying on two different filled discs lies in {lean}`E`. -/
 private theorem mem_range_incl_of_mem_range_disc {i j : ι} (hij : i ≠ j) {y : PunctureFilling φ}
     (hi : y ∈ range (disc φ i)) (hj : y ∈ range (disc φ j)) : y ∈ range (incl φ) := by
   induction y using PunctureFilling.induction with
@@ -328,8 +342,8 @@ private theorem mem_range_incl_of_mem_range_disc {i j : ι} (hij : i ≠ j) {y :
     obtain ⟨z', hz'⟩ := hj
     exact (hij ((disc_eq_center_iff.1 hz).2.trans (disc_eq_center_iff.1 hz').2.symm)).elim
 
-/-- Two charts of the puncture filling overlap only inside `E`, unless both are the chart at the
-same added point. -/
+/-- Two charts of the puncture filling overlap only inside {lean}`E`, unless both are the chart at
+the same added point. -/
 private theorem chartAt_symm_mem_range_incl {y y' : PunctureFilling φ}
     (hyy : ¬∃ i, y = center φ i ∧ y' = center φ i) {z : ℂ}
     (hz : z ∈ ((@chartAt ℂ _ _ _ (chartedSpace hφ) y).symm ≫ₕ
@@ -354,9 +368,9 @@ private theorem chartAt_symm_mem_range_incl {y y' : PunctureFilling φ}
       rw [chartAt_center_source] at hz
       exact mem_range_incl_of_mem_range_disc hij hy hz.2
 
-/-- **The charts of a puncture filling are compatible** for a structure groupoid `G` closed under
-restriction, as soon as the charts of `E` are and the inverse of every punctured disc `φ i` is
-compatible with them. -/
+/-- *The charts of a puncture filling are compatible* for a structure groupoid {lean}`G` closed
+under restriction, as soon as the charts of {lean}`E` are and the inverse of every punctured disc
+$`\varphi i` is compatible with them. -/
 theorem hasGroupoid (G : StructureGroupoid ℂ) [ClosedUnderRestriction G] [HasGroupoid E G]
     (hG : ∀ i, puncturedDiscChart (hφ i) ∈ G.maximalAtlas E) :
     @HasGroupoid ℂ _ (PunctureFilling φ) _ (chartedSpace hφ) G := by
@@ -378,9 +392,9 @@ theorem hasGroupoid (G : StructureGroupoid ℂ) [ClosedUnderRestriction G] [HasG
   exact G.mem_of_eqOnSource (G.compatible_of_mem_maximalAtlas hA hA')
     (hyA.symm_trans_eqOnSource hyA' fun _ => chartAt_symm_mem_range_incl hφ hyy)
 
-/-- **Filling the punctures of a `C^n` manifold gives a `C^n` manifold**, as soon as the punctured
-discs `φ i` are `C^n` diffeomorphisms onto their images, that is, their inverses belong to the
-maximal atlas of `E`. -/
+/-- *Filling the punctures of a $`C^n` manifold gives a $`C^n` manifold*, as soon as the punctured
+discs $`\varphi i` are $`C^n` diffeomorphisms onto their images, that is, their inverses belong to
+the maximal atlas of {lean}`E`. -/
 theorem isManifold {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] {I : ModelWithCorners 𝕜 F ℂ} {n : ℕ∞ω} [IsManifold I n E]
     (hI : ∀ i, puncturedDiscChart (hφ i) ∈ IsManifold.maximalAtlas I n E) :

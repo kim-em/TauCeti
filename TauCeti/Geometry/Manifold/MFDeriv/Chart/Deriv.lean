@@ -9,27 +9,31 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First and second derivatives of one-dimensional maps read in charts
 
-Let `M` be a boundaryless manifold modelled on the field `𝕜` itself, such as a Riemann surface
-over `ℂ`. A map `f : M → M'` read in the extended charts at `x` and at `f x` is a map
-from `𝕜` to the model space of `M'`, with an ordinary derivative and second derivative at the
-chart coordinate of `x`.
+Let $`M` be a boundaryless manifold modelled on the field $`\mathbb{k}` itself, such as a Riemann
+surface over $`\mathbb{C}`. A map $`f : M \to M'` read in the extended charts at $`x` and at $`f(x)`
+is a map from $`\mathbb{k}` to the model space of $`M'`, with an ordinary derivative and second
+derivative at the chart coordinate of $`x`.
 
-* The derivative of the chart expression is the manifold derivative on the tangent vector `1`
-  (`MDifferentiableAt.mfderiv_apply_one_eq_deriv_writtenInExtChartAt`). If `f` is continuous at
-  `x` and its chart expression agrees near the chart coordinate of `x`, within the model range,
-  with a map of derivative `c` within that range, the manifold derivative sends `v` to `v • c`,
-  also on a manifold with boundary (`ContinuousAt.mfderiv_apply_eq_of_hasDerivWithinAt`).
-* **Chain rules.** If `M'` is also boundaryless and modelled on `𝕜`, then, read in the preferred
-  charts, the derivative of `g ∘ f : M → M''` at `x` is `f'(x) • g'(f x)`
-  (`TauCeti.Manifold.deriv_writtenInExtChartAt_comp`), while its second derivative is
-  `f'(x) ^ 2 • g''(f x) + f''(x) • g'(f x)`
-  (`TauCeti.Manifold.iteratedDeriv_two_writtenInExtChartAt_comp`). So second derivatives in charts
-  do not transform linearly under reparametrization of the source or the target; these are the
-  transition laws of second jets in charts.
+* The derivative of the chart expression is the manifold derivative on the tangent vector $`1`
+  ({forward}`MDifferentiableAt.mfderiv_apply_one_eq_deriv_writtenInExtChartAt`). If $`f` is
+  continuous at $`x` and its chart expression agrees near the chart coordinate of $`x`, within the
+  model range, with a map of derivative $`c` within that range, the manifold derivative sends $`v`
+  to $`v \cdot c`, also on a manifold with boundary
+  ({forward}`ContinuousAt.mfderiv_apply_eq_of_hasDerivWithinAt`).
+* *Chain rules.* If $`M'` is also boundaryless and modelled on $`\mathbb{k}`, then, read in the
+  preferred charts, the derivative of $`g \circ f : M \to M''` at $`x` is $`f'(x) \cdot g'(f x)`
+  ({forward}`TauCeti.Manifold.deriv_writtenInExtChartAt_comp`), while its second derivative is
+  $`f'(x)^2 \cdot g''(f x) + f''(x) \cdot g'(f x)`
+  ({forward}`TauCeti.Manifold.iteratedDeriv_two_writtenInExtChartAt_comp`). So second derivatives in
+  charts do not transform linearly under reparametrization of the source or the target; these are
+  the transition laws of second jets in charts.
 -/
 
 public section
@@ -49,8 +53,9 @@ variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'}
 
-/-- On a boundaryless source modelled on `𝕜`, the manifold derivative on the tangent vector `1` is
-the derivative of the coordinate expression in the extended charts at `x` and at `f x`. -/
+/-- On a boundaryless source modelled on {lean}`𝕜`, the manifold derivative on the tangent vector
+$`1` is the derivative of the coordinate expression in the extended charts at {lean}`x` and at
+{lean}`f x`. -/
 theorem MDifferentiableAt.mfderiv_apply_one_eq_deriv_writtenInExtChartAt
     (hf : MDifferentiableAt I I' f x) :
     (mfderiv I I' f x (1 : 𝕜) : E') = deriv (writtenInExtChartAt I I' x f) (extChartAt I x x) := by
@@ -60,10 +65,11 @@ theorem MDifferentiableAt.mfderiv_apply_one_eq_deriv_writtenInExtChartAt
   exact fderiv_apply_one_eq_deriv (𝕜 := 𝕜) (F := E')
 
 omit [I.Boundaryless] in
-/-- On a source modelled on `𝕜`, if `f` is continuous at `x` and its coordinate expression in the
-extended charts at `x` and at `f x` agrees near the chart coordinate of `x`, within the range of
-`I`, with a map `φ` of derivative `c` there within that range, then the manifold derivative of `f`
-at `x` sends `v` to `v • c`. -/
+/-- On a source modelled on {lean}`𝕜`, if {lean}`f` is continuous at {lean}`x` and its coordinate
+expression in the extended charts at {lean}`x` and at {lean}`f x` agrees near the chart coordinate
+of {lean}`x`, within the range of {lean}`I`, with a map {lean}`φ` of derivative {lean}`c` there
+within that range, then the manifold derivative of {lean}`f` at {lean}`x` sends {lean}`v` to
+$`v \cdot c`. -/
 theorem ContinuousAt.mfderiv_apply_eq_of_hasDerivWithinAt (hf : ContinuousAt f x)
     {φ : 𝕜 → E'} {c : E'}
     (hφ : writtenInExtChartAt I I' x f =ᶠ[𝓝[range I] (extChartAt I x x)] φ)
@@ -86,8 +92,8 @@ variable {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 𝕜 H'}
   {H'' : Type*} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} [ChartedSpace H'' M'']
   {f : M → M'} {g : M' → M''}
 
-/-- **The chain rule in charts.** Read in the preferred charts, the derivative of `g ∘ f` at `x` is
-`f'(x) • g'(f x)`. -/
+/-- *The chain rule in charts.* Read in the preferred charts, the derivative of $`g \circ f` at
+{lean}`x` is $`f'(x) \cdot g'(f x)`. -/
 theorem deriv_writtenInExtChartAt_comp [I'.Boundaryless] (hg : MDifferentiableAt I' I'' g (f x))
     (hf : MDifferentiableAt I I' f x) :
     deriv (writtenInExtChartAt I I'' x (g ∘ f)) (extChartAt I x x) =
@@ -100,8 +106,8 @@ theorem deriv_writtenInExtChartAt_comp [I'.Boundaryless] (hg : MDifferentiableAt
       (g := g)).deriv_eq,
     deriv.scomp _ hg' hf.differentiableAt_writtenInExtChartAt]
 
-/-- **The second-order chain rule in charts.** Read in the preferred charts, the second derivative
-of `g ∘ f` at `x` is `f'(x) ^ 2 • g''(f x) + f''(x) • g'(f x)`. -/
+/-- *The second-order chain rule in charts.* Read in the preferred charts, the second derivative
+of $`g \circ f` at {lean}`x` is $`f'(x)^2 \cdot g''(f x) + f''(x) \cdot g'(f x)`. -/
 theorem iteratedDeriv_two_writtenInExtChartAt_comp [I'.Boundaryless]
     (hg : ContMDiffAt I' I'' 2 g (f x)) (hf : ContMDiffAt I I' 2 f x) :
     iteratedDeriv 2 (writtenInExtChartAt I I'' x (g ∘ f)) (extChartAt I x x) =

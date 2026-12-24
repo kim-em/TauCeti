@@ -14,49 +14,58 @@ import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius transformation through three moving points
 
-The center of `SL(n, 𝕜)` is finite (`Matrix.SpecialLinearGroup.finite_center`), hence a discrete
-normal subgroup, so the projective special linear group `PSL(n, 𝕜) = SL(n, 𝕜) ⧸ Z(SL(n, 𝕜))` over
-`𝕜 = ℝ` or `ℂ` is an analytic Lie group, with the charts of `SL(n, 𝕜)` pushed forward along the
-projection (`Subgroup.instLieGroupDiscreteQuotient`); the projection is a local diffeomorphism
-(`Subgroup.isLocalDiffeomorph_quotientMk`). For `𝕜 = ℂ` and `n = 2` this makes `PSL(2, ℂ)`, the
-automorphism group of the Riemann sphere `OnePoint ℂ`, a complex Lie group of dimension three.
+The center of $`\operatorname{SL}(n, \mathbb{k})` is finite
+({name}`Matrix.SpecialLinearGroup.finite_center`), hence a discrete normal subgroup, so the
+projective special linear group
+$`\operatorname{PSL}(n, \mathbb{k}) = \operatorname{SL}(n, \mathbb{k}) / Z(\operatorname{SL}(n, \mathbb{k}))`
+over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` is an analytic Lie group, with the charts of
+$`\operatorname{SL}(n, \mathbb{k})` pushed forward along the projection
+({name}`Subgroup.instLieGroupDiscreteQuotient`); the projection is a local diffeomorphism
+({name}`Subgroup.isLocalDiffeomorph_quotientMk`). For $`\mathbb{k} = \mathbb{C}` and $`n = 2` this
+makes $`\operatorname{PSL}(2, \mathbb{C})`, the automorphism group of the Riemann sphere
+{lean}`OnePoint ℂ`, a complex Lie group of dimension three.
 
-For an ordered triple `b` of distinct points of the Riemann sphere,
-`OnePoint.pslHomeomorphDistinctTriples b` identifies `PSL(2, ℂ)` with the ordered triples of
-distinct points; its inverse sends a triple `p` to the unique Möbius transformation carrying `b`
-to `p`. This file shows that this transformation depends holomorphically on `p`: if three
-pairwise distinct points `p x 0`, `p x 1`, `p x 2` depend `C^n` (for instance holomorphically) on a
-parameter `x` in a complex manifold, then so does the Möbius transformation carrying `b` to them
-(`OnePoint.contMDiffAt_pslHomeomorphDistinctTriples_symm`,
-`OnePoint.contMDiff_pslHomeomorphDistinctTriples_symm`). This is how the automorphisms of a
+For an ordered triple $`b` of distinct points of the Riemann sphere,
+{name}`OnePoint.pslHomeomorphDistinctTriples` $`b` identifies $`\operatorname{PSL}(2, \mathbb{C})`
+with the ordered triples of distinct points; its inverse sends a triple $`p` to the unique Möbius
+transformation carrying $`b` to $`p`. This file shows that this transformation depends
+holomorphically on $`p`: if three pairwise distinct points $`p(x, 0)`, $`p(x, 1)`, $`p(x, 2)` depend
+$`C^n` (for instance holomorphically) on a parameter $`x` in a complex manifold, then so does the
+Möbius transformation carrying $`b` to them
+({forward}`OnePoint.contMDiffAt_pslHomeomorphDistinctTriples_symm`,
+{forward}`OnePoint.contMDiff_pslHomeomorphDistinctTriples_symm`). This is how the automorphisms of a
 genus-zero domain are normalized by three marked points in families.
 
-The transformation carrying `0`, `1`, `∞` to `[P]`, `[Q]`, `[R]`, for nonzero homogeneous
-coordinates `P`, `Q`, `R` of three distinct points, is the class of the matrix with columns
-`det(Q, P) R` and `det(R, Q) P`: it sends `[1 : 0]` to `[R]`, `[0 : 1]` to `[P]`, and, by the
-three-term identity `det(Q, P) R + det(R, Q) P = det(R, P) Q`, `[1 : 1]` to `[Q]`. Its
-determinant `det(Q, P) det(R, Q) det(R, P)` does not vanish, where `det(v, w)` is the determinant
-of the matrix with rows `v` and `w` (`OnePoint.eq_iff_det_eq_zero`). Near a parameter `x₀`,
-the points have `C^n` homogeneous coordinates
-(`OnePoint.exists_contMDiffAt_eventually_equivProjectivization_eq_mk`), and the determinant has a
-square root that is analytic in it (`TauCeti.exists_analyticAt_pow_eq`).
-Dividing by it gives a family of matrices of determinant one, `C^n` at `x₀`, hence a `C^n` family
-in `SL(2, ℂ)` (`Matrix.SpecialLinearGroup.contMDiffAt_iff`), whose class in `PSL(2, ℂ)` is the
-transformation sought.
+The transformation carrying $`0`, $`1`, $`\infty` to $`[P]`, $`[Q]`, $`[R]`, for nonzero homogeneous
+coordinates $`P`, $`Q`, $`R` of three distinct points, is the class of the matrix with columns
+$`\det(Q, P)\, R` and $`\det(R, Q)\, P`: it sends $`[1 : 0]` to $`[R]`, $`[0 : 1]` to $`[P]`, and,
+by the three-term identity $`\det(Q, P)\, R + \det(R, Q)\, P = \det(R, P)\, Q`, $`[1 : 1]` to
+$`[Q]`. Its determinant $`\det(Q, P) \det(R, Q) \det(R, P)` does not vanish, where $`\det(v, w)` is
+the determinant of the matrix with rows $`v` and $`w` ({name}`OnePoint.eq_iff_det_eq_zero`). Near a
+parameter $`x_0`, the points have $`C^n` homogeneous coordinates
+({name}`OnePoint.exists_contMDiffAt_eventually_equivProjectivization_eq_mk`), and the determinant
+has a square root that is analytic in it ({name}`TauCeti.exists_analyticAt_pow_eq`). Dividing by it
+gives a family of matrices of determinant one, $`C^n` at $`x_0`, hence a $`C^n` family in
+$`\operatorname{SL}(2, \mathbb{C})` ({name}`Matrix.SpecialLinearGroup.contMDiffAt_iff`), whose class
+in $`\operatorname{PSL}(2, \mathbb{C})` is the transformation sought.
 
 ## Main results
 
-* `OnePoint.contMDiffAt_pslHomeomorphDistinctTriples_symm`: the Möbius transformation carrying a
-  fixed triple to three distinct points depending `C^n` on a parameter at `x₀` is `C^n` at `x₀`.
-* `OnePoint.contMDiff_pslHomeomorphDistinctTriples_symm`: the global version.
+* {forward}`OnePoint.contMDiffAt_pslHomeomorphDistinctTriples_symm`: the Möbius transformation
+  carrying a fixed triple to three distinct points depending $`C^n` on a parameter at $`x_0` is
+  $`C^n` at $`x_0`.
+* {forward}`OnePoint.contMDiff_pslHomeomorphDistinctTriples_symm`: the global version.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2 (the Möbius transformations of the Riemann sphere).
 -/
 
@@ -70,8 +79,8 @@ attribute [local instance] Matrix.linftyOpTopologicalSpace
 
 namespace OnePoint
 
-/-- The matrix with columns `det(Q, P) R` and `det(R, Q) P`, which carries `[1 : 0]`, `[0 : 1]`
-and `[1 : 1]` to `[R]`, `[P]` and `[Q]`. -/
+/-- The matrix with columns $`\det(Q, P)\, R` and $`\det(R, Q)\, P`, which carries $`[1 : 0]`,
+$`[0 : 1]` and $`[1 : 1]` to $`[R]`, $`[P]` and $`[Q]`. -/
 private def tripleMatrix (P Q R : Fin 2 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   !![(of ![Q, P]).det * R 0, (of ![R, Q]).det * P 0;
     (of ![Q, P]).det * R 1, (of ![R, Q]).det * P 1]
@@ -93,9 +102,10 @@ private theorem tripleMatrix_mulVec_one_one (P Q R : Fin 2 → ℂ) :
     tripleMatrix P Q R *ᵥ ![1, 1] = (of ![R, P]).det • Q := by
   ext i; fin_cases i <;> simp [tripleMatrix, det_fin_two] <;> ring
 
-/-- For homogeneous coordinates `P`, `Q`, `R` of an ordered triple `q` of distinct points, the
-class of any matrix of `SL(2, ℂ)` proportional to the matrix with columns `det(Q, P) R` and
-`det(R, Q) P` is the Möbius transformation carrying `0`, `1`, `∞` to `q`. -/
+/-- For homogeneous coordinates {lean}`P`, {lean}`Q`, {lean}`R` of an ordered triple {lean}`q` of
+distinct points, the class of any matrix of $`\operatorname{SL}(2, \mathbb{C})` proportional to the
+matrix with columns $`\det(Q, P)\, R` and $`\det(R, Q)\, P` is the Möbius transformation carrying
+$`0`, $`1`, $`\infty` to {lean}`q`. -/
 private theorem pslHomeomorphDistinctTriples_symm_eq_of_coe_eq_smul
     (q : distinctTriples ℂ) {P Q R : Fin 2 → ℂ} {hP : P ≠ 0} {hQ : Q ≠ 0}
     {hR : R ≠ 0} (hPq : equivProjectivization ℂ (q.val 0) = .mk ℂ P hP)
@@ -123,8 +133,8 @@ private theorem pslHomeomorphDistinctTriples_symm_eq_of_coe_eq_smul
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
   {I : ModelWithCorners ℂ E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
 
-/-- The matrix with columns `det(Q, P) R` and `det(R, Q) P` depends `C^n` on vectors `P`, `Q`,
-`R` that depend `C^n` on a parameter. -/
+/-- The matrix with columns $`\det(Q, P)\, R` and $`\det(R, Q)\, P` depends $`C^n` on vectors
+{lean}`P`, {lean}`Q`, {lean}`R` that depend $`C^n` on a parameter. -/
 private theorem contMDiffAt_tripleMatrix {P Q R : M → Fin 2 → ℂ} {x₀ : M}
     (hP : ContMDiffAt I 𝓘(ℂ, Fin 2 → ℂ) n P x₀) (hQ : ContMDiffAt I 𝓘(ℂ, Fin 2 → ℂ) n Q x₀)
     (hR : ContMDiffAt I 𝓘(ℂ, Fin 2 → ℂ) n R x₀) :
@@ -142,11 +152,12 @@ private theorem contMDiffAt_tripleMatrix {P Q R : M → Fin 2 → ℂ} {x₀ : M
   ext x i j
   simp
 
-/-- **The Möbius transformation through three moving points depends holomorphically on them.**
-Let `b` be an ordered triple of distinct points of the Riemann sphere, and let `p x` be an ordered
-triple of distinct points depending on a parameter `x` in a complex manifold. If each point
-`p x i` is `C^n` at `x₀`, then so is the Möbius transformation carrying `b` to `p x`, as a map into
-the complex Lie group `PSL(2, ℂ)`; for `n = ω` it is holomorphic at `x₀`. -/
+/-- *The Möbius transformation through three moving points depends holomorphically on them.* Let
+{lean}`b` be an ordered triple of distinct points of the Riemann sphere, and let $`p(x)` be an
+ordered triple of distinct points depending on a parameter $`x` in a complex manifold. If each point
+$`p(x, i)` is $`C^n` at {lean}`x₀`, then so is the Möbius transformation carrying {lean}`b` to
+$`p(x)`, as a map into the complex Lie group $`\operatorname{PSL}(2, \mathbb{C})`; for $`n = \omega`
+it is holomorphic at {lean}`x₀`. -/
 theorem contMDiffAt_pslHomeomorphDistinctTriples_symm {p : M → Fin 3 → OnePoint ℂ}
     (hp : ∀ x, p x ∈ distinctTriples ℂ) {x₀ : M}
     (hpx : ∀ i, ContMDiffAt I 𝓘(ℂ) n (fun x ↦ p x i) x₀)
@@ -211,10 +222,11 @@ theorem contMDiffAt_pslHomeomorphDistinctTriples_symm {p : M → Fin 3 → OnePo
     (I := 𝓘(ℂ, SpecialLinearGroup.Model (Fin 2) ℂ)) (n := ω) (Subgroup.center SL(2, ℂ))).contMDiff
   exact ((hmk.of_le le_top).contMDiffAt.comp x₀ hL).congr_of_eventuallyEq hkey
 
-/-- **The Möbius transformation through three moving points depends holomorphically on them.**
-If three pairwise distinct points of the Riemann sphere depend `C^n` on a parameter in a complex
+/-- *The Möbius transformation through three moving points depends holomorphically on them.* If
+three pairwise distinct points of the Riemann sphere depend $`C^n` on a parameter in a complex
 manifold, then so does the Möbius transformation carrying a fixed ordered triple of distinct points
-to them, as a map into the complex Lie group `PSL(2, ℂ)`; for `n = ω` it is holomorphic. -/
+to them, as a map into the complex Lie group $`\operatorname{PSL}(2, \mathbb{C})`; for $`n = \omega`
+it is holomorphic. -/
 theorem contMDiff_pslHomeomorphDistinctTriples_symm {p : M → Fin 3 → OnePoint ℂ}
     (hp : ∀ x, p x ∈ distinctTriples ℂ) (hpx : ∀ i, ContMDiff I 𝓘(ℂ) n fun x ↦ p x i)
     (b : distinctTriples ℂ) :

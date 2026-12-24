@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
 
+set_option doc.verso true
+
 /-!
 # Bicollars of finite sets
 
@@ -17,8 +19,8 @@ can be shortened to lie in pairwise disjoint neighbourhoods of the finitely many
 
 The local product neighbourhood is the bicollar notion of M. Brown, *Locally flat imbeddings
 of topological manifolds*, Annals of Mathematics 75 (1962), 331–341. Finite separation and the
-reparametrization of a line onto an interval use Mathlib's `Set.Finite.t2_separation` and
-`OpenPartialHomeomorph.univBall`.
+reparametrization of a line onto an interval use Mathlib's {name}`Set.Finite.t2_separation` and
+{name}`OpenPartialHomeomorph.univBall`.
 -/
 
 public section

@@ -11,54 +11,66 @@ public import Mathlib.LinearAlgebra.Projectivization.Constructions
 public import TauCeti.Analysis.Calculus.ContDiff.FinInsertNth
 public import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 public import TauCeti.Topology.Algebra.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective space as an analytic manifold
 
-For a nontrivially normed field `𝕜`, the standard affine charts
-`Projectivization.affineOpenPartialHomeomorph i` identify the open sets `U_i = {[v] | v i ≠ 0}` of
-the projective space `ℙ 𝕜 (Fin (n + 1) → 𝕜)`, with its quotient topology, with the affine space
-`Fin n → 𝕜`. Their transition maps divide the homogeneous coordinates `Fin.insertNth i 1 z` by one
-of their entries, so they are analytic where defined. Hence these `n + 1` charts form an atlas
-making projective space a manifold modelled on `𝓘(𝕜, Fin n → 𝕜)` at every order of smoothness
-`r`, including the analytic order `ω`.
+For a nontrivially normed field $`\mathbb{k}`, the standard affine charts
+{name}`Projectivization.affineOpenPartialHomeomorph` $`i` identify the open sets
+$`U_i = \{[v] \mid v(i) \ne 0\}` of the projective space
+$`\mathbb{P}(\operatorname{Fin}(n + 1) \to \mathbb{k})`, with its quotient topology, with the affine
+space {forward_lean}`Fin n → 𝕜`. Their transition maps divide the homogeneous coordinates
+$`\operatorname{Fin.insertNth}(i, 1, z)` by one of their entries, so they are analytic where
+defined. Hence these $`n + 1` charts form an atlas making projective space a manifold modelled on
+$`\mathcal{I}(\mathbb{k}, \operatorname{Fin}(n) \to \mathbb{k})` at every order of smoothness $`r`,
+including the analytic order $`\omega`.
 
-Over `ℂ` this is the standard complex manifold structure on complex projective space `ℂℙⁿ`, and
-over `ℝ` the standard smooth structure on real projective space `ℝℙⁿ`.
+Over $`\mathbb{C}` this is the standard complex manifold structure on complex projective space
+$`\mathbb{CP}^n`, and over $`\mathbb{R}` the standard smooth structure on real projective space
+$`\mathbb{RP}^n`.
 
 ## Main declarations
 
-* `Projectivization.instChartedSpace`: the atlas of standard affine charts.
-* `Projectivization.contDiffOn_affineChart_symm_trans`: the transition maps are `C^r` for
-  every `r`.
-* `Projectivization.instIsManifold`: projective space is a `C^r` manifold for every `r`.
-* `Projectivization.instIsManifoldReal`: over a normed `ℝ`-algebra, such as `ℂ`, it is also a real
-  `C^r` manifold with the same charts.
-* `Projectivization.affineOpenPartialHomeomorph_mem_maximalAtlas`: the affine charts lie in the
-  maximal atlas of either manifold structure.
-* `Projectivization.contMDiffOn_affineChart` and `Projectivization.contMDiff_affineChart_symm`:
-  the affine charts and their inverses are `C^r` maps.
-* `Projectivization.contMDiffOn_insertNth_affineChart`: the homogeneous coordinates normalized in
-  a standard affine chart are a local `C^r` lift of points to nonzero vectors.
-* `Projectivization.contMDiffOn_of_contDiffOn_mk`, `Projectivization.contMDiff_of_contDiffOn_mk`:
-  a function on projective space given, on an open set or everywhere, by a `C^r` function of the
-  nonzero homogeneous coordinates is `C^r` there.
-* `Projectivization.contMDiffOn_map_rep_div_map_rep`: a ratio `[v] ↦ φ v / γ v` of linear forms is
-  `C^r` where `γ` does not vanish.
-* `Projectivization.contMDiffAt_of_eventually_eq_mk`: a map to projective space given near a point
-  by `C^r` nonzero homogeneous coordinates is `C^r` at that point.
-* `Projectivization.exists_contMDiffAt_eventually_eq_mk`: conversely, a map to projective space that
-  is `C^r` at a point has `C^r` nonzero homogeneous coordinates near that point.
-* `Projectivization.contMDiffAt_cross`: the cross product `(v, w) ↦ cross v w` of two points of the
-  projective plane is `C^r` at every pair of distinct points.
+* {forward}`Projectivization.instChartedSpace`: the atlas of standard affine charts.
+* {forward}`Projectivization.contDiffOn_affineChart_symm_trans`: the transition maps are $`C^r` for
+  every $`r`.
+* {forward}`Projectivization.instIsManifold`: projective space is a $`C^r` manifold for every $`r`.
+* {forward}`Projectivization.instIsManifoldReal`: over a normed $`\mathbb{R}`-algebra, such as
+  $`\mathbb{C}`, it is also a real $`C^r` manifold with the same charts.
+* {forward}`Projectivization.affineOpenPartialHomeomorph_mem_maximalAtlas`: the affine charts lie in
+  the maximal atlas of either manifold structure.
+* {forward}`Projectivization.contMDiffOn_affineChart` and
+  {forward}`Projectivization.contMDiff_affineChart_symm`: the affine charts and their inverses are
+  $`C^r` maps.
+* {forward}`Projectivization.contMDiffOn_insertNth_affineChart`: the homogeneous coordinates
+  normalized in a standard affine chart are a local $`C^r` lift of points to nonzero vectors.
+* {forward}`Projectivization.contMDiffOn_of_contDiffOn_mk`,
+  {forward}`Projectivization.contMDiff_of_contDiffOn_mk`: a function on projective space given, on
+  an open set or everywhere, by a $`C^r` function of the nonzero homogeneous coordinates is $`C^r`
+  there.
+* {forward}`Projectivization.contMDiffOn_map_rep_div_map_rep`: a ratio
+  $`[v] \mapsto \varphi v / \gamma v` of linear forms is $`C^r` where $`\gamma` does not vanish.
+* {forward}`Projectivization.contMDiffAt_of_eventually_eq_mk`: a map to projective space given near
+  a point by $`C^r` nonzero homogeneous coordinates is $`C^r` at that point.
+* {forward}`Projectivization.exists_contMDiffAt_eventually_eq_mk`: conversely, a map to projective
+  space that is $`C^r` at a point has $`C^r` nonzero homogeneous coordinates near that point.
+* {forward}`Projectivization.contMDiffAt_cross`: the cross product
+  $`(v, w) \mapsto \operatorname{cross}(v, w)` of two points of the projective plane is $`C^r` at
+  every pair of distinct points.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1.
-* The atlas `range affineOpenPartialHomeomorph`, the choice of `chartAt` through
-  `exists_mem_affineOpen`, and the proof of the manifold instance by `isManifold_of_contDiffOn`
-  are adapted from the sphere-quotient construction of `TauCeti.ComplexProjectiveSpace` in
-  `TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic`.
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1.
+* The atlas {name}`Set.range` {name}`Projectivization.affineOpenPartialHomeomorph`, the choice of
+  {name}`chartAt` through
+  {name (full := Projectivization.exists_mem_affineOpen)}`exists_mem_affineOpen`, and the proof of
+  the manifold instance by {name}`isManifold_of_contDiffOn` are adapted from the sphere-quotient
+  construction of
+  {name (scope := "TauCeti.Topology.ComplexProjectiveSpace.Basic")}`TauCeti.ComplexProjectiveSpace`
+  in {module -checked}`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic`.
 -/
 
 public section
@@ -70,7 +82,7 @@ namespace Projectivization
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {n : ℕ}
 
-/-- The atlas of projective space consisting of its `n + 1` standard affine charts. -/
+/-- The atlas of projective space consisting of its $`n + 1` standard affine charts. -/
 noncomputable instance instChartedSpace : ChartedSpace (Fin n → 𝕜) (ℙ 𝕜 (Fin (n + 1) → 𝕜)) where
   atlas := range affineOpenPartialHomeomorph
   chartAt x := affineOpenPartialHomeomorph (exists_mem_affineOpen x).choose
@@ -88,34 +100,34 @@ theorem affineOpenPartialHomeomorph_mem_atlas (i : Fin (n + 1)) :
     affineOpenPartialHomeomorph i ∈ atlas (Fin n → 𝕜) (ℙ 𝕜 (Fin (n + 1) → 𝕜)) :=
   mem_range_self i
 
-/-- The preferred chart at the coordinate point `[eᵢ]` is the standard affine chart of `i`, the only
-one containing it. -/
+/-- The preferred chart at the coordinate point $`[e_i]` is the standard affine chart of {lean}`i`,
+the only one containing it. -/
 theorem chartAt_mk_single (i : Fin (n + 1)) :
     chartAt (Fin n → 𝕜) (mk 𝕜 (Pi.single i 1) (by simp)) = affineOpenPartialHomeomorph i := by
   have h := (exists_mem_affineOpen (K := 𝕜) (mk 𝕜 (Pi.single i 1) (by simp))).choose_spec
   rw [mk_single_mem_affineOpen_iff] at h
   exact congrArg affineOpenPartialHomeomorph h
 
-/-- The transition maps between the standard affine charts of projective space are `C^r` for
-every `r`, including the analytic order `ω`. -/
+/-- The transition maps between the standard affine charts of projective space are $`C^r` for
+every {lean}`r`, including the analytic order $`\omega`. -/
 theorem contDiffOn_affineChart_symm_trans (i j : Fin (n + 1)) (r : ℕ∞ω) :
     ContDiffOn 𝕜 r ((affineChart i).symm.trans (affineChart j))
       ((affineChart (K := 𝕜) i).symm.trans (affineChart j)).source := by
   rw [affineChart_symm_trans_source]
   exact (Fin.contDiffOn_insertNth_div i j 1).congr fun z _ ↦ affineChart_symm_trans_apply i j z
 
-/-- Projective space over a nontrivially normed field, with its standard affine charts, is a
-`C^r` manifold for every `r`; for `r = ω` it is an analytic manifold. Over `ℂ` this is the
-standard complex manifold structure on `ℂℙⁿ`. -/
+/-- Projective space over a nontrivially normed field, with its standard affine charts, is a $`C^r`
+manifold for every {lean}`r`; for $`r = \omega` it is an analytic manifold. Over $`\mathbb{C}` this
+is the standard complex manifold structure on $`\mathbb{CP}^n`. -/
 instance instIsManifold (r : ℕ∞ω) :
     IsManifold 𝓘(𝕜, Fin n → 𝕜) r (ℙ 𝕜 (Fin (n + 1) → 𝕜)) := by
   apply isManifold_of_contDiffOn
   rintro _ _ ⟨i, rfl⟩ ⟨j, rfl⟩
   simpa using contDiffOn_affineChart_symm_trans i j r
 
-/-- Projective space over a normed `ℝ`-algebra `𝕜` is, with the same affine charts, a real `C^r`
-manifold for every `r`. Over `ℂ` this is the underlying real smooth structure of `ℂℙⁿ`, modelled
-on `𝓘(ℝ, Fin n → ℂ)`. -/
+/-- Projective space over a normed $`\mathbb{R}`-algebra {lean}`𝕜` is, with the same affine charts,
+a real $`C^r` manifold for every {lean}`r`. Over $`\mathbb{C}` this is the underlying real smooth
+structure of $`\mathbb{CP}^n`, modelled on {lean}`𝓘(ℝ, Fin n → ℂ)`. -/
 instance instIsManifoldReal [NormedAlgebra ℝ 𝕜] (r : ℕ∞ω) :
     IsManifold 𝓘(ℝ, Fin n → 𝕜) r (ℙ 𝕜 (Fin (n + 1) → 𝕜)) :=
   (instIsManifold r).restrictScalars ℝ
@@ -124,24 +136,24 @@ section Model
 
 variable {𝕜' : Type*} [NontriviallyNormedField 𝕜'] [NormedSpace 𝕜' (Fin n → 𝕜)]
 
-/-- Each standard affine chart lies in the maximal atlas of any `C^r` manifold structure on
-projective space built on its atlas, such as `𝓘(𝕜, Fin n → 𝕜)` or, over a normed `ℝ`-algebra,
-`𝓘(ℝ, Fin n → 𝕜)`. -/
+/-- Each standard affine chart lies in the maximal atlas of any $`C^r` manifold structure on
+projective space built on its atlas, such as {lean}`𝓘(𝕜, Fin n → 𝕜)` or, over a normed
+$`\mathbb{R}`-algebra, $`\mathcal{I}(\mathbb{R}, \operatorname{Fin}(n) \to \mathbb{k})`. -/
 theorem affineOpenPartialHomeomorph_mem_maximalAtlas
     {I : ModelWithCorners 𝕜' (Fin n → 𝕜) (Fin n → 𝕜)} {r : ℕ∞ω}
     [IsManifold I r (ℙ 𝕜 (Fin (n + 1) → 𝕜))] (i : Fin (n + 1)) :
     affineOpenPartialHomeomorph i ∈ IsManifold.maximalAtlas I r (ℙ 𝕜 (Fin (n + 1) → 𝕜)) :=
   IsManifold.subset_maximalAtlas (affineOpenPartialHomeomorph_mem_atlas i)
 
-/-- For a trivial model `𝓘(𝕜', Fin n → 𝕜)`, the extended standard affine chart of `i` is the
-affine chart itself. -/
+/-- For a trivial model {lean}`𝓘(𝕜', Fin n → 𝕜)`, the extended standard affine chart of {lean}`i` is
+the affine chart itself. -/
 theorem affineOpenPartialHomeomorph_extend_apply (i : Fin (n + 1)) (x : ℙ 𝕜 (Fin (n + 1) → 𝕜)) :
     (affineOpenPartialHomeomorph i).extend 𝓘(𝕜', Fin n → 𝕜) x = affineChart i x := by
   rw [OpenPartialHomeomorph.extend_coe, Function.comp_apply, modelWithCornersSelf_coe, id_eq,
     coe_affineOpenPartialHomeomorph]
 
-/-- For a trivial model `𝓘(𝕜', Fin n → 𝕜)`, the extended standard affine chart of `i` sends the
-coordinate point `[eᵢ]` to `0`. -/
+/-- For a trivial model {lean}`𝓘(𝕜', Fin n → 𝕜)`, the extended standard affine chart of {lean}`i`
+sends the coordinate point $`[e_i]` to $`0`. -/
 theorem affineOpenPartialHomeomorph_extend_mk_single (i : Fin (n + 1)) :
     (affineOpenPartialHomeomorph i).extend 𝓘(𝕜', Fin n → 𝕜) (mk 𝕜 (Pi.single i 1) (by simp)) =
       0 := by
@@ -149,36 +161,38 @@ theorem affineOpenPartialHomeomorph_extend_mk_single (i : Fin (n + 1)) :
 
 end Model
 
-/-- Each standard affine chart of projective space is a `C^r` map on its domain. -/
+/-- Each standard affine chart of projective space is a $`C^r` map on its domain. -/
 theorem contMDiffOn_affineChart (i : Fin (n + 1)) (r : ℕ∞ω) :
     ContMDiffOn 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, Fin n → 𝕜) r (affineChart i) (affineOpen (K := 𝕜) i) := by
   simpa using contMDiffOn_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (n := r) (affineOpenPartialHomeomorph_mem_atlas (𝕜 := 𝕜) i))
 
-/-- The inverse `z ↦ [Fin.insertNth i 1 z]` of each standard affine chart of projective space is
-a `C^r` map. -/
+/-- The inverse $`z \mapsto [\operatorname{Fin.insertNth}(i, 1, z)]` of each standard affine chart
+of projective space is a $`C^r` map. -/
 theorem contMDiff_affineChart_symm (i : Fin (n + 1)) (r : ℕ∞ω) :
     ContMDiff 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, Fin n → 𝕜) r (affineChart (K := 𝕜) i).symm := by
   rw [← contMDiffOn_univ]
   simpa using contMDiffOn_symm_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (n := r) (affineOpenPartialHomeomorph_mem_atlas (𝕜 := 𝕜) i))
 
-/-- The homogeneous coordinates `Fin.insertNth i 1 (affineChart i x)` of `x`, normalized to have
-`i`-th entry `1`, are a `C^r` function of `x` on the standard affine open of `i`; for `r = ω` they
-are analytic. They represent `x` there, being `(affineChart i).symm (affineChart i x) = x`, so they
-give a local `C^r` lift of points of projective space to nonzero vectors. -/
+/-- The homogeneous coordinates {lean}`Fin.insertNth (α := fun _ ↦ 𝕜) i 1 (affineChart i x)` of
+{lean}`x`, normalized to have {lean}`i`-th entry $`1`, are a $`C^r` function of {lean}`x` on the
+standard affine open of {lean}`i`; for $`r = \omega` they are analytic. They represent {lean}`x`
+there, being {lean}`(affineChart i).symm (affineChart i x) = x`, so they give a local $`C^r` lift of
+points of projective space to nonzero vectors. -/
 theorem contMDiffOn_insertNth_affineChart (i : Fin (n + 1)) (r : ℕ∞ω) :
     ContMDiffOn 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜, Fin (n + 1) → 𝕜) r
       (fun x ↦ Fin.insertNth (α := fun _ ↦ 𝕜) i 1 (affineChart i x)) (affineOpen (K := 𝕜) i) :=
   ((contDiff_const (c := (1 : 𝕜))).finInsertNth (F := fun _ ↦ 𝕜) i
     contDiff_id).contMDiff.comp_contMDiffOn (contMDiffOn_affineChart i r)
 
-/-- A function on projective space with values in a normed space, given on an open set `s` in
-homogeneous coordinates by a function `F` which is `C^r` on the nonzero vectors spanning points of
-`s`, is `C^r` on `s`; for `r = ω` it is analytic there. On the affine open at `i` it is
-`z ↦ F (Fin.insertNth i 1 z)` read in the chart at `i`. A ratio `[v] ↦ φ v / γ v` of two linear
-forms, on the open set where `γ` does not vanish, is an example
-(`Projectivization.contMDiffOn_map_rep_div_map_rep`). -/
+/-- A function on projective space with values in a normed space, given on an open set {lean}`s` in
+homogeneous coordinates by a function {lean}`F` which is $`C^r` on the nonzero vectors spanning
+points of {lean}`s`, is $`C^r` on {lean}`s`; for $`r = \omega` it is analytic there. On the affine
+open at $`i` it is $`z \mapsto F(\operatorname{Fin.insertNth}(i, 1, z))` read in the chart at
+$`i`. A ratio $`[v] \mapsto \varphi v / \gamma v` of two linear forms, on the open set where
+$`\gamma` does not vanish, is an example
+({forward}`Projectivization.contMDiffOn_map_rep_div_map_rep`). -/
 theorem contMDiffOn_of_contDiffOn_mk {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {f : ℙ 𝕜 (Fin (n + 1) → 𝕜) → E} {F : (Fin (n + 1) → 𝕜) → E}
     {s : Set (ℙ 𝕜 (Fin (n + 1) → 𝕜))} {r : ℕ∞ω} (hs : IsOpen s)
@@ -206,8 +220,9 @@ theorem contMDiffOn_of_contDiffOn_mk {E : Type*} [NormedAddCommGroup E] [NormedS
     exact (congrArg f hy').symm.trans (hf _ _ (hy'.symm ▸ hy.2))
 
 /-- A function on projective space with values in a normed space, given in homogeneous coordinates
-by a function `F` which is `C^r` on the nonzero vectors, is `C^r`; for `r = ω` it is analytic.
-On the affine open at `i` it is `z ↦ F (Fin.insertNth i 1 z)` read in the chart at `i`. -/
+by a function {lean}`F` which is $`C^r` on the nonzero vectors, is $`C^r`; for $`r = \omega` it is
+analytic. On the affine open at $`i` it is $`z \mapsto F(\operatorname{Fin.insertNth}(i, 1, z))`
+read in the chart at $`i`. -/
 theorem contMDiff_of_contDiffOn_mk {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     {f : ℙ 𝕜 (Fin (n + 1) → 𝕜) → E} {F : (Fin (n + 1) → 𝕜) → E} {r : ℕ∞ω}
     (hF : ContDiffOn 𝕜 r F {v | v ≠ 0}) (hf : ∀ v (hv : v ≠ 0), f (mk 𝕜 v hv) = F v) :
@@ -215,11 +230,11 @@ theorem contMDiff_of_contDiffOn_mk {E : Type*} [NormedAddCommGroup E] [NormedSpa
   rw [← contMDiffOn_univ]
   exact contMDiffOn_of_contDiffOn_mk isOpen_univ (hF.mono fun v ⟨hv, _⟩ ↦ hv) fun v hv _ ↦ hf v hv
 
-/-- **A ratio of linear forms is `C^r` where its denominator does not vanish.** For linear forms
-`φ` and `γ` on `𝕜ⁿ⁺¹`, the function `[v] ↦ φ v / γ v` on projective space, computed on
-representatives (`Projectivization.map_rep_div_map_rep_mk`), is `C^r` on the open set
-`Projectivization.linearProjectionDomain γ` where `γ` does not vanish; for `r = ω` it is analytic
-there. -/
+/-- *A ratio of linear forms is $`C^r` where its denominator does not vanish.* For linear forms
+{lean}`φ` and {lean}`γ` on $`\mathbb{k}^{n+1}`, the function $`[v] \mapsto \varphi v / \gamma v` on
+projective space, computed on representatives ({name}`Projectivization.map_rep_div_map_rep_mk`), is
+$`C^r` on the open set {lean}`Projectivization.linearProjectionDomain γ` where {lean}`γ` does not
+vanish; for $`r = \omega` it is analytic there. -/
 theorem contMDiffOn_map_rep_div_map_rep (φ γ : (Fin (n + 1) → 𝕜) →ₗ[𝕜] 𝕜) (r : ℕ∞ω) :
     ContMDiffOn 𝓘(𝕜, Fin n → 𝕜) 𝓘(𝕜) r (fun x : ℙ 𝕜 (Fin (n + 1) → 𝕜) ↦ φ x.rep / γ x.rep)
       (linearProjectionDomain γ) := by
@@ -231,11 +246,11 @@ theorem contMDiffOn_map_rep_div_map_rep (φ γ : (Fin (n + 1) → 𝕜) →ₗ[�
     fun v hv _ ↦ map_rep_div_map_rep_mk φ γ hv
   exact (mk_mem_linearProjectionDomain_iff γ hv0).1 hmem
 
-/-- A map to projective space which near `x` sends `y` to the line `[F y]` spanned by `C^r`
-nonzero homogeneous coordinates `F y` is `C^r` at `x`; for `r = ω` it is analytic there. In the
-standard affine chart at a coordinate `j` with `F x j ≠ 0` it is
-`y ↦ (F y (j.succAbove k) / F y j)_k`. The coordinates need not be nonzero, nor describe the map,
-away from `x`. -/
+/-- A map to projective space which near {lean}`x` sends $`y` to the line $`[F(y)]` spanned by
+$`C^r` nonzero homogeneous coordinates $`F(y)` is $`C^r` at {lean}`x`; for $`r = \omega` it is
+analytic there. In the standard affine chart at a coordinate $`j` with $`F x j \ne 0` it is
+$`y \mapsto \bigl(F(y)(\operatorname{succAbove}_j(k)) / F(y)(j)\bigr)_k`. The coordinates need
+not be nonzero, nor describe the map, away from {lean}`x`. -/
 theorem contMDiffAt_of_eventually_eq_mk {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M]
     {f : M → ℙ 𝕜 (Fin (n + 1) → 𝕜)} {F : M → Fin (n + 1) → 𝕜} {x : M} {r : ℕ∞ω}
@@ -254,10 +269,10 @@ theorem contMDiffAt_of_eventually_eq_mk {E H M : Type*} [NormedAddCommGroup E] [
   rw [Function.comp_apply, hfy, affineChart_symm_apply, eq_comm, mk_eq_mk_iff']
   exact ⟨(F y j)⁻¹, (Fin.insertNth_one_div_eq_inv_smul j (F y) hyj).symm⟩
 
-/-- **Local homogeneous coordinates of a `C^r` map to projective space.** A map to projective space
-that is `C^r` at `x` is given near `x` by nonzero homogeneous coordinates `F y` that are `C^r` at
-`x`: those normalized in a standard affine chart containing the image of `x`. This is the converse
-of `Projectivization.contMDiffAt_of_eventually_eq_mk`. -/
+/-- *Local homogeneous coordinates of a $`C^r` map to projective space.* A map to projective space
+that is $`C^r` at {lean}`x` is given near {lean}`x` by nonzero homogeneous coordinates $`F(y)` that
+are $`C^r` at {lean}`x`: those normalized in a standard affine chart containing the image of
+{lean}`x`. This is the converse of {name}`Projectivization.contMDiffAt_of_eventually_eq_mk`. -/
 theorem exists_contMDiffAt_eventually_eq_mk {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
     [ChartedSpace H M] {f : M → ℙ 𝕜 (Fin (n + 1) → 𝕜)} {x : M} {r : ℕ∞ω}
@@ -273,11 +288,11 @@ theorem exists_contMDiffAt_eventually_eq_mk {E H M : Type*} [NormedAddCommGroup 
     (by rwa [affineChart_source])).symm.trans (affineChart_symm_apply i _)⟩
 
 
-/-- **The cross product of the projective plane is `C^r` off the diagonal.** The map
-`(v, w) ↦ cross v w` sending two points of `ℙ 𝕜 (Fin 3 → 𝕜)` to the point spanned by the cross
-product of their homogeneous coordinates is `C^r` at every pair of distinct points; for `r = ω`
-it is analytic there. Over `ℂ` it is holomorphic: dually, it sends two distinct lines of `ℂℙ²` to
-their intersection point. -/
+/-- *The cross product of the projective plane is $`C^r` off the diagonal.* The map
+$`(v, w) \mapsto \operatorname{cross}(v, w)` sending two points of {lean}`ℙ 𝕜 (Fin 3 → 𝕜)` to the
+point spanned by the cross product of their homogeneous coordinates is $`C^r` at every pair of
+distinct points; for $`r = \omega` it is analytic there. Over $`\mathbb{C}` it is holomorphic:
+dually, it sends two distinct lines of $`\mathbb{CP}^2` to their intersection point. -/
 theorem contMDiffAt_cross [DecidableEq 𝕜] {v w : ℙ 𝕜 (Fin 3 → 𝕜)} (hvw : v ≠ w) {r : ℕ∞ω} :
     ContMDiffAt (𝓘(𝕜, Fin 2 → 𝕜).prod 𝓘(𝕜, Fin 2 → 𝕜)) 𝓘(𝕜, Fin 2 → 𝕜) r
       (fun p : ℙ 𝕜 (Fin 3 → 𝕜) × ℙ 𝕜 (Fin 3 → 𝕜) ↦ cross p.1 p.2) (v, w) := by

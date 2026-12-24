@@ -9,71 +9,78 @@ public import TauCeti.AlgebraicTopology.Singular.MappingTorus.SecondCohomology
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.EulerClass
 import TauCeti.AlgebraicTopology.Singular.MappingTorus.FirstCohomology
 import TauCeti.Geometry.Manifold.Degree.Homological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second cohomology of the smooth mapping torus of a surface
 
-Let `φ` be an orientation-preserving diffeomorphism of a closed connected oriented surface `M`
-with `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`, so that its smooth mapping torus `Y_φ` has `b₁(Y_φ) = 1`,
-and let `ι : M → Y_φ`, `x ↦ [0, x]`, be the inclusion of the fibre
-(`TauCeti.SmoothMappingTorus.fiberInclusion`). This file shows that a class of `H²(Y_φ)` is
-determined modulo torsion by its pairing with the fibre class `ι_*[M]`, and applies this to the
-Euler class of the vertical bundle `V = ker dp`.
+Let $`\varphi` be an orientation-preserving diffeomorphism of a closed connected oriented surface
+$`M` with $`\det(1 - \varphi_*) \neq 0` on $`H_1(M; \mathbb{Z})`, so that its smooth mapping torus
+$`Y_{\varphi}` has $`b_1(Y_{\varphi}) = 1`, and let $`\iota : M \to Y_{\varphi}`,
+$`x \mapsto [0, x]`, be the inclusion of the fibre
+({name}`TauCeti.SmoothMappingTorus.fiberInclusion`). This file shows that a class of
+$`H^2(Y_{\varphi})` is determined modulo torsion by its pairing with the fibre class $`\iota_*[M]`,
+and applies this to the Euler class of the vertical bundle $`V = \ker dp`.
 
-**Classes of finite order.** For every coefficient module `N`, a class of `H²(Y_φ; N)` pairing to
-zero with `ι_*[M]` has finite order
-(`TauCeti.SmoothMappingTorus.isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero`).
-This is `TauCeti.MappingTorus.isOfFinAddOrder_of_evalFundamentalClass_eq_zero` for the topological
-mapping torus `T_(φ⁻¹)` of the inverse, carried to `Y_φ` by the homeomorphism
-`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`, which sends the fibre inclusion of `Y_φ` to
-that of `T_(φ⁻¹)`. Its hypotheses hold for `φ⁻¹`: it preserves the fundamental class of `M`, as
-the inverse of every orientation-preserving diffeomorphism does
-(`Diffeomorph.mapFundamentalClass_symm_toHomologicalOrientation`), and `det (1 - (φ⁻¹)_*) ≠ 0`
-(`TauCeti.MappingTorus.det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero_iff`).
+*Classes of finite order.* For every coefficient module $`N`, a class of $`H^2(Y_{\varphi}; N)`
+pairing to zero with $`\iota_*[M]` has finite order
+({forward}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero`).
+This is {name}`TauCeti.MappingTorus.isOfFinAddOrder_of_evalFundamentalClass_eq_zero` for the
+topological mapping torus $`T_{\varphi^{-1}}` of the inverse, carried to $`Y_{\varphi}` by the
+homeomorphism {name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`, which sends the fibre
+inclusion of $`Y_{\varphi}` to that of $`T_{\varphi^{-1}}`. Its hypotheses hold for $`\varphi^{-1}`:
+it preserves the fundamental class of $`M`, as the inverse of every orientation-preserving
+diffeomorphism does ({name}`Diffeomorph.mapFundamentalClass_symm_toHomologicalOrientation`), and
+$`\det(1 - (\varphi^{-1})_*) \neq 0`
+({name}`TauCeti.MappingTorus.det_id_sub_homologyMap_monodromyChainMap_symm_ne_zero_iff`).
 
-**The fibre class.** Dually, every class of `H₂(Y_φ; ℤ)` is an integer multiple of the fibre class
-`ι_*[M]_ℤ`, the image of the integral fundamental class of `M`
-(`TauCeti.SmoothMappingTorus.`
-`exists_eq_zsmul_singularHomologyMap_fiberInclusion_intFundamentalClass`),
-by `TauCeti.MappingTorus.exists_eq_zsmul_mapFundamentalClass_incl` for `T_(φ⁻¹)` and the change of
-chain coefficients from `ULift ℤ` to `ℤ` (`TauCeti.uliftIntHomologyIso`). So a homomorphism on
-`H₂(Y_φ; ℤ)`, such as the periods of a closed two-form, is determined by its value on the fibre
-class.
+*The fibre class.* Dually, every class of $`H_2(Y_{\varphi}; \mathbb{Z})` is an integer multiple of
+the fibre class $`\iota_*[M]_{\mathbb{Z}}`, the image of the integral fundamental class of $`M`
+({name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.exists_eq_zsmul_singularHomologyMap_fiberInclusion_intFundamentalClass)}`exists_eq_zsmul_singularHomologyMap_fiberInclusion_intFundamentalClass`),
+by {name}`TauCeti.MappingTorus.exists_eq_zsmul_mapFundamentalClass_incl` for $`T_{\varphi^{-1}}` and
+the change of chain coefficients from {lean}`ULift ℤ` to $`\mathbb{Z}`
+({name}`TauCeti.uliftIntHomologyIso`). So a homomorphism on $`H_2(Y_{\varphi}; \mathbb{Z})`, such as
+the periods of a closed two-form, is determined by its value on the fibre class.
 
-**The Euler class of the vertical bundle.** The Euler class `e(V)` of the vertical bundle, with
-the orientation induced by that of `M` (`TauCeti.SmoothMappingTorus.verticalOrientation`), pairs
-to the Euler characteristic `χ(M)` with the fibre class
-(`TauCeti.SmoothMappingTorus.evalFundamentalClass_mk_eulerClass_verticalOrientation`). So for
-every class `v` of `H²(Y_φ)` with `ULift ℤ` values, where Euler classes live, pairing to one
-with the fibre class, `e(V) - χ(M) v` has finite order
-(`TauCeti.SmoothMappingTorus.isOfFinAddOrder_eulerClass_verticalOrientation_sub_eulerChar_smul`):
-modulo torsion, `e(V) = (2 - 2g) v` for a surface of genus `g`. For an almost complex structure
-on the symplectic suspension `(ℝ / ℤ) × Y_φ` preserving `V` and sending `∂_s` to the suspension
-vector field, the anticanonical line is `V`, so its canonical class `κ` is `-e(V)` pulled back
-from `Y_φ`, and this gives `κ = (2g - 2) v` modulo torsion, the form in which the chamber
-arithmetic of the suspension (`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`) takes
-the canonical class. Neither the identification of the canonical class with `-e(V)` nor the
-change of value coefficients from `ULift ℤ` to the `ℤ` of that chamber arithmetic is made here.
+*The Euler class of the vertical bundle.* The Euler class $`e(V)` of the vertical bundle, with the
+orientation induced by that of $`M` ({name}`TauCeti.SmoothMappingTorus.verticalOrientation`), pairs
+to the Euler characteristic $`\chi(M)` with the fibre class
+({name}`TauCeti.SmoothMappingTorus.evalFundamentalClass_mk_eulerClass_verticalOrientation`). So for
+every class $`v` of $`H^2(Y_{\varphi})` with {lean}`ULift ℤ` values, where Euler classes live,
+pairing to one with the fibre class, $`e(V) - \chi(M) v` has finite order
+({forward}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_eulerClass_verticalOrientation_sub_eulerChar_smul`):
+modulo torsion, $`e(V) = (2 - 2g) v` for a surface of genus $`g`. For an almost complex structure on
+the symplectic suspension $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` preserving $`V` and
+sending $`\partial_s` to the suspension vector field, the anticanonical line is $`V`, so its
+canonical class $`\kappa` is $`-e(V)` pulled back from $`Y_{\varphi}`, and this gives
+$`\kappa = (2g - 2) v` modulo torsion, the form in which the chamber arithmetic of the suspension
+({module -checked}`TauCeti.Geometry.Symplectic.Manifold.Suspension.Chamber`) takes the canonical
+class. Neither the identification of the canonical class with $`-e(V)` nor the change of value
+coefficients from {lean}`ULift ℤ` to the $`\mathbb{Z}` of that chamber arithmetic is made here.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero`: a
-  class of `H²(Y_φ; N)` pairing to zero with the fibre class has finite order.
-* `TauCeti.SmoothMappingTorus.isOfFinAddOrder_iff_evalFundamentalClass_fiberInclusion_eq_zero`: for
-  torsion-free `N`, such as `ℤ`, these are exactly the classes of finite order.
-* `TauCeti.SmoothMappingTorus.`
-  `exists_eq_zsmul_singularHomologyMap_fiberInclusion_intFundamentalClass`: every class of
-  `H₂(Y_φ; ℤ)` is an integer multiple of the fibre class `ι_*[M]_ℤ`.
-* `TauCeti.SmoothMappingTorus.isOfFinAddOrder_eulerClass_verticalOrientation_sub_eulerChar_smul`:
-  if `⟨v, ι_*[M]⟩ = 1`, then `e(V) - χ(M) v` has finite order.
+* {forward}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero`:
+  a class of $`H^2(Y_{\varphi}; N)` pairing to zero with the fibre class has finite order.
+* {forward}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_iff_evalFundamentalClass_fiberInclusion_eq_zero`:
+  for torsion-free $`N`, such as $`\mathbb{Z}`, these are exactly the classes of finite order.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.exists_eq_zsmul_singularHomologyMap_fiberInclusion_intFundamentalClass)}`exists_eq_zsmul_singularHomologyMap_fiberInclusion_intFundamentalClass`:
+  every class of $`H_2(Y_{\varphi}; \mathbb{Z})` is an integer multiple of the fibre class
+  $`\iota_*[M]_{\mathbb{Z}}`.
+* {forward}`TauCeti.SmoothMappingTorus.isOfFinAddOrder_eulerClass_verticalOrientation_sub_eulerChar_smul`:
+  if $`\langle v, \iota_*[M] \rangle = 1`, then $`e(V) - \chi(M) v` has finite order.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Example 2.48 (the Wang sequence of a mapping torus).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), Corollary 11.12 (the Euler number of the tangent bundle).
-* C. H. Taubes, *The Seiberg–Witten and Gromov invariants*, Math. Res. Lett. 2 (1995), 221–238.
+* C. H. Taubes, _The Seiberg–Witten and Gromov invariants_, Math. Res. Lett. 2 (1995), 221–238.
 -/
 
 public section
@@ -104,10 +111,11 @@ variable [NormedSpace ℝ X] [FiniteDimensional ℝ X] [IsManifold 𝓘(ℝ, X) 
 
 include hφ hdet
 
-/-- **Classes vanishing on the fibre class have finite order.** Let `φ` be an
-orientation-preserving diffeomorphism of a closed connected oriented surface `M` with
-`det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`. For every coefficient module `N`, a class of `H²(Y_φ; N)` on the
-smooth mapping torus that pairs to zero with the fibre class `ι_*[M]` has finite order. -/
+/-- *Classes vanishing on the fibre class have finite order.* Let {lean}`φ` be an
+orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` with
+$`\det(1 - \varphi_*) \neq 0` on $`H_1(M; \mathbb{Z})`. For every coefficient module {lean}`N`, a
+class of $`H^2(Y_{\varphi}; N)` on the smooth mapping torus that pairs to zero with the fibre class
+$`\iota_*[M]` has finite order. -/
 theorem isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero {N : ModuleCat.{0} ℤ}
     {w : (TopCat.of (SmoothMappingTorus φ)).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       N 2}
@@ -135,10 +143,11 @@ theorem isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero {N : Modu
   exact e.inv.hom.toAddMonoidHom.isOfFinAddOrder <| by
     rwa [ContinuousMap.HomotopyEquiv.singularCohomologyIso_hom]
 
-/-- **The torsion of the second cohomology of the smooth mapping torus of a surface.** Let `φ` be
-an orientation-preserving diffeomorphism of a closed connected oriented surface `M` with
-`det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`. For a torsion-free coefficient module `N`, such as `ℤ`, a class
-of `H²(Y_φ; N)` has finite order exactly when it pairs to zero with the fibre class `ι_*[M]`. -/
+/-- *The torsion of the second cohomology of the smooth mapping torus of a surface.* Let {lean}`φ`
+be an orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` with
+$`\det(1 - \varphi_*) \neq 0` on $`H_1(M; \mathbb{Z})`. For a torsion-free coefficient module
+{lean}`N`, such as $`\mathbb{Z}`, a class of $`H^2(Y_{\varphi}; N)` has finite order exactly when it
+pairs to zero with the fibre class $`\iota_*[M]`. -/
 theorem isOfFinAddOrder_iff_evalFundamentalClass_fiberInclusion_eq_zero (N : ModuleCat.{0} ℤ)
     [IsAddTorsionFree N]
     (w : (TopCat.of (SmoothMappingTorus φ)).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
@@ -149,11 +158,12 @@ theorem isOfFinAddOrder_iff_evalFundamentalClass_fiberInclusion_eq_zero (N : Mod
       (fiberInclusion φ)).toAddMonoidHom.isOfFinAddOrder hw |>.eq_zero',
     isOfFinAddOrder_of_evalFundamentalClass_fiberInclusion_eq_zero hφ hX hdet⟩
 
-/-- **The fibre class generates the second homology of the smooth mapping torus of a surface.** Let
-`φ` be an orientation-preserving diffeomorphism of a closed connected oriented surface `M` with
-`det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`. Every class of `H₂(Y_φ; ℤ)` is an integer multiple of the fibre
-class `ι_*[M]_ℤ`, the image of the integral fundamental class of `M` under the inclusion of the
-fibre. -/
+/-- *The fibre class generates the second homology of the smooth mapping torus of a surface.* Let
+{lean}`φ` be an orientation-preserving diffeomorphism of a closed connected oriented surface
+{lean}`M` with $`\det(1 - \varphi_*) \neq 0` on $`H_1(M; \mathbb{Z})`. Every class of
+$`H_2(Y_{\varphi}; \mathbb{Z})` is an integer multiple of the fibre class
+$`\iota_*[M]_{\mathbb{Z}}`, the image of the integral fundamental class of {lean}`M` under the
+inclusion of the fibre. -/
 theorem exists_eq_zsmul_singularHomologyMap_fiberInclusion_intFundamentalClass
     (a : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 2) :
     ∃ d : ℤ, a = d • ContinuousMap.singularHomologyMap ℤ 2 (fiberInclusion φ)
@@ -202,13 +212,13 @@ variable [InnerProductSpace ℝ X] [FiniteDimensional ℝ X] [IsManifold 𝓘(�
 
 include hφ hdet
 
-/-- **The Euler class of the vertical bundle modulo torsion.** Let `φ` be an orientation-preserving
-diffeomorphism of a closed connected oriented surface `M` with `det (1 - φ_*) ≠ 0` on `H₁(M; ℤ)`,
-and let `v`, a class of the second cohomology of `Y_φ` with `ULift ℤ` values, where Euler classes
-live, pair to one with the fibre class `ι_*[M]`. Then the Euler class `e(V)` of
-the vertical bundle of the smooth mapping torus, with its vertical orientation, differs from
-`χ(M) v` by an element of finite order. For a surface of genus `g` this is `e(V) = (2 - 2g) v`
-modulo torsion. -/
+/-- *The Euler class of the vertical bundle modulo torsion.* Let {lean}`φ` be an
+orientation-preserving diffeomorphism of a closed connected oriented surface {lean}`M` with
+$`\det(1 - \varphi_*) \neq 0` on $`H_1(M; \mathbb{Z})`, and let {lean}`v`, a class of the second
+cohomology of $`Y_{\varphi}` with {lean}`ULift ℤ` values, where Euler classes live, pair to one with
+the fibre class $`\iota_*[M]`. Then the Euler class $`e(V)` of the vertical bundle of the smooth
+mapping torus, with its vertical orientation, differs from $`\chi(M) v` by an element of finite
+order. For a surface of genus $`g` this is $`e(V) = (2 - 2g) v` modulo torsion. -/
 theorem isOfFinAddOrder_eulerClass_verticalOrientation_sub_eulerChar_smul
     {v : (TopCat.of (SmoothMappingTorus φ)).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2}

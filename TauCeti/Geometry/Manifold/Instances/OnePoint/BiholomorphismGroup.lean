@@ -11,53 +11,63 @@ public import TauCeti.Geometry.Manifold.Instances.OnePoint.Automorphism
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.DistinctTriples
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.PSLAction
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The biholomorphism group of the Riemann sphere is `PSL(2, ℂ)`
+# The biholomorphism group of the Riemann sphere is $`\operatorname{PSL}(2, \mathbb{C})`
 
-The Möbius action of `PSL(2, ℂ)` on the Riemann sphere `OnePoint ℂ` is jointly holomorphic
-(`OnePoint.instContMDiffSMulPSL`), so it is a continuous homomorphism from `PSL(2, ℂ)` to the
-group of biholomorphisms `OnePoint ℂ ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ`, for the weak Whitney (`C^n`)
-topology on the latter (`Diffeomorph.smulContinuousMonoidHom`). This file shows that, for every
-order `n ≠ 0`, this homomorphism is an isomorphism of topological groups
-(`OnePoint.pslContinuousMulEquivDiffeomorph`):
+The Möbius action of $`\operatorname{PSL}(2, \mathbb{C})` on the Riemann sphere {lean}`OnePoint ℂ`
+is jointly holomorphic ({name}`OnePoint.instContMDiffSMulPSL`), so it is a continuous homomorphism
+from $`\operatorname{PSL}(2, \mathbb{C})` to the group of biholomorphisms
+{forward_lean}`Diffeomorph (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) (OnePoint ℂ) (OnePoint ℂ) n`,
+for the weak Whitney ($`C^n`) topology on the latter
+({name}`Diffeomorph.smulContinuousMonoidHom`). This file shows that, for every order $`n \ne 0`,
+this homomorphism is an isomorphism of topological groups
+({forward}`OnePoint.pslContinuousMulEquivDiffeomorph`):
 
 * it is injective because the action is faithful;
 * it is surjective because every biholomorphism of the Riemann sphere is a Möbius transformation
-  (`Diffeomorph.exists_coe_eq_smul`) given by an element of `GL(2, ℂ)`, and every such element
-  acts as an element of `PSL(2, ℂ)` (`Matrix.GeneralLinearGroup.exists_psl_forall_smul_eq_smul`);
-* its inverse is continuous because a biholomorphism `f` corresponds to the unique element of
-  `PSL(2, ℂ)` carrying `(0, 1, ∞)` to `(f 0, f 1, f ∞)`, which depends continuously on that
-  triple (`OnePoint.continuous_of_psl_smul_eq`), while evaluation at a point is continuous on
-  diffeomorphisms (`Diffeomorph.continuous_eval_const`).
+  ({name}`Diffeomorph.exists_coe_eq_smul`) given by an element of
+  $`\operatorname{GL}(2, \mathbb{C})`, and every such element acts as an element of
+  $`\operatorname{PSL}(2, \mathbb{C})`
+  ({name}`Matrix.GeneralLinearGroup.exists_psl_forall_smul_eq_smul`);
+* its inverse is continuous because a biholomorphism $`f` corresponds to the unique element of
+  $`\operatorname{PSL}(2, \mathbb{C})` carrying $`(0, 1, \infty)` to $`(f 0, f 1, f \infty)`, which
+  depends continuously on that triple ({name}`OnePoint.continuous_of_psl_smul_eq`), while evaluation
+  at a point is continuous on diffeomorphisms ({name}`Diffeomorph.continuous_eval_const`).
 
 The isomorphism is equivariant for the actions on the sphere, so it carries the subgroup of
-`PSL(2, ℂ)` fixing a set of points onto the biholomorphisms fixing that set
-(`OnePoint.map_fixingSubgroup_pslContinuousMulEquivDiffeomorph`), and the stabilizer of a point
-onto the stabilizer of that point (`OnePoint.map_stabilizer_pslContinuousMulEquivDiffeomorph`).
-These identify the reparametrization groups of marked genus-zero domains with the explicit
-stabilizers of `PSL(2, ℂ)` computed in `TauCeti.Geometry.Manifold.Instances.OnePoint.Stabilizer`.
+$`\operatorname{PSL}(2, \mathbb{C})` fixing a set of points onto the biholomorphisms fixing that set
+({forward}`OnePoint.map_fixingSubgroup_pslContinuousMulEquivDiffeomorph`), and the stabilizer of a
+point onto the stabilizer of that point
+({forward}`OnePoint.map_stabilizer_pslContinuousMulEquivDiffeomorph`). These identify the
+reparametrization groups of marked genus-zero domains with the explicit stabilizers of
+$`\operatorname{PSL}(2, \mathbb{C})` computed in
+{module -checked}`TauCeti.Geometry.Manifold.Instances.OnePoint.Stabilizer`.
 
 ## Main definitions
 
-* `OnePoint.pslContinuousMulEquivDiffeomorph`: for `n ≠ 0`, the isomorphism of topological groups
-  from `PSL(2, ℂ)` to the `C^n` biholomorphisms of the Riemann sphere, sending `g` to
-  `x ↦ g • x`.
+* {forward}`OnePoint.pslContinuousMulEquivDiffeomorph`: for $`n \ne 0`, the isomorphism of
+  topological groups from $`\operatorname{PSL}(2, \mathbb{C})` to the $`C^n` biholomorphisms of the
+  Riemann sphere, sending $`g` to $`x \mapsto g \cdot x`.
 
 ## Main results
 
-* `OnePoint.pslContinuousMulEquivDiffeomorph_apply_apply` and
-  `OnePoint.pslContinuousMulEquivDiffeomorph_symm_smul`: the isomorphism and its inverse are
-  characterized by the action on the sphere.
-* `OnePoint.pslContinuousMulEquivDiffeomorph_symm_eq_iff`: a biholomorphism corresponds to the
-  unique element of `PSL(2, ℂ)` agreeing with it at `0`, `1` and `∞`.
-* `OnePoint.map_fixingSubgroup_pslContinuousMulEquivDiffeomorph` and
-  `OnePoint.map_stabilizer_pslContinuousMulEquivDiffeomorph`: fixing subgroups and point
+* {forward}`OnePoint.pslContinuousMulEquivDiffeomorph_apply_apply` and
+  {forward}`OnePoint.pslContinuousMulEquivDiffeomorph_symm_smul`: the isomorphism and its inverse
+  are characterized by the action on the sphere.
+* {forward}`OnePoint.pslContinuousMulEquivDiffeomorph_symm_eq_iff`: a biholomorphism corresponds to
+  the unique element of $`\operatorname{PSL}(2, \mathbb{C})` agreeing with it at $`0`, $`1` and
+  $`\infty`.
+* {forward}`OnePoint.map_fixingSubgroup_pslContinuousMulEquivDiffeomorph` and
+  {forward}`OnePoint.map_stabilizer_pslContinuousMulEquivDiffeomorph`: fixing subgroups and point
   stabilizers correspond.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2 (the Möbius transformations are the automorphisms of the Riemann sphere).
 -/
 
@@ -70,10 +80,12 @@ namespace OnePoint
 
 variable {n : WithTop ℕ∞}
 
-/-- **The biholomorphism group of the Riemann sphere is `PSL(2, ℂ)`**, as a topological group. For
-every order `n ≠ 0`, the Möbius action sends `g ∈ PSL(2, ℂ)` to the biholomorphism `x ↦ g • x` of
-`OnePoint ℂ`, and this is an isomorphism of topological groups from `PSL(2, ℂ)` to the `C^n`
-self-diffeomorphisms of the Riemann sphere over `ℂ`, with the weak Whitney (`C^n`) topology. -/
+/-- *The biholomorphism group of the Riemann sphere is $`\operatorname{PSL}(2, \mathbb{C})`*, as a
+topological group. For every order $`n \ne 0`, the Möbius action sends
+$`g \in \operatorname{PSL}(2, \mathbb{C})` to the biholomorphism $`x \mapsto g \cdot x` of
+{lean}`OnePoint ℂ`, and this is an isomorphism of topological groups from
+$`\operatorname{PSL}(2, \mathbb{C})` to the $`C^n` self-diffeomorphisms of the Riemann sphere over
+$`\mathbb{C}`, with the weak Whitney ($`C^n`) topology. -/
 noncomputable def pslContinuousMulEquivDiffeomorph (hn : n ≠ 0) :
     PSL(2, ℂ) ≃ₜ* (OnePoint ℂ ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) :=
   let φ := Diffeomorph.smulContinuousMonoidHom 𝓘(ℂ, Matrix.SpecialLinearGroup.Model (Fin 2) ℂ)
@@ -98,23 +110,25 @@ noncomputable def pslContinuousMulEquivDiffeomorph (hn : n ≠ 0) :
         exact DFunLike.congr_fun
           (MulEquiv.ofBijective_apply_symm_apply (n := f) φ.toMonoidHom hbij) _ }
 
-/-- The isomorphism `OnePoint.pslContinuousMulEquivDiffeomorph` sends `g` to the Möbius
-transformation `x ↦ g • x`. -/
+/-- The isomorphism {name}`OnePoint.pslContinuousMulEquivDiffeomorph` sends {lean}`g` to the Möbius
+transformation $`x \mapsto g \cdot x`. -/
 @[simp]
 theorem pslContinuousMulEquivDiffeomorph_apply_apply (hn : n ≠ 0) (g : PSL(2, ℂ))
     (x : OnePoint ℂ) : pslContinuousMulEquivDiffeomorph hn g x = g • x :=
   Diffeomorph.smulContinuousMonoidHom_apply_apply g x
 
-/-- The inverse of `OnePoint.pslContinuousMulEquivDiffeomorph` sends a biholomorphism `f` to the
-element of `PSL(2, ℂ)` acting on the Riemann sphere as `f`. -/
+/-- The inverse of {name}`OnePoint.pslContinuousMulEquivDiffeomorph` sends a biholomorphism
+{lean}`f` to the element of $`\operatorname{PSL}(2, \mathbb{C})` acting on the Riemann sphere as
+{lean}`f`. -/
 @[simp]
 theorem pslContinuousMulEquivDiffeomorph_symm_smul (hn : n ≠ 0)
     (f : OnePoint ℂ ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) (x : OnePoint ℂ) :
     (pslContinuousMulEquivDiffeomorph hn).symm f • x = f x := by
   rw [← pslContinuousMulEquivDiffeomorph_apply_apply hn, ContinuousMulEquiv.apply_symm_apply]
 
-/-- **Normalization at three points.** A biholomorphism `f` of the Riemann sphere corresponds to
-`g ∈ PSL(2, ℂ)` exactly when `g` agrees with `f` at `0`, `1` and `∞`. -/
+/-- *Normalization at three points.* A biholomorphism {lean}`f` of the Riemann sphere corresponds to
+$`g \in \operatorname{PSL}(2, \mathbb{C})` exactly when {lean}`g` agrees with {lean}`f` at $`0`,
+$`1` and $`\infty`. -/
 theorem pslContinuousMulEquivDiffeomorph_symm_eq_iff (hn : n ≠ 0)
     (f : OnePoint ℂ ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) (g : PSL(2, ℂ)) :
     (pslContinuousMulEquivDiffeomorph hn).symm f = g ↔
@@ -131,9 +145,9 @@ theorem pslContinuousMulEquivDiffeomorph_symm_eq_iff (hn : n ≠ 0)
       ((MulAction.injective g).comp hinj)).unique (funext fun i ↦ ?_) rfl
     fin_cases i <;> simp [h0, h1, hinf]
 
-/-- **Fixing subgroups correspond.** The isomorphism `OnePoint.pslContinuousMulEquivDiffeomorph`
-carries the elements of `PSL(2, ℂ)` fixing every point of a set `s` onto the biholomorphisms of the
-Riemann sphere fixing every point of `s`. -/
+/-- *Fixing subgroups correspond.* The isomorphism {name}`OnePoint.pslContinuousMulEquivDiffeomorph`
+carries the elements of $`\operatorname{PSL}(2, \mathbb{C})` fixing every point of a set {lean}`s`
+onto the biholomorphisms of the Riemann sphere fixing every point of {lean}`s`. -/
 theorem map_fixingSubgroup_pslContinuousMulEquivDiffeomorph (hn : n ≠ 0) (s : Set (OnePoint ℂ)) :
     (fixingSubgroup PSL(2, ℂ) s).map (pslContinuousMulEquivDiffeomorph hn).toMulEquiv =
       Diffeomorph.fixingSubgroup (I := 𝓘(ℂ)) (n := n) s := by
@@ -144,9 +158,10 @@ theorem map_fixingSubgroup_pslContinuousMulEquivDiffeomorph (hn : n ≠ 0) (s : 
   rintro ⟨g, hg, rfl⟩ x hx
   simpa using hg x hx
 
-/-- **Point stabilizers correspond.** The isomorphism `OnePoint.pslContinuousMulEquivDiffeomorph`
-carries the stabilizer of a point `x` in `PSL(2, ℂ)` onto the biholomorphisms of the Riemann sphere
-fixing `x`. -/
+/-- *Point stabilizers correspond.* The isomorphism
+{name}`OnePoint.pslContinuousMulEquivDiffeomorph` carries the stabilizer of a point {lean}`x` in
+$`\operatorname{PSL}(2, \mathbb{C})` onto the biholomorphisms of the Riemann sphere fixing
+{lean}`x`. -/
 theorem map_stabilizer_pslContinuousMulEquivDiffeomorph (hn : n ≠ 0) (x : OnePoint ℂ) :
     (stabilizer PSL(2, ℂ) x).map (pslContinuousMulEquivDiffeomorph hn).toMulEquiv =
       stabilizer (OnePoint ℂ ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ) x := by

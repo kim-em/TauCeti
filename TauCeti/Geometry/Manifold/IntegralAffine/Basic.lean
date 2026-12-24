@@ -8,23 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.SMulGroupoid
 public import TauCeti.Geometry.Toric.Algebraic.IntegralAffine
 
+set_option doc.verso true
+
 /-!
 # The structure groupoid of integral affine chart changes
 
-The structure groupoid of integral affine chart changes is the `TauCeti.smulGroupoid` of the
-group of integral affine self-equivalences acting on the ambient space. A chart change whose
-source is connected extends uniquely to one global integral affine equivalence; this follows from
-the unique-extension theorems `IntegralAffineEquiv.existsUnique_extension` and
-`IntegralAffineEquiv.existsUnique_extension_connectedComponentIn`. At a point in the
-overlap of two maximal-atlas charts, the change has a unique affine representative.
-These representatives are locally constant on the overlap and compose on triple overlaps.
+The structure groupoid of integral affine chart changes is the {name}`TauCeti.smulGroupoid` of the
+group of integral affine self-equivalences acting on the ambient space. A chart change whose source
+is connected extends uniquely to one global integral affine equivalence; this follows from the
+unique-extension theorems
+{name (full := TauCeti.Toric.IntegralAffineEquiv.existsUnique_extension)}`IntegralAffineEquiv.existsUnique_extension`
+and
+{name (full := TauCeti.Toric.IntegralAffineEquiv.existsUnique_extension_connectedComponentIn)}`IntegralAffineEquiv.existsUnique_extension_connectedComponentIn`.
+At a point in the overlap of two maximal-atlas charts, the change has a unique affine
+representative. These representatives are locally constant on the overlap and compose on triple
+overlaps.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`,
-`Mei/Geometry/Manifold/IntegralAffine/Basic.lean` (Apache 2.0).
-The pointwise chart changes are adapted from `yuma-mizuno-lean/Mei`, commit
-`bf3986029ff4d3eb4025d4067489511b0724374e`,
-`Mei/Geometry/Manifold/IntegralAffine/TangentLattice.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca,
+[Mei/Geometry/Manifold/IntegralAffine/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Manifold/IntegralAffine/Basic.lean)
+(Apache 2.0). The pointwise chart changes are adapted from
+[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+bf3986029ff4d3eb4025d4067489511b0724374e,
+[Mei/Geometry/Manifold/IntegralAffine/TangentLattice.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Manifold/IntegralAffine/TangentLattice.lean)
+(Apache 2.0).
 -/
 
 public section

@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Where the derivative of a map into a manifold vanishes, read in a chart
 
-Let `f : F → M` be a map from a normed space into a manifold. In an extended chart whose source
-contains `f x`, the derivative of the coordinate expression `extChartAt I α ∘ f` is the manifold
-derivative of `f` followed by the invertible derivative of the chart
-(`ContinuousAt.fderiv_extChartAt_comp_apply`), so the two vanish on the same vectors
-(`ContinuousAt.fderiv_extChartAt_comp_apply_eq_zero_iff`). The coordinate expression of a `C¹`
-map is `C¹` on the preimage of the chart source (`ContMDiff.contDiffOn_extChartAt_comp`, in
-`TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic`). Hence, for a `C¹` map, the points where the
-derivative does not vanish on a given vector form an open set
-(`ContMDiff.isOpen_setOf_mfderiv_apply_ne_zero`): for a curve, the points of nonzero velocity; for
-a map of the plane, the points where a partial derivative is nonzero.
+Let $`f : F \to M` be a map from a normed space into a manifold. In an extended chart whose source
+contains `f x`, the derivative of the coordinate expression
+$`\operatorname{extChartAt}(I, \alpha) \circ f` is the manifold derivative of $`f` followed by the
+invertible derivative of the chart ({name}`ContinuousAt.fderiv_extChartAt_comp_apply`), so the two
+vanish on the same vectors ({forward}`ContinuousAt.fderiv_extChartAt_comp_apply_eq_zero_iff`). The
+coordinate expression of a $`C^1` map is $`C^1` on the preimage of the chart source
+({name}`ContMDiff.contDiffOn_extChartAt_comp`, in
+{module}`TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic`). Hence, for a $`C^1` map, the points where
+the derivative does not vanish on a given vector form an open set
+({forward}`ContMDiff.isOpen_setOf_mfderiv_apply_ne_zero`): for a curve, the points of nonzero
+velocity; for a map of the plane, the points where a partial derivative is nonzero.
 -/
 
 public section
@@ -32,9 +36,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {F : Type*} [NormedAddCom
   [NormedSpace 𝕜 F] {E H M : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H]
   {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M] [ChartedSpace H M] {f : F → M}
 
-/-- **A derivative read in a chart vanishes exactly when the manifold derivative does.** In an
-extended chart whose source contains `f x`, the derivative of the coordinate expression of `f`
-vanishes on `v` exactly when the manifold derivative of `f` does. -/
+/-- *A derivative read in a chart vanishes exactly when the manifold derivative does.* In an
+extended chart whose source contains {lean}`f x`, the derivative of the coordinate expression of
+{lean}`f` vanishes on {lean}`v` exactly when the manifold derivative of {lean}`f` does. -/
 theorem ContinuousAt.fderiv_extChartAt_comp_apply_eq_zero_iff [IsManifold I 1 M] {x : F} {α : M}
     (hf : ContinuousAt f x) (hx : f x ∈ (extChartAt I α).source) (v : F) :
     fderiv 𝕜 (extChartAt I α ∘ f) x v = 0 ↔ mfderiv 𝓘(𝕜, F) I f x v = 0 := by
@@ -42,9 +46,9 @@ theorem ContinuousAt.fderiv_extChartAt_comp_apply_eq_zero_iff [IsManifold I 1 M]
   exact ⟨fun h ↦ (isInvertible_mfderiv_extChartAt hx).injective (h.trans (map_zero _).symm),
     fun h ↦ by rw [h]; exact map_zero _⟩
 
-/-- **The derivative of a `C¹` map is nonzero on a vector on an open set.** For a `C¹` map `f`
-from a normed space into a manifold and a vector `v`, the points `x` with `df_x v ≠ 0` form an open
-set. -/
+/-- *The derivative of a $`C^1` map is nonzero on a vector on an open set.* For a $`C^1` map
+{lean}`f` from a normed space into a manifold and a vector {lean}`v`, the points $`x` with
+$`df_x v \ne 0` form an open set. -/
 theorem ContMDiff.isOpen_setOf_mfderiv_apply_ne_zero [IsManifold I 1 M]
     (hf : ContMDiff 𝓘(𝕜, F) I 1 f) (v : F) : IsOpen {x | mfderiv 𝓘(𝕜, F) I f x v ≠ 0} := by
   refine isOpen_iff_mem_nhds.2 fun x hx ↦ ?_

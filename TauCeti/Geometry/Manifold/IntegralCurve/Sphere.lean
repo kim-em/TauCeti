@@ -8,29 +8,32 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral curves on the unit sphere from ambient curves
 
-Let `X` be a vector field on the unit sphere `S` of a real inner product space `E`. A `C¹` curve
-`c` in `E` that stays on `S` is, viewed as a curve in `S`, an integral curve of `X` as soon as its
-ambient velocity at each time is the image of `X` under the differential of the inclusion
-`S → E`. This is how explicit flows on the sphere, given by formulas in `E`, are recognised as
-the flows of vector fields: the differential of the inclusion is injective
-(`injective_mvfderiv_subtypeVal_sphere`), so the velocities can be compared in `E`.
+Let $`X` be a vector field on the unit sphere $`S` of a real inner product space $`E`. A $`C^1`
+curve $`c` in $`E` that stays on $`S` is, viewed as a curve in $`S`, an integral curve of $`X` as
+soon as its ambient velocity at each time is the image of $`X` under the differential of the
+inclusion $`S \to E`. This is how explicit flows on the sphere, given by formulas in $`E`, are
+recognised as the flows of vector fields: the differential of the inclusion is injective
+({name}`injective_mvfderiv_subtypeVal_sphere`), so the velocities can be compared in $`E`.
 
 ## Main results
 
-* `TauCeti.isMIntegralCurve_codRestrict_sphere`: a `C¹` curve of `E` on the unit sphere whose
-  velocity is the ambient image of `X` is an integral curve of `X`.
+* {forward}`TauCeti.isMIntegralCurve_codRestrict_sphere`: a $`C^1` curve of $`E` on the unit sphere
+  whose velocity is the ambient image of $`X` is an integral curve of $`X`.
 
 ## Implementation notes
 
 The lemma is stated for an arbitrary vector field on the sphere, so that it recognises every
-explicit flow given by a formula in `E`: for instance the Reeb orbits of the unit sphere
-(`TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff`) and the
-rotations of `S²` that are the Hamiltonian flows of its heights
-(`TauCeti.ofLp_coe_flowOf_hamiltonianVectorField_mul_sphereHeight`).
+explicit flow given by a formula in $`E`: for instance the Reeb orbits of the unit sphere
+({name (scope := "TauCeti.Geometry.Contact.Sphere")}`TauCeti.SymplecticForm.isMIntegralCurve_reebVectorField_sphereContactForm_iff`)
+and the rotations of $`S^2` that are the Hamiltonian flows of its heights
+({name (scope := "TauCeti.Geometry.Symplectic.Coadjoint.Sphere.HeightFlow")}`TauCeti.ofLp_coe_flowOf_hamiltonianVectorField_mul_sphereHeight`).
 -/
 
 public section
@@ -43,9 +46,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **Integral curves on the unit sphere from ambient curves.** A `C¹` curve `c` of `E` on the
-unit sphere whose velocity at each time `t` is the image of `X (c t)` under the differential of the
-inclusion of the sphere is an integral curve of the vector field `X` on the sphere. -/
+/-- *Integral curves on the unit sphere from ambient curves.* A $`C^1` curve {lean}`c` of {lean}`E`
+on the unit sphere whose velocity at each time {lean}`t` is the image of $`X(c(t))` under the
+differential of the inclusion of the sphere is an integral curve of the vector field {lean}`X` on
+the sphere. -/
 theorem isMIntegralCurve_codRestrict_sphere {X : (x : sphere (0 : E) 1) → TangentSpace (𝓡 n) x}
     {c : ℝ → E} (hc : ContDiff ℝ 1 c) (hmem : ∀ t, c t ∈ sphere (0 : E) 1)
     (hX : ∀ t, HasDerivAt c

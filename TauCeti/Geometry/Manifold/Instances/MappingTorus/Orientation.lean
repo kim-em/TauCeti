@@ -8,51 +8,58 @@ module
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus
 public import TauCeti.Geometry.Manifold.Orientation.Prod
 public import TauCeti.Geometry.Manifold.Orientation.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation of a mapping torus
 
-Let `φ` be a diffeomorphism of a locally compact Hausdorff smooth manifold `M` preserving an
-orientation `o` of `M` at every point, and let `Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` be its
-smooth mapping torus. The integer translations `(t, x) ↦ (t + k, φ ^ (-k) x)` generating the
-quotient preserve the product orientation of `ℝ × M`, in which the time direction `∂_t` comes first
-and is followed by `o`. So this orientation descends to `Y_φ`
-(`TauCeti.SmoothMappingTorus.orientation φ o hφ`); it is the orientation `dt` followed by the fibre
-orientation `o`. It is characterised by the quotient map `(t, x) ↦ [t, x]` preserving orientation
-at every point (`TauCeti.SmoothMappingTorus.eq_orientation_iff`).
+Let $`\varphi` be a diffeomorphism of a locally compact Hausdorff smooth manifold $`M` preserving an
+orientation $`o` of $`M` at every point, and let
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` be its smooth mapping
+torus. The integer translations $`(t, x) \mapsto (t + k, \varphi^{-k} x)` generating the quotient
+preserve the product orientation of $`\mathbb{R} \times M`, in which the time direction
+$`\partial_t` comes first and is followed by $`o`. So this orientation descends to $`Y_{\varphi}`
+({forward}`TauCeti.SmoothMappingTorus.orientation`); it is the orientation $`dt` followed by the
+fibre orientation $`o`. It is characterised by the quotient map $`(t, x) \mapsto [t, x]` preserving
+orientation at every point ({forward}`TauCeti.SmoothMappingTorus.eq_orientation_iff`).
 
-Conversely, when `M` is preconnected, `Y_φ` is orientable only if `φ` preserves `o` at every point
-(`TauCeti.SmoothMappingTorus.orientable_iff_forall_isOrientationPreservingAt`). An orientation of
-`Y_φ` pulls back to the product orientation of the preconnected manifold `ℝ × M` or to its
-opposite, so the quotient map preserves orientation from the product orientation to a suitable
-orientation of `Y_φ`. The quotient map identifies the time-one translation `(t, x) ↦ (t + 1, x)`,
-which preserves the product orientation, with `(t, x) ↦ (t, φ x)`, so `id × φ` and hence `φ`
-preserve orientation. In particular, the mapping torus of an orientation-reversing diffeomorphism,
-such as the open Möbius band, is not orientable
-(`TauCeti.SmoothMappingTorus.not_orientable_of_isOrientationReversingAt`).
+Conversely, when $`M` is preconnected, $`Y_{\varphi}` is orientable only if $`\varphi` preserves
+$`o` at every point
+({forward}`TauCeti.SmoothMappingTorus.orientable_iff_forall_isOrientationPreservingAt`). An
+orientation of $`Y_{\varphi}` pulls back to the product orientation of the preconnected manifold
+$`\mathbb{R} \times M` or to its opposite, so the quotient map preserves orientation from the
+product orientation to a suitable orientation of $`Y_{\varphi}`. The quotient map identifies the
+time-one translation $`(t, x) \mapsto (t + 1, x)`, which preserves the product orientation, with
+$`(t, x) \mapsto (t, \varphi x)`, so $`id \times \varphi` and hence $`\varphi` preserve orientation.
+In particular, the mapping torus of an orientation-reversing diffeomorphism, such as the open Möbius
+band, is not orientable
+({forward}`TauCeti.SmoothMappingTorus.not_orientable_of_isOrientationReversingAt`).
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.orientation φ o hφ`: the orientation of `Y_φ` descended from the
-  product orientation of `ℝ × M`.
+* {forward}`TauCeti.SmoothMappingTorus.orientation` applied to φ, o and hφ: the orientation of
+  $`Y_{\varphi}` descended from the product orientation of $`\mathbb{R} \times M`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.isOrientationPreservingAt_uncurry_mk`: the quotient map
-  `ℝ × M → Y_φ` preserves orientation from the product orientation.
-* `TauCeti.SmoothMappingTorus.eq_orientation_iff`: the orientation of `Y_φ` is the only one from
-  which the quotient map preserves orientation everywhere.
-* `TauCeti.SmoothMappingTorus.orientable_iff_forall_isOrientationPreservingAt`: for preconnected
-  `M`, `Y_φ` is orientable exactly when `φ` preserves `o` at every point.
-* `TauCeti.SmoothMappingTorus.not_orientable_of_isOrientationReversingAt`: for preconnected `M`,
-  `Y_φ` is not orientable when `φ` reverses `o` at some point.
+* {forward}`TauCeti.SmoothMappingTorus.isOrientationPreservingAt_uncurry_mk`: the quotient map
+  $`\mathbb{R} \times M \to Y_{\varphi}` preserves orientation from the product orientation.
+* {forward}`TauCeti.SmoothMappingTorus.eq_orientation_iff`: the orientation of $`Y_{\varphi}` is the
+  only one from which the quotient map preserves orientation everywhere.
+* {forward}`TauCeti.SmoothMappingTorus.orientable_iff_forall_isOrientationPreservingAt`: for
+  preconnected $`M`, $`Y_{\varphi}` is orientable exactly when $`\varphi` preserves $`o` at every
+  point.
+* {forward}`TauCeti.SmoothMappingTorus.not_orientable_of_isOrientationReversingAt`: for preconnected
+  $`M`, $`Y_{\varphi}` is not orientable when $`\varphi` reverses $`o` at some point.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 15 (product orientations) and Chapter 21 (quotients by
   discrete group actions).
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2 (mapping
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2 (mapping
   tori).
 -/
 
@@ -74,7 +81,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   (φ : M ≃ₘ⟮I, I⟯ M) {m : ℕ} (o : Manifold.Orientation I M (Fin m))
 
-/-- The product orientation of `ℝ × M`, read on the cover of the mapping torus. -/
+/-- The product orientation of $`\mathbb{R} \times M`, read on the cover of the mapping torus. -/
 private def coverOrientation : Manifold.Orientation (𝓘(ℝ).prod I) (Cover φ) (Fin (1 + m)) :=
   (Manifold.Orientation.real.prod o).pullback (contMDiff_ofProd_symm φ 1)
     ((isLocalDiffeomorph_ofProd_symm φ 1).isInvertible_mfderiv one_ne_zero)
@@ -101,7 +108,8 @@ variable {φ o} (hφ : ∀ x, IsOrientationPreservingAt o o φ x)
 include hφ
 
 omit [T2Space M] [LocallyCompactSpace M] in
-/-- The integer translations `(t, x) ↦ (t + k, φ ^ (-k) x)` preserve the product orientation. -/
+/-- The integer translations $`(t, x) \mapsto (t + k, \varphi^{-k} x)` preserve the product
+orientation. -/
 private theorem isOrientationPreservingAt_smul (k : Multiplicative ℤ) (z : Cover φ) :
     IsOrientationPreservingAt (coverOrientation φ o) (coverOrientation φ o) (k • ·) z := by
   have h : (k • · : Cover φ → Cover φ) =
@@ -115,14 +123,16 @@ private theorem isOrientationPreservingAt_smul (k : Multiplicative ℤ) (z : Cov
 
 variable (φ o)
 
-/-- The **orientation of the mapping torus** `Y_φ` of a diffeomorphism `φ` preserving an orientation
-`o` of `M`: the orientation descended from the product orientation of `ℝ × M`, in which the time
-direction `∂_t` comes first and is followed by `o`. -/
+/-- The *orientation of the mapping torus* $`Y_{\varphi}` of a diffeomorphism {lean}`φ` preserving
+an orientation {lean}`o` of {lean}`M`: the orientation descended from the product orientation of
+$`\mathbb{R} \times M`, in which the time direction $`\partial_t` comes first and is followed by
+{lean}`o`.
+-/
 def orientation : Manifold.Orientation (𝓘(ℝ).prod I) (SmoothMappingTorus φ) (Fin (1 + m)) :=
   (coverOrientation φ o).quotient (isOrientationPreservingAt_smul hφ)
 
-/-- The quotient map `(t, x) ↦ [t, x]` preserves orientation from the product orientation of
-`ℝ × M` to the orientation of the mapping torus. -/
+/-- The quotient map $`(t, x) \mapsto [t, x]` preserves orientation from the product orientation of
+$`\mathbb{R} \times M` to the orientation of the mapping torus. -/
 @[simp]
 theorem isOrientationPreservingAt_uncurry_mk (p : ℝ × M) :
     IsOrientationPreservingAt (Manifold.Orientation.real.prod o) (orientation φ o hφ)
@@ -134,7 +144,7 @@ theorem isOrientationPreservingAt_uncurry_mk (p : ℝ × M) :
   exact (isOrientationPreservingAt_quotientMk _ _ _).comp (isOrientationPreservingAt_ofProd φ o p)
 
 /-- The orientation of the mapping torus is the only orientation from which the quotient map
-`(t, x) ↦ [t, x]` preserves orientation at every point. -/
+$`(t, x) \mapsto [t, x]` preserves orientation at every point. -/
 theorem eq_orientation_iff {o' : Manifold.Orientation (𝓘(ℝ).prod I) (SmoothMappingTorus φ)
     (Fin (1 + m))} :
     o' = orientation φ o hφ ↔
@@ -153,15 +163,16 @@ variable [PreconnectedSpace M]
 
 omit [T2Space M] [LocallyCompactSpace M] [IsManifold I ∞ M] [PreconnectedSpace M] in
 include o in
-/-- The model space `ℝ × E` of the mapping torus of a manifold oriented over `Fin m` has dimension
-`1 + m`. -/
+/-- The model space $`\mathbb{R} \times E` of the mapping torus of a manifold oriented over
+{lean}`Fin m` has dimension $`1 + m`. -/
 theorem finrank_prod_eq : finrank ℝ (ℝ × E) = 1 + m := by
   rw [finrank_prod, finrank_self, ← o.card_eq, Fintype.card_fin]
 
-/-- If the mapping torus of `φ` carries some orientation, the quotient map `(t, x) ↦ [t, x]`
-preserves orientation everywhere from the product orientation of `ℝ × M` to some orientation of
-the mapping torus. Pulled back to the preconnected manifold `ℝ × M`, the given orientation is the
-product orientation or its opposite; in the second case, use the opposite orientation. -/
+/-- If the mapping torus of {lean}`φ` carries some orientation, the quotient map
+$`(t, x) \mapsto [t, x]` preserves orientation everywhere from the product orientation of
+$`\mathbb{R} \times M` to some orientation of the mapping torus. Pulled back to the preconnected
+manifold $`\mathbb{R} \times M`, the given orientation is the product orientation or its opposite;
+in the second case, use the opposite orientation. -/
 private theorem exists_forall_isOrientationPreservingAt_uncurry_mk
     (O : Manifold.Orientation (𝓘(ℝ).prod I) (SmoothMappingTorus φ) (Fin (1 + m))) :
     ∃ O' : Manifold.Orientation (𝓘(ℝ).prod I) (SmoothMappingTorus φ) (Fin (1 + m)),
@@ -176,10 +187,11 @@ private theorem exists_forall_isOrientationPreservingAt_uncurry_mk
   · exact ⟨-O, fun p ↦ (isOrientationPreservingAt_neg_right _ _ _ _).mpr
       ((eq_neg_pullback_iff _ _ _ _).mp h p)⟩
 
-/-- If the mapping torus of a diffeomorphism `φ` of a preconnected manifold carries an orientation,
-then `φ` preserves every orientation `o` of `M` at every point. The time-one translation of
-`ℝ × M` preserves its product orientation and agrees with `id × φ` after the quotient map, which
-preserves orientation from the product orientation for a suitable orientation of the torus. -/
+/-- If the mapping torus of a diffeomorphism {lean}`φ` of a preconnected manifold carries an
+orientation, then {lean}`φ` preserves every orientation {lean}`o` of {lean}`M` at every point. The
+time-one translation of $`\mathbb{R} \times M` preserves its product orientation and agrees with
+$`id \times \varphi` after the quotient map, which preserves orientation from the product
+orientation for a suitable orientation of the torus. -/
 private theorem isOrientationPreservingAt_of_orientation
     (O : Manifold.Orientation (𝓘(ℝ).prod I) (SmoothMappingTorus φ) (Fin (1 + m))) (x : M) :
     IsOrientationPreservingAt o o φ x := by
@@ -201,9 +213,9 @@ private theorem isOrientationPreservingAt_of_orientation
   exact not_isOrientationPreservingAt_and_isOrientationReversingAt R R _ _
     ⟨hF, (isOrientationPreservingAt_neg_right _ _ _ _).mp hneg⟩
 
-/-- **Orientability of a mapping torus.** For a diffeomorphism `φ` of a preconnected manifold
-with an orientation `o`, the mapping torus of `φ` is orientable exactly when `φ` preserves `o` at
-every point. -/
+/-- *Orientability of a mapping torus.* For a diffeomorphism {lean}`φ` of a preconnected manifold
+with an orientation {lean}`o`, the mapping torus of {lean}`φ` is orientable exactly when {lean}`φ`
+preserves {lean}`o` at every point. -/
 theorem orientable_iff_forall_isOrientationPreservingAt :
     Orientable (𝓘(ℝ).prod I) (SmoothMappingTorus φ) ↔ ∀ x, IsOrientationPreservingAt o o φ x := by
   refine ⟨fun ⟨⟨O⟩⟩ ↦ isOrientationPreservingAt_of_orientation φ o

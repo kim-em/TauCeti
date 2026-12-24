@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Inclusion
 public import TauCeti.Geometry.Manifold.Boundary.Orientation
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 
+set_option doc.verso true
+
 /-!
 # The radial vector is outward for the closed ball
 
@@ -29,9 +31,10 @@ namespace TauCeti
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [Fact (Module.finrank ℝ E = n + 1)]
 
-/-- At a boundary point `x` of the closed ball, the derivative `-2 ⟪x, F ·⟫` of the negated squared
-norm in the half-space chart (with `F` the inclusion tangent equivalence) is nonnegative on every
-vector with nonnegative normal coordinate: the squared norm is maximal on the ball at `x`. -/
+/-- At a boundary point {lean}`x` of the closed ball, the derivative
+$`-2 \langle x, F(\cdot) \rangle` of the negated squared norm in the half-space chart (with $`F` the
+inclusion tangent equivalence) is nonnegative on every vector with nonnegative normal coordinate:
+the squared norm is maximal on the ball at {lean}`x`. -/
 private theorem neg_two_inner_tangentEquiv_nonneg (x : closedBall (0 : E) 1)
     (hx : x ∈ (𝓡∂ (n + 1)).boundary (closedBall (0 : E) 1)) (hxnorm : ‖(x : E)‖ = 1)
     (v : EuclideanSpace ℝ (Fin (n + 1))) (hv : 0 ≤ v 0) :

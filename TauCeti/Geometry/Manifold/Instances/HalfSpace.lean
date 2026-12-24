@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A product half-space model
 
-The closed half-space in `E × ℝ`, with the last coordinate nonnegative, is a model with
-corners. Its inverse clips the last coordinate at zero. Keeping the tangential space
-explicit allows polyhedral boundary charts to use product coordinates directly. The range of
-the model is a convex polyhedron
-(`TauCeti.isConvexPolyhedron_range_modelWithCornersHalfSpace`), which is what results on PL
-manifolds modelled on it, such as the PL inverse theorem `TauCeti.IsPLMap.symm`, require.
+The closed half-space in $`E \times \mathbb{R}`, with the last coordinate nonnegative, is a model
+with corners. Its inverse clips the last coordinate at zero. Keeping the tangential space explicit
+allows polyhedral boundary charts to use product coordinates directly. The range of the model is a
+convex polyhedron ({forward}`TauCeti.isConvexPolyhedron_range_modelWithCornersHalfSpace`), which is
+what results on PL manifolds modelled on it, such as the PL inverse theorem
+{name (scope := "TauCeti.Geometry.Manifold.PLGroupoid.Inverse")}`TauCeti.IsPLMap.symm`, require.
 
-Restricted to the points of positive height, the model is an open partial homeomorphism
-onto the open half-space in `E × ℝ`. Its inverse turns a chart with values of positive last
+Restricted to the points of positive height, the model is an open partial homeomorphism onto the
+open half-space in $`E \times \mathbb{R}`. Its inverse turns a chart with values of positive last
 coordinate into a half-space chart missing the boundary.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 1.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 1.
 -/
 
 public section
@@ -33,7 +36,7 @@ namespace TauCeti
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The half-space model with tangential space `E` and nonnegative last coordinate. -/
+/-- The half-space model with tangential space {lean}`E` and nonnegative last coordinate. -/
 noncomputable def modelWithCornersHalfSpace :
     ModelWithCorners ℝ (E × ℝ) {q : E × ℝ | 0 ≤ q.2} := by
   let φ : PartialEquiv {q : E × ℝ | 0 ≤ q.2} (E × ℝ) := {
@@ -98,7 +101,7 @@ theorem modelWithCornersHalfSpace_mem_frontier_range_iff (q : {q : E × ℝ | 0 
   rw [frontier_range_modelWithCornersHalfSpace, modelWithCornersHalfSpace_apply, mem_ofPred_eq]
 
 /-- The range of the model, the closed half-space, is a convex polyhedron: it is cut out by the
-single inequality `-q.2 ≤ 0`. -/
+single inequality $`-q_2 \le 0`. -/
 theorem isConvexPolyhedron_range_modelWithCornersHalfSpace :
     IsConvexPolyhedron (range (modelWithCornersHalfSpace E)) := by
   rw [range_modelWithCornersHalfSpace]
@@ -108,7 +111,7 @@ theorem isConvexPolyhedron_range_modelWithCornersHalfSpace :
   simp
 
 /-- The model of the half-space, restricted to the points of positive height: an open partial
-homeomorphism onto the open half-space `{q | 0 < q.2}` in `E × ℝ`. -/
+homeomorphism onto the open half-space {lean}`{q : E × ℝ | 0 < q.2}` in $`E \times \mathbb{R}`. -/
 noncomputable def halfSpaceInteriorChart :
     OpenPartialHomeomorph {q : E × ℝ | 0 ≤ q.2} (E × ℝ) where
   toFun := modelWithCornersHalfSpace E

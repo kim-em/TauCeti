@@ -8,51 +8,59 @@ module
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Basic
 public import TauCeti.Topology.Homotopy.Cube.OnePoint
 public import TauCeti.Topology.VectorBundle.Complex.Clutching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of the tangent bundle of the Riemann sphere
 
-The holomorphic tangent bundle `TS²` of the Riemann sphere `OnePoint ℂ` is a complex line bundle.
-This file computes its clutching number (`TauCeti.clutchingNumber`) on the standard sphere: it is
-`2`. This is the clutching description of the evaluation `c₁(TS²)[S²] = 2`; as in
-`TauCeti.clutchingNumber`, no comparison with a cohomological first Chern class is made here.
+The holomorphic tangent bundle $`TS^2` of the Riemann sphere {lean}`OnePoint ℂ` is a complex line
+bundle. This file computes its clutching number ({name}`TauCeti.clutchingNumber`) on the standard
+sphere: it is $`2`. This is the clutching description of the evaluation $`c_1(TS^2)[S^2] = 2`; as in
+{name}`TauCeti.clutchingNumber`, no comparison with a cohomological first Chern class is made here.
 
-**The standard sphere.** The based sphere `TauCeti.riemannSphereSquare`, a map from the square
-`I²` to `OnePoint ℂ` sending the boundary of the square to `∞`, is the collapse
-`TauCeti.cubeToOnePoint` of the boundary of the square, read in `ℂ` through `x ↦ x 0 + x 1 i`. It
-sends a point `y` of the open square, with offset `c = (s - 1/2) + (t - 1/2) i` from the centre
-(`TauCeti.squareCenterOffset`) and sup radius `r = 2 max (|Re c|, |Im c|) < 1`
-(`TauCeti.cubeRadius`), to `z = 2 c / √(1 - r²)`. This rescales each ray from the centre of the
-square onto a ray from `0` in `ℂ`, preserving directions, and maps the open square bijectively onto
-`ℂ` (`TauCeti.bijOn_riemannSphereSquare`). The real and imaginary parts of `z` increase with the
-two coordinates of the square, so the sphere carries the complex orientation.
+*The standard sphere.* The based sphere {forward}`TauCeti.riemannSphereSquare`, a map from the
+square $`I^2` to {lean}`OnePoint ℂ` sending the boundary of the square to $`\infty`, is the collapse
+{name}`TauCeti.cubeToOnePoint` of the boundary of the square, read in $`\mathbb{C}` through
+$`x \mapsto x 0 + x 1 i`. It sends a point $`y` of the open square, with offset
+$`c = (s - 1/2) + (t - 1/2) i` from the centre ({name}`TauCeti.squareCenterOffset`) and sup radius
+$`r = 2 \max (|\operatorname{Re} c|, |\operatorname{Im} c|) < 1` ({name}`TauCeti.cubeRadius`), to
+$`z = 2 c / \sqrt{1 - r^2}`. This rescales each ray from the centre of the square onto a ray from
+$`0` in $`\mathbb{C}`, preserving directions, and maps the open square bijectively onto
+$`\mathbb{C}` ({forward}`TauCeti.bijOn_riemannSphereSquare`). The real and imaginary parts of $`z`
+increase with the two coordinates of the square, so the sphere carries the complex orientation.
 
-**The clutching number.** The clutching number may be computed from any continuous frame of
-`TS²` along the sphere (`TauCeti.clutchingNumber_eq_squareBoundaryDegree`). In the affine
-coordinate `z`, the frame used here is the vector field `(1 - r²)⁻¹ ∂_z` along the open square, that
-is `(1 + ‖z‖²) ∂_z` for the sup norm `‖z‖ = max (|Re z|, |Im z|)`. In the inverted coordinate
-`w = z⁻¹` it reads `-(1 - r²)⁻¹ z⁻² ∂_w = -(2 c)⁻² ∂_w`
-(`OnePoint.trivializationAt_infty_apply_coe`), which is continuous up to the boundary of the
-square. So the frame extends continuously to the boundary, where it is `-(2 c)⁻² ∂_w`. Read in the
-trivialization at `∞`, its clutching function on the boundary is the inverse of the normalized
-coefficient `-|c|² / c²`, that is `-ω²` for the direction `ω = c / |c|` from the centre
-(`TauCeti.squareCenterDirection`). It turns twice around the circle as the boundary is run once,
-since `ω` turns once (`TauCeti.squareBoundaryDegree_squareCenterDirection`). Hence the clutching
-number is `2` (`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`).
+*The clutching number.* The clutching number may be computed from any continuous frame of $`TS^2`
+along the sphere ({name}`TauCeti.clutchingNumber_eq_squareBoundaryDegree`). In the affine coordinate
+$`z`, the frame used here is the vector field $`(1 - r^2)^{-1} \partial_z` along the open square,
+that is $`(1 + \|z\|^2) \partial_z` for the sup norm
+$`\|z\| = \max (|\operatorname{Re} z|, |\operatorname{Im} z|)`. In the inverted coordinate
+$`w = z^{-1}` it reads $`-(1 - r^2)^{-1} z^{-2} \partial_w = -(2 c)^{-2} \partial_w`
+({name}`OnePoint.trivializationAt_infty_apply_coe`), which is continuous up to the boundary of the
+square. So the frame extends continuously to the boundary, where it is $`-(2 c)^{-2} \partial_w`.
+Read in the trivialization at $`\infty`, its clutching function on the boundary is the inverse of
+the normalized coefficient $`-|c|^2 / c^2`, that is $`-\omega^2` for the direction
+$`\omega = c / |c|` from the centre ({name}`TauCeti.squareCenterDirection`). It turns twice around
+the circle as the boundary is run once, since $`\omega` turns once
+({name}`TauCeti.squareBoundaryDegree_squareCenterDirection`). Hence the clutching number is $`2`
+({forward}`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`).
 
 ## Main declarations
 
-* `TauCeti.riemannSphereSquare`: the standard sphere `I² / ∂I² → OnePoint ℂ`, based at `∞`.
-* `TauCeti.bijOn_riemannSphereSquare`: it maps the open square bijectively onto `ℂ`.
-* `TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`: the clutching number of the tangent
-  bundle of the Riemann sphere on the standard sphere is `2`.
+* {forward}`TauCeti.riemannSphereSquare`: the standard sphere $`I^2 / \partial I^2 \to`
+  {lean}`OnePoint ℂ`, based at $`\infty`.
+* {forward}`TauCeti.bijOn_riemannSphereSquare`: it maps the open square bijectively onto
+  $`\mathbb{C}`.
+* {forward}`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare`: the clutching number of the
+  tangent bundle of the Riemann sphere on the standard sphere is $`2`.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the first Chern class of the tangent bundle of the sphere).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
-  Appendix C.1 (the first Chern number by clutching, and `c₁(TS²) = 2`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
+  Appendix C.1 (the first Chern number by clutching, and $`c_1(TS^2) = 2`).
 -/
 
 public section
@@ -66,18 +74,19 @@ namespace TauCeti
 
 /-! ### The standard sphere -/
 
-/-- The plane `Fin 2 → ℝ` of the square read as `ℂ`, through `x ↦ x 0 + x 1 i`. -/
+/-- The plane {lean}`Fin 2 → ℝ` of the square read as $`\mathbb{C}`, through
+$`x \mapsto x 0 + x 1 i`. -/
 private def squarePlaneEquiv : (Fin 2 → ℝ) ≃L[ℝ] ℂ :=
   (ContinuousLinearEquiv.finTwoArrow ℝ ℝ).trans Complex.equivRealProdCLM.symm
 
-/-- Read in `ℂ`, the image of a point of the square in the closed unit ball of the sup norm is
-twice its offset from the centre. -/
+/-- Read in $`\mathbb{C}`, the image of a point of the square in the closed unit ball of the sup
+norm is twice its offset from the centre. -/
 private theorem squarePlaneEquiv_cubeHomeomorphClosedBall (y : Fin 2 → I) :
     squarePlaneEquiv (cubeHomeomorphClosedBall (Fin 2) y) = 2 * squareCenterOffset y := by
   apply Complex.ext <;> simp [squarePlaneEquiv, Complex.equivRealProdCLM_symm_apply] <;> ring
 
-/-- The scale `(1 - r²)^(-1/2)` of the standard sphere at a point of the square of sup radius
-`r`. -/
+/-- The scale $`(1 - r^2)^{-1/2}` of the standard sphere at a point of the square of sup radius
+$`r`. -/
 def sphereScale (y : Fin 2 → I) : ℝ :=
   (√(1 - cubeRadius y ^ 2))⁻¹
 
@@ -96,11 +105,13 @@ theorem continuousAt_sphereScale {y : Fin 2 → I} (hy : y ∉ Cube.boundary (Fi
   ((continuous_const.sub (continuous_cubeRadius.pow 2)).sqrt.continuousAt).inv₀
     (Real.sqrt_ne_zero'.2 (one_sub_cubeRadius_sq_pos hy))
 
-/-- **The standard sphere** `I² / ∂I² → OnePoint ℂ`, based at `∞`: the collapse
-`TauCeti.cubeToOnePoint` of the boundary of the square, read in `ℂ` through `x ↦ x 0 + x 1 i`. It
-sends a point `y` of the open square, with offset `c = squareCenterOffset y` from the centre and
-sup radius `r = cubeRadius y`, to `2 c / √(1 - r²)`. It maps the open square bijectively onto `ℂ`
-(`TauCeti.bijOn_riemannSphereSquare`), preserving the directions of rays from the centre. -/
+/-- *The standard sphere* $`I^2 / \partial I^2 \to` {lean}`OnePoint ℂ`, based at $`\infty`: the
+collapse {name}`TauCeti.cubeToOnePoint` of the boundary of the square, read in $`\mathbb{C}` through
+$`x \mapsto x 0 + x 1 i`. It sends a point $`y` of the open square, with offset
+{forward_lean}`c = squareCenterOffset y` from the centre and sup radius
+$`r = \operatorname{cubeRadius}(y)`, to $`2 c / \sqrt{1 - r^2}`. It maps the open square bijectively
+onto $`\mathbb{C}` ({forward}`TauCeti.bijOn_riemannSphereSquare`), preserving the directions of rays
+from the centre. -/
 def riemannSphereSquare : Ω^ (Fin 2) (OnePoint ℂ) ∞ :=
   ⟨(Homeomorph.onePointCongr squarePlaneEquiv.toHomeomorph).toContinuousMap.comp
       (cubeToOnePoint (Fin 2)),
@@ -111,14 +122,14 @@ private theorem riemannSphereSquare_apply (y : Fin 2 → I) :
       Homeomorph.onePointCongr squarePlaneEquiv.toHomeomorph (cubeToOnePoint (Fin 2) y) :=
   (rfl)
 
-/-- The standard sphere sends the boundary of the square to `∞`. -/
+/-- The standard sphere sends the boundary of the square to $`\infty`. -/
 @[simp]
 theorem riemannSphereSquare_apply_of_mem {y : Fin 2 → I} (hy : y ∈ Cube.boundary (Fin 2)) :
     riemannSphereSquare y = ∞ :=
   riemannSphereSquare.property y hy
 
-/-- At a point of the open square, the standard sphere is `s * (2 c)`, for the offset `c` from the
-centre and the scale `s = sphereScale y`. -/
+/-- At a point of the open square, the standard sphere is $`s \cdot (2 c)`, for the offset $`c` from
+the centre and the scale {forward_lean}`s = sphereScale y`. -/
 theorem riemannSphereSquare_eq_sphereScale {y : Fin 2 → I}
     (hy : y ∉ Cube.boundary (Fin 2)) :
     riemannSphereSquare y = ((sphereScale y * (2 * squareCenterOffset y) : ℂ) : OnePoint ℂ) := by
@@ -129,14 +140,14 @@ theorem riemannSphereSquare_eq_sphereScale {y : Fin 2 → I}
   simp [OpenPartialHomeomorph.univUnitBall_symm_apply, norm_cubeHomeomorphClosedBall,
     squarePlaneEquiv_cubeHomeomorphClosedBall, sphereScale_def]
 
-/-- At a point of the open square, the standard sphere is `2 c / √(1 - r²)`, for the offset `c`
-from the centre and the sup radius `r = cubeRadius y`. -/
+/-- At a point of the open square, the standard sphere is $`2 c / \sqrt{1 - r^2}`, for the offset
+$`c` from the centre and the sup radius $`r = \operatorname{cubeRadius}(y)`. -/
 theorem riemannSphereSquare_apply_of_notMem {y : Fin 2 → I} (hy : y ∉ Cube.boundary (Fin 2)) :
     riemannSphereSquare y =
       ((2 * squareCenterOffset y / (√(1 - cubeRadius y ^ 2) : ℝ) : ℂ) : OnePoint ℂ) := by
   rw [riemannSphereSquare_eq_sphereScale hy, sphereScale_def, Complex.ofReal_inv, inv_mul_eq_div]
 
-/-- **The standard sphere maps the open square bijectively onto `ℂ`.** -/
+/-- *The standard sphere maps the open square bijectively onto $`\mathbb{C}`.* -/
 theorem bijOn_riemannSphereSquare :
     BijOn riemannSphereSquare (Cube.boundary (Fin 2))ᶜ (range ((↑) : ℂ → OnePoint ℂ)) := by
   refine ⟨fun y hy ↦ ⟨_, (riemannSphereSquare_eq_sphereScale hy).symm⟩,
@@ -155,9 +166,10 @@ theorem bijOn_riemannSphereSquare :
 /-! ### A frame of the tangent bundle along the standard sphere -/
 
 open Classical in
-/-- The coefficient of the frame `(1 + ‖z‖²) ∂_z` along the standard sphere, read in the preferred
-chart of its point: `(1 - r²)⁻¹ = s²` in the affine chart at a point of the open square, for the
-scale `s = (1 - r²)^(-1/2)` of the sphere, and `-(2 c)⁻²` in the inverted chart at `∞`. -/
+/-- The coefficient of the frame $`(1 + \|z\|^2) \partial_z` along the standard sphere, read in the
+preferred chart of its point: $`(1 - r^2)^{-1} = s^2` in the affine chart at a point of the open
+square, for the scale $`s = (1 - r^2)^{-1/2}` of the sphere, and $`-(2 c)^{-2}` in the inverted
+chart at $`\infty`. -/
 private def frameCoeff (y : Fin 2 → I) : ℂ :=
   if y ∈ Cube.boundary (Fin 2) then -((2 * squareCenterOffset y) ^ 2)⁻¹
   else (sphereScale y : ℂ) ^ 2
@@ -169,14 +181,14 @@ private theorem frameCoeff_ne_zero (y : Fin 2 → I) : frameCoeff y ≠ 0 := by
       (mul_ne_zero two_ne_zero (squareCenterOffset_ne_zero_of_mem hy))))
   · exact pow_ne_zero _ (by exact_mod_cast sphereScale_ne_zero hy)
 
-/-- The frame `(1 + ‖z‖²) ∂_z` of the tangent bundle along the standard sphere. -/
+/-- The frame $`(1 + \|z\|^2) \partial_z` of the tangent bundle along the standard sphere. -/
 private def frame (y : Fin 2 → I) : ℂ ≃L[ℂ] TangentSpace 𝓘(ℂ, ℂ) (riemannSphereSquare y) :=
   ContinuousLinearEquiv.unitsEquivAut ℂ (Units.mk0 (frameCoeff y) (frameCoeff_ne_zero y))
 
 private theorem frame_apply (y : Fin 2 → I) (v : ℂ) : frame y v = v * frameCoeff y :=
   ContinuousLinearEquiv.unitsEquivAut_apply (R := ℂ) _ _
 
-/-- In the open square, the frame reads as `v s²` in the affine chart, for the scale `s`. -/
+/-- In the open square, the frame reads as $`v s^2` in the affine chart, for the scale $`s`. -/
 private theorem trivializationAt_coe_frame {y : Fin 2 → I} (hy : y ∉ Cube.boundary (Fin 2))
     (z₀ : ℂ) (v : ℂ) :
     (trivializationAt ℂ (TangentSpace 𝓘(ℂ, ℂ)) (z₀ : OnePoint ℂ)
@@ -185,8 +197,8 @@ private theorem trivializationAt_coe_frame {y : Fin 2 → I} (hy : y ∉ Cube.bo
     trivializationAt_coe_apply_coe]
   simp [frameCoeff, hy]
 
-/-- Away from the centre of the square, the frame reads as `-v (2 c)⁻²` in the inverted chart at
-`∞`. -/
+/-- Away from the centre of the square, the frame reads as $`-v (2 c)^{-2}` in the inverted chart at
+$`\infty`. -/
 private theorem trivializationAt_infty_frame {y : Fin 2 → I} (hy : squareCenterOffset y ≠ 0)
     (v : ℂ) :
     (trivializationAt ℂ (TangentSpace 𝓘(ℂ, ℂ)) (∞ : OnePoint ℂ)
@@ -201,8 +213,8 @@ private theorem trivializationAt_infty_frame {y : Fin 2 → I} (hy : squareCente
     simp only [frameCoeff, hb, ite_false]
     field_simp
 
-/-- **The frame is continuous** as a map into the total space of the tangent bundle, including at
-the boundary of the square, where it extends `(1 + ‖z‖²) ∂_z` from the open square. -/
+/-- *The frame is continuous* as a map into the total space of the tangent bundle, including at
+the boundary of the square, where it extends $`(1 + \|z\|^2) \partial_z` from the open square. -/
 private theorem continuous_frame :
     Continuous fun q : (Fin 2 → I) × ℂ ↦
       TotalSpace.mk' ℂ (E := TangentSpace 𝓘(ℂ, ℂ)) (riemannSphereSquare q.1) (frame q.1 q.2) := by
@@ -236,7 +248,7 @@ private theorem continuous_frame :
 /-! ### The clutching number -/
 
 /-- On the boundary of the square, the clutching function of the frame in the trivialization at
-`∞` is `-ω²`, for the direction `ω` of the point from the centre. -/
+$`\infty` is $`-\omega^2`, for the direction $`\omega` of the point from the centre. -/
 private theorem clutchingFunction_frame {y : Fin 2 → I} (hy : y ∈ Cube.boundary (Fin 2)) :
     clutchingFunction riemannSphereSquare frame (trivializationAt ℂ (TangentSpace 𝓘(ℂ, ℂ)) ∞) y =
       -(squareCenterDirection y * squareCenterDirection y) := by
@@ -262,9 +274,10 @@ private theorem clutchingFunction_frame {y : Fin 2 → I} (hy : y ∈ Cube.bound
   push_cast
   ring
 
-/-- **The clutching first Chern number of the Riemann sphere.** The clutching number of the
-holomorphic tangent bundle of the Riemann sphere on the standard sphere is `2`. This is the
-clutching description of `c₁(TS²)[S²] = 2`; it is not compared here with a cohomological `c₁`. -/
+/-- *The clutching first Chern number of the Riemann sphere.* The clutching number of the
+holomorphic tangent bundle of the Riemann sphere on the standard sphere is $`2`. This is the
+clutching description of $`c_1(TS^2)[S^2] = 2`; it is not compared here with a cohomological $`c_1`.
+-/
 theorem clutchingNumber_tangentSpace_riemannSphereSquare :
     clutchingNumber ℂ (TangentSpace 𝓘(ℂ, ℂ)) riemannSphereSquare = 2 := by
   rw [clutchingNumber_eq_squareBoundaryDegree riemannSphereSquare _

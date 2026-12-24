@@ -7,26 +7,30 @@ module
 
 import TauCeti.Analysis.ODE.LocalFlow
 public import TauCeti.Geometry.Manifold.IntegralCurve.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of the maximal integral curve near time zero
 
-Let `v` be a vector field on a separated boundaryless `C^1` manifold `M` modelled on a
-complete normed space. This file shows that if `v` is `C^(n+1)` at `x₀`, then the maximal flow
-`(x, t) ↦ maximalIntegralCurve v x t` is jointly `C^(n+1)` in the initial point and the time at
-`(x₀, 0)`. Together with
-`TauCeti.eventually_mem_maximalIntegralCurveInterval`, which puts a neighbourhood of `(x₀, 0)` in
-the domain of the maximal flow, this is the local input to the smooth flow of a vector field, and
-in particular to the geodesic flow, which is the flow of the geodesic spray on the tangent bundle.
+Let $`v` be a vector field on a separated boundaryless $`C^1` manifold $`M` modelled on a
+complete normed space. This file shows that if $`v` is $`C^{n+1}` at $`x_0`, then the maximal flow
+$`(x, t) \mapsto \operatorname{maximalIntegralCurve}(v, x, t)` is jointly $`C^{n+1}` in the
+initial point and the time at $`(x_0, 0)`. Together with
+{name}`TauCeti.eventually_mem_maximalIntegralCurveInterval`, which puts a neighbourhood of
+$`(x_0, 0)` in the domain of the maximal flow, this is the local input to the smooth flow of a
+vector field, and in particular to the geodesic flow, which is the flow of the geodesic spray on
+the tangent bundle.
 
 ## Main results
 
-* `contMDiffAt_maximalIntegralCurve`: the maximal flow is `C^(n+1)` in the initial point and the
-  time at `(x₀, 0)`.
+* {forward}`TauCeti.contMDiffAt_maximalIntegralCurve`: the maximal flow is $`C^{n+1}` in the
+  initial point and the time at $`(x_0, 0)`.
 
 ## References
 
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012],
+* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.],
   Chapter 9, Theorem 9.12.
 * [Winston Yin, mathlib4#26394: _Existence of local flows on
   manifolds_](https://github.com/leanprover-community/mathlib4/pull/26394), for the manifold
@@ -51,10 +55,10 @@ uniqueness identifies these local curves with the maximal integral curves. Thus 
 agrees near `(x₀, 0)` with the visibly `C^(n+1)` chart expression. Finite orders then assemble
 into the smooth case because the maximal flow does not depend on a choice of local flow. -/
 
-/-- **The maximal flow in a chart.** If the vector field `v`, read in the extended chart at `x₀`,
-is `C^(n+1)` near the image of `x₀`, then there is a coordinate map `Φ` with `Φ z 0 = z`, jointly
-`C^(n+1)` at `(extChartAt I x₀ x₀, 0)`, such that near `(x₀, 0)` the maximal flow is `Φ` read back
-through the chart. -/
+/-- *The maximal flow in a chart.* If the vector field {lean}`v`, read in the extended chart at
+{lean}`x₀`, is $`C^{n+1}` near the image of {lean}`x₀`, then there is a coordinate map $`\Phi` with
+$`\Phi z 0 = z`, jointly $`C^{n+1}` at {lean}`(extChartAt I x₀ x₀, 0)`, such that near $`(x_0, 0)`
+the maximal flow is $`\Phi` read back through the chart. -/
 private theorem exists_contDiffAt_maximalIntegralCurve_eq_extChartAt_symm {n : ℕ∞}
     {u : Set E} (hu : u ∈ 𝓝 (extChartAt I x₀ x₀))
     (hvu : ContDiffOn ℝ (n + 1) (fun z ↦ tangentCoordChange I ((extChartAt I x₀).symm z) x₀
@@ -114,8 +118,8 @@ private theorem exists_contDiffAt_maximalIntegralCurve_eq_extChartAt_symm {n : �
     ((hvu.mono hou).of_le (by simp)) (hδ.mono hsubδ) hγsrc hγu h0' (hγ0.trans hδ0.symm)
   exact hmax.trans (heq hp').symm
 
-/-- The finite-order case of `contMDiffAt_maximalIntegralCurve`, where a field which is `C^(n+1)` at
-`x₀` is `C^(n+1)` on a neighbourhood of `x₀`. -/
+/-- The finite-order case of {forward}`contMDiffAt_maximalIntegralCurve`, where a field which is
+$`C^{n+1}` at {lean}`x₀` is $`C^{n+1}` on a neighbourhood of {lean}`x₀`. -/
 private theorem contMDiffAt_maximalIntegralCurve_nat (n : ℕ)
     (hvx : CMDiffAt (n + 1) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)) x₀) :
     ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) I (n + 1) (fun p : M × ℝ ↦ maximalIntegralCurve v p.1 p.2)
@@ -143,11 +147,10 @@ private theorem contMDiffAt_maximalIntegralCurve_nat (n : ℕ)
   have hflow := hsymm.comp_of_eq (hΦ'.comp (x₀, (0 : ℝ)) hchart) (by simp [hΦ0])
   exact hflow.congr_of_eventuallyEq h
 
-/-- **The maximal flow is `C^(n+1)` near time zero.** Suppose `v` is `C^(n+1)` at `x₀`, for `n`
-finite or infinite, on a separated boundaryless manifold modelled on a complete normed space.
-Then the maximal flow
-`(x, t) ↦ maximalIntegralCurve v x t` is `C^(n+1)` jointly in the initial point and the time at
-`(x₀, 0)`. -/
+/-- *The maximal flow is $`C^{n+1}` near time zero.* Suppose {lean}`v` is $`C^{n+1}` at {lean}`x₀`,
+for {lean}`n` finite or infinite, on a separated boundaryless manifold modelled on a complete normed
+space. Then the maximal flow {lean}`fun ((x, t) : M × ℝ) ↦ maximalIntegralCurve v x t` is $`C^{n+1}`
+jointly in the initial point and the time at $`(x_0, 0)`. -/
 theorem contMDiffAt_maximalIntegralCurve {n : ℕ∞}
     (hvx : CMDiffAt (n + 1) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)) x₀) :
     ContMDiffAt (I.prod 𝓘(ℝ, ℝ)) I (n + 1) (fun p : M × ℝ ↦ maximalIntegralCurve v p.1 p.2)

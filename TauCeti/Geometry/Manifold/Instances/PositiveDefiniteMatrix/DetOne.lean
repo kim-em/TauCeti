@@ -18,60 +18,66 @@ import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.RegularValue.Level.Basic
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.LinearAlgebra.FiniteDimensional.SelfAdjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive-definite matrices of determinant one
 
-Over `𝕜 = ℝ` or `ℂ`, the positive-definite matrices of determinant one,
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the positive-definite matrices of determinant one,
 
-`P₁ = {P ∈ Matrix n n 𝕜 | P positive definite, det P = 1}`
+$`P_1 = \{P \in \operatorname{Matrix}(n, n, \mathbb{k}) \mid P \text{ positive definite}, \det P = 1\}`
 
-(`Matrix.PosDefDetOne n 𝕜`), form an embedded submanifold of the positive-definite cone
-`Matrix.posDefOpens n 𝕜`, itself an open subset of the real vector space of Hermitian (over `ℝ`,
-symmetric) matrices. They are the positive factors in the polar decomposition
-`A = P U` of the matrices of determinant one, where `U` is special unitary (special orthogonal
-over `ℝ`).
+({forward}`Matrix.PosDefDetOne` n 𝕜), form an embedded submanifold of the positive-definite cone
+{name}`Matrix.posDefOpens` n 𝕜, itself an open subset of the real vector space of Hermitian (over
+$`\mathbb{R}`, symmetric) matrices. They are the positive factors in the polar decomposition
+$`A = P U` of the matrices of determinant one, where $`U` is special unitary (special orthogonal
+over $`\mathbb{R}`).
 
 The determinant of a positive-definite matrix is a positive real number, and along the ray
-`t ↦ eᵗ P` it is `e^(t · card n) det P`, so `1` is a regular value of the real part of the
-determinant (the determinant read as a real function) on the cone when `n` is nonempty. Hence
-`P₁` is a regular level, and it carries the analytic atlas of `TauCeti.regularLevelChartedSpace`,
-modelled on a real vector space of dimension one less than that of the Hermitian matrices
-(`Matrix.PosDefDetOne.Model`). As for the special linear group, the atlas is chosen
-nonconstructively: its public properties are the manifold instance
-`Matrix.PosDefDetOne.instIsManifold` and the smooth embedding
-`Matrix.PosDefDetOne.isSmoothEmbedding_subtypeVal` into the cone. For an empty index type, `P₁`
-is a point and carries the discrete atlas.
+$`t \mapsto e^t P` it is $`e^{t \cdot \operatorname{card} n} \det P`, so $`1` is a regular value of
+the real part of the determinant (the determinant read as a real function) on the cone when $`n` is
+nonempty. Hence $`P_1` is a regular level, and it carries the analytic atlas of
+{name}`TauCeti.regularLevelChartedSpace`, modelled on a real vector space of dimension one less than
+that of the Hermitian matrices ({forward}`Matrix.PosDefDetOne.Model`). As for the special linear
+group, the atlas is chosen nonconstructively: its public properties are the manifold instance
+{forward}`Matrix.PosDefDetOne.instIsManifold` and the smooth embedding
+{forward}`Matrix.PosDefDetOne.isSmoothEmbedding_subtypeVal` into the cone. For an empty index type,
+$`P_1` is a point and carries the discrete atlas.
 
-The matrix exponential restricts to **exponential coordinates** on `P₁`: since
-`det (exp X) = exp (trace X)`, it maps the trace-free Hermitian matrices
-(`Matrix.traceZeroSelfAdjoint n 𝕜`) onto `P₁`, and with the matrix logarithm as inverse it is a
-global real diffeomorphism (`Matrix.traceZeroExpDiffeomorph`). This is the restriction to `P₁` of
-the exponential coordinates `Matrix.hermitianExpDiffeomorph` on the whole cone.
+The matrix exponential restricts to *exponential coordinates* on $`P_1`: since
+$`\det(\exp X) = \exp(\operatorname{trace}(X))`, it maps the trace-free Hermitian matrices
+({forward}`Matrix.traceZeroSelfAdjoint` n 𝕜) onto $`P_1`, and with the matrix logarithm as inverse
+it is a global real diffeomorphism ({forward}`Matrix.traceZeroExpDiffeomorph`). This is the
+restriction to $`P_1` of the exponential coordinates {name}`Matrix.hermitianExpDiffeomorph` on the
+whole cone.
 
-To state or use these results, `open scoped Matrix.Norms.L2Operator` and enable
-`attribute [local instance] Matrix.l2OpNormedAlgebraReal`, as for the cone.
+To state or use these results, {lit}`open scoped Matrix.Norms.L2Operator` and enable
+{lit}`attribute [local instance] Matrix.l2OpNormedAlgebraReal` (making
+{name}`Matrix.l2OpNormedAlgebraReal` a local instance), as for the cone.
 
 ## Main declarations
 
-* `Matrix.PosDefDetOne`: the positive-definite matrices of determinant one, as a subtype of the
-  positive-definite cone.
-* `Matrix.PosDefDetOne.instChartedSpace`, `Matrix.PosDefDetOne.instIsManifold`: the analytic
-  regular-level manifold structure (the discrete one on a point for an empty index type).
-* `Matrix.PosDefDetOne.isSmoothEmbedding_subtypeVal`: the inclusion into the positive-definite cone
-  is an analytic embedding.
-* `Matrix.PosDefDetOne.contMDiff_subtypeVal_comp_iff`: a map into `P₁` is `C^k` exactly when it is
-  `C^k` into the cone.
-* `Matrix.traceZeroExpDiffeomorph`: the exponential coordinates `X ↦ exp X` on `P₁`, with inverse
-  the matrix logarithm.
-* `Matrix.PosDefDetOne.unitaryConj`: conjugation `P ↦ V P Vᴴ` by a unitary matrix, a
-  diffeomorphism of `P₁` since `det (V P Vᴴ) = det P`.
+* {forward}`Matrix.PosDefDetOne`: the positive-definite matrices of determinant one, as a subtype of
+  the positive-definite cone.
+* {forward}`Matrix.PosDefDetOne.instChartedSpace`, {forward}`Matrix.PosDefDetOne.instIsManifold`:
+  the analytic regular-level manifold structure (the discrete one on a point for an empty index
+  type).
+* {forward}`Matrix.PosDefDetOne.isSmoothEmbedding_subtypeVal`: the inclusion into the
+  positive-definite cone is an analytic embedding.
+* {forward}`Matrix.PosDefDetOne.contMDiff_subtypeVal_comp_iff`: a map into $`P_1` is $`C^k` exactly
+  when it is $`C^k` into the cone.
+* {forward}`Matrix.traceZeroExpDiffeomorph`: the exponential coordinates $`X \mapsto \exp X` on
+  $`P_1`, with inverse the matrix logarithm.
+* {forward}`Matrix.PosDefDetOne.unitaryConj`: conjugation $`P \mapsto V P V^{\mathsf{H}}` by a
+  unitary matrix, a diffeomorphism of $`P_1` since $`\det(V P V^{\mathsf{H}}) = \det P`.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts
   in Mathematics 222, Springer, 2015, Section 2.5.
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in Mathematics
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in Mathematics
   218, Springer, 2013, Corollary 5.14 (the regular level set theorem).
 -/
 
@@ -87,10 +93,10 @@ variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
 variable (n 𝕜) in
-/-- The **positive-definite matrices of determinant one**, as a subtype of the positive-definite
-cone `Matrix.posDefOpens n 𝕜`. For a nonempty index type they carry the regular-level manifold
-structure `Matrix.PosDefDetOne.instChartedSpace`; for an empty one they form a point, with the
-discrete structure. -/
+/-- The *positive-definite matrices of determinant one*, as a subtype of the positive-definite cone
+{lean}`Matrix.posDefOpens n 𝕜`. For a nonempty index type they carry the regular-level manifold
+structure {forward}`Matrix.PosDefDetOne.instChartedSpace`; for an empty one they form a point, with
+the discrete structure. -/
 abbrev PosDefDetOne : Type _ :=
   {P : posDefOpens n 𝕜 // ((P : selfAdjoint (Matrix n n 𝕜)) : Matrix n n 𝕜).det = 1}
 
@@ -99,12 +105,12 @@ namespace PosDefDetOne
 variable (n 𝕜) in
 /-- The model vector space of the positive-definite matrices of determinant one. For a nonempty
 index type its dimension is one less than the real dimension of the Hermitian matrices; for an
-empty one both dimensions are `0`. -/
+empty one both dimensions are $`0`. -/
 abbrev Model : Type :=
   Fin (Module.finrank ℝ (selfAdjoint (Matrix n n 𝕜)) - 1) → ℝ
 
-/-- The real part of the determinant on the positive-definite cone, whose level `1` is
-`PosDefDetOne`. -/
+/-- The real part of the determinant on the positive-definite cone, whose level $`1` is
+{name}`PosDefDetOne`. -/
 private def reDet (P : posDefOpens n 𝕜) : ℝ :=
   RCLike.re ((P : selfAdjoint (Matrix n n 𝕜)) : Matrix n n 𝕜).det
 
@@ -123,8 +129,9 @@ private theorem contMDiff_reDet :
     ContDiff.matrix_det fun i j ↦ (entryLinearMap ℝ 𝕜 i j).toContinuousLinearMap.contDiff
   exact (RCLike.reCLM.contDiff.comp hdet).contMDiff.comp contMDiff_coe_posDefOpens
 
-/-- For a nonempty index type, `1` is a regular value of the real part of the determinant on the
-positive-definite cone: along the ray `t ↦ eᵗ P` the determinant is `e^(t · card n) det P`. -/
+/-- For a nonempty index type, $`1` is a regular value of the real part of the determinant on the
+positive-definite cone: along the ray $`t \mapsto e^t P` the determinant is
+$`e^{t \cdot \operatorname{card} n} \det P`. -/
 private theorem isRegularValue_reDet [Nonempty n] :
     TauCeti.IsRegularValue 𝓘(ℝ, selfAdjoint (Matrix n n 𝕜)) 𝓘(ℝ, ℝ)
       (reDet (n := n) (𝕜 := 𝕜)) 1 := by
@@ -168,15 +175,16 @@ private theorem isRegularValue_reDet [Nonempty n] :
   rw [map_smul, hv]
   exact div_mul_cancel₀ y hcard
 
-/-- The properties of the chosen atlas on `PosDefDetOne`: it is an analytic manifold structure for
-which the inclusion into the cone is an analytic embedding. -/
+/-- The properties of the chosen atlas on {name}`PosDefDetOne`: it is an analytic manifold structure
+for which the inclusion into the cone is an analytic embedding. -/
 private abbrev IsEmbeddedAtlas (c : ChartedSpace (Model n 𝕜) (PosDefDetOne n 𝕜)) : Prop :=
   letI := c
   IsManifold 𝓘(ℝ, Model n 𝕜) ω (PosDefDetOne n 𝕜) ∧
     IsSmoothEmbedding 𝓘(ℝ, Model n 𝕜) 𝓘(ℝ, selfAdjoint (Matrix n n 𝕜)) ω
       (Subtype.val : PosDefDetOne n 𝕜 → posDefOpens n 𝕜)
 
-/-- For an empty index type, `PosDefDetOne` is a point, with the discrete manifold structure. -/
+/-- For an empty index type, {name}`PosDefDetOne` is a point, with the discrete manifold structure.
+-/
 private theorem exists_charts_of_isEmpty [IsEmpty n] :
     ∃ c : ChartedSpace (Model n 𝕜) (PosDefDetOne n 𝕜), IsEmbeddedAtlas c := by
   have : Subsingleton (PosDefDetOne n 𝕜) :=
@@ -194,8 +202,8 @@ private theorem exists_charts_of_isEmpty [IsEmpty n] :
         (tangentSpaceCastModel 𝓘(ℝ, Model n 𝕜) x).injective (Subsingleton.elim _ _)),
     .subtypeVal⟩
 
-/-- For a nonempty index type, `PosDefDetOne` carries the atlas of the regular level `1` of the
-real part of the determinant, for which its inclusion into the cone is an analytic embedding. -/
+/-- For a nonempty index type, {name}`PosDefDetOne` carries the atlas of the regular level $`1` of
+the real part of the determinant, for which its inclusion into the cone is an analytic embedding. -/
 private theorem exists_charts_of_nonempty [Nonempty n] :
     ∃ c : ChartedSpace (Model n 𝕜) (PosDefDetOne n 𝕜), IsEmbeddedAtlas c := by
   have hfm (P : posDefOpens n 𝕜) (_ : reDet P = 1) :
@@ -230,8 +238,8 @@ private theorem exists_charts_of_nonempty [Nonempty n] :
   exact TauCeti.isSmoothEmbedding_comp_isLocalDiffeomorph d.isLocalDiffeomorph
     d.toHomeomorph.isEmbedding hLemb
 
-/-- The regular-level manifold structure on `PosDefDetOne`, with the analytic embedding into the
-cone; for an empty index type, the discrete structure on a point. -/
+/-- The regular-level manifold structure on {name}`PosDefDetOne`, with the analytic embedding into
+the cone; for an empty index type, the discrete structure on a point. -/
 private theorem exists_charts :
     ∃ c : ChartedSpace (Model n 𝕜) (PosDefDetOne n 𝕜), IsEmbeddedAtlas c := by
   cases isEmpty_or_nonempty n
@@ -240,8 +248,9 @@ private theorem exists_charts :
 
 /-- The analytic atlas on the positive-definite matrices of determinant one, chosen
 nonconstructively: for a nonempty index type, among the atlases of a regular level; for an empty
-one, the discrete atlas on a point. Its public properties are `Matrix.PosDefDetOne.instIsManifold`
-and `Matrix.PosDefDetOne.isSmoothEmbedding_subtypeVal`; individual charts are not specified. -/
+one, the discrete atlas on a point. Its public properties are
+{forward}`Matrix.PosDefDetOne.instIsManifold` and
+{forward}`Matrix.PosDefDetOne.isSmoothEmbedding_subtypeVal`; individual charts are not specified. -/
 @[instance_reducible]
 instance instChartedSpace : ChartedSpace (Model n 𝕜) (PosDefDetOne n 𝕜) :=
   -- The private witness cannot be unfolded in exported data. Proof irrelevance identifies this
@@ -279,8 +288,8 @@ theorem contMDiff_coe {k : ℕ∞ω} :
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A map into the positive-definite matrices of determinant one is `C^k` exactly when it is
-`C^k` as a map into the positive-definite cone. -/
+/-- A map into the positive-definite matrices of determinant one is $`C^k` exactly when it is
+$`C^k` as a map into the positive-definite cone. -/
 theorem contMDiff_subtypeVal_comp_iff {k : ℕ∞ω} {f : M → PosDefDetOne n 𝕜} :
     ContMDiff I 𝓘(ℝ, selfAdjoint (Matrix n n 𝕜)) k (Subtype.val ∘ f) ↔
       ContMDiff I 𝓘(ℝ, Model n 𝕜) k f := by
@@ -292,11 +301,11 @@ end PosDefDetOne
 /-! ### Exponential coordinates -/
 
 variable (n 𝕜) in
-/-- **Exponential coordinates on the positive-definite matrices of determinant one**: the matrix
+/-- *Exponential coordinates on the positive-definite matrices of determinant one*: the matrix
 exponential is a global real diffeomorphism from the trace-free Hermitian matrices (symmetric
-matrices over `ℝ`) onto the positive-definite matrices of determinant one, with inverse the matrix
-logarithm. It is the restriction of `Matrix.hermitianExpDiffeomorph`; the regularity order `k` can
-be arbitrary, including analytic. -/
+matrices over $`\mathbb{R}`) onto the positive-definite matrices of determinant one, with inverse
+the matrix logarithm. It is the restriction of {name}`Matrix.hermitianExpDiffeomorph`; the
+regularity order {lean}`k` can be arbitrary, including analytic. -/
 def traceZeroExpDiffeomorph (k : ℕ∞ω) :
     traceZeroSelfAdjoint n 𝕜 ≃ₘ^k⟮𝓘(ℝ, traceZeroSelfAdjoint n 𝕜),
       𝓘(ℝ, PosDefDetOne.Model n 𝕜)⟯ PosDefDetOne n 𝕜 where
@@ -338,11 +347,13 @@ theorem coe_traceZeroExpDiffeomorph_symm_apply (k : ℕ∞ω) (P : PosDefDetOne 
 namespace PosDefDetOne
 
 variable (n 𝕜) in
-/-- **Unitary conjugation of the positive-definite matrices of determinant one**: for a unitary
-matrix `V` (an orthogonal matrix when `𝕜 = ℝ`), `P ↦ V P Vᴴ` is a diffeomorphism of the
-positive-definite matrices of determinant one onto themselves, whose inverse is conjugation by `Vᴴ`.
-It is the restriction of the conjugation `Matrix.posDefUnitaryConj` of the positive-definite cone,
-since `det (V P Vᴴ) = det P`. The regularity order `k` can be arbitrary, including analytic. -/
+/-- *Unitary conjugation of the positive-definite matrices of determinant one*: for a unitary matrix
+{lean}`V` (an orthogonal matrix when $`\mathbb{k} = \mathbb{R}`), $`P \mapsto V P V^{\mathsf{H}}` is
+a diffeomorphism of the positive-definite matrices of determinant one onto themselves, whose inverse
+is conjugation by $`V^{\mathsf{H}}`. It is the restriction of the conjugation
+{name}`Matrix.posDefUnitaryConj` of the positive-definite cone, since
+$`\det(V P V^{\mathsf{H}}) = \det P`. The regularity order {lean}`k` can be arbitrary, including
+analytic. -/
 def unitaryConj (k : ℕ∞ω) (V : unitaryGroup n 𝕜) :
     PosDefDetOne n 𝕜 ≃ₘ^k⟮𝓘(ℝ, Model n 𝕜), 𝓘(ℝ, Model n 𝕜)⟯ PosDefDetOne n 𝕜 where
   toEquiv := (posDefUnitaryConj n 𝕜 k V).toEquiv.subtypeEquiv fun P ↦ by
@@ -359,7 +370,7 @@ positive-definite cone. -/
 theorem coe_unitaryConj_apply (k : ℕ∞ω) (V : unitaryGroup n 𝕜) (P : PosDefDetOne n 𝕜) :
     (unitaryConj n 𝕜 k V P : posDefOpens n 𝕜) = posDefUnitaryConj n 𝕜 k V P := (rfl)
 
-/-- The inverse of conjugation by `V` is conjugation by `Vᴴ`. -/
+/-- The inverse of conjugation by {lean}`V` is conjugation by $`V^{\mathsf{H}}`. -/
 @[simp]
 theorem unitaryConj_symm_apply (k : ℕ∞ω) (V : unitaryGroup n 𝕜) (P : PosDefDetOne n 𝕜) :
     (unitaryConj n 𝕜 k V).symm P = unitaryConj n 𝕜 k (star V) P :=
@@ -370,8 +381,8 @@ theorem unitaryConj_symm_apply (k : ℕ∞ω) (V : unitaryGroup n 𝕜) (P : Pos
 theorem unitaryConj_one_apply (k : ℕ∞ω) (P : PosDefDetOne n 𝕜) : unitaryConj n 𝕜 k 1 P = P :=
   Subtype.ext (posDefUnitaryConj_one_apply k P.val)
 
-/-- Conjugation is an action of the unitary group: conjugating by `V V'` is conjugating by `V'` and
-then by `V`. -/
+/-- Conjugation is an action of the unitary group: conjugating by {lean}`V * V'` is conjugating by
+{lean}`V'` and then by {lean}`V`. -/
 theorem unitaryConj_mul_apply (k : ℕ∞ω) (V V' : unitaryGroup n 𝕜) (P : PosDefDetOne n 𝕜) :
     unitaryConj n 𝕜 k (V * V') P = unitaryConj n 𝕜 k V (unitaryConj n 𝕜 k V' P) :=
   Subtype.ext (posDefUnitaryConj_mul_apply k V V' P.val)

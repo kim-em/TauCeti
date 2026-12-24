@@ -9,6 +9,8 @@ public import Mathlib.Topology.IsLocalHomeomorph
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Local inverses of local diffeomorphisms
 
@@ -29,7 +31,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E X : Type*} [TopologicalSpace E] [ChartedSpace HE E] [TopologicalSpace X] [ChartedSpace HB X]
   {n : ℕ∞ω}
 
-/-- If a map is a `C^n` local diffeomorphism, each of its chosen local inverses is `C^n` on
+/-- If a map is a $`C^n` local diffeomorphism, each of its chosen local inverses is $`C^n` on
 its source. -/
 theorem contMDiffOn_localInverseAt {p : E → X}
     (hp : IsLocalHomeomorph p) (hpd : IsLocalDiffeomorph IE IB n p) (e : E) :
@@ -37,7 +39,7 @@ theorem contMDiffOn_localInverseAt {p : E → X}
   (hpd.comp_contMDiffOn_iff (hp.localInverseAt e).continuousOn).1 <|
     contMDiffOn_id.congr fun _ hx ↦ hp.apply_localInverseAt_of_mem hx
 
-/-- Each chosen local inverse of a `C^n` local diffeomorphism is a local diffeomorphism at
+/-- Each chosen local inverse of a $`C^n` local diffeomorphism is a local diffeomorphism at
 every point of its source. -/
 theorem isLocalDiffeomorphAt_localInverseAt {p : E → X}
     (hp : IsLocalHomeomorph p) (hpd : IsLocalDiffeomorph IE IB n p) (e : E) {x : X}

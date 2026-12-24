@@ -8,27 +8,30 @@ module
 public import Mathlib.Topology.Covering.Basic
 public import Mathlib.Topology.Homotopy.Lifting
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of sections of covering trivializations
 
-If a bundle projection is a `C^n` local diffeomorphism, every inverse branch of any topological
-trivialization is `C^n` on its base set. In particular, a topological covering which is a
-`C^n` local diffeomorphism has `C^n` local sections on the same evenly covered neighborhoods;
-there is no need to shrink the neighborhood separately for each sheet. When `n = ∞`, these
+If a bundle projection is a $`C^n` local diffeomorphism, every inverse branch of any topological
+trivialization is $`C^n` on its base set. In particular, a topological covering which is a
+$`C^n` local diffeomorphism has $`C^n` local sections on the same evenly covered neighborhoods;
+there is no need to shrink the neighborhood separately for each sheet. When $`n = \infty`, these
 sections are smooth.
 
 For an individual trivialization, local invertibility is needed only on its source.
 No manifold structure on the fiber of the trivialization is required.
 
-Maps lift through such coverings with the same regularity: a `C^n` map from a simply connected,
-locally path-connected manifold has a `C^n` lift through every point of the fibre over the image
-of a base point (`IsCoveringMap.exists_contMDiff_lift`). The continuous lift is the topological
-one, and composing with the local inverses of the covering shows it is `C^n`.
+Maps lift through such coverings with the same regularity: a $`C^n` map from a simply connected,
+locally path-connected manifold has a $`C^n` lift through every point of the fibre over the image of
+a base point ({forward}`IsCoveringMap.exists_contMDiff_lift`). The continuous lift is the
+topological one, and composing with the local inverses of the covering shows it is $`C^n`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 4, smooth coverings.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 4, smooth coverings.
 -/
 
 public section
@@ -47,7 +50,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace B] [ChartedSpace G B] [TopologicalSpace A]
   {p : M → B} {n : ℕ∞ω}
 
-/-- Every inverse branch of a topological trivialization of a local diffeomorphism is `C^n`
+/-- Every inverse branch of a topological trivialization of a local diffeomorphism is $`C^n`
 on the entire base set of the trivialization. -/
 theorem contMDiffOn_symm_prodMk_left (e : Trivialization A p)
     (hp : IsLocalDiffeomorphOn I J n p e.source) (a : A) :
@@ -70,9 +73,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M B : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [TopologicalSpace B] [ChartedSpace G B] {p : M → B} {n : ℕ∞ω}
 
-/-- A covering which is a `C^n` local diffeomorphism admits evenly covered neighborhoods with
-`C^n` sections, labeled by their values in the fiber at the center. When `n = ∞`, these sections
-are smooth. -/
+/-- A covering which is a $`C^n` local diffeomorphism admits evenly covered neighborhoods with
+$`C^n` sections, labeled by their values in the fiber at the center. When $`n = \infty`, these
+sections are smooth. -/
 theorem exists_trivialization_contMDiffOn_symm (hcover : IsCoveringMap p)
     (hp : IsLocalDiffeomorph I J n p) {y : B} (hy : y ∈ range p) :
     ∃ t : Bundle.Trivialization (p ⁻¹' {y}) p,
@@ -94,9 +97,10 @@ theorem exists_trivialization_contMDiffOn_symm (hcover : IsCoveringMap p)
   have hlabel : (t a).2 = ⟨a, rfl⟩ := h.toTrivialization_apply
   simpa only [hlabel] using t.symm_apply_mk_proj (t.mem_source.mpr hy)
 
-/-- **Smooth lifts through a covering.** Let `p` be a covering map which is a `C^n` local
-diffeomorphism. A `C^n` map `f` from a simply connected, locally path-connected manifold `N` lifts
-through `p` to a `C^n` map `g`, through any prescribed point `x₀` of the fibre over `f y₀`. -/
+/-- *Smooth lifts through a covering.* Let {lean}`p` be a covering map which is a $`C^n` local
+diffeomorphism. A $`C^n` map {lean}`f` from a simply connected, locally path-connected manifold
+{lean}`N` lifts through {lean}`p` to a $`C^n` map $`g`, through any prescribed point {lean}`x₀` of
+the fibre over {lean}`f y₀`. -/
 theorem exists_contMDiff_lift {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
     [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] [SimplyConnectedSpace N] [LocallyPathConnectedSpace N]

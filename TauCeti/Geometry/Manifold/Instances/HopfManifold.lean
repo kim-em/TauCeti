@@ -19,72 +19,83 @@ import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import Mathlib.Topology.Instances.ZMultiples
 import TauCeti.Analysis.Normed.Field.ZPowers
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hopf manifolds
 
-For a unit `c` of a nontrivially normed field `𝕜` and a normed space `E` over `𝕜`, the
-**Hopf manifold** `TauCeti.HopfManifold E c` is the orbit space of the nonzero vectors of `E` under
-the group `⟨c⟩ = Subgroup.zpowers c` of dilations `v ↦ cᵏ v`, `k ∈ ℤ`. The group acts through
-Mathlib's action of `𝕜ˣ` on nonzero vectors, by analytic maps
-(`TauCeti.instContMDiffConstSMulNonZero` and `SetLike.contMDiffConstSMul`) and freely
-(`Units.isCancelSMul_nonZero`).
+For a unit $`c` of a nontrivially normed field $`\mathbb{k}` and a normed space $`E` over
+$`\mathbb{k}`, the *Hopf manifold* {forward}`TauCeti.HopfManifold` $`E` $`c` is the orbit space of
+the nonzero vectors of $`E` under the group $`\langle c\rangle`, that is {name}`Subgroup.zpowers`
+$`c`, of dilations $`v \mapsto c^k v`, $`k \in \mathbb{Z}`. The group acts through Mathlib's action
+of $`\mathbb{k}^x` on nonzero vectors, by analytic maps
+({name}`TauCeti.instContMDiffConstSMulNonZero` and {name}`SetLike.contMDiffConstSMul`) and freely
+({name}`Units.isCancelSMul_nonZero`).
 
-When `‖c‖ ≠ 1` the action is properly discontinuous
-(`TauCeti.HopfManifold.instProperlyDiscontinuousSMul`): `log ‖cᵏ v‖ - log ‖v‖ = k log ‖c‖`, so
-only finitely many dilations move a compact set of nonzero vectors to meet another one. Hence, for
-nontrivial locally compact `E`, `MulAction.instIsManifoldQuotient` makes the Hopf manifold a
-Hausdorff analytic manifold modelled on `E`, with the orbit projection `TauCeti.HopfManifold.mk`
-an analytic local diffeomorphism. If `E` is proper, for instance finite-dimensional over `ℝ` or
-`ℂ`, the Hopf manifold is compact: every orbit meets the closed annulus `1 ≤ ‖v‖ ≤ ‖c‖` when
-`1 < ‖c‖` (`Units.exists_zpow_smul_mem_annulus`).
+When $`\|c\| \ne 1` the action is properly discontinuous
+({forward}`TauCeti.HopfManifold.instProperlyDiscontinuousSMul`):
+$`\log \|c^k v\| - \log \|v\| = k \log \|c\|`, so only finitely many dilations move a compact set of
+nonzero vectors to meet another one. Hence, for nontrivial locally compact $`E`,
+{name}`MulAction.instIsManifoldQuotient` makes the Hopf manifold a Hausdorff analytic manifold
+modelled on $`E`, with the orbit projection {forward}`TauCeti.HopfManifold.mk` an analytic local
+diffeomorphism. If $`E` is proper, for instance finite-dimensional over $`\mathbb{R}` or
+$`\mathbb{C}`, the Hopf manifold is compact: every orbit meets the closed annulus
+$`1 \le \|v\| \le \|c\|` when $`1 < \|c\|` ({name}`Units.exists_zpow_smul_mem_annulus`).
 
-The hypothesis `‖c‖ ≠ 1` cannot be dropped. If `‖c‖ = 1` the dilations preserve the norm, which
-then descends to an unbounded continuous function on the quotient, so the quotient is not compact;
-if moreover `c` has infinite order, such as `c = exp i` in `ℂ`, the action is not properly
-discontinuous. The hypothesis is supplied to instance search as `Fact (‖(c : 𝕜)‖ ≠ 1)`.
+The hypothesis $`\|c\| \ne 1` cannot be dropped. If $`\|c\| = 1` the dilations preserve the norm,
+which then descends to an unbounded continuous function on the quotient, so the quotient is not
+compact; if moreover $`c` has infinite order, such as $`c = \exp i` in $`\mathbb{C}`, the action is
+not properly discontinuous. The hypothesis is supplied to instance search as a {name}`Fact` instance
+for $`\|(c : \mathbb{k})\| \ne 1`.
 
-For a real dilation factor `r > 1`, polar coordinates `[v] ↦ (log ‖v‖ mod log r, v / ‖v‖)`
-identify the Hopf manifold of a proper real or complex normed space `E` with the product of the
-circle `ℝ / (log r) ℤ` and the unit sphere of `E`
-(`TauCeti.HopfManifold.homeomorphAddCircleProdSphere`). Over `𝕜 = ℂ` the Hopf manifold of a
-nontrivial `E` is connected. So with `E = ℂⁿ` and `‖c‖ ≠ 1` it is a compact connected complex
-manifold of dimension `n`, and for a real factor `c = r > 1` it is homeomorphic to `S¹ × S²ⁿ⁻¹`.
-For other `c` this homeomorphism is not proved here.
+For a real dilation factor $`r > 1`, polar coordinates
+$`[v] \mapsto (\log \|v\| \bmod \log r, v / \|v\|)` identify the Hopf manifold of a proper real or
+complex normed space $`E` with the product of the circle $`\mathbb{R} / (\log r) \mathbb{Z}` and the
+unit sphere of $`E` ({forward}`TauCeti.HopfManifold.homeomorphAddCircleProdSphere`). Over
+$`\mathbb{k} = \mathbb{C}` the Hopf manifold of a nontrivial $`E` is connected. So with
+$`E = \mathbb{C}^n` and $`\|c\| \ne 1` it is a compact connected complex manifold of dimension $`n`,
+and for a real factor $`c = r > 1` it is homeomorphic to $`S^1 \times S^{2n-1}`. For other $`c` this
+homeomorphism is not proved here.
 
-The **primary Hopf surface** `TauCeti.HopfSurface` is the case `E = ℂ²`, `c = 2`. It is the
-standard example of a compact complex surface that is not Kähler: its first Betti number `1` is
-odd, and its Hodge numbers `h^(1,0) = 0` and `h^(0,1) = 1` differ. This file constructs the surface
-and its topology; those cohomological invariants are not computed here.
+The *primary Hopf surface* {forward}`TauCeti.HopfSurface` is the case $`E = \mathbb{C}^2`, $`c = 2`.
+It is the standard example of a compact complex surface that is not Kähler: its first Betti number
+$`1` is odd, and its Hodge numbers $`h^{1,0} = 0` and $`h^{0,1} = 1` differ. This file constructs
+the surface and its topology; those cohomological invariants are not computed here.
 
 ## Main definitions
 
-* `TauCeti.HopfManifold E c`: the orbit space of the nonzero vectors of `E` under `⟨c⟩`.
-* `TauCeti.HopfManifold.mk`: the orbit projection.
-* `TauCeti.HopfManifold.homeomorphAddCircleProdSphere`: for a real dilation factor `r > 1`, the
-  homeomorphism with the product of a circle and the unit sphere.
-* `TauCeti.HopfSurface`: the primary Hopf surface `(ℂ² ∖ {0}) / (z ↦ 2z)`.
+* {forward}`TauCeti.HopfManifold` $`E` $`c`: the orbit space of the nonzero vectors of $`E` under
+  $`\langle c\rangle`.
+* {forward}`TauCeti.HopfManifold.mk`: the orbit projection.
+* {forward}`TauCeti.HopfManifold.homeomorphAddCircleProdSphere`: for a real dilation factor
+  $`r > 1`, the homeomorphism with the product of a circle and the unit sphere.
+* {forward}`TauCeti.HopfSurface`: the primary Hopf surface
+  $`(\mathbb{C}^2 \setminus \{0\}) / (z \mapsto 2z)`.
 
 ## Main results
 
-* `TauCeti.HopfManifold.instProperlyDiscontinuousSMul`: for `‖c‖ ≠ 1` the dilations act properly
-  discontinuously on the nonzero vectors.
-* `TauCeti.HopfManifold.mk_eq_mk_iff`: two nonzero vectors have the same image exactly when they
-  differ by a power of `c`.
-* `TauCeti.HopfManifold.isLocalDiffeomorph_mk`, `TauCeti.HopfManifold.mdifferentiable_mk`: the
-  orbit projection is an analytic local diffeomorphism; over `ℂ` it is a local biholomorphism.
-* `TauCeti.HopfManifold.instCompactSpace`: for proper `E` the Hopf manifold is compact.
-* `TauCeti.HopfManifold.instConnectedSpace`: over `ℂ` it is connected.
-* `TauCeti.HopfSurface.homeomorphAddCircleProdSphere`: the primary Hopf surface is homeomorphic
-  to `S¹ × S³`.
+* {forward}`TauCeti.HopfManifold.instProperlyDiscontinuousSMul`: for $`\|c\| \ne 1` the dilations
+  act properly discontinuously on the nonzero vectors.
+* {forward}`TauCeti.HopfManifold.mk_eq_mk_iff`: two nonzero vectors have the same image exactly when
+  they differ by a power of $`c`.
+* {forward}`TauCeti.HopfManifold.isLocalDiffeomorph_mk`,
+  {forward}`TauCeti.HopfManifold.mdifferentiable_mk`: the orbit projection is an analytic local
+  diffeomorphism; over $`\mathbb{C}` it is a local biholomorphism.
+* {forward}`TauCeti.HopfManifold.instCompactSpace`: for proper $`E` the Hopf manifold is compact.
+* {forward}`TauCeti.HopfManifold.instConnectedSpace`: over $`\mathbb{C}` it is connected.
+* {forward}`TauCeti.HopfSurface.homeomorphAddCircleProdSphere`: the primary Hopf surface is
+  homeomorphic to $`S^1 \times S^3`.
 
 ## References
 
-* H. Hopf, *Zur Topologie der komplexen Mannigfaltigkeiten*, Studies and Essays presented to
+* H. Hopf, _Zur Topologie der komplexen Mannigfaltigkeiten_, Studies and Essays presented to
   R. Courant, Interscience, 1948, 167–185.
-* D. Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Example 2.1.4 (the Hopf
-  manifold `(ℂⁿ ∖ {0}) / ℤ` as a compact complex manifold diffeomorphic to `S¹ × S²ⁿ⁻¹`).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, (4.7) (the Hopf
+* D. Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Example 2.1.4 (the Hopf
+  manifold $`(\mathbb{C}^n \setminus \{0\}) / \mathbb{Z}` as a compact complex manifold
+  diffeomorphic to $`S^1 \times S^{2n-1}`).
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, (4.7) (the Hopf
   surface is not Kähler).
 -/
 
@@ -99,10 +110,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E]
 
 variable (E) in
-/-- The **Hopf manifold** of `E` and a unit `c` of `𝕜`: the orbit space of the nonzero vectors
-of `E` under the group `⟨c⟩ = Subgroup.zpowers c` of dilations `v ↦ cᵏ v`. For `‖c‖ ≠ 1` and
-nontrivial locally compact `E` it is an analytic manifold modelled on `E`; for `E = ℂⁿ` it is a
-compact complex manifold. -/
+/-- The *Hopf manifold* of {lean}`E` and a unit {lean}`c` of {lean}`𝕜`: the orbit space of the
+nonzero vectors of {lean}`E` under the group $`\langle c\rangle`, that is {name}`Subgroup.zpowers`
+$`c`, of dilations $`v \mapsto c^k v`. For $`\|c\| \ne 1` and nontrivial locally compact {lean}`E`
+it is an analytic manifold modelled on {lean}`E`; for $`E = \mathbb{C}^n` it is a compact complex
+manifold. -/
 abbrev HopfManifold (c : 𝕜ˣ) : Type _ :=
   MulAction.orbitRel.Quotient (Subgroup.zpowers c) {v : E // v ≠ 0}
 
@@ -110,8 +122,8 @@ namespace HopfManifold
 
 variable {c : 𝕜ˣ}
 
-/-- For `‖c‖ ≠ 1` the powers of `c` act properly discontinuously on the nonzero vectors: only
-finitely many of them move a compact set of nonzero vectors to meet another compact set. -/
+/-- For $`\|c\| \ne 1` the powers of {lean}`c` act properly discontinuously on the nonzero vectors:
+only finitely many of them move a compact set of nonzero vectors to meet another compact set. -/
 instance instProperlyDiscontinuousSMul [Fact (‖(c : 𝕜)‖ ≠ 1)] :
     ProperlyDiscontinuousSMul (Subgroup.zpowers c) {v : E // v ≠ 0} where
   finite_disjoint_inter_image {K L} hK hL := by
@@ -145,14 +157,14 @@ instance instProperlyDiscontinuousSMul [Fact (‖(c : 𝕜)‖ ≠ 1)] :
     simpa using hCk
 
 variable (E c) in
-/-- The orbit projection from the nonzero vectors of `E` onto the Hopf manifold. -/
+/-- The orbit projection from the nonzero vectors of {lean}`E` onto the Hopf manifold. -/
 abbrev mk : {v : E // v ≠ 0} → HopfManifold E c := Quotient.mk _
 
 /-- Every point of the Hopf manifold is the image of a nonzero vector. -/
 theorem mk_surjective : Function.Surjective (mk E c) := Quotient.mk_surjective
 
 /-- Two nonzero vectors have the same image in the Hopf manifold exactly when they differ by a
-power of `c`. -/
+power of {lean}`c`. -/
 theorem mk_eq_mk_iff {v w : {v : E // v ≠ 0}} : mk E c v = mk E c w ↔ ∃ k : ℤ, c ^ k • w = v := by
   rw [mk, Quotient.eq, MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
   constructor
@@ -162,13 +174,13 @@ theorem mk_eq_mk_iff {v w : {v : E // v ≠ 0}} : mk E c v = mk E c w ↔ ∃ k 
   · rintro ⟨k, rfl⟩
     exact ⟨⟨c ^ k, zpow_mem (Subgroup.mem_zpowers c) k⟩, rfl⟩
 
-/-- Dilating a nonzero vector by a power of `c` does not change its image in the Hopf
+/-- Dilating a nonzero vector by a power of {lean}`c` does not change its image in the Hopf
 manifold. -/
 @[simp]
 theorem mk_zpow_smul (k : ℤ) (v : {v : E // v ≠ 0}) : mk E c (c ^ k • v) = mk E c v :=
   mk_eq_mk_iff.mpr ⟨k, rfl⟩
 
-/-- Dilating a nonzero vector by `c` does not change its image in the Hopf manifold. -/
+/-- Dilating a nonzero vector by {lean}`c` does not change its image in the Hopf manifold. -/
 @[simp]
 theorem mk_smul (v : {v : E // v ≠ 0}) : mk E c (c • v) = mk E c v := by
   simpa using mk_zpow_smul (c := c) 1 v
@@ -183,7 +195,8 @@ variable [Nontrivial E] [LocallyCompactSpace E] [Fact (‖(c : 𝕜)‖ ≠ 1)]
 theorem isLocalDiffeomorph_mk {n : ℕ∞ω} : IsLocalDiffeomorph 𝓘(𝕜, E) 𝓘(𝕜, E) n (mk E c) :=
   isLocalDiffeomorph_quotientMk
 
-/-- The orbit projection onto the Hopf manifold is differentiable; over `ℂ` it is holomorphic. -/
+/-- The orbit projection onto the Hopf manifold is differentiable; over $`\mathbb{C}` it is
+holomorphic. -/
 theorem mdifferentiable_mk : MDifferentiable 𝓘(𝕜, E) 𝓘(𝕜, E) (mk E c) :=
   (isLocalDiffeomorph_mk (n := 1)).contMDiff.mdifferentiable one_ne_zero
 
@@ -194,8 +207,8 @@ instance instSecondCountableTopology [SecondCountableTopology E] :
   ContinuousConstSMul.secondCountableTopology
 
 omit [Nontrivial E] [LocallyCompactSpace E] in
-/-- For proper `E`, for instance finite-dimensional `E` over `ℝ` or `ℂ`, the Hopf manifold is
-compact: it is the image of a closed annulus. -/
+/-- For proper {lean}`E`, for instance finite-dimensional {lean}`E` over $`\mathbb{R}` or
+$`\mathbb{C}`, the Hopf manifold is compact: it is the image of a closed annulus. -/
 instance instCompactSpace [ProperSpace E] : CompactSpace (HopfManifold E c) := by
   obtain ⟨d, hd, hdc⟩ := exists_one_lt_norm_zpowers_eq (Fact.out : ‖(c : 𝕜)‖ ≠ 1)
   let A : Set {v : E // v ≠ 0} := {v | 1 ≤ ‖(v : E)‖ ∧ ‖(v : E)‖ ≤ ‖(d : 𝕜)‖}
@@ -230,17 +243,18 @@ section Polar
 
 /-! ### Polar coordinates for a real dilation factor
 
-For a real dilation factor `r > 1`, a nonzero vector `v` is determined by its direction
-`v / ‖v‖` and the logarithm of its norm, and the dilation by `r` only translates `log ‖v‖` by
-`log r`. So the Hopf manifold is the product of the circle `ℝ / (log r) ℤ` and the unit sphere.
-Here `𝕜` is a normed `ℝ`-algebra, such as `ℝ` or `ℂ`, and `c` is the image of `r` in `𝕜`. -/
+For a real dilation factor $`r > 1`, a nonzero vector $`v` is determined by its direction
+$`v / \|v\|` and the logarithm of its norm, and the dilation by $`r` only translates $`\log \|v\|`
+by $`\log r`. So the Hopf manifold is the product of the circle $`\mathbb{R} / (\log r) \mathbb{Z}`
+and the unit sphere. Here $`\mathbb{k}` is a normed $`\mathbb{R}`-algebra, such as $`\mathbb{R}` or
+$`\mathbb{C}`, and $`c` is the image of $`r` in $`\mathbb{k}`. -/
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] {c : 𝕜ˣ}
   {r : ℝ}
 
-/-- The polar coordinates `(log ‖v‖ mod log r, v / ‖v‖)` of a nonzero vector, read off from
-Mathlib's polar homeomorphism `homeomorphUnitSphereProd`. -/
+/-- The polar coordinates $`(\log \|v\| \bmod \log r, v / \|v\|)` of a nonzero vector, read off from
+Mathlib's polar homeomorphism {name}`homeomorphUnitSphereProd`. -/
 private def polar (r : ℝ) (v : {v : E // v ≠ 0}) : AddCircle (Real.log r) × sphere (0 : E) 1 :=
   let p := homeomorphUnitSphereProd E ⟨v, v.property⟩
   ((Real.log p.2 : AddCircle (Real.log r)), p.1)
@@ -306,10 +320,11 @@ private theorem surjective_polar : Function.Surjective (polar (E := E) r) := by
 
 variable [ProperSpace E]
 
-/-- For a real dilation factor `r > 1`, the Hopf manifold of a proper space `E`, such as a
+/-- For a real dilation factor $`r > 1`, the Hopf manifold of a proper space {lean}`E`, such as a
 finite-dimensional real or complex space, is homeomorphic to the product of the circle
-`ℝ / (log r) ℤ` and the unit sphere of `E`, by `[v] ↦ (log ‖v‖ mod log r, v / ‖v‖)`. For
-`E = ℂⁿ` this is `S¹ × S²ⁿ⁻¹`. -/
+$`\mathbb{R} / (\log r) \mathbb{Z}` and the unit sphere of {lean}`E`, by
+$`[v] \mapsto (\log \|v\| \bmod \log r, v / \|v\|)`. For $`E = \mathbb{C}^n` this is
+$`S^1 \times S^{2n-1}`. -/
 def homeomorphAddCircleProdSphere (hr : 1 < r) (hc : (c : 𝕜) = algebraMap ℝ 𝕜 r) :
     HopfManifold E c ≃ₜ AddCircle (Real.log r) × sphere (0 : E) 1 :=
   haveI : Fact (‖(c : 𝕜)‖ ≠ 1) :=
@@ -328,29 +343,29 @@ def homeomorphAddCircleProdSphere (hr : 1 < r) (hc : (c : 𝕜) = algebraMap ℝ
   Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective f hf)
     (continuous_quot_lift _ continuous_polar)
 
-/-- The homeomorphism sends `[v]` to the polar coordinates of `v`. This holds by definition:
-`Continuous.homeoOfEquivCompactToT2` and `Equiv.ofBijective` apply the underlying function, and
-`Quotient.lift` computes on a class. -/
+/-- The homeomorphism sends $`[v]` to the polar coordinates of {lean}`v`. This holds by definition:
+{name}`Continuous.homeoOfEquivCompactToT2` and {name}`Equiv.ofBijective` apply the underlying
+function, and {name}`Quotient.lift` computes on a class. -/
 private theorem homeomorphAddCircleProdSphere_mk (hr : 1 < r)
     (hc : (c : 𝕜) = algebraMap ℝ 𝕜 r) (v : {v : E // v ≠ 0}) :
     homeomorphAddCircleProdSphere hr hc (mk E c v) = polar r v :=
   rfl
 
-/-- The circle coordinate of the image of `[v]` is `log ‖v‖`. -/
+/-- The circle coordinate of the image of $`[v]` is $`\log \|v\|`. -/
 @[simp]
 theorem homeomorphAddCircleProdSphere_mk_fst (hr : 1 < r) (hc : (c : 𝕜) = algebraMap ℝ 𝕜 r)
     (v : {v : E // v ≠ 0}) :
     (homeomorphAddCircleProdSphere hr hc (mk E c v)).1 = (Real.log ‖(v : E)‖ : AddCircle _) := by
   rw [homeomorphAddCircleProdSphere_mk, polar_fst]
 
-/-- The sphere coordinate of the image of `[v]` is `v / ‖v‖`. -/
+/-- The sphere coordinate of the image of $`[v]` is $`v / \|v\|`. -/
 @[simp]
 theorem coe_homeomorphAddCircleProdSphere_mk_snd (hr : 1 < r) (hc : (c : 𝕜) = algebraMap ℝ 𝕜 r)
     (v : {v : E // v ≠ 0}) :
     ((homeomorphAddCircleProdSphere hr hc (mk E c v)).2 : E) = ‖(v : E)‖⁻¹ • (v : E) := by
   rw [homeomorphAddCircleProdSphere_mk, coe_polar_snd]
 
-/-- The inverse polar map sends `(t mod log r, u)` to the class of `exp t • u`. -/
+/-- The inverse polar map sends $`(t \bmod \log r, u)` to the class of $`\exp t \cdot u`. -/
 @[simp]
 theorem homeomorphAddCircleProdSphere_symm_apply (hr : 1 < r)
     (hc : (c : 𝕜) = algebraMap ℝ 𝕜 r) (t : ℝ) (u : sphere (0 : E) 1) :
@@ -370,23 +385,25 @@ end Polar
 
 end HopfManifold
 
-/-- The **primary Hopf surface** `(ℂ² ∖ {0}) / (z ↦ 2z)`, the Hopf manifold of
-`EuclideanSpace ℂ (Fin 2)` and the dilation by `2`. It is a compact connected complex surface,
-homeomorphic to `S¹ × S³` (`TauCeti.HopfSurface.homeomorphAddCircleProdSphere`). -/
+/-- The *primary Hopf surface* $`(\mathbb{C}^2 \setminus \{0\}) / (z \mapsto 2z)`, the Hopf manifold
+of {lean}`EuclideanSpace ℂ (Fin 2)` and the dilation by $`2`. It is a compact connected complex
+surface, homeomorphic to $`S^1 \times S^3`
+({forward}`TauCeti.HopfSurface.homeomorphAddCircleProdSphere`). -/
 abbrev HopfSurface : Type :=
   HopfManifold (EuclideanSpace ℂ (Fin 2)) (Units.mk0 (2 : ℂ) two_ne_zero)
 
-/-- The dilation factor `2` of the primary Hopf surface does not have norm one. -/
+/-- The dilation factor $`2` of the primary Hopf surface does not have norm one. -/
 instance HopfSurface.instFactNormNeOne : Fact (‖((Units.mk0 (2 : ℂ) two_ne_zero : ℂˣ) : ℂ)‖ ≠ 1) :=
   ⟨by norm_num⟩
 
-/-- The primary Hopf surface is homeomorphic to `S¹ × S³`, the product of the circle
-`ℝ / (log 2) ℤ` and the unit sphere of `ℂ²`, by `[z] ↦ (log ‖z‖ mod log 2, z / ‖z‖)`. -/
+/-- The primary Hopf surface is homeomorphic to $`S^1 \times S^3`, the product of the circle
+$`\mathbb{R} / (\log 2) \mathbb{Z}` and the unit sphere of $`\mathbb{C}^2`, by
+$`[z] \mapsto (\log \|z\| \bmod \log 2, z / \|z\|)`. -/
 def HopfSurface.homeomorphAddCircleProdSphere :
     HopfSurface ≃ₜ AddCircle (Real.log 2) × sphere (0 : EuclideanSpace ℂ (Fin 2)) 1 :=
   HopfManifold.homeomorphAddCircleProdSphere one_lt_two (by simp [map_ofNat])
 
-/-- The circle coordinate of the image of `[z]` in `S¹ × S³` is `log ‖z‖`. -/
+/-- The circle coordinate of the image of $`[z]` in $`S^1 \times S^3` is $`\log \|z\|`. -/
 @[simp]
 theorem HopfSurface.homeomorphAddCircleProdSphere_mk_fst
     (v : {v : EuclideanSpace ℂ (Fin 2) // v ≠ 0}) :
@@ -394,7 +411,7 @@ theorem HopfSurface.homeomorphAddCircleProdSphere_mk_fst
       (Real.log ‖(v : EuclideanSpace ℂ (Fin 2))‖ : AddCircle (Real.log 2)) :=
   HopfManifold.homeomorphAddCircleProdSphere_mk_fst _ _ v
 
-/-- The sphere coordinate of the image of `[z]` in `S¹ × S³` is `z / ‖z‖`. -/
+/-- The sphere coordinate of the image of $`[z]` in $`S^1 \times S^3` is $`z / \|z\|`. -/
 @[simp]
 theorem HopfSurface.coe_homeomorphAddCircleProdSphere_mk_snd
     (v : {v : EuclideanSpace ℂ (Fin 2) // v ≠ 0}) :
@@ -403,7 +420,9 @@ theorem HopfSurface.coe_homeomorphAddCircleProdSphere_mk_snd
       ‖(v : EuclideanSpace ℂ (Fin 2))‖⁻¹ • (v : EuclideanSpace ℂ (Fin 2)) :=
   HopfManifold.coe_homeomorphAddCircleProdSphere_mk_snd _ _ v
 
-/-- The inverse map sends `(t mod log 2, u)` in `S¹ × S³` to the class of `exp t • u`. -/
+/-- The inverse map sends $`(t \bmod \log 2, u)` in $`S^1 \times S^3` to the class of
+$`\exp t \cdot u`.
+-/
 @[simp]
 theorem HopfSurface.homeomorphAddCircleProdSphere_symm_apply (t : ℝ)
     (u : sphere (0 : EuclideanSpace ℂ (Fin 2)) 1) :

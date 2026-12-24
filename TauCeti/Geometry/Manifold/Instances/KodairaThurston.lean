@@ -9,56 +9,69 @@ public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Instances.ZMultiples
 public import TauCeti.Geometry.Manifold.Instances.Quotient
 public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kodaira–Thurston manifold
 
-The **Kodaira–Thurston manifold** is the product `(H(ℤ) \ H(ℝ)) × S¹` of the Heisenberg
-nilmanifold with a circle. Here `H(R)` is the Heisenberg group `TauCeti.HeisenbergGroup R`, with
-product `(a, b, c) * (x, y, z) = (a + x, b + y, c + z + a y)`, and `H(ℤ)` acts on `H(ℝ)` by left
-multiplication. This file constructs it as a single quotient of `ℝ⁴`: the cover
-`TauCeti.KodairaThurston.Cover`, with coordinates `(x, y, z, t)`, carries the action of the deck
-group `Γ = H(ℤ) × ℤ` (`TauCeti.KodairaThurston.DeckGroup`) by
+The *Kodaira–Thurston manifold* is the product
+$`(H(\mathbb{Z}) \backslash H(\mathbb{R})) \times S^1` of the Heisenberg nilmanifold with a circle.
+Here $`H(R)` is the Heisenberg group {forward_lean}`TauCeti.HeisenbergGroup R`, with product
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + a(y))`, and $`H(\mathbb{Z})` acts on
+$`H(\mathbb{R})` by left multiplication. This file constructs it as a single quotient of
+$`\mathbb{R}^4`: the cover {forward}`TauCeti.KodairaThurston.Cover`, with coordinates
+$`(x, y, z, t)`, carries the action of the deck group $`\Gamma = H(\mathbb{Z}) \times \mathbb{Z}`
+({forward}`TauCeti.KodairaThurston.DeckGroup`) by
 
-`((a, b, c), n) • (x, y, z, t) = (a + x, b + y, c + z + a y, n + t)`,
+$`((a, b, c), n) \cdot (x, y, z, t) = (a + x, b + y, c + z + a y, n + t)`,
 
-left multiplication on the first three coordinates and translation on the last. The action is
-free and properly discontinuous, and each element acts by an affine map, whose linear part is the
-shear `(x, y, z, t) ↦ (x, y, z + a y, t)` (`TauCeti.KodairaThurston.Cover.shear`). So
-`MulAction.instIsManifoldQuotient` makes the orbit space `TauCeti.KodairaThurston` an analytic
-manifold modelled on `ℝ⁴`, and the projection `TauCeti.KodairaThurston.mk` is an analytic local
-diffeomorphism. The orbit space is Hausdorff, second countable and compact: every orbit meets the
-half-open unit cube (`TauCeti.KodairaThurston.Cover.exists_smul_mem_Ico`).
+left multiplication on the first three coordinates and translation on the last. The action is free
+and properly discontinuous, and each element acts by an affine map, whose linear part is the shear
+$`(x, y, z, t) \mapsto (x, y, z + a y, t)` ({forward}`TauCeti.KodairaThurston.Cover.shear`). So
+{name}`MulAction.instIsManifoldQuotient` makes the orbit space {forward}`TauCeti.KodairaThurston` an
+analytic manifold modelled on $`\mathbb{R}^4`, and the projection
+{forward}`TauCeti.KodairaThurston.mk` is an analytic local diffeomorphism. The orbit space is
+Hausdorff, second countable and compact: every orbit meets the half-open unit cube
+({forward}`TauCeti.KodairaThurston.Cover.exists_smul_mem_Ico`).
 
 Thurston used this manifold as the first example of a compact symplectic manifold admitting no
 Kähler structure; its symplectic form is constructed in
-`TauCeti.Geometry.Symplectic.Manifold.KodairaThurston`.
+{module -checked}`TauCeti.Geometry.Symplectic.Manifold.KodairaThurston`.
 
 ## Main definitions
 
-* `TauCeti.KodairaThurston.Cover`: the cover `ℝ⁴`, with coordinates `x`, `y`, `z`, `t`.
-* `TauCeti.KodairaThurston.DeckGroup`: the deck group `H(ℤ) × ℤ`, acting on the cover.
-* `TauCeti.KodairaThurston`: the Kodaira–Thurston manifold, the orbit space of the deck group.
-* `TauCeti.KodairaThurston.mk`: the projection from the cover.
+* {forward}`TauCeti.KodairaThurston.Cover`: the cover $`\mathbb{R}^4`, with coordinates
+  {forward (full := TauCeti.KodairaThurston.Cover.x)}`x`,
+  {forward (full := TauCeti.KodairaThurston.Cover.y)}`y`,
+  {forward (full := TauCeti.KodairaThurston.Cover.z)}`z`,
+  {forward (full := TauCeti.KodairaThurston.Cover.t)}`t`.
+* {forward}`TauCeti.KodairaThurston.DeckGroup`: the deck group $`H(\mathbb{Z}) \times \mathbb{Z}`,
+  acting on the cover.
+* {forward}`TauCeti.KodairaThurston`: the Kodaira–Thurston manifold, the orbit space of the deck
+  group.
+* {forward}`TauCeti.KodairaThurston.mk`: the projection from the cover.
 
 ## Main results
 
-* `TauCeti.KodairaThurston.Cover.instProperlyDiscontinuousSMul`,
-  `TauCeti.KodairaThurston.Cover.instIsCancelSMul`,
-  `TauCeti.KodairaThurston.Cover.instContMDiffConstSMul`: the deck group acts properly
+* {forward}`TauCeti.KodairaThurston.Cover.instProperlyDiscontinuousSMul`,
+  {forward}`TauCeti.KodairaThurston.Cover.instIsCancelSMul`,
+  {forward}`TauCeti.KodairaThurston.Cover.instContMDiffConstSMul`: the deck group acts properly
   discontinuously and freely, by analytic maps.
-* `TauCeti.KodairaThurston.Cover.smul_eq_shear_add`,
-  `TauCeti.KodairaThurston.Cover.mfderiv_smul`: each element acts by an affine map with linear
-  part a shear, which is therefore its differential at every point.
-* `TauCeti.KodairaThurston.isLocalDiffeomorph_mk`: the projection is a local diffeomorphism.
-* `TauCeti.KodairaThurston.mk_eq_mk_iff`: its fibres are the orbits of the deck group.
-* `TauCeti.KodairaThurston.instCompactSpace`: the Kodaira–Thurston manifold is compact.
+* {forward}`TauCeti.KodairaThurston.Cover.smul_eq_shear_add`,
+  {forward}`TauCeti.KodairaThurston.Cover.mfderiv_smul`: each element acts by an affine map with
+  linear part a shear, which is therefore its differential at every point.
+* {forward}`TauCeti.KodairaThurston.isLocalDiffeomorph_mk`: the projection is a local
+  diffeomorphism.
+* {forward}`TauCeti.KodairaThurston.mk_eq_mk_iff`: its fibres are the orbits of the deck group.
+* {forward}`TauCeti.KodairaThurston.instCompactSpace`: the Kodaira–Thurston manifold is compact.
 
 ## References
 
-* W. P. Thurston, *Some simple examples of symplectic manifolds*, Proceedings of the American
+* W. P. Thurston, _Some simple examples of symplectic manifolds_, Proceedings of the American
   Mathematical Society 55 (1976), 467–468.
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -71,9 +84,10 @@ namespace TauCeti
 
 namespace KodairaThurston
 
-/-- The covering space `ℝ⁴` of the Kodaira–Thurston manifold, with coordinates `(x, y, z, t)`: a
-type synonym of `ℝ × ℝ × ℝ × ℝ` carrying the action of the deck group
-`TauCeti.KodairaThurston.DeckGroup`. -/
+/-- The covering space $`\mathbb{R}^4` of the Kodaira–Thurston manifold, with coordinates
+$`(x, y, z, t)`: a type synonym of
+$`\mathbb{R} \times \mathbb{R} \times \mathbb{R} \times \mathbb{R}` carrying the action of the deck
+group {forward}`TauCeti.KodairaThurston.DeckGroup`. -/
 def Cover : Type := ℝ × ℝ × ℝ × ℝ
 
 namespace Cover
@@ -84,8 +98,8 @@ instance : NormedSpace ℝ Cover := inferInstanceAs (NormedSpace ℝ (ℝ × ℝ
 
 instance : FiniteDimensional ℝ Cover := inferInstanceAs (FiniteDimensional ℝ (ℝ × ℝ × ℝ × ℝ))
 
-/-- The coordinates `(x, y, z, t)` of a point of the cover, as a linear equivalence with
-`ℝ × ℝ × ℝ × ℝ`. -/
+/-- The coordinates $`(x, y, z, t)` of a point of the cover, as a linear equivalence with
+$`\mathbb{R} \times \mathbb{R} \times \mathbb{R} \times \mathbb{R}`. -/
 def toProd : Cover ≃L[ℝ] ℝ × ℝ × ℝ × ℝ := ContinuousLinearEquiv.refl ℝ _
 
 /-- The cover is four-dimensional. -/
@@ -94,19 +108,19 @@ theorem finrank_eq : Module.finrank ℝ Cover = 4 := by
   rw [toProd.toLinearEquiv.finrank_eq]
   simp
 
-/-- The point of the cover with coordinates `(x, y, z, t)`. -/
+/-- The point of the cover with coordinates $`(x, y, z, t)`. -/
 def mk (x y z t : ℝ) : Cover := toProd.symm (x, y, z, t)
 
-/-- The `x`-coordinate of a point of the cover. -/
+/-- The {name}`x`-coordinate of a point of the cover. -/
 def x (p : Cover) : ℝ := (toProd p).1
 
-/-- The `y`-coordinate of a point of the cover. -/
+/-- The {name}`y`-coordinate of a point of the cover. -/
 def y (p : Cover) : ℝ := (toProd p).2.1
 
-/-- The `z`-coordinate of a point of the cover. -/
+/-- The {name}`z`-coordinate of a point of the cover. -/
 def z (p : Cover) : ℝ := (toProd p).2.2.1
 
-/-- The `t`-coordinate of a point of the cover. -/
+/-- The {name}`t`-coordinate of a point of the cover. -/
 def t (p : Cover) : ℝ := (toProd p).2.2.2
 
 /-- The product representation of a point consists of its four coordinates. -/
@@ -173,24 +187,24 @@ theorem ext {p q : Cover} (hx : p.x = q.x) (hy : p.y = q.y) (hz : p.z = q.z) (ht
 
 @[simp] theorem t_smul (c : ℝ) (p : Cover) : (c • p).t = c * p.t := (rfl)
 
-/-- The `x`-coordinate is continuous. -/
+/-- The {name}`x`-coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_x : Continuous x := continuous_fst.comp toProd.continuous
 
-/-- The `y`-coordinate is continuous. -/
+/-- The {name}`y`-coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_y : Continuous y := continuous_snd.fst.comp toProd.continuous
 
-/-- The `z`-coordinate is continuous. -/
+/-- The {name}`z`-coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_z : Continuous z := continuous_snd.snd.fst.comp toProd.continuous
 
-/-- The `t`-coordinate is continuous. -/
+/-- The {name}`t`-coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_t : Continuous t := continuous_snd.snd.snd.comp toProd.continuous
 
-/-- The shear `(x, y, z, t) ↦ (x, y, z + a y, t)`, the linear part of the action of an element of
-the deck group whose first Heisenberg coordinate is `a`. -/
+/-- The shear $`(x, y, z, t) \mapsto (x, y, z + a y, t)`, the linear part of the action of an
+element of the deck group whose first Heisenberg coordinate is {lean}`a`. -/
 def shear (a : ℝ) : Cover →L[ℝ] Cover :=
   LinearMap.toContinuousLinearMap
     { toFun p := mk p.x p.y (p.z + a * p.y) p.t
@@ -206,9 +220,9 @@ theorem shear_apply (a : ℝ) (p : Cover) : shear a p = mk p.x p.y (p.z + a * p.
 
 end Cover
 
-/-- The deck group `Γ = H(ℤ) × ℤ` of the Kodaira–Thurston manifold: the integer Heisenberg group,
-acting on the first three coordinates of the cover by left multiplication, times the integers,
-acting on the last coordinate by translation. -/
+/-- The deck group $`\Gamma = H(\mathbb{Z}) \times \mathbb{Z}` of the Kodaira–Thurston manifold: the
+integer Heisenberg group, acting on the first three coordinates of the cover by left multiplication,
+times the integers, acting on the last coordinate by translation. -/
 abbrev DeckGroup : Type := HeisenbergGroup ℤ × Multiplicative ℤ
 
 namespace Cover
@@ -216,33 +230,33 @@ namespace Cover
 instance : SMul DeckGroup Cover where
   smul γ p := mk (γ.1.x + p.x) (γ.1.y + p.y) (γ.1.z + p.z + γ.1.x * p.y) (γ.2.toAdd + p.t)
 
-/-- An element `((a, b, c), n)` of the deck group acts by
-`(x, y, z, t) ↦ (a + x, b + y, c + z + a y, n + t)`. -/
+/-- An element $`((a, b, c), n)` of the deck group acts by
+$`(x, y, z, t) \mapsto (a + x, b + y, c + z + a y, n + t)`. -/
 theorem smul_def (γ : DeckGroup) (p : Cover) :
     γ • p = mk (γ.1.x + p.x) (γ.1.y + p.y) (γ.1.z + p.z + γ.1.x * p.y) (γ.2.toAdd + p.t) :=
   (rfl)
 
-/-- An element `((a, b, c), n)` of the deck group acts by
-`(x, y, z, t) ↦ (a + x, b + y, c + z + a y, n + t)`. -/
+/-- An element $`((a, b, c), n)` of the deck group acts by
+$`(x, y, z, t) \mapsto (a + x, b + y, c + z + a y, n + t)`. -/
 @[simp]
 theorem smul_mk (γ : DeckGroup) (x y z t : ℝ) :
     γ • mk x y z t = mk (γ.1.x + x) (γ.1.y + y) (γ.1.z + z + γ.1.x * y) (γ.2.toAdd + t) :=
   (rfl)
 
-/-- The deck action translates the `x`-coordinate. -/
+/-- The deck action translates the {name}`x`-coordinate. -/
 @[simp]
 theorem x_deck_smul (γ : DeckGroup) (p : Cover) : (γ • p).x = γ.1.x + p.x := (rfl)
 
-/-- The deck action translates the `y`-coordinate. -/
+/-- The deck action translates the {name}`y`-coordinate. -/
 @[simp]
 theorem y_deck_smul (γ : DeckGroup) (p : Cover) : (γ • p).y = γ.1.y + p.y := (rfl)
 
-/-- The deck action shears and translates the `z`-coordinate. -/
+/-- The deck action shears and translates the {name}`z`-coordinate. -/
 @[simp]
 theorem z_deck_smul (γ : DeckGroup) (p : Cover) :
     (γ • p).z = γ.1.z + p.z + γ.1.x * p.y := (rfl)
 
-/-- The deck action translates the `t`-coordinate. -/
+/-- The deck action translates the {name}`t`-coordinate. -/
 @[simp]
 theorem t_deck_smul (γ : DeckGroup) (p : Cover) : (γ • p).t = γ.2.toAdd + p.t := (rfl)
 
@@ -327,7 +341,7 @@ instance instProperlyDiscontinuousSMul : ProperlyDiscontinuousSMul DeckGroup Cov
     simp only [c, smul_def, x_mk, y_mk, z_mk, t_mk, Prod.mk.injEq]
     refine ⟨by ring, by ring, by ring, by ring⟩
 
-/-- Every orbit of the deck group meets the half-open unit cube `[0, 1)⁴`. -/
+/-- Every orbit of the deck group meets the half-open unit cube $`[0, 1)^4`. -/
 theorem exists_smul_mem_Ico (p : Cover) :
     ∃ γ : DeckGroup, (γ • p).x ∈ Ico 0 1 ∧ (γ • p).y ∈ Ico 0 1 ∧ (γ • p).z ∈ Ico 0 1 ∧
       (γ • p).t ∈ Ico 0 1 := by
@@ -344,10 +358,10 @@ end Cover
 
 end KodairaThurston
 
-/-- The **Kodaira–Thurston manifold** `(H(ℤ) \ H(ℝ)) × S¹`: the orbit space of the action of the
-deck group `H(ℤ) × ℤ` on `ℝ⁴` by
-`((a, b, c), n) • (x, y, z, t) = (a + x, b + y, c + z + a y, n + t)`. It is a compact analytic
-manifold modelled on `ℝ⁴`. -/
+/-- The *Kodaira–Thurston manifold* $`(H(\mathbb{Z}) \backslash H(\mathbb{R})) \times S^1`: the
+orbit space of the action of the deck group $`H(\mathbb{Z}) \times \mathbb{Z}` on $`\mathbb{R}^4` by
+$`((a, b, c), n) \cdot (x, y, z, t) = (a + x, b + y, c + z + a y, n + t)`. It is a compact analytic
+manifold modelled on $`\mathbb{R}^4`. -/
 abbrev KodairaThurston : Type :=
   MulAction.orbitRel.Quotient KodairaThurston.DeckGroup KodairaThurston.Cover
 

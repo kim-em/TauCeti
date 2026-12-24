@@ -13,46 +13,55 @@ import TauCeti.Geometry.Manifold.Complex.Immersion
 import TauCeti.Geometry.Manifold.Projectivization.Map
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.NormalBundle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lines of complex projective space as pseudoholomorphic embeddings
 
-The line `TauCeti.ComplexProjectiveSpace.line A hA` of an injective linear map `A : ℂ² → ℂⁿ⁺²` is
-the map `[x] ↦ [A x]` from the Riemann sphere to `CPⁿ⁺¹`. This file shows that it is a smooth
-embedding, of every order `r ≥ 1`, for the complex manifold structures
-(`TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line`) and for the underlying real ones
-(`TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line_real`). Read through the identifications of
-the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)` and of `CPⁿ⁺¹` with `ℙ ℂ (Fin (n + 2) → ℂ)`, it is the
-map of projective spaces induced by `A`, which is a smooth embedding by
-`Projectivization.isSmoothEmbedding_map`, and the two identifications are diffeomorphisms.
+The line {name}`TauCeti.ComplexProjectiveSpace.line` applied to $`A` and $`hA` of an injective
+linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}` is the map $`[x] \mapsto [A x]` from the Riemann
+sphere to $`\mathrm{CP}^{n+1}`. This file shows that it is a smooth embedding, of every order
+$`r \ge 1`, for the complex manifold structures
+({forward}`TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line`) and for the underlying real ones
+({forward}`TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line_real`). Read through the
+identifications of the Riemann sphere with
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin} 2 \to \mathbb{C})` and of $`\mathrm{CP}^{n+1}` with
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 2) \to \mathbb{C})`, it is the map of projective
+spaces induced by $`A`, which is a smooth embedding by
+{name}`Projectivization.isSmoothEmbedding_map`, and the two identifications are diffeomorphisms.
 
-The bundled real embedding `TauCeti.ComplexProjectiveSpace.lineEmbedding` is pseudoholomorphic for
-the almost complex structures of the two complex manifolds
-(`TauCeti.ComplexProjectiveSpace.isPseudoholomorphic_lineEmbedding`), so its tangent planes are
-complex lines (`TauCeti.ComplexProjectiveSpace.mapsTo_tangentRange_lineEmbedding`). These are the
-inputs under which the normal Cauchy–Riemann operator, the complex normal bundle and the incidence
-sign of an embedded pseudoholomorphic curve (`TauCeti.SmoothEmbedding.normalIncidenceSign`) are
-defined, so the lines of `CP²` become curves to which the theory of embedded pseudoholomorphic
-curves applies.
+The bundled real embedding {forward}`TauCeti.ComplexProjectiveSpace.lineEmbedding` is
+pseudoholomorphic for the almost complex structures of the two complex manifolds
+({forward}`TauCeti.ComplexProjectiveSpace.isPseudoholomorphic_lineEmbedding`), so its tangent planes
+are complex lines ({forward}`TauCeti.ComplexProjectiveSpace.mapsTo_tangentRange_lineEmbedding`).
+These are the inputs under which the normal Cauchy–Riemann operator, the complex normal bundle and
+the incidence sign of an embedded pseudoholomorphic curve
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.Incidence")}`TauCeti.SmoothEmbedding.normalIncidenceSign`)
+are defined, so the lines of $`\mathrm{CP}^2` become curves to which the theory of embedded
+pseudoholomorphic curves applies.
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.lineEmbedding`: the line of `A`, as a `C^r` embedding of the
-  real manifold underlying the Riemann sphere into the one underlying `CPⁿ⁺¹`.
+* {forward}`TauCeti.ComplexProjectiveSpace.lineEmbedding`: the line of $`A`, as a $`C^r` embedding
+  of the real manifold underlying the Riemann sphere into the one underlying $`\mathrm{CP}^{n+1}`.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line`,
-  `TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line_real`: the line is a smooth embedding.
-* `TauCeti.ComplexProjectiveSpace.isPseudoholomorphic_lineEmbedding`: it is pseudoholomorphic.
-* `TauCeti.ComplexProjectiveSpace.mapsTo_tangentRange_lineEmbedding`: its tangent planes are
-  invariant under the almost complex structure of `CPⁿ⁺¹`.
+* {forward}`TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line`,
+  {forward}`TauCeti.ComplexProjectiveSpace.isSmoothEmbedding_line_real`: the line is a smooth
+  embedding.
+* {forward}`TauCeti.ComplexProjectiveSpace.isPseudoholomorphic_lineEmbedding`: it is
+  pseudoholomorphic.
+* {forward}`TauCeti.ComplexProjectiveSpace.mapsTo_tangentRange_lineEmbedding`: its tangent planes
+  are invariant under the almost complex structure of $`\mathrm{CP}^{n+1}`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1, §1 (the
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1, §1 (the
   lines of projective space).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52, 2012, Example 1.3.4 (projective space as an almost complex manifold
   with its holomorphic lines).
 -/
@@ -68,9 +77,10 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ} {A : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ}
 
-/-- **A line of `CPⁿ⁺¹` is a holomorphic embedding.** The line `[x] ↦ [A x]` of an injective
-linear map `A : ℂ² → ℂⁿ⁺²` is a `C^r` embedding of the Riemann sphere into `CPⁿ⁺¹`, with their
-complex manifold structures, for every `r ≥ 1`, including the analytic order `ω`. -/
+/-- *A line of $`\mathrm{CP}^{n+1}` is a holomorphic embedding.* The line $`[x] \mapsto [A x]` of an
+injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}` is a $`C^r` embedding of the Riemann
+sphere into $`\mathrm{CP}^{n+1}`, with their complex manifold structures, for every $`r \ge 1`,
+including the analytic order $`\omega`. -/
 theorem isSmoothEmbedding_line (hA : Injective A) {r : ℕ∞ω} (hr : 1 ≤ r) :
     IsSmoothEmbedding 𝓘(ℂ) 𝓘(ℂ, Fin (n + 1) → ℂ) r (line A hA) := by
   have : IsManifold 𝓘(ℂ) r (OnePoint ℂ) := IsManifold.of_le le_top
@@ -89,9 +99,10 @@ theorem isSmoothEmbedding_line (hA : Injective A) {r : ℕ∞ω} (hr : 1 ≤ r) 
   rw [hline]
   exact h.comp he hr
 
-/-- **A line of `CPⁿ⁺¹` is a smooth embedding of real manifolds.** The line of an injective linear
-map `A : ℂ² → ℂⁿ⁺²` is a `C^r` embedding, for every `r ≥ 1`, of the real surface underlying the
-Riemann sphere into the real manifold underlying `CPⁿ⁺¹`. -/
+/-- *A line of $`\mathrm{CP}^{n+1}` is a smooth embedding of real manifolds.* The line of an
+injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}` is a $`C^r` embedding, for every
+$`r \ge 1`, of the real surface underlying the Riemann sphere into the real manifold underlying
+$`\mathrm{CP}^{n+1}`. -/
 theorem isSmoothEmbedding_line_real (hA : Injective A) {r : ℕ∞ω} (hr : 1 ≤ r) :
     IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) r (line A hA) := by
   have hr0 : r ≠ 0 := ENat.one_le_iff_ne_zero_withTop.1 hr
@@ -100,9 +111,10 @@ theorem isSmoothEmbedding_line_real (hA : Injective A) {r : ℕ∞ω} (hr : 1 �
       (isSmoothEmbedding_line hA hr)).1
 
 variable (A) in
-/-- **The line of an injective linear map** `A : ℂ² → ℂⁿ⁺²`, `[x] ↦ [A x]`, as a `C^r` embedding,
-`r ≠ 0`, of the real surface underlying the Riemann sphere into the real manifold underlying
-`CPⁿ⁺¹`. This is the form in which embedded pseudoholomorphic curves are taken. -/
+/-- *The line of an injective linear map* $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`,
+$`[x] \mapsto [A x]`, as a $`C^r` embedding, $`r \ne 0`, of the real surface underlying the Riemann
+sphere into the real manifold underlying $`\mathrm{CP}^{n+1}`. This is the form in which embedded
+pseudoholomorphic curves are taken. -/
 def lineEmbedding (hA : Injective A) (r : ℕ∞ω) (hr : r ≠ 0) :
     SmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) r (OnePoint ℂ)
       (ComplexProjectiveSpace (n + 1)) :=
@@ -114,8 +126,8 @@ theorem coe_lineEmbedding (hA : Injective A) (r : ℕ∞ω) (hr : r ≠ 0) :
     ⇑(lineEmbedding A hA r hr) = line A hA :=
   SmoothEmbedding.coe_ofIsSmoothEmbedding _ _
 
-/-- **The line embedding is pseudoholomorphic** for the almost complex structures of the Riemann
-sphere and of `CPⁿ⁺¹` as complex manifolds. -/
+/-- *The line embedding is pseudoholomorphic* for the almost complex structures of the Riemann
+sphere and of $`\mathrm{CP}^{n+1}` as complex manifolds. -/
 theorem isPseudoholomorphic_lineEmbedding (hA : Injective A) (r : ℕ∞ω) (hr : r ≠ 0) :
     IsPseudoholomorphic (ofComplexManifold ℂ (OnePoint ℂ))
       (ofComplexManifold (Fin (n + 1) → ℂ) (ComplexProjectiveSpace (n + 1)))
@@ -123,10 +135,10 @@ theorem isPseudoholomorphic_lineEmbedding (hA : Injective A) (r : ℕ∞ω) (hr 
   rw [coe_lineEmbedding]
   exact isPseudoholomorphic_ofComplexManifold_iff.2 (mdifferentiable_line hA)
 
-/-- **The tangent planes of a line are complex lines**: the almost complex structure of `CPⁿ⁺¹`
-maps the tangent plane of the line embedding at every point to itself. This is the hypothesis under
-which the complex structure of the normal bundle of the line, and with it its normal Cauchy–Riemann
-operator, is defined. -/
+/-- *The tangent planes of a line are complex lines*: the almost complex structure of
+$`\mathrm{CP}^{n+1}` maps the tangent plane of the line embedding at every point to itself. This is
+the hypothesis under which the complex structure of the normal bundle of the line, and with it its
+normal Cauchy–Riemann operator, is defined. -/
 theorem mapsTo_tangentRange_lineEmbedding (hA : Injective A) (r : ℕ∞ω) (hr : r ≠ 0)
     (x : OnePoint ℂ) :
     Set.MapsTo (ofComplexManifold (Fin (n + 1) → ℂ) (ComplexProjectiveSpace (n + 1))

@@ -24,56 +24,63 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.MFDeriv.Prod
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cylinder over a sphere is the punctured space
 
-Let `V` be a real inner product space of dimension `n + 1`, with unit sphere `Sⁿ`. Polar coordinates
-`(u, t) ↦ exp t • u` identify the cylinder `Sⁿ × ℝ` with the punctured space `V ∖ {0}`; the inverse
-sends `v` to `(v / ‖v‖, log ‖v‖)`. Both maps are smooth, so this is a diffeomorphism
-(`TauCeti.sphereProdRealDiffeomorph`) from the cylinder, modelled on `ℝⁿ × ℝ`, onto the open subset
-`V ∖ {0}` of `V`, modelled on `V`. It is the smooth counterpart of Mathlib's
-`homeomorphUnitSphereProd`, with the radius read logarithmically.
+Let $`V` be a real inner product space of dimension $`n + 1`, with unit sphere $`S^n`. Polar
+coordinates $`(u, t) \mapsto \exp t \cdot u` identify the cylinder $`S^n \times \mathbb{R}` with the
+punctured space $`V \setminus \{0\}`; the inverse sends $`v` to $`(v / \|v\|, \log \|v\|)`. Both
+maps are smooth, so this is a diffeomorphism ({forward}`TauCeti.sphereProdRealDiffeomorph`) from the
+cylinder, modelled on $`\mathbb{R}^n \times \mathbb{R}`, onto the open subset $`V \setminus \{0\}`
+of $`V`, modelled on $`V`. It is the smooth counterpart of Mathlib's
+{name}`homeomorphUnitSphereProd`, with the radius read logarithmically.
 
-The exponential polar coordinates `TauCeti.polar`, `(u, t) ↦ exp (t - 1) • u`, which put time `1` on
-the unit sphere, are this diffeomorphism followed by the dilation by `exp (-1)`, so they are a local
-diffeomorphism of the cylinder into `V` (`TauCeti.isLocalDiffeomorph_polar`).
+The exponential polar coordinates {name}`TauCeti.polar`, $`(u, t) \mapsto \exp (t - 1) \cdot u`,
+which put time $`1` on the unit sphere, are this diffeomorphism followed by the dilation by
+$`\exp (-1)`, so they are a local diffeomorphism of the cylinder into $`V`
+({forward}`TauCeti.isLocalDiffeomorph_polar`).
 
-Pulling back the orientation of `V` along it shows that the cylinder `Sⁿ × ℝ` is orientable,
-in particular the cylinder `S¹ × ℝ` over the unit circle of `ℂ`. Mathlib's atlas of the sphere
-consists of stereographic charts which are not coherently oriented, so this is not visible from the
-charts of the sphere directly.
+Pulling back the orientation of $`V` along it shows that the cylinder $`S^n \times \mathbb{R}` is
+orientable, in particular the cylinder $`S^1 \times \mathbb{R}` over the unit circle of
+$`\mathbb{C}`. Mathlib's atlas of the sphere consists of stereographic charts which are not
+coherently oriented, so this is not visible from the charts of the sphere directly.
 
 ## Main definitions
 
-* A group acting linearly on `V` acts on the punctured space
-  (`TauCeti.coe_smul_puncturedSpace`), smoothly when its action on `V` is smooth.
-* `TauCeti.sphereProdRealDiffeomorph`: polar coordinates, the diffeomorphism
-  `Sⁿ × ℝ ≃ V ∖ {0}`, `(u, t) ↦ exp t • u`.
-* `TauCeti.sphereProdRealDiffeomorphSphereWithoutPoles`: inverse stereographic projection of
-  scaled polar coordinates identifies the cylinder with the next-dimensional sphere minus two poles.
-* `TauCeti.radialPolarDiffeomorph`: positive-radius coordinates, the diffeomorphism
-  `(0, ∞) × Sⁿ ≃ V ∖ {0}`, `(r, u) ↦ r • u`.
-* `TauCeti.radialCylinderEndDiffeomorph`: for `0 ≤ R`, the cylinder end with radius greater
-  than `R` is diffeomorphic to the exterior of the closed ball of radius `R`.
+* A group acting linearly on $`V` acts on the punctured space
+  ({forward}`TauCeti.coe_smul_puncturedSpace`), smoothly when its action on $`V` is smooth.
+* {forward}`TauCeti.sphereProdRealDiffeomorph`: polar coordinates, the diffeomorphism
+  $`S^n \times \mathbb{R} \simeq V \setminus \{0\}`, $`(u, t) \mapsto \exp t \cdot u`.
+* {forward}`TauCeti.sphereProdRealDiffeomorphSphereWithoutPoles`: inverse stereographic projection
+  of scaled polar coordinates identifies the cylinder with the next-dimensional sphere minus two
+  poles.
+* {forward}`TauCeti.radialPolarDiffeomorph`: positive-radius coordinates, the diffeomorphism
+  $`(0, \infty) \times S^n \simeq V \setminus \{0\}`, $`(r, u) \mapsto r \cdot u`.
+* {forward}`TauCeti.radialCylinderEndDiffeomorph`: for $`0 \le R`, the cylinder end with radius
+  greater than $`R` is diffeomorphic to the exterior of the closed ball of radius $`R`.
 
 ## Main results
 
-* `TauCeti.contMDiff_exp_smul_coe_sphere`: polar coordinates `(u, t) ↦ exp t • u` are smooth.
-* `TauCeti.coe_sphereProdRealDiffeomorphSphereWithoutPoles_neg`: negating both cylinder
+* {forward}`TauCeti.contMDiff_exp_smul_coe_sphere`: polar coordinates
+  $`(u, t) \mapsto \exp t \cdot u` are smooth.
+* {forward}`TauCeti.coe_sphereProdRealDiffeomorphSphereWithoutPoles_neg`: negating both cylinder
   coordinates gives the antipode on the punctured sphere.
-* `TauCeti.isLocalDiffeomorph_polar`: exponential polar coordinates are a local diffeomorphism of
-  the cylinder into `V`.
-* `TauCeti.mvfderiv_smul_coe_sphere_apply`: the differential of `(u, t) ↦ f(t) u` sends `(v, a)`
-  at `(u, t)` to `f(t) v + a f'(t) u`.
-* `TauCeti.inner_mvfderiv_smul_coe_sphere`: the map `(u, t) ↦ f(t) u` pulls the inner product of
-  `V` back to `f(t)² g_(Sⁿ) + f'(t)² dt²`.
-* `TauCeti.mvfderiv_exp_smul_coe_sphere_apply`: the differential of polar coordinates sends
-  `(v, a)` at `(u, t)` to `e^t (v + a u)`.
-* `TauCeti.isInvertible_mfderiv_exp_smul_coe_sphere`: polar coordinates have invertible
+* {forward}`TauCeti.isLocalDiffeomorph_polar`: exponential polar coordinates are a local
+  diffeomorphism of the cylinder into $`V`.
+* {forward}`TauCeti.mvfderiv_smul_coe_sphere_apply`: the differential of $`(u, t) \mapsto f(t) u`
+  sends $`(v, a)` at $`(u, t)` to $`f(t) v + a f'(t) u`.
+* {forward}`TauCeti.inner_mvfderiv_smul_coe_sphere`: the map $`(u, t) \mapsto f(t) u` pulls the
+  inner product of $`V` back to $`f(t)^2 g_{S^n} + f'(t)^2 dt^2`.
+* {forward}`TauCeti.mvfderiv_exp_smul_coe_sphere_apply`: the differential of polar coordinates sends
+  $`(v, a)` at $`(u, t)` to $`e^t (v + a u)`.
+* {forward}`TauCeti.isInvertible_mfderiv_exp_smul_coe_sphere`: polar coordinates have invertible
   differentials.
-* `TauCeti.orientable_sphere_prod_real`, `TauCeti.orientable_circle_prod_real`: the cylinders
-  `Sⁿ × ℝ` and `S¹ × ℝ` are orientable.
+* {forward}`TauCeti.orientable_sphere_prod_real`, {forward}`TauCeti.orientable_circle_prod_real`:
+  the cylinders $`S^n \times \mathbb{R}` and $`S^1 \times \mathbb{R}` are orientable.
 -/
 
 public section
@@ -92,7 +99,7 @@ section Action
 variable {V : Type*} [AddMonoid V] [TopologicalSpace V] [T1Space V] {G : Type*} [Group G]
   [DistribMulAction G V]
 
-/-- A group acting linearly on `V` acts on the punctured space `V ∖ {0}`. -/
+/-- A group acting linearly on {lean}`V` acts on the punctured space $`V \setminus \{0\}`. -/
 instance : MulAction G (puncturedSpace V) where
   smul g q := ⟨g • (q : V),
     mem_puncturedSpace.2 ((smul_ne_zero_iff_ne g).2 (mem_puncturedSpace.1 q.property))⟩
@@ -113,13 +120,13 @@ variable {V : Type*} [NormedAddCommGroup V] {G : Type*} [Group G] [DistribMulAct
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
   [TopologicalSpace G] [ChartedSpace H G] {n : ℕ∞ω}
 
-/-- A group acting smoothly and linearly on `V` acts smoothly on the punctured space. -/
+/-- A group acting smoothly and linearly on {lean}`V` acts smoothly on the punctured space. -/
 instance [ContMDiffSMul I 𝓘(𝕜, V) n G V] :
     ContMDiffSMul I 𝓘(𝕜, V) n G (puncturedSpace V) where
   contMDiff_smul := (ContMDiff.subtypeVal_comp_iff (puncturedSpace V) _).1 <|
     contMDiff_smul.comp (contMDiff_fst.prodMk (contMDiff_subtypeVal.comp contMDiff_snd))
 
-/-- Each element of a group acting smoothly and linearly on `V` acts smoothly on the punctured
+/-- Each element of a group acting smoothly and linearly on {lean}`V` acts smoothly on the punctured
 space. -/
 instance [ContMDiffConstSMul 𝓘(𝕜, V) n G V] :
     ContMDiffConstSMul 𝓘(𝕜, V) n G (puncturedSpace V) :=
@@ -131,14 +138,15 @@ end SmoothAction
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ}
   [Fact (finrank ℝ V = n + 1)]
 
-/-- Polar coordinates `(u, t) ↦ exp t • u`, read in `V`, are smooth. -/
+/-- Polar coordinates $`(u, t) \mapsto \exp t \cdot u`, read in {lean}`V`, are smooth. -/
 theorem contMDiff_exp_smul_coe_sphere {m : ℕ∞ω} :
     ContMDiff ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ, V) m
       (fun p : sphere (0 : V) 1 × ℝ ↦ Real.exp p.2 • (p.1 : V)) :=
   (Real.contDiff_exp.contMDiff.comp contMDiff_snd).smul (contMDiff_coe_sphere.comp contMDiff_fst)
 
-/-- **Polar coordinates** on the punctured space: the diffeomorphism `(u, t) ↦ exp t • u` from the
-cylinder `Sⁿ × ℝ` onto `V ∖ {0}`, with inverse `v ↦ (v / ‖v‖, log ‖v‖)`. -/
+/-- *Polar coordinates* on the punctured space: the diffeomorphism $`(u, t) \mapsto \exp t \cdot u`
+from the cylinder $`S^n \times \mathbb{R}` onto $`V \setminus \{0\}`, with inverse
+$`v \mapsto (v / \|v\|, \log \|v\|)`. -/
 def sphereProdRealDiffeomorph :
     (sphere (0 : V) 1 × ℝ) ≃ₘ⟮(𝓡 n).prod 𝓘(ℝ), 𝓘(ℝ, V)⟯ puncturedSpace V where
   toFun p := ⟨Real.exp p.2 • (p.1 : V), by
@@ -278,7 +286,7 @@ open Manifold.Cone (radiusDomain coe_radiusDomain_pos radiusLogDiffeomorph
 
 variable (V)
 
-/-- The part of the positive-radius cylinder whose axial coordinate is greater than `R`. -/
+/-- The part of the positive-radius cylinder whose axial coordinate is greater than {lean}`R`. -/
 def radialCylinderEnd (R : ℝ) : Opens (radiusDomain × sphere (0 : V) 1) :=
   ⟨{p | R < (p.1 : ℝ)},
     isOpen_lt continuous_const (continuous_subtypeVal.comp continuous_fst)⟩
@@ -367,13 +375,14 @@ theorem coe_radialCylinderEndDiffeomorph_symm_apply_snd {R : ℝ}
 
 end Exterior
 
-/-- Exponential polar coordinates are polar coordinates followed by the dilation by `exp (-1)`. -/
+/-- Exponential polar coordinates are polar coordinates followed by the dilation by $`\exp (-1)`. -/
 theorem polar_eq_exp_neg_one_smul_sphereProdRealDiffeomorph (p : sphere (0 : V) 1 × ℝ) :
     polar p = Real.exp (-1) • (sphereProdRealDiffeomorph (n := n) p : V) := by
   rw [polar_apply, coe_sphereProdRealDiffeomorph_apply, smul_smul, ← Real.exp_add, neg_add_eq_sub]
 
-/-- **Exponential polar coordinates are a local diffeomorphism**: `TauCeti.polar`,
-`(u, t) ↦ exp (t - 1) • u`, is a smooth local diffeomorphism from the cylinder `Sⁿ × ℝ` into `V`. -/
+/-- *Exponential polar coordinates are a local diffeomorphism*: {name}`TauCeti.polar`,
+$`(u, t) \mapsto \exp (t - 1) \cdot u`, is a smooth local diffeomorphism from the cylinder
+$`S^n \times \mathbb{R}` into {lean}`V`. -/
 theorem isLocalDiffeomorph_polar :
     IsLocalDiffeomorph ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ, V) ∞ (polar (V := V)) := by
   have : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ n
@@ -391,8 +400,9 @@ theorem isLocalDiffeomorph_polar :
     (hf := sphereProdRealDiffeomorph.isLocalDiffeomorph p) (hg := isLocalDiffeomorph_subtype_val _))
     (hg := L.toDiffeomorph.isLocalDiffeomorph _)
 
-/-- The differential of the map `(u, t) ↦ f(t) u` from `Sⁿ × ℝ` to `V`: a tangent vector `(v, a)` at
-`(u, t)` is sent to `f(t) v + a f'(t) u`, where `v` is read in `V`. -/
+/-- The differential of the map $`(u, t) \mapsto f(t) u` from $`S^n \times \mathbb{R}` to {lean}`V`:
+a tangent vector $`(v, a)` at $`(u, t)` is sent to $`f(t) v + a f'(t) u`, where {lean}`v` is read in
+{lean}`V`. -/
 theorem mvfderiv_smul_coe_sphere_apply {f : ℝ → ℝ} (p : sphere (0 : V) 1 × ℝ)
     (hf : DifferentiableAt ℝ f p.2) (v : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
     mvfderiv ((𝓡 n).prod 𝓘(ℝ)) (fun q : sphere (0 : V) 1 × ℝ ↦ f q.2 • (q.1 : V)) p v =
@@ -419,9 +429,10 @@ theorem mvfderiv_smul_coe_sphere_apply {f : ℝ → ℝ} (p : sphere (0 : V) 1 �
   rw [mvfderiv_fun_smul hd₂ hd₁]
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply, h₁, h₂]
 
-/-- The map `(u, t) ↦ f(t) u` from `Sⁿ × ℝ` to `V` pulls the inner product of `V` back to
-`f(t)² g_(Sⁿ) + f'(t)² dt²`: tangent vectors `(v, a)` and `(v', a')` at `(u, t)` are paired to
-`f(t)² ⟪v, v'⟫ + f'(t)² a a'`, where `v` and `v'` are read in `V`. -/
+/-- The map $`(u, t) \mapsto f(t) u` from $`S^n \times \mathbb{R}` to {lean}`V` pulls the inner
+product of {lean}`V` back to $`f(t)^2 g_{S^n} + f'(t)^2 dt^2`: tangent vectors $`(v, a)` and
+$`(v', a')` at $`(u, t)` are paired to $`f(t)^2 \langle v, v' \rangle + f'(t)^2 a a'`, where
+{lean}`v` and {lean}`v'` are read in {lean}`V`. -/
 theorem inner_mvfderiv_smul_coe_sphere {f : ℝ → ℝ} (p : sphere (0 : V) 1 × ℝ)
     (hf : DifferentiableAt ℝ f p.2) (v v' : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
     ⟪mvfderiv ((𝓡 n).prod 𝓘(ℝ)) (fun q : sphere (0 : V) 1 × ℝ ↦ f q.2 • (q.1 : V)) p v,
@@ -443,9 +454,9 @@ theorem inner_mvfderiv_smul_coe_sphere {f : ℝ → ℝ} (p : sphere (0 : V) 1 �
     hu]
   ring
 
-/-- The differential of polar coordinates `(u, t) ↦ e^t u`, the map underlying
-`TauCeti.sphereProdRealDiffeomorph`: a tangent vector `(v, a)` at `(u, t)` is sent to
-`e^t (v + a u)`, where `v` is read in `V`. -/
+/-- The differential of polar coordinates $`(u, t) \mapsto e^t u`, the map underlying
+{name}`TauCeti.sphereProdRealDiffeomorph`: a tangent vector $`(v, a)` at $`(u, t)` is sent to
+$`e^t (v + a u)`, where {lean}`v` is read in {lean}`V`. -/
 theorem mvfderiv_exp_smul_coe_sphere_apply (p : sphere (0 : V) 1 × ℝ)
     (v : TangentSpace ((𝓡 n).prod 𝓘(ℝ)) p) :
     mvfderiv ((𝓡 n).prod 𝓘(ℝ)) (fun q : sphere (0 : V) 1 × ℝ ↦ Real.exp q.2 • (q.1 : V)) p v =
@@ -455,7 +466,7 @@ theorem mvfderiv_exp_smul_coe_sphere_apply (p : sphere (0 : V) 1 × ℝ)
   rw [mvfderiv_smul_coe_sphere_apply p (Real.differentiable_exp p.2), Real.deriv_exp, smul_add,
     smul_smul]
 
-/-- The differential of polar coordinates `(u, t) ↦ e^t u` is invertible. -/
+/-- The differential of polar coordinates $`(u, t) \mapsto e^t u` is invertible. -/
 theorem isInvertible_mfderiv_exp_smul_coe_sphere (p : sphere (0 : V) 1 × ℝ) :
     (mfderiv ((𝓡 n).prod 𝓘(ℝ)) 𝓘(ℝ, V)
       (fun q : sphere (0 : V) 1 × ℝ ↦ Real.exp q.2 • (q.1 : V)) p).IsInvertible := by
@@ -467,8 +478,8 @@ theorem isInvertible_mfderiv_exp_smul_coe_sphere (p : sphere (0 : V) 1 × ℝ) :
   exact isInvertible_mfderiv_comp (by rw [Manifold.mfderiv_subtype_val]; exact ⟨_, rfl⟩)
     (sphereProdRealDiffeomorph.isInvertible_mfderiv (by simp))
 
-/-- **The cylinder `Sⁿ × ℝ` is orientable**: pull back the orientation of `V` along polar
-coordinates `TauCeti.sphereProdRealDiffeomorph`. -/
+/-- *The cylinder $`S^n \times \mathbb{R}` is orientable*: pull back the orientation of {lean}`V`
+along polar coordinates {name}`TauCeti.sphereProdRealDiffeomorph`. -/
 instance orientable_sphere_prod_real :
     Orientable ((𝓡 n).prod 𝓘(ℝ)) (sphere (0 : V) 1 × ℝ) := by
   have : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ n
@@ -485,7 +496,8 @@ instance orientable_sphere_prod_real :
     (Fintype.card_fin _)⟩⟩
 
 attribute [local instance] finrank_real_complex_fact' in
-/-- **The cylinder `S¹ × ℝ` is orientable**, the case of the unit circle of `ℂ`. -/
+/-- *The cylinder $`S^1 \times \mathbb{R}` is orientable*, the case of the unit circle of
+$`\mathbb{C}`. -/
 instance orientable_circle_prod_real : Orientable ((𝓡 1).prod 𝓘(ℝ)) (Circle × ℝ) :=
   inferInstanceAs (Orientable ((𝓡 1).prod 𝓘(ℝ)) (sphere (0 : ℂ) 1 × ℝ))
 

@@ -9,44 +9,52 @@ public import TauCeti.Geometry.Manifold.Degree.Homological
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Homology
 public import TauCeti.Geometry.Manifold.Orientation.AddCircle
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class of a closed surface covering an orbit torus
 
-Let `x` be a periodic point of period `d > 0` of a diffeomorphism `φ`, and let
-`τ : (ℝ / ℤ) × (ℝ / dℤ) → (ℝ / ℤ) × Y_φ` be its orbit torus `(s, θ) ↦ (s, [θ, x])`
-(`TauCeti.SmoothMappingTorus.orbitTorus`), whose integral class `τ_*[T]` is the cross product
-`[ℝ / ℤ] × [γ]` of the unit circle with the closed orbit `γ` through `x`
-(`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass`). A map from a closed surface that factors
-through `τ` has as its integral class a multiple of that class, and the multiple is the mapping
-degree of the factor: if `v : C → (ℝ / ℤ) × (ℝ / dℤ)` is a `C¹` map from a compact connected
-boundaryless oriented surface with an integral fundamental class `μ`, then
+Let $`x` be a periodic point of period $`d > 0` of a diffeomorphism $`\varphi`, and let
+$`\tau : (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z}) \to (\mathbb{R} / \mathbb{Z}) \times Y_\varphi`
+be its orbit torus $`(s, \theta) \mapsto (s, [\theta, x])`
+({name}`TauCeti.SmoothMappingTorus.orbitTorus`), whose integral class $`\tau_*[T]` is the cross
+product $`[\mathbb{R} / \mathbb{Z}] \times [\gamma]` of the unit circle with the closed orbit
+$`\gamma` through $`x` ({name}`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass`). A map from a
+closed surface that factors through $`\tau` has as its integral class a multiple of that class, and
+the multiple is the mapping degree of the factor: if
+$`v : C \to (\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})` is a $`C^1` map from a
+compact connected boundaryless oriented surface with an integral fundamental class $`\mu`, then
 
-`(τ ∘ v)_* μ = ± deg(v) • [ℝ / ℤ] × [γ]`,
+$`(\tau \circ v)_* \mu = \pm \deg(v) \cdot [\mathbb{R} / \mathbb{Z}] \times [\gamma]`,
 
-with a sign comparing `μ` with the orientation of `C`
-(`TauCeti.SmoothMappingTorus.exists_singularHomologyMap_orbitTorus_comp_eq_smul`). So the covering
-multiplicity of a map onto an orbit torus is its integral multiplicity over the orbit-torus class,
-the class whose multiples by the number of traversals of a primitive orbit are the classes of the
-orbit tori of its iterates (`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_const_mul`).
+with a sign comparing $`\mu` with the orientation of $`C`
+({forward}`TauCeti.SmoothMappingTorus.exists_singularHomologyMap_orbitTorus_comp_eq_smul`). So the
+covering multiplicity of a map onto an orbit torus is its integral multiplicity over the orbit-torus
+class, the class whose multiples by the number of traversals of a primitive orbit are the classes of
+the orbit tori of its iterates
+({name}`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_const_mul`).
 
 The proof applies the degree formula for fundamental classes
-(`TauCeti.Manifold.Orientation.exists_singularHomologyMap_int_eq_degree_smul`) to `v` and the
-fundamental class `[ℝ / ℤ] × [ℝ / dℤ]` of the parameter torus
-(`TauCeti.isFundamentalClass_addCircleProdFundamentalClass`), which `τ` carries to the orbit-torus
-class (`TauCeti.SmoothMappingTorus.singularHomologyMap_orbitTorus_addCircleProdFundamentalClass`).
+({name}`TauCeti.Manifold.Orientation.exists_singularHomologyMap_int_eq_degree_smul`) to $`v` and the
+fundamental class $`[\mathbb{R} / \mathbb{Z}] \times [\mathbb{R} / d\mathbb{Z}]` of the parameter
+torus ({name}`TauCeti.isFundamentalClass_addCircleProdFundamentalClass`), which $`\tau` carries to
+the orbit-torus class
+({name}`TauCeti.SmoothMappingTorus.singularHomologyMap_orbitTorus_addCircleProdFundamentalClass`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.exists_singularHomologyMap_orbitTorus_comp_eq_smul`: a closed surface
-  covering an orbit torus by a map of degree `m` has class `± m` times the orbit-torus class.
+* {forward}`TauCeti.SmoothMappingTorus.exists_singularHomologyMap_orbitTorus_comp_eq_smul`: a closed
+  surface covering an orbit torus by a map of degree $`m` has class $`\pm m` times the orbit-torus
+  class.
 
 ## References
 
-* J. W. Milnor, *Topology from the Differentiable Viewpoint*, University Press of Virginia, 1965,
+* J. W. Milnor, _Topology from the Differentiable Viewpoint_, University Press of Virginia, 1965,
   §5 (the degree as a signed count of preimages).
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Mathematische Annalen
-  314 (1999), 127–158 (multiply covered tori over periodic orbits in `S¹ × Y_φ`).
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Mathematische Annalen
+  314 (1999), 127–158 (multiply covered tori over periodic orbits in $`S^1 \times Y_{\varphi}`).
 -/
 
 public noncomputable section
@@ -64,12 +72,14 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [I'.Boundaryless] [TopologicalSpace C]
   [ChartedSpace H' C] [IsManifold I' 1 C] [T2Space C] [CompactSpace C] [ConnectedSpace C]
 
-/-- **A closed surface covering an orbit torus has a multiple of its class.** Let `x` be a periodic
-point of period `d > 0`, and let `v` be a `C¹` map from a compact connected boundaryless surface
-`C`, with an orientation `o` and an integral fundamental class `μ`, to the parameter torus
-`(ℝ / ℤ) × (ℝ / dℤ)`, oriented as the product of the positive orientations of its circles. Then the
-composite of `v` with the orbit torus `τ` of `x` sends `μ` to `± deg(v)` times the orbit-torus
-class `[ℝ / ℤ] × [γ]`, with a sign `s = ±1` comparing `μ` with `o`. -/
+/-- *A closed surface covering an orbit torus has a multiple of its class.* Let {lean}`x` be a
+periodic point of period $`d > 0`, and let {lean}`v` be a $`C^1` map from a compact connected
+boundaryless surface {lean}`C`, with an orientation {lean}`o` and an integral fundamental class
+{lean}`μ`, to the parameter torus $`(\mathbb{R} / \mathbb{Z}) \times (\mathbb{R} / d\mathbb{Z})`,
+oriented as the product of the positive orientations of its circles. Then the composite of {lean}`v`
+with the orbit torus $`\tau` of {lean}`x` sends {lean}`μ` to $`\pm \deg(v)` times the orbit-torus
+class $`[\mathbb{R} / \mathbb{Z}] \times [\gamma]`, with a sign $`s = \pm1` comparing {lean}`μ` with
+{lean}`o`. -/
 theorem exists_singularHomologyMap_orbitTorus_comp_eq_smul (hE' : finrank ℝ E' = 2)
     [Fact (0 < (d : ℝ))] (hx : Function.IsPeriodicPt φ d x)
     (o : Manifold.Orientation I' C (Fin 2))

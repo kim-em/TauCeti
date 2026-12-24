@@ -12,31 +12,35 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Comp
 import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Differential
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frame of a self-map of a sphere
 
-Let `Sⁿ` be the unit sphere of `ℝⁿ⁺¹ = EuclideanSpace ℝ (Fin (n + 1))` and fix a point `p` of it.
-The **frame** of a self-map `f` of `Sⁿ` at `p` (`TauCeti.sphereFrame`) is the family of `n + 1`
-vectors of `ℝⁿ⁺¹` consisting of `f p` and of the derivative of `f` at `p` applied to the standard
-basis of the tangent model `ℝⁿ`, read in `ℝⁿ⁺¹`. It is a basis of `ℝⁿ⁺¹` when the derivative of `f`
-at `p` is injective, for instance when `f` is a diffeomorphism; for an arbitrary self-map it is
-only a family of vectors.
+Let $`S^n` be the unit sphere of $`\mathbb{R}^{n+1}` =
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` and fix a point $`p` of it. The *frame* of a self-map
+$`f` of $`S^n` at $`p` ({forward}`TauCeti.sphereFrame`) is the family of $`n + 1` vectors of
+$`\mathbb{R}^{n+1}` consisting of $`f(p)` and of the derivative of $`f` at $`p` applied to the
+standard basis of the tangent model $`\mathbb{R}^n`, read in $`\mathbb{R}^{n+1}`. It is a basis of
+$`\mathbb{R}^{n+1}` when the derivative of $`f` at $`p` is injective, for instance when $`f` is a
+diffeomorphism; for an arbitrary self-map it is only a family of vectors.
 
 ## Main definitions
 
-* `TauCeti.sphereFrame p f`: the frame of `f` at `p`.
+* {forward_lean}`TauCeti.sphereFrame p f`: the frame of $`f` at $`p`.
 
 ## Main results
 
-* `Filter.EventuallyEq.sphereFrame_eq`: the frame depends only on the germ of `f` at `p`.
-* `TauCeti.linearIndependent_sphereFrame`: where the derivative of `f` is injective, the frame is
-  linearly independent, since the derivative maps onto the tangent space `(f p)ᗮ`.
-* `TauCeti.continuous_sphereFrame`: the frame depends continuously on a `C^m` self-map, `1 ≤ m`,
-  for the weak Whitney topology.
-* `TauCeti.sphereFrame_unitSphereEquiv_comp`: postcomposing `f` with the restriction to the sphere
-  of an orthogonal transformation `A`, that is, passing to `A ∘ f`, applies `A` to every vector of
-  the frame.
+* {forward}`Filter.EventuallyEq.sphereFrame_eq`: the frame depends only on the germ of $`f` at $`p`.
+* {forward}`TauCeti.linearIndependent_sphereFrame`: where the derivative of $`f` is injective, the
+  frame is linearly independent, since the derivative maps onto the tangent space $`f(p)^\perp`.
+* {forward}`TauCeti.continuous_sphereFrame`: the frame depends continuously on a $`C^m` self-map,
+  $`1 \le m`, for the weak Whitney topology.
+* {forward}`TauCeti.sphereFrame_unitSphereEquiv_comp`: postcomposing $`f` with the restriction to
+  the sphere of an orthogonal transformation $`A`, that is, passing to $`A \circ f`, applies $`A` to
+  every vector of the frame.
 -/
 
 public section
@@ -48,10 +52,12 @@ namespace TauCeti
 
 variable {n : ℕ} {m : ℕ∞ω} (p : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)
 
-/-- The **frame** of a self-map `f` of the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹` at a point `p`: the point `f p`,
-followed by the derivative of `f` at `p` applied to the standard basis vectors of the model space
-`ℝⁿ` of the tangent space at `p`, all read in `ℝⁿ⁺¹` through the inclusion of the sphere. It is a
-basis when the derivative of `f` at `p` is injective (`TauCeti.linearIndependent_sphereFrame`). -/
+/-- The *frame* of a self-map {lean}`f` of the unit sphere $`S^n \subseteq \mathbb{R}^{n+1}` at a
+point {lean}`p`: the point {lean}`f p`, followed by the derivative of {lean}`f` at {lean}`p` applied
+to the standard basis vectors of the model space $`\mathbb{R}^n` of the tangent space at {lean}`p`,
+all read in $`\mathbb{R}^{n+1}` through the inclusion of the sphere. It is a basis when the
+derivative of {lean}`f` at {lean}`p` is injective
+({forward}`TauCeti.linearIndependent_sphereFrame`). -/
 noncomputable def sphereFrame (f : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
     sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
     Fin (n + 1) → EuclideanSpace ℝ (Fin (n + 1)) :=
@@ -72,7 +78,8 @@ theorem sphereFrame_succ (f : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 �
         (EuclideanSpace.single k 1) :=
   Fin.cons_succ _ _ _
 
-/-- The frame of a self-map of the sphere at `p` depends only on the germ of the map at `p`. -/
+/-- The frame of a self-map of the sphere at {lean}`p` depends only on the germ of the map at
+{lean}`p`. -/
 theorem _root_.Filter.EventuallyEq.sphereFrame_eq
     {f g : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
       sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1}
@@ -82,9 +89,9 @@ theorem _root_.Filter.EventuallyEq.sphereFrame_eq
     h.fun_comp Subtype.val
   rw [sphereFrame, sphereFrame, h.eq_of_nhds, hval.mvfderiv_eq]
 
-/-- At a point where a self-map `f` of the sphere has injective derivative, the frame of `f` is
-linearly independent: the derivative maps onto the tangent space `(f p)ᗮ`, which does not contain
-the unit vector `f p`. -/
+/-- At a point where a self-map {lean}`f` of the sphere has injective derivative, the frame of
+{lean}`f` is linearly independent: the derivative maps onto the tangent space $`f(p)^\perp`, which
+does not contain the unit vector {lean}`f p`. -/
 theorem linearIndependent_sphereFrame {f : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
       sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1}
     (hinj : Injective (mfderiv (𝓡 n) (𝓡 n) f p)) :
@@ -111,8 +118,9 @@ theorem linearIndependent_sphereFrame {f : sphere (0 : EuclideanSpace ℝ (Fin (
   rw [hframe]
   exact h
 
-/-- Postcomposing a self-map `f` of the sphere with the restriction of a linear isometry `e`, that
-is, passing to `e ∘ f`, applies `e` to every vector of the frame of `f`. -/
+/-- Postcomposing a self-map {lean}`f` of the sphere with the restriction of a linear isometry
+{lean}`e`, that is, passing to $`e \circ f`, applies {lean}`e` to every vector of the frame of
+{lean}`f`. -/
 theorem sphereFrame_unitSphereEquiv_comp
     (e : EuclideanSpace ℝ (Fin (n + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (n + 1)))
     (f : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
@@ -126,8 +134,8 @@ theorem sphereFrame_unitSphereEquiv_comp
   · rw [sphereFrame_succ, h, Function.comp_apply, sphereFrame_succ]
     exact ContinuousLinearEquiv.mvfderiv_comp_apply e.toContinuousLinearEquiv _ p _
 
-/-- The frame at `p` of a `C^m` self-map of the sphere, `1 ≤ m`, depends continuously on the map
-for the weak Whitney topology. -/
+/-- The frame at {lean}`p` of a $`C^m` self-map of the sphere, $`1 \le m`, depends continuously on
+the map for the weak Whitney topology. -/
 theorem continuous_sphereFrame (hm : 1 ≤ m) :
     Continuous fun f : C^m⟮𝓡 n, sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1;
         𝓡 n, sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1⟯ ↦

@@ -11,41 +11,46 @@ import TauCeti.Geometry.Manifold.ContMDiffMap.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of a Lie algebroid to an open subset
 
-Let `A` be a Lie algebroid on a smooth vector bundle `V` of finite rank over a finite-dimensional
-Hausdorff manifold `M`, and let `U` be an open subset of `M`. The restriction of `V` to `U` (the
-pullback of `V` along the inclusion of `U`) carries a Lie algebroid structure
-`TauCeti.LieAlgebroid.restrict A U`, whose anchor is the anchor of `A` read through the canonical
-identification of the tangent spaces of `U` and `M`.
+Let $`A` be a Lie algebroid on a smooth vector bundle $`V` of finite rank over a finite-dimensional
+Hausdorff manifold $`M`, and let $`U` be an open subset of $`M`. The restriction of $`V` to $`U`
+(the pullback of $`V` along the inclusion of $`U`) carries a Lie algebroid structure
+{forward}`TauCeti.LieAlgebroid.restrict` applied to $`A` and $`U`, whose anchor is the anchor of
+$`A` read through the canonical identification of the tangent spaces of $`U` and $`M`.
 
-A smooth section over `U` agrees near each point of `U` with a global smooth section
-(`ContMDiffSection.exists_eventually_eq_of_opens`), and the bracket of `A` is local
-(`TauCeti.LieAlgebroid.bracket_apply_eq_of_eventuallyEq`). The bracket of two sections over `U`
-at a point `x` is therefore the bracket at `x` of any two global sections agreeing with them near
-`x` (`TauCeti.LieAlgebroid.restrict_bracket_apply_eq_of_eventuallyEq`). In particular,
-restriction of global sections intertwines the brackets
-(`TauCeti.LieAlgebroid.restrict_bracket_restrict`), so it is a morphism of Lie algebras
-`TauCeti.LieAlgebroid.restrictLieHom` from the sections of `A` to those of its restriction.
+A smooth section over $`U` agrees near each point of $`U` with a global smooth section
+({name}`ContMDiffSection.exists_eventually_eq_of_opens`), and the bracket of $`A` is local
+({name}`TauCeti.LieAlgebroid.bracket_apply_eq_of_eventuallyEq`). The bracket of two sections over
+$`U` at a point $`x` is therefore the bracket at $`x` of any two global sections agreeing with them
+near $`x` ({forward}`TauCeti.LieAlgebroid.restrict_bracket_apply_eq_of_eventuallyEq`). In
+particular, restriction of global sections intertwines the brackets
+({forward}`TauCeti.LieAlgebroid.restrict_bracket_restrict`), so it is a morphism of Lie algebras
+{forward}`TauCeti.LieAlgebroid.restrictLieHom` from the sections of $`A` to those of its
+restriction.
 
 ## Main definitions
 
-* `TauCeti.LieAlgebroid.restrict`: the restriction of a Lie algebroid to an open subset.
-* `TauCeti.LieAlgebroid.restrictLieHom`: restriction of sections, as a Lie algebra morphism.
+* {forward}`TauCeti.LieAlgebroid.restrict`: the restriction of a Lie algebroid to an open subset.
+* {forward}`TauCeti.LieAlgebroid.restrictLieHom`: restriction of sections, as a Lie algebra
+  morphism.
 
 ## Implementation notes
 
-The fibre of the restricted bundle over `x : U` is, by definition of the pullback bundle, the
-fibre `V x` of `V`, with the same algebraic structure. The algebraic laws of the restricted bracket
-are reduced to those of `A` through restrictions of global sections, which keeps both sides of
-each comparison in the fibres of the restricted bundle. The remaining comparisons of values in the
-fibres of `V` and of the restriction use this definitional identification.
+The fibre of the restricted bundle over $`x : U` is, by definition of the pullback bundle, the fibre
+$`V(x)` of $`V`, with the same algebraic structure. The algebraic laws of the restricted bracket are
+reduced to those of $`A` through restrictions of global sections, which keeps both sides of each
+comparison in the fibres of the restricted bundle. The remaining comparisons of values in the fibres
+of $`V` and of the restriction use this definitional identification.
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §3.3.
 -/
 
@@ -70,15 +75,15 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   (A : LieAlgebroid I F V) (U : Opens M)
 
-/-- The bracket of two sections over `U` at `x`: the bracket at `x` of chosen global sections
-agreeing with them near `x`. -/
+/-- The bracket of two sections over {lean}`U` at {lean}`x`: the bracket at {lean}`x` of chosen
+global sections agreeing with them near {lean}`x`. -/
 private def restrictBracketAt
     (a b : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯) (x : U) :
     V x :=
   A.bracket (extendAt a x) (extendAt b x) x
 
-/-- The bracket of two sections over `U` at `x` is the bracket at `x` of any two global sections
-agreeing with them near `x`. -/
+/-- The bracket of two sections over {lean}`U` at {lean}`x` is the bracket at {lean}`x` of any two
+global sections agreeing with them near {lean}`x`. -/
 private theorem restrictBracketAt_eq
     {a b : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯} {x : U}
     {a' b' : Cₛ^∞⟮I; F, V⟯} (ha : ∀ᶠ y : U in 𝓝 x, a' y = a y)
@@ -91,8 +96,8 @@ private theorem restrictBracketAt_eq
   · filter_upwards [eventually_extendAt b x, hb] with y h h'
     exact h.trans h'.symm
 
-/-- Near `x`, the bracket of two sections over `U` is the bracket of any two global sections
-agreeing with them near `x`. -/
+/-- Near {lean}`x`, the bracket of two sections over {lean}`U` is the bracket of any two global
+sections agreeing with them near {lean}`x`. -/
 private theorem eventually_restrictBracketAt_eq
     {a b : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯} {x : U}
     {a' b' : Cₛ^∞⟮I; F, V⟯} (ha : ∀ᶠ y : U in 𝓝 x, a' y = a y)
@@ -101,7 +106,7 @@ private theorem eventually_restrictBracketAt_eq
   filter_upwards [eventually_eventually_nhds.2 ha, eventually_eventually_nhds.2 hb] with y ha hb
   exact (restrictBracketAt_eq A U ha hb).symm
 
-/-- The bracket of two sections over `U`, as a smooth section over `U`. -/
+/-- The bracket of two sections over {lean}`U`, as a smooth section over {lean}`U`. -/
 private def restrictBracketSection
     (a b : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯) :
     Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯ where
@@ -113,8 +118,8 @@ private def restrictBracketSection
       (eventually_extendAt b x)] with y hy
     rw [← hy, ContMDiffSection.restrict_apply]
 
-/-- The bracket of two sections over `U` at `x` is the value at `x` of the restriction of the
-bracket of any two global sections agreeing with them near `x`. -/
+/-- The bracket of two sections over {lean}`U` at {lean}`x` is the value at {lean}`x` of the
+restriction of the bracket of any two global sections agreeing with them near {lean}`x`. -/
 private theorem restrictBracketSection_apply_eq_restrict
     {a b : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯} {x : U}
     {a' b' : Cₛ^∞⟮I; F, V⟯} (ha : ∀ᶠ y : U in 𝓝 x, a' y = a y)
@@ -122,9 +127,9 @@ private theorem restrictBracketSection_apply_eq_restrict
     restrictBracketSection A U a b x = (A.bracket a' b').restrict U x :=
   (restrictBracketAt_eq A U ha hb).trans (ContMDiffSection.restrict_apply _ U x).symm
 
-/-- The bracket of sections over `U`, as an `ℝ`-bilinear map. Each law at `x` is the
-corresponding law of the bracket of `A`, applied to global sections agreeing with the given
-sections near `x`. -/
+/-- The bracket of sections over {lean}`U`, as an $`\mathbb{R}`-bilinear map. Each law at $`x` is
+the corresponding law of the bracket of {lean}`A`, applied to global sections agreeing with the
+given sections near $`x`. -/
 private def restrictBracket :
     Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯ →ₗ[ℝ]
       Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯ →ₗ[ℝ]
@@ -185,8 +190,8 @@ private theorem restrictBracket_apply_eq_restrict
 
 variable [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
 
-/-- The anchor of the restriction of `A` to `U`: the anchor of `A`, read through the canonical
-identification of the tangent spaces of `U` and `M`. -/
+/-- The anchor of the restriction of {lean}`A` to {lean}`U`: the anchor of {lean}`A`, read through
+the canonical identification of the tangent spaces of {lean}`U` and {lean}`M`. -/
 private def restrictAnchor :
     Cₛ^∞⟮I; F →L[ℝ] E, fun x : U ↦
       ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V) x →L[ℝ] TangentSpace I x⟯ where
@@ -209,9 +214,9 @@ private theorem restrictAnchor_apply (x : U)
     restrictAnchor A U x v = (Manifold.tangentSpaceOpenEquiv (I := I) x).symm (A.anchor x v) :=
   (rfl)
 
-/-- The restriction of a Lie algebroid to an open subset `U`: the restricted bundle, with the
-anchor read through the identification of the tangent spaces of `U` and `M`, and the bracket of
-global sections agreeing near each point with the given sections over `U`. -/
+/-- The restriction of a Lie algebroid to an open subset {lean}`U`: the restricted bundle, with the
+anchor read through the identification of the tangent spaces of {lean}`U` and {lean}`M`, and the
+bracket of global sections agreeing near each point with the given sections over {lean}`U`. -/
 def restrict : LieAlgebroid I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V) where
   anchor := restrictAnchor A U
   bracket := restrictBracket A U
@@ -253,8 +258,8 @@ def restrict : LieAlgebroid I F ((⟨Subtype.val, continuous_subtypeVal⟩ : C(U
     -- This is the Leibniz rule of `A` for the extensions, read in the fibre of `V` over `x`.
     exact A.bracket_smul_apply (extendAt a x) (extendAt b x) g x
 
-/-- The anchor of the restriction of `A` to `U` is the anchor of `A`, read through the canonical
-identification of the tangent spaces of `U` and `M`. -/
+/-- The anchor of the restriction of {lean}`A` to {lean}`U` is the anchor of {lean}`A`, read through
+the canonical identification of the tangent spaces of {lean}`U` and {lean}`M`. -/
 -- Normalize the bundled inclusion in the implicit pullback-fibre type for simplification.
 @[simp]
 theorem restrict_anchor_apply (x : U) (v : V x) :
@@ -262,8 +267,8 @@ theorem restrict_anchor_apply (x : U) (v : V x) :
       (Manifold.tangentSpaceOpenEquiv (I := I) x).symm (A.anchor x v)) :=
   (rfl)
 
-/-- The bracket of two sections over `U` at a point `x` is the bracket at `x` of any two global
-sections agreeing with them near `x`. -/
+/-- The bracket of two sections over {lean}`U` at a point {lean}`x` is the bracket at {lean}`x` of
+any two global sections agreeing with them near {lean}`x`. -/
 theorem restrict_bracket_apply_eq_of_eventuallyEq
     {a b : Cₛ^∞⟮I; F, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, M)) *ᵖ V⟯} {x : U}
     {a' b' : Cₛ^∞⟮I; F, V⟯} (ha : ∀ᶠ y : U in 𝓝 x, a' y = a y)
@@ -271,7 +276,8 @@ theorem restrict_bracket_apply_eq_of_eventuallyEq
     (A.restrict U).bracket a b x = A.bracket a' b' x :=
   restrictBracketAt_eq A U ha hb
 
-/-- Restriction to `U` intertwines the brackets of global sections and of sections over `U`. -/
+/-- Restriction to {lean}`U` intertwines the brackets of global sections and of sections over
+{lean}`U`. -/
 -- Normalize the bundled inclusion in the implicit pullback-bundle type for simplification.
 @[simp]
 theorem restrict_bracket_restrict (a b : Cₛ^∞⟮I; F, V⟯) :
@@ -285,8 +291,8 @@ theorem restrict_bracket_restrict (a b : Cₛ^∞⟮I; F, V⟯) :
         ContMDiffSection.restrict_apply]
   exact h
 
-/-- Restriction of sections to `U`, as a morphism of Lie algebras from the sections of `A` to the
-sections of its restriction to `U`. -/
+/-- Restriction of sections to {lean}`U`, as a morphism of Lie algebras from the sections of
+{lean}`A` to the sections of its restriction to {lean}`U`. -/
 def restrictLieHom : A.Sections →ₗ⁅ℝ⁆ (A.restrict U).Sections where
   toFun s := (A.restrict U).sectionsEquiv.symm ((A.sectionsEquiv s).restrict U)
   map_add' s t := by simp
@@ -298,7 +304,7 @@ def restrictLieHom : A.Sections →ₗ⁅ℝ⁆ (A.restrict U).Sections where
     simp only [LinearEquiv.apply_symm_apply, sectionsEquiv_lie]
     exact (A.restrict_bracket_restrict U _ _).symm
 
-/-- The restriction morphism sends a section of `A` to its restriction to `U`. -/
+/-- The restriction morphism sends a section of {lean}`A` to its restriction to {lean}`U`. -/
 -- Normalize the bundled inclusion in the implicit pullback-bundle type for simplification.
 @[simp]
 theorem sectionsEquiv_restrictLieHom (s : A.Sections) :

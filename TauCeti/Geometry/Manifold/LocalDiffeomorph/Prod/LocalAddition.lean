@@ -9,45 +9,49 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local additions on a normed space
 
-A family of maps `A q : E → E`, `q ∈ E`, with `A q 0 = q` and with derivative the identity at
-`0`, is a *local addition* near the points `q` where this holds: for small `v`, the point
-`A q v` is a deformation of `q + v`. The point of a local addition in the sense of Kriegl and
-Michor is that `(q, v) ↦ (q, A q v)` is a diffeomorphism from a neighbourhood of the zero section
-onto a neighbourhood of the diagonal, so that maps `u` close to a map `u₀` are written uniquely
-as `u = A u₀ ξ` with `ξ` small. Local additions adapted to a submanifold, for which `A q v`
-stays on the submanifold exactly along tangent vectors, give the charts on spaces of maps with
-boundary values on that submanifold.
+A family of maps $`A q : E \to E`, $`q \in E`, with $`A q 0 = q` and with derivative the identity at
+$`0`, is a _local addition_ near the points $`q` where this holds: for small $`v`, the point
+$`A q v` is a deformation of $`q + v`. The point of a local addition in the sense of Kriegl and
+Michor is that $`(q, v) \mapsto (q, A q v)` is a diffeomorphism from a neighbourhood of the zero
+section onto a neighbourhood of the diagonal, so that maps $`u` close to a map $`u_0` are written
+uniquely as $`u = A u_0 \xi` with $`\xi` small. Local additions adapted to a submanifold, for which
+$`A q v` stays on the submanifold exactly along tangent vectors, give the charts on spaces of maps
+with boundary values on that submanifold.
 
 This file proves the local-addition property by the inverse function theorem. Only the second
-condition, on the derivative at `0`, is needed for `(q, v) ↦ (q, A q v)` to be a local
+condition, on the derivative at $`0`, is needed for $`(q, v) \mapsto (q, A q v)` to be a local
 diffeomorphism. The normalization producing that condition is in
-`TauCeti.Analysis.Calculus.FDeriv.NormalizeAtZero`.
+{module -checked}`TauCeti.Analysis.Calculus.FDeriv.NormalizeAtZero`.
 
-* `TauCeti.isLocalDiffeomorphAt_prodMk_of_hasFDerivAt_id`: if the derivative of `A q₀` at `0` is
-  the identity, then `(q, v) ↦ (q, A q v)` is a local diffeomorphism at `(q₀, 0)` when `A` is
-  jointly `C^n`, `1 ≤ n`, since its derivative there is the invertible shear
-  `(a, b) ↦ (a, b + L a)`, with `L` the derivative of `q ↦ A q 0` at `q₀`
-  (`DifferentiableAt.hasFDerivAt_fst_prodMk_of_slices`).
-* `IsCompact.exists_injOn_prodMk_isLocalDiffeomorphOn`: over a neighbourhood of a compact set of
-  base points the local diffeomorphisms combine. There are an open `U` containing the compact set
-  and `ε > 0` such that `(q, v) ↦ (q, A q v)` is injective and a local diffeomorphism on
-  `U ×ˢ ball 0 ε`, so it is a diffeomorphism of `U ×ˢ ball 0 ε` onto an open subset of `E × E`.
-  When moreover `A q 0 = q` on `U`, this open subset contains the diagonal over `U`.
-* `TauCeti.exists_injOn_prodMk_isLocalDiffeomorphOn_of_eventually_eq_add`: the same on
-  `univ ×ˢ ball 0 ε` for a local addition defined everywhere which is `q + v` outside a compact
-  set of base points.
-* `IsCompact.exists_localAddition_eventuallyEq`: on a finite-dimensional real space, a local
-  addition defined near a compact set `K` extends to a local addition on the whole space,
-  equal to the original one near `K` and to `q + v` far from `K`. It is the blend
-  `q + v + χ q • (A q v - (q + v))` with a cutoff `χ` equal to `1` near `K`.
+* {forward}`TauCeti.isLocalDiffeomorphAt_prodMk_of_hasFDerivAt_id`: if the derivative of $`A q_0` at
+  $`0` is the identity, then $`(q, v) \mapsto (q, A q v)` is a local diffeomorphism at $`(q_0, 0)`
+  when $`A` is jointly $`C^n`, $`1 \le n`, since its derivative there is the invertible shear
+  $`(a, b) \mapsto (a, b + L a)`, with $`L` the derivative of $`q \mapsto A q 0` at $`q_0`
+  ({name}`DifferentiableAt.hasFDerivAt_fst_prodMk_of_slices`).
+* {forward}`IsCompact.exists_injOn_prodMk_isLocalDiffeomorphOn`: over a neighbourhood of a compact
+  set of base points the local diffeomorphisms combine. There are an open $`U` containing the
+  compact set and $`\varepsilon > 0` such that $`(q, v) \mapsto (q, A q v)` is injective and a local
+  diffeomorphism on $`U \times B(0, \varepsilon)`, so it is a diffeomorphism of
+  $`U \times B(0, \varepsilon)` onto an open subset of $`E \times E`. When moreover $`A q 0 = q` on
+  $`U`, this open subset contains the diagonal over $`U`.
+* {forward}`TauCeti.exists_injOn_prodMk_isLocalDiffeomorphOn_of_eventually_eq_add`: the same on
+  $`E \times B(0, \varepsilon)` for a local addition defined everywhere which is $`q + v` outside a
+  compact set of base points.
+* {forward}`IsCompact.exists_localAddition_eventuallyEq`: on a finite-dimensional real space, a
+  local addition defined near a compact set $`K` extends to a local addition on the whole space,
+  equal to the original one near $`K` and to $`q + v` far from $`K`. It is the blend
+  $`q + v + \chi q \cdot (A q v - (q + v))` with a cutoff $`\chi` equal to $`1` near $`K`.
 
 ## References
 
-* A. Kriegl and P. W. Michor, *The Convenient Setting of Global Analysis*, Mathematical Surveys
+* A. Kriegl and P. W. Michor, _The Convenient Setting of Global Analysis_, Mathematical Surveys
   and Monographs 53, American Mathematical Society, 1997, Section 42.4 (local additions).
 -/
 
@@ -63,9 +67,9 @@ section RCLike
 variable {𝕂 : Type*} [RCLike 𝕂] {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕂 E]
   [CompleteSpace E] {A : E → E → E} {q₀ : E} {n : WithTop ℕ∞}
 
-/-- **Local additions are local diffeomorphisms.** If `A` is jointly `C^n` on an open set `s`
-containing `(q₀, 0)`, with `1 ≤ n`, and `A q₀` has derivative the identity at `0`, then
-`(q, v) ↦ (q, A q v)` is a `C^n` local diffeomorphism at `(q₀, 0)`. -/
+/-- *Local additions are local diffeomorphisms.* If {lean}`A` is jointly $`C^n` on an open set
+{lean}`s` containing $`(q_0, 0)`, with $`1 \le n`, and {lean}`A q₀` has derivative the identity at
+$`0`, then $`(q, v) \mapsto (q, A q v)` is a $`C^n` local diffeomorphism at $`(q_0, 0)`. -/
 theorem isLocalDiffeomorphAt_prodMk_of_hasFDerivAt_id {s : Set (E × E)}
     (hA : ContDiffOn 𝕂 n (uncurry A) s) (hs : IsOpen s) (hq₀ : (q₀, 0) ∈ s) (hn : 1 ≤ n)
     (hv : HasFDerivAt (A q₀) (ContinuousLinearMap.id 𝕂 E) 0) :
@@ -81,10 +85,11 @@ theorem isLocalDiffeomorphAt_prodMk_of_hasFDerivAt_id {s : Set (E × E)}
       (.refl 𝕂 E) (fderiv 𝕂 (fun q ↦ A q 0) q₀)) (contDiffOn_fst.prodMk hA) hs hq₀ hn
     (hd.hasFDerivAt_fst_prodMk_of_slices h0.hasFDerivAt hv).fderiv.symm
 
-/-- **Local additions over a compact set.** Let `A` be jointly `C^n` on an open set `s`, with
-`1 ≤ n`, and let `K` be a compact set with `(q, 0) ∈ s` and the derivative of `A q` at `0` the
-identity for `q ∈ K`. Then there are an open set `U ⊇ K` and `ε > 0` such that
-`(q, v) ↦ (q, A q v)` is injective and a `C^n` local diffeomorphism on `U ×ˢ ball 0 ε ⊆ s`. -/
+/-- *Local additions over a compact set.* Let {lean}`A` be jointly $`C^n` on an open set {lean}`s`,
+with $`1 \le n`, and let {lean}`K` be a compact set with $`(q, 0) \in s` and the derivative of
+$`A q` at $`0` the identity for $`q \in K`. Then there are an open set $`U \supseteq K` and
+$`\varepsilon > 0` such that $`(q, v) \mapsto (q, A q v)` is injective and a $`C^n` local
+diffeomorphism on {forward_lean}`U ×ˢ ball 0 ε ⊆ s`. -/
 theorem _root_.IsCompact.exists_injOn_prodMk_isLocalDiffeomorphOn {K : Set E} (hK : IsCompact K)
     {s : Set (E × E)} (hA : ContDiffOn 𝕂 n (uncurry A) s) (hs : IsOpen s) (hn : 1 ≤ n)
     (hKs : ∀ q ∈ K, (q, 0) ∈ s) (hv : ∀ q ∈ K, HasFDerivAt (A q) (ContinuousLinearMap.id 𝕂 E) 0) :
@@ -113,11 +118,11 @@ theorem _root_.IsCompact.exists_injOn_prodMk_isLocalDiffeomorphOn {K : Set E} (h
   exact ⟨U, hU, hKU, ε, hε, hUε.trans inter_subset_right,
     hinj.mono (hUε.trans inter_subset_left), fun p ↦ hloc ⟨p, (hUε p.property).1⟩⟩
 
-/-- **Local additions that are the addition far away.** Let `A` be jointly `C^n` on
-`univ ×ˢ ball 0 ε`, with `1 ≤ n` and `0 < ε`, with the derivative of `A q` at `0` the identity
-for every `q`, and with `A q v = q + v` for `q` outside a compact set. Then for some
-`0 < ε' ≤ ε` the map `(q, v) ↦ (q, A q v)` is injective and a `C^n` local diffeomorphism on
-`univ ×ˢ ball 0 ε'`. -/
+/-- *Local additions that are the addition far away.* Let {lean}`A` be jointly $`C^n` on
+{lean}`univ ×ˢ ball 0 ε`, with $`1 \le n` and $`0 < \varepsilon`, with the derivative of $`A q` at
+$`0` the identity for every $`q`, and with $`A q v = q + v` for $`q` outside a compact set. Then for
+some $`0 < \varepsilon' \le \varepsilon` the map $`(q, v) \mapsto (q, A q v)` is injective and a
+$`C^n` local diffeomorphism on {forward_lean}`univ ×ˢ ball 0 ε'`. -/
 theorem exists_injOn_prodMk_isLocalDiffeomorphOn_of_eventually_eq_add {ε : ℝ}
     (hA : ContDiffOn 𝕂 n (uncurry A) (univ ×ˢ ball 0 ε)) (hε : 0 < ε) (hn : 1 ≤ n)
     (hv : ∀ q, HasFDerivAt (A q) (ContinuousLinearMap.id 𝕂 E) 0)
@@ -159,13 +164,14 @@ section Real
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {A : E → E → E} {n : WithTop ℕ∞}
 
-/-- **Extension of a local addition from a neighbourhood of a compact set.** Let `A` be jointly
-`C^n` on an open set `s`, with `1 ≤ n ≤ ∞`, and let `K` be compact, such that near `K` the points
-`(q, 0)` lie in `s`, `A q 0 = q`, and the derivative of `A q` at `0` is the identity. Then there
-are a map `A'` and `ε > 0` such that `A'` is jointly `C^n` on `univ ×ˢ ball 0 ε`, `A' q 0 = q` and
-`A' q` has derivative the identity at `0` for every `q`, `A' q = A q` for `q` near `K`,
-`A' q v = q + v` for `q` outside a compact set, and `(q, v) ↦ (q, A' q v)` is injective and a
-`C^n` local diffeomorphism on `univ ×ˢ ball 0 ε`. -/
+/-- *Extension of a local addition from a neighbourhood of a compact set.* Let {lean}`A` be jointly
+$`C^n` on an open set {lean}`s`, with $`1 \le n \le \infty`, and let {lean}`K` be compact, such that
+near {lean}`K` the points $`(q, 0)` lie in {lean}`s`, $`A q 0 = q`, and the derivative of $`A q` at
+$`0` is the identity. Then there are a map $`A'` and $`\varepsilon > 0` such that $`A'` is jointly
+$`C^n` on {forward_lean}`univ ×ˢ ball 0 ε`, $`A' q 0 = q` and $`A' q` has derivative the identity at
+$`0` for every $`q`, $`A' q = A q` for $`q` near {lean}`K`, $`A' q v = q + v` for $`q` outside a
+compact set, and $`(q, v) \mapsto (q, A' q v)` is injective and a $`C^n` local diffeomorphism on
+{forward_lean}`univ ×ˢ ball 0 ε`. -/
 theorem _root_.IsCompact.exists_localAddition_eventuallyEq {K : Set E} (hK : IsCompact K)
     {s : Set (E × E)} (hA : ContDiffOn ℝ n (uncurry A) s) (hs : IsOpen s) (hn : 1 ≤ n)
     (hn' : n ≤ ∞) (hKA : ∀ᶠ q in 𝓝ˢ K, (q, 0) ∈ s ∧ A q 0 = q ∧

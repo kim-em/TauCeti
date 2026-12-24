@@ -11,79 +11,92 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Sym.Card
 public import Mathlib.Geometry.Manifold.Instances.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stiefel manifolds of orthonormal frames
 
-For a finite-dimensional real inner product space `E` of dimension `n`, the *Stiefel manifold*
-`V_k(E)` is the set `TauCeti.stiefel E k` of orthonormal families `v : Fin k → E`. It is a compact
-smooth manifold of dimension `k n - (k + 1).choose 2`, modelled here on
-`Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ`. It is nonempty exactly when `k ≤ n`. For `k = 2`
-it is the manifold of orthonormal `2`-frames `(u, v)`, of dimension `2 n - 3`, which is also the
-unit tangent bundle of the unit sphere of `E`: `v` is a unit vector tangent to the sphere at `u`.
+For a finite-dimensional real inner product space $`E` of dimension $`n`, the _Stiefel manifold_
+$`V_k(E)` is the set {forward}`TauCeti.stiefel` applied to $`E` and $`k` of orthonormal families
+$`v \colon \operatorname{Fin}(k) \to E`. It is a compact smooth manifold of dimension
+$`k n - \binom{k + 1}{2}`, modelled here on
+$`\operatorname{Fin}\left(k \cdot \operatorname{finrank}(\mathbb{R}, E) - \binom{k + 1}{2}\right) \to \mathbb{R}`.
+It is nonempty exactly when $`k \le n`. For $`k = 2` it is the manifold of orthonormal $`2`-frames
+$`(u, v)`, of dimension $`2 n - 3`, which is also the unit tangent bundle of the unit sphere of
+$`E`: $`v` is a unit vector tangent to the sphere at $`u`.
 
-The smooth structure is that of a regular level set. The *Gram map* `TauCeti.gramSym2` sends a
-family `v` to its inner products `⟪v i, v j⟫`, indexed by the unordered pairs `s(i, j)` since the
-real inner product is symmetric. Orthonormal families are its fibre over the function equal to `1`
-on the diagonal and `0` off it. At an orthonormal family `v` its derivative
-`a ↦ (s(i, j) ↦ ⟪v i, a j⟫ + ⟪a i, v j⟫)` is surjective: the family `a i = ∑ⱼ (t s(i, j) / 2) • v j`
-is sent to `t`. So `TauCeti.levelSetChartedSpace` and `TauCeti.isManifold_levelSet` make the Stiefel
-manifold an analytic manifold, of dimension the index of that derivative,
-`k n - (k + 1).choose 2`, the dimension of the space of `k`-families minus the number of unordered
-pairs of indices.
+The smooth structure is that of a regular level set. The _Gram map_ {forward}`TauCeti.gramSym2`
+sends a family $`v` to its inner products $`\langle v_i, v_j \rangle`, indexed by the unordered
+pairs $`s(i, j)` since the real inner product is symmetric. Orthonormal families are its fibre over
+the function equal to $`1` on the diagonal and $`0` off it. At an orthonormal family $`v` its
+derivative $`a \mapsto (s(i, j) \mapsto \langle v_i, a_j \rangle + \langle a_i, v_j \rangle)` is
+surjective: the family $`a_i = \sum_j (t(s(i, j)) / 2) \cdot v_j` is sent to $`t`. So
+{name}`TauCeti.levelSetChartedSpace` and {name}`TauCeti.isManifold_levelSet` make the Stiefel
+manifold an analytic manifold, of dimension the index of that derivative, $`k n - \binom{k + 1}{2}`,
+the dimension of the space of $`k`-families minus the number of unordered pairs of indices.
 
-The **normal vector field** `ν_s` (`TauCeti.stiefelNormal`) puts `v j` in slot `i`, `v i` in slot
-`j` and `0` elsewhere, for `s = s(i, j)`. At a frame the derivative of the Gram map sends `ν_s v`
-to `2` times the coordinate vector of `s` (`TauCeti.gramSym2Deriv_stiefelNormal`), so the normals
-give an explicit right inverse of that derivative up to the factor `2`.
+The *normal vector field* $`\nu_s` ({forward}`TauCeti.stiefelNormal`) puts $`v_j` in slot $`i`,
+$`v_i` in slot $`j` and $`0` elsewhere, for $`s = s(i, j)`. At a frame the derivative of the Gram
+map sends $`\nu_s v` to $`2` times the coordinate vector of $`s`
+({forward}`TauCeti.gramSym2Deriv_stiefelNormal`), so the normals give an explicit right inverse of
+that derivative up to the factor $`2`.
 
-For this structure the inclusion into `Fin k → E` is smooth, and so is the map
-`TauCeti.stiefelProj E k i` sending a frame to its `i`th vector in the unit sphere with Mathlib's
-manifold structure.
+For this structure the inclusion into {forward_lean}`Fin k → E` is smooth, and so is the map
+{forward}`TauCeti.stiefelProj` applied to $`E`, $`k` and $`i` sending a frame to its $`i`th vector
+in the unit sphere with Mathlib's manifold structure.
 
 ## Main definitions
 
-* `TauCeti.gramSym2`: the Gram map of `k`-families, with values on unordered pairs of indices.
-* `TauCeti.stiefelNormal`: the normal vector field `ν_s` of the Stiefel manifold, indexed by an
-  unordered pair `s` of indices.
-* `TauCeti.stiefel E k`: the Stiefel manifold of orthonormal `k`-frames of `E`.
-* `TauCeti.stiefelProj E k i`: the `i`th vector of a frame, as a point of the unit sphere.
+* {forward}`TauCeti.gramSym2`: the Gram map of $`k`-families, with values on unordered pairs of
+  indices.
+* {forward}`TauCeti.stiefelNormal`: the normal vector field $`\nu_s` of the Stiefel manifold,
+  indexed by an unordered pair $`s` of indices.
+* {forward}`TauCeti.stiefel` applied to $`E` and $`k`: the Stiefel manifold of orthonormal
+  $`k`-frames of $`E`.
+* {forward}`TauCeti.stiefelProj` applied to $`E`, $`k` and $`i`: the $`i`th vector of a frame, as a
+  point of the unit sphere.
 
 ## Main results
 
-* `TauCeti.mem_stiefel_iff`: the points of `TauCeti.stiefel E k` are the orthonormal families.
-* `TauCeti.mem_stiefel_two_iff`: the points of `TauCeti.stiefel E 2` are the pairs of orthogonal
-  unit vectors.
-* `TauCeti.mem_stiefel_two_euclideanSpace_iff`: orthonormality of a pair of vectors of a Euclidean
-  space, in terms of dot products of coordinates.
-* `TauCeti.nonempty_stiefel`: the Stiefel manifold is nonempty exactly when `k ≤ finrank ℝ E`.
-* `TauCeti.gramSym2Deriv_surjective` and `TauCeti.index_gramSym2Deriv`: the Gram map is regular
-  along the Stiefel manifold, with derivative of index `k n - (k + 1).choose 2`.
-* `TauCeti.gramSym2Deriv_stiefelNormal`: at a frame, the derivative of the Gram map sends the
-  normal `ν_s v` to `2` times the coordinate vector of `s`.
-* `TauCeti.stiefel.instIsManifold`: the Stiefel manifold is a `C^r` manifold for every `r`.
-* `TauCeti.isCompact_stiefel`: the Stiefel manifold is compact.
-* `TauCeti.contMDiff_coe_stiefel` and `TauCeti.contMDiff_stiefelProj`: the inclusion into
-  `Fin k → E` and the projections to the unit sphere are smooth.
-* `TauCeti.continuous_stiefelProj`: the projections to the unit sphere are continuous in every
-  dimension.
-* `TauCeti.range_mfderiv_coe_stiefel`: the tangent space of the Stiefel manifold at `v`, as the
-  range of the differential of the inclusion, is the kernel of the derivative of the Gram map;
-  `TauCeti.gramSym2Deriv_mfderiv_coe_stiefel` is the inclusion of the range in the kernel.
-* `TauCeti.injective_mfderiv_coe_stiefel`: the differential of the inclusion is injective.
-* `ContMDiff.codRestrict_stiefel`: smooth maps with orthonormal values are smooth maps into
+* {forward}`TauCeti.mem_stiefel_iff`: the points of {forward}`TauCeti.stiefel` applied to $`E` and
+  $`k` are the orthonormal families.
+* {forward}`TauCeti.mem_stiefel_two_iff`: the points of
+  {forward_lean (ns := TauCeti)}`stiefel E 2` are the pairs of orthogonal unit vectors.
+* {forward}`TauCeti.mem_stiefel_two_euclideanSpace_iff`: orthonormality of a pair of vectors of a
+  Euclidean space, in terms of dot products of coordinates.
+* {forward}`TauCeti.nonempty_stiefel`: the Stiefel manifold is nonempty exactly when
+  $`k \le \operatorname{finrank}(\mathbb{R}, E)`.
+* {forward}`TauCeti.gramSym2Deriv_surjective` and {forward}`TauCeti.index_gramSym2Deriv`: the Gram
+  map is regular along the Stiefel manifold, with derivative of index $`k n - \binom{k + 1}{2}`.
+* {forward}`TauCeti.gramSym2Deriv_stiefelNormal`: at a frame, the derivative of the Gram map sends
+  the normal $`\nu_s v` to $`2` times the coordinate vector of $`s`.
+* {forward}`TauCeti.stiefel.instIsManifold`: the Stiefel manifold is a $`C^r` manifold for every
+  $`r`.
+* {forward}`TauCeti.isCompact_stiefel`: the Stiefel manifold is compact.
+* {forward}`TauCeti.contMDiff_coe_stiefel` and {forward}`TauCeti.contMDiff_stiefelProj`: the
+  inclusion into {forward_lean}`Fin k → E` and the projections to the unit sphere are smooth.
+* {forward}`TauCeti.continuous_stiefelProj`: the projections to the unit sphere are continuous in
+  every dimension.
+* {forward}`TauCeti.range_mfderiv_coe_stiefel`: the tangent space of the Stiefel manifold at $`v`,
+  as the range of the differential of the inclusion, is the kernel of the derivative of the Gram
+  map; {forward}`TauCeti.gramSym2Deriv_mfderiv_coe_stiefel` is the inclusion of the range in the
+  kernel.
+* {forward}`TauCeti.injective_mfderiv_coe_stiefel`: the differential of the inclusion is injective.
+* {forward}`ContMDiff.codRestrict_stiefel`: smooth maps with orthonormal values are smooth maps into
   the Stiefel manifold.
-* `TauCeti.finrank_stiefelTwoModel`: the manifold of orthonormal two-frames of a space of
-  dimension `n + 2` has dimension `2 n + 1`.
-* `TauCeti.stiefelTwoReflection`: the frame reflection `(u, v) ↦ (u, -v)`, an involution
-  (`TauCeti.stiefelTwoReflection_stiefelTwoReflection`), smooth by
-  `TauCeti.contMDiff_stiefelTwoReflection`.
+* {forward}`TauCeti.finrank_stiefelTwoModel`: the manifold of orthonormal two-frames of a space of
+  dimension $`n + 2` has dimension $`2 n + 1`.
+* {forward}`TauCeti.stiefelTwoReflection`: the frame reflection $`(u, v) \mapsto (u, -v)`, an
+  involution ({forward}`TauCeti.stiefelTwoReflection_stiefelTwoReflection`), smooth by
+  {forward}`TauCeti.contMDiff_stiefelTwoReflection`.
 
 ## References
 
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, Chapter 5.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 5 (regular level sets).
 -/
 
@@ -102,15 +115,16 @@ section Normal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {k : ℕ}
 
-/-- The **normal vector field** `ν_s` of the Stiefel manifold indexed by an unordered pair
-`s = s(i, j)` of indices: at a family `v`, the family `ν_s v` has `v j` in slot `i` and `v i` in
-slot `j`, and `0` in the other slots (so `ν_{s(i, i)} v` has `v i` in slot `i`). It is the
-gradient of `v ↦ ⟪v i, v j⟫` for `i ≠ j` and half the gradient of `v ↦ ⟪v i, v i⟫`. -/
+/-- The *normal vector field* $`\nu_s` of the Stiefel manifold indexed by an unordered pair
+$`s = s(i, j)` of indices: at a family $`v`, the family $`\nu_s v` has $`v_j` in slot $`i` and
+$`v_i` in slot $`j`, and $`0` in the other slots (so $`\nu_{s(i, i)} v` has $`v_i` in slot $`i`). It
+is the gradient of $`v \mapsto \langle v_i, v_j \rangle` for $`i \ne j` and half the gradient of
+$`v \mapsto \langle v_i, v_i \rangle`. -/
 def stiefelNormal (s : Sym2 (Fin k)) : (Fin k → E) →L[ℝ] Fin k → E :=
   ContinuousLinearMap.pi fun l ↦ ∑ j, if s(l, j) = s then ContinuousLinearMap.proj j else 0
 
-/-- The slot `l` of `ν_s v` is the sum of the vectors `v j` over the indices `j` with
-`s(l, j) = s`. -/
+/-- The slot {lean}`l` of $`\nu_s v` is the sum of the vectors $`v_j` over the indices $`j` with
+$`s(l, j) = s`. -/
 theorem stiefelNormal_apply (s : Sym2 (Fin k)) (v : Fin k → E) (l : Fin k) :
     stiefelNormal s v l = ∑ j, if s(l, j) = s then v j else 0 := by
   simp only [stiefelNormal, ContinuousLinearMap.pi_apply, sum_apply]
@@ -122,8 +136,10 @@ variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E] (k : ℕ)
 
 /-! ### The Gram map -/
 
-/-- The **Gram map** of `k`-families of vectors: the family `v` goes to its inner products
-`⟪v i, v j⟫`, indexed by the unordered pairs `s(i, j)` since the real inner product is symmetric. -/
+/-- The *Gram map* of {lean}`k`-families of vectors: the family {lean}`v` goes to its inner products
+$`\langle v_i, v_j \rangle`, indexed by the unordered pairs $`s(i, j)` since the real inner product
+is symmetric.
+-/
 def gramSym2 (v : Fin k → E) : Sym2 (Fin k) → ℝ :=
   Sym2.lift ⟨fun i j ↦ ⟪v i, v j⟫, fun _ _ ↦ real_inner_comm _ _⟩
 
@@ -138,8 +154,9 @@ theorem contDiff_gramSym2 {r : ℕ∞ω} : ContDiff ℝ r (gramSym2 E k) := by
   simp only [gramSym2_mk]
   exact (contDiff_apply ℝ (fun _ ↦ E) i).inner ℝ (contDiff_apply ℝ (fun _ ↦ E) j)
 
-/-- The derivative of the Gram map at `v`, sending `a` to
-`s(i, j) ↦ ⟪v i, a j⟫ + ⟪a i, v j⟫` (`TauCeti.gramSym2Deriv_apply_mk`). -/
+/-- The derivative of the Gram map at {lean}`v`, sending $`a` to
+$`s(i, j) \mapsto \langle v_i, a_j \rangle + \langle a_i, v_j \rangle`
+({forward}`TauCeti.gramSym2Deriv_apply_mk`). -/
 def gramSym2Deriv (v : Fin k → E) : (Fin k → E) →L[ℝ] Sym2 (Fin k) → ℝ :=
   ContinuousLinearMap.pi fun s ↦ Sym2.lift
     ⟨fun i j ↦ (fderivInnerCLM ℝ (v i, v j)).comp
@@ -157,7 +174,7 @@ theorem gramSym2Deriv_apply_mk (v a : Fin k → E) (i j : Fin k) :
     fderivInnerCLM_apply, ContinuousLinearMap.prod_apply, ContinuousLinearMap.proj_apply,
     ContinuousLinearMap.proj_apply]
 
-/-- `TauCeti.gramSym2Deriv E k v` is the strict derivative of the Gram map at `v`. -/
+/-- {lean}`TauCeti.gramSym2Deriv E k v` is the strict derivative of the Gram map at {lean}`v`. -/
 theorem hasStrictFDerivAt_gramSym2 (v : Fin k → E) :
     HasStrictFDerivAt (gramSym2 E k) (gramSym2Deriv E k v) v := by
   refine hasStrictFDerivAt_pi'.2 fun s ↦ ?_
@@ -169,8 +186,8 @@ theorem hasStrictFDerivAt_gramSym2 (v : Fin k → E) :
     ContinuousLinearMap.proj_apply, gramSym2Deriv_apply_mk]
 
 variable {E k} in
-/-- **The Gram map is a submersion at orthonormal families.** The family
-`a i = ∑ⱼ (t s(i, j) / 2) • v j` is sent to `t`. -/
+/-- *The Gram map is a submersion at orthonormal families.* The family
+$`a_i = \sum_j (t(s(i, j)) / 2) \cdot v_j` is sent to $`t`. -/
 theorem gramSym2Deriv_surjective {v : Fin k → E} (hv : Orthonormal ℝ v) :
     Surjective (gramSym2Deriv E k v) := by
   intro t
@@ -182,8 +199,9 @@ theorem gramSym2Deriv_surjective {v : Fin k → E} (hv : Orthonormal ℝ v) :
   ring
 
 variable {E k} in
-/-- At an orthonormal family `v`, the derivative of the Gram map sends the normal `ν_s v` to
-`2` times the indicator of `s`: the normals are dual to the coordinates of the Gram map. -/
+/-- At an orthonormal family {lean}`v`, the derivative of the Gram map sends the normal $`\nu_s v`
+to $`2` times the indicator of {lean}`s`: the normals are dual to the coordinates of the Gram map.
+-/
 theorem gramSym2Deriv_stiefelNormal {v : Fin k → E} (hv : Orthonormal ℝ v) (s : Sym2 (Fin k)) :
     gramSym2Deriv E k v (stiefelNormal s v) = Pi.single s 2 := by
   have key (a b : Fin k) : ⟪v a, stiefelNormal s v b⟫ = if s(a, b) = s then 1 else 0 := by
@@ -203,18 +221,18 @@ theorem gramSym2Deriv_stiefelNormal {v : Fin k → E} (hv : Orthonormal ℝ v) (
     split_ifs <;> norm_num
 
 variable {E k} in
-/-- At an orthonormal family, the derivative of the Gram map has index
-`k n - (k + 1).choose 2`, where `n = finrank ℝ E` and `(k + 1).choose 2` is the number of
+/-- At an orthonormal family, the derivative of the Gram map has index $`k n - \binom{k + 1}{2}`,
+where $`n = \operatorname{finrank}(\mathbb{R}, E)` and {lean}`(k + 1).choose 2` is the number of
 unordered pairs of indices.
 
-For finite-dimensional `E` the truncated subtraction is harmless: the derivative is surjective,
-so the index is the genuine dimension `k n - (k + 1).choose 2` of the kernel.
+For finite-dimensional {lean}`E` the truncated subtraction is harmless: the derivative is
+surjective, so the index is the genuine dimension $`k n - \binom{k + 1}{2}` of the kernel.
 
-For infinite-dimensional `E` the statement is a convention. If `k = 0`, the domain and the kernel
-are zero-dimensional and both sides vanish. If `k > 0`, the kernel is infinite-dimensional, so
-its `Module.finrank` is the junk value `0`, and the right-hand side is `0` because
-`finrank ℝ E = 0` (also a junk value) and natural subtraction truncates
-`0 - (k + 1).choose 2 = 0`. -/
+For infinite-dimensional {lean}`E` the statement is a convention. If $`k = 0`, the domain and the
+kernel are zero-dimensional and both sides vanish. If $`k > 0`, the kernel is infinite-dimensional,
+so its {name}`Module.finrank` is the junk value $`0`, and the right-hand side is $`0` because
+{lean}`finrank ℝ E = 0` (also a junk value) and natural subtraction truncates
+{lean}`0 - (k + 1).choose 2 = 0`. -/
 theorem index_gramSym2Deriv {v : Fin k → E} (hv : Orthonormal ℝ v) :
     (gramSym2Deriv E k v).index = (k * finrank ℝ E - (k + 1).choose 2 : ℕ) := by
   have h₁ := (gramSym2Deriv E k v).index_of_surjective (gramSym2Deriv_surjective hv)
@@ -238,12 +256,13 @@ theorem index_gramSym2Deriv {v : Fin k → E} (hv : Orthonormal ℝ v) :
 
 /-! ### The Stiefel manifold -/
 
-/-- The **Stiefel manifold** `V_k(E)` of orthonormal `k`-frames of `E`, as the fibre of the Gram
-map `TauCeti.gramSym2` over the function equal to `1` on the diagonal and `0` off it. Its points
-are the orthonormal families (`TauCeti.mem_stiefel_iff`).
+/-- The *Stiefel manifold* $`V_k(E)` of orthonormal {lean}`k`-frames of {lean}`E`, as the fibre of
+the Gram map {name}`TauCeti.gramSym2` over the function equal to $`1` on the diagonal and $`0` off
+it. Its points are the orthonormal families ({forward}`TauCeti.mem_stiefel_iff`).
 
 The body is exposed so that the subtype is, by definition, the level set on which
-`TauCeti.levelSetChartedSpace` installs the atlas of `TauCeti.stiefel.instChartedSpace`. -/
+{name}`TauCeti.levelSetChartedSpace` installs the atlas of
+{forward}`TauCeti.stiefel.instChartedSpace`. -/
 @[expose] def stiefel : Set (Fin k → E) :=
   {v | gramSym2 E k v = fun s ↦ if s.IsDiag then 1 else 0}
 
@@ -256,15 +275,15 @@ theorem mem_stiefel_iff {v : Fin k → E} : v ∈ stiefel E k ↔ Orthonormal �
   rw [orthonormal_iff_ite, stiefel, mem_ofPred_eq, funext_iff, Sym2.forall]
   simp [Sym2.mk_isDiag_iff]
 
-/-- The points of `TauCeti.stiefel E 2` are the pairs of orthogonal unit vectors. -/
+/-- The points of {lean}`TauCeti.stiefel E 2` are the pairs of orthogonal unit vectors. -/
 theorem mem_stiefel_two_iff {v : Fin 2 → E} :
     v ∈ stiefel E 2 ↔ ‖v 0‖ = 1 ∧ ‖v 1‖ = 1 ∧ ⟪v 0, v 1⟫ = 0 := by
   simp [mem_stiefel_iff, Orthonormal, Pairwise, Fin.forall_fin_two, real_inner_comm (v 0),
     and_assoc]
 
 open WithLp in
-/-- A pair of vectors of `EuclideanSpace ℝ ι` is orthonormal exactly when the dot products of their
-coordinates are those of an orthonormal pair. -/
+/-- A pair of vectors of {lean}`EuclideanSpace ℝ ι` is orthonormal exactly when the dot products of
+their coordinates are those of an orthonormal pair. -/
 theorem mem_stiefel_two_euclideanSpace_iff {ι : Type*} [Fintype ι]
     {v : Fin 2 → EuclideanSpace ℝ ι} :
     v ∈ stiefel (EuclideanSpace ℝ ι) 2 ↔
@@ -290,8 +309,8 @@ theorem update_neg_mem_stiefel (v : stiefel E k) (i : Fin k) :
   · exact .inr (Function.update_self ..)
   · exact .inl (Function.update_of_ne hj ..)
 
-/-- The Stiefel manifold of orthonormal `k`-frames of `E` is nonempty exactly when
-`k ≤ finrank ℝ E`. -/
+/-- The Stiefel manifold of orthonormal {lean}`k`-frames of {lean}`E` is nonempty exactly when
+{lean}`k ≤ finrank ℝ E`. -/
 theorem nonempty_stiefel [FiniteDimensional ℝ E] :
     (stiefel E k).Nonempty ↔ k ≤ finrank ℝ E := by
   refine ⟨fun ⟨v, hv⟩ ↦ ?_, fun h ↦ ⟨_, mem_stiefel_iff.2 <|
@@ -300,7 +319,7 @@ theorem nonempty_stiefel [FiniteDimensional ℝ E] :
 
 variable (E k)
 
-/-- The Stiefel manifold is closed in the space of `k`-families. -/
+/-- The Stiefel manifold is closed in the space of {lean}`k`-families. -/
 theorem isClosed_stiefel : IsClosed (stiefel E k) :=
   isClosed_eq (contDiff_gramSym2 E k (r := 0)).continuous continuous_const
 
@@ -317,8 +336,8 @@ instance instCompactSpace [FiniteDimensional ℝ E] : CompactSpace (stiefel E k)
   isCompact_iff_compactSpace.1 (isCompact_stiefel E k)
 
 /-- The atlas of the Stiefel manifold, by the implicit-function charts of the regular level set
-`TauCeti.stiefel E k` of the Gram map. The model has dimension `k n - (k + 1).choose 2`, where
-`n = finrank ℝ E`. -/
+{lean}`TauCeti.stiefel E k` of the Gram map. The model has dimension $`k n - \binom{k + 1}{2}`,
+where $`n = \operatorname{finrank}(\mathbb{R}, E)`. -/
 instance instChartedSpace [FiniteDimensional ℝ E] :
     ChartedSpace (Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ) (stiefel E k) :=
   levelSetChartedSpace (fun v _ ↦ hasStrictFDerivAt_gramSym2 E k v)
@@ -326,24 +345,25 @@ instance instChartedSpace [FiniteDimensional ℝ E] :
     (fun _ hv ↦ gramSym2Deriv_surjective (mem_stiefel_iff.1 hv))
     (fun _ hv ↦ index_gramSym2Deriv (mem_stiefel_iff.1 hv))
 
-/-- **The Stiefel manifold is a smooth manifold**, indeed a `C^r` manifold for every `r`,
-including the analytic case `r = ω`. -/
+/-- *The Stiefel manifold is a smooth manifold*, indeed a $`C^r` manifold for every {lean}`r`,
+including the analytic case $`r = \omega`. -/
 instance instIsManifold [FiniteDimensional ℝ E] (r : ℕ∞ω) :
     IsManifold 𝓘(ℝ, Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ) r (stiefel E k) :=
   isManifold_levelSet _ _ _ _ fun _ _ ↦ (contDiff_gramSym2 E k).contDiffAt
 
 end stiefel
 
-/-- The inclusion of the Stiefel manifold into the space of `k`-families is smooth. -/
+/-- The inclusion of the Stiefel manifold into the space of {lean}`k`-families is smooth. -/
 theorem contMDiff_coe_stiefel [FiniteDimensional ℝ E] {r : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ) 𝓘(ℝ, Fin k → E) r
       ((↑) : stiefel E k → Fin k → E) :=
   contMDiff_coe_levelSet _ _ _ _ fun _ _ ↦ (contDiff_gramSym2 E k).contDiffAt
 
 variable {E k} in
-/-- **The tangent space of the Stiefel manifold.** The differential at `v` of the inclusion into
-the space of `k`-families has range the kernel of the derivative `TauCeti.gramSym2Deriv E k v` of
-the Gram map: the families `a` with `⟪v i, a j⟫ + ⟪a i, v j⟫ = 0` for all `i` and `j`. -/
+/-- *The tangent space of the Stiefel manifold.* The differential at {lean}`v` of the inclusion into
+the space of {lean}`k`-families has range the kernel of the derivative
+{lean}`TauCeti.gramSym2Deriv E k v` of the Gram map: the families $`a` with
+$`\langle v_i, a_j \rangle + \langle a_i, v_j \rangle = 0` for all $`i` and $`j`. -/
 theorem range_mfderiv_coe_stiefel [FiniteDimensional ℝ E] (v : stiefel E k) :
     LinearMap.range (mfderiv 𝓘(ℝ, Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ) 𝓘(ℝ, Fin k → E)
       ((↑) : stiefel E k → Fin k → E) v).toLinearMap = (gramSym2Deriv E k v).ker := by
@@ -354,8 +374,8 @@ theorem range_mfderiv_coe_stiefel [FiniteDimensional ℝ E] (v : stiefel E k) :
     (Submodule.range_subtype _)
 
 variable {E k} in
-/-- A tangent vector to the Stiefel manifold at `v`, read in the space of `k`-families, is killed
-by the derivative `TauCeti.gramSym2Deriv E k v` of the Gram map. -/
+/-- A tangent vector to the Stiefel manifold at {lean}`v`, read in the space of {lean}`k`-families,
+is killed by the derivative {lean}`TauCeti.gramSym2Deriv E k v` of the Gram map. -/
 theorem gramSym2Deriv_mfderiv_coe_stiefel [FiniteDimensional ℝ E] (v : stiefel E k)
     (t : TangentSpace 𝓘(ℝ, Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ) v) :
     gramSym2Deriv E k v (mfderiv 𝓘(ℝ, Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ)
@@ -363,16 +383,16 @@ theorem gramSym2Deriv_mfderiv_coe_stiefel [FiniteDimensional ℝ E] (v : stiefel
   (range_mfderiv_coe_stiefel v).le (LinearMap.mem_range_self _ t)
 
 variable {E k} in
-/-- The differential of the inclusion of the Stiefel manifold into the space of `k`-families is
-injective: the inclusion is an immersion. -/
+/-- The differential of the inclusion of the Stiefel manifold into the space of {lean}`k`-families
+is injective: the inclusion is an immersion. -/
 theorem injective_mfderiv_coe_stiefel [FiniteDimensional ℝ E] (v : stiefel E k) :
     Injective (mfderiv 𝓘(ℝ, Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ) 𝓘(ℝ, Fin k → E)
       ((↑) : stiefel E k → Fin k → E) v) :=
   injective_mfderiv_coe_levelSet _ _ _ _ v
 
 variable {E k} in
-/-- **Maps into the Stiefel manifold.** A `C^r` map into the space of `k`-families whose values
-are orthonormal is a `C^r` map into the Stiefel manifold. -/
+/-- *Maps into the Stiefel manifold.* A $`C^r` map into the space of {lean}`k`-families whose values
+are orthonormal is a $`C^r` map into the Stiefel manifold. -/
 theorem _root_.ContMDiff.codRestrict_stiefel [FiniteDimensional ℝ E] {E' H M : Type*}
     [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H] {I : ModelWithCorners ℝ E' H}
     [TopologicalSpace M] [ChartedSpace H M] {r : ℕ∞ω} {g : M → Fin k → E}
@@ -381,8 +401,8 @@ theorem _root_.ContMDiff.codRestrict_stiefel [FiniteDimensional ℝ E] {E' H M :
       (fun x ↦ (⟨g x, hgk x⟩ : stiefel E k)) :=
   ContMDiff.codRestrict_levelSet _ _ _ _ hg hgk
 
-/-- The `i`th vector of an orthonormal frame, as a point of the unit sphere. For `k = 2` and
-`i = 0` this is the projection of the unit tangent bundle of the sphere to its base. -/
+/-- The {lean}`i`th vector of an orthonormal frame, as a point of the unit sphere. For $`k = 2` and
+$`i = 0` this is the projection of the unit tangent bundle of the sphere to its base. -/
 def stiefelProj (i : Fin k) (v : stiefel E k) : Metric.sphere (0 : E) 1 :=
   ⟨v.val i, mem_sphere_zero_iff_norm.2 (norm_eq_one_of_mem_stiefel v.property i)⟩
 
@@ -392,15 +412,15 @@ theorem coe_stiefelProj (i : Fin k) (v : stiefel E k) : (stiefelProj E k i v : E
   (rfl)
 
 variable {E k} in
-/-- The projection of a frame to its `i`th vector is continuous, for every real inner product
+/-- The projection of a frame to its {lean}`i`th vector is continuous, for every real inner product
 space. -/
 @[fun_prop]
 theorem continuous_stiefelProj (i : Fin k) : Continuous (stiefelProj E k i) :=
   continuous_induced_rng.2 ((continuous_apply i).comp continuous_subtypeVal)
 
-/-- The projection of a frame to its `i`th vector is smooth, for Mathlib's manifold structure on
-the unit sphere. The `FiniteDimensional` instance, which also follows from the `Fact`, is the one
-the manifold structure of the Stiefel manifold is stated with. -/
+/-- The projection of a frame to its {lean}`i`th vector is smooth, for Mathlib's manifold structure
+on the unit sphere. The {name}`FiniteDimensional` instance, which also follows from the
+{name}`Fact`, is the one the manifold structure of the Stiefel manifold is stated with. -/
 theorem contMDiff_stiefelProj [FiniteDimensional ℝ E] {n : ℕ} [Fact (finrank ℝ E = n + 1)]
     {r : ℕ∞ω} (i : Fin k) :
     ContMDiff 𝓘(ℝ, Fin (k * finrank ℝ E - (k + 1).choose 2) → ℝ) (𝓡 n) r
@@ -409,11 +429,11 @@ theorem contMDiff_stiefelProj [FiniteDimensional ℝ E] {n : ℕ} [Fact (finrank
     (contMDiff_coe_stiefel E k)).codRestrict_sphere _
 
 variable {E} in
-/-- **Orthonormal pairs are unit tangent vectors of the sphere.** For a point `x` of the unit
-sphere, `(x, w)` is an orthonormal pair exactly when `w` is a unit vector tangent to the sphere at
-`x`, that is, in the range of the differential of the inclusion of the sphere at `x`. So
-`TauCeti.stiefel E 2` is the unit tangent bundle of the unit sphere of `E` for the metric induced
-by the inner product of `E`. -/
+/-- *Orthonormal pairs are unit tangent vectors of the sphere.* For a point {lean}`x` of the unit
+sphere, $`(x, w)` is an orthonormal pair exactly when {lean}`w` is a unit vector tangent to the
+sphere at {lean}`x`, that is, in the range of the differential of the inclusion of the sphere at
+{lean}`x`. So {lean}`TauCeti.stiefel E 2` is the unit tangent bundle of the unit sphere of {lean}`E`
+for the metric induced by the inner product of {lean}`E`. -/
 theorem mem_stiefel_two_iff_mem_range_mvfderiv {n : ℕ}
     [Fact (finrank ℝ E = n + 1)] (x : Metric.sphere (0 : E) 1) (w : E) :
     ![(x : E), w] ∈ stiefel E 2 ↔
@@ -426,15 +446,15 @@ theorem mem_stiefel_two_iff_mem_range_mvfderiv {n : ℕ}
 
 variable {E}
 
-/-- The Stiefel manifold of orthonormal two-frames of a space of dimension `n + 2` has dimension
-`2 n + 1`. -/
+/-- The Stiefel manifold of orthonormal two-frames of a space of dimension $`n + 2` has dimension
+$`2 n + 1`. -/
 theorem finrank_stiefelTwoModel {n : ℕ} [Fact (finrank ℝ E = n + 1 + 1)] :
     finrank ℝ (Fin (2 * finrank ℝ E - (2 + 1).choose 2) → ℝ) = 2 * n + 1 := by
   rw [Module.finrank_fin_fun, (Fact.out : finrank ℝ E = n + 1 + 1)]
   simp only [Nat.choose, Nat.reduceAdd]
   omega
 
-/-- The **frame reflection** `(u, v) ↦ (u, -v)` of the Stiefel manifold of orthonormal
+/-- The *frame reflection* $`(u, v) \mapsto (u, -v)` of the Stiefel manifold of orthonormal
 two-frames. -/
 def stiefelTwoReflection (w : stiefel E 2) : stiefel E 2 :=
   ⟨![w.val 0, -w.val 1], by

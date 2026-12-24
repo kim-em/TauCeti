@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Instances.Stiefel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthonormal frames over a point of the sphere
 
-An orthonormal `(k + 1)`-frame `(p, u₁, …, u_k)` of a real inner product space `E` is a point `p`
-of the unit sphere together with an orthonormal `k`-frame `(u₁, …, u_k)` of the orthogonal
-complement `p^⊥`, the tangent space of the sphere at `p`. So the Stiefel manifold `V_{k+1}(E)`
-(`TauCeti.stiefel E (k + 1)`) is the space of orthonormal tangent `k`-frames of the unit sphere,
-and its fibre over `p` under the projection to the first vector is the Stiefel manifold `V_k(p^⊥)`
-of orthonormal `k`-frames of `p^⊥`. This file provides the inclusion of that fibre and the
-resulting homeomorphism onto it. For `k = 2` it identifies the orthonormal triples `(p, u, v)` over
-`p` with the two-frames of `p^⊥`.
+An orthonormal $`(k + 1)`-frame $`(p, u_1, \ldots, u_k)` of a real inner product space $`E` is a
+point $`p` of the unit sphere together with an orthonormal $`k`-frame $`(u_1, \ldots, u_k)` of the
+orthogonal complement $`p^\perp`, the tangent space of the sphere at $`p`. So the Stiefel manifold
+$`V_{k+1}(E)` ({name}`TauCeti.stiefel` applied to $`E` and $`k + 1`) is the space of orthonormal
+tangent $`k`-frames of the unit sphere, and its fibre over $`p` under the projection to the first
+vector is the Stiefel manifold $`V_k(p^\perp)` of orthonormal $`k`-frames of $`p^\perp`. This file
+provides the inclusion of that fibre and the resulting homeomorphism onto it. For $`k = 2` it
+identifies the orthonormal triples $`(p, u, v)` over $`p` with the two-frames of $`p^\perp`.
 
 ## Main declarations
 
-* `TauCeti.stiefelFrameIncl`: the inclusion `V_k(p^⊥) → V_{k+1}(E)`, `u ↦ (p, u)`.
-* `TauCeti.range_stiefelFrameIncl`: its range is the fibre over `p` of the projection to the
-  first vector.
-* `TauCeti.isClosedEmbedding_stiefelFrameIncl`: it is a closed embedding.
-* `TauCeti.stiefelFrameHomeomorph`: `V_k(p^⊥) ≃ₜ stiefelProj E (k + 1) 0 ⁻¹' {p}`.
-* `TauCeti.contMDiff_stiefelFrameIncl`: it is smooth.
+* {forward}`TauCeti.stiefelFrameIncl`: the inclusion $`V_k(p^\perp) \to V_{k+1}(E)`,
+  $`u \mapsto (p, u)`.
+* {forward}`TauCeti.range_stiefelFrameIncl`: its range is the fibre over $`p` of the projection to
+  the first vector.
+* {forward}`TauCeti.isClosedEmbedding_stiefelFrameIncl`: it is a closed embedding.
+* {forward}`TauCeti.stiefelFrameHomeomorph`: a homeomorphism from $`V_k(p^\perp)` onto
+  {forward_lean (ns := TauCeti)}`stiefelProj E (k + 1) 0 ⁻¹' {p}`.
+* {forward}`TauCeti.contMDiff_stiefelFrameIncl`: it is smooth.
 -/
 
 public section
@@ -39,8 +44,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p : sphere (0 : E) 1)
   (k : ℕ)
 
-/-- The inclusion `V_k(p^⊥) → V_{k+1}(E)`, `u ↦ (p, u)`, of the `k`-frames of the tangent space
-at `p` as the fibre over `p` of the projection to the first vector. -/
+/-- The inclusion $`V_k(p^\perp) \to V_{k+1}(E)`, $`u \mapsto (p, u)`, of the {lean}`k`-frames of
+the tangent space at {lean}`p` as the fibre over {lean}`p` of the projection to the first vector. -/
 def stiefelFrameIncl : C(stiefel (ℝ ∙ (p : E))ᗮ k, stiefel E (k + 1)) where
   toFun x := ⟨Matrix.vecCons (p : E) fun i => ((x : Fin k → (ℝ ∙ (p : E))ᗮ) i : E),
     mem_stiefel_iff.2 <| orthonormal_vecCons_iff.2
@@ -65,8 +70,8 @@ theorem stiefelProj_zero_stiefelFrameIncl (x : stiefel (ℝ ∙ (p : E))ᗮ k) :
 
 variable (p k)
 
-/-- The frames of `p^⊥` are exactly the fibre over `p` of the projection `V_{k+1}(E) → Sⁿ` to the
-first vector. -/
+/-- The frames of $`p^\perp` are exactly the fibre over {lean}`p` of the projection
+$`V_{k+1}(E) \to S^n` to the first vector. -/
 theorem range_stiefelFrameIncl :
     Set.range (stiefelFrameIncl p k) = stiefelProj E (k + 1) 0 ⁻¹' {p} := by
   refine Set.Subset.antisymm (Set.range_subset_iff.2 fun x => by simp) fun y hy => ?_
@@ -83,7 +88,7 @@ theorem range_stiefelFrameIncl :
   · rw [coe_stiefelFrameIncl, Matrix.cons_val_succ]
     rfl
 
-/-- The inclusion `V_k(p^⊥) → V_{k+1}(E)` is a closed embedding. -/
+/-- The inclusion $`V_k(p^\perp) \to V_{k+1}(E)` is a closed embedding. -/
 theorem isClosedEmbedding_stiefelFrameIncl : IsClosedEmbedding (stiefelFrameIncl p k) where
   toIsEmbedding := by
     refine IsEmbedding.subtypeVal.of_comp_iff.1 ?_
@@ -96,13 +101,13 @@ theorem isClosedEmbedding_stiefelFrameIncl : IsClosedEmbedding (stiefelFrameIncl
     rw [range_stiefelFrameIncl]
     exact isClosed_singleton.preimage (continuous_stiefelProj 0)
 
-/-- The inclusion `V_k(p^⊥) → V_{k+1}(E)` is injective. -/
+/-- The inclusion $`V_k(p^\perp) \to V_{k+1}(E)` is injective. -/
 theorem stiefelFrameIncl_injective : Function.Injective (stiefelFrameIncl p k) :=
   (isClosedEmbedding_stiefelFrameIncl p k).injective
 
-/-- **Homeomorphism onto the fibre of `V_{k+1}(E) → S(E)`.** The orthonormal `k`-frames of the
-tangent space `p^⊥` map homeomorphically onto the fibre over `p` of the projection to the first
-vector, in arbitrary (possibly infinite) dimension. -/
+/-- *Homeomorphism onto the fibre of $`V_{k+1}(E) \to S(E)`.* The orthonormal {lean}`k`-frames of
+the tangent space $`p^\perp` map homeomorphically onto the fibre over {lean}`p` of the projection to
+the first vector, in arbitrary (possibly infinite) dimension. -/
 noncomputable def stiefelFrameHomeomorph :
     stiefel (ℝ ∙ (p : E))ᗮ k ≃ₜ stiefelProj E (k + 1) 0 ⁻¹' {p} :=
   (isClosedEmbedding_stiefelFrameIncl p k).isEmbedding.toHomeomorph.trans
@@ -126,7 +131,7 @@ theorem coe_stiefelFrameHomeomorph_symm_apply (v : stiefelProj E (k + 1) 0 ⁻¹
     i.succ
   rwa [coe_stiefelFrameIncl, Matrix.cons_val_succ] at h
 
-/-- The inclusion `V_k(p^⊥) → V_{k+1}(E)` is smooth. -/
+/-- The inclusion $`V_k(p^\perp) \to V_{k+1}(E)` is smooth. -/
 theorem contMDiff_stiefelFrameIncl [FiniteDimensional ℝ E] {r : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, Fin (k * Module.finrank ℝ (ℝ ∙ (p : E))ᗮ - (k + 1).choose 2) → ℝ)
       𝓘(ℝ, Fin ((k + 1) * Module.finrank ℝ E - (k + 1 + 1).choose 2) → ℝ) r

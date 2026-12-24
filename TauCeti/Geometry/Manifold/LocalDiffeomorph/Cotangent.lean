@@ -8,39 +8,44 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.Cotangent.Relation
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cotangent maps of local diffeomorphisms
 
-A smooth map `f : M → N` relates covectors of `M` and `N` by pulling them back along its
-differential (`TauCeti.CotangentBundle.cotangentRel`), and in general this relation is not the
-graph of a map. When `f` is a local diffeomorphism, every differential `df_x` is invertible, and
-the relation is the graph of the **cotangent map**
+A smooth map $`f : M \to N` relates covectors of $`M` and $`N` by pulling them back along its
+differential ({name}`TauCeti.CotangentBundle.cotangentRel`), and in general this relation is not the
+graph of a map. When $`f` is a local diffeomorphism, every differential $`df_x` is invertible, and
+the relation is the graph of the *cotangent map*
 
-`T*M → T*N, (x, p) ↦ (f x, p ∘ (df_x)⁻¹)`
+$`T^*M \to T^*N, (x, p) \mapsto (f(x), p \circ (df_x)^{-1})`
 
-(`IsLocalDiffeomorph.cotangent`, `TauCeti.CotangentBundle.cotangentRel_iff_of_isLocalDiffeomorph`).
-For a diffeomorphism it is the cotangent lift `Diffeomorph.cotangent` (`Diffeomorph.coe_cotangent`).
+({forward}`IsLocalDiffeomorph.cotangent`,
+{forward}`TauCeti.CotangentBundle.cotangentRel_iff_of_isLocalDiffeomorph`). For a diffeomorphism it
+is the cotangent lift {name}`Diffeomorph.cotangent` ({forward}`Diffeomorph.coe_cotangent`).
 
-The cotangent map is smooth (`IsLocalDiffeomorph.contMDiff_cotangent`) and is itself a local
-diffeomorphism (`IsLocalDiffeomorph.isLocalDiffeomorph_cotangent`): near the covectors over a
-point, it is inverted by pulling covectors back along `df` at the points of a local inverse of
-`f`. It is
-injective, or surjective, exactly when `f` is (`IsLocalDiffeomorph.cotangent_injective_iff`,
-`IsLocalDiffeomorph.cotangent_surjective_iff`), and it is functorial
-(`IsLocalDiffeomorph.cotangent_id`, `IsLocalDiffeomorph.cotangent_comp`).
+The cotangent map is smooth ({forward}`IsLocalDiffeomorph.contMDiff_cotangent`) and is itself a
+local diffeomorphism ({forward}`IsLocalDiffeomorph.isLocalDiffeomorph_cotangent`): near the
+covectors over a point, it is inverted by pulling covectors back along $`df` at the points of a
+local inverse of $`f`. It is injective, or surjective, exactly when $`f` is
+({forward}`IsLocalDiffeomorph.cotangent_injective_iff`,
+{forward}`IsLocalDiffeomorph.cotangent_surjective_iff`), and it is functorial
+({forward}`IsLocalDiffeomorph.cotangent_id`, {forward}`IsLocalDiffeomorph.cotangent_comp`).
 
-So a covering map such as `ℝ → ℝ / 2πℤ` has a cotangent map which is a surjective local
-diffeomorphism without a global inverse: the cotangent relation is locally, but not globally,
-invertible. This example is worked out in
-`TauCeti.Geometry.Manifold.Instances.AddCircle.Cotangent`. The cotangent map preserves the
-Liouville and canonical symplectic forms; see `TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift`.
+So a covering map such as $`\mathbb{R} \to \mathbb{R} / 2\pi\mathbb{Z}` has a cotangent map which is
+a surjective local diffeomorphism without a global inverse: the cotangent relation is locally, but
+not globally, invertible. This example is worked out in
+{module -checked}`TauCeti.Geometry.Manifold.Instances.AddCircle.Cotangent`. The cotangent map
+preserves the Liouville and canonical symplectic forms; see
+{module -checked}`TauCeti.Geometry.Symplectic.Cotangent.Bundle.Lift`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 2 (cotangent lifts).
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapters 4 and 11 (local diffeomorphisms and pullbacks of covectors).
 -/
 
@@ -67,8 +72,9 @@ namespace IsLocalDiffeomorph
 
 open TauCeti TauCeti.CotangentBundle
 
-/-- The **cotangent map** of a smooth local diffeomorphism `f : M → N`: the map `T*M → T*N`
-sending a covector `p` at `x` to the covector `p ∘ (df_x)⁻¹` at `f x`. -/
+/-- The *cotangent map* of a smooth local diffeomorphism $`f : M \to N`: the map
+$`T\cdot M \to T\cdot N` sending a covector $`p` at $`x` to the covector $`p \circ (df_x)^{-1}` at
+$`f(x)`. -/
 def cotangent (hf : IsLocalDiffeomorph I J ∞ f) (z : CotangentBundle I M) :
     CotangentBundle J N :=
   TotalSpace.mk' (F →L[𝕜] 𝕜) (f z.proj)
@@ -77,33 +83,33 @@ def cotangent (hf : IsLocalDiffeomorph I J ∞ f) (z : CotangentBundle I M) :
 
 variable (hf : IsLocalDiffeomorph I J ∞ f)
 
-/-- The cotangent map sends a covector `p` at `x` to `p ∘ (df_x)⁻¹` at `f x`. -/
+/-- The cotangent map sends a covector $`p` at $`x` to $`p \circ (df_x)^{-1}` at $`f(x)`. -/
 theorem cotangent_apply (z : CotangentBundle I M) :
     hf.cotangent z = TotalSpace.mk' (F →L[𝕜] 𝕜) (f z.proj)
       (z.snd ∘L (((hf z.proj).mfderivToContinuousLinearEquiv (by simp)).symm :
         TangentSpace J (f z.proj) →L[𝕜] TangentSpace I z.proj)) :=
   (rfl)
 
-/-- The cotangent map of `f` covers `f`. -/
+/-- The cotangent map of {lean}`f` covers {lean}`f`. -/
 @[simp]
 theorem proj_cotangent (z : CotangentBundle I M) : (hf.cotangent z).proj = f z.proj :=
   (rfl)
 
-/-- The image covector evaluates a tangent vector `w` at `f x` as the original covector evaluates
-`(df_x)⁻¹ w`. -/
+/-- The image covector evaluates a tangent vector {lean}`w` at $`f(x)` as the original covector
+evaluates $`(df_x)^{-1} w`. -/
 theorem cotangent_snd_apply (z : CotangentBundle I M) (w : TangentSpace J (f z.proj)) :
     (hf.cotangent z).snd w = z.snd (((hf z.proj).mfderivToContinuousLinearEquiv
         (by simp)).symm w) :=
   (rfl)
 
-/-- **The cotangent map preserves the pairing of covectors with tangent vectors:** the image
-covector evaluated on `df_x v` is the original covector evaluated on `v`. -/
+/-- *The cotangent map preserves the pairing of covectors with tangent vectors:* the image
+covector evaluated on $`df_x v` is the original covector evaluated on {lean}`v`. -/
 @[simp]
 theorem cotangent_snd_apply_mfderiv (z : CotangentBundle I M) (v : TangentSpace I z.proj) :
     (hf.cotangent z).snd (mfderiv I J f z.proj v) = z.snd v :=
   congrArg z.snd ((hf z.proj).mfderivToContinuousLinearEquiv_symm_mfderiv_apply (by simp) v)
 
-/-- The cotangent map sends the zero covector at `x` to the zero covector at `f x`. -/
+/-- The cotangent map sends the zero covector at {lean}`x` to the zero covector at {lean}`f x`. -/
 @[simp]
 theorem cotangent_zeroSection (x : M) :
     hf.cotangent (zeroSection (E →L[𝕜] 𝕜) (fun x : M ↦ TangentSpace I x →L[𝕜] 𝕜) x) =
@@ -114,7 +120,7 @@ end IsLocalDiffeomorph
 
 namespace TauCeti.CotangentBundle
 
-/-- **For a local diffeomorphism, the cotangent relation is the graph of the cotangent map.** -/
+/-- *For a local diffeomorphism, the cotangent relation is the graph of the cotangent map.* -/
 theorem cotangentRel_iff_of_isLocalDiffeomorph (hf : IsLocalDiffeomorph I J ∞ f)
     (z : CotangentBundle I M) (w : CotangentBundle J N) :
     cotangentRel I J f z w ↔ hf.cotangent z = w := by
@@ -147,7 +153,7 @@ theorem cotangent_id (h : IsLocalDiffeomorph I I ∞ (id : M → M)) : h.cotange
   funext fun z ↦ ((cotangentRel_iff_of_isLocalDiffeomorph h z z).1
     ((cotangentRel_id_iff I z z).2 rfl))
 
-/-- **Functoriality:** the cotangent map of a composite of local diffeomorphisms is the composite
+/-- *Functoriality:* the cotangent map of a composite of local diffeomorphisms is the composite
 of their cotangent maps. -/
 theorem cotangent_comp {g : N → P} (hg : IsLocalDiffeomorph J K ∞ g)
     (hf : IsLocalDiffeomorph I J ∞ f) (hgf : IsLocalDiffeomorph I K ∞ (g ∘ f)) :
@@ -192,7 +198,7 @@ section Smooth
 
 variable [IsManifold I 2 M] [IsManifold J 2 N]
 
-/-- **The cotangent map of a local diffeomorphism is smooth.** -/
+/-- *The cotangent map of a local diffeomorphism is smooth.* -/
 theorem contMDiff_cotangent :
     ContMDiff (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) (J.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) ∞ hf.cotangent := by
   intro z₀
@@ -215,9 +221,9 @@ theorem contMDiff_cotangent :
   exact CotangentBundle.ext rfl fun w ↦
     congrArg z.snd ((hf z.proj).mfderivToContinuousLinearEquiv_symm_apply (by simp) hfΦ hz w)
 
-/-- Near the covectors over the source of a partial diffeomorphism `Φ` agreeing with `f`, the
-cotangent map of `f` is a partial diffeomorphism. Its inverse pulls a covector at `y` back along
-`df` at `Φ⁻¹ y`. -/
+/-- Near the covectors over the source of a partial diffeomorphism {lean}`Φ` agreeing with
+{lean}`f`, the cotangent map of {lean}`f` is a partial diffeomorphism. Its inverse pulls a covector
+at $`y` back along $`df` at $`\Phi^{-1} y`. -/
 private def cotangentPartialDiffeomorph {Φ : PartialDiffeomorph I J M N ∞}
     (hfΦ : EqOn f Φ Φ.source) :
     PartialDiffeomorph (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) (J.prod 𝓘(𝕜, F →L[𝕜] 𝕜))
@@ -260,7 +266,7 @@ private def cotangentPartialDiffeomorph {Φ : PartialDiffeomorph I J M N ∞}
       ((Φ.symm.contMDiffOn.contMDiffAt (Φ.open_target.mem_nhds hw₀)).comp w₀
         (contMDiff_proj _ w₀)) (hf.contMDiff _) (by simp)).contMDiffWithinAt
 
-/-- **The cotangent map of a local diffeomorphism is a local diffeomorphism.** -/
+/-- *The cotangent map of a local diffeomorphism is a local diffeomorphism.* -/
 theorem isLocalDiffeomorph_cotangent :
     IsLocalDiffeomorph (I.prod 𝓘(𝕜, E →L[𝕜] 𝕜)) (J.prod 𝓘(𝕜, F →L[𝕜] 𝕜)) ∞ hf.cotangent := by
   intro z

@@ -11,14 +11,17 @@ public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.ContMDiff.Subtype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth chord coordinates on a closed ball
 
-For a unit vector `p`, the closed unit ball minus its equator is analytically diffeomorphic to
-its positive open hemisphere times `[-1, 1]`. The map follows the chords parallel to `p`:
-`(x, t) ↦ x - (1 - t) ⟪x, p⟫ p`. This upgrades `TauCeti.hemisphereChord`, including at both
-ends of each chord, using the manifold-with-boundary structure of the closed ball.
+For a unit vector $`p`, the closed unit ball minus its equator is analytically diffeomorphic to its
+positive open hemisphere times $`[-1, 1]`. The map follows the chords parallel to $`p`:
+$`(x, t) \mapsto x - (1 - t) \langle x, p \rangle p`. This upgrades {name}`TauCeti.hemisphereChord`,
+including at both ends of each chord, using the manifold-with-boundary structure of the closed ball.
 
 The inverse sends a point to the upper end of its chord and its normalized height. Its square
 root has strictly positive argument off the equator, so these coordinates are analytic there.
@@ -28,17 +31,19 @@ reverse mirror image.
 
 ## Main definitions
 
-* `TauCeti.hemisphereOpens`: the positive open hemisphere centered at a unit vector.
-* `TauCeti.chordBallOpens`: the closed ball with the equator perpendicular to that vector removed.
-* `TauCeti.hemisphereChordDiffeomorph`: the analytic chord parametrization of that open subset.
+* {forward}`TauCeti.hemisphereOpens`: the positive open hemisphere centered at a unit vector.
+* {forward}`TauCeti.chordBallOpens`: the closed ball with the equator perpendicular to that vector
+  removed.
+* {forward}`TauCeti.hemisphereChordDiffeomorph`: the analytic chord parametrization of that open
+  subset.
 
 ## References
 
-* C. Livingston, *A survey of classical knot concordance*, Section 2, for the slice disc bounded
+* C. Livingston, _A survey of classical knot concordance_, Section 2, for the slice disc bounded
   by a knot summed with its reverse mirror image.
-* W. B. R. Lickorish, *An Introduction to Knot Theory*, Chapter 8, for knot cobordism.
+* W. B. R. Lickorish, _An Introduction to Knot Theory_, Chapter 8, for knot cobordism.
 
-The underlying homeomorphism and its coordinate formulas are `TauCeti.hemisphereChord`.
+The underlying homeomorphism and its coordinate formulas are {name}`TauCeti.hemisphereChord`.
 -/
 
 public noncomputable section
@@ -50,14 +55,14 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (p : sphere (0 : E) 1)
 
-/-- The positive open hemisphere centered at the unit vector `p`.
-An abbreviation so its carrier agrees with the domain of `hemisphereChord`. -/
+/-- The positive open hemisphere centered at the unit vector {lean}`p`.
+An abbreviation so its carrier agrees with the domain of {name}`hemisphereChord`. -/
 abbrev hemisphereOpens : Opens (sphere (0 : E) 1) :=
   ⟨{x | 0 < ⟪(x : E), (p : E)⟫}, isOpen_lt continuous_const (by fun_prop)⟩
 
 /-- The open subset of the closed unit ball obtained by removing its equator perpendicular to
-`p`. It consists of points on nondegenerate chords parallel to `p`.
-An abbreviation so its carrier agrees with the codomain of `hemisphereChord`. -/
+{lean}`p`. It consists of points on nondegenerate chords parallel to {lean}`p`.
+An abbreviation so its carrier agrees with the codomain of {name}`hemisphereChord`. -/
 abbrev chordBallOpens : Opens (closedBall (0 : E) 1) :=
   ⟨{y | ‖(y : E)‖ ^ 2 - ⟪(y : E), (p : E)⟫ ^ 2 < 1},
     isOpen_setOf_norm_sq_sub_inner_sq_lt_one p⟩
@@ -131,8 +136,8 @@ theorem contMDiff_hemisphereChord_symm :
   exact hx'.prodMk ht
 
 /-- The closed unit ball off the equator is analytically diffeomorphic to the positive open
-hemisphere times `[-1, 1]`, by following the chords parallel to `p`. The parameter values `±1`
-are included, so this is a diffeomorphism of manifolds with boundary. -/
+hemisphere times $`[-1, 1]`, by following the chords parallel to {lean}`p`. The parameter values
+$`\pm1` are included, so this is a diffeomorphism of manifolds with boundary. -/
 def hemisphereChordDiffeomorph :
     (hemisphereOpens p × Icc (-1 : ℝ) 1) ≃ₘ^ω⟮(𝓡 n).prod (𝓡∂ 1), 𝓡∂ (n + 1)⟯
       chordBallOpens p where

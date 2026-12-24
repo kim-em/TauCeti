@@ -6,73 +6,85 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of circles with varying positive period
 
-For a positive period function `p : B → ℝ_{>0}` on a manifold `B`, the family
-`TauCeti.CircleFamily.Pullback p` has the circle `AddCircle (p b)` as its fiber over `b`. It is the
-pullback of the total family `TauCeti.CircleFamily` of positive-period circles along `p`.
+For a positive period function $`p : B \to \mathbb{R}_{>0}` on a manifold $`B`, the family
+{forward_lean}`TauCeti.CircleFamily.Pullback p` has the circle $`\operatorname{AddCircle}(p(b))` as
+its fiber over $`b`. It is the pullback of the total family {name}`TauCeti.CircleFamily` of
+positive-period circles along $`p`.
 
 As for the total family, the topology and smooth structure are transported through an explicit
-normalization `N_p (b, x) = (b, D_(p b, 1) x)` to the product `B × AddCircle 1`, where
-`D_(p, q) : AddCircle p ≃ AddCircle q` is the rescaling `[t]_p ↦ [(q / p) t]_q`. The construction
-needs no regularity of `p`. Each fixed circle `AddCircle (p b)` embeds smoothly with its own smooth
-structure, as the fiber of the smooth base projection, and has a smooth retraction from the family.
+normalization $`N_p (b, x) = (b, D_{p b, 1} x)` to the product
+{forward_lean}`B × AddCircle (1 : ℝ)`, where
+$`D_{p, q} : \operatorname{AddCircle}(p) \simeq \operatorname{AddCircle}(q)` is the rescaling
+$`[t]_p \mapsto [(q / p) t]_q`. The construction needs no regularity of $`p`. Each fixed circle
+$`\operatorname{AddCircle}(p(b))` embeds smoothly with its own smooth structure, as the fiber of the
+smooth base projection, and has a smooth retraction from the family.
 
-The family is compatible with the total family: the map `(b, x) ↦ (p b, x)` to
-`TauCeti.CircleFamily` is `C^n` when `p` is, and for continuous `p` it identifies the family with
-the fiber product of `p` and the period projection
-(`TauCeti.CircleFamily.Pullback.fiberProductHomeomorph`). Over the positive periods themselves,
-with `p` the identity, it is the total family.
+The family is compatible with the total family: the map $`(b, x) \mapsto (p b, x)` to
+{name}`TauCeti.CircleFamily` is $`C^n` when $`p` is, and for continuous $`p` it identifies the
+family with the fiber product of $`p` and the period projection
+({forward}`TauCeti.CircleFamily.Pullback.fiberProductHomeomorph`). Over the positive periods
+themselves, with $`p` the identity, it is the total family.
 
-Base change along `f : B' → B` is the map `(b', x) ↦ (f b', x)` from the family of `p ∘ f`; in
-normalized coordinates it is `f × id`. So it is smooth, a local diffeomorphism or an open embedding
-when `f` is, and it is functorial. Base change along the inclusion of an open subset restricts the
-family to the part over that subset.
+Base change along $`f : B' \to B` is the map $`(b', x) \mapsto (f b', x)` from the family of
+$`p \circ f`; in normalized coordinates it is $`f \times id`. So it is smooth, a local
+diffeomorphism or an open embedding when $`f` is, and it is functorial. Base change along the
+inclusion of an open subset restricts the family to the part over that subset.
 
-For two period functions `p` and `q`, the fiberwise rescaling `(b, x) ↦ (b, D_(p b, q b) x)` is a
-smooth diffeomorphism of families preserving the normalized angle, with the identity, inverse and
-composition laws of the rescalings of single circles, and commutes with base change.
+For two period functions $`p` and $`q`, the fiberwise rescaling
+$`(b, x) \mapsto (b, D_{p b, q b} x)` is a smooth diffeomorphism of families preserving the
+normalized angle, with the identity, inverse and composition laws of the rescalings of single
+circles, and commutes with base change.
 
-The real representative map `(b, t) ↦ (b, [t]_(p b))` from `B × ℝ` is a covering map when `p` is
-continuous, and a `C^n` local diffeomorphism when `p` is `C^n`. Its normalized angle is
-`[t / p b]_1`, and it is invariant under the deck translations `t ↦ t + k p b`.
+The real representative map $`(b, t) \mapsto (b, [t]_{p b})` from $`B \times \mathbb{R}` is a
+covering map when $`p` is continuous, and a $`C^n` local diffeomorphism when $`p` is $`C^n`. Its
+normalized angle is $`[t / p b]_1`, and it is invariant under the deck translations
+$`t \mapsto t + k p b`.
 
 ## Main definitions
 
-* `TauCeti.CircleFamily.Pullback p`: the family of the circles `AddCircle (p b)` over `B`.
-* `TauCeti.CircleFamily.Pullback.normalization p IB n`: the normalization
-  `(b, x) ↦ (b, D_(p b, 1) x)`, a `C^n` diffeomorphism onto `B × AddCircle 1`.
-* `TauCeti.CircleFamily.Pullback.toCircleFamily p`: the map `(b, x) ↦ (p b, x)` to the total family.
-* `TauCeti.CircleFamily.Pullback.comap p f`: base change along `f`.
-* `TauCeti.CircleFamily.Pullback.rescale p q IB n`: the fiberwise rescaling from the periods `p`
-  to the periods `q`.
-* `TauCeti.CircleFamily.Pullback.representative p`: the real representative map
-  `(b, t) ↦ (b, [t]_(p b))`.
+* {forward_lean}`TauCeti.CircleFamily.Pullback p`: the family of the circles
+  $`\operatorname{AddCircle}(p(b))` over $`B`.
+* {forward}`TauCeti.CircleFamily.Pullback.normalization`: the normalization
+  $`(b, x) \mapsto (b, D_{p b, 1} x)`, a $`C^n` diffeomorphism onto
+  {forward_lean}`B × AddCircle (1 : ℝ)`.
+* {forward_lean}`TauCeti.CircleFamily.Pullback.toCircleFamily p`: the map $`(b, x) \mapsto (p b, x)`
+  to the total family.
+* {forward_lean}`TauCeti.CircleFamily.Pullback.comap p f`: base change along $`f`.
+* {forward}`TauCeti.CircleFamily.Pullback.rescale`: the $`C^n` fiberwise rescaling from the
+  periods $`p` to the periods $`q`.
+* {forward_lean}`TauCeti.CircleFamily.Pullback.representative p`: the real representative map
+  $`(b, t) \mapsto (b, [t]_{p b})`.
 
 ## Main results
 
-* `TauCeti.CircleFamily.Pullback.contMDiff_mk`,
-  `TauCeti.CircleFamily.Pullback.contMDiff_retraction`,
-  `TauCeti.CircleFamily.Pullback.fiberHomeomorph`: each fixed circle is a smooth fiber of the
-  family, with a smooth retraction.
-* `TauCeti.CircleFamily.Pullback.contMDiff_toCircleFamily`,
-  `TauCeti.CircleFamily.Pullback.fiberProductHomeomorph`: comparison with the total family.
-* `TauCeti.CircleFamily.Pullback.contMDiff_comap`,
-  `TauCeti.CircleFamily.Pullback.isLocalDiffeomorph_comap`,
-  `TauCeti.CircleFamily.Pullback.isOpenEmbedding_comap`,
-  `TauCeti.CircleFamily.Pullback.range_comap`: regularity and image of base change.
-* `TauCeti.CircleFamily.Pullback.rescale_mk`, `TauCeti.CircleFamily.Pullback.rescale_self`,
-  `TauCeti.CircleFamily.Pullback.rescale_symm`, `TauCeti.CircleFamily.Pullback.rescale_trans`:
-  the fiberwise rescalings.
-* `TauCeti.CircleFamily.Pullback.isLocalDiffeomorph_representative`,
-  `TauCeti.CircleFamily.Pullback.isCoveringMap_representative`: the real representative map is a
-  local diffeomorphism and a covering.
+* {forward}`TauCeti.CircleFamily.Pullback.contMDiff_mk`,
+  {forward}`TauCeti.CircleFamily.Pullback.contMDiff_retraction`,
+  {forward}`TauCeti.CircleFamily.Pullback.fiberHomeomorph`: each fixed circle is a smooth fiber of
+  the family, with a smooth retraction.
+* {forward}`TauCeti.CircleFamily.Pullback.contMDiff_toCircleFamily`,
+  {forward}`TauCeti.CircleFamily.Pullback.fiberProductHomeomorph`: comparison with the total family.
+* {forward}`TauCeti.CircleFamily.Pullback.contMDiff_comap`,
+  {forward}`TauCeti.CircleFamily.Pullback.isLocalDiffeomorph_comap`,
+  {forward}`TauCeti.CircleFamily.Pullback.isOpenEmbedding_comap`,
+  {forward}`TauCeti.CircleFamily.Pullback.range_comap`: regularity and image of base change.
+* {forward}`TauCeti.CircleFamily.Pullback.rescale_mk`,
+  {forward}`TauCeti.CircleFamily.Pullback.rescale_self`,
+  {forward}`TauCeti.CircleFamily.Pullback.rescale_symm`,
+  {forward}`TauCeti.CircleFamily.Pullback.rescale_trans`: the fiberwise rescalings.
+* {forward}`TauCeti.CircleFamily.Pullback.isLocalDiffeomorph_representative`,
+  {forward}`TauCeti.CircleFamily.Pullback.isCoveringMap_representative`: the real representative map
+  is a local diffeomorphism and a covering.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (the angle variables of a family of invariant tori,
   whose periods vary with the action variables).
 -/
@@ -86,8 +98,9 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- The family of the circles `AddCircle (p b)` over a base `B`, for a positive period function
-`p : B → ℝ_{>0}`: the pullback of the total family `TauCeti.CircleFamily` along `p`. -/
+/-- The family of the circles $`\operatorname{AddCircle}(p(b))` over a base {lean}`B`, for a
+positive period function $`p : B \to \mathbb{R}_{>0}`: the pullback of the total family
+{name}`TauCeti.CircleFamily` along {lean}`p`. -/
 @[ext]
 structure CircleFamily.Pullback {B : Type*} (p : B → PositivePeriod) where
   /-- The base point. -/
@@ -121,7 +134,7 @@ theorem normalizationEquiv_symm_apply (z : B × AddCircle (1 : ℝ)) :
     (normalizationEquiv p).symm z =
       ⟨z.1, (AddCircle.diffeomorphAddCircle (p z.1 : ℝ) 1 ⊤).symm z.2⟩ := (rfl)
 
-/-- The normalization of a point of the circle over `b` is its rescaling to period one. -/
+/-- The normalization of a point of the circle over {lean}`b` is its rescaling to period one. -/
 private theorem normalizationEquiv_mk (b : B) (x : AddCircle (p b : ℝ)) :
     normalizationEquiv p (mk b x) = (b, AddCircle.diffeomorphAddCircle (p b : ℝ) 1 ⊤ x) := (rfl)
 
@@ -131,13 +144,14 @@ private theorem normalizationEquiv_mk (b : B) (x : AddCircle (p b : ℝ)) :
 def retraction (b : B) (z : Pullback p) : AddCircle (p b : ℝ) :=
   (AddCircle.diffeomorphAddCircle (p b : ℝ) 1 ⊤).symm (normalizationEquiv p z).2
 
-/-- The retraction to the circle over `b` is a left inverse of the inclusion of that circle. -/
+/-- The retraction to the circle over {lean}`b` is a left inverse of the inclusion of that circle.
+-/
 @[simp]
 theorem retraction_mk (b : B) (x : AddCircle (p b : ℝ)) : retraction p b (mk b x) = x :=
   (AddCircle.diffeomorphAddCircle (p b : ℝ) 1 ⊤).symm_apply_apply x
 
-/-- On the fiber over `b`, the inclusion of the circle over `b` is a right inverse of the
-retraction. -/
+/-- On the fiber over {lean}`b`, the inclusion of the circle over {lean}`b` is a right inverse of
+the retraction. -/
 theorem mk_retraction {b : B} {z : Pullback p} (h : z.base = b) : mk b (retraction p b z) = z := by
   subst b
   rcases z with ⟨b, x⟩
@@ -145,16 +159,17 @@ theorem mk_retraction {b : B} {z : Pullback p} (h : z.base = b) : mk b (retracti
 
 /-! ### The total family -/
 
-/-- The map `(b, x) ↦ (p b, x)` from the family of `p` to the total family of positive-period
-circles. -/
+/-- The map $`(b, x) \mapsto (p b, x)` from the family of {lean}`p` to the total family of
+positive-period circles. -/
 def toCircleFamily (z : Pullback p) : CircleFamily := ⟨p z.base, z.point⟩
 
-/-- The map to the total family sends the circle over `b` to the circle of period `p b`. -/
+/-- The map to the total family sends the circle over {lean}`b` to the circle of period {lean}`p b`.
+-/
 @[simp]
 theorem toCircleFamily_mk (b : B) (x : AddCircle (p b : ℝ)) :
     toCircleFamily p (mk b x) = CircleFamily.mk (p b) x := (rfl)
 
-/-- The map to the total family covers `p`. -/
+/-- The map to the total family covers {lean}`p`. -/
 @[simp]
 theorem period_toCircleFamily (z : Pullback p) : (toCircleFamily p z).period = p z.base := (rfl)
 
@@ -165,7 +180,7 @@ theorem normalization_toCircleFamily (n : ℕ∞ω) (z : Pullback p) :
       (p z.base, AddCircle.diffeomorphAddCircle (p z.base : ℝ) 1 ⊤ z.point) :=
   CircleFamily.normalization_mk n (p z.base) z.point
 
-/-- In normalized coordinates, the map to the total family is `p × id`. -/
+/-- In normalized coordinates, the map to the total family is $`p \times id`. -/
 private theorem toCircleFamily_eq (n : ℕ∞ω) :
     toCircleFamily p =
       (CircleFamily.normalization n).symm ∘ Prod.map p id ∘ normalizationEquiv p := by
@@ -177,7 +192,7 @@ private theorem toCircleFamily_eq (n : ℕ∞ω) :
 
 /-! ### The real representative map -/
 
-/-- The real representative map `(b, t) ↦ (b, [t]_(p b))` of the family. -/
+/-- The real representative map $`(b, t) \mapsto (b, [t]_{p b})` of the family. -/
 def representative (z : B × ℝ) : Pullback p := ⟨z.1, (z.2 : AddCircle (p z.1 : ℝ))⟩
 
 /-- The real representative map covers the projection to the base. -/
@@ -190,13 +205,13 @@ theorem representative_surjective : Function.Surjective (representative p) := by
   obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective x
   exact ⟨(b, t), rfl⟩
 
-/-- The real representative map is invariant under the deck translations `t ↦ t + k p b`. -/
+/-- The real representative map is invariant under the deck translations $`t \mapsto t + k p b`. -/
 @[simp]
 theorem representative_add_intCast_mul (b : B) (t : ℝ) (k : ℤ) :
     representative p (b, t + k * (p b : ℝ)) = representative p (b, t) := by
   simp [representative, ← zsmul_eq_mul]
 
-/-- In normalized coordinates, the representative of `(b, t)` has angle the class of `t / p b` in
+/-- In normalized coordinates, the representative of $`(b, t)` has angle the class of $`t / p(b)` in
 the unit circle. -/
 private theorem normalizationEquiv_representative (z : B × ℝ) :
     normalizationEquiv p (representative p z) =
@@ -208,16 +223,18 @@ private theorem normalizationEquiv_representative (z : B × ℝ) :
 
 variable {B' : Type*} (f : B' → B)
 
-/-- **Base change** along `f : B' → B`: the point `x` of the circle over `b'` in the family of
-`p ∘ f` is sent to the same point of the same circle, over `f b'`, in the family of `p`. -/
+/-- *Base change* along $`f : B' \to B`: the point $`x` of the circle over $`b'` in the family of
+$`p \circ f` is sent to the same point of the same circle, over $`f(b')`, in the family of
+{lean}`p`.
+-/
 def comap (z : Pullback (p ∘ f)) : Pullback p := ⟨f z.base, z.point⟩
 
-/-- Base change sends the circle over `b'` to the circle over `f b'`. -/
+/-- Base change sends the circle over {lean}`b'` to the circle over {lean}`f b'`. -/
 @[simp]
 theorem comap_mk (b' : B') (x : AddCircle (p (f b') : ℝ)) :
     comap p f (mk b' x) = mk (f b') x := (rfl)
 
-/-- Base change covers `f`. -/
+/-- Base change covers {lean}`f`. -/
 @[simp]
 theorem base_comap (z : Pullback (p ∘ f)) : (comap p f z).base = f z.base := (rfl)
 
@@ -225,16 +242,16 @@ theorem base_comap (z : Pullback (p ∘ f)) : (comap p f z).base = f z.base := (
 @[simp]
 theorem comap_id : comap p (id : B → B) = id := (rfl)
 
-/-- Base change is functorial: base change along `f ∘ g` is base change along `g`, then along
-`f`. -/
+/-- Base change is functorial: base change along $`f \circ g` is base change along {lean}`g`, then
+along {lean}`f`. -/
 theorem comap_comp {B'' : Type*} (g : B'' → B') :
     comap p (f ∘ g) = comap p f ∘ comap (p ∘ f) g := (rfl)
 
-/-- In normalized coordinates, base change along `f` is `f × id`. -/
+/-- In normalized coordinates, base change along {lean}`f` is $`f \times id`. -/
 private theorem normalizationEquiv_comap (z : Pullback (p ∘ f)) :
     normalizationEquiv p (comap p f z) = Prod.map f id (normalizationEquiv (p ∘ f) z) := (rfl)
 
-/-- The image of base change is the part of the family over the image of `f`. -/
+/-- The image of base change is the part of the family over the image of {lean}`f`. -/
 theorem range_comap : range (comap p f) = base ⁻¹' range f := by
   ext z
   refine ⟨?_, fun ⟨b', hb'⟩ ↦ ?_⟩
@@ -317,15 +334,16 @@ theorem coe_fiberHomeomorph (b : B) (x : AddCircle (p b : ℝ)) :
 theorem fiberHomeomorph_symm_apply (b : B) (z : {z : Pullback p // z.base = b}) :
     (fiberHomeomorph p b).symm z = retraction p b z.val := (rfl)
 
-/-- The map to the total family is continuous when `p` is. -/
+/-- The map to the total family is continuous when {lean}`p` is. -/
 theorem continuous_toCircleFamily (hp : Continuous p) : Continuous (toCircleFamily p) := by
   rw [toCircleFamily_eq p 0, ← coe_normalizationHomeomorph]
   exact (CircleFamily.normalization 0).symm.continuous.comp
     ((hp.prodMap continuous_id).comp (normalizationHomeomorph p).continuous)
 
-/-- **The family of `p` is the fiber product of `p` and the period projection.** For continuous
-`p`, the map `z ↦ (z.base, (p z.base, z.point))` is a homeomorphism onto the pairs `(b, w)` of a
-base point and a point of the total family whose period is `p b`. -/
+/-- *The family of {lean}`p` is the fiber product of {lean}`p` and the period projection.* For
+continuous {lean}`p`, the map
+{lean}`fun z : Pullback p => (z.base, (⟨p z.base, z.point⟩ : CircleFamily))` is a homeomorphism onto
+the pairs $`(b, w)` of a base point and a point of the total family whose period is $`p(b)`. -/
 def fiberProductHomeomorph (hp : Continuous p) :
     Pullback p ≃ₜ {w : B × CircleFamily // p w.1 = w.2.period} where
   toFun z := ⟨(z.base, toCircleFamily p z), rfl⟩
@@ -358,7 +376,7 @@ theorem coe_fiberProductHomeomorph (hp : Continuous p) (z : Pullback p) :
     (fiberProductHomeomorph p hp z).val = (z.base, toCircleFamily p z) := (rfl)
 
 /-- Normalize real representatives by dividing the time coordinate by the period at the base
-point. For continuous periods this is a homeomorphism of `B × ℝ`. -/
+point. For continuous periods this is a homeomorphism of $`B \times \mathbb{R}`. -/
 def realNormalizationHomeomorph (hp : Continuous p) : B × ℝ ≃ₜ B × ℝ where
   toFun z := (z.1, z.2 / (p z.1 : ℝ))
   invFun z := (z.1, z.2 * (p z.1 : ℝ))
@@ -413,8 +431,9 @@ theorem isOpenEmbedding_comap (hf : IsOpenEmbedding f) : IsOpenEmbedding (comap 
   exact (normalizationHomeomorph p).symm.isOpenEmbedding.comp
     ((hf.prodMap IsOpenEmbedding.id).comp (normalizationHomeomorph (p ∘ f)).isOpenEmbedding)
 
-/-- **Open restriction.** Over an open subset `U` of the base, base change along the inclusion
-identifies the family of `p` restricted to `U` with the open part of the family over `U`. -/
+/-- *Open restriction.* Over an open subset {lean}`U` of the base, base change along the inclusion
+identifies the family of {lean}`p` restricted to {lean}`U` with the open part of the family over
+{lean}`U`. -/
 def opensHomeomorph (U : TopologicalSpace.Opens B) :
     Pullback (p ∘ ((↑) : U → B)) ≃ₜ (base ⁻¹' (U : Set B) : Set (Pullback p)) :=
   (isOpenEmbedding_comap p _ U.isOpenEmbedding').isEmbedding.toHomeomorph.trans
@@ -438,8 +457,8 @@ instance : ChartedSpace (ModelProd HB ℝ) (Pullback p) :=
 instance {n : ℕ∞ω} [IsManifold IB n B] : IsManifold (IB.prod 𝓘(ℝ)) n (Pullback p) :=
   (normalizationHomeomorph p).pullback_isManifold _ n
 
-/-- The normalization `(b, x) ↦ (b, D_(p b, 1) x)` of the family, as a `C^n` diffeomorphism onto
-`B × AddCircle 1`. -/
+/-- The normalization $`(b, x) \mapsto (b, D_{p b, 1} x)` of the family, as a $`C^n` diffeomorphism
+onto {forward_lean}`B × AddCircle (1 : ℝ)`. -/
 def normalization (n : ℕ∞ω) :
     Pullback p ≃ₘ^n⟮IB.prod 𝓘(ℝ), IB.prod 𝓘(ℝ)⟯ B × AddCircle (1 : ℝ) :=
   { normalizationEquiv p with
@@ -477,18 +496,18 @@ theorem normalization_symm_apply (n : ℕ∞ω) (z : B × AddCircle (1 : ℝ)) :
   unfold normalization
   rfl
 
-/-- In normalized coordinates, a point of the circle over `b` keeps its base point and is rescaled
-to period one. -/
+/-- In normalized coordinates, a point of the circle over {lean}`b` keeps its base point and is
+rescaled to period one. -/
 theorem normalization_mk (n : ℕ∞ω) (b : B) (x : AddCircle (p b : ℝ)) :
     normalization p IB n (mk b x) = (b, AddCircle.diffeomorphAddCircle (p b : ℝ) 1 ⊤ x) := by
   rw [coe_normalization, normalizationEquiv_mk]
 
-/-- The base projection of the family is `C^n`. -/
+/-- The base projection of the family is $`C^n`. -/
 theorem contMDiff_base (n : ℕ∞ω) : ContMDiff (IB.prod 𝓘(ℝ)) IB n (base : Pullback p → B) := by
   simpa only [Function.comp_def, normalization_fst] using
     contMDiff_fst.comp (normalization p IB n).contMDiff
 
-/-- The inclusion of the circle over a base point, with its own smooth structure, is `C^n`. -/
+/-- The inclusion of the circle over a base point, with its own smooth structure, is $`C^n`. -/
 theorem contMDiff_mk (n : ℕ∞ω) (b : B) : ContMDiff 𝓘(ℝ) (IB.prod 𝓘(ℝ)) n (mk (p := p) b) := by
   have h := (normalization p IB n).symm.contMDiff.comp
     ((contMDiff_const (c := b)).prodMk
@@ -497,14 +516,14 @@ theorem contMDiff_mk (n : ℕ∞ω) (b : B) : ContMDiff 𝓘(ℝ) (IB.prod 𝓘(
   funext x
   simp only [Function.comp_apply, normalization_symm_apply, Diffeomorph.symm_apply_apply]
 
-/-- The retraction to the circle over a base point is `C^n`. -/
+/-- The retraction to the circle over a base point is $`C^n`. -/
 theorem contMDiff_retraction (n : ℕ∞ω) (b : B) :
     ContMDiff (IB.prod 𝓘(ℝ)) 𝓘(ℝ) n (retraction p b) := by
   have h := ((AddCircle.diffeomorphAddCircle (p b : ℝ) 1 ⊤).symm.contMDiff.of_le le_top).comp
     (contMDiff_snd.comp (normalization p IB n).contMDiff)
   rwa [coe_normalization] at h
 
-/-- The map to the total family is `C^n` when `p` is. -/
+/-- The map to the total family is $`C^n` when {lean}`p` is. -/
 theorem contMDiff_toCircleFamily {n : ℕ∞ω} (hp : ContMDiff IB 𝓘(ℝ) n p) :
     ContMDiff (IB.prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)) n (toCircleFamily p) := by
   rw [toCircleFamily_eq p n, ← coe_normalization p IB n]
@@ -512,7 +531,7 @@ theorem contMDiff_toCircleFamily {n : ℕ∞ω} (hp : ContMDiff IB 𝓘(ℝ) n p
     ((hp.prodMap contMDiff_id).comp (normalization p IB n).contMDiff)
 
 /-- Over the positive periods themselves, the family of the identity is the total family: the map
-`(p, x) ↦ (p, x)` is a `C^n` diffeomorphism. -/
+$`(p, x) \mapsto (p, x)` is a $`C^n` diffeomorphism. -/
 def diffeomorphCircleFamily (n : ℕ∞ω) :
     Pullback (id : PositivePeriod → PositivePeriod) ≃ₘ^n⟮𝓘(ℝ).prod 𝓘(ℝ), 𝓘(ℝ).prod 𝓘(ℝ)⟯
       CircleFamily :=
@@ -530,7 +549,7 @@ theorem coe_diffeomorphCircleFamily (n : ℕ∞ω) :
 variable {EB' HB' : Type*} [NormedAddCommGroup EB'] [NormedSpace ℝ EB'] [TopologicalSpace HB']
   {IB' : ModelWithCorners ℝ EB' HB'} [TopologicalSpace B'] [ChartedSpace HB' B'] {n : ℕ∞ω}
 
-/-- In normalized coordinates, base change along `f` is `f × id`. -/
+/-- In normalized coordinates, base change along {lean}`f` is $`f \times id`. -/
 private theorem comap_eq :
     comap p f = (normalization p IB n).symm ∘ Prod.map f id ∘ normalization (p ∘ f) IB' n := by
   funext z
@@ -538,14 +557,14 @@ private theorem comap_eq :
     ← (normalization p IB n).symm_apply_apply (comap p f z), coe_normalization, coe_normalization,
     normalizationEquiv_comap]
 
-/-- Base change along a `C^n` map is `C^n`. -/
+/-- Base change along a $`C^n` map is $`C^n`. -/
 theorem contMDiff_comap (hf : ContMDiff IB' IB n f) :
     ContMDiff (IB'.prod 𝓘(ℝ)) (IB.prod 𝓘(ℝ)) n (comap p f) := by
   rw [comap_eq p f IB (IB' := IB') (n := n)]
   exact (normalization p IB n).symm.contMDiff.comp
     ((hf.prodMap contMDiff_id).comp (normalization (p ∘ f) IB' n).contMDiff)
 
-/-- Base change along a `C^n` local diffeomorphism is a `C^n` local diffeomorphism. -/
+/-- Base change along a $`C^n` local diffeomorphism is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_comap (hf : IsLocalDiffeomorph IB' IB n f) :
     IsLocalDiffeomorph (IB'.prod 𝓘(ℝ)) (IB.prod 𝓘(ℝ)) n (comap p f) := by
   rw [comap_eq p f IB (IB' := IB') (n := n)]
@@ -556,9 +575,10 @@ theorem isLocalDiffeomorph_comap (hf : IsLocalDiffeomorph IB' IB n f) :
 
 /-! ### Fiberwise rescaling -/
 
-/-- The fiberwise rescaling `(b, x) ↦ (b, D_(p b, q b) x)` from the family of the periods `p` to the
-family of the periods `q`. It keeps the normalized angle, so it is the normalization of `p`
-followed by the inverse normalization of `q`, a `C^n` diffeomorphism. -/
+/-- The fiberwise rescaling $`(b, x) \mapsto (b, D_{p b, q b} x)` from the family of the periods
+{lean}`p` to the family of the periods {lean}`q`. It keeps the normalized angle, so it is the
+normalization of {lean}`p` followed by the inverse normalization of {lean}`q`, a $`C^n`
+diffeomorphism. -/
 def rescale (q : B → PositivePeriod) (n : ℕ∞ω) :
     Pullback p ≃ₘ^n⟮IB.prod 𝓘(ℝ), IB.prod 𝓘(ℝ)⟯ Pullback q :=
   (normalization p IB n).trans (normalization q IB n).symm
@@ -571,8 +591,8 @@ theorem normalization_rescale (n : ℕ∞ω) (z : Pullback p) :
     normalization q IB n (rescale p IB q n z) = normalization p IB n z := by
   rw [rescale, Diffeomorph.coe_trans, Function.comp_apply, Diffeomorph.apply_symm_apply]
 
-/-- The fiberwise rescaling rescales the circle over each base point from period `p b` to period
-`q b`. -/
+/-- The fiberwise rescaling rescales the circle over each base point from period {lean}`p b` to
+period {lean}`q b`. -/
 @[simp]
 theorem rescale_mk (n : ℕ∞ω) (b : B) (x : AddCircle (p b : ℝ)) :
     rescale p IB q n (mk b x) =
@@ -593,12 +613,14 @@ theorem base_rescale (n : ℕ∞ω) (z : Pullback p) : (rescale p IB q n z).base
 theorem rescale_self (n : ℕ∞ω) : rescale p IB p n = Diffeomorph.refl (IB.prod 𝓘(ℝ)) _ n :=
   Diffeomorph.self_trans_symm _
 
-/-- The inverse of the rescaling from `p` to `q` is the rescaling from `q` to `p`. -/
+/-- The inverse of the rescaling from {lean}`p` to {lean}`q` is the rescaling from {lean}`q` to
+{lean}`p`. -/
 @[simp]
 theorem rescale_symm (n : ℕ∞ω) : (rescale p IB q n).symm = rescale q IB p n :=
   Diffeomorph.ext fun _ ↦ (rfl)
 
-/-- Rescaling from `p` to `q` and then to `r` is the rescaling from `p` to `r`. -/
+/-- Rescaling from {lean}`p` to {lean}`q` and then to {lean}`r` is the rescaling from {lean}`p` to
+{lean}`r`. -/
 @[simp]
 theorem rescale_trans (n : ℕ∞ω) :
     (rescale p IB q n).trans (rescale q IB r n) = rescale p IB r n :=
@@ -614,7 +636,7 @@ theorem comap_rescale (n : ℕ∞ω) (z : Pullback (p ∘ f)) :
 
 /-! ### Smoothness of the real representative map -/
 
-/-- The normalized angle of the representative of `(b, t)` is the class of `t / p b` in the unit
+/-- The normalized angle of the representative of $`(b, t)` is the class of $`t / p(b)` in the unit
 circle. -/
 @[simp]
 theorem normalization_representative (n : ℕ∞ω) (z : B × ℝ) :
@@ -622,9 +644,9 @@ theorem normalization_representative (n : ℕ∞ω) (z : B × ℝ) :
       (z.1, ((z.2 / (p z.1 : ℝ) : ℝ) : AddCircle (1 : ℝ))) := by
   rw [coe_normalization, normalizationEquiv_representative]
 
-/-- Normalize real representatives by dividing the time coordinate by the period at the base
-point. For `C^n` periods this is a `C^n` diffeomorphism of `B × ℝ`, with the underlying
-equivalence of `realNormalizationHomeomorph`. -/
+/-- Normalize real representatives by dividing the time coordinate by the period at the base point.
+For $`C^n` periods this is a $`C^n` diffeomorphism of $`B \times \mathbb{R}`, with the underlying
+equivalence of {name}`realNormalizationHomeomorph`. -/
 def realNormalization (hp : ContMDiff IB 𝓘(ℝ) n p) :
     (B × ℝ) ≃ₘ^n⟮IB.prod 𝓘(ℝ), IB.prod 𝓘(ℝ)⟯ B × ℝ where
   __ := (realNormalizationHomeomorph p hp.continuous).toEquiv
@@ -653,7 +675,7 @@ private theorem representative_eq (hp : ContMDiff IB 𝓘(ℝ) n p) :
     ← (normalization p IB n).symm_apply_apply (representative p z), normalization_representative]
   rfl
 
-/-- For `C^n` periods, the real representative map is a `C^n` local diffeomorphism. -/
+/-- For $`C^n` periods, the real representative map is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_representative (hp : ContMDiff IB 𝓘(ℝ) n p) :
     IsLocalDiffeomorph (IB.prod 𝓘(ℝ)) (IB.prod 𝓘(ℝ)) n (representative p) := by
   rw [representative_eq p IB hp]
@@ -663,7 +685,7 @@ theorem isLocalDiffeomorph_representative (hp : ContMDiff IB 𝓘(ℝ) n p) :
   exact ((realNormalization p IB hp).isLocalDiffeomorph z).comp _ _
     ((h _).comp _ _ ((normalization p IB n).symm.isLocalDiffeomorph _))
 
-/-- For `C^n` periods, the real representative map is `C^n`. -/
+/-- For $`C^n` periods, the real representative map is $`C^n`. -/
 theorem contMDiff_representative (hp : ContMDiff IB 𝓘(ℝ) n p) :
     ContMDiff (IB.prod 𝓘(ℝ)) (IB.prod 𝓘(ℝ)) n (representative p) :=
   (isLocalDiffeomorph_representative p IB hp).contMDiff

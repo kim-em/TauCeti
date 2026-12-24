@@ -11,59 +11,67 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 -- Access the body of `IsLocalDiffeomorphAt` to lower the regularity of its witness.
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructions of partial diffeomorphisms
 
-Basic ways of producing a `PartialDiffeomorph` include lowering the regularity of a given one and
-reading a continuous linear equivalence as one at any regularity. Mathlib's
-`ContinuousLinearEquiv.toDiffeomorph` gives the latter at regularity `∞` only, so it does not cover
-the analytic regularity `ω`. An open partial homeomorphism between manifolds which is `C^n` in
-both directions is a `C^n` partial diffeomorphism, so it and its inverse are `C^n` local
-diffeomorphisms on its source and its target. A transition between charts taking specified points
-to the same coordinate gives a local change of parameters intertwining those charts. The file also
-records that the coordinate axes of a partial diffeomorphism into a real Euclidean space, centred
-at a point, pull back to curves through that point.
+Basic ways of producing a {name}`PartialDiffeomorph` include lowering the regularity of a given one
+and reading a continuous linear equivalence as one at any regularity. Mathlib's
+{name}`ContinuousLinearEquiv.toDiffeomorph` gives the latter at regularity $`\infty` only, so it
+does not cover the analytic regularity $`\omega`. An open partial homeomorphism between manifolds
+which is $`C^n` in both directions is a $`C^n` partial diffeomorphism, so it and its inverse are
+$`C^n` local diffeomorphisms on its source and its target. A transition between charts taking
+specified points to the same coordinate gives a local change of parameters intertwining those
+charts. The file also records that the coordinate axes of a partial diffeomorphism into a real
+Euclidean space, centred at a point, pull back to curves through that point.
 
-It also provides extensionality for `PartialDiffeomorph` via its underlying `PartialEquiv`, and
-records the source, target, forward map and inverse map of Mathlib's composition
-`PartialDiffeomorph.trans`, so that callers need not unfold it through `OpenPartialHomeomorph`.
+It also provides extensionality for {name}`PartialDiffeomorph` via its underlying
+{name}`PartialEquiv`, and records the source, target, forward map and inverse map of Mathlib's
+composition {name}`PartialDiffeomorph.trans`, so that callers need not unfold it through
+{name}`OpenPartialHomeomorph`.
 
 ## Main definitions
 
-* `PartialDiffeomorph.ofLE`: a `C^n` partial diffeomorphism as a `C^m` one, for `m ≤ n`.
-* `OpenPartialHomeomorph.toPartialDiffeomorphOfContMDiffOn`: an open partial homeomorphism between
-  manifolds which is `C^n` in both directions, as a partial diffeomorphism. The model-space case is
-  `TauCeti.PartialDiffeomorph.ofOpenPartialHomeomorph`.
-* `ContinuousLinearEquiv.toPartialDiffeomorph`: a continuous linear equivalence as a `C^n` partial
-  diffeomorphism defined everywhere, for any `n`.
-* `ContinuousLinearEquiv.toPartialDiffeomorphProd`: a continuous linear equivalence onto a product
-  `F × G` as a `C^n` partial diffeomorphism onto the product manifold, modelled on
-  `𝓘(𝕜, F).prod 𝓘(𝕜, G)`.
-* `PartialDiffeomorph.trans_source`, `PartialDiffeomorph.trans_target`,
-  `PartialDiffeomorph.coe_trans`, `PartialDiffeomorph.coe_trans_symm`: the composition of partial
-  diffeomorphisms, computed componentwise.
+* {forward}`PartialDiffeomorph.ofLE`: a $`C^n` partial diffeomorphism as a $`C^m` one, for
+  $`m \le n`.
+* {forward}`OpenPartialHomeomorph.toPartialDiffeomorphOfContMDiffOn`: an open partial homeomorphism
+  between manifolds which is $`C^n` in both directions, as a partial diffeomorphism. The model-space
+  case is
+  {name (scope := "TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic")}`TauCeti.PartialDiffeomorph.ofOpenPartialHomeomorph`.
+* {forward}`ContinuousLinearEquiv.toPartialDiffeomorph`: a continuous linear equivalence as a $`C^n`
+  partial diffeomorphism defined everywhere, for any $`n`.
+* {forward}`ContinuousLinearEquiv.toPartialDiffeomorphProd`: a continuous linear equivalence onto a
+  product $`F \times G` as a $`C^n` partial diffeomorphism onto the product manifold, modelled on
+  the product model $`\mathcal{I}(\Bbbk, F) \times \mathcal{I}(\Bbbk, G)`.
+* {forward}`PartialDiffeomorph.trans_source`, {forward}`PartialDiffeomorph.trans_target`,
+  {forward}`PartialDiffeomorph.coe_trans`, {forward}`PartialDiffeomorph.coe_trans_symm`: the
+  composition of partial diffeomorphisms, computed componentwise.
 
 ## Main results
 
-* `OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn`,
-  `OpenPartialHomeomorph.isLocalDiffeomorphAt_symm_of_contMDiffOn`: an open partial homeomorphism
-  which is `C^n` in both directions, and its inverse, are `C^n` local diffeomorphisms on its source
-  and on its target.
-* `PartialDiffeomorph.contDiffOn_comp_of_contMDiffOn`: the coordinate map `Φ ∘ u` of a `Cᵏ` map
-  `u` from a normed space into the source of a `Cⁿ` partial diffeomorphism `Φ` into a normed
-  space is `Cᵏ`, for `k ≤ n`.
-* `PartialDiffeomorph.toPartialEquiv_injective` and `PartialDiffeomorph.ext`: extensionality for
-  `PartialDiffeomorph` through its underlying `PartialEquiv`.
-* `PartialDiffeomorph.coe_toPartialEquiv_symm`: the inverse of the underlying `PartialEquiv` is
-  the inverse of the partial diffeomorphism.
-* `PartialDiffeomorph.exists_transition`: charts with a common coordinate induce a local change
-  of parameters carrying the specified points to one another.
-* `ContinuousLinearEquiv.hasMFDerivAt_toPartialDiffeomorphProd`: for `A : E ≃L[𝕜] F × G`, the
-  partial diffeomorphism `A.toPartialDiffeomorphProd` has derivative `A` at every point.
-* `PartialDiffeomorph.exists_curve_single_axis`: pulling a coordinate axis back through a
-  partial diffeomorphism into `EuclideanSpace ℝ ι` gives a curve through the centre point, `C^n`
-  near `0`.
+* {forward}`OpenPartialHomeomorph.isLocalDiffeomorphAt_of_contMDiffOn`,
+  {forward}`OpenPartialHomeomorph.isLocalDiffeomorphAt_symm_of_contMDiffOn`: an open partial
+  homeomorphism which is $`C^n` in both directions, and its inverse, are $`C^n` local
+  diffeomorphisms on its source and on its target.
+* {forward}`PartialDiffeomorph.contDiffOn_comp_of_contMDiffOn`: the coordinate map $`\Phi \circ u`
+  of a $`C^k` map $`u` from a normed space into the source of a $`C^n` partial diffeomorphism
+  $`\Phi` into a normed space is $`C^k`, for $`k \le n`.
+* {forward}`PartialDiffeomorph.toPartialEquiv_injective` and {forward}`PartialDiffeomorph.ext`:
+  extensionality for {name}`PartialDiffeomorph` through its underlying {name}`PartialEquiv`.
+* {forward}`PartialDiffeomorph.coe_toPartialEquiv_symm`: the inverse of the underlying
+  {name}`PartialEquiv` is the inverse of the partial diffeomorphism.
+* {forward}`PartialDiffeomorph.exists_transition`: charts with a common coordinate induce a local
+  change of parameters carrying the specified points to one another.
+* {forward}`ContinuousLinearEquiv.hasMFDerivAt_toPartialDiffeomorphProd`: for a continuous
+  $`\Bbbk`-linear equivalence $`A` from $`E` to $`F \times G`, the partial diffeomorphism
+  {forward}`ContinuousLinearEquiv.toPartialDiffeomorphProd` of $`A` has derivative $`A` at every
+  point.
+* {forward}`PartialDiffeomorph.exists_curve_single_axis`: pulling a coordinate axis back through a
+  partial diffeomorphism into {forward_lean}`EuclideanSpace ℝ ι` gives a curve through the centre
+  point, $`C^n` near $`0`.
 -/
 
 public section
@@ -84,7 +92,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
 namespace PartialDiffeomorph
 
-/-- A partial diffeomorphism is determined by its underlying `PartialEquiv`. -/
+/-- A partial diffeomorphism is determined by its underlying {name}`PartialEquiv`. -/
 theorem toPartialEquiv_injective :
     Function.Injective (toPartialEquiv : PartialDiffeomorph I J M N n → PartialEquiv M N)
   | ⟨_, _, _, _, _⟩, ⟨_, _, _, _, _⟩, rfl => rfl
@@ -97,13 +105,13 @@ protected theorem ext {Φ Ψ : PartialDiffeomorph I J M N n} (h : ∀ x, Φ x = 
   toPartialEquiv_injective (PartialEquiv.ext h hinv hs)
 
 /-- The inverse of the partial equivalence underlying a partial diffeomorphism is, as a function,
-the inverse of the partial diffeomorphism. Not `@[simp]`: with `symm_toPartialEquiv` it would
-change the simp-normal form of existing `toPartialEquiv.symm` lemmas. -/
+the inverse of the partial diffeomorphism. Not {attr}`@[simp]`: with {name}`symm_toPartialEquiv` it
+would change the simp-normal form of existing {lean}`Φ.toPartialEquiv.symm` lemmas. -/
 theorem coe_toPartialEquiv_symm (Φ : PartialDiffeomorph I J M N n) :
     ⇑Φ.toPartialEquiv.symm = ⇑Φ.symm :=
   (rfl)
 
-/-- A `C^n` partial diffeomorphism as a `C^m` one, for `m ≤ n`. -/
+/-- A $`C^n` partial diffeomorphism as a $`C^m` one, for $`m \le n`. -/
 def ofLE (Φ : PartialDiffeomorph I J M N n) (hmn : m ≤ n) : PartialDiffeomorph I J M N m where
   toPartialEquiv := Φ.toPartialEquiv
   open_source := Φ.open_source
@@ -121,9 +129,9 @@ section ContDiffOn
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **The coordinate map in a chart is `Cᵏ`.** The coordinate map `Φ ∘ u` of a `Cᵏ` map `u` on a
-set `U` of a normed space, with values in the source of a `Cⁿ` partial diffeomorphism `Φ` into a
-normed space, is `Cᵏ` on `U` when `k ≤ n`. -/
+/-- *The coordinate map in a chart is $`C^k`.* The coordinate map $`\Phi \circ u` of a $`C^k` map
+{lean}`u` on a set {lean}`U` of a normed space, with values in the source of a $`C^n` partial
+diffeomorphism {lean}`Φ` into a normed space, is $`C^k` on {lean}`U` when $`k \le n`. -/
 theorem contDiffOn_comp_of_contMDiffOn {k : WithTop ℕ∞} (Φ : PartialDiffeomorph I 𝓘(𝕜, F) M F n)
     (hk : k ≤ n) {u : G → M} {U : Set G} (hu : ContMDiffOn 𝓘(𝕜, G) I k u U)
     (huΦ : ∀ z ∈ U, u z ∈ Φ.source) :
@@ -166,8 +174,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
 
 /-- Two charts taking specified source points to the same coordinate induce a local change of
-parameters. The transition sends `x` to `y`, stays in both chart domains, and intertwines
-the coordinate maps. -/
+parameters. The transition sends {lean}`x` to {lean}`y`, stays in both chart domains, and
+intertwines the coordinate maps. -/
 theorem exists_transition (c : PartialDiffeomorph I K M P n)
     (d : PartialDiffeomorph J K N P n) {x : M} {y : N}
     (hx : x ∈ c.source) (hy : y ∈ d.source) (hxy : c x = d y) :
@@ -201,10 +209,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Pulling a coordinate axis of a `C^n` partial diffeomorphism `ψ` into `EuclideanSpace ℝ ι`
-with `ψ x = 0` back through the inverse chart gives a curve through `x`, `C^n` near the parameter
-`0`, which at every parameter near `0` lies in the chart source and maps to the point of the axis
-with that coordinate. -/
+/-- Pulling a coordinate axis of a $`C^n` partial diffeomorphism {lean}`ψ` into
+{lean}`EuclideanSpace ℝ ι` with {lean}`ψ x = 0` back through the inverse chart gives a curve through
+{lean}`x`, $`C^n` near the parameter $`0`, which at every parameter near $`0` lies in the chart
+source and maps to the point of the axis with that coordinate. -/
 theorem exists_curve_single_axis {x : M}
     (ψ : PartialDiffeomorph I 𝓘(ℝ, EuclideanSpace ℝ ι) M (EuclideanSpace ℝ ι) n)
     (hxψ : x ∈ ψ.source) (hψx : ψ x = 0) (i : ι) :
@@ -235,22 +243,22 @@ end Axis
 
 end PartialDiffeomorph
 
-/-- A `C^n` local diffeomorphism at a point is a `C^m` one, for `m ≤ n`. -/
+/-- A $`C^n` local diffeomorphism at a point is a $`C^m` one, for $`m \le n`. -/
 theorem IsLocalDiffeomorphAt.of_le {f : M → N} {x : M} (hf : IsLocalDiffeomorphAt I J n f x)
     (hmn : m ≤ n) : IsLocalDiffeomorphAt I J m f x := by
   obtain ⟨Φ, hxΦ, hfΦ⟩ := hf
   exact ⟨Φ.ofLE hmn, by simpa using hxΦ, by simpa using hfΦ⟩
 
-/-- A `C^n` local diffeomorphism is a `C^m` one, for `m ≤ n`. -/
+/-- A $`C^n` local diffeomorphism is a $`C^m` one, for $`m \le n`. -/
 theorem IsLocalDiffeomorph.of_le {f : M → N} (hf : IsLocalDiffeomorph I J n f) (hmn : m ≤ n) :
     IsLocalDiffeomorph I J m f :=
   fun x ↦ (hf x).of_le hmn
 
 namespace ContinuousLinearEquiv
 
-/-- A continuous linear equivalence as a `C^n` partial diffeomorphism defined everywhere, for any
-regularity `n`, including the analytic regularity `ω` not reached by
-`ContinuousLinearEquiv.toDiffeomorph`. -/
+/-- A continuous linear equivalence as a $`C^n` partial diffeomorphism defined everywhere, for any
+regularity {lean}`n`, including the analytic regularity $`\omega` not reached by
+{name}`ContinuousLinearEquiv.toDiffeomorph`. -/
 def toPartialDiffeomorph (A : E ≃L[𝕜] F) : PartialDiffeomorph 𝓘(𝕜, E) 𝓘(𝕜, F) E F n where
   toPartialEquiv := A.toEquiv.toPartialEquiv
   open_source := isOpen_univ
@@ -258,7 +266,7 @@ def toPartialDiffeomorph (A : E ≃L[𝕜] F) : PartialDiffeomorph 𝓘(𝕜, E)
   contMDiffOn_toFun := A.contDiff.contMDiff.contMDiffOn
   contMDiffOn_invFun := A.symm.contDiff.contMDiff.contMDiffOn
 
-/-- The partial equivalence underlying `ContinuousLinearEquiv.toPartialDiffeomorph` is the
+/-- The partial equivalence underlying {name}`ContinuousLinearEquiv.toPartialDiffeomorph` is the
 underlying equivalence, on the whole space. -/
 @[simp]
 theorem toPartialDiffeomorph_toPartialEquiv (A : E ≃L[𝕜] F) :
@@ -274,9 +282,10 @@ section Prod
 
 variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- A continuous linear equivalence onto a product `F × G` as a `C^n` partial diffeomorphism
-defined everywhere, onto the product manifold `F × G` modelled on `𝓘(𝕜, F).prod 𝓘(𝕜, G)` rather
-than on the self-model `𝓘(𝕜, F × G)` used by `ContinuousLinearEquiv.toPartialDiffeomorph`. -/
+/-- A continuous linear equivalence onto a product $`F \times G` as a $`C^n` partial diffeomorphism
+defined everywhere, onto the product manifold $`F \times G` modelled on {lean}`𝓘(𝕜, F).prod 𝓘(𝕜, G)`
+rather than on the self-model $`\mathcal{I}(\mathbb{k}, F \times G)` used by
+{name}`ContinuousLinearEquiv.toPartialDiffeomorph`. -/
 def toPartialDiffeomorphProd (A : E ≃L[𝕜] F × G) :
     PartialDiffeomorph 𝓘(𝕜, E) (𝓘(𝕜, F).prod 𝓘(𝕜, G)) E (F × G) n where
   toPartialEquiv := A.toEquiv.toPartialEquiv
@@ -286,7 +295,7 @@ def toPartialDiffeomorphProd (A : E ≃L[𝕜] F × G) :
   contMDiffOn_invFun :=
     contMDiffOn_prod_modelWithCornersSelf_iff.2 A.symm.contDiff.contMDiff.contMDiffOn
 
-/-- The partial equivalence underlying `ContinuousLinearEquiv.toPartialDiffeomorphProd` is the
+/-- The partial equivalence underlying {name}`ContinuousLinearEquiv.toPartialDiffeomorphProd` is the
 underlying equivalence, on the whole space. -/
 @[simp]
 theorem toPartialDiffeomorphProd_toPartialEquiv (A : E ≃L[𝕜] F × G) :
@@ -323,8 +332,8 @@ namespace OpenPartialHomeomorph
 
 variable (Θ : OpenPartialHomeomorph M N)
 
-/-- An open partial homeomorphism between manifolds which is `C^n` on its source, with `C^n`
-inverse on its target, is a `C^n` partial diffeomorphism. -/
+/-- An open partial homeomorphism between manifolds which is $`C^n` on its source, with $`C^n`
+inverse on its target, is a $`C^n` partial diffeomorphism. -/
 def toPartialDiffeomorphOfContMDiffOn (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) : PartialDiffeomorph I J M N n where
   toPartialEquiv := Θ.toPartialEquiv
@@ -333,47 +342,47 @@ def toPartialDiffeomorphOfContMDiffOn (hΘ : ContMDiffOn I J n Θ Θ.source)
   contMDiffOn_toFun := hΘ
   contMDiffOn_invFun := hΘsymm
 
-/-- The partial equivalence underlying `Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is that of
-`Θ`. -/
+/-- The partial equivalence underlying {lean}`Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is that
+of {lean}`Θ`. -/
 @[simp]
 theorem toPartialDiffeomorphOfContMDiffOn_toPartialEquiv (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) :
     (Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm).toPartialEquiv = Θ.toPartialEquiv :=
   (rfl)
 
-/-- The forward map of `Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is `Θ`. -/
+/-- The forward map of {lean}`Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is {lean}`Θ`. -/
 theorem coe_toPartialDiffeomorphOfContMDiffOn (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) :
     ⇑(Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm) = Θ :=
   (rfl)
 
-/-- The inverse of `Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is `Θ.symm`. -/
+/-- The inverse of {lean}`Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is {lean}`Θ.symm`. -/
 theorem coe_toPartialDiffeomorphOfContMDiffOn_symm (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) :
     ⇑(Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm).symm = Θ.symm :=
   (rfl)
 
-/-- The source of `Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is that of `Θ`. -/
+/-- The source of {lean}`Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is that of {lean}`Θ`. -/
 theorem toPartialDiffeomorphOfContMDiffOn_source (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) :
     (Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm).source = Θ.source :=
   (rfl)
 
-/-- The target of `Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is that of `Θ`. -/
+/-- The target of {lean}`Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm` is that of {lean}`Θ`. -/
 theorem toPartialDiffeomorphOfContMDiffOn_target (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) :
     (Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm).target = Θ.target :=
   (rfl)
 
-/-- An open partial homeomorphism which is `C^n` in both directions is a `C^n` local
+/-- An open partial homeomorphism which is $`C^n` in both directions is a $`C^n` local
 diffeomorphism at every point of its source. -/
 theorem isLocalDiffeomorphAt_of_contMDiffOn (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) {x : M} (hx : x ∈ Θ.source) :
     IsLocalDiffeomorphAt I J n Θ x :=
   ⟨Θ.toPartialDiffeomorphOfContMDiffOn hΘ hΘsymm, hx, fun _ _ ↦ rfl⟩
 
-/-- The inverse of an open partial homeomorphism which is `C^n` in both directions is a `C^n` local
-diffeomorphism at every point of its target. -/
+/-- The inverse of an open partial homeomorphism which is $`C^n` in both directions is a $`C^n`
+local diffeomorphism at every point of its target. -/
 theorem isLocalDiffeomorphAt_symm_of_contMDiffOn (hΘ : ContMDiffOn I J n Θ Θ.source)
     (hΘsymm : ContMDiffOn J I n Θ.symm Θ.target) {y : N} (hy : y ∈ Θ.target) :
     IsLocalDiffeomorphAt J I n Θ.symm y :=

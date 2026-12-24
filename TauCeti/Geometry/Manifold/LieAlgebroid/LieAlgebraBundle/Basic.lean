@@ -10,24 +10,35 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Trivial
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero-anchor Lie algebroids from bundles of Lie algebras
 
 A Lie algebroid with zero anchor is totally intransitive: its Leibniz rule reduces to
-`C^∞(M)`-bilinearity of the bracket (`TauCeti.LieAlgebroid.bracket_smul_right_of_anchor_eq_zero`,
-`TauCeti.LieAlgebroid.bracket_smul_left_of_anchor_eq_zero`), so the bracket is purely fibrewise.
-Concretely, a smooth real vector bundle `V → M` equipped with a smooth fibrewise alternating Jacobi
-section `B` of `V →L[ℝ] V →L[ℝ] V` is a zero-anchor Lie algebroid
-(`TauCeti.LieAlgebroid.ofFiberwiseBracket`). Specializing to `Bundle.Trivial M 𝔤` gives the
-trivial Lie algebra bundle algebroid (`trivialLieAlgebra`, the zero-action base case of
-transformation Lie algebroids), together with evaluation (`trivialLieAlgebraEval`, and over a
-one-point base `trivialLieAlgebraEvalEquiv`), constant sections (`trivialLieAlgebraConst`), and
-pullback (`trivialLieAlgebraPullback`) (Mackenzie 2005, §3.3).
+$`C^{\infty}(M)`-bilinearity of the bracket
+({name}`TauCeti.LieAlgebroid.bracket_smul_right_of_anchor_eq_zero`,
+{name}`TauCeti.LieAlgebroid.bracket_smul_left_of_anchor_eq_zero`), so the bracket is purely
+fibrewise. Concretely, a smooth real vector bundle $`V \to M` equipped with a smooth fibrewise
+alternating Jacobi section $`B` of $`V \to_{L[\mathbb{R}]} V \to_{L[\mathbb{R}]} V` is a zero-anchor
+Lie algebroid ({forward}`TauCeti.LieAlgebroid.ofFiberwiseBracket`). Specializing to
+{forward_lean}`Bundle.Trivial M 𝔤` gives the trivial Lie algebra bundle algebroid
+({forward (full := TauCeti.LieAlgebroid.trivialLieAlgebra)}`trivialLieAlgebra`, the zero-action base
+case of transformation Lie algebroids), together with evaluation
+({forward (full := TauCeti.LieAlgebroid.trivialLieAlgebraEval)}`trivialLieAlgebraEval`, and over a
+one-point base
+{forward (full := TauCeti.LieAlgebroid.trivialLieAlgebraEvalEquiv)}`trivialLieAlgebraEvalEquiv`),
+constant sections
+({forward (full := TauCeti.LieAlgebroid.trivialLieAlgebraConst)}`trivialLieAlgebraConst`), and
+pullback
+({forward (full := TauCeti.LieAlgebroid.trivialLieAlgebraPullback)}`trivialLieAlgebraPullback`)
+(Mackenzie 2005, §3.3).
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §3.3.
 -/
 
@@ -46,8 +57,9 @@ variable {E H F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   [∀ x, IsTopologicalAddGroup (V x)] [∀ x, ContinuousSMul ℝ (V x)]
 
-/-- A smooth bundle of Lie algebras — a smooth fibrewise alternating Jacobi section `B` of
-`V →L[ℝ] V →L[ℝ] V` — forms a zero-anchor Lie algebroid with `(bracket a b) x = B x (a x) (b x)`. -/
+/-- A smooth bundle of Lie algebras — a smooth fibrewise alternating Jacobi section {lean}`B` of
+the bundle {lean}`fun x ↦ V x →L[ℝ] V x →L[ℝ] V x` — forms a zero-anchor Lie algebroid with
+$`(\operatorname{bracket}(a, b))(x) = B(x, a(x), b(x))`. -/
 def ofFiberwiseBracket (B : Cₛ^∞⟮I; F →L[ℝ] F →L[ℝ] F, fun x ↦ V x →L[ℝ] V x →L[ℝ] V x⟯)
     (hself : ∀ (x : M) (v : V x), B x v v = 0)
     (hjacobi : ∀ (x : M) (u v w : V x), B x u (B x v w) = B x (B x u v) w + B x v (B x u w)) :
@@ -103,8 +115,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [IsTopologicalAddGroup 𝔤] [ContinuousSMul ℝ 𝔤] [T2Space 𝔤] [FiniteDimensional ℝ 𝔤]
 
 variable (I M 𝔤) in
-/-- The trivial Lie algebra bundle algebroid `M × 𝔤 → M` of a finite-dimensional real Hausdorff
-topological Lie algebra `𝔤`, with zero anchor and `(bracket a b) x = ⁅a x, b x⁆`. -/
+/-- The trivial Lie algebra bundle algebroid $`M \times \mathfrak{g} \to M` of a finite-dimensional
+real Hausdorff topological Lie algebra {lean}`𝔤`, with zero anchor and
+$`(\operatorname{bracket}(a, b))(x) = [a(x), b(x)]`. -/
 def trivialLieAlgebra : LieAlgebroid I (TrivialModel ℝ 𝔤) (Bundle.Trivial M 𝔤) :=
   ofFiberwiseBracket
     ⟨fun _ ↦ (LieAlgebra.ad ℝ 𝔤 : 𝔤 →ₗ[ℝ] 𝔤 →ₗ[ℝ] 𝔤).toContinuousBilinearMap,
@@ -137,7 +150,8 @@ def trivialLieAlgebra : LieAlgebroid I (TrivialModel ℝ 𝔤) (Bundle.Trivial M
   ContMDiffSection.ext fun _ ↦ by simp
 
 variable (I M 𝔤) in
-/-- Evaluation at `x : M` as a Lie algebra homomorphism from sections of `M × 𝔤` to `𝔤`. -/
+/-- Evaluation at $`x : M` as a Lie algebra homomorphism from sections of $`M \times \mathfrak{g}`
+to {lean}`𝔤`. -/
 def trivialLieAlgebraEval (x : M) : (trivialLieAlgebra I M 𝔤).Sections →ₗ⁅ℝ⁆ 𝔤 :=
   { ((ContMDiffSection.evalLinearMap I (TrivialModel ℝ 𝔤) ∞ (Bundle.Trivial M 𝔤) x).restrictScalars
       ℝ).comp ((trivialLieAlgebra I M 𝔤).sectionsEquiv.restrictScalars ℝ).toLinearMap with
@@ -148,7 +162,9 @@ def trivialLieAlgebraEval (x : M) : (trivialLieAlgebra I M 𝔤).Sections →ₗ
   rw [← LieHom.coe_toLinearMap]; simp [trivialLieAlgebraEval]
 
 variable (I M 𝔤) in
-/-- Constant sections of `M × 𝔤` as a Lie algebra homomorphism `𝔤 →ₗ⁅ℝ⁆ Γ(M × 𝔤)`. -/
+/-- Constant sections of $`M \times \mathfrak{g}` as a Lie algebra homomorphism over $`\mathbb{R}`
+from $`\mathfrak{g}` to $`\Gamma(M \times \mathfrak{g})`.
+-/
 def trivialLieAlgebraConst : 𝔤 →ₗ⁅ℝ⁆ (trivialLieAlgebra I M 𝔤).Sections :=
   { ((trivialLieAlgebra I M 𝔤).sectionsEquiv.symm.restrictScalars ℝ).toLinearMap.comp
       (ContMDiffSection.modelConst I M ∞) with
@@ -172,8 +188,8 @@ theorem trivialLieAlgebraConst_injective [Nonempty M] :
   Function.RightInverse.injective (trivialLieAlgebraEval_trivialLieAlgebraConst x)
 
 variable (I M 𝔤) in
-/-- Over a one-point manifold, evaluation at `default` and constant sections establish a Lie
-algebra isomorphism between sections of `trivialLieAlgebra I M 𝔤` and `𝔤`. -/
+/-- Over a one-point manifold, evaluation at {name}`default` and constant sections establish a Lie
+algebra isomorphism between sections of {lean}`trivialLieAlgebra I M 𝔤` and {lean}`𝔤`. -/
 def trivialLieAlgebraEvalEquiv [Unique M] : (trivialLieAlgebra I M 𝔤).Sections ≃ₗ⁅ℝ⁆ 𝔤 :=
   { trivialLieAlgebraEval I M 𝔤 default with
     invFun := trivialLieAlgebraConst I M 𝔤
@@ -181,13 +197,13 @@ def trivialLieAlgebraEvalEquiv [Unique M] : (trivialLieAlgebra I M 𝔤).Section
       ContMDiffSection.ext fun x ↦ by rw [Unique.eq_default x]; simp
     right_inv ξ := trivialLieAlgebraEval_trivialLieAlgebraConst default ξ }
 
-/-- Evaluating `trivialLieAlgebraEvalEquiv` on a section evaluates it at `default`. -/
+/-- Evaluating {name}`trivialLieAlgebraEvalEquiv` on a section evaluates it at {name}`default`. -/
 @[simp]
 theorem trivialLieAlgebraEvalEquiv_apply [Unique M] (s : (trivialLieAlgebra I M 𝔤).Sections) :
     trivialLieAlgebraEvalEquiv I M 𝔤 s = trivialLieAlgebraEval I M 𝔤 default s := (rfl)
 
-/-- The inverse of `trivialLieAlgebraEvalEquiv` sends an element of `𝔤` to the corresponding
-constant section. -/
+/-- The inverse of {name}`trivialLieAlgebraEvalEquiv` sends an element of {lean}`𝔤` to the
+corresponding constant section. -/
 @[simp]
 theorem trivialLieAlgebraEvalEquiv_symm_apply [Unique M] (ξ : 𝔤) :
     (trivialLieAlgebraEvalEquiv I M 𝔤).symm ξ = trivialLieAlgebraConst I M 𝔤 ξ := (rfl)
@@ -197,7 +213,7 @@ variable {E' H' N E'' H'' P : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'
   [IsManifold J ∞ N] [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
   {K : ModelWithCorners ℝ E'' H''} [TopologicalSpace P] [ChartedSpace H'' P] [IsManifold K ∞ P]
 
-/-- Pullback of sections of `trivialLieAlgebra` along a smooth map `φ : N → M`. -/
+/-- Pullback of sections of {name}`trivialLieAlgebra` along a smooth map $`\varphi : N \to M`. -/
 def trivialLieAlgebraPullback (φ : C^∞⟮J, N; I, M⟯) :
     (trivialLieAlgebra I M 𝔤).Sections →ₗ⁅ℝ⁆ (trivialLieAlgebra J N 𝔤).Sections :=
   { (((trivialLieAlgebra J N 𝔤).sectionsEquiv.symm.restrictScalars ℝ).toLinearMap.comp <|

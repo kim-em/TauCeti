@@ -10,74 +10,88 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import TauCeti.Analysis.Calculus.ContDiff.Matrix
 public import TauCeti.Geometry.Manifold.IsManifold.RestrictScalars
 public import TauCeti.Topology.Grassmannian.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Grassmannians as analytic manifolds
 
-Let `𝕜` be a nontrivially normed field. The finite Grassmannian
-`TauCeti.finiteGrassmannian 𝕜 r N` of `r`-dimensional subspaces of `𝕜ᴺ`, with its frame-quotient
-topology, is a `C^n` manifold over `𝕜` for every `n`, analytic for `n = ω`, modelled on the
-`r × (N - r)` arrays of entries; over `ℂ` this is the complex manifold structure of the complex
-Grassmannian.
+Let $`\mathbb{k}` be a nontrivially normed field. The finite Grassmannian
+$`\operatorname{finiteGrassmannian}(\mathbb{k}, r, N)` of $`r`-dimensional subspaces of
+$`\mathbb{k}^N`, with its frame-quotient topology, is a $`C^n` manifold over $`\mathbb{k}` for every
+$`n`, analytic for $`n = \omega`, modelled on the $`r \times (N - r)` arrays of entries; over
+$`\mathbb{C}` this is the complex manifold structure of the complex Grassmannian.
 
-The charts are the graph charts of `TauCeti.Topology.Grassmannian.Graph`. An ordering
-`e : Fin (r + q) ≃ Fin N` of the coordinates of `𝕜ᴺ` singles out the `r` pivot coordinates
-`e (Fin.castAdd q i)`. A plane `W` lies in the chart of `e` when its frames have an invertible
-`r × r` block in the pivot columns, and then its chart coordinate is the `r × q` matrix `A` such
-that `W` is spanned by the rows of `(1 | A)`, read in the ordering `e`
-(`TauCeti.finiteGrassmannian.orderedGraphChart`). This is the coordinate graph chart
-`TauCeti.finiteGrassmannian.graphChart` of the first coordinate plane after reindexing the
-coordinates along `e` (`TauCeti.finiteGrassmannian.reindex`). This file shows that these charts
-form a `C^n` atlas.
+The charts are the graph charts of {module}`TauCeti.Topology.Grassmannian.Graph`. An ordering
+{forward_lean}`(e : Fin (r + q) ≃ Fin N)` of the coordinates of $`\mathbb{k}^N` singles out the $`r`
+pivot coordinates $`e(\operatorname{castAdd}_q(i))`. A plane $`W` lies in the chart of $`e` when its
+frames have an invertible $`r \times r` block in the pivot columns, and then its chart coordinate is
+the $`r \times q` matrix $`A` such that $`W` is spanned by the rows of $`(1 \mid A)`, read in the
+ordering $`e` ({name}`TauCeti.finiteGrassmannian.orderedGraphChart`). This is the coordinate graph
+chart {name}`TauCeti.finiteGrassmannian.graphChart` of the first coordinate plane after reindexing
+the coordinates along $`e` ({name}`TauCeti.finiteGrassmannian.reindex`). This file shows that these
+charts form a $`C^n` atlas.
 
-* **The atlas.** Every plane has a frame with linearly independent rows, so some `r` of its
-  columns are linearly independent: every plane lies in the graph chart of some ordering
-  (`TauCeti.finiteGrassmannian.exists_mem_orderedGraphChart_source`). The charts of the orderings
-  `Fin (r + (N - r)) ≃ Fin N` form the atlas of
-  `TauCeti.finiteGrassmannian.instChartedSpace`, modelled on `Fin r → Fin (N - r) → 𝕜`. When
-  `N < r` there are no such orderings, and no planes.
-* **The transition maps.** Between the charts of two orderings the transition map sends `A` to
-  `B(A)⁻¹ C(A)`, where `B(A)` and `C(A)` are the blocks of the frame `(1 | A)` in the pivot and the
-  remaining columns of the second ordering
-  (`TauCeti.finiteGrassmannian.orderedGraphChart_symm_trans_apply`). Their entries are entries of
-  `A` or constants, and the inverse is the adjugate divided by the determinant, so the transition
-  maps are `C^n` for every `n`, including the analytic order `ω`
-  (`TauCeti.finiteGrassmannian.contDiffOn_orderedGraphChart_symm_trans`). Hence the finite
-  Grassmannian is a `C^n` manifold (`TauCeti.finiteGrassmannian.instIsManifold`), and over a
-  normed `ℝ`-algebra such as `ℂ` also a real one
-  (`TauCeti.finiteGrassmannian.instIsManifoldReal`).
-* **Maps into the Grassmannian.** A map given near a point by the spans of `C^n` frames is `C^n`
-  there (`TauCeti.finiteGrassmannian.contMDiffAt_of_eventually_eq_frameSpan`): in the chart of an
-  ordering whose pivot block is invertible at that point it is `F ↦ B(F)⁻¹ C(F)`.
+* *The atlas.* Every plane has a frame with linearly independent rows, so some $`r` of its columns
+  are linearly independent: every plane lies in the graph chart of some ordering
+  ({name}`TauCeti.finiteGrassmannian.exists_mem_orderedGraphChart_source`). The charts of the
+  orderings {forward_lean}`Fin (r + (N - r)) ≃ Fin N` form the atlas of
+  {forward}`TauCeti.finiteGrassmannian.instChartedSpace`, modelled on
+  {forward_lean}`Fin r → Fin (N - r) → 𝕜`. When $`N < r` there are no such orderings, and no planes.
+* *The transition maps.* Between the charts of two orderings the transition map sends $`A` to
+  $`B(A)^{-1} C(A)`, where $`B(A)` and $`C(A)` are the blocks of the frame $`(1 \mid A)` in the
+  pivot and the remaining columns of the second ordering
+  ({name}`TauCeti.finiteGrassmannian.orderedGraphChart_symm_trans_apply`). Their entries are entries
+  of $`A` or constants, and the inverse is the adjugate divided by the determinant, so the
+  transition maps are $`C^n` for every $`n`, including the analytic order $`\omega`
+  ({forward}`TauCeti.finiteGrassmannian.contDiffOn_orderedGraphChart_symm_trans`). Hence the finite
+  Grassmannian is a $`C^n` manifold ({forward}`TauCeti.finiteGrassmannian.instIsManifold`), and over
+  a normed $`\mathbb{R}`-algebra such as $`\mathbb{C}` also a real one
+  ({forward}`TauCeti.finiteGrassmannian.instIsManifoldReal`).
+* *Maps into the Grassmannian.* A map given near a point by the spans of $`C^n` frames is $`C^n`
+  there ({forward}`TauCeti.finiteGrassmannian.contMDiffAt_of_eventually_eq_frameSpan`): in the chart
+  of an ordering whose pivot block is invertible at that point it is $`F \mapsto B(F)^{-1} C(F)`.
 
-For `r = 1` these are affine charts of projective space: a line spanned by a vector with a
-nonzero pivot coordinate is normalized so that this coordinate is `1`, as for the standard affine
-charts of `TauCeti.Geometry.Manifold.Instances.Projectivization`.
+For $`r = 1` these are affine charts of projective space: a line spanned by a vector with a
+nonzero pivot coordinate is normalized so that this coordinate is $`1`, as for the standard affine
+charts of {module -checked}`TauCeti.Geometry.Manifold.Instances.Projectivization`.
 
 ## Main declarations
 
-* `TauCeti.finiteGrassmannian.contDiffOn_orderedGraphChart_symm_trans`: the transition maps
-  between graph charts are `C^n`.
-* `TauCeti.finiteGrassmannian.instChartedSpace`: the atlas of graph charts.
-* `TauCeti.finiteGrassmannian.instIsManifold`: the finite Grassmannian is a `C^n` manifold for
-  every `n`.
-* `TauCeti.finiteGrassmannian.contMDiffAt_of_eventually_eq_frameSpan`: maps given by spans of
-  `C^n` frames are `C^n`.
+* {forward}`TauCeti.finiteGrassmannian.contDiffOn_orderedGraphChart_symm_trans`: the transition maps
+  between graph charts are $`C^n`.
+* {forward}`TauCeti.finiteGrassmannian.instChartedSpace`: the atlas of graph charts.
+* {forward}`TauCeti.finiteGrassmannian.instIsManifold`: the finite Grassmannian is a $`C^n` manifold
+  for every $`n`.
+* {forward}`TauCeti.finiteGrassmannian.contMDiffAt_of_eventually_eq_frameSpan`: maps given by spans
+  of $`C^n` frames are $`C^n`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 1, §5 (the
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 1, §5 (the
   Grassmannian and its affine coordinate charts).
-* J. Milnor and J. Stasheff, *Characteristic Classes*, §5 (graph charts of Grassmannians).
-* The atlas `range orderedGraphChart` with `chartAt` chosen through
-  `exists_mem_orderedGraphChart_source`, the proofs of `instIsManifold` (by
-  `isManifold_of_contDiffOn`) and `instIsManifoldReal`, the chart-smoothness lemmas
-  `contMDiffOn_orderedGraphChart` and `contMDiff_orderedGraphChart_symm`, and the frame criterion
-  `contMDiffAt_of_eventually_eq_frameSpan` are adapted from the corresponding declarations of
-  `TauCeti.Geometry.Manifold.Instances.Projectivization` (`Projectivization.instIsManifold`,
-  `Projectivization.instIsManifoldReal`, `Projectivization.contMDiffOn_affineChart`,
-  `Projectivization.contMDiff_affineChart_symm` and
-  `Projectivization.contMDiffAt_of_eventually_eq_mk`).
+* J. Milnor and J. Stasheff, _Characteristic Classes_, §5 (graph charts of Grassmannians).
+* The atlas {name}`Set.range` of {name}`TauCeti.finiteGrassmannian.orderedGraphChart` with
+  {name}`chartAt` chosen through
+  {name (full := TauCeti.finiteGrassmannian.exists_mem_orderedGraphChart_source)}`exists_mem_orderedGraphChart_source`,
+  the proofs of {forward (full := TauCeti.finiteGrassmannian.instIsManifold)}`instIsManifold` (by
+  {name}`isManifold_of_contDiffOn`) and
+  {forward (full := TauCeti.finiteGrassmannian.instIsManifoldReal)}`instIsManifoldReal`, the
+  chart-smoothness lemmas
+  {forward (full := TauCeti.finiteGrassmannian.contMDiffOn_orderedGraphChart)}`contMDiffOn_orderedGraphChart`
+  and
+  {forward (full := TauCeti.finiteGrassmannian.contMDiff_orderedGraphChart_symm)}`contMDiff_orderedGraphChart_symm`,
+  and the frame criterion
+  {forward (full := TauCeti.finiteGrassmannian.contMDiffAt_of_eventually_eq_frameSpan)}`contMDiffAt_of_eventually_eq_frameSpan`
+  are adapted from the corresponding declarations of
+  {module -checked}`TauCeti.Geometry.Manifold.Instances.Projectivization`
+  ({name (scope := "TauCeti.Geometry.Manifold.Instances.Projectivization")}`Projectivization.instIsManifold`,
+  {name (scope := "TauCeti.Geometry.Manifold.Instances.Projectivization")}`Projectivization.instIsManifoldReal`,
+  {name (scope := "TauCeti.Geometry.Manifold.Instances.Projectivization")}`Projectivization.contMDiffOn_affineChart`,
+  {name (scope := "TauCeti.Geometry.Manifold.Instances.Projectivization")}`Projectivization.contMDiff_affineChart_symm`
+  and
+  {name (scope := "TauCeti.Geometry.Manifold.Instances.Projectivization")}`Projectivization.contMDiffAt_of_eventually_eq_mk`).
 -/
 
 public section
@@ -92,8 +106,8 @@ section Manifold
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {r q N : ℕ}
 
-/-- Each entry of the frame `(1 | A)` is a constant or an entry of `A`, so it is a `C^n` function
-of `A`. -/
+/-- Each entry of the frame $`(1 \mid A)` is a constant or an entry of $`A`, so it is a $`C^n`
+function of $`A`. -/
 theorem contDiff_graphFrame_apply {n : ℕ∞ω} (i : Fin r) (j : Fin (r + q)) :
     ContDiff 𝕜 n fun A : Fin r → Fin q → 𝕜 ↦ (graphFrame (Matrix.of A)).val i j := by
   refine Fin.addCases (fun j ↦ ?_) (fun j ↦ ?_) j
@@ -102,8 +116,8 @@ theorem contDiff_graphFrame_apply {n : ℕ∞ω} (i : Fin r) (j : Fin (r + q)) :
   · simp only [graphFrame_natAdd, Matrix.of_apply]
     fun_prop
 
-/-- The transition maps between the graph charts of the finite Grassmannian are `C^n` for every
-`n`, including the analytic order `ω`. -/
+/-- The transition maps between the graph charts of the finite Grassmannian are $`C^n` for every
+{lean}`n`, including the analytic order $`\omega`. -/
 theorem contDiffOn_orderedGraphChart_symm_trans (e e' : Fin (r + q) ≃ Fin N) (n : ℕ∞ω) :
     ContDiffOn 𝕜 n ((orderedGraphChart e).symm.trans (orderedGraphChart e'))
       ((orderedGraphChart (𝕜 := 𝕜) e).symm.trans (orderedGraphChart e')).source := by
@@ -128,7 +142,7 @@ theorem contDiffOn_orderedGraphChart_symm_trans (e e' : Fin (r + q) ≃ Fin N) (
   exact hBC.congr fun A hA ↦ orderedGraphChart_symm_trans_apply e e' A hA
 
 /-- The atlas of the finite Grassmannian consisting of the graph charts of the orderings
-`Fin (r + (N - r)) ≃ Fin N` of the coordinates. -/
+{lean}`Fin (r + (N - r)) ≃ Fin N` of the coordinates. -/
 noncomputable instance instChartedSpace :
     ChartedSpace (Fin r → Fin (N - r) → 𝕜) (finiteGrassmannian 𝕜 r N) where
   atlas := range orderedGraphChart
@@ -149,30 +163,30 @@ theorem orderedGraphChart_mem_atlas (e : Fin (r + (N - r)) ≃ Fin N) :
     orderedGraphChart e ∈ atlas (Fin r → Fin (N - r) → 𝕜) (finiteGrassmannian 𝕜 r N) :=
   mem_range_self e
 
-/-- The finite Grassmannian over a nontrivially normed field, with its graph charts, is a `C^n`
-manifold for every `n`; for `n = ω` it is an analytic manifold. Over `ℂ` this is the complex
-manifold structure of the complex Grassmannian. -/
+/-- The finite Grassmannian over a nontrivially normed field, with its graph charts, is a $`C^n`
+manifold for every {lean}`n`; for $`n = \omega` it is an analytic manifold. Over $`\mathbb{C}` this
+is the complex manifold structure of the complex Grassmannian. -/
 instance instIsManifold (n : ℕ∞ω) :
     IsManifold 𝓘(𝕜, Fin r → Fin (N - r) → 𝕜) n (finiteGrassmannian 𝕜 r N) := by
   apply isManifold_of_contDiffOn
   rintro _ _ ⟨e, rfl⟩ ⟨e', rfl⟩
   simpa using contDiffOn_orderedGraphChart_symm_trans e e' n
 
-/-- The finite Grassmannian over a normed `ℝ`-algebra `𝕜`, such as `ℂ`, is, with the same graph
-charts, a real `C^n` manifold for every `n`. -/
+/-- The finite Grassmannian over a normed $`\mathbb{R}`-algebra {lean}`𝕜`, such as $`\mathbb{C}`,
+is, with the same graph charts, a real $`C^n` manifold for every {lean}`n`. -/
 instance instIsManifoldReal [NormedAlgebra ℝ 𝕜] (n : ℕ∞ω) :
     IsManifold 𝓘(ℝ, Fin r → Fin (N - r) → 𝕜) n (finiteGrassmannian 𝕜 r N) :=
   (instIsManifold n).restrictScalars ℝ
 
-/-- Each graph chart of the finite Grassmannian is a `C^n` map on its domain. -/
+/-- Each graph chart of the finite Grassmannian is a $`C^n` map on its domain. -/
 theorem contMDiffOn_orderedGraphChart (e : Fin (r + (N - r)) ≃ Fin N) (n : ℕ∞ω) :
     ContMDiffOn 𝓘(𝕜, Fin r → Fin (N - r) → 𝕜) 𝓘(𝕜, Fin r → Fin (N - r) → 𝕜) n
       (orderedGraphChart e) (orderedGraphChart (𝕜 := 𝕜) e).source :=
   contMDiffOn_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (n := n) (orderedGraphChart_mem_atlas e))
 
-/-- The inverse of each graph chart of the finite Grassmannian, `A ↦` the span of the rows of
-`(1 | A)` read in the ordering `e`, is a `C^n` map. -/
+/-- The inverse of each graph chart of the finite Grassmannian, $`A \mapsto` the span of the rows of
+$`(1 \mid A)` read in the ordering {lean}`e`, is a $`C^n` map. -/
 theorem contMDiff_orderedGraphChart_symm (e : Fin (r + (N - r)) ≃ Fin N) (n : ℕ∞ω) :
     ContMDiff 𝓘(𝕜, Fin r → Fin (N - r) → 𝕜) 𝓘(𝕜, Fin r → Fin (N - r) → 𝕜) n
       (orderedGraphChart (𝕜 := 𝕜) e).symm := by
@@ -180,11 +194,12 @@ theorem contMDiff_orderedGraphChart_symm (e : Fin (r + (N - r)) ≃ Fin N) (n : 
   simpa using contMDiffOn_symm_of_mem_maximalAtlas
     (IsManifold.subset_maximalAtlas (n := n) (orderedGraphChart_mem_atlas (𝕜 := 𝕜) e))
 
-/-- **Maps into the Grassmannian given by `C^n` frames are `C^n`.** A map `f` to the finite
-Grassmannian which near `x` sends `y` to the span of the rows of a frame `F y` depending `C^n` on
-`y` at `x` is `C^n` at `x`; for `n = ω` it is analytic there. In the graph chart of an ordering
-whose pivot block of `F x` is invertible it is `y ↦ B(F y)⁻¹ C(F y)`. The rows of `F y` need not be
-linearly independent, nor describe `f`, away from `x`. -/
+/-- *Maps into the Grassmannian given by $`C^n` frames are $`C^n`.* A map {lean}`f` to the finite
+Grassmannian which near {lean}`x` sends $`y` to the span of the rows of a frame $`F(y)` depending
+$`C^n` on $`y` at {lean}`x` is $`C^n` at {lean}`x`; for $`n = \omega` it is analytic there. In the
+graph chart of an ordering whose pivot block of {lean}`F x` is invertible it is
+$`y \mapsto B(F y)^{-1} C(F y)`. The rows of $`F(y)` need not be linearly independent, nor describe
+{lean}`f`, away from {lean}`x`. -/
 theorem contMDiffAt_of_eventually_eq_frameSpan {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
     [ChartedSpace H M] {f : M → finiteGrassmannian 𝕜 r N} {F : M → Fin r → Fin N → 𝕜} {x : M}

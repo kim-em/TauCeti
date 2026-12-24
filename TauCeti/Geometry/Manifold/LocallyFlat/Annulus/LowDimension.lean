@@ -11,28 +11,31 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Complex.Conformal.Jordan.Annulus
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The low-dimensional annulus theorem
 
-This file proves the `n = 1` (`ℝ²`) case of the annulus conjecture without any local flatness
-hypothesis, in any two-dimensional real normed space, and combines it with the `n = 0` (`ℝ¹`) case
-from `TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Line` to establish
-`TauCeti.AnnulusConjecture n` for `n ≤ 1`.
+This file proves the $`n = 1` ($`\mathbb{R}^2`) case of the annulus conjecture without any local
+flatness hypothesis, in any two-dimensional real normed space, and combines it with the $`n = 0`
+($`\mathbb{R}^1`) case from {module}`TauCeti.Geometry.Manifold.LocallyFlat.Annulus.Line` to
+establish {forward_lean}`TauCeti.AnnulusConjecture n` for $`n \le 1`.
 
-* In dimension `2` (`n = 1`), continuous injections `S¹ → ℂ` trace nested Jordan curves, which
-  cobound an annulus by the planar annulus theorem
-  (`TauCeti.IsJordanCurve.exists_homeomorph_sphere_prod_unitInterval`), and transport along
-  `ContinuousLinearEquiv.ofFinrankEq` and `TauCeti.sphereHomeomorphOfFinrankEq` yields
-  `TauCeti.coboundAnnulus_of_continuous_injective_of_finrank_eq_two`,
-  `TauCeti.annulusConjecture_one`, and `TauCeti.annulusConjecture_of_le_one`.
+* In dimension $`2` ($`n = 1`), continuous injections $`S^1 \to \mathbb{C}` trace nested Jordan
+  curves, which cobound an annulus by the planar annulus theorem
+  ({name}`TauCeti.IsJordanCurve.exists_homeomorph_sphere_prod_unitInterval`), and transport along
+  {name}`ContinuousLinearEquiv.ofFinrankEq` and {name}`TauCeti.sphereHomeomorphOfFinrankEq` yields
+  {forward}`TauCeti.coboundAnnulus_of_continuous_injective_of_finrank_eq_two`,
+  {forward}`TauCeti.annulusConjecture_one`, and {forward}`TauCeti.annulusConjecture_of_le_one`.
 
 ## Main results
 
-* `TauCeti.coboundAnnulus_of_continuous_injective_of_finrank_eq_two`: any two nested continuous
-  injections `S¹ → E` in a two-dimensional real normed space cobound an annulus.
-* `TauCeti.annulusConjecture_one`, `TauCeti.annulusConjecture_of_le_one`: the annulus conjecture
-  holds for `n = 1` and for `n ≤ 1`.
+* {forward}`TauCeti.coboundAnnulus_of_continuous_injective_of_finrank_eq_two`: any two nested
+  continuous injections $`S^1 \to E` in a two-dimensional real normed space cobound an annulus.
+* {forward}`TauCeti.annulusConjecture_one`, {forward}`TauCeti.annulusConjecture_of_le_one`: the
+  annulus conjecture holds for $`n = 1` and for $`n \le 1`.
 -/
 
 public section
@@ -60,9 +63,9 @@ private theorem coboundAnnulus_of_continuous_injective_complex {f g : sphere (0 
   rw [coboundAnnulus_iff_exists_homeomorph]
   exact hC₁.exists_homeomorph_sphere_prod_unitInterval hC₂ hsub
 
-/-- **The two-dimensional annulus theorem in any two-dimensional real normed space.** Any two
-continuous injections `f g : sphere (0 : E) 1 → E` with
-`range g ⊆ filledHull (range f) \ range f` cobound an annulus. No local flatness hypothesis is
+/-- *The two-dimensional annulus theorem in any two-dimensional real normed space.* Any two
+continuous injections $`f(g) : \operatorname{sphere}(0 : E, 1) \to E` with
+{lean}`range g ⊆ filledHull (range f) \ range f` cobound an annulus. No local flatness hypothesis is
 needed. -/
 theorem coboundAnnulus_of_continuous_injective_of_finrank_eq_two
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -84,14 +87,14 @@ theorem coboundAnnulus_of_continuous_injective_of_finrank_eq_two
     (by simpa only [range_comp, es.symm.surjective.range_comp] using
       (e.image_subset_filledHull_sdiff_iff he (range g) (range f)).mpr hsub)
 
-/-- **The annulus conjecture holds in dimension `2` (`n = 1`).** -/
+/-- *The annulus conjecture holds in dimension $`2` ($`n = 1`).* -/
 theorem annulusConjecture_one : AnnulusConjecture 1 := by
   rw [annulusConjecture_iff]
   exact fun _ _ hf hg hsub =>
     coboundAnnulus_of_continuous_injective_of_finrank_eq_two (by simp)
       hf.continuous hf.injective hg.continuous hg.injective hsub
 
-/-- **The annulus conjecture holds in dimensions `1` and `2` (`n ≤ 1`).** -/
+/-- *The annulus conjecture holds in dimensions $`1` and $`2` ($`n \le 1`).* -/
 theorem annulusConjecture_of_le_one {n : ℕ} (hn : n ≤ 1) : AnnulusConjecture n := by
   match n with
   | 0 => exact annulusConjecture_zero

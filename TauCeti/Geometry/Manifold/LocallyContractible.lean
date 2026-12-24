@@ -10,17 +10,22 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import Mathlib.Topology.Homotopy.LocallyContractible
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import TauCeti.Topology.Algebra.Module.LocallyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local contractibility of manifolds
 
 Every point of a real or complex manifold, possibly with boundary or corners, has a basis of
-contractible neighbourhoods. For any model with corners `I : ModelWithCorners 𝕜 E H` whose ambient
-normed space `E` is also a real normed space, the model space `H` is homeomorphic to the `ℝ`-convex
-set `range I`, hence strongly locally contractible
-(`ModelWithCorners.stronglyLocallyContractibleSpace`), and a charted space inherits this property
-from its model through the inverse charts (`ChartedSpace.stronglyLocallyContractibleSpace`). The
-circle is an instance (`instStronglyLocallyContractibleSpaceCircle`).
+contractible neighbourhoods. For any model with corners $`I`, a {name}`ModelWithCorners` with
+parameters $`\Bbbk`, $`E`, $`H` whose ambient normed space $`E` is also a real normed space, the
+model space $`H` is homeomorphic to the $`\mathbb{R}`-convex set {name (full := Set.range)}`range`
+$`I`, hence strongly locally contractible
+({forward}`ModelWithCorners.stronglyLocallyContractibleSpace`), and a charted space inherits this
+property from its model through the inverse charts
+({forward}`ChartedSpace.stronglyLocallyContractibleSpace`). The circle is an instance
+({forward}`instStronglyLocallyContractibleSpaceCircle`).
 
 In particular every point of a manifold has arbitrarily small open neighbourhoods whose inclusion
 is nullhomotopic, which is what makes small neighbourhoods of finitely many points categorical in
@@ -54,6 +59,6 @@ theorem ChartedSpace.stronglyLocallyContractibleSpace (H : Type*) [TopologicalSp
       rfl).contractibleSpace_iff.mp hs
 
 /-- The circle is strongly locally contractible, as a manifold modelled on
-`EuclideanSpace ℝ (Fin 1)`. -/
+{lean}`EuclideanSpace ℝ (Fin 1)`. -/
 instance instStronglyLocallyContractibleSpaceCircle : StronglyLocallyContractibleSpace Circle :=
   ChartedSpace.stronglyLocallyContractibleSpace (EuclideanSpace ℝ (Fin 1)) Circle

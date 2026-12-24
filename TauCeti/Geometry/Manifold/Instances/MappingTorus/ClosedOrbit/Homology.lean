@@ -7,73 +7,80 @@ module
 
 public import TauCeti.AlgebraicTopology.Singular.AddCircle
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral classes of closed suspension orbits and their tori
 
-A point of period `d` determines an integral one-cycle in the mapping torus: push forward
-the circuit class of `AddCircle d` along its closed orbit. The cross product of this class
-with the independent unit circle is the integral class of the parametrized orbit torus.
-We identify this cross product with the pushforward along the actual periodic-torus map.
+A point of period $`d` determines an integral one-cycle in the mapping torus: push forward the
+circuit class of $`\operatorname{AddCircle}(d)` along its closed orbit. The cross product of this
+class with the independent unit circle is the integral class of the parametrized orbit torus. We
+identify this cross product with the pushforward along the actual periodic-torus map.
 
-Traversing an orbit `k` times multiplies both classes by `k`. The proof uses the reduction
-map `AddCircle (k * d) → AddCircle d`, which factors the actual orbit parametrizations,
-and its action on the circuit class. Thus multiple covers retain their integral
-multiplicity, although their images coincide. These statements need no symplectic form
-or compactness of the fiber manifold.
+Traversing an orbit $`k` times multiplies both classes by $`k`. The proof uses the reduction map
+$`\operatorname{AddCircle}(k d) \to \operatorname{AddCircle}(d)`, which factors the actual orbit
+parametrizations, and its action on the circuit class. Thus multiple covers retain their integral
+multiplicity, although their images coincide. These statements need no symplectic form or
+compactness of the fiber manifold.
 
 The classes are natural in the periodic orbit:
 
-* **Change of starting point.** The closed orbits through `x` and through `φ^[j] x` differ by a
+* *Change of starting point.* The closed orbits through $`x` and through $`\varphi^j x` differ by a
   rotation of the period circle, which is homotopic to the identity, so they have the same
   integral class, and so do their orbit tori.
-* **Conjugacies.** The map `[t, y] ↦ [t, g y]` of mapping tori induced by a continuous map `g`
-  intertwining `φ` and `ψ` sends the class of the closed orbit through `x` to that of the closed
-  orbit through `g x`, and likewise for the orbit tori.
-* **Iterates.** For `k ≠ 0` and `d > 0`, the map `Y_(φ^k) → Y_φ`, `[t, x] ↦ [k t, x]`, sends the
-  class of the closed orbit of `φ ^ k` through `x` to `k.sign` times the class of the closed orbit
-  of `φ` through `x` of period `k.natAbs * d`. The parameter map is the rescaling `[t] ↦ [k t]`
-  of period circles, which reverses orientation exactly when `k < 0`. The orbit tori behave in
-  the same way.
-* **Differences.** Let `x` and `y` be points of period `d` and `q` a path from `y` to `x` in the
-  fibre, so that `q' = φ^[d] ∘ q` is another one. The map `(θ, s) ↦ [θ d, q s]` of the square has
-  the closed orbits through `y` and `x` as bottom and top edges and the images of `q` and `q'` in
-  the fibre `y ↦ [0, y]` (`TauCeti.SmoothMappingTorus.fiberInclusion`) as left and right edges.
-  So the classes of the two closed orbits differ by the image under the inclusion of the fibre of
-  the class of the loop `q'` followed by `q` backwards. The inclusion of the fibre is homotopic to
-  its composite with `φ`, since `[1, y] = [0, φ y]`.
+* *Conjugacies.* The map $`[t, y] \mapsto [t, g y]` of mapping tori induced by a continuous map $`g`
+  intertwining $`\varphi` and $`\psi` sends the class of the closed orbit through $`x` to that of
+  the closed orbit through $`g x`, and likewise for the orbit tori.
+* *Iterates.* For $`k \ne 0` and $`d > 0`, the map $`Y_{\varphi^k} \to Y_{\varphi}`,
+  $`[t, x] \mapsto [k t, x]`, sends the class of the closed orbit of $`\varphi^k` through $`x` to
+  {name}`Int.sign` of $`k` times the class of the closed orbit of $`\varphi` through $`x` of period
+  $`|k| \cdot d`. The parameter map is the rescaling $`[t] \mapsto [k t]` of period circles, which
+  reverses orientation exactly when $`k < 0`. The orbit tori behave in the same way.
+* *Differences.* Let $`x` and $`y` be points of period $`d` and $`q` a path from $`y` to $`x` in the
+  fibre, so that $`q' = \varphi^d \circ q` is another one. The map
+  $`(\theta, s) \mapsto [\theta d, q s]` of the square has the closed orbits through $`y` and $`x`
+  as bottom and top edges and the images of $`q` and $`q'` in the fibre $`y \mapsto [0, y]`
+  ({name}`TauCeti.SmoothMappingTorus.fiberInclusion`) as left and right edges. So the classes of the
+  two closed orbits differ by the image under the inclusion of the fibre of the class of the loop
+  $`q'` followed by $`q` backwards. The inclusion of the fibre is homotopic to its composite with
+  $`\varphi`, since $`[1, y] = [0, \varphi y]`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.singularHomologyMap_orbitTorus_addCircleProdFundamentalClass`: the
-  orbit-torus class is the pushforward of the class of the parameter torus.
-* `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_const_mul`,
-  `TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_const_mul`: traversing an orbit `k` times
-  multiplies its class by `k`.
-* `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul`: the same for any period `k * e`.
-* `TauCeti.SmoothMappingTorus.singularHomologyMap_proj_closedOrbitHomologyClass`: the projection
-  to the base circle sends the class of a closed orbit of period `d` to `d` times its circuit class.
-* `TauCeti.SmoothMappingTorus.singularHomologyMap_fundamentalClass_of_apply_eq_mk`: a loop
-  `t ↦ [t, x]` of `ℝ/ℤ` through a fixed point `x` represents the closed orbit through `x`.
-* `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_apply_iterate`,
-  `TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_apply_iterate`: the classes do not depend
-  on the starting point in the periodic orbit.
-* `TauCeti.SmoothMappingTorus.singularHomologyMap_map_closedOrbitHomologyClass`,
-  `TauCeti.SmoothMappingTorus.singularHomologyMap_prodMap_map_orbitTorusHomologyClass`:
+* {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_orbitTorus_addCircleProdFundamentalClass`:
+  the orbit-torus class is the pushforward of the class of the parameter torus.
+* {forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_const_mul`,
+  {forward}`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_const_mul`: traversing an orbit $`k`
+  times multiplies its class by $`k`.
+* {forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul`: the same for any period
+  $`k \cdot e`.
+* {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_proj_closedOrbitHomologyClass`: the
+  projection to the base circle sends the class of a closed orbit of period $`d` to $`d` times its
+  circuit class.
+* {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_fundamentalClass_of_apply_eq_mk`: a loop
+  $`t \mapsto [t, x]` of $`\mathbb{R}/\mathbb{Z}` through a fixed point $`x` represents the closed
+  orbit through $`x`.
+* {forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_apply_iterate`,
+  {forward}`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_apply_iterate`: the classes do not
+  depend on the starting point in the periodic orbit.
+* {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_map_closedOrbitHomologyClass`,
+  {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_prodMap_map_orbitTorusHomologyClass`:
   naturality under conjugacies.
-* `TauCeti.SmoothMappingTorus.singularHomologyMap_iterateMap_closedOrbitHomologyClass`,
-  `TauCeti.SmoothMappingTorus.singularHomologyMap_prodMap_iterateMap_orbitTorusHomologyClass`:
+* {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_iterateMap_closedOrbitHomologyClass`,
+  {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_prodMap_iterateMap_orbitTorusHomologyClass`:
   the iterate map multiplies the classes by the sign of the iterate.
-* `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`: two closed
-  orbits of the same period differ by the image of a loop of the fibre.
-* `TauCeti.SmoothMappingTorus.singularHomologyMap_fiberInclusion_singularHomologyMap`: the
-  inclusion of the fibre and its composite with `φ` induce the same map on homology.
+* {forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`: two
+  closed orbits of the same period differ by the image of a loop of the fibre.
+* {forward}`TauCeti.SmoothMappingTorus.singularHomologyMap_fiberInclusion_singularHomologyMap`: the
+  inclusion of the fibre and its composite with $`\varphi` induce the same map on homology.
 
 ## References
 
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic
   & Geometric Topology 5 (2005), 301–354, Section 2.
-* A. Hatcher, *Algebraic Topology*, Theorem 2A.1 and Section 3.B.
+* A. Hatcher, _Algebraic Topology_, Theorem 2A.1 and Section 3.B.
 -/
 
 public noncomputable section
@@ -133,8 +140,9 @@ theorem singularHomologyMap_orbitTorus_addCircleProdFundamentalClass
     TopCat.singularHomologyCrossBilinear_naturality_right, orbitTorusHomologyClass_def,
     closedOrbitHomologyClass_def]
 
-/-- Repeated traversal multiplies the integral closed-orbit class by `k`. The factorization
-is through the actual reduction map from the circle of length `k * d` to that of length `d`. -/
+/-- Repeated traversal multiplies the integral closed-orbit class by {lean}`k`. The factorization is
+through the actual reduction map from the circle of length $`k \cdot d` to that of length {lean}`d`.
+-/
 theorem closedOrbitHomologyClass_const_mul (hx : Function.IsPeriodicPt φ d x)
     (k : ℕ) :
     closedOrbitHomologyClass (hx.const_mul k) = k • closedOrbitHomologyClass hx := by
@@ -152,7 +160,7 @@ theorem closedOrbitHomologyClass_const_mul (hx : Function.IsPeriodicPt φ d x)
       (by simp [Nat.cast_mul])]
   rw [map_zsmul, closedOrbitHomologyClass_def, natCast_zsmul]
 
-/-- The integral closed-orbit class depends only on the period, not on the proof that `x` is
+/-- The integral closed-orbit class depends only on the period, not on the proof that {lean}`x` is
 periodic with that period, so equal periods give equal classes. -/
 theorem closedOrbitHomologyClass_congr {d' : ℕ} (hx : Function.IsPeriodicPt φ d x)
     (hx' : Function.IsPeriodicPt φ d' x) (h : d = d') :
@@ -160,18 +168,20 @@ theorem closedOrbitHomologyClass_congr {d' : ℕ} (hx : Function.IsPeriodicPt φ
   subst h
   rfl
 
-/-- Repeated traversal multiplies the integral closed-orbit class by `k`, for any period `d` with
-`d = k * e`: the form of `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_const_mul` for an
-arbitrary proof of periodicity with period `d`. -/
+/-- Repeated traversal multiplies the integral closed-orbit class by {lean}`k`, for any period
+{lean}`d` with $`d = k \cdot e`: the form of
+{name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_const_mul` for an arbitrary proof of
+periodicity with period {lean}`d`. -/
 theorem closedOrbitHomologyClass_eq_nsmul {e k : ℕ} (hx : Function.IsPeriodicPt φ d x)
     (he : Function.IsPeriodicPt φ e x) (hk : k * e = d) :
     closedOrbitHomologyClass hx = k • closedOrbitHomologyClass he := by
   subst hk
   exact closedOrbitHomologyClass_const_mul he k
 
-/-- The projection of the mapping torus to the base circle `ℝ / ℤ` sends the integral class of
-the closed orbit through a point of period `d` to `d` times the circuit class of `ℝ / ℤ`: the
-projection of the closed orbit is the `d`-fold cover `AddCircle d → ℝ / ℤ`. -/
+/-- The projection of the mapping torus to the base circle $`\mathbb{R} / \mathbb{Z}` sends the
+integral class of the closed orbit through a point of period {lean}`d` to {lean}`d` times the
+circuit class of $`\mathbb{R} / \mathbb{Z}`: the projection of the closed orbit is the
+{lean}`d`-fold cover $`\operatorname{AddCircle}(d) \to \mathbb{R} / \mathbb{Z}`. -/
 @[simp]
 theorem singularHomologyMap_proj_closedOrbitHomologyClass (hx : Function.IsPeriodicPt φ d x) :
     ContinuousMap.singularHomologyMap ℤ 1 ⟨proj φ, continuous_proj φ⟩
@@ -186,8 +196,8 @@ theorem singularHomologyMap_proj_closedOrbitHomologyClass (hx : Function.IsPerio
   rw [closedOrbitHomologyClass_def, ← ContinuousMap.singularHomologyMap_comp, hcomp,
     AddCircle.singularHomologyMap_coverMap_fundamentalClass hd d (by simp)]
 
-/-- Repeated traversal multiplies the integral orbit-torus class. For `k > 0` the orbit
-tori have the same image, while their parametrized classes retain the factor `k`. -/
+/-- Repeated traversal multiplies the integral orbit-torus class. For $`k > 0` the orbit
+tori have the same image, while their parametrized classes retain the factor {lean}`k`. -/
 theorem orbitTorusHomologyClass_const_mul (hx : Function.IsPeriodicPt φ d x)
     (k : ℕ) :
     orbitTorusHomologyClass (hx.const_mul k) = k • orbitTorusHomologyClass hx := by
@@ -196,8 +206,8 @@ theorem orbitTorusHomologyClass_const_mul (hx : Function.IsPeriodicPt φ d x)
 
 /-! ### Change of starting point -/
 
-/-- Starting the closed orbit at `φ^[j] x` instead of `x` does not change its integral class:
-the two parametrizations differ by a rotation of the period circle, which is homotopic to the
+/-- Starting the closed orbit at $`\varphi^j x` instead of {lean}`x` does not change its integral
+class: the two parametrizations differ by a rotation of the period circle, which is homotopic to the
 identity. -/
 @[simp]
 theorem closedOrbitHomologyClass_apply_iterate (hx : Function.IsPeriodicPt φ d x) (j : ℕ) :
@@ -211,7 +221,8 @@ theorem closedOrbitHomologyClass_apply_iterate (hx : Function.IsPeriodicPt φ d 
   rw [closedOrbitHomologyClass_def, hcomp, ContinuousMap.singularHomologyMap_comp,
     AddCircle.singularHomologyMap_addRight, closedOrbitHomologyClass_def]
 
-/-- Starting the orbit torus at `φ^[j] x` instead of `x` does not change its integral class. -/
+/-- Starting the orbit torus at $`\varphi^j x` instead of {lean}`x` does not change its integral
+class. -/
 @[simp]
 theorem orbitTorusHomologyClass_apply_iterate (hx : Function.IsPeriodicPt φ d x) (j : ℕ) :
     orbitTorusHomologyClass (hx.apply_iterate j) = orbitTorusHomologyClass hx := by
@@ -226,8 +237,9 @@ variable {E' H' N : Type} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [Topologi
   {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   {ψ : N ≃ₘ^n⟮J, J⟯ N} {g : M → N} (hgc : Continuous g) (hg : Function.Semiconj g φ ψ)
 
-/-- The map of mapping tori induced by a continuous map `g` intertwining `φ` and `ψ` sends the
-integral class of the closed orbit through `x` to that of the closed orbit through `g x`. -/
+/-- The map of mapping tori induced by a continuous map {lean}`g` intertwining {lean}`φ` and
+{lean}`ψ` sends the integral class of the closed orbit through {lean}`x` to that of the closed orbit
+through {lean}`g x`. -/
 theorem singularHomologyMap_map_closedOrbitHomologyClass (hx : Function.IsPeriodicPt φ d x) :
     ContinuousMap.singularHomologyMap ℤ 1 ⟨map φ ψ g hg, continuous_map φ ψ g hg hgc⟩
       (closedOrbitHomologyClass hx) = closedOrbitHomologyClass (hx.map hg) := by
@@ -240,9 +252,9 @@ theorem singularHomologyMap_map_closedOrbitHomologyClass (hx : Function.IsPeriod
   rw [closedOrbitHomologyClass_def, ← ContinuousMap.singularHomologyMap_comp, hcomp,
     closedOrbitHomologyClass_def]
 
-/-- The map `(s, [t, y]) ↦ (s, [t, g y])` induced by a continuous map `g` intertwining `φ` and
-`ψ` sends the integral class of the orbit torus through `x` to that of the orbit torus through
-`g x`. -/
+/-- The map $`(s, [t, y]) \mapsto (s, [t, g y])` induced by a continuous map {lean}`g` intertwining
+{lean}`φ` and {lean}`ψ` sends the integral class of the orbit torus through {lean}`x` to that of the
+orbit torus through {lean}`g x`. -/
 theorem singularHomologyMap_prodMap_map_orbitTorusHomologyClass
     (hx : Function.IsPeriodicPt φ d x) :
     ContinuousMap.singularHomologyMap ℤ 2
@@ -260,10 +272,11 @@ section Iterate
 variable (k : ℤ) (hx : Function.IsPeriodicPt (φ ^ k) d x)
   (hx' : Function.IsPeriodicPt φ (k.natAbs * d) x)
 
-/-- For nonzero `k` and positive `d`, the iterate map `Y_(φ^k) → Y_φ` sends the integral class of
-the closed orbit of `φ ^ k` through `x` to `k.sign` times the integral class of the closed orbit
-of `φ` through `x`, of period `k.natAbs * d`: the parameter map is the rescaling
-`[t] ↦ [k t]`, which reverses orientation exactly when `k` is negative. -/
+/-- For nonzero {lean}`k` and positive {lean}`d`, the iterate map $`Y_{\varphi^k} \to Y_{\varphi}`
+sends the integral class of the closed orbit of $`\varphi^k` through {lean}`x` to {lean}`k.sign`
+times the integral class of the closed orbit of {lean}`φ` through {lean}`x`, of period
+{lean}`k.natAbs * d`: the parameter map is the rescaling $`[t] \mapsto [k t]`, which reverses
+orientation exactly when {lean}`k` is negative. -/
 theorem singularHomologyMap_iterateMap_closedOrbitHomologyClass [Fact (0 < (d : ℝ))]
     (hk : k ≠ 0) :
     ContinuousMap.singularHomologyMap ℤ 1 ⟨iterateMap φ k, continuous_iterateMap φ k⟩
@@ -286,9 +299,10 @@ theorem singularHomologyMap_iterateMap_closedOrbitHomologyClass [Fact (0 < (d : 
     AddCircle.singularHomologyMap_homeomorphAddCircle_fundamentalClass, map_zsmul,
     closedOrbitHomologyClass_def]
 
-/-- For nonzero `k` and positive `d`, the map `(s, y) ↦ (s, iterateMap φ k y)` sends the integral
-class of the orbit torus of `φ ^ k` through `x` to `k.sign` times the integral class of the orbit
-torus of `φ` through `x`, of period `k.natAbs * d`. -/
+/-- For nonzero {lean}`k` and positive {lean}`d`, the map
+{lean}`fun ((s, y) : UnitAddCircle × SmoothMappingTorus (φ ^ k)) => (s, iterateMap φ k y)` sends the
+integral class of the orbit torus of $`\varphi^k` through {lean}`x` to {lean}`k.sign` times the
+integral class of the orbit torus of {lean}`φ` through {lean}`x`, of period {lean}`k.natAbs * d`. -/
 theorem singularHomologyMap_prodMap_iterateMap_orbitTorusHomologyClass [Fact (0 < (d : ℝ))]
     (hk : k ≠ 0) :
     ContinuousMap.singularHomologyMap ℤ 2
@@ -308,15 +322,17 @@ open TauCeti.HurewiczOne
 
 variable {y : M}
 
-/-- The class of a closed orbit is the Hurewicz class of the loop `θ ↦ [θ d, x]`. -/
+/-- The class of a closed orbit is the Hurewicz class of the loop $`\theta \mapsto [\theta d, x]`.
+-/
 theorem closedOrbitHomologyClass_eq_loopClass (hx : Function.IsPeriodicPt φ d x) :
     closedOrbitHomologyClass hx = H₁AddEquivHomology ℤ _ (loopClass ℤ
       ((AddCircle.zsmulLoop (d : ℝ) 0 1).map (continuous_closedOrbit hx))) := by
   rw [closedOrbitHomologyClass_def, AddCircle.fundamentalClass_def,
     ContinuousMap.singularHomologyMap_loopClass]
 
-/-- A loop `γ : ℝ/ℤ → Y_φ` of the form `t ↦ [t, x]` through a fixed point `x` of `φ` carries the
-circuit class of `ℝ/ℤ` to the class of the closed orbit of period `1` through `x`. -/
+/-- A loop $`\gamma : \mathbb{R}/\mathbb{Z} \to Y_{\varphi}` of the form $`t \mapsto [t, x]` through
+a fixed point {lean}`x` of {lean}`φ` carries the circuit class of $`\mathbb{R}/\mathbb{Z}` to the
+class of the closed orbit of period $`1` through {lean}`x`. -/
 theorem singularHomologyMap_fundamentalClass_of_apply_eq_mk
     (γ : C(UnitAddCircle, SmoothMappingTorus φ)) (hx : Function.IsPeriodicPt φ 1 x)
     (hγ : ∀ t : ℝ, γ t = mk φ t x) :
@@ -341,9 +357,9 @@ theorem singularHomologyMap_fiberInclusion_singularHomologyMap (R : Type) [Ring 
   rw [← ContinuousMap.singularHomologyMap_comp,
     ContinuousMap.singularHomologyMap_eq_of_homotopic R k homotopic_fiberInclusion_comp.symm]
 
-/-- The square `(θ, s) ↦ [θ d, q s]` has the closed orbits through `y` and `x` as bottom and top
-edges, and the images in the fibre of `q` and of `q' = φ^[d] ∘ q` as left and right edges, so the
-chain of its boundary is a boundary. -/
+/-- The square $`(\theta, s) \mapsto [\theta d, q s]` has the closed orbits through {lean}`y` and
+{lean}`x` as bottom and top edges, and the images in the fibre of {lean}`q` and of
+$`q' = \varphi^d \circ q` as left and right edges, so the chain of its boundary is a boundary. -/
 private theorem pathChain_closedOrbit_add_sub_mem_boundaries₁ (hx : Function.IsPeriodicPt φ d x)
     (hy : Function.IsPeriodicPt φ d y) (q q' : Path y x) (hq : ∀ t, q' t = (⇑φ)^[d] (q t)) :
     pathChain ℤ ((AddCircle.zsmulLoop (d : ℝ) 0 1).map
@@ -401,10 +417,11 @@ private theorem pathChain_closedOrbit_add_sub_mem_boundaries₁ (hx : Function.I
   convert add_mem (sub_mem h₁ h₂) h₃ using 1
   abel
 
-/-- **Two closed orbits of the same period differ by a loop in the fibre.** Let `x` and `y` be
-points of period `d` and `q` a path from `y` to `x` in `M`; then `q' = φ^[d] ∘ q` is another such
-path, and the class of the closed orbit through `x` minus that through `y` is the image under the
-inclusion of the fibre of the class of the loop `q'` followed by `q` backwards. -/
+/-- *Two closed orbits of the same period differ by a loop in the fibre.* Let {lean}`x` and
+{lean}`y` be points of period {lean}`d` and {lean}`q` a path from {lean}`y` to {lean}`x` in
+{lean}`M`; then $`q' = \varphi^d \circ q` is another such path, and the class of the closed orbit
+through {lean}`x` minus that through {lean}`y` is the image under the inclusion of the fibre of the
+class of the loop {lean}`q'` followed by {lean}`q` backwards. -/
 theorem closedOrbitHomologyClass_sub_closedOrbitHomologyClass (hx : Function.IsPeriodicPt φ d x)
     (hy : Function.IsPeriodicPt φ d y) (q q' : Path y x) (hq : ∀ t, q' t = (⇑φ)^[d] (q t)) :
     closedOrbitHomologyClass hx - closedOrbitHomologyClass hy =

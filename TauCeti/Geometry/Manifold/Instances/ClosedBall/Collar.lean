@@ -11,57 +11,63 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Basic
 public import TauCeti.Geometry.Manifold.Boundary.Collar.ClosedBall.Basic
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collar charts of the closed unit ball
 
-The radial collar `TauCeti.ballCollar` identifies the unit sphere times the half-line
-`EuclideanHalfSpace 1` with the punctured closed unit ball, the point at normal coordinate `s`
-above `u` being `exp (-s) • u`. This file shows that it is a diffeomorphism onto the punctured ball
-in the sense of manifolds with boundary: it is analytic (`TauCeti.contMDiff_ballCollar`), and so is
-its inverse `TauCeti.ballCollarInv`, `y ↦ (y / ‖y‖, -log ‖y‖)`, on the punctured ball. The latter
-is what makes the collar charts below charts of the closed ball.
+The radial collar {name}`TauCeti.ballCollar` identifies the unit sphere times the half-line
+{lean}`EuclideanHalfSpace 1` with the punctured closed unit ball, the point at normal coordinate
+$`s` above $`u` being $`\exp (-s) \cdot u`. This file shows that it is a diffeomorphism onto the
+punctured ball in the sense of manifolds with boundary: it is analytic
+({forward}`TauCeti.contMDiff_ballCollar`), and so is its inverse {name}`TauCeti.ballCollarInv`,
+$`y \mapsto (y / \|y\|, -\log \|y\|)`, on the punctured ball. The latter is what makes the collar
+charts below charts of the closed ball.
 
-Consequently every chart `ψ` of the product `Sⁿ × [0, ∞)`, read through the collar and through the
-identification `TauCeti.EuclideanHalfSpace.collarDiffeomorph` of `ℝⁿ × [0, ∞)` with the half-space
-`EuclideanHalfSpace (n + 1)`, is a chart of the closed ball (`TauCeti.ballCollarChart ψ`,
-`TauCeti.ballCollarChart_mem_maximalAtlas`). These *collar charts* turn statements about maps
-between closed balls near their boundary spheres into statements about maps between products of
+Consequently every chart $`\psi` of the product $`S^n \times [0, \infty)`, read through the collar
+and through the identification {name}`TauCeti.EuclideanHalfSpace.collarDiffeomorph` of
+$`\mathbb{R}^n \times [0, \infty)` with the half-space {forward_lean}`EuclideanHalfSpace (n + 1)`,
+is a chart of the closed ball ({forward_lean (ns := TauCeti)}`ballCollarChart ψ`,
+{forward}`TauCeti.ballCollarChart_mem_maximalAtlas`). These _collar charts_ turn statements about
+maps between closed balls near their boundary spheres into statements about maps between products of
 spheres with the half-line, where the boundary is the zero slice of the second factor.
 
-The main application is to immersions. If a map `Φ` of closed unit balls reads, in the radial
-collars, as an immersion `G` of the products near a point `q`, then `Φ` is an immersion at
-`ballCollar q` (`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq`): in collar charts built
-from the normal-form charts of `G`, the map `Φ` reads as the normal form of `G` conjugated by the
-linear collar identification `TauCeti.EuclideanHalfSpace.collarAmbientEquiv`. In particular, a map
-which near a point is the cone `r • u ↦ r • g u` over an immersion `g` of the unit spheres is an
-immersion there, also at points of the boundary sphere
-(`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`). This is the local model at the
-boundary circle of a disc in the closed ball which is the cone over a smooth knot near that circle,
-such as a concordance from a great circle capped off by the flat disc.
+The main application is to immersions. If a map $`\Phi` of closed unit balls reads, in the radial
+collars, as an immersion $`G` of the products near a point $`q`, then $`\Phi` is an immersion at
+$`\operatorname{ballCollar}(q)` ({forward}`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq`):
+in collar charts built from the normal-form charts of $`G`, the map $`\Phi` reads as the normal form
+of $`G` conjugated by the linear collar identification
+{name}`TauCeti.EuclideanHalfSpace.collarAmbientEquiv`. In particular, a map which near a point is
+the cone $`r \cdot u \mapsto r \cdot g u` over an immersion $`g` of the unit spheres is an immersion
+there, also at points of the boundary sphere
+({forward}`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`). This is the local model
+at the boundary circle of a disc in the closed ball which is the cone over a smooth knot near that
+circle, such as a concordance from a great circle capped off by the flat disc.
 
 ## Main definitions
 
-* `TauCeti.ballCollarChart ψ`: the chart of the closed unit ball induced by a chart `ψ` of the
-  unit sphere times the half-line.
+* {forward_lean (ns := TauCeti)}`ballCollarChart ψ`: the chart of the closed unit ball induced by a
+  chart $`\psi` of the unit sphere times the half-line.
 
 ## Main results
 
-* `TauCeti.contMDiff_ballCollar`: the radial collar is analytic.
-* `TauCeti.contMDiff_ballCollarInv`: its inverse is analytic on the punctured closed ball
-  `TauCeti.puncturedClosedBall`.
-* `TauCeti.ballCollarChart_mem_maximalAtlas`: collar charts induced by charts of the maximal atlas
-  of the product lie in the maximal atlas of the closed ball.
-* `TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq`: if a map `Φ` of closed balls reads near
-  `q` in the radial collars as a map `G` that is an immersion at `q`, then `Φ` is an immersion at
-  `ballCollar q`.
-* `TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`: a map that near a collar point
-  is the cone over a map of unit spheres which is an immersion at the matching point is an
+* {forward}`TauCeti.contMDiff_ballCollar`: the radial collar is analytic.
+* {forward}`TauCeti.contMDiff_ballCollarInv`: its inverse is analytic on the punctured closed ball
+  {forward}`TauCeti.puncturedClosedBall`.
+* {forward}`TauCeti.ballCollarChart_mem_maximalAtlas`: collar charts induced by charts of the
+  maximal atlas of the product lie in the maximal atlas of the closed ball.
+* {forward}`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq`: if a map $`\Phi` of closed balls
+  reads near $`q` in the radial collars as a map $`G` that is an immersion at $`q`, then $`\Phi` is
+  an immersion at $`\operatorname{ballCollar}(q)`.
+* {forward}`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`: a map that near a collar
+  point is the cone over a map of unit spheres which is an immersion at the matching point is an
   immersion at that collar point, including on the boundary sphere.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 1, §4 (manifolds with boundary).
 -/
 
@@ -94,7 +100,7 @@ theorem contMDiff_ballCollar {k : ℕ∞ω} :
 
 variable (E) in
 /-- The punctured closed unit ball, as an open subset of the closed unit ball. It is the range of
-the radial collar (`TauCeti.range_ballCollar`). -/
+the radial collar ({name}`TauCeti.range_ballCollar`). -/
 def puncturedClosedBall : Opens (closedBall (0 : E) 1) :=
   ⟨{y | (y : E) ≠ 0}, isOpen_ne_fun continuous_subtypeVal continuous_const⟩
 
@@ -178,10 +184,10 @@ private theorem contMDiffOn_ballCollarPartialHomeomorph_symm {k : ℕ∞ω} :
 
 /-! ### Collar charts -/
 
-/-- The **collar chart** of the closed unit ball induced by a chart `ψ` of the unit sphere times
-the half-line: a point `exp (-s) • u` of the punctured ball is read as `ψ (u, s)`, a point of
-`ℝⁿ × [0, ∞)`, identified with a point of the half-space `EuclideanHalfSpace (n + 1)` by
-`EuclideanHalfSpace.collarDiffeomorph`. -/
+/-- The *collar chart* of the closed unit ball induced by a chart {lean}`ψ` of the unit sphere times
+the half-line: a point $`\exp (-s) \cdot u` of the punctured ball is read as $`\psi (u, s)`, a point
+of $`\mathbb{R}^n \times [0, \infty)`, identified with a point of the half-space
+{lean}`EuclideanHalfSpace (n + 1)` by {name}`EuclideanHalfSpace.collarDiffeomorph`. -/
 def ballCollarChart (ψ : OpenPartialHomeomorph (sphere (0 : E) 1 × EuclideanHalfSpace 1)
     (ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 1))) :
     OpenPartialHomeomorph (closedBall (0 : E) 1) (EuclideanHalfSpace (n + 1)) :=
@@ -191,8 +197,8 @@ def ballCollarChart (ψ : OpenPartialHomeomorph (sphere (0 : E) 1 × EuclideanHa
 variable {ψ : OpenPartialHomeomorph (sphere (0 : E) 1 × EuclideanHalfSpace 1)
   (ModelProd (EuclideanSpace ℝ (Fin n)) (EuclideanHalfSpace 1))}
 
-/-- A point lies in the source of the collar chart of `ψ` exactly when it is the radial collar of
-a point of the source of `ψ`. -/
+/-- A point lies in the source of the collar chart of {lean}`ψ` exactly when it is the radial collar
+of a point of the source of {lean}`ψ`. -/
 theorem mem_ballCollarChart_source {y : closedBall (0 : E) 1} :
     y ∈ (ballCollarChart ψ).source ↔ ∃ q ∈ ψ.source, ballCollar q = y := by
   simp only [ballCollarChart, OpenPartialHomeomorph.transHomeomorph_source,
@@ -206,21 +212,22 @@ theorem mem_ballCollarChart_source {y : closedBall (0 : E) 1} :
     rw [ballCollarPartialHomeomorph_symm_apply_ballCollar]
     exact ⟨mem_range_self q, hq⟩
 
-/-- The collar chart of `ψ` reads the radial collar of `q` as `ψ q`. -/
+/-- The collar chart of {lean}`ψ` reads the radial collar of {lean}`q` as {lean}`ψ q`. -/
 @[simp]
 theorem ballCollarChart_apply_ballCollar (q : sphere (0 : E) 1 × EuclideanHalfSpace 1) :
     ballCollarChart ψ (ballCollar q) = EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n (ψ q) := by
   simp [ballCollarChart, ballCollarPartialHomeomorph_symm_apply_ballCollar]
 
-/-- The inverse of the collar chart of `ψ` is the radial collar of the inverse of `ψ`. -/
+/-- The inverse of the collar chart of {lean}`ψ` is the radial collar of the inverse of {lean}`ψ`.
+-/
 @[simp]
 theorem ballCollarChart_symm_apply (y : EuclideanHalfSpace (n + 1)) :
     (ballCollarChart ψ).symm y =
       ballCollar (ψ.symm ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm y)) := by
   simp [ballCollarChart]
 
-/-- A point lies in the target of the collar chart of `ψ` exactly when it corresponds to a point
-of the target of `ψ`. -/
+/-- A point lies in the target of the collar chart of {lean}`ψ` exactly when it corresponds to a
+point of the target of {lean}`ψ`. -/
 @[simp]
 theorem mem_ballCollarChart_target {y : EuclideanHalfSpace (n + 1)} :
     y ∈ (ballCollarChart ψ).target ↔
@@ -260,24 +267,28 @@ theorem ballCollarChart_mem_maximalAtlas {k : ℕ∞ω}
         fun y hy ↦ mem_ballCollarChart_target.1 hy)
     exact h.congr fun y _ ↦ ballCollarChart_symm_apply y
 
-/-- The collar chart of `ψ`, extended to the model vector space, reads the radial collar of `q` as
-the model point of `ψ q` carried to `ℝⁿ⁺¹` by `collarAmbientEquiv`. -/
+/-- The collar chart of {lean}`ψ`, extended to the model vector space, reads the radial collar of
+{lean}`q` as the model point of {lean}`ψ q` carried to $`\mathbb{R}^{n+1}` by
+{name}`EuclideanHalfSpace.collarAmbientEquiv`.
+-/
 theorem ballCollarChart_extend_apply_ballCollar (q : sphere (0 : E) 1 × EuclideanHalfSpace 1) :
     (ballCollarChart ψ).extend (𝓡∂ (n + 1)) (ballCollar q) =
       EuclideanHalfSpace.collarAmbientEquiv n (((𝓡 n).prod (𝓡∂ 1)) (ψ q)) := by
   rw [OpenPartialHomeomorph.extend_coe, Function.comp_apply, ballCollarChart_apply_ballCollar,
     EuclideanHalfSpace.model_collarDiffeomorph]
 
-/-- The inverse of the extended collar chart of `ψ` sends the model point of `u` to the radial
-collar of the inverse of `ψ` at the point of `ℝⁿ × [0, ∞)` corresponding to `u`. -/
+/-- The inverse of the extended collar chart of {lean}`ψ` sends the model point of {lean}`u` to the
+radial collar of the inverse of {lean}`ψ` at the point of $`\mathbb{R}^n \times [0, \infty)`
+corresponding to {lean}`u`. -/
 theorem ballCollarChart_extend_symm_apply (u : EuclideanHalfSpace (n + 1)) :
     ((ballCollarChart ψ).extend (𝓡∂ (n + 1))).symm ((𝓡∂ (n + 1)) u) =
       ballCollar (ψ.symm ((EuclideanHalfSpace.collarDiffeomorph (k := ⊤) n).symm u)) := by
   rw [OpenPartialHomeomorph.extend_coe_symm, Function.comp_apply, ModelWithCorners.left_inv,
     ballCollarChart_symm_apply]
 
-/-- A point lies in the source of the collar chart of `ψ` restricted to the radial collar of an
-open set `W` exactly when it is the radial collar of a point of `W` in the source of `ψ`. -/
+/-- A point lies in the source of the collar chart of {lean}`ψ` restricted to the radial collar of
+an open set {lean}`W` exactly when it is the radial collar of a point of {lean}`W` in the source of
+{lean}`ψ`. -/
 theorem mem_ballCollarChart_restr_source {W : Set (sphere (0 : E) 1 × EuclideanHalfSpace 1)}
     (hW : IsOpen W) {y : closedBall (0 : E) 1} :
     y ∈ ((ballCollarChart ψ).restr (ballCollar '' W)).source ↔
@@ -297,11 +308,11 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {m : ℕ}
   [Fact (finrank ℝ F = m + 1)]
 
 omit [InnerProductSpace ℝ F] [Fact (finrank ℝ F = m + 1)] in
-/-- **Maps read in collar charts.** Let `ψ` and `ψ'` be charts of the unit sphere times the
-half-line for `F` and for `E`, and `G` a map between these products. In the extended collar
-charts of `ψ` and `ψ'`, the map `ballCollar ∘ G` read at the chart preimage of `u` is `G` read in
-the extended charts `ψ` and `ψ'`, conjugated by the linear collar identifications
-`EuclideanHalfSpace.collarAmbientEquiv`. -/
+/-- *Maps read in collar charts.* Let {lean}`ψ` and {lean}`ψ'` be charts of the unit sphere times
+the half-line for {lean}`F` and for {lean}`E`, and {lean}`G` a map between these products. In the
+extended collar charts of {lean}`ψ` and {lean}`ψ'`, the map {lean}`ballCollar ∘ G` read at the chart
+preimage of {lean}`u` is {lean}`G` read in the extended charts {lean}`ψ` and {lean}`ψ'`, conjugated
+by the linear collar identifications {name}`EuclideanHalfSpace.collarAmbientEquiv`. -/
 theorem ballCollarChart_extend_ballCollar_apply
     (ψ : OpenPartialHomeomorph (sphere (0 : F) 1 × EuclideanHalfSpace 1)
       (ModelProd (EuclideanSpace ℝ (Fin m)) (EuclideanHalfSpace 1)))
@@ -321,11 +332,12 @@ theorem ballCollarChart_extend_ballCollar_apply
   simp only [Function.comp_apply, OpenPartialHomeomorph.extend_coe_symm,
     OpenPartialHomeomorph.extend_coe, ModelWithCorners.left_inv]
 
-/-- **Immersions in the radial collars.** Let `Φ` be a map between the closed unit balls of `F`
-and `E`. If near a point `q` of the unit sphere of `F` times the half-line, `Φ` reads in the radial
-collars as a map `G` of the unit spheres times the half-line, `Φ ∘ ballCollar = ballCollar ∘ G`,
-and `G` is an immersion at `q`, then `Φ` is an immersion at `ballCollar q`. When `q` has normal
-coordinate `0` this is a point of the boundary sphere. -/
+/-- *Immersions in the radial collars.* Let {lean}`Φ` be a map between the closed unit balls of
+{lean}`F` and {lean}`E`. If near a point {lean}`q` of the unit sphere of {lean}`F` times the
+half-line, {lean}`Φ` reads in the radial collars as a map {lean}`G` of the unit spheres times the
+half-line, {lean}`Φ ∘ ballCollar = ballCollar ∘ G`, and {lean}`G` is an immersion at {lean}`q`, then
+{lean}`Φ` is an immersion at {lean}`ballCollar q`. When {lean}`q` has normal coordinate $`0` this is
+a point of the boundary sphere. -/
 theorem isImmersionAt_of_comp_ballCollar_eventuallyEq {k : ℕ∞ω}
     {Φ : closedBall (0 : F) 1 → closedBall (0 : E) 1}
     {G : sphere (0 : F) 1 × EuclideanHalfSpace 1 → sphere (0 : E) 1 × EuclideanHalfSpace 1}
@@ -383,11 +395,13 @@ theorem isImmersionAt_of_comp_ballCollar_eventuallyEq {k : ℕ∞ω}
       ballCollarChart_extend_ballCollar_apply, hG.writtenInCharts hv]
     rfl
 
-/-- **A map that is a cone near a collar point is an immersion there.** Let `g` be a map of the
-unit sphere of `F` into the unit sphere of `E` which is an immersion at `q.1`. If near `q` the map
-`Φ` of closed unit balls is the cone `exp (-s) • u ↦ exp (-s) • g u` over `g`, then `Φ` is an
-immersion at `ballCollar q`, also when `q` has normal coordinate `0`, so that `ballCollar q` lies
-on the boundary sphere. The cone point `0` is not in the range of the collar and is not covered. -/
+/-- *A map that is a cone near a collar point is an immersion there.* Let {lean}`g` be a map of the
+unit sphere of {lean}`F` into the unit sphere of {lean}`E` which is an immersion at {lean}`q.1`. If
+near {lean}`q` the map {lean}`Φ` of closed unit balls is the cone
+$`\exp (-s) \cdot u \mapsto \exp (-s) \cdot g u` over {lean}`g`, then {lean}`Φ` is an immersion at
+{lean}`ballCollar q`, also when {lean}`q` has normal coordinate $`0`, so that {lean}`ballCollar q`
+lies on the boundary sphere. The cone point $`0` is not in the range of the collar and is not
+covered. -/
 theorem isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap {k : ℕ∞ω}
     {Φ : closedBall (0 : F) 1 → closedBall (0 : E) 1} {g : sphere (0 : F) 1 → sphere (0 : E) 1}
     {q : sphere (0 : F) 1 × EuclideanHalfSpace 1} (hg : IsImmersionAt (𝓡 m) (𝓡 n) k g q.1)

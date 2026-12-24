@@ -25,17 +25,19 @@ group of homology spheres is built from them.
 The boundary of $`W` is not given its own manifold structure here. Instead the two ends are smooth
 embeddings $`\iota_0 : Y_0 \to W` and $`\iota_1 : Y_1 \to W` of manifolds modelled on $`I` into the
 manifold $`W` modelled on $`J`, with disjoint images whose union is the manifold boundary
-{name}`ModelWithCorners.boundary` of $`J` and $`W` (`TauCeti.IsHomologyCobordism R I J n ι₀ ι₁`). No
+{name}`ModelWithCorners.boundary` of $`J` and $`W` ({forward}`TauCeti.IsHomologyCobordism`). No
 orientations are involved: an integral homology cobordism between integral homology spheres is
 automatically orientable, since its first homology vanishes.
 
 The cylinder $`Y \times [a, b]` over a compact boundaryless manifold $`Y`, modelled on
-`I.prod (𝓡∂ 1)`, is a homology cobordism between two copies of $`Y`, embedded as its bottom and top
+the product ({name}`ModelWithCorners.prod`) of $`I` with the half-space model
+{name}`modelWithCornersEuclideanHalfSpace` in dimension $`1`, is a homology cobordism between two
+copies of $`Y`, embedded as its bottom and top
 ({forward}`TauCeti.isHomologyCobordism_cylinder`), for every coefficient ring.
 
 ## Main definitions
 
-* `TauCeti.IsHomologyCobordism R I J n ι₀ ι₁`: $`\iota_0` and $`\iota_1` exhibit $`W` as an
+* {forward}`TauCeti.IsHomologyCobordism`: $`\iota_0` and $`\iota_1` exhibit $`W` as an
   $`R`-homology cobordism between $`Y_0` and $`Y_1`.
 * {forward}`TauCeti.IsHomologyCobordism.singularHomologyIso`: the isomorphism
   $`H_k(Y_0; R) \cong H_k(Y_1; R)` that a homology cobordism induces.
@@ -49,7 +51,8 @@ The cylinder $`Y \times [a, b]` over a compact boundaryless manifold $`Y`, model
 ## Implementation notes
 
 All three spaces live in one universe with the coefficient ring, because singular homology is
-taken in `ModuleCat.{u} R` of topological spaces in {forward_lean}`TopCat.{u}`.
+taken in the category {name}`ModuleCat` of $`R`-modules in universe $`u`, of topological spaces in
+{forward_lean}`TopCat.{u}`.
 
 ## References
 

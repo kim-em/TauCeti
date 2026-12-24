@@ -14,77 +14,92 @@ public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.C
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.Cohomology.Tangent
 public import TauCeti.Geometry.Manifold.Projectivization.LineBundle.GlobalGeneration
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tangent bundle of `CPⁿ⁺¹` along a genus-zero map in the line class
+# The tangent bundle of $`\mathrm{CP}^{n+1}` along a genus-zero map in the line class
 
-Let `u : Σ i, C i → CPⁿ⁺¹` be a map from the normalization of a nodal curve whose components
-`C i` are Riemann spheres, through biholomorphisms `e i : ℂℙ¹ ≃ C i`, holomorphic on every
-component, whose class is the line class: the class `v_*[S²]` of a sphere `v` of Fubini–Study
-area `1`, such as a line (`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`
-and its companions in `TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Class`).
-For every component `C i`, with `u_i = u ∘ ι_i` its restriction, this file proves:
+Let $`u : \Sigma_i C(i) \to \mathrm{CP}^{n+1}` be a map from the normalization of a nodal curve
+whose components $`C(i)` are Riemann spheres, through biholomorphisms
+$`e(i) : \mathbb{CP}^1 \simeq C(i)`, holomorphic on every component, whose class is the line class:
+the class $`v_*[S^2]` of a sphere $`v` of Fubini–Study area $`1`, such as a line
+({name}`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq` and its companions in
+{module}`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Class`). For every
+component $`C(i)`, with $`u_i = u \circ \iota_i` its restriction, this file proves:
 
-* `H¹(C i, u_i* TCPⁿ⁺¹) = 0`
-  (`isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq`);
-* the global holomorphic sections of `u_i* TCPⁿ⁺¹` take every value at every point of `C i`
-  (`sectionEval_pullback_tangentSpace_surjective_of_normalizationClass_eq`).
+* $`H^1(C(i), u_i^* T\mathrm{CP}^{n+1}) = 0`
+  ({forward (full := TauCeti.ComplexProjectiveSpace.isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq)}`isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq`);
+* the global holomorphic sections of $`u_i^* T\mathrm{CP}^{n+1}` take every value at every point of
+  $`C(i)`
+  ({forward (full := TauCeti.ComplexProjectiveSpace.sectionEval_pullback_tangentSpace_surjective_of_normalizationClass_eq)}`sectionEval_pullback_tangentSpace_surjective_of_normalizationClass_eq`).
 
 These are the componentwise inputs of Fulton and Pandharipande's argument that a genus-zero stable
-map in the class of a line has `H¹(C, u* TCPⁿ⁺¹) = 0`, hence is regular: on the one nonconstant
-component `u_i` is a line, along which `TCPⁿ⁺¹` is `𝒪(2) ⊕ 𝒪(1)ⁿ`, and on every other component
-`u_i` is constant, so `u_i* TCPⁿ⁺¹` is trivial. Tau Ceti proves both facts on the projectivization
-`ℙ ℂ (Fin 2 → ℂ)`, for maps into the projectivization `ℙ ℂ (Fin (n + 2) → ℂ)`
-(`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`,
-`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_forall_eq`,
-`Projectivization.sectionEval_pullback_map_tangentSpace_surjective`,
-`Projectivization.sectionEval_pullback_tangentSpace_surjective_of_forall_eq`). This file moves
-them to the components of `u`, on both sides:
+map in the class of a line has $`H^1(C, u^* T\mathrm{CP}^{n+1}) = 0`, hence is regular: on the one
+nonconstant component $`u_i` is a line, along which $`T\mathrm{CP}^{n+1}` is
+$`\mathcal{O}(2) \oplus \mathcal{O}(1)^n`, and on every other component $`u_i` is constant, so
+$`u_i^* T\mathrm{CP}^{n+1}` is trivial. Tau Ceti proves both facts on the projectivization
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(2) \to \mathbb{C})`, for maps into the projectivization
+$`\mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 2) \to \mathbb{C})`
+({name}`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace`,
+{name}`Projectivization.isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_forall_eq`,
+{name}`Projectivization.sectionEval_pullback_map_tangentSpace_surjective`,
+{name}`Projectivization.sectionEval_pullback_tangentSpace_surjective_of_forall_eq`). This file moves
+them to the components of $`u`, on both sides:
 
-* on the source, along the biholomorphism `ψ : ℙ ℂ (Fin 2 → ℂ) ≃ C i` composed of
-  `OnePoint.diffeomorphProjectivization` and `e i`, through the transport of holomorphic sections
-  along a biholomorphism of the base
-  (`TauCeti.holomorphicSectionCechCohomology.isZero_one_of_pullback`,
-  `TauCeti.holomorphicSectionSheaf.sectionEval_surjective_pullback_iff`);
-* on the target, along the biholomorphism `Φ : CPⁿ⁺¹ ≃ ℙ ℂ (Fin (n + 2) → ℂ)`
-  (`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`), whose differential identifies
-  `(u_i ∘ ψ)* TCPⁿ⁺¹` with `(Φ ∘ u_i ∘ ψ)* Tℙⁿ⁺¹` (`Diffeomorph.pullbackTangentDiffeomorph`).
+* on the source, along the biholomorphism
+  $`\psi : \mathbb{P}(\mathbb{C}, \operatorname{Fin}(2) \to \mathbb{C}) \simeq C(i)` composed of
+  {name}`OnePoint.diffeomorphProjectivization` and $`e(i)`, through the transport of holomorphic
+  sections along a biholomorphism of the base
+  ({name}`TauCeti.holomorphicSectionCechCohomology.isZero_one_of_pullback`,
+  {name}`TauCeti.holomorphicSectionSheaf.sectionEval_surjective_pullback_iff`);
+* on the target, along the biholomorphism
+  $`\Phi : \mathrm{CP}^{n+1} \simeq \mathbb{P}(\mathbb{C}, \operatorname{Fin}(n + 2) \to \mathbb{C})`
+  ({name}`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`), whose differential
+  identifies $`(u_i \circ \psi)^* T\mathrm{CP}^{n+1}` with
+  $`(\Phi \circ u_i \circ \psi)^* T\mathbb{P}^{n+1}`
+  ({name}`Diffeomorph.pullbackTangentDiffeomorph`).
 
-On the nonconstant component, `Φ ∘ u_i ∘ ψ` is the line `[x] ↦ [A x]` of
-`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`; on the others it is
+On the nonconstant component, $`\Phi \circ u_i \circ \psi` is the line $`[x] \mapsto [A x]` of
+{name}`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`; on the others it is
 constant.
 
-From the components the vanishing passes to the nodal curve `C` itself, glued from the `C i` along
-flag pair data `d`, when `C` is connected with fewer nodes than components, as for a stable map of
-genus `0`. For any surjective linear maps `ev₀ f`, `ev₁ f` from the fibres of `u* TCPⁿ⁺¹` at the
-two branch points of each node into a common space, the sheaf of nodal sections of `u* TCPⁿ⁺¹`,
-the holomorphic sections on the components whose values at the two branches of every node agree
-after `ev₀` and `ev₁`, has vanishing first Čech cohomology on `C`
-(`isZero_cechCohomology_one_nodalSectionSheaf_pullback_tangentSpace_of_normalizationClass_eq`).
-When `u` takes the same value at the two branches of every node, so that it induces a map
-`C → CPⁿ⁺¹`, and `ev₀`, `ev₁` are the identities of that tangent space, this is
-`H¹(C, u* TCPⁿ⁺¹) = 0` for the pullback along the induced map.
-This is the normalization sequence
-(`TauCeti.NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_components`) applied to
-`u* TCPⁿ⁺¹`, whose restriction `ι_i* (u* TCPⁿ⁺¹)` to the component `C i` is
-`u_i* TCPⁿ⁺¹`, identified by the identity of every fibre (`Bundle.Pullback.compDiffeomorph`): the
-global generation on the components makes the differences of global sections at the nodes take
-every value, since the dual graph of `C` is a tree. This is the conclusion of the proof of Fulton
-and Pandharipande's Lemma 10 for maps in the line class.
+From the components the vanishing passes to the nodal curve $`C` itself, glued from the $`C(i)`
+along flag pair data $`d`, when $`C` is connected with fewer nodes than components, as for a stable
+map of genus $`0`. For any surjective linear maps $`ev_0 f`, $`ev_1 f` from the fibres of
+$`u^* T\mathrm{CP}^{n+1}` at the two branch points of each node into a common space, the sheaf of
+nodal sections of $`u^* T\mathrm{CP}^{n+1}`, the holomorphic sections on the components whose values
+at the two branches of every node agree after $`ev_0` and $`ev_1`, has vanishing first Čech
+cohomology on $`C`
+({forward (full := TauCeti.ComplexProjectiveSpace.isZero_cechCohomology_one_nodalSectionSheaf_pullback_tangentSpace_of_normalizationClass_eq)}`isZero_cechCohomology_one_nodalSectionSheaf_pullback_tangentSpace_of_normalizationClass_eq`).
+When $`u` takes the same value at the two branches of every node, so that it induces a map
+$`C \to \mathrm{CP}^{n+1}`, and $`ev_0`, $`ev_1` are the identities of that tangent space, this is
+$`H^1(C, u^* T\mathrm{CP}^{n+1}) = 0` for the pullback along the induced map. This is the
+normalization sequence
+({name}`TauCeti.NodalGluing.isZero_cechCohomology_one_nodalSectionSheaf_of_components`) applied to
+$`u^* T\mathrm{CP}^{n+1}`, whose restriction $`\iota_i^* (u^* T\mathrm{CP}^{n+1})` to the component
+$`C(i)` is $`u_i^* T\mathrm{CP}^{n+1}`, identified by the identity of every fibre
+({name}`Bundle.Pullback.compDiffeomorph`): the global generation on the components makes the
+differences of global sections at the nodes take every value, since the dual graph of $`C` is a
+tree. This is the conclusion of the proof of Fulton and Pandharipande's Lemma 10 for maps in the
+line class.
 
 ## Main results
 
-* `isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq`:
-  `H¹(C i, u_i* TCPⁿ⁺¹) = 0` on every component of a genus-zero map in the line class.
-* `sectionEval_pullback_tangentSpace_surjective_of_normalizationClass_eq`:
-  `u_i* TCPⁿ⁺¹` is globally generated on every component.
-* `isZero_cechCohomology_one_nodalSectionSheaf_pullback_tangentSpace_of_normalizationClass_eq`:
-  `H¹` of the nodal section sheaf of `u* TCPⁿ⁺¹` vanishes on the connected nodal curve of genus `0`,
-  for any surjective `ev₀`, `ev₁`; this is `H¹(C, u* TCPⁿ⁺¹) = 0` when `u` induces a map on `C`.
+* {forward (full := TauCeti.ComplexProjectiveSpace.isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq)}`isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq`:
+  $`H^1(C(i), u_i^* T\mathrm{CP}^{n+1}) = 0` on every component of a genus-zero map in the line
+  class.
+* {forward (full := TauCeti.ComplexProjectiveSpace.sectionEval_pullback_tangentSpace_surjective_of_normalizationClass_eq)}`sectionEval_pullback_tangentSpace_surjective_of_normalizationClass_eq`:
+  $`u_i^* T\mathrm{CP}^{n+1}` is globally generated on every component.
+* {forward (full := TauCeti.ComplexProjectiveSpace.isZero_cechCohomology_one_nodalSectionSheaf_pullback_tangentSpace_of_normalizationClass_eq)}`isZero_cechCohomology_one_nodalSectionSheaf_pullback_tangentSpace_of_normalizationClass_eq`:
+  $`H^1` of the nodal section sheaf of $`u^* T\mathrm{CP}^{n+1}` vanishes on the connected nodal
+  curve of genus $`0`, for any surjective $`ev_0`, $`ev_1`; this is
+  $`H^1(C, u^* T\mathrm{CP}^{n+1}) = 0` when $`u` induces a map on $`C`.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2, AMS (1997), 45–96, Lemma 10
   and its proof.
 -/
@@ -112,15 +127,17 @@ variable {n : ℕ} {ι : Type} {C : ι → Type} [∀ i, TopologicalSpace (C i)]
   {i : ι} (w : C^ω⟮𝓘(ℂ, ℂ), C i; 𝓘(ℂ, Fin (n + 1) → ℂ), ComplexProjectiveSpace (n + 1)⟯)
   (hw : ∀ z, w z = u ⟨i, z⟩)
 
-/-- The biholomorphism `ℂℙ¹ ≃ C i` from the projectivization model of the Riemann sphere. -/
+/-- The biholomorphism $`\mathbb{CP}^1 \simeq C(i)` from the projectivization model of the Riemann
+sphere. -/
 private abbrev componentDiffeomorph (i : ι) :
     ℙ ℂ (Fin 2 → ℂ) ≃ₘ^ω⟮𝓘(ℂ, Fin 1 → ℂ), 𝓘(ℂ, ℂ)⟯ C i :=
   (OnePoint.diffeomorphProjectivization ℂ ω).symm.trans (e i)
 
 include hu hv h hw in
-/-- Read on `ℂℙ¹` through `ψ = componentDiffeomorph e i` and on `ℙ ℂ (Fin (n + 2) → ℂ)` through
-`Φ = diffeomorphProjectivization`, the component `u_i` is a map `g` that is constant or a line, and
-the differential of `Φ` identifies `ψ* (u_i* TCPⁿ⁺¹)` with `g* Tℙⁿ⁺¹` holomorphically. -/
+/-- Read on $`\mathbb{CP}^1` through $`\psi = \operatorname{componentDiffeomorph}(e, i)` and on
+{lean}`ℙ ℂ (Fin (n + 2) → ℂ)` through {forward_lean}`Φ = diffeomorphProjectivization`, the component
+$`u_i` is a map $`g` that is constant or a line, and the differential of $`\Phi` identifies
+$`\psi^* (u_i^* T\mathrm{CP}^{n+1})` with $`g^* T\mathbb{P}^{n+1}` holomorphically. -/
 private theorem exists_continuousLinearEquiv_pullback_tangentSpace :
     ∃ (g : C^ω⟮𝓘(ℂ, Fin 1 → ℂ), ℙ ℂ (Fin 2 → ℂ); 𝓘(ℂ, Fin (n + 1) → ℂ),
         ℙ ℂ (Fin (n + 2) → ℂ)⟯)
@@ -167,12 +184,13 @@ private theorem exists_continuousLinearEquiv_pullback_tangentSpace :
       exact .inr ⟨A, hA, fun x ↦ by rw [hg, hA', Equiv.apply_symm_apply]⟩
 
 include e hu hv h hw in
-/-- **`H¹(C i, u_i* TCPⁿ⁺¹) = 0` on every component of a genus-zero map in the line class.** Let
-`u : Σ i, C i → CPⁿ⁺¹` be a map from the normalization of a nodal curve whose components are Riemann
-spheres, through biholomorphisms `e i`, holomorphic on every component, whose class is the class
-`v_*[S²]` of a sphere `v` of Fubini–Study area `1`, such as a line. On every component `C i` the
-first Čech cohomology of the sheaf of holomorphic sections of the pullback `u_i* TCPⁿ⁺¹` of the
-tangent bundle vanishes, `w` being `u_i` as an analytic map. -/
+/-- *$`H^1(C(i), u_i^* T\mathrm{CP}^{n+1}) = 0` on every component of a genus-zero map in the line
+class.* Let $`u : \Sigma_i C(i) \to \mathrm{CP}^{n+1}` be a map from the normalization of a nodal
+curve whose components are Riemann spheres, through biholomorphisms {lean}`e i`, holomorphic on
+every component, whose class is the class $`v_*[S^2]` of a sphere {lean}`v` of Fubini–Study area
+$`1`, such as a line. On every component {lean}`C i` the first Čech cohomology of the sheaf of
+holomorphic sections of the pullback $`u_i^* T\mathrm{CP}^{n+1}` of the tangent bundle vanishes,
+{lean}`w` being $`u_i` as an analytic map. -/
 theorem isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq :
     IsZero (holomorphicSectionCechCohomology 𝓘(ℂ, ℂ) (Fin (n + 1) → ℂ)
       ((w : C i → ComplexProjectiveSpace (n + 1)) *ᵖ
@@ -187,11 +205,11 @@ theorem isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_nor
   · exact isZero_holomorphicSectionCechCohomology_one_pullback_map_tangentSpace A hA g hgA
 
 include e hu hv h hw in
-/-- **`u_i* TCPⁿ⁺¹` is globally generated on every component of a genus-zero map in the line
-class.** For `u` as in
-`isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq`, the
-global holomorphic sections of the pullback `u_i* TCPⁿ⁺¹` of the tangent bundle take every value
-at every point of the component `C i`. -/
+/-- *$`u_i^* T\mathrm{CP}^{n+1}` is globally generated on every component of a genus-zero map in the
+line class.* For {lean}`u` as in
+{name}`isZero_holomorphicSectionCechCohomology_one_pullback_tangentSpace_of_normalizationClass_eq`,
+the global holomorphic sections of the pullback $`u_i^* T\mathrm{CP}^{n+1}` of the tangent bundle
+take every value at every point of the component {lean}`C i`. -/
 theorem sectionEval_pullback_tangentSpace_surjective_of_normalizationClass_eq (z : C i) :
     Function.Surjective (holomorphicSectionSheaf.sectionEval 𝓘(ℂ, ℂ) (Fin (n + 1) → ℂ)
       ((w : C i → ComplexProjectiveSpace (n + 1)) *ᵖ
@@ -220,18 +238,20 @@ variable {Flag : Type} [Finite Flag] {d : FlagPairData ι Flag C}
     (TangentSpace 𝓘(ℂ, Fin (n + 1) → ℂ))) (sndPoint d f) →ₗ[ℂ] T f)
 
 include e hu hv h in
-/-- **`H¹(C, u* TCPⁿ⁺¹) = 0` on the nodal curve of a genus-zero map in the line class.** Let `C` be
-the nodal curve glued from the Riemann spheres `C i` along the flag pairs of `d`, connected and with
-fewer nodes than components, so that its dual graph is a tree, and let `u : Σ i, C i → CPⁿ⁺¹` be a
-map from its normalization, holomorphic on every component, whose class is the class `v_*[S²]` of a
-sphere `v` of Fubini–Study area `1`, such as a line. For any surjective linear maps `ev₀ f`, `ev₁ f`
-from the fibres of `u* TCPⁿ⁺¹` at the two branch points of each node into a common space `T f`,
-the sheaf of nodal sections of `u* TCPⁿ⁺¹` (`TauCeti.NodalGluing.nodalSectionSheaf`), the
-holomorphic sections on the components whose values at the two branches of every node agree after
-`ev₀` and `ev₁`, has vanishing first Čech cohomology. When `u` takes the same value at the two
-branch points of every node and `ev₀`, `ev₁` are the identities of that tangent space, these are
-the holomorphic sections on `C` of the pullback of `TCPⁿ⁺¹` along the map `C → CPⁿ⁺¹` induced by
-`u`. -/
+/-- *$`H^1(C, u^* T\mathrm{CP}^{n+1}) = 0` on the nodal curve of a genus-zero map in the line
+class.* Let {lean}`C` be the nodal curve glued from the Riemann spheres $`C(i)` along the flag pairs
+of {lean}`d`, connected and with fewer nodes than components, so that its dual graph is a tree, and
+let $`u : \Sigma_i C(i) \to \mathrm{CP}^{n+1}` be a map from its normalization, holomorphic on every
+component, whose class is the class $`v_*[S^2]` of a sphere {lean}`v` of Fubini–Study area $`1`,
+such as a line. For any surjective linear maps $`ev_0 f`, $`ev_1 f` from the fibres of
+$`u^* T\mathrm{CP}^{n+1}` at the two branch points of each node into a common space $`T(f)`, the
+sheaf of nodal sections of $`u^* T\mathrm{CP}^{n+1}`
+({name}`TauCeti.NodalGluing.nodalSectionSheaf`), the holomorphic sections on the components whose
+values at the two branches of every node agree after {lean}`ev₀` and {lean}`ev₁`, has vanishing
+first Čech cohomology. When {lean}`u` takes the same value at the two branch points of every node
+and {lean}`ev₀`, {lean}`ev₁` are the identities of that tangent space, these are the holomorphic
+sections on {lean}`C` of the pullback of $`T\mathrm{CP}^{n+1}` along the map
+$`C \to \mathrm{CP}^{n+1}` induced by {lean}`u`. -/
 theorem isZero_cechCohomology_one_nodalSectionSheaf_pullback_tangentSpace_of_normalizationClass_eq
     (hG : Nat.card Flag + 1 ≤ Nat.card ι)
     (hev₀ : ∀ f, Function.Surjective (ev₀ f)) (hev₁ : ∀ f, Function.Surjective (ev₁ f)) :

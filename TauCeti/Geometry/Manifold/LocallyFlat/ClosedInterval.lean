@@ -8,26 +8,29 @@ module
 public import TauCeti.Geometry.Manifold.IsManifold.Prod
 public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
 public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bicollars given on a closed interval
 
-An injective continuous map `β : N × [-1, 1] → M`, where the manifolds `N × ℝ`
-and `M` have the same dimension, gives a bicollar of its zero slice. Reparametrize
-its open strip by Mathlib's `Homeomorph.unitBall` from `ℝ` to the open unit ball;
-`Continuous.isOpenEmbedding_of_injective` (invariance of domain) makes the resulting
-map an open embedding.
+An injective continuous map $`\beta : N \times [-1, 1] \to M`, where the manifolds
+$`N \times \mathbb{R}` and $`M` have the same dimension, gives a bicollar of its zero slice.
+Reparametrize its open strip by Mathlib's {name}`Homeomorph.unitBall` from $`\mathbb{R}` to the open
+unit ball; {name}`Continuous.isOpenEmbedding_of_injective` (invariance of domain) makes the
+resulting map an open embedding.
 
-`TauCeti.bicollarOfClosedInterval` retains the actual parametrization `β`, rather
+{forward}`TauCeti.bicollarOfClosedInterval` retains the actual parametrization $`\beta`, rather
 than choosing a new collar. Its range and its two sides are precisely the images
-of the open strip and its positive and negative halves. For compact `N` and
-Hausdorff `M`, the closure of this range is the whole closed strip image, and
+of the open strip and its positive and negative halves. For compact $`N` and
+Hausdorff $`M`, the closure of this range is the whole closed strip image, and
 its frontier is exactly the two end slices. These identifications let a
 closed-interval bicollar be used in separation and collapsing constructions.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math.
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math.
   Soc. 66 (1960), 74–76, Theorem 5.
 -/
 
@@ -41,8 +44,8 @@ namespace TauCeti
 
 variable {N M : Type*}
 
-/-- Reparametrize the open part of a closed-interval collar by `ℝ`. The depth is
-`t / sqrt (1 + |t|²)`, so zero and the two signs of the depth are preserved. -/
+/-- Reparametrize the open part of a closed-interval collar by $`\mathbb{R}`. The depth is
+$`t / \sqrt{1 + |t|^2}`, so zero and the two signs of the depth are preserved. -/
 def bicollarOfClosedInterval (β : N × Icc (-1 : ℝ) 1 → M) : N × ℝ → M :=
   fun p ↦ β (p.1, ⟨Homeomorph.unitBall p.2, by
     exact Ioo_subset_Icc_self (by

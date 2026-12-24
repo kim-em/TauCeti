@@ -8,24 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Icc.Curve.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrals weighted by the speed of a curve in a closed interval
 
-Let `β : ℝ → [a, b]` be a curve in the manifold with boundary `[a, b]`, such as a cutoff that
-reparametrizes the time of a diffeotopy. Integrands of the form `β' s * g s`, with the speed `β'`
-read in `ℝ`, arise as the boundary terms of continuation strips in Floer theory.
+Let $`\beta : \mathbb{R} \to [a, b]` be a curve in the manifold with boundary $`[a, b]`, such as a
+cutoff that reparametrizes the time of a diffeotopy. Integrands of the form $`\beta'(s) \cdot g(s)`,
+with the speed $`\beta'` read in $`\mathbb{R}`, arise as the boundary terms of continuation strips
+in Floer theory.
 
-* If `β` sits at `a` for `s ≤ s₀` and at `b` for `s ≥ s₁`, then `β' = 0` outside `(s₀, s₁)`, so the
-  integral of `β' s * g s` over `ℝ` is its integral over `[s₀, s₁]`
-  (`TauCeti.integral_deriv_coe_mul_eq_intervalIntegral`).
-* If `β` is monotone and `C¹` and `g ≤ B ∘ β` on `[s₀, s₁]`, then substituting `t = β s` bounds the
-  integral of `β' s * g s` over `[s₀, s₁]` by the integral of `B` from `β s₀` to `β s₁`
-  (`TauCeti.intervalIntegral_deriv_coe_mul_le_intervalIntegral`), by
-  `TauCeti.intervalIntegral.integral_mul_deriv_le_integral_of_le_comp`.
-* Combining the two, if `β` is a monotone `C¹` curve sitting at `a` for `s ≤ s₀` and at `b` for
-  `s ≥ s₁`, and `g ≤ B ∘ β` on `[s₀, s₁]`, then the integral of `β' s * g s` over `ℝ` is at most
-  `∫ₐᵇ B` (`TauCeti.integral_deriv_coe_mul_le_intervalIntegral`).
+* If $`\beta` sits at $`a` for $`s \le s_0` and at $`b` for $`s \ge s_1`, then $`\beta' = 0` outside
+  $`(s_0, s_1)`, so the integral of $`\beta'(s) \cdot g(s)` over $`\mathbb{R}` is its integral over
+  $`[s_0, s_1]` ({forward}`TauCeti.integral_deriv_coe_mul_eq_intervalIntegral`).
+* If $`\beta` is monotone and $`C^1` and $`g \le B \circ \beta` on $`[s_0, s_1]`, then substituting
+  $`t = \beta s` bounds the integral of $`\beta'(s) \cdot g(s)` over $`[s_0, s_1]` by the integral
+  of $`B` from $`\beta s_0` to $`\beta s_1`
+  ({forward}`TauCeti.intervalIntegral_deriv_coe_mul_le_intervalIntegral`), by
+  {name}`TauCeti.intervalIntegral.integral_mul_deriv_le_integral_of_le_comp`.
+* Combining the two, if $`\beta` is a monotone $`C^1` curve sitting at $`a` for $`s \le s_0` and at
+  $`b` for $`s \ge s_1`, and $`g \le B \circ \beta` on $`[s_0, s_1]`, then the integral of
+  $`\beta'(s) \cdot g(s)` over $`\mathbb{R}` is at most $`\int_a^b B`
+  ({forward}`TauCeti.integral_deriv_coe_mul_le_intervalIntegral`).
 -/
 
 public section
@@ -39,9 +45,9 @@ namespace TauCeti
 
 variable {a b : ℝ}
 
-/-- For a curve `β` in `[a, b]` that sits at `a` for `s ≤ s₀` and at `b` for `s ≥ s₁`, an integrand
-`β' s * g s` vanishes outside `[s₀, s₁]`, so its integral over `ℝ` is its integral over
-`[s₀, s₁]`. -/
+/-- For a curve {lean}`β` in $`[a, b]` that sits at {lean}`a` for $`s \le s_0` and at {lean}`b` for
+$`s \ge s_1`, an integrand $`\beta'(s) \cdot g(s)` vanishes outside $`[s_0, s_1]`, so its integral
+over $`\mathbb{R}` is its integral over $`[s_0, s_1]`. -/
 theorem integral_deriv_coe_mul_eq_intervalIntegral {β : ℝ → Icc a b} {s₀ s₁ : ℝ} (hs : s₀ ≤ s₁)
     (hβ₀ : ∀ s ≤ s₀, (β s : ℝ) = a) (hβ₁ : ∀ s ≥ s₁, (β s : ℝ) = b) (g : ℝ → ℝ) :
     ∫ s, deriv (fun σ ↦ (β σ : ℝ)) s * g s =
@@ -50,10 +56,11 @@ theorem integral_deriv_coe_mul_eq_intervalIntegral {β : ℝ → Icc a b} {s₀ 
     setIntegral_eq_integral_of_forall_compl_eq_zero fun s hs ↦ ?_]
   rw [deriv_coe_eq_zero_of_notMem_Ioo hβ₀ hβ₁ fun h ↦ hs (Ioo_subset_Ioc_self h), zero_mul]
 
-/-- **Bounding the integral weighted by the speed of a monotone curve.** For a monotone `C¹` curve
-`β` in `[a, b]`, if `g ≤ B ∘ β` on `[s₀, s₁]`, with `g` continuous and `B` integrable between
-`β s₀` and `β s₁`, then the integral of `β' s * g s` over `[s₀, s₁]` is at most the integral of
-`B` from `β s₀` to `β s₁`. -/
+/-- *Bounding the integral weighted by the speed of a monotone curve.* For a monotone $`C^1` curve
+{lean}`β` in $`[a, b]`, if $`g \le B \circ \beta` on $`[s_0, s_1]`, with {lean}`g` continuous and
+{lean}`B` integrable between {lean}`β s₀` and {lean}`β s₁`, then the integral of
+$`\beta'(s) \cdot g(s)` over $`[s_0, s_1]` is at most the integral of {lean}`B` from {lean}`β s₀` to
+{lean}`β s₁`. -/
 theorem intervalIntegral_deriv_coe_mul_le_intervalIntegral [Fact (a < b)] {β : ℝ → Icc a b}
     (hβ : ContMDiff 𝓘(ℝ) (𝓡∂ 1) 1 β) (hβm : Monotone β) {g B : ℝ → ℝ} (hg : Continuous g)
     {s₀ s₁ : ℝ} (hs : s₀ ≤ s₁) (hB : IntervalIntegrable B volume (β s₀) (β s₁))
@@ -68,9 +75,10 @@ theorem intervalIntegral_deriv_coe_mul_le_intervalIntegral [Fact (a < b)] {β : 
     ((hg.mul (hβc.continuous_deriv le_rfl)).intervalIntegrable s₀ s₁) hB
     fun s hs ↦ hgB s (Ioo_subset_Icc_self hs)
 
-/-- For a monotone `C¹` curve `β` in `[a, b]` that sits at `a` for `s ≤ s₀` and at `b` for
-`s ≥ s₁`, if `g ≤ B ∘ β` on `[s₀, s₁]`, with `g` continuous and `B` integrable on `[a, b]`, then the
-integral of `β' s * g s` over `ℝ` is at most `∫ₐᵇ B`. -/
+/-- For a monotone $`C^1` curve {lean}`β` in $`[a, b]` that sits at {lean}`a` for $`s \le s_0` and
+at {lean}`b` for $`s \ge s_1`, if $`g \le B \circ \beta` on $`[s_0, s_1]`, with {lean}`g` continuous
+and {lean}`B` integrable on $`[a, b]`, then the integral of $`\beta'(s) \cdot g(s)` over
+$`\mathbb{R}` is at most $`\int_a^b B`. -/
 theorem integral_deriv_coe_mul_le_intervalIntegral [Fact (a < b)] {β : ℝ → Icc a b}
     (hβ : ContMDiff 𝓘(ℝ) (𝓡∂ 1) 1 β) (hβm : Monotone β) {s₀ s₁ : ℝ}
     (hβ₀ : ∀ s ≤ s₀, (β s : ℝ) = a) (hβ₁ : ∀ s ≥ s₁, (β s : ℝ) = b) {g B : ℝ → ℝ}

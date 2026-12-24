@@ -11,103 +11,114 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Th
 import TauCeti.Geometry.Manifold.Projectivization.MarkedLine.Embedding
 import TauCeti.Topology.Constructions.Pi
 import TauCeti.Topology.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The compact space of pointed lines of `CPⁿ⁺¹`
+# The compact space of pointed lines of $`CP^{n+1}`
 
-A line of `CPⁿ⁺¹` is the projectivization `ℙ(W)` of a plane `W` of `ℂⁿ⁺²`. For a type of labels
-`L`, the **pointed line incidence correspondence**
-`TauCeti.ComplexProjectiveSpace.pointedLineIncidence n L` consists of the pairs `(W, x)` of a plane
-`W` and a family `x : L → CPⁿ⁺¹` of points on its line. It is closed in the compact space
-`Gr(2, n + 2) × (CPⁿ⁺¹)ᴸ`, hence compact
-(`TauCeti.ComplexProjectiveSpace.isCompact_pointedLineIncidence`). For three labels it contains
-the space of three-pointed lines as a dense subset, and every three-pointed genus-zero stable map in
-the line class gives a point of it: the plane of its line, with the images of its marks.
+A line of $`CP^{n+1}` is the projectivization $`\mathbb{P}(W)` of a plane $`W` of
+$`\mathbb{C}^{n+2}`. For a type of labels $`L`, the *pointed line incidence correspondence*
+{forward_lean}`TauCeti.ComplexProjectiveSpace.pointedLineIncidence n L` consists of the pairs
+$`(W, x)` of a plane $`W` and a family $`x : L \to CP^{n+1}` of points on its line. It is closed in
+the compact space $`\operatorname{Gr}(2, n + 2) \times (CP^{n+1})^L`, hence compact
+({forward}`TauCeti.ComplexProjectiveSpace.isCompact_pointedLineIncidence`). For three labels it
+contains the space of three-pointed lines as a dense subset, and every three-pointed genus-zero
+stable map in the line class gives a point of it: the plane of its line, with the images of its
+marks.
 
-* **Stable maps.** Let `u` be a holomorphic map in the line class from a connected nodal curve
-  whose components are Riemann spheres, taking the same value at the two points of every node.
-  Exactly one component of `u` is not constant, and on it `u` is the line `[x] ↦ [A x]` of an
-  injective linear map `A : ℂ² → ℂⁿ⁺²`; every value of `u` lies on that line, since the
-  contracted components sit at nodes of the line
-  (`TauCeti.ComplexProjectiveSpace.exists_forall_submodule_le_range_of_normalizationClass_eq`). So
-  the plane `range A` and the images of the marks are a point of the incidence correspondence
-  (`TauCeti.ComplexProjectiveSpace.exists_mem_pointedLineIncidence_of_normalizationClass_eq`).
+* *Stable maps.* Let $`u` be a holomorphic map in the line class from a connected nodal curve whose
+  components are Riemann spheres, taking the same value at the two points of every node. Exactly one
+  component of $`u` is not constant, and on it $`u` is the line $`[x] \mapsto [A x]` of an injective
+  linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`; every value of $`u` lies on that line, since
+  the contracted components sit at nodes of the line
+  ({forward}`TauCeti.ComplexProjectiveSpace.exists_forall_submodule_le_range_of_normalizationClass_eq`).
+  So the plane $`\operatorname{range}(A)` and the images of the marks are a point of the incidence
+  correspondence
+  ({forward}`TauCeti.ComplexProjectiveSpace.exists_mem_pointedLineIncidence_of_normalizationClass_eq`).
   When two marks have distinct images the plane is the one they span
-  (`TauCeti.ComplexProjectiveSpace.coe_eq_sup_of_mem_pointedLineIncidence`), so this point is then
-  determined by the evaluation at the marks.
-* **The stratum of three-pointed lines.** A point `[A]` of the space of three-pointed lines
-  `TauCeti.markedLineSpace ℂ (n + 1)` gives the point
-  `TauCeti.ComplexProjectiveSpace.markedLinePoint` of the incidence correspondence: the plane
-  `range A` (`TauCeti.ComplexProjectiveSpace.markedLinePlane`) and the evaluation at the marked
-  points `[0 : 1]`, `[1 : 1]` and `[1 : 0]`. This map is continuous and injective
-  (`TauCeti.ComplexProjectiveSpace.continuous_markedLinePoint`,
-  `TauCeti.ComplexProjectiveSpace.markedLinePoint_injective`), and its image is the stratum of
-  pointed lines whose three points are pairwise distinct
-  (`TauCeti.ComplexProjectiveSpace.range_markedLinePoint`): three distinct points of a line are
-  the marked points of a marked line (`TauCeti.exists_injective_map_eq_of_submodule_le_sup`).
-  This stratum is dense: the incidence correspondence is the closure of the space of
-  three-pointed lines (`TauCeti.ComplexProjectiveSpace.closure_range_markedLinePoint`), since
-  three points of a line can be moved apart along it.
-* **The stratum is an open subspace.** The map from the space of three-pointed lines is a
-  topological embedding (`TauCeti.ComplexProjectiveSpace.isEmbedding_markedLinePoint`), because
-  a marked line depends continuously on its marked points
-  (`TauCeti.isEmbedding_domRestrict_markedLineEval`), and its image, cut out by the open condition
-  that the three points are distinct, is open. So it is an open embedding into the incidence
-  correspondence (`TauCeti.ComplexProjectiveSpace.isOpenEmbedding_codRestrict_markedLinePoint`):
-  on the stratum the topology of the compact incidence correspondence is that of the open subset
-  `TauCeti.markedLineSpace ℂ (n + 1)` of `ℂℙ²ⁿ⁺³`, a complex manifold of dimension `2n + 3`.
-* **The evaluation fibre.** Let `H = ℙ(ker φ)` be a hyperplane and `p ≠ q` two points off `H`.
-  The points of the incidence correspondence whose three points lie in `H`, at `p` and at `q` are
-  the images of the three-pointed lines which the evaluation sends into `H × {p} × {q}`
-  (`TauCeti.ComplexProjectiveSpace.pointedLineIncidence_inter_eq_image`), so there is exactly one,
-  the point of the line through `p` and `q` marked at its point on `H`
-  (`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`). So the evaluation of
-  the compact space meets `H × {p} × {q}` only at the marked line, a three-pointed line, where it is
-  transverse with sign `+1` (`TauCeti.range_mfderiv_markedLineEval_sup_eq_top`,
-  `TauCeti.map_orientationAt_complexManifoldOrientation_markedLineEvalNormalEquiv`). Since the
-  stratum is open, these are statements about a neighbourhood of that point in the compact space.
+  ({forward}`TauCeti.ComplexProjectiveSpace.coe_eq_sup_of_mem_pointedLineIncidence`), so this point
+  is then determined by the evaluation at the marks.
+* *The stratum of three-pointed lines.* A point $`[A]` of the space of three-pointed lines
+  {forward_lean}`TauCeti.markedLineSpace ℂ (n + 1)` gives the point
+  {forward}`TauCeti.ComplexProjectiveSpace.markedLinePoint` of the incidence correspondence: the
+  plane $`\operatorname{range}(A)` ({forward}`TauCeti.ComplexProjectiveSpace.markedLinePlane`) and
+  the evaluation at the marked points $`[0 : 1]`, $`[1 : 1]` and $`[1 : 0]`. This map is continuous
+  and injective ({forward}`TauCeti.ComplexProjectiveSpace.continuous_markedLinePoint`,
+  {forward}`TauCeti.ComplexProjectiveSpace.markedLinePoint_injective`), and its image is the stratum
+  of pointed lines whose three points are pairwise distinct
+  ({forward}`TauCeti.ComplexProjectiveSpace.range_markedLinePoint`): three distinct points of a line
+  are the marked points of a marked line
+  ({name}`TauCeti.exists_injective_map_eq_of_submodule_le_sup`). This stratum is dense: the
+  incidence correspondence is the closure of the space of three-pointed lines
+  ({forward}`TauCeti.ComplexProjectiveSpace.closure_range_markedLinePoint`), since three points of a
+  line can be moved apart along it.
+* *The stratum is an open subspace.* The map from the space of three-pointed lines is a topological
+  embedding ({forward}`TauCeti.ComplexProjectiveSpace.isEmbedding_markedLinePoint`), because a
+  marked line depends continuously on its marked points
+  ({name}`TauCeti.isEmbedding_domRestrict_markedLineEval`), and its image, cut out by the open
+  condition that the three points are distinct, is open. So it is an open embedding into the
+  incidence correspondence
+  ({forward}`TauCeti.ComplexProjectiveSpace.isOpenEmbedding_codRestrict_markedLinePoint`): on the
+  stratum the topology of the compact incidence correspondence is that of the open subset
+  {forward_lean}`TauCeti.markedLineSpace ℂ (n + 1)` of $`\mathbb{CP}^{2n+3}`, a complex manifold of
+  dimension $`2n + 3`.
+* *The evaluation fibre.* Let $`H = \mathbb{P}(\ker \varphi)` be a hyperplane and $`p \ne q` two
+  points off $`H`. The points of the incidence correspondence whose three points lie in $`H`, at
+  $`p` and at $`q` are the images of the three-pointed lines which the evaluation sends into
+  $`H \times \{p\} \times \{q\}`
+  ({forward}`TauCeti.ComplexProjectiveSpace.pointedLineIncidence_inter_eq_image`), so there is
+  exactly one, the point of the line through $`p` and $`q` marked at its point on $`H`
+  ({forward}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`). So the
+  evaluation of the compact space meets $`H \times \{p\} \times \{q\}` only at the marked line, a
+  three-pointed line, where it is transverse with sign $`+1`
+  ({name}`TauCeti.range_mfderiv_markedLineEval_sup_eq_top`,
+  {name (scope := "TauCeti.Geometry.Manifold.Projectivization.MarkedLine.Orientation")}`TauCeti.map_orientationAt_complexManifoldOrientation_markedLineEvalNormalEquiv`).
+  Since the stratum is open, these are statements about a neighbourhood of that point in the compact
+  space.
 
 The incidence correspondence is a compactification of the space of three-pointed lines, but a
 different one from the moduli space of three-pointed stable maps of degree one. Sending a stable
 map to its plane and the images of its marks is onto, but not one-to-one over the points whose
-three points coincide: the stable maps whose three marks lie on one contracted component at `x`
+three points coincide: the stable maps whose three marks lie on one contracted component at $`x`
 form a family parametrized by the moduli space of stable four-pointed genus-zero curves, a
-projective line, all sent to the point `(W, (x, x, x))`. The stable map space is the blow-up of
+projective line, all sent to the point $`(W, (x, x, x))`. The stable map space is the blow-up of
 the incidence correspondence along the locus of these points. The smooth structure of the whole
 incidence correspondence, a bundle of products of projective lines over the Grassmannian, and its
 orientation are not treated here; only that of its open stratum of three-pointed lines is.
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.pointedLineIncidence`: the pairs of a plane of `ℂⁿ⁺²` and a family
-  of points of `CPⁿ⁺¹` on its line.
-* `TauCeti.ComplexProjectiveSpace.markedLinePlane`: the plane of a three-pointed line.
-* `TauCeti.ComplexProjectiveSpace.markedLinePoint`: the point of the incidence correspondence of a
-  three-pointed line.
-* `TauCeti.ComplexProjectiveSpace.pointedLineIncidenceEval`: the evaluation of the pointed line
-  incidence correspondence at its three points.
+* {forward}`TauCeti.ComplexProjectiveSpace.pointedLineIncidence`: the pairs of a plane of
+  $`\mathbb{C}^{n+2}` and a family of points of $`CP^{n+1}` on its line.
+* {forward}`TauCeti.ComplexProjectiveSpace.markedLinePlane`: the plane of a three-pointed line.
+* {forward}`TauCeti.ComplexProjectiveSpace.markedLinePoint`: the point of the incidence
+  correspondence of a three-pointed line.
+* {forward}`TauCeti.ComplexProjectiveSpace.pointedLineIncidenceEval`: the evaluation of the pointed
+  line incidence correspondence at its three points.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.isCompact_pointedLineIncidence`: the incidence correspondence is
-  compact.
-* `TauCeti.ComplexProjectiveSpace.exists_mem_pointedLineIncidence_of_normalizationClass_eq`: a
-  genus-zero map in the line class gives a point of it.
-* `TauCeti.ComplexProjectiveSpace.range_markedLinePoint`: the three-pointed lines are the points
-  with three distinct points.
-* `TauCeti.ComplexProjectiveSpace.continuous_markedLinePoint`,
-  `TauCeti.ComplexProjectiveSpace.markedLinePoint_injective`: the map from the space of
+* {forward}`TauCeti.ComplexProjectiveSpace.isCompact_pointedLineIncidence`: the incidence
+  correspondence is compact.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_mem_pointedLineIncidence_of_normalizationClass_eq`:
+  a genus-zero map in the line class gives a point of it.
+* {forward}`TauCeti.ComplexProjectiveSpace.range_markedLinePoint`: the three-pointed lines are the
+  points with three distinct points.
+* {forward}`TauCeti.ComplexProjectiveSpace.continuous_markedLinePoint`,
+  {forward}`TauCeti.ComplexProjectiveSpace.markedLinePoint_injective`: the map from the space of
   three-pointed lines is a continuous injection.
-* `TauCeti.ComplexProjectiveSpace.closure_range_markedLinePoint`: its image is dense.
-* `TauCeti.ComplexProjectiveSpace.isEmbedding_markedLinePoint`,
-  `TauCeti.ComplexProjectiveSpace.isOpenEmbedding_codRestrict_markedLinePoint`: it is a topological
-  embedding, and an open embedding into the incidence correspondence.
-* `TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`: the evaluation meets
-  `H × {p} × {q}` in one point.
+* {forward}`TauCeti.ComplexProjectiveSpace.closure_range_markedLinePoint`: its image is dense.
+* {forward}`TauCeti.ComplexProjectiveSpace.isEmbedding_markedLinePoint`,
+  {forward}`TauCeti.ComplexProjectiveSpace.isOpenEmbedding_codRestrict_markedLinePoint`: it is a
+  topological embedding, and an open embedding into the incidence correspondence.
+* {forward}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`: the evaluation
+  meets $`H \times \{p\} \times \{q\}` in one point.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2 (1997), 45–96, §10 (the
   three-pointed stable maps of degree one to projective space and the count of lines through two
   points meeting a hyperplane).
@@ -129,14 +140,15 @@ section Incidence
 variable {L : Type*}
 
 variable (n L) in
-/-- **The pointed line incidence correspondence of `CPⁿ⁺¹`**: the pairs `(W, x)` of a plane `W` of
-`ℂⁿ⁺²` and a family `x` of points of `CPⁿ⁺¹` labelled by `L`, all on the line `ℙ(W)`. -/
+/-- *The pointed line incidence correspondence of $`CP^{n+1}`*: the pairs $`(W, x)` of a plane $`W`
+of $`\mathbb{C}^{n+2}` and a family $`x` of points of $`CP^{n+1}` labelled by {lean}`L`, all on the
+line $`\mathbb{P}(W)`. -/
 def pointedLineIncidence :
     Set (finiteGrassmannian ℂ 2 (n + 2) × (L → ComplexProjectiveSpace (n + 1))) :=
   {x | ∀ l, (homeomorphProjectivization (n + 1) (x.2 l)).submodule ≤ x.1.val}
 
-/-- A pair `(W, x)` lies in the incidence correspondence exactly when every line `x l` lies in
-`W`. -/
+/-- A pair $`(W, x)` lies in the incidence correspondence exactly when every line $`x(l)` lies in
+$`W`. -/
 @[simp]
 theorem mem_pointedLineIncidence_iff
     {x : finiteGrassmannian ℂ 2 (n + 2) × (L → ComplexProjectiveSpace (n + 1))} :
@@ -155,12 +167,12 @@ theorem isClosed_pointedLineIncidence : IsClosed (pointedLineIncidence n L) := b
   simpa only [preimage, mem_lineIncidence_iff] using this
 
 variable (n L) in
-/-- **The pointed line incidence correspondence is compact.** -/
+/-- *The pointed line incidence correspondence is compact.* -/
 theorem isCompact_pointedLineIncidence : IsCompact (pointedLineIncidence n L) :=
   (isClosed_pointedLineIncidence n L).isCompact
 
-/-- **Two distinct points determine the plane.** If the points labelled `l` and `l'` of a point
-`(W, x)` of the incidence correspondence are distinct, `W` is the plane they span. -/
+/-- *Two distinct points determine the plane.* If the points labelled {lean}`l` and {lean}`l'` of a
+point $`(W, x)` of the incidence correspondence are distinct, $`W` is the plane they span. -/
 theorem coe_eq_sup_of_mem_pointedLineIncidence
     {x : finiteGrassmannian ℂ 2 (n + 2) × (L → ComplexProjectiveSpace (n + 1))}
     (hx : x ∈ pointedLineIncidence n L) {l l' : L} (hll' : x.2 l ≠ x.2 l') :
@@ -193,13 +205,13 @@ variable {ι : Type} {Flag : Type*} {C : ι → Type} [∀ i, TopologicalSpace (
     Complex.finrank_real_complex v)
 
 include e hu hv h in
-/-- **A genus-zero map in the line class lies on its line.** Let `u` be a map from the
+/-- *A genus-zero map in the line class lies on its line.* Let {lean}`u` be a map from the
 normalization of a nodal curve whose components are Riemann spheres, through biholomorphisms
-`e i`, to `CPⁿ⁺¹`, holomorphic on every component, of the class `v_*[S²]` of a sphere `v` of
-Fubini–Study area `1`. Suppose that the Serre graph of the curve is preconnected and that `u`
-takes the same value at the two points of every node. Then on some component `i₀` the map
-`u ∘ e i₀` is the line `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, and every value of
-`u` lies on that line. -/
+$`e(i)`, to $`CP^{n+1}`, holomorphic on every component, of the class $`v_*[S^2]` of a sphere
+{lean}`v` of Fubini–Study area $`1`. Suppose that the Serre graph of the curve is preconnected and
+that {lean}`u` takes the same value at the two points of every node. Then on some component $`i_0`
+the map $`u \circ e i_0` is the line $`[x] \mapsto [A x]` of an injective linear map
+$`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, and every value of {lean}`u` lies on that line. -/
 theorem exists_forall_submodule_le_range_of_normalizationClass_eq
     (hΓ : (serreGraph d).Preconnected) (hnode : ∀ f, u (fstPoint d f) = u (sndPoint d f)) :
     ∃ (i₀ : ι) (A : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ) (hA : Injective A),
@@ -228,13 +240,14 @@ theorem exists_forall_submodule_le_range_of_normalizationClass_eq
   exact hon w
 
 include e hu hv h in
-/-- **A genus-zero map in the line class is a point of the incidence correspondence.** Let `u` be
-a map from the normalization of a nodal curve whose components are Riemann spheres, through
-biholomorphisms `e i`, to `CPⁿ⁺¹`, holomorphic on every component, of the class `v_*[S²]` of a
-sphere `v` of Fubini–Study area `1`, with preconnected Serre graph and the same value at the two
-points of every node, and with marks labelled by `L`. Then on some component `i₀` the map
-`u ∘ e i₀` is the line `[x] ↦ [A x]` of an injective `A`, and the plane `range A` together with the
-images of the marks is a point of the pointed line incidence correspondence. -/
+/-- *A genus-zero map in the line class is a point of the incidence correspondence.* Let {lean}`u`
+be a map from the normalization of a nodal curve whose components are Riemann spheres, through
+biholomorphisms $`e(i)`, to $`CP^{n+1}`, holomorphic on every component, of the class $`v_*[S^2]` of
+a sphere {lean}`v` of Fubini–Study area $`1`, with preconnected Serre graph and the same value at
+the two points of every node, and with marks labelled by {lean}`L`. Then on some component $`i_0`
+the map $`u \circ e i_0` is the line $`[x] \mapsto [A x]` of an injective $`A`, and the plane
+{forward_lean}`range A` together with the images of the marks is a point of the pointed line
+incidence correspondence. -/
 theorem exists_mem_pointedLineIncidence_of_normalizationClass_eq
     (hΓ : (serreGraph d).Preconnected) (hnode : ∀ f, u (fstPoint d f) = u (sndPoint d f))
     {L : Type*} (m : Marking d L) :
@@ -255,22 +268,23 @@ end StableMap
 
 section MarkedLine
 
-/-- **The plane of a three-pointed line**: for a point `[A]` of the space of three-pointed lines,
-the plane `range A` of `ℂⁿ⁺²` (`TauCeti.ComplexProjectiveSpace.coe_markedLinePlane`). -/
+/-- *The plane of a three-pointed line*: for a point $`[A]` of the space of three-pointed lines, the
+plane {forward_lean}`range A` of $`\mathbb{C}^{n+2}`
+({forward}`TauCeti.ComplexProjectiveSpace.coe_markedLinePlane`). -/
 noncomputable def markedLinePlane (x : markedLineSpace ℂ (n + 1)) :
     finiteGrassmannian ℂ 2 (n + 2) :=
   finiteGrassmannian.frameSpan
     (finiteFullRankFrame.ofInjective _ ((mem_markedLineSpace_iff x.val).1 x.property))
 
-/-- The plane of a three-pointed line `[A]` is the range of `A`. -/
+/-- The plane of a three-pointed line $`[A]` is the range of $`A`. -/
 @[simp]
 theorem coe_markedLinePlane (x : markedLineSpace ℂ (n + 1)) :
     (markedLinePlane x : Submodule ℂ (Fin (n + 2) → ℂ)) =
       LinearMap.range (markedLineCoords ℂ (n + 1) x.val.rep) := by
   rw [markedLinePlane, finiteGrassmannian.coe_frameSpan_ofInjective]
 
-/-- **The point of a three-pointed line in the incidence correspondence**: the plane of the line,
-with its three marked points, the images of `[0 : 1]`, `[1 : 1]` and `[1 : 0]`. -/
+/-- *The point of a three-pointed line in the incidence correspondence*: the plane of the line,
+with its three marked points, the images of $`[0 : 1]`, $`[1 : 1]` and $`[1 : 0]`. -/
 noncomputable def markedLinePoint (x : markedLineSpace ℂ (n + 1)) :
     finiteGrassmannian ℂ 2 (n + 2) × (Fin 3 → ComplexProjectiveSpace (n + 1)) :=
   (markedLinePlane x,
@@ -292,30 +306,30 @@ theorem homeomorphProjectivization_comp_markedLinePoint_snd (x : markedLineSpace
   ext i : 1
   fin_cases i <;> simp [markedLinePoint]
 
-/-- The first point of a three-pointed line is its evaluation at `[0 : 1]`. -/
+/-- The first point of a three-pointed line is its evaluation at $`[0 : 1]`. -/
 @[simp]
 theorem homeomorphProjectivization_markedLinePoint_snd_zero (x : markedLineSpace ℂ (n + 1)) :
     homeomorphProjectivization (n + 1) ((markedLinePoint x).2 0) =
       (markedLineEval ℂ (n + 1) x).1 := by
   simp [markedLinePoint]
 
-/-- The second point of a three-pointed line is its evaluation at `[1 : 1]`. -/
+/-- The second point of a three-pointed line is its evaluation at $`[1 : 1]`. -/
 @[simp]
 theorem homeomorphProjectivization_markedLinePoint_snd_one (x : markedLineSpace ℂ (n + 1)) :
     homeomorphProjectivization (n + 1) ((markedLinePoint x).2 1) =
       (markedLineEval ℂ (n + 1) x).2.1 := by
   simp [markedLinePoint]
 
-/-- The third point of a three-pointed line is its evaluation at `[1 : 0]`. -/
+/-- The third point of a three-pointed line is its evaluation at $`[1 : 0]`. -/
 @[simp]
 theorem homeomorphProjectivization_markedLinePoint_snd_two (x : markedLineSpace ℂ (n + 1)) :
     homeomorphProjectivization (n + 1) ((markedLinePoint x).2 2) =
       (markedLineEval ℂ (n + 1) x).2.2 := by
   simp [markedLinePoint]
 
-/-- On a three-pointed line `[v]` with homogeneous coordinates `A`, the three points of
-`TauCeti.ComplexProjectiveSpace.markedLinePoint` are the images of `[0 : 1]`, `[1 : 1]` and
-`[1 : 0]` under `[t] ↦ [A t]`. -/
+/-- On a three-pointed line $`[v]` with homogeneous coordinates $`A`, the three points of
+{name}`TauCeti.ComplexProjectiveSpace.markedLinePoint` are the images of $`[0 : 1]`, $`[1 : 1]` and
+$`[1 : 0]` under $`[t] \mapsto [A t]`. -/
 private theorem homeomorphProjectivization_comp_markedLinePoint_snd_mk
     {v : Fin (2 * (n + 1) + 1 + 1) → ℂ} (hv : v ≠ 0)
     (hx : Projectivization.mk ℂ v hv ∈ markedLineSpace ℂ (n + 1)) :
@@ -329,8 +343,8 @@ private theorem homeomorphProjectivization_comp_markedLinePoint_snd_mk
   ext i : 1
   fin_cases i <;> simp
 
-/-- The plane of a three-pointed line `[v]` is the range of the linear map with homogeneous
-coordinates `v`. -/
+/-- The plane of a three-pointed line $`[v]` is the range of the linear map with homogeneous
+coordinates {lean}`v`. -/
 theorem coe_markedLinePlane_mk {v : Fin (2 * (n + 1) + 1 + 1) → ℂ} (hv : v ≠ 0)
     (hx : Projectivization.mk ℂ v hv ∈ markedLineSpace ℂ (n + 1)) :
     (markedLinePlane ⟨_, hx⟩ : Submodule ℂ (Fin (n + 2) → ℂ)) =
@@ -364,7 +378,7 @@ theorem continuous_markedLinePlane : Continuous (markedLinePlane (n := n)) := by
   rw [comp_apply, hv', coe_markedLinePlane_mk v.val.property hv, comp_apply,
     finiteGrassmannian.coe_frameSpan_ofInjective]
 
-/-- **The point of a three-pointed line depends continuously on the line.** -/
+/-- *The point of a three-pointed line depends continuously on the line.* -/
 theorem continuous_markedLinePoint : Continuous (markedLinePoint (n := n)) := by
   have hev := (contMDiffOn_markedLineEval (𝕜 := ℂ) (n := n + 1) 0).continuousOn.domRestrict
   have he := (homeomorphProjectivization (n + 1)).symm.continuous
@@ -374,7 +388,7 @@ theorem continuous_markedLinePoint : Continuous (markedLinePoint (n := n)) := by
   · exact he.comp (continuous_fst.comp (continuous_snd.comp hev))
   · exact he.comp (continuous_snd.comp (continuous_snd.comp hev))
 
-/-- **A three-pointed line is a point of the incidence correspondence**: its marked points lie on
+/-- *A three-pointed line is a point of the incidence correspondence*: its marked points lie on
 its line. -/
 theorem markedLinePoint_mem_pointedLineIncidence (x : markedLineSpace ℂ (n + 1)) :
     markedLinePoint x ∈ pointedLineIncidence n (Fin 3) := by
@@ -386,8 +400,8 @@ theorem markedLinePoint_mem_pointedLineIncidence (x : markedLineSpace ℂ (n + 1
   rw [h, markedLinePoint_fst, coe_markedLinePlane_mk hv hx, submodule_map]
   exact LinearMap.map_le_range
 
-/-- **A three-pointed line is determined by its point in the incidence correspondence**, indeed
-by its three marked points (`TauCeti.injOn_markedLineEval`). -/
+/-- *A three-pointed line is determined by its point in the incidence correspondence*, indeed
+by its three marked points ({name}`TauCeti.injOn_markedLineEval`). -/
 theorem markedLinePoint_injective : Injective (markedLinePoint (n := n)) := by
   intro x y h
   refine Subtype.ext (injOn_markedLineEval x.property y.property ?_)
@@ -400,7 +414,7 @@ theorem markedLinePoint_injective : Injective (markedLinePoint (n := n)) := by
     homeomorphProjectivization_markedLinePoint_snd_two] at h₀ h₁ h₂
   exact Prod.ext h₀ (Prod.ext h₁ h₂)
 
-/-- **The three-pointed lines are the points with three distinct points.** The image of the space
+/-- *The three-pointed lines are the points with three distinct points.* The image of the space
 of three-pointed lines in the incidence correspondence consists of the pairs of a plane and three
 pairwise distinct points on its line. -/
 theorem range_markedLinePoint :
@@ -439,7 +453,7 @@ theorem range_markedLinePoint :
       · exact h₁
       · exact h₂
 
-/-- **The three-pointed lines are dense in the incidence correspondence**, which is therefore the
+/-- *The three-pointed lines are dense in the incidence correspondence*, which is therefore the
 closure of their image: on the line of a plane, three points can be moved apart. -/
 theorem closure_range_markedLinePoint :
     closure (range (markedLinePoint (n := n))) = pointedLineIncidence n (Fin 3) := by
@@ -463,10 +477,11 @@ theorem closure_range_markedLinePoint :
   rw [range_markedLinePoint]
   exact ⟨fun l ↦ (hmem _).1 (mem_range_self _), (line_injective hf).comp hz'⟩
 
-/-- **The evaluation of the three-pointed lines over `H × {p} × {q}`.** Let `H = ℙ(ker φ)` be a
-hyperplane and `p ≠ q` two points off `H`. The points of the incidence correspondence whose first
-point lies on `H`, whose second is `p` and whose third is `q` are the points of the three-pointed
-lines which the evaluation sends into `H × {p} × {q}`: their three points are pairwise distinct. -/
+/-- *The evaluation of the three-pointed lines over $`H \times \{p\} \times \{q\}`.* Let
+$`H = \mathbb{P}(\ker \varphi)` be a hyperplane and $`p \ne q` two points off $`H`. The points of
+the incidence correspondence whose first point lies on $`H`, whose second is {lean}`p` and whose
+third is {lean}`q` are the points of the three-pointed lines which the evaluation sends into
+$`H \times \{p\} \times \{q\}`: their three points are pairwise distinct. -/
 theorem pointedLineIncidence_inter_eq_image {φ : Module.Dual ℂ (Fin (n + 2) → ℂ)}
     {p q : ℙ ℂ (Fin (n + 2) → ℂ)} (hpq : p ≠ q) (hp : p ∉ (LinearMap.ker φ).projectivization)
     (hq : q ∉ (LinearMap.ker φ).projectivization) :
@@ -495,11 +510,12 @@ theorem pointedLineIncidence_inter_eq_image {φ : Module.Dual ℂ (Fin (n + 2) �
       homeomorphProjectivization_markedLinePoint_snd_two]
     exact ⟨markedLinePoint_mem_pointedLineIncidence x, h₀, h₁, h₂⟩
 
-/-- **The point of the incidence correspondence over `H × {p} × {q}`.** Let `H = ℙ(ker φ)` be a
-hyperplane and `p ≠ q` two points off `H`. A point of the incidence correspondence whose first
-point lies on `H`, whose second is `p` and whose third is `q` is the point of the line through `p`
-and `q` marked at its point on `H`: the three-pointed line with homogeneous coordinates `v₀`, where
-`TauCeti.markedLineCoords` sends `v₀` to `TauCeti.markedLine φ p.rep q.rep`. -/
+/-- *The point of the incidence correspondence over $`H \times \{p\} \times \{q\}`.* Let
+$`H = \mathbb{P}(\ker \varphi)` be a hyperplane and $`p \ne q` two points off $`H`. A point of the
+incidence correspondence whose first point lies on $`H`, whose second is {lean}`p` and whose third
+is {lean}`q` is the point of the line through {lean}`p` and {lean}`q` marked at its point on $`H`:
+the three-pointed line with homogeneous coordinates $`v_0`, where {name}`TauCeti.markedLineCoords`
+sends $`v_0` to {lean}`TauCeti.markedLine φ p.rep q.rep`. -/
 theorem exists_eq_markedLinePoint_of_mem_pointedLineIncidence
     {φ : Module.Dual ℂ (Fin (n + 2) → ℂ)} {p q : ℙ ℂ (Fin (n + 2) → ℂ)} (hpq : p ≠ q)
     (hp : p ∉ (LinearMap.ker φ).projectivization) (hq : q ∉ (LinearMap.ker φ).projectivization)
@@ -523,12 +539,13 @@ theorem exists_eq_markedLinePoint_of_mem_pointedLineIncidence
   exact ⟨_, hv₀, LinearEquiv.apply_symm_apply _ _, hx₀ ▸ x.property,
     congrArg markedLinePoint (Subtype.ext hx₀)⟩
 
-/-- **The evaluation of the incidence correspondence meets `H × {p} × {q}` in one point.** Let
-`H = ℙ(ker φ)` be a hyperplane and `p ≠ q` two points off `H`. Exactly one point of the compact
-incidence correspondence has its first point on `H`, its second at `p` and its third at `q`. By
-`TauCeti.ComplexProjectiveSpace.pointedLineIncidence_inter_eq_image` and
-`TauCeti.markedLineSpace_inter_preimage_markedLineEval`, it is the point of the line through `p`
-and `q` marked at its point on `H`, a three-pointed line. -/
+/-- *The evaluation of the incidence correspondence meets $`H \times \{p\} \times \{q\}` in one
+point.* Let $`H = \mathbb{P}(\ker \varphi)` be a hyperplane and $`p \ne q` two points off $`H`.
+Exactly one point of the compact incidence correspondence has its first point on $`H`, its second at
+{lean}`p` and its third at {lean}`q`. By
+{name}`TauCeti.ComplexProjectiveSpace.pointedLineIncidence_inter_eq_image` and
+{name}`TauCeti.markedLineSpace_inter_preimage_markedLineEval`, it is the point of the line through
+{lean}`p` and {lean}`q` marked at its point on $`H`, a three-pointed line. -/
 theorem existsUnique_mem_pointedLineIncidence {φ : Module.Dual ℂ (Fin (n + 2) → ℂ)}
     {p q : ℙ ℂ (Fin (n + 2) → ℂ)} (hpq : p ≠ q) (hp : p ∉ (LinearMap.ker φ).projectivization)
     (hq : q ∉ (LinearMap.ker φ).projectivization) :
@@ -551,10 +568,11 @@ theorem existsUnique_mem_pointedLineIncidence {φ : Module.Dual ℂ (Fin (n + 2)
     obtain rfl := (markedLineCoords ℂ (n + 1)).eq_symm_apply.2 hv₀'
     rfl
 
-/-- **A three-pointed line depends continuously on its point of the incidence correspondence**:
-the map `TauCeti.ComplexProjectiveSpace.markedLinePoint` from the space of three-pointed lines is
-a topological embedding. Its three points, read in `ℙ ℂ (Fin (n + 2) → ℂ)`, are the evaluation at
-the marked points, which is an embedding (`TauCeti.isEmbedding_domRestrict_markedLineEval`). -/
+/-- *A three-pointed line depends continuously on its point of the incidence correspondence*: the
+map {name}`TauCeti.ComplexProjectiveSpace.markedLinePoint` from the space of three-pointed lines is
+a topological embedding. Its three points, read in {lean}`ℙ ℂ (Fin (n + 2) → ℂ)`, are the evaluation
+at the marked points, which is an embedding
+({name}`TauCeti.isEmbedding_domRestrict_markedLineEval`). -/
 theorem isEmbedding_markedLinePoint : IsEmbedding (markedLinePoint (n := n)) := by
   set e := homeomorphProjectivization (n + 1)
   set g : finiteGrassmannian ℂ 2 (n + 2) × (Fin 3 → ComplexProjectiveSpace (n + 1)) →
@@ -573,14 +591,14 @@ theorem isEmbedding_markedLinePoint : IsEmbedding (markedLinePoint (n := n)) := 
   rw [hgf]
   exact isEmbedding_domRestrict_markedLineEval.isInducing
 
-/-- **The three-pointed lines are an open subspace of the incidence correspondence.** The map from
-the space of three-pointed lines into the incidence correspondence is an open embedding: it is a
+/-- *The three-pointed lines are an open subspace of the incidence correspondence.* The map from the
+space of three-pointed lines into the incidence correspondence is an open embedding: it is a
 homeomorphism onto the open subset of points whose three points are pairwise distinct
-(`TauCeti.ComplexProjectiveSpace.range_markedLinePoint`). So near such a point, in particular near
-the one point that the evaluation sends to `H × {p} × {q}`
-(`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`), the compact incidence
-correspondence is the open subset `TauCeti.markedLineSpace ℂ (n + 1)` of a complex projective
-space, on which the evaluation is `TauCeti.markedLineEval`. -/
+({name}`TauCeti.ComplexProjectiveSpace.range_markedLinePoint`). So near such a point, in particular
+near the one point that the evaluation sends to $`H \times \{p\} \times \{q\}`
+({name}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`), the compact
+incidence correspondence is the open subset {lean}`TauCeti.markedLineSpace ℂ (n + 1)` of a complex
+projective space, on which the evaluation is {name}`TauCeti.markedLineEval`. -/
 theorem isOpenEmbedding_codRestrict_markedLinePoint :
     IsOpenEmbedding (codRestrict markedLinePoint (pointedLineIncidence n (Fin 3))
       markedLinePoint_mem_pointedLineIncidence) := by
@@ -596,18 +614,18 @@ theorem isOpenEmbedding_codRestrict_markedLinePoint :
 /-! ### The evaluation of the incidence correspondence -/
 
 variable (n) in
-/-- **The evaluation of the pointed line incidence correspondence** at its three points: a point
-`(W, x)` goes to `(x 0, x 1, x 2)`, read in `ℙ ℂ (Fin (n + 2) → ℂ)` through the biholomorphism
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`
-(`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`). On the three-pointed lines it is
-the evaluation `TauCeti.markedLineEval` at their marked points
-(`TauCeti.ComplexProjectiveSpace.pointedLineIncidenceEval_markedLinePoint`). -/
+/-- *The evaluation of the pointed line incidence correspondence* at its three points: a point
+$`(W, x)` goes to $`(x(0), x(1), x(2))`, read in {lean}`ℙ ℂ (Fin (n + 2) → ℂ)` through the
+biholomorphism {name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`
+({name}`TauCeti.ComplexProjectiveSpace.diffeomorphProjectivization`). On the three-pointed lines it
+is the evaluation {name}`TauCeti.markedLineEval` at their marked points
+({forward}`TauCeti.ComplexProjectiveSpace.pointedLineIncidenceEval_markedLinePoint`). -/
 noncomputable def pointedLineIncidenceEval (y : pointedLineIncidence n (Fin 3)) :
     ℙ ℂ (Fin (n + 2) → ℂ) × ℙ ℂ (Fin (n + 2) → ℂ) × ℙ ℂ (Fin (n + 2) → ℂ) :=
   (homeomorphProjectivization (n + 1) (y.val.2 0), homeomorphProjectivization (n + 1) (y.val.2 1),
     homeomorphProjectivization (n + 1) (y.val.2 2))
 
-/-- The evaluation of a point `(W, x)` of the incidence correspondence is `(x 0, x 1, x 2)`. -/
+/-- The evaluation of a point $`(W, x)` of the incidence correspondence is $`(x(0), x(1), x(2))`. -/
 theorem pointedLineIncidenceEval_apply (y : pointedLineIncidence n (Fin 3)) :
     pointedLineIncidenceEval n y =
       (homeomorphProjectivization (n + 1) (y.val.2 0),

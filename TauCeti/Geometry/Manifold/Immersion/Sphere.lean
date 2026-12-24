@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Manifold.MFDeriv.Constancy
 public import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import Mathlib.Analysis.Normed.Module.Connected
 
+set_option doc.verso true
+
 /-!
 # Compact hypersurfaces with a unit position differential
 
@@ -21,7 +23,7 @@ diffeomorphism onto the sphere, including for one-dimensional hypersurfaces.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 8.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 8.
 * [Poincaré formalization](https://github.com/frenzymath/PoincareConjecture).
 * [Lean evaluation submissions](https://github.com/frenzymath/lean-eval-submissions).
 -/
@@ -119,7 +121,7 @@ theorem _root_.ContMDiff.exists_center_range_sphere [IsManifold I 1 S]
     rw [sub_eq_iff_eq_add.mp (hcenter x), hx']
     abel
 
-/-- For an injective compact hypersurface, a `C^k` unit field with the position differential
+/-- For an injective compact hypersurface, a $`C^k` unit field with the position differential
 is the sphere diffeomorphism. Injectivity rules out multiple coverings of the circle. -/
 theorem _root_.ContMDiff.exists_diffeomorph_sphere {k : ℕ∞ω} [IsManifold I k S]
     [CompactSpace S] [ConnectedSpace S] {f N : S → E}

@@ -8,30 +8,35 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Add
 public import TauCeti.Analysis.InnerProductSpace.FubiniStudy
 public import TauCeti.Topology.ComplexProjectiveSpace.Charts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Fubini–Study Hermitian matrix in an affine chart of `CPⁿ`
+# The Fubini–Study Hermitian matrix in an affine chart of $`\mathbb{CP}^n`
 
-In the chart `X_k ≠ 0` of complex projective space, the point with affine coordinates
-`w : Fin n → ℂ` has the homogeneous coordinate vector `affineVector k w`, whose entry `k` is `1`
-and whose other entries are those of `w`. The derivative of `affineVector k` is the map
-`TauCeti.ComplexProjectiveSpace.insertZeroL k` inserting a zero in position `k`
-(`TauCeti.ComplexProjectiveSpace.fderiv_affineVector`). It lifts the coordinate tangent vectors of
-the chart to homogeneous representatives.
+In the chart $`X_k \ne 0` of complex projective space, the point with affine coordinates
+$`w \in \mathbb{C}^n` has the homogeneous coordinate vector
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`affineVector k w`, whose entry $`k` is $`1`
+and whose other entries are those of $`w`. The derivative of
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`affineVector k` is the map
+{forward_lean}`TauCeti.ComplexProjectiveSpace.insertZeroL k` inserting a zero in position $`k`
+({forward}`TauCeti.ComplexProjectiveSpace.fderiv_affineVector`). It lifts the coordinate tangent
+vectors of the chart to homogeneous representatives.
 
-Evaluating the homogeneous Fubini–Study form `TauCeti.fubiniStudyHermitian` on these lifts gives
-the Hermitian matrix of the Fubini–Study metric in the chart. With `r = 1 + ∑ |w_l|²`,
+Evaluating the homogeneous Fubini–Study form {name}`TauCeti.fubiniStudyHermitian` on these lifts
+gives the Hermitian matrix of the Fubini–Study metric in the chart. With $`r = 1 + \sum_l |w_l|^2`,
 
-`h(e_i, e_j) = (δ_ij / r - w_i conj (w_j) / r²) / π`
+$`h(e_i, e_j) = (\delta_{ij} / r - w_i \overline{w_j} / r^2) / \pi`
 
-(`TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL_single`), the
-coefficient order being the one fixed by Mathlib's inner product, conjugate-linear in its first
+({forward}`TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL_single`),
+the coefficient order being the one fixed by Mathlib's inner product, conjugate-linear in its first
 argument. The general formula for arbitrary tangent vectors is
-`TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL`.
+{forward}`TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL`.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter V, §15, and Chapter VI,
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter V, §15, and Chapter VI,
   (4.4).
 -/
 
@@ -46,8 +51,8 @@ noncomputable section
 
 variable {n : ℕ}
 
-/-- The derivative of the homogeneous coordinate vector of the chart `X_k ≠ 0` inserts a zero in
-position `k`. -/
+/-- The derivative of the homogeneous coordinate vector of the chart $`X_k \ne 0` inserts a zero in
+position {lean}`k`. -/
 theorem hasFDerivAt_affineVector (k : Fin (n + 1)) (w : Fin n → ℂ) :
     HasFDerivAt (affineVector k) (insertZeroL k) w := by
   have h : affineVector k = fun v ↦ affineVector k 0 + insertZeroL k v := by
@@ -56,24 +61,25 @@ theorem hasFDerivAt_affineVector (k : Fin (n + 1)) (w : Fin n → ℂ) :
   rw [h]
   exact (insertZeroL k).hasFDerivAt.const_add _
 
-/-- The homogeneous coordinate vector of the chart `X_k ≠ 0` is differentiable. -/
+/-- The homogeneous coordinate vector of the chart $`X_k \ne 0` is differentiable. -/
 @[fun_prop]
 theorem differentiable_affineVector (k : Fin (n + 1)) :
     Differentiable ℂ (affineVector (n := n) k) :=
   fun w ↦ (hasFDerivAt_affineVector k w).differentiableAt
 
-/-- The derivative of the homogeneous coordinate vector of the chart `X_k ≠ 0` is
-`insertZeroL k`. -/
+/-- The derivative of the homogeneous coordinate vector of the chart $`X_k \ne 0` is
+{lean}`insertZeroL k`. -/
 @[simp]
 theorem fderiv_affineVector (k : Fin (n + 1)) (w : Fin n → ℂ) :
     fderiv ℂ (affineVector k) w = insertZeroL k :=
   (hasFDerivAt_affineVector k w).fderiv
 
-/-- **The Fubini–Study form in an affine chart.** For the point with affine coordinates `w` in the
-chart `X_k ≠ 0`, with `r = 1 + ∑ |w_l|²`, the homogeneous Fubini–Study form evaluated on the lifts
-`insertZeroL k a`, `insertZeroL k b` of tangent vectors `a`, `b` (see `fderiv_affineVector`) is
-`(r ⟪a, b⟫ - ⟪a, w⟫ ⟪w, b⟫) / (π r²)`, the inner products being the standard Hermitian ones of
-`ℂⁿ`. -/
+/-- *The Fubini–Study form in an affine chart.* For the point with affine coordinates {lean}`w` in
+the chart $`X_k \ne 0`, with $`r = 1 + \sum_l |w_l|^2`, the homogeneous Fubini–Study form evaluated
+on the lifts {lean}`insertZeroL k a`, {lean}`insertZeroL k b` of tangent vectors {lean}`a`,
+{lean}`b` (see {name}`fderiv_affineVector`) is
+$`(r \langle a, b \rangle - \langle a, w \rangle \langle w, b \rangle) / (\pi r^2)`, the inner
+products being the standard Hermitian ones of $`\mathbb{C}^n`. -/
 theorem fubiniStudyHermitian_affineVector_insertZeroL (k : Fin (n + 1)) (w a b : Fin n → ℂ) :
     fubiniStudyHermitian ℂ (affineVector k w) (insertZeroL k a) (insertZeroL k b) =
       (((1 + ∑ l, ‖w l‖ ^ 2 : ℝ) : ℂ) * ∑ l, conj (a l) * b l -
@@ -85,10 +91,11 @@ theorem fubiniStudyHermitian_affineVector_insertZeroL (k : Fin (n + 1)) (w a b :
   rw [fubiniStudyHermitian_apply, h4, norm_affineVector_sq]
   simp [hinner, Fin.sum_univ_succAbove _ k]
 
-/-- **The Fubini–Study Hermitian matrix in an affine chart.** For the point with affine coordinates
-`w` in the chart `X_k ≠ 0`, with `r = 1 + ∑ |w_l|²`, the homogeneous Fubini–Study form evaluated
-on the lifts `insertZeroL k e_i`, `insertZeroL k e_j` of the coordinate vectors is
-`(δ_ij / r - w_i conj (w_j) / r²) / π`. -/
+/-- *The Fubini–Study Hermitian matrix in an affine chart.* For the point with affine coordinates
+{lean}`w` in the chart $`X_k \ne 0`, with $`r = 1 + \sum_l |w_l|^2`, the homogeneous Fubini–Study
+form evaluated on the lifts $`\operatorname{insertZeroL}(k, e_i)`,
+$`\operatorname{insertZeroL}(k, e_j)` of the coordinate vectors is
+$`(\delta_{ij} / r - w_i \overline{w_j} / r^2) / \pi`. -/
 theorem fubiniStudyHermitian_affineVector_insertZeroL_single (k : Fin (n + 1)) (w : Fin n → ℂ)
     (i j : Fin n) :
     fubiniStudyHermitian ℂ (affineVector k w) (insertZeroL k (Pi.single i 1))
@@ -111,10 +118,11 @@ theorem fubiniStudyHermitian_affineVector_insertZeroL_single (k : Fin (n + 1)) (
     field_simp
     ring
 
-/-- **The Fubini–Study metric is positive definite in an affine chart.** The lift
-`insertZeroL k a` of a nonzero tangent vector `a` of the chart `X_k ≠ 0` has entry `0` in
-position `k`, so it is not a multiple of the homogeneous coordinate vector `affineVector k w`,
-whose entry there is `1`; hence the homogeneous Fubini–Study form is positive on it. -/
+/-- *The Fubini–Study metric is positive definite in an affine chart.* The lift
+{lean}`insertZeroL k a` of a nonzero tangent vector {lean}`a` of the chart $`X_k \ne 0` has entry
+$`0` in position {lean}`k`, so it is not a multiple of the homogeneous coordinate vector
+{lean}`affineVector k w`, whose entry there is $`1`; hence the homogeneous Fubini–Study form is
+positive on it. -/
 theorem re_fubiniStudyHermitian_affineVector_insertZeroL_self_pos (k : Fin (n + 1))
     (w : Fin n → ℂ) {a : Fin n → ℂ} (ha : a ≠ 0) :
     0 < re (fubiniStudyHermitian ℂ (affineVector k w) (insertZeroL k a) (insertZeroL k a)) := by

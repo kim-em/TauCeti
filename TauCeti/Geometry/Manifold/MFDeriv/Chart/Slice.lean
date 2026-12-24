@@ -9,41 +9,47 @@ public import Mathlib.Geometry.Manifold.ImmersionDiff
 public import Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chart slices
 
-For a point `x` of a manifold `M` modelled on `E` and a continuous linear map `L : E' →L[𝕜] E`,
-the *chart slice* through `x` in the direction of `L` is the map `v ↦ φ⁻¹(φ x + L v)`, where `φ`
-is the preferred extended chart at `x`. Slices are the local curves and surfaces along which
-inverse-function-theorem arguments on manifolds are run.
+For a point $`x` of a manifold $`M` modelled on $`E` and a continuous linear map `L : E' →L[𝕜] E`,
+the _chart slice_ through $`x` in the direction of $`L` is the map
+$`v \mapsto \varphi^{-1}(\varphi x + L v)`, where $`\varphi` is the preferred extended chart at
+$`x`. Slices are the local curves and surfaces along which inverse-function-theorem arguments on
+manifolds are run.
 
 The map `I.extChartAtSymmAdd x` is the slice in the identity direction.
-By `TauCeti.extChartAtSymmAdd_comp`, composition with any displacement function gives
+By {forward}`TauCeti.extChartAtSymmAdd_comp`, composition with any displacement function gives
 the corresponding parametrization, including linear and curved slices.
 
 ## Main results
 
-* `TauCeti.extChartAt_extChartAtSymmAdd` reads off the displaced coordinates.
-* `TauCeti.extChartAtSymmAdd_extChartAt_sub` recovers a point from its displacement.
-* `TauCeti.continuousAt_extChartAtSymmAdd_zero` gives continuity at zero displacement.
-* `TauCeti.eventually_extChartAt_add_mem_target` shows that small displacements from an
+* {forward}`TauCeti.extChartAt_extChartAtSymmAdd` reads off the displaced coordinates.
+* {forward}`TauCeti.extChartAtSymmAdd_extChartAt_sub` recovers a point from its displacement.
+* {forward}`TauCeti.continuousAt_extChartAtSymmAdd_zero` gives continuity at zero displacement.
+* {forward}`TauCeti.eventually_extChartAt_add_mem_target` shows that small displacements from an
   interior point stay in the chart target.
 
-* `TauCeti.isOpen_setOf_extChartAt_add_mem_target` and
-  `TauCeti.zero_mem_setOf_extChartAt_add_mem_target`: without boundary, the slice parameters
-  landing in the chart target form an open neighbourhood of `0`.
-* `TauCeti.contMDiffOn_extChartAt_symm_add`: the slice is `C^n` on those parameters.
-* `TauCeti.hasMFDerivAt_extChartAt_symm_add_of_hasFDerivAt`: without boundary, the curved slice
-  `v ↦ φ⁻¹(φ x + f v)`, for `f` vanishing at `0` with derivative `L` there, has derivative `L` at
-  `0`; `TauCeti.hasMFDerivAt_extChartAt_symm_add` is the linear case `f = L`.
-* `TauCeti.injOn_extChartAt_symm_add_add`: the slice `z ↦ φ⁻¹(c + (z + g z))` around a point `c`
-  of the model space, such as `φ x`, along a graph over the range of a projection `Q`, with `g`
-  valued in the kernel of `Q`, is injective where it lands in the chart target;
-  `TauCeti.apply_extChartAt_extChartAt_symm_add_add_sub`: for `c = φ x`, `Q` reads the parameter
-  back from the chart; and
-  `TauCeti.isDiffImmersionAt_extChartAt_symm_add_add`: as a map on the range of `Q`, it is an
-  immersion wherever `g` is differentiable and the slice lands in the chart target.
+* {forward}`TauCeti.isOpen_setOf_extChartAt_add_mem_target` and
+  {forward}`TauCeti.zero_mem_setOf_extChartAt_add_mem_target`: without boundary, the slice
+  parameters landing in the chart target form an open neighbourhood of $`0`.
+* {forward}`TauCeti.contMDiffOn_extChartAt_symm_add`: the slice is $`C^n` on those parameters.
+* {forward}`TauCeti.hasMFDerivAt_extChartAt_symm_add_of_hasFDerivAt`: without boundary, the curved
+  slice $`v \mapsto \varphi^{-1}(\varphi x + f v)`, for $`f` vanishing at $`0` with derivative $`L`
+  there, has derivative $`L` at $`0`; {forward}`TauCeti.hasMFDerivAt_extChartAt_symm_add` is the
+  linear case $`f = L`.
+* {forward}`TauCeti.injOn_extChartAt_symm_add_add`: the slice
+  $`z \mapsto \varphi^{-1}(c + (z + g z))` around a point $`c` of the model space, such as
+  $`\varphi x`, along a graph over the range of a projection $`Q`, with $`g` valued in the kernel of
+  $`Q`, is injective where it lands in the chart target;
+  {forward}`TauCeti.apply_extChartAt_extChartAt_symm_add_add_sub`: for $`c = \varphi x`, $`Q` reads
+  the parameter back from the chart; and
+  {forward}`TauCeti.isDiffImmersionAt_extChartAt_symm_add_add`: as a map on the range of $`Q`, it is
+  an immersion wherever $`g` is differentiable and the slice lands in the chart target.
 -/
 
 public section
@@ -64,7 +70,7 @@ section Displacement
 variable {p x : M} {y : E}
 
 variable (I) in
-/-- Apply the inverse of the extended chart `φ` at `p` to `φ p + y`. -/
+/-- Apply the inverse of the extended chart $`\varphi` at {lean}`p` to $`\varphi p + y`. -/
 noncomputable def _root_.ModelWithCorners.extChartAtSymmAdd (p : M) (y : E) : M :=
   (extChartAt I p).symm (extChartAt I p p + y)
 
@@ -79,7 +85,7 @@ theorem extChartAtSymmAdd_apply :
     I.extChartAtSymmAdd p y = (extChartAt I p).symm (extChartAt I p p + y) := by
   rw [extChartAtSymmAdd_def]
 
-/-- Parametrize displacements in the chart by an arbitrary function `f`. -/
+/-- Parametrize displacements in the chart by an arbitrary function {lean}`f`. -/
 theorem extChartAtSymmAdd_comp {α : Type*} {f : α → E} :
     I.extChartAtSymmAdd p ∘ f = fun v ↦ (extChartAt I p).symm (extChartAt I p p + f v) := by
   funext v
@@ -139,20 +145,22 @@ theorem eventually_extChartAt_add_mem_target (hp : I.IsInteriorPoint p) :
 
 end Displacement
 
-/-- Without boundary, the parameters `v` of the slice `v ↦ φ⁻¹(φ x + L v)` through `x`, in the
-preferred extended chart `φ` at `x`, for which `φ x + L v` lies in the chart target form an open
-set. -/
+/-- Without boundary, the parameters $`v` of the slice $`v \mapsto \varphi^{-1}(\varphi x + L v)`
+through {lean}`x`, in the preferred extended chart $`\varphi` at {lean}`x`, for which
+$`\varphi x + L v` lies in the chart target form an open set. -/
 theorem isOpen_setOf_extChartAt_add_mem_target [I.Boundaryless] (x : M) (L : E' →L[𝕜] E) :
     IsOpen {v : E' | extChartAt I x x + L v ∈ (extChartAt I x).target} :=
   (isOpen_extChartAt_target x).preimage (continuous_const.add L.continuous)
 
-/-- The parameter `0` of the slice through `x` lands in the preferred extended chart target. -/
+/-- The parameter $`0` of the slice through {lean}`x` lands in the preferred extended chart target.
+-/
 theorem zero_mem_setOf_extChartAt_add_mem_target (x : M) (L : E' →L[𝕜] E) :
     (0 : E') ∈ {v : E' | extChartAt I x x + L v ∈ (extChartAt I x).target} := by
   simp
 
-/-- The slice `v ↦ φ⁻¹(φ x + L v)` through `x` in the direction of `L`, in the preferred extended
-chart `φ` at `x`, is `C^n` on the parameters for which `φ x + L v` lies in the chart target. -/
+/-- The slice $`v \mapsto \varphi^{-1}(\varphi x + L v)` through {lean}`x` in the direction of
+{lean}`L`, in the preferred extended chart $`\varphi` at {lean}`x`, is $`C^n` on the parameters for
+which $`\varphi x + L v` lies in the chart target. -/
 theorem contMDiffOn_extChartAt_symm_add {n : WithTop ℕ∞} [IsManifold I n M] (x : M)
     (L : E' →L[𝕜] E) :
     ContMDiffOn 𝓘(𝕜, E') I n (fun v ↦ (extChartAt I x).symm (extChartAt I x x + L v))
@@ -160,8 +168,9 @@ theorem contMDiffOn_extChartAt_symm_add {n : WithTop ℕ∞} [IsManifold I n M] 
   (contMDiffOn_extChartAt_symm x).comp (contDiff_const.add L.contDiff).contMDiff.contMDiffOn
     fun _ hv ↦ hv
 
-/-- Without boundary, the map `v ↦ φ⁻¹(φ x + f v)` through `x`, in the preferred extended chart `φ`
-at `x`, has derivative `L` at `0` when `f` vanishes at `0` with derivative `L` there. -/
+/-- Without boundary, the map $`v \mapsto \varphi^{-1}(\varphi x + f v)` through {lean}`x`, in the
+preferred extended chart $`\varphi` at {lean}`x`, has derivative {lean}`L` at $`0` when {lean}`f`
+vanishes at $`0` with derivative {lean}`L` there. -/
 theorem hasMFDerivAt_extChartAt_symm_add_of_hasFDerivAt [I.Boundaryless] (x : M) {f : E' → E}
     {L : E' →L[𝕜] E} (hf0 : f 0 = 0) (hf : HasFDerivAt f L 0) :
     HasMFDerivAt 𝓘(𝕜, E') I (fun v ↦ (extChartAt I x).symm (extChartAt I x x + f v)) 0 L := by
@@ -169,16 +178,17 @@ theorem hasMFDerivAt_extChartAt_symm_add_of_hasFDerivAt [I.Boundaryless] (x : M)
   rw [show extChartAt I x x = extChartAt I x x + f 0 by rw [hf0, add_zero]] at hc
   exact (hc.comp 0 (hf.const_add _).hasMFDerivAt).congr_mfderiv (ContinuousLinearMap.id_comp L)
 
-/-- Without boundary, the slice `v ↦ φ⁻¹(φ x + L v)` through `x` in the direction of `L`, in the
-preferred extended chart `φ` at `x`, has derivative `L` at `0`. -/
+/-- Without boundary, the slice $`v \mapsto \varphi^{-1}(\varphi x + L v)` through {lean}`x` in the
+direction of {lean}`L`, in the preferred extended chart $`\varphi` at {lean}`x`, has derivative
+{lean}`L` at $`0`. -/
 theorem hasMFDerivAt_extChartAt_symm_add [I.Boundaryless] (x : M) (L : E' →L[𝕜] E) :
     HasMFDerivAt 𝓘(𝕜, E') I (fun v ↦ (extChartAt I x).symm (extChartAt I x x + L v)) 0 L :=
   hasMFDerivAt_extChartAt_symm_add_of_hasFDerivAt x (map_zero L) L.hasFDerivAt
 
-/-- The slice `z ↦ φ⁻¹(c + (z + g z))` around a point `c` of the model space, such as `φ x`, in the
-preferred extended chart `φ` at `x`, along the graph of a map `g` valued in the kernel of a
-projection `Q`, is injective on a set `D` of points of the range of `Q` on which `c + (z + g z)`
-lies in the chart target. -/
+/-- The slice $`z \mapsto \varphi^{-1}(c + (z + g z))` around a point {lean}`c` of the model space,
+such as $`\varphi x`, in the preferred extended chart $`\varphi` at {lean}`x`, along the graph of a
+map {lean}`g` valued in the kernel of a projection {lean}`Q`, is injective on a set {lean}`D` of
+points of the range of {lean}`Q` on which `c + (z + g z)` lies in the chart target. -/
 theorem injOn_extChartAt_symm_add_add {x : M} {c : E} {Q : E →L[𝕜] E} (hQ : IsIdempotentElem Q)
     {g : E → E} (hQg : ∀ z, Q (g z) = 0) {D : Set E} (hD : D ⊆ Set.range Q)
     (hDt : ∀ z ∈ D, c + (z + g z) ∈ (extChartAt I x).target) :
@@ -192,9 +202,10 @@ theorem injOn_extChartAt_symm_add_add {x : M} {c : E} {Q : E →L[𝕜] E} (hQ :
       (ContinuousLinearMap.IsIdempotentElem.toLinearMap hQ)).1 (LinearMap.mem_range_self _ z)
   simpa only [map_add, hQg, add_zero, hQQ] using h
 
-/-- Where the slice `z ↦ φ⁻¹(φ x + (z + g z))` through `x`, in the preferred extended chart `φ` at
-`x`, along the graph of a map `g` valued in the kernel of a projection `Q`, lands in the chart
-target, `Q` reads its parameter `z ∈ range Q` back from the chart. -/
+/-- Where the slice $`z \mapsto \varphi^{-1}(\varphi x + (z + g z))` through {lean}`x`, in the
+preferred extended chart $`\varphi` at {lean}`x`, along the graph of a map {lean}`g` valued in the
+kernel of a projection {lean}`Q`, lands in the chart target, {lean}`Q` reads its parameter
+`z ∈ range Q` back from the chart. -/
 theorem apply_extChartAt_extChartAt_symm_add_add_sub {x : M} {Q : E →L[𝕜] E}
     (hQ : IsIdempotentElem Q) {g : E → E} (hQg : ∀ z, Q (g z) = 0) {z : E} (hz : z ∈ Set.range Q)
     (ht : extChartAt I x x + (z + g z) ∈ (extChartAt I x).target) :
@@ -204,11 +215,12 @@ theorem apply_extChartAt_extChartAt_symm_add_add_sub {x : M} {Q : E →L[𝕜] E
   exact (LinearMap.IsIdempotentElem.mem_range_iff
     (ContinuousLinearMap.IsIdempotentElem.toLinearMap hQ)).1 (LinearMap.mem_range.2 hz)
 
-/-- Without boundary, the slice `z ↦ φ⁻¹(φ x + (z + g z))` through `x`, in the preferred extended
-chart `φ` at `x`, along the graph of a map `g` valued in the kernel of a projection `Q`, read as a
-map on the range of `Q`, is an immersion at every point `z` at which `g` is differentiable and
-`φ x + (z + g z)` lies in the chart target. Its differential in the chart is `w ↦ w + dg_z w`,
-which is injective because `Q` maps it back to `w`. -/
+/-- Without boundary, the slice $`z \mapsto \varphi^{-1}(\varphi x + (z + g z))` through {lean}`x`,
+in the preferred extended chart $`\varphi` at {lean}`x`, along the graph of a map {lean}`g` valued
+in the kernel of a projection {lean}`Q`, read as a map on the range of {lean}`Q`, is an immersion at
+every point {lean}`z` at which {lean}`g` is differentiable and $`\varphi x + (z + g z)` lies in the
+chart target. Its differential in the chart is $`w \mapsto w + dg_z w`, which is injective because
+{lean}`Q` maps it back to $`w`. -/
 theorem isDiffImmersionAt_extChartAt_symm_add_add [I.Boundaryless] [IsManifold I 1 M]
     [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E] {x : M} {Q : E →L[𝕜] E} (hQ : IsIdempotentElem Q)
     {g : E → E} (hQg : ∀ z, Q (g z) = 0) {z : Q.range} (hg : DifferentiableAt 𝕜 g z)

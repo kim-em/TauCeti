@@ -12,6 +12,8 @@ import TauCeti.Topology.Compactness.Compact
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Smooth fixed-endpoint variations from localized first jets
 

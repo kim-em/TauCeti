@@ -7,18 +7,22 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.Instances.Icc.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A rectangle in the plane
 
-For `a < b` and `c < d`, the rectangle `[a, b] × [c, d]`, a manifold with corners, sits in the
-plane `ℝ × ℝ` through the inclusion `TauCeti.valIccProd`, which is smooth
-(`TauCeti.contMDiff_valIccProd`). The nearest point projection `TauCeti.projIccProd` of the plane
-onto the rectangle is a left inverse of the inclusion (`TauCeti.projIccProd_valIccProd`) and a
-right inverse on the rectangle (`TauCeti.valIccProd_projIccProd`). It is continuous
-(`TauCeti.continuous_projIccProd`), smooth on the rectangle (`TauCeti.contMDiffOn_projIccProd`),
-and maps every point off the open rectangle to the boundary of the rectangle
-(`TauCeti.projIccProd_mem_boundary`).
+For $`a < b` and $`c < d`, the rectangle $`[a, b] \times [c, d]`, a manifold with corners, sits in
+the plane $`\mathbb{R} \times \mathbb{R}` through the inclusion {forward}`TauCeti.valIccProd`, which
+is smooth ({forward}`TauCeti.contMDiff_valIccProd`). The nearest point projection
+{forward}`TauCeti.projIccProd` of the plane onto the rectangle is a left inverse of the inclusion
+({forward}`TauCeti.projIccProd_valIccProd`) and a right inverse on the rectangle
+({forward}`TauCeti.valIccProd_projIccProd`). It is continuous
+({forward}`TauCeti.continuous_projIccProd`), smooth on the rectangle
+({forward}`TauCeti.contMDiffOn_projIccProd`), and maps every point off the open rectangle to the
+boundary of the rectangle ({forward}`TauCeti.projIccProd_mem_boundary`).
 -/
 
 public section
@@ -32,7 +36,7 @@ namespace TauCeti
 
 variable {a b c d : ℝ}
 
-/-- The inclusion of the rectangle `[a, b] × [c, d]` into the plane. -/
+/-- The inclusion of the rectangle $`[a, b] \times [c, d]` into the plane. -/
 def valIccProd (p : Icc a b × Icc c d) : ℝ × ℝ :=
   ((p.1 : ℝ), (p.2 : ℝ))
 
@@ -50,25 +54,26 @@ theorem fst_valIccProd (p : Icc a b × Icc c d) : (valIccProd p).1 = p.1 :=
 theorem snd_valIccProd (p : Icc a b × Icc c d) : (valIccProd p).2 = p.2 :=
   (rfl)
 
-/-- The inclusion of the rectangle lands in the rectangle `Icc a b ×ˢ Icc c d` of the plane. -/
+/-- The inclusion of the rectangle lands in the rectangle {lean}`Icc a b ×ˢ Icc c d` of the plane.
+-/
 theorem valIccProd_mem (p : Icc a b × Icc c d) : valIccProd p ∈ Icc a b ×ˢ Icc c d :=
   ⟨p.1.property, p.2.property⟩
 
 variable [Fact (a < b)] [Fact (c < d)]
 
-/-- The nearest point projection of the plane onto the rectangle `[a, b] × [c, d]`. -/
+/-- The nearest point projection of the plane onto the rectangle $`[a, b] \times [c, d]`. -/
 def projIccProd (z : ℝ × ℝ) : Icc a b × Icc c d :=
   (projIcc a b (Fact.out : a < b).le z.1, projIcc c d (Fact.out : c < d).le z.2)
 
 /-- The first coordinate of the nearest point projection onto the rectangle is the nearest point
-projection of the first coordinate onto `[a, b]`. -/
+projection of the first coordinate onto $`[a, b]`. -/
 @[simp]
 theorem fst_projIccProd (z : ℝ × ℝ) :
     (projIccProd (a := a) (b := b) (c := c) (d := d) z).1 = projIcc a b (Fact.out : a < b).le z.1 :=
   (rfl)
 
 /-- The second coordinate of the nearest point projection onto the rectangle is the nearest point
-projection of the second coordinate onto `[c, d]`. -/
+projection of the second coordinate onto $`[c, d]`. -/
 @[simp]
 theorem snd_projIccProd (z : ℝ × ℝ) :
     (projIccProd (a := a) (b := b) (c := c) (d := d) z).2 = projIcc c d (Fact.out : c < d).le z.2 :=

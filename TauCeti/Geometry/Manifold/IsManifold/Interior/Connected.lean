@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Analysis.Convex.Topology
 public import TauCeti.Geometry.Manifold.IsManifold.Interior.Boundary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preconnectedness of the manifold interior
 
-The intrinsic interior of a preconnected `C^n` manifold with `n ≠ 0` is preconnected,
+The intrinsic interior of a preconnected $`C^n` manifold with $`n \ne 0` is preconnected,
 including manifolds with boundary or corners.
 This transfers preconnectedness to the open interior, where results for boundaryless manifolds
 can be applied.
 
 ## Main results
 
-* `ModelWithCorners.isPreconnected_interior`: the interior of a preconnected `C^n` manifold with
-  `n ≠ 0` is preconnected.
-* `ModelWithCorners.isPreconnected_interior_of_chart`: more generally, the interior of a
+* {forward}`ModelWithCorners.isPreconnected_interior`: the interior of a preconnected $`C^n`
+  manifold with $`n \ne 0` is preconnected.
+* {forward}`ModelWithCorners.isPreconnected_interior_of_chart`: more generally, the interior of a
   preconnected charted space is preconnected as soon as every extended preferred chart detects
   interior points.
 -/
@@ -68,8 +71,8 @@ private theorem exists_nhds_isPreconnected_inter_interior_of_chart
   exact ((convex_ball (e x) r).inter I.convex_range.interior).isPreconnected.image _
     ((continuousOn_extChartAt_symm x).mono hT)
 
-/-- The interior of a preconnected charted space is preconnected when every extended preferred
-chart detects interior points: it reads a point of its source in the interior of the range of `I`
+/-- The interior of a preconnected charted space is preconnected when every extended preferred chart
+detects interior points: it reads a point of its source in the interior of the range of {lean}`I`
 exactly when that point is an interior point. -/
 theorem isPreconnected_interior_of_chart
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]
@@ -101,7 +104,7 @@ theorem isPreconnected_interior_of_chart
     hconn u v hu hv (inter_subset_right.trans hcover) ⟨y, ⟨hyU, hyI⟩, hyu⟩ ⟨z, ⟨hzU, hzI⟩, hzv⟩
   exact ⟨w, hw.2, hwuv⟩
 
-/-- The intrinsic interior of a preconnected `C^n` manifold with `n ≠ 0`, possibly with
+/-- The intrinsic interior of a preconnected $`C^n` manifold with $`n \ne 0`, possibly with
 boundary or corners, is preconnected. -/
 theorem isPreconnected_interior
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]

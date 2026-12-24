@@ -14,32 +14,35 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Triple.Biholomorphism
 import TauCeti.Geometry.Manifold.MFDeriv.Pi
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinitesimal Möbius action on the sphere
 
-Differentiating the actual analytic PSL action gives all holomorphic vector fields on the
-sphere. The derivative of the ordered triple orbit biholomorphism gives injectivity, and the
-source and target both have complex dimension three. The fundamental fields of the left action
-satisfy the usual opposite-bracket identity, and the equivalence commutes with the native
-sphere–projective line biholomorphism. Under `OnePoint.holomorphicVectorFieldsEquiv` the affine
-polynomial is `a + b z + c z²`, where `a`, `b` and `c` are the coefficients of degrees zero,
-one and two. Its inverted-frame coefficient is `-(a w² + b w + c)`, including at infinity.
+Differentiating the actual analytic PSL action gives all holomorphic vector fields on the sphere.
+The derivative of the ordered triple orbit biholomorphism gives injectivity, and the source and
+target both have complex dimension three. The fundamental fields of the left action satisfy the
+usual opposite-bracket identity, and the equivalence commutes with the native sphere–projective line
+biholomorphism. Under {name}`OnePoint.holomorphicVectorFieldsEquiv` the affine polynomial is
+$`a + b z + c z^2`, where $`a`, $`b` and $`c` are the coefficients of degrees zero, one and two. Its
+inverted-frame coefficient is $`-(a w^2 + b w + c)`, including at infinity.
 
 ## Main declarations
 
-- `OnePoint.pslLieEquivHolomorphicVectorFields`: the equivalence from the actual infinitesimal
-  projective special linear action to the holomorphic tangent fields.
-- `OnePoint.mlieBracket_pslLieEquivHolomorphicVectorFields`:
+- {forward}`OnePoint.pslLieEquivHolomorphicVectorFields`: the equivalence from the actual
+  infinitesimal projective special linear action to the holomorphic tangent fields.
+- {forward}`OnePoint.mlieBracket_pslLieEquivHolomorphicVectorFields`:
   the opposite-bracket law of the left action.
-- `OnePoint.mfderiv_diffeomorphProjectivization_pslLieEquivHolomorphicVectorFields`:
+- {forward}`OnePoint.mfderiv_diffeomorphProjectivization_pslLieEquivHolomorphicVectorFields`:
   compatibility with the infinitesimal action on the complex projective line.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §§1.5 and 2.
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in Mathematics
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in Mathematics
   218, Springer, 2013, Chapter 20.
 -/
 

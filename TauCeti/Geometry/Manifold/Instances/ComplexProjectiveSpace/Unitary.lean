@@ -11,37 +11,44 @@ public import TauCeti.Topology.ComplexProjectiveSpace.Homogeneous
 public import TauCeti.Geometry.Manifold.Instances.Unitary.Sphere.Action
 import TauCeti.Geometry.Diffeomorphism.Sphere
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitary symmetries of the Fubini–Study form
 
-A unitary matrix `A ∈ U(n + 1)` acts on complex projective space `CPⁿ` by `A • [x] = [A x]`
-(`TauCeti.ComplexProjectiveSpace.smul_mk`). This file shows that it acts by symplectomorphisms of
-the Fubini–Study form `ω_FS` (`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`).
+A unitary matrix $`A \in U(n + 1)` acts on complex projective space $`CP^n` by
+$`A \cdot [x] = [A x]` ({name}`TauCeti.ComplexProjectiveSpace.smul_mk`). This file shows that it
+acts by symplectomorphisms of the Fubini–Study form $`\omega_{FS}`
+({name}`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`).
 
-* **Smoothness.** The action of `A` on the unit sphere `S²ⁿ⁺¹ ⊂ ℂⁿ⁺¹` is the restriction of a
-  linear isometry, hence smooth, and the Hopf projection `mk : S²ⁿ⁺¹ → CPⁿ` is a surjective
-  submersion intertwining the two actions. So `x ↦ A • x` is smooth on `CPⁿ`
-  (`TauCeti.ComplexProjectiveSpace.instContMDiffConstSMulUnitaryGroup`). In the same way, the
-  action of the Lie group `U(n + 1)` on `S²ⁿ⁺¹` is jointly smooth
-  (`Matrix.UnitaryGroup.instContMDiffSMulUnitSphere`), and `id × mk` is a surjective submersion, so
-  `(A, x) ↦ A • x` is jointly smooth on `U(n + 1) × CPⁿ`
-  (`TauCeti.ComplexProjectiveSpace.instContMDiffSMulUnitaryGroup`).
-* **Invariance of `ω_FS`.** The form `ω_FS` is determined by its pullback `π⁻¹ Im ⟪·, ·⟫_ℂ` to
-  the sphere (`TauCeti.ComplexProjectiveSpace.eq_fubiniStudyForm_iff`), and a unitary map
-  preserves `Im ⟪·, ·⟫_ℂ`. Hence `A^* ω_FS = ω_FS`
-  (`TauCeti.ComplexProjectiveSpace.mpullback_smul_fubiniStudyForm`).
-* **Areas of sphere classes.** By the naturality of the integral over spheres, the Fubini–Study
-  area of a class of `π₂(CPⁿ, x)` equals that of its image under `A` in `π₂(CPⁿ, A • x)`
-  (`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_homotopyGroupMap_smul`). Since
-  `U(n + 1)` acts transitively on `CPⁿ`, this compares the areas of sphere classes at any two base
-  points.
+* *Smoothness.* The action of $`A` on the unit sphere $`S^{2n+1} \subset \mathbb{C}^{n+1}` is the
+  restriction of a linear isometry, hence smooth, and the Hopf projection
+  $`\operatorname{mk} : S^{2n+1} \to CP^n` is a surjective submersion intertwining the two actions.
+  So $`x \mapsto A \cdot x` is smooth on $`CP^n`
+  ({forward}`TauCeti.ComplexProjectiveSpace.instContMDiffConstSMulUnitaryGroup`). In the same way,
+  the action of the Lie group $`U(n + 1)` on $`S^{2n+1}` is jointly smooth
+  ({name}`Matrix.UnitaryGroup.instContMDiffSMulUnitSphere`), and $`id \times mk` is a surjective
+  submersion, so $`(A, x) \mapsto A \cdot x` is jointly smooth on $`U(n + 1) \times CP^n`
+  ({forward}`TauCeti.ComplexProjectiveSpace.instContMDiffSMulUnitaryGroup`).
+* *Invariance of $`\omega_{FS}`.* The form $`\omega_{FS}` is determined by its pullback
+  $`\pi^{-1} \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the sphere
+  ({name}`TauCeti.ComplexProjectiveSpace.eq_fubiniStudyForm_iff`), and a unitary map preserves
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`. Hence
+  $`A^* \omega_{FS} = \omega_{FS}`
+  ({forward}`TauCeti.ComplexProjectiveSpace.mpullback_smul_fubiniStudyForm`).
+* *Areas of sphere classes.* By the naturality of the integral over spheres, the Fubini–Study area
+  of a class of $`\pi_2(CP^n, x)` equals that of its image under $`A` in $`\pi_2(CP^n, A \cdot x)`
+  ({forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_homotopyGroupMap_smul`).
+  Since $`U(n + 1)` acts transitively on $`CP^n`, this compares the areas of sphere classes at any
+  two base points.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 23 (symplectic reduction, with `CPⁿ` as the reduction of `ℂⁿ⁺¹` by the
-  diagonal circle).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 23 (symplectic reduction, with $`CP^n` as the reduction of
+  $`\mathbb{C}^{n+1}` by the diagonal circle).
 -/
 
 public section
@@ -55,8 +62,8 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ} (A : unitaryGroup (Fin (n + 1)) ℂ)
 
-/-- **Unitary matrices act smoothly on `CPⁿ`**: for every unitary `A ∈ U(n + 1)`, the map
-`x ↦ A • x` of `CPⁿ` is smooth of every order. -/
+/-- *Unitary matrices act smoothly on $`CP^n`*: for every unitary $`A \in U(n + 1)`, the map
+$`x \mapsto A \cdot x` of $`CP^n` is smooth of every order. -/
 instance instContMDiffConstSMulUnitaryGroup {r : ℕ∞ω} :
     ContMDiffConstSMul 𝓘(ℝ, Fin n → ℂ) r (unitaryGroup (Fin (n + 1)) ℂ)
       (ComplexProjectiveSpace n) :=
@@ -68,8 +75,8 @@ section LieGroup
 
 attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
-/-- **The Lie group `U(n + 1)` acts smoothly on `CPⁿ`**: the action `(A, x) ↦ A • x` is jointly
-smooth for the Lie group structure of `U(n + 1)`. -/
+/-- *The Lie group $`U(n + 1)` acts smoothly on $`CP^n`*: the action $`(A, x) \mapsto A \cdot x` is
+jointly smooth for the Lie group structure of $`U(n + 1)`. -/
 instance instContMDiffSMulUnitaryGroup {k : ℕ∞ω} [ENat.LEInfty k] :
     ContMDiffSMul (Unitary.model (Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)) 𝓘(ℝ, Fin n → ℂ) k
       (unitaryGroup (Fin (n + 1)) ℂ) (ComplexProjectiveSpace n) where
@@ -84,8 +91,8 @@ instance instContMDiffSMulUnitaryGroup {k : ℕ∞ω} [ENat.LEInfty k] :
 
 end LieGroup
 
-/-- **Unitary matrices are symplectomorphisms of `CPⁿ`**: the pullback of the Fubini–Study form
-along `x ↦ A • x` is the Fubini–Study form. -/
+/-- *Unitary matrices are symplectomorphisms of $`CP^n`*: the pullback of the Fubini–Study form
+along $`x \mapsto A \cdot x` is the Fubini–Study form. -/
 @[simp]
 theorem mpullback_smul_fubiniStudyForm :
     SmoothForm.mpullback (A • ·) (contMDiff_const_smul A) (fubiniStudyForm n) =
@@ -100,9 +107,9 @@ theorem mpullback_smul_fubiniStudyForm :
       ((g.toContinuousLinearEquiv : EuclideanSpace ℂ (Fin (n + 1)) →L[ℂ] _).restrictScalars ℝ)
       (fun u w ↦ by simp) (LinearIsometryEquiv.coe_smul_unitSphere g)]
 
-/-- **Unitary matrices preserve the Fubini–Study areas of sphere classes.** The image under
-`x ↦ A • x` of a class of `π₂(CPⁿ, x)`, a class of `π₂(CPⁿ, y)` for `y = A • x`, has the same
-Fubini–Study area as the class itself. -/
+/-- *Unitary matrices preserve the Fubini–Study areas of sphere classes.* The image under
+$`x \mapsto A \cdot x` of a class of $`\pi_2(CP^n, x)`, a class of $`\pi_2(CP^n, y)` for
+$`y = A \cdot x`, has the same Fubini–Study area as the class itself. -/
 @[simp]
 theorem sphereIntegral_fubiniStudyForm_homotopyGroupMap_smul {x y : ComplexProjectiveSpace n}
     (h : A • x = y) (a : π_ 2 (ComplexProjectiveSpace n) x) :

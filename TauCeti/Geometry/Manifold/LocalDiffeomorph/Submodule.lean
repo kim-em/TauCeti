@@ -17,6 +17,9 @@ import Mathlib.Geometry.Manifold.Algebra.LieGroup
 
 -- Access the witness of the local-diffeomorphism predicate, as in LocalDiffeomorph.Basic.
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local charts in affine subspaces
@@ -29,12 +32,12 @@ inside the specified smoothness neighborhood. The regularity is at least one.
 
 ## Main results
 
-* `ContMDiffOn.exists_plaque_chart`: a partial diffeomorphism into an affine direction
+* {forward}`ContMDiffOn.exists_plaque_chart`: a partial diffeomorphism into an affine direction
   subspace with the prescribed ambient map.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19,
   Proposition 19.16 (Local Structure of Integral Manifolds), p. 500, for the real local-slice
   statement.
 -/
@@ -55,7 +58,7 @@ variable {H : Type*} [TopologicalSpace H] {J : ModelWithCorners 𝕜 F H}
   {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
   {n : ℕ∞ω} [IsManifold J n N] {f : N → E} {x : N} {s : Set N}
 
-/-- Around an interior source point, a `C^n` map, for `1 ≤ n`, locally contained in a
+/-- Around an interior source point, a $`C^n` map, for $`1 \le n`, locally contained in a
 finite-dimensional affine subspace has a partial diffeomorphism into the direction subspace,
 provided its differential at that point is injective with range equal to that direction.
 The chart is centered at zero, lies inside the given smoothness neighborhood, and identifies

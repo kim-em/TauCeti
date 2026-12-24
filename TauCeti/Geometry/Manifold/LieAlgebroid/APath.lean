@@ -9,53 +9,58 @@ public import TauCeti.Geometry.Manifold.LieAlgebroid.Tangent
 public import TauCeti.Geometry.Manifold.MFDeriv.Curve.Lift
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `A`-paths of a Lie algebroid
+# $`A`-paths of a Lie algebroid
 
-An `A`-path of a Lie algebroid `A → M` with anchor `ρ` is a `C¹` path `a` in the total space of
-`A`, parametrised by the unit interval `[0, 1]`, whose anchor is the velocity of its base path
-`γ = π ∘ a`: `ρ(a(t)) = γ'(t)`. Velocities are taken within `[0, 1]`, so they are one-sided at the
-endpoints. `A`-paths are the algebroid counterparts of paths in the source fibres of a Lie
-groupoid, and their homotopy classes form the Weinstein groupoid of `A`.
+An $`A`-path of a Lie algebroid $`A \to M` with anchor $`\rho` is a $`C^1` path $`a` in the total
+space of $`A`, parametrised by the unit interval $`[0, 1]`, whose anchor is the velocity of its base
+path $`\gamma = \pi \circ a`: $`\rho(a(t)) = \gamma'(t)`. Velocities are taken within $`[0, 1]`, so
+they are one-sided at the endpoints. $`A`-paths are the algebroid counterparts of paths in the
+source fibres of a Lie groupoid, and their homotopy classes form the Weinstein groupoid of $`A`.
 
-The base path of an `A`-path is `C²` (`TauCeti.LieAlgebroid.IsAPath.contMDiffOn_proj`): it is
-`C¹`, and its velocity `ρ(a(t))` is a `C¹` path in the tangent bundle. Thus the anchor carries
-`A`-paths to `A`-paths of the tangent algebroid (`TauCeti.LieAlgebroid.IsAPath.anchor`). For the
-tangent algebroid the anchor is the identity, so its `A`-paths are exactly the velocity lifts of
-`C²` paths (`TauCeti.LieAlgebroid.isAPath_tangent_iff` and
-`TauCeti.LieAlgebroid.isAPath_curveVelocityLiftWithin_iff`).
+The base path of an $`A`-path is $`C^2` ({forward}`TauCeti.LieAlgebroid.IsAPath.contMDiffOn_proj`):
+it is $`C^1`, and its velocity $`\rho(a(t))` is a $`C^1` path in the tangent bundle. Thus the anchor
+carries $`A`-paths to $`A`-paths of the tangent algebroid
+({forward}`TauCeti.LieAlgebroid.IsAPath.anchor`). For the tangent algebroid the anchor is the
+identity, so its $`A`-paths are exactly the velocity lifts of $`C^2` paths
+({forward}`TauCeti.LieAlgebroid.isAPath_tangent_iff` and
+{forward}`TauCeti.LieAlgebroid.isAPath_curveVelocityLiftWithin_iff`).
 
 ## Main definitions
 
-* `TauCeti.LieAlgebroid.IsAPath A a`: the path `a : ℝ → TotalSpace F V` is an `A`-path on
-  `[0, 1]`.
+* {forward}`TauCeti.LieAlgebroid.IsAPath` applied to $`A` and $`a`: the path
+  {forward_lean (ns := TauCeti.LieAlgebroid)}`(a : ℝ → Bundle.TotalSpace F V)` is an $`A`-path on
+  $`[0, 1]`.
 
 ## Main results
 
-* `TauCeti.LieAlgebroid.isAPath_iff_curveVelocityLiftWithin_eqOn`: a `C¹` path is an `A`-path
-  exactly when the velocity lift of its base path is its anchor on `[0, 1]`; only values on
-  `[0, 1]` matter (`TauCeti.LieAlgebroid.isAPath_congr`).
-* `TauCeti.LieAlgebroid.isAPath_const_iff`: a constant path is an `A`-path exactly when its value
-  lies in the kernel of the anchor; in particular the constant zero path at a point is one
-  (`TauCeti.LieAlgebroid.isAPath_zero`).
-* `TauCeti.LieAlgebroid.IsAPath.contMDiffOn_proj`: the base path of an `A`-path is `C²`.
-* `TauCeti.LieAlgebroid.IsAPath.reparam`: reparametrising by a `C²` self-map `φ` of `[0, 1]`,
-  `t ↦ φ'(t) • a(φ(t))`, gives an `A`-path; in particular the reversal `t ↦ -a(1 - t)` is one
-  (`TauCeti.LieAlgebroid.IsAPath.reverse`).
-* `TauCeti.LieAlgebroid.IsAPath.anchor`: the anchor of an `A`-path is an `A`-path of the tangent
-  algebroid.
-* `TauCeti.LieAlgebroid.isAPath_tangent_iff`: the `A`-paths of the tangent algebroid are the paths
-  of tangent vectors with `C²` base path which agree on `[0, 1]` with the velocity lifts of their
-  base paths.
-* `TauCeti.LieAlgebroid.isAPath_curveVelocityLiftWithin_iff`: the velocity lift of a path is an
-  `A`-path of the tangent algebroid exactly when the path is `C²`.
+* {forward}`TauCeti.LieAlgebroid.isAPath_iff_curveVelocityLiftWithin_eqOn`: a $`C^1` path is an
+  $`A`-path exactly when the velocity lift of its base path is its anchor on $`[0, 1]`; only values
+  on $`[0, 1]` matter ({forward}`TauCeti.LieAlgebroid.isAPath_congr`).
+* {forward}`TauCeti.LieAlgebroid.isAPath_const_iff`: a constant path is an $`A`-path exactly when
+  its value lies in the kernel of the anchor; in particular the constant zero path at a point is one
+  ({forward}`TauCeti.LieAlgebroid.isAPath_zero`).
+* {forward}`TauCeti.LieAlgebroid.IsAPath.contMDiffOn_proj`: the base path of an $`A`-path is $`C^2`.
+* {forward}`TauCeti.LieAlgebroid.IsAPath.reparam`: reparametrising by a $`C^2` self-map $`\varphi`
+  of $`[0, 1]`, $`t \mapsto \varphi'(t) \cdot a(\varphi(t))`, gives an $`A`-path; in particular the
+  reversal $`t \mapsto -a(1 - t)` is one ({forward}`TauCeti.LieAlgebroid.IsAPath.reverse`).
+* {forward}`TauCeti.LieAlgebroid.IsAPath.anchor`: the anchor of an $`A`-path is an $`A`-path of the
+  tangent algebroid.
+* {forward}`TauCeti.LieAlgebroid.isAPath_tangent_iff`: the $`A`-paths of the tangent algebroid are
+  the paths of tangent vectors with $`C^2` base path which agree on $`[0, 1]` with the velocity
+  lifts of their base paths.
+* {forward}`TauCeti.LieAlgebroid.isAPath_curveVelocityLiftWithin_iff`: the velocity lift of a path
+  is an $`A`-path of the tangent algebroid exactly when the path is $`C^2`.
 
 ## References
 
-* M. Crainic and R. L. Fernandes, *Integrability of Lie brackets*, Annals of Mathematics 157
+* M. Crainic and R. L. Fernandes, _Integrability of Lie brackets_, Annals of Mathematics 157
   (2003), 575–620, Section 1.1.
-* M. Crainic and R. L. Fernandes, *Lectures on integrability of Lie brackets*, Geom. Topol.
+* M. Crainic and R. L. Fernandes, _Lectures on integrability of Lie brackets_, Geom. Topol.
   Monogr. 17 (2011), 1–107, Section 2.
 -/
 
@@ -78,27 +83,27 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
   (A : LieAlgebroid I F V)
 
-/-- An **`A`-path** of a Lie algebroid `A`: a `C¹` path `a` in the total space of `A` on the unit
-interval `[0, 1]` such that the anchor of `a t` is the velocity at `t` of the base path
-`s ↦ (a s).proj`. The velocity is taken within `[0, 1]`, so it is one-sided at the endpoints.
-Values of `a` outside `[0, 1]` are irrelevant. -/
+/-- An *{lean}`A`-path* of a Lie algebroid {lean}`A`: a $`C^1` path {lean}`a` in the total space of
+{lean}`A` on the unit interval $`[0, 1]` such that the anchor of $`a(t)` is the velocity at $`t` of
+the base path {lean}`fun s ↦ (a s).proj`. The velocity is taken within $`[0, 1]`, so it is one-sided
+at the endpoints. Values of {lean}`a` outside $`[0, 1]` are irrelevant. -/
 structure IsAPath (a : ℝ → TotalSpace F V) : Prop where
-  /-- The path is `C¹` on `[0, 1]`. -/
+  /-- The path is $`C^1` on $`[0, 1]`. -/
   contMDiffOn : ContMDiffOn 𝓘(ℝ) (I.prod 𝓘(ℝ, F)) 1 a (Icc 0 1)
   /-- The anchor of the path is the velocity of the base path. -/
   anchor_eq (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
     A.anchor (a t).proj (a t).snd =
       Manifold.curveVelocityWithin I (fun s ↦ (a s).proj) (Icc 0 1) t
 
-/-- A constant path is an `A`-path exactly when its value lies in the kernel of the anchor: its
-base path is constant, so has zero velocity. -/
+/-- A constant path is an {lean}`A`-path exactly when its value lies in the kernel of the anchor:
+its base path is constant, so has zero velocity. -/
 @[simp]
 theorem isAPath_const_iff (p : TotalSpace F V) :
     A.IsAPath (fun _ ↦ p) ↔ A.anchor p.proj p.snd = 0 :=
   ⟨fun ha ↦ by simpa using ha.anchor_eq 0 (left_mem_Icc.2 zero_le_one),
     fun h ↦ ⟨contMDiffOn_const, fun _ _ ↦ by rw [Manifold.curveVelocityWithin_const, h]⟩⟩
 
-/-- The constant path at the zero vector over a point is an `A`-path. -/
+/-- The constant path at the zero vector over a point is an {lean}`A`-path. -/
 theorem isAPath_zero (x : M) : A.IsAPath fun _ ↦ (⟨x, 0⟩ : TotalSpace F V) :=
   (A.isAPath_const_iff _).2 (map_zero _)
 
@@ -106,13 +111,13 @@ namespace IsAPath
 
 variable {A} {a : ℝ → TotalSpace F V}
 
-/-- The base path of an `A`-path is `C¹` on `[0, 1]`. This is the first step towards
-`TauCeti.LieAlgebroid.IsAPath.contMDiffOn_proj`. -/
+/-- The base path of an {lean}`A`-path is $`C^1` on $`[0, 1]`. This is the first step towards
+{forward}`TauCeti.LieAlgebroid.IsAPath.contMDiffOn_proj`. -/
 private theorem contMDiffOn_proj_one (ha : A.IsAPath a) :
     ContMDiffOn 𝓘(ℝ) I 1 (fun t ↦ (a t).proj) (Icc 0 1) :=
   (contMDiff_proj V).comp_contMDiffOn ha.contMDiffOn
 
-/-- The anchor of an `A`-path is a `C¹` path in the tangent bundle on `[0, 1]`. -/
+/-- The anchor of an {lean}`A`-path is a $`C^1` path in the tangent bundle on $`[0, 1]`. -/
 theorem contMDiffOn_anchor (ha : A.IsAPath a) :
     ContMDiffOn 𝓘(ℝ) (I.prod 𝓘(ℝ, E)) 1
       (fun t ↦ (⟨(a t).proj, A.anchor (a t).proj (a t).snd⟩ : TangentBundle I M)) (Icc 0 1) :=
@@ -120,14 +125,15 @@ theorem contMDiffOn_anchor (ha : A.IsAPath a) :
     ((A.anchor.contMDiff.of_le (by simp)).comp_contMDiffOn ha.contMDiffOn_proj_one)
     ha.contMDiffOn
 
-/-- On `[0, 1]` the velocity lift of the base path of an `A`-path is the anchor of the path. -/
+/-- On $`[0, 1]` the velocity lift of the base path of an {lean}`A`-path is the anchor of the path.
+-/
 theorem curveVelocityLiftWithin_eqOn (ha : A.IsAPath a) :
     EqOn (Manifold.curveVelocityLiftWithin I (fun t ↦ (a t).proj) (Icc 0 1))
       (fun t ↦ (⟨(a t).proj, A.anchor (a t).proj (a t).snd⟩ : TangentBundle I M)) (Icc 0 1) :=
   fun t ht ↦ by rw [Manifold.curveVelocityLiftWithin_apply, ← ha.anchor_eq t ht]
 
-/-- **The base path of an `A`-path is `C²`** on `[0, 1]`: it is `C¹`, and its velocity, the anchor
-of the path, is `C¹`. -/
+/-- *The base path of an {lean}`A`-path is $`C^2`* on $`[0, 1]`: it is $`C^1`, and its velocity, the
+anchor of the path, is $`C^1`. -/
 theorem contMDiffOn_proj (ha : A.IsAPath a) :
     ContMDiffOn 𝓘(ℝ) I 2 (fun t ↦ (a t).proj) (Icc 0 1) := by
   have : IsManifold I ((1 : ℕ) + 1) M := .of_le (n := ∞) (by simp)
@@ -138,8 +144,8 @@ theorem contMDiffOn_proj (ha : A.IsAPath a) :
 
 end IsAPath
 
-/-- A `C¹` path is an `A`-path exactly when, on `[0, 1]`, the velocity lift of its base path is
-its anchor. -/
+/-- A $`C^1` path is an {lean}`A`-path exactly when, on $`[0, 1]`, the velocity lift of its base
+path is its anchor. -/
 theorem isAPath_iff_curveVelocityLiftWithin_eqOn {a : ℝ → TotalSpace F V} :
     A.IsAPath a ↔ ContMDiffOn 𝓘(ℝ) (I.prod 𝓘(ℝ, F)) 1 a (Icc 0 1) ∧
       EqOn (Manifold.curveVelocityLiftWithin I (fun t ↦ (a t).proj) (Icc 0 1))
@@ -154,7 +160,7 @@ namespace IsAPath
 
 variable {A} {a b : ℝ → TotalSpace F V}
 
-/-- Being an `A`-path depends only on the values on `[0, 1]`. -/
+/-- Being an {lean}`A`-path depends only on the values on $`[0, 1]`. -/
 theorem congr (ha : A.IsAPath a) (hba : EqOn b a (Icc 0 1)) : A.IsAPath b := by
   have hab : EqOn a b (Icc 0 1) := hba.symm
   refine (isAPath_iff_curveVelocityLiftWithin_eqOn A).2 ⟨ha.contMDiffOn.congr hba, fun t ht ↦ ?_⟩
@@ -168,7 +174,7 @@ theorem congr (ha : A.IsAPath a) (hba : EqOn b a (Icc 0 1)) : A.IsAPath b := by
 
 end IsAPath
 
-/-- Being an `A`-path depends only on the values on `[0, 1]`. -/
+/-- Being an {lean}`A`-path depends only on the values on $`[0, 1]`. -/
 theorem isAPath_congr {a b : ℝ → TotalSpace F V} (hab : EqOn a b (Icc 0 1)) :
     A.IsAPath a ↔ A.IsAPath b :=
   ⟨fun ha ↦ ha.congr hab.symm, fun hb ↦ hb.congr hab⟩
@@ -177,8 +183,9 @@ namespace IsAPath
 
 variable {A} {a : ℝ → TotalSpace F V}
 
-/-- **Reparametrisation of `A`-paths.** If `φ` is `C²` on `[0, 1]` and maps `[0, 1]` into itself,
-then `t ↦ φ'(t) • a(φ(t))` is an `A`-path, where `φ'` is the derivative within `[0, 1]`. -/
+/-- *Reparametrisation of {lean}`A`-paths.* If {lean}`φ` is $`C^2` on $`[0, 1]` and maps $`[0, 1]`
+into itself, then $`t \mapsto \varphi'(t) \cdot a(\varphi(t))` is an {lean}`A`-path, where
+$`\varphi'` is the derivative within $`[0, 1]`. -/
 theorem reparam (ha : A.IsAPath a) {φ : ℝ → ℝ} (hφ : ContDiffOn ℝ 2 φ (Icc 0 1))
     (hmaps : MapsTo φ (Icc 0 1) (Icc 0 1)) :
     A.IsAPath fun t ↦
@@ -196,7 +203,7 @@ theorem reparam (ha : A.IsAPath a) {φ : ℝ → ℝ} (hφ : ContDiffOn ℝ 2 φ
     -- the anonymous constructor.
     exact hvel.symm
 
-/-- **Reversal of `A`-paths.** The path `t ↦ -a(1 - t)` is an `A`-path. -/
+/-- *Reversal of {lean}`A`-paths.* The path $`t \mapsto -a(1 - t)` is an {lean}`A`-path. -/
 theorem reverse (ha : A.IsAPath a) :
     A.IsAPath fun t ↦ (⟨(a (1 - t)).proj, -(a (1 - t)).snd⟩ : TotalSpace F V) := by
   have hφ : ContDiffOn ℝ 2 (fun t : ℝ ↦ 1 - t) (Icc 0 1) :=
@@ -215,8 +222,8 @@ section Tangent
 
 variable [CompleteSpace E]
 
-/-- **The velocity lift of a path is an `A`-path of the tangent algebroid exactly when the path is
-`C²`.** The velocity is taken within `[0, 1]`. -/
+/-- *The velocity lift of a path is an $`A`-path of the tangent algebroid exactly when the path is
+$`C^2`.* The velocity is taken within $`[0, 1]`. -/
 @[simp]
 theorem isAPath_curveVelocityLiftWithin_iff {γ : ℝ → M} :
     (tangent I M).IsAPath (Manifold.curveVelocityLiftWithin I γ (Icc 0 1)) ↔
@@ -227,8 +234,8 @@ theorem isAPath_curveVelocityLiftWithin_iff {γ : ℝ → M} :
         (uniqueDiffOn_Icc zero_lt_one).uniqueMDiffOn, fun _ _ ↦ by
           simp only [Manifold.curveVelocityLiftWithin_proj, tangent_anchor_apply]⟩⟩
 
-/-- The `A`-paths of the tangent algebroid are the paths of tangent vectors with `C²` base path
-which agree on `[0, 1]` with the velocity lifts of their base paths. -/
+/-- The $`A`-paths of the tangent algebroid are the paths of tangent vectors with $`C^2` base path
+which agree on $`[0, 1]` with the velocity lifts of their base paths. -/
 theorem isAPath_tangent_iff {a : ℝ → TangentBundle I M} :
     (tangent I M).IsAPath a ↔
       ContMDiffOn 𝓘(ℝ) I 2 (fun t ↦ (a t).proj) (Icc 0 1) ∧
@@ -237,8 +244,8 @@ theorem isAPath_tangent_iff {a : ℝ → TangentBundle I M} :
       simpa only [tangent_anchor_apply] using (ha.curveVelocityLiftWithin_eqOn ht).symm⟩,
     fun ⟨h₁, h₂⟩ ↦ (isAPath_curveVelocityLiftWithin_iff.2 h₁).congr h₂⟩
 
-/-- **The anchor carries `A`-paths to `A`-paths of the tangent algebroid**: the anchor of an
-`A`-path is the velocity lift of its base path. -/
+/-- *The anchor carries {lean}`A`-paths to {lean}`A`-paths of the tangent algebroid*: the anchor of
+an {lean}`A`-path is the velocity lift of its base path. -/
 theorem IsAPath.anchor {A : LieAlgebroid I F V} {a : ℝ → TotalSpace F V} (ha : A.IsAPath a) :
     (tangent I M).IsAPath fun t ↦
       (⟨(a t).proj, A.anchor (a t).proj (a t).snd⟩ : TangentBundle I M) :=

@@ -8,25 +8,28 @@ module
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Euclidean
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Existence
 public import TauCeti.Topology.Homotopy.LocallyEquiconnected.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact manifolds are locally equiconnected
 
-A compact Hausdorff boundaryless smooth manifold `M` embeds in a Euclidean space `ℝⁿ` (Whitney),
-and the embedding has a smooth retraction `r` on an open neighbourhood of its image (tubular
-neighbourhood theorem). So `M` is a neighbourhood retract of `ℝⁿ`, and nearby points `x, y ∈ M`
-are joined by the projection `t ↦ r ((1 - t) x + t y)` of the straight segment between them:
-`M` is locally equiconnected (`Manifold.locallyEquiconnectedSpace`).
+A compact Hausdorff boundaryless smooth manifold $`M` embeds in a Euclidean space $`\mathbb{R}^n`
+(Whitney), and the embedding has a smooth retraction $`r` on an open neighbourhood of its image
+(tubular neighbourhood theorem). So $`M` is a neighbourhood retract of $`\mathbb{R}^n`, and nearby
+points $`x, y \in M` are joined by the projection $`t \mapsto r ((1 - t) x + t y)` of the straight
+segment between them: $`M` is locally equiconnected ({forward}`Manifold.locallyEquiconnectedSpace`).
 
-Consequently every mapping space `C(K, M)` out of a compact, locally compact space `K` (which
-supplies the `LocallyCompactPair K M` hypothesis), for instance the free loop space of a closed
-manifold (`K = S¹`) and its subspace of contractible loops, is locally equiconnected,
-hence locally path-connected and semilocally simply connected
-(`TauCeti.Topology.Homotopy.LocallyEquiconnected.MappingSpace`).
+Consequently every mapping space $`C(K, M)` out of a compact, locally compact space $`K` (which
+supplies the {name}`LocallyCompactPair` $`K` $`M` hypothesis), for instance the free loop space of a
+closed manifold ($`K = S^1`) and its subspace of contractible loops, is locally equiconnected, hence
+locally path-connected and semilocally simply connected
+({module -checked}`TauCeti.Topology.Homotopy.LocallyEquiconnected.MappingSpace`).
 
 ## References
 
-* J. Dugundji, *Locally equiconnected spaces and absolute neighborhood retracts*, Fund. Math. 57
+* J. Dugundji, _Locally equiconnected spaces and absolute neighborhood retracts_, Fund. Math. 57
   (1965), 187–193.
 -/
 

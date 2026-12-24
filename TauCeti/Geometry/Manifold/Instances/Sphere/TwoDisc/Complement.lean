@@ -21,20 +21,21 @@ import TauCeti.Geometry.Manifold.Instances.Cylinder
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+
 /-!
 # Disc complements in spheres and standard cylinder coordinates
 
 Two smooth embeddings of the open unit ball specify two actual closed discs, by restricting each
-embedding to the closed ball of radius `1/2`. Their complement is an open submanifold of the native
-unit `n`-sphere. The radial collar keeps the supplied coordinate `((1 + s) / 2) • z`.
+embedding to the closed ball of radius $`1/2`. Their complement is an open submanifold of the native
+unit $`n`-sphere. The radial collar keeps the supplied coordinate $`((1 + s) / 2) \cdot z`.
 
-For the two small complementary stereographic discs, polar coordinates identify the complement
-with a unit sphere of dimension one less, times `(0,1)`. A smooth increasing change of time makes
-both original
-radial collars linear near the removed discs, for collar times below some `η ≤ 1/8`, with one
-common positive speed. This supplies the standard coordinates
-used by `exists_diffeomorph_twoDiscComplementOpens_prodIooOpens` for arbitrary supplied
-embeddings.
+For the two small complementary stereographic discs, polar coordinates identify the complement with
+a unit sphere of dimension one less, times $`(0,1)`. A smooth increasing change of time makes both
+original radial collars linear near the removed discs, for collar times below some $`\eta \le 1/8`,
+with one common positive speed. This supplies the standard coordinates used by
+{name (scope := "TauCeti.Geometry.Manifold.Instances.Sphere.TwoDisc.Cylinder")}`exists_diffeomorph_twoDiscComplementOpens_prodIooOpens`
+for arbitrary supplied embeddings.
 
 The standard two-disc complement, stereographic cylinder coordinates and radial collar
 comparison are adapted from
@@ -77,7 +78,7 @@ private theorem sphereStandardDisc_isEmbedding
   · exact (TauCeti.isOpenEmbedding_sphereBall v).isEmbedding
   · exact (TauCeti.isOpenEmbedding_neg_sphereBall_neg v).isEmbedding
 
-/-- Two antipodal stereographic embeddings of the open unit ball, scaled by `1/2`. -/
+/-- Two antipodal stereographic embeddings of the open unit ball, scaled by $`1/2`. -/
 def sphereStandardDisc (v : (sphere (0 : E) 1)) (i : Fin 2) :
   (TauCeti.SmoothEmbedding (𝓡 n) (𝓡 n) ∞ (TauCeti.unitBallOpens (EuclideanSpace ℝ (Fin n)))
   (sphere (0 : E) 1)) :=
@@ -182,7 +183,7 @@ private theorem range_half_smul_closedBall {X : Type*}
       rw [Metric.smul_image_closedBall (by norm_num : (1 / 2 : ℝ) ≠ 0)]
       norm_num
 
-/-- The standard supplied discs remove the two stereographic closed radius-`1/4` balls. -/
+/-- The standard supplied discs remove the two stereographic closed radius-$`1/4` balls. -/
 theorem coe_twoDiscComplementOpens_sphereStandardDisc
     (v : sphere (0 : E) 1) :
     (twoDiscComplementOpens (sphereStandardDisc (n := n) v) :
@@ -601,7 +602,7 @@ private theorem standardCollar_one_eq_canonicalCylinder
   apply Subtype.ext
   rw [canonicalCylinder_upper, sphereStandardDisc_discCollarPoint, coe_smallCollarToUnit]
 
-/-- Separate compactly supported corrections realize the exponential germs at `0` and `1`. -/
+/-- Separate compactly supported corrections realize the exponential germs at $`0` and $`1`. -/
 private theorem exists_diffeomorphs_eventuallyEq_exp_at_zero_one {c : ℝ} (hc : c ≠ 0) :
     ∃ Ψ₀ Ψ₁ : ℝ ≃ₘ^∞⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ,
       (Ψ₀ =ᶠ[𝓝 (0 : ℝ)] fun t ↦ (Real.exp (c * t) - 1) / c) ∧
@@ -638,7 +639,7 @@ private theorem exists_diffeomorphs_eventuallyEq_exp_at_zero_one {c : ℝ} (hc :
   exact ⟨Ψ₀, Ψ₁, hΨ₀, fun x hx ↦ hfix₀ (fun hxK ↦ hx (hK₀ hxK)),
     hΨ₁, fun x hx ↦ hfix₁ (fun hxK ↦ hx (hK₁ hxK))⟩
 
-/-- A real diffeomorphism fixing `0` and `1` realizes both endpoint exponential germs. -/
+/-- A real diffeomorphism fixing $`0` and $`1` realizes both endpoint exponential germs. -/
 private theorem exists_diffeomorph_eventuallyEq_exp_at_zero_one {c : ℝ} (hc : c ≠ 0) :
     ∃ Ψ : ℝ ≃ₘ^∞⟮𝓘(ℝ), 𝓘(ℝ)⟯ ℝ,
       Ψ 0 = 0 ∧ Ψ 1 = 1 ∧
@@ -709,7 +710,7 @@ private theorem exists_diffeomorph_log_collars (c : ℝ) (hc : c ≠ 0) :
     ring
 
 /-- The standard two-disc complement is a cylinder with linear coordinates on both collars near
-the removed discs, for collar times below some `η ≤ 1/8`. -/
+the removed discs, for collar times below some $`\eta \le 1/8`. -/
 theorem exists_diffeomorph_twoDiscComplementOpens_sphereStandardDisc_prodIooOpens
     (v : (sphere (0 : E) 1)) :
     ∃ k η : ℝ, 0 < k ∧ k ≤ 1 / 2 ∧ 0 < η ∧ η ≤ 1 / 8 ∧

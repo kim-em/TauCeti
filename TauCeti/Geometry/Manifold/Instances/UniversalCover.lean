@@ -17,73 +17,82 @@ import Mathlib.Geometry.Manifold.PartitionOfUnity
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.AlgebraicTopology.UniversalCover.Compact
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal covers of Lie groups and subgroup covers of manifolds
 
-Let `X` be a charted space that is locally path-connected and semilocally simply connected. The
-endpoint projection `UniversalCover.proj : UniversalCover x₀ → X` is a covering map, hence a local
-homeomorphism, and pulling the charts of `X` back along it makes the universal cover a charted space
-over the same model. When `X` is a `C^n` manifold, so is its universal cover, and the projection is
-a `C^n` local diffeomorphism. A map into the universal cover is `C^n` exactly when it is continuous
-and its composite with the projection is `C^n`. The same pulled-back atlas makes every
-subgroup cover a `C^n` manifold, with a `C^n` local diffeomorphism to the base.
-Universal covers and subgroup covers of boundaryless manifolds are boundaryless.
+Let $`X` be a charted space that is locally path-connected and semilocally simply connected. The
+endpoint projection {name (full := TauCeti.UniversalCover.proj)}`UniversalCover.proj`, from the
+universal cover of $`X` based at $`x_0` to $`X`, is a covering map, hence a local
+homeomorphism, and pulling the charts of $`X` back along it makes the universal cover a charted
+space over the same model. When $`X` is a $`C^n` manifold, so is its universal cover, and the
+projection is a $`C^n` local diffeomorphism. A map into the universal cover is $`C^n` exactly when
+it is continuous and its composite with the projection is $`C^n`. The same pulled-back atlas makes
+every subgroup cover a $`C^n` manifold, with a $`C^n` local diffeomorphism to the base. Universal
+covers and subgroup covers of boundaryless manifolds are boundaryless.
 
-`TauCeti.Manifold.exists_universalCover` packages the universal cover of a connected, Hausdorff,
-second-countable manifold as a simply connected, Hausdorff, second-countable covering manifold.
-It includes the compact-cover finiteness consequence imported from
-`TauCeti.AlgebraicTopology.UniversalCover.Compact`: closed points of the base suffice to make
-compactness of the universal cover imply finiteness of the fundamental group.
+{forward}`TauCeti.Manifold.exists_universalCover` packages the universal cover of a connected,
+Hausdorff, second-countable manifold as a simply connected, Hausdorff, second-countable covering
+manifold. It includes the compact-cover finiteness consequence imported from
+{module}`TauCeti.AlgebraicTopology.UniversalCover.Compact`: closed points of the base suffice to
+make compactness of the universal cover imply finiteness of the fundamental group.
 
-For a Lie group `G`, the universal cover `UniversalCover (1 : G)` based at the identity is a group
-under pointwise multiplication of paths, and its multiplication and inversion lie over those of
-`G`. The criterion above therefore makes them `C^n`, so the universal cover is a Lie group, and the
-covering homomorphism `UniversalCover.projHom`, whose underlying map is the projection, is a `C^n`
-local diffeomorphism. This is the smooth half of the simply connected covering group of a connected
-Lie group.
+For a Lie group $`G`, the universal cover $`\operatorname{UniversalCover}(1_G)` based at the
+identity is a group under pointwise multiplication of paths, and its multiplication and inversion
+lie over those of $`G`. The criterion above therefore makes them $`C^n`, so the universal cover is a
+Lie group, and the covering homomorphism
+{name (full := TauCeti.UniversalCover.projHom)}`UniversalCover.projHom`, whose underlying map is the
+projection, is a $`C^n` local diffeomorphism. This is the smooth half of the simply connected
+covering group of a connected Lie group.
 
 ## Main results
 
-* `TauCeti.UniversalCover.instChartedSpace`, `TauCeti.UniversalCover.instIsManifold`: the universal
-  cover of a space charted over a real normed space carries the pulled-back charts, and the cover
-  of a `C^n` manifold modelled on `𝓘(𝕜, E)` is a `C^n` manifold over the same model, for any
-  normed field `𝕜` and real normed space `E`. Complex normed spaces are included by restriction of
+* {forward}`TauCeti.UniversalCover.instChartedSpace`,
+  {forward}`TauCeti.UniversalCover.instIsManifold`: the universal cover of a space charted over a
+  real normed space carries the pulled-back charts, and the cover of a $`C^n` manifold modelled on
+  $`\mathcal{I}(\mathbb{k}, E)` is a $`C^n` manifold over the same model, for any normed field
+  $`\mathbb{k}` and real normed space $`E`. Complex normed spaces are included by restriction of
   scalars.
-* `TauCeti.UniversalCover.instChartedSpaceOfLocallyPathConnected`,
-  `TauCeti.UniversalCover.instIsManifoldOfLocallyPathConnected`: the topology-hypothesis versions
-  for arbitrary models `H`, used when the base topology is supplied directly.
-* `TauCeti.UniversalCover.mdifferentiable_proj`, `mdifferentiableAt_iff`, `mdifferentiable_iff`,
-  `existsUnique_mdifferentiable_lifts`: the projection is differentiable for the pulled-back charts
-  and maps into the cover are differentiable iff continuous with differentiable composite;
-  differentiable maps lift uniquely. These are generic statements for `MDifferentiable` over
-  arbitrary models (holomorphic when the models are complex).
-* `TauCeti.UniversalCover.isLocalDiffeomorph_proj`: the projection is a `C^n` local
+* {forward}`TauCeti.UniversalCover.instChartedSpaceOfLocallyPathConnected`,
+  {forward}`TauCeti.UniversalCover.instIsManifoldOfLocallyPathConnected`: the topology-hypothesis
+  versions for arbitrary models $`H`, used when the base topology is supplied directly.
+* {forward}`TauCeti.UniversalCover.mdifferentiable_proj`, {name}`mdifferentiableAt_iff`,
+  {name}`mdifferentiable_iff`,
+  {forward (full := TauCeti.UniversalCover.existsUnique_mdifferentiable_lifts)}`existsUnique_mdifferentiable_lifts`:
+  the projection is differentiable for the pulled-back charts and maps into the cover are
+  differentiable iff continuous with differentiable composite; differentiable maps lift uniquely.
+  These are generic statements for {name}`MDifferentiable` over arbitrary models (holomorphic when
+  the models are complex).
+* {forward}`TauCeti.UniversalCover.isLocalDiffeomorph_proj`: the projection is a $`C^n` local
   diffeomorphism.
-* `TauCeti.UniversalCover.isInvertible_mfderiv_proj`: the differential of the projection is
+* {forward}`TauCeti.UniversalCover.isInvertible_mfderiv_proj`: the differential of the projection is
   invertible at every point.
-* `TauCeti.Manifold.exists_universalCover`: a connected, Hausdorff, second-countable manifold
-  has a simply connected, Hausdorff, second-countable covering manifold.
-* `TauCeti.UniversalCover.instChartedSpaceSubgroupQuotient`,
-  `TauCeti.UniversalCover.instIsManifoldSubgroupQuotient`: the analogous atlas and manifold
+* {forward}`TauCeti.Manifold.exists_universalCover`: a connected, Hausdorff, second-countable
+  manifold has a simply connected, Hausdorff, second-countable covering manifold.
+* {forward}`TauCeti.UniversalCover.instChartedSpaceSubgroupQuotient`,
+  {forward}`TauCeti.UniversalCover.instIsManifoldSubgroupQuotient`: the analogous atlas and manifold
   structure for an arbitrary subgroup cover.
-* `TauCeti.UniversalCover.isLocalDiffeomorph_subgroupQuotientProj`: every subgroup-cover
-  projection is a `C^n` local diffeomorphism.
-* `TauCeti.UniversalCover.contMDiff_iff`: a map into the universal cover is `C^n` if and only if it
-  is continuous and its composite with the projection is `C^n`.
-* `TauCeti.UniversalCover.instLieGroup`: the universal cover of a Lie group is a Lie group.
-* `TauCeti.UniversalCover.exists_contMDiff_smul_eq_add`: for a real homomorphism `P` of the
-  fundamental group of a path-connected σ-compact manifold, a smooth function `F` on the universal
-  cover with `F (g • p) = F p + P g`. It is the sum `∑ᶠ z, ρ_z (proj p) * P g_z(p)` over a smooth
-  partition of unity `ρ_z` subordinate to local sections `s_z` of the projection, where
-  `g_z(p) • s_z (proj p) = p` (`TauCeti.UniversalCover.fiberShift`).
+* {forward}`TauCeti.UniversalCover.isLocalDiffeomorph_subgroupQuotientProj`: every subgroup-cover
+  projection is a $`C^n` local diffeomorphism.
+* {forward}`TauCeti.UniversalCover.contMDiff_iff`: a map into the universal cover is $`C^n` if and
+  only if it is continuous and its composite with the projection is $`C^n`.
+* {forward}`TauCeti.UniversalCover.instLieGroup`: the universal cover of a Lie group is a Lie group.
+* {forward}`TauCeti.UniversalCover.exists_contMDiff_smul_eq_add`: for a real homomorphism $`P` of
+  the fundamental group of a path-connected σ-compact manifold, a smooth function $`F` on the
+  universal cover with $`F (g \cdot p) = F p + P g`. It is the sum
+  $`\sum^{\mathrm{f}}_{z} \rho_z(\operatorname{proj}(p)) \cdot P(g_z(p))` over a smooth partition of
+  unity $`\rho_z` subordinate to local sections $`s_z` of the projection, where
+  $`g_z(p) \cdot s_z(\operatorname{proj}(p)) = p` ({name}`TauCeti.UniversalCover.fiberShift`).
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 4, "Smooth Covering Maps", and Chapter 7,
   "Covering Groups", Proposition 4.40 and Corollary 4.43.
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.3.
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.3.
 -/
 
 public section
@@ -108,12 +117,12 @@ noncomputable instance instChartedSpaceOfLocallyPathConnected :
     ChartedSpace H (UniversalCover x₀) :=
   (isCoveringMap x₀).isLocalHomeomorph.chartedSpaceComap
 
-/-- The universal cover of a `C^n` manifold is a `C^n` manifold. -/
+/-- The universal cover of a $`C^n` manifold is a $`C^n` manifold. -/
 instance instIsManifoldOfLocallyPathConnected [IsManifold I n X] :
     IsManifold I n (UniversalCover x₀) :=
   (isCoveringMap x₀).isLocalHomeomorph.isManifold_chartedSpaceComap
 
-/-- The covering projection of the universal cover is a `C^n` local diffeomorphism. -/
+/-- The covering projection of the universal cover is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_proj : IsLocalDiffeomorph I I n (proj : UniversalCover x₀ → X) :=
   (isCoveringMap x₀).isLocalHomeomorph.isLocalDiffeomorph_chartedSpaceComap
 
@@ -122,7 +131,7 @@ instance instBoundarylessManifold [BoundarylessManifold I X] :
     BoundarylessManifold I (UniversalCover x₀) :=
   (isLocalDiffeomorph_proj (I := I) (n := 1) x₀).boundarylessManifold one_ne_zero
 
-/-- The covering projection of the universal cover is `C^n`. -/
+/-- The covering projection of the universal cover is $`C^n`. -/
 theorem contMDiff_proj : ContMDiff I I n (proj : UniversalCover x₀ → X) :=
   (isCoveringMap x₀).isLocalHomeomorph.contMDiff_chartedSpaceComap
 
@@ -138,27 +147,28 @@ theorem isInvertible_mfderiv_proj {x₀ : X} (z : UniversalCover x₀) :
 
 variable {x₀} {f : N → UniversalCover x₀} {s : Set N} {z : N}
 
-/-- A map into the universal cover is `C^n` within `s` at `z` if and only if it is continuous
-within `s` at `z` and its composite with the projection is `C^n` within `s` at `z`. -/
+/-- A map into the universal cover is $`C^n` within {lean}`s` at {lean}`z` if and only if it is
+continuous within {lean}`s` at {lean}`z` and its composite with the projection is $`C^n` within
+{lean}`s` at {lean}`z`. -/
 theorem contMDiffWithinAt_iff :
     ContMDiffWithinAt I' I n f s z ↔ ContinuousWithinAt f s z ∧
       ContMDiffWithinAt I' I n (proj ∘ f) s z :=
   (isCoveringMap x₀).isLocalHomeomorph.contMDiffWithinAt_chartedSpaceComap_iff
 
-/-- A map into the universal cover is `C^n` at `z` if and only if it is continuous at `z` and its
-composite with the projection is `C^n` at `z`. -/
+/-- A map into the universal cover is $`C^n` at {lean}`z` if and only if it is continuous at
+{lean}`z` and its composite with the projection is $`C^n` at {lean}`z`. -/
 theorem contMDiffAt_iff :
     ContMDiffAt I' I n f z ↔ ContinuousAt f z ∧ ContMDiffAt I' I n (proj ∘ f) z :=
   (isCoveringMap x₀).isLocalHomeomorph.contMDiffAt_chartedSpaceComap_iff
 
-/-- A map into the universal cover is `C^n` on `s` if and only if it is continuous on `s` and its
-composite with the projection is `C^n` on `s`. -/
+/-- A map into the universal cover is $`C^n` on {lean}`s` if and only if it is continuous on
+{lean}`s` and its composite with the projection is $`C^n` on {lean}`s`. -/
 theorem contMDiffOn_iff :
     ContMDiffOn I' I n f s ↔ ContinuousOn f s ∧ ContMDiffOn I' I n (proj ∘ f) s :=
   (isCoveringMap x₀).isLocalHomeomorph.contMDiffOn_chartedSpaceComap_iff
 
-/-- A map into the universal cover is `C^n` if and only if it is continuous and its composite with
-the projection is `C^n`. -/
+/-- A map into the universal cover is $`C^n` if and only if it is continuous and its composite with
+the projection is $`C^n`. -/
 theorem contMDiff_iff :
     ContMDiff I' I n f ↔ Continuous f ∧ ContMDiff I' I n (proj ∘ f) :=
   (isCoveringMap x₀).isLocalHomeomorph.contMDiff_chartedSpaceComap_iff
@@ -192,8 +202,8 @@ end Manifold
 section NormedCover
 
 /-- The universal cover of a space charted over a real normed space carries the pulled-back charts.
-The topology hypotheses are derived from the real model `𝓘(ℝ, E)`; a complex normed space is
-covered by restriction of scalars. -/
+The topology hypotheses are derived from the real model $`\mathcal{I}(\mathbb{R}, E)`; a complex
+normed space is covered by restriction of scalars. -/
 noncomputable instance (priority := 1100) instChartedSpace
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {X : Type*} [TopologicalSpace X] [ChartedSpace E X] (x₀ : X) :
@@ -204,9 +214,10 @@ noncomputable instance (priority := 1100) instChartedSpace
     (𝓘(ℝ, E)).semilocallySimplyConnectedSpace X
   exact (isCoveringMap x₀).isLocalHomeomorph.chartedSpaceComap
 
-/-- The universal cover of a `C^n` manifold modelled on `𝓘(𝕜, E)`, with `E` also a real normed
-space, is a `C^n` manifold over the same model. The topology hypotheses are derived from
-`𝓘(ℝ, E)`; complex analytic manifolds are the case `𝕜 = ℂ`. -/
+/-- The universal cover of a $`C^n` manifold modelled on $`\mathcal{I}(\mathbb{k}, E)`, with
+{lean}`E` also a real normed space, is a $`C^n` manifold over the same model. The topology
+hypotheses are derived from $`\mathcal{I}(\mathbb{R}, E)`; complex analytic manifolds are the case
+$`\mathbb{k} = \mathbb{C}`. -/
 instance (priority := 1100) instIsManifold
     {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E]
@@ -230,12 +241,12 @@ variable {X : Type*} [TopologicalSpace X] [ChartedSpace H X] [LocallyPathConnect
 noncomputable instance instChartedSpaceSubgroupQuotient : ChartedSpace H (SubgroupQuotient x₀ K) :=
   (isCoveringMap_subgroupQuotientProj x₀ K).isLocalHomeomorph.chartedSpaceComap
 
-/-- A subgroup cover of a `C^n` manifold is a `C^n` manifold. -/
+/-- A subgroup cover of a $`C^n` manifold is a $`C^n` manifold. -/
 instance instIsManifoldSubgroupQuotient [IsManifold I n X] :
     IsManifold I n (SubgroupQuotient x₀ K) :=
   (isCoveringMap_subgroupQuotientProj x₀ K).isLocalHomeomorph.isManifold_chartedSpaceComap
 
-/-- The subgroup-cover projection is a `C^n` local diffeomorphism for the lifted atlas. -/
+/-- The subgroup-cover projection is a $`C^n` local diffeomorphism for the lifted atlas. -/
 theorem isLocalDiffeomorph_subgroupQuotientProj :
     IsLocalDiffeomorph I I n (subgroupQuotientProj x₀ K) :=
   (isCoveringMap_subgroupQuotientProj x₀ K).isLocalHomeomorph.isLocalDiffeomorph_chartedSpaceComap
@@ -253,7 +264,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Char
   [LocallyPathConnectedSpace G] [SemilocallySimplyConnectedSpace G] [LieGroup I n G]
 
 /-- The universal cover of a Lie group, based at the identity, is a Lie group: its multiplication
-and inversion are continuous and lie over the `C^n` multiplication and inversion of `G`. -/
+and inversion are continuous and lie over the $`C^n` multiplication and inversion of {lean}`G`. -/
 instance instLieGroup : LieGroup I n (UniversalCover (1 : G)) :=
   (isCoveringMap (1 : G)).isLocalHomeomorph.lieGroup_chartedSpaceComap proj_mul
 
@@ -271,9 +282,10 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensi
   [IsManifold I ∞ M] [LocallyPathConnectedSpace M] [SemilocallySimplyConnectedSpace M]
   [PathConnectedSpace M] [T2Space M] [SigmaCompactSpace M] {x₀ : M}
 
-/-- **Equivariant functions on the universal cover.** For every homomorphism `P` from the
-fundamental group of a path-connected σ-compact manifold to `ℝ`, there is a smooth function `F` on
-the universal cover with `F (g • p) = F p + P g` for every deck transformation `g`. -/
+/-- *Equivariant functions on the universal cover.* For every homomorphism {lean}`P` from the
+fundamental group of a path-connected σ-compact manifold to $`\mathbb{R}`, there is a smooth
+function $`F` on the universal cover with $`F (g \cdot p) = F p + P g` for every deck transformation
+$`g`. -/
 theorem exists_contMDiff_smul_eq_add (P : Additive (FundamentalGroup M x₀) →+ ℝ) :
     ∃ F : UniversalCover x₀ → ℝ, ContMDiff I 𝓘(ℝ) ∞ F ∧
       ∀ (g : FundamentalGroup M x₀) (p : UniversalCover x₀),
@@ -340,13 +352,13 @@ universe u
 
 variable [NormedSpace ℝ E] (I) {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **The universal covering manifold.** Let `M` be a connected, Hausdorff, second-countable
-`C^n` manifold and `x₀ ∈ M`. There is a simply connected, Hausdorff, second-countable `C^n`
-manifold `Y` over the same model and a surjective covering map `p : Y → M` which is a `C^n` local
-diffeomorphism, whose fibre over `x₀` is in bijection with the homotopy classes of loops at `x₀`,
-and such that if `Y` is compact then the fundamental group of `M` is finite. The based-path
-universal cover `TauCeti.UniversalCover x₀`, with the atlas pulled back along its projection, is
-such a manifold. -/
+/-- *The universal covering manifold.* Let {lean}`M` be a connected, Hausdorff, second-countable
+$`C^n` manifold and $`x_0 \in M`. There is a simply connected, Hausdorff, second-countable $`C^n`
+manifold $`Y` over the same model and a surjective covering map $`p : Y \to M` which is a $`C^n`
+local diffeomorphism, whose fibre over {lean}`x₀` is in bijection with the homotopy classes of loops
+at {lean}`x₀`, and such that if $`Y` is compact then the fundamental group of {lean}`M` is finite.
+The based-path universal cover {lean}`TauCeti.UniversalCover x₀`, with the atlas pulled back along
+its projection, is such a manifold. -/
 theorem TauCeti.Manifold.exists_universalCover {n : WithTop ℕ∞} [IsManifold I n M] [T2Space M]
     [SecondCountableTopology M] [PreconnectedSpace M] (x₀ : M) :
     ∃ (Y : Type u) (_ : TopologicalSpace Y) (_ : ChartedSpace H Y) (p : Y → M),

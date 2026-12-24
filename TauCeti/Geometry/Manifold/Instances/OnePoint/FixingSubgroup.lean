@@ -9,16 +9,20 @@ public import TauCeti.Geometry.Diffeomorphism.FixingSubgroup.Basic
 public import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Moebius
 public import TauCeti.Topology.Compactification.OnePoint.ProjectiveLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diffeomorphisms of the projective line fixing at most two points
 
-The Möbius transformations fixing two distinct points `p` and `q` of the projective line
-`OnePoint 𝕜` form an infinite group: moving `p` to `0` and `q` to `∞`, they are the dilations
-`z ↦ c * z` with `c ≠ 0`. Since `GL(2, 𝕜)` acts 2-transitively
-(`OnePoint.instIsMultiplyPretransitiveGL`) and analytically (`OnePoint.instContMDiffConstSMul`) on
-the projective line, any manifold diffeomorphic to `OnePoint 𝕜` has infinitely many
-self-diffeomorphisms fixing any given set of at most two points.
+The Möbius transformations fixing two distinct points $`p` and $`q` of the projective line
+{forward_lean}`OnePoint 𝕜` form an infinite group: moving $`p` to $`0` and $`q` to $`\infty`, they
+are the dilations $`z \mapsto c \cdot z` with $`c \ne 0`. Since $`\operatorname{GL}(2, \mathbb{k})`
+acts 2-transitively ({name}`OnePoint.instIsMultiplyPretransitiveGL`) and analytically
+({name}`OnePoint.instContMDiffConstSMul`) on the projective line, any manifold diffeomorphic to
+{forward_lean}`OnePoint 𝕜` has infinitely many self-diffeomorphisms fixing any given set of at most
+two points.
 
 For a component of a marked nodal curve biholomorphic to the Riemann sphere, this is why the
 component has infinitely many automorphisms fixing its special points when it carries at most two
@@ -26,13 +30,13 @@ of them, so that such a component is unstable.
 
 ## Main results
 
-* `Diffeomorph.infinite_fixingSubgroup_of_encard_le_two`: if `M` is `C^n` diffeomorphic to
-  `OnePoint 𝕜`, the `C^n` self-diffeomorphisms of `M` fixing a set of at most two points form an
-  infinite group.
+* {forward}`Diffeomorph.infinite_fixingSubgroup_of_encard_le_two`: if $`M` is $`C^n` diffeomorphic
+  to {forward_lean}`OnePoint 𝕜`, the $`C^n` self-diffeomorphisms of $`M` fixing a set of at most two
+  points form an infinite group.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2, for the Möbius transformations of the Riemann sphere.
 -/
 
@@ -51,7 +55,7 @@ section Dilation
 
 variable [DecidableEq 𝕜]
 
-/-- The dilation `z ↦ c * z` of the projective line, for `c ≠ 0`. -/
+/-- The dilation $`z \mapsto c \cdot z` of the projective line, for $`c \ne 0`. -/
 private def dilation (c : ({0}ᶜ : Set 𝕜)) : GL (Fin 2) 𝕜 :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(c : 𝕜), 0; 0, 1]
     (by simpa using mem_compl_singleton_iff.mp c.property)
@@ -67,11 +71,11 @@ private theorem dilation_smul_infty (c : ({0}ᶜ : Set 𝕜)) :
 
 end Dilation
 
-/-- **Infinitely many diffeomorphisms fix at most two points of the projective line.** If `M` is
-`C^n` diffeomorphic to the projective line `OnePoint 𝕜`, then the `C^n` self-diffeomorphisms of
-`M` fixing every point of a set `s` with at most two points form an infinite group. They include
-the Möbius transformations conjugate to dilations whose two fixed points contain the image of
-`s`. -/
+/-- *Infinitely many diffeomorphisms fix at most two points of the projective line.* If {lean}`M` is
+$`C^n` diffeomorphic to the projective line {lean}`OnePoint 𝕜`, then the $`C^n` self-diffeomorphisms
+of {lean}`M` fixing every point of a set {lean}`s` with at most two points form an infinite group.
+They include the Möbius transformations conjugate to dilations whose two fixed points contain the
+image of {lean}`s`. -/
 theorem infinite_fixingSubgroup_of_encard_le_two [ProperSpace 𝕜]
     (e : M ≃ₘ^n⟮I, 𝓘(𝕜)⟯ OnePoint 𝕜) {s : Set M} (hs : s.encard ≤ 2) :
     Infinite (fixingSubgroup (I := I) (n := n) s) := by

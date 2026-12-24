@@ -6,88 +6,104 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of smooth mapping tori
 
-Let `φ : M ≃ₘ^n⟮I, I⟯ M` and `ψ : N ≃ₘ^n⟮J, J⟯ N` be diffeomorphisms, with smooth mapping tori
-`Y_φ` and `Y_ψ` (`TauCeti.SmoothMappingTorus`). A time-dependent family of maps `g t : M → N`
-satisfying the equivariance
+Let $`\varphi` (a $`C^n` diffeomorphism from $`M` to itself, for the model $`I`) and $`\psi` (a
+$`C^n` diffeomorphism from $`N` to itself, for the model $`J`) be diffeomorphisms, with smooth
+mapping tori $`Y_{\varphi}` and $`Y_{\psi}` ({name}`TauCeti.SmoothMappingTorus`). A time-dependent
+family of maps $`g t : M \to N` satisfying the equivariance
 
-`ψ ∘ g (t + 1) = g t ∘ φ`
+$`\psi \circ g (t + 1) = g t \circ \varphi`
 
-induces the map `[t, x] ↦ [t, g t x]` of mapping tori
-(`TauCeti.SmoothMappingTorus.mapFamily φ ψ g h`). It lies over the circle, and it is `C^n` when
-`(t, x) ↦ g t x` is. A family of diffeomorphisms whose inverses are also jointly `C^n` induces a
-diffeomorphism `Y_φ ≃ Y_ψ` (`TauCeti.SmoothMappingTorus.congrFamily`).
+induces the map $`[t, x] \mapsto [t, g t x]` of mapping tori
+({forward}`TauCeti.SmoothMappingTorus.mapFamily` applied to $`\varphi`, $`\psi`, $`g` and $`h`).
+It lies over the circle, and it is $`C^n` when $`(t, x) \mapsto g t x` is. A family of
+diffeomorphisms whose inverses are also jointly $`C^n` induces a diffeomorphism
+$`Y_{\varphi} \simeq Y_{\psi}` ({forward}`TauCeti.SmoothMappingTorus.congrFamily`).
 
-For a constant family the equivariance says that `g : M → N` intertwines `φ` and `ψ`,
-`g ∘ φ = ψ ∘ g`, and the induced map is
+For a constant family the equivariance says that $`g : M \to N` intertwines $`\varphi` and $`\psi`,
+$`g \circ \varphi = \psi \circ g`, and the induced map is
 
-`[t, x] ↦ [t, g x]`
+$`[t, x] \mapsto [t, g x]`
 
-(`TauCeti.SmoothMappingTorus.map φ ψ g h`). Unlike the maps induced by general families, it also
-intertwines the two suspension flows. Maps of mapping tori are functorial in `g`.
+({forward}`TauCeti.SmoothMappingTorus.map` applied to $`\varphi`, $`\psi`, $`g` and $`h`). Unlike
+the maps induced by general families, it also intertwines the two suspension flows. Maps of
+mapping tori are functorial in $`g`.
 
-A diffeomorphism `e : M ≃ₘ^n⟮I, J⟯ N` with `e ∘ φ = ψ ∘ e`, a *conjugacy* from `φ` to `ψ`,
-induces a diffeomorphism `Y_φ ≃ Y_ψ` (`TauCeti.SmoothMappingTorus.congr e h`). For example
-`e` conjugates `φ` to `e ∘ φ ∘ e⁻¹`, so conjugate diffeomorphisms have diffeomorphic mapping tori,
-by a diffeomorphism over the circle that intertwines the suspension flows and sends the fibre
-inclusion `x ↦ [t, x]` to `y ↦ [t, y]` after `e`.
+A diffeomorphism $`e` from $`M` to $`N` (of class $`C^n`, for the models $`I` and $`J`) with
+$`e \circ \varphi = \psi \circ e`, a _conjugacy_ from $`\varphi` to $`\psi`, induces a
+diffeomorphism $`Y_{\varphi} \simeq Y_{\psi}` ({forward}`TauCeti.SmoothMappingTorus.congr` applied
+to $`e` and $`h`). For example $`e` conjugates $`\varphi` to $`e \circ \varphi \circ e^{-1}`, so
+conjugate diffeomorphisms have diffeomorphic mapping tori, by a diffeomorphism over the circle that
+intertwines the suspension flows and sends the fibre inclusion $`x \mapsto [t, x]` to
+$`y \mapsto [t, y]` after $`e`.
 
-Likewise a function `f` on `M` invariant under `φ` induces the function `[t, x] ↦ f x` on `Y_φ`
-(`TauCeti.SmoothMappingTorus.liftOfInvariant φ f hf`), which is `C^m` when `f` is.
+Likewise a function $`f` on $`M` invariant under $`\varphi` induces the function
+$`[t, x] \mapsto f x` on $`Y_{\varphi}` ({forward}`TauCeti.SmoothMappingTorus.liftOfInvariant`
+applied to $`\varphi`, $`f` and $`hf`), which is $`C^m` when $`f` is.
 
-The induced maps agree with those of Tau Ceti's topological mapping torus `TauCeti.MappingTorus`
-under the homeomorphisms `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`.
+The induced maps agree with those of Tau Ceti's topological mapping torus
+{name}`TauCeti.MappingTorus` under the homeomorphisms
+{name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.mapFamily φ ψ g h`: the map `[t, x] ↦ [t, g t x]` induced by an
-  equivariant family `g`.
-* `TauCeti.SmoothMappingTorus.congrFamily e he he' h`: the diffeomorphism induced by an equivariant
-  jointly smooth family of diffeomorphisms `e`.
-* `TauCeti.SmoothMappingTorus.map φ ψ g h`: the map `[t, x] ↦ [t, g x]` of mapping tori induced by
-  a map `g` intertwining `φ` and `ψ`.
-* `TauCeti.SmoothMappingTorus.congr e h`: the diffeomorphism of mapping tori induced by a
-  diffeomorphism `e` conjugating `φ` to `ψ`.
-* `TauCeti.SmoothMappingTorus.liftOfInvariant φ f hf`: the function `[t, x] ↦ f x` induced by a
-  function `f` invariant under `φ`.
+* {forward}`TauCeti.SmoothMappingTorus.mapFamily` applied to $`\varphi`, $`\psi`, $`g` and $`h`:
+  the map $`[t, x] \mapsto [t, g t x]` induced by an equivariant family $`g`.
+* {forward}`TauCeti.SmoothMappingTorus.congrFamily` applied to $`e`, $`he`, $`he'` and $`h`: the
+  diffeomorphism induced by an equivariant jointly smooth family of diffeomorphisms $`e`.
+* {forward}`TauCeti.SmoothMappingTorus.map` applied to $`\varphi`, $`\psi`, $`g` and $`h`: the map
+  $`[t, x] \mapsto [t, g x]` of mapping tori induced by a map $`g` intertwining $`\varphi` and
+  $`\psi`.
+* {forward}`TauCeti.SmoothMappingTorus.congr` applied to $`e` and $`h`: the diffeomorphism of
+  mapping tori induced by a diffeomorphism $`e` conjugating $`\varphi` to $`\psi`.
+* {forward}`TauCeti.SmoothMappingTorus.liftOfInvariant` applied to $`\varphi`, $`f` and $`hf`: the
+  function $`[t, x] \mapsto f x` induced by a function $`f` invariant under $`\varphi`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mapFamily_mk`, `TauCeti.SmoothMappingTorus.proj_mapFamily`: the
-  map induced by a family sends `[t, x]` to `[t, g t x]` and lies over the circle.
-* `TauCeti.SmoothMappingTorus.mapFamily_id`, `TauCeti.SmoothMappingTorus.mapFamily_mapFamily`:
-  functoriality in the family.
-* `TauCeti.SmoothMappingTorus.contMDiff_mapFamily`,
-  `TauCeti.SmoothMappingTorus.contMDiff_mapFamily_of_le`: the induced map is `C^m` when the family
-  is, for every `m ≤ n`.
-* `TauCeti.SmoothMappingTorus.congrFamily_refl`, `TauCeti.SmoothMappingTorus.congrFamily_symm`,
-  `TauCeti.SmoothMappingTorus.congrFamily_trans`: the diffeomorphisms induced by families respect
-  identities, inverses and composition.
-* `TauCeti.SmoothMappingTorus.map_mk`, `TauCeti.SmoothMappingTorus.proj_map`,
-  `TauCeti.SmoothMappingTorus.map_flow`: the induced map sends `[t, x]` to `[t, g x]`, lies over
-  the circle and intertwines the suspension flows.
-* `TauCeti.SmoothMappingTorus.map_injective`: the map induced by an injective intertwining map is
-  injective.
-* `TauCeti.SmoothMappingTorus.map_id`, `TauCeti.SmoothMappingTorus.map_map`: functoriality.
-* `TauCeti.SmoothMappingTorus.contMDiff_map`: the induced map is `C^n` when `g` is.
-* `TauCeti.SmoothMappingTorus.homeomorphMappingTorus_map`: comparison with the maps of
+* {forward}`TauCeti.SmoothMappingTorus.mapFamily_mk`,
+  {forward}`TauCeti.SmoothMappingTorus.proj_mapFamily`: the map induced by a family sends $`[t, x]`
+  to $`[t, g(t, x)]` and lies over the circle.
+* {forward}`TauCeti.SmoothMappingTorus.mapFamily_id`,
+  {forward}`TauCeti.SmoothMappingTorus.mapFamily_mapFamily`: functoriality in the family.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_mapFamily`,
+  {forward}`TauCeti.SmoothMappingTorus.contMDiff_mapFamily_of_le`: the induced map is $`C^m` when
+  the family is, for every $`m \le n`.
+* {forward}`TauCeti.SmoothMappingTorus.congrFamily_refl`,
+  {forward}`TauCeti.SmoothMappingTorus.congrFamily_symm`,
+  {forward}`TauCeti.SmoothMappingTorus.congrFamily_trans`: the diffeomorphisms induced by families
+  respect identities, inverses and composition.
+* {forward}`TauCeti.SmoothMappingTorus.map_mk`, {forward}`TauCeti.SmoothMappingTorus.proj_map`,
+  {forward}`TauCeti.SmoothMappingTorus.map_flow`: the induced map sends $`[t, x]` to $`[t, g(x)]`,
+  lies over the circle and intertwines the suspension flows.
+* {forward}`TauCeti.SmoothMappingTorus.map_injective`: the map induced by an injective intertwining
+  map is injective.
+* {forward}`TauCeti.SmoothMappingTorus.map_id`, {forward}`TauCeti.SmoothMappingTorus.map_map`:
+  functoriality.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_map`: the induced map is $`C^n` when $`g` is.
+* {forward}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus_map`: comparison with the maps of
   topological mapping tori.
-* `TauCeti.SmoothMappingTorus.congr_refl`, `TauCeti.SmoothMappingTorus.congr_symm`,
-  `TauCeti.SmoothMappingTorus.congr_trans`: the induced diffeomorphisms respect identities,
+* {forward}`TauCeti.SmoothMappingTorus.congr_refl`,
+  {forward}`TauCeti.SmoothMappingTorus.congr_symm`,
+  {forward}`TauCeti.SmoothMappingTorus.congr_trans`: the induced diffeomorphisms respect identities,
   inverses and composition of conjugacies.
-* `TauCeti.SmoothMappingTorus.liftOfInvariant_mk`,
-  `TauCeti.SmoothMappingTorus.contMDiffAt_liftOfInvariant_mk`,
-  `TauCeti.SmoothMappingTorus.contMDiff_liftOfInvariant`: the induced function takes the value
-  `f x` at `[t, x]`, and it is `C^m` wherever `f` is.
-* `TauCeti.SmoothMappingTorus.mfderiv_liftOfInvariant_mfderiv_mk`: its differential at `[t, x]`,
-  after the differential of the fibre inclusion `x ↦ [t, x]`, is the differential of `f` at `x`.
+* {forward}`TauCeti.SmoothMappingTorus.liftOfInvariant_mk`,
+  {forward}`TauCeti.SmoothMappingTorus.contMDiffAt_liftOfInvariant_mk`,
+  {forward}`TauCeti.SmoothMappingTorus.contMDiff_liftOfInvariant`: the induced function takes the
+  value $`f(x)` at $`[t, x]`, and it is $`C^m` wherever $`f` is.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_liftOfInvariant_mfderiv_mk`: its differential at
+  $`[t, x]`, after the differential of the fibre inclusion $`x \mapsto [t, x]`, is the differential
+  of $`f` at $`x`.
 
 ## References
 
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2 (mapping
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2 (mapping
   tori).
 -/
 
@@ -118,8 +134,8 @@ variable (φ : M ≃ₘ^n⟮I, I⟯ M) (ψ : N ≃ₘ^n⟮J, J⟯ N) (g : ℝ �
   (h : ∀ t x, ψ (g (t + 1) x) = g t (φ x))
 
 include h in
-/-- The equivariance `ψ ∘ g (t + 1) = g t ∘ φ` extends to all integer shifts:
-`ψ ^ k ∘ g (t + k) = g t ∘ φ ^ k`. -/
+/-- The equivariance {lean}`ψ ∘ g (t + 1) = g t ∘ φ` extends to all integer shifts:
+$`\psi^k \circ g (t + k) = g t \circ \varphi^k`. -/
 private theorem zpow_apply_add_intCast (k : ℤ) (t : ℝ) (x : M) :
     (ψ ^ k) (g (t + k) x) = g t ((φ ^ k) x) := by
   induction k using Int.induction_on generalizing t x with
@@ -135,10 +151,10 @@ private theorem zpow_apply_add_intCast (k : ℤ) (t : ℝ) (x : M) :
     push_cast at ih ⊢
     simp only [zpow_sub_one, Diffeomorph.mul_apply, h', ← ih, add_assoc, sub_add_cancel]
 
-/-- The map `[t, x] ↦ [t, g t x]` of mapping tori induced by a family of maps `g t : M → N`
-satisfying the equivariance `ψ ∘ g (t + 1) = g t ∘ φ`. It is well defined because the
-equivariance extends to all integer shifts of time. For a constant family it is the map
-`TauCeti.SmoothMappingTorus.map`. -/
+/-- The map $`[t, x] \mapsto [t, g t x]` of mapping tori induced by a family of maps
+$`g t : M \to N` satisfying the equivariance $`\psi \circ g (t + 1) = g t \circ \varphi`. It is well
+defined because the equivariance extends to all integer shifts of time. For a constant family it is
+the map {forward}`TauCeti.SmoothMappingTorus.map`. -/
 def mapFamily : SmoothMappingTorus φ → SmoothMappingTorus ψ :=
   MulAction.orbitRelQuotientLift
     (fun z ↦ mk ψ ((ofProd φ).symm z).1 (g ((ofProd φ).symm z).1 ((ofProd φ).symm z).2))
@@ -146,12 +162,13 @@ def mapFamily : SmoothMappingTorus φ → SmoothMappingTorus ψ :=
       rw [ofProd_symm_smul, mk_add_intCast, zpow_apply_add_intCast φ ψ g h]
       simp
 
-/-- The induced map sends `[t, x]` to `[t, g t x]`. -/
+/-- The induced map sends $`[t, x]` to $`[t, g(t, x)]`. -/
 @[simp]
 theorem mapFamily_mk (t : ℝ) (x : M) : mapFamily φ ψ g h (mk φ t x) = mk ψ t (g t x) := by
   rw [mapFamily, mk_def φ, MulAction.orbitRelQuotientLift_mk, Equiv.symm_apply_apply]
 
-/-- On `ℝ × M`, the induced map is `(t, x) ↦ (t, g t x)` followed by the quotient map of `Y_ψ`. -/
+/-- On $`\mathbb{R} \times M`, the induced map is $`(t, x) \mapsto (t, g t x)` followed by the
+quotient map of $`Y_{\psi}`. -/
 theorem mapFamily_comp_uncurry_mk :
     mapFamily φ ψ g h ∘ uncurry (mk φ) = uncurry (mk ψ) ∘ fun p : ℝ × M ↦ (p.1, g p.1 p.2) :=
   funext fun p ↦ mapFamily_mk φ ψ g h p.1 p.2
@@ -182,13 +199,13 @@ theorem mapFamily_mapFamily (χ : P ≃ₘ^n⟮K, K⟯ P) (g' : ℝ → N → P)
   obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective φ z
   simp
 
-/-- The induced map is continuous when `(t, x) ↦ g t x` is. -/
+/-- The induced map is continuous when $`(t, x) \mapsto g t x` is. -/
 theorem continuous_mapFamily (hg : Continuous fun p : ℝ × M ↦ g p.1 p.2) :
     Continuous (mapFamily φ ψ g h) :=
   continuous_orbitRelQuotientLift_iff.2 <| (continuous_uncurry_mk ψ).comp
     ((continuous_ofProd_symm φ).fst.prodMk (hg.comp (continuous_ofProd_symm φ)))
 
-/-- The induced map is `C^m` when `(t, x) ↦ g t x` is, for every `m ≤ n`. -/
+/-- The induced map is $`C^m` when $`(t, x) \mapsto g t x` is, for every $`m \le n`. -/
 theorem contMDiff_mapFamily_of_le [T2Space M] [LocallyCompactSpace M] [IsManifold I n M]
     [T2Space N] [LocallyCompactSpace N] [IsManifold J n N] {m : ℕ∞ω} (hm : m ≤ n)
     (hg : ContMDiff (𝓘(ℝ).prod I) J m fun p : ℝ × M ↦ g p.1 p.2) :
@@ -197,7 +214,7 @@ theorem contMDiff_mapFamily_of_le [T2Space M] [LocallyCompactSpace M] [IsManifol
     mapFamily_comp_uncurry_mk]
   exact ((contMDiff_uncurry_mk ψ).of_le hm).comp (contMDiff_fst.prodMk hg)
 
-/-- The induced map is `C^n` when `(t, x) ↦ g t x` is. -/
+/-- The induced map is $`C^n` when $`(t, x) \mapsto g t x` is. -/
 theorem contMDiff_mapFamily [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] [T2Space N]
     [LocallyCompactSpace N] [IsManifold J n N]
     (hg : ContMDiff (𝓘(ℝ).prod I) J n fun p : ℝ × M ↦ g p.1 p.2) :
@@ -212,19 +229,21 @@ section Map
 
 variable (φ : M ≃ₘ^n⟮I, I⟯ M) (ψ : N ≃ₘ^n⟮J, J⟯ N) (g : M → N) (h : Semiconj g φ ψ)
 
-/-- The map `[t, x] ↦ [t, g x]` of mapping tori induced by a map `g` intertwining the
-diffeomorphisms `φ` and `ψ`, `g ∘ φ = ψ ∘ g`. It is the map induced by the constant family `g`,
-for which the equivariance `ψ ∘ g = g ∘ φ` is the intertwining. -/
+/-- The map $`[t, x] \mapsto [t, g x]` of mapping tori induced by a map {lean}`g` intertwining the
+diffeomorphisms {lean}`φ` and {lean}`ψ`, $`g \circ \varphi = \psi \circ g`. It is the map induced by
+the constant family {lean}`g`, for which the equivariance $`\psi \circ g = g \circ \varphi` is the
+intertwining. -/
 def map : SmoothMappingTorus φ → SmoothMappingTorus ψ :=
   mapFamily φ ψ (fun _ ↦ g) fun _ x ↦ (h x).symm
 
-/-- The induced map sends `[t, x]` to `[t, g x]`. -/
+/-- The induced map sends $`[t, x]` to $`[t, g(x)]`. -/
 @[simp]
 theorem map_mk (t : ℝ) (x : M) : map φ ψ g h (mk φ t x) = mk ψ t (g x) :=
   mapFamily_mk φ ψ _ _ t x
 
-/-- **The map induced by an injective intertwining map is injective.** If `g` is injective and
-`g ∘ φ = ψ ∘ g`, the induced map `[t, x] ↦ [t, g x]` of mapping tori is injective. -/
+/-- *The map induced by an injective intertwining map is injective.* If {lean}`g` is injective and
+$`g \circ \varphi = \psi \circ g`, the induced map $`[t, x] \mapsto [t, g x]` of mapping tori is
+injective. -/
 theorem map_injective (hg : Injective g) : Injective (map φ ψ g h) := by
   intro a b hab
   obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective φ a
@@ -236,7 +255,8 @@ theorem map_injective (hg : Injective g) : Injective (map φ ψ g h) := by
   rw [hk]
   exact zpow_apply_add_intCast φ ψ (fun _ ↦ g) (fun _ x ↦ (h x).symm) (-k) s y
 
-/-- On `ℝ × M`, the induced map is `(t, x) ↦ (t, g x)` followed by the quotient map of `Y_ψ`. -/
+/-- On $`\mathbb{R} \times M`, the induced map is $`(t, x) \mapsto (t, g x)` followed by the
+quotient map of $`Y_{\psi}`. -/
 theorem map_comp_uncurry_mk :
     map φ ψ g h ∘ uncurry (mk φ) = uncurry (mk ψ) ∘ Prod.map id g :=
   funext fun p ↦ map_mk φ ψ g h p.1 p.2
@@ -257,15 +277,16 @@ theorem map_flow (s : ℝ) (z : SmoothMappingTorus φ) :
   obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective φ z
   simp
 
-/-- The induced map sends the fibre inclusion `x ↦ [t, x]` to `y ↦ [t, y]` after `g`. -/
+/-- The induced map sends the fibre inclusion $`x \mapsto [t, x]` to $`y \mapsto [t, y]` after
+{lean}`g`. -/
 theorem map_comp_mk (t : ℝ) : map φ ψ g h ∘ mk φ t = mk ψ t ∘ g :=
   funext fun x ↦ map_mk φ ψ g h t x
 
-/-- The induced map is continuous when `g` is. -/
+/-- The induced map is continuous when {lean}`g` is. -/
 theorem continuous_map (hg : Continuous g) : Continuous (map φ ψ g h) :=
   continuous_mapFamily φ ψ _ _ (hg.comp continuous_snd)
 
-/-- The identity of `M` induces the identity of the mapping torus. -/
+/-- The identity of {lean}`M` induces the identity of the mapping torus. -/
 @[simp]
 theorem map_id : map φ φ id (Semiconj.id_left) = id :=
   mapFamily_id φ
@@ -277,8 +298,8 @@ theorem map_map (χ : P ≃ₘ^n⟮K, K⟯ P) (g' : N → P) (h' : Semiconj g' �
     map ψ χ g' h' (map φ ψ g h z) = map φ χ (g' ∘ g) (h'.comp_left h) z :=
   mapFamily_mapFamily φ ψ _ _ χ _ _ z
 
-/-- The induced map is the map of topological mapping tori induced by `g`, under the
-homeomorphisms `TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. -/
+/-- The induced map is the map of topological mapping tori induced by {lean}`g`, under the
+homeomorphisms {name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. -/
 theorem homeomorphMappingTorus_map (hg : Continuous g) (z : SmoothMappingTorus φ) :
     homeomorphMappingTorus ψ (map φ ψ g h z) =
       MappingTorus.map φ.toHomeomorph.symm ψ.toHomeomorph.symm ⟨g, hg⟩
@@ -287,7 +308,7 @@ theorem homeomorphMappingTorus_map (hg : Continuous g) (z : SmoothMappingTorus �
   obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective φ z
   simp
 
-/-- The induced map is `C^n` when `g` is. -/
+/-- The induced map is $`C^n` when {lean}`g` is. -/
 theorem contMDiff_map [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] [T2Space N]
     [LocallyCompactSpace N] [IsManifold J n N] (hg : ContMDiff I J n g) :
     ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod J) n (map φ ψ g h) :=
@@ -302,8 +323,8 @@ section CongrFamily
 variable {φ : M ≃ₘ^n⟮I, I⟯ M} {ψ : N ≃ₘ^n⟮J, J⟯ N}
 
 /-- The inverses of a family of diffeomorphisms satisfying the equivariance
-`ψ ∘ e (t + 1) = e t ∘ φ` satisfy the equivariance `φ ∘ (e (t + 1))⁻¹ = (e t)⁻¹ ∘ ψ` in the
-opposite direction. -/
+{lean}`ψ ∘ e (t + 1) = e t ∘ φ` satisfy the equivariance
+$`\varphi \circ (e (t + 1))^{-1} = (e t)^{-1} \circ \psi` in the opposite direction. -/
 theorem apply_symm_add_one {e : ℝ → M ≃ₘ^n⟮I, J⟯ N}
     (h : ∀ t x, ψ (e (t + 1) x) = e t (φ x)) (t : ℝ) (y : N) :
     φ ((e (t + 1)).symm y) = (e t).symm (ψ y) := by
@@ -313,10 +334,11 @@ theorem apply_symm_add_one {e : ℝ → M ≃ₘ^n⟮I, J⟯ N}
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] [T2Space N]
   [LocallyCompactSpace N] [IsManifold J n N]
 
-/-- The diffeomorphism `[t, x] ↦ [t, e t x]` of mapping tori induced by a family of
-diffeomorphisms `e t : M ≃ N` satisfying the equivariance `ψ ∘ e (t + 1) = e t ∘ φ`, provided
-`(t, x) ↦ e t x` and `(t, y) ↦ (e t)⁻¹ y` are `C^n`. Its inverse is induced by the inverse family
-(`TauCeti.SmoothMappingTorus.congrFamily_symm`). -/
+/-- The diffeomorphism $`[t, x] \mapsto [t, e t x]` of mapping tori induced by a family of
+diffeomorphisms $`e t : M \simeq N` satisfying the equivariance
+$`\psi \circ e (t + 1) = e t \circ \varphi`, provided $`(t, x) \mapsto e t x` and
+$`(t, y) \mapsto (e t)^{-1} y` are $`C^n`. Its inverse is induced by the inverse family
+({forward}`TauCeti.SmoothMappingTorus.congrFamily_symm`). -/
 def congrFamily (e : ℝ → M ≃ₘ^n⟮I, J⟯ N)
     (he : ContMDiff (𝓘(ℝ).prod I) J n fun p : ℝ × M ↦ e p.1 p.2)
     (he' : ContMDiff (𝓘(ℝ).prod J) I n fun p : ℝ × N ↦ (e p.1).symm p.2)
@@ -382,27 +404,28 @@ variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] [T2Space N]
   [LocallyCompactSpace N] [IsManifold J n N]
   {φ : M ≃ₘ^n⟮I, I⟯ M} {ψ : N ≃ₘ^n⟮J, J⟯ N}
 
-/-- The diffeomorphism `[t, x] ↦ [t, e x]` of mapping tori induced by a diffeomorphism `e`
-conjugating `φ` to `ψ`, `e ∘ φ = ψ ∘ e`. It is the diffeomorphism induced by the constant family
-`e`. Its inverse is induced by `e⁻¹` (`TauCeti.SmoothMappingTorus.congr_symm`). -/
+/-- The diffeomorphism $`[t, x] \mapsto [t, e x]` of mapping tori induced by a diffeomorphism
+{lean}`e` conjugating {lean}`φ` to {lean}`ψ`, $`e \circ \varphi = \psi \circ e`. It is the
+diffeomorphism induced by the constant family {lean}`e`. Its inverse is induced by $`e^{-1}`
+({forward}`TauCeti.SmoothMappingTorus.congr_symm`). -/
 def congr (e : M ≃ₘ^n⟮I, J⟯ N) (h : Semiconj e φ ψ) :
     SmoothMappingTorus φ ≃ₘ^n⟮𝓘(ℝ).prod I, 𝓘(ℝ).prod J⟯ SmoothMappingTorus ψ :=
   congrFamily (fun _ ↦ e) (e.contMDiff.comp contMDiff_snd) (e.symm.contMDiff.comp contMDiff_snd)
     fun _ x ↦ (h x).symm
 
-/-- The diffeomorphism induced by a conjugacy `e` is the map induced by `e`. -/
+/-- The diffeomorphism induced by a conjugacy {lean}`e` is the map induced by {lean}`e`. -/
 @[simp]
 theorem coe_congr (e : M ≃ₘ^n⟮I, J⟯ N) (h : Semiconj e φ ψ) :
     ⇑(congr e h) = map φ ψ e h :=
   (rfl)
 
-/-- The inverse of the diffeomorphism induced by a conjugacy `e` is induced by `e⁻¹`. -/
+/-- The inverse of the diffeomorphism induced by a conjugacy {lean}`e` is induced by $`e^{-1}`. -/
 @[simp]
 theorem congr_symm (e : M ≃ₘ^n⟮I, J⟯ N) (h : Semiconj e φ ψ) :
     (congr e h).symm = congr e.symm (h.inverse_left e.symm_apply_apply e.apply_symm_apply) :=
   congrFamily_symm _ _ _ _
 
-/-- The identity of `M` induces the identity of the mapping torus. -/
+/-- The identity of {lean}`M` induces the identity of the mapping torus. -/
 @[simp]
 theorem congr_refl :
     congr (Diffeomorph.refl I M n) (Semiconj.id_left (ga := φ)) =
@@ -425,20 +448,21 @@ section Lift
 
 variable (φ : M ≃ₘ^n⟮I, I⟯ M) {β : Type*} {f : M → β}
 
-/-- The function `[t, x] ↦ f x` on the mapping torus induced by a function `f` invariant under `φ`.
-It is well defined because `f` is invariant under every integer power of `φ`. -/
+/-- The function $`[t, x] \mapsto f x` on the mapping torus induced by a function {lean}`f`
+invariant under {lean}`φ`. It is well defined because {lean}`f` is invariant under every integer
+power of {lean}`φ`. -/
 def liftOfInvariant (f : M → β) (hf : ∀ x, f (φ x) = f x) : SmoothMappingTorus φ → β :=
   MulAction.orbitRelQuotientLift (fun z ↦ f ((ofProd φ).symm z).2) fun k z ↦ by
     rw [ofProd_symm_smul, φ.apply_zpow_apply_of_invariant hf]
 
 variable (hf : ∀ x, f (φ x) = f x)
 
-/-- The induced function takes the value `f x` at `[t, x]`. -/
+/-- The induced function takes the value {lean}`f x` at $`[t, x]`. -/
 @[simp]
 theorem liftOfInvariant_mk (t : ℝ) (x : M) : liftOfInvariant φ f hf (mk φ t x) = f x := by
   rw [liftOfInvariant, mk_def, MulAction.orbitRelQuotientLift_mk, Equiv.symm_apply_apply]
 
-/-- On the cover `ℝ × M`, the induced function is `f ∘ Prod.snd`. -/
+/-- On the cover $`\mathbb{R} \times M`, the induced function is {lean}`f ∘ Prod.snd`. -/
 theorem liftOfInvariant_comp_uncurry_mk :
     liftOfInvariant φ f hf ∘ uncurry (mk φ) = f ∘ Prod.snd :=
   funext fun p ↦ liftOfInvariant_mk φ hf p.1 p.2
@@ -452,8 +476,8 @@ variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] {m : ℕ∞ω} (
   {g : M → N} (hg : ∀ x, g (φ x) = g x)
 include hm
 
-/-- The function induced on the mapping torus is `C^m` at `[t, x]` when the invariant function
-is `C^m` at `x`, for `m ≤ n`. -/
+/-- The function induced on the mapping torus is $`C^m` at $`[t, x]` when the invariant function
+is $`C^m` at {lean}`x`, for $`m \le n`. -/
 theorem contMDiffAt_liftOfInvariant_mk {t : ℝ} {x : M} (hs : ContMDiffAt I J m g x) :
     ContMDiffAt (𝓘(ℝ).prod I) J m (liftOfInvariant φ g hg) (mk φ t x) := by
   rw [← uncurry_apply_pair (mk φ) t x,
@@ -461,7 +485,7 @@ theorem contMDiffAt_liftOfInvariant_mk {t : ℝ} {x : M} (hs : ContMDiffAt I J m
     liftOfInvariant_comp_uncurry_mk]
   exact hs.comp (t, x) contMDiffAt_snd
 
-/-- The function induced on the mapping torus by a `C^m` function, `m ≤ n`, is `C^m`. -/
+/-- The function induced on the mapping torus by a $`C^m` function, $`m \le n`, is $`C^m`. -/
 theorem contMDiff_liftOfInvariant (hs : ContMDiff I J m g) :
     ContMDiff (𝓘(ℝ).prod I) J m (liftOfInvariant φ g hg) := by
   intro z
@@ -469,7 +493,7 @@ theorem contMDiff_liftOfInvariant (hs : ContMDiff I J m g) :
   exact contMDiffAt_liftOfInvariant_mk φ hm hg (hs x)
 
 /-- The differential of the function induced on the mapping torus, after the differential of the
-fibre inclusion `x ↦ [t, x]`, is the differential of the invariant function at `x`. -/
+fibre inclusion $`x \mapsto [t, x]`, is the differential of the invariant function at {lean}`x`. -/
 theorem mfderiv_liftOfInvariant_mfderiv_mk (hm₀ : m ≠ 0) {t : ℝ} {x : M}
     (hs : ContMDiffAt I J m g x) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) J (liftOfInvariant φ g hg) (mk φ t x)

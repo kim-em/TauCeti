@@ -11,13 +11,15 @@ import Mathlib.Topology.Algebra.Support
 import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Topology.Circle.Degree
 
+set_option doc.verso true
+
 /-!
 # Separation by bicollared hypersurfaces in simply connected spaces
 
 In a simply connected, locally path-connected space, a bicollar with a closed band separates
 the ends of each transverse segment into distinct components of the complement. A nonempty
 collared image therefore has disconnected complement. For a preconnected source,
-`TauCeti.IsBicollar.components_of_not_isPreconnected_compl` gives exactly two complementary
+{name}`TauCeti.IsBicollar.components_of_not_isPreconnected_compl` gives exactly two complementary
 components, one on each side, with the collared image as their common boundary.
 
 The proof extends a one-turn circle loop from the collar by a constant and lifts it to the
@@ -26,11 +28,12 @@ zero slice.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 15.3.
-* DifferentialGeometry formalizes the related
-  [circle map](https://github.com/qinz1yang/differential-geometry/blob/13c41a632efb8fbf93101c8a20f2a9214ab33240/DifferentialGeometry/Topology/SphereSeparation/BicollarHomotopy.lean#L72),
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 15.3.
+* DifferentialGeometry formalizes the related [circle
+  map](https://github.com/qinz1yang/differential-geometry/blob/13c41a632efb8fbf93101c8a20f2a9214ab33240/DifferentialGeometry/Topology/SphereSeparation/BicollarHomotopy.lean#L72),
   [lift](https://github.com/qinz1yang/differential-geometry/blob/13c41a632efb8fbf93101c8a20f2a9214ab33240/DifferentialGeometry/Topology/SphereSeparation/BicollarHomotopy.lean#L150),
-  and [complement components](https://github.com/qinz1yang/differential-geometry/blob/13c41a632efb8fbf93101c8a20f2a9214ab33240/DifferentialGeometry/Topology/SphereSeparation/BicollarComponents.lean#L162).
+  and [complement
+  components](https://github.com/qinz1yang/differential-geometry/blob/13c41a632efb8fbf93101c8a20f2a9214ab33240/DifferentialGeometry/Topology/SphereSeparation/BicollarComponents.lean#L162).
 * [LeanEval Poincaré submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture).
 -/

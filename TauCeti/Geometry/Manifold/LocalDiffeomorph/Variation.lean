@@ -13,24 +13,28 @@ import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fields along a map as variation fields through a partial diffeomorphism
 
-Let `φ` be a `C^m` partial diffeomorphism, `m ≠ 0`, from a manifold `M` onto an open subset of a
-normed space `V`, let `u` be a map of a normed space `W` into `M`, `C^n` at `z` for some `n ≤ m`
-with `u z` in the source of `φ`, and let `ξ` be a vector field along `u` whose reading `Ξ = dφ ξ`
-in `φ` near `z` is `C^n` at `z`. Then
-`ξ` is the variation field at `a = 0` of the family `a ↦ φ⁻¹ (φ ∘ u + a Ξ)`: pushing the
-coordinate map along the straight lines in the direction `Ξ` realizes the field. This reduces
-statements about arbitrary vector fields along `u` to statements about variation fields of jointly
-smooth families.
+Let $`\varphi` be a $`C^m` partial diffeomorphism, $`m \ne 0`, from a manifold $`M` onto an open
+subset of a normed space $`V`, let $`u` be a map of a normed space $`W` into $`M`, $`C^n` at $`z`
+for some $`n \le m` with $`u(z)` in the source of $`\varphi`, and let $`\xi` be a vector field along
+$`u` whose reading $`\Xi = d\varphi\, \xi` in $`\varphi` near $`z` is $`C^n` at $`z`. Then $`\xi` is
+the variation field at $`a = 0` of the family $`a \mapsto \varphi^{-1}(\varphi \circ u + a \Xi)`:
+pushing the coordinate map along the straight lines in the direction $`\Xi` realizes the field. This
+reduces statements about arbitrary vector fields along $`u` to statements about variation fields of
+jointly smooth families.
 
 ## Main results
 
-* `PartialDiffeomorph.exists_family_curveVelocity_eq`: a vector field along a `C^n` map whose
-  reading `Ξ` in a `C^m` partial diffeomorphism `φ` is `C^n`, with `n ≤ m` and `m ≠ 0`, is the
-  variation field of a jointly `C^n` family, equal to `φ⁻¹ (φ ∘ u + a Ξ)` near the base point.
+* {forward}`PartialDiffeomorph.exists_family_curveVelocity_eq`: a vector field along a $`C^n` map
+  whose reading $`\Xi` in a $`C^m` partial diffeomorphism $`\varphi` is $`C^n`, with $`n \le m` and
+  $`m \ne 0`, is the variation field of a jointly $`C^n` family, equal to
+  $`\varphi^{-1}(\varphi \circ u + a \Xi)` near the base point.
 -/
 
 public section
@@ -48,10 +52,11 @@ variable {E H M V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topolog
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup V]
   [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- A vector field `ξ` along a `C^n` map `u`, read in a `C^m` partial diffeomorphism `φ`
-(`m ≠ 0`, `n ≤ m`) near `z` as a `C^n` map `Ξ`, is the variation field at `a = 0` of a jointly
-`C^n` family `u_a` with `u_0 = u`, equal to `φ⁻¹ (φ ∘ u + a Ξ)` near `z`, whose reading in `φ` has
-variation field `Ξ` near `z`. -/
+/-- A vector field {lean}`ξ` along a $`C^n` map {lean}`u`, read in a $`C^m` partial diffeomorphism
+{lean}`φ` ($`m \ne 0`, $`n \le m`) near {lean}`z` as a $`C^n` map {lean}`Ξ`, is the variation field
+at $`a = 0` of a jointly $`C^n` family $`u_a` with $`u_0 = u`, equal to
+$`\varphi^{-1}(\varphi \circ u + a \Xi)` near {lean}`z`, whose reading in {lean}`φ` has variation
+field {lean}`Ξ` near {lean}`z`. -/
 theorem exists_family_curveVelocity_eq {m n : WithTop ℕ∞}
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V m) (hm : m ≠ 0) (hnm : n ≤ m)
     {u : W → M} {z : W} (hu : ContMDiffAt 𝓘(ℝ, W) I n u z) (hsrc : u z ∈ φ.source)

@@ -14,62 +14,73 @@ public import TauCeti.Geometry.Manifold.Riemannian.Prod.Gradient
 public import TauCeti.Geometry.Manifold.Riemannian.Pullback.Descent
 import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.IntegralCurve.Monotone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The metric `dt² + g` on the mapping torus of an isometry
+# The metric $`dt^2 + g` on the mapping torus of an isometry
 
-Let `Φ` be a smooth isometry of a Riemannian manifold `(M, g)`. On the cover `ℝ × M` of the smooth
-mapping torus `Y = (ℝ × M) / ((t, x) ∼ (t + 1, Φ⁻¹ x))` (`TauCeti.SmoothMappingTorus`), the product
-metric `dt² + g` is invariant under the deck transformations `(t, x) ↦ (t + k, Φ^(-k) x)`, since
-these translate `t` and act on `M` by the isometries `Φ^(-k)`. So it descends to a metric on `Y`
-(`TauCeti.SmoothMappingTorus.productMetric`), for which the quotient map `ℝ × M → Y`,
-`(t, x) ↦ [t, x]`, is a local Riemannian isometry
-(`TauCeti.SmoothMappingTorus.isLocalRiemannianIsometry_uncurry_mk`). It is the only metric on `Y`
-with this property (`TauCeti.SmoothMappingTorus.eq_productMetric`).
+Let $`\Phi` be a smooth isometry of a Riemannian manifold $`(M, g)`. On the cover
+$`\mathbb{R} \times M` of the smooth mapping torus
+$`Y = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \Phi^{-1} x))`
+({name}`TauCeti.SmoothMappingTorus`), the product metric $`dt^2 + g` is invariant under the deck
+transformations $`(t, x) \mapsto (t + k, \Phi^{-k} x)`, since these translate $`t` and act on $`M`
+by the isometries $`\Phi^{-k}`. So it descends to a metric on $`Y`
+({forward}`TauCeti.SmoothMappingTorus.productMetric`), for which the quotient map
+$`\mathbb{R} \times M \to Y`, $`(t, x) \mapsto [t, x]`, is a local Riemannian isometry
+({forward}`TauCeti.SmoothMappingTorus.isLocalRiemannianIsometry_uncurry_mk`). It is the only metric
+on $`Y` with this property ({forward}`TauCeti.SmoothMappingTorus.eq_productMetric`).
 
-**Gradients of invariant functions.** Let `h` be a `C¹` function on `M` with `h ∘ Φ = h`, and `h_Y`
-the function `[t, x] ↦ h x` it induces on `Y` (`TauCeti.SmoothMappingTorus.liftOfInvariant`). For
-any metric on `Y` making the quotient map a local isometry from `dt² + g`, such as `productMetric`,
-the gradient of `h_Y` at `[t, x]` is the image of `(0, grad h x)` under the differential of the
-quotient map (`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_mgradient`): it has no component
-along `∂_t`.
-Hence
+*Gradients of invariant functions.* Let $`h` be a $`C^1` function on $`M` with $`h \circ \Phi = h`,
+and $`h_Y` the function $`[t, x] \mapsto h x` it induces on $`Y`
+({name}`TauCeti.SmoothMappingTorus.liftOfInvariant`). For any metric on $`Y` making the quotient map
+a local isometry from $`dt^2 + g`, such as
+{forward (full := TauCeti.SmoothMappingTorus.productMetric)}`productMetric`, the gradient of $`h_Y`
+at $`[t, x]` is the image of $`(0, \operatorname{grad}(h, x))` under the differential of the
+quotient map ({forward}`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_mgradient`): it has no
+component along $`\partial_t`. Hence
 
-* for every negative gradient trajectory `γ` of `h` on `M` (over any time set) and every `t`, the
-  curve `σ ↦ [t, γ σ]` is a negative gradient trajectory of `h_Y` on `Y`
-  (`TauCeti.SmoothMappingTorus.isMIntegralCurveOn_mk_neg_mgradient_liftOfInvariant`);
-* every negative gradient trajectory of `h_Y` over an open preconnected time set stays in one fibre
-  of the projection `Y → ℝ / ℤ`: its coordinate `t` is constant
-  (`TauCeti.SmoothMappingTorus.proj_eq_of_isMIntegralCurveOn_neg_mgradient_liftOfInvariant`).
+* for every negative gradient trajectory $`\gamma` of $`h` on $`M` (over any time set) and every
+  $`t`, the curve $`\sigma \mapsto [t, \gamma \sigma]` is a negative gradient trajectory of $`h_Y`
+  on $`Y`
+  ({forward}`TauCeti.SmoothMappingTorus.isMIntegralCurveOn_mk_neg_mgradient_liftOfInvariant`);
+* every negative gradient trajectory of $`h_Y` over an open preconnected time set stays in one fibre
+  of the projection $`Y \to \mathbb{R} / \mathbb{Z}`: its coordinate $`t` is constant
+  ({forward}`TauCeti.SmoothMappingTorus.proj_eq_of_isMIntegralCurveOn_neg_mgradient_liftOfInvariant`).
 
-These are the trajectory computations of Morse–Bott functions on mapping tori, such as `cos θ` on
-the Klein bottle, the mapping torus of complex conjugation of the circle, and `z + ε cos θ` on the
-mapping torus of `S² × S¹` under a reflection: there the trajectories between critical circles are
-read fibrewise from trajectories on `M`.
+These are the trajectory computations of Morse–Bott functions on mapping tori, such as
+$`\cos \theta` on the Klein bottle, the mapping torus of complex conjugation of the circle, and
+$`z + \varepsilon \cos \theta` on the mapping torus of $`S^2 \times S^1` under a reflection: there
+the trajectories between critical circles are read fibrewise from trajectories on $`M`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.productMetric Φ`: the metric `dt² + g` on the mapping torus of an
-  isometry `Φ`.
+* {forward}`TauCeti.SmoothMappingTorus.productMetric` $`\Phi`: the metric $`dt^2 + g` on the mapping
+  torus of an isometry $`\Phi`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.productMetric_inner_mfderiv_uncurry_mk`: the metric `productMetric`
-  pairs the images of tangent vectors `(s, v)` and `(s', v')` at `(t, x)` to `s s' + ⟪v, v'⟫`.
-* `TauCeti.SmoothMappingTorus.isLocalRiemannianIsometry_uncurry_mk`: the quotient map is a local
-  Riemannian isometry from `dt² + g` to `productMetric`.
-* `TauCeti.SmoothMappingTorus.eq_productMetric`: `productMetric` is the only metric with this
-  property.
-* `TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_mgradient`: the gradient of an induced function.
-* `TauCeti.SmoothMappingTorus.mfderiv_proj_mgradient_liftOfInvariant`: it is vertical.
-* `TauCeti.SmoothMappingTorus.isMIntegralCurveOn_mk_neg_mgradient_liftOfInvariant`,
-  `TauCeti.SmoothMappingTorus.proj_eq_of_isMIntegralCurveOn_neg_mgradient_liftOfInvariant`, and
-  their global versions for curves defined for all time: negative gradient trajectories on the
+* {forward}`TauCeti.SmoothMappingTorus.productMetric_inner_mfderiv_uncurry_mk`: the metric
+  {forward (full := TauCeti.SmoothMappingTorus.productMetric)}`productMetric` pairs the images of
+  tangent vectors $`(s, v)` and $`(s', v')` at $`(t, x)` to $`s s' + \langle v, v' \rangle`.
+* {forward}`TauCeti.SmoothMappingTorus.isLocalRiemannianIsometry_uncurry_mk`: the quotient map is a
+  local Riemannian isometry from $`dt^2 + g` to
+  {forward (full := TauCeti.SmoothMappingTorus.productMetric)}`productMetric`.
+* {forward}`TauCeti.SmoothMappingTorus.eq_productMetric`:
+  {forward (full := TauCeti.SmoothMappingTorus.productMetric)}`productMetric` is the only metric
+  with this property.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_uncurry_mk_mgradient`: the gradient of an induced
+  function.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_proj_mgradient_liftOfInvariant`: it is vertical.
+* {forward}`TauCeti.SmoothMappingTorus.isMIntegralCurveOn_mk_neg_mgradient_liftOfInvariant`,
+  {forward}`TauCeti.SmoothMappingTorus.proj_eq_of_isMIntegralCurveOn_neg_mgradient_liftOfInvariant`,
+  and their global versions for curves defined for all time: negative gradient trajectories on the
   fibres.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (product metrics and quotients by isometric group actions).
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, §6 (Morse–Bott functions and their trajectories).
@@ -87,7 +98,7 @@ namespace TauCeti.SmoothMappingTorus
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-! ### The metric `dt² + g` -/
+/-! ### The metric $`dt^2 + g` -/
 
 section Metric
 
@@ -95,15 +106,16 @@ variable [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M]
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)] (Φ : Isom I M)
 
-/-- The product metric `dt² + g` on the cover `ℝ × M` of the mapping torus, as a smooth Riemannian
-metric. -/
+/-- The product metric $`dt^2 + g` on the cover $`\mathbb{R} \times M` of the mapping torus, as a
+smooth Riemannian metric. -/
 private def prodMetric : ContMDiffRiemannianMetric (𝓘(ℝ).prod I) ∞ (ℝ × E)
     (fun z : Cover Φ.toDiffeomorph ↦ TangentSpace (𝓘(ℝ).prod I) z) :=
   ((riemannianMetricVectorSpace ℝ).ofLE le_top).prodTangentSpace
     ContMDiffRiemannianMetric.ofIsContMDiffRiemannianBundle
 
 omit [T2Space M] [LocallyCompactSpace M] in
-/-- The smooth metric `prodMetric Φ` is the product metric installed on `ℝ × M`. -/
+/-- The smooth metric {lean}`prodMetric Φ` is the product metric installed on
+$`\mathbb{R} \times M`. -/
 private theorem prodMetric_inner (p : ℝ × M) (v w : TangentSpace (𝓘(ℝ).prod I) p) :
     (prodMetric Φ).inner (p : Cover Φ.toDiffeomorph) v w = inner ℝ v w := by
   refine (ContMDiffRiemannianMetric.prodTangentSpace_inner (M := ℝ) (N := M) _ _ p v w).trans ?_
@@ -113,8 +125,8 @@ private theorem prodMetric_inner (p : ℝ × M) (v w : TangentSpace (𝓘(ℝ).p
   rfl
 
 omit [T2Space M] [LocallyCompactSpace M] in
-/-- The deck transformations `k • (t, x) = (t + k, Φ^(-k) x)` are isometries of `dt² + g`: they
-translate `t` and act on `M` by the isometries `Φ^(-k)`. -/
+/-- The deck transformations $`k \cdot (t, x) = (t + k, \Phi^{-k} x)` are isometries of $`dt^2 + g`:
+they translate $`t` and act on {lean}`M` by the isometries $`\Phi^{-k}`. -/
 private theorem prodMetric_inner_mfderiv_smul (k : Multiplicative ℤ) (z : Cover Φ.toDiffeomorph)
     (v w : TangentSpace (𝓘(ℝ).prod I) z) :
     (prodMetric Φ).inner (k • z) (mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (k • ·) z v)
@@ -139,16 +151,16 @@ private theorem prodMetric_inner_mfderiv_smul (k : Multiplicative ℤ) (z : Cove
   rw [← hψ] at h
   exact h
 
-/-- **The metric `dt² + g` on the mapping torus of an isometry `Φ` of `(M, g)`**, the quotient of
-the product metric on `ℝ × M` by the deck transformations `(t, x) ↦ (t + k, Φ^(-k) x)`, which are
-isometries of `dt² + g`. -/
+/-- *The metric $`dt^2 + g` on the mapping torus of an isometry {lean}`Φ` of $`(M, g)`*, the
+quotient of the product metric on $`\mathbb{R} \times M` by the deck transformations
+$`(t, x) \mapsto (t + k, \Phi^{-k} x)`, which are isometries of $`dt^2 + g`. -/
 def productMetric : ContMDiffRiemannianMetric (𝓘(ℝ).prod I) ∞ (ℝ × E)
     (fun z : SmoothMappingTorus Φ.toDiffeomorph ↦ TangentSpace (𝓘(ℝ).prod I) z) :=
   (prodMetric Φ).quotient (prodMetric_inner_mfderiv_smul Φ)
 
-/-- The metric `dt² + g` pairs the images of two tangent vectors of `ℝ × M` under the quotient map
-`ℝ × M → Y` as the product metric does: `(s, v)` and `(s', v')` at `(t, x)` pair to
-`s s' + ⟪v, v'⟫`. -/
+/-- The metric $`dt^2 + g` pairs the images of two tangent vectors of $`\mathbb{R} \times M` under
+the quotient map $`\mathbb{R} \times M \to Y` as the product metric does: $`(s, v)` and $`(s', v')`
+at $`(t, x)` pair to $`s s' + \langle v, v' \rangle`. -/
 theorem productMetric_inner_mfderiv_uncurry_mk (t : ℝ) (x : M)
     (v w : TangentSpace (𝓘(ℝ).prod I) (t, x)) :
     (productMetric Φ).inner (mk Φ.toDiffeomorph t x)
@@ -162,8 +174,8 @@ theorem productMetric_inner_mfderiv_uncurry_mk (t : ℝ) (x : M)
   rw [h, mk_def, Cover.ofProd_apply]
   exact ((prodMetric Φ).quotient_inner_mfderiv _ (t, x) v w).trans (prodMetric_inner Φ _ v w)
 
-/-- **The quotient map is a local Riemannian isometry** from the product metric `dt² + g` on
-`ℝ × M` to the metric `productMetric Φ` on the mapping torus. -/
+/-- *The quotient map is a local Riemannian isometry* from the product metric $`dt^2 + g` on
+$`\mathbb{R} \times M` to the metric {lean}`productMetric Φ` on the mapping torus. -/
 theorem isLocalRiemannianIsometry_uncurry_mk :
     letI : RiemannianBundle
         (fun z : SmoothMappingTorus Φ.toDiffeomorph ↦ TangentSpace (𝓘(ℝ).prod I) z) :=
@@ -176,8 +188,9 @@ theorem isLocalRiemannianIsometry_uncurry_mk :
     (isLocalDiffeomorph_uncurry_mk _).isInvertible_mfderiv (by simp),
     fun p v w ↦ productMetric_inner_mfderiv_uncurry_mk Φ p.1 p.2 v w⟩
 
-/-- **Uniqueness of the metric `dt² + g`.** A metric on the mapping torus for which the quotient
-map `ℝ × M → Y` preserves the inner products of the product metric is `productMetric Φ`. -/
+/-- *Uniqueness of the metric $`dt^2 + g`.* A metric on the mapping torus for which the quotient map
+$`\mathbb{R} \times M \to Y` preserves the inner products of the product metric is
+{lean}`productMetric Φ`. -/
 theorem eq_productMetric
     (g : ContMDiffRiemannianMetric (𝓘(ℝ).prod I) ∞ (ℝ × E)
       (fun z : SmoothMappingTorus Φ.toDiffeomorph ↦ TangentSpace (𝓘(ℝ).prod I) z))
@@ -206,10 +219,12 @@ variable [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [LocallyComp
   [RiemannianBundle (fun z : SmoothMappingTorus φ ↦ TangentSpace (𝓘(ℝ).prod I) z)]
   {h : M → ℝ} (hh : ∀ x, h (φ x) = h x)
 
-/-- **The gradient of an induced function.** Let the quotient map `ℝ × M → Y` be a local
-Riemannian isometry from `dt² + g`, as it is for `TauCeti.SmoothMappingTorus.productMetric`, and
-let `h` be a `C¹` function on `M` with `h ∘ φ = h`. The gradient of the function `[t, x] ↦ h x` at
-`[t, x]` is the image of `(0, grad h x)` under the differential of the quotient map. -/
+/-- *The gradient of an induced function.* Let the quotient map $`\mathbb{R} \times M \to Y` be a
+local Riemannian isometry from $`dt^2 + g`, as it is for
+{name}`TauCeti.SmoothMappingTorus.productMetric`, and let {lean}`h` be a $`C^1` function on
+{lean}`M` with $`h \circ \varphi = h`. The gradient of the function $`[t, x] \mapsto h x` at
+$`[t, x]` is the image of $`(0, \operatorname{grad}(h, x))` under the differential of the quotient
+map. -/
 theorem mfderiv_uncurry_mk_mgradient
     (hY : IsLocalRiemannianIsometry (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)))
     (hd : ContMDiff I 𝓘(ℝ) 1 h) (t : ℝ) (x : M) :
@@ -234,8 +249,8 @@ theorem mfderiv_uncurry_mk_mgradient
   rw [hv] at hgrad
   exact hgrad
 
-/-- **The gradient of an induced function is vertical.** Its image under the differential of the
-projection `Y → ℝ / ℤ` vanishes. -/
+/-- *The gradient of an induced function is vertical.* Its image under the differential of the
+projection $`Y \to \mathbb{R} / \mathbb{Z}` vanishes. -/
 theorem mfderiv_proj_mgradient_liftOfInvariant
     (hY : IsLocalRiemannianIsometry (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)))
     (hd : ContMDiff I 𝓘(ℝ) 1 h) (z : SmoothMappingTorus φ) :
@@ -245,9 +260,10 @@ theorem mfderiv_proj_mgradient_liftOfInvariant
   rw [uncurry_apply_pair, ← mfderiv_uncurry_mk_mgradient hh hY hd]
   exact mfderiv_proj_mfderiv_uncurry_mk φ t x 0 _
 
-/-- **Negative gradient trajectories in the fibres.** For every negative gradient trajectory `γ` of
-`h` on `M` over a time set `s` and every `t`, the curve `σ ↦ [t, γ σ]` is a negative gradient
-trajectory over `s` of the induced function `[t, x] ↦ h x` on the mapping torus. -/
+/-- *Negative gradient trajectories in the fibres.* For every negative gradient trajectory {lean}`γ`
+of {lean}`h` on {lean}`M` over a time set {lean}`s` and every {lean}`t`, the curve
+$`\sigma \mapsto [t, \gamma \sigma]` is a negative gradient trajectory over {lean}`s` of the induced
+function $`[t, x] \mapsto h x` on the mapping torus. -/
 theorem isMIntegralCurveOn_mk_neg_mgradient_liftOfInvariant
     (hY : IsLocalRiemannianIsometry (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)))
     (hd : ContMDiff I 𝓘(ℝ) 1 h) (t : ℝ) {γ : ℝ → M} {s : Set ℝ}
@@ -259,9 +275,9 @@ theorem isMIntegralCurveOn_mk_neg_mgradient_liftOfInvariant
   rw [Pi.neg_apply, map_neg, mfderiv_mk_apply φ (by simp), Pi.neg_apply,
     mfderiv_uncurry_mk_mgradient hh hY hd]
 
-/-- **Negative gradient trajectories in the fibres.** For every negative gradient trajectory `γ` of
-`h` on `M` and every `t`, the curve `σ ↦ [t, γ σ]` is a negative gradient trajectory of the induced
-function `[t, x] ↦ h x` on the mapping torus. -/
+/-- *Negative gradient trajectories in the fibres.* For every negative gradient trajectory {lean}`γ`
+of {lean}`h` on {lean}`M` and every {lean}`t`, the curve $`\sigma \mapsto [t, \gamma \sigma]` is a
+negative gradient trajectory of the induced function $`[t, x] \mapsto h x` on the mapping torus. -/
 theorem isMIntegralCurve_mk_neg_mgradient_liftOfInvariant
     (hY : IsLocalRiemannianIsometry (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)))
     (hd : ContMDiff I 𝓘(ℝ) 1 h) (t : ℝ) {γ : ℝ → M} (hγ : IsMIntegralCurve γ (-mgradient I h)) :
@@ -271,9 +287,9 @@ theorem isMIntegralCurve_mk_neg_mgradient_liftOfInvariant
     isMIntegralCurveOn_mk_neg_mgradient_liftOfInvariant hh hY hd t
       (isMIntegralCurve_iff_isMIntegralCurveOn.1 hγ)
 
-/-- **Negative gradient trajectories keep `t` constant.** Every negative gradient trajectory of
-the induced function `[t, x] ↦ h x` on the mapping torus over an open preconnected time set `s`
-stays in one fibre of the projection `Y → ℝ / ℤ`. -/
+/-- *Negative gradient trajectories keep $`t` constant.* Every negative gradient trajectory of the
+induced function $`[t, x] \mapsto h x` on the mapping torus over an open preconnected time set
+{lean}`s` stays in one fibre of the projection $`Y \to \mathbb{R} / \mathbb{Z}`. -/
 theorem proj_eq_of_isMIntegralCurveOn_neg_mgradient_liftOfInvariant
     (hY : IsLocalRiemannianIsometry (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)))
     (hd : ContMDiff I 𝓘(ℝ) 1 h) {Γ : ℝ → SmoothMappingTorus φ} {s : Set ℝ}
@@ -286,9 +302,9 @@ theorem proj_eq_of_isMIntegralCurveOn_neg_mgradient_liftOfInvariant
       rw [Pi.neg_apply, map_neg, mfderiv_proj_mgradient_liftOfInvariant hh hY hd, neg_zero])
     hσ' hσ
 
-/-- **Negative gradient trajectories keep `t` constant.** Every negative gradient trajectory of
-the induced function `[t, x] ↦ h x` on the mapping torus stays in one fibre of the projection
-`Y → ℝ / ℤ`. -/
+/-- *Negative gradient trajectories keep $`t` constant.* Every negative gradient trajectory of
+the induced function $`[t, x] \mapsto h x` on the mapping torus stays in one fibre of the projection
+$`Y \to \mathbb{R} / \mathbb{Z}`. -/
 theorem proj_eq_of_isMIntegralCurve_neg_mgradient_liftOfInvariant
     (hY : IsLocalRiemannianIsometry (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (uncurry (mk φ)))
     (hd : ContMDiff I 𝓘(ℝ) 1 h) {Γ : ℝ → SmoothMappingTorus φ}

@@ -20,71 +20,81 @@ import TauCeti.RingTheory.NovikovSeries.OrbitZeta.Univariate
 import TauCeti.Topology.Homotopy.Homotopic.Iterate
 import TauCeti.Topology.Homotopy.LabelOpens
 import TauCeti.Topology.Homotopy.LocallyContractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Signed counts of closed orbits in each class of `H₁(Y_φ; ℤ)` do not depend on the perturbation
+# Signed counts of closed orbits in each class of $`H_1(Y_{\varphi}; \mathbb{Z})` do not depend on
+the perturbation
 
-Let `φ` be a diffeomorphism of a compact boundaryless manifold `M`, possibly with degenerate
-periodic points, and let `ψ ∘ Φ₁ = φ` for a diffeotopy `Φ`, so that `ψ` is a perturbation of `φ`
-in its isotopy class. The diffeomorphism `F : Y_φ ≃ Y_ψ` of mapping tori induced by `Φ`
-(`TauCeti.SmoothMappingTorus.congrDiffeotopy`) carries the class in `H₁(Y_ψ; ℤ)` of the closed
-orbit through a point `x` with `ψ^[n] x = x` to a class `F⁻¹_* [γ_x] ∈ H₁(Y_φ; ℤ)`. This file
-shows that the signed count of the nondegenerate fixed points of `ψ^[n]` whose closed orbits have
-a given class `g ∈ H₁(Y_φ; ℤ)` does not depend on the perturbation
-(`TauCeti.SmoothMappingTorus.sum_fixedPointSign_eq_of_congrDiffeotopy`). Consequently, if all
-iterates of two such perturbations `ψ` and `ψ'` have only nondegenerate fixed points, their orbit
-zeta functions, transported to the Novikov completion of `H₁(Y_φ; ℤ)`, are equal
-(`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy`).
-Pushed forward along the time period, both are the fixed-point index zeta function of `φ`
-(`TauCeti.SmoothMappingTorus.`
-`mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`); the equality
-here also keeps the components of the classes in the kernel of the time period, torsion and free,
-which that pushforward forgets. If the two perturbations are only nondegenerate up to a period
-`C`, the transported orbit zeta functions of their periodic orbits of period at most `C` agree in
-every period at most `C`
-(`TauCeti.SmoothMappingTorus.`
-`orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration`), again
-with no condition on `H₁(Y_φ; ℤ)` and none on the iterates beyond `C`.
+Let $`\varphi` be a diffeomorphism of a compact boundaryless manifold $`M`, possibly with degenerate
+periodic points, and let $`\psi \circ \Phi_1 = \varphi` for a diffeotopy $`\Phi`, so that $`\psi` is
+a perturbation of $`\varphi` in its isotopy class. The diffeomorphism
+$`F : Y_{\varphi} \simeq Y_{\psi}` of mapping tori induced by $`\Phi`
+({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`) carries the class in
+$`H_1(Y_{\psi}; \mathbb{Z})` of the closed orbit through a point $`x` with $`\psi^n x = x` to a
+class $`F^{-1}_* [\gamma_x] \in H_1(Y_{\varphi}; \mathbb{Z})`. This file shows that the signed count
+of the nondegenerate fixed points of $`\psi^n` whose closed orbits have a given class
+$`g \in H_1(Y_{\varphi}; \mathbb{Z})` does not depend on the perturbation
+({forward}`TauCeti.SmoothMappingTorus.sum_fixedPointSign_eq_of_congrDiffeotopy`). Consequently, if
+all iterates of two such perturbations $`\psi` and $`\psi'` have only nondegenerate fixed points,
+their orbit zeta functions, transported to the Novikov completion of
+$`H_1(Y_{\varphi}; \mathbb{Z})`, are equal
+({forward}`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy`).
+Pushed forward along the time period, both are the fixed-point index zeta function of $`\varphi`
+({name}`TauCeti.SmoothMappingTorus`
+{name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.FixedPointIndex")}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_symm_congrDiffeotopy_eq_ofPowerSeries_fixedPointIndexZeta`);
+the equality here also keeps the components of the classes in the kernel of the time period, torsion
+and free, which that pushforward forgets. If the two perturbations are only nondegenerate up to a
+period $`C`, the transported orbit zeta functions of their periodic orbits of period at most $`C`
+agree in every period at most $`C` ({name}`TauCeti.SmoothMappingTorus`
+{forward (full := TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration)}`orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration`),
+again with no condition on $`H_1(Y_{\varphi}; \mathbb{Z})` and none on the iterates beyond $`C`.
 
-**The isotopy.** For `s ∈ [0, 1]` put `ψ_s = φ ∘ Φ_s⁻¹`, so that `ψ₀ = φ` and `ψ₁ = ψ`. The
-diffeotopy `Φ` reparametrized to the times `[0, s]` ends at `Φ_s`, so it induces a diffeomorphism
-`F_s : Y_φ ≃ Y_(ψ_s)`, with `F₀` induced by the constant diffeotopy whatever `Φ` is, and
-`F₁ = F`. A fixed point `x` of `ψ_s^[n]` gets the
-label `F_s⁻¹_* [γ_x] ∈ H₁(Y_φ; ℤ)`. The closed orbit `τ ↦ F_s⁻¹ [n τ, x]` depends continuously on
-`(s, x)`. Since `Y_φ` is a manifold, nearby loops are conjugate, so they have the same class
-(`TauCeti.isLocallyConstant_loopClass`): the label is continuous on the compact fixed set
-`{(s, x) | ψ_s^[n] x = x}`. The labelled count of the fixed points of `ψ^[n]` is then an index of
-`φ^[n]` (`TauCeti.retractFixedPointIndex_eq_sum_fixedPointSign_of_homotopy`), and both `ψ` and `ψ'`
-are compared with `φ`, at which the labels of the two isotopies agree.
+*The isotopy.* For $`s \in [0, 1]` put $`\psi_s = \varphi \circ \Phi_s^{-1}`, so that
+$`\psi_0 = \varphi` and $`\psi_1 = \psi`. The diffeotopy $`\Phi` reparametrized to the times
+$`[0, s]` ends at $`\Phi_s`, so it induces a diffeomorphism $`F_s : Y_{\varphi} \simeq Y_{\psi_s}`,
+with $`F_0` induced by the constant diffeotopy whatever $`\Phi` is, and $`F_1 = F`. A fixed point
+$`x` of $`\psi_s^n` gets the label $`(F_s^{-1})_* [\gamma_x] \in H_1(Y_{\varphi}; \mathbb{Z})`. The
+closed orbit $`\tau \mapsto F_s^{-1} [n \tau, x]` depends continuously on $`(s, x)`. Since
+$`Y_{\varphi}` is a manifold, nearby loops are conjugate, so they have the same class
+({name}`TauCeti.isLocallyConstant_loopClass`): the label is continuous on the compact fixed set
+$`\{(s, x) \mid \psi_s^n(x) = x\}`. The labelled count of the fixed points of $`\psi^n` is then an
+index of $`\varphi^n` ({name}`TauCeti.retractFixedPointIndex_eq_sum_fixedPointSign_of_homotopy`),
+and both $`\psi` and $`\psi'` are compared with $`\varphi`, at which the labels of the two isotopies
+agree.
 
-**The zeta function.** The coefficient at `g` of the logarithm of the transported orbit zeta
-function is `(1 / n) ∑ sgn det (1 - d(ψ^[n])_x)` over the fixed points `x` of `ψ^[n]` of label
-`g`, where `n` is the time period of `g`
-(`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`). The labelled counts thus
-determine the orbit zeta function, its classes included. Below a cutoff `C` the same holds for
-the orbits of period at most `C`: an iterate of class `g` has period `n`, so for `n ≤ C` it is an
-iterate of one of these orbits, and the coefficient at `g` is the coefficient of `t^n` in a
-univariate orbit logarithm whose signs keep only the iterates of class `g`
-(`TauCeti.NovikovSeries.coeff_orbitLog_eq_coeff_orbitLog_natCast`), and `n` times it is the
-labelled count of the fixed points of `ψ^[n]`.
+*The zeta function.* The coefficient at $`g` of the logarithm of the transported orbit zeta function
+is $`\frac{1}{n} \sum \operatorname{sgn} \det (1 - d(\psi^n)_x)` over the fixed points $`x` of
+$`\psi^n` of label $`g`, where $`n` is the time period of $`g`
+({name}`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`). The labelled counts thus
+determine the orbit zeta function, its classes included. Below a cutoff $`C` the same holds for the
+orbits of period at most $`C`: an iterate of class $`g` has period $`n`, so for $`n \le C` it is an
+iterate of one of these orbits, and the coefficient at $`g` is the coefficient of $`t^n` in a
+univariate orbit logarithm whose signs keep only the iterates of class $`g`
+({name}`TauCeti.NovikovSeries.coeff_orbitLog_eq_coeff_orbitLog_natCast`), and $`n` times it is the
+labelled count of the fixed points of $`\psi^n`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.sum_fixedPointSign_eq_of_congrDiffeotopy`: two perturbations of `φ`
-  have the same signed count of fixed points of `ψ^[n]` in each class of `H₁(Y_φ; ℤ)`.
-* `TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy`:
-  two perturbations of `φ` that are nondegenerate in every period have equal orbit zeta functions
-  in the Novikov completion of `H₁(Y_φ; ℤ)`.
-* `TauCeti.SmoothMappingTorus.`
-  `orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration`: two
-  perturbations of `φ` that are nondegenerate up to a period `C` have orbit zeta functions of their
-  orbits of period at most `C` that agree in `H₁(Y_φ; ℤ)` in every period at most `C`.
+* {forward}`TauCeti.SmoothMappingTorus.sum_fixedPointSign_eq_of_congrDiffeotopy`: two perturbations
+  of $`\varphi` have the same signed count of fixed points of $`\psi^n` in each class of
+  $`H_1(Y_{\varphi}; \mathbb{Z})`.
+* {forward}`TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy`:
+  two perturbations of $`\varphi` that are nondegenerate in every period have equal orbit zeta
+  functions in the Novikov completion of $`H_1(Y_{\varphi}; \mathbb{Z})`.
+* {name}`TauCeti.SmoothMappingTorus`
+  {forward (full := TauCeti.SmoothMappingTorus.orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration)}`orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration`:
+  two perturbations of $`\varphi` that are nondegenerate up to a period $`C` have orbit zeta
+  functions of their orbits of period at most $`C` that agree in $`H_1(Y_{\varphi}; \mathbb{Z})` in
+  every period at most $`C`.
 
 ## References
 
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158, §3 (the zeta function of a symplectic map and its perturbations).
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapter VII, §5.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapter VII, §5.
 -/
 
 public section
@@ -100,9 +110,10 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   {φ ψ : M ≃ₘ⟮I, I⟯ M} {Φ : Diffeotopy I ∞ M}
 
-/-! ### The isotopy from `φ` to a perturbation -/
+/-! ### The isotopy from $`\varphi` to a perturbation -/
 
-/-- The diffeotopy `Φ` run over the times `[0, s]`: its time-`τ` slice is `Φ_(s τ)`. -/
+/-- The diffeotopy {lean}`Φ` run over the times $`[0, s]`: its time-$`\tau` slice is
+$`\Phi_{s \tau}`. -/
 private def isotopyDiffeotopy (Φ : Diffeotopy I ∞ M) (s : unitInterval) : Diffeotopy I ∞ M :=
   Φ.reparam ⟨(s * ·), contMDiff_mul_left.of_le le_top⟩
 
@@ -124,7 +135,8 @@ private theorem isotopyDiffeotopy_zero : isotopyDiffeotopy Φ 0 = Diffeotopy.ref
   rw [isotopyDiffeotopy, show (⟨(0 * ·), _⟩ : C^∞⟮𝓡∂ 1, unitInterval; 𝓡∂ 1, unitInterval⟯) =
     ContMDiffMap.const 0 from ContMDiffMap.ext fun τ ↦ zero_mul τ, Diffeotopy.reparam_const]
 
-/-- The map `ψ_s = φ ∘ Φ_s⁻¹` at time `s` of the isotopy from `φ` to `φ ∘ Φ₁⁻¹`. -/
+/-- The map $`\psi_s = \varphi \circ \Phi_s^{-1}` at time {lean}`s` of the isotopy from {lean}`φ` to
+$`\varphi \circ \Phi_1^{-1}`. -/
 private def isotopyMap (φ : M ≃ₘ⟮I, I⟯ M) (Φ : Diffeotopy I ∞ M) (s : unitInterval) :
     M ≃ₘ⟮I, I⟯ M :=
   φ * (Φ.timeSlice s)⁻¹
@@ -144,12 +156,13 @@ private theorem isotopyMap_zero : isotopyMap φ Φ 0 = φ := by
 private theorem isotopyMap_one (hΦ : ψ * Φ.final = φ) : isotopyMap φ Φ 1 = ψ := by
   rw [isotopyMap, ← Diffeotopy.final_def, ← hΦ, mul_inv_cancel_right]
 
-/-- The diffeotopy `Φ` run over the times `[0, s]` ends at `Φ_s`, so it joins `ψ_s` to `φ`. -/
+/-- The diffeotopy {lean}`Φ` run over the times $`[0, s]` ends at $`\Phi_s`, so it joins $`\psi_s`
+to {lean}`φ`. -/
 private theorem isotopyMap_mul_final_isotopyDiffeotopy (s : unitInterval) :
     isotopyMap φ Φ s * (isotopyDiffeotopy Φ s).final = φ := by
   rw [isotopyDiffeotopy_final, isotopyMap, inv_mul_cancel_right]
 
-/-- The iterates `ψ_s ^ k`, `k ∈ ℤ`, depend continuously on `(s, x)`. -/
+/-- The iterates $`\psi_s^k`, $`k \in \mathbb{Z}`, depend continuously on $`(s, x)`. -/
 private theorem continuous_isotopyMap_zpow (k : ℤ) :
     Continuous fun p : unitInterval × M ↦ (isotopyMap φ Φ p.1 ^ k) p.2 := by
   have hψ : Continuous fun p : unitInterval × M ↦ isotopyMap φ Φ p.1 p.2 := by
@@ -170,7 +183,7 @@ private theorem continuous_isotopyMap_zpow (k : ℤ) :
     simp only [zpow_sub_one, Diffeomorph.mul_apply]
     exact ih.comp h₂
 
-/-- The homotopy `(s, x) ↦ ψ_s x` from `φ` to `ψ`. -/
+/-- The homotopy $`(s, x) \mapsto \psi_s x` from {lean}`φ` to {lean}`ψ`. -/
 private def isotopyMapHomotopy (Φ : Diffeotopy I ∞ M) (hΦ : ψ * Φ.final = φ) :
     ContinuousMap.Homotopy (⟨φ, φ.continuous⟩ : C(M, M)) ⟨ψ, ψ.continuous⟩ where
   toFun p := isotopyMap φ Φ p.1 p.2
@@ -178,31 +191,31 @@ private def isotopyMapHomotopy (Φ : Diffeotopy I ∞ M) (hΦ : ψ * Φ.final = 
   map_zero_left x := by simp only [isotopyMap_zero, ContinuousMap.coe_mk]
   map_one_left x := by simp only [isotopyMap_one hΦ, ContinuousMap.coe_mk]
 
-/-- The homotopy `(s, x) ↦ ψ_s^[n] x` from `φ^[n]` to `ψ^[n]`. -/
+/-- The homotopy $`(s, x) \mapsto \psi_s^n x` from $`\varphi^n` to $`\psi^n`. -/
 private def isotopyHomotopy (Φ : Diffeotopy I ∞ M) (hΦ : ψ * Φ.final = φ) (n : ℕ) :
     ContinuousMap.Homotopy (⟨(⇑φ)^[n], φ.continuous.iterate n⟩ : C(M, M))
       ⟨(⇑ψ)^[n], ψ.continuous.iterate n⟩ :=
   (isotopyMapHomotopy Φ hΦ).iterate n
 
-/-- The homotopy `isotopyHomotopy Φ hΦ n` at time `s` is `ψ_s^[n]`. -/
+/-- The homotopy {lean}`isotopyHomotopy Φ hΦ n` at time $`s` is $`\psi_s^n`. -/
 private theorem isotopyHomotopy_apply (hΦ : ψ * Φ.final = φ) (n : ℕ) (p : unitInterval × M) :
     isotopyHomotopy Φ hΦ n p = (⇑(isotopyMap φ Φ p.1))^[n] p.2 :=
   ContinuousMap.Homotopy.iterate_apply _ _ _
 
-/-! ### The closed orbits of the isotopy, carried to `Y_φ` -/
+/-! ### The closed orbits of the isotopy, carried to $`Y_{\varphi}` -/
 
 section Transport
 
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I ∞ M]
 
-/-- The diffeomorphism `F_s : Y_φ ≃ Y_(ψ_s)` induced by the diffeotopy `Φ` reparametrized to the
-times `[0, s]`. -/
+/-- The diffeomorphism $`F_s : Y_{\varphi} \simeq Y_{\psi_s}` induced by the diffeotopy {lean}`Φ`
+reparametrized to the times $`[0, s]`. -/
 private def isotopyCongr (Φ : Diffeotopy I ∞ M) (s : unitInterval) :=
   congrDiffeotopy (isotopyDiffeotopy Φ s) (isotopyMap_mul_final_isotopyDiffeotopy (φ := φ) s)
     le_rfl
 
-/-- Near an integer time `k`, the point `F_s⁻¹ [t, x]` is `[t - k, Φ_(s c (t - k))⁻¹ (ψ_s ^ k x)]`,
-where `c` is the collared smooth transition. -/
+/-- Near an integer time {lean}`k`, the point $`F_s^{-1} [t, x]` is
+$`[t - k, \Phi_{s c(t - k)}^{-1}(\psi_s^k(x))]`, where $`c` is the collared smooth transition. -/
 private theorem isotopyCongr_symm_mk (s : unitInterval) (k : ℤ) {t : ℝ}
     (ht : t ∈ Ioo ((k : ℝ) - 1 / 4) (k + 1)) (x : M) :
     (isotopyCongr (φ := φ) Φ s).symm (mk (isotopyMap φ Φ s) t x) =
@@ -216,7 +229,7 @@ private theorem isotopyCongr_symm_mk (s : unitInterval) (k : ℤ) {t : ℝ}
       (isotopyMap_mul_final_isotopyDiffeotopy s)) k ht, Diffeomorph.mul_apply,
     Diffeomorph.mul_apply, Diffeotopy.timeSlice_apply, isotopyDiffeotopy_symm_apply, hmk]
 
-/-- The point `F_s⁻¹ [t, x]` depends continuously on `(s, t, x)`. -/
+/-- The point $`F_s^{-1} [t, x]` depends continuously on $`(s, t, x)`. -/
 private theorem continuous_isotopyCongr_symm_mk :
     Continuous fun q : unitInterval × ℝ × M ↦
       (isotopyCongr (φ := φ) Φ q.1).symm (mk (isotopyMap φ Φ q.1) q.2.1 q.2.2) := by
@@ -237,13 +250,14 @@ private theorem continuous_isotopyCongr_symm_mk :
   exact hG.continuousAt.congr
     (eventually_of_mem hmem fun q hq ↦ (isotopyCongr_symm_mk q.1 k hq q.2.2).symm)
 
-/-- The set of pairs `(s, x)` with `ψ_s^[n] x = x`, the fixed set of the homotopy `ψ_s^[n]`. -/
+/-- The set of pairs $`(s, x)` with $`\psi_s^n x = x`, the fixed set of the homotopy $`\psi_s^n`. -/
 private abbrev isotopyFixedSet (φ : M ≃ₘ⟮I, I⟯ M) (Φ : Diffeotopy I ∞ M) (n : ℕ) :
     Set (unitInterval × M) :=
   {p | (⇑(isotopyMap φ Φ p.1))^[n] p.2 = p.2}
 
-/-- The closed orbit of `ψ_s` through a fixed point `x` of `ψ_s^[n]`, carried to `Y_φ` by `F_s⁻¹`
-and parametrized by the unit interval: `τ ↦ F_s⁻¹ [n τ, x]`. -/
+/-- The closed orbit of $`\psi_s` through a fixed point $`x` of $`\psi_s^n`, carried to
+$`Y_{\varphi}` by $`F_s^{-1}` and parametrized by the unit interval:
+$`\tau \mapsto F_s^{-1} [n \tau, x]`. -/
 private def isotopyLoop (Φ : Diffeotopy I ∞ M) (n : ℕ) (p : isotopyFixedSet φ Φ n) :
     Path ((isotopyCongr (φ := φ) Φ p.val.1).symm (mk (isotopyMap φ Φ p.val.1) 0 p.val.2))
       ((isotopyCongr (φ := φ) Φ p.val.1).symm (mk (isotopyMap φ Φ p.val.1) 0 p.val.2)) where
@@ -261,7 +275,7 @@ private theorem isotopyLoop_apply (n : ℕ) (p : isotopyFixedSet φ Φ n) (τ : 
       (isotopyCongr (φ := φ) Φ p.val.1).symm (mk (isotopyMap φ Φ p.val.1) (n * τ) p.val.2) :=
   (rfl)
 
-/-- The family of carried closed orbits is continuous in the fixed point `(s, x)`. -/
+/-- The family of carried closed orbits is continuous in the fixed point $`(s, x)`. -/
 private theorem continuous_isotopyLoop (n : ℕ) :
     Continuous ↿(isotopyLoop (φ := φ) Φ n) :=
   continuous_isotopyCongr_symm_mk.comp ((continuous_subtypeVal.comp continuous_fst).fst.prodMk
@@ -269,8 +283,9 @@ private theorem continuous_isotopyLoop (n : ℕ) :
       (continuous_subtypeVal.comp continuous_fst).snd))
 
 open scoped Classical in
-/-- The label of `(s, x)`: when `ψ_s^[n] x = x`, the class `F_s⁻¹_* [γ_x] ∈ H₁(Y_φ; ℤ)` of the
-closed orbit through `x`, and `0` otherwise. -/
+/-- The label of $`(s, x)`: when $`\psi_s^n x = x`, the class
+$`(F_s^{-1})_* [\gamma_x] \in H_1(Y_{\varphi}; \mathbb{Z})` of the closed orbit through $`x`, and
+$`0` otherwise. -/
 private def isotopyLabel (Φ : Diffeotopy I ∞ M) (n : ℕ) (p : unitInterval × M) :
     ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1 :=
   if h : IsPeriodicPt (isotopyMap φ Φ p.1) n p.2 then
@@ -278,7 +293,7 @@ private def isotopyLabel (Φ : Diffeotopy I ∞ M) (n : ℕ) (p : unitInterval �
       (isotopyCongr (φ := φ) Φ p.1).symm.toHomeomorph.toContinuousMap (closedOrbitHomologyClass h)
   else 0
 
-/-- At a fixed point `x` of `ψ_s^[n]`, the label is `F_s⁻¹_* [γ_x]`. -/
+/-- At a fixed point $`x` of $`\psi_s^n`, the label is $`(F_s^{-1})_* [\gamma_x]`. -/
 private theorem isotopyLabel_of_isPeriodicPt {n : ℕ} {p : unitInterval × M}
     (h : IsPeriodicPt (isotopyMap φ Φ p.1) n p.2) :
     isotopyLabel Φ n p = ContinuousMap.singularHomologyMap ℤ 1
@@ -298,8 +313,8 @@ private theorem isotopyLabel_eq_loopClass (n : ℕ) (p : isotopyFixedSet φ Φ n
     ContinuousMap.coe_mk, closedOrbit_coe, Homeomorph.coe_toContinuousMap,
     Diffeomorph.coe_toHomeomorph]
 
-/-- **The label is locally constant on the fixed set.** Nearby carried closed orbits are
-conjugate loops of the manifold `Y_φ`. -/
+/-- *The label is locally constant on the fixed set.* Nearby carried closed orbits are
+conjugate loops of the manifold $`Y_{\varphi}`. -/
 private theorem isLocallyConstant_restrict_isotopyLabel (n : ℕ) :
     IsLocallyConstant fun p : isotopyFixedSet φ Φ n ↦ isotopyLabel (φ := φ) Φ n p := by
   have := (𝓘(ℝ).prod I).stronglyLocallyContractibleSpace
@@ -324,8 +339,8 @@ private theorem singularHomologyMap_symm_congrDiffeotopy_congr {Θ Θ' : Diffeot
   subst hΘ hψ
   rfl
 
-/-- At time `1` the label is the class `F⁻¹_* [γ_x]` carried by the diffeomorphism `F` induced
-by `Φ`. -/
+/-- At time $`1` the label is the class $`F^{-1}_* [\gamma_x]` carried by the diffeomorphism $`F`
+induced by {lean}`Φ`. -/
 private theorem isotopyLabel_one (hΦ : ψ * Φ.final = φ) {n : ℕ} {x : M}
     (hx : IsPeriodicPt ψ n x) :
     isotopyLabel Φ n (1, x) = ContinuousMap.singularHomologyMap ℤ 1
@@ -336,7 +351,7 @@ private theorem isotopyLabel_one (hΦ : ψ * Φ.final = φ) {n : ℕ} {x : M}
   exact singularHomologyMap_symm_congrDiffeotopy_congr _ _ isotopyDiffeotopy_one
     (isotopyMap_one hΦ) _ _
 
-/-- At time `0` the labels of two isotopies agree: both are carried by the diffeomorphism induced
+/-- At time $`0` the labels of two isotopies agree: both are carried by the diffeomorphism induced
 by the constant diffeotopy. -/
 private theorem isotopyLabel_zero (Φ' : Diffeotopy I ∞ M) {n : ℕ} {x : M}
     (hx : IsPeriodicPt φ n x) :
@@ -363,7 +378,7 @@ section Count
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] in
-/-- The label is continuous on the fixed set of the homotopy `ψ_s^[n]`, being locally constant
+/-- The label is continuous on the fixed set of the homotopy $`\psi_s^n`, being locally constant
 there. -/
 private theorem continuousOn_isotopyLabel (hΦ : ψ * Φ.final = φ) (n : ℕ)
     [TopologicalSpace (((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1)] :
@@ -372,8 +387,9 @@ private theorem continuousOn_isotopyLabel (hΦ : ψ * Φ.final = φ) (n : ℕ)
   exact continuousOn_iff_continuous_domRestrict.2
     (isLocallyConstant_restrict_isotopyLabel n).continuous
 
-/-- The labelled count of the fixed points of `ψ^[n]` is the fixed-point index of `φ^[n]` on an
-open set containing exactly the fixed points of `φ^[n]` whose label at time `0` is `g`. -/
+/-- The labelled count of the fixed points of $`\psi^n` is the fixed-point index of $`\varphi^n` on
+an open set containing exactly the fixed points of $`\varphi^n` whose label at time $`0` is
+{lean}`g`. -/
 private theorem sum_fixedPointSign_eq_retractFixedPointIndex (hΦ : ψ * Φ.final = φ) {n : ℕ}
     [TopologicalSpace (((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1)]
     [DiscreteTopology (((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1)]
@@ -395,13 +411,15 @@ private theorem sum_fixedPointSign_eq_retractFixedPointIndex (hΦ : ψ * Φ.fina
   exact ⟨fun ⟨hx, hg⟩ ↦ ⟨hx, (isotopyLabel_one hΦ hx).trans hg⟩,
     fun ⟨hx, hg⟩ ↦ ⟨hx, (isotopyLabel_one hΦ hx).symm.trans hg⟩⟩
 
-/-- **Signed counts of labelled fixed points do not depend on the perturbation.** Let `φ` be a
-diffeomorphism of a compact boundaryless manifold, and let `ψ ∘ Φ₁ = φ` and `ψ' ∘ Φ'₁ = φ` for
-diffeotopies `Φ` and `Φ'`, inducing diffeomorphisms `F : Y_φ ≃ Y_ψ` and `F' : Y_φ ≃ Y_ψ'`. For a
-class `g ∈ H₁(Y_φ; ℤ)`, let `s` be the fixed points `x` of `ψ^[n]` whose closed orbits have class
-`F⁻¹_* [γ_x] = g`, and `s'` those of `ψ'^[n]` with `F'⁻¹_* [γ_x] = g`, all nondegenerate. Then
-`∑_{x ∈ s} sgn det (1 - d(ψ^[n])_x) = ∑_{x ∈ s'} sgn det (1 - d(ψ'^[n])_x)`. The map `φ` itself
-may have degenerate fixed points. -/
+/-- *Signed counts of labelled fixed points do not depend on the perturbation.* Let {lean}`φ` be a
+diffeomorphism of a compact boundaryless manifold, and let $`\psi \circ \Phi_1 = \varphi` and
+$`\psi' \circ \Phi'_1 = \varphi` for diffeotopies {lean}`Φ` and {lean}`Φ'`, inducing diffeomorphisms
+$`F : Y_{\varphi} \simeq Y_{\psi}` and $`F' : Y_{\varphi} \simeq Y_{\psi}'`. For a class
+$`g \in H_1(Y_{\varphi}; \mathbb{Z})`, let {lean}`s` be the fixed points $`x` of $`\psi^n` whose
+closed orbits have class $`F^{-1}_* [\gamma_x] = g`, and {lean}`s'` those of $`\psi'^n` with
+$`F'^{-1}_* [\gamma_x] = g`, all nondegenerate. Then
+$`\sum_{x \in s} \operatorname{sgn} \det (1 - d(\psi^n)_x) = \sum_{x \in s'} \operatorname{sgn} \det (1 - d(\psi'^n)_x)`.
+The map {lean}`φ` itself may have degenerate fixed points. -/
 theorem sum_fixedPointSign_eq_of_congrDiffeotopy {ψ' : M ≃ₘ⟮I, I⟯ M} (Φ Φ' : Diffeotopy I ∞ M)
     (hΦ : ψ * Φ.final = φ) (hΦ' : ψ' * Φ'.final = φ) {n : ℕ}
     (g : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1)
@@ -432,7 +450,7 @@ theorem sum_fixedPointSign_eq_of_congrDiffeotopy {ψ' : M ≃ₘ⟮I, I⟯ M} (�
 
 end Count
 
-/-! ### The orbit zeta function in `H₁` of the original mapping torus -/
+/-! ### The orbit zeta function in {name}`H₁` of the original mapping torus -/
 
 section Zeta
 
@@ -440,14 +458,15 @@ open NovikovSeries
 
 variable [FiniteDimensional ℝ E] [T2Space M] [LocallyCompactSpace M] [IsManifold I ∞ M]
 
-/-- The class `F⁻¹_* [γ_x] ∈ H₁(Y_φ; ℤ)` of the closed orbit through a point `x` of period `n` of
-`ψ`, carried by the diffeomorphism `F : Y_φ ≃ Y_ψ` induced by `Φ`. -/
+/-- The class $`F^{-1}_* [\gamma_x] \in H_1(Y_{\varphi}; \mathbb{Z})` of the closed orbit through a
+point {lean}`x` of period {lean}`n` of {lean}`ψ`, carried by the diffeomorphism
+$`F : Y_{\varphi} \simeq Y_{\psi}` induced by {lean}`Φ`. -/
 private abbrev carriedClass (hΦ : ψ * Φ.final = φ) {n : ℕ} {x : M} (hx : IsPeriodicPt ψ n x) :
     ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1 :=
   ContinuousMap.singularHomologyMap ℤ 1
     (congrDiffeotopy Φ hΦ le_rfl).symm.toHomeomorph.toContinuousMap (closedOrbitHomologyClass hx)
 
-/-- The carried class of a closed orbit of period `n` has time period `n`. -/
+/-- The carried class of a closed orbit of period {lean}`n` has time period {lean}`n`. -/
 private theorem intTimePeriodHom_carriedClass (hΦ : ψ * Φ.final = φ) {n : ℕ} {x : M}
     (hx : IsPeriodicPt ψ n x) : intTimePeriodHom φ (carriedClass hΦ hx) = n := by
   rw [← intTimePeriodHom_closedOrbitHomologyClass hx,
@@ -457,9 +476,9 @@ private theorem intTimePeriodHom_carriedClass (hΦ : ψ * Φ.final = φ) {n : �
 variable {ι : Type*} {x : ι → M} {d : ι → ℕ} (K : Type*) [CommRing K] [Algebra ℚ K]
 
 open scoped Classical in
-/-- The term `sgn det (1 - d(ψ^[n])_y) / n` of a pair `(n, y)`, `ψ^[n] y = y`, in the coefficient at
-`g` of the logarithm of the carried orbit zeta function of `ψ`: it is `0` unless the closed orbit
-through `y` carries to `g`. -/
+/-- The term $`\operatorname{sgn} \det (1 - d(\psi^n)_y) / n` of a pair $`(n, y)`, $`\psi^n y = y`,
+in the coefficient at {lean}`g` of the logarithm of the carried orbit zeta function of {lean}`ψ`: it
+is $`0` unless the closed orbit through $`y` carries to {lean}`g`. -/
 private def labelledTerm (hΦ : ψ * Φ.final = φ)
     (g : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1)
     (q : {q : ℕ × M // 0 < q.1 ∧ IsPeriodicPt ψ q.1 q.2}) : K :=
@@ -469,9 +488,9 @@ private def labelledTerm (hΦ : ψ * Φ.final = φ)
   else 0
 
 open scoped Classical in
-/-- The coefficient at `g` of the logarithm of the carried orbit zeta function of `ψ` is the sum of
-`sgn det (1 - d(ψ^[n])_y) / n` over the pairs `(n, y)`, `ψ^[n] y = y`, whose closed orbits carry to
-`g`. -/
+/-- The coefficient at {lean}`g` of the logarithm of the carried orbit zeta function of {lean}`ψ` is
+the sum of $`\operatorname{sgn} \det (1 - d(\psi^n)_y) / n` over the pairs $`(n, y)`,
+$`\psi^n y = y`, whose closed orbits carry to {lean}`g`. -/
 private theorem coeff_orbitLog_carriedClass (hΦ : ψ * Φ.final = φ)
     (hfin : ∀ n, 0 < n → (ptsOfPeriod ψ n).Finite) (hxd : ∀ i, IsPeriodicPt ψ (d i) (x i))
     (hd : ∀ i, 0 < d i) (hmin : ∀ i, minimalPeriod ψ (x i) = d i)
@@ -506,8 +525,8 @@ private theorem finsum_labelledTerm_eq_zero (hΦ : ψ * Φ.final = φ)
     omega
 
 open scoped Classical in
-/-- When the fixed points of `ψ^[n]` whose closed orbits carry to `g` are nondegenerate, the sum
-of their signs `sgn det (1 - d(ψ^[n])_y)` is their signed count. -/
+/-- When the fixed points of $`\psi^n` whose closed orbits carry to {lean}`g` are nondegenerate, the
+sum of their signs $`\operatorname{sgn} \det (1 - d(\psi^n)_y)` is their signed count. -/
 private theorem finsum_ite_sign_det_eq_sum_fixedPointSign (hΦ : ψ * Φ.final = φ) {n : ℕ}
     (g : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) {s : Finset M}
     (hs : ∀ x, x ∈ s ↔ ∃ hx : IsPeriodicPt ψ n x, carriedClass hΦ hx = g)
@@ -532,8 +551,9 @@ private theorem finsum_ite_sign_det_eq_sum_fixedPointSign (hΦ : ψ * Φ.final =
     Finset.sum_congr rfl fun x hx ↦ ite_eq_left hx]
 
 open scoped Classical in
-/-- The closed orbits carrying to a class `g` of time period `n > 0` are those of the fixed points
-of `ψ^[n]` of label `g`, each contributing `sgn det (1 - d(ψ^[n])_y) / n`. -/
+/-- The closed orbits carrying to a class {lean}`g` of time period $`n > 0` are those of the fixed
+points of $`\psi^n` of label {lean}`g`, each contributing
+$`\operatorname{sgn} \det (1 - d(\psi^n)_y) / n`. -/
 private theorem finsum_labelledTerm_eq_sum (hΦ : ψ * Φ.final = φ)
     (hnd : ∀ N, IsNondegenerateUpToPeriod I ψ N) {n : ℕ} (hn : 0 < n)
     (g : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1)
@@ -564,8 +584,8 @@ private theorem finsum_labelledTerm_eq_sum (hΦ : ψ * Φ.final = φ)
 
 omit [FiniteDimensional ℝ E] in
 open scoped Classical in
-/-- A point lies in the finite set of the fixed points of `ψ^[n]` filtered by label `g` exactly
-when it is a fixed point of `ψ^[n]` whose closed orbit carries to `g`. -/
+/-- A point lies in the finite set of the fixed points of $`\psi^n` filtered by label {lean}`g`
+exactly when it is a fixed point of $`\psi^n` whose closed orbit carries to {lean}`g`. -/
 private theorem mem_filter_carriedClass_iff {n : ℕ} (hfin : (ptsOfPeriod ψ n).Finite)
     (hΦ : ψ * Φ.final = φ)
     (g : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1) (y : M) :
@@ -573,7 +593,8 @@ private theorem mem_filter_carriedClass_iff {n : ℕ} (hfin : (ptsOfPeriod ψ n)
       ∃ hy : IsPeriodicPt ψ n y, carriedClass hΦ hy = g :=
   Finset.mem_filter.trans ⟨fun h ↦ h.2, fun h ↦ ⟨hfin.mem_toFinset.2 h.1, h⟩⟩
 
-/-- The carried class of a closed orbit of period `n` has time period `n`, as a real number. -/
+/-- The carried class of a closed orbit of period {lean}`n` has time period {lean}`n`, as a real
+number. -/
 private theorem timePeriodHom_carriedClass (hΦ : ψ * Φ.final = φ) {n : ℕ} {x : M}
     (hx : IsPeriodicPt ψ n x) : timePeriodHom φ (carriedClass hΦ hx) = n := by
   rw [← intCast_intTimePeriodHom, intTimePeriodHom_carriedClass]
@@ -585,7 +606,8 @@ private theorem timePeriodHom_carriedClass_pos (hΦ : ψ * Φ.final = φ) {n : �
   rw [timePeriodHom_carriedClass hΦ hx]
   exact_mod_cast hn
 
-/-- The logarithm of the carried orbit zeta function of `ψ` has no terms of nonpositive period. -/
+/-- The logarithm of the carried orbit zeta function of {lean}`ψ` has no terms of nonpositive
+period. -/
 private theorem orbitLog_carriedClass_mem_posIdeal (hΦ : ψ * Φ.final = φ)
     (hxd : ∀ i, IsPeriodicPt ψ (d i) (x i)) (hd : ∀ i, 0 < d i) :
     (⟨orbitLog K (timePeriodHom φ) (fun i ↦ carriedClass hΦ (hxd i))
@@ -596,12 +618,13 @@ private theorem orbitLog_carriedClass_mem_posIdeal (hΦ : ψ * Φ.final = φ)
   orbitLog_mem_posIdeal (fun i ↦ timePeriodHom_carriedClass_pos hΦ (hxd i) (hd i)) _
 
 open scoped Classical in
-/-- **Below a cutoff, `n` times a coefficient of the logarithm is a labelled count.** Let the
-iterates `ψ^[m]`, `0 < m ≤ C`, have finitely many fixed points, and let `x i` be points of least
-periods `d i > 0`, one on each periodic orbit of `ψ`. For a class `g` of time period `0 < n ≤ C`,
-`n` times the coefficient at `g` of the logarithm of the carried orbit zeta function of the orbits
-of period at most `C` is the sum of `sgn det (1 - d(ψ^[n])_y)` over the fixed points `y` of
-`ψ^[n]` whose closed orbits carry to `g`. -/
+/-- *Below a cutoff, {lean}`n` times a coefficient of the logarithm is a labelled count.* Let the
+iterates $`\psi^m`, $`0 < m \le C`, have finitely many fixed points, and let $`x_i` be points of
+least periods $`d_i > 0`, one on each periodic orbit of {lean}`ψ`. For a class {lean}`g` of time
+period $`0 < n \le C`, {lean}`n` times the coefficient at {lean}`g` of the logarithm of the carried
+orbit zeta function of the orbits of period at most {lean}`C` is the sum of
+$`\operatorname{sgn} \det (1 - d(\psi^n)_y)` over the fixed points $`y` of $`\psi^n` whose closed
+orbits carry to {lean}`g`. -/
 private theorem natCast_mul_coeff_orbitLog_carriedClass_of_le (hΦ : ψ * Φ.final = φ) {C : ℕ}
     (hfin : ∀ n, 0 < n → n ≤ C → (ptsOfPeriod ψ n).Finite)
     (hxd : ∀ i, IsPeriodicPt ψ (d i) (x i)) (hd : ∀ i, 0 < d i)
@@ -658,15 +681,17 @@ open NovikovSeries
 variable [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [CompactSpace M] [IsManifold I ∞ M]
   {ι : Type*} {x : ι → M} {d : ι → ℕ} (K : Type*) [CommRing K] [Algebra ℚ K]
 
-/-- **The orbit zeta function of a perturbation does not depend on the perturbation, in
-`H₁(Y_φ; ℤ)`.** Let `φ` be a diffeomorphism of a compact boundaryless manifold, possibly with
-degenerate periodic points, and let `ψ ∘ Φ₁ = φ` and `ψ' ∘ Φ'₁ = φ` for diffeotopies `Φ` and `Φ'`,
-all iterates of `ψ` and `ψ'` having only nondegenerate fixed points, with orbit representatives
-`x i` of least periods `d i` and `x' i` of least periods `d' i`. Over a `ℚ`-algebra `K`, the orbit
-zeta functions of `ψ` and `ψ'`, transported to the Novikov completion of `H₁(Y_φ; ℤ)` through the
-diffeomorphisms `Y_φ ≃ Y_ψ` and `Y_φ ≃ Y_ψ'` induced by `Φ` and `Φ'`, are equal. No condition is
-imposed on `H₁(Y_φ; ℤ)`: the components of the classes in the kernel of the time period, torsion
-and free, are kept. -/
+/-- *The orbit zeta function of a perturbation does not depend on the perturbation, in
+$`H_1(Y_{\varphi}; \mathbb{Z})`.* Let {lean}`φ` be a diffeomorphism of a compact boundaryless
+manifold, possibly with degenerate periodic points, and let $`\psi \circ \Phi_1 = \varphi` and
+$`\psi' \circ \Phi'_1 = \varphi` for diffeotopies {lean}`Φ` and {lean}`Φ'`, all iterates of
+{lean}`ψ` and {lean}`ψ'` having only nondegenerate fixed points, with orbit representatives $`x_i`
+of least periods $`d_i` and $`x'_i` of least periods $`d'_i`. Over a $`\mathbb{Q}`-algebra
+{lean}`K`, the orbit zeta functions of {lean}`ψ` and {lean}`ψ'`, transported to the Novikov
+completion of $`H_1(Y_{\varphi}; \mathbb{Z})` through the diffeomorphisms
+$`Y_{\varphi} \simeq Y_{\psi}` and $`Y_{\varphi} \simeq Y_{\psi}'` induced by {lean}`Φ` and
+{lean}`Φ'`, are equal. No condition is imposed on $`H_1(Y_{\varphi}; \mathbb{Z})`: the components of
+the classes in the kernel of the time period, torsion and free, are kept. -/
 theorem orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy (Φ : Diffeotopy I ∞ M)
     (hΦ : ψ * Φ.final = φ)
     (hxd : ∀ i, IsPeriodicPt ψ (d i) (x i)) (hd : ∀ i, 0 < d i)
@@ -714,16 +739,18 @@ theorem orbitZeta_symm_congrDiffeotopy_eq_orbitZeta_symm_congrDiffeotopy (Φ : D
   congr 2
   exact_mod_cast h
 
-/-- **Independence of the perturbation in `H₁(Y_φ; ℤ)`, below a cutoff.** Let `φ` be a
-diffeomorphism of a compact boundaryless manifold, possibly with degenerate periodic points, and
-let `ψ ∘ Φ₁ = φ` and `ψ' ∘ Φ'₁ = φ` for diffeotopies `Φ` and `Φ'`, the iterates of `ψ` and `ψ'` up
-to the period `C` having only nondegenerate fixed points, with orbit representatives `x i` of least
-periods `d i` and `x' i` of least periods `d' i`. Over a `ℚ`-algebra `K`, the orbit zeta functions
-of the periodic orbits of `ψ` and of `ψ'` of period at most `C`, transported to the Novikov
-completion of `H₁(Y_φ; ℤ)` through the diffeomorphisms `Y_φ ≃ Y_ψ` and `Y_φ ≃ Y_ψ'` induced by `Φ`
-and `Φ'`, agree in every period at most `C`. No condition is imposed on `H₁(Y_φ; ℤ)` or on the
-iterates beyond `C`: the components of the classes in the kernel of the time period, torsion and
-free, are kept. -/
+/-- *Independence of the perturbation in $`H_1(Y_{\varphi}; \mathbb{Z})`, below a cutoff.* Let
+{lean}`φ` be a diffeomorphism of a compact boundaryless manifold, possibly with degenerate periodic
+points, and let $`\psi \circ \Phi_1 = \varphi` and $`\psi' \circ \Phi'_1 = \varphi` for diffeotopies
+{lean}`Φ` and {lean}`Φ'`, the iterates of {lean}`ψ` and {lean}`ψ'` up to the period {lean}`C` having
+only nondegenerate fixed points, with orbit representatives $`x_i` of least periods $`d_i` and
+$`x'_i` of least periods $`d'_i`. Over a $`\mathbb{Q}`-algebra {lean}`K`, the orbit zeta functions
+of the periodic orbits of {lean}`ψ` and of {lean}`ψ'` of period at most {lean}`C`, transported to
+the Novikov completion of $`H_1(Y_{\varphi}; \mathbb{Z})` through the diffeomorphisms
+$`Y_{\varphi} \simeq Y_{\psi}` and $`Y_{\varphi} \simeq Y_{\psi}'` induced by {lean}`Φ` and
+{lean}`Φ'`, agree in every period at most {lean}`C`. No condition is imposed on
+$`H_1(Y_{\varphi}; \mathbb{Z})` or on the iterates beyond {lean}`C`: the components of the classes
+in the kernel of the time period, torsion and free, are kept. -/
 theorem orbitZeta_symm_congrDiffeotopy_sub_orbitZeta_symm_congrDiffeotopy_mem_periodFiltration
     (Φ : Diffeotopy I ∞ M) (hΦ : ψ * Φ.final = φ)
     (hxd : ∀ i, IsPeriodicPt ψ (d i) (x i)) (hd : ∀ i, 0 < d i)

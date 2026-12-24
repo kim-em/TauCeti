@@ -12,37 +12,51 @@ public import TauCeti.Geometry.Manifold.LieAlgebroid.Tangent
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Scalar
 import TauCeti.Geometry.Manifold.VectorBundle.SectionAlongMap.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Action (transformation) Lie algebroids
 
-Given a finite-dimensional real Hausdorff topological Lie algebra `𝔤` and a Lie algebra
-homomorphism `α : 𝔤 →ₗ⁅ℝ⁆ (tangent I M).Sections`, `Bundle.Trivial M 𝔤` carries the
-**transformation Lie algebroid** `TauCeti.LieAlgebroid.transformation α` (Mackenzie 2005, §3.3;
-Crainic–Fernandes 2011, Ex. 1.6). Over a Hausdorff base, `transformationBracket_jacobi_iff` shows
-that the Jacobi identity holds if and only if the underlying linear map intertwines brackets.
+Given a finite-dimensional real Hausdorff topological Lie algebra $`\mathfrak{g}` and a Lie algebra
+homomorphism $`\alpha` from $`\mathfrak{g}` to the smooth vector fields on $`M` (the
+{name}`TauCeti.LieAlgebroid.Sections` of {name}`TauCeti.LieAlgebroid.tangent`),
+{forward_lean}`Bundle.Trivial M 𝔤` carries the *transformation Lie algebroid*
+{forward (full := TauCeti.LieAlgebroid.transformation)}`transformation` of $`\alpha`
+(Mackenzie 2005, §3.3; Crainic–Fernandes 2011, Ex. 1.6). Over a Hausdorff base,
+{forward (full := TauCeti.LieAlgebroid.transformationBracket_jacobi_iff)}`transformationBracket_jacobi_iff`
+shows that the Jacobi identity holds if and only if the underlying linear map intertwines brackets.
 
-Because a `TauCeti.InfinitesimalAction` is a Lie algebra antihomomorphism (`act ⁅ξ, η⁆ = -[act ξ,
-act η]`), negating it (`InfinitesimalAction.negLieHom`) yields a Lie algebra homomorphism into
-`(tangent I M).Sections` and hence the transformation Lie algebroids
-`InfinitesimalAction.lieAlgebroid` and `ofMulAction`, whereas omitting the minus sign violates the
-Jacobi identity (`not_transformationBracket_jacobi_toSectionLinearMap_affineLine`). The base only
-needs a complete model space: its anchor intertwines brackets with no Hausdorff or
-finite-dimensionality hypothesis (`transformation_anchorField_bracket`,
-`InfinitesimalAction.lieAlgebroid_anchor_bracket`), its anchor at `x` vanishes exactly on the
-isotropy algebra `𝔤_x` of the action (`InfinitesimalAction.lieAlgebroid_anchor_eq_zero_iff`), and
-the trivial action gives the zero-anchor bundle of Lie algebras
-(`InfinitesimalAction.lieAlgebroid_zero`).
-When an abelian
-Lie algebra `𝔤` acts on a finite-dimensional real normed space `V` by translations along a linear
-equivalence `τ : 𝔤 ≃ₗ[ℝ] V`, the anchor identifies the section Lie algebra with
-`(tangent 𝓘(ℝ, V) V).Sections` (`translationSectionsLieEquiv`).
+Because a {name}`TauCeti.InfinitesimalAction` is a Lie algebra antihomomorphism
+($`\operatorname{act}(⁅\xi, \eta⁆) = -[\operatorname{act}(\xi), \operatorname{act}(\eta)]`),
+negating it
+({forward (full := TauCeti.InfinitesimalAction.negLieHom)}`InfinitesimalAction.negLieHom`) yields a
+Lie algebra homomorphism into the sections of {name}`TauCeti.LieAlgebroid.tangent` and hence the
+transformation Lie algebroids
+{forward (full := TauCeti.InfinitesimalAction.lieAlgebroid)}`InfinitesimalAction.lieAlgebroid` and
+{forward (full := TauCeti.LieAlgebroid.ofMulAction)}`ofMulAction`, whereas omitting the minus sign
+violates the Jacobi identity
+({forward (full := TauCeti.LieAlgebroid.not_transformationBracket_jacobi_toSectionLinearMap_affineLine)}`not_transformationBracket_jacobi_toSectionLinearMap_affineLine`).
+The base only needs a complete model space: its anchor intertwines brackets with no Hausdorff or
+finite-dimensionality hypothesis
+({forward (full := TauCeti.LieAlgebroid.transformation_anchorField_bracket)}`transformation_anchorField_bracket`,
+{forward (full := TauCeti.InfinitesimalAction.lieAlgebroid_anchor_bracket)}`InfinitesimalAction.lieAlgebroid_anchor_bracket`),
+its anchor at $`x` vanishes exactly on the isotropy algebra $`\mathfrak{g}_x` of the action
+({forward (full := TauCeti.InfinitesimalAction.lieAlgebroid_anchor_eq_zero_iff)}`InfinitesimalAction.lieAlgebroid_anchor_eq_zero_iff`),
+and the trivial action gives the zero-anchor bundle of Lie algebras
+({forward (full := TauCeti.InfinitesimalAction.lieAlgebroid_zero)}`InfinitesimalAction.lieAlgebroid_zero`).
+When an abelian Lie algebra $`\mathfrak{g}` acts on a finite-dimensional real normed space $`V` by
+translations along a linear equivalence $`\tau \colon \mathfrak{g} \simeq_{\mathbb{R}} V`, the
+anchor identifies the section Lie algebra with the Lie algebra of smooth vector fields on $`V`
+(the sections of {name}`TauCeti.LieAlgebroid.tangent` for the model $`\mathcal{I}(\mathbb{R}, V)`)
+({forward (full := TauCeti.LieAlgebroid.translationSectionsLieEquiv)}`translationSectionsLieEquiv`).
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §3.3.
-* M. Crainic and R. L. Fernandes, *Lectures on integrability of Lie brackets*, Geom. Topol.
+* M. Crainic and R. L. Fernandes, _Lectures on integrability of Lie brackets_, Geom. Topol.
   Monogr. 17 (2011), 1–107, Example 1.6.
 -/
 public section
@@ -60,7 +74,8 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [IsTopologicalAddGroup 𝔤] [ContinuousSMul ℝ 𝔤] [T2Space 𝔤] [FiniteDimensional ℝ 𝔤]
   (α₀ : 𝔤 →ₗ[ℝ] Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
 
-/-- Smooth anchor bundle morphism `(x, ξ) ↦ α₀ ξ x` on `Bundle.Trivial M 𝔤`. -/
+/-- Smooth anchor bundle morphism $`(x, \xi) \mapsto \alpha_0 \xi x` on {lean}`Bundle.Trivial M 𝔤`.
+-/
 def transformationAnchor :
     Cₛ^∞⟮I; TrivialModel ℝ 𝔤 →L[ℝ] E, fun x ↦ Bundle.Trivial M 𝔤 x →L[ℝ] TangentSpace I x⟯ :=
   let anchorLin (x : M) : Bundle.Trivial M 𝔤 x →ₗ[ℝ] TangentSpace I x :=
@@ -82,8 +97,8 @@ def transformationAnchor :
 @[simp] theorem transformationAnchor_apply (x : M) (ξ : 𝔤) :
     transformationAnchor α₀ x ξ = α₀ ξ x := (rfl)
 
-/-- Smooth tangent vector field `x ↦ α₀ (a x) x` induced by a smooth section `a` of
-`Bundle.Trivial M 𝔤`, linear over `C^∞⟮I, M; ℝ⟯`. -/
+/-- Smooth tangent vector field $`x \mapsto \alpha_0(a(x), x)` induced by a smooth section $`a` of
+{lean}`Bundle.Trivial M 𝔤`, linear over {lean}`C^∞⟮I, M; ℝ⟯`. -/
 def transformationAnchorField : Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Trivial M 𝔤⟯ →ₗ[C^∞⟮I, M; ℝ⟯]
     Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯ :=
   (transformationAnchor α₀).clmApplyLinearMap
@@ -97,8 +112,9 @@ def transformationAnchorField : Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Triv
 
 private theorem infty_add_one_le : (∞ : ℕ∞ω) + 1 ≤ ∞ := by simp
 
-/-- The transformation section bracket on `Bundle.Trivial M 𝔤` attached to `α₀`:
-`[a, b](x) = ⁅a x, b x⁆ + b.modelDeriv x (α₀ (a x) x) - a.modelDeriv x (α₀ (b x) x)`. -/
+/-- The transformation section bracket on {lean}`Bundle.Trivial M 𝔤` attached to {lean}`α₀`:
+$`[a, b](x) = [a(x), b(x)] + \operatorname{modelDeriv}(b, x, \alpha_0(a(x), x)) - \operatorname{modelDeriv}(a, x, \alpha_0(b(x), x))`.
+-/
 def transformationBracket : Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Trivial M 𝔤⟯ →ₗ[ℝ]
     Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Trivial M 𝔤⟯ →ₗ[ℝ]
     Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Trivial M 𝔤⟯ :=
@@ -151,7 +167,8 @@ private theorem toTangentLinearMap_lie (ξ η : 𝔤) : toTangentLinearMap α �
     (tangent I M).bracket (toTangentLinearMap α ξ) (toTangentLinearMap α η) := by
   simp [toTangentLinearMap]
 
-/-- The **isotropy Lie subalgebra** `{ξ ∈ 𝔤 | α ξ x = 0} ≤ 𝔤` at `x : M`. -/
+/-- The *isotropy Lie subalgebra*
+$`\{\xi \in \mathfrak{g} \mid \alpha(\xi, x) = 0\} \le \mathfrak{g}` at $`x : M`. -/
 def transformationIsotropy (x : M) : LieSubalgebra ℝ 𝔤 :=
   { LinearMap.ker
       ((ContMDiffSection.evalLinearMap I E ∞ (TangentSpace I) x).comp (toTangentLinearMap α)) with
@@ -180,9 +197,9 @@ variable [TopologicalSpace 𝔤] [IsTopologicalAddGroup 𝔤] [ContinuousSMul �
       (tangent I M).anchorDeriv (transformationAnchorField α₀ a) f • b := by
   ext x; simp [smul_add, smul_sub]; abel
 
-/-- Whenever `α₀` intertwines Lie brackets (without requiring `T2Space M`),
-`transformationAnchorField α₀` intertwines `transformationBracket α₀` with the tangent Lie
-bracket. -/
+/-- Whenever {lean}`α₀` intertwines Lie brackets (without requiring {lean}`T2Space M`),
+{lean}`transformationAnchorField α₀` intertwines {lean}`transformationBracket α₀` with the tangent
+Lie bracket. -/
 theorem transformationAnchorField_transformationBracket
     {α₀ : 𝔤 →ₗ[ℝ] Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}
     (hα : ∀ ξ η : 𝔤, α₀ ⁅ξ, η⁆ = (tangent I M).bracket (α₀ ξ) (α₀ η))
@@ -204,8 +221,8 @@ theorem transformationAnchorField_transformationBracket
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦
     hswap (hr (hswap (hr (by dsimp only [P]; simp [hα]) _)) _)
 
-/-- Whenever `α₀` intertwines Lie brackets (without requiring `T2Space M`),
-`transformationBracket α₀` satisfies the Jacobi identity. -/
+/-- Whenever {lean}`α₀` intertwines Lie brackets (without requiring {lean}`T2Space M`),
+{lean}`transformationBracket α₀` satisfies the Jacobi identity. -/
 theorem transformationBracket_jacobi {α₀ : 𝔤 →ₗ[ℝ] Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯}
     (hα : ∀ ξ η : 𝔤, α₀ ⁅ξ, η⁆ = (tangent I M).bracket (α₀ ξ) (α₀ η))
     (a b c : Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Trivial M 𝔤⟯) :
@@ -250,8 +267,8 @@ theorem transformationBracket_jacobi {α₀ : 𝔤 →ₗ[ℝ] Cₛ^∞⟮I; E, 
     (fun f x ↦ hJ_smul₁ x b c f) (fun i ↦ hJ₂ (B i) b c) a
   dsimp only [J, br] at hJ_zero; rwa [sub_eq_zero, sub_eq_iff_eq_add, add_comm] at hJ_zero
 
-/-- Over a Hausdorff base, `transformationBracket α₀` satisfies the Jacobi identity if and only if
-`α₀` intertwines Lie brackets. -/
+/-- Over a Hausdorff base, {lean}`transformationBracket α₀` satisfies the Jacobi identity if and
+only if {lean}`α₀` intertwines Lie brackets. -/
 theorem transformationBracket_jacobi_iff [FiniteDimensional ℝ E] [T2Space M]
     (α₀ : 𝔤 →ₗ[ℝ] Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     (∀ a b c, transformationBracket α₀ a (transformationBracket α₀ b c) =
@@ -270,8 +287,9 @@ theorem transformationBracket_jacobi_iff [FiniteDimensional ℝ E] [T2Space M]
 section LieHom
 variable (α : 𝔤 →ₗ⁅ℝ⁆ (tangent I M).Sections)
 
-/-- The **transformation** (or **action**) **Lie algebroid** `M ⋉ 𝔤` on `Bundle.Trivial M 𝔤`
-associated with a Lie algebra homomorphism `α : 𝔤 →ₗ⁅ℝ⁆ (tangent I M).Sections`. -/
+/-- The *transformation* (or *action*) *Lie algebroid* $`M \ltimes \mathfrak{g}` on
+{lean}`Bundle.Trivial M 𝔤` associated with a Lie algebra homomorphism
+{lean}`α : 𝔤 →ₗ⁅ℝ⁆ (tangent I M).Sections`. -/
 def transformation : LieAlgebroid I (TrivialModel ℝ 𝔤) (Bundle.Trivial M 𝔤) :=
   ⟨transformationAnchor (toTangentLinearMap α), transformationBracket (toTangentLinearMap α),
     transformationBracket_self (toTangentLinearMap α),
@@ -302,7 +320,8 @@ def transformation : LieAlgebroid I (TrivialModel ℝ 𝔤) (Bundle.Trivial M �
     transformation (0 : 𝔤 →ₗ⁅ℝ⁆ (tangent I M).Sections) = trivialLieAlgebra I M 𝔤 :=
   LieAlgebroid.ext (by ext; simp) (by ext; simp)
 
-/-- Constant sections define a Lie algebra homomorphism `𝔤 →ₗ⁅ℝ⁆ (transformation α).Sections`. -/
+/-- Constant sections define a Lie algebra homomorphism {lean}`𝔤 →ₗ⁅ℝ⁆ (transformation α).Sections`.
+-/
 def transformationConst : 𝔤 →ₗ⁅ℝ⁆ (transformation α).Sections :=
   { ((transformation α).sectionsEquiv.symm.restrictScalars ℝ).toLinearMap.comp
       (ContMDiffSection.modelConst I M ∞) with
@@ -317,8 +336,9 @@ theorem transformationConst_injective [Nonempty M] :
     Function.Injective (transformationConst α) := fun _ _ h ↦
   ContMDiffSection.modelConst_injective (by simpa using congrArg (transformation α).sectionsEquiv h)
 
-/-- The anchor of `transformation α` intertwines its bracket with the Lie bracket of vector fields,
-without requiring `M` to be Hausdorff or finite-dimensional (compare `LieAlgebroid.anchor_bracket`).
+/-- The anchor of {lean}`transformation α` intertwines its bracket with the Lie bracket of vector
+fields, without requiring {lean}`M` to be Hausdorff or finite-dimensional (compare
+{name}`LieAlgebroid.anchor_bracket`).
 -/
 theorem transformation_anchorField_bracket (a b : Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Trivial M 𝔤⟯) :
     (transformation α).anchorField ((transformation α).bracket a b) =
@@ -329,8 +349,8 @@ theorem transformation_anchorField_bracket (a b : Cₛ^∞⟮I; TrivialModel ℝ
   rw [hField, hField, hField]
   exact transformationAnchorField_transformationBracket (toTangentLinearMap_lie α) a b
 
-/-- The anchor of `transformation α` on sections as a Lie algebra homomorphism into
-`(tangent I M).Sections` (without requiring `M` to be Hausdorff). -/
+/-- The anchor of {lean}`transformation α` on sections as a Lie algebra homomorphism into
+{lean}`(tangent I M).Sections` (without requiring {lean}`M` to be Hausdorff). -/
 def transformationAnchorHom : (transformation α).Sections →ₗ⁅ℝ⁆ (tangent I M).Sections :=
   (transformation α).anchorLieHomOfBracket (transformation_anchorField_bracket α)
 
@@ -360,7 +380,7 @@ variable {𝔥 : Type*} [LieRing 𝔥] [LieAlgebra ℝ 𝔥] [TopologicalSpace �
   [IsTopologicalAddGroup 𝔥] [ContinuousSMul ℝ 𝔥] [T2Space 𝔥] [FiniteDimensional ℝ 𝔥]
   (ψ : 𝔥 →ₗ⁅ℝ⁆ 𝔤)
 
-/-- Pushforward of sections along a Lie algebra homomorphism `ψ : 𝔥 →ₗ⁅ℝ⁆ 𝔤`. -/
+/-- Pushforward of sections along a Lie algebra homomorphism {lean}`ψ : 𝔥 →ₗ⁅ℝ⁆ 𝔤`. -/
 def transformationMapLieHom :
     (transformation (α.comp ψ)).Sections →ₗ⁅ℝ⁆ (transformation α).Sections :=
   { (((transformation α).sectionsEquiv.symm.restrictScalars ℝ).toLinearMap.comp <|
@@ -416,7 +436,8 @@ variable (φ : C^∞⟮J, N; I, M⟯)
   (hφ : ∀ (ξ : 𝔤) (y : N), mfderiv J I φ y ((tangent J N).sectionsEquiv (α_N ξ) y) =
     (tangent I M).sectionsEquiv (α_M ξ) (φ y))
 
-/-- Pullback of sections along a smooth map `φ : N → M` intertwining `α_N` and `α_M`. -/
+/-- Pullback of sections along a smooth map $`\varphi : N \to M` intertwining {lean}`α_N` and
+{lean}`α_M`. -/
 def transformationPullback : (transformation α_M).Sections →ₗ⁅ℝ⁆ (transformation α_N).Sections :=
   { (((transformation α_N).sectionsEquiv.symm.restrictScalars ℝ).toLinearMap.comp <|
       (ContMDiffSection.modelPullback φ).comp
@@ -467,8 +488,9 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [ChartedSpace H M] [IsManifold I ∞ M]
   {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℝ 𝔤] (act : InfinitesimalAction 𝔤 I M)
 
-/-- Negating an infinitesimal action turns its antihomomorphism law `act ⁅ξ, η⁆ = -[act ξ, act η]`
-into a Lie algebra homomorphism `𝔤 →ₗ⁅ℝ⁆ (LieAlgebroid.tangent I M).Sections`. -/
+/-- Negating an infinitesimal action turns its antihomomorphism law
+$`\operatorname{act}(⁅\xi, \eta⁆) = -[\operatorname{act}(\xi), \operatorname{act}(\eta)]` into a Lie
+algebra homomorphism {lean}`𝔤 →ₗ⁅ℝ⁆ (LieAlgebroid.tangent I M).Sections`. -/
 def negLieHom : 𝔤 →ₗ⁅ℝ⁆ (LieAlgebroid.tangent I M).Sections :=
   { (((LieAlgebroid.tangent I M).sectionsEquiv.symm.restrictScalars ℝ).toLinearMap.comp
       (-act.toSectionLinearMap)) with
@@ -495,8 +517,8 @@ def negLieHom : 𝔤 →ₗ⁅ℝ⁆ (LieAlgebroid.tangent I M).Sections :=
 variable [TopologicalSpace 𝔤] [IsTopologicalAddGroup 𝔤] [ContinuousSMul ℝ 𝔤]
   [T2Space 𝔤] [FiniteDimensional ℝ 𝔤]
 
-/-- The transformation Lie algebroid `M ⋉ 𝔤` of an infinitesimal action `act`, with anchor
-`(x, ξ) ↦ -act ξ x`. -/
+/-- The transformation Lie algebroid $`M \ltimes \mathfrak{g}` of an infinitesimal action
+{lean}`act`, with anchor $`(x, \xi) \mapsto -\operatorname{act}(\xi, x)`. -/
 def lieAlgebroid : LieAlgebroid I (TrivialModel ℝ 𝔤) (Bundle.Trivial M 𝔤) :=
   LieAlgebroid.transformation act.negLieHom
 
@@ -512,28 +534,28 @@ theorem lieAlgebroid_eq : act.lieAlgebroid = LieAlgebroid.transformation act.neg
   simp only [lieAlgebroid, LieAlgebroid.transformation_bracket_apply,
     sectionsEquiv_negLieHom_apply, map_neg]; abel
 
-/-- On constant sections the bracket of `act.lieAlgebroid` is the Lie bracket of `𝔤`. -/
+/-- On constant sections the bracket of {lean}`act.lieAlgebroid` is the Lie bracket of {lean}`𝔤`. -/
 @[simp] theorem lieAlgebroid_bracket_modelConst (ξ η : 𝔤) :
     act.lieAlgebroid.bracket (ContMDiffSection.modelConst I M ∞ ξ)
       (ContMDiffSection.modelConst I M ∞ η) = ContMDiffSection.modelConst I M ∞ ⁅ξ, η⁆ :=
   LieAlgebroid.transformation_bracket_modelConst act.negLieHom ξ η
 
-/-- The anchor of `act.lieAlgebroid` maps the bracket of two sections to the Lie bracket of their
-anchor vector fields, with no Hausdorff or finite-dimensionality hypothesis on `M`. -/
+/-- The anchor of {lean}`act.lieAlgebroid` maps the bracket of two sections to the Lie bracket of
+their anchor vector fields, with no Hausdorff or finite-dimensionality hypothesis on {lean}`M`. -/
 theorem lieAlgebroid_anchor_bracket (a b : Cₛ^∞⟮I; TrivialModel ℝ 𝔤, Bundle.Trivial M 𝔤⟯) (x : M) :
     act.lieAlgebroid.anchor x (act.lieAlgebroid.bracket a b x) =
       mlieBracket I (act.lieAlgebroid.anchorField a) (act.lieAlgebroid.anchorField b) x := by
   rw [lieAlgebroid_eq, ← LieAlgebroid.anchorField_apply,
     LieAlgebroid.transformation_anchorField_bracket, LieAlgebroid.tangent_bracket_apply]
 
-/-- The anchor of `act.lieAlgebroid` at `x` vanishes exactly on the isotropy algebra `𝔤_x` of the
-action. -/
+/-- The anchor of {lean}`act.lieAlgebroid` at {lean}`x` vanishes exactly on the isotropy algebra
+$`\mathfrak{g}_x` of the action. -/
 theorem lieAlgebroid_anchor_eq_zero_iff (x : M) (ξ : 𝔤) :
     act.lieAlgebroid.anchor x ξ = 0 ↔ ξ ∈ act.isotropy x := by
   rw [lieAlgebroid_anchor_apply, neg_eq_zero, mem_isotropy_iff]
 
 /-- For the trivial action the transformation algebroid is the zero-anchor bundle of Lie algebras
-`M × 𝔤`. -/
+$`M \times \mathfrak{g}`. -/
 @[simp] theorem lieAlgebroid_zero :
     (0 : InfinitesimalAction 𝔤 I M).lieAlgebroid = LieAlgebroid.trivialLieAlgebra I M 𝔤 := by
   rw [lieAlgebroid_eq, negLieHom_zero, LieAlgebroid.transformation_zero]
@@ -550,8 +572,9 @@ variable {EG HG E H : Type*} [NormedAddCommGroup EG] [NormedSpace ℝ EG] [Finit
   [ContMDiffSMul J I ∞ G M]
 
 variable (J G I M) in
-/-- The transformation Lie algebroid `M ⋉ Lie(G)` of a smooth left action of a finite-dimensional
-real Lie group `G` on `M`, with anchor `(x, ξ) ↦ -fundamentalVectorField I ξ x`. -/
+/-- The transformation Lie algebroid $`M \ltimes \operatorname{Lie}(G)` of a smooth left action of a
+finite-dimensional real Lie group {lean}`G` on {lean}`M`, with anchor
+$`(x, \xi) \mapsto -\operatorname{fundamentalVectorField}(I, \xi, x)`. -/
 def ofMulAction : LieAlgebroid I (TrivialModel ℝ (GroupLieAlgebra J G))
     (Bundle.Trivial M (GroupLieAlgebra J G)) :=
   have : IsManifold I 1 M := .of_le (n := ∞) (by simp)
@@ -573,7 +596,7 @@ theorem ofMulAction_eq : ofMulAction J G I M =
   have : IsManifold I 1 M := .of_le (n := ∞) (by simp); simp [ofMulAction]
 
 variable (J G I M) in
-/-- Constant sections as a Lie algebra homomorphism into `(ofMulAction J G I M).Sections`. -/
+/-- Constant sections as a Lie algebra homomorphism into {lean}`(ofMulAction J G I M).Sections`. -/
 def ofMulActionConst : GroupLieAlgebra J G →ₗ⁅ℝ⁆ (ofMulAction J G I M).Sections :=
   have : IsManifold I 1 M := .of_le (n := ∞) (by simp)
   transformationConst (InfinitesimalAction.fundamental J G I M).negLieHom
@@ -591,7 +614,7 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
 section EquivariantPullback
 variable (φ : C^∞⟮I', N; I, M⟯) (hφ : ∀ (g : G) (y : N), φ (g • y) = g • φ y)
 
-/-- Smooth `G`-equivariant pullback of sections of `ofMulAction`. -/
+/-- Smooth {lean}`G`-equivariant pullback of sections of {name}`ofMulAction`. -/
 def ofMulActionPullback : (ofMulAction J G I M).Sections →ₗ⁅ℝ⁆ (ofMulAction J G I' N).Sections :=
   have : IsManifold I 1 M := .of_le (n := ∞) (by simp)
   have : IsManifold I' 1 N := .of_le (n := ∞) (by simp)
@@ -662,9 +685,9 @@ private def translationInvSection (X : Cₛ^∞⟮𝓘(ℝ, V); V, (TangentSpace
   ⟨fun x ↦ -τ.symm (NormedSpace.fromTangentSpace (𝕜 := ℝ) x (X x)), TrivialModel.contMDiff_mk_iff.2
     ⟨contMDiff_id, (L.contMDiff.comp hX.contMDiff).congr fun _ ↦ by simp [L]⟩⟩
 
-/-- When an abelian Lie algebra `𝔤` acts on `V` by translations along `τ : 𝔤 ≃ₗ[ℝ] V`, the anchor
-`s ↦ (x ↦ -τ (s x))` is a `C^∞⟮𝓘(ℝ, V), V; ℝ⟯`-linear equivalence onto
-`(tangent 𝓘(ℝ, V) V).Sections`. -/
+/-- When an abelian Lie algebra {lean}`𝔤` acts on {lean}`V` by translations along
+{lean}`τ : 𝔤 ≃ₗ[ℝ] V`, the anchor $`s \mapsto (x \mapsto -\tau(s(x)))` is a
+{lean}`C^∞⟮𝓘(ℝ, V), V; ℝ⟯`-linear equivalence onto {lean}`(tangent 𝓘(ℝ, V) V).Sections`. -/
 def translationSectionsLinearEquiv :
     (InfinitesimalAction.translation τ.toLinearMap).lieAlgebroid.Sections ≃ₗ[C^∞⟮𝓘(ℝ, V), V; ℝ⟯]
       (tangent 𝓘(ℝ, V) V).Sections :=
@@ -704,8 +727,9 @@ theorem translationSectionsLinearEquiv_apply
       (InfinitesimalAction.translation τ.toLinearMap).lieAlgebroid.anchorLieHom s :=
   (tangent 𝓘(ℝ, V) V).sectionsEquiv.injective (by simp)
 
-/-- For the translation action of `𝔤 ≃ₗ[ℝ] V` on `V`, the anchor identifies sections of the
-transformation Lie algebroid with `(tangent 𝓘(ℝ, V) V).Sections` as Lie algebras over `ℝ`. -/
+/-- For the translation action of {lean}`𝔤 ≃ₗ[ℝ] V` on {lean}`V`, the anchor identifies sections of
+the transformation Lie algebroid with {lean}`(tangent 𝓘(ℝ, V) V).Sections` as Lie algebras over
+$`\mathbb{R}`. -/
 def translationSectionsLieEquiv :
     (InfinitesimalAction.translation τ.toLinearMap).lieAlgebroid.Sections ≃ₗ⁅ℝ⁆
       (tangent 𝓘(ℝ, V) V).Sections :=
@@ -750,8 +774,8 @@ theorem sectionsEquiv_translationSectionsLieEquiv_apply
 
 end TranslationAction
 
-/-- Omitting the minus sign on the infinitesimal generators `x ∂_x` and `∂_x` of
-`LieAlgebra.AffineLine ℝ` violates the Jacobi identity for `transformationBracket`. -/
+/-- Omitting the minus sign on the infinitesimal generators $`x \partial_x` and $`\partial_x` of
+{lean}`LieAlgebra.AffineLine ℝ` violates the Jacobi identity for {name}`transformationBracket`. -/
 theorem not_transformationBracket_jacobi_toSectionLinearMap_affineLine :
     ¬∀ a b c : Cₛ^∞⟮𝓘(ℝ, ℝ); TrivialModel ℝ (LieAlgebra.AffineLine ℝ),
         Bundle.Trivial ℝ (LieAlgebra.AffineLine ℝ)⟯,

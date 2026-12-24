@@ -19,97 +19,113 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Geometry.Manifold.IsManifold.Pi
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.OfCompLeft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The circle `AddCircle p` as a smooth manifold
+# The circle $`\operatorname{AddCircle}(p)` as a smooth manifold
 
-For a positive real `p`, the circle `AddCircle p = ℝ ⧸ pℤ` is the orbit space of the action of
-`Multiplicative ℤ` on the real line by `n • t = t + n p`. This action is free and properly
-discontinuous and acts by analytic maps, so `MulAction.instIsManifoldQuotient` makes its orbit space
-an analytic manifold modelled on `ℝ`. This file transports that structure to Mathlib's
-topological circle `AddCircle p`, along the homeomorphism of the orbit space with `AddCircle p`.
-The quotient map `((↑) : ℝ → AddCircle p)` is then an analytic local diffeomorphism; it is a
-covering map by Mathlib's `AddCircle.isCoveringMap_coe`.
+For a positive real $`p`, the circle $`\operatorname{AddCircle}(p) = \mathbb{R} / p\mathbb{Z}` is
+the orbit space of the action of {lean}`Multiplicative ℤ` on the real line by
+$`n \cdot t = t + n p`. This action is free and properly discontinuous and acts by analytic maps, so
+{name}`MulAction.instIsManifoldQuotient` makes its orbit space an analytic manifold modelled on
+$`\mathbb{R}`. This file transports that structure to Mathlib's topological circle
+$`\operatorname{AddCircle}(p)`, along the homeomorphism of the orbit space with
+$`\operatorname{AddCircle}(p)`. The quotient map $`\mathbb{R} \to \operatorname{AddCircle}(p)` is
+then an analytic local diffeomorphism; it is a covering map by Mathlib's
+{name}`AddCircle.isCoveringMap_coe`.
 
-So that `ℝ` itself does not acquire a `p`-dependent action of `Multiplicative ℤ`, the action lives
-on the type synonym `TauCeti.PeriodLine p` of `ℝ`, which carries the topology and the manifold
-structure of `ℝ`. The equivalence `TauCeti.PeriodLine.ofReal p` identifies `ℝ` with it.
+So that $`\mathbb{R}` itself does not acquire a $`p`-dependent action of {lean}`Multiplicative ℤ`,
+the action lives on the type synonym {forward_lean}`TauCeti.PeriodLine p` of $`\mathbb{R}`, which
+carries the topology and the manifold structure of $`\mathbb{R}`. The equivalence
+{forward_lean}`TauCeti.PeriodLine.ofReal p` identifies $`\mathbb{R}` with it.
 
-The charts of `AddCircle p` are local lifts to `ℝ`: every chart `c` of the atlas satisfies
-`(c x : AddCircle p) = x` on its source (`AddCircle.coe_apply_of_mem_atlas`). Read in these
-charts, the quotient map and every translation have derivative `1`, and `AddCircle p` is an
-analytic additive Lie group. For a second positive period `q`, the rescaling
-`AddCircle.equivAddCircle p q`, sending the class of `t` to the class of `t * (p⁻¹ * q)`, is an
-analytic diffeomorphism with derivative `p⁻¹ * q`.
+The charts of $`\operatorname{AddCircle}(p)` are local lifts to $`\mathbb{R}`: every chart $`c` of
+the atlas satisfies $`c(x) = x` in $`\operatorname{AddCircle}(p)` on its source
+({forward}`AddCircle.coe_apply_of_mem_atlas`). Read in these charts, the quotient map and every
+translation have derivative $`1`, and {forward_lean}`AddCircle p` is an analytic additive Lie
+group. For a second positive period $`q`, the rescaling {name}`AddCircle.equivAddCircle` of $`p`
+and $`q`, sending the class of $`t` to the class of $`t \cdot (p^{-1} \cdot q)`, is an analytic
+diffeomorphism with derivative $`p^{-1} \cdot q`.
 
 ## Main definitions
 
-* `TauCeti.PeriodLine p`: the real line, with the action of `Multiplicative ℤ` by translations
-  by integer multiples of `p`.
-* `TauCeti.PeriodLine.quotientHomeomorph p`: the homeomorphism of the orbit space of this action
-  with `AddCircle p`.
-* `AddCircle.instChartedSpace`, `AddCircle.instIsManifold`: the charts of `AddCircle p`, and the
-  analytic manifold structure they form.
-* `TauCeti.PeriodLine.quotientDiffeomorph p n`: the orbit space is diffeomorphic to
-  `AddCircle p`.
-* `AddCircle.diffeomorphAddCircle p q n`: the rescaling diffeomorphism `AddCircle p ≃ AddCircle q`.
+* {forward_lean}`TauCeti.PeriodLine p`: the real line, with the action of {lean}`Multiplicative ℤ`
+  by translations by integer multiples of $`p`.
+* {forward_lean}`TauCeti.PeriodLine.quotientHomeomorph p`: the homeomorphism of the orbit space of
+  this action with {forward_lean}`AddCircle p`.
+* {forward}`AddCircle.instChartedSpace`, {forward}`AddCircle.instIsManifold`: the charts of
+  {forward_lean}`AddCircle p`, and the analytic manifold structure they form.
+* {forward}`TauCeti.PeriodLine.quotientDiffeomorph` for $`p` and $`n`: the orbit space is
+  diffeomorphic to {forward_lean}`AddCircle p`.
+* {forward}`AddCircle.diffeomorphAddCircle` for $`p`, $`q` and $`n`: the rescaling diffeomorphism
+  from $`\operatorname{AddCircle}(p)` to $`\operatorname{AddCircle}(q)`.
 
 ## Main results
 
-* `TauCeti.PeriodLine.instProperlyDiscontinuousSMul`, `TauCeti.PeriodLine.instIsCancelSMul`,
-  `TauCeti.PeriodLine.instContMDiffConstSMul`: the action is properly discontinuous, free and by
-  analytic maps.
-* `AddCircle.isLocalDiffeomorph_coe`: the quotient map `ℝ → AddCircle p` is an analytic local
-  diffeomorphism.
-* `AddCircle.coe_apply_of_mem_atlas`: the charts of `AddCircle p` are local lifts to `ℝ`.
-* `AddCircle.symm_apply_of_coe_apply`, `AddCircle.mfderiv_of_coe_apply`,
-  `AddCircle.mfderiv_extChartAt_symm`: the inverse of a local lift is the quotient map, and local
-  lifts and the inverses of the extended charts have derivative the identity of `ℝ`.
-* `AddCircle.coe_extChartAt_apply`, `AddCircle.coe_extChartAt_self`,
-  `AddCircle.extChartAt_symm_apply`: the extended charts are local lifts, and their inverses are
-  the quotient map on their targets. Hence a `C^n` map into `AddCircle p` is, near each point, the
-  class of a `C^n` real function (`AddCircle.exists_contMDiffOn_coe_comp_eq`). On a torus
-  `∀ i, AddCircle (p i)`, the inverses of the extended charts are the coordinatewise quotient map
-  (`AddCircle.extChartAt_pi_symm_apply`).
-* `AddCircle.exists_extChartAt_coe_self_eq_add_zsmul`,
-  `AddCircle.exists_eventually_extChartAt_coe_eq_add_zsmul`: read along the quotient map, an
-  extended chart is near each point a translation by an integer multiple of the period. So a map
-  of circles with a continuous lift `F`, read in charts, is near each point `F` plus such a
-  multiple (`AddCircle.exists_extChartAt_comp_eventuallyEq_add_zsmul`), and its iterated
-  derivatives of positive order in charts are those of `F`
-  (`AddCircle.iteratedFDerivWithin_extChartAt_comp_of_lift`).
-* `AddCircle.contDiffAt_chartAt_comp_coe`, `AddCircle.hasFDerivAt_chartAt_comp_coe`: a map out of
-  `AddCircle p`, lifted to `ℝ` and read in a chart of its target, keeps its smoothness and its
+* {forward}`TauCeti.PeriodLine.instProperlyDiscontinuousSMul`,
+  {forward}`TauCeti.PeriodLine.instIsCancelSMul`,
+  {forward}`TauCeti.PeriodLine.instContMDiffConstSMul`: the action is properly discontinuous, free
+  and by analytic maps.
+* {forward}`AddCircle.isLocalDiffeomorph_coe`: the quotient map
+  $`\mathbb{R} \to \operatorname{AddCircle}(p)` is an analytic local diffeomorphism.
+* {forward}`AddCircle.coe_apply_of_mem_atlas`: the charts of {forward_lean}`AddCircle p` are local
+  lifts to $`\mathbb{R}`.
+* {forward}`AddCircle.symm_apply_of_coe_apply`, {forward}`AddCircle.mfderiv_of_coe_apply`,
+  {forward}`AddCircle.mfderiv_extChartAt_symm`: the inverse of a local lift is the quotient map, and
+  local lifts and the inverses of the extended charts have derivative the identity of $`\mathbb{R}`.
+* {forward}`AddCircle.coe_extChartAt_apply`, {forward}`AddCircle.coe_extChartAt_self`,
+  {forward}`AddCircle.extChartAt_symm_apply`: the extended charts are local lifts, and their
+  inverses are the quotient map on their targets. Hence a $`C^n` map into
+  {forward_lean}`AddCircle p` is, near each point, the class of a $`C^n` real function
+  ({forward}`AddCircle.exists_contMDiffOn_coe_comp_eq`). On a torus
+  $`\prod_i \operatorname{AddCircle}(p(i))`, the inverses of the extended charts are the
+  coordinatewise quotient map ({forward}`AddCircle.extChartAt_pi_symm_apply`).
+* {forward}`AddCircle.exists_extChartAt_coe_self_eq_add_zsmul`,
+  {forward}`AddCircle.exists_eventually_extChartAt_coe_eq_add_zsmul`: read along the quotient map,
+  an extended chart is near each point a translation by an integer multiple of the period. So a map
+  of circles with a continuous lift $`F`, read in charts, is near each point $`F` plus such a
+  multiple ({forward}`AddCircle.exists_extChartAt_comp_eventuallyEq_add_zsmul`), and its iterated
+  derivatives of positive order in charts are those of $`F`
+  ({forward}`AddCircle.iteratedFDerivWithin_extChartAt_comp_of_lift`).
+* {forward}`AddCircle.contDiffAt_chartAt_comp_coe`,
+  {forward}`AddCircle.hasFDerivAt_chartAt_comp_coe`: a map out of {forward_lean}`AddCircle p`,
+  lifted to $`\mathbb{R}` and read in a chart of its target, keeps its smoothness and its
   derivative.
-* `AddCircle.instLieAddGroup`: `AddCircle p` is an analytic additive Lie group. In particular,
-  multiplication by an integer is analytic (`TauCeti.contMDiff_zsmul`).
-* `AddCircle.contMDiff_of_comp_coe_eq`, `AddCircle.hasMFDerivAt_of_comp_coe_eq`: a map
-  `AddCircle p → AddCircle q` lifting a map `f : ℝ → ℝ` is as smooth as `f`, and has the
-  derivative of `f`. Conversely a continuous lift of a `C^n` map is `C^n`
-  (`AddCircle.contDiff_of_comp_coe_eq`).
-* `Function.Periodic.contMDiff_lift_iff`: the lift of a `p`-periodic function to `AddCircle p` is
-  `C^n` exactly when the function is.
-* `AddCircle.hasMFDerivAt_coe`, `AddCircle.mfderiv_add_right`: the quotient map and the
-  translations have derivative the identity of `ℝ`.
-* `AddCircle.isLocalDiffeomorph_prodMap_coe`, `AddCircle.hasMFDerivAt_prodMap_coe`,
-  `AddCircle.mfderiv_prodMap_coe`: the quotient map
-  `ℝ × ℝ → AddCircle p × AddCircle q` is an analytic local diffeomorphism whose differential is the
-  identity of `ℝ × ℝ`.
-* `AddCircle.mvfderiv_eq_smulRight_of_hasDerivAt`: the differential of a vector-valued function on
-  `AddCircle p` is the derivative of its lift to `ℝ`.
-* `AddCircle.mvfderiv_prodMap_coe_apply`: the differential of a vector-valued function on
-  `AddCircle p × AddCircle q` is the derivative of its lift to `ℝ × ℝ`.
-* `AddCircle.hasMFDerivAt_add_coe_comp`: the velocity of a curve `s ↦ x + [f s]` is the derivative
-  of `f`.
-* `AddCircle.hasDerivAt_of_hasMFDerivAt_coe_comp`: conversely, a continuous lift `Θ` of a curve
-  `s ↦ [Θ s]` has the derivative given by its velocity.
-* `AddCircle.mfderiv_zsmul`: multiplication by an integer `k` has derivative multiplication by `k`.
-* `AddCircle.mfderiv_diffeomorphAddCircle`: the rescaling from period `p` to period `q` has
-  derivative multiplication by `p⁻¹ * q`.
+* {forward}`AddCircle.instLieAddGroup`: {forward_lean}`AddCircle p` is an analytic additive Lie
+  group. In particular, multiplication by an integer is analytic ({name}`TauCeti.contMDiff_zsmul`).
+* {forward}`AddCircle.contMDiff_of_comp_coe_eq`, {forward}`AddCircle.hasMFDerivAt_of_comp_coe_eq`: a
+  map $`\operatorname{AddCircle}(p) \to \operatorname{AddCircle}(q)` lifting a map
+  $`f : \mathbb{R} \to \mathbb{R}` is as smooth as $`f`, and has the derivative of $`f`. Conversely
+  a continuous lift of a $`C^n` map is $`C^n` ({forward}`AddCircle.contDiff_of_comp_coe_eq`).
+* {forward}`Function.Periodic.contMDiff_lift_iff`: the lift of a $`p`-periodic function to
+  {forward_lean}`AddCircle p` is $`C^n` exactly when the function is.
+* {forward}`AddCircle.hasMFDerivAt_coe`, {forward}`AddCircle.mfderiv_add_right`: the quotient map
+  and the translations have derivative the identity of $`\mathbb{R}`.
+* {forward}`AddCircle.isLocalDiffeomorph_prodMap_coe`,
+  {forward}`AddCircle.hasMFDerivAt_prodMap_coe`, {forward}`AddCircle.mfderiv_prodMap_coe`: the
+  quotient map
+  $`\mathbb{R} \times \mathbb{R} \to \operatorname{AddCircle}(p) \times \operatorname{AddCircle}(q)`
+  is an analytic local diffeomorphism whose differential is the identity of
+  $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`AddCircle.mvfderiv_eq_smulRight_of_hasDerivAt`: the differential of a vector-valued
+  function on {forward_lean}`AddCircle p` is the derivative of its lift to $`\mathbb{R}`.
+* {forward}`AddCircle.mvfderiv_prodMap_coe_apply`: the differential of a vector-valued function on
+  $`\operatorname{AddCircle}(p) \times \operatorname{AddCircle}(q)` is the derivative of its lift to
+  $`\mathbb{R} \times \mathbb{R}`.
+* {forward}`AddCircle.hasMFDerivAt_add_coe_comp`: the velocity of a curve $`s \mapsto x + [f s]` is
+  the derivative of $`f`.
+* {forward}`AddCircle.hasDerivAt_of_hasMFDerivAt_coe_comp`: conversely, a continuous lift $`\Theta`
+  of a curve $`s \mapsto [\Theta s]` has the derivative given by its velocity.
+* {forward}`AddCircle.mfderiv_zsmul`: multiplication by an integer $`k` has derivative
+  multiplication by $`k`.
+* {forward}`AddCircle.mfderiv_diffeomorphAddCircle`: the rescaling from period $`p` to period $`q`
+  has derivative multiplication by $`p^{-1} \cdot q`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -120,8 +136,9 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- The real line, as the covering space of the circle `AddCircle p`: a type synonym of `ℝ`
-carrying the action of `Multiplicative ℤ` by translations by integer multiples of `p`. -/
+/-- The real line, as the covering space of the circle $`\operatorname{AddCircle}(p)`: a type
+synonym of $`\mathbb{R}` carrying the action of {lean}`Multiplicative ℤ` by translations by integer
+multiples of $`p`. -/
 @[expose] def PeriodLine (_p : ℝ) : Type := ℝ
 
 namespace PeriodLine
@@ -138,54 +155,57 @@ instance : ChartedSpace ℝ (PeriodLine p) := inferInstanceAs (ChartedSpace ℝ 
 
 instance {n : ℕ∞ω} : IsManifold 𝓘(ℝ) n (PeriodLine p) := inferInstanceAs (IsManifold 𝓘(ℝ) n ℝ)
 
-/-- The identification of the real line with `PeriodLine p`. -/
+/-- The identification of the real line with {lean}`PeriodLine p`. -/
 def ofReal : ℝ ≃ PeriodLine p := Equiv.refl ℝ
 
-/-- The chart of `PeriodLine p` at any point is the identification with `ℝ`. -/
+/-- The chart of {lean}`PeriodLine p` at any point is the identification with $`\mathbb{R}`. -/
 theorem chartAt_apply (s t : PeriodLine p) : chartAt ℝ s t = (ofReal p).symm t := (rfl)
 
 /- `PeriodLine p` carries the topology and the manifold structure of `ℝ`, and `ofReal p` is the
 identity of `ℝ`, so its regularity is that of the identity map. -/
 
-/-- The identification of the real line with `PeriodLine p` is continuous. -/
+/-- The identification of the real line with {lean}`PeriodLine p` is continuous. -/
 theorem continuous_ofReal : Continuous (ofReal p) := continuous_id
 
-/-- The identification of `PeriodLine p` with the real line is continuous. -/
+/-- The identification of {lean}`PeriodLine p` with the real line is continuous. -/
 theorem continuous_ofReal_symm : Continuous (ofReal p).symm := continuous_id
 
-/-- The identification of the real line with `PeriodLine p` is analytic. -/
+/-- The identification of the real line with {lean}`PeriodLine p` is analytic. -/
 theorem contMDiff_ofReal (n : ℕ∞ω) : ContMDiff 𝓘(ℝ) 𝓘(ℝ) n (ofReal p) := contMDiff_id
 
-/-- The identification of `PeriodLine p` with the real line is analytic. -/
+/-- The identification of {lean}`PeriodLine p` with the real line is analytic. -/
 theorem contMDiff_ofReal_symm (n : ℕ∞ω) : ContMDiff 𝓘(ℝ) 𝓘(ℝ) n (ofReal p).symm := contMDiff_id
 
-/-- The identification of the real line with `PeriodLine p` is a local diffeomorphism. -/
+/-- The identification of the real line with {lean}`PeriodLine p` is a local diffeomorphism. -/
 theorem isLocalDiffeomorph_ofReal (n : ℕ∞ω) : IsLocalDiffeomorph 𝓘(ℝ) 𝓘(ℝ) n (ofReal p) :=
   Diffeomorph.isLocalDiffeomorph
     { toEquiv := ofReal p
       contMDiff_toFun := contMDiff_ofReal p n
       contMDiff_invFun := contMDiff_ofReal_symm p n }
 
-/-! ### The action of `Multiplicative ℤ` -/
+/-! ### The action of {lean}`Multiplicative ℤ` -/
 
 instance : SMul (Multiplicative ℤ) (PeriodLine p) where
   smul n t := ofReal p ((ofReal p).symm t + n.toAdd • p)
 
-/-- The integer `n` acts on `PeriodLine p` by translation by `n • p`. -/
+/-- The integer {lean}`n` acts on {lean}`PeriodLine p` by translation by $`n \cdot p`. -/
 theorem smul_def (n : Multiplicative ℤ) (t : PeriodLine p) :
     n • t = ofReal p ((ofReal p).symm t + n.toAdd • p) := (rfl)
 
-/-- The integer `n` acts on `PeriodLine p` by translation by `n • p`, read in `ℝ`. -/
+/-- The integer {lean}`n` acts on {lean}`PeriodLine p` by translation by $`n \cdot p`, read in
+$`\mathbb{R}`. -/
 @[simp]
 theorem ofReal_symm_smul (n : Multiplicative ℤ) (t : PeriodLine p) :
     (ofReal p).symm (n • t) = (ofReal p).symm t + n.toAdd • p := (rfl)
 
-/-- The integer `n` acts on `PeriodLine p` by translation by `n • p`, read in `ℝ`. -/
+/-- The integer {lean}`n` acts on {lean}`PeriodLine p` by translation by $`n \cdot p`, read in
+$`\mathbb{R}`. -/
 @[simp]
 theorem smul_ofReal (n : Multiplicative ℤ) (t : ℝ) :
     n • ofReal p t = ofReal p (t + n.toAdd • p) := (rfl)
 
-/-- `Multiplicative ℤ` acts on the real line by translations by integer multiples of `p`. -/
+/-- {lean}`Multiplicative ℤ` acts on the real line by translations by integer multiples of
+{lean}`p`. -/
 instance : MulAction (Multiplicative ℤ) (PeriodLine p) where
   one_smul t := by simp [smul_def]
   mul_smul m n t := by simp [smul_def]; ring
@@ -208,8 +228,8 @@ instance instContMDiffConstSMul {n : ℕ∞ω} :
 
 /-! ### The orbit space -/
 
-/-- Two points of `PeriodLine p` lie in one orbit exactly when the real numbers they represent have
-the same image in `AddCircle p`. -/
+/-- Two points of {lean}`PeriodLine p` lie in one orbit exactly when the real numbers they represent
+have the same image in {lean}`AddCircle p`. -/
 theorem orbitRel_iff {s t : PeriodLine p} :
     MulAction.orbitRel (Multiplicative ℤ) (PeriodLine p) s t ↔
       ((ofReal p).symm s : AddCircle p) = (ofReal p).symm t := by
@@ -223,8 +243,8 @@ theorem orbitRel_iff {s t : PeriodLine p} :
     simp only [ofReal_symm_smul, toAdd_ofAdd, neg_smul, hk]
     abel
 
-/-- The orbit space of the action of `Multiplicative ℤ` on `PeriodLine p` is homeomorphic to
-`AddCircle p`. -/
+/-- The orbit space of the action of {lean}`Multiplicative ℤ` on {lean}`PeriodLine p` is
+homeomorphic to {lean}`AddCircle p`. -/
 def quotientHomeomorph :
     MulAction.orbitRel.Quotient (Multiplicative ℤ) (PeriodLine p) ≃ₜ AddCircle p :=
   Homeomorph.Quotient.congr
@@ -233,20 +253,20 @@ def quotientHomeomorph :
       continuous_invFun := continuous_ofReal p }
     fun _ _ ↦ (orbitRel_iff p).trans Quotient.eq
 
-/-- The orbit of `t` corresponds to the image of `t` in `AddCircle p`. -/
+/-- The orbit of {lean}`t` corresponds to the image of {lean}`t` in {lean}`AddCircle p`. -/
 @[simp]
 theorem quotientHomeomorph_mk (t : PeriodLine p) :
     quotientHomeomorph p (Quotient.mk _ t) = ((ofReal p).symm t : AddCircle p) := (rfl)
 
-/-- The image of `t` in `AddCircle p` corresponds to the orbit of `t`. -/
+/-- The image of {lean}`t` in {lean}`AddCircle p` corresponds to the orbit of {lean}`t`. -/
 @[simp]
 theorem quotientHomeomorph_symm_coe (t : ℝ) :
     (quotientHomeomorph p).symm (t : AddCircle p) = Quotient.mk _ (ofReal p t) := (rfl)
 
 variable [hp : Fact (0 < p)]
 
-/-- For positive `p`, the action is free: a translation by a nonzero multiple of `p` has no fixed
-point. -/
+/-- For positive {lean}`p`, the action is free: a translation by a nonzero multiple of {lean}`p` has
+no fixed point. -/
 instance instIsCancelSMul : IsCancelSMul (Multiplicative ℤ) (PeriodLine p) where
   left_cancel' n s t h := by
     simpa using congrArg (ofReal p).symm h
@@ -254,8 +274,8 @@ instance instIsCancelSMul : IsCancelSMul (Multiplicative ℤ) (PeriodLine p) whe
     have h' : m.toAdd • p = n.toAdd • p := by simpa using congrArg (ofReal p).symm h
     exact Multiplicative.toAdd.injective (smul_left_injective ℤ hp.out.ne' h')
 
-/-- For positive `p`, the action is properly discontinuous: only finitely many integers translate a
-compact set to meet another compact set. -/
+/-- For positive {lean}`p`, the action is properly discontinuous: only finitely many integers
+translate a compact set to meet another compact set. -/
 instance instProperlyDiscontinuousSMul :
     ProperlyDiscontinuousSMul (Multiplicative ℤ) (PeriodLine p) where
   finite_disjoint_inter_image {K L} hK hL := by
@@ -275,7 +295,7 @@ end PeriodLine
 
 end TauCeti
 
-/-! ### The manifold structure of `AddCircle p` -/
+/-! ### The manifold structure of {forward_lean}`AddCircle p` -/
 
 namespace AddCircle
 
@@ -283,12 +303,13 @@ open TauCeti PeriodLine
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- The charts of `AddCircle p`, transported from the orbit space of the action of
-`Multiplicative ℤ` on `PeriodLine p` along `TauCeti.PeriodLine.quotientHomeomorph p`. -/
+/-- The charts of {lean}`AddCircle p`, transported from the orbit space of the action of
+{lean}`Multiplicative ℤ` on {lean}`PeriodLine p` along
+{lean}`TauCeti.PeriodLine.quotientHomeomorph p`. -/
 noncomputable instance instChartedSpace : ChartedSpace ℝ (AddCircle p) :=
   (quotientHomeomorph p).symm.pullbackChartedSpace
 
-/-- The circle `AddCircle p` is an analytic manifold modelled on `ℝ`. -/
+/-- The circle {lean}`AddCircle p` is an analytic manifold modelled on $`\mathbb{R}`. -/
 instance instIsManifold {n : ℕ∞ω} : IsManifold 𝓘(ℝ) n (AddCircle p) :=
   (quotientHomeomorph p).symm.pullback_isManifold 𝓘(ℝ) n
 
@@ -298,21 +319,21 @@ namespace TauCeti.PeriodLine
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- The orbit space of the action of `Multiplicative ℤ` on `PeriodLine p` is diffeomorphic to
-`AddCircle p`. -/
+/-- The orbit space of the action of {lean}`Multiplicative ℤ` on {lean}`PeriodLine p` is
+diffeomorphic to {lean}`AddCircle p`. -/
 noncomputable def quotientDiffeomorph (n : ℕ∞ω) :
     MulAction.orbitRel.Quotient (Multiplicative ℤ) (PeriodLine p) ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯
       AddCircle p :=
   ((quotientHomeomorph p).symm.pullbackDiffeomorph 𝓘(ℝ) n).symm
 
-/-- The underlying map of `quotientDiffeomorph p n` is `quotientHomeomorph p`. -/
+/-- The underlying map of {lean}`quotientDiffeomorph p n` is {lean}`quotientHomeomorph p`. -/
 @[simp]
 theorem coe_quotientDiffeomorph (n : ℕ∞ω) :
     ⇑(quotientDiffeomorph p n) = quotientHomeomorph p := by
   simp [quotientDiffeomorph]
 
-/-- The underlying map of the inverse of `quotientDiffeomorph p n` is the inverse of
-`quotientHomeomorph p`. -/
+/-- The underlying map of the inverse of {lean}`quotientDiffeomorph p n` is the inverse of
+{lean}`quotientHomeomorph p`. -/
 @[simp]
 theorem coe_quotientDiffeomorph_symm (n : ℕ∞ω) :
     ⇑(quotientDiffeomorph p n).symm = (quotientHomeomorph p).symm :=
@@ -326,7 +347,7 @@ open TauCeti PeriodLine
 
 variable (p : ℝ) [Fact (0 < p)]
 
-/-- The quotient map `ℝ → AddCircle p` is an analytic local diffeomorphism. -/
+/-- The quotient map {lean}`ℝ → AddCircle p` is an analytic local diffeomorphism. -/
 theorem isLocalDiffeomorph_coe (n : ℕ∞ω) :
     IsLocalDiffeomorph 𝓘(ℝ) 𝓘(ℝ) n ((↑) : ℝ → AddCircle p) := by
   have h : ((↑) : ℝ → AddCircle p) =
@@ -341,13 +362,13 @@ theorem isLocalDiffeomorph_coe (n : ℕ∞ω) :
     isLocalDiffeomorph_quotientMk
   exact h₁.comp _ _ ((h₂ _).comp _ _ ((quotientDiffeomorph p n).isLocalDiffeomorph _))
 
-/-- The quotient map `ℝ → AddCircle p` is analytic. -/
+/-- The quotient map {lean}`ℝ → AddCircle p` is analytic. -/
 theorem contMDiff_coe (n : ℕ∞ω) : ContMDiff 𝓘(ℝ) 𝓘(ℝ) n ((↑) : ℝ → AddCircle p) :=
   (isLocalDiffeomorph_coe p n).contMDiff
 
 variable {p} in
-/-- The charts of `AddCircle p` are local lifts to `ℝ`: a chart sends each point of its source to
-a real number representing it. -/
+/-- The charts of {lean}`AddCircle p` are local lifts to $`\mathbb{R}`: a chart sends each point of
+its source to a real number representing it. -/
 theorem coe_apply_of_mem_atlas {c : OpenPartialHomeomorph (AddCircle p) ℝ}
     (hc : c ∈ atlas ℝ (AddCircle p)) {x : AddCircle p} (hx : x ∈ c.source) :
     (c x : AddCircle p) = x := by
@@ -368,15 +389,17 @@ theorem coe_apply_of_mem_atlas {c : OpenPartialHomeomorph (AddCircle p) ℝ}
 
 omit [Fact (0 < p)] in
 variable {p} in
-/-- The inverse of a local lift of `AddCircle p` to `ℝ` is the quotient map on its target. -/
+/-- The inverse of a local lift of {lean}`AddCircle p` to $`\mathbb{R}` is the quotient map on its
+target. -/
 theorem symm_apply_of_coe_apply {c : OpenPartialHomeomorph (AddCircle p) ℝ}
     (hc : ∀ x ∈ c.source, (c x : AddCircle p) = x) {u : ℝ} (hu : u ∈ c.target) :
     c.symm u = (u : AddCircle p) := by
   rw [← hc _ (c.map_target hu), c.right_inv hu]
 
 variable {p} in
-/-- A local lift of `AddCircle p` to `ℝ`, a partial homeomorphism sending each point of its source
-to a real number representing it, is a chart of the maximal atlas of `AddCircle p`. -/
+/-- A local lift of {lean}`AddCircle p` to $`\mathbb{R}`, a partial homeomorphism sending each point
+of its source to a real number representing it, is a chart of the maximal atlas of
+{lean}`AddCircle p`. -/
 theorem mem_maximalAtlas_of_coe_apply {n : ℕ∞ω} {c : OpenPartialHomeomorph (AddCircle p) ℝ}
     (hc : ∀ x ∈ c.source, (c x : AddCircle p) = x) :
     c ∈ IsManifold.maximalAtlas 𝓘(ℝ) n (AddCircle p) := by
@@ -387,8 +410,8 @@ theorem mem_maximalAtlas_of_coe_apply {n : ℕ∞ω} {c : OpenPartialHomeomorph 
 
 omit [Fact (0 < p)] in
 variable {p} in
-/-- Two local lifts of `AddCircle p` to `ℝ` differ, near each point of their common source, by a
-fixed integer multiple of `p`. -/
+/-- Two local lifts of {lean}`AddCircle p` to $`\mathbb{R}` differ, near each point of their common
+source, by a fixed integer multiple of {lean}`p`. -/
 theorem exists_eventuallyEq_add_zsmul {c c' : OpenPartialHomeomorph (AddCircle p) ℝ}
     (hc : ∀ x ∈ c.source, (c x : AddCircle p) = x)
     (hc' : ∀ x ∈ c'.source, (c' x : AddCircle p) = x) {x : AddCircle p} (hx : x ∈ c.source)
@@ -425,13 +448,13 @@ theorem exists_eventuallyEq_add_zsmul {c c' : OpenPartialHomeomorph (AddCircle p
 
 /-! ### The additive Lie group structure -/
 
-/-- The circle `AddCircle p` is an analytic additive Lie group: the quotient map `ℝ → AddCircle p`
-is a surjective additive local diffeomorphism. -/
+/-- The circle {lean}`AddCircle p` is an analytic additive Lie group: the quotient map
+{lean}`ℝ → AddCircle p` is a surjective additive local diffeomorphism. -/
 instance instLieAddGroup {n : ℕ∞ω} : LieAddGroup 𝓘(ℝ) n (AddCircle p) :=
   (isLocalDiffeomorph_coe p n).lieAddGroup (QuotientAddGroup.mk' _) QuotientAddGroup.mk_surjective
 
-/-- The quotient map `ℝ → AddCircle p` has derivative the identity of `ℝ`, the tangent spaces of
-`AddCircle p` being read in its charts, which are local real lifts. -/
+/-- The quotient map {lean}`ℝ → AddCircle p` has derivative the identity of $`\mathbb{R}`, the
+tangent spaces of {lean}`AddCircle p` being read in its charts, which are local real lifts. -/
 theorem hasMFDerivAt_coe (t : ℝ) :
     HasMFDerivAt 𝓘(ℝ) 𝓘(ℝ) ((↑) : ℝ → AddCircle p) t (ContinuousLinearMap.id ℝ ℝ) := by
   -- The chart `c` at the image of `t` is a local real lift, so near `t` the quotient map read in
@@ -457,15 +480,16 @@ theorem hasMFDerivAt_coe (t : ℝ) :
   ext
   rfl
 
-/-- The derivative of the quotient map `ℝ → AddCircle p` is the identity of `ℝ`. -/
+/-- The derivative of the quotient map {lean}`ℝ → AddCircle p` is the identity of $`\mathbb{R}`. -/
 @[simp]
 theorem mfderiv_coe (t : ℝ) :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) ((↑) : ℝ → AddCircle p) t = ContinuousLinearMap.id ℝ ℝ :=
   (hasMFDerivAt_coe p t).mfderiv
 
 variable {p} in
-/-- If `f : ℝ → ℝ` has derivative `f'` at `t`, the curve `s ↦ x + [f s]` of `AddCircle p` has
-velocity `f'` at `t`, read in the tangent line of `AddCircle p`. -/
+/-- If $`f : \mathbb{R} \to \mathbb{R}` has derivative {lean}`f'` at {lean}`t`, the curve
+$`s \mapsto x + [f s]` of {lean}`AddCircle p` has velocity {lean}`f'` at {lean}`t`, read in the
+tangent line of {lean}`AddCircle p`. -/
 theorem hasMFDerivAt_add_coe_comp {f : ℝ → ℝ} {f' t : ℝ} (hf : HasDerivAt f f' t)
     (x : AddCircle p) :
     HasMFDerivAt 𝓘(ℝ) 𝓘(ℝ) (fun s ↦ x + (f s : AddCircle p)) t
@@ -481,9 +505,10 @@ theorem hasMFDerivAt_add_coe_comp {f : ℝ → ℝ} {f' t : ℝ} (hf : HasDerivA
     (hf.const_add a).hasFDerivAt.hasMFDerivAt).congr_mfderiv (ContinuousLinearMap.id_comp _)
 
 variable {p} in
-/-- **The derivative of a continuous lift.** If `Θ : ℝ → ℝ` is continuous at `s` and the curve
-`u ↦ [Θ u]` of `AddCircle p` has velocity `w` at `s`, read in the tangent line of `AddCircle p`,
-then `Θ` has derivative `w` at `s`. -/
+/-- *The derivative of a continuous lift.* If $`\Theta : \mathbb{R} \to \mathbb{R}` is continuous at
+{lean}`s` and the curve $`u \mapsto [\Theta u]` of {lean}`AddCircle p` has velocity {lean}`w` at
+{lean}`s`, read in the tangent line of {lean}`AddCircle p`, then {lean}`Θ` has derivative {lean}`w`
+at {lean}`s`. -/
 theorem hasDerivAt_of_hasMFDerivAt_coe_comp {Θ : ℝ → ℝ} {s w : ℝ} (hΘ : ContinuousAt Θ s)
     (h : HasMFDerivAt 𝓘(ℝ) 𝓘(ℝ) (fun u ↦ (Θ u : AddCircle p)) s
       ((1 : ℝ →L[ℝ] ℝ).smulRight w)) :
@@ -497,8 +522,8 @@ theorem hasDerivAt_of_hasMFDerivAt_coe_comp {Θ : ℝ → ℝ} {s w : ℝ} (hΘ 
     (hasMFDerivAt_iff_hasFDerivAt.1 (h'.congr_mfderiv (ContinuousLinearMap.id_comp _)))
 
 variable {p} in
-/-- At the image of `t`, a map out of `AddCircle p` has the derivative of its
-periodic lift at `t`. -/
+/-- At the image of {lean}`t`, a map out of {lean}`AddCircle p` has the derivative of its
+periodic lift at {lean}`t`. -/
 theorem mfderiv_comp_coe {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'} [TopologicalSpace N]
     [ChartedSpace H' N] {g : AddCircle p → N} {t : ℝ} :
@@ -516,9 +541,10 @@ theorem mfderiv_comp_coe {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 
   rfl
 
 variable {p} in
-/-- If the lift `f ∘ (↑)` of a function `f` on `AddCircle p` with values in a normed space has
-derivative `c` at `t`, the differential of `f` at the image of `t` is `u ↦ u • c`, the tangent
-line of `AddCircle p` being read in its charts as `ℝ`. -/
+/-- If the lift {lean}`f ∘ ((↑) : ℝ → AddCircle p)` of a function {lean}`f` on {lean}`AddCircle p`
+with values in a normed space has derivative {lean}`c` at {lean}`t`, the differential of {lean}`f`
+at the image of {lean}`t` is $`u \mapsto u \cdot c`, the tangent line of {lean}`AddCircle p` being
+read in its charts as $`\mathbb{R}`. -/
 theorem mvfderiv_eq_smulRight_of_hasDerivAt {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {f : AddCircle p → F} {c : F} {t : ℝ}
     (h : HasDerivAt (f ∘ (↑)) c t) :
@@ -529,8 +555,8 @@ theorem mvfderiv_eq_smulRight_of_hasDerivAt {F : Type*} [NormedAddCommGroup F] [
   rfl
 
 variable {p} in
-/-- A local lift of `AddCircle p` to `ℝ` has derivative the identity of `ℝ` at each point of its
-source. -/
+/-- A local lift of {lean}`AddCircle p` to $`\mathbb{R}` has derivative the identity of
+$`\mathbb{R}` at each point of its source. -/
 theorem mfderiv_of_coe_apply {c : OpenPartialHomeomorph (AddCircle p) ℝ}
     (hc : ∀ x ∈ c.source, (c x : AddCircle p) = x) {x : AddCircle p} (hx : x ∈ c.source) :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) c x = ContinuousLinearMap.id ℝ ℝ := by
@@ -545,14 +571,15 @@ theorem mfderiv_of_coe_apply {c : OpenPartialHomeomorph (AddCircle p) ℝ}
   exact h.symm
 
 variable {p} in
-/-- The extended charts of `AddCircle p` are local lifts to `ℝ`: an extended chart sends each point
-of its source to a real number representing it. -/
+/-- The extended charts of {lean}`AddCircle p` are local lifts to $`\mathbb{R}`: an extended chart
+sends each point of its source to a real number representing it. -/
 theorem coe_extChartAt_apply (x : AddCircle p) {y : AddCircle p}
     (hy : y ∈ (extChartAt 𝓘(ℝ) x).source) : (extChartAt 𝓘(ℝ) x y : AddCircle p) = y := by
   simpa using coe_apply_of_mem_atlas (chart_mem_atlas ℝ x) (by simpa using hy)
 
 variable {p} in
-/-- The extended chart of `AddCircle p` at `x` sends `x` to a real number representing it. -/
+/-- The extended chart of {lean}`AddCircle p` at {lean}`x` sends {lean}`x` to a real number
+representing it. -/
 theorem coe_extChartAt_self (x : AddCircle p) : (extChartAt 𝓘(ℝ) x x : AddCircle p) = x :=
   coe_extChartAt_apply x (mem_extChartAt_source x)
 
@@ -561,9 +588,10 @@ section LocalLift
 variable {p} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} {N : Type*} [TopologicalSpace N] [ChartedSpace H N]
 
-/-- **Smooth local lifts to `ℝ`.** A `C^n` map `g` into `AddCircle p` is, near each point `x`, the
-class of a `C^n` real function: on the open neighbourhood `g ⁻¹' (chartAt ℝ (g x)).source` of `x`,
-the function `extChartAt 𝓘(ℝ) (g x) ∘ g` is `C^n` and represents `g`. -/
+/-- *Smooth local lifts to $`\mathbb{R}`.* A $`C^n` map {lean}`g` into {lean}`AddCircle p` is, near
+each point {lean}`x`, the class of a $`C^n` real function: on the open neighbourhood
+{lean}`g ⁻¹' (chartAt ℝ (g x)).source` of {lean}`x`, the function {lean}`extChartAt 𝓘(ℝ) (g x) ∘ g`
+is $`C^n` and represents {lean}`g`. -/
 theorem exists_contMDiffOn_coe_comp_eq {n : ℕ∞ω} {g : N → AddCircle p} (hg : ContMDiff I 𝓘(ℝ) n g)
     (x : N) : ∃ W : Set N, IsOpen W ∧ x ∈ W ∧ ∃ f : N → ℝ, ContMDiffOn I 𝓘(ℝ) n f W ∧
       ∀ y ∈ W, (f y : AddCircle p) = g y := by
@@ -575,14 +603,14 @@ theorem exists_contMDiffOn_coe_comp_eq {n : ℕ∞ω} {g : N → AddCircle p} (h
 end LocalLift
 
 variable {p} in
-/-- On its target, the inverse of an extended chart of `AddCircle p` is the quotient map
-`ℝ → AddCircle p`. -/
+/-- On its target, the inverse of an extended chart of {lean}`AddCircle p` is the quotient map
+{lean}`ℝ → AddCircle p`. -/
 theorem extChartAt_symm_apply (x : AddCircle p) {z : ℝ} (hz : z ∈ (extChartAt 𝓘(ℝ) x).target) :
     (extChartAt 𝓘(ℝ) x).symm z = (z : AddCircle p) := by
   simpa using symm_apply_of_coe_apply
     (fun y hy ↦ coe_apply_of_mem_atlas (chart_mem_atlas ℝ x) hy) (by simpa using hz)
 
-/-- On its target, the inverse of an extended chart of a torus `∀ i, AddCircle (p i)` is the
+/-- On its target, the inverse of an extended chart of a torus {lean}`∀ i, AddCircle (p i)` is the
 coordinatewise quotient map. -/
 theorem extChartAt_pi_symm_apply {ι : Type*} [Fintype ι] {p : ι → ℝ} [∀ i, Fact (0 < p i)]
     (x : ∀ i, AddCircle (p i)) {y : ι → ℝ}
@@ -594,8 +622,8 @@ theorem extChartAt_pi_symm_apply {ι : Type*} [Fintype ι] {p : ι → ℝ} [∀
   exact funext fun i ↦ extChartAt_symm_apply (x i) (hy i (Set.mem_univ i))
 
 variable {p} in
-/-- The extended chart of `AddCircle p` at the class of `w` sends it to a representative
-`w + j • p` of that class. -/
+/-- The extended chart of {lean}`AddCircle p` at the class of {lean}`w` sends it to a representative
+$`w + j \cdot p` of that class. -/
 theorem exists_extChartAt_coe_self_eq_add_zsmul (w : ℝ) :
     ∃ j : ℤ, extChartAt 𝓘(ℝ) (w : AddCircle p) w = w + j • p := by
   obtain ⟨j, hj⟩ := AddSubgroup.mem_zmultiples_iff.mp
@@ -603,8 +631,9 @@ theorem exists_extChartAt_coe_self_eq_add_zsmul (w : ℝ) :
   exact ⟨-j, by rw [neg_smul, hj]; abel⟩
 
 variable {p} in
-/-- An extended chart of `AddCircle p`, read along the quotient map `ℝ → AddCircle p`, is near
-each point of the preimage of its source a translation by an integer multiple of the period. -/
+/-- An extended chart of {lean}`AddCircle p`, read along the quotient map {lean}`ℝ → AddCircle p`,
+is near each point of the preimage of its source a translation by an integer multiple of the period.
+-/
 theorem exists_eventually_extChartAt_coe_eq_add_zsmul (y : AddCircle p) {u : ℝ}
     (hu : (u : AddCircle p) ∈ (extChartAt 𝓘(ℝ) y).source) :
     ∃ k : ℤ, ∀ᶠ v : ℝ in 𝓝 u, extChartAt 𝓘(ℝ) y (v : AddCircle p) = v + k • p := by
@@ -626,8 +655,9 @@ theorem exists_eventually_extChartAt_coe_eq_add_zsmul (y : AddCircle p) {u : ℝ
   exact hv.trans (congrArg (· + k • p) hinv)
 
 variable {p} in
-/-- At each point of its target, the inverse of an extended chart of `AddCircle p` has derivative
-the identity of `ℝ`: near that point it is the quotient map `ℝ → AddCircle p`. -/
+/-- At each point of its target, the inverse of an extended chart of {lean}`AddCircle p` has
+derivative the identity of $`\mathbb{R}`: near that point it is the quotient map
+{lean}`ℝ → AddCircle p`. -/
 theorem mfderiv_extChartAt_symm (x : AddCircle p) {z : ℝ}
     (hz : z ∈ (extChartAt 𝓘(ℝ) x).target) :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) (extChartAt 𝓘(ℝ) x).symm z = ContinuousLinearMap.id ℝ ℝ := by
@@ -639,8 +669,8 @@ theorem mfderiv_extChartAt_symm (x : AddCircle p) {z : ℝ}
   rfl
 
 variable {p} in
-/-- A `C^k` map out of `AddCircle p`, precomposed with the quotient map `ℝ → AddCircle p` and read
-in a chart of its target, is `C^k`. -/
+/-- A $`C^k` map out of {lean}`AddCircle p`, precomposed with the quotient map
+{lean}`ℝ → AddCircle p` and read in a chart of its target, is $`C^k`. -/
 theorem contDiffAt_chartAt_comp_coe {E' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace N] [ChartedSpace E' N] {k : ℕ∞ω} {f : AddCircle p → N} {t : ℝ}
     (hf : ContMDiffAt 𝓘(ℝ) 𝓘(ℝ, E') k f t) :
@@ -649,8 +679,8 @@ theorem contDiffAt_chartAt_comp_coe {E' N : Type*} [NormedAddCommGroup E'] [Norm
   simpa [Function.comp_def, contDiffWithinAt_univ] using h
 
 variable {p} in
-/-- A map out of `AddCircle p` with derivative `L`, precomposed with the quotient map
-`ℝ → AddCircle p` and read in a chart of its target, has derivative `L`. -/
+/-- A map out of {lean}`AddCircle p` with derivative {lean}`L`, precomposed with the quotient map
+{lean}`ℝ → AddCircle p` and read in a chart of its target, has derivative {lean}`L`. -/
 theorem hasFDerivAt_chartAt_comp_coe {E' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E']
     [TopologicalSpace N] [ChartedSpace E' N] {f : AddCircle p → N} {t : ℝ} {L : ℝ →L[ℝ] E'}
     (hf : HasMFDerivAt 𝓘(ℝ) 𝓘(ℝ, E') f t L) :
@@ -667,15 +697,15 @@ theorem hasFDerivAt_chartAt_comp_coe {E' N : Type*} [NormedAddCommGroup E'] [Nor
     rfl
   · rfl
 
-/-! ### Maps between circles lifting maps of `ℝ` -/
+/-! ### Maps between circles lifting maps of $`\mathbb{R}` -/
 
 section Lift
 
 variable {p} {q : ℝ} [Fact (0 < q)]
 
-/-- **Circle maps read in charts.** Read in the extended charts at `x` and `y`, a map `f` of
-circles with a continuous lift `F` is near each tested point `F` plus an integer multiple of the
-period of the target. -/
+/-- *Circle maps read in charts.* Read in the extended charts at {lean}`x` and {lean}`y`, a map
+{lean}`f` of circles with a continuous lift {lean}`F` is near each tested point {lean}`F` plus an
+integer multiple of the period of the target. -/
 theorem exists_extChartAt_comp_eventuallyEq_add_zsmul {f : AddCircle p → AddCircle q}
     {F : ℝ → ℝ} (hF : Continuous F) (hfF : ∀ x : ℝ, f x = F x) {x : AddCircle p}
     {y : AddCircle q} {z : ℝ} (hz : z ∈ (extChartAt 𝓘(ℝ) x).target)
@@ -690,8 +720,8 @@ theorem exists_extChartAt_comp_eventuallyEq_add_zsmul {f : AddCircle p → AddCi
   rw [Function.comp_apply, Function.comp_apply, extChartAt_symm_apply x hw, hfF]
   exact hwk
 
-/-- Read in charts, a map of circles with a continuous lift `F` has the iterated derivatives of
-positive order of `F`. -/
+/-- Read in charts, a map of circles with a continuous lift {lean}`F` has the iterated derivatives
+of positive order of {lean}`F`. -/
 theorem iteratedFDerivWithin_extChartAt_comp_of_lift {f : AddCircle p → AddCircle q}
     {F : ℝ → ℝ} (hF : Continuous F) (hfF : ∀ x : ℝ, f x = F x) {x : AddCircle p}
     {y : AddCircle q} {z : ℝ} (hz : z ∈ (extChartAt 𝓘(ℝ) x).target)
@@ -704,15 +734,16 @@ theorem iteratedFDerivWithin_extChartAt_comp_of_lift {f : AddCircle p → AddCir
     (Filter.EventuallyEq.iteratedFDeriv ℝ hk _).eq_of_nhds,
     TauCeti.iteratedFDeriv_succ_add_const]
 
-/-- A map `g : AddCircle p → AddCircle q` lifting a `C^n` map `f : ℝ → ℝ`, in the sense that
-`g ∘ (↑) = (↑) ∘ f`, is `C^n`. -/
+/-- A map {lean}`g : AddCircle p → AddCircle q` lifting a $`C^n` map
+$`f : \mathbb{R} \to \mathbb{R}`, in the sense that {lean}`g ∘ (↑) = (↑) ∘ f`, is $`C^n`. -/
 theorem contMDiff_of_comp_coe_eq {n : ℕ∞ω} {g : AddCircle p → AddCircle q} {f : ℝ → ℝ}
     (h : g ∘ (↑) = (↑) ∘ f) (hf : ContDiff ℝ n f) : ContMDiff 𝓘(ℝ) 𝓘(ℝ) n g := by
   rw [← (isLocalDiffeomorph_coe p n).contMDiff_comp_iff QuotientAddGroup.mk_surjective le_rfl, h]
   exact (contMDiff_coe q n).comp hf.contMDiff
 
-/-- Conversely, a continuous lift `f : ℝ → ℝ` of a `C^n` map `g : AddCircle p → AddCircle q`, in
-the sense that `g ∘ (↑) = (↑) ∘ f`, is `C^n`, since the quotient map is a local diffeomorphism. -/
+/-- Conversely, a continuous lift $`f : \mathbb{R} \to \mathbb{R}` of a $`C^n` map
+{lean}`g : AddCircle p → AddCircle q`, in the sense that {lean}`g ∘ (↑) = (↑) ∘ f`, is $`C^n`, since
+the quotient map is a local diffeomorphism. -/
 theorem contDiff_of_comp_coe_eq {n : ℕ∞ω} {g : AddCircle p → AddCircle q} {f : ℝ → ℝ}
     (h : g ∘ (↑) = (↑) ∘ f) (hf : Continuous f) (hg : ContMDiff 𝓘(ℝ) 𝓘(ℝ) n g) :
     ContDiff ℝ n f := by
@@ -720,8 +751,9 @@ theorem contDiff_of_comp_coe_eq {n : ℕ∞ω} {g : AddCircle p → AddCircle q}
   rw [← h]
   exact hg.comp (contMDiff_coe p n)
 
-/-- A map `g : AddCircle p → AddCircle q` lifting a map `f : ℝ → ℝ`, in the sense that
-`g ∘ (↑) = (↑) ∘ f`, has at the image of `t` the derivative of `f` at `t`. -/
+/-- A map {lean}`g : AddCircle p → AddCircle q` lifting a map $`f : \mathbb{R} \to \mathbb{R}`, in
+the sense that {lean}`g ∘ (↑) = (↑) ∘ f`, has at the image of {lean}`t` the derivative of {lean}`f`
+at {lean}`t`. -/
 theorem hasMFDerivAt_of_comp_coe_eq {g : AddCircle p → AddCircle q} {f : ℝ → ℝ}
     {f' : ℝ →L[ℝ] ℝ} {t : ℝ} (h : g ∘ (↑) = (↑) ∘ f) (hf : HasFDerivAt f f' t) :
     HasMFDerivAt 𝓘(ℝ) 𝓘(ℝ) g (t : AddCircle p) f' := by
@@ -746,7 +778,7 @@ theorem hasMFDerivAt_of_comp_coe_eq {g : AddCircle p → AddCircle q} {f : ℝ �
 
 end Lift
 
-/-- Every translation of `AddCircle p` has derivative the identity of `ℝ`. -/
+/-- Every translation of {lean}`AddCircle p` has derivative the identity of $`\mathbb{R}`. -/
 @[simp]
 theorem mfderiv_add_right (a x : AddCircle p) :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) (· + a) x = ContinuousLinearMap.id ℝ ℝ := by
@@ -756,8 +788,8 @@ theorem mfderiv_add_right (a x : AddCircle p) :
     (funext fun u ↦ (coe_add p u s).symm)
     ((hasFDerivAt_id t).add_const s)).mfderiv
 
-/-- Multiplication by an integer `k` on `AddCircle p` has derivative multiplication by `k`, with its
-sign, at every point. -/
+/-- Multiplication by an integer {lean}`k` on {lean}`AddCircle p` has derivative multiplication by
+{lean}`k`, with its sign, at every point. -/
 @[simp]
 theorem mfderiv_zsmul (k : ℤ) (x : AddCircle p) :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) (fun y : AddCircle p ↦ k • y) x = k • ContinuousLinearMap.id ℝ ℝ := by
@@ -774,13 +806,14 @@ namespace Function.Periodic
 
 variable {p : ℝ} [Fact (0 < p)] {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ℝ → F}
 
-/-- The lift of a `p`-periodic function to `AddCircle p` is `C^n` exactly when the function is. -/
+/-- The lift of a {lean}`p`-periodic function to {lean}`AddCircle p` is $`C^n` exactly when the
+function is. -/
 theorem contMDiff_lift_iff (hf : Periodic f p) {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ) 𝓘(ℝ, F) n hf.lift ↔ ContDiff ℝ n f := by
   rw [← (AddCircle.isLocalDiffeomorph_coe p n).contMDiff_comp_iff QuotientAddGroup.mk_surjective
     le_rfl, hf.lift_comp_coe, contMDiff_iff_contDiff]
 
-/-- The lift of a `C^n` periodic function to the circle is `C^n`. -/
+/-- The lift of a $`C^n` periodic function to the circle is $`C^n`. -/
 theorem contMDiff_lift (hf : Periodic f p) {n : ℕ∞ω} (h : ContDiff ℝ n f) :
     ContMDiff 𝓘(ℝ) 𝓘(ℝ, F) n hf.lift :=
   hf.contMDiff_lift_iff.2 h
@@ -797,33 +830,34 @@ variable (p : ℝ) [Fact (0 < p)]
 
 variable (q r : ℝ) [Fact (0 < q)] [Fact (0 < r)]
 
-/-- The rescaling `AddCircle p ≃ AddCircle q` sending the class of `t` to the class of
-`t * (p⁻¹ * q)`, as an analytic diffeomorphism. It is `AddCircle.equivAddCircle`, the descent of
-multiplication by `p⁻¹ * q` on `ℝ`. -/
+/-- The rescaling {lean}`AddCircle p ≃ AddCircle q` sending the class of $`t` to the class of
+$`t \cdot (p^{-1} \cdot q)`, as an analytic diffeomorphism. It is {name}`AddCircle.equivAddCircle`,
+the descent of multiplication by $`p^{-1} \cdot q` on $`\mathbb{R}`. -/
 noncomputable def diffeomorphAddCircle (n : ℕ∞ω) :
     AddCircle p ≃ₘ^n⟮𝓘(ℝ), 𝓘(ℝ)⟯ AddCircle q where
   toEquiv := (equivAddCircle p q (Fact.out : 0 < p).ne' (Fact.out : 0 < q).ne').toEquiv
   contMDiff_toFun := contMDiff_of_comp_coe_eq rfl (contDiff_id.mul contDiff_const)
   contMDiff_invFun := contMDiff_of_comp_coe_eq rfl (contDiff_id.mul contDiff_const)
 
-/-- The underlying map of `diffeomorphAddCircle p q n` is `AddCircle.equivAddCircle`. -/
+/-- The underlying map of {lean}`diffeomorphAddCircle p q n` is {name}`AddCircle.equivAddCircle`. -/
 theorem coe_diffeomorphAddCircle (n : ℕ∞ω) :
     ⇑(diffeomorphAddCircle p q n) =
       equivAddCircle p q (Fact.out : 0 < p).ne' (Fact.out : 0 < q).ne' := (rfl)
 
-/-- The rescaling sends the class of `t` to the class of `t * (p⁻¹ * q)`. -/
+/-- The rescaling sends the class of {lean}`t` to the class of $`t \cdot (p^{-1} \cdot q)`. -/
 @[simp]
 theorem diffeomorphAddCircle_apply_mk (n : ℕ∞ω) (t : ℝ) :
     diffeomorphAddCircle p q n t = (t * (p⁻¹ * q) : ℝ) := (rfl)
 
-/-- The underlying homeomorphism of `diffeomorphAddCircle p q n` is
-`AddCircle.homeomorphAddCircle`. -/
+/-- The underlying homeomorphism of {lean}`diffeomorphAddCircle p q n` is
+{name}`AddCircle.homeomorphAddCircle`. -/
 @[simp]
 theorem toHomeomorph_diffeomorphAddCircle (n : ℕ∞ω) :
     (diffeomorphAddCircle p q n).toHomeomorph =
       homeomorphAddCircle p q (Fact.out : 0 < p).ne' (Fact.out : 0 < q).ne' := (rfl)
 
-/-- The inverse of the rescaling from `AddCircle p` to `AddCircle q` is the rescaling back. -/
+/-- The inverse of the rescaling from {lean}`AddCircle p` to {lean}`AddCircle q` is the rescaling
+back. -/
 @[simp]
 theorem diffeomorphAddCircle_symm (n : ℕ∞ω) :
     (diffeomorphAddCircle p q n).symm = diffeomorphAddCircle q p n := (rfl)
@@ -841,7 +875,7 @@ theorem diffeomorphAddCircle_zsmul (n : ℕ∞ω) (k : ℤ) (x : AddCircle p) :
     diffeomorphAddCircle p q n (k • x) = k • diffeomorphAddCircle p q n x := by
   simp only [coe_diffeomorphAddCircle, map_zsmul]
 
-/-- Rescaling `AddCircle p` to its own period is the identity. -/
+/-- Rescaling {lean}`AddCircle p` to its own period is the identity. -/
 @[simp]
 theorem diffeomorphAddCircle_self (n : ℕ∞ω) :
     diffeomorphAddCircle p p n = Diffeomorph.refl 𝓘(ℝ) (AddCircle p) n := by
@@ -849,8 +883,8 @@ theorem diffeomorphAddCircle_self (n : ℕ∞ω) :
   obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective x
   simp [(Fact.out : 0 < p).ne']
 
-/-- Rescaling from `AddCircle p` to `AddCircle q` and then to `AddCircle r` is the rescaling from
-`AddCircle p` to `AddCircle r`. -/
+/-- Rescaling from {lean}`AddCircle p` to {lean}`AddCircle q` and then to {lean}`AddCircle r` is the
+rescaling from {lean}`AddCircle p` to {lean}`AddCircle r`. -/
 @[simp]
 theorem diffeomorphAddCircle_trans (n : ℕ∞ω) :
     (diffeomorphAddCircle p q n).trans (diffeomorphAddCircle q r n) =
@@ -861,15 +895,16 @@ theorem diffeomorphAddCircle_trans (n : ℕ∞ω) :
   congr 1
   field_simp [(Fact.out : 0 < q).ne']
 
-/-- Rescaling a point of `AddCircle p` to `AddCircle q` and then to `AddCircle r` is rescaling it
-from `AddCircle p` to `AddCircle r`, whatever the smoothness exponents of the two rescalings. -/
+/-- Rescaling a point of {lean}`AddCircle p` to {lean}`AddCircle q` and then to {lean}`AddCircle r`
+is rescaling it from {lean}`AddCircle p` to {lean}`AddCircle r`, whatever the smoothness exponents
+of the two rescalings. -/
 @[simp]
 theorem diffeomorphAddCircle_apply_diffeomorphAddCircle (n m : ℕ∞ω) (x : AddCircle p) :
     diffeomorphAddCircle q r m (diffeomorphAddCircle p q n x) = diffeomorphAddCircle p r n x :=
   DFunLike.congr_fun (diffeomorphAddCircle_trans p q r n) x
 
-/-- The rescaling from `AddCircle p` to `AddCircle q` has derivative multiplication by `p⁻¹ * q`
-at every point. -/
+/-- The rescaling from {lean}`AddCircle p` to {lean}`AddCircle q` has derivative multiplication by
+$`p^{-1} \cdot q` at every point. -/
 @[simp]
 theorem mfderiv_diffeomorphAddCircle (n : ℕ∞ω) (x : AddCircle p) :
     mfderiv 𝓘(ℝ) 𝓘(ℝ) (diffeomorphAddCircle p q n) x =
@@ -881,20 +916,21 @@ theorem mfderiv_diffeomorphAddCircle (n : ℕ∞ω) (x : AddCircle p) :
 /-! ### The quotient map of a torus of two circles -/
 
 omit [Fact (0 < p)] [Fact (0 < q)] in
-/-- The quotient map `ℝ × ℝ → AddCircle p × AddCircle q` is surjective. -/
+/-- The quotient map {lean}`ℝ × ℝ → AddCircle p × AddCircle q` is surjective. -/
 theorem prodMap_coe_surjective :
     Function.Surjective (Prod.map ((↑) : ℝ → AddCircle p) ((↑) : ℝ → AddCircle q)) :=
   QuotientAddGroup.mk_surjective.prodMap QuotientAddGroup.mk_surjective
 
-/-- The quotient map `ℝ × ℝ → AddCircle p × AddCircle q` is an analytic local diffeomorphism. -/
+/-- The quotient map {lean}`ℝ × ℝ → AddCircle p × AddCircle q` is an analytic local diffeomorphism.
+-/
 theorem isLocalDiffeomorph_prodMap_coe (n : ℕ∞ω) :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ).prod 𝓘(ℝ)) n
       (Prod.map ((↑) : ℝ → AddCircle p) ((↑) : ℝ → AddCircle q)) := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
   exact (isLocalDiffeomorph_coe p n).prodMap (isLocalDiffeomorph_coe q n)
 
-/-- The quotient map `ℝ × ℝ → AddCircle p × AddCircle q` has derivative the identity of `ℝ × ℝ`,
-the tangent spaces of both circles being read in their charts. -/
+/-- The quotient map {lean}`ℝ × ℝ → AddCircle p × AddCircle q` has derivative the identity of
+$`\mathbb{R} \times \mathbb{R}`, the tangent spaces of both circles being read in their charts. -/
 theorem hasMFDerivAt_prodMap_coe (z : ℝ × ℝ) :
     HasMFDerivAt 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ).prod 𝓘(ℝ))
       (Prod.map ((↑) : ℝ → AddCircle p) ((↑) : ℝ → AddCircle q)) z
@@ -908,8 +944,8 @@ theorem hasMFDerivAt_prodMap_coe (z : ℝ × ℝ) :
   rw [mfderiv_coe, mfderiv_coe]
   exact hid
 
-/-- The derivative of the quotient map `ℝ × ℝ → AddCircle p × AddCircle q` is the identity of
-`ℝ × ℝ`. -/
+/-- The derivative of the quotient map {lean}`ℝ × ℝ → AddCircle p × AddCircle q` is the identity of
+$`\mathbb{R} \times \mathbb{R}`. -/
 @[simp]
 theorem mfderiv_prodMap_coe (z : ℝ × ℝ) :
     mfderiv 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ).prod 𝓘(ℝ))
@@ -918,8 +954,9 @@ theorem mfderiv_prodMap_coe (z : ℝ × ℝ) :
   (hasMFDerivAt_prodMap_coe p q z).mfderiv
 
 variable {p q} in
-/-- At the image of `z`, the differential of a vector-valued function `σ` on
-`AddCircle p × AddCircle q` is the derivative of its lift to `ℝ × ℝ`. -/
+/-- At the image of {lean}`z`, the differential of a vector-valued function {lean}`σ` on
+{lean}`AddCircle p × AddCircle q` is the derivative of its lift to $`\mathbb{R} \times \mathbb{R}`.
+-/
 theorem mvfderiv_prodMap_coe_apply {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {σ : AddCircle p × AddCircle q → F} {z : ℝ × ℝ}
     (hσ : MDifferentiableAt (𝓘(ℝ).prod 𝓘(ℝ)) 𝓘(ℝ, F) σ

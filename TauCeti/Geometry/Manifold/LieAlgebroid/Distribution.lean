@@ -9,21 +9,28 @@ public import TauCeti.Geometry.Manifold.Distribution.VectorBundle
 public import TauCeti.Geometry.Manifold.LieAlgebroid.Tangent
 import TauCeti.Geometry.Manifold.Distribution.Levi
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie algebroids of involutive distributions
 
-An involutive smooth rank-`k` distribution `D ⊆ TM` carries a Lie algebroid structure
-`TauCeti.LieAlgebroid.ofDistribution` with inclusion anchor
-`TauCeti.IsContMDiffDistribution.inclusionHom` and injective section Lie algebra homomorphism
-`ofDistributionSectionsInclusion`. Over a Hausdorff base, a Lie algebroid on `D` with inclusion
-anchor is unique (`eq_of_anchor_eq_subtypeL`) and exists iff `D` is involutive
-(`exists_lieAlgebroid_anchor_eq_subtypeL_iff`; Mackenzie 2005, §3.3), ruling out
-`standardContactDistribution` (`not_exists_lieAlgebroid_standardContactDistribution`).
+An involutive smooth rank-$`k` distribution $`D \subseteq TM` carries a Lie algebroid structure
+{forward}`TauCeti.LieAlgebroid.ofDistribution` with inclusion anchor
+{name}`TauCeti.IsContMDiffDistribution.inclusionHom` and injective section Lie algebra homomorphism
+{forward (full := TauCeti.LieAlgebroid.ofDistributionSectionsInclusion)}`ofDistributionSectionsInclusion`.
+Over a Hausdorff base, a Lie algebroid on $`D` with inclusion anchor is unique
+({forward (full := TauCeti.LieAlgebroid.eq_of_anchor_eq_subtypeL)}`eq_of_anchor_eq_subtypeL`) and
+exists iff $`D` is involutive
+({forward (full := TauCeti.LieAlgebroid.exists_lieAlgebroid_anchor_eq_subtypeL_iff)}`exists_lieAlgebroid_anchor_eq_subtypeL_iff`;
+Mackenzie 2005, §3.3), ruling out
+{forward_lean (ns := TauCeti.LieAlgebroid)}`standardContactDistribution`
+({forward (full := TauCeti.LieAlgebroid.not_exists_lieAlgebroid_standardContactDistribution)}`not_exists_lieAlgebroid_standardContactDistribution`).
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §3.3.
 -/
 
@@ -55,8 +62,9 @@ private def ofDistributionBracketAux : letI := hD.fiberBundle; letI := hD.vector
         ((hD.toTangentSection b).contMDiff.mdifferentiable (by simp)).mdifferentiableOn
         (fun y _ ↦ by simp [(a y).property]) (fun y _ ↦ by simp [(b y).property]) (mem_univ x)
 
-/-- A smooth involutive rank-`k` distribution `D ⊆ TM` is a Lie algebroid with subbundle inclusion
-anchor `x ↦ (D x).subtypeL` and restriction of the Lie bracket of vector fields. -/
+/-- A smooth involutive rank-{lean}`k` distribution $`D \subseteq TM` is a Lie algebroid with
+subbundle inclusion anchor {lean}`fun x ↦ (D x).subtypeL` and restriction of the Lie bracket of
+vector fields. -/
 def ofDistribution : letI := hD.fiberBundle; letI := hD.vectorBundle
     LieAlgebroid I (Fin k → ℝ) (fun x ↦ D x) :=
   have : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -116,8 +124,8 @@ theorem ofDistribution_anchor :
   rwa [hD.toTangentSection_apply, tangent_bracket_apply, funext (hD.toTangentSection_apply a),
     funext (hD.toTangentSection_apply b)] at h
 
-/-- Inclusion of sections of an involutive distribution Lie algebroid into `(tangent I M).Sections`
-as a Lie algebra homomorphism. -/
+/-- Inclusion of sections of an involutive distribution Lie algebroid into
+{lean}`(tangent I M).Sections` as a Lie algebra homomorphism. -/
 def ofDistributionSectionsInclusion : letI := hD.fiberBundle; letI := hD.vectorBundle
     (ofDistribution hD hinv).Sections →ₗ⁅ℝ⁆ (tangent I M).Sections :=
   have : IsManifold I (∞ + 1) M := .of_le (n := ∞) (by simp)
@@ -162,8 +170,8 @@ end Involutive
 
 variable [T2Space M]
 
-/-- Over a Hausdorff base, any Lie algebroid on `D` with inclusion anchor has bracket agreeing
-with `mlieBracket` on the underlying tangent vector fields. -/
+/-- Over a Hausdorff base, any Lie algebroid on {lean}`D` with inclusion anchor has bracket agreeing
+with {name}`mlieBracket` on the underlying tangent vector fields. -/
 theorem coe_bracket_eq_mlieBracket_of_anchor_eq_subtypeL :
     letI := hD.fiberBundle; letI := hD.vectorBundle
     ∀ {A : LieAlgebroid I (Fin k → ℝ) (fun x ↦ D x)} (_hA : ∀ x, A.anchor x = (D x).subtypeL)
@@ -176,7 +184,7 @@ theorem coe_bracket_eq_mlieBracket_of_anchor_eq_subtypeL :
       ⇑(A.anchorField s) = fun y ↦ (s y : TangentSpace I y) := funext fun y ↦ by simp [hA y]
   simpa [hA x, hc] using A.anchor_bracket a b x
 
-/-- Over a Hausdorff base, at most one Lie algebroid structure on `D` has inclusion anchor. -/
+/-- Over a Hausdorff base, at most one Lie algebroid structure on {lean}`D` has inclusion anchor. -/
 theorem eq_of_anchor_eq_subtypeL : letI := hD.fiberBundle; letI := hD.vectorBundle
     ∀ {A₁ A₂ : LieAlgebroid I (Fin k → ℝ) (fun x ↦ D x)},
       (∀ x, A₁.anchor x = (D x).subtypeL) → (∀ x, A₂.anchor x = (D x).subtypeL) → A₁ = A₂ := by
@@ -186,8 +194,8 @@ theorem eq_of_anchor_eq_subtypeL : letI := hD.fiberBundle; letI := hD.vectorBund
   exact (coe_bracket_eq_mlieBracket_of_anchor_eq_subtypeL hD hA₁ a b x).trans
     (coe_bracket_eq_mlieBracket_of_anchor_eq_subtypeL hD hA₂ a b x).symm
 
-/-- Over a Hausdorff base, the existence of a Lie algebroid structure on `D` with inclusion anchor
-forces `D` to be involutive. -/
+/-- Over a Hausdorff base, the existence of a Lie algebroid structure on {lean}`D` with inclusion
+anchor forces {lean}`D` to be involutive. -/
 theorem isInvolutiveDistribution_of_anchor_eq_subtypeL :
     letI := hD.fiberBundle; letI := hD.vectorBundle
     ∀ {A : LieAlgebroid I (Fin k → ℝ) (fun x ↦ D x)},
@@ -213,8 +221,8 @@ theorem isInvolutiveDistribution_of_anchor_eq_subtypeL :
     ← coe_bracket_eq_mlieBracket_of_anchor_eq_subtypeL hD hA sa sb x]
   exact (A.bracket sa sb x).property
 
-/-- Over a Hausdorff base, a smooth constant-rank distribution `D` carries a Lie algebroid
-structure with inclusion anchor if and only if `D` is involutive. -/
+/-- Over a Hausdorff base, a smooth constant-rank distribution {lean}`D` carries a Lie algebroid
+structure with inclusion anchor if and only if {lean}`D` is involutive. -/
 theorem exists_lieAlgebroid_anchor_eq_subtypeL_iff :
     (letI := hD.fiberBundle; letI := hD.vectorBundle;
       ∃ A : LieAlgebroid I (Fin k → ℝ) (fun x ↦ D x), ∀ x, A.anchor x = (D x).subtypeL) ↔
@@ -226,7 +234,8 @@ theorem exists_lieAlgebroid_anchor_eq_subtypeL_iff :
 
 end Distribution
 
-/-- The standard contact distribution on `ℝ³` admits no Lie algebroid with inclusion anchor. -/
+/-- The standard contact distribution on $`\mathbb{R}^3` admits no Lie algebroid with inclusion
+anchor. -/
 theorem not_exists_lieAlgebroid_standardContactDistribution :
     let D₀ : Π p : ℝ × ℝ × ℝ, Submodule ℝ (TangentSpace 𝓘(ℝ, ℝ × ℝ × ℝ) p) :=
       standardContactDistribution ℝ

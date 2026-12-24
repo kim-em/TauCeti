@@ -15,74 +15,82 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First jets of Möbius transformations
 
-Let `𝕜` be a proper nontrivially normed field, such as `ℂ`. The projective line `OnePoint 𝕜` is a
-one-dimensional manifold over `𝕜`, with the affine chart at finite points and the inverted chart
-`w = 1 / z` at `∞`, so each tangent space is `𝕜` read in the preferred chart at that point.
+Let $`\mathbb{k}` be a proper nontrivially normed field, such as $`\mathbb{C}`. The projective line
+{forward_lean}`OnePoint 𝕜` is a one-dimensional manifold over $`\mathbb{k}`, with the affine chart
+at finite points and the inverted chart $`w = 1 / z` at $`\infty`, so each tangent space is
+$`\mathbb{k}` read in the preferred chart at that point.
 
 This file computes the derivatives of Möbius transformations in these charts and shows that a
-Möbius transformation is determined by its first jet at `0` together with its value at `∞`.
+Möbius transformation is determined by its first jet at $`0` together with its value at $`\infty`.
 
-* At a finite point `z` with finite image, the derivative of `z ↦ (a z + b) / (c z + d)` is
-  multiplication by `(a d - b c) / (c z + d) ^ 2`
-  (`Matrix.GeneralLinearGroup.mfderiv_smul_coe`). Near `z` the transformation, read in the affine
-  charts, is this rational function
-  (`Matrix.GeneralLinearGroup.writtenInExtChartAt_smul_coe_eventuallyEq`), with that derivative
-  (`Matrix.GeneralLinearGroup.hasDerivAt_writtenInExtChartAt_smul_coe`).
-* The subgroup of `PGL(2, 𝕜)` fixing `0` and `∞` is the group `𝕜ˣ` of dilations
-  (`OnePoint.pglFixingZeroInftyEquiv`), and this coordinate is the first jet at `0`: an element
-  fixing `0` and `∞` has derivative `a` at `0`, where `a` is its coordinate
-  (`OnePoint.mfderiv_smul_zero_eq_pglFixingZeroInftyEquiv`). Read in the inverted chart at the
-  other fixed point `∞`, its derivative is `a⁻¹`
-  (`OnePoint.mfderiv_smul_infty_eq_pglFixingZeroInftyEquiv`).
-* **First-jet coordinates.** For distinct points `p` and `q` and a nonzero tangent vector `v` at
-  `p`, exactly one element of `PGL(2, 𝕜)` sends `0` to `p` and `∞` to `q` and has derivative `v`
-  at `0` on the unit tangent vector `1` (`OnePoint.existsUnique_pgl_smul_zero_infty_mfderiv_eq`).
-  So `g ↦ (g • 0, dg₀ 1, g • ∞)` identifies `PGL(2, 𝕜)` with the triples of a point, a nonzero
-  tangent vector at it and a second point. This is the analogue, with one point replaced by a
-  tangent direction, of the parametrization of `PGL(2, 𝕜)` by ordered triples of distinct points
-  (`OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`). The derivative is taken in the preferred
-  chart at `g • 0`, the affine chart when `p` is finite and the inverted chart when `p = ∞`.
-* **Derivatives in charts.** The derivative `mfderiv` on the tangent vector `1` is the derivative
-  of the local expression `writtenInExtChartAt`, so the latter never vanishes
-  (`OnePoint.deriv_writtenInExtChartAt_pgl_smul_ne_zero`). When `g • z₀ = p` is finite and
-  nonzero at a finite point `z₀`, both the affine chart and the inverted chart apply at `p`. Read
-  in the inverted chart, the local expression of `g` at `z₀` is the reciprocal of the affine one
-  (`OnePoint.invChart_eq_inv_writtenInExtChartAt_coe`), so its derivative `v` at `z₀` becomes
-  `-v / p ^ 2` (`OnePoint.deriv_invChart_pgl_smul_coe`).
+* At a finite point $`z` with finite image, the derivative of $`z \mapsto (a z + b) / (c z + d)` is
+  multiplication by $`(a d - b c) / (c z + d)^2`
+  ({forward}`Matrix.GeneralLinearGroup.mfderiv_smul_coe`). Near $`z` the transformation, read in the
+  affine charts, is this rational function
+  ({forward}`Matrix.GeneralLinearGroup.writtenInExtChartAt_smul_coe_eventuallyEq`), with that
+  derivative ({forward}`Matrix.GeneralLinearGroup.hasDerivAt_writtenInExtChartAt_smul_coe`).
+* The subgroup of $`\operatorname{PGL}(2, \mathbb{k})` fixing $`0` and $`\infty` is the group
+  $`\mathbb{k}^x` of dilations ({name}`OnePoint.pglFixingZeroInftyEquiv`), and this coordinate is
+  the first jet at $`0`: an element fixing $`0` and $`\infty` has derivative $`a` at $`0`, where
+  $`a` is its coordinate ({forward}`OnePoint.mfderiv_smul_zero_eq_pglFixingZeroInftyEquiv`). Read in
+  the inverted chart at the other fixed point $`\infty`, its derivative is $`a^{-1}`
+  ({forward}`OnePoint.mfderiv_smul_infty_eq_pglFixingZeroInftyEquiv`).
+* *First-jet coordinates.* For distinct points $`p` and $`q` and a nonzero tangent vector $`v` at
+  $`p`, exactly one element of $`\operatorname{PGL}(2, \mathbb{k})` sends $`0` to $`p` and $`\infty`
+  to $`q` and has derivative $`v` at $`0` on the unit tangent vector $`1`
+  ({forward}`OnePoint.existsUnique_pgl_smul_zero_infty_mfderiv_eq`). So
+  $`g \mapsto (g \cdot 0, dg_0 1, g \cdot \infty)` identifies $`\operatorname{PGL}(2, \mathbb{k})`
+  with the triples of a point, a nonzero tangent vector at it and a second point. This is the
+  analogue, with one point replaced by a tangent direction, of the parametrization of
+  $`\operatorname{PGL}(2, \mathbb{k})` by ordered triples of distinct points
+  ({name}`OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`). The derivative is taken in the
+  preferred chart at $`g \cdot 0`, the affine chart when $`p` is finite and the inverted chart when
+  $`p = \infty`.
+* *Derivatives in charts.* The derivative {name}`mfderiv` on the tangent vector $`1` is the
+  derivative of the local expression {name}`writtenInExtChartAt`, so the latter never vanishes
+  ({forward}`OnePoint.deriv_writtenInExtChartAt_pgl_smul_ne_zero`). When $`g \cdot z_0 = p` is
+  finite and nonzero at a finite point $`z_0`, both the affine chart and the inverted chart apply at
+  $`p`. Read in the inverted chart, the local expression of $`g` at $`z_0` is the reciprocal of the
+  affine one ({name}`OnePoint.invChart_eq_inv_writtenInExtChartAt_coe`), so its derivative $`v` at
+  $`z_0` becomes $`-v / p^2` ({forward}`OnePoint.deriv_invChart_pgl_smul_coe`).
 
-For the Riemann sphere, where `PGL(2, ℂ)` is the group of automorphisms, these coordinates
-normalize the reparametrizations of a genus-zero domain carrying two marked points and a tangent
-direction at one of them, in the way that ordered triples normalize three marked points.
+For the Riemann sphere, where $`\operatorname{PGL}(2, \mathbb{C})` is the group of automorphisms,
+these coordinates normalize the reparametrizations of a genus-zero domain carrying two marked points
+and a tangent direction at one of them, in the way that ordered triples normalize three marked
+points.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.mfderiv_smul_coe`: the derivative of a Möbius transformation at a
-  finite point with finite image.
-* `OnePoint.mfderiv_pglFixingZeroInftyEquiv_symm_zero` and
-  `OnePoint.mfderiv_pglFixingZeroInftyEquiv_symm_infty`: the dilation `z ↦ a z` has derivative `a`
-  at `0` and `a⁻¹` at `∞`.
-* `OnePoint.mfderiv_pgl_smul_ne_zero`: the derivative of a Möbius transformation is nonzero on
-  nonzero tangent vectors.
-* `OnePoint.mfderiv_smul_zero_eq_pglFixingZeroInftyEquiv`: the coordinate of an element fixing `0`
-  and `∞` is its derivative at `0`.
-* `OnePoint.mfderiv_mul_pglFixingZeroInftyEquiv_symm_zero`: precomposing with the dilation
-  `z ↦ a z` multiplies the derivative at `0` by `a`.
-* `OnePoint.existsUnique_pgl_smul_zero_infty_mfderiv_eq`: the first-jet coordinates of
-  `PGL(2, 𝕜)`.
-* `OnePoint.deriv_writtenInExtChartAt_pgl_smul_ne_zero`: the derivative of a Möbius
+* {forward}`Matrix.GeneralLinearGroup.mfderiv_smul_coe`: the derivative of a Möbius transformation
+  at a finite point with finite image.
+* {forward}`OnePoint.mfderiv_pglFixingZeroInftyEquiv_symm_zero` and
+  {forward}`OnePoint.mfderiv_pglFixingZeroInftyEquiv_symm_infty`: the dilation $`z \mapsto a z` has
+  derivative $`a` at $`0` and $`a^{-1}` at $`\infty`.
+* {forward}`OnePoint.mfderiv_pgl_smul_ne_zero`: the derivative of a Möbius transformation is nonzero
+  on nonzero tangent vectors.
+* {forward}`OnePoint.mfderiv_smul_zero_eq_pglFixingZeroInftyEquiv`: the coordinate of an element
+  fixing $`0` and $`\infty` is its derivative at $`0`.
+* {forward}`OnePoint.mfderiv_mul_pglFixingZeroInftyEquiv_symm_zero`: precomposing with the dilation
+  $`z \mapsto a z` multiplies the derivative at $`0` by $`a`.
+* {forward}`OnePoint.existsUnique_pgl_smul_zero_infty_mfderiv_eq`: the first-jet coordinates of
+  $`\operatorname{PGL}(2, \mathbb{k})`.
+* {forward}`OnePoint.deriv_writtenInExtChartAt_pgl_smul_ne_zero`: the derivative of a Möbius
   transformation read in the preferred charts is nonzero.
-* `OnePoint.deriv_invChart_pgl_smul_coe`: the change of the first derivative from the affine to
-  the inverted chart at the target.
+* {forward}`OnePoint.deriv_invChart_pgl_smul_coe`: the change of the first derivative from the
+  affine to the inverted chart at the target.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §§1–2.
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §§3.2 and 4.3.
 -/
 
@@ -96,13 +104,13 @@ namespace OnePoint
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [ProperSpace 𝕜]
 
-/-- A Möbius transformation of `PGL(2, 𝕜)` is differentiable. -/
+/-- A Möbius transformation of $`\operatorname{PGL}(2, \mathbb{k})` is differentiable. -/
 private theorem mdifferentiableAt_pgl_smul (g : PGL(2, 𝕜)) (x : OnePoint 𝕜) :
     MDifferentiableAt 𝓘(𝕜) 𝓘(𝕜) (fun y : OnePoint 𝕜 ↦ g • y) x :=
   (contMDiff_const_smul (I := 𝓘(𝕜)) (n := ⊤) g).mdifferentiable (by simp) x
 
-/-- The derivative of a Möbius transformation of `PGL(2, 𝕜)` vanishes on no nonzero tangent
-vector, since the transformation is a diffeomorphism. -/
+/-- The derivative of a Möbius transformation of $`\operatorname{PGL}(2, \mathbb{k})` vanishes on no
+nonzero tangent vector, since the transformation is a diffeomorphism. -/
 theorem mfderiv_pgl_smul_ne_zero (g : PGL(2, 𝕜)) (x : OnePoint 𝕜) {v : 𝕜} (hv : v ≠ 0) :
     (mfderiv 𝓘(𝕜) 𝓘(𝕜) (fun y : OnePoint 𝕜 ↦ g • y) x v : 𝕜) ≠ 0 := by
   intro h
@@ -119,8 +127,8 @@ open OnePoint
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [ProperSpace 𝕜]
 
-/-- Near a finite point `z` that is not a pole, a Möbius transformation read in the affine charts at
-`z` and at its image is `w ↦ (a w + b) / (c w + d)`. -/
+/-- Near a finite point {lean}`z` that is not a pole, a Möbius transformation read in the affine
+charts at {lean}`z` and at its image is $`w \mapsto (a w + b) / (c w + d)`. -/
 theorem writtenInExtChartAt_smul_coe_eventuallyEq (g : GL (Fin 2) 𝕜) {z : 𝕜}
     (hz : g 1 0 * z + g 1 1 ≠ 0) :
     writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) (z : OnePoint 𝕜) (fun x ↦ g • x) =ᶠ[𝓝 z]
@@ -132,8 +140,8 @@ theorem writtenInExtChartAt_smul_coe_eventuallyEq (g : GL (Fin 2) 𝕜) {z : �
   filter_upwards [hq.continuousAt.eventually_ne hz] with w hw
   simp [writtenInExtChartAt, hgz, smul_some_eq_ite, hw]
 
-/-- At a finite point `z` that is not a pole, `z ↦ (a z + b) / (c z + d)`, read in the affine
-charts at `z` and at its image, has derivative `(a d - b c) / (c z + d) ^ 2`. -/
+/-- At a finite point {lean}`z` that is not a pole, $`z \mapsto (a z + b) / (c z + d)`, read in the
+affine charts at {lean}`z` and at its image, has derivative $`(a d - b c) / (c z + d)^2`. -/
 theorem hasDerivAt_writtenInExtChartAt_smul_coe (g : GL (Fin 2) 𝕜) {z : 𝕜}
     (hz : g 1 0 * z + g 1 1 ≠ 0) :
     HasDerivAt (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) (z : OnePoint 𝕜) fun x ↦ g • x)
@@ -141,9 +149,9 @@ theorem hasDerivAt_writtenInExtChartAt_smul_coe (g : GL (Fin 2) 𝕜) {z : 𝕜}
   ((TauCeti.hasDerivAt_mul_add_div_mul_add hz).congr_of_eventuallyEq
     (writtenInExtChartAt_smul_coe_eventuallyEq g hz)).congr_deriv (by rw [det_fin_two])
 
-/-- **The derivative of a Möbius transformation.** At a finite point `z` that is not a pole,
-`z ↦ (a z + b) / (c z + d)` has derivative `(a d - b c) / (c z + d) ^ 2`, read in the affine
-charts at `z` and at its image. -/
+/-- *The derivative of a Möbius transformation.* At a finite point {lean}`z` that is not a pole,
+$`z \mapsto (a z + b) / (c z + d)` has derivative $`(a d - b c) / (c z + d)^2`, read in the affine
+charts at {lean}`z` and at its image. -/
 theorem mfderiv_smul_coe (g : GL (Fin 2) 𝕜) {z : 𝕜} (hz : g 1 0 * z + g 1 1 ≠ 0) (v : 𝕜) :
     mfderiv 𝓘(𝕜) 𝓘(𝕜) (fun x : OnePoint 𝕜 ↦ g • x) z v =
       ((g : Matrix (Fin 2) (Fin 2) 𝕜).det / (g 1 0 * z + g 1 1) ^ 2 * v : 𝕜) := by
@@ -157,7 +165,7 @@ namespace OnePoint
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [ProperSpace 𝕜]
 
-/-- **The dilation `z ↦ a z` has derivative `a` at `0`.** -/
+/-- *The dilation $`z \mapsto a z` has derivative {lean}`a` at $`0`.* -/
 theorem mfderiv_pglFixingZeroInftyEquiv_symm_zero (a : 𝕜ˣ) (v : 𝕜) :
     mfderiv 𝓘(𝕜) 𝓘(𝕜) (fun x : OnePoint 𝕜 ↦ (pglFixingZeroInftyEquiv.symm a : PGL(2, 𝕜)) • x)
       ((0 : 𝕜) : OnePoint 𝕜) v = (a * v : 𝕜) := by
@@ -167,8 +175,8 @@ theorem mfderiv_pglFixingZeroInftyEquiv_symm_zero (a : 𝕜ˣ) (v : 𝕜) :
     (mul_comm v _)
   simp [writtenInExtChartAt]
 
-/-- **The dilation `z ↦ a z` has derivative `a⁻¹` at `∞`**, read in the inverted chart, in which
-it is `w ↦ a⁻¹ w`. -/
+/-- *The dilation $`z \mapsto a z` has derivative $`a^{-1}` at $`\infty`*, read in the inverted
+chart, in which it is $`w \mapsto a^{-1} w`. -/
 theorem mfderiv_pglFixingZeroInftyEquiv_symm_infty (a : 𝕜ˣ) (v : 𝕜) :
     mfderiv 𝓘(𝕜) 𝓘(𝕜) (fun x : OnePoint 𝕜 ↦ (pglFixingZeroInftyEquiv.symm a : PGL(2, 𝕜)) • x)
       (∞ : OnePoint 𝕜) v = (((a⁻¹ : 𝕜ˣ) : 𝕜) * v : 𝕜) := by
@@ -182,8 +190,8 @@ theorem mfderiv_pglFixingZeroInftyEquiv_symm_infty (a : 𝕜ˣ) (v : 𝕜) :
   · simp [hw]
   · simp [hw, mul_comm]
 
-/-- **The coordinate of an element fixing `0` and `∞` is its first jet at `0`**: the unit `a`
-attached to it by `OnePoint.pglFixingZeroInftyEquiv` is its derivative at `0`. -/
+/-- *The coordinate of an element fixing $`0` and $`\infty` is its first jet at $`0`*: the unit $`a`
+attached to it by {name}`OnePoint.pglFixingZeroInftyEquiv` is its derivative at $`0`. -/
 @[simp]
 theorem mfderiv_smul_zero_eq_pglFixingZeroInftyEquiv
     (g : fixingSubgroup PGL(2, 𝕜) {((0 : 𝕜) : OnePoint 𝕜), (∞ : OnePoint 𝕜)}) (v : 𝕜) :
@@ -192,8 +200,8 @@ theorem mfderiv_smul_zero_eq_pglFixingZeroInftyEquiv
   conv_lhs => rw [← pglFixingZeroInftyEquiv.symm_apply_apply g]
   exact mfderiv_pglFixingZeroInftyEquiv_symm_zero _ v
 
-/-- The derivative at `∞` of an element fixing `0` and `∞`, read in the inverted chart, is the
-inverse of its derivative at `0`. -/
+/-- The derivative at $`\infty` of an element fixing $`0` and $`\infty`, read in the inverted chart,
+is the inverse of its derivative at $`0`. -/
 @[simp]
 theorem mfderiv_smul_infty_eq_pglFixingZeroInftyEquiv
     (g : fixingSubgroup PGL(2, 𝕜) {((0 : 𝕜) : OnePoint 𝕜), (∞ : OnePoint 𝕜)}) (v : 𝕜) :
@@ -202,8 +210,8 @@ theorem mfderiv_smul_infty_eq_pglFixingZeroInftyEquiv
   conv_lhs => rw [← pglFixingZeroInftyEquiv.symm_apply_apply g]
   exact mfderiv_pglFixingZeroInftyEquiv_symm_infty _ v
 
-/-- Precomposing a Möbius transformation with the dilation `z ↦ a z` multiplies its derivative at
-`0` by `a`. -/
+/-- Precomposing a Möbius transformation with the dilation $`z \mapsto a z` multiplies its
+derivative at $`0` by {lean}`a`. -/
 theorem mfderiv_mul_pglFixingZeroInftyEquiv_symm_zero (g : PGL(2, 𝕜)) (a : 𝕜ˣ) (v : 𝕜) :
     mfderiv 𝓘(𝕜) 𝓘(𝕜)
       (fun x : OnePoint 𝕜 ↦ (g * (pglFixingZeroInftyEquiv.symm a : PGL(2, 𝕜))) • x)
@@ -219,10 +227,10 @@ theorem mfderiv_mul_pglFixingZeroInftyEquiv_symm_zero (g : PGL(2, 𝕜)) (a : �
   rw [mfderiv_pglFixingZeroInftyEquiv_symm_zero]
   exact (mfderiv 𝓘(𝕜) 𝓘(𝕜) (fun x : OnePoint 𝕜 ↦ g • x) _).map_smul (a : 𝕜) v
 
-/-- **First-jet coordinates of `PGL(2, 𝕜)`.** For distinct points `p` and `q` of the projective
-line and a nonzero tangent vector `v` at `p`, read in the preferred chart at `p`, exactly one
-Möbius transformation sends `0` to `p` and `∞` to `q` and has derivative `v` at `0` on the
-tangent vector `1`. -/
+/-- *First-jet coordinates of $`\operatorname{PGL}(2, \mathbb{k})`.* For distinct points {lean}`p`
+and {lean}`q` of the projective line and a nonzero tangent vector {lean}`v` at {lean}`p`, read in
+the preferred chart at {lean}`p`, exactly one Möbius transformation sends $`0` to {lean}`p` and
+$`\infty` to {lean}`q` and has derivative {lean}`v` at $`0` on the tangent vector $`1`. -/
 theorem existsUnique_pgl_smul_zero_infty_mfderiv_eq {p q : OnePoint 𝕜} (hpq : p ≠ q) {v : 𝕜}
     (hv : v ≠ 0) :
     ∃! g : PGL(2, 𝕜), g • ((0 : 𝕜) : OnePoint 𝕜) = p ∧ g • (∞ : OnePoint 𝕜) = q ∧
@@ -264,16 +272,16 @@ theorem deriv_writtenInExtChartAt_pgl_smul_ne_zero (g : PGL(2, 𝕜)) (x : OnePo
   rw [← (mdifferentiableAt_pgl_smul g x).mfderiv_apply_one_eq_deriv_writtenInExtChartAt]
   exact mfderiv_pgl_smul_ne_zero g x one_ne_zero
 
-/-- The derivative at a finite point `z` of a Möbius transformation, read in the affine chart at
-`z` and the preferred chart at its image, is nonzero. -/
+/-- The derivative at a finite point {lean}`z` of a Möbius transformation, read in the affine chart
+at {lean}`z` and the preferred chart at its image, is nonzero. -/
 theorem deriv_writtenInExtChartAt_pgl_smul_coe_ne_zero (g : PGL(2, 𝕜)) (z : 𝕜) :
     deriv (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) (z : OnePoint 𝕜) fun y ↦ g • y) z ≠ 0 := by
   have h : extChartAt 𝓘(𝕜) (z : OnePoint 𝕜) (z : OnePoint 𝕜) = z := by simp
   simpa only [h] using deriv_writtenInExtChartAt_pgl_smul_ne_zero g (z : OnePoint 𝕜)
 
-/-- **First jets in the inverted chart.** When `g • z₀ = p` is finite and nonzero, reading `g` in
-the inverted chart at `p` instead of the affine chart changes its derivative at `z₀` from `v` to
-`-v / p ^ 2`. -/
+/-- *First jets in the inverted chart.* When $`g \cdot z_0 = p` is finite and nonzero, reading
+{lean}`g` in the inverted chart at {lean}`p` instead of the affine chart changes its derivative at
+{lean}`z₀` from $`v` to $`-v / p^2`. -/
 theorem deriv_invChart_pgl_smul_coe {g : PGL(2, 𝕜)} {z₀ p : 𝕜} (hp0 : p ≠ 0)
     (hp : g • (z₀ : OnePoint 𝕜) = p) :
     deriv (fun z : 𝕜 ↦ invChart (g • (z : OnePoint 𝕜))) z₀ =

@@ -10,45 +10,51 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.Segment
 public import TauCeti.Geometry.Polygon.Simple
 import Mathlib.Topology.Algebra.Module.Equiv.Pi
 import Mathlib.Topology.Algebra.Module.Equiv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polygonal knots are locally flat
 
 A simple closed polygon in a real Hausdorff locally convex affine space admits flattening charts:
-around each of its points some chart of the ambient space identifies it with a coordinate line
-in the chart target. This file proves that the realization `TauCeti.SimplePolygon.realize` of a
-simple polygon is a locally flat embedding of the circle, `TauCeti.IsLocallyFlat`, so that polygonal
-knots in `ℝ³`, the polygonal presentation of knots (Burde and Zieschang, Definition 1.3), are among
-the locally flat embeddings to which the topological notions of concordance and sliceness apply.
+around each of its points some chart of the ambient space identifies it with a coordinate line in
+the chart target. This file proves that the realization {name}`TauCeti.SimplePolygon.realize` of a
+simple polygon is a locally flat embedding of the circle, {name}`TauCeti.IsLocallyFlat`, so that
+polygonal knots in $`\mathbb{R}^3`, the polygonal presentation of knots (Burde and Zieschang,
+Definition 1.3), are among the locally flat embeddings to which the topological notions of
+concordance and sliceness apply.
 
-The flattening chart at a point `z` of the polygon comes from its local structure,
-`Polygon.IsSimple.exists_mem_nhds_inter_boundary_eq`: near `z` the polygon is two segments from
-`z`, to points `a` and `b`, meeting only at `z`, and two such segments are flat at `z`
-(`TauCeti.exists_isSliceChart_of_inter_eq_union_affineSegment`). The complementary model of the
-local flatness is any topological real module `F'` with `V ≃L[ℝ] ℝ × F'`, where `V` is the space of
-translations; for a knot in `ℝ³` it is `ℝ²`.
+The flattening chart at a point $`z` of the polygon comes from its local structure,
+{name}`Polygon.IsSimple.exists_mem_nhds_inter_boundary_eq`: near $`z` the polygon is two segments
+from $`z`, to points $`a` and $`b`, meeting only at $`z`, and two such segments are flat at $`z`
+({name}`TauCeti.exists_isSliceChart_of_inter_eq_union_affineSegment`). The complementary model of
+the local flatness is any topological real module $`F'` with a continuous $`\mathbb{R}`-linear
+equivalence from $`V` to $`\mathbb{R} \times F'`, where $`V` is the space of translations; for a
+knot in $`\mathbb{R}^3` it is $`\mathbb{R}^2`.
 
 That a polygonal curve is locally flat is special to curves. A piecewise-linear embedding of a
 manifold of dimension at least two need not be locally flat in codimension two: the cone on a
-knotted circle in `S³` is a piecewise-linear disc in the four-ball which is not locally flat at the
-cone point. For a curve the link of a vertex is a pair of points in a sphere, which is never
+knotted circle in $`S^3` is a piecewise-linear disc in the four-ball which is not locally flat at
+the cone point. For a curve the link of a vertex is a pair of points in a sphere, which is never
 knotted. The same local model gives the local flatness of piecewise-linear curves in charts,
-`TauCeti.IsLocallyFlat.of_isPLOn_chartAt`.
+{name (scope := "TauCeti.Geometry.Manifold.LocallyFlat.PL")}`TauCeti.IsLocallyFlat.of_isPLOn_chartAt`.
 
 ## Main results
 
-* `Polygon.IsSimple.exists_isSliceChart`: every point of a simple polygon has a chart with values in
-  `ℝ × F'` identifying the polygon in its source with `ℝ × {0}` in its target.
-* `TauCeti.SimplePolygon.isLocallyFlat_realize`: the realization of a simple polygon is locally
-  flat, with complementary model `F'`.
-* `TauCeti.SimplePolygon.isLocallyFlat_realize_euclideanSpace`: a polygonal knot in `ℝᵐ⁺¹` is
-  locally flat, with complementary model `ℝᵐ`.
+* {forward}`Polygon.IsSimple.exists_isSliceChart`: every point of a simple polygon has a chart with
+  values in $`\mathbb{R} \times F'` identifying the polygon in its source with
+  $`\mathbb{R} \times \{0\}` in its target.
+* {forward}`TauCeti.SimplePolygon.isLocallyFlat_realize`: the realization of a simple polygon is
+  locally flat, with complementary model $`F'`.
+* {forward}`TauCeti.SimplePolygon.isLocallyFlat_realize_euclideanSpace`: a polygonal knot in
+  $`\mathbb{R}^{m+1}` is locally flat, with complementary model $`\mathbb{R}^m`.
 
 ## References
 
-* G. Burde, H. Zieschang, *Knots*, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
+* G. Burde, H. Zieschang, _Knots_, 2nd ed., De Gruyter Studies in Mathematics 5 (2003),
   Chapter 1, Definition 1.3 (tame knots).
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, for stars and links of points of polyhedra.
 -/
 
@@ -65,10 +71,10 @@ namespace Polygon
 
 open TauCeti
 
-/-- **A simple polygon is flat at each of its points.** In a real Hausdorff locally convex affine
-space modelled on `V ≃L[ℝ] ℝ × F'`, every point of a simple polygon lies in the source of a chart
-with values in `ℝ × F'` identifying the polygon in its source with the line `ℝ × {0}` in its
-target. -/
+/-- *A simple polygon is flat at each of its points.* In a real Hausdorff locally convex affine
+space modelled on {lean}`V ≃L[ℝ] ℝ × F'`, every point of a simple polygon lies in the source of a
+chart with values in $`\mathbb{R} \times F'` identifying the polygon in its source with the line
+$`\mathbb{R} \times \{0\}` in its target. -/
 theorem IsSimple.exists_isSliceChart {n : ℕ} {poly : Polygon P n}
     (h : poly.IsSimple ℝ) (e : V ≃L[ℝ] ℝ × F') {z : P} (hz : z ∈ poly.boundary ℝ) :
     ∃ φ : OpenPartialHomeomorph P (ℝ × F'), z ∈ φ.source ∧
@@ -80,17 +86,17 @@ end Polygon
 
 namespace TauCeti.SimplePolygon
 
-/-- **A polygonal knot is locally flat.** The realization of a simple polygon in a real Hausdorff
-locally convex affine space modelled on `V ≃L[ℝ] ℝ × F'` is a locally flat embedding of the circle,
-with complementary model `F'`. -/
+/-- *A polygonal knot is locally flat.* The realization of a simple polygon in a real Hausdorff
+locally convex affine space modelled on {lean}`V ≃L[ℝ] ℝ × F'` is a locally flat embedding of the
+circle, with complementary model {lean}`F'`. -/
 theorem isLocallyFlat_realize (p : SimplePolygon ℝ P) (e : V ≃L[ℝ] ℝ × F') :
     IsLocallyFlat ℝ F' p.realize := by
   refine isLocallyFlat_iff_isSliceEmbedding.2 ⟨p.isClosedEmbedding_realize.isEmbedding, fun x => ?_⟩
   rw [p.range_realize]
   exact p.isSimple.exists_isSliceChart e (p.range_realize ▸ mem_range_self x)
 
-/-- A polygonal knot in `ℝᵐ⁺¹` is locally flat, with complementary model `ℝᵐ`; for `m = 2` these
-are the polygonal knots in `ℝ³`. -/
+/-- A polygonal knot in $`\mathbb{R}^{m+1}` is locally flat, with complementary model
+$`\mathbb{R}^m`; for $`m = 2` these are the polygonal knots in $`\mathbb{R}^3`. -/
 theorem isLocallyFlat_realize_euclideanSpace {m : ℕ}
     (p : SimplePolygon ℝ (EuclideanSpace ℝ (Fin (m + 1)))) :
     IsLocallyFlat ℝ (EuclideanSpace ℝ (Fin m)) p.realize :=

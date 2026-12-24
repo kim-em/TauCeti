@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+set_option doc.verso true
+
 /-!
 # Linear changes of models for local diffeomorphisms
 
@@ -16,12 +18,12 @@ stay fixed. These criteria let constructions specified by local diffeomorphisms,
 compatible open gluing, use any linearly equivalent model.
 
 The comparisons use Mathlib's identity diffeomorphism
-`ContinuousLinearEquiv.toTransContinuousLinearEquiv`.
+{name}`ContinuousLinearEquiv.toTransContinuousLinearEquiv`.
 No manifold, boundarylessness, or finite-dimensionality assumption is needed.
 
 ## References
 
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Volume I, Chapter I.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Volume I, Chapter I.
 -/
 
 public section

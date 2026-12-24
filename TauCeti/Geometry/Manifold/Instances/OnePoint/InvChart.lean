@@ -9,14 +9,17 @@ public import Mathlib.Geometry.Manifold.Diffeomorph
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Atlas
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverted affine chart of the projective line
 
-The complement of zero in `OnePoint 𝕜` is `C^n` diffeomorphic to `𝕜` for every regularity `n : ℕ∞ω`
-via the inverted chart (in particular analytic for `n = ω` and smooth for `n = (⊤ : ℕ∞)`). The
-diffeomorphism takes infinity to zero and sends a nonzero finite point to its multiplicative
-inverse.
+The complement of zero in {forward_lean}`OnePoint 𝕜` is $`C^n` diffeomorphic to $`\mathbb{k}` for
+every regularity $`n \in \mathbb{N}_{\infty} \cup \{\omega\}` via the inverted chart (in particular
+analytic for $`n = \omega` and smooth for {forward_lean}`n = (⊤ : ℕ∞)`). The diffeomorphism takes
+infinity to zero and sends a nonzero finite point to its multiplicative inverse.
 -/
 
 public noncomputable section
@@ -28,7 +31,9 @@ namespace OnePoint
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [ProperSpace 𝕜]
 
-/-- The complement of `0` in the projective line `OnePoint 𝕜`, corresponding to `ℙ¹ \ {0}`. -/
+/-- The complement of $`0` in the projective line {lean}`OnePoint 𝕜`, corresponding to
+$`\mathbb{P}^1 \setminus \{0\}`.
+-/
 abbrev complZero (𝕜 : Type*) [NontriviallyNormedField 𝕜] [ProperSpace 𝕜] :
     TopologicalSpace.Opens (OnePoint 𝕜) :=
   ⟨OnePoint.invChart.source, OnePoint.invChart.open_source⟩
@@ -37,22 +42,22 @@ abbrev complZero (𝕜 : Type*) [NontriviallyNormedField 𝕜] [ProperSpace 𝕜
 theorem mem_complZero_iff {x : OnePoint 𝕜} : x ∈ complZero 𝕜 ↔ x ≠ ((0 : 𝕜) : OnePoint 𝕜) := by
   simp
 
-/-- The point at infinity in `complZero 𝕜`. -/
+/-- The point at infinity in {lean}`complZero 𝕜`. -/
 def inftyComplZero : complZero 𝕜 := ⟨∞, mem_complZero_iff.2 (OnePoint.infty_ne_coe 0)⟩
 
 @[simp]
 theorem coe_inftyComplZero :
     ((inftyComplZero (𝕜 := 𝕜)) : OnePoint 𝕜) = (∞ : OnePoint 𝕜) := (rfl)
 
-/-- Embed a nonzero field element into `complZero 𝕜`. -/
+/-- Embed a nonzero field element into {lean}`complZero 𝕜`. -/
 def unitsToComplZero (z : 𝕜ˣ) : complZero 𝕜 :=
   ⟨((z : 𝕜) : OnePoint 𝕜), mem_complZero_iff.2 fun h ↦ z.ne_zero (OnePoint.coe_injective h)⟩
 
 @[simp]
 theorem coe_unitsToComplZero (z : 𝕜ˣ) : (unitsToComplZero z : OnePoint 𝕜) = (z : 𝕜) := (rfl)
 
-/-- The inverted chart identifies `complZero 𝕜` as a `C^n` diffeomorphism with the field `𝕜`
-(analytic for `n = ω`, smooth for `n = (⊤ : ℕ∞)`). -/
+/-- The inverted chart identifies {lean}`complZero 𝕜` as a $`C^n` diffeomorphism with the field
+{lean}`𝕜` (analytic for $`n = \omega`, smooth for {lean}`n = (⊤ : ℕ∞)`). -/
 def invChartDiffeomorph (n : ℕ∞ω) : Diffeomorph 𝓘(𝕜) 𝓘(𝕜) (complZero 𝕜) 𝕜 n :=
   ((OnePoint.invChart (𝕜 := 𝕜)).toDiffeomorphSourceTarget (I := 𝓘(𝕜)) (n := n)
     OnePoint.invChart_mem_maximalAtlas).trans
@@ -89,14 +94,14 @@ theorem invChartDiffeomorph_symm_coe_units (n : ℕ∞ω) (w : 𝕜ˣ) :
     (invChartDiffeomorph n).symm (w : 𝕜) = unitsToComplZero w⁻¹ := by
   apply (invChartDiffeomorph n).injective; simp
 
-/-- The preferred chart on `complZero 𝕜` at infinity sends infinity to `0`. -/
+/-- The preferred chart on {lean}`complZero 𝕜` at infinity sends infinity to $`0`. -/
 @[simp]
 theorem chartAt_inftyComplZero :
     chartAt 𝕜 (inftyComplZero (𝕜 := 𝕜)) inftyComplZero = 0 := by
   simp [TopologicalSpace.Opens.chartAt_eq, OpenPartialHomeomorph.subtypeRestr_def]
 
-/-- Near `0`, the inverse of the preferred chart on `complZero 𝕜` at infinity agrees with the
-inverse of `invChartDiffeomorph n`. -/
+/-- Near $`0`, the inverse of the preferred chart on {lean}`complZero 𝕜` at infinity agrees with the
+inverse of {lean}`invChartDiffeomorph (𝕜 := 𝕜) n`. -/
 theorem chartAt_inftyComplZero_symm_eventuallyEq (n : ℕ∞ω) :
     (chartAt 𝕜 (inftyComplZero (𝕜 := 𝕜))).symm =ᶠ[𝓝 (0 : 𝕜)]
       (invChartDiffeomorph (𝕜 := 𝕜) n).symm := by
@@ -109,7 +114,7 @@ theorem chartAt_inftyComplZero_symm_eventuallyEq (n : ℕ∞ω) :
   rw [invChartDiffeomorph_symm_val]
   simpa only [OnePoint.chartAt_infty, Function.comp_apply] using hw.symm
 
-/-- `complZero 𝕜` is connected as the homeomorphic image of `𝕜`. -/
+/-- {lean}`complZero 𝕜` is connected as the homeomorphic image of {lean}`𝕜`. -/
 instance [ConnectedSpace 𝕜] : ConnectedSpace (complZero 𝕜) :=
   (invChartDiffeomorph ω).toHomeomorph.symm.surjective.connectedSpace
     (invChartDiffeomorph ω).toHomeomorph.symm.continuous

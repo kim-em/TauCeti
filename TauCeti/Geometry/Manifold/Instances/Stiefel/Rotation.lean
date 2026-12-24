@@ -7,48 +7,60 @@ module
 
 public import TauCeti.Geometry.Manifold.Degree.SphereRotation
 public import TauCeti.Geometry.Manifold.Instances.Stiefel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rotation family over the unit tangent bundle of a sphere
 
-Let `E` be a real inner product space of dimension `n + 2`, with unit sphere `Sⁿ⁺¹`, whose unit
-tangent bundle is the Stiefel manifold `TauCeti.stiefel E 2` of orthonormal pairs `(u, v)`. The
-**Stiefel rotation family** (`TauCeti.stiefelRotationFamily`)
+Let $`E` be a real inner product space of dimension $`n + 2`, with unit sphere $`S^{n+1}`, whose
+unit tangent bundle is the Stiefel manifold {name}`TauCeti.stiefel` $`(E, 2)` of orthonormal pairs
+$`(u, v)`. The *Stiefel rotation family* ({forward}`TauCeti.stiefelRotationFamily`)
 
-`τ : V₂(E) × S¹ → Sⁿ⁺¹ × Sⁿ⁺¹`, `τ ((u, v), z) = (u, Re z • u + Im z • v)`,
+$`\tau : V_2(E) \times S^1 \to S^{n+1} \times S^{n+1}`,
+$`\tau ((u, v), z) = (u, \operatorname{Re} z \cdot u + \operatorname{Im} z \cdot v)`,
 
-with `S¹` the unit circle of `ℂ`, sends a unit tangent vector `v` at `u` and an angle to `u` and the
-point reached by rotating `u` towards `v` by that angle. Over the point `u` of the first factor it
-is the rotation family `TauCeti.sphereRotationFamily u` of the sphere at `u`.
+with $`S^1` the unit circle of $`\mathbb{C}`, sends a unit tangent vector $`v` at $`u` and an angle
+to $`u` and the point reached by rotating $`u` towards $`v` by that angle. Over the point $`u` of
+the first factor it is the rotation family {name}`TauCeti.sphereRotationFamily` (at $`u`) of the
+sphere at $`u`.
 
-This is the map `[(u, v), θ] ↦ (u, u cos θ + v sin θ)` of the proof of Proposition 6.17 of
-Barraud–Damian–Humilière–Oancea. There, its degree, `±2` when the fibre sphere `Sⁿ` of the unit
-tangent bundle has even dimension, shows that the class of the fibred family of two-spheres of the
-even-dimensional sphere `Sⁿ⁺²` is nonzero in `H_{2n+1}(Ω²Sⁿ⁺²)` (the paper's `H_{2m−3}(Ω²Sᵐ)` for
-`m = n + 2`, whose map has domain `T¹Sᵐ⁻¹ × S¹`). The degree is a signed count of the
-preimages described below, for the normal orientation `Orientation.stiefelTwoOrientation` of the
-Stiefel manifold; this file constructs the map and its fibres.
+This is the map $`[(u, v), \theta] \mapsto (u, u \cos \theta + v \sin \theta)` of the proof of
+Proposition 6.17 of Barraud–Damian–Humilière–Oancea. There, its degree, $`\pm2` when the fibre
+sphere $`S^n` of the unit tangent bundle has even dimension, shows that the class of the fibred
+family of two-spheres of the even-dimensional sphere $`S^{n+2}` is nonzero in
+$`H_{2n+1}(\Omega^2S^{n+2})` (the paper's $`H_{2m-3}(\Omega^2S^m)` for $`m = n + 2`, whose map has
+domain $`T^1S^{m-1} \times S^1`). The degree is a signed count of the preimages described below, for
+the normal orientation
+{name (scope := "TauCeti.Geometry.Manifold.Orientation.Stiefel")}`Orientation.stiefelTwoOrientation`
+of the Stiefel manifold; this file constructs the map and its fibres.
 
-Each point `(a, w)` with `w ≠ ±a` has exactly two preimages, `((a, v), z)` and `((a, -v), conj z)`
-(`TauCeti.stiefelRotationFamily_eq_stiefelRotationFamily_iff`,
-`TauCeti.exists_stiefelRotationFamily_eq`), and both have `Im z ≠ 0`
-(`TauCeti.im_ne_zero_of_stiefelRotationFamily_eq`), while points with `Im z = 0` are sent to
-`(u, ±u)`.
+Each point $`(a, w)` with $`w \ne \pm a` has exactly two preimages, $`((a, v), z)` and
+$`((a, -v), \operatorname{conj}(z))`
+({forward}`TauCeti.stiefelRotationFamily_eq_stiefelRotationFamily_iff`,
+{forward}`TauCeti.exists_stiefelRotationFamily_eq`), and both have $`\operatorname{Im} z \ne 0`
+({forward}`TauCeti.im_ne_zero_of_stiefelRotationFamily_eq`), while points with
+$`\operatorname{Im} z = 0` are sent to $`(u, \pm u)`.
 
 ## Main declarations
 
-* `TauCeti.stiefelRotationFamily`: the map `((u, v), z) ↦ (u, Re z • u + Im z • v)`.
-* `TauCeti.continuous_stiefelRotationFamily`, `TauCeti.contMDiff_stiefelRotationFamily`: it is
-  continuous, and smooth in finite dimension.
-* `TauCeti.stiefelRotationFamily_eq_stiefelRotationFamily_iff`: two points, one with `Im z ≠ 0`,
-  have the same image exactly when they are equal or exchanged by `((u, v), z) ↦ ((u, -v), conj z)`.
-* `TauCeti.exists_stiefelRotationFamily_eq`: every `(a, w)` with `w ≠ ±a` is the image of a point
-  with `Im z > 0`.
-* `TauCeti.im_ne_zero_of_stiefelRotationFamily_eq`: every preimage of such a point has
-  `Im z ≠ 0`.
-* `TauCeti.stiefelRotationInvolution`: the involution `((u, v), z) ↦ ((u, -v), conj z)`, under
-  which the map is invariant; its orbits through points with `Im z ≠ 0` are the fibres of the map
-  (`TauCeti.stiefelRotationFamily_eq_iff_eq_or_eq_stiefelRotationInvolution`).
+* {forward}`TauCeti.stiefelRotationFamily`: the map
+  $`((u, v), z) \mapsto (u, \operatorname{Re} z \cdot u + \operatorname{Im} z \cdot v)`.
+* {forward}`TauCeti.continuous_stiefelRotationFamily`,
+  {forward}`TauCeti.contMDiff_stiefelRotationFamily`: it is continuous, and smooth in finite
+  dimension.
+* {forward}`TauCeti.stiefelRotationFamily_eq_stiefelRotationFamily_iff`: two points, one with
+  $`\operatorname{Im} z \ne 0`, have the same image exactly when they are equal or exchanged by
+  $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))`.
+* {forward}`TauCeti.exists_stiefelRotationFamily_eq`: every $`(a, w)` with $`w \ne \pm a` is the
+  image of a point with $`\operatorname{Im} z > 0`.
+* {forward}`TauCeti.im_ne_zero_of_stiefelRotationFamily_eq`: every preimage of such a point has
+  $`\operatorname{Im} z \ne 0`.
+* {forward}`TauCeti.stiefelRotationInvolution`: the involution
+  $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))`, under which the map is invariant; its
+  orbits through points with $`\operatorname{Im} z \ne 0` are the fibres of the map
+  ({forward}`TauCeti.stiefelRotationFamily_eq_iff_eq_or_eq_stiefelRotationInvolution`).
 
 ## References
 
@@ -70,26 +82,28 @@ attribute [local instance] finrank_real_complex_fact'
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The second vector of an orthonormal pair `(u, v)` with `u = p`, as a unit vector of `p^⊥`, that
-is a unit tangent vector of the sphere at `p`. -/
+/-- The second vector of an orthonormal pair $`(u, v)` with $`u = p`, as a unit vector of
+$`p^\perp`, that is a unit tangent vector of the sphere at {lean}`p`. -/
 private def stiefelTangent (p : sphere (0 : E) 1) (x : stiefel E 2)
     (hx : (x : Fin 2 → E) 0 = p) : sphere (0 : (ℝ ∙ (p : E))ᗮ) 1 :=
   ⟨⟨(x : Fin 2 → E) 1, Submodule.mem_orthogonal_singleton_iff_inner_right.2
       (hx ▸ (mem_stiefel_two_iff.1 x.property).2.2)⟩,
     mem_sphere_zero_iff_norm.2 (mem_stiefel_two_iff.1 x.property).2.1⟩
 
-/-- The **Stiefel rotation family**: an orthonormal pair `(u, v)` and a point `z` of the unit
-circle of `ℂ` are sent to `u` and to `Re z • u + Im z • v`, the point reached by rotating `u`
-towards the unit tangent vector `v` by the angle of `z`, that is to `u` and to the image of `(v, z)`
-under the rotation family `TauCeti.sphereRotationFamily u` of the sphere at `u`. -/
+/-- The *Stiefel rotation family*: an orthonormal pair $`(u, v)` and a point $`z` of the unit circle
+of $`\mathbb{C}` are sent to $`u` and to
+$`\operatorname{Re} z \cdot u + \operatorname{Im} z \cdot v`, the point reached by rotating $`u`
+towards the unit tangent vector $`v` by the angle of $`z`, that is to $`u` and to the image of
+$`(v, z)` under the rotation family {name}`TauCeti.sphereRotationFamily` (at $`u`) of the sphere at
+$`u`. -/
 def stiefelRotationFamily (x : stiefel E 2 × sphere (0 : ℂ) 1) :
     sphere (0 : E) 1 × sphere (0 : E) 1 :=
   (stiefelProj E 2 0 x.1,
     sphereRotationFamily (stiefelProj E 2 0 x.1)
       (stiefelTangent _ x.1 (coe_stiefelProj 0 x.1).symm, x.2))
 
-/-- Over a point `p` of the sphere, the second component of the Stiefel rotation family is the
-rotation family of the sphere at `p`. -/
+/-- Over a point {lean}`p` of the sphere, the second component of the Stiefel rotation family is the
+rotation family of the sphere at {lean}`p`. -/
 private theorem snd_stiefelRotationFamily_eq {p : sphere (0 : E) 1}
     (x : stiefel E 2 × sphere (0 : ℂ) 1) (hx : (x.1 : Fin 2 → E) 0 = p) :
     (stiefelRotationFamily x).2 = sphereRotationFamily p (stiefelTangent p x.1 hx, x.2) := by
@@ -110,7 +124,7 @@ theorem coe_snd_stiefelRotationFamily (x : stiefel E 2 × sphere (0 : ℂ) 1) :
   -- The vector of `p^⊥` underlying `stiefelTangent p x.1 hx` is `x.1 1` by definition.
   rfl
 
-/-- At `z = 1`, the Stiefel rotation family sends a frame `(u, v)` to `(u, u)`. -/
+/-- At $`z = 1`, the Stiefel rotation family sends a frame $`(u, v)` to $`(u, u)`. -/
 theorem stiefelRotationFamily_of_coe_eq_one (x : stiefel E 2) {z : sphere (0 : ℂ) 1}
     (hz : (z : ℂ) = 1) :
     stiefelRotationFamily (x, z) = (stiefelProj E 2 0 x, stiefelProj E 2 0 x) := by
@@ -158,8 +172,9 @@ theorem contMDiff_stiefelRotationFamily [FiniteDimensional ℝ E] {n : ℕ}
 
 /-! ### Fibres -/
 
-/-- Two points of the domain, one of them with `Im z ≠ 0`, have the same image exactly when they
-are equal or exchanged by the involution `((u, v), z) ↦ ((u, -v), conj z)`. -/
+/-- Two points of the domain, one of them with $`\operatorname{Im} z \ne 0`, have the same image
+exactly when they are equal or exchanged by the involution
+$`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))`. -/
 theorem stiefelRotationFamily_eq_stiefelRotationFamily_iff
     {x y : stiefel E 2 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im ≠ 0) :
     stiefelRotationFamily y = stiefelRotationFamily x ↔
@@ -187,7 +202,7 @@ theorem stiefelRotationFamily_eq_stiefelRotationFamily_iff
         sphereRotationFamily_eq_sphereRotationFamily_iff _ (x := (_, x.2)) hx]
       exact .inr ⟨hv, hz⟩
 
-/-- A point with `Im z = 0` is sent to `(u, u)` or to `(u, -u)`. -/
+/-- A point with $`\operatorname{Im} z = 0` is sent to $`(u, u)` or to $`(u, -u)`. -/
 theorem stiefelRotationFamily_snd_eq_or_eq_neg_of_im_eq_zero
     {x : stiefel E 2 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im = 0) :
     (stiefelRotationFamily x).2 = (stiefelRotationFamily x).1 ∨
@@ -195,7 +210,7 @@ theorem stiefelRotationFamily_snd_eq_or_eq_neg_of_im_eq_zero
   sphereRotationFamily_eq_or_eq_neg_of_im_eq_zero (stiefelProj E 2 0 x.1)
     (x := (stiefelTangent _ x.1 (coe_stiefelProj 0 x.1).symm, x.2)) hx
 
-/-- Every preimage of a point `(a, w)` with `w ≠ ±a` has `Im z ≠ 0`. -/
+/-- Every preimage of a point $`(a, w)` with $`w \ne \pm a` has $`\operatorname{Im} z \ne 0`. -/
 theorem im_ne_zero_of_stiefelRotationFamily_eq {a w : sphere (0 : E) 1} (hwa : w ≠ a)
     (hwa' : w ≠ -a) {x : stiefel E 2 × sphere (0 : ℂ) 1} (hx : stiefelRotationFamily x = (a, w)) :
     (x.2 : ℂ).im ≠ 0 := fun h ↦ by
@@ -203,7 +218,8 @@ theorem im_ne_zero_of_stiefelRotationFamily_eq {a w : sphere (0 : E) 1} (hwa : w
     rw [hx] at h'
   exacts [hwa h', hwa' h']
 
-/-- Every point `(a, w)` with `w ≠ ±a` is the image of a point with `Im z > 0`. -/
+/-- Every point $`(a, w)` with $`w \ne \pm a` is the image of a point with
+$`\operatorname{Im} z > 0`. -/
 theorem exists_stiefelRotationFamily_eq {a w : sphere (0 : E) 1} (hwa : w ≠ a) (hwa' : w ≠ -a) :
     ∃ x : stiefel E 2 × sphere (0 : ℂ) 1, 0 < (x.2 : ℂ).im ∧ stiefelRotationFamily x = (a, w) := by
   obtain ⟨⟨v, z⟩, hz, hvz⟩ := exists_sphereRotationFamily_eq a hwa hwa'
@@ -217,14 +233,15 @@ theorem exists_stiefelRotationFamily_eq {a w : sphere (0 : E) 1} (hwa : w ≠ a)
 
 /-! ### The involution exchanging the two preimages -/
 
-/-- The involution `((u, v), z) ↦ ((u, -v), conj z)` of `T¹Sⁿ⁺¹ × S¹`, under which the Stiefel
-rotation family is invariant (`TauCeti.stiefelRotationFamily_stiefelRotationInvolution`). -/
+/-- The involution $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))` of
+$`T^1S^{n+1} \times S^1`, under which the Stiefel rotation family is invariant
+({forward}`TauCeti.stiefelRotationFamily_stiefelRotationInvolution`). -/
 def stiefelRotationInvolution (x : stiefel E 2 × sphere (0 : ℂ) 1) :
     stiefel E 2 × sphere (0 : ℂ) 1 :=
   (stiefelTwoReflection x.1, conjSphere x.2)
 
-/-- The involution `((u, v), z) ↦ ((u, -v), conj z)` is the product of the frame reflection and
-complex conjugation on the unit circle. -/
+/-- The involution $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))` is the product of the
+frame reflection and complex conjugation on the unit circle. -/
 theorem stiefelRotationInvolution_eq_prodMap :
     stiefelRotationInvolution (E := E) = Prod.map stiefelTwoReflection conjSphere :=
   (rfl)
@@ -239,7 +256,7 @@ theorem snd_stiefelRotationInvolution (x : stiefel E 2 × sphere (0 : ℂ) 1) :
     (stiefelRotationInvolution x).2 = conjSphere x.2 :=
   (rfl)
 
-/-- The map `((u, v), z) ↦ ((u, -v), conj z)` is an involution. -/
+/-- The map $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))` is an involution. -/
 @[simp]
 theorem stiefelRotationInvolution_stiefelRotationInvolution
     (x : stiefel E 2 × sphere (0 : ℂ) 1) :
@@ -253,9 +270,9 @@ theorem stiefelRotationFamily_stiefelRotationInvolution (x : stiefel E 2 × sphe
   · simp [stiefelRotationInvolution]
   · simp [stiefelRotationInvolution]
 
-/-- Two points of `T¹Sⁿ⁺¹ × S¹`, one of them with `Im z ≠ 0`, have the same image under the
-Stiefel rotation family exactly when they are equal or exchanged by the involution
-`((u, v), z) ↦ ((u, -v), conj z)`. -/
+/-- Two points of $`T^1S^{n+1} \times S^1`, one of them with $`\operatorname{Im} z \ne 0`, have the
+same image under the Stiefel rotation family exactly when they are equal or exchanged by the
+involution $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))`. -/
 theorem stiefelRotationFamily_eq_iff_eq_or_eq_stiefelRotationInvolution
     {x y : stiefel E 2 × sphere (0 : ℂ) 1} (hx : (x.2 : ℂ).im ≠ 0) :
     stiefelRotationFamily y = stiefelRotationFamily x ↔
@@ -268,7 +285,7 @@ theorem stiefelRotationFamily_eq_iff_eq_or_eq_stiefelRotationInvolution
   · subst h
     simp [stiefelRotationInvolution]
 
-/-- The involution `((u, v), z) ↦ ((u, -v), conj z)` is smooth. -/
+/-- The involution $`((u, v), z) \mapsto ((u, -v), \operatorname{conj}(z))` is smooth. -/
 theorem contMDiff_stiefelRotationInvolution [FiniteDimensional ℝ E] {r : ℕ∞ω} :
     ContMDiff (𝓘(ℝ, Fin (2 * finrank ℝ E - (2 + 1).choose 2) → ℝ).prod (𝓡 1))
       (𝓘(ℝ, Fin (2 * finrank ℝ E - (2 + 1).choose 2) → ℝ).prod (𝓡 1)) r

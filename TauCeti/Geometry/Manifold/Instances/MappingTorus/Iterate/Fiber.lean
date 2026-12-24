@@ -9,21 +9,24 @@ public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Iterate.Basic
 import Mathlib.Data.Int.ModEq
 import Mathlib.Data.Set.Card
 
+set_option doc.verso true
+
 /-!
 # Fibers of the integer-iterate map
 
-For a nonzero integer `k`, the natural map `Y_(φ^k) → Y_φ`, `[s, z] ↦ [k * s, z]`,
-has exactly `k.natAbs` points in each fiber. Over `[t, x]` they are
-`[(t + j) / k, φ^(-j) x]`, with `0 ≤ j < |k|`. Two integer indices give the same
-point exactly when they are congruent modulo `k`.
+For a nonzero integer $`k`, the natural map $`Y_{\varphi^k} \to Y_{\varphi}`,
+$`[s, z] \mapsto [k \cdot s, z]`, has exactly
+{forward_lean (ns := TauCeti.SmoothMappingTorus)}`Int.natAbs k` points in each fiber. Over $`[t, x]`
+they are $`[(t + j) / k, \varphi^{-j} x]`, with $`0 \le j < |k|`. Two integer indices give the same
+point exactly when they are congruent modulo $`k`.
 
 This counts the sheets in the comparison between suspensions of a diffeomorphism and its
 integer iterates, including negative iterates. It requires no compactness or separation
-assumptions on the fiber manifold and is independent of the orbit of `x` under `φ`.
+assumptions on the fiber manifold and is independent of the orbit of $`x` under $`\varphi`.
 
 ## References
 
-* Michael Hutchings and Michael Sullivan, *The periodic Floer homology of a Dehn twist*,
+* Michael Hutchings and Michael Sullivan, _The periodic Floer homology of a Dehn twist_,
   Algebraic & Geometric Topology 5 (2005), Section 2, for the mapping-torus description
   of periodic trajectories.
 -/
@@ -67,7 +70,8 @@ theorem mk_iterateMap_fiber_eq_iff (hk : k ≠ 0) (t : ℝ) (x : M) (a b : ℤ) 
       congr 2
       linear_combination -hj
 
-/-- The fiber over `[t, x]` has the representatives indexed by `Fin |k|`, with no repetitions. -/
+/-- The fiber over $`[t, x]` has the representatives indexed by {lean}`Fin k.natAbs`, with no
+repetitions. -/
 theorem preimage_iterateMap_mk_eq_range_fin (hk : k ≠ 0) (t : ℝ) (x : M) :
     iterateMap φ k ⁻¹' {mk φ t x} =
       range (fun j : Fin k.natAbs ↦
@@ -86,7 +90,7 @@ theorem preimage_iterateMap_mk_eq_range_fin (hk : k ≠ 0) (t : ℝ) (x : M) :
   · rintro _ ⟨j, rfl⟩
     exact ⟨(j : ℕ), by simp⟩
 
-/-- Distinct indices below `|k|` give distinct points in a fiber of the iterate map. -/
+/-- Distinct indices below $`|k|` give distinct points in a fiber of the iterate map. -/
 theorem injective_mk_iterateMap_fiber (hk : k ≠ 0) (t : ℝ) (x : M) :
     Injective (fun j : Fin k.natAbs ↦
       mk (φ ^ k) ((t + (j : ℕ)) / k) ((φ ^ (-(j : ℤ))) x)) := by

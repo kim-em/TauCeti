@@ -17,115 +17,128 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.Deriv.Mobius
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second jets of Möbius transformations
 
-Let `𝕜` be a proper nontrivially normed field, such as `ℂ`. This file computes the second
-derivatives of Möbius transformations of the projective line `OnePoint 𝕜`, read in its preferred
-charts (`writtenInExtChartAt`), and shows that a Möbius transformation is determined by its value,
-derivative and second derivative at `0`. The derivative of the chart expression on `𝕜` is the
-derivative `mfderiv` on the tangent vector `1` used for the first-jet coordinates in
-`TauCeti.Geometry.Manifold.Instances.OnePoint.FirstJet`
-(`MDifferentiableAt.mfderiv_apply_one_eq_deriv_writtenInExtChartAt`).
+Let $`\mathbb{k}` be a proper nontrivially normed field, such as $`\mathbb{C}`. This file computes
+the second derivatives of Möbius transformations of the projective line {forward_lean}`OnePoint 𝕜`,
+read in its preferred charts ({name}`writtenInExtChartAt`), and shows that a Möbius transformation
+is determined by its value, derivative and second derivative at $`0`. The derivative of the chart
+expression on $`\mathbb{k}` is the derivative {name}`mfderiv` on the tangent vector $`1` used for
+the first-jet coordinates in {module}`TauCeti.Geometry.Manifold.Instances.OnePoint.FirstJet`
+({name}`MDifferentiableAt.mfderiv_apply_one_eq_deriv_writtenInExtChartAt`).
 
-* At a finite point `z` with finite image, the second derivative of
-  `z ↦ (a z + b) / (c z + d)` is `-2 c (a d - b c) / (c z + d) ^ 3`
-  (`Matrix.GeneralLinearGroup.iteratedDeriv_two_writtenInExtChartAt_smul_coe`).
-* **Composition laws.** Read in charts, the derivative of a product `g * h` at a point `x` is
-  `g'(h x) h'(x)` (`OnePoint.deriv_writtenInExtChartAt_mul_smul`), while its second derivative is
-  `g''(h x) h'(x) ^ 2 + g'(h x) h''(x)`
-  (`OnePoint.iteratedDeriv_two_writtenInExtChartAt_mul_smul`), so second jets do not transform
-  linearly. These are the chain rules in charts of `TauCeti.Manifold.deriv_writtenInExtChartAt_comp`
-  and `TauCeti.Manifold.iteratedDeriv_two_writtenInExtChartAt_comp`, applied to Möbius
-  transformations. Taking for `h` an element fixing `x`, these laws say how the jet at `x`
-  changes under a Möbius reparametrization of the source fixing `x`; taking for `g` an element
-  fixing `h • x`, how it changes under a Möbius reparametrization of the target.
-* **Second-jet coordinates.** In characteristic different from two, for every point `p`, every
-  nonzero `v` and every `w`, exactly one element of `PGL(2, 𝕜)` sends `0` to `p` and has, in the
-  affine chart at `0` and the preferred chart at `p`, derivative `v` and second derivative `w` at
-  `0` (`OnePoint.existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq`). So
-  `g ↦ (g • 0, g'(0), g''(0))` identifies `PGL(2, 𝕜)` with the triples of a point, a nonzero
-  first derivative and an arbitrary second derivative. This is the analogue, with two points
-  replaced by the first and second derivatives at the remaining one, of the parametrization of
-  `PGL(2, 𝕜)` by ordered triples of distinct points
-  (`OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`), and of the first-jet coordinates
-  (`OnePoint.existsUnique_pgl_smul_zero_infty_mfderiv_eq`). Taking `p = 0`, it identifies the
-  stabilizer of `0` with the pairs `(v, w)` with `v ≠ 0`. The derivative of a Möbius
-  transformation in charts never vanishes (`OnePoint.deriv_writtenInExtChartAt_pgl_smul_ne_zero`),
-  so these coordinates form an equivalence `PGL(2, 𝕜) ≃ OnePoint 𝕜 × 𝕜ˣ × 𝕜`
-  (`OnePoint.pglSecondJetEquiv`).
-* **Change of target chart.** When `g • z₀ = p` is finite and nonzero at a finite point `z₀`,
-  both the affine chart and the inverted chart `z ↦ z⁻¹` apply at `p`. Read in the inverted chart,
-  the first and second derivatives `v` and `w` at `z₀` become `-v / p ^ 2`, as computed in
-  `TauCeti.Geometry.Manifold.Instances.OnePoint.FirstJet` (`OnePoint.deriv_invChart_pgl_smul_coe`),
-  and `2 v ^ 2 / p ^ 3 - w / p ^ 2` (`OnePoint.iteratedDeriv_two_invChart_pgl_smul_coe`).
-* **The second-jet chart.** Over an algebraically closed field of characteristic other than two,
-  such as `ℂ`, where `PSL(2, 𝕜)` and `PGL(2, 𝕜)` agree, the second-jet coordinates are also
-  topological, for the quotient topology of `PSL(2, 𝕜)` from `SL(2, 𝕜)`. On the open set of the
-  transformations sending `0` to a finite point
-  (`OnePoint.isOpen_setOf_psl_smul_ne_infty`), where the affine chart applies at the target,
-  `g ↦ (g • 0, g'(0), g''(0))` is a homeomorphism onto `𝕜 × 𝕜ˣ × 𝕜`
-  (`OnePoint.pslSecondJetHomeomorph`). For the class of `!![a, b; c, d]` in `SL(2, 𝕜)`, with
-  `d ≠ 0`, the coordinates are `(b / d, d⁻², -2 c / d ^ 3)`
-  (`OnePoint.pslSecondJetHomeomorph_mk`), which gives their continuity. The second derivative is
-  determined by the first jet and the image of `∞`: it is `2 v ^ 2 / (p - q)` when `∞` goes to the
-  finite point `q` (`OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_coe`), and `0` when
-  `∞` is fixed (`OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_infty`). Conversely the
-  transformation `z ↦ ((v + p c) z + p) / (c z + 1)` with `c = -w / (2 v)` has second jet
-  `(p, v, w)` at `0`, and depends continuously on it, since it carries `(0, 1, ∞)` to a
-  continuously moving triple (`OnePoint.continuous_of_psl_smul_eq`). The chart does not cover the
-  transformations sending `0` to `∞`, whose jets at `0` are read in the inverted chart at the
-  target.
+* At a finite point $`z` with finite image, the second derivative of
+  $`z \mapsto (a z + b) / (c z + d)` is $`-2 c (a d - b c) / (c z + d)^3`
+  ({forward}`Matrix.GeneralLinearGroup.iteratedDeriv_two_writtenInExtChartAt_smul_coe`).
+* *Composition laws.* Read in charts, the derivative of a product $`g \cdot h` at a point $`x` is
+  $`g'(h(x)) h'(x)` ({forward}`OnePoint.deriv_writtenInExtChartAt_mul_smul`), while its second
+  derivative is $`g''(h x) h'(x)^2 + g'(h x) h''(x)`
+  ({forward}`OnePoint.iteratedDeriv_two_writtenInExtChartAt_mul_smul`), so second jets do not
+  transform linearly. These are the chain rules in charts of
+  {name}`TauCeti.Manifold.deriv_writtenInExtChartAt_comp` and
+  {name}`TauCeti.Manifold.iteratedDeriv_two_writtenInExtChartAt_comp`, applied to Möbius
+  transformations. Taking for $`h` an element fixing $`x`, these laws say how the jet at $`x`
+  changes under a Möbius reparametrization of the source fixing $`x`; taking for $`g` an element
+  fixing $`h \cdot x`, how it changes under a Möbius reparametrization of the target.
+* *Second-jet coordinates.* In characteristic different from two, for every point $`p`, every
+  nonzero $`v` and every $`w`, exactly one element of $`\operatorname{PGL}(2, \mathbb{k})` sends
+  $`0` to $`p` and has, in the affine chart at $`0` and the preferred chart at $`p`, derivative $`v`
+  and second derivative $`w` at $`0`
+  ({forward}`OnePoint.existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq`). So
+  $`g \mapsto (g \cdot 0, g'(0), g''(0))` identifies $`\operatorname{PGL}(2, \mathbb{k})` with the
+  triples of a point, a nonzero first derivative and an arbitrary second derivative. This is the
+  analogue, with two points replaced by the first and second derivatives at the remaining one, of
+  the parametrization of $`\operatorname{PGL}(2, \mathbb{k})` by ordered triples of distinct points
+  ({name}`OnePoint.existsUnique_pgl_smul_zero_one_infty_eq`), and of the first-jet coordinates
+  ({name}`OnePoint.existsUnique_pgl_smul_zero_infty_mfderiv_eq`). Taking $`p = 0`, it identifies the
+  stabilizer of $`0` with the pairs $`(v, w)` with $`v \ne 0`. The derivative of a Möbius
+  transformation in charts never vanishes
+  ({name}`OnePoint.deriv_writtenInExtChartAt_pgl_smul_ne_zero`), so these coordinates form an
+  equivalence
+  $`\operatorname{PGL}(2, \mathbb{k}) \simeq \operatorname{OnePoint}(\mathbb{k}) \times \mathbb{k}^\times \times \mathbb{k}`
+  ({forward}`OnePoint.pglSecondJetEquiv`).
+* *Change of target chart.* When $`g \cdot z_0 = p` is finite and nonzero at a finite point $`z_0`,
+  both the affine chart and the inverted chart $`z \mapsto z^{-1}` apply at $`p`. Read in the
+  inverted chart, the first and second derivatives $`v` and $`w` at $`z_0` become $`-v / p^2`, as
+  computed in {module}`TauCeti.Geometry.Manifold.Instances.OnePoint.FirstJet`
+  ({name}`OnePoint.deriv_invChart_pgl_smul_coe`), and $`2 v^2 / p^3 - w / p^2`
+  ({forward}`OnePoint.iteratedDeriv_two_invChart_pgl_smul_coe`).
+* *The second-jet chart.* Over an algebraically closed field of characteristic other than two, such
+  as $`\mathbb{C}`, where $`\operatorname{PSL}(2, \mathbb{k})` and
+  $`\operatorname{PGL}(2, \mathbb{k})` agree, the second-jet coordinates are also topological, for
+  the quotient topology of $`\operatorname{PSL}(2, \mathbb{k})` from
+  $`\operatorname{SL}(2, \mathbb{k})`. On the open set of the transformations sending $`0` to a
+  finite point ({name}`OnePoint.isOpen_setOf_psl_smul_ne_infty`), where the affine chart applies at
+  the target, $`g \mapsto (g \cdot 0, g'(0), g''(0))` is a homeomorphism onto
+  $`\mathbb{k} \times \mathbb{k}^x \times \mathbb{k}` ({forward}`OnePoint.pslSecondJetHomeomorph`).
+  For the class of {forward_lean}`!![a, b; c, d]` in $`\operatorname{SL}(2, \mathbb{k})`, with
+  $`d \ne 0`, the coordinates are $`(b / d, d^{-2}, -2 c / d^3)`
+  ({forward}`OnePoint.pslSecondJetHomeomorph_mk`), which gives their continuity. The second
+  derivative is determined by the first jet and the image of $`\infty`: it is $`2 v^2 / (p - q)`
+  when $`\infty` goes to the finite point $`q`
+  ({forward}`OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_coe`), and $`0` when $`\infty`
+  is fixed ({forward}`OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_infty`). Conversely
+  the transformation $`z \mapsto ((v + p c) z + p) / (c z + 1)` with $`c = -w / (2 v)` has second
+  jet $`(p, v, w)` at $`0`, and depends continuously on it, since it carries $`(0, 1, \infty)` to a
+  continuously moving triple ({name}`OnePoint.continuous_of_psl_smul_eq`). The chart does not cover
+  the transformations sending $`0` to $`\infty`, whose jets at $`0` are read in the inverted chart
+  at the target.
 
 The proof of the second-jet coordinates
-(`OnePoint.existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq`) reduces to the stabilizer of `0`:
-its elements are the transformations `z ↦ a z / (c z + 1)` with `a ≠ 0`, whose derivative and
-second derivative at `0` are `a` and `-2 c a`, and the composition laws move these coordinates
-to any other element sending `0` to `p`. In characteristic two every second derivative of a
-Möbius transformation vanishes, so the second jet carries no information there.
+({forward}`OnePoint.existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq`) reduces to the stabilizer of
+$`0`: its elements are the transformations $`z \mapsto a z / (c z + 1)` with $`a \ne 0`, whose
+derivative and second derivative at $`0` are $`a` and $`-2 c a`, and the composition laws move these
+coordinates to any other element sending $`0` to $`p`. In characteristic two every second derivative
+of a Möbius transformation vanishes, so the second jet carries no information there.
 
-For the Riemann sphere, where `PGL(2, ℂ)` is the group of automorphisms, these coordinates
-normalize the reparametrizations of a genus-zero domain carrying one marked point and a second
-jet there, in the way that ordered triples normalize three marked points.
+For the Riemann sphere, where $`\operatorname{PGL}(2, \mathbb{C})` is the group of automorphisms,
+these coordinates normalize the reparametrizations of a genus-zero domain carrying one marked point
+and a second jet there, in the way that ordered triples normalize three marked points.
 
 ## Main definitions
 
-* `OnePoint.pglSecondJetEquiv`: the second-jet coordinates `PGL(2, 𝕜) ≃ OnePoint 𝕜 × 𝕜ˣ × 𝕜`.
-* `OnePoint.pslSecondJetHomeomorph`: the second-jet chart, a homeomorphism from the elements of
-  `PSL(2, 𝕜)` sending `0` to a finite point onto `𝕜 × 𝕜ˣ × 𝕜`.
+* {forward}`OnePoint.pglSecondJetEquiv`: the second-jet coordinates
+  $`\operatorname{PGL}(2, \mathbb{k}) \simeq \operatorname{OnePoint}(\mathbb{k}) \times \mathbb{k}^\times \times \mathbb{k}`.
+* {forward}`OnePoint.pslSecondJetHomeomorph`: the second-jet chart, a homeomorphism from the
+  elements of $`\operatorname{PSL}(2, \mathbb{k})` sending $`0` to a finite point onto
+  $`\mathbb{k} \times \mathbb{k}^x \times \mathbb{k}`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.iteratedDeriv_two_writtenInExtChartAt_smul_coe`: the second
+* {forward}`Matrix.GeneralLinearGroup.iteratedDeriv_two_writtenInExtChartAt_smul_coe`: the second
   derivative of a Möbius transformation at a finite point with finite image.
-* `OnePoint.deriv_writtenInExtChartAt_mul_smul` and
-  `OnePoint.iteratedDeriv_two_writtenInExtChartAt_mul_smul`: the first- and second-order chain
-  rules for a product of Möbius transformations.
-* `OnePoint.existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq`: the second-jet coordinates of
-  `PGL(2, 𝕜)`.
-* `OnePoint.pglSecondJetEquiv_symm_smul_zero`,
-  `OnePoint.deriv_writtenInExtChartAt_pglSecondJetEquiv_symm` and
-  `OnePoint.iteratedDeriv_two_writtenInExtChartAt_pglSecondJetEquiv_symm`: the Möbius
-  transformation with second jet `(p, v, w)` has value `p`, derivative `v` and second derivative
-  `w` at `0`.
-* `OnePoint.iteratedDeriv_two_invChart_pgl_smul_coe`: the change of the second derivative from
-  the affine to the inverted chart at the target.
-* `OnePoint.pslSecondJetHomeomorph_symm_smul_zero`,
-  `OnePoint.deriv_writtenInExtChartAt_pslSecondJetHomeomorph_symm` and
-  `OnePoint.iteratedDeriv_two_writtenInExtChartAt_pslSecondJetHomeomorph_symm`: the inverse of
-  the second-jet chart.
-* `OnePoint.pslSecondJetHomeomorph_mk`: the second-jet chart in the entries of a matrix of
-  `SL(2, 𝕜)`.
-* `OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_coe` and
-  `OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_infty`: the second derivative at `0`
-  from the first jet and the image of `∞`.
+* {forward}`OnePoint.deriv_writtenInExtChartAt_mul_smul` and
+  {forward}`OnePoint.iteratedDeriv_two_writtenInExtChartAt_mul_smul`: the first- and second-order
+  chain rules for a product of Möbius transformations.
+* {forward}`OnePoint.existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq`: the second-jet coordinates
+  of $`\operatorname{PGL}(2, \mathbb{k})`.
+* {forward}`OnePoint.pglSecondJetEquiv_symm_smul_zero`,
+  {forward}`OnePoint.deriv_writtenInExtChartAt_pglSecondJetEquiv_symm` and
+  {forward}`OnePoint.iteratedDeriv_two_writtenInExtChartAt_pglSecondJetEquiv_symm`: the Möbius
+  transformation with second jet $`(p, v, w)` has value $`p`, derivative $`v` and second derivative
+  $`w` at $`0`.
+* {forward}`OnePoint.iteratedDeriv_two_invChart_pgl_smul_coe`: the change of the second derivative
+  from the affine to the inverted chart at the target.
+* {forward}`OnePoint.pslSecondJetHomeomorph_symm_smul_zero`,
+  {forward}`OnePoint.deriv_writtenInExtChartAt_pslSecondJetHomeomorph_symm` and
+  {forward}`OnePoint.iteratedDeriv_two_writtenInExtChartAt_pslSecondJetHomeomorph_symm`: the inverse
+  of the second-jet chart.
+* {forward}`OnePoint.pslSecondJetHomeomorph_mk`: the second-jet chart in the entries of a matrix of
+  $`\operatorname{SL}(2, \mathbb{k})`.
+* {forward}`OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_coe` and
+  {forward}`OnePoint.snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_infty`: the second derivative
+  at $`0` from the first jet and the image of $`\infty`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §§1–2.
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91,
   Springer, 1983, §§3.2 and 4.3.
 -/
 
@@ -141,9 +154,9 @@ open OnePoint
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [ProperSpace 𝕜]
 
-/-- **The second derivative of a Möbius transformation.** At a finite point `z` that is not a
-pole, `z ↦ (a z + b) / (c z + d)` has second derivative `-2 c (a d - b c) / (c z + d) ^ 3`, read
-in the affine charts at `z` and at its image. -/
+/-- *The second derivative of a Möbius transformation.* At a finite point {lean}`z` that is not a
+pole, $`z \mapsto (a z + b) / (c z + d)` has second derivative $`-2 c (a d - b c) / (c z + d)^3`,
+read in the affine charts at {lean}`z` and at its image. -/
 theorem iteratedDeriv_two_writtenInExtChartAt_smul_coe (g : GL (Fin 2) 𝕜) {z : 𝕜}
     (hz : g 1 0 * z + g 1 1 ≠ 0) :
     iteratedDeriv 2 (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) (z : OnePoint 𝕜) fun x ↦ g • x) z =
@@ -158,7 +171,8 @@ namespace OnePoint
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [ProperSpace 𝕜]
 
-/-- A Möbius transformation of `PGL(2, 𝕜)` is `C^n` for every `n`. -/
+/-- A Möbius transformation of $`\operatorname{PGL}(2, \mathbb{k})` is $`C^n` for every {lean}`n`.
+-/
 private theorem contMDiffAt_pgl_smul {n : WithTop ℕ∞} (g : PGL(2, 𝕜)) (x : OnePoint 𝕜) :
     ContMDiffAt 𝓘(𝕜) 𝓘(𝕜) n (fun y ↦ g • y) x :=
   (contMDiff_const_smul (I := 𝓘(𝕜)) (n := ω) g).of_le le_top x
@@ -168,8 +182,8 @@ private theorem pgl_mul_smul_eq_comp (g h : PGL(2, 𝕜)) :
     (fun y : OnePoint 𝕜 ↦ (g * h) • y) = (fun y ↦ g • y) ∘ fun y ↦ h • y :=
   funext fun y ↦ mul_smul g h y
 
-/-- **The chain rule for Möbius transformations.** Read in the preferred charts, the derivative
-of `g * h` at `x` is `g'(h x) h'(x)`. -/
+/-- *The chain rule for Möbius transformations.* Read in the preferred charts, the derivative
+of $`g \cdot h` at {lean}`x` is $`g'(h(x)) h'(x)`. -/
 theorem deriv_writtenInExtChartAt_mul_smul (g h : PGL(2, 𝕜)) (x : OnePoint 𝕜) :
     deriv (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) x fun y ↦ (g * h) • y) (extChartAt 𝓘(𝕜) x x) =
       deriv (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) (h • x) fun y ↦ g • y)
@@ -179,8 +193,8 @@ theorem deriv_writtenInExtChartAt_mul_smul (g h : PGL(2, 𝕜)) (x : OnePoint �
     ((contMDiffAt_pgl_smul (n := 1) g _).mdifferentiableAt one_ne_zero)
     ((contMDiffAt_pgl_smul (n := 1) h x).mdifferentiableAt one_ne_zero), smul_eq_mul, mul_comm]
 
-/-- **The second-order chain rule for Möbius transformations.** Read in the preferred charts, the
-second derivative of `g * h` at `x` is `g''(h x) h'(x) ^ 2 + g'(h x) h''(x)`. -/
+/-- *The second-order chain rule for Möbius transformations.* Read in the preferred charts, the
+second derivative of $`g \cdot h` at {lean}`x` is $`g''(h x) h'(x)^2 + g'(h x) h''(x)`. -/
 theorem iteratedDeriv_two_writtenInExtChartAt_mul_smul (g h : PGL(2, 𝕜)) (x : OnePoint 𝕜) :
     iteratedDeriv 2 (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) x fun y ↦ (g * h) • y)
         (extChartAt 𝓘(𝕜) x x) =
@@ -196,12 +210,12 @@ theorem iteratedDeriv_two_writtenInExtChartAt_mul_smul (g h : PGL(2, 𝕜)) (x :
   ring
 
 omit [DecidableEq 𝕜] in
-/-- The affine chart at `0` sends `0` to `0`. -/
+/-- The affine chart at $`0` sends $`0` to $`0`. -/
 private theorem extChartAt_coe_zero_self :
     extChartAt 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜) ((0 : 𝕜) : OnePoint 𝕜) = 0 := by
   simp
 
-/-- The Möbius transformation `z ↦ a z / (c z + 1)`, which fixes `0`. -/
+/-- The Möbius transformation $`z \mapsto a z / (c z + 1)`, which fixes $`0`. -/
 private noncomputable def stabZero (a : 𝕜ˣ) (c : 𝕜) : PGL(2, 𝕜) :=
   ProjGenLinGroup.mk (GeneralLinearGroup.mkOfDetNeZero !![(a : 𝕜), 0; c, 1] (by simp))
 
@@ -227,7 +241,8 @@ private theorem iteratedDeriv_two_stabZero_smul_zero (a : 𝕜ˣ) (c : 𝕜) :
   simp [GeneralLinearGroup.mkOfDetNeZero]
 
 omit [ProperSpace 𝕜] in
-/-- Every element of `PGL(2, 𝕜)` fixing `0` is a transformation `z ↦ a z / (c z + 1)`. -/
+/-- Every element of $`\operatorname{PGL}(2, \mathbb{k})` fixing $`0` is a transformation
+$`z \mapsto a z / (c z + 1)`. -/
 private theorem exists_eq_stabZero {k : PGL(2, 𝕜)}
     (hk : k • ((0 : 𝕜) : OnePoint 𝕜) = ((0 : 𝕜) : OnePoint 𝕜)) :
     ∃ (a : 𝕜ˣ) (c : 𝕜), k = stabZero a c := by
@@ -245,8 +260,9 @@ private theorem exists_eq_stabZero {k : PGL(2, 𝕜)}
   fin_cases i <;> fin_cases j <;>
     simp [GeneralLinearGroup.mkOfDetNeZero, hb, hd, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- Precomposing with `z ↦ a z / (c z + 1)` multiplies the derivative at `0` by `a` and moves the
-second derivative at `0` from `w` to `w a ^ 2 - 2 c a v`, where `v` is the derivative at `0`. -/
+/-- Precomposing with $`z \mapsto a z / (c z + 1)` multiplies the derivative at $`0` by {lean}`a`
+and moves the second derivative at $`0` from $`w` to $`w a^2 - 2 c a v`, where $`v` is the
+derivative at $`0`. -/
 private theorem jets_mul_stabZero (g : PGL(2, 𝕜)) (a : 𝕜ˣ) (c : 𝕜) :
     (g * stabZero a c) • ((0 : 𝕜) : OnePoint 𝕜) = g • ((0 : 𝕜) : OnePoint 𝕜) ∧
       deriv (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜)
@@ -267,10 +283,11 @@ private theorem jets_mul_stabZero (g : PGL(2, 𝕜)) (a : 𝕜ˣ) (c : 𝕜) :
     iteratedDeriv_two_stabZero_smul_zero] at hdd
   exact ⟨by rw [mul_smul, h0], hd, hdd⟩
 
-/-- **Second-jet coordinates of `PGL(2, 𝕜)`.** In characteristic different from two, for a point
-`p` of the projective line, a nonzero `v` and any `w`, exactly one Möbius transformation sends `0`
-to `p` and has, read in the affine chart at `0` and the preferred chart at `p`, derivative `v` and
-second derivative `w` at `0`. -/
+/-- *Second-jet coordinates of $`\operatorname{PGL}(2, \mathbb{k})`.* In characteristic different
+from two, for a point {lean}`p` of the projective line, a nonzero {lean}`v` and any {lean}`w`,
+exactly one Möbius transformation sends $`0` to {lean}`p` and has, read in the affine chart at $`0`
+and the preferred chart at {lean}`p`, derivative {lean}`v` and second derivative {lean}`w` at $`0`.
+-/
 theorem existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq [NeZero (2 : 𝕜)] (p : OnePoint 𝕜)
     {v : 𝕜} (hv : v ≠ 0) (w : 𝕜) :
     ∃! g : PGL(2, 𝕜), g • ((0 : 𝕜) : OnePoint 𝕜) = p ∧
@@ -319,9 +336,10 @@ theorem existsUnique_pgl_smul_zero_deriv_iteratedDeriv_eq [NeZero (2 : 𝕜)] (p
       simpa [hv₁, h2, ha0, sub_eq_zero] using this
     rw [hg, hcc]
 
-/-- **The second-jet coordinates of `PGL(2, 𝕜)`.** In characteristic different from two, a Möbius
-transformation `g` corresponds to the image `g • 0` and the derivative and second derivative at
-`0` of `g`, read in the affine chart at `0` and the preferred chart at `g • 0`. -/
+/-- *The second-jet coordinates of $`\operatorname{PGL}(2, \mathbb{k})`.* In characteristic
+different from two, a Möbius transformation $`g` corresponds to the image $`g \cdot 0` and the
+derivative and second derivative at $`0` of $`g`, read in the affine chart at $`0` and the preferred
+chart at $`g \cdot 0`. -/
 noncomputable def pglSecondJetEquiv [NeZero (2 : 𝕜)] : PGL(2, 𝕜) ≃ OnePoint 𝕜 × 𝕜ˣ × 𝕜 :=
   Equiv.ofBijective
     (fun g ↦ (g • ((0 : 𝕜) : OnePoint 𝕜),
@@ -346,21 +364,22 @@ theorem pglSecondJetEquiv_apply [NeZero (2 : 𝕜)] (g : PGL(2, 𝕜)) :
         fun y ↦ g • y) 0) :=
   (rfl)
 
-/-- The Möbius transformation with second jet `x = (p, v, w)` at `0` sends `0` to `p`. -/
+/-- The Möbius transformation with second jet $`x = (p, v, w)` at $`0` sends $`0` to $`p`. -/
 @[simp]
 theorem pglSecondJetEquiv_symm_smul_zero [NeZero (2 : 𝕜)] (x : OnePoint 𝕜 × 𝕜ˣ × 𝕜) :
     pglSecondJetEquiv.symm x • ((0 : 𝕜) : OnePoint 𝕜) = x.1 :=
   congrArg Prod.fst (pglSecondJetEquiv.apply_symm_apply x)
 
-/-- The Möbius transformation with second jet `x = (p, v, w)` at `0` has derivative `v` at `0`. -/
+/-- The Möbius transformation with second jet $`x = (p, v, w)` at $`0` has derivative $`v` at $`0`.
+-/
 theorem deriv_writtenInExtChartAt_pglSecondJetEquiv_symm [NeZero (2 : 𝕜)]
     (x : OnePoint 𝕜 × 𝕜ˣ × 𝕜) :
     deriv (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜)
       fun y ↦ pglSecondJetEquiv.symm x • y) 0 = x.2.1 :=
   congrArg (fun x ↦ (x.2.1 : 𝕜)) (pglSecondJetEquiv.apply_symm_apply x)
 
-/-- The Möbius transformation with second jet `x = (p, v, w)` at `0` has second derivative `w` at
-`0`. -/
+/-- The Möbius transformation with second jet $`x = (p, v, w)` at $`0` has second derivative $`w` at
+$`0`. -/
 theorem iteratedDeriv_two_writtenInExtChartAt_pglSecondJetEquiv_symm [NeZero (2 : 𝕜)]
     (x : OnePoint 𝕜 × 𝕜ˣ × 𝕜) :
     iteratedDeriv 2 (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜)
@@ -376,9 +395,10 @@ private theorem contDiffAt_writtenInExtChartAt_pgl_smul_coe {n : WithTop ℕ∞}
   simpa only [h] using
     (contMDiffAt_pgl_smul (n := n) g (z : OnePoint 𝕜)).contDiffAt_writtenInExtChartAt
 
-/-- **Second jets in the inverted chart.** When `g • z₀ = p` is finite and nonzero, reading `g` in
-the inverted chart at `p` instead of the affine chart changes its second derivative at `z₀` from
-`w` to `2 v ^ 2 / p ^ 3 - w / p ^ 2`, where `v` is its derivative at `z₀`. -/
+/-- *Second jets in the inverted chart.* When $`g \cdot z_0 = p` is finite and nonzero, reading
+{lean}`g` in the inverted chart at {lean}`p` instead of the affine chart changes its second
+derivative at {lean}`z₀` from $`w` to $`2 v^2 / p^3 - w / p^2`, where $`v` is its derivative at
+{lean}`z₀`. -/
 theorem iteratedDeriv_two_invChart_pgl_smul_coe {g : PGL(2, 𝕜)} {z₀ p : 𝕜} (hp0 : p ≠ 0)
     (hp : g • (z₀ : OnePoint 𝕜) = p) :
     iteratedDeriv 2 (fun z : 𝕜 ↦ invChart (g • (z : OnePoint 𝕜))) z₀ =
@@ -407,19 +427,21 @@ theorem iteratedDeriv_two_invChart_pgl_smul_coe {g : PGL(2, 𝕜)} {z₀ p : �
   field_simp
   ring
 
-/-! ### The second-jet chart of `PSL(2, 𝕜)` -/
+/-! ### The second-jet chart of $`\operatorname{PSL}(2, \mathbb{k})` -/
 
 section Chart
 
 omit [ProperSpace 𝕜] in
-/-- An element of `PSL(2, 𝕜)` acts as its image in `PGL(2, 𝕜)`. -/
+/-- An element of $`\operatorname{PSL}(2, \mathbb{k})` acts as its image in
+$`\operatorname{PGL}(2, \mathbb{k})`. -/
 private theorem psl_smul_eq_toPGL_smul (g : PSL(2, 𝕜)) :
     (fun y : OnePoint 𝕜 ↦ g • y) = fun y ↦ ProjectiveSpecialLinearGroup.toPGL g • y :=
   funext fun y ↦ (ProjectiveSpecialLinearGroup.toPGL_smul g y).symm
 
-/-- The second jet at `0` of a Möbius transformation: the image of `0` read in the affine chart,
-and the derivative and second derivative at `0` read in the affine chart at `0` and the preferred
-chart at the image of `0`. It is the coordinate map of `OnePoint.pslSecondJetHomeomorph`. -/
+/-- The second jet at $`0` of a Möbius transformation: the image of $`0` read in the affine chart,
+and the derivative and second derivative at $`0` read in the affine chart at $`0` and the preferred
+chart at the image of $`0`. It is the coordinate map of {forward}`OnePoint.pslSecondJetHomeomorph`.
+-/
 private noncomputable def secondJet (g : PSL(2, 𝕜)) : 𝕜 × 𝕜ˣ × 𝕜 :=
   (affineChart (g • ((0 : 𝕜) : OnePoint 𝕜)),
     Units.mk0 (deriv (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜) fun y ↦ g • y) 0)
@@ -428,8 +450,9 @@ private noncomputable def secondJet (g : PSL(2, 𝕜)) : 𝕜 × 𝕜ˣ × 𝕜 
         exact deriv_writtenInExtChartAt_pgl_smul_coe_ne_zero _ 0),
     iteratedDeriv 2 (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜) fun y ↦ g • y) 0)
 
-/-- The second jet at `0` of an element of `PSL(2, 𝕜)` acting as an invertible matrix
-`!![a, b; c, d]` with `d ≠ 0` is `(b / d, (a d - b c) / d ^ 2, -2 c (a d - b c) / d ^ 3)`. -/
+/-- The second jet at $`0` of an element of $`\operatorname{PSL}(2, \mathbb{k})` acting as an
+invertible matrix {forward_lean}`!![a, b; c, d]` with $`d \ne 0` is
+$`(b / d, (a d - b c) / d^2, -2 c (a d - b c) / d^3)`. -/
 private theorem secondJet_of_forall_smul_eq {g : PSL(2, 𝕜)} {M : GL (Fin 2) 𝕜}
     (hM : ∀ y : OnePoint 𝕜, g • y = M • y) (hd : M 1 1 ≠ 0) :
     (secondJet g).1 = M 0 1 / M 1 1 ∧
@@ -444,8 +467,8 @@ private theorem secondJet_of_forall_smul_eq {g : PSL(2, 𝕜)} {M : GL (Fin 2) �
   · simp only [secondJet, hfun,
       GeneralLinearGroup.iteratedDeriv_two_writtenInExtChartAt_smul_coe M hz, mul_zero, zero_add]
 
-/-- The second jet at `0` of the class of `!![a, b; c, d]` in `SL(2, 𝕜)`, with `d ≠ 0`, is
-`(b / d, d⁻², -2 c / d ^ 3)`. -/
+/-- The second jet at $`0` of the class of {forward_lean}`!![a, b; c, d]` in
+$`\operatorname{SL}(2, \mathbb{k})`, with $`d \ne 0`, is $`(b / d, d^{-2}, -2 c / d^3)`. -/
 private theorem secondJet_mk {A : SL(2, 𝕜)} (hd : A 1 1 ≠ 0) :
     (secondJet (A : PSL(2, 𝕜))).1 = A 0 1 / A 1 1 ∧
       ((secondJet (A : PSL(2, 𝕜))).2.1 : 𝕜) = (A 1 1 ^ 2)⁻¹ ∧
@@ -453,8 +476,9 @@ private theorem secondJet_mk {A : SL(2, 𝕜)} (hd : A 1 1 ≠ 0) :
   simpa [one_div] using secondJet_of_forall_smul_eq (g := (A : PSL(2, 𝕜)))
     (M := (A : GL (Fin 2) 𝕜)) (fun y ↦ pslMk_smul A y) (by simpa using hd)
 
-/-- The coordinate map `OnePoint.secondJet` is continuous on the Möbius transformations sending
-`0` to a finite point: lifted to `SL(2, 𝕜)` it is a rational function of the matrix entries. -/
+/-- The coordinate map {name}`OnePoint.secondJet` is continuous on the Möbius transformations
+sending $`0` to a finite point: lifted to $`\operatorname{SL}(2, \mathbb{k})` it is a rational
+function of the matrix entries. -/
 private theorem continuousOn_secondJet :
     ContinuousOn (secondJet (𝕜 := 𝕜))
       {g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)} := by
@@ -483,8 +507,9 @@ private theorem continuousOn_secondJet :
       (pow_ne_zero 3 hA)).congr (hjet.mono fun _ h ↦ h.2.2.symm)
   exact h1.prodMk (h2.prodMk h3)
 
-/-- On the Möbius transformations sending `0` to a finite point, the second jet at `0` gives the
-coordinates `OnePoint.pglSecondJetEquiv` of the image in `PGL(2, 𝕜)`. -/
+/-- On the Möbius transformations sending $`0` to a finite point, the second jet at $`0` gives the
+coordinates {name}`OnePoint.pglSecondJetEquiv` of the image in $`\operatorname{PGL}(2, \mathbb{k})`.
+-/
 private theorem pglSecondJetEquiv_toPGL_eq_secondJet [NeZero (2 : 𝕜)] {g : PSL(2, 𝕜)}
     (hg : g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)) :
     pglSecondJetEquiv (ProjectiveSpecialLinearGroup.toPGL g) =
@@ -497,7 +522,7 @@ private theorem pglSecondJetEquiv_toPGL_eq_secondJet [NeZero (2 : 𝕜)] {g : PS
   · dsimp only [secondJet]
     rw [psl_smul_eq_toPGL_smul, pglSecondJetEquiv_apply]
 
-/-- On the Möbius transformations sending `0` to a finite point, the second jet at `0` determines
+/-- On the Möbius transformations sending $`0` to a finite point, the second jet at $`0` determines
 the transformation. -/
 private theorem secondJet_injOn [NeZero (2 : 𝕜)] :
     InjOn (secondJet (𝕜 := 𝕜))
@@ -506,15 +531,15 @@ private theorem secondJet_injOn [NeZero (2 : 𝕜)] :
     rw [pglSecondJetEquiv_toPGL_eq_secondJet hg, pglSecondJetEquiv_toPGL_eq_secondJet hh, hgh]
 
 omit [DecidableEq 𝕜] [ProperSpace 𝕜] in
-/-- The coefficient `c = -w / (2 v)` of the Möbius transformation with second jet `(p, v, w)`
-at `0`. -/
+/-- The coefficient $`c = -w / (2 v)` of the Möbius transformation with second jet $`(p, v, w)`
+at $`0`. -/
 private noncomputable def secondJetCoeff (x : 𝕜 × 𝕜ˣ × 𝕜) : 𝕜 :=
   -(x.2.2 * ((x.2.1⁻¹ : 𝕜ˣ) : 𝕜)) / 2
 
 omit [DecidableEq 𝕜] [ProperSpace 𝕜] in
-/-- The invertible matrix `!![v + p c, p; c, 1]`, with determinant `v`, of the Möbius
-transformation `z ↦ ((v + p c) z + p) / (c z + 1)` with second jet `x = (p, v, w)` at `0`, where
-`c = -w / (2 v)`. -/
+/-- The invertible matrix {forward_lean}`!![v + p * c, p; c, 1]`, with determinant $`v`, of the
+Möbius transformation $`z \mapsto ((v + p c) z + p) / (c z + 1)` with second jet $`x = (p, v, w)` at
+$`0`, where $`c = -w / (2 v)`. -/
 private noncomputable def secondJetGL (x : 𝕜 × 𝕜ˣ × 𝕜) : GL (Fin 2) 𝕜 :=
   GeneralLinearGroup.mkOfDetNeZero !![x.2.1 + x.1 * secondJetCoeff x, x.1; secondJetCoeff x, 1]
     (by simp [det_fin_two])
@@ -535,7 +560,7 @@ private theorem continuous_secondJetGL : Continuous (secondJetGL (𝕜 := 𝕜))
   refine Units.continuous_iff.2 ⟨hval, ?_⟩
   simpa only [Matrix.coe_units_inv] using hval.matrix_inv fun x ↦ (secondJetGL x).det_ne_zero
 
-/-- The second jet at `0` of the matrix `OnePoint.secondJetGL x` is `x`. -/
+/-- The second jet at $`0` of the matrix {lean}`OnePoint.secondJetGL x` is {lean}`x`. -/
 private theorem secondJet_of_forall_smul_eq_secondJetGL [NeZero (2 : 𝕜)] {g : PSL(2, 𝕜)}
     {x : 𝕜 × 𝕜ˣ × 𝕜} (hg : ∀ y : OnePoint 𝕜, g • y = secondJetGL x • y) : secondJet g = x := by
   have hv := x.2.1.ne_zero
@@ -552,7 +577,8 @@ private theorem secondJet_of_forall_smul_eq_secondJetGL [NeZero (2 : 𝕜)] {g :
 
 variable [IsAlgClosed 𝕜]
 
-/-- The element of `PSL(2, 𝕜)` with second jet `x` at `0`, acting as `OnePoint.secondJetGL x`. -/
+/-- The element of $`\operatorname{PSL}(2, \mathbb{k})` with second jet {lean}`x` at $`0`, acting as
+{lean}`OnePoint.secondJetGL x`. -/
 private noncomputable def secondJetInv (x : 𝕜 × 𝕜ˣ × 𝕜) : PSL(2, 𝕜) :=
   (GeneralLinearGroup.exists_psl_forall_smul_eq_smul (secondJetGL x)).choose
 
@@ -573,13 +599,15 @@ private theorem continuous_secondJetInv : Continuous (secondJetInv (𝕜 := 𝕜
 
 variable [NeZero (2 : 𝕜)]
 
-/-- **The second-jet chart of `PSL(2, 𝕜)`.** Over an algebraically closed proper normed field of
-characteristic other than two, such as `ℂ`, the Möbius transformations `g` sending `0` to a finite
-point form an open subset of `PSL(2, 𝕜)` (`OnePoint.isOpen_setOf_psl_smul_ne_infty`), and
-`g ↦ (g • 0, g'(0), g''(0))` is a homeomorphism from it onto `𝕜 × 𝕜ˣ × 𝕜`. The derivatives are
-read in the affine charts at `0` and at `g • 0`. This is the topological form of the second-jet
-coordinates `OnePoint.pglSecondJetEquiv`, on the part of the group where the affine chart at the
-target applies. -/
+/-- *The second-jet chart of $`\operatorname{PSL}(2, \mathbb{k})`.* Over an algebraically closed
+proper normed field of characteristic other than two, such as $`\mathbb{C}`, the Möbius
+transformations $`g` sending $`0` to a finite point form an open subset of
+$`\operatorname{PSL}(2, \mathbb{k})` ({name}`OnePoint.isOpen_setOf_psl_smul_ne_infty`), and
+$`g \mapsto (g \cdot 0, g'(0), g''(0))` is a homeomorphism from it onto
+$`\mathbb{k} \times \mathbb{k}^x \times \mathbb{k}`. The derivatives are read in the affine charts
+at $`0` and at $`g \cdot 0`. This is the topological form of the second-jet coordinates
+{name}`OnePoint.pglSecondJetEquiv`, on the part of the group where the affine chart at the target
+applies. -/
 noncomputable def pslSecondJetHomeomorph :
     ↥{g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)} ≃ₜ 𝕜 × 𝕜ˣ × 𝕜 where
   toFun g := secondJet g
@@ -595,15 +623,16 @@ private theorem pslSecondJetHomeomorph_apply
     pslSecondJetHomeomorph g = secondJet (g : PSL(2, 𝕜)) :=
   (rfl)
 
-/-- The first coordinate of `OnePoint.pslSecondJetHomeomorph g` is the image of `0` under `g`. -/
+/-- The first coordinate of {lean}`OnePoint.pslSecondJetHomeomorph g` is the image of $`0` under
+{lean}`g`. -/
 @[simp]
 theorem coe_fst_pslSecondJetHomeomorph
     (g : ↥{g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)}) :
     ((pslSecondJetHomeomorph g).1 : OnePoint 𝕜) = (g : PSL(2, 𝕜)) • ((0 : 𝕜) : OnePoint 𝕜) :=
   coe_affineChart_of_ne_infty g.property
 
-/-- The second coordinate of `OnePoint.pslSecondJetHomeomorph g` is the derivative of `g` at `0`,
-read in the affine charts at `0` and at `g • 0`. -/
+/-- The second coordinate of {lean}`OnePoint.pslSecondJetHomeomorph g` is the derivative of
+{lean}`g` at $`0`, read in the affine charts at $`0` and at $`g \cdot 0`. -/
 theorem coe_fst_snd_pslSecondJetHomeomorph
     (g : ↥{g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)}) :
     ((pslSecondJetHomeomorph g).2.1 : 𝕜) =
@@ -611,8 +640,8 @@ theorem coe_fst_snd_pslSecondJetHomeomorph
         fun y ↦ (g : PSL(2, 𝕜)) • y) 0 :=
   (rfl)
 
-/-- The third coordinate of `OnePoint.pslSecondJetHomeomorph g` is the second derivative of `g` at
-`0`, read in the affine charts at `0` and at `g • 0`. -/
+/-- The third coordinate of {lean}`OnePoint.pslSecondJetHomeomorph g` is the second derivative of
+{lean}`g` at $`0`, read in the affine charts at $`0` and at $`g \cdot 0`. -/
 theorem snd_snd_pslSecondJetHomeomorph
     (g : ↥{g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)}) :
     (pslSecondJetHomeomorph g).2.2 =
@@ -620,27 +649,29 @@ theorem snd_snd_pslSecondJetHomeomorph
         fun y ↦ (g : PSL(2, 𝕜)) • y) 0 :=
   (rfl)
 
-/-- The Möbius transformation with second jet `x = (p, v, w)` at `0` sends `0` to `p`. -/
+/-- The Möbius transformation with second jet $`x = (p, v, w)` at $`0` sends $`0` to $`p`. -/
 @[simp]
 theorem pslSecondJetHomeomorph_symm_smul_zero (x : 𝕜 × 𝕜ˣ × 𝕜) :
     (pslSecondJetHomeomorph.symm x : PSL(2, 𝕜)) • ((0 : 𝕜) : OnePoint 𝕜) = x.1 := by
   rw [← coe_fst_pslSecondJetHomeomorph, Homeomorph.apply_symm_apply]
 
-/-- The Möbius transformation with second jet `x = (p, v, w)` at `0` has derivative `v` at `0`. -/
+/-- The Möbius transformation with second jet $`x = (p, v, w)` at $`0` has derivative $`v` at $`0`.
+-/
 theorem deriv_writtenInExtChartAt_pslSecondJetHomeomorph_symm (x : 𝕜 × 𝕜ˣ × 𝕜) :
     deriv (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜)
       fun y ↦ (pslSecondJetHomeomorph.symm x : PSL(2, 𝕜)) • y) 0 = x.2.1 := by
   rw [← coe_fst_snd_pslSecondJetHomeomorph, Homeomorph.apply_symm_apply]
 
-/-- The Möbius transformation with second jet `x = (p, v, w)` at `0` has second derivative `w` at
-`0`. -/
+/-- The Möbius transformation with second jet $`x = (p, v, w)` at $`0` has second derivative $`w` at
+$`0`. -/
 theorem iteratedDeriv_two_writtenInExtChartAt_pslSecondJetHomeomorph_symm (x : 𝕜 × 𝕜ˣ × 𝕜) :
     iteratedDeriv 2 (writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜)
       fun y ↦ (pslSecondJetHomeomorph.symm x : PSL(2, 𝕜)) • y) 0 = x.2.2 := by
   rw [← snd_snd_pslSecondJetHomeomorph, Homeomorph.apply_symm_apply]
 
-/-- **The second-jet chart in matrix entries.** The class of `!![a, b; c, d]` in `SL(2, 𝕜)`, with
-`d ≠ 0`, has second-jet coordinates `(b / d, d⁻², -2 c / d ^ 3)`. -/
+/-- *The second-jet chart in matrix entries.* The class of {forward_lean}`!![a, b; c, d]` in
+$`\operatorname{SL}(2, \mathbb{k})`, with $`d \ne 0`, has second-jet coordinates
+$`(b / d, d^{-2}, -2 c / d^3)`. -/
 theorem pslSecondJetHomeomorph_mk (A : SL(2, 𝕜))
     (hA : (A : PSL(2, 𝕜)) • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)) :
     pslSecondJetHomeomorph ⟨(A : PSL(2, 𝕜)), hA⟩ =
@@ -653,8 +684,8 @@ theorem pslSecondJetHomeomorph_mk (A : SL(2, 𝕜))
   rw [pslSecondJetHomeomorph_apply]
   exact Prod.ext h1 (Prod.ext (Units.ext (by rw [h2, Units.val_mk0])) h3)
 
-/-- **Second jets of transformations fixing `∞`.** A Möbius transformation sending `0` to a finite
-point and fixing `∞` is affine, so its second derivative at `0` vanishes. -/
+/-- *Second jets of transformations fixing $`\infty`.* A Möbius transformation sending $`0` to a
+finite point and fixing $`\infty` is affine, so its second derivative at $`0` vanishes. -/
 theorem snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_infty
     (g : ↥{g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)})
     (hg : (g : PSL(2, 𝕜)) • (∞ : OnePoint 𝕜) = (∞ : OnePoint 𝕜)) :
@@ -665,10 +696,11 @@ theorem snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_infty
     rw [ProjectiveSpecialLinearGroup.mk_smul_infty_eq_infty_iff] at hg
     simp [pslSecondJetHomeomorph_mk A hg0, hg]
 
-/-- **The second derivative from the first jet and the image of `∞`.** If a Möbius transformation
-sends `0` to the finite point `p`, with derivative `v` there, and `∞` to the finite point `q`, then
-its second derivative at `0` is `2 v ^ 2 / (p - q)`. For the class of `!![a, b; c, d]` with `d ≠ 0`
-and `c ≠ 0`, this is `-2 c / d ^ 3 = 2 d⁻⁴ / (b / d - a / c)`, since `a d - b c = 1`. -/
+/-- *The second derivative from the first jet and the image of $`\infty`.* If a Möbius
+transformation sends $`0` to the finite point $`p`, with derivative $`v` there, and $`\infty` to the
+finite point {lean}`q`, then its second derivative at $`0` is $`2 v^2 / (p - q)`. For the class of
+{forward_lean}`!![a, b; c, d]` with $`d \ne 0` and $`c \ne 0`, this is
+$`-2 c / d^3 = 2 d^{-4} / (b / d - a / c)`, since $`a d - b c = 1`. -/
 theorem snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_coe
     (g : ↥{g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)}) {q : 𝕜}
     (hq : (g : PSL(2, 𝕜)) • (∞ : OnePoint 𝕜) = q) :
@@ -691,8 +723,8 @@ theorem snd_snd_pslSecondJetHomeomorph_of_smul_infty_eq_coe
     rw [hsub]
     field_simp
 
-/-- The second-jet coordinates of `OnePoint.pslSecondJetHomeomorph` are those of
-`OnePoint.pglSecondJetEquiv`, for the image in `PGL(2, 𝕜)`. -/
+/-- The second-jet coordinates of {name}`OnePoint.pslSecondJetHomeomorph` are those of
+{name}`OnePoint.pglSecondJetEquiv`, for the image in $`\operatorname{PGL}(2, \mathbb{k})`. -/
 theorem pglSecondJetEquiv_toPGL
     (g : ↥{g : PSL(2, 𝕜) | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ (∞ : OnePoint 𝕜)}) :
     pglSecondJetEquiv (ProjectiveSpecialLinearGroup.toPGL (g : PSL(2, 𝕜))) =

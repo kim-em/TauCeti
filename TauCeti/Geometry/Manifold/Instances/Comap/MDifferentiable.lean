@@ -8,23 +8,26 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Comap.Basic
 public import TauCeti.Geometry.Manifold.Immersion.Basic
 public import Mathlib.Topology.Homotopy.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentiable maps through a local homeomorphism
 
-Charts pulled back along a local homeomorphism `p : M → B` identify the differentiable structure
-of `M` with that of `B`. A map into `M` is differentiable for the pulled-back charts exactly when
-it is continuous and its composite with `p` is differentiable; the same cancellation property
-holds for covering maps at the level of differentiable lifts. The results are stated for arbitrary
-models over a normed field; in the complex case `MDifferentiable` is holomorphy. They therefore
-apply to real, complex and other analytic structures.
+Charts pulled back along a local homeomorphism $`p : M \to B` identify the differentiable structure
+of $`M` with that of $`B`. A map into $`M` is differentiable for the pulled-back charts exactly when
+it is continuous and its composite with $`p` is differentiable; the same cancellation property holds
+for covering maps at the level of differentiable lifts. The results are stated for arbitrary models
+over a normed field; in the complex case {name}`MDifferentiable` is holomorphy. They therefore apply
+to real, complex and other analytic structures.
 
 ## Main results
 
-* `IsLocalHomeomorph.mdifferentiableAt_chartedSpaceComap_iff`: pointwise differentiability
+* {forward}`IsLocalHomeomorph.mdifferentiableAt_chartedSpaceComap_iff`: pointwise differentiability
   cancellation for maps into the source of a local homeomorphism.
-* `IsLocalHomeomorph.mdifferentiable_chartedSpaceComap_iff`: global form.
-* `IsCoveringMap.existsUnique_mdifferentiable_lifts`: a differentiable map from a simply
+* {forward}`IsLocalHomeomorph.mdifferentiable_chartedSpaceComap_iff`: global form.
+* {forward}`IsCoveringMap.existsUnique_mdifferentiable_lifts`: a differentiable map from a simply
   connected, locally path-connected charted space lifts differentiably through any covering map.
 -/
 

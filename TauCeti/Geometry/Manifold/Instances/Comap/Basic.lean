@@ -6,46 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts pulled back along a local homeomorphism
 
-Let `p : M → B` be a local homeomorphism onto a charted space `B`. Each point `x : M` has an open
-neighbourhood that `p` maps homeomorphically onto an open subset of `B`; following this
-homeomorphism by the preferred chart of `B` at `p x` gives a chart of `M` at `x`. These charts form
-the pulled-back charted-space structure `IsLocalHomeomorph.chartedSpaceComap`. Every chart of `M`
-reads a point `y` as the chart of `B` at `p x` reads `p y`.
+Let $`p : M \to B` be a local homeomorphism onto a charted space $`B`. Each point $`x : M` has an
+open neighbourhood that $`p` maps homeomorphically onto an open subset of $`B`; following this
+homeomorphism by the preferred chart of $`B` at $`p(x)` gives a chart of $`M` at $`x`. These charts
+form the pulled-back charted-space structure {forward}`IsLocalHomeomorph.chartedSpaceComap`. Every
+chart of $`M` reads a point $`y` as the chart of $`B` at $`p(x)` reads $`p(y)`.
 
 This is how a covering space of a manifold, such as the universal cover, receives its atlas. Mathlib
 pushes charts forward along a surjective local homeomorphism
-(`IsLocalHomeomorph.chartedSpaceOfRightInverse`); this file supplies the dual construction.
+({name}`IsLocalHomeomorph.chartedSpaceOfRightInverse`); this file supplies the dual construction.
 
-The transition maps of the pulled-back atlas are restrictions of transition maps of `B`, so the
-pulled-back charts form a `C^n` manifold whenever `B` is one, and `p` is then a `C^n` local
-diffeomorphism. A map into `M` is `C^n` exactly when it is continuous and its composite with `p` is
-`C^n`: in the pulled-back charts the two composites have the same coordinate expression.
-Conversely, any `C^n` manifold structure on `M` for which `p` is a `C^n` local diffeomorphism is
-compatible with the pulled-back charts, since a continuous map into `M` is `C^n` whenever its
-composite with a `C^n` local diffeomorphism is.
+The transition maps of the pulled-back atlas are restrictions of transition maps of $`B`, so the
+pulled-back charts form a $`C^n` manifold whenever $`B` is one, and $`p` is then a $`C^n` local
+diffeomorphism. A map into $`M` is $`C^n` exactly when it is continuous and its composite with $`p`
+is $`C^n`: in the pulled-back charts the two composites have the same coordinate expression.
+Conversely, any $`C^n` manifold structure on $`M` for which $`p` is a $`C^n` local diffeomorphism is
+compatible with the pulled-back charts, since a continuous map into $`M` is $`C^n` whenever its
+composite with a $`C^n` local diffeomorphism is.
 
 ## Main definitions
 
-* `IsLocalHomeomorph.chartedSpaceComap`: the charts of `B` pulled back along `p`.
+* {forward}`IsLocalHomeomorph.chartedSpaceComap`: the charts of $`B` pulled back along $`p`.
 
 ## Main results
 
-* `IsLocalHomeomorph.isManifold_chartedSpaceComap`: the pulled-back charts of a `C^n` manifold form
-  a `C^n` manifold.
-* `IsLocalHomeomorph.contMDiff_chartedSpaceComap_iff`: a map into `M` is `C^n` if and only if it is
-  continuous and its composite with `p` is `C^n`; also in `Within`, `At` and `On` forms.
-* `IsLocalHomeomorph.isLocalDiffeomorph_chartedSpaceComap`: `p` is a `C^n` local diffeomorphism
-  for the pulled-back charts.
-* `IsLocalHomeomorph.compatible_chartedSpaceComap`: any `C^n` manifold structure on `M` for which
-  `p` is a `C^n` local diffeomorphism is compatible with the pulled-back charts.
+* {forward}`IsLocalHomeomorph.isManifold_chartedSpaceComap`: the pulled-back charts of a $`C^n`
+  manifold form a $`C^n` manifold.
+* {forward}`IsLocalHomeomorph.contMDiff_chartedSpaceComap_iff`: a map into $`M` is $`C^n` if and
+  only if it is continuous and its composite with $`p` is $`C^n`; also in the forms
+  {forward}`IsLocalHomeomorph.contMDiffWithinAt_chartedSpaceComap_iff`,
+  {forward}`IsLocalHomeomorph.contMDiffAt_chartedSpaceComap_iff` and
+  {forward}`IsLocalHomeomorph.contMDiffOn_chartedSpaceComap_iff`.
+* {forward}`IsLocalHomeomorph.isLocalDiffeomorph_chartedSpaceComap`: $`p` is a $`C^n` local
+  diffeomorphism for the pulled-back charts.
+* {forward}`IsLocalHomeomorph.compatible_chartedSpaceComap`: any $`C^n` manifold structure on $`M`
+  for which $`p` is a $`C^n` local diffeomorphism is compatible with the pulled-back charts.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 4, "Smooth Covering Maps".
 -/
 
@@ -64,9 +70,9 @@ namespace IsLocalHomeomorph
 variable {M : Type*} [TopologicalSpace M] {B : Type*} [TopologicalSpace B] [ChartedSpace H B]
   {p : M → B} (hp : IsLocalHomeomorph p)
 
-/-- The charted-space structure on the source of a local homeomorphism `p : M → B` pulled back
-from `B`: the chart at `x` is the local inverse of `p` at `x`, inverted, followed by the chart of
-`B` at `p x`. -/
+/-- The charted-space structure on the source of a local homeomorphism $`p : M \to B` pulled back
+from {lean}`B`: the chart at $`x` is the local inverse of {lean}`p` at $`x`, inverted, followed by
+the chart of {lean}`B` at $`p(x)`. -/
 @[instance_reducible]
 noncomputable def chartedSpaceComap : ChartedSpace H M where
   atlas := range fun x : M ↦ (hp.localInverseAt x).symm.trans (chartAt H (p x))
@@ -74,29 +80,30 @@ noncomputable def chartedSpaceComap : ChartedSpace H M where
   mem_chart_source x := by simp
   chart_mem_atlas x := mem_range_self x
 
-/-- The pulled-back chart at `x` is the local inverse of `p` at `x`, inverted, followed by the
-chart of `B` at `p x`. -/
+/-- The pulled-back chart at {lean}`x` is the local inverse of {lean}`p` at {lean}`x`, inverted,
+followed by the chart of {lean}`B` at {lean}`p x`. -/
 theorem chartAt_chartedSpaceComap (x : M) :
     letI := hp.chartedSpaceComap (H := H)
     chartAt H x = (hp.localInverseAt x).symm.trans (chartAt H (p x)) :=
   (rfl)
 
-/-- The pulled-back chart at `x` reads `y` as the chart of `B` at `p x` reads `p y`. -/
+/-- The pulled-back chart at {lean}`x` reads {lean}`y` as the chart of {lean}`B` at {lean}`p x`
+reads {lean}`p y`. -/
 @[simp]
 theorem chartAt_chartedSpaceComap_apply (x y : M) :
     letI := hp.chartedSpaceComap (H := H)
     chartAt H x y = chartAt H (p x) (p y) := by
   simp [chartAt_chartedSpaceComap]
 
-/-- The pulled-back extended chart at `x` reads `y` as the extended chart of `B` at `p x` reads
-`p y`. -/
+/-- The pulled-back extended chart at {lean}`x` reads {lean}`y` as the extended chart of {lean}`B`
+at {lean}`p x` reads {lean}`p y`. -/
 theorem extChartAt_chartedSpaceComap_apply (x y : M) :
     letI := hp.chartedSpaceComap (H := H)
     extChartAt I x y = extChartAt I (p x) (p y) := by
   let := hp.chartedSpaceComap (H := H)
   simp only [extChartAt_coe, Function.comp_apply, hp.chartAt_chartedSpaceComap_apply]
 
-/-- The charts of a `C^n` manifold pulled back along a local homeomorphism form a `C^n` manifold:
+/-- The charts of a $`C^n` manifold pulled back along a local homeomorphism form a $`C^n` manifold:
 their transition maps are restrictions of transition maps of the base. -/
 theorem isManifold_chartedSpaceComap [IsManifold I n B] :
     letI := hp.chartedSpaceComap (H := H)
@@ -118,9 +125,9 @@ section ContMDiff
 
 variable {f : N → M} {s : Set N} {z : N}
 
-/-- A map into the source of a local homeomorphism `p` is `C^n` within `s` at `z` for the
-pulled-back charts if and only if it is continuous within `s` at `z` and its composite with `p` is
-`C^n` within `s` at `z`. -/
+/-- A map into the source of a local homeomorphism {lean}`p` is $`C^n` within {lean}`s` at {lean}`z`
+for the pulled-back charts if and only if it is continuous within {lean}`s` at {lean}`z` and its
+composite with {lean}`p` is $`C^n` within {lean}`s` at {lean}`z`. -/
 theorem contMDiffWithinAt_chartedSpaceComap_iff :
     letI := hp.chartedSpaceComap (H := H)
     ContMDiffWithinAt I' I n f s z ↔ ContinuousWithinAt f s z ∧ ContMDiffWithinAt I' I n (p ∘ f) s z
@@ -134,24 +141,26 @@ theorem contMDiffWithinAt_chartedSpaceComap_iff :
   exact ⟨fun h ↦ ⟨h.1, hp.continuous.continuousAt.comp_continuousWithinAt h.1, h.2⟩,
     fun h ↦ ⟨h.1, h.2.2⟩⟩
 
-/-- A map into the source of a local homeomorphism `p` is `C^n` at `z` for the pulled-back charts
-if and only if it is continuous at `z` and its composite with `p` is `C^n` at `z`. -/
+/-- A map into the source of a local homeomorphism {lean}`p` is $`C^n` at {lean}`z` for the
+pulled-back charts if and only if it is continuous at {lean}`z` and its composite with {lean}`p` is
+$`C^n` at {lean}`z`. -/
 theorem contMDiffAt_chartedSpaceComap_iff :
     letI := hp.chartedSpaceComap (H := H)
     ContMDiffAt I' I n f z ↔ ContinuousAt f z ∧ ContMDiffAt I' I n (p ∘ f) z := by
   simpa only [← contMDiffWithinAt_univ, continuousWithinAt_univ] using
     hp.contMDiffWithinAt_chartedSpaceComap_iff (I := I) (I' := I') (n := n) (f := f) (s := univ)
 
-/-- A map into the source of a local homeomorphism `p` is `C^n` on `s` for the pulled-back charts
-if and only if it is continuous on `s` and its composite with `p` is `C^n` on `s`. -/
+/-- A map into the source of a local homeomorphism {lean}`p` is $`C^n` on {lean}`s` for the
+pulled-back charts if and only if it is continuous on {lean}`s` and its composite with {lean}`p` is
+$`C^n` on {lean}`s`. -/
 theorem contMDiffOn_chartedSpaceComap_iff :
     letI := hp.chartedSpaceComap (H := H)
     ContMDiffOn I' I n f s ↔ ContinuousOn f s ∧ ContMDiffOn I' I n (p ∘ f) s := by
   let := hp.chartedSpaceComap (H := H)
   simp only [ContMDiffOn, ContinuousOn, hp.contMDiffWithinAt_chartedSpaceComap_iff, ← forall₂_and]
 
-/-- A map into the source of a local homeomorphism `p` is `C^n` for the pulled-back charts if and
-only if it is continuous and its composite with `p` is `C^n`. -/
+/-- A map into the source of a local homeomorphism {lean}`p` is $`C^n` for the pulled-back charts if
+and only if it is continuous and its composite with {lean}`p` is $`C^n`. -/
 theorem contMDiff_chartedSpaceComap_iff :
     letI := hp.chartedSpaceComap (H := H)
     ContMDiff I' I n f ↔ Continuous f ∧ ContMDiff I' I n (p ∘ f) := by
@@ -161,14 +170,14 @@ theorem contMDiff_chartedSpaceComap_iff :
 
 end ContMDiff
 
-/-- A local homeomorphism is `C^n` for the charts it pulls back. -/
+/-- A local homeomorphism is $`C^n` for the charts it pulls back. -/
 theorem contMDiff_chartedSpaceComap :
     letI := hp.chartedSpaceComap (H := H)
     ContMDiff I I n p := by
   let := hp.chartedSpaceComap (H := H)
   exact (hp.contMDiff_chartedSpaceComap_iff.1 (contMDiff_id (I := I) (n := n))).2
 
-/-- A local homeomorphism onto a `C^n` manifold is a `C^n` local diffeomorphism for the charts it
+/-- A local homeomorphism onto a $`C^n` manifold is a $`C^n` local diffeomorphism for the charts it
 pulls back. -/
 theorem isLocalDiffeomorph_chartedSpaceComap :
     letI := hp.chartedSpaceComap (H := H)
@@ -188,9 +197,10 @@ theorem isLocalDiffeomorph_chartedSpaceComap :
       contMDiffOn_invFun := hL }
   exact Φ.isLocalDiffeomorphAt I I n hp.self_mem_localInverseAt_target
 
-/-- Any `C^n` manifold structure on the source of a local homeomorphism `p` onto a `C^n` manifold,
-for which `p` is a `C^n` local diffeomorphism, is compatible with the charts pulled back along `p`.
-So the pulled-back structure is the only such structure, up to equivalence of atlases. -/
+/-- Any $`C^n` manifold structure on the source of a local homeomorphism {lean}`p` onto a $`C^n`
+manifold, for which {lean}`p` is a $`C^n` local diffeomorphism, is compatible with the charts pulled
+back along {lean}`p`. So the pulled-back structure is the only such structure, up to equivalence of
+atlases. -/
 theorem compatible_chartedSpaceComap [IsManifold I n B] [c : ChartedSpace H M] [IsManifold I n M]
     (hpc : IsLocalDiffeomorph I I n p) :
     ∀ e ∈ c.atlas, ∀ e' ∈ (hp.chartedSpaceComap (H := H)).atlas,

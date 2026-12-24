@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary and interior of a closed interval
 
-For `a < b`, a point of the manifold `[a, b]` is a boundary point exactly when it is one of the
-two endpoints (`TauCeti.Icc_isBoundaryPoint_iff`), and an interior point exactly when it lies
-strictly between them (`TauCeti.Icc_isInteriorPoint_iff`). A point of a rectangle
-`[a, b] × [c, d]` is a boundary point exactly when one of its coordinates is an endpoint
-(`TauCeti.mem_boundary_Icc_prod_iff`).
+For $`a < b`, a point of the manifold $`[a, b]` is a boundary point exactly when it is one of the
+two endpoints ({forward}`TauCeti.Icc_isBoundaryPoint_iff`), and an interior point exactly when it
+lies strictly between them ({forward}`TauCeti.Icc_isInteriorPoint_iff`). A point of a rectangle
+$`[a, b] \times [c, d]` is a boundary point exactly when one of its coordinates is an endpoint
+({forward}`TauCeti.mem_boundary_Icc_prod_iff`).
 
-Boundary constructions on an `(n + 1)`-dimensional manifold, such as boundary defining functions,
-specialize at `n = 0` to the model `𝓡∂ (0 + 1)`. Mathlib's interval charts are stated for the model
-`𝓡∂ 1`, which instance search does not identify with `𝓡∂ (0 + 1)`, so this file also provides the
-same charts and manifold structure at the model dimension `0 + 1`
-(`TauCeti.instChartedSpaceIccZeroAddOne`, `TauCeti.instIsManifoldIccZeroAddOne`). For these charts
-the manifold boundary of the unit interval is `{0, 1}` (`TauCeti.boundary_unitInterval`).
+Boundary constructions on an $`(n + 1)`-dimensional manifold, such as boundary defining functions,
+specialize at $`n = 0` to the model $`\mathcal{R}\partial (0 + 1)`. Mathlib's interval charts are
+stated for the model $`\mathcal{R}\partial 1`, which instance search does not identify with
+$`\mathcal{R}\partial (0 + 1)`, so this file also provides the same charts and manifold structure at
+the model dimension $`0 + 1` ({forward}`TauCeti.instChartedSpaceIccZeroAddOne`,
+{forward}`TauCeti.instIsManifoldIccZeroAddOne`). For these charts the manifold boundary of the unit
+interval is {lean}`({0, 1} : Set unitInterval)` ({forward}`TauCeti.boundary_unitInterval`).
 
-The manifold boundary of a rectangle `[a, b] × [c, d]`, the union of its four sides, is connected
-(`TauCeti.isConnected_boundary_Icc_prod`): consecutive sides meet at the corners.
+The manifold boundary of a rectangle $`[a, b] \times [c, d]`, the union of its four sides, is
+connected ({forward}`TauCeti.isConnected_boundary_Icc_prod`): consecutive sides meet at the corners.
 -/
 
 public section
@@ -38,28 +42,29 @@ namespace TauCeti
 
 variable {a b : ℝ} [Fact (a < b)]
 
-/-- The interval charts of `[a, b]`, with the model dimension written as the successor `0 + 1`
-used by boundary constructions on `(n + 1)`-dimensional manifolds. -/
+/-- The interval charts of $`[a, b]`, with the model dimension written as the successor $`0 + 1`
+used by boundary constructions on $`(n + 1)`-dimensional manifolds. -/
 instance instChartedSpaceIccZeroAddOne : ChartedSpace (EuclideanHalfSpace (0 + 1)) (Icc a b) :=
   instIccChartedSpace a b
 
-/-- The interval `[a, b]` is an analytic manifold for the charts
-`instChartedSpaceIccZeroAddOne`. -/
+/-- The interval $`[a, b]` is an analytic manifold for the charts
+{name}`instChartedSpaceIccZeroAddOne`. -/
 instance instIsManifoldIccZeroAddOne {k : ℕ∞ω} : IsManifold (𝓡∂ (0 + 1)) k (Icc a b) :=
   instIsManifoldIcc a b
 
-/-- The manifold boundary of the unit interval `[0, 1]`, for its interval charts at the model
-dimension `0 + 1` (`TauCeti.instChartedSpaceIccZeroAddOne`), is `{0, 1}`. -/
+/-- The manifold boundary of the unit interval $`[0, 1]`, for its interval charts at the model
+dimension $`0 + 1` ({name}`TauCeti.instChartedSpaceIccZeroAddOne`), is
+{lean}`({0, 1} : Set unitInterval)`. -/
 theorem boundary_unitInterval : (𝓡∂ (0 + 1)).boundary unitInterval = {0, 1} :=
   boundary_Icc
 
-/-- A point of `[a, b]` is a manifold boundary point exactly when it is one of the endpoints. -/
+/-- A point of $`[a, b]` is a manifold boundary point exactly when it is one of the endpoints. -/
 @[simp]
 theorem Icc_isBoundaryPoint_iff (x : Icc a b) :
     (𝓡∂ 1).IsBoundaryPoint x ↔ (x : ℝ) = a ∨ (x : ℝ) = b :=
   (Set.ext_iff.1 boundary_Icc x).trans <| by simp [Subtype.ext_iff]
 
-/-- A point of `[a, b]` is a manifold interior point exactly when it lies strictly between the
+/-- A point of $`[a, b]` is a manifold interior point exactly when it lies strictly between the
 endpoints. -/
 @[simp]
 theorem Icc_isInteriorPoint_iff (x : Icc a b) :
@@ -72,8 +77,8 @@ theorem Icc_isInteriorPoint_iff (x : Icc a b) :
     exact ⟨ha.lt_of_ne' h.1, hb.lt_of_ne h.2⟩
   · rintro ⟨ha', hb'⟩ (h | h) <;> linarith
 
-/-- A point of a rectangle `[a, b] × [c, d]` lies on its manifold boundary exactly when one of its
-coordinates is an endpoint of its interval. -/
+/-- A point of a rectangle $`[a, b] \times [c, d]` lies on its manifold boundary exactly when one of
+its coordinates is an endpoint of its interval. -/
 theorem mem_boundary_Icc_prod_iff {c d : ℝ} [Fact (c < d)] (p : Icc a b × Icc c d) :
     p ∈ ((𝓡∂ 1).prod (𝓡∂ 1)).boundary (Icc a b × Icc c d) ↔
       (p.1 : ℝ) = a ∨ (p.1 : ℝ) = b ∨ (p.2 : ℝ) = c ∨ (p.2 : ℝ) = d := by
@@ -82,7 +87,7 @@ theorem mem_boundary_Icc_prod_iff {c d : ℝ} [Fact (c < d)] (p : Icc a b × Icc
     true_and, and_true, Subtype.ext_iff, Set.Icc.coe_bot, Set.Icc.coe_top]
   tauto
 
-/-- The manifold boundary of a rectangle `[a, b] × [c, d]`, the union of its four sides, is
+/-- The manifold boundary of a rectangle $`[a, b] \times [c, d]`, the union of its four sides, is
 connected. -/
 theorem isConnected_boundary_Icc_prod {c d : ℝ} [Fact (c < d)] :
     IsConnected (((𝓡∂ 1).prod (𝓡∂ 1)).boundary (Icc a b × Icc c d)) := by

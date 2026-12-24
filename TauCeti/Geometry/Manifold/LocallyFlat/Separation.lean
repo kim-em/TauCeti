@@ -9,79 +9,84 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.TwoSided
 import TauCeti.Topology.Connected.Basic
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Topology.Frontier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separating locally bicollared embeddings are two-sided
 
-A locally bicollared map `f : N → M` (`TauCeti.IsLocallyBicollared`) has a bicollar near each
-point of `N`, but the two sides of these local bicollars need not fit together: the core circle
-of an open Möbius band is locally bicollared and not bicollared. Brown's bicollaring theorem
-(`TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`) assembles the local bicollars once
-their sides are chosen consistently, with positive side in a fixed open set `A` and negative side
-in a disjoint open set `B`.
+A locally bicollared map $`f : N \to M` ({name}`TauCeti.IsLocallyBicollared`) has a bicollar near
+each point of $`N`, but the two sides of these local bicollars need not fit together: the core
+circle of an open Möbius band is locally bicollared and not bicollared. Brown's bicollaring theorem
+({name}`TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`) assembles the local bicollars once
+their sides are chosen consistently, with positive side in a fixed open set $`A` and negative side
+in a disjoint open set $`B`.
 
-This file shows that such a consistent choice exists as soon as the image of `f` separates `M`.
-Let `f` be a locally bicollared embedding of a preconnected, locally connected space `N` into a
-preconnected space `M`, and write the complement of its image as the union of two disjoint
-nonempty open sets `A` and `B`. Then every point of the image lies in the closure of both `A` and
-`B` (`TauCeti.IsLocallyBicollared.range_subset_closure`). Near any point, a local bicollar over
-a preconnected neighbourhood has preconnected sides that miss the image, so each side lies in `A`
-or in `B`; they cannot lie on the same side, because the image is in the closure of both. So `f`
-is locally bicollared with sides `A` and `B`
-(`TauCeti.IsLocallyBicollared.isLocallyBicollaredWithSides`).
+This file shows that such a consistent choice exists as soon as the image of $`f` separates $`M`.
+Let $`f` be a locally bicollared embedding of a preconnected, locally connected space $`N` into a
+preconnected space $`M`, and write the complement of its image as the union of two disjoint nonempty
+open sets $`A` and $`B`. Then every point of the image lies in the closure of both $`A` and $`B`
+({forward}`TauCeti.IsLocallyBicollared.range_subset_closure`). Near any point, a local bicollar over
+a preconnected neighbourhood has preconnected sides that miss the image, so each side lies in $`A`
+or in $`B`; they cannot lie on the same side, because the image is in the closure of both. So $`f`
+is locally bicollared with sides $`A` and $`B`
+({forward}`TauCeti.IsLocallyBicollared.isLocallyBicollaredWithSides`).
 
 For a compact domain and a Hausdorff target, Brown's theorem then gives a global bicollar
-(`TauCeti.IsLocallyBicollared.exists_isBicollar`). In particular a locally bicollared injective
-map from a compact, connected, locally connected space into a connected Hausdorff space is
+({forward}`TauCeti.IsLocallyBicollared.exists_isBicollar`). In particular a locally bicollared
+injective map from a compact, connected, locally connected space into a connected Hausdorff space is
 bicollared as soon as the complement of its image is disconnected
-(`TauCeti.IsLocallyBicollared.isBicollared_of_not_isPreconnected_compl_range`). This is how
-Brown deduces that a locally flat `(n - 1)`-sphere in the `n`-sphere is bicollared, for `n ≥ 2`,
-from the Jordan–Brouwer separation theorem.
+({forward}`TauCeti.IsLocallyBicollared.isBicollared_of_not_isPreconnected_compl_range`). This is how
+Brown deduces that a locally flat $`(n - 1)`-sphere in the $`n`-sphere is bicollared, for
+$`n \ge 2`, from the Jordan–Brouwer separation theorem.
 
 Conversely, the two sides of a global bicollar of a map from a preconnected space into a
 preconnected space lie on opposite sides of any separation of the complement of its image
-(`TauCeti.IsBicollar.mapsTo_and_mapsTo_or_mapsTo_and_mapsTo`): if both lay in one part, the
-collar would be a neighbourhood of the image missing the other part, which would then be clopen.
-The closure of the part `A` containing one side of a bicollar is `A` together with the image, and
-its frontier is the image (`TauCeti.IsBicollar.closure_eq_union_range` and
-`TauCeti.IsBicollar.frontier_eq_range`). Each side of a bicollar of a preconnected space lies in a
-single connected component of the complement of the image
-(`TauCeti.IsBicollar.image_subset_connectedComponentIn`).
+({forward}`TauCeti.IsBicollar.mapsTo_and_mapsTo_or_mapsTo_and_mapsTo`): if both lay in one part, the
+collar would be a neighbourhood of the image missing the other part, which would then be clopen. The
+closure of the part $`A` containing one side of a bicollar is $`A` together with the image, and its
+frontier is the image ({forward}`TauCeti.IsBicollar.closure_eq_union_range` and
+{forward}`TauCeti.IsBicollar.frontier_eq_range`). Each side of a bicollar of a preconnected space
+lies in a single connected component of the complement of the image
+({forward}`TauCeti.IsBicollar.image_subset_connectedComponentIn`).
 
 ## Main results
 
-* `TauCeti.IsLocallyBicollared.exists_isPreconnected_isBicollar`: an embedding that is locally
-  bicollared has, near every point, a bicollar over a preconnected open set that meets the image
-  only along its zero slice.
-* `TauCeti.IsLocallyBicollared.isLocallyBicollaredWithSides_of_range_subset_closure`: the local
-  bicollars can be given sides `A` and `B` when the image lies in the closure of both.
-* `TauCeti.IsLocallyBicollared.range_subset_closure`: if the image of a connected domain
+* {forward}`TauCeti.IsLocallyBicollared.exists_isPreconnected_isBicollar`: an embedding that is
+  locally bicollared has, near every point, a bicollar over a preconnected open set that meets the
+  image only along its zero slice.
+* {forward}`TauCeti.IsLocallyBicollared.isLocallyBicollaredWithSides_of_range_subset_closure`: the
+  local bicollars can be given sides $`A` and $`B` when the image lies in the closure of both.
+* {forward}`TauCeti.IsLocallyBicollared.range_subset_closure`: if the image of a connected domain
   separates a connected space, every point of the image is in the closure of both sides.
-* `TauCeti.IsLocallyBicollared.isLocallyBicollaredWithSides`: a separating locally bicollared
-  embedding of a connected domain is two-sided.
-* `TauCeti.IsLocallyBicollared.exists_isBicollar` and
-  `TauCeti.IsLocallyBicollared.isBicollared_of_not_isPreconnected_compl_range`: for a compact
-  domain, it is bicollared.
-* `TauCeti.IsBicollar.mapsTo_and_mapsTo_or_mapsTo_and_mapsTo` and
-  `TauCeti.IsBicollar.exists_isOpen_compl_range_eq_union`: the two sides of a bicollar lie on
-  opposite sides of a separation of the complement of the image.
-* `TauCeti.IsBicollar.closure_eq_union_range` and `TauCeti.IsBicollar.frontier_eq_range`: the
-  closure and the frontier of a part of such a separation containing one side of a bicollar.
-* `TauCeti.IsBicollar.image_subset_connectedComponentIn`: each side of a bicollar lies in one
-  connected component of the complement of the image.
-* `TauCeti.IsBicollar.connectedComponentIn_compl_range_eq_or_eq` and
-  `TauCeti.IsBicollar.compl_range_eq_union_connectedComponentIn`: the complement of the image of a
-  bicollared map between preconnected spaces has at most two components, those of the two sides.
-* `TauCeti.IsBicollar.isPreconnected_compl_range_iff`: that complement is preconnected exactly when
-  the two sides lie in the same component.
-* `TauCeti.IsBicollar.not_isPreconnected_compl_range_of_disjoint`: disjoint components at the ends
-  of one transverse segment imply that the complement is disconnected.
-* `TauCeti.IsBicollar.closure_connectedComponentIn_compl_range_apply`: the closure of the component
-  containing a side is that component together with the image.
+* {forward}`TauCeti.IsLocallyBicollared.isLocallyBicollaredWithSides`: a separating locally
+  bicollared embedding of a connected domain is two-sided.
+* {forward}`TauCeti.IsLocallyBicollared.exists_isBicollar` and
+  {forward}`TauCeti.IsLocallyBicollared.isBicollared_of_not_isPreconnected_compl_range`: for a
+  compact domain, it is bicollared.
+* {forward}`TauCeti.IsBicollar.mapsTo_and_mapsTo_or_mapsTo_and_mapsTo` and
+  {forward}`TauCeti.IsBicollar.exists_isOpen_compl_range_eq_union`: the two sides of a bicollar lie
+  on opposite sides of a separation of the complement of the image.
+* {forward}`TauCeti.IsBicollar.closure_eq_union_range` and
+  {forward}`TauCeti.IsBicollar.frontier_eq_range`: the closure and the frontier of a part of such a
+  separation containing one side of a bicollar.
+* {forward}`TauCeti.IsBicollar.image_subset_connectedComponentIn`: each side of a bicollar lies in
+  one connected component of the complement of the image.
+* {forward}`TauCeti.IsBicollar.connectedComponentIn_compl_range_eq_or_eq` and
+  {forward}`TauCeti.IsBicollar.compl_range_eq_union_connectedComponentIn`: the complement of the
+  image of a bicollared map between preconnected spaces has at most two components, those of the two
+  sides.
+* {forward}`TauCeti.IsBicollar.isPreconnected_compl_range_iff`: that complement is preconnected
+  exactly when the two sides lie in the same component.
+* {forward}`TauCeti.IsBicollar.not_isPreconnected_compl_range_of_disjoint`: disjoint components at
+  the ends of one transverse segment imply that the complement is disconnected.
+* {forward}`TauCeti.IsBicollar.closure_connectedComponentIn_compl_range_apply`: the closure of the
+  component containing a side is that component together with the image.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
 -/
 
@@ -153,10 +158,10 @@ theorem exists_isPreconnected_isBicollar [LocallyConnectedSpace N] (h : IsLocall
   · obtain rfl : t = 0 := ht
     exact ⟨y, (hb'.apply_zero y).symm⟩
 
-/-- Let `b` be a local bicollar as in `exists_isPreconnected_isBicollar`, and write the complement
-of the image of `f` as the union of disjoint open sets `A` and `B`. A side of `b` at depths in a
-preconnected set `s` avoiding `0` is preconnected and misses the image, so if it meets `A` then it
-lies in `A`. -/
+/-- Let {lean}`b` be a local bicollar as in {name}`exists_isPreconnected_isBicollar`, and write the
+complement of the image of {lean}`f` as the union of disjoint open sets {lean}`A` and {lean}`B`. A
+side of {lean}`b` at depths in a preconnected set {lean}`s` avoiding $`0` is preconnected and misses
+the image, so if it meets {lean}`A` then it lies in {lean}`A`. -/
 private theorem image_subset_of_inter_nonempty {U : Set N} (hU : IsPreconnected U)
     {b : U × ℝ → M} (hb : IsBicollar (f ∘ ((↑) : U → N)) b)
     (hbf : b ⁻¹' range f = univ ×ˢ ({0} : Set ℝ)) {s : Set ℝ} (hs : IsPreconnected s)
@@ -173,9 +178,10 @@ private theorem image_subset_of_inter_nonempty {U : Set N} (hU : IsPreconnected 
   exact hs0 (hqf.2 ▸ hq.2)
 
 omit [TopologicalSpace N] in
-/-- Let `b` be a bicollar over a preconnected space `U` which meets the image of `f` only along its
-zero slice, such as a local bicollar as in `exists_isPreconnected_isBicollar` or a global bicollar
-of `f`. A side of `b` at depths in a preconnected set `s` avoiding `0` lies in `A` or in `B`. -/
+/-- Let {lean}`b` be a bicollar over a preconnected space {lean}`U` which meets the image of
+{lean}`f` only along its zero slice, such as a local bicollar as in
+{name}`exists_isPreconnected_isBicollar` or a global bicollar of {lean}`f`. A side of {lean}`b` at
+depths in a preconnected set {lean}`s` avoiding $`0` lies in {lean}`A` or in {lean}`B`. -/
 private theorem image_subset_or_image_subset {U : Type*} [TopologicalSpace U]
     [PreconnectedSpace U] {g : U → M} {b : U × ℝ → M} (hb : IsBicollar g b)
     (hbf : b ⁻¹' range f = univ ×ˢ ({0} : Set ℝ)) {s : Set ℝ} (hs : IsPreconnected s)
@@ -191,8 +197,9 @@ private theorem image_subset_or_image_subset {U : Type*} [TopologicalSpace U]
   exact hs0 (hqf.2 ▸ hq.2)
 
 omit [TopologicalSpace N] in
-/-- A bicollar of a map `g` with image in that of `f`, such as a local or global bicollar of `f`,
-whose two sides both lie in `A` sweeps out a neighbourhood of its zero slice missing `B`. -/
+/-- A bicollar of a map {lean}`g` with image in that of {lean}`f`, such as a local or global
+bicollar of {lean}`f`, whose two sides both lie in {lean}`A` sweeps out a neighbourhood of its zero
+slice missing {lean}`B`. -/
 private theorem notMem_closure_of_image_subset {U : Type*} [TopologicalSpace U] {g : U → M}
     {b : U × ℝ → M} (hb : IsBicollar g b) (hgf : ∀ y, g y ∈ range f) (hAB : Disjoint A B)
     (hcompl : (range f)ᶜ = A ∪ B) (hpos : b '' (univ ×ˢ Ioi 0) ⊆ A)
@@ -205,10 +212,10 @@ private theorem notMem_closure_of_image_subset {U : Type*} [TopologicalSpace U] 
   · exact (hcompl ▸ subset_union_right : B ⊆ (range f)ᶜ) hB' (hb.apply_zero u ▸ hgf u)
   · exact disjoint_left.1 hAB (hpos ⟨(u, t), ⟨mem_univ _, ht⟩, rfl⟩) hB'
 
-/-- **Two-sidedness from the frontier.** Let `f` be a locally bicollared embedding of a locally
-connected space, and write the complement of its image as the union of disjoint open sets `A` and
-`B`. If every point of the image lies in the closure of both `A` and `B`, then `f` is locally
-bicollared with sides `A` and `B`. -/
+/-- *Two-sidedness from the frontier.* Let {lean}`f` be a locally bicollared embedding of a locally
+connected space, and write the complement of its image as the union of disjoint open sets {lean}`A`
+and {lean}`B`. If every point of the image lies in the closure of both {lean}`A` and {lean}`B`, then
+{lean}`f` is locally bicollared with sides {lean}`A` and {lean}`B`. -/
 theorem isLocallyBicollaredWithSides_of_range_subset_closure [LocallyConnectedSpace N]
     (h : IsLocallyBicollared f) (hf : IsEmbedding f) (hA : IsOpen A) (hB : IsOpen B)
     (hAB : Disjoint A B) (hcompl : (range f)ᶜ = A ∪ B) (hfA : range f ⊆ closure A)
@@ -236,10 +243,10 @@ theorem isLocallyBicollaredWithSides_of_range_subset_closure [LocallyConnectedSp
       (notMem_closure_of_image_subset (f := f) hb (fun _ => mem_range_self _) hAB.symm hcompl' hpB
         hnB _)
 
-/-- **The image of a separating map lies in the closure of each side.** Let `f` be a locally
-bicollared embedding of a preconnected, locally connected space into a preconnected space, and
-write the complement of its image as the union of disjoint open sets `A` and `B`, with `A`
-nonempty. Then every point of the image lies in the closure of `A`. -/
+/-- *The image of a separating map lies in the closure of each side.* Let {lean}`f` be a locally
+bicollared embedding of a preconnected, locally connected space into a preconnected space, and write
+the complement of its image as the union of disjoint open sets {lean}`A` and {lean}`B`, with
+{lean}`A` nonempty. Then every point of the image lies in the closure of {lean}`A`. -/
 theorem range_subset_closure [PreconnectedSpace N] [LocallyConnectedSpace N]
     [PreconnectedSpace M] (h : IsLocallyBicollared f) (hf : IsEmbedding f) (hA : IsOpen A)
     (hB : IsOpen B) (hAB : Disjoint A B) (hcompl : (range f)ᶜ = A ∪ B) (hA₀ : A.Nonempty) :
@@ -283,10 +290,11 @@ theorem range_subset_closure [PreconnectedSpace N] [LocallyConnectedSpace N]
   · rintro _ ⟨y, rfl⟩
     exact (h1 ▸ mem_univ y : y ∈ f ⁻¹' closure A)
 
-/-- **A separating locally bicollared embedding is two-sided.** Let `f` be a locally bicollared
+/-- *A separating locally bicollared embedding is two-sided.* Let {lean}`f` be a locally bicollared
 embedding of a preconnected, locally connected space into a preconnected space, and write the
-complement of its image as the union of disjoint nonempty open sets `A` and `B`. Then the local
-bicollars of `f` can be chosen with positive side in `A` and negative side in `B`. -/
+complement of its image as the union of disjoint nonempty open sets {lean}`A` and {lean}`B`. Then
+the local bicollars of {lean}`f` can be chosen with positive side in {lean}`A` and negative side in
+{lean}`B`. -/
 theorem isLocallyBicollaredWithSides [PreconnectedSpace N] [LocallyConnectedSpace N]
     [PreconnectedSpace M] (h : IsLocallyBicollared f) (hf : IsEmbedding f) (hA : IsOpen A)
     (hB : IsOpen B) (hAB : Disjoint A B) (hcompl : (range f)ᶜ = A ∪ B) (hA₀ : A.Nonempty)
@@ -295,11 +303,11 @@ theorem isLocallyBicollaredWithSides [PreconnectedSpace N] [LocallyConnectedSpac
     (h.range_subset_closure hf hA hB hAB hcompl hA₀)
     (h.range_subset_closure hf hB hA hAB.symm (hcompl.trans (union_comm _ _)) hB₀)
 
-/-- **Brown's bicollaring theorem for separating maps.** Let `f` be an injective locally
-bicollared map from a compact, preconnected, locally connected space into a preconnected
-Hausdorff space, and write the complement of its image as the union of disjoint nonempty open
-sets `A` and `B`. Then `f` has a global bicollar with positive side in `A` and negative side in
-`B`. -/
+/-- *Brown's bicollaring theorem for separating maps.* Let {lean}`f` be an injective locally
+bicollared map from a compact, preconnected, locally connected space into a preconnected Hausdorff
+space, and write the complement of its image as the union of disjoint nonempty open sets {lean}`A`
+and {lean}`B`. Then {lean}`f` has a global bicollar with positive side in {lean}`A` and negative
+side in {lean}`B`. -/
 theorem exists_isBicollar [CompactSpace N] [PreconnectedSpace N] [LocallyConnectedSpace N]
     [T2Space M] [PreconnectedSpace M] (h : IsLocallyBicollared f) (hf : Injective f)
     (hA : IsOpen A) (hB : IsOpen B) (hAB : Disjoint A B) (hcompl : (range f)ᶜ = A ∪ B)
@@ -309,7 +317,7 @@ theorem exists_isBicollar [CompactSpace N] [PreconnectedSpace N] [LocallyConnect
   (h.isLocallyBicollaredWithSides (h.continuous.isClosedEmbedding hf).isEmbedding hA hB hAB
     hcompl hA₀ hB₀).exists_isBicollar hf hA hB hAB
 
-/-- **Brown's bicollaring theorem for separating maps**, in terms of connectedness: an injective
+/-- *Brown's bicollaring theorem for separating maps*, in terms of connectedness: an injective
 locally bicollared map from a compact, preconnected, locally connected space into a preconnected
 Hausdorff space is bicollared as soon as the complement of its image is not preconnected. -/
 theorem isBicollared_of_not_isPreconnected_compl_range [CompactSpace N] [PreconnectedSpace N]
@@ -326,9 +334,9 @@ namespace IsBicollar
 
 variable {b : N × ℝ → M}
 
-/-- If both sides of a bicollar of `f` lie in `A`, where the complement of the image of `f` is the
-union of disjoint open sets `A` and `B`, then `B` is clopen: the collar is an open neighbourhood of
-the image of `f` which misses `B`. -/
+/-- If both sides of a bicollar of {lean}`f` lie in {lean}`A`, where the complement of the image of
+{lean}`f` is the union of disjoint open sets {lean}`A` and {lean}`B`, then {lean}`B` is clopen: the
+collar is an open neighbourhood of the image of {lean}`f` which misses {lean}`B`. -/
 private theorem isClosed_of_mapsTo_of_mapsTo (h : IsBicollar f b) (hA : IsOpen A)
     (hAB : Disjoint A B) (hcompl : (range f)ᶜ = A ∪ B) (hpos : MapsTo b (univ ×ˢ Ioi 0) A)
     (hneg : MapsTo b (univ ×ˢ Iio 0) A) : IsClosed B := by
@@ -340,10 +348,11 @@ private theorem isClosed_of_mapsTo_of_mapsTo (h : IsBicollar f b) (hA : IsOpen A
   exact ((hcompl ▸ hzf : z ∈ A ∪ B)).resolve_left
     (disjoint_right.1 (hAB.closure_right hA) hz)
 
-/-- **The two sides of a bicollar lie on opposite sides of a separation.** Let `b` be a bicollar of
-a map `f` from a preconnected space into a preconnected space, and write the complement of the
-image of `f` as the union of disjoint nonempty open sets `A` and `B`. Then the positive side of
-`b` lies in one of `A` and `B`, and its negative side lies in the other. -/
+/-- *The two sides of a bicollar lie on opposite sides of a separation.* Let {lean}`b` be a bicollar
+of a map {lean}`f` from a preconnected space into a preconnected space, and write the complement of
+the image of {lean}`f` as the union of disjoint nonempty open sets {lean}`A` and {lean}`B`. Then the
+positive side of {lean}`b` lies in one of {lean}`A` and {lean}`B`, and its negative side lies in the
+other. -/
 theorem mapsTo_and_mapsTo_or_mapsTo_and_mapsTo [PreconnectedSpace N] [PreconnectedSpace M]
     (h : IsBicollar f b) (hA : IsOpen A) (hB : IsOpen B) (hAB : Disjoint A B)
     (hcompl : (range f)ᶜ = A ∪ B) (hA₀ : A.Nonempty) (hB₀ : B.Nonempty) :
@@ -370,10 +379,10 @@ theorem mapsTo_and_mapsTo_or_mapsTo_and_mapsTo [PreconnectedSpace N] [Preconnect
   · exact Or.inr ⟨hpB, hnA⟩
   · exact (hne hB hA hAB.symm (hcompl.trans (union_comm _ _)) hB₀ hA₀ hpB hnB).elim
 
-/-- **A separating bicollared map has two sides.** Let `b` be a bicollar of a map `f` from a
-compact preconnected space into a preconnected Hausdorff space, such that the complement of the
-image of `f` is not preconnected. Then that complement is the union of two disjoint open sets,
-one containing the positive side of `b` and the other its negative side. -/
+/-- *A separating bicollared map has two sides.* Let {lean}`b` be a bicollar of a map {lean}`f` from
+a compact preconnected space into a preconnected Hausdorff space, such that the complement of the
+image of {lean}`f` is not preconnected. Then that complement is the union of two disjoint open sets,
+one containing the positive side of {lean}`b` and the other its negative side. -/
 theorem exists_isOpen_compl_range_eq_union [CompactSpace N] [PreconnectedSpace N] [T2Space M]
     [PreconnectedSpace M] (h : IsBicollar f b) (hsep : ¬ IsPreconnected (range f)ᶜ) :
     ∃ A B : Set M, IsOpen A ∧ IsOpen B ∧ Disjoint A B ∧ (range f)ᶜ = A ∪ B ∧
@@ -385,10 +394,10 @@ theorem exists_isOpen_compl_range_eq_union [CompactSpace N] [PreconnectedSpace N
   · exact ⟨A, B, hA, hB, hAB, hcompl, hpos, hneg⟩
   · exact ⟨B, A, hB, hA, hAB.symm, hcompl.trans (union_comm _ _), hpos, hneg⟩
 
-/-- **The closure of a side of a bicollared map.** Let `b` be a bicollar of `f`, and write the
-complement of the image of `f` as the union of disjoint sets `A` and `B`, with `B` open. If the
-part of the collar at depths in a set `s` accumulating at `0` lies in `A`, then the closure of `A`
-is `A` together with the image of `f`. -/
+/-- *The closure of a side of a bicollared map.* Let {lean}`b` be a bicollar of {lean}`f`, and write
+the complement of the image of {lean}`f` as the union of disjoint sets {lean}`A` and {lean}`B`, with
+{lean}`B` open. If the part of the collar at depths in a set {lean}`s` accumulating at $`0` lies in
+{lean}`A`, then the closure of {lean}`A` is {lean}`A` together with the image of {lean}`f`. -/
 theorem closure_eq_union_range (h : IsBicollar f b) (hB : IsOpen B) (hAB : Disjoint A B)
     (hcompl : (range f)ᶜ = A ∪ B) {s : Set ℝ} (hs : (0 : ℝ) ∈ closure s)
     (hside : MapsTo b (univ ×ˢ s) A) : closure A = A ∪ range f := by
@@ -401,10 +410,10 @@ theorem closure_eq_union_range (h : IsBicollar f b) (hB : IsOpen B) (hAB : Disjo
   · rintro _ ⟨x, rfl⟩
     exact closure_mono hside.image_subset (h.apply_mem_closure_image hs x)
 
-/-- **The frontier of a side of a bicollared map.** Let `b` be a bicollar of `f`, and write the
-complement of the image of `f` as the union of disjoint open sets `A` and `B`. If the part of the
-collar at depths in a set `s` accumulating at `0` lies in `A`, then the frontier of `A` is the
-image of `f`. -/
+/-- *The frontier of a side of a bicollared map.* Let {lean}`b` be a bicollar of {lean}`f`, and
+write the complement of the image of {lean}`f` as the union of disjoint open sets {lean}`A` and
+{lean}`B`. If the part of the collar at depths in a set {lean}`s` accumulating at $`0` lies in
+{lean}`A`, then the frontier of {lean}`A` is the image of {lean}`f`. -/
 theorem frontier_eq_range (h : IsBicollar f b) (hA : IsOpen A) (hB : IsOpen B)
     (hAB : Disjoint A B) (hcompl : (range f)ᶜ = A ∪ B) {s : Set ℝ} (hs : (0 : ℝ) ∈ closure s)
     (hside : MapsTo b (univ ×ˢ s) A) : frontier A = range f := by
@@ -414,10 +423,11 @@ theorem frontier_eq_range (h : IsBicollar f b) (hA : IsOpen A) (hB : IsOpen B)
   rw [frontier, h.closure_eq_union_range hB hAB hcompl hs hside, hA.interior_eq, union_sdiff_left,
     hfA.sdiff_eq_left]
 
-/-- **A side of a bicollar lies in one complementary domain.** Let `b` be a bicollar of a map `f`
-from a preconnected space, and let `s` be a preconnected set of depths not containing `0`. The
-part `b (N × s)` of the collar is preconnected and misses the image of `f`, so it lies in the
-connected component, in the complement of that image, of any of its points. -/
+/-- *A side of a bicollar lies in one complementary domain.* Let {lean}`b` be a bicollar of a map
+{lean}`f` from a preconnected space, and let {lean}`s` be a preconnected set of depths not
+containing $`0`. The part $`b (N \times s)` of the collar is preconnected and misses the image of
+{lean}`f`, so it lies in the connected component, in the complement of that image, of any of its
+points. -/
 theorem image_subset_connectedComponentIn [PreconnectedSpace N] (h : IsBicollar f b) {s : Set ℝ}
     (hs : IsPreconnected s) (h0 : (0 : ℝ) ∉ s) (x : N) {t : ℝ} (ht : t ∈ s) :
     b '' (univ ×ˢ s) ⊆ connectedComponentIn (range f)ᶜ (b (x, t)) :=
@@ -491,10 +501,10 @@ private theorem mem_or_mem_of_isClopen [PreconnectedSpace M] [PreconnectedSpace 
   have hBU : B = univ := IsClopen.eq_univ ⟨hBc, hBO ▸ hO⟩ (hne.image Subtype.val)
   exact hdisj.le_bot ⟨mem_range_self (a, 0), hBU ▸ mem_univ (b (a, 0))⟩
 
-/-- **The complement of a bicollared hypersurface has at most two components.** Let `b` be a
-bicollar of a map `f` between preconnected spaces. Every connected component of the complement of
-the image of `f` is the component of a point `b (a, 1)` of the positive side or of a point
-`b (a, -1)` of the negative side. -/
+/-- *The complement of a bicollared hypersurface has at most two components.* Let {lean}`b` be a
+bicollar of a map {lean}`f` between preconnected spaces. Every connected component of the complement
+of the image of {lean}`f` is the component of a point {lean}`b (a, 1)` of the positive side or of a
+point {lean}`b (a, -1)` of the negative side. -/
 theorem connectedComponentIn_compl_range_eq_or_eq [PreconnectedSpace M] [PreconnectedSpace N]
     (h : IsBicollar f b) {x : M} (hx : x ∈ (range f)ᶜ) (a : N) :
     connectedComponentIn (range f)ᶜ x = connectedComponentIn (range f)ᶜ (b (a, 1)) ∨
@@ -510,7 +520,7 @@ theorem connectedComponentIn_compl_range_eq_or_eq [PreconnectedSpace M] [Preconn
     rw [connectedComponentIn_eq_image hx, connectedComponentIn_eq_image hm, hneg]
 
 /-- The components of the complement of the image of a bicollared map containing the two sides
-cover the complement, under the hypotheses of `connectedComponentIn_compl_range_eq_or_eq`. -/
+cover the complement, under the hypotheses of {name}`connectedComponentIn_compl_range_eq_or_eq`. -/
 theorem compl_range_eq_union_connectedComponentIn [PreconnectedSpace M] [PreconnectedSpace N]
     (h : IsBicollar f b) (a : N) :
     (range f)ᶜ = connectedComponentIn (range f)ᶜ (b (a, 1)) ∪
@@ -532,7 +542,7 @@ theorem not_isPreconnected_compl_range_of_disjoint (h : IsBicollar f b) (x : N)
     (hc.subset_connectedComponentIn (h.apply_mem_compl_range x one_ne_zero) subset_rfl hm)
     (mem_connectedComponentIn hm)
 
-/-- Under the hypotheses of `connectedComponentIn_compl_range_eq_or_eq`, the complement of the
+/-- Under the hypotheses of {name}`connectedComponentIn_compl_range_eq_or_eq`, the complement of the
 image of a bicollared map is preconnected exactly when the two sides of the bicollar lie in the
 same component of it. -/
 theorem isPreconnected_compl_range_iff [PreconnectedSpace M] [PreconnectedSpace N]
@@ -545,10 +555,10 @@ theorem isPreconnected_compl_range_iff [PreconnectedSpace M] [PreconnectedSpace 
   · rw [h.compl_range_eq_union_connectedComponentIn a, heq, union_self]
     exact isPreconnected_connectedComponentIn
 
-/-- **The closure of a complementary component containing a side.** Let `b` be a bicollar of a map
-`f` from a preconnected space. The closure of the component of the complement of the image of `f`
-containing a point `b (a, t)` of the collar at a nonzero depth `t` is that component together with
-the image of `f`. -/
+/-- *The closure of a complementary component containing a side.* Let {lean}`b` be a bicollar of a
+map {lean}`f` from a preconnected space. The closure of the component of the complement of the image
+of {lean}`f` containing a point {lean}`b (a, t)` of the collar at a nonzero depth {lean}`t` is that
+component together with the image of {lean}`f`. -/
 theorem closure_connectedComponentIn_compl_range_apply [PreconnectedSpace N] (h : IsBicollar f b)
     (a : N) {t : ℝ} (ht : t ≠ 0) :
     closure (connectedComponentIn (range f)ᶜ (b (a, t))) =

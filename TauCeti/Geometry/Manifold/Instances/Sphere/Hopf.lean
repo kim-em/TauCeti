@@ -13,47 +13,54 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hopf map `S³ → S²`
+# The Hopf map $`S^3 \to S^2`
 
-The **Hopf map** is
+The *Hopf map* is
 
-`h : S³ → S²`, `h(z) = (2 Re (conj z₀ z₁), 2 Im (conj z₀ z₁), |z₀|² - |z₁|²)`
+$`h : S^3 \to S^2`,
+$`h(z) = (2 \operatorname{Re}(\overline{z_0} z_1), 2 \operatorname{Im}(\overline{z_0} z_1), |z_0|^2 - |z_1|^2)`
 
-on the unit sphere `S³` of `ℂ²` (`TauCeti.hopfMap`). It is smooth and onto, and its fibres are
-exactly the orbits `{u z | |u| = 1}` of the diagonal circle action
-(`TauCeti.hopfMap_eq_hopfMap_iff`). Its differential multiplies oriented area by four: for
-tangent vectors `v, w` of `S³` at `z`,
+on the unit sphere $`S^3` of $`\mathbb{C}^2` ({forward}`TauCeti.hopfMap`). It is smooth and onto,
+and its fibres are exactly the orbits $`\{u z \mid |u| = 1\}` of the diagonal circle action
+({forward}`TauCeti.hopfMap_eq_hopfMap_iff`). Its differential multiplies oriented area by four: for
+tangent vectors $`v, w` of $`S^3` at $`z`,
 
-`h(z) ⬝ (dh v × dh w) = 4 Im ⟪v, w⟫_ℂ`
+$`h(z) \cdot (dh\, v \times dh\, w) = 4 \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}`
 
-(`TauCeti.dotProduct_cross_mvfderiv_coe_mfderiv_hopfMap`). This rests on one polynomial identity.
-For the quadratic map `F : ℂ² → ℝ³` underlying `h`, with `α₁ = Re ⟪z, ·⟫_ℂ` and
-`α₂ = Im ⟪z, ·⟫_ℂ`,
+({forward}`TauCeti.dotProduct_cross_mvfderiv_coe_mfderiv_hopfMap`). This rests on one polynomial
+identity. For the quadratic map $`F : \mathbb{C}^2 \to \mathbb{R}^3` underlying $`h`, with
+$`\alpha_1 = \operatorname{Re} \langle z, \cdot \rangle_{\mathbb{C}}` and
+$`\alpha_2 = \operatorname{Im} \langle z, \cdot \rangle_{\mathbb{C}}`,
 
-`F(z) ⬝ (dF_z v × dF_z w) = 4 ‖z‖² (‖z‖² Im ⟪v, w⟫_ℂ - α₁(v) α₂(w) + α₂(v) α₁(w))`,
+$`F(z) \cdot (dF_z v \times dF_z w) = 4 \|z\|^2 (\|z\|^2 \operatorname{Im} \langle v, w \rangle_{\mathbb{C}} - \alpha_1(v) \alpha_2(w) + \alpha_2(v) \alpha_1(w))`,
 
-and at a point of `S³` the tangent vectors `v, w` satisfy `α₁(v) = α₁(w) = 0`. The orientation
-matters: the conjugate map `z ↦ (2 Re (z₀ conj z₁), 2 Im (z₀ conj z₁), |z₀|² - |z₁|²)` differs
-from `h` by a reflection of `ℝ³`, which reverses the sign of the triple product.
+and at a point of $`S^3` the tangent vectors $`v, w` satisfy $`\alpha_1(v) = \alpha_1(w) = 0`. The
+orientation matters: the conjugate map
+$`z \mapsto (2 \operatorname{Re}(z_0 \overline{z_1}), 2 \operatorname{Im}(z_0 \overline{z_1}), |z_0|^2 - |z_1|^2)`
+differs from $`h` by a reflection of $`\mathbb{R}^3`, which reverses the sign of the triple product.
 
 ## Main definitions
 
-* `TauCeti.hopfMap`: the Hopf map `S³ → S²`.
+* {forward}`TauCeti.hopfMap`: the Hopf map $`S^3 \to S^2`.
 
 ## Main results
 
-* `TauCeti.contMDiff_hopfMap`, `TauCeti.hopfMap_surjective`: the Hopf map is smooth and onto.
-* `TauCeti.hopfMap_eq_hopfMap_iff`, `TauCeti.hopfMap_eq_hopfMap_iff_exists_smul_eq`: its fibres
-  are the circle orbits.
-* `TauCeti.dotProduct_cross_mvfderiv_coe_mfderiv_hopfMap`: its differential multiplies oriented
-  area by four.
+* {forward}`TauCeti.contMDiff_hopfMap`, {forward}`TauCeti.hopfMap_surjective`: the Hopf map is
+  smooth and onto.
+* {forward}`TauCeti.hopfMap_eq_hopfMap_iff`,
+  {forward}`TauCeti.hopfMap_eq_hopfMap_iff_exists_smul_eq`: its fibres are the circle orbits.
+* {forward}`TauCeti.dotProduct_cross_mvfderiv_coe_mfderiv_hopfMap`: its differential multiplies
+  oriented area by four.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 23 (the Hopf fibration as the quotient of `S³` by the diagonal circle).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 23 (the Hopf fibration as the quotient of $`S^3` by the diagonal circle).
 -/
 
 public section
@@ -74,9 +81,11 @@ namespace TauCeti
 
 /-! ### The quadratic map underlying the Hopf map -/
 
-/-- The quadratic map `ℂ² → ℝ³` underlying the Hopf map, written in the real coordinates
-`z₀ = a + b i`, `z₁ = c + d i`: `(2 (a c + b d), 2 (a d - b c), a² + b² - c² - d²)`, that is
-`(2 Re (conj z₀ z₁), 2 Im (conj z₀ z₁), |z₀|² - |z₁|²)`. -/
+/-- The quadratic map $`\mathbb{C}^2 \to \mathbb{R}^3` underlying the Hopf map, written in the real
+coordinates $`z_0 = a + b i`, $`z_1 = c + d i`:
+$`(2 (a c + b d), 2 (a d - b c), a^2 + b^2 - c^2 - d^2)`, that is
+$`(2 \operatorname{Re}(\overline{z_0} z_1), 2 \operatorname{Im}(\overline{z_0} z_1), |z_0|^2 - |z_1|^2)`.
+-/
 private def hopfVec (z : ℂ²) : ℝ³ :=
   toLp 2 ![2 * ((z 0).re * (z 1).re + (z 0).im * (z 1).im),
     2 * ((z 0).re * (z 1).im - (z 0).im * (z 1).re),
@@ -88,7 +97,7 @@ private theorem norm_sq_eq (z : ℂ²) :
     ← Complex.normSq_eq_norm_sq, Complex.normSq_apply, Complex.normSq_apply]
   ring
 
-/-- `‖hopfVec z‖ = ‖z‖²`. -/
+/-- $`\|\operatorname{hopfVec}(z)\| = \|z\|^2`. -/
 private theorem norm_hopfVec (z : ℂ²) : ‖hopfVec z‖ = ‖z‖ ^ 2 := by
   have h : ‖hopfVec z‖ ^ 2 = (‖z‖ ^ 2) ^ 2 := by
     rw [EuclideanSpace.real_norm_sq_eq, norm_sq_eq]
@@ -121,7 +130,7 @@ private theorem contDiff_hopfVec : ContDiff ℝ ∞ hopfVec := by
   · exact contDiff_const.mul (((hre 0).mul (him 1)).sub ((him 0).mul (hre 1)))
   · exact ((((hre 0).pow 2).add ((him 0).pow 2)).sub ((hre 1).pow 2)).sub ((him 1).pow 2)
 
-/-- The derivative of `hopfVec`, in real coordinates. -/
+/-- The derivative of {name}`hopfVec`, in real coordinates. -/
 private theorem fderiv_hopfVec_apply (z v : ℂ²) :
     fderiv ℝ hopfVec z v = toLp 2
       ![2 * ((v 0).re * (z 1).re + (z 0).re * (v 1).re + (v 0).im * (z 1).im +
@@ -161,7 +170,7 @@ private theorem inner_im (z v : ℂ²) :
   simp [PiLp.inner_apply, Fin.sum_univ_two, Complex.mul_im]
   ring
 
-/-- The triple product of `hopfVec z` with two of its derivatives at `z`. -/
+/-- The triple product of {lean}`hopfVec z` with two of its derivatives at {lean}`z`. -/
 private theorem dotProduct_cross_fderiv_hopfVec (z v w : ℂ²) :
     (hopfVec z).ofLp ⬝ᵥ (fderiv ℝ hopfVec z v).ofLp ⨯₃ (fderiv ℝ hopfVec z w).ofLp =
       4 * ‖z‖ ^ 2 * (‖z‖ ^ 2 * (⟪v, w⟫_ℂ).im - (⟪z, v⟫_ℂ).re * (⟪z, w⟫_ℂ).im +
@@ -173,18 +182,20 @@ private theorem dotProduct_cross_fderiv_hopfVec (z v w : ℂ²) :
     Matrix.tail_cons]
   ring
 
-/-! ### The Hopf map `S³ → S²` -/
+/-! ### The Hopf map $`S^3 \to S^2` -/
 
-/-- The **Hopf map** `S³ → S²`, `z ↦ (2 Re (conj z₀ z₁), 2 Im (conj z₀ z₁), |z₀|² - |z₁|²)`
-(`TauCeti.coe_hopfMap`). Its fibres are the orbits of the diagonal circle action
-`z ↦ u z` (`TauCeti.hopfMap_eq_hopfMap_iff`), and it is onto (`TauCeti.hopfMap_surjective`). -/
+/-- The *Hopf map* $`S^3 \to S^2`,
+$`z \mapsto (2 \operatorname{Re}(\overline{z_0} z_1), 2 \operatorname{Im}(\overline{z_0} z_1), |z_0|^2 - |z_1|^2)`
+({forward}`TauCeti.coe_hopfMap`). Its fibres are the orbits of the diagonal circle action
+$`z \mapsto u z` ({forward}`TauCeti.hopfMap_eq_hopfMap_iff`), and it is onto
+({forward}`TauCeti.hopfMap_surjective`). -/
 def hopfMap : S³ → S² :=
   Set.codRestrict (fun z : S³ ↦ hopfVec z) _ hopfVec_mem_sphere
 
 private theorem coe_hopfMap_eq_hopfVec (z : S³) : (hopfMap z : ℝ³) = hopfVec z :=
   Set.val_codRestrict_apply _ _ _ _
 
-/-- The Hopf map, read in `ℝ³`. -/
+/-- The Hopf map, read in $`\mathbb{R}^3`. -/
 @[simp]
 theorem coe_hopfMap (z : S³) :
     (hopfMap z : ℝ³) = toLp 2 ![2 * (conj ((z : ℂ²) 0) * (z : ℂ²) 1).re,
@@ -198,7 +209,8 @@ theorem coe_hopfMap (z : S³) :
 theorem contMDiff_hopfMap : ContMDiff (𝓡 3) (𝓡 2) ∞ hopfMap :=
   ContMDiff.codRestrict_sphere (contDiff_hopfVec.contMDiff.comp contMDiff_coe_sphere) _
 
-/-- Read in `ℂ²` and `ℝ³`, the differential of the Hopf map is the derivative of `hopfVec`. -/
+/-- Read in $`\mathbb{C}^2` and $`\mathbb{R}^3`, the differential of the Hopf map is the derivative
+of {name}`hopfVec`. -/
 private theorem mvfderiv_coe_mfderiv_hopfMap (z : S³) (v : TangentSpace (𝓡 3) z) :
     mvfderiv (𝓡 2) ((↑) : S² → ℝ³) (hopfMap z) (mfderiv (𝓡 3) (𝓡 2) hopfMap z v) =
       fderiv ℝ hopfVec z (mvfderiv (𝓡 3) ((↑) : S³ → ℂ²) z v) := by
@@ -211,8 +223,9 @@ private theorem mvfderiv_coe_mfderiv_hopfMap (z : S³) (v : TangentSpace (𝓡 3
     ((contMDiff_coe_sphere (n := 3) (m := 1) z).mdifferentiableAt one_ne_zero)]
 
 
-/-- **The Hopf map multiplies oriented area by four.** For tangent vectors `v, w` of `S³` at `z`,
-read in `ℂ²` and `ℝ³`, the triple product `h(z) ⬝ (dh v × dh w)` is `4 Im ⟪v, w⟫_ℂ`. -/
+/-- *The Hopf map multiplies oriented area by four.* For tangent vectors $`v, w` of $`S^3` at
+{lean}`z`, read in $`\mathbb{C}^2` and $`\mathbb{R}^3`, the triple product
+$`h(z) \cdot (dh v \times dh w)` is $`4 \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}`. -/
 theorem dotProduct_cross_mvfderiv_coe_mfderiv_hopfMap (z : S³) (v w : TangentSpace (𝓡 3) z) :
     ofLp (hopfMap z : ℝ³) ⬝ᵥ
         ofLp (mvfderiv (𝓡 2) ((↑) : S² → ℝ³) (hopfMap z) (mfderiv (𝓡 3) (𝓡 2) hopfMap z v)) ⨯₃
@@ -224,14 +237,15 @@ theorem dotProduct_cross_mvfderiv_coe_mfderiv_hopfMap (z : S³) (v w : TangentSp
     inner_coe_mvfderiv_subtypeVal_sphere, norm_eq_of_mem_sphere z]
   ring
 
-/-- On `S³`, `|z₀|² + |z₁|² = 1`. -/
+/-- On $`S^3`, $`|z_0|^2 + |z_1|^2 = 1`. -/
 private theorem normSq_add_normSq (z : S³) :
     Complex.normSq ((z : ℂ²) 0) + Complex.normSq ((z : ℂ²) 1) = 1 := by
   have h2 : ‖(z : ℂ²)‖ ^ 2 = 1 := by rw [norm_eq_of_mem_sphere z, one_pow]
   rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_two] at h2
   simpa [Complex.normSq_eq_norm_sq] using h2
 
-/-- Points of `S³` with the same image under the Hopf map differ by the phase `⟪z, w⟫_ℂ`. -/
+/-- Points of $`S^3` with the same image under the Hopf map differ by the phase
+$`\langle z, w \rangle_{\mathbb{C}}`. -/
 private theorem exists_coe_eq_smul_of_hopfMap_eq {z w : S³} (h : hopfMap z = hopfMap w) :
     ∃ u : Circle, (w : ℂ²) = (u : ℂ) • (z : ℂ²) := by
   have hc (i : Fin 3) := congrArg (fun q : S² ↦ (q : ℝ³) i) h
@@ -285,26 +299,28 @@ private theorem hopfMap_eq_of_coe_eq_smul {z w : S³} {u : Circle}
   rw [coe_hopfMap, coe_hopfMap, hu]
   simp only [PiLp.smul_apply, smul_eq_mul, key, map_mul, Circle.normSq_coe, one_mul]
 
-/-- **The fibres of the Hopf map are the circle orbits**: `h z = h w` exactly when `w = u z` for a
-unit complex number `u`. -/
+/-- *The fibres of the Hopf map are the circle orbits*: $`h(z) = h(w)` exactly when $`w = u z` for a
+unit complex number $`u`. -/
 theorem hopfMap_eq_hopfMap_iff {z w : S³} :
     hopfMap z = hopfMap w ↔ ∃ u : Circle, (w : ℂ²) = (u : ℂ) • (z : ℂ²) :=
   ⟨exists_coe_eq_smul_of_hopfMap_eq, fun ⟨_, hu⟩ ↦ hopfMap_eq_of_coe_eq_smul hu⟩
 
-/-- **The fibres of the Hopf map are the orbits of the circle action** `u • z` on `S³`. -/
+/-- *The fibres of the Hopf map are the orbits of the circle action* $`u \cdot z` on $`S^3`. -/
 theorem hopfMap_eq_hopfMap_iff_exists_smul_eq {z w : S³} :
     hopfMap z = hopfMap w ↔ ∃ u : Circle, u • w = z := by
   rw [eq_comm, hopfMap_eq_hopfMap_iff]
   exact exists_congr fun u ↦ by rw [eq_comm, Subtype.ext_iff, Circle.coe_smul_sphere]
 
-/-- A point of `ℂ²` with `|z₀|² + |z₁|² = 1`, in real coordinates, lies on `S³`. -/
+/-- A point of $`\mathbb{C}^2` with $`|z_0|^2 + |z_1|^2 = 1`, in real coordinates, lies on $`S^3`.
+-/
 private theorem mem_sphere_of_sq {z : ℂ²}
     (h : (z 0).re ^ 2 + (z 0).im ^ 2 + ((z 1).re ^ 2 + (z 1).im ^ 2) = 1) : z ∈ S³ := by
   rw [mem_sphere_zero_iff_norm, ← pow_left_inj₀ (norm_nonneg _) zero_le_one two_ne_zero,
     norm_sq_eq, h, one_pow]
 
-/-- The Hopf map is onto. Over a point `(x, y, t)` of `S²` with `t ≠ -1` lies
-`(r, (x + y i) / (2 r))` with `r = √((1 + t) / 2)`, and over the south pole lies `(0, 1)`. -/
+/-- The Hopf map is onto. Over a point $`(x, y, t)` of $`S^2` with $`t \ne -1` lies
+$`(r, (x + y i) / (2 r))` with {forward_lean}`r = √((1 + t) / 2)`, and over the south pole lies
+$`(0, 1)`. -/
 theorem hopfMap_surjective : Function.Surjective hopfMap := by
   intro p
   have hp : (p : ℝ³) 0 ^ 2 + (p : ℝ³) 1 ^ 2 + (p : ℝ³) 2 ^ 2 = 1 := by

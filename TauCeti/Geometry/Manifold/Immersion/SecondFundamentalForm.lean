@@ -10,56 +10,69 @@ public import TauCeti.Geometry.Manifold.Immersion.Diffeomorph
 public import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 public import TauCeti.Geometry.Manifold.TubularNeighborhood.Euclidean
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.CoordChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second fundamental form of a map from a manifold into an inner product space
 
-Let `i : M → F` be a map from a manifold modelled on a finite-dimensional normed space `E` over
-`𝕜 = ℝ` or `ℂ` into an inner product space `F` over `𝕜`. Its **second fundamental form**
-`TauCeti.manifoldSecondFundamentalForm I i x` at `x : M` is the second fundamental form
-`TauCeti.secondFundamentalForm 𝕜` of the coordinate expression `i ∘ (extChartAt I x).symm` at
-`extChartAt I x x`, regarded as a continuous bilinear map on `TangentSpace I x` with values in `F`.
+Let $`i : M \to F` be a map from a manifold modelled on a finite-dimensional normed space $`E` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` into an inner product space $`F` over $`\mathbb{k}`. Its
+*second fundamental form* {forward}`TauCeti.manifoldSecondFundamentalForm` applied to $`I`, $`i` and
+$`x` at $`x : M` is the second fundamental form {name}`TauCeti.secondFundamentalForm` over 𝕜 of the
+coordinate expression $`i \circ (\operatorname{extChartAt}(I, x))^{-1}` at
+$`\operatorname{extChartAt}(I, x, x)`, regarded as a continuous bilinear map on {name}`TangentSpace`
+of $`I` at $`x` with values in $`F`.
 
-Like `TauCeti.criticalHessian`, the definition is total and carries no regularity or boundaryless
-hypotheses. When `I` is boundaryless:
+Like {name (scope := "TauCeti.Geometry.Manifold.Morse.Hessian")}`TauCeti.criticalHessian`, the
+definition is total and carries no regularity or boundaryless hypotheses. When $`I` is boundaryless:
 
-* the coordinate normal space `(D(i ∘ (extChartAt I x).symm)(extChartAt I x x)).rangeᗮ` coincides
-  with the orthogonal complement `(mvfderiv I i x).rangeᗮ` of the image of the manifold
-  differential, and over `ℝ` with `TauCeti.normalSubspace I i x`;
-* for `i` of class `C²` at `x`, `manifoldSecondFundamentalForm I i x` is symmetric, may be computed
-  in any chart of the `C²` maximal atlas containing `x`, and pulls back along any `C²` map whose
-  differential at the base point is surjective (in particular, along any local diffeomorphism or
-  diffeomorphism): the second-order term of a coordinate transition is tangent to the image of `Di`
-  and is killed by the orthogonal projection onto the normal space.
+* the coordinate normal space
+  $`(\operatorname{range} D(i \circ (\operatorname{extChartAt}(I, x))^{-1})(\operatorname{extChartAt}(I, x, x)))^{\perp}`
+  coincides with the orthogonal complement
+  $`(\operatorname{range} \operatorname{mvfderiv}(I, i, x))^{\perp}` of the image of the manifold
+  differential, and over $`\mathbb{R}` with {name}`TauCeti.normalSubspace` of $`I`, $`i` at $`x`;
+* for $`i` of class $`C^2` at $`x`, {forward}`TauCeti.manifoldSecondFundamentalForm` applied to
+  $`I`, $`i` and $`x` is symmetric, may be computed in any chart of the $`C^2` maximal atlas
+  containing $`x`, and pulls back along any $`C^2` map whose differential at the base point is
+  surjective (in particular, along any local diffeomorphism or diffeomorphism): the second-order
+  term of a coordinate transition is tangent to the image of $`Di` and is killed by the orthogonal
+  projection onto the normal space.
 
 ## Main definitions
 
-* `TauCeti.manifoldSecondFundamentalForm I i x`: the normal component of the coordinate second
-  derivative of `i : M → F` at `x : M`.
+* {forward}`TauCeti.manifoldSecondFundamentalForm` applied to $`I`, $`i` and $`x`: the normal
+  component of the coordinate second derivative of $`i : M \to F` at $`x : M`.
 
 ## Main results
 
-* `TauCeti.manifoldSecondFundamentalForm_modelSpace`: on a normed space with its self-model,
-  `manifoldSecondFundamentalForm` reduces to `TauCeti.secondFundamentalForm`.
-* `TauCeti.manifoldSecondFundamentalForm_apply_mem_orthogonal` and
-  `TauCeti.manifoldSecondFundamentalForm_apply_mem_normalSubspace`: on a boundaryless manifold,
-  the second fundamental form takes values in `(mvfderiv I i x).rangeᗮ` (and over `ℝ` in
-  `TauCeti.normalSubspace I i x`).
-* `TauCeti.inner_manifoldSecondFundamentalForm_apply_of_mem_orthogonal` and
-  `TauCeti.inner_manifoldSecondFundamentalForm_apply_of_mem_normalSubspace`: against a normal
-  vector, `manifoldSecondFundamentalForm` pairs like the coordinate second derivative.
-* `ContMDiffAt.manifoldSecondFundamentalForm_apply_comm`: symmetry for `C²` maps.
-* `ContMDiffAt.manifoldSecondFundamentalForm_apply_eq_of_mem_maximalAtlas`: chart independence in
-  any chart of the `C²` maximal atlas.
-* `ContMDiffAt.manifoldSecondFundamentalForm_comp` and
-  `Diffeomorph.manifoldSecondFundamentalForm_comp`: invariance under reparametrisation of the
-  source.
+* {forward}`TauCeti.manifoldSecondFundamentalForm_modelSpace`: on a normed space with its
+  self-model,
+  {forward (full := TauCeti.manifoldSecondFundamentalForm)}`manifoldSecondFundamentalForm` reduces
+  to {name}`TauCeti.secondFundamentalForm`.
+* {forward}`TauCeti.manifoldSecondFundamentalForm_apply_mem_orthogonal` and
+  {forward}`TauCeti.manifoldSecondFundamentalForm_apply_mem_normalSubspace`: on a boundaryless
+  manifold, the second fundamental form takes values in
+  $`(\operatorname{range} \operatorname{mvfderiv}(I, i, x))^{\perp}` (and over $`\mathbb{R}` in
+  {name}`TauCeti.normalSubspace` of $`I`, $`i` at $`x`).
+* {forward}`TauCeti.inner_manifoldSecondFundamentalForm_apply_of_mem_orthogonal` and
+  {forward}`TauCeti.inner_manifoldSecondFundamentalForm_apply_of_mem_normalSubspace`: against a
+  normal vector,
+  {forward (full := TauCeti.manifoldSecondFundamentalForm)}`manifoldSecondFundamentalForm` pairs
+  like the coordinate second derivative.
+* {forward}`ContMDiffAt.manifoldSecondFundamentalForm_apply_comm`: symmetry for $`C^2` maps.
+* {forward}`ContMDiffAt.manifoldSecondFundamentalForm_apply_eq_of_mem_maximalAtlas`: chart
+  independence in any chart of the $`C^2` maximal atlas.
+* {forward}`ContMDiffAt.manifoldSecondFundamentalForm_comp` and
+  {forward}`Diffeomorph.manifoldSecondFundamentalForm_comp`: invariance under reparametrisation of
+  the source.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §§6–7.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Chapter IX.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer, 2018, Chapter 8.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §§6–7.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Chapter IX.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer, 2018, Chapter 8.
 -/
 
 public section
@@ -77,22 +90,23 @@ variable {𝕜 E H M F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpac
   [FiniteDimensional 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} [TopologicalSpace M]
   [ChartedSpace H M] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] {i j : M → F} {x : M}
 
-/-- The **second fundamental form** of a map `i : M → F` from a manifold into an inner product
-space at `x : M`: the second fundamental form of the preferred coordinate expression
-`i ∘ (extChartAt I x).symm` at `extChartAt I x x`, as a continuous bilinear map on
-`TangentSpace I x` with values in `F`.
+/-- The *second fundamental form* of a map $`i : M \to F` from a manifold into an inner product
+space at $`x : M`: the second fundamental form of the preferred coordinate expression
+{lean}`i ∘ (extChartAt I x).symm` at {lean}`extChartAt I x x`, as a continuous bilinear map on
+{lean}`TangentSpace I x` with values in {lean}`F`.
 
-Like `TauCeti.criticalHessian`, the definition carries no regularity hypotheses. On a boundaryless
-manifold, `ContMDiffAt.manifoldSecondFundamentalForm_apply_eq_of_mem_maximalAtlas` shows that for a
-map which is `C²` at `x` it is independent of the choice of `C²` chart. -/
+Like {name (scope := "TauCeti.Geometry.Manifold.Morse.Hessian")}`TauCeti.criticalHessian`, the
+definition carries no regularity hypotheses. On a boundaryless manifold,
+{forward}`ContMDiffAt.manifoldSecondFundamentalForm_apply_eq_of_mem_maximalAtlas` shows that for a
+map which is $`C^2` at {lean}`x` it is independent of the choice of $`C^2` chart. -/
 def manifoldSecondFundamentalForm (I : ModelWithCorners 𝕜 E H) (i : M → F) (x : M) :
     TangentSpace I x →L[𝕜] TangentSpace I x →L[𝕜] F :=
   (tangentSpaceCastModel I x).symm.arrowCongrEquiv
     ((tangentSpaceCastModel I x).symm.arrowCongr (ContinuousLinearEquiv.refl 𝕜 F))
     (secondFundamentalForm 𝕜 (i ∘ (extChartAt I x).symm) (extChartAt I x x))
 
-/-- Evaluating `manifoldSecondFundamentalForm` evaluates `secondFundamentalForm` of the preferred
-coordinate expression on the model-space casts of the tangent vectors. -/
+/-- Evaluating {name}`manifoldSecondFundamentalForm` evaluates {name}`secondFundamentalForm` of the
+preferred coordinate expression on the model-space casts of the tangent vectors. -/
 theorem manifoldSecondFundamentalForm_eq_secondFundamentalForm_comp_extChartAt_symm
     (v w : TangentSpace I x) :
     manifoldSecondFundamentalForm I i x v w =
@@ -100,8 +114,8 @@ theorem manifoldSecondFundamentalForm_eq_secondFundamentalForm_comp_extChartAt_s
         (tangentSpaceCastModel I x v) (tangentSpaceCastModel I x w) :=
   (rfl)
 
-/-- On a manifold modelled on its model vector space, the `secondFundamentalForm` in the preferred
-chart is `manifoldSecondFundamentalForm`. -/
+/-- On a manifold modelled on its model vector space, the {name}`secondFundamentalForm` in the
+preferred chart is {name}`manifoldSecondFundamentalForm`. -/
 theorem secondFundamentalForm_comp_chartAt_symm {N : Type*} [TopologicalSpace N] [ChartedSpace E N]
     {g : N → F} {y : N} (v w : E) :
     secondFundamentalForm 𝕜 (g ∘ (chartAt E y).symm) (chartAt E y y) v w =
@@ -112,8 +126,8 @@ theorem secondFundamentalForm_comp_chartAt_symm {N : Type*} [TopologicalSpace N]
   rw [manifoldSecondFundamentalForm_eq_secondFundamentalForm_comp_extChartAt_symm,
     ContinuousLinearEquiv.apply_symm_apply, ContinuousLinearEquiv.apply_symm_apply, hext, hext']
 
-/-- On a normed space with its self-model, `manifoldSecondFundamentalForm` is
-`secondFundamentalForm`. -/
+/-- On a normed space with its self-model, {name}`manifoldSecondFundamentalForm` is
+{name}`secondFundamentalForm`. -/
 @[simp]
 theorem manifoldSecondFundamentalForm_modelSpace {g : E → F} {v : E} :
     manifoldSecondFundamentalForm 𝓘(𝕜, E) g v = secondFundamentalForm 𝕜 g v := by
@@ -123,7 +137,7 @@ theorem manifoldSecondFundamentalForm_modelSpace {g : E → F} {v : E} :
   -- `tangentSpaceCastModel 𝓘(𝕜, E) v` is the identity on `E`.
   rfl
 
-/-- `manifoldSecondFundamentalForm` depends only on the germ of the map at the base point. -/
+/-- {name}`manifoldSecondFundamentalForm` depends only on the germ of the map at the base point. -/
 theorem manifoldSecondFundamentalForm_congr_of_eventuallyEq (hij : i =ᶠ[𝓝 x] j) :
     manifoldSecondFundamentalForm I i x = manifoldSecondFundamentalForm I j x := by
   have hchart : (extChartAt I x).symm (extChartAt I x x) = x := by simp
@@ -141,8 +155,9 @@ section Boundaryless
 
 variable [I.Boundaryless]
 
-/-- On a boundaryless manifold, `manifoldSecondFundamentalForm` is the orthogonal projection onto
-`(mvfderiv I i x).rangeᗮ` of the second derivative of the preferred coordinate expression. -/
+/-- On a boundaryless manifold, {name}`manifoldSecondFundamentalForm` is the orthogonal projection
+onto {lean}`(mvfderiv I i x).rangeᗮ` of the second derivative of the preferred coordinate
+expression. -/
 theorem manifoldSecondFundamentalForm_apply (i : M → F) (x : M) (v w : TangentSpace I x) :
     manifoldSecondFundamentalForm I i x v w =
       (mvfderiv I i x).rangeᗮ.starProjection
@@ -153,7 +168,7 @@ theorem manifoldSecondFundamentalForm_apply (i : M → F) (x : M) (v w : Tangent
   simp only [range_mvfderiv_eq_range_fderiv_comp_extChartAt_symm]
 
 /-- On a boundaryless manifold, the second fundamental form takes values orthogonal to the range of
-`mvfderiv I i x`. -/
+{lean}`mvfderiv I i x`. -/
 @[simp]
 theorem manifoldSecondFundamentalForm_apply_mem_orthogonal (i : M → F) (x : M)
     (v w : TangentSpace I x) :
@@ -163,8 +178,9 @@ theorem manifoldSecondFundamentalForm_apply_mem_orthogonal (i : M → F) (x : M)
   exact secondFundamentalForm_apply_mem_orthogonal (𝕜 := 𝕜) (i ∘ (extChartAt I x).symm)
     (extChartAt I x x) (tangentSpaceCastModel I x v) (tangentSpaceCastModel I x w)
 
-/-- Paired with a vector orthogonal to `(mvfderiv I i x).range`, `manifoldSecondFundamentalForm`
-agrees with the second derivative of the preferred coordinate expression. -/
+/-- Paired with a vector orthogonal to {lean}`(mvfderiv I i x).range`,
+{name}`manifoldSecondFundamentalForm` agrees with the second derivative of the preferred coordinate
+expression. -/
 theorem inner_manifoldSecondFundamentalForm_apply_of_mem_orthogonal {ν : F}
     (hν : ν ∈ (mvfderiv I i x).rangeᗮ) (v w : TangentSpace I x) :
     ⟪ν, manifoldSecondFundamentalForm I i x v w⟫_𝕜 =
@@ -173,18 +189,18 @@ theorem inner_manifoldSecondFundamentalForm_apply_of_mem_orthogonal {ν : F}
   rw [range_mvfderiv_eq_range_fderiv_comp_extChartAt_symm] at hν
   exact inner_secondFundamentalForm_apply_of_mem_orthogonal hν _ _
 
-/-- The second fundamental form of a map which is `C²` at `x` is symmetric. -/
+/-- The second fundamental form of a map which is $`C^2` at {lean}`x` is symmetric. -/
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_apply_comm
     (hi : ContMDiffAt I 𝓘(𝕜, F) 2 i x) (v w : TangentSpace I x) :
     manifoldSecondFundamentalForm I i x v w = manifoldSecondFundamentalForm I i x w v :=
   hi.contDiffAt_comp_extChartAt_symm.secondFundamentalForm_apply_comm
     (tangentSpaceCastModel I x v) (tangentSpaceCastModel I x w)
 
-/-- **The second fundamental form in an arbitrary chart.** For a map `i : M → F` which is `C²` at
-`x` on a boundaryless manifold, `manifoldSecondFundamentalForm I i x` equals the
-`secondFundamentalForm` of the coordinate expression `i ∘ (e.extend I).symm` in any chart `e` of
-the `C²` maximal atlas containing `x`, evaluated on the images of the tangent vectors under
-`mvfderiv I (e.extend I) x`. -/
+/-- *The second fundamental form in an arbitrary chart.* For a map $`i : M \to F` which is $`C^2` at
+{lean}`x` on a boundaryless manifold, {lean}`manifoldSecondFundamentalForm I i x` equals the
+{name}`secondFundamentalForm` of the coordinate expression {lean}`i ∘ (e.extend I).symm` in any
+chart {lean}`e` of the $`C^2` maximal atlas containing {lean}`x`, evaluated on the images of the
+tangent vectors under {lean}`mvfderiv I (e.extend I) x`. -/
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_apply_eq_of_mem_maximalAtlas
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I 2 M) (hx : x ∈ e.source)
     (hi : ContMDiffAt I 𝓘(𝕜, F) 2 i x) (v w : TangentSpace I x) :
@@ -216,10 +232,11 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_apply_eq_of_mem_maximal
   rw [manifoldSecondFundamentalForm_eq_secondFundamentalForm_comp_extChartAt_symm, hz, hcongr,
     hi_ext.secondFundamentalForm_comp hφ hsurj, hφz, hDφ, hDφ]
 
-/-- **Invariance under reparametrisation.** If `φ : N → M` is `C²` at `y` between boundaryless
-manifolds with surjective differential at `y` (for instance, a local diffeomorphism at `y`), and
-`i : M → F` is `C²` at `φ y`, then the second fundamental form of `i ∘ φ` at `y` is that of `i` at
-`φ y` evaluated on `mfderiv J I φ y v` and `mfderiv J I φ y w`. -/
+/-- *Invariance under reparametrisation.* If $`\varphi : N \to M` is $`C^2` at {lean}`y` between
+boundaryless manifolds with surjective differential at {lean}`y` (for instance, a local
+diffeomorphism at {lean}`y`), and $`i : M \to F` is $`C^2` at {lean}`φ y`, then the second
+fundamental form of $`i \circ \varphi` at {lean}`y` is that of {lean}`i` at {lean}`φ y` evaluated on
+{lean}`mfderiv J I φ y v` and {lean}`mfderiv J I φ y w`. -/
 theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_comp
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [FiniteDimensional 𝕜 E']
     [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'} [J.Boundaryless]
@@ -262,7 +279,7 @@ theorem _root_.ContMDiffAt.manifoldSecondFundamentalForm_comp
     manifoldSecondFundamentalForm_eq_secondFundamentalForm_comp_extChartAt_symm, hz, hcongr,
     hi_chart.secondFundamentalForm_comp hψ hsurjψ, hψz, hDψ, hDψ]
 
-/-- Precomposing with a `C^n` diffeomorphism (`2 ≤ n`) between boundaryless manifolds pulls back
+/-- Precomposing with a $`C^n` diffeomorphism ($`2 \le n`) between boundaryless manifolds pulls back
 the second fundamental form along the differential of the diffeomorphism. -/
 theorem _root_.Diffeomorph.manifoldSecondFundamentalForm_comp
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [FiniteDimensional 𝕜 E']
@@ -281,7 +298,7 @@ end Boundaryless
 
 end General
 
-/-! ### Real manifolds: `TauCeti.normalSubspace` -/
+/-! ### Real manifolds: {name}`TauCeti.normalSubspace` -/
 
 section Real
 
@@ -290,15 +307,16 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace M] [ChartedSpace H M] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-- On a real boundaryless manifold, the second fundamental form takes values in
-`TauCeti.normalSubspace I i x`. -/
+{lean}`TauCeti.normalSubspace I i x`. -/
 theorem manifoldSecondFundamentalForm_apply_mem_normalSubspace (i : M → V) (x : M)
     (v w : TangentSpace I x) :
     manifoldSecondFundamentalForm I i x v w ∈ normalSubspace I i x := by
   rw [← orthogonal_range_mvfderiv_eq_normalSubspace]
   exact manifoldSecondFundamentalForm_apply_mem_orthogonal i x v w
 
-/-- Paired with a vector in `TauCeti.normalSubspace I i x`, `manifoldSecondFundamentalForm` agrees
-with the second derivative of the preferred coordinate expression. -/
+/-- Paired with a vector in {lean}`TauCeti.normalSubspace I i x`,
+{name}`manifoldSecondFundamentalForm` agrees with the second derivative of the preferred coordinate
+expression. -/
 theorem inner_manifoldSecondFundamentalForm_apply_of_mem_normalSubspace {i : M → V} {x : M} {ν : V}
     (hν : ν ∈ normalSubspace I i x) (v w : TangentSpace I x) :
     ⟪ν, manifoldSecondFundamentalForm I i x v w⟫_ℝ =

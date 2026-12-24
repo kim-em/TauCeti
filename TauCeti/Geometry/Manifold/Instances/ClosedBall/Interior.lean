@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Analysis.Normed.Module.Connected
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior of the closed unit ball
 
-For a real inner product space `E` of dimension `n > 0`, the closed unit ball is a manifold with
-boundary modelled on `EuclideanHalfSpace n` (`TauCeti.instChartedSpaceClosedBall`). Its manifold
-interior consists of the points of norm less than `1` (`TauCeti.isInteriorPoint_closedBall_iff`),
-so it is homeomorphic to the open unit ball, and in particular contractible.
+For a real inner product space $`E` of dimension $`n > 0`, the closed unit ball is a manifold with
+boundary modelled on {name}`EuclideanHalfSpace` of dimension $`n`
+({name}`TauCeti.instChartedSpaceClosedBall`). Its manifold interior consists of the points of norm
+less than $`1` ({name}`TauCeti.isInteriorPoint_closedBall_iff`), so it is homeomorphic to the open
+unit ball, and in particular contractible.
 
 ## Main declarations
 
-* `TauCeti.interior_closedBall_eq_preimage_ball`: the interior of the closed unit ball is the set
-  of its points lying in the open unit ball.
-* `TauCeti.closedBallInteriorHomeomorph`: the interior of the closed unit ball is homeomorphic to
-  the open unit ball.
-* `TauCeti.contractibleSpace_interior_closedBall`: the interior of the closed unit ball is
+* {forward}`TauCeti.interior_closedBall_eq_preimage_ball`: the interior of the closed unit ball is
+  the set of its points lying in the open unit ball.
+* {forward}`TauCeti.closedBallInteriorHomeomorph`: the interior of the closed unit ball is
+  homeomorphic to the open unit ball.
+* {forward}`TauCeti.contractibleSpace_interior_closedBall`: the interior of the closed unit ball is
   contractible.
 -/
 
@@ -46,7 +50,7 @@ theorem interior_closedBall_eq_preimage_ball :
   simp [ModelWithCorners.interior]
 
 variable (n E) in
-/-- **The interior of the closed unit ball is the open unit ball.** -/
+/-- *The interior of the closed unit ball is the open unit ball.* -/
 def closedBallInteriorHomeomorph : (𝓡∂ n).interior (closedBall (0 : E) 1) ≃ₜ ball (0 : E) 1 :=
   (Homeomorph.setCongr interior_closedBall_eq_preimage_ball).trans
     (IsEmbedding.subtypeVal.homeomorphOfSubsetRange (by

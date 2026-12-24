@@ -16,54 +16,61 @@ public import TauCeti.Geometry.Manifold.Boundary.Basic
 public import TauCeti.Geometry.Manifold.Immersion.Basic
 public import TauCeti.Geometry.Manifold.Orientation.OrientedAtlas
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed unit ball as an analytic manifold with boundary
 
-The closed unit ball `Dⁿ = closedBall (0 : E) 1` of an `n`-dimensional real inner product space
-`E` is an analytic manifold with boundary, modelled on the half-space `EuclideanHalfSpace n`, and
-its manifold boundary is the unit sphere. This is the disc that handles `Dᵏ × Dⁿ⁻ᵏ` are built
-from, that ball embeddings and connected sums use, and whose diffeomorphisms fixing the boundary
-form the group `Diff(Dⁿ, ∂)`.
+The closed unit ball $`D^n = \operatorname{closedBall}(0 : E, 1)` of an $`n`-dimensional real inner
+product space $`E` is an analytic manifold with boundary, modelled on the half-space
+{name}`EuclideanHalfSpace` of dimension $`n`, and its manifold boundary is the unit sphere. This is
+the disc that handles $`D^k \times D^{n-k}` are built from, that ball embeddings and connected sums
+use, and whose diffeomorphisms fixing the boundary form the group
+$`\operatorname{Diff}(D^n, \partial)`.
 
 ## Charts
 
-Write `e₀` for the first standard basis vector of `EuclideanSpace ℝ (Fin n)`. The inversion in
-the sphere of radius `√2` centred at `-e₀` passes the unit sphere through its centre, so it maps
-the unit sphere minus `-e₀` onto the hyperplane `{y | y 0 = 0}` and the closed unit ball minus
-`-e₀` onto the closed half-space `{y | 0 ≤ y 0}`. Precomposing with a linear isometry
-`φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)` gives the chart `TauCeti.closedBallChart φ`, defined
-on the ball minus `φ.symm (-e₀)`, whose target is the whole half-space. The atlas consists of
-these charts for all `φ`. Every transition map is a composite of two inversions and a linear
-isometry, hence analytic, so the ball is an analytic manifold.
+Write $`e_0` for the first standard basis vector of {forward_lean}`EuclideanSpace ℝ (Fin n)`. The
+inversion in the sphere of radius $`\sqrt{2}` centred at $`-e_0` passes the unit sphere through its
+centre, so it maps the unit sphere minus $`-e_0` onto the hyperplane $`\{y \mid y_0 = 0\}` and the
+closed unit ball minus $`-e_0` onto the closed half-space $`\{y \mid 0 \le y_0\}`. Precomposing with
+a linear isometry $`\varphi` from $`E` onto {forward_lean}`EuclideanSpace ℝ (Fin n)` gives the chart
+{forward}`TauCeti.closedBallChart` φ, defined on the ball minus $`\varphi^{-1}(-e_0)`, whose target
+is the whole half-space. The atlas consists of these charts for all $`\varphi`. Every transition map
+is a composite of two inversions and a linear isometry, hence analytic, so the ball is an analytic
+manifold.
 
 ## Main declarations
 
-* `TauCeti.closedBallChart φ`: the chart attached to a linear isometry `φ`.
-* `TauCeti.instChartedSpaceClosedBall`, `TauCeti.instIsManifoldClosedBall`: the closed unit ball
-  of an `n`-dimensional real inner product space is an analytic manifold modelled on
-  `EuclideanHalfSpace n`.
-* `TauCeti.boundary_closedBall`: its manifold boundary is the unit sphere.
-* `TauCeti.isInteriorPoint_closedBall_iff`: its interior points are those of norm less than `1`.
-* `TauCeti.isOrientedAtlas_closedBall`: in dimension at least two, the charts attached
-  to the isometries `φ` of one orientation class forming an oriented atlas.
-* `TauCeti.contMDiff_subtypeVal_closedBall`: the inclusion into `E` is analytic.
-* `TauCeti.contMDiffWithinAt_iff_comp_subtypeVal_closedBall` and its pointwise, setwise and
-  global versions: a map into the ball is `C^k` exactly when it is `C^k` as a map into `E`.
-* `LinearIsometry.isSmoothEmbedding_unitClosedBallMap`: a linear isometry `F →ₗᵢ[ℝ] E` restricts
-  to a smooth embedding of closed unit balls, in the sense of manifolds with boundary. In charts
-  `closedBallChart φ` and `closedBallChart ψ` with `ψ ∘ ι ∘ φ⁻¹` fixing `e₀`, the inversions
-  cancel and the map reads as that linear isometry of the model spaces, which is the inclusion of a
-  factor of a product decomposition (`LinearIsometry.prodOrthogonalRangeEquiv`). This is the flat
-  disc `D² ⊆ D⁴` bounded by a great circle, the slice disc of the unknot.
-* `LinearIsometryEquiv.unitClosedBallDiffeomorph`: a linear isometry equivalence restricts to a
-  diffeomorphism of closed unit balls.
-* `Diffeomorph.restrictUnitClosedBall`: a diffeomorphism of `E` mapping the closed unit ball onto
-  itself restricts to a diffeomorphism of the closed unit ball.
+* {forward}`TauCeti.closedBallChart` φ: the chart attached to a linear isometry $`\varphi`.
+* {forward}`TauCeti.instChartedSpaceClosedBall`, {forward}`TauCeti.instIsManifoldClosedBall`: the
+  closed unit ball of an $`n`-dimensional real inner product space is an analytic manifold modelled
+  on {name}`EuclideanHalfSpace` of dimension $`n`.
+* {forward}`TauCeti.boundary_closedBall`: its manifold boundary is the unit sphere.
+* {forward}`TauCeti.isInteriorPoint_closedBall_iff`: its interior points are those of norm less than
+  $`1`.
+* {forward}`TauCeti.isOrientedAtlas_closedBall`: in dimension at least two, the charts attached
+  to the isometries $`\varphi` of one orientation class forming an oriented atlas.
+* {forward}`TauCeti.contMDiff_subtypeVal_closedBall`: the inclusion into $`E` is analytic.
+* {forward}`TauCeti.contMDiffWithinAt_iff_comp_subtypeVal_closedBall` and its pointwise, setwise and
+  global versions: a map into the ball is $`C^k` exactly when it is $`C^k` as a map into $`E`.
+* {forward}`LinearIsometry.isSmoothEmbedding_unitClosedBallMap`: a linear isometry from $`F` to $`E`
+  restricts to a smooth embedding of closed unit balls, in the sense of manifolds with boundary. In
+  charts {forward}`TauCeti.closedBallChart` φ and {forward}`TauCeti.closedBallChart` ψ with
+  $`\psi \circ \iota \circ \varphi^{-1}` fixing $`e_0`, the inversions cancel and the map reads as
+  that linear isometry of the model spaces, which is the inclusion of a factor of a product
+  decomposition ({name}`LinearIsometry.prodOrthogonalRangeEquiv`). This is the flat disc
+  $`D^2 \subseteq D^4` bounded by a great circle, the slice disc of the unknot.
+* {forward}`LinearIsometryEquiv.unitClosedBallDiffeomorph`: a linear isometry equivalence restricts
+  to a diffeomorphism of closed unit balls.
+* {forward}`Diffeomorph.restrictUnitClosedBall`: a diffeomorphism of $`E` mapping the closed unit
+  ball onto itself restricts to a diffeomorphism of the closed unit ball.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 1, §4 (manifolds with boundary).
 -/
 
@@ -84,7 +91,8 @@ section Inversion
 
 local notation "e₀" => (EuclideanSpace.single (0 : Fin _) (1 : ℝ))
 
-/-- The first coordinate of the inversion of `y` in the sphere of radius `√2` centred at `-e₀`. -/
+/-- The first coordinate of the inversion of {lean}`y` in the sphere of radius $`\sqrt{2}` centred
+at $`-e_0`. -/
 private theorem inversion_apply_zero {y : EuclideanSpace ℝ (Fin n)} (hy : y ≠ -e₀) :
     inversion (-e₀) √2 y 0 = (1 - ‖y‖ ^ 2) / ‖y + e₀‖ ^ 2 := by
   have hd : ‖y + e₀‖ ≠ 0 := by
@@ -151,9 +159,10 @@ private theorem zero_le_inversion_apply_zero (φ : E ≃ₗᵢ[ℝ] EuclideanSpa
   exact mem_closedBall_zero_iff.1 x.property
 
 /-- The chart of the closed unit ball attached to a linear isometry
-`φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)`: transport along `φ`, then invert in the sphere of radius
-`√2` centred at `-e₀`. It is defined on the ball minus `φ.symm (-e₀)`, maps the unit sphere into
-the boundary hyperplane `{y | y 0 = 0}`, and its target is the whole half-space. -/
+{lean}`φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)`: transport along {lean}`φ`, then invert in the sphere
+of radius $`\sqrt{2}` centred at $`-e_0`. It is defined on the ball minus {lean}`φ.symm (-e₀)`, maps
+the unit sphere into the boundary hyperplane $`\{y \mid y_0 = 0\}`, and its target is the whole
+half-space. -/
 def closedBallChart (φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
     OpenPartialHomeomorph (closedBall (0 : E) 1) (EuclideanHalfSpace n) where
   toFun x := (𝓡∂ n).symm (inversion (-e₀) √2 (φ x))
@@ -184,33 +193,34 @@ def closedBallChart (φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) :
 
 variable (φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
 
-/-- The chart attached to `φ` is defined away from `φ.symm (-e₀)`. -/
+/-- The chart attached to {lean}`φ` is defined away from {lean}`φ.symm (-e₀)`. -/
 @[simp]
 theorem closedBallChart_source :
     (closedBallChart φ).source = {x : closedBall (0 : E) 1 | φ x ≠ -e₀} := (rfl)
 
-/-- The chart attached to `φ` maps onto the whole half-space. -/
+/-- The chart attached to {lean}`φ` maps onto the whole half-space. -/
 @[simp]
 theorem closedBallChart_target : (closedBallChart φ).target = univ := (rfl)
 
-/-- The chart attached to `φ` inverts the image of a point under `φ` and reads the result in the
-half-space; off the source the result is clamped into the half-space by the model. -/
+/-- The chart attached to {lean}`φ` inverts the image of a point under {lean}`φ` and reads the
+result in the half-space; off the source the result is clamped into the half-space by the model. -/
 theorem closedBallChart_apply (x : closedBall (0 : E) 1) :
     closedBallChart φ x = (𝓡∂ n).symm (inversion (-e₀) √2 (φ x)) := (rfl)
 
-/-- On its source, the chart reads a point as the inversion of its image under `φ`. -/
+/-- On its source, the chart reads a point as the inversion of its image under {lean}`φ`. -/
 theorem closedBallChart_apply_val {x : closedBall (0 : E) 1} (hx : φ x ≠ -e₀) :
     (closedBallChart φ x).val = inversion (-e₀) √2 (φ x) := by
   rw [closedBallChart_apply,
     modelWithCornersEuclideanHalfSpace_symm_apply_of_le (zero_le_inversion_apply_zero φ hx)]
 
-/-- The inverse of the chart attached to `φ` inverts a point of the half-space and transports it
-back along `φ`. -/
+/-- The inverse of the chart attached to {lean}`φ` inverts a point of the half-space and transports
+it back along {lean}`φ`. -/
 @[simp]
 theorem closedBallChart_symm_apply_coe (y : EuclideanHalfSpace n) :
     ((closedBallChart φ).symm y : E) = φ.symm (inversion (-e₀) √2 y.val) := (rfl)
 
-/-- The first coordinate of the chart image of `x` is `(1 - ‖x‖ ^ 2) / ‖φ x + e₀‖ ^ 2`. -/
+/-- The first coordinate of the chart image of {lean}`x` is
+$`(1 - \|x\|^2) / \|\varphi x + e_0\|^2`. -/
 private theorem closedBallChart_apply_val_zero {x : closedBall (0 : E) 1} (hx : φ x ≠ -e₀) :
     (closedBallChart φ x).val 0 = (1 - ‖(x : E)‖ ^ 2) / ‖φ x + e₀‖ ^ 2 := by
   rw [closedBallChart_apply_val φ hx, inversion_apply_zero hx, LinearIsometryEquiv.norm_map]
@@ -219,18 +229,19 @@ private theorem closedBallChart_apply_val_zero {x : closedBall (0 : E) 1} (hx : 
 
 variable [Fact (finrank ℝ E = n)]
 
-/-- The isometry identifying `E` with `EuclideanSpace ℝ (Fin n)` from which the preferred charts
-of the closed ball are chosen. -/
+/-- The isometry identifying {lean}`E` with {lean}`EuclideanSpace ℝ (Fin n)` from which the
+preferred charts of the closed ball are chosen. -/
 private def closedBallIsometry : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n) :=
   haveI : FiniteDimensional ℝ E := Module.finite_of_finrank_pos <| by
     rw [Fact.out (p := finrank ℝ E = n)]
     exact Nat.pos_of_neZero n
   ((stdOrthonormalBasis ℝ E).reindex (finCongr Fact.out)).repr
 
-/-- The closed unit ball of an `n`-dimensional real inner product space is a charted space
-modelled on `EuclideanHalfSpace n`, with the charts `closedBallChart φ` for all linear isometries
-`φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)`. Use `atlas_closedBall` and
-`exists_chartAt_closedBall_eq` to reason about the charts. -/
+/-- The closed unit ball of an {lean}`n`-dimensional real inner product space is a charted space
+modelled on {lean}`EuclideanHalfSpace n`, with the charts {forward}`TauCeti.closedBallChart` φ for
+all linear isometries $`\varphi` from $`E` onto {forward_lean}`EuclideanSpace ℝ (Fin n)`. Use
+{forward}`atlas_closedBall` and {forward}`exists_chartAt_closedBall_eq` to reason about the charts.
+-/
 @[irreducible, instance] noncomputable def instChartedSpaceClosedBall :
     ChartedSpace (EuclideanHalfSpace n) (closedBall (0 : E) 1) where
   atlas := range closedBallChart
@@ -244,15 +255,15 @@ modelled on `EuclideanHalfSpace n`, with the charts `closedBallChart φ` for all
     · exact h
   chart_mem_atlas _ := mem_range_self _
 
-/-- The atlas of the closed ball consists of the charts `closedBallChart φ`. -/
+/-- The atlas of the closed ball consists of the charts {forward}`TauCeti.closedBallChart` φ. -/
 @[simp]
 theorem atlas_closedBall :
     atlas (EuclideanHalfSpace n) (closedBall (0 : E) 1) = range closedBallChart := by
   unfold instChartedSpaceClosedBall
   rfl
 
-/-- The preferred chart of the closed ball at `x` is `closedBallChart φ` for an isometry `φ` not
-sending `x` to `-e₀`. -/
+/-- The preferred chart of the closed ball at {lean}`x` is {forward}`TauCeti.closedBallChart` φ for
+an isometry $`\varphi` not sending {lean}`x` to $`-e_0`. -/
 theorem exists_chartAt_closedBall_eq (x : closedBall (0 : E) 1) :
     ∃ φ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n), φ x ≠ -e₀ ∧
       chartAt (EuclideanHalfSpace n) x = closedBallChart φ := by
@@ -262,8 +273,8 @@ theorem exists_chartAt_closedBall_eq (x : closedBall (0 : E) 1) :
   have := mem_chart_source (EuclideanHalfSpace n) x
   rwa [← hφ, closedBallChart_source] at this
 
-/-- The closed unit ball of an `n`-dimensional real inner product space is an analytic manifold
-with boundary. -/
+/-- The closed unit ball of an {lean}`n`-dimensional real inner product space is an analytic
+manifold with boundary. -/
 instance instIsManifoldClosedBall : IsManifold (𝓡∂ n) ω (closedBall (0 : E) 1) := by
   refine isManifold_of_contDiffOn _ _ _ ?_
   rw [atlas_closedBall]
@@ -291,7 +302,7 @@ instance instIsManifoldClosedBall : IsManifold (𝓡∂ n) ω (closedBall (0 : E
 
 /-! ### The boundary is the unit sphere -/
 
-/-- A point of the closed unit ball is a boundary point exactly when it has norm `1`. -/
+/-- A point of the closed unit ball is a boundary point exactly when it has norm $`1`. -/
 @[simp]
 theorem isBoundaryPoint_closedBall_iff {x : closedBall (0 : E) 1} :
     (𝓡∂ n).IsBoundaryPoint x ↔ ‖(x : E)‖ = 1 := by
@@ -303,7 +314,7 @@ theorem isBoundaryPoint_closedBall_iff {x : closedBall (0 : E) 1} :
     eq_comm (a := (0 : ℝ)), sub_eq_zero, eq_comm (a := (1 : ℝ)),
     pow_eq_one_iff_of_nonneg (norm_nonneg (x : E))]
 
-/-- A point of the closed unit ball is an interior point exactly when it has norm less than `1`. -/
+/-- A point of the closed unit ball is an interior point exactly when it has norm less than $`1`. -/
 @[simp]
 theorem isInteriorPoint_closedBall_iff {x : closedBall (0 : E) 1} :
     (𝓡∂ n).IsInteriorPoint x ↔ ‖(x : E)‖ < 1 := by
@@ -321,7 +332,7 @@ theorem boundary_closedBall :
 
 /-! ### Smooth maps to and from the closed ball -/
 
-/-- The inclusion of the closed unit ball into `E` is analytic. -/
+/-- The inclusion of the closed unit ball into {lean}`E` is analytic. -/
 theorem contMDiff_subtypeVal_closedBall {k : ℕ∞ω} :
     ContMDiff (𝓡∂ n) 𝓘(ℝ, E) k (Subtype.val : closedBall (0 : E) 1 → E) := by
   intro x
@@ -341,8 +352,9 @@ theorem contMDiff_subtypeVal_closedBall {k : ℕ∞ω} :
 /-! ### Orientability -/
 
 omit [Fact (finrank ℝ E = n)] in
-/-- Near a point of its domain, the coordinate change from the chart attached to `φ` to the chart
-attached to `ψ`, read in the model, is `y ↦ inversion (ψ (φ⁻¹ (inversion y)))`. -/
+/-- Near a point of its domain, the coordinate change from the chart attached to {lean}`φ` to the
+chart attached to {lean}`ψ`, read in the model, is
+$`y \mapsto \operatorname{inversion}(\psi(\varphi^{-1}(\operatorname{inversion}(y))))`. -/
 private theorem closedBallChart_symm_trans_eventuallyEq (φ ψ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
     {z : EuclideanHalfSpace n} (hz : z ∈ ((closedBallChart φ).symm ≫ₕ closedBallChart ψ).source) :
     (𝓡∂ n) ∘ ((closedBallChart φ).symm ≫ₕ closedBallChart ψ) ∘ (𝓡∂ n).symm
@@ -362,10 +374,11 @@ private theorem closedBallChart_symm_trans_eventuallyEq (φ ψ : E ≃ₗᵢ[ℝ
     closedBallChart_symm_apply_coe, LinearIsometryEquiv.trans_apply]
 
 omit [Fact (finrank ℝ E = n)] in
-/-- The coordinate change from the chart attached to `φ` to the chart attached to `ψ` preserves
-orientation when the linear isometry `ψ ∘ φ⁻¹` of the model space does. In the model it is
-`y ↦ inversion (ψ (φ⁻¹ (inversion y)))`, and each of the two inversions reverses orientation
-(`EuclideanGeometry.det_fderiv_inversion_neg`). -/
+/-- The coordinate change from the chart attached to {lean}`φ` to the chart attached to {lean}`ψ`
+preserves orientation when the linear isometry $`\psi \circ \varphi^{-1}` of the model space does.
+In the model it is
+$`y \mapsto \operatorname{inversion}(\psi(\varphi^{-1}(\operatorname{inversion}(y))))`, and each of
+the two inversions reverses orientation ({name}`EuclideanGeometry.det_fderiv_inversion_neg`). -/
 private theorem orientationPreservingOn_closedBallChart_symm_trans
     (φ ψ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
     (h : 0 < (LinearEquiv.det (φ.symm.trans ψ).toLinearEquiv : ℝ)) :
@@ -444,16 +457,17 @@ theorem isOrientedAtlas_closedBall {k : ℕ∞ω} [NeZero k]
     exact ⟨orientationPreservingOn_closedBallChart_symm_trans φ ψ (hdet φ ψ hφ hψ),
       orientationPreservingOn_closedBallChart_symm_trans ψ φ (hdet ψ φ hψ hφ)⟩
 
-/-! ### The closed unit ball of `EuclideanSpace ℝ (Fin n)` -/
+/-! ### The closed unit ball of {forward_lean}`EuclideanSpace ℝ (Fin n)` -/
 
-/-- The closed unit ball of `EuclideanSpace ℝ (Fin n)` is a charted space modelled on
-`EuclideanHalfSpace n`. -/
+/-- The closed unit ball of {lean}`EuclideanSpace ℝ (Fin n)` is a charted space modelled on
+{lean}`EuclideanHalfSpace n`. -/
 instance instChartedSpaceClosedBallEuclideanSpace :
     ChartedSpace (EuclideanHalfSpace n) (closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) :=
   have := Fact.mk (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := n))
   instChartedSpaceClosedBall
 
-/-- The closed unit ball of `EuclideanSpace ℝ (Fin n)` is an analytic manifold with boundary. -/
+/-- The closed unit ball of {lean}`EuclideanSpace ℝ (Fin n)` is an analytic manifold with boundary.
+-/
 instance instIsManifoldClosedBallEuclideanSpace :
     IsManifold (𝓡∂ n) ω (closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) :=
   have := Fact.mk (finrank_euclideanSpace_fin (𝕜 := ℝ) (n := n))
@@ -462,8 +476,8 @@ instance instIsManifoldClosedBallEuclideanSpace :
 variable {F H : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H]
   {I : ModelWithCorners ℝ F H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- A map into the closed unit ball is `C^k` within a set at a point exactly when its
-composition with the inclusion into `E` is. The point need not belong to the set. -/
+/-- A map into the closed unit ball is $`C^k` within a set at a point exactly when its
+composition with the inclusion into {lean}`E` is. The point need not belong to the set. -/
 @[simp]
 theorem contMDiffWithinAt_iff_comp_subtypeVal_closedBall {k : ℕ∞ω}
     {f : M → closedBall (0 : E) 1} {s : Set M} {x : M} :
@@ -484,23 +498,23 @@ theorem contMDiffWithinAt_iff_comp_subtypeVal_closedBall {k : ℕ∞ω}
     simp [h, closedBallChart_apply_val φ hy]
   · simp [h, closedBallChart_apply_val φ hx]
 
-/-- A map into the closed unit ball is `C^k` at a point exactly when its composition with
-the inclusion into `E` is. -/
+/-- A map into the closed unit ball is $`C^k` at a point exactly when its composition with
+the inclusion into {lean}`E` is. -/
 @[simp]
 theorem contMDiffAt_iff_comp_subtypeVal_closedBall {k : ℕ∞ω}
     {f : M → closedBall (0 : E) 1} {x : M} :
     ContMDiffAt I (𝓡∂ n) k f x ↔ ContMDiffAt I 𝓘(ℝ, E) k (Subtype.val ∘ f) x := by
   simp only [← contMDiffWithinAt_univ, contMDiffWithinAt_iff_comp_subtypeVal_closedBall]
 
-/-- A map into the closed unit ball is `C^k` on a set exactly when its composition with
-the inclusion into `E` is. -/
+/-- A map into the closed unit ball is $`C^k` on a set exactly when its composition with
+the inclusion into {lean}`E` is. -/
 @[simp]
 theorem contMDiffOn_iff_comp_subtypeVal_closedBall {k : ℕ∞ω}
     {f : M → closedBall (0 : E) 1} {s : Set M} :
     ContMDiffOn I (𝓡∂ n) k f s ↔ ContMDiffOn I 𝓘(ℝ, E) k (Subtype.val ∘ f) s := by
   simp only [ContMDiffOn, contMDiffWithinAt_iff_comp_subtypeVal_closedBall]
 
-/-- A map into the closed unit ball is `C^k` exactly when it is `C^k` as a map into `E`. -/
+/-- A map into the closed unit ball is $`C^k` exactly when it is $`C^k` as a map into {lean}`E`. -/
 @[simp]
 theorem contMDiff_iff_comp_subtypeVal_closedBall {k : ℕ∞ω} {f : M → closedBall (0 : E) 1} :
     ContMDiff I (𝓡∂ n) k f ↔ ContMDiff I 𝓘(ℝ, E) k (Subtype.val ∘ f) := by
@@ -512,8 +526,8 @@ section Diffeomorph
 
 variable {k : ℕ∞ω}
 
-/-- A `C^k` diffeomorphism of `E` which maps the closed unit ball onto itself restricts to a `C^k`
-diffeomorphism of the closed unit ball, in the sense of manifolds with boundary. -/
+/-- A $`C^k` diffeomorphism of {lean}`E` which maps the closed unit ball onto itself restricts to a
+$`C^k` diffeomorphism of the closed unit ball, in the sense of manifolds with boundary. -/
 def _root_.Diffeomorph.restrictUnitClosedBall (f : E ≃ₘ^k⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ E)
     (hf : ∀ x, ‖f x‖ ≤ 1 ↔ ‖x‖ ≤ 1) :
     closedBall (0 : E) 1 ≃ₘ^k⟮𝓡∂ n, 𝓡∂ n⟯ closedBall (0 : E) 1 where
@@ -549,9 +563,9 @@ variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {m : ℕ} 
   [Fact (finrank ℝ F = m)] (ι : F →ₗᵢ[ℝ] E)
 
 omit [Fact (finrank ℝ F = m)] in
-/-- Given a chart isometry `φ` of the closed ball of `F`, there is a chart isometry `ψ` of the
-closed ball of `E` in which `ι` reads as a linear isometry `L` of the model spaces fixing `e₀`, the
-negative of the centre of the inversions defining the charts. -/
+/-- Given a chart isometry {lean}`φ` of the closed ball of {lean}`F`, there is a chart isometry
+$`\psi` of the closed ball of {lean}`E` in which {lean}`ι` reads as a linear isometry $`L` of the
+model spaces fixing $`e_0`, the negative of the centre of the inversions defining the charts. -/
 private theorem exists_linearIsometryEquiv_comp_eq (φ : F ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)) :
     ∃ (ψ : E ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
       (L : EuclideanSpace ℝ (Fin m) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)),
@@ -601,18 +615,18 @@ theorem _root_.LinearIsometry.isImmersionAt_unitClosedBallMap (x : closedBall (0
     modelWithCornersEuclideanHalfSpace_symm_apply_of_le hLu,
     modelWithCornersEuclideanHalfSpace_apply, LinearIsometry.prodOrthogonalRangeEquiv_apply_zero]
 
-/-- The restriction of a linear isometry to the closed unit balls is a `C^k` immersion. -/
+/-- The restriction of a linear isometry to the closed unit balls is a $`C^k` immersion. -/
 theorem _root_.LinearIsometry.isImmersion_unitClosedBallMap :
     IsImmersion (𝓡∂ m) (𝓡∂ n) k ι.unitClosedBallMap :=
   isImmersion_iff_forall_isImmersionAt.2 ι.isImmersionAt_unitClosedBallMap
 
-/-- The restriction of a linear isometry to the closed unit balls is a `C^k` smooth embedding of
+/-- The restriction of a linear isometry to the closed unit balls is a $`C^k` smooth embedding of
 manifolds with boundary. -/
 theorem _root_.LinearIsometry.isSmoothEmbedding_unitClosedBallMap :
     IsSmoothEmbedding (𝓡∂ m) (𝓡∂ n) k ι.unitClosedBallMap :=
   ⟨ι.isImmersion_unitClosedBallMap, ι.isEmbedding_unitClosedBallMap⟩
 
-/-- A linear isometry equivalence restricts to a `C^k` diffeomorphism of closed unit balls, in the
+/-- A linear isometry equivalence restricts to a $`C^k` diffeomorphism of closed unit balls, in the
 sense of manifolds with boundary. -/
 def _root_.LinearIsometryEquiv.unitClosedBallDiffeomorph (e : F ≃ₗᵢ[ℝ] E) :
     closedBall (0 : F) 1 ≃ₘ^k⟮𝓡∂ m, 𝓡∂ n⟯ closedBall (0 : E) 1 where

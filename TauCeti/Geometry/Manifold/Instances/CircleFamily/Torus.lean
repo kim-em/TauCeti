@@ -9,98 +9,113 @@ public import TauCeti.Geometry.Manifold.Instances.AddCircle.Torus
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily.Pullback
 public import TauCeti.Geometry.Manifold.ContMDiff.Pi
 public import TauCeti.Geometry.Manifold.IsManifold.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth families of tori with finitely many varying positive periods
 
-For a finite index type `ι` and positive period functions `p i : B → ℝ_{>0}` on a manifold `B`,
-the family `TauCeti.TorusFamily p` has the torus `∀ i, AddCircle (p i b)` as its fiber over `b`.
-For a single period function this is the family of circles `TauCeti.CircleFamily.Pullback`; here
-the periods of the different factors vary independently.
+For a finite index type $`\iota` and positive period functions $`p i : B \to \mathbb{R}_{>0}` on a
+manifold $`B`, the family {forward_lean}`TauCeti.TorusFamily p` has the torus
+$`\forall i, \operatorname{AddCircle}(p i b)` as its fiber over $`b`. For a single period function
+this is the family of circles {name}`TauCeti.CircleFamily.Pullback`; here the periods of the
+different factors vary independently.
 
 As for families of circles, the topology and smooth structure are transported through an explicit
-normalization `N_p (b, x) = (b, (D_(p i b, 1) (x i))ᵢ)` to the product `B × (ι → AddCircle 1)`,
-where `D_(p, q) : AddCircle p ≃ AddCircle q` is the rescaling `[t]_p ↦ [(q / p) t]_q`. The
-construction needs no regularity of the period functions. The smooth structure is modelled on
-`IB.prod (ModelWithCorners.pi fun _ ↦ 𝓘(ℝ))`, the model of `B` times the product model of the unit
-torus. The inclusion of each fixed torus `∀ i, AddCircle (p i b)`, with its product smooth
-structure, is smooth, identifies that torus with the fiber of the smooth base projection, and has a
-smooth retraction from the family.
+normalization $`N_p (b, x) = (b, (D_{p i b, 1} (x i))_i)` to the product
+$`B \times (\iota \to \operatorname{AddCircle}(1))`, where
+$`D_{p, q} : \operatorname{AddCircle}(p) \simeq \operatorname{AddCircle}(q)` is the rescaling
+$`[t]_p \mapsto [(q / p) t]_q`. The construction needs no regularity of the period functions. The
+smooth structure is modelled on $`I_B \times \prod_{i \in \iota} \mathcal{I}(\mathbb{R})`, the
+{name}`ModelWithCorners.prod` of the model $`I_B` of $`B` and the product model
+({name}`ModelWithCorners.pi`) of the unit torus. The inclusion of each fixed torus
+$`\forall i, \operatorname{AddCircle}(p i b)`, with its product smooth structure, is smooth,
+identifies that torus with the fiber of the smooth base projection, and has a smooth retraction from
+the family.
 
-The `i`-th coordinate `(b, x) ↦ (b, x i)` (`TauCeti.TorusFamily.coord`) is a smooth map to the
-family of circles of `p i`. The family is the fiber product of these circle families over `B`: a
-map into it is continuous, or `C^n`, exactly when its base and all its coordinates are
-(`TauCeti.TorusFamily.continuous_iff`, `TauCeti.TorusFamily.contMDiff_iff`), and for nonempty `ι`
-a point is determined by its coordinates.
+The $`i`-th coordinate $`(b, x) \mapsto (b, x i)` ({forward}`TauCeti.TorusFamily.coord`) is a smooth
+map to the family of circles of $`p i`. The family is the fiber product of these circle families
+over $`B`: a map into it is continuous, or $`C^n`, exactly when its base and all its coordinates are
+({forward}`TauCeti.TorusFamily.continuous_iff`, {forward}`TauCeti.TorusFamily.contMDiff_iff`), and
+for nonempty $`\iota` a point is determined by its coordinates.
 
-Base change along `f : B' → B` is the map `(b', x) ↦ (f b', x)` from the family of the periods
-`p i ∘ f`; in normalized coordinates it is `f × id`, so it is smooth, a local diffeomorphism or an
-open embedding when `f` is. Along a continuous, or `C^n`, map `f` the family of `p i ∘ f` is the
-fiber product of `f` and the base projection of the family of `p`. Base change along the inclusion
-of an open subset restricts the family to the part over that subset. For two families of period
-functions `p` and `q`, the fiberwise rescaling `(b, x) ↦ (b, (D_(p i b, q i b) (x i))ᵢ)` is a
-smooth diffeomorphism of families preserving the normalized angles, with the identity, inverse and
-composition laws, compatible with the coordinates and with base change. As maps, the normalizations
-and the rescalings do not depend on the smoothness index with which they are bundled, so they are
-differentiable for every index (`TauCeti.TorusFamily.mdifferentiable_normalization`,
-`TauCeti.TorusFamily.mdifferentiable_rescale`).
+Base change along $`f : B' \to B` is the map $`(b', x) \mapsto (f b', x)` from the family of the
+periods $`p i \circ f`; in normalized coordinates it is $`f \times id`, so it is smooth, a local
+diffeomorphism or an open embedding when $`f` is. Along a continuous, or $`C^n`, map $`f` the family
+of $`p i \circ f` is the fiber product of $`f` and the base projection of the family of $`p`. Base
+change along the inclusion of an open subset restricts the family to the part over that subset. For
+two families of period functions $`p` and $`q`, the fiberwise rescaling
+$`(b, x) \mapsto (b, (D_{p i b, q i b} (x i))_i)` is a smooth diffeomorphism of families preserving
+the normalized angles, with the identity, inverse and composition laws, compatible with the
+coordinates and with base change. As maps, the normalizations and the rescalings do not depend on
+the smoothness index with which they are bundled, so they are differentiable for every index
+({forward}`TauCeti.TorusFamily.mdifferentiable_normalization`,
+{forward}`TauCeti.TorusFamily.mdifferentiable_rescale`).
 
-The **real representative map** `Q(b, t) = (b, ([t i]_(p i b))ᵢ)` from `B × (ι → ℝ)`
-(`TauCeti.TorusFamily.representative`) is surjective, with a representative of each point over `b`
-in the fundamental window `0 ≤ t i < p i b`
-(`TauCeti.TorusFamily.exists_forall_mem_Ico_and_representative_eq`), hence in every window `‖t‖ ≤ R`
-with `p i b ≤ R` (`TauCeti.TorusFamily.exists_norm_le_and_representative_eq`), and its fibres are
-exactly the orbits of the deck translations `(b, t) ↦ (b, t + (k i * p i b)ᵢ)` for `k : ι → ℤ`
-(`TauCeti.TorusFamily.representative_eq_representative_iff`). After the real normalization
-`(b, t) ↦ (b, (t i / p i b)ᵢ)`, a homeomorphism for continuous periods and a diffeomorphism for
-smooth ones, it is the product of the identity of `B` with the covering map
-`(ι → ℝ) → (ι → ℝ / ℤ)` of the unit torus. Hence `Q` is a covering map for continuous periods, with
-finitely many factors, and a local diffeomorphism for `C^n` periods. It is differentiable at every
-point over which the periods are (`TauCeti.TorusFamily.mdifferentiableAt_representative`).
+The *real representative map* $`Q(b, t) = (b, ([t i]_{p i b})_i)` from
+$`B \times (\iota \to \mathbb{R})` ({forward}`TauCeti.TorusFamily.representative`) is surjective,
+with a representative of each point over $`b` in the fundamental window $`0 \le t i < p i b`
+({forward}`TauCeti.TorusFamily.exists_forall_mem_Ico_and_representative_eq`), hence in every window
+$`\|t\| \le R` with $`p i b \le R`
+({forward}`TauCeti.TorusFamily.exists_norm_le_and_representative_eq`), and its fibres are exactly
+the orbits of the deck translations $`(b, t) \mapsto (b, t + (k i \cdot p i b)_i)` for
+$`k : \iota \to \mathbb{Z}` ({forward}`TauCeti.TorusFamily.representative_eq_representative_iff`).
+After the real normalization $`(b, t) \mapsto (b, (t i / p i b)_i)`, a homeomorphism for continuous
+periods and a diffeomorphism for smooth ones, it is the product of the identity of $`B` with the
+covering map $`(\iota \to \mathbb{R}) \to (\iota \to \mathbb{R} / \mathbb{Z})` of the unit torus.
+Hence $`Q` is a covering map for continuous periods, with finitely many factors, and a local
+diffeomorphism for $`C^n` periods. It is differentiable at every point over which the periods are
+({forward}`TauCeti.TorusFamily.mdifferentiableAt_representative`).
 
 ## Main definitions
 
-* `TauCeti.TorusFamily p`: the family of the tori `∀ i, AddCircle (p i b)` over `B`.
-* `TauCeti.TorusFamily.normalization p IB n`: the normalization
-  `(b, x) ↦ (b, (D_(p i b, 1) (x i))ᵢ)`, a `C^n` diffeomorphism onto `B × (ι → AddCircle 1)`.
-* `TauCeti.TorusFamily.coord p i`: the `i`-th coordinate, a map to the family of circles of `p i`.
-* `TauCeti.TorusFamily.retraction p b`: the retraction onto the torus over `b`.
-* `TauCeti.TorusFamily.comap p f`: base change along `f`.
-* `TauCeti.TorusFamily.rescale p IB q n`: the fiberwise rescaling from the periods `p` to the
-  periods `q`.
-* `TauCeti.TorusFamily.representative p`: the real representative map
-  `(b, t) ↦ (b, ([t i]_(p i b))ᵢ)`.
-* `TauCeti.TorusFamily.realNormalization p IB hp`: the diffeomorphism
-  `(b, t) ↦ (b, (t i / p i b)ᵢ)` of `B × (ι → ℝ)`.
+* {forward_lean}`TauCeti.TorusFamily p`: the family of the tori
+  $`\forall i, \operatorname{AddCircle}(p i b)` over $`B`.
+* {forward}`TauCeti.TorusFamily.normalization` applied to $`p`, $`IB` and $`n`: the normalization
+  $`(b, x) \mapsto (b, (D_{p i b, 1} (x i))_i)`, a $`C^n` diffeomorphism onto
+  $`B \times (\iota \to \operatorname{AddCircle}(1))`.
+* {forward_lean}`TauCeti.TorusFamily.coord p i`: the $`i`-th coordinate, a map to the family of
+  circles of $`p i`.
+* {forward_lean}`TauCeti.TorusFamily.retraction p b`: the retraction onto the torus over $`b`.
+* {forward_lean}`TauCeti.TorusFamily.comap p f`: base change along $`f`.
+* {forward}`TauCeti.TorusFamily.rescale` applied to $`p`, $`IB`, $`q` and $`n`: the fiberwise
+  rescaling from the periods $`p` to the periods $`q`.
+* {forward_lean}`TauCeti.TorusFamily.representative p`: the real representative map
+  $`(b, t) \mapsto (b, ([t i]_{p i b})_i)`.
+* {forward}`TauCeti.TorusFamily.realNormalization` applied to $`p`, $`IB` and $`hp`: the
+  diffeomorphism $`(b, t) \mapsto (b, (t i / p i b)_i)` of $`B \times (\iota \to \mathbb{R})`.
 
 ## Main results
 
-* `TauCeti.TorusFamily.contMDiff_base`, `TauCeti.TorusFamily.contMDiff_mk`,
-  `TauCeti.TorusFamily.contMDiff_retraction`: the base projection, the inclusion of a fixed torus
-  and the retraction onto it are smooth.
-* `TauCeti.TorusFamily.fiberHomeomorph`: the torus over `b` is homeomorphic to the subspace fiber
-  of the base projection.
-* `TauCeti.TorusFamily.contMDiff_coord`, `TauCeti.TorusFamily.contMDiffWithinAt_iff`: the
-  coordinates are smooth, and a map into the family is `C^n` within a set at a point exactly when
-  its base and its coordinates are.
-* `TauCeti.TorusFamily.contMDiffWithinAt_comap`, `TauCeti.TorusFamily.isLocalDiffeomorphAt_comap`,
-  `TauCeti.TorusFamily.opensHomeomorph`: smooth base change and open restriction.
-* `TauCeti.TorusFamily.comapFiberProductHomeomorph`, `TauCeti.TorusFamily.contMDiff_iff_comap`:
-  base change is a fiber product, topologically and smoothly.
-* `TauCeti.TorusFamily.rescale_mk`, `TauCeti.TorusFamily.rescale_trans`,
-  `TauCeti.TorusFamily.coord_rescale`: the fiberwise rescalings.
-* `TauCeti.TorusFamily.representative_add_intCast_mul`,
-  `TauCeti.TorusFamily.representative_eq_representative_iff`: the fibres of the real
+* {forward}`TauCeti.TorusFamily.contMDiff_base`, {forward}`TauCeti.TorusFamily.contMDiff_mk`,
+  {forward}`TauCeti.TorusFamily.contMDiff_retraction`: the base projection, the inclusion of a fixed
+  torus and the retraction onto it are smooth.
+* {forward}`TauCeti.TorusFamily.fiberHomeomorph`: the torus over $`b` is homeomorphic to the
+  subspace fiber of the base projection.
+* {forward}`TauCeti.TorusFamily.contMDiff_coord`,
+  {forward}`TauCeti.TorusFamily.contMDiffWithinAt_iff`: the coordinates are smooth, and a map into
+  the family is $`C^n` within a set at a point exactly when its base and its coordinates are.
+* {forward}`TauCeti.TorusFamily.contMDiffWithinAt_comap`,
+  {forward}`TauCeti.TorusFamily.isLocalDiffeomorphAt_comap`,
+  {forward}`TauCeti.TorusFamily.opensHomeomorph`: smooth base change and open restriction.
+* {forward}`TauCeti.TorusFamily.comapFiberProductHomeomorph`,
+  {forward}`TauCeti.TorusFamily.contMDiff_iff_comap`: base change is a fiber product, topologically
+  and smoothly.
+* {forward}`TauCeti.TorusFamily.rescale_mk`, {forward}`TauCeti.TorusFamily.rescale_trans`,
+  {forward}`TauCeti.TorusFamily.coord_rescale`: the fiberwise rescalings.
+* {forward}`TauCeti.TorusFamily.representative_add_intCast_mul`,
+  {forward}`TauCeti.TorusFamily.representative_eq_representative_iff`: the fibres of the real
   representative map are the orbits of the deck translations.
-* `TauCeti.TorusFamily.isCoveringMap_representative`,
-  `TauCeti.TorusFamily.isLocalDiffeomorph_representative`: the real representative map is a
+* {forward}`TauCeti.TorusFamily.isCoveringMap_representative`,
+  {forward}`TauCeti.TorusFamily.isLocalDiffeomorph_representative`: the real representative map is a
   covering map and a local diffeomorphism.
-* `TauCeti.TorusFamily.mdifferentiableAt_representative`: the real representative map is
+* {forward}`TauCeti.TorusFamily.mdifferentiableAt_representative`: the real representative map is
   differentiable over every point at which the periods are.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (families of invariant tori whose periods vary with
   the action variables).
 -/
@@ -114,8 +129,8 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- The family of the tori `∀ i, AddCircle (p i b)` over a base `B`, for finitely many positive
-period functions `p i : B → ℝ_{>0}`. -/
+/-- The family of the tori $`\forall i, \operatorname{AddCircle}(p i b)` over a base {lean}`B`, for
+finitely many positive period functions $`p i : B \to \mathbb{R}_{>0}`. -/
 @[ext]
 structure TorusFamily {B ι : Type*} (p : ι → B → PositivePeriod) where
   /-- The base point. -/
@@ -156,12 +171,12 @@ theorem normalizationEquiv_symm_apply (z : B × (ι → AddCircle (1 : ℝ))) :
 def retraction (b : B) (z : TorusFamily p) : ∀ i, AddCircle (p i b : ℝ) :=
   fun i ↦ (AddCircle.diffeomorphAddCircle (p i b : ℝ) 1 ⊤).symm ((normalizationEquiv p z).2 i)
 
-/-- The retraction to the torus over `b` is a left inverse of the inclusion of that torus. -/
+/-- The retraction to the torus over {lean}`b` is a left inverse of the inclusion of that torus. -/
 @[simp]
 theorem retraction_mk (b : B) (x : ∀ i, AddCircle (p i b : ℝ)) : retraction p b (mk b x) = x :=
   funext fun i ↦ (AddCircle.diffeomorphAddCircle (p i b : ℝ) 1 ⊤).symm_apply_apply (x i)
 
-/-- On the fiber over `b`, the inclusion of the torus over `b` is a right inverse of the
+/-- On the fiber over {lean}`b`, the inclusion of the torus over {lean}`b` is a right inverse of the
 retraction. -/
 theorem mk_retraction {b : B} {z : TorusFamily p} (h : z.base = b) :
     mk b (retraction p b z) = z := by
@@ -169,8 +184,8 @@ theorem mk_retraction {b : B} {z : TorusFamily p} (h : z.base = b) :
   rcases z with ⟨b, x⟩
   exact congrArg (mk b) (retraction_mk p b x)
 
-/-- The retraction to the torus over `b` rescales each factor from its period at the base point to
-its period at `b`. -/
+/-- The retraction to the torus over {lean}`b` rescales each factor from its period at the base
+point to its period at {lean}`b`. -/
 @[simp]
 theorem retraction_apply (b : B) (z : TorusFamily p) (i : ι) :
     retraction p b z i =
@@ -181,12 +196,13 @@ theorem retraction_apply (b : B) (z : TorusFamily p) (i : ι) :
 
 /-! ### Coordinates -/
 
-/-- The `i`-th coordinate `(b, x) ↦ (b, x i)`, from the family of tori to the family of circles of
-the `i`-th period function. -/
+/-- The {lean}`i`-th coordinate $`(b, x) \mapsto (b, x i)`, from the family of tori to the family of
+circles of the {lean}`i`-th period function. -/
 @[expose] def coord (i : ι) (z : TorusFamily p) : CircleFamily.Pullback (p i) :=
   ⟨z.base, z.point i⟩
 
-/-- The `i`-th coordinate of a point of the torus over `b` is its `i`-th factor, over `b`. -/
+/-- The {lean}`i`-th coordinate of a point of the torus over {lean}`b` is its {lean}`i`-th factor,
+over {lean}`b`. -/
 @[simp]
 theorem coord_mk (i : ι) (b : B) (x : ∀ i, AddCircle (p i b : ℝ)) :
     coord p i (mk b x) = CircleFamily.Pullback.mk b (x i) := (rfl)
@@ -195,11 +211,11 @@ theorem coord_mk (i : ι) (b : B) (x : ∀ i, AddCircle (p i b : ℝ)) :
 @[simp]
 theorem base_coord (i : ι) (z : TorusFamily p) : (coord p i z).base = z.base := (rfl)
 
-/-- The point of the `i`-th coordinate is the `i`-th factor of the point. -/
+/-- The point of the {lean}`i`-th coordinate is the {lean}`i`-th factor of the point. -/
 @[simp]
 theorem point_coord (i : ι) (z : TorusFamily p) : (coord p i z).point = z.point i := (rfl)
 
-/-- For nonempty `ι`, a point of the family is determined by its coordinates. -/
+/-- For nonempty {lean}`ι`, a point of the family is determined by its coordinates. -/
 theorem coord_injective [Nonempty ι] :
     Function.Injective fun z : TorusFamily p ↦ (coord p · z) := by
   intro z w h
@@ -217,17 +233,17 @@ theorem coord_injective [Nonempty ι] :
 
 variable {B' : Type*} (f : B' → B)
 
-/-- **Base change** along `f : B' → B`: the point `x` of the torus over `b'` in the family of the
-periods `p i ∘ f` is sent to the same point of the same torus, over `f b'`, in the family of
-`p`. -/
+/-- *Base change* along $`f : B' \to B`: the point $`x` of the torus over $`b'` in the family of the
+periods $`p i \circ f` is sent to the same point of the same torus, over $`f(b')`, in the family of
+{lean}`p`. -/
 def comap (z : TorusFamily fun i ↦ p i ∘ f) : TorusFamily p := ⟨f z.base, z.point⟩
 
-/-- Base change sends the torus over `b'` to the torus over `f b'`. -/
+/-- Base change sends the torus over {lean}`b'` to the torus over {lean}`f b'`. -/
 @[simp]
 theorem comap_mk (b' : B') (x : ∀ i, AddCircle (p i (f b') : ℝ)) :
     comap p f (mk b' x) = mk (f b') x := (rfl)
 
-/-- Base change covers `f`. -/
+/-- Base change covers {lean}`f`. -/
 @[simp]
 theorem base_comap (z : TorusFamily fun i ↦ p i ∘ f) : (comap p f z).base = f z.base := (rfl)
 
@@ -235,8 +251,8 @@ theorem base_comap (z : TorusFamily fun i ↦ p i ∘ f) : (comap p f z).base = 
 @[simp]
 theorem comap_id : comap p (id : B → B) = id := (rfl)
 
-/-- Base change is functorial: base change along `f ∘ g` is base change along `g`, then along
-`f`. -/
+/-- Base change is functorial: base change along $`f \circ g` is base change along {lean}`g`, then
+along {lean}`f`. -/
 theorem comap_comp {B'' : Type*} (g : B'' → B') :
     comap p (f ∘ g) = comap p f ∘ comap (fun i ↦ p i ∘ f) g := (rfl)
 
@@ -247,11 +263,11 @@ theorem coord_comap (i : ι) (z : TorusFamily fun i ↦ p i ∘ f) :
   rcases z with ⟨b', x⟩
   exact (CircleFamily.Pullback.comap_mk (p i) f b' (x i)).symm
 
-/-- In normalized coordinates, base change along `f` is `f × id`. -/
+/-- In normalized coordinates, base change along {lean}`f` is $`f \times id`. -/
 private theorem normalizationEquiv_comap (z : TorusFamily fun i ↦ p i ∘ f) :
     normalizationEquiv p (comap p f z) = Prod.map f id (normalizationEquiv _ z) := (rfl)
 
-/-- The image of base change is the part of the family over the image of `f`. -/
+/-- The image of base change is the part of the family over the image of {lean}`f`. -/
 theorem range_comap : range (comap p f) = base ⁻¹' range f := by
   ext z
   refine ⟨?_, fun ⟨b', hb'⟩ ↦ ?_⟩
@@ -335,7 +351,7 @@ theorem coe_fiberHomeomorph (b : B) (x : ∀ i, AddCircle (p i b : ℝ)) :
 theorem fiberHomeomorph_symm_apply (b : B) (z : {z : TorusFamily p // z.base = b}) :
     (fiberHomeomorph p b).symm z = retraction p b z.val := (rfl)
 
-/-- In normalized coordinates, the `i`-th coordinate keeps the base point and the `i`-th
+/-- In normalized coordinates, the {lean}`i`-th coordinate keeps the base point and the {lean}`i`-th
 normalized angle. -/
 private theorem normalizationHomeomorph_comp_coord (i : ι) :
     CircleFamily.Pullback.normalizationHomeomorph (p i) ∘ coord p i =
@@ -395,8 +411,8 @@ end ContinuousIff
 
 variable [TopologicalSpace B']
 
-/-- Base change is continuous within the part of the family over `s` at a point over which `f` is
-continuous within `s`. -/
+/-- Base change is continuous within the part of the family over {lean}`s` at a point over which
+{lean}`f` is continuous within {lean}`s`. -/
 theorem continuousWithinAt_comap {s : Set B'} {z : TorusFamily fun i ↦ p i ∘ f}
     (hf : ContinuousWithinAt f s z.base) : ContinuousWithinAt (comap p f) (base ⁻¹' s) z := by
   have h : normalizationHomeomorph p ∘ comap p f =
@@ -405,13 +421,14 @@ theorem continuousWithinAt_comap {s : Set B'} {z : TorusFamily fun i ↦ p i ∘
   exact (hf.comp (continuous_base _).continuousWithinAt (mapsTo_preimage _ _)).prodMk
     (continuous_snd.comp (normalizationHomeomorph _).continuous).continuousWithinAt
 
-/-- Base change is continuous at a point over which `f` is continuous. -/
+/-- Base change is continuous at a point over which {lean}`f` is continuous. -/
 theorem continuousAt_comap {z : TorusFamily fun i ↦ p i ∘ f} (hf : ContinuousAt f z.base) :
     ContinuousAt (comap p f) z := by
   rw [← continuousWithinAt_univ] at hf ⊢
   simpa only [preimage_univ] using continuousWithinAt_comap p f hf
 
-/-- Base change is continuous on the part of the family over a set on which `f` is continuous. -/
+/-- Base change is continuous on the part of the family over a set on which {lean}`f` is continuous.
+-/
 theorem continuousOn_comap {s : Set B'} (hf : ContinuousOn f s) :
     ContinuousOn (comap p f) (base ⁻¹' s) :=
   fun _ hz ↦ continuousWithinAt_comap p f (hf _ hz)
@@ -431,8 +448,9 @@ theorem isOpenEmbedding_comap (hf : IsOpenEmbedding f) : IsOpenEmbedding (comap 
   exact (normalizationHomeomorph p).symm.isOpenEmbedding.comp
     ((hf.prodMap IsOpenEmbedding.id).comp (normalizationHomeomorph _).isOpenEmbedding)
 
-/-- **Open restriction.** Over an open subset `U` of the base, base change along the inclusion
-identifies the family of `p` restricted to `U` with the open part of the family over `U`. -/
+/-- *Open restriction.* Over an open subset {lean}`U` of the base, base change along the inclusion
+identifies the family of {lean}`p` restricted to {lean}`U` with the open part of the family over
+{lean}`U`. -/
 def opensHomeomorph (U : TopologicalSpace.Opens B) :
     TorusFamily (fun i ↦ p i ∘ ((↑) : U → B)) ≃ₜ (base ⁻¹' (U : Set B) : Set (TorusFamily p)) :=
   (isOpenEmbedding_comap p _ U.isOpenEmbedding').isEmbedding.toHomeomorph.trans
@@ -444,9 +462,10 @@ theorem coe_opensHomeomorph (U : TopologicalSpace.Opens B)
     (z : TorusFamily fun i ↦ p i ∘ ((↑) : U → B)) :
     (opensHomeomorph p U z : TorusFamily p) = comap p ((↑) : U → B) z := (rfl)
 
-/-- **Base change is a fiber product.** For continuous `f : B' → B`, the map
-`z ↦ (z.base, comap p f z)` is a homeomorphism from the family of the periods `p i ∘ f` onto the
-pairs `(b', w)` of a point of `B'` and a point of the family of `p` over `f b'`. -/
+/-- *Base change is a fiber product.* For continuous $`f : B' \to B`, the map
+{lean}`fun (z : TorusFamily fun i ↦ p i ∘ f) ↦ (z.base, comap p f z)` is a homeomorphism from the
+family of the periods $`p i \circ f` onto the pairs $`(b', w)` of a point of {lean}`B'` and a point
+of the family of {lean}`p` over $`f(b')`. -/
 def comapFiberProductHomeomorph (hf : Continuous f) :
     TorusFamily (fun i ↦ p i ∘ f) ≃ₜ {w : B' × TorusFamily p // f w.1 = w.2.base} where
   toFun z := ⟨(z.base, comap p f z), (base_comap p f z).symm⟩
@@ -487,8 +506,8 @@ change. -/
 theorem coe_comapFiberProductHomeomorph (hf : Continuous f) (z : TorusFamily fun i ↦ p i ∘ f) :
     (comapFiberProductHomeomorph p f hf z).val = (z.base, comap p f z) := (rfl)
 
-/-- The inverse fiber-product homeomorphism of base change keeps the point of `B'` and the point of
-the torus. -/
+/-- The inverse fiber-product homeomorphism of base change keeps the point of {lean}`B'` and the
+point of the torus. -/
 @[simp]
 theorem comapFiberProductHomeomorph_symm_apply (hf : Continuous f)
     (w : {w : B' × TorusFamily p // f w.1 = w.2.base}) :
@@ -509,8 +528,8 @@ instance {n : ℕ∞ω} [IsManifold IB n B] :
     IsManifold (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n (TorusFamily p) :=
   (normalizationHomeomorph p).pullback_isManifold _ n
 
-/-- The normalization `(b, x) ↦ (b, (D_(p i b, 1) (x i))ᵢ)` of the family, as a `C^n`
-diffeomorphism onto `B × (ι → AddCircle 1)`. -/
+/-- The normalization $`(b, x) \mapsto (b, (D_{p i b, 1} (x i))_i)` of the family, as a $`C^n`
+diffeomorphism onto $`B \times (\iota \to \operatorname{AddCircle}(1))`. -/
 def normalization (n : ℕ∞ω) :
     TorusFamily p ≃ₘ^n⟮IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)),
       IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))⟯ B × (ι → AddCircle (1 : ℝ)) :=
@@ -553,8 +572,8 @@ theorem normalization_symm_apply (n : ℕ∞ω) (z : B × (ι → AddCircle (1 :
   unfold normalization
   rfl
 
-/-- In normalized coordinates, a point of the torus over `b` keeps its base point and each factor
-is rescaled to period one. -/
+/-- In normalized coordinates, a point of the torus over {lean}`b` keeps its base point and each
+factor is rescaled to period one. -/
 @[simp]
 theorem normalization_mk (n : ℕ∞ω) (b : B) (x : ∀ i, AddCircle (p i b : ℝ)) :
     normalization p IB n (mk b x) =
@@ -562,8 +581,8 @@ theorem normalization_mk (n : ℕ∞ω) (b : B) (x : ∀ i, AddCircle (p i b : �
   rw [coe_normalization, normalizationEquiv_apply]
 
 omit [Fintype ι] in
-/-- In normalized coordinates, the `i`-th coordinate of a point keeps its base point and its
-`i`-th factor, rescaled to period one. -/
+/-- In normalized coordinates, the {lean}`i`-th coordinate of a point keeps its base point and its
+{lean}`i`-th factor, rescaled to period one. -/
 @[simp]
 theorem normalization_coord (n : ℕ∞ω) (i : ι) (z : TorusFamily p) :
     CircleFamily.Pullback.normalization (p i) IB n (coord p i z) =
@@ -579,7 +598,7 @@ theorem normalization_comap (n : ℕ∞ω) (z : TorusFamily fun i ↦ p i ∘ f)
   rw [coe_normalization]
   rfl
 
-/-- The base projection of the family is `C^n`. -/
+/-- The base projection of the family is $`C^n`. -/
 theorem contMDiff_base (n : ℕ∞ω) :
     ContMDiff (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) IB n
       (base : TorusFamily p → B) := by
@@ -587,7 +606,7 @@ theorem contMDiff_base (n : ℕ∞ω) :
     contMDiff_fst.comp (normalization p IB n).contMDiff
 
 /-- The inclusion of the torus over a base point, with its own product smooth structure, is
-`C^n`. -/
+$`C^n`. -/
 theorem contMDiff_mk (n : ℕ∞ω) (b : B) :
     ContMDiff (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n (mk (p := p) b) := by
@@ -599,7 +618,7 @@ theorem contMDiff_mk (n : ℕ∞ω) (b : B) :
   simp only [Function.comp_apply, normalization_symm_apply, Pi.map_apply,
     Diffeomorph.symm_apply_apply]
 
-/-- The retraction to the torus over a base point is `C^n`. -/
+/-- The retraction to the torus over a base point is $`C^n`. -/
 theorem contMDiff_retraction (n : ℕ∞ω) (b : B) :
     ContMDiff (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n (retraction p b) := by
@@ -608,7 +627,7 @@ theorem contMDiff_retraction (n : ℕ∞ω) (b : B) :
     (contMDiff_snd.comp (normalization p IB n).contMDiff)
   rwa [coe_normalization] at h
 
-/-- In normalized coordinates, the `i`-th coordinate keeps the base point and the `i`-th
+/-- In normalized coordinates, the {lean}`i`-th coordinate keeps the base point and the {lean}`i`-th
 normalized angle. -/
 private theorem coord_eq (n : ℕ∞ω) (i : ι) :
     coord p i = (CircleFamily.Pullback.normalization (p i) IB n).symm ∘
@@ -622,7 +641,7 @@ private theorem coord_eq (n : ℕ∞ω) (i : ι) :
   · simp
   · simp [CircleFamily.Pullback.normalization_mk, normalization_mk]
 
-/-- The coordinates of the family are `C^n`. -/
+/-- The coordinates of the family are $`C^n`. -/
 theorem contMDiff_coord (n : ℕ∞ω) (i : ι) :
     ContMDiff (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) (IB.prod 𝓘(ℝ)) n (coord p i) := by
   rw [coord_eq p IB n i]
@@ -635,7 +654,7 @@ variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topolog
   {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] {n : ℕ∞ω}
   {g : X → TorusFamily p} {s : Set X} {x : X}
 
-/-- A map into the family is `C^n` within a set at a point exactly when its base and all its
+/-- A map into the family is $`C^n` within a set at a point exactly when its base and all its
 coordinates are: the family is the fiber product of the families of circles of its period
 functions. -/
 theorem contMDiffWithinAt_iff :
@@ -654,7 +673,7 @@ theorem contMDiffWithinAt_iff :
     ((CircleFamily.Pullback.normalization (p i) IB n).contMDiffAt.comp_contMDiffWithinAt x
       (hc i)))
 
-/-- A map into the family is `C^n` at a point exactly when its base and all its coordinates
+/-- A map into the family is $`C^n` at a point exactly when its base and all its coordinates
 are. -/
 theorem contMDiffAt_iff :
     ContMDiffAt IX (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n g x ↔
@@ -662,7 +681,7 @@ theorem contMDiffAt_iff :
         ∀ i, ContMDiffAt IX (IB.prod 𝓘(ℝ)) n (coord p i ∘ g) x := by
   simp only [← contMDiffWithinAt_univ, TorusFamily.contMDiffWithinAt_iff]
 
-/-- A map into the family is `C^n` on a set exactly when its base and all its coordinates are. -/
+/-- A map into the family is $`C^n` on a set exactly when its base and all its coordinates are. -/
 theorem contMDiffOn_iff :
     ContMDiffOn IX (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n g s ↔
       ContMDiffOn IX IB n (base ∘ g) s ∧
@@ -671,7 +690,7 @@ theorem contMDiffOn_iff :
   exact ⟨fun h ↦ ⟨fun x hx ↦ (h x hx).1, fun i x hx ↦ (h x hx).2 i⟩,
     fun h x hx ↦ ⟨h.1 x hx, fun i ↦ h.2 i x hx⟩⟩
 
-/-- A map into the family is `C^n` exactly when its base and all its coordinates are: the family is
+/-- A map into the family is $`C^n` exactly when its base and all its coordinates are: the family is
 the fiber product of the families of circles of its period functions. -/
 theorem contMDiff_iff :
     ContMDiff IX (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n g ↔
@@ -685,7 +704,7 @@ end ContMDiffIff
 variable {EB' HB' : Type*} [NormedAddCommGroup EB'] [NormedSpace ℝ EB'] [TopologicalSpace HB']
   {IB' : ModelWithCorners ℝ EB' HB'} [TopologicalSpace B'] [ChartedSpace HB' B'] {n : ℕ∞ω}
 
-/-- In normalized coordinates, base change along `f` is `f × id`. -/
+/-- In normalized coordinates, base change along {lean}`f` is $`f \times id`. -/
 private theorem comap_eq :
     comap p f = (normalization p IB n).symm ∘ Prod.map f id ∘
       normalization (fun i ↦ p i ∘ f) IB' n := by
@@ -694,8 +713,8 @@ private theorem comap_eq :
     ← (normalization p IB n).symm_apply_apply (comap p f z), coe_normalization, coe_normalization,
     normalizationEquiv_comap]
 
-/-- Base change is `C^n` within the part of the family over `s` at a point over which `f` is `C^n`
-within `s`. -/
+/-- Base change is $`C^n` within the part of the family over {lean}`s` at a point over which
+{lean}`f` is $`C^n` within {lean}`s`. -/
 theorem contMDiffWithinAt_comap {s : Set B'} {z : TorusFamily fun i ↦ p i ∘ f}
     (hf : ContMDiffWithinAt IB' IB n f s z.base) :
     ContMDiffWithinAt (IB'.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
@@ -708,27 +727,27 @@ theorem contMDiffWithinAt_comap {s : Set B'} {z : TorusFamily fun i ↦ p i ∘ 
   exact (hf.comp z (contMDiff_base _ IB' n z).contMDiffWithinAt (mapsTo_preimage _ _)).prodMk
     (contMDiff_snd.comp (normalization _ IB' n).contMDiff z).contMDiffWithinAt
 
-/-- Base change is `C^n` at a point over which `f` is `C^n`. -/
+/-- Base change is $`C^n` at a point over which {lean}`f` is $`C^n`. -/
 theorem contMDiffAt_comap {z : TorusFamily fun i ↦ p i ∘ f} (hf : ContMDiffAt IB' IB n f z.base) :
     ContMDiffAt (IB'.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n (comap p f) z := by
   rw [← contMDiffWithinAt_univ] at hf ⊢
   simpa only [preimage_univ] using contMDiffWithinAt_comap p f IB hf
 
-/-- Base change is `C^n` on the part of the family over a set on which `f` is `C^n`. -/
+/-- Base change is $`C^n` on the part of the family over a set on which {lean}`f` is $`C^n`. -/
 theorem contMDiffOn_comap {s : Set B'} (hf : ContMDiffOn IB' IB n f s) :
     ContMDiffOn (IB'.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n (comap p f) (base ⁻¹' s) :=
   fun _ hz ↦ contMDiffWithinAt_comap p f IB (hf _ hz)
 
-/-- Base change along a `C^n` map is `C^n`. -/
+/-- Base change along a $`C^n` map is $`C^n`. -/
 theorem contMDiff_comap (hf : ContMDiff IB' IB n f) :
     ContMDiff (IB'.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n (comap p f) :=
   fun _ ↦ contMDiffAt_comap p f IB (hf _)
 
-/-- **Base change is a smooth fiber product.** Along a `C^n` map `f`, a map into the family of the
-periods `p i ∘ f` is `C^n` exactly when its base and its image under base change are. -/
+/-- *Base change is a smooth fiber product.* Along a $`C^n` map {lean}`f`, a map into the family of
+the periods $`p i \circ f` is $`C^n` exactly when its base and its image under base change are. -/
 theorem contMDiff_iff_comap {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX]
     [TopologicalSpace HX] {IX : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X]
     {g : X → TorusFamily fun i ↦ p i ∘ f} (hf : ContMDiff IB' IB n f) :
@@ -746,7 +765,7 @@ theorem contMDiff_iff_comap {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpa
   rw [← (normalization _ IB' n).contMDiff_diffeomorph_comp_iff le_rfl, h]
   exact hb.prodMk (contMDiff_snd.comp ((normalization p IB n).contMDiff.comp hc))
 
-/-- Base change is a `C^n` local diffeomorphism at a point over which `f` is one. -/
+/-- Base change is a $`C^n` local diffeomorphism at a point over which {lean}`f` is one. -/
 theorem isLocalDiffeomorphAt_comap {z : TorusFamily fun i ↦ p i ∘ f}
     (hf : IsLocalDiffeomorphAt IB' IB n f z.base) :
     IsLocalDiffeomorphAt (IB'.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
@@ -758,14 +777,14 @@ theorem isLocalDiffeomorphAt_comap {z : TorusFamily fun i ↦ p i ∘ f}
   exact ((normalization _ IB' n).isLocalDiffeomorph z).comp _ _
     (h.comp _ _ ((normalization p IB n).symm.isLocalDiffeomorph _))
 
-/-- Base change is a `C^n` local diffeomorphism on the part of the family over a set on which `f`
-is one. -/
+/-- Base change is a $`C^n` local diffeomorphism on the part of the family over a set on which
+{lean}`f` is one. -/
 theorem isLocalDiffeomorphOn_comap {s : Set B'} (hf : IsLocalDiffeomorphOn IB' IB n f s) :
     IsLocalDiffeomorphOn (IB'.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n (comap p f) (base ⁻¹' s) :=
   fun z ↦ isLocalDiffeomorphAt_comap p f IB (hf ⟨z.val.base, z.property⟩)
 
-/-- Base change along a `C^n` local diffeomorphism is a `C^n` local diffeomorphism. -/
+/-- Base change along a $`C^n` local diffeomorphism is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_comap (hf : IsLocalDiffeomorph IB' IB n f) :
     IsLocalDiffeomorph (IB'.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n (comap p f) :=
@@ -773,9 +792,10 @@ theorem isLocalDiffeomorph_comap (hf : IsLocalDiffeomorph IB' IB n f) :
 
 /-! ### Fiberwise rescaling -/
 
-/-- The fiberwise rescaling `(b, x) ↦ (b, (D_(p i b, q i b) (x i))ᵢ)` from the family of the periods
-`p` to the family of the periods `q`. It keeps the normalized angles, so it is the normalization of
-`p` followed by the inverse normalization of `q`, a `C^n` diffeomorphism. -/
+/-- The fiberwise rescaling $`(b, x) \mapsto (b, (D_{p i b, q i b} (x i))_i)` from the family of the
+periods {lean}`p` to the family of the periods {lean}`q`. It keeps the normalized angles, so it is
+the normalization of {lean}`p` followed by the inverse normalization of {lean}`q`, a $`C^n`
+diffeomorphism. -/
 def rescale (q : ι → B → PositivePeriod) (n : ℕ∞ω) :
     TorusFamily p ≃ₘ^n⟮IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)),
       IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))⟯ TorusFamily q :=
@@ -789,8 +809,8 @@ theorem normalization_rescale (n : ℕ∞ω) (z : TorusFamily p) :
     normalization q IB n (rescale p IB q n z) = normalization p IB n z := by
   rw [rescale, Diffeomorph.coe_trans, Function.comp_apply, Diffeomorph.apply_symm_apply]
 
-/-- The fiberwise rescaling rescales the `i`-th factor of the torus over each base point from
-period `p i b` to period `q i b`. -/
+/-- The fiberwise rescaling rescales the $`i`-th factor of the torus over each base point from
+period $`p i b` to period $`q i b`. -/
 @[simp]
 theorem rescale_mk (n : ℕ∞ω) (b : B) (x : ∀ i, AddCircle (p i b : ℝ)) :
     rescale p IB q n (mk b x) =
@@ -821,12 +841,14 @@ theorem rescale_self (n : ℕ∞ω) :
     rescale p IB p n = Diffeomorph.refl (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) _ n :=
   Diffeomorph.self_trans_symm _
 
-/-- The inverse of the rescaling from `p` to `q` is the rescaling from `q` to `p`. -/
+/-- The inverse of the rescaling from {lean}`p` to {lean}`q` is the rescaling from {lean}`q` to
+{lean}`p`. -/
 @[simp]
 theorem rescale_symm (n : ℕ∞ω) : (rescale p IB q n).symm = rescale q IB p n :=
   Diffeomorph.ext fun _ ↦ (rfl)
 
-/-- Rescaling from `p` to `q` and then to `r` is the rescaling from `p` to `r`. -/
+/-- Rescaling from {lean}`p` to {lean}`q` and then to {lean}`r` is the rescaling from {lean}`p` to
+{lean}`r`. -/
 @[simp]
 theorem rescale_trans (n : ℕ∞ω) :
     (rescale p IB q n).trans (rescale q IB r n) = rescale p IB r n :=
@@ -841,8 +863,8 @@ theorem comap_rescale (n : ℕ∞ω) (z : TorusFamily fun i ↦ p i ∘ f) :
   rw [rescale_mk, comap_mk, comap_mk, rescale_mk]
   rfl
 
-/-- The normalization of the family is differentiable, whatever the smoothness index `n` with which
-it is bundled: as a map it does not depend on `n`. -/
+/-- The normalization of the family is differentiable, whatever the smoothness index {lean}`n` with
+which it is bundled: as a map it does not depend on {lean}`n`. -/
 theorem mdifferentiable_normalization (n : ℕ∞ω) :
     MDifferentiable (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) (normalization p IB n) := by
@@ -851,8 +873,8 @@ theorem mdifferentiable_normalization (n : ℕ∞ω) :
   rw [h]
   exact (normalization p IB 1).mdifferentiable one_ne_zero
 
-/-- The fiberwise rescaling is differentiable, whatever the smoothness index `n` with which it is
-bundled: as a map it does not depend on `n`. -/
+/-- The fiberwise rescaling is differentiable, whatever the smoothness index {lean}`n` with which it
+is bundled: as a map it does not depend on {lean}`n`. -/
 theorem mdifferentiable_rescale (n : ℕ∞ω) :
     MDifferentiable (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) (rescale p IB q n) := by
@@ -865,11 +887,11 @@ end Manifold
 
 /-! ### The real representative map -/
 
-/-- The real representative map `(b, t) ↦ (b, ([t i]_(p i b))ᵢ)` of the family. -/
+/-- The real representative map $`(b, t) \mapsto (b, ([t i]_{p i b})_i)` of the family. -/
 @[expose] def representative (z : B × (ι → ℝ)) : TorusFamily p :=
   ⟨z.1, fun i ↦ (z.2 i : AddCircle (p i z.1 : ℝ))⟩
 
-/-- The representative of `(b, t)` is the point `([t i]_(p i b))ᵢ` of the torus over `b`. -/
+/-- The representative of $`(b, t)` is the point $`([t i]_{p i b})_i` of the torus over $`b`. -/
 theorem representative_apply (z : B × (ι → ℝ)) :
     representative p z = mk z.1 fun i ↦ (z.2 i : AddCircle (p i z.1 : ℝ)) :=
   (rfl)
@@ -878,13 +900,13 @@ theorem representative_apply (z : B × (ι → ℝ)) :
 @[simp]
 theorem base_representative (z : B × (ι → ℝ)) : (representative p z).base = z.1 := (rfl)
 
-/-- The point of the representative of `(b, t)` is `([t i]_(p i b))ᵢ`. -/
+/-- The point of the representative of $`(b, t)` is $`([t i]_{p i b})_i`. -/
 @[simp]
 theorem point_representative (z : B × (ι → ℝ)) :
     (representative p z).point = fun i ↦ (z.2 i : AddCircle (p i z.1 : ℝ)) := (rfl)
 
-/-- The `i`-th coordinate of the representative of `(b, t)` is the class `[t i]_(p i b)` over
-`b` in the family of circles of `p i`. -/
+/-- The {lean}`i`-th coordinate of the representative of $`(b, t)` is the class $`[t i]_{p i b}`
+over $`b` in the family of circles of {lean}`p i`. -/
 @[simp]
 theorem coord_representative (i : ι) (z : B × (ι → ℝ)) :
     coord p i (representative p z) =
@@ -897,8 +919,8 @@ theorem representative_surjective : Function.Surjective (representative p) := by
   choose t ht using fun i ↦ QuotientAddGroup.mk_surjective (x i)
   exact ⟨(b, t), congrArg (mk b) (funext ht)⟩
 
-/-- **Real representatives in a fundamental window.** Every point `z` of the family over `b` has a
-real representative `(b, t)` with `0 ≤ t i < p i b` for every `i`. -/
+/-- *Real representatives in a fundamental window.* Every point {lean}`z` of the family over $`b`
+has a real representative $`(b, t)` with $`0 \le t i < p i b` for every $`i`. -/
 theorem exists_forall_mem_Ico_and_representative_eq (z : TorusFamily p) :
     ∃ t : ι → ℝ, (∀ i, t i ∈ Set.Ico 0 (p i z.base : ℝ)) ∧ representative p (z.base, t) = z := by
   rcases z with ⟨b, x⟩
@@ -906,9 +928,9 @@ theorem exists_forall_mem_Ico_and_representative_eq (z : TorusFamily p) :
     congrArg (mk b) (funext fun i ↦ AddCircle.coe_equivIco)⟩
   simpa only [zero_add] using (AddCircle.equivIco (p i b : ℝ) 0 (x i)).property
 
-/-- **Every point has a real representative in the window.** If `p i b ≤ R` for every `i`, with
-`0 ≤ R`, then every point of the family over `b` has a real representative `(b, t)` with
-`‖t‖ ≤ R` for the supremum norm. -/
+/-- *Every point has a real representative in the window.* If $`p i b \le R` for every $`i`, with
+$`0 \le R`, then every point of the family over $`b` has a real representative $`(b, t)` with
+$`\|t\| \le R` for the supremum norm. -/
 theorem exists_norm_le_and_representative_eq [Fintype ι] (z : TorusFamily p) {R : ℝ} (hR : 0 ≤ R)
     (hpR : ∀ i, p i z.base ≤ R) :
     ∃ t : ι → ℝ, ‖t‖ ≤ R ∧ representative p (z.base, t) = z := by
@@ -918,15 +940,16 @@ theorem exists_norm_le_and_representative_eq [Fintype ι] (z : TorusFamily p) {R
   exact (ht i).2.le.trans (hpR i)
 
 /-- The real representative map is invariant under the deck translations
-`t ↦ t + (k i * p i b)ᵢ`, for `k : ι → ℤ`. -/
+$`t \mapsto t + (k i \cdot p i b)_i`, for $`k : \iota \to \mathbb{Z}`. -/
 @[simp]
 theorem representative_add_intCast_mul (b : B) (t : ι → ℝ) (k : ι → ℤ) :
     representative p (b, t + fun i ↦ k i * (p i b : ℝ)) = representative p (b, t) := by
   simp [representative, ← zsmul_eq_mul]
 
-/-- **The fibres of the real representative map are the orbits of the deck translations.** Two
-real points have the same representative exactly when they lie over the same base point `b` and
-their time coordinates differ by an integer multiple `k i * p i b` of the period in each factor. -/
+/-- *The fibres of the real representative map are the orbits of the deck translations.* Two real
+points have the same representative exactly when they lie over the same base point $`b` and their
+time coordinates differ by an integer multiple $`k(i) \cdot p(i, b)` of the period in each factor.
+-/
 theorem representative_eq_representative_iff {z w : B × (ι → ℝ)} :
     representative p z = representative p w ↔
       z.1 = w.1 ∧ ∃ k : ι → ℤ, w.2 = z.2 + fun i ↦ k i * (p i z.1 : ℝ) := by
@@ -946,8 +969,8 @@ theorem representative_eq_representative_iff {z w : B × (ι → ℝ)} :
   · rintro ⟨rfl, k, rfl⟩
     exact (representative_add_intCast_mul p b t k).symm
 
-/-- In normalized coordinates, the representative of `(b, t)` has angles the classes of
-`t i / p i b` in the unit circle. -/
+/-- In normalized coordinates, the representative of $`(b, t)` has angles the classes of
+$`t i / p i b` in the unit circle. -/
 private theorem normalizationEquiv_representative (z : B × (ι → ℝ)) :
     normalizationEquiv p (representative p z) =
       (z.1, fun i ↦ ((z.2 i / (p i z.1 : ℝ) : ℝ) : AddCircle (1 : ℝ))) := by
@@ -972,7 +995,7 @@ section RealCoverTopology
 variable [TopologicalSpace B]
 
 /-- Normalize real representatives by dividing each time coordinate by its period at the base
-point. For continuous periods this is a homeomorphism of `B × (ι → ℝ)`. -/
+point. For continuous periods this is a homeomorphism of $`B \times (\iota \to \mathbb{R})`. -/
 def realNormalizationHomeomorph (hp : ∀ i, Continuous (p i)) : B × (ι → ℝ) ≃ₜ B × (ι → ℝ) where
   toFun z := (z.1, fun i ↦ z.2 i / (p i z.1 : ℝ))
   invFun z := (z.1, fun i ↦ z.2 i * (p i z.1 : ℝ))
@@ -995,9 +1018,9 @@ theorem realNormalizationHomeomorph_apply (hp : ∀ i, Continuous (p i)) (z : B 
 theorem realNormalizationHomeomorph_symm_apply (hp : ∀ i, Continuous (p i)) (z : B × (ι → ℝ)) :
     (realNormalizationHomeomorph p hp).symm z = (z.1, fun i ↦ z.2 i * (p i z.1 : ℝ)) := (rfl)
 
-/-- For continuous periods and finitely many factors, the real representative map is a covering
-map. In normalized coordinates it is the covering map `(ι → ℝ) → (ι → AddCircle 1)` of the unit
-torus after dividing each time coordinate by its period. -/
+/-- For continuous periods and finitely many factors, the real representative map is a covering map.
+In normalized coordinates it is the covering map {lean}`(ι → ℝ) → (ι → AddCircle (1 : ℝ))` of the
+unit torus after dividing each time coordinate by its period. -/
 theorem isCoveringMap_representative [Finite ι] (hp : ∀ i, Continuous (p i)) :
     IsCoveringMap (representative p) := by
   rw [representative_eq_comp]
@@ -1014,7 +1037,7 @@ variable [Fintype ι] {EB HB : Type*} [NormedAddCommGroup EB] [NormedSpace ℝ E
   [TopologicalSpace HB] (IB : ModelWithCorners ℝ EB HB) [TopologicalSpace B] [ChartedSpace HB B]
   {n : ℕ∞ω}
 
-/-- The normalized angles of the representative of `(b, t)` are the classes of `t i / p i b` in
+/-- The normalized angles of the representative of $`(b, t)` are the classes of $`t i / p i b` in
 the unit circle. -/
 @[simp]
 theorem normalization_representative (n : ℕ∞ω) (z : B × (ι → ℝ)) :
@@ -1022,9 +1045,9 @@ theorem normalization_representative (n : ℕ∞ω) (z : B × (ι → ℝ)) :
       (z.1, fun i ↦ ((z.2 i / (p i z.1 : ℝ) : ℝ) : AddCircle (1 : ℝ))) := by
   rw [coe_normalization, normalizationEquiv_representative]
 
-/-- Normalize real representatives by dividing each time coordinate by its period at the base
-point. For `C^n` periods this is a `C^n` diffeomorphism of `B × (ι → ℝ)`, with the underlying
-equivalence of `realNormalizationHomeomorph`. -/
+/-- Normalize real representatives by dividing each time coordinate by its period at the base point.
+For $`C^n` periods this is a $`C^n` diffeomorphism of $`B \times (\iota \to \mathbb{R})`, with the
+underlying equivalence of {name}`realNormalizationHomeomorph`. -/
 def realNormalization (hp : ∀ i, ContMDiff IB 𝓘(ℝ) n (p i)) :
     (B × (ι → ℝ)) ≃ₘ^n⟮IB.prod 𝓘(ℝ, ι → ℝ), IB.prod 𝓘(ℝ, ι → ℝ)⟯ B × (ι → ℝ) where
   __ := (realNormalizationHomeomorph p fun i ↦ (hp i).continuous).toEquiv
@@ -1046,7 +1069,7 @@ theorem realNormalization_apply (hp : ∀ i, ContMDiff IB 𝓘(ℝ) n (p i)) (z 
 theorem realNormalization_symm_apply (hp : ∀ i, ContMDiff IB 𝓘(ℝ) n (p i)) (z : B × (ι → ℝ)) :
     (realNormalization p IB hp).symm z = (z.1, fun i ↦ z.2 i * (p i z.1 : ℝ)) := (rfl)
 
-/-- For `C^n` periods, the real representative map is a `C^n` local diffeomorphism. -/
+/-- For $`C^n` periods, the real representative map is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_representative (hp : ∀ i, ContMDiff IB 𝓘(ℝ) n (p i)) :
     IsLocalDiffeomorph (IB.prod 𝓘(ℝ, ι → ℝ)) (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n
       (representative p) := by
@@ -1059,15 +1082,15 @@ theorem isLocalDiffeomorph_representative (hp : ∀ i, ContMDiff IB 𝓘(ℝ) n 
   exact ((realNormalization p IB hp).isLocalDiffeomorph z).comp _ _
     ((h _).comp _ _ ((normalization p IB n).symm.isLocalDiffeomorph _))
 
-/-- For `C^n` periods, the real representative map is `C^n`. -/
+/-- For $`C^n` periods, the real representative map is $`C^n`. -/
 theorem contMDiff_representative (hp : ∀ i, ContMDiff IB 𝓘(ℝ) n (p i)) :
     ContMDiff (IB.prod 𝓘(ℝ, ι → ℝ)) (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n
       (representative p) :=
   (isLocalDiffeomorph_representative p IB hp).contMDiff
 
 variable {p} in
-/-- The real representative map `(b, t) ↦ (b, ([t i]_(p i b))ᵢ)` is differentiable at every point
-over which the periods are. -/
+/-- The real representative map $`(b, t) \mapsto (b, ([t i]_{p i b})_i)` is differentiable at every
+point over which the periods are. -/
 theorem mdifferentiableAt_representative {z : B × (ι → ℝ)}
     (hp : ∀ i, MDifferentiableAt IB 𝓘(ℝ) (p i) z.1) :
     MDifferentiableAt (IB.prod 𝓘(ℝ, ι → ℝ)) (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)))

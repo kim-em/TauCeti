@@ -12,72 +12,87 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Moebius
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup.RotationGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unit tangent bundle of the Riemann sphere is `SO(3)`
+# The unit tangent bundle of the Riemann sphere is $`\operatorname{SO}(3)`
 
-The round metric of the Riemann sphere `OnePoint ℂ` is `4π` times its Fubini–Study metric,
-`g(a, b) = 4π ω_FS(a, i b)`, where `ω_FS` (`OnePoint.fubiniStudyForm`) is normalized to total area
-one: it is the metric pulled back from the round unit sphere `S²` along the diffeomorphism
-`σ = OnePoint.diffeomorphSphere v ι` (`OnePoint.inner_mfderiv_diffeomorphSphere`). Its unit
-tangent bundle is the set of tangent vectors `a` with `4π ω_FS(a, i a) = 1` in the tangent bundle
-`TangentBundle 𝓘(ℝ, ℂ) (OnePoint ℂ)` of the Riemann sphere, regarded as a real surface.
+The round metric of the Riemann sphere {lean}`OnePoint ℂ` is $`4\pi` times its Fubini–Study metric,
+$`g(a, b) = 4\pi\, \omega_{FS}(a, i b)`, where $`\omega_{FS}` ({name}`OnePoint.fubiniStudyForm`) is
+normalized to total area one: it is the metric pulled back from the round unit sphere $`S^2` along
+the diffeomorphism $`\sigma` = {name}`OnePoint.diffeomorphSphere` applied to $`v` and $`\iota`
+({name}`OnePoint.inner_mfderiv_diffeomorphSphere`). Its unit tangent bundle is the set of tangent
+vectors $`a` with $`4\pi\, \omega_{FS}(a, i a) = 1`
+in the tangent bundle {lean}`TangentBundle (modelWithCornersSelf ℝ ℂ) (OnePoint ℂ)` of the Riemann
+sphere, regarded as a real surface.
 
-This file transports the identification of the unit tangent bundle of the round sphere `S²` with
-`SO(3)` (`TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`) to the Riemann sphere. The
-tangent map of `σ` is a homeomorphism of tangent bundles carrying the unit tangent vectors of the
-Riemann sphere onto those of `S²` (`OnePoint.unitTangentHomeomorphSphere`). Composing, a unit
-tangent vector `a` at `x` goes to the rotation whose columns are the oriented orthonormal frame
-`(σ x, dσ a, σ x ⨯₃ dσ a)` of `ℝ³` (`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup`).
+This file transports the identification of the unit tangent bundle of the round sphere $`S^2` with
+$`\operatorname{SO}(3)` ({name}`TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`) to the
+Riemann sphere. The tangent map of $`\sigma` is a homeomorphism of tangent bundles carrying the unit
+tangent vectors of the Riemann sphere onto those of $`S^2`
+({forward}`OnePoint.unitTangentHomeomorphSphere`). Composing, a unit tangent vector $`a` at $`x`
+goes to the rotation whose columns are the oriented orthonormal frame
+$`(\sigma x, d\sigma\, a, \sigma x \times_3 d\sigma\, a)` of $`\mathbb{R}^3`
+({forward}`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup`).
 
-This identification is equivariant. If a map `g` of the Riemann sphere is a rotation `Q` of the
-round sphere, in the sense that `σ ∘ g = Q ∘ σ`, its tangent map preserves the round unit tangent
-bundle and rotates every frame by `Q`, so it acts on `SO(3)` by left multiplication by `Q`
-(`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap`). For the north pole
-`(0, 0, 1)` and the isometry `z ↦ (Re z, -Im z, 0)` (`OnePoint.sphereCoordsIsometry`), `σ` is the
-Pauli model `OnePoint.homeomorphSphere` of the Riemann sphere
-(`OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`), which intertwines the Möbius action
-of `U ∈ SU(2)` with the rotation `SU2.toSO3 U`. Hence the tangent action of `U` on the round unit
-tangent bundle is left multiplication by `SU2.toSO3 U` on `SO(3)`
-(`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap_toPSL_smul`). Since the double
-cover `SU(2) → SO(3)` is surjective with the same kernel `{1, -1}` as `SU(2) → PSL(2, ℂ)`, the group
-`PSU(2)` of rotations of the Riemann sphere acts simply transitively on its round unit tangent
-vectors (`OnePoint.existsUnique_tangentMap_smul_eq`).
+This identification is equivariant. If a map $`g` of the Riemann sphere is a rotation $`Q` of the
+round sphere, in the sense that $`\sigma \circ g = Q \circ \sigma`, its tangent map preserves the
+round unit tangent bundle and rotates every frame by $`Q`, so it acts on $`\operatorname{SO}(3)` by
+left multiplication by $`Q`
+({forward}`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap`). For the north pole
+$`(0, 0, 1)` and the isometry $`z \mapsto (\operatorname{Re} z, -\operatorname{Im} z, 0)`
+({name}`OnePoint.sphereCoordsIsometry`), $`\sigma` is the Pauli model
+{name}`OnePoint.homeomorphSphere` of the Riemann sphere
+({name}`OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`), which intertwines the Möbius action
+of $`U \in \operatorname{SU}(2)` with the rotation {name}`TauCeti.SU2.toSO3` applied to $`U`. Hence
+the tangent action of $`U` on the round unit tangent bundle is left multiplication by
+{name}`TauCeti.SU2.toSO3` applied to $`U` on $`\operatorname{SO}(3)`
+({forward}`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap_toPSL_smul`). Since the
+double cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)` is surjective with the same kernel
+$`\{1, -1\}` as $`\operatorname{SU}(2) \to \operatorname{PSL}(2, \mathbb{C})`, the group
+$`\operatorname{PSU}(2)` of rotations of the Riemann sphere acts simply transitively on its round
+unit tangent vectors ({forward}`OnePoint.existsUnique_tangentMap_smul_eq`).
 
 ## Main definitions
 
-* `OnePoint.roundUnitTangentBundle`: the unit tangent bundle of the Riemann sphere for its round
-  metric, the tangent vectors `a` with `4π ω_FS(a, i a) = 1`.
-* `OnePoint.unitTangentHomeomorphSphere v ι`: the tangent map of `σ` identifies the unit tangent
-  bundle of the Riemann sphere for its round metric with that of the round sphere `S²`.
-* `OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup v ι`: the unit tangent bundle of the
-  Riemann sphere for its round metric is homeomorphic to `SO(3)`.
+* {forward}`OnePoint.roundUnitTangentBundle`: the unit tangent bundle of the Riemann sphere for its
+  round metric, the tangent vectors $`a` with $`4\pi\, \omega_{FS}(a, i a) = 1`.
+* {forward_lean}`OnePoint.unitTangentHomeomorphSphere v ι`: the tangent map of $`\sigma`
+  identifies the unit tangent bundle of the Riemann sphere for its round metric with that of the
+  round sphere $`S^2`.
+* {forward_lean}`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup v ι`: the unit tangent bundle
+  of the Riemann sphere for its round metric is homeomorphic to $`\operatorname{SO}(3)`.
 
 ## Main results
 
-* `OnePoint.norm_mfderiv_diffeomorphSphere_sq`: `‖dσ a‖² = 4π ω_FS(a, i a)`.
-* `OnePoint.coe_unitTangentHomeomorphSpecialOrthogonalGroup_apply`: the rotation attached to a
-  unit tangent vector.
-* `OnePoint.diffeomorphSphere_proj_unitTangentHomeomorphSpecialOrthogonalGroup_symm_apply` and,
-  in the same namespace,
-  `mfderiv_mfderiv_diffeomorphSphere_unitTangentHomeomorphSpecialOrthogonalGroup_symm_apply`:
-  the unit tangent vector `a` at `x` attached to a rotation `A` has `σ x` equal to the first
-  column of `A` and `dσ a` equal to its second column.
-* `OnePoint.tangentMap_mem_roundUnitTangentBundle` and
-  `OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap`: a map acting on the round
-  sphere by a rotation `Q` preserves the round unit tangent bundle and acts on `SO(3)` by left
-  multiplication by `Q`.
-* `OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap_toPSL_smul`: the tangent action
-  of `U ∈ SU(2)` is left multiplication by `SU2.toSO3 U`.
-* `OnePoint.existsUnique_tangentMap_smul_eq`: `PSU(2)` acts simply transitively on the round unit
-  tangent bundle.
+* {forward}`OnePoint.norm_mfderiv_diffeomorphSphere_sq`:
+  $`\|d\sigma\, a\|^2 = 4\pi\, \omega_{FS}(a, i a)`.
+* {forward}`OnePoint.coe_unitTangentHomeomorphSpecialOrthogonalGroup_apply`: the rotation attached
+  to a unit tangent vector.
+* {forward}`OnePoint.diffeomorphSphere_proj_unitTangentHomeomorphSpecialOrthogonalGroup_symm_apply`
+  and, in the same namespace,
+  {forward (full := OnePoint.mfderiv_mfderiv_diffeomorphSphere_unitTangentHomeomorphSpecialOrthogonalGroup_symm_apply)}`mfderiv_mfderiv_diffeomorphSphere_unitTangentHomeomorphSpecialOrthogonalGroup_symm_apply`:
+  the unit tangent vector $`a` at $`x` attached to a rotation $`A` has $`\sigma x` equal to the
+  first column of $`A` and $`d\sigma\, a` equal to its second column.
+* {forward}`OnePoint.tangentMap_mem_roundUnitTangentBundle` and
+  {forward}`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap`: a map acting on the
+  round sphere by a rotation $`Q` preserves the round unit tangent bundle and acts on
+  $`\operatorname{SO}(3)` by left multiplication by $`Q`.
+* {forward}`OnePoint.unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap_toPSL_smul`: the tangent
+  action of $`U \in \operatorname{SU}(2)` is left multiplication by {name}`TauCeti.SU2.toSO3`
+  applied to $`U`.
+* {forward}`OnePoint.existsUnique_tangentMap_smul_eq`: $`\operatorname{PSU}(2)` acts simply
+  transitively on the round unit tangent bundle.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 3
   (stereographic coordinates on the round sphere).
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Graduate Texts in Mathematics
-  129, Springer, 1991, §7.3 (the double cover `SU(2) → SO(3)` through the Pauli matrices).
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Graduate Texts in Mathematics
+  129, Springer, 1991, §7.3 (the double cover $`\operatorname{SU}(2) \to \operatorname{SO}(3)`
+  through the Pauli matrices).
 -/
 
 public section
@@ -89,15 +104,15 @@ noncomputable section
 
 namespace OnePoint
 
-/-- **The unit tangent bundle of the Riemann sphere for its round metric.** The tangent vectors `a`
-of the Riemann sphere with `4π ω_FS(a, i a) = 1`, the unit vectors of its round metric
-`g(a, b) = 4π ω_FS(a, i b)`. -/
+/-- *The unit tangent bundle of the Riemann sphere for its round metric.* The tangent vectors $`a`
+of the Riemann sphere with $`4\pi\, \omega_{FS}(a, i a) = 1`, the unit vectors of its round metric
+$`g(a, b) = 4\pi\, \omega_{FS}(a, i b)`. -/
 def roundUnitTangentBundle : Set (TangentBundle 𝓘(ℝ, ℂ) (OnePoint ℂ)) :=
   {p | 4 * Real.pi *
     SmoothBundleForm.eval₂ fubiniStudyForm p.proj p.snd (Complex.I * (id p.snd : ℂ)) = 1}
 
-/-- A tangent vector `a` of the Riemann sphere is a round unit vector when
-`4π ω_FS(a, i a) = 1`. -/
+/-- A tangent vector $`a` of the Riemann sphere is a round unit vector when
+$`4\pi\, \omega_{FS}(a, i a) = 1`. -/
 @[simp]
 theorem mem_roundUnitTangentBundle_iff (p : TangentBundle 𝓘(ℝ, ℂ) (OnePoint ℂ)) :
     p ∈ roundUnitTangentBundle ↔
@@ -110,18 +125,19 @@ section Sphere
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 2 + 1)]
   (v : sphere (0 : E) 1) (ι : ℂ ≃ₗᵢ[ℝ] (ℝ ∙ (v : E))ᗮ)
 
-/-- **The round norm on the Riemann sphere.** The round norm of the image of a tangent vector `a`
-of the Riemann sphere under the differential of `σ = diffeomorphSphere v ι` is given by
-`‖dσ a‖² = 4π ω_FS(a, i a)`. -/
+/-- *The round norm on the Riemann sphere.* The round norm of the image of a tangent vector
+{lean}`a` of the Riemann sphere under the differential of
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)` is given by
+$`\|d\sigma\, a\|^2 = 4\pi\, \omega_{FS}(a, i a)`. -/
 theorem norm_mfderiv_diffeomorphSphere_sq (x : OnePoint ℂ) (a : ℂ) :
     ‖mfderiv 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere v ι) x a‖ ^ 2 =
       4 * Real.pi * SmoothBundleForm.eval₂ fubiniStudyForm x a (Complex.I * a) := by
   rw [← real_inner_self_eq_norm_sq, inner_mfderiv_diffeomorphSphere]
 
-/-- **The unit tangent bundle of the Riemann sphere is that of the round sphere.** The tangent map
-of `σ = diffeomorphSphere v ι` carries the tangent vectors `a` of the Riemann sphere with
-`4π ω_FS(a, i a) = 1`, the unit vectors of its round metric, onto the unit tangent vectors of the
-round sphere `S²`. -/
+/-- *The unit tangent bundle of the Riemann sphere is that of the round sphere.* The tangent map of
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)` carries the tangent vectors $`a` of the
+Riemann sphere with $`4\pi\, \omega_{FS}(a, i a) = 1`, the unit vectors of its round metric, onto
+the unit tangent vectors of the round sphere $`S^2`. -/
 def unitTangentHomeomorphSphere :
     roundUnitTangentBundle ≃ₜ {q : TangentBundle (𝓡 2) (sphere (0 : E) 1) | ‖q.snd‖ = 1} :=
   ((diffeomorphSphere v ι).tangentHomeomorph (by simp)).subtype fun p ↦ by
@@ -132,14 +148,16 @@ def unitTangentHomeomorphSphere :
     -- only definitionally the one at `σ p.proj`, so close the goal by the equation itself.
     exact (congrArg (· = (1 : ℝ)) (norm_mfderiv_diffeomorphSphere_sq v ι p.proj p.snd)).symm.to_iff
 
-/-- The unit tangent vector `a` at `x` goes to the unit tangent vector `dσ a` at `σ x`. -/
+/-- The unit tangent vector $`a` at $`x` goes to the unit tangent vector $`d\sigma\, a` at
+$`\sigma x`. -/
 @[simp]
 theorem coe_unitTangentHomeomorphSphere_apply (p : roundUnitTangentBundle) :
     (unitTangentHomeomorphSphere v ι p : TangentBundle (𝓡 2) (sphere (0 : E) 1)) =
       tangentMap 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere v ι) p :=
   by simp [unitTangentHomeomorphSphere]
 
-/-- The inverse sends the unit tangent vector `w` at `y` to `(dσ)⁻¹ w` at `σ⁻¹ y`. -/
+/-- The inverse sends the unit tangent vector $`w` at $`y` to $`(d\sigma)^{-1} w` at
+$`\sigma^{-1} y`. -/
 @[simp]
 theorem coe_unitTangentHomeomorphSphere_symm_apply
     (q : {q : TangentBundle (𝓡 2) (sphere (0 : E) 1) | ‖q.snd‖ = 1}) :
@@ -156,16 +174,19 @@ attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 variable (v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
   (ι : ℂ ≃ₗᵢ[ℝ] (ℝ ∙ (v : EuclideanSpace ℝ (Fin 3)))ᗮ)
 
-/-- **The unit tangent bundle of the Riemann sphere is `SO(3)`.** A tangent vector `a` of the
-Riemann sphere at `x` with `4π ω_FS(a, i a) = 1`, a unit vector for its round metric, goes to the
-rotation whose columns are the oriented orthonormal frame `(σ x, dσ a, σ x ⨯₃ dσ a)` of `ℝ³`, where
-`σ = diffeomorphSphere v ι` and `dσ a` is read in `ℝ³`. -/
+/-- *The unit tangent bundle of the Riemann sphere is $`\operatorname{SO}(3)`.* A tangent vector
+$`a` of the Riemann sphere at $`x` with $`4\pi\, \omega_{FS}(a, i a) = 1`, a unit vector for its
+round metric, goes to the rotation whose columns are the oriented orthonormal frame
+$`(\sigma x, d\sigma\, a, \sigma x \times_3 d\sigma\, a)` of $`\mathbb{R}^3`, where
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)` and $`d\sigma\, a` is read in
+$`\mathbb{R}^3`. -/
 def unitTangentHomeomorphSpecialOrthogonalGroup :
     roundUnitTangentBundle ≃ₜ specialOrthogonalGroup (Fin 3) ℝ :=
   (unitTangentHomeomorphSphere v ι).trans sphereUnitTangentHomeomorphSpecialOrthogonalGroup
 
-/-- The rotation attached to the unit tangent vector `a` at `x` has columns `σ x`, `dσ a` and
-`σ x ⨯₃ dσ a`, with `dσ a` read in `ℝ³` through the differential of the inclusion of the sphere. -/
+/-- The rotation attached to the unit tangent vector $`a` at $`x` has columns $`\sigma x`,
+$`d\sigma\, a` and $`\sigma x \times_3 d\sigma\, a`, with $`d\sigma\, a` read in $`\mathbb{R}^3`
+through the differential of the inclusion of the sphere. -/
 @[simp]
 theorem coe_unitTangentHomeomorphSpecialOrthogonalGroup_apply (p : roundUnitTangentBundle) :
     (unitTangentHomeomorphSpecialOrthogonalGroup v ι p : Matrix (Fin 3) (Fin 3) ℝ) =
@@ -183,8 +204,8 @@ theorem coe_unitTangentHomeomorphSpecialOrthogonalGroup_apply (p : roundUnitTang
   subst hq
   rw [tangentMap_proj, tangentMap_snd]
 
-/-- The unit tangent vector attached to a rotation `A` lies over the point of the Riemann sphere
-sent by `σ` to the first column of `A`. -/
+/-- The unit tangent vector attached to a rotation {lean}`A` lies over the point of the Riemann
+sphere sent by $`\sigma` to the first column of {lean}`A`. -/
 @[simp]
 theorem diffeomorphSphere_proj_unitTangentHomeomorphSpecialOrthogonalGroup_symm_apply
     (A : specialOrthogonalGroup (Fin 3) ℝ) :
@@ -196,8 +217,9 @@ theorem diffeomorphSphere_proj_unitTangentHomeomorphSpecialOrthogonalGroup_symm_
   simp only [coe_unitTangentHomeomorphSpecialOrthogonalGroup_apply, ofFrame_col_zero] at h
   rw [← h, toLp_ofLp]
 
-/-- The unit tangent vector `a` at `x` attached to a rotation `A` has `dσ a`, read in `ℝ³` through
-the differential of the inclusion of the sphere, equal to the second column of `A`. -/
+/-- The unit tangent vector $`a` at $`x` attached to a rotation {lean}`A` has $`d\sigma\, a`, read
+in $`\mathbb{R}^3` through the differential of the inclusion of the sphere, equal to the second
+column of {lean}`A`. -/
 @[simp]
 theorem mfderiv_mfderiv_diffeomorphSphere_unitTangentHomeomorphSpecialOrthogonalGroup_symm_apply
     (A : specialOrthogonalGroup (Fin 3) ℝ) :
@@ -227,8 +249,10 @@ variable (v : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)
   (ι : ℂ ≃ₗᵢ[ℝ] (ℝ ∙ (v : EuclideanSpace ℝ (Fin 3)))ᗮ)
   {g : OnePoint ℂ → OnePoint ℂ} {Q : Matrix (Fin 3) (Fin 3) ℝ}
 
-/-- If `σ ∘ g = Q ∘ σ` for `σ = diffeomorphSphere v ι`, then the differential of `σ` read in `ℝ³`
-carries the differential of `g` to `Q`: `dσ (dg a) = Q (dσ a)`. -/
+/-- If $`\sigma \circ g = Q \circ \sigma` for
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)`, then the differential of $`\sigma` read in
+$`\mathbb{R}^3` carries the differential of {lean}`g` to {lean}`Q`:
+$`d\sigma\,(dg\, a) = Q\,(d\sigma\, a)`. -/
 private theorem ofLp_mvfderiv_mfderiv_diffeomorphSphere_mfderiv {x : OnePoint ℂ}
     (hg : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) g x)
     (hσ : ∀ y, ofLp (diffeomorphSphere v ι (g y) : EuclideanSpace ℝ (Fin 3)) =
@@ -262,10 +286,10 @@ private theorem ofLp_mvfderiv_mfderiv_diffeomorphSphere_mfderiv {x : OnePoint �
   rw [hd, hd, ← Matrix.ofLp_toEuclideanCLM, ← ContinuousLinearMap.mvfderiv_comp_apply _ (hF x),
     ← hcomp, mvfderiv_comp_apply x (hF (g x)) hg]
 
-/-- **A rotation of the round sphere preserves its unit tangent bundle.** If a differentiable map
-`g` of the Riemann sphere satisfies `σ ∘ g = Q ∘ σ` for `σ = diffeomorphSphere v ι` and an
-orthogonal matrix `Q`, its tangent map sends round unit tangent vectors to round unit tangent
-vectors. -/
+/-- *A rotation of the round sphere preserves its unit tangent bundle.* If a differentiable map
+{lean}`g` of the Riemann sphere satisfies $`\sigma \circ g = Q \circ \sigma` for
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)` and an orthogonal matrix {lean}`Q`, its
+tangent map sends round unit tangent vectors to round unit tangent vectors. -/
 theorem tangentMap_mem_roundUnitTangentBundle (hQ : Q ∈ orthogonalGroup (Fin 3) ℝ)
     (hσ : ∀ y, ofLp (diffeomorphSphere v ι (g y) : EuclideanSpace ℝ (Fin 3)) =
       Q *ᵥ ofLp (diffeomorphSphere v ι y : EuclideanSpace ℝ (Fin 3)))
@@ -290,11 +314,13 @@ theorem tangentMap_mem_roundUnitTangentBundle (hQ : Q ∈ orthogonalGroup (Fin 3
   rw [Matrix.UnitaryGroup.toLinearIsometryEquiv_apply] at h
   rw [← h, ← ofLp_mvfderiv_mfderiv_diffeomorphSphere_mfderiv v ι hg hσ, toLp_ofLp]
 
-/-- **Rotations act on unit frames by left multiplication.** If a differentiable map `g` of the
-Riemann sphere satisfies `σ ∘ g = Q ∘ σ` for `σ = diffeomorphSphere v ι` and a rotation `Q`, then
-the identification of the round unit tangent bundle with `SO(3)` sends the image of a unit tangent
-vector under the tangent map of `g` to `Q` times the rotation of the vector: the frame
-`(σ x, dσ a, σ x ⨯₃ dσ a)` is rotated by `Q`. -/
+/-- *Rotations act on unit frames by left multiplication.* If a differentiable map {lean}`g` of the
+Riemann sphere satisfies $`\sigma \circ g = Q \circ \sigma` for
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)` and a rotation {lean}`Q`, then the
+identification of the round unit tangent bundle with $`\operatorname{SO}(3)` sends the image of a
+unit tangent vector under the tangent map of {lean}`g` to {lean}`Q` times the rotation of the
+vector: the frame $`(\sigma x, d\sigma\, a, \sigma x \times_3 d\sigma\, a)` is rotated by {lean}`Q`.
+-/
 theorem unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap
     (Q : specialOrthogonalGroup (Fin 3) ℝ)
     (hσ : ∀ y, ofLp (diffeomorphSphere v ι (g y) : EuclideanSpace ℝ (Fin 3)) =
@@ -316,20 +342,20 @@ theorem unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap
 
 end Naturality
 
-/-! ### The Pauli model and the action of `SU(2)` -/
+/-! ### The Pauli model and the action of $`\operatorname{SU}(2)` -/
 
 section Pauli
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- The Möbius transformation of an element of `SU(2)` is differentiable on the Riemann sphere,
-regarded as a real surface. -/
+/-- The Möbius transformation of an element of $`\operatorname{SU}(2)` is differentiable on the
+Riemann sphere, regarded as a real surface. -/
 private theorem mdifferentiable_toPSL_smul (U : specialUnitaryGroup (Fin 2) ℂ) :
     MDifferentiable 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) fun x : OnePoint ℂ ↦ specialUnitaryGroup.toPSL U • x :=
   (contMDiff_const_smul (I := 𝓘(ℝ, ℂ)) (n := 1) _).mdifferentiable one_ne_zero
 
-/-- The Pauli model intertwines the Möbius transformation of `U ∈ SU(2)` with the rotation
-`SU2.toSO3 U`. -/
+/-- The Pauli model intertwines the Möbius transformation of $`U \in \operatorname{SU}(2)` with the
+rotation {lean}`SU2.toSO3 U`. -/
 private theorem ofLp_diffeomorphSphere_toPSL_smul (U : specialUnitaryGroup (Fin 2) ℂ)
     (x : OnePoint ℂ) :
     ofLp (diffeomorphSphere (homeomorphSphere ∞) sphereCoordsIsometry
@@ -340,9 +366,9 @@ private theorem ofLp_diffeomorphSphere_toPSL_smul (U : specialUnitaryGroup (Fin 
   simp only [diffeomorphSphere_sphereCoordsIsometry_apply, coe_homeomorphSphere, ofLp_toLp,
     specialUnitaryGroup.sphereCoords_toPSL_smul]
 
-/-- **`PSU(2)` preserves the round unit tangent bundle.** The tangent map of the Möbius
-transformation of `U ∈ SU(2)` sends round unit tangent vectors of the Riemann sphere to round unit
-tangent vectors. -/
+/-- *$`\operatorname{PSU}(2)` preserves the round unit tangent bundle.* The tangent map of the
+Möbius transformation of $`U \in \operatorname{SU}(2)` sends round unit tangent vectors of the
+Riemann sphere to round unit tangent vectors. -/
 theorem tangentMap_toPSL_smul_mem_roundUnitTangentBundle (U : specialUnitaryGroup (Fin 2) ℂ)
     {p : TangentBundle 𝓘(ℝ, ℂ) (OnePoint ℂ)} (hp : p ∈ roundUnitTangentBundle) :
     tangentMap 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (specialUnitaryGroup.toPSL U • ·) p ∈ roundUnitTangentBundle :=
@@ -350,11 +376,12 @@ theorem tangentMap_toPSL_smul_mem_roundUnitTangentBundle (U : specialUnitaryGrou
     (mem_specialOrthogonalGroup_iff.1 (SU2.toSO3 U).property).1
     (ofLp_diffeomorphSphere_toPSL_smul U) (mdifferentiable_toPSL_smul U _) hp
 
-/-- **The unit tangent bundle of the Riemann sphere is `SO(3)`, equivariantly.** For the Pauli
-model of the round sphere, the identification of the round unit tangent bundle of the Riemann
-sphere with `SO(3)` intertwines the tangent action of `U ∈ SU(2)`, through its Möbius
-transformation, with left multiplication by its rotation `SU2.toSO3 U` under the double cover
-`SU(2) → SO(3)`. -/
+/-- *The unit tangent bundle of the Riemann sphere is $`\operatorname{SO}(3)`, equivariantly.* For
+the Pauli model of the round sphere, the identification of the round unit tangent bundle of the
+Riemann sphere with $`\operatorname{SO}(3)` intertwines the tangent action of
+$`U \in \operatorname{SU}(2)`, through its Möbius transformation, with left multiplication by its
+rotation {lean}`SU2.toSO3 U` under the double cover
+$`\operatorname{SU}(2) \to \operatorname{SO}(3)`. -/
 theorem unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap_toPSL_smul
     (U : specialUnitaryGroup (Fin 2) ℂ) (p : roundUnitTangentBundle) :
     unitTangentHomeomorphSpecialOrthogonalGroup (homeomorphSphere ∞) sphereCoordsIsometry
@@ -365,9 +392,10 @@ theorem unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap_toPSL_smul
   unitTangentHomeomorphSpecialOrthogonalGroup_tangentMap _ _ _
     (ofLp_diffeomorphSphere_toPSL_smul U) p (mdifferentiable_toPSL_smul U _)
 
-/-- **`PSU(2)` acts simply transitively on the round unit tangent bundle.** For any two round unit
-tangent vectors `p` and `q` of the Riemann sphere there is exactly one Möbius transformation `g` in
-`PSU(2)`, the image of `SU(2)` in `PSL(2, ℂ)`, whose tangent map sends `p` to `q`. -/
+/-- *$`\operatorname{PSU}(2)` acts simply transitively on the round unit tangent bundle.* For any
+two round unit tangent vectors {lean}`p` and {lean}`q` of the Riemann sphere there is exactly one
+Möbius transformation $`g` in $`\operatorname{PSU}(2)`, the image of $`\operatorname{SU}(2)` in
+$`\operatorname{PSL}(2, \mathbb{C})`, whose tangent map sends {lean}`p` to {lean}`q`. -/
 theorem existsUnique_tangentMap_smul_eq (p q : roundUnitTangentBundle) :
     ∃! g ∈ (specialUnitaryGroup.toPSL : specialUnitaryGroup (Fin 2) ℂ →* PSL(2, ℂ)).range,
       tangentMap 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) (g • ·) p = (q : TangentBundle 𝓘(ℝ, ℂ) (OnePoint ℂ)) := by

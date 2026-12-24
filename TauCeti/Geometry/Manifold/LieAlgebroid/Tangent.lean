@@ -10,18 +10,22 @@ public import TauCeti.Geometry.Manifold.VectorField.Derivation
 public import TauCeti.Geometry.Manifold.VectorField.Real
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent Lie algebroid
 
-The tangent bundle of a real manifold modelled on a complete space, with the identity anchor and
-the Lie bracket of vector fields `VectorField.mlieBracket`, is a Lie algebroid,
-`TauCeti.LieAlgebroid.tangent`. Its Leibniz rule is the product rule
-`VectorField.mlieBracket_smul_right` of the bracket of vector fields, and its Jacobi identity is
-`VectorField.leibniz_identity_mlieBracket`. Over a Hausdorff base, every Lie algebroid whose
-underlying bundle is a smooth vector bundle maps to it by its anchor as a Lie algebra homomorphism
-on sections (`TauCeti.LieAlgebroid.anchorLieHom`, via `TauCeti.LieAlgebroid.anchorLieHomOfBracket`
-and `TauCeti.LieAlgebroid.anchor_bracket`).
+The tangent bundle of a real manifold modelled on a complete space, with the identity anchor and the
+Lie bracket of vector fields {name}`VectorField.mlieBracket`, is a Lie algebroid,
+{forward}`TauCeti.LieAlgebroid.tangent`. Its Leibniz rule is the product rule
+{name}`VectorField.mlieBracket_smul_right` of the bracket of vector fields, and its Jacobi identity
+is {name}`VectorField.leibniz_identity_mlieBracket`. Over a Hausdorff base, every Lie algebroid
+whose underlying bundle is a smooth vector bundle maps to it by its anchor as a Lie algebra
+homomorphism on sections ({forward}`TauCeti.LieAlgebroid.anchorLieHom`, via
+{forward}`TauCeti.LieAlgebroid.anchorLieHomOfBracket` and
+{name}`TauCeti.LieAlgebroid.anchor_bracket`).
 -/
 
 public section
@@ -40,7 +44,7 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace
   [ChartedSpace H M] [IsManifold I ∞ M]
 
 variable (I M) in
-/-- The tangent Lie algebroid of `M`: the tangent bundle with the identity anchor and the Lie
+/-- The tangent Lie algebroid of {lean}`M`: the tangent bundle with the identity anchor and the Lie
 bracket of smooth vector fields. -/
 def tangent : LieAlgebroid I E (TangentSpace I : M → Type _) where
   anchor :=
@@ -87,14 +91,14 @@ theorem tangent_anchor_apply (x : M) (v : TangentSpace I x) : (tangent I M).anch
     (tangent I M).bracket X Y x = mlieBracket I X Y x := (rfl)
 
 /-- The bracket of smooth vector fields, as sections of the tangent Lie algebroid, is the Lie
-bracket `VectorField.mlieBracket` of the underlying vector fields. -/
+bracket {name}`VectorField.mlieBracket` of the underlying vector fields. -/
 theorem coe_tangent_sectionsEquiv_lie (X Y : (tangent I M).Sections) :
     ⇑((tangent I M).sectionsEquiv ⁅X, Y⁆) =
       mlieBracket I ((tangent I M).sectionsEquiv X) ((tangent I M).sectionsEquiv Y) :=
   funext fun x ↦ by rw [sectionsEquiv_lie, tangent_bracket_apply]
 
-/-- `anchorDeriv` on the tangent Lie algebroid intertwines the section bracket with the commutator
-of directional derivatives, without requiring `T2Space M`. -/
+/-- {name}`anchorDeriv` on the tangent Lie algebroid intertwines the section bracket with the
+commutator of directional derivatives, without requiring {lean}`T2Space M`. -/
 theorem tangent_anchorDeriv_bracket
     (X Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (f : C^∞⟮I, M; ℝ⟯) :
     (tangent I M).anchorDeriv ((tangent I M).bracket X Y) f =
@@ -108,8 +112,8 @@ theorem tangent_anchorDeriv_bracket
   exact _root_.mvfderiv_mlieBracket f.contMDiff.contMDiffAt (by simp)
     (X.contMDiff.mdifferentiableAt (by simp)) (Y.contMDiff.mdifferentiableAt (by simp))
 
-/-- Bundled Lie bracket formula for smooth vector fields on `ℝ` in the tangent Lie algebroid:
-`[f ∂_x, g ∂_x] = (f g' - g f') ∂_x`. -/
+/-- Bundled Lie bracket formula for smooth vector fields on $`\mathbb{R}` in the tangent Lie
+algebroid: $`[f \partial_x, g \partial_x] = (f g' - g f') \partial_x`. -/
 theorem tangent_bracket_real
     (u v : Cₛ^∞⟮𝓘(ℝ, ℝ); ℝ, (TangentSpace 𝓘(ℝ, ℝ) : ℝ → Type _)⟯) :
     (tangent 𝓘(ℝ, ℝ) ℝ).bracket u v =
@@ -128,8 +132,9 @@ section OfBracket
 variable (h : ∀ a b, A.anchorField (A.bracket a b) =
   (tangent I M).bracket (A.anchorField a) (A.anchorField b))
 
-/-- Given that `A.anchorField` intertwines `A.bracket` with the tangent bracket, the anchor applied
-to sections is a Lie algebra homomorphism `A.Sections →ₗ⁅ℝ⁆ (tangent I M).Sections`. -/
+/-- Given that {lean}`A.anchorField` intertwines {lean}`A.bracket` with the tangent bracket, the
+anchor applied to sections is a Lie algebra homomorphism
+{lean}`A.Sections →ₗ⁅ℝ⁆ (tangent I M).Sections`. -/
 def anchorLieHomOfBracket : A.Sections →ₗ⁅ℝ⁆ (tangent I M).Sections :=
   { (((tangent I M).sectionsEquiv.symm.restrictScalars ℝ).toLinearMap.comp <|
       (A.anchorField.restrictScalars ℝ).comp (A.sectionsEquiv.restrictScalars ℝ).toLinearMap) with
@@ -154,7 +159,7 @@ end OfBracket
 variable [FiniteDimensional ℝ E] [T2Space M] [ContMDiffVectorBundle ∞ F V I]
 
 /-- Over a Hausdorff base, the anchor of any Lie algebroid on a smooth vector bundle induces a Lie
-algebra homomorphism `A.Sections →ₗ⁅ℝ⁆ (tangent I M).Sections` intertwining anchor actions. -/
+algebra homomorphism {lean}`A.Sections →ₗ⁅ℝ⁆ (tangent I M).Sections` intertwining anchor actions. -/
 def anchorLieHom : A.Sections →ₗ⁅ℝ⁆ (tangent I M).Sections :=
   A.anchorLieHomOfBracket fun a b ↦ ContMDiffSection.ext fun x ↦ by simp [A.anchor_bracket]
 

@@ -11,6 +11,8 @@ public import Mathlib.Topology.OpenPartialHomeomorph.Defs
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 
+set_option doc.verso true
+
 /-!
 # Differential bounds for open partial homeomorphisms
 
@@ -35,9 +37,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   [RiemannianBundle (fun y : N ↦ TangentSpace J y)]
 
-/-- The inverse differential at `e x` has norm bound `C` if and only if
-`‖v‖ ≤ C * ‖mfderiv I J e x v‖` for every tangent vector `v` at a source point `x`
-where both maps are differentiable at the corresponding points. -/
+/-- The inverse differential at {lean}`e x` has norm bound {lean}`C` if and only if
+{lean}`∀ v : TangentSpace I x, ‖v‖ ≤ C * ‖mfderiv I J e x v‖` for every tangent vector $`v` at a
+source point {lean}`x` where both maps are differentiable at the corresponding points. -/
 theorem norm_mfderiv_symm_le_iff (e : OpenPartialHomeomorph M N) {x : M}
     (hx : x ∈ e.source) (he : MDifferentiableAt I J e x)
     (hes : MDifferentiableAt J I e.symm (e x)) {C : ℝ≥0} :

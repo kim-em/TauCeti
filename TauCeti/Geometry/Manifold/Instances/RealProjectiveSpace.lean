@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.UniversalCover.RealProjective.Basic
 public import TauCeti.Geometry.Manifold.Instances.Quotient
 public import TauCeti.Geometry.Manifold.Instances.Sphere.IntUnitsAction
 
+set_option doc.verso true
+
 /-!
 # The smooth structure of real projective space
 

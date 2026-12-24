@@ -10,80 +10,84 @@ public import TauCeti.Geometry.Manifold.Complex.Analytic
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.HolomorphicSphere
 public import TauCeti.Geometry.Symplectic.Manifold.PrestableMap.Area
 import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Homotopic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Genus-zero holomorphic maps to `CPⁿ⁺¹` in the line class
+# Genus-zero holomorphic maps to $`CP^{n+1}` in the line class
 
-Let `u : Σ i, C i → CPⁿ⁺¹` be a map from the normalization of a nodal curve whose components
-`C i` are Riemann spheres, through biholomorphisms `e i : ℂℙ¹ ≃ C i`, which is holomorphic on every
-component, such as a genus-zero prestable map
-(`TauCeti.isPrestableMap_ofComplexManifold_iff`). Suppose that its class
-`TauCeti.normalizationClass u ∈ H₂(CPⁿ⁺¹; ℤ)` is the class `v_*[S²]` of a sphere
-`v : ℂℙ¹ → CPⁿ⁺¹` of Fubini–Study area `1`, with the complex orientation of the Riemann sphere;
-for instance `v` is a line
-(`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_of_eq_map`), and `v_*[S²]`
-is the line class `L`. This file proves the description of such maps on which the
+Let $`u : \Sigma_i C(i) \to CP^{n+1}` be a map from the normalization of a nodal curve whose
+components $`C(i)` are Riemann spheres, through biholomorphisms $`e(i) : \mathbb{CP}^1 \simeq C(i)`,
+which is holomorphic on every component, such as a genus-zero prestable map
+({name}`TauCeti.isPrestableMap_ofComplexManifold_iff`). Suppose that its class
+$`\operatorname{normalizationClass}(u) \in H_2(CP^{n+1}; \mathbb{Z})` is the class $`v_*[S^2]` of a
+sphere $`v : \mathbb{CP}^1 \to CP^{n+1}` of Fubini–Study area $`1`, with the complex orientation of
+the Riemann sphere; for instance $`v` is a line
+({name}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_of_eq_map`), and
+$`v_*[S^2]` is the line class $`L`. This file proves the description of such maps on which the
 regularity of the moduli space of lines and the count of lines through two points rest:
 
-* exactly one component of `u` is not constant
-  (`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_normalizationClass_eq`);
-* on that component, `u ∘ e i` is a line `[x] ↦ [A x]` of an injective linear map
-  `A : ℂ² → ℂⁿ⁺²` (`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`);
-* so `u` is injective on one component and constant on all the others
-  (`TauCeti.ComplexProjectiveSpace.exists_injective_and_forall_eq_of_normalizationClass_eq`);
-* so, on a marked nodal curve whose Serre graph is a tree and whose components on which `u` is
-  constant carry at least three special points each, as for a genus-zero stable map, no
-  automorphism of the marked curve other than the identity fixes every mark and intertwines `u`
-  (`TauCeti.ComplexProjectiveSpace.ordered_inf_isotropy_eq_bot_of_normalizationClass_eq`); without
-  auxiliary marks the isotropy group of `u` is trivial
-  (`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_normalizationClass_eq`). In particular
-  a genus-zero map in the line class without auxiliary marks and with finite isotropy group, a
-  stable map, has no nontrivial automorphism
-  (`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_finite_of_normalizationClass_eq`).
+* exactly one component of $`u` is not constant
+  ({forward}`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_normalizationClass_eq`);
+* on that component, $`u \circ e i` is a line $`[x] \mapsto [A x]` of an injective linear map
+  $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`
+  ({forward}`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`);
+* so $`u` is injective on one component and constant on all the others
+  ({forward}`TauCeti.ComplexProjectiveSpace.exists_injective_and_forall_eq_of_normalizationClass_eq`);
+* so, on a marked nodal curve whose Serre graph is a tree and whose components on which $`u` is
+  constant carry at least three special points each, as for a genus-zero stable map, no automorphism
+  of the marked curve other than the identity fixes every mark and intertwines $`u`
+  ({forward}`TauCeti.ComplexProjectiveSpace.ordered_inf_isotropy_eq_bot_of_normalizationClass_eq`);
+  without auxiliary marks the isotropy group of $`u` is trivial
+  ({forward}`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_normalizationClass_eq`). In
+  particular a genus-zero map in the line class without auxiliary marks and with finite isotropy
+  group, a stable map, has no nontrivial automorphism
+  ({forward}`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_finite_of_normalizationClass_eq`).
 
 Conversely, a continuous map that is a line on one component and constant on the others has the
-class of any line (`TauCeti.ComplexProjectiveSpace.normalizationClass_eq_of_eq_map`), since any two
-lines are homotopic (`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`) and a contracted
-component factors through a point. So, for `v` a line, the holomorphic maps of class `v_*[S²]` are
-exactly the maps that are a line on one component and constant on the others
-(`TauCeti.ComplexProjectiveSpace.normalizationClass_eq_iff_exists_eq_map`). In particular the map
-of a marked line, on a curve with a single component, is in the line class.
+class of any line ({forward}`TauCeti.ComplexProjectiveSpace.normalizationClass_eq_of_eq_map`), since
+any two lines are homotopic ({name}`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`) and a
+contracted component factors through a point. So, for $`v` a line, the holomorphic maps of class
+$`v_*[S^2]` are exactly the maps that are a line on one component and constant on the others
+({forward}`TauCeti.ComplexProjectiveSpace.normalizationClass_eq_iff_exists_eq_map`). In particular
+the map of a marked line, on a curve with a single component, is in the line class.
 
-The areas of the components add up to the area `1` of `v`
-(`TauCeti.sum_sphereIntegral_comp_eq_of_normalizationClass_eq`). Each is zero for a constant
-component and at least `1` otherwise, so exactly one component is not constant
-(`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one`), and a
-holomorphic sphere of area `1` is a line
-(`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_iff`). The absence of
+The areas of the components add up to the area $`1` of $`v`
+({name}`TauCeti.sum_sphereIntegral_comp_eq_of_normalizationClass_eq`). Each is zero for a constant
+component and at least $`1` otherwise, so exactly one component is not constant
+({name}`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_sum_sphereIntegral_eq_one`),
+and a holomorphic sphere of area $`1` is a line
+({name}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_iff`). The absence of
 automorphisms is then the rigidity of maps injective on one component of a tree of rational
-components (`TauCeti.NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`).
+components ({name}`TauCeti.NodalGluing.AuxiliaryAut.ordered_inf_isotropy_eq_bot_of_isTree`).
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_normalizationClass_eq`: a
+* {forward}`TauCeti.ComplexProjectiveSpace.existsUnique_not_forall_eq_of_normalizationClass_eq`: a
   genus-zero holomorphic map in the line class has exactly one nonconstant component.
-* `TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`: that component is a
-  line.
-* `TauCeti.ComplexProjectiveSpace.exists_injective_and_forall_eq_of_normalizationClass_eq`: the map
-  is injective on one component and constant on the others.
-* `TauCeti.ComplexProjectiveSpace.ordered_inf_isotropy_eq_bot_of_normalizationClass_eq`,
-  `TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_normalizationClass_eq`: a genus-zero stable
-  map in the line class has no nontrivial automorphism.
-* `TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_finite_of_normalizationClass_eq`: without
-  auxiliary marks, a genus-zero map in the line class with finite isotropy group has trivial
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`: that component
+  is a line.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_injective_and_forall_eq_of_normalizationClass_eq`:
+  the map is injective on one component and constant on the others.
+* {forward}`TauCeti.ComplexProjectiveSpace.ordered_inf_isotropy_eq_bot_of_normalizationClass_eq`,
+  {forward}`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_normalizationClass_eq`: a genus-zero
+  stable map in the line class has no nontrivial automorphism.
+* {forward}`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_finite_of_normalizationClass_eq`:
+  without auxiliary marks, a genus-zero map in the line class with finite isotropy group has trivial
   isotropy group.
-* `TauCeti.ComplexProjectiveSpace.normalizationClass_eq_of_eq_map`: conversely, a map that is a
-  line on one component and constant on the others is in the line class.
-* `TauCeti.ComplexProjectiveSpace.normalizationClass_eq_iff_exists_eq_map`: a genus-zero
+* {forward}`TauCeti.ComplexProjectiveSpace.normalizationClass_eq_of_eq_map`: conversely, a map that
+  is a line on one component and constant on the others is in the line class.
+* {forward}`TauCeti.ComplexProjectiveSpace.normalizationClass_eq_iff_exists_eq_map`: a genus-zero
   holomorphic map is in the line class exactly when it is a line on one component and constant on
   the others.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2, AMS (1997), 45–96, Section 10
   (stable maps of degree one to projective space and the absence of their automorphisms).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS Colloquium
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS Colloquium
   Publications 52 (2012), §5.1, for stable maps on nodal curves and their classes.
 -/
 
@@ -105,19 +109,20 @@ section Components
 variable [NeZero k] (hu : ∀ i, MDifferentiable 𝓘(ℂ) 𝓘(ℂ, Fin (n + 1) → ℂ) fun z : C i ↦ u ⟨i, z⟩)
 include hu
 
-/-- The components of `u`, read on the Riemann sphere through `e`, are holomorphic. -/
+/-- The components of {lean}`u`, read on the Riemann sphere through {lean}`e`, are holomorphic. -/
 private theorem mdifferentiable_comp (i : ι) :
     MDifferentiable 𝓘(ℂ) 𝓘(ℂ, Fin (n + 1) → ℂ) fun x : OnePoint ℂ ↦ u ⟨i, e i x⟩ :=
   (hu i).comp ((e i).contMDiff.mdifferentiable (NeZero.ne k))
 
-/-- The components of `u`, read on the Riemann sphere through `e`, are smooth for the underlying
-real structures. -/
+/-- The components of {lean}`u`, read on the Riemann sphere through {lean}`e`, are smooth for the
+underlying real structures. -/
 private theorem contMDiff_comp (i : ι) :
     ContMDiff 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) ∞ fun x : OnePoint ℂ ↦ u ⟨i, e i x⟩ := by
   simpa only [modelWithCornersSelf_restrictScalars] using
     (MDifferentiable.contMDiff (n := ∞) (mdifferentiable_comp e hu i)).restrictScalars ℝ
 
-/-- The components of `u`, read on the Riemann sphere through `e`, are pseudoholomorphic. -/
+/-- The components of {lean}`u`, read on the Riemann sphere through {lean}`e`, are
+pseudoholomorphic. -/
 private theorem isPseudoholomorphic_comp (i : ι) :
     IsPseudoholomorphic (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ))
       (SmoothAlmostComplexStructure.ofComplexManifold (Fin (n + 1) → ℂ)
@@ -136,11 +141,11 @@ variable [Finite ι] (hu : ∀ i, MDifferentiable 𝓘(ℂ) 𝓘(ℂ, Fin (n + 1
     Complex.finrank_real_complex v)
 
 include e hu hv h in
-/-- **A genus-zero holomorphic map in the line class of `CPⁿ⁺¹` has exactly one nonconstant
-component.** Let `u` be a map from the normalization of a nodal curve whose components are Riemann
-spheres, through biholomorphisms `e i`, to `CPⁿ⁺¹`, holomorphic on every component. If its class is
-the class `v_*[S²]` of a sphere `v` of Fubini–Study area `1`, such as a line, then exactly one
-component of `u` is not constant. -/
+/-- *A genus-zero holomorphic map in the line class of $`CP^{n+1}` has exactly one nonconstant
+component.* Let {lean}`u` be a map from the normalization of a nodal curve whose components are
+Riemann spheres, through biholomorphisms $`e(i)`, to $`CP^{n+1}`, holomorphic on every component. If
+its class is the class $`v_*[S^2]` of a sphere {lean}`v` of Fubini–Study area $`1`, such as a line,
+then exactly one component of {lean}`u` is not constant. -/
 theorem existsUnique_not_forall_eq_of_normalizationClass_eq :
     ∃! i, ¬ ∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩ := by
   cases nonempty_fintype ι
@@ -150,14 +155,15 @@ theorem existsUnique_not_forall_eq_of_normalizationClass_eq :
       (isSmoothForm_fubiniStudyForm (n + 1)) (mextDeriv_fubiniStudyForm (n + 1)) e h).trans hv)
 
 include e hu hv h in
-/-- **The nonconstant component of a genus-zero holomorphic map in the line class of `CPⁿ⁺¹` is a
-line.** Let `u` be a map from the normalization of a nodal curve whose components are Riemann
-spheres, through biholomorphisms `e i`, to `CPⁿ⁺¹`, holomorphic on every component, with the class
-`v_*[S²]` of a sphere `v` of Fubini–Study area `1`. Then a nonconstant component `u ∘ e i` is the
-line `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, read through the identifications
-`OnePoint.equivProjectivization` of the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)` and
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of `CPⁿ⁺¹` with
-`ℙ ℂ (Fin (n + 2) → ℂ)`. -/
+/-- *The nonconstant component of a genus-zero holomorphic map in the line class of $`CP^{n+1}` is a
+line.* Let {lean}`u` be a map from the normalization of a nodal curve whose components are Riemann
+spheres, through biholomorphisms {lean}`e i`, to $`CP^{n+1}`, holomorphic on every component, with
+the class $`v_*[S^2]` of a sphere {lean}`v` of Fubini–Study area $`1`. Then a nonconstant component
+$`u \circ e i` is the line $`[x] \mapsto [A x]` of an injective linear map
+$`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read through the identifications
+{name}`OnePoint.equivProjectivization` of the Riemann sphere with $`\mathbb{P}(\mathbb{C}^2)` and
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of $`CP^{n+1}` with
+$`\mathbb{P}(\mathbb{C}^{n+2})`. -/
 theorem exists_eq_map_of_normalizationClass_eq {i : ι}
     (hi : ¬ ∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩) :
     ∃ (A : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ) (hA : Function.Injective A),
@@ -172,11 +178,12 @@ theorem exists_eq_map_of_normalizationClass_eq {i : ι}
       hi)
 
 include e hu hv h in
-/-- **A genus-zero holomorphic map in the line class of `CPⁿ⁺¹` is injective on one component and
-constant on the others.** Let `u` be a map from the normalization of a nodal curve whose components
-are Riemann spheres, through biholomorphisms `e i`, to `CPⁿ⁺¹`, holomorphic on every component. If
-its class is the class `v_*[S²]` of a sphere `v` of Fubini–Study area `1`, such as a line, then
-there is a component on which `u` is injective, and `u` is constant on every other component. -/
+/-- *A genus-zero holomorphic map in the line class of $`CP^{n+1}` is injective on one component and
+constant on the others.* Let {lean}`u` be a map from the normalization of a nodal curve whose
+components are Riemann spheres, through biholomorphisms $`e(i)`, to $`CP^{n+1}`, holomorphic on
+every component. If its class is the class $`v_*[S^2]` of a sphere {lean}`v` of Fubini–Study area
+$`1`, such as a line, then there is a component on which {lean}`u` is injective, and {lean}`u` is
+constant on every other component. -/
 theorem exists_injective_and_forall_eq_of_normalizationClass_eq :
     ∃ i, Function.Injective (fun z : C i ↦ u ⟨i, z⟩) ∧
       ∀ j ≠ i, ∀ z z' : C j, u ⟨j, z⟩ = u ⟨j, z'⟩ := by
@@ -199,15 +206,16 @@ section Converse
 variable {A B : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ}
 
 include e in
-/-- **A map that is a line on one component and constant on the others is in the line class.** Let
-`u` be a continuous map from the normalization of a nodal curve whose components are Riemann
-spheres, through biholomorphisms `e i`, to `CPⁿ⁺¹`. Suppose that on one component `i₀` the map
-`u ∘ e i₀` is the line `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, read as in
-`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`, and that `u` is constant
-on every other component. Then the class of `u` is the class `v_*[S²]` of any line
-`v = [x ↦ B x]`. This is the converse of
-`TauCeti.ComplexProjectiveSpace.exists_injective_and_forall_eq_of_normalizationClass_eq` and
-`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`. -/
+/-- *A map that is a line on one component and constant on the others is in the line class.* Let
+{lean}`u` be a continuous map from the normalization of a nodal curve whose components are Riemann
+spheres, through biholomorphisms $`e(i)`, to $`CP^{n+1}`. Suppose that on one component {lean}`i₀`
+the map $`u \circ e i_0` is the line $`[x] \mapsto [A x]` of an injective linear map
+$`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read as in
+{name}`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`, and that {lean}`u` is
+constant on every other component. Then the class of {lean}`u` is the class $`v_*[S^2]` of any line
+$`v = [x \mapsto B x]`. This is the converse of
+{name}`TauCeti.ComplexProjectiveSpace.exists_injective_and_forall_eq_of_normalizationClass_eq` and
+{name}`TauCeti.ComplexProjectiveSpace.exists_eq_map_of_normalizationClass_eq`. -/
 theorem normalizationClass_eq_of_eq_map {i₀ : ι} (hA : Function.Injective A)
     (hB : Function.Injective B)
     (hline : ∀ x, homeomorphProjectivization (n + 1) (u ⟨i₀, e i₀ x⟩) =
@@ -230,11 +238,12 @@ theorem normalizationClass_eq_of_eq_map {i₀ : ι} (hA : Function.Injective A)
     rw [hc, HomologicalOrientation.mapFundamentalClass_const _ _ two_ne_zero]
 
 include e hu in
-/-- **The genus-zero holomorphic maps in the line class of `CPⁿ⁺¹`.** Let `u` be a map from the
-normalization of a nodal curve whose components are Riemann spheres, through biholomorphisms `e i`,
-to `CPⁿ⁺¹`, holomorphic on every component, and let `v` be a line `[x] ↦ [B x]`. Then `u` has the
-class `v_*[S²]` exactly when, on one component `i₀`, the map `u ∘ e i₀` is a line `[x] ↦ [A x]` of
-an injective linear map `A : ℂ² → ℂⁿ⁺²`, and `u` is constant on every other component. -/
+/-- *The genus-zero holomorphic maps in the line class of $`CP^{n+1}`.* Let {lean}`u` be a map from
+the normalization of a nodal curve whose components are Riemann spheres, through biholomorphisms
+$`e(i)`, to $`CP^{n+1}`, holomorphic on every component, and let {lean}`v` be a line
+$`[x] \mapsto [B x]`. Then {lean}`u` has the class $`v_*[S^2]` exactly when, on one component
+$`i_0`, the map $`u \circ e i_0` is a line $`[x] \mapsto [A x]` of an injective linear map
+$`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, and {lean}`u` is constant on every other component. -/
 theorem normalizationClass_eq_iff_exists_eq_map (hB : Function.Injective B)
     (hvline : ∀ x, homeomorphProjectivization (n + 1) (v x) =
       Projectivization.map B hB (OnePoint.equivProjectivization ℂ x)) :
@@ -261,12 +270,13 @@ section Isotropy
 variable {Flag N R : Type*} {d : FlagPairData ι Flag C} {m : Marking d (N ⊕ R)}
 
 include e hu hv h in
-/-- **A genus-zero stable map in the line class of `CPⁿ⁺¹` has no nontrivial automorphism.** Let
-`u` be a map from the normalization of a marked nodal curve whose components are Riemann spheres,
-through biholomorphisms `e i`, to `CPⁿ⁺¹`, holomorphic on every component, with the class `v_*[S²]`
-of a sphere `v` of Fubini–Study area `1`, such as a line. If the Serre graph of the curve is a tree
-and every component on which `u` is constant carries at least three special points, then the only
-automorphism of the marked curve fixing every mark and intertwining `u` is the identity. -/
+/-- *A genus-zero stable map in the line class of $`CP^{n+1}` has no nontrivial automorphism.* Let
+{lean}`u` be a map from the normalization of a marked nodal curve whose components are Riemann
+spheres, through biholomorphisms $`e(i)`, to $`CP^{n+1}`, holomorphic on every component, with the
+class $`v_*[S^2]` of a sphere {lean}`v` of Fubini–Study area $`1`, such as a line. If the Serre
+graph of the curve is a tree and every component on which {lean}`u` is constant carries at least
+three special points, then the only automorphism of the marked curve fixing every mark and
+intertwining {lean}`u` is the identity. -/
 theorem ordered_inf_isotropy_eq_bot_of_normalizationClass_eq (hT : (serreGraph d).IsTree)
     (hstab : ∀ i, (∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩) → 2 < (m.specialPoints i).encard) :
     AuxiliaryAut.ordered 𝓘(ℂ) k m ⊓ AuxiliaryAut.isotropy 𝓘(ℂ) k m u = ⊥ := by
@@ -275,10 +285,10 @@ theorem ordered_inf_isotropy_eq_bot_of_normalizationClass_eq (hT : (serreGraph d
     hinj hconst fun i hi ↦ hstab i (hconst i hi)
 
 include e hu hv h in
-/-- **A genus-zero stable map in the line class of `CPⁿ⁺¹` without auxiliary marks has trivial
-isotropy group.** Under the hypotheses of
-`TauCeti.ComplexProjectiveSpace.ordered_inf_isotropy_eq_bot_of_normalizationClass_eq`, if there are
-no auxiliary marks, then the isotropy group of `u` is trivial. -/
+/-- *A genus-zero stable map in the line class of $`CP^{n+1}` without auxiliary marks has trivial
+isotropy group.* Under the hypotheses of
+{name}`TauCeti.ComplexProjectiveSpace.ordered_inf_isotropy_eq_bot_of_normalizationClass_eq`, if
+there are no auxiliary marks, then the isotropy group of {lean}`u` is trivial. -/
 theorem isotropy_eq_bot_of_normalizationClass_eq [IsEmpty R] (hT : (serreGraph d).IsTree)
     (hstab : ∀ i, (∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩) → 2 < (m.specialPoints i).encard) :
     AuxiliaryAut.isotropy 𝓘(ℂ) k m u = ⊥ := by
@@ -287,12 +297,12 @@ theorem isotropy_eq_bot_of_normalizationClass_eq [IsEmpty R] (hT : (serreGraph d
     fun i hi ↦ hstab i (hconst i hi)
 
 include e hu hv h in
-/-- **A genus-zero map in the line class of `CPⁿ⁺¹` with finitely many automorphisms has none but
-the identity.** Let `u` be as in
-`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_normalizationClass_eq`, on a curve without
-auxiliary marks whose Serre graph is a tree. If the isotropy group of `u` is finite, which is the
-stability of `u`, then it is trivial: finiteness already forces at least three special points on
-every component on which `u` is constant. -/
+/-- *A genus-zero map in the line class of $`CP^{n+1}` with finitely many automorphisms has none but
+the identity.* Let {lean}`u` be as in
+{name}`TauCeti.ComplexProjectiveSpace.isotropy_eq_bot_of_normalizationClass_eq`, on a curve without
+auxiliary marks whose Serre graph is a tree. If the isotropy group of {lean}`u` is finite, which is
+the stability of {lean}`u`, then it is trivial: finiteness already forces at least three special
+points on every component on which {lean}`u` is constant. -/
 theorem isotropy_eq_bot_of_finite_of_normalizationClass_eq [IsEmpty R]
     [Finite (AuxiliaryAut.isotropy 𝓘(ℂ) k m u)] (hT : (serreGraph d).IsTree) :
     AuxiliaryAut.isotropy 𝓘(ℂ) k m u = ⊥ :=

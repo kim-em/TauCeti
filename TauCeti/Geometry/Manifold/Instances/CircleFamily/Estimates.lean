@@ -12,99 +12,106 @@ public import TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily.Pullback
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily.Torus.Rescale
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform derivative estimates for normalized lifts and rescalings of families of circles and tori
 
-Let `p : E → ℝ_{>0}` be a positive period function on a real normed space `E`, and let
-`TauCeti.CircleFamily.Pullback p` be the family of the circles `AddCircle (p b)` over `E`. Its real
-representatives are related to the normalized coordinates of `E × AddCircle 1` by the real
-normalization (`TauCeti.CircleFamily.Pullback.realNormalization`)
+Let $`p : E \to \mathbb{R}_{>0}` be a positive period function on a real normed space $`E`, and let
+{forward_lean}`TauCeti.CircleFamily.Pullback p` be the family of the circles
+$`\operatorname{AddCircle}(p(b))` over $`E`. Its real representatives are related to the normalized
+coordinates of $`E \times \operatorname{AddCircle}(1)` by the real normalization
+({name}`TauCeti.CircleFamily.Pullback.realNormalization`)
 
-`T (b, t) = (b, t / p b)`, with inverse `T⁻¹ (b, θ) = (b, θ * p b)`.
+$`T(b, t) = (b, t / p(b))`, with inverse $`T^{-1}(b, \theta) = (b, \theta \cdot p(b))`.
 
-This file bounds every iterated derivative of `T` and of `T⁻¹` of positive order on a parameter
-sector, in terms of the actual `C^k` bounds of the period function. Write `‖D^i p b‖` for the norm
-of the `i`-th iterated derivative of `b ↦ (p b : ℝ)`.
+This file bounds every iterated derivative of $`T` and of $`T^{-1}` of positive order on a parameter
+sector, in terms of the actual $`C^k` bounds of the period function. Write $`\|D^i p b\|` for the
+norm of the $`i`-th iterated derivative of $`b \mapsto (p b : \mathbb{R})`.
 
-* If `|t| ≤ R`, `ε ≤ p b` with `0 < ε ≤ 1`, and `‖D^i p b‖ ≤ C` for `1 ≤ i ≤ k` with `1 ≤ C`,
-  then `‖D^k T (b, t)‖ ≤ (k!)^2 C^k (R + 1) / ε^(k+1)`
-  (`TauCeti.CircleFamily.Pullback.norm_iteratedFDeriv_realNormalization_le`).
-* If `|θ| ≤ Θ` and `‖D^i p b‖ ≤ C` for `i ≤ k` (so that `p b ≤ C`) with `1 ≤ C`, then
-  `‖D^k T⁻¹ (b, θ)‖ ≤ (Θ + k) C`
-  (`TauCeti.CircleFamily.Pullback.norm_iteratedFDeriv_realNormalization_symm_le`).
+* If $`|t| \le R`, $`\varepsilon \le p b` with $`0 < \varepsilon \le 1`, and $`\|D^i p b\| \le C`
+  for $`1 \le i \le k` with $`1 \le C`, then
+  $`\|D^k T (b, t)\| \le (k!)^2 C^k (R + 1) / \varepsilon^{k+1}`
+  ({forward}`TauCeti.CircleFamily.Pullback.norm_iteratedFDeriv_realNormalization_le`).
+* If $`|\theta| \le \Theta` and $`\|D^i p b\| \le C` for $`i \le k` (so that $`p b \le C`) with
+  $`1 \le C`, then $`\|D^k T^{-1} (b, \theta)\| \le (\Theta + k) C`
+  ({forward}`TauCeti.CircleFamily.Pullback.norm_iteratedFDeriv_realNormalization_symm_le`).
 
-The same bounds hold for a family of tori `TauCeti.TorusFamily p` with finitely many periods
-`p i : E → ℝ_{>0}`, whose real normalization
-(`TauCeti.TorusFamily.realNormalization`) divides each time coordinate by its own period,
-`T (b, t) = (b, (t i / p i b)ᵢ)`. When each period satisfies the hypotheses above, with the same
-constants `ε` and `C`, and `‖t‖ ≤ R` for the supremum norm, that is `|t i| ≤ R` for every `i`, the
-bounds are the same as for one period
-(`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_le`,
-`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_symm_le`). They do not depend on the
-number of periods: for the supremum norm, a common bound on the iterated derivatives of the
+The same bounds hold for a family of tori {forward_lean}`TauCeti.TorusFamily p` with finitely many
+periods $`p i : E \to \mathbb{R}_{>0}`, whose real normalization
+({name}`TauCeti.TorusFamily.realNormalization`) divides each time coordinate by its own period,
+$`T (b, t) = (b, (t i / p i b)_i)`. When each period satisfies the hypotheses above, with the same
+constants $`\varepsilon` and $`C`, and $`\|t\| \le R` for the supremum norm, that is $`|t i| \le R`
+for every $`i`, the bounds are the same as for one period
+({forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_le`,
+{forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_symm_le`). They do not depend on
+the number of periods: for the supremum norm, a common bound on the iterated derivatives of the
 components of a map into a finite product bounds the iterated derivative of the map
-(`TauCeti.norm_iteratedFDeriv_pi_le`).
-In both cases `T` and `T⁻¹` are the fibrewise multiplications `(b, t) ↦ (b, t * g b)` in the
-normed algebra `ℝ` or `ι → ℝ` for `g b = (p i b)⁻¹ᵢ` and `g b = (p i b)ᵢ` respectively, and a
-single Leibniz estimate
-(`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le`) serves both, through its
-consequences
-`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_factorial_sq_mul_pow_div_pow` and
-`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_le`.
+({name}`TauCeti.norm_iteratedFDeriv_pi_le`). In both cases $`T` and $`T^{-1}` are the fibrewise
+multiplications $`(b, t) \mapsto (b, t \cdot g(b))` in the normed algebra $`\mathbb{R}` or
+$`\iota \to \mathbb{R}` for $`g b = (p i b)^{-1}_i` and $`g b = (p i b)_i` respectively, and a
+single Leibniz estimate ({name}`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le`) serves
+both, through its consequences
+{name}`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_factorial_sq_mul_pow_div_pow`
+and {name}`TauCeti.norm_iteratedFDeriv_fst_prodMk_snd_mul_comp_fst_le_of_le`.
 
-A single normalized time `(b, t) ↦ t i / p i b` needs only the hypotheses on its own coordinate
-and period: `|t i| ≤ R` and the bounds on `p i` give the same bound
-`(k!)^2 C^k (R + 1) / ε^(k+1)` (`TauCeti.TorusFamily.norm_iteratedFDeriv_snd_apply_div_period_le`),
-since it is the time coordinate of the real normalization of the family of circles of `p i`,
-read through the projection `(b, t) ↦ (b, t i)` of norm at most one.
+A single normalized time $`(b, t) \mapsto t i / p i b` needs only the hypotheses on its own
+coordinate and period: $`|t i| \le R` and the bounds on $`p(i)` give the same bound
+$`(k!)^2 C^k (R + 1) / \varepsilon^{k+1}`
+({forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_snd_apply_div_period_le`), since it is the time
+coordinate of the real normalization of the family of circles of $`p(i)`, read through the
+projection $`(b, t) \mapsto (b, t i)` of norm at most one.
 
 Two real representatives of a point of the family of tori differ by a deck translation
-`(b, t) ↦ (b, t + (m j * p j b)ⱼ)` with `m : ι → ℤ`
-(`TauCeti.TorusFamily.representative_eq_representative_iff`), so these translations are the
-transition maps between real lifts. If `‖D^k p_j b‖ ≤ C` for every `j`, their `k`-th iterated
-derivatives, `k ≥ 1`, are bounded by `1 + ‖m‖ C` for the supremum norm of `m`
-(`TauCeti.TorusFamily.norm_iteratedFDeriv_add_intCast_mul_le`). This is uniform over any bounded
-set of deck indices, as for the transitions within a finite cover by bounded windows, but there is
-no bound uniform over all integer deck indices.
+$`(b, t) \mapsto (b, t + (m(j) \cdot p(j, b))_j)` with $`m : \iota \to \mathbb{Z}`
+({name}`TauCeti.TorusFamily.representative_eq_representative_iff`), so these translations are the
+transition maps between real lifts. If $`\|D^k p_j b\| \le C` for every $`j`, their $`k`-th iterated
+derivatives, $`k \ge 1`, are bounded by $`1 + \|m\| C` for the supremum norm of $`m`
+({forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_add_intCast_mul_le`). This is uniform over any
+bounded set of deck indices, as for the transitions within a finite cover by bounded windows, but
+there is no bound uniform over all integer deck indices.
 
-For two families of periods `p` and `q`, the fiberwise rescaling read on real representatives,
-`R (b, t) = (b, ((q i b / p i b) t i)ᵢ)` (`TauCeti.TorusFamily.realRescale`), is again a fibrewise
-multiplication, by the ratios `q i / p i`. If `ε ≤ p i b`, `‖D^j p_i b‖ ≤ C` for `1 ≤ j ≤ k` and
-`‖D^j q_i b‖ ≤ C` for `j ≤ k`, then every derivative of order at most `k` of `q i / p i` is
-bounded at `b` by `2^k (k!)^2 C^(k+1) / ε^(k+1)`
-(`TauCeti.norm_iteratedFDeriv_div_le`), so that for `‖t‖ ≤ Θ`
-`‖D^k R (b, t)‖ ≤ (Θ + k) 2^k (k!)^2 C^(k+1) / ε^(k+1)`
-(`TauCeti.TorusFamily.norm_iteratedFDeriv_realRescale_le`). The inverse of the rescaling from `p`
-to `q` is the rescaling from `q` to `p`, so this bound with `p` and `q` exchanged bounds the
-inverse.
+For two families of periods $`p` and $`q`, the fiberwise rescaling read on real representatives,
+$`R (b, t) = (b, ((q i b / p i b) t i)_i)` ({name}`TauCeti.TorusFamily.realRescale`), is again a
+fibrewise multiplication, by the ratios $`q(i) / p(i)`. If $`\varepsilon \le p i b`,
+$`\|D^j p_i b\| \le C` for $`1 \le j \le k` and $`\|D^j q_i b\| \le C` for $`j \le k`, then every
+derivative of order at most $`k` of $`q(i) / p(i)` is bounded at $`b` by
+$`2^k (k!)^2 C^{k+1} / \varepsilon^{k+1}` ({name}`TauCeti.norm_iteratedFDeriv_div_le`), so that for
+$`\|t\| \le \Theta` $`\|D^k R (b, t)\| \le (\Theta + k) 2^k (k!)^2 C^{k+1} / \varepsilon^{k+1}`
+({forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_realRescale_le`). The inverse of the rescaling
+from $`p` to $`q` is the rescaling from $`q` to $`p`, so this bound with $`p` and $`q` exchanged
+bounds the inverse.
 
-The estimates are carried through base change. For a `C^n` map `f : E' → E` with
-`‖D^i f b'‖ ≤ D^i` for `1 ≤ i ≤ k`, `1 ≤ D`, and periods with `‖D^i p_j (f b')‖ ≤ C` for `i ≤ k`,
-Faà di Bruno's bound (Mathlib's `norm_iteratedFDeriv_comp_le`) bounds the derivatives of the
-pulled-back periods `p_j ∘ f` by `k! C D^k`. With this constant in place of `C`, both bounds hold
-for the real normalization of the pulled-back family
-(`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_comp_le`,
-`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_comp_symm_le`), and the rescaling bound
-holds for the real rescaling of the pulled-back families
-(`TauCeti.TorusFamily.norm_iteratedFDeriv_realRescale_comp_le`). Here the upper bound
-`p_j (f b') ≤ C`, the case `i = 0`, is assumed even for `T`, because Mathlib's
-`norm_iteratedFDeriv_comp_le` asks for its derivative bound at every order `i ≤ k`.
+The estimates are carried through base change. For a $`C^n` map $`f : E' \to E` with
+$`\|D^i f b'\| \le D^i` for $`1 \le i \le k`, $`1 \le D`, and periods with
+$`\|D^i p_j (f b')\| \le C` for $`i \le k`, Faà di Bruno's bound (Mathlib's
+{name}`norm_iteratedFDeriv_comp_le`) bounds the derivatives of the pulled-back periods
+$`p_j \circ f` by $`k! C D^k`. With this constant in place of $`C`, both bounds hold for the real
+normalization of the pulled-back family
+({forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_comp_le`,
+{forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_realNormalization_comp_symm_le`), and the
+rescaling bound holds for the real rescaling of the pulled-back families
+({forward}`TauCeti.TorusFamily.norm_iteratedFDeriv_realRescale_comp_le`). Here the upper bound
+$`p_j(f(b')) \le C`, the case $`i = 0`, is assumed even for $`T`, because Mathlib's
+{name}`norm_iteratedFDeriv_comp_le` asks for its derivative bound at every order $`i \le k`.
 
-The lower bound `ε` on the period is essential: a positive period alone bounds neither `t / p` nor
-its derivatives, and the derivative bounds of `p` are retained as hypotheses, since a positive
-lower bound on `p` does not control its derivatives. The bounds are uniform over the whole window
-`|t| ≤ R`; when `p b ≤ R`, this window contains a real lift of every point of the circle of period
-`p b`, and for a family of tori with `p i b ≤ R` the window `‖t‖ ≤ R` contains a real lift of every
-point over `b` (`TauCeti.TorusFamily.exists_norm_le_and_representative_eq`). The zeroth derivative
-is excluded because `T` contains the identity of the unbounded base.
+The lower bound $`\varepsilon` on the period is essential: a positive period alone bounds neither
+$`t / p` nor its derivatives, and the derivative bounds of $`p` are retained as hypotheses, since a
+positive lower bound on $`p` does not control its derivatives. The bounds are uniform over the whole
+window $`|t| \le R`; when $`p b \le R`, this window contains a real lift of every point of the
+circle of period $`p(b)`, and for a family of tori with $`p i b \le R` the window $`\|t\| \le R`
+contains a real lift of every point over $`b`
+({name}`TauCeti.TorusFamily.exists_norm_le_and_representative_eq`). The zeroth derivative is
+excluded because $`T` contains the identity of the unbounded base.
 
-For a single variable period, the derivatives of `t / p` in `p` are computed exactly in
-`TauCeti.iteratedDeriv_const_div`.
+For a single variable period, the derivatives of $`t / p` in $`p` are computed exactly in
+{name}`TauCeti.iteratedDeriv_const_div`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, second edition, Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, second edition, Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (angle variables of a family of tori whose periods
   vary with the action variables).
 -/
@@ -117,7 +124,7 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ∞ω}
 
-/-- A `C^n` positive period function is `C^n` as a real-valued function. -/
+/-- A $`C^n` positive period function is $`C^n` as a real-valued function. -/
 private theorem contDiff_coe_period {p : E → PositivePeriod} (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n p) :
     ContDiff ℝ n (fun x ↦ (p x : ℝ)) :=
   contMDiff_iff_contDiff.mp (contMDiff_subtypeVal.comp hp)
@@ -126,10 +133,11 @@ namespace CircleFamily.Pullback
 
 variable (p : E → PositivePeriod)
 
-/-- **Uniform derivative bounds for the real normalization.** Let `p` be a `C^n` positive period
-function and `1 ≤ k ≤ n`. At a point `(b, t)` with `|t| ≤ R`, `ε ≤ p b` for some `0 < ε ≤ 1`, and
-`‖D^i p b‖ ≤ C` for `1 ≤ i ≤ k` with `1 ≤ C`, the `k`-th iterated derivative of
-`(b, t) ↦ (b, t / p b)` has norm at most `(k!)^2 C^k (R + 1) / ε^(k+1)`. -/
+/-- *Uniform derivative bounds for the real normalization.* Let {lean}`p` be a $`C^n` positive
+period function and $`1 \le k \le n`. At a point $`(b, t)` with $`|t| \le R`, $`\varepsilon \le p b`
+for some $`0 < \varepsilon \le 1`, and $`\|D^i p b\| \le C` for $`1 \le i \le k` with $`1 \le C`,
+the {lean}`k`-th iterated derivative of $`(b, t) \mapsto (b, t / p b)` has norm at most
+$`(k!)^2 C^k (R + 1) / \varepsilon^{k+1}`. -/
 theorem norm_iteratedFDeriv_realNormalization_le (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n p) {k : ℕ}
     (hk : 1 ≤ k) (hkn : k ≤ n) {z : E × ℝ} {R ε C : ℝ} (hz : |z.2| ≤ R) (hε : 0 < ε)
     (hε₁ : ε ≤ 1) (hpz : ε ≤ p z.1) (hC : 1 ≤ C)
@@ -147,10 +155,11 @@ theorem norm_iteratedFDeriv_realNormalization_le (hp : ContMDiff 𝓘(ℝ, E) �
   exact norm_iteratedFDeriv_inv_comp_le (hq.of_le (by exact_mod_cast hj)) hε hε₁
     (hpz.trans (Real.le_norm_self _)) hC fun i hi₁ hi ↦ hD i hi₁ (hi.trans hj)
 
-/-- **Uniform derivative bounds for the inverse real normalization.** Let `p` be a `C^n` positive
-period function and `1 ≤ k ≤ n`. At a point `(b, θ)` with `|θ| ≤ Θ` and `‖D^i p b‖ ≤ C` for all
-`i ≤ k` with `1 ≤ C`, the `k`-th iterated derivative of `(b, θ) ↦ (b, θ * p b)` has norm at most
-`(Θ + k) C`. The case `i = 0` of the hypothesis is the upper bound `p b ≤ C` on the period. -/
+/-- *Uniform derivative bounds for the inverse real normalization.* Let {lean}`p` be a $`C^n`
+positive period function and $`1 \le k \le n`. At a point $`(b, \theta)` with $`|\theta| \le \Theta`
+and $`\|D^i p b\| \le C` for all $`i \le k` with $`1 \le C`, the {lean}`k`-th iterated derivative of
+{lean}`fun ((b, θ) : E × ℝ) ↦ (b, θ * (p b : ℝ))` has norm at most $`(\Theta + k) C`. The case
+$`i = 0` of the hypothesis is the upper bound $`p b \le C` on the period. -/
 theorem norm_iteratedFDeriv_realNormalization_symm_le (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n p)
     {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n) {z : E × ℝ} {Θ C : ℝ} (hz : |z.2| ≤ Θ) (hC : 1 ≤ C)
     (hD : ∀ i, i ≤ k → ‖iteratedFDeriv ℝ i (fun x ↦ (p x : ℝ)) z.1‖ ≤ C) :
@@ -169,10 +178,11 @@ namespace TorusFamily
 
 variable {ι : Type*} [Fintype ι] (p : ι → E → PositivePeriod)
 
-/-- **Uniform derivative bounds for the real normalization of a family of tori.** Let the periods
-`p i` be `C^n` and `1 ≤ k ≤ n`. At a point `(b, t)` with `|t i| ≤ R` for every `i`, `ε ≤ p i b`
-for some `0 < ε ≤ 1`, and `‖D^j (p i) b‖ ≤ C` for `1 ≤ j ≤ k` with `1 ≤ C`, the `k`-th iterated
-derivative of `(b, t) ↦ (b, (t i / p i b)ᵢ)` has norm at most `(k!)^2 C^k (R + 1) / ε^(k+1)`,
+/-- *Uniform derivative bounds for the real normalization of a family of tori.* Let the periods
+$`p(i)` be $`C^n` and $`1 \le k \le n`. At a point $`(b, t)` with $`|t i| \le R` for every $`i`,
+$`\varepsilon \le p i b` for some $`0 < \varepsilon \le 1`, and $`\|D^j (p i) b\| \le C` for
+$`1 \le j \le k` with $`1 \le C`, the {lean}`k`-th iterated derivative of
+$`(b, t) \mapsto (b, (t i / p i b)_i)` has norm at most $`(k!)^2 C^k (R + 1) / \varepsilon^{k+1}`,
 independently of the number of periods. -/
 theorem norm_iteratedFDeriv_realNormalization_le (hp : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i))
     {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n) {z : E × (ι → ℝ)} {R ε C : ℝ} (hz : ‖z.2‖ ≤ R)
@@ -200,11 +210,13 @@ theorem norm_iteratedFDeriv_realNormalization_le (hp : ∀ i, ContMDiff 𝓘(ℝ
     fun i ↦ norm_iteratedFDeriv_inv_comp_le ((hq i).of_le (by exact_mod_cast hj)) hε hε₁
       ((hpz i).trans (Real.le_norm_self _)) hC fun l hl₁ hl ↦ hD i l hl₁ (hl.trans hj)
 
-/-- **Uniform derivative bounds for the inverse real normalization of a family of tori.** Let the
-periods `p i` be `C^n` and `1 ≤ k ≤ n`. At a point `(b, θ)` with `|θ i| ≤ Θ` for every `i` and
-`‖D^j (p i) b‖ ≤ C` for all `j ≤ k` with `1 ≤ C`, the `k`-th iterated derivative of
-`(b, θ) ↦ (b, (θ i * p i b)ᵢ)` has norm at most `(Θ + k) C`, independently of the number of
-periods. The case `j = 0` of the hypothesis is the upper bound `p i b ≤ C` on the periods. -/
+/-- *Uniform derivative bounds for the inverse real normalization of a family of tori.* Let the
+periods $`p(i)` be $`C^n` and $`1 \le k \le n`. At a point $`(b, \theta)` with
+$`|\theta i| \le \Theta` for every $`i` and $`\|D^j (p i) b\| \le C` for all $`j \le k` with
+$`1 \le C`, the {lean}`k`-th iterated derivative of
+$`(b, \theta) \mapsto (b, (\theta(i) \cdot p(i, b))_i)` has norm at most $`(\Theta + k) C`,
+independently of the number of periods. The case $`j = 0` of the hypothesis is the upper bound
+$`p i b \le C` on the periods. -/
 theorem norm_iteratedFDeriv_realNormalization_symm_le
     (hp : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i)) {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n)
     {z : E × (ι → ℝ)} {Θ C : ℝ} (hz : ‖z.2‖ ≤ Θ) (hC : 1 ≤ C)
@@ -222,12 +234,13 @@ theorem norm_iteratedFDeriv_realNormalization_symm_le
     (fun i ↦ ((contDiff_coe_period (hp i)).of_le hkn).contDiffAt.of_le (by exact_mod_cast hj))
     fun i ↦ hD i j hj
 
-/-- **Uniform derivative bounds for one normalized time.** Let the period `p i` be `C^n` and
-`k ≤ n`. At a point `(b, t)` with `|t i| ≤ R`, `ε ≤ p i b` for some `0 < ε ≤ 1`, and
-`‖D^j (p i) b‖ ≤ C` for `1 ≤ j ≤ k` with `1 ≤ C`, the `k`-th iterated derivative of the `i`-th
-normalized time `(b, t) ↦ t i / p i b` has norm at most `(k!)^2 C^k (R + 1) / ε^(k+1)`; for
-`k = 0` this bounds the value `|t i| / p i b` by `(R + 1) / ε`. Only the `i`-th time coordinate
-and the `i`-th period enter. -/
+/-- *Uniform derivative bounds for one normalized time.* Let the period {lean}`p i` be $`C^n` and
+$`k \le n`. At a point $`(b, t)` with $`|t i| \le R`, $`\varepsilon \le p i b` for some
+$`0 < \varepsilon \le 1`, and $`\|D^j (p i) b\| \le C` for $`1 \le j \le k` with $`1 \le C`, the
+{lean}`k`-th iterated derivative of the {lean}`i`-th normalized time $`(b, t) \mapsto t i / p i b`
+has norm at most $`(k!)^2 C^k (R + 1) / \varepsilon^{k+1}`; for $`k = 0` this bounds the value
+$`|t(i)| / p(i, b)` by $`(R + 1) / \varepsilon`. Only the {lean}`i`-th time coordinate and the
+{lean}`i`-th period enter. -/
 theorem norm_iteratedFDeriv_snd_apply_div_period_le {i : ι}
     (hp : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i)) {k : ℕ} (hkn : k ≤ n)
     {z : E × (ι → ℝ)} {R ε C : ℝ} (hz : |z.2 i| ≤ R) (hε : 0 < ε) (hε₁ : ε ≤ 1)
@@ -275,11 +288,12 @@ theorem norm_iteratedFDeriv_snd_apply_div_period_le {i : ι}
         exact CircleFamily.Pullback.norm_iteratedFDeriv_realNormalization_le (p i) hp
           (Nat.one_le_iff_ne_zero.2 hk) hkn hz hε hε₁ hpz hC hD
 
-/-- **Uniform derivative bounds for the deck translations.** Two real representatives of a point
-of the family of tori differ by a deck translation `(b, t) ↦ (b, t + (m j * p j b)ⱼ)` with
-`m : ι → ℤ` (`TauCeti.TorusFamily.representative_eq_representative_iff`). Let the periods be `C^n`
-and `1 ≤ k ≤ n`. If `‖D^k (p j) b‖ ≤ C` for every `j`, then the `k`-th iterated derivative of this
-translation at `(b, t)` has norm at most `1 + ‖m‖ C`, for the supremum norm of `m`. -/
+/-- *Uniform derivative bounds for the deck translations.* Two real representatives of a point of
+the family of tori differ by a deck translation $`(b, t) \mapsto (b, t + (m(j) \cdot p(j, b))_j)`
+with $`m : \iota \to \mathbb{Z}` ({name}`TauCeti.TorusFamily.representative_eq_representative_iff`).
+Let the periods be $`C^n` and $`1 \le k \le n`. If $`\|D^k (p j) b\| \le C` for every $`j`, then the
+{lean}`k`-th iterated derivative of this translation at $`(b, t)` has norm at most $`1 + \|m\| C`,
+for the supremum norm of {lean}`m`. -/
 theorem norm_iteratedFDeriv_add_intCast_mul_le (hp : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i))
     (m : ι → ℤ) {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n) (z : E × (ι → ℝ)) {C : ℝ}
     (hD : ∀ j, ‖iteratedFDeriv ℝ k (fun x ↦ (p j x : ℝ)) z.1‖ ≤ C) :
@@ -318,14 +332,15 @@ theorem norm_iteratedFDeriv_add_intCast_mul_le (hp : ∀ i, ContMDiff 𝓘(ℝ, 
   rw [Prod.norm_iteratedFDeriv_comp_fst]
   exact hGb
 
-/-- **Uniform derivative bounds for the real rescaling.** Let the periods `p i` and `q i` be
-`C^n` and `1 ≤ k ≤ n`. At a point `(b, t)` with `|t i| ≤ Θ` for every `i`, `ε ≤ p i b` for some
-`0 < ε ≤ 1`, `‖D^j (p i) b‖ ≤ C` for `1 ≤ j ≤ k` and `‖D^j (q i) b‖ ≤ C` for `j ≤ k`, with `1 ≤ C`,
-the `k`-th iterated derivative of the real rescaling `(b, t) ↦ (b, ((q i b / p i b) t i)ᵢ)` has
-norm at most `(Θ + k) 2^k (k!)^2 C^(k+1) / ε^(k+1)`, independently of the number of periods. The
-inverse of the real rescaling from `p` to `q` is the real rescaling from `q` to `p`
-(`TauCeti.TorusFamily.realRescale_realRescale`), so the same bound with `p` and `q` exchanged
-bounds the inverse. -/
+/-- *Uniform derivative bounds for the real rescaling.* Let the periods $`p(i)` and $`q(i)` be
+$`C^n` and $`1 \le k \le n`. At a point $`(b, t)` with $`|t i| \le \Theta` for every $`i`,
+$`\varepsilon \le p i b` for some $`0 < \varepsilon \le 1`, $`\|D^j (p i) b\| \le C` for
+$`1 \le j \le k` and $`\|D^j (q i) b\| \le C` for $`j \le k`, with $`1 \le C`, the {lean}`k`-th
+iterated derivative of the real rescaling $`(b, t) \mapsto (b, ((q i b / p i b) t i)_i)` has norm at
+most $`(\Theta + k) 2^k (k!)^2 C^{k+1} / \varepsilon^{k+1}`, independently of the number of periods.
+The inverse of the real rescaling from {lean}`p` to {lean}`q` is the real rescaling from {lean}`q`
+to {lean}`p` ({name}`TauCeti.TorusFamily.realRescale_realRescale`), so the same bound with {lean}`p`
+and {lean}`q` exchanged bounds the inverse. -/
 theorem norm_iteratedFDeriv_realRescale_le (q : ι → E → PositivePeriod)
     (hp : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i)) (hq : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (q i))
     {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n) {z : E × (ι → ℝ)} {Θ ε C : ℝ} (hz : ‖z.2‖ ≤ Θ)
@@ -360,9 +375,9 @@ section BaseChange
 
 variable {E' : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {f : E' → E}
 
-/-- Faà di Bruno's bound for a pulled-back period: if `‖D^i q (f x)‖ ≤ C` for `i ≤ k` and
-`‖D^i f x‖ ≤ D^i` for `1 ≤ i ≤ k`, with `0 ≤ C` and `1 ≤ D`, then every derivative of `q ∘ f` of
-order at most `k` is bounded by `k! C D^k` at `x`. -/
+/-- Faà di Bruno's bound for a pulled-back period: if $`\|D^i q (f x)\| \le C` for $`i \le k` and
+$`\|D^i f x\| \le D^i` for $`1 \le i \le k`, with $`0 \le C` and $`1 \le D`, then every derivative
+of $`q \circ f` of order at most {lean}`k` is bounded by $`k! C D^k` at {lean}`x`. -/
 private theorem norm_iteratedFDeriv_coe_period_comp_le {q : E → PositivePeriod}
     (hq : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n q) (hf : ContDiff ℝ n f) {k : ℕ} (hkn : k ≤ n) {x : E'}
     {C D : ℝ} (hC : 0 ≤ C) (hD : 1 ≤ D)
@@ -375,12 +390,13 @@ private theorem norm_iteratedFDeriv_coe_period_comp_le {q : E → PositivePeriod
           (fun i hi ↦ hqC i (hi.trans hj)) fun i hi₁ hi ↦ hfD i hi₁ (hi.trans hj)
     _ ≤ k ! * C * D ^ k := by gcongr
 
-/-- **Uniform derivative bounds under base change.** Let the periods `p i` and the map
-`f : E' → E` be `C^n`, and `1 ≤ k ≤ n`. At a point `(b', t)` with `|t i| ≤ R` for every `i`,
-`ε ≤ p i (f b')` for some `0 < ε ≤ 1`, `‖D^j (p i) (f b')‖ ≤ C` for `j ≤ k` with `1 ≤ C`, and
-`‖D^j f b'‖ ≤ D^j` for `1 ≤ j ≤ k` with `1 ≤ D`, the `k`-th iterated derivative of the real
-normalization of the pulled-back family, `(b', t) ↦ (b', (t i / p i (f b'))ᵢ)`, has norm at most
-`(k!)^2 C'^k (R + 1) / ε^(k+1)` for `C' = k! C D^k`. -/
+/-- *Uniform derivative bounds under base change.* Let the periods $`p(i)` and the map
+$`f : E' \to E` be $`C^n`, and $`1 \le k \le n`. At a point $`(b', t)` with $`|t i| \le R` for every
+$`i`, $`\varepsilon \le p(i, f(b'))` for some $`0 < \varepsilon \le 1`,
+$`\|D^j (p i) (f b')\| \le C` for $`j \le k` with $`1 \le C`, and $`\|D^j f b'\| \le D^j` for
+$`1 \le j \le k` with $`1 \le D`, the {lean}`k`-th iterated derivative of the real normalization of
+the pulled-back family, $`(b', t) \mapsto (b', (t(i) / p(i, f(b')))_i)`, has norm at most
+$`(k!)^2 C'^k (R + 1) / \varepsilon^{k+1}` for $`C' = k! C D^k`. -/
 theorem norm_iteratedFDeriv_realNormalization_comp_le
     (hp : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i)) (hf : ContDiff ℝ n f) {k : ℕ} (hk : 1 ≤ k)
     (hkn : k ≤ n) {z : E' × (ι → ℝ)} {R ε C D : ℝ} (hz : ‖z.2‖ ≤ R) (hε : 0 < ε) (hε₁ : ε ≤ 1)
@@ -396,11 +412,13 @@ theorem norm_iteratedFDeriv_realNormalization_comp_le
   exact norm_iteratedFDeriv_realNormalization_le _ _ hk hkn hz hε hε₁ hpz hC' fun i j _ hj ↦
     norm_iteratedFDeriv_coe_period_comp_le (hp i) hf hkn (zero_le_one.trans hC) hD (hpC i) hfD hj
 
-/-- **Uniform derivative bounds for the inverse under base change.** Let the periods `p i` and the
-map `f : E' → E` be `C^n`, and `1 ≤ k ≤ n`. At a point `(b', θ)` with `|θ i| ≤ Θ` for every `i`,
-`‖D^j (p i) (f b')‖ ≤ C` for `j ≤ k` with `1 ≤ C`, and `‖D^j f b'‖ ≤ D^j` for `1 ≤ j ≤ k` with
-`1 ≤ D`, the `k`-th iterated derivative of the inverse real normalization of the pulled-back
-family, `(b', θ) ↦ (b', (θ i * p i (f b'))ᵢ)`, has norm at most `(Θ + k) k! C D^k`. -/
+/-- *Uniform derivative bounds for the inverse under base change.* Let the periods $`p(i)` and the
+map $`f : E' \to E` be $`C^n`, and $`1 \le k \le n`. At a point $`(b', \theta)` with
+$`|\theta i| \le \Theta` for every $`i`, $`\|D^j (p i) (f b')\| \le C` for $`j \le k` with
+$`1 \le C`, and $`\|D^j f b'\| \le D^j` for $`1 \le j \le k` with $`1 \le D`, the {lean}`k`-th
+iterated derivative of the inverse real normalization of the pulled-back family,
+$`(b', \theta) \mapsto (b', (\theta(i) \cdot p(i, f(b')))_i)`, has norm at most
+$`(\Theta + k) k! C D^k`. -/
 theorem norm_iteratedFDeriv_realNormalization_comp_symm_le
     (hp : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i)) (hf : ContDiff ℝ n f) {k : ℕ} (hk : 1 ≤ k)
     (hkn : k ≤ n) {z : E' × (ι → ℝ)} {Θ C D : ℝ} (hz : ‖z.2‖ ≤ Θ) (hC : 1 ≤ C) (hD : 1 ≤ D)
@@ -414,13 +432,14 @@ theorem norm_iteratedFDeriv_realNormalization_comp_symm_le
   exact norm_iteratedFDeriv_realNormalization_symm_le _ _ hk hkn hz hC' fun i j hj ↦
     norm_iteratedFDeriv_coe_period_comp_le (hp i) hf hkn (zero_le_one.trans hC) hD (hpC i) hfD hj
 
-/-- **Uniform derivative bounds for the real rescaling under base change.** Let the periods `p i`,
-`q i` and the map `f : E' → E` be `C^n`, and `1 ≤ k ≤ n`. At a point `(b', t)` with `|t i| ≤ Θ` for
-every `i`, `ε ≤ p i (f b')` for some `0 < ε ≤ 1`, `‖D^j (p i) (f b')‖ ≤ C` and
-`‖D^j (q i) (f b')‖ ≤ C` for `j ≤ k` with `1 ≤ C`, and `‖D^j f b'‖ ≤ D^j` for `1 ≤ j ≤ k` with
-`1 ≤ D`, the `k`-th iterated derivative of the real rescaling of the pulled-back families,
-`(b', t) ↦ (b', ((q i (f b') / p i (f b')) t i)ᵢ)`, has norm at most
-`(Θ + k) 2^k (k!)^2 C'^(k+1) / ε^(k+1)` for `C' = k! C D^k`. -/
+/-- *Uniform derivative bounds for the real rescaling under base change.* Let the periods $`p(i)`,
+$`q(i)` and the map $`f : E' \to E` be $`C^n`, and $`1 \le k \le n`. At a point $`(b', t)` with
+$`|t i| \le \Theta` for every $`i`, $`\varepsilon \le p(i, f(b'))` for some
+$`0 < \varepsilon \le 1`, $`\|D^j (p i) (f b')\| \le C` and $`\|D^j (q i) (f b')\| \le C` for
+$`j \le k` with $`1 \le C`, and $`\|D^j f b'\| \le D^j` for $`1 \le j \le k` with $`1 \le D`, the
+{lean}`k`-th iterated derivative of the real rescaling of the pulled-back families,
+$`(b', t) \mapsto (b', ((q(i, f(b')) / p(i, f(b'))) \, t(i))_i)`, has norm at most
+$`(\Theta + k) 2^k (k!)^2 C'^{k+1} / \varepsilon^{k+1}` for $`C' = k! C D^k`. -/
 theorem norm_iteratedFDeriv_realRescale_comp_le (q : ι → E → PositivePeriod)
     (hp : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (p i)) (hq : ∀ i, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) n (q i))
     (hf : ContDiff ℝ n f) {k : ℕ} (hk : 1 ≤ k) (hkn : k ≤ n) {z : E' × (ι → ℝ)} {Θ ε C D : ℝ}

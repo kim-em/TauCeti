@@ -8,52 +8,55 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.CalibratedFrame
 public import TauCeti.Topology.Grassmannian.Oriented.AlternatingMap
 import TauCeti.Geometry.Manifold.Instances.Stiefel.CalibratedFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equality planes of a form on the oriented Grassmannian
 
-Let `φ` be a real alternating `k`-form on a real inner product space `E`. Its value on a
-positively oriented orthonormal frame of an oriented `k`-plane does not depend on the frame, since
+Let $`\varphi` be a real alternating $`k`-form on a real inner product space $`E`. Its value on a
+positively oriented orthonormal frame of an oriented $`k`-plane does not depend on the frame, since
 two such frames have the same wedge
-(`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff_ιMulti_eq`).
-The **equality locus** of `φ` (`ContinuousAlternatingMap.equalityLocus`) is the set of oriented
-`k`-planes on which this value is one. For a form of comass at most one, one is the largest value
-of `φ` on orthonormal frames, and these are the oriented planes on which `φ` restricts to the volume
+({name}`TauCeti.OrientedGrassmannian.ofStiefel_eq_ofStiefel_iff_ιMulti_eq`). The *equality locus* of
+$`\varphi` ({forward}`ContinuousAlternatingMap.equalityLocus`) is the set of oriented $`k`-planes on
+which this value is one. For a form of comass at most one, one is the largest value of $`\varphi` on
+orthonormal frames, and these are the oriented planes on which $`\varphi` restricts to the volume
 form, Harvey and Lawson's contact set: the possible oriented tangent planes of the submanifolds
-calibrated by a calibration whose value at a point is `φ`. Its positively oriented orthonormal
-frames are the frames calibrated by `φ`.
+calibrated by a calibration whose value at a point is $`\varphi`. Its positively oriented
+orthonormal frames are the frames calibrated by $`\varphi`.
 
-The equality locus is closed in the oriented Grassmannian, and compact when `E` is
+The equality locus is closed in the oriented Grassmannian, and compact when $`E` is
 finite-dimensional. A zero form has empty equality locus, and on a finite-dimensional space a form
 of comass one in positive degree has a nonempty one. In positive degree, reversing the sign of the
 form reverses the orientations of its equality planes. On a finite-dimensional space the unit
-decomposable form `⟪e₁ ∧ ⋯ ∧ e_k, ·⟫` of an orthonormal frame `e` has exactly one equality plane,
-the span of `e` with the orientation of `e`.
+decomposable form $`\langle e_1 \wedge \cdots \wedge e_k, \cdot \rangle` of an orthonormal frame
+$`e` has exactly one equality plane, the span of $`e` with the orientation of $`e`.
 
 ## Main definitions
 
-* `ContinuousAlternatingMap.equalityLocus φ`: the oriented planes on which `φ` takes the value
-  one on positively oriented orthonormal frames.
+* {forward_lean}`ContinuousAlternatingMap.equalityLocus φ`: the oriented planes on which
+  $`\varphi` takes the value one on positively oriented orthonormal frames.
 
 ## Main results
 
-* `ContinuousAlternatingMap.ofStiefel_mem_equalityLocus_iff`: the oriented span of an orthonormal
-  frame `v` is an equality plane of `φ` exactly when `φ v = 1`.
-* `ContinuousAlternatingMap.equalityLocus_eq_preimage_orientedValue`: in positive degree, the
-  equality planes are the oriented planes on which the value of `φ` is one.
-* `ContinuousAlternatingMap.isClosed_equalityLocus` and
-  `ContinuousAlternatingMap.isCompact_equalityLocus`: the equality locus is closed, and compact in
-  finite dimension.
-* `ContinuousAlternatingMap.equalityLocus_neg`: in positive degree the equality planes of `-φ` are
-  those of `φ` with the reversed orientation.
-* `ContinuousAlternatingMap.equalityLocus_alternatingFormEquiv_ιMulti`: the equality locus of a
-  unit decomposable form is its oriented supporting plane.
+* {forward}`ContinuousAlternatingMap.ofStiefel_mem_equalityLocus_iff`: the oriented span of an
+  orthonormal frame $`v` is an equality plane of $`\varphi` exactly when $`\varphi v = 1`.
+* {forward}`ContinuousAlternatingMap.equalityLocus_eq_preimage_orientedValue`: in positive degree,
+  the equality planes are the oriented planes on which the value of $`\varphi` is one.
+* {forward}`ContinuousAlternatingMap.isClosed_equalityLocus` and
+  {forward}`ContinuousAlternatingMap.isCompact_equalityLocus`: the equality locus is closed, and
+  compact in finite dimension.
+* {forward}`ContinuousAlternatingMap.equalityLocus_neg`: in positive degree the equality planes of
+  $`-\varphi` are those of $`\varphi` with the reversed orientation.
+* {forward}`ContinuousAlternatingMap.equalityLocus_alternatingFormEquiv_ιMulti`: the equality locus
+  of a unit decomposable form is its oriented supporting plane.
 
 ## References
 
-* R. Harvey and H. B. Lawson, *Calibrated geometries*, Acta Math. 148 (1982), §II.3, the contact
+* R. Harvey and H. B. Lawson, _Calibrated geometries_, Acta Math. 148 (1982), §II.3, the contact
   set (3.3).
-* D. Joyce, *Lectures on special Lagrangian geometry*, Definition 2.1.
+* D. Joyce, _Lectures on special Lagrangian geometry_, Definition 2.1.
 -/
 
 public section
@@ -66,10 +69,10 @@ namespace ContinuousAlternatingMap
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {k : ℕ}
   {φ : E [⋀^Fin k]→L[ℝ] ℝ} {p : OrientedGrassmannian E k}
 
-/-- The **equality locus** of a real alternating `k`-form `φ`: the oriented `k`-planes on which
-`φ` takes the value one on some positively oriented orthonormal frame (in positive degree,
-equivalently on every one). For a form of comass at most one these are its equality planes, on
-which it restricts to the volume form. -/
+/-- The *equality locus* of a real alternating {lean}`k`-form {lean}`φ`: the oriented
+{lean}`k`-planes on which {lean}`φ` takes the value one on some positively oriented orthonormal
+frame (in positive degree, equivalently on every one). For a form of comass at most one these are
+its equality planes, on which it restricts to the volume form. -/
 def equalityLocus (φ : E [⋀^Fin k]→L[ℝ] ℝ) : Set (OrientedGrassmannian E k) :=
   {p | ∃ v : stiefel E k, φ v = 1 ∧ ofStiefel v = p}
 
@@ -77,15 +80,15 @@ theorem mem_equalityLocus_iff :
     p ∈ φ.equalityLocus ↔ ∃ v : stiefel E k, φ v = 1 ∧ ofStiefel v = p :=
   Iff.rfl
 
-/-- The oriented span of an orthonormal frame `v` is an equality plane of `φ` exactly when
-`φ v = 1`. -/
+/-- The oriented span of an orthonormal frame {lean}`v` is an equality plane of {lean}`φ` exactly
+when {lean}`φ v = 1`. -/
 @[simp]
 theorem ofStiefel_mem_equalityLocus_iff {v : stiefel E k} :
     ofStiefel v ∈ φ.equalityLocus ↔ φ v = 1 :=
   ⟨fun ⟨_, hw, h⟩ ↦ φ.apply_eq_apply_of_ofStiefel_eq h ▸ hw, fun h ↦ ⟨v, h, rfl⟩⟩
 
-/-- The oriented span of an orthonormal frame is an equality plane of `φ` exactly when the frame
-is calibrated by `φ`. -/
+/-- The oriented span of an orthonormal frame is an equality plane of {lean}`φ` exactly when the
+frame is calibrated by {lean}`φ`. -/
 theorem ofStiefel_mem_equalityLocus_iff_isCalibratedFrame {v : stiefel E k} :
     ofStiefel v ∈ φ.equalityLocus ↔ φ.IsCalibratedFrame v := by
   rw [ofStiefel_mem_equalityLocus_iff, isCalibratedFrame_iff,
@@ -133,7 +136,8 @@ theorem nonempty_equalityLocus [FiniteDimensional ℝ E] (hφ : ‖φ‖ = 1) (h
   obtain ⟨v, hv⟩ := φ.exists_isCalibratedFrame_of_norm_eq_one hφ hk
   exact ⟨ofStiefel ⟨v, mem_stiefel_iff.2 hv.orthonormal⟩, ⟨_, hv.apply_eq_one, rfl⟩⟩
 
-/-- Reversing the orientation of an equality plane of `φ` gives an equality plane of `-φ`. -/
+/-- Reversing the orientation of an equality plane of {lean}`φ` gives an equality plane of
+$`-\varphi`. -/
 theorem neg_mem_equalityLocus_neg [NeZero k] (hp : p ∈ φ.equalityLocus) :
     -p ∈ (-φ).equalityLocus := by
   obtain ⟨v, hv, rfl⟩ := hp
@@ -144,7 +148,7 @@ theorem neg_mem_equalityLocus_neg [NeZero k] (hp : p ∈ φ.equalityLocus) :
       exact ⟨mem_stiefel_iff.1 v.property, hv⟩)
   exact ⟨⟨_, update_neg_mem_stiefel v i⟩, hw.apply_eq_one, ofStiefel_update_neg v i⟩
 
-/-- The equality planes of `-φ` are those of `φ` with the reversed orientation. -/
+/-- The equality planes of $`-\varphi` are those of {lean}`φ` with the reversed orientation. -/
 @[simp]
 theorem equalityLocus_neg [NeZero k] (φ : E [⋀^Fin k]→L[ℝ] ℝ) :
     (-φ).equalityLocus = -φ.equalityLocus := by
@@ -152,8 +156,9 @@ theorem equalityLocus_neg [NeZero k] (φ : E [⋀^Fin k]→L[ℝ] ℝ) :
   refine ⟨fun hp ↦ ?_, fun hp ↦ by simpa using neg_mem_equalityLocus_neg hp⟩
   simpa using neg_mem_equalityLocus_neg hp
 
-/-- The equality locus of the unit decomposable form `⟪e₁ ∧ ⋯ ∧ e_k, ·⟫` of an orthonormal frame
-`e` is the single oriented plane spanned by `e`. -/
+/-- The equality locus of the unit decomposable form
+$`\langle e_1 \wedge \cdots \wedge e_k, \cdot \rangle` of an orthonormal frame {lean}`e` is the
+single oriented plane spanned by {lean}`e`. -/
 theorem equalityLocus_alternatingFormEquiv_ιMulti [FiniteDimensional ℝ E] (e : stiefel E k) :
     (alternatingFormEquiv E k (ιMulti ℝ k e)).equalityLocus = {ofStiefel e} := by
   have he := mem_stiefel_iff.1 e.property

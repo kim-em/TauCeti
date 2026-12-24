@@ -10,11 +10,13 @@ public import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 
+set_option doc.verso true
+
 /-!
 # Compact confinement from bounded exhaustion speed
 
-If the derivative of a real function along a vector field has absolute value at most `C`,
-then along an integral curve its change is bounded by `C` times elapsed time. If that function
+If the derivative of a real function along a vector field has absolute value at most $`C`,
+then along an integral curve its change is bounded by $`C` times elapsed time. If that function
 is proper, every bounded time window of the curve lies in a compact band of function values.
 The time domain need only be convex, not closed: in particular this applies to a curve before
 a finite endpoint of its domain, as required in escape arguments.

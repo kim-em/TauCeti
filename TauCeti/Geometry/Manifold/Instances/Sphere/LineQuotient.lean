@@ -12,15 +12,17 @@ public import TauCeti.Geometry.Manifold.Algebra.SMul.IntUnitsReal
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Topology.Covering.Quotient
 
+set_option doc.verso true
+
 /-!
 # The antipodal sphere-line quotient
 
-On `Sⁿ × ℝ` the nonidentity integer unit acts by `(x, z) ↦ (-x, -z)`. The projection to the
-orbit space is a two-sheeted smooth covering.
+On $`S^n \times \mathbb{R}` the nonidentity integer unit acts by $`(x, z) \mapsto (-x, -z)`. The
+projection to the orbit space is a two-sheeted smooth covering.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 9.42.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 9.42.
 * [LeanEval Poincaré formalization](https://github.com/frenzymath/lean-eval-submissions).
 * [Poincaré Conjecture in Lean](https://github.com/frenzymath/PoincareConjecture).
 -/
@@ -42,7 +44,8 @@ local notation "P" => ModelWithCorners.prod (𝓡 n) 𝓘(ℝ)
 
 attribute [local instance] TauCeti.finrank_euclideanSpace_fin_succ_fact
 
-/-- The orbit space of the simultaneous antipodal and reflection action on `Sⁿ × ℝ`. -/
+/-- The orbit space of the simultaneous antipodal and reflection action on $`S^n \times \mathbb{R}`.
+-/
 abbrev SphereLineQuotient : Type := MulAction.orbitRel.Quotient ℤˣ C
 
 namespace SphereLineQuotient
@@ -68,7 +71,7 @@ theorem mk_def : mk n = Quotient.mk (MulAction.orbitRel ℤˣ C) := (rfl)
 /-- Every point of the quotient is represented by a point of the sphere-line product. -/
 theorem mk_surjective : Function.Surjective (mk n) := Quotient.mk_surjective
 
-/-- The free action has a quotient covering with deck group `ℤˣ`. -/
+/-- The free action has a quotient covering with deck group $`\mathbb{Z}^x`. -/
 theorem isQuotientCoveringMap_mk : IsQuotientCoveringMap (mk n) ℤˣ :=
   isQuotientCoveringMap_quotientMk_of_properlyDiscontinuousSMul (G := ℤˣ) (E := C)
 

@@ -7,24 +7,32 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.Stiefel
 public import TauCeti.Geometry.Sphere.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear isometries between Stiefel manifolds
 
-A real linear isometry `f : E →ₗᵢ[ℝ] F` preserves inner products, so applying `f` vector by vector
-maps orthonormal `k`-frames of `E` to orthonormal `k`-frames of `F`, giving a topological
-embedding `f.stiefelMap k : C(stiefel E k, stiefel F k)` (`LinearIsometry.stiefelMap`,
-`LinearIsometry.isEmbedding_stiefelMap`). For a linear isometric equivalence `e : E ≃ₗᵢ[ℝ] F`, the
-induced map is a homeomorphism `e.stiefelHomeomorph k : stiefel E k ≃ₜ stiefel F k`
-(`LinearIsometryEquiv.stiefelHomeomorph`), compatible with the sphere projections
-(`LinearIsometryEquiv.stiefelProj_stiefelHomeomorph`).
+A real linear isometry $`f` from $`E` to $`F` preserves inner products, so applying $`f` vector by
+vector maps orthonormal $`k`-frames of $`E` to orthonormal $`k`-frames of $`F`, giving a topological
+embedding {forward}`LinearIsometry.stiefelMap` of $`f` and $`k`, a continuous map from
+$`\operatorname{stiefel}(E, k)` to $`\operatorname{stiefel}(F, k)` (written f.stiefelMap k, an
+element of C(stiefel E k, stiefel F k)) ({forward}`LinearIsometry.stiefelMap`,
+{forward}`LinearIsometry.isEmbedding_stiefelMap`). For a linear isometric equivalence $`e` from $`E`
+to $`F`, the induced map is a homeomorphism
+$`\operatorname{stiefel}(E, k) \simeq_t \operatorname{stiefel}(F, k)` induced by $`e`
+({forward}`LinearIsometryEquiv.stiefelHomeomorph`), compatible with the sphere projections
+({forward}`LinearIsometryEquiv.stiefelProj_stiefelHomeomorph`).
 
 ## Main declarations
 
-* `LinearIsometry.stiefelMap`: the continuous map `stiefel E k → stiefel F k` induced by a linear
-  isometry, an embedding by `LinearIsometry.isEmbedding_stiefelMap`.
-* `LinearIsometryEquiv.stiefelHomeomorph`: the homeomorphism `stiefel E k ≃ₜ stiefel F k` induced
-  by a linear isometric equivalence.
+* {forward}`LinearIsometry.stiefelMap`: the continuous map
+  $`\operatorname{stiefel}(E, k) \to \operatorname{stiefel}(F, k)` induced by a linear isometry, an
+  embedding by {forward}`LinearIsometry.isEmbedding_stiefelMap`.
+* {forward}`LinearIsometryEquiv.stiefelHomeomorph`: the homeomorphism
+  $`\operatorname{stiefel}(E, k) \simeq_t \operatorname{stiefel}(F, k)` induced by a linear
+  isometric equivalence.
 -/
 
 public section
@@ -36,8 +44,8 @@ namespace LinearIsometry
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] (f : E →ₗᵢ[ℝ] F) (k : ℕ)
 
-/-- A real linear isometry maps orthonormal `k`-frames to orthonormal `k`-frames, vector by
-vector. -/
+/-- A real linear isometry maps orthonormal {lean}`k`-frames to orthonormal {lean}`k`-frames, vector
+by vector. -/
 def stiefelMap : C(stiefel E k, stiefel F k) where
   toFun v := ⟨f ∘ v.val, mem_stiefel_iff.2 ((mem_stiefel_iff.1 v.property).comp_linearIsometry f)⟩
   continuous_toFun := continuous_induced_rng.2 <| continuous_pi fun i ↦
@@ -48,8 +56,8 @@ theorem coe_stiefelMap_apply (v : stiefel E k) (i : Fin k) :
     ((f.stiefelMap k v : stiefel F k) : Fin k → F) i = f ((v : Fin k → E) i) :=
   (rfl)
 
-/-- Projecting a mapped frame to its `i`-th vector applies `f.unitSphereMap` to the `i`-th vector of
-the original frame. -/
+/-- Projecting a mapped frame to its {lean}`i`-th vector applies {lean}`f.unitSphereMap` to the
+{lean}`i`-th vector of the original frame. -/
 @[simp]
 theorem stiefelProj_stiefelMap (i : Fin k) (v : stiefel E k) :
     stiefelProj F k i (f.stiefelMap k v) = f.unitSphereMap (stiefelProj E k i v) :=
@@ -60,7 +68,7 @@ theorem isEmbedding_stiefelMap : IsEmbedding (f.stiefelMap k) := by
   refine IsEmbedding.subtypeVal.of_comp_iff.1 ?_
   exact (IsEmbedding.piMap fun _ ↦ f.isometry.isEmbedding).comp IsEmbedding.subtypeVal
 
-/-- The identity linear isometry induces the identity map on `V_k(E)`. -/
+/-- The identity linear isometry induces the identity map on $`V_k(E)`. -/
 @[simp]
 theorem stiefelMap_id : (LinearIsometry.id : E →ₗᵢ[ℝ] E).stiefelMap k = ContinuousMap.id _ :=
   ContinuousMap.ext fun _ ↦ rfl
@@ -110,7 +118,7 @@ theorem stiefelHomeomorph_trans (e₁ : E ≃ₗᵢ[ℝ] F) (e₂ : F ≃ₗᵢ[
   Homeomorph.ext fun _ ↦ rfl
 
 /-- The Stiefel homeomorphism induced by a linear isometric equivalence intertwines the projections
-to the unit spheres with `unitSphereIsometryEquiv`. -/
+to the unit spheres with {name}`unitSphereIsometryEquiv`. -/
 @[simp]
 theorem stiefelProj_stiefelHomeomorph (e : E ≃ₗᵢ[ℝ] F) (k : ℕ) (i : Fin k) (v : stiefel E k) :
     stiefelProj F k i (e.stiefelHomeomorph k v) =

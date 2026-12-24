@@ -13,50 +13,63 @@ import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Complex.Circle.Basic
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Geometry.Manifold.Submersion.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf projection is a smooth submersion
 
-Complex projective space `CPⁿ` is the orbit space of the unit sphere `S²ⁿ⁺¹` of `ℂⁿ⁺¹` under
-scalar multiplication by unit complex numbers (`TauCeti.ComplexProjectiveSpace`), and its
-projection `TauCeti.ComplexProjectiveSpace.mk` is the Hopf fibration. This file shows that `mk` is
-a smooth submersion for the real smooth structure underlying the homogeneous-ratio atlas of `CPⁿ`
-(`TauCeti.ComplexProjectiveSpace.instIsManifoldReal`) and the stereographic structure of the
+Complex projective space $`CP^n` is the orbit space of the unit sphere $`S^{2n+1}` of
+$`\mathbb{C}^{n+1}` under scalar multiplication by unit complex numbers
+({name}`TauCeti.ComplexProjectiveSpace`), and its projection
+{name}`TauCeti.ComplexProjectiveSpace.mk` is the Hopf fibration. This file shows that
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk` is a smooth submersion for the real smooth
+structure underlying the homogeneous-ratio atlas of $`CP^n`
+({name}`TauCeti.ComplexProjectiveSpace.instIsManifoldReal`) and the stereographic structure of the
 sphere.
 
-On the part of the sphere where the coordinate `w_k` is nonzero, `mk` read in the chart `X_k ≠ 0`
-is the smooth map `w ↦ (w_j / w_k)_{j ≠ k}`. Its derivative is onto because `mk` has smooth local
-sections through every point: the unit representative `w / ‖w‖` of the homogeneous coordinate
-vector `w = (z₀, …, 1, …, z_{n-1})` (`TauCeti.ComplexProjectiveSpace.affineUnitVector`), rotated
-by a unit complex number so that it passes through the given point, composes with `mk` to the
-inverse of the chart.
+On the part of the sphere where the coordinate $`w_k` is nonzero,
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk` read in the chart $`X_k \ne 0` is the
+smooth map $`w \mapsto (w_j / w_k)_{j \ne k}`. Its derivative is onto because
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk` has smooth local sections through every
+point: the unit representative $`w / \|w\|` of the homogeneous coordinate vector
+$`w = (z_0, \ldots, 1, \ldots, z_{n-1})` ({name}`TauCeti.ComplexProjectiveSpace.affineUnitVector`),
+rotated by a unit complex number so that it passes through the given point, composes with
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk` to the inverse of the chart.
 
-The circle `Circle` acts smoothly, freely and properly on the sphere with the fibres of `mk` as
-its orbits, so the quotient manifold theorem gives the orbit space
-`MulAction.orbitRel.Quotient Circle S²ⁿ⁺¹` a smooth structure of its own
-(`ProperSMul.orbitRelQuotientChartedSpace`). As `mk` is a smooth submersion with these fibres, the
-identity on orbits is a diffeomorphism between the quotient structure and the homogeneous-ratio
-structure (`TauCeti.ComplexProjectiveSpace.orbitRelQuotientDiffeomorph`): the two smooth
-structures on `CPⁿ` agree.
+The circle {name}`Circle` acts smoothly, freely and properly on the sphere with the fibres of
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk` as its orbits, so the quotient manifold
+theorem gives the orbit space of {name}`Circle` on $`S^{2n+1}`
+({name}`MulAction.orbitRel.Quotient`) a smooth structure of its own
+({name}`ProperSMul.orbitRelQuotientChartedSpace`). As
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk` is a smooth submersion with these fibres,
+the identity on orbits is a diffeomorphism between the quotient structure and the homogeneous-ratio
+structure ({forward}`TauCeti.ComplexProjectiveSpace.orbitRelQuotientDiffeomorph`): the two smooth
+structures on $`CP^n` agree.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.contMDiff_affineUnitVector`: the unit representative of an
-  affine point is a smooth map into the sphere.
-* `TauCeti.ComplexProjectiveSpace.contMDiff_mk`: the Hopf projection is smooth, of every order.
-* `TauCeti.ComplexProjectiveSpace.surjective_mfderiv_mk`: its derivative is onto at every point.
-* `TauCeti.ComplexProjectiveSpace.isSubmersion_mk`: it is a submersion.
-* `TauCeti.ComplexProjectiveSpace.ker_mfderiv_mk`: its vertical vectors at `x` are those read in
-  `ℂⁿ⁺¹` as real multiples of `i x`, the velocity of the circle orbit `t ↦ e^{it} x`.
-* `TauCeti.ComplexProjectiveSpace.orbitRelQuotientDiffeomorph`: the diffeomorphism from the
-  quotient manifold of the circle action onto `CPⁿ`, sending the orbit of `x` to `mk n x`
-  (`TauCeti.ComplexProjectiveSpace.orbitRelQuotientDiffeomorph_mk`).
+* {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_affineUnitVector`: the unit representative of
+  an affine point is a smooth map into the sphere.
+* {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_mk`: the Hopf projection is smooth, of every
+  order.
+* {forward}`TauCeti.ComplexProjectiveSpace.surjective_mfderiv_mk`: its derivative is onto at every
+  point.
+* {forward}`TauCeti.ComplexProjectiveSpace.isSubmersion_mk`: it is a submersion.
+* {forward}`TauCeti.ComplexProjectiveSpace.ker_mfderiv_mk`: its vertical vectors at $`x` are those
+  read in $`\mathbb{C}^{n+1}` as real multiples of $`i x`, the velocity of the circle orbit
+  $`t \mapsto e^{it} x`.
+* {forward}`TauCeti.ComplexProjectiveSpace.orbitRelQuotientDiffeomorph`: the diffeomorphism from the
+  quotient manifold of the circle action onto $`CP^n`, sending the orbit of $`x` to
+  {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk n x`
+  ({forward}`TauCeti.ComplexProjectiveSpace.orbitRelQuotientDiffeomorph_mk`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 4.31
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 4.31
   (uniqueness of smooth quotients) and Theorem 21.10 (the quotient manifold theorem).
-* E. Meinrenken, *Group actions on manifolds*, lecture notes, University of Toronto (2003),
+* E. Meinrenken, _Group actions on manifolds_, lecture notes, University of Toronto (2003),
   Theorem 1.21.
 -/
 
@@ -73,8 +86,8 @@ variable {n : ℕ}
 
 /-! ### Smooth local sections over the affine charts -/
 
-/-- The homogeneous coordinate vector `(z₀, …, 1, …, z_{n-1})` of an affine point is a smooth
-function of the affine coordinates. -/
+/-- The homogeneous coordinate vector $`(z_0, \ldots, 1, \ldots, z_{n-1})` of an affine point is a
+smooth function of the affine coordinates. -/
 theorem contDiff_affineVector (k : Fin (n + 1)) {r : ℕ∞ω} :
     ContDiff ℝ r (affineVector (n := n) k) := by
   refine (contDiff_piLp 2).2 fun i ↦ ?_
@@ -82,8 +95,8 @@ theorem contDiff_affineVector (k : Fin (n + 1)) {r : ℕ∞ω} :
   | x => simpa only [affineVector_apply_self] using contDiff_const
   | p j => simpa only [affineVector_apply_succAbove] using contDiff_apply ℝ (fun _ ↦ ℂ) j
 
-/-- The unit representative `w / ‖w‖` of the point with affine coordinates `z` in the chart
-`X_k ≠ 0` is a smooth map into the unit sphere `S²ⁿ⁺¹`. -/
+/-- The unit representative $`w / \|w\|` of the point with affine coordinates $`z` in the chart
+$`X_k \ne 0` is a smooth map into the unit sphere $`S^{2n+1}`. -/
 theorem contMDiff_affineUnitVector (k : Fin (n + 1)) {r : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, Fin n → ℂ) (𝓡 (2 * n + 1)) r (affineUnitVector (n := n) k) := by
   have hv := contDiff_affineVector (n := n) k (r := r)
@@ -96,9 +109,9 @@ theorem contMDiff_affineUnitVector (k : Fin (n + 1)) {r : ℕ∞ω} :
 
 /-! ### The Hopf projection -/
 
-/-- **The Hopf projection is smooth**, of every order, from the unit sphere `S²ⁿ⁺¹` to complex
-projective space with the real structure of its homogeneous-ratio atlas. In the chart `X_k ≠ 0`
-it reads `w ↦ (w_j / w_k)_{j ≠ k}`. -/
+/-- *The Hopf projection is smooth*, of every order, from the unit sphere $`S^{2n+1}` to complex
+projective space with the real structure of its homogeneous-ratio atlas. In the chart $`X_k \ne 0`
+it reads $`w \mapsto (w_j / w_k)_{j \ne k}`. -/
 theorem contMDiff_mk (r : ℕ∞ω) :
     ContMDiff (𝓡 (2 * n + 1)) 𝓘(ℝ, Fin n → ℂ) r (mk n) := by
   intro w
@@ -116,7 +129,7 @@ theorem contMDiff_mk (r : ℕ∞ω) :
   rw [comp_apply, ← affineParam_ratio k hv]
   simp only [comp_apply, ratio_mk]
 
-/-- **The derivative of the Hopf projection is onto** at every point of `S²ⁿ⁺¹`. -/
+/-- *The derivative of the Hopf projection is onto* at every point of $`S^{2n+1}`. -/
 theorem surjective_mfderiv_mk (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     Surjective (mfderiv (𝓡 (2 * n + 1)) 𝓘(ℝ, Fin n → ℂ) (mk n) w) := by
   obtain ⟨k, hk⟩ := exists_mem_affineOpen (mk n w)
@@ -150,7 +163,7 @@ theorem surjective_mfderiv_mk (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1)))
   have h := key.of_comp
   rwa [hsz] at h
 
-/-- **The Hopf projection is a submersion**, of every order, from `S²ⁿ⁺¹` onto complex projective
+/-- *The Hopf projection is a submersion*, of every order, from $`S^{2n+1}` onto complex projective
 space with the real structure of its homogeneous-ratio atlas. -/
 theorem isSubmersion_mk (r : ℕ∞ω) :
     Manifold.IsSubmersion (𝓡 (2 * n + 1)) 𝓘(ℝ, Fin n → ℂ) r (mk n) :=
@@ -159,8 +172,8 @@ theorem isSubmersion_mk (r : ℕ∞ω) :
 
 /-! ### The vertical directions of the Hopf projection -/
 
-/-- The circle orbit `t ↦ e^{it} x` through a point `x` of `S²ⁿ⁺¹` has a velocity at `t = 0`
-which the inclusion carries to `i x`. -/
+/-- The circle orbit $`t \mapsto e^{it} x` through a point {lean}`x` of $`S^{2n+1}` has a velocity
+at $`t = 0` which the inclusion carries to $`i x`. -/
 private theorem mvfderiv_coe_mfderiv_circle_smul
     (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     mvfderiv (𝓡 (2 * n + 1))
@@ -186,10 +199,10 @@ private theorem mvfderiv_coe_mfderiv_circle_smul
     (congrArg (fun L ↦ L (1 : ℝ)) hd.fderiv)).trans ?_
   simp
 
-/-- **The vertical vectors of the Hopf projection.** At a point `x` of `S²ⁿ⁺¹`, a tangent vector
-is killed by the derivative of `mk` exactly when the inclusion carries it to a real multiple of
-`i x`, the generator of the circle action: the kernel of the derivative is the tangent line of the
-fibre through `x`. -/
+/-- *The vertical vectors of the Hopf projection.* At a point {lean}`x` of $`S^{2n+1}`, a tangent
+vector is killed by the derivative of {name}`mk` exactly when the inclusion carries it to a real
+multiple of $`i x`, the generator of the circle action: the kernel of the derivative is the tangent
+line of the fibre through {lean}`x`. -/
 theorem ker_mfderiv_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     (mfderiv (𝓡 (2 * n + 1)) 𝓘(ℝ, Fin n → ℂ) (mk n) x).ker =
       (ℝ ∙ (Complex.I • (x : EuclideanSpace ℂ (Fin (n + 1))))).comap
@@ -237,11 +250,11 @@ theorem ker_mfderiv_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
 /-! ### Comparison with the quotient manifold of the circle action -/
 
 variable (n) in
-/-- **The quotient smooth structure on `CPⁿ` is the homogeneous-ratio structure.** The circle acts
-smoothly, freely and properly on `S²ⁿ⁺¹`, so its orbit space carries the smooth structure of the
-quotient manifold theorem (`ProperSMul.orbitRelQuotientChartedSpace`). The identity on orbits is a
-`C^m` diffeomorphism from it onto complex projective space with the real structure of its
-homogeneous-ratio atlas, sending the orbit of `x` to `mk n x`. -/
+/-- *The quotient smooth structure on $`CP^n` is the homogeneous-ratio structure.* The circle acts
+smoothly, freely and properly on $`S^{2n+1}`, so its orbit space carries the smooth structure of the
+quotient manifold theorem ({name}`ProperSMul.orbitRelQuotientChartedSpace`). The identity on orbits
+is a $`C^m` diffeomorphism from it onto complex projective space with the real structure of its
+homogeneous-ratio atlas, sending the orbit of $`x` to {forward_lean}`mk n x`. -/
 def orbitRelQuotientDiffeomorph {m : ℕ∞ω} (hm : m ≤ ∞) :
     letI := ProperSMul.orbitRelQuotientChartedSpace (𝓡 1) Circle (𝓡 (2 * n + 1))
       (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
@@ -251,7 +264,7 @@ def orbitRelQuotientDiffeomorph {m : ℕ∞ω} (hm : m ≤ ∞) :
   ProperSMul.diffeomorphOfOrbitSubmersion (𝓡 1) hm (mk n) (isSubmersion_mk m) (mk_surjective n)
     (mk_eq_mk_iff_exists_circle_smul n)
 
-/-- `orbitRelQuotientDiffeomorph` sends the orbit of `x` to the point `mk n x`. -/
+/-- {name}`orbitRelQuotientDiffeomorph` sends the orbit of {lean}`x` to the point {lean}`mk n x`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_mk {m : ℕ∞ω} (hm : m ≤ ∞)
     (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
@@ -260,7 +273,8 @@ theorem orbitRelQuotientDiffeomorph_mk {m : ℕ∞ω} (hm : m ≤ ∞)
     orbitRelQuotientDiffeomorph n hm (Quotient.mk _ x) = mk n x :=
   ProperSMul.diffeomorphOfOrbitSubmersion_mk (𝓡 1) hm _ _ _ _ x
 
-/-- The inverse of `orbitRelQuotientDiffeomorph` sends `mk n x` to the orbit of `x`. -/
+/-- The inverse of {name}`orbitRelQuotientDiffeomorph` sends {lean}`mk n x` to the orbit of
+{lean}`x`. -/
 @[simp]
 theorem orbitRelQuotientDiffeomorph_symm_mk {m : ℕ∞ω} (hm : m ≤ ∞)
     (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :

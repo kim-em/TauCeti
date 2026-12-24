@@ -9,57 +9,65 @@ public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Basic
 public import TauCeti.Geometry.Diffeomorphism.Diffeotopy.Orientation
 public import TauCeti.Geometry.Manifold.Instances.Icc
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mapping tori of isotopic diffeomorphisms
 
-Let `φ, ψ : M ≃ₘ^n⟮I, I⟯ M` be diffeomorphisms with smooth mapping tori `Y_φ` and `Y_ψ`
-(`TauCeti.SmoothMappingTorus`), let `Φ` be a diffeotopy of `M` (`TauCeti.Diffeotopy`), with time
-slices `Φ_s`, and let `ψ ∘ Φ₁ = φ`. Then `φ` and `ψ` are isotopic, and their mapping tori are
-diffeomorphic over the circle (`TauCeti.SmoothMappingTorus.congrDiffeotopy`). The diffeomorphism
-is `[t, x] ↦ [t, g t x]`, induced (`TauCeti.SmoothMappingTorus.congrFamily`) by the family
+Let $`\varphi, \psi : M \to M` (of class $`C^n` with respect to the model $`I`) be diffeomorphisms
+with smooth mapping tori $`Y_{\varphi}` and $`Y_{\psi}` ({name}`TauCeti.SmoothMappingTorus`), let
+$`\Phi` be a diffeotopy of $`M` ({name}`TauCeti.Diffeotopy`), with time slices $`\Phi_s`, and let
+$`\psi \circ \Phi_1 = \varphi`. Then $`\varphi` and $`\psi` are isotopic, and their mapping tori are
+diffeomorphic over the circle ({forward}`TauCeti.SmoothMappingTorus.congrDiffeotopy`). The
+diffeomorphism is $`[t, x] \mapsto [t, g t x]`, induced
+({name}`TauCeti.SmoothMappingTorus.congrFamily`) by the family
 
-`g t = ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋`
+$`g(t) = \psi^{-\lfloor t \rfloor} \circ \Phi_{c(t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`
 
-(`TauCeti.SmoothMappingTorus.diffeotopyFamily`), where `c` is the collared smooth transition
-`TauCeti.collaredSmoothTransitionUnit`, equal to `0` up to time `1 / 4` and to `1` from time
-`3 / 4` on. The equivariance `ψ ∘ g (t + 1) = g t ∘ φ` holds by construction. The family is
-jointly smooth because near an integer time `k` both of its pieces equal `ψ ^ (-k) ∘ φ ^ k`, which
-is where `ψ ∘ Φ₁ = φ` enters. On the fibre over `0` the diffeomorphism is the identity
-`[0, x] ↦ [0, x]`, and over `t ∈ [0, 1]` it moves the fibre by `Φ_(c t)`. Unlike the maps induced
-by conjugacies, it need not intertwine the suspension flows.
+({forward}`TauCeti.SmoothMappingTorus.diffeotopyFamily`), where $`c` is the collared smooth
+transition {name}`TauCeti.collaredSmoothTransitionUnit`, equal to $`0` up to time $`1 / 4` and to
+$`1` from time $`3 / 4` on. The equivariance $`\psi \circ g (t + 1) = g t \circ \varphi` holds by
+construction. The family is jointly smooth because near an integer time $`k` both of its pieces
+equal $`\psi^{-k} \circ \varphi^k`, which is where $`\psi \circ \Phi_1 = \varphi` enters. On the
+fibre over $`0` the diffeomorphism is the identity $`[0, x] \mapsto [0, x]`, and over
+$`t \in [0, 1]` it moves the fibre by $`\Phi_{c t}`. Unlike the maps induced by conjugacies, it need
+not intertwine the suspension flows.
 
 This is how a perturbation of the monodromy within its isotopy class, for instance the composite
-`ψ = φ ∘ Φ₁⁻¹` with the final map of a Hamiltonian isotopy, is transported to a diffeomorphism of
-the suspensions.
+$`\psi = \varphi \circ \Phi_1^{-1}` with the final map of a Hamiltonian isotopy, is transported to a
+diffeomorphism of the suspensions.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.diffeotopyFamily φ ψ Φ`: the equivariant family built from a
-  diffeotopy `Φ`.
-* `TauCeti.SmoothMappingTorus.congrDiffeotopy Φ hΦ hn`: the diffeomorphism `Y_φ ≃ Y_ψ` over the
-  circle induced by a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ`.
+* {forward}`TauCeti.SmoothMappingTorus.diffeotopyFamily` φ ψ Φ: the equivariant family built from a
+  diffeotopy $`\Phi`.
+* {forward}`TauCeti.SmoothMappingTorus.congrDiffeotopy` Φ hΦ hn: the diffeomorphism
+  $`Y_{\varphi} \simeq Y_{\psi}` over the circle induced by a diffeotopy $`\Phi` with
+  $`\psi \circ \Phi_1 = \varphi`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.contMDiff_diffeotopyFamily`: the family built from a diffeotopy `Φ`
-  with `ψ ∘ Φ₁ = φ` is jointly `C^n` for `n ≤ ∞`.
-* `TauCeti.SmoothMappingTorus.isOrientationPreservingAt_diffeotopyFamily`: its members preserve
-  every orientation that `φ` and `ψ` preserve.
-* `TauCeti.SmoothMappingTorus.coe_congrDiffeotopy`,
-  `TauCeti.SmoothMappingTorus.toContinuousMap_congrDiffeotopy`: it is the map induced by that
-  family.
-* `TauCeti.SmoothMappingTorus.congrDiffeotopy_mk_of_mem_Icc`,
-  `TauCeti.SmoothMappingTorus.congrDiffeotopy_mk_zero`: the diffeomorphism induced by a diffeotopy
-  is `[t, x] ↦ [t, Φ_(c t) x]` for `t ∈ [0, 1]`, and the identity on the fibre over `0`.
-* `TauCeti.SmoothMappingTorus.congrDiffeotopy_symm`: its inverse is induced by the inverse
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_diffeotopyFamily`: the family built from a
+  diffeotopy $`\Phi` with $`\psi \circ \Phi_1 = \varphi` is jointly $`C^n` for $`n \le \infty`.
+* {forward}`TauCeti.SmoothMappingTorus.isOrientationPreservingAt_diffeotopyFamily`: its members
+  preserve every orientation that $`\varphi` and $`\psi` preserve.
+* {forward}`TauCeti.SmoothMappingTorus.coe_congrDiffeotopy`,
+  {forward}`TauCeti.SmoothMappingTorus.toContinuousMap_congrDiffeotopy`: it is the map induced by
+  that family.
+* {forward}`TauCeti.SmoothMappingTorus.congrDiffeotopy_mk_of_mem_Icc`,
+  {forward}`TauCeti.SmoothMappingTorus.congrDiffeotopy_mk_zero`: the diffeomorphism induced by a
+  diffeotopy is $`[t, x] \mapsto [t, \Phi_{c t} x]` for $`t \in [0, 1]`, and the identity on the
+  fibre over $`0`.
+* {forward}`TauCeti.SmoothMappingTorus.congrDiffeotopy_symm`: its inverse is induced by the inverse
   diffeotopy.
 
 ## References
 
-* Morris W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* Morris W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 8 (isotopy).
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2 (mapping
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2 (mapping
   tori).
 -/
 
@@ -75,31 +83,38 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
 
 namespace SmoothMappingTorus
 
-/-- The equivariant family `t ↦ ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋` built from a diffeotopy
-`Φ`, where `c` is the collared smooth transition `TauCeti.collaredSmoothTransitionUnit`. It
-satisfies `ψ ∘ g (t + 1) = g t ∘ φ`
-(`TauCeti.SmoothMappingTorus.apply_diffeotopyFamily_add_one`). When `ψ ∘ Φ₁ = φ` it equals
-`Φ_(c t)` for `t ∈ [0, 1]` (`TauCeti.SmoothMappingTorus.diffeotopyFamily_of_mem_Icc`), and when
-moreover `n ≤ ∞` it is jointly `C^n` (`TauCeti.SmoothMappingTorus.contMDiff_diffeotopyFamily`). -/
+/-- The equivariant family
+$`t \mapsto \psi^{-\lfloor t \rfloor} \circ \Phi_{c(t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`
+built from a diffeotopy {lean}`Φ`, where $`c` is the collared smooth transition
+{name}`TauCeti.collaredSmoothTransitionUnit`. It satisfies
+$`\psi \circ g (t + 1) = g t \circ \varphi`
+({forward}`TauCeti.SmoothMappingTorus.apply_diffeotopyFamily_add_one`). When
+$`\psi \circ \Phi_1 = \varphi` it equals $`\Phi_{c t}` for $`t \in [0, 1]`
+({forward}`TauCeti.SmoothMappingTorus.diffeotopyFamily_of_mem_Icc`), and when moreover
+$`n \le \infty` it is jointly $`C^n`
+({forward}`TauCeti.SmoothMappingTorus.contMDiff_diffeotopyFamily`). -/
 def diffeotopyFamily (φ ψ : M ≃ₘ^n⟮I, I⟯ M) (Φ : Diffeotopy I n M) (t : ℝ) :
     M ≃ₘ^n⟮I, I⟯ M :=
   ψ ^ (-⌊t⌋) * Φ.timeSlice (collaredSmoothTransitionUnit (Int.fract t)) * φ ^ ⌊t⌋
 
 variable {φ ψ : M ≃ₘ^n⟮I, I⟯ M} {Φ : Diffeotopy I n M}
 
-/-- The family built from a diffeotopy at time `t` is `ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋`. -/
+/-- The family built from a diffeotopy at time {lean}`t` is
+$`\psi^{-\lfloor t \rfloor} \circ \Phi_{c(t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`.
+-/
 theorem diffeotopyFamily_def (t : ℝ) :
     diffeotopyFamily φ ψ Φ t =
       ψ ^ (-⌊t⌋) * Φ.timeSlice (collaredSmoothTransitionUnit (Int.fract t)) * φ ^ ⌊t⌋ :=
   (rfl)
 
-/-- The family built from a diffeotopy at time `t`, evaluated at `x`. -/
+/-- The family built from a diffeotopy at time {lean}`t`, evaluated at {lean}`x`. -/
 theorem diffeotopyFamily_apply (t : ℝ) (x : M) :
     diffeotopyFamily φ ψ Φ t x =
       (ψ ^ (-⌊t⌋)) (Φ (collaredSmoothTransitionUnit (Int.fract t), (φ ^ ⌊t⌋) x)) := by
   rw [diffeotopyFamily, Diffeomorph.mul_apply, Diffeomorph.mul_apply, Diffeotopy.timeSlice_apply]
 
-/-- The family built from a diffeotopy satisfies the equivariance `ψ ∘ g (t + 1) = g t ∘ φ`. -/
+/-- The family built from a diffeotopy satisfies the equivariance
+$`\psi \circ g (t + 1) = g t \circ \varphi`. -/
 theorem apply_diffeotopyFamily_add_one (t : ℝ) (x : M) :
     ψ (diffeotopyFamily φ ψ Φ (t + 1) x) = diffeotopyFamily φ ψ Φ t (φ x) := by
   have h : ψ * diffeotopyFamily φ ψ Φ (t + 1) = diffeotopyFamily φ ψ Φ t * φ := by
@@ -107,21 +122,23 @@ theorem apply_diffeotopyFamily_add_one (t : ℝ) (x : M) :
     group
   exact DFunLike.congr_fun h x
 
-/-- The inverses of the family built from `Φ` form the family built from the inverse diffeotopy,
-with the roles of `φ` and `ψ` exchanged. -/
+/-- The inverses of the family built from {lean}`Φ` form the family built from the inverse
+diffeotopy, with the roles of {lean}`φ` and {lean}`ψ` exchanged. -/
 theorem diffeotopyFamily_symm (t : ℝ) :
     (diffeotopyFamily φ ψ Φ t).symm = diffeotopyFamily ψ φ Φ.symm t := by
   rw [← Diffeomorph.inv_def, diffeotopyFamily, diffeotopyFamily, Diffeotopy.timeSlice_symm,
     ← Diffeomorph.inv_def]
   group
 
-/-- If `ψ ∘ Φ₁ = φ`, then the final time slice `Φ₁` is `ψ⁻¹ ∘ φ`. -/
+/-- If $`\psi \circ \Phi_1 = \varphi`, then the final time slice $`\Phi_1` is
+$`\psi^{-1} \circ \varphi`. -/
 private theorem timeSlice_one_eq_inv_mul (hΦ : ψ * Φ.final = φ) : Φ.timeSlice 1 = ψ⁻¹ * φ := by
   rw [← Diffeotopy.final_def, ← hΦ, inv_mul_cancel_left]
 
-/-- Near the integer time `k`, on the open interval `(k - 1/4, k + 1)`, the family built from a
-diffeotopy `Φ` with `ψ ∘ Φ₁ = φ` is `ψ ^ (-k) ∘ Φ_(c (t - k)) ∘ φ ^ k`: on `(k - 1/4, k]` both
-expressions equal `ψ ^ (-k) ∘ φ ^ k`. -/
+/-- Near the integer time {lean}`k`, on the open interval $`(k - 1/4, k + 1)`, the family built from
+a diffeotopy {lean}`Φ` with $`\psi \circ \Phi_1 = \varphi` is
+$`\psi^{-k} \circ \Phi_{c (t - k)} \circ \varphi^k`: on $`(k - 1/4, k]` both expressions equal
+$`\psi^{-k} \circ \varphi^k`. -/
 theorem diffeotopyFamily_eq_of_mem_Ioo (hΦ : ψ * Φ.final = φ) (k : ℤ) {t : ℝ}
     (ht : t ∈ Ioo ((k : ℝ) - 1 / 4) (k + 1)) :
     diffeotopyFamily φ ψ Φ t =
@@ -139,8 +156,8 @@ theorem diffeotopyFamily_eq_of_mem_Ioo (hΦ : ψ * Φ.final = φ) (k : ℤ) {t :
   · have hfl : ⌊t⌋ = k := Int.floor_eq_iff.2 ⟨htk, ht.2⟩
     rw [diffeotopyFamily, ← Int.self_sub_floor, hfl]
 
-/-- On the time interval `[0, 1]`, the family built from a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ` is
-`Φ_(c t)`. -/
+/-- On the time interval $`[0, 1]`, the family built from a diffeotopy {lean}`Φ` with
+$`\psi \circ \Phi_1 = \varphi` is $`\Phi_{c t}`. -/
 theorem diffeotopyFamily_of_mem_Icc (hΦ : ψ * Φ.final = φ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     diffeotopyFamily φ ψ Φ t = Φ.timeSlice (collaredSmoothTransitionUnit t) := by
   rcases eq_or_lt_of_le ht.2 with rfl | ht1
@@ -152,9 +169,9 @@ theorem diffeotopyFamily_of_mem_Icc (hΦ : ψ * Φ.final = φ) {t : ℝ} (ht : t
     group
   · simpa using diffeotopyFamily_eq_of_mem_Ioo hΦ 0 ⟨by linarith [ht.1], by simpa using ht1⟩
 
-/-- The family built from a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ` is jointly `C^n` in `(t, x)` for
-`n ≤ ∞`. Near each integer time it agrees with a single smooth expression, because the collared
-transition is constant near the ends of the unit interval. -/
+/-- The family built from a diffeotopy {lean}`Φ` with $`\psi \circ \Phi_1 = \varphi` is jointly
+$`C^n` in $`(t, x)` for $`n \le \infty`. Near each integer time it agrees with a single smooth
+expression, because the collared transition is constant near the ends of the unit interval. -/
 theorem contMDiff_diffeotopyFamily (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) :
     ContMDiff (𝓘(ℝ).prod I) I n fun p : ℝ × M ↦ diffeotopyFamily φ ψ Φ p.1 p.2 := by
   intro p
@@ -173,9 +190,10 @@ theorem contMDiff_diffeotopyFamily (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) :
     by simp only [diffeotopyFamily_eq_of_mem_Ioo hΦ k hq.1, Diffeomorph.mul_apply,
       Diffeotopy.timeSlice_apply]
 
-/-- If `φ` and `ψ` preserve an orientation `o` of `M`, so does every member of the family built
-from a diffeotopy `Φ`: it is `ψ ^ (-⌊t⌋) ∘ Φ_(c (t - ⌊t⌋)) ∘ φ ^ ⌊t⌋`, and the time slices of a
-diffeotopy preserve every orientation. -/
+/-- If {lean}`φ` and {lean}`ψ` preserve an orientation {lean}`o` of {lean}`M`, so does every member
+of the family built from a diffeotopy {lean}`Φ`: it is
+$`\psi^{-\lfloor t \rfloor} \circ \Phi_{c(t - \lfloor t \rfloor)} \circ \varphi^{\lfloor t \rfloor}`,
+and the time slices of a diffeotopy preserve every orientation. -/
 theorem isOrientationPreservingAt_diffeotopyFamily [FiniteDimensional ℝ E] [IsManifold I n M]
     (hn : 1 ≤ n) {ι : Type*} [Fintype ι] {o : Manifold.Orientation I M ι} :
     let : IsManifold I 1 M := .of_le hn
@@ -190,11 +208,11 @@ theorem isOrientationPreservingAt_diffeotopyFamily [FiniteDimensional ℝ E] [Is
 
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M]
 
-/-- The diffeomorphism `[t, x] ↦ [t, g t x]` of mapping tori induced by a diffeotopy `Φ` of `M`
-with `ψ ∘ Φ₁ = φ`, where `g` is the equivariant family
-`TauCeti.SmoothMappingTorus.diffeotopyFamily φ ψ Φ`. So isotopic monodromies have diffeomorphic
-mapping tori, by a diffeomorphism over the circle which is the identity on the fibre over `0`
-(`TauCeti.SmoothMappingTorus.congrDiffeotopy_mk_zero`). -/
+/-- The diffeomorphism $`[t, x] \mapsto [t, g t x]` of mapping tori induced by a diffeotopy
+{lean}`Φ` of {lean}`M` with $`\psi \circ \Phi_1 = \varphi`, where $`g` is the equivariant family
+{lean}`TauCeti.SmoothMappingTorus.diffeotopyFamily φ ψ Φ`. So isotopic monodromies have
+diffeomorphic mapping tori, by a diffeomorphism over the circle which is the identity on the fibre
+over $`0` ({forward}`TauCeti.SmoothMappingTorus.congrDiffeotopy_mk_zero`). -/
 def congrDiffeotopy (Φ : Diffeotopy I n M) (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) :
     SmoothMappingTorus φ ≃ₘ^n⟮𝓘(ℝ).prod I, 𝓘(ℝ).prod I⟯ SmoothMappingTorus ψ :=
   congrFamily (diffeotopyFamily φ ψ Φ) (contMDiff_diffeotopyFamily hΦ hn)
@@ -202,15 +220,15 @@ def congrDiffeotopy (Φ : Diffeotopy I n M) (hΦ : ψ * Φ.final = φ) (hn : n �
       contMDiff_diffeotopyFamily (Φ.mul_final_symm_eq_of_mul_final_eq hΦ) hn)
     apply_diffeotopyFamily_add_one
 
-/-- The diffeomorphism induced by a diffeotopy is the map `[t, x] ↦ [t, g t x]` induced by the
-equivariant family `g` built from the diffeotopy. -/
+/-- The diffeomorphism induced by a diffeotopy is the map $`[t, x] \mapsto [t, g t x]` induced by
+the equivariant family $`g` built from the diffeotopy. -/
 theorem coe_congrDiffeotopy (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) :
     ⇑(congrDiffeotopy Φ hΦ hn) =
       mapFamily φ ψ (fun t ↦ diffeotopyFamily φ ψ Φ t) apply_diffeotopyFamily_add_one := by
   rw [congrDiffeotopy, coe_congrFamily]
 
 /-- As a continuous map, the diffeomorphism induced by a diffeotopy is the map
-`[t, x] ↦ [t, g t x]` induced by the equivariant family `g` built from the diffeotopy. -/
+$`[t, x] \mapsto [t, g t x]` induced by the equivariant family $`g` built from the diffeotopy. -/
 theorem toContinuousMap_congrDiffeotopy (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) :
     (⟨congrDiffeotopy Φ hΦ hn, (congrDiffeotopy Φ hΦ hn).continuous⟩ :
       C(SmoothMappingTorus φ, SmoothMappingTorus ψ)) =
@@ -218,21 +236,21 @@ theorem toContinuousMap_congrDiffeotopy (hΦ : ψ * Φ.final = φ) (hn : n ≤ �
         continuous_mapFamily φ ψ _ _ (contMDiff_diffeotopyFamily hΦ hn).continuous⟩ :=
   ContinuousMap.coe_injective (coe_congrDiffeotopy hΦ hn)
 
-/-- The diffeomorphism induced by a diffeotopy sends `[t, x]` to `[t, g t x]`, where `g` is the
+/-- The diffeomorphism induced by a diffeotopy sends $`[t, x]` to $`[t, g(t, x)]`, where $`g` is the
 equivariant family built from the diffeotopy. -/
 @[simp]
 theorem congrDiffeotopy_mk (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) (t : ℝ) (x : M) :
     congrDiffeotopy Φ hΦ hn (mk φ t x) = mk ψ t (diffeotopyFamily φ ψ Φ t x) := by
   rw [coe_congrDiffeotopy, mapFamily_mk]
 
-/-- For `t ∈ [0, 1]`, the diffeomorphism induced by a diffeotopy `Φ` sends `[t, x]` to
-`[t, Φ_(c t) x]`, where `c` is the collared smooth transition. -/
+/-- For $`t \in [0, 1]`, the diffeomorphism induced by a diffeotopy {lean}`Φ` sends $`[t, x]` to
+$`[t, \Phi_{c t} x]`, where $`c` is the collared smooth transition. -/
 theorem congrDiffeotopy_mk_of_mem_Icc (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) (x : M) :
     congrDiffeotopy Φ hΦ hn (mk φ t x) = mk ψ t (Φ (collaredSmoothTransitionUnit t, x)) := by
   rw [congrDiffeotopy_mk, diffeotopyFamily_of_mem_Icc hΦ ht, Diffeotopy.timeSlice_apply]
 
-/-- The diffeomorphism induced by a diffeotopy is the identity on the fibre over `0`. -/
+/-- The diffeomorphism induced by a diffeotopy is the identity on the fibre over $`0`. -/
 theorem congrDiffeotopy_mk_zero (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) (x : M) :
     congrDiffeotopy Φ hΦ hn (mk φ 0 x) = mk ψ 0 x := by
   rw [congrDiffeotopy_mk_of_mem_Icc hΦ hn ⟨le_rfl, zero_le_one⟩,
@@ -244,7 +262,7 @@ theorem proj_congrDiffeotopy (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) (z : Sm
     proj ψ (congrDiffeotopy Φ hΦ hn z) = proj φ z := by
   rw [coe_congrDiffeotopy, proj_mapFamily]
 
-/-- The inverse of the diffeomorphism induced by a diffeotopy `Φ` is induced by the inverse
+/-- The inverse of the diffeomorphism induced by a diffeotopy {lean}`Φ` is induced by the inverse
 diffeotopy. -/
 @[simp]
 theorem congrDiffeotopy_symm (hΦ : ψ * Φ.final = φ) (hn : n ≤ ∞) :

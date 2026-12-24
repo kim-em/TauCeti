@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.IntegralAffine.Basic
 
+set_option doc.verso true
+
 /-!
 # Integral tangent frame changes
 
@@ -14,9 +16,10 @@ An overlap of maximal integral affine charts determines a unique affine germ at 
 The lattice parts of these germs are locally constant and obey the cocycle identity,
 so they supply the transition functions of the integral tangent lattice.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`bf3986029ff4d3eb4025d4067489511b0724374e`,
-`Mei/Geometry/Manifold/IntegralAffine/TangentLattice.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+bf3986029ff4d3eb4025d4067489511b0724374e,
+[Mei/Geometry/Manifold/IntegralAffine/TangentLattice.lean](https://github.com/yuma-mizuno-lean/Mei/blob/bf3986029ff4d3eb4025d4067489511b0724374e/Mei/Geometry/Manifold/IntegralAffine/TangentLattice.lean)
+(Apache 2.0).
 -/
 
 public section

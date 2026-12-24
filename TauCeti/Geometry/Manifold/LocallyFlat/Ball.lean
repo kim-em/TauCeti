@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Normed.Group.BallSphere
 public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally flat maps into a closed ball
@@ -14,7 +17,7 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 The open ball is an open subset of both the closed ball and the ambient space. A map into a
 closed ball that avoids its boundary sphere is therefore locally flat in the closed ball as soon
 as it is locally flat as a map into the ambient space
-(`TauCeti.IsLocallyFlat.of_coe_closedBall`).
+({forward}`TauCeti.IsLocallyFlat.of_coe_closedBall`).
 -/
 
 public section

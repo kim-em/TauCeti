@@ -6,41 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.IsManifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated products of a manifold
 
-For a type `M` and `n : ℕ`, `TauCeti.IteratedProd M n` is the product of `n + 1` copies of `M`,
-nested to the left: `IteratedProd M 0 = M` and `IteratedProd M (n + 1) = IteratedProd M n × M`.
-For instance the torus `Tⁿ⁺¹` is `IteratedProd S¹ n`.
+For a type $`M` and $`n : \mathbb{N}`, {forward_lean}`TauCeti.IteratedProd M n` is the product of
+$`n + 1` copies of $`M`, nested to the left:
+{forward_lean (ns := TauCeti.IteratedProd)}`IteratedProd M 0 = M` and
+$`\operatorname{IteratedProd}(M, n + 1) = \operatorname{IteratedProd}(M, n) \times M`. For instance
+the torus $`T^{n+1}` is $`\operatorname{IteratedProd}(S^1, n)`.
 
-When `M` is a manifold modelled on a normed space `E` with the model `𝓘(𝕜, E)`, its iterated
-products are manifolds modelled on the iterated products of `E`, with the model
-`𝓘(𝕜, IteratedProdModel E n)`: at each step the charts are the product charts with values in the
-normed space `IteratedProdModel E n × E` (`TauCeti.chartedSpaceProd`), which form a `C^k` atlas
-(`TauCeti.isManifold_chartedSpaceProd`). These are the charts in which constructions stated for a
-binary product `M × N` with the model `𝓘(𝕜, E × E')`, such as the Morse complex of a separated sum,
-apply to each step of the iteration.
+When $`M` is a manifold modelled on a normed space $`E` with the model
+$`\mathcal{I}(\mathbb{k}, E)`, its iterated products are manifolds modelled on the iterated products
+of $`E`, with the model $`\mathcal{I}(\mathbb{k}, \operatorname{IteratedProdModel}(E, n))`: at each
+step the charts are the product charts with values in the normed space
+{forward_lean (ns := TauCeti.IteratedProd)}`IteratedProdModel E n × E`
+({name}`TauCeti.chartedSpaceProd`), which form a $`C^k` atlas
+({name}`TauCeti.isManifold_chartedSpaceProd`). These are the charts in which constructions stated
+for a binary product $`M \times N` with the model $`\mathcal{I}(\mathbb{k}, E \times E')`, such as
+the Morse complex of a separated sum, apply to each step of the iteration.
 
-The model space is a separate type `TauCeti.IteratedProdModel E n`, with the same underlying type
-as `IteratedProd E n`: it carries the product norm and the normed space structure, while
-`IteratedProd M n` carries only the product topology. Using one type for both would give a normed
-space `E` two topologies on `IteratedProd E n`, the product topology and that of the product norm,
-which agree but not by definition when `n` is a variable.
+The model space is a separate type {forward_lean}`TauCeti.IteratedProdModel E n`, with the same
+underlying type as {forward_lean (ns := TauCeti.IteratedProd)}`IteratedProd E n`: it carries the
+product norm and the normed space structure, while
+{forward_lean (ns := TauCeti.IteratedProd)}`IteratedProd M n` carries only the product topology.
+Using one type for both would give a normed space $`E` two topologies on
+{forward_lean (ns := TauCeti.IteratedProd)}`IteratedProd E n`, the product topology and that of the
+product norm, which agree but not by definition when $`n` is a variable.
 
 ## Main definitions
 
-* `TauCeti.IteratedProd M n`: the product of `n + 1` copies of `M`.
-* `TauCeti.IteratedProdModel E n`: the product of `n + 1` copies of a normed space `E`, as a normed
-  space.
+* {forward_lean}`TauCeti.IteratedProd M n`: the product of $`n + 1` copies of $`M`.
+* {forward_lean}`TauCeti.IteratedProdModel E n`: the product of $`n + 1` copies of a normed space
+  $`E`, as a normed space.
 
 ## Main results
 
-* `TauCeti.IteratedProd.instChartedSpace` and `TauCeti.IteratedProd.instIsManifold`: the iterated
-  products of a `C^k` manifold modelled on `E` form a `C^k` manifold modelled on
-  `IteratedProdModel E n`.
-* `TauCeti.IteratedProd.instCompactSpace` and `TauCeti.IteratedProd.instT2Space`: the iterated
-  products of a compact Hausdorff space are compact Hausdorff spaces.
+* {forward}`TauCeti.IteratedProd.instChartedSpace` and
+  {forward}`TauCeti.IteratedProd.instIsManifold`: the iterated products of a $`C^k` manifold
+  modelled on $`E` form a $`C^k` manifold modelled on
+  {forward_lean (ns := TauCeti.IteratedProd)}`IteratedProdModel E n`.
+* {forward}`TauCeti.IteratedProd.instCompactSpace` and {forward}`TauCeti.IteratedProd.instT2Space`:
+  the iterated products of a compact Hausdorff space are compact Hausdorff spaces.
 -/
 
 public section
@@ -51,16 +61,16 @@ namespace TauCeti
 
 universe u
 
-/-- The product of `n + 1` copies of a type `M`, nested to the left:
-`M × ⋯ × M = (⋯ (M × M) × ⋯) × M`. -/
+/-- The product of $`n + 1` copies of a type {lean}`M`, nested to the left:
+$`M \times \cdots \times M = (\cdots (M \times M) \times \cdots) \times M`. -/
 @[expose]
 def IteratedProd (M : Type u) : ℕ → Type u
   | 0 => M
   | n + 1 => IteratedProd M n × M
 
-/-- The product of `n + 1` copies of a normed space `E`, nested to the left, with the product norm:
-the model space of the iterated products `TauCeti.IteratedProd M n` of a manifold `M` modelled on
-`E`. -/
+/-- The product of $`n + 1` copies of a normed space {lean}`E`, nested to the left, with the product
+norm: the model space of the iterated products {forward_lean}`TauCeti.IteratedProd M n` of a
+manifold $`M` modelled on {lean}`E`. -/
 @[expose]
 def IteratedProdModel (E : Type u) : ℕ → Type u
   | 0 => E
@@ -121,15 +131,15 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] 
   [ChartedSpace E M]
 
 /-- The charts of an iterated product: at each step, the product charts with values in the normed
-space `IteratedProdModel E n × E` (`TauCeti.chartedSpaceProd`). -/
+space {lean}`IteratedProdModel E n × E` ({name}`TauCeti.chartedSpaceProd`). -/
 noncomputable instance instChartedSpace :
     (n : ℕ) → ChartedSpace (IteratedProdModel E n) (IteratedProd M n)
   | 0 => inferInstanceAs (ChartedSpace E M)
   | n + 1 => letI := instChartedSpace n
       chartedSpaceProd (IteratedProdModel E n) E (IteratedProd M n) M
 
-/-- The iterated products of a `C^k` manifold modelled on `E` are `C^k` manifolds modelled on the
-iterated products of `E`. -/
+/-- The iterated products of a $`C^k` manifold modelled on {lean}`E` are $`C^k` manifolds modelled
+on the iterated products of {lean}`E`. -/
 instance instIsManifold {k : WithTop ℕ∞} [IsManifold 𝓘(𝕜, E) k M] :
     (n : ℕ) → IsManifold 𝓘(𝕜, IteratedProdModel E n) k (IteratedProd M n)
   | 0 => inferInstanceAs (IsManifold 𝓘(𝕜, E) k M)

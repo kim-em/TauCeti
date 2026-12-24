@@ -8,34 +8,38 @@ module
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Basic
 public import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tangent bundle of the Riemann sphere is `𝒪(2)`
+# The tangent bundle of the Riemann sphere is $`\mathcal{O}(2)`
 
-The holomorphic tangent bundle of the Riemann sphere `OnePoint ℂ` is isomorphic to the line bundle
-`𝒪(2) = OnePoint.twistCore 2` over the identity. In the affine chart both bundles read a fibre
-element as itself, so the isomorphism is `v ↦ v` at the finite points. In the inverted chart a
-tangent vector `v` at a finite point `z ≠ 0` reads as `-z⁻² v`
-(`OnePoint.trivializationAt_infty_apply_coe`), while a fibre element of `𝒪(2)` reads as `z⁻² v`
-(`OnePoint.twistTransition_coe_infty`), so the isomorphism is `v ↦ -v` at `∞`. In both charts the
-isomorphism is multiplication by a constant, so it is `C^n` for every `n`, and hence analytic
-(holomorphic) at `n = ω`; its inverse is then `C^n` by `TauCeti.bundleDiffeomorph`.
+The holomorphic tangent bundle of the Riemann sphere {lean}`OnePoint ℂ` is isomorphic to the line
+bundle $`\mathcal{O}(2)` $`=` {lean}`OnePoint.twistCore (𝕜 := ℂ) 2` over the identity. In the affine
+chart both bundles read a fibre element as itself, so the isomorphism is $`v \mapsto v` at the
+finite points. In the inverted chart a tangent vector $`v` at a finite point $`z \ne 0` reads as
+$`-z^{-2} v` ({name}`OnePoint.trivializationAt_infty_apply_coe`), while a fibre element of
+$`\mathcal{O}(2)` reads as $`z^{-2} v` ({name}`OnePoint.twistTransition_coe_infty`), so the
+isomorphism is $`v \mapsto -v` at $`\infty`. In both charts the isomorphism is multiplication by a
+constant, so it is $`C^n` for every $`n`, and hence analytic (holomorphic) at $`n = \omega`; its
+inverse is then $`C^n` by {name}`TauCeti.bundleDiffeomorph`.
 
 ## Main declarations
 
-* `OnePoint.tangentSpaceEquivTwistFiber x`: the `ℂ`-linear isomorphism from the tangent space of
-  the Riemann sphere at `x` to the fibre of `𝒪(2)` at `x`: the identity at the finite points and
-  `-1` at `∞`.
-* `OnePoint.tangentBundleDiffeomorphTwist n`: the `C^n` diffeomorphism, for every `n` and hence
-  analytic at `n = ω`, from the tangent bundle of the Riemann sphere to the total space of `𝒪(2)`
-  given by these fibrewise isomorphisms, over the identity of `OnePoint ℂ`
-  (`OnePoint.proj_tangentBundleDiffeomorphTwist`).
+* {forward_lean}`OnePoint.tangentSpaceEquivTwistFiber x`: the $`\mathbb{C}`-linear isomorphism from
+  the tangent space of the Riemann sphere at $`x` to the fibre of $`\mathcal{O}(2)` at $`x`: the
+  identity at the finite points and $`-1` at $`\infty`.
+* {forward_lean}`OnePoint.tangentBundleDiffeomorphTwist n`: the $`C^n` diffeomorphism, for every
+  $`n` and hence analytic at $`n = \omega`, from the tangent bundle of the Riemann sphere to the
+  total space of $`\mathcal{O}(2)` given by these fibrewise isomorphisms, over the identity of
+  {lean}`OnePoint ℂ` ({forward}`OnePoint.proj_tangentBundleDiffeomorphTwist`).
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §29.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.2.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.2.
 -/
 
 public noncomputable section
@@ -45,10 +49,11 @@ open scoped Manifold ContDiff
 
 namespace OnePoint
 
-/-- **The fibres of `TS² ≅ 𝒪(2)`.** The `ℂ`-linear isomorphism from the tangent space of the
-Riemann sphere at `x` to the fibre of `𝒪(2)` at `x`: multiplication by `(-1) ^ twistIndex x`, so
-the identity at the finite points (`OnePoint.tangentSpaceEquivTwistFiber_coe`) and `v ↦ -v` at `∞`
-(`OnePoint.tangentSpaceEquivTwistFiber_infty`). -/
+/-- *The fibres of $`TS^2 \cong \mathcal{O}(2)`.* The $`\mathbb{C}`-linear isomorphism from the
+tangent space of the Riemann sphere at {lean}`x` to the fibre of $`\mathcal{O}(2)` at {lean}`x`:
+multiplication by {lean}`(-1 : ℂ) ^ twistIndex x`, so the identity at the finite points
+({forward}`OnePoint.tangentSpaceEquivTwistFiber_coe`) and $`v \mapsto -v` at $`\infty`
+({forward}`OnePoint.tangentSpaceEquivTwistFiber_infty`). -/
 def tangentSpaceEquivTwistFiber (x : OnePoint ℂ) :
     TangentSpace 𝓘(ℂ) x ≃L[ℂ] (twistCore (𝕜 := ℂ) 2).Fiber x :=
   ContinuousLinearEquiv.unitsEquivAut ℂ ((-1 : ℂˣ) ^ twistIndex x)
@@ -64,13 +69,13 @@ theorem tangentSpaceEquivTwistFiber_symm_apply (x : OnePoint ℂ) (v : ℂ) :
   refine (ContinuousLinearEquiv.unitsEquivAut_apply_symm _ v).trans ?_
   induction x using OnePoint.rec <;> simp
 
-/-- At a finite point the isomorphism `TS² ≅ 𝒪(2)` is the identity. -/
+/-- At a finite point the isomorphism $`TS^2 \cong \mathcal{O}(2)` is the identity. -/
 @[simp]
 theorem tangentSpaceEquivTwistFiber_coe (z : ℂ) (v : ℂ) :
     tangentSpaceEquivTwistFiber (z : OnePoint ℂ) v = v := by
   rw [tangentSpaceEquivTwistFiber_apply, twistIndex_coe, zpow_zero, one_mul]
 
-/-- At `∞` the isomorphism `TS² ≅ 𝒪(2)` is `v ↦ -v`. -/
+/-- At $`\infty` the isomorphism $`TS^2 \cong \mathcal{O}(2)` is $`v \mapsto -v`. -/
 @[simp]
 theorem tangentSpaceEquivTwistFiber_infty (v : ℂ) :
     tangentSpaceEquivTwistFiber (∞ : OnePoint ℂ) v = (-v : ℂ) := by
@@ -86,8 +91,9 @@ theorem tangentSpaceEquivTwistFiber_symm_infty (v : ℂ) :
     (tangentSpaceEquivTwistFiber (∞ : OnePoint ℂ)).symm v = (-v : ℂ) := by
   rw [tangentSpaceEquivTwistFiber_symm_apply, twistIndex_infty, zpow_one, neg_one_mul]
 
-/-- In the preferred trivializations at `x` of the tangent bundle and of `𝒪(2)`, the isomorphism
-`TS² ≅ 𝒪(2)` is multiplication by the constant `(-1) ^ twistIndex x`. -/
+/-- In the preferred trivializations at {lean}`x` of the tangent bundle and of $`\mathcal{O}(2)`,
+the isomorphism $`TS^2 \cong \mathcal{O}(2)` is multiplication by the constant
+{lean}`(-1 : ℂ) ^ twistIndex x`. -/
 private theorem trivializationAt_twistCore_tangentSpaceEquivTwistFiber (x p : OnePoint ℂ)
     (v : ℂ) (hq : p ∈ (chartAt ℂ x).source) :
     (trivializationAt ℂ (twistCore (𝕜 := ℂ) 2).Fiber x ⟨p, tangentSpaceEquivTwistFiber p v⟩).2 =
@@ -107,11 +113,11 @@ private theorem trivializationAt_twistCore_tangentSpaceEquivTwistFiber (x p : On
     | infty => simp at hq
     | coe z => simp [trivializationAt_coe_apply_coe]
 
-/-- **The tangent bundle of the Riemann sphere is `𝒪(2)`.** The fibrewise isomorphisms
-`OnePoint.tangentSpaceEquivTwistFiber`, `v ↦ v` at the finite points and `v ↦ -v` at `∞`, form a
-`C^n` diffeomorphism, for every `n` and hence analytic (holomorphic) at `n = ω`, from the tangent
-bundle of `OnePoint ℂ` to the total space of `𝒪(2)` over the identity
-(`OnePoint.proj_tangentBundleDiffeomorphTwist`). -/
+/-- *The tangent bundle of the Riemann sphere is $`\mathcal{O}(2)`.* The fibrewise isomorphisms
+{name}`OnePoint.tangentSpaceEquivTwistFiber`, $`v \mapsto v` at the finite points and
+$`v \mapsto -v` at $`\infty`, form a $`C^n` diffeomorphism, for every {lean}`n` and hence analytic
+(holomorphic) at $`n = \omega`, from the tangent bundle of {lean}`OnePoint ℂ` to the total space of
+$`\mathcal{O}(2)` over the identity ({forward}`OnePoint.proj_tangentBundleDiffeomorphTwist`). -/
 def tangentBundleDiffeomorphTwist (n : ℕ∞ω) :
     Diffeomorph 𝓘(ℂ).tangent (𝓘(ℂ).prod 𝓘(ℂ)) (TangentBundle 𝓘(ℂ) (OnePoint ℂ))
       (TotalSpace ℂ (twistCore (𝕜 := ℂ) 2).Fiber) n :=
@@ -139,7 +145,7 @@ theorem tangentBundleDiffeomorphTwist_symm_apply (n : ℕ∞ω)
       ⟨q.proj, (tangentSpaceEquivTwistFiber q.proj).symm q.snd⟩ :=
   TauCeti.bundleDiffeomorph_symm_apply _ _ q
 
-/-- The isomorphism `TS² ≅ 𝒪(2)` lies over the identity of the Riemann sphere. -/
+/-- The isomorphism $`TS^2 \cong \mathcal{O}(2)` lies over the identity of the Riemann sphere. -/
 theorem proj_tangentBundleDiffeomorphTwist (n : ℕ∞ω)
     (q : TangentBundle 𝓘(ℂ) (OnePoint ℂ)) :
     (tangentBundleDiffeomorphTwist n q).proj = q.proj := by

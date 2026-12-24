@@ -8,20 +8,25 @@ module
 public import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covectors pulled back by a diffeomorphism, read in charts
 
-Let `M` and `N` be manifolds modelled on a real inner product space `E`, with the trivial model
-`𝓘(ℝ, E)`, so that a covector `ζ` at a point `y` in the source of a chart `e` of the maximal atlas
-is read in `e` as its frequency, the vector of `E` dual to `ζ ∘ (de_y)⁻¹`. This file records how
-the frequency changes when the covector is pulled back by a diffeomorphism `Φ : M ≃ N`: read in
-charts `e` of `M` at `z` and `e'` of `N` at `Φ z`, the frequency of `ζ ∘ dΦ_z` is the image of the
-frequency of `ζ` under the inverse adjoint of the derivative of the coordinate expression
-`w ↦ e (Φ⁻¹ (e'⁻¹ w))` of `Φ⁻¹` (`TauCeti.toDual_symm_comp_mfderiv_comp_inverse_mvfderiv`). For
-`Φ` the identity this is the transformation law of covectors under a change of chart,
-`TauCeti.toDual_symm_comp_inverse_mvfderiv`, from which it is derived through the pulled-back
-chart `e' ∘ Φ`.
+Let $`M` and $`N` be manifolds modelled on a real inner product space $`E`, with the trivial model
+$`\mathcal{I}(\mathbb{R}, E)`, so that a covector $`\zeta` at a point $`y` in the source of a chart
+$`e` of the maximal atlas is read in $`e` as its frequency, the vector of $`E` dual to
+$`\zeta \circ (de_y)^{-1}`. This file records how the frequency changes when the covector is pulled
+back by a diffeomorphism $`\Phi : M \simeq N`: read in charts $`e` of $`M` at $`z` and $`e'` of $`N`
+at $`\Phi z`, the frequency of $`\zeta \circ d\Phi_z` is the image of the frequency of $`\zeta`
+under the inverse adjoint of the derivative of the coordinate expression
+$`w \mapsto e(\Phi^{-1}(e'^{-1}(w)))` of $`\Phi^{-1}`
+({forward}`TauCeti.toDual_symm_comp_mfderiv_comp_inverse_mvfderiv`). For $`\Phi` the identity this
+is the transformation law of covectors under a change of chart,
+{name}`TauCeti.toDual_symm_comp_inverse_mvfderiv`, from which it is derived through the pulled-back
+chart $`e' \circ \Phi`.
 
 This is the change of variables by which the principal symbol of an operator transforms under a
 diffeomorphism when it is read in charts.
@@ -37,11 +42,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
   {M N : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]
   [TopologicalSpace N] [ChartedSpace E N] {n : ℕ∞ω}
 
-/-- **Pulling back covectors by a diffeomorphism, in charts.** Let `Φ : M ≃ N` be a `C^n`
-diffeomorphism, `n ≥ 1`, let `e` be a chart of `M` at `z` and `e'` a chart of `N` at `Φ z`, both of
-the maximal `C¹` atlas, and let `ζ` be a covector at `Φ z`. The frequency in `e` of the pulled-back
-covector `ζ ∘ dΦ_z` is the image of the frequency in `e'` of `ζ` under the inverse adjoint of the
-derivative of the coordinate expression `w ↦ e (Φ⁻¹ (e'⁻¹ w))` of `Φ⁻¹` at `e' (Φ z)`. -/
+/-- *Pulling back covectors by a diffeomorphism, in charts.* Let $`\Phi : M \simeq N` be a $`C^n`
+diffeomorphism, $`n \ge 1`, let {lean}`e` be a chart of {lean}`M` at {lean}`z` and {lean}`e'` a
+chart of {lean}`N` at {lean}`Φ z`, both of the maximal $`C^1` atlas, and let {lean}`ζ` be a covector
+at {lean}`Φ z`. The frequency in {lean}`e` of the pulled-back covector $`\zeta \circ d\Phi_z` is the
+image of the frequency in {lean}`e'` of {lean}`ζ` under the inverse adjoint of the derivative of the
+coordinate expression $`w \mapsto e(\Phi^{-1}(e'^{-1}(w)))` of $`\Phi^{-1}` at {lean}`e' (Φ z)`. -/
 theorem toDual_symm_comp_mfderiv_comp_inverse_mvfderiv (hn : 1 ≤ n)
     (Φ : M ≃ₘ^n⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ N) {e : OpenPartialHomeomorph M E}
     {e' : OpenPartialHomeomorph N E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) 1 M)

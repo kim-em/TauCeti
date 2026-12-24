@@ -38,7 +38,8 @@ Since a diffeomorphism is invertible, every composition rule here is in fact an 
 each is also stated as an equivalence, such as {forward}`TauCeti.isImmersion_comp_diffeomorph_iff`
 and {forward}`TauCeti.isImmersion_diffeomorph_comp_iff`. The one-directional statements remain the
 primitive ones: they need a manifold structure only on the manifold $`e` introduces, whereas the
-equivalences need one on both sides, in order to apply the rule to {name}`Diffeomorph.symm` of $`e` as well.
+equivalences need one on both sides, in order to apply the rule to {name}`Diffeomorph.symm` of
+$`e` as well.
 
 ## Main results
 
@@ -89,8 +90,8 @@ equivalences need one on both sides, in order to apply the rule to {name}`Diffeo
   pointwise $`C^n` immersion) is a $`C^n` manifold.
 * {forward}`ContMDiffWithinAt.iff_comp_isImmersionAt`, {forward}`ContMDiffOn.iff_comp_isImmersion`,
   and their counterparts {forward}`ContMDiffWithinAt.iff_comp_isImmersionAtOfComplement` and
-  {forward}`ContMDiffOn.iff_comp_isImmersionOfComplement`: within-a-set and on-a-set smoothness can be tested after
-  composing with an immersion, given continuity in the same sense.
+  {forward}`ContMDiffOn.iff_comp_isImmersionOfComplement`: within-a-set and on-a-set smoothness
+  can be tested after composing with an immersion, given continuity in the same sense.
 * {forward}`Manifold.IsImmersion.tangentMap_injective_iff`: for a $`C^n` immersion ($`n \ne 0`),
   $`\operatorname{tangentMap}(I, J, f)` is injective if and only if $`f` is injective.
 

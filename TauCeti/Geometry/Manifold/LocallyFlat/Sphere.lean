@@ -8,51 +8,54 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Geometry.Manifold.LocallyFlat.Separation
 public import TauCeti.Geometry.Sphere.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's bicollaring theorem for locally flat spheres
 
-A locally flat codimension-one sphere in a sphere has a global bicollar.  This is the global
-collaring theorem that turns the local product charts in `TauCeti.IsLocallyFlat` into one product
-neighbourhood of the entire embedded sphere.  It is the structural input to the annulus theorem:
-the collar presents a whole neighbourhood of the sphere as a product, which is what identifies
-the regions adjacent to it.  It is that global bicollar that wild embeddings such as the
+A locally flat codimension-one sphere in a sphere has a global bicollar. This is the global
+collaring theorem that turns the local product charts in {name}`TauCeti.IsLocallyFlat` into one
+product neighbourhood of the entire embedded sphere. It is the structural input to the annulus
+theorem: the collar presents a whole neighbourhood of the sphere as a product, which is what
+identifies the regions adjacent to it. It is that global bicollar that wild embeddings such as the
 Alexander horned sphere fail to admit.
 
 Brown's theorem is recorded as the dimension-indexed proposition
-`TauCeti.BrownBicollaring`.  Its hypothesis may equally be read through the codimension-one
-comparison `TauCeti.isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared`, which says that a map
-out of a sphere is locally flat exactly when it is an embedding that is locally bicollared.
+{forward}`TauCeti.BrownBicollaring`. Its hypothesis may equally be read through the codimension-one
+comparison {name}`TauCeti.isLocallyFlat_iff_isEmbedding_and_isLocallyBicollared`, which says that a
+map out of a sphere is locally flat exactly when it is an embedding that is locally bicollared.
 
-The indexing uses an `n`-sphere in `EuclideanSpace ℝ (Fin (n + 1))` embedded in the
-`(n + 1)`-sphere in `EuclideanSpace ℝ (Fin (n + 2))`.  Local flatness is read in the split
-ambient model `EuclideanSpace ℝ (Fin n) × ℝ`: the first factor is the model of the source
-sphere, and the second is its one-dimensional normal direction.  No orientation or choice of
-side is included in the statement.
+The indexing uses an $`n`-sphere in {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` embedded in the
+$`(n + 1)`-sphere in {forward_lean}`EuclideanSpace ℝ (Fin (n + 2))`. Local flatness is read in the
+split ambient model {forward_lean}`EuclideanSpace ℝ (Fin n) × ℝ`: the first factor is the model of
+the source sphere, and the second is its one-dimensional normal direction. No orientation or choice
+of side is included in the statement.
 
 ## Main definitions
 
-* `TauCeti.BrownBicollaring`: every locally flat embedding `Sⁿ → Sⁿ⁺¹` is globally
+* {forward}`TauCeti.BrownBicollaring`: every locally flat embedding $`S^n \to S^{n+1}` is globally
   bicollared.
 
 ## Main results
 
-* `TauCeti.brownBicollaring_iff`: the defining characterization of Brown's theorem.
-* `TauCeti.BrownBicollaring.exists_isOpen_sdiff_range_eq_union`: granting Brown's theorem, a
-  locally flat sphere is two-sided, so it separates a neighbourhood of itself into two disjoint
+* {forward}`TauCeti.brownBicollaring_iff`: the defining characterization of Brown's theorem.
+* {forward}`TauCeti.BrownBicollaring.exists_isOpen_sdiff_range_eq_union`: granting Brown's theorem,
+  a locally flat sphere is two-sided, so it separates a neighbourhood of itself into two disjoint
   nonempty open sides.
-* `TauCeti.IsLocallyFlat.isBicollared_of_not_isPreconnected_compl_range`: for `n ≥ 1`, a locally
-  flat `n`-sphere in the `(n + 1)`-sphere whose complement is disconnected is bicollared. By the
-  Jordan–Brouwer separation theorem the complement is always disconnected, and this is how Brown
-  proves the theorem.
+* {forward}`TauCeti.IsLocallyFlat.isBicollared_of_not_isPreconnected_compl_range`: for $`n \ge 1`, a
+  locally flat $`n`-sphere in the $`(n + 1)`-sphere whose complement is disconnected is bicollared.
+  By the Jordan–Brouwer separation theorem the complement is always disconnected, and this is how
+  Brown proves the theorem.
 
 ## References
 
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
-* R. J. Daverman and G. A. Venema, *Embeddings in Manifolds*, Graduate Studies in Mathematics
+* R. J. Daverman and G. A. Venema, _Embeddings in Manifolds_, Graduate Studies in Mathematics
   106, American Mathematical Society (2009), Chapter 2.
 -/
 
@@ -66,22 +69,22 @@ open Metric Set
 open Topology
 open scoped EuclideanSpace
 
-/-- **Brown's bicollaring theorem in dimension `n`:** every locally flat embedding of the
-standard `n`-sphere in the standard `(n + 1)`-sphere admits a global bicollar.
+/-- *Brown's bicollaring theorem in dimension {lean}`n`:* every locally flat embedding of the
+standard {lean}`n`-sphere in the standard $`(n + 1)`-sphere admits a global bicollar.
 
-The local-flatness model is `EuclideanSpace ℝ (Fin n) × ℝ`: its zero slice has dimension
-`n`, and its complementary factor has dimension one.  Thus the hypothesis says precisely that
-the embedding is locally a codimension-one coordinate slice.  The conclusion is the existence of
-an open embedding `Sⁿ × ℝ → Sⁿ⁺¹` whose zero slice is the original embedding. -/
+The local-flatness model is {lean}`EuclideanSpace ℝ (Fin n) × ℝ`: its zero slice has dimension
+{lean}`n`, and its complementary factor has dimension one. Thus the hypothesis says precisely that
+the embedding is locally a codimension-one coordinate slice. The conclusion is the existence of an
+open embedding $`S^n \times \mathbb{R} \to S^{n+1}` whose zero slice is the original embedding. -/
 def BrownBicollaring (n : ℕ) : Prop :=
   ∀ f :
       sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
         sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1,
     IsLocallyFlat (EuclideanSpace ℝ (Fin n)) ℝ f → IsBicollared f
 
-/-- Brown's bicollaring theorem in dimension `n` spelled out: every locally flat embedding of the
-standard `n`-sphere in the standard `(n + 1)`-sphere, with local-flatness model
-`EuclideanSpace ℝ (Fin n)`, admits a global bicollar. -/
+/-- Brown's bicollaring theorem in dimension {lean}`n` spelled out: every locally flat embedding of
+the standard {lean}`n`-sphere in the standard $`(n + 1)`-sphere, with local-flatness model
+{lean}`EuclideanSpace ℝ (Fin n)`, admits a global bicollar. -/
 @[simp]
 theorem brownBicollaring_iff {n : ℕ} :
     BrownBicollaring n ↔
@@ -91,11 +94,11 @@ theorem brownBicollaring_iff {n : ℕ} :
         IsLocallyFlat (EuclideanSpace ℝ (Fin n)) ℝ f → IsBicollared f :=
   by rfl
 
-/-- Granting Brown's theorem, a locally flat `n`-sphere in the `(n + 1)`-sphere is **two-sided**:
-it has an open neighbourhood whose complement in that neighbourhood is the union of two disjoint
-nonempty open sets, the two sides of the collar the theorem provides.  This is the separation
-statement the annulus theorem consumes.  What local flatness supplies is the collar, not the
-separation on its own: a wild embedding such as the Alexander horned sphere admits no global
+/-- Granting Brown's theorem, a locally flat {lean}`n`-sphere in the $`(n + 1)`-sphere is
+*two-sided*: it has an open neighbourhood whose complement in that neighbourhood is the union of two
+disjoint nonempty open sets, the two sides of the collar the theorem provides. This is the
+separation statement the annulus theorem consumes. What local flatness supplies is the collar, not
+the separation on its own: a wild embedding such as the Alexander horned sphere admits no global
 bicollar, even though its complement is still a union of two open regions. -/
 theorem BrownBicollaring.exists_isOpen_sdiff_range_eq_union {n : ℕ} (h : BrownBicollaring n)
     (f : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
@@ -108,12 +111,13 @@ theorem BrownBicollaring.exists_isOpen_sdiff_range_eq_union {n : ℕ} (h : Brown
     (NormedSpace.sphere_nonempty.2 zero_le_one).to_subtype
   (h f hf).exists_isOpen_sdiff_range_eq_union
 
-/-- **Brown's bicollaring theorem for separating spheres.** For `n ≥ 1`, a locally flat embedding
-of the `n`-sphere in the `(n + 1)`-sphere whose image has disconnected complement is bicollared.
+/-- *Brown's bicollaring theorem for separating spheres.* For $`n \ge 1`, a locally flat embedding
+of the {lean}`n`-sphere in the $`(n + 1)`-sphere whose image has disconnected complement is
+bicollared.
 
 The Jordan–Brouwer separation theorem says that the complement is always disconnected, so this
-reduces `TauCeti.BrownBicollaring n` to it. The hypothesis `n ≠ 0` makes the source sphere
-connected; the `0`-sphere is two points. -/
+reduces {lean}`TauCeti.BrownBicollaring n` to it. The hypothesis $`n \ne 0` makes the source sphere
+connected; the $`0`-sphere is two points. -/
 theorem IsLocallyFlat.isBicollared_of_not_isPreconnected_compl_range {n : ℕ} (hn : n ≠ 0)
     {f : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 →
       sphere (0 : EuclideanSpace ℝ (Fin (n + 2))) 1}

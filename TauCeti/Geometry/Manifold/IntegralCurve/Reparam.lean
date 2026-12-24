@@ -13,31 +13,36 @@ import TauCeti.Analysis.Calculus.IntervalIntegral.Periodic
 import TauCeti.Analysis.Calculus.IntervalIntegral.Inverse
 import TauCeti.Topology.Order.IntermediateValue
 import TauCeti.Topology.VectorBundle.Smul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reparametrizing integral curves
 
-Let `γ` be an integral curve of a vector field `X` on a manifold, and let
-`Y (γ t) = h t • X (γ t)` for a continuous positive function `h`. If `ψ` solves `ψ' = h ∘ ψ`, then
-`γ ∘ ψ` is an integral curve of `Y` (`IsMIntegralCurve.comp_of_hasDerivAt`). When `h` is moreover
-bounded above, such a `ψ` is an order automorphism of `ℝ`: the inverse of `t ↦ ∫₀ᵗ 1 / h`
-(`TauCeti.exists_orderIso_contDiff_inverse_intervalIntegral`). So `γ ∘ ψ` traces the same oriented
-orbit as `γ`, with the same limits at `±∞`. This is how the trajectories of a vector field and of a
-positive multiple of it correspond: if `h` is also bounded below by a positive constant, the same
-argument with the factor `1 / h` goes back.
+Let $`\gamma` be an integral curve of a vector field $`X` on a manifold, and let
+$`Y(\gamma(t)) = h(t) \cdot X(\gamma(t))` for a continuous positive function $`h`. If $`\psi` solves
+$`\psi' = h \circ \psi`, then $`\gamma \circ \psi` is an integral curve of $`Y`
+({forward}`IsMIntegralCurve.comp_of_hasDerivAt`). When $`h` is moreover bounded above, such a
+$`\psi` is an order automorphism of $`\mathbb{R}`: the inverse of $`t \mapsto \int_0^t 1 / h`
+({name}`TauCeti.exists_orderIso_contDiff_inverse_intervalIntegral`). So $`\gamma \circ \psi` traces
+the same oriented orbit as $`\gamma`, with the same limits at $`\pm\infty`. This is how the
+trajectories of a vector field and of a positive multiple of it correspond: if $`h` is also bounded
+below by a positive constant, the same argument with the factor $`1 / h` goes back.
 
-Let `γ` be a `T`-periodic integral curve of a vector field `X` on a manifold, and let `Y` be a
-second vector field which is a nonzero multiple of `X` along `γ`: `Y (γ t) = h t • X (γ t)` with
-`h t ≠ 0`, for a continuous `T`-periodic function `h`. Then `γ` traces a periodic integral curve of
-`Y` after a change of time. If `h` is positive, the new time is `θ t = ∫₀ᵗ 1 / h`, and `γ ∘ θ⁻¹` is
-an integral curve of `Y`, since `(θ⁻¹)' = h ∘ θ⁻¹`. Periodicity of `h` makes
-`θ - (θ T / T) • id` periodic, so `θ` is a homeomorphism of `ℝ` and `γ ∘ θ⁻¹` has period `θ T`.
-If `h` is negative, the time is reversed.
+Let $`\gamma` be a $`T`-periodic integral curve of a vector field $`X` on a manifold, and let $`Y`
+be a second vector field which is a nonzero multiple of $`X` along $`\gamma`:
+$`Y(\gamma(t)) = h(t) \cdot X(\gamma(t))` with $`h t \ne 0`, for a continuous $`T`-periodic function
+$`h`. Then $`\gamma` traces a periodic integral curve of $`Y` after a change of time. If $`h` is
+positive, the new time is $`\theta(t) = \int_0^t 1 / h`, and $`\gamma \circ \theta^{-1}` is an
+integral curve of $`Y`, since $`(\theta^{-1})' = h \circ \theta^{-1}`. Periodicity of $`h` makes
+$`\theta - (\theta T / T) \cdot id` periodic, so $`\theta` is a homeomorphism of $`\mathbb{R}` and
+$`\gamma \circ \theta^{-1}` has period $`\theta T`. If $`h` is negative, the time is reversed.
 
-When `X` does not vanish along `γ`, the factor `h t` is uniquely determined by
-`Y (γ t) = h t • X (γ t)`; since `γ (t + T) = γ t`, uniqueness forces `h` to be `T`-periodic. If
-moreover `X` and `Y` are continuous along `γ`, then `h` is continuous, so only the pointwise
-proportionality has to be checked.
+When $`X` does not vanish along $`\gamma`, the factor $`h(t)` is uniquely determined by
+$`Y(\gamma(t)) = h(t) \cdot X(\gamma(t))`; since $`\gamma (t + T) = \gamma t`, uniqueness forces
+$`h` to be $`T`-periodic. If moreover $`X` and $`Y` are continuous along $`\gamma`, then $`h` is
+continuous, so only the pointwise proportionality has to be checked.
 
 This is how one closed orbit of a line field, the closed characteristic of a hypersurface in a
 symplectic manifold, is traced by the periodic orbits of different vector fields spanning the line
@@ -45,20 +50,21 @@ field, each with its own period.
 
 ## Main results
 
-* `IsMIntegralCurve.comp_of_hasDerivAt`: a change of time solving `ψ' = h ∘ ψ` turns an integral
-  curve of `X` into one of `Y`.
-* `IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp`: reparametrization by an order
-  automorphism of `ℝ`, for a continuous positive factor which is bounded above.
-* `IsMIntegralCurve.exists_homeomorph_isMIntegralCurve_comp_of_abs_le`: reparametrization by a
-  homeomorphism of `ℝ`, for a continuous nonvanishing factor which is bounded.
-* `IsMIntegralCurve.exists_homeomorph_isMIntegralCurve_comp_of_periodic`: reparametrization by a
-  given continuous, periodic, nonvanishing factor.
-* `IsMIntegralCurve.exists_homeomorph_isMIntegralCurve_comp`: reparametrization when `Y` is
-  pointwise a nonzero multiple of `X` along `γ`, with both fields continuous along `γ`.
+* {forward}`IsMIntegralCurve.comp_of_hasDerivAt`: a change of time solving $`\psi' = h \circ \psi`
+  turns an integral curve of $`X` into one of $`Y`.
+* {forward}`IsMIntegralCurve.exists_orderIso_isMIntegralCurve_comp`: reparametrization by an order
+  automorphism of $`\mathbb{R}`, for a continuous positive factor which is bounded above.
+* {forward}`IsMIntegralCurve.exists_homeomorph_isMIntegralCurve_comp_of_abs_le`: reparametrization
+  by a homeomorphism of $`\mathbb{R}`, for a continuous nonvanishing factor which is bounded.
+* {forward}`IsMIntegralCurve.exists_homeomorph_isMIntegralCurve_comp_of_periodic`: reparametrization
+  by a given continuous, periodic, nonvanishing factor.
+* {forward}`IsMIntegralCurve.exists_homeomorph_isMIntegralCurve_comp`: reparametrization when $`Y`
+  is pointwise a nonzero multiple of $`X` along $`\gamma`, with both fields continuous along
+  $`\gamma`.
 
 ## References
 
-* H. Hofer, E. Zehnder, *Symplectic Invariants and Hamiltonian Dynamics*, Birkhäuser, 1994,
+* H. Hofer, E. Zehnder, _Symplectic Invariants and Hamiltonian Dynamics_, Birkhäuser, 1994,
   Section 1.1 (closed characteristics and their parametrizations by Hamiltonian flows).
 -/
 
@@ -75,9 +81,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 namespace IsMIntegralCurve
 
-/-- **Changing the time of an integral curve.** Let `γ` be an integral curve of `X`, and let
-`Y (γ t) = h t • X (γ t)` for every `t`. If `ψ` solves `ψ' = h ∘ ψ`, then `γ ∘ ψ` is an integral
-curve of `Y`. -/
+/-- *Changing the time of an integral curve.* Let {lean}`γ` be an integral curve of {lean}`X`, and
+let {lean}`Y (γ t) = h t • X (γ t)` for every {lean}`t`. If {lean}`ψ` solves
+$`\psi' = h \circ \psi`, then $`\gamma \circ \psi` is an integral curve of {lean}`Y`. -/
 theorem comp_of_hasDerivAt (hγ : IsMIntegralCurve γ X) (hY : ∀ t, Y (γ t) = h t • X (γ t))
     {ψ : ℝ → ℝ} (hψ : ∀ s, HasDerivAt ψ (h (ψ s)) s) : IsMIntegralCurve (γ ∘ ψ) Y := fun s ↦ by
   have hcomp := (hγ (ψ s)).comp s (hψ s).hasFDerivAt.hasMFDerivAt
@@ -88,11 +94,12 @@ theorem comp_of_hasDerivAt (hγ : IsMIntegralCurve γ X) (hY : ∀ t, Y (γ t) =
   rw [heq]
   exact hcomp
 
-/-- **Reparametrizing an integral curve along a positive multiple of the field.** Let `γ` be an
-integral curve of `X`, and let `Y (γ t) = h t • X (γ t)` for a continuous function `h` with
-`0 < h ≤ c`. Then `γ ∘ ψ` is an integral curve of `Y` for an order automorphism `ψ` of `ℝ` fixing
-`0`. In particular `γ ∘ ψ` has the same image as `γ`, run in the same direction, and the same
-limits at `±∞` (`OrderIso.tendsto_atTop`, `OrderIso.tendsto_atBot`). -/
+/-- *Reparametrizing an integral curve along a positive multiple of the field.* Let {lean}`γ` be an
+integral curve of {lean}`X`, and let $`Y(\gamma(t)) = h(t) \cdot X(\gamma(t))` for a continuous
+function {lean}`h` with $`0 < h \le c`. Then $`\gamma \circ \psi` is an integral curve of {lean}`Y`
+for an order automorphism $`\psi` of $`\mathbb{R}` fixing $`0`. In particular $`\gamma \circ \psi`
+has the same image as {lean}`γ`, run in the same direction, and the same limits at $`\pm\infty`
+({name}`OrderIso.tendsto_atTop`, {name}`OrderIso.tendsto_atBot`). -/
 theorem exists_orderIso_isMIntegralCurve_comp (hγ : IsMIntegralCurve γ X) (hh : Continuous h)
     (hpos : ∀ t, 0 < h t) {c : ℝ} (hc : ∀ t, h t ≤ c) (hY : ∀ t, Y (γ t) = h t • X (γ t)) :
     ∃ ψ : ℝ ≃o ℝ, ψ 0 = 0 ∧ IsMIntegralCurve (γ ∘ ψ) Y := by
@@ -102,10 +109,10 @@ theorem exists_orderIso_isMIntegralCurve_comp (hγ : IsMIntegralCurve γ X) (hh 
     (fun t ↦ inv_anti₀ (hpos t) (hc t)) 0
   exact ⟨ψ, by simpa using hψθ 0, hγ.comp_of_hasDerivAt hY fun s ↦ by simpa using hψd s⟩
 
-/-- **Reparametrizing an integral curve along a nonvanishing multiple of the field.** Let `γ` be an
-integral curve of `X`, and let `Y (γ t) = h t • X (γ t)` for a continuous nowhere vanishing
-function `h` with `|h| ≤ c`. Then `γ ∘ ψ` is an integral curve of `Y` for a homeomorphism `ψ` of
-`ℝ` fixing `0`. -/
+/-- *Reparametrizing an integral curve along a nonvanishing multiple of the field.* Let {lean}`γ` be
+an integral curve of {lean}`X`, and let $`Y(\gamma(t)) = h(t) \cdot X(\gamma(t))` for a continuous
+nowhere vanishing function {lean}`h` with $`|h| \le c`. Then $`\gamma \circ \psi` is an integral
+curve of {lean}`Y` for a homeomorphism $`\psi` of $`\mathbb{R}` fixing $`0`. -/
 theorem exists_homeomorph_isMIntegralCurve_comp_of_abs_le (hγ : IsMIntegralCurve γ X)
     (hh : Continuous h) (hh0 : ∀ t, h t ≠ 0) {c : ℝ} (hc : ∀ t, |h t| ≤ c)
     (hY : ∀ t, Y (γ t) = h t • X (γ t)) :
@@ -128,8 +135,8 @@ theorem exists_homeomorph_isMIntegralCurve_comp_of_abs_le (hγ : IsMIntegralCurv
       (fun t ↦ (le_abs_self _).trans (hc t)) hY
     exact ⟨φ.toHomeomorph, by simpa using hφ0, hφ⟩
 
-/-- The reparametrization for a positive factor `h`, by the time change
-`Function.Periodic.exists_homeomorph_hasDerivAt_of_pos`. -/
+/-- The reparametrization for a positive factor {lean}`h`, by the time change
+{name}`Function.Periodic.exists_homeomorph_hasDerivAt_of_pos`. -/
 private theorem exists_homeomorph_isMIntegralCurve_comp_of_pos (hγ : IsMIntegralCurve γ X)
     (hT : T ≠ 0) (hper : Periodic γ T) (hh : Continuous h) (hpos : ∀ t, 0 < h t)
     (hhT : Periodic h T) (hY : ∀ t, Y (γ t) = h t • X (γ t)) :
@@ -143,10 +150,12 @@ private theorem exists_homeomorph_isMIntegralCurve_comp_of_pos (hγ : IsMIntegra
   exact ⟨ψ, hψ0, T', hT', fun s ↦ by simp only [comp_apply, hψT', hper₀ (ψ s)],
     hγ.comp_of_hasDerivAt hY hψd⟩
 
-/-- **Reparametrizing a periodic integral curve.** Let `γ` be an integral curve of `X` of nonzero
-period `T`, and let `Y (γ t) = h t • X (γ t)` for a continuous, `T`-periodic, nowhere vanishing
-function `h`. Then, for a homeomorphism `ψ` of `ℝ` fixing `0`, the curve `γ ∘ ψ` is a periodic
-integral curve of `Y`, of nonzero period. -/
+/-- *Reparametrizing a periodic integral curve.* Let {lean}`γ` be an integral curve of {lean}`X` of
+nonzero period {lean}`T`, and let $`Y(\gamma(t)) = h(t) \cdot X(\gamma(t))` for a continuous,
+{lean}`T`-periodic, nowhere vanishing function {lean}`h`. Then, for a homeomorphism $`\psi` of
+$`\mathbb{R}` fixing $`0`, the curve $`\gamma \circ \psi` is a periodic integral curve of {lean}`Y`,
+of nonzero period.
+-/
 theorem exists_homeomorph_isMIntegralCurve_comp_of_periodic
     (hγ : IsMIntegralCurve γ X) (hT : T ≠ 0) (hper : Periodic γ T) (hh : Continuous h)
     (hh0 : ∀ t, h t ≠ 0) (hhT : Periodic h T) (hY : ∀ t, Y (γ t) = h t • X (γ t)) :
@@ -179,11 +188,11 @@ theorem exists_homeomorph_isMIntegralCurve_comp_of_periodic
     funext s
     simp
 
-/-- **Reparametrizing a periodic integral curve along a proportional field.** Let `γ` be an
-integral curve of `X` of nonzero period `T`, along which `X` does not vanish and both `X` and `Y`
-are continuous. If `Y (γ t)` is a nonzero multiple of `X (γ t)` for every `t`, then, for a
-homeomorphism `ψ` of `ℝ` fixing `0`, the curve `γ ∘ ψ` is a periodic integral curve of `Y`, of
-nonzero period. -/
+/-- *Reparametrizing a periodic integral curve along a proportional field.* Let {lean}`γ` be an
+integral curve of {lean}`X` of nonzero period {lean}`T`, along which {lean}`X` does not vanish and
+both {lean}`X` and {lean}`Y` are continuous. If $`Y(\gamma(t))` is a nonzero multiple of
+$`X(\gamma(t))` for every $`t`, then, for a homeomorphism $`\psi` of $`\mathbb{R}` fixing $`0`, the
+curve $`\gamma \circ \psi` is a periodic integral curve of {lean}`Y`, of nonzero period. -/
 theorem exists_homeomorph_isMIntegralCurve_comp [IsManifold I 1 M] (hγ : IsMIntegralCurve γ X)
     (hT : T ≠ 0) (hper : Periodic γ T) (hX : ∀ t, ContinuousAt (T% X) (γ t))
     (hY : ∀ t, ContinuousAt (T% Y) (γ t)) (hX0 : ∀ t, X (γ t) ≠ 0)

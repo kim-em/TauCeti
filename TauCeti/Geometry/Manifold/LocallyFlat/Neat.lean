@@ -8,67 +8,73 @@ module
 public import Mathlib.Geometry.Manifold.Instances.Real
 public import TauCeti.Geometry.Manifold.Boundary.Charts
 public import TauCeti.Geometry.Manifold.LocallyFlat.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neat smooth embeddings of half-space charted spaces are locally flat
 
-`TauCeti.IsLocallyFlat.of_isSmoothEmbedding` proves that a smooth embedding into a *boundaryless*
-manifold is locally flat. This file treats *neat* embeddings between charted spaces modelled on
-Euclidean half-spaces `𝓡∂ k` and `𝓡∂ m`, meeting the boundary of the ambient space exactly in their
-own boundary: `f ⁻¹' ∂N = ∂M`. Only the immersion's normal form in charts is used, for every
-regularity `n`; global `IsManifold` instances are unnecessary. Such an embedding is locally
-flat with tangential model the half-space `EuclideanHalfSpace k`. Ambient charts take values in
-`EuclideanHalfSpace k × F`, with `F` the complement of the immersion, and carry the image of `f`
-exactly onto `EuclideanHalfSpace k × {0}`.
+{name}`TauCeti.IsLocallyFlat.of_isSmoothEmbedding` proves that a smooth embedding into a
+_boundaryless_ manifold is locally flat. This file treats _neat_ embeddings between charted spaces
+modelled on Euclidean half-spaces $`\mathcal{R}\partial k` and $`\mathcal{R}\partial m`, meeting the
+boundary of the ambient space exactly in their own boundary: $`f^{-1}(\partial N) = \partial M`.
+Only the immersion's normal form in charts is used, for every regularity $`n`; global
+{name}`IsManifold` instances are unnecessary. Such an embedding is locally flat with tangential
+model the half-space {name}`EuclideanHalfSpace` $`k`. Ambient charts take values in
+$`\operatorname{EuclideanHalfSpace}(k) \times F`, with $`F` the complement of the immersion, and
+carry the image of $`f` exactly onto $`\operatorname{EuclideanHalfSpace}(k) \times \{0\}`.
 
-A properly embedded slice disc `D² → D⁴` in manifolds with boundary is the motivating example.
+A properly embedded slice disc $`D^2 \to D^4` in manifolds with boundary is the motivating example.
 At a boundary point the standard picture of a neat submanifold is
-`(ℝᵏ⁻¹ × [0, ∞)) × {0} ⊆ (ℝᵏ⁻¹ × [0, ∞)) × ℝᵐ⁻ᵏ`.
+$`(\mathbb{R}^{k-1} \times [0, \infty)) \times \{0\} \subseteq (\mathbb{R}^{k-1} \times [0, \infty)) \times \mathbb{R}^{m-k}`.
 
-The immersion normal form `Manifold.IsImmersionAtOfComplement` reads `f` in charts as
-`u ↦ L (u, 0)` for a linear equivalence `L : E × F ≃L E'`. When the ambient model has boundary,
-the ambient chart only covers a piece of the half-space `range (𝓡∂ m)`, so `L⁻¹` composed with it
-is not an open map into `E × F`. What is needed is a linear equivalence `A : E' ≃L E × F` that
-still reads `f` as `u ↦ (u, 0)` and carries the half-space `range (𝓡∂ m)` onto
-`range (𝓡∂ k) × F`, at least near the point considered.
-`TauCeti.exists_isSliceChart_of_isImmersionAtOfComplement_of_straightening` shows that such a
-*straightening* `A` gives a slice chart. It works for arbitrary models with corners.
+The immersion normal form {name}`Manifold.IsImmersionAtOfComplement` reads $`f` in charts as
+$`u \mapsto L (u, 0)` for a linear equivalence $`L : E \times F \simeq L E'`. When the ambient model
+has boundary, the ambient chart only covers a piece of the half-space
+$`\operatorname{range}(\mathcal{R}\partial m)`, so $`L^{-1}` composed with it is not an open map
+into $`E \times F`. What is needed is a linear equivalence $`A : E' \simeq L E \times F` that still
+reads $`f` as $`u \mapsto (u, 0)` and carries the half-space
+$`\operatorname{range}(\mathcal{R}\partial m)` onto
+$`\operatorname{range}(\mathcal{R}\partial k) \times F`, at least near the point considered.
+{forward}`TauCeti.exists_isSliceChart_of_isImmersionAtOfComplement_of_straightening` shows that such
+a _straightening_ $`A` gives a slice chart. It works for arbitrary models with corners.
 
 For the half-space models a straightening always exists at a point of a neat embedding.
 
-* At an interior point the image point is interior too, by neatness, and `A = L⁻¹` works on a small
-  open set where both half-space conditions hold strictly.
-* At a boundary point, the boundary coordinate `ν u = (L (u, 0)) 0` of the ambient chart pulled back
-  along the immersion is nonnegative near the point and vanishes at it. A linear functional with
-  this property on a neighbourhood in the half-space is a nonnegative multiple `c • u 0` of the
-  domain's boundary coordinate. Neatness at interior points forces `c > 0`. The shear
-  `(u, w) ↦ (u + c⁻¹ (L (0, w)) 0 • e₀, w)` composed with `L⁻¹` then rescales the ambient boundary
-  coordinate to the domain's one and is a straightening.
+* At an interior point the image point is interior too, by neatness, and $`A = L^{-1}` works on a
+  small open set where both half-space conditions hold strictly.
+* At a boundary point, the boundary coordinate $`\nu u = (L (u, 0)) 0` of the ambient chart pulled
+  back along the immersion is nonnegative near the point and vanishes at it. A linear functional
+  with this property on a neighbourhood in the half-space is a nonnegative multiple $`c \cdot u 0`
+  of the domain's boundary coordinate. Neatness at interior points forces $`c > 0`. The shear
+  $`(u, w) \mapsto (u + c^{-1} (L (0, w)) 0 \cdot e_0, w)` composed with $`L^{-1}` then rescales the
+  ambient boundary coordinate to the domain's one and is a straightening.
 
 Both cases use that interior and boundary points can be detected in the charts of the immersion,
 which need not be preferred charts: this is
-`TauCeti.ModelWithCorners.isInteriorPoint_euclideanHalfSpace_iff`. The
+{name}`TauCeti.ModelWithCorners.isInteriorPoint_euclideanHalfSpace_iff`. The
 multiple of the boundary coordinate is supplied by
-`ContinuousLinearMap.exists_pos_eq_mul_apply_zero_of_eventually_pos`.
+{name}`ContinuousLinearMap.exists_pos_eq_mul_apply_zero_of_eventually_pos`.
 
 ## Main results
 
-* `TauCeti.exists_isSliceChart_of_isImmersionAtOfComplement_of_straightening`: a straightening of
-  the ambient model gives a slice chart valued in `H × F`.
-* `TauCeti.exists_isSliceChart_of_isImmersionAtOfComplement_of_preimage_boundary`: the slice chart
-  of a neat embedding of half-space charted spaces at a point.
-* `TauCeti.IsLocallyFlat.of_isImmersionOfComplement_of_isEmbedding_of_preimage_boundary` and
-  `TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary`: a neat `C^n` embedding of
-  half-space charted spaces is locally flat with tangential model the half-space.
-* `TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary_of_sub_eq`: a neat `C^n`
-  embedding of half-space charted spaces of dimensions `k` and `m` is locally flat with
-  complementary model `EuclideanSpace ℝ (Fin (m - k))`.
+* {forward}`TauCeti.exists_isSliceChart_of_isImmersionAtOfComplement_of_straightening`: a
+  straightening of the ambient model gives a slice chart valued in $`H \times F`.
+* {forward}`TauCeti.exists_isSliceChart_of_isImmersionAtOfComplement_of_preimage_boundary`: the
+  slice chart of a neat embedding of half-space charted spaces at a point.
+* {forward}`TauCeti.IsLocallyFlat.of_isImmersionOfComplement_of_isEmbedding_of_preimage_boundary`
+  and {forward}`TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary`: a neat $`C^n`
+  embedding of half-space charted spaces is locally flat with tangential model the half-space.
+* {forward}`TauCeti.IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary_of_sub_eq`: a neat
+  $`C^n` embedding of half-space charted spaces of dimensions $`k` and $`m` is locally flat with
+  complementary model {forward_lean}`EuclideanSpace ℝ (Fin (m - k))`.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 1, Section 4, for neat
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 1, Section 4, for neat
   submanifolds of manifolds with boundary.
-* R. Daverman and G. Venema, *Embeddings in Manifolds*, AMS Graduate Studies in Mathematics 106
+* R. Daverman and G. Venema, _Embeddings in Manifolds_, AMS Graduate Studies in Mathematics 106
   (2009), Chapter 1, for local flatness of embeddings of manifolds with boundary.
 -/
 
@@ -92,8 +98,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω} {f : M → N}
 
-/-- The partial homeomorphism `G → H × F` of model spaces induced by a linear equivalence
-`A : E' ≃L E × F` which, on the open set `O`, carries `range J` onto `range I × F`. -/
+/-- The partial homeomorphism $`G \to H \times F` of model spaces induced by a linear equivalence
+$`A : E' \simeq L E \times F` which, on the open set {lean}`O`, carries {lean}`range J` onto
+{lean}`range I × F`. -/
 private noncomputable def straighteningChart (A : E' ≃L[𝕜] E × F) {O : Set E'} (hO : IsOpen O)
     (hA : ∀ v ∈ O, v ∈ range J ↔ (A v).1 ∈ range I) : OpenPartialHomeomorph G (H × F) where
   toFun g := (I.symm (A (J g)).1, (A (J g)).2)
@@ -119,15 +126,16 @@ private noncomputable def straighteningChart (A : E' ≃L[𝕜] E × F) {O : Set
       (continuous_snd.comp (A.continuous.comp J.continuous))).continuousOn
   continuousOn_invFun := (J.continuous_symm.comp (by fun_prop)).continuousOn
 
-/-- **The slice chart of a straightened immersion.** Let `f` be a topological embedding and a
-`C^n` immersion at `x` with complement `F`, written in charts as `u ↦ L (u, 0)`. Suppose that the
-linear equivalence `A : E' ≃L E × F` reads `L (u, 0)` as `(u, 0)` and, on an open set `O` around the
-chart image of `f x`, carries the range of the ambient model onto `range I × F`. Then around `f x`
-there is an ambient chart valued in `H × F` carrying `Set.range f` exactly onto `H × {0}`.
+/-- *The slice chart of a straightened immersion.* Let {lean}`f` be a topological embedding and a
+$`C^n` immersion at {lean}`x` with complement {lean}`F`, written in charts as $`u \mapsto L (u, 0)`.
+Suppose that the linear equivalence $`A : E' \simeq L E \times F` reads $`L(u, 0)` as $`(u, 0)` and,
+on an open set {lean}`O` around the chart image of {lean}`f x`, carries the range of the ambient
+model onto {lean}`range I × F`. Then around {lean}`f x` there is an ambient chart valued in
+$`H \times F` carrying {lean}`Set.range f` exactly onto $`H \times \{0\}`.
 
 This is the form of the slice-chart argument of
-`TauCeti.exists_isSliceChart_of_isEmbedding_of_isImmersionAtOfComplement` that allows the ambient
-manifold to have boundary or corners: the straightening replaces the boundarylessness of the
+{name}`TauCeti.exists_isSliceChart_of_isEmbedding_of_isImmersionAtOfComplement` that allows the
+ambient manifold to have boundary or corners: the straightening replaces the boundarylessness of the
 ambient model. -/
 theorem exists_isSliceChart_of_isImmersionAtOfComplement_of_straightening (hf : IsEmbedding f)
     {x : M} (h : IsImmersionAtOfComplement F I J n f x) (A : E' ≃L[𝕜] E × F)
@@ -195,11 +203,13 @@ end Straightening
 
 section HalfSpace
 
-/-- **The shear straightening the half-spaces.** If the linear equivalence
-`L : ℝᵏ × F ≃L ℝᵐ` reads the boundary coordinate of `ℝᵐ` on `ℝᵏ × {0}` as a positive multiple
-`c • u 0` of the boundary coordinate of `ℝᵏ`, then `L⁻¹` followed by the shear
-`(u, w) ↦ (u + c⁻¹ (L (0, w)) 0 • e₀, w)` still reads `L (u, 0)` as `(u, 0)` and carries the
-half-space `range (𝓡∂ m)` onto `range (𝓡∂ k) × F`. -/
+/-- *The shear straightening the half-spaces.* If the linear equivalence
+$`L : \mathbb{R}^k \times F \simeq L \mathbb{R}^m` reads the boundary coordinate of $`\mathbb{R}^m`
+on $`\mathbb{R}^k \times \{0\}` as a positive multiple $`c \cdot u 0` of the boundary coordinate of
+$`\mathbb{R}^k`, then $`L^{-1}` followed by the shear
+$`(u, w) \mapsto (u + c^{-1} (L (0, w)) 0 \cdot e_0, w)` still reads $`L(u, 0)` as $`(u, 0)` and
+carries the half-space $`\operatorname{range}(\mathcal{R}\partial m)` onto
+$`\operatorname{range}(\mathcal{R}\partial k) \times F`. -/
 private theorem exists_straightening_of_eq_mul_apply_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {k m : ℕ} [NeZero k] [NeZero m]
     (L : (EuclideanSpace ℝ (Fin k) × F) ≃L[ℝ] EuclideanSpace ℝ (Fin m)) {c : ℝ} (hc : 0 < c)
@@ -237,10 +247,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {k m : ℕ} [NeZ
   {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanHalfSpace m) N]
   {n : ℕ∞ω} {f : M → N}
 
-/-- **The half-space coordinate of the ambient chart.** Let `f` be a neat immersion between
-half-space charted spaces, and let `L` be the linear model of the immersion. For `u` in the target
-of the domain chart, the boundary coordinate `L (u, 0) 0` is nonnegative, and is positive exactly
-when `u 0` is. -/
+/-- *The half-space coordinate of the ambient chart.* Let {lean}`f` be a neat immersion between
+half-space charted spaces, and let $`L` be the linear model of the immersion. For {lean}`u` in the
+target of the domain chart, the boundary coordinate $`L(u, 0)(0)` is nonnegative, and is positive
+exactly when {lean}`u 0` is. -/
 private theorem pos_apply_zero_iff_and_nonneg_of_isImmersionAtOfComplement
     (hb : f ⁻¹' (𝓡∂ m).boundary N = (𝓡∂ k).boundary M) {x : M}
     (h : IsImmersionAtOfComplement F (𝓡∂ k) (𝓡∂ m) n f x) :
@@ -280,11 +290,11 @@ private theorem pos_apply_zero_iff_and_nonneg_of_isImmersionAtOfComplement
     rwa [range_modelWithCornersEuclideanHalfSpace] at hmem
   exact fun u hu => ⟨hiff u hu, hnonneg u hu⟩
 
-/-- **The slice chart of a neat embedding.** Let `f` be a topological embedding between charted
-spaces modelled on Euclidean half-spaces, which is a `C^n` immersion at `x` with
-complement `F` and meets the boundary of `N` exactly in the boundary of `M`. Then around `f x`
-there is an ambient chart valued in `EuclideanHalfSpace k × F` carrying `Set.range f` exactly onto
-`EuclideanHalfSpace k × {0}`. -/
+/-- *The slice chart of a neat embedding.* Let {lean}`f` be a topological embedding between charted
+spaces modelled on Euclidean half-spaces, which is a $`C^n` immersion at {lean}`x` with complement
+{lean}`F` and meets the boundary of {lean}`N` exactly in the boundary of {lean}`M`. Then around
+{lean}`f x` there is an ambient chart valued in {lean}`EuclideanHalfSpace k × F` carrying
+{lean}`Set.range f` exactly onto $`\operatorname{EuclideanHalfSpace}(k) \times \{0\}`. -/
 theorem exists_isSliceChart_of_isImmersionAtOfComplement_of_preimage_boundary
     (hf : IsEmbedding f) (hb : f ⁻¹' (𝓡∂ m).boundary N = (𝓡∂ k).boundary M) {x : M}
     (h : IsImmersionAtOfComplement F (𝓡∂ k) (𝓡∂ m) n f x) :
@@ -337,11 +347,11 @@ theorem exists_isSliceChart_of_isImmersionAtOfComplement_of_preimage_boundary
     exact exists_isSliceChart_of_isImmersionAtOfComplement_of_straightening hf h A hAL
       isOpen_univ (mem_univ _) fun v _ => hA v
 
-/-- **A neat `C^n` immersion between half-space charted spaces is locally flat** if it is a
-topological embedding. The tangential model is the half-space `EuclideanHalfSpace k`,
-so that boundary points of `M` are flattened onto the boundary of the slice, and the
+/-- *A neat $`C^n` immersion between half-space charted spaces is locally flat* if it is a
+topological embedding. The tangential model is the half-space {lean}`EuclideanHalfSpace k`,
+so that boundary points of {lean}`M` are flattened onto the boundary of the slice, and the
 complementary model is the
-complement `F` of the immersion. -/
+complement {lean}`F` of the immersion. -/
 theorem IsLocallyFlat.of_isImmersionOfComplement_of_isEmbedding_of_preimage_boundary
     (h : IsImmersionOfComplement F (𝓡∂ k) (𝓡∂ m) n f) (hf : IsEmbedding f)
     (hb : f ⁻¹' (𝓡∂ m).boundary N = (𝓡∂ k).boundary M) :
@@ -349,10 +359,10 @@ theorem IsLocallyFlat.of_isImmersionOfComplement_of_isEmbedding_of_preimage_boun
   isLocallyFlat_iff_isSliceEmbedding.2 ⟨hf, fun x =>
     exists_isSliceChart_of_isImmersionAtOfComplement_of_preimage_boundary hf hb (h x)⟩
 
-/-- **A neat `C^n` embedding between half-space charted spaces is locally flat**: if `f`
-meets the boundary of `N` exactly in the boundary of `M`, it is locally flat with tangential model
-the half-space `EuclideanHalfSpace k` and complementary model the complement chosen by the
-immersion. -/
+/-- *A neat $`C^n` embedding between half-space charted spaces is locally flat*: if {lean}`f` meets
+the boundary of {lean}`N` exactly in the boundary of {lean}`M`, it is locally flat with tangential
+model the half-space {lean}`EuclideanHalfSpace k` and complementary model the complement chosen by
+the immersion. -/
 theorem IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary
     (h : IsSmoothEmbedding (𝓡∂ k) (𝓡∂ m) n f)
     (hb : f ⁻¹' (𝓡∂ m).boundary N = (𝓡∂ k).boundary M) :
@@ -360,10 +370,10 @@ theorem IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary
   .of_isImmersionOfComplement_of_isEmbedding_of_preimage_boundary
     h.isImmersion.isImmersionOfComplement_complement h.isEmbedding hb
 
-/-- **A neat `C^n` embedding between half-space charted spaces is locally flat with Euclidean
-complement**: if `f` meets the boundary of `N` exactly in the boundary of `M` and
-`j = m - k`, it is locally flat with tangential model the half-space `EuclideanHalfSpace k` and
-complementary model `ℝʲ`. -/
+/-- *A neat $`C^n` embedding between half-space charted spaces is locally flat with Euclidean
+complement*: if {lean}`f` meets the boundary of {lean}`N` exactly in the boundary of {lean}`M` and
+$`j = m - k`, it is locally flat with tangential model the half-space {lean}`EuclideanHalfSpace k`
+and complementary model $`\mathbb{R}^j`. -/
 theorem IsLocallyFlat.of_isSmoothEmbedding_of_preimage_boundary_of_sub_eq
     (h : IsSmoothEmbedding (𝓡∂ k) (𝓡∂ m) n f)
     (hb : f ⁻¹' (𝓡∂ m).boundary N = (𝓡∂ k).boundary M) {j : ℕ} (hj : m - k = j) :

@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle
 public import TauCeti.Geometry.Manifold.VectorBundle.Holomorphic.Section.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The first Chern number of `𝒪(k)` on the Riemann sphere
+# The first Chern number of $`\mathcal{O}(k)` on the Riemann sphere
 
-For `k ≥ 0`, the line bundle `𝒪(k)` on the Riemann sphere `OnePoint ℂ`
-(`OnePoint.twistCore k`) has first Chern number `k`: its first Chern class evaluates to `k` on the
-fundamental class of the sphere for its complex orientation
-(`OnePoint.evalFundamentalClass_firstChernClass_twistCore`). The section `zᵏ`
-(`OnePoint.monomialSection k k`) has a single zero, at `0`, where it is the `k`-th power of the
-affine coordinate, and is `1` at `∞` in the inverted frame; so the zero count of
-`TauCeti.evalFundamentalClass_firstChernClass_eq_sum_of_eventuallyEq_pow_mul` gives `k`.
+For $`k \ge 0`, the line bundle $`\mathcal{O}(k)` on the Riemann sphere {lean}`OnePoint ℂ`
+({name}`OnePoint.twistCore` at $`k`) has first Chern number $`k`: its first Chern class evaluates to
+$`k` on the fundamental class of the sphere for its complex orientation
+({forward}`OnePoint.evalFundamentalClass_firstChernClass_twistCore`). The section $`z^k`
+({name}`OnePoint.monomialSection` with arguments $`k` and $`k`) has a single zero, at $`0`, where it
+is the $`k`-th power of the affine coordinate, and is $`1` at $`\infty` in the inverted frame; so
+the zero count of
+{name}`TauCeti.evalFundamentalClass_firstChernClass_eq_sum_of_eventuallyEq_pow_mul` gives $`k`.
 
-In particular `𝒪(1)` has first Chern number `1`. This is the degree with which a bundle
-identified with `𝒪(1)`, such as the normal bundle of a line of the complex projective plane,
-enters the Riemann–Roch formula and the zero count of Cauchy–Riemann operators.
+In particular $`\mathcal{O}(1)` has first Chern number $`1`. This is the degree with which a bundle
+identified with $`\mathcal{O}(1)`, such as the normal bundle of a line of the complex projective
+plane, enters the Riemann–Roch formula and the zero count of Cauchy–Riemann operators.
 
 ## Main results
 
-* `OnePoint.evalFundamentalClass_firstChernClass_twistCore`: `c₁(𝒪(k))[ℙ¹] = k` for `k ≥ 0`.
+* {forward}`OnePoint.evalFundamentalClass_firstChernClass_twistCore`:
+  $`c_1(\mathcal{O}(k))[\mathbb{P}^1] = k` for $`k \ge 0`.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §16 and §29.
 -/
 
@@ -40,9 +45,9 @@ open scoped Manifold ContDiff
 
 namespace OnePoint
 
-/-- **The first Chern number of `𝒪(k)`.** For `k ≥ 0`, the first Chern class of the line bundle
-`𝒪(k)` on the Riemann sphere evaluates to `k` on its fundamental class, for the complex
-orientation. -/
+/-- *The first Chern number of $`\mathcal{O}(k)`.* For $`k \ge 0`, the first Chern class of the line
+bundle $`\mathcal{O}(k)` on the Riemann sphere evaluates to {lean}`k` on its fundamental class, for
+the complex orientation. -/
 theorem evalFundamentalClass_firstChernClass_twistCore (k : ℕ) :
     ((TauCeti.complexHomologicalOrientation (OnePoint ℂ)).evalFundamentalClass
       Complex.finrank_real_complex (ModuleCat.of ℤ (ULift.{0} ℤ)) (ContinuousMap.id _)

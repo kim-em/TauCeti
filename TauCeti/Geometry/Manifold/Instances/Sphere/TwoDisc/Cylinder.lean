@@ -12,13 +12,15 @@ import TauCeti.Geometry.Diffeomorphism.Sphere.Homogeneity
 import TauCeti.Geometry.Manifold.Orientation.Sphere.Basic
 import TauCeti.Geometry.Sphere.Connected
 
+set_option doc.verso true
+
 /-!
 # The complement of two supplied smooth discs in a sphere
 
-The complement of the radius-`1/2` closed discs supplied by two smooth embeddings of the
-open unit `(m + 1)`-ball with disjoint images is diffeomorphic to the unit `m`-sphere times
-`(0,1)`.
-Near the removed discs, for collar times below some `η ≤ 1/8`, the construction retains both
+The complement of the radius-$`1/2` closed discs supplied by two smooth embeddings of the
+open unit $`(m + 1)`-ball with disjoint images is diffeomorphic to the unit $`m`-sphere times
+$`(0,1)`.
+Near the removed discs, for collar times below some $`\eta \le 1/8`, the construction retains both
 original radial collar coordinates with independently chosen angular diffeomorphisms and one
 common positive linear speed. No orientation condition on the supplied embeddings is required.
 
@@ -197,10 +199,10 @@ private theorem normalization_collar
 
 
 omit v R Φ in
-/-- The complement of two disjoint supplied smooth discs in the unit `(m + 1)`-sphere is a cylinder.
-Both original radial collars have linear time coordinates with the same positive speed near
-the removed discs, for collar times below some `η ≤ 1/8`. The two angular frames are constructed
-without imposing an orientation condition on the discs. -/
+/-- The complement of two disjoint supplied smooth discs in the unit $`(m + 1)`-sphere is a
+cylinder. Both original radial collars have linear time coordinates with the same positive speed
+near the removed discs, for collar times below some $`\eta \le 1/8`. The two angular frames are
+constructed without imposing an orientation condition on the discs. -/
 theorem exists_diffeomorph_twoDiscComplementOpens_prodIooOpens
     (hfd : Pairwise (Disjoint on fun i ↦ range (f i))) :
     ∃ θ : Fin 2 → (sphere (0 : EuclideanSpace ℝ (Fin (m + 1))) 1) ≃ₘ^∞⟮𝓡 m, 𝓡 m⟯ (sphere (0 :

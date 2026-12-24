@@ -8,21 +8,25 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Globalizing a function read in a partial diffeomorphism
 
-Let `φ : M ⊇ U → V` be a smooth partial diffeomorphism onto an open subset of a finite-dimensional
-real normed space `V`, such as a chart, and let `f : G → M → F` be a `C^k` family of functions on
-`M` depending on a parameter in a normed space `G`. Read in `φ`, the family `(t, y) ↦ f t (φ⁻¹ y)`
-is only defined on the target of `φ`. Multiplying it by a cutoff equal to one near a compact subset
-`K` of the target gives a `C^k` family on all of `V` which agrees with it near every point of `K`,
-for all parameters, and keeps every period of `f` in the parameter
-(`PartialDiffeomorph.exists_contDiff_eventuallyEq_comp_symm`). For instance a time-periodic
-Hamiltonian on a manifold, read in a chart, becomes a time-periodic Hamiltonian on the model
-vector space with the same Hamiltonian dynamics near `K`. The converse transplant, from a compactly
+Let $`\varphi : M \supseteq U \to V` be a smooth partial diffeomorphism onto an open subset of a
+finite-dimensional real normed space $`V`, such as a chart, and let $`f : G \to M \to F` be a $`C^k`
+family of functions on $`M` depending on a parameter in a normed space $`G`. Read in $`\varphi`, the
+family $`(t, y) \mapsto f(t, \varphi^{-1}(y))` is only defined on the target of $`\varphi`.
+Multiplying it by a cutoff equal to one near a compact subset $`K` of the target gives a $`C^k`
+family on all of $`V` which agrees with it near every point of $`K`, for all parameters, and keeps
+every period of $`f` in the parameter
+({forward}`PartialDiffeomorph.exists_contDiff_eventuallyEq_comp_symm`). For instance a time-periodic
+Hamiltonian on a manifold, read in a chart, becomes a time-periodic Hamiltonian on the model vector
+space with the same Hamiltonian dynamics near $`K`. The converse transplant, from a compactly
 supported function on the model space to one on the manifold, is
-`TauCeti.Manifold.exists_contMDiff_comp_extChartAt_symm_eq`.
+{name (scope := "TauCeti.Geometry.Manifold.ContMDiff.ChartCutoff")}`TauCeti.Manifold.exists_contMDiff_comp_extChartAt_symm_eq`.
 -/
 
 public section
@@ -37,12 +41,12 @@ variable {E H M V G F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topol
   [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup G]
   [NormedSpace ℝ G] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Globalizing a family of functions read in a partial diffeomorphism.** Let `φ` be a `C^m`
-partial diffeomorphism from `M` onto an open subset of `V`, let `f : G → M → F` be `C^k` on
-`G × M` for some `k ≤ m`, and let `K` be a compact subset of the target of `φ`. Then there is a
-family `g : G → V → F`, `C^k` on `G × V`, which agrees with the family read in `φ`,
-`y ↦ f t (φ⁻¹ y)`, near every point of `K`, for all parameters `t`, and which keeps every period
-of `f`. -/
+/-- *Globalizing a family of functions read in a partial diffeomorphism.* Let {lean}`φ` be a $`C^m`
+partial diffeomorphism from {lean}`M` onto an open subset of {lean}`V`, let $`f : G \to M \to F` be
+$`C^k` on $`G \times M` for some $`k \le m`, and let {lean}`K` be a compact subset of the target of
+{lean}`φ`. Then there is a family $`g : G \to V \to F`, $`C^k` on $`G \times V`, which agrees with
+the family read in {lean}`φ`, $`y \mapsto f(t, \varphi^{-1}(y))`, near every point of {lean}`K`, for
+all parameters $`t`, and which keeps every period of {lean}`f`. -/
 theorem exists_contDiff_eventuallyEq_comp_symm {m : WithTop ℕ∞} {k : ℕ∞}
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V m) (hkm : (k : WithTop ℕ∞) ≤ m) {f : G → M → F}
     (hf : ContMDiff (𝓘(ℝ, G).prod I) 𝓘(ℝ, F) k (uncurry f)) {K : Set V} (hK : IsCompact K)

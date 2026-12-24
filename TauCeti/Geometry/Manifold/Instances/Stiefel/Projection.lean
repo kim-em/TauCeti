@@ -13,44 +13,53 @@ import TauCeti.Geometry.Manifold.Instances.Stiefel.Homogeneous
 import TauCeti.Topology.FiberBundle.Empty
 import TauCeti.Topology.Grassmannian.StiefelFibration.ForgetLast
 import TauCeti.Topology.Grassmannian.StiefelFibration.Unitary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projection from a Stiefel manifold to the unit sphere
 
-Projecting an orthonormal `(k + 1)`-frame `(p, u₁, …, u_k)` of a real inner product space `E` to
-its first vector `p` gives the map `stiefelProj E (k + 1) 0 : V_{k+1}(E) → S(E)` onto the unit
-sphere. Its fibre over `p` is the image of `TauCeti.stiefelFrameIncl p k`, so `V_k(p^⊥)` is
-homeomorphic to the fibre (`TauCeti.stiefelFrameHomeomorph`), without any dimension assumption on
-`E`. For `k = 0`, orthonormal `1`-frames are unit vectors (`TauCeti.stiefelOneHomeomorphSphere`).
+Projecting an orthonormal $`(k + 1)`-frame $`(p, u_1, \ldots, u_k)` of a real inner product space
+$`E` to its first vector $`p` gives the map
+$`\operatorname{stiefelProj}(E, k + 1, 0) : V_{k+1}(E) \to S(E)` onto the unit sphere. Its fibre
+over $`p` is the image of {name}`TauCeti.stiefelFrameIncl` applied to $`p` and $`k`, so
+$`V_k(p^\perp)` is homeomorphic to the fibre ({name}`TauCeti.stiefelFrameHomeomorph`), without any
+dimension assumption on $`E`. For $`k = 0`, orthonormal $`1`-frames are unit vectors
+({forward}`TauCeti.stiefelOneHomeomorphSphere`).
 
-When `E` has finite dimension `n + 1`, this projection is locally trivial with fibre the Stiefel
-manifold `V_k(ℝⁿ)` (`TauCeti.exists_trivialization_stiefelProj_zero`): in orthonormal coordinates
-it is the `O(1 + n)`-equivariant map `V_{k+1}(ℝ^{1+n}) → Sⁿ`, which is locally trivialized by the
-Gram–Schmidt local sections of `O(1 + n) → Sⁿ` (`TauCeti.exists_trivialization_unitaryFrameMap`,
-`TauCeti.equivariantLocalSectionTrivialization`). For `n < k`, both total space and model fibre are
-empty and `Bundle.Trivialization.ofIsEmpty` applies. Consequently:
+When $`E` has finite dimension $`n + 1`, this projection is locally trivial with fibre the Stiefel
+manifold $`V_k(\mathbb{R}^n)` ({forward}`TauCeti.exists_trivialization_stiefelProj_zero`): in
+orthonormal coordinates it is the $`O(1 + n)`-equivariant map $`V_{k+1}(\mathbb{R}^{1+n}) \to S^n`,
+which is locally trivialized by the Gram–Schmidt local sections of $`O(1 + n) \to S^n`
+({name}`TauCeti.exists_trivialization_unitaryFrameMap`,
+{name}`TauCeti.equivariantLocalSectionTrivialization`). For $`n < k`, both total space and model
+fibre are empty and {name}`Bundle.Trivialization.ofIsEmpty` applies. Consequently:
 
-* in every finite dimension, `V_{k+1}(E) → S(E)` is a Serre fibration
-  (`TauCeti.TopCat.mem_serreFibrations_stiefelProj_zero`) and a Hurewicz fibration
-  (`TauCeti.isHurewiczFibration_stiefelProj_zero`);
-* `V_k(E)` is `(finrank ℝ E - k - 1)`-connected (`TauCeti.subsingleton_homotopyGroup_stiefel`), and
-  when `finrank ℝ E = n + 1` and `k ≤ n`, the projection `V_{k+1}(E) → Sⁿ` is `(n - k)`-connected
-  (`TauCeti.isNConnected_stiefelProj_zero`).
+* in every finite dimension, $`V_{k+1}(E) \to S(E)` is a Serre fibration
+  ({forward}`TauCeti.TopCat.mem_serreFibrations_stiefelProj_zero`) and a Hurewicz fibration
+  ({forward}`TauCeti.isHurewiczFibration_stiefelProj_zero`);
+* $`V_k(E)` is $`(\operatorname{finrank}(\mathbb{R}, E) - k - 1)`-connected
+  ({forward}`TauCeti.subsingleton_homotopyGroup_stiefel`), and when
+  $`\operatorname{finrank}(\mathbb{R}, E) = n + 1` and $`k \le n`, the projection
+  $`V_{k+1}(E) \to S^n` is $`(n - k)`-connected ({forward}`TauCeti.isNConnected_stiefelProj_zero`).
 
 ## Main declarations
 
-* `TauCeti.stiefelOneHomeomorphSphere`: `V₁(E) ≃ₜ S(E)`.
-* `TauCeti.exists_trivialization_stiefelProj_zero`: local triviality of `V_{k+1}(E) → S(E)` with
-  fibre `V_k(ℝⁿ)` when `finrank ℝ E = n + 1`.
-* `TauCeti.TopCat.mem_serreFibrations_stiefelProj_zero`,
-  `TauCeti.isHurewiczFibration_stiefelProj_zero`: Serre and Hurewicz fibration properties.
-* `TauCeti.subsingleton_homotopyGroup_stiefel`, `TauCeti.pathConnectedSpace_stiefel`,
-  `TauCeti.isNConnected_stiefelProj_zero`: connectivity of `V_k(E)` and of `V_{k+1}(E) → Sⁿ`.
+* {forward}`TauCeti.stiefelOneHomeomorphSphere`: $`V_1(E)` is homeomorphic to $`S(E)`.
+* {forward}`TauCeti.exists_trivialization_stiefelProj_zero`: local triviality of
+  $`V_{k+1}(E) \to S(E)` with fibre $`V_k(\mathbb{R}^n)` when
+  $`\operatorname{finrank}(\mathbb{R}, E) = n + 1`.
+* {forward}`TauCeti.TopCat.mem_serreFibrations_stiefelProj_zero`,
+  {forward}`TauCeti.isHurewiczFibration_stiefelProj_zero`: Serre and Hurewicz fibration properties.
+* {forward}`TauCeti.subsingleton_homotopyGroup_stiefel`,
+  {forward}`TauCeti.pathConnectedSpace_stiefel`, {forward}`TauCeti.isNConnected_stiefelProj_zero`:
+  connectivity of $`V_k(E)` and of $`V_{k+1}(E) \to S^n`.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §§7.7 and 25.6.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2 and Example 4.53.
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §§7.7 and 25.6.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2 and Example 4.53.
 -/
 
 public section
@@ -68,7 +77,8 @@ section OneFrame
 
 variable (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- An orthonormal `1`-frame of `E` is the same as a point of the unit sphere of `E`. -/
+/-- An orthonormal $`1`-frame of {lean}`E` is the same as a point of the unit sphere of {lean}`E`.
+-/
 def stiefelOneHomeomorphSphere : stiefel E 1 ≃ₜ sphere (0 : E) 1 where
   toFun := stiefelProj E 1 0
   invFun p := ⟨fun _ ↦ (p : E), mem_stiefel_iff.2 <| orthonormal_iff_ite.2 fun i j ↦ by
@@ -108,7 +118,7 @@ end OneFrame
 
 section LocallyTrivial
 
-/-- Keeping only the first vector of an orthonormal `(k + 1)`-frame of `ℝ^N`. -/
+/-- Keeping only the first vector of an orthonormal $`(k + 1)`-frame of $`\mathbb{R}^N`. -/
 private def firstOrthonormalFrame {k N : ℕ} (f : finiteOrthonormalFrame ℝ (k + 1) N) :
     finiteOrthonormalFrame ℝ 1 N :=
   ⟨fun _ ↦ f.val 0, f.property.comp _ fun _ _ _ ↦ Subsingleton.elim _ _⟩
@@ -136,7 +146,8 @@ private theorem firstOrthonormalFrame_standard {k n : ℕ} (hk : k + 1 ≤ 1 + n
   -- Both `Fin.castLE` maps send `0` to `0 : Fin (1 + n)`.
   exact congrArg (fun j : Fin (1 + n) ↦ Pi.single j (1 : ℝ)) (Fin.ext rfl)
 
-/-- Local triviality of `stiefelProj` on the coordinate model `EuclideanSpace ℝ (Fin (1 + n))`. -/
+/-- Local triviality of {name}`stiefelProj` on the coordinate model
+{lean}`EuclideanSpace ℝ (Fin (1 + n))`. -/
 private theorem exists_trivialization_stiefelProj_euclidean (n k : ℕ)
     (q : sphere (0 : EuclideanSpace ℝ (Fin (1 + n))) 1) :
     ∃ e : Trivialization (stiefel (EuclideanSpace ℝ (Fin n)) k)
@@ -197,9 +208,9 @@ private theorem exists_trivialization_stiefelProj_euclidean (n k : ℕ)
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **The Stiefel sphere projection is locally trivial.** If `E` has dimension `n + 1`, every point
-of the unit sphere of `E` lies in the base set of a chart of
-`stiefelProj E (k + 1) 0 : V_{k+1}(E) → S(E)` with fibre `V_k(ℝⁿ)`. -/
+/-- *The Stiefel sphere projection is locally trivial.* If {lean}`E` has dimension $`n + 1`, every
+point of the unit sphere of {lean}`E` lies in the base set of a chart of
+$`\operatorname{stiefelProj}(E, k + 1, 0) : V_{k+1}(E) \to S(E)` with fibre $`V_k(\mathbb{R}^n)`. -/
 theorem exists_trivialization_stiefelProj_zero {n : ℕ} (hE : finrank ℝ E = n + 1) (k : ℕ)
     (p : sphere (0 : E) 1) :
     ∃ e : Trivialization (stiefel (EuclideanSpace ℝ (Fin n)) k) (stiefelProj E (k + 1) 0),
@@ -220,7 +231,7 @@ theorem exists_trivialization_stiefelProj_zero {n : ℕ} (hE : finrank ℝ E = n
   simpa [Trivialization.homeomorphComp, Trivialization.compHomeomorph] using he₀
 
 variable (E) in
-/-- **The Stiefel sphere projection is a Serre fibration** in every finite dimension. -/
+/-- *The Stiefel sphere projection is a Serre fibration* in every finite dimension. -/
 theorem TopCat.mem_serreFibrations_stiefelProj_zero [FiniteDimensional ℝ E] (k : ℕ) :
     TopCat.serreFibrations
       (_root_.TopCat.ofHom ⟨stiefelProj E (k + 1) 0, continuous_stiefelProj 0⟩ :
@@ -232,7 +243,7 @@ theorem TopCat.mem_serreFibrations_stiefelProj_zero [FiniteDimensional ℝ E] (k
       (exists_trivialization_stiefelProj_zero (Nat.sub_add_cancel hpos).symm k)
 
 variable (E) in
-/-- **The Stiefel sphere projection is a Hurewicz fibration** in every finite dimension. -/
+/-- *The Stiefel sphere projection is a Hurewicz fibration* in every finite dimension. -/
 theorem isHurewiczFibration_stiefelProj_zero.{v} [FiniteDimensional ℝ E] (k : ℕ) :
     IsHurewiczFibration.{v} (stiefelProj E (k + 1) 0) := by
   rcases eq_zero_or_pos (finrank ℝ E) with h0 | hpos
@@ -249,9 +260,10 @@ section Connectivity
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- **Connectivity of Stiefel manifolds.** For a finite-dimensional real inner product space `E`,
-the Stiefel manifold `V_k(E)` is `(finrank ℝ E - k - 1)`-connected: its homotopy group indexed by
-a finite type `M` is trivial whenever `Nat.card M + k < finrank ℝ E`. -/
+/-- *Connectivity of Stiefel manifolds.* For a finite-dimensional real inner product space
+{lean}`E`, the Stiefel manifold $`V_k(E)` is {lean}`(finrank ℝ E - k - 1)`-connected: its homotopy
+group indexed by a finite type {lean}`M` is trivial whenever {lean}`Nat.card M + k < finrank ℝ E`.
+-/
 theorem subsingleton_homotopyGroup_stiefel [FiniteDimensional ℝ E] {M : Type*} {k : ℕ}
     (h : Nat.card M + k < finrank ℝ E) (v : stiefel E k) :
     Subsingleton (HomotopyGroup M (stiefel E k) v) := by
@@ -261,16 +273,16 @@ theorem subsingleton_homotopyGroup_stiefel [FiniteDimensional ℝ E] {M : Type*}
   have := finiteOrthonormalFrame.subsingleton_homotopyGroup_real h (φ v)
   exact (HomotopyGroup.homeomorphEquiv φ v).subsingleton
 
-/-- For `k < finrank ℝ E`, the Stiefel manifold `V_k(E)` is path-connected. -/
+/-- For {lean}`k < finrank ℝ E`, the Stiefel manifold $`V_k(E)` is path-connected. -/
 theorem pathConnectedSpace_stiefel [FiniteDimensional ℝ E] {k : ℕ} (h : k < finrank ℝ E) :
     PathConnectedSpace (stiefel E k) := by
   obtain ⟨v, hv⟩ := (nonempty_stiefel (E := E) (k := k)).2 h.le
   exact (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero (N := Fin 0) ⟨v, hv⟩).2
     (subsingleton_homotopyGroup_stiefel (by simpa using h) ⟨v, hv⟩)
 
-/-- **Connectivity of the Stiefel sphere projection.** When `finrank ℝ E = n + 1` and `k ≤ n`,
-the projection `V_{k+1}(E) → Sⁿ` to the first vector is `(n - k)`-connected: its fibres `V_k(p^⊥)`
-are nonempty and `(n - k - 1)`-connected. -/
+/-- *Connectivity of the Stiefel sphere projection.* When {lean}`finrank ℝ E = n + 1` and
+$`k \le n`, the projection $`V_{k+1}(E) \to S^n` to the first vector is $`(n - k)`-connected: its
+fibres $`V_k(p^\perp)` are nonempty and $`(n - k - 1)`-connected. -/
 theorem isNConnected_stiefelProj_zero {n k : ℕ} (hE : finrank ℝ E = n + 1) (hk : k ≤ n) :
     (⟨stiefelProj E (k + 1) 0, continuous_stiefelProj 0⟩ :
       C(stiefel E (k + 1), sphere (0 : E) 1)).IsNConnected (n - k) := by

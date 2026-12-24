@@ -10,36 +10,41 @@ public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import TauCeti.Analysis.Normed.Module.Ball.Opens
 public import TauCeti.Geometry.Manifold.Instances.AddCircle
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The argument of a nonzero complex number, modulo `2π`, is smooth
+# The argument of a nonzero complex number, modulo $`2\pi`, is smooth
 
-Mathlib's argument `Complex.arg` takes values in `(-π, π]` and jumps along the negative real
-axis. Its class `[arg z]` in the circle `AddCircle (2π)`, which carries the smooth structure whose
-charts are local real lifts (`AddCircle.instIsManifold`), has no jump: this file shows that
-`z ↦ [arg z]` is `C^n` at every `z ≠ 0`, for every smoothness exponent `n`
-(`Complex.contMDiffAt_coe_arg`). On the slit plane this is the smoothness of `arg`
-(`Complex.contDiffAt_arg`). Near a point `z` of the negative real axis, `-z` lies in the slit plane
-and `[arg w] = [arg (-w)] + π` for every `w ≠ 0` (`Complex.arg_neg_coe_angle`), which is smooth near
-`z`.
+Mathlib's argument {name}`Complex.arg` takes values in $`(-\pi, \pi]` and jumps along the negative
+real axis. Its class $`[\arg z]` in the circle $`\operatorname{AddCircle}(2\pi)`, which carries the
+smooth structure whose charts are local real lifts ({name}`AddCircle.instIsManifold`), has no jump:
+this file shows that $`z \mapsto [\arg z]` is $`C^n` at every $`z \ne 0`, for every smoothness
+exponent $`n` ({forward}`Complex.contMDiffAt_coe_arg`). On the slit plane this is the smoothness of
+$`\arg` ({name}`Complex.contDiffAt_arg`). Near a point $`z` of the negative real axis, $`-z` lies in
+the slit plane and $`[\arg w] = [\arg (-w)] + \pi` for every $`w \ne 0`
+({name}`Complex.arg_neg_coe_angle`), which is smooth near $`z`.
 
-The class `[arg z]` is characterized by the polar form of `z`: for `z ≠ 0`, `[arg z] = [t]` exactly
-when `z = r (cos t + i sin t)` for some `r > 0` (`Complex.coe_arg_eq_coe_iff`).
+The class $`[\arg z]` is characterized by the polar form of $`z`: for $`z \ne 0`, $`[\arg z] = [t]`
+exactly when $`z = r(\cos t + i \sin t)` for some $`r > 0` ({forward}`Complex.coe_arg_eq_coe_iff`).
 
-Read through the coordinates `ℂ ≅ ℝ²`, this is the smooth angle function of the nonzero vectors of
-the plane (`Complex.puncturedPlaneAngle`). For instance, the angle of a nowhere vanishing vector
-field on a manifold is a smooth map into the circle.
+Read through the coordinates $`\mathbb{C} \cong \mathbb{R}^2`, this is the smooth angle function of
+the nonzero vectors of the plane ({forward}`Complex.puncturedPlaneAngle`). For instance, the angle
+of a nowhere vanishing vector field on a manifold is a smooth map into the circle.
 
 ## Main definitions
 
-* `Complex.puncturedPlaneAngle`: the angle `(v₁, v₂) ↦ [arg (v₁ + v₂ i)]` of a nonzero vector of
-  the plane, a `C^n` map from the punctured plane to `AddCircle (2π)`.
+* {forward}`Complex.puncturedPlaneAngle`: the angle $`(v_1, v_2) \mapsto [\arg(v_1 + v_2 i)]` of a
+  nonzero vector of the plane, a $`C^n` map from the punctured plane to
+  $`\operatorname{AddCircle}(2\pi)`.
 
 ## Main results
 
-* `Complex.coe_arg_eq_coe_iff`: `[arg z] = [t]` exactly when `z` is a positive multiple of
-  `cos t + i sin t`.
-* `Complex.contMDiffAt_coe_arg`: `z ↦ [arg z] ∈ AddCircle (2π)` is `C^n` at every `z ≠ 0`.
+* {forward}`Complex.coe_arg_eq_coe_iff`: $`[\arg z] = [t]` exactly when $`z` is a positive multiple
+  of $`\cos t + i \sin t`.
+* {forward}`Complex.contMDiffAt_coe_arg`: $`z \mapsto [\arg z] \in \operatorname{AddCircle}(2\pi)`
+  is $`C^n` at every $`z \ne 0`.
 -/
 
 public section
@@ -49,11 +54,11 @@ open scoped Manifold ContDiff
 
 namespace Complex
 
-/-- The circle `AddCircle (2π)` of angles has positive length. -/
+/-- The circle $`\operatorname{AddCircle}(2\pi)` of angles has positive length. -/
 local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- **The class of the argument is that of the polar angle.** A nonzero complex number `z` has
-argument `t` modulo `2π` exactly when `z = r (cos t + i sin t)` for some `r > 0`. -/
+/-- *The class of the argument is that of the polar angle.* A nonzero complex number {lean}`z` has
+argument {lean}`t` modulo $`2\pi` exactly when $`z = r(\cos t + i \sin t)` for some $`r > 0`. -/
 theorem coe_arg_eq_coe_iff {z : ℂ} (hz : z ≠ 0) {t : ℝ} :
     ((arg z : ℝ) : AddCircle (2 * π)) = t ↔ ∃ r : ℝ, 0 < r ∧ z = r * (cos t + sin t * I) := by
   constructor
@@ -72,9 +77,9 @@ theorem coe_arg_eq_coe_iff {z : ℂ} (hz : z ≠ 0) {t : ℝ} :
     -- `Real.Angle` is by definition `AddCircle (2 * π)`, with the same quotient map from `ℝ`.
     exact h
 
-/-- **The argument modulo `2π` is smooth away from the origin.** The class `[arg z]` of the
-argument in the circle `AddCircle (2π)` is a `C^n` function of `z` at every `z ≠ 0`, for every
-`n`, although `arg` itself jumps along the negative real axis. -/
+/-- *The argument modulo $`2\pi` is smooth away from the origin.* The class {lean}`[arg z]` of the
+argument in the circle $`\operatorname{AddCircle}(2\pi)` is a $`C^n` function of {lean}`z` at every
+$`z \ne 0`, for every {lean}`n`, although {name}`arg` itself jumps along the negative real axis. -/
 theorem contMDiffAt_coe_arg {z : ℂ} (hz : z ≠ 0) {n : ℕ∞ω} :
     ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ) n (fun w : ℂ ↦ ((arg w : ℝ) : AddCircle (2 * π))) z := by
   have hcoe := AddCircle.contMDiff_coe (2 * π) n
@@ -91,8 +96,8 @@ theorem contMDiffAt_coe_arg {z : ℂ} (hz : z ≠ 0) {n : ℕ∞ω} :
     arg_neg_coe_angle (neg_ne_zero.2 hw)
   rw [Function.comp_apply, ← h, neg_neg]
 
-/-- **The angle of a nonzero vector of the plane**: the `C^n` map sending `(v₁, v₂) ≠ 0` to the
-argument of `v₁ + v₂ i` modulo `2π`, for every `n`. -/
+/-- *The angle of a nonzero vector of the plane*: the $`C^n` map sending $`(v_1, v_2) \ne 0` to the
+argument of $`v_1 + v_2 i` modulo $`2\pi`, for every {lean}`n`. -/
 noncomputable def puncturedPlaneAngle {n : ℕ∞ω} :
     C^n⟮𝓘(ℝ, ℝ × ℝ), TauCeti.puncturedSpace (ℝ × ℝ); 𝓘(ℝ), AddCircle (2 * π)⟯ :=
   ⟨fun v ↦ (arg (equivRealProdCLM.symm (v : ℝ × ℝ)) : AddCircle (2 * π)), fun v ↦
@@ -100,7 +105,7 @@ noncomputable def puncturedPlaneAngle {n : ℕ∞ω} :
       (TauCeti.mem_puncturedSpace.1 v.property))).comp _
         equivRealProdCLM.symm.contDiff.contMDiff.contMDiffAt⟩
 
-/-- The angle of a nonzero vector `(v₁, v₂)` of the plane is the argument of `v₁ + v₂ i`. -/
+/-- The angle of a nonzero vector $`(v_1, v_2)` of the plane is the argument of $`v_1 + v_2 i`. -/
 theorem puncturedPlaneAngle_apply {n : ℕ∞ω} (v : TauCeti.puncturedSpace (ℝ × ℝ)) :
     puncturedPlaneAngle (n := n) v =
       (arg ((v : ℝ × ℝ).1 + (v : ℝ × ℝ).2 * I) : AddCircle (2 * π)) := by

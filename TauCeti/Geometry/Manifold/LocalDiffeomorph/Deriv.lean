@@ -8,15 +8,19 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local diffeomorphisms of the scalar field
 
-A `C^n` function `g : 𝕂 → 𝕂`, `1 ≤ n`, whose derivative vanishes nowhere is a `C^n` local
-diffeomorphism of `𝕂` (`TauCeti.isLocalDiffeomorph_of_deriv_ne_zero`): its differential at each
-point is multiplication by the nonzero number `deriv g x`, so the inverse function theorem for
-manifolds (`TauCeti.isLocalDiffeomorph_of_mfderiv_eq`) applies. The logistic sigmoid, a
-diffeomorphism of `ℝ` onto `(0, 1)`, is an example.
+A $`C^n` function $`g : \mathbb{K} \to \mathbb{K}`, $`1 \le n`, whose derivative vanishes nowhere is
+a $`C^n` local diffeomorphism of $`\mathbb{K}`
+({forward}`TauCeti.isLocalDiffeomorph_of_deriv_ne_zero`): its differential at each point is
+multiplication by the nonzero number $`\operatorname{deriv}(g, x)`, so the inverse function theorem
+for manifolds ({name}`TauCeti.isLocalDiffeomorph_of_mfderiv_eq`) applies. The logistic sigmoid, a
+diffeomorphism of $`\mathbb{R}` onto $`(0, 1)`, is an example.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace TauCeti
 
 variable {𝕂 : Type*} [RCLike 𝕂] {n : WithTop ℕ∞}
 
-/-- **The inverse function theorem in one variable**: a `C^n` function `𝕂 → 𝕂`, `1 ≤ n`, whose
-derivative vanishes nowhere is a `C^n` local diffeomorphism. -/
+/-- *The inverse function theorem in one variable*: a $`C^n` function $`\mathbb{K} \to \mathbb{K}`,
+$`1 \le n`, whose derivative vanishes nowhere is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_of_deriv_ne_zero {g : 𝕂 → 𝕂} (hg : ContDiff 𝕂 n g) (hn : 1 ≤ n)
     (hg' : ∀ x, deriv g x ≠ 0) : IsLocalDiffeomorph 𝓘(𝕂) 𝓘(𝕂) n g := by
   refine isLocalDiffeomorph_of_mfderiv_eq hg.contMDiff hn fun y =>
@@ -43,8 +47,8 @@ theorem isLocalDiffeomorph_of_deriv_ne_zero {g : 𝕂 → 𝕂} (hg : ContDiff �
       Units.val_mk0, fderiv_apply_one_eq_deriv]
   exact key
 
-/-- The logistic sigmoid `x ↦ 1 / (1 + exp (-x))` is a `C^n` local diffeomorphism of `ℝ` for every
-`n ≥ 1`. -/
+/-- The logistic sigmoid $`x \mapsto 1 / (1 + \exp (-x))` is a $`C^n` local diffeomorphism of
+$`\mathbb{R}` for every $`n \ge 1`. -/
 theorem isLocalDiffeomorph_sigmoid (hn : 1 ≤ n) :
     IsLocalDiffeomorph 𝓘(ℝ) 𝓘(ℝ) n Real.sigmoid := by
   refine isLocalDiffeomorph_of_deriv_ne_zero (contDiff_sigmoid.of_le le_top) hn fun x => ?_

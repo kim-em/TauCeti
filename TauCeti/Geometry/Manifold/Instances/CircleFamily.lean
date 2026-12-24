@@ -10,25 +10,29 @@ public import TauCeti.Geometry.Manifold.Instances.AddCircle
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
 public import TauCeti.Topology.Covering.Homeomorph
 public import TauCeti.Topology.Covering.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth family of circles of positive period
 
-`TauCeti.CircleFamily` is the dependent total space of the circles `AddCircle p`, for `p > 0`.
-Its normalization sends `(p, x)` to `(p, D_(p,1) x)`, where `D` is the usual rescaling of
-additive circles. We transport the topology and smooth structure from the product of the
-positive real axis and the unit-period circle through this explicit equivalence.
+{forward}`TauCeti.CircleFamily` is the dependent total space of the circles
+{forward_lean (ns := TauCeti)}`AddCircle (p : ℝ)`, for $`p > 0`. Its normalization sends $`(p, x)`
+to $`(p, D_{p,1} x)`, where $`D` is the usual rescaling of additive circles. We transport the
+topology and smooth structure from the product of the positive real axis and the unit-period circle
+through this explicit equivalence.
 
 The fixed-period circles embed smoothly with their existing smooth structures, and each has a
 smooth retraction from the total family. These maps identify each original circle with the
-subspace fiber of the period projection. The real representative map sends `(p, t)` to
-`(p, [t]_p)`; in normalized coordinates its angle is `[t/p]_1`. Two real representatives have the
-same image exactly when they differ by a deck translation `(p, t) ↦ (p, t + k p)`.
+subspace fiber of the period projection. The real representative map sends $`(p, t)` to
+$`(p, [t]_p)`; in normalized coordinates its angle is $`[t/p]_1`. Two real representatives have the
+same image exactly when they differ by a deck translation $`(p, t) \mapsto (p, t + k p)`.
 
 The representative map is a covering and a local diffeomorphism, jointly in period and time.
 The total space is Hausdorff and second countable. No behavior at period zero is asserted.
-The construction uses the rescaling `AddCircle.diffeomorphAddCircle` and the transport API
-`Homeomorph.pullbackDiffeomorph`.
+The construction uses the rescaling {name}`AddCircle.diffeomorphAddCircle` and the transport API
+{name}`Homeomorph.pullbackDiffeomorph`.
 -/
 
 public section
@@ -220,7 +224,7 @@ def representative (z : PositivePeriod × ℝ) : CircleFamily := mk z.1 (z.2 : A
 @[simp]
 theorem period_representative (z : PositivePeriod × ℝ) : (representative z).period = z.1 := (rfl)
 
-/-- The representative's normalized angle is the class of `t/p` in the unit circle. -/
+/-- The representative's normalized angle is the class of $`t/p` in the unit circle. -/
 @[simp]
 theorem normalization_representative (n : ℕ∞ω) (z : PositivePeriod × ℝ) :
     normalization n (representative z) = (z.1, ((z.2 / (z.1 : ℝ) : ℝ) : AddCircle (1 : ℝ))) := by
@@ -233,14 +237,14 @@ theorem representative_surjective : Function.Surjective representative := by
   obtain ⟨t, ht⟩ := QuotientAddGroup.mk_surjective z.point
   exact ⟨(z.period, t), by simp [representative, ht]⟩
 
-/-- The real representative map is invariant under the deck translations `t ↦ t + k p`. -/
+/-- The real representative map is invariant under the deck translations $`t \mapsto t + k p`. -/
 @[simp]
 theorem representative_add_intCast_mul (p : PositivePeriod) (t : ℝ) (k : ℤ) :
     representative (p, t + k * (p : ℝ)) = representative (p, t) := by
   simp [representative, ← zsmul_eq_mul]
 
 /-- Two real representatives have the same image in the circle family exactly when they differ
-by a deck translation `(p, t) ↦ (p, t + k p)`. -/
+by a deck translation $`(p, t) \mapsto (p, t + k p)`. -/
 theorem representative_eq_representative_iff {z w : PositivePeriod × ℝ} :
     representative z = representative w ↔ ∃ k : ℤ, w = (z.1, z.2 + k * (z.1 : ℝ)) := by
   constructor

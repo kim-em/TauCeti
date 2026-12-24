@@ -15,6 +15,9 @@ import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral curves in coordinates
@@ -28,52 +31,54 @@ the field.
 
 ## Main results
 
-* `IsMIntegralCurveOn.map_of_mfderiv_eq`: a map differentiable along an integral curve whose
-  derivative intertwines the vector fields there sends it to an integral curve of the second field.
-* `IsMIntegralCurveAt.map_of_mfderiv_eq`: the corresponding result for local integral curves.
-* `IsMIntegralCurveAt.of_comp_of_injective_mfderiv`: a differentiable curve whose image under a
-  map with injective differential is a local integral curve of a related field is itself a local
-  integral curve; `IsMIntegralCurve.of_comp_of_injective_mfderiv` is its global form.
-* `IsMIntegralCurveOn.congr`: being an integral curve on a set only depends on the values of the
-  curve on that set, and `IsMIntegralCurveOn.of_forall_mem_nhdsWithin`: it is a local property of
-  the set.
-* `IsMIntegralCurveOn.union_of_isClosed`: integral curves on two closed sets of times glue to an
-  integral curve on their union.
-* `IsMIntegralCurveOn.comp_neg`: running an integral curve of `v` on `s` backwards gives an
-  integral curve of `-v` on `-s`.
-* `isMIntegralCurve_const_iff`: a constant curve is an integral curve exactly at a zero of the
+* {forward}`IsMIntegralCurveOn.map_of_mfderiv_eq`: a map differentiable along an integral curve
+  whose derivative intertwines the vector fields there sends it to an integral curve of the second
   field.
-* `IsMIntegralCurve.comp_neg`: running an integral curve of `v` backwards gives an integral curve
-  of `-v`.
-* `TauCeti.isMIntegralCurve_congr_vectorField`: being an integral curve only depends on the values
-  of the vector field along the curve.
-* `TauCeti.isMIntegralCurveOn_iff_isIntegralCurveOn`: in a vector space, integral curves of a
-  vector field are the solutions of the autonomous differential equation it defines;
-  `TauCeti.isMIntegralCurve_iff_isIntegralCurve` is its global form.
-* `IsIntegralCurve.isMIntegralCurve_symm_comp`: a solution of `c' = V(c)` in the target of a
-  chart, differentiable in both directions, whose derivative sends the vector field `X` to `V`, is
-  carried by the inverse chart to an integral curve of `X`.
-* `IsIntegralCurve.eq_of_contDiff`: two solutions of the autonomous differential equation of a
-  continuously differentiable vector field on a vector space which agree at one time are equal.
-* `IsIntegralCurve.exists_ne_zero`: a solution of the autonomous differential equation of a vector
-  field which tends to distinct limits at `-∞` and `+∞` passes through a point where the field
-  does not vanish.
-* `IsMIntegralCurveOn.of_extChartAt_symm_of_hasDerivWithinAt`: a coordinate solution on an
+* {forward}`IsMIntegralCurveAt.map_of_mfderiv_eq`: the corresponding result for local integral
+  curves.
+* {forward}`IsMIntegralCurveAt.of_comp_of_injective_mfderiv`: a differentiable curve whose image
+  under a map with injective differential is a local integral curve of a related field is itself a
+  local integral curve; {forward}`IsMIntegralCurve.of_comp_of_injective_mfderiv` is its global form.
+* {forward}`IsMIntegralCurveOn.congr`: being an integral curve on a set only depends on the values
+  of the curve on that set, and {forward}`IsMIntegralCurveOn.of_forall_mem_nhdsWithin`: it is a
+  local property of the set.
+* {forward}`IsMIntegralCurveOn.union_of_isClosed`: integral curves on two closed sets of times glue
+  to an integral curve on their union.
+* {forward}`IsMIntegralCurveOn.comp_neg`: running an integral curve of $`v` on $`s` backwards gives
+  an integral curve of $`-v` on $`-s`.
+* {forward}`isMIntegralCurve_const_iff`: a constant curve is an integral curve exactly at a zero of
+  the field.
+* {forward}`IsMIntegralCurve.comp_neg`: running an integral curve of $`v` backwards gives an
+  integral curve of $`-v`.
+* {forward}`TauCeti.isMIntegralCurve_congr_vectorField`: being an integral curve only depends on the
+  values of the vector field along the curve.
+* {forward}`TauCeti.isMIntegralCurveOn_iff_isIntegralCurveOn`: in a vector space, integral curves of
+  a vector field are the solutions of the autonomous differential equation it defines;
+  {forward}`TauCeti.isMIntegralCurve_iff_isIntegralCurve` is its global form.
+* {forward}`IsIntegralCurve.isMIntegralCurve_symm_comp`: a solution of $`c' = V(c)` in the target of
+  a chart, differentiable in both directions, whose derivative sends the vector field $`X` to $`V`,
+  is carried by the inverse chart to an integral curve of $`X`.
+* {forward}`IsIntegralCurve.eq_of_contDiff`: two solutions of the autonomous differential equation
+  of a continuously differentiable vector field on a vector space which agree at one time are equal.
+* {forward}`IsIntegralCurve.exists_ne_zero`: a solution of the autonomous differential equation of a
+  vector field which tends to distinct limits at $`-\infty` and $`+\infty` passes through a point
+  where the field does not vanish.
+* {forward}`IsMIntegralCurveOn.of_extChartAt_symm_of_hasDerivWithinAt`: a coordinate solution on an
   arbitrary set of times, which may meet the boundary of the model, gives a manifold integral
-  curve. `IsMIntegralCurveAt.of_extChartAt_symm` is its form on a neighbourhood of a time.
-  Conversely, `HasMFDerivAt.hasDerivAt_extChartAt_comp` shows that a curve read in a fixed
+  curve. {forward}`IsMIntegralCurveAt.of_extChartAt_symm` is its form on a neighbourhood of a time.
+  Conversely, {name}`HasMFDerivAt.hasDerivAt_extChartAt_comp` shows that a curve read in a fixed
   extended chart has the coordinate expression of its velocity as velocity, so an integral curve
   solves the coordinate equation there.
-* `IsMIntegralCurveOn.eqOn_of_contDiffOn_extChartAt`: uniqueness of integral curves on an open
-  interval, with the field regular in one fixed chart only.
+* {forward}`IsMIntegralCurveOn.eqOn_of_contDiffOn_extChartAt`: uniqueness of integral curves on an
+  open interval, with the field regular in one fixed chart only.
 
 ## References
 
-* Mathlib's proof of `exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless`, whose extended-chart
-  calculation is adapted by `IsMIntegralCurveOn.of_extChartAt_symm_of_hasDerivWithinAt` in the
-  reverse direction.
-* Mathlib's `isMIntegralCurveOn_Ioo_eqOn_of_contMDiff`, whose connectedness argument is followed by
-  `IsMIntegralCurveOn.eqOn_of_contDiffOn_extChartAt`.
+* Mathlib's proof of {name}`exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless`, whose
+  extended-chart calculation is adapted by
+  {forward}`IsMIntegralCurveOn.of_extChartAt_symm_of_hasDerivWithinAt` in the reverse direction.
+* Mathlib's {name}`isMIntegralCurveOn_Ioo_eqOn_of_contMDiff`, whose connectedness argument is
+  followed by {forward}`IsMIntegralCurveOn.eqOn_of_contDiffOn_extChartAt`.
 -/
 
 public section
@@ -112,7 +117,7 @@ theorem map_of_mfderiv_eq {f : M → M'} {V : (x : M) → TangentSpace I x}
   rw [← hder]
   exact (hf t ht).hasMFDerivAt.comp_hasMFDerivWithinAt t (hγ t ht)
 
-/-- **Being an integral curve on a set is a property of the values on that set.** The values of a
+/-- *Being an integral curve on a set is a property of the values on that set.* The values of a
 curve outside its parameter set are junk, so a curve agreeing with an integral curve on the set is
 again an integral curve there. -/
 theorem congr {V : (x : M) → TangentSpace I x} {γ γ' : ℝ → M} {s : Set ℝ}
@@ -123,7 +128,7 @@ theorem congr {V : (x : M) → TangentSpace I x} {γ γ' : ℝ → M} {s : Set �
   rw [h ht]
   rfl
 
-/-- **Gluing along closed sets of times.** A curve which is an integral curve of `v` on two
+/-- *Gluing along closed sets of times.* A curve which is an integral curve of $`v` on two
 closed sets of times is an integral curve on their union. -/
 theorem union_of_isClosed {V : (x : M) → TangentSpace I x} {γ : ℝ → M} {s t : Set ℝ}
     (hs : IsMIntegralCurveOn γ V s) (ht : IsMIntegralCurveOn γ V t) (hsc : IsClosed s)
@@ -138,17 +143,17 @@ theorem union_of_isClosed {V : (x : M) → TangentSpace I x} {γ : ℝ → M} {s
       (mem_nhdsWithin.2 ⟨sᶜ, hsc.isOpen_compl, hrs, fun x hx ↦ hx.2.resolve_left hx.1⟩)
   · exact absurd hr (by simp [hrs, hrt])
 
-/-- **Being an integral curve is local in the set of times.** If every time `t` of `s` has a
-neighbourhood within `s` on which `γ` is an integral curve of `v`, then `γ` is an integral curve
-of `v` on `s`. -/
+/-- *Being an integral curve is local in the set of times.* If every time {lean}`t` of {lean}`s` has
+a neighbourhood within {lean}`s` on which {lean}`γ` is an integral curve of $`v`, then {lean}`γ` is
+an integral curve of $`v` on {lean}`s`. -/
 theorem of_forall_mem_nhdsWithin {V : (x : M) → TangentSpace I x} {γ : ℝ → M} {s : Set ℝ}
     (h : ∀ t ∈ s, ∃ u ∈ 𝓝[s] t, t ∈ u ∧ IsMIntegralCurveOn γ V u) :
     IsMIntegralCurveOn γ V s := fun t ht ↦ by
   obtain ⟨u, hu, htu, hγ⟩ := h t ht
   exact (hγ t htu).mono_of_mem_nhdsWithin hu
 
-/-- **Time reversal on a set of times.** Running an integral curve of `v` on `s` backwards gives
-an integral curve of `-v` on `-s`. -/
+/-- *Time reversal on a set of times.* Running an integral curve of $`v` on {lean}`s` backwards
+gives an integral curve of $`-v` on $`-s`. -/
 theorem comp_neg {V : (x : M) → TangentSpace I x} {γ : ℝ → M} {s : Set ℝ}
     (hγ : IsMIntegralCurveOn γ V s) : IsMIntegralCurveOn (fun t ↦ γ (-t)) (-V) (-s) := by
   convert hγ.comp_mul (-1) using 1
@@ -161,8 +166,8 @@ theorem comp_neg {V : (x : M) → TangentSpace I x} {γ : ℝ → M} {s : Set �
 
 end IsMIntegralCurveOn
 
-/-- **Constant integral curves are the zeros of the field.** The constant curve at `x` is an
-integral curve of `v` exactly when `v x = 0`. -/
+/-- *Constant integral curves are the zeros of the field.* The constant curve at {lean}`x` is an
+integral curve of {lean}`v` exactly when {lean}`v x = 0`. -/
 @[simp]
 theorem isMIntegralCurve_const_iff {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {v : (x : M) → TangentSpace I x} {x : M} :
@@ -174,8 +179,8 @@ theorem isMIntegralCurve_const_iff {M : Type*} [TopologicalSpace M] [ChartedSpac
   have h₁ : v x = ContinuousLinearMap.smulRight (1 : ℝ →L[ℝ] ℝ) (v x) 1 := by simp
   exact h₁.trans (ContinuousLinearMap.ext_iff.1 h₀ (1 : ℝ)).symm
 
-/-- **Time reversal.** Running an integral curve of `v` backwards gives an integral curve of
-`-v`. -/
+/-- *Time reversal.* Running an integral curve of {lean}`v` backwards gives an integral curve of
+$`-v`. -/
 theorem IsMIntegralCurve.comp_neg {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {v : (x : M) → TangentSpace I x} {γ : ℝ → M} (hγ : IsMIntegralCurve γ v) :
     IsMIntegralCurve (fun t ↦ γ (-t)) (-v) := by
@@ -205,11 +210,12 @@ theorem map_of_mfderiv_eq {f : M → M'} {V : (x : M) → TangentSpace I x}
   exact (hγs.mono (Set.inter_subset_left.trans Set.inter_subset_left)).map_of_mfderiv_eq
     (fun t ht ↦ hf t ht.1.2) (fun t ht ↦ hVW t ht.2)
 
-/-- **Local integral curves lift through maps with injective differential.** Let `γ` be
-differentiable near `t₀`, and let `f` have injective differential at the points of `γ` near `t₀`
-and carry the vector field `V` to `W` there. If `f ∘ γ` is a local integral curve of `W` at `t₀`,
-then `γ` is a local integral curve of `V` at `t₀`. This is the converse of `map_of_mfderiv_eq`, for
-instance for the inclusion of an immersed submanifold to which `W` is tangent. -/
+/-- *Local integral curves lift through maps with injective differential.* Let {lean}`γ` be
+differentiable near {lean}`t₀`, and let {lean}`f` have injective differential at the points of
+{lean}`γ` near {lean}`t₀` and carry the vector field {lean}`V` to {lean}`W` there. If
+$`f \circ \gamma` is a local integral curve of {lean}`W` at {lean}`t₀`, then {lean}`γ` is a local
+integral curve of {lean}`V` at {lean}`t₀`. This is the converse of {name}`map_of_mfderiv_eq`, for
+instance for the inclusion of an immersed submanifold to which {lean}`W` is tangent. -/
 theorem of_comp_of_injective_mfderiv {f : M → M'} {V : (x : M) → TangentSpace I x}
     {W : (x : M') → TangentSpace I' x} {γ : ℝ → M} {t₀ : ℝ}
     (hγ : ∀ᶠ t in 𝓝 t₀, MDifferentiableAt 𝓘(ℝ) I γ t)
@@ -232,10 +238,11 @@ theorem of_comp_of_injective_mfderiv {f : M → M'} {V : (x : M) → TangentSpac
 
 end IsMIntegralCurveAt
 
-/-- **Integral curves lift through maps with injective differential.** Let `γ` be a
-differentiable curve, and let `f` have injective differential at every point of `γ` and carry the
-vector field `V` to `W` there. If `f ∘ γ` is an integral curve of `W`, then `γ` is an integral
-curve of `V`. This is the global form of `IsMIntegralCurveAt.of_comp_of_injective_mfderiv`. -/
+/-- *Integral curves lift through maps with injective differential.* Let {lean}`γ` be a
+differentiable curve, and let {lean}`f` have injective differential at every point of {lean}`γ` and
+carry the vector field {lean}`V` to {lean}`W` there. If $`f \circ \gamma` is an integral curve of
+{lean}`W`, then {lean}`γ` is an integral curve of {lean}`V`. This is the global form of
+{name}`IsMIntegralCurveAt.of_comp_of_injective_mfderiv`. -/
 theorem IsMIntegralCurve.of_comp_of_injective_mfderiv {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {I' : ModelWithCorners ℝ E' H'}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -250,7 +257,7 @@ theorem IsMIntegralCurve.of_comp_of_injective_mfderiv {E' : Type*} [NormedAddCom
 
 namespace TauCeti
 
-/-- **Being an integral curve only depends on the vector field along the curve.** If two vector
+/-- *Being an integral curve only depends on the vector field along the curve.* If two vector
 fields agree at every point of a curve, it is an integral curve of one exactly when it is an
 integral curve of the other. -/
 theorem isMIntegralCurve_congr_vectorField {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -258,9 +265,10 @@ theorem isMIntegralCurve_congr_vectorField {M : Type*} [TopologicalSpace M] [Cha
     IsMIntegralCurve γ v ↔ IsMIntegralCurve γ w :=
   ⟨fun hγ t ↦ hvw t ▸ hγ t, fun hγ t ↦ (hvw t).symm ▸ hγ t⟩
 
-/-- **Integral curves in a vector space.** For the model `𝓘(ℝ, E)` of `E` on itself, a curve is an
-integral curve of a vector field on a set exactly when it solves, on that set, the autonomous
-differential equation `γ' = v ∘ γ` in the sense of Mathlib's `IsIntegralCurveOn`. -/
+/-- *Integral curves in a vector space.* For the model $`\mathcal{I}(\mathbb{R}, E)` of {lean}`E` on
+itself, a curve is an integral curve of a vector field on a set exactly when it solves, on that set,
+the autonomous differential equation $`\gamma' = v \circ \gamma` in the sense of Mathlib's
+{name}`IsIntegralCurveOn`. -/
 theorem isMIntegralCurveOn_iff_isIntegralCurveOn {γ : ℝ → E}
     {v : (x : E) → TangentSpace 𝓘(ℝ, E) x} {s : Set ℝ} :
     IsMIntegralCurveOn γ v s ↔ IsIntegralCurveOn γ (fun _ x ↦ v x) s := by
@@ -268,9 +276,10 @@ theorem isMIntegralCurveOn_iff_isIntegralCurveOn {γ : ℝ → E}
   exact forall₂_congr fun t _ ↦ hasMFDerivWithinAt_iff_hasFDerivWithinAt.trans
     (hasDerivWithinAt_iff_hasFDerivWithinAt (f := γ) (f' := (v (γ t) : E))).symm
 
-/-- **Global integral curves in a vector space.** For the model `𝓘(ℝ, E)` of `E` on itself, a
-curve is an integral curve of a vector field exactly when it solves the autonomous differential
-equation `γ' = v ∘ γ` in the sense of Mathlib's `IsIntegralCurve`. -/
+/-- *Global integral curves in a vector space.* For the model $`\mathcal{I}(\mathbb{R}, E)` of
+{lean}`E` on itself, a curve is an integral curve of a vector field exactly when it solves the
+autonomous differential equation $`\gamma' = v \circ \gamma` in the sense of Mathlib's
+{name}`IsIntegralCurve`. -/
 theorem isMIntegralCurve_iff_isIntegralCurve {γ : ℝ → E}
     {v : (x : E) → TangentSpace 𝓘(ℝ, E) x} :
     IsMIntegralCurve γ v ↔ IsIntegralCurve γ (fun _ x ↦ v x) :=
@@ -279,10 +288,10 @@ theorem isMIntegralCurve_iff_isIntegralCurve {γ : ℝ → E}
 
 end TauCeti
 
-/-- **An integral curve in the target of a chart is an integral curve on the manifold.** Let `ψ`
-be a chart of `M`, differentiable in both directions, whose derivative sends a vector field `X` on
-`M` to the field `V` on its target along a curve `c` in the target. If `c` solves `c' = V(c)`, then
-`ψ⁻¹ ∘ c` is an integral curve of `X`. -/
+/-- *An integral curve in the target of a chart is an integral curve on the manifold.* Let {lean}`ψ`
+be a chart of {lean}`M`, differentiable in both directions, whose derivative sends a vector field
+{lean}`X` on {lean}`M` to the field {lean}`V` on its target along a curve {lean}`c` in the target.
+If {lean}`c` solves $`c' = V(c)`, then $`\psi^{-1} \circ c` is an integral curve of {lean}`X`. -/
 theorem IsIntegralCurve.isMIntegralCurve_symm_comp {M : Type*} [TopologicalSpace M]
     [ChartedSpace H M] {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {ψ : OpenPartialHomeomorph M W} (hψ : ψ.MDifferentiable I 𝓘(ℝ, W))
@@ -302,9 +311,9 @@ theorem IsIntegralCurve.isMIntegralCurve_symm_comp {M : Type*} [TopologicalSpace
     rw [hψc]
     exact TauCeti.isMIntegralCurve_iff_isIntegralCurve.2 hc
 
-/-- **Uniqueness of integral curves of a `C¹` autonomous field.** Two solutions of the autonomous
-differential equation `γ' = v ∘ γ` of a continuously differentiable vector field `v` on a vector
-space which agree at one time agree at all times. -/
+/-- *Uniqueness of integral curves of a $`C^1` autonomous field.* Two solutions of the autonomous
+differential equation $`\gamma' = v \circ \gamma` of a continuously differentiable vector field
+{lean}`v` on a vector space which agree at one time agree at all times. -/
 theorem IsIntegralCurve.eq_of_contDiff {v : E → E} (hv : ContDiff ℝ 1 v) {γ γ' : ℝ → E}
     (hγ : IsIntegralCurve γ (fun _ ↦ v)) (hγ' : IsIntegralCurve γ' (fun _ ↦ v)) {t₀ : ℝ}
     (h : γ t₀ = γ' t₀) : γ = γ' := by
@@ -317,9 +326,9 @@ theorem IsIntegralCurve.eq_of_contDiff {v : E → E} (hv : ContDiff ℝ 1 v) {γ
   exact isMIntegralCurve_Ioo_eq_of_contMDiff_boundaryless (contMDiff_vectorSpace_iff_contDiff.2 hv)
     (hM γ hγ) (hM γ' hγ') h
 
-/-- **An integral curve between distinct limits is not stationary.** If a solution of the
-autonomous differential equation `γ' = v ∘ γ` on a vector space tends to different limits at
-`-∞` and `+∞`, then the field `v` does not vanish identically along it. -/
+/-- *An integral curve between distinct limits is not stationary.* If a solution of the autonomous
+differential equation $`\gamma' = v \circ \gamma` on a vector space tends to different limits at
+$`-\infty` and $`+\infty`, then the field {lean}`v` does not vanish identically along it. -/
 theorem IsIntegralCurve.exists_ne_zero {v : E → E} {γ : ℝ → E}
     (hγ : IsIntegralCurve γ (fun _ ↦ v)) {p q : E} (hbot : Filter.Tendsto γ Filter.atBot (𝓝 p))
     (htop : Filter.Tendsto γ Filter.atTop (𝓝 q)) (hpq : p ≠ q) :
@@ -332,11 +341,11 @@ theorem IsIntegralCurve.exists_ne_zero {v : E → E} {γ : ℝ → E}
   exact hpq ((tendsto_nhds_unique tendsto_const_nhds hbot).symm.trans
     (tendsto_nhds_unique tendsto_const_nhds htop))
 
-/-- A curve in the extended chart at `x₀` that stays in the chart target on a set `s` of times and
-whose derivative within `s` is the coordinate expression of a vector field is an integral curve of
-the field on `s` once pulled back through the inverse chart. The curve may meet the boundary of the
-model and `s` is an arbitrary set of times, such as a half-open interval starting at an initial
-time. -/
+/-- A curve in the extended chart at {lean}`x₀` that stays in the chart target on a set {lean}`s` of
+times and whose derivative within {lean}`s` is the coordinate expression of a vector field is an
+integral curve of the field on {lean}`s` once pulled back through the inverse chart. The curve may
+meet the boundary of the model and {lean}`s` is an arbitrary set of times, such as a half-open
+interval starting at an initial time. -/
 theorem IsMIntegralCurveOn.of_extChartAt_symm_of_hasDerivWithinAt
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
     {x₀ : M} {f : ℝ → E} {s : Set ℝ} {v : (x : M) → TangentSpace I x}
@@ -385,7 +394,7 @@ theorem IsMIntegralCurveAt.of_extChartAt_symm
     IsMIntegralCurveOn.of_extChartAt_symm_of_hasDerivWithinAt
       (fun t ht ↦ (haux t ht).1.hasDerivWithinAt) fun t ht ↦ interior_subset (haux t ht).2⟩
 
-/-- **Local step of fixed-chart uniqueness.** Near a time of `Ioo a b` where two integral curves
+/-- *Local step of fixed-chart uniqueness.* Near a time of {lean}`Ioo a b` where two integral curves
 agree, they agree, provided one of them stays in a fixed extended chart, over an open set on which
 the coordinate expression of the field is continuously differentiable: both are then solutions of
 the same locally Lipschitz coordinate equation with the same initial value. -/
@@ -440,11 +449,11 @@ private theorem IsMIntegralCurveOn.eventuallyEq_of_contDiffOn_extChartAt
   filter_upwards [hcoord, hJ, hδsrc] with r hr hrJ hrδsrc
   exact φ.injOn (hγsrc r hrJ) hrδsrc hr
 
-/-- **Fixed-chart uniqueness of integral curves.** Two integral curves on an open interval which
-take the same value at one time of that interval agree on it, as soon as one of them stays in a
-fixed extended chart, over an open set on which the coordinate expression of the field is
-continuously differentiable. Unlike `isMIntegralCurveOn_Ioo_eqOn_of_contMDiff`, the field has to
-be regular only in that one chart, not in the chart at each point of the curve. -/
+/-- *Fixed-chart uniqueness of integral curves.* Two integral curves on an open interval which take
+the same value at one time of that interval agree on it, as soon as one of them stays in a fixed
+extended chart, over an open set on which the coordinate expression of the field is continuously
+differentiable. Unlike {name}`isMIntegralCurveOn_Ioo_eqOn_of_contMDiff`, the field has to be regular
+only in that one chart, not in the chart at each point of the curve. -/
 theorem IsMIntegralCurveOn.eqOn_of_contDiffOn_extChartAt
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M] [T2Space M]
     {v : (x : M) → TangentSpace I x} {x₀ : M} {a b t₀ : ℝ} {γ δ : ℝ → M} {u : Set E}

@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Analysis.Normed.Module.Ball.IntUnitsAction
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the antipodal action on the unit sphere
 

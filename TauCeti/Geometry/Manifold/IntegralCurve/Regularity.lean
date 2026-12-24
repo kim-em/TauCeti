@@ -8,33 +8,39 @@ module
 public import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Analysis.ODE.Regularity
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of integral curves on parameter sets
 
-An integral curve gains one derivative when its vector field is `C^n` at every point of
+An integral curve gains one derivative when its vector field is $`C^n` at every point of
 the curve image and those points are interior to the manifold. Regularity is within any
 parameter set, including closed intervals: no extension
 of the curve beyond its endpoints is assumed.
 
 In coordinates the first derivative is the vector field evaluated along the curve. The
-within-set ODE regularity theorem then gives `C^(n + 1)` regularity. Applied to the geodesic
+within-set ODE regularity theorem then gives $`C^{n + 1}` regularity. Applied to the geodesic
 spray, this removes the separate regularity assumption on the projected curve in the spray
 characterization of geodesics.
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffOn_succ_of_isMIntegralCurveOn`: regularity on arbitrary parameter sets.
-* `TauCeti.Manifold.contMDiffAt_two_of_isMIntegralCurveAt`: local `C²` regularity.
-* `TauCeti.Manifold.contMDiff_succ_of_isMIntegralCurve` and
-  `TauCeti.Manifold.contMDiff_of_isMIntegralCurve`: all-time finite-order and smooth regularity.
+* {forward}`TauCeti.Manifold.contMDiffOn_succ_of_isMIntegralCurveOn`: regularity on arbitrary
+  parameter sets.
+* {forward}`TauCeti.Manifold.contMDiffAt_two_of_isMIntegralCurveAt`: local $`C^2` regularity.
+* {forward}`TauCeti.Manifold.contMDiff_succ_of_isMIntegralCurve` and
+  {forward}`TauCeti.Manifold.contMDiff_of_isMIntegralCurve`: all-time finite-order and smooth
+  regularity.
 
 ## References
 
 * The chart calculation adapts the original Tau Ceti proof of
-  `IsMIntegralCurveAt.contMDiffAt_two`, formerly in
-  `TauCeti.Geometry.Manifold.IntegralCurve.Basic`, to within-derivatives on arbitrary sets.
-  The local and all-time regularity results below now follow from that general calculation.
+  {name (scope := "TauCeti.Geometry.Manifold.IntegralCurve.Basic")}`IsMIntegralCurveAt.contMDiffAt_two`,
+  formerly in {module}`TauCeti.Geometry.Manifold.IntegralCurve.Basic`, to within-derivatives on
+  arbitrary sets. The local and all-time regularity results below now follow from that general
+  calculation.
 -/
 
 public section
@@ -48,8 +54,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- An integral curve is `C^(n + 1)` within any parameter set if the
-vector field is `C^n` at every point of the curve image and those points are interior to the
+/-- An integral curve is $`C^{n + 1}` within any parameter set if the
+vector field is $`C^n` at every point of the curve image and those points are interior to the
 manifold. -/
 theorem contMDiffOn_succ_of_isMIntegralCurveOn (n : ℕ) [IsManifold I (n + 1 : ℕ) M]
     {γ : ℝ → M} {v : (x : M) → TangentSpace I x} {s : Set ℝ}
@@ -108,8 +114,8 @@ theorem contMDiffOn_succ_of_isMIntegralCurveOn (n : ℕ) [IsManifold I (n + 1 : 
   rw [contDiffWithinAt_inter (hVopen.mem_nhds htV)] at hct
   exact hct.contMDiffWithinAt
 
-/-- An integral curve on a boundaryless manifold is `C²` within any parameter set when the
-vector field is `C¹` at every point of the curve image. This includes closed interval endpoints. -/
+/-- An integral curve on a boundaryless manifold is $`C^2` within any parameter set when the vector
+field is $`C^1` at every point of the curve image. This includes closed interval endpoints. -/
 theorem contMDiffOn_two_of_isMIntegralCurveOn [BoundarylessManifold I M] [IsManifold I 2 M]
     {γ : ℝ → M} {v : (x : M) → TangentSpace I x} {s : Set ℝ}
     (hγ : IsMIntegralCurveOn γ v s)
@@ -121,8 +127,8 @@ theorem contMDiffOn_two_of_isMIntegralCurveOn [BoundarylessManifold I M] [IsMani
 
 variable [BoundarylessManifold I M]
 
-/-- A local integral curve on a boundaryless manifold is `C²` at its initial parameter if the
-vector field is `C¹` at the corresponding point of the curve. -/
+/-- A local integral curve on a boundaryless manifold is $`C^2` at its initial parameter if the
+vector field is $`C^1` at the corresponding point of the curve. -/
 theorem contMDiffAt_two_of_isMIntegralCurveAt [IsManifold I 2 M]
     {γ : ℝ → M} {v : (x : M) → TangentSpace I x} {t₀ : ℝ}
     (hγ : IsMIntegralCurveAt γ v t₀)
@@ -137,7 +143,7 @@ theorem contMDiffAt_two_of_isMIntegralCurveAt [IsManifold I 2 M]
     (hγs.mono fun _ ht => (hus ht).1) (fun _ ht => (hus ht).2)).contMDiffAt
     (huopen.mem_nhds ht₀)
 
-/-- An integral curve of a `C^n` vector field on a boundaryless smooth manifold is `C^(n + 1)`. -/
+/-- An integral curve of a $`C^n` vector field on a boundaryless smooth manifold is $`C^{n + 1}`. -/
 theorem contMDiff_succ_of_isMIntegralCurve (n : ℕ) [IsManifold I (n + 1 : ℕ) M]
     {γ : ℝ → M} {v : (x : M) → TangentSpace I x}
     (hγ : IsMIntegralCurve γ v)

@@ -9,42 +9,52 @@ public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.HolomorphicSphere
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Projectivization
 import TauCeti.Topology.Algebra.Projectivization.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Any two lines of `CPⁿ⁺¹` are homotopic
+# Any two lines of $`CP^{n+1}` are homotopic
 
-A line of `CPⁿ⁺¹`, parametrized by the Riemann sphere, is a map `u : ℂℙ¹ → CPⁿ⁺¹` of the form
-`[x] ↦ [A x]` for an injective linear map `A : ℂ² → ℂⁿ⁺²`, read through the identifications
-`OnePoint.equivProjectivization` of the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)` and
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of `CPⁿ⁺¹` with
-`ℙ ℂ (Fin (n + 2) → ℂ)`. The holomorphic spheres of Fubini–Study area `1` are exactly these maps
-(`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_iff`). This file proves that
-any two of them are homotopic
-(`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`), so that they carry the fundamental class of
-the Riemann sphere to the same class of `H₂(CPⁿ⁺¹; ℤ)`
-(`TauCeti.ComplexProjectiveSpace.mapFundamentalClass_eq_of_eq_map`): every line lies in the line
-class `L`, the class of the coordinate line `TauCeti.ComplexProjectiveSpace.coordinateLine`, which
-is itself a line (`TauCeti.ComplexProjectiveSpace.exists_eq_map_coordinateLine`).
+A line of $`CP^{n+1}`, parametrized by the Riemann sphere, is a map
+$`u : \mathbb{C}\mathbb{P}^1 \to CP^{n+1}` of the form $`[x] \mapsto [A x]` for an injective linear
+map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read through the identifications
+{name}`OnePoint.equivProjectivization` of the Riemann sphere with
+$`\mathbb{P}(\operatorname{Fin}(2) \to \mathbb{C})` and
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of $`CP^{n+1}` with
+$`\mathbb{P}(\operatorname{Fin}(n + 2) \to \mathbb{C})`. The holomorphic spheres of Fubini–Study
+area $`1` are exactly these maps
+({name}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_eq_one_iff`). This file proves
+that any two of them are homotopic ({forward}`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`),
+so that they carry the fundamental class of the Riemann sphere to the same class of
+$`H_2(CP^{n+1}; \mathbb{Z})`
+({forward}`TauCeti.ComplexProjectiveSpace.mapFundamentalClass_eq_of_eq_map`): every line lies in the
+line class $`L`, the class of the coordinate line
+{name}`TauCeti.ComplexProjectiveSpace.coordinateLine`, which is itself a line
+({forward}`TauCeti.ComplexProjectiveSpace.exists_eq_map_coordinateLine`).
 
-Through these identifications a line is the map `Projectivization.map A` of projective spaces, and
-any two such maps are homotopic (`Projectivization.homotopic_of_forall_eq_map`): a path in the
-automorphism group of `ℂⁿ⁺²` carries `A` to `B` through injective linear maps.
+Through these identifications a line is the map {name}`Projectivization.map` of projective spaces
+induced by an injective linear map $`A`, and any two such maps are homotopic
+({name}`Projectivization.homotopic_of_forall_eq_map`): a path in the automorphism group
+of $`\mathbb{C}^{n+2}` carries $`A` to $`B` through injective linear maps.
 
-This is the class identification behind the description of the genus-zero maps in the line class
-in `TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Class`: a map from a nodal curve
-of Riemann spheres that is a line on one component and constant on the others has the class of a
-line.
+This is the class identification behind the description of the genus-zero maps in the line class in
+{module -checked}`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Class`: a map from
+a nodal curve of Riemann spheres that is a line on one component and constant on the others has the
+class of a line.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`: any two lines of `CPⁿ⁺¹` are homotopic.
-* `TauCeti.ComplexProjectiveSpace.mapFundamentalClass_eq_of_eq_map`: any two lines of `CPⁿ⁺¹`
-  have the same class.
-* `TauCeti.ComplexProjectiveSpace.exists_eq_map_coordinateLine`: the coordinate line is a line.
+* {forward}`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`: any two lines of $`CP^{n+1}` are
+  homotopic.
+* {forward}`TauCeti.ComplexProjectiveSpace.mapFundamentalClass_eq_of_eq_map`: any two lines of
+  $`CP^{n+1}` have the same class.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_eq_map_coordinateLine`: the coordinate line is a
+  line.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2, AMS (1997), 45–96, Section 10
   (the lines of projective space and their class).
 -/
@@ -58,12 +68,14 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-- **Any two lines of `CPⁿ⁺¹` are homotopic.** Let `u` and `w` be the lines `[x] ↦ [A x]` and
-`[x] ↦ [B x]` of injective linear maps `A, B : ℂ² → ℂⁿ⁺²`, read through the identifications
-`OnePoint.equivProjectivization` of the Riemann sphere with `ℙ ℂ (Fin 2 → ℂ)` and
-`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of `CPⁿ⁺¹` with
-`ℙ ℂ (Fin (n + 2) → ℂ)`. Then `u` and `w` are homotopic, as the maps of projective spaces induced
-by `A` and `B` are (`Projectivization.homotopic_of_forall_eq_map`). -/
+/-- *Any two lines of $`CP^{n+1}` are homotopic.* Let {lean}`u` and {lean}`w` be the lines
+$`[x] \mapsto [A x]` and $`[x] \mapsto [B x]` of injective linear maps
+$`A, B : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read through the identifications
+{name}`OnePoint.equivProjectivization` of the Riemann sphere with {lean}`ℙ ℂ (Fin 2 → ℂ)` and
+{name}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization` of $`CP^{n+1}` with
+{lean}`ℙ ℂ (Fin (n + 2) → ℂ)`. Then {lean}`u` and {lean}`w` are homotopic, as the maps of projective
+spaces induced by {lean}`A` and {lean}`B` are ({name}`Projectivization.homotopic_of_forall_eq_map`).
+-/
 theorem homotopic_of_eq_map {u w : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1))}
     {A B : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ} (hA : Injective A) (hB : Injective B)
     (hu : ∀ x, homeomorphProjectivization (n + 1) (u x) =
@@ -85,10 +97,11 @@ theorem homotopic_of_eq_map {u w : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1
   exact (ContinuousMap.Homotopic.refl _).comp
     ((Projectivization.homotopic_of_forall_eq_map hA hB (fun _ ↦ rfl) fun _ ↦ rfl).comp (.refl _))
 
-/-- **Any two lines of `CPⁿ⁺¹` have the same class.** The lines `[x] ↦ [A x]` and `[x] ↦ [B x]` of
-injective linear maps `A, B : ℂ² → ℂⁿ⁺²`, read as in
-`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`, carry the fundamental class of the Riemann
-sphere, with its complex orientation, to the same class in `H₂(CPⁿ⁺¹; ℤ)`: the line class `L`. -/
+/-- *Any two lines of $`CP^{n+1}` have the same class.* The lines $`[x] \mapsto [A x]` and
+$`[x] \mapsto [B x]` of injective linear maps $`A, B : \mathbb{C}^2 \to \mathbb{C}^{n+2}`, read as
+in {name}`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`, carry the fundamental class of the
+Riemann sphere, with its complex orientation, to the same class in $`H_2(CP^{n+1}; \mathbb{Z})`: the
+line class $`L`. -/
 theorem mapFundamentalClass_eq_of_eq_map {u w : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1))}
     {A B : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ} (hA : Injective A) (hB : Injective B)
     (hu : ∀ x, homeomorphProjectivization (n + 1) (u x) =
@@ -101,11 +114,11 @@ theorem mapFundamentalClass_eq_of_eq_map {u w : C(OnePoint ℂ, ComplexProjectiv
         w :=
   HomologicalOrientation.mapFundamentalClass_eq_of_homotopic _ _ (homotopic_of_eq_map hA hB hu hw)
 
-/-- **The coordinate line is a line**: the coordinate line `[1 : z : 0 : ⋯ : 0]` of `CPⁿ⁺¹` is the
-map `[x] ↦ [A x]` of an injective linear map `A : ℂ² → ℂⁿ⁺²`, read as in
-`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`. So the line class `L`, the class of the
-coordinate line, is the class of every line
-(`TauCeti.ComplexProjectiveSpace.mapFundamentalClass_eq_of_eq_map`). -/
+/-- *The coordinate line is a line*: the coordinate line $`[1 : z : 0 : \cdots : 0]` of $`CP^{n+1}`
+is the map $`[x] \mapsto [A x]` of an injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`,
+read as in {name}`TauCeti.ComplexProjectiveSpace.homotopic_of_eq_map`. So the line class $`L`, the
+class of the coordinate line, is the class of every line
+({name}`TauCeti.ComplexProjectiveSpace.mapFundamentalClass_eq_of_eq_map`). -/
 theorem exists_eq_map_coordinateLine :
     ∃ (A : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ) (hA : Injective A),
       ∀ x, homeomorphProjectivization (n + 1) (coordinateLine n x) =

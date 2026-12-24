@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Basic
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # The actual tangent map of closed-ball inclusion
 
@@ -84,7 +86,8 @@ normed-model tangent identification. -/
         (mfderiv (𝓡∂ n) 𝓘(ℝ, V) Subtype.val x) :=
   (exists_subtypeValClosedBallTangentEquiv (n := n) x).choose_spec
 
-/-- The inclusion derivative sends the tangent vector corresponding to `v` back to `v`. -/
+/-- The inclusion derivative sends the tangent vector corresponding to {lean}`v` back to {lean}`v`.
+-/
 @[simp] theorem mfderiv_subtypeVal_closedBall_symm_apply (x : closedBall (0 : V) 1) (v : V) :
     mfderiv (𝓡∂ n) 𝓘(ℝ, V) Subtype.val x ((subtypeValClosedBallTangentEquiv (n := n) x).symm v) =
       v := by

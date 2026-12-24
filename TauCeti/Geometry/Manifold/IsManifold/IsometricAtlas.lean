@@ -9,6 +9,8 @@ public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Analysis.Normed.Affine.Isometry.Smooth
 public import TauCeti.Geometry.Manifold.ChartedSpace
 
+set_option doc.verso true
+
 /-!
 # Analytic atlases with isometric inverse charts
 
@@ -21,7 +23,7 @@ For the cone application, see [the transition distance identity][cone-transition
 [the positive-cone charted space][cone-charted-space], and
 [the positive-cone manifold theorem][cone-manifold].
 
-* B. Kleiner and J. Lott, *Notes on Perelman's papers*, Theorem 41.2 (Case 2).
+* B. Kleiner and J. Lott, _Notes on Perelman's papers_, Theorem 41.2 (Case 2).
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 

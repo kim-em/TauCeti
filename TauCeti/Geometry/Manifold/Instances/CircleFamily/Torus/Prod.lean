@@ -6,44 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Instances.CircleFamily.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of families of tori
 
-For finitely many positive period functions `p i : B → ℝ_{>0}`, the family
-`TauCeti.TorusFamily p` has the torus `∀ i, AddCircle (p i b)` as its fiber over `b`. Given a
-second family, of the period functions `q k : B' → ℝ_{>0}`, the product of the two families is
-again a family of tori: over `B × B'`, with the factors indexed by `ι ⊕ κ` and the periods
-`TauCeti.TorusFamily.prodPeriod p q`, which are `p i` read on the first base factor for `inl i` and
-`q k` read on the second base factor for `inr k`. The torus over `(b, b')` is
-`∀ j, AddCircle (prodPeriod p q j (b, b'))`, and splitting its factors into those indexed by `ι`
-and by `κ` is a `C^n` diffeomorphism
+For finitely many positive period functions $`p i : B \to \mathbb{R}_{>0}`, the family
+{forward_lean}`TauCeti.TorusFamily p` has the torus $`\forall i,\ \operatorname{AddCircle}(p(i, b))`
+as its fiber over $`b`. Given a second family, of the period functions
+$`q k : B' \to \mathbb{R}_{>0}`, the product of the two families is again a family of tori: over
+$`B \times B'`, with the factors indexed by $`\iota \oplus \kappa` and the periods
+{forward_lean}`TauCeti.TorusFamily.prodPeriod p q`, which are $`p(i)` read on the first base factor
+for $`\operatorname{inl}(i)` and $`q(k)` read on the second base factor for
+$`\operatorname{inr}(k)`. The torus over $`(b, b')` is
+$`\forall j,\ \operatorname{AddCircle}(\operatorname{prodPeriod}(p, q, j, (b, b')))`, and splitting
+its factors into those indexed by $`\iota` and by $`\kappa` is a $`C^n` diffeomorphism
 
-`TorusFamily (prodPeriod p q) ≃ TorusFamily p × TorusFamily q`
+{forward_lean (ns := TauCeti.TorusFamily)}`TorusFamily (prodPeriod p q) ≃ TorusFamily p × TorusFamily q`
 
-(`TauCeti.TorusFamily.prodDiffeomorph`). Under it, the coordinate of the factor `inl i` is the
-coordinate `i` of the first family read through the first projection of the base
-(`TauCeti.TorusFamily.coord_fst_prodDiffeomorph`), and similarly for `inr k`. The fiberwise
-rescalings are compatible with products: rescaling the product family from the periods
-`prodPeriod p q` to `prodPeriod p' q'` is the product of the rescalings from `p` to `p'` and from
-`q` to `q'` (`TauCeti.TorusFamily.prodDiffeomorph_rescale`).
+({forward}`TauCeti.TorusFamily.prodDiffeomorph`). Under it, the coordinate of the factor
+$`\operatorname{inl}(i)` is the coordinate $`i` of the first family read through the first
+projection of the base ({forward}`TauCeti.TorusFamily.coord_fst_prodDiffeomorph`), and similarly for
+$`\operatorname{inr}(k)`. The fiberwise rescalings are compatible with products: rescaling the
+product family from the periods {forward_lean (ns := TauCeti.TorusFamily)}`prodPeriod p q` to
+{forward_lean (ns := TauCeti.TorusFamily)}`prodPeriod p' q'` is the product of the rescalings from
+$`p` to $`p'` and from $`q` to $`q'` ({forward}`TauCeti.TorusFamily.prodDiffeomorph_rescale`).
 
 ## Main definitions
 
-* `TauCeti.TorusFamily.prodPeriod p q`: the period functions of the product of the families of `p`
-  and `q`, over `B × B'` and indexed by `ι ⊕ κ`.
-* `TauCeti.TorusFamily.prodDiffeomorph p q IB IB' n`: the splitting
-  `TorusFamily (prodPeriod p q) ≃ TorusFamily p × TorusFamily q`, a `C^n` diffeomorphism.
+* {forward_lean}`TauCeti.TorusFamily.prodPeriod p q`: the period functions of the product of the
+  families of $`p` and $`q`, over $`B \times B'` and indexed by $`\iota \oplus \kappa`.
+* {forward}`TauCeti.TorusFamily.prodDiffeomorph` applied to $`p`, $`q`, $`IB`, $`IB'` and $`n`: the
+  splitting
+  {forward_lean (ns := TauCeti.TorusFamily)}`TorusFamily (prodPeriod p q) ≃ TorusFamily p × TorusFamily q`,
+  a $`C^n` diffeomorphism.
 
 ## Main results
 
-* `TauCeti.TorusFamily.prodDiffeomorph_mk`, `TauCeti.TorusFamily.prodDiffeomorph_symm_mk`: the
-  splitting on the torus over a base point.
-* `TauCeti.TorusFamily.base_fst_prodDiffeomorph`, `TauCeti.TorusFamily.base_snd_prodDiffeomorph`:
-  the base points of the factors of the splitting.
-* `TauCeti.TorusFamily.coord_fst_prodDiffeomorph`,
-  `TauCeti.TorusFamily.coord_snd_prodDiffeomorph`: coordinates of the factors.
-* `TauCeti.TorusFamily.prodDiffeomorph_rescale`: the product law of the fiberwise rescalings.
+* {forward}`TauCeti.TorusFamily.prodDiffeomorph_mk`,
+  {forward}`TauCeti.TorusFamily.prodDiffeomorph_symm_mk`: the splitting on the torus over a base
+  point.
+* {forward}`TauCeti.TorusFamily.base_fst_prodDiffeomorph`,
+  {forward}`TauCeti.TorusFamily.base_snd_prodDiffeomorph`: the base points of the factors of the
+  splitting.
+* {forward}`TauCeti.TorusFamily.coord_fst_prodDiffeomorph`,
+  {forward}`TauCeti.TorusFamily.coord_snd_prodDiffeomorph`: coordinates of the factors.
+* {forward}`TauCeti.TorusFamily.prodDiffeomorph_rescale`: the product law of the fiberwise
+  rescalings.
 -/
 
 public section
@@ -59,22 +70,25 @@ namespace TorusFamily
 
 variable {B B' ι κ : Type*} (p : ι → B → PositivePeriod) (q : κ → B' → PositivePeriod)
 
-/-- The period functions of the product of the families of `p` and `q`: over `B × B'`, indexed by
-`ι ⊕ κ`, the period of the factor `inl i` is `p i` of the first base factor and that of `inr k` is
-`q k` of the second. -/
+/-- The period functions of the product of the families of {lean}`p` and {lean}`q`: over
+$`B \times B'`, indexed by $`\iota \oplus \kappa`, the period of the factor $`\operatorname{inl}(i)`
+is $`p(i)` of the first base factor and that of $`\operatorname{inr}(k)` is $`q(k)` of the second.
+-/
 @[expose] def prodPeriod : ι ⊕ κ → B × B' → PositivePeriod :=
   Sum.elim (fun i ↦ p i ∘ Prod.fst) (fun k ↦ q k ∘ Prod.snd)
 
-/-- The periods of the factors `inl i` of the product family are those of the first family. -/
+/-- The periods of the factors $`\operatorname{inl}(i)` of the product family are those of the first
+family. -/
 @[simp]
 theorem prodPeriod_inl (i : ι) (b : B × B') : prodPeriod p q (.inl i) b = p i b.1 := (rfl)
 
-/-- The periods of the factors `inr k` of the product family are those of the second family. -/
+/-- The periods of the factors $`\operatorname{inr}(k)` of the product family are those of the
+second family. -/
 @[simp]
 theorem prodPeriod_inr (k : κ) (b : B × B') : prodPeriod p q (.inr k) b = q k b.2 := (rfl)
 
-/-- Split the torus over `(b, b')` of the product family into the tori over `b` and `b'` of the two
-families, by the factors indexed by `ι` and by `κ`. -/
+/-- Split the torus over $`(b, b')` of the product family into the tori over $`b` and $`b'` of the
+two families, by the factors indexed by {lean}`ι` and by {lean}`κ`. -/
 private def prodEquiv : TorusFamily (prodPeriod p q) ≃ TorusFamily p × TorusFamily q where
   toFun z := (⟨z.base.1, fun i ↦ z.point (.inl i)⟩, ⟨z.base.2, fun k ↦ z.point (.inr k)⟩)
   invFun w := ⟨(w.1.base, w.2.base),
@@ -95,7 +109,7 @@ variable [Fintype ι] [Fintype κ] {EB HB : Type*} [NormedAddCommGroup EB] [Norm
 variable {n : ℕ∞ω}
 
 /-- In normalized coordinates, the first factor of the splitting keeps the first base point and the
-normalized angles of the factors indexed by `ι`. -/
+normalized angles of the factors indexed by {lean}`ι`. -/
 private theorem normalization_fst_prodEquiv (z : TorusFamily (prodPeriod p q)) :
     normalization p IB n (prodEquiv p q z).1 =
       ((normalization _ (IB.prod IB') n z).1.1,
@@ -111,7 +125,7 @@ private theorem normalization_fst_prodEquiv (z : TorusFamily (prodPeriod p q)) :
     rfl
 
 /-- In normalized coordinates, the second factor of the splitting keeps the second base point and
-the normalized angles of the factors indexed by `κ`. -/
+the normalized angles of the factors indexed by {lean}`κ`. -/
 private theorem normalization_snd_prodEquiv (z : TorusFamily (prodPeriod p q)) :
     normalization q IB' n (prodEquiv p q z).2 =
       ((normalization _ (IB.prod IB') n z).1.2,
@@ -139,7 +153,7 @@ private theorem normalization_prodEquiv_symm (w : TorusFamily p × TorusFamily q
   -- of the matching factor, and `prodPeriod` to its period (`prodPeriod_inl`, `prodPeriod_inr`).
   cases j <;> rfl
 
-/-- The first factor of the splitting is `C^n`. -/
+/-- The first factor of the splitting is $`C^n`. -/
 private theorem contMDiff_fst_prodEquiv :
     ContMDiff ((IB.prod IB').prod (ModelWithCorners.pi fun _ : ι ⊕ κ ↦ 𝓘(ℝ)))
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))) n fun z ↦ (prodEquiv p q z).1 := by
@@ -154,7 +168,7 @@ private theorem contMDiff_fst_prodEquiv :
     ((contMDiff_fst.comp (contMDiff_fst.comp hN)).prodMk
       (contMDiff_pi_iff.2 fun i ↦ contMDiff_apply.comp (contMDiff_snd.comp hN)))
 
-/-- The second factor of the splitting is `C^n`. -/
+/-- The second factor of the splitting is $`C^n`. -/
 private theorem contMDiff_snd_prodEquiv :
     ContMDiff ((IB.prod IB').prod (ModelWithCorners.pi fun _ : ι ⊕ κ ↦ 𝓘(ℝ)))
       (IB'.prod (ModelWithCorners.pi fun _ : κ ↦ 𝓘(ℝ))) n fun z ↦ (prodEquiv p q z).2 := by
@@ -169,7 +183,7 @@ private theorem contMDiff_snd_prodEquiv :
     ((contMDiff_snd.comp (contMDiff_fst.comp hN)).prodMk
       (contMDiff_pi_iff.2 fun k ↦ contMDiff_apply.comp (contMDiff_snd.comp hN)))
 
-/-- The inverse splitting is `C^n`. -/
+/-- The inverse splitting is $`C^n`. -/
 private theorem contMDiff_prodEquiv_symm :
     ContMDiff ((IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))).prod
         (IB'.prod (ModelWithCorners.pi fun _ : κ ↦ 𝓘(ℝ))))
@@ -191,9 +205,9 @@ private theorem contMDiff_prodEquiv_symm :
     exact contMDiff_apply.comp
       (contMDiff_snd.comp ((normalization q IB' n).contMDiff.comp contMDiff_snd))
 
-/-- **Products of families of tori.** The splitting of the factors of the product family into
-those indexed by `ι` and by `κ` is a `C^n` diffeomorphism
-`TorusFamily (prodPeriod p q) ≃ TorusFamily p × TorusFamily q`. -/
+/-- *Products of families of tori.* The splitting of the factors of the product family into
+those indexed by {lean}`ι` and by {lean}`κ` is a $`C^n` diffeomorphism
+{lean}`TorusFamily (prodPeriod p q) ≃ TorusFamily p × TorusFamily q`. -/
 def prodDiffeomorph (n : ℕ∞ω) :
     TorusFamily (prodPeriod p q) ≃ₘ^n⟮(IB.prod IB').prod (ModelWithCorners.pi fun _ : ι ⊕ κ ↦ 𝓘(ℝ)),
       (IB.prod (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))).prod
@@ -204,8 +218,8 @@ def prodDiffeomorph (n : ℕ∞ω) :
     (contMDiff_fst_prodEquiv p q IB IB').prodMk (contMDiff_snd_prodEquiv p q IB IB')
   contMDiff_invFun := contMDiff_prodEquiv_symm p q IB IB'
 
-/-- The splitting keeps the factors indexed by `ι` over the first base point and those indexed by
-`κ` over the second. -/
+/-- The splitting keeps the factors indexed by {lean}`ι` over the first base point and those indexed
+by {lean}`κ` over the second. -/
 @[simp]
 theorem prodDiffeomorph_mk (b : B × B') (x : ∀ j, AddCircle (prodPeriod p q j b : ℝ)) :
     prodDiffeomorph p q IB IB' n (mk b x) =
@@ -226,7 +240,8 @@ theorem base_snd_prodDiffeomorph (z : TorusFamily (prodPeriod p q)) :
 theorem base_prodDiffeomorph_symm (w : TorusFamily p × TorusFamily q) :
     ((prodDiffeomorph p q IB IB' n).symm w).base = (w.1.base, w.2.base) := (rfl)
 
-/-- The inverse splitting of the tori over `b` and over `b'` is the torus over `(b, b')`. -/
+/-- The inverse splitting of the tori over {lean}`b` and over {lean}`b'` is the torus over
+$`(b, b')`. -/
 @[simp]
 theorem prodDiffeomorph_symm_mk (b : B) (b' : B') (x : ∀ i, AddCircle (p i b : ℝ))
     (y : ∀ k, AddCircle (q k b' : ℝ)) :
@@ -234,8 +249,8 @@ theorem prodDiffeomorph_symm_mk (b : B) (b' : B') (x : ∀ i, AddCircle (p i b :
       mk (b, b') ((Equiv.sumPiEquivProdPi fun j ↦ AddCircle (prodPeriod p q j (b, b') : ℝ)).symm
         (x, y)) := (rfl)
 
-/-- The coordinate `i` of the first factor of the splitting is the coordinate `inl i` of the product
-family, read through the first projection of the base. -/
+/-- The coordinate {lean}`i` of the first factor of the splitting is the coordinate
+$`\operatorname{inl}(i)` of the product family, read through the first projection of the base. -/
 @[simp]
 theorem coord_fst_prodDiffeomorph (i : ι) (z : TorusFamily (prodPeriod p q)) :
     coord p i (prodDiffeomorph p q IB IB' n z).1 =
@@ -246,8 +261,8 @@ theorem coord_fst_prodDiffeomorph (i : ι) (z : TorusFamily (prodPeriod p q)) :
   -- `AddCircle (prodPeriod p q (.inl i) b)` up to `prodPeriod_inl`, so the step is by unfolding.
   exact (CircleFamily.Pullback.comap_mk (p i) Prod.fst b _).symm
 
-/-- The coordinate `k` of the second factor of the splitting is the coordinate `inr k` of the
-product family, read through the second projection of the base. -/
+/-- The coordinate {lean}`k` of the second factor of the splitting is the coordinate
+$`\operatorname{inr}(k)` of the product family, read through the second projection of the base. -/
 @[simp]
 theorem coord_snd_prodDiffeomorph (k : κ) (z : TorusFamily (prodPeriod p q)) :
     coord q k (prodDiffeomorph p q IB IB' n z).2 =
@@ -257,9 +272,9 @@ theorem coord_snd_prodDiffeomorph (k : κ) (z : TorusFamily (prodPeriod p q)) :
   -- `coord_fst_prodDiffeomorph`.
   exact (CircleFamily.Pullback.comap_mk (q k) Prod.snd b _).symm
 
-/-- **The product law of the fiberwise rescalings.** Rescaling the product family from the periods
-`prodPeriod p q` to `prodPeriod p' q'` is, after splitting, the product of the rescalings from `p`
-to `p'` and from `q` to `q'`. -/
+/-- *The product law of the fiberwise rescalings.* Rescaling the product family from the periods
+{lean}`prodPeriod p q` to {lean}`prodPeriod p' q'` is, after splitting, the product of the
+rescalings from {lean}`p` to {lean}`p'` and from {lean}`q` to {lean}`q'`. -/
 theorem prodDiffeomorph_rescale (p' : ι → B → PositivePeriod) (q' : κ → B' → PositivePeriod)
     (z : TorusFamily (prodPeriod p q)) :
     prodDiffeomorph p' q' IB IB' n (rescale (prodPeriod p q) (IB.prod IB') (prodPeriod p' q') n z) =

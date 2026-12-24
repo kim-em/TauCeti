@@ -18,96 +18,108 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.MFDeriv.Chart.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differentials of a partial diffeomorphism
 
 The differentials of a partial diffeomorphism and of its inverse are mutually inverse at
 corresponding points, as for a global diffeomorphism
-(`Diffeomorph.mfderiv_symm_apply_mfderiv_apply`). The differential at a point of the source is a
-linear equivalence, as for a global diffeomorphism (`Diffeomorph.isInvertible_mfderiv`), so for a
-partial diffeomorphism into a normed space the differential read in that space is bijective. On the
-open source of a partial diffeomorphism the differential within the source is the differential.
-More generally, this holds at any point of an open partial homeomorphism where it and its inverse
-are differentiable.
+({name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Basic")}`Diffeomorph.mfderiv_symm_apply_mfderiv_apply`).
+The differential at a point of the source is a linear equivalence, as for a global diffeomorphism
+({name}`Diffeomorph.isInvertible_mfderiv`), so for a partial diffeomorphism into a normed space the
+differential read in that space is bijective. On the open source of a partial diffeomorphism the
+differential within the source is the differential. More generally, this holds at any point of an
+open partial homeomorphism where it and its inverse are differentiable.
 
-For partial diffeomorphisms `ψ`, `χ`, `φ` into normed spaces, such as charts, the transitions
-`ψ ∘ φ⁻¹` are differentiable, and their derivatives compose by the chain rule.
+For partial diffeomorphisms $`\psi`, $`\chi`, $`\varphi` into normed spaces, such as charts, the
+transitions $`\psi \circ \varphi^{-1}` are differentiable, and their derivatives compose by the
+chain rule.
 
-The same holds for a local diffeomorphism `f` at `x` and its chosen local inverse
-`IsLocalDiffeomorphAt.localInverse`, at every point of the domain of that local inverse, not just
-at `f x`.
+The same holds for a local diffeomorphism $`f` at $`x` and its chosen local inverse
+{name}`IsLocalDiffeomorphAt.localInverse`, at every point of the domain of that local inverse, not
+just at $`f(x)`.
 
 ## Main results
 
-* `IsLocalDiffeomorphAt.finrank_eq`: a local diffeomorphism of nonzero regularity has source
-  and target model spaces of equal dimension.
-* `IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_symm_mfderiv_apply`,
-  `IsLocalDiffeomorphAt.mfderiv_mfderivToContinuousLinearEquiv_symm_apply`: the inverse of the
-  differential of a local diffeomorphism, `(df_x)⁻¹`, undoes `df_x` on either side.
+* {forward}`IsLocalDiffeomorphAt.finrank_eq`: a local diffeomorphism of nonzero regularity has
+  source and target model spaces of equal dimension.
+* {forward}`IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_symm_mfderiv_apply`,
+  {forward}`IsLocalDiffeomorphAt.mfderiv_mfderivToContinuousLinearEquiv_symm_apply`: the inverse of
+  the differential of a local diffeomorphism, $`(df_x)^{-1}`, undoes $`df_x` on either side.
 
-* `OpenPartialHomeomorph.mfderiv_symm_apply_mfderiv_apply`,
-  `OpenPartialHomeomorph.mfderiv_apply_mfderiv_symm_apply`: where an open partial homeomorphism
-  and its inverse are differentiable, their differentials are mutually inverse.
-* `OpenPartialHomeomorph.mfderiv_symm_apply_of_hasMFDerivAt_id`: if an open partial homeomorphism
-  into its model space has the identity as differential at a point sent to `0`, so does its inverse
-  at `0`.
-* `OpenPartialHomeomorph.mvfderiv_eq_fderiv_symm_trans_comp`: for open partial homeomorphisms
-  `ψ₁`, `ψ₂` into normed spaces, the differential of `ψ₂` is that of `ψ₁` followed by the
-  derivative of the transition `ψ₂ ∘ ψ₁⁻¹`.
-* `OpenPartialHomeomorph.mfderiv_symm_eq_mfderiv_symm_comp_fderiv_symm_trans`: dually, the
-  differential of `ψ₁⁻¹` is the derivative of the transition `ψ₂ ∘ ψ₁⁻¹` followed by the
-  differential of `ψ₂⁻¹`.
-* `OpenPartialHomeomorph.mfderiv_symm_comp_fderiv_comp_comp_symm`: the chain rule for a map read
-  in charts `ψ` and `φ`: the derivative of `φ ∘ f ∘ ψ⁻¹` followed by the differential of `φ⁻¹` is
-  the differential of `ψ⁻¹` followed by that of `f`.
-* `PartialDiffeomorph.mfderivWithin_source`: the differential within the source is the differential.
-* `PartialDiffeomorph.mfderiv_symm_apply_mfderiv_apply`: the differential of the inverse undoes the
+* {forward}`OpenPartialHomeomorph.mfderiv_symm_apply_mfderiv_apply`,
+  {forward}`OpenPartialHomeomorph.mfderiv_apply_mfderiv_symm_apply`: where an open partial
+  homeomorphism and its inverse are differentiable, their differentials are mutually inverse.
+* {forward}`OpenPartialHomeomorph.mfderiv_symm_apply_of_hasMFDerivAt_id`: if an open partial
+  homeomorphism into its model space has the identity as differential at a point sent to $`0`, so
+  does its inverse at $`0`.
+* {forward}`OpenPartialHomeomorph.mvfderiv_eq_fderiv_symm_trans_comp`: for open partial
+  homeomorphisms $`\psi_1`, $`\psi_2` into normed spaces, the differential of $`\psi_2` is that of
+  $`\psi_1` followed by the derivative of the transition $`\psi_2 \circ \psi_1^{-1}`.
+* {forward}`OpenPartialHomeomorph.mfderiv_symm_eq_mfderiv_symm_comp_fderiv_symm_trans`: dually, the
+  differential of $`\psi_1^{-1}` is the derivative of the transition $`\psi_2 \circ \psi_1^{-1}`
+  followed by the differential of $`\psi_2^{-1}`.
+* {forward}`OpenPartialHomeomorph.mfderiv_symm_comp_fderiv_comp_comp_symm`: the chain rule for a map
+  read in charts $`\psi` and $`\varphi`: the derivative of $`\varphi \circ f \circ \psi^{-1}`
+  followed by the differential of $`\varphi^{-1}` is the differential of $`\psi^{-1}` followed by
+  that of $`f`.
+* {forward}`PartialDiffeomorph.mfderivWithin_source`: the differential within the source is the
   differential.
-* `PartialDiffeomorph.isInteriorPoint_of_mem_source`: the source of a partial diffeomorphism
-  of positive order into a boundaryless manifold consists of interior points.
-* `PartialDiffeomorph.tangentMap_symm_apply` and `PartialDiffeomorph.tangentMap_apply_symm`:
-  the tangent maps of a partial diffeomorphism and its inverse cancel over the source and target.
-* `PartialDiffeomorph.mfderiv_apply_mfderiv_symm_apply`: the differential undoes the differential of
-  the inverse.
-* `PartialDiffeomorph.isInvertible_mfderiv`: the differential at a point of the source is a
+* {forward}`PartialDiffeomorph.mfderiv_symm_apply_mfderiv_apply`: the differential of the inverse
+  undoes the differential.
+* {forward}`PartialDiffeomorph.isInteriorPoint_of_mem_source`: the source of a partial
+  diffeomorphism of positive order into a boundaryless manifold consists of interior points.
+* {forward}`PartialDiffeomorph.tangentMap_symm_apply` and
+  {forward}`PartialDiffeomorph.tangentMap_apply_symm`: the tangent maps of a partial diffeomorphism
+  and its inverse cancel over the source and target.
+* {forward}`PartialDiffeomorph.mfderiv_apply_mfderiv_symm_apply`: the differential undoes the
+  differential of the inverse.
+* {forward}`PartialDiffeomorph.isInvertible_mfderiv`: the differential at a point of the source is a
   linear equivalence.
-* `PartialDiffeomorph.mfderiv_symm_trans_apply_mfderiv_apply`: for partial diffeomorphisms `Φ₁`,
-  `Φ₂` out of the same manifold, the differential of `Φ₂ ∘ Φ₁⁻¹` carries that of `Φ₁` to that of
-  `Φ₂`.
-* `PartialDiffeomorph.mfderiv_trans`: the chain rule for composites of partial diffeomorphisms.
-* `PartialDiffeomorph.mfderiv_trans_symm_apply`: if `Φ₁` and `Φ₂` have the same value and
-  differential at `x`, the comparison `Φ₂⁻¹ ∘ Φ₁` has the identity as differential there.
-* `PartialDiffeomorph.isInvertible_mvfderiv`: for a partial diffeomorphism into a normed space, the
-  differential read in that space is a linear equivalence at a point of the source.
-* `PartialDiffeomorph.bijective_mvfderiv`: for a partial diffeomorphism into a normed space, the
-  differential read in that space is bijective at a point of the source.
-* `PartialDiffeomorph.hasDerivAt_comp_symm_of_mfderiv_eq_zero`: at a critical point of a map into a
-  normed space, read through a partial diffeomorphism into a normed space, the derivative along a
-  curve `t ↦ φ⁻¹ (L t)` vanishes.
-* `OpenPartialHomeomorph.hasFDerivAt_comp_symm_trans`: the chain rule for transitions
-  `ψ₀ ∘ ψ₂⁻¹ = (ψ₀ ∘ ψ₁⁻¹) ∘ (ψ₁ ∘ ψ₂⁻¹)` of open partial homeomorphisms into normed spaces.
-* `OpenPartialHomeomorph.contDiffOn_symm_trans_of_contMDiffOn`: the transition `ψ₂ ∘ ψ₁⁻¹` is
-  `C^n` on its source when `ψ₂` and `ψ₁⁻¹` are.
-* `OpenPartialHomeomorph.contDiffOn_symm_trans_and_symm_of_contMDiffOn`: the transition
-  `ψ₂ ∘ ψ₁⁻¹` and its inverse are `C^n` when `ψ₁`, `ψ₂` and their inverses are.
-* `PartialDiffeomorph.differentiableAt_comp_symm`: for partial diffeomorphisms into normed spaces,
-  the transition `ψ ∘ φ⁻¹` is differentiable.
-* `PartialDiffeomorph.contDiffAt_comp`: a map from a normed space that is `C^m` at a point sent
-  into the source of a partial diffeomorphism into a normed space reads in it as a `C^m` map.
-* `PartialDiffeomorph.fderiv_comp_symm_eq_comp`: the derivatives of transitions compose, the
-  chain rule `D(ψ ∘ φ⁻¹) = D(ψ ∘ χ⁻¹) ∘ D(χ ∘ φ⁻¹)`.
-* `PartialDiffeomorph.mvfderiv_eq_zero_iff_fderiv_comp_symm_eq_zero`: a map into a normed space
-  is critical at a point exactly when its coordinate expression through a partial diffeomorphism
-  onto a normed space is critical at the image point.
-* `PartialDiffeomorph.exists_norm_fderiv_comp_symm_le_mul_norm_fderiv_comp_extChartAt_symm`: on a
-  boundaryless manifold, the differential of a `C¹` map into a normed space read through a partial
-  diffeomorphism onto a normed space is bounded by a multiple of the one read in the preferred
-  chart.
-* `IsLocalDiffeomorphAt.mfderiv_apply_mfderiv_localInverse_apply`,
-  `IsLocalDiffeomorphAt.mfderiv_localInverse_apply_mfderiv_apply`: the differentials of a local
-  diffeomorphism and of its chosen local inverse are mutually inverse at corresponding points near
-  the base point.
+* {forward}`PartialDiffeomorph.mfderiv_symm_trans_apply_mfderiv_apply`: for partial diffeomorphisms
+  $`\Phi_1`, $`\Phi_2` out of the same manifold, the differential of $`\Phi_2 \circ \Phi_1^{-1}`
+  carries that of $`\Phi_1` to that of $`\Phi_2`.
+* {forward}`PartialDiffeomorph.mfderiv_trans`: the chain rule for composites of partial
+  diffeomorphisms.
+* {forward}`PartialDiffeomorph.mfderiv_trans_symm_apply`: if $`\Phi_1` and $`\Phi_2` have the same
+  value and differential at $`x`, the comparison $`\Phi_2^{-1} \circ \Phi_1` has the identity as
+  differential there.
+* {forward}`PartialDiffeomorph.isInvertible_mvfderiv`: for a partial diffeomorphism into a normed
+  space, the differential read in that space is a linear equivalence at a point of the source.
+* {forward}`PartialDiffeomorph.bijective_mvfderiv`: for a partial diffeomorphism into a normed
+  space, the differential read in that space is bijective at a point of the source.
+* {forward}`PartialDiffeomorph.hasDerivAt_comp_symm_of_mfderiv_eq_zero`: at a critical point of a
+  map into a normed space, read through a partial diffeomorphism into a normed space, the derivative
+  along a curve $`t \mapsto \varphi^{-1}(L(t))` vanishes.
+* {forward}`OpenPartialHomeomorph.hasFDerivAt_comp_symm_trans`: the chain rule for transitions
+  $`\psi_0 \circ \psi_2^{-1} = (\psi_0 \circ \psi_1^{-1}) \circ (\psi_1 \circ \psi_2^{-1})` of open
+  partial homeomorphisms into normed spaces.
+* {forward}`OpenPartialHomeomorph.contDiffOn_symm_trans_of_contMDiffOn`: the transition
+  $`\psi_2 \circ \psi_1^{-1}` is $`C^n` on its source when $`\psi_2` and $`\psi_1^{-1}` are.
+* {forward}`OpenPartialHomeomorph.contDiffOn_symm_trans_and_symm_of_contMDiffOn`: the transition
+  $`\psi_2 \circ \psi_1^{-1}` and its inverse are $`C^n` when $`\psi_1`, $`\psi_2` and their
+  inverses are.
+* {forward}`PartialDiffeomorph.differentiableAt_comp_symm`: for partial diffeomorphisms into normed
+  spaces, the transition $`\psi \circ \varphi^{-1}` is differentiable.
+* {forward}`PartialDiffeomorph.contDiffAt_comp`: a map from a normed space that is $`C^m` at a point
+  sent into the source of a partial diffeomorphism into a normed space reads in it as a $`C^m` map.
+* {forward}`PartialDiffeomorph.fderiv_comp_symm_eq_comp`: the derivatives of transitions compose,
+  the chain rule
+  $`D(\psi \circ \varphi^{-1}) = D(\psi \circ \chi^{-1}) \circ D(\chi \circ \varphi^{-1})`.
+* {forward}`PartialDiffeomorph.mvfderiv_eq_zero_iff_fderiv_comp_symm_eq_zero`: a map into a normed
+  space is critical at a point exactly when its coordinate expression through a partial
+  diffeomorphism onto a normed space is critical at the image point.
+* {forward}`PartialDiffeomorph.exists_norm_fderiv_comp_symm_le_mul_norm_fderiv_comp_extChartAt_symm`:
+  on a boundaryless manifold, the differential of a $`C^1` map into a normed space read through a
+  partial diffeomorphism onto a normed space is bounded by a multiple of the one read in the
+  preferred chart.
+* {forward}`IsLocalDiffeomorphAt.mfderiv_apply_mfderiv_localInverse_apply`,
+  {forward}`IsLocalDiffeomorphAt.mfderiv_localInverse_apply_mfderiv_apply`: the differentials of a
+  local diffeomorphism and of its chosen local inverse are mutually inverse at corresponding points
+  near the base point.
 -/
 
 public section
@@ -140,7 +152,7 @@ theorem IsLocalDiffeomorphAt.eq_of_linearEquiv_fin {f : M → N} {x : M} {a b : 
   simpa only [e.finrank_eq, e'.finrank_eq, Module.finrank_fin_fun] using hf.finrank_eq hn
 
 /-- The inverse of the differential of a local diffeomorphism undoes the differential:
-`(df_x)⁻¹ (df_x v) = v`. -/
+$`(df_x)^{-1} (df_x v) = v`. -/
 @[simp]
 theorem IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_symm_mfderiv_apply {f : M → N}
     {x : M} (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) (v : TangentSpace I x) :
@@ -149,7 +161,7 @@ theorem IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_symm_mfderiv_apply {
     ContinuousLinearEquiv.symm_apply_apply]
 
 /-- The differential of a local diffeomorphism undoes the inverse of the differential:
-`df_x ((df_x)⁻¹ w) = w`. -/
+$`df_x ((df_x)^{-1} w) = w`. -/
 @[simp]
 theorem IsLocalDiffeomorphAt.mfderiv_mfderivToContinuousLinearEquiv_symm_apply {f : M → N}
     {x : M} (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) (w : TangentSpace J (f x)) :
@@ -179,9 +191,9 @@ theorem mfderiv_apply_mfderiv_symm_apply (Φ : OpenPartialHomeomorph M N) {y : N
     mfderiv I J Φ (Φ.symm y) (mfderiv J I Φ.symm y v) = v :=
   Φ.symm.mfderiv_symm_apply_mfderiv_apply hy hΦs hΦ v
 
-/-- If an open partial homeomorphism `e` from `M` into its model space sends `x` to `0` with the
-identity as differential there, and its inverse is differentiable at `0`, then the inverse also has
-the identity as differential at `0`. -/
+/-- If an open partial homeomorphism {lean}`e` from {lean}`M` into its model space sends {lean}`x`
+to $`0` with the identity as differential there, and its inverse is differentiable at $`0`, then the
+inverse also has the identity as differential at $`0`. -/
 theorem mfderiv_symm_apply_of_hasMFDerivAt_id (e : OpenPartialHomeomorph M E) {x : M}
     (hx : x ∈ e.source) (hex : e x = 0) (hes : MDifferentiableAt 𝓘(𝕜, E) I e.symm 0)
     (he : HasMFDerivAt I 𝓘(𝕜, E) e x (ContinuousLinearMap.id 𝕜 E)) (w : E) :
@@ -199,9 +211,10 @@ section Transition
 variable {V₀ V₁ V₂ : Type*} [NormedAddCommGroup V₀] [NormedSpace 𝕜 V₀]
   [NormedAddCommGroup V₁] [NormedSpace 𝕜 V₁] [NormedAddCommGroup V₂] [NormedSpace 𝕜 V₂]
 
-/-- **The chain rule for transitions of charts.** For a point `x` in the sources of `ψ₁` and `ψ₂`,
-the transition `ψ₀ ∘ ψ₂⁻¹` agrees near `ψ₂ x` with `(ψ₀ ∘ ψ₁⁻¹) ∘ (ψ₁ ∘ ψ₂⁻¹)`, so its derivative
-there is the composite of the derivatives of the two transitions. -/
+/-- *The chain rule for transitions of charts.* For a point {lean}`x` in the sources of {lean}`ψ₁`
+and {lean}`ψ₂`, the transition $`\psi_0 \circ \psi_2^{-1}` agrees near {lean}`ψ₂ x` with
+$`(\psi_0 \circ \psi_1^{-1}) \circ (\psi_1 \circ \psi_2^{-1})`, so its derivative there is the
+composite of the derivatives of the two transitions. -/
 theorem hasFDerivAt_comp_symm_trans (ψ₀ : OpenPartialHomeomorph M V₀)
     (ψ₁ : OpenPartialHomeomorph M V₁) (ψ₂ : OpenPartialHomeomorph M V₂) {x : M}
     (hx₁ : x ∈ ψ₁.source) (hx₂ : x ∈ ψ₂.source) {D₀₁ : V₁ →L[𝕜] V₀} {D₁₂ : V₂ →L[𝕜] V₁}
@@ -218,8 +231,9 @@ theorem hasFDerivAt_comp_symm_trans (ψ₀ : OpenPartialHomeomorph M V₀)
   filter_upwards [hsource] with z hz
   simp [ψ₁.left_inv hz]
 
-/-- The transition `ψ₂ ∘ ψ₁⁻¹` between open partial homeomorphisms from `M` into normed spaces is
-`C^n` on its source when `ψ₂` is `C^n` on its source and `ψ₁⁻¹` is `C^n` on its target. -/
+/-- The transition $`\psi_2 \circ \psi_1^{-1}` between open partial homeomorphisms from {lean}`M`
+into normed spaces is $`C^n` on its source when {lean}`ψ₂` is $`C^n` on its source and
+$`\psi_1^{-1}` is $`C^n` on its target. -/
 theorem contDiffOn_symm_trans_of_contMDiffOn {ψ₁ : OpenPartialHomeomorph M V₁}
     {ψ₂ : OpenPartialHomeomorph M V₂} (hψ₂ : ContMDiffOn I 𝓘(𝕜, V₂) n ψ₂ ψ₂.source)
     (hψ₁ : ContMDiffOn 𝓘(𝕜, V₁) I n ψ₁.symm ψ₁.target) :
@@ -227,9 +241,9 @@ theorem contDiffOn_symm_trans_of_contMDiffOn {ψ₁ : OpenPartialHomeomorph M V�
   rw [trans_source, coe_trans]
   exact contMDiffOn_iff_contDiffOn.1 (hψ₂.comp (hψ₁.mono Set.inter_subset_left) fun _ hy ↦ hy.2)
 
-/-- The transition `ψ₂ ∘ ψ₁⁻¹` between open partial homeomorphisms from `M` into normed spaces is
-`C^n` on its source, and its inverse `ψ₁ ∘ ψ₂⁻¹` is `C^n` on its target, when `ψ₁`, `ψ₂` and their
-inverses are `C^n`. -/
+/-- The transition $`\psi_2 \circ \psi_1^{-1}` between open partial homeomorphisms from {lean}`M`
+into normed spaces is $`C^n` on its source, and its inverse $`\psi_1 \circ \psi_2^{-1}` is $`C^n` on
+its target, when {lean}`ψ₁`, {lean}`ψ₂` and their inverses are $`C^n`. -/
 theorem contDiffOn_symm_trans_and_symm_of_contMDiffOn {ψ₁ : OpenPartialHomeomorph M V₁}
     {ψ₂ : OpenPartialHomeomorph M V₂} (hψ₁ : ContMDiffOn I 𝓘(𝕜, V₁) n ψ₁ ψ₁.source)
     (hψ₁s : ContMDiffOn 𝓘(𝕜, V₁) I n ψ₁.symm ψ₁.target)
@@ -243,11 +257,12 @@ theorem contDiffOn_symm_trans_and_symm_of_contMDiffOn {ψ₁ : OpenPartialHomeom
 
 end Transition
 
-/-- **The chain rule for a change of chart into a normed space.** Let `ψ₁` and `ψ₂` be open
-partial homeomorphisms from `M` into normed spaces `F` and `F'`, and let `w` lie in the source of
-the transition `ψ₂ ∘ ψ₁⁻¹`. If `ψ₁` is differentiable at `ψ₁⁻¹ w` and the transition at `w`, then
-the differential of `ψ₂` at `ψ₁⁻¹ w`, read in `F'`, is that of `ψ₁` followed by the derivative of
-the transition at `w`. -/
+/-- *The chain rule for a change of chart into a normed space.* Let {lean}`ψ₁` and {lean}`ψ₂` be
+open partial homeomorphisms from {lean}`M` into normed spaces {lean}`F` and {lean}`F'`, and let
+{lean}`w` lie in the source of the transition $`\psi_2 \circ \psi_1^{-1}`. If {lean}`ψ₁` is
+differentiable at $`\psi_1^{-1} w` and the transition at {lean}`w`, then the differential of
+{lean}`ψ₂` at $`\psi_1^{-1} w`, read in {lean}`F'`, is that of {lean}`ψ₁` followed by the derivative
+of the transition at {lean}`w`. -/
 theorem mvfderiv_eq_fderiv_symm_trans_comp {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace 𝕜 F'] {ψ₁ : OpenPartialHomeomorph M F} {ψ₂ : OpenPartialHomeomorph M F'} {w : F}
     (hw : w ∈ (ψ₁.symm.trans ψ₂).source) (hψ₁ : MDifferentiableAt I 𝓘(𝕜, F) ψ₁ (ψ₁.symm w))
@@ -271,11 +286,12 @@ theorem mvfderiv_eq_fderiv_symm_trans_comp {F' : Type*} [NormedAddCommGroup F']
   -- and by `mfderiv_eq_fderiv` act as the identity by definition.
   rfl
 
-/-- **The chain rule for the inverse of a change of chart.** Let `ψ₁` and `ψ₂` be open partial
-homeomorphisms from `M` into normed spaces `F` and `F'`, and let `w` lie in the source of the
-transition `ψ₂ ∘ ψ₁⁻¹`. If `ψ₂⁻¹` is differentiable at the image of `w` under the transition and the
-transition at `w`, then the differential of `ψ₁⁻¹` at `w` is the derivative of the transition at
-`w` followed by the differential of `ψ₂⁻¹`. -/
+/-- *The chain rule for the inverse of a change of chart.* Let {lean}`ψ₁` and {lean}`ψ₂` be open
+partial homeomorphisms from {lean}`M` into normed spaces {lean}`F` and {lean}`F'`, and let {lean}`w`
+lie in the source of the transition $`\psi_2 \circ \psi_1^{-1}`. If $`\psi_2^{-1}` is differentiable
+at the image of {lean}`w` under the transition and the transition at {lean}`w`, then the
+differential of $`\psi_1^{-1}` at {lean}`w` is the derivative of the transition at {lean}`w`
+followed by the differential of $`\psi_2^{-1}`. -/
 theorem mfderiv_symm_eq_mfderiv_symm_comp_fderiv_symm_trans {F' : Type*} [NormedAddCommGroup F']
     [NormedSpace 𝕜 F'] {ψ₁ : OpenPartialHomeomorph M F} {ψ₂ : OpenPartialHomeomorph M F'}
     {w : F} (hw : w ∈ (ψ₁.symm.trans ψ₂).source)
@@ -293,11 +309,12 @@ theorem mfderiv_symm_eq_mfderiv_symm_comp_fderiv_symm_trans {F' : Type*} [Normed
   -- and by `mfderiv_eq_fderiv` act as the identity by definition.
   rfl
 
-/-- **The chain rule in charts.** Let `ψ` and `φ` be open partial homeomorphisms from `M` and `N`
-into normed spaces `E` and `F`, and let `f : M → N` with `x ∈ ψ.source` and `f x ∈ φ.source`. If
-`f`, `ψ⁻¹`, `φ` and `φ⁻¹` are differentiable at the corresponding points, then the derivative of
-the reading `φ ∘ f ∘ ψ⁻¹` of `f` at `ψ x`, followed by the differential of `φ⁻¹`, is the
-differential of `ψ⁻¹` followed by that of `f`. -/
+/-- *The chain rule in charts.* Let {lean}`ψ` and {lean}`φ` be open partial homeomorphisms from
+{lean}`M` and {lean}`N` into normed spaces {lean}`E` and {lean}`F`, and let $`f : M \to N` with
+{lean}`x ∈ ψ.source` and {lean}`f x ∈ φ.source`. If {lean}`f`, $`\psi^{-1}`, {lean}`φ` and
+$`\varphi^{-1}` are differentiable at the corresponding points, then the derivative of the reading
+$`\varphi \circ f \circ \psi^{-1}` of {lean}`f` at {lean}`ψ x`, followed by the differential of
+$`\varphi^{-1}`, is the differential of $`\psi^{-1}` followed by that of {lean}`f`. -/
 theorem mfderiv_symm_comp_fderiv_comp_comp_symm {ψ : OpenPartialHomeomorph M E}
     {φ : OpenPartialHomeomorph N F} {f : M → N} {x : M} (hx : x ∈ ψ.source)
     (hfx : f x ∈ φ.source) (hf : MDifferentiableAt I J f x)
@@ -384,9 +401,9 @@ theorem isInvertible_mfderiv (Φ : PartialDiffeomorph I J M N n) (hn : n ≠ 0) 
     (hx : x ∈ Φ.source) : (mfderiv I J Φ x).IsInvertible :=
   (Φ.isLocalDiffeomorphAt I J n hx).isInvertible_mfderiv hn
 
-/-- For partial diffeomorphisms `Φ₁` and `Φ₂` out of the same manifold whose sources contain `x`,
-the differential of the transition `Φ₂ ∘ Φ₁⁻¹` at `Φ₁ x` carries the differential of `Φ₁` at `x`
-to that of `Φ₂`. -/
+/-- For partial diffeomorphisms {lean}`Φ₁` and {lean}`Φ₂` out of the same manifold whose sources
+contain {lean}`x`, the differential of the transition $`\Phi_2 \circ \Phi_1^{-1}` at {lean}`Φ₁ x`
+carries the differential of {lean}`Φ₁` at {lean}`x` to that of {lean}`Φ₂`. -/
 theorem mfderiv_symm_trans_apply_mfderiv_apply {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] {H'' : Type*} [TopologicalSpace H''] {K : ModelWithCorners 𝕜 G H''}
     {P : Type*} [TopologicalSpace P] [ChartedSpace H'' P]
@@ -397,8 +414,9 @@ theorem mfderiv_symm_trans_apply_mfderiv_apply {G : Type*} [NormedAddCommGroup G
     (Φ₁.symm.mdifferentiableAt hn (Φ₁.map_source h₁)) (Φ₁.left_inv h₁),
     Φ₁.mfderiv_symm_apply_mfderiv_apply hn h₁]
 
-/-- **The chain rule for partial diffeomorphisms.** At a point of the source of `Ψ ∘ Φ`, its
-differential is the differential of `Ψ` at `Φ x` composed with that of `Φ` at `x`. -/
+/-- *The chain rule for partial diffeomorphisms.* At a point of the source of $`\Psi \circ \Phi`,
+its differential is the differential of {lean}`Ψ` at {lean}`Φ x` composed with that of {lean}`Φ` at
+{lean}`x`. -/
 theorem mfderiv_trans {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {H'' : Type*}
     [TopologicalSpace H''] {K : ModelWithCorners 𝕜 G H''} {P : Type*} [TopologicalSpace P]
     [ChartedSpace H'' P] (Φ : PartialDiffeomorph I J M N n) (Ψ : PartialDiffeomorph J K N P n)
@@ -408,9 +426,9 @@ theorem mfderiv_trans {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G] {H
   rw [coe_trans]
   exact mfderiv_comp x (Ψ.mdifferentiableAt hn hx.2) (Φ.mdifferentiableAt hn hx.1)
 
-/-- **Comparing two partial diffeomorphisms with the same first-order data.** If `Φ₁` and `Φ₂`
-take the same value and have the same differential at a point `x` of both sources, then the
-comparison `Φ₂⁻¹ ∘ Φ₁` has the identity as differential at `x`. -/
+/-- *Comparing two partial diffeomorphisms with the same first-order data.* If {lean}`Φ₁` and
+{lean}`Φ₂` take the same value and have the same differential at a point {lean}`x` of both sources,
+then the comparison $`\Phi_2^{-1} \circ \Phi_1` has the identity as differential at {lean}`x`. -/
 theorem mfderiv_trans_symm_apply (Φ₁ Φ₂ : PartialDiffeomorph I J M N n) (hn : n ≠ 0) {x : M}
     (h₁ : x ∈ Φ₁.source) (h₂ : x ∈ Φ₂.source) (h : Φ₁ x = Φ₂ x)
     (hd : mfderiv I J Φ₁ x = mfderiv I J Φ₂ x) (v : TangentSpace I x) :
@@ -437,9 +455,9 @@ theorem bijective_mvfderiv (Φ : PartialDiffeomorph I 𝓘(𝕜, F) M F n) (hn :
     (hx : x ∈ Φ.source) : Function.Bijective (mvfderiv I Φ x) :=
   (Φ.isInvertible_mvfderiv hn hx).bijective
 
-/-- At a critical point `φ⁻¹ (L t₀)` of a map `g` into a normed space, read through a partial
-diffeomorphism `φ` into a normed space, the derivative of `g` along the curve `t ↦ φ⁻¹ (L t)`
-vanishes at `t₀`. -/
+/-- At a critical point $`\varphi^{-1}(L(t_0))` of a map {lean}`g` into a normed space, read through
+a partial diffeomorphism {lean}`φ` into a normed space, the derivative of {lean}`g` along the curve
+$`t \mapsto \varphi^{-1}(L(t))` vanishes at {lean}`t₀`. -/
 theorem hasDerivAt_comp_symm_of_mfderiv_eq_zero {G : Type*} [NormedAddCommGroup G]
     [NormedSpace 𝕜 G] (φ : PartialDiffeomorph I 𝓘(𝕜, F) M F n) (hn : n ≠ 0) {g : M → G}
     {L : 𝕜 → F} {t₀ : 𝕜} (hL : DifferentiableAt 𝕜 L t₀) (ht₀ : L t₀ ∈ φ.target)
@@ -459,8 +477,8 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
   {G' : Type*} [NormedAddCommGroup G'] [NormedSpace 𝕜 G']
   {G'' : Type*} [NormedAddCommGroup G''] [NormedSpace 𝕜 G'']
 
-/-- The transition `ψ ∘ φ⁻¹` between two partial diffeomorphisms into normed spaces is
-differentiable at the image under `φ` of every point of both sources. -/
+/-- The transition $`\psi \circ \varphi^{-1}` between two partial diffeomorphisms into normed spaces
+is differentiable at the image under {lean}`φ` of every point of both sources. -/
 theorem differentiableAt_comp_symm (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n)
     (φ : PartialDiffeomorph I 𝓘(𝕜, G) M G n) (hn : n ≠ 0)
     {x : M} (hψ : x ∈ ψ.source) (hφ : x ∈ φ.source) :
@@ -468,9 +486,9 @@ theorem differentiableAt_comp_symm (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G
   mdifferentiableAt_iff_differentiableAt.1 <| (ψ.mdifferentiableAt hn hψ).comp_of_eq (φ x)
     (φ.symm.mdifferentiableAt hn (φ.map_source hφ)) (φ.left_inv hφ)
 
-/-- A map `f` which is `C^m` at a point `x` of the source of a `C^n` partial diffeomorphism `ψ`
-into a normed space, with `m ≤ n`, has a coordinate expression `f ∘ ψ⁻¹` which is `C^m` at
-`ψ x`. -/
+/-- A map {lean}`f` which is $`C^m` at a point {lean}`x` of the source of a $`C^n` partial
+diffeomorphism {lean}`ψ` into a normed space, with $`m \le n`, has a coordinate expression
+$`f \circ \psi^{-1}` which is $`C^m` at {lean}`ψ x`. -/
 theorem contDiffAt_comp_symm (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n) {m : WithTop ℕ∞}
     (hmn : m ≤ n) {f : M → G} {x : M} (hx : x ∈ ψ.source) (hf : ContMDiffAt I 𝓘(𝕜, G) m f x) :
     ContDiffAt 𝕜 m (f ∘ ψ.symm) (ψ x) :=
@@ -478,18 +496,18 @@ theorem contDiffAt_comp_symm (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n) {
     ((ψ.symm.contMDiffOn.contMDiffAt (ψ.open_target.mem_nhds (ψ.map_source hx))).of_le hmn)
     (ψ.left_inv hx)
 
-/-- A map `f` from a normed space which is `C^m` at a point `x` with `f x` in the source of a
-`C^n` partial diffeomorphism `ψ` into a normed space, with `m ≤ n`, has a reading `ψ ∘ f` which
-is `C^m` at `x`. -/
+/-- A map {lean}`f` from a normed space which is $`C^m` at a point {lean}`x` with {lean}`f x` in the
+source of a $`C^n` partial diffeomorphism {lean}`ψ` into a normed space, with $`m \le n`, has a
+reading $`\psi \circ f` which is $`C^m` at {lean}`x`. -/
 theorem contDiffAt_comp (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n) {m : WithTop ℕ∞}
     (hmn : m ≤ n) {f : G → M} {x : G} (hx : f x ∈ ψ.source) (hf : ContMDiffAt 𝓘(𝕜, G) I m f x) :
     ContDiffAt 𝕜 m (ψ ∘ f) x :=
   contMDiffAt_iff_contDiffAt.1 <|
     ((ψ.contMDiffOn.contMDiffAt (ψ.open_source.mem_nhds hx)).of_le hmn).comp x hf
 
-/-- A map `f` which is critical at a point `x` of the source of a partial diffeomorphism `ψ` of
-nonzero regularity into a normed space has a coordinate expression `f ∘ ψ⁻¹` which is critical at
-`ψ x`. -/
+/-- A map {lean}`f` which is critical at a point {lean}`x` of the source of a partial diffeomorphism
+{lean}`ψ` of nonzero regularity into a normed space has a coordinate expression $`f \circ \psi^{-1}`
+which is critical at {lean}`ψ x`. -/
 theorem fderiv_comp_symm_eq_zero (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n) (hn : n ≠ 0)
     {f : M → G} {x : M} (hx : x ∈ ψ.source) (hf : MDifferentiableAt I 𝓘(𝕜, G) f x)
     (hfx : mvfderiv I f x = 0) : fderiv 𝕜 (f ∘ ψ.symm) (ψ x) = 0 := by
@@ -500,10 +518,10 @@ theorem fderiv_comp_symm_eq_zero (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' 
   exact ContinuousLinearMap.ext fun u ↦
     (TauCeti.mvfderiv_eq_fderiv_apply _ _ u).symm.trans congr($h0 u)
 
-/-- **Criticality read through a partial diffeomorphism onto a normed space.** A map `f`
-differentiable at a point `x` of the source of a partial diffeomorphism `ψ` of nonzero regularity
-into a normed space is critical at `x` exactly when its coordinate expression `f ∘ ψ⁻¹` is critical
-at `ψ x`. -/
+/-- *Criticality read through a partial diffeomorphism onto a normed space.* A map {lean}`f`
+differentiable at a point {lean}`x` of the source of a partial diffeomorphism {lean}`ψ` of nonzero
+regularity into a normed space is critical at {lean}`x` exactly when its coordinate expression
+$`f \circ \psi^{-1}` is critical at {lean}`ψ x`. -/
 theorem mvfderiv_eq_zero_iff_fderiv_comp_symm_eq_zero (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n)
     (hn : n ≠ 0) {f : M → G} {x : M} (hx : x ∈ ψ.source) (hf : MDifferentiableAt I 𝓘(𝕜, G) f x) :
     mvfderiv I f x = 0 ↔ fderiv 𝕜 (f ∘ ψ.symm) (ψ x) = 0 := by
@@ -519,9 +537,10 @@ theorem mvfderiv_eq_zero_iff_fderiv_comp_symm_eq_zero (ψ : PartialDiffeomorph I
     TauCeti.mvfderiv_comp_eq_zero_iff_of_isInvertible hg (ψ.isInvertible_mfderiv hn hx),
     mvfderiv_eq_fderiv, h, ContinuousLinearMap.zero_comp]
 
-/-- **The chain rule for transitions.** For partial diffeomorphisms `ψ`, `χ`, `φ` into normed
-spaces whose sources contain `x`, the derivative of the transition `ψ ∘ φ⁻¹` at `φ x` is the
-derivative of `χ ∘ φ⁻¹` at `φ x` followed by that of `ψ ∘ χ⁻¹` at `χ x`. -/
+/-- *The chain rule for transitions.* For partial diffeomorphisms {lean}`ψ`, {lean}`χ`, {lean}`φ`
+into normed spaces whose sources contain {lean}`x`, the derivative of the transition
+$`\psi \circ \varphi^{-1}` at {lean}`φ x` is the derivative of $`\chi \circ \varphi^{-1}` at
+{lean}`φ x` followed by that of $`\psi \circ \chi^{-1}` at {lean}`χ x`. -/
 theorem fderiv_comp_symm_eq_comp (ψ : PartialDiffeomorph I 𝓘(𝕜, G'') M G'' n)
     (χ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n) (φ : PartialDiffeomorph I 𝓘(𝕜, G) M G n)
     (hn : n ≠ 0)
@@ -532,13 +551,15 @@ theorem fderiv_comp_symm_eq_comp (ψ : PartialDiffeomorph I 𝓘(𝕜, G'') M G'
     φ.toOpenPartialHomeomorph hχ hφ (ψ.differentiableAt_comp_symm χ hn hψ hχ).hasFDerivAt
     (χ.differentiableAt_comp_symm φ hn hχ hφ).hasFDerivAt).fderiv
 
-/-- **Bounds on the differential read through a partial diffeomorphism onto a normed space.** On a
-boundaryless `C¹` manifold, if `f` is `C¹` at `x` and `ψ` is a partial diffeomorphism of nonzero
-regularity from `M` to a normed space whose source contains `x`, then near `x` the Fréchet
-derivative of the coordinate expression `f ∘ ψ⁻¹` at `ψ y` has norm at most a fixed multiple of
-that of the coordinate expression of `f` in the preferred extended chart at `x`. Its special case
-for maximal-atlas charts is
-`TauCeti.exists_norm_fderiv_comp_extend_symm_le_mul_norm_fderiv_comp_extChartAt_symm`. -/
+/-- *Bounds on the differential read through a partial diffeomorphism onto a normed space.* On a
+boundaryless $`C^1` manifold, if {lean}`f` is $`C^1` at {lean}`x` and {lean}`ψ` is a partial
+diffeomorphism of nonzero regularity from {lean}`M` to a normed space whose source contains
+{lean}`x`, then near {lean}`x` the Fréchet derivative of the coordinate expression
+$`f \circ \psi^{-1}` at $`\psi y` has norm at most a fixed multiple of that of the coordinate
+expression of {lean}`f` in the preferred extended chart at {lean}`x`. Its special case for
+maximal-atlas charts is
+{name (scope := "TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic")}`TauCeti.exists_norm_fderiv_comp_extend_symm_le_mul_norm_fderiv_comp_extChartAt_symm`.
+-/
 theorem exists_norm_fderiv_comp_symm_le_mul_norm_fderiv_comp_extChartAt_symm [IsManifold I 1 M]
     [I.Boundaryless] (ψ : PartialDiffeomorph I 𝓘(𝕜, G') M G' n) (hn : n ≠ 0) {f : M → G}
     {x : M} (hx : x ∈ ψ.source) (hf : ContMDiffAt I 𝓘(𝕜, G) 1 f x) :
@@ -582,8 +603,9 @@ end Transition
 
 end PartialDiffeomorph
 
-/-- On the source of a partial diffeomorphism `Φ` agreeing with a local diffeomorphism `f`, the
-inverse of the differential of `f` is the differential of `Φ⁻¹`: `(df_x)⁻¹ = dΦ⁻¹_(f x)`. -/
+/-- On the source of a partial diffeomorphism {lean}`Φ` agreeing with a local diffeomorphism
+{lean}`f`, the inverse of the differential of {lean}`f` is the differential of $`\Phi^{-1}`:
+$`(df_x)^{-1} = d\Phi^{-1}_{f(x)}`. -/
 theorem IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_symm_apply {f : M → N} {x : M}
     (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) {Φ : PartialDiffeomorph I J M N n}
     (hfΦ : Set.EqOn f Φ Φ.source) (hx : x ∈ Φ.source) (w : TangentSpace J (f x)) :
@@ -601,15 +623,15 @@ namespace IsLocalDiffeomorphAt
 
 variable {f : M → N} {x : M}
 
-/-- On the target of the chosen local inverse of a local diffeomorphism `f`, `f` agrees with the
-inverse of that local inverse. -/
+/-- On the target of the chosen local inverse of a local diffeomorphism {lean}`f`, {lean}`f` agrees
+with the inverse of that local inverse. -/
 theorem eqOn_localInverse_symm (hf : IsLocalDiffeomorphAt I J n f x) :
     Set.EqOn f hf.localInverse.symm hf.localInverse.target := fun y hy ↦ by
   conv_lhs => rw [← hf.localInverse.right_inv hy]
   exact hf.localInverse_right_inv (hf.localInverse.map_target hy)
 
-/-- The differential of a local diffeomorphism `f` undoes the differential of its chosen local
-inverse `s` at a point `z` of the source of `s`: `df_(s z) (ds_z w) = w`. -/
+/-- The differential of a local diffeomorphism {lean}`f` undoes the differential of its chosen local
+inverse $`s` at a point {lean}`z` of the source of $`s`: $`df_{s z} (ds_z w) = w`. -/
 theorem mfderiv_apply_mfderiv_localInverse_apply (hf : IsLocalDiffeomorphAt I J n f x)
     (hn : n ≠ 0) {z : N} (hz : z ∈ hf.localInverse.source) (w : TangentSpace J z) :
     mfderiv I J f (hf.localInverse z) (mfderiv J I hf.localInverse z w) = w := by
@@ -617,8 +639,8 @@ theorem mfderiv_apply_mfderiv_localInverse_apply (hf : IsLocalDiffeomorphAt I J 
     hf.eqOn_localInverse_symm).mfderiv_eq]
   exact hf.localInverse.mfderiv_symm_apply_mfderiv_apply hn hz w
 
-/-- The differential of the chosen local inverse `s` of a local diffeomorphism `f` undoes the
-differential of `f` at a point `y` of the target of `s`: `ds_(f y) (df_y w) = w`. -/
+/-- The differential of the chosen local inverse $`s` of a local diffeomorphism {lean}`f` undoes the
+differential of {lean}`f` at a point {lean}`y` of the target of $`s`: $`ds_{f y} (df_y w) = w`. -/
 theorem mfderiv_localInverse_apply_mfderiv_apply (hf : IsLocalDiffeomorphAt I J n f x)
     (hn : n ≠ 0) {y : M} (hy : y ∈ hf.localInverse.target) (w : TangentSpace I y) :
     mfderiv J I hf.localInverse (f y) (mfderiv I J f y w) = w := by

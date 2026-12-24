@@ -8,33 +8,39 @@ module
 public import Mathlib.Geometry.Manifold.IsManifold.ExtChartAt
 public import TauCeti.Analysis.Calculus.ContDiff.Pi
 public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of manifolds
 
-Mathlib charts a finite product `∀ i, M i` of charted spaces by the products of charts of the
-factors (`piChartedSpace`), modelled on `ModelWithCorners.pi I`. This file proves that these charts
-form a `C^n` atlas when every factor is a `C^n` manifold, so that a finite product of `C^n`
-manifolds is a `C^n` manifold (`TauCeti.instIsManifoldPi`). The transition maps of product
-charts are the products of the transition maps of the factors, and a finite product of `C^n` maps
-is `C^n` (`ContDiffOn.piMap`). The extended chart of the product at `x` is the product of the
-extended charts of the factors at the coordinates of `x` (`TauCeti.extChartAt_pi`), and the
-product of boundaryless models is boundaryless.
+Mathlib charts a finite product $`\prod_i M(i)` of charted spaces by the products of charts of the
+factors ({name}`piChartedSpace`), modelled on {name}`ModelWithCorners.pi` of $`I`. This file proves
+that these charts form a $`C^n` atlas when every factor is a $`C^n` manifold, so that a finite
+product of $`C^n` manifolds is a $`C^n` manifold ({forward}`TauCeti.instIsManifoldPi`). The
+transition maps of product charts are the products of the transition maps of the factors, and a
+finite product of $`C^n` maps is $`C^n` ({name}`ContDiffOn.piMap`). The extended chart of the
+product at $`x` is the product of the extended charts of the factors at the coordinates of $`x`
+({forward}`TauCeti.extChartAt_pi`), and the product of boundaryless models is boundaryless.
 
-These are the finite-product analogues of Mathlib's `IsManifold.prod`, `contDiffGroupoid_prod` and
-`ModelWithCorners.range_eq_univ_prod` for binary products. They make tori `∀ i, AddCircle (p i)`,
-and more generally finite products of circles, lines and other manifolds, into manifolds.
+These are the finite-product analogues of Mathlib's {name}`IsManifold.prod`,
+{name}`contDiffGroupoid_prod` and {name}`ModelWithCorners.range_eq_univ_prod` for binary products.
+They make tori $`\prod_i \operatorname{AddCircle}(p(i))`, and more generally finite products of
+circles, lines and other manifolds, into manifolds.
 
 ## Main declarations
 
-* `ModelWithCorners.coe_pi`, `ModelWithCorners.coe_pi_symm`, `ModelWithCorners.range_pi`: the
-  product model acts coordinatewise, with range the product of the ranges.
-* `TauCeti.contDiffGroupoid_pi`: a finite product of `C^n` open partial homeomorphisms of the
-  model spaces is `C^n` for the product model.
-* `TauCeti.instIsManifoldPi`, `TauCeti.pi_mem_maximalAtlas`: a finite product of `C^n` manifolds is
-  a `C^n` manifold, and products of maximal-atlas charts belong to its maximal atlas.
-* `TauCeti.extChartAt_pi`, `TauCeti.extChartAt_pi_apply`: the extended charts of a finite
-  product.
+* {forward}`ModelWithCorners.coe_pi`, {forward}`ModelWithCorners.coe_pi_symm`,
+  {forward}`ModelWithCorners.range_pi`: the product model acts coordinatewise, with range the
+  product of the ranges.
+* {forward}`TauCeti.contDiffGroupoid_pi`: a finite product of $`C^n` open partial homeomorphisms of
+  the model spaces is $`C^n` for the product model.
+* {forward}`TauCeti.instIsManifoldPi`, {forward}`TauCeti.pi_mem_maximalAtlas`: a finite product of
+  $`C^n` manifolds is a $`C^n` manifold, and products of maximal-atlas charts belong to its maximal
+  atlas.
+* {forward}`TauCeti.extChartAt_pi`, {forward}`TauCeti.extChartAt_pi_apply`: the extended charts of a
+  finite product.
 -/
 
 public section
@@ -79,7 +85,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {ι : Type*} [Fintype ι]
   {M : ι → Type*} [∀ i, TopologicalSpace (M i)] [∀ i, ChartedSpace (H i) (M i)]
   {n : WithTop ℕ∞}
 
-/-- A finite product of `C^n` open partial homeomorphisms of the model spaces is `C^n` for the
+/-- A finite product of $`C^n` open partial homeomorphisms of the model spaces is $`C^n` for the
 product model with corners. -/
 theorem contDiffGroupoid_pi {e : ∀ i, OpenPartialHomeomorph (H i) (H i)}
     (he : ∀ i, e i ∈ contDiffGroupoid n (I i)) :
@@ -106,7 +112,7 @@ theorem contDiffGroupoid_pi {e : ∀ i, OpenPartialHomeomorph (H i) (H i)}
   rw [OpenPartialHomeomorph.pi_symm]
   exact key (fun i ↦ (e i).symm) fun i ↦ (he i).2
 
-/-- A finite product of `C^n` manifolds is a `C^n` manifold, modelled on the product model with
+/-- A finite product of $`C^n` manifolds is a $`C^n` manifold, modelled on the product model with
 corners. -/
 instance instIsManifoldPi [∀ i, IsManifold (I i) n (M i)] :
     IsManifold (ModelWithCorners.pi I) n (∀ i, M i) where
@@ -116,8 +122,8 @@ instance instIsManifoldPi [∀ i, IsManifold (I i) n (M i)] :
     exact contDiffGroupoid_pi fun i ↦
       (contDiffGroupoid n (I i)).compatible (hf i trivial) (hg i trivial)
 
-/-- A finite product of charts in the maximal `C^n` atlases of the factors belongs to the maximal
-`C^n` atlas of the finite product. -/
+/-- A finite product of charts in the maximal $`C^n` atlases of the factors belongs to the maximal
+$`C^n` atlas of the finite product. -/
 theorem pi_mem_maximalAtlas {e : ∀ i, OpenPartialHomeomorph (M i) (H i)}
     (he : ∀ i, e i ∈ IsManifold.maximalAtlas (I i) n (M i)) :
     OpenPartialHomeomorph.pi e ∈ IsManifold.maximalAtlas (ModelWithCorners.pi I) n (∀ i, M i) := by
@@ -127,14 +133,14 @@ theorem pi_mem_maximalAtlas {e : ∀ i, OpenPartialHomeomorph (M i) (H i)}
   exact ⟨contDiffGroupoid_pi fun i ↦ (he i (f i) (hf i trivial)).1,
     contDiffGroupoid_pi fun i ↦ (he i (f i) (hf i trivial)).2⟩
 
-/-- The extended chart of a finite product at `x` is the product of the extended charts of the
-factors at the coordinates of `x`. -/
+/-- The extended chart of a finite product at {lean}`x` is the product of the extended charts of the
+factors at the coordinates of {lean}`x`. -/
 theorem extChartAt_pi (x : ∀ i, M i) :
     extChartAt (ModelWithCorners.pi I) x = PartialEquiv.pi fun i ↦ extChartAt (I i) (x i) :=
   PartialEquiv.pi_trans _ _
 
-/-- Each coordinate of the extended chart of a finite product at `x` is the extended chart of the
-corresponding factor at the corresponding coordinate of `x`. -/
+/-- Each coordinate of the extended chart of a finite product at {lean}`x` is the extended chart of
+the corresponding factor at the corresponding coordinate of {lean}`x`. -/
 theorem extChartAt_pi_apply (x y : ∀ i, M i) (i : ι) :
     extChartAt (ModelWithCorners.pi I) x y i = extChartAt (I i) (x i) (y i) := by
   rw [extChartAt_pi, PartialEquiv.pi_apply, Pi.map_apply]

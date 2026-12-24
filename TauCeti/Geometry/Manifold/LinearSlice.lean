@@ -13,44 +13,49 @@ public import Mathlib.Geometry.Manifold.SmoothEmbedding
 import Mathlib.Geometry.Manifold.ContMDiff.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.Tangent
 import TauCeti.Topology.Algebra.Module.SubspaceExchange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Manifold structures from linear slice charts
 
 Ambient charts flattening a subset of a manifold onto a fixed linear slice induce a manifold
 structure on the subset with its original topology. If the ambient charts and their inverses are
-`C^n`, the induced atlas and the inclusion into the ambient manifold are `C^n`. A subset of a
-normed space is the case of the space modelled on itself. For a boundaryless ambient manifold,
-a linear identification of the product coordinates with the model vector space makes the inclusion
-a smooth embedding, with the transverse model as its immersion complement. The induced chart at
-`x` reads the tangential coordinate of the ambient chart at `x`, so its derivative is that of the
-tangential coordinate composed with that of the inclusion (`TauCeti.mfderiv_linearSliceChart`),
-and the derivative of the inclusion is injective
-(`TauCeti.injective_mfderiv_subtypeVal_linearSliceChartedSpace`).
+$`C^n`, the induced atlas and the inclusion into the ambient manifold are $`C^n`. A subset of a
+normed space is the case of the space modelled on itself. For a boundaryless ambient manifold, a
+linear identification of the product coordinates with the model vector space makes the inclusion a
+smooth embedding, with the transverse model as its immersion complement. The induced chart at $`x`
+reads the tangential coordinate of the ambient chart at $`x`, so its derivative is that of the
+tangential coordinate composed with that of the inclusion
+({forward}`TauCeti.mfderiv_linearSliceChart`), and the derivative of the inclusion is injective
+({forward}`TauCeti.injective_mfderiv_subtypeVal_linearSliceChartedSpace`).
 
-A slice chart of a subset `S` of a manifold, multiplied by the identity of a normed space `F`,
-flattens `F × S` (`TauCeti.exists_isSliceChart_univ_prod`).
+A slice chart of a subset $`S` of a manifold, multiplied by the identity of a normed space $`F`,
+flattens $`F \times S` ({forward}`TauCeti.exists_isSliceChart_univ_prod`).
 
-The existence statements `TauCeti.exists_isSmoothEmbedding_of_linearSubspaceCharts` and
-`TauCeti.exists_isSmoothEmbedding_of_finrankSubspaceCharts` record this embedding for a subset of
-a boundaryless manifold flattened near each of its points by smooth charts with values in the model
-vector space.
+The existence statements {forward}`TauCeti.exists_isSmoothEmbedding_of_linearSubspaceCharts` and
+{forward}`TauCeti.exists_isSmoothEmbedding_of_finrankSubspaceCharts` record this embedding for a
+subset of a boundaryless manifold flattened near each of its points by smooth charts with values in
+the model vector space.
 
 The construction requires neither finite dimension nor completeness. It reuses
-`IsSliceChart.subtypeChart`; the smooth-atlas argument follows the preferred-chart argument
-in `TauCeti.Geometry.Lie.Subgroup.Manifold`, without its group translations. The variant
-`exists_isManifold_of_finrankSubspaceCharts`, in which the flattening subspace may change from
-point to point and only its dimension is fixed, assumes a finite-dimensional model over a complete
-field: there linear isomorphisms are continuous and every subspace has a closed complement. Its
-two steps are stated separately: such charts can be replaced by charts flattening the subset onto
-one fixed subspace `L` with a closed complement `N`
-(`TauCeti.exists_linearSubspaceCharts_of_finrankSubspaceCharts`), and these, read in the product
-coordinates `L × N`, are linear-slice charts
-(`TauCeti.exists_linearSliceCharts_of_linearSubspaceCharts`).
+{name (full := TauCeti.IsSliceChart.subtypeChart)}`IsSliceChart.subtypeChart`; the smooth-atlas
+argument follows the preferred-chart argument in
+{module -checked}`TauCeti.Geometry.Lie.Subgroup.Manifold`, without its group translations. The
+variant
+{forward (full := TauCeti.exists_isManifold_of_finrankSubspaceCharts)}`exists_isManifold_of_finrankSubspaceCharts`,
+in which the flattening subspace may change from point to point and only its dimension is fixed,
+assumes a finite-dimensional model over a complete field: there linear isomorphisms are continuous
+and every subspace has a closed complement. Its two steps are stated separately: such charts can be
+replaced by charts flattening the subset onto one fixed subspace $`L` with a closed complement $`N`
+({forward}`TauCeti.exists_linearSubspaceCharts_of_finrankSubspaceCharts`), and these, read in the
+product coordinates $`L \times N`, are linear-slice charts
+({forward}`TauCeti.exists_linearSliceCharts_of_linearSubspaceCharts`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd edition (2013), Chapter 5.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd edition (2013), Chapter 5.
 -/
 
 public section
@@ -66,9 +71,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {s : Set M}
 
-/-- The derivative of a `C^n` chart `q` with values in the model vector space and with `C^n`
-inverse, for `n ≠ 0`, is invertible at each point of its source, so the preimage under it of a
-subspace `V` of the model space has the dimension of `V`. -/
+/-- The derivative of a $`C^n` chart {lean}`q` with values in the model vector space and with $`C^n`
+inverse, for $`n \ne 0`, is invertible at each point of its source, so the preimage under it of a
+subspace {lean}`V` of the model space has the dimension of {lean}`V`. -/
 theorem _root_.OpenPartialHomeomorph.finrank_comap_mfderiv {n : ℕ∞ω} (hn : n ≠ 0)
     {q : OpenPartialHomeomorph M E} (hq : ∀ z ∈ q.source, ContMDiffAt I 𝓘(𝕜, E) n q z)
     (hqs : ∀ z ∈ q.target, ContMDiffAt 𝓘(𝕜, E) I n q.symm z) (V : Submodule 𝕜 E) {x : M}
@@ -85,10 +90,10 @@ theorem _root_.OpenPartialHomeomorph.finrank_comap_mfderiv {n : ℕ∞ω} (hn : 
   -- not see through, so the two statements are matched up to definitional unfolding.
   exact key
 
-/-- **Slice charts of a product with a normed space.** If a chart `φ` of the maximal atlas of `N`
-flattens `S` onto a subspace `L`, then the product of the identity of a normed space `F` with `φ`,
-a chart of the maximal atlas of `F × N`, flattens `F × S` onto `F × L` near every point over the
-source of `φ`. -/
+/-- *Slice charts of a product with a normed space.* If a chart {lean}`φ` of the maximal atlas of
+{lean}`N` flattens {lean}`S` onto a subspace {lean}`L`, then the product of the identity of a normed
+space {lean}`F` with {lean}`φ`, a chart of the maximal atlas of $`F \times N`, flattens
+$`F \times S` onto $`F \times L` near every point over the source of {lean}`φ`. -/
 theorem exists_isSliceChart_univ_prod {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {N : Type*} [TopologicalSpace N] [ChartedSpace E N] {n : ℕ∞ω} [IsManifold 𝓘(𝕜, E) n N]
     {S : Set N} {L : Submodule 𝕜 E} {φ : OpenPartialHomeomorph N E}
@@ -137,7 +142,7 @@ theorem contDiffOn_linearSliceChart_transition (x y : s) :
     simp only [OpenPartialHomeomorph.coe_trans, Function.comp_apply, linearSliceChart_apply,
       coe_linearSliceChart_symm_apply e he x hwt, OpenPartialHomeomorph.coe_toPartialEquiv]) hv
 
-/-- Smooth ambient slice charts induce a `C^n` manifold structure on the subset. -/
+/-- Smooth ambient slice charts induce a $`C^n` manifold structure on the subset. -/
 theorem isManifold_linearSliceChartedSpace (hcover : ∀ x : s, (x : M) ∈ (e x).source) :
     letI := linearSliceChartedSpace e he hcover
     IsManifold 𝓘(𝕜, F) n s := by
@@ -150,8 +155,8 @@ theorem isManifold_linearSliceChartedSpace (hcover : ∀ x : s, (x : M) ∈ (e x
     contDiffOn_linearSliceChart_transition e he hsmooth hinv x y
 
 omit hsmooth in
-/-- The inclusion of a subset equipped with its linear-slice atlas is `C^n` when the ambient
-inverse charts are `C^n`. -/
+/-- The inclusion of a subset equipped with its linear-slice atlas is $`C^n` when the ambient
+inverse charts are $`C^n`. -/
 theorem contMDiff_subtypeVal_linearSliceChartedSpace
     (hcover : ∀ x : s, (x : M) ∈ (e x).source) :
     letI := linearSliceChartedSpace e he hcover
@@ -179,9 +184,10 @@ theorem contMDiff_subtypeVal_linearSliceChartedSpace
   rw [linearSliceChart_source] at hy
   rw [linearSliceChart_apply, (he x).mk_fst_zero_eq hy y.property, (e x).left_inv hy]
 
-/-- **The derivative of an induced chart.** At a point `y` of the source of the induced chart at
-`x`, for `n ≠ 0`, the derivative of that chart is the derivative of the tangential coordinate of
-the ambient chart at `x` composed with the derivative of the inclusion of the subset. -/
+/-- *The derivative of an induced chart.* At a point {lean}`y` of the source of the induced chart at
+{lean}`x`, for $`n \ne 0`, the derivative of that chart is the derivative of the tangential
+coordinate of the ambient chart at {lean}`x` composed with the derivative of the inclusion of the
+subset. -/
 theorem mfderiv_linearSliceChart (hn : n ≠ 0) (hcover : ∀ x : s, (x : M) ∈ (e x).source)
     (x y : s) (hy : (y : M) ∈ (e x).source) :
     letI := linearSliceChartedSpace e he hcover
@@ -195,7 +201,7 @@ theorem mfderiv_linearSliceChart (hn : n ≠ 0) (hcover : ∀ x : s, (x : M) ∈
     funext fun z ↦ linearSliceChart_apply e he x z
   rw [hfun, mfderiv_comp y (hfst.mdifferentiableAt hn) (hval.mdifferentiableAt hn)]
 
-/-- **The derivative of the inclusion is injective.** For `n ≠ 0`, the derivative of the inclusion
+/-- *The derivative of the inclusion is injective.* For $`n \ne 0`, the derivative of the inclusion
 of the subset, with its linear-slice structure, is injective at every point. -/
 theorem injective_mfderiv_subtypeVal_linearSliceChartedSpace (hn : n ≠ 0)
     (hcover : ∀ x : s, (x : M) ∈ (e x).source) (y : s) :
@@ -218,7 +224,8 @@ theorem injective_mfderiv_subtypeVal_linearSliceChartedSpace (hn : n ≠ 0)
 omit hsmooth hinv in
 /-- For smooth linear-slice charts of a boundaryless manifold, the inclusion is an immersion with
 the transverse model as complement. The linear equivalence identifies the product coordinates with
-the model vector space `E`, which the model `I` identifies with the model space `H`. -/
+the model vector space {lean}`E`, which the model {lean}`I` identifies with the model space
+{lean}`H`. -/
 theorem isImmersionOfComplement_subtypeVal_linearSliceChartedSpace
     (A : s → (F × G) ≃L[𝕜] E) [I.Boundaryless] [IsManifold I n M]
     (hs : ∀ x, ContMDiffOn I 𝓘(𝕜, F × G) n (e x) (e x).source)
@@ -278,8 +285,8 @@ theorem isSmoothEmbedding_subtypeVal_linearSliceChartedSpace
     IsEmbedding.subtypeVal⟩
 
 omit e he hsmooth hinv in
-/-- Ambient charts flattening `s` onto a complemented subspace `L` of the model, read in the
-product coordinates `L × N`, are linear-slice charts onto `L × {0}`. -/
+/-- Ambient charts flattening {lean}`s` onto a complemented subspace {lean}`L` of the model, read in
+the product coordinates $`L \times N`, are linear-slice charts onto $`L \times \{0\}`. -/
 theorem exists_linearSliceCharts_of_linearSubspaceCharts {L N : Submodule 𝕜 E}
     (hcompl : Submodule.IsTopCompl L N)
     (hcharts : ∀ y : s, ∃ q : OpenPartialHomeomorph M E, (y : M) ∈ q.source ∧
@@ -318,7 +325,7 @@ theorem exists_linearSliceCharts_of_linearSubspaceCharts {L N : Submodule 𝕜 E
 
 omit e he hsmooth hinv in
 /-- A subset of a manifold locally flattened onto a complemented linear subspace of the model is a
-`C^n` manifold modelled on that subspace, and its inclusion into the ambient manifold is `C^n`. -/
+$`C^n` manifold modelled on that subspace, and its inclusion into the ambient manifold is $`C^n`. -/
 theorem exists_isManifold_of_linearSubspaceCharts {L N : Submodule 𝕜 E}
     (hcompl : Submodule.IsTopCompl L N)
     (hcharts : ∀ y : s, ∃ q : OpenPartialHomeomorph M E, (y : M) ∈ q.source ∧
@@ -334,9 +341,9 @@ theorem exists_isManifold_of_linearSubspaceCharts {L N : Submodule 𝕜 E}
     contMDiff_subtypeVal_linearSliceChartedSpace e he hi hcover⟩
 
 omit e he hsmooth hinv in
-/-- Charts of a finite-dimensional model flattening `s` near each of its points onto some subspace
-of dimension `d` can be replaced by charts flattening `s` onto any fixed subspace `L` of dimension
-`d`, which has a complement. -/
+/-- Charts of a finite-dimensional model flattening {lean}`s` near each of its points onto some
+subspace of dimension $`d` can be replaced by charts flattening {lean}`s` onto any fixed subspace
+{lean}`L` of dimension $`d`, which has a complement. -/
 theorem exists_linearSubspaceCharts_of_finrankSubspaceCharts [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 E] {L : Submodule 𝕜 E}
     (hcharts : ∀ y ∈ s, ∃ (q : OpenPartialHomeomorph M E) (V : Submodule 𝕜 E), y ∈ q.source ∧
@@ -364,8 +371,8 @@ theorem exists_linearSubspaceCharts_of_finrankSubspaceCharts [CompleteSpace 𝕜
 
 omit e he hsmooth hinv in
 /-- A subset of a manifold modelled on a finite-dimensional space that is flattened near each of its
-points by a `C^n` chart onto some subspace of dimension `d` of the model is a `C^n` manifold
-modelled on any subspace `L` of dimension `d`, and its inclusion is `C^n`. -/
+points by a $`C^n` chart onto some subspace of dimension $`d` of the model is a $`C^n` manifold
+modelled on any subspace {lean}`L` of dimension $`d`, and its inclusion is $`C^n`. -/
 theorem exists_isManifold_of_finrankSubspaceCharts [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
     {L : Submodule 𝕜 E}
     (hcharts : ∀ y ∈ s, ∃ (q : OpenPartialHomeomorph M E) (V : Submodule 𝕜 E), y ∈ q.source ∧
@@ -384,10 +391,10 @@ section Embedding
 variable [I.Boundaryless] [IsManifold I n M]
 
 omit e he hsmooth hinv in
-/-- A subset of a boundaryless manifold, locally flattened onto a complemented linear subspace `L`
-of the model vector space `E` by `C^n` charts with values in `E`, is a `C^n` manifold modelled on
-`L`, and its inclusion into the ambient manifold is a `C^n` embedding. The atlas of the ambient
-manifold takes values in its model space `H`. -/
+/-- A subset of a boundaryless manifold, locally flattened onto a complemented linear subspace
+{lean}`L` of the model vector space {lean}`E` by $`C^n` charts with values in {lean}`E`, is a $`C^n`
+manifold modelled on {lean}`L`, and its inclusion into the ambient manifold is a $`C^n` embedding.
+The atlas of the ambient manifold takes values in its model space {lean}`H`. -/
 theorem exists_isSmoothEmbedding_of_linearSubspaceCharts {L N : Submodule 𝕜 E}
     (hcompl : Submodule.IsTopCompl L N)
     (hcharts : ∀ y : s, ∃ q : OpenPartialHomeomorph M E, (y : M) ∈ q.source ∧
@@ -409,11 +416,11 @@ theorem exists_isSmoothEmbedding_of_linearSubspaceCharts {L N : Submodule 𝕜 E
       (fun _ ↦ L.prodEquivOfIsTopCompl N hcompl) hs' hi' hcover⟩
 
 omit e he hsmooth hinv in
-/-- A subset of a boundaryless manifold modelled on a finite-dimensional vector space `E`, flattened
-near each of its points by a `C^n` chart with values in `E` onto some subspace of dimension `d` of
-`E`, is a `C^n` manifold modelled on any subspace `L` of dimension `d`, and its inclusion is a
-`C^n` embedding. The atlas of the ambient manifold takes values in its model space `H`, while each
-flattening chart takes values in `E`. -/
+/-- A subset of a boundaryless manifold modelled on a finite-dimensional vector space {lean}`E`,
+flattened near each of its points by a $`C^n` chart with values in {lean}`E` onto some subspace of
+dimension $`d` of {lean}`E`, is a $`C^n` manifold modelled on any subspace {lean}`L` of dimension
+$`d`, and its inclusion is a $`C^n` embedding. The atlas of the ambient manifold takes values in its
+model space {lean}`H`, while each flattening chart takes values in {lean}`E`. -/
 theorem exists_isSmoothEmbedding_of_finrankSubspaceCharts [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 E] {L : Submodule 𝕜 E}
     (hcharts : ∀ y ∈ s, ∃ (q : OpenPartialHomeomorph M E) (V : Submodule 𝕜 E), y ∈ q.source ∧

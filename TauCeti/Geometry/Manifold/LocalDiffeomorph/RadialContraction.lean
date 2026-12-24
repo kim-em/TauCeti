@@ -13,21 +13,24 @@ import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.NormedSpace
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial contractions as local diffeomorphisms
 
 On a finite-dimensional real normed space, the Euclidean radial contraction with a nonnegative
 parameter is a local diffeomorphism. Families of these contractions preserve manifold smoothness
-for every regularity at most `∞`.
+for every regularity at most $`\infty`.
 
-For a positive radius `r`, the contraction with parameter `r⁻²` is packaged as a `C^n` partial
-diffeomorphism `TauCeti.radialContractionPartialDiffeomorph` with source `univ` and target
-`Euclidean.ball c r`. Composing its inverse with a restricted extended chart shrinks any
-neighbourhood of an interior point of a `C^n` manifold (`n ≤ ∞`) to an open submanifold `C^n`
-diffeomorphic to the entire model space `E`
-(`TauCeti.exists_diffeomorph_modelSpace_of_isInteriorPoint` and
-`TauCeti.exists_diffeomorph_modelSpace`).
+For a positive radius $`r`, the contraction with parameter $`r^{-2}` is packaged as a $`C^n` partial
+diffeomorphism {forward}`TauCeti.radialContractionPartialDiffeomorph` with source {name}`Set.univ`
+and target {name}`Euclidean.ball` with center $`c` and radius $`r`. Composing its inverse with a
+restricted extended chart shrinks any neighbourhood of an interior point of a $`C^n` manifold
+($`n \le \infty`) to an open submanifold $`C^n` diffeomorphic to the entire model space $`E`
+({forward}`TauCeti.exists_diffeomorph_modelSpace_of_isInteriorPoint` and
+{forward}`TauCeti.exists_diffeomorph_modelSpace`).
 -/
 
 public section
@@ -55,8 +58,8 @@ theorem isLocalDiffeomorph_radialContraction (c : E) (hn : n ≤ ∞) {κ : ℝ}
     (by simp [hsource])
     fun z _ => by simp [← hΘeq]
 
-/-- A `C^n` family of radial contractions with nonnegative parameters, applied to a `C^n`
-family of points, is `C^n` for `n ≤ ∞`. -/
+/-- A $`C^n` family of radial contractions with nonnegative parameters, applied to a $`C^n`
+family of points, is $`C^n` for $`n \le \infty`. -/
 theorem contMDiff_radialContraction {E' H' X : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace X]
     [ChartedSpace H' X] (c : E) (hn : n ≤ ∞) {κ : X → ℝ} {y : X → E} (hκ : ContMDiff J 𝓘(ℝ) n κ)
@@ -65,15 +68,17 @@ theorem contMDiff_radialContraction {E' H' X : Type*} [NormedAddCommGroup E']
   ((contDiffOn_radialContraction c).of_le hn).contMDiffOn.comp_contMDiff (hκ.prodMk_space hy)
     fun x => add_pos_of_pos_of_nonneg zero_lt_one (mul_nonneg (hκ₀ x) (sq_nonneg _))
 
-/-- For `r > 0` and `n ≤ ∞`, the radial contraction about `c` with parameter `r⁻²` as a `C^n`
-partial diffeomorphism of `E` with source `univ` and target `Euclidean.ball c r`. -/
+/-- For $`r > 0` and $`n \le \infty`, the radial contraction about {lean}`c` with parameter
+$`r^{-2}` as a $`C^n` partial diffeomorphism of {lean}`E` with source {name}`univ` and target
+{lean}`Euclidean.ball c r`. -/
 def radialContractionPartialDiffeomorph (c : E) (hn : n ≤ ∞) {r : ℝ} (hr : 0 < r) :
     PartialDiffeomorph 𝓘(ℝ, E) 𝓘(ℝ, E) E E n :=
   let h := exists_radialContraction_eq_openPartialHomeomorph c (κ := r⁻¹ ^ 2) (by positivity)
   PartialDiffeomorph.ofOpenPartialHomeomorph h.choose
     (h.choose_spec.2.1.of_le hn) (h.choose_spec.2.2.1.of_le hn)
 
-/-- The forward map of `radialContractionPartialDiffeomorph` is `radialContraction c (r⁻¹ ^ 2)`. -/
+/-- The forward map of {name}`radialContractionPartialDiffeomorph` is
+{lean}`radialContraction c (r⁻¹ ^ 2)`. -/
 @[simp]
 theorem coe_radialContractionPartialDiffeomorph (c : E) (hn : n ≤ ∞) {r : ℝ} (hr : 0 < r) :
     ⇑(radialContractionPartialDiffeomorph c hn hr) = radialContraction c (r⁻¹ ^ 2) := by
@@ -83,7 +88,7 @@ theorem coe_radialContractionPartialDiffeomorph (c : E) (hn : n ≤ ∞) {r : �
     PartialDiffeomorph.ofOpenPartialHomeomorph_toPartialEquiv]
   exact congrFun h.choose_spec.2.2.2 x
 
-/-- The source of `radialContractionPartialDiffeomorph` is `Set.univ`. -/
+/-- The source of {name}`radialContractionPartialDiffeomorph` is {name}`Set.univ`. -/
 @[simp]
 theorem radialContractionPartialDiffeomorph_source (c : E) (hn : n ≤ ∞) {r : ℝ} (hr : 0 < r) :
     (radialContractionPartialDiffeomorph c hn hr).source = univ := by
@@ -92,7 +97,7 @@ theorem radialContractionPartialDiffeomorph_source (c : E) (hn : n ≤ ∞) {r :
     PartialDiffeomorph.ofOpenPartialHomeomorph_toPartialEquiv]
   exact h.choose_spec.1
 
-/-- The target of `radialContractionPartialDiffeomorph` is `Euclidean.ball c r`. -/
+/-- The target of {name}`radialContractionPartialDiffeomorph` is {lean}`Euclidean.ball c r`. -/
 @[simp]
 theorem radialContractionPartialDiffeomorph_target (c : E) (hn : n ≤ ∞) {r : ℝ} (hr : 0 < r) :
     (radialContractionPartialDiffeomorph c hn hr).target = Euclidean.ball c r := by
@@ -100,15 +105,15 @@ theorem radialContractionPartialDiffeomorph_target (c : E) (hn : n ≤ ∞) {r :
     radialContractionPartialDiffeomorph_source, image_univ, coe_radialContractionPartialDiffeomorph,
     range_radialContraction c hr]
 
-/-- `radialContractionPartialDiffeomorph` fixes its centre `c`. -/
+/-- {name}`radialContractionPartialDiffeomorph` fixes its centre {lean}`c`. -/
 @[simp]
 theorem radialContractionPartialDiffeomorph_self (c : E) (hn : n ≤ ∞) {r : ℝ} (hr : 0 < r) :
     radialContractionPartialDiffeomorph c hn hr c = c := by
   simp
 
-/-- Every neighbourhood `U` of an interior point `x₀` of a `C^n` manifold (`n ≤ ∞`) contains an
-open neighbourhood `W` of `x₀` admitting a `C^n` diffeomorphism onto the whole model space `E`
-sending `x₀` to `0`. -/
+/-- Every neighbourhood {lean}`U` of an interior point {lean}`x₀` of a $`C^n` manifold
+($`n \le \infty`) contains an open neighbourhood $`W` of {lean}`x₀` admitting a $`C^n`
+diffeomorphism onto the whole model space {lean}`E` sending {lean}`x₀` to $`0`. -/
 theorem exists_diffeomorph_modelSpace_of_isInteriorPoint
     {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I n M]
@@ -156,9 +161,9 @@ theorem exists_diffeomorph_modelSpace_of_isInteriorPoint
     rw [Ξ.toDiffeomorphSourceTarget_symm_apply_coe]
     exact Ξ.left_inv (hΞsource ▸ mem_univ 0)
 
-/-- On a boundaryless `C^n` manifold (`n ≤ ∞`), every neighbourhood `U` of `x₀` contains an open
-neighbourhood `W` of `x₀` admitting a `C^n` diffeomorphism onto the whole model space `E` sending
-`x₀` to `0`. -/
+/-- On a boundaryless $`C^n` manifold ($`n \le \infty`), every neighbourhood {lean}`U` of {lean}`x₀`
+contains an open neighbourhood $`W` of {lean}`x₀` admitting a $`C^n` diffeomorphism onto the whole
+model space {lean}`E` sending {lean}`x₀` to $`0`. -/
 theorem exists_diffeomorph_modelSpace
     {H M : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I n M] [BoundarylessManifold I M]

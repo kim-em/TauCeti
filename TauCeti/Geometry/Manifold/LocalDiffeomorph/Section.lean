@@ -13,6 +13,9 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Topology.FiberBundle.Countable
 import TauCeti.Topology.FiberBundle.LocallyCompact
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Assembling local diffeomorphisms near a section
@@ -23,20 +26,20 @@ diffeomorphism. Neither the section nor its image needs to be compact. The sourc
 be kept inside a prescribed open set on which local invertibility is known. Nonemptiness
 of the ambient source is needed to define the inverse outside its target.
 
-`IsLocalDiffeomorphOn.exists_partialDiffeomorph_near_section` is the smooth assembly
-step for normal-exponential coordinates: the section is the zero section of the normal
-bundle and the retraction is its bundle projection. The conclusion supplies a smooth
-inverse on one neighbourhood of the entire embedded submanifold.
-`TauCeti.exists_partialDiffeomorph_near_section_of_isLocalDiffeomorphAt` needs local
+{forward}`IsLocalDiffeomorphOn.exists_partialDiffeomorph_near_section` is the smooth assembly step
+for normal-exponential coordinates: the section is the zero section of the normal bundle and the
+retraction is its bundle projection. The conclusion supplies a smooth inverse on one neighbourhood
+of the entire embedded submanifold.
+{forward}`TauCeti.exists_partialDiffeomorph_near_section_of_isLocalDiffeomorphAt` needs local
 invertibility only along the section, and also keeps the target inside a prescribed open set.
-`TauCeti.exists_partialDiffeomorph_near_zeroSection_of_isLocalDiffeomorphAt` specializes it to the
-zero section of a vector bundle over a finite-dimensional manifold, where the metrizability and
-nonemptiness of the total space come for free.
+{forward}`TauCeti.exists_partialDiffeomorph_near_zeroSection_of_isLocalDiffeomorphAt` specializes it
+to the zero section of a vector bundle over a finite-dimensional manifold, where the metrizability
+and nonemptiness of the total space come for free.
 
-The construction uses `Topology.IsInducing.exists_injOn_neighborhood_section` for global
-injectivity and `IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn` for the smooth inverse.
+The construction uses {name}`Topology.IsInducing.exists_injOn_neighborhood_section` for global
+injectivity and {name}`IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn` for the smooth inverse.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 Theorem 6.24 (tubular neighbourhoods).
 -/
 
@@ -90,11 +93,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace.PseudoMetrizableSpace M] [TopologicalSpace.PseudoMetrizableSpace N]
   [Nonempty M] {n : ℕ∞ω} {f : M → N} {s : B → M} {O : Set M} {O' : Set N}
 
-/-- A map which is a local diffeomorphism at every point of a continuous retraction section,
-and whose restriction to the section induces the base topology, is a partial diffeomorphism on
-a neighbourhood of the whole section. The source stays inside a prescribed open neighbourhood
-`O` of the section, the target inside a prescribed open neighbourhood `O'` of its image, and the
-forward map is unchanged. -/
+/-- A map which is a local diffeomorphism at every point of a continuous retraction section, and
+whose restriction to the section induces the base topology, is a partial diffeomorphism on a
+neighbourhood of the whole section. The source stays inside a prescribed open neighbourhood
+{lean}`O` of the section, the target inside a prescribed open neighbourhood {lean}`O'` of its image,
+and the forward map is unchanged. -/
 theorem exists_partialDiffeomorph_near_section_of_isLocalDiffeomorphAt
     (hf : ∀ b, IsLocalDiffeomorphAt I J n f (s b)) (hO : IsOpen O) (hsO : range s ⊆ O)
     (hO' : IsOpen O') (hsO' : range (f ∘ s) ⊆ O') (hs : Continuous s)
@@ -140,8 +143,8 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 /-- A map on the total space of a vector bundle over a finite-dimensional manifold, which is a
 local diffeomorphism at every point of the zero section and whose restriction to the zero section
 induces the base topology, is a partial diffeomorphism on a neighbourhood of the whole zero
-section. The source stays inside a prescribed open neighbourhood `O` of the zero section, the
-target inside a prescribed open neighbourhood `O'` of its image, and the forward map is
+section. The source stays inside a prescribed open neighbourhood {lean}`O` of the zero section, the
+target inside a prescribed open neighbourhood {lean}`O'` of its image, and the forward map is
 unchanged. Nonemptiness of the base is used only to define the inverse outside the target. -/
 theorem exists_partialDiffeomorph_near_zeroSection_of_isLocalDiffeomorphAt
     (hf : ∀ b, IsLocalDiffeomorphAt (IB.prod 𝓘(ℝ, F)) I n f (zeroSection F V b))

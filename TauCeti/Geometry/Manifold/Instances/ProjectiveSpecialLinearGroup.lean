@@ -13,69 +13,81 @@ public import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup.Proje
 public import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Geometry.Lie.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The complex Lie group `PSL(n, ℂ)`
+# The complex Lie group $`\operatorname{PSL}(n, \mathbb{C})`
 
-The projective special linear group `PSL(n, ℂ) = SL(n, ℂ) ⧸ Z(SL(n, ℂ))` is an open subset of the
-projective space of `n × n` matrices: the class of `A` is sent to the line of `A`, and this map
-`Matrix.ProjectiveSpecialLinearGroup.toProjectivization` is an open embedding
-(`Matrix.ProjectiveSpecialLinearGroup.isOpenEmbedding_toProjectivization`). For `n = 2` its image
-is the complement of the determinant quadric in `ℂℙ³`. This file gives `PSL(n, ℂ)` the complex
-analytic structure of this open subset and shows that it is a complex analytic Lie group.
+The projective special linear group
+$`\operatorname{PSL}(n, \mathbb{C}) = \operatorname{SL}(n, \mathbb{C}) / Z(\operatorname{SL}(n, \mathbb{C}))`
+is an open subset of the projective space of $`n \times n` matrices: the class of $`A` is sent to
+the line of $`A`, and this map {name}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization` is an
+open embedding ({name}`Matrix.ProjectiveSpecialLinearGroup.isOpenEmbedding_toProjectivization`). For
+$`n = 2` its image is the complement of the determinant quadric in $`\mathbb{CP}^3`. This file gives
+$`\operatorname{PSL}(n, \mathbb{C})` the complex analytic structure of this open subset and shows
+that it is a complex analytic Lie group.
 
-Listing the entries of a matrix along an enumeration of `n × n` (`Matrix.entryEquiv`)
-identifies the matrices with `ℂ^(card n * card n)` (`Matrix.flattenEquiv`), and hence their
-projective space with the standard complex projective space, which is an analytic manifold
-(`Projectivization.instIsManifold`). The composite
+Listing the entries of a matrix along an enumeration of $`n \times n` ({name}`Matrix.entryEquiv`)
+identifies the matrices with $`\mathbb{C}^{\operatorname{card} n \cdot \operatorname{card} n}`
+({name}`Matrix.flattenEquiv`), and hence their projective space with the standard complex projective
+space, which is an analytic manifold ({name}`Projectivization.instIsManifold`). The composite
 
-`Matrix.ProjectiveSpecialLinearGroup.toProjectiveSpace : PSL(n, ℂ) → ℙ ℂ (Fin (N + 1) → ℂ)`,
+{forward}`Matrix.ProjectiveSpecialLinearGroup.toProjectiveSpace` :
+$`\operatorname{PSL}(n, \mathbb{C})` → {forward_lean}`ℙ ℂ (Fin (N + 1) → ℂ)`,
 
-with `N + 1 = card n * card n`, is an open embedding, and the charts of `PSL(n, ℂ)` are pulled
-back along it (`Matrix.ProjectiveSpecialLinearGroup.instChartedSpace`). They are modelled on
-`Matrix.SpecialLinearGroup.Model n ℂ = ℂ^(card n * card n - 1)`, the model of `SL(n, ℂ)`, and the
-embedding is an analytic local diffeomorphism. So a map into `PSL(n, ℂ)` is analytic exactly when
-it is continuous and its composite with the embedding is
-(`Matrix.ProjectiveSpecialLinearGroup.contMDiff_iff_contMDiff_toProjectiveSpace_comp`).
+with $`N + 1 = \operatorname{card} n \cdot \operatorname{card} n`, is an open embedding, and the
+charts of $`\operatorname{PSL}(n, \mathbb{C})` are pulled back along it
+({forward}`Matrix.ProjectiveSpecialLinearGroup.instChartedSpace`). They are modelled on
+$`\operatorname{Model}(n, \mathbb{C}) = \mathbb{C}^{\operatorname{card} n \cdot \operatorname{card} n - 1}`,
+the model of $`\operatorname{SL}(n, \mathbb{C})`, and the embedding is an analytic local
+diffeomorphism. So a map into $`\operatorname{PSL}(n, \mathbb{C})` is analytic exactly when it is
+continuous and its composite with the embedding is
+({forward}`Matrix.ProjectiveSpecialLinearGroup.contMDiff_iff_contMDiff_toProjectiveSpace_comp`).
 
-The group operations are analytic. Near a pair of points, the lines of their matrices have
-analytic homogeneous coordinates, normalized to `1` in a fixed standard affine chart
-(`Projectivization.contMDiffOn_insertNth_affineChart`). Products and inverses can be computed on
-any representing matrices
-(`Matrix.ProjectiveSpecialLinearGroup.toProjectivization_mul_of_eq_mk` and
-`Matrix.ProjectiveSpecialLinearGroup.toProjectivization_inv_of_eq_mk`), the inverse through the
-adjugate, whose entries are polynomials. So the line of a product or an inverse has analytic
+The group operations are analytic. Near a pair of points, the lines of their matrices have analytic
+homogeneous coordinates, normalized to $`1` in a fixed standard affine chart
+({name}`Projectivization.contMDiffOn_insertNth_affineChart`). Products and inverses can be computed
+on any representing matrices
+({name}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization_mul_of_eq_mk` and
+{name}`Matrix.ProjectiveSpecialLinearGroup.toProjectivization_inv_of_eq_mk`), the inverse through
+the adjugate, whose entries are polynomials. So the line of a product or an inverse has analytic
 homogeneous coordinates near every point, and it depends analytically on the factors
-(`Projectivization.contMDiffAt_of_eventually_eq_mk`). Hence `PSL(n, ℂ)` is a complex analytic Lie
-group (`Matrix.ProjectiveSpecialLinearGroup.instLieGroup`), and so a real analytic one on the same
-charts. The projection `SL(n, ℂ) → PSL(n, ℂ)` is analytic for the analytic structure of
-`SL(n, ℂ)` as a level set of the determinant
-(`Matrix.ProjectiveSpecialLinearGroup.contMDiff_mk`).
+({name}`Projectivization.contMDiffAt_of_eventually_eq_mk`). Hence
+$`\operatorname{PSL}(n, \mathbb{C})` is a complex analytic Lie group
+({forward}`Matrix.ProjectiveSpecialLinearGroup.instLieGroup`), and so a real analytic one on the
+same charts. The projection
+$`\operatorname{SL}(n, \mathbb{C}) \to \operatorname{PSL}(n, \mathbb{C})` is analytic for the
+analytic structure of $`\operatorname{SL}(n, \mathbb{C})` as a level set of the determinant
+({forward}`Matrix.ProjectiveSpecialLinearGroup.contMDiff_mk`).
 
-For `n = 2` this is the complex structure on the group of Möbius transformations of the Riemann
+For $`n = 2` this is the complex structure on the group of Möbius transformations of the Riemann
 sphere that is needed to make their action on the sphere holomorphic and the orbit map of an
 ordered triple of distinct points biholomorphic; neither statement is proved here.
 
 ## Main declarations
 
-* `Matrix.ProjectiveSpecialLinearGroup.toProjectiveSpace`: the open embedding of `PSL(n, ℂ)` into
-  `ℙ ℂ (Fin (N + 1) → ℂ)`.
-* `Matrix.ProjectiveSpecialLinearGroup.instChartedSpace`,
-  `Matrix.ProjectiveSpecialLinearGroup.instIsManifold`: the analytic manifold structure.
-* `Matrix.ProjectiveSpecialLinearGroup.isLocalDiffeomorph_toProjectiveSpace`: the embedding is an
-  analytic local diffeomorphism.
-* `Matrix.ProjectiveSpecialLinearGroup.contMDiff_iff_contMDiff_toProjectiveSpace_comp`: maps into
-  `PSL(n, ℂ)` are analytic exactly when their composites with the embedding are.
-* `Matrix.ProjectiveSpecialLinearGroup.instLieGroup`,
-  `Matrix.ProjectiveSpecialLinearGroup.instRealLieGroup`: the complex and real analytic Lie group
-  structures.
-* `Matrix.ProjectiveSpecialLinearGroup.contMDiff_mk`: the projection from `SL(n, ℂ)` is analytic.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.toProjectiveSpace`: the open embedding of
+  $`\operatorname{PSL}(n, \mathbb{C})` into $`\mathbb{P}(\operatorname{Fin}(N + 1) \to \mathbb{C})`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.instChartedSpace`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.instIsManifold`: the analytic manifold structure.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.isLocalDiffeomorph_toProjectiveSpace`: the embedding
+  is an analytic local diffeomorphism.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.contMDiff_iff_contMDiff_toProjectiveSpace_comp`:
+  maps into $`\operatorname{PSL}(n, \mathbb{C})` are analytic exactly when their composites with the
+  embedding are.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.instLieGroup`,
+  {forward}`Matrix.ProjectiveSpecialLinearGroup.instRealLieGroup`: the complex and real analytic Lie
+  group structures.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.contMDiff_mk`: the projection from
+  $`\operatorname{SL}(n, \mathbb{C})` is analytic.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Chapter 0, §1 (complex
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Chapter 0, §1 (complex
   projective space and its affine charts).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2 (the Möbius transformations of the Riemann sphere).
 -/
 
@@ -93,9 +105,9 @@ variable {n : Type*} [Fintype n] [Nonempty n]
 variable [DecidableEq n]
 
 variable (n) in
-/-- The embedding of `PSL(n, ℂ)` into the standard complex projective space of dimension
-`card n * card n - 1`: the line of a representing matrix, with its entries listed along
-`entryEquiv n`. -/
+/-- The embedding of $`\operatorname{PSL}(n, \mathbb{C})` into the standard complex projective space
+of dimension $`\operatorname{card} n \cdot \operatorname{card} n - 1`: the line of a representing
+matrix, with its entries listed along {lean}`entryEquiv n`. -/
 def toProjectiveSpace :
     ProjectiveSpecialLinearGroup n ℂ → ℙ ℂ (Fin (Fintype.card n * Fintype.card n - 1 + 1) → ℂ) :=
   (flattenEquiv n ℂ).mapProjectivization ∘ toProjectivization n ℂ
@@ -110,12 +122,13 @@ theorem toProjectiveSpace_mk (A : SpecialLinearGroup n ℂ) :
       .mk ℂ (flattenEquiv n ℂ A) ((LinearEquiv.map_ne_zero_iff _).2 A.coe_ne_zero) := by
   simp [toProjectiveSpace_apply, ContinuousLinearEquiv.mapProjectivization_mk]
 
-/-- The embedding of `PSL(n, ℂ)` into projective space is an open embedding. -/
+/-- The embedding of $`\operatorname{PSL}(n, \mathbb{C})` into projective space is an open
+embedding. -/
 theorem isOpenEmbedding_toProjectiveSpace : IsOpenEmbedding (toProjectiveSpace n) :=
   (flattenEquiv n ℂ).mapProjectivization.isOpenEmbedding.comp isOpenEmbedding_toProjectivization
 
-/-- Reading the homogeneous coordinates of `toProjectiveSpace n g` as a matrix gives homogeneous
-coordinates of `toProjectivization n ℂ g`. -/
+/-- Reading the homogeneous coordinates of {lean}`toProjectiveSpace n g` as a matrix gives
+homogeneous coordinates of {lean}`toProjectivization n ℂ g`. -/
 theorem toProjectivization_eq_mk_of_toProjectiveSpace_eq_mk {g : ProjectiveSpecialLinearGroup n ℂ}
     {v : Fin (Fintype.card n * Fintype.card n - 1 + 1) → ℂ} {hv : v ≠ 0}
     (h : toProjectiveSpace n g = .mk ℂ v hv) :
@@ -127,33 +140,34 @@ theorem toProjectivization_eq_mk_of_toProjectiveSpace_eq_mk {g : ProjectiveSpeci
 
 /-! ### The analytic structure -/
 
-/-- The analytic charts of `PSL(n, ℂ)`, pulled back from the projective space of matrices along
-the open embedding `toProjectiveSpace n`. -/
+/-- The analytic charts of $`\operatorname{PSL}(n, \mathbb{C})`, pulled back from the projective
+space of matrices along the open embedding {lean}`toProjectiveSpace n`. -/
 @[instance_reducible]
 instance instChartedSpace :
     ChartedSpace (SpecialLinearGroup.Model n ℂ) (ProjectiveSpecialLinearGroup n ℂ) :=
   (isOpenEmbedding_toProjectiveSpace (n := n)).isLocalHomeomorph.chartedSpaceComap
 
-/-- `PSL(n, ℂ)` is a complex analytic manifold. -/
+/-- $`\operatorname{PSL}(n, \mathbb{C})` is a complex analytic manifold. -/
 instance instIsManifold (r : ℕ∞ω) :
     IsManifold 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) r (ProjectiveSpecialLinearGroup n ℂ) :=
   (isOpenEmbedding_toProjectiveSpace (n := n)).isLocalHomeomorph.isManifold_chartedSpaceComap
 
-/-- The embedding of `PSL(n, ℂ)` into projective space is an analytic local diffeomorphism. -/
+/-- The embedding of $`\operatorname{PSL}(n, \mathbb{C})` into projective space is an analytic local
+diffeomorphism. -/
 theorem isLocalDiffeomorph_toProjectiveSpace (r : ℕ∞ω) :
     IsLocalDiffeomorph 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) r
       (toProjectiveSpace n) :=
   (isOpenEmbedding_toProjectiveSpace (n := n)).isLocalHomeomorph
     |>.isLocalDiffeomorph_chartedSpaceComap
 
-/-- The embedding of `PSL(n, ℂ)` into projective space is analytic. -/
+/-- The embedding of $`\operatorname{PSL}(n, \mathbb{C})` into projective space is analytic. -/
 theorem contMDiff_toProjectiveSpace (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) r
       (toProjectiveSpace n) :=
   (isOpenEmbedding_toProjectiveSpace (n := n)).isLocalHomeomorph.contMDiff_chartedSpaceComap
 
-/-- A map into `PSL(n, ℂ)` is `C^r` exactly when it is continuous and its composite with the
-embedding into projective space is `C^r`. -/
+/-- A map into $`\operatorname{PSL}(n, \mathbb{C})` is $`C^r` exactly when it is continuous and its
+composite with the embedding into projective space is $`C^r`. -/
 theorem contMDiff_iff_contMDiff_toProjectiveSpace_comp {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [TopologicalSpace H] {I : ModelWithCorners ℂ E H} [TopologicalSpace M]
     [ChartedSpace H M] {r : ℕ∞ω} {f : M → ProjectiveSpecialLinearGroup n ℂ} :
@@ -163,9 +177,9 @@ theorem contMDiff_iff_contMDiff_toProjectiveSpace_comp {E H M : Type*} [NormedAd
 
 /-! ### The group operations are analytic -/
 
-/-- Near a point of `PSL(n, ℂ)` whose line lies in the standard affine chart at `i`, the
-homogeneous coordinates of the line normalized to `1` at `i`, read as a matrix, represent the
-point and depend analytically on it. -/
+/-- Near a point of $`\operatorname{PSL}(n, \mathbb{C})` whose line lies in the standard affine
+chart at $`i`, the homogeneous coordinates of the line normalized to $`1` at $`i`, read as a matrix,
+represent the point and depend analytically on it. -/
 private theorem exists_contMDiffAt_lift (g₀ : ProjectiveSpecialLinearGroup n ℂ) :
     ∃ L : ProjectiveSpecialLinearGroup n ℂ → Fin (Fintype.card n * Fintype.card n - 1 + 1) → ℂ,
       ContMDiffAt 𝓘(ℂ, SpecialLinearGroup.Model n ℂ)
@@ -202,7 +216,7 @@ private theorem contDiff_flattenEquiv_adjugate :
   simp only [flattenEquiv_symm_apply]
   exact contDiff_apply ℂ (fun _ ↦ ℂ) _
 
-/-- Multiplication on `PSL(n, ℂ)` is analytic. -/
+/-- Multiplication on $`\operatorname{PSL}(n, \mathbb{C})` is analytic. -/
 private theorem contMDiff_mul_aux :
     ContMDiff (𝓘(ℂ, SpecialLinearGroup.Model n ℂ).prod 𝓘(ℂ, SpecialLinearGroup.Model n ℂ))
       𝓘(ℂ, SpecialLinearGroup.Model n ℂ) ω
@@ -225,7 +239,7 @@ private theorem contMDiff_mul_aux :
   simp only [Function.comp_apply, toProjectiveSpace_apply, hmul,
     ContinuousLinearEquiv.mapProjectivization_mk]
 
-/-- Inversion on `PSL(n, ℂ)` is analytic. -/
+/-- Inversion on $`\operatorname{PSL}(n, \mathbb{C})` is analytic. -/
 private theorem contMDiff_inv_aux :
     ContMDiff 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) ω
       fun g : ProjectiveSpecialLinearGroup n ℂ ↦ g⁻¹ := by
@@ -242,23 +256,24 @@ private theorem contMDiff_inv_aux :
   simp only [Function.comp_apply, toProjectiveSpace_apply, hinv,
     ContinuousLinearEquiv.mapProjectivization_mk]
 
-/-- `PSL(n, ℂ)` is a complex analytic Lie group. -/
+/-- $`\operatorname{PSL}(n, \mathbb{C})` is a complex analytic Lie group. -/
 instance instLieGroup :
     LieGroup 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) ω (ProjectiveSpecialLinearGroup n ℂ) where
   contMDiff_mul := contMDiff_mul_aux
   contMDiff_inv := contMDiff_inv_aux
 
-/-- `PSL(n, ℂ)` is a real analytic Lie group on the same charts. -/
+/-- $`\operatorname{PSL}(n, \mathbb{C})` is a real analytic Lie group on the same charts. -/
 instance (priority := 100) instRealLieGroup :
     LieGroup 𝓘(ℝ, SpecialLinearGroup.Model n ℂ) ω (ProjectiveSpecialLinearGroup n ℂ) :=
   LieGroup.restrictScalars_self ℝ (𝕜 := ℂ)
 
-/-! ### The projection from `SL(n, ℂ)` -/
+/-! ### The projection from $`\operatorname{SL}(n, \mathbb{C})` -/
 
 open scoped Matrix.Norms.Operator in
 attribute [local instance] Matrix.linftyOpTopologicalSpace in
-/-- The projection `SL(n, ℂ) → PSL(n, ℂ)` is analytic, for the analytic structure of `SL(n, ℂ)` as
-a level set of the determinant. -/
+/-- The projection $`\operatorname{SL}(n, \mathbb{C}) \to \operatorname{PSL}(n, \mathbb{C})` is
+analytic, for the analytic structure of $`\operatorname{SL}(n, \mathbb{C})` as a level set of the
+determinant. -/
 theorem contMDiff_mk (r : ℕ∞ω) :
     ContMDiff 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) 𝓘(ℂ, SpecialLinearGroup.Model n ℂ) r
       (QuotientGroup.mk : SpecialLinearGroup n ℂ → ProjectiveSpecialLinearGroup n ℂ) := by

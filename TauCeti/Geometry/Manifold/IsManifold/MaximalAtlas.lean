@@ -10,31 +10,36 @@ public import Mathlib.Geometry.Manifold.ContMDiffMap
 public import Mathlib.Topology.OpenPartialHomeomorph.Constructions
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joining two charts with disjoint sources
 
-Let `M` be a manifold modelled on a nontrivial normed space `E`, with the model `𝓘(𝕜, E)`. Two
-charts `e₁` and `e₂` of the maximal `C^n` atlas with disjoint sources need not have disjoint
-targets, so they cannot be glued directly. If both targets are bounded, translating the second
-chart by a long enough vector `v` separates the targets, and the two charts then glue to a single
-chart of the maximal atlas, equal to `e₁` on the source of `e₁` and to `e₂ + v` on the source of
-`e₂` (`OpenPartialHomeomorph.exists_mem_maximalAtlas_of_disjoint_source`). Restricting a chart `e`
-over an open set `W` with compact closure in its target, and a chart `c` to a neighbourhood of a
-compact set `S` away from `e⁻¹(closure W)`, gives a chart that contains `S` in its source and has
-the same inverse as `e` on `W` (`OpenPartialHomeomorph.exists_mem_maximalAtlas_eqOn_symm`). On a
-manifold modelled on a nontrivial finite-dimensional real space, a compact set `K` then carries a
-finite smooth partition of unity each of whose pieces lies in the source of a chart agreeing with a
-given chart `e` over a compact subset of its target
-(`IsCompact.exists_smoothPartition_mem_maximalAtlas_eqOn_symm`). Restricting the chart at a point to
-the preimage of a small ball gives, around every point, a chart whose target lies in a compact
-subset of the target of a larger chart with the same inverse
-(`OpenPartialHomeomorph.exists_mem_maximalAtlas_target_subset_isCompact`).
+Let $`M` be a manifold modelled on a nontrivial normed space $`E`, with the model
+$`\mathcal{I}(\mathbb{k}, E)`. Two charts $`e_1` and $`e_2` of the maximal $`C^n` atlas with
+disjoint sources need not have disjoint targets, so they cannot be glued directly. If both targets
+are bounded, translating the second chart by a long enough vector $`v` separates the targets, and
+the two charts then glue to a single chart of the maximal atlas, equal to $`e_1` on the source of
+$`e_1` and to $`e_2 + v` on the source of $`e_2`
+({forward}`OpenPartialHomeomorph.exists_mem_maximalAtlas_of_disjoint_source`). Restricting a chart
+$`e` over an open set $`W` with compact closure in its target, and a chart $`c` to a neighbourhood
+of a compact set $`S` away from $`e^{-1}(\operatorname{closure}(W))`, gives a chart that contains
+$`S` in its source and has the same inverse as $`e` on $`W`
+({forward}`OpenPartialHomeomorph.exists_mem_maximalAtlas_eqOn_symm`). On a manifold modelled on a
+nontrivial finite-dimensional real space, a compact set $`K` then carries a finite smooth partition
+of unity each of whose pieces lies in the source of a chart agreeing with a given chart $`e` over a
+compact subset of its target
+({forward}`IsCompact.exists_smoothPartition_mem_maximalAtlas_eqOn_symm`). Restricting the chart at a
+point to the preimage of a small ball gives, around every point, a chart whose target lies in a
+compact subset of the target of a larger chart with the same inverse
+({forward}`OpenPartialHomeomorph.exists_mem_maximalAtlas_target_subset_isCompact`).
 
-Such charts see two distant regions of `M` at once. Since chart compressions of operators are
+Such charts see two distant regions of $`M` at once. Since chart compressions of operators are
 taken in every chart of the maximal atlas, this lets a statement made in all charts control how an
 operator connects two distant points: this is how the composition of pseudodifferential operators
-on a manifold is reduced to the composition in `ℝⁿ`.
+on a manifold is reduced to the composition in $`\mathbb{R}^n`.
 -/
 
 public section
@@ -50,9 +55,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {E : Type*} [NormedAddCom
   [NormedSpace 𝕜 E] {M : Type*} [TopologicalSpace M] [ChartedSpace E M] {n : WithTop ℕ∞}
   [IsManifold 𝓘(𝕜, E) n M]
 
-/-- **Joining two charts with disjoint sources.** Two charts of the maximal atlas with disjoint
-sources and bounded targets are the restrictions of a single chart `e` of the maximal atlas, with
-source the union of their sources, after translating the second chart by a vector `v`. -/
+/-- *Joining two charts with disjoint sources.* Two charts of the maximal atlas with disjoint
+sources and bounded targets are the restrictions of a single chart $`e` of the maximal atlas, with
+source the union of their sources, after translating the second chart by a vector $`v`. -/
 theorem exists_mem_maximalAtlas_of_disjoint_source [Nontrivial E]
     {e₁ e₂ : OpenPartialHomeomorph M E} (he₁ : e₁ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (he₂ : e₂ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) (hs : Disjoint e₁.source e₂.source)
@@ -96,11 +101,12 @@ theorem exists_mem_maximalAtlas_of_disjoint_source [Nontrivial E]
     · rw [show e.symm y = e₂'.symm y from piecewise_eq_of_notMem _ _ _ (disjoint_right.1 ht hy)]
       simp [e₂', Homeomorph.addRight_symm, sub_eq_add_neg]
 
-/-- **A chart joining a compact set to an open set read through another chart.** Let `W` be an
-open set with compact closure in the target of the chart `e`, and let `S` be a compact subset of
-the source of a chart `c` that does not meet `e⁻¹(closure W)`. Then there is a chart `e'` of the
-maximal atlas with `S` in its source and `W` in its target, with the same inverse as `e` on `W`:
-it is `e` over `W`, joined to `c` near `S` with its image moved away from `W`. -/
+/-- *A chart joining a compact set to an open set read through another chart.* Let {lean}`W` be an
+open set with compact closure in the target of the chart {lean}`e`, and let {lean}`S` be a compact
+subset of the source of a chart {lean}`c` that does not meet $`e^{-1}(\operatorname{closure}(W))`.
+Then there is a chart $`e'` of the maximal atlas with {lean}`S` in its source and {lean}`W` in its
+target, with the same inverse as {lean}`e` on {lean}`W`: it is {lean}`e` over {lean}`W`, joined to
+{lean}`c` near {lean}`S` with its image moved away from {lean}`W`. -/
 theorem exists_mem_maximalAtlas_eqOn_symm [Nontrivial E] [T2Space M]
     {e c : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M)
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M) {W : Set E} (hWo : IsOpen W)
@@ -148,10 +154,10 @@ theorem exists_mem_maximalAtlas_eqOn_symm [Nontrivial E] [T2Space M]
   · obtain ⟨hy₁, hy₂⟩ := hWe₁ y hy
     rw [← hy₂, ← he'₁ hy₁, e'.left_inv (he's ▸ Or.inl hy₁), he'₁ hy₁, hy₂]
 
-/-- **Relatively compact charts.** Every point `x` of an open set `U` lies in the source of a chart
-`e` of the maximal atlas whose source lies in the source of a chart `e₁` of the maximal atlas with
-source in `U`, which has the same inverse as `e₁` on its target, and whose target lies in a compact
-subset `K` of the target of `e₁`. -/
+/-- *Relatively compact charts.* Every point {lean}`x` of an open set {lean}`U` lies in the source
+of a chart $`e` of the maximal atlas whose source lies in the source of a chart $`e_1` of the
+maximal atlas with source in {lean}`U`, which has the same inverse as $`e_1` on its target, and
+whose target lies in a compact subset $`K` of the target of $`e_1`. -/
 theorem exists_mem_maximalAtlas_target_subset_isCompact [ProperSpace E] {x : M} {U : Set M}
     (hU : IsOpen U) (hx : x ∈ U) :
     ∃ e ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M, ∃ e₁ ∈ IsManifold.maximalAtlas 𝓘(𝕜, E) n M,
@@ -184,12 +190,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [Nontrivial E] {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [T2Space M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-/-- **Charts for a partition of unity.** Let `e` be a chart, `C` a compact subset of its target and
-`K` a compact subset of `M`. There are finitely many smooth functions `ρᵢ` adding up to `1` on `K`,
-with compact supports, and charts `eᵢ` containing the support of `ρᵢ` in their sources and `C` in
-their targets, with the same inverse as `e` on `C`. Where the support of `ρᵢ` leaves the source of
-`e`, the chart `eᵢ` is made of a neighbourhood of `e⁻¹(C)` read through `e` and a neighbourhood of
-the support of `ρᵢ`, with disjoint images. -/
+/-- *Charts for a partition of unity.* Let {lean}`e` be a chart, {lean}`C` a compact subset of its
+target and {lean}`K` a compact subset of {lean}`M`. There are finitely many smooth functions
+$`\rho_i` adding up to $`1` on {lean}`K`, with compact supports, and charts $`e_i` containing the
+support of $`\rho_i` in their sources and {lean}`C` in their targets, with the same inverse as
+{lean}`e` on {lean}`C`. Where the support of $`\rho_i` leaves the source of {lean}`e`, the chart
+$`e_i` is made of a neighbourhood of $`e^{-1}(C)` read through {lean}`e` and a neighbourhood of the
+support of $`\rho_i`, with disjoint images. -/
 theorem IsCompact.exists_smoothPartition_mem_maximalAtlas_eqOn_symm {K : Set M} (hK : IsCompact K)
     {e : OpenPartialHomeomorph M E} (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M) {C : Set E}
     (hC : IsCompact C) (hCe : C ⊆ e.target) :

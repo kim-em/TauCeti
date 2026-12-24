@@ -7,14 +7,18 @@ module
 
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.Signature
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentzian metrics
 
-`LorentzianMetric` specializes `ContMDiffNondegenerateMetric` to negative inertia index one
-using the signature API. The theorem `ContMDiffNondegenerateMetric.isLorentzian_iff`
-identifies this condition with
-`LinearMap.BilinForm.IsLorentzian` on every tangent fibre.
+{forward (full := TauCeti.Manifold.LorentzianMetric)}`LorentzianMetric` specializes
+{name (full := TauCeti.Manifold.ContMDiffNondegenerateMetric)}`ContMDiffNondegenerateMetric` to
+negative inertia index one using the signature API. The theorem
+{forward (full := TauCeti.Manifold.ContMDiffNondegenerateMetric.isLorentzian_iff)}`ContMDiffNondegenerateMetric.isLorentzian_iff`
+identifies this condition with {name}`LinearMap.BilinForm.IsLorentzian` on every tangent fibre.
 -/
 
 public section
@@ -51,8 +55,8 @@ theorem isLorentzian_iff : g.IsLorentzian ↔ ∀ x, (g x).toBilinForm.IsLorentz
 
 end ContMDiffNondegenerateMetric
 
-/-- A `C^k` Lorentzian metric is a nondegenerate metric of negative index one.
-Omitting `k` gives a smooth Lorentzian metric. -/
+/-- A $`C^k` Lorentzian metric is a nondegenerate metric of negative index one.
+Omitting {lean}`k` gives a smooth Lorentzian metric. -/
 abbrev LorentzianMetric (I : ModelWithCorners ℝ E H) (M : Type*) [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I ∞ M] (k : ℕ∞ω := ∞) :=
   {g : ContMDiffNondegenerateMetric (I := I) (M := M) k // g.IsLorentzian}

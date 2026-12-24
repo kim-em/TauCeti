@@ -8,74 +8,86 @@ module
 public import TauCeti.Geometry.Manifold.Instances.Quotient
 public import TauCeti.NumberTheory.Zsqrtd.GaussianInt
 public import TauCeti.Topology.Algebra.Group.Heisenberg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa manifold
 
-The **Iwasawa manifold** is the compact complex threefold `H(ℤ[i]) \ H(ℂ)`, the quotient of the
-complex Heisenberg group `H(ℂ)` by its lattice of Gaussian-integer points, acting by left
-multiplication. Here `H(R)` is `TauCeti.HeisenbergGroup R`, with product
-`(a, b, c) * (x, y, z) = (a + x, b + y, c + z + a y)`. It is the standard example of a compact
+The *Iwasawa manifold* is the compact complex threefold
+$`H(\mathbb{Z}[i]) \backslash H(\mathbb{C})`, the quotient of the complex Heisenberg group
+$`H(\mathbb{C})` by its lattice of Gaussian-integer points, acting by left multiplication. Here
+$`H(R)` is {forward_lean}`TauCeti.HeisenbergGroup R`, with product
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + a(y))`. It is the standard example of a compact
 complex manifold that is complex parallelizable but not Kähler, and of a compact complex manifold
 whose Frölicher spectral sequence does not degenerate at the first page.
 
-This file constructs it as a quotient of `ℂ³`. The cover `TauCeti.IwasawaManifold.Cover`, with
-coordinates `(x, y, z)`, is identified with `H(ℂ)` by `TauCeti.IwasawaManifold.Cover.toHeisenberg`,
-and `H(ℂ)` acts on it by left multiplication,
+This file constructs it as a quotient of $`\mathbb{C}^3`. The cover
+{forward}`TauCeti.IwasawaManifold.Cover`, with coordinates $`(x, y, z)`, is identified with
+$`H(\mathbb{C})` by {forward}`TauCeti.IwasawaManifold.Cover.toHeisenberg`, and $`H(\mathbb{C})` acts
+on it by left multiplication,
 
-`(a, b, c) • (x, y, z) = (a + x, b + y, c + z + a y)`.
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + a y)`.
 
 Each element acts by an affine map whose linear part is the complex-linear shear
-`(x, y, z) ↦ (x, y, z + a y)` (`TauCeti.IwasawaManifold.Cover.shear`), so `H(ℂ)` acts by
-holomorphic maps. The deck group `Γ = H(ℤ[i])` (`TauCeti.IwasawaManifold.DeckGroup`) acts through
-the inclusion `H(ℤ[i]) → H(ℂ)`, freely and properly discontinuously, so
-`MulAction.instIsManifoldQuotient` makes the orbit space `TauCeti.IwasawaManifold` a complex
-manifold modelled on `ℂ³`, and the projection `TauCeti.IwasawaManifold.mk` is a holomorphic local
-diffeomorphism. The orbit space is Hausdorff, second countable, connected and compact: every orbit
-meets the product of three half-open unit squares
-(`TauCeti.IwasawaManifold.Cover.exists_smul_mem_reProdIm_Ico`).
+$`(x, y, z) \mapsto (x, y, z + a y)` ({forward}`TauCeti.IwasawaManifold.Cover.shear`), so
+$`H(\mathbb{C})` acts by holomorphic maps. The deck group $`\Gamma = H(\mathbb{Z}[i])`
+({forward}`TauCeti.IwasawaManifold.DeckGroup`) acts through the inclusion
+$`H(\mathbb{Z}[i]) \to H(\mathbb{C})`, freely and properly discontinuously, so
+{name}`MulAction.instIsManifoldQuotient` makes the orbit space {forward}`TauCeti.IwasawaManifold` a
+complex manifold modelled on $`\mathbb{C}^3`, and the projection
+{forward}`TauCeti.IwasawaManifold.mk` is a holomorphic local diffeomorphism. The orbit space is
+Hausdorff, second countable, connected and compact: every orbit meets the product of three half-open
+unit squares ({forward}`TauCeti.IwasawaManifold.Cover.exists_smul_mem_reProdIm_Ico`).
 
 ## Main definitions
 
-* `TauCeti.IwasawaManifold.Cover`: the cover `ℂ³`, with coordinates `x`, `y`, `z`.
-* `TauCeti.IwasawaManifold.Cover.toHeisenberg`: the identification of the cover with the complex
-  Heisenberg group.
-* `TauCeti.IwasawaManifold.DeckGroup`: the deck group `H(ℤ[i])`, acting on the cover.
-* `TauCeti.IwasawaManifold`: the Iwasawa manifold, the orbit space of the deck group.
-* `TauCeti.IwasawaManifold.mk`: the projection from the cover.
+* {forward}`TauCeti.IwasawaManifold.Cover`: the cover $`\mathbb{C}^3`, with coordinates
+  {forward (full := TauCeti.IwasawaManifold.Cover.x)}`x`,
+  {forward (full := TauCeti.IwasawaManifold.Cover.y)}`y`,
+  {forward (full := TauCeti.IwasawaManifold.Cover.z)}`z`.
+* {forward}`TauCeti.IwasawaManifold.Cover.toHeisenberg`: the identification of the cover with the
+  complex Heisenberg group.
+* {forward}`TauCeti.IwasawaManifold.DeckGroup`: the deck group $`H(\mathbb{Z}[i])`, acting on the
+  cover.
+* {forward}`TauCeti.IwasawaManifold`: the Iwasawa manifold, the orbit space of the deck group.
+* {forward}`TauCeti.IwasawaManifold.mk`: the projection from the cover.
 
 ## Main results
 
-* `TauCeti.IwasawaManifold.Cover.toHeisenberg_smul`,
-  `TauCeti.IwasawaManifold.Cover.toHeisenberg_deck_smul`: the complex Heisenberg group, and the
-  deck group through its inclusion, act on the cover by left multiplication.
-* `TauCeti.IwasawaManifold.Cover.smul_eq_shear_add`, `TauCeti.IwasawaManifold.Cover.mfderiv_smul`:
-  each element of `H(ℂ)` acts by an affine map with linear part a shear, which is therefore its
-  differential at every point.
-* `TauCeti.IwasawaManifold.Cover.instContMDiffConstSMul`,
-  `TauCeti.IwasawaManifold.Cover.instContMDiffConstSMulDeckGroup`: `H(ℂ)` and the deck group act
-  by holomorphic maps.
-* `TauCeti.IwasawaManifold.Cover.instProperlyDiscontinuousSMul`,
-  `TauCeti.IwasawaManifold.Cover.instIsCancelSMul`: the deck group acts properly discontinuously
-  and freely.
-* `TauCeti.IwasawaManifold.isLocalDiffeomorph_mk`, `TauCeti.IwasawaManifold.mdifferentiable_mk`:
-  the projection is a local biholomorphism, and in particular holomorphic.
-* `TauCeti.IwasawaManifold.mk_eq_mk_iff`: its fibres are the orbits of the deck group.
-* `TauCeti.IwasawaManifold.instCompactSpace`: the Iwasawa manifold is compact.
+* {forward}`TauCeti.IwasawaManifold.Cover.toHeisenberg_smul`,
+  {forward}`TauCeti.IwasawaManifold.Cover.toHeisenberg_deck_smul`: the complex Heisenberg group, and
+  the deck group through its inclusion, act on the cover by left multiplication.
+* {forward}`TauCeti.IwasawaManifold.Cover.smul_eq_shear_add`,
+  {forward}`TauCeti.IwasawaManifold.Cover.mfderiv_smul`: each element of $`H(\mathbb{C})` acts by an
+  affine map with linear part a shear, which is therefore its differential at every point.
+* {forward}`TauCeti.IwasawaManifold.Cover.instContMDiffConstSMul`,
+  {forward}`TauCeti.IwasawaManifold.Cover.instContMDiffConstSMulDeckGroup`: $`H(\mathbb{C})` and the
+  deck group act by holomorphic maps.
+* {forward}`TauCeti.IwasawaManifold.Cover.instProperlyDiscontinuousSMul`,
+  {forward}`TauCeti.IwasawaManifold.Cover.instIsCancelSMul`: the deck group acts properly
+  discontinuously and freely.
+* {forward}`TauCeti.IwasawaManifold.isLocalDiffeomorph_mk`,
+  {forward}`TauCeti.IwasawaManifold.mdifferentiable_mk`: the projection is a local biholomorphism,
+  and in particular holomorphic.
+* {forward}`TauCeti.IwasawaManifold.mk_eq_mk_iff`: its fibres are the orbits of the deck group.
+* {forward}`TauCeti.IwasawaManifold.instCompactSpace`: the Iwasawa manifold is compact.
 
 ## Implementation notes
 
 The construction adapts the Kodaira–Thurston manifold
-(`TauCeti.Geometry.Manifold.Instances.KodairaThurston`), with `ℂ` in place of `ℝ`, the
-Gaussian-integer lattice in place of `ℤ`, and no circle factor: the type synonym cover with its
-coordinate API, the shear-based affine description of the action and its smoothness and
-differential, and the freeness, proper discontinuity and compactness proofs follow that file.
+({module -checked}`TauCeti.Geometry.Manifold.Instances.KodairaThurston`), with $`\mathbb{C}` in
+place of $`\mathbb{R}`, the Gaussian-integer lattice in place of $`\mathbb{Z}`, and no circle
+factor: the type synonym cover with its coordinate API, the shear-based affine description of the
+action and its smoothness and differential, and the freeness, proper discontinuity and compactness
+proofs follow that file.
 
 ## References
 
-* I. Nakamura, *Complex parallelisable manifolds and their small deformations*, Journal of
+* I. Nakamura, _Complex parallelisable manifolds and their small deformations_, Journal of
   Differential Geometry 10 (1975), 85–112.
-* D. Angella, *The cohomologies of the Iwasawa manifold and of its small deformations*, Journal of
+* D. Angella, _The cohomologies of the Iwasawa manifold and of its small deformations_, Journal of
   Geometric Analysis 23 (2013), 1355–1378.
 -/
 
@@ -88,8 +100,9 @@ namespace TauCeti
 
 namespace IwasawaManifold
 
-/-- The covering space `ℂ³` of the Iwasawa manifold, with coordinates `(x, y, z)`: a type synonym
-of `ℂ × ℂ × ℂ` carrying the left multiplication action of the complex Heisenberg group. -/
+/-- The covering space $`\mathbb{C}^3` of the Iwasawa manifold, with coordinates $`(x, y, z)`: a
+type synonym of $`\mathbb{C} \times \mathbb{C} \times \mathbb{C}` carrying the left multiplication
+action of the complex Heisenberg group. -/
 def Cover : Type := ℂ × ℂ × ℂ
 
 namespace Cover
@@ -104,8 +117,8 @@ instance : ProperSpace Cover := inferInstanceAs (ProperSpace (ℂ × ℂ × ℂ)
 
 instance : SecondCountableTopology Cover := inferInstanceAs (SecondCountableTopology (ℂ × ℂ × ℂ))
 
-/-- The coordinates `(x, y, z)` of a point of the cover, as a complex-linear equivalence with
-`ℂ × ℂ × ℂ`. -/
+/-- The coordinates $`(x, y, z)` of a point of the cover, as a complex-linear equivalence with
+$`\mathbb{C} \times \mathbb{C} \times \mathbb{C}`. -/
 def toProd : Cover ≃L[ℂ] ℂ × ℂ × ℂ := ContinuousLinearEquiv.refl ℂ _
 
 /-- The cover has complex dimension three. -/
@@ -114,16 +127,16 @@ theorem finrank_eq : Module.finrank ℂ Cover = 3 := by
   rw [toProd.toLinearEquiv.finrank_eq]
   simp
 
-/-- The point of the cover with coordinates `(x, y, z)`. -/
+/-- The point of the cover with coordinates $`(x, y, z)`. -/
 def mk (x y z : ℂ) : Cover := toProd.symm (x, y, z)
 
-/-- The `x`-coordinate of a point of the cover. -/
+/-- The {name}`x`-coordinate of a point of the cover. -/
 def x (p : Cover) : ℂ := (toProd p).1
 
-/-- The `y`-coordinate of a point of the cover. -/
+/-- The {name}`y`-coordinate of a point of the cover. -/
 def y (p : Cover) : ℂ := (toProd p).2.1
 
-/-- The `z`-coordinate of a point of the cover. -/
+/-- The {name}`z`-coordinate of a point of the cover. -/
 def z (p : Cover) : ℂ := (toProd p).2.2
 
 /-- The product representation of a point consists of its three coordinates. -/
@@ -177,24 +190,24 @@ theorem ext {p q : Cover} (hx : p.x = q.x) (hy : p.y = q.y) (hz : p.z = q.z) : p
 
 @[simp] theorem z_smul (c : ℂ) (p : Cover) : (c • p).z = c * p.z := (rfl)
 
-/-- The `x`-coordinate is continuous. -/
+/-- The {name}`x`-coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_x : Continuous x := continuous_fst.comp toProd.continuous
 
-/-- The `y`-coordinate is continuous. -/
+/-- The {name}`y`-coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_y : Continuous y := continuous_snd.fst.comp toProd.continuous
 
-/-- The `z`-coordinate is continuous. -/
+/-- The {name}`z`-coordinate is continuous. -/
 @[fun_prop]
 theorem continuous_z : Continuous z := continuous_snd.snd.comp toProd.continuous
 
 /-- The identification of the cover with the complex Heisenberg group, sending the point with
-coordinates `(x, y, z)` to the group element `(x, y, z)`. -/
+coordinates $`(x, y, z)` to the group element $`(x, y, z)`. -/
 def toHeisenberg : Cover ≃ₜ HeisenbergGroup ℂ :=
   toProd.toHomeomorph.trans HeisenbergGroup.homeomorphProd.symm
 
-/-- The group element corresponding to the point with coordinates `(x, y, z)` is `(x, y, z)`. -/
+/-- The group element corresponding to the point with coordinates $`(x, y, z)` is $`(x, y, z)`. -/
 theorem toHeisenberg_apply (p : Cover) : toHeisenberg p = ⟨p.x, p.y, p.z⟩ := by
   simp [toHeisenberg]
 
@@ -207,14 +220,14 @@ theorem toHeisenberg_apply (p : Cover) : toHeisenberg p = ⟨p.x, p.y, p.z⟩ :=
 @[simp] theorem z_toHeisenberg (p : Cover) : (toHeisenberg p).z = p.z := by
   simp [toHeisenberg_apply]
 
-/-- The point of the cover corresponding to a group element `(a, b, c)` has coordinates
-`(a, b, c)`. -/
+/-- The point of the cover corresponding to a group element $`(a, b, c)` has coordinates
+$`(a, b, c)`. -/
 @[simp]
 theorem toHeisenberg_symm_apply (g : HeisenbergGroup ℂ) : toHeisenberg.symm g = mk g.x g.y g.z :=
   toHeisenberg.symm_apply_eq.2 (by simp [toHeisenberg_apply])
 
-/-- The shear `(x, y, z) ↦ (x, y, z + a y)`, the linear part of left multiplication by an element
-of the complex Heisenberg group whose `x`-coordinate is `a`. -/
+/-- The shear $`(x, y, z) \mapsto (x, y, z + a y)`, the linear part of left multiplication by an
+element of the complex Heisenberg group whose {name}`x`-coordinate is {lean}`a`. -/
 def shear (a : ℂ) : Cover →L[ℂ] Cover :=
   LinearMap.toContinuousLinearMap
     { toFun p := mk p.x p.y (p.z + a * p.y)
@@ -231,28 +244,28 @@ theorem shear_apply (a : ℂ) (p : Cover) : shear a p = mk p.x p.y (p.z + a * p.
 instance : SMul (HeisenbergGroup ℂ) Cover where
   smul g p := mk (g.x + p.x) (g.y + p.y) (g.z + p.z + g.x * p.y)
 
-/-- An element `(a, b, c)` of the complex Heisenberg group acts by
-`(x, y, z) ↦ (a + x, b + y, c + z + a y)`. -/
+/-- An element $`(a, b, c)` of the complex Heisenberg group acts by
+$`(x, y, z) \mapsto (a + x, b + y, c + z + a y)`. -/
 theorem smul_def (g : HeisenbergGroup ℂ) (p : Cover) :
     g • p = mk (g.x + p.x) (g.y + p.y) (g.z + p.z + g.x * p.y) :=
   (rfl)
 
-/-- An element `(a, b, c)` of the complex Heisenberg group sends the point with coordinates
-`(x, y, z)` to the point with coordinates `(a + x, b + y, c + z + a y)`. -/
+/-- An element $`(a, b, c)` of the complex Heisenberg group sends the point with coordinates
+$`(x, y, z)` to the point with coordinates $`(a + x, b + y, c + z + a y)`. -/
 @[simp]
 theorem smul_mk (g : HeisenbergGroup ℂ) (a b c : ℂ) :
     g • mk a b c = mk (g.x + a) (g.y + b) (g.z + c + g.x * b) :=
   (rfl)
 
-/-- Left multiplication translates the `x`-coordinate. -/
+/-- Left multiplication translates the {name}`x`-coordinate. -/
 @[simp]
 theorem x_smul_heisenberg (g : HeisenbergGroup ℂ) (p : Cover) : (g • p).x = g.x + p.x := (rfl)
 
-/-- Left multiplication translates the `y`-coordinate. -/
+/-- Left multiplication translates the {name}`y`-coordinate. -/
 @[simp]
 theorem y_smul_heisenberg (g : HeisenbergGroup ℂ) (p : Cover) : (g • p).y = g.y + p.y := (rfl)
 
-/-- Left multiplication shears and translates the `z`-coordinate. -/
+/-- Left multiplication shears and translates the {name}`z`-coordinate. -/
 @[simp]
 theorem z_smul_heisenberg (g : HeisenbergGroup ℂ) (p : Cover) :
     (g • p).z = g.z + p.z + g.x * p.y := (rfl)
@@ -269,7 +282,7 @@ instance : MulAction (HeisenbergGroup ℂ) Cover where
   mul_smul g h p := toHeisenberg.injective (by simp [mul_assoc])
 
 /-- Each element of the complex Heisenberg group acts by an affine map, the shear by its
-`x`-coordinate followed by a translation. -/
+{name}`x`-coordinate followed by a translation. -/
 theorem smul_eq_shear_add (g : HeisenbergGroup ℂ) (p : Cover) :
     g • p = shear g.x p + mk g.x g.y g.z := by
   ext <;> simp <;> ring
@@ -282,7 +295,7 @@ instance instContMDiffConstSMul {n : ℕ∞ω} :
     exact (shear _).contMDiff.add contMDiff_const
 
 /-- The differential of left multiplication by an element of the complex Heisenberg group is the
-shear by its `x`-coordinate, at every point. -/
+shear by its {name}`x`-coordinate, at every point. -/
 theorem mfderiv_smul (g : HeisenbergGroup ℂ) (p : Cover) :
     mfderiv 𝓘(ℂ, Cover) 𝓘(ℂ, Cover) (g • · : Cover → Cover) p = shear g.x := by
   have h : (g • · : Cover → Cover) = fun q ↦ shear g.x q + mk g.x g.y g.z :=
@@ -292,13 +305,14 @@ theorem mfderiv_smul (g : HeisenbergGroup ℂ) (p : Cover) :
 
 end Cover
 
-/-- The deck group `Γ = H(ℤ[i])` of the Iwasawa manifold: the Heisenberg group over the Gaussian
-integers, acting on the cover through its inclusion into the complex Heisenberg group. -/
+/-- The deck group $`\Gamma = H(\mathbb{Z}[i])` of the Iwasawa manifold: the Heisenberg group over
+the Gaussian integers, acting on the cover through its inclusion into the complex Heisenberg group.
+-/
 abbrev DeckGroup : Type := HeisenbergGroup GaussianInt
 
 namespace Cover
 
-/-- The deck group acts on the cover through the inclusion `H(ℤ[i]) → H(ℂ)`. -/
+/-- The deck group acts on the cover through the inclusion $`H(\mathbb{Z}[i]) \to H(\mathbb{C})`. -/
 instance : MulAction DeckGroup Cover :=
   MulAction.compHom Cover (HeisenbergGroup.map GaussianInt.toComplex)
 
@@ -313,24 +327,24 @@ theorem toHeisenberg_deck_smul (γ : DeckGroup) (p : Cover) :
     toHeisenberg (γ • p) = HeisenbergGroup.map GaussianInt.toComplex γ * toHeisenberg p :=
   toHeisenberg_smul _ p
 
-/-- The deck action translates the `x`-coordinate. -/
+/-- The deck action translates the {name}`x`-coordinate. -/
 @[simp]
 theorem x_deck_smul (γ : DeckGroup) (p : Cover) : (γ • p).x = γ.x + p.x := by
   simp [deck_smul_def]
 
-/-- The deck action translates the `y`-coordinate. -/
+/-- The deck action translates the {name}`y`-coordinate. -/
 @[simp]
 theorem y_deck_smul (γ : DeckGroup) (p : Cover) : (γ • p).y = γ.y + p.y := by
   simp [deck_smul_def]
 
-/-- The deck action shears and translates the `z`-coordinate. -/
+/-- The deck action shears and translates the {name}`z`-coordinate. -/
 @[simp]
 theorem z_deck_smul (γ : DeckGroup) (p : Cover) :
     (γ • p).z = γ.z + p.z + γ.x * p.y := by
   simp [deck_smul_def]
 
-/-- An element `(a, b, c)` of the deck group sends the point with coordinates `(x, y, z)` to the
-point with coordinates `(a + x, b + y, c + z + a y)`. -/
+/-- An element $`(a, b, c)` of the deck group sends the point with coordinates $`(x, y, z)` to the
+point with coordinates $`(a + x, b + y, c + z + a y)`. -/
 @[simp]
 theorem deck_smul_mk (γ : DeckGroup) (a b c : ℂ) :
     γ • mk a b c = mk (γ.x + a) (γ.y + b) (γ.z + c + γ.x * b) := by
@@ -388,7 +402,7 @@ instance instProperlyDiscontinuousSMul : ProperlyDiscontinuousSMul DeckGroup Cov
     refine ⟨by ring, by ring, by ring⟩
 
 /-- Every orbit of the deck group meets the product of three half-open unit squares
-`[0, 1) × [0, 1)` in `ℂ`. -/
+$`[0, 1) \times [0, 1)` in $`\mathbb{C}`. -/
 theorem exists_smul_mem_reProdIm_Ico (p : Cover) :
     ∃ γ : DeckGroup, (γ • p).x ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 ∧
       (γ • p).y ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 ∧ (γ • p).z ∈ Ico (0 : ℝ) 1 ×ℂ Ico 0 1 := by
@@ -408,9 +422,10 @@ end Cover
 
 end IwasawaManifold
 
-/-- The **Iwasawa manifold** `H(ℤ[i]) \ H(ℂ)`: the orbit space of the action of the deck group
-`H(ℤ[i])` on `ℂ³` by `(a, b, c) • (x, y, z) = (a + x, b + y, c + z + a y)`. It is a compact
-complex manifold modelled on `ℂ³`. -/
+/-- The *Iwasawa manifold* $`H(\mathbb{Z}[i]) \backslash H(\mathbb{C})`: the orbit space of the
+action of the deck group $`H(\mathbb{Z}[i])` on $`\mathbb{C}^3` by
+$`(a, b, c) \cdot (x, y, z) = (a + x, b + y, c + z + a y)`. It is a compact complex manifold
+modelled on $`\mathbb{C}^3`. -/
 abbrev IwasawaManifold : Type :=
   MulAction.orbitRel.Quotient IwasawaManifold.DeckGroup IwasawaManifold.Cover
 

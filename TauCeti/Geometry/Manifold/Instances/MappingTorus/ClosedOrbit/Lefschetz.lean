@@ -12,89 +12,95 @@ import TauCeti.Dynamics.PeriodicPts.Finite
 import TauCeti.Dynamics.PeriodicPts.PeriodicPair
 import TauCeti.RingTheory.NovikovSeries.OrbitZeta.Univariate
 import TauCeti.RingTheory.PowerSeries.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The univariate orbit zeta function of a mapping torus and the Lefschetz zeta function
 
-Let `φ` be a diffeomorphism of a locally compact manifold `M` each of whose positive iterates has
-finitely many fixed points, with mapping torus `Y_φ`, and let `k` be a field of characteristic
-zero. Specialized along the integral time period `N : H₁(Y_φ; ℤ) → ℤ`, the orbit zeta function of
-the periodic orbits of `φ` is the image at `t = e^1` of the power series
+Let $`\varphi` be a diffeomorphism of a locally compact manifold $`M` each of whose positive
+iterates has finitely many fixed points, with mapping torus $`Y_{\varphi}`, and let $`k` be a field
+of characteristic zero. Specialized along the integral time period
+$`N : H_1(Y_{\varphi}; \mathbb{Z}) \to \mathbb{Z}`, the orbit zeta function of the periodic orbits
+of $`\varphi` is the image at $`t = e^1` of the power series
 
-`exp (∑_{n ≥ 1} a_n tⁿ / n)`,    `a_n = ∑_{φ^[n] y = y} sgn det (1 - d(φ^[n])_y)`
+$`\exp (\sum_{n \ge 1} a_n t^n / n)`,
+$`a_n = \sum_{\varphi^n y = y} \operatorname{sgn} \det (1 - d(\varphi^n)_y)`
 
-(`TauCeti.SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta`). The homological, or
-Lefschetz, zeta function of `φ` is `ζ_φ = exp (∑_{n ≥ 1} L(φⁿ) tⁿ / n)`
-(`ContinuousMap.lefschetzZeta`), built from the Lefschetz numbers of the iterates; it is defined
-for every continuous map, with no condition on its fixed points.
+({name}`TauCeti.SmoothMappingTorus.mapRingHom_intTimePeriodHom_orbitZeta`). The homological, or
+Lefschetz, zeta function of $`\varphi` is
+$`\zeta_{\varphi} = \exp (\sum_{n \ge 1} L(\varphi^n) t^n / n)`
+({name}`ContinuousMap.lefschetzZeta`), built from the Lefschetz numbers of the iterates; it is
+defined for every continuous map, with no condition on its fixed points.
 
 Since a power series without constant term is determined by its formal exponential
-(`PowerSeries.subst_exp_inj`), and in characteristic zero the coefficient `a_n / n` determines
-`a_n`, the univariate orbit zeta function is `exp (∑_{n ≥ 1} L n tⁿ / n)` for a sequence
-`L : ℕ → k` exactly when `a_n = L n` for every `n ≥ 1`
-(`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_subst_exp_iff`). In
+({name}`PowerSeries.subst_exp_inj`), and in characteristic zero the coefficient $`a_n / n`
+determines $`a_n`, the univariate orbit zeta function is $`\exp (\sum_{n \ge 1} L(n) t^n / n)` for a
+sequence $`L : \mathbb{N} \to k` exactly when $`a_n = L n` for every $`n \ge 1`
+({forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_subst_exp_iff`). In
 particular it is the Lefschetz zeta function exactly when the Lefschetz fixed-point formula
-`a_n = L(φⁿ)` holds for every iterate
-(`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta_iff`). With the
-fixed-point indices of the iterates in place of their Lefschetz numbers the condition always holds
-when `M` is compact and boundaryless and `φ` is nondegenerate in every period, so the univariate
-orbit zeta function is then the fixed-point index zeta function
-(`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`).
-When `M` is a closed connected oriented surface and `φ` has degree one, as an
+$`a_n = L(\varphi^n)` holds for every iterate
+({forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta_iff`).
+With the fixed-point indices of the iterates in place of their Lefschetz numbers the condition
+always holds when $`M` is compact and boundaryless and $`\varphi` is nondegenerate in every period,
+so the univariate orbit zeta function is then the fixed-point index zeta function
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.FixedPointIndex")}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_fixedPointIndexZeta`).
+When $`M` is a closed connected oriented surface and $`\varphi` has degree one, as an
 orientation-preserving diffeomorphism does, the Lefschetz zeta function is the homology determinant
-formula `det (1 - t P) / (1 - t)²` with `P = φ_*` on `H₁(M; k)`
-(`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`), so
-the same condition characterizes the equality of the univariate orbit zeta function with that
+formula $`\det (1 - t P) / (1 - t)^2` with $`P = \varphi_*` on $`H_1(M; k)`
+({name}`TauCeti.HomologicalOrientation.lefschetzZeta_eq_reverse_charpoly_mul_inv_of_degree_eq_one`),
+so the same condition characterizes the equality of the univariate orbit zeta function with that
 rational function
-(`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_reverse_charpoly_mul_inv_iff`).
-For a compact `M` and `φ` nondegenerate up to every period the Lefschetz fixed-point formula
-(`TauCeti.intCast_finsum_sign_det_id_sub_fixedPointDerivative_eq_lefschetzNumber`) gives the
-condition, and the univariate orbit zeta function is the Lefschetz zeta function
-(`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta`).
+({forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_reverse_charpoly_mul_inv_iff`).
+For a compact $`M` and $`\varphi` nondegenerate up to every period the Lefschetz fixed-point formula
+({name (scope := "TauCeti.Geometry.Manifold.FixedPointIndex.Lefschetz")}`TauCeti.intCast_finsum_sign_det_id_sub_fixedPointDerivative_eq_lefschetzNumber`)
+gives the condition, and the univariate orbit zeta function is the Lefschetz zeta function
+({name (scope := "TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.FixedPointIndex")}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta`).
 
-**Below a period cutoff.** A perturbation that makes the iterates of a map nondegenerate up to a
-prescribed period `C` controls nothing beyond `C`, where the iterates may have infinitely many fixed
-points. The same comparison holds below `C` with no condition on those iterates: the periodic
-orbits of period at most `C` are then finitely many, their orbit zeta function agrees with the
-Lefschetz zeta function in every period at most `C` exactly when `a_n = L(φⁿ)` for `0 < n ≤ C`
-(`TauCeti.SmoothMappingTorus.`
-`mapRingHom_orbitZeta_sub_ofPowerSeries_lefschetzZeta_mem_periodFiltration_iff`, a case of
-`TauCeti.SmoothMappingTorus.`
-`mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_iff` for any sequence),
-and on a surface the same holds with `det (1 - t P) / (1 - t)²`. The coefficients of `exp L`
-below `C` only see those of `L` below `C`, and conversely
-(`TauCeti.NovikovSeries.exp_sub_exp_mem_periodFiltration_iff`); at `0 < n ≤ C` the coefficient
-`(1 / n) ∑_{d i ∣ n} d i ε i (n / d i)` of the orbit logarithm is `a_n / n`, since the fixed points
-of `φ^[n]` are the `d i` points of the orbits whose period divides `n`
-(`Function.finsum_fixedPoints_iterate_eq_finsum_ite`).
+*Below a period cutoff.* A perturbation that makes the iterates of a map nondegenerate up to a
+prescribed period $`C` controls nothing beyond $`C`, where the iterates may have infinitely many
+fixed points. The same comparison holds below $`C` with no condition on those iterates: the periodic
+orbits of period at most $`C` are then finitely many, their orbit zeta function agrees with the
+Lefschetz zeta function in every period at most $`C` exactly when $`a_n = L(\varphi^n)` for
+$`0 < n \le C` (
+{forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_ofPowerSeries_lefschetzZeta_mem_periodFiltration_iff)}`mapRingHom_orbitZeta_sub_ofPowerSeries_lefschetzZeta_mem_periodFiltration_iff`,
+a case of
+{forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_iff)}`mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_iff`
+for any sequence), and on a surface the same holds with $`\det (1 - t P) / (1 - t)^2`. The
+coefficients of $`\exp L` below $`C` only see those of $`L` below $`C`, and conversely
+({name}`TauCeti.NovikovSeries.exp_sub_exp_mem_periodFiltration_iff`); at $`0 < n \le C` the
+coefficient $`\frac{1}{n} \sum_{d_i \mid n} d_i \varepsilon_i(n / d_i)` of the orbit logarithm is
+$`a_n / n`, since the fixed points of $`\varphi^n` are the $`d_i` points of the orbits whose period
+divides $`n` ({name}`Function.finsum_fixedPoints_iterate_eq_finsum_ite`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_subst_exp_iff` and
-  `TauCeti.SmoothMappingTorus.`
-  `mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_iff`: the univariate
-  orbit zeta function is `exp (∑_{n ≥ 1} L n tⁿ / n)`, in every period or below a period cutoff,
-  if and only if the signed fixed-point counts of the iterates are the numbers `L n`.
-* `TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta_iff`:
+* {forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_subst_exp_iff` and
+  
+  {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_iff)}`mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_iff`:
+  the univariate orbit zeta function is $`\exp (\sum_{n \ge 1} L(n) t^n / n)`, in every period or
+  below a period cutoff, if and only if the signed fixed-point counts of the iterates are the
+  numbers $`L(n)`.
+* {forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta_iff`:
   the univariate orbit zeta function is the Lefschetz zeta function if and only if the signed
-  fixed-point count of every iterate `φⁿ`, `n ≥ 1`, is its Lefschetz number.
-* `TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_reverse_charpoly_mul_inv_iff`:
+  fixed-point count of every iterate $`\varphi^n`, $`n \ge 1`, is its Lefschetz number.
+* {forward}`TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_eq_ofPowerSeries_reverse_charpoly_mul_inv_iff`:
   for a degree-one diffeomorphism of a closed oriented surface, the univariate orbit zeta function
-  is `det (1 - t P) / (1 - t)²` under the same condition.
-* `TauCeti.SmoothMappingTorus.`
-  `mapRingHom_orbitZeta_sub_ofPowerSeries_lefschetzZeta_mem_periodFiltration_iff` and its surface
-  form `TauCeti.SmoothMappingTorus.`
-  `mapRingHom_orbitZeta_sub_ofPowerSeries_reverse_charpoly_mul_inv_mem_periodFiltration_iff`: the
-  same comparisons below a period cutoff `C`, for the orbits of period at most `C`, assuming
-  finitely many fixed points only for the iterates up to `C`.
+  is $`\det (1 - t P) / (1 - t)^2` under the same condition.
+* {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_ofPowerSeries_lefschetzZeta_mem_periodFiltration_iff)}`mapRingHom_orbitZeta_sub_ofPowerSeries_lefschetzZeta_mem_periodFiltration_iff`
+  and its surface form
+  {forward (full := TauCeti.SmoothMappingTorus.mapRingHom_orbitZeta_sub_ofPowerSeries_reverse_charpoly_mul_inv_mem_periodFiltration_iff)}`mapRingHom_orbitZeta_sub_ofPowerSeries_reverse_charpoly_mul_inv_mem_periodFiltration_iff`:
+  the same comparisons below a period cutoff $`C`, for the orbits of period at most $`C`, assuming
+  finitely many fixed points only for the iterates up to $`C`.
 
 ## References
 
-* S. Smale, *Differentiable dynamical systems*, Bull. Amer. Math. Soc. 73 (1967), 747–817 (the
+* S. Smale, _Differentiable dynamical systems_, Bull. Amer. Math. Soc. 73 (1967), 747–817 (the
   Lefschetz zeta function and its determinant formula).
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158, Lemma 3.1.
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -121,12 +127,13 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   (k : Type) [Field k] [Algebra ℚ k]
 
 include hfin hxd hd hmin hrep in
-/-- **The univariate orbit zeta function as an exponential.** Under the hypotheses of
-`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`, over a field `k` of
-characteristic zero, the pushforward of the orbit zeta function of the periodic orbits of `φ` along
-the integral time period is the image at `t = e^1` of `exp (∑_{n ≥ 1} L n tⁿ / n)`, for a sequence
-`L : ℕ → k`, if and only if, for every `n ≥ 1`, the fixed points of `φ^[n]` counted with their
-signs `sgn det (1 - d(φ^[n])_y)` add up to `L n`. -/
+/-- *The univariate orbit zeta function as an exponential.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`, over a field {lean}`k` of
+characteristic zero, the pushforward of the orbit zeta function of the periodic orbits of {lean}`φ`
+along the integral time period is the image at $`t = e^1` of $`\exp (\sum_{n \ge 1} L(n) t^n / n)`,
+for a sequence $`L : \mathbb{N} \to k`, if and only if, for every $`n \ge 1`, the fixed points of
+$`\varphi^n` counted with their signs $`\operatorname{sgn} \det (1 - d(\varphi^n)_y)` add up to
+$`L(n)`. -/
 theorem mapRingHom_orbitZeta_eq_ofPowerSeries_subst_exp_iff (L : ℕ → k) :
     mapRingHom (RingHom.id k) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
         (orbitZeta k (timePeriodHom φ) (fun i ↦ closedOrbitHomologyClass (hxd i))
@@ -148,12 +155,13 @@ theorem mapRingHom_orbitZeta_eq_ofPowerSeries_subst_exp_iff (L : ℕ → k) :
     exact (smul_right_injective k (inv_ne_zero (Nat.cast_ne_zero.2 hn.ne'))).eq_iff
 
 include hfin hxd hd hmin hrep in
-/-- **The univariate orbit zeta function and the Lefschetz zeta function.** Under the hypotheses
-of `TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`, over a field `k` of
-characteristic zero, the pushforward of the orbit zeta function of the periodic orbits of `φ` along
-the integral time period is the image at `t = e^1` of the Lefschetz zeta function
-`exp (∑_{n ≥ 1} L(φⁿ) tⁿ / n)` of `φ` if and only if, for every `n ≥ 1`, the fixed points of `φ^[n]`
-counted with their signs `sgn det (1 - d(φ^[n])_y)` add up to the Lefschetz number `L(φⁿ)`. -/
+/-- *The univariate orbit zeta function and the Lefschetz zeta function.* Under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`, over a field {lean}`k` of
+characteristic zero, the pushforward of the orbit zeta function of the periodic orbits of {lean}`φ`
+along the integral time period is the image at $`t = e^1` of the Lefschetz zeta function
+$`\exp (\sum_{n \ge 1} L(\varphi^n) t^n / n)` of {lean}`φ` if and only if, for every $`n \ge 1`, the
+fixed points of $`\varphi^n` counted with their signs
+$`\operatorname{sgn} \det (1 - d(\varphi^n)_y)` add up to the Lefschetz number $`L(\varphi^n)`. -/
 theorem mapRingHom_orbitZeta_eq_ofPowerSeries_lefschetzZeta_iff :
     mapRingHom (RingHom.id k) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
         (orbitZeta k (timePeriodHom φ) (fun i ↦ closedOrbitHomologyClass (hxd i))
@@ -181,9 +189,10 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
 
 omit [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] in
 include hfin hxd hd hmin hrep in
-/-- For `0 < n ≤ C`, the orbits of period at most `C` whose period divides `n` count the fixed
-points of `φ^[n]` with their signs: `∑_{d i ∣ n} d i sgn det (1 - d(φ^[n])_(x i))` is the signed
-count `∑_{φ^[n] y = y} sgn det (1 - d(φ^[n])_y)`. -/
+/-- For $`0 < n \le C`, the orbits of period at most {lean}`C` whose period divides {lean}`n` count
+the fixed points of $`\varphi^n` with their signs:
+$`\sum_{d i \mid n} d i \operatorname{sgn} \det (1 - d(\varphi^n)_{x i})` is the signed count
+$`\sum_{\varphi^n y = y} \operatorname{sgn} \det (1 - d(\varphi^n)_y)`. -/
 private theorem finsum_le_ite_mul_eq {n : ℕ} (hn : 0 < n) (hnC : n ≤ C) :
     (∑ᶠ i : {i // d i ≤ C}, if d i ∣ n then (d i : ℤ) * SignType.sign (LinearMap.det
         (LinearMap.id - fixedPointDerivative I (⇑φ)^[d i * (n / d i)]
@@ -207,15 +216,16 @@ private theorem finsum_le_ite_mul_eq {n : ℕ} (hn : 0 < n) (hnC : n ≤ C) :
     fun i hi ↦ ite_eq_right fun hdvd ↦ hi ⟨⟨i, (Nat.le_of_dvd hn hdvd).trans hnC⟩, rfl⟩]
 
 include hfin hxd hd hmin hrep in
-/-- **The univariate orbit zeta function as an exponential below a cutoff.** Let `φ` be a
-diffeomorphism of a locally compact manifold whose iterates `φ^[n]`, `0 < n ≤ C`, have finitely
-many fixed points, and let `x i` be points of least periods `d i > 0` such that every periodic
-point of `φ` lies on the orbit of exactly one `x i`. Over a field `k` of characteristic zero, the
-pushforward along the integral time period of the orbit zeta function of the periodic orbits of
-period at most `C` agrees with the image at `t = e^1` of `exp (∑_{n ≥ 1} L n tⁿ / n)`, for a
-sequence `L : ℕ → k`, in every period at most `C` if and only if, for every `0 < n ≤ C`, the fixed
-points of `φ^[n]` counted with their signs `sgn det (1 - d(φ^[n])_y)` add up to `L n`. No condition
-is imposed on the iterates beyond `C`. -/
+/-- *The univariate orbit zeta function as an exponential below a cutoff.* Let {lean}`φ` be a
+diffeomorphism of a locally compact manifold whose iterates $`\varphi^n`, $`0 < n \le C`, have
+finitely many fixed points, and let $`x_i` be points of least periods $`d_i > 0` such that every
+periodic point of {lean}`φ` lies on the orbit of exactly one $`x_i`. Over a field {lean}`k` of
+characteristic zero, the pushforward along the integral time period of the orbit zeta function of
+the periodic orbits of period at most {lean}`C` agrees with the image at $`t = e^1` of
+$`\exp (\sum_{n \ge 1} L(n) t^n / n)`, for a sequence $`L : \mathbb{N} \to k`, in every period at
+most {lean}`C` if and only if, for every $`0 < n \le C`, the fixed points of $`\varphi^n` counted
+with their signs $`\operatorname{sgn} \det (1 - d(\varphi^n)_y)` add up to $`L(n)`. No condition is
+imposed on the iterates beyond {lean}`C`. -/
 theorem mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_iff (L : ℕ → k) :
     mapRingHom (RingHom.id k) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
         (orbitZeta k (timePeriodHom φ)
@@ -273,15 +283,16 @@ theorem mapRingHom_orbitZeta_sub_ofPowerSeries_subst_exp_mem_periodFiltration_if
   exact this.resolve_left (Nat.cast_ne_zero.2 hn.ne')
 
 include hfin hxd hd hmin hrep in
-/-- **The univariate orbit zeta function and the Lefschetz zeta function below a cutoff.** Let `φ`
-be a diffeomorphism of a locally compact manifold whose iterates `φ^[n]`, `0 < n ≤ C`, have
-finitely many fixed points, and let `x i` be points of least periods `d i > 0` such that every
-periodic point of `φ` lies on the orbit of exactly one `x i`. Over a field `k` of characteristic
-zero, the pushforward along the integral time period of the orbit zeta function of the periodic
-orbits of period at most `C` agrees with the image at `t = e^1` of the Lefschetz zeta function
-`exp (∑_{n ≥ 1} L(φⁿ) tⁿ / n)` in every period at most `C` if and only if, for every
-`0 < n ≤ C`, the fixed points of `φ^[n]` counted with their signs `sgn det (1 - d(φ^[n])_y)` add
-up to the Lefschetz number `L(φⁿ)`. No condition is imposed on the iterates beyond `C`. -/
+/-- *The univariate orbit zeta function and the Lefschetz zeta function below a cutoff.* Let
+{lean}`φ` be a diffeomorphism of a locally compact manifold whose iterates $`\varphi^n`,
+$`0 < n \le C`, have finitely many fixed points, and let $`x_i` be points of least periods
+$`d_i > 0` such that every periodic point of {lean}`φ` lies on the orbit of exactly one $`x_i`. Over
+a field {lean}`k` of characteristic zero, the pushforward along the integral time period of the
+orbit zeta function of the periodic orbits of period at most {lean}`C` agrees with the image at
+$`t = e^1` of the Lefschetz zeta function $`\exp (\sum_{n \ge 1} L(\varphi^n) t^n / n)` in every
+period at most {lean}`C` if and only if, for every $`0 < n \le C`, the fixed points of $`\varphi^n`
+counted with their signs $`\operatorname{sgn} \det (1 - d(\varphi^n)_y)` add up to the Lefschetz
+number $`L(\varphi^n)`. No condition is imposed on the iterates beyond {lean}`C`. -/
 theorem mapRingHom_orbitZeta_sub_ofPowerSeries_lefschetzZeta_mem_periodFiltration_iff :
     mapRingHom (RingHom.id k) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
         (orbitZeta k (timePeriodHom φ)
@@ -311,14 +322,15 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   (o : HomologicalOrientation M E 2) (hE : finrank ℝ E = 2) (k : Type) [Field k] [Algebra ℚ k]
 
 include hfin hxd hd hmin hrep in
-/-- **The univariate orbit zeta function and the homology determinant formula.** Let `φ` be a
-diffeomorphism of degree one of a closed connected surface `M` with a homological orientation, of
-finite CW type, under the hypotheses of
-`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`, and let `k` be a field of
-characteristic zero. The pushforward of the orbit zeta function of the periodic orbits of `φ`
-along the integral time period is the image at `t = e^1` of `det (1 - t P) / (1 - t)²`, with
-`P = φ_*` on `H₁(M; k)`, if and only if, for every `n ≥ 1`, the fixed points of `φ^[n]` counted
-with their signs `sgn det (1 - d(φ^[n])_y)` add up to the Lefschetz number `L(φⁿ)`. -/
+/-- *The univariate orbit zeta function and the homology determinant formula.* Let {lean}`φ` be a
+diffeomorphism of degree one of a closed connected surface {lean}`M` with a homological orientation,
+of finite CW type, under the hypotheses of
+{name}`TauCeti.SmoothMappingTorus.hasSum_single_sign_det_div_orbitLog`, and let {lean}`k` be a field
+of characteristic zero. The pushforward of the orbit zeta function of the periodic orbits of
+{lean}`φ` along the integral time period is the image at $`t = e^1` of
+$`\det (1 - t P) / (1 - t)^2`, with $`P = \varphi_*` on $`H_1(M; k)`, if and only if, for every
+$`n \ge 1`, the fixed points of $`\varphi^n` counted with their signs
+$`\operatorname{sgn} \det (1 - d(\varphi^n)_y)` add up to the Lefschetz number $`L(\varphi^n)`. -/
 theorem mapRingHom_orbitZeta_eq_ofPowerSeries_reverse_charpoly_mul_inv_iff
     (hφ : o.degree o hE ⟨φ, φ.continuous⟩ = 1) :
     mapRingHom (RingHom.id k) (intTimePeriodHom φ) (exists_period_rescale_intTimePeriodHom φ)
@@ -336,16 +348,17 @@ theorem mapRingHom_orbitZeta_eq_ofPowerSeries_reverse_charpoly_mul_inv_iff
     hfin hxd hd hmin hrep k
 
 include hxd hd hmin hrep in
-/-- **The univariate orbit zeta function and the homology determinant formula below a cutoff.**
-Let `φ` be a diffeomorphism of degree one of a closed connected surface `M` with a homological
-orientation, of finite CW type, whose iterates `φ^[n]`, `0 < n ≤ C`, have finitely many fixed
-points, and let `x i` be points of least periods `d i > 0` such that every periodic point of `φ`
-lies on the orbit of exactly one `x i`. Over a field `k` of characteristic zero, the pushforward
-along the integral time period of the orbit zeta function of the periodic orbits of period at most
-`C` agrees with the image at `t = e^1` of `det (1 - t P) / (1 - t)²`, with `P = φ_*` on
-`H₁(M; k)`, in every period at most `C` if and only if, for every `0 < n ≤ C`, the fixed points of
-`φ^[n]` counted with their signs `sgn det (1 - d(φ^[n])_y)` add up to the Lefschetz number
-`L(φⁿ)`. -/
+/-- *The univariate orbit zeta function and the homology determinant formula below a cutoff.* Let
+{lean}`φ` be a diffeomorphism of degree one of a closed connected surface {lean}`M` with a
+homological orientation, of finite CW type, whose iterates $`\varphi^n`, $`0 < n \le C`, have
+finitely many fixed points, and let $`x_i` be points of least periods $`d_i > 0` such that every
+periodic point of {lean}`φ` lies on the orbit of exactly one $`x_i`. Over a field {lean}`k` of
+characteristic zero, the pushforward along the integral time period of the orbit zeta function of
+the periodic orbits of period at most {lean}`C` agrees with the image at $`t = e^1` of
+$`\det (1 - t P) / (1 - t)^2`, with $`P = \varphi_*` on $`H_1(M; k)`, in every period at most
+{lean}`C` if and only if, for every $`0 < n \le C`, the fixed points of $`\varphi^n` counted with
+their signs $`\operatorname{sgn} \det (1 - d(\varphi^n)_y)` add up to the Lefschetz number
+$`L(\varphi^n)`. -/
 theorem mapRingHom_orbitZeta_sub_ofPowerSeries_reverse_charpoly_mul_inv_mem_periodFiltration_iff
     {C : ℕ} (hfinC : ∀ n, 0 < n → n ≤ C → (ptsOfPeriod φ n).Finite)
     (hφ : o.degree o hE ⟨φ, φ.continuous⟩ = 1) :

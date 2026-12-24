@@ -9,48 +9,56 @@ public import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.Kahler.LocalDiffeomorph
 public import TauCeti.Geometry.Symplectic.Manifold.Quotient.Lattice
 import TauCeti.Geometry.Symplectic.ExistsCompatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat Kähler forms of a complex torus
 
-Let `L` be a discrete subgroup of a finite-dimensional complex vector space `E`, for instance a
-full lattice, so that `E / L` (Tau Ceti's orbit space `AddAction.orbitRel.Quotient L E`) is a
-complex torus. Its complex manifold structure has the local inverses of the projection
-`π : E → E / L` as charts (`Submodule.instLieAddGroupOrbitRelQuotient`).
+Let $`L` be a discrete subgroup of a finite-dimensional complex vector space $`E`, for instance a
+full lattice, so that $`E / L` (Tau Ceti's orbit space {name}`AddAction.orbitRel.Quotient` of the
+action of $`L` on $`E`) is a complex torus. Its complex manifold structure has the local inverses of
+the projection $`\pi : E \to E / L` as charts ({name}`Submodule.instLieAddGroupOrbitRelQuotient`).
 
-A real symplectic form `σ` on `E`, regarded as a constant two-form, is invariant under the
-translations by `L`, so it descends to a symplectic form `L.orbitRelQuotientSymplecticForm σ` on
-`E / L`, the unique two-form whose pullback along `π` is `σ`
-(`Submodule.eq_orbitRelQuotientSymplecticForm_iff`), which is the constant form `σ` in the
-quotient charts (`Submodule.eval₂_orbitRelQuotientSymplecticForm_mk`). It is a
-**Kähler form exactly when `σ` is compatible with multiplication by `i`**
-(`Submodule.isKahler_orbitRelQuotientSymplecticForm_iff`), that is, when `σ` is the imaginary part
-`σ = Im h` of a positive definite Hermitian form `h` on `E`, `h(u, v) = σ(u, i v) + i σ(u, v)`
-(`TauCeti.SymplecticForm.complexAssociatedForm`, `TauCeti.SymplecticForm.Compatible.hermitianCore`).
-These are the **flat Kähler metrics** of the complex torus, given by the constant positive
-Hermitian forms (Demailly, Chapter VI, (4.5)). For a complex inner product space `E` the form
-`Im ⟪·, ·⟫_ℂ` is one of them
-(`Submodule.isKahler_orbitRelQuotientSymplecticForm_imInnerSymplecticForm`), and since every
-finite-dimensional complex vector space carries a positive definite Hermitian form
-(`TauCeti.AlmostComplexStructure.exists_compatible`), **every complex torus is Kähler**
-(`Submodule.exists_isKahler_orbitRelQuotient`).
+A real symplectic form $`\sigma` on $`E`, regarded as a constant two-form, is invariant under the
+translations by $`L`, so it descends to a symplectic form
+$`\operatorname{orbitRelQuotientSymplecticForm}_L(\sigma)` on $`E / L`, the unique two-form whose
+pullback along $`\pi` is $`\sigma` ({name}`Submodule.eq_orbitRelQuotientSymplecticForm_iff`), which
+is the constant form $`\sigma` in the quotient charts
+({name}`Submodule.eval₂_orbitRelQuotientSymplecticForm_mk`). It is a *Kähler form exactly when
+$`\sigma` is compatible with multiplication by $`i`*
+({forward}`Submodule.isKahler_orbitRelQuotientSymplecticForm_iff`), that is, when $`\sigma` is the
+imaginary part $`\sigma = \operatorname{Im} h` of a positive definite Hermitian form $`h` on $`E`,
+$`h(u, v) = \sigma(u, i v) + i \sigma(u, v)`
+({name (scope := "TauCeti.Geometry.Symplectic.Hermitian")}`TauCeti.SymplecticForm.complexAssociatedForm`,
+{name (scope := "TauCeti.Geometry.Symplectic.Hermitian")}`TauCeti.SymplecticForm.Compatible.hermitianCore`).
+These are the *flat Kähler metrics* of the complex torus, given by the constant positive Hermitian
+forms (Demailly, Chapter VI, (4.5)). For a complex inner product space $`E` the form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` is one of them
+({forward}`Submodule.isKahler_orbitRelQuotientSymplecticForm_imInnerSymplecticForm`), and since
+every finite-dimensional complex vector space carries a positive definite Hermitian form
+({name}`TauCeti.AlmostComplexStructure.exists_compatible`), *every complex torus is Kähler*
+({forward}`Submodule.exists_isKahler_orbitRelQuotient`).
 
-None of these statements needs `L` to be a full lattice, or `E / L` to be compact: the cylinder
-`ℂ / ℤ` carries flat Kähler forms in the same way.
+None of these statements needs $`L` to be a full lattice, or $`E / L` to be compact: the cylinder
+$`\mathbb{C} / \mathbb{Z}` carries flat Kähler forms in the same way.
 
 ## Main results
 
-* `Submodule.isKahler_orbitRelQuotientSymplecticForm_iff`: the descent of `σ` is Kähler for the
-  complex structure of `E / L` exactly when `σ` is compatible with multiplication by `i`.
-* `Submodule.isKahler_orbitRelQuotientSymplecticForm_imInnerSymplecticForm`: the form
-  `Im ⟪·, ·⟫_ℂ` of a complex inner product space descends to a Kähler form.
-* `Submodule.exists_isKahler_orbitRelQuotient`: every complex torus is a Kähler manifold.
+* {forward}`Submodule.isKahler_orbitRelQuotientSymplecticForm_iff`: the descent of $`\sigma` is
+  Kähler for the complex structure of $`E / L` exactly when $`\sigma` is compatible with
+  multiplication by $`i`.
+* {forward}`Submodule.isKahler_orbitRelQuotientSymplecticForm_imInnerSymplecticForm`: the form
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of a complex inner product space
+  descends to a Kähler form.
+* {forward}`Submodule.exists_isKahler_orbitRelQuotient`: every complex torus is a Kähler manifold.
 
 ## References
 
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, (4.5) (complex tori
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, (4.5) (complex tori
   and their flat Kähler metrics).
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Universitext, Springer, 2005,
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Universitext, Springer, 2005,
   Section 3.1 (examples of Kähler manifolds).
 -/
 
@@ -68,10 +76,10 @@ section Complex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
   (L : Submodule ℤ E) [DiscreteTopology L]
 
-/-- **The flat Kähler forms of a complex torus.** The form induced on `E / L` by a symplectic form
-`σ` on `E` is Kähler for the complex structure of `E / L` exactly when `σ` is compatible with
-multiplication by `i`: invariant under it and positive on complex lines, that is, the imaginary
-part of a positive definite Hermitian form on `E`. -/
+/-- *The flat Kähler forms of a complex torus.* The form induced on $`E / L` by a symplectic form
+{lean}`σ` on {lean}`E` is Kähler for the complex structure of $`E / L` exactly when {lean}`σ` is
+compatible with multiplication by $`i`: invariant under it and positive on complex lines, that is,
+the imaginary part of a positive definite Hermitian form on {lean}`E`. -/
 theorem isKahler_orbitRelQuotientSymplecticForm_iff (σ : SymplecticForm E) :
     (L.orbitRelQuotientSymplecticForm σ).IsKahler
         (ofComplexManifold E (AddAction.orbitRel.Quotient L E)) ↔
@@ -83,7 +91,7 @@ theorem isKahler_orbitRelQuotientSymplecticForm_iff (σ : SymplecticForm E) :
     mpullback_mk_orbitRelQuotientSymplecticForm, ofComplexManifold_self_eq_constSmooth,
     SymplecticForm.isKahler_constSmooth_iff]
 
-/-- **Every complex torus is Kähler**: the quotient of a finite-dimensional complex vector space by
+/-- *Every complex torus is Kähler*: the quotient of a finite-dimensional complex vector space by
 a discrete subgroup carries a Kähler form, induced by a constant positive definite Hermitian
 form. -/
 theorem exists_isKahler_orbitRelQuotient :
@@ -99,9 +107,11 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDimensional ℂ E]
   (L : Submodule ℤ E) [DiscreteTopology L]
 
-/-- On a complex inner product space, the form `Im ⟪·, ·⟫_ℂ` descends to a Kähler form on
-`E / L`. Its metric `ω(·, i ·)` is the real inner product `Re ⟪·, ·⟫_ℂ` in the quotient charts
-(`TauCeti.imInnerSymplecticForm_associatedBilinForm_apply`). -/
+/-- On a complex inner product space, the form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` descends to a Kähler form on
+$`E / L`. Its metric $`\omega(\cdot, i \cdot)` is the real inner product
+$`\operatorname{Re} \langle \cdot, \cdot \rangle_{\mathbb{C}}` in the quotient charts
+({name}`TauCeti.imInnerSymplecticForm_associatedBilinForm_apply`). -/
 theorem isKahler_orbitRelQuotientSymplecticForm_imInnerSymplecticForm :
     (L.orbitRelQuotientSymplecticForm (imInnerSymplecticForm E)).IsKahler
       (ofComplexManifold E (AddAction.orbitRel.Quotient L E)) :=

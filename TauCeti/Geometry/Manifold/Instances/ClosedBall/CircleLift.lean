@@ -15,59 +15,68 @@ import TauCeti.Analysis.Complex.Coordinates
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Topology.Instances.AddCircle.Lift
 import TauCeti.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a diffeomorphism of the circle over the disc
 
-An orientation-preserving diffeomorphism `σ` of the unit circle is described by a lift
-`F : ℝ → ℝ`, `σ (Circle.exp x) = Circle.exp (F x)`, with `F (x + 2π) = F x + 2π` and `F' > 0`.
-This file extends `σ` to a diffeomorphism of the closed unit disc of `ℂ`, in the sense of manifolds
-with boundary. This is what lets data bounded by a parametrized circle, such as a slice disc of a
-knot, be reparametrized along with the circle.
+An orientation-preserving diffeomorphism $`\sigma` of the unit circle is described by a lift
+$`F : \mathbb{R} \to \mathbb{R}`,
+$`\sigma(\operatorname{Circle.exp}(x)) = \operatorname{Circle.exp}(F(x))`, with
+$`F (x + 2\pi) = F x + 2\pi` and $`F' > 0`. This file extends $`\sigma` to a diffeomorphism of the
+closed unit disc of $`\mathbb{C}`, in the sense of manifolds with boundary. This is what lets data
+bounded by a parametrized circle, such as a slice disc of a knot, be reparametrized along with the
+circle.
 
-The extension `TauCeti.circleLiftDiffeomorph` is a diffeomorphism of the whole plane. It turns the
-circle of radius `r` by the circle map with lift
+The extension {forward}`TauCeti.circleLiftDiffeomorph` is a diffeomorphism of the whole plane. It
+turns the circle of radius $`r` by the circle map with lift
 
-`x ↦ x + χ r * (F x - x)`,
+$`x \mapsto x + \chi(r) \cdot (F(x) - x)`,
 
-where `χ r = smoothTransition (3 r - 1)` is `0` for `r ≤ 1 / 3` and `1` for `r ≥ 2 / 3`
-(`TauCeti.circleLiftDiffeomorph_mul_exp`). Since `F x - x` is `2π`-periodic, this is a well defined
-map on each circle. It interpolates between the identity near the origin and `σ` on, and outside,
-the circle of radius `2 / 3`. Every interpolating lift has positive derivative
-`(1 - χ r) + χ r * F' x`, so the map is a bijection of each circle; it is smooth, and its derivative
-is invertible everywhere. By the inverse function theorem its inverse is smooth too. It preserves
-the norm (`TauCeti.norm_circleLiftDiffeomorph`), so it restricts to a diffeomorphism
-`TauCeti.circleLiftDiscDiffeomorph` of the closed unit disc which is `σ` on the boundary circle
-(`TauCeti.circleLiftDiscDiffeomorph_inclusion`).
+where $`\chi(r) = \operatorname{smoothTransition}(3 r - 1)` is $`0` for $`r \le 1 / 3` and $`1` for
+$`r \ge 2 / 3` ({forward}`TauCeti.circleLiftDiffeomorph_mul_exp`). Since $`F(x) - x` is
+$`2\pi`-periodic, this is a well defined map on each circle. It interpolates between the identity
+near the origin and $`\sigma` on, and outside, the circle of radius $`2 / 3`. Every interpolating
+lift has positive derivative $`(1 - \chi(r)) + \chi(r) \cdot F'(x)`, so the map is a bijection of
+each circle; it is smooth, and its derivative is invertible everywhere. By the inverse function
+theorem its inverse is smooth too. It preserves the norm
+({forward}`TauCeti.norm_circleLiftDiffeomorph`), so it restricts to a diffeomorphism
+{forward}`TauCeti.circleLiftDiscDiffeomorph` of the closed unit disc which is $`\sigma` on the
+boundary circle ({forward}`TauCeti.circleLiftDiscDiffeomorph_inclusion`).
 
 The same radial interpolation through circle diffeomorphisms is
-`AddCircle.collarDiffeomorphOfLift`, on the product `ℝ × AddCircle T` of a collar coordinate and
-the circle. Here it is carried out directly on the plane, where it is the identity near the origin
-and so extends smoothly across the centre of the disc. Both constructions use the interpolating
-lift lemmas `AddCircle.add_mul_sub_add_period`, `AddCircle.hasDerivAt_add_mul_sub` and
-`AddCircle.one_sub_add_mul_pos`.
+{name (scope := "TauCeti.Geometry.Diffeomorphism.Diffeotopy.AddCircle")}`AddCircle.collarDiffeomorphOfLift`,
+on the product $`\mathbb{R} \times \operatorname{AddCircle}(T)` of a collar coordinate and the
+circle. Here it is carried out directly on the plane, where it is the identity near the origin and
+so extends smoothly across the centre of the disc. Both constructions use the interpolating lift
+lemmas {name}`AddCircle.add_mul_sub_add_period`, {name}`AddCircle.hasDerivAt_add_mul_sub` and
+{name}`AddCircle.one_sub_add_mul_pos`.
 
 ## Main definitions
 
-* `TauCeti.circleLiftDiffeomorph`: the diffeomorphism of `ℂ` extending the circle map with lift
-  `F`.
-* `TauCeti.circleLiftDiscDiffeomorph`: its restriction to the closed unit disc.
+* {forward}`TauCeti.circleLiftDiffeomorph`: the diffeomorphism of $`\mathbb{C}` extending the circle
+  map with lift $`F`.
+* {forward}`TauCeti.circleLiftDiscDiffeomorph`: its restriction to the closed unit disc.
 
 ## Main results
 
-* `TauCeti.circleLiftDiffeomorph_mul_exp`: the value at `r * exp (x * I)`.
-* `TauCeti.norm_circleLiftDiffeomorph`: the diffeomorphism preserves the norm.
-* `TauCeti.circleLiftDiffeomorph_of_norm_le`: it is the identity on the disc of radius `1 / 3`.
-* `TauCeti.circleLiftDiffeomorph_mul_exp_of_le`: it is the circle map with lift `F` on each circle
-  of radius at least `2 / 3`.
-* `TauCeti.norm_circleLiftDiffeomorph_symm`, `TauCeti.circleLiftDiffeomorph_symm_of_norm_le`,
-  `TauCeti.circleLiftDiffeomorph_symm_mul_exp_of_le`: the same for the inverse.
-* `TauCeti.circleLiftDiscDiffeomorph_inclusion`: on the boundary circle of the closed unit disc
-  the restriction is the circle map with lift `F`.
+* {forward}`TauCeti.circleLiftDiffeomorph_mul_exp`: the value at $`r \cdot \exp (x \cdot I)`.
+* {forward}`TauCeti.norm_circleLiftDiffeomorph`: the diffeomorphism preserves the norm.
+* {forward}`TauCeti.circleLiftDiffeomorph_of_norm_le`: it is the identity on the disc of radius
+  $`1 / 3`.
+* {forward}`TauCeti.circleLiftDiffeomorph_mul_exp_of_le`: it is the circle map with lift $`F` on
+  each circle of radius at least $`2 / 3`.
+* {forward}`TauCeti.norm_circleLiftDiffeomorph_symm`,
+  {forward}`TauCeti.circleLiftDiffeomorph_symm_of_norm_le`,
+  {forward}`TauCeti.circleLiftDiffeomorph_symm_mul_exp_of_le`: the same for the inverse.
+* {forward}`TauCeti.circleLiftDiscDiffeomorph_inclusion`: on the boundary circle of the closed unit
+  disc the restriction is the circle map with lift $`F`.
 
 ## References
 
-* M. W. Hirsch, *Differential Topology*, Graduate Texts in Mathematics 33, Springer, 1976,
+* M. W. Hirsch, _Differential Topology_, Graduate Texts in Mathematics 33, Springer, 1976,
   Chapter 8, §1, for extending a diffeomorphism isotopic to the identity over a collar by a
   radial cutoff of the isotopy.
 -/
@@ -87,8 +96,8 @@ variable {F : ℝ → ℝ}
 
 /-! ### The plane map -/
 
-/-- The weight `χ r = smoothTransition (3 r - 1)` of the interpolation on the circle of radius
-`r`: it is `0` for `r ≤ 1 / 3` and `1` for `r ≥ 2 / 3`. -/
+/-- The weight $`\chi(r) = \operatorname{smoothTransition}(3 r - 1)` of the interpolation on the
+circle of radius {lean}`r`: it is $`0` for $`r \le 1 / 3` and $`1` for $`r \ge 2 / 3`. -/
 private def weight (r : ℝ) : ℝ :=
   smoothTransition (3 * r - 1)
 
@@ -101,18 +110,19 @@ private theorem weight_of_ge {r : ℝ} (hr : 2 / 3 ≤ r) : weight r = 1 :=
 private theorem contDiff_weight : ContDiff ℝ ∞ weight :=
   smoothTransition.contDiff.comp ((contDiff_const.mul contDiff_id).sub contDiff_const)
 
-/-- The angle by which the plane map turns the point `z`. -/
+/-- The angle by which the plane map turns the point {lean}`z`. -/
 private def angle (F : ℝ → ℝ) (z : ℂ) : ℝ :=
   weight ‖z‖ * (F (arg z) - arg z)
 
-/-- The plane map: the point `z` is turned by `angle F z`. -/
+/-- The plane map: the point {lean}`z` is turned by {lean}`angle F z`. -/
 private def circleLiftMap (F : ℝ → ℝ) (z : ℂ) : ℂ :=
   z * exp (angle F z * I)
 
 variable (hper : ∀ x, F (x + 2 * π) = F x + 2 * π)
 include hper
 
-/-- The angle at `r * exp (x * I)`, `r > 0`, is computed from `x` itself, whatever the argument. -/
+/-- The angle at {lean}`r * exp (x * I)`, $`r > 0`, is computed from {lean}`x` itself, whatever the
+argument. -/
 private theorem angle_mul_exp {r : ℝ} (hr : 0 < r) (x : ℝ) :
     angle F (r * exp (x * I)) = weight r * (F x - x) := by
   have hnorm : ‖(r : ℂ) * exp (x * I)‖ = r := by
@@ -120,8 +130,8 @@ private theorem angle_mul_exp {r : ℝ} (hr : 0 < r) (x : ℝ) :
   rw [angle, hnorm, arg_ofReal_mul hr, arg_exp_mul_I, ← self_sub_toIocDiv_zsmul]
   exact congrArg (weight r * ·) ((AddCircle.periodic_sub_of_lift hper).sub_zsmul_eq _)
 
-/-- The plane map on the circle of radius `r` is the circle map with lift
-`x ↦ x + weight r * (F x - x)`. -/
+/-- The plane map on the circle of radius {lean}`r` is the circle map with lift
+{lean}`fun x : ℝ ↦ x + weight r * (F x - x)`. -/
 private theorem circleLiftMap_mul_exp {r : ℝ} (hr : 0 ≤ r) (x : ℝ) :
     circleLiftMap F (r * exp (x * I)) = r * exp ((x + weight r * (F x - x) : ℝ) * I) := by
   rcases hr.eq_or_lt with rfl | hr
@@ -163,7 +173,8 @@ variable (hF : ContDiff ℝ ∞ F) (hpos : ∀ x, 0 < deriv F x)
 include hF hpos
 
 omit hper hpos in
-/-- The interpolating lift `x ↦ x + c * (F x - x)` has derivative `1 - c + c * F' x`. -/
+/-- The interpolating lift {lean}`fun x : ℝ ↦ x + c * (F x - x)` has derivative
+$`1 - c + c \cdot F'(x)`. -/
 private theorem hasDerivAt_lift (c x : ℝ) :
     HasDerivAt (fun y ↦ y + c * (F y - y)) (1 - c + c * deriv F x) x :=
   AddCircle.hasDerivAt_add_mul_sub ((hF.differentiable (by simp)) x).hasDerivAt c
@@ -222,8 +233,8 @@ private theorem surjective_circleLiftMap (hc : Continuous F) : Surjective (circl
 /-! ### The derivative -/
 
 omit hpos in
-/-- The derivative of the plane map in the angular direction `z * I` at `z = r * exp (x * I)`: a
-positive multiple of the angular direction at the image point. -/
+/-- The derivative of the plane map in the angular direction $`z \cdot I` at
+$`z = r \cdot \exp (x \cdot I)`: a positive multiple of the angular direction at the image point. -/
 private theorem fderiv_circleLiftMap_mul_I {r : ℝ} (hr : 0 < r) (x : ℝ) :
     fderiv ℝ (circleLiftMap F) (r * exp (x * I)) (r * exp (x * I) * I) =
       r * (exp ((x + weight r * (F x - x) : ℝ) * I) *
@@ -241,8 +252,9 @@ private theorem fderiv_circleLiftMap_mul_I {r : ℝ} (hr : 0 < r) (x : ℝ) :
   exact ((hD _).hasFDerivAt.comp_hasDerivAt x hγ).unique h₂
 
 omit hpos in
-/-- The derivative of the plane map in the radial direction `exp (x * I)` at `r * exp (x * I)`: its
-component along the direction `exp ((x + weight r * (F x - x)) * I)` of the image point is `1`. -/
+/-- The derivative of the plane map in the radial direction {lean}`exp (x * I)` at
+{lean}`r * exp (x * I)`: its component along the direction
+{lean}`exp ((x + weight r * (F x - x)) * I)` of the image point is $`1`. -/
 private theorem exists_fderiv_circleLiftMap_exp {r : ℝ} (hr : 0 < r) (x : ℝ) :
     ∃ a : ℝ, fderiv ℝ (circleLiftMap F) (r * exp (x * I)) (exp (x * I)) =
       exp ((x + weight r * (F x - x) : ℝ) * I) * (1 + a * I) := by
@@ -271,8 +283,9 @@ private theorem exists_fderiv_circleLiftMap_exp {r : ℝ} (hr : 0 < r) (x : ℝ)
   exact ((hD _).hasFDerivAt.comp_hasDerivAt r hγ).unique h₂
 
 /-- The derivative of the plane map is injective at every point: in the polar coordinates
-`r * exp (x * I)`, the radial direction goes to a vector with a nonzero radial component, and the
-angular direction goes to a positive multiple of the angular direction at the image point. -/
+$`r \cdot \exp (x \cdot I)`, the radial direction goes to a vector with a nonzero radial component,
+and the angular direction goes to a positive multiple of the angular direction at the image point.
+-/
 private theorem injective_fderiv_circleLiftMap (z : ℂ) :
     Injective (fderiv ℝ (circleLiftMap F) z) := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -314,7 +327,7 @@ private theorem injective_fderiv_circleLiftMap (z : ℂ) :
 
 /-! ### The diffeomorphisms -/
 
-/-- The derivative of the plane map at `z`, as a linear automorphism of `ℂ`. -/
+/-- The derivative of the plane map at {lean}`z`, as a linear automorphism of $`\mathbb{C}`. -/
 private def fderivEquiv (z : ℂ) : ℂ ≃L[ℝ] ℂ :=
   (LinearEquiv.ofInjectiveEndo _
     (injective_fderiv_circleLiftMap hper hF hpos z)).toContinuousLinearEquiv
@@ -329,18 +342,19 @@ private theorem hasStrictFDerivAt_circleLiftMap (z : ℂ) :
   rw [coe_fderivEquiv]
   exact (contDiff_circleLiftMap hper hF).contDiffAt.hasStrictFDerivAt_fderiv (by simp)
 
-/-- The plane map as a homeomorphism of `ℂ`: a continuous bijection, open by the inverse function
-theorem. -/
+/-- The plane map as a homeomorphism of $`\mathbb{C}`: a continuous bijection, open by the inverse
+function theorem. -/
 private def circleLiftHomeomorph : ℂ ≃ₜ ℂ :=
   (Equiv.ofBijective _ ⟨injective_circleLiftMap hper hF hpos,
     surjective_circleLiftMap hper hF.continuous⟩).toHomeomorphOfContinuousOpen
     (contDiff_circleLiftMap hper hF).continuous
     (isOpenMap_of_hasStrictFDerivAt_equiv (hasStrictFDerivAt_circleLiftMap hper hF hpos))
 
-/-- The diffeomorphism of `ℂ` extending the circle map with lift `F`: it turns the circle of
-radius `r` by the circle map with lift `x ↦ x + smoothTransition (3 r - 1) * (F x - x)`, so it is
-the identity near the origin and the circle map with lift `F` on and outside the circle of radius
-`2 / 3`. -/
+/-- The diffeomorphism of $`\mathbb{C}` extending the circle map with lift {lean}`F`: it turns the
+circle of radius $`r` by the circle map with lift
+$`x \mapsto x + \operatorname{smoothTransition}(3 r - 1) \cdot (F(x) - x)`, so it is the identity
+near the origin and the circle map with lift {lean}`F` on and outside the circle of radius $`2 / 3`.
+-/
 def circleLiftDiffeomorph : ℂ ≃ₘ⟮𝓘(ℝ, ℂ), 𝓘(ℝ, ℂ)⟯ ℂ where
   toEquiv := (circleLiftHomeomorph hper hF hpos).toEquiv
   contMDiff_toFun := (contDiff_circleLiftMap hper hF).contMDiff
@@ -352,15 +366,15 @@ private theorem circleLiftDiffeomorph_apply (z : ℂ) :
     circleLiftDiffeomorph hper hF hpos z = circleLiftMap F z :=
   (rfl)
 
-/-- The diffeomorphism turns the circle of radius `r` by the circle map with lift
-`x ↦ x + smoothTransition (3 r - 1) * (F x - x)`. -/
+/-- The diffeomorphism turns the circle of radius {lean}`r` by the circle map with lift
+$`x \mapsto x + \operatorname{smoothTransition}(3 r - 1) \cdot (F(x) - x)`. -/
 theorem circleLiftDiffeomorph_mul_exp {r : ℝ} (hr : 0 ≤ r) (x : ℝ) :
     circleLiftDiffeomorph hper hF hpos (r * exp (x * I)) =
       r * exp ((x + smoothTransition (3 * r - 1) * (F x - x) : ℝ) * I) := by
   rw [circleLiftDiffeomorph_apply, circleLiftMap_mul_exp hper hr, weight]
 
-/-- On and outside the circle of radius `2 / 3` the diffeomorphism is the circle map with lift `F`
-on each circle about the origin. -/
+/-- On and outside the circle of radius $`2 / 3` the diffeomorphism is the circle map with lift
+{lean}`F` on each circle about the origin. -/
 theorem circleLiftDiffeomorph_mul_exp_of_le {r : ℝ} (hr : 2 / 3 ≤ r) (x : ℝ) :
     circleLiftDiffeomorph hper hF hpos (r * exp (x * I)) = r * exp (F x * I) := by
   rw [circleLiftDiffeomorph_apply, circleLiftMap_mul_exp hper (by linarith),
@@ -371,7 +385,7 @@ theorem circleLiftDiffeomorph_mul_exp_of_le {r : ℝ} (hr : 2 / 3 ≤ r) (x : �
 theorem norm_circleLiftDiffeomorph (z : ℂ) : ‖circleLiftDiffeomorph hper hF hpos z‖ = ‖z‖ := by
   rw [circleLiftDiffeomorph_apply, norm_circleLiftMap]
 
-/-- The diffeomorphism is the identity on the closed disc of radius `1 / 3`. -/
+/-- The diffeomorphism is the identity on the closed disc of radius $`1 / 3`. -/
 theorem circleLiftDiffeomorph_of_norm_le {z : ℂ} (hz : ‖z‖ ≤ 1 / 3) :
     circleLiftDiffeomorph hper hF hpos z = z := by
   rw [circleLiftDiffeomorph_apply, circleLiftMap_of_norm_le hz]
@@ -383,20 +397,21 @@ theorem norm_circleLiftDiffeomorph_symm (z : ℂ) :
   conv_rhs => rw [← (circleLiftDiffeomorph hper hF hpos).apply_symm_apply z]
   rw [norm_circleLiftDiffeomorph]
 
-/-- The inverse diffeomorphism is the identity on the closed disc of radius `1 / 3`. -/
+/-- The inverse diffeomorphism is the identity on the closed disc of radius $`1 / 3`. -/
 theorem circleLiftDiffeomorph_symm_of_norm_le {z : ℂ} (hz : ‖z‖ ≤ 1 / 3) :
     (circleLiftDiffeomorph hper hF hpos).symm z = z := by
   conv_lhs => rw [← circleLiftDiffeomorph_of_norm_le hper hF hpos hz]
   exact Diffeomorph.symm_apply_apply _ z
 
-/-- On and outside the circle of radius `2 / 3` the inverse diffeomorphism undoes the circle map
-with lift `F` on each circle about the origin. -/
+/-- On and outside the circle of radius $`2 / 3` the inverse diffeomorphism undoes the circle map
+with lift {lean}`F` on each circle about the origin. -/
 theorem circleLiftDiffeomorph_symm_mul_exp_of_le {r : ℝ} (hr : 2 / 3 ≤ r) (x : ℝ) :
     (circleLiftDiffeomorph hper hF hpos).symm (r * exp (F x * I)) = r * exp (x * I) := by
   conv_lhs => rw [← circleLiftDiffeomorph_mul_exp_of_le hper hF hpos hr x]
   exact Diffeomorph.symm_apply_apply _ _
 
-/-- The diffeomorphism of the closed unit disc of `ℂ` extending the circle map with lift `F`. -/
+/-- The diffeomorphism of the closed unit disc of $`\mathbb{C}` extending the circle map with lift
+{lean}`F`. -/
 def circleLiftDiscDiffeomorph :
     closedBall (0 : ℂ) 1 ≃ₘ⟮𝓡∂ 2, 𝓡∂ 2⟯ closedBall (0 : ℂ) 1 :=
   (circleLiftDiffeomorph hper hF hpos).restrictUnitClosedBall (by simp)
@@ -412,8 +427,8 @@ theorem coe_circleLiftDiscDiffeomorph_symm_apply (z : closedBall (0 : ℂ) 1) :
       (circleLiftDiffeomorph hper hF hpos).symm z :=
   Diffeomorph.coe_restrictUnitClosedBall_symm_apply _ _ z
 
-/-- On the boundary circle the diffeomorphism of the closed unit disc is the circle map `σ` with
-lift `F`. -/
+/-- On the boundary circle the diffeomorphism of the closed unit disc is the circle map {lean}`σ`
+with lift {lean}`F`. -/
 theorem circleLiftDiscDiffeomorph_inclusion {σ : Circle → Circle}
     (hσ : ∀ x, σ (Circle.exp x) = Circle.exp (F x)) (z : Circle) :
     circleLiftDiscDiffeomorph hper hF hpos (Set.inclusion sphere_subset_closedBall z) =

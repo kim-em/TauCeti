@@ -8,12 +8,14 @@ module
 public import TauCeti.Analysis.SpecialFunctions.Complex.PolarCoord
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Local diffeomorphisms in polar coordinates
 
-The Cartesian polar parametrization is a `C^n` local diffeomorphism at every nonzero radius,
-for every regularity `n ≥ 1`, including analytic regularity. This follows from the injectivity
-of its differential `TauCeti.fderivComplexPolarCoordSymm` and the inverse function theorem.
+The Cartesian polar parametrization is a $`C^n` local diffeomorphism at every nonzero radius,
+for every regularity $`n \ge 1`, including analytic regularity. This follows from the injectivity
+of its differential {name}`TauCeti.fderivComplexPolarCoordSymm` and the inverse function theorem.
 -/
 
 public noncomputable section
@@ -22,8 +24,8 @@ open scoped Manifold ContDiff
 
 namespace TauCeti
 
-/-- The Cartesian polar parametrization is a `C^n` local diffeomorphism at every nonzero
-radius, for every regularity `n ≥ 1`, including analytic regularity. -/
+/-- The Cartesian polar parametrization is a $`C^n` local diffeomorphism at every nonzero
+radius, for every regularity $`n \ge 1`, including analytic regularity. -/
 theorem isLocalDiffeomorphAt_complexPolarCoord_symm (x : ℝ × ℝ) (hx : x.1 ≠ 0)
     {n : WithTop ℕ∞} (hn : 1 ≤ n) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ) n Complex.polarCoord.symm x := by

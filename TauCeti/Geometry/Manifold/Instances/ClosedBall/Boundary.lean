@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Manifold.Boundary.SmoothMap
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sphere as the actual smooth boundary of the closed ball
@@ -17,8 +20,8 @@ import TauCeti.Analysis.Complex.Circle.Basic
 The standard sphere manifold and the intrinsic boundary manifold of the closed ball are
 canonically analytically diffeomorphic. Both directions are the same ambient point; their
 smoothness follows from the actual inclusion maps and the boundary smoothness criterion.
-In particular the unit circle `Circle` is homeomorphic to the boundary of the closed unit disc
-of `ℂ` (`TauCeti.circleHomeomorphBoundaryClosedBall`).
+In particular the unit circle {name}`Circle` is homeomorphic to the boundary of the closed unit disc
+of $`\mathbb{C}` ({forward}`TauCeti.circleHomeomorphBoundaryClosedBall`).
 -/
 
 public section
@@ -94,8 +97,8 @@ instance instNonemptyBoundaryClosedBall :
     Module.nontrivial_of_finrank_eq_succ (Fact.out : Module.finrank ℝ E = n + 1)
   (NormedSpace.sphere_nonempty.2 zero_le_one).to_subtype.map sphereDiffeomorphBoundaryClosedBall
 
-/-- The unit circle `Circle` is homeomorphic to the actual intrinsic boundary of the closed unit
-disc of `ℂ`. The map preserves the underlying complex number. -/
+/-- The unit circle {name}`Circle` is homeomorphic to the actual intrinsic boundary of the closed
+unit disc of $`\mathbb{C}`. The map preserves the underlying complex number. -/
 def circleHomeomorphBoundaryClosedBall :
     Circle ≃ₜ (𝓡∂ 2).boundary (closedBall (0 : ℂ) 1) :=
   have : Fact (Module.finrank ℝ ℂ = 1 + 1) := finrank_real_complex_fact'

@@ -12,58 +12,68 @@ import TauCeti.Geometry.Lie.Exponential.OneParameter
 import TauCeti.Geometry.Lie.Subgroup.Unitary.TangentSpace
 import TauCeti.Geometry.Manifold.TangentCone.Basic
 import TauCeti.LinearAlgebra.Matrix.SpecialUnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent spaces of the special unitary group
 
-The special unitary group `SU(n) = Matrix.specialUnitaryGroup n 𝕜`, over `ℝ` or `ℂ`, carries the
-native smooth Lie-group structure of `TauCeti.Geometry.Manifold.Instances.Unitary.Special`, for
-which the inclusion into the matrices is a smooth embedding. This file identifies the image of its
-tangent space at `A` under the differential of that inclusion: it is the subspace `A 𝔰𝔲(n)` of the
-matrices, where `𝔰𝔲(n)` is the Lie algebra of trace-free skew-Hermitian matrices. Equivalently, a
-matrix `V` is tangent to `SU(n)` at `A` exactly when `Aᴴ V` is skew-Hermitian and trace-free
-(`Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff`).
+The special unitary group $`\operatorname{SU}(n)` =
+{forward_lean (ns := Matrix.specialUnitaryGroup)}`Matrix.specialUnitaryGroup n 𝕜`, over
+$`\mathbb{R}` or $`\mathbb{C}`, carries the native smooth Lie-group structure of
+{module}`TauCeti.Geometry.Manifold.Instances.Unitary.Special`, for which the inclusion into the
+matrices is a smooth embedding. This file identifies the image of its tangent space at $`A` under
+the differential of that inclusion: it is the subspace $`A\,\mathfrak{su}(n)` of the matrices, where
+$`\mathfrak{su}(n)` is the Lie algebra of trace-free skew-Hermitian matrices. Equivalently, a matrix
+$`V` is tangent to $`\operatorname{SU}(n)` at $`A` exactly when $`A^\mathsf{H} V` is skew-Hermitian
+and trace-free ({forward}`Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff`).
 
-* Every tangent vector lies in `A 𝔰𝔲(n)`: the differential of the inclusion takes values in the
-  tangent cone of `SU(n)` in the matrices, which is `A 𝔰𝔲(n)`
-  (`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`). This description of the tangent cone uses
-  only the topology of the matrices, so it applies to the `ℓ²` operator norm used here.
-* Every `A X` with `X ∈ 𝔰𝔲(n)` is tangent: it is the velocity at `t = 0` of the smooth exponential
-  curve `t ↦ A exp (t X)` in `SU(n)` (`Matrix.specialUnitaryGroup.mulExpCurve`).
+* Every tangent vector lies in $`A\,\mathfrak{su}(n)`: the differential of the inclusion takes
+  values in the tangent cone of $`\operatorname{SU}(n)` in the matrices, which is
+  $`A\,\mathfrak{su}(n)` ({name}`ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace`). This
+  description of the tangent cone uses only the topology of the matrices, so it applies to the
+  $`\mathcal{l}^2` operator norm used here.
+* Every $`A X` with $`X \in \mathfrak{su}(n)` is tangent: it is the velocity at $`t = 0` of the
+  smooth exponential curve $`t \mapsto A \exp(t X)` in $`\operatorname{SU}(n)`
+  ({forward}`Matrix.specialUnitaryGroup.mulExpCurve`).
 
-The same subspace is the tangent space of `SU(n)` for the closed-subgroup structure of
-`ClosedSubgroup.specialUnitary n 𝕜` under the `L∞` operator topology
-(`ClosedSubgroup.range_mvfderiv_subtypeVal_subtypeVal`); the statements here concern the native
-structure of `Matrix.specialUnitaryGroup n 𝕜`.
+The same subspace is the tangent space of $`\operatorname{SU}(n)` for the closed-subgroup structure
+of {name}`ClosedSubgroup.specialUnitary` applied to $`n` and 𝕜 under the $`L^\infty` operator
+topology ({name}`ClosedSubgroup.range_mvfderiv_subtypeVal_subtypeVal`); the statements here concern
+the native structure of {name}`Matrix.specialUnitaryGroup` applied to $`n` and 𝕜.
 
-Since the inclusion is an immersion, its differential at the identity identifies the Lie algebra
-of the Lie group `SU(n)` with `𝔰𝔲(n)`. Over `ℂ` this gives its dimension `n² - 1`
-(`Matrix.specialUnitaryGroup.finrank_groupLieAlgebra`), the dimension of the smooth manifold
-`SU(n)`.
+Since the inclusion is an immersion, its differential at the identity identifies the Lie algebra of
+the Lie group $`\operatorname{SU}(n)` with $`\mathfrak{su}(n)`. Over $`\mathbb{C}` this gives its
+dimension $`n^2 - 1` ({forward}`Matrix.specialUnitaryGroup.finrank_groupLieAlgebra`), the dimension
+of the smooth manifold $`\operatorname{SU}(n)`.
 
-As for the smooth structure itself, matrices carry the `ℓ²` operator norm: the statements are made
-with `open scoped Matrix.Norms.L2Operator` and the local instance `Matrix.l2OpNormedAlgebraReal`.
+As for the smooth structure itself, matrices carry the $`\mathcal{l}^2` operator norm: the
+statements are made with {lit}`open scoped Matrix.Norms.L2Operator` and the local instance
+{name}`Matrix.l2OpNormedAlgebraReal`.
 
 ## Main definitions
 
-* `Matrix.specialUnitaryGroup.mulExpCurve`: the exponential curve `t ↦ A exp (t X)` through `A`,
-  for `X ∈ 𝔰𝔲(n)`, with its value at `0`, smoothness and velocity
-  (`Matrix.specialUnitaryGroup.mulExpCurve_zero`,
-  `Matrix.specialUnitaryGroup.contMDiff_mulExpCurve`,
-  `Matrix.specialUnitaryGroup.hasDerivAt_coe_mulExpCurve`).
+* {forward}`Matrix.specialUnitaryGroup.mulExpCurve`: the exponential curve $`t \mapsto A \exp(t X)`
+  through $`A`, for $`X \in \mathfrak{su}(n)`, with its value at $`0`, smoothness and velocity
+  ({forward}`Matrix.specialUnitaryGroup.mulExpCurve_zero`,
+  {forward}`Matrix.specialUnitaryGroup.contMDiff_mulExpCurve`,
+  {forward}`Matrix.specialUnitaryGroup.hasDerivAt_coe_mulExpCurve`).
 
 ## Main results
 
-* `Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff`,
-  `Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff_mul_star`: the tangent space of `SU(n)` at
-  `A`, as a subspace of the matrices, consists of the `V` with `Aᴴ V` trace-free and
-  skew-Hermitian, equivalently with `V Aᴴ` trace-free and skew-Hermitian.
-* `Matrix.specialUnitaryGroup.finrank_groupLieAlgebra`: the Lie algebra of `SU(n)`, and so the
-  model space of its smooth structure, has real dimension `n² - 1`.
+* {forward}`Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff`,
+  {forward}`Matrix.specialUnitaryGroup.mem_range_mfderiv_val_iff_mul_star`: the tangent space of
+  $`\operatorname{SU}(n)` at $`A`, as a subspace of the matrices, consists of the $`V` with
+  $`A^\mathsf{H} V` trace-free and skew-Hermitian, equivalently with $`V A^\mathsf{H}` trace-free
+  and skew-Hermitian.
+* {forward}`Matrix.specialUnitaryGroup.finrank_groupLieAlgebra`: the Lie algebra of
+  $`\operatorname{SU}(n)`, and so the model space of its smooth structure, has real dimension
+  $`n^2 - 1`.
 
 ## References
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Sections 3.3 and 3.7 (the Lie algebras of matrix Lie groups and their tangent spaces).
 -/
 
@@ -82,8 +92,8 @@ namespace Matrix.specialUnitaryGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- `SU(n)` as a set of matrices is the image of the closed subgroup
-`ClosedSubgroup.specialUnitary n 𝕜` of the unitary group. -/
+/-- $`\operatorname{SU}(n)` as a set of matrices is the image of the closed subgroup
+{lean}`ClosedSubgroup.specialUnitary n 𝕜` of the unitary group. -/
 private theorem range_val_eq_image_specialUnitary :
     range (Subtype.val : specialUnitaryGroup n 𝕜 → Matrix n n 𝕜) =
       ((↑) : unitaryGroup n 𝕜 → Matrix n n 𝕜) '' (ClosedSubgroup.specialUnitary n 𝕜) := by
@@ -96,8 +106,8 @@ private theorem range_val_eq_image_specialUnitary :
   · rintro ⟨_, hU, hdet, rfl⟩
     exact mem_specialUnitaryGroup_iff.mpr ⟨hU, hdet⟩
 
-/-- The element of the closed subgroup `ClosedSubgroup.specialUnitary n 𝕜` with the same matrix
-as `A`. -/
+/-- The element of the closed subgroup {lean}`ClosedSubgroup.specialUnitary n 𝕜` with the same
+matrix as {lean}`A`. -/
 private def toClosedSubgroup (A : specialUnitaryGroup n 𝕜) : ClosedSubgroup.specialUnitary n 𝕜 :=
   ⟨⟨A, (mem_specialUnitaryGroup_iff.mp A.property).1⟩,
     (ClosedSubgroup.mem_specialUnitary_iff n 𝕜).mpr (mem_specialUnitaryGroup_iff.mp A.property).2⟩
@@ -106,9 +116,10 @@ private theorem coe_toClosedSubgroup (A : specialUnitaryGroup n 𝕜) :
     ((toClosedSubgroup A : unitaryGroup n 𝕜) : Matrix n n 𝕜) = A :=
   (rfl)
 
-/-- **The exponential curve through `A`.** For a trace-free skew-Hermitian matrix `X`, an element
-of the Lie algebra `𝔰𝔲(n)`, the curve `t ↦ A exp (t X)` in `SU(n)`; it passes through `A` at
-`t = 0` with velocity `A X` (`Matrix.specialUnitaryGroup.hasDerivAt_coe_mulExpCurve`). -/
+/-- *The exponential curve through {lean}`A`.* For a trace-free skew-Hermitian matrix {lean}`X`, an
+element of the Lie algebra $`\mathfrak{su}(n)`, the curve $`t \mapsto A \exp(t X)` in
+$`\operatorname{SU}(n)`; it passes through {lean}`A` at $`t = 0` with velocity $`A X`
+({forward}`Matrix.specialUnitaryGroup.hasDerivAt_coe_mulExpCurve`). -/
 def mulExpCurve (A : specialUnitaryGroup n 𝕜) {X : Matrix n n 𝕜} (hX : Xᴴ = -X ∧ X.trace = 0)
     (t : ℝ) : specialUnitaryGroup n 𝕜 :=
   A * ⟨NormedSpace.exp (t • X),
@@ -125,20 +136,20 @@ theorem mulExpCurve_zero (A : specialUnitaryGroup n 𝕜) {X : Matrix n n 𝕜}
     (hX : Xᴴ = -X ∧ X.trace = 0) : mulExpCurve A hX 0 = A :=
   Subtype.ext (by simp)
 
-/-- The exponential curve through `A` is smooth. -/
+/-- The exponential curve through {lean}`A` is smooth. -/
 theorem contMDiff_mulExpCurve (A : specialUnitaryGroup n 𝕜) {X : Matrix n n 𝕜}
     (hX : Xᴴ = -X ∧ X.trace = 0) : ContMDiff 𝓘(ℝ) (model n 𝕜) ∞ (mulExpCurve A hX) :=
   contMDiff_iff.2 (contDiff_const.mul ((TauCeti.contDiff_exp_smul X).of_le le_top)).contMDiff
 
-/-- The exponential curve through `A` has velocity `A X` at `t = 0`. -/
+/-- The exponential curve through {lean}`A` has velocity $`A X` at $`t = 0`. -/
 theorem hasDerivAt_coe_mulExpCurve (A : specialUnitaryGroup n 𝕜) {X : Matrix n n 𝕜}
     (hX : Xᴴ = -X ∧ X.trace = 0) :
     HasDerivAt (fun t ↦ (mulExpCurve A hX t : Matrix n n 𝕜)) ((A : Matrix n n 𝕜) * X) 0 := by
   have h := (hasDerivAt_exp_smul_const X (0 : ℝ)).const_mul (A : Matrix n n 𝕜)
   rwa [zero_smul, NormedSpace.exp_zero, one_mul] at h
 
-/-- Every tangent vector of `SU(n)` at `A` lies in `A 𝔰𝔲(n)`: the differential of the inclusion
-takes values in the tangent cone of `SU(n)`. -/
+/-- Every tangent vector of $`\operatorname{SU}(n)` at {lean}`A` lies in $`A\,\mathfrak{su}(n)`: the
+differential of the inclusion takes values in the tangent cone of $`\operatorname{SU}(n)`. -/
 private theorem mem_matrixTangentSpace_of_mem_range {A : specialUnitaryGroup n 𝕜} {V : Matrix n n 𝕜}
     (hV : V ∈ (mfderiv (model n 𝕜) 𝓘(ℝ, Matrix n n 𝕜) Subtype.val A).range) :
     V ∈ (ClosedSubgroup.specialUnitary n 𝕜).matrixTangentSpace (toClosedSubgroup A) := by
@@ -154,8 +165,8 @@ private theorem mem_matrixTangentSpace_of_mem_range {A : specialUnitaryGroup n �
     ClosedSubgroup.tangentConeAt_eq_matrixTangentSpace] at hu
   exact hu
 
-/-- Every `A X` with `X` in `𝔰𝔲(n)` is tangent to `SU(n)` at `A`: it is the velocity at `t = 0` of
-the exponential curve `t ↦ A exp (t X)`. -/
+/-- Every $`A X` with {lean}`X` in $`\mathfrak{su}(n)` is tangent to $`\operatorname{SU}(n)` at
+{lean}`A`: it is the velocity at $`t = 0` of the exponential curve $`t \mapsto A \exp(t X)`. -/
 private theorem mul_mem_range {A : specialUnitaryGroup n 𝕜} {X : Matrix n n 𝕜}
     (hX : Xᴴ = -X ∧ X.trace = 0) :
     (A : Matrix n n 𝕜) * X ∈ (mfderiv (model n 𝕜) 𝓘(ℝ, Matrix n n 𝕜) Subtype.val A).range := by
@@ -168,8 +179,9 @@ private theorem mul_mem_range {A : specialUnitaryGroup n 𝕜} {X : Matrix n n �
   rw [mulExpCurve_zero] at h1
   exact ⟨_, h1.trans (one_smul ℝ _)⟩
 
-/-- The image of the tangent space of `SU(n)` at `A` in the matrices is the tangent space `A 𝔰𝔲(n)`
-of the closed subgroup `ClosedSubgroup.specialUnitary n 𝕜` at `A`. -/
+/-- The image of the tangent space of $`\operatorname{SU}(n)` at {lean}`A` in the matrices is the
+tangent space $`A\,\mathfrak{su}(n)` of the closed subgroup
+{lean}`ClosedSubgroup.specialUnitary n 𝕜` at {lean}`A`. -/
 private theorem mem_range_mfderiv_val_iff_mem_matrixTangentSpace {A : specialUnitaryGroup n 𝕜}
     {V : Matrix n n 𝕜} :
     V ∈ (mfderiv (model n 𝕜) 𝓘(ℝ, Matrix n n 𝕜) Subtype.val A).range ↔
@@ -183,9 +195,10 @@ private theorem mem_range_mfderiv_val_iff_mem_matrixTangentSpace {A : specialUni
       Matrix.one_mul]
   exact hAV ▸ h
 
-/-- **The tangent spaces of `SU(n)`.** A matrix `V` lies in the image of the tangent space of
-`SU(n)` at `A` under the differential of the inclusion into the matrices exactly when `Aᴴ V` is
-skew-Hermitian and trace-free, that is, when `V ∈ A 𝔰𝔲(n)`. -/
+/-- *The tangent spaces of $`\operatorname{SU}(n)`.* A matrix {lean}`V` lies in the image of the
+tangent space of $`\operatorname{SU}(n)` at {lean}`A` under the differential of the inclusion into
+the matrices exactly when $`A^\mathsf{H} V` is skew-Hermitian and trace-free, that is, when
+$`V \in A\,\mathfrak{su}(n)`. -/
 theorem mem_range_mfderiv_val_iff {A : specialUnitaryGroup n 𝕜} {V : Matrix n n 𝕜} :
     V ∈ (mfderiv (model n 𝕜) 𝓘(ℝ, Matrix n n 𝕜) Subtype.val A).range ↔
       (star (A : Matrix n n 𝕜) * V)ᴴ = -(star (A : Matrix n n 𝕜) * V) ∧
@@ -193,9 +206,10 @@ theorem mem_range_mfderiv_val_iff {A : specialUnitaryGroup n 𝕜} {V : Matrix n
   rw [mem_range_mfderiv_val_iff_mem_matrixTangentSpace, ClosedSubgroup.mem_matrixTangentSpace_iff,
     ClosedSubgroup.mem_matrixLieAlgebra_specialUnitary_iff, coe_toClosedSubgroup]
 
-/-- **The tangent spaces of `SU(n)`, right-translated.** A matrix `V` lies in the image of the
-tangent space of `SU(n)` at `A` under the differential of the inclusion into the matrices exactly
-when `V Aᴴ` is skew-Hermitian and trace-free, that is, when `V ∈ 𝔰𝔲(n) A`. -/
+/-- *The tangent spaces of $`\operatorname{SU}(n)`, right-translated.* A matrix {lean}`V` lies in
+the image of the tangent space of $`\operatorname{SU}(n)` at {lean}`A` under the differential of the
+inclusion into the matrices exactly when $`V A^\mathsf{H}` is skew-Hermitian and trace-free, that
+is, when $`V \in \mathfrak{su}(n)\,A`. -/
 theorem mem_range_mfderiv_val_iff_mul_star {A : specialUnitaryGroup n 𝕜} {V : Matrix n n 𝕜} :
     V ∈ (mfderiv (model n 𝕜) 𝓘(ℝ, Matrix n n 𝕜) Subtype.val A).range ↔
       (V * star (A : Matrix n n 𝕜))ᴴ = -(V * star (A : Matrix n n 𝕜)) ∧
@@ -204,8 +218,9 @@ theorem mem_range_mfderiv_val_iff_mul_star {A : specialUnitaryGroup n 𝕜} {V :
     ClosedSubgroup.mem_matrixTangentSpace_iff_mul_star,
     ClosedSubgroup.mem_matrixLieAlgebra_specialUnitary_iff, coe_toClosedSubgroup]
 
-/-- **The dimension of `SU(n)`.** The Lie algebra of the special unitary group `SU(n)` over `ℂ`,
-which is the model space of its smooth structure, has real dimension `n² - 1`. -/
+/-- *The dimension of $`\operatorname{SU}(n)`.* The Lie algebra of the special unitary group
+$`\operatorname{SU}(n)` over $`\mathbb{C}`, which is the model space of its smooth structure, has
+real dimension $`n^2 - 1`. -/
 theorem finrank_groupLieAlgebra :
     finrank ℝ (GroupLieAlgebra (model n ℂ) (specialUnitaryGroup n ℂ)) =
       Fintype.card n * Fintype.card n - 1 := by

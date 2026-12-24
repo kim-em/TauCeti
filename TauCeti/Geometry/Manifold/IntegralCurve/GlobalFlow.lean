@@ -14,55 +14,61 @@ import TauCeti.Geometry.Manifold.Flow.Locality
 import TauCeti.Geometry.Manifold.IntegralCurve.Interval
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow of a complete vector field
 
-A `C¹` vector field `v` on a boundaryless manifold is **complete** when its maximal integral curves
-are all defined for all time. Its maximal integral curves then assemble into a flow of `ℝ` on the
-manifold, and this file packages them as a Mathlib `Flow`. Every `C¹` vector field on a compact
-boundaryless manifold is complete (`isCompleteVectorField_of_compactSpace`).
+A $`C^1` vector field $`v` on a boundaryless manifold is *complete* when its maximal integral curves
+are all defined for all time. Its maximal integral curves then assemble into a flow of $`\mathbb{R}`
+on the manifold, and this file packages them as a Mathlib {name}`Flow`. Every $`C^1` vector field on
+a compact boundaryless manifold is complete
+({name (full := TauCeti.isCompleteVectorField_of_compactSpace)}`isCompleteVectorField_of_compactSpace`).
 
-A field that is not complete may still have maximal integral curves through the points of a set `K`
-that are defined for all time and stay in `K`. These curves then form a flow of `ℝ` on `K`
-(`TauCeti.globalFlowOn`), to which the topological dynamics of Mathlib's `Flow` applies; a typical
-use is a compact invariant region of a field that blows up elsewhere, such as the slab
-`M × [0, 1]` of a continuation field on `M × ℝ`.
+A field that is not complete may still have maximal integral curves through the points of a set $`K`
+that are defined for all time and stay in $`K`. These curves then form a flow of $`\mathbb{R}` on
+$`K` ({forward}`TauCeti.globalFlowOn`), to which the topological dynamics of Mathlib's {name}`Flow`
+applies; a typical use is a compact invariant region of a field that blows up elsewhere, such as the
+slab $`M \times [0, 1]` of a continuation field on $`M \times \mathbb{R}`.
 
 ## Main declarations
 
-* `TauCeti.globalFlow`: the flow of a complete `C¹` vector field;
-  `TauCeti.flowOf_eq_globalFlow`: it agrees with the maximal flow `flowOf`.
-* `TauCeti.isMIntegralCurve_globalFlow`: its orbits are integral curves of the field.
-* `TauCeti.apply_globalFlow_eq_sub`: a function `f` with `df(v) = -1` on a band decreases at unit
-  speed along the flow while the flow stays in the band;
-  `TauCeti.apply_globalFlow_eq_sub_of_forall_mem`: the same forward or backward up to a time `s`,
-  along a flow line staying where `df(v) = -1` between `0` and `s`;
-  `TauCeti.globalFlow_mem_and_apply_eq_sub`: the flow stays in a closed relative band
-  while the translated value belongs to its defining interval;
-  `TauCeti.eventually_apply_globalFlow_eq_sub`: the same descent law holds for nearby
-  initial points if the orbit segment stays in the open region where `df(v) = -1`.
-* `TauCeti.globalFlow_eq_of_isMIntegralCurve`: every integral curve is an orbit;
-  `TauCeti.eqOn_globalFlow_of_isMIntegralCurveOn`: an integral curve on a preconnected set of
-  times containing `0` agrees there with the orbit through its value at `0`.
-* `TauCeti.forall_globalFlow_eq_self_iff`, `TauCeti.exists_globalFlow_ne_self`: a point is fixed at
-  all times exactly when the field vanishes there.
-* `TauCeti.contMDiff_globalFlow_uncurry`: for a complete `C^n` field, the flow is jointly `C^n` in
-  time and space.
-* `TauCeti.mfderiv_globalFlow_apply_self`: the differential of the time-`t` map preserves the
-  field.
-* `TauCeti.globalFlowDiffeomorph`: for a complete `C^n` field, the time-`t` map is a `C^n`
-  diffeomorphism; `TauCeti.globalFlowDiffeomorph_symm_apply`: its inverse is the time-`(-t)` map.
-* `TauCeti.globalFlowDiffeomorphHom`: the flow as a homomorphism from the additive group `ℝ` to
-  the group of `C^n` self-diffeomorphisms.
-* `TauCeti.globalFlowOn`: the flow on a set `K` of a field that need not be complete, when its
-  maximal integral curves through `K` are defined for all time and stay in `K`;
-  `TauCeti.coe_globalFlowOn_apply`: it is the maximal integral curve, read in `K`;
-  `TauCeti.globalFlowOn_eq_restrict`: for a complete field it is the restriction of `globalFlow`.
+* {forward}`TauCeti.globalFlow`: the flow of a complete $`C^1` vector field;
+  {forward}`TauCeti.flowOf_eq_globalFlow`: it agrees with the maximal flow {name}`TauCeti.flowOf`.
+* {forward}`TauCeti.isMIntegralCurve_globalFlow`: its orbits are integral curves of the field.
+* {forward}`TauCeti.apply_globalFlow_eq_sub`: a function $`f` with $`\operatorname{df}(v) = -1` on a
+  band decreases at unit speed along the flow while the flow stays in the band;
+  {forward}`TauCeti.apply_globalFlow_eq_sub_of_forall_mem`: the same forward or backward up to a
+  time $`s`, along a flow line staying where $`\operatorname{df}(v) = -1` between $`0` and $`s`;
+  {forward}`TauCeti.globalFlow_mem_and_apply_eq_sub`: the flow stays in a closed relative band while
+  the translated value belongs to its defining interval;
+  {forward}`TauCeti.eventually_apply_globalFlow_eq_sub`: the same descent law holds for nearby
+  initial points if the orbit segment stays in the open region where $`\operatorname{df}(v) = -1`.
+* {forward}`TauCeti.globalFlow_eq_of_isMIntegralCurve`: every integral curve is an orbit;
+  {forward}`TauCeti.eqOn_globalFlow_of_isMIntegralCurveOn`: an integral curve on a preconnected set
+  of times containing $`0` agrees there with the orbit through its value at $`0`.
+* {forward}`TauCeti.forall_globalFlow_eq_self_iff`, {forward}`TauCeti.exists_globalFlow_ne_self`: a
+  point is fixed at all times exactly when the field vanishes there.
+* {forward}`TauCeti.contMDiff_globalFlow_uncurry`: for a complete $`C^n` field, the flow is jointly
+  $`C^n` in time and space.
+* {forward}`TauCeti.mfderiv_globalFlow_apply_self`: the differential of the time-$`t` map preserves
+  the field.
+* {forward}`TauCeti.globalFlowDiffeomorph`: for a complete $`C^n` field, the time-$`t` map is a
+  $`C^n` diffeomorphism; {forward}`TauCeti.globalFlowDiffeomorph_symm_apply`: its inverse is the
+  time-$`(-t)` map.
+* {forward}`TauCeti.globalFlowDiffeomorphHom`: the flow as a homomorphism from the additive group
+  $`\mathbb{R}` to the group of $`C^n` self-diffeomorphisms.
+* {forward}`TauCeti.globalFlowOn`: the flow on a set $`K` of a field that need not be complete, when
+  its maximal integral curves through $`K` are defined for all time and stay in $`K`;
+  {forward}`TauCeti.coe_globalFlowOn_apply`: it is the maximal integral curve, read in $`K`;
+  {forward}`TauCeti.globalFlowOn_eq_restrict`: for a complete field it is the restriction of
+  {forward (full := TauCeti.globalFlow)}`globalFlow`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, Springer, 2012, Theorems 9.12 and 9.16.
+* J. M. Lee, _Introduction to Smooth Manifolds_, Springer, 2012, Theorems 9.12 and 9.16.
 -/
 
 public section
@@ -78,8 +84,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [BoundarylessManifold I M]
   {v : (x : M) → TangentSpace I x}
 
-/-- The flow of a complete `C¹` vector field: `globalFlow v hv hcomplete t x` is the value at time
-`t` of the integral curve of `v` through `x`. -/
+/-- The flow of a complete $`C^1` vector field: {name}`globalFlow` applied to {lean}`v`, {lean}`hv`,
+{lean}`hcomplete`, $`t` and $`x` is the value at time $`t` of the integral curve of {lean}`v`
+through $`x`. -/
 noncomputable def globalFlow (v : (x : M) → TangentSpace I x)
     (hv : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hcomplete : IsCompleteVectorField v) : Flow ℝ M where
@@ -98,13 +105,13 @@ variable (hv : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle 
   (hcomplete : IsCompleteVectorField v)
 include hv hcomplete
 
-/-- The flow at time `t` is the maximal integral curve at time `t`. -/
+/-- The flow at time {lean}`t` is the maximal integral curve at time {lean}`t`. -/
 @[simp]
 theorem globalFlow_apply (t : ℝ) (x : M) :
     globalFlow v hv hcomplete t x = maximalIntegralCurve v x t := by
   rw [globalFlow]
 
-/-- For a complete `C¹` vector field, the maximal flow `flowOf v` is the global flow. -/
+/-- For a complete $`C^1` vector field, the maximal flow {lean}`flowOf v` is the global flow. -/
 theorem flowOf_eq_globalFlow : flowOf v = globalFlow v hv hcomplete := by
   funext t x
   rw [flowOf_apply, globalFlow_apply]
@@ -116,8 +123,8 @@ theorem isMIntegralCurve_globalFlow (x : M) :
   exact isMIntegralCurve_maximalIntegralCurve_of_eq_univ hv
     (hcomplete.maximalIntegralCurveInterval_eq_univ x)
 
-/-- Where the flow line of `x` lies in a set on which `df(v) = -1`, the function
-`u ↦ f (ψ_u x) + u` has derivative `0`, for the flow `ψ` of `v`. -/
+/-- Where the flow line of {lean}`x` lies in a set on which $`\operatorname{df}(v) = -1`, the
+function $`u \mapsto f(\psi_u(x)) + u` has derivative $`0`, for the flow $`\psi` of {lean}`v`. -/
 theorem hasDerivAt_apply_globalFlow_add {f : M → ℝ} {U : Set M}
     (hvU : ∀ y ∈ U, mvfderiv I f y (v y) = -1) {x : M} {u : ℝ}
     (hu : globalFlow v hv hcomplete u x ∈ U) :
@@ -130,9 +137,10 @@ theorem hasDerivAt_apply_globalFlow_add {f : M → ℝ} {U : Set M}
   have h' := h.add (hasDerivAt_id' u)
   rwa [neg_add_cancel] at h'
 
-/-- **Unit-speed descent between two times.** Let `v` be a complete `C¹` vector field with
-`df(v) = -1` on a set `U`. If the flow line of `x` stays in `U` at all times between `0` and `s`,
-then `f (ψ_s x) = f x - s`, for `s` of either sign. -/
+/-- *Unit-speed descent between two times.* Let {lean}`v` be a complete $`C^1` vector field with
+$`\operatorname{df}(v) = -1` on a set {lean}`U`. If the flow line of {lean}`x` stays in {lean}`U` at
+all times between $`0` and {lean}`s`, then $`f(\psi_s(x)) = f(x) - s`, for {lean}`s` of either sign.
+-/
 theorem apply_globalFlow_eq_sub_of_forall_mem {f : M → ℝ} {U : Set M}
     (hvU : ∀ y ∈ U, mvfderiv I f y (v y) = -1) {x : M} {s : ℝ}
     (hxU : ∀ w ∈ uIcc 0 s, globalFlow v hv hcomplete w x ∈ U) :
@@ -200,9 +208,10 @@ theorem globalFlow_mem_and_apply_eq_sub {f : M → ℝ} {U W : Set M}
   have h : (⟨s, hs⟩ : uIcc 0 t) ∈ S' := hfull ▸ mem_univ _
   simpa only [S', S, γ, mem_preimage, mem_ofPred_eq] using h
 
-/-- **Unit-speed descent along a flow.** Let `v` be a complete `C¹` vector field with
-`df(v) = -1` on an open set `U` containing the band `a ≤ f ≤ b`. If `f x ≤ b`, then `f` decreases
-at unit speed along the flow line of `x` until it reaches the level `a`. -/
+/-- *Unit-speed descent along a flow.* Let {lean}`v` be a complete $`C^1` vector field with
+$`\operatorname{df}(v) = -1` on an open set {lean}`U` containing the band $`a \le f \le b`. If
+{lean}`f x ≤ b`, then {lean}`f` decreases at unit speed along the flow line of {lean}`x` until it
+reaches the level {lean}`a`. -/
 theorem apply_globalFlow_eq_sub {f : M → ℝ} {a b : ℝ} (hf : Continuous f) {U : Set M}
     (hU : IsOpen U) (hvU : ∀ y ∈ U, mvfderiv I f y (v y) = -1)
     (hband : ∀ y, a ≤ f y → f y ≤ b → y ∈ U)
@@ -216,8 +225,8 @@ theorem apply_globalFlow_eq_sub {f : M → ℝ} {a b : ℝ} (hf : Continuous f) 
   exact (globalFlow_mem_and_apply_eq_sub hv hcomplete isOpen_univ hU hclosed hKW hvU hx ht'
     t right_mem_uIcc).2
 
-/-- If an orbit segment is contained in an open set on which `df(v) = -1`, the time map lowers
-nearby initial values by the same amount. -/
+/-- If an orbit segment is contained in an open set on which $`\operatorname{df}(v) = -1`, the time
+map lowers nearby initial values by the same amount. -/
 theorem eventually_apply_globalFlow_eq_sub {f : M → ℝ} {W : Set M}
     (hW : IsOpen W) (hvW : ∀ y ∈ W, mvfderiv I f y (v y) = -1)
     {x : M} {t : ℝ} (htraj : ∀ s ∈ uIcc 0 t, globalFlow v hv hcomplete s x ∈ W) :
@@ -236,8 +245,8 @@ theorem globalFlow_eq_of_isMIntegralCurve {γ : ℝ → M} (hγ : IsMIntegralCur
   rw [← flowOf_eq_globalFlow hv hcomplete]
   exact flowOf_eq_of_isMIntegralCurve hv hγ t
 
-/-- An integral curve of the field on a preconnected set `s` of times containing `0` agrees on `s`
-with the orbit of the flow through its value at `0`. -/
+/-- An integral curve of the field on a preconnected set {lean}`s` of times containing $`0` agrees
+on {lean}`s` with the orbit of the flow through its value at $`0`. -/
 theorem eqOn_globalFlow_of_isMIntegralCurveOn {γ : ℝ → M} {s : Set ℝ}
     (hγ : IsMIntegralCurveOn γ v s) (hs : IsPreconnected s) (h0 : 0 ∈ s) :
     EqOn γ (fun t ↦ globalFlow v hv hcomplete t (γ 0)) s :=
@@ -246,7 +255,7 @@ theorem eqOn_globalFlow_of_isMIntegralCurveOn {γ : ℝ → M} {s : Set ℝ}
 
 /-- A point is stationary under the complete flow exactly when the vector field vanishes there.
 
-This is not a simp lemma: `globalFlow_apply` already rewrites flow evaluations to the maximal
+This is not a simp lemma: {name}`globalFlow_apply` already rewrites flow evaluations to the maximal
 integral curve. -/
 theorem forall_globalFlow_eq_self_iff (x : M) :
     (∀ t, globalFlow v hv hcomplete t x = x) ↔ v x = 0 := by
@@ -269,14 +278,14 @@ theorem exists_globalFlow_ne_self_iff (x : M) :
     (∃ t : ℝ, globalFlow v hv hcomplete t x ≠ x) ↔ v x ≠ 0 := by
   simpa only [not_forall] using (forall_globalFlow_eq_self_iff hv hcomplete x).not
 
-/-- If the vector field does not vanish at `x`, then `x` is non-stationary under the complete
-flow. -/
+/-- If the vector field does not vanish at {lean}`x`, then {lean}`x` is non-stationary under the
+complete flow. -/
 theorem exists_globalFlow_ne_self {x : M} (hv0 : v x ≠ 0) :
     ∃ t : ℝ, globalFlow v hv hcomplete t x ≠ x :=
   (exists_globalFlow_ne_self_iff hv hcomplete x).2 hv0
 
 omit hv in
-/-- The flow of a complete `C^n` vector field, `1 ≤ n`, is jointly `C^n` in time and space. -/
+/-- The flow of a complete $`C^n` vector field, $`1 \le n`, is jointly $`C^n` in time and space. -/
 theorem contMDiff_globalFlow_uncurry {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     ContMDiff (𝓘(ℝ, ℝ).prod I) I n
@@ -288,23 +297,24 @@ theorem contMDiff_globalFlow_uncurry {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n
   exact h.comp (contMDiff_snd.prodMk contMDiff_fst)
 
 omit hv in
-/-- For a fixed time `t`, the time-`t` map of the flow of a complete `C^n` vector field, `1 ≤ n`,
-is `C^n`. -/
+/-- For a fixed time {lean}`t`, the time-{lean}`t` map of the flow of a complete $`C^n` vector
+field, $`1 \le n`, is $`C^n`. -/
 theorem contMDiff_globalFlow_apply {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (t : ℝ) :
     ContMDiff I I n (globalFlow v (hvn.of_le (by exact_mod_cast hn)) hcomplete t) :=
   (contMDiff_globalFlow_uncurry hcomplete hn hvn).curry_right
 
-/-- **The flow preserves its generating field.** The differential of the time-`t` map of the flow
-of a complete `C¹` vector field `v` carries `v` at `x` to `v` at the image of `x`. -/
+/-- *The flow preserves its generating field.* The differential of the time-{lean}`t` map of the
+flow of a complete $`C^1` vector field {lean}`v` carries {lean}`v` at {lean}`x` to {lean}`v` at the
+image of {lean}`x`. -/
 theorem mfderiv_globalFlow_apply_self (t : ℝ) (x : M) :
     mfderiv I I (globalFlow v hv hcomplete t) x (v x) = v (globalFlow v hv hcomplete t x) := by
   rw [← flowOf_eq_globalFlow hv hcomplete]
   exact mfderiv_flowOf_apply_self hv (hcomplete.mem_flowDomain t x)
 
 omit hv in
-/-- The time-`t` map of the flow of a complete `C^n` vector field, `1 ≤ n`, as a `C^n`
-diffeomorphism. Its inverse is the time-`(-t)` map. -/
+/-- The time-{lean}`t` map of the flow of a complete $`C^n` vector field, $`1 \le n`, as a $`C^n`
+diffeomorphism. Its inverse is the time-$`(-t)` map. -/
 noncomputable def globalFlowDiffeomorph {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (t : ℝ) :
     M ≃ₘ^n⟮I, I⟯ M :=
@@ -312,7 +322,7 @@ noncomputable def globalFlowDiffeomorph {n : ℕ∞} (hn : 1 ≤ n) [IsManifold 
     (contMDiff_globalFlow_apply hcomplete hn hvn) t
 
 omit hv in
-/-- The diffeomorphism `globalFlowDiffeomorph` is the time-`t` map of the flow. -/
+/-- The diffeomorphism {name}`globalFlowDiffeomorph` is the time-{lean}`t` map of the flow. -/
 @[simp]
 theorem globalFlowDiffeomorph_apply {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (t : ℝ) (x : M) :
@@ -321,7 +331,7 @@ theorem globalFlowDiffeomorph_apply {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n 
   rw [globalFlowDiffeomorph, Flow.coe_toDiffeomorph]
 
 omit hv in
-/-- As a function, `globalFlowDiffeomorph` is the time-`t` map of the flow. -/
+/-- As a function, {name}`globalFlowDiffeomorph` is the time-{lean}`t` map of the flow. -/
 theorem coe_globalFlowDiffeomorph {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (t : ℝ) :
     ⇑(globalFlowDiffeomorph hcomplete hn hvn t) =
@@ -329,7 +339,8 @@ theorem coe_globalFlowDiffeomorph {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
   funext (globalFlowDiffeomorph_apply hcomplete hn hvn t)
 
 omit hv in
-/-- The inverse of `globalFlowDiffeomorph` at time `t` is the time-`(-t)` map of the flow. -/
+/-- The inverse of {name}`globalFlowDiffeomorph` at time {lean}`t` is the time-$`(-t)` map of the
+flow. -/
 @[simp]
 theorem globalFlowDiffeomorph_symm_apply {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (t : ℝ) (x : M) :
@@ -338,9 +349,9 @@ theorem globalFlowDiffeomorph_symm_apply {n : ℕ∞} (hn : 1 ≤ n) [IsManifold
   rw [globalFlowDiffeomorph, Flow.coe_toDiffeomorph_symm]
 
 omit hv in
-/-- The flow of a complete `C^n` vector field, `1 ≤ n`, as a homomorphism from the additive group
-of times to the group of `C^n` self-diffeomorphisms, written additively as for
-`AddAction.toPermHom`: time `s + t` acts as time `s` after time `t`. -/
+/-- The flow of a complete $`C^n` vector field, $`1 \le n`, as a homomorphism from the additive
+group of times to the group of $`C^n` self-diffeomorphisms, written additively as for
+{name}`AddAction.toPermHom`: time $`s + t` acts as time $`s` after time $`t`. -/
 noncomputable def globalFlowDiffeomorphHom {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     ℝ →+ Additive (M ≃ₘ^n⟮I, I⟯ M) :=
@@ -348,7 +359,8 @@ noncomputable def globalFlowDiffeomorphHom {n : ℕ∞} (hn : 1 ≤ n) [IsManifo
     (contMDiff_globalFlow_apply hcomplete hn hvn)
 
 omit hv in
-/-- The image of a time under `globalFlowDiffeomorphHom` is the time-`t` diffeomorphism. -/
+/-- The image of a time under {name}`globalFlowDiffeomorphHom` is the time-{lean}`t` diffeomorphism.
+-/
 @[simp]
 theorem toMul_globalFlowDiffeomorphHom {n : ℕ∞} (hn : 1 ≤ n) [IsManifold I n M]
     (hvn : ContMDiff I I.tangent n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (t : ℝ) :
@@ -366,10 +378,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [BoundarylessManifold I M]
   {v : (x : M) → TangentSpace I x} {K : Set M}
 
-/-- **The flow of a vector field on an invariant set.** Let `v` be a `C¹` vector field and `K` a
-set such that the maximal integral curve of `v` through each point of `K` is defined for all time
-and stays in `K`. These curves form a flow of `ℝ` on `K`: `globalFlowOn v hv K hK hKv t x` is the
-value at time `t` of the maximal integral curve through `x`. -/
+/-- *The flow of a vector field on an invariant set.* Let {lean}`v` be a $`C^1` vector field and
+{lean}`K` a set such that the maximal integral curve of {lean}`v` through each point of {lean}`K` is
+defined for all time and stays in {lean}`K`. These curves form a flow of $`\mathbb{R}` on {lean}`K`:
+{name}`globalFlowOn` applied to {lean}`v`, {lean}`hv`, {lean}`K`, {lean}`hK`, {lean}`hKv`, $`t` and
+$`x` is the value at time $`t` of the maximal integral curve through $`x`. -/
 noncomputable def globalFlowOn (v : (x : M) → TangentSpace I x)
     (hv : ContMDiff I I.tangent 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (K : Set M)
     (hK : ∀ x ∈ K, maximalIntegralCurveInterval v x = univ)
@@ -403,8 +416,8 @@ theorem isMIntegralCurve_coe_globalFlowOn (x : K) :
   simp only [coe_globalFlowOn_apply]
   exact isMIntegralCurve_maximalIntegralCurve_of_eq_univ hv (hK x x.property)
 
-/-- For a complete field, the flow on an invariant set `K` is the restriction to `K` of the flow
-`globalFlow` of the field. -/
+/-- For a complete field, the flow on an invariant set {lean}`K` is the restriction to {lean}`K` of
+the flow {name}`globalFlow` of the field. -/
 theorem globalFlowOn_eq_restrict (hcomplete : IsCompleteVectorField v)
     (hinv : IsInvariant (globalFlow v hv hcomplete) K) :
     globalFlowOn v hv K hK hKv = (globalFlow v hv hcomplete).restrict hinv :=

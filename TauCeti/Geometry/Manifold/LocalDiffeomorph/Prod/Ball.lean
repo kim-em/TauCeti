@@ -9,27 +9,31 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 public import TauCeti.Topology.MetricSpace.Pseudo.Prod
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing fibre-preserving local diffeomorphisms along nested balls
 
-Let `Φ : X × F → X × F'` preserve the first coordinate, with `F` a pseudometric space, and suppose
-that for each index `i` of a set `U`, `Φ` agrees with a partial diffeomorphism `e i` on a product
-`V i ×ˢ ball c (r i)` contained in its source. Over each point of `X` the balls `ball c (r i)`
-meeting it are nested, since they share their centre, so two points of the union of the products
-with the same image under `Φ` lie in a single product, where `Φ` is injective
-(`TauCeti.injOn_biUnion_prod_ball`). Hence `Φ` is a partial diffeomorphism on the union of the
-products (`TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`).
+Let $`\Phi : X \times F \to X \times F'` preserve the first coordinate, with $`F` a pseudometric
+space, and suppose that for each index $`i` of a set $`U`, $`\Phi` agrees with a partial
+diffeomorphism $`e(i)` on a product $`V(i) \times \operatorname{ball}(c, r(i))` contained in its
+source. Over each point of $`X` the balls $`\operatorname{ball}(c, r(i))` meeting it are nested,
+since they share their centre, so two points of the union of the products with the same image under
+$`\Phi` lie in a single product, where $`\Phi` is injective
+({name}`TauCeti.injOn_biUnion_prod_ball`). Hence $`\Phi` is a partial diffeomorphism on the union of
+the products ({forward}`TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`).
 
 This is how local normal forms which are all restrictions of one fibre-preserving map, such as the
-parametric Morse coordinate, glue to a single chart. When every radius `r i` is positive, its source
-contains the part of the zero section lying over `⋃ i ∈ U, V i`; when moreover the `V i` cover `X`,
-this is the whole zero section `X × {c}`.
+parametric Morse coordinate, glue to a single chart. When every radius $`r(i)` is positive, its
+source contains the part of the zero section lying over $`\bigcup i \in U, V i`; when moreover the
+$`V(i)` cover $`X`, this is the whole zero section $`X \times \{c\}`.
 
 ## Main results
 
-* `TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`: a fibre-preserving map which
-  is a partial diffeomorphism on each product of a set with a ball about a common centre is a
+* {forward}`TauCeti.exists_partialDiffeomorph_source_eq_biUnion_prod_ball`: a fibre-preserving map
+  which is a partial diffeomorphism on each product of a set with a ball about a common centre is a
   partial diffeomorphism on their union.
 -/
 
@@ -49,10 +53,11 @@ variable {ι X F F' : Type*} [PseudoMetricSpace F] {Φ : X × F → X × F'} {U 
   [TopologicalSpace X] [ChartedSpace H (X × F)] [TopologicalSpace F'] [ChartedSpace G (X × F')]
   {n : WithTop ℕ∞}
 
-/-- **Gluing along nested balls.** Let `Φ : X × F → X × F'` preserve the first coordinate on the
-union of the products `V i ×ˢ ball c (r i)`, `i ∈ U`, of open sets with balls about a common centre
-`c`, and agree on each product with a partial diffeomorphism `e i` whose source contains it. Then
-`Φ` is a partial diffeomorphism with source the union of these products. -/
+/-- *Gluing along nested balls.* Let $`\Phi : X \times F \to X \times F'` preserve the first
+coordinate on the union of the products $`V(i) \times \operatorname{ball}(c, r(i))`, $`i \in U`, of
+open sets with balls about a common centre {lean}`c`, and agree on each product with a partial
+diffeomorphism $`e(i)` whose source contains it. Then {lean}`Φ` is a partial diffeomorphism with
+source the union of these products. -/
 theorem exists_partialDiffeomorph_source_eq_biUnion_prod_ball
     (hΦ : ∀ z ∈ ⋃ i ∈ U, V i ×ˢ Metric.ball c (r i), (Φ z).1 = z.1)
     {e : ι → PartialDiffeomorph I J (X × F) (X × F') n} (hV : ∀ i ∈ U, IsOpen (V i))

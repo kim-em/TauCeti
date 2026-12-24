@@ -8,6 +8,8 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Geometry.Manifold.Algebra.Monoid
 
+set_option doc.verso true
+
 /-!
 # Local diffeomorphisms and group homomorphisms
 

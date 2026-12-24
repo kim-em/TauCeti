@@ -10,20 +10,23 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Defs
 import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A map read in a chart of the maximal atlas
 
-Let `ψ` be a chart of the maximal `C^n` atlas of a manifold `M'` modelled on `E'`, and `P` a
-continuous linear map out of `E'`, for instance the projection onto a complement of the model
-subspace of a slice chart, so that `P ∘ ψ` are normal coordinates of a submanifold. Composed with
-a `C^n` map `F : N → M'`, the map `P ∘ ψ ∘ F` is `C^n` on the preimage of the source of `ψ`, with
-derivative `P ∘ dψ ∘ dF`.
+Let $`\psi` be a chart of the maximal $`C^n` atlas of a manifold $`M'` modelled on $`E'`, and $`P` a
+continuous linear map out of $`E'`, for instance the projection onto a complement of the model
+subspace of a slice chart, so that $`P \circ \psi` are normal coordinates of a submanifold. Composed
+with a $`C^n` map $`F : N \to M'`, the map $`P \circ \psi \circ F` is $`C^n` on the preimage of the
+source of $`\psi`, with derivative $`P \circ d\psi \circ dF`.
 
 ## Main results
 
-* `TauCeti.contMDiffOn_and_hasMFDerivAt_chart_comp`: `P ∘ ψ ∘ F` is `C^n` on `F⁻¹ (source ψ)`,
-  with derivative `P ∘ dψ ∘ dF`.
+* {forward}`TauCeti.contMDiffOn_and_hasMFDerivAt_chart_comp`: $`P \circ \psi \circ F` is $`C^n` on
+  $`F^{-1}(\operatorname{source}(\psi))`, with derivative $`P \circ d\psi \circ dF`.
 -/
 
 public section
@@ -37,9 +40,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace E' M']
   {C : Type*} [NormedAddCommGroup C] [NormedSpace 𝕜 C] {n : ℕ∞ω}
 
-/-- **Normal coordinates along a map.** For a chart `ψ` of the maximal `C^n` atlas of `M'`, a
-continuous linear map `P` and a `C^n` map `F : N → M'` with `n ≥ 1`, the map `P ∘ ψ ∘ F` is `C^n`
-on the preimage of the source of `ψ`, with derivative `P ∘ dψ ∘ dF` at any point `z` of it. -/
+/-- *Normal coordinates along a map.* For a chart {lean}`ψ` of the maximal $`C^n` atlas of
+{lean}`M'`, a continuous linear map {lean}`P` and a $`C^n` map $`F : N \to M'` with $`n \ge 1`, the
+map $`P \circ \psi \circ F` is $`C^n` on the preimage of the source of {lean}`ψ`, with derivative
+$`P \circ d\psi \circ dF` at any point {lean}`z` of it. -/
 theorem contMDiffOn_and_hasMFDerivAt_chart_comp {EN : Type*} [NormedAddCommGroup EN]
     [NormedSpace 𝕜 EN] {HN : Type*} [TopologicalSpace HN] {I : ModelWithCorners 𝕜 EN HN}
     {N : Type*} [TopologicalSpace N] [ChartedSpace HN N] (hn : 1 ≤ n) {F : N → M'}

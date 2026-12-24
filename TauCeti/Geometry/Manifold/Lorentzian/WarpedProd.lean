@@ -10,67 +10,73 @@ public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.ModelSp
 public import TauCeti.Geometry.Manifold.VectorBundle.NondegenerateMetric.WarpedProd
 public import TauCeti.Geometry.Manifold.VectorField.Prod
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lorentzian warped products and Robertson–Walker spacetimes
 
-Let `g` be a Lorentzian metric on `M`, `h` a Riemannian metric on `N`, both of class `C^k`, and
-`f : M → ℝ` a nowhere vanishing function of class `C^k`. The warped product `M ×_f N`, with metric
-`g + f² h`, is again Lorentzian: its signature at `(x, y)` is the sum of the signatures `(m, 1)`
-of `g` and `(n, 0)` of `h`.
+Let $`g` be a Lorentzian metric on $`M`, $`h` a Riemannian metric on $`N`, both of class $`C^k`, and
+$`f : M \to \mathbb{R}` a nowhere vanishing function of class $`C^k`. The warped product
+$`M \times_f N`, with metric $`g + f^2 h`, is again Lorentzian: its signature at $`(x, y)` is the
+sum of the signatures $`(m, 1)` of $`g` and $`(n, 0)` of $`h`.
 
-The base carries the time: a tangent vector `(v, w)` of the warped product that is causal has a
-causal base component `v`, since `g(v, v) ≤ -f² h(w, w) ≤ 0`, and `v = 0` would force `w = 0`.
-Every timelike vector field `T` of `g` lifts to the timelike vector field `(T, 0)` of the warped
-product, which pairs with `(v, w)` as `T` pairs with `v`. So every time orientation `τ` of the base
-lifts to a time orientation of the warped product, for which a vector is future-directed causal
-(timelike) exactly when it is causal (timelike) and its base component is future-directed causal
-for `τ`.
+The base carries the time: a tangent vector $`(v, w)` of the warped product that is causal has a
+causal base component $`v`, since $`g(v, v) \le -f^2 h(w, w) \le 0`, and $`v = 0` would force
+$`w = 0`. Every timelike vector field $`T` of $`g` lifts to the timelike vector field $`(T, 0)` of
+the warped product, which pairs with $`(v, w)` as $`T` pairs with $`v`. So every time orientation
+$`\tau` of the base lifts to a time orientation of the warped product, for which a vector is
+future-directed causal (timelike) exactly when it is causal (timelike) and its base component is
+future-directed causal for $`\tau`.
 
-The *Robertson–Walker spacetime* with a nowhere vanishing scale factor `a : ℝ → ℝ`, defined for
-all times, and Riemannian fibre `(N, h)` is the warped product of the time line `(ℝ, -dt²)` with
-`(N, h)` and warping function `a`, carrying the metric `-dt² + a(t)² h`. It is time oriented by
-`∂_t`, the lift of the time orientation `[∂_t]` of the time line, and a tangent vector is
-future-directed causal exactly when it is causal and its time component is positive. With
-`a = cosh` and the round sphere as fibre this is de Sitter space, and with `a = 1` the static
-spacetime `ℝ × N`. The fibre is an arbitrary Riemannian manifold, so these are the generalized
-Robertson–Walker spacetimes whose time interval is all of `ℝ`; O'Neill's Robertson–Walker
-spacetimes with time interval `ℝ` are the special case of a connected three-dimensional fibre of
-constant curvature. Models over a proper time interval, such as the Milne region, are not covered.
+The _Robertson–Walker spacetime_ with a nowhere vanishing scale factor
+$`a : \mathbb{R} \to \mathbb{R}`, defined for all times, and Riemannian fibre $`(N, h)` is the
+warped product of the time line $`(\mathbb{R}, -dt^2)` with $`(N, h)` and warping function $`a`,
+carrying the metric $`-dt^2 + a(t)^2 h`. It is time oriented by $`\partial_t`, the lift of the time
+orientation $`[\partial_t]` of the time line, and a tangent vector is future-directed causal exactly
+when it is causal and its time component is positive. With $`a = \cosh` and the round sphere as
+fibre this is de Sitter space, and with $`a = 1` the static spacetime $`\mathbb{R} \times N`. The
+fibre is an arbitrary Riemannian manifold, so these are the generalized Robertson–Walker spacetimes
+whose time interval is all of $`\mathbb{R}`; O'Neill's Robertson–Walker spacetimes with time
+interval $`\mathbb{R}` are the special case of a connected three-dimensional fibre of constant
+curvature. Models over a proper time interval, such as the Milne region, are not covered.
 
 ## Main definitions
 
-* `TauCeti.Manifold.LorentzianMetric.warpedProdTangentSpace`: the Lorentzian warped product
-  `M ×_f N` of a Lorentzian metric and a Riemannian metric.
-* `TauCeti.Manifold.LorentzianMetric.TimelikeVectorField.warpedProd` and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.warpedProd`: the lifts of timelike vector
-  fields and time orientations of the base to the warped product.
-* `TauCeti.Manifold.timeLineMetric` and `TauCeti.Manifold.timeLineTimeOrientation`: the time line
-  `(ℝ, -dt²)` and its time orientation `[∂_t]`.
-* `TauCeti.Manifold.robertsonWalkerMetric` and `TauCeti.Manifold.robertsonWalkerTimeOrientation`:
-  the Robertson–Walker spacetime `ℝ ×_a N` with metric `-dt² + a(t)² h`, and its time orientation
-  `[∂_t]`.
+* {forward}`TauCeti.Manifold.LorentzianMetric.warpedProdTangentSpace`: the Lorentzian warped product
+  $`M \times_f N` of a Lorentzian metric and a Riemannian metric.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimelikeVectorField.warpedProd` and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.warpedProd`: the lifts of timelike
+  vector fields and time orientations of the base to the warped product.
+* {forward}`TauCeti.Manifold.timeLineMetric` and
+  {forward}`TauCeti.Manifold.timeLineTimeOrientation`: the time line $`(\mathbb{R}, -dt^2)` and its
+  time orientation $`[\partial_t]`.
+* {forward}`TauCeti.Manifold.robertsonWalkerMetric` and
+  {forward}`TauCeti.Manifold.robertsonWalkerTimeOrientation`: the Robertson–Walker spacetime
+  $`\mathbb{R} \times_a N` with metric $`-dt^2 + a(t)^2 h`, and its time orientation
+  $`[\partial_t]`.
 
 ## Main results
 
-* `TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLorentzian.warpedProdTangentSpace`: the warped
-  product of a Lorentzian metric with a metric of negative index zero is Lorentzian.
-* `TauCeti.Manifold.LorentzianMetric.isCausal_fst_of_isCausal_warpedProdTangentSpace`: causal
-  vectors of the warped product have causal base components.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureCausal_warpedProd_iff` and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureTimelike_warpedProd_iff`: the
+* {forward}`TauCeti.Manifold.ContMDiffNondegenerateMetric.IsLorentzian.warpedProdTangentSpace`: the
+  warped product of a Lorentzian metric with a metric of negative index zero is Lorentzian.
+* {forward}`TauCeti.Manifold.LorentzianMetric.isCausal_fst_of_isCausal_warpedProdTangentSpace`:
+  causal vectors of the warped product have causal base components.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureCausal_warpedProd_iff` and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureTimelike_warpedProd_iff`: the
   future-directed vectors of a lifted time orientation.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.warpedProd_neg` and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.warpedProd_injective`: lifting commutes with
-  reversal and, for a nonempty fibre, is injective.
-* `TauCeti.Manifold.isFutureCausal_robertsonWalkerTimeOrientation_iff` and
-  `TauCeti.Manifold.isFutureTimelike_robertsonWalkerTimeOrientation_iff`: a tangent vector of a
-  Robertson–Walker spacetime is future-directed causal (timelike) exactly when it is causal
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.warpedProd_neg` and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.warpedProd_injective`: lifting
+  commutes with reversal and, for a nonempty fibre, is injective.
+* {forward}`TauCeti.Manifold.isFutureCausal_robertsonWalkerTimeOrientation_iff` and
+  {forward}`TauCeti.Manifold.isFutureTimelike_robertsonWalkerTimeOrientation_iff`: a tangent vector
+  of a Robertson–Walker spacetime is future-directed causal (timelike) exactly when it is causal
   (timelike) with positive time component.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry with Applications to Relativity*, Academic Press (1983),
+* B. O'Neill, _Semi-Riemannian Geometry with Applications to Relativity_, Academic Press (1983),
   Chapter 7, Definition 33 (warped products), and Chapter 12 (Robertson–Walker spacetimes, there
   with a fibre of constant curvature).
 -/
@@ -92,8 +98,8 @@ variable
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N] {k : ℕ∞ω}
 
-/-- **The warped product of a Lorentzian metric with a metric of negative index zero is
-Lorentzian**, for a finite-dimensional fibre: the signatures of the factors add, and the warping
+/-- *The warped product of a Lorentzian metric with a metric of negative index zero is
+Lorentzian*, for a finite-dimensional fibre: the signatures of the factors add, and the warping
 function does not change them. -/
 theorem ContMDiffNondegenerateMetric.IsLorentzian.warpedProdTangentSpace
     [FiniteDimensional ℝ F]
@@ -112,10 +118,10 @@ namespace LorentzianMetric
 
 variable [FiniteDimensional ℝ F]
 
-/-- The **Lorentzian warped product** `M ×_f N` of a Lorentzian metric `g` on `M` and a Riemannian
-metric `h` on `N`, with a nowhere vanishing warping function `f : M → ℝ`, all of class `C^k`: the
-Lorentzian metric `g + f² h` on `M × N`, pairing `(v₁, v₂)` and `(w₁, w₂)` at `(x, y)` as
-`g x v₁ w₁ + f(x)² h y v₂ w₂`. -/
+/-- The *Lorentzian warped product* $`M \times_f N` of a Lorentzian metric {lean}`g` on {lean}`M`
+and a Riemannian metric {lean}`h` on {lean}`N`, with a nowhere vanishing warping function
+$`f : M \to \mathbb{R}`, all of class $`C^k`: the Lorentzian metric $`g + f^2 h` on $`M \times N`,
+pairing $`(v_1, v_2)` and $`(w_1, w_2)` at $`(x, y)` as $`g x v_1 w_1 + f(x)^2 h y v_2 w_2`. -/
 def warpedProdTangentSpace (g : LorentzianMetric I M k) (f : M → ℝ) (hf : ContMDiff I 𝓘(ℝ) k f)
     (hf₀ : ∀ x, f x ≠ 0) (h : ContMDiffRiemannianMetric J k F (fun y : N ↦ TangentSpace J y)) :
     LorentzianMetric (I.prod J) (M × N) k :=
@@ -145,8 +151,8 @@ theorem warpedProdTangentSpace_apply (p : M × N) (v w : TangentSpace (I.prod J)
     ContMDiffNondegenerateMetric.warpedProdTangentSpace_apply,
     ContMDiffRiemannianMetric.toNondegenerateMetric_apply, val_apply]
 
-/-- **Causal vectors of a Lorentzian warped product have causal base components**: if `(v, w)`
-is causal then `g(v, v) ≤ -f² h(w, w) ≤ 0`, and `v ≠ 0` since otherwise `w = 0` too. -/
+/-- *Causal vectors of a Lorentzian warped product have causal base components*: if $`(v, w)`
+is causal then $`g(v, v) \le -f^2 h(w, w) \le 0`, and $`v \ne 0` since otherwise $`w = 0` too. -/
 theorem isCausal_fst_of_isCausal_warpedProdTangentSpace {p : M × N}
     {v : TangentSpace (I.prod J) p}
     (hv : (g.warpedProdTangentSpace f hf hf₀ h p).toBilinForm.IsCausal v) :
@@ -171,8 +177,8 @@ namespace TimelikeVectorField
 
 variable {g}
 
-/-- The **lift of a timelike vector field** `T` of the base to the Lorentzian warped product: the
-timelike vector field `(T, 0)`. -/
+/-- The *lift of a timelike vector field* {lean}`T` of the base to the Lorentzian warped product:
+the timelike vector field $`(T, 0)`. -/
 def warpedProd (T : g.TimelikeVectorField) :
     (g.warpedProdTangentSpace f hf hf₀ h).TimelikeVectorField where
   toFun := prodVectorField T 0
@@ -188,14 +194,14 @@ def warpedProd (T : g.TimelikeVectorField) :
       warpedProdTangentSpace_apply, tangentSpaceProdEquiv_prodVectorField]
     simpa using T.apply_self_neg p.1
 
-/-- The lift of `T` is the product field `(T, 0)`. -/
+/-- The lift of {lean}`T` is the product field $`(T, 0)`. -/
 @[simp]
 theorem warpedProd_apply (T : g.TimelikeVectorField) (p : M × N) :
     T.warpedProd hf hf₀ h p = prodVectorField T 0 p :=
   (rfl)
 
-/-- The lift of `T` pairs with a tangent vector of the warped product as `T` pairs with its base
-component. -/
+/-- The lift of {lean}`T` pairs with a tangent vector of the warped product as {lean}`T` pairs with
+its base component. -/
 theorem warpedProdTangentSpace_apply_warpedProd (T : g.TimelikeVectorField) (p : M × N)
     (v : TangentSpace (I.prod J) p) :
     g.warpedProdTangentSpace f hf hf₀ h p v (T.warpedProd hf hf₀ h p) =
@@ -218,15 +224,15 @@ namespace TimeOrientation
 
 variable {g}
 
-/-- The **lift of a time orientation** `[T]` of the base to the Lorentzian warped product: the
-time orientation `[(T, 0)]`. -/
+/-- The *lift of a time orientation* $`[T]` of the base to the Lorentzian warped product: the
+time orientation $`[(T, 0)]`. -/
 def warpedProd : g.TimeOrientation → (g.warpedProdTangentSpace f hf hf₀ h).TimeOrientation :=
   lift (fun T ↦ mk (T.warpedProd hf hf₀ h)) fun _ _ hT ↦ mk_eq_mk_iff.mpr fun p ↦ by
     rw [TimelikeVectorField.warpedProdTangentSpace_apply_warpedProd,
       TimelikeVectorField.warpedProd_apply, tangentSpaceProdEquiv_prodVectorField]
     exact TimelikeVectorField.equiv_iff.mp hT p.1
 
-/-- The lift of `[T]` is `[(T, 0)]`. -/
+/-- The lift of $`[T]` is $`[(T, 0)]`. -/
 @[simp]
 theorem warpedProd_mk (T : g.TimelikeVectorField) :
     (mk T).warpedProd hf hf₀ h = mk (T.warpedProd hf hf₀ h) :=
@@ -258,9 +264,9 @@ theorem warpedProd_injective [Nonempty N] :
 
 variable {τ : g.TimeOrientation} {p : M × N} {v : TangentSpace (I.prod J) p}
 
-/-- **Future-directed causal vectors of a lifted time orientation.** A tangent vector of the
-warped product is future-directed causal for the lift of `τ` exactly when it is causal and its
-base component is future-directed causal for `τ`. -/
+/-- *Future-directed causal vectors of a lifted time orientation.* A tangent vector of the
+warped product is future-directed causal for the lift of {lean}`τ` exactly when it is causal and its
+base component is future-directed causal for {lean}`τ`. -/
 theorem isFutureCausal_warpedProd_iff :
     (τ.warpedProd hf hf₀ h).IsFutureCausal v ↔
       (g.warpedProdTangentSpace f hf hf₀ h p).toBilinForm.IsCausal v ∧
@@ -271,9 +277,9 @@ theorem isFutureCausal_warpedProd_iff :
   exact ⟨fun hv ↦ ⟨hv.1, g.isCausal_fst_of_isCausal_warpedProdTangentSpace hf hf₀ h hv.1, hv.2⟩,
     fun hv ↦ ⟨hv.1, hv.2.2⟩⟩
 
-/-- **Future-directed timelike vectors of a lifted time orientation.** A tangent vector of the
-warped product is future-directed timelike for the lift of `τ` exactly when it is timelike and its
-base component is future-directed causal for `τ`. -/
+/-- *Future-directed timelike vectors of a lifted time orientation.* A tangent vector of the warped
+product is future-directed timelike for the lift of {lean}`τ` exactly when it is timelike and its
+base component is future-directed causal for {lean}`τ`. -/
 theorem isFutureTimelike_warpedProd_iff :
     (τ.warpedProd hf hf₀ h).IsFutureTimelike v ↔
       (g.warpedProdTangentSpace f hf hf₀ h p).toBilinForm.IsTimelike v ∧
@@ -288,8 +294,8 @@ end LorentzianMetric
 /-! ### The time line and Robertson–Walker spacetimes -/
 
 variable (k) in
-/-- The **time line** `(ℝ, -dt²)`: the real line with the constant Lorentzian metric pairing
-tangent vectors `s` and `t` to `-st`. It has every regularity class `C^k`. -/
+/-- The *time line* $`(\mathbb{R}, -dt^2)`: the real line with the constant Lorentzian metric
+pairing tangent vectors $`s` and $`t` to $`-st`. It has every regularity class $`C^k`. -/
 def timeLineMetric : LorentzianMetric 𝓘(ℝ) ℝ k :=
   have hL : (-ContinuousLinearMap.mul ℝ ℝ).toBilinForm.IsLorentzian := by
     have : (-ContinuousLinearMap.mul ℝ ℝ).toBilinForm = -LinearMap.mul ℝ ℝ := by
@@ -301,7 +307,7 @@ def timeLineMetric : LorentzianMetric 𝓘(ℝ) ℝ k :=
     (ContMDiffNondegenerateMetric.isLorentzian_iff_signature _).2 fun _ ↦ by
       rw [ContMDiffNondegenerateMetric.signature_const, hL.sigNeg_eq_one]⟩
 
-/-- The time line pairs tangent vectors `s` and `t` to `-st`. -/
+/-- The time line pairs tangent vectors $`s` and {lean}`t` to $`-st`. -/
 @[simp]
 theorem timeLineMetric_apply (t : ℝ) (v w : TangentSpace 𝓘(ℝ) t) :
     timeLineMetric k t v w =
@@ -315,7 +321,7 @@ theorem timeLineMetric_apply (t : ℝ) (v w : TangentSpace 𝓘(ℝ) t) :
     rw [← NormedSpace.fromTangentSpace_apply t v, ← NormedSpace.fromTangentSpace_apply t w]
   rw [neg_apply, neg_apply, ContinuousLinearMap.mul_apply']
 
-/-- The pairing of a tangent vector of the time line with `∂_t = 1` is minus the vector. -/
+/-- The pairing of a tangent vector of the time line with $`\partial_t = 1` is minus the vector. -/
 private theorem timeLineMetric_apply_one (t : ℝ) (v : TangentSpace 𝓘(ℝ) t) :
     timeLineMetric k t v (1 : ℝ) = -NormedSpace.fromTangentSpace t v := by
   have h := timeLineMetric_apply (k := k) t v ((NormedSpace.fromTangentSpace t).symm 1)
@@ -323,7 +329,7 @@ private theorem timeLineMetric_apply_one (t : ℝ) (v : TangentSpace 𝓘(ℝ) t
     NormedSpace.fromTangentSpace_symm_apply] at h
   exact h
 
-/-- The unit vector `∂_t` is timelike on the time line. -/
+/-- The unit vector $`\partial_t` is timelike on the time line. -/
 theorem isTimelike_timeLineMetric_one (t : ℝ) :
     (timeLineMetric k t).toBilinForm.IsTimelike (1 : ℝ) :=
   LinearMap.BilinForm.isTimelike_iff.mpr <|
@@ -331,12 +337,13 @@ theorem isTimelike_timeLineMetric_one (t : ℝ) :
       (neg_neg_iff_pos.mpr zero_lt_one)
 
 variable (k) in
-/-- The time orientation `[∂_t]` of the time line: the class of the constant timelike field
-`∂_t = 1`. -/
+/-- The time orientation $`[\partial_t]` of the time line: the class of the constant timelike field
+$`\partial_t = 1`. -/
 def timeLineTimeOrientation : (timeLineMetric k).TimeOrientation :=
   LorentzianMetric.TimeOrientation.mk (.const _ 1 isTimelike_timeLineMetric_one)
 
-/-- The time orientation `[∂_t]` of the time line is the class of the constant field `∂_t = 1`. -/
+/-- The time orientation $`[\partial_t]` of the time line is the class of the constant field
+$`\partial_t = 1`. -/
 theorem timeLineTimeOrientation_eq_mk :
     timeLineTimeOrientation k =
       LorentzianMetric.TimeOrientation.mk (.const _ 1 isTimelike_timeLineMetric_one) :=
@@ -345,8 +352,8 @@ theorem timeLineTimeOrientation_eq_mk :
 instance : Nonempty (timeLineMetric k).TimeOrientation :=
   ⟨timeLineTimeOrientation k⟩
 
-/-- A tangent vector of the time line is future-directed causal for `[∂_t]` exactly when it is
-positive. -/
+/-- A tangent vector of the time line is future-directed causal for $`[\partial_t]` exactly when it
+is positive. -/
 @[simp]
 theorem isFutureCausal_timeLineTimeOrientation_iff {t : ℝ} {v : TangentSpace 𝓘(ℝ) t} :
     (timeLineTimeOrientation k).IsFutureCausal v ↔ 0 < NormedSpace.fromTangentSpace t v := by
@@ -360,8 +367,8 @@ theorem isFutureCausal_timeLineTimeOrientation_iff {t : ℝ} {v : TangentSpace �
   · intro hv
     exact ⟨⟨by nlinarith, hv.ne'⟩, neg_neg_iff_pos.mpr hv⟩
 
-/-- A tangent vector of the time line is future-directed timelike for `[∂_t]` exactly when it is
-positive. -/
+/-- A tangent vector of the time line is future-directed timelike for $`[\partial_t]` exactly when
+it is positive. -/
 @[simp]
 theorem isFutureTimelike_timeLineTimeOrientation_iff {t : ℝ} {v : TangentSpace 𝓘(ℝ) t} :
     (timeLineTimeOrientation k).IsFutureTimelike v ↔ 0 < NormedSpace.fromTangentSpace t v := by
@@ -374,9 +381,10 @@ theorem isFutureTimelike_timeLineTimeOrientation_iff {t : ℝ} {v : TangentSpace
 
 variable [FiniteDimensional ℝ F]
 
-/-- The **Robertson–Walker spacetime** `ℝ ×_a N` over the whole time line, with nowhere vanishing
-scale factor `a : ℝ → ℝ` and Riemannian fibre `(N, h)`, all of class `C^k`: the Lorentzian warped
-product of the time line `(ℝ, -dt²)` with `(N, h)`, carrying the metric `-dt² + a(t)² h`. -/
+/-- The *Robertson–Walker spacetime* $`\mathbb{R} \times_a N` over the whole time line, with nowhere
+vanishing scale factor $`a : \mathbb{R} \to \mathbb{R}` and Riemannian fibre $`(N, h)`, all of class
+$`C^k`: the Lorentzian warped product of the time line $`(\mathbb{R}, -dt^2)` with $`(N, h)`,
+carrying the metric $`-dt^2 + a(t)^2 h`. -/
 @[expose]
 def robertsonWalkerMetric (a : ℝ → ℝ) (ha : ContDiff ℝ k a) (ha₀ : ∀ t, a t ≠ 0)
     (h : ContMDiffRiemannianMetric J k F (fun y : N ↦ TangentSpace J y)) :
@@ -393,8 +401,8 @@ theorem robertsonWalkerMetric_eq :
       (timeLineMetric k).warpedProdTangentSpace a ha.contMDiff ha₀ h :=
   (rfl)
 
-/-- The Robertson–Walker metric pairs tangent vectors `(s, v)` and `(t, w)` at `(τ, y)` to
-`-st + a(τ)² h(v, w)`. -/
+/-- The Robertson–Walker metric pairs tangent vectors $`(s, v)` and $`(t, w)` at $`(\tau, y)` to
+$`-st + a(\tau)^2 h(v, w)`. -/
 @[simp]
 theorem robertsonWalkerMetric_apply (p : ℝ × N) (v w : TangentSpace (𝓘(ℝ).prod J) p) :
     robertsonWalkerMetric a ha ha₀ h p v w =
@@ -404,25 +412,26 @@ theorem robertsonWalkerMetric_apply (p : ℝ × N) (v w : TangentSpace (𝓘(ℝ
   rw [robertsonWalkerMetric_eq, LorentzianMetric.warpedProdTangentSpace_apply,
     timeLineMetric_apply]
 
-/-- The time orientation `[∂_t]` of a Robertson–Walker spacetime: the lift of the time orientation
-`[∂_t]` of the time line, the class of the timelike vector field `∂_t = (1, 0)`. -/
+/-- The time orientation $`[\partial_t]` of a Robertson–Walker spacetime: the lift of the time
+orientation $`[\partial_t]` of the time line, the class of the timelike vector field
+$`\partial_t = (1, 0)`. -/
 def robertsonWalkerTimeOrientation : (robertsonWalkerMetric a ha ha₀ h).TimeOrientation :=
   (timeLineTimeOrientation k).warpedProd ha.contMDiff ha₀ h
 
-/-- The time orientation `[∂_t]` of a Robertson–Walker spacetime is the lift of the time
-orientation `[∂_t]` of the time line. -/
+/-- The time orientation $`[\partial_t]` of a Robertson–Walker spacetime is the lift of the time
+orientation $`[\partial_t]` of the time line. -/
 theorem robertsonWalkerTimeOrientation_eq :
     robertsonWalkerTimeOrientation ha ha₀ h =
       (timeLineTimeOrientation k).warpedProd ha.contMDiff ha₀ h :=
   (rfl)
 
 /-- A Robertson–Walker spacetime is time-orientable. The warped-product instance does not apply
-directly, since instance search does not unfold `robertsonWalkerMetric`. -/
+directly, since instance search does not unfold {name}`robertsonWalkerMetric`. -/
 instance : Nonempty (robertsonWalkerMetric a ha ha₀ h).TimeOrientation :=
   ⟨robertsonWalkerTimeOrientation ha ha₀ h⟩
 
-/-- **Future-directed causal vectors of a Robertson–Walker spacetime.** A tangent vector is
-future-directed causal for `[∂_t]` exactly when it is causal and its time component is
+/-- *Future-directed causal vectors of a Robertson–Walker spacetime.* A tangent vector is
+future-directed causal for $`[\partial_t]` exactly when it is causal and its time component is
 positive. -/
 theorem isFutureCausal_robertsonWalkerTimeOrientation_iff {p : ℝ × N}
     {v : TangentSpace (𝓘(ℝ).prod J) p} :
@@ -432,8 +441,8 @@ theorem isFutureCausal_robertsonWalkerTimeOrientation_iff {p : ℝ × N}
   (LorentzianMetric.TimeOrientation.isFutureCausal_warpedProd_iff ha.contMDiff ha₀ h).trans
     (and_congr_right' isFutureCausal_timeLineTimeOrientation_iff)
 
-/-- **Future-directed timelike vectors of a Robertson–Walker spacetime.** A tangent vector is
-future-directed timelike for `[∂_t]` exactly when it is timelike and its time component is
+/-- *Future-directed timelike vectors of a Robertson–Walker spacetime.* A tangent vector is
+future-directed timelike for $`[\partial_t]` exactly when it is timelike and its time component is
 positive. -/
 theorem isFutureTimelike_robertsonWalkerTimeOrientation_iff {p : ℝ × N}
     {v : TangentSpace (𝓘(ℝ).prod J) p} :

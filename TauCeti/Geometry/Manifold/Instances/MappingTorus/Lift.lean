@@ -6,39 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions on smooth mapping tori
 
-Let `φ : M ≃ₘ^n⟮I, I⟯ M` be a diffeomorphism with smooth mapping torus
-`Y_φ = (ℝ × M) / ((t + 1, x) ∼ (t, φ x))` (`TauCeti.SmoothMappingTorus`). A function
-`g : ℝ → M → X` with
+Let $`\varphi : M \to M` (a $`C^n` diffeomorphism for the model $`I`) be a diffeomorphism with
+smooth mapping torus $`Y_{\varphi} = (\mathbb{R} \times M) / ((t + 1, x) \sim (t, \varphi x))`
+({name}`TauCeti.SmoothMappingTorus`). A function $`g : \mathbb{R} \to M \to X` with
 
-`g (t + 1) x = g t (φ x)`
+$`g(t + 1, x) = g(t, \varphi(x))`
 
-is constant on the classes of this relation, so it descends to the function
-`[t, x] ↦ g t x` on the mapping torus (`TauCeti.SmoothMappingTorus.lift φ g hg`). For instance a
-function `g₀ : M → X` with `g₀ ∘ φ = g₀` gives `[t, x] ↦ g₀ x`, constant along the suspension flow.
+is constant on the classes of this relation, so it descends to the function $`[t, x] \mapsto g t x`
+on the mapping torus ({forward}`TauCeti.SmoothMappingTorus.lift` applied to φ, g and hg). For
+instance a function $`g_0 : M \to X` with $`g_0 \circ \varphi = g_0` gives $`[t, x] \mapsto g_0 x`,
+constant along the suspension flow.
 
-Since the quotient map `(t, x) ↦ [t, x]` is a surjective local diffeomorphism, the descended
-function is `C^m`, for `m ≤ n`, exactly when `(t, x) ↦ g t x` is `C^m`
-(`TauCeti.SmoothMappingTorus.contMDiff_lift_iff`).
+Since the quotient map $`(t, x) \mapsto [t, x]` is a surjective local diffeomorphism, the descended
+function is $`C^m`, for $`m \le n`, exactly when $`(t, x) \mapsto g t x` is $`C^m`
+({forward}`TauCeti.SmoothMappingTorus.contMDiff_lift_iff`).
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.lift`: the function on the mapping torus induced by a function on
-  `ℝ × M` satisfying `g (t + 1) x = g t (φ x)`.
+* {forward}`TauCeti.SmoothMappingTorus.lift`: the function on the mapping torus induced by a
+  function on $`\mathbb{R} \times M` satisfying $`g(t + 1, x) = g(t, \varphi(x))`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.apply_add_intCast_of_apply_add_one`: such a function satisfies
-  `g (t + k) x = g t ((φ ^ k) x)` for every integer `k`.
-* `TauCeti.SmoothMappingTorus.lift_mk`: the induced function sends `[t, x]` to `g t x`.
-* `TauCeti.SmoothMappingTorus.eq_lift_iff`: it is the only function on the mapping torus doing so.
-* `TauCeti.SmoothMappingTorus.continuous_lift_iff`: it is continuous exactly when `g` is, as a
-  function of `(t, x)`.
-* `TauCeti.SmoothMappingTorus.contMDiff_lift_iff`: it is `C^m` exactly when `g` is, as a function
-  of `(t, x)`.
+* {forward}`TauCeti.SmoothMappingTorus.apply_add_intCast_of_apply_add_one`: such a function
+  satisfies $`g (t + k) x = g t ((\varphi^k) x)` for every integer $`k`.
+* {forward}`TauCeti.SmoothMappingTorus.lift_mk`: the induced function sends $`[t, x]` to $`g(t, x)`.
+* {forward}`TauCeti.SmoothMappingTorus.eq_lift_iff`: it is the only function on the mapping torus
+  doing so.
+* {forward}`TauCeti.SmoothMappingTorus.continuous_lift_iff`: it is continuous exactly when $`g` is,
+  as a function of $`(t, x)`.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_lift_iff`: it is $`C^m` exactly when $`g` is, as a
+  function of $`(t, x)`.
 -/
 
 public noncomputable section
@@ -56,8 +61,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
   {I : ModelWithCorners ℝ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
   (φ : M ≃ₘ^n⟮I, I⟯ M) {X : Type*} {g : ℝ → M → X}
 
-/-- A function with `g (t + 1) x = g t (φ x)` satisfies `g (t + k) x = g t ((φ ^ k) x)` for every
-integer `k`. -/
+/-- A function with {lean}`g (t + 1) x = g t (φ x)` satisfies {lean}`g (t + k) x = g t ((φ ^ k) x)`
+for every integer {lean}`k`. -/
 theorem apply_add_intCast_of_apply_add_one (hg : ∀ t x, g (t + 1) x = g t (φ x)) (t : ℝ) (k : ℤ)
     (x : M) : g (t + k) x = g t ((φ ^ k) x) := by
   induction k generalizing x with
@@ -70,8 +75,8 @@ theorem apply_add_intCast_of_apply_add_one (hg : ∀ t x, g (t + 1) x = g t (φ 
     push_cast at ih ⊢
     simpa [zpow_sub_one, Diffeomorph.mul_apply, add_assoc, ih] using h.symm
 
-/-- The function `[t, x] ↦ g t x` on the mapping torus induced by a function `g` on `ℝ × M` with
-`g (t + 1) x = g t (φ x)`. -/
+/-- The function $`[t, x] \mapsto g t x` on the mapping torus induced by a function {lean}`g` on
+$`\mathbb{R} \times M` with $`g(t + 1, x) = g(t, \varphi(x))`. -/
 def lift (g : ℝ → M → X) (hg : ∀ t x, g (t + 1) x = g t (φ x)) : SmoothMappingTorus φ → X :=
   MulAction.orbitRelQuotientLift (fun z ↦ g ((ofProd φ).symm z).1 ((ofProd φ).symm z).2)
     fun k z ↦ by
@@ -80,22 +85,22 @@ def lift (g : ℝ → M → X) (hg : ∀ t x, g (t + 1) x = g t (φ x)) : Smooth
 
 variable (hg : ∀ t x, g (t + 1) x = g t (φ x))
 
-/-- The induced function sends `[t, x]` to `g t x`. -/
+/-- The induced function sends $`[t, x]` to {lean}`g t x`. -/
 @[simp]
 theorem lift_mk (t : ℝ) (x : M) : lift φ g hg (mk φ t x) = g t x := by
   rw [lift, mk_def φ, MulAction.orbitRelQuotientLift_mk, Equiv.symm_apply_apply]
 
-/-- On `ℝ × M`, the induced function is `g`. -/
+/-- On $`\mathbb{R} \times M`, the induced function is {lean}`g`. -/
 theorem lift_comp_uncurry_mk : lift φ g hg ∘ uncurry (mk φ) = uncurry g :=
   funext fun p ↦ lift_mk φ hg p.1 p.2
 
-/-- Two functions on the mapping torus are equal when they agree at every `[t, x]`. -/
+/-- Two functions on the mapping torus are equal when they agree at every $`[t, x]`. -/
 theorem funext_mk {f f' : SmoothMappingTorus φ → X} (h : ∀ t x, f (mk φ t x) = f' (mk φ t x)) :
     f = f' :=
   (uncurry_mk_surjective φ).injective_comp_right (funext fun p ↦ h p.1 p.2)
 
-/-- **Uniqueness of the induced function.** A function on the mapping torus is the function
-induced by `g` exactly when it sends `[t, x]` to `g t x`. -/
+/-- *Uniqueness of the induced function.* A function on the mapping torus is the function
+induced by {lean}`g` exactly when it sends $`[t, x]` to $`g(t, x)`. -/
 theorem eq_lift_iff {f : SmoothMappingTorus φ → X} :
     f = lift φ g hg ↔ ∀ t x, f (mk φ t x) = g t x := by
   refine ⟨?_, fun h ↦ funext_mk φ fun t x ↦ by rw [h, lift_mk]⟩
@@ -104,8 +109,8 @@ theorem eq_lift_iff {f : SmoothMappingTorus φ → X} :
 
 variable [TopologicalSpace X]
 
-/-- **Continuity of an induced function.** The function `[t, x] ↦ g t x` on the mapping torus is
-continuous exactly when `(t, x) ↦ g t x` is continuous on `ℝ × M`. -/
+/-- *Continuity of an induced function.* The function $`[t, x] \mapsto g t x` on the mapping torus
+is continuous exactly when $`(t, x) \mapsto g t x` is continuous on $`\mathbb{R} \times M`. -/
 theorem continuous_lift_iff : Continuous (lift φ g hg) ↔ Continuous (uncurry g) := by
   rw [lift, continuous_orbitRelQuotientLift_iff]
   refine ⟨fun h ↦ ?_, fun h ↦ h.comp (continuous_ofProd_symm φ)⟩
@@ -117,9 +122,9 @@ variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] {E' : Type*}
   [NormedAddCommGroup E'] [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H']
   {J : ModelWithCorners ℝ E' H'} [ChartedSpace H' X]
 
-/-- **Smoothness of an induced function.** For `m ≤ n`, the function `[t, x] ↦ g t x` on the
-mapping torus is `C^m` exactly when `(t, x) ↦ g t x` is `C^m` on `ℝ × M`, since the quotient map
-is a surjective `C^n` local diffeomorphism. -/
+/-- *Smoothness of an induced function.* For $`m \le n`, the function $`[t, x] \mapsto g t x` on the
+mapping torus is $`C^m` exactly when $`(t, x) \mapsto g t x` is $`C^m` on $`\mathbb{R} \times M`,
+since the quotient map is a surjective $`C^n` local diffeomorphism. -/
 theorem contMDiff_lift_iff {m : ℕ∞ω} (hm : m ≤ n) :
     ContMDiff (𝓘(ℝ).prod I) J m (lift φ g hg) ↔ ContMDiff (𝓘(ℝ).prod I) J m (uncurry g) := by
   rw [← (isLocalDiffeomorph_uncurry_mk φ).contMDiff_comp_iff (uncurry_mk_surjective φ) hm,

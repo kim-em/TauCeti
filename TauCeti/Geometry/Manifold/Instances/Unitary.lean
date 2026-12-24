@@ -13,15 +13,18 @@ public import Mathlib.Geometry.Manifold.Immersion
 import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Topology.Algebra.Star.RealModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary group of a finite-dimensional real normed star algebra
 
-The unitary elements of a finite-dimensional real normed star algebra form a smooth real Lie
-group. Its topology is the subspace topology, and its atlas comes from the closed unitary
-subgroup of the ambient group of units. The inclusions into that group and into the ambient
-algebra are smooth embeddings, so smoothness of maps into `unitary R` can be checked after
-coercing to `R`, and any smooth action of `R` restricts to a smooth action of `unitary R`.
+The unitary elements of a finite-dimensional real normed star algebra form a smooth real Lie group.
+Its topology is the subspace topology, and its atlas comes from the closed unitary subgroup of the
+ambient group of units. The inclusions into that group and into the ambient algebra are smooth
+embeddings, so smoothness of maps into $`\operatorname{unitary}(R)` can be checked after coercing to
+$`R`, and any smooth action of $`R` restricts to a smooth action of $`\operatorname{unitary}(R)`.
 
 The model space is the Lie subalgebra of the unitary subgroup of the units. The structure is
 independent of any polar-factorization map. For matrices it provides the unitary manifold
@@ -29,31 +32,34 @@ factor of the smooth Cartan decomposition.
 
 ## Main declarations
 
-* `Unitary.model`: the real vector-space model inherited from the embedded subgroup.
-* `Unitary.instNormedAddCommGroupModel`, `Unitary.instNormedSpaceModel`: its inherited normed
-  real vector-space structure.
-* `Unitary.isLieGroupAtlas_instChartedSpace`: the chosen native atlas makes the unitary elements a
-  smooth Lie group with an immersive inclusion into the units (`TauCeti.Lie.IsLieGroupAtlas`).
-* `Unitary.instChartedSpace`, `Unitary.instIsManifold`, `Unitary.instLieGroup`: the native
-  smooth Lie-group structure on unitary elements.
-* `Unitary.contMDiff_toUnits`, `Unitary.isImmersion_toUnits`,
-  `Unitary.isSmoothEmbedding_toUnits`: the inclusion into the units.
-* `Unitary.contMDiff_val`, `Unitary.isImmersion_val`, `Unitary.isSmoothEmbedding_val`: the
-  inclusion into the ambient normed star algebra.
-* `Unitary.contMDiffWithinAt_iff`, `Unitary.contMDiffAt_iff`, `Unitary.contMDiffOn_iff`,
-  `Unitary.contMDiff_iff`: smoothness of maps into `unitary R` tested after coercion to `R`.
-* `Unitary.instContMDiffSMul`: restriction of a `C^n` action (`n ≤ ∞`) of `R` on a manifold to
-  `unitary R`.
-* `Unitary.finiteDimensional_model`, `Unitary.instCompleteSpaceModel`: the model space is
-  finite-dimensional, hence complete.
-* `Unitary.instNormedAddCommGroupGroupLieAlgebra`, `Unitary.instNormedSpaceGroupLieAlgebra`: the
-  normed real vector-space structure of the Lie algebra of `unitary R`, which is the model space.
-* `Unitary.tangentSpaceCastModel_mfderiv_val_mem_skewAdjoint`: the differential of the inclusion
-  into `R` at the identity takes values in the skew-adjoint elements.
+* {forward}`Unitary.model`: the real vector-space model inherited from the embedded subgroup.
+* {forward}`Unitary.instNormedAddCommGroupModel`, {forward}`Unitary.instNormedSpaceModel`: its
+  inherited normed real vector-space structure.
+* {forward}`Unitary.isLieGroupAtlas_instChartedSpace`: the chosen native atlas makes the unitary
+  elements a smooth Lie group with an immersive inclusion into the units
+  ({name}`TauCeti.Lie.IsLieGroupAtlas`).
+* {forward}`Unitary.instChartedSpace`, {forward}`Unitary.instIsManifold`,
+  {forward}`Unitary.instLieGroup`: the native smooth Lie-group structure on unitary elements.
+* {forward}`Unitary.contMDiff_toUnits`, {forward}`Unitary.isImmersion_toUnits`,
+  {forward}`Unitary.isSmoothEmbedding_toUnits`: the inclusion into the units.
+* {forward}`Unitary.contMDiff_val`, {forward}`Unitary.isImmersion_val`,
+  {forward}`Unitary.isSmoothEmbedding_val`: the inclusion into the ambient normed star algebra.
+* {forward}`Unitary.contMDiffWithinAt_iff`, {forward}`Unitary.contMDiffAt_iff`,
+  {forward}`Unitary.contMDiffOn_iff`, {forward}`Unitary.contMDiff_iff`: smoothness of maps into
+  $`\operatorname{unitary}(R)` tested after coercion to $`R`.
+* {forward}`Unitary.instContMDiffSMul`: restriction of a $`C^n` action ($`n \le \infty`) of $`R` on
+  a manifold to $`\operatorname{unitary}(R)`.
+* {forward}`Unitary.finiteDimensional_model`, {forward}`Unitary.instCompleteSpaceModel`: the model
+  space is finite-dimensional, hence complete.
+* {forward}`Unitary.instNormedAddCommGroupGroupLieAlgebra`,
+  {forward}`Unitary.instNormedSpaceGroupLieAlgebra`: the normed real vector-space structure of the
+  Lie algebra of $`\operatorname{unitary}(R)`, which is the model space.
+* {forward}`Unitary.tangentSpaceCastModel_mfderiv_val_mem_skewAdjoint`: the differential of the
+  inclusion into $`R` at the identity takes values in the skew-adjoint elements.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 20.12 (closed subgroups) and Proposition 7.11 (embedded Lie subgroups).
 -/
 
@@ -150,25 +156,26 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω} [ENat.LEInfty n] {f : M → unitary R} {s : Set M} {x : M}
 
-/-- A map into `unitary R` is `C^n` within a set at a point if and only if its coercion to `R` is.
-The `ENat.LEInfty n` hypothesis excludes real-analytic regularity `ω`, as the native unitary atlas
-is `C^∞`. -/
+/-- A map into {lean}`unitary R` is $`C^n` within a set at a point if and only if its coercion to
+{lean}`R` is. The {lean}`ENat.LEInfty n` hypothesis excludes real-analytic regularity $`\omega`, as
+the native unitary atlas is $`C^{\infty}`. -/
 theorem contMDiffWithinAt_iff :
     ContMDiffWithinAt I (model R) n f s x ↔
       ContMDiffWithinAt I 𝓘(ℝ, R) n (fun y ↦ (f y : R)) s x :=
   (isSmoothEmbedding_val.of_le ENat.LEInfty.out).contMDiffWithinAt_iff_comp
 
-/-- A map into `unitary R` is `C^n` at a point if and only if its coercion to `R` is. -/
+/-- A map into {lean}`unitary R` is $`C^n` at a point if and only if its coercion to {lean}`R` is.
+-/
 theorem contMDiffAt_iff :
     ContMDiffAt I (model R) n f x ↔ ContMDiffAt I 𝓘(ℝ, R) n (fun y ↦ (f y : R)) x :=
   (isSmoothEmbedding_val.of_le ENat.LEInfty.out).contMDiffAt_iff_comp
 
-/-- A map into `unitary R` is `C^n` on a set if and only if its coercion to `R` is. -/
+/-- A map into {lean}`unitary R` is $`C^n` on a set if and only if its coercion to {lean}`R` is. -/
 theorem contMDiffOn_iff :
     ContMDiffOn I (model R) n f s ↔ ContMDiffOn I 𝓘(ℝ, R) n (fun y ↦ (f y : R)) s :=
   (isSmoothEmbedding_val.of_le ENat.LEInfty.out).contMDiffOn_iff_comp
 
-/-- A map into `unitary R` is `C^n` if and only if its coercion to `R` is. -/
+/-- A map into {lean}`unitary R` is $`C^n` if and only if its coercion to {lean}`R` is. -/
 theorem contMDiff_iff :
     ContMDiff I (model R) n f ↔ ContMDiff I 𝓘(ℝ, R) n (fun y ↦ (f y : R)) :=
   (isSmoothEmbedding_val.of_le ENat.LEInfty.out).contMDiff_iff_comp
@@ -179,8 +186,8 @@ end SmoothnessIff
 instance instLieGroup : LieGroup (model R) ∞ (unitary R) :=
   (isLieGroupAtlas_instChartedSpace (R := R)).lieGroup
 
-/-- Any `C^n` action (`n ≤ ∞`) of the ambient algebra `R` on a manifold restricts to a `C^n` action
-of `unitary R`. -/
+/-- Any $`C^n` action ($`n \le \infty`) of the ambient algebra {lean}`R` on a manifold restricts to
+a $`C^n` action of {lean}`unitary R`. -/
 instance instContMDiffSMul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -212,9 +219,9 @@ model space. -/
 instance instNormedSpaceGroupLieAlgebra : NormedSpace ℝ (GroupLieAlgebra (model R) (unitary R)) :=
   instNormedSpaceModel
 
-/-- **The Lie algebra of the unitary group consists of skew-adjoint elements.** The differential
-at the identity of the inclusion `unitary R → R` takes values in `skewAdjoint R`: differentiating
-`star u * u = 1` at `u = 1` gives `star X + X = 0`. -/
+/-- *The Lie algebra of the unitary group consists of skew-adjoint elements.* The differential at
+the identity of the inclusion {lean}`unitary R → R` takes values in {lean}`skewAdjoint R`:
+differentiating {forward_lean}`star u * u = 1` at $`u = 1` gives {forward_lean}`star X + X = 0`. -/
 theorem tangentSpaceCastModel_mfderiv_val_mem_skewAdjoint
     (ξ : GroupLieAlgebra (model R) (unitary R)) :
     tangentSpaceCastModel 𝓘(ℝ, R) (1 : R) (mfderiv (model R) 𝓘(ℝ, R) Subtype.val 1 ξ) ∈

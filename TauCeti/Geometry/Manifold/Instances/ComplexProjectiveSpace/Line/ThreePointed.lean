@@ -10,71 +10,79 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Ma
 public import TauCeti.Geometry.Manifold.Projectivization.MarkedLine.Evaluation
 
 import TauCeti.LinearAlgebra.Projectivization.OnePoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Three-pointed stable maps in the line class are marked lines
 
-Let `u` be a genus-zero stable map to `CPⁿ⁺¹` in the line class `L`, with three marks: a map from
-the normalization of a marked nodal curve whose components `C i` are Riemann spheres, through
-biholomorphisms `e i : ℂℙ¹ ≃ C i`, and whose Serre graph is a tree, holomorphic on every component,
-of class `v_*[S²]` for a sphere `v` of Fubini–Study area `1`, every component on which it is
-constant carrying at least three special points. Suppose that the marks have pairwise distinct
-images, which is an open condition on the evaluation at the marks. This file proves that `u` is
-then the marked line of exactly one point of the space of three-pointed lines
-`TauCeti.markedLineSpace ℂ (n + 1)`, an open subset of `ℙ²ⁿ⁺³`
-(`TauCeti.ComplexProjectiveSpace.existsUnique_mem_markedLineSpace_of_normalizationClass_eq`):
+Let $`u` be a genus-zero stable map to $`\mathbb{CP}^{n+1}` in the line class $`L`, with three
+marks: a map from the normalization of a marked nodal curve whose components $`C_i` are Riemann
+spheres, through biholomorphisms $`e_i : \mathbb{CP}^1 \simeq C_i`, and whose Serre graph is a tree,
+holomorphic on every component, of class $`v_*[S^2]` for a sphere $`v` of Fubini–Study area $`1`,
+every component on which it is constant carrying at least three special points. Suppose that the
+marks have pairwise distinct images, which is an open condition on the evaluation at the marks. This
+file proves that $`u` is then the marked line of exactly one point of the space of three-pointed
+lines {forward_lean}`TauCeti.markedLineSpace ℂ (n + 1)`, an open subset of $`\mathbb{P}^{2n+3}`
+({forward}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_markedLineSpace_of_normalizationClass_eq`):
 
-* the curve has a single component `i₀` and no node
-  (`TauCeti.ComplexProjectiveSpace.exists_forall_eq_and_isEmpty_of_normalizationClass_eq`);
-* there are a point `[A]` of `TauCeti.markedLineSpace ℂ (n + 1)`, the homogeneous coordinates of an
-  injective linear map `A : ℂ² → ℂⁿ⁺²` (`TauCeti.markedLineCoords`), and a Möbius transformation
-  `g` carrying `0`, `1`, `∞` to the marks, read on the Riemann sphere through `e i₀`, after which
-  `u` is the map `[x] ↦ [A x]`;
-* the point `[A]` is unique: the evaluation of marked lines at their marked points is injective on
-  the space of marked lines (`TauCeti.injOn_markedLineEval`), and it sends `[A]` to the images of
-  the marks of `u` (`TauCeti.ComplexProjectiveSpace.markedLineEval_eq_of_forall_eq_map`).
+* the curve has a single component $`i_0` and no node
+  ({name}`TauCeti.ComplexProjectiveSpace.exists_forall_eq_and_isEmpty_of_normalizationClass_eq`);
+* there are a point $`[A]` of {forward_lean}`TauCeti.markedLineSpace ℂ (n + 1)`, the homogeneous
+  coordinates of an injective linear map $`A : \mathbb{C}^2 \to \mathbb{C}^{n+2}`
+  ({name}`TauCeti.markedLineCoords`), and a Möbius transformation $`g` carrying $`0`, $`1`,
+  $`\infty` to the marks, read on the Riemann sphere through $`e i_0`, after which $`u` is the map
+  $`[x] \mapsto [A x]`;
+* the point $`[A]` is unique: the evaluation of marked lines at their marked points is injective on
+  the space of marked lines ({name}`TauCeti.injOn_markedLineEval`), and it sends $`[A]` to the
+  images of the marks of $`u`
+  ({forward}`TauCeti.ComplexProjectiveSpace.markedLineEval_eq_of_forall_eq_map`).
 
 The existence part is the description of genus-zero maps in the line class: exactly one component
 is not contracted, and on it the map is a line, reparametrized by the Möbius transformation
-carrying `0`, `1`, `∞` to the marks
-(`TauCeti.ComplexProjectiveSpace.exists_eq_map_and_point_eq_of_normalizationClass_eq`). Its
-homogeneous coordinates `A` are a point of the space of marked lines, determined up to a nonzero
-scalar, which does not change the map `[x] ↦ [A x]`.
+carrying $`0`, $`1`, $`\infty` to the marks
+({name}`TauCeti.ComplexProjectiveSpace.exists_eq_map_and_point_eq_of_normalizationClass_eq`). Its
+homogeneous coordinates $`A` are a point of the space of marked lines, determined up to a nonzero
+scalar, which does not change the map $`[x] \mapsto [A x]`.
 
-So every three-pointed genus-zero stable map in the class `L` with marks of distinct images
+So every three-pointed genus-zero stable map in the class $`L` with marks of distinct images
 determines a unique point of the space of marked lines, and the evaluation of the stable map at its
-marks is the evaluation `TauCeti.markedLineEval` at that point, the map whose transversality to
-`H × {p} × {q}` is `TauCeti.range_mfderiv_markedLineEval_sup_eq_top`.
+marks is the evaluation {name}`TauCeti.markedLineEval` at that point, the map whose transversality
+to $`H \times \{p\} \times \{q\}` is {name}`TauCeti.range_mfderiv_markedLineEval_sup_eq_top`.
 
-Conversely, every point `[A]` of the space of marked lines comes from such a stable map: the line
-`[x] ↦ [A x]` (`TauCeti.ComplexProjectiveSpace.line`) on the Riemann sphere with a single component
-and no node, marked at `0`, `1` and `∞`, is holomorphic, in the class of any line, nonconstant, and
-separates its marks, and `[A]` is the point attached to it, with the Möbius transformation `1`
-(`TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_markedLineEval_eq`). So the
-assignment of a point of the space of marked lines to each such stable map is onto. In
-particular, for a hyperplane `H` and two points `p ≠ q` off `H`, the marked line through `p` and `q`
-is such a stable map sending its marks into `H`, to `p` and to `q`
-(`TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_mem_and_eq_and_eq`), and by
-`TauCeti.ComplexProjectiveSpace.exists_eq_map_markedLine_of_normalizationClass_eq` every such stable
-map is this marked line, up to a Möbius reparametrization of its single component. The
+Conversely, every point $`[A]` of the space of marked lines comes from such a stable map: the line
+$`[x] \mapsto [A x]` ({name}`TauCeti.ComplexProjectiveSpace.line`) on the Riemann sphere with a
+single component and no node, marked at $`0`, $`1` and $`\infty`, is holomorphic, in the class of
+any line, nonconstant, and separates its marks, and $`[A]` is the point attached to it, with the
+Möbius transformation $`1`
+({forward}`TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_markedLineEval_eq`). So
+the assignment of a point of the space of marked lines to each such stable map is onto. In
+particular, for a hyperplane $`H` and two points $`p \ne q` off $`H`, the marked line through $`p`
+and $`q` is such a stable map sending its marks into $`H`, to $`p` and to $`q`
+({forward}`TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_mem_and_eq_and_eq`), and
+by {name}`TauCeti.ComplexProjectiveSpace.exists_eq_map_markedLine_of_normalizationClass_eq` every
+such stable map is this marked line, up to a Möbius reparametrization of its single component. The
 compactification by the stable maps with contracted components is not treated here.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.markedLineEval_eq_of_forall_eq_map`: a marked line which is a
-  reparametrization of a component of `u` is sent by the evaluation to the images of the marks.
-* `TauCeti.ComplexProjectiveSpace.existsUnique_mem_markedLineSpace_of_normalizationClass_eq`: a
-  three-pointed stable map in the line class whose marks have distinct images is the marked line
+* {forward}`TauCeti.ComplexProjectiveSpace.markedLineEval_eq_of_forall_eq_map`: a marked line which
+  is a reparametrization of a component of $`u` is sent by the evaluation to the images of the
+  marks.
+* {forward}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_markedLineSpace_of_normalizationClass_eq`:
+  a three-pointed stable map in the line class whose marks have distinct images is the marked line
   of exactly one point of the space of marked lines.
-* `TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_markedLineEval_eq`: every point
-  of the space of marked lines is the marked line of a three-pointed stable map in the line class.
-* `TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_mem_and_eq_and_eq`: the marked
-  line through two points off a hyperplane is a three-pointed stable map in the line class through
-  the hyperplane and the two points.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_markedLineEval_eq`:
+  every point of the space of marked lines is the marked line of a three-pointed stable map in the
+  line class.
+* {forward}`TauCeti.ComplexProjectiveSpace.exists_normalizationClass_eq_and_mem_and_eq_and_eq`: the
+  marked line through two points off a hyperplane is a three-pointed stable map in the line class
+  through the hyperplane and the two points.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2 (1997), 45–96, §10 (the moduli
   space of three-pointed lines of projective space and its evaluation map).
 -/
@@ -105,10 +113,11 @@ variable {n : ℕ} {ι : Type} {Flag : Type*} {C : ι → Type} [∀ i, Topologi
 
 omit [∀ i, T2Space (C i)] [∀ i, IsManifold 𝓘(ℂ, ℂ) 1 (C i)] [∀ i, CompactSpace (C i)] [Finite ι]
   [NeZero k] in
-/-- **The evaluation of a marked line read on a component.** Let `[A]` be a point of the space of
-marked lines of `CPⁿ⁺¹` and `g` a Möbius transformation such that `u ∘ e i₀ ∘ g` is the map
-`[x] ↦ [A x]` and the marks are `g • 0`, `g • 1` and `g • ∞` on the component `i₀`. Then the
-evaluation of marked lines sends `[A]` to the images of the three marks. -/
+/-- *The evaluation of a marked line read on a component.* Let $`[A]` be a point of the space of
+marked lines of $`\mathbb{CP}^{n+1}` and {lean}`g` a Möbius transformation such that
+$`u \circ e i_0 \circ g` is the map $`[x] \mapsto [A x]` and the marks are $`g \cdot 0`,
+$`g \cdot 1` and $`g \cdot \infty` on the component {lean}`i₀`. Then the evaluation of marked lines
+sends $`[A]` to the images of the three marks. -/
 theorem markedLineEval_eq_of_forall_eq_map {x : ℙ ℂ (Fin (2 * (n + 1) + 1 + 1) → ℂ)}
     (hx : x ∈ markedLineSpace ℂ (n + 1)) {m : Marking d (Fin 3)} {i₀ : ι} {g : GL (Fin 2) ℂ}
     (hline : ∀ z, homeomorphProjectivization (n + 1) (u ⟨i₀, e i₀ (g • z)⟩) =
@@ -128,18 +137,19 @@ theorem markedLineEval_eq_of_forall_eq_map {x : ℙ ℂ (Fin (2 * (n + 1) + 1 + 
     OnePoint.equivProjectivization_apply_infinity_eq_mk_single]
 
 include e hu hv h hT in
-/-- **Three-pointed stable maps in the line class are marked lines.** Let `u` be a genus-zero
-stable map to `CPⁿ⁺¹` with three marks, in the class `v_*[S²]` of a sphere `v` of Fubini–Study
-area `1`: its components are Riemann spheres, through biholomorphisms `e i`, its Serre graph is a
-tree, it is holomorphic on every component, and every component on which it is constant carries at
-least three special points. If the marks of `u` have pairwise distinct images, then there is
-exactly one point `[A]` of the space of marked lines `TauCeti.markedLineSpace ℂ (n + 1)` such that,
-for a component `i₀` and a Möbius transformation `g` carrying `0`, `1`, `∞` to the marks, read on
-the Riemann sphere through `e i₀`, `u ∘ e i₀ ∘ g` is the map `[x] ↦ [A x]`. The curve then has the
-single component `i₀` and no node
-(`TauCeti.ComplexProjectiveSpace.exists_forall_eq_and_isEmpty_of_normalizationClass_eq`), and the
-evaluation of marked lines sends `[A]` to the images of the marks
-(`TauCeti.ComplexProjectiveSpace.markedLineEval_eq_of_forall_eq_map`). -/
+/-- *Three-pointed stable maps in the line class are marked lines.* Let {lean}`u` be a genus-zero
+stable map to $`\mathbb{CP}^{n+1}` with three marks, in the class $`v_*[S^2]` of a sphere {lean}`v`
+of Fubini–Study area $`1`: its components are Riemann spheres, through biholomorphisms $`e_i`, its
+Serre graph is a tree, it is holomorphic on every component, and every component on which it is
+constant carries at least three special points. If the marks of {lean}`u` have pairwise distinct
+images, then there is exactly one point $`[A]` of the space of marked lines
+{lean}`TauCeti.markedLineSpace ℂ (n + 1)` such that, for a component $`i_0` and a Möbius
+transformation $`g` carrying $`0`, $`1`, $`\infty` to the marks, read on the Riemann sphere through
+$`e i_0`, $`u \circ e i_0 \circ g` is the map $`[x] \mapsto [A x]`. The curve then has the single
+component $`i_0` and no node
+({name}`TauCeti.ComplexProjectiveSpace.exists_forall_eq_and_isEmpty_of_normalizationClass_eq`), and
+the evaluation of marked lines sends $`[A]` to the images of the marks
+({name}`TauCeti.ComplexProjectiveSpace.markedLineEval_eq_of_forall_eq_map`). -/
 theorem existsUnique_mem_markedLineSpace_of_normalizationClass_eq {m : Marking d (Fin 3)}
     (hstab : ∀ i, (∀ z z' : C i, u ⟨i, z⟩ = u ⟨i, z'⟩) → 2 < (m.specialPoints i).encard)
     (hm : Injective (u ∘ m.point)) :
@@ -187,8 +197,8 @@ section MarkedLine
 
 variable {A B : (Fin 2 → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ}
 
-/-- The Riemann sphere, as a nodal curve with a single component and no node, marked at `0`, `1`
-and `∞`. -/
+/-- The Riemann sphere, as a nodal curve with a single component and no node, marked at $`0`, $`1`
+and $`\infty`. -/
 private def riemannSphereMarking : Marking (default : FlagPairData Unit Empty fun _ ↦ OnePoint ℂ)
     (Fin 3) where
   point := ![⟨(), (0 : ℂ)⟩, ⟨(), (1 : ℂ)⟩, ⟨(), OnePoint.infty⟩]
@@ -197,8 +207,8 @@ private def riemannSphereMarking : Marking (default : FlagPairData Unit Empty fu
     fin_cases l <;> fin_cases l' <;> simp_all
   point_notMem_flagPointSet _ := by simp
 
-/-- The line of `A` on the Riemann sphere with one component has the class of the line of any
-`B`. -/
+/-- The line of {lean}`A` on the Riemann sphere with one component has the class of the line of any
+{lean}`B`. -/
 private theorem normalizationClass_sigma_line (hA : Injective A) (hB : Injective B) :
     normalizationClass (ContinuousMap.sigma fun _ : Unit ↦ line A hA) =
       (complexHomologicalOrientation (OnePoint ℂ)).mapFundamentalClass Complex.finrank_real_complex
@@ -207,15 +217,17 @@ private theorem normalizationClass_sigma_line (hA : Injective A) (hB : Injective
     hA hB (homeomorphProjectivization_line hA) (fun j hj ↦ absurd (Subsingleton.elim j ()) hj)
     (homeomorphProjectivization_line hB)
 
-/-- **Every marked line is a three-pointed stable map in the line class.** Let `[A]` be a point of
-the space of marked lines `TauCeti.markedLineSpace ℂ (n + 1)`. Then the line `[x] ↦ [A x]`, on the
-Riemann sphere with a single component and no node, marked at `0`, `1` and `∞`, is a genus-zero
-stable map to `CPⁿ⁺¹` in the class of any line `B`: it is holomorphic, its class is that of the line
-of `B`, its Serre graph is a tree, it satisfies the stability condition (it is constant on no
-component), and its marks have pairwise distinct images. The evaluation of marked lines sends
-`[A]` to the images of the marks. This is the converse of
-`TauCeti.ComplexProjectiveSpace.existsUnique_mem_markedLineSpace_of_normalizationClass_eq`: `[A]` is
-the point which that theorem attaches to this stable map, with the Möbius transformation `1`. -/
+/-- *Every marked line is a three-pointed stable map in the line class.* Let $`[A]` be a point of
+the space of marked lines {lean}`TauCeti.markedLineSpace ℂ (n + 1)`. Then the line
+$`[x] \mapsto [A x]`, on the Riemann sphere with a single component and no node, marked at $`0`,
+$`1` and $`\infty`, is a genus-zero stable map to $`\mathbb{CP}^{n+1}` in the class of any line
+{lean}`B`: it is holomorphic, its class is that of the line of {lean}`B`, its Serre graph is a tree,
+it satisfies the stability condition (it is constant on no component), and its marks have pairwise
+distinct images. The evaluation of marked lines sends $`[A]` to the images of the marks. This is the
+converse of
+{name}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_markedLineSpace_of_normalizationClass_eq`:
+$`[A]` is the point which that theorem attaches to this stable map, with the Möbius transformation
+$`1`. -/
 theorem exists_normalizationClass_eq_and_markedLineEval_eq
     {x : ℙ ℂ (Fin (2 * (n + 1) + 1 + 1) → ℂ)} (hx : x ∈ markedLineSpace ℂ (n + 1))
     (hB : Injective B) :
@@ -259,13 +271,15 @@ theorem exists_normalizationClass_eq_and_markedLineEval_eq
     (by simp [riemannSphereMarking]) (by simp [riemannSphereMarking])
     (by simp [riemannSphereMarking])
 
-/-- **A stable map in the line class through a hyperplane and two points.** Let `H = ℙ(ker φ)` be a
-hyperplane of `CPⁿ⁺¹` and `p ≠ q` two points off `H`. Then the line through `p` and `q`, on the
-Riemann sphere with a single component and no node, marked at its point on `H`, at `p` and at `q`,
-is a genus-zero stable map in the class of any line `B` which sends its three marks into `H`, to `p`
-and to `q`. This is the existence counterpart of
-`TauCeti.ComplexProjectiveSpace.exists_eq_map_markedLine_of_normalizationClass_eq`, by which every
-such stable map is this marked line, up to a Möbius reparametrization of its single component. -/
+/-- *A stable map in the line class through a hyperplane and two points.* Let
+$`H = \mathbb{P}(\ker \varphi)` be a hyperplane of $`\mathbb{CP}^{n+1}` and $`p \ne q` two points
+off $`H`. Then the line through {lean}`p` and {lean}`q`, on the Riemann sphere with a single
+component and no node, marked at its point on $`H`, at {lean}`p` and at {lean}`q`, is a genus-zero
+stable map in the class of any line {lean}`B` which sends its three marks into $`H`, to {lean}`p`
+and to {lean}`q`. This is the existence counterpart of
+{name}`TauCeti.ComplexProjectiveSpace.exists_eq_map_markedLine_of_normalizationClass_eq`, by which
+every such stable map is this marked line, up to a Möbius reparametrization of its single component.
+-/
 theorem exists_normalizationClass_eq_and_mem_and_eq_and_eq
     {φ : Module.Dual ℂ (Fin (n + 2) → ℂ)} {p q : ℙ ℂ (Fin (n + 2) → ℂ)} (hpq : p ≠ q)
     (hp : p ∉ (LinearMap.ker φ).projectivization) (hq : q ∉ (LinearMap.ker φ).projectivization)

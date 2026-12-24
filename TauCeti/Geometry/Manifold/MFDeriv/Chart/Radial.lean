@@ -12,6 +12,9 @@ public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.Tactic
 import TauCeti.Geometry.Manifold.MFDeriv.IsInvertible
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial scalar functions in manifold charts
@@ -22,15 +25,16 @@ to local defining functions for coordinate balls without any choice of Riemannia
 
 ## Main results
 
-* `TauCeti.Manifold.contMDiffOn_chart_radial`: smoothness of a radial chart function.
-* `TauCeti.Manifold.mvfderiv_chart_radial_ne_zero`: its differential is nonzero off the center.
-* `TauCeti.Manifold.mvfderiv_norm_toEuclidean_extChartAt_sub_sq_ne_zero`: the same for the
-  squared Euclidean distance read through `toEuclidean`, on a manifold with any
+* {forward}`TauCeti.Manifold.contMDiffOn_chart_radial`: smoothness of a radial chart function.
+* {forward}`TauCeti.Manifold.mvfderiv_chart_radial_ne_zero`: its differential is nonzero off the
+  center.
+* {forward}`TauCeti.Manifold.mvfderiv_norm_toEuclidean_extChartAt_sub_sq_ne_zero`: the same for the
+  squared Euclidean distance read through {name}`toEuclidean`, on a manifold with any
   finite-dimensional model.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Corollary 4.14.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Corollary 4.14.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -110,8 +114,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I 1 M]
 
-/-- The squared distance to `a`, read in a chart through `toEuclidean`, has nonzero differential
-at every point of the chart source where it does not vanish. -/
+/-- The squared distance to {lean}`a`, read in a chart through {name}`toEuclidean`, has nonzero
+differential at every point of the chart source where it does not vanish. -/
 theorem mvfderiv_norm_toEuclidean_extChartAt_sub_sq_ne_zero (p : M) {x : M}
     (hx : x ∈ (extChartAt I p).source) {a : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))}
     (hne : toEuclidean (extChartAt I p x) ≠ a) :

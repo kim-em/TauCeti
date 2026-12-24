@@ -8,41 +8,46 @@ module
 public import Mathlib.Geometry.Manifold.IntegralCurve.UniformTime
 public import TauCeti.Analysis.ODE.UniformTime
 public import TauCeti.Geometry.Manifold.IntegralCurve.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an integral curve past a finite endpoint
 
 Mathlib's integral-curve API produces a local integral curve through a point and shows that two
 integral curves on a common open interval agree. It says nothing about what happens at a finite
-endpoint of the interval of definition. This file supplies the missing extension criterion:
-an integral curve on `Ioo a b` with `b < ∞` extends past `b` as soon as it accumulates at a point
-of the manifold as `t → b⁻`. Equivalently, a curve that cannot be extended must eventually leave
-every compact set.
+endpoint of the interval of definition. This file supplies the missing extension criterion: an
+integral curve on $`(a, b)` with $`b < \infty` extends past $`b` as soon as it accumulates at a
+point of the manifold as $`t \to b^-`. Equivalently, a curve that cannot be extended must eventually
+leave every compact set.
 
-The proof needs a *uniform* time of existence: the same `ε > 0` must work for every initial point
-in a neighbourhood of the accumulation point `y`, so that a time `t₁ < b` with `b - t₁ < ε` and
-`γ t₁` near `y` produces a solution defined past `b`. Uniqueness on the overlap then glues it to
-`γ`. The uniform time comes from
-`ContDiffAt.exists_forall_mem_ball_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem`,
-read through the extended chart at `y`.
+The proof needs a _uniform_ time of existence: the same $`\varepsilon > 0` must work for every
+initial point in a neighbourhood of the accumulation point $`y`, so that a time $`t_1 < b` with
+$`b - t_1 < \varepsilon` and $`\gamma t_1` near $`y` produces a solution defined past $`b`.
+Uniqueness on the overlap then glues it to $`\gamma`. The uniform time comes from
+{name}`ContDiffAt.exists_forall_mem_ball_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem`, read through
+the extended chart at $`y`.
 
 ## Main results
 
-* `exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo`: a uniform time of existence for the
-  integral curves of a `C^1` vector field near a point, and
-  `exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo_of_isInteriorPoint` its form near an
-  interior point of a manifold with boundary, whose curves stay in the interior.
-* `IsMIntegralCurveOn.exists_gt_isMIntegralCurveOn_Ioo`: the extension criterion at a finite right
-  endpoint, and `IsMIntegralCurveOn.exists_lt_isMIntegralCurveOn_Ioo` at a finite left endpoint.
-* `IsMIntegralCurveOn.exists_gt_isMIntegralCurveOn_Ioo_of_tendsto` and
-  `IsMIntegralCurveOn.exists_lt_isMIntegralCurveOn_Ioo_of_tendsto`: their sequential forms.
-* `IsMIntegralCurveOn.eventually_notMem_nhdsLT` and
-  `IsMIntegralCurveOn.eventually_notMem_nhdsGT`: a nonextendable integral curve eventually leaves
-  every compact set.
+* {forward}`exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo`: a uniform time of existence for
+  the integral curves of a $`C^1` vector field near a point, and
+  {forward}`exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo_of_isInteriorPoint` its form near
+  an interior point of a manifold with boundary, whose curves stay in the interior.
+* {forward}`IsMIntegralCurveOn.exists_gt_isMIntegralCurveOn_Ioo`: the extension criterion at a
+  finite right endpoint, and {forward}`IsMIntegralCurveOn.exists_lt_isMIntegralCurveOn_Ioo` at a
+  finite left endpoint.
+* {forward}`IsMIntegralCurveOn.exists_gt_isMIntegralCurveOn_Ioo_of_tendsto` and
+  {forward}`IsMIntegralCurveOn.exists_lt_isMIntegralCurveOn_Ioo_of_tendsto`: their sequential forms.
+* {forward}`IsMIntegralCurveOn.eventually_notMem_nhdsLT` and
+  {forward}`IsMIntegralCurveOn.eventually_notMem_nhdsGT`: a nonextendable integral curve eventually
+  leaves every compact set.
 
 ## References
 
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012], Chapter 9.
+* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.],
+  Chapter 9.
 -/
 
 public section
@@ -55,10 +60,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {v : (x : M) → TangentSpace I x} {γ : ℝ → M} {a b : ℝ} {y : M}
 
-/-- **A uniform time of existence near an interior point** for the integral curves of a `C^1`
-vector field: there is a neighbourhood `w` of the interior point `x₀` and a single `ε > 0` such
-that, at any prescribed initial time `t₀`, every point of `w` is the value at `t₀` of an integral
-curve defined on all of `Ioo (t₀ - ε) (t₀ + ε)` and lying in the interior of `M` there.
+/-- *A uniform time of existence near an interior point* for the integral curves of a $`C^1` vector
+field: there is a neighbourhood $`w` of the interior point {lean}`x₀` and a single
+$`\varepsilon > 0` such that, at any prescribed initial time $`t_0`, every point of $`w` is the
+value at $`t_0` of an integral curve defined on all of $`(t_0 - \varepsilon, t_0 + \varepsilon)` and
+lying in the interior of {lean}`M` there.
 
 The manifold may have boundary; only the initial points are required to be near an interior
 point. -/
@@ -96,14 +102,15 @@ theorem exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo_of_isInteriorPoint 
     -- `extChartAt I x₀` is by definition the extension `(chartAt H x₀).extend I`.
     exact (I.isInteriorPoint_iff_of_mem_atlas one_ne_zero (chart_mem_atlas H x₀) hsrc).2 hmem
 
-/-- **A uniform time of existence** for the integral curves of a `C^1` vector field: there is a
-neighbourhood `w` of `x₀` and a single `ε > 0` such that, at any prescribed initial time `t₀`,
-every point of `w` is the value at `t₀` of an integral curve defined on all of
-`Ioo (t₀ - ε) (t₀ + ε)`.
+/-- *A uniform time of existence* for the integral curves of a $`C^1` vector field: there is a
+neighbourhood $`w` of {lean}`x₀` and a single $`\varepsilon > 0` such that, at any prescribed
+initial time $`t_0`, every point of $`w` is the value at $`t_0` of an integral curve defined on all
+of $`(t_0 - \varepsilon, t_0 + \varepsilon)`.
 
-Mathlib's `exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless` gives an interval of existence
-that depends on the initial point; the content here is that it can be chosen uniformly. The field
-is autonomous, so the initial time is immaterial and `ε` is uniform in it too. -/
+Mathlib's {name}`exists_isMIntegralCurveAt_of_contMDiffAt_boundaryless` gives an interval of
+existence that depends on the initial point; the content here is that it can be chosen uniformly.
+The field is autonomous, so the initial time is immaterial and $`\varepsilon` is uniform in it too.
+-/
 theorem exists_mem_nhds_forall_exists_isMIntegralCurveOn_Ioo [CompleteSpace E] [IsManifold I 1 M]
     [BoundarylessManifold I M] {x₀ : M}
     (hv : CMDiffAt 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)) x₀) :
@@ -118,12 +125,12 @@ namespace IsMIntegralCurveOn
 
 variable [CompleteSpace E] [IsManifold I 1 M] [BoundarylessManifold I M] [T2Space M]
 
-/-- **The finite-endpoint extension criterion.** An integral curve on `Ioo a b` which accumulates
-at a point `y` of the manifold as `t → b⁻` extends to an integral curve on a strictly longer
-interval `Ioo a c`.
+/-- *The finite-endpoint extension criterion.* An integral curve on {lean}`Ioo a b` which
+accumulates at a point {lean}`y` of the manifold as $`t \to b^-` extends to an integral curve on a
+strictly longer interval $`(a, c)`.
 
-The hypothesis is a cluster point rather than a limit: it suffices that `γ t` be arbitrarily close
-to `y` at times arbitrarily close to `b`. -/
+The hypothesis is a cluster point rather than a limit: it suffices that $`\gamma t` be arbitrarily
+close to {lean}`y` at times arbitrarily close to {lean}`b`. -/
 theorem exists_gt_isMIntegralCurveOn_Ioo
     (hγ : IsMIntegralCurveOn γ v (Ioo a b)) (hab : a < b)
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -148,8 +155,8 @@ theorem exists_gt_isMIntegralCurveOn_Ioo
     ⟨⟨ht₁a, ht₁b⟩, ⟨by linarith, by linarith⟩⟩ hβ0.symm).mono
       (Ioo_subset_Ioo_union_Ioo le_rfl (by linarith) le_rfl)
 
-/-- **The finite-endpoint extension criterion**, sequential form. If `u n → b`, the sequence
-is eventually below `b`, and `γ (u n) → y`, then `γ` extends past `b`. -/
+/-- *The finite-endpoint extension criterion*, sequential form. If $`u n \to b`, the sequence
+is eventually below {lean}`b`, and $`\gamma(u(n)) \to y`, then {lean}`γ` extends past {lean}`b`. -/
 theorem exists_gt_isMIntegralCurveOn_Ioo_of_tendsto
     (hγ : IsMIntegralCurveOn γ v (Ioo a b)) (hab : a < b)
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -159,8 +166,8 @@ theorem exists_gt_isMIntegralCurveOn_Ioo_of_tendsto
   refine hγ.exists_gt_isMIntegralCurveOn_Ioo hab hv (ClusterPt.mono hy.mapClusterPt ?_)
   exact map_mono (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within u hub hu)
 
-/-- **The escape lemma.** An integral curve on `Ioo a b` that admits no extension past its finite
-right endpoint eventually leaves every compact set as `t → b⁻`. -/
+/-- *The escape lemma.* An integral curve on {lean}`Ioo a b` that admits no extension past its
+finite right endpoint eventually leaves every compact set as $`t \to b^-`. -/
 theorem eventually_notMem_nhdsLT
     (hγ : IsMIntegralCurveOn γ v (Ioo a b)) (hab : a < b)
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -174,9 +181,9 @@ theorem eventually_notMem_nhdsLT
   obtain ⟨c, hc, δ, hδ, hδeq⟩ := hγ.exists_gt_isMIntegralCurveOn_Ioo hab hv hz
   exact hmax c hc δ hδ hδeq
 
-/-- **The finite-endpoint extension criterion at the left endpoint.** An integral curve on
-`Ioo a b` which accumulates at a point `y` of the manifold as `t → a⁺` extends to an integral
-curve on a strictly longer interval `Ioo c b`. -/
+/-- *The finite-endpoint extension criterion at the left endpoint.* An integral curve on
+{lean}`Ioo a b` which accumulates at a point {lean}`y` of the manifold as $`t \to a^+` extends to an
+integral curve on a strictly longer interval $`(c, b)`. -/
 theorem exists_lt_isMIntegralCurveOn_Ioo
     (hγ : IsMIntegralCurveOn γ v (Ioo a b)) (hab : a < b)
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -198,8 +205,9 @@ theorem exists_lt_isMIntegralCurveOn_Ioo
     ⟨⟨ht₁a, ht₁b⟩, ⟨by linarith, by linarith⟩⟩ hβ0.symm).mono
       (union_comm _ _ ▸ Ioo_subset_Ioo_union_Ioo le_rfl (by linarith) le_rfl)
 
-/-- **The finite-endpoint extension criterion at the left endpoint**, sequential form. If
-`u n → a`, the sequence is eventually above `a`, and `γ (u n) → y`, then `γ` extends before `a`. -/
+/-- *The finite-endpoint extension criterion at the left endpoint*, sequential form. If
+$`u n \to a`, the sequence is eventually above {lean}`a`, and $`\gamma(u(n)) \to y`, then {lean}`γ`
+extends before {lean}`a`. -/
 theorem exists_lt_isMIntegralCurveOn_Ioo_of_tendsto
     (hγ : IsMIntegralCurveOn γ v (Ioo a b)) (hab : a < b)
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))
@@ -209,8 +217,8 @@ theorem exists_lt_isMIntegralCurveOn_Ioo_of_tendsto
   refine hγ.exists_lt_isMIntegralCurveOn_Ioo hab hv (ClusterPt.mono hy.mapClusterPt ?_)
   exact map_mono (tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within u hub hu)
 
-/-- **The escape lemma at the left endpoint.** An integral curve on `Ioo a b` that admits no
-extension before its finite left endpoint eventually leaves every compact set as `t → a⁺`. -/
+/-- *The escape lemma at the left endpoint.* An integral curve on {lean}`Ioo a b` that admits no
+extension before its finite left endpoint eventually leaves every compact set as $`t \to a^+`. -/
 theorem eventually_notMem_nhdsGT
     (hγ : IsMIntegralCurveOn γ v (Ioo a b)) (hab : a < b)
     (hv : CMDiff 1 (fun x ↦ (⟨x, v x⟩ : TangentBundle I M)))

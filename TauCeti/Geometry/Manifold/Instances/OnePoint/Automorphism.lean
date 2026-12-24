@@ -11,42 +11,48 @@ public import TauCeti.Topology.Compactification.OnePoint.MultipleTransitivity
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.RemovableSingularity
 import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Biholomorphisms of the Riemann sphere are Möbius transformations
 
-Every biholomorphism `f` of the Riemann sphere `OnePoint ℂ` is a Möbius transformation
-`x ↦ g • x` with `g ∈ GL(2, ℂ)` (`Diffeomorph.exists_coe_eq_smul`). Here a biholomorphism is a
-`C^n` diffeomorphism over `ℂ` for some order `n ≠ 0`, so every such diffeomorphism is
-holomorphic.
+Every biholomorphism $`f` of the Riemann sphere {lean}`OnePoint ℂ` is a Möbius transformation
+$`x \mapsto g \cdot x` with $`g \in \operatorname{GL}(2, \mathbb{C})`
+({forward}`Diffeomorph.exists_coe_eq_smul`). Here a biholomorphism is a $`C^n` diffeomorphism over
+$`\mathbb{C}` for some order $`n \ne 0`, so every such diffeomorphism is holomorphic.
 
 Consequently, on a manifold biholomorphic to the Riemann sphere, the biholomorphisms fixing three
-distinct points form the trivial group (`Diffeomorph.fixingSubgroup_eq_bot_of_two_lt_encard`).
-Together with `Diffeomorph.infinite_fixingSubgroup_of_encard_le_two`, the biholomorphisms fixing a
-set `s` are finite exactly when `s` has at least three points
-(`Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`). This is the stability criterion
-`2 g - 2 + n > 0` for a component of genus zero of a marked nodal curve. Equivalently, a
-manifold biholomorphic to the Riemann sphere has exactly one biholomorphism to it sending three
-given distinct points to `0`, `1` and `∞` (`Diffeomorph.existsUnique_apply_eq_zero_one_infty`).
+distinct points form the trivial group
+({forward}`Diffeomorph.fixingSubgroup_eq_bot_of_two_lt_encard`). Together with
+{name}`Diffeomorph.infinite_fixingSubgroup_of_encard_le_two`, the biholomorphisms fixing a set $`s`
+are finite exactly when $`s` has at least three points
+({forward}`Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`). This is the stability criterion
+$`2g - 2 + n > 0` for a component of genus zero of a marked nodal curve. Equivalently, a manifold
+biholomorphic to the Riemann sphere has exactly one biholomorphism to it sending three given
+distinct points to $`0`, $`1` and $`\infty`
+({forward}`Diffeomorph.existsUnique_apply_eq_zero_one_infty`).
 
 ## Main results
 
-* `Diffeomorph.exists_apply_coe_eq_mul_add`: a biholomorphism of the Riemann sphere fixing `∞` is
-  `z ↦ a * z + b` on `ℂ`, with `a ≠ 0`.
-* `Diffeomorph.eq_refl_of_apply_zero_one_infty_eq_self`: a biholomorphism of the Riemann sphere
-  fixing `0`, `1` and `∞` is the identity.
-* `Diffeomorph.exists_coe_eq_smul`: every biholomorphism of the Riemann sphere is a Möbius
+* {forward}`Diffeomorph.exists_apply_coe_eq_mul_add`: a biholomorphism of the Riemann sphere fixing
+  $`\infty` is $`z \mapsto a \cdot z + b` on $`\mathbb{C}`, with $`a \ne 0`.
+* {forward}`Diffeomorph.eq_refl_of_apply_zero_one_infty_eq_self`: a biholomorphism of the Riemann
+  sphere fixing $`0`, $`1` and $`\infty` is the identity.
+* {forward}`Diffeomorph.exists_coe_eq_smul`: every biholomorphism of the Riemann sphere is a Möbius
   transformation.
-* `Diffeomorph.fixingSubgroup_eq_bot_of_two_lt_encard` and
-  `Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`: on a manifold biholomorphic to the
+* {forward}`Diffeomorph.fixingSubgroup_eq_bot_of_two_lt_encard` and
+  {forward}`Diffeomorph.finite_fixingSubgroup_iff_two_lt_encard`: on a manifold biholomorphic to the
   Riemann sphere, the biholomorphisms fixing at least three points are trivial, and those fixing a
-  set `s` are finite exactly when `s` has at least three points.
-* `Diffeomorph.existsUnique_apply_eq_zero_one_infty`: on a manifold biholomorphic to the Riemann
-  sphere, three distinct points are sent to `0`, `1` and `∞` by exactly one biholomorphism to it.
+  set $`s` are finite exactly when $`s` has at least three points.
+* {forward}`Diffeomorph.existsUnique_apply_eq_zero_one_infty`: on a manifold biholomorphic to the
+  Riemann sphere, three distinct points are sent to $`0`, $`1` and $`\infty` by exactly one
+  biholomorphism to it.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
   §2, for the Möbius transformations of the Riemann sphere.
 -/
 
@@ -63,8 +69,8 @@ section Sphere
 
 variable (f : OnePoint ℂ ≃ₘ^n⟮𝓘(ℂ), 𝓘(ℂ)⟯ OnePoint ℂ)
 
-/-- Read in the inverted chart at `∞`, a biholomorphism of the Riemann sphere fixing `∞` is
-differentiable at `0`. -/
+/-- Read in the inverted chart at $`\infty`, a biholomorphism of the Riemann sphere fixing $`\infty`
+is differentiable at $`0`. -/
 private theorem differentiableAt_invChart_comp (hn : n ≠ 0) (hf : f ∞ = ∞) :
     DifferentiableAt ℂ (fun w : ℂ ↦ invChart (f (invChart.symm w))) 0 := by
   have h : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (fun w : ℂ ↦ f (invChart.symm w)) 0 :=
@@ -73,8 +79,8 @@ private theorem differentiableAt_invChart_comp (hn : n ≠ 0) (hf : f ∞ = ∞)
   exact mdifferentiableAt_iff_differentiableAt.mp
     ((mdifferentiableAt_iff_of_eq_infty (by simpa using hf)).mp h).2
 
-/-- Read in the inverted chart at `∞`, a biholomorphism of the Riemann sphere fixing `∞` has a
-nonzero derivative at `0`: the chart expression of its inverse is a local inverse. -/
+/-- Read in the inverted chart at $`\infty`, a biholomorphism of the Riemann sphere fixing $`\infty`
+has a nonzero derivative at $`0`: the chart expression of its inverse is a local inverse. -/
 private theorem exists_hasDerivAt_invChart_comp (hn : n ≠ 0) (hf : f ∞ = ∞) :
     ∃ a ≠ 0, HasDerivAt (fun w : ℂ ↦ invChart (f (invChart.symm w))) a 0 := by
   have hsymm : f.symm ∞ = ∞ :=
@@ -102,8 +108,8 @@ Since `h w = (g w⁻¹)⁻¹`, the difference quotient `(g z - g 0) / z` tends t
 tends to infinity. It is entire by the removable singularity theorem, so it is constant by
 Liouville's theorem, and `g` is affine. -/
 
-/-- **A biholomorphism of the Riemann sphere fixing `∞` is affine.** It is `z ↦ a * z + b` on `ℂ`,
-for some `a ≠ 0` and `b`. -/
+/-- *A biholomorphism of the Riemann sphere fixing $`\infty` is affine.* It is
+$`z \mapsto a \cdot z + b` on $`\mathbb{C}`, for some $`a \ne 0` and $`b`. -/
 theorem exists_apply_coe_eq_mul_add (hn : n ≠ 0) (hf : f ∞ = ∞) :
     ∃ a b : ℂ, a ≠ 0 ∧ ∀ z : ℂ, f z = ((a * z + b : ℂ) : OnePoint ℂ) := by
   -- The finite part `g` of `f` is entire.
@@ -144,7 +150,7 @@ theorem exists_apply_coe_eq_mul_add (hn : n ≠ 0) (hf : f ∞ = ∞) :
   rw [hg, ← sub_add_cancel (g z) (g 0), ← sub_smul_dslope, hconst, sub_zero, smul_eq_mul,
     mul_comm]
 
-/-- **A biholomorphism of the Riemann sphere fixing `0`, `1` and `∞` is the identity.** -/
+/-- *A biholomorphism of the Riemann sphere fixing $`0`, $`1` and $`\infty` is the identity.* -/
 theorem eq_refl_of_apply_zero_one_infty_eq_self (hn : n ≠ 0) (h0 : f (0 : ℂ) = (0 : ℂ))
     (h1 : f (1 : ℂ) = (1 : ℂ)) (hinf : f ∞ = ∞) : f = Diffeomorph.refl 𝓘(ℂ) (OnePoint ℂ) n := by
   obtain ⟨a, b, -, hab⟩ := f.exists_apply_coe_eq_mul_add hn hinf
@@ -155,8 +161,8 @@ theorem eq_refl_of_apply_zero_one_infty_eq_self (hn : n ≠ 0) (h0 : f (0 : ℂ)
   | infty => simpa using hinf
   | coe z => simp [hab, ha, hb]
 
-/-- **Every biholomorphism of the Riemann sphere is a Möbius transformation**: it is
-`x ↦ g • x` for some `g ∈ GL(2, ℂ)`. -/
+/-- *Every biholomorphism of the Riemann sphere is a Möbius transformation*: it is
+$`x \mapsto g \cdot x` for some $`g \in \operatorname{GL}(2, \mathbb{C})`. -/
 theorem exists_coe_eq_smul (hn : n ≠ 0) :
     ∃ g : GL (Fin 2) ℂ, ⇑f = fun x ↦ g • x := by
   -- Move `0`, `1`, `∞` to `f 0`, `f 1`, `f ∞`; the composite `g⁻¹ • f` fixes `0`, `1`, `∞`.
@@ -177,9 +183,9 @@ end Sphere
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {H : Type*} [TopologicalSpace H]
   {I : ModelWithCorners ℂ E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Biholomorphisms fixing three points of the Riemann sphere are trivial.** If `M` is
-biholomorphic to the Riemann sphere, the only biholomorphism of `M` fixing every point of a set
-with at least three points is the identity. -/
+/-- *Biholomorphisms fixing three points of the Riemann sphere are trivial.* If {lean}`M` is
+biholomorphic to the Riemann sphere, the only biholomorphism of {lean}`M` fixing every point of a
+set with at least three points is the identity. -/
 theorem fixingSubgroup_eq_bot_of_two_lt_encard (e : M ≃ₘ^n⟮I, 𝓘(ℂ)⟯ OnePoint ℂ) (hn : n ≠ 0)
     {s : Set M} (hs : 2 < s.encard) : fixingSubgroup (I := I) (n := n) s = ⊥ := by
   -- Choose three distinct points `p`, `q`, `r` of `e '' s`.
@@ -202,9 +208,9 @@ theorem fixingSubgroup_eq_bot_of_two_lt_encard (e : M ≃ₘ^n⟮I, 𝓘(ℂ)⟯
   have hx := congr($hid (g⁻¹ • e x))
   simpa using hx
 
-/-- **Stability of a rational component.** If `M` is biholomorphic to the Riemann sphere, the
-biholomorphisms of `M` fixing every point of `s` form a finite group exactly when `s` has at least
-three points. -/
+/-- *Stability of a rational component.* If {lean}`M` is biholomorphic to the Riemann sphere, the
+biholomorphisms of {lean}`M` fixing every point of {lean}`s` form a finite group exactly when
+{lean}`s` has at least three points. -/
 theorem finite_fixingSubgroup_iff_two_lt_encard (e : M ≃ₘ^n⟮I, 𝓘(ℂ)⟯ OnePoint ℂ) (hn : n ≠ 0)
     {s : Set M} : Finite (fixingSubgroup (I := I) (n := n) s) ↔ 2 < s.encard := by
   refine ⟨fun h ↦ lt_of_not_ge fun hle ↦ ?_, fun hs ↦ ?_⟩
@@ -212,9 +218,9 @@ theorem finite_fixingSubgroup_iff_two_lt_encard (e : M ≃ₘ^n⟮I, 𝓘(ℂ)�
   · rw [fixingSubgroup_eq_bot_of_two_lt_encard e hn hs]
     infer_instance
 
-/-- **Normalizing three marked points.** If `M` is biholomorphic to the Riemann sphere, then for
-any three distinct points `x`, `y`, `z` of `M` exactly one biholomorphism `M ≃ OnePoint ℂ` sends
-them to `0`, `1` and `∞`. -/
+/-- *Normalizing three marked points.* If {lean}`M` is biholomorphic to the Riemann sphere, then for
+any three distinct points {lean}`x`, {lean}`y`, {lean}`z` of {lean}`M` exactly one biholomorphism
+{lean}`M ≃ OnePoint ℂ` sends them to $`0`, $`1` and $`\infty`. -/
 theorem existsUnique_apply_eq_zero_one_infty (e : M ≃ₘ^n⟮I, 𝓘(ℂ)⟯ OnePoint ℂ) (hn : n ≠ 0)
     {x y z : M} (hxy : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) :
     ∃! φ : M ≃ₘ^n⟮I, 𝓘(ℂ)⟯ OnePoint ℂ, φ x = (0 : ℂ) ∧ φ y = (1 : ℂ) ∧ φ z = ∞ := by

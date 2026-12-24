@@ -7,50 +7,55 @@ module
 
 public import TauCeti.Geometry.Manifold.LocallyFlat.Segment
 public import TauCeti.Geometry.Manifold.PLGroupoid.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Piecewise-linear graphs and curves are locally flat
 
 The graph of a continuous map is locally flat, by the continuous-graph theorem in
-`TauCeti.Geometry.Manifold.LocallyFlat.Basic`. This file combines that result with the
+{module}`TauCeti.Geometry.Manifold.LocallyFlat.Basic`. This file combines that result with the
 piecewise-linear continuity theorem for consumers building PL embeddings. The non-affine statement
 applies, for example, to the absolute-value PL map. The graph-chart criterion below transports
 this local model through an ambient homeomorphism.
 
 It then proves that a piecewise-linear curve is locally flat in every codimension: a topological
-embedding `f : N → M` of a manifold modelled on `ℝ` into one modelled on a real Hausdorff locally
-convex space `V ≃L[ℝ] ℝ × F'`, piecewise linear when read in charts, is locally flat with
-complementary model `F'`. Near a parameter `t` the chart reading `g` of `f` is affine on each side
-of `t` (`TauCeti.IsPLOn.exists_eqOn_Icc`), and injective, so near `g t` the image is two segments
-from `g t` meeting only there (`TauCeti.IsPLOn.exists_image_Icc_eq_affineSegment`), which are flat
-at `g t` (`TauCeti.exists_isSliceChart_of_inter_eq_union_affineSegment`). Since `f` is an
-embedding, no other part of the curve comes near the point. For knots, with `N` the circle
-`AddCircle p` and `M` a piecewise-linear `3`-manifold such as `ℝ³`, this says that
-piecewise-linear knots are locally flat, generalizing the polygonal case
-`TauCeti.SimplePolygon.isLocallyFlat_realize`. The same holds for curves which are PL maps
-(`TauCeti.IsPLMap`), the maps whose readings in charts are piecewise linear for the PL structure
-groupoid (`TauCeti.PLGroupoid`); on PL manifolds that condition does not depend on the charts of
-the maximal PL atlases used to read it.
+embedding $`f : N \to M` of a manifold modelled on $`\mathbb{R}` into one modelled on a real
+Hausdorff locally convex space $`V`, continuously $`\mathbb{R}`-linearly equivalent to
+$`\mathbb{R} \times F'`, piecewise linear when read in charts, is locally flat with complementary
+model $`F'`. Near a parameter $`t` the chart reading $`g` of $`f` is affine on each side of $`t`
+({name}`TauCeti.IsPLOn.exists_eqOn_Icc`), and injective, so near $`g(t)` the image is two segments
+from $`g(t)` meeting only there ({name}`TauCeti.IsPLOn.exists_image_Icc_eq_affineSegment`), which
+are flat at $`g(t)` ({name}`TauCeti.exists_isSliceChart_of_inter_eq_union_affineSegment`). Since
+$`f` is an embedding, no other part of the curve comes near the point. For knots, with $`N` the
+circle $`\operatorname{AddCircle}(p)` and $`M` a piecewise-linear $`3`-manifold such as
+$`\mathbb{R}^3`, this says that piecewise-linear knots are locally flat, generalizing the
+polygonal case
+{name (scope := "TauCeti.Geometry.Manifold.LocallyFlat.Polygon")}`TauCeti.SimplePolygon.isLocallyFlat_realize`.
+The same holds for curves which are PL maps ({name}`TauCeti.IsPLMap`), the maps whose readings in
+charts are piecewise linear for the PL structure groupoid ({name}`TauCeti.PLGroupoid`); on PL
+manifolds that condition does not depend on the charts of the maximal PL atlases used to read it.
 
 The restriction to curves is essential. A piecewise-linear embedding of a manifold of dimension at
-least two need not be locally flat in codimension two: the cone on a knotted circle in `S³` is a
+least two need not be locally flat in codimension two: the cone on a knotted circle in $`S^3` is a
 piecewise-linear disc in the four-ball which is not locally flat at the cone point. For a curve the
 link of a point is a pair of points in a sphere, which is never knotted.
 
 ## Main results
 
-* `TauCeti.IsPLOn.isLocallyFlat_graph`: the graph of a globally PL map is locally flat.
-* `TauCeti.IsLocallyFlat.of_isPLOn_chartAt`: an embedding of a manifold modelled on `ℝ` which is
-  piecewise linear in charts is locally flat.
-* `TauCeti.IsLocallyFlat.of_isPLOn_comp_chartAt_symm`: the same for a curve in the model space
-  itself, such as a piecewise-linear knot in `ℝ³`.
-* `TauCeti.IsLocallyFlat.of_isPLMap`: the same for a curve which is a PL map
-  (`TauCeti.IsPLMap`) into a manifold modelled on a real normed space, a condition which on PL
+* {forward}`TauCeti.IsPLOn.isLocallyFlat_graph`: the graph of a globally PL map is locally flat.
+* {forward}`TauCeti.IsLocallyFlat.of_isPLOn_chartAt`: an embedding of a manifold modelled on
+  $`\mathbb{R}` which is piecewise linear in charts is locally flat.
+* {forward}`TauCeti.IsLocallyFlat.of_isPLOn_comp_chartAt_symm`: the same for a curve in the model
+  space itself, such as a piecewise-linear knot in $`\mathbb{R}^3`.
+* {forward}`TauCeti.IsLocallyFlat.of_isPLMap`: the same for a curve which is a PL map
+  ({name}`TauCeti.IsPLMap`) into a manifold modelled on a real normed space, a condition which on PL
   manifolds may be checked in any charts of the maximal PL atlases.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, for piecewise-linear maps, and stars and links of points of polyhedra.
 -/
 
@@ -58,8 +63,8 @@ public section
 
 namespace TauCeti
 
-/-- A map piecewise linear on all of `E` has a locally flat graph `x ↦ (x, f x)` with
-complementary model `F`. -/
+/-- A map piecewise linear on all of {lean}`E` has a locally flat graph $`x \mapsto (x, f x)` with
+complementary model {lean}`F`. -/
 theorem IsPLOn.isLocallyFlat_graph
     {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [AddCommGroup F] [Module ℝ F] [TopologicalSpace F] [IsTopologicalAddGroup F] {f : E → F}
@@ -68,8 +73,8 @@ theorem IsPLOn.isLocallyFlat_graph
   TauCeti.isLocallyFlat_graph f (continuousOn_univ.mp hf.continuousOn)
 
 /-- A globally PL map is locally flat when an ambient homeomorphism presents its image as a graph.
-The section equation `(Φ (f x)).1 = x` identifies `f` with that graph, with complementary model
-`F`. -/
+The section equation {lean}`∀ x, (Φ (f x)).1 = x` identifies {lean}`f` with that graph, with
+complementary model {lean}`F`. -/
 theorem IsPLOn.isLocallyFlat_of_homeomorph_graph
     {E M F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
     [AddCommGroup M] [Module ℝ M] [TopologicalSpace M]
@@ -79,8 +84,8 @@ theorem IsPLOn.isLocallyFlat_of_homeomorph_graph
     IsLocallyFlat E F f :=
   (continuousOn_univ.mp hf.continuousOn).isLocallyFlat_of_homeomorph_graph Φ hΦ
 
-/-- A piecewise-linear map on an open domain has a locally flat graph in the ambient product.
-This is the PL corollary of `ContinuousOn.isLocallyFlat_graph_of_isOpen`, and is the graph form
+/-- A piecewise-linear map on an open domain has a locally flat graph in the ambient product. This
+is the PL corollary of {name}`ContinuousOn.isLocallyFlat_graph_of_isOpen`, and is the graph form
 used when a PL embedding is described in coordinate charts. -/
 theorem IsPLOn.isLocallyFlat_graph_of_isOpen
     {E F : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
@@ -100,10 +105,11 @@ variable {N M V F' : Type*} [TopologicalSpace N] [ChartedSpace ℝ N]
 variable [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [LocallyConvexSpace ℝ V] [T2Space V]
   [ChartedSpace V M]
 
-/-- **Piecewise-linear curves are locally flat.** Let `N` be a manifold modelled on `ℝ`, and `M`
-one modelled on a real Hausdorff locally convex space `V ≃L[ℝ] ℝ × F'`. A topological embedding
-`f : N → M` which, read in the charts at each point and at its image, is piecewise linear near
-that point, is locally flat with complementary model `F'`. -/
+/-- *Piecewise-linear curves are locally flat.* Let {lean}`N` be a manifold modelled on
+$`\mathbb{R}`, and {lean}`M` one modelled on a real Hausdorff locally convex space
+{lean}`V ≃L[ℝ] ℝ × F'`. A topological embedding $`f : N \to M` which, read in the charts at each
+point and at its image, is piecewise linear near that point, is locally flat with complementary
+model {lean}`F'`. -/
 theorem IsLocallyFlat.of_isPLOn_chartAt (e : V ≃L[ℝ] ℝ × F') {f : N → M} (hf : IsEmbedding f)
     (hPL : ∀ x, ∃ s ∈ 𝓝 (chartAt ℝ x x), IsPLOn (chartAt V (f x) ∘ f ∘ (chartAt ℝ x).symm) s) :
     IsLocallyFlat ℝ F' f := by
@@ -157,10 +163,11 @@ theorem IsLocallyFlat.of_isPLOn_chartAt (e : V ≃L[ℝ] ℝ × F') {f : N → M
   rw [← (hψ.comp d).mem_iff hy, mem_inter_iff, mem_preimage, mem_preimage, d.left_inv hy.1]
   exact (and_iff_right hy.1).symm
 
-/-- **Piecewise-linear curves in a model space are locally flat.** In a real Hausdorff locally
-convex space `V ≃L[ℝ] ℝ × F'`, a topological embedding `f : N → V` of a manifold modelled on `ℝ`
-which is piecewise linear in the charts of `N` is locally flat with complementary model `F'`. For
-`N = AddCircle p` and `V = ℝ³` these are the piecewise-linear knots. -/
+/-- *Piecewise-linear curves in a model space are locally flat.* In a real Hausdorff locally convex
+space {lean}`V ≃L[ℝ] ℝ × F'`, a topological embedding $`f : N \to V` of a manifold modelled on
+$`\mathbb{R}` which is piecewise linear in the charts of {lean}`N` is locally flat with
+complementary model {lean}`F'`. For $`N = \operatorname{AddCircle}(p)` and $`V = \mathbb{R}^3` these
+are the piecewise-linear knots. -/
 theorem IsLocallyFlat.of_isPLOn_comp_chartAt_symm (e : V ≃L[ℝ] ℝ × F') {f : N → V}
     (hf : IsEmbedding f) (hPL : ∀ x, ∃ s ∈ 𝓝 (chartAt ℝ x x), IsPLOn (f ∘ (chartAt ℝ x).symm) s) :
     IsLocallyFlat ℝ F' f :=
@@ -177,11 +184,11 @@ variable {N M V F' : Type*} [TopologicalSpace N] [ChartedSpace ℝ N]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [TopologicalSpace M] [ChartedSpace V M]
   [AddCommGroup F'] [Module ℝ F'] [TopologicalSpace F']
 
-/-- **PL curves are locally flat, against the PL groupoid.** A topological embedding `f : N → M`
-of a manifold modelled on `ℝ` into one modelled on a real normed space `V ≃L[ℝ] ℝ × F'` which is a
-PL map (`TauCeti.IsPLMap`) is locally flat with complementary model `F'`. When `N` and `M` are PL
-manifolds, being a PL map may be checked in any charts of their maximal PL atlases
-(`TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`). -/
+/-- *PL curves are locally flat, against the PL groupoid.* A topological embedding $`f : N \to M` of
+a manifold modelled on $`\mathbb{R}` into one modelled on a real normed space {lean}`V ≃L[ℝ] ℝ × F'`
+which is a PL map ({name}`TauCeti.IsPLMap`) is locally flat with complementary model {lean}`F'`.
+When {lean}`N` and {lean}`M` are PL manifolds, being a PL map may be checked in any charts of their
+maximal PL atlases ({name}`TauCeti.isPLMapAt_iff_of_mem_maximalAtlas`). -/
 theorem IsLocallyFlat.of_isPLMap (e : V ≃L[ℝ] ℝ × F') {f : N → M} (hf : IsEmbedding f)
     (hPL : IsPLMap 𝓘(ℝ) 𝓘(ℝ, V) f) : IsLocallyFlat ℝ F' f := by
   refine .of_isPLOn_chartAt e hf fun x => ?_

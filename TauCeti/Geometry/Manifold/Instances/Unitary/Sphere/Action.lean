@@ -10,32 +10,37 @@ public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Geometry.Manifold.Instances.Unitary.Special
 
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of the actions of the unitary groups on the sphere
 
-The unitary group `unitaryGroup ι 𝕜` and the special unitary group `specialUnitaryGroup ι 𝕜` act on
-the unit sphere of `EuclideanSpace 𝕜 ι` by matrix-vector multiplication
-(`Matrix.UnitaryGroup.instMulActionUnitSphere`,
-`Matrix.instMulActionSpecialUnitaryGroupUnitSphere`); for `𝕜 = ℝ` these are the actions of the
-orthogonal and special orthogonal groups. Both actions are smooth for the Lie group structures of
-the groups and the manifold structure of the sphere:
+The unitary group $`\operatorname{unitaryGroup}(\iota, \mathbb{k})` and the special unitary group
+$`\operatorname{specialUnitaryGroup}(\iota, \mathbb{k})` act on the unit sphere of
+{forward_lean}`EuclideanSpace 𝕜 ι` by matrix-vector multiplication
+({name}`Matrix.UnitaryGroup.instMulActionUnitSphere`,
+{name}`Matrix.instMulActionSpecialUnitaryGroupUnitSphere`); for $`\mathbb{k} = \mathbb{R}` these are
+the actions of the orthogonal and special orthogonal groups. Both actions are smooth for the Lie
+group structures of the groups and the manifold structure of the sphere:
 
-* the action of `unitaryGroup ι 𝕜` is jointly smooth
-  (`Matrix.UnitaryGroup.instContMDiffSMulUnitSphere`): read in the ambient spaces, it is the real
-  bilinear map `(A, v) ↦ A v` (`Matrix.mulVecBilin`) restricted to the group and the sphere;
-* the action of `specialUnitaryGroup ι 𝕜` is jointly smooth
-  (`Matrix.specialUnitaryGroup.instContMDiffSMulUnitSphere`): in the coordinates `ι → 𝕜` it is the
-  smooth action `(A, v) ↦ A *ᵥ v` of the matrices on column vectors
-  (`Matrix.instContMDiffSMulMulVec`). In particular every orbit map `g ↦ g • x` is smooth
-  (`ContMDiffSMul.contMDiff_smul_const`).
+* the action of $`\operatorname{unitaryGroup}(\iota, \mathbb{k})` is jointly smooth
+  ({forward}`Matrix.UnitaryGroup.instContMDiffSMulUnitSphere`): read in the ambient spaces, it is
+  the real bilinear map $`(A, v) \mapsto A v` ({name}`Matrix.mulVecBilin`) restricted to the group
+  and the sphere;
+* the action of $`\operatorname{specialUnitaryGroup}(\iota, \mathbb{k})` is jointly smooth
+  ({forward}`Matrix.specialUnitaryGroup.instContMDiffSMulUnitSphere`): in the coordinates
+  $`\iota \to \mathbb{k}` it is the smooth action $`(A, v) \mapsto A \mathbin{*_v} v` of the
+  matrices on column vectors ({name}`Matrix.instContMDiffSMulMulVec`). In particular every orbit map
+  $`g \mapsto g \cdot x` is smooth ({name}`ContMDiffSMul.contMDiff_smul_const`).
 
 ## Main results
 
-* `Matrix.UnitaryGroup.instContMDiffSMulUnitSphere`: the unitary group acts smoothly on the unit
-  sphere.
-* `Matrix.specialUnitaryGroup.instContMDiffSMulUnitSphere`: the special unitary group acts smoothly
-  on the unit sphere.
+* {forward}`Matrix.UnitaryGroup.instContMDiffSMulUnitSphere`: the unitary group acts smoothly on the
+  unit sphere.
+* {forward}`Matrix.specialUnitaryGroup.instContMDiffSMulUnitSphere`: the special unitary group acts
+  smoothly on the unit sphere.
 -/
 
 public section
@@ -51,8 +56,8 @@ attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜]
 
-/-- **The unitary group acts smoothly on the unit sphere** of `EuclideanSpace 𝕜 ι`: read in the
-ambient spaces, the action is the real bilinear map `(A, v) ↦ A v` restricted to the unitary
+/-- *The unitary group acts smoothly on the unit sphere* of {lean}`EuclideanSpace 𝕜 ι`: read in the
+ambient spaces, the action is the real bilinear map $`(A, v) \mapsto A v` restricted to the unitary
 matrices and the unit vectors. -/
 instance UnitaryGroup.instContMDiffSMulUnitSphere {m : ℕ}
     [Fact (finrank ℝ (EuclideanSpace 𝕜 ι) = m + 1)] {k : ℕ∞ω} [ENat.LEInfty k] :
@@ -79,8 +84,9 @@ namespace specialUnitaryGroup
 
 variable {ι 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [RCLike 𝕜]
 
-/-- The action of the special unitary group on the unit sphere of `EuclideanSpace 𝕜 ι` is jointly
-smooth: read in the coordinates `ι → 𝕜`, it is the smooth action `(g, v) ↦ g *ᵥ v` of the group on
+/-- The action of the special unitary group on the unit sphere of {lean}`EuclideanSpace 𝕜 ι` is
+jointly smooth: read in the coordinates $`\iota \to \mathbb{k}`, it is the smooth action
+{lean}`fun ((g, v) : specialUnitaryGroup ι 𝕜 × (ι → 𝕜)) => (g : Matrix ι ι 𝕜) *ᵥ v` of the group on
 column vectors, which takes values in the sphere. -/
 instance instContMDiffSMulUnitSphere {m : ℕ} [Fact (finrank ℝ (EuclideanSpace 𝕜 ι) = m + 1)] :
     ContMDiffSMul (model ι 𝕜) (𝓡 m) ∞ (specialUnitaryGroup ι 𝕜)

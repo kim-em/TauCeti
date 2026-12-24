@@ -14,70 +14,84 @@ public import TauCeti.Topology.Algebra.UnitaryGroup
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Geometry.Manifold.Immersion.Differential
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special unitary group as a smooth Lie group
 
-For `𝕜 = ℝ` or `ℂ` (any `RCLike` field), Mathlib's special unitary group
-`Matrix.specialUnitaryGroup n 𝕜`, the unitary matrices of determinant one, is a compact topological
-group for the subspace topology of `Matrix n n 𝕜`. This file makes it a smooth real Lie group on
-that topology, with a smooth embedding into the matrices. For `𝕜 = ℝ` this is the special
-orthogonal group `SO(n)`, Mathlib's `Matrix.specialOrthogonalGroup n ℝ`, which is the same
-submonoid.
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (any {name}`RCLike` field), Mathlib's special
+unitary group {name}`Matrix.specialUnitaryGroup` n 𝕜, the unitary matrices of determinant one, is a
+compact topological group for the subspace topology of {forward_lean}`Matrix n n 𝕜`. This file makes
+it a smooth real Lie group on that topology, with a smooth embedding into the matrices. For
+$`\mathbb{k} = \mathbb{R}` this is the special orthogonal group $`\operatorname{SO}(n)`, Mathlib's
+{name}`Matrix.specialOrthogonalGroup` n ℝ, which is the same submonoid.
 
 The atlas comes from the closed-subgroup theorem. The same group, seen as the subgroup
-`TauCeti.GLSpecialUnitary n 𝕜` of the Lie group of units `GL n 𝕜`, is closed
-(`TauCeti.isClosed_GLSpecialUnitary`), so it is an embedded Lie subgroup modelled on its Lie
-algebra. The topological group isomorphism `TauCeti.GLSpecialUnitary.continuousMulEquiv`, which
-sends a unit to its underlying matrix, carries this structure to `Matrix.specialUnitaryGroup n 𝕜`.
-This is the construction of the native structure of the unitary group
-(`Unitary.instChartedSpace`), applied to the special unitary subgroup of the units. The model space
-is therefore the Lie algebra that `TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to
-`TauCeti.GLSpecialUnitary n 𝕜` when the matrices carry the `ℓ²` operator norm. For the `L∞`
-operator norm, `TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_GLSpecialUnitary_lieSubalgebra_iff`
+{name}`TauCeti.GLSpecialUnitary` n 𝕜 of the Lie group of units $`\operatorname{GL} n \mathbb{k}`, is
+closed ({name}`TauCeti.isClosed_GLSpecialUnitary`), so it is an embedded Lie subgroup modelled on
+its Lie algebra. The topological group isomorphism
+{name}`TauCeti.GLSpecialUnitary.continuousMulEquiv`, which sends a unit to its underlying matrix,
+carries this structure to {name}`Matrix.specialUnitaryGroup` n 𝕜. This is the construction of the
+native structure of the unitary group ({name}`Unitary.instChartedSpace`), applied to the special
+unitary subgroup of the units. The model space is therefore the Lie algebra that
+{name}`TauCeti.Lie.lieSubalgebraOfSubgroup` assigns to {name}`TauCeti.GLSpecialUnitary` n 𝕜 when the
+matrices carry the $`\mathcal{l}^2` operator norm. For the $`L^\infty` operator norm,
+{name (scope := "TauCeti.Geometry.Lie.Subgroup.SpecialUnitary")}`TauCeti.Lie.unitsLieAlgebraLieEquiv_symm_mem_GLSpecialUnitary_lieSubalgebra_iff`
 identifies this Lie algebra in matrix coordinates with the trace-free skew-Hermitian matrices.
 
 The inclusion into the matrices is a smooth embedding, so a map into the special unitary group is
-`C^n` exactly when its matrix coercion is. In particular the inclusion of the special unitary group
-into the unitary group `Matrix.unitaryGroup n 𝕜`, with its native structure, is a smooth embedding.
-These are the smooth structures that the polar and Cartan coordinates of the special linear group
-take values in: the special unitary group is a factor of the targets of
-`Matrix.SpecialLinearGroup.polarDiffeomorph` and `Matrix.SpecialLinearGroup.cartanHomeomorph`.
+$`C^n` exactly when its matrix coercion is. In particular the inclusion of the special unitary group
+into the unitary group {name}`Matrix.unitaryGroup` n 𝕜, with its native structure, is a smooth
+embedding. These are the smooth structures that the polar and Cartan coordinates of the special
+linear group take values in: the special unitary group is a factor of the targets of
+{name (scope := "TauCeti.Analysis.Matrix.Polar.Diffeomorph")}`Matrix.SpecialLinearGroup.polarDiffeomorph`
+and
+{name (scope := "TauCeti.Analysis.Matrix.Cartan.Basic")}`Matrix.SpecialLinearGroup.cartanHomeomorph`.
 
-As for the unitary group, matrices carry the `ℓ²` operator norm. To state or use the smooth
-structure, `open scoped Matrix.Norms.L2Operator` and enable
-`attribute [local instance] Matrix.l2OpNormedAlgebraReal`.
+As for the unitary group, matrices carry the $`\mathcal{l}^2` operator norm. To state or use the
+smooth structure, {lit}`open scoped Matrix.Norms.L2Operator` and enable
+{lit}`attribute [local instance] Matrix.l2OpNormedAlgebraReal`.
 
 ## Main declarations
 
-* `Matrix.specialUnitaryGroup.model`: the real vector-space model, the Lie algebra of the closed
-  subgroup `TauCeti.GLSpecialUnitary n 𝕜`.
-* `Matrix.specialUnitaryGroup.instChartedSpace`, `Matrix.specialUnitaryGroup.instIsManifold`,
-  `Matrix.specialUnitaryGroup.instLieGroup`: the smooth Lie-group structure.
-* `Matrix.specialUnitaryGroup.isLieGroupAtlas_instChartedSpace`: the chosen atlas makes the group a
-  smooth Lie group with an immersive inclusion into the matrices (`TauCeti.Lie.IsLieGroupAtlas`).
-* `Matrix.specialUnitaryGroup.contMDiff_val`, `Matrix.specialUnitaryGroup.isImmersion_val`,
-  `Matrix.specialUnitaryGroup.isSmoothEmbedding_val`: the inclusion into the matrices.
-* `Matrix.specialUnitaryGroup.contMDiffWithinAt_iff`, `Matrix.specialUnitaryGroup.contMDiffAt_iff`,
-  `Matrix.specialUnitaryGroup.contMDiffOn_iff`, `Matrix.specialUnitaryGroup.contMDiff_iff`:
-  smoothness of maps into the special unitary group, tested after coercion to the matrices.
-* `Matrix.specialUnitaryGroup.toUnitsSmoothHom`: the inclusion into the invertible matrices, as a
-  smooth homomorphism.
-* `Matrix.specialUnitaryGroup.isSmoothEmbedding_inclusion_unitaryGroup`: the inclusion into the
-  unitary group is a smooth embedding.
-* `Matrix.specialUnitaryGroup.contMDiff_fromBlocksOne`: the block embedding
-  `B ↦ diag(1_r, B)` of `SU(m)` into `SU(r + m)` is smooth.
-* `Matrix.instContMDiffSMulMulVec`: the matrices act smoothly on column vectors `n → 𝕜`.
-* `Matrix.specialUnitaryGroup.instContMDiffSMul`: a smooth action of the matrices restricts to the
-  special unitary group; in particular the special unitary group acts smoothly on `n → 𝕜`.
-* `Matrix.specialUnitaryGroup.instContMDiffConstSMul`: so each element of the special unitary group
-  acts by a smooth map.
+* {forward}`Matrix.specialUnitaryGroup.model`: the real vector-space model, the Lie algebra of the
+  closed subgroup {name}`TauCeti.GLSpecialUnitary` n 𝕜.
+* {forward}`Matrix.specialUnitaryGroup.instChartedSpace`,
+  {forward}`Matrix.specialUnitaryGroup.instIsManifold`,
+  {forward}`Matrix.specialUnitaryGroup.instLieGroup`: the smooth Lie-group structure.
+* {forward}`Matrix.specialUnitaryGroup.isLieGroupAtlas_instChartedSpace`: the chosen atlas makes the
+  group a smooth Lie group with an immersive inclusion into the matrices
+  ({name}`TauCeti.Lie.IsLieGroupAtlas`).
+* {forward}`Matrix.specialUnitaryGroup.contMDiff_val`,
+  {forward}`Matrix.specialUnitaryGroup.isImmersion_val`,
+  {forward}`Matrix.specialUnitaryGroup.isSmoothEmbedding_val`: the inclusion into the matrices.
+* {forward}`Matrix.specialUnitaryGroup.contMDiffWithinAt_iff`,
+  {forward}`Matrix.specialUnitaryGroup.contMDiffAt_iff`,
+  {forward}`Matrix.specialUnitaryGroup.contMDiffOn_iff`,
+  {forward}`Matrix.specialUnitaryGroup.contMDiff_iff`: smoothness of maps into the special unitary
+  group, tested after coercion to the matrices.
+* {forward}`Matrix.specialUnitaryGroup.toUnitsSmoothHom`: the inclusion into the invertible
+  matrices, as a smooth homomorphism.
+* {forward}`Matrix.specialUnitaryGroup.isSmoothEmbedding_inclusion_unitaryGroup`: the inclusion into
+  the unitary group is a smooth embedding.
+* {forward}`Matrix.specialUnitaryGroup.contMDiff_fromBlocksOne`: the block embedding
+  $`B \mapsto \operatorname{diag}(1_r, B)` of $`\operatorname{SU}(m)` into
+  $`\operatorname{SU}(r + m)` is smooth.
+* {forward}`Matrix.instContMDiffSMulMulVec`: the matrices act smoothly on column vectors
+  $`n \to \mathbb{k}`.
+* {forward}`Matrix.specialUnitaryGroup.instContMDiffSMul`: a smooth action of the matrices restricts
+  to the special unitary group; in particular the special unitary group acts smoothly on
+  $`n \to \mathbb{k}`.
+* {forward}`Matrix.specialUnitaryGroup.instContMDiffConstSMul`: so each element of the special
+  unitary group acts by a smooth map.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 20.12 (closed subgroups) and Proposition 7.11 (embedded Lie subgroups).
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   Section 1.2 (the special unitary and special orthogonal groups as matrix Lie groups).
 -/
 
@@ -111,7 +125,7 @@ instance instNormedSpaceModel : NormedSpace ℝ 𝔰𝔲 :=
 
 variable (n 𝕜) in
 /-- The vector-space model of the special unitary group: the Lie algebra of its embedded subgroup
-of units `TauCeti.GLSpecialUnitary n 𝕜`. -/
+of units {lean}`TauCeti.GLSpecialUnitary n 𝕜`. -/
 abbrev model : ModelWithCorners ℝ 𝔰𝔲 𝔰𝔲 := 𝓘(ℝ, 𝔰𝔲)
 
 /-- The special unitary group has a smooth real Lie-group atlas for its subspace topology, with an
@@ -126,8 +140,8 @@ private theorem exists_nativeStructure :
     TauCeti.GLSpecialUnitary.coe_continuousMulEquiv_symm_apply
 
 /-- The native atlas of the special unitary group, induced by its closed embedding into the units.
-Its public properties are `instIsManifold`, `instLieGroup` and `isSmoothEmbedding_val`; individual
-charts are not specified. -/
+Its public properties are {forward}`instIsManifold`, {forward}`instLieGroup` and
+{forward}`isSmoothEmbedding_val`; individual charts are not specified. -/
 instance instChartedSpace : ChartedSpace 𝔰𝔲 (specialUnitaryGroup n 𝕜) :=
   -- The instance body is exposed and may not name the private `exists_nativeStructure`; the
   -- `by exact` moves that reference into an auxiliary proof of the restated proposition.
@@ -171,29 +185,29 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {k : ℕ∞ω} [ENat.LEInfty k] {f : M → specialUnitaryGroup n 𝕜} {s : Set M} {x : M}
 
-/-- A map into the special unitary group is `C^k` within a set at a point if and only if its
-coercion to the matrices is. The `ENat.LEInfty k` hypothesis excludes real-analytic regularity
-`ω`, as the atlas is `C^∞`. -/
+/-- A map into the special unitary group is $`C^k` within a set at a point if and only if its
+coercion to the matrices is. The {lean}`ENat.LEInfty k` hypothesis excludes real-analytic regularity
+$`\omega`, as the atlas is $`C^{\infty}`. -/
 theorem contMDiffWithinAt_iff :
     ContMDiffWithinAt I (model n 𝕜) k f s x ↔
       ContMDiffWithinAt I 𝓘(ℝ, Matrix n n 𝕜) k (fun y ↦ (f y : Matrix n n 𝕜)) s x :=
   (isSmoothEmbedding_val.of_le ENat.LEInfty.out).contMDiffWithinAt_iff_comp
 
-/-- A map into the special unitary group is `C^k` at a point if and only if its coercion to the
+/-- A map into the special unitary group is $`C^k` at a point if and only if its coercion to the
 matrices is. -/
 theorem contMDiffAt_iff :
     ContMDiffAt I (model n 𝕜) k f x ↔
       ContMDiffAt I 𝓘(ℝ, Matrix n n 𝕜) k (fun y ↦ (f y : Matrix n n 𝕜)) x :=
   (isSmoothEmbedding_val.of_le ENat.LEInfty.out).contMDiffAt_iff_comp
 
-/-- A map into the special unitary group is `C^k` on a set if and only if its coercion to the
+/-- A map into the special unitary group is $`C^k` on a set if and only if its coercion to the
 matrices is. -/
 theorem contMDiffOn_iff :
     ContMDiffOn I (model n 𝕜) k f s ↔
       ContMDiffOn I 𝓘(ℝ, Matrix n n 𝕜) k (fun y ↦ (f y : Matrix n n 𝕜)) s :=
   (isSmoothEmbedding_val.of_le ENat.LEInfty.out).contMDiffOn_iff_comp
 
-/-- A map into the special unitary group is `C^k` if and only if its coercion to the matrices
+/-- A map into the special unitary group is $`C^k` if and only if its coercion to the matrices
 is. -/
 theorem contMDiff_iff :
     ContMDiff I (model n 𝕜) k f ↔
@@ -231,8 +245,9 @@ theorem isSmoothEmbedding_inclusion_unitaryGroup :
     .of_comp (continuous_inclusion specialUnitaryGroup_le_unitaryGroup) continuous_subtypeVal
       .subtypeVal⟩
 
-/-- The matrices act smoothly on column vectors, `A • v = A *ᵥ v` (`Matrix.smul_eq_mulVec`): the
-action is a real bilinear map of finite-dimensional spaces. -/
+/-- The matrices act smoothly on column vectors,
+{lean}`∀ (A : Matrix n n 𝕜) (v : n → 𝕜), A • v = A *ᵥ v` ({name}`Matrix.smul_eq_mulVec`): the action
+is a real bilinear map of finite-dimensional spaces. -/
 instance _root_.Matrix.instContMDiffSMulMulVec {k : ℕ∞ω} :
     ContMDiffSMul 𝓘(ℝ, Matrix n n 𝕜) 𝓘(ℝ, n → 𝕜) k (Matrix n n 𝕜) (n → 𝕜) where
   contMDiff_smul := by
@@ -241,8 +256,8 @@ instance _root_.Matrix.instContMDiffSMulMulVec {k : ℕ∞ω} :
     exact (Matrix.mulVecBilin ℝ ℝ : Matrix n n 𝕜 →ₗ[ℝ] (n → 𝕜) →ₗ[ℝ] (n → 𝕜))
       |>.toContinuousBilinearMap.isBoundedBilinearMap.contDiff.contMDiff
 
-/-- Any `C^k` action (`k ≤ ∞`) of the matrices on a manifold restricts to a `C^k` action of the
-special unitary group. -/
+/-- Any $`C^k` action ($`k \le \infty`) of the matrices on a manifold restricts to a $`C^k` action
+of the special unitary group. -/
 instance instContMDiffSMul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
@@ -252,8 +267,9 @@ instance instContMDiffSMul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E
   MulAction.contMDiffSMul_compHom (f := (specialUnitaryGroup n 𝕜).subtype)
     (contMDiff_val.of_le ENat.LEInfty.out)
 
-/-- The block embedding `B ↦ diag(1_r, B)` of `SU(m)` into `SU(r + m)` is smooth: on matrices it is
-the sum of a constant and a real linear map. -/
+/-- The block embedding $`B \mapsto \operatorname{diag}(1_r, B)` of $`\operatorname{SU}(m)` into
+$`\operatorname{SU}(r + m)` is smooth: on matrices it is the sum of a constant and a real linear
+map. -/
 theorem contMDiff_fromBlocksOne (r m : ℕ) :
     ContMDiff (model (Fin m) 𝕜) (model (Fin (r + m)) 𝕜) ∞ (fromBlocksOne 𝕜 r m) := by
   rw [contMDiff_iff]
@@ -273,8 +289,8 @@ theorem contMDiff_fromBlocksOne (r m : ℕ) :
   simp only [h]
   exact contMDiff_const.add (L.toContinuousLinearMap.contDiff.contMDiff.comp contMDiff_val)
 
-/-- Any `C^k` action (`k ≤ ∞`) of the matrices on a manifold restricts to an action of the special
-unitary group by `C^k` maps. -/
+/-- Any $`C^k` action ($`k \le \infty`) of the matrices on a manifold restricts to an action of the
+special unitary group by $`C^k` maps. -/
 instance instContMDiffConstSMul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]

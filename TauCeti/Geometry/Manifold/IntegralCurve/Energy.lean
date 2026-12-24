@@ -9,28 +9,32 @@ public import Mathlib.Geometry.Manifold.IntegralCurve.Basic
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Group.Measure
 import TauCeti.Geometry.Manifold.MFDeriv.Curve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity along an integral curve
 
-Let `γ` be an integral curve of a vector field `X` on a manifold, and `f` a real function,
-differentiable along `γ`, that decreases along it: `df(X)(γ t) ≤ 0`. If `f (γ t)` has finite limits
-`a` as `t → -∞` and `b` as `t → +∞`, then the rate of decrease `-df(X)(γ t)` is integrable on the
-real line, and its integral, the **energy** of `γ`, is the drop `a - b`.
+Let $`\gamma` be an integral curve of a vector field $`X` on a manifold, and $`f` a real function,
+differentiable along $`\gamma`, that decreases along it: $`df(X)(\gamma t) \le 0`. If
+$`f(\gamma(t))` has finite limits $`a` as $`t \to -\infty` and $`b` as $`t \to +\infty`, then the
+rate of decrease $`-df(X)(\gamma t)` is integrable on the real line, and its integral, the *energy*
+of $`\gamma`, is the drop $`a - b`.
 
-This is the fundamental theorem of calculus on the real line for `f ∘ γ`, whose derivative is
-`df(X)(γ t)`. The sign makes the derivative integrable on each half-line.
+This is the fundamental theorem of calculus on the real line for $`f \circ \gamma`, whose derivative
+is $`df(X)(\gamma t)`. The sign makes the derivative integrable on each half-line.
 
 ## Main declarations
 
-* `TauCeti.IsMIntegralCurve.integrable_mvfderiv_apply_of_tendsto`: the rate of decrease is
+* {forward}`TauCeti.IsMIntegralCurve.integrable_mvfderiv_apply_of_tendsto`: the rate of decrease is
   integrable.
-* `TauCeti.IsMIntegralCurve.integral_neg_mvfderiv_apply_eq_sub_of_tendsto`: the energy identity
-  `∫ -df(X)(γ t) dt = a - b`.
+* {forward}`TauCeti.IsMIntegralCurve.integral_neg_mvfderiv_apply_eq_sub_of_tendsto`: the energy
+  identity $`\int -df(X)(\gamma t)\, dt = a - b`.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Section 2.1.
 -/
 
@@ -53,9 +57,10 @@ variable {γ : ℝ → M} {a b : ℝ} (hγ : IsMIntegralCurve γ X)
   (hbot : Tendsto (f ∘ γ) atBot (𝓝 a)) (htop : Tendsto (f ∘ γ) atTop (𝓝 b))
 include hγ hf hnonpos hbot htop
 
-/-- **The rate of decrease of `f` along an integral curve is integrable.** If `γ` is an integral
-curve of `X` along which `f` is differentiable and `df(X) ≤ 0`, and `f ∘ γ` has finite limits as
-`t → -∞` and as `t → +∞`, then `t ↦ df(X)(γ t)` is integrable on the real line. -/
+/-- *The rate of decrease of {lean}`f` along an integral curve is integrable.* If {lean}`γ` is an
+integral curve of {lean}`X` along which {lean}`f` is differentiable and $`df(X) \le 0`, and
+$`f \circ \gamma` has finite limits as $`t \to -\infty` and as $`t \to +\infty`, then
+$`t \mapsto df(X)(\gamma t)` is integrable on the real line. -/
 theorem integrable_mvfderiv_apply_of_tendsto :
     Integrable fun t ↦ mvfderiv 𝓘(ℝ, E) f (γ t) (X (γ t)) := by
   -- The derivative of `f ∘ γ` is nonpositive, so it is integrable on each half-line, since
@@ -73,9 +78,9 @@ theorem integrable_mvfderiv_apply_of_tendsto :
       (hderiv (-s)).comp s (hasDerivAt_neg s)
   · simpa only [comp_def, Pi.neg_apply, neg_nonneg] using hnonpos (-s)
 
-/-- **The energy identity.** If `γ` is an integral curve of `X` along which `f` is differentiable
-and `df(X) ≤ 0`, and `f ∘ γ` tends to `a` as `t → -∞` and to `b` as `t → +∞`, then the energy
-`∫ -df(X)(γ t) dt` is `a - b`. -/
+/-- *The energy identity.* If {lean}`γ` is an integral curve of {lean}`X` along which {lean}`f` is
+differentiable and $`df(X) \le 0`, and $`f \circ \gamma` tends to {lean}`a` as $`t \to -\infty` and
+to {lean}`b` as $`t \to +\infty`, then the energy $`\int -df(X)(\gamma t)\, dt` is $`a - b`. -/
 theorem integral_neg_mvfderiv_apply_eq_sub_of_tendsto :
     ∫ t, -mvfderiv 𝓘(ℝ, E) f (γ t) (X (γ t)) = a - b := by
   -- The fundamental theorem of calculus on the real line.

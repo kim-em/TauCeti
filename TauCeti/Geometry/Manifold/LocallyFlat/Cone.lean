@@ -11,46 +11,53 @@ public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
 import TauCeti.Geometry.Manifold.LocallyFlat.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cones over Jordan curves in the 2-sphere are locally flat
 
-Let `γ` be an embedding of the unit circle into the unit sphere `S²` of a three-dimensional real
-inner product space `E`. The cone over `γ`, the map `r • u ↦ r • γ u` of the plane `ℂ` into `E`
-(`TauCeti.sphereCone`), is a **locally flat** embedding with complementary model `ℝ`
-(`TauCeti.isLocallyFlat_sphereCone`): around every point of its image, including the cone point
-`0`, some chart of `E` carries the image onto the coordinate plane `ℂ × {0}`. Away from the cone
-point this is the local flatness of the curve itself, but at the cone point it is a global
-statement about the curve, which is where the Schoenflies theorem enters.
+Let $`\gamma` be an embedding of the unit circle into the unit sphere $`S^2` of a three-dimensional
+real inner product space $`E`. The cone over $`\gamma`, the map
+$`r \cdot u \mapsto r \cdot \gamma u` of the plane $`\mathbb{C}` into $`E`
+({name}`TauCeti.sphereCone`), is a *locally flat* embedding with complementary model $`\mathbb{R}`
+({forward}`TauCeti.isLocallyFlat_sphereCone`): around every point of its image, including the cone
+point $`0`, some chart of $`E` carries the image onto the coordinate plane
+$`\mathbb{C} \times \{0\}`. Away from the cone point this is the local flatness of the curve itself,
+but at the cone point it is a global statement about the curve, which is where the Schoenflies
+theorem enters.
 
 By the Schoenflies theorem on the 2-sphere
-(`TauCeti.IsJordanCurve.exists_homeomorph_image_inner_eq_zero`), some homeomorphism `H` of `S²`
-carries a great circle onto the image of `γ`; a point of `S²` off the curve exists since `S²` is
-simply connected and the circle is not
-(`TauCeti.not_surjective_of_continuous_injective_circle_sphere`). Reparametrizing the great circle
-by a homeomorphism `τ` of the circle, `γ` is `H` composed with a linear isometric embedding `ι` of
-the unit circle of `ℂ` as a great circle, precomposed with `τ`
-(`TauCeti.exists_homeomorph_comp_eq_of_continuous_injective`). Taking cones
-(`Homeomorph.sphereCone`), the cone over `γ` is the homeomorphism `sphereCone H` of `E` applied to
-the linear embedding `ι` of the plane, precomposed with the homeomorphism `sphereCone τ` of the
-plane, and a linear plane in `E` is flat (`LinearMap.isLocallyFlat_of_injective`).
+({name}`TauCeti.IsJordanCurve.exists_homeomorph_image_inner_eq_zero`), some homeomorphism $`H` of
+$`S^2` carries a great circle onto the image of $`\gamma`; a point of $`S^2` off the curve exists
+since $`S^2` is simply connected and the circle is not
+({name (scope := "TauCeti.AlgebraicTopology.Sphere.CircleEmbedding")}`TauCeti.not_surjective_of_continuous_injective_circle_sphere`).
+Reparametrizing the great circle by a homeomorphism $`\tau` of the circle, $`\gamma` is $`H`
+composed with a linear isometric embedding $`\iota` of the unit circle of $`\mathbb{C}` as a great
+circle, precomposed with $`\tau`
+({name}`TauCeti.exists_homeomorph_comp_eq_of_continuous_injective`). Taking cones
+({name}`Homeomorph.sphereCone`), the cone over $`\gamma` is the homeomorphism
+$`\operatorname{sphereCone}(H)` of $`E` applied to the linear embedding $`\iota` of the plane,
+precomposed with the homeomorphism $`\operatorname{sphereCone}(\tau)` of the plane, and a linear
+plane in $`E` is flat ({name}`LinearMap.isLocallyFlat_of_injective`).
 
-This is the local model of a piecewise-linear surface in a `3`-manifold: near a vertex such a
+This is the local model of a piecewise-linear surface in a $`3`-manifold: near a vertex such a
 surface is the cone over a polygonal Jordan curve in a small sphere around the vertex. The analogue
 fails one dimension up, which is why piecewise-linear embeddings need not be locally flat in
-codimension two: the cone over a knotted circle in `S³` is a piecewise-linear disc in `ℝ⁴` that is
-not locally flat at its cone point.
+codimension two: the cone over a knotted circle in $`S^3` is a piecewise-linear disc in
+$`\mathbb{R}^4` that is not locally flat at its cone point.
 
 ## Main results
 
-* `TauCeti.isLocallyFlat_sphereCone`: the cone over an embedded circle in the 2-sphere is a locally
-  flat embedding of the plane into three-space.
+* {forward}`TauCeti.isLocallyFlat_sphereCone`: the cone over an embedded circle in the 2-sphere is a
+  locally flat embedding of the plane into three-space.
 
 ## References
 
-* E. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Springer GTM 47 (1977), for the
-  Schoenflies theorem and for tame surfaces in `3`-manifolds.
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* E. E. Moise, _Geometric Topology in Dimensions 2 and 3_, Springer GTM 47 (1977), for the
+  Schoenflies theorem and for tame surfaces in $`3`-manifolds.
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, for stars and links of points of polyhedra.
 -/
 
@@ -64,10 +71,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 3)]
 
-/-- **The cone over a Jordan curve in the 2-sphere is locally flat.** For an embedding `γ` of the
-unit circle into the unit sphere of a three-dimensional real inner product space `E`, the cone
-`r • u ↦ r • γ u` is a locally flat embedding of the plane `ℂ` into `E`, with complementary model
-`ℝ`. -/
+/-- *The cone over a Jordan curve in the 2-sphere is locally flat.* For an embedding {lean}`γ` of
+the unit circle into the unit sphere of a three-dimensional real inner product space {lean}`E`, the
+cone $`r \cdot u \mapsto r \cdot \gamma u` is a locally flat embedding of the plane $`\mathbb{C}`
+into {lean}`E`, with complementary model $`\mathbb{R}`. -/
 theorem isLocallyFlat_sphereCone {γ : sphere (0 : ℂ) 1 → sphere (0 : E) 1} (hγ : Continuous γ)
     (hγi : Injective γ) : IsLocallyFlat ℂ ℝ (sphereCone fun u => (γ u : E)) := by
   /- By Schoenflies, `γ = H ∘ L ∘ τ` on the circle, for a homeomorphism `H` of the sphere, a

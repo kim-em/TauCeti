@@ -10,6 +10,9 @@ public import Mathlib.Geometry.Manifold.Algebra.LieGroup
 public import Mathlib.Geometry.Manifold.Algebra.LeftInvariantDerivation
 public import Mathlib.Geometry.Manifold.Submersion
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point Lie group
@@ -21,14 +24,14 @@ submersion.
 
 ## Main instances
 
-* `LieGroup.punit`: the point is a Lie group at every regularity.
-* `LeftInvariantDerivation.subsingleton_punit`: its Lie algebra has only one element.
-* `Manifold.isSubmersion_punit`: every map from a manifold to the point is a submersion.
+* {forward}`LieGroup.punit`: the point is a Lie group at every regularity.
+* {forward}`LeftInvariantDerivation.subsingleton_punit`: its Lie algebra has only one element.
+* {forward}`Manifold.isSubmersion_punit`: every map from a manifold to the point is a submersion.
 
 ## References
 
-* `Mathlib.Geometry.Manifold.Algebra.LieGroup`, for the Lie-group regularity classes.
-* `Mathlib.Geometry.Manifold.Submersion`, for submersions.
+* {module}`Mathlib.Geometry.Manifold.Algebra.LieGroup`, for the Lie-group regularity classes.
+* {module}`Mathlib.Geometry.Manifold.Submersion`, for submersions.
 -/
 
 public section
@@ -60,7 +63,7 @@ instance LeftInvariantDerivation.subsingleton_punit {𝕜 : Type u} [Nontriviall
 
 open IsManifold in
 /-- Every map from a manifold to the point is a submersion at every regularity: in a chart it is
-the projection `E ≃ PUnit × E → PUnit`, with the whole model space as complement. -/
+the projection {lean}`E ≃ PUnit × E → PUnit`, with the whole model space as complement. -/
 theorem Manifold.isSubmersion_punit {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E H M : Type*}
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
     [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} [IsManifold I n M]

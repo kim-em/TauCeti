@@ -11,45 +11,50 @@ import Mathlib.Geometry.Manifold.VectorBundle.ContMDiffSection
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.Flow.Diffeomorph
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth retraction onto a regular zero level along a flow
 
-Let `f` be a smooth real function on a boundaryless finite-dimensional manifold `M` whose zero level
-`N = f⁻¹(0)` is compact and contains no critical point. Then a neighbourhood of `N` retracts
-smoothly onto `N` (`TauCeti.exists_contMDiff_retraction_zeroLevel`): there are a smooth map
-`ρ : M → M` fixing `N` pointwise and an open neighbourhood `W` of `N` which `ρ` sends into `N`.
+Let $`f` be a smooth real function on a boundaryless finite-dimensional manifold $`M` whose zero
+level $`N = f^{-1}(0)` is compact and contains no critical point. Then a neighbourhood of $`N`
+retracts smoothly onto $`N` ({forward}`TauCeti.exists_contMDiff_retraction_zeroLevel`): there are a
+smooth map $`\rho : M \to M` fixing $`N` pointwise and an open neighbourhood $`W` of $`N` which
+$`\rho` sends into $`N`.
 
-The retraction follows a flow. A smooth compactly supported field `X` with `df(X) = -1` near `N`
-(`TauCeti.exists_vectorField_mvfderiv_eq_neg_one`) is complete, and its flow `φ` lowers `f` at unit
-speed along every flow line while the line stays where `df(X) = -1`
-(`TauCeti.apply_globalFlow_eq_sub_of_forall_mem`). Near the compact set `N` this holds for all
-small times, so the flow carries a point `x` near `N` to the zero level at time `f x`, forward when
-`f x ≥ 0` and backward when `f x ≤ 0`. The retraction is `ρ x = φ (f x) x`, smooth because the flow
-is jointly smooth in time and space.
+The retraction follows a flow. A smooth compactly supported field $`X` with
+$`\operatorname{df}(X) = -1` near $`N` ({name}`TauCeti.exists_vectorField_mvfderiv_eq_neg_one`) is
+complete, and its flow $`\varphi` lowers $`f` at unit speed along every flow line while the line
+stays where $`\operatorname{df}(X) = -1` ({name}`TauCeti.apply_globalFlow_eq_sub_of_forall_mem`).
+Near the compact set $`N` this holds for all small times, so the flow carries a point $`x` near $`N`
+to the zero level at time $`f(x)`, forward when $`f x \ge 0` and backward when $`f x \le 0`. The
+retraction is $`\rho(x) = \varphi(f(x), x)`, smooth because the flow is jointly smooth in time and
+space.
 
-If `τ` is a smooth involution of `M` that reverses the sign of `f`, the field can be replaced by
-its antisymmetrization `(X - τ^* X) / 2`, which `τ` carries to its negative. The flow then
-satisfies `τ (φ t x) = φ (-t) (τ x)`, so the retraction commutes with `τ`
-(`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive`). When `τ` fixes `N` pointwise,
-for instance when `N` is the fixed curve of the antiholomorphic involution of a Schottky double and
-`f` a defining function odd under it, the retraction is `τ`-invariant on `W`
-(`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive_of_eqOn`). Such a retraction is a
-collar projection whose fibres are preserved by the involution.
+If $`\tau` is a smooth involution of $`M` that reverses the sign of $`f`, the field can be replaced
+by its antisymmetrization $`(X - \tau^* X) / 2`, which $`\tau` carries to its negative. The flow
+then satisfies $`\tau(\varphi(t, x)) = \varphi(-t, \tau(x))`, so the retraction commutes with
+$`\tau` ({forward}`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive`). When $`\tau` fixes
+$`N` pointwise, for instance when $`N` is the fixed curve of the antiholomorphic involution of a
+Schottky double and $`f` a defining function odd under it, the retraction is $`\tau`-invariant on
+$`W` ({forward}`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive_of_eqOn`). Such a
+retraction is a collar projection whose fibres are preserved by the involution.
 
 ## Main results
 
-* `TauCeti.exists_contMDiff_retraction_zeroLevel`: a smooth retraction of a neighbourhood onto a
-  regular compact zero level.
-* `TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive`: for a smooth involution reversing
-  the sign of `f`, the retraction can be chosen to commute with it.
-* `TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive_of_eqOn`: if the involution also
-  fixes the zero level, the retraction is invariant under it on the neighbourhood.
+* {forward}`TauCeti.exists_contMDiff_retraction_zeroLevel`: a smooth retraction of a neighbourhood
+  onto a regular compact zero level.
+* {forward}`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive`: for a smooth involution
+  reversing the sign of $`f`, the retraction can be chosen to commute with it.
+* {forward}`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive_of_eqOn`: if the involution
+  also fixes the zero level, the retraction is invariant under it on the neighbourhood.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, Section 5.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, Section 5.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Theorem 3.1, for the flow of a normalized field.
 -/
 
@@ -65,9 +70,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {f : M → ℝ}
 
 omit [FiniteDimensional ℝ E] in
-/-- The retraction along a given field: a smooth complete field `X` with `df(X) = -1` on an open
-neighbourhood of the compact zero level of `f` gives the retraction `x ↦ φ (f x) x` along its flow
-`φ`. -/
+/-- The retraction along a given field: a smooth complete field {lean}`X` with
+$`\operatorname{df}(X) = -1` on an open neighbourhood of the compact zero level of {lean}`f` gives
+the retraction $`x \mapsto \varphi(f(x), x)` along its flow $`\varphi`. -/
 private theorem exists_retraction_of_vectorField [CompleteSpace E]
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) (hK : IsCompact (f ⁻¹' {0}))
     {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
@@ -103,10 +108,10 @@ private theorem exists_retraction_of_vectorField [CompleteSpace E]
   have h := apply_globalFlow_eq_sub_of_forall_mem hX1 hcomplete hXU hxU
   rwa [sub_self] at h
 
-/-- **Smooth retraction onto a regular zero level.** Let `f` be a smooth function on a boundaryless
-finite-dimensional manifold whose zero level is compact and contains no critical point. Then there
-are a smooth map `ρ` fixing the zero level pointwise and an open neighbourhood `W` of the zero level
-which `ρ` sends into the zero level. -/
+/-- *Smooth retraction onto a regular zero level.* Let {lean}`f` be a smooth function on a
+boundaryless finite-dimensional manifold whose zero level is compact and contains no critical point.
+Then there are a smooth map $`\rho` fixing the zero level pointwise and an open neighbourhood $`W`
+of the zero level which $`\rho` sends into the zero level. -/
 theorem exists_contMDiff_retraction_zeroLevel (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hK : IsCompact (f ⁻¹' {0})) (hreg : ∀ x, f x = 0 → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x ≠ 0) :
     ∃ ρ : M → M, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ ρ ∧ (∀ x, f x = 0 → ρ x = x) ∧
@@ -119,9 +124,10 @@ theorem exists_contMDiff_retraction_zeroLevel (hf : ContMDiff 𝓘(ℝ, E) 𝓘(
   exact ⟨ρ, hρ, hρ0, hρW⟩
 
 omit [T2Space M] in
-/-- The antisymmetrization `X' = (X - τ^* X) / 2` of a smooth field `X` with `df(X) = -1` on `U`,
-for a smooth involution `τ` reversing the sign of `f`: it is smooth, vanishes off a compact set
-when `X` does, has `df(X') = -1` on `U ∩ τ⁻¹ U`, and `τ` carries `-X'` to `X'`. -/
+/-- The antisymmetrization $`X' = (X - \tau^* X) / 2` of a smooth field {lean}`X` with
+$`\operatorname{df}(X) = -1` on {lean}`U`, for a smooth involution {lean}`τ` reversing the sign of
+{lean}`f`: it is smooth, vanishes off a compact set when {lean}`X` does, has
+$`\operatorname{df}(X') = -1` on $`U \cap \tau^{-1} U`, and {lean}`τ` carries $`-X'` to $`X'`. -/
 private theorem exists_antisymmetrization (τ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M)
     (hτ : ∀ x, τ (τ x) = x) (hfτ : ∀ x, f (τ x) = -f x) {X : (x : M) → TangentSpace 𝓘(ℝ, E) x}
     (hX : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E).tangent ∞ (fun x ↦ (⟨x, X x⟩ : TangentBundle 𝓘(ℝ, E) M)))
@@ -174,9 +180,10 @@ private theorem exists_antisymmetrization (τ : M ≃ₘ^∞⟮𝓘(ℝ, E), �
       ← hXsτ, ← smul_neg, neg_sub]
   exact ⟨X', hX's, ⟨_, hC.union (hC.image τ.continuous), hX'C⟩, hX'U, hτX'⟩
 
-/-- **Equivariant smooth retraction onto a regular zero level.** In the setting of
-`TauCeti.exists_contMDiff_retraction_zeroLevel`, let moreover `τ` be a smooth involution of the
-manifold reversing the sign of `f`. Then the retraction `ρ` can be chosen to commute with `τ`. -/
+/-- *Equivariant smooth retraction onto a regular zero level.* In the setting of
+{name}`TauCeti.exists_contMDiff_retraction_zeroLevel`, let moreover {lean}`τ` be a smooth involution
+of the manifold reversing the sign of {lean}`f`. Then the retraction $`\rho` can be chosen to
+commute with {lean}`τ`. -/
 theorem exists_contMDiff_retraction_zeroLevel_of_involutive (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f)
     (hK : IsCompact (f ⁻¹' {0})) (hreg : ∀ x, f x = 0 → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x ≠ 0)
     (τ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, E)⟯ M) (hτ : ∀ x, τ (τ x) = x) (hfτ : ∀ x, f (τ x) = -f x) :
@@ -208,10 +215,10 @@ theorem exists_contMDiff_retraction_zeroLevel_of_involutive (hf : ContMDiff 𝓘
   rw [hρφ, hρφ, hfτ]
   exact h
 
-/-- **Invariant smooth retraction onto a regular zero level.** In the setting of
-`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive`, if the involution `τ` moreover fixes
-the zero level of `f` pointwise, then the retraction `ρ` is `τ`-invariant on the neighbourhood `W`
-which it sends into the zero level. -/
+/-- *Invariant smooth retraction onto a regular zero level.* In the setting of
+{name}`TauCeti.exists_contMDiff_retraction_zeroLevel_of_involutive`, if the involution {lean}`τ`
+moreover fixes the zero level of {lean}`f` pointwise, then the retraction $`\rho` is
+{lean}`τ`-invariant on the neighbourhood $`W` which it sends into the zero level. -/
 theorem exists_contMDiff_retraction_zeroLevel_of_involutive_of_eqOn
     (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ) ∞ f) (hK : IsCompact (f ⁻¹' {0}))
     (hreg : ∀ x, f x = 0 → mfderiv 𝓘(ℝ, E) 𝓘(ℝ) f x ≠ 0)

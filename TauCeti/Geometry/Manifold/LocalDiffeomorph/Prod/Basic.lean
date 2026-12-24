@@ -10,6 +10,8 @@ public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 -- The local-diffeomorphism witnesses are needed to construct their product.
 import all Mathlib.Geometry.Manifold.LocalDiffeomorph
 
+set_option doc.verso true
+
 /-!
 # Products of local diffeomorphisms
 

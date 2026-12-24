@@ -10,55 +10,62 @@ public import TauCeti.Geometry.Manifold.Instances.Quotient
 import Mathlib.Topology.Instances.ZMultiples
 import TauCeti.Geometry.Manifold.Submersion.Diffeomorph
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle family as the orbit space of its deck action
 
-The real representative map `Q(p, t) = (p, [t]_p)` of `TauCeti.CircleFamily.representative`
-identifies the total family of positive-period circles with a quotient of `ℝ_{>0} × ℝ`. This file
-makes that identification explicit. The type synonym `TauCeti.CircleFamily.Cover` of
-`ℝ_{>0} × ℝ` carries the action of `Multiplicative ℤ` by the deck translations
+The real representative map $`Q(p, t) = (p, [t]_p)` of {name}`TauCeti.CircleFamily.representative`
+identifies the total family of positive-period circles with a quotient of
+$`\mathbb{R}_{>0} \times \mathbb{R}`. This file makes that identification explicit. The type synonym
+{forward}`TauCeti.CircleFamily.Cover` of $`\mathbb{R}_{>0} \times \mathbb{R}` carries the action of
+{lean}`Multiplicative ℤ` by the deck translations
 
-`n • (p, t) = (p, t + n p)`,
+$`n \cdot (p, t) = (p, t + n p)`,
 
-whose translation length is the period of the fiber, so it varies with the base point. The action
-is free and properly discontinuous, and each element acts by an analytic map; hence the orbit
-space is an analytic manifold, by `MulAction.instIsManifoldQuotient`. Two real representatives have
-the same image under `Q` exactly when they differ by a deck translation
-(`TauCeti.CircleFamily.representative_eq_representative_iff`), so the deck orbits are the fibers
-of `Q` (`TauCeti.CircleFamily.Cover.orbitRel_iff`), and the induced map from the orbit space is a
-diffeomorphism onto `TauCeti.CircleFamily`
-(`TauCeti.CircleFamily.Cover.quotientDiffeomorph`), with its normalized atlas. It keeps the
-positive period: the orbit of `(p, t)` is sent to `(p, [t]_p)`, a point of period `p`.
+whose translation length is the period of the fiber, so it varies with the base point. The action is
+free and properly discontinuous, and each element acts by an analytic map; hence the orbit space is
+an analytic manifold, by {name}`MulAction.instIsManifoldQuotient`. Two real representatives have the
+same image under $`Q` exactly when they differ by a deck translation
+({name}`TauCeti.CircleFamily.representative_eq_representative_iff`), so the deck orbits are the
+fibers of $`Q` ({forward}`TauCeti.CircleFamily.Cover.orbitRel_iff`), and the induced map from the
+orbit space is a diffeomorphism onto {name}`TauCeti.CircleFamily`
+({forward}`TauCeti.CircleFamily.Cover.quotientDiffeomorph`), with its normalized atlas. It keeps the
+positive period: the orbit of $`(p, t)` is sent to $`(p, [t]_p)`, a point of period $`p`.
 
-The construction follows `TauCeti.PeriodLine`, the fixed-period case for `AddCircle p`.
+The construction follows {name}`TauCeti.PeriodLine`, the fixed-period case for {name}`AddCircle`
+$`p`.
 
 ## Main definitions
 
-* `TauCeti.CircleFamily.Cover`: the real cover `ℝ_{>0} × ℝ`, with the deck action of
-  `Multiplicative ℤ`.
-* `TauCeti.CircleFamily.Cover.ofProd`: the identification of `PositivePeriod × ℝ` with the
-  cover, and `TauCeti.CircleFamily.Cover.prodDiffeomorph`, the same map as a diffeomorphism.
-* `TauCeti.CircleFamily.Cover.quotientDiffeomorph`: the orbit space of the deck action is
-  diffeomorphic to the circle family, through the representative map; for `n = 0` its
-  `Diffeomorph.toHomeomorph` identifies the two as topological spaces.
+* {forward}`TauCeti.CircleFamily.Cover`: the real cover $`\mathbb{R}_{>0} \times \mathbb{R}`, with
+  the deck action of {lean}`Multiplicative ℤ`.
+* {forward}`TauCeti.CircleFamily.Cover.ofProd`: the identification of
+  {forward_lean (ns := TauCeti.CircleFamily.Cover)}`PositivePeriod × ℝ` with the cover, and
+  {forward}`TauCeti.CircleFamily.Cover.prodDiffeomorph`, the same map as a diffeomorphism.
+* {forward}`TauCeti.CircleFamily.Cover.quotientDiffeomorph`: the orbit space of the deck action is
+  diffeomorphic to the circle family, through the representative map; for $`n = 0` its
+  {name}`Diffeomorph.toHomeomorph` identifies the two as topological spaces.
 
 ## Main results
 
-* `TauCeti.CircleFamily.Cover.instIsCancelSMul`,
-  `TauCeti.CircleFamily.Cover.instProperlyDiscontinuousSMul`,
-  `TauCeti.CircleFamily.Cover.instContMDiffConstSMul`: the deck action is free, properly
+* {forward}`TauCeti.CircleFamily.Cover.instIsCancelSMul`,
+  {forward}`TauCeti.CircleFamily.Cover.instProperlyDiscontinuousSMul`,
+  {forward}`TauCeti.CircleFamily.Cover.instContMDiffConstSMul`: the deck action is free, properly
   discontinuous, and by analytic maps.
-* `TauCeti.CircleFamily.Cover.orbitRel_iff`: the orbit relation is equality under `Q`.
-* `TauCeti.CircleFamily.Cover.quotientDiffeomorph_mk`,
-  `TauCeti.CircleFamily.Cover.quotientDiffeomorph_symm_representative`: the diffeomorphism sends
-  the orbit of `(p, t)` to `(p, [t]_p)`, and its inverse sends `(p, [t]_p)` back to that orbit.
+* {forward}`TauCeti.CircleFamily.Cover.orbitRel_iff`: the orbit relation is equality under $`Q`.
+* {forward}`TauCeti.CircleFamily.Cover.quotientDiffeomorph_mk`,
+  {forward}`TauCeti.CircleFamily.Cover.quotientDiffeomorph_symm_representative`: the diffeomorphism
+  sends the orbit of $`(p, t)` to $`(p, [t]_p)`, and its inverse sends $`(p, [t]_p)` back to that
+  orbit.
 
 ## References
 
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.3
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.3
   (covering spaces and deck transformations).
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -73,8 +80,9 @@ namespace TauCeti
 
 namespace CircleFamily
 
-/-- The real cover `ℝ_{>0} × ℝ` of the circle family, a type synonym for `PositivePeriod × ℝ`
-carrying the deck action `n • (p, t) = (p, t + n p)` of `Multiplicative ℤ`. -/
+/-- The real cover $`\mathbb{R}_{>0} \times \mathbb{R}` of the circle family, a type synonym for
+{lean}`PositivePeriod × ℝ` carrying the deck action $`n \cdot (p, t) = (p, t + n p)` of
+{lean}`Multiplicative ℤ`. -/
 def Cover : Type := PositivePeriod × ℝ
 
 namespace Cover
@@ -93,24 +101,24 @@ instance : ChartedSpace (ModelProd ℝ ℝ) Cover :=
 instance {n : ℕ∞ω} : IsManifold (𝓘(ℝ).prod 𝓘(ℝ)) n Cover :=
   inferInstanceAs (IsManifold (𝓘(ℝ).prod 𝓘(ℝ)) n (PositivePeriod × ℝ))
 
-/-- The identification of `PositivePeriod × ℝ` with the real cover. -/
+/-- The identification of {lean}`PositivePeriod × ℝ` with the real cover. -/
 def ofProd : PositivePeriod × ℝ ≃ Cover := Equiv.refl _
 
 /- `Cover` carries the topology and the manifold structure of `PositivePeriod × ℝ`, and `ofProd` is
 the identity map; this is why its smoothness in both directions holds by `contMDiff_id`. -/
 
-/-- The identification of `PositivePeriod × ℝ` with the real cover is a diffeomorphism. -/
+/-- The identification of {lean}`PositivePeriod × ℝ` with the real cover is a diffeomorphism. -/
 def prodDiffeomorph (n : ℕ∞ω) :
     (PositivePeriod × ℝ) ≃ₘ^n⟮𝓘(ℝ).prod 𝓘(ℝ), 𝓘(ℝ).prod 𝓘(ℝ)⟯ Cover where
   toEquiv := ofProd
   contMDiff_toFun := contMDiff_id
   contMDiff_invFun := contMDiff_id
 
-/-- The diffeomorphism `prodDiffeomorph n` is the identification `ofProd`. -/
+/-- The diffeomorphism {lean}`prodDiffeomorph n` is the identification {name}`ofProd`. -/
 @[simp]
 theorem coe_prodDiffeomorph (n : ℕ∞ω) : ⇑(prodDiffeomorph n) = ofProd := (rfl)
 
-/-- The inverse of `prodDiffeomorph n` is the inverse identification `ofProd.symm`. -/
+/-- The inverse of {lean}`prodDiffeomorph n` is the inverse identification {lean}`ofProd.symm`. -/
 @[simp]
 theorem coe_prodDiffeomorph_symm (n : ℕ∞ω) : ⇑(prodDiffeomorph n).symm = ofProd.symm := (rfl)
 
@@ -119,24 +127,25 @@ theorem coe_prodDiffeomorph_symm (n : ℕ∞ω) : ⇑(prodDiffeomorph n).symm = 
 instance : SMul (Multiplicative ℤ) Cover where
   smul k z := ofProd ((ofProd.symm z).1, (ofProd.symm z).2 + k.toAdd * ((ofProd.symm z).1 : ℝ))
 
-/-- The integer `k` acts on the real cover by the deck translation `(p, t) ↦ (p, t + k p)`. -/
+/-- The integer {lean}`k` acts on the real cover by the deck translation
+$`(p, t) \mapsto (p, t + k p)`. -/
 @[simp]
 theorem smul_ofProd (k : Multiplicative ℤ) (z : PositivePeriod × ℝ) :
     k • ofProd z = ofProd (z.1, z.2 + k.toAdd * (z.1 : ℝ)) := (rfl)
 
-/-- The integer `k` acts on the real cover by the deck translation `(p, t) ↦ (p, t + k p)`, read
-in `PositivePeriod × ℝ`. -/
+/-- The integer {lean}`k` acts on the real cover by the deck translation
+$`(p, t) \mapsto (p, t + k p)`, read in {lean}`PositivePeriod × ℝ`. -/
 @[simp]
 theorem ofProd_symm_smul (k : Multiplicative ℤ) (z : Cover) :
     ofProd.symm (k • z) =
       ((ofProd.symm z).1, (ofProd.symm z).2 + k.toAdd * ((ofProd.symm z).1 : ℝ)) := (rfl)
 
-/-- `Multiplicative ℤ` acts on the real cover by the deck translations. -/
+/-- {lean}`Multiplicative ℤ` acts on the real cover by the deck translations. -/
 instance : MulAction (Multiplicative ℤ) Cover where
   one_smul z := ofProd.symm.injective (by simp)
   mul_smul j k z := ofProd.symm.injective (by simp; ring)
 
-/-- The deck translation by `k` is the analytic map `(p, t) ↦ (p, t + k p)`. -/
+/-- The deck translation by {lean}`k` is the analytic map $`(p, t) \mapsto (p, t + k p)`. -/
 private theorem contMDiff_deck (k : ℤ) {n : ℕ∞ω} :
     ContMDiff (𝓘(ℝ).prod 𝓘(ℝ)) (𝓘(ℝ).prod 𝓘(ℝ)) n
       fun z : PositivePeriod × ℝ ↦ (z.1, z.2 + k * (z.1 : ℝ)) :=
@@ -225,7 +234,7 @@ private theorem isLocalDiffeomorph_coverRep (n : ℕ∞ω) :
   ((prodDiffeomorph n).symm.isLocalDiffeomorph z).comp _ _ (isLocalDiffeomorph_representative n _)
 
 /-- The map from the orbit space to the circle family induced by the representative map: the
-orbit relation is the kernel of `coverRep` (`orbitRel_iff`), which is surjective. -/
+orbit relation is the kernel of {name}`coverRep` ({name}`orbitRel_iff`), which is surjective. -/
 private def quotientEquiv :
     MulAction.orbitRel.Quotient (Multiplicative ℤ) Cover ≃ CircleFamily :=
   (Quotient.congrRight fun _ _ ↦ orbitRel_iff).trans
@@ -242,9 +251,9 @@ private theorem isLocalDiffeomorph_quotientMk_cover :
       (Quotient.mk (MulAction.orbitRel (Multiplicative ℤ) Cover)) :=
   isLocalDiffeomorph_quotientMk
 
-/-- **The deck quotient of the circle family.** The orbit space of the deck action of
-`Multiplicative ℤ` on the real cover is diffeomorphic to the circle family, by the map induced by
-the representative map `(p, t) ↦ (p, [t]_p)`. -/
+/-- *The deck quotient of the circle family.* The orbit space of the deck action of
+{lean}`Multiplicative ℤ` on the real cover is diffeomorphic to the circle family, by the map induced
+by the representative map $`(p, t) \mapsto (p, [t]_p)`. -/
 def quotientDiffeomorph :
     MulAction.orbitRel.Quotient (Multiplicative ℤ) Cover ≃ₘ^n⟮𝓘(ℝ).prod 𝓘(ℝ), 𝓘(ℝ).prod 𝓘(ℝ)⟯
       CircleFamily :=
@@ -256,13 +265,13 @@ def quotientDiffeomorph :
     ((isLocalDiffeomorph_coverRep n).isSubmersion_comp Manifold.IsSubmersion.id)
     (funext quotientEquiv_mk)
 
-/-- The deck quotient diffeomorphism sends the orbit of `(p, t)` to `(p, [t]_p)`. -/
+/-- The deck quotient diffeomorphism sends the orbit of $`(p, t)` to $`(p, [t]_p)`. -/
 @[simp]
 theorem quotientDiffeomorph_mk (z : Cover) :
     quotientDiffeomorph n (Quotient.mk _ z) = representative (ofProd.symm z) := by
   rw [quotientDiffeomorph, Equiv.diffeomorphOfSubmersions_apply, quotientEquiv_mk]
 
-/-- The inverse deck quotient diffeomorphism sends `(p, [t]_p)` to the orbit of `(p, t)`. -/
+/-- The inverse deck quotient diffeomorphism sends $`(p, [t]_p)` to the orbit of $`(p, t)`. -/
 @[simp]
 theorem quotientDiffeomorph_symm_representative (z : PositivePeriod × ℝ) :
     (quotientDiffeomorph n).symm (representative z) = Quotient.mk _ (ofProd z) :=

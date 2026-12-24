@@ -13,42 +13,45 @@ public import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
 import Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear
 import TauCeti.Geometry.Manifold.Algebra.LieGroup
 public import TauCeti.Geometry.Manifold.PullbackGroupoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native symplectic Lie group
 
-The canonical multiplicative equivalence between `Matrix.symplecticGroup` and the closed
-subgroup `TauCeti.GLSymplectic` identifies their subspace topologies. Pulling back the
-closed-subgroup charts gives a real Lie group structure on the original matrix carrier.
-The inclusion into the units is a smooth embedding, and its differential gives the
-Lie-algebra equivalence to `LieAlgebra.Symplectic.sp` with scalars restricted to `ℝ`.
+The canonical multiplicative equivalence between {name}`Matrix.symplecticGroup` and the closed
+subgroup {name}`TauCeti.GLSymplectic` identifies their subspace topologies. Pulling back the
+closed-subgroup charts gives a real Lie group structure on the original matrix carrier. The
+inclusion into the units is a smooth embedding, and its differential gives the Lie-algebra
+equivalence to {name}`LieAlgebra.Symplectic.sp` with scalars restricted to $`\mathbb{R}`.
 
-For matrix-valued results, use `open scoped Matrix.Norms.Operator` and
-`attribute [local instance] Matrix.linftyOpTopologicalSpace`, as for the special linear group.
+For matrix-valued results, use {lit}`open scoped Matrix.Norms.Operator` and
+{lit}`attribute [local instance] Matrix.linftyOpTopologicalSpace`, as for the special linear group.
 The topology of this operator norm agrees with the entrywise topology.
 
 ## Main results
 
-* `TauCeti.Lie.symplecticGroupChartedSpace` and `TauCeti.Lie.symplecticGroup_lieGroup` give
-  the native charts and smooth group structure.
-* `TauCeti.Lie.isSmoothEmbedding_ofSymplecticGroup` proves that the original matrix-to-units
-  map is a smooth embedding.
-* `TauCeti.Lie.symplecticGroupLieAlgebraEquiv` identifies the native Lie algebra with the
+* {forward}`TauCeti.Lie.symplecticGroupChartedSpace` and
+  {forward}`TauCeti.Lie.symplecticGroup_lieGroup` give the native charts and smooth group structure.
+* {forward}`TauCeti.Lie.isSmoothEmbedding_ofSymplecticGroup` proves that the original
+  matrix-to-units map is a smooth embedding.
+* {forward}`TauCeti.Lie.symplecticGroupLieAlgebraEquiv` identifies the native Lie algebra with the
   symplectic matrix Lie algebra.
-* `TauCeti.Lie.restrictScalarsIncl_symplecticGroupLieAlgebraEquiv_apply` identifies the
+* {forward}`TauCeti.Lie.restrictScalarsIncl_symplecticGroupLieAlgebraEquiv_apply` identifies the
   equivalence with the differential of the inclusion in matrix coordinates.
-* `TauCeti.Lie.contMDiff_val_symplecticGroup`: the inclusion into the matrices is smooth.
-* `TauCeti.Lie.instContMDiffSMulSymplecticGroup`: the symplectic group acts smoothly on the
-  column vectors `l ⊕ l → 𝕜` by matrix multiplication.
-* `TauCeti.Lie.mvfderiv_val_symplecticGroup_adjointContinuousLinearMap`: read through the
-  differential `dι` at `1` of the inclusion into the matrices, the adjoint action is conjugation,
-  `dι(Ad_g ξ) = g dι(ξ) g⁻¹`.
+* {forward}`TauCeti.Lie.contMDiff_val_symplecticGroup`: the inclusion into the matrices is smooth.
+* {forward}`TauCeti.Lie.instContMDiffSMulSymplecticGroup`: the symplectic group acts smoothly on the
+  column vectors $`l \oplus l \to \mathbb{k}` by matrix multiplication.
+* {forward}`TauCeti.Lie.mvfderiv_val_symplecticGroup_adjointContinuousLinearMap`: read through the
+  differential $`d\iota` at $`1` of the inclusion into the matrices, the adjoint action is
+  conjugation, $`d\iota(\operatorname{Ad}_g \xi) = g \, d\iota(\xi) \, g^{-1}`.
 
 ## References
 
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222
   (2015), §1.2.4 and Proposition 3.25.
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Theorem 20.12.
 -/
 
@@ -281,8 +284,10 @@ theorem contMDiff_val_symplecticGroup :
   exact ((congrArg Units.val (symplecticGroupToGLSmoothHom_apply l 𝕜 g)).trans
     (GLSymplectic.coe_ofSymplecticGroup l 𝕜 g)).symm
 
-/-- The symplectic group acts smoothly on the column vectors `l ⊕ l → 𝕜` by matrix
-multiplication, `g • v = g *ᵥ v`. -/
+/-- The symplectic group acts smoothly on the column vectors $`l \oplus l \to \mathbb{k}` by matrix
+multiplication,
+{lean}`∀ (g : Matrix.symplecticGroup l 𝕜) (v : l ⊕ l → 𝕜), g • v = (g : Matrix (l ⊕ l) (l ⊕ l) 𝕜) *ᵥ v`.
+-/
 instance instContMDiffSMulSymplecticGroup :
     ContMDiffSMul 𝓘(ℝ, SymplecticGroupModel l 𝕜) 𝓘(ℝ, l ⊕ l → 𝕜) ∞
       (Matrix.symplecticGroup l 𝕜) (l ⊕ l → 𝕜) where
@@ -296,8 +301,9 @@ instance instContMDiffSMulSymplecticGroup :
         |>.toContinuousBilinearMap.isBoundedBilinearMap.contDiff.contMDiff
     exact hB.comp ((contMDiff_val_symplecticGroup l 𝕜).prodMap contMDiff_id)
 
-/-- **The adjoint action of the symplectic group is conjugation.** For the differential `dι` at
-`1` of the inclusion `ι` of the symplectic group into the matrices, `dι(Ad_g ξ) = g dι(ξ) g⁻¹`. -/
+/-- *The adjoint action of the symplectic group is conjugation.* For the differential $`d\iota` at
+$`1` of the inclusion $`\iota` of the symplectic group into the matrices,
+$`d\iota(\operatorname{Ad}_g \xi) = g \, d\iota(\xi) \, g^{-1}`. -/
 theorem mvfderiv_val_symplecticGroup_adjointContinuousLinearMap (g : Matrix.symplecticGroup l 𝕜)
     (ξ : GroupLieAlgebra 𝓘(ℝ, SymplecticGroupModel l 𝕜) (Matrix.symplecticGroup l 𝕜)) :
     mvfderiv 𝓘(ℝ, SymplecticGroupModel l 𝕜)

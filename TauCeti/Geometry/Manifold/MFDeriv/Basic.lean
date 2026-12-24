@@ -9,54 +9,64 @@ public import Mathlib.Geometry.Manifold.MFDeriv.Basic
 import Mathlib.Geometry.Manifold.MFDeriv.Atlas
 import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about manifold derivatives
 
-This file collects general facts about `mfderiv` that need nothing beyond Mathlib's basic
+This file collects general facts about {name}`mfderiv` that need nothing beyond Mathlib's basic
 manifold-derivative API and the derivatives of extended charts.
 
 ## Main results
 
-* `TauCeti.mfderiv_comp_of_apply_eq_self`: the chain rule at a fixed point `f x = x` of the
-  inner map, with both derivatives taken at `x`, so no cast between `T_(f x) M` and `T_x M` is
-  needed.
-* `TauCeti.mfderiv_apply_mfderiv_of_apply_eq_self_of_eventuallyEq`: if `f ∘ φ = R ∘ f` near a
-  fixed point `x` of `φ`, with `R` continuous linear, then `df_x ∘ dφ_x = R ∘ df_x`.
-* `HasMFDerivAt.iterate`: the chain rule for iterates at a fixed point, `d(f^[n])_x = (df_x) ^ n`.
-* `TauCeti.mdifferentiableAt_iterate`: if `f` is differentiable at the first `n` points of the
-  orbit of `x`, then `f^[n]` is differentiable at `x`.
-* `TauCeti.surjective_mfderiv_id`: the identity map has surjective differential.
-* `MDifferentiableOn.eventually_mdifferentiableAt`: a map differentiable on a neighbourhood of
-  `x` is differentiable at every point near `x`.
-* `TauCeti.mfderiv_injective_of_leftInverse`: a map with a left inverse differentiable along its
-  image has injective derivative.
-* `TauCeti.mfderiv_apply_mfderiv_of_eventuallyEq_comp`: if `Φ ∘ Ψ = κ` near `x`, then `dΦ` takes
-  `dΨ(u)` to `dκ(u)`.
-* `MDifferentiableAt.mfderiv_apply_mfderiv_of_eventuallyEq_id`,
-  `MDifferentiableAt.surjective_mfderiv_of_eventuallyEq_id`: if `g ∘ f =ᶠ[𝓝 x] id`, then
-  `dg_(f x) (df_x v) = v` and `dg_(f x)` is surjective.
-* `TauCeti.surjective_mfderiv_of_comp_eq`: a map `k` with `i₂ ∘ k = π ∘ j` along immersions `i₁`,
-  `i₂` has surjective derivative when `dπ` is surjective and every tangent vector whose image under
-  `dπ` is tangent to the image of `i₂` is carried by `di₁` into the image of `d(i₁ ∘ j)`.
-* `TauCeti.mfderiv_comp_const_add_smul_apply`: the chain rule for the affine reparametrization
-  `w ↦ c + ε • w` of a map from a normed space, `d(u(c + ε •))_w = ε • du_(c + ε • w)`, with no
+* {forward}`TauCeti.mfderiv_comp_of_apply_eq_self`: the chain rule at a fixed point $`f(x) = x` of
+  the inner map, with both derivatives taken at $`x`, so no cast between $`T_{f x} M` and $`T_x M`
+  is needed.
+* {forward}`TauCeti.mfderiv_apply_mfderiv_of_apply_eq_self_of_eventuallyEq`: if
+  $`f \circ \varphi = R \circ f` near a fixed point $`x` of $`\varphi`, with $`R` continuous linear,
+  then $`df_x \circ d\varphi_x = R \circ df_x`.
+* {forward}`HasMFDerivAt.iterate`: the chain rule for iterates at a fixed point,
+  $`d(f^n)_x = (df_x)^n`.
+* {forward}`TauCeti.mdifferentiableAt_iterate`: if $`f` is differentiable at the first $`n` points
+  of the orbit of $`x`, then $`f^n` is differentiable at $`x`.
+* {forward}`TauCeti.surjective_mfderiv_id`: the identity map has surjective differential.
+* {forward}`MDifferentiableOn.eventually_mdifferentiableAt`: a map differentiable on a neighbourhood
+  of $`x` is differentiable at every point near $`x`.
+* {forward}`TauCeti.mfderiv_injective_of_leftInverse`: a map with a left inverse differentiable
+  along its image has injective derivative.
+* {forward}`TauCeti.mfderiv_apply_mfderiv_of_eventuallyEq_comp`: if $`\Phi \circ \Psi = \kappa` near
+  $`x`, then $`d\Phi` takes $`d\Psi(u)` to $`d\kappa(u)`.
+* {forward}`MDifferentiableAt.mfderiv_apply_mfderiv_of_eventuallyEq_id`,
+  {forward}`MDifferentiableAt.surjective_mfderiv_of_eventuallyEq_id`: if
+  $`g \circ f = \operatorname{id}` near $`x`, then $`dg_{f x} (df_x v) = v` and $`dg_{f x}` is
+  surjective.
+* {forward}`TauCeti.surjective_mfderiv_of_comp_eq`: a map $`k` with $`i_2 \circ k = \pi \circ j`
+  along immersions $`i_1`, $`i_2` has surjective derivative when $`d\pi` is surjective and every
+  tangent vector whose image under $`d\pi` is tangent to the image of $`i_2` is carried by $`di_1`
+  into the image of $`d(i_1 \circ j)`.
+* {forward}`TauCeti.mfderiv_comp_const_add_smul_apply`: the chain rule for the affine
+  reparametrization $`w \mapsto c + \varepsilon \cdot w` of a map from a normed space,
+  $`d(u(c + \varepsilon \cdot))_w = \varepsilon \cdot du_{c + \varepsilon \cdot w}`, with no
   differentiability hypothesis.
-* `TauCeti.finiteDimensional_of_injective_mfderiv`: a map into a finite-dimensional manifold
-  whose differential is injective at some point has a finite-dimensional source model.
-* `TauCeti.injective_mfderiv_of_injective_mfderiv_comp`: if `d(g ∘ f)_x` is injective and `f`, `g`
-  are differentiable at `x`, `f x`, then `df_x` is injective.
-* `TauCeti.injective_mfderiv_comp`: if `df_x` and `dg_(f x)` are injective, so is `d(g ∘ f)_x`.
-* `TauCeti.surjective_mfderiv_comp`: if `f` and `g` are differentiable at `x` and `f x` with
-  surjective differentials, then `d(g ∘ f)_x` is surjective.
-* `TauCeti.range_mfderiv_comp`: the range of `d(g ∘ f)_x` is the image under `dg_(f x)` of the
-  range of `df_x`.
-* `TauCeti.mfderiv_comp_eq_zero_iff_of_injective`: if `dg_(f x)` is injective, `d(g ∘ f)_x`
-  vanishes exactly when `df_x` does.
-* `TauCeti.mfderiv_ne_zero_of_injective`: an injective differential out of a manifold with a
-  nontrivial model space is nonzero.
-* `TauCeti.injective_mfderiv_of_eventuallyEq_comp_extChartAt`: a map agreeing near `x` with
-  `g ∘ extChartAt I x` has injective differential at `x` when `g` does at the chart image of `x`.
+* {forward}`TauCeti.finiteDimensional_of_injective_mfderiv`: a map into a finite-dimensional
+  manifold whose differential is injective at some point has a finite-dimensional source model.
+* {forward}`TauCeti.injective_mfderiv_of_injective_mfderiv_comp`: if $`d(g \circ f)_x` is injective
+  and $`f`, $`g` are differentiable at $`x`, $`f(x)`, then $`df_x` is injective.
+* {forward}`TauCeti.injective_mfderiv_comp`: if $`df_x` and $`dg_{f x}` are injective, so is
+  $`d(g \circ f)_x`.
+* {forward}`TauCeti.surjective_mfderiv_comp`: if $`f` and $`g` are differentiable at $`x` and
+  $`f(x)` with surjective differentials, then $`d(g \circ f)_x` is surjective.
+* {forward}`TauCeti.range_mfderiv_comp`: the range of $`d(g \circ f)_x` is the image under
+  $`dg_{f x}` of the range of $`df_x`.
+* {forward}`TauCeti.mfderiv_comp_eq_zero_iff_of_injective`: if $`dg_{f x}` is injective,
+  $`d(g \circ f)_x` vanishes exactly when $`df_x` does.
+* {forward}`TauCeti.mfderiv_ne_zero_of_injective`: an injective differential out of a manifold with
+  a nontrivial model space is nonzero.
+* {forward}`TauCeti.injective_mfderiv_of_eventuallyEq_comp_extChartAt`: a map agreeing near $`x`
+  with $`g \circ \operatorname{extChartAt}(I, x)` has injective differential at $`x` when $`g` does
+  at the chart image of $`x`.
 -/
 
 public section
@@ -71,8 +81,9 @@ variable {𝕜 E H M : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
 
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N] in
-/-- The chain rule at a fixed point: if `f x = x`, the derivative of `g ∘ f` at `x` is the
-composite of the derivatives of `g` and `f` at `x`, the tangent space at `f x` being that at `x`. -/
+/-- The chain rule at a fixed point: if {lean}`f x = x`, the derivative of $`g \circ f` at {lean}`x`
+is the composite of the derivatives of {lean}`g` and {lean}`f` at {lean}`x`, the tangent space at
+{lean}`f x` being that at {lean}`x`. -/
 theorem mfderiv_comp_of_apply_eq_self {f : M → M} {g : M → N} (hg : MDifferentiableAt I J g x)
     (hf : MDifferentiableAt I I f x) (hfx : f x = x) :
     mfderiv I J (g ∘ f) x = (mfderiv I J g x).comp (mfderiv I I f x) := by
@@ -83,9 +94,10 @@ theorem mfderiv_comp_of_apply_eq_self {f : M → M} {g : M → N} (hg : MDiffere
   exact h
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] in
-/-- **Linearizing a conjugacy at a fixed point.** If `f ∘ φ = R ∘ f` near a fixed point `x` of
-`φ`, for a map `f` into a normed space and a continuous linear map `R`, then the differential of
-`f` at `x` intertwines the differential of `φ` at `x` with `R`. -/
+/-- *Linearizing a conjugacy at a fixed point.* If $`f \circ \varphi = R \circ f` near a fixed point
+{lean}`x` of {lean}`φ`, for a map {lean}`f` into a normed space and a continuous linear map
+{lean}`R`, then the differential of {lean}`f` at {lean}`x` intertwines the differential of {lean}`φ`
+at {lean}`x` with {lean}`R`. -/
 theorem mfderiv_apply_mfderiv_of_apply_eq_self_of_eventuallyEq {φ : M → M} {f : M → F}
     {R : F →L[𝕜] F} (hf : MDifferentiableAt I 𝓘(𝕜, F) f x) (hφ : MDifferentiableAt I I φ x)
     (hx : φ x = x) (hfφ : f ∘ φ =ᶠ[𝓝 x] R ∘ f) (v : TangentSpace I x) :
@@ -94,9 +106,9 @@ theorem mfderiv_apply_mfderiv_of_apply_eq_self_of_eventuallyEq {φ : M → M} {f
   rwa [mfderiv_comp_of_apply_eq_self hf hφ hx, ContinuousLinearMap.comp_apply,
     mfderiv_comp_apply x R.mdifferentiableAt hf, R.mfderiv_eq] at h
 
-/-- **The chain rule for iterates at a fixed point.** If `f x = x` and `f` has differential `f'`
-at `x`, an endomorphism of `T_x M`, then `f^[n]` has differential `f' ^ n` at `x`. This is the
-manifold version of `HasFDerivAt.iterate`. -/
+/-- *The chain rule for iterates at a fixed point.* If {lean}`f x = x` and {lean}`f` has
+differential {lean}`f'` at {lean}`x`, an endomorphism of $`T_x M`, then $`f^n` has differential
+$`f'^n` at {lean}`x`. This is the manifold version of {name}`HasFDerivAt.iterate`. -/
 theorem _root_.HasMFDerivAt.iterate {f : M → M} {f' : TangentSpace I x →L[𝕜] TangentSpace I x}
     (hf : HasMFDerivAt I I f x f') (hx : f x = x) (n : ℕ) :
     HasMFDerivAt I I f^[n] x (f' ^ n) := by
@@ -108,8 +120,8 @@ theorem _root_.HasMFDerivAt.iterate {f : M → M} {f' : TangentSpace I x →L[�
     have ihn' : HasMFDerivAt I I f^[n] (f x) (f' ^ n) := by rw [hx]; exact ihn
     exact ihn'.comp x hf
 
-/-- **Iterates of a map differentiable along an orbit.** If `f` is differentiable at the points
-`f^[m] x`, `m < n`, of the orbit of `x`, then `f^[n]` is differentiable at `x`. -/
+/-- *Iterates of a map differentiable along an orbit.* If {lean}`f` is differentiable at the points
+$`f^m x`, $`m < n`, of the orbit of {lean}`x`, then $`f^n` is differentiable at {lean}`x`. -/
 theorem mdifferentiableAt_iterate {f : M → M} {n : ℕ}
     (hf : ∀ m < n, MDifferentiableAt I I f (f^[m] x)) : MDifferentiableAt I I f^[n] x := by
   induction n with
@@ -125,17 +137,18 @@ theorem surjective_mfderiv_id : Function.Surjective (mfderiv I I (@id M) x) := b
 
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N] in
-/-- A map differentiable on a neighbourhood `s` of `x` is differentiable at every point near `x`.
-This is the manifold version of `DifferentiableOn.eventually_differentiableAt`. -/
+/-- A map differentiable on a neighbourhood {lean}`s` of {lean}`x` is differentiable at every point
+near {lean}`x`. This is the manifold version of
+{name}`DifferentiableOn.eventually_differentiableAt`. -/
 theorem _root_.MDifferentiableOn.eventually_mdifferentiableAt {f : M → N} {s : Set M}
     (h : MDifferentiableOn I J f s) (hs : s ∈ 𝓝 x) : ∀ᶠ y in 𝓝 x, MDifferentiableAt I J f y :=
   (eventually_eventually_nhds.2 hs).mono fun _ => h.mdifferentiableAt
 
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N] in
-/-- A map `f` with a left inverse `g` has injective derivative at every point `x` where `f` is
-differentiable and `g` is differentiable at `f x`: by the chain rule, `dg_(f x)` is a left inverse
-of `df_x`. -/
+/-- A map {lean}`f` with a left inverse {lean}`g` has injective derivative at every point {lean}`x`
+where {lean}`f` is differentiable and {lean}`g` is differentiable at {lean}`f x`: by the chain rule,
+$`dg_{f x}` is a left inverse of $`df_x`. -/
 theorem mfderiv_injective_of_leftInverse {f : M → N} {g : N → M}
     (hg : MDifferentiableAt J I g (f x)) (hf : MDifferentiableAt I J f x)
     (hgf : Function.LeftInverse g f) : Function.Injective (mfderiv I J f x) := by
@@ -148,8 +161,8 @@ variable {E' H' N E'' H'' P : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E
   [TopologicalSpace H'] {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [TopologicalSpace H'']
   {K : ModelWithCorners 𝕜 E'' H''} [TopologicalSpace P] [ChartedSpace H'' P] in
-/-- If `Φ ∘ Ψ = κ` on a neighbourhood of `x`, the differential of `Φ` at `Ψ x` takes `dΨ(u)` to
-`dκ(u)`. -/
+/-- If $`\Phi \circ \Psi = \kappa` on a neighbourhood of {lean}`x`, the differential of {lean}`Φ` at
+{lean}`Ψ x` takes $`d\Psi(u)` to $`d\kappa(u)`. -/
 theorem mfderiv_apply_mfderiv_of_eventuallyEq_comp {Ψ : M → N} {Φ : N → P} {κ : M → P}
     (hΦΨ : Φ ∘ Ψ =ᶠ[𝓝 x] κ) (hΦ : MDifferentiableAt J K Φ (Ψ x))
     (hΨ : MDifferentiableAt I J Ψ x) (u : TangentSpace I x) :
@@ -163,14 +176,14 @@ section EventuallyEqId
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N]
 
-/-- If `g ∘ f =ᶠ[𝓝 x] id` and both maps are differentiable, then `dg_(f x) (df_x v) = v`. -/
+/-- If {lean}`g ∘ f =ᶠ[𝓝 x] id` and both maps are differentiable, then $`dg_{f x} (df_x v) = v`. -/
 theorem _root_.MDifferentiableAt.mfderiv_apply_mfderiv_of_eventuallyEq_id {f : M → N} {g : N → M}
     (hg : MDifferentiableAt J I g (f x)) (hf : MDifferentiableAt I J f x)
     (hgf : g ∘ f =ᶠ[𝓝 x] id) (v : TangentSpace I x) :
     mfderiv J I g (f x) (mfderiv I J f x v) = v := by
   simpa using mfderiv_apply_mfderiv_of_eventuallyEq_comp hgf hg hf v
 
-/-- If `g ∘ f =ᶠ[𝓝 x] id` and both maps are differentiable, then `dg_(f x)` is surjective. -/
+/-- If {lean}`g ∘ f =ᶠ[𝓝 x] id` and both maps are differentiable, then $`dg_{f x}` is surjective. -/
 theorem _root_.MDifferentiableAt.surjective_mfderiv_of_eventuallyEq_id {f : M → N} {g : N → M}
     (hg : MDifferentiableAt J I g (f x)) (hf : MDifferentiableAt I J f x)
     (hgf : g ∘ f =ᶠ[𝓝 x] id) : Function.Surjective (mfderiv J I g (f x)) :=
@@ -187,11 +200,12 @@ variable {E₁ H₁ M₁ E₂ H₂ M₂ F H' N F₂ H₂' N₂ : Type*}
   [TopologicalSpace N] [ChartedSpace H' N]
   [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] [TopologicalSpace H₂'] {J₂ : ModelWithCorners 𝕜 F₂ H₂'}
   [TopologicalSpace N₂] [ChartedSpace H₂' N₂] in
-/-- **Surjectivity of a derivative by a diagram chase.** Let `k : M → M₂` cover `π ∘ j`, for maps
-`j : M → M₁` and `π : M₁ → N₂`, along `i₂ : M₂ → N₂`, that is `i₂ ∘ k = π ∘ j`, and let
-`i₁ : M₁ → N` and `i₂` have injective derivatives. Suppose `dπ` is surjective at `j x`, and every
-tangent vector `v` of `M₁` at `j x` with `dπ v` in the image of `di₂` has `di₁ v` in the image of
-`d(i₁ ∘ j)`. Then `dk` is surjective at `x`. -/
+/-- *Surjectivity of a derivative by a diagram chase.* Let $`k : M \to M_2` cover $`\pi \circ j`,
+for maps $`j : M \to M_1` and $`\pi : M_1 \to N_2`, along $`i_2 : M_2 \to N_2`, that is
+$`i_2 \circ k = \pi \circ j`, and let $`i_1 : M_1 \to N` and {lean}`i₂` have injective derivatives.
+Suppose $`d\pi` is surjective at {lean}`j x`, and every tangent vector $`v` of {lean}`M₁` at
+{lean}`j x` with $`d\pi(v)` in the image of $`di_2` has $`di_1 v` in the image of $`d(i_1 \circ j)`.
+Then $`dk` is surjective at {lean}`x`. -/
 theorem surjective_mfderiv_of_comp_eq {i₁ : M₁ → N} {i₂ : M₂ → N₂} {π : M₁ → N₂} {j : M → M₁}
     {k : M → M₂} (hj : MDifferentiableAt I I₁ j x) (hk : MDifferentiableAt I I₂ k x)
     (hi₁ : MDifferentiableAt I₁ J i₁ (j x)) (hi₂ : MDifferentiableAt I₂ J₂ i₂ (k x))
@@ -214,11 +228,12 @@ theorem surjective_mfderiv_of_comp_eq {i₁ : M₁ → N} {i₂ : M₂ → N₂}
   rw [← mfderiv_comp_apply x hi₂ hk, hik, mfderiv_comp_apply x hπ hj, hju, hv]
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] in
-/-- **The derivative of an affine reparametrization.** For a map `u` from a normed space, the
-derivative of `w ↦ u (c + ε • w)` at `w` is `ε` times the derivative of `u` at `c + ε • w`. No
-differentiability is needed: for `ε ≠ 0` the reparametrization is invertible, so both maps are
-differentiable or neither is, and for `ε = 0` the reparametrized map is constant. This is the
-manifold version of `fderiv_comp_smul` and `fderiv_comp_add_left`. -/
+/-- *The derivative of an affine reparametrization.* For a map {lean}`u` from a normed space, the
+derivative of $`w \mapsto u (c + \varepsilon \cdot w)` at {lean}`w` is {lean}`ε` times the
+derivative of {lean}`u` at $`c + \varepsilon \cdot w`. No differentiability is needed: for
+$`\varepsilon \ne 0` the reparametrization is invertible, so both maps are differentiable or neither
+is, and for $`\varepsilon = 0` the reparametrized map is constant. This is the manifold version of
+{name}`fderiv_comp_smul` and {name}`fderiv_comp_add_left`. -/
 theorem mfderiv_comp_const_add_smul_apply (u : F → M) (c w : F) (ε : 𝕜) (v : F) :
     mfderiv 𝓘(𝕜, F) I (fun w ↦ u (c + ε • w)) w v =
       ε • mfderiv 𝓘(𝕜, F) I u (c + ε • w) v := by
@@ -263,9 +278,9 @@ variable {E' H' N E'' H'' P : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E
   [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] [TopologicalSpace H'']
   {K : ModelWithCorners 𝕜 E'' H''} [TopologicalSpace P] [ChartedSpace H'' P]
 
-/-- If `g ∘ f` has injective differential at `x`, where `f` is differentiable at `x` and `g` at
-`f x`, then `f` has injective differential at `x`: by the chain rule,
-`d(g ∘ f)_x = dg_(f x) ∘ df_x`. -/
+/-- If $`g \circ f` has injective differential at {lean}`x`, where {lean}`f` is differentiable at
+{lean}`x` and {lean}`g` at {lean}`f x`, then {lean}`f` has injective differential at {lean}`x`: by
+the chain rule, $`d(g \circ f)_x = dg_{f x} \circ df_x`. -/
 theorem injective_mfderiv_of_injective_mfderiv_comp {f : M → N} {g : N → P}
     (hg : MDifferentiableAt J K g (f x)) (hf : MDifferentiableAt I J f x)
     (hinj : Function.Injective (mfderiv I K (g ∘ f) x)) :
@@ -273,9 +288,9 @@ theorem injective_mfderiv_of_injective_mfderiv_comp {f : M → N} {g : N → P}
   rw [mfderiv_comp x hg hf, ContinuousLinearMap.coe_comp] at hinj
   exact hinj.of_comp
 
-/-- If `f` has injective differential at `x` and `g` has injective differential at `f x`, then
-`g ∘ f` has injective differential at `x`: both maps are then differentiable there, and by the
-chain rule `d(g ∘ f)_x = dg_(f x) ∘ df_x`. -/
+/-- If {lean}`f` has injective differential at {lean}`x` and {lean}`g` has injective differential at
+{lean}`f x`, then $`g \circ f` has injective differential at {lean}`x`: both maps are then
+differentiable there, and by the chain rule $`d(g \circ f)_x = dg_{f x} \circ df_x`. -/
 theorem injective_mfderiv_comp {f : M → N} {g : N → P}
     (hg : Function.Injective (mfderiv J K g (f x))) (hf : Function.Injective (mfderiv I J f x)) :
     Function.Injective (mfderiv I K (g ∘ f) x) := by
@@ -283,9 +298,9 @@ theorem injective_mfderiv_comp {f : M → N} {g : N → P}
     (mdifferentiableAt_of_mfderiv_injective hf), ContinuousLinearMap.coe_comp]
   exact hg.comp hf
 
-/-- If `f` is differentiable at `x` with surjective differential and `g` is differentiable at `f x`
-with surjective differential, then `g ∘ f` has surjective differential at `x`: by the chain rule
-`d(g ∘ f)_x = dg_(f x) ∘ df_x`. -/
+/-- If {lean}`f` is differentiable at {lean}`x` with surjective differential and {lean}`g` is
+differentiable at {lean}`f x` with surjective differential, then $`g \circ f` has surjective
+differential at {lean}`x`: by the chain rule $`d(g \circ f)_x = dg_{f x} \circ df_x`. -/
 theorem surjective_mfderiv_comp {f : M → N} {g : N → P}
     (hg : MDifferentiableAt J K g (f x)) (hf : MDifferentiableAt I J f x)
     (hgs : Function.Surjective (mfderiv J K g (f x)))
@@ -294,8 +309,8 @@ theorem surjective_mfderiv_comp {f : M → N} {g : N → P}
   rw [mfderiv_comp x hg hf, ContinuousLinearMap.coe_comp]
   exact hgs.comp hfs
 
-/-- The range of the differential of `g ∘ f` at `x`, where `f` is differentiable at `x` and `g`
-at `f x`, is the image under `dg_(f x)` of the range of `df_x`. -/
+/-- The range of the differential of $`g \circ f` at {lean}`x`, where {lean}`f` is differentiable at
+{lean}`x` and {lean}`g` at {lean}`f x`, is the image under $`dg_{f x}` of the range of $`df_x`. -/
 theorem range_mfderiv_comp {f : M → N} {g : N → P}
     (hg : MDifferentiableAt J K g (f x)) (hf : MDifferentiableAt I J f x) :
     LinearMap.range (mfderiv I K (g ∘ f) x).toLinearMap =
@@ -304,9 +319,9 @@ theorem range_mfderiv_comp {f : M → N} {g : N → P}
   rw [mfderiv_comp x hg hf]
   exact LinearMap.range_comp _ _
 
-/-- If `g` has injective differential at `f x` and `f` is differentiable at `x`, then `g ∘ f` and
-`f` have the same critical points: `d(g ∘ f)_x = dg_(f x) ∘ df_x` vanishes exactly when `df_x`
-does. -/
+/-- If {lean}`g` has injective differential at {lean}`f x` and {lean}`f` is differentiable at
+{lean}`x`, then $`g \circ f` and {lean}`f` have the same critical points:
+$`d(g \circ f)_x = dg_{f x} \circ df_x` vanishes exactly when $`df_x` does. -/
 theorem mfderiv_comp_eq_zero_iff_of_injective {f : M → N} {g : N → P}
     (hg : Function.Injective (mfderiv J K g (f x))) (hf : MDifferentiableAt I J f x) :
     mfderiv I K (g ∘ f) x = 0 ↔ mfderiv I J f x = 0 := by
@@ -319,8 +334,8 @@ end Comp
 
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N] in
-/-- A map out of a manifold modelled on a nontrivial space whose differential at `x` is injective
-has nonzero differential at `x`. -/
+/-- A map out of a manifold modelled on a nontrivial space whose differential at {lean}`x` is
+injective has nonzero differential at {lean}`x`. -/
 theorem mfderiv_ne_zero_of_injective [Nontrivial E] {f : M → N}
     (hinj : Function.Injective (mfderiv I J f x)) : mfderiv I J f x ≠ 0 := by
   -- The tangent space at `x` is the nontrivial model space, so the zero map is not injective.
@@ -329,9 +344,9 @@ theorem mfderiv_ne_zero_of_injective [Nontrivial E] {f : M → N}
 
 variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [TopologicalSpace H']
   {J : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N] [ChartedSpace H' N] in
-/-- A map agreeing near `x` with `g ∘ φ`, for the extended chart `φ` at `x` and a map `g` on the
-model space with injective differential at `φ x`, has injective differential at `x`: the
-differential of `φ` at `x` is invertible. -/
+/-- A map agreeing near {lean}`x` with $`g \circ \varphi`, for the extended chart $`\varphi` at
+{lean}`x` and a map {lean}`g` on the model space with injective differential at $`\varphi x`, has
+injective differential at {lean}`x`: the differential of $`\varphi` at {lean}`x` is invertible. -/
 theorem injective_mfderiv_of_eventuallyEq_comp_extChartAt [IsManifold I 1 M] {f : M → N}
     {g : E → N} (hgd : MDifferentiableAt 𝓘(𝕜, E) J g (extChartAt I x x))
     (hg : Function.Injective (mfderiv 𝓘(𝕜, E) J g (extChartAt I x x)))

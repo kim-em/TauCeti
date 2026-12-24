@@ -10,45 +10,53 @@ public import TauCeti.Geometry.Diffeomorphism.Sphere
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus
 public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Klein bottle
 
-The Klein bottle is the quotient of the cylinder `ℝ × S¹` by `(t + 1, z) ∼ (t, conj z)`, the smooth
-mapping torus of complex conjugation of the unit circle `S¹ ⊆ ℂ` (`TauCeti.KleinBottle`). Writing
-`z = e^{iθ}`, it is `([0, 1] × S¹) / ((1, e^{iθ}) ∼ (0, e^{-iθ}))`. As a smooth mapping torus it is
-a smooth surface modelled on `𝓘(ℝ).prod (𝓡 1)`, whose charts are those of the cylinder pushed
-forward along the quotient map `(t, z) ↦ [t, z]`, a smooth local diffeomorphism
-(`TauCeti.SmoothMappingTorus.isLocalDiffeomorph_uncurry_mk`).
+The Klein bottle is the quotient of the cylinder $`\mathbb{R} \times S^1` by
+$`(t + 1, z) \sim (t, \operatorname{conj}(z))`, the smooth mapping torus of complex conjugation of
+the unit circle $`S^1 \subseteq \mathbb{C}` ({forward}`TauCeti.KleinBottle`). Writing
+$`z = e^{i\theta}`, it is $`([0, 1] \times S^1) / ((1, e^{i\theta}) \sim (0, e^{-i\theta}))`. As a
+smooth mapping torus it is a smooth surface modelled on the product model with corners
+({name}`ModelWithCorners.prod`) $`\mathcal{I}(\mathbb{R}) \times \mathcal{R}^1`, whose charts are
+those of the cylinder pushed forward along the quotient map $`(t, z) \mapsto [t, z]`, a smooth local
+diffeomorphism ({name}`TauCeti.SmoothMappingTorus.isLocalDiffeomorph_uncurry_mk`).
 
-Conjugation is the restriction to the circle of the linear isometry `Complex.conjLIE`
-(`TauCeti.conjCircleDiffeomorph`), whose underlying function is `TauCeti.conjSphere`. It fixes
-the two points `1` and `-1`, so the orbits of the suspension flow through `[0, 1]` and `[0, -1]`
-close up after one turn.
+Conjugation is the restriction to the circle of the linear isometry {name}`Complex.conjLIE`
+({forward}`TauCeti.conjCircleDiffeomorph`), whose underlying function is {name}`TauCeti.conjSphere`.
+It fixes the two points $`1` and $`-1`, so the orbits of the suspension flow through $`[0, 1]` and
+$`[0, -1]` close up after one turn.
 
 ## Main definitions
 
-* `TauCeti.conjCircleDiffeomorph`: complex conjugation of the unit circle.
-* `TauCeti.KleinBottle`: the Klein bottle, the mapping torus of `TauCeti.conjCircleDiffeomorph`.
-* `TauCeti.KleinBottle.mk`: the class `[t, z]` of a point of the cylinder.
-* `TauCeti.KleinBottle.mkAngle`: the point `[t, e^{iθ}]`, in angular coordinates.
-* `TauCeti.KleinBottle.angleCover`: the angular cover `(θ, t) ↦ [t, e^{iθ}]` from the plane.
+* {forward}`TauCeti.conjCircleDiffeomorph`: complex conjugation of the unit circle.
+* {forward}`TauCeti.KleinBottle`: the Klein bottle, the mapping torus of
+  {forward}`TauCeti.conjCircleDiffeomorph`.
+* {forward}`TauCeti.KleinBottle.mk`: the class $`[t, z]` of a point of the cylinder.
+* {forward}`TauCeti.KleinBottle.mkAngle`: the point $`[t, e^{i\theta}]`, in angular coordinates.
+* {forward}`TauCeti.KleinBottle.angleCover`: the angular cover
+  $`(\theta, t) \mapsto [t, e^{i\theta}]` from the plane.
 
 ## Main results
 
-* `TauCeti.mfderiv_conjCircleDiffeomorph_one`: conjugation acts by `-1` on the tangent line of the
-  circle at its fixed point `1`.
-* `TauCeti.KleinBottle.mkAngle_add_one`: the seam `[t + 1, θ] = [t, -θ]`.
-* `TauCeti.KleinBottle.mkAngle_eq_mkAngle_iff_of_mem_Ioo`: a point `[t, θ]` with `0 < θ < π` has a
-  unique angle in `(0, π)` and a unique class `[t] ∈ ℝ / 2ℤ`.
-* `TauCeti.KleinBottle.isLocalDiffeomorph_angleCover`,
-  `TauCeti.KleinBottle.angleCover_eq_angleCover_iff`: the angular cover is a surjective smooth
-  local diffeomorphism, whose fibres are the orbits of the deck transformations
-  `(θ, t) ↦ ((-1) ^ k (θ + 2πm), t + k)`.
+* {forward}`TauCeti.mfderiv_conjCircleDiffeomorph_one`: conjugation acts by $`-1` on the tangent
+  line of the circle at its fixed point $`1`.
+* {forward}`TauCeti.KleinBottle.mkAngle_add_one`: the seam $`[t + 1, \theta] = [t, -\theta]`.
+* {forward}`TauCeti.KleinBottle.mkAngle_eq_mkAngle_iff_of_mem_Ioo`: a point $`[t, \theta]` with
+  $`0 < \theta < \pi` has a unique angle in $`(0, \pi)` and a unique class
+  $`[t] \in \mathbb{R} / 2\mathbb{Z}`.
+* {forward}`TauCeti.KleinBottle.isLocalDiffeomorph_angleCover`,
+  {forward}`TauCeti.KleinBottle.angleCover_eq_angleCover_iff`: the angular cover is a surjective
+  smooth local diffeomorphism, whose fibres are the orbits of the deck transformations
+  $`(\theta, t) \mapsto ((-1)^k (\theta + 2\pi m), t + k)`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
 -/
 
@@ -63,27 +71,27 @@ namespace TauCeti
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- **Complex conjugation of the unit circle** `S¹ ⊆ ℂ`, as a smooth diffeomorphism: the
-restriction of the linear isometry `Complex.conjLIE`. -/
+/-- *Complex conjugation of the unit circle* $`S^1 \subseteq \mathbb{C}`, as a smooth
+diffeomorphism: the restriction of the linear isometry {name}`Complex.conjLIE`. -/
 abbrev conjCircleDiffeomorph : sphere (0 : ℂ) 1 ≃ₘ⟮𝓡 1, 𝓡 1⟯ sphere (0 : ℂ) 1 :=
   Complex.conjLIE.unitSphereDiffeomorph ∞
 
-/-- As a function, complex conjugation of the unit circle is `TauCeti.conjSphere`. -/
+/-- As a function, complex conjugation of the unit circle is {name}`TauCeti.conjSphere`. -/
 theorem coe_conjCircleDiffeomorph : ⇑conjCircleDiffeomorph = conjSphere :=
   funext fun z ↦ Subtype.ext (by simp)
 
-/-- Complex conjugation fixes the point `1` of the unit circle. -/
+/-- Complex conjugation fixes the point $`1` of the unit circle. -/
 @[simp]
 theorem conjCircleDiffeomorph_one : conjCircleDiffeomorph 1 = 1 :=
   Subtype.ext (by simp [Metric.unitSphere.coe_one])
 
-/-- Complex conjugation fixes the point `-1` of the unit circle. -/
+/-- Complex conjugation fixes the point $`-1` of the unit circle. -/
 @[simp]
 theorem conjCircleDiffeomorph_neg_one : conjCircleDiffeomorph (-1) = -1 :=
   Subtype.ext (by simp [Metric.unitSphere.coe_one])
 
-/-- Complex conjugation inverts a point of the circle group, read on the unit sphere of `ℂ`; in
-particular it sends `e^{iθ}` to `e^{-iθ}` (`Circle.exp_neg`). -/
+/-- Complex conjugation inverts a point of the circle group, read on the unit sphere of
+$`\mathbb{C}`; in particular it sends $`e^{i\theta}` to $`e^{-i\theta}` ({name}`Circle.exp_neg`). -/
 @[simp]
 theorem conjCircleDiffeomorph_homeomorphSphere (z : Circle) :
     conjCircleDiffeomorph (Circle.homeomorphSphere z) = Circle.homeomorphSphere z⁻¹ :=
@@ -91,9 +99,9 @@ theorem conjCircleDiffeomorph_homeomorphSphere (z : Circle) :
     rw [coe_conjCircleDiffeomorph, coe_conjSphere, Circle.coe_homeomorphSphere_apply,
       Circle.coe_homeomorphSphere_apply, Circle.coe_inv_eq_conj])
 
-/-- **Complex conjugation reverses the tangent line of the circle at its fixed point `1`**: its
-differential there is `-1`. Read in `ℂ`, the tangent line at `1` is the imaginary axis, which
-conjugation negates. -/
+/-- *Complex conjugation reverses the tangent line of the circle at its fixed point $`1`*: its
+differential there is $`-1`. Read in $`\mathbb{C}`, the tangent line at $`1` is the imaginary axis,
+which conjugation negates. -/
 @[simp]
 theorem mfderiv_conjCircleDiffeomorph_one (w : TangentSpace (𝓡 1) (1 : sphere (0 : ℂ) 1)) :
     mfderiv (𝓡 1) (𝓡 1) conjCircleDiffeomorph 1 w = -w := by
@@ -118,14 +126,16 @@ theorem mfderiv_conjCircleDiffeomorph_one (w : TangentSpace (𝓡 1) (1 : sphere
   rw [map_neg, hz]
   refine h.trans (Complex.ext ?_ ?_) <;> simp [hre]
 
-/-- The **Klein bottle**: the quotient of the cylinder `ℝ × S¹` by `(t + 1, z) ∼ (t, conj z)`, the
-smooth mapping torus of complex conjugation of the unit circle. -/
+/-- The *Klein bottle*: the quotient of the cylinder $`\mathbb{R} \times S^1` by
+$`(t + 1, z) \sim (t, \operatorname{conj}(z))`, the smooth mapping torus of complex conjugation of
+the unit circle. -/
 abbrev KleinBottle : Type :=
   SmoothMappingTorus conjCircleDiffeomorph
 
 namespace KleinBottle
 
-/-- The class `[t, z]` in the Klein bottle of a point `(t, z)` of the cylinder `ℝ × S¹`. -/
+/-- The class $`[t, z]` in the Klein bottle of a point $`(t, z)` of the cylinder
+$`\mathbb{R} \times S^1`. -/
 abbrev mk (t : ℝ) (z : sphere (0 : ℂ) 1) : KleinBottle :=
   SmoothMappingTorus.mk _ t z
 
@@ -135,35 +145,36 @@ section Angle
 
 open Real Set Function
 
-/-- The point `[t, e^{iθ}]` of the Klein bottle. -/
+/-- The point $`[t, e^{i\theta}]` of the Klein bottle. -/
 def mkAngle (t θ : ℝ) : KleinBottle :=
   mk t (Circle.homeomorphSphere (Circle.exp θ))
 
 theorem mkAngle_def (t θ : ℝ) : mkAngle t θ = mk t (Circle.homeomorphSphere (Circle.exp θ)) :=
   (rfl)
 
-/-- The projection of `[t, e^{iθ}]` to the base circle `ℝ / ℤ` is `t`. -/
+/-- The projection of $`[t, e^{i\theta}]` to the base circle $`\mathbb{R} / \mathbb{Z}` is
+{lean}`t`. -/
 @[simp]
 theorem proj_mkAngle (t θ : ℝ) :
     SmoothMappingTorus.proj conjCircleDiffeomorph (mkAngle t θ) = t :=
   SmoothMappingTorus.proj_mk _ t _
 
-/-- **The seam of the Klein bottle**: `[t + 1, θ] = [t, -θ]`. -/
+/-- *The seam of the Klein bottle*: $`[t + 1, \theta] = [t, -\theta]`. -/
 theorem mkAngle_add_one (t θ : ℝ) : mkAngle (t + 1) θ = mkAngle t (-θ) := by
   rw [mkAngle_def, mkAngle_def, mk, mk, SmoothMappingTorus.mk_add_one,
     conjCircleDiffeomorph_homeomorphSphere, Circle.exp_neg]
 
-/-- The seam read backwards: `[t - 1, -θ] = [t, θ]`. -/
+/-- The seam read backwards: $`[t - 1, -\theta] = [t, \theta]`. -/
 theorem mkAngle_sub_one_neg (t θ : ℝ) : mkAngle (t - 1) (-θ) = mkAngle t θ := by
   rw [← mkAngle_add_one, sub_add_cancel]
 
-/-- Going twice around the base returns to the same point: `[t + 2, θ] = [t, θ]`. -/
+/-- Going twice around the base returns to the same point: $`[t + 2, \theta] = [t, \theta]`. -/
 theorem periodic_mkAngle (θ : ℝ) : Periodic (fun t ↦ mkAngle t θ) 2 := fun t ↦ by
   beta_reduce
   rw [show t + 2 = t + 1 + 1 by ring, mkAngle_add_one, mkAngle_add_one, neg_neg]
 
-/-- Moving the base coordinate by an integer `k` multiplies the angle by `(-1) ^ k`:
-`[t + k, θ] = [t, (-1) ^ k θ]`. -/
+/-- Moving the base coordinate by an integer {lean}`k` multiplies the angle by $`(-1)^k`:
+$`[t + k, \theta] = [t, (-1)^k \theta]`. -/
 theorem mkAngle_add_intCast (t θ : ℝ) (k : ℤ) :
     mkAngle (t + k) θ = mkAngle t ((-1) ^ k * θ) := by
   obtain ⟨m, rfl | rfl⟩ := Int.even_or_odd' k
@@ -173,23 +184,25 @@ theorem mkAngle_add_intCast (t θ : ℝ) (k : ℤ) :
       Int.cast_two, Int.cast_one, ← add_assoc, mkAngle_add_one, mul_comm (2 : ℝ)]
     exact (periodic_mkAngle (-θ)).int_mul m t
 
-/-- The angle is defined modulo `2π`. -/
+/-- The angle is defined modulo $`2\pi`. -/
 theorem mkAngle_add_two_pi (t θ : ℝ) : mkAngle t (θ + 2 * π) = mkAngle t θ := by
   rw [mkAngle, mkAngle, Circle.periodic_exp θ]
 
-/-- The angle is defined modulo integer multiples of `2π`: `[t, θ + 2πm] = [t, θ]`. -/
+/-- The angle is defined modulo integer multiples of $`2\pi`: $`[t, \theta + 2\pi m] = [t, \theta]`.
+-/
 theorem mkAngle_add_intCast_mul_two_pi (t θ : ℝ) (m : ℤ) :
     mkAngle t (θ + m * (2 * π)) = mkAngle t θ := by
   rw [mkAngle, mkAngle, Circle.periodic_exp.int_mul m θ]
 
-/-- The map `(θ, t) ↦ [t, e^{iθ}]` from the cover `ℝ × ℝ` is continuous. -/
+/-- The map $`(\theta, t) \mapsto [t, e^{i\theta}]` from the cover $`\mathbb{R} \times \mathbb{R}`
+is continuous. -/
 theorem continuous_mkAngle : Continuous fun x : ℝ × ℝ ↦ mkAngle x.2 x.1 :=
   (SmoothMappingTorus.continuous_uncurry_mk conjCircleDiffeomorph).comp
     (continuous_snd.prodMk
       (Circle.homeomorphSphere.continuous.comp (Circle.exp.continuous.comp continuous_fst)))
 
-/-- Every point of the Klein bottle is `[t, e^{iθ}]` for some `t` and some `0 ≤ θ ≤ π`: an angle
-in `(-π, 0)` is moved across the seam. -/
+/-- Every point of the Klein bottle is $`[t, e^{i\theta}]` for some $`t` and some
+$`0 \le \theta \le \pi`: an angle in $`(-\pi, 0)` is moved across the seam. -/
 theorem exists_mkAngle_eq (x : KleinBottle) : ∃ t, ∃ θ ∈ Icc 0 π, mkAngle t θ = x := by
   obtain ⟨⟨t, z⟩, rfl⟩ := SmoothMappingTorus.uncurry_mk_surjective conjCircleDiffeomorph x
   set θ := Complex.arg (Circle.homeomorphSphere.symm z : ℂ)
@@ -201,10 +214,11 @@ theorem exists_mkAngle_eq (x : KleinBottle) : ∃ t, ∃ θ ∈ Icc 0 π, mkAngl
     refine ⟨t - 1, -θ, ⟨by linarith, by linarith⟩, ?_⟩
     rw [mkAngle_sub_one_neg, hz, uncurry_apply_pair]
 
-/-- **The representatives of a point off the circles `θ = 0` and `θ = π`.** Two points `[s, θ]`
-and `[s', θ']` with angles in `(0, π)` agree exactly when `θ = θ'` and `s - s'` is an even
-integer, that is, `s` and `s'` agree in `ℝ / 2ℤ`: moving `s` by an odd integer crosses the seam,
-which reflects the angle into `(-π, 0)`. -/
+/-- *The representatives of a point off the circles $`\theta = 0` and $`\theta = \pi`.* Two points
+$`[s, \theta]` and $`[s', \theta']` with angles in $`(0, \pi)` agree exactly when
+$`\theta = \theta'` and $`s - s'` is an even integer, that is, {lean}`s` and {lean}`s'` agree in
+$`\mathbb{R} / 2\mathbb{Z}`: moving {lean}`s` by an odd integer crosses the seam, which reflects the
+angle into $`(-\pi, 0)`. -/
 theorem mkAngle_eq_mkAngle_iff_of_mem_Ioo {s s' θ θ' : ℝ} (hθ : θ ∈ Ioo 0 π)
     (hθ' : θ' ∈ Ioo 0 π) :
     mkAngle s θ = mkAngle s' θ' ↔ θ = θ' ∧ (s : AddCircle (2 : ℝ)) = s' := by
@@ -241,8 +255,8 @@ theorem mkAngle_eq_mkAngle_iff_of_mem_Ioo {s s' θ θ' : ℝ} (hθ : θ ∈ Ioo 
 
 /-! #### The angular cover -/
 
-/-- **The angular cover of the Klein bottle**: the map `(θ, t) ↦ [t, e^{iθ}]` from the plane of
-angular coordinates. -/
+/-- *The angular cover of the Klein bottle*: the map $`(\theta, t) \mapsto [t, e^{i\theta}]` from
+the plane of angular coordinates. -/
 def angleCover (x : ℝ × ℝ) : KleinBottle :=
   mkAngle x.2 x.1
 
@@ -250,8 +264,9 @@ def angleCover (x : ℝ × ℝ) : KleinBottle :=
 theorem angleCover_apply (x : ℝ × ℝ) : angleCover x = mkAngle x.2 x.1 :=
   (rfl)
 
-/-- The angular cover is a smooth local diffeomorphism: it is the swap `(θ, t) ↦ (t, θ)`, followed
-by `Circle.exp` on the second factor and the quotient map of the mapping torus. -/
+/-- The angular cover is a smooth local diffeomorphism: it is the swap
+$`(\theta, t) \mapsto (t, \theta)`, followed by {name}`Circle.exp` on the second factor and the
+quotient map of the mapping torus. -/
 theorem isLocalDiffeomorph_angleCover :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ × ℝ) (𝓘(ℝ).prod (𝓡 1)) ∞ angleCover := by
   rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
@@ -281,16 +296,16 @@ theorem angleCover_surjective : Surjective angleCover := fun y ↦ by
   obtain ⟨t, θ, -, rfl⟩ := exists_mkAngle_eq y
   exact ⟨(θ, t), rfl⟩
 
-/-- The deck transformations of the angular cover: `(θ, t) ↦ ((-1) ^ k (θ + 2πm), t + k)` for
-integers `k` and `m`. -/
+/-- The deck transformations of the angular cover:
+$`(\theta, t) \mapsto ((-1)^k (\theta + 2\pi m), t + k)` for integers {lean}`k` and {lean}`m`. -/
 theorem angleCover_deck (k m : ℤ) (x : ℝ × ℝ) :
     angleCover ((-1) ^ k * (x.1 + m * (2 * π)), x.2 + k) = angleCover x := by
   rw [angleCover_apply, angleCover_apply, mkAngle_add_intCast, ← mul_assoc, ← mul_zpow]
   simp [mkAngle_add_intCast_mul_two_pi]
 
-/-- **The fibres of the angular cover** are the orbits of its deck transformations:
-`[t, θ] = [t', θ']` exactly when `(θ', t') = ((-1) ^ k (θ + 2πm), t + k)` for some integers `k` and
-`m`. -/
+/-- *The fibres of the angular cover* are the orbits of its deck transformations:
+$`[t, \theta] = [t', \theta']` exactly when $`(\theta', t') = ((-1)^k (\theta + 2\pi m), t + k)` for
+some integers $`k` and $`m`. -/
 theorem angleCover_eq_angleCover_iff {x y : ℝ × ℝ} :
     angleCover x = angleCover y ↔
       ∃ k m : ℤ, y = ((-1) ^ k * (x.1 + m * (2 * π)), x.2 + k) := by
@@ -312,8 +327,8 @@ theorem angleCover_eq_angleCover_iff {x y : ℝ × ℝ} :
   · rintro ⟨k, m, rfl⟩
     exact (angleCover_deck k m x).symm
 
-/-- A deck transformation `(θ, t) ↦ ((-1) ^ k (θ + 2πm), t + k)` of the angular cover has
-derivative `(v_θ, v_t) ↦ ((-1) ^ k v_θ, v_t)`. -/
+/-- A deck transformation $`(\theta, t) \mapsto ((-1)^k (\theta + 2\pi m), t + k)` of the angular
+cover has derivative $`(v_{\theta}, v_t) \mapsto ((-1)^k v_{\theta}, v_t)`. -/
 theorem hasFDerivAt_deck (k m : ℤ) (x : ℝ × ℝ) :
     HasFDerivAt (fun y : ℝ × ℝ ↦ ((-1) ^ k * (y.1 + m * (2 * π)), y.2 + k))
       (((-1 : ℝ) ^ k • ContinuousLinearMap.fst ℝ ℝ ℝ).prod (ContinuousLinearMap.snd ℝ ℝ ℝ)) x := by

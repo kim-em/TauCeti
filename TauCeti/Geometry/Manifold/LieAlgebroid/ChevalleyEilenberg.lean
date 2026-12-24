@@ -14,51 +14,61 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Section.Alternating
 public import TauCeti.LinearAlgebra.Alternating.RestrictScalars
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.LinearAlgebra.LinearEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Chevalley–Eilenberg complex of a Lie algebroid
 
-Let `A : LieAlgebroid I F V` be a Lie algebroid on a finite-rank smooth real vector bundle `V → M`
-over a finite-dimensional Hausdorff smooth manifold `M`. A smooth degree-`k` cochain on `A` is a
-smooth section of the bundle `fun x ↦ V x [⋀^Fin k]→L[ℝ] ℝ` of continuous alternating forms on the
-fibres of `V`.
+Let $`A` (of type {name (full := TauCeti.LieAlgebroid)}`LieAlgebroid` for $`I`, $`F`, $`V`) be a Lie
+algebroid on a finite-rank smooth real vector bundle $`V \to M` over a finite-dimensional Hausdorff
+smooth manifold $`M`. A smooth degree-$`k` cochain on $`A` is a smooth section of the bundle
+$`x \mapsto \operatorname{Alt}^k_{\mathbb{R}}(V(x), \mathbb{R})` (continuous alternating maps in
+$`k` variables) of continuous alternating forms on the fibres of $`V`.
 
-By tensoriality (`ContMDiffSection.evalAlternatingEquiv`), smooth degree-`k` bundle sections
-identify `C^∞(M)`-linearly with `C^∞(M)`-multilinear alternating maps on `A.Sections`
-(`TauCeti.LieAlgebroid.cochainEquiv`). Restricting scalars from `C^∞(M)` to `ℝ`
-(`AlternatingMap.restrictScalars`) embeds these into the `ℝ`-multilinear Lie-algebra cochains of
-`A.Sections` with coefficients in `C^∞(M)` (`TauCeti.Algebra.Lie.Cohomology.ChevalleyEilenberg`).
-Because the anchor and bracket of `A` satisfy the Lie–Rinehart Leibniz rules, both the Lie-algebra
-action `⁅x, ·⁆` and the Chevalley–Eilenberg differential preserve `C^∞(M)`-multilinearity, equipping
-the smooth bundle sections with:
+By tensoriality ({name}`ContMDiffSection.evalAlternatingEquiv`), smooth degree-$`k` bundle sections
+identify $`C^{\infty}(M)`-linearly with $`C^{\infty}(M)`-multilinear alternating maps on
+{name}`TauCeti.LieAlgebroid.Sections` of $`A` ({forward}`TauCeti.LieAlgebroid.cochainEquiv`).
+Restricting scalars from $`C^{\infty}(M)` to $`\mathbb{R}` ({name}`AlternatingMap.restrictScalars`)
+embeds these into the $`\mathbb{R}`-multilinear Lie-algebra cochains of
+{name}`TauCeti.LieAlgebroid.Sections` of $`A` with coefficients in $`C^{\infty}(M)`
+({module}`TauCeti.Algebra.Lie.Cohomology.ChevalleyEilenberg`).
+Because the anchor and bracket of $`A` satisfy the Lie–Rinehart Leibniz rules, both the Lie-algebra
+action $`[x, \cdot]` and the Chevalley–Eilenberg differential preserve
+$`C^{\infty}(M)`-multilinearity, equipping the smooth bundle sections with:
 
-* the Lie derivative `TauCeti.LieAlgebroid.lieDeriv` along smooth sections of `V`,
+* the Lie derivative {forward}`TauCeti.LieAlgebroid.lieDeriv` along smooth sections of $`V`,
   intertwined with the Lie-algebra action via
-  `TauCeti.LieAlgebroid.restrictScalars_cochainEquiv_lieDeriv`;
-* the algebroid exterior derivative `TauCeti.LieAlgebroid.extDeriv` of degree `+1`, intertwined
-  with `LieModule.Cohomology.d` via
-  `TauCeti.LieAlgebroid.restrictScalars_cochainEquiv_extDeriv`, satisfying the explicit
-  Chevalley–Eilenberg formula (`TauCeti.LieAlgebroid.evalAlternating_extDeriv_succ`) and
-  `d_A ∘ d_A = 0` (`TauCeti.LieAlgebroid.extDeriv_extDeriv`);
-* the Chevalley–Eilenberg cochain complex `TauCeti.LieAlgebroid.cochainComplex` in `ModuleCat ℝ`
-  (with component identification `TauCeti.LieAlgebroid.cochainComplexXIso` and successor
-  differential `TauCeti.LieAlgebroid.cochainComplex_d_succ`) and its cohomology
-  `TauCeti.LieAlgebroid.cohomology`;
-* the Cartan calculus identities relating `ContMDiffSection.interior`, `lieDeriv`, and
-  `extDeriv`, together with degree transport commutation (`TauCeti.LieAlgebroid.extDeriv_cast`)
-  and the graded derivation laws of `lieDeriv` and `extDeriv` across the fibrewise wedge product
-  `ContMDiffSection.wedge` (`TauCeti.LieAlgebroid.lieDeriv_wedge`,
-  `TauCeti.LieAlgebroid.extDeriv_wedge`).
+  {forward}`TauCeti.LieAlgebroid.restrictScalars_cochainEquiv_lieDeriv`;
+* the algebroid exterior derivative {forward}`TauCeti.LieAlgebroid.extDeriv` of degree $`+1`,
+  intertwined with {name (full := TauCeti.LieModule.Cohomology.d)}`LieModule.Cohomology.d` via
+  {forward}`TauCeti.LieAlgebroid.restrictScalars_cochainEquiv_extDeriv`, satisfying the explicit
+  Chevalley–Eilenberg formula ({forward}`TauCeti.LieAlgebroid.evalAlternating_extDeriv_succ`) and
+  $`d_A \circ d_A = 0` ({forward}`TauCeti.LieAlgebroid.extDeriv_extDeriv`);
+* the Chevalley–Eilenberg cochain complex {forward}`TauCeti.LieAlgebroid.cochainComplex` in
+  {lean}`ModuleCat ℝ` (with component identification
+  {forward}`TauCeti.LieAlgebroid.cochainComplexXIso` and successor differential
+  {forward}`TauCeti.LieAlgebroid.cochainComplex_d_succ`) and its cohomology
+  {forward}`TauCeti.LieAlgebroid.cohomology`;
+* the Cartan calculus identities relating {name}`ContMDiffSection.interior`,
+  {forward (full := TauCeti.LieAlgebroid.lieDeriv)}`lieDeriv`, and
+  {forward (full := TauCeti.LieAlgebroid.extDeriv)}`extDeriv`, together with degree transport
+  commutation ({forward}`TauCeti.LieAlgebroid.extDeriv_cast`) and the graded derivation laws of
+  {forward (full := TauCeti.LieAlgebroid.lieDeriv)}`lieDeriv` and
+  {forward (full := TauCeti.LieAlgebroid.extDeriv)}`extDeriv` across the fibrewise wedge product
+  {name}`ContMDiffSection.wedge` ({forward}`TauCeti.LieAlgebroid.lieDeriv_wedge`,
+  {forward}`TauCeti.LieAlgebroid.extDeriv_wedge`).
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), §3.3 and §7.1.
-* M. Crainic and R. L. Fernandes, *Lectures on integrability of Lie brackets*, Geom. Topol.
+* M. Crainic and R. L. Fernandes, _Lectures on integrability of Lie brackets_, Geom. Topol.
   Monogr. 17 (2011), 1–107.
-* G. S. Rinehart, *Differential forms on general commutative algebras*, Trans. Amer. Math. Soc.
+* G. S. Rinehart, _Differential forms on general commutative algebras_, Trans. Amer. Math. Soc.
   108 (1963), 195–222.
-* C. Chevalley and S. Eilenberg, *Cohomology theory of Lie groups and Lie algebras*, Trans. Amer.
+* C. Chevalley and S. Eilenberg, _Cohomology theory of Lie groups and Lie algebras_, Trans. Amer.
   Math. Soc. 63 (1948), 85–124.
 -/
 
@@ -85,8 +95,8 @@ local notation "Ω[" k "]" => Cₛ^∞⟮I; F [⋀^Fin k]→L[ℝ] ℝ, fun x �
 
 /-! ### Identification of bundle cochains with alternating maps on sections -/
 
-/-- Smooth sections of `fun x ↦ V x [⋀^Fin k]→L[ℝ] ℝ` identify `C^∞(M)`-linearly with
-`C^∞(M)`-multilinear alternating cochains on `A.Sections`. -/
+/-- Smooth sections of {lean}`fun x ↦ V x [⋀^Fin k]→L[ℝ] ℝ` identify $`C^{\infty}(M)`-linearly with
+$`C^{\infty}(M)`-multilinear alternating cochains on {lean}`A.Sections`. -/
 def cochainEquiv (k : ℕ) :
     Ω[k] ≃ₗ[C^∞⟮I, M; ℝ⟯] (A.Sections [⋀^Fin k]→ₗ[C^∞⟮I, M; ℝ⟯] C^∞⟮I, M; ℝ⟯) :=
   (ContMDiffSection.evalAlternatingEquiv I F ∞ V (Fin k)).trans
@@ -104,15 +114,16 @@ theorem evalAlternating_cochainEquiv_symm (k : ℕ)
     ((A.cochainEquiv k).symm Φ).evalAlternating s = Φ (A.sectionsEquiv.symm ∘ s) := by
   simp [cochainEquiv, Function.comp_def]
 
-/-- `cochainEquiv` intertwines `ContMDiffSection.interior` with `AlternatingMap.curryLeft`. -/
+/-- {name}`cochainEquiv` intertwines {name}`ContMDiffSection.interior` with
+{name}`AlternatingMap.curryLeft`. -/
 @[simp]
 theorem curryLeft_cochainEquiv {k : ℕ} (φ : Ω[k + 1]) (s : A.Sections) :
     (A.cochainEquiv (k + 1) φ).curryLeft s =
       A.cochainEquiv k (φ.interior (A.sectionsEquiv s)) := by
   simp [cochainEquiv, AlternatingMap.curryLeft_compLinearMap]
 
-/-- Contracting `A.cochainEquiv (k + 1) φ` with `A.sectionsEquiv.symm a` corresponds to
-`ContMDiffSection.interior`. -/
+/-- Contracting {lean}`A.cochainEquiv (k + 1) φ` with {lean}`A.sectionsEquiv.symm a` corresponds to
+{name}`ContMDiffSection.interior`. -/
 theorem curryLeft_cochainEquiv_sectionsEquiv_symm {k : ℕ} (φ : Ω[k + 1]) (a : Cₛ^∞⟮I; F, V⟯) :
     (A.cochainEquiv (k + 1) φ).curryLeft (A.sectionsEquiv.symm a) =
       A.cochainEquiv k (φ.interior a) := by
@@ -124,8 +135,8 @@ theorem cochainEquiv_zero_constOfIsEmptyEquiv (f : C^∞⟮I, M; ℝ⟯) :
       AlternatingMap.constOfIsEmpty C^∞⟮I, M; ℝ⟯ A.Sections (Fin 0) f := by
   ext s; simp [cochainEquiv_apply]
 
-/-- Embed a smooth degree-`k` bundle cochain on `A` into the `ℝ`-multilinear Lie-algebra cochains
-of `A.Sections` with coefficients in `C^∞⟮I, M; ℝ⟯`. -/
+/-- Embed a smooth degree-{lean}`k` bundle cochain on {lean}`A` into the $`\mathbb{R}`-multilinear
+Lie-algebra cochains of {lean}`A.Sections` with coefficients in {lean}`C^∞⟮I, M; ℝ⟯`. -/
 private def toLieCochain (k : ℕ) :
     Ω[k] →ₗ[ℝ] (A.Sections [⋀^Fin k]→ₗ[ℝ] C^∞⟮I, M; ℝ⟯) :=
   AlternatingMap.restrictScalarsₗ ℝ ℝ ∘ₗ (A.cochainEquiv k).toLinearMap.restrictScalars ℝ
@@ -156,9 +167,9 @@ private theorem curryLeft_toLieCochain {k : ℕ} (φ : Ω[k + 1]) (a : Cₛ^∞�
 
 /-! ### Lie derivative on bundle cochains -/
 
-/-- The Lie-algebra action `⁅x, A.toLieCochain k φ⁆` remains `C^∞(M)`-linear in each argument:
-the anchor derivative `⁅x, f⁆ * η w` on values cancels the `⁅x, f⁆ • w i` term from the
-Lie–Rinehart Leibniz rule in slot `i`. -/
+/-- The Lie-algebra action {lean}`⁅x, A.toLieCochain k φ⁆` remains $`C^{\infty}(M)`-linear in each
+argument: the anchor derivative $`[x, f] \cdot \eta(w)` on values cancels the $`[x, f] \cdot w(i)`
+term from the Lie–Rinehart Leibniz rule in slot {lean}`i`. -/
 private theorem lie_toLieCochain_map_update_smul (k : ℕ) (x : A.Sections) (φ : Ω[k])
     (v : Fin k → A.Sections) (i : Fin k) (f : C^∞⟮I, M; ℝ⟯) (y : A.Sections) :
     ⁅x, A.toLieCochain k φ⁆ (update v i (f • y)) =
@@ -196,8 +207,8 @@ private def lieCochain (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
   ⁅A.sectionsEquiv.symm a, A.toLieCochain k φ⁆.ofRestrictScalars C^∞⟮I, M; ℝ⟯
     (A.lie_toLieCochain_map_update_smul k (A.sectionsEquiv.symm a) φ)
 
-/-- The Lie derivative `L_a` on smooth degree-`k` cochains of a Lie algebroid `A` along a smooth
-section `a`, bundled as an `ℝ`-bilinear map. -/
+/-- The Lie derivative $`L_a` on smooth degree-{lean}`k` cochains of a Lie algebroid {lean}`A` along
+a smooth section $`a`, bundled as an $`\mathbb{R}`-bilinear map. -/
 def lieDeriv (k : ℕ) : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Ω[k] →ₗ[ℝ] Ω[k] where
   toFun a :=
     { toFun φ := (A.cochainEquiv k).symm (A.lieCochain k a φ)
@@ -225,22 +236,23 @@ private theorem toLieCochain_lieDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ 
   simp only [toLieCochain_def, lieDeriv, LinearMap.coe_mk, AddHom.coe_mk,
     LinearEquiv.apply_symm_apply, lieCochain, AlternatingMap.restrictScalars_ofRestrictScalars]
 
-/-- `cochainEquiv` followed by `AlternatingMap.restrictScalars` intertwines `A.lieDeriv` with
-the Lie-algebra action `⁅·, ·⁆` on `ℝ`-multilinear Lie-algebra cochains. -/
+/-- {name}`cochainEquiv` followed by {name}`AlternatingMap.restrictScalars` intertwines
+{lean}`A.lieDeriv` with the Lie-algebra action $`[\cdot, \cdot]` on $`\mathbb{R}`-multilinear
+Lie-algebra cochains. -/
 theorem restrictScalars_cochainEquiv_lieDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
     (A.cochainEquiv k (A.lieDeriv k a φ)).restrictScalars ℝ =
       ⁅A.sectionsEquiv.symm a, (A.cochainEquiv k φ).restrictScalars ℝ⁆ := by
   simp only [lieDeriv, LinearMap.coe_mk, AddHom.coe_mk, LinearEquiv.apply_symm_apply,
     lieCochain, AlternatingMap.restrictScalars_ofRestrictScalars, toLieCochain_def]
 
-/-- `A.lieDeriv` commutes with degree transport. -/
+/-- {lean}`A.lieDeriv` commutes with degree transport. -/
 theorem lieDeriv_cast {k l : ℕ} (h : k = l) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
     A.lieDeriv l a (LinearEquiv.cast (R := C^∞⟮I, M; ℝ⟯) (M := fun q : ℕ ↦ Ω[q]) h φ) =
       LinearEquiv.cast (R := C^∞⟮I, M; ℝ⟯) (M := fun q : ℕ ↦ Ω[q]) h (A.lieDeriv k a φ) := by
   subst h; rfl
 
-/-- Evaluating `A.lieDeriv k a φ` on smooth sections differentiates along the anchor and subtracts
-the algebroid brackets in each slot. -/
+/-- Evaluating {lean}`A.lieDeriv k a φ` on smooth sections differentiates along the anchor and
+subtracts the algebroid brackets in each slot. -/
 theorem evalAlternating_lieDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k])
     (s : Fin k → Cₛ^∞⟮I; F, V⟯) :
     (A.lieDeriv k a φ).evalAlternating s =
@@ -256,10 +268,11 @@ theorem evalAlternating_lieDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[
 
 /-! ### The algebroid exterior derivative -/
 
-/-- The Lie-algebra Chevalley–Eilenberg differential `LieModule.Cohomology.d` on
-`A.toLieCochain k φ` preserves `C^∞(M)`-multilinearity: in degree `0` this is `C^∞(M)`-linearity
-of the anchor, in positive degrees slots `j.succ` follow inductively from Cartan's formula
-`ι_x d = L_x - d ι_x`, and slot `0` follows from slot `1` by alternation. -/
+/-- The Lie-algebra Chevalley–Eilenberg differential {name}`LieModule.Cohomology.d` on
+{lean}`A.toLieCochain k φ` preserves $`C^{\infty}(M)`-multilinearity: in degree $`0` this is
+$`C^{\infty}(M)`-linearity of the anchor, in positive degrees slots {name}`Fin.succ` of $`j` follow
+inductively from Cartan's formula $`\iota_x d = L_x - d \iota_x`, and slot $`0` follows from slot
+$`1` by alternation. -/
 private theorem d_toLieCochain_map_update_smul :
     ∀ (k : ℕ) (φ : Ω[k]) (v : Fin (k + 1) → A.Sections)
       (i : Fin (k + 1)) (f : C^∞⟮I, M; ℝ⟯) (y : A.Sections),
@@ -311,8 +324,9 @@ private def dCochain (k : ℕ) (φ : Ω[k]) :
   (LieModule.Cohomology.d ℝ A.Sections C^∞⟮I, M; ℝ⟯ k (A.toLieCochain k φ)).ofRestrictScalars
     C^∞⟮I, M; ℝ⟯ (A.d_toLieCochain_map_update_smul k φ)
 
-/-- The Chevalley–Eilenberg exterior derivative `d_A` of a Lie algebroid `A` in degree `k`,
-bundled as an `ℝ`-linear map from degree-`k` to degree-`(k + 1)` smooth cochains. -/
+/-- The Chevalley–Eilenberg exterior derivative $`d_A` of a Lie algebroid {lean}`A` in degree
+{lean}`k`, bundled as an $`\mathbb{R}`-linear map from degree-{lean}`k` to degree-$`(k + 1)` smooth
+cochains. -/
 def extDeriv (k : ℕ) : Ω[k] →ₗ[ℝ] Ω[k + 1] where
   toFun φ := (A.cochainEquiv (k + 1)).symm (A.dCochain k φ)
   map_add' φ₁ φ₂ := A.toLieCochain_injective (k + 1) <| by
@@ -322,8 +336,9 @@ def extDeriv (k : ℕ) : Ω[k] →ₗ[ℝ] Ω[k + 1] where
     simp only [RingHom.id_apply, toLieCochain_def, dCochain,
       LinearEquiv.apply_symm_apply, AlternatingMap.restrictScalars_ofRestrictScalars, map_smul]
 
-/-- `cochainEquiv` followed by `AlternatingMap.restrictScalars` intertwines `A.extDeriv` with
-the Lie-algebra Chevalley–Eilenberg differential `LieModule.Cohomology.d`. -/
+/-- {name}`cochainEquiv` followed by {name}`AlternatingMap.restrictScalars` intertwines
+{lean}`A.extDeriv` with the Lie-algebra Chevalley–Eilenberg differential
+{name}`LieModule.Cohomology.d`. -/
 theorem restrictScalars_cochainEquiv_extDeriv (k : ℕ) (φ : Ω[k]) :
     (A.cochainEquiv (k + 1) (A.extDeriv k φ)).restrictScalars ℝ =
       LieModule.Cohomology.d ℝ A.Sections C^∞⟮I, M; ℝ⟯ k
@@ -336,15 +351,15 @@ private theorem toLieCochain_extDeriv (k : ℕ) (φ : Ω[k]) :
       LieModule.Cohomology.d ℝ A.Sections C^∞⟮I, M; ℝ⟯ k (A.toLieCochain k φ) := by
   simp [toLieCochain_def, restrictScalars_cochainEquiv_extDeriv]
 
-/-- `A.extDeriv` commutes with degree transport. -/
+/-- {lean}`A.extDeriv` commutes with degree transport. -/
 theorem extDeriv_cast {k l : ℕ} (h : k = l) (φ : Ω[k]) :
     A.extDeriv l (LinearEquiv.cast (R := C^∞⟮I, M; ℝ⟯) (M := fun q : ℕ ↦ Ω[q]) h φ) =
       LinearEquiv.cast (R := C^∞⟮I, M; ℝ⟯) (M := fun q : ℕ ↦ Ω[q]) (congrArg (· + 1) h)
         (A.extDeriv k φ) := by
   subst h; rfl
 
-/-- In degree zero, `d_A φ` evaluated on a section `s 0` differentiates `φ` along the anchor of
-`s 0`. -/
+/-- In degree zero, $`d_A \varphi` evaluated on a section {lean}`s 0` differentiates {lean}`φ` along
+the anchor of {lean}`s 0`. -/
 @[simp]
 theorem evalAlternating_extDeriv_zero (φ : Ω[0]) (s : Fin 1 → Cₛ^∞⟮I; F, V⟯) :
     (A.extDeriv 0 φ).evalAlternating s = A.anchorDeriv (s 0) (φ.evalAlternating ![]) := by
@@ -354,14 +369,15 @@ theorem evalAlternating_extDeriv_zero (φ : Ω[0]) (s : Fin 1 → Cₛ^∞⟮I; 
   simp only [Function.comp_apply, Sections.lie_def, A.sectionsEquiv.apply_symm_apply, h0',
     ← evalAlternating_eq_toLieCochain]
 
-/-- Evaluating `d_A` of the degree-zero section attached to `f` on `a` gives `A.anchorDeriv a f`. -/
+/-- Evaluating $`d_A` of the degree-zero section attached to {lean}`f` on {lean}`a` gives
+{lean}`A.anchorDeriv a f`. -/
 theorem evalAlternating_extDeriv_zero_constOfIsEmptyEquiv
     (f : C^∞⟮I, M; ℝ⟯) (a : Cₛ^∞⟮I; F, V⟯) :
     (A.extDeriv 0 (ContMDiffSection.constOfIsEmptyEquiv I F ∞ V (Fin 0) f)).evalAlternating ![a] =
       A.anchorDeriv a f := by simp
 
 /-- Pointwise formula for the degree-zero algebroid exterior derivative:
-`(d_A φ)_x (v) = mvfderiv I (y ↦ φ_y(0)) x (ρ_x(v_0))`. -/
+$`(d_A \varphi)_x(v) = \operatorname{mvfderiv}(I, (y \mapsto \varphi_y(0)), x, \rho_x(v_0))`. -/
 @[simp]
 theorem extDeriv_zero_apply (φ : Ω[0]) (x : M) (v : Fin 1 → V x) :
     A.extDeriv 0 φ x v = mvfderiv I (fun y ↦ φ y 0) x (A.anchor x (v 0)) := by
@@ -376,9 +392,10 @@ theorem extDeriv_zero_apply (φ : Ω[0]) (x : M) (v : Fin 1 → V x) :
   rw [← ContMDiffSection.evalAlternating_apply, A.evalAlternating_extDeriv_zero,
     anchorDeriv_apply, hφ0, Matrix.cons_val_zero, hax]
 
-/-- **The Chevalley–Eilenberg formula** for a Lie algebroid in arbitrary positive degree:
-`(d_A φ)(s₀, …, sₖ₊₁) = ∑ i, (-1)^i ρ(sᵢ)(φ(…, ŝᵢ, …))`
-`  + ∑_{i ≤ j} (-1)^(i + j + 1) φ([s_{i.castSucc}, s_{j.succ}], …)`. -/
+/-- *The Chevalley–Eilenberg formula* for a Lie algebroid in arbitrary positive degree:
+$`(d_A \varphi)(s_0, \ldots, s_{k+1}) = \sum_i (-1)^i \rho(s_i)(\varphi(\ldots, \hat{s}_i, \ldots))`
+$`+ \sum_{i \le j} (-1)^{i + j + 1} \varphi([s_{\operatorname{castSucc}(i)}, s_{\operatorname{succ}(j)}], \ldots)`.
+-/
 theorem evalAlternating_extDeriv_succ {k : ℕ} (φ : Ω[k + 1]) (s : Fin (k + 2) → Cₛ^∞⟮I; F, V⟯) :
     (A.extDeriv (k + 1) φ).evalAlternating s =
       ∑ i : Fin (k + 2),
@@ -403,8 +420,8 @@ theorem evalAlternating_extDeriv_succ {k : ℕ} (φ : Ω[k + 1]) (s : Fin (k + 2
   simp only [Function.comp_apply, Sections.lie_def, A.sectionsEquiv.apply_symm_apply, hrem,
     hcons, ← evalAlternating_eq_toLieCochain]
 
-/-- The degree-`1` Chevalley–Eilenberg formula for a Lie algebroid:
-`(d_A φ)(a, b) = ρ(a)(φ(b)) - ρ(b)(φ(a)) - φ([a, b])`. -/
+/-- The degree-$`1` Chevalley–Eilenberg formula for a Lie algebroid:
+$`(d_A \varphi)(a, b) = \rho(a)(\varphi(b)) - \rho(b)(\varphi(a)) - \varphi([a, b])`. -/
 theorem evalAlternating_extDeriv_one (φ : Ω[1]) (a b : Cₛ^∞⟮I; F, V⟯) :
     (A.extDeriv 1 φ).evalAlternating ![a, b] =
       A.anchorDeriv a (φ.evalAlternating ![b]) -
@@ -426,35 +443,38 @@ theorem evalAlternating_extDeriv_one (φ : Ω[1]) (a b : Cₛ^∞⟮I; F, V⟯) 
 theorem extDeriv_extDeriv (k : ℕ) (φ : Ω[k]) : A.extDeriv (k + 1) (A.extDeriv k φ) = 0 :=
   A.toLieCochain_injective (k + 2) (by simp [toLieCochain_extDeriv])
 
-/-- The exterior derivative of a Lie algebroid squares to zero as a composite of `ℝ`-linear maps. -/
+/-- The exterior derivative of a Lie algebroid squares to zero as a composite of
+$`\mathbb{R}`-linear maps. -/
 theorem extDeriv_comp_extDeriv (k : ℕ) : A.extDeriv (k + 1) ∘ₗ A.extDeriv k = 0 :=
   LinearMap.ext (A.extDeriv_extDeriv k)
 
 /-! ### The Chevalley–Eilenberg cochain complex and cohomology -/
 
-/-- The Chevalley–Eilenberg cochain complex `(Ω^•(A), d_A)` of a Lie algebroid `A` in
-`ModuleCat ℝ`, with degree-`k` cochains the smooth sections of `fun x ↦ V x [⋀^Fin k]→L[ℝ] ℝ`. -/
+/-- The Chevalley–Eilenberg cochain complex $`(\Omega^\bullet(A), d_A)` of a Lie algebroid {lean}`A`
+in {lean}`ModuleCat ℝ`, with degree-$`k` cochains the smooth sections of
+$`x \mapsto \operatorname{Alt}^k_{\mathbb{R}}(V(x), \mathbb{R})` (continuous alternating maps in
+$`k` variables). -/
 def cochainComplex : CochainComplex (ModuleCat ℝ) ℕ :=
   CochainComplex.of (fun k ↦ ModuleCat.of ℝ Ω[k]) (fun k ↦ ModuleCat.ofHom (A.extDeriv k))
     fun k ↦ by rw [← ModuleCat.ofHom_comp, A.extDeriv_comp_extDeriv, ModuleCat.ofHom_zero]
 
-/-- The canonical identification of the degree-`k` object of `A.cochainComplex` with the
-`ℝ`-module of smooth degree-`k` cochains. -/
+/-- The canonical identification of the degree-{lean}`k` object of {lean}`A.cochainComplex` with the
+$`\mathbb{R}`-module of smooth degree-{lean}`k` cochains. -/
 def cochainComplexXIso (k : ℕ) : A.cochainComplex.X k ≅ ModuleCat.of ℝ Ω[k] :=
   -- `A.cochainComplex` is built via `CochainComplex.of`, so `A.cochainComplex.X k` is defeq to
   -- `ModuleCat.of ℝ Ω[k]` (`CochainComplex.of_X`).
   Iso.refl _
 
-/-- Under `cochainComplexXIso`, the successor differential of `A.cochainComplex` is
-`A.extDeriv k`. -/
+/-- Under {name}`cochainComplexXIso`, the successor differential of {lean}`A.cochainComplex` is
+{lean}`A.extDeriv k`. -/
 @[reassoc]
 theorem cochainComplex_d_succ (k : ℕ) :
     A.cochainComplex.d k (k + 1) ≫ (A.cochainComplexXIso (k + 1)).hom =
       (A.cochainComplexXIso k).hom ≫ ModuleCat.ofHom (A.extDeriv k) := by
   simp [cochainComplex, cochainComplexXIso, CochainComplex.of_d]
 
-/-- Evaluating the successor differential of `A.cochainComplex` on an element via
-`cochainComplexXIso`. -/
+/-- Evaluating the successor differential of {lean}`A.cochainComplex` on an element via
+{name}`cochainComplexXIso`. -/
 theorem cochainComplex_d_succ_apply (k : ℕ) (φ : A.cochainComplex.X k) :
     A.cochainComplex.d k (k + 1) φ =
       (A.cochainComplexXIso (k + 1)).inv
@@ -462,13 +482,13 @@ theorem cochainComplex_d_succ_apply (k : ℕ) (φ : A.cochainComplex.X k) :
   rw [(Iso.eq_comp_inv _).mpr (A.cochainComplex_d_succ k), ModuleCat.comp_apply,
     ModuleCat.comp_apply, ConcreteCategory.hom_ofHom]
 
-/-- The `k`-th Lie algebroid cohomology `H^k(A)` of `A`. -/
+/-- The {lean}`k`-th Lie algebroid cohomology $`H^k(A)` of {lean}`A`. -/
 abbrev cohomology (k : ℕ) : ModuleCat ℝ :=
   A.cochainComplex.homology k
 
 /-! ### Cartan calculus on bundle cochains -/
 
-/-- Cartan's formula in degree zero: `ι_a (d_A φ) = L_a φ`. -/
+/-- Cartan's formula in degree zero: $`\iota_a (d_A \varphi) = L_a \varphi`. -/
 @[simp]
 theorem interior_extDeriv_zero (φ : Ω[0]) (a : Cₛ^∞⟮I; F, V⟯) :
     (A.extDeriv 0 φ).interior a = A.lieDeriv 0 a φ :=
@@ -476,7 +496,8 @@ theorem interior_extDeriv_zero (φ : Ω[0]) (a : Cₛ^∞⟮I; F, V⟯) :
     rw [← A.curryLeft_toLieCochain, A.toLieCochain_extDeriv,
       LieModule.Cohomology.curryLeft_d_zero, A.toLieCochain_lieDeriv]
 
-/-- **Cartan's magic formula** `ι_a (d_A φ) = L_a φ - d_A (ι_a φ)` on Lie algebroid cochains. -/
+/-- *Cartan's magic formula* $`\iota_a (d_A \varphi) = L_a \varphi - d_A (\iota_a \varphi)` on Lie
+algebroid cochains. -/
 @[simp]
 theorem interior_extDeriv_succ {k : ℕ} (φ : Ω[k + 1]) (a : Cₛ^∞⟮I; F, V⟯) :
     (A.extDeriv (k + 1) φ).interior a =
@@ -486,30 +507,32 @@ theorem interior_extDeriv_succ {k : ℕ} (φ : Ω[k + 1]) (a : Cₛ^∞⟮I; F, 
       LieModule.Cohomology.curryLeft_d_succ, map_sub, A.toLieCochain_lieDeriv,
       A.toLieCochain_extDeriv, A.curryLeft_toLieCochain]
 
-/-- Cartan's magic formula solved for the Lie derivative: `L_a φ = ι_a (d_A φ) + d_A (ι_a φ)`. -/
+/-- Cartan's magic formula solved for the Lie derivative:
+$`L_a \varphi = \iota_a (d_A \varphi) + d_A (\iota_a \varphi)`. -/
 theorem lieDeriv_eq_interior_extDeriv_add_extDeriv_interior {k : ℕ}
     (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k + 1]) :
     A.lieDeriv (k + 1) a φ =
       (A.extDeriv (k + 1) φ).interior a + A.extDeriv k (φ.interior a) := by
   rw [A.interior_extDeriv_succ, sub_add_cancel]
 
-/-- Scaling the differentiating section by a smooth function `f` in degree `0` scales `L_a φ`. -/
+/-- Scaling the differentiating section by a smooth function {lean}`f` in degree $`0` scales
+$`L_a \varphi`. -/
 @[simp]
 theorem lieDeriv_smul_left_zero (f : C^∞⟮I, M; ℝ⟯) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[0]) :
     A.lieDeriv 0 (f • a) φ = f • A.lieDeriv 0 a φ := by
   rw [← A.interior_extDeriv_zero, ContMDiffSection.interior_smul_right,
     A.interior_extDeriv_zero]
 
-/-- Scaling the differentiating section by a smooth function `f` in positive degree satisfies
-`L_{f • a} φ = f • ι_a (d_A φ) + d_A (f • ι_a φ)`. -/
+/-- Scaling the differentiating section by a smooth function {lean}`f` in positive degree satisfies
+$`L_{f \cdot a} \varphi = f \cdot \iota_a (d_A \varphi) + d_A (f \cdot \iota_a \varphi)`. -/
 theorem lieDeriv_smul_left_succ {k : ℕ} (f : C^∞⟮I, M; ℝ⟯) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k + 1]) :
     A.lieDeriv (k + 1) (f • a) φ =
       f • (A.extDeriv (k + 1) φ).interior a + A.extDeriv k (f • φ.interior a) := by
   rw [A.lieDeriv_eq_interior_extDeriv_add_extDeriv_interior,
     ContMDiffSection.interior_smul_right, ContMDiffSection.interior_smul_right]
 
-/-- Leibniz rule for `A.lieDeriv` under scalar multiplication of a cochain by a smooth function:
-`L_a (f • φ) = (ρ(a) f) • φ + f • L_a φ`. -/
+/-- Leibniz rule for {lean}`A.lieDeriv` under scalar multiplication of a cochain by a smooth
+function: $`L_a (f \cdot \varphi) = (\rho(a) f) \cdot \varphi + f \cdot L_a \varphi`. -/
 @[simp]
 theorem lieDeriv_smul_right (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ⟯) (φ : Ω[k]) :
     A.lieDeriv k a (f • φ) = A.anchorDeriv a f • φ + f • A.lieDeriv k a φ := by
@@ -520,7 +543,7 @@ theorem lieDeriv_smul_right (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I
   ring
 
 /-- Commutation of the Lie derivative with interior product:
-`ι_b (L_a φ) = L_a (ι_b φ) - ι_{[a, b]} φ`. -/
+$`\iota_b (L_a \varphi) = L_a (\iota_b \varphi) - \iota_{[a, b]} \varphi`. -/
 theorem interior_lieDeriv {k : ℕ} (a b : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k + 1]) :
     (A.lieDeriv (k + 1) a φ).interior b =
       A.lieDeriv k a (φ.interior b) - φ.interior (A.bracket a b) :=
@@ -529,7 +552,8 @@ theorem interior_lieDeriv {k : ℕ} (a b : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k + 1
       map_sub, A.toLieCochain_lieDeriv, A.curryLeft_toLieCochain,
       ← A.sectionsEquiv_symm_bracket, A.curryLeft_toLieCochain]
 
-/-- The Lie derivative commutes with the exterior derivative: `L_a (d_A φ) = d_A (L_a φ)`. -/
+/-- The Lie derivative commutes with the exterior derivative:
+$`L_a (d_A \varphi) = d_A (L_a \varphi)`. -/
 @[simp]
 theorem lieDeriv_extDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
     A.lieDeriv (k + 1) a (A.extDeriv k φ) = A.extDeriv k (A.lieDeriv k a φ) :=
@@ -537,7 +561,7 @@ theorem lieDeriv_extDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
     rw [A.toLieCochain_lieDeriv, A.toLieCochain_extDeriv, LieModule.Cohomology.lie_d,
       A.toLieCochain_extDeriv, A.toLieCochain_lieDeriv]
 
-/-- The Lie derivative is a Lie algebra representation: `L_{[a, b]} = [L_a, L_b]`. -/
+/-- The Lie derivative is a Lie algebra representation: $`L_{[a, b]} = [L_a, L_b]`. -/
 theorem lieDeriv_bracket (k : ℕ) (a b : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
     A.lieDeriv k (A.bracket a b) φ =
       A.lieDeriv k a (A.lieDeriv k b φ) - A.lieDeriv k b (A.lieDeriv k a φ) :=
@@ -549,8 +573,8 @@ theorem lieDeriv_bracket (k : ℕ) (a b : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
 
 omit [FiniteDimensional ℝ E] [T2Space M] [FiniteDimensional ℝ F]
   [ContMDiffVectorBundle ∞ F V I] in
-/-- Reindexing the Lie-bracket slot sum along `σ : Equiv.Perm (Fin (k + l))` splits it into the
-slots of `φ` and the slots of `ψ`. -/
+/-- Reindexing the Lie-bracket slot sum along {lean}`σ : Equiv.Perm (Fin (k + l))` splits it into
+the slots of {lean}`φ` and the slots of {lean}`ψ`. -/
 private theorem sum_update_wedge_split {k l : ℕ} (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) (ψ : Ω[l])
     (s : Fin (k + l) → Cₛ^∞⟮I; F, V⟯) (σ : Equiv.Perm (Fin (k + l))) :
     (∑ r : Fin (k + l),
@@ -580,7 +604,7 @@ private theorem sum_update_wedge_split {k l : ℕ} (a : Cₛ^∞⟮I; F, V⟯) (
         update_comp_eq_of_injective s (σ.injective.comp (Fin.natAdd_injective l k)) j _)
 
 /-- The Lie derivative is an even derivation of the fibrewise wedge product:
-`L_a (φ ∧ ψ) = L_a φ ∧ ψ + φ ∧ L_a ψ`. -/
+$`L_a (\varphi \land \psi) = L_a \varphi \land \psi + \varphi \land L_a \psi`. -/
 theorem lieDeriv_wedge {k l : ℕ} (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) (ψ : Ω[l]) :
     A.lieDeriv (k + l) a (φ.wedge ψ) =
       (A.lieDeriv k a φ).wedge ψ + φ.wedge (A.lieDeriv l a ψ) := by
@@ -696,8 +720,9 @@ private theorem extDeriv_wedge_succ_succ {k l : ℕ} (φ : Ω[k + 1]) (ψ : Ω[l
   simp only [pow_succ, mul_neg_one, neg_neg]
   module
 
-/-- **Graded derivation law** for the algebroid exterior derivative on the fibrewise wedge product:
-`d_A (φ ∧ ψ) = LinearEquiv.cast ... (Nat.succ_add k l) (d_A φ ∧ ψ) + (-1)^k • (φ ∧ d_A ψ)`. -/
+/-- *Graded derivation law* for the algebroid exterior derivative on the fibrewise wedge product:
+$`d_A (\varphi \wedge \psi) = c(d_A \varphi \wedge \psi) + (-1)^k (\varphi \wedge d_A \psi)`, where
+$`c` is {name}`LinearEquiv.cast` along {lean}`Nat.succ_add k l`. -/
 theorem extDeriv_wedge {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) :
     A.extDeriv (k + l) (φ.wedge ψ) =
       LinearEquiv.cast (R := C^∞⟮I, M; ℝ⟯) (M := fun q : ℕ ↦ Ω[q]) (Nat.succ_add k l)
@@ -721,9 +746,9 @@ theorem extDeriv_wedge {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) :
         (fun φ' ↦ ih (k + (l + 1)) (by omega) rfl φ' ψ)
         (fun ψ' ↦ ih ((k + 1) + l) (by omega) rfl φ ψ')
 
-/-- Pointwise **graded derivation law** for the algebroid exterior derivative on the fibrewise
-wedge product: `d_A (φ ∧ ψ) = d_A φ ∧ ψ + (-1)^k φ ∧ d_A ψ` up to
-`Fin.cast (Nat.succ_add k l)`. -/
+/-- Pointwise *graded derivation law* for the algebroid exterior derivative on the fibrewise wedge
+product: $`d_A (\varphi \land \psi) = d_A \varphi \land \psi + (-1)^k \varphi \land d_A \psi` up to
+{lean}`Fin.cast (Nat.succ_add k l)`. -/
 theorem extDeriv_wedge_apply {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (x : M)
     (v : Fin (k + l + 1) → V x) :
     A.extDeriv (k + l) (φ.wedge ψ) x v =
@@ -733,8 +758,9 @@ theorem extDeriv_wedge_apply {k l : ℕ} (φ : Ω[k]) (ψ : Ω[l]) (x : M)
   rw [ContMDiffSection.add_cast_smul_apply] at h
   exact h
 
-/-- Leibniz rule for `A.extDeriv` under scalar multiplication by a smooth function `f`:
-`d_A (f • φ) = f • d_A φ + LinearEquiv.cast ... (Nat.add_comm 1 k) (d_A f ∧ φ)`. -/
+/-- Leibniz rule for {lean}`A.extDeriv` under scalar multiplication by a smooth function {lean}`f`:
+$`d_A (f \cdot \varphi) = f \cdot d_A \varphi + c(d_A f \wedge \varphi)`, where $`c` is
+{name}`LinearEquiv.cast` along {lean}`Nat.add_comm 1 k`. -/
 theorem extDeriv_smul {k : ℕ} (f : C^∞⟮I, M; ℝ⟯) (φ : Ω[k]) :
     A.extDeriv k (f • φ) =
       f • A.extDeriv k φ +
@@ -752,8 +778,9 @@ theorem extDeriv_smul {k : ℕ} (f : C^∞⟮I, M; ℝ⟯) (φ : Ω[k]) :
     ← two_mul, (even_two_mul k).neg_one_pow, one_smul] at h
   exact h
 
-/-- Pointwise Leibniz rule for `A.extDeriv` under scalar multiplication by a smooth function `f`:
-`d_A (f • φ) = f • d_A φ + d_A f ∧ φ` up to `Fin.cast (Nat.add_comm 1 k)`. -/
+/-- Pointwise Leibniz rule for {lean}`A.extDeriv` under scalar multiplication by a smooth function
+{lean}`f`: $`d_A (f \cdot \varphi) = f \cdot d_A \varphi + d_A f \land \varphi` up to
+{lean}`Fin.cast (Nat.add_comm 1 k)`. -/
 theorem extDeriv_smul_apply {k : ℕ} (f : C^∞⟮I, M; ℝ⟯) (φ : Ω[k]) (x : M)
     (v : Fin (k + 1) → V x) :
     A.extDeriv k (f • φ) x v =
@@ -763,8 +790,8 @@ theorem extDeriv_smul_apply {k : ℕ} (f : C^∞⟮I, M; ℝ⟯) (φ : Ω[k]) (x
   simpa [-LinearEquiv.cast_apply, ContMDiffSection.cast_apply] using
     congr($(A.extDeriv_smul f φ) x v)
 
-/-- `A.cochainEquiv` intertwines `A.lieDeriv` with `LieRinehartAlgebra.Cohomology.lieDeriv` on the
-Lie–Rinehart algebra `A.Sections`. -/
+/-- {lean}`A.cochainEquiv` intertwines {lean}`A.lieDeriv` with
+{name}`LieRinehartAlgebra.Cohomology.lieDeriv` on the Lie–Rinehart algebra {lean}`A.Sections`. -/
 @[simp]
 theorem cochainEquiv_lieDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k]) :
     A.cochainEquiv k (A.lieDeriv k a φ) =
@@ -773,8 +800,8 @@ theorem cochainEquiv_lieDeriv (k : ℕ) (a : Cₛ^∞⟮I; F, V⟯) (φ : Ω[k])
     simp only [A.restrictScalars_cochainEquiv_lieDeriv,
       LieRinehartAlgebra.Cohomology.restrictScalars_lieDeriv]
 
-/-- `A.cochainEquiv` intertwines `A.extDeriv` with `LieRinehartAlgebra.Cohomology.d` on the
-Lie–Rinehart algebra `A.Sections`. -/
+/-- {lean}`A.cochainEquiv` intertwines {lean}`A.extDeriv` with
+{name}`LieRinehartAlgebra.Cohomology.d` on the Lie–Rinehart algebra {lean}`A.Sections`. -/
 @[simp]
 theorem cochainEquiv_extDeriv (k : ℕ) (φ : Ω[k]) :
     A.cochainEquiv (k + 1) (A.extDeriv k φ) =
@@ -783,8 +810,9 @@ theorem cochainEquiv_extDeriv (k : ℕ) (φ : Ω[k]) :
     simp only [A.restrictScalars_cochainEquiv_extDeriv,
       LieRinehartAlgebra.Cohomology.restrictScalars_d]
 
-/-- The Chevalley–Eilenberg cochain complex `A.cochainComplex` of a Lie algebroid `A` is
-canonically isomorphic to the Lie–Rinehart cochain complex of `(ℝ, C^∞⟮I, M; ℝ⟯, A.Sections)`. -/
+/-- The Chevalley–Eilenberg cochain complex {lean}`A.cochainComplex` of a Lie algebroid {lean}`A` is
+canonically isomorphic to the Lie–Rinehart cochain complex of {lean}`(ℝ, C^∞⟮I, M; ℝ⟯, A.Sections)`.
+-/
 def lieRinehartCochainComplexIso :
     A.cochainComplex ≅
       LieRinehartAlgebra.Cohomology.cochainComplex ℝ C^∞⟮I, M; ℝ⟯ A.Sections :=
@@ -805,8 +833,9 @@ def lieRinehartCochainComplexIso :
       (Iso.eq_comp_inv _).mpr (A.cochainComplex_d_succ k)]
     simp only [Iso.trans_hom, Iso.symm_hom, Category.assoc, Iso.inv_hom_id_assoc, reassoc_of% hcomm]
 
-/-- On degree-`k` components, `A.lieRinehartCochainComplexIso.hom.f k` applies `A.cochainEquiv k`
-between `cochainComplexXIso` and `LieRinehartAlgebra.Cohomology.cochainComplexXIso`. -/
+/-- On degree-{lean}`k` components, {lean}`A.lieRinehartCochainComplexIso.hom.f k` applies
+{lean}`A.cochainEquiv k` between {name}`cochainComplexXIso` and
+{name}`LieRinehartAlgebra.Cohomology.cochainComplexXIso`. -/
 @[simp]
 theorem lieRinehartCochainComplexIso_hom_f_apply (k : ℕ) (φ : A.cochainComplex.X k) :
     A.lieRinehartCochainComplexIso.hom.f k φ =
@@ -814,9 +843,9 @@ theorem lieRinehartCochainComplexIso_hom_f_apply (k : ℕ) (φ : A.cochainComple
         (A.cochainEquiv k ((A.cochainComplexXIso k).hom φ)) := by
   simp [lieRinehartCochainComplexIso, HomologicalComplex.Hom.isoOfComponents_hom_f]
 
-/-- On degree-`k` components, `A.lieRinehartCochainComplexIso.inv.f k` applies
-`(A.cochainEquiv k).symm` between `LieRinehartAlgebra.Cohomology.cochainComplexXIso` and
-`cochainComplexXIso`. -/
+/-- On degree-{lean}`k` components, {lean}`A.lieRinehartCochainComplexIso.inv.f k` applies
+{lean}`(A.cochainEquiv k).symm` between {name}`LieRinehartAlgebra.Cohomology.cochainComplexXIso` and
+{name}`cochainComplexXIso`. -/
 @[simp]
 theorem lieRinehartCochainComplexIso_inv_f_apply (k : ℕ)
     (η : (LieRinehartAlgebra.Cohomology.cochainComplex ℝ C^∞⟮I, M; ℝ⟯ A.Sections).X k) :
@@ -827,14 +856,14 @@ theorem lieRinehartCochainComplexIso_inv_f_apply (k : ℕ)
             A.Sections k).hom η)) := by
   simp [lieRinehartCochainComplexIso, HomologicalComplex.Hom.isoOfComponents_inv_f]
 
-/-- The `k`-th Lie algebroid cohomology `A.cohomology k` is canonically isomorphic to the `k`-th
-Lie–Rinehart cohomology of `(ℝ, C^∞⟮I, M; ℝ⟯, A.Sections)`. -/
+/-- The {lean}`k`-th Lie algebroid cohomology {lean}`A.cohomology k` is canonically isomorphic to
+the {lean}`k`-th Lie–Rinehart cohomology of {lean}`(ℝ, C^∞⟮I, M; ℝ⟯, A.Sections)`. -/
 def lieRinehartCohomologyIso (k : ℕ) :
     A.cohomology k ≅ LieRinehartAlgebra.Cohomology.cohomology ℝ C^∞⟮I, M; ℝ⟯ A.Sections k :=
   (HomologicalComplex.homologyFunctor _ _ k).mapIso A.lieRinehartCochainComplexIso
 
-/-- `A.lieRinehartCohomologyIso k` sends the cohomology class of a cycle `z` to the cohomology
-class of `cyclesMap A.lieRinehartCochainComplexIso.hom k z`. -/
+/-- {lean}`A.lieRinehartCohomologyIso k` sends the cohomology class of a cycle {lean}`z` to the
+cohomology class of {lean}`HomologicalComplex.cyclesMap A.lieRinehartCochainComplexIso.hom k z`. -/
 @[simp]
 theorem lieRinehartCohomologyIso_hom_homologyπ (k : ℕ) (z : A.cochainComplex.cycles k) :
     (A.lieRinehartCohomologyIso k).hom (A.cochainComplex.homologyπ k z) =
@@ -844,8 +873,9 @@ theorem lieRinehartCohomologyIso_hom_homologyπ (k : ℕ) (z : A.cochainComplex.
     ← ConcreteCategory.comp_apply, HomologicalComplex.homologyπ_naturality,
     ConcreteCategory.comp_apply]
 
-/-- The inverse of `A.lieRinehartCohomologyIso k` sends the cohomology class of a cycle `z` to the
-cohomology class of `cyclesMap A.lieRinehartCochainComplexIso.inv k z`. -/
+/-- The inverse of {lean}`A.lieRinehartCohomologyIso k` sends the cohomology class of a cycle
+{lean}`z` to the cohomology class of
+{lean}`HomologicalComplex.cyclesMap A.lieRinehartCochainComplexIso.inv k z`. -/
 @[simp]
 theorem lieRinehartCohomologyIso_inv_homologyπ (k : ℕ)
     (z : (LieRinehartAlgebra.Cohomology.cochainComplex ℝ C^∞⟮I, M; ℝ⟯ A.Sections).cycles k) :

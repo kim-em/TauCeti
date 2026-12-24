@@ -7,47 +7,57 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Clutching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of complex projective space on a line
 
-The holomorphic tangent bundle of complex projective space `CPᵐ` is a complex vector bundle of
-rank `m`. This file computes its clutching number (`TauCeti.clutchingNumber`) on a projective
-line: it is `m + 1`. This is the clutching description of `c₁(TCPᵐ)[line] = m + 1`, the Chern
-number that gives the quantum variable `q^[line]` of `CPᵐ` its degree `2 (m + 1)`; as in
-`TauCeti.clutchingNumber`, no comparison with a cohomological first Chern class is made here. For
-`m = 1` it is the value `2` of `TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare` on the
-Riemann sphere. The statements are for `m = n + 1`, so that the line exists.
+The holomorphic tangent bundle of complex projective space $`\mathrm{CP}^m` is a complex vector
+bundle of rank $`m`. This file computes its clutching number ({name}`TauCeti.clutchingNumber`) on a
+projective line: it is $`m + 1`. This is the clutching description of
+$`c_1(T\mathrm{CP}^m)[\mathrm{line}] = m + 1`, the Chern number that gives the quantum variable
+$`q^{[\mathrm{line}]}` of $`\mathrm{CP}^m` its degree $`2 (m + 1)`; as in
+{name}`TauCeti.clutchingNumber`, no comparison with a cohomological first Chern class is made here.
+For $`m = 1` it is the value $`2` of
+{name}`TauCeti.clutchingNumber_tangentSpace_riemannSphereSquare` on the Riemann sphere. The
+statements are for $`m = n + 1`, so that the line exists.
 
-**The line.** The coordinate line `X₂ = ⋯ = X_m = 0` of `CPⁿ⁺¹` is the image of the Riemann sphere
-under `TauCeti.ComplexProjectiveSpace.coordinateLine`, which sends `z ∈ ℂ` to `[1 : z : 0 : ⋯ : 0]`
-and `∞` to `[0 : 1 : 0 : ⋯ : 0]`. Composed with the standard sphere
-`TauCeti.riemannSphereSquare`, it is a sphere `TauCeti.ComplexProjectiveSpace.lineSquare n` based at
-`[0 : 1 : 0 : ⋯ : 0]`.
+*The line.* The coordinate line $`X_2 = \cdots = X_m = 0` of $`\mathrm{CP}^{n+1}` is the image of
+the Riemann sphere under {forward}`TauCeti.ComplexProjectiveSpace.coordinateLine`, which sends
+$`z \in \mathbb{C}` to $`[1 : z : 0 : \cdots : 0]` and $`\infty` to $`[0 : 1 : 0 : \cdots : 0]`.
+Composed with the standard sphere {name}`TauCeti.riemannSphereSquare`, it is a sphere
+{forward_lean}`TauCeti.ComplexProjectiveSpace.lineSquare n` based at $`[0 : 1 : 0 : \cdots : 0]`.
 
-**The frame.** In the affine chart `X₀ ≠ 0`, the line is `w = (z, 0, …, 0)`, and in the chart
-`X₁ ≠ 0` it is `w' = (z⁻¹, 0, …, 0)`. The transition `w' = w₀⁻¹ (1, w₁, …, w_m)` has derivative
-`diag(-z⁻², z⁻¹, …, z⁻¹)` along the line. Write `z = 2 c s` on the open square, for the offset `c`
-of the point from the centre of the square and the scale `s = (1 - r²)^(-1/2)` of the standard
-sphere. The frame used here is `diag(s², s, …, s)` in the chart `X₀ ≠ 0`, so that in the chart
-`X₁ ≠ 0` it reads `diag(-(2 c)⁻², (2 c)⁻¹, …, (2 c)⁻¹)`, which is continuous up to the boundary of
-the square. Its determinant on the boundary is `-(2 c)^(-(n + 2))`, so the clutching function is
-`-ω^(n + 2)` for the direction `ω = c / |c|` from the centre, which turns once around the circle as
-the boundary is run once. Hence the clutching number is `n + 2`
-(`TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`).
+*The frame.* In the affine chart $`X_0 \ne 0`, the line is $`w = (z, 0, \ldots, 0)`, and in the
+chart $`X_1 \ne 0` it is $`w' = (z^{-1}, 0, \ldots, 0)`. The transition
+$`w' = w_0^{-1} (1, w_1, \ldots, w_m)` has derivative
+$`\operatorname{diag}(-z^{-2}, z^{-1}, \ldots, z^{-1})` along the line. Write $`z = 2 c s` on the
+open square, for the offset $`c` of the point from the centre of the square and the scale
+$`s = (1 - r^2)^{-1/2}` of the standard sphere. The frame used here is
+$`\operatorname{diag}(s^2, s, \ldots, s)` in the chart $`X_0 \ne 0`, so that in the chart
+$`X_1 \ne 0` it reads $`\operatorname{diag}(-(2 c)^{-2}, (2 c)^{-1}, \ldots, (2 c)^{-1})`, which is
+continuous up to the boundary of the square. Its determinant on the boundary is
+$`-(2 c)^{-(n + 2)}`, so the clutching function is $`-\omega^{n + 2}` for the direction
+$`\omega = c / |c|` from the centre, which turns once around the circle as the boundary is run once.
+Hence the clutching number is $`n + 2`
+({forward}`TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`).
 
 ## Main declarations
 
-* `TauCeti.ComplexProjectiveSpace.coordinateLine`: the coordinate line `OnePoint ℂ → CPⁿ⁺¹`.
-* `TauCeti.ComplexProjectiveSpace.lineSquare`: the line as a sphere based at `[0 : 1 : 0 : ⋯ : 0]`.
-* `TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`: the clutching number
-  of the holomorphic tangent bundle of `CPⁿ⁺¹` on the line is `n + 2`.
+* {forward}`TauCeti.ComplexProjectiveSpace.coordinateLine`: the coordinate line
+  $`\operatorname{OnePoint}(\mathbb{C}) \to \mathrm{CP}^{n+1}`.
+* {forward}`TauCeti.ComplexProjectiveSpace.lineSquare`: the line as a sphere based at
+  $`[0 : 1 : 0 : \cdots : 0]`.
+* {forward}`TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`: the clutching
+  number of the holomorphic tangent bundle of $`\mathrm{CP}^{n+1}` on the line is $`n + 2`.
 
 ## References
 
-* J. W. Milnor and J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor and J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §14 (the first Chern class of the tangent bundle of complex projective space).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number by clutching).
 -/
 
@@ -64,8 +74,8 @@ variable {n : ℕ}
 
 /-! ### The coordinate line -/
 
-/-- In the chart `X₁ ≠ 0`, the point `[1 : z : 0 : ⋯ : 0]` has the coordinates
-`(z⁻¹, 0, …, 0)`. -/
+/-- In the chart $`X_1 \ne 0`, the point $`[1 : z : 0 : \cdots : 0]` has the coordinates
+$`(z^{-1}, 0, \ldots, 0)`. -/
 private theorem affineChart_one_affineParam_zero_single (z : ℂ) :
     affineChart 1 (affineParam 0 (Pi.single 0 z : Fin (n + 1) → ℂ)) = Pi.single 0 z⁻¹ := by
   ext j
@@ -79,7 +89,7 @@ private theorem affineParam_zero_single_mem_affineOpen_one {z : ℂ} (hz : z ≠
   rw [affineParam_mem_affineOpen_iff]
   simpa using hz
 
-/-- For `z ≠ 0`, the point `[1 : z : 0 : ⋯ : 0]` is `[z⁻¹ : 1 : 0 : ⋯ : 0]`. -/
+/-- For $`z \ne 0`, the point $`[1 : z : 0 : \cdots : 0]` is $`[z^{-1} : 1 : 0 : \cdots : 0]`. -/
 theorem affineParam_zero_single_eq {z : ℂ} (hz : z ≠ 0) :
     affineParam 0 (Pi.single 0 z : Fin (n + 1) → ℂ) = affineParam 1 (Pi.single 0 z⁻¹) := by
   rw [← affineChart_one_affineParam_zero_single, ← affineChart_symm_apply (k := 1)]
@@ -87,8 +97,9 @@ theorem affineParam_zero_single_eq {z : ℂ} (hz : z ≠ 0) :
     ((affineChart_source 1).symm ▸ affineParam_zero_single_mem_affineOpen_one hz)).symm
 
 variable (n) in
-/-- The **coordinate line** `X₂ = ⋯ = X_m = 0` of `CPⁿ⁺¹`, parametrized by the Riemann sphere:
-`z ↦ [1 : z : 0 : ⋯ : 0]` and `∞ ↦ [0 : 1 : 0 : ⋯ : 0]`. -/
+/-- The *coordinate line* $`X_2 = \cdots = X_m = 0` of $`\mathrm{CP}^{n+1}`, parametrized by the
+Riemann sphere: $`z \mapsto [1 : z : 0 : \cdots : 0]` and
+$`\infty \mapsto [0 : 1 : 0 : \cdots : 0]`. -/
 def coordinateLine : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1)) where
   toFun x := x.elim (affineParam 1 0) fun z ↦ affineParam 0 (Pi.single 0 z)
   continuous_toFun := by
@@ -114,21 +125,21 @@ def coordinateLine : C(OnePoint ℂ, ComplexProjectiveSpace (n + 1)) where
       exact ((continuous_affineParam 0).comp
         (continuous_single (A := fun _ : Fin (n + 1) ↦ ℂ) 0)).continuousAt
 
-/-- The coordinate line sends `z ∈ ℂ` to `[1 : z : 0 : ⋯ : 0]`. -/
+/-- The coordinate line sends $`z \in \mathbb{C}` to $`[1 : z : 0 : \cdots : 0]`. -/
 @[simp]
 theorem coordinateLine_coe (z : ℂ) :
     coordinateLine n z = affineParam 0 (Pi.single 0 z) :=
   (rfl)
 
-/-- The coordinate line sends `∞` to `[0 : 1 : 0 : ⋯ : 0]`. -/
+/-- The coordinate line sends $`\infty` to $`[0 : 1 : 0 : \cdots : 0]`. -/
 @[simp]
 theorem coordinateLine_infty : coordinateLine n ∞ = affineParam 1 0 :=
   (rfl)
 
 variable (n) in
-/-- The **coordinate line as a sphere** `I² / ∂I² → CPⁿ⁺¹`, based at `[0 : 1 : 0 : ⋯ : 0]`: the
-coordinate line composed with the standard sphere `TauCeti.riemannSphereSquare` of the Riemann
-sphere. -/
+/-- The *coordinate line as a sphere* $`I^2 / \partial I^2 \to \mathrm{CP}^{n+1}`, based at
+$`[0 : 1 : 0 : \cdots : 0]`: the coordinate line composed with the standard sphere
+{name}`TauCeti.riemannSphereSquare` of the Riemann sphere. -/
 def lineSquare : Ω^ (Fin 2) (ComplexProjectiveSpace (n + 1)) (affineParam 1 0) :=
   ⟨(coordinateLine n).comp riemannSphereSquare.val, fun y hy ↦ by
     simp [riemannSphereSquare_apply_of_mem hy]⟩
@@ -147,14 +158,15 @@ theorem mk_lineSquare_eq_map :
   rw [HomotopyGroup.map_mk]
   exact congrArg _ (GenLoop.ext _ _ fun y ↦ by simp [lineSquare_apply])
 
-/-- The line sphere sends the boundary of the square to `[0 : 1 : 0 : ⋯ : 0]`. -/
+/-- The line sphere sends the boundary of the square to $`[0 : 1 : 0 : \cdots : 0]`. -/
 @[simp]
 theorem lineSquare_apply_of_mem {y : Fin 2 → I} (hy : y ∈ Cube.boundary (Fin 2)) :
     lineSquare n y = affineParam 1 0 :=
   (lineSquare n).property y hy
 
-/-- At a point of the open square, the line sphere is `[1 : z : 0 : ⋯ : 0]` for
-`z = 2 c / √(1 - r²)`, with the offset `c` from the centre and the sup radius `r = cubeRadius y`. -/
+/-- At a point of the open square, the line sphere is $`[1 : z : 0 : \cdots : 0]` for
+$`z = 2 c / \sqrt{1 - r^2}`, with the offset $`c` from the centre and the sup radius
+$`r = \operatorname{cubeRadius}(y)`. -/
 theorem lineSquare_apply_of_notMem {y : Fin 2 → I} (hy : y ∉ Cube.boundary (Fin 2)) :
     lineSquare n y = affineParam 0 (Pi.single 0
       (2 * squareCenterOffset y / (√(1 - cubeRadius y ^ 2) : ℝ))) := by
@@ -162,7 +174,8 @@ theorem lineSquare_apply_of_notMem {y : Fin 2 → I} (hy : y ∉ Cube.boundary (
 
 /-! ### The tangent coordinate change along the line -/
 
-/-- The chart transition from `X₀ ≠ 0` to `X₁ ≠ 0` is `w ↦ w₀⁻¹ (1, w₁, …, w_m)`. -/
+/-- The chart transition from $`X_0 \ne 0` to $`X_1 \ne 0` is
+$`w \mapsto w_0^{-1} (1, w_1, \ldots, w_m)`. -/
 private theorem affineChart_one_affineParam_zero (w : Fin (n + 1) → ℂ) :
     affineChart 1 (affineParam 0 w) = (w 0)⁻¹ • Function.update w 0 1 := by
   ext j
@@ -200,8 +213,9 @@ private theorem hasFDerivAt_affineChart_one_affineParam_zero {w : Fin (n + 1) �
     induction j using Fin.cases <;> simp
   exact hc.smul hf
 
-/-- Along the line, the tangent coordinate change from the chart `X₀ ≠ 0` to the chart `X₁ ≠ 0` is
-`diag(-z⁻², z⁻¹, …, z⁻¹)` at `[1 : z : 0 : ⋯ : 0]`. -/
+/-- Along the line, the tangent coordinate change from the chart $`X_0 \ne 0` to the chart
+$`X_1 \ne 0` is $`\operatorname{diag}(-z^{-2}, z^{-1}, \ldots, z^{-1})` at
+$`[1 : z : 0 : \cdots : 0]`. -/
 private theorem tangentCoordChange_affineParam_zero_single {z : ℂ} (hz : z ≠ 0)
     (v : Fin (n + 1) → ℂ) :
     tangentCoordChange 𝓘(ℂ, Fin (n + 1) → ℂ) (affineParam (n := n + 1) 0 0) (affineParam 1 0)
@@ -228,8 +242,8 @@ private theorem tangentCoordChange_affineParam_zero_single {z : ℂ} (hz : z ≠
   ext j
   induction j using Fin.cases <;> simp
 
-/-- The preferred trivialization of the tangent bundle of `CPⁿ⁺¹` at `affineParam k 0`, the
-trivialization of the homogeneous-ratio chart `X_k ≠ 0`. -/
+/-- The preferred trivialization of the tangent bundle of $`\mathrm{CP}^{n+1}` at
+{lean}`affineParam k 0`, the trivialization of the homogeneous-ratio chart $`X_k \ne 0`. -/
 private abbrev triv (n : ℕ) (k : Fin (n + 2)) :=
   trivializationAt (Fin (n + 1) → ℂ) (TangentSpace 𝓘(ℂ, Fin (n + 1) → ℂ))
     (affineParam (n := n + 1) k 0)
@@ -238,8 +252,8 @@ private theorem mem_triv_baseSet_iff (k : Fin (n + 2)) (b : ComplexProjectiveSpa
     b ∈ (triv n k).baseSet ↔ b ∈ affineOpen k := by
   simp
 
-/-- A vector given in the trivialization of the chart `X₀ ≠ 0` reads in the trivialization of the
-chart `X₁ ≠ 0` through the tangent coordinate change. -/
+/-- A vector given in the trivialization of the chart $`X_0 \ne 0` reads in the trivialization of
+the chart $`X_1 \ne 0` through the tangent coordinate change. -/
 private theorem triv_one_triv_zero_symm {b : ComplexProjectiveSpace (n + 1)}
     (h₀ : b ∈ (triv n 0).baseSet) (h₁ : b ∈ (triv n 1).baseSet) (w : Fin (n + 1) → ℂ) :
     (triv n 1).continuousLinearEquivAt ℂ b h₁ (((triv n 0).continuousLinearEquivAt ℂ b h₀).symm w) =
@@ -256,11 +270,12 @@ private theorem lineSquare_eq_sphereScale {y : Fin 2 → I} (hy : y ∉ Cube.bou
       affineParam 0 (Pi.single 0 ((sphereScale y : ℂ) * (2 * squareCenterOffset y))) := by
   rw [lineSquare_apply, riemannSphereSquare_eq_sphereScale hy, coordinateLine_coe]
 
-/-- The coefficients `(s², s, …, s)` of the frame in the chart `X₀ ≠ 0`. -/
+/-- The coefficients $`(s^2, s, \ldots, s)` of the frame in the chart $`X_0 \ne 0`. -/
 private def innerCoeff (y : Fin 2 → I) : Fin (n + 1) → ℂ :=
   Fin.cons ((sphereScale y : ℂ) ^ 2) fun _ ↦ (sphereScale y : ℂ)
 
-/-- The coefficients `(-(2 c)⁻², (2 c)⁻¹, …, (2 c)⁻¹)` of the frame in the chart `X₁ ≠ 0`. -/
+/-- The coefficients $`(-(2 c)^{-2}, (2 c)^{-1}, \ldots, (2 c)^{-1})` of the frame in the chart
+$`X_1 \ne 0`. -/
 private def outerCoeff (y : Fin 2 → I) : Fin (n + 1) → ℂ :=
   Fin.cons (-((2 * squareCenterOffset y) ^ 2)⁻¹) fun _ ↦ (2 * squareCenterOffset y)⁻¹
 
@@ -287,9 +302,9 @@ private theorem lineSquare_mem_affineOpen_one {y : Fin 2 → I} (hy : squareCent
         (mul_ne_zero two_ne_zero hy))
 
 open Classical in
-/-- The frame `diag(s², s, …, s)` of the tangent bundle along the line, in the chart `X₀ ≠ 0` on
-the open square, extended to the boundary by its reading `diag(-(2 c)⁻², (2 c)⁻¹, …, (2 c)⁻¹)` in
-the chart `X₁ ≠ 0`. -/
+/-- The frame $`\operatorname{diag}(s^2, s, \ldots, s)` of the tangent bundle along the line, in the
+chart $`X_0 \ne 0` on the open square, extended to the boundary by its reading
+$`\operatorname{diag}(-(2 c)^{-2}, (2 c)^{-1}, \ldots, (2 c)^{-1})` in the chart $`X_1 \ne 0`. -/
 private def frame (y : Fin 2 → I) :
     (Fin (n + 1) → ℂ) ≃L[ℂ] TangentSpace 𝓘(ℂ, Fin (n + 1) → ℂ) (lineSquare n y) :=
   if hy : y ∈ Cube.boundary (Fin 2) then
@@ -303,7 +318,8 @@ private def frame (y : Fin 2 → I) :
       ((triv n 0).continuousLinearEquivAt ℂ _ ((mem_triv_baseSet_iff _ _).2
         (lineSquare_mem_affineOpen_zero hy))).symm
 
-/-- On the open square, the frame reads as `diag(s², s, …, s)` in the chart `X₀ ≠ 0`. -/
+/-- On the open square, the frame reads as $`\operatorname{diag}(s^2, s, \ldots, s)` in the chart
+$`X_0 \ne 0`. -/
 private theorem triv_zero_frame {y : Fin 2 → I} (hy : y ∉ Cube.boundary (Fin 2))
     (h : lineSquare n y ∈ (triv n 0).baseSet) (v : Fin (n + 1) → ℂ) :
     (triv n 0).continuousLinearEquivAt ℂ _ h (frame y v) = innerCoeff y * v := by
@@ -312,8 +328,8 @@ private theorem triv_zero_frame {y : Fin 2 → I} (hy : y ∉ Cube.boundary (Fin
   ext j
   simp [mul_comm]
 
-/-- Away from the centre of the square, the frame reads as `diag(-(2 c)⁻², (2 c)⁻¹, …, (2 c)⁻¹)`
-in the chart `X₁ ≠ 0`. -/
+/-- Away from the centre of the square, the frame reads as
+$`\operatorname{diag}(-(2 c)^{-2}, (2 c)^{-1}, \ldots, (2 c)^{-1})` in the chart $`X_1 \ne 0`. -/
 private theorem triv_one_frame {y : Fin 2 → I} (hc : squareCenterOffset y ≠ 0)
     (h : lineSquare n y ∈ (triv n 1).baseSet) (v : Fin (n + 1) → ℂ) :
     (triv n 1).continuousLinearEquivAt ℂ _ h (frame y v) = outerCoeff y * v := by
@@ -336,9 +352,9 @@ private theorem triv_one_frame {y : Fin 2 → I} (hc : squareCenterOffset y ≠ 
         Fin.cons_succ]
       field_simp
 
-/-- If, near `q₀`, the frame lies over the chart `X_k ≠ 0` and reads there as `a y * v` for
-coefficients `a` continuous at `q₀`, then the frame is continuous at `q₀` as a map into the total
-space of the tangent bundle. -/
+/-- If, near {lean}`q₀`, the frame lies over the chart $`X_k \ne 0` and reads there as
+$`a(y) \cdot v` for coefficients {lean}`a` continuous at {lean}`q₀`, then the frame is continuous at
+{lean}`q₀` as a map into the total space of the tangent bundle. -/
 private theorem continuousAt_frame_of_triv (k : Fin (n + 2)) {p : (Fin 2 → I) → Prop}
     (hmem : ∀ y, p y → lineSquare n y ∈ affineOpen k) {a : (Fin 2 → I) → Fin (n + 1) → ℂ}
     (hread : ∀ y, p y → ∀ (h : lineSquare n y ∈ (triv n k).baseSet) v,
@@ -358,7 +374,7 @@ private theorem continuousAt_frame_of_triv (k : Fin (n + 2)) {p : (Fin 2 → I) 
     hread _ hq h]
   rfl
 
-/-- **The frame is continuous** as a map into the total space of the tangent bundle, including at
+/-- *The frame is continuous* as a map into the total space of the tangent bundle, including at
 the boundary of the square. -/
 private theorem continuous_frame :
     Continuous fun q : (Fin 2 → I) × (Fin (n + 1) → ℂ) ↦
@@ -390,8 +406,8 @@ private theorem continuous_frame :
 
 /-! ### The clutching number -/
 
-/-- On the boundary of the square, the clutching function of the frame in the chart `X₁ ≠ 0` is
-`-ω^(n + 2)`, for the direction `ω` of the point from the centre. -/
+/-- On the boundary of the square, the clutching function of the frame in the chart $`X_1 \ne 0` is
+$`-\omega^{n + 2}`, for the direction $`\omega` of the point from the centre. -/
 private theorem clutchingFunction_frame {y : Fin 2 → I} (hy : y ∈ Cube.boundary (Fin 2)) :
     clutchingFunction (lineSquare n) frame (triv n 1) y =
       -(squareCenterDirection y ^ (n + 2)) := by
@@ -428,10 +444,10 @@ private theorem clutchingFunction_frame {y : Fin 2 → I} (hy : y ∈ Cube.bound
   rw [Circle.coe_inv, ContinuousLinearEquiv.coe_normalizedDet, hdet]
   simpa [coe_squareCenterDirection hc] using hphase
 
-/-- **The clutching first Chern number of complex projective space on a line.** The clutching
-number of the holomorphic tangent bundle of `CPⁿ⁺¹` on the coordinate line is `n + 2`. This is the
-clutching description of `c₁(TCPᵐ)[line] = m + 1`; it is not compared here with a cohomological
-`c₁`. -/
+/-- *The clutching first Chern number of complex projective space on a line.* The clutching number
+of the holomorphic tangent bundle of $`\mathrm{CP}^{n+1}` on the coordinate line is $`n + 2`. This
+is the clutching description of $`c_1(T\mathrm{CP}^m)[\mathrm{line}] = m + 1`; it is not compared
+here with a cohomological $`c_1`. -/
 theorem clutchingNumber_tangentSpace_lineSquare :
     clutchingNumber (Fin (n + 1) → ℂ) (TangentSpace 𝓘(ℂ, Fin (n + 1) → ℂ)) (lineSquare n) =
       n + 2 := by
@@ -446,8 +462,8 @@ theorem clutchingNumber_tangentSpace_lineSquare :
   push_cast
   ring
 
-/-- The clutching number homomorphism `π₂(CPⁿ⁺¹) → ℤ` of the holomorphic tangent bundle takes the
-value `n + 2` on the class of the coordinate line. -/
+/-- The clutching number homomorphism $`\pi_2(\mathrm{CP}^{n+1}) \to \mathbb{Z}` of the holomorphic
+tangent bundle takes the value $`n + 2` on the class of the coordinate line. -/
 theorem clutchingNumberHom_tangentSpace_lineSquare :
     clutchingNumberHom (Fin (n + 1) → ℂ) (TangentSpace 𝓘(ℂ, Fin (n + 1) → ℂ)) (affineParam 1 0)
         (Additive.ofMul (Quotient.mk _ (lineSquare n))) = n + 2 := by

@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Geometry.Manifold.IntegralCurve.Maximal
 
+set_option doc.verso true
+
 /-!
 # Maximal integral curves of compactly supported vector fields
 
-Each maximal integral curve of a `C¹` vector field vanishing outside a set on a boundaryless
-manifold stays in that set together with its initial point. When the set is compact, this makes
-the field complete (`TauCeti.isCompleteVectorField_of_isCompact_of_eq_zero_off`).
+Each maximal integral curve of a $`C^1` vector field vanishing outside a set on a boundaryless
+manifold stays in that set together with its initial point. When the set is compact, this makes the
+field complete
+({name (scope := "TauCeti.Geometry.Manifold.Flow.Complete")}`TauCeti.isCompleteVectorField_of_isCompact_of_eq_zero_off`).
 
 The ambient manifold need not be compact, and its model may be any real Banach space.
 This supplies completeness for vector fields obtained by cutting off local ambient motions.
 The compact set is explicit, avoiding any choice of a trivialization to define the support
 of a tangent-bundle section.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Theorem 9.16.
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Theorem 9.16.
 -/
 
 public section
@@ -35,8 +38,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsManifold I 1 M] [BoundarylessManifold I M]
   {v : (x : M) → TangentSpace I x} {x : M} {K : Set M}
 
-/-- A maximal integral curve of a `C¹` vector field vanishing off `K` stays in `K`
-together with its initial point. No closedness or compactness of `K` is required. -/
+/-- A maximal integral curve of a $`C^1` vector field vanishing off {lean}`K` stays in {lean}`K`
+together with its initial point. No closedness or compactness of {lean}`K` is required. -/
 theorem mapsTo_maximalIntegralCurve_insert_of_eq_zero_off
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hzero : ∀ y ∉ K, v y = 0) :

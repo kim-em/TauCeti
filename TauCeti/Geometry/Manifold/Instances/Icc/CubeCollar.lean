@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Homotopy.HomotopyGroup
 public import TauCeti.Geometry.Manifold.Instances.Icc.CollaredSmoothTransition
 
+set_option doc.verso true
+
 /-!
 # A collar of the cube
 
@@ -17,9 +19,10 @@ so precomposition with the collar deforms a based cube map relative to the bound
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, §18.3.
-* The loop-family formalizations in `frenzymath/lean-eval-submissions` and
-  `frenzymath/PoincareConjecture`.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, §18.3.
+* The loop-family formalizations in
+  [frenzymath/lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public noncomputable section
@@ -56,7 +59,7 @@ theorem cubeCollarHomotopy_mem_boundary {ι : Type*} (t : unitInterval)
   · exact ⟨i, Or.inl (by simp [hi])⟩
   · exact ⟨i, Or.inr (by simp [hi])⟩
 
-/-- The open collar of the cube boundary where a coordinate lies outside `[1 / 4, 3 / 4]`. -/
+/-- The open collar of the cube boundary where a coordinate lies outside $`[1 / 4, 3 / 4]`. -/
 def cubeCollarOpen (ι : Type*) : Set (ι → unitInterval) :=
   {z | ∃ i, (z i : ℝ) < 1 / 4 ∨ 3 / 4 < (z i : ℝ)}
 

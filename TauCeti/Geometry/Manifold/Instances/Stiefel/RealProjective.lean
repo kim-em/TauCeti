@@ -7,39 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.Stiefel.UnitTangent
 public import TauCeti.Topology.Algebra.Quaternion.SpecialOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unit tangent bundle of the round two-sphere is `ℝP³`
+# The unit tangent bundle of the round two-sphere is $`\mathbb{R}P^3`
 
-A unit tangent vector `w` at a point `x` of the round sphere `S²` of `ℝ³` determines the rotation
-with columns `x`, `dι w` and `x ⨯₃ dι w`, where `ι` is the inclusion of the sphere
-(`TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`), and every rotation is conjugation
-`v ↦ q * v * star q` by a unit quaternion `q`, determined up to sign
-(`TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup`). Composing the two gives the
-homeomorphism `UT(S²) ≃ₜ ℝP³` (`TauCeti.sphereUnitTangentHomeomorphRealProjectiveSpace`).
+A unit tangent vector $`w` at a point $`x` of the round sphere $`S^2` of $`\mathbb{R}^3` determines
+the rotation with columns $`x`, $`d\iota(w)` and $`x \times_3 d\iota(w)`, where $`\iota` is the
+inclusion of the sphere ({name}`TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`), and
+every rotation is conjugation $`v \mapsto q \cdot v \cdot \operatorname{star}(q)` by a unit
+quaternion $`q`, determined up to sign
+({name}`TauCeti.RealProjectiveSpace.homeomorphSpecialOrthogonalGroup`). Composing the two gives the
+homeomorphism $`\operatorname{UT}(S^2) \simeq_{t} \mathbb{R}P^3`
+({forward}`TauCeti.sphereUnitTangentHomeomorphRealProjectiveSpace`).
 
-On representatives: the class of a unit vector `(a, b, c, d)` of `ℝ⁴`, the quaternion
-`q = a + b i + c j + d k` up to sign, corresponds to the unit tangent vector at the point
-`q * i * star q` of `S²` whose image under `dι` is `q * j * star q`, reading pure quaternions as
-vectors of `ℝ³`. These are the first two columns of the rotation matrix
-`Quaternion.rotationMatrix q`, and they do not change when `q` is replaced by `-q`. The class of
-`(1, 0, 0, 0)` corresponds to the unit tangent vector at `(1, 0, 0)` pointing along `(0, 1, 0)`.
+On representatives: the class of a unit vector $`(a, b, c, d)` of $`\mathbb{R}^4`, the quaternion
+$`q = a + b i + c j + d k` up to sign, corresponds to the unit tangent vector at the point
+$`q \cdot i \cdot \operatorname{star}(q)` of $`S^2` whose image under $`d\iota` is
+$`q \cdot j \cdot \operatorname{star}(q)`, reading pure quaternions as vectors of $`\mathbb{R}^3`.
+These are the first two columns of the rotation matrix {name}`Quaternion.rotationMatrix` of $`q`,
+and they do not change when $`q` is replaced by $`-q`. The class of $`(1, 0, 0, 0)` corresponds to
+the unit tangent vector at $`(1, 0, 0)` pointing along $`(0, 1, 0)`.
 
 ## Main definitions
 
-* `TauCeti.sphereUnitTangentHomeomorphRealProjectiveSpace`: the homeomorphism `UT(S²) ≃ₜ ℝP³`.
+* {forward}`TauCeti.sphereUnitTangentHomeomorphRealProjectiveSpace`: the homeomorphism
+  $`\operatorname{UT}(S^2) \simeq_{t} \mathbb{R}P^3`.
 
 ## Main results
 
-* `TauCeti.homeomorphSpecialOrthogonalGroup_sphereUnitTangentHomeomorphRealProjectiveSpace`: the
-  rotation attached to the image of a unit tangent vector.
-* `TauCeti.proj_sphereUnitTangentHomeomorphRealProjectiveSpace_symm_mk` and
-  `TauCeti.mfderiv_sphereUnitTangentHomeomorphRealProjectiveSpace_symm_mk`: the unit tangent
-  vector attached to the class of a unit vector of `ℝ⁴`.
+* {forward}`TauCeti.homeomorphSpecialOrthogonalGroup_sphereUnitTangentHomeomorphRealProjectiveSpace`:
+  the rotation attached to the image of a unit tangent vector.
+* {forward}`TauCeti.proj_sphereUnitTangentHomeomorphRealProjectiveSpace_symm_mk` and
+  {forward}`TauCeti.mfderiv_sphereUnitTangentHomeomorphRealProjectiveSpace_symm_mk`: the unit
+  tangent vector attached to the class of a unit vector of $`\mathbb{R}^4`.
 
 ## References
 
-* J. Stillwell, *Naive Lie Theory*, Undergraduate Texts in Mathematics, Springer, 2008, §2.3.
+* J. Stillwell, _Naive Lie Theory_, Undergraduate Texts in Mathematics, Springer, 2008, §2.3.
 -/
 
 public section
@@ -53,18 +60,18 @@ namespace TauCeti
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- **The unit tangent bundle of the round two-sphere is `ℝP³`.** A unit tangent vector `w` at a
-point `x` of the round sphere `S²` of `ℝ³` goes to the class of the unit quaternions `±q` whose
-conjugation is the rotation with columns `x`, `dι w` and `x ⨯₃ dι w`, where `ι` is the inclusion of
-the sphere into `ℝ³`. -/
+/-- *The unit tangent bundle of the round two-sphere is $`\mathbb{R}P^3`.* A unit tangent vector
+$`w` at a point $`x` of the round sphere $`S^2` of $`\mathbb{R}^3` goes to the class of the unit
+quaternions $`\pm q` whose conjugation is the rotation with columns $`x`, $`d\iota(w)` and
+$`x \times_3 d\iota(w)`, where $`\iota` is the inclusion of the sphere into $`\mathbb{R}^3`. -/
 def sphereUnitTangentHomeomorphRealProjectiveSpace :
     {p : TangentBundle (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) | ‖p.snd‖ = 1} ≃ₜ
       RealProjectiveSpace 3 :=
   sphereUnitTangentHomeomorphSpecialOrthogonalGroup.trans
     RealProjectiveSpace.homeomorphSpecialOrthogonalGroup.symm
 
-/-- The point of `ℝP³` attached to a unit tangent vector `w` at `x` corresponds to the rotation with
-columns `x`, `dι w` and `x ⨯₃ dι w`. -/
+/-- The point of $`\mathbb{R}P^3` attached to a unit tangent vector $`w` at $`x` corresponds to the
+rotation with columns $`x`, $`d\iota(w)` and $`x \times_3 d\iota(w)`. -/
 @[simp]
 theorem homeomorphSpecialOrthogonalGroup_sphereUnitTangentHomeomorphRealProjectiveSpace
     (p : {p : TangentBundle (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) | ‖p.snd‖ = 1}) :
@@ -74,9 +81,9 @@ theorem homeomorphSpecialOrthogonalGroup_sphereUnitTangentHomeomorphRealProjecti
   rw [sphereUnitTangentHomeomorphRealProjectiveSpace, Homeomorph.trans_apply,
     Homeomorph.apply_symm_apply]
 
-/-- The unit tangent vector attached to the class of a unit vector `x` of `ℝ⁴` lies over the
-point `q * i * star q` of `S²`, the first column of the rotation by the quaternion `q` with
-coordinates `x`. -/
+/-- The unit tangent vector attached to the class of a unit vector {lean}`x` of $`\mathbb{R}^4` lies
+over the point $`q \cdot i \cdot \operatorname{star}(q)` of $`S^2`, the first column of the rotation
+by the quaternion $`q` with coordinates {lean}`x`. -/
 @[simp]
 theorem proj_sphereUnitTangentHomeomorphRealProjectiveSpace_symm_mk
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :
@@ -85,9 +92,9 @@ theorem proj_sphereUnitTangentHomeomorphRealProjectiveSpace_symm_mk
       toLp 2 ((rotationMatrix (linearIsometryEquivTuple.symm x)).col 0) := by
   simp [sphereUnitTangentHomeomorphRealProjectiveSpace]
 
-/-- The unit tangent vector attached to the class of a unit vector `x` of `ℝ⁴` is sent by the
-differential of the inclusion to `q * j * star q`, the second column of the rotation by the
-quaternion `q` with coordinates `x`. -/
+/-- The unit tangent vector attached to the class of a unit vector {lean}`x` of $`\mathbb{R}^4` is
+sent by the differential of the inclusion to $`q \cdot j \cdot \operatorname{star}(q)`, the second
+column of the rotation by the quaternion $`q` with coordinates {lean}`x`. -/
 @[simp]
 theorem mfderiv_sphereUnitTangentHomeomorphRealProjectiveSpace_symm_mk
     (x : sphere (0 : EuclideanSpace ℝ (Fin 4)) 1) :

@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus
 
+set_option doc.verso true
+
 /-!
 # Monodromy in prescribed attaching coordinates
 
-Given lower and upper coordinate diffeomorphisms `θ₀` and `θ₁` and an attaching diffeomorphism
-`g`, the monodromy `θ₀ ∘ g ∘ θ₁⁻¹` realizes the attachment in the smooth mapping torus:
-`[1 + t, θ₁ z] = [t, θ₀ (g z)]`. The construction applies at every regularity and needs no
-Hausdorffness, local compactness or manifold-regularity hypothesis.
+Given lower and upper coordinate diffeomorphisms $`\theta_0` and $`\theta_1` and an attaching
+diffeomorphism $`g`, the monodromy $`\theta_0 \circ g \circ \theta_1^{-1}` realizes the attachment
+in the smooth mapping torus: $`[1 + t, \theta_1(z)] = [t, \theta_0(g(z))]`. The construction applies
+at every regularity and needs no Hausdorffness, local compactness or manifold-regularity hypothesis.
 
 The attaching-coordinate construction is adapted from
 [frenzymath/PoincareConjecture](https://github.com/frenzymath/PoincareConjecture), with

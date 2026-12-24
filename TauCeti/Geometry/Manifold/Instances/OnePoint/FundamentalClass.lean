@@ -9,50 +9,62 @@ public import TauCeti.Geometry.Manifold.Complex.FundamentalClass
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.Hurewicz
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Coefficients
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Cube
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental class of the Riemann sphere and the standard sphere
 
-The second homology `H₂(OnePoint ℂ; ℤ)` of the Riemann sphere has two distinguished generators:
-the fundamental class `[S²]` of the orientation of its complex structure
-(`TauCeti.complexFundamentalClass`), and the Hurewicz class of the standard sphere
-`TauCeti.riemannSphereSquare` (`TauCeti.zmultiples_hurewiczIntHom_riemannSphereSquare`). The first
-is the class with which the classes of maps from compact Riemann surfaces, such as the class
-`TauCeti.normalizationClass` of a stable map, are formed; the second is the class on which areas
-and first Chern numbers of spheres are computed through `π₂`. This file shows that they are equal:
-read with integer coefficients, `[S²]` is the Hurewicz class of the standard sphere
-(`TauCeti.uliftIntIso_complexFundamentalClass_eq`). Pushing forward along a continuous map
-`v : OnePoint ℂ → X`, the class `v_*[S²]` of `v` with its complex orientation is the Hurewicz class
-of the sphere `v_*[riemannSphereSquare]` in `π₂(X, v ∞)`
-(`TauCeti.uliftIntIso_mapFundamentalClass_eq`). So the first Chern number `2` of the Riemann sphere
-and its area, both computed on the standard sphere
-(`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_apply_mk_riemannSphereSquare` and
-`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`), are values on `[S²]`.
+The second homology $`H_2(\operatorname{OnePoint} \mathbb{C}; \mathbb{Z})` of the Riemann sphere has
+two distinguished generators: the fundamental class $`[S^2]` of the orientation of its complex
+structure ({name}`TauCeti.complexFundamentalClass`), and the Hurewicz class of the standard sphere
+{name}`TauCeti.riemannSphereSquare` ({name}`TauCeti.zmultiples_hurewiczIntHom_riemannSphereSquare`).
+The first is the class with which the classes of maps from compact Riemann surfaces, such as the
+class
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.PrestableMap.Class")}`TauCeti.normalizationClass`
+of a stable map, are formed; the second is the class on which areas and first Chern numbers of
+spheres are computed through $`\pi_2`. This file shows that they are equal: read with integer
+coefficients, $`[S^2]` is the Hurewicz class of the standard sphere
+({forward}`TauCeti.uliftIntIso_complexFundamentalClass_eq`). Pushing forward along a continuous map
+{forward_lean (ns := TauCeti)}`(v : OnePoint ℂ → X)`, the class $`v_*[S^2]` of $`v` with its complex
+orientation is the Hurewicz class of the sphere $`v_*[\operatorname{riemannSphereSquare}]` in
+$`\pi_2(X, v \infty)` ({forward}`TauCeti.uliftIntIso_mapFundamentalClass_eq`). So the first Chern
+number $`2` of the Riemann sphere and its area, both computed on the standard sphere
+({name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Chern")}`TauCeti.SmoothTwoForm.IsNondegenerate.firstChernHom_apply_mk_riemannSphereSquare`
+and
+{name (scope := "TauCeti.Geometry.Manifold.DifferentialForm.Integration.FubiniStudySphere")}`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`),
+are values on $`[S^2]`.
 
-Both classes generate `H₂(OnePoint ℂ; ℤ) ≅ ℤ`, so they agree up to sign, and the sign is read off
-in the local homology `H₂(OnePoint ℂ, OnePoint ℂ ∖ {0})` at the point `0`, where the fundamental
-class restricts to the local orientation of the complex structure. As a map of pairs
-`(I², ∂I²) → (OnePoint ℂ, OnePoint ℂ ∖ {0})`, the standard sphere is homotopic to the affine map
-`y ↦ (2 y₀ - 1) + (2 y₁ - 1) i`, the affine map `y ↦ 2 y - 1` of the cube onto `[-1, 1]²` followed
-by `x ↦ x₀ + x₁ i`. The first carries the generator of `H₂(I², ∂I²)` to the local generator of the
-standard orientation of `ℝ²`, and the second carries the standard orientation of `ℝ²` to the
-orientation `Complex.orientation` of `ℂ` given by the basis `(1, i)`. So the Hurewicz class of the
-standard sphere restricts at `0` to the local generator selected by the complex orientation, in
-every coefficient object (`TauCeti.hurewicz_riemannSphereSquare_comp_singularHomologyπ`), and with
-integer coefficients this is the local orientation of the complex structure.
+Both classes generate $`H_2(\operatorname{OnePoint} \mathbb{C}; \mathbb{Z}) \cong \mathbb{Z}`, so
+they agree up to sign, and the sign is read off in the local homology
+$`H_2(\operatorname{OnePoint} \mathbb{C}, \operatorname{OnePoint} \mathbb{C} \setminus \{0\})` at
+the point $`0`, where the fundamental class restricts to the local orientation of the complex
+structure. As a map of pairs
+$`(I^2, \partial I^2) \to (\operatorname{OnePoint} \mathbb{C}, \operatorname{OnePoint} \mathbb{C} \setminus \{0\})`,
+the standard sphere is homotopic to the affine map $`y \mapsto (2 y_0 - 1) + (2 y_1 - 1) i`, the
+affine map $`y \mapsto 2 y - 1` of the cube onto $`[-1, 1]^2` followed by $`x \mapsto x_0 + x_1 i`.
+The first carries the generator of $`H_2(I^2, \partial I^2)` to the local generator of the standard
+orientation of $`\mathbb{R}^2`, and the second carries the standard orientation of $`\mathbb{R}^2`
+to the orientation {name}`Complex.orientation` of $`\mathbb{C}` given by the basis $`(1, i)`. So the
+Hurewicz class of the standard sphere restricts at $`0` to the local generator selected by the
+complex orientation, in every coefficient object
+({forward}`TauCeti.hurewicz_riemannSphereSquare_comp_singularHomologyπ`), and with integer
+coefficients this is the local orientation of the complex structure.
 
 ## Main results
 
-* `TauCeti.hurewicz_riemannSphereSquare_comp_singularHomologyπ`: in the local homology at `0`, the
-  Hurewicz class of the standard sphere is the generator selected by the complex orientation.
-* `TauCeti.uliftIntIso_complexFundamentalClass_eq`: the fundamental class of the Riemann sphere is
-  the Hurewicz class of the standard sphere.
-* `TauCeti.uliftIntIso_mapFundamentalClass_eq`: the class `v_*[S²]` of every map `v` of the Riemann
-  sphere is its Hurewicz class.
+* {forward}`TauCeti.hurewicz_riemannSphereSquare_comp_singularHomologyπ`: in the local homology at
+  $`0`, the Hurewicz class of the standard sphere is the generator selected by the complex
+  orientation.
+* {forward}`TauCeti.uliftIntIso_complexFundamentalClass_eq`: the fundamental class of the Riemann
+  sphere is the Hurewicz class of the standard sphere.
+* {forward}`TauCeti.uliftIntIso_mapFundamentalClass_eq`: the class $`v_*[S^2]` of every map $`v` of
+  the Riemann sphere is its Hurewicz class.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 2.2 (local degree), Section 3.3 (fundamental classes
+* A. Hatcher, _Algebraic Topology_, Section 2.2 (local degree), Section 3.3 (fundamental classes
   of closed orientable manifolds) and Section 4.2 (the Hurewicz map).
 -/
 
@@ -70,7 +82,7 @@ variable {C : Type*} [Category C] [Limits.HasCoproducts.{0} C] [Abelian C] (R : 
 /-! ### The standard sphere near the centre of the square -/
 
 /-- Shrinking the boundary of the square towards the centre never reaches the centre, so the
-standard sphere sends it away from `0`. -/
+standard sphere sends it away from $`0`. -/
 private theorem riemannSphereSquare_cubeScale_ne {y : Fin 2 → I} (hy : y ∈ Cube.boundary (Fin 2))
     (t : I) : riemannSphereSquare (cubeScale ((1 + t) / 2) y) ≠ ((0 : ℂ) : OnePoint ℂ) := by
   have ht : (0 : ℝ) < (1 + t) / 2 := by linarith [unitInterval.nonneg t]
@@ -83,11 +95,12 @@ private theorem riemannSphereSquare_cubeScale_ne {y : Fin 2 → I} (hy : y ∈ C
     exact div_ne_zero (mul_ne_zero two_ne_zero (mul_ne_zero (Complex.ofReal_ne_zero.2 ht.ne')
       (squareCenterOffset_ne_zero_of_mem hy))) (Complex.ofReal_ne_zero.2 hr.ne')
 
-/-- The map `y ↦ 2 c` of the square to the Riemann sphere, for the offset `c` from the centre. -/
+/-- The map $`y \mapsto 2 c` of the square to the Riemann sphere, for the offset $`c` from the
+centre. -/
 private def squareAffine : C(ULift.{0} (I^(Fin 2)), OnePoint ℂ) :=
   ⟨fun y ↦ ((2 * squareCenterOffset y.down : ℂ) : OnePoint ℂ), by fun_prop⟩
 
-/-- The standard sphere on the square shrunk by `1 / 2`. -/
+/-- The standard sphere on the square shrunk by $`1 / 2`. -/
 private def squareShrinkSphere : C(ULift.{0} (I^(Fin 2)), OnePoint ℂ) :=
   ⟨fun y ↦ riemannSphereSquare (cubeScale (1 / 2) y.down), (map_continuous riemannSphereSquare).comp
     (continuous_cubeScale.comp (continuous_const.prodMk continuous_uliftDown))⟩
@@ -96,8 +109,9 @@ private def squareShrinkSphere : C(ULift.{0} (I^(Fin 2)), OnePoint ℂ) :=
 private def squareSphere : C(ULift.{0} (I^(Fin 2)), OnePoint ℂ) :=
   ⟨fun y ↦ riemannSphereSquare y.down, by fun_prop⟩
 
-/-- Straightening the radial factor: the straight line from `2 c` to `s • c` in `ℂ`, for the
-radial factor `s = TauCeti.sphereScale (TauCeti.cubeScale (1 / 2) y)` of the standard sphere. -/
+/-- Straightening the radial factor: the straight line from $`2 c` to $`s \cdot c` in $`\mathbb{C}`,
+for the radial factor {forward_lean}`s = TauCeti.sphereScale (TauCeti.cubeScale (1 / 2) y)` of the
+standard sphere. -/
 private def squareAffineHomotopy : squareAffine.Homotopy squareShrinkSphere where
   toFun p := (((((1 - p.1 : ℝ) * 2 + p.1 * sphereScale (cubeScale (1 / 2) p.2.down) : ℝ) : ℂ) *
     squareCenterOffset p.2.down : ℂ) : OnePoint ℂ)
@@ -128,7 +142,7 @@ private def squareShrinkHomotopy : squareShrinkSphere.Homotopy squareSphere wher
   map_zero_left y := by norm_num [squareShrinkSphere]
   map_one_left y := by norm_num [squareSphere]
 
-/-- The point `0` of the Riemann sphere, the image of the centre of the square. -/
+/-- The point $`0` of the Riemann sphere, the image of the centre of the square. -/
 private abbrev zeroPt : OnePoint ℂ := ((0 : ℂ) : OnePoint ℂ)
 
 private theorem mapsTo_squareAffine :
@@ -139,9 +153,9 @@ private theorem mapsTo_squareSphere :
     MapsTo squareSphere (ULift.down ⁻¹' Cube.boundary (Fin 2)) {zeroPt}ᶜ := fun _ hy h ↦
   infty_ne_coe (0 : ℂ) ((riemannSphereSquare_apply_of_mem hy).symm.trans h)
 
-/-- **The standard sphere near the centre of the square.** As maps of pairs
-`(I², ∂I²) → (OnePoint ℂ, OnePoint ℂ ∖ {0})`, the standard sphere and the affine map `y ↦ 2 c`
-induce the same map on relative homology. -/
+/-- *The standard sphere near the centre of the square.* As maps of pairs
+$`(I^2, \partial I^2) \to (\operatorname{OnePoint} \mathbb{C}, \operatorname{OnePoint} \mathbb{C} \setminus \{0\})`,
+the standard sphere and the affine map $`y \mapsto 2 c` induce the same map on relative homology. -/
 private theorem singularHomologyMap_squareSphere_eq :
     TopPair.singularHomologyMap (TopPair.ofSubsetMap (TopCat.ofHom squareSphere)
         mapsTo_squareSphere) R 2 =
@@ -169,7 +183,8 @@ private theorem mapsTo_infty : MapsTo (𝟙 (TopCat.of (OnePoint ℂ))) {∞} {z
   rintro _ rfl
   exact infty_ne_coe 0
 
-/-- The standard sphere, as a map of pairs into `(OnePoint ℂ, OnePoint ℂ ∖ {0})`. -/
+/-- The standard sphere, as a map of pairs into
+$`(\operatorname{OnePoint} \mathbb{C}, \operatorname{OnePoint} \mathbb{C} \setminus \{0\})`. -/
 private theorem toCubeBoundaryPairHom_riemannSphereSquare_comp :
     GenLoop.toCubeBoundaryPairHom riemannSphereSquare ≫ TopPair.ofSubsetMap (𝟙 _) mapsTo_infty =
       TopPair.ofSubsetMap (TopCat.ofHom squareSphere) mapsTo_squareSphere := by
@@ -178,8 +193,8 @@ private theorem toCubeBoundaryPairHom_riemannSphereSquare_comp :
   simp only [squareSphere, TopPair.Hom.fst_comp, TopPair.ofSubsetMap_fst]
   exact GenLoop.toCubeBoundaryPairHom_fst_apply riemannSphereSquare y
 
-/-- The affine map `y ↦ 2 c` of the square is the affine map of the cube onto `[-1, 1]²`, read in
-`ℂ` through `x ↦ x₀ + x₁ i`. -/
+/-- The affine map $`y \mapsto 2 c` of the square is the affine map of the cube onto $`[-1, 1]^2`,
+read in $`\mathbb{C}` through $`x \mapsto x_0 + x_1 i`. -/
 private theorem ofSubsetMap_squareAffine :
     TopPair.ofSubsetMap (TopCat.ofHom squareAffine) mapsTo_squareAffine =
       cubeBoundaryPairToComplZero.{0} 2 ≫ euclideanULiftComplexEquiv.{0}.complZeroPairIso.hom ≫
@@ -203,8 +218,10 @@ private theorem ofSubsetMap_squareAffine :
     cubeBoundaryPairToComplZero_fst_apply_ofLp]
   apply Complex.ext <;> simp <;> ring
 
-/-- Read in `(OnePoint ℂ, OnePoint ℂ ∖ {0})`, the Hurewicz class of the standard sphere is the image
-of the generator of `H₂(I², ∂I²; R)`. -/
+/-- Read in
+$`(\operatorname{OnePoint} \mathbb{C}, \operatorname{OnePoint} \mathbb{C} \setminus \{0\})`, the
+Hurewicz class of the standard sphere is the image of the generator of $`H_2(I^2, \partial I^2; R)`.
+-/
 private theorem hurewicz_riemannSphereSquare_comp_singularHomologyπ_eq_cube :
     GenLoop.hurewicz R riemannSphereSquare ≫
       (TopPair.ofSubset ({zeroPt}ᶜ : Set (TopCat.of (OnePoint ℂ)))).singularHomologyπ R 2 =
@@ -220,10 +237,12 @@ private theorem hurewicz_riemannSphereSquare_comp_singularHomologyπ_eq_cube :
   erw [singularHomologyIsoOfSubsetSingleton_hom] at e
   exact e
 
-/-- **The Hurewicz class of the standard sphere in the local homology at `0`.** In the local
-homology `H₂(OnePoint ℂ, OnePoint ℂ ∖ {0}; R)` of the Riemann sphere at `0`, for any coefficient
-object `R`, the Hurewicz class of the standard sphere `TauCeti.riemannSphereSquare` is the image of
-the generator of `H₂(ℂ, ℂ ∖ {0}; R)` selected by the orientation `Complex.orientation` of `ℂ`. -/
+/-- *The Hurewicz class of the standard sphere in the local homology at $`0`.* In the local homology
+$`H_2(\operatorname{OnePoint} \mathbb{C}, \operatorname{OnePoint} \mathbb{C} \setminus \{0\}; R)` of
+the Riemann sphere at $`0`, for any coefficient object {lean}`R`, the Hurewicz class of the standard
+sphere {name}`TauCeti.riemannSphereSquare` is the image of the generator of
+$`H_2(\mathbb{C}, \mathbb{C} \setminus \{0\}; R)` selected by the orientation
+{name}`Complex.orientation` of $`\mathbb{C}`. -/
 theorem hurewicz_riemannSphereSquare_comp_singularHomologyπ :
     GenLoop.hurewicz R riemannSphereSquare ≫
         (TopPair.ofSubset ({((0 : ℂ) : OnePoint ℂ)}ᶜ : Set (TopCat.of (OnePoint ℂ)))
@@ -243,8 +262,9 @@ theorem hurewicz_riemannSphereSquare_comp_singularHomologyπ :
 /-! ### The fundamental class -/
 
 /-- Read with integer coefficients, the local orientation of the complex structure of the Riemann
-sphere at `0` is the image of the generator of `H₂(ℂ, ℂ ∖ {0}; ℤ)` selected by
-`Complex.orientation`. -/
+sphere at $`0` is the image of the generator of
+$`H_2(\mathbb{C}, \mathbb{C} \setminus \{0\}; \mathbb{Z})` selected by {name}`Complex.orientation`.
+-/
 private theorem uliftIntSingularHomologyIso_hom_complexHomologicalOrientation_zero :
     (TopPair.uliftIntSingularHomologyIso _ 2).hom
         (complexHomologicalOrientation (OnePoint ℂ) zeroPt).val =
@@ -288,9 +308,10 @@ private theorem uliftIntSingularHomologyIso_hom_complexHomologicalOrientation_ze
     ← Orientation.localHomologyIso_inv_one, ← ConcreteCategory.comp_apply, hnat,
     ConcreteCategory.comp_apply, hcoeff]
 
-/-- **The fundamental class of the Riemann sphere is the Hurewicz class of the standard sphere.**
-Read with integer coefficients, the fundamental class `[S²]` of the complex orientation of
-`OnePoint ℂ` is the Hurewicz class of the standard sphere `TauCeti.riemannSphereSquare`. -/
+/-- *The fundamental class of the Riemann sphere is the Hurewicz class of the standard sphere.* Read
+with integer coefficients, the fundamental class $`[S^2]` of the complex orientation of
+{lean}`OnePoint ℂ` is the Hurewicz class of the standard sphere {name}`TauCeti.riemannSphereSquare`.
+-/
 theorem uliftIntIso_complexFundamentalClass_eq :
     (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).map uliftIntIso.hom).app
         (TopCat.of (OnePoint ℂ))).hom (complexFundamentalClass (OnePoint ℂ)) =
@@ -321,10 +342,10 @@ theorem uliftIntIso_complexFundamentalClass_eq :
   exact (singularHomologyToLocalHomology_eq_singularHomologyπ _ _ _).trans
     ((hF.trans hH.symm).trans (singularHomologyToLocalHomology_eq_singularHomologyπ _ _ _).symm)
 
-/-- **The class of a map of the Riemann sphere is its Hurewicz class.** For every continuous map
-`v : OnePoint ℂ → X`, the class `v_*[S²]` of `v` for the complex orientation of the Riemann sphere,
-read with integer coefficients, is the Hurewicz class of the sphere
-`v_*[riemannSphereSquare] ∈ π₂(X, v ∞)`. -/
+/-- *The class of a map of the Riemann sphere is its Hurewicz class.* For every continuous map
+{lean}`v : OnePoint ℂ → X`, the class $`v_*[S^2]` of {lean}`v` for the complex orientation of the
+Riemann sphere, read with integer coefficients, is the Hurewicz class of the sphere
+$`v_*[\operatorname{riemannSphereSquare}] \in \pi_2(X, v(\infty))`. -/
 theorem uliftIntIso_mapFundamentalClass_eq {X : Type} [TopologicalSpace X]
     (v : C(OnePoint ℂ, X)) :
     (((singularHomologyFunctor (ModuleCat.{0} ℤ) 2).map uliftIntIso.hom).app (TopCat.of X)).hom

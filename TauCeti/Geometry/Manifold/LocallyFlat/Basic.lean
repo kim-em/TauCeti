@@ -15,33 +15,40 @@ public import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import TauCeti.Topology.Homeomorph.SetCongr
 import TauCeti.Topology.OpenPartialHomeomorph.Box
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally flat embeddings
 
 Topological manifolds admit embeddings that no smooth embedding can imitate: the Alexander horned
-sphere is a topologically embedded `2`-sphere in `S³` bounding a non-simply-connected region, and a
-wild arc in `ℝ³` is knotted although its domain is an interval. Theorems about topological
-manifolds therefore quantify over *locally flat* embeddings, those that in suitable ambient charts
-look like the standard coordinate slice.
+sphere is a topologically embedded $`2`-sphere in $`S^3` bounding a non-simply-connected region, and
+a wild arc in $`\mathbb{R}^3` is knotted although its domain is an interval. Theorems about
+topological manifolds therefore quantify over _locally flat_ embeddings, those that in suitable
+ambient charts look like the standard coordinate slice.
 
 This file introduces that notion and the structural API it is used through. The definition is built
 in three layers.
 
-* `TauCeti.IsSliceChart φ S A` says that a single chart `φ` of the ambient space flattens the set
-  `A` onto the model slice `S`, in the sense that `φ '' (φ.source ∩ A) = φ.target ∩ S`.
-* `TauCeti.IsSliceEmbedding S f` says that `f` is a topological embedding admitting a slice chart
-  for `Set.range f` around every point of its image. Here `S` is an arbitrary subset of an
-  arbitrary model space, so this is *not* local flatness; it is the transport layer on which the
-  closure properties are proved, and it is stated relatively so that they can be.
-* `TauCeti.IsLocallyFlat F F' f` is local flatness proper: it is `IsSliceEmbedding` for the
-  *standard coordinate slice* `F × {0}` of the model space `F × F'`, so ambient charts take values
-  in `F × F'` and carry the image of `f` exactly onto the vanishing locus of the last `F'`
-  coordinates. With `F = ℝⁿ` and `F' = ℝᵏ` this is the textbook `ℝⁿ × {0} ⊆ ℝⁿ⁺ᵏ`.
+* {forward}`TauCeti.IsSliceChart` applied to $`\varphi`, $`S` and $`A` says that a single chart
+  $`\varphi` of the ambient space flattens the set $`A` onto the model slice $`S`, in the sense that
+  $`\varphi(\operatorname{source}(\varphi) \cap A) = \operatorname{target}(\varphi) \cap S`.
+* {forward}`TauCeti.IsSliceEmbedding` applied to $`S` and $`f` says that $`f` is a topological
+  embedding admitting a slice chart for {forward_lean}`Set.range f` around every point of its image.
+  Here $`S` is an arbitrary subset of an arbitrary model space, so this is _not_ local flatness; it
+  is the transport layer on which the closure properties are proved, and it is stated relatively so
+  that they can be.
+* {forward}`TauCeti.IsLocallyFlat` applied to $`F`, $`F'` and $`f` is local flatness proper: it is
+  {forward (full := TauCeti.IsSliceEmbedding)}`IsSliceEmbedding` for the _standard coordinate slice_
+  $`F \times \{0\}` of the model space $`F \times F'`, so ambient charts take values in
+  $`F \times F'` and carry the image of $`f` exactly onto the vanishing locus of the last $`F'`
+  coordinates. With $`F = \mathbb{R}^n` and $`F' = \mathbb{R}^k` this is the textbook
+  $`\mathbb{R}^n \times \{0\} \subseteq \mathbb{R}^{n+k}`.
 
-Codimension is not baked in: it is the choice of the complementary model `F'`, so codimension `0`
-(`F'` a subsingleton, where local flatness is openness of the embedding), codimension `1` (where
-collaring lives) and codimension `2` (where knotting lives) are all instances of the one predicate,
+Codimension is not baked in: it is the choice of the complementary model $`F'`, so codimension $`0`
+($`F'` a subsingleton, where local flatness is openness of the embedding), codimension $`1` (where
+collaring lives) and codimension $`2` (where knotting lives) are all instances of the one predicate,
 which is the point.
 
 Local flatness is a local condition, so the load-bearing content is not the definition but its
@@ -57,106 +64,118 @@ locally flat embedded discs are the objects used to define topological sliceness
 
 ## Main definitions
 
-* `TauCeti.IsSliceChart`: an ambient chart flattening a set onto a model slice.
-* `TauCeti.IsSliceChart.subtypeChart`: the chart on a flattened set induced by a zero-slice chart,
-  with values in the tangential model.
-* `TauCeti.linearSliceChart`, `TauCeti.linearSliceChartedSpace`: the charts and the charted space
-  on a subset induced by a family of zero-slice charts, one around each point of the subset.
-* `TauCeti.IsSliceEmbedding`: an embedding flattened onto a given model slice by ambient charts.
-* `TauCeti.IsLocallyFlat`: a locally flat embedding, the case of the standard coordinate slice.
+* {forward}`TauCeti.IsSliceChart`: an ambient chart flattening a set onto a model slice.
+* {forward}`TauCeti.IsSliceChart.subtypeChart`: the chart on a flattened set induced by a zero-slice
+  chart, with values in the tangential model.
+* {forward}`TauCeti.linearSliceChart`, {forward}`TauCeti.linearSliceChartedSpace`: the charts and
+  the charted space on a subset induced by a family of zero-slice charts, one around each point of
+  the subset.
+* {forward}`TauCeti.IsSliceEmbedding`: an embedding flattened onto a given model slice by ambient
+  charts.
+* {forward}`TauCeti.IsLocallyFlat`: a locally flat embedding, the case of the standard coordinate
+  slice.
 
 ## Main results
 
-* `TauCeti.isSliceChart_iff`: a chart is a slice chart iff, on its source, membership in the set is
-  read off as membership of the coordinates in the slice.
-* `TauCeti.IsSliceChart.exists_mem_nhds_disjoint`: a point of the source of a slice chart for a
-  closed slice, outside the flattened set, has a neighbourhood missing the set.
-* `TauCeti.IsSliceChart.exists_sub_eq_smul` and `TauCeti.IsSliceChart.injOn_comp`: the chart
-  coordinates of a set flattened onto a line differ by multiples of a vector of the line, so a
-  linear form nonzero on the line is injective on the set, read in the chart.
-* `TauCeti.IsSliceChart.exists_target_eq`: a slice chart can be shrunk to have any prescribed open
-  subset of its target as its target.
-* `TauCeti.isLocallyFlat_iff_isSliceEmbedding`, `TauCeti.isLocallyFlat_iff` and
-  `TauCeti.IsLocallyFlat.exists_isSliceChart`: the defining flattening charts, as the slice
+* {forward}`TauCeti.isSliceChart_iff`: a chart is a slice chart iff, on its source, membership in
+  the set is read off as membership of the coordinates in the slice.
+* {forward}`TauCeti.IsSliceChart.exists_mem_nhds_disjoint`: a point of the source of a slice chart
+  for a closed slice, outside the flattened set, has a neighbourhood missing the set.
+* {forward}`TauCeti.IsSliceChart.exists_sub_eq_smul` and {forward}`TauCeti.IsSliceChart.injOn_comp`:
+  the chart coordinates of a set flattened onto a line differ by multiples of a vector of the line,
+  so a linear form nonzero on the line is injective on the set, read in the chart.
+* {forward}`TauCeti.IsSliceChart.exists_target_eq`: a slice chart can be shrunk to have any
+  prescribed open subset of its target as its target.
+* {forward}`TauCeti.isLocallyFlat_iff_isSliceEmbedding`, {forward}`TauCeti.isLocallyFlat_iff` and
+  {forward}`TauCeti.IsLocallyFlat.exists_isSliceChart`: the defining flattening charts, as the slice
   embedding for the standard slice, in pointwise form, and as an eliminator.
-* `TauCeti.IsLocallyFlat.restrict` and `TauCeti.IsLocallyFlat.of_forall_exists_isOpen`: for a
-  topological embedding, local flatness is a local property of the domain.
-* `TauCeti.IsLocallyFlat.isOpenEmbedding_comp`, `TauCeti.IsLocallyFlat.of_isOpenEmbedding_comp`,
-  `TauCeti.IsLocallyFlat.codRestrict`, `TauCeti.IsLocallyFlat.homeomorph_comp`,
-  `TauCeti.IsLocallyFlat.comp_isOpenEmbedding`, `TauCeti.IsLocallyFlat.comp_homeomorph`: invariance
-  under open embeddings and homeomorphisms of the ambient space and of the domain.
-* `TauCeti.IsSliceEmbedding.transHomeomorph`: invariance under a homeomorphic change of model
-  space, and `TauCeti.IsLocallyFlat.transHomeomorph`, its form for the complementary model of a
-  locally flat embedding.
-* `TauCeti.IsLocallyFlat.transIsOpenEmbedding`: an open embedding of the tangential model into
-  another space carries local flatness along.
-* `TauCeti.IsLocallyFlat.comp`: a composite of locally flat embeddings is locally flat, the
+* {forward}`TauCeti.IsLocallyFlat.restrict` and
+  {forward}`TauCeti.IsLocallyFlat.of_forall_exists_isOpen`: for a topological embedding, local
+  flatness is a local property of the domain.
+* {forward}`TauCeti.IsLocallyFlat.isOpenEmbedding_comp`,
+  {forward}`TauCeti.IsLocallyFlat.of_isOpenEmbedding_comp`,
+  {forward}`TauCeti.IsLocallyFlat.codRestrict`, {forward}`TauCeti.IsLocallyFlat.homeomorph_comp`,
+  {forward}`TauCeti.IsLocallyFlat.comp_isOpenEmbedding`,
+  {forward}`TauCeti.IsLocallyFlat.comp_homeomorph`: invariance under open embeddings and
+  homeomorphisms of the ambient space and of the domain.
+* {forward}`TauCeti.IsSliceEmbedding.transHomeomorph`: invariance under a homeomorphic change of
+  model space, and {forward}`TauCeti.IsLocallyFlat.transHomeomorph`, its form for the complementary
+  model of a locally flat embedding.
+* {forward}`TauCeti.IsLocallyFlat.transIsOpenEmbedding`: an open embedding of the tangential model
+  into another space carries local flatness along.
+* {forward}`TauCeti.IsLocallyFlat.comp`: a composite of locally flat embeddings is locally flat, the
   complementary models multiplying.
-* `TauCeti.IsLocallyFlat.prodMap`: a product of locally flat embeddings is locally flat.
-* `TauCeti.IsLocallyFlat.prodMap_of_isOpenEmbedding`: the product of a locally flat embedding with
-  an open embedding is locally flat, with the same complementary model.
-* `TauCeti.isLocallyFlat_iff_isOpenEmbedding`: in codimension zero, locally flat means open.
-* `TauCeti.IsLocallyFlat.isLocallyClosed_range`: a locally flat image is locally closed, as soon as
-  the origin of the complementary model is closed.
-* `TauCeti.isLocallyFlat_prodMkLeft`: over a domain charted on `F`, the standard model
-  `x ↦ (x, 0)` is locally flat.
-* `TauCeti.isLocallyFlat_graph`: the graph of a continuous map is locally flat.
-* `TauCeti.exists_isSliceChart_of_inter_eq_inter_range`: a set which, near a point, is the graph of
-  a continuous map over the first coordinate of a homeomorphism `M ≃ₜ F × F'` is flattened by a
-  chart around that point.
-* `TauCeti.IsLocallyFlat.exists_isOpenEmbedding_prod`: a locally flat embedding with seminormed
-  complementary model has local product neighbourhoods.
+* {forward}`TauCeti.IsLocallyFlat.prodMap`: a product of locally flat embeddings is locally flat.
+* {forward}`TauCeti.IsLocallyFlat.prodMap_of_isOpenEmbedding`: the product of a locally flat
+  embedding with an open embedding is locally flat, with the same complementary model.
+* {forward}`TauCeti.isLocallyFlat_iff_isOpenEmbedding`: in codimension zero, locally flat means
+  open.
+* {forward}`TauCeti.IsLocallyFlat.isLocallyClosed_range`: a locally flat image is locally closed, as
+  soon as the origin of the complementary model is closed.
+* {forward}`TauCeti.isLocallyFlat_prodMkLeft`: over a domain charted on $`F`, the standard model
+  $`x \mapsto (x, 0)` is locally flat.
+* {forward}`TauCeti.isLocallyFlat_graph`: the graph of a continuous map is locally flat.
+* {forward}`TauCeti.exists_isSliceChart_of_inter_eq_inter_range`: a set which, near a point, is the
+  graph of a continuous map over the first coordinate of a homeomorphism
+  $`M \simeq_{\mathrm{t}} F \times F'` is flattened by a chart around that point.
+* {forward}`TauCeti.IsLocallyFlat.exists_isOpenEmbedding_prod`: a locally flat embedding with
+  seminormed complementary model has local product neighbourhoods.
 
 ## Implementation notes
 
-The relative predicate `IsSliceEmbedding` is deliberately *not* the definition of local flatness,
-and is not a substitute for it: its slice is an arbitrary subset of an arbitrary space, so taking
-the model space to be `M` itself, the slice to be `Set.range f` and the chart to be
-`OpenPartialHomeomorph.refl M` makes every embedding, wild ones included, a slice embedding. It is
-the layer on which transport is proved, because the closure properties genuinely need a slice that
-varies (a product of standard slices is a standard slice only after a permutation of coordinates,
-which is where `IsSliceEmbedding.transHomeomorph` is used). Local flatness is
-`IsLocallyFlat F F' f`, which fixes the slice to be the standard one, and that predicate does have
-teeth: `TauCeti.isLocallyFlat_iff_isOpenEmbedding` shows that in codimension zero it is equivalent
+The relative predicate {forward (full := TauCeti.IsSliceEmbedding)}`IsSliceEmbedding` is
+deliberately _not_ the definition of local flatness, and is not a substitute for it: its slice is an
+arbitrary subset of an arbitrary space, so taking the model space to be $`M` itself, the slice to be
+{forward_lean}`Set.range f` and the chart to be {name}`OpenPartialHomeomorph.refl` of $`M` makes
+every embedding, wild ones included, a slice embedding. It is the layer on which transport is
+proved, because the closure properties genuinely need a slice that varies (a product of standard
+slices is a standard slice only after a permutation of coordinates, which is where
+{forward (full := TauCeti.IsSliceEmbedding.transHomeomorph)}`IsSliceEmbedding.transHomeomorph` is
+used). Local flatness is {forward}`TauCeti.IsLocallyFlat` applied to $`F`, $`F'` and $`f`, which
+fixes the slice to be the standard one, and that predicate does have teeth:
+{forward}`TauCeti.isLocallyFlat_iff_isOpenEmbedding` shows that in codimension zero it is equivalent
 to openness of the embedding. When the origin of the complementary model is closed,
-`TauCeti.IsLocallyFlat.isLocallyClosed_range` rules out images that fail to be locally closed.
-Local closedness is only a necessary condition: a compact wild embedding in a Hausdorff space,
-such as the Alexander horned sphere, already has closed image, so this condition alone does not
-distinguish wildness.
+{forward}`TauCeti.IsLocallyFlat.isLocallyClosed_range` rules out images that fail to be locally
+closed. Local closedness is only a necessary condition: a compact wild embedding in a Hausdorff
+space, such as the Alexander horned sphere, already has closed image, so this condition alone does
+not distinguish wildness.
 
 No membership in a prescribed atlas is required of the flattening chart: an
-`OpenPartialHomeomorph M (F × F')` is automatically a chart of the maximal topological atlas of a
-topological manifold `M` modelled on `F × F'`, so demanding atlas membership would be redundant
-there and would needlessly restrict the definition on ambient spaces that are not manifolds. The
-model-space data enters exactly as it does for `ChartedSpace`, through the codomain of the charts.
+{name}`OpenPartialHomeomorph` from $`M` to $`F \times F'` is automatically a chart of the maximal
+topological atlas of a topological manifold $`M` modelled on $`F \times F'`, so demanding atlas
+membership would be redundant there and would needlessly restrict the definition on ambient spaces
+that are not manifolds. The model-space data enters exactly as it does for {name}`ChartedSpace`,
+through the codomain of the charts.
 
-A slice chart is only asked to flatten the set *relative to its own target*, that is
-`φ '' (φ.source ∩ A) = φ.target ∩ S` rather than `φ.target = F` together with
-`φ '' (φ.source ∩ A) = S`. The relative form is the one that is genuinely local, hence the one
-closed under restriction; the textbook form is not, since shrinking the source shrinks the target.
-For the standard model, a chart in the relative sense can be shrunk to a ball around the point and
-rescaled onto `(ℝᵐ, ℝⁿ)`, recovering the textbook form, but that comparison needs the linear
-structure and is not formalised here.
+A slice chart is only asked to flatten the set _relative to its own target_, that is
+$`\varphi(\operatorname{source}(\varphi) \cap A) = \operatorname{target}(\varphi) \cap S` rather
+than $`\operatorname{target}(\varphi) = F` together with
+$`\varphi(\operatorname{source}(\varphi) \cap A) = S`. The relative form is the one that is
+genuinely local, hence the one closed under restriction; the textbook form is not, since shrinking
+the source shrinks the target. For the standard model, a chart in the relative sense can be shrunk
+to a ball around the point and rescaled onto $`(\mathbb{R}^m, \mathbb{R}^n)`, recovering the
+textbook form, but that comparison needs the linear structure and is not formalised here.
 
-For a composite `N ↪ M ↪ P` of locally flat embeddings, the chart of `M` flattening the inner
-embedding and the chart of `P` flattening the outer one are chosen independently and need not
-agree, but they can be made to. The outer chart restricts along `g` to a chart of `M`, read off
-from the chart that `TauCeti.IsSliceChart.subtypeChart` induces on `range g`. Composing the outer
-chart with the coordinate change from this restriction to the inner chart, times the identity of
-the outer complementary model, gives a chart of `P` that reads the intermediate coordinates off the
-inner chart along `g`. Such a compatible pair of charts around each point flattens the composite,
-given that `g ∘ f` is an embedding and `g` is injective. So `TauCeti.IsLocallyFlat.comp` needs no
-hypothesis beyond the local flatness of the two factors, and the complementary models multiply.
-Composition is stated only for the standard slice, since the construction refers to the splitting
-`F × F'` of the intermediate model, which the relative layer does not have. When the outer map is an
-open embedding the complementary model does not change: that case is
-`TauCeti.IsLocallyFlat.isOpenEmbedding_comp`, together with its converse.
+For a composite $`N \hookrightarrow M \hookrightarrow P` of locally flat embeddings, the chart of
+$`M` flattening the inner embedding and the chart of $`P` flattening the outer one are chosen
+independently and need not agree, but they can be made to. The outer chart restricts along $`g` to a
+chart of $`M`, read off from the chart that {forward}`TauCeti.IsSliceChart.subtypeChart` induces on
+$`\operatorname{range}(g)`. Composing the outer chart with the coordinate change from this
+restriction to the inner chart, times the identity of the outer complementary model, gives a chart
+of $`P` that reads the intermediate coordinates off the inner chart along $`g`. Such a compatible
+pair of charts around each point flattens the composite, given that $`g \circ f` is an embedding and
+$`g` is injective. So {forward}`TauCeti.IsLocallyFlat.comp` needs no hypothesis beyond the local
+flatness of the two factors, and the complementary models multiply. Composition is stated only for
+the standard slice, since the construction refers to the splitting $`F \times F'` of the
+intermediate model, which the relative layer does not have. When the outer map is an open embedding
+the complementary model does not change: that case is
+{forward}`TauCeti.IsLocallyFlat.isOpenEmbedding_comp`, together with its converse.
 
 ## References
 
-* R. Daverman and G. Venema, *Embeddings in Manifolds*, AMS Graduate Studies in Mathematics 106
+* R. Daverman and G. Venema, _Embeddings in Manifolds_, AMS Graduate Studies in Mathematics 106
   (2009), Chapter 1, for local flatness and wild embeddings.
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341, for the collaring theorem that local flatness was isolated to prove.
 -/
 
@@ -169,15 +188,17 @@ open Metric Set Topology
 variable {M N N' P F F' : Type*} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace N']
   [TopologicalSpace P] [TopologicalSpace F] [TopologicalSpace F']
 
-/-- `IsSliceChart φ S A` says that the ambient chart `φ` flattens the set `A` onto the model slice
-`S`: the chart carries the part of `A` it sees exactly onto the part of `S` in its target. -/
+/-- {lean}`IsSliceChart φ S A` says that the ambient chart {lean}`φ` flattens the set {lean}`A` onto
+the model slice {lean}`S`: the chart carries the part of {lean}`A` it sees exactly onto the part of
+{lean}`S` in its target. -/
 def IsSliceChart (φ : OpenPartialHomeomorph M F) (S : Set F) (A : Set M) : Prop :=
   φ '' (φ.source ∩ A) = φ.target ∩ S
 
 variable {φ : OpenPartialHomeomorph M F} {S : Set F} {A : Set M}
 
-/-- A chart is a slice chart for `A` exactly when, on its source, membership in `A` can be read off
-as membership of the coordinates in the slice. This pointwise form is how the predicate is used. -/
+/-- A chart is a slice chart for {lean}`A` exactly when, on its source, membership in {lean}`A` can
+be read off as membership of the coordinates in the slice. This pointwise form is how the predicate
+is used. -/
 theorem isSliceChart_iff :
     IsSliceChart φ S A ↔ ∀ y ∈ φ.source, (y ∈ A ↔ φ y ∈ S) := by
   constructor
@@ -201,9 +222,9 @@ theorem isSliceChart_iff :
 
 namespace IsSliceChart
 
-/-- On the source of a slice chart, membership in the flattened set is membership of the
-coordinates in the model slice. This is the pointwise form of `TauCeti.isSliceChart_iff` in the
-shape proofs use it, as an elimination rule at a single point. -/
+/-- On the source of a slice chart, membership in the flattened set is membership of the coordinates
+in the model slice. This is the pointwise form of {name}`TauCeti.isSliceChart_iff` in the shape
+proofs use it, as an elimination rule at a single point. -/
 theorem mem_iff (h : IsSliceChart φ S A) {y : M} (hy : y ∈ φ.source) : y ∈ A ↔ φ y ∈ S :=
   isSliceChart_iff.1 h y hy
 
@@ -319,7 +340,8 @@ theorem restrOpen (h : IsSliceChart φ S A) {V : Set M} (hV : IsOpen V) :
   simp only [OpenPartialHomeomorph.coe_restrOpen, mem_inter_iff, hy.2, and_true]
   exact h.mem_iff hy.1
 
-/-- Conversely, a chart flattening `A ∩ V` for an open `V` restricts to a chart flattening `A`. -/
+/-- Conversely, a chart flattening $`A \cap V` for an open {lean}`V` restricts to a chart flattening
+{lean}`A`. -/
 theorem of_inter {V : Set M} (h : IsSliceChart φ S (A ∩ V)) (hV : IsOpen V) :
     IsSliceChart (φ.restrOpen V hV) S A := by
   refine isSliceChart_iff.2 fun y hy => ?_
@@ -359,8 +381,9 @@ open Filter
 variable {𝕜 : Type*} [Ring 𝕜] [AddCommGroup F] [Module 𝕜 F] [IsTopologicalAddGroup F]
   {L : Submodule 𝕜 F}
 
-/-- The parametrization `z ↦ φ.symm (φ x + z)` of a set `A` flattened by the chart `φ` onto a
-linear subspace `L` takes values in `A` for small parameters, for `x ∈ A`. -/
+/-- The parametrization {lean}`fun z : L ↦ φ.symm (φ x + (z : F))` of a set {lean}`A` flattened by
+the chart {lean}`φ` onto a linear subspace {lean}`L` takes values in {lean}`A` for small parameters,
+for $`x \in A`. -/
 theorem eventually_symm_add_mem {φ : OpenPartialHomeomorph M F} {A : Set M} {x : M}
     (hφ : IsSliceChart φ (L : Set F) A) (hxφ : x ∈ φ.source) (hxA : x ∈ A) :
     ∀ᶠ z : L in 𝓝 0, φ.symm (φ x + (z : F)) ∈ A := by
@@ -372,8 +395,9 @@ theorem eventually_symm_add_mem {φ : OpenPartialHomeomorph M F} {A : Set M} {x 
   exact (isSliceChart_iff.1 hφ _ (φ.map_target hz)).2
     (by rw [φ.right_inv hz]; exact L.add_mem hxL z.property)
 
-/-- The parametrization `z ↦ φ.symm (φ x + z)` of a set `A` flattened by the chart `φ` onto a
-linear subspace `L` reaches every point of `A` near `x` from arbitrarily small parameters. -/
+/-- The parametrization {lean}`fun z : L ↦ φ.symm (φ x + (z : F))` of a set {lean}`A` flattened by
+the chart {lean}`φ` onto a linear subspace {lean}`L` reaches every point of {lean}`A` near {lean}`x`
+from arbitrarily small parameters. -/
 theorem eventually_exists_symm_add_eq {φ : OpenPartialHomeomorph M F} {A : Set M} {x : M}
     (hφ : IsSliceChart φ (L : Set F) A) (hxφ : x ∈ φ.source) (hxA : x ∈ A) :
     ∀ V ∈ 𝓝 (0 : L), ∀ᶠ w in 𝓝 x, w ∈ A → ∃ z ∈ V, φ.symm (φ x + (z : F)) = w := by
@@ -394,9 +418,9 @@ section Line
 
 variable {K : Type*} [DivisionRing K] [AddCommGroup F] [Module K F] {L : Submodule K F} {u : F}
 
-/-- **A curve flattened onto a line.** If the chart `φ` flattens `A` onto a line `L` containing a
-nonzero vector `u`, the coordinates of two points of `A` in the source of `φ` differ by a multiple
-of `u`. -/
+/-- *A curve flattened onto a line.* If the chart {lean}`φ` flattens {lean}`A` onto a line {lean}`L`
+containing a nonzero vector {lean}`u`, the coordinates of two points of {lean}`A` in the source of
+{lean}`φ` differ by a multiple of {lean}`u`. -/
 theorem exists_sub_eq_smul (hφ : IsSliceChart φ (L : Set F) A) (hL : Module.finrank K L = 1)
     (huL : u ∈ L) (hu0 : u ≠ 0) {w w' : M} (hw : w ∈ φ.source ∩ A) (hw' : w' ∈ φ.source ∩ A) :
     ∃ c : K, φ w - φ w' = c • u := by
@@ -404,9 +428,9 @@ theorem exists_sub_eq_smul (hφ : IsSliceChart φ (L : Set F) A) (hL : Module.fi
     ⟨_, L.sub_mem ((hφ.mem_iff hw.1).1 hw.2) ((hφ.mem_iff hw'.1).1 hw'.2)⟩
   exact ⟨c, (congrArg Subtype.val hc).symm⟩
 
-/-- **A linear form nonzero on the line is injective along the curve.** If the chart `φ` flattens
-`A` onto a line `L`, a linear form `ℓ` that does not vanish on `L` is injective on the points of `A`
-in the source of `φ`, read in `φ`. -/
+/-- *A linear form nonzero on the line is injective along the curve.* If the chart {lean}`φ`
+flattens {lean}`A` onto a line {lean}`L`, a linear form {lean}`ℓ` that does not vanish on {lean}`L`
+is injective on the points of {lean}`A` in the source of {lean}`φ`, read in {lean}`φ`. -/
 theorem injOn_comp (hφ : IsSliceChart φ (L : Set F) A)
     (hL : Module.finrank K L = 1) {ℓ : F →ₗ[K] K} (huL : u ∈ L) (hℓu : ℓ u ≠ 0) :
     InjOn (ℓ ∘ φ) (φ.source ∩ A) := by
@@ -503,7 +527,7 @@ theorem linearSliceChartedSpace_chartAt (hcover : ∀ x : s, (x : M) ∈ (e x).s
 
 end ChartedSpace
 
-/-- A set flattened near each of its points onto the single point `0` of the model is discrete:
+/-- A set flattened near each of its points onto the single point $`0` of the model is discrete:
 a chart is injective on its source, so it sees no other point of the set. -/
 theorem isDiscrete_of_forall_exists_isSliceChart_zero [Zero F]
     (h : ∀ y ∈ A, ∃ φ : OpenPartialHomeomorph M F, y ∈ φ.source ∧ IsSliceChart φ {0} A) :
@@ -519,13 +543,13 @@ set: this is the codimension-zero case. -/
 theorem isSliceChart_univ_iff : IsSliceChart φ (univ : Set F) A ↔ φ.source ⊆ A := by
   simp [isSliceChart_iff, subset_def]
 
-/-- A topological embedding `f : N → M` is a *slice embedding* for the model slice `S ⊆ F` if
-around every point of its image there is a chart of `M` with values in the model space `F` carrying
-the image of `f` onto `S`.
+/-- A topological embedding $`f : N \to M` is a _slice embedding_ for the model slice
+$`S \subseteq F` if around every point of its image there is a chart of {lean}`M` with values in the
+model space {lean}`F` carrying the image of {lean}`f` onto {lean}`S`.
 
-This is a relative notion: `S` is arbitrary, so it is not local flatness, which is the case of the
-standard slice, `TauCeti.IsLocallyFlat`. It is the layer the transport lemmas are proved on, since
-they move the slice around. -/
+This is a relative notion: {lean}`S` is arbitrary, so it is not local flatness, which is the case of
+the standard slice, {forward}`TauCeti.IsLocallyFlat`. It is the layer the transport lemmas are
+proved on, since they move the slice around. -/
 structure IsSliceEmbedding (S : Set F) (f : N → M) : Prop where
   /-- A slice embedding is in particular a topological embedding. -/
   isEmbedding : IsEmbedding f
@@ -534,13 +558,14 @@ structure IsSliceEmbedding (S : Set F) (f : N → M) : Prop where
     f x ∈ φ.source ∧ IsSliceChart φ S (range f)
 
 variable (F F') in
-/-- A topological embedding `f : N → M` is *locally flat* with model `F × F'` if around every point
-of its image there is a chart of `M` with values in `F × F'` carrying the image of `f` onto the
-standard coordinate slice `F × {0}`.
+/-- A topological embedding $`f : N \to M` is _locally flat_ with model $`F \times F'` if around
+every point of its image there is a chart of {lean}`M` with values in $`F \times F'` carrying the
+image of {lean}`f` onto the standard coordinate slice $`F \times \{0\}`.
 
-For `M` a topological manifold modelled on `F × F'` and `N` one modelled on `F` this is the usual
-condition that `f` looks like `ℝⁿ × {0} ⊆ ℝⁿ⁺ᵏ` in ambient charts; the codimension is the choice of
-the complementary model `F'`, and is not otherwise constrained. -/
+For {lean}`M` a topological manifold modelled on $`F \times F'` and {lean}`N` one modelled on
+{lean}`F` this is the usual condition that {lean}`f` looks like
+$`\mathbb{R}^n \times \{0\} \subseteq \mathbb{R}^{n+k}` in ambient charts; the codimension is the
+choice of the complementary model {lean}`F'`, and is not otherwise constrained. -/
 def IsLocallyFlat [Zero F'] (f : N → M) : Prop :=
   IsSliceEmbedding ((univ : Set F) ×ˢ ({0} : Set F')) f
 
@@ -569,10 +594,10 @@ theorem restrict (h : IsSliceEmbedding S f) {U : Set N} (hU : IsOpen U) :
   · rw [hrange]
     exact hφ.restrOpen hV
 
-/-- For a topological embedding `f`, being a slice embedding is a local property of the domain: if
-every point of `N` has an open neighbourhood on which the restriction of `f` is a slice embedding,
-then `f` is one. The embedding hypothesis does not follow from the local ones, since a map can be
-injective near every point without being injective. -/
+/-- For a topological embedding {lean}`f`, being a slice embedding is a local property of the
+domain: if every point of {lean}`N` has an open neighbourhood on which the restriction of {lean}`f`
+is a slice embedding, then {lean}`f` is one. The embedding hypothesis does not follow from the local
+ones, since a map can be injective near every point without being injective. -/
 theorem of_forall_exists_isOpen (hf : IsEmbedding f)
     (h : ∀ x : N, ∃ U : Set N, IsOpen U ∧ x ∈ U ∧ IsSliceEmbedding S (f ∘ ((↑) : U → N))) :
     IsSliceEmbedding S f := by
@@ -599,8 +624,8 @@ theorem comp_isOpenEmbedding {e : N' → N} (h : IsSliceEmbedding S f) (he : IsO
   simpa [Function.comp_def] using h'
 
 /-- Pushing a slice embedding forward along an open embedding of the ambient space keeps it a slice
-embedding. Taking `g` the inclusion of an open subset, this is the statement that a slice embedding
-into an open subset is one into the whole space. -/
+embedding. Taking {lean}`g` the inclusion of an open subset, this is the statement that a slice
+embedding into an open subset is one into the whole space. -/
 theorem isOpenEmbedding_comp {g : M → P} (h : IsSliceEmbedding S f) (hg : IsOpenEmbedding g) :
     IsSliceEmbedding S (g ∘ f) := by
   refine ⟨hg.isEmbedding.comp h.isEmbedding, fun x => ?_⟩
@@ -624,7 +649,7 @@ theorem isOpenEmbedding_comp {g : M → P} (h : IsSliceEmbedding S f) (hg : IsOp
   · simpa only [hset] using hφ.comp e
 
 /-- Conversely, an embedding that becomes a slice embedding after an open embedding of the ambient
-space was already one. Taking `g` the inclusion of an open subset, this corestricts a slice
+space was already one. Taking {lean}`g` the inclusion of an open subset, this corestricts a slice
 embedding to an open neighbourhood of its image. -/
 theorem of_isOpenEmbedding_comp {g : M → P} (hg : IsOpenEmbedding g)
     (h : IsSliceEmbedding S (g ∘ f)) : IsSliceEmbedding S f := by
@@ -644,8 +669,8 @@ theorem of_isOpenEmbedding_comp {g : M → P} (hg : IsOpenEmbedding g)
       by simpa only [mem_preimage, happly, Function.comp_apply] using hψx⟩
   · simpa only [hset] using hψ.comp e
 
-/-- Corestriction: a slice embedding whose image lies in an open subset `V` of the ambient space is
-a slice embedding as a map into `V`. -/
+/-- Corestriction: a slice embedding whose image lies in an open subset {lean}`V` of the ambient
+space is a slice embedding as a map into {lean}`V`. -/
 theorem codRestrict (h : IsSliceEmbedding S f) {V : Set M} (hV : IsOpen V) (hf : ∀ x, f x ∈ V) :
     IsSliceEmbedding S (fun x => (⟨f x, hf x⟩ : V)) :=
   of_isOpenEmbedding_comp hV.isOpenEmbedding_subtypeVal h
@@ -707,7 +732,8 @@ theorem isLocallyClosed_range (h : IsSliceEmbedding S f) (hS : IsLocallyClosed S
 
 end IsSliceEmbedding
 
-/-- An open embedding into a space charted on `F` is a slice embedding for the full model space. -/
+/-- An open embedding into a space charted on {lean}`F` is a slice embedding for the full model
+space. -/
 theorem isSliceEmbedding_univ_of_isOpenEmbedding [ChartedSpace F M] (h : IsOpenEmbedding f) :
     IsSliceEmbedding (univ : Set F) f := by
   refine ⟨h.isEmbedding, fun x => ?_⟩
@@ -715,8 +741,8 @@ theorem isSliceEmbedding_univ_of_isOpenEmbedding [ChartedSpace F M] (h : IsOpenE
     ⟨mem_chart_source F (f x), mem_range_self x⟩, ?_⟩
   exact isSliceChart_univ_iff.2 fun _ hy => hy.2
 
-/-- Codimension zero: a map into a space charted on `F` is a slice embedding for the whole model
-space exactly when it is an open embedding. -/
+/-- Codimension zero: a map into a space charted on {lean}`F` is a slice embedding for the whole
+model space exactly when it is an open embedding. -/
 theorem isSliceEmbedding_univ_iff [ChartedSpace F M] :
     IsSliceEmbedding (univ : Set F) f ↔ IsOpenEmbedding f :=
   ⟨IsSliceEmbedding.isOpenEmbedding, isSliceEmbedding_univ_of_isOpenEmbedding⟩
@@ -732,7 +758,7 @@ theorem isEmbedding (h : IsLocallyFlat F F' f) : IsEmbedding f :=
   IsSliceEmbedding.isEmbedding h
 
 /-- The defining charts of a locally flat embedding: around every point of the image there is a
-chart of the ambient space, with values in `F × F'`, carrying the image onto the standard
+chart of the ambient space, with values in $`F \times F'`, carrying the image onto the standard
 coordinate slice. This is the eliminator consumers use to get hold of a flattening chart. -/
 theorem exists_isSliceChart (h : IsLocallyFlat F F' f) (x : N) :
     ∃ φ : OpenPartialHomeomorph M (F × F'), f x ∈ φ.source ∧
@@ -752,10 +778,10 @@ theorem restrict (h : IsLocallyFlat F F' f) {U : Set N} (hU : IsOpen U) :
     IsLocallyFlat F F' (f ∘ ((↑) : U → N)) :=
   IsSliceEmbedding.restrict h hU
 
-/-- For a topological embedding `f`, local flatness is a local property of the domain: if every
-point of `N` has an open neighbourhood on which the restriction of `f` is locally flat, then `f` is
-locally flat. The embedding hypothesis does not follow from the local ones, since a map can be
-injective near every point without being injective. -/
+/-- For a topological embedding {lean}`f`, local flatness is a local property of the domain: if
+every point of {lean}`N` has an open neighbourhood on which the restriction of {lean}`f` is locally
+flat, then {lean}`f` is locally flat. The embedding hypothesis does not follow from the local ones,
+since a map can be injective near every point without being injective. -/
 theorem of_forall_exists_isOpen (hf : IsEmbedding f)
     (h : ∀ x : N, ∃ U : Set N, IsOpen U ∧ x ∈ U ∧ IsLocallyFlat F F' (f ∘ ((↑) : U → N))) :
     IsLocallyFlat F F' f :=
@@ -771,8 +797,8 @@ theorem comp_isOpenEmbedding {e : N' → N} (h : IsLocallyFlat F F' f) (he : IsO
   IsSliceEmbedding.comp_isOpenEmbedding h he
 
 /-- Pushing a locally flat embedding forward along an open embedding of the ambient space keeps it
-locally flat. Taking `g` the inclusion of an open subset, this is the statement that a locally flat
-embedding into an open subset is locally flat into the whole space. -/
+locally flat. Taking {lean}`g` the inclusion of an open subset, this is the statement that a locally
+flat embedding into an open subset is locally flat into the whole space. -/
 theorem isOpenEmbedding_comp {g : M → P} (h : IsLocallyFlat F F' f) (hg : IsOpenEmbedding g) :
     IsLocallyFlat F F' (g ∘ f) :=
   IsSliceEmbedding.isOpenEmbedding_comp h hg
@@ -783,8 +809,8 @@ theorem of_isOpenEmbedding_comp {g : M → P} (hg : IsOpenEmbedding g)
     (h : IsLocallyFlat F F' (g ∘ f)) : IsLocallyFlat F F' f :=
   IsSliceEmbedding.of_isOpenEmbedding_comp hg h
 
-/-- Corestriction: a locally flat embedding whose image lies in an open subset `V` of the ambient
-space is locally flat as a map into `V`. -/
+/-- Corestriction: a locally flat embedding whose image lies in an open subset {lean}`V` of the
+ambient space is locally flat as a map into {lean}`V`. -/
 theorem codRestrict (h : IsLocallyFlat F F' f) {V : Set M} (hV : IsOpen V) (hf : ∀ x, f x ∈ V) :
     IsLocallyFlat F F' (fun x => (⟨f x, hf x⟩ : V)) :=
   IsSliceEmbedding.codRestrict h hV hf
@@ -804,10 +830,11 @@ theorem transHomeomorph {F'' : Type*} [TopologicalSpace F''] [Zero F''] (h : IsL
   have h' := IsSliceEmbedding.transHomeomorph h ((Homeomorph.refl F).prodCongr e)
   rwa [hS] at h'
 
-/-- Local flatness is preserved by an open embedding `e : F → G` of the tangential model into
-another space: the flattening charts, composed with `e × id`, take values in `G × F'` and still
-carry the image onto the standard slice. For instance a locally flat embedding modelled on `ℝⁿ` is
-one modelled on a half-space, which contains a copy of `ℝⁿ` as an open subset. -/
+/-- Local flatness is preserved by an open embedding $`e : F \to G` of the tangential model into
+another space: the flattening charts, composed with $`e \times id`, take values in $`G \times F'`
+and still carry the image onto the standard slice. For instance a locally flat embedding modelled on
+$`\mathbb{R}^n` is one modelled on a half-space, which contains a copy of $`\mathbb{R}^n` as an open
+subset. -/
 theorem transIsOpenEmbedding {G : Type*} [TopologicalSpace G] (h : IsLocallyFlat F F' f)
     {e : F → G} (he : IsOpenEmbedding e) : IsLocallyFlat G F' f := by
   refine ⟨h.isEmbedding, fun x => ?_⟩
@@ -821,17 +848,20 @@ theorem transIsOpenEmbedding {G : Type*} [TopologicalSpace G] (h : IsLocallyFlat
     IsOpenEmbedding.toOpenPartialHomeomorph_apply]
   simp
 
-/-- The flattening step of `TauCeti.IsLocallyFlat.comp`. Assume that `g ∘ f` is an embedding, that
-`g` is injective, and that around each point `x` of the domain there is a compatible pair of charts:
-a chart `ψ` of `P` at `g (f x)` and a flattening chart `φ` of `M` for `f` such that `ψ` reads the
-intermediate coordinates off `φ` along `g`, in the sense `ψ (g y) = (φ y, 0)` for `y` in the source
-of `φ` with `g y` in the source of `ψ`, such that `ψ` sees no more of `range g` than `φ` charts, and
-such that on its source `ψ` detects `range g` from the vanishing of the outer coordinate. Then
-that same `ψ` flattens `g ∘ f`, whose complementary model is the product of the two complementary
-models. Only the stated half of the
-flattening of `range g` by `ψ` is assumed: the other half follows from the agreement
-`ψ (g y) = (φ y, 0)` and the inclusion `ψ.source ∩ range g ⊆ g '' φ.source`. Likewise
-`f x ∈ φ.source` is not assumed, since that inclusion and injectivity of `g` already give it. -/
+/-- The flattening step of {forward}`TauCeti.IsLocallyFlat.comp`. Assume that $`g \circ f` is an
+embedding, that {lean}`g` is injective, and that around each point $`x` of the domain there is a
+compatible pair of charts: a chart $`\psi` of {lean}`P` at $`g(f(x))` and a flattening chart
+$`\varphi` of {lean}`M` for {lean}`f` such that $`\psi` reads the intermediate coordinates off
+$`\varphi` along {lean}`g`, in the sense $`\psi(g(y)) = (\varphi(y), 0)` for $`y` in the source of
+$`\varphi` with $`g(y)` in the source of $`\psi`, such that $`\psi` sees no more of {lean}`range g`
+than $`\varphi` charts, and such that on its source $`\psi` detects {lean}`range g` from the
+vanishing of the outer coordinate. Then that same $`\psi` flattens $`g \circ f`, whose complementary
+model is the product of the two complementary models. Only the stated half of the flattening of
+{lean}`range g` by $`\psi` is assumed: the other half follows from the agreement
+$`\psi(g(y)) = (\varphi(y), 0)` and the inclusion
+$`\operatorname{source}(\psi) \cap \operatorname{range}(g) \subseteq g(\operatorname{source}(\varphi))`.
+Likewise $`f(x) \in \operatorname{source}(\varphi)` is not assumed, since that inclusion and
+injectivity of {lean}`g` already give it. -/
 private theorem of_compatible_isSliceChart {G' : Type*} [TopologicalSpace G'] [Zero G'] {g : M → P}
     (hgf : IsEmbedding (g ∘ f)) (hg : Function.Injective g)
     (hcompat : ∀ x : N, ∃ ψ : OpenPartialHomeomorph P ((F × F') × G'),
@@ -869,10 +899,11 @@ private theorem of_compatible_isSliceChart {G' : Type*} [TopologicalSpace G'] [Z
   rw [himage] at hcomp
   exact hcomp
 
-/-- **Composition of locally flat embeddings**: if `f : N → M` is locally flat with model `F × F'`
-and `g : M → P` is locally flat with model `(F × F') × G'`, then `g ∘ f` is locally flat with model
-`F × (F' × G')`, the complementary models multiplying. No compatibility between the flattening
-charts of `f` and `g` is assumed. -/
+/-- *Composition of locally flat embeddings*: if $`f : N \to M` is locally flat with model
+$`F \times F'` and $`g : M \to P` is locally flat with model $`(F \times F') \times G'`, then
+$`g \circ f` is locally flat with model $`F \times (F' \times G')`, the complementary models
+multiplying. No compatibility between the flattening charts of {lean}`f` and {lean}`g` is assumed.
+-/
 theorem comp {G' : Type*} [TopologicalSpace G'] [Zero G'] {g : M → P}
     (hg : IsLocallyFlat (F × F') G' g) (hf : IsLocallyFlat F F' f) :
     IsLocallyFlat F (F' × G') (g ∘ f) := by
@@ -918,9 +949,9 @@ theorem prodMap {G G' : Type*} [TopologicalSpace G] [TopologicalSpace G'] [Zero 
   rw [himage] at hprod
   exact hprod
 
-/-- The product of a locally flat embedding with an open embedding into a space charted on `G` is
-locally flat, with the same complementary model: the product of a flattening chart with a chart of
-the open image is a flattening chart, once the new factor is moved into the tangential model. -/
+/-- The product of a locally flat embedding with an open embedding into a space charted on {lean}`G`
+is locally flat, with the same complementary model: the product of a flattening chart with a chart
+of the open image is a flattening chart, once the new factor is moved into the tangential model. -/
 theorem prodMap_of_isOpenEmbedding {G P : Type*} [TopologicalSpace G] [TopologicalSpace P]
     [ChartedSpace G P] {g : N' → P} (h : IsLocallyFlat F F' f) (hg : IsOpenEmbedding g) :
     IsLocallyFlat (F × G) F' (Prod.map f g) := by
@@ -948,15 +979,15 @@ theorem isLocallyClosed_range (h : IsLocallyFlat F F' f) (h0 : IsClosed ({0} : S
 end IsLocallyFlat
 
 /-- Local flatness is exactly being a slice embedding for the standard coordinate slice
-`F × {0}` of `F × F'`. This is the characterisation to use downstream, where the definition of
-`TauCeti.IsLocallyFlat` is not unfolded. -/
+$`F \times \{0\}` of $`F \times F'`. This is the characterisation to use downstream, where the
+definition of {name}`TauCeti.IsLocallyFlat` is not unfolded. -/
 theorem isLocallyFlat_iff_isSliceEmbedding :
     IsLocallyFlat F F' f ↔ IsSliceEmbedding ((univ : Set F) ×ˢ ({0} : Set F')) f :=
   Iff.rfl
 
-/-- Local flatness spelled out pointwise: `f` is a topological embedding, and around every point of
-its image there is an ambient chart in which the image is exactly the vanishing locus of the
-complementary coordinates. -/
+/-- Local flatness spelled out pointwise: {lean}`f` is a topological embedding, and around every
+point of its image there is an ambient chart in which the image is exactly the vanishing locus of
+the complementary coordinates. -/
 theorem isLocallyFlat_iff :
     IsLocallyFlat F F' f ↔ IsEmbedding f ∧ ∀ x : N, ∃ φ : OpenPartialHomeomorph M (F × F'),
       f x ∈ φ.source ∧ ∀ y ∈ φ.source, y ∈ range f ↔ (φ y).2 = 0 := by
@@ -969,9 +1000,9 @@ theorem isLocallyFlat_iff :
       fun x => (h.exists_isSliceChart x).imp fun φ hφ => ⟨hφ.1, (key φ).1 hφ.2⟩⟩,
     fun h => ⟨h.1, fun x => (h.2 x).imp fun φ hφ => ⟨hφ.1, (key φ).2 hφ.2⟩⟩⟩
 
-/-- Codimension zero: with a trivial complementary model, over a space charted on `F × F'`, locally
-flat is exactly open embedding. In particular local flatness is strictly stronger than embedding:
-not every embedding is locally flat. -/
+/-- Codimension zero: with a trivial complementary model, over a space charted on $`F \times F'`,
+locally flat is exactly open embedding. In particular local flatness is strictly stronger than
+embedding: not every embedding is locally flat. -/
 theorem isLocallyFlat_iff_isOpenEmbedding [Subsingleton F'] [ChartedSpace (F × F') M] :
     IsLocallyFlat F F' f ↔ IsOpenEmbedding f := by
   have hzero : ({0} : Set F') = univ := eq_univ_of_forall fun x => Subsingleton.elim x 0
@@ -980,10 +1011,11 @@ theorem isLocallyFlat_iff_isOpenEmbedding [Subsingleton F'] [ChartedSpace (F × 
   rw [IsLocallyFlat, h0]
   exact isSliceEmbedding_univ_iff
 
-/-- The standard local model: over a space `N` charted on `F`, the inclusion of `N` as the slice
-`N × {0}` of `N × F'` is locally flat, its flattening charts being the charts of `N` times the
-identity. With `N = F = ℝⁿ` and `F' = ℝᵏ` this is the coordinate slice `ℝⁿ × {0} ⊆ ℝⁿ⁺ᵏ` that local
-flatness is modelled on. -/
+/-- The standard local model: over a space {lean}`N` charted on {lean}`F`, the inclusion of
+{lean}`N` as the slice $`N \times \{0\}` of $`N \times F'` is locally flat, its flattening charts
+being the charts of {lean}`N` times the identity. With $`N = F = \mathbb{R}^n` and
+$`F' = \mathbb{R}^k` this is the coordinate slice
+$`\mathbb{R}^n \times \{0\} \subseteq \mathbb{R}^{n+k}` that local flatness is modelled on. -/
 theorem isLocallyFlat_prodMkLeft [ChartedSpace F N] :
     IsLocallyFlat F F' (fun x : N => (x, (0 : F'))) := by
   refine ⟨isEmbedding_prodMkLeft 0, fun x => ⟨(chartAt F x).prod (OpenPartialHomeomorph.refl F'),
@@ -996,9 +1028,10 @@ end StandardSlice
 
 section Graph
 
-/-- The graph of a continuous map from a space `E` charted on `H` to a topological additive group
-is locally flat, with tangential model `H` and complementary model `F`. With `H = E` this is the
-graph of a map out of a topological space with the space itself as tangential model. -/
+/-- The graph of a continuous map from a space {lean}`E` charted on {lean}`H` to a topological
+additive group is locally flat, with tangential model {lean}`H` and complementary model {lean}`F`.
+With $`H = E` this is the graph of a map out of a topological space with the space itself as
+tangential model. -/
 theorem isLocallyFlat_graph
     {E F H : Type*} [TopologicalSpace E] [TopologicalSpace F] [TopologicalSpace H] [AddGroup F]
     [IsTopologicalAddGroup F] [ChartedSpace H E] (f : E → F) (hf : Continuous f) :
@@ -1021,9 +1054,9 @@ theorem isLocallyFlat_graph
   · dsimp [Function.comp_apply, shear]
     simp only [zero_add]
 
-/-- If `f` is continuous on an open set `s`, its graph parametrized by `s` is locally flat in the
-ambient product `E × F`, with complementary model `F`. This is the local graph form used when a
-map is described on an open coordinate domain. -/
+/-- If {lean}`f` is continuous on an open set {lean}`s`, its graph parametrized by {lean}`s` is
+locally flat in the ambient product $`E \times F`, with complementary model {lean}`F`. This is the
+local graph form used when a map is described on an open coordinate domain. -/
 theorem _root_.ContinuousOn.isLocallyFlat_graph_of_isOpen
     {E F : Type*} [TopologicalSpace E]
     [AddGroup F] [TopologicalSpace F] [IsTopologicalAddGroup F]
@@ -1039,9 +1072,9 @@ theorem _root_.ContinuousOn.isLocallyFlat_graph_of_isOpen
   exact hgraph.isOpenEmbedding_comp hopen
 
 /-- A continuous map is locally flat when an ambient homeomorphism presents its image as a graph.
-The section equation `(Φ (f x)).1 = x` identifies `f` with the graph of the second coordinate of
-`Φ ∘ f`, and the conclusion gives local flatness with complementary model `F` and tangential
-model any `H` in which `E` is charted. -/
+The section equation {lean}`∀ x, (Φ (f x)).1 = x` identifies {lean}`f` with the graph of the second
+coordinate of $`\Phi \circ f`, and the conclusion gives local flatness with complementary model
+{lean}`F` and tangential model any {lean}`H` in which {lean}`E` is charted. -/
 theorem _root_.Continuous.isLocallyFlat_of_homeomorph_graph
     {E M F H : Type*} [TopologicalSpace E] [TopologicalSpace M] [TopologicalSpace F]
     [TopologicalSpace H] [AddGroup F] [IsTopologicalAddGroup F] [ChartedSpace H E]
@@ -1063,11 +1096,12 @@ theorem _root_.Continuous.isLocallyFlat_of_homeomorph_graph
 
 variable [AddGroup F'] [IsTopologicalAddGroup F']
 
-/-- **A graph is flat.** Let `Φ` identify `M` with `F × F'`, and let `g : F → M` be a continuous
-section of the first coordinate of `Φ`, so that `Φ ∘ g` is the graph of the continuous map
-`s ↦ (Φ (g s)).2`. If on an open set `U` the set `A` agrees with the range of `g`, then shearing
-`Φ` by that map, and restricting to `U`, gives a chart with source `U` flattening `A` onto the
-standard slice `F × {0}`. -/
+/-- *A graph is flat.* Let {lean}`Φ` identify {lean}`M` with $`F \times F'`, and let $`g : F \to M`
+be a continuous section of the first coordinate of {lean}`Φ`, so that $`\Phi \circ g` is the graph
+of the continuous map {lean}`fun s ↦ (Φ (g s)).2`. If on an open set {lean}`U` the set {lean}`A`
+agrees with the range of {lean}`g`, then shearing {lean}`Φ` by that map, and restricting to
+{lean}`U`, gives a chart with source {lean}`U` flattening {lean}`A` onto the standard slice
+$`F \times \{0\}`. -/
 theorem exists_isSliceChart_of_inter_eq_inter_range (Φ : M ≃ₜ F × F') {g : F → M}
     (hg : Continuous g) (hΦg : ∀ s, (Φ (g s)).1 = s) {U A : Set M} (hU : IsOpen U)
     (hA : U ∩ A = U ∩ range g) :
@@ -1110,8 +1144,8 @@ section ProductNeighborhood
 variable {G : Type*} [SeminormedAddCommGroup G] [NormedSpace ℝ G]
 
 omit [NormedSpace ℝ G] in
-/-- The zero slice of a slice chart whose target is a box `u ×ˢ ball 0 r` has, as image of `u`
-under the chart inverse, the part of `A` lying in the chart source. -/
+/-- The zero slice of a slice chart whose target is a box {lean}`u ×ˢ ball 0 r` has, as image of
+{lean}`u` under the chart inverse, the part of {lean}`A` lying in the chart source. -/
 private theorem range_symm_zero_eq_inter {ψ : OpenPartialHomeomorph M (F × G)} {A : Set M}
     {u : Set F} {r : ℝ} (hr : 0 < r) (hψt : ψ.target = u ×ˢ ball (0 : G) r)
     (hψ : IsSliceChart ψ ((univ : Set F) ×ˢ ({0} : Set G)) A) :
@@ -1130,11 +1164,11 @@ private theorem range_symm_zero_eq_inter {ψ : OpenPartialHomeomorph M (F × G)}
     refine ⟨⟨(ψ m).1, h1⟩, ?_⟩
     simpa only [hψ.mk_fst_zero_eq hms hmr] using ψ.left_inv hms
 
-/-- For a topological embedding `f` and a slice chart `ψ` for `range f` whose target is a box
-`u ×ˢ ball 0 r`, the product of the part of the domain lying under the chart with the complementary
-model embeds openly into the ambient space, by a map that restricts to `f` on the zero slice. This
-is the geometric content of the local product statement; the general case reduces to it by
-shrinking the chart. -/
+/-- For a topological embedding {lean}`f` and a slice chart {lean}`ψ` for {lean}`range f` whose
+target is a box {lean}`u ×ˢ ball 0 r`, the product of the part of the domain lying under the chart
+with the complementary model embeds openly into the ambient space, by a map that restricts to
+{lean}`f` on the zero slice. This is the geometric content of the local product statement; the
+general case reduces to it by shrinking the chart. -/
 private theorem exists_isOpenEmbedding_prod_of_target_eq_prod {ψ : OpenPartialHomeomorph M (F × G)}
     {u : Set F} {r : ℝ} (hr : 0 < r) (hψt : ψ.target = u ×ˢ ball (0 : G) r)
     (hψ : IsSliceChart ψ ((univ : Set F) ×ˢ ({0} : Set G)) (range f)) (hf : IsEmbedding f) :
@@ -1164,8 +1198,8 @@ private theorem exists_isOpenEmbedding_prod_of_target_eq_prod {ψ : OpenPartialH
     exact Topology.IsEmbedding.toHomeomorph_apply_coe hb₁ y
   simpa [he₁, he₂] using hy
 
-/-- A locally flat embedding has **local product neighbourhoods**: every point of the domain has
-an open neighbourhood `U` such that an open subset of the ambient space is a product `U × G`, in
+/-- A locally flat embedding has *local product neighbourhoods*: every point of the domain has an
+open neighbourhood $`U` such that an open subset of the ambient space is a product $`U \times G`, in
 which the map is the zero slice.
 
 The complementary model is only asked to be a real seminormed space, so this covers every

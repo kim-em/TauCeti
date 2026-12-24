@@ -7,23 +7,27 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Geometry.Manifold.LocallyFlat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective linear maps are locally flat
 
-An injective linear map `f : F → E` of finite-dimensional real normed spaces is a locally flat
-embedding, with complementary model any space `G` of the complementary dimension
-(`LinearMap.isLocallyFlat_of_injective`). A complement `W` of the range of `f` and a linear
-isomorphism `G ≃ W` give a linear isomorphism `(x, y) ↦ f x + y` of `F × G` onto `E`, which carries
-the coordinate slice `F × {0}` onto the range of `f`.
+An injective linear map $`f : F \to E` of finite-dimensional real normed spaces is a locally flat
+embedding, with complementary model any space $`G` of the complementary dimension
+({forward}`LinearMap.isLocallyFlat_of_injective`). A complement $`W` of the range of $`f` and a
+linear isomorphism $`G \simeq W` give a linear isomorphism $`(x, y) \mapsto f x + y` of
+$`F \times G` onto $`E`, which carries the coordinate slice $`F \times \{0\}` onto the range of
+$`f`.
 
 This is the flat model against which the local flatness of other embeddings is tested; for example,
 a plane through the origin in three-space is flat.
 
 ## Main results
 
-* `LinearMap.isLocallyFlat_of_injective`: an injective linear map of finite-dimensional real normed
-  spaces is locally flat with complementary model of the complementary dimension.
+* {forward}`LinearMap.isLocallyFlat_of_injective`: an injective linear map of finite-dimensional
+  real normed spaces is locally flat with complementary model of the complementary dimension.
 -/
 
 public section
@@ -34,9 +38,10 @@ variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimensional ℝ G]
 
-/-- **An injective linear map is locally flat.** An injective linear map `f : F → E` of
-finite-dimensional real normed spaces is a locally flat embedding with complementary model `G`, for
-any finite-dimensional `G` with `finrank F + finrank G = finrank E`. -/
+/-- *An injective linear map is locally flat.* An injective linear map $`f : F \to E` of
+finite-dimensional real normed spaces is a locally flat embedding with complementary model
+{lean}`G`, for any finite-dimensional {lean}`G` with
+$`\operatorname{finrank}(F) + \operatorname{finrank}(G) = \operatorname{finrank}(E)`. -/
 theorem LinearMap.isLocallyFlat_of_injective (f : F →ₗ[ℝ] E) (hf : Function.Injective f)
     (hdim : finrank ℝ F + finrank ℝ G = finrank ℝ E) : IsLocallyFlat F G f := by
   obtain ⟨W, hW⟩ := (LinearMap.range f).exists_isCompl

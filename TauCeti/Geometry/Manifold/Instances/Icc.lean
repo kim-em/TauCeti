@@ -14,44 +14,50 @@ public import TauCeti.Topology.UnitInterval.SmoothTransition
 import Mathlib.Geometry.Manifold.Algebra.LieGroup
 import Mathlib.Geometry.Manifold.Algebra.Structures
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth time maps into the unit interval
 
-The reflection `t ↦ 1 - t` and the multiplication `(s, t) ↦ s t` are smooth for the
+The reflection $`t \mapsto 1 - t` and the multiplication $`(s, t) \mapsto s t` are smooth for the
 manifold-with-boundary structure of the unit interval. The smooth transition function also gives
-smooth interval-valued maps: `unitInterval.smoothTransition`, the smooth transition function
-itself as a map into the unit interval, is smooth (`ContMDiff.smoothTransition`), and so is the
-collared transition
-`TauCeti.collaredSmoothTransitionUnit`, which is `0` up to time `1 / 4` and `1` from time
-`3 / 4` on; its derivative is smooth and vanishes outside `[1 / 4, 3 / 4]`. Restricted to the
-unit interval it is the `C^n` time map `TauCeti.collaredSmoothTransitionMap`. Run at double speed
-on each half of the interval it gives the time maps
-`TauCeti.collaredFirstHalf` and `TauCeti.collaredSecondHalf` of a stationary-time concatenation,
-which glue two `C^n` maps on `M × [0, 1]` agreeing at the seam into a `C^n` map
-(`ContMDiff.glue_collaredHalves`). Convex combinations of smooth interval-valued maps are smooth
-(`ContMDiff.convexComb`). The inclusion `[a, b] → ℝ` is the bundled `C^n` map
-`ContMDiffMap.subtypeValIcc`, and the map `(x, t) ↦ (t, x)` from `M × [a, b]` to `ℝ × M` is
-`C^n` (`TauCeti.contMDiff_subtypeVal_snd_prodMk_fst`). These support reversal, rescaling,
+smooth interval-valued maps: {name}`unitInterval.smoothTransition`, the smooth transition function
+itself as a map into the unit interval, is smooth ({forward}`ContMDiff.smoothTransition`), and so is
+the collared transition {forward}`TauCeti.collaredSmoothTransitionUnit`, which is $`0` up to time
+$`1 / 4` and $`1` from time $`3 / 4` on; its derivative is smooth and vanishes outside
+$`[1 / 4, 3 / 4]`. Restricted to the unit interval it is the $`C^n` time map
+{forward}`TauCeti.collaredSmoothTransitionMap`. Run at double speed on each half of the interval it
+gives the time maps {forward}`TauCeti.collaredFirstHalf` and {forward}`TauCeti.collaredSecondHalf`
+of a stationary-time concatenation, which glue two $`C^n` maps on $`M \times [0, 1]` agreeing at the
+seam into a $`C^n` map ({forward}`ContMDiff.glue_collaredHalves`). Convex combinations of smooth
+interval-valued maps are smooth ({forward}`ContMDiff.convexComb`). The inclusion
+$`[a, b] \to \mathbb{R}` is the bundled $`C^n` map {forward}`ContMDiffMap.subtypeValIcc`, and the
+map $`(x, t) \mapsto (t, x)` from $`M \times [a, b]` to $`\mathbb{R} \times M` is $`C^n`
+({forward}`TauCeti.contMDiff_subtypeVal_snd_prodMk_fst`). These support reversal, rescaling,
 straight-line homotopies and stationary-time concatenation of smooth isotopies.
 
-The constructions reuse Mathlib’s interval immersion and `Real.smoothTransition`.
-The preferred interval charts also expose their actual affine coordinate formulas and the
-within-range derivatives of the inclusion composed with their inverses. The derivative of the
-inclusion is invertible at every point, including both endpoints. At interior points the projection
-`ℝ → [a, b]` is differentiable and sends the unit vector of `ℝ` to that of the interval, and the
-map `(s, t) ↦ (γ s, t)` from the plane to `M × [a, b]` has the product derivative.
+The constructions reuse Mathlib’s interval immersion and {name}`Real.smoothTransition`. The
+preferred interval charts also expose their actual affine coordinate formulas and the within-range
+derivatives of the inclusion composed with their inverses. The derivative of the inclusion is
+invertible at every point, including both endpoints. At interior points the projection
+$`\mathbb{R} \to [a, b]` is differentiable and sends the unit vector of $`\mathbb{R}` to that of the
+interval, and the map $`(s, t) \mapsto (\gamma s, t)` from the plane to $`M \times [a, b]` has the
+product derivative.
 
-The source of the preferred chart is `[a, b)` for the left chart and `(a, b]` for the right chart
-(`TauCeti.mem_extChartAt_Icc_source_iff`), equivalently the points whose coordinate is below
-`b - a` (`TauCeti.mem_extChartAt_Icc_source_iff_apply_zero_lt`).
+The source of the preferred chart is $`[a, b)` for the left chart and $`(a, b]` for the right chart
+({forward}`TauCeti.mem_extChartAt_Icc_source_iff`), equivalently the points whose coordinate is
+below $`b - a` ({forward}`TauCeti.mem_extChartAt_Icc_source_iff_apply_zero_lt`).
 
-Both preferred charts send their endpoints to `0` (`extChartAt_Icc_bot`, `extChartAt_Icc_top`).
-The unit tangent vector `1` of the interval has the chart sign as its coordinate in its own chart
-(`TauCeti.one_tangentSpace_Icc_apply`), every preferred chart sends it to its sign times the
-unit vector (`TauCeti.mvfderiv_extChartAt_Icc_one`), and the unit vector field `t ↦ 1` is a
-smooth section of the tangent bundle, including at both endpoints
-(`TauCeti.contMDiff_one_tangentSpace_Icc`).
+Both preferred charts send their endpoints to $`0`
+({forward (full := TauCeti.extChartAt_Icc_bot)}`extChartAt_Icc_bot`,
+{forward (full := TauCeti.extChartAt_Icc_top)}`extChartAt_Icc_top`). The unit tangent vector $`1` of
+the interval has the chart sign as its coordinate in its own chart
+({forward}`TauCeti.one_tangentSpace_Icc_apply`), every preferred chart sends it to its sign times
+the unit vector ({forward}`TauCeti.mvfderiv_extChartAt_Icc_one`), and the unit vector field
+$`t \mapsto 1` is a smooth section of the tangent bundle, including at both endpoints
+({forward}`TauCeti.contMDiff_one_tangentSpace_Icc`).
 -/
 
 public section
@@ -67,8 +73,8 @@ theorem contMDiff_symm {n : ℕ∞ω} : ContMDiff (𝓡∂ 1) (𝓡∂ 1) n symm
   simpa only [Function.comp_def, coe_symm_eq] using
     (contMDiff_const.sub (contMDiff_subtypeVal_Icc (x := 0) (y := 1) (n := n)))
 
-/-- Multiplication `(s, t) ↦ s t` of the unit interval is analytic, including at the boundary, so
-it is `C^n` for every `n` (`contMDiff_mul`). -/
+/-- Multiplication $`(s, t) \mapsto s t` of the unit interval is analytic, including at the
+boundary, so it is $`C^n` for every $`n` ({name}`contMDiff_mul`). -/
 instance : ContMDiffMul (𝓡∂ 1) ω I where
   contMDiff_mul := by
     apply contMDiff_iff_comp_subtypeVal_Icc.mpr
@@ -84,7 +90,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {f : M → ℝ}
 
 /-- Applying the smooth transition function gives a smooth map into the unit interval.
-This applies to finite regularity and `C^∞`, without asserting analyticity. -/
+This applies to finite regularity and $`C^{\infty}`, without asserting analyticity. -/
 theorem ContMDiff.smoothTransition (hf : ContMDiff I 𝓘(ℝ) n f) (hn : n ≤ ∞) :
     ContMDiff I (𝓡∂ 1) n fun x ↦ unitInterval.smoothTransition (f x) := by
   apply contMDiff_iff_comp_subtypeVal_Icc.mpr
@@ -92,8 +98,9 @@ theorem ContMDiff.smoothTransition (hf : ContMDiff I 𝓘(ℝ) n f) (hn : n ≤ 
   simpa only [Function.comp_def, unitInterval.coe_smoothTransition] using
     ((Real.smoothTransition.contDiff (n := ⊤)).contMDiff.of_le hn).comp hf
 
-/-- A convex combination `(1 - h) f + h g` of `C^n` maps `f` and `g` into a closed interval, with a
-`C^n` weight `h` in the unit interval, is `C^n` (`Set.Icc.convexComb`). -/
+/-- A convex combination $`(1 - h) f + h g` of $`C^n` maps {lean}`f` and {lean}`g` into a closed
+interval, with a $`C^n` weight {lean}`h` in the unit interval, is $`C^n`
+({name}`Set.Icc.convexComb`). -/
 theorem ContMDiff.convexComb {a b : ℝ} [Fact (a < b)] {f g : M → Set.Icc a b} {h : M → unitInterval}
     (hf : ContMDiff I (𝓡∂ 1) n f) (hg : ContMDiff I (𝓡∂ 1) n g) (hh : ContMDiff I (𝓡∂ 1) n h) :
     ContMDiff I (𝓡∂ 1) n fun x ↦ Set.Icc.convexComb (f x) (g x) (h x) := by
@@ -106,11 +113,11 @@ theorem ContMDiff.convexComb {a b : ℝ} [Fact (a < b)] {f g : M → Set.Icc a b
 
 namespace ContMDiffMap
 
-/-- The inclusion `[a, b] → ℝ` as a `C^n` map. -/
+/-- The inclusion $`[a, b] \to \mathbb{R}` as a $`C^n` map. -/
 noncomputable def subtypeValIcc {a b : ℝ} [Fact (a < b)] : C^n⟮𝓡∂ 1, Set.Icc a b; 𝓘(ℝ), ℝ⟯ :=
   ⟨Subtype.val, contMDiff_subtypeVal_Icc⟩
 
-/-- The inclusion `[a, b] → ℝ` is the coercion. -/
+/-- The inclusion $`[a, b] \to \mathbb{R}` is the coercion. -/
 @[simp]
 theorem coe_subtypeValIcc {a b : ℝ} [Fact (a < b)] :
     ⇑(subtypeValIcc : C^n⟮𝓡∂ 1, Set.Icc a b; 𝓘(ℝ), ℝ⟯) = Subtype.val :=
@@ -120,25 +127,26 @@ end ContMDiffMap
 
 namespace TauCeti
 
-/-- The map `(x, t) ↦ (t, x)` from the cylinder `M × [x₀, x₁]` to `ℝ × M` is smooth. Composing a
-homotopy `F : ℝ × M → N` with it gives its restriction `Φ (x, t) = F (t, x)` to the cylinder. -/
+/-- The map $`(x, t) \mapsto (t, x)` from the cylinder $`M \times [x_0, x_1]` to
+$`\mathbb{R} \times M` is smooth. Composing a homotopy $`F : \mathbb{R} \times M \to N` with it
+gives its restriction $`\Phi (x, t) = F (t, x)` to the cylinder. -/
 theorem contMDiff_subtypeVal_snd_prodMk_fst {x₀ x₁ : ℝ} [Fact (x₀ < x₁)] :
     ContMDiff (I.prod (𝓡∂ 1)) (𝓘(ℝ).prod I) n fun p : M × Set.Icc x₀ x₁ ↦ ((p.2 : ℝ), p.1) :=
   (contMDiff_subtypeVal_Icc.comp contMDiff_snd).prodMk contMDiff_fst
 
-/-- The time reparametrization `t ↦ Real.smoothTransition (2 * t - 1 / 2)`, as a map into the
-unit interval: a smooth transition from `0` to `1` which is constant on neighborhoods of both ends
-of the unit interval. -/
+/-- The time reparametrization {lean}`fun t ↦ Real.smoothTransition (2 * t - 1 / 2)`, as a map into
+the unit interval: a smooth transition from $`0` to $`1` which is constant on neighborhoods of both
+ends of the unit interval. -/
 noncomputable def collaredSmoothTransitionUnit (t : ℝ) : unitInterval :=
   unitInterval.smoothTransition (2 * t - 1 / 2)
 
-/-- The collared smooth transition at `t` is `Real.smoothTransition (2 * t - 1 / 2)`. -/
+/-- The collared smooth transition at {lean}`t` is {lean}`Real.smoothTransition (2 * t - 1 / 2)`. -/
 @[simp]
 theorem coe_collaredSmoothTransitionUnit (t : ℝ) :
     (collaredSmoothTransitionUnit t : ℝ) = Real.smoothTransition (2 * t - 1 / 2) := by
   rw [collaredSmoothTransitionUnit, unitInterval.coe_smoothTransition]
 
-/-- The collared smooth transition is `C^n` for every `n ≤ ∞`. -/
+/-- The collared smooth transition is $`C^n` for every $`n \le \infty`. -/
 theorem contMDiff_collaredSmoothTransitionUnit (hn : n ≤ ∞) :
     ContMDiff 𝓘(ℝ) (𝓡∂ 1) n collaredSmoothTransitionUnit := by
   unfold collaredSmoothTransitionUnit
@@ -157,20 +165,20 @@ theorem continuous_collaredSmoothTransitionUnit : Continuous collaredSmoothTrans
   unfold collaredSmoothTransitionUnit
   fun_prop
 
-/-- The collared smooth transition is `0` up to time `1 / 4`. -/
+/-- The collared smooth transition is $`0` up to time $`1 / 4`. -/
 theorem collaredSmoothTransitionUnit_eq_zero_of_le {t : ℝ} (ht : t ≤ 1 / 4) :
     collaredSmoothTransitionUnit t = 0 := by
   rw [collaredSmoothTransitionUnit, unitInterval.smoothTransition_eq_zero_iff]
   linarith
 
-/-- The collared smooth transition is `1` from time `3 / 4` on. -/
+/-- The collared smooth transition is $`1` from time $`3 / 4` on. -/
 theorem collaredSmoothTransitionUnit_eq_one_of_ge {t : ℝ} (ht : 3 / 4 ≤ t) :
     collaredSmoothTransitionUnit t = 1 := by
   rw [collaredSmoothTransitionUnit, unitInterval.smoothTransition_eq_one_iff]
   linarith
 
-/-- The collared smooth transition, read in `ℝ`, has derivative `0` below time `1 / 4`, where it is
-constant. -/
+/-- The collared smooth transition, read in $`\mathbb{R}`, has derivative $`0` below time $`1 / 4`,
+where it is constant. -/
 theorem deriv_coe_collaredSmoothTransitionUnit_eq_zero_of_lt {t : ℝ} (ht : t < 1 / 4) :
     deriv (fun s ↦ (collaredSmoothTransitionUnit s : ℝ)) t = 0 := by
   have h : (fun s ↦ (collaredSmoothTransitionUnit s : ℝ)) =ᶠ[nhds t] fun _ ↦ 0 :=
@@ -179,8 +187,8 @@ theorem deriv_coe_collaredSmoothTransitionUnit_eq_zero_of_lt {t : ℝ} (ht : t <
       rw [collaredSmoothTransitionUnit_eq_zero_of_le (le_of_lt hs), Set.Icc.coe_zero]
   rw [h.deriv_eq, deriv_const]
 
-/-- The collared smooth transition, read in `ℝ`, has derivative `0` above time `3 / 4`, where it is
-constant. -/
+/-- The collared smooth transition, read in $`\mathbb{R}`, has derivative $`0` above time $`3 / 4`,
+where it is constant. -/
 theorem deriv_coe_collaredSmoothTransitionUnit_eq_zero_of_gt {t : ℝ} (ht : 3 / 4 < t) :
     deriv (fun s ↦ (collaredSmoothTransitionUnit s : ℝ)) t = 0 := by
   have h : (fun s ↦ (collaredSmoothTransitionUnit s : ℝ)) =ᶠ[nhds t] fun _ ↦ 1 :=
@@ -189,34 +197,36 @@ theorem deriv_coe_collaredSmoothTransitionUnit_eq_zero_of_gt {t : ℝ} (ht : 3 /
       rw [collaredSmoothTransitionUnit_eq_one_of_ge (le_of_lt hs), Set.Icc.coe_one]
   rw [h.deriv_eq, deriv_const]
 
-/-- The derivative of the collared smooth transition, read in `ℝ`, is smooth. -/
+/-- The derivative of the collared smooth transition, read in $`\mathbb{R}`, is smooth. -/
 theorem contDiff_deriv_coe_collaredSmoothTransitionUnit :
     ContDiff ℝ ∞ (deriv fun s ↦ (collaredSmoothTransitionUnit s : ℝ)) :=
   (contDiff_infty_iff_deriv.1 contDiff_coe_collaredSmoothTransitionUnit).2
 
-/-- The collared smooth transition, restricted to the unit interval, as a `C^n` map of the unit
-interval: it is `0` up to time `1 / 4` and `1` from time `3 / 4` on. -/
+/-- The collared smooth transition, restricted to the unit interval, as a $`C^n` map of the unit
+interval: it is $`0` up to time $`1 / 4` and $`1` from time $`3 / 4` on. -/
 noncomputable def collaredSmoothTransitionMap (hn : n ≤ ∞) :
     C^n⟮𝓡∂ 1, unitInterval; 𝓡∂ 1, unitInterval⟯ :=
   ⟨fun t ↦ collaredSmoothTransitionUnit t,
     (contMDiff_collaredSmoothTransitionUnit hn).comp (contMDiff_subtypeVal_Icc (x := 0) (y := 1))⟩
 
-/-- The collared smooth transition map at `t` is `collaredSmoothTransitionUnit t`. -/
+/-- The collared smooth transition map at {lean}`t` is {lean}`collaredSmoothTransitionUnit t`. -/
 @[simp]
 theorem collaredSmoothTransitionMap_apply (hn : n ≤ ∞) (t : unitInterval) :
     collaredSmoothTransitionMap hn t = collaredSmoothTransitionUnit t :=
   (rfl)
 
-/-- The collared smooth transition map fixes `0`. -/
+/-- The collared smooth transition map fixes $`0`. -/
 theorem collaredSmoothTransitionMap_zero (hn : n ≤ ∞) : collaredSmoothTransitionMap hn 0 = 0 :=
   collaredSmoothTransitionUnit_eq_zero_of_le (by norm_num)
 
-/-- The collared smooth transition map fixes `1`. -/
+/-- The collared smooth transition map fixes $`1`. -/
 theorem collaredSmoothTransitionMap_one (hn : n ≤ ∞) : collaredSmoothTransitionMap hn 1 = 1 :=
   collaredSmoothTransitionUnit_eq_one_of_ge (by norm_num)
 
-/-- The first half of a stationary-time concatenation, `t ↦ collaredSmoothTransitionUnit (2 * t)`,
-as a `C^n` map of the unit interval: it is `0` up to time `1 / 8` and `1` from time `3 / 8` on. -/
+/-- The first half of a stationary-time concatenation,
+{lean}`fun t ↦ collaredSmoothTransitionUnit (2 * t)`, as a $`C^n` map of the unit interval: it is
+$`0` up to time $`1 / 8` and $`1` from time $`3 / 8` on.
+-/
 noncomputable def collaredFirstHalf (hn : n ≤ ∞) :
     C^n⟮𝓡∂ 1, unitInterval; 𝓡∂ 1, unitInterval⟯ :=
   ⟨fun t ↦ collaredSmoothTransitionUnit (2 * t),
@@ -225,8 +235,8 @@ noncomputable def collaredFirstHalf (hn : n ≤ ∞) :
         (contMDiff_subtypeVal_Icc (x := 0) (y := 1)))⟩
 
 /-- The second half of a stationary-time concatenation,
-`t ↦ collaredSmoothTransitionUnit (2 * t - 1)`, as a `C^n` map of the unit interval: it is `0` up to
-time `5 / 8` and `1` from time `7 / 8` on. -/
+{lean}`fun t ↦ collaredSmoothTransitionUnit (2 * t - 1)`, as a $`C^n` map of the unit interval: it
+is $`0` up to time $`5 / 8` and $`1` from time $`7 / 8` on. -/
 noncomputable def collaredSecondHalf (hn : n ≤ ∞) :
     C^n⟮𝓡∂ 1, unitInterval; 𝓡∂ 1, unitInterval⟯ :=
   ⟨fun t ↦ collaredSmoothTransitionUnit (2 * t - 1),
@@ -234,51 +244,51 @@ noncomputable def collaredSecondHalf (hn : n ≤ ∞) :
       (((contDiff_const.mul contDiff_id).sub contDiff_const).contMDiff.comp
         (contMDiff_subtypeVal_Icc (x := 0) (y := 1)))⟩
 
-/-- The first half time map at `t` is `collaredSmoothTransitionUnit (2 * t)`. -/
+/-- The first half time map at {lean}`t` is {lean}`collaredSmoothTransitionUnit (2 * t)`. -/
 @[simp]
 theorem collaredFirstHalf_apply (hn : n ≤ ∞) (t : unitInterval) :
     collaredFirstHalf hn t = collaredSmoothTransitionUnit (2 * t) :=
   (rfl)
 
-/-- The second half time map at `t` is `collaredSmoothTransitionUnit (2 * t - 1)`. -/
+/-- The second half time map at {lean}`t` is {lean}`collaredSmoothTransitionUnit (2 * t - 1)`. -/
 @[simp]
 theorem collaredSecondHalf_apply (hn : n ≤ ∞) (t : unitInterval) :
     collaredSecondHalf hn t = collaredSmoothTransitionUnit (2 * t - 1) :=
   (rfl)
 
-/-- The first half time map is `0` up to time `1 / 8`. -/
+/-- The first half time map is $`0` up to time $`1 / 8`. -/
 theorem collaredFirstHalf_eq_zero_of_le (hn : n ≤ ∞) {t : unitInterval} (ht : (t : ℝ) ≤ 1 / 8) :
     collaredFirstHalf hn t = 0 :=
   collaredSmoothTransitionUnit_eq_zero_of_le (by linarith)
 
-/-- The first half time map is `1` from time `3 / 8` on. -/
+/-- The first half time map is $`1` from time $`3 / 8` on. -/
 theorem collaredFirstHalf_eq_one_of_ge (hn : n ≤ ∞) {t : unitInterval} (ht : 3 / 8 ≤ (t : ℝ)) :
     collaredFirstHalf hn t = 1 :=
   collaredSmoothTransitionUnit_eq_one_of_ge (by linarith)
 
-/-- The second half time map is `0` up to time `5 / 8`. -/
+/-- The second half time map is $`0` up to time $`5 / 8`. -/
 theorem collaredSecondHalf_eq_zero_of_le (hn : n ≤ ∞) {t : unitInterval} (ht : (t : ℝ) ≤ 5 / 8) :
     collaredSecondHalf hn t = 0 :=
   collaredSmoothTransitionUnit_eq_zero_of_le (by linarith)
 
-/-- The second half time map is `1` from time `7 / 8` on. -/
+/-- The second half time map is $`1` from time $`7 / 8` on. -/
 theorem collaredSecondHalf_eq_one_of_ge (hn : n ≤ ∞) {t : unitInterval} (ht : 7 / 8 ≤ (t : ℝ)) :
     collaredSecondHalf hn t = 1 :=
   collaredSmoothTransitionUnit_eq_one_of_ge (by linarith)
 
-/-- The first half time map fixes `0`. -/
+/-- The first half time map fixes $`0`. -/
 theorem collaredFirstHalf_zero (hn : n ≤ ∞) : collaredFirstHalf hn 0 = 0 :=
   collaredFirstHalf_eq_zero_of_le hn (by norm_num)
 
-/-- The first half time map fixes `1`. -/
+/-- The first half time map fixes $`1`. -/
 theorem collaredFirstHalf_one (hn : n ≤ ∞) : collaredFirstHalf hn 1 = 1 :=
   collaredFirstHalf_eq_one_of_ge hn (by norm_num)
 
-/-- The second half time map fixes `0`. -/
+/-- The second half time map fixes $`0`. -/
 theorem collaredSecondHalf_zero (hn : n ≤ ∞) : collaredSecondHalf hn 0 = 0 :=
   collaredSecondHalf_eq_zero_of_le hn (by norm_num)
 
-/-- The second half time map fixes `1`. -/
+/-- The second half time map fixes $`1`. -/
 theorem collaredSecondHalf_one (hn : n ≤ ∞) : collaredSecondHalf hn 1 = 1 :=
   collaredSecondHalf_eq_one_of_ge hn (by norm_num)
 
@@ -286,25 +296,25 @@ section Eventually
 
 open Filter Topology
 
-/-- The first half time map is `0` on a neighborhood of `0`. -/
+/-- The first half time map is $`0` on a neighborhood of $`0`. -/
 theorem collaredFirstHalf_eventually_eq_zero (hn : n ≤ ∞) :
     ∀ᶠ t in 𝓝 (0 : unitInterval), collaredFirstHalf hn t = 0 :=
   (continuous_subtypeVal.tendsto' 0 0 rfl |>.eventually (eventually_le_nhds
     (by norm_num : (0 : ℝ) < 1 / 8))).mono fun _ ↦ collaredFirstHalf_eq_zero_of_le hn
 
-/-- The first half time map is `1` on a neighborhood of `1`. -/
+/-- The first half time map is $`1` on a neighborhood of $`1`. -/
 theorem collaredFirstHalf_eventually_eq_one (hn : n ≤ ∞) :
     ∀ᶠ t in 𝓝 (1 : unitInterval), collaredFirstHalf hn t = 1 :=
   (continuous_subtypeVal.tendsto' 1 1 rfl |>.eventually (eventually_ge_nhds
     (by norm_num : (3 / 8 : ℝ) < 1))).mono fun _ ↦ collaredFirstHalf_eq_one_of_ge hn
 
-/-- The second half time map is `0` on a neighborhood of `0`. -/
+/-- The second half time map is $`0` on a neighborhood of $`0`. -/
 theorem collaredSecondHalf_eventually_eq_zero (hn : n ≤ ∞) :
     ∀ᶠ t in 𝓝 (0 : unitInterval), collaredSecondHalf hn t = 0 :=
   (continuous_subtypeVal.tendsto' 0 0 rfl |>.eventually (eventually_le_nhds
     (by norm_num : (0 : ℝ) < 5 / 8))).mono fun _ ↦ collaredSecondHalf_eq_zero_of_le hn
 
-/-- The second half time map is `1` on a neighborhood of `1`. -/
+/-- The second half time map is $`1` on a neighborhood of $`1`. -/
 theorem collaredSecondHalf_eventually_eq_one (hn : n ≤ ∞) :
     ∀ᶠ t in 𝓝 (1 : unitInterval), collaredSecondHalf hn t = 1 :=
   (continuous_subtypeVal.tendsto' 1 1 rfl |>.eventually (eventually_ge_nhds
@@ -323,11 +333,11 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {G : Type*} [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
 
-/-- **Stationary-time gluing.** Two `C^n` maps `f g : M × [0, 1] → N` which agree at the seam,
-`f (x, 1) = g (x, 0)`, glue to a `C^n` map running through `f` reparametrized by
-`TauCeti.collaredFirstHalf` for `t ≤ 1 / 2` and through `g` reparametrized by
-`TauCeti.collaredSecondHalf` afterwards: near `t = 1 / 2` both pieces are stationary at the common
-value. -/
+/-- *Stationary-time gluing.* Two $`C^n` maps $`f g : M \times [0, 1] \to N` which agree at the
+seam, $`f(x, 1) = g(x, 0)`, glue to a $`C^n` map running through {lean}`f` reparametrized by
+{name}`TauCeti.collaredFirstHalf` for $`t \le 1 / 2` and through {lean}`g` reparametrized by
+{name}`TauCeti.collaredSecondHalf` afterwards: near $`t = 1 / 2` both pieces are stationary at the
+common value. -/
 theorem ContMDiff.glue_collaredHalves {f g : M × unitInterval → N}
     (hf : ContMDiff (I.prod (𝓡∂ 1)) J n f) (hg : ContMDiff (I.prod (𝓡∂ 1)) J n g)
     (hfg : ∀ x, f (x, 1) = g (x, 0)) (hn : n ≤ ∞) :
@@ -364,7 +374,7 @@ theorem extChartAt_Icc_apply (α x : Icc a b) :
   rw [extChartAt, Icc_chartedSpaceChartAt]
   split_ifs <;> rfl
 
-/-- Both preferred interval charts have the actual half-open coordinate target `[0,b-a)`. -/
+/-- Both preferred interval charts have the actual half-open coordinate target $`[0,b-a)`. -/
 theorem extChartAt_Icc_target (α : Icc a b) :
     (extChartAt (𝓡∂ 1) α).target =
       (fun z : EuclideanSpace ℝ (Fin 1) ↦ z 0) ⁻¹' Ico 0 (b - a) := by
@@ -375,15 +385,15 @@ theorem extChartAt_Icc_target (α : Icc a b) :
     modelWithCornersEuclideanHalfSpace_symm_apply, range_modelWithCornersEuclideanHalfSpace,
     max_lt_iff, hab', and_comm]
 
-/-- The source of the preferred interval chart at `α` is `[a, b)` when `α < b`, the left chart,
-and `(a, b]` otherwise, the right chart. -/
+/-- The source of the preferred interval chart at {lean}`α` is $`[a, b)` when $`\alpha < b`, the
+left chart, and $`(a, b]` otherwise, the right chart. -/
 theorem mem_extChartAt_Icc_source_iff (α x : Icc a b) :
     x ∈ (extChartAt (𝓡∂ 1) α).source ↔ if (α : ℝ) < b then (x : ℝ) < b else a < (x : ℝ) := by
   rw [extChartAt_source, Icc_chartedSpaceChartAt]
   split_ifs <;> simp [IccLeftChart, IccRightChart]
 
 /-- The source of a preferred interval chart is cut out by its coordinate: a point lies in it
-exactly when its coordinate is below the length `b - a` of the interval. -/
+exactly when its coordinate is below the length $`b - a` of the interval. -/
 theorem mem_extChartAt_Icc_source_iff_apply_zero_lt (α x : Icc a b) :
     x ∈ (extChartAt (𝓡∂ 1) α).source ↔ extChartAt (𝓡∂ 1) α x 0 < b - a := by
   rw [mem_extChartAt_Icc_source_iff, extChartAt_Icc_apply]
@@ -404,8 +414,9 @@ theorem subtypeVal_extChartAt_Icc_symm (α : Icc a b)
   · rw [IccLeftChart_symm_apply_of_le hsmall]
   · rw [IccRightChart_symm_apply_of_le hsmall]
 
-/-- The actual inverse interval chart has derivative `+eval₀` in the left chart and
-`-eval₀` in the right chart, including derivatives within the half-line at its endpoint. -/
+/-- The actual inverse interval chart has derivative $`+\operatorname{eval}_0` in the left chart and
+$`-\operatorname{eval}_0` in the right chart, including derivatives within the half-line at its
+endpoint. -/
 theorem hasFDerivWithinAt_subtypeVal_extChartAt_Icc_symm (α : Icc a b)
     {z : EuclideanSpace ℝ (Fin 1)} (hz : z ∈ (extChartAt (𝓡∂ 1) α).target) :
     HasFDerivWithinAt (fun w ↦ ((extChartAt (𝓡∂ 1) α).symm w : ℝ))
@@ -546,9 +557,9 @@ theorem isInvertible_mfderiv_subtypeVal_Icc (x : Icc a b) :
     ← subtypeValIccTangentEquiv_toContinuousLinearMap]
   exact ContinuousLinearMap.isInvertible_equiv
 
-/-- The unit tangent vector `1` of the interval at `x`, the image of the unit vector of `ℝ`, has
-the chart sign as its coordinate in the preferred chart at `x`: it is `+1` in the translation
-chart and `-1` in the reflection chart at the right endpoint. -/
+/-- The unit tangent vector $`1` of the interval at {lean}`x`, the image of the unit vector of
+$`\mathbb{R}`, has the chart sign as its coordinate in the preferred chart at {lean}`x`: it is $`+1`
+in the translation chart and $`-1` in the reflection chart at the right endpoint. -/
 theorem one_tangentSpace_Icc_apply (x : Icc a b) (i : Fin 1) :
     WithLp.ofLp (p := 2) (1 : TangentSpace (𝓡∂ 1) x) i = if (x : ℝ) < b then 1 else -1 := by
   rw [Subsingleton.elim i 0]
@@ -566,10 +577,10 @@ theorem one_tangentSpace_Icc_apply (x : Icc a b) (i : Fin 1) :
   · simp only [hx, ↓reduceIte, neg_one_mul] at h ⊢
     linarith
 
-/-- **The unit vector field of the interval is smooth.** The field `t ↦ 1` of unit tangent
-vectors, the images of the unit vector of `ℝ`, is a smooth section of the tangent bundle of the
-interval `[a, b]`, including at both endpoints. Its coordinate in a fixed preferred chart is the
-constant sign of that chart. -/
+/-- *The unit vector field of the interval is smooth.* The field $`t \mapsto 1` of unit tangent
+vectors, the images of the unit vector of $`\mathbb{R}`, is a smooth section of the tangent bundle
+of the interval $`[a, b]`, including at both endpoints. Its coordinate in a fixed preferred chart is
+the constant sign of that chart. -/
 theorem contMDiff_one_tangentSpace_Icc {n : WithTop ℕ∞} :
     ContMDiff (𝓡∂ 1) (𝓡∂ 1).tangent n
       (fun x : Icc a b ↦ (⟨x, 1⟩ : TangentBundle (𝓡∂ 1) (Icc a b))) := by
@@ -592,9 +603,10 @@ theorem contMDiff_one_tangentSpace_Icc {n : WithTop ℕ∞} :
   rw [one_tangentSpace_Icc_apply, WithLp.ofLp_toLp]
   split_ifs <;> norm_num
 
-/-- If `f : ℝ → F` has derivative `L` within `[a, b]` at a point `x` of the interval, then the
-derivative of its restriction to the interval is `L` applied to the actual interval inclusion
-derivative, including at both endpoints, where only the one-sided derivative of `f` is used. -/
+/-- If $`f : \mathbb{R} \to F` has derivative {lean}`L` within $`[a, b]` at a point {lean}`x` of the
+interval, then the derivative of its restriction to the interval is {lean}`L` applied to the actual
+interval inclusion derivative, including at both endpoints, where only the one-sided derivative of
+{lean}`f` is used. -/
 theorem _root_.HasFDerivWithinAt.mfderiv_comp_subtypeVal_Icc_apply
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f : ℝ → F} {L : ℝ →L[ℝ] F}
     {x : Icc a b} (hf : HasFDerivWithinAt f L (Icc a b) x) (w : TangentSpace (𝓡∂ 1) x) :
@@ -618,8 +630,9 @@ theorem _root_.HasFDerivWithinAt.mfderiv_comp_subtypeVal_Icc_apply
   rw [he]
   rfl
 
-/-- The derivative of a function of the interval coordinate, with derivative `g'` at `x`, sends
-the unit tangent vector `1` of `[a, b]` to `g'`, including at both endpoints. -/
+/-- The derivative of a function of the interval coordinate, with derivative {lean}`g'` at
+{lean}`x`, sends the unit tangent vector $`1` of $`[a, b]` to {lean}`g'`, including at both
+endpoints. -/
 theorem _root_.HasDerivAt.mvfderiv_comp_subtypeVal_Icc_one {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {g : ℝ → F} {g' : F} {x : Icc a b} (hg : HasDerivAt g g' x) :
     mvfderiv (𝓡∂ 1) (g ∘ Subtype.val) x 1 = g' := by
@@ -630,9 +643,9 @@ theorem _root_.HasDerivAt.mvfderiv_comp_subtypeVal_Icc_one {F : Type*} [NormedAd
   -- to `1 • g'`.
   exact one_smul ℝ g'
 
-/-- The preferred chart of `[a, b]` at `α` sends the unit tangent vector `1` at any point `x` to
-the sign of the chart times the unit vector: `+1` for the translation chart and `-1` for the
-reflection chart at the right end. -/
+/-- The preferred chart of $`[a, b]` at {lean}`α` sends the unit tangent vector $`1` at any point
+{lean}`x` to the sign of the chart times the unit vector: $`+1` for the translation chart and $`-1`
+for the reflection chart at the right end. -/
 theorem mvfderiv_extChartAt_Icc_one (α x : Icc a b) :
     mvfderiv (𝓡∂ 1) (extChartAt (𝓡∂ 1) α) x 1 =
       (if (α : ℝ) < b then (1 : ℝ) else -1) • EuclideanSpace.single (0 : Fin 1) (1 : ℝ) := by
@@ -654,33 +667,33 @@ theorem mvfderiv_extChartAt_Icc_one (α x : Icc a b) :
   · simpa using ((hasDerivAt_id (x : ℝ)).const_sub b).smul_const e
 
 open Fact.Manifold in
-/-- The preferred chart of `[a, b]` at its bottom endpoint sends it to `0`. -/
+/-- The preferred chart of $`[a, b]` at its bottom endpoint sends it to $`0`. -/
 theorem extChartAt_Icc_bot : extChartAt (𝓡∂ 1) (⊥ : Icc a b) ⊥ = 0 := by
   rw [extChartAt, Icc_chartedSpaceChartAt_of_le_top (by simpa using hab.out)]
   exact IccLeftChart_extend_bot
 
 open Fact.Manifold in
-/-- The preferred chart of `[a, b]` at its top endpoint sends it to `0`. -/
+/-- The preferred chart of $`[a, b]` at its top endpoint sends it to $`0`. -/
 theorem extChartAt_Icc_top : extChartAt (𝓡∂ 1) (⊤ : Icc a b) ⊤ = 0 := by
   rw [extChartAt, Icc_chartedSpaceChartAt_of_top_le (by simp)]
   exact IccRightChart_extend_top
 
-/-- The projection of the real line onto `[a, b]` is differentiable at every interior point. -/
+/-- The projection of the real line onto $`[a, b]` is differentiable at every interior point. -/
 theorem mdifferentiableAt_projIcc {t : ℝ} (ht : t ∈ Ioo a b) :
     MDifferentiableAt 𝓘(ℝ) (𝓡∂ 1) (projIcc a b hab.out.le) t :=
   ((contMDiffOn_projIcc (n := 1) t (Ioo_subset_Icc_self ht)).contMDiffAt
     (Icc_mem_nhds ht.1 ht.2)).mdifferentiableAt one_ne_zero
 
-/-- At an interior point, the projection of the real line onto `[a, b]` sends the unit vector of
-`ℝ` to the unit vector `1` of the tangent space of the interval. -/
+/-- At an interior point, the projection of the real line onto $`[a, b]` sends the unit vector of
+$`\mathbb{R}` to the unit vector $`1` of the tangent space of the interval. -/
 theorem mfderiv_projIcc_one {t : ℝ} (ht : t ∈ Ioo a b) :
     mfderiv 𝓘(ℝ) (𝓡∂ 1) (projIcc a b hab.out.le) t 1 = 1 := by
   rw [← mfderivWithin_of_mem_nhds (Icc_mem_nhds ht.1 ht.2)]
   exact mfderivWithin_projIcc_one (Ioo_subset_Icc_self ht)
 
-/-- At an interior time, the derivative of the map `(s, t) ↦ (γ s, t)` from the plane to the
-product `M × [a, b]` is the product of the derivatives of `γ` and of the projection of the real
-line onto the interval. -/
+/-- At an interior time, the derivative of the map $`(s, t) \mapsto (\gamma s, t)` from the plane to
+the product $`M \times [a, b]` is the product of the derivatives of {lean}`γ` and of the projection
+of the real line onto the interval. -/
 theorem hasMFDerivAt_prodMk_projIcc {γ : ℝ → M} {s t : ℝ} (hγ : MDifferentiableAt 𝓘(ℝ) I γ s)
     (ht : t ∈ Ioo a b) :
     HasMFDerivAt 𝓘(ℝ, ℝ × ℝ) (I.prod (𝓡∂ 1)) (fun p ↦ (γ p.1, projIcc a b hab.out.le p.2))
@@ -693,8 +706,8 @@ end TauCeti
 
 namespace unitInterval
 
-/-- The derivative of the rescaling `s ↦ s t` of `[0, 1]` sends the unit tangent vector to `t`
-times the unit tangent vector. -/
+/-- The derivative of the rescaling $`s \mapsto s t` of $`[0, 1]` sends the unit tangent vector to
+{lean}`t` times the unit tangent vector. -/
 theorem mfderiv_mul_const_one (s t : unitInterval) :
     mfderiv (𝓡∂ 1) (𝓡∂ 1) (fun s' : unitInterval ↦ s' * t) s 1 =
       (t : ℝ) • (1 : TangentSpace (𝓡∂ 1) (s * t)) := by

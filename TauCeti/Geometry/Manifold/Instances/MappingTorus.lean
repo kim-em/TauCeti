@@ -13,106 +13,126 @@ public import TauCeti.Geometry.Manifold.Quotient.Descent
 public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 public import TauCeti.Topology.MappingTorus.Basic
 import TauCeti.Topology.MappingTorus.LocalProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth mapping torus of a diffeomorphism
 
-For a `C^n` diffeomorphism `φ : M ≃ₘ^n⟮I, I⟯ M` of a manifold, the mapping torus
-`Y_φ = (ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` is the orbit space of the action of
-`Multiplicative ℤ` on `ℝ × M` by `k • (t, x) = (t + k, φ ^ (-k) x)`. This action is free and
-properly discontinuous, because it translates the real coordinate, and it acts by the `C^n` maps
-built from the iterates of `φ`. So when `M` is a locally compact Hausdorff `C^n` manifold,
-`MulAction.instIsManifoldQuotient` makes `Y_φ` a Hausdorff `C^n` manifold modelled on
-`𝓘(ℝ).prod I` and the orbit projection is a `C^n` local diffeomorphism; `Y_φ` is second countable
-when `M` is. No compactness of `M` is needed.
+For a $`C^n` diffeomorphism $`\varphi` from $`M` to itself (with model $`I`) of a manifold, the
+mapping torus $`Y_{\varphi} = (\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` is the
+orbit space of the action of {lean}`Multiplicative ℤ` on $`\mathbb{R} \times M` by
+$`k \cdot (t, x) = (t + k, \varphi^{-k} x)`. This action is free and properly discontinuous, because
+it translates the real coordinate, and it acts by the $`C^n` maps built from the iterates of
+$`\varphi`. So when $`M` is a locally compact Hausdorff $`C^n` manifold,
+{name}`MulAction.instIsManifoldQuotient` makes $`Y_{\varphi}` a Hausdorff $`C^n` manifold modelled
+on $`\mathcal{I}(\mathbb{R}) \times I` and the orbit projection is a $`C^n` local diffeomorphism;
+$`Y_{\varphi}` is second countable when $`M` is. No compactness of $`M` is needed.
 
-So that `ℝ × M` does not acquire a `φ`-dependent action of `Multiplicative ℤ`, the action lives on
-the type synonym `TauCeti.SmoothMappingTorus.Cover φ` of `ℝ × M`, which carries the topology and
-the manifold structure of `ℝ × M`; `TauCeti.SmoothMappingTorus.Cover.ofProd φ` identifies the two.
+So that $`\mathbb{R} \times M` does not acquire a $`\varphi`-dependent action of
+{lean}`Multiplicative ℤ`, the action lives on the type synonym
+{forward_lean}`TauCeti.SmoothMappingTorus.Cover φ` of $`\mathbb{R} \times M`, which carries the
+topology and the manifold structure of $`\mathbb{R} \times M`;
+{forward_lean}`TauCeti.SmoothMappingTorus.Cover.ofProd φ` identifies the two.
 
-The class `TauCeti.SmoothMappingTorus.mk φ t x` of `(t, x)` satisfies `[t + 1, x] = [t, φ x]`, so
-flowing the real coordinate for time one from the fibre at height `t` returns to that fibre by `φ`.
-The projection `TauCeti.SmoothMappingTorus.proj φ : Y_φ → UnitAddCircle` sends `[t, x]` to the class
-of `t`. It is `C^n`, and for each real `t` the map `x ↦ [t, x]` is an injective `C^n` map of `M`
-onto the fibre over the class of `t`. Two choices of the lift `t` differ by an integer `k`, and the
-corresponding inclusions differ by `φ ^ k`.
+The class {forward_lean}`TauCeti.SmoothMappingTorus.mk φ t x` of $`(t, x)` satisfies
+$`[t + 1, x] = [t, \varphi x]`, so flowing the real coordinate for time one from the fibre at height
+$`t` returns to that fibre by $`\varphi`. The projection
+{forward_lean}`(TauCeti.SmoothMappingTorus.proj φ : TauCeti.SmoothMappingTorus φ → UnitAddCircle)`
+sends $`[t, x]` to the class of $`t`. It is $`C^n`, and for each real $`t` the map
+$`x \mapsto [t, x]` is an injective $`C^n` map of $`M` onto the fibre over the class of $`t`. Two
+choices of the lift $`t` differ by an integer $`k`, and the corresponding inclusions differ by
+$`\varphi^k`.
 
-Translating the real coordinate, `[t, x] ↦ [t + s, x]`, is the suspension flow
-`TauCeti.SmoothMappingTorus.flow φ`, a complete flow on `Y_φ` that is jointly `C^n` in time and
-space when `M` is a locally compact Hausdorff `C^n` manifold. It covers the rotation of the
-circle, and its time-one map returns the fibre at height `t` to itself by `φ`. So its closed orbits
-are those through the periodic points of `φ`, and the orbit through a point of least period `d`
-has least period `d`.
+Translating the real coordinate, $`[t, x] \mapsto [t + s, x]`, is the suspension flow
+{forward_lean}`TauCeti.SmoothMappingTorus.flow φ`, a complete flow on $`Y_{\varphi}` that is jointly
+$`C^n` in time and space when $`M` is a locally compact Hausdorff $`C^n` manifold. It covers the
+rotation of the circle, and its time-one map returns the fibre at height $`t` to itself by
+$`\varphi`. So its closed orbits are those through the periodic points of $`\varphi`, and the orbit
+through a point of least period $`d` has least period $`d`.
 
-Tau Ceti's topological mapping torus `TauCeti.MappingTorus` of a homeomorphism `ψ` identifies
-`(ψ x, t + 1)` with `(x, t)`. The smooth mapping torus of `φ` is homeomorphic to the topological
-mapping torus of `φ⁻¹` (`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`), compatibly with the
-projections to the circle, so the topological results for `TauCeti.MappingTorus` apply to `Y_φ`;
-for instance, `Y_φ` is path-connected when `M` is
-(`TauCeti.SmoothMappingTorus.instPathConnectedSpace`).
+Tau Ceti's topological mapping torus {name}`TauCeti.MappingTorus` of a homeomorphism $`\psi`
+identifies $`(\psi x, t + 1)` with $`(x, t)`. The smooth mapping torus of $`\varphi` is homeomorphic
+to the topological mapping torus of $`\varphi^{-1}`
+({forward}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`), compatibly with the projections to
+the circle, so the topological results for {name}`TauCeti.MappingTorus` apply to $`Y_{\varphi}`; for
+instance, $`Y_{\varphi}` is path-connected when $`M` is
+({forward}`TauCeti.SmoothMappingTorus.instPathConnectedSpace`).
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.Cover φ`: the product `ℝ × M`, with the action of
-  `Multiplicative ℤ` by `k • (t, x) = (t + k, φ ^ (-k) x)`.
-* `TauCeti.SmoothMappingTorus φ`: the orbit space of this action, the smooth mapping torus.
-* `TauCeti.SmoothMappingTorus.mk φ t x`: the class of `(t, x)`.
-* `TauCeti.SmoothMappingTorus.proj φ`: the projection to the circle `UnitAddCircle`.
-* `TauCeti.SmoothMappingTorus.flow φ`: the suspension flow `[t, x] ↦ [t + s, x]`.
-* `TauCeti.SmoothMappingTorus.flowDiffeomorph φ s`: its time-`s` map, as a diffeomorphism.
-* `TauCeti.SmoothMappingTorus.homeomorphMappingTorus φ`: the homeomorphism with the topological
-  mapping torus of `φ⁻¹`.
+* {forward_lean}`TauCeti.SmoothMappingTorus.Cover φ`: the product $`\mathbb{R} \times M`, with the
+  action of {lean}`Multiplicative ℤ` by $`k \cdot (t, x) = (t + k, \varphi^{-k} x)`.
+* {forward_lean}`TauCeti.SmoothMappingTorus φ`: the orbit space of this action, the smooth mapping
+  torus.
+* {forward_lean}`TauCeti.SmoothMappingTorus.mk φ t x`: the class of $`(t, x)`.
+* {forward_lean}`TauCeti.SmoothMappingTorus.proj φ`: the projection to the circle
+  {name}`UnitAddCircle`.
+* {forward_lean}`TauCeti.SmoothMappingTorus.flow φ`: the suspension flow
+  $`[t, x] \mapsto [t + s, x]`.
+* {forward_lean}`TauCeti.SmoothMappingTorus.flowDiffeomorph φ s`: its time-$`s` map, as a
+  diffeomorphism.
+* {forward_lean}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus φ`: the homeomorphism with the
+  topological mapping torus of $`\varphi^{-1}`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.Cover.instProperlyDiscontinuousSMul`,
-  `TauCeti.SmoothMappingTorus.Cover.instIsCancelSMul`,
-  `TauCeti.SmoothMappingTorus.Cover.instContMDiffConstSMul`: the action is properly
-  discontinuous, free and by `C^n` maps, so `SmoothMappingTorus φ` is a `C^n` manifold.
-* `TauCeti.SmoothMappingTorus.isLocalDiffeomorph_uncurry_mk`: the quotient map `ℝ × M → Y_φ` is a
-  `C^n` local diffeomorphism.
-* `TauCeti.SmoothMappingTorus.mk_eq_mk_iff`, `TauCeti.SmoothMappingTorus.mk_add_intCast`: when two
-  points of `ℝ × M` have the same class.
-* `TauCeti.SmoothMappingTorus.uncurry_mk_image_Icc_prod_univ`: every point is the class of a point
-  of `[0, 1] × M`, so the mapping torus of a diffeomorphism of a compact manifold is compact.
-* `TauCeti.SmoothMappingTorus.contMDiff_proj`, `TauCeti.SmoothMappingTorus.range_mk`: the
-  projection is `C^n`, and its fibres are the images of the fibre inclusions. It is continuous
-  with no smoothness hypotheses (`TauCeti.SmoothMappingTorus.continuous_proj`).
-* `TauCeti.SmoothMappingTorus.isClosedEmbedding_mk`: each fibre inclusion `x ↦ [t, x]` is a closed
-  embedding onto the fibre over the class of `t`.
-* `TauCeti.SmoothMappingTorus.tendsto_of_tendsto_mk`: convergence of `[t, γ σ]` to `[s, x]`, with
-  `x` fixed by `φ`, is convergence of `γ σ` to `x`.
-* `TauCeti.SmoothMappingTorus.homotopic_fiberInclusion_comp`: the inclusion of the fibre at
-  height zero (`TauCeti.SmoothMappingTorus.fiberInclusion`) is homotopic to its composite with `φ`.
-* `TauCeti.SmoothMappingTorus.flow_one_mk`: the time-one map of the suspension flow is `φ` on
-  each fibre.
-* `TauCeti.SmoothMappingTorus.isFixedPt_flow_mk_iff`: `[t, x]` is fixed by the time-`s` map
-  exactly when `s` is an integer `k` and `x` is a fixed point of `φ ^ k`.
-* `TauCeti.SmoothMappingTorus.isFixedPt_flow_mk_iff_mem_zmultiples`: the periods of the orbit
-  through `[t, x]` are the integer multiples of the minimal period of `x` under `φ`.
-* `TauCeti.SmoothMappingTorus.mk_eq_mk_iff_sub_mem_zmultiples`: `[t, x] = [s, x]` exactly when
-  `t - s` is a multiple of the least period of `x`.
-* `TauCeti.SmoothMappingTorus.contMDiff_uncurry_flow`: the suspension flow is jointly `C^n`.
-* `TauCeti.SmoothMappingTorus.mfderiv_mk_apply`,
-  `TauCeti.SmoothMappingTorus.mfderiv_proj_mfderiv_uncurry_mk`: the differential of a fibre
-  inclusion, and of the projection, in the coordinates `(t, x)`.
-* `TauCeti.SmoothMappingTorus.injective_mfderiv_mk`: the differential of a fibre inclusion is
-  injective.
-* `TauCeti.SmoothMappingTorus.range_mfderiv_mk`: the tangent space of the fibre through `[t, x]`
-  is the kernel of the differential of the projection.
-* `TauCeti.SmoothMappingTorus.mfderiv_mk_add_intCast`: the seam identity
-  `d(ι_(t + k)) = d(ι_t) ∘ dφ^k` for the differentials of the fibre inclusions `ι_t : x ↦ [t, x]`.
-  At a fixed point `x` of `φ`, where `[t + 1, x] = [t, x]`
-  (`TauCeti.SmoothMappingTorus.mk_add_one_eq_mk_iff`), it reads `d(ι_(t + 1))_x = d(ι_t)_x ∘ dφ_x`
-  (`TauCeti.SmoothMappingTorus.mfderiv_mk_add_one_of_apply_eq`).
-* `TauCeti.SmoothMappingTorus.mfderiv_mk_add_one_mfderiv_symm`: the seam identity
-  `d(ι_(t + 1))_(φ⁻¹ x) ∘ dφ⁻¹_x = d(ι_t)_x`.
+* {forward}`TauCeti.SmoothMappingTorus.Cover.instProperlyDiscontinuousSMul`,
+  {forward}`TauCeti.SmoothMappingTorus.Cover.instIsCancelSMul`,
+  {forward}`TauCeti.SmoothMappingTorus.Cover.instContMDiffConstSMul`: the action is properly
+  discontinuous, free and by $`C^n` maps, so {forward_lean (ns := TauCeti)}`SmoothMappingTorus φ`
+  is a $`C^n` manifold.
+* {forward}`TauCeti.SmoothMappingTorus.isLocalDiffeomorph_uncurry_mk`: the quotient map
+  $`\mathbb{R} \times M \to Y_{\varphi}` is a $`C^n` local diffeomorphism.
+* {forward}`TauCeti.SmoothMappingTorus.mk_eq_mk_iff`,
+  {forward}`TauCeti.SmoothMappingTorus.mk_add_intCast`: when two points of $`\mathbb{R} \times M`
+  have the same class.
+* {forward}`TauCeti.SmoothMappingTorus.uncurry_mk_image_Icc_prod_univ`: every point is the class of
+  a point of $`[0, 1] \times M`, so the mapping torus of a diffeomorphism of a compact manifold is
+  compact.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_proj`,
+  {forward}`TauCeti.SmoothMappingTorus.range_mk`: the projection is $`C^n`, and its fibres are the
+  images of the fibre inclusions. It is continuous with no smoothness hypotheses
+  ({forward}`TauCeti.SmoothMappingTorus.continuous_proj`).
+* {forward}`TauCeti.SmoothMappingTorus.isClosedEmbedding_mk`: each fibre inclusion
+  $`x \mapsto [t, x]` is a closed embedding onto the fibre over the class of $`t`.
+* {forward}`TauCeti.SmoothMappingTorus.tendsto_of_tendsto_mk`: convergence of $`[t, \gamma \sigma]`
+  to $`[s, x]`, with $`x` fixed by $`\varphi`, is convergence of $`\gamma \sigma` to $`x`.
+* {forward}`TauCeti.SmoothMappingTorus.homotopic_fiberInclusion_comp`: the inclusion of the fibre at
+  height zero ({forward}`TauCeti.SmoothMappingTorus.fiberInclusion`) is homotopic to its composite
+  with $`\varphi`.
+* {forward}`TauCeti.SmoothMappingTorus.flow_one_mk`: the time-one map of the suspension flow is
+  $`\varphi` on each fibre.
+* {forward}`TauCeti.SmoothMappingTorus.isFixedPt_flow_mk_iff`: $`[t, x]` is fixed by the time-$`s`
+  map exactly when $`s` is an integer $`k` and $`x` is a fixed point of $`\varphi^k`.
+* {forward}`TauCeti.SmoothMappingTorus.isFixedPt_flow_mk_iff_mem_zmultiples`: the periods of the
+  orbit through $`[t, x]` are the integer multiples of the minimal period of $`x` under $`\varphi`.
+* {forward}`TauCeti.SmoothMappingTorus.mk_eq_mk_iff_sub_mem_zmultiples`: $`[t, x] = [s, x]` exactly
+  when $`t - s` is a multiple of the least period of $`x`.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_uncurry_flow`: the suspension flow is jointly
+  $`C^n`.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_mk_apply`,
+  {forward}`TauCeti.SmoothMappingTorus.mfderiv_proj_mfderiv_uncurry_mk`: the differential of a fibre
+  inclusion, and of the projection, in the coordinates $`(t, x)`.
+* {forward}`TauCeti.SmoothMappingTorus.injective_mfderiv_mk`: the differential of a fibre inclusion
+  is injective.
+* {forward}`TauCeti.SmoothMappingTorus.range_mfderiv_mk`: the tangent space of the fibre through
+  $`[t, x]` is the kernel of the differential of the projection.
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_mk_add_intCast`: the seam identity
+  $`d(\iota_{t + k}) = d(\iota_t) \circ d\varphi^k` for the differentials of the fibre inclusions
+  $`\iota_t : x \mapsto [t, x]`. At a fixed point $`x` of $`\varphi`, where $`[t + 1, x] = [t, x]`
+  ({forward}`TauCeti.SmoothMappingTorus.mk_add_one_eq_mk_iff`), it reads
+  $`d(\iota_{t + 1})_x = d(\iota_t)_x \circ d\varphi_x`
+  ({forward}`TauCeti.SmoothMappingTorus.mfderiv_mk_add_one_of_apply_eq`).
+* {forward}`TauCeti.SmoothMappingTorus.mfderiv_mk_add_one_mfderiv_symm`: the seam identity
+  $`d(\iota_{t + 1})_{\varphi^{-1} x} \circ d\varphi^{-1}_x = d(\iota_t)_x`.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 21 (quotients by discrete group actions).
-* Allen Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 2.2 (mapping
+* Allen Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 2.2 (mapping
   tori).
 -/
 
@@ -128,8 +148,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [Top
 
 namespace SmoothMappingTorus
 
-/-- The infinite cyclic cover `ℝ × M` of the mapping torus of `φ`: a type synonym of `ℝ × M`
-carrying the action of `Multiplicative ℤ` by `k • (t, x) = (t + k, φ ^ (-k) x)`. -/
+/-- The infinite cyclic cover $`\mathbb{R} \times M` of the mapping torus of $`\varphi`: a type
+synonym of $`\mathbb{R} \times M` carrying the action of {lean}`Multiplicative ℤ` by
+$`k \cdot (t, x) = (t + k, \varphi^{-k} x)`. -/
 @[expose] def Cover (_φ : M ≃ₘ^n⟮I, I⟯ M) : Type _ := ℝ × M
 
 namespace Cover
@@ -152,80 +173,84 @@ instance : ChartedSpace (ModelProd ℝ H) (Cover φ) :=
 instance {m : ℕ∞ω} [IsManifold I m M] : IsManifold (𝓘(ℝ).prod I) m (Cover φ) :=
   inferInstanceAs (IsManifold (𝓘(ℝ).prod I) m (ℝ × M))
 
-/-- The identification of `ℝ × M` with the cover of the mapping torus of `φ`. -/
+/-- The identification of $`\mathbb{R} \times M` with the cover of the mapping torus of {lean}`φ`.
+-/
 def ofProd : ℝ × M ≃ Cover φ := Equiv.refl _
 
-/-- The identification `ofProd φ` is the identity of `ℝ × M`, of which `Cover φ` is a type
-synonym. -/
+/-- The identification {lean}`ofProd φ` is the identity of $`\mathbb{R} \times M`, of which
+{lean}`Cover φ` is a type synonym. -/
 theorem ofProd_apply (p : ℝ × M) : ofProd φ p = p := (rfl)
 
 /- `Cover φ` carries the topology and the manifold structure of `ℝ × M`, and `ofProd φ` is the
 identity of `ℝ × M`, so its regularity is that of the identity map. -/
 
-/-- The identification of `ℝ × M` with the cover is continuous. -/
+/-- The identification of $`\mathbb{R} \times M` with the cover is continuous. -/
 theorem continuous_ofProd : Continuous (ofProd φ) := continuous_id
 
-/-- The identification of the cover with `ℝ × M` is continuous. -/
+/-- The identification of the cover with $`\mathbb{R} \times M` is continuous. -/
 theorem continuous_ofProd_symm : Continuous (ofProd φ).symm := continuous_id
 
-/-- The identification of `ℝ × M` with the cover is `C^m` for every `m`. -/
+/-- The identification of $`\mathbb{R} \times M` with the cover is $`C^m` for every {lean}`m`. -/
 theorem contMDiff_ofProd (m : ℕ∞ω) :
     ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) m (ofProd φ) :=
   contMDiff_id
 
-/-- The identification of the cover with `ℝ × M` is `C^m` for every `m`. -/
+/-- The identification of the cover with $`\mathbb{R} \times M` is $`C^m` for every {lean}`m`. -/
 theorem contMDiff_ofProd_symm (m : ℕ∞ω) :
     ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) m (ofProd φ).symm :=
   contMDiff_id
 
-/-- The identification of `ℝ × M` with the cover, as a `C^m` diffeomorphism for every `m`. -/
+/-- The identification of $`\mathbb{R} \times M` with the cover, as a $`C^m` diffeomorphism for
+every {lean}`m`. -/
 def ofProdDiffeomorph (m : ℕ∞ω) : (ℝ × M) ≃ₘ^m⟮𝓘(ℝ).prod I, 𝓘(ℝ).prod I⟯ Cover φ where
   toEquiv := ofProd φ
   contMDiff_toFun := contMDiff_ofProd φ m
   contMDiff_invFun := contMDiff_ofProd_symm φ m
 
-/-- The diffeomorphism `ofProdDiffeomorph φ m` is the identification `ofProd φ`. -/
+/-- The diffeomorphism {lean}`ofProdDiffeomorph φ m` is the identification {lean}`ofProd φ`. -/
 @[simp]
 theorem coe_ofProdDiffeomorph (m : ℕ∞ω) : ⇑(ofProdDiffeomorph φ m) = ofProd φ := (rfl)
 
-/-- The inverse of the diffeomorphism `ofProdDiffeomorph φ m` is the identification
-`(ofProd φ).symm`. -/
+/-- The inverse of the diffeomorphism {lean}`ofProdDiffeomorph φ m` is the identification
+{lean}`(ofProd φ).symm`. -/
 @[simp]
 theorem coe_ofProdDiffeomorph_symm (m : ℕ∞ω) :
     ⇑(ofProdDiffeomorph φ m).symm = (ofProd φ).symm := (rfl)
 
-/-- The identification of `ℝ × M` with the cover is a local diffeomorphism. -/
+/-- The identification of $`\mathbb{R} \times M` with the cover is a local diffeomorphism. -/
 theorem isLocalDiffeomorph_ofProd (m : ℕ∞ω) :
     IsLocalDiffeomorph (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) m (ofProd φ) :=
   (ofProdDiffeomorph φ m).isLocalDiffeomorph
 
-/-- The identification of the cover with `ℝ × M` is a local diffeomorphism. -/
+/-- The identification of the cover with $`\mathbb{R} \times M` is a local diffeomorphism. -/
 theorem isLocalDiffeomorph_ofProd_symm (m : ℕ∞ω) :
     IsLocalDiffeomorph (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) m (ofProd φ).symm :=
   (ofProdDiffeomorph φ m).symm.isLocalDiffeomorph
 
-/-! ### The action of `Multiplicative ℤ` -/
+/-! ### The action of {lean}`Multiplicative ℤ` -/
 
 instance : SMul (Multiplicative ℤ) (Cover φ) where
   smul k z := ofProd φ (((ofProd φ).symm z).1 + k.toAdd, (φ ^ (-k.toAdd)) ((ofProd φ).symm z).2)
 
-/-- The integer `k` acts on the cover by `(t, x) ↦ (t + k, φ ^ (-k) x)`. -/
+/-- The integer {lean}`k` acts on the cover by $`(t, x) \mapsto (t + k, \varphi^{-k} x)`. -/
 theorem smul_def (k : Multiplicative ℤ) (z : Cover φ) :
     k • z = ofProd φ (((ofProd φ).symm z).1 + k.toAdd,
       (φ ^ (-k.toAdd)) ((ofProd φ).symm z).2) := (rfl)
 
-/-- The integer `k` acts on the cover by `(t, x) ↦ (t + k, φ ^ (-k) x)`, read in `ℝ × M`. -/
+/-- The integer {lean}`k` acts on the cover by $`(t, x) \mapsto (t + k, \varphi^{-k} x)`, read in
+$`\mathbb{R} \times M`. -/
 @[simp]
 theorem ofProd_symm_smul (k : Multiplicative ℤ) (z : Cover φ) :
     (ofProd φ).symm (k • z) = (((ofProd φ).symm z).1 + k.toAdd,
       (φ ^ (-k.toAdd)) ((ofProd φ).symm z).2) := (rfl)
 
-/-- The integer `k` acts on the cover by `(t, x) ↦ (t + k, φ ^ (-k) x)`, read in `ℝ × M`. -/
+/-- The integer {lean}`k` acts on the cover by $`(t, x) \mapsto (t + k, \varphi^{-k} x)`, read in
+$`\mathbb{R} \times M`. -/
 @[simp]
 theorem smul_ofProd (k : Multiplicative ℤ) (t : ℝ) (x : M) :
     k • ofProd φ (t, x) = ofProd φ (t + k.toAdd, (φ ^ (-k.toAdd)) x) := (rfl)
 
-/-- `Multiplicative ℤ` acts on the cover by `k • (t, x) = (t + k, φ ^ (-k) x)`. -/
+/-- {lean}`Multiplicative ℤ` acts on the cover by $`k \cdot (t, x) = (t + k, \varphi^{-k} x)`. -/
 instance : MulAction (Multiplicative ℤ) (Cover φ) where
   one_smul z := by simp [smul_def]
   mul_smul j k z := by
@@ -242,7 +267,7 @@ instance : ContinuousConstSMul (Multiplicative ℤ) (Cover φ) where
       ((((continuous_ofProd_symm φ).fst).add continuous_const).prodMk
         ((φ ^ (-k.toAdd)).continuous.comp (continuous_ofProd_symm φ).snd))
 
-/-- The action is by `C^n` maps. -/
+/-- The action is by $`C^n` maps. -/
 instance instContMDiffConstSMul :
     ContMDiffConstSMul (𝓘(ℝ).prod I) n (Multiplicative ℤ) (Cover φ) where
   contMDiff_const_smul k := by
@@ -282,10 +307,10 @@ end Cover
 
 end SmoothMappingTorus
 
-/-- The smooth mapping torus `(ℝ × M) / ((t, x) ∼ (t + 1, φ⁻¹ x))` of a `C^n` diffeomorphism `φ`:
-the orbit space of the action of `Multiplicative ℤ` on `ℝ × M` by
-`k • (t, x) = (t + k, φ ^ (-k) x)`. It is a `C^n` manifold modelled on `𝓘(ℝ).prod I` when `M` is
-a locally compact Hausdorff `C^n` manifold. -/
+/-- The smooth mapping torus $`(\mathbb{R} \times M) / ((t, x) \sim (t + 1, \varphi^{-1} x))` of a
+$`C^n` diffeomorphism {lean}`φ`: the orbit space of the action of {lean}`Multiplicative ℤ` on
+$`\mathbb{R} \times M` by $`k \cdot (t, x) = (t + k, \varphi^{-k} x)`. It is a $`C^n` manifold
+modelled on {lean}`𝓘(ℝ).prod I` when {lean}`M` is a locally compact Hausdorff $`C^n` manifold. -/
 abbrev SmoothMappingTorus (φ : M ≃ₘ^n⟮I, I⟯ M) : Type _ :=
   MulAction.orbitRel.Quotient (Multiplicative ℤ) (SmoothMappingTorus.Cover φ)
 
@@ -299,32 +324,33 @@ variable (φ : M ≃ₘ^n⟮I, I⟯ M)
 instance [SecondCountableTopology M] : SecondCountableTopology (SmoothMappingTorus φ) :=
   ContinuousConstSMul.secondCountableTopology
 
-/-- The class `[t, x]` of `(t, x) ∈ ℝ × M` in the mapping torus. For fixed `t`, `mk φ t` is the
-inclusion of `M` as the fibre over the class of `t` in the circle. -/
+/-- The class $`[t, x]` of $`(t, x) \in \mathbb{R} \times M` in the mapping torus. For fixed
+{lean}`t`, {lean}`mk φ t` is the inclusion of {lean}`M` as the fibre over the class of {lean}`t` in
+the circle. -/
 def mk (t : ℝ) (x : M) : SmoothMappingTorus φ :=
   Quotient.mk _ (ofProd φ (t, x))
 
-/-- The class `[t, x]` is the orbit of `(t, x)`, read in the cover. -/
+/-- The class $`[t, x]` is the orbit of $`(t, x)`, read in the cover. -/
 theorem mk_def (t : ℝ) (x : M) : mk φ t x = Quotient.mk _ (ofProd φ (t, x)) := (rfl)
 
-/-- Every point of the mapping torus is the class of a point of `ℝ × M`. -/
+/-- Every point of the mapping torus is the class of a point of $`\mathbb{R} \times M`. -/
 theorem uncurry_mk_surjective : Function.Surjective (Function.uncurry (mk φ)) := fun z ↦ by
   obtain ⟨w, rfl⟩ := Quotient.mk_surjective z
   obtain ⟨⟨t, x⟩, rfl⟩ := (ofProd φ).surjective w
   exact ⟨(t, x), rfl⟩
 
-/-- The quotient map `ℝ × M → SmoothMappingTorus φ` is continuous. -/
+/-- The quotient map {lean}`ℝ × M → SmoothMappingTorus φ` is continuous. -/
 theorem continuous_uncurry_mk : Continuous (Function.uncurry (mk φ)) :=
   continuous_quot_mk.comp (continuous_ofProd φ)
 
-/-- The mapping torus of a diffeomorphism of a `σ`-compact manifold is `σ`-compact: it is the
-continuous image of `ℝ × M`. -/
+/-- The mapping torus of a diffeomorphism of a $`\sigma`-compact manifold is $`\sigma`-compact: it
+is the continuous image of $`\mathbb{R} \times M`. -/
 instance [SigmaCompactSpace M] : SigmaCompactSpace (SmoothMappingTorus φ) := by
   rw [← isSigmaCompact_univ_iff, ← (uncurry_mk_surjective φ).range_eq]
   exact isSigmaCompact_range (continuous_uncurry_mk φ)
 
-/-- Two points of `ℝ × M` have the same class in the mapping torus exactly when they differ by
-the action of an integer. -/
+/-- Two points of $`\mathbb{R} \times M` have the same class in the mapping torus exactly when they
+differ by the action of an integer. -/
 theorem mk_eq_mk_iff {t s : ℝ} {x y : M} :
     mk φ t x = mk φ s y ↔ ∃ k : ℤ, t = s + k ∧ x = (φ ^ (-k)) y := by
   rw [mk, mk, Quotient.eq, MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
@@ -336,35 +362,36 @@ theorem mk_eq_mk_iff {t s : ℝ} {x y : M} :
   · rintro ⟨k, rfl, rfl⟩
     exact ⟨Multiplicative.ofAdd k, by simp⟩
 
-/-- Moving the real coordinate by an integer `k` changes the fibre coordinate by `φ ^ k`. -/
+/-- Moving the real coordinate by an integer {lean}`k` changes the fibre coordinate by $`\varphi^k`.
+-/
 @[simp]
 theorem mk_add_intCast (t : ℝ) (k : ℤ) (x : M) : mk φ (t + k) x = mk φ t ((φ ^ k) x) :=
   (mk_eq_mk_iff φ).2 ⟨k, rfl, by simp⟩
 
-/-- Moving the real coordinate by a natural number `j` changes the fibre coordinate by the iterate
-`φ^[j]`. -/
+/-- Moving the real coordinate by a natural number {lean}`j` changes the fibre coordinate by the
+iterate $`\varphi^j`. -/
 @[simp]
 theorem mk_add_natCast (t : ℝ) (j : ℕ) (y : M) : mk φ (t + j) y = mk φ t ((⇑φ)^[j] y) := by
   have h := mk_add_intCast φ t j y
   rwa [Int.cast_natCast, zpow_natCast, Diffeomorph.coe_pow] at h
 
-/-- Moving the real coordinate once around the circle changes the fibre coordinate by `φ`. -/
+/-- Moving the real coordinate once around the circle changes the fibre coordinate by {lean}`φ`. -/
 @[simp]
 theorem mk_add_one (t : ℝ) (x : M) : mk φ (t + 1) x = mk φ t (φ x) := by
   simpa using mk_add_intCast φ t 1 x
 
-/-- The inclusion `x ↦ [t, x]` of the fibre at height `t` is injective. -/
+/-- The inclusion $`x \mapsto [t, x]` of the fibre at height {lean}`t` is injective. -/
 theorem mk_injective (t : ℝ) : Function.Injective (mk φ t) := fun x y h ↦ by
   obtain ⟨k, hk, rfl⟩ := (mk_eq_mk_iff φ).1 h
   obtain rfl : k = 0 := by exact_mod_cast (add_eq_left.mp hk.symm)
   simp
 
-/-- Going once around the circle returns `[t, x]` to itself exactly when `x` is a fixed point of
-`φ`. -/
+/-- Going once around the circle returns $`[t, x]` to itself exactly when {lean}`x` is a fixed point
+of {lean}`φ`. -/
 theorem mk_add_one_eq_mk_iff (t : ℝ) (x : M) : mk φ (t + 1) x = mk φ t x ↔ φ x = x := by
   rw [mk_add_one, (mk_injective φ t).eq_iff]
 
-/-- Every point of the mapping torus is the class of a point of `[0, 1] × M`: shift the real
+/-- Every point of the mapping torus is the class of a point of $`[0, 1] \times M`: shift the real
 coordinate by its integer part. -/
 theorem uncurry_mk_image_Icc_prod_univ :
     Function.uncurry (mk φ) '' (Icc (0 : ℝ) 1 ×ˢ univ) = univ := by
@@ -383,7 +410,7 @@ section Manifold
 
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M]
 
-/-- The quotient map `ℝ × M → SmoothMappingTorus φ` is a `C^n` local diffeomorphism. -/
+/-- The quotient map {lean}`ℝ × M → SmoothMappingTorus φ` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_uncurry_mk :
     IsLocalDiffeomorph (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) n (Function.uncurry (mk φ)) := by
   -- By definition, `mk φ` is the orbit projection after the identification `ofProd φ`.
@@ -396,12 +423,12 @@ theorem isLocalDiffeomorph_uncurry_mk :
     isLocalDiffeomorph_quotientMk
   exact (isLocalDiffeomorph_ofProd φ n p).comp _ _ (hq _)
 
-/-- The quotient map `ℝ × M → SmoothMappingTorus φ` is `C^n`. -/
+/-- The quotient map {lean}`ℝ × M → SmoothMappingTorus φ` is $`C^n`. -/
 theorem contMDiff_uncurry_mk :
     ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) n (Function.uncurry (mk φ)) :=
   (isLocalDiffeomorph_uncurry_mk φ).contMDiff
 
-/-- The inclusion `x ↦ [t, x]` of the fibre at height `t` is `C^n`. -/
+/-- The inclusion $`x \mapsto [t, x]` of the fibre at height {lean}`t` is $`C^n`. -/
 theorem contMDiff_mk (t : ℝ) : ContMDiff I (𝓘(ℝ).prod I) n (mk φ t) :=
   (contMDiff_uncurry_mk φ).comp (contMDiff_const.prodMk contMDiff_id)
 
@@ -409,18 +436,19 @@ end Manifold
 
 /-! ### The projection to the circle -/
 
-/-- The projection `[t, x] ↦ [t]` of the mapping torus to the circle `UnitAddCircle`. -/
+/-- The projection $`[t, x] \mapsto [t]` of the mapping torus to the circle {name}`UnitAddCircle`.
+-/
 def proj : SmoothMappingTorus φ → UnitAddCircle :=
   MulAction.orbitRelQuotientLift (fun z ↦ (((ofProd φ).symm z).1 : UnitAddCircle))
     fun k z ↦ by simp
 
-/-- The projection sends `[t, x]` to the class of `t`. -/
+/-- The projection sends $`[t, x]` to the class of {lean}`t`. -/
 @[simp]
 theorem proj_mk (t : ℝ) (x : M) : proj φ (mk φ t x) = t :=
   MulAction.orbitRelQuotientLift_mk _
 
-/-- In the coordinates `(t, x)`, the projection `[t, x] ↦ [t]` is the first projection followed by
-the quotient map `ℝ → ℝ / ℤ`. -/
+/-- In the coordinates $`(t, x)`, the projection $`[t, x] \mapsto [t]` is the first projection
+followed by the quotient map $`\mathbb{R} \to \mathbb{R} / \mathbb{Z}`. -/
 theorem proj_comp_uncurry_mk :
     proj φ ∘ Function.uncurry (mk φ) = ((↑) : ℝ → UnitAddCircle) ∘ Prod.fst :=
   funext fun p ↦ proj_mk φ p.1 p.2
@@ -432,8 +460,8 @@ theorem proj_surjective [Nonempty M] : Function.Surjective (proj φ) := by
   obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective θ
   exact ⟨mk φ t (Classical.arbitrary M), proj_mk φ _ _⟩
 
-/-- The fibre of the projection over the class of `t` is the image of the inclusion
-`x ↦ [t, x]`. -/
+/-- The fibre of the projection over the class of {lean}`t` is the image of the inclusion
+$`x \mapsto [t, x]`. -/
 theorem range_mk (t : ℝ) : range (mk φ t) = proj φ ⁻¹' {(t : UnitAddCircle)} := by
   refine Subset.antisymm (range_subset_iff.2 fun x ↦ proj_mk φ t x) fun z hz ↦ ?_
   obtain ⟨⟨s, y⟩, rfl⟩ := uncurry_mk_surjective φ z
@@ -444,7 +472,7 @@ theorem range_mk (t : ℝ) : range (mk φ t) = proj φ ⁻¹' {(t : UnitAddCircl
   rw [Function.uncurry_apply_pair, ht, mk_add_intCast]
   simp
 
-/-- The projection of the mapping torus to the circle is `C^n`. -/
+/-- The projection of the mapping torus to the circle is $`C^n`. -/
 theorem contMDiff_proj [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] :
     ContMDiff (𝓘(ℝ).prod I) 𝓘(ℝ) n (proj φ) :=
   (contMDiff_orbitRelQuotientLift_iff le_rfl).2
@@ -452,22 +480,23 @@ theorem contMDiff_proj [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] :
 
 /-! ### The suspension flow -/
 
-/-- The time-`s` map `[t, x] ↦ [t + s, x]` of the suspension flow, before it is bundled as a
-flow. -/
+/-- The time-{lean}`s` map $`[t, x] \mapsto [t + s, x]` of the suspension flow, before it is bundled
+as a flow. -/
 private def translate (s : ℝ) : SmoothMappingTorus φ → SmoothMappingTorus φ :=
   MulAction.orbitRelQuotientLift
     (fun z ↦ mk φ (((ofProd φ).symm z).1 + s) ((ofProd φ).symm z).2) fun k z ↦ by
       rw [ofProd_symm_smul, add_right_comm, mk_add_intCast]
       simp
 
-/-- The time-`s` map sends `[t, x]` to `[t + s, x]`. -/
+/-- The time-{lean}`s` map sends $`[t, x]` to $`[t + s, x]`. -/
 private theorem translate_mk (s t : ℝ) (x : M) : translate φ s (mk φ t x) = mk φ (t + s) x := by
   rw [translate, mk, MulAction.orbitRelQuotientLift_mk, Equiv.symm_apply_apply]
 
-/-- The suspension flow of `φ` on its mapping torus: the time-`s` map translates the real
-coordinate, `[t, x] ↦ [t + s, x]` (`TauCeti.SmoothMappingTorus.flow_mk`). It covers the rotation
-of the circle by `s` (`TauCeti.SmoothMappingTorus.proj_flow`), and its time-one map returns each
-fibre to itself by `φ` (`TauCeti.SmoothMappingTorus.flow_one_mk`). -/
+/-- The suspension flow of {lean}`φ` on its mapping torus: the time-$`s` map translates the real
+coordinate, $`[t, x] \mapsto [t + s, x]` ({forward}`TauCeti.SmoothMappingTorus.flow_mk`). It covers
+the rotation of the circle by $`s` ({forward}`TauCeti.SmoothMappingTorus.proj_flow`), and its
+time-one map returns each fibre to itself by {lean}`φ`
+({forward}`TauCeti.SmoothMappingTorus.flow_one_mk`). -/
 def flow : Flow ℝ (SmoothMappingTorus φ) where
   toFun := translate φ
   cont' := by
@@ -486,29 +515,29 @@ def flow : Flow ℝ (SmoothMappingTorus φ) where
     obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective φ z
     simp only [Function.uncurry_apply_pair, translate_mk, add_zero]
 
-/-- The suspension flow translates the real coordinate: `[t, x] ↦ [t + s, x]`. -/
+/-- The suspension flow translates the real coordinate: $`[t, x] \mapsto [t + s, x]`. -/
 @[simp]
 theorem flow_mk (s t : ℝ) (x : M) : flow φ s (mk φ t x) = mk φ (t + s) x :=
   translate_mk φ s t x
 
-/-- The suspension flow covers the rotation of the circle: it moves the projection by `s`. -/
+/-- The suspension flow covers the rotation of the circle: it moves the projection by {lean}`s`. -/
 @[simp]
 theorem proj_flow (s : ℝ) (z : SmoothMappingTorus φ) : proj φ (flow φ s z) = proj φ z + s := by
   obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective φ z
   simp
 
-/-- In the coordinates `(t, x)`, the suspension flow lifts to the translation
-`(t, x) ↦ (t + s, x)` of `ℝ × M`. -/
+/-- In the coordinates $`(t, x)`, the suspension flow lifts to the translation
+$`(t, x) \mapsto (t + s, x)` of $`\mathbb{R} \times M`. -/
 theorem flow_comp_uncurry_mk (s : ℝ) :
     flow φ s ∘ Function.uncurry (mk φ) = Function.uncurry (mk φ) ∘ Prod.map (· + s) id :=
   funext fun p ↦ flow_mk φ s p.1 p.2
 
-/-- The suspension flow covers the rotation of the circle by `s`. -/
+/-- The suspension flow covers the rotation of the circle by {lean}`s`. -/
 theorem proj_comp_flow (s : ℝ) : proj φ ∘ flow φ s = (· + (s : UnitAddCircle)) ∘ proj φ :=
   funext fun z ↦ proj_flow φ s z
 
-/-- No point of the mapping torus is a rest point of the suspension flow: the time-`1 / 2` map
-moves the projection to the base circle by `1 / 2`. -/
+/-- No point of the mapping torus is a rest point of the suspension flow: the time-$`1 / 2` map
+moves the projection to the base circle by $`1 / 2`. -/
 theorem exists_flow_ne {φ : M ≃ₘ^n⟮I, I⟯ M} (z : SmoothMappingTorus φ) : ∃ s, flow φ s z ≠ z := by
   refine ⟨1 / 2, fun h ↦ ?_⟩
   have hproj := congrArg (proj φ) h
@@ -519,19 +548,19 @@ theorem exists_flow_ne {φ : M ≃ₘ^n⟮I, I⟯ M} (z : SmoothMappingTorus φ)
   have h2' : 2 * k = 1 := by exact_mod_cast h2
   omega
 
-/-- The time-`k` map of the suspension flow, for an integer `k`, returns each fibre to itself
-by `φ ^ k`. -/
+/-- The time-{lean}`k` map of the suspension flow, for an integer {lean}`k`, returns each fibre to
+itself by $`\varphi^k`. -/
 theorem flow_intCast_mk (k : ℤ) (t : ℝ) (x : M) : flow φ k (mk φ t x) = mk φ t ((φ ^ k) x) := by
   simp
 
-/-- The time-one map of the suspension flow returns each fibre to itself by `φ`: it is the first
-return map of the flow to the fibre at height `t`. -/
+/-- The time-one map of the suspension flow returns each fibre to itself by {lean}`φ`: it is the
+first return map of the flow to the fibre at height {lean}`t`. -/
 theorem flow_one_mk (t : ℝ) (x : M) : flow φ 1 (mk φ t x) = mk φ t (φ x) := by
   simp
 
-/-- A point `[t, x]` is fixed by the time-`s` map of the suspension flow exactly when `s` is an
-integer `k` and `x` is a fixed point of `φ ^ k`. So the closed orbits of the flow are those
-through the periodic points of `φ`, with integer periods. -/
+/-- A point $`[t, x]` is fixed by the time-{lean}`s` map of the suspension flow exactly when
+{lean}`s` is an integer $`k` and {lean}`x` is a fixed point of $`\varphi^k`. So the closed orbits of
+the flow are those through the periodic points of {lean}`φ`, with integer periods. -/
 theorem isFixedPt_flow_mk_iff {s t : ℝ} {x : M} :
     Function.IsFixedPt (flow φ s) (mk φ t x) ↔
       ∃ k : ℤ, s = k ∧ Function.IsFixedPt (φ ^ k) x := by
@@ -541,9 +570,10 @@ theorem isFixedPt_flow_mk_iff {s t : ℝ} {x : M} :
   exact ⟨fun h ↦ by rw [← h, Diffeomorph.apply_symm_apply, h],
     fun h ↦ by rw [← h, Diffeomorph.symm_apply_apply, h]⟩
 
-/-- The periods of the orbit of the suspension flow through `[t, x]` are the integer multiples of
-the minimal period of `x` under `φ`. So the orbit through a periodic point of least period `d` is
-closed with least period `d`, and the orbit through a point that is not periodic is not closed. -/
+/-- The periods of the orbit of the suspension flow through $`[t, x]` are the integer multiples of
+the minimal period of {lean}`x` under {lean}`φ`. So the orbit through a periodic point of least
+period $`d` is closed with least period $`d`, and the orbit through a point that is not periodic is
+not closed. -/
 theorem isFixedPt_flow_mk_iff_mem_zmultiples {s t : ℝ} {x : M} :
     Function.IsFixedPt (flow φ s) (mk φ t x) ↔
       s ∈ AddSubgroup.zmultiples (Function.minimalPeriod φ x : ℝ) := by
@@ -556,16 +586,16 @@ theorem isFixedPt_flow_mk_iff_mem_zmultiples {s t : ℝ} {x : M} :
   · rintro ⟨m, rfl⟩
     exact ⟨m * Function.minimalPeriod φ x, by push_cast; ring, (h _).2 (dvd_mul_left _ _)⟩
 
-/-- Two points `[t, x]` and `[s, x]` of the mapping torus with the same fibre coordinate agree
-exactly when `t - s` is an integer multiple of the least period of `x` under `φ`. -/
+/-- Two points $`[t, x]` and $`[s, x]` of the mapping torus with the same fibre coordinate agree
+exactly when $`t - s` is an integer multiple of the least period of {lean}`x` under {lean}`φ`. -/
 theorem mk_eq_mk_iff_sub_mem_zmultiples {t s : ℝ} {x : M} :
     mk φ t x = mk φ s x ↔ t - s ∈ AddSubgroup.zmultiples (Function.minimalPeriod φ x : ℝ) := by
   rw [← isFixedPt_flow_mk_iff_mem_zmultiples (t := s), Function.IsFixedPt, flow_mk,
     add_sub_cancel, eq_comm]
 
-/-- Some point `[s, x]` equals `[t, y]` exactly when `y = (φ ^ k) x` for an integer `k`: the orbit
-of the suspension flow through `[0, x]` meets the fibre at height `t` in the points
-`[t, (φ ^ k) x]`. -/
+/-- Some point $`[s, x]` equals $`[t, y]` exactly when $`y = (\varphi^k) x` for an integer $`k`: the
+orbit of the suspension flow through $`[0, x]` meets the fibre at height {lean}`t` in the points
+$`[t, (\varphi^k) x]`. -/
 theorem exists_mk_eq_mk_iff {t : ℝ} {x y : M} :
     (∃ s : ℝ, mk φ s x = mk φ t y) ↔ ∃ k : ℤ, (φ ^ k) x = y := by
   simp_rw [eq_comm (a := mk φ _ x), mk_eq_mk_iff]
@@ -575,8 +605,8 @@ theorem exists_mk_eq_mk_iff {t : ℝ} {x y : M} :
   · rintro ⟨k, rfl⟩
     exact ⟨t + k, -k, by push_cast; ring, by simp⟩
 
-/-- If `x` is a periodic point of `φ` with period `d`, then `t ↦ [t, x]` is periodic with
-period `d`. -/
+/-- If {lean}`x` is a periodic point of {lean}`φ` with period {lean}`d`, then $`t \mapsto [t, x]` is
+periodic with period {lean}`d`. -/
 theorem periodic_mk {φ : M ≃ₘ^n⟮I, I⟯ M} {d : ℕ} {x : M} (h : Function.IsPeriodicPt φ d x) :
     Function.Periodic (fun t ↦ mk φ t x) d := fun t ↦ by
   obtain ⟨c, hc⟩ := h.minimalPeriod_dvd
@@ -587,7 +617,7 @@ section Manifold
 
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M]
 
-/-- The suspension flow is jointly `C^n` in time and space. -/
+/-- The suspension flow is jointly $`C^n` in time and space. -/
 theorem contMDiff_uncurry_flow :
     ContMDiff (𝓘(ℝ).prod (𝓘(ℝ).prod I)) (𝓘(ℝ).prod I) n (Function.uncurry (flow φ)) := by
   -- Precomposed with the quotient map `ℝ × M → Y_φ` in the second factor, the flow is
@@ -603,28 +633,29 @@ theorem contMDiff_uncurry_flow :
     (((contMDiff_fst.comp contMDiff_snd).add contMDiff_fst).prodMk
       (contMDiff_snd.comp contMDiff_snd))
 
-/-- Each time-`s` map of the suspension flow is `C^n`. -/
+/-- Each time-{lean}`s` map of the suspension flow is $`C^n`. -/
 theorem contMDiff_flow (s : ℝ) : ContMDiff (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) n (flow φ s) :=
   (contMDiff_uncurry_flow φ).curry_right
 
-/-- The time-`s` map of the suspension flow, as a `C^n` diffeomorphism of the mapping torus with
-inverse the time-`(-s)` map. -/
+/-- The time-{lean}`s` map of the suspension flow, as a $`C^n` diffeomorphism of the mapping torus
+with inverse the time-$`(-s)` map. -/
 def flowDiffeomorph (s : ℝ) :
     SmoothMappingTorus φ ≃ₘ^n⟮𝓘(ℝ).prod I, 𝓘(ℝ).prod I⟯ SmoothMappingTorus φ :=
   (flow φ).toDiffeomorph (contMDiff_flow φ) s
 
-/-- The diffeomorphism `flowDiffeomorph φ s` is the time-`s` map of the suspension flow. -/
+/-- The diffeomorphism {lean}`flowDiffeomorph φ s` is the time-{lean}`s` map of the suspension flow.
+-/
 @[simp]
 theorem coe_flowDiffeomorph (s : ℝ) : ⇑(flowDiffeomorph φ s) = flow φ s :=
   Flow.coe_toDiffeomorph _ s
 
-/-- The inverse of the time-`s` map of the suspension flow is its time-`(-s)` map. -/
+/-- The inverse of the time-{lean}`s` map of the suspension flow is its time-$`(-s)` map. -/
 @[simp]
 theorem flowDiffeomorph_symm (s : ℝ) : (flowDiffeomorph φ s).symm = flowDiffeomorph φ (-s) :=
   Flow.toDiffeomorph_symm _ s
 
-/-- Composing the time-`s` and time-`r` maps of the suspension flow gives its time-`(r + s)`
-map. -/
+/-- Composing the time-{lean}`s` and time-{lean}`r` maps of the suspension flow gives its
+time-$`(r + s)` map. -/
 @[simp]
 theorem flowDiffeomorph_trans (s r : ℝ) :
     (flowDiffeomorph φ s).trans (flowDiffeomorph φ r) = flowDiffeomorph φ (r + s) :=
@@ -634,8 +665,8 @@ end Manifold
 
 /-! ### Comparison with the topological mapping torus -/
 
-/-- The smooth mapping torus of `φ` is homeomorphic to Tau Ceti's topological mapping torus
-`TauCeti.MappingTorus` of `φ⁻¹`, by `[t, x] ↦ [x, t]`. -/
+/-- The smooth mapping torus of {lean}`φ` is homeomorphic to Tau Ceti's topological mapping torus
+{name}`TauCeti.MappingTorus` of $`\varphi^{-1}`, by $`[t, x] \mapsto [x, t]`. -/
 def homeomorphMappingTorus : SmoothMappingTorus φ ≃ₜ MappingTorus φ.toHomeomorph.symm where
   toFun := MulAction.orbitRelQuotientLift
     (fun z ↦ MappingTorus.mk _ ((ofProd φ).symm z).2 ((ofProd φ).symm z).1) fun k z ↦ by
@@ -656,14 +687,14 @@ def homeomorphMappingTorus : SmoothMappingTorus φ ≃ₜ MappingTorus φ.toHome
   continuous_invFun := MappingTorus.continuous_lift _ _ <|
     (continuous_uncurry_mk φ).comp continuous_swap
 
-/-- The homeomorphism with the topological mapping torus sends `[t, x]` to `[x, t]`. -/
+/-- The homeomorphism with the topological mapping torus sends $`[t, x]` to $`[x, t]`. -/
 @[simp]
 theorem homeomorphMappingTorus_mk (t : ℝ) (x : M) :
     homeomorphMappingTorus φ (mk φ t x) = MappingTorus.mk _ x t :=
   MulAction.orbitRelQuotientLift_mk _
 
-/-- The inverse of the homeomorphism with the topological mapping torus sends `[x, t]` to
-`[t, x]`. -/
+/-- The inverse of the homeomorphism with the topological mapping torus sends $`[x, t]` to
+$`[t, x]`. -/
 @[simp]
 theorem homeomorphMappingTorus_symm_mk (x : M) (t : ℝ) :
     (homeomorphMappingTorus φ).symm (MappingTorus.mk _ x t) = mk φ t x :=
@@ -690,7 +721,7 @@ theorem continuous_proj : Continuous (proj φ) := by
   exact (MappingTorus.continuous_proj _).comp (homeomorphMappingTorus φ).continuous
 
 /-- The fibre inclusion at height zero is a topological embedding: through the homeomorphism with
-the topological mapping torus, it is the inclusion of the fibre over `0`. -/
+the topological mapping torus, it is the inclusion of the fibre over $`0`. -/
 private theorem isEmbedding_mk_zero : IsEmbedding (mk φ 0) := by
   have h : mk φ 0 = (homeomorphMappingTorus φ).symm ∘ MappingTorus.incl φ.toHomeomorph.symm :=
     funext fun x ↦ by
@@ -699,8 +730,8 @@ private theorem isEmbedding_mk_zero : IsEmbedding (mk φ 0) := by
   exact (homeomorphMappingTorus φ).symm.isEmbedding.comp
     (MappingTorus.isEmbedding_incl φ.toHomeomorph.symm)
 
-/-- For each real `t`, the fibre inclusion `x ↦ [t, x]` is a closed embedding of `M` onto the
-fibre over the class of `t`. -/
+/-- For each real {lean}`t`, the fibre inclusion $`x \mapsto [t, x]` is a closed embedding of
+{lean}`M` onto the fibre over the class of {lean}`t`. -/
 theorem isClosedEmbedding_mk (t : ℝ) : IsClosedEmbedding (mk φ t) := by
   refine ⟨?_, ?_⟩
   · -- The fibre inclusion at height `t` is the one at height `0` followed by the time-`t` map.
@@ -711,15 +742,15 @@ theorem isClosedEmbedding_mk (t : ℝ) : IsClosedEmbedding (mk φ t) := by
   · rw [range_mk]
     exact isClosed_singleton.preimage (continuous_proj φ)
 
-/-- The inclusion `y ↦ [0, y]` of the fibre at height zero, as a continuous map. -/
+/-- The inclusion $`y \mapsto [0, y]` of the fibre at height zero, as a continuous map. -/
 def fiberInclusion : C(M, SmoothMappingTorus φ) :=
   ⟨mk φ 0, (isClosedEmbedding_mk φ 0).continuous⟩
 
 variable {φ}
 
-/-- If the points `[t, γ σ]` of the fibre over the class of `t` converge to a point `[s, x]` with
-`x` fixed by `φ`, then `γ σ` converges to `x`: the limit lies in the closed fibre, at the point
-`[t, (φ ^ k) x] = [t, x]`. -/
+/-- If the points $`[t, \gamma \sigma]` of the fibre over the class of {lean}`t` converge to a point
+$`[s, x]` with {lean}`x` fixed by {lean}`φ`, then $`\gamma \sigma` converges to {lean}`x`: the limit
+lies in the closed fibre, at the point $`[t, (\varphi^k) x] = [t, x]`. -/
 theorem tendsto_of_tendsto_mk {α : Type*} {l : Filter α} [l.NeBot] {γ : α → M} {t s : ℝ} {x : M}
     (hx : Function.IsFixedPt φ x) (h : Tendsto (fun σ ↦ mk φ t (γ σ)) l (𝓝 (mk φ s x))) :
     Tendsto γ l (𝓝 x) := by
@@ -735,8 +766,9 @@ theorem tendsto_of_tendsto_mk {α : Type*} {l : Filter α} [l.NeBot] {γ : α �
 @[simp]
 theorem fiberInclusion_apply (y : M) : fiberInclusion φ y = mk φ 0 y := (rfl)
 
-/-- Through the homeomorphism with the topological mapping torus of `φ⁻¹`, the inclusion of the
-fibre is the fibre inclusion `TauCeti.MappingTorus.incl` of the topological mapping torus. -/
+/-- Through the homeomorphism with the topological mapping torus of $`\varphi^{-1}`, the inclusion
+of the fibre is the fibre inclusion {name}`TauCeti.MappingTorus.incl` of the topological mapping
+torus. -/
 theorem homeomorphMappingTorus_comp_fiberInclusion :
     (⟨homeomorphMappingTorus φ, (homeomorphMappingTorus φ).continuous⟩ :
       C(SmoothMappingTorus φ, MappingTorus φ.toHomeomorph.symm)).comp (fiberInclusion φ) =
@@ -744,7 +776,7 @@ theorem homeomorphMappingTorus_comp_fiberInclusion :
   ContinuousMap.ext fun y ↦ by simp [homeomorphMappingTorus_mk]
 
 /-- The inclusion of the fibre is homotopic to its composite with the monodromy, through
-`(s, y) ↦ [s, y]`, since `[1, y] = [0, φ y]`. -/
+$`(s, y) \mapsto [s, y]`, since $`[1, y] = [0, \varphi y]`. -/
 theorem homotopic_fiberInclusion_comp :
     (fiberInclusion φ).Homotopic ((fiberInclusion φ).comp ⟨φ, φ.continuous⟩) :=
   ⟨{ toFun := fun z ↦ mk φ z.1 z.2
@@ -753,7 +785,8 @@ theorem homotopic_fiberInclusion_comp :
      map_zero_left := fun y ↦ by simp
      map_one_left := fun y ↦ by simpa using mk_add_one φ 0 y }⟩
 
-/-- Every point is a fixed point of the seam `φ⁻¹` of the mapping torus of the identity of `M`. -/
+/-- Every point is a fixed point of the seam $`\varphi^{-1}` of the mapping torus of the identity of
+{lean}`M`. -/
 theorem isFixedPt_refl_symm (x : M) :
     Function.IsFixedPt (Diffeomorph.refl I M ∞).toHomeomorph.symm x := by
   rw [Diffeomorph.coe_toHomeomorph_symm, Diffeomorph.symm_refl, Diffeomorph.coe_refl]
@@ -769,8 +802,8 @@ section
 
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I n M] (φ : M ≃ₘ^n⟮I, I⟯ M)
 
-/-- The differential of the inclusion `x ↦ [t, x]` of a fibre is the differential of
-`(t, x) ↦ [t, x]` on the tangent vectors `(0, v)`. -/
+/-- The differential of the inclusion $`x \mapsto [t, x]` of a fibre is the differential of
+$`(t, x) \mapsto [t, x]` on the tangent vectors $`(0, v)`. -/
 theorem mfderiv_mk_apply (hn : n ≠ 0) (t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ t) x v =
       mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (Function.uncurry (mk φ)) (t, x)
@@ -786,8 +819,9 @@ theorem mfderiv_mk_apply (hn : n ≠ 0) (t : ℝ) (x : M) (v : TangentSpace I x)
   -- `(0, v)`.
   exact h
 
-/-- The differential of the fibre inclusion `x ↦ [t, x]` is injective: it is `v ↦ (0, v)` followed
-by the invertible differential of the quotient map `(t, x) ↦ [t, x]`. -/
+/-- The differential of the fibre inclusion $`x \mapsto [t, x]` is injective: it is
+$`v \mapsto (0, v)` followed by the invertible differential of the quotient map
+$`(t, x) \mapsto [t, x]`. -/
 theorem injective_mfderiv_mk (hn : n ≠ 0) (t : ℝ) (x : M) :
     Function.Injective (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x) := by
   intro v w hvw
@@ -795,8 +829,8 @@ theorem injective_mfderiv_mk (hn : n ≠ 0) (t : ℝ) (x : M) :
   exact congrArg Prod.snd ((Manifold.tangentSpaceProdEquiv (t, x)).symm.injective
     (((isLocalDiffeomorph_uncurry_mk φ).isInvertible_mfderiv hn (t, x)).injective hvw))
 
-/-- The seam identity `[t + k, x] = [t, φ^k x]` for the differentials of the fibre inclusions:
-`d(ι_(t + k))_x = d(ι_t)_(φ^k x) ∘ dφ^k_x`. -/
+/-- The seam identity $`[t + k, x] = [t, \varphi^k x]` for the differentials of the fibre
+inclusions: $`d(\iota_{t + k})_x = d(\iota_t)_{\varphi^k x} \circ d\varphi^k_x`. -/
 @[simp]
 theorem mfderiv_mk_add_intCast (hn : n ≠ 0) (t : ℝ) (k : ℤ) (x : M) (v : TangentSpace I x) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ (t + k)) x v =
@@ -806,8 +840,8 @@ theorem mfderiv_mk_add_intCast (hn : n ≠ 0) (t : ℝ) (k : ℤ) (x : M) (v : T
   exact mfderiv_comp_apply_of_eq x ((contMDiff_mk φ t _).mdifferentiableAt hn)
     ((φ ^ k).mdifferentiable hn x) rfl v
 
-/-- The seam identity `[t + j, x] = [t, φ^[j] x]` for the differentials of the fibre inclusions,
-for a natural number `j`. -/
+/-- The seam identity $`[t + j, x] = [t, \varphi^j x]` for the differentials of the fibre
+inclusions, for a natural number {lean}`j`. -/
 @[simp]
 theorem mfderiv_mk_add_natCast (hn : n ≠ 0) (t : ℝ) (j : ℕ) (x : M) (v : TangentSpace I x) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ (t + j)) x v =
@@ -815,8 +849,8 @@ theorem mfderiv_mk_add_natCast (hn : n ≠ 0) (t : ℝ) (j : ℕ) (x : M) (v : T
   have h := mfderiv_mk_add_intCast φ hn t j x v
   rwa [Int.cast_natCast, zpow_natCast, Diffeomorph.coe_pow] at h
 
-/-- The seam identity `[t + 1, x] = [t, φ x]` for the differentials of the fibre inclusions:
-`d(ι_(t + 1))_x = d(ι_t)_(φ x) ∘ dφ_x`. -/
+/-- The seam identity $`[t + 1, x] = [t, \varphi x]` for the differentials of the fibre inclusions:
+$`d(\iota_{t + 1})_x = d(\iota_t)_{\varphi x} \circ d\varphi_x`. -/
 @[simp]
 theorem mfderiv_mk_add_one (hn : n ≠ 0) (t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ (t + 1)) x v =
@@ -824,8 +858,9 @@ theorem mfderiv_mk_add_one (hn : n ≠ 0) (t : ℝ) (x : M) (v : TangentSpace I 
   have h := mfderiv_mk_add_natCast φ hn t 1 x v
   rwa [Nat.cast_one, Function.iterate_one] at h
 
-/-- The seam identity at a fixed point `x` of `φ`, where `[t + 1, x] = [t, x]`: the differentials
-of the fibre inclusions satisfy `d(ι_(t + 1))_x = d(ι_t)_x ∘ dφ_x`. -/
+/-- The seam identity at a fixed point {lean}`x` of {lean}`φ`, where $`[t + 1, x] = [t, x]`: the
+differentials of the fibre inclusions satisfy $`d(\iota_{t + 1})_x = d(\iota_t)_x \circ d\varphi_x`.
+-/
 theorem mfderiv_mk_add_one_of_apply_eq (hn : n ≠ 0) {x : M} (hx : φ x = x) (t : ℝ)
     (v : TangentSpace I x) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ (t + 1)) x v =
@@ -833,8 +868,8 @@ theorem mfderiv_mk_add_one_of_apply_eq (hn : n ≠ 0) {x : M} (hx : φ x = x) (t
   (mfderiv_mk_add_one φ hn t x v).trans
     (congrArg (fun T : E →L[ℝ] ℝ × E ↦ T _) (mfderiv_congr_point hx))
 
-/-- The seam identity `[t + 1, φ⁻¹ x] = [t, x]` for the differentials of the fibre inclusions:
-`d(ι_(t + 1))_(φ⁻¹ x) ∘ dφ⁻¹_x = d(ι_t)_x`. -/
+/-- The seam identity $`[t + 1, \varphi^{-1} x] = [t, x]` for the differentials of the fibre
+inclusions: $`d(\iota_{t + 1})_{\varphi^{-1} x} \circ d\varphi^{-1}_x = d(\iota_t)_x`. -/
 theorem mfderiv_mk_add_one_mfderiv_symm (hn : n ≠ 0) (t : ℝ) (x : M) (v : TangentSpace I x) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ (t + 1)) (φ.symm x) (mfderiv I I φ.symm x v) =
       mfderiv I (𝓘(ℝ).prod I) (mk φ t) x v := by
@@ -847,8 +882,8 @@ end
 
 variable [T2Space M] [LocallyCompactSpace M] [IsManifold I ∞ M] (φ : M ≃ₘ⟮I, I⟯ M)
 
-/-- Every tangent vector of the mapping torus at `[t, x]` is the image of a tangent vector `(b, v)`
-of `ℝ × M` under the differential of `(t, x) ↦ [t, x]`. -/
+/-- Every tangent vector of the mapping torus at $`[t, x]` is the image of a tangent vector
+$`(b, v)` of $`\mathbb{R} \times M` under the differential of $`(t, x) \mapsto [t, x]`. -/
 theorem exists_mfderiv_uncurry_mk_eq (t : ℝ) (x : M)
     (w : TangentSpace (𝓘(ℝ).prod I) (mk φ t x)) :
     ∃ (b : ℝ) (v : TangentSpace I x),
@@ -859,8 +894,8 @@ theorem exists_mfderiv_uncurry_mk_eq (t : ℝ) (x : M)
   exact ⟨(Manifold.tangentSpaceProdEquiv (t, x) u).1, (Manifold.tangentSpaceProdEquiv (t, x) u).2,
     by rw [Prod.mk.eta, ContinuousLinearEquiv.symm_apply_apply, hu]⟩
 
-/-- The projection to the circle sends the image of `(b, v)` under the differential of
-`(t, x) ↦ [t, x]` to its real component `b`. -/
+/-- The projection to the circle sends the image of $`(b, v)` under the differential of
+$`(t, x) \mapsto [t, x]` to its real component {lean}`b`. -/
 theorem mfderiv_proj_mfderiv_uncurry_mk (t : ℝ) (x : M) (b : ℝ) (v : TangentSpace I x) :
     mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) (mk φ t x)
         (mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod I) (Function.uncurry (mk φ)) (t, x)
@@ -875,8 +910,8 @@ theorem mfderiv_proj_mfderiv_uncurry_mk (t : ℝ) (x : M) (b : ℝ) (v : Tangent
   exact h.symm.trans
     (congrArg Prod.fst (Manifold.tangentSpaceProdEquiv_symm_apply (t, x) (b, v)))
 
-/-- The tangent space of the fibre through `[t, x]`, the range of the differential of the
-inclusion `x ↦ [t, x]`, is the kernel of the differential of the projection to the circle. -/
+/-- The tangent space of the fibre through $`[t, x]`, the range of the differential of the
+inclusion $`x \mapsto [t, x]`, is the kernel of the differential of the projection to the circle. -/
 theorem range_mfderiv_mk (t : ℝ) (x : M) :
     (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x).range =
       (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) (mk φ t x)).ker := by

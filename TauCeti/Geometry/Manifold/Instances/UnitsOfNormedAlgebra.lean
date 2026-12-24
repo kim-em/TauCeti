@@ -13,12 +13,15 @@ import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
 import TauCeti.Analysis.Matrix.Normed
 import TauCeti.Geometry.Manifold.Immersion.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The units of a normed algebra: derivative of the inclusion and smooth star
 
 The inclusion of the units of a complete normed algebra has identity derivative in their native
-open-submanifold charts, at every unit. Since that inclusion is the chart of the units at `1`,
+open-submanifold charts, at every unit. Since that inclusion is the chart of the units at $`1`,
 composing an immersion into the units with it gives an immersion into the algebra.
 
 For a complete normed star algebra over a field with trivial star, the star operation on the
@@ -27,18 +30,21 @@ transpose on invertible real or complex matrices, viewed as a real smooth map.
 
 ## Main results
 
-* `Units.mvfderiv_val`: the vector-valued derivative of the units inclusion is the identity.
-* `Units.hasMFDerivAt_val`: the units inclusion has the identity as derivative.
-* `Units.isInvertible_mfderiv_val`: the derivative of the units inclusion is invertible.
-* `Units.isLocalDiffeomorph_val`: the inclusion is a local diffeomorphism.
-* `Units.isImmersion_val_comp`: an immersion into the units stays an immersion into the algebra.
-* `Units.contMDiff_star`: star is smooth on the group of units.
+* {forward}`Units.mvfderiv_val`: the vector-valued derivative of the units inclusion is the
+  identity.
+* {forward}`Units.hasMFDerivAt_val`: the units inclusion has the identity as derivative.
+* {forward}`Units.isInvertible_mfderiv_val`: the derivative of the units inclusion is invertible.
+* {forward}`Units.isLocalDiffeomorph_val`: the inclusion is a local diffeomorphism.
+* {forward}`Units.isImmersion_val_comp`: an immersion into the units stays an immersion into the
+  algebra.
+* {forward}`Units.contMDiff_star`: star is smooth on the group of units.
 
 ## References
 
-* `Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra`, for the open-submanifold charts.
-* `Mathlib.Geometry.Manifold.MFDeriv.Atlas`, for `mfderiv_extChartAt_self`.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013),
+* {module}`Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra`, for the open-submanifold
+  charts.
+* {module}`Mathlib.Geometry.Manifold.MFDeriv.Atlas`, for {name}`mfderiv_extChartAt_self`.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013),
   Chapter 7 (Lie Groups), Basic Definitions, for smooth group operations.
 -/
 
@@ -101,7 +107,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {n : WithTop ℕ∞}
 
 /-- Composing an immersion into the units of a complete normed algebra with the inclusion into the
-algebra gives an immersion, since that inclusion is the chart of the units at `1`. -/
+algebra gives an immersion, since that inclusion is the chart of the units at $`1`. -/
 theorem isImmersion_val_comp {f : M → Rˣ} (hf : Manifold.IsImmersion I 𝓘(𝕜, R) n f) :
     Manifold.IsImmersion I 𝓘(𝕜, R) n (val ∘ f) :=
   -- `chartAt R (1 : Rˣ)` is defined to be `Units.val` on `Set.univ`.
@@ -135,7 +141,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {I : ModelWithCorners 𝕜 E H} {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {n : ℕ∞ω} {ι : Type*} [Fintype ι]
 
-/-- A `C^n` family of invertible endomorphisms of a finite coordinate space has `C^n` inverses.
+/-- A $`C^n` family of invertible endomorphisms of a finite coordinate space has $`C^n` inverses.
 No completeness assumption on the nontrivially normed field is needed. -/
 theorem ContMDiff.units_inv_pi {u : M → ((ι → 𝕜) →L[𝕜] ι → 𝕜)ˣ}
     (hu : ContMDiff I 𝓘(𝕜, (ι → 𝕜) →L[𝕜] ι → 𝕜) n fun x ↦ (u x).val) :

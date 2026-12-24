@@ -7,53 +7,59 @@ module
 
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 public import TauCeti.Geometry.Manifold.IntegralCurve.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forward integral curves
 
 On a manifold with boundary, the integral curves of a vector field pointing inward along the
 boundary are naturally defined forward in time only: through a boundary point there is an integral
-curve on `[0, ε)`, but none on `(-ε, 0]`. This file treats integral curves on the closed half-line
-`[0, ∞)`, for any model with corners.
+curve on $`[0, \varepsilon)`, but none on $`(-\varepsilon, 0]`. This file treats integral curves on
+the closed half-line $`[0, \infty)`, for any model with corners.
 
-The **forward integral curve** `TauCeti.forwardIntegralCurve v x` is an integral curve of `v` on
-`[0, ∞)` starting at `x`, whenever one exists (`TauCeti.isMIntegralCurveOn_forwardIntegralCurve`),
-and the constant curve at `x` otherwise. For a separated manifold and a `C¹` field it is the only
-one: every integral curve on `[0, ∞)` agrees with the forward integral curve through its starting
-point (`IsMIntegralCurveOn.eqOn_forwardIntegralCurve`), and forward integral curves satisfy the
-flow law (`TauCeti.forwardIntegralCurve_add`). Uniqueness of integral curves on intervals
-with endpoints (`IsMIntegralCurveOn.eqOn_of_isPreconnected`) holds at boundary points, so no
+The *forward integral curve* {forward}`TauCeti.forwardIntegralCurve` applied to $`v` and $`x` is an
+integral curve of $`v` on $`[0, \infty)` starting at $`x`, whenever one exists
+({forward}`TauCeti.isMIntegralCurveOn_forwardIntegralCurve`), and the constant curve at $`x`
+otherwise. For a separated manifold and a $`C^1` field it is the only one: every integral curve on
+$`[0, \infty)` agrees with the forward integral curve through its starting point
+({forward}`IsMIntegralCurveOn.eqOn_forwardIntegralCurve`), and forward integral curves satisfy the
+flow law ({forward}`TauCeti.forwardIntegralCurve_add`). Uniqueness of integral curves on intervals
+with endpoints ({name}`IsMIntegralCurveOn.eqOn_of_isPreconnected`) holds at boundary points, so no
 interior-point hypothesis enters.
 
-Forward integral curves exist once short ones exist for a uniform time. If every point is the
-start of an integral curve on `[0, ε)` for one fixed `ε > 0`, then every point is the start of an
-integral curve on `[0, ∞)`, obtained by restarting the short curves and gluing them by uniqueness
-(`TauCeti.exists_isMIntegralCurveOn_Ici_of_forall_exists_isMIntegralCurveOn_Ico`). A set `S`
-visited by the short curves at all positive times is visited by the long ones at all positive
-times as well; for an inward field `S` is the interior of the manifold. This is the forward,
+Forward integral curves exist once short ones exist for a uniform time. If every point is the start
+of an integral curve on $`[0, \varepsilon)` for one fixed $`\varepsilon > 0`, then every point is
+the start of an integral curve on $`[0, \infty)`, obtained by restarting the short curves and gluing
+them by uniqueness
+({forward}`TauCeti.exists_isMIntegralCurveOn_Ici_of_forall_exists_isMIntegralCurveOn_Ico`). A set
+$`S` visited by the short curves at all positive times is visited by the long ones at all positive
+times as well; for an inward field $`S` is the interior of the manifold. This is the forward,
 boundary-compatible form of the uniform-time argument of Mathlib's
-`exists_isMIntegralCurve_of_isMIntegralCurveOn`.
+{name (scope := "Mathlib.Geometry.Manifold.IntegralCurve.UniformTime")}`exists_isMIntegralCurve_of_isMIntegralCurveOn`.
 
-A forward integral curve of `-v`, run backwards (`IsMIntegralCurveOn.comp_neg`), is a backward
-integral curve of `v`.
+A forward integral curve of $`-v`, run backwards ({name}`IsMIntegralCurveOn.comp_neg`), is a
+backward integral curve of $`v`.
 
 ## Main definitions
 
-* `TauCeti.forwardIntegralCurve v x`: the integral curve of `v` on `[0, ∞)` starting at `x`, when
-  one exists.
+* {forward}`TauCeti.forwardIntegralCurve` applied to $`v` and $`x`: the integral curve of $`v` on
+  $`[0, \infty)` starting at $`x`, when one exists.
 
 ## Main results
 
-* `TauCeti.isMIntegralCurveOn_forwardIntegralCurve`, `TauCeti.forwardIntegralCurve_zero` and
-  `IsMIntegralCurveOn.eqOn_forwardIntegralCurve`: the forward integral curve is an integral curve
-  on `[0, ∞)` from `x`, and the only one.
-* `TauCeti.forwardIntegralCurve_add`: the flow law of forward integral curves.
-* `TauCeti.exists_isMIntegralCurveOn_Ici_of_forall_exists_isMIntegralCurveOn_Ico`: a uniform time
-  of forward existence gives forward integral curves on `[0, ∞)`.
+* {forward}`TauCeti.isMIntegralCurveOn_forwardIntegralCurve`,
+  {forward}`TauCeti.forwardIntegralCurve_zero` and
+  {forward}`IsMIntegralCurveOn.eqOn_forwardIntegralCurve`: the forward integral curve is an integral
+  curve on $`[0, \infty)` from $`x`, and the only one.
+* {forward}`TauCeti.forwardIntegralCurve_add`: the flow law of forward integral curves.
+* {forward}`TauCeti.exists_isMIntegralCurveOn_Ici_of_forall_exists_isMIntegralCurveOn_Ico`: a
+  uniform time of forward existence gives forward integral curves on $`[0, \infty)`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Chapter 9 (Lemma 9.15, the uniform time lemma).
 -/
 
@@ -70,14 +76,15 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace TauCeti
 
 open Classical in
-/-- The **forward integral curve** of `v` from `x`: an integral curve of `v` on `[0, ∞)` taking
-the value `x` at time `0`, chosen arbitrarily, if one exists, and the constant curve at `x`
-otherwise. Its values at negative times are not constrained. On a separated manifold with a `C¹`
-field it is the unique such curve on `[0, ∞)` (`IsMIntegralCurveOn.eqOn_forwardIntegralCurve`). -/
+/-- The *forward integral curve* of {lean}`v` from {lean}`x`: an integral curve of {lean}`v` on
+$`[0, \infty)` taking the value {lean}`x` at time $`0`, chosen arbitrarily, if one exists, and the
+constant curve at {lean}`x` otherwise. Its values at negative times are not constrained. On a
+separated manifold with a $`C^1` field it is the unique such curve on $`[0, \infty)`
+({forward}`IsMIntegralCurveOn.eqOn_forwardIntegralCurve`). -/
 def forwardIntegralCurve (v : (x : M) → TangentSpace I x) (x : M) : ℝ → M :=
   if h : ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ici 0) then h.choose else fun _ ↦ x
 
-/-- The forward integral curve from `x` starts at `x`. -/
+/-- The forward integral curve from {lean}`x` starts at {lean}`x`. -/
 @[simp]
 theorem forwardIntegralCurve_zero (v : (x : M) → TangentSpace I x) (x : M) :
     forwardIntegralCurve v x 0 = x := by
@@ -86,15 +93,15 @@ theorem forwardIntegralCurve_zero (v : (x : M) → TangentSpace I x) (x : M) :
   · exact h.choose_spec.1
   · rfl
 
-/-- If no integral curve of `v` on `[0, ∞)` starts at `x`, the forward integral curve is the
-constant curve at `x`. -/
+/-- If no integral curve of {lean}`v` on $`[0, \infty)` starts at {lean}`x`, the forward integral
+curve is the constant curve at {lean}`x`. -/
 theorem forwardIntegralCurve_of_not_exists
     (h : ¬∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ici 0)) :
     forwardIntegralCurve v x = fun _ ↦ x := by
   rw [forwardIntegralCurve, dite_eq_right h]
 
-/-- If some integral curve of `v` on `[0, ∞)` starts at `x`, then so does the forward integral
-curve. -/
+/-- If some integral curve of {lean}`v` on $`[0, \infty)` starts at {lean}`x`, then so does the
+forward integral curve. -/
 theorem isMIntegralCurveOn_forwardIntegralCurve
     (h : ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ici 0)) :
     IsMIntegralCurveOn (forwardIntegralCurve v x) v (Ici 0) := by
@@ -107,9 +114,9 @@ namespace IsMIntegralCurveOn
 
 open TauCeti
 
-/-- **Uniqueness of forward integral curves.** On a separated `C¹` manifold, possibly with
-boundary, an integral curve of a `C¹` field on `[0, ∞)` agrees there with the forward integral
-curve through its starting point. -/
+/-- *Uniqueness of forward integral curves.* On a separated $`C^1` manifold, possibly with boundary,
+an integral curve of a $`C^1` field on $`[0, \infty)` agrees there with the forward integral curve
+through its starting point. -/
 theorem eqOn_forwardIntegralCurve [IsManifold I 1 M] [T2Space M]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hγ : IsMIntegralCurveOn γ v (Ici 0)) :
@@ -121,10 +128,11 @@ end IsMIntegralCurveOn
 
 namespace TauCeti
 
-/-- **The flow law of forward integral curves.** On a separated `C¹` manifold, possibly with
-boundary, if some integral curve of a `C¹` field `v` on `[0, ∞)` starts at `x`, then following the
-forward integral curve from `x` for time `s ≥ 0` and then the one from the point reached for time
-`t ≥ 0` is following the forward integral curve from `x` for time `s + t`. -/
+/-- *The flow law of forward integral curves.* On a separated $`C^1` manifold, possibly with
+boundary, if some integral curve of a $`C^1` field {lean}`v` on $`[0, \infty)` starts at {lean}`x`,
+then following the forward integral curve from {lean}`x` for time $`s \ge 0` and then the one from
+the point reached for time $`t \ge 0` is following the forward integral curve from {lean}`x` for
+time $`s + t`. -/
 theorem forwardIntegralCurve_add [IsManifold I 1 M] [T2Space M]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (h : ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ici 0)) {s t : ℝ} (hs : 0 ≤ s)
@@ -142,9 +150,9 @@ section UniformTime
 
 variable [IsManifold I 1 M] [T2Space M] {S : Set M} {ε : ℝ}
 
-/-- One step of the uniform-time argument: an integral curve on `[0, (k + 1) c]` from every point,
-with `c = ε / 2`, extends to an integral curve on `[0, (k + 2) c]` by starting with a short curve
-and continuing from its value at time `c`. -/
+/-- One step of the uniform-time argument: an integral curve on $`[0, (k + 1) c]` from every point,
+with $`c = \varepsilon / 2`, extends to an integral curve on $`[0, (k + 2) c]` by starting with a
+short curve and continuing from its value at time $`c`. -/
 private theorem exists_isMIntegralCurveOn_Ico_succ
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hε : 0 < ε)
     (h : ∀ x, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ico 0 ε) ∧ MapsTo γ (Ioo 0 ε) S)
@@ -193,10 +201,11 @@ private theorem exists_isMIntegralCurveOn_Ico_succ
     · rw [hηγ ⟨by linarith, ht.2⟩, comp_apply, ← sub_eq_add_neg]
       exact hγS ⟨by linarith, by linarith [ht.2]⟩
 
-/-- **The uniform time lemma, forward in time.** On a separated `C¹` manifold, possibly with
-boundary, let `v` be a `C¹` field such that every point is the start of an integral curve on
-`[0, ε)`, for one `ε > 0`, which lies in `S` at the positive times. Then every point is the start
-of an integral curve on `[0, ∞)` which lies in `S` at all positive times. -/
+/-- *The uniform time lemma, forward in time.* On a separated $`C^1` manifold, possibly with
+boundary, let {lean}`v` be a $`C^1` field such that every point is the start of an integral curve on
+$`[0, \varepsilon)`, for one $`\varepsilon > 0`, which lies in {lean}`S` at the positive times. Then
+every point is the start of an integral curve on $`[0, \infty)` which lies in {lean}`S` at all
+positive times. -/
 theorem exists_isMIntegralCurveOn_Ici_of_forall_exists_isMIntegralCurveOn_Ico
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (hε : 0 < ε)
     (h : ∀ x, ∃ γ : ℝ → M, γ 0 = x ∧ IsMIntegralCurveOn γ v (Ico 0 ε) ∧ MapsTo γ (Ioo 0 ε) S)

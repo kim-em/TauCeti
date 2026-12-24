@@ -13,49 +13,54 @@ import TauCeti.Geometry.Manifold.Projectivization.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.RestrictScalars
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normal bundle of a line of `CP²`
+# The normal bundle of a line of $`\mathrm{CP}^2`
 
-Let `A : ℂ² → ℂ³` be an injective linear map and `[x] ↦ [A x]` its line, a pseudoholomorphic
-embedding of the Riemann sphere into `CP²` (`TauCeti.ComplexProjectiveSpace.lineEmbedding`). This
-file shows that its complex normal bundle `N`, the quotient of the tangent bundle of `CP²` along the
-line by the tangent bundle of the line with the complex structure induced by that of `CP²`, has
-first Chern number `1`
-(`TauCeti.ComplexProjectiveSpace.`
-`evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`).
-By the adjunction formula this is `c₁(TCP²)[line] - χ(S²) = 3 - 2`, and it is the degree with
-which the normal operator of the line enters the Riemann–Roch formula and the count of lines
-through two points.
+Let $`A : \mathbb{C}^2 \to \mathbb{C}^3` be an injective linear map and $`[x] \mapsto [A x]` its
+line, a pseudoholomorphic embedding of the Riemann sphere into $`\mathrm{CP}^2`
+({name}`TauCeti.ComplexProjectiveSpace.lineEmbedding`). This file shows that its complex normal
+bundle $`N`, the quotient of the tangent bundle of $`\mathrm{CP}^2` along the line by the tangent
+bundle of the line with the complex structure induced by that of $`\mathrm{CP}^2`, has first Chern
+number $`1` ({name}`TauCeti.ComplexProjectiveSpace`.
+{forward (full := TauCeti.ComplexProjectiveSpace.evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding)}`evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`).
+By the adjunction formula this is $`c_1(T\mathrm{CP}^2)[\text{line}] - \chi(S^2) = 3 - 2`, and it is
+the degree with which the normal operator of the line enters the Riemann–Roch formula and the count
+of lines through two points.
 
 ## The argument
 
-The normal bundle is identified with `𝒪(1)` (`OnePoint.twistCore 1`), whose first Chern number is
-`1` (`OnePoint.evalFundamentalClass_firstChernClass_twistCore`). Choose a nonzero linear form `φ`
-on `ℂ³` vanishing on the plane `range A`, and linear forms `α`, `β` with `α (A x) = x₀` and
-`β (A x) = x₁`. At a point of the line the ratio `φ / γ` of `φ` and a form `γ` not vanishing there
-is a holomorphic function on `CP²` near that point which vanishes on the line, so its derivative
-kills the tangent plane of the line. Read in homogeneous coordinates, its derivative at `[u]` sends
-the derivative of the projection `w ↦ [w]` along `w` to `φ w / γ u`
-(`Projectivization.mfderiv_mfderivMk_of_eventually_eq`), so it is onto `ℂ`. By a dimension count its
-kernel is exactly the tangent plane of the line, and it identifies the normal space with `ℂ`.
-At finite points `t` of the sphere, read in the affine frame of `𝒪(1)`, take `γ = β`; at `∞`, in
-the inverted frame, take `γ = α`. Along the line `φ / α = (β / α) (φ / β)` with `β / α = t⁻¹`,
-which is the transition of `𝒪(1)`, so these identifications form a continuous bundle map. It is
-complex linear since the ratios are holomorphic, so the first Chern classes of `N` and `𝒪(1)`
-agree (`TauCeti.firstChernClass_eq_of_fiberwise`).
+The normal bundle is identified with $`\mathcal{O}(1)` ({lean}`OnePoint.twistCore (𝕜 := ℂ) 1`),
+whose first Chern number is $`1` ({name}`OnePoint.evalFundamentalClass_firstChernClass_twistCore`).
+Choose a nonzero linear form $`\varphi` on $`\mathbb{C}^3` vanishing on the plane
+$`\operatorname{range} A`, and linear forms $`\alpha`, $`\beta` with $`\alpha (A x) = x_0` and
+$`\beta (A x) = x_1`. At a point of the line the ratio $`\varphi / \gamma` of $`\varphi` and a form
+$`\gamma` not vanishing there is a holomorphic function on $`\mathrm{CP}^2` near that point which
+vanishes on the line, so its derivative kills the tangent plane of the line. Read in homogeneous
+coordinates, its derivative at $`[u]` sends the derivative of the projection $`w \mapsto [w]` along
+$`w` to $`\varphi w / \gamma u` ({name}`Projectivization.mfderiv_mfderivMk_of_eventually_eq`), so it
+is onto $`\mathbb{C}`. By a dimension count its kernel is exactly the tangent plane of the line, and
+it identifies the normal space with $`\mathbb{C}`. At finite points $`t` of the sphere, read in the
+affine frame of $`\mathcal{O}(1)`, take $`\gamma = \beta`; at $`\infty`, in the inverted frame, take
+$`\gamma = \alpha`. Along the line $`\varphi / \alpha = (\beta / \alpha) (\varphi / \beta)` with
+$`\beta / \alpha = t^{-1}`, which is the transition of $`\mathcal{O}(1)`, so these identifications
+form a continuous bundle map. It is complex linear since the ratios are holomorphic, so the first
+Chern classes of $`N` and $`\mathcal{O}(1)` agree ({name}`TauCeti.firstChernClass_eq_of_fiberwise`).
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.`
-  `evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`:
-  the complex normal bundle of a line of `CP²` has first Chern number `1`.
+* {name}`TauCeti.ComplexProjectiveSpace`.
+  {forward (full := TauCeti.ComplexProjectiveSpace.evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding)}`evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding`:
+  the complex normal bundle of a line of $`\mathrm{CP}^2` has first Chern number $`1`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1, §1
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1, §1
   (the normal bundle of a hypersurface).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition, AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition, AMS
   Colloquium Publications 52, 2012, Section 3.1 (the normal bundle of an embedded curve) and
   Example 1.3.4 (the lines of projective space).
 -/
@@ -72,12 +77,13 @@ namespace TauCeti.ComplexProjectiveSpace
 
 /-! ### Ratios of linear forms -/
 
-/-- The ratio `[v] ↦ φ v / γ v` of two linear forms, as a function on `CP²`, read through the
-identification of `CP²` with `ℙ ℂ (Fin 3 → ℂ)`; it is `0` where `γ` vanishes. -/
+/-- The ratio $`[v] \mapsto \varphi v / \gamma v` of two linear forms, as a function on
+$`\mathrm{CP}^2`, read through the identification of $`\mathrm{CP}^2` with {lean}`ℙ ℂ (Fin 3 → ℂ)`;
+it is $`0` where {lean}`γ` vanishes. -/
 private def formRatio (φ γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ) (y : ComplexProjectiveSpace 2) : ℂ :=
   φ (homeomorphProjectivization 2 y).rep / γ (homeomorphProjectivization 2 y).rep
 
-/-- The ratio of two linear forms at the point of `CP²` corresponding to `[v]`. -/
+/-- The ratio of two linear forms at the point of $`\mathrm{CP}^2` corresponding to $`[v]`. -/
 private theorem formRatio_of_eq_mk (φ γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ) {y : ComplexProjectiveSpace 2}
     {v : Fin 3 → ℂ} (hv : v ≠ 0)
     (hy : homeomorphProjectivization 2 y = Projectivization.mk ℂ v hv) :
@@ -91,7 +97,8 @@ private theorem contMDiffOn_formRatio (φ γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ) 
   (Projectivization.contMDiffOn_map_rep_div_map_rep φ γ r).comp
     (contMDiff_homeomorphProjectivization r).contMDiffOn fun _ hy ↦ hy
 
-/-- A point `y = [u]` of `CP²` with `γ u ≠ 0` lies in the open set where `γ` does not vanish. -/
+/-- A point $`y = [u]` of $`\mathrm{CP}^2` with {lean}`γ u ≠ 0` lies in the open set where {lean}`γ`
+does not vanish. -/
 private theorem mem_linearProjectionDomain_of_eq_mk {γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ}
     {y : ComplexProjectiveSpace 2} {u : Fin 3 → ℂ} (hu : u ≠ 0)
     (hy : homeomorphProjectivization 2 y = Projectivization.mk ℂ u hu) (hγu : γ u ≠ 0) :
@@ -99,7 +106,7 @@ private theorem mem_linearProjectionDomain_of_eq_mk {γ : (Fin 3 → ℂ) →ₗ
   rw [hy]
   exact (Projectivization.mk_mem_linearProjectionDomain_iff γ hu).2 hγu
 
-/-- The ratio `φ / γ` is holomorphic near every point `[u]` with `γ u ≠ 0`. -/
+/-- The ratio $`\varphi / \gamma` is holomorphic near every point $`[u]` with {lean}`γ u ≠ 0`. -/
 private theorem contMDiffAt_formRatio {φ γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ} {y : ComplexProjectiveSpace 2}
     {u : Fin 3 → ℂ} (hu : u ≠ 0) (hy : homeomorphProjectivization 2 y = Projectivization.mk ℂ u hu)
     (hγu : γ u ≠ 0) (r : ℕ∞ω) :
@@ -110,9 +117,10 @@ private theorem contMDiffAt_formRatio {φ γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ} 
         (homeomorphProjectivization 2).continuous).mem_nhds
       (mem_linearProjectionDomain_of_eq_mk hu hy hγu))
 
-/-- **The derivative of a ratio of linear forms along the line.** At a point `y = [u]` of `CP²`
-where `φ u = 0` and `γ u ≠ 0`, the derivative of `[v] ↦ φ v / γ v` sends a tangent vector whose
-image in `ℙ ℂ (Fin 3 → ℂ)` is the derivative of the projection at `u` along `w` to `φ w / γ u`. -/
+/-- *The derivative of a ratio of linear forms along the line.* At a point $`y = [u]` of
+$`\mathrm{CP}^2` where {lean}`φ u = 0` and {lean}`γ u ≠ 0`, the derivative of
+$`[v] \mapsto \varphi v / \gamma v` sends a tangent vector whose image in {lean}`ℙ ℂ (Fin 3 → ℂ)` is
+the derivative of the projection at {lean}`u` along {lean}`w` to {lean}`φ w / γ u`. -/
 private theorem mfderiv_formRatio_apply {φ γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ} {y : ComplexProjectiveSpace 2}
     {u : Fin 3 → ℂ} (hu : u ≠ 0) (hy : homeomorphProjectivization 2 y = Projectivization.mk ℂ u hu)
     (hφu : φ u = 0) (hγu : γ u ≠ 0) (v : TangentSpace 𝓘(ℂ, Fin 2 → ℂ) y) (w : Fin 3 → ℂ)
@@ -146,8 +154,8 @@ private theorem mfderiv_formRatio_apply {φ γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ
 
 /-! ### The line -/
 
-/-- Homogeneous coordinates of the points of the Riemann sphere, `t ↦ (t, 1)` and `∞ ↦ (1, 0)`, as
-in `OnePoint.equivProjectivization`. -/
+/-- Homogeneous coordinates of the points of the Riemann sphere, $`t \mapsto (t, 1)` and
+$`\infty \mapsto (1, 0)`, as in {name}`OnePoint.equivProjectivization`. -/
 private def sphereVec (z : OnePoint ℂ) : Fin 2 → ℂ :=
   z.elim ![1, 0] fun t ↦ ![t, 1]
 
@@ -159,15 +167,17 @@ private theorem sphereVec_ne_zero (z : OnePoint ℂ) : sphereVec z ≠ 0 := by
 
 variable {A : (Fin 2 → ℂ) →ₗ[ℂ] Fin 3 → ℂ}
 
-/-- The smoothness order `∞` of the line embedding is not zero. -/
+/-- The smoothness order $`\infty` of the line embedding is not zero. -/
 private theorem infty_ne_zero : (∞ : ℕ∞ω) ≠ 0 := by simp
 
-/-- The line of `A`, as a smooth embedding of the real surface underlying the Riemann sphere. -/
+/-- The line of {lean}`A`, as a smooth embedding of the real surface underlying the Riemann sphere.
+-/
 private abbrev lineEmb (hA : Injective A) :
     SmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin 2 → ℂ) ∞ (OnePoint ℂ) (ComplexProjectiveSpace 2) :=
   lineEmbedding A hA ∞ infty_ne_zero
 
-/-- The point of the line of `A` at `z` is `[A u]`, for the homogeneous coordinates `u` of `z`. -/
+/-- The point of the line of {lean}`A` at {lean}`z` is $`[A u]`, for the homogeneous coordinates
+$`u` of {lean}`z`. -/
 private theorem homeomorphProjectivization_line_eq_mk (hA : Injective A) (z : OnePoint ℂ) :
     homeomorphProjectivization 2 (lineEmb hA z) =
       Projectivization.mk ℂ (A (sphereVec z)) ((map_ne_zero_iff A hA).2 (sphereVec_ne_zero z)) := by
@@ -176,24 +186,25 @@ private theorem homeomorphProjectivization_line_eq_mk (hA : Injective A) (z : On
   | infty => exact Projectivization.map_mk _ _ _ _
   | coe t => exact Projectivization.map_mk _ _ _ _
 
-/-- The linear form giving the frame of `𝒪(1)` at a point of the Riemann sphere: `α` at `∞`, where
-the frame is inverted, and `β` at the finite points. -/
+/-- The linear form giving the frame of $`\mathcal{O}(1)` at a point of the Riemann sphere:
+{lean}`α` at $`\infty`, where the frame is inverted, and {lean}`β` at the finite points. -/
 private def frameForm (α β : (Fin 3 → ℂ) →ₗ[ℂ] ℂ) (z : OnePoint ℂ) : (Fin 3 → ℂ) →ₗ[ℂ] ℂ :=
   z.elim α fun _ ↦ β
 
 variable {φ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ}
 
-/-- The ratio `φ / γ` is holomorphic near every point `[u]` with `γ u ≠ 0`. -/
+/-- The ratio $`\varphi / \gamma` is holomorphic near every point $`[u]` with {lean}`γ u ≠ 0`. -/
 private theorem mdifferentiableAt_formRatio {γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ} {y : ComplexProjectiveSpace 2}
     {u : Fin 3 → ℂ} (hu : u ≠ 0) (hy : homeomorphProjectivization 2 y = Projectivization.mk ℂ u hu)
     (hγu : γ u ≠ 0) :
     MDifferentiableAt 𝓘(ℂ, Fin 2 → ℂ) 𝓘(ℂ) (formRatio φ γ) y :=
   (contMDiffAt_formRatio hu hy hγu 1).mdifferentiableAt one_ne_zero
 
-/-- **The real derivative of a ratio of linear forms along the line.** At the point `[A u]` of the
-line of `A`, `u` the homogeneous coordinates of `z`, if `φ` vanishes on the range of `A` and
-`γ (A u) ≠ 0`, the real derivative of `φ / γ` sends a tangent vector whose image in
-`ℙ ℂ (Fin 3 → ℂ)` is the derivative of the projection at `A u` along `w` to `φ w / γ (A u)`. -/
+/-- *The real derivative of a ratio of linear forms along the line.* At the point $`[A u]` of the
+line of {lean}`A`, $`u` the homogeneous coordinates of {lean}`z`, if {lean}`φ` vanishes on the range
+of {lean}`A` and $`\gamma (A u) \ne 0`, the real derivative of $`\varphi / \gamma` sends a tangent
+vector whose image in {lean}`ℙ ℂ (Fin 3 → ℂ)` is the derivative of the projection at $`A u` along
+{lean}`w` to $`\varphi w / \gamma (A u)`. -/
 private theorem mfderiv_formRatio_line_apply (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
     {γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ} {z : OnePoint ℂ} (hγ : γ (A (sphereVec z)) ≠ 0)
     (v : TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z)) (w : Fin 3 → ℂ)
@@ -209,12 +220,13 @@ private theorem mfderiv_formRatio_line_apply (hA : Injective A) (hφA : ∀ x, �
     ℝ v).trans (mfderiv_formRatio_apply _ hy (hφA _) hγ v w
       ((hPd.mfderiv_modelWithCornersSelf_restrictScalars_apply ℝ v).symm.trans hw))
 
-/-- The ratio `φ / γ` vanishes along the line of `A` when `φ` vanishes on the range of `A`. -/
+/-- The ratio $`\varphi / \gamma` vanishes along the line of {lean}`A` when {lean}`φ` vanishes on
+the range of {lean}`A`. -/
 private theorem formRatio_line (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
     (γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ) (z : OnePoint ℂ) : formRatio φ γ (lineEmb hA z) = 0 := by
   rw [formRatio_of_eq_mk φ γ _ (homeomorphProjectivization_line_eq_mk hA z), hφA, zero_div]
 
-/-- **The tangent planes of the line are killed by the derivative of `φ / γ`.** -/
+/-- *The tangent planes of the line are killed by the derivative of $`\varphi / \gamma`.* -/
 private theorem mfderiv_formRatio_mfderiv_line (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
     {γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ} {z : OnePoint ℂ} (hγ : γ (A (sphereVec z)) ≠ 0)
     (a : TangentSpace 𝓘(ℝ, ℂ) z) :
@@ -235,29 +247,29 @@ private theorem mfderiv_formRatio_mfderiv_line (hA : Injective A) (hφA : ∀ x,
 
 variable {α β : (Fin 3 → ℂ) →ₗ[ℂ] ℂ}
 
-/-- The frame form at `z` takes the value `1` at the point of the line over `z`. -/
+/-- The frame form at {lean}`z` takes the value $`1` at the point of the line over {lean}`z`. -/
 private theorem frameForm_apply_sphereVec (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1)
     (z : OnePoint ℂ) : frameForm α β z (A (sphereVec z)) = 1 := by
   induction z using OnePoint.rec with
   | infty => simp [frameForm, sphereVec, hα]
   | coe t => simp [frameForm, sphereVec, hβ]
 
-/-- The frame form at `z` does not vanish at the point of the line over `z`. -/
+/-- The frame form at {lean}`z` does not vanish at the point of the line over {lean}`z`. -/
 private theorem frameForm_apply_sphereVec_ne_zero (hα : ∀ x, α (A x) = x 0)
     (hβ : ∀ x, β (A x) = x 1) (z : OnePoint ℂ) : frameForm α β z (A (sphereVec z)) ≠ 0 := by
   rw [frameForm_apply_sphereVec hα hβ z]
   exact one_ne_zero
 
 variable (φ α β) in
-/-- **The normal map of the line.** At the point `z` of the Riemann sphere, the real derivative of
-`φ / γ` at the point of the line, for the frame form `γ` at `z`, as a map from the tangent space of
-`CP²` to the fibre of `𝒪(1)` at `z`. -/
+/-- *The normal map of the line.* At the point {lean}`z` of the Riemann sphere, the real derivative
+of $`\varphi / \gamma` at the point of the line, for the frame form $`\gamma` at {lean}`z`, as a map
+from the tangent space of $`\mathrm{CP}^2` to the fibre of $`\mathcal{O}(1)` at {lean}`z`. -/
 private def normalMap (hA : Injective A) (z : OnePoint ℂ) :
     TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z) →L[ℝ] (OnePoint.twistCore (𝕜 := ℂ) 1).Fiber z :=
   mfderiv 𝓘(ℝ, Fin 2 → ℂ) 𝓘(ℝ, ℂ) (formRatio φ (frameForm α β z)) (lineEmb hA z)
 
-/-- At a finite point of the Riemann sphere, where the frame form is `β`, the normal map is the
-real derivative of `φ / β`, read in `ℂ`, the fibre of `𝒪(1)`. -/
+/-- At a finite point of the Riemann sphere, where the frame form is {lean}`β`, the normal map is
+the real derivative of $`\varphi / \beta`, read in $`\mathbb{C}`, the fibre of $`\mathcal{O}(1)`. -/
 private theorem normalMap_apply_of_eq_coe (hA : Injective A) {z : OnePoint ℂ} {t : ℂ}
     (hz : z = t) (v : TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z)) :
     id (α := ℂ) (normalMap φ α β hA z v) =
@@ -266,8 +278,8 @@ private theorem normalMap_apply_of_eq_coe (hA : Injective A) {z : OnePoint ℂ} 
   -- `frameForm α β t` reduces to `β`, and the fibre of `𝒪(1)` is `ℂ`, by definition.
   rfl
 
-/-- At `∞`, where the frame form is `α`, the normal map is the real derivative of `φ / α`, read in
-`ℂ`, the fibre of `𝒪(1)`. -/
+/-- At $`\infty`, where the frame form is {lean}`α`, the normal map is the real derivative of
+$`\varphi / \alpha`, read in $`\mathbb{C}`, the fibre of $`\mathcal{O}(1)`. -/
 private theorem normalMap_apply_of_eq_infty (hA : Injective A) {z : OnePoint ℂ}
     (hz : z = OnePoint.infty) (v : TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z)) :
     id (α := ℂ) (normalMap φ α β hA z v) =
@@ -276,8 +288,8 @@ private theorem normalMap_apply_of_eq_infty (hA : Injective A) {z : OnePoint ℂ
   -- `frameForm α β ∞` reduces to `α`, and the fibre of `𝒪(1)` is `ℂ`, by definition.
   rfl
 
-/-- The normal map sends a tangent vector whose image in `ℙ ℂ (Fin 3 → ℂ)` is the derivative of the
-projection along `w` to `φ w`. -/
+/-- The normal map sends a tangent vector whose image in {lean}`ℙ ℂ (Fin 3 → ℂ)` is the derivative
+of the projection along {lean}`w` to {lean}`φ w`. -/
 private theorem normalMap_apply (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1) {z : OnePoint ℂ}
     (v : TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z)) (w : Fin 3 → ℂ)
@@ -287,8 +299,8 @@ private theorem normalMap_apply (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
   exact (mfderiv_formRatio_line_apply hA hφA (frameForm_apply_sphereVec_ne_zero hα hβ z) v w
     hw).trans (by rw [frameForm_apply_sphereVec hα hβ z, div_one])
 
-/-- Every tangent vector of `CP²` at a point of the line is, in `ℙ ℂ (Fin 3 → ℂ)`, the derivative of
-the projection along some vector. -/
+/-- Every tangent vector of $`\mathrm{CP}^2` at a point of the line is, in {lean}`ℙ ℂ (Fin 3 → ℂ)`,
+the derivative of the projection along some vector. -/
 private theorem exists_mfderiv_homeomorphProjectivization_eq (hA : Injective A) (z : OnePoint ℂ)
     (v : TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z)) :
     ∃ w, mfderiv 𝓘(ℝ, Fin 2 → ℂ) 𝓘(ℝ, Fin 2 → ℂ) (homeomorphProjectivization 2) (lineEmb hA z) v =
@@ -304,7 +316,7 @@ private theorem normalMap_smul (hA : Injective A) (hα : ∀ x, α (A x) = x 0)
     (frameForm_apply_sphereVec_ne_zero hα hβ z)).mfderiv_modelWithCornersSelf_smul
       ℝ c v
 
-/-- The normal map is onto when `φ` is not zero. -/
+/-- The normal map is onto when {lean}`φ` is not zero. -/
 private theorem normalMap_surjective (hA : Injective A) (hφA : ∀ x, φ (A x) = 0) (hφ : φ ≠ 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1) (z : OnePoint ℂ) :
     Surjective (normalMap φ α β hA z) := by
@@ -324,7 +336,7 @@ private theorem normalMap_surjective (hA : Injective A) (hφA : ∀ x, φ (A x) 
   rw [normalMap_smul hA hα hβ, hv]
   exact div_mul_cancel₀ (show ℂ from c) hw
 
-/-- **The kernel of the normal map is the tangent plane of the line.** -/
+/-- *The kernel of the normal map is the tangent plane of the line.* -/
 private theorem normalMap_eq_zero_iff (hA : Injective A) (hφA : ∀ x, φ (A x) = 0) (hφ : φ ≠ 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1) (z : OnePoint ℂ)
     (v : TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z)) :
@@ -358,8 +370,9 @@ private theorem normalMap_eq_zero_iff (hA : Injective A) (hφA : ∀ x, φ (A x)
 
 /-! ### Continuity of the normal map -/
 
-/-- Near a point of the line where `γ` does not vanish, the real derivative of `φ / γ`, applied
-to tangent vectors of `CP²` along the line, is continuous on the pulled-back tangent bundle. -/
+/-- Near a point of the line where {lean}`γ` does not vanish, the real derivative of
+$`\varphi / \gamma`, applied to tangent vectors of $`\mathrm{CP}^2` along the line, is continuous on
+the pulled-back tangent bundle. -/
 private theorem continuousAt_mfderiv_formRatio (hA : Injective A) {γ : (Fin 3 → ℂ) →ₗ[ℂ] ℂ}
     (p₀ : TotalSpace (Fin 2 → ℂ)
       ((lineEmb hA : OnePoint ℂ → ComplexProjectiveSpace 2) *ᵖ (TangentSpace 𝓘(ℝ, Fin 2 → ℂ))))
@@ -379,9 +392,10 @@ private theorem continuousAt_mfderiv_formRatio (hA : Injective A) {γ : (Fin 3 �
   exact (continuous_snd.comp (tangentBundleModelSpaceHomeomorph 𝓘(ℝ, ℂ)).continuous).continuousAt
     |>.comp ht
 
-/-- **The frame change of the normal map at a finite point `t ≠ 0`.** Read in the inverted frame
-of `𝒪(1)`, which changes by `t⁻¹`, the normal map is the real derivative of `φ / α`: along the line
-`φ / α = (β / α) (φ / β)` with `β / α = t⁻¹`. -/
+/-- *The frame change of the normal map at a finite point $`t \ne 0`.* Read in the inverted frame of
+$`\mathcal{O}(1)`, which changes by $`t^{-1}`, the normal map is the real derivative of
+$`\varphi / \alpha`: along the line $`\varphi / \alpha = (\beta / \alpha) (\varphi / \beta)` with
+$`\beta / \alpha = t^{-1}`. -/
 private theorem twistTransition_mul_normalMap_of_eq_coe (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1) {z : OnePoint ℂ} {t : ℂ} (hz : z = t)
     (ht : t ≠ 0) (v : TangentSpace 𝓘(ℝ, Fin 2 → ℂ) (lineEmb hA z)) :
@@ -395,10 +409,12 @@ private theorem twistTransition_mul_normalMap_of_eq_coe (hA : Injective A) (hφA
   simp only [OnePoint.twistTransition_coe_infty, OnePoint.affineChart_coe, h1, h2]
   simp [sphereVec, hα, div_eq_inv_mul]
 
-/-- **The normal map is continuous on the pulled-back tangent bundle.** In the frame of `𝒪(1)` at a
-finite point, where the frame form is `β`, it is the derivative of `φ / β`. In the inverted frame at
-`∞` it is the derivative of `φ / α`, at `∞` and at the finite points `t ≠ 0`. At such a point the
-frame changes by `t⁻¹`, and `φ / α = (β / α) (φ / β)` with `β / α = t⁻¹` along the line. -/
+/-- *The normal map is continuous on the pulled-back tangent bundle.* In the frame of
+$`\mathcal{O}(1)` at a finite point, where the frame form is {lean}`β`, it is the derivative of
+$`\varphi / \beta`. In the inverted frame at $`\infty` it is the derivative of $`\varphi / \alpha`,
+at $`\infty` and at the finite points $`t \ne 0`. At such a point the frame changes by $`t^{-1}`,
+and $`\varphi / \alpha = (\beta / \alpha) (\varphi / \beta)` with $`\beta / \alpha = t^{-1}` along
+the line. -/
 private theorem continuous_normalMap (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1) :
     Continuous fun p : TotalSpace (Fin 2 → ℂ)
@@ -448,9 +464,10 @@ private theorem continuous_normalMap (hA : Injective A) (hφA : ∀ x, φ (A x) 
       exact twistTransition_mul_normalMap_of_eq_coe hA hφA hα hβ ht'.symm
         (by rintro rfl; exact hp ht'.symm) p.snd
 
-/-! ### The normal bundle of the line is `𝒪(1)` -/
+/-! ### The normal bundle of the line is $`\mathcal{O}(1)` -/
 
-/-- The normal spaces of the line have real dimension two, that of the fibres of `𝒪(1)`. -/
+/-- The normal spaces of the line have real dimension two, that of the fibres of $`\mathcal{O}(1)`.
+-/
 private theorem finrank_normalSpace_lineEmb (hA : Injective A) (z : OnePoint ℂ) :
     finrank ℝ ((lineEmb hA).isImmersion.NormalSpace z (by simp)) =
       finrank ℝ ((OnePoint.twistCore (𝕜 := ℂ) 1).Fiber z) := by
@@ -460,8 +477,8 @@ private theorem finrank_normalSpace_lineEmb (hA : Injective A) (z : OnePoint ℂ
   rw [Module.finrank_pi_fintype]
   simp
 
-/-- The identification of the normal spaces of the line with the fibres of `𝒪(1)` by the normal
-map. -/
+/-- The identification of the normal spaces of the line with the fibres of $`\mathcal{O}(1)` by the
+normal map. -/
 private def normalEquiv (hA : Injective A) (hφA : ∀ x, φ (A x) = 0) (hφ : φ ≠ 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1) (z : OnePoint ℂ) :
     (lineEmb hA).isImmersion.NormalSpace z (by simp) ≃L[ℝ]
@@ -469,8 +486,8 @@ private def normalEquiv (hA : Injective A) (hφA : ∀ x, φ (A x) = 0) (hφ : �
   (lineEmb hA).isImmersion.normalSpaceEquivOfKer z (by simp) (normalMap φ α β hA z)
     (normalMap_eq_zero_iff hA hφA hφ hα hβ z) (finrank_normalSpace_lineEmb hA z)
 
-/-- The identification of the normal spaces with `𝒪(1)` sends the complex structure of the normal
-bundle to multiplication by `i`. -/
+/-- The identification of the normal spaces with $`\mathcal{O}(1)` sends the complex structure of
+the normal bundle to multiplication by $`i`. -/
 private theorem normalEquiv_normalComplexStructureAt (hA : Injective A) (hφA : ∀ x, φ (A x) = 0)
     (hφ : φ ≠ 0) (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1) (z : OnePoint ℂ)
     (u : (lineEmb hA).isImmersion.NormalSpace z (by simp)) :
@@ -488,7 +505,7 @@ variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimension
   [Fact (finrank ℝ P = 2 * finrank ℂ ℂ)]
 
 omit [Fact (finrank ℝ P = 2 * finrank ℂ ℂ)] in
-/-- The complex structure on the normal bundle of the line induced by that of `CP²`. -/
+/-- The complex structure on the normal bundle of the line induced by that of $`\mathrm{CP}^2`. -/
 private abbrev lineNormalJ (hA : Injective A)
     (hdim : finrank ℝ P = finrank ℝ (Fin 2 → ℂ) - finrank ℝ ℂ) :
     letI := (lineEmb hA).normalSpaceFiberBundle infty_ne_zero hdim
@@ -499,8 +516,9 @@ private abbrev lineNormalJ (hA : Injective A)
     (ofComplexManifold (Fin 2 → ℂ) (ComplexProjectiveSpace 2)) hdim
     (mapsTo_tangentRange_lineEmbedding hA ∞ infty_ne_zero)
 
-/-- **The normal bundle of the line is `𝒪(1)`**, fibrewise: the complex linear identification of
-the fibres of the complex normal bundle of the line with those of `𝒪(1)` by the normal map. -/
+/-- *The normal bundle of the line is $`\mathcal{O}(1)`*, fibrewise: the complex linear
+identification of the fibres of the complex normal bundle of the line with those of
+$`\mathcal{O}(1)` by the normal map. -/
 private def normalComplexEquiv (hA : Injective A) (hφA : ∀ x, φ (A x) = 0) (hφ : φ ≠ 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1)
     (hdim : finrank ℝ P = finrank ℝ (Fin 2 → ℂ) - finrank ℝ ℂ) (z : OnePoint ℂ) :
@@ -530,8 +548,8 @@ private def normalComplexEquiv (hA : Injective A) (hφA : ∀ x, φ (A x) = 0) (
     continuous_invFun := (JN.fiberEquiv z).symm.continuous.comp e.symm.continuous }
 
 omit [Fact (finrank ℝ P = 2 * finrank ℂ ℂ)] in
-/-- The complex identification of a normal fibre with `𝒪(1)` reads the vector as a normal vector
-(`Bundle.ContinuousComplexStructure.fiberEquiv`) and applies the normal map. -/
+/-- The complex identification of a normal fibre with $`\mathcal{O}(1)` reads the vector as a normal
+vector ({name}`Bundle.ContinuousComplexStructure.fiberEquiv`) and applies the normal map. -/
 private theorem normalComplexEquiv_apply (hA : Injective A) (hφA : ∀ x, φ (A x) = 0) (hφ : φ ≠ 0)
     (hα : ∀ x, α (A x) = x 0) (hβ : ∀ x, β (A x) = x 1)
     (hdim : finrank ℝ P = finrank ℝ (Fin 2 → ℂ) - finrank ℝ ℂ) (z : OnePoint ℂ)
@@ -547,8 +565,9 @@ private theorem normalComplexEquiv_apply (hA : Injective A) (hφA : ∀ x, φ (A
   rfl
 
 omit [FiniteDimensional ℝ P] [Fact (finrank ℝ P = 2 * finrank ℂ ℂ)] in
-/-- The linear forms used to read the normal bundle of the line: a nonzero form `φ` vanishing on the
-plane `range A`, and forms `α`, `β` reading the two coordinates of `ℂ²` on it. -/
+/-- The linear forms used to read the normal bundle of the line: a nonzero form $`\varphi` vanishing
+on the plane {lean}`range A`, and forms $`\alpha`, $`\beta` reading the two coordinates of
+$`\mathbb{C}^2` on it. -/
 private theorem exists_linearForms (hA : Injective A) :
     ∃ φ α β : (Fin 3 → ℂ) →ₗ[ℂ] ℂ, (∀ x, φ (A x) = 0) ∧ φ ≠ 0 ∧ (∀ x, α (A x) = x 0) ∧
       ∀ x, β (A x) = x 1 := by
@@ -564,10 +583,11 @@ private theorem exists_linearForms (hA : Injective A) :
   exact ⟨φ, LinearMap.proj 0 ∘ₗ B, LinearMap.proj 1 ∘ₗ B, fun x ↦ hle ⟨x, rfl⟩, hφ,
     fun x ↦ by simp [hBA], fun x ↦ by simp [hBA]⟩
 
-/-- **The normal bundle of a line of `CP²` has first Chern number `1`.** Let `A : ℂ² → ℂ³` be an
-injective linear map, and `[x] ↦ [A x]` the line of `A`, an embedding of the Riemann sphere into
-`CP²` whose tangent planes are complex lines. Its complex normal bundle `N` has
-`c₁(N)[S²] = 1`: it is isomorphic to `𝒪(1)`. -/
+/-- *The normal bundle of a line of $`\mathrm{CP}^2` has first Chern number $`1`.* Let
+$`A : \mathbb{C}^2 \to \mathbb{C}^3` be an injective linear map, and $`[x] \mapsto [A x]` the line
+of {lean}`A`, an embedding of the Riemann sphere into $`\mathrm{CP}^2` whose tangent planes are
+complex lines. Its complex normal bundle $`N` has $`c_1(N)[S^2] = 1`: it is isomorphic to
+$`\mathcal{O}(1)`. -/
 theorem evalFundamentalClass_firstChernClass_normalComplexStructure_lineEmbedding
     (hA : Injective A) (hdim : finrank ℝ P = finrank ℝ (Fin 2 → ℂ) - finrank ℝ ℂ) :
     letI := (lineEmbedding A hA ∞ (by simp)).normalSpaceFiberBundle (by simp) hdim

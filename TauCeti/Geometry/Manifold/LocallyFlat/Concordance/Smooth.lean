@@ -8,27 +8,30 @@ module
 public import TauCeti.Geometry.Manifold.LocallyFlat.Concordance.Basic
 public import TauCeti.Geometry.Manifold.LocallyFlat.Smooth
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Concordance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth concordances are topological concordances
 
-A smooth concordance (`TauCeti.SmoothEmbedding.Concordance`) between smooth embeddings of
-boundaryless manifolds has for track a smooth embedding of `M × ℝ` into `N × ℝ`, and smooth
-embeddings of boundaryless manifolds are locally flat
-(`TauCeti.IsLocallyFlat.of_isSmoothEmbedding`). So the track is a locally flat embedding, and with
-the same collars it is a topological concordance (`TauCeti.TopologicalConcordance`). This file
-records that comparison: smooth concordance implies topological concordance, the complementary model
-of the topological concordance being the complement of the immersion underlying the track. The
+A smooth concordance ({name}`TauCeti.SmoothEmbedding.Concordance`) between smooth embeddings of
+boundaryless manifolds has for track a smooth embedding of $`M \times \mathbb{R}` into
+$`N \times \mathbb{R}`, and smooth embeddings of boundaryless manifolds are locally flat
+({name}`TauCeti.IsLocallyFlat.of_isSmoothEmbedding`). So the track is a locally flat embedding, and
+with the same collars it is a topological concordance ({name}`TauCeti.TopologicalConcordance`). This
+file records that comparison: smooth concordance implies topological concordance, the complementary
+model of the topological concordance being the complement of the immersion underlying the track. The
 converse fails in general, which is why the two relations are kept apart.
 
 ## Main definitions
 
-* `TauCeti.SmoothEmbedding.Concordance.toTopologicalConcordance`: a smooth concordance, read as a
-  topological concordance.
+* {forward}`TauCeti.SmoothEmbedding.Concordance.toTopologicalConcordance`: a smooth concordance,
+  read as a topological concordance.
 
 ## Main results
 
-* `TauCeti.SmoothEmbedding.Concordant.exists_topologicallyConcordant`: smoothly concordant
+* {forward}`TauCeti.SmoothEmbedding.Concordant.exists_topologicallyConcordant`: smoothly concordant
   embeddings of boundaryless manifolds are topologically concordant, for some complementary model.
 -/
 
@@ -75,7 +78,7 @@ theorem Concordance.topologicallyConcordant (Φ : Concordance f g) :
     TopologicallyConcordant E Φ.toSmoothEmbedding.isImmersion.complement f g :=
   topologicallyConcordant_iff_nonempty.2 ⟨Φ.toTopologicalConcordance⟩
 
-/-- **Smoothly concordant embeddings of boundaryless manifolds are topologically concordant**, for
+/-- *Smoothly concordant embeddings of boundaryless manifolds are topologically concordant*, for
 some complementary model of the topological concordance. -/
 theorem Concordant.exists_topologicallyConcordant (hfg : Concordant f g) :
     ∃ (F' : Type u) (_ : TopologicalSpace F') (_ : Zero F'), TopologicallyConcordant E F' f g := by

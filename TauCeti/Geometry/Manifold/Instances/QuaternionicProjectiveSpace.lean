@@ -8,29 +8,35 @@ module
 public import TauCeti.Topology.QuaternionicProjectiveSpace.Charts
 public import Mathlib.Geometry.Manifold.IsManifold.Basic
 public import TauCeti.Analysis.Calculus.ContDiff.FinInsertNth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard smooth manifold structure on quaternionic projective space
 
 The homogeneous-ratio charts on the quotient of the unit sphere by the unit quaternions form the
-standard atlas on `QuaternionicProjectiveSpace n`, modelled on `ℍⁿ = Fin n → ℍ`, a real vector
-space of dimension `4n`. Their transition maps are products of affine coordinate functions with
-the inverse of a nonvanishing one. Multiplication of quaternions is real bilinear and inversion is
-analytic on the nonzero quaternions, so the transition maps are smooth and `HPⁿ` is a real smooth
-manifold of dimension `4n`.
+standard atlas on
+{forward_lean (ns := TauCeti.QuaternionicProjectiveSpace)}`QuaternionicProjectiveSpace n`, modelled
+on $`\mathbb{H}^n = \operatorname{Fin}(n) \to \mathbb{H}`, a real vector space of dimension $`4n`.
+Their transition maps are products of affine coordinate functions with the inverse of a nonvanishing
+one. Multiplication of quaternions is real bilinear and inversion is analytic on the nonzero
+quaternions, so the transition maps are smooth and $`\mathbb{HP}^n` is a real smooth manifold of
+dimension $`4n`.
 
 ## Main declarations
 
-* `TauCeti.QuaternionicProjectiveSpace.instChartedSpace`: the atlas of homogeneous-ratio charts.
-* `TauCeti.QuaternionicProjectiveSpace.contDiffOn_affineChart_transition`: the transition maps
-  are smooth.
-* `TauCeti.QuaternionicProjectiveSpace.instIsManifold`: `HPⁿ` is a smooth manifold modelled on
-  `ℍⁿ`.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.instChartedSpace`: the atlas of homogeneous-ratio
+  charts.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.contDiffOn_affineChart_transition`: the transition
+  maps are smooth.
+* {forward}`TauCeti.QuaternionicProjectiveSpace.instIsManifold`: $`\mathbb{HP}^n` is a smooth
+  manifold modelled on $`\mathbb{H}^n`.
 
 ## References
 
 * The atlas follows Tau Ceti's complex manifold structure on complex projective space in
-  `TauCeti/Geometry/Manifold/Instances/ComplexProjectiveSpace/Basic.lean`.
+  {module -checked}`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic`.
 -/
 
 public section
@@ -44,7 +50,7 @@ noncomputable section
 
 variable {n : ℕ}
 
-/-- The standard atlas consists of the `n + 1` homogeneous-ratio charts. -/
+/-- The standard atlas consists of the $`n + 1` homogeneous-ratio charts. -/
 instance instChartedSpace : ChartedSpace (Fin n → ℍ) (QuaternionicProjectiveSpace n) where
   atlas := range affineChart
   chartAt p := affineChart (exists_mem_affineOpen p).choose

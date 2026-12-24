@@ -10,45 +10,51 @@ public import TauCeti.Geometry.Manifold.Instances.Stiefel
 public import TauCeti.Geometry.Sphere.LinearIsometry
 public import TauCeti.Analysis.Matrix.EuclideanLin
 public import TauCeti.Topology.Grassmannian.Orthonormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stiefel manifold as a homogeneous space
 
-Linear isometries of a real inner product space `E` act on its orthonormal `k`-frames
-`TauCeti.stiefel E k`, vector by vector and continuously (`TauCeti.stiefel.instMulAction`,
-`TauCeti.stiefel.instContinuousConstSMul`). Projecting a frame to one of its vectors, a point of
-the unit sphere, is equivariant (`TauCeti.stiefelProj_smul`), and when `E` is finite-dimensional
-the action is transitive (`TauCeti.stiefel.instIsPretransitive`): two orthonormal frames have
-the same Gram matrix, so a linear isometry moves one to the other
-(`TauCeti.exists_linearIsometryEquiv_of_inner_eq`).
+Linear isometries of a real inner product space $`E` act on its orthonormal $`k`-frames
+{name}`TauCeti.stiefel` of $`E` and $`k`, vector by vector and continuously
+({forward}`TauCeti.stiefel.instMulAction`, {forward}`TauCeti.stiefel.instContinuousConstSMul`).
+Projecting a frame to one of its vectors, a point of the unit sphere, is equivariant
+({forward}`TauCeti.stiefelProj_smul`), and when $`E` is finite-dimensional the action is transitive
+({forward}`TauCeti.stiefel.instIsPretransitive`): two orthonormal frames have the same Gram matrix,
+so a linear isometry moves one to the other
+({name}`TauCeti.exists_linearIsometryEquiv_of_inner_eq`).
 
-On Euclidean space `ℝᴺ` the Stiefel manifold, which carries the smooth structure, has the same
-points as the orthonormal frames `TauCeti.finiteOrthonormalFrame ℝ r N` of the Grassmannian
-theory, read in the coordinates of `Fin N → ℝ`. The two carriers are homeomorphic
-(`TauCeti.stiefel.finiteOrthonormalFrameHomeomorph`), the homeomorphism sends the action of an
-orthogonal matrix through its linear isometry to its action
-`TauCeti.finiteOrthonormalFrame.unitaryMap` on frames
-(`TauCeti.stiefel.finiteOrthonormalFrameHomeomorph_smul`), and it sends the frame of the first
-`r` standard basis vectors to the standard frame. So the quotient descriptions
-`TauCeti.finiteOrthonormalFrame.unitaryQuotientHomeomorph` and
-`TauCeti.finiteOrthonormalFrame.specialOrthogonalQuotientHomeomorph` of the orthonormal frames,
-by the stabilizers of the standard frame, transfer to the Stiefel manifold by composing with this
-homeomorphism; the composites are not provided as separate declarations.
+On Euclidean space $`\mathbb{R}^N` the Stiefel manifold, which carries the smooth structure, has the
+same points as the orthonormal frames {forward_lean}`TauCeti.finiteOrthonormalFrame ℝ r N` of the
+Grassmannian theory, read in the coordinates of {forward_lean}`Fin N → ℝ`. The two carriers are
+homeomorphic ({forward}`TauCeti.stiefel.finiteOrthonormalFrameHomeomorph`), the homeomorphism sends
+the action of an orthogonal matrix through its linear isometry to its action
+{name}`TauCeti.finiteOrthonormalFrame.unitaryMap` on frames
+({forward}`TauCeti.stiefel.finiteOrthonormalFrameHomeomorph_smul`), and it sends the frame of the
+first $`r` standard basis vectors to the standard frame. So the quotient descriptions
+{name (scope := "TauCeti.Topology.Grassmannian.FrameQuotient")}`TauCeti.finiteOrthonormalFrame.unitaryQuotientHomeomorph`
+and
+{name (scope := "TauCeti.Topology.Grassmannian.FrameQuotient")}`TauCeti.finiteOrthonormalFrame.specialOrthogonalQuotientHomeomorph`
+of the orthonormal frames, by the stabilizers of the standard frame, transfer to the Stiefel
+manifold by composing with this homeomorphism; the composites are not provided as separate
+declarations.
 
 ## Main declarations
 
-* `TauCeti.stiefel.instMulAction`, `TauCeti.stiefel.instContinuousConstSMul`: linear isometries
-  act continuously on orthonormal frames.
-* `TauCeti.stiefelProj_smul`: the projections to the sphere are equivariant.
-* `TauCeti.stiefel.instIsPretransitive`: the action is transitive in finite dimension.
-* `TauCeti.stiefel.finiteOrthonormalFrameHomeomorph`: the Stiefel manifold of `ℝᴺ` is homeomorphic
-  to the orthonormal frames of the Grassmannian theory.
-* `TauCeti.stiefel.finiteOrthonormalFrameHomeomorph_smul`: the homeomorphism intertwines the
-  actions of orthogonal matrices.
+* {forward}`TauCeti.stiefel.instMulAction`, {forward}`TauCeti.stiefel.instContinuousConstSMul`:
+  linear isometries act continuously on orthonormal frames.
+* {forward}`TauCeti.stiefelProj_smul`: the projections to the sphere are equivariant.
+* {forward}`TauCeti.stiefel.instIsPretransitive`: the action is transitive in finite dimension.
+* {forward}`TauCeti.stiefel.finiteOrthonormalFrameHomeomorph`: the Stiefel manifold of
+  $`\mathbb{R}^N` is homeomorphic to the orthonormal frames of the Grassmannian theory.
+* {forward}`TauCeti.stiefel.finiteOrthonormalFrameHomeomorph_smul`: the homeomorphism intertwines
+  the actions of orthogonal matrices.
 
 ## References
 
-* N. Steenrod, *The Topology of Fibre Bundles*, Princeton University Press, 1951, §7 (Stiefel
+* N. Steenrod, _The Topology of Fibre Bundles_, Princeton University Press, 1951, §7 (Stiefel
   manifolds as coset spaces of orthogonal groups).
 -/
 
@@ -66,7 +72,8 @@ section Action
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {k : ℕ}
 
-/-- Linear isometries of `E` act on orthonormal `k`-frames of `E`, vector by vector. -/
+/-- Linear isometries of {lean}`E` act on orthonormal {lean}`k`-frames of {lean}`E`, vector by
+vector. -/
 instance stiefel.instMulAction : MulAction (E ≃ₗᵢ[ℝ] E) (stiefel E k) where
   smul e v := ⟨e ∘ v.val, mem_stiefel_iff.2 ((mem_stiefel_iff.1 v.property).comp_linearIsometryEquiv
       e)⟩
@@ -91,7 +98,7 @@ theorem stiefelProj_smul (e : E ≃ₗᵢ[ℝ] E) (i : Fin k) (v : stiefel E k) 
     stiefelProj E k i (e • v) = e • stiefelProj E k i v :=
   Subtype.ext (by simp)
 
-/-- **Linear isometries act transitively on orthonormal frames** of a finite-dimensional real
+/-- *Linear isometries act transitively on orthonormal frames* of a finite-dimensional real
 inner product space. -/
 instance stiefel.instIsPretransitive [FiniteDimensional ℝ E] :
     IsPretransitive (E ≃ₗᵢ[ℝ] E) (stiefel E k) where
@@ -110,8 +117,9 @@ section Comparison
 
 variable (r N : ℕ)
 
-/-- **The Stiefel manifold of `ℝᴺ` is the space of orthonormal frames** of the Grassmannian
-theory: a frame of `EuclideanSpace ℝ (Fin N)` is read in the coordinates of `Fin N → ℝ`. -/
+/-- *The Stiefel manifold of $`\mathbb{R}^N` is the space of orthonormal frames* of the Grassmannian
+theory: a frame of {lean}`EuclideanSpace ℝ (Fin N)` is read in the coordinates of {lean}`Fin N → ℝ`.
+-/
 def stiefel.finiteOrthonormalFrameHomeomorph :
     stiefel (EuclideanSpace ℝ (Fin N)) r ≃ₜ finiteOrthonormalFrame ℝ r N :=
   (Homeomorph.piCongrRight fun _ ↦ PiLp.homeomorph 2 fun _ : Fin N ↦ ℝ).subtype
@@ -141,8 +149,8 @@ theorem stiefel.finiteOrthonormalFrameHomeomorph_smul (A : orthogonalGroup (Fin 
       finiteOrthonormalFrame.unitaryMap A (finiteOrthonormalFrameHomeomorph r N v) :=
   Subtype.ext <| funext fun i ↦ by simp
 
-/-- The comparison homeomorphism sends the frame of the first `r` standard basis vectors of
-`ℝᴺ` to the standard frame. -/
+/-- The comparison homeomorphism sends the frame of the first {lean}`r` standard basis vectors of
+$`\mathbb{R}^N` to the standard frame. -/
 theorem stiefel.finiteOrthonormalFrameHomeomorph_symm_standard (h : r ≤ N) (i : Fin r) :
     ((finiteOrthonormalFrameHomeomorph r N).symm (finiteOrthonormalFrame.standard ℝ h) :
         Fin r → EuclideanSpace ℝ (Fin N)) i =

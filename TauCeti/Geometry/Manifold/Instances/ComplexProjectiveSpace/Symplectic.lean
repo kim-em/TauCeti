@@ -16,99 +16,120 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.InnerProductSpace.Complex.Basic
 import TauCeti.Geometry.Manifold.DifferentialForm.MapCoeff
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fubini–Study symplectic form of complex projective space
 
-Complex projective space `CPⁿ` is the quotient of the unit sphere `S²ⁿ⁺¹` of `ℂⁿ⁺¹` by the circle
-acting by unit scalars, and the Hopf projection `TauCeti.ComplexProjectiveSpace.mk` is a smooth
-submersion onto it (`TauCeti.ComplexProjectiveSpace.isSubmersion_mk`). This file constructs the
-**Fubini–Study form** `ω_FS` of `CPⁿ` as the symplectic reduction of `ℂⁿ⁺¹` by the diagonal circle:
-it is the unique two-form on `CPⁿ` whose pullback to `S²ⁿ⁺¹` is `1 / π` times the restriction of
-the symplectic form `Im ⟪·, ·⟫_ℂ` of `ℂⁿ⁺¹` (`TauCeti.imInnerSymplecticForm`),
+Complex projective space $`\mathrm{CP}^n` is the quotient of the unit sphere $`S^{2n+1}` of
+$`\mathbb{C}^{n+1}` by the circle acting by unit scalars, and the Hopf projection
+{name}`TauCeti.ComplexProjectiveSpace.mk` is a smooth submersion onto it
+({name}`TauCeti.ComplexProjectiveSpace.isSubmersion_mk`). This file constructs the *Fubini–Study
+form* $`\omega_{FS}` of $`\mathrm{CP}^n` as the symplectic reduction of $`\mathbb{C}^{n+1}` by the
+diagonal circle: it is the unique two-form on $`\mathrm{CP}^n` whose pullback to $`S^{2n+1}` is
+$`1 / \pi` times the restriction of the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of $`\mathbb{C}^{n+1}`
+({name}`TauCeti.imInnerSymplecticForm`),
 
-`mk^* ω_FS = π⁻¹ i^* Im ⟪·, ·⟫_ℂ`,
+$`\operatorname{mk}^* \omega_{FS} = \pi^{-1} i^* \operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`,
 
-for the inclusion `i : S²ⁿ⁺¹ → ℂⁿ⁺¹`. So `ω_FS(dmk u, dmk w) = Im ⟪u, w⟫_ℂ / π` for tangent
-vectors `u, w` of the sphere read in `ℂⁿ⁺¹`
-(`TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk`), and `ω_FS` is symplectic
-(`TauCeti.ComplexProjectiveSpace.isSymplectic_fubiniStudyForm`).
+for the inclusion $`i : S^{2n+1} \to \mathbb{C}^{n+1}`. So
+$`\omega_{FS}(d\operatorname{mk}(u), d\operatorname{mk}(w)) = \operatorname{Im} \langle u, w \rangle_{\mathbb{C}} / \pi`
+for tangent vectors $`u, w` of the sphere read in $`\mathbb{C}^{n+1}`
+({forward}`TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk`), and $`\omega_{FS}` is
+symplectic ({forward}`TauCeti.ComplexProjectiveSpace.isSymplectic_fubiniStudyForm`).
 
-* **Basicness.** Unit scalars are unitary, so they preserve `Im ⟪·, ·⟫_ℂ` and its restriction to
-  the sphere; their orbits are the fibres of `mk`.
-* **Null directions.** At a point `x` of the sphere the tangent space is the real orthogonal
-  complement of `x`, and `Im ⟪v, w⟫_ℂ = ⟪i v, w⟫_ℝ`. So a tangent vector `v` is null for the
-  restricted form exactly when `i v` is a real multiple of `x`, that is, when `v` is a real multiple
-  of `i x` (`TauCeti.ComplexProjectiveSpace.ker_bilinFormAt_mpullback_coe_sphere`). These are
-  exactly the vertical vectors of `mk` (`TauCeti.ComplexProjectiveSpace.ker_mfderiv_mk`), so the
-  descended form is nondegenerate; it is closed because the restricted form is.
+* *Basicness.* Unit scalars are unitary, so they preserve
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` and its restriction to the sphere;
+  their orbits are the fibres of {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk`.
+* *Null directions.* At a point $`x` of the sphere the tangent space is the real orthogonal
+  complement of $`x`, and
+  $`\operatorname{Im} \langle v, w \rangle_{\mathbb{C}} = \langle i v, w \rangle_{\mathbb{R}}`. So a
+  tangent vector $`v` is null for the restricted form exactly when $`i v` is a real multiple of
+  $`x`, that is, when $`v` is a real multiple of $`i x`
+  ({forward}`TauCeti.ComplexProjectiveSpace.ker_bilinFormAt_mpullback_coe_sphere`). These are
+  exactly the vertical vectors of {forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`mk`
+  ({name}`TauCeti.ComplexProjectiveSpace.ker_mfderiv_mk`), so the descended form is nondegenerate;
+  it is closed because the restricted form is.
 
-**The Fubini–Study Hermitian form.** On a unit vector `x` and representatives real-orthogonal to
-`x`, the imaginary part of the homogeneous Fubini–Study Hermitian form
-`TauCeti.fubiniStudyHermitian` is `Im ⟪v, w⟫_ℂ / π`
-(`TauCeti.im_fubiniStudyHermitian_of_re_inner_eq_zero`). So `ω_FS` is the imaginary part of the
-Fubini–Study Hermitian metric
-(`TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk_eq_im_fubiniStudyHermitian`),
-with the normalization `ω_FS = (i / 2π) ∂ ∂bar log ‖z‖²` of that form. In the affine chart
-`X_k ≠ 0`, pulled back along its parametrization `affineParam k`, it is the imaginary part of the
-Hermitian form at the homogeneous coordinate vector `affineVector k z` on the lifts
-`insertZeroL k v` of tangent vectors
-(`TauCeti.ComplexProjectiveSpace.eval₂_mpullback_affineParam_fubiniStudyForm`), whose coordinate
-expression is `TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL`. The
-derivative of the unit representative `a(z) / ‖a(z)‖` differs from `‖a(z)‖⁻¹` times the lift by a
-real multiple of `a(z)`, which the Hermitian form does not see.
+*The Fubini–Study Hermitian form.* On a unit vector $`x` and representatives real-orthogonal to
+$`x`, the imaginary part of the homogeneous Fubini–Study Hermitian form
+{name}`TauCeti.fubiniStudyHermitian` is $`\operatorname{Im} \langle v, w \rangle_{\mathbb{C}} / \pi`
+({name}`TauCeti.im_fubiniStudyHermitian_of_re_inner_eq_zero`). So $`\omega_{FS}` is the imaginary
+part of the Fubini–Study Hermitian metric
+({forward}`TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk_eq_im_fubiniStudyHermitian`),
+with the normalization $`\omega_{FS} = \frac{i}{2\pi} \partial \bar{\partial} \log \|z\|^2` of that
+form. In the affine chart $`X_k \ne 0`, pulled back along its parametrization
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`affineParam k`, it is the imaginary part of
+the Hermitian form at the homogeneous coordinate vector
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`affineVector k z` on the lifts
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`insertZeroL k v` of tangent vectors
+({forward}`TauCeti.ComplexProjectiveSpace.eval₂_mpullback_affineParam_fubiniStudyForm`), whose
+coordinate expression is
+{name}`TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL`. The derivative
+of the unit representative $`a(z) / \|a(z)\|` differs from $`\|a(z)\|^{-1}` times the lift by a real
+multiple of $`a(z)`, which the Hermitian form does not see.
 
-**Compatibility with the complex structure.** The tangent space of `CPⁿ` at `x` is `ℂⁿ`, read in the
-preferred chart `X_k ≠ 0` at `x`, whose parametrization `affineParam k` has the identity as
-derivative at the chart point of `x`. So the chart expression computes `ω_FS` at `x` directly:
-`ω_FS(v, w) = Im H(v', w')`, for the Fubini–Study Hermitian form `H` at the homogeneous coordinate
-vector of `x` and the lifts `v'`, `w'` of `v`, `w`. Since `H` is sesquilinear, `ω_FS` is invariant
-under multiplication by `i`, and `ω_FS(v, i v) = Re H(v', v')` is positive for `v ≠ 0`
-(`TauCeti.ComplexProjectiveSpace.re_fubiniStudyHermitian_affineVector_insertZeroL_self_pos`). Hence
-`ω_FS` is compatible with the standard complex structure of `CPⁿ`
-(`TauCeti.ComplexProjectiveSpace.compatible_fubiniStudyForm`): `(CPⁿ, ω_FS, i)` is Kähler.
+*Compatibility with the complex structure.* The tangent space of $`\mathrm{CP}^n` at $`x` is
+$`\mathbb{C}^n`, read in the preferred chart $`X_k \ne 0` at $`x`, whose parametrization
+{forward_lean (ns := TauCeti.ComplexProjectiveSpace)}`affineParam k` has the identity as derivative
+at the chart point of $`x`. So the chart expression computes $`\omega_{FS}` at $`x` directly:
+$`\omega_{FS}(v, w) = \operatorname{Im} H(v', w')`, for the Fubini–Study Hermitian form $`H` at the
+homogeneous coordinate vector of $`x` and the lifts $`v'`, $`w'` of $`v`, $`w`. Since $`H` is
+sesquilinear, $`\omega_{FS}` is invariant under multiplication by $`i`, and
+$`\omega_{FS}(v, i v) = \operatorname{Re} H(v', v')` is positive for $`v \ne 0`
+({name}`TauCeti.ComplexProjectiveSpace.re_fubiniStudyHermitian_affineVector_insertZeroL_self_pos`).
+Hence $`\omega_{FS}` is compatible with the standard complex structure of $`\mathrm{CP}^n`
+({forward}`TauCeti.ComplexProjectiveSpace.compatible_fubiniStudyForm`):
+$`(\mathrm{CP}^n, \omega_{FS}, i)` is Kähler.
 
 ## Main definitions
 
-* `TauCeti.ComplexProjectiveSpace.fubiniStudyForm n`: the Fubini–Study form of `CPⁿ`.
+* {forward_lean}`TauCeti.ComplexProjectiveSpace.fubiniStudyForm n`: the Fubini–Study form of
+  $`\mathrm{CP}^n`.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.ker_bilinFormAt_mpullback_coe_sphere`: the null directions of
-  the restriction of `Im ⟪·, ·⟫_ℂ` to `S²ⁿ⁺¹` at `x` are the real multiples of `i x`.
-* `TauCeti.ComplexProjectiveSpace.mpullback_mpullback_coe_sphere_of_im_inner_map_map`: this
+* {forward}`TauCeti.ComplexProjectiveSpace.ker_bilinFormAt_mpullback_coe_sphere`: the null
+  directions of the restriction of $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to
+  $`S^{2n+1}` at $`x` are the real multiples of $`i x`.
+* {forward}`TauCeti.ComplexProjectiveSpace.mpullback_mpullback_coe_sphere_of_im_inner_map_map`: this
   restriction is invariant under every map of the sphere induced by a real linear map preserving
-  `Im ⟪·, ·⟫_ℂ`, such as a unitary map; a real linear map multiplying `Im ⟪·, ·⟫_ℂ` by `c`
-  multiplies it by `c`
-  (`TauCeti.ComplexProjectiveSpace.mpullback_mpullback_coe_sphere_of_im_inner_map_map_eq_mul`).
-* `TauCeti.ComplexProjectiveSpace.mpullback_smul_mpullback_coe_sphere`: in particular it is
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, such as a unitary map; a real
+  linear map multiplying $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` by $`c`
+  multiplies it by $`c`
+  ({forward}`TauCeti.ComplexProjectiveSpace.mpullback_mpullback_coe_sphere_of_im_inner_map_map_eq_mul`).
+* {forward}`TauCeti.ComplexProjectiveSpace.mpullback_smul_mpullback_coe_sphere`: in particular it is
   invariant under the circle acting by unit scalars.
-* `TauCeti.ComplexProjectiveSpace.mpullback_mk_fubiniStudyForm`: its pullback to the sphere is
-  `π⁻¹` times the restriction of `Im ⟪·, ·⟫_ℂ`.
-* `TauCeti.ComplexProjectiveSpace.eq_fubiniStudyForm_iff`: it is the only two-form with this
-  pullback.
-* `TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk`: its values on images of
-  tangent vectors of the sphere.
-* `TauCeti.ComplexProjectiveSpace.isSymplectic_fubiniStudyForm`: it is symplectic.
-* `TauCeti.ComplexProjectiveSpace.isSmoothForm_fubiniStudyForm`,
-  `TauCeti.ComplexProjectiveSpace.mextDeriv_fubiniStudyForm`: it is `C¹` and closed, as the
-  integral over spheres requires.
-* `TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk_eq_im_fubiniStudyHermitian`:
+* {forward}`TauCeti.ComplexProjectiveSpace.mpullback_mk_fubiniStudyForm`: its pullback to the sphere
+  is $`\pi^{-1}` times the restriction of
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`.
+* {forward}`TauCeti.ComplexProjectiveSpace.eq_fubiniStudyForm_iff`: it is the only two-form with
+  this pullback.
+* {forward}`TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk`: its values on images
+  of tangent vectors of the sphere.
+* {forward}`TauCeti.ComplexProjectiveSpace.isSymplectic_fubiniStudyForm`: it is symplectic.
+* {forward}`TauCeti.ComplexProjectiveSpace.isSmoothForm_fubiniStudyForm`,
+  {forward}`TauCeti.ComplexProjectiveSpace.mextDeriv_fubiniStudyForm`: it is $`C^1` and closed, as
+  the integral over spheres requires.
+* {forward}`TauCeti.ComplexProjectiveSpace.eval₂_fubiniStudyForm_mfderiv_mk_eq_im_fubiniStudyHermitian`:
   it is the imaginary part of the homogeneous Fubini–Study Hermitian form.
-* `TauCeti.ComplexProjectiveSpace.eval₂_mpullback_affineParam_fubiniStudyForm`: its expression in
-  the affine chart `X_k ≠ 0`.
-* `TauCeti.ComplexProjectiveSpace.compatible_fubiniStudyForm`: it is compatible with the standard
-  complex structure of `CPⁿ`.
+* {forward}`TauCeti.ComplexProjectiveSpace.eval₂_mpullback_affineParam_fubiniStudyForm`: its
+  expression in the affine chart $`X_k \ne 0`.
+* {forward}`TauCeti.ComplexProjectiveSpace.compatible_fubiniStudyForm`: it is compatible with the
+  standard complex structure of $`\mathrm{CP}^n`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 23 (symplectic reduction, with `CPⁿ` as the reduction of `ℂⁿ⁺¹` by the
-  diagonal circle).
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 23 (symplectic reduction, with $`\mathrm{CP}^n` as the reduction of
+  $`\mathbb{C}^{n+1}` by the diagonal circle).
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 5.4 (symplectic reduction).
-* J.-P. Demailly, *Complex Analytic and Differential Geometry*, Chapter VI, (4.4) (the
-  normalization `ω_FS = (i / 2π) ∂ ∂bar log ‖z‖²`).
+* J.-P. Demailly, _Complex Analytic and Differential Geometry_, Chapter VI, (4.4) (the
+  normalization $`\omega_{FS} = \frac{i}{2\pi} \partial \bar{\partial} \log \|z\|^2`).
 -/
 
 public section
@@ -123,16 +144,19 @@ namespace TauCeti.ComplexProjectiveSpace
 
 variable {n : ℕ}
 
-/-! ### The restriction of `Im ⟪·, ·⟫_ℂ` to the sphere -/
+/-! ### The restriction of $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the
+sphere -/
 
-/-- The restriction to `S²ⁿ⁺¹` of the symplectic form `Im ⟪·, ·⟫_ℂ` of `ℂⁿ⁺¹`. -/
+/-- The restriction to $`S^{2n+1}` of the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of $`\mathbb{C}^{n+1}`. -/
 private abbrev sphereForm (n : ℕ) :
     SmoothTwoForm (𝓡 (2 * n + 1)) (sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :=
   SmoothForm.mpullback
     ((↑) : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 → EuclideanSpace ℂ (Fin (n + 1)))
     contMDiff_coe_sphere (imInnerSymplecticForm (EuclideanSpace ℂ (Fin (n + 1)))).constSmooth
 
-/-- The restricted form evaluates as `Im ⟪·, ·⟫_ℂ` on the tangent vectors read in `ℂⁿ⁺¹`. -/
+/-- The restricted form evaluates as $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+on the tangent vectors read in $`\mathbb{C}^{n+1}`. -/
 private theorem eval₂_sphereForm (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
     (u w : TangentSpace (𝓡 (2 * n + 1)) x) :
     SmoothBundleForm.eval₂ (sphereForm n) x u w =
@@ -145,9 +169,11 @@ private theorem eval₂_sphereForm (x : sphere (0 : EuclideanSpace ℂ (Fin (n +
   rw [SmoothForm.eval₂_mpullback, SymplecticForm.eval₂_constSmooth_mfderiv_eq,
     imInnerSymplecticForm_apply]
 
-/-- **The null directions of the restriction of `Im ⟪·, ·⟫_ℂ` to the sphere** at `x` are the
-tangent vectors carried by the inclusion to real multiples of `i x`: the characteristic foliation
-of `S²ⁿ⁺¹ ⊂ ℂⁿ⁺¹` is the foliation by the orbits of the circle acting by unit scalars. -/
+/-- *The null directions of the restriction of
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the sphere* at {lean}`x` are the
+tangent vectors carried by the inclusion to real multiples of $`i x`: the characteristic foliation
+of $`S^{2n+1} \subset \mathbb{C}^{n+1}` is the foliation by the orbits of the circle acting by unit
+scalars. -/
 theorem ker_bilinFormAt_mpullback_coe_sphere
     (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     LinearMap.ker ((SmoothForm.mpullback
@@ -167,10 +193,13 @@ theorem ker_bilinFormAt_mpullback_coe_sphere
     (injective_mvfderiv_subtypeVal_sphere x) _).symm.trans ?_
   rw [SymplecticForm.map_ker_bilinFormAt_mpullback_coe_sphere _ (K := (I • ·)) hK x]
 
-/-- **Linear maps rescaling `Im ⟪·, ·⟫_ℂ` rescale its restriction to the sphere.** If a smooth map
-`f` of `S²ⁿ⁺¹` is the restriction of a real linear map `L` of `ℂⁿ⁺¹` with
-`Im ⟪L u, L w⟫_ℂ = c Im ⟪u, w⟫_ℂ`, then `f` pulls the restriction of `Im ⟪·, ·⟫_ℂ` to the sphere
-back to `c` times itself. For instance coordinatewise conjugation has `c = -1`. -/
+/-- *Linear maps rescaling $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` rescale
+its restriction to the sphere.* If a smooth map {lean}`f` of $`S^{2n+1}` is the restriction of a
+real linear map {lean}`L` of $`\mathbb{C}^{n+1}` with
+$`\operatorname{Im} \langle L u, L w \rangle_{\mathbb{C}} = c \operatorname{Im} \langle u, w \rangle_{\mathbb{C}}`,
+then {lean}`f` pulls the restriction of
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the sphere back to {lean}`c` times
+itself. For instance coordinatewise conjugation has $`c = -1`. -/
 theorem mpullback_mpullback_coe_sphere_of_im_inner_map_map_eq_mul
     {f : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 →
       sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1}
@@ -198,9 +227,12 @@ theorem mpullback_mpullback_coe_sphere_of_im_inner_map_map_eq_mul
   rw [SmoothForm.mpullback_mpullback_of_comp_eq _ _ contMDiff_coe_sphere L.contMDiff
     (funext hfL), hL', map_smul]
 
-/-- **Linear symmetries of `Im ⟪·, ·⟫_ℂ` preserve its restriction to the sphere.** If a smooth map
-`f` of `S²ⁿ⁺¹` is the restriction of a real linear map `L` of `ℂⁿ⁺¹` preserving `Im ⟪·, ·⟫_ℂ`, then
-`f` preserves the restriction of `Im ⟪·, ·⟫_ℂ` to the sphere. -/
+/-- *Linear symmetries of $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` preserve
+its restriction to the sphere.* If a smooth map {lean}`f` of $`S^{2n+1}` is the restriction of a
+real linear map {lean}`L` of $`\mathbb{C}^{n+1}` preserving
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, then {lean}`f` preserves the
+restriction of $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the sphere.
+-/
 theorem mpullback_mpullback_coe_sphere_of_im_inner_map_map
     {f : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 →
       sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1}
@@ -219,8 +251,9 @@ theorem mpullback_mpullback_coe_sphere_of_im_inner_map_map
   rw [mpullback_mpullback_coe_sphere_of_im_inner_map_map_eq_mul hf L 1
     (fun u w ↦ by rw [hL, one_mul]) hfL, one_smul]
 
-/-- **The restriction of `Im ⟪·, ·⟫_ℂ` to the sphere is invariant under the circle** acting by
-unit scalars, which acts on `ℂⁿ⁺¹` by unitary maps. -/
+/-- *The restriction of $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the sphere
+is invariant under the circle* acting by unit scalars, which acts on $`\mathbb{C}^{n+1}` by unitary
+maps. -/
 theorem mpullback_smul_mpullback_coe_sphere (c : Circle) :
     SmoothForm.mpullback (fun z : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1 ↦ c • z)
         (ContMDiffSMul.contMDiff_const_smul (I := 𝓡 1) c)
@@ -240,7 +273,8 @@ theorem mpullback_smul_mpullback_coe_sphere (c : Circle) :
     (Circle.coe_smul_sphere c)
 
 /-- The restricted form is basic for the Hopf projection: it is invariant under the circle, whose
-orbits are the fibres of `mk`, and the vertical vectors of `mk` are its null directions. -/
+orbits are the fibres of {name}`mk`, and the vertical vectors of {name}`mk` are its null directions.
+-/
 private theorem isBasic_sphereForm :
     RoughForm.IsBasic (V := ℝ) 𝓘(ℝ, Fin n → ℂ) (mk n) (sphereForm n).val :=
   SmoothTwoForm.isBasic_of_mpullback_eq_of_ker_mfderiv_le (τ := fun (c : Circle) z ↦ c • z)
@@ -257,17 +291,19 @@ private theorem isBasic_sphereForm :
 /-! ### The Fubini–Study form -/
 
 variable (n) in
-/-- **The Fubini–Study form** of complex projective space `CPⁿ`: the descent along the Hopf
-projection `mk : S²ⁿ⁺¹ → CPⁿ` of `1 / π` times the restriction to `S²ⁿ⁺¹` of the symplectic form
-`Im ⟪·, ·⟫_ℂ` of `ℂⁿ⁺¹`. It is the unique two-form with this pullback
-(`TauCeti.ComplexProjectiveSpace.eq_fubiniStudyForm_iff`), and it is symplectic
-(`TauCeti.ComplexProjectiveSpace.isSymplectic_fubiniStudyForm`). -/
+/-- *The Fubini–Study form* of complex projective space $`\mathrm{CP}^n`: the descent along the Hopf
+projection $`\operatorname{mk} : S^{2n+1} \to \mathrm{CP}^n` of $`1 / \pi` times the restriction to
+$`S^{2n+1}` of the symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of
+$`\mathbb{C}^{n+1}`. It is the unique two-form with this pullback
+({forward}`TauCeti.ComplexProjectiveSpace.eq_fubiniStudyForm_iff`), and it is symplectic
+({forward}`TauCeti.ComplexProjectiveSpace.isSymplectic_fubiniStudyForm`). -/
 def fubiniStudyForm : SmoothTwoForm 𝓘(ℝ, Fin n → ℂ) (ComplexProjectiveSpace n) :=
   Real.pi⁻¹ • SmoothForm.descendedForm (isSubmersion_mk ∞) (mk_surjective n) (sphereForm n)
     isBasic_sphereForm
 
-/-- **The pullback of the Fubini–Study form to the sphere** is `1 / π` times the restriction to
-`S²ⁿ⁺¹` of the symplectic form `Im ⟪·, ·⟫_ℂ` of `ℂⁿ⁺¹`. -/
+/-- *The pullback of the Fubini–Study form to the sphere* is $`1 / \pi` times the restriction to
+$`S^{2n+1}` of the symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of
+$`\mathbb{C}^{n+1}`. -/
 theorem mpullback_mk_fubiniStudyForm :
     SmoothForm.mpullback (mk n) (contMDiff_mk ∞) (fubiniStudyForm n) =
       Real.pi⁻¹ • SmoothForm.mpullback
@@ -277,9 +313,10 @@ theorem mpullback_mk_fubiniStudyForm :
   rw [fubiniStudyForm, SmoothForm.mpullback_smul]
   exact congrArg (Real.pi⁻¹ • ·) SmoothForm.mpullback_descendedForm
 
-/-- **The Fubini–Study form is characterized by its pullback to the sphere**: a two-form on `CPⁿ`
-is the Fubini–Study form exactly when its pullback along the Hopf projection is `1 / π` times the
-restriction to `S²ⁿ⁺¹` of the symplectic form `Im ⟪·, ·⟫_ℂ` of `ℂⁿ⁺¹`. -/
+/-- *The Fubini–Study form is characterized by its pullback to the sphere*: a two-form on
+$`\mathrm{CP}^n` is the Fubini–Study form exactly when its pullback along the Hopf projection is
+$`1 / \pi` times the restriction to $`S^{2n+1}` of the symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of $`\mathbb{C}^{n+1}`. -/
 theorem eq_fubiniStudyForm_iff {η : SmoothTwoForm 𝓘(ℝ, Fin n → ℂ) (ComplexProjectiveSpace n)} :
     η = fubiniStudyForm n ↔
       SmoothForm.mpullback (mk n) (contMDiff_mk ∞) η =
@@ -291,9 +328,10 @@ theorem eq_fubiniStudyForm_iff {η : SmoothTwoForm 𝓘(ℝ, Fin n → ℂ) (Com
   exact (SmoothForm.mpullback_injective_of_surjective (contMDiff_mk ∞) (mk_surjective n)
     surjective_mfderiv_mk).eq_iff.symm
 
-/-- **The Fubini–Study form on the image of the sphere.** For tangent vectors `u, w` of `S²ⁿ⁺¹` at
-`x`, read in `ℂⁿ⁺¹`, the Fubini–Study form takes the value `Im ⟪u, w⟫_ℂ / π` on their images under
-the derivative of the Hopf projection. As this derivative is onto, this determines the form. -/
+/-- *The Fubini–Study form on the image of the sphere.* For tangent vectors $`u, w` of $`S^{2n+1}`
+at {lean}`x`, read in $`\mathbb{C}^{n+1}`, the Fubini–Study form takes the value
+$`\operatorname{Im} \langle u, w \rangle_{\mathbb{C}} / \pi` on their images under the derivative of
+the Hopf projection. As this derivative is onto, this determines the form. -/
 theorem eval₂_fubiniStudyForm_mfderiv_mk (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
     (u w : TangentSpace (𝓡 (2 * n + 1)) x) :
     SmoothBundleForm.eval₂ (fubiniStudyForm n) (mk n x)
@@ -308,9 +346,10 @@ theorem eval₂_fubiniStudyForm_mfderiv_mk (x : sphere (0 : EuclideanSpace ℂ (
   rw [← SmoothForm.eval₂_mpullback (mk n) (contMDiff_mk ∞), mpullback_mk_fubiniStudyForm,
     SmoothForm.eval₂_smul, eval₂_sphereForm, smul_eq_mul, inv_mul_eq_div]
 
-/-- **The Fubini–Study form is symplectic.** It is closed since the restriction of the closed form
-`Im ⟪·, ·⟫_ℂ` to the sphere is, and nondegenerate since the null directions of that restriction,
-the real multiples of `i x` at `x`, are exactly the vertical directions of the Hopf projection. -/
+/-- *The Fubini–Study form is symplectic.* It is closed since the restriction of the closed form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` to the sphere is, and nondegenerate
+since the null directions of that restriction, the real multiples of $`i x` at $`x`, are exactly the
+vertical directions of the Hopf projection. -/
 theorem isSymplectic_fubiniStudyForm : (fubiniStudyForm n).IsSymplectic :=
   (SmoothTwoForm.isSymplectic_descendedForm_iff.2
     ⟨(SymplecticForm.isClosed_constSmooth _).mpullback _ contMDiff_coe_sphere,
@@ -318,7 +357,7 @@ theorem isSymplectic_fubiniStudyForm : (fubiniStudyForm n).IsSymplectic :=
     (inv_ne_zero Real.pi_ne_zero)
 
 variable (n) in
-/-- The Fubini–Study form is `C¹`, the regularity at which forms are integrated over spheres. -/
+/-- The Fubini–Study form is $`C^1`, the regularity at which forms are integrated over spheres. -/
 theorem isSmoothForm_fubiniStudyForm :
     IsSmoothForm 𝓘(ℝ, Fin n → ℂ) 1 (fubiniStudyForm n).val :=
   (fubiniStudyForm n).isSmoothForm.of_le (by simp)
@@ -330,11 +369,11 @@ theorem mextDeriv_fubiniStudyForm : mextDeriv (fubiniStudyForm n).val = 0 :=
 
 /-! ### The Fubini–Study form and the Fubini–Study Hermitian form -/
 
-/-- **The Fubini–Study form is the imaginary part of the Fubini–Study Hermitian form.** At the
-image `[x]` of a point `x` of `S²ⁿ⁺¹`, the Fubini–Study form takes on the images of tangent vectors
-`u, w` of the sphere the value `Im H_x(u, w)` of the homogeneous Fubini–Study Hermitian form
-`TauCeti.fubiniStudyHermitian`, with `u` and `w` read in `ℂⁿ⁺¹` as representatives of tangent
-vectors of `CPⁿ` at `[x]`. -/
+/-- *The Fubini–Study form is the imaginary part of the Fubini–Study Hermitian form.* At the image
+$`[x]` of a point {lean}`x` of $`S^{2n+1}`, the Fubini–Study form takes on the images of tangent
+vectors $`u, w` of the sphere the value $`\operatorname{Im} H_x(u, w)` of the homogeneous
+Fubini–Study Hermitian form {name}`TauCeti.fubiniStudyHermitian`, with {lean}`u` and {lean}`w` read
+in $`\mathbb{C}^{n+1}` as representatives of tangent vectors of $`\mathrm{CP}^n` at $`[x]`. -/
 theorem eval₂_fubiniStudyForm_mfderiv_mk_eq_im_fubiniStudyHermitian
     (x : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) (u w : TangentSpace (𝓡 (2 * n + 1)) x) :
     SmoothBundleForm.eval₂ (fubiniStudyForm n) (mk n x)
@@ -358,9 +397,9 @@ theorem eval₂_fubiniStudyForm_mfderiv_mk_eq_im_fubiniStudyHermitian
   simpa using (im_fubiniStudyHermitian_of_re_inner_eq_zero (norm_eq_of_mem_sphere x) (horth u)
     (horth w)).symm
 
-/-- The derivative of the unit representative `z ↦ a(z) / ‖a(z)‖` of the affine point `z` of the
-chart `X_k ≠ 0`, `a = affineVector k`, is `‖a(z)‖⁻¹` times the lift `insertZeroL k v` plus a real
-multiple of `a(z)`. -/
+/-- The derivative of the unit representative $`z \mapsto a(z) / \|a(z)\|` of the affine point
+{lean}`z` of the chart $`X_k \ne 0`, {forward_lean}`a = affineVector k`, is $`\|a(z)\|^{-1}` times
+the lift {forward_lean}`insertZeroL k v` plus a real multiple of $`a(z)`. -/
 private theorem exists_fderiv_coe_affineUnitVector (k : Fin (n + 1)) (z : Fin n → ℂ) :
     ∃ φ : (Fin n → ℂ) →L[ℝ] ℝ, ∀ v : Fin n → ℂ,
       fderiv ℝ (fun y ↦ (affineUnitVector k y : EuclideanSpace ℂ (Fin (n + 1)))) z v =
@@ -378,13 +417,14 @@ private theorem exists_fderiv_coe_affineUnitVector (k : Fin (n + 1)) (z : Fin n 
   refine (congrArg (fun L ↦ L v) (hg.hasFDerivAt.smul ha).fderiv).trans ?_
   simp
 
-/-- **The Fubini–Study form in an affine chart.** Pulled back along the parametrization
-`affineParam k` of the chart `X_k ≠ 0`, the Fubini–Study form at the affine coordinates `z` is the
-imaginary part of the homogeneous Fubini–Study Hermitian form at the homogeneous coordinate vector
-`affineVector k z`, evaluated on the lifts `insertZeroL k v`, `insertZeroL k w` of the coordinate
-tangent vectors. With `fubiniStudyHermitian_affineVector_insertZeroL` this is the coordinate
-expression `ω_FS = (i / 2π) ∑ (δ_ij / r - conj (z_i) z_j / r²) dz_i ∧ dconj (z_j)`,
-`r = 1 + ∑ |z_l|²`. -/
+/-- *The Fubini–Study form in an affine chart.* Pulled back along the parametrization
+{lean}`affineParam k` of the chart $`X_k \ne 0`, the Fubini–Study form at the affine coordinates
+{lean}`z` is the imaginary part of the homogeneous Fubini–Study Hermitian form at the homogeneous
+coordinate vector {lean}`affineVector k z`, evaluated on the lifts {lean}`insertZeroL k v`,
+{lean}`insertZeroL k w` of the coordinate tangent vectors. With
+{name}`fubiniStudyHermitian_affineVector_insertZeroL` this is the coordinate expression
+$`\omega_{FS} = \frac{i}{2\pi} \sum (\delta_{ij} / r - \overline{z_i} z_j / r^2)\, dz_i \wedge d\overline{z_j}`,
+$`r = 1 + \sum |z_l|^2`. -/
 theorem eval₂_mpullback_affineParam_fubiniStudyForm (k : Fin (n + 1)) (z : Fin n → ℂ)
     (v w : TangentSpace 𝓘(ℝ, Fin n → ℂ) z) :
     SmoothBundleForm.eval₂
@@ -434,9 +474,10 @@ theorem eval₂_mpullback_affineParam_fubiniStudyForm (k : Fin (n + 1)) (z : Fin
 
 /-! ### Compatibility with the complex structure -/
 
-/-- The Fubini–Study form at `x`, on tangent vectors with coordinates `v`, `w` in the preferred
-chart `X_k ≠ 0` at `x`: the imaginary part of the homogeneous Fubini–Study Hermitian form at the
-homogeneous coordinate vector of `x` on the lifts `insertZeroL k v`, `insertZeroL k w`. -/
+/-- The Fubini–Study form at {lean}`x`, on tangent vectors with coordinates {lean}`v`, {lean}`w` in
+the preferred chart $`X_k \ne 0` at {lean}`x`: the imaginary part of the homogeneous Fubini–Study
+Hermitian form at the homogeneous coordinate vector of {lean}`x` on the lifts
+{forward_lean}`insertZeroL k v`, {forward_lean}`insertZeroL k w`. -/
 private theorem eval₂_fubiniStudyForm_eq_im_fubiniStudyHermitian (x : ComplexProjectiveSpace n)
     (v w : Fin n → ℂ) :
     SmoothBundleForm.eval₂ (fubiniStudyForm n) x v w =
@@ -450,9 +491,9 @@ private theorem eval₂_fubiniStudyForm_eq_im_fubiniStudyHermitian (x : ComplexP
   rwa [mfderiv_affineParam_chartAt_apply x v, mfderiv_affineParam_chartAt_apply x w,
     affineParam_chartAt] at h
 
-/-- **The Fubini–Study form is compatible with the complex structure** of `CPⁿ`: it is invariant
-under multiplication by `i` on the tangent spaces, and `ω_FS(v, i v) > 0` for `v ≠ 0`. So `ω_FS`
-is a Kähler form for the standard complex structure. -/
+/-- *The Fubini–Study form is compatible with the complex structure* of $`\mathrm{CP}^n`: it is
+invariant under multiplication by $`i` on the tangent spaces, and $`\omega_{FS}(v, i v) > 0` for
+$`v \ne 0`. So $`\omega_{FS}` is a Kähler form for the standard complex structure. -/
 theorem compatible_fubiniStudyForm :
     (fubiniStudyForm n).Compatible
       (SmoothAlmostComplexStructure.ofComplexManifold (Fin n → ℂ) (ComplexProjectiveSpace n)) := by

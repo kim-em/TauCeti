@@ -10,72 +10,85 @@ public import TauCeti.Geometry.Manifold.Instances.Grassmannian
 public import TauCeti.Geometry.Manifold.IsManifold.Pi
 public import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transverse evaluation of the pointed line incidence manifold
 
-The pointed line incidence correspondence `TauCeti.ComplexProjectiveSpace.pointedLineIncidence n
-(Fin 3)` of `CPⁿ⁺¹` consists of the pairs `(W, x)` of a plane `W` of `ℂⁿ⁺²` and three points `x 0`,
-`x 1`, `x 2` of the line `ℙ(W)`. It is a compact complex submanifold of
-`Gr(2, n + 2) × (CPⁿ⁺¹)³` of dimension `2 n + 3`
-(`TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`), so
-`TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding` gives it a complex manifold structure for
-which the inclusion is an analytic embedding. This file proves that its evaluation at the three
-points (`TauCeti.ComplexProjectiveSpace.pointedLineIncidenceEval`) is transverse to
-`H × {p} × {q}`, for a hyperplane `H = ℙ(ker φ)` and two distinct points `p`, `q` off `H`, at the
-one point `y` that it sends there
-(`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`): the line through `p` and
-`q`, marked at its point on `H`.
+The pointed line incidence correspondence
+{forward_lean}`TauCeti.ComplexProjectiveSpace.pointedLineIncidence n (Fin 3)` of
+$`\mathbb{CP}^{n+1}` consists of the pairs $`(W, x)` of a plane $`W` of $`\mathbb{C}^{n+2}` and
+three points $`x(0)`, $`x(1)`, $`x(2)` of the line $`\mathbb{P}(W)`. It is a compact complex
+submanifold of $`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^3` of dimension $`2n + 3`
+({name (scope := "TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Submanifold")}`TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`),
+so
+{name (scope := "TauCeti.Geometry.Manifold.AnalyticSubmanifold.Transport")}`TauCeti.IsMAnalyticSubmanifold.exists_isSmoothEmbedding`
+gives it a complex manifold structure for which the inclusion is an analytic embedding. This file
+proves that its evaluation at the three points
+({name}`TauCeti.ComplexProjectiveSpace.pointedLineIncidenceEval`) is transverse to
+$`H \times \{p\} \times \{q\}`, for a hyperplane $`H = \mathbb{P}(\ker \varphi)` and two distinct
+points $`p`, $`q` off $`H`, at the one point $`y` that it sends there
+({name}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`): the line through
+$`p` and $`q`, marked at its point on $`H`.
 
-* **Transversality.** The range of the derivative of the evaluation at `y` and the tangent space
-  of `H × {p} × {q}` span the tangent space of `ℙⁿ⁺¹ × ℙⁿ⁺¹ × ℙⁿ⁺¹`
-  (`range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top`).
-* **Isolation.** Only the zero tangent vector at `y` is sent into the tangent space of
-  `H × {p} × {q}`
-  (`comap_mfderiv_pointedLineIncidenceEval_range_mfderiv_map_eq_bot`).
+* *Transversality.* The range of the derivative of the evaluation at $`y` and the tangent space of
+  $`H \times \{p\} \times \{q\}` span the tangent space of
+  $`\mathbb{P}^{n+1} \times \mathbb{P}^{n+1} \times \mathbb{P}^{n+1}`
+  ({forward (full := TauCeti.ComplexProjectiveSpace.range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top)}`range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top`).
+* *Isolation.* Only the zero tangent vector at $`y` is sent into the tangent space of
+  $`H \times \{p\} \times \{q\}`
+  ({forward (full := TauCeti.ComplexProjectiveSpace.comap_mfderiv_pointedLineIncidenceEval_range_mfderiv_map_eq_bot)}`comap_mfderiv_pointedLineIncidenceEval_range_mfderiv_map_eq_bot`).
 
 Both hold for every manifold structure on the correspondence whose inclusion into
-`Gr(2, n + 2) × (CPⁿ⁺¹)³` is a `C^k` embedding, `k ≥ 1`, the second when the structure has the
-dimension `2 n + 3` of the correspondence. Together with the uniqueness of `y`, they say that the
-evaluation meets `H × {p} × {q}` transversally in exactly one point, the geometric input of the
-three-point count `⟨x, xⁿ⁺¹, xⁿ⁺¹⟩_L = 1` of the hyperplane class `x` in the line class `L`.
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^3` is a $`C^k` embedding, $`k \ge 1`, the
+second when the structure has the dimension $`2n + 3` of the correspondence. Together with the
+uniqueness of $`y`, they say that the evaluation meets $`H \times \{p\} \times \{q\}` transversally
+in exactly one point, the geometric input of the three-point count
+$`\langle x, x^{n+1}, x^{n+1}\rangle_L = 1` of the hyperplane class $`x` in the line class $`L`.
 
-The point `y` is the point of a three-pointed line
-(`TauCeti.ComplexProjectiveSpace.markedLinePoint`), and the three-pointed lines form the open
-subset `TauCeti.markedLineSpace ℂ (n + 1)` of `ℙ²ⁿ⁺³`, on which the evaluation is
-`TauCeti.markedLineEval`. The map from that open subset to the correspondence is analytic into
-`Gr(2, n + 2) × (CPⁿ⁺¹)³` (`contMDiffAt_of_eventually_eq_markedLinePoint`): the plane of a line is
-spanned by the two columns of its homogeneous coordinates
-(`TauCeti.finiteGrassmannian.contMDiffAt_of_eventually_eq_frameSpan`), and its points are the
+The point $`y` is the point of a three-pointed line
+({name}`TauCeti.ComplexProjectiveSpace.markedLinePoint`), and the three-pointed lines form the open
+subset {forward_lean}`TauCeti.markedLineSpace ℂ (n + 1)` of $`\mathbb{P}^{2n+3}`, on which the
+evaluation is {name}`TauCeti.markedLineEval`. The map from that open subset to the correspondence is
+analytic into $`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^3`
+({forward (full := TauCeti.ComplexProjectiveSpace.contMDiffAt_of_eventually_eq_markedLinePoint)}`contMDiffAt_of_eventually_eq_markedLinePoint`):
+the plane of a line is spanned by the two columns of its homogeneous coordinates
+({name}`TauCeti.finiteGrassmannian.contMDiffAt_of_eventually_eq_frameSpan`), and its points are the
 evaluation. Through the embedding it is differentiable into the correspondence
-(`mdifferentiableAt_of_eventually_eq_markedLinePoint`), so by the chain rule the derivative of
-`TauCeti.markedLineEval` factors through the derivative of the evaluation of the correspondence
-(`mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoint`). The transversality
-of `TauCeti.markedLineEval` (`TauCeti.range_mfderiv_markedLineEval_sup_range_mfderiv_map_eq_top`)
-then passes to the correspondence. Its isolation
-(`TauCeti.comap_mfderiv_markedLineEval_range_mfderiv_map_eq_bot`) makes the derivative of the map
-from the open subset injective, hence bijective between tangent spaces of the same dimension
-(`bijective_mfderiv_of_eventually_eq_markedLinePoint`), and so passes as well.
+({forward (full := TauCeti.ComplexProjectiveSpace.mdifferentiableAt_of_eventually_eq_markedLinePoint)}`mdifferentiableAt_of_eventually_eq_markedLinePoint`),
+so by the chain rule the derivative of {name}`TauCeti.markedLineEval` factors through the derivative
+of the evaluation of the correspondence
+({forward (full := TauCeti.ComplexProjectiveSpace.mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoint)}`mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoint`).
+The transversality of {name}`TauCeti.markedLineEval`
+({name}`TauCeti.range_mfderiv_markedLineEval_sup_range_mfderiv_map_eq_top`) then passes to the
+correspondence. Its isolation
+({name}`TauCeti.comap_mfderiv_markedLineEval_range_mfderiv_map_eq_bot`) makes the derivative of the
+map from the open subset injective, hence bijective between tangent spaces of the same dimension
+({forward (full := TauCeti.ComplexProjectiveSpace.bijective_mfderiv_of_eventually_eq_markedLinePoint)}`bijective_mfderiv_of_eventually_eq_markedLinePoint`),
+and so passes as well.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.contMDiffAt_of_eventually_eq_markedLinePoint`,
-  `TauCeti.ComplexProjectiveSpace.mdifferentiableAt_of_eventually_eq_markedLinePoint`: the point of
-  a three-pointed line in the correspondence is analytic, and differentiable for an embedded
-  manifold structure.
-* `mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoint`,
-  `TauCeti.ComplexProjectiveSpace.bijective_mfderiv_of_eventually_eq_markedLinePoint`: its
-  derivative followed by that of the evaluation is the derivative of `TauCeti.markedLineEval`, and
-  it is bijective where the latter is injective.
-* `TauCeti.ComplexProjectiveSpace.contMDiff_pointedLineIncidenceEval`: the evaluation is `C^k`.
-* `range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top`: it is transverse to
-  `H × {p} × {q}`.
-* `comap_mfderiv_pointedLineIncidenceEval_range_mfderiv_map_eq_bot`: it meets `H × {p} × {q}` in
-  an isolated point.
+* {forward}`TauCeti.ComplexProjectiveSpace.contMDiffAt_of_eventually_eq_markedLinePoint`,
+  {forward}`TauCeti.ComplexProjectiveSpace.mdifferentiableAt_of_eventually_eq_markedLinePoint`: the
+  point of a three-pointed line in the correspondence is analytic, and differentiable for an
+  embedded manifold structure.
+* {forward (full := TauCeti.ComplexProjectiveSpace.mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoint)}`mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoint`,
+  {forward}`TauCeti.ComplexProjectiveSpace.bijective_mfderiv_of_eventually_eq_markedLinePoint`: its
+  derivative followed by that of the evaluation is the derivative of {name}`TauCeti.markedLineEval`,
+  and it is bijective where the latter is injective.
+* {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_pointedLineIncidenceEval`: the evaluation is
+  $`C^k`.
+* {forward (full := TauCeti.ComplexProjectiveSpace.range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top)}`range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top`:
+  it is transverse to $`H \times \{p\} \times \{q\}`.
+* {forward (full := TauCeti.ComplexProjectiveSpace.comap_mfderiv_pointedLineIncidenceEval_range_mfderiv_map_eq_bot)}`comap_mfderiv_pointedLineIncidenceEval_range_mfderiv_map_eq_bot`:
+  it meets $`H \times \{p\} \times \{q\}` in an isolated point.
 
 ## References
 
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2, AMS (1997), 45–96, §10 (the
   lines through two points meeting a hyperplane in the quantum cohomology of projective space).
 -/
@@ -91,11 +104,12 @@ variable {n : ℕ}
 
 section Point
 
-/-- **The point of a three-pointed line is analytic**, read in `Gr(2, n + 2) × (CPⁿ⁺¹)³`: a map
-from `ℙ²ⁿ⁺³` which near a three-pointed line `x₀` is the point
-`TauCeti.ComplexProjectiveSpace.markedLinePoint` of the incidence correspondence is `C^r` at `x₀`.
-The plane of a line is spanned by the two columns of its homogeneous coordinates, and its points
-are the evaluation `TauCeti.markedLineEval`. -/
+/-- *The point of a three-pointed line is analytic*, read in
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^3`: a map from $`\mathbb{P}^{2n+3}` which
+near a three-pointed line {lean}`x₀` is the point
+{name}`TauCeti.ComplexProjectiveSpace.markedLinePoint` of the incidence correspondence is $`C^r` at
+{lean}`x₀`. The plane of a line is spanned by the two columns of its homogeneous coordinates, and
+its points are the evaluation {name}`TauCeti.markedLineEval`. -/
 theorem contMDiffAt_of_eventually_eq_markedLinePoint
     {g : ℙ ℂ (Fin (2 * (n + 1) + 1 + 1) → ℂ) →
       finiteGrassmannian ℂ 2 (n + 2) × (Fin 3 → ComplexProjectiveSpace (n + 1))}
@@ -147,7 +161,7 @@ theorem contMDiffAt_of_eventually_eq_markedLinePoint
 
 open scoped Classical in
 /-- The point of the incidence correspondence of a three-pointed line, extended to all of
-`ℙ²ⁿ⁺³` by the point of `x₀` off the open space of three-pointed lines. -/
+$`\mathbb{P}^{2n+3}` by the point of {lean}`x₀` off the open space of three-pointed lines. -/
 private noncomputable def markedLinePointExt (x₀ : markedLineSpace ℂ (n + 1))
     (x : ℙ ℂ (Fin (2 * (n + 1) + 1 + 1) → ℂ)) : pointedLineIncidence n (Fin 3) :=
   if h : x ∈ markedLineSpace ℂ (n + 1) then
@@ -176,8 +190,8 @@ section Evaluation
 variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [TopologicalSpace H]
   {I : ModelWithCorners ℂ E H} [ChartedSpace H (pointedLineIncidence n (Fin 3))] {k : ℕ∞ω}
 
-/-- For a `C^k` manifold structure on the incidence correspondence with `C^k` inclusion into
-`Gr(2, n + 2) × (CPⁿ⁺¹)³`, its evaluation is `C^k`. -/
+/-- For a $`C^k` manifold structure on the incidence correspondence with $`C^k` inclusion into
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^3`, its evaluation is $`C^k`. -/
 theorem contMDiff_pointedLineIncidenceEval
     (hι : ContMDiff I ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod
       (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℂ, Fin (n + 1) → ℂ))) k
@@ -194,9 +208,9 @@ variable {g : ℙ ℂ (Fin (2 * (n + 1) + 1 + 1) → ℂ) → pointedLineInciden
   {x₀ : markedLineSpace ℂ (n + 1)}
 
 /-- For a manifold structure on the incidence correspondence whose inclusion into
-`Gr(2, n + 2) × (CPⁿ⁺¹)³` is a `C^k` embedding, `k ≥ 1`, a map from `ℙ²ⁿ⁺³` into the
-correspondence which near a three-pointed line `x₀` is its point
-`TauCeti.ComplexProjectiveSpace.markedLinePoint` is differentiable at `x₀`. -/
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^3` is a $`C^k` embedding, $`k \ge 1`, a map
+from $`\mathbb{P}^{2n+3}` into the correspondence which near a three-pointed line {lean}`x₀` is its
+point {name}`TauCeti.ComplexProjectiveSpace.markedLinePoint` is differentiable at {lean}`x₀`. -/
 theorem mdifferentiableAt_of_eventually_eq_markedLinePoint
     (hι : Manifold.IsSmoothEmbedding I ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod
       (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℂ, Fin (n + 1) → ℂ))) k
@@ -209,11 +223,12 @@ theorem mdifferentiableAt_of_eventually_eq_markedLinePoint
     ((contMDiffAt_of_eventually_eq_markedLinePoint (g := Subtype.val ∘ g) hg 1).mdifferentiableAt
       one_ne_zero)
 
-/-- **The derivative of `TauCeti.markedLineEval` factors through the evaluation of the incidence
-correspondence.** In the setting of
-`TauCeti.ComplexProjectiveSpace.mdifferentiableAt_of_eventually_eq_markedLinePoint`, the derivative
-of `TauCeti.markedLineEval` at the three-pointed line `x₀` is the derivative at `x₀` of the map `g`
-into the correspondence followed by the derivative of the evaluation at `g x₀`. -/
+/-- *The derivative of {name}`TauCeti.markedLineEval` factors through the evaluation of the
+incidence correspondence.* In the setting of
+{name}`TauCeti.ComplexProjectiveSpace.mdifferentiableAt_of_eventually_eq_markedLinePoint`, the
+derivative of {name}`TauCeti.markedLineEval` at the three-pointed line {lean}`x₀` is the derivative
+at {lean}`x₀` of the map {lean}`g` into the correspondence followed by the derivative of the
+evaluation at {lean}`g x₀`. -/
 theorem mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoint
     (hι : Manifold.IsSmoothEmbedding I ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod
       (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℂ, Fin (n + 1) → ℂ))) k
@@ -237,12 +252,12 @@ theorem mfderiv_pointedLineIncidenceEval_mfderiv_of_eventually_eq_markedLinePoin
     (mdifferentiableAt_of_eventually_eq_markedLinePoint hι hk hg)] at h
   exact h
 
-/-- **The map from the three-pointed lines to the incidence manifold is a local isomorphism of
-tangent spaces.** In the setting of
-`TauCeti.ComplexProjectiveSpace.mdifferentiableAt_of_eventually_eq_markedLinePoint`, for a manifold
-structure modelled on a space of complex dimension `2 n + 3`, the dimension of the correspondence,
-the derivative of `g` at a three-pointed line `x₀` where the derivative of `TauCeti.markedLineEval`
-is injective is bijective. -/
+/-- *The map from the three-pointed lines to the incidence manifold is a local isomorphism of
+tangent spaces.* In the setting of
+{name}`TauCeti.ComplexProjectiveSpace.mdifferentiableAt_of_eventually_eq_markedLinePoint`, for a
+manifold structure modelled on a space of complex dimension $`2n + 3`, the dimension of the
+correspondence, the derivative of {lean}`g` at a three-pointed line {lean}`x₀` where the derivative
+of {name}`TauCeti.markedLineEval` is injective is bijective. -/
 theorem bijective_mfderiv_of_eventually_eq_markedLinePoint
     (hι : Manifold.IsSmoothEmbedding I ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod
       (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℂ, Fin (n + 1) → ℂ))) k
@@ -269,9 +284,10 @@ theorem bijective_mfderiv_of_eventually_eq_markedLinePoint
 variable {φ : Dual ℂ (Fin (n + 2) → ℂ)} {p q : ℙ ℂ (Fin (n + 2) → ℂ)} {m : ℕ}
   {f : (Fin (m + 1) → ℂ) →ₗ[ℂ] Fin (n + 2) → ℂ} {x : ℙ ℂ (Fin (m + 1) → ℂ)}
 
-/-- The setup shared by the transversality and isolation theorems: the point `y` of the
-correspondence sent into `H × {p} × {q}` is the point of the three-pointed line `mk ℂ v₀ hv₀` with
-coordinates `markedLine φ p.rep q.rep`, and `x` is sent to its first marked point. -/
+/-- The setup shared by the transversality and isolation theorems: the point {lean}`y` of the
+correspondence sent into $`H \times \{p\} \times \{q\}` is the point of the three-pointed line
+$`mk \mathbb{C} v_0 hv_0` with coordinates {lean}`markedLine φ p.rep q.rep`, and {lean}`x` is sent
+to its first marked point. -/
 private theorem exists_eq_markedLinePointExt (hpq : p ≠ q)
     (hp : p ∉ (LinearMap.ker φ).projectivization) (hq : q ∉ (LinearMap.ker φ).projectivization)
     {y : pointedLineIncidence n (Fin 3)}
@@ -291,17 +307,21 @@ private theorem exists_eq_markedLinePointExt (hpq : p ≠ q)
   rw [pointedLineIncidenceEval_apply, markedLinePointExt_of_mem _ hx₀] at hx
   exact ⟨v₀, hv₀, h₀, hx₀, rfl, by simpa using hx⟩
 
-/-- **The evaluation of the incidence manifold is transverse to `H × {p} × {q}`.** Let
-`H = ℙ(ker φ)` be a hyperplane, `p ≠ q` two points off `H`, and `y` the point of the pointed line
-incidence correspondence which the evaluation sends into `H × {p} × {q}`
-(`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`). Give the correspondence
-any manifold structure for which its inclusion into `Gr(2, n + 2) × (CPⁿ⁺¹)³` is a `C^k` embedding,
-`k ≥ 1`, such as the complex manifold structure of
-`TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`. Then the range of the
-derivative of the evaluation at `y` and the tangent space of `H × {p} × {q}` span the tangent space
-of `ℙⁿ⁺¹ × ℙⁿ⁺¹ × ℙⁿ⁺¹`. The tangent space of `H` is the range of the derivative of
-`Projectivization.map f`, an embedding of `ℙᵐ` onto `H` for `f` injective with range `ker φ`, at a
-point `x` sent to the first point of `y`. -/
+/-- *The evaluation of the incidence manifold is transverse to $`H \times \{p\} \times \{q\}`.* Let
+$`H = \mathbb{P}(\ker \varphi)` be a hyperplane, $`p \ne q` two points off {lean}`H`, and {lean}`y`
+the point of the pointed line incidence correspondence which the evaluation sends into
+$`H \times \{p\} \times \{q\}`
+({name}`TauCeti.ComplexProjectiveSpace.existsUnique_mem_pointedLineIncidence`). Give the
+correspondence any manifold structure for which its inclusion into
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^3` is a $`C^k` embedding, $`k \ge 1`, such
+as the complex manifold structure of
+{name (scope := "TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Submanifold")}`TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`.
+Then the range of the derivative of the evaluation at {lean}`y` and the tangent space of
+$`H \times \{p\} \times \{q\}` span the tangent space of
+$`\mathbb{P}^{n+1} \times \mathbb{P}^{n+1} \times \mathbb{P}^{n+1}`. The tangent space of {lean}`H`
+is the range of the derivative of {lean}`Projectivization.map f`, an embedding of $`\mathbb{P}^m`
+onto {lean}`H` for {lean}`f` injective with range $`\ker \varphi`, at a point {lean}`x` sent to the
+first point of {lean}`y`. -/
 theorem range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top
     (hι : Manifold.IsSmoothEmbedding I ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod
       (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℂ, Fin (n + 1) → ℂ))) k
@@ -327,11 +347,12 @@ theorem range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top
   rintro _ ⟨X, rfl⟩
   exact ⟨_, hDA X⟩
 
-/-- **The evaluation of the incidence manifold meets `H × {p} × {q}` in an isolated point.** In the
-setting of `range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top`, for a manifold
-structure modelled on a space of complex dimension `2 n + 3`, the dimension of the correspondence,
-only the zero tangent vector at `y` is sent by the derivative of the evaluation into the tangent
-space of `H × {p} × {q}`. -/
+/-- *The evaluation of the incidence manifold meets $`H \times \{p\} \times \{q\}` in an isolated
+point.* In the setting of
+{name}`range_mfderiv_pointedLineIncidenceEval_sup_range_mfderiv_map_eq_top`, for a manifold
+structure modelled on a space of complex dimension $`2n + 3`, the dimension of the correspondence,
+only the zero tangent vector at {lean}`y` is sent by the derivative of the evaluation into the
+tangent space of $`H \times \{p\} \times \{q\}`. -/
 theorem comap_mfderiv_pointedLineIncidenceEval_range_mfderiv_map_eq_bot
     (hι : Manifold.IsSmoothEmbedding I ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod
       (ModelWithCorners.pi fun _ : Fin 3 ↦ 𝓘(ℂ, Fin (n + 1) → ℂ))) k

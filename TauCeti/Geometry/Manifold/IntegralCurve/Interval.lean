@@ -11,6 +11,9 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Geometry.Manifold.IntegralCurve.Transform
 import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of integral curves on intervals with endpoints
@@ -21,28 +24,30 @@ initial time is an endpoint. The local comparison uses one-sided derivatives and
 inequality in a fixed chart. It does not require an extension of either curve beyond its
 parameter set, nor regularity of the vector field away from the first curve.
 
-The curves may meet the boundary of the manifold. In a chart the coordinate field is C¹
-within the range of the model, which is convex, so it is Lipschitz on a neighbourhood relative
-to that range, and the chart coordinates of both curves stay in the range. Thus uniqueness
-holds at boundary points, where Mathlib's `isMIntegralCurveOn_Ioo_eqOn_of_contMDiff` asks for
-interior points. In particular two forward integral curves starting at the same boundary
+The curves may meet the boundary of the manifold. In a chart the coordinate field is C¹ within the
+range of the model, which is convex, so it is Lipschitz on a neighbourhood relative to that range,
+and the chart coordinates of both curves stay in the range. Thus uniqueness holds at boundary
+points, where Mathlib's
+{name (scope := "Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique")}`isMIntegralCurveOn_Ioo_eqOn_of_contMDiff`
+asks for interior points. In particular two forward integral curves starting at the same boundary
 point agree, which is what is needed to glue local flows of an inward-pointing vector field.
 
 This extends the open-interval uniqueness API to closed and half-open intervals. In
 particular it applies to velocity lifts of geodesic segments.
 
-Run backwards from a common end point (`IsMIntegralCurveOn.apply_sub_min_eq_of_apply_eq`),
+Run backwards from a common end point ({forward}`IsMIntegralCurveOn.apply_sub_min_eq_of_apply_eq`),
 uniqueness also separates forward integral curves that start on the boundary and enter the
 interior at once: two such curves meet only at equal times, and then they start at the same
-point (`IsMIntegralCurveOn.eq_and_apply_zero_eq_of_apply_eq`).
+point ({forward}`IsMIntegralCurveOn.eq_and_apply_zero_eq_of_apply_eq`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, second edition, Chapter 9.
-* Mathlib's `isMIntegralCurveOn_Ioo_eqOn_of_contMDiff` supplies the local-coordinate and
-  connectedness proof architecture. Mathlib's closed-interval comparisons supply the fixed-chart
-  result, and `ContDiffWithinAt.exists_lipschitzOnWith` the Lipschitz bound within the range of
-  the model.
+* J. M. Lee, _Introduction to Smooth Manifolds_, second edition, Chapter 9.
+* Mathlib's
+  {name (scope := "Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique")}`isMIntegralCurveOn_Ioo_eqOn_of_contMDiff`
+  supplies the local-coordinate and connectedness proof architecture. Mathlib's closed-interval
+  comparisons supply the fixed-chart result, and {name}`ContDiffWithinAt.exists_lipschitzOnWith` the
+  Lipschitz bound within the range of the model.
 -/
 
 public noncomputable section
@@ -164,8 +169,8 @@ theorem eqOn_of_isPreconnected [T2Space M]
   intro t ht'
   exact Set.eq_univ_iff_forall.mp hall ⟨t, ht'⟩
 
-/-- Integral curves on `[0, a]` and `[0, b]` with a common end point `γ a = δ b` agree after
-running back for the same time `min a b`. The vector field is C¹ along the first curve. -/
+/-- Integral curves on $`[0, a]` and $`[0, b]` with a common end point {lean}`γ a = δ b` agree after
+running back for the same time {lean}`min a b`. The vector field is C¹ along the first curve. -/
 theorem apply_sub_min_eq_of_apply_eq [T2Space M]
     (hγ : IsMIntegralCurveOn γ v (Icc 0 a)) (hδ : IsMIntegralCurveOn δ v (Icc 0 b))
     (ha : 0 ≤ a) (hb : 0 ≤ b)
@@ -182,11 +187,11 @@ theorem apply_sub_min_eq_of_apply_eq [T2Space M]
     (by simpa only [comp_apply, add_sub_cancel] using h) (left_mem_Icc.2 hm)
   simpa only [comp_apply, zero_add] using heq
 
-/-- **Forward integral curves from the boundary meet only at equal times and from the same
-start.** Let `γ` and `δ` be integral curves of `v` on `[0, a]` and `[0, b]`, with `a, b ≥ 0`,
-starting on the boundary of `M` and lying in its interior at every positive time. If `γ a = δ b`,
-then `a = b` and the two curves start at the same point. The vector field is C¹ along the first
-curve. -/
+/-- *Forward integral curves from the boundary meet only at equal times and from the same start.*
+Let {lean}`γ` and {lean}`δ` be integral curves of {lean}`v` on $`[0, a]` and $`[0, b]`, with
+$`a, b \ge 0`, starting on the boundary of {lean}`M` and lying in its interior at every positive
+time. If {lean}`γ a = δ b`, then $`a = b` and the two curves start at the same point. The vector
+field is C¹ along the first curve. -/
 theorem eq_and_apply_zero_eq_of_apply_eq [T2Space M]
     (hγ : IsMIntegralCurveOn γ v (Icc 0 a)) (hδ : IsMIntegralCurveOn δ v (Icc 0 b))
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hγ0 : γ 0 ∈ I.boundary M) (hδ0 : δ 0 ∈ I.boundary M)

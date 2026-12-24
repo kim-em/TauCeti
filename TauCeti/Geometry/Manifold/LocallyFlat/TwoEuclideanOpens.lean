@@ -13,61 +13,67 @@ import TauCeti.Geometry.Manifold.LocallyFlat.Separation
 import TauCeti.Topology.Compactness.Normed
 import TauCeti.Topology.ConnectedComponents
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A coordinate sphere in a compact space covered by two Euclidean open sets
 
-Let `X` be a compact Hausdorff space covered by two open sets `U` and `V`, with a homeomorphism
-`eU : U ≃ₜ E` onto a finite-dimensional real normed space. A space covered by two open sets each
-homeomorphic to `E` is a sphere (Milnor 1959, Corollary 1; Rosen 1960, Lemma 1), and this file
+Let $`X` be a compact Hausdorff space covered by two open sets $`U` and $`V`, with a homeomorphism
+$`eU : U \simeq_{t} E` onto a finite-dimensional real normed space. A space covered by two open sets
+each homeomorphic to $`E` is a sphere (Milnor 1959, Corollary 1; Rosen 1960, Lemma 1), and this file
 supplies the part of that argument which precedes Brown's generalized Schoenflies theorem.
 
-The compact set `X \ V` lies in `U`, so its coordinates are bounded: `‖eU x‖ < R` for some `R ≥ 0`
-(`TauCeti.exists_nonneg_forall_notMem_norm_lt`). Every point of `U` with coordinates of norm at
-least `R` then lies in `V`, so the exterior of the open coordinate ball of radius `R` lies in `V`
-(`TauCeti.ballExterior_subset_of_forall_notMem_norm_lt`). The radial map
-`(x, t) ↦ eU⁻¹ ((R + exp t) • x)` on the product of the unit sphere of `E` with the real line is
-an open embedding into `V`
-(`Homeomorph.coordinateSphereBicollar`), so it is a bicollar of the coordinate sphere of radius
-`R + 1`, its slice `t = 0` (`Homeomorph.isBicollar_coordinateSphereBicollar`).
+The compact set $`X \setminus V` lies in $`U`, so its coordinates are bounded: $`\|eU(x)\| < R` for
+some $`R \ge 0` ({name}`TauCeti.exists_nonneg_forall_notMem_norm_lt`). Every point of $`U` with
+coordinates of norm at least $`R` then lies in $`V`, so the exterior of the open coordinate ball of
+radius $`R` lies in $`V` ({forward}`TauCeti.ballExterior_subset_of_forall_notMem_norm_lt`). The
+radial map $`(x, t) \mapsto eU^{-1}((R + \exp(t)) \cdot x)` on the product of the unit sphere of
+$`E` with the real line is an open embedding into $`V`
+({forward}`Homeomorph.coordinateSphereBicollar`), so it is a bicollar of the coordinate sphere of
+radius $`R + 1`, its slice $`t = 0` ({forward}`Homeomorph.isBicollar_coordinateSphereBicollar`).
 
-Now let `j : V → Sᵐ` be an open embedding into the unit sphere of a real normed space of dimension
-`dim E + 1`, such as the inclusion of `V ≃ₜ E` into its one-point compactification. The image `Σ`
-of the coordinate sphere separates `Sᵐ` into exactly two components
-(`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`). They are the image of the points
-of `V` outside the closed coordinate ball of radius `R + 1`, and the complement of the image of the
-points of `V` outside the open coordinate ball, which contains the points of `Sᵐ` outside `j(V)`.
-The closure of the first component is the image under `j` of the complement `C` in `X` of the open
-coordinate ball, its exterior `TauCeti.ballExterior` under `Subtype.val ∘ eU.symm`, a compact subset
-of `V` (`Homeomorph.closure_connectedComponentIn_compl_range_coordinateSphereBicollar`).
+Now let $`j : V \to S^m` be an open embedding into the unit sphere of a real normed space of
+dimension $`\dim E + 1`, such as the inclusion of $`V \simeq_{t} E` into its one-point
+compactification. The image $`\Sigma` of the coordinate sphere separates $`S^m` into exactly two
+components ({name}`TauCeti.natCard_connectedComponents_sphere_compl_range_eq_two`). They are the
+image of the points of $`V` outside the closed coordinate ball of radius $`R + 1`, and the
+complement of the image of the points of $`V` outside the open coordinate ball, which contains the
+points of $`S^m` outside $`j(V)`. The closure of the first component is the image under $`j` of the
+complement $`C` in $`X` of the open coordinate ball, its exterior {name}`TauCeti.ballExterior` under
+{name}`Subtype.val` composed with {name}`Homeomorph.symm` of $`eU`, a compact subset of $`V`
+({forward}`Homeomorph.closure_connectedComponentIn_compl_range_coordinateSphereBicollar`).
 
-Brown's theorem, applied to the bicollar of `Σ` in `Sᵐ`, identifies that closure with a closed
-`m`-cell whose boundary sphere is `Σ`. The closed coordinate ball of radius `R + 1` is another
-closed `m`-cell with boundary the coordinate sphere, and `X` is the union of the two cells glued
-along their common boundary, which is a sphere by
-`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`.
+Brown's theorem, applied to the bicollar of $`\Sigma` in $`S^m`, identifies that closure with a
+closed $`m`-cell whose boundary sphere is $`\Sigma`. The closed coordinate ball of radius $`R + 1`
+is another closed $`m`-cell with boundary the coordinate sphere, and $`X` is the union of the two
+cells glued along their common boundary, which is a sphere by
+{name}`TauCeti.nonempty_homeomorph_sphere_of_union_closedBall`.
 
 ## Main declarations
 
-* `TauCeti.ballExterior_subset_of_forall_notMem_norm_lt`: the exterior of a coordinate ball
-  containing those coordinates lies in `V`.
-* `Homeomorph.coordinateSphereBicollar`: the radial bicollar `(x, t) ↦ eU⁻¹ ((R + exp t) • x)`
-  of the coordinate sphere of radius `R + 1`, as a map into `V`.
-* `Homeomorph.isBicollar_coordinateSphereBicollar`: it is a bicollar.
-* `Homeomorph.range_coordinateSphereBicollar_mk_zero`: its zero slice is the coordinate sphere.
-* `Homeomorph.connectedComponentIn_compl_range_coordinateSphereBicollar_of_mem` and
-  `Homeomorph.connectedComponentIn_compl_range_coordinateSphereBicollar_of_notMem`: the two
-  connected components of the complement of the coordinate sphere in `Sᵐ`.
-* `Homeomorph.closure_connectedComponentIn_compl_range_coordinateSphereBicollar`: the closure of the
-  outer component is the image of the exterior of the open coordinate ball.
+* {forward}`TauCeti.ballExterior_subset_of_forall_notMem_norm_lt`: the exterior of a coordinate ball
+  containing those coordinates lies in $`V`.
+* {forward}`Homeomorph.coordinateSphereBicollar`: the radial bicollar
+  $`(x, t) \mapsto eU^{-1}((R + \exp(t)) \cdot x)` of the coordinate sphere of radius $`R + 1`, as a
+  map into $`V`.
+* {forward}`Homeomorph.isBicollar_coordinateSphereBicollar`: it is a bicollar.
+* {forward}`Homeomorph.range_coordinateSphereBicollar_mk_zero`: its zero slice is the coordinate
+  sphere.
+* {forward}`Homeomorph.connectedComponentIn_compl_range_coordinateSphereBicollar_of_mem` and
+  {forward}`Homeomorph.connectedComponentIn_compl_range_coordinateSphereBicollar_of_notMem`: the two
+  connected components of the complement of the coordinate sphere in $`S^m`.
+* {forward}`Homeomorph.closure_connectedComponentIn_compl_range_coordinateSphereBicollar`: the
+  closure of the outer component is the image of the exterior of the open coordinate ball.
 
 ## References
 
-* J. Milnor, *Sommes de variétés différentiables et structures différentiables des sphères*,
+* J. Milnor, _Sommes de variétés différentiables et structures différentiables des sphères_,
   Bull. Soc. Math. France 87 (1959), 439–444, Theorem 1 and Corollary 1.
-* R. H. Rosen, *A weak form of the star conjecture for manifolds*, Notices Amer. Math. Soc. 7
+* R. H. Rosen, _A weak form of the star conjecture for manifolds_, Notices Amer. Math. Soc. 7
   (1960), abstract 570-28, p. 380, Lemma 1.
-* M. Brown, *A proof of the generalized Schoenflies theorem*, Bull. Amer. Math. Soc. 66 (1960),
+* M. Brown, _A proof of the generalized Schoenflies theorem_, Bull. Amer. Math. Soc. 66 (1960),
   74–76.
 -/
 
@@ -79,8 +85,9 @@ namespace TauCeti
 
 variable {X E : Type*} [TopologicalSpace X] [NormedAddCommGroup E] {U V : Set X}
 
-/-- In a space covered by `U` and `V`, if `r` bounds the coordinates of the points of `U` outside
-`V` in `eU : U ≃ₜ E`, then the exterior of the open coordinate ball of radius `r` lies in `V`. -/
+/-- In a space covered by {lean}`U` and {lean}`V`, if {lean}`r` bounds the coordinates of the points
+of {lean}`U` outside {lean}`V` in {lean}`eU : U ≃ₜ E`, then the exterior of the open coordinate ball
+of radius {lean}`r` lies in {lean}`V`. -/
 theorem ballExterior_subset_of_forall_notMem_norm_lt (hUV : U ∪ V = univ) {eU : U ≃ₜ E} {r : ℝ}
     (hr : ∀ x : U, (x : X) ∉ V → ‖eU x‖ < r) : ballExterior (Subtype.val ∘ eU.symm) r ⊆ V :=
   fun x hx ↦ by
@@ -88,8 +95,9 @@ theorem ballExterior_subset_of_forall_notMem_norm_lt (hUV : U ∪ V = univ) {eU 
     have hxU : x ∈ U := (eq_univ_iff_forall.1 hUV x).resolve_right hxV
     exact mem_ballExterior.1 hx ⟨eU ⟨x, hxU⟩, mem_ball_zero_iff.2 (hr ⟨x, hxU⟩ hxV), by simp⟩
 
-/-- The image under `j` of the points of `V` in the exterior of the coordinate ball of radius
-`R + 1` is compact: the exterior of the coordinate ball is compact in `X`, and it lies in `V`. -/
+/-- The image under {lean}`j` of the points of {lean}`V` in the exterior of the coordinate ball of
+radius $`R + 1` is compact: the exterior of the coordinate ball is compact in {lean}`X`, and it lies
+in {lean}`V`. -/
 private theorem isCompact_image_preimage_ballExterior [CompactSpace X] {Y : Type*}
     [TopologicalSpace Y] {R : ℝ} (eU : U ≃ₜ E) (hR : ∀ x : U, (x : X) ∉ V → ‖eU x‖ < R)
     {j : V → Y} (hU : IsOpen U) (hUV : U ∪ V = univ) (hj : Continuous j) :
@@ -108,10 +116,11 @@ open TauCeti
 variable {X E F : Type*} [TopologicalSpace X] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {U V : Set X} {R : ℝ}
 
-/-- The radial bicollar of a coordinate sphere. Let `eU : U ≃ₜ E` and let `R` bound the
-coordinates of the points of `U` outside `V`. Then `(x, t) ↦ eU⁻¹ ((R + exp t) • x)`, for `x` in
-the unit sphere of `E`, takes values in `V`. For `R ≥ 0` it is a bicollar of the coordinate sphere
-of radius `R + 1` (`Homeomorph.isBicollar_coordinateSphereBicollar`). -/
+/-- The radial bicollar of a coordinate sphere. Let {lean}`eU : U ≃ₜ E` and let {lean}`R` bound the
+coordinates of the points of {lean}`U` outside {lean}`V`. Then
+$`(x, t) \mapsto eU^{-1}((R + \exp(t)) \cdot x)`, for $`x` in the unit sphere of {lean}`E`, takes
+values in {lean}`V`. For $`R \ge 0` it is a bicollar of the coordinate sphere of radius $`R + 1`
+({forward}`Homeomorph.isBicollar_coordinateSphereBicollar`). -/
 noncomputable def coordinateSphereBicollar (eU : U ≃ₜ E)
     (hR : ∀ x : U, (x : X) ∉ V → ‖eU x‖ < R) (p : sphere (0 : E) 1 × ℝ) : V :=
   ⟨eU.symm ((R + Real.exp p.2) • (p.1 : E)), by
@@ -123,8 +132,8 @@ noncomputable def coordinateSphereBicollar (eU : U ≃ₜ E)
 
 variable (eU : U ≃ₜ E) (hR : ∀ x : U, (x : X) ∉ V → ‖eU x‖ < R)
 
-/-- The point of `X` at time `t` above `x` on the radial bicollar has coordinates
-`(R + exp t) • x`. -/
+/-- The point of {lean}`X` at time $`t` above $`x` on the radial bicollar has coordinates
+$`(R + \exp t) \cdot x`. -/
 @[simp]
 theorem coe_coordinateSphereBicollar (p : sphere (0 : E) 1 × ℝ) :
     (coordinateSphereBicollar eU hR p : X) = eU.symm ((R + Real.exp p.2) • (p.1 : E)) :=
@@ -138,12 +147,12 @@ private theorem coordinateSphereBicollar_mem_image_iff (s : Set E) (p : sphere (
   rw [coe_coordinateSphereBicollar, image_comp, Subtype.val_injective.mem_set_image,
     eU.symm.injective.mem_set_image]
 
-/-- For `R ≥ 0` the radial coordinate vector `(R + exp t) • x` has norm `R + exp t`. -/
+/-- For $`R \ge 0` the radial coordinate vector $`(R + \exp t) \cdot x` has norm $`R + \exp t`. -/
 private theorem norm_add_exp_smul (hR0 : 0 ≤ R) (p : sphere (0 : E) 1 × ℝ) :
     ‖(R + Real.exp p.2) • (p.1 : E)‖ = R + Real.exp p.2 :=
   norm_smul_of_mem_sphere (by positivity) p.1
 
-/-- The radial bicollar of a coordinate sphere is an open embedding into `V`. -/
+/-- The radial bicollar of a coordinate sphere is an open embedding into {lean}`V`. -/
 theorem isOpenEmbedding_coordinateSphereBicollar (hU : IsOpen U) (hV : IsOpen V) (hR0 : 0 ≤ R) :
     IsOpenEmbedding (coordinateSphereBicollar eU hR) := by
   refine (IsOpenEmbedding.of_comp_iff _ hV.isOpenEmbedding_subtypeVal).1 ?_
@@ -152,14 +161,14 @@ theorem isOpenEmbedding_coordinateSphereBicollar (hU : IsOpen U) (hV : IsOpen V)
   exact hU.isOpenEmbedding_subtypeVal.comp (eU.symm.isOpenEmbedding.comp
     (hρ.smul_coe_sphere fun t ↦ by positivity))
 
-/-- **The radial bicollar of a coordinate sphere.** For `R ≥ 0`, the map
-`(x, t) ↦ eU⁻¹ ((R + exp t) • x)` into `V` is a bicollar of its zero slice, the coordinate sphere
-of radius `R + 1`. -/
+/-- *The radial bicollar of a coordinate sphere.* For $`R \ge 0`, the map
+$`(x, t) \mapsto eU^{-1}((R + \exp(t)) \cdot x)` into {lean}`V` is a bicollar of its zero slice, the
+coordinate sphere of radius $`R + 1`. -/
 theorem isBicollar_coordinateSphereBicollar (hU : IsOpen U) (hV : IsOpen V) (hR0 : 0 ≤ R) :
     IsBicollar (fun x ↦ coordinateSphereBicollar eU hR (x, 0)) (coordinateSphereBicollar eU hR) :=
   ⟨isOpenEmbedding_coordinateSphereBicollar eU hR hU hV hR0, fun _ ↦ rfl⟩
 
-/-- The zero slice of the radial bicollar is the coordinate sphere of radius `R + 1`. -/
+/-- The zero slice of the radial bicollar is the coordinate sphere of radius $`R + 1`. -/
 theorem range_coordinateSphereBicollar_mk_zero (hR0 : 0 ≤ R) :
     range (fun x ↦ coordinateSphereBicollar eU hR (x, 0)) =
       Subtype.val ⁻¹' ((Subtype.val ∘ eU.symm) '' sphere (0 : E) (R + 1)) := by
@@ -167,8 +176,8 @@ theorem range_coordinateSphereBicollar_mk_zero (hR0 : 0 ≤ R) :
     ← Subtype.val_injective.preimage_image (range _), ← range_comp]
   simp only [comp_def, coe_coordinateSphereBicollar, Real.exp_zero]
 
-/-- The radial bicollar runs, at positive times, through the points of `V` outside the closed
-coordinate ball of radius `R + 1`. -/
+/-- The radial bicollar runs, at positive times, through the points of {lean}`V` outside the closed
+coordinate ball of radius $`R + 1`. -/
 private theorem coordinateSphereBicollar_notMem_closedBall (hR0 : 0 ≤ R)
     (p : sphere (0 : E) 1 × ℝ) (hp : 0 < p.2) : (coordinateSphereBicollar eU hR p : X) ∉
       (Subtype.val ∘ eU.symm) '' closedBall (0 : E) (R + 1) := by
@@ -177,7 +186,7 @@ private theorem coordinateSphereBicollar_notMem_closedBall (hR0 : 0 ≤ R)
   exact Real.one_lt_exp_iff.2 hp
 
 /-- The radial bicollar runs, at negative times, through the open coordinate ball of radius
-`R + 1`. -/
+$`R + 1`. -/
 private theorem coordinateSphereBicollar_mem_ball (hR0 : 0 ≤ R) (p : sphere (0 : E) 1 × ℝ)
     (hp : p.2 < 0) : (coordinateSphereBicollar eU hR p : X) ∈
       (Subtype.val ∘ eU.symm) '' ball (0 : E) (R + 1) := by
@@ -187,13 +196,13 @@ private theorem coordinateSphereBicollar_mem_ball (hR0 : 0 ≤ R) (p : sphere (0
 
 section Separation
 
-/-! In this section `C` is the image under `j` of the points of `V` in the exterior of the open
-coordinate ball of radius `R + 1`, and `P` is the image of the points of `V` outside the closed
-coordinate ball. They describe the two sides of the image `Σ` of the coordinate sphere. -/
+/-! In this section $`C` is the image under $`j` of the points of $`V` in the exterior of the open
+coordinate ball of radius $`R + 1`, and $`P` is the image of the points of $`V` outside the closed
+coordinate ball. They describe the two sides of the image $`\Sigma` of the coordinate sphere. -/
 
 variable {Y : Type*} {j : V → Y}
 
-/-- The side `C` of `Σ` is the union of the other side `P` with `Σ`. -/
+/-- The side $`C` of $`\Sigma` is the union of the other side $`P` with $`\Sigma`. -/
 private theorem image_preimage_ballExterior_eq_union (hR0 : 0 ≤ R) :
     j '' (Subtype.val ⁻¹' ballExterior (Subtype.val ∘ eU.symm) (R + 1)) =
       j '' (Subtype.val ⁻¹' ((Subtype.val ∘ eU.symm) '' closedBall (0 : E) (R + 1))ᶜ) ∪
@@ -203,7 +212,8 @@ private theorem image_preimage_ballExterior_eq_union (hR0 : 0 ≤ R) :
   exact fun x hx ↦ mem_ballExterior.2 (disjoint_left.1 (disjoint_image_of_injective
     (Subtype.val_injective.comp eU.symm.injective) sphere_disjoint_ball) hx)
 
-/-- The complement of `Σ` is the union of the side `P` and the complement of the side `C`. -/
+/-- The complement of $`\Sigma` is the union of the side $`P` and the complement of the side $`C`.
+-/
 private theorem compl_range_coordinateSphereBicollar_eq_union (hR0 : 0 ≤ R)
     (hj : Injective j) : (range (j ∘ fun x ↦ coordinateSphereBicollar eU hR (x, 0)))ᶜ =
       j '' (Subtype.val ⁻¹' ((Subtype.val ∘ eU.symm) '' closedBall (0 : E) (R + 1))ᶜ) ∪
@@ -223,7 +233,7 @@ private theorem compl_range_coordinateSphereBicollar_eq_union (hR0 : 0 ≤ R)
 section
 variable [TopologicalSpace Y]
 
-/-- The side `P` of `Σ` is open. -/
+/-- The side $`P` of $`\Sigma` is open. -/
 private theorem isOpen_image_preimage_compl_closedBall [T2Space X] [FiniteDimensional ℝ E]
     (hj : IsOpenEmbedding j) :
     IsOpen (j '' (Subtype.val ⁻¹' ((Subtype.val ∘ eU.symm) '' closedBall (0 : E) (R + 1))ᶜ)) :=
@@ -234,14 +244,14 @@ end
 
 include hR
 
-/-- The side `P` of `Σ` is nonempty. -/
+/-- The side $`P` of $`\Sigma` is nonempty. -/
 private theorem nonempty_image_preimage_compl_closedBall [Nontrivial E] (hR0 : 0 ≤ R) :
     (j '' (Subtype.val ⁻¹' ((Subtype.val ∘ eU.symm) '' closedBall (0 : E) (R + 1))ᶜ)).Nonempty :=
   have ⟨x, hx⟩ : (sphere (0 : E) 1).Nonempty := NormedSpace.sphere_nonempty.2 zero_le_one
   ⟨_, mem_image_of_mem j (coordinateSphereBicollar_notMem_closedBall eU hR hR0 (⟨x, hx⟩, 1)
     one_pos)⟩
 
-/-- The complement of the side `C` of `Σ` is nonempty. -/
+/-- The complement of the side $`C` of $`\Sigma` is nonempty. -/
 private theorem nonempty_compl_image_preimage_ballExterior [Nontrivial E] (hR0 : 0 ≤ R)
     (hj : Injective j) :
     (j '' (Subtype.val ⁻¹' ballExterior (Subtype.val ∘ eU.symm) (R + 1)))ᶜ.Nonempty :=
@@ -252,8 +262,8 @@ private theorem nonempty_compl_image_preimage_ballExterior [Nontrivial E] (hR0 :
 
 variable [TopologicalSpace Y]
 
-/-- The side `C` of `Σ` is the closure of the side `P`: `Σ` lies in the closure of the outer side
-of its bicollar. -/
+/-- The side $`C` of $`\Sigma` is the closure of the side $`P`: $`\Sigma` lies in the closure of the
+outer side of its bicollar. -/
 private theorem closure_image_preimage_compl_closedBall [CompactSpace X] [T2Space Y]
     (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = univ) (hR0 : 0 ≤ R)
     (hj : IsOpenEmbedding j) :
@@ -276,10 +286,10 @@ variable [CompactSpace X] [T2Space X] [FiniteDimensional ℝ E] [Nontrivial E]
   (hEF : finrank ℝ F = finrank ℝ E + 1) {j : V → sphere (0 : F) 1} (hj : IsOpenEmbedding j)
 include hU hV hUV hR0 hEF hj
 
-/-- **The outer component of the complement of a coordinate sphere.** Let `j` embed `V` openly in
-the unit sphere `Sᵐ` of a real normed space of dimension `dim E + 1`. The image of the points of
-`V` outside the closed coordinate ball of radius `R + 1` is a connected component of the
-complement in `Sᵐ` of the image of the coordinate sphere. -/
+/-- *The outer component of the complement of a coordinate sphere.* Let {lean}`j` embed {lean}`V`
+openly in the unit sphere $`S^m` of a real normed space of dimension $`\dim E + 1`. The image of the
+points of {lean}`V` outside the closed coordinate ball of radius $`R + 1` is a connected component
+of the complement in $`S^m` of the image of the coordinate sphere. -/
 theorem connectedComponentIn_compl_range_coordinateSphereBicollar_of_mem {y : sphere (0 : F) 1}
     (hy : y ∈ j '' (Subtype.val ⁻¹' ((Subtype.val ∘ eU.symm) '' closedBall (0 : E) (R + 1))ᶜ)) :
     connectedComponentIn (range (j ∘ fun x ↦ coordinateSphereBicollar eU hR (x, 0)))ᶜ y =
@@ -294,12 +304,12 @@ theorem connectedComponentIn_compl_range_coordinateSphereBicollar_of_mem {y : sp
     (compl_range_coordinateSphereBicollar_eq_union eU hR hR0 hj.injective).symm
     (nonempty_compl_image_preimage_ballExterior eU hR hR0 hj.injective) hy
 
-/-- **The inner component of the complement of a coordinate sphere.** Let `j` embed `V` openly in
-the unit sphere `Sᵐ` of a real normed space of dimension `dim E + 1`. The points of `Sᵐ` outside
-the image of the points of `V` in the exterior `TauCeti.ballExterior` of the open coordinate ball
-of radius `R + 1` form a connected component of the complement of the image of the coordinate
-sphere. This component contains the image of the points of `V` inside the open coordinate ball,
-and every point of `Sᵐ` outside the image of `j`. -/
+/-- *The inner component of the complement of a coordinate sphere.* Let {lean}`j` embed {lean}`V`
+openly in the unit sphere $`S^m` of a real normed space of dimension $`\dim E + 1`. The points of
+$`S^m` outside the image of the points of {lean}`V` in the exterior {name}`TauCeti.ballExterior` of
+the open coordinate ball of radius $`R + 1` form a connected component of the complement of the
+image of the coordinate sphere. This component contains the image of the points of {lean}`V` inside
+the open coordinate ball, and every point of $`S^m` outside the image of {lean}`j`. -/
 theorem connectedComponentIn_compl_range_coordinateSphereBicollar_of_notMem {y : sphere (0 : F) 1}
     (hy : y ∉ j '' (Subtype.val ⁻¹' ballExterior (Subtype.val ∘ eU.symm) (R + 1))) :
     connectedComponentIn (range (j ∘ fun x ↦ coordinateSphereBicollar eU hR (x, 0)))ᶜ y =
@@ -314,12 +324,12 @@ theorem connectedComponentIn_compl_range_coordinateSphereBicollar_of_notMem {y :
     (by rw [compl_range_coordinateSphereBicollar_eq_union eU hR hR0 hj.injective, union_comm])
     (nonempty_image_preimage_compl_closedBall eU hR hR0) hy
 
-/-- **The closure of the outer component is the exterior of the open coordinate ball.** Let `j`
-embed `V` openly in the unit sphere `Sᵐ` of a real normed space of dimension `dim E + 1`. For a
-point `y` of the image of the points of `V` outside the closed coordinate ball of radius `R + 1`,
-the closure of the connected component of `y` in the complement of the image of the coordinate
-sphere is the image under `j` of the exterior `TauCeti.ballExterior` in `X` of the open
-coordinate ball, which lies in `V`. -/
+/-- *The closure of the outer component is the exterior of the open coordinate ball.* Let {lean}`j`
+embed {lean}`V` openly in the unit sphere $`S^m` of a real normed space of dimension $`\dim E + 1`.
+For a point {lean}`y` of the image of the points of {lean}`V` outside the closed coordinate ball of
+radius $`R + 1`, the closure of the connected component of {lean}`y` in the complement of the image
+of the coordinate sphere is the image under {lean}`j` of the exterior {name}`TauCeti.ballExterior`
+in {lean}`X` of the open coordinate ball, which lies in {lean}`V`. -/
 theorem closure_connectedComponentIn_compl_range_coordinateSphereBicollar {y : sphere (0 : F) 1}
     (hy : y ∈ j '' (Subtype.val ⁻¹' ((Subtype.val ∘ eU.symm) '' closedBall (0 : E) (R + 1))ᶜ)) :
     closure (connectedComponentIn (range (j ∘ fun x ↦ coordinateSphereBicollar eU hR (x, 0)))ᶜ y) =

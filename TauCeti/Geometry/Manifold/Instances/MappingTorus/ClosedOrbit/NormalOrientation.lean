@@ -12,52 +12,58 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Geometry.Manifold.Instances.MappingTorus.Vertical
 import TauCeti.Geometry.Manifold.SmoothEmbedding.NormalSpace.VectorBundle.Quotient
 import TauCeti.Topology.FiberBundle.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orientability of the normal bundle of a closed orbit in a mapping torus
 
-Let `φ` be a diffeomorphism of a manifold `M` modelled on a finite-dimensional space `E`, and let
-`c : t ↦ [t, x]` be an embedded circle in the mapping torus
-`Y_φ = (ℝ × M) / ((t + 1, y) ∼ (t, φ y))`, the closed orbit of the suspension flow through a fixed
-point `x` of `φ`. This file shows that the normal bundle `ν` of `c` is orientable exactly when the
-differential `dφₓ` preserves orientation, that is, when `det dφₓ > 0`
-(`TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_iff`).
+Let $`\varphi` be a diffeomorphism of a manifold $`M` modelled on a finite-dimensional space $`E`,
+and let $`c : t \mapsto [t, x]` be an embedded circle in the mapping torus
+$`Y_{\varphi} = (\mathbb{R} \times M) / ((t + 1, y) \sim (t, \varphi y))`, the closed orbit of the
+suspension flow through a fixed point $`x` of $`\varphi`. This file shows that the normal bundle
+$`\nu` of $`c` is orientable exactly when the differential $`d\varphi_x` preserves orientation, that
+is, when $`\det d\varphi_x > 0`
+({forward}`TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_iff`).
 
-The vertical vectors `d[t, ·]ₓ w` along the circle are never tangent to it, since the projection
-`[t, y] ↦ [t]` to the base circle kills them and is injective on the velocity of `c`. So their
-normal classes identify `TₓM` with each fibre of `ν`, and a basis of `TₓM` gives a frame of `ν` at
-every point `[t, x]` of the circle, depending continuously on `t : ℝ`. The identification
-`[t + 1, y] = [t, φ y]` carries the frame at `t + 1` to the frame at `t` composed with `dφₓ`. When
-`det dφₓ > 0` the orientations of these frames are therefore periodic in `t`, and descend to a
-continuous section of the orientation double cover of `ν` over the circle; when `det dφₓ < 0` the
-continuous path of orientations ends at the opposite of its start, which no orientation allows.
+The vertical vectors $`d[t, \cdot]_x w` along the circle are never tangent to it, since the
+projection $`[t, y] \mapsto [t]` to the base circle kills them and is injective on the velocity of
+$`c`. So their normal classes identify $`T_xM` with each fibre of $`\nu`, and a basis of $`T_xM`
+gives a frame of $`\nu` at every point $`[t, x]` of the circle, depending continuously on
+$`t : \mathbb{R}`. The identification $`[t + 1, y] = [t, \varphi y]` carries the frame at $`t + 1`
+to the frame at $`t` composed with $`d\varphi_x`. When $`\det d\varphi_x > 0` the orientations of
+these frames are therefore periodic in $`t`, and descend to a continuous section of the orientation
+double cover of $`\nu` over the circle; when $`\det d\varphi_x < 0` the continuous path of
+orientations ends at the opposite of its start, which no orientation allows.
 
-The whole normal bundle must be distinguished from the negative normal bundle of a critical
-circle of a Morse–Bott function induced on `Y_φ`, whose monodromy is that of `dφₓ` on the negative
-directions only
-(`TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_negativeNormalSpace_of_det_neg`).
-In the mapping torus of `S² × S¹` by a pair of reflections the first is orientable while the
-second is not (`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`).
+The whole normal bundle must be distinguished from the negative normal bundle of a critical circle
+of a Morse–Bott function induced on $`Y_{\varphi}`, whose monodromy is that of $`d\varphi_x` on the
+negative directions only
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Bott.MappingTorus.NegativeOrientation")}`TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_negativeNormalSpace_of_det_neg`).
+In the mapping torus of $`S^2 \times S^1` by a pair of reflections the first is orientable while the
+second is not ({module -checked}`TauCeti.Geometry.Manifold.Morse.Bott.Examples.SphereCircle.Basic`).
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.normalClass_mfderiv_mk_eq_zero_iff`: along a circle `t ↦ [t, x]`,
-  the normal class of a vertical vector `d[t, ·]ₓ w` vanishes only for `w = 0`.
-* `TauCeti.SmoothMappingTorus.continuous_normalClass_mfderiv_mk`: the normal classes of the
-  vertical vectors `d[t, ·]ₓ w` along a circle `t ↦ [t, x]` form a continuous path in its normal
-  bundle.
-* `TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_of_det_pos`: if
-  `det dφₓ > 0`, the normal bundle of the circle through `x` is orientable.
-* `TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_normalSpace_of_det_neg`: if
-  `det dφₓ < 0`, it is not orientable.
-* `TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_iff`: it is orientable
-  if and only if `det dφₓ > 0`.
+* {forward}`TauCeti.SmoothMappingTorus.normalClass_mfderiv_mk_eq_zero_iff`: along a circle
+  $`t \mapsto [t, x]`, the normal class of a vertical vector $`d[t, \cdot]_x w` vanishes only for
+  $`w = 0`.
+* {forward}`TauCeti.SmoothMappingTorus.continuous_normalClass_mfderiv_mk`: the normal classes of the
+  vertical vectors $`d[t, \cdot]_x w` along a circle $`t \mapsto [t, x]` form a continuous path in
+  its normal bundle.
+* {forward}`TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_of_det_pos`: if
+  $`\det d\varphi_x > 0`, the normal bundle of the circle through $`x` is orientable.
+* {forward}`TauCeti.SmoothMappingTorus.isEmpty_vectorBundleOrientation_normalSpace_of_det_neg`: if
+  $`\det d\varphi_x < 0`, it is not orientable.
+* {forward}`TauCeti.SmoothMappingTorus.nonempty_vectorBundleOrientation_normalSpace_iff`: it is
+  orientable if and only if $`\det d\varphi_x > 0`.
 
 ## References
 
 * M. Hutchings, *Lecture notes on Morse homology (with an eye towards Floer theory and
   pseudoholomorphic curves)*, 2002, Section 6.2 (orientations of Morse–Bott trajectory spaces).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §12 (the orientation double cover of a vector bundle).
 -/
 
@@ -78,8 +84,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable (hn : (∞ : ℕ∞ω) ≠ 0)
   {c : SmoothEmbedding 𝓘(ℝ) (𝓘(ℝ).prod I) ∞ (AddCircle ((1 : ℕ) : ℝ)) (SmoothMappingTorus φ)}
 
-/-- The normal classes `w ↦ [d[t, ·]ₓ w]` of the vertical vectors at the point `c t` of a circle `c`
-in the mapping torus, as a linear map from the model space of `M`. -/
+/-- The normal classes $`w \mapsto [d[t, \cdot]_x w]` of the vertical vectors at the point
+{lean}`c t` of a circle {lean}`c` in the mapping torus, as a linear map from the model space of
+{lean}`M`. -/
 private def verticalNormalMap (t : ℝ) :
     E →ₗ[ℝ] c.isImmersion.NormalSpace (t : AddCircle ((1 : ℕ) : ℝ)) hn :=
   c.isImmersion.normalClass t hn ∘ₗ (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x).toLinearMap
@@ -90,9 +97,10 @@ private theorem verticalNormalMap_apply (t : ℝ) (w : E) :
       c.isImmersion.normalClass t hn (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x w) :=
   (rfl)
 
-/-- Along a circle `c : t ↦ [t, x]` in the mapping torus, the normal class of a vertical vector
-`d[t, ·]ₓ w` vanishes only for `w = 0`: the projection to the base circle kills `d[t, ·]ₓ w`, and
-sends the velocity of `c` to `1`, so a nonzero vertical vector is not tangent to `c`. -/
+/-- Along a circle $`c : t \mapsto [t, x]` in the mapping torus, the normal class of a vertical
+vector $`d[t, \cdot]_x w` vanishes only for $`w = 0`: the projection to the base circle kills
+$`d[t, \cdot]_x w`, and sends the velocity of {lean}`c` to $`1`, so a nonzero vertical vector is not
+tangent to {lean}`c`. -/
 theorem normalClass_mfderiv_mk_eq_zero_iff (hc : ∀ t : ℝ, c t = mk φ t x) (t : ℝ)
     (w : TangentSpace I x) :
     c.isImmersion.normalClass t hn (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x w) = 0 ↔ w = 0 := by
@@ -117,8 +125,8 @@ theorem normalClass_mfderiv_mk_eq_zero_iff (hc : ∀ t : ℝ, c t = mk φ t x) (
   rw [ha0, map_zero] at ha
   exact injective_mfderiv_mk φ hn t x (ha.symm.trans (map_zero _).symm)
 
-/-- Along a circle `c : t ↦ [t, x]`, a vertical vector `d[t, ·]ₓ w` with `w ≠ 0` is not tangent
-to `c`. -/
+/-- Along a circle $`c : t \mapsto [t, x]`, a vertical vector $`d[t, \cdot]_x w` with $`w \ne 0` is
+not tangent to {lean}`c`. -/
 private theorem injective_verticalNormalMap (hc : ∀ t : ℝ, c t = mk φ t x) (t : ℝ) :
     Injective (verticalNormalMap (x := x) hn (c := c) t) :=
   (injective_iff_map_eq_zero _).2 fun w hw ↦
@@ -126,8 +134,8 @@ private theorem injective_verticalNormalMap (hc : ∀ t : ℝ, c t = mk φ t x) 
 
 variable [FiniteDimensional ℝ E]
 
-/-- The normal classes of the vertical vectors `d[t, ·]ₓ w` at the points `c t = [t, x]` of a
-circle `c` form a continuous path in the normal bundle of `c`. -/
+/-- The normal classes of the vertical vectors $`d[t, \cdot]_x w` at the points $`c(t) = [t, x]` of
+a circle {lean}`c` form a continuous path in the normal bundle of {lean}`c`. -/
 theorem continuous_normalClass_mfderiv_mk (hc : ∀ t : ℝ, c t = mk φ t x)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hdim : finrank ℝ P = finrank ℝ (ℝ × E) - finrank ℝ ℝ) (w : TangentSpace I x) :
@@ -147,14 +155,16 @@ theorem continuous_normalClass_mfderiv_mk (hc : ∀ t : ℝ, c t = mk φ t x)
   rw [Function.comp_apply, SmoothEmbedding.normalQuotientMap_apply]
 
 omit [IsManifold I ∞ M] in
-/-- The normal space of a circle `t ↦ [t, x]` in the mapping torus has the dimension of `M`. -/
+/-- The normal space of a circle $`t \mapsto [t, x]` in the mapping torus has the dimension of
+{lean}`M`. -/
 private theorem finrank_normalSpace_eq (s : AddCircle ((1 : ℕ) : ℝ)) :
     finrank ℝ E = finrank ℝ (c.isImmersion.NormalSpace s hn) := by
   rw [c.isImmersion.finrank_normalSpace s hn, finrank_tangentSpace, finrank_tangentSpace,
     finrank_prod, finrank_self, Nat.add_sub_cancel_left]
 
-/-- The frame of the normal space of a circle `c : t ↦ [t, x]` at `[t, x]` formed by the normal
-classes of the vertical vectors `d[t, ·]ₓ (b i)`, for a basis `b` of the model space. -/
+/-- The frame of the normal space of a circle $`c : t \mapsto [t, x]` at $`[t, x]` formed by the
+normal classes of the vertical vectors $`d[t, \cdot]_x (b i)`, for a basis {lean}`b` of the model
+space. -/
 private def normalFrame (hc : ∀ t : ℝ, c t = mk φ t x) {ι : Type*} (b : Basis ι ℝ E) (t : ℝ) :
     Basis ι ℝ (c.isImmersion.NormalSpace (t : AddCircle ((1 : ℕ) : ℝ)) hn) :=
   b.map ((verticalNormalMap hn t).linearEquivOfInjective
@@ -167,8 +177,9 @@ private theorem normalFrame_apply (hc : ∀ t : ℝ, c t = mk φ t x) {ι : Type
   rw [normalFrame, Basis.map_apply, LinearMap.linearEquivOfInjective_apply,
     verticalNormalMap_apply]
 
-/-- **The seam of a circle in a mapping torus.** At `[t + 1, x] = [t, x]`, the frame at `t + 1` is
-the frame at `t` composed with `dφₓ`, as vectors of the total space of the normal bundle. -/
+/-- *The seam of a circle in a mapping torus.* At $`[t + 1, x] = [t, x]`, the frame at $`t + 1` is
+the frame at {lean}`t` composed with $`d\varphi_x`, as vectors of the total space of the normal
+bundle. -/
 private theorem totalSpaceMk_normalFrame_add_one (hc : ∀ t : ℝ, c t = mk φ t x) {ι : Type*}
     (b : Basis ι ℝ E) (D : E ≃ₗ[ℝ] E) (hD : ∀ w, D w = mfderiv I I φ x w) (t : ℝ) (i : ι)
     (P : Type*) :
@@ -188,7 +199,7 @@ private theorem totalSpaceMk_normalFrame_add_one (hc : ∀ t : ℝ, c t = mk φ 
       c.isImmersion.normalClass t hn u⟩ : TotalSpace P fun s ↦ c.isImmersion.NormalSpace s hn))
       (mfderiv_mk_add_one_of_apply_eq φ hn (apply_eq_of_forall_eq_mk hc) t (b i)))
 
-/-- The frames `normalFrame` vary continuously along the circle. -/
+/-- The frames {name}`normalFrame` vary continuously along the circle. -/
 private theorem continuous_normalFrame (hc : ∀ t : ℝ, c t = mk φ t x)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
     (hdim : finrank ℝ P = finrank ℝ (ℝ × E) - finrank ℝ ℝ) {ι : Type*} (b : Basis ι ℝ E)
@@ -199,14 +210,15 @@ private theorem continuous_normalFrame (hc : ∀ t : ℝ, c t = mk φ t x)
   (continuous_normalClass_mfderiv_mk hn hc hdim (b i)).congr fun _ ↦ by rw [normalFrame_apply]
 
 /-- The model fibre of the normal bundle of a circle in the mapping torus has the dimension of the
-model space of `M`. -/
+model space of $`M`. -/
 private theorem finrank_eq_of_finrank_eq_sub {P : Type*} [AddCommGroup P] [Module ℝ P]
     (hdim : finrank ℝ P = finrank ℝ (ℝ × E) - finrank ℝ ℝ) : finrank ℝ P = finrank ℝ E := by
   rw [hdim, finrank_prod, finrank_self, Nat.add_sub_cancel_left]
 
-/-- **The normal bundle of a circle in a mapping torus is orientable when `dφₓ` preserves
-orientation.** Let `c` be an embedded circle `t ↦ [t, x]` in the mapping torus of `φ`, so that `x`
-is fixed by `φ`. If `det dφₓ > 0`, the normal bundle of `c` is orientable. -/
+/-- *The normal bundle of a circle in a mapping torus is orientable when $`d\varphi_x` preserves
+orientation.* Let {lean}`c` be an embedded circle $`t \mapsto [t, x]` in the mapping torus of
+{lean}`φ`, so that {lean}`x` is fixed by {lean}`φ`. If $`\det d\varphi_x > 0`, the normal bundle of
+{lean}`c` is orientable. -/
 theorem nonempty_vectorBundleOrientation_normalSpace_of_det_pos
     (hc : ∀ t : ℝ, c t = mk φ t x)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -242,9 +254,10 @@ theorem nonempty_vectorBundleOrientation_normalSpace_of_det_pos
       (AddCircle.continuous_mk' (p := ((1 : ℕ) : ℝ))) _ (continuous_normalFrame hn hc hdim b)
   induction s using QuotientAddGroup.induction_on with | H t => rw [hF.lift_coe]
 
-/-- **The normal bundle of a circle in a mapping torus is not orientable when `dφₓ` reverses
-orientation.** Let `c` be an embedded circle `t ↦ [t, x]` in the mapping torus of `φ`, so that `x`
-is fixed by `φ`. If `det dφₓ < 0`, the normal bundle of `c` is not orientable. -/
+/-- *The normal bundle of a circle in a mapping torus is not orientable when $`d\varphi_x` reverses
+orientation.* Let {lean}`c` be an embedded circle $`t \mapsto [t, x]` in the mapping torus of
+{lean}`φ`, so that {lean}`x` is fixed by {lean}`φ`. If $`\det d\varphi_x < 0`, the normal bundle of
+{lean}`c` is not orientable. -/
 theorem isEmpty_vectorBundleOrientation_normalSpace_of_det_neg
     (hc : ∀ t : ℝ, c t = mk φ t x)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
@@ -270,9 +283,10 @@ theorem isEmpty_vectorBundleOrientation_normalSpace_of_det_neg
   simp only [normalFrame, Basis.orientation_map]
   rw [(b.orientation_comp_linearEquiv_eq_neg_iff_det_neg D).2 hdet, Orientation.map_neg]
 
-/-- **Orientability of the normal bundle of a circle in a mapping torus.** Let `c` be an embedded
-circle `t ↦ [t, x]` in the mapping torus of `φ`, so that `x` is fixed by `φ`. The normal bundle of
-`c` is orientable if and only if `dφₓ` preserves orientation, `det dφₓ > 0`. -/
+/-- *Orientability of the normal bundle of a circle in a mapping torus.* Let {lean}`c` be an
+embedded circle $`t \mapsto [t, x]` in the mapping torus of {lean}`φ`, so that {lean}`x` is fixed by
+{lean}`φ`. The normal bundle of {lean}`c` is orientable if and only if $`d\varphi_x` preserves
+orientation, $`\det d\varphi_x > 0`. -/
 theorem nonempty_vectorBundleOrientation_normalSpace_iff
     (hc : ∀ t : ℝ, c t = mk φ t x)
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]

@@ -7,22 +7,27 @@ module
 
 public import TauCeti.Geometry.Manifold.Immersion.Interior
 public import TauCeti.Geometry.Manifold.Instances.ClosedBall.Inclusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Immersions of closed balls at interior points
 
-A map `Φ` between the closed unit balls of two finite-dimensional real inner product spaces, in
-the sense of manifolds with boundary, is often the restriction of a map `c` between the ambient
-spaces. At a point `x` of the open unit ball which `Φ` maps into the open unit ball, `Φ` is an
-immersion as soon as `c` is one at `x` (`TauCeti.isImmersionAt_closedBall_of_norm_lt_one`). The
-inclusions of the closed balls have invertible derivatives
-(`TauCeti.subtypeValClosedBallTangentEquiv`), so the derivative of `Φ` at `x` is injective, and
-an injective derivative at an interior point mapped to an interior point gives an immersion
-(`ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_isInteriorPoint`).
+A map $`\Phi` between the closed unit balls of two finite-dimensional real inner product spaces, in
+the sense of manifolds with boundary, is often the restriction of a map $`c` between the ambient
+spaces. At a point $`x` of the open unit ball which $`\Phi` maps into the open unit ball, $`\Phi` is
+an immersion as soon as $`c` is one at $`x`
+({forward}`TauCeti.isImmersionAt_closedBall_of_norm_lt_one`). The inclusions of the closed balls
+have invertible derivatives ({name}`TauCeti.subtypeValClosedBallTangentEquiv`), so the derivative of
+$`\Phi` at $`x` is injective, and an injective derivative at an interior point mapped to an interior
+point gives an immersion
+({name}`ContMDiffOn.isImmersionAt_of_injective_mfderiv_of_isInteriorPoint`).
 
-Together with `TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`, which treats points
-near the boundary sphere where `Φ` is a cone, this decides immersivity of restrictions such as a
-smooth disc in a ball which is a cone over a knot near its boundary circle.
+Together with
+{name (scope := "TauCeti.Geometry.Manifold.Instances.ClosedBall.Collar")}`TauCeti.isImmersionAt_of_comp_ballCollar_eventuallyEq_prodMap`,
+which treats points near the boundary sphere where $`\Phi` is a cone, this decides immersivity of
+restrictions such as a smooth disc in a ball which is a cone over a knot near its boundary circle.
 -/
 
 public section
@@ -38,10 +43,11 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedA
   [InnerProductSpace ℝ F] {m n : ℕ} [NeZero m] [NeZero n] [Fact (Module.finrank ℝ F = m)]
   [Fact (Module.finrank ℝ E = n)]
 
-/-- **Immersions of closed balls at interior points.** Let `Φ` be a map between the closed unit
-balls of `F` and `E` which is the restriction of a map `c : F → E`. If `c` is a `C^k` immersion at a
-point `x` of the open unit ball, `1 ≤ k`, and `Φ x` lies in the open unit ball, then `Φ` is a `C^k`
-immersion at `x` in the sense of manifolds with boundary. -/
+/-- *Immersions of closed balls at interior points.* Let {lean}`Φ` be a map between the closed unit
+balls of {lean}`F` and {lean}`E` which is the restriction of a map $`c : F \to E`. If {lean}`c` is a
+$`C^k` immersion at a point {lean}`x` of the open unit ball, $`1 \le k`, and {lean}`Φ x` lies in the
+open unit ball, then {lean}`Φ` is a $`C^k` immersion at {lean}`x` in the sense of manifolds with
+boundary. -/
 theorem isImmersionAt_closedBall_of_norm_lt_one {k : ℕ∞ω} (hk : 1 ≤ k)
     {Φ : closedBall (0 : F) 1 → closedBall (0 : E) 1} {c : F → E} (hΦ : ∀ y, (Φ y : E) = c y)
     {x : closedBall (0 : F) 1} (hc : IsImmersionAt 𝓘(ℝ, F) 𝓘(ℝ, E) k c x) (hx : ‖(x : F)‖ < 1)

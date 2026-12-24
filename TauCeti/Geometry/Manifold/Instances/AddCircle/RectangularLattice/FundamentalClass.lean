@@ -14,53 +14,67 @@ public import TauCeti.Geometry.Manifold.Orientation.Prod
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.AddCircle
 import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Prod.Smooth
 import TauCeti.Geometry.Manifold.Degree.Homological
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fundamental class of the Riemann surface `ℂ ⧸ (pℤ + qiℤ)`
+# The fundamental class of the Riemann surface $`\mathbb{C} / (p\mathbb{Z} + qi\mathbb{Z})`
 
-For positive periods `p` and `q`, the torus `ℝ / pℤ × ℝ / qℤ` is the Riemann surface `ℂ ⧸ Λ`,
-`Λ = pℤ + qiℤ`, through `[z] ↦ ([Re z], [Im z])` (`TauCeti.rectangularLatticeQuotientAddEquiv`).
-The integral second homology of the torus carries two classes of interest: the fundamental class
-`[ℂ ⧸ Λ]` of the complex orientation, and the ordered cross product `[ℝ / pℤ] × [ℝ / qℤ]` of the
-circuit classes of the two circles (`TauCeti.addCircleProdFundamentalClass`). This file compares
-them: the first is minus the second
-(`TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`).
+For positive periods $`p` and $`q`, the torus
+$`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` is the Riemann surface
+$`\mathbb{C} / \Lambda`, $`\Lambda = p\mathbb{Z} + qi\mathbb{Z}`, through
+$`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])`
+({name}`TauCeti.rectangularLatticeQuotientAddEquiv`). The integral second homology of the torus
+carries two classes of interest: the fundamental class $`[\mathbb{C} / \Lambda]` of the complex
+orientation, and the ordered cross product
+$`[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}]` of the circuit classes of the two
+circles ({name}`TauCeti.addCircleProdFundamentalClass`). This file compares them: the first is minus
+the second
+({forward}`TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`).
 
-* **Orientations.** The derivative of `ℂ ⧸ Λ ≃ ℝ / pℤ × ℝ / qℤ` is `z ↦ (Re z, Im z)`
-  (`TauCeti.hasMFDerivAt_rectangularLatticeQuotientAddEquiv`), which sends the basis `(1, i)` of
-  `ℂ` to the standard frame `((1, 0), (0, 1))` of `ℝ × ℝ`. So the isomorphism carries the complex
-  orientation of `ℂ ⧸ Λ` to the product `(∂_s, ∂_t)` of the positive orientations of the circles,
-  those on which their time forms are positive
-  (`TauCeti.isOrientationPreservingAt_rectangularLatticeQuotientAddEquiv`), and it carries
+* *Orientations.* The derivative of
+  $`\mathbb{C} / \Lambda \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` is
+  $`z \mapsto (\operatorname{Re} z, \operatorname{Im} z)`
+  ({name}`TauCeti.hasMFDerivAt_rectangularLatticeQuotientAddEquiv`), which sends the basis $`(1, i)`
+  of $`\mathbb{C}` to the standard frame $`((1, 0), (0, 1))` of $`\mathbb{R} \times \mathbb{R}`. So
+  the isomorphism carries the complex orientation of $`\mathbb{C} / \Lambda` to the product
+  $`(\partial_s, \partial_t)` of the positive orientations of the circles, those on which their time
+  forms are positive
+  ({forward}`TauCeti.isOrientationPreservingAt_rectangularLatticeQuotientAddEquiv`), and it carries
   fundamental class to fundamental class
-  (`Diffeomorph.mapFundamentalClass_toHomologicalOrientation`).
-* **The sign.** The positive orientation of a circle has fundamental class minus its circuit
-  class (`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`), and the product of
-  the orientations of a circle and a compact `(n + 1)`-manifold `Y` has fundamental class
-  `(-1) ^ n [ℝ / pℤ] × [Y]`
-  (`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod`). For `Y` the circle
-  `ℝ / qℤ`, `n = 0` and `[Y] = -[ℝ / qℤ]`, so the orientation `(∂_s, ∂_t)` has fundamental class
-  `-([ℝ / pℤ] × [ℝ / qℤ])`. The sign is that of the two odd-dimensional factors, the Koszul sign
-  relating the cross product of local orientations to the ordered product of orientations.
+  ({name}`Diffeomorph.mapFundamentalClass_toHomologicalOrientation`).
+* *The sign.* The positive orientation of a circle has fundamental class minus its circuit class
+  ({name}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation`), and the product of
+  the orientations of a circle and a compact $`(n + 1)`-manifold $`Y` has fundamental class
+  $`(-1)^n [\mathbb{R} / p\mathbb{Z}] \times [Y]`
+  ({name}`AddCircle.intFundamentalClass_toHomologicalOrientation_orientation_prod`). For $`Y` the
+  circle $`\mathbb{R} / q\mathbb{Z}`, $`n = 0` and $`[Y] = -[\mathbb{R} / q\mathbb{Z}]`, so the
+  orientation $`(\partial_s, \partial_t)` has fundamental class
+  $`-([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`. The sign is that of the two
+  odd-dimensional factors, the Koszul sign relating the cross product of local orientations to the
+  ordered product of orientations.
 
 ## Main results
 
-* `TauCeti.isOrientationPreservingAt_rectangularLatticeQuotientAddEquiv`: the isomorphism
-  `ℂ ⧸ Λ ≃ ℝ / pℤ × ℝ / qℤ` preserves the complex orientation and the product of the positive
-  orientations of the circles.
-* `TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`: it
-  sends the fundamental class `[ℂ ⧸ Λ]` to `-([ℝ / pℤ] × [ℝ / qℤ])`.
-* `TauCeti.`
-  `singularHomologyMap_prodMap_comp_rectangularLatticeQuotientDiffeomorph_neg_intFundamentalClass`:
-  so the torus `(s, t) ↦ (s, γ t)` over a loop `γ`, parametrized by `ℂ ⧸ Λ` with the reversed
-  complex orientation, has class `[ℝ / pℤ] × γ_*[ℝ / qℤ]`.
+* {forward}`TauCeti.isOrientationPreservingAt_rectangularLatticeQuotientAddEquiv`: the isomorphism
+  $`\mathbb{C} / \Lambda \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` preserves
+  the complex orientation and the product of the positive orientations of the circles.
+* {forward}`TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`:
+  it sends the fundamental class $`[\mathbb{C} / \Lambda]` to
+  $`-([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`.
+* TauCeti.
+  {forward (full := TauCeti.singularHomologyMap_prodMap_comp_rectangularLatticeQuotientDiffeomorph_neg_intFundamentalClass)}`singularHomologyMap_prodMap_comp_rectangularLatticeQuotientDiffeomorph_neg_intFundamentalClass`:
+  so the torus $`(s, t) \mapsto (s, \gamma t)` over a loop $`\gamma`, parametrized by
+  $`\mathbb{C} / \Lambda` with the reversed complex orientation, has class
+  $`[\mathbb{R} / p\mathbb{Z}] \times \gamma_*[\mathbb{R} / q\mathbb{Z}]`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (orientations and fundamental classes) and Section 3.B (the cross product).
-* O. Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81, Springer, 1981,
-  §1 (tori `ℂ ⧸ Λ` as Riemann surfaces).
+* O. Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81, Springer, 1981,
+  §1 (tori $`\mathbb{C} / \Lambda` as Riemann surfaces).
 -/
 
 public section
@@ -73,9 +87,11 @@ namespace TauCeti
 
 variable (p q : ℝ) [Fact (0 < p)] [Fact (0 < q)]
 
-/-- **The identification `ℂ ⧸ (pℤ + qiℤ) ≃ ℝ / pℤ × ℝ / qℤ` preserves orientation.** At every
-point it carries the complex orientation of `ℂ ⧸ Λ`, that of the real basis `(1, i)`, to the
-product of the positive orientations of the two circles, that of the frame `(∂_s, ∂_t)`. -/
+/-- *The identification
+$`\mathbb{C} / (p\mathbb{Z} + qi\mathbb{Z}) \simeq \mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`
+preserves orientation.* At every point it carries the complex orientation of
+$`\mathbb{C} / \Lambda`, that of the real basis $`(1, i)`, to the product of the positive
+orientations of the two circles, that of the frame $`(\partial_s, \partial_t)`. -/
 theorem isOrientationPreservingAt_rectangularLatticeQuotientAddEquiv
     (x : ℂ ⧸ rectangularLattice p q) :
     Manifold.Orientation.IsOrientationPreservingAt
@@ -98,10 +114,12 @@ theorem isOrientationPreservingAt_rectangularLatticeQuotientAddEquiv
   -- Both frames are positive: `Complex.orientation` is the orientation of `(1, i)`.
   exact iff_of_true rfl rfl
 
-/-- **The fundamental class of `ℂ ⧸ (pℤ + qiℤ)` is minus the class of the parameter torus.** The
-identification `[z] ↦ ([Re z], [Im z])` of `ℂ ⧸ Λ` with `ℝ / pℤ × ℝ / qℤ` sends the integral
-fundamental class of the complex orientation to `-([ℝ / pℤ] × [ℝ / qℤ])`, minus the ordered cross
-product of the circuit classes of the two circles. -/
+/-- *The fundamental class of $`\mathbb{C} / (p\mathbb{Z} + qi\mathbb{Z})` is minus the class of the
+parameter torus.* The identification $`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])`
+of $`\mathbb{C} / \Lambda` with $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` sends
+the integral fundamental class of the complex orientation to
+$`-([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`, minus the ordered cross product
+of the circuit classes of the two circles. -/
 theorem singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass
     (n : ℕ∞ω) :
     ContinuousMap.singularHomologyMap ℤ 2
@@ -133,11 +151,13 @@ theorem singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamental
   rw [hΦ, ContinuousMap.singularHomologyMap_eq_singularHomologyFunctor_map]
   exact h
 
-/-- **The class of a torus over a loop.** For a continuous loop `γ : ℝ / qℤ → Y`, the torus
-`(s, t) ↦ (s, γ t)` in `(ℝ / pℤ) × Y`, parametrized by `ℂ ⧸ (pℤ + qiℤ)` through
-`[z] ↦ ([Re z], [Im z])` and oriented opposite to the complex orientation, has class
-`[ℝ / pℤ] × γ_*[ℝ / qℤ]`, the cross product of the circuit class of the first circle with the image
-of the circuit class of the second. -/
+/-- *The class of a torus over a loop.* For a continuous loop
+$`\gamma : \mathbb{R} / q\mathbb{Z} \to Y`, the torus $`(s, t) \mapsto (s, \gamma t)` in
+$`(\mathbb{R} / p\mathbb{Z}) \times Y`, parametrized by $`\mathbb{C} / (p\mathbb{Z} + qi\mathbb{Z})`
+through $`[z] \mapsto ([\operatorname{Re} z], [\operatorname{Im} z])` and oriented opposite to the
+complex orientation, has class
+$`[\mathbb{R} / p\mathbb{Z}] \times \gamma_*[\mathbb{R} / q\mathbb{Z}]`, the cross product of the
+circuit class of the first circle with the image of the circuit class of the second. -/
 theorem
     singularHomologyMap_prodMap_comp_rectangularLatticeQuotientDiffeomorph_neg_intFundamentalClass
     {Y : Type} [TopologicalSpace Y] (γ : C(AddCircle q, Y)) (n : ℕ∞ω) :

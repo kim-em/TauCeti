@@ -40,153 +40,170 @@ import TauCeti.Analysis.Normed.Group.BallSphere
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Geometry.Manifold.Algebra.SMul.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stereographic charts of the sphere, and the smooth embeddings of spheres induced by
 linear isometries
 
-Mathlib charts the unit sphere of an `(n + 1)`-dimensional real inner product space by
-stereographic projection, the preferred chart at `v` projecting from the antipode `-v`
-(`EuclideanSpace.instChartedSpaceSphere`). This file records the facts about these charts
+Mathlib charts the unit sphere of an $`(n + 1)`-dimensional real inner product space by
+stereographic projection, the preferred chart at $`v` projecting from the antipode $`-v`
+({name}`EuclideanSpace.instChartedSpaceSphere`). This file records the facts about these charts
 that computations in a chart at a chosen point use: which stereographic projection the preferred
-chart is, that the extended chart at `v` sends `v` to the origin of the model space, and that the
+chart is, that the extended chart at $`v` sends $`v` to the origin of the model space, and that the
 inverse of a stereographic chart is a smooth embedding of the model space into the sphere. Read in
 the ambient space, the inverse of stereographic projection has injective derivative, so it is a
-regular parametrization of the sphere minus a point. Stereographic projection from `v` is a
-diffeomorphism from the sphere minus `v` onto the model space, and from the sphere minus `v` and
-`-v` onto the punctured model space, since it sends exactly `-v` to the origin.
+regular parametrization of the sphere minus a point. Stereographic projection from $`v` is a
+diffeomorphism from the sphere minus $`v` onto the model space, and from the sphere minus $`v` and
+$`-v` onto the punctured model space, since it sends exactly $`-v` to the origin.
 
-It then uses the charts to show that a linear isometry `ι : F →ₗᵢ[ℝ] E` restricts to a smooth
-embedding of unit spheres, `LinearIsometry.unitSphereMap`. Stereographic projection is defined
-from inner products and orthogonal projections, both of which `ι` preserves, so `ι` carries the
-stereographic chart at `v` to the stereographic chart at `ι v`: in those two charts, `ι` reads as a
-linear isometry `LinearIsometry.stereographicModelMap` of the model Euclidean spaces, and a linear
-isometry is the inclusion of a factor in a product decomposition
-(`LinearIsometry.prodOrthogonalRangeEquiv`). That is the normal form Mathlib's
-`Manifold.IsImmersionAt` asks for, and together with the isometric embedding of the spheres it
+It then uses the charts to show that a linear isometry $`\iota` from $`F` to $`E` restricts to a
+smooth embedding of unit spheres, {name}`LinearIsometry.unitSphereMap`. Stereographic projection is
+defined from inner products and orthogonal projections, both of which $`\iota` preserves, so
+$`\iota` carries the stereographic chart at $`v` to the stereographic chart at $`\iota v`: in those
+two charts, $`\iota` reads as a linear isometry {forward}`LinearIsometry.stereographicModelMap` of
+the model Euclidean spaces, and a linear isometry is the inclusion of a factor in a product
+decomposition ({name}`LinearIsometry.prodOrthogonalRangeEquiv`). That is the normal form Mathlib's
+{name}`Manifold.IsImmersionAt` asks for, and together with the isometric embedding of the spheres it
 makes the restriction a smooth embedding. Great circles, the geometric presentation of the unknot,
-are the case of a linear isometry `ℂ →ₗᵢ[ℝ] E`. A family of linear isometries depending smoothly on
-a parameter likewise acts smoothly on the sphere.
+are the case of a linear isometry from $`\mathbb{C}` to $`E`. A family of linear isometries
+depending smoothly on a parameter likewise acts smoothly on the sphere.
 
-Finally, the covering map `Circle.exp : ℝ → S¹` has injective derivative everywhere, so that a
-loop and its lift to `ℝ` have the same tangent lines, and its local inverse, the argument, is smooth
-away from `-1`. A differentiable path or loop in a sphere of dimension at least two omits a point,
-allowing the entire path or loop to be read in one stereographic chart.
+Finally, the covering map {lean}`(Circle.exp : ℝ → Circle)` has injective derivative everywhere,
+so that a loop and its lift to $`\mathbb{R}` have the same tangent lines, and its local inverse, the
+argument, is smooth away from $`-1`. A differentiable path or loop in a sphere of dimension at least
+two omits a point, allowing the entire path or loop to be read in one stereographic chart.
 
-A `C¹` map from the unit sphere into a normed real vector space is Lipschitz for
+A $`C^1` map from the unit sphere into a normed real vector space is Lipschitz for
 the chord distance induced by the ambient norm.
 
 ## Main results
 
-* `TauCeti.finrank_euclideanSpace_fin_succ_fact`: the dimension of `ℝⁿ⁺¹`, in the form the
-  stereographic charts of its unit sphere take it.
-* `TauCeti.injective_fderiv_stereoInvFunAux_comp_coe`: the inverse of stereographic projection
-  from `v`, as a map from `(ℝ ∙ v)ᗮ` to the ambient space, has injective derivative.
-* `TauCeti.coe_stereographic_symm_apply`: the value of the inverse of stereographic projection
-  from `v`, read in the ambient space.
-* `TauCeti.inner_coe_stereographic_symm_apply`, `TauCeti.inner_coe_stereographic'_symm_apply`:
-  the inner product with `v` of the point of the sphere at `w` under the inverse of stereographic
-  projection from `v`.
-* `TauCeti.fact_finrank_orthogonal_span_singleton_coe_sphere`: the orthogonal complement `v^⊥` of
-  a point `v` of `Sⁿ⁺¹` has dimension `n + 1`, so its unit sphere, the sphere of unit tangent
-  vectors at `v`, is an `n`-dimensional manifold.
-* `LinearIndependent.finCons_mvfderiv_coe_sphere`: a point `u` of the sphere followed by the image
-  in the ambient space of a linearly independent family of tangent vectors at `u` is linearly
-  independent.
-* `TauCeti.exists_mvfderiv_coe_sphere_eq`: a vector orthogonal to a point of the sphere is the
-  image in the ambient space of a tangent vector at that point.
-* `TauCeti.chartAt_sphere`: the preferred chart at `v` is `stereographic' n (-v)`.
-* `ContMDiff.exists_lipschitzWith_of_sphere`: a `C¹` map from the unit sphere into a normed real
-  vector space is Lipschitz for chord distance.
-* `TauCeti.extChartAt_sphere`: the same identification for the preferred extended chart.
-* `TauCeti.extChartAt_sphere_apply_self`: the preferred extended chart at `v` sends `v` to `0`.
-* `TauCeti.extChartAt_sphere_apply_neg`: its total extension also sends the pole `-v` to `0`.
-* `TauCeti.stereographic'_apply_self`: the total stereographic projection sends its pole to `0`.
-* `TauCeti.isSmoothEmbedding_stereographic'_symm`: the inverse of a stereographic chart is a
-  smooth embedding of the model space into the sphere.
-* `TauCeti.coe_comp_stereographic'_symm`, `TauCeti.contDiff_coe_comp_stereographic'_symm`,
-  `TauCeti.injective_fderiv_coe_comp_stereographic'_symm`: read in the ambient space, the inverse
-  of a stereographic chart is `stereoInvFunAux` precomposed with a linear isometry, so it is smooth
-  with injective derivative.
-* `TauCeti.norm_coe_stereographic'_symm_sub_sq`, `TauCeti.norm_coe_stereographic'_symm_add_sq`:
-  in the stereographic chart from `v`, the point at `y` is at squared distance `16 / (‖y‖² + 4)`
-  from `v` and `4 ‖y‖² / (‖y‖² + 4)` from `-v`.
-* `TauCeti.compl_singleton_sup_compl_singleton_neg_eq_top`: the complements of two antipodal
-  points cover the sphere.
-* `TauCeti.stereographicDiffeomorph`, `TauCeti.stereographicPuncturedDiffeomorph`: stereographic
-  projection from `v` as a diffeomorphism from the sphere minus `v` onto `ℝⁿ`, and from the sphere
-  minus `v` and `-v` onto `ℝⁿ \ {0}`.
-* `LinearIsometry.stereographic'_unitSphereMap`: the stereographic charts read a linear isometry
-  of unit spheres as a linear isometry of the model spaces.
-* `LinearIsometry.isSmoothEmbedding_unitSphereMap`: the restriction of a linear isometry to the
-  unit spheres is a smooth embedding, at every differentiability order.
-* `TauCeti.contMDiff_unitSphereEquiv_apply`: a smooth family of linear isometries acts smoothly
-  on the unit sphere.
-* `Circle.instContMDiffSMul`, `Circle.instContMDiffConstSMul`: the circle acts smoothly on every
-  complex normed space by scalar multiplication.
-* `Circle.instContMDiffSMulSphere`: the circle acts smoothly on the unit sphere of a complex inner
-  product space.
-* `TauCeti.contMDiff_circleExp_two_pi_mul`: the standard loop `t ↦ exp (2π i t)` of the circle is
-  smooth.
-* `TauCeti.injective_mfderiv_circleExp`, `TauCeti.surjective_mfderiv_circleExp`: the derivative of
-  `Circle.exp : ℝ → S¹` is bijective.
-* `TauCeti.mvfderiv_coe_mfderiv_circleExp`: read in `ℂ`, the generator of `t ↦ exp (t i)`, the
-  velocity of `Circle.exp` at `0`, is `i`.
-* `TauCeti.contMDiffAt_circle_arg`: the argument is smooth on the circle away from `-1`.
-* `TauCeti.isLocalDiffeomorphAt_circleExp`: `Circle.exp : ℝ → S¹` is a `Cⁿ` local diffeomorphism
-  at every point, for every `n`.
-* `TauCeti.isLocalDiffeomorph_circleExp_two_pi_mul`: so is the covering `t ↦ exp (2π i t)` of the
-  circle by the real line.
-* `TauCeti.toSpanSingleton_deriv_comp_circleExp`,
-  `TauCeti.toSpanSingleton_deriv_chart_comp_circleExp`: the chain rule for a map of the circle read
-  along `Circle.exp`, into a normed space or, through a chart, into a manifold.
-* `TauCeti.contDiffOn_chart_comp_circleExp`: a `Cⁿ` map of the circle, read in a chart of the
-  maximal atlas along `Circle.exp` on an arc, is `Cⁿ`.
-* `TauCeti.deriv_chart_comp_circleExp_eq`, `TauCeti.deriv_chart_comp_circleExp_ne_zero`: two maps
-  of the circle agreeing to first order at `exp (t i)` have the same velocity at `t` when read in a
-  chart of the maximal atlas along `Circle.exp`, and that velocity is nonzero for an immersion.
-* `TauCeti.mfderiv_eq_of_deriv_comp_circleExp_eq`: two maps of the circle into a normed space
-  with the same velocity at `t` along `Circle.exp` have the same derivative at `exp (t i)`.
-* `TauCeti.deriv_comp_circleExp_ne_zero_and_range_mfderiv`: lifting along `Circle.exp` a map of
-  the circle with injective derivative at `exp (t i)` gives a nonzero derivative at `t` spanning
-  its tangent line there.
-* `TauCeti.injective_mfderiv_of_deriv_comp_circleExp_ne_zero`: conversely, a map of the circle
-  whose lift along `Circle.exp` has nonzero derivative at `t` has injective derivative at
-  `exp (t i)`.
-* `TauCeti.smul_deriv_coe_comp_circleExp`: the chain rule for a loop in a sphere read along
-  `Circle.exp` in the ambient space.
-* `TauCeti.inner_deriv_coe_comp_circleExp_eq_zero`,
-  `TauCeti.deriv_coe_comp_circleExp_ne_zero`: the velocity of a loop in a sphere, read along
-  `Circle.exp` in the ambient space, is tangent to the sphere, and nonzero where the loop is
-  immersive.
-* `TauCeti.mfderiv_eq_of_deriv_coe_comp_circleExp_eq`,
-  `TauCeti.deriv_coe_comp_circleExp_eq_of_mfderiv_eq`: two loops in a sphere through the same point
-  have the same derivative there exactly when they have the same velocity, read along
-  `Circle.exp`.
-* `TauCeti.mfderiv_eq_of_deriv_comp_circleExp_eq_prod`: two maps of `S¹ × ℝ` into `Sⁿ × ℝ` which
-  agree on a line `{z₀} × ℝ` have the same derivative at `(z₀, t)` when their slices at time `t`
-  have the same velocity at `z₀` along `Circle.exp`.
-* `TauCeti.deriv_coe_fst_comp_circleExp_ne_zero`: for such a map which is the line `s ↦ (y, s)`
-  over `z₀` and has injective derivative, the sphere component of the slice has nonzero velocity.
-* `TauCeti.exists_contMDiff_circle_hasDerivAt`: an arbitrarily small smooth function on the circle
-  vanishing at a given point with velocity `1` there along `Circle.exp`.
-* `TauCeti.exists_notMem_range_circle_sphere`: a differentiable loop in a sphere of dimension
-  at least two omits a point.
-* `TauCeti.contMDiff_coe_sphere_compl_zero`, `TauCeti.contMDiff_normalize_sphere`: the inclusion
-  of the unit sphere into the punctured space `E \ {0}` and the radial projection
-  `x ↦ x / ‖x‖` back onto the sphere are smooth; `TauCeti.contMDiff_normalize_compl_zero` is the
-  radial projection read in `E`, and `TauCeti.contDiffAt_sphereExtend` pulls back `C^m` regularity
-  along the radial projection to the `0`-homogeneous radial extension, and
-  `TauCeti.contDiffAt_sphereCone` to the cone over a map on the sphere.
-* `TauCeti.norm_sub_le_of_norm_fderiv_sphereExtend_le`: a bound on the derivative of the radial
-  extension on the annulus `1 / 2 ≤ ‖y‖ ≤ 1` bounds the differences of a map on short chords.
-* `TauCeti.coeSphereMap`, `TauCeti.normalizeSphereMap`: the inclusion of the sphere into `E` and
-  the radial projection of the punctured space onto the sphere, as bundled `C^m` maps.
-* `TauCeti.conjSphere`, `TauCeti.contMDiff_conjSphere`: complex conjugation on the unit circle
-  of `ℂ`, a smooth involution.
-* `TauCeti.contMDiff_zpow_sphere`, `TauCeti.mvfderiv_coe_zpow_sphere_apply`: the power maps
-  `z ↦ z ^ k` of the unit circle of `ℂ` are smooth, and read in `ℂ` the derivative of `z ↦ z ^ k`
-  at `z` is multiplication by `k z ^ (k - 1)`.
+* {forward}`TauCeti.finrank_euclideanSpace_fin_succ_fact`: the dimension of $`\mathbb{R}^{n+1}`, in
+  the form the stereographic charts of its unit sphere take it.
+* {forward}`TauCeti.injective_fderiv_stereoInvFunAux_comp_coe`: the inverse of stereographic
+  projection from $`v`, as a map from $`(\mathbb{R} \cdot v)^{\perp}` to the ambient space, has
+  injective derivative.
+* {forward}`TauCeti.coe_stereographic_symm_apply`: the value of the inverse of stereographic
+  projection from $`v`, read in the ambient space.
+* {forward}`TauCeti.inner_coe_stereographic_symm_apply`,
+  {forward}`TauCeti.inner_coe_stereographic'_symm_apply`: the inner product with $`v` of the point
+  of the sphere at $`w` under the inverse of stereographic projection from $`v`.
+* {forward}`TauCeti.fact_finrank_orthogonal_span_singleton_coe_sphere`: the orthogonal complement
+  $`v^{\perp}` of a point $`v` of $`S^{n+1}` has dimension $`n + 1`, so its unit sphere, the sphere
+  of unit tangent vectors at $`v`, is an $`n`-dimensional manifold.
+* {forward}`LinearIndependent.finCons_mvfderiv_coe_sphere`: a point $`u` of the sphere followed by
+  the image in the ambient space of a linearly independent family of tangent vectors at $`u` is
+  linearly independent.
+* {forward}`TauCeti.exists_mvfderiv_coe_sphere_eq`: a vector orthogonal to a point of the sphere is
+  the image in the ambient space of a tangent vector at that point.
+* {forward}`TauCeti.chartAt_sphere`: the preferred chart at $`v` is
+  $`\operatorname{stereographic'}(n, -v)`.
+* {forward}`ContMDiff.exists_lipschitzWith_of_sphere`: a $`C^1` map from the unit sphere into a
+  normed real vector space is Lipschitz for chord distance.
+* {forward}`TauCeti.extChartAt_sphere`: the same identification for the preferred extended chart.
+* {forward}`TauCeti.extChartAt_sphere_apply_self`: the preferred extended chart at $`v` sends $`v`
+  to $`0`.
+* {forward}`TauCeti.extChartAt_sphere_apply_neg`: its total extension also sends the pole $`-v` to
+  $`0`.
+* {forward}`TauCeti.stereographic'_apply_self`: the total stereographic projection sends its pole to
+  $`0`.
+* {forward}`TauCeti.isSmoothEmbedding_stereographic'_symm`: the inverse of a stereographic chart is
+  a smooth embedding of the model space into the sphere.
+* {forward}`TauCeti.coe_comp_stereographic'_symm`,
+  {forward}`TauCeti.contDiff_coe_comp_stereographic'_symm`,
+  {forward}`TauCeti.injective_fderiv_coe_comp_stereographic'_symm`: read in the ambient space, the
+  inverse of a stereographic chart is {name}`stereoInvFunAux` precomposed with a linear isometry, so
+  it is smooth with injective derivative.
+* {forward}`TauCeti.norm_coe_stereographic'_symm_sub_sq`,
+  {forward}`TauCeti.norm_coe_stereographic'_symm_add_sq`: in the stereographic chart from $`v`, the
+  point at $`y` is at squared distance $`16 / (\|y\|^2 + 4)` from $`v` and
+  $`4 \|y\|^2 / (\|y\|^2 + 4)` from $`-v`.
+* {forward}`TauCeti.compl_singleton_sup_compl_singleton_neg_eq_top`: the complements of two
+  antipodal points cover the sphere.
+* {forward}`TauCeti.stereographicDiffeomorph`, {forward}`TauCeti.stereographicPuncturedDiffeomorph`:
+  stereographic projection from $`v` as a diffeomorphism from the sphere minus $`v` onto
+  $`\mathbb{R}^n`, and from the sphere minus $`v` and $`-v` onto $`\mathbb{R}^n \setminus \{0\}`.
+* {forward}`LinearIsometry.stereographic'_unitSphereMap`: the stereographic charts read a linear
+  isometry of unit spheres as a linear isometry of the model spaces.
+* {forward}`LinearIsometry.isSmoothEmbedding_unitSphereMap`: the restriction of a linear isometry to
+  the unit spheres is a smooth embedding, at every differentiability order.
+* {forward}`TauCeti.contMDiff_unitSphereEquiv_apply`: a smooth family of linear isometries acts
+  smoothly on the unit sphere.
+* {forward}`Circle.instContMDiffSMul`, {forward}`Circle.instContMDiffConstSMul`: the circle acts
+  smoothly on every complex normed space by scalar multiplication.
+* {forward}`Circle.instContMDiffSMulSphere`: the circle acts smoothly on the unit sphere of a
+  complex inner product space.
+* {forward}`TauCeti.contMDiff_circleExp_two_pi_mul`: the standard loop $`t \mapsto \exp(2\pi i t)`
+  of the circle is smooth.
+* {forward}`TauCeti.injective_mfderiv_circleExp`, {forward}`TauCeti.surjective_mfderiv_circleExp`:
+  the derivative of {lean}`(Circle.exp : ℝ → Circle)` is bijective.
+* {forward}`TauCeti.mvfderiv_coe_mfderiv_circleExp`: read in $`\mathbb{C}`, the generator of
+  $`t \mapsto \exp(t i)`, the velocity of {name}`Circle.exp` at $`0`, is $`i`.
+* {forward}`TauCeti.contMDiffAt_circle_arg`: the argument is smooth on the circle away from $`-1`.
+* {forward}`TauCeti.isLocalDiffeomorphAt_circleExp`: {lean}`(Circle.exp : ℝ → Circle)` is a
+  $`C^n` local diffeomorphism at every point, for every $`n`.
+* {forward}`TauCeti.isLocalDiffeomorph_circleExp_two_pi_mul`: so is the covering
+  $`t \mapsto \exp(2\pi i t)` of the circle by the real line.
+* {forward}`TauCeti.toSpanSingleton_deriv_comp_circleExp`,
+  {forward}`TauCeti.toSpanSingleton_deriv_chart_comp_circleExp`: the chain rule for a map of the
+  circle read along {name}`Circle.exp`, into a normed space or, through a chart, into a manifold.
+* {forward}`TauCeti.contDiffOn_chart_comp_circleExp`: a $`C^n` map of the circle, read in a chart of
+  the maximal atlas along {name}`Circle.exp` on an arc, is $`C^n`.
+* {forward}`TauCeti.deriv_chart_comp_circleExp_eq`,
+  {forward}`TauCeti.deriv_chart_comp_circleExp_ne_zero`: two maps of the circle agreeing to first
+  order at $`\exp(t(i))` have the same velocity at $`t` when read in a chart of the maximal atlas
+  along {name}`Circle.exp`, and that velocity is nonzero for an immersion.
+* {forward}`TauCeti.mfderiv_eq_of_deriv_comp_circleExp_eq`: two maps of the circle into a normed
+  space with the same velocity at $`t` along {name}`Circle.exp` have the same derivative at
+  $`\exp(t(i))`.
+* {forward}`TauCeti.deriv_comp_circleExp_ne_zero_and_range_mfderiv`: lifting along
+  {name}`Circle.exp` a map of the circle with injective derivative at $`\exp(t(i))` gives a nonzero
+  derivative at $`t` spanning its tangent line there.
+* {forward}`TauCeti.injective_mfderiv_of_deriv_comp_circleExp_ne_zero`: conversely, a map of the
+  circle whose lift along {name}`Circle.exp` has nonzero derivative at $`t` has injective derivative
+  at $`\exp(t(i))`.
+* {forward}`TauCeti.smul_deriv_coe_comp_circleExp`: the chain rule for a loop in a sphere read along
+  {name}`Circle.exp` in the ambient space.
+* {forward}`TauCeti.inner_deriv_coe_comp_circleExp_eq_zero`,
+  {forward}`TauCeti.deriv_coe_comp_circleExp_ne_zero`: the velocity of a loop in a sphere, read
+  along {name}`Circle.exp` in the ambient space, is tangent to the sphere, and nonzero where the
+  loop is immersive.
+* {forward}`TauCeti.mfderiv_eq_of_deriv_coe_comp_circleExp_eq`,
+  {forward}`TauCeti.deriv_coe_comp_circleExp_eq_of_mfderiv_eq`: two loops in a sphere through the
+  same point have the same derivative there exactly when they have the same velocity, read along
+  {name}`Circle.exp`.
+* {forward}`TauCeti.mfderiv_eq_of_deriv_comp_circleExp_eq_prod`: two maps of
+  $`S^1 \times \mathbb{R}` into $`S^n \times \mathbb{R}` which agree on a line
+  $`\{z_0\} \times \mathbb{R}` have the same derivative at $`(z_0, t)` when their slices at time
+  $`t` have the same velocity at $`z_0` along {name}`Circle.exp`.
+* {forward}`TauCeti.deriv_coe_fst_comp_circleExp_ne_zero`: for such a map which is the line
+  $`s \mapsto (y, s)` over $`z_0` and has injective derivative, the sphere component of the slice
+  has nonzero velocity.
+* {forward}`TauCeti.exists_contMDiff_circle_hasDerivAt`: an arbitrarily small smooth function on the
+  circle vanishing at a given point with velocity $`1` there along {name}`Circle.exp`.
+* {forward}`TauCeti.exists_notMem_range_circle_sphere`: a differentiable loop in a sphere of
+  dimension at least two omits a point.
+* {forward}`TauCeti.contMDiff_coe_sphere_compl_zero`, {forward}`TauCeti.contMDiff_normalize_sphere`:
+  the inclusion of the unit sphere into the punctured space $`E \setminus \{0\}` and the radial
+  projection $`x \mapsto x / \|x\|` back onto the sphere are smooth;
+  {forward}`TauCeti.contMDiff_normalize_compl_zero` is the radial projection read in $`E`, and
+  {forward}`TauCeti.contDiffAt_sphereExtend` pulls back $`C^m` regularity along the radial
+  projection to the $`0`-homogeneous radial extension, and {forward}`TauCeti.contDiffAt_sphereCone`
+  to the cone over a map on the sphere.
+* {forward}`TauCeti.norm_sub_le_of_norm_fderiv_sphereExtend_le`: a bound on the derivative of the
+  radial extension on the annulus $`1 / 2 \le \|y\| \le 1` bounds the differences of a map on short
+  chords.
+* {forward}`TauCeti.coeSphereMap`, {forward}`TauCeti.normalizeSphereMap`: the inclusion of the
+  sphere into $`E` and the radial projection of the punctured space onto the sphere, as bundled
+  $`C^m` maps.
+* {forward}`TauCeti.conjSphere`, {forward}`TauCeti.contMDiff_conjSphere`: complex conjugation on the
+  unit circle of $`\mathbb{C}`, a smooth involution.
+* {forward}`TauCeti.contMDiff_zpow_sphere`, {forward}`TauCeti.mvfderiv_coe_zpow_sphere_apply`: the
+  power maps $`z \mapsto z^k` of the unit circle of $`\mathbb{C}` are smooth, and read in
+  $`\mathbb{C}` the derivative of $`z \mapsto z^k` at $`z` is multiplication by $`k z^{k - 1}`.
 -/
 
 public section
@@ -198,10 +215,11 @@ open scoped Manifold InnerProductSpace ContDiff
 
 namespace TauCeti
 
-/-- The dimension of `ℝⁿ⁺¹`, in the form `Fact (finrank ℝ E = n + 1)` taken by the stereographic
-charts of the unit sphere of `E`. Installed with `attribute [local instance]`, it lets results
-stated for the unit sphere of a general `E` apply to the unit sphere of
-`EuclideanSpace ℝ (Fin (n + 1))`. -/
+/-- The dimension of $`\mathbb{R}^{n+1}`, in the form
+{lean}`Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1)` taken by the stereographic charts
+of the unit sphere of $`E`. Installed with {lit}`attribute [local instance]`, it
+lets results stated for the unit sphere of a general $`E` apply to the unit sphere of
+{lean}`EuclideanSpace ℝ (Fin (n + 1))`. -/
 theorem finrank_euclideanSpace_fin_succ_fact (n : ℕ) :
     Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n + 1))) = n + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
@@ -210,8 +228,8 @@ section Stereographic
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The inverse of stereographic projection from a unit vector `v` has injective derivative at
-every point of the hyperplane `(ℝ ∙ v)ᗮ`. -/
+/-- The inverse of stereographic projection from a unit vector {lean}`v` has injective derivative at
+every point of the hyperplane {lean}`(ℝ ∙ v)ᗮ`. -/
 theorem injective_fderiv_stereoInvFunAux_comp_coe {v : E} (hv : ‖v‖ = 1) (w : (ℝ ∙ v)ᗮ) :
     Injective (fderiv ℝ (stereoInvFunAux v ∘ ((↑) : (ℝ ∙ v)ᗮ → E)) w) := by
   set ψ := stereoInvFunAux v ∘ ((↑) : (ℝ ∙ v)ᗮ → E)
@@ -231,8 +249,8 @@ theorem injective_fderiv_stereoInvFunAux_comp_coe {v : E} (hv : ‖v‖ = 1) (w 
   exact Function.LeftInverse.injective (g := fderiv ℝ (stereoToFun v) (ψ w)) fun u => by
     simpa using congrArg (fun L => L u) hcomp
 
-/-- Inverse stereographic projection from a unit vector `v` sends a point `w` of the hyperplane
-`vᗮ` to `(‖w‖² + 4)⁻¹ • (4 • w + (‖w‖² - 4) • v)`. -/
+/-- Inverse stereographic projection from a unit vector {lean}`v` sends a point {lean}`w` of the
+hyperplane $`v^{\perp}` to $`(\|w\|^2 + 4)^{-1} \cdot (4 \cdot w + (\|w\|^2 - 4) \cdot v)`. -/
 @[simp]
 theorem coe_stereographic_symm_apply {v : E} (hv : ‖v‖ = 1) (w : (ℝ ∙ v)ᗮ) :
     ((stereographic hv).symm w : E) =
@@ -240,8 +258,9 @@ theorem coe_stereographic_symm_apply {v : E} (hv : ‖v‖ = 1) (w : (ℝ ∙ v)
   -- The inverse of `stereographic` is `stereoInvFun` by definition.
   stereoInvFun_apply hv w
 
-/-- Inverse stereographic projection from a unit vector `v` sends a point `w` of the hyperplane
-`vᗮ` to a point of the sphere whose inner product with `v` is `(‖w‖² - 4) / (‖w‖² + 4)`. -/
+/-- Inverse stereographic projection from a unit vector {lean}`v` sends a point {lean}`w` of the
+hyperplane $`v^{\perp}` to a point of the sphere whose inner product with {lean}`v` is
+$`(\|w\|^2 - 4) / (\|w\|^2 + 4)`. -/
 theorem inner_coe_stereographic_symm_apply {v : E} (hv : ‖v‖ = 1) (w : (ℝ ∙ v)ᗮ) :
     ⟪((stereographic hv).symm w : E), v⟫_ℝ = (‖w‖ ^ 2 - 4) / (‖w‖ ^ 2 + 4) := by
   have hw : ⟪(w : E), v⟫_ℝ = 0 := Submodule.mem_orthogonal_singleton_iff_inner_left.1 w.property
@@ -259,10 +278,10 @@ section OrthogonalComplement
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1 + 1)]
 
-/-- The orthogonal complement of a point of the unit sphere of an `(n + 2)`-dimensional space has
-dimension `n + 1`, so its own unit sphere is an `n`-dimensional manifold. Through the derivative
-of the inclusion, it is the sphere of unit tangent vectors at the point
-(`range_mvfderiv_subtypeVal`). -/
+/-- The orthogonal complement of a point of the unit sphere of an $`(n + 2)`-dimensional space has
+dimension $`n + 1`, so its own unit sphere is an {lean}`n`-dimensional manifold. Through the
+derivative of the inclusion, it is the sphere of unit tangent vectors at the point
+({name}`range_mvfderiv_subtypeVal`). -/
 instance fact_finrank_orthogonal_span_singleton_coe_sphere (p : sphere (0 : E) 1) :
     Fact (finrank ℝ (ℝ ∙ (p : E))ᗮ = n + 1) :=
   ⟨Submodule.finrank_orthogonal_span_singleton (ne_zero_of_mem_unit_sphere p)⟩
@@ -272,9 +291,9 @@ end OrthogonalComplement
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- A point of the sphere followed by the image of a linearly independent family of tangent
-vectors at it is linearly independent in `E`: the derivative of the inclusion is injective with
-range `u^⊥`, which does not contain `u`. -/
+/-- A point of the sphere followed by the image of a linearly independent family of tangent vectors
+at it is linearly independent in {lean}`E`: the derivative of the inclusion is injective with range
+$`u^{\perp}`, which does not contain {lean}`u`. -/
 theorem _root_.LinearIndependent.finCons_mvfderiv_coe_sphere (u : sphere (0 : E) 1)
     {v : Fin n → TangentSpace (𝓡 n) u} (hv : LinearIndependent ℝ v) :
     LinearIndependent ℝ
@@ -283,15 +302,15 @@ theorem _root_.LinearIndependent.finCons_mvfderiv_coe_sphere (u : sphere (0 : E)
     (hv.map' _ (LinearMap.ker_eq_bot_of_injective (injective_mvfderiv_subtypeVal_sphere u)))
     fun _ ↦ range_mvfderiv_subtypeVal (n := n) u ▸ LinearMap.mem_range_self _ _
 
-/-- A vector orthogonal to a point `x` of the unit sphere is the image in `E` of a tangent vector
-at `x`. -/
+/-- A vector orthogonal to a point {lean}`x` of the unit sphere is the image in {lean}`E` of a
+tangent vector at {lean}`x`. -/
 theorem exists_mvfderiv_coe_sphere_eq (x : sphere (0 : E) 1) {u : E} (hu : ⟪(x : E), u⟫_ℝ = 0) :
     ∃ v : TangentSpace (𝓡 n) x, mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) x v = u := by
   have h : u ∈ (ℝ ∙ (x : E))ᗮ := Submodule.mem_orthogonal_singleton_iff_inner_right.2 hu
   rw [← range_mvfderiv_subtypeVal (n := n) x] at h
   exact LinearMap.mem_range.1 h
 
-/-- The preferred chart of the sphere at `v` is the stereographic projection from `-v`. -/
+/-- The preferred chart of the sphere at {lean}`v` is the stereographic projection from $`-v`. -/
 theorem chartAt_sphere (v : sphere (0 : E) 1) :
     chartAt (EuclideanSpace ℝ (Fin n)) v = stereographic' n (-v) :=
   rfl
@@ -304,7 +323,7 @@ theorem extChartAt_sphere (v : sphere (0 : E) 1) :
 
 -- Not `@[simp]`: simp unfolds `extChartAt (𝓡 n) v v` to `chartAt _ v v` before this lemma can
 -- fire, so it fails `simpNF`.
-/-- The preferred extended chart of the sphere at `v` sends `v` to the origin. -/
+/-- The preferred extended chart of the sphere at {lean}`v` sends {lean}`v` to the origin. -/
 theorem extChartAt_sphere_apply_self (v : sphere (0 : E) 1) : extChartAt (𝓡 n) v v = 0 := by
   rw [extChartAt_coe, modelWithCornersSelf_coe, id_comp, chartAt_sphere, stereographic',
     OpenPartialHomeomorph.trans_apply, stereographic_neg_apply,
@@ -325,9 +344,10 @@ theorem isSmoothEmbedding_stereographic'_symm (v : sphere (0 : E) 1) {k : ℕ∞
     (fun u _ ↦ (stereographic' n v).map_target (by simp)) fun u _ ↦ ?_
   simp
 
-/-- Read in the ambient space, the inverse of the stereographic chart `stereographic' n v` is the
-inverse `stereoInvFunAux v` of stereographic projection, precomposed with the linear isometry of
-`ℝⁿ` onto the hyperplane `(ℝ ∙ v)ᗮ` that the chart uses. -/
+/-- Read in the ambient space, the inverse of the stereographic chart {lean}`stereographic' n v` is
+the inverse $`\operatorname{stereoInvFunAux}(v)` of stereographic projection, precomposed with the
+linear isometry of $`\mathbb{R}^n` onto the hyperplane $`(\mathbb{R} \cdot v)^{\perp}` that the
+chart uses. -/
 theorem coe_comp_stereographic'_symm (v : sphere (0 : E) 1) :
     ((↑) : sphere (0 : E) 1 → E) ∘ (stereographic' n v).symm =
       stereoInvFunAux (v : E) ∘ ((↑) : (ℝ ∙ (v : E))ᗮ → E) ∘
@@ -336,8 +356,8 @@ theorem coe_comp_stereographic'_symm (v : sphere (0 : E) 1) :
   funext y
   simp [stereographic'_symm_apply, smul_add]
 
-/-- In the stereographic chart from `v`, the point of the sphere at `y` has inner product
-`(‖y‖² - 4) / (‖y‖² + 4)` with `v`. -/
+/-- In the stereographic chart from {lean}`v`, the point of the sphere at {lean}`y` has inner
+product $`(\|y\|^2 - 4) / (\|y\|^2 + 4)` with {lean}`v`. -/
 theorem inner_coe_stereographic'_symm_apply (v : sphere (0 : E) 1)
     (y : EuclideanSpace ℝ (Fin n)) :
     ⟪((stereographic' n v).symm y : E), v⟫_ℝ = (‖y‖ ^ 2 - 4) / (‖y‖ ^ 2 + 4) := by
@@ -349,8 +369,8 @@ theorem inner_coe_stereographic'_symm_apply (v : sphere (0 : E) 1)
     congrFun (coe_comp_stereographic'_symm v) y
   rw [h, inner_coe_stereographic_symm_apply, LinearIsometryEquiv.norm_map]
 
-/-- In the stereographic chart from `v`, the point of the sphere at `y` is at squared distance
-`16 / (‖y‖² + 4)` from `v`. -/
+/-- In the stereographic chart from {lean}`v`, the point of the sphere at {lean}`y` is at squared
+distance $`16 / (\|y\|^2 + 4)` from {lean}`v`. -/
 theorem norm_coe_stereographic'_symm_sub_sq (v : sphere (0 : E) 1)
     (y : EuclideanSpace ℝ (Fin n)) :
     ‖((stereographic' n v).symm y : E) - v‖ ^ 2 = 16 / (‖y‖ ^ 2 + 4) := by
@@ -360,8 +380,8 @@ theorem norm_coe_stereographic'_symm_sub_sq (v : sphere (0 : E) 1)
   field_simp
   ring
 
-/-- In the stereographic chart from `v`, the point of the sphere at `y` is at squared distance
-`4 ‖y‖² / (‖y‖² + 4)` from the antipode `-v`. -/
+/-- In the stereographic chart from {lean}`v`, the point of the sphere at {lean}`y` is at squared
+distance $`4 \|y\|^2 / (\|y\|^2 + 4)` from the antipode $`-v`. -/
 theorem norm_coe_stereographic'_symm_add_sq (v : sphere (0 : E) 1)
     (y : EuclideanSpace ℝ (Fin n)) :
     ‖((stereographic' n v).symm y : E) + v‖ ^ 2 = 4 * ‖y‖ ^ 2 / (‖y‖ ^ 2 + 4) := by
@@ -392,32 +412,32 @@ theorem injective_fderiv_coe_comp_stereographic'_symm (v : sphere (0 : E) 1)
   exact (injective_fderiv_stereoInvFunAux_comp_coe (norm_eq_of_mem_sphere v) _).comp
     U.symm.injective
 
-/-- Stereographic projection from `v` is a chart in the maximal atlas of the sphere, at every
+/-- Stereographic projection from {lean}`v` is a chart in the maximal atlas of the sphere, at every
 regularity. -/
 theorem stereographic'_mem_maximalAtlas (v : sphere (0 : E) 1) {k : ℕ∞ω} :
     stereographic' n v ∈ IsManifold.maximalAtlas (𝓡 n) k (sphere (0 : E) 1) :=
   IsManifold.subset_maximalAtlas ⟨v, rfl⟩
 
-/-- The total stereographic projection from `v` sends its pole `v`, outside the chart source,
-to the origin. -/
+/-- The total stereographic projection from {lean}`v` sends its pole {lean}`v`, outside the chart
+source, to the origin. -/
 @[simp]
 theorem stereographic'_apply_self (v : sphere (0 : E) 1) : stereographic' n v v = 0 := by
   simp [stereographic', stereographic_apply,
     Submodule.orthogonalProjectionOnto_orthogonalComplement_singleton_eq_zero]
 
-/-- Stereographic projection from `v` sends the antipode `-v` to the origin. -/
+/-- Stereographic projection from {lean}`v` sends the antipode $`-v` to the origin. -/
 @[simp]
 theorem stereographic'_apply_neg (v : sphere (0 : E) 1) : stereographic' n v (-v) = 0 := by
   simp [stereographic', stereographic_apply_neg]
 
-/-- The total extension of the preferred sphere chart sends its projection pole `-v`, outside
+/-- The total extension of the preferred sphere chart sends its projection pole $`-v`, outside
 the chart source, to the origin. -/
 theorem extChartAt_sphere_apply_neg (v : sphere (0 : E) 1) : extChartAt (𝓡 n) v (-v) = 0 := by
   rw [extChartAt_sphere, OpenPartialHomeomorph.coe_toPartialEquiv]
   exact stereographic'_apply_self (-v)
 
-/-- Away from the centre `v` of projection, stereographic projection from `v` sends exactly the
-antipode `-v` to the origin. -/
+/-- Away from the centre {lean}`v` of projection, stereographic projection from {lean}`v` sends
+exactly the antipode $`-v` to the origin. -/
 theorem stereographic'_eq_zero_iff {v x : sphere (0 : E) 1} (hx : x ≠ v) :
     stereographic' n v x = 0 ↔ x = -v :=
   ⟨fun h ↦ (stereographic' n v).injOn (by simpa using hx)
@@ -432,8 +452,8 @@ theorem compl_singleton_sup_compl_singleton_neg_eq_top (v : sphere (0 : E) 1) :
   ext1
   simpa using compl_singleton_union_compl_singleton_neg one_ne_zero v
 
-/-- Stereographic projection from `v`, as a smooth diffeomorphism from the sphere minus `v` onto the
-model space `ℝⁿ`. -/
+/-- Stereographic projection from {lean}`v`, as a smooth diffeomorphism from the sphere minus
+{lean}`v` onto the model space $`\mathbb{R}^n`. -/
 def stereographicDiffeomorph (v : sphere (0 : E) 1) :
     (⟨{v}ᶜ, isOpen_compl_singleton⟩ : Opens (sphere (0 : E) 1)) ≃ₘ⟮𝓡 n, 𝓡 n⟯
       EuclideanSpace ℝ (Fin n) where
@@ -448,22 +468,24 @@ def stereographicDiffeomorph (v : sphere (0 : E) 1) :
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
     (isSmoothEmbedding_stereographic'_symm v).contMDiff
 
-/-- The diffeomorphism `TauCeti.stereographicDiffeomorph v` is stereographic projection from `v`. -/
+/-- The diffeomorphism {lean}`TauCeti.stereographicDiffeomorph (n := n) v` is stereographic
+projection from {lean}`v`. -/
 @[simp]
 theorem stereographicDiffeomorph_apply (v : sphere (0 : E) 1)
     (x : (⟨{v}ᶜ, isOpen_compl_singleton⟩ : Opens (sphere (0 : E) 1))) :
     stereographicDiffeomorph v x = stereographic' n v x :=
   (rfl)
 
-/-- The inverse of `TauCeti.stereographicDiffeomorph v` is inverse stereographic projection. -/
+/-- The inverse of {lean}`TauCeti.stereographicDiffeomorph (n := n) v` is inverse stereographic
+projection. -/
 @[simp]
 theorem coe_stereographicDiffeomorph_symm_apply (v : sphere (0 : E) 1)
     (y : EuclideanSpace ℝ (Fin n)) :
     ((stereographicDiffeomorph v).symm y : sphere (0 : E) 1) = (stereographic' n v).symm y :=
   (rfl)
 
-/-- Stereographic projection from `v`, as a smooth diffeomorphism from the sphere minus `v` and `-v`
-onto the punctured model space `ℝⁿ \ {0}`. -/
+/-- Stereographic projection from {lean}`v`, as a smooth diffeomorphism from the sphere minus
+{lean}`v` and $`-v` onto the punctured model space $`\mathbb{R}^n \setminus \{0\}`. -/
 def stereographicPuncturedDiffeomorph (v : sphere (0 : E) 1) :
     sphereWithoutPoles v ≃ₘ⟮𝓡 n, 𝓘(ℝ, EuclideanSpace ℝ (Fin n))⟯
       puncturedSpace (EuclideanSpace ℝ (Fin n)) where
@@ -485,8 +507,8 @@ def stereographicPuncturedDiffeomorph (v : sphere (0 : E) 1) :
   contMDiff_invFun := (ContMDiff.subtypeVal_comp_iff _ _).mp
     ((isSmoothEmbedding_stereographic'_symm v).contMDiff.comp contMDiff_subtypeVal)
 
-/-- The diffeomorphism `TauCeti.stereographicPuncturedDiffeomorph v` is stereographic projection
-from `v`. -/
+/-- The diffeomorphism {lean}`TauCeti.stereographicPuncturedDiffeomorph (n := n) v` is stereographic
+projection from {lean}`v`. -/
 @[simp]
 theorem coe_stereographicPuncturedDiffeomorph_apply (v : sphere (0 : E) 1)
     (x : sphereWithoutPoles v) :
@@ -494,8 +516,8 @@ theorem coe_stereographicPuncturedDiffeomorph_apply (v : sphere (0 : E) 1)
       stereographic' n v x :=
   (rfl)
 
-/-- The inverse of `TauCeti.stereographicPuncturedDiffeomorph v` is inverse stereographic
-projection. -/
+/-- The inverse of {lean}`TauCeti.stereographicPuncturedDiffeomorph (n := n) v` is inverse
+stereographic projection. -/
 @[simp]
 theorem coe_stereographicPuncturedDiffeomorph_symm_apply (v : sphere (0 : E) 1)
     (y : puncturedSpace (EuclideanSpace ℝ (Fin n))) :
@@ -514,9 +536,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] {m : ℕ}
   [Fact (finrank ℝ F = m + 1)] (ι : F →ₗᵢ[ℝ] E)
 
-/-- Stereographic projection commutes with a linear isometry `ι`: the projection from `ι v` of the
-image of `x` is the image of the projection from `v` of `x`, read in the orthogonal complement
-of `ι v` through `LinearIsometry.orthogonalComplementSingletonMap`. -/
+/-- Stereographic projection commutes with a linear isometry {lean}`ι`: the projection from
+{lean}`ι v` of the image of {lean}`x` is the image of the projection from {lean}`v` of {lean}`x`,
+read in the orthogonal complement of {lean}`ι v` through
+{name}`LinearIsometry.orthogonalComplementSingletonMap`. -/
 theorem stereographic_unitSphereMap (v x : sphere (0 : F) 1) :
     stereographic (norm_eq_of_mem_sphere (ι.unitSphereMap v)) (ι.unitSphereMap x) =
       ι.orthogonalComplementSingletonMap (ι.coe_unitSphereMap_apply v).symm
@@ -532,9 +555,10 @@ theorem stereographic_unitSphereMap (v x : sphere (0 : F) 1) :
     coe_unitSphereMap_apply, coe_orthogonalComplementSingletonMap_apply, ι.inner_map_map, key,
     map_smul]
 
-/-- The linear isometry of model Euclidean spaces through which the stereographic charts at `v`
-and at `ι v` read the map `ι` of unit spheres: conjugate the restriction of `ι` to the orthogonal
-complement of `v` by the orthonormal bases that `stereographic'` uses. -/
+/-- The linear isometry of model Euclidean spaces through which the stereographic charts at
+{lean}`v` and at {lean}`ι v` read the map {lean}`ι` of unit spheres: conjugate the restriction of
+{lean}`ι` to the orthogonal complement of {lean}`v` by the orthonormal bases that
+{name}`stereographic'` uses. -/
 def stereographicModelMap (v : sphere (0 : F) 1) :
     EuclideanSpace ℝ (Fin m) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n) :=
   (OrthonormalBasis.fromOrthogonalSpanSingleton n
@@ -543,8 +567,9 @@ def stereographicModelMap (v : sphere (0 : F) 1) :
       (OrthonormalBasis.fromOrthogonalSpanSingleton m
         (ne_zero_of_mem_unit_sphere v)).repr.symm.toLinearIsometry)
 
-/-- In the stereographic charts at `v` and at `ι v`, the map of unit spheres induced by `ι` reads
-as the linear isometry `LinearIsometry.stereographicModelMap` of the model spaces. -/
+/-- In the stereographic charts at {lean}`v` and at {lean}`ι v`, the map of unit spheres induced by
+{lean}`ι` reads as the linear isometry {name}`LinearIsometry.stereographicModelMap` of the model
+spaces. -/
 theorem stereographic'_unitSphereMap (v x : sphere (0 : F) 1) :
     stereographic' n (ι.unitSphereMap v) (ι.unitSphereMap x) =
       ι.stereographicModelMap v (stereographic' m v x) := by
@@ -568,11 +593,11 @@ theorem isImmersionAt_unitSphereMap (x : sphere (0 : F) 1) :
     prodOrthogonalRangeEquiv_apply_zero]
   rw [ι.stereographic'_unitSphereMap (m := m), (stereographic' m (-x)).right_inv (by simp)]
 
-/-- The restriction of a linear isometry to the unit spheres is a `C^k` immersion. -/
+/-- The restriction of a linear isometry to the unit spheres is a $`C^k` immersion. -/
 theorem isImmersion_unitSphereMap : IsImmersion (𝓡 m) (𝓡 n) k ι.unitSphereMap :=
   TauCeti.isImmersion_iff_forall_isImmersionAt.2 (ι.isImmersionAt_unitSphereMap)
 
-/-- The restriction of a linear isometry to the unit spheres is a `C^k` smooth embedding. -/
+/-- The restriction of a linear isometry to the unit spheres is a $`C^k` smooth embedding. -/
 theorem isSmoothEmbedding_unitSphereMap : IsSmoothEmbedding (𝓡 m) (𝓡 n) k ι.unitSphereMap :=
   ⟨ι.isImmersion_unitSphereMap, ι.isEmbedding_unitSphereMap⟩
 
@@ -587,9 +612,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [TopologicalSpace H] {J : ModelWithCorners ℝ EM H} [TopologicalSpace M] [ChartedSpace H M]
   {k : ℕ∞ω} [IsManifold J k M]
 
-/-- A family `R` of linear isometries depending smoothly on a real parameter acts smoothly on the
-unit sphere: for smooth `t : M → ℝ` and `x : M → Sⁿ`, the map `p ↦ R (t p) (x p)` into the sphere
-is smooth. -/
+/-- A family {lean}`R` of linear isometries depending smoothly on a real parameter acts smoothly on
+the unit sphere: for smooth $`t : M \to \mathbb{R}` and $`x : M \to S^n`, the map
+$`p \mapsto R(t(p))(x(p))` into the sphere is smooth. -/
 theorem contMDiff_unitSphereEquiv_apply {R : ℝ → E ≃ₗᵢ[ℝ] E}
     (hR : ContDiff ℝ k fun p : ℝ × E => R p.1 p.2) {t : M → ℝ} {x : M → sphere (0 : E) 1}
     (ht : ContMDiff J 𝓘(ℝ) k t) (hx : ContMDiff J (𝓡 n) k x) :
@@ -622,9 +647,9 @@ instance instContMDiffSMul {n : ℕ∞ω} : ContMDiffSMul (𝓡 1) 𝓘(ℝ, V) 
 instance instContMDiffConstSMul {n : ℕ∞ω} : ContMDiffConstSMul 𝓘(ℝ, V) n Circle V :=
   ContMDiffSMul.contMDiffConstSMul (𝓡 1)
 
-/-- The circle acts smoothly, by scalar multiplication, on the unit sphere of a complex normed
-space whose norm comes from a real inner product. For `ℂⁿ⁺¹` this is the circle action on
-`S²ⁿ⁺¹` whose orbit space is complex projective space. -/
+/-- The circle acts smoothly, by scalar multiplication, on the unit sphere of a complex normed space
+whose norm comes from a real inner product. For $`\mathbb{C}^{n+1}` this is the circle action on
+$`S^{2n+1}` whose orbit space is complex projective space. -/
 instance instContMDiffSMulSphere {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
     [NormedSpace ℂ W] [IsScalarTower ℝ ℂ W] {d : ℕ} [Fact (finrank ℝ W = d + 1)] {n : ℕ∞ω} :
     ContMDiffSMul (𝓡 1) (𝓡 d) n Circle (sphere (0 : W) 1) where
@@ -645,14 +670,14 @@ end Circle
 
 namespace TauCeti
 
-/-- The standard loop `t ↦ exp (2π i t)` of the circle is smooth. -/
+/-- The standard loop $`t \mapsto \exp(2\pi i t)` of the circle is smooth. -/
 theorem contMDiff_circleExp_two_pi_mul :
     ContMDiff 𝓘(ℝ, ℝ) (𝓡 1) ∞ fun t : ℝ ↦ Circle.exp (2 * Real.pi * t) :=
   contMDiff_circleExp.comp (contDiff_const.mul contDiff_id).contMDiff
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- The derivative of `Circle.exp : ℝ → S¹` is injective at every point. -/
+/-- The derivative of {lean}`(Circle.exp : ℝ → Circle)` is injective at every point. -/
 theorem injective_mfderiv_circleExp (t : ℝ) :
     Injective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Circle.exp t : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)) := by
   -- Composed with the inclusion `S¹ → ℂ`, it is the derivative `i exp (t i) ≠ 0` of `exp (t i)`.
@@ -675,15 +700,15 @@ theorem injective_mfderiv_circleExp (t : ℝ) :
   have hs' : s • e 1 = 0 := by rw [← map_smul, smul_eq_mul, mul_one]; exact hs
   exact (smul_eq_zero.mp hs').resolve_right hne
 
-/-- The derivative of `Circle.exp : ℝ → S¹` is surjective at every point, both spaces being
-one-dimensional. -/
+/-- The derivative of {lean}`(Circle.exp : ℝ → Circle)` is surjective at every point, both spaces
+being one-dimensional. -/
 theorem surjective_mfderiv_circleExp (t : ℝ) :
     Surjective (mfderiv 𝓘(ℝ, ℝ) (𝓡 1) Circle.exp t : ℝ →L[ℝ] EuclideanSpace ℝ (Fin 1)) :=
   (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (K := ℝ) (V := ℝ)
     (V₂ := EuclideanSpace ℝ (Fin 1)) (by simp)).mp (injective_mfderiv_circleExp t)
 
-/-- **The generator of the circle exponential.** Read in `ℂ`, the velocity of `Circle.exp` at `0`,
-the generator of the rotations `t ↦ exp (t i)`, is `i`. -/
+/-- *The generator of the circle exponential.* Read in $`\mathbb{C}`, the velocity of
+{name}`Circle.exp` at $`0`, the generator of the rotations $`t \mapsto \exp(t i)`, is $`i`. -/
 theorem mvfderiv_coe_mfderiv_circleExp :
     mvfderiv (𝓡 1) (fun z : Circle ↦ (z : ℂ)) 1 (mfderiv 𝓘(ℝ) (𝓡 1) Circle.exp 0 (1 : ℝ)) =
       Complex.I := by
@@ -700,7 +725,7 @@ theorem mvfderiv_coe_mfderiv_circleExp :
   refine (ContinuousLinearMap.toSpanSingleton_apply ℝ _ 1).trans ?_
   simp
 
-/-- The argument is smooth on the circle away from `-1`. -/
+/-- The argument is smooth on the circle away from $`-1`. -/
 theorem contMDiffAt_circle_arg {n : WithTop ℕ∞} {z : Circle} (hz : |Complex.arg z| < Real.pi) :
     ContMDiffAt (𝓡 1) 𝓘(ℝ, ℝ) n (fun w : Circle => Complex.arg w) z := by
   have hslit : (z : ℂ) ∈ Complex.slitPlane :=
@@ -711,8 +736,8 @@ theorem contMDiffAt_circle_arg {n : WithTop ℕ∞} {z : Circle} (hz : |Complex.
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- `Circle.exp : ℝ → S¹` is a `C^n` local diffeomorphism at every point, for every regularity `n`
-(for `n = 0` this says that it is a local homeomorphism). -/
+/-- {lean}`(Circle.exp : ℝ → Circle)` is a $`C^n` local diffeomorphism at every point, for every
+regularity {lean}`n` (for $`n = 0` this says that it is a local homeomorphism). -/
 theorem isLocalDiffeomorphAt_circleExp {n : WithTop ℕ∞} (t : ℝ) :
     IsLocalDiffeomorphAt 𝓘(ℝ, ℝ) (𝓡 1) n Circle.exp t :=
   (isLocalDiffeomorphAt_of_injective_mfderiv (n := max 1 n)
@@ -720,8 +745,9 @@ theorem isLocalDiffeomorphAt_circleExp {n : WithTop ℕ∞} (t : ℝ) :
     BoundarylessManifold.isInteriorPoint (le_max_left _ _) (injective_mfderiv_circleExp t)
     (by simp)).of_le (le_max_right _ _)
 
-/-- The covering `t ↦ e^{2πit}` of the circle by the real line is a `C^n` local diffeomorphism,
-for every regularity `n`: it is `Circle.exp` after the linear isomorphism `t ↦ 2πt` of `ℝ`. -/
+/-- The covering $`t \mapsto e^{2\pi i t}` of the circle by the real line is a $`C^n` local
+diffeomorphism, for every regularity {lean}`n`: it is {name}`Circle.exp` after the linear
+isomorphism $`t \mapsto 2\pi t` of $`\mathbb{R}`. -/
 theorem isLocalDiffeomorph_circleExp_two_pi_mul {n : WithTop ℕ∞} :
     IsLocalDiffeomorph 𝓘(ℝ, ℝ) (𝓡 1) n fun t : ℝ ↦ Circle.exp (2 * Real.pi * t) := by
   let L : ℝ ≃L[ℝ] ℝ :=
@@ -733,9 +759,9 @@ theorem isLocalDiffeomorph_circleExp_two_pi_mul {n : WithTop ℕ∞} :
     (hg := isLocalDiffeomorphAt_circleExp (L.toContDiffDiffeomorph n t))
   rwa [hL, Function.comp_def] at h
 
-/-- The chain rule for a map `f` of the circle read along `Circle.exp`: the derivative of
-`s ↦ f (exp (s i))` at `t`, as a map out of `ℝ`, is the derivative of `f` at `exp (t i)` after that
-of `Circle.exp` at `t`. -/
+/-- The chain rule for a map {lean}`f` of the circle read along {name}`Circle.exp`: the derivative
+of $`s \mapsto f(\exp(s i))` at {lean}`t`, as a map out of $`\mathbb{R}`, is the derivative of
+{lean}`f` at $`\exp(t(i))` after that of {name}`Circle.exp` at {lean}`t`. -/
 theorem toSpanSingleton_deriv_comp_circleExp {f : Circle → V} {t : ℝ} :
     ContinuousLinearMap.toSpanSingleton ℝ (deriv (f ∘ Circle.exp) t) =
       (mfderiv (𝓡 1) 𝓘(ℝ, V) f (Circle.exp t) : EuclideanSpace ℝ (Fin 1) →L[ℝ] V).comp
@@ -744,9 +770,10 @@ theorem toSpanSingleton_deriv_comp_circleExp {f : Circle → V} {t : ℝ} :
   exact (mfderiv_eq_fderiv (f := f ∘ Circle.exp) (x := t)).symm.trans
     ((isLocalDiffeomorphAt_circleExp (n := 1) t).mfderiv_comp one_ne_zero f)
 
-/-- The chain rule for a map `f` of the circle into a manifold, read along `Circle.exp` in a chart
-`φ` of the maximal atlas at `f (exp (t i))`: the derivative of `s ↦ φ (f (exp (s i)))` at `t`, as a
-map out of `ℝ`, is the derivative of `Circle.exp` at `t`, followed by those of `f` and of `φ`. -/
+/-- The chain rule for a map {lean}`f` of the circle into a manifold, read along {name}`Circle.exp`
+in a chart {lean}`φ` of the maximal atlas at $`f(\exp(t(i)))`: the derivative of
+$`s \mapsto \varphi(f(\exp(s i)))` at {lean}`t`, as a map out of $`\mathbb{R}`, is the derivative of
+{name}`Circle.exp` at {lean}`t`, followed by those of {lean}`f` and of {lean}`φ`. -/
 theorem toSpanSingleton_deriv_chart_comp_circleExp {M : Type*} [TopologicalSpace M]
     [ChartedSpace V M] {n : WithTop ℕ∞} (hn : n ≠ 0) {f : Circle → M} {t : ℝ}
     (hf : MDifferentiableAt (𝓡 1) 𝓘(ℝ, V) f (Circle.exp t)) {φ : OpenPartialHomeomorph M V}
@@ -765,8 +792,8 @@ section ChartAlongCircleExp
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] {n : WithTop ℕ∞}
 
-/-- A `Cⁿ` map of the circle, read in a chart `φ` of the maximal atlas along `Circle.exp` on an arc
-mapped into `φ.source`, is `Cⁿ`. -/
+/-- A $`C^n` map of the circle, read in a chart {lean}`φ` of the maximal atlas along
+{name}`Circle.exp` on an arc mapped into {lean}`φ.source`, is $`C^n`. -/
 theorem contDiffOn_chart_comp_circleExp {f : Circle → M} {r : ℝ} {φ : OpenPartialHomeomorph M E}
     (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M) (hf : ContMDiff (𝓡 1) 𝓘(ℝ, E) n f)
     (hfφ : ∀ t, |t| < r → f (Circle.exp t) ∈ φ.source) :
@@ -774,9 +801,9 @@ theorem contDiffOn_chart_comp_circleExp {f : Circle → M} {r : ℝ} {φ : OpenP
   contMDiffOn_iff_contDiffOn.1 ((contMDiffOn_of_mem_maximalAtlas hφ).comp
     (hf.comp contMDiff_circleExp).contMDiffOn fun t ht => hfφ t (abs_lt.2 ht))
 
-/-- If two maps `K` and `L` of the circle, differentiable at `Circle.exp t`, agree to first order
-there, then read in a chart `φ` of the maximal atlas around `K (Circle.exp t)` along `Circle.exp`
-they have the same velocity at `t`. -/
+/-- If two maps {lean}`K` and {lean}`L` of the circle, differentiable at {lean}`Circle.exp t`, agree
+to first order there, then read in a chart {lean}`φ` of the maximal atlas around
+{lean}`K (Circle.exp t)` along {name}`Circle.exp` they have the same velocity at {lean}`t`. -/
 theorem deriv_chart_comp_circleExp_eq (hn : n ≠ 0) {K L : Circle → M} {t : ℝ}
     {φ : OpenPartialHomeomorph M E} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M)
     (hK₀ : K (Circle.exp t) ∈ φ.source) (hK : MDifferentiableAt (𝓡 1) 𝓘(ℝ, E) K (Circle.exp t))
@@ -789,8 +816,9 @@ theorem deriv_chart_comp_circleExp_eq (hn : n ≠ 0) {K L : Circle → M} {t : �
   rw [← h₁, ← h₀] at hvL
   simpa using congrArg (fun T => T 1) (hvK.trans hvL.symm)
 
-/-- A map of the circle which is an immersion at `Circle.exp t`, read in a chart `φ` of the maximal
-atlas around its value there along `Circle.exp`, has nonzero velocity at `t`. -/
+/-- A map of the circle which is an immersion at {lean}`Circle.exp t`, read in a chart {lean}`φ` of
+the maximal atlas around its value there along {name}`Circle.exp`, has nonzero velocity at
+{lean}`t`. -/
 theorem deriv_chart_comp_circleExp_ne_zero (hn : n ≠ 0) {f : Circle → M} {t : ℝ}
     {φ : OpenPartialHomeomorph M E} (hφ : φ ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) n M)
     (hft : f (Circle.exp t) ∈ φ.source) (hf : IsImmersionAt (𝓡 1) 𝓘(ℝ, E) n f (Circle.exp t)) :
@@ -812,8 +840,9 @@ theorem deriv_chart_comp_circleExp_ne_zero (hn : n ≠ 0) {f : Circle → M} {t 
 
 end ChartAlongCircleExp
 
-/-- For a map `f` of the circle whose derivative is injective at `exp (t i)`, the derivative of
-`s ↦ f (exp (s i))` at `t` is nonzero and spans the range of the derivative of `f` there. -/
+/-- For a map {lean}`f` of the circle whose derivative is injective at $`\exp(t(i))`, the derivative
+of $`s \mapsto f(\exp(s i))` at {lean}`t` is nonzero and spans the range of the derivative of
+{lean}`f` there. -/
 theorem deriv_comp_circleExp_ne_zero_and_range_mfderiv {f : Circle → V} {t : ℝ}
     (hinj : Injective (mfderiv (𝓡 1) 𝓘(ℝ, V) f (Circle.exp t))) :
     deriv (f ∘ Circle.exp) t ≠ 0 ∧
@@ -835,7 +864,7 @@ theorem deriv_comp_circleExp_ne_zero_and_range_mfderiv {f : Circle → V} {t : �
     LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr he_surj)] at this
   exact this.symm
 
-/-- **The velocity along `Circle.exp` determines the derivative**, for maps of the circle into a
+/-- *The velocity along {name}`Circle.exp` determines the derivative*, for maps of the circle into a
 real normed space. -/
 theorem mfderiv_eq_of_deriv_comp_circleExp_eq {f g : Circle → V} {t : ℝ}
     (h : deriv (f ∘ Circle.exp) t = deriv (g ∘ Circle.exp) t) :
@@ -846,8 +875,8 @@ theorem mfderiv_eq_of_deriv_comp_circleExp_eq {f g : Circle → V} {t : ℝ}
   obtain ⟨s, rfl⟩ := surjective_mfderiv_circleExp t τ
   exact congrArg (fun L : ℝ →L[ℝ] V => L s) hD
 
-/-- A map `f` of the circle has injective derivative at `exp (t i)` as soon
-as the curve `s ↦ f (exp (s i))` has nonzero derivative at `t`. -/
+/-- A map {lean}`f` of the circle has injective derivative at $`\exp(t(i))` as soon
+as the curve $`s \mapsto f(\exp(s i))` has nonzero derivative at {lean}`t`. -/
 theorem injective_mfderiv_of_deriv_comp_circleExp_ne_zero {f : Circle → V} {t : ℝ}
     (ht : deriv (f ∘ Circle.exp) t ≠ 0) :
     Injective (mfderiv (𝓡 1) 𝓘(ℝ, V) f (Circle.exp t)) := by
@@ -863,17 +892,17 @@ theorem injective_mfderiv_of_deriv_comp_circleExp_ne_zero {f : Circle → V} {t 
     simpa [hv] using congrArg (fun L : ℝ →L[ℝ] V => L s) hD
   rw [(smul_eq_zero.mp hs).resolve_right ht, map_zero]
 
-/-! ### Loops in a sphere read along `Circle.exp` -/
+/-! ### Loops in a sphere read along {name}`Circle.exp` -/
 
 section SphereLoop
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)] {f g : Circle → sphere (0 : E) 1} {t : ℝ}
 
-/-- The chain rule for a loop `f` in a sphere read along `Circle.exp` and in the ambient space:
-`s` times the derivative of `r ↦ f (exp (r i))` at `t` is the derivative of `f` at `exp (t i)`
-applied to the derivative of `Circle.exp` at `t` in the direction `s`, read in the ambient space
-through the inclusion of the sphere. -/
+/-- The chain rule for a loop {lean}`f` in a sphere read along {name}`Circle.exp` and in the ambient
+space: {lean}`s` times the derivative of $`r \mapsto f(\exp(r i))` at {lean}`t` is the derivative of
+{lean}`f` at $`\exp(t(i))` applied to the derivative of {name}`Circle.exp` at {lean}`t` in the
+direction {lean}`s`, read in the ambient space through the inclusion of the sphere. -/
 theorem smul_deriv_coe_comp_circleExp
     (hf : MDifferentiableAt (𝓡 1) (𝓡 n) f (Circle.exp t)) (s : ℝ) :
     s • deriv (fun r => (f (Circle.exp r) : E)) t =
@@ -889,16 +918,16 @@ theorem smul_deriv_coe_comp_circleExp
   -- Both sides apply the derivative of `(↑) ∘ f` to the same tangent vector.
   rfl
 
-/-- The velocity of a loop in a sphere, read along `Circle.exp` in the ambient space, is tangent to
-the sphere: it is orthogonal to the point of the loop. -/
+/-- The velocity of a loop in a sphere, read along {name}`Circle.exp` in the ambient space, is
+tangent to the sphere: it is orthogonal to the point of the loop. -/
 theorem inner_deriv_coe_comp_circleExp_eq_zero :
     ⟪(f (Circle.exp t) : E), deriv (fun s => (f (Circle.exp s) : E)) t⟫_ℝ = 0 := by
   have hext : IsLocalExtr (fun s => ‖(f (Circle.exp s) : E)‖) t :=
     isLocalExtr_const.congr (.of_forall fun s => (norm_eq_of_mem_sphere (f (Circle.exp s))).symm)
   simpa [fderiv_apply_one_eq_deriv] using hext.inner_fderiv_eq_zero 1
 
-/-- A loop in a sphere with injective derivative at `exp (t i)`, read along `Circle.exp` in the
-ambient space, has nonzero velocity at `t`. -/
+/-- A loop in a sphere with injective derivative at $`\exp(t(i))`, read along {name}`Circle.exp` in
+the ambient space, has nonzero velocity at {lean}`t`. -/
 theorem deriv_coe_comp_circleExp_ne_zero
     (hinj : Injective (mfderiv (𝓡 1) (𝓡 n) f (Circle.exp t))) :
     deriv (fun s => (f (Circle.exp s) : E)) t ≠ 0 := by
@@ -914,9 +943,9 @@ theorem deriv_coe_comp_circleExp_ne_zero
   have h₃ : (1 : ℝ) = 0 := injective_mfderiv_circleExp t (h₂.trans (map_zero _).symm)
   exact one_ne_zero h₃
 
-/-- **The velocity along `Circle.exp` determines the derivative.** Two loops in a sphere which take
-the same value at `exp (t i)`, and whose velocities at `t` read along `Circle.exp` in the ambient
-space agree, have the same derivative at `exp (t i)`. -/
+/-- *The velocity along {name}`Circle.exp` determines the derivative.* Two loops in a sphere which
+take the same value at $`\exp(t(i))`, and whose velocities at {lean}`t` read along
+{name}`Circle.exp` in the ambient space agree, have the same derivative at $`\exp(t(i))`. -/
 theorem mfderiv_eq_of_deriv_coe_comp_circleExp_eq
     (hf : MDifferentiableAt (𝓡 1) (𝓡 n) f (Circle.exp t))
     (hg : MDifferentiableAt (𝓡 1) (𝓡 n) g (Circle.exp t))
@@ -934,10 +963,10 @@ theorem mfderiv_eq_of_deriv_coe_comp_circleExp_eq
   rw [← h₀] at h
   exact injective_mvfderiv_subtypeVal_sphere _ h
 
-/-- **The derivative determines the velocity along `Circle.exp`.** Two loops in a sphere which take
-the same value and have the same derivative at `exp (t i)` have the same velocity at `t`, read along
-`Circle.exp` in the ambient space. This is the converse of
-`TauCeti.mfderiv_eq_of_deriv_coe_comp_circleExp_eq`. -/
+/-- *The derivative determines the velocity along {name}`Circle.exp`.* Two loops in a sphere which
+take the same value and have the same derivative at $`\exp(t(i))` have the same velocity at
+{lean}`t`, read along {name}`Circle.exp` in the ambient space. This is the converse of
+{name}`TauCeti.mfderiv_eq_of_deriv_coe_comp_circleExp_eq`. -/
 theorem deriv_coe_comp_circleExp_eq_of_mfderiv_eq
     (hf : MDifferentiableAt (𝓡 1) (𝓡 n) f (Circle.exp t))
     (hg : MDifferentiableAt (𝓡 1) (𝓡 n) g (Circle.exp t))
@@ -954,17 +983,19 @@ theorem deriv_coe_comp_circleExp_eq_of_mfderiv_eq
 
 end SphereLoop
 
-/-! ### Maps of the cylinder over the circle, read along `Circle.exp` -/
+/-! ### Maps of the cylinder over the circle, read along {name}`Circle.exp` -/
 
 section CircleCylinder
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- **The first order of a map of the cylinder along a line.** Two maps `f` and `g` of the
-cylinder `S¹ × ℝ` into `Sⁿ × ℝ`, differentiable at `(exp (θ i), t)`, which agree on the whole line
-`{exp (θ i)} × ℝ`, and whose slices `θ' ↦ f (exp (θ' i), t)` and `θ' ↦ g (exp (θ' i), t)` have the
-same velocity at `θ` in `E × ℝ`, have the same derivative at `(exp (θ i), t)`. -/
+/-- *The first order of a map of the cylinder along a line.* Two maps {lean}`f` and {lean}`g` of the
+cylinder $`S^1 \times \mathbb{R}` into $`S^n \times \mathbb{R}`, differentiable at
+$`(\exp(\theta(i)), t)`, which agree on the whole line $`\{\exp(\theta i)\} \times \mathbb{R}`, and
+whose slices $`\theta' \mapsto f (\exp (\theta' i), t)` and
+$`\theta' \mapsto g (\exp (\theta' i), t)` have the same velocity at {lean}`θ` in
+$`E \times \mathbb{R}`, have the same derivative at $`(\exp(\theta(i)), t)`. -/
 theorem mfderiv_eq_of_deriv_comp_circleExp_eq_prod {f g : Circle × ℝ → sphere (0 : E) 1 × ℝ}
     {θ t : ℝ} (hf : MDifferentiableAt ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) f (Circle.exp θ, t))
     (hg : MDifferentiableAt ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) g (Circle.exp θ, t))
@@ -994,11 +1025,12 @@ theorem mfderiv_eq_of_deriv_comp_circleExp_eq_prod {f g : Circle × ℝ → sphe
   · -- On the line `{exp (θ i)} × ℝ` the two maps agree.
     rw [show (fun z : ℝ => f (Circle.exp θ, z)) = fun z => g (Circle.exp θ, z) from funext hline]
 
-/-- A map `Γ` of the cylinder `S¹ × ℝ` into `Sⁿ × ℝ` which is the line `s ↦ (y, s)` over
-`exp (θ i)`, and has injective derivative at `(exp (θ i), t)`, has a slice
-`θ' ↦ Γ (exp (θ' i), t)` whose sphere component has nonzero velocity at `θ`. Otherwise the
-derivative of `Γ` would kill a vector `(u, -c)`, with `u` tangent to the circle and `c` the time
-component of the slice velocity. -/
+/-- A map {lean}`Γ` of the cylinder $`S^1 \times \mathbb{R}` into $`S^n \times \mathbb{R}` which is
+the line $`s \mapsto (y, s)` over $`\exp(\theta(i))`, and has injective derivative at
+$`(\exp(\theta(i)), t)`, has a slice $`\theta' \mapsto \Gamma (\exp (\theta' i), t)` whose sphere
+component has nonzero velocity at {lean}`θ`. Otherwise the derivative of {lean}`Γ` would kill a
+vector $`(u, -c)`, with $`u` tangent to the circle and $`c` the time component of the slice
+velocity. -/
 theorem deriv_coe_fst_comp_circleExp_ne_zero {Γ : Circle × ℝ → sphere (0 : E) 1 × ℝ}
     {θ t : ℝ} {y : sphere (0 : E) 1}
     (hinj : Injective (mfderiv ((𝓡 1).prod 𝓘(ℝ)) ((𝓡 n).prod 𝓘(ℝ)) Γ (Circle.exp θ, t)))
@@ -1042,9 +1074,9 @@ theorem deriv_coe_fst_comp_circleExp_ne_zero {Γ : Circle × ℝ → sphere (0 :
     exact Prod.ext ha hb
   exact hu (congrArg Prod.fst (hinj (hkey.trans (map_zero _).symm)) :)
 
-/-- A smooth real function on the circle, of absolute value at most `δ`, which vanishes at
-`exp (θ₀ i)` and has velocity `1` there along `Circle.exp`: `κ arctan (sin (θ - θ₀) / κ)` with
-`κ = δ / 2`. -/
+/-- A smooth real function on the circle, of absolute value at most {lean}`δ`, which vanishes at
+$`\exp(\theta_0(i))` and has velocity $`1` there along {name}`Circle.exp`:
+$`\kappa \arctan(\sin(\theta - \theta_0) / \kappa)` with $`\kappa = \delta / 2`. -/
 theorem exists_contMDiff_circle_hasDerivAt (θ₀ : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ h : Circle → ℝ, ContMDiff (𝓡 1) 𝓘(ℝ) ∞ h ∧ h (Circle.exp θ₀) = 0 ∧
       HasDerivAt (fun θ => h (Circle.exp θ)) 1 θ₀ ∧ ∀ z, |h z| ≤ δ := by
@@ -1082,7 +1114,7 @@ end CircleCylinder
 
 /-! ### Points omitted by differentiable loops -/
 
-/-- A differentiable path `ℝ → Sⁿ` in a sphere of dimension at least two omits a point.
+/-- A differentiable path $`\mathbb{R} \to S^n` in a sphere of dimension at least two omits a point.
 No immersion or injectivity assumption is needed. -/
 theorem exists_notMem_range_real_sphere
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -1125,8 +1157,8 @@ section Punctured
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {m : ℕ∞ω}
 
-/-- The radial projection `x ↦ x / ‖x‖` is smooth on the punctured space `E \ {0}`, an open subset
-of `E`. -/
+/-- The radial projection $`x \mapsto x / \|x\|` is smooth on the punctured space
+$`E \setminus \{0\}`, an open subset of {lean}`E`. -/
 theorem contMDiff_normalize_compl_zero :
     ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) m
       (fun x : puncturedSpace E ↦ NormedSpace.normalize (x : E)) := by
@@ -1138,16 +1170,16 @@ theorem contMDiff_normalize_compl_zero :
 
 variable {n : ℕ} [Fact (finrank ℝ E = n + 1)]
 
-/-- The inclusion of the unit sphere of `E` into the punctured space `E \ {0}`, an open subset of
-`E`, is smooth. -/
+/-- The inclusion of the unit sphere of {lean}`E` into the punctured space $`E \setminus \{0\}`, an
+open subset of {lean}`E`, is smooth. -/
 theorem contMDiff_coe_sphere_compl_zero :
     ContMDiff (𝓡 n) 𝓘(ℝ, E) m (fun x : sphere (0 : E) 1 ↦
       (⟨x, mem_puncturedSpace.mpr (ne_zero_of_mem_unit_sphere x)⟩ : puncturedSpace E)) := by
   rw [← TauCeti.ContMDiff.subtypeVal_comp_iff]
   exact contMDiff_coe_sphere
 
-/-- The radial projection `x ↦ x / ‖x‖` of the punctured space `E \ {0}`, an open subset of `E`,
-onto the unit sphere is smooth. -/
+/-- The radial projection $`x \mapsto x / \|x\|` of the punctured space $`E \setminus \{0\}`, an
+open subset of {lean}`E`, onto the unit sphere is smooth. -/
 theorem contMDiff_normalize_sphere :
     ContMDiff 𝓘(ℝ, E) (𝓡 n) m (fun x : puncturedSpace E ↦
       (⟨NormedSpace.normalize (x : E), mem_sphere_zero_iff_norm.2
@@ -1155,7 +1187,8 @@ theorem contMDiff_normalize_sphere :
           sphere (0 : E) 1)) :=
   contMDiff_normalize_compl_zero.codRestrict_sphere _
 
-/-- Away from the origin, `sphereExtend f` inherits `C^m` regularity from `f` at `x / ‖x‖`. -/
+/-- Away from the origin, {lean}`sphereExtend f` inherits $`C^m` regularity from {lean}`f` at
+$`x / \|x\|`. -/
 theorem contDiffAt_sphereExtend {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : sphere (0 : E) 1 → G} {x : E} (hx : x ≠ 0)
     (hf : ContMDiffAt (𝓡 n) 𝓘(ℝ, G) m f
@@ -1168,8 +1201,8 @@ theorem contDiffAt_sphereExtend {G : Type*} [NormedAddCommGroup G] [NormedSpace 
     exact .of_forall fun y ↦ sphereExtend_of_ne_zero f (mem_puncturedSpace.mp y.property)
   exact contMDiffAt_iff_contDiffAt.1 (contMDiffAt_subtype_iff.1 hcomp)
 
-/-- Away from the origin, the cone `sphereCone f` over a map `f` on the sphere inherits `C^m`
-regularity from `f` at `x / ‖x‖`. -/
+/-- Away from the origin, the cone {lean}`sphereCone f` over a map {lean}`f` on the sphere inherits
+$`C^m` regularity from {lean}`f` at $`x / \|x\|`. -/
 theorem contDiffAt_sphereCone {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {f : sphere (0 : E) 1 → G} {x : E} (hx : x ≠ 0)
     (hf : ContMDiffAt (𝓡 n) 𝓘(ℝ, G) m f
@@ -1178,10 +1211,11 @@ theorem contDiffAt_sphereCone {G : Type*} [NormedAddCommGroup G] [NormedSpace �
   ((contDiffAt_norm ℝ hx).smul (contDiffAt_sphereExtend hx hf)).congr_of_eventuallyEq
     (.of_forall fun z ↦ sphereCone_eq_norm_smul_sphereExtend f z)
 
-/-- **The mean value theorem on short chords of the sphere.** If the derivative of the
-`0`-homogeneous extension of a `C^m` map `g` on the sphere, `1 ≤ m`, is bounded by `c` on the
-closed annulus `1 / 2 ≤ ‖y‖ ≤ 1`, then `‖g p - g q‖ ≤ c ‖p - q‖` whenever `‖p - q‖ ≤ 1`: the
-chord from `q` to `p` stays in the annulus (`TauCeti.norm_mem_Icc_of_mem_segment`). -/
+/-- *The mean value theorem on short chords of the sphere.* If the derivative of the
+$`0`-homogeneous extension of a $`C^m` map {lean}`g` on the sphere, $`1 \le m`, is bounded by
+{lean}`c` on the closed annulus $`1 / 2 \le \|y\| \le 1`, then $`\|g p - g q\| \le c \|p - q\|`
+whenever $`\|p - q\| \le 1`: the chord from {lean}`q` to {lean}`p` stays in the annulus
+({name}`TauCeti.norm_mem_Icc_of_mem_segment`). -/
 theorem norm_sub_le_of_norm_fderiv_sphereExtend_le (hm : 1 ≤ m) {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {g : sphere (0 : E) 1 → G} (hg : ContMDiff (𝓡 n) 𝓘(ℝ, G) m g) {c : ℝ}
     (hc : ∀ y : E, 1 / 2 ≤ ‖y‖ → ‖y‖ ≤ 1 → ‖fderiv ℝ (sphereExtend g) y‖ ≤ c)
@@ -1197,7 +1231,7 @@ theorem norm_sub_le_of_norm_fderiv_sphereExtend_le (hm : 1 ≤ m) {G : Type*} [N
       (zero_lt_one.trans_le hm).ne')
     (fun z hz ↦ hc z (hmem hz).1 (hmem hz).2) (left_mem_segment ℝ _ _) (right_mem_segment ℝ _ _)
 
-/-- The inclusion of the unit sphere into `E`, as a `C^m` map. -/
+/-- The inclusion of the unit sphere into {lean}`E`, as a $`C^m` map. -/
 def coeSphereMap : C^m⟮𝓡 n, sphere (0 : E) 1; 𝓘(ℝ, E), E⟯ :=
   ⟨_, contMDiff_coe_sphere⟩
 
@@ -1205,8 +1239,8 @@ def coeSphereMap : C^m⟮𝓡 n, sphere (0 : E) 1; 𝓘(ℝ, E), E⟯ :=
 theorem coeSphereMap_apply (x : sphere (0 : E) 1) : coeSphereMap (m := m) (n := n) x = (x : E) :=
   (rfl)
 
-/-- The radial projection `x ↦ x / ‖x‖` of the punctured space `E \ {0}` onto the unit sphere, as
-a `C^m` map. -/
+/-- The radial projection $`x \mapsto x / \|x\|` of the punctured space $`E \setminus \{0\}` onto
+the unit sphere, as a $`C^m` map. -/
 def normalizeSphereMap :
     C^m⟮𝓘(ℝ, E), puncturedSpace E; 𝓡 n, sphere (0 : E) 1⟯ :=
   ⟨_, contMDiff_normalize_sphere⟩
@@ -1218,7 +1252,7 @@ theorem coe_normalizeSphereMap_apply (x : puncturedSpace E) :
 
 end Punctured
 
-/-- A `C¹` map on a unit sphere is Lipschitz for chord distance, including in dimension zero. -/
+/-- A $`C^1` map on a unit sphere is Lipschitz for chord distance, including in dimension zero. -/
 theorem _root_.ContMDiff.exists_lipschitzWith_of_sphere
     {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -1243,7 +1277,7 @@ theorem _root_.ContMDiff.exists_lipschitzWith_of_sphere
 
 section ComplexCircle
 
-/-- Complex conjugation, restricted to the unit circle of `ℂ`. -/
+/-- Complex conjugation, restricted to the unit circle of $`\mathbb{C}`. -/
 def conjSphere (z : sphere (0 : ℂ) 1) : sphere (0 : ℂ) 1 :=
   ⟨(starRingEnd ℂ) (z : ℂ), by simp⟩
 
@@ -1262,7 +1296,8 @@ theorem contMDiff_conjSphere {m : ℕ∞ω} : ContMDiff (𝓡 1) (𝓡 1) m conj
   ContMDiff.codRestrict_sphere ((Complex.conjCLE : ℂ →L[ℝ] ℂ).contMDiff.comp contMDiff_coe_sphere)
     fun z ↦ (conjSphere z).property
 
-/-- The power maps `z ↦ z ^ k` of the unit circle of `ℂ`, for `k : ℤ`, are smooth. -/
+/-- The power maps $`z \mapsto z^k` of the unit circle of $`\mathbb{C}`, for $`k : \mathbb{Z}`, are
+smooth. -/
 theorem contMDiff_zpow_sphere (k : ℤ) {m : ℕ∞ω} :
     ContMDiff (𝓡 1) (𝓡 1) m fun z : sphere (0 : ℂ) 1 ↦ z ^ k := by
   refine ContMDiff.codRestrict_sphere (f := fun z : sphere (0 : ℂ) 1 ↦ (z : ℂ) ^ k)
@@ -1270,8 +1305,9 @@ theorem contMDiff_zpow_sphere (k : ℤ) {m : ℕ∞ω} :
   exact ((analyticAt_id.zpow (ne_zero_of_mem_unit_sphere z)).contDiffAt.contMDiffAt.comp z
     (contMDiff_coe_sphere z))
 
-/-- **The derivative of a power map of the circle.** Read in `ℂ` through the derivative of the
-inclusion, the derivative of `z ↦ z ^ k` at `z` is multiplication by `k z ^ (k - 1)`. -/
+/-- *The derivative of a power map of the circle.* Read in $`\mathbb{C}` through the derivative of
+the inclusion, the derivative of $`z \mapsto z^k` at {lean}`z` is multiplication by $`k z^{k - 1}`.
+-/
 theorem mvfderiv_coe_zpow_sphere_apply (k : ℤ) (z : sphere (0 : ℂ) 1)
     (v : TangentSpace (𝓡 1) z) :
     mvfderiv (𝓡 1) ((↑) : sphere (0 : ℂ) 1 → ℂ) (z ^ k)

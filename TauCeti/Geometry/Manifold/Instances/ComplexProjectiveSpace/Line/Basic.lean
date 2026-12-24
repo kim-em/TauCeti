@@ -11,57 +11,65 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Symplec
 public import TauCeti.Topology.ComplexProjectiveSpace.Hopf.Exact
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Generator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fubini–Study area of a line in complex projective space
 
-The coordinate line `TauCeti.ComplexProjectiveSpace.coordinateLine n` of `CPⁿ⁺¹` parametrizes the
-line `X₂ = ⋯ = X_(n+1) = 0` by the Riemann sphere, `z ↦ [1 : z : 0 : ⋯ : 0]` and
-`∞ ↦ [0 : 1 : 0 : ⋯ : 0]`. This file shows that it is holomorphic, and that it pulls the
-Fubini–Study form `ω_FS` of `CPⁿ⁺¹` (`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`) back to the
-Fubini–Study form of the Riemann sphere (`OnePoint.fubiniStudyForm`). Since that form has area `1`
-on the standard sphere, a line of `CPⁿ⁺¹` has Fubini–Study area `1`: the integral of `ω_FS` over
-the class of the line sphere `TauCeti.ComplexProjectiveSpace.lineSquare n` in `π₂(CPⁿ⁺¹)` is `1`.
-This is the normalization `ω_FS[line] = 1` of the Fubini–Study form: the symplectic area of the
-class of a line, the period of `CPⁿ⁺¹` with which capped Hamiltonian Floer theory filters its
-Novikov coefficients. The other period of the same class, its first Chern number, is the clutching
-number `n + 2` of the tangent bundle on the line sphere
-(`TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`).
+The coordinate line {forward_lean}`TauCeti.ComplexProjectiveSpace.coordinateLine n` of $`CP^{n+1}`
+parametrizes the line $`X_2 = \cdots = X_{n+1} = 0` by the Riemann sphere,
+$`z \mapsto [1 : z : 0 : \cdots : 0]` and $`\infty \mapsto [0 : 1 : 0 : \cdots : 0]`. This file
+shows that it is holomorphic, and that it pulls the Fubini–Study form $`\omega_{FS}` of $`CP^{n+1}`
+({name}`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`) back to the Fubini–Study form of the
+Riemann sphere ({name}`OnePoint.fubiniStudyForm`). Since that form has area $`1` on the standard
+sphere, a line of $`CP^{n+1}` has Fubini–Study area $`1`: the integral of $`\omega_{FS}` over the
+class of the line sphere {forward_lean}`TauCeti.ComplexProjectiveSpace.lineSquare n` in
+$`\pi_2(CP^{n+1})` is $`1`. This is the normalization $`\omega_{FS}[\mathrm{line}] = 1` of the
+Fubini–Study form: the symplectic area of the class of a line, the period of $`CP^{n+1}` with which
+capped Hamiltonian Floer theory filters its Novikov coefficients. The other period of the same
+class, its first Chern number, is the clutching number $`n + 2` of the tangent bundle on the line
+sphere ({name}`TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`).
 
-* **Holomorphy.** Near a finite point the line is `z ↦ affineParam 0 (z, 0, …, 0)`, read through
-  the affine chart of the Riemann sphere; near `∞` it is `w ↦ affineParam 1 (w, 0, …, 0)`, read
-  through the inverted chart, since `[1 : z : 0 : ⋯ : 0] = [z⁻¹ : 1 : 0 : ⋯ : 0]` for `z ≠ 0`
-  (`TauCeti.ComplexProjectiveSpace.contMDiff_coordinateLine`).
-* **The pullback.** At a finite point `z`, the Fubini–Study form of `CPⁿ⁺¹` in the chart `X₀ ≠ 0`
-  is given by the Hermitian form `(r ⟪a, b⟫ - ⟪a, w⟫ ⟪w, b⟫) / (π r²)`, `r = 1 + ∑ |w_l|²`
-  (`TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL`). Along the line
-  `w = (z, 0, …, 0)` only tangent vectors `a = b = (1, 0, …, 0)` are seen, and the form gives
-  `((1 + |z|²) - |z|²) / (π (1 + |z|²)²) = 1 / (π (1 + |z|²)²)`, the density of the Fubini–Study
-  form of the Riemann sphere. Two smooth forms which agree on the dense set of finite points are
-  equal (`TauCeti.SmoothBundleForm.eq_of_forall_mem_dense`), which gives
-  `TauCeti.ComplexProjectiveSpace.mpullback_coordinateLine_fubiniStudyForm`.
-* **The area.** By naturality of the integral over spheres (`TauCeti.sphereIntegral_mpullback`),
-  the integral of `ω_FS` over the line sphere is that of `OnePoint.fubiniStudyForm` over the
-  standard sphere of the Riemann sphere, which is `1`
-  (`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`); hence
-  `TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_lineSquare`.
+* *Holomorphy.* Near a finite point the line is
+  $`z \mapsto \operatorname{affineParam}(0, (z, 0, \ldots, 0))`, read through the affine chart of
+  the Riemann sphere; near $`\infty` it is
+  $`w \mapsto \operatorname{affineParam}(1, (w, 0, \ldots, 0))`, read through the inverted chart,
+  since $`[1 : z : 0 : \cdots : 0] = [z^{-1} : 1 : 0 : \cdots : 0]` for $`z \ne 0`
+  ({forward}`TauCeti.ComplexProjectiveSpace.contMDiff_coordinateLine`).
+* *The pullback.* At a finite point $`z`, the Fubini–Study form of $`CP^{n+1}` in the chart
+  $`X_0 \ne 0` is given by the Hermitian form
+  $`(r \langle a, b\rangle - \langle a, w\rangle \langle w, b\rangle) / (\pi r^2)`,
+  $`r = 1 + \sum |w_l|^2`
+  ({name}`TauCeti.ComplexProjectiveSpace.fubiniStudyHermitian_affineVector_insertZeroL`). Along the
+  line $`w = (z, 0, \ldots, 0)` only tangent vectors $`a = b = (1, 0, \ldots, 0)` are seen, and the
+  form gives $`((1 + |z|^2) - |z|^2) / (\pi (1 + |z|^2)^2) = 1 / (\pi (1 + |z|^2)^2)`, the density
+  of the Fubini–Study form of the Riemann sphere. Two smooth forms which agree on the dense set of
+  finite points are equal ({name}`TauCeti.SmoothBundleForm.eq_of_forall_mem_dense`), which gives
+  {forward}`TauCeti.ComplexProjectiveSpace.mpullback_coordinateLine_fubiniStudyForm`.
+* *The area.* By naturality of the integral over spheres ({name}`TauCeti.sphereIntegral_mpullback`),
+  the integral of $`\omega_{FS}` over the line sphere is that of {name}`OnePoint.fubiniStudyForm`
+  over the standard sphere of the Riemann sphere, which is $`1`
+  ({name}`OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare`); hence
+  {forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_lineSquare`.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.contMDiff_coordinateLine`: the coordinate line is holomorphic;
-  `TauCeti.ComplexProjectiveSpace.contMDiff_coordinateLine_real` is the same statement for the
-  underlying real manifolds.
-* `TauCeti.ComplexProjectiveSpace.mpullback_coordinateLine_fubiniStudyForm`: the coordinate line
-  pulls the Fubini–Study form of `CPⁿ⁺¹` back to that of the Riemann sphere.
-* `TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_lineSquare`: the Fubini–Study
-  area of the class of a line is `1`.
+* {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_coordinateLine`: the coordinate line is
+  holomorphic; {forward}`TauCeti.ComplexProjectiveSpace.contMDiff_coordinateLine_real` is the same
+  statement for the underlying real manifolds.
+* {forward}`TauCeti.ComplexProjectiveSpace.mpullback_coordinateLine_fubiniStudyForm`: the coordinate
+  line pulls the Fubini–Study form of $`CP^{n+1}` back to that of the Riemann sphere.
+* {forward}`TauCeti.ComplexProjectiveSpace.sphereIntegral_fubiniStudyForm_lineSquare`: the
+  Fubini–Study area of the class of a line is $`1`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 2 (the Fubini–Study metric, normalized so that a line has area one).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
-  Section 11.1 (the symplectic area and first Chern number of the line class of `CPⁿ`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
+  Section 11.1 (the symplectic area and first Chern number of the line class of $`CP^n`).
 -/
 
 public section
@@ -77,9 +85,11 @@ variable {n : ℕ}
 
 /-! ### Holomorphy of the coordinate line -/
 
-/-- The map `z ↦ affineParam k (z, 0, …, 0)` into `CPⁿ⁺¹` is holomorphic. For `k = 0` it is the
-parametrization `z ↦ [1 : z : 0 : ⋯ : 0]` of the finite part of the coordinate line, and for
-`k = 1` it is `w ↦ [w : 1 : 0 : ⋯ : 0]`, the coordinate line read near `∞`. -/
+/-- The map $`z \mapsto \operatorname{affineParam}(k, (z, 0, \ldots, 0))` into $`CP^{n+1}` is
+holomorphic. For $`k = 0` it is the parametrization $`z \mapsto [1 : z : 0 : \cdots : 0]` of the
+finite part of the coordinate line, and for $`k = 1` it is $`w \mapsto [w : 1 : 0 : \cdots : 0]`,
+the coordinate line read near $`\infty`.
+-/
 private theorem contMDiff_affineParam_single (k : Fin (n + 2)) :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin (n + 1) → ℂ) ω
       fun z : ℂ ↦ affineParam k (Pi.single 0 z : Fin (n + 1) → ℂ) :=
@@ -87,9 +97,9 @@ private theorem contMDiff_affineParam_single (k : Fin (n + 2)) :
     (contDiff_single (𝕜 := ℂ) (fun _ : Fin (n + 1) ↦ ℂ) ω 0).contMDiff).congr fun _ ↦
     (affineChart_symm_apply k _).symm
 
-/-- **The coordinate line is holomorphic.** The map `z ↦ [1 : z : 0 : ⋯ : 0]`, `∞ ↦
-[0 : 1 : 0 : ⋯ : 0]` from the Riemann sphere to `CPⁿ⁺¹` is a holomorphic map of complex
-manifolds. -/
+/-- *The coordinate line is holomorphic.* The map $`z \mapsto [1 : z : 0 : \cdots : 0]`,
+$`\infty \mapsto [0 : 1 : 0 : \cdots : 0]` from the Riemann sphere to $`CP^{n+1}` is a holomorphic
+map of complex manifolds. -/
 theorem contMDiff_coordinateLine :
     ContMDiff 𝓘(ℂ) 𝓘(ℂ, Fin (n + 1) → ℂ) ω (coordinateLine n) := by
   intro x
@@ -127,9 +137,9 @@ theorem contMDiff_coordinateLine_real {r : WithTop ℕ∞} :
 
 /-! ### The pullback of the Fubini–Study form -/
 
-/-- At a finite point `z`, the derivative of the coordinate line, read in the affine chart of the
-Riemann sphere, is the derivative of the chart parametrization `affineParam 0` at
-`(z, 0, …, 0)` on the vector `(v, 0, …, 0)`. -/
+/-- At a finite point {lean}`z`, the derivative of the coordinate line, read in the affine chart of
+the Riemann sphere, is the derivative of the chart parametrization {lean}`affineParam 0` at
+$`(z, 0, \ldots, 0)` on the vector $`(v, 0, \ldots, 0)`. -/
 private theorem mfderiv_coordinateLine_coe (z v : ℂ) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) (coordinateLine n) (z : OnePoint ℂ) v =
       mfderiv 𝓘(ℝ, Fin (n + 1) → ℂ) 𝓘(ℝ, Fin (n + 1) → ℂ) (affineParam 0)
@@ -170,8 +180,9 @@ private theorem mfderiv_coordinateLine_coe (z v : ℂ) :
     · simp [hj]
   rw [← h₁, ← h₂, hcomp]
 
-/-- At a finite point `z`, the Fubini–Study form of `CPⁿ⁺¹` pulled back along the coordinate line
-is `Im (conj v * w) / (π (1 + |z|²)²)`, the Fubini–Study form of the Riemann sphere. -/
+/-- At a finite point {lean}`z`, the Fubini–Study form of $`CP^{n+1}` pulled back along the
+coordinate line is $`\operatorname{Im}(\operatorname{conj}(v) \cdot w) / (\pi (1 + |z|^2)^2)`, the
+Fubini–Study form of the Riemann sphere. -/
 private theorem eval₂_mpullback_coordinateLine_fubiniStudyForm_coe (z v w : ℂ) :
     SmoothBundleForm.eval₂
         (SmoothForm.mpullback (coordinateLine n) contMDiff_coordinateLine_real
@@ -200,9 +211,9 @@ private theorem eval₂_mpullback_coordinateLine_fubiniStudyForm_coe (z v w : �
     ring
   rw [hnum, Complex.div_ofReal_im, div_eq_inv_mul]
 
-/-- **The coordinate line pulls the Fubini–Study form back to the Fubini–Study form.** Along the
-coordinate line `z ↦ [1 : z : 0 : ⋯ : 0]` of `CPⁿ⁺¹`, the Fubini–Study form of `CPⁿ⁺¹` pulls back
-to the Fubini–Study form of the Riemann sphere. -/
+/-- *The coordinate line pulls the Fubini–Study form back to the Fubini–Study form.* Along the
+coordinate line $`z \mapsto [1 : z : 0 : \cdots : 0]` of $`CP^{n+1}`, the Fubini–Study form of
+$`CP^{n+1}` pulls back to the Fubini–Study form of the Riemann sphere. -/
 @[simp]
 theorem mpullback_coordinateLine_fubiniStudyForm :
     SmoothForm.mpullback (coordinateLine n) contMDiff_coordinateLine_real
@@ -215,10 +226,10 @@ theorem mpullback_coordinateLine_fubiniStudyForm :
 
 /-! ### The area of a line -/
 
-/-- **A line has Fubini–Study area `1`.** The integral of the Fubini–Study form of `CPⁿ⁺¹` over
-the class of the line sphere `lineSquare n` in `π₂(CPⁿ⁺¹, [0 : 1 : 0 : ⋯ : 0])` is `1`. On the
-same class the first Chern number of the tangent bundle is `n + 2`
-(`TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`). -/
+/-- *A line has Fubini–Study area $`1`.* The integral of the Fubini–Study form of $`CP^{n+1}` over
+the class of the line sphere {lean}`lineSquare n` in $`\pi_2(CP^{n+1}, [0 : 1 : 0 : \cdots : 0])` is
+$`1`. On the same class the first Chern number of the tangent bundle is $`n + 2`
+({name}`TauCeti.ComplexProjectiveSpace.clutchingNumber_tangentSpace_lineSquare`). -/
 theorem sphereIntegral_fubiniStudyForm_lineSquare :
     sphereIntegral (fubiniStudyForm (n + 1)).val (affineParam 1 0) ⟦lineSquare n⟧ = 1 := by
   -- Naturality of the integral, with the base point `coordinateLine n ∞ = affineParam 1 0`.
@@ -235,8 +246,8 @@ theorem sphereIntegral_fubiniStudyForm_lineSquare :
   rw [mk_lineSquare_eq_map, hnat _ coordinateLine_infty, mpullback_coordinateLine_fubiniStudyForm,
     OnePoint.sphereIntegral_fubiniStudyForm_riemannSphereSquare]
 
-/-- **The generator of `π₂(CPⁿ⁺¹)` has Fubini–Study area `1`**: it is the class of the coordinate
-line (`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt_symm_ofAdd_one`). -/
+/-- *The generator of $`\pi_2(CP^{n+1})` has Fubini–Study area $`1`*: it is the class of the
+coordinate line ({name}`TauCeti.ComplexProjectiveSpace.pi2MulEquivInt_symm_ofAdd_one`). -/
 @[simp]
 theorem sphereIntegral_fubiniStudyForm_pi2MulEquivInt_symm_ofAdd_one :
     sphereIntegral (fubiniStudyForm (n + 1)).val (mk (n + 1) (affineUnitVector 1 0))

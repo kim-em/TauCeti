@@ -6,41 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibrewise linear partial diffeomorphisms
 
-Let `L : M → F₁ →L[𝕜] F₂` be a `C^n` family of invertible continuous linear maps on an open subset
-`s` of a charted space `M`, where `F₁` is a Banach space and `F₂` is a normed space. Operator
-inversion is `C^n` on invertible operators
-(`ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse`), so the fibrewise inverses
-`x ↦ (L x).inverse` also form a `C^n` family on `s`. Consequently, the map `(x, v) ↦ (x, L x v)`
-defines a `C^n` partial diffeomorphism `TauCeti.fiberwiseLinearPartialDiffeomorph` from
-`s ×ˢ univ ⊆ M × F₁` onto `s ×ˢ univ ⊆ M × F₂`, with inverse `(x, w) ↦ (x, (L x).inverse w)`.
+Let $`L`, a map from $`M` to continuous $`\Bbbk`-linear maps from $`F_1` to $`F_2`, be a $`C^n`
+family of invertible continuous linear maps on an open subset $`s` of a charted space $`M`, where
+$`F_1` is a Banach space and $`F_2` is a normed space. Operator inversion is $`C^n` on invertible
+operators ({name}`ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse`), so the fibrewise
+inverses $`x \mapsto L(x)^{-1}` also form a $`C^n` family on $`s`. Consequently, the map
+$`(x, v) \mapsto (x, L x v)` defines a $`C^n` partial diffeomorphism
+{forward}`TauCeti.fiberwiseLinearPartialDiffeomorph` from
+$`s \times \operatorname{univ} \subseteq M \times F_1` onto
+$`s \times \operatorname{univ} \subseteq M \times F_2`, with inverse
+$`(x, w) \mapsto (x, L(x)^{-1}(w))`.
 
-Unlike `FiberwiseLinear.openPartialHomeomorph`, the family need only be `C^n` in the forward
-direction and invertible on `s`, and the source and target fibres `F₁` and `F₂` need not coincide.
-In parameterized normal-form constructions (such as straightening a `C^n` vector subbundle in
-bundle trivializations using a fixed complement), this turns a `C^n` family of split injections
-completed by a complement into a local `C^n` coordinate change on the trivialized bundle.
+Unlike {name}`FiberwiseLinear.openPartialHomeomorph`, the family need only be $`C^n` in the forward
+direction and invertible on $`s`, and the source and target fibres $`F_1` and $`F_2` need not
+coincide. In parameterized normal-form constructions (such as straightening a $`C^n` vector
+subbundle in bundle trivializations using a fixed complement), this turns a $`C^n` family of split
+injections completed by a complement into a local $`C^n` coordinate change on the trivialized
+bundle.
 
 ## Main definitions and results
 
-* `TauCeti.fiberwiseLinearPartialDiffeomorph`: the `C^n` partial diffeomorphism
-  `(x, v) ↦ (x, L x v)` from `M × F₁` to `M × F₂` over `s ×ˢ univ`.
-* `TauCeti.fiberwiseLinearPartialDiffeomorph_source`,
-  `TauCeti.fiberwiseLinearPartialDiffeomorph_target`,
-  `TauCeti.fiberwiseLinearPartialDiffeomorph_apply`,
-  `TauCeti.fiberwiseLinearPartialDiffeomorph_symm_apply`,
-  `TauCeti.fiberwiseLinearPartialDiffeomorph_toPartialEquiv_symm_apply`: characteristic lemmas for
-  its source, target, forward map, and inverse map.
+* {forward}`TauCeti.fiberwiseLinearPartialDiffeomorph`: the $`C^n` partial diffeomorphism
+  $`(x, v) \mapsto (x, L x v)` from $`M \times F_1` to $`M \times F_2` over
+  $`s \times \operatorname{univ}`.
+* {forward}`TauCeti.fiberwiseLinearPartialDiffeomorph_source`,
+  {forward}`TauCeti.fiberwiseLinearPartialDiffeomorph_target`,
+  {forward}`TauCeti.fiberwiseLinearPartialDiffeomorph_apply`,
+  {forward}`TauCeti.fiberwiseLinearPartialDiffeomorph_symm_apply`,
+  {forward}`TauCeti.fiberwiseLinearPartialDiffeomorph_toPartialEquiv_symm_apply`: characteristic
+  lemmas for its source, target, forward map, and inverse map.
 
 ## Formal sources
 
-This is the `PartialDiffeomorph` counterpart of `FiberwiseLinear.openPartialHomeomorph` in
-`Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear`, by Floris van Doorn and Heather Macbeth,
-inferring inverse regularity from `ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse` and
-allowing distinct source and target fibres.
+This is the {name}`PartialDiffeomorph` counterpart of {name}`FiberwiseLinear.openPartialHomeomorph`
+in {module}`Mathlib.Geometry.Manifold.VectorBundle.FiberwiseLinear`, by Floris van Doorn and Heather
+Macbeth, inferring inverse regularity from
+{name}`ContinuousLinearMap.IsInvertible.contDiffAt_map_inverse` and allowing distinct source and
+target fibres.
 -/
 
 public noncomputable section
@@ -61,9 +70,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 variable [CompleteSpace F₁] (L : M → F₁ →L[𝕜] F₂) {s : Set M} (hs : IsOpen s)
   (hL : ContMDiffOn I 𝓘(𝕜, F₁ →L[𝕜] F₂) n L s) (hInv : ∀ x ∈ s, (L x).IsInvertible)
 
-/-- A `C^n` family of invertible continuous linear maps `L : M → F₁ →L[𝕜] F₂` on an open set
-`s ⊆ M`, with `F₁` complete, defines a `C^n` partial diffeomorphism `(x, v) ↦ (x, L x v)` from
-`s ×ˢ univ ⊆ M × F₁` onto `s ×ˢ univ ⊆ M × F₂` with inverse `(x, w) ↦ (x, (L x).inverse w)`. -/
+/-- A $`C^n` family of invertible continuous linear maps {lean}`L : M → F₁ →L[𝕜] F₂` on an open set
+$`s \subseteq M`, with {lean}`F₁` complete, defines a $`C^n` partial diffeomorphism
+$`(x, v) \mapsto (x, L x v)` from $`s \times \operatorname{univ} \subseteq M \times F_1` onto
+$`s \times \operatorname{univ} \subseteq M \times F_2` with inverse
+$`(x, w) \mapsto (x, L(x)^{-1}(w))`. -/
 def fiberwiseLinearPartialDiffeomorph :
     PartialDiffeomorph (I.prod 𝓘(𝕜, F₁)) (I.prod 𝓘(𝕜, F₂)) (M × F₁) (M × F₂) n where
   toFun p := (p.1, L p.1 p.2)
@@ -86,29 +97,30 @@ def fiberwiseLinearPartialDiffeomorph :
         ((hL.comp (s := s ×ˢ univ) contMDiffOn_fst fun _ hr ↦ hr.1) q hq)
     exact contMDiffOn_fst.prodMk (hinv.clm_apply contMDiffOn_snd)
 
-/-- The source of `fiberwiseLinearPartialDiffeomorph L hs hL hInv` is `s ×ˢ univ`. -/
+/-- The source of {lean}`fiberwiseLinearPartialDiffeomorph L hs hL hInv` is {lean}`s ×ˢ univ`. -/
 @[simp]
 theorem fiberwiseLinearPartialDiffeomorph_source :
     (fiberwiseLinearPartialDiffeomorph L hs hL hInv).source = s ×ˢ univ := (rfl)
 
-/-- The target of `fiberwiseLinearPartialDiffeomorph L hs hL hInv` is `s ×ˢ univ`. -/
+/-- The target of {lean}`fiberwiseLinearPartialDiffeomorph L hs hL hInv` is {lean}`s ×ˢ univ`. -/
 @[simp]
 theorem fiberwiseLinearPartialDiffeomorph_target :
     (fiberwiseLinearPartialDiffeomorph L hs hL hInv).target = s ×ˢ univ := (rfl)
 
-/-- `fiberwiseLinearPartialDiffeomorph` preserves the first coordinate and applies `L` to the
-second coordinate. -/
+/-- {name}`fiberwiseLinearPartialDiffeomorph` preserves the first coordinate and applies {lean}`L`
+to the second coordinate. -/
 @[simp]
 theorem fiberwiseLinearPartialDiffeomorph_apply (p : M × F₁) :
     fiberwiseLinearPartialDiffeomorph L hs hL hInv p = (p.1, L p.1 p.2) := (rfl)
 
-/-- The inverse partial diffeomorphism of `fiberwiseLinearPartialDiffeomorph` preserves the first
-coordinate and applies `(L ·).inverse` to the second coordinate. -/
+/-- The inverse partial diffeomorphism of {name}`fiberwiseLinearPartialDiffeomorph` preserves the
+first coordinate and applies {lean}`fun x => (L x).inverse` to the second coordinate. -/
 theorem fiberwiseLinearPartialDiffeomorph_symm_apply (q : M × F₂) :
     (fiberwiseLinearPartialDiffeomorph L hs hL hInv).symm q = (q.1, (L q.1).inverse q.2) := (rfl)
 
-/-- The inverse of the underlying `PartialEquiv` of `fiberwiseLinearPartialDiffeomorph` preserves
-the first coordinate and applies `(L ·).inverse` to the second coordinate. -/
+/-- The inverse of the underlying {name}`PartialEquiv` of {name}`fiberwiseLinearPartialDiffeomorph`
+preserves the first coordinate and applies {lean}`fun x => (L x).inverse` to the second coordinate.
+-/
 @[simp]
 theorem fiberwiseLinearPartialDiffeomorph_toPartialEquiv_symm_apply (q : M × F₂) :
     (fiberwiseLinearPartialDiffeomorph L hs hL hInv).toPartialEquiv.symm q =

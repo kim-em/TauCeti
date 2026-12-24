@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Geometry.Manifold.Instances.Icc
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine rescaling of closed intervals
 
-`TauCeti.iccDiffeomorph` is the increasing affine rescaling between two nondegenerate
-closed intervals. It sends the lower endpoint to the lower endpoint and the upper to the
-upper. For target `[0,1]`, `TauCeti.iccDiffeomorphI` upgrades Mathlib's `iccHomeoI` to a
-diffeomorphism, smooth even at the endpoints by `contMDiff_iff_comp_subtypeVal_Icc`.
+{forward}`TauCeti.iccDiffeomorph` is the increasing affine rescaling between two nondegenerate
+closed intervals. It sends the lower endpoint to the lower endpoint and the upper to the upper. For
+target $`[0,1]`, {forward}`TauCeti.iccDiffeomorphI` upgrades Mathlib's {name}`iccHomeoI` to a
+diffeomorphism, smooth even at the endpoints by {name}`contMDiff_iff_comp_subtypeVal_Icc`.
 -/
 
 public section
@@ -34,7 +37,7 @@ private theorem contMDiff_rescaleIcc :
   exact (contMDiff_const.mul
     ((contMDiff_subtypeVal_Icc.sub contMDiff_const).div_const (b - a))).add contMDiff_const
 
-/-- The increasing affine diffeomorphism from `[a,b]` to `[c,d]`. -/
+/-- The increasing affine diffeomorphism from $`[a,b]` to $`[c,d]`. -/
 noncomputable def iccDiffeomorph : Icc a b ≃ₘ^k⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc c d where
   toEquiv := ((iccHomeoI a b hab.out).trans (iccHomeoI c d hcd.out).symm).toEquiv
   contMDiff_toFun := contMDiff_rescaleIcc a b c d k
@@ -75,7 +78,7 @@ theorem iccDiffeomorph_symm_bot : (iccDiffeomorph a b c d k).symm ⊥ = ⊥ := b
 theorem iccDiffeomorph_symm_top : (iccDiffeomorph a b c d k).symm ⊤ = ⊤ := by
   rw [← iccDiffeomorph_top a b c d k, Diffeomorph.symm_apply_apply]
 
-/-- Affine rescaling from `[a,b]` to `[0,1]`, including the endpoints. -/
+/-- Affine rescaling from $`[a,b]` to $`[0,1]`, including the endpoints. -/
 noncomputable def iccDiffeomorphI : Icc a b ≃ₘ^k⟮𝓡∂ 1, 𝓡∂ 1⟯ unitInterval :=
   iccDiffeomorph a b 0 1 k
 

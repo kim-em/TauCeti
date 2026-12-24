@@ -15,53 +15,67 @@ public import TauCeti.Topology.Instances.AddCircle.Cover
 import TauCeti.Geometry.Manifold.Instances.AddCircle.Cover
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The circle `AddCircle p` as the unit circle of `ℂ`
+# The circle $`\operatorname{AddCircle}(p)` as the unit circle of $`\mathbb{C}`
 
-For a positive real `p`, Mathlib's map `AddCircle.toCircle : AddCircle p → Circle` sends the class
-of `t` to `exp (2π i t / p)` on the unit circle `S¹ ⊆ ℂ`, and is a homeomorphism
-(`AddCircle.homeomorphCircle`). Here `AddCircle p` carries the smooth structure whose charts
-are local real lifts (`AddCircle.instIsManifold`), and `Circle` carries Mathlib's smooth
-structure as the unit sphere of `ℂ`, modelled on `EuclideanSpace ℝ (Fin 1)`. This file shows that
-the two smooth structures agree: `toCircle` is an analytic diffeomorphism
-(`AddCircle.diffeomorphCircle p n : AddCircle p ≃ₘ^n⟮𝓘(ℝ), 𝓡 1⟯ Circle`, for every smoothness
-exponent `n`). Followed by the standard coordinates `ℂ ≅ ℝ²`, it identifies `AddCircle p` with
-the unit circle of the Euclidean plane (`AddCircle.diffeomorphSphere`), the case `n = 1` of the
-spheres `Sⁿ = sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1`.
+For a positive real $`p`, Mathlib's map
+{forward_lean (ns := AddCircle)}`AddCircle.toCircle : AddCircle p → Circle` sends the class of $`t`
+to $`\exp(2\pi i t / p)` on the unit circle $`S^1 \subseteq \mathbb{C}`, and is a homeomorphism
+({name}`AddCircle.homeomorphCircle`). Here $`\operatorname{AddCircle}(p)` carries the smooth
+structure whose charts are local real lifts ({name}`AddCircle.instIsManifold`), and {name}`Circle`
+carries Mathlib's smooth structure as the unit sphere of $`\mathbb{C}`, modelled on
+{lean}`EuclideanSpace ℝ (Fin 1)`. This file shows that the two smooth structures agree:
+{forward_lean (ns := AddCircle)}`toCircle` is an analytic diffeomorphism
+({forward}`AddCircle.diffeomorphCircle`, a $`C^n` diffeomorphism
+$`\operatorname{AddCircle}(p) \to \operatorname{Circle}` for every smoothness exponent $`n`).
+Followed by the standard coordinates $`\mathbb{C} \cong \mathbb{R}^2`, it identifies
+$`\operatorname{AddCircle}(p)` with the unit circle of the Euclidean plane
+({forward}`AddCircle.diffeomorphSphere`), the case $`n = 1` of the spheres
+$`S^n = \operatorname{sphere}(0, 1) \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \operatorname{Fin}(n + 1))`.
 
-Composed with the quotient map `ℝ → AddCircle p`, the map `toCircle` is the rescaled standard
-parametrization `t ↦ exp (2π i t / p)` of the circle (`AddCircle.toCircle_apply_mk`). This
+Composed with the quotient map $`\mathbb{R} \to \operatorname{AddCircle}(p)`, the map
+{forward_lean (ns := AddCircle)}`toCircle` is the rescaled standard parametrization
+$`t \mapsto \exp(2\pi i t / p)` of the circle ({name}`AddCircle.toCircle_apply_mk`). This
 parametrization is analytic and its differential never vanishes, because its velocity
-`(2π / p) i exp (2π i t / p)` in `ℂ` is nonzero. By the inverse function theorem it is therefore a
-local diffeomorphism, and since the quotient map is a local diffeomorphism, so is `toCircle`.
-Being bijective, it is a diffeomorphism.
+$`(2\pi / p)\, i \exp(2\pi i t / p)` in $`\mathbb{C}` is nonzero. By the inverse function theorem it
+is therefore a local diffeomorphism, and since the quotient map is a local diffeomorphism, so is
+{forward_lean (ns := AddCircle)}`toCircle`. Being bijective, it is a diffeomorphism.
 
-Through this identification, the power map `z ↦ z ^ k` of the circle, `k ≠ 0`, is the covering
-`AddCircle k → AddCircle 1` of the circle of length `k` onto the circle of length `1`
-(`AddCircle.coverMap`) read through `toCircle` on both sides. It is therefore an analytic local
-diffeomorphism (`Circle.isLocalDiffeomorph_pow`).
+Through this identification, the power map $`z \mapsto z^k` of the circle, $`k \ne 0`, is the
+covering $`\operatorname{AddCircle}(k) \to \operatorname{AddCircle}(1)` of the circle of length $`k`
+onto the circle of length $`1` ({name}`AddCircle.coverMap`) read through
+{forward_lean (ns := AddCircle)}`toCircle` on both sides. It is therefore an analytic local
+diffeomorphism ({forward}`Circle.isLocalDiffeomorph_pow`).
 
-This identification lets the time form `dt_p` of `AddCircle p` and the angular form `dθ` of the unit
-circle be compared, which is done in `TauCeti.Geometry.Manifold.DeRham.Circle`.
+This identification lets the time form $`dt_p` of $`\operatorname{AddCircle}(p)` and the angular
+form $`d\theta` of the unit circle be compared, which is done in
+{module -checked}`TauCeti.Geometry.Manifold.DeRham.Circle`.
 
 ## Main declarations
 
-* `AddCircle.contMDiff_toCircle`: `toCircle` is `C^n` for every `n`.
-* `AddCircle.diffeomorphCircle p n`: `toCircle` as a `C^n` diffeomorphism
-  `AddCircle p ≃ₘ^n⟮𝓘(ℝ), 𝓡 1⟯ Circle`.
-* `AddCircle.diffeomorphSphere p n`: the `C^n` diffeomorphism from `AddCircle p` to the unit circle
-  of `ℝ²` sending the class of `t` to `(cos (2π t / p), sin (2π t / p))`.
-* `AddCircle.diffeomorphSphere_neg`: `diffeomorphSphere p n` carries `θ ↦ -θ` to the reflection
-  `(x, y) ↦ (x, -y)`.
-* `AddCircle.toCircle_coverMap`: through `toCircle`, the covering `AddCircle k → AddCircle 1` is the
-  power map `z ↦ z ^ k`.
-* `Circle.isLocalDiffeomorph_pow`: for `k ≠ 0`, the power map `z ↦ z ^ k` of the circle is a
-  `C^n` local diffeomorphism.
+* {forward}`AddCircle.contMDiff_toCircle`: {forward_lean (ns := AddCircle)}`toCircle` is $`C^n` for
+  every $`n`.
+* {forward}`AddCircle.diffeomorphCircle` applied to $`p` and $`n`:
+  {forward_lean (ns := AddCircle)}`toCircle` as a $`C^n` diffeomorphism from
+  $`\operatorname{AddCircle}(p)` to $`\operatorname{Circle}`.
+* {forward}`AddCircle.diffeomorphSphere` applied to $`p` and $`n`: the $`C^n` diffeomorphism from
+  $`\operatorname{AddCircle}(p)` to the unit circle of $`\mathbb{R}^2` sending the class of $`t` to
+  $`(\cos(2\pi t / p), \sin(2\pi t / p))`.
+* {forward}`AddCircle.diffeomorphSphere_neg`: {forward}`AddCircle.diffeomorphSphere` carries
+  $`\theta \mapsto -\theta` to the reflection $`(x, y) \mapsto (x, -y)`.
+* {forward}`AddCircle.toCircle_coverMap`: through {forward_lean (ns := AddCircle)}`toCircle`, the
+  covering $`\operatorname{AddCircle}(k) \to \operatorname{AddCircle}(1)` is the power map
+  $`z \mapsto z^k`.
+* {forward}`Circle.isLocalDiffeomorph_pow`: for $`k \ne 0`, the power map $`z \mapsto z^k` of the
+  circle is a $`C^n` local diffeomorphism.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 4 (the inverse function theorem for manifolds and
   local diffeomorphisms) and Chapter 21 (smooth covering maps).
 -/
@@ -80,15 +94,15 @@ attribute [local instance] finrank_real_complex_fact'
 variable (p : ℝ) [Fact (0 < p)]
 
 omit [Fact (0 < p)] in
-/-- The rescaled standard parametrization `t ↦ exp (2π i t / p)` of the unit circle is
+/-- The rescaled standard parametrization $`t \mapsto \exp(2\pi i t / p)` of the unit circle is
 analytic. -/
 private theorem contMDiff_circleExp_const_mul (n : ℕ∞ω) :
     ContMDiff 𝓘(ℝ) (𝓡 1) n fun t : ℝ ↦ Circle.exp (2 * π / p * t) :=
   contMDiff_circleExp.comp (contDiff_const.mul contDiff_id).contMDiff
 
-/-- The rescaled standard parametrization `t ↦ exp (2π i t / p)` of the unit circle has injective
-differential at every point: it is `Circle.exp`, whose differential is injective, after
-multiplication by `2π / p ≠ 0`. -/
+/-- The rescaled standard parametrization $`t \mapsto \exp(2\pi i t / p)` of the unit circle has
+injective differential at every point: it is {name}`Circle.exp`, whose differential is injective,
+after multiplication by $`2\pi / p \ne 0`. -/
 private theorem injective_mfderiv_circleExp_const_mul (t : ℝ) :
     Injective (mfderiv 𝓘(ℝ) (𝓡 1) (fun s : ℝ ↦ Circle.exp (2 * π / p * s)) t) := by
   set c : ℝ := 2 * π / p
@@ -101,15 +115,15 @@ private theorem injective_mfderiv_circleExp_const_mul (t : ℝ) :
   -- The composite acts as `Circle.exp`'s differential after multiplication by `c`.
   exact (injective_mfderiv_circleExp (c * t)).comp (smul_right_injective ℝ hc)
 
-/-- The map `toCircle : AddCircle p → Circle` is `C^n` for every `n`. -/
+/-- The map {lean}`toCircle : AddCircle p → Circle` is $`C^n` for every {lean}`n`. -/
 theorem contMDiff_toCircle (n : ℕ∞ω) :
     ContMDiff 𝓘(ℝ) (𝓡 1) n (toCircle : AddCircle p → Circle) := by
   rw [← (isLocalDiffeomorph_coe p n).contMDiff_comp_iff QuotientAddGroup.mk_surjective le_rfl]
   -- Read on `ℝ`, `toCircle` is the rescaled parametrization `t ↦ exp (2π i t / p)`.
   exact (contMDiff_circleExp_const_mul p n).congr toCircle_apply_mk
 
-/-- The map `toCircle : AddCircle p → Circle` is a `C^n` local diffeomorphism for every `n ≥ 1`:
-its lift `t ↦ exp (2π i t / p)` has nowhere vanishing differential. -/
+/-- The map {lean}`toCircle : AddCircle p → Circle` is a $`C^n` local diffeomorphism for every
+$`n \ge 1`: its lift $`t \mapsto \exp(2\pi i t / p)` has nowhere vanishing differential. -/
 private theorem isLocalDiffeomorph_toCircle {n : ℕ∞ω} (hn : 1 ≤ n) :
     IsLocalDiffeomorph 𝓘(ℝ) (𝓡 1) n (toCircle : AddCircle p → Circle) := by
   intro x
@@ -119,9 +133,9 @@ private theorem isLocalDiffeomorph_toCircle {n : ℕ∞ω} (hn : 1 ≤ n) :
     (fun s _ ↦ toCircle_apply_mk s) (contMDiff_circleExp_const_mul p n).contMDiffOn
     (injective_mfderiv_circleExp_const_mul p t) (by simp) (isLocalDiffeomorph_coe p n t)
 
-/-- The inverse of the homeomorphism `toCircle : AddCircle p ≃ₜ Circle` is `C^n` for every `n`: it
-is the inverse of the analytic diffeomorphism built from the bijective local diffeomorphism
-`toCircle`. -/
+/-- The inverse of the homeomorphism {lean}`toCircle : AddCircle p ≃ₜ Circle` is $`C^n` for every
+{lean}`n`: it is the inverse of the analytic diffeomorphism built from the bijective local
+diffeomorphism {name}`toCircle`. -/
 private theorem contMDiff_homeomorphCircle_symm (n : ℕ∞ω) :
     ContMDiff (𝓡 1) 𝓘(ℝ) n (homeomorphCircle (Fact.out : 0 < p).ne').symm := by
   have hbij : Bijective (toCircle : AddCircle p → Circle) :=
@@ -137,9 +151,10 @@ private theorem contMDiff_homeomorphCircle_symm (n : ℕ∞ω) :
   rw [hD]
   exact (hf.diffeomorphOfBijective hbij).symm.contMDiff.of_le le_top
 
-/-- The **identification of `AddCircle p` with the unit circle** `S¹ ⊆ ℂ`, as a `C^n`
-diffeomorphism: the map `toCircle`, sending the class of `t` to `exp (2π i t / p)`. Its underlying
-homeomorphism is Mathlib's `AddCircle.homeomorphCircle`. -/
+/-- The *identification of {lean}`AddCircle p` with the unit circle* $`S^1 \subseteq \mathbb{C}`, as
+a $`C^n` diffeomorphism: the map {name}`toCircle`, sending the class of $`t` to
+$`\exp(2\pi i t / p)`. Its underlying homeomorphism is Mathlib's {name}`AddCircle.homeomorphCircle`.
+-/
 def diffeomorphCircle (n : ℕ∞ω) : AddCircle p ≃ₘ^n⟮𝓘(ℝ), 𝓡 1⟯ Circle where
   toEquiv := (homeomorphCircle (Fact.out : 0 < p).ne').toEquiv
   contMDiff_toFun := by
@@ -147,40 +162,43 @@ def diffeomorphCircle (n : ℕ∞ω) : AddCircle p ≃ₘ^n⟮𝓘(ℝ), 𝓡 1�
     exact contMDiff_toCircle p n
   contMDiff_invFun := contMDiff_homeomorphCircle_symm p n
 
-/-- The underlying map of `diffeomorphCircle p n` is `AddCircle.toCircle`. -/
+/-- The underlying map of {lean}`diffeomorphCircle p n` is {name}`AddCircle.toCircle`. -/
 @[simp]
 theorem coe_diffeomorphCircle (n : ℕ∞ω) : ⇑(diffeomorphCircle p n) = toCircle :=
   funext (homeomorphCircle_apply _)
 
-/-- The inverse of `diffeomorphCircle p n` is the inverse of the homeomorphism
-`AddCircle.homeomorphCircle`. In particular it does not depend on `n`. -/
+/-- The inverse of {lean}`diffeomorphCircle p n` is the inverse of the homeomorphism
+{name}`AddCircle.homeomorphCircle`. In particular it does not depend on {lean}`n`. -/
 @[simp]
 theorem coe_diffeomorphCircle_symm (n : ℕ∞ω) :
     ⇑(diffeomorphCircle p n).symm = (homeomorphCircle (Fact.out : 0 < p).ne').symm := (rfl)
 
-/-- The diffeomorphism `diffeomorphCircle p n` sends the class of `t` to `exp (2π i t / p)`. -/
+/-- The diffeomorphism {lean}`diffeomorphCircle p n` sends the class of {lean}`t` to
+$`\exp(2\pi i t / p)`. -/
 theorem diffeomorphCircle_apply_mk (n : ℕ∞ω) (t : ℝ) :
     diffeomorphCircle p n t = Circle.exp (2 * π / p * t) := by
   rw [coe_diffeomorphCircle, toCircle_apply_mk]
 
-/-- The underlying homeomorphism of `diffeomorphCircle p n` is `AddCircle.homeomorphCircle`. -/
+/-- The underlying homeomorphism of {lean}`diffeomorphCircle p n` is
+{name}`AddCircle.homeomorphCircle`. -/
 @[simp]
 theorem toHomeomorph_diffeomorphCircle (n : ℕ∞ω) :
     (diffeomorphCircle p n).toHomeomorph = homeomorphCircle (Fact.out : 0 < p).ne' := (rfl)
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- The **identification of `AddCircle p` with the unit circle of `ℝ²`**, as a `C^n`
-diffeomorphism: `AddCircle.diffeomorphCircle` followed by the standard coordinates
-`z ↦ (re z, im z)` of `ℂ`, so the class of `t` goes to `(cos (2π t / p), sin (2π t / p))`
-(`AddCircle.coe_diffeomorphSphere_mk`). -/
+/-- The *identification of {lean}`AddCircle p` with the unit circle of $`\mathbb{R}^2`*, as a $`C^n`
+diffeomorphism: {name}`AddCircle.diffeomorphCircle` followed by the standard coordinates
+$`z \mapsto (re z, im z)` of $`\mathbb{C}`, so the class of $`t` goes to
+$`(\cos(2\pi t / p), \sin(2\pi t / p))` ({forward}`AddCircle.coe_diffeomorphSphere_mk`). -/
 def diffeomorphSphere (n : ℕ∞ω) :
     AddCircle p ≃ₘ^n⟮𝓘(ℝ), 𝓡 1⟯ Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1 :=
   -- `Circle` is by definition the unit sphere of `ℂ`, with the same smooth structure, as in
   -- `TauCeti.EuclideanSpace.sphereIsometryEquivCircle`.
   (diffeomorphCircle p n).trans (Complex.orthonormalBasisOneI.repr.unitSphereDiffeomorph n)
 
-/-- The diffeomorphism `diffeomorphSphere p n` sends `θ` to the coordinates of `toCircle θ ∈ ℂ`. -/
+/-- The diffeomorphism {lean}`diffeomorphSphere p n` sends {lean}`θ` to the coordinates of
+$`\operatorname{toCircle}(\theta) \in \mathbb{C}`. -/
 @[simp]
 theorem coe_diffeomorphSphere_apply (n : ℕ∞ω) (θ : AddCircle p) :
     (diffeomorphSphere p n θ : EuclideanSpace ℝ (Fin 2)) =
@@ -190,8 +208,8 @@ theorem coe_diffeomorphSphere_apply (n : ℕ∞ω) (θ : AddCircle p) :
   -- in `ℂ` through the identification of `Circle` with the unit sphere of `ℂ`.
   exact LinearIsometryEquiv.coe_unitSphereDiffeomorph_apply (n := 1) (k := 1) (m := n) _ _
 
-/-- The diffeomorphism `diffeomorphSphere p n` sends the class of `t` to
-`(cos (2π t / p), sin (2π t / p))`. -/
+/-- The diffeomorphism {lean}`diffeomorphSphere p n` sends the class of {lean}`t` to
+$`(\cos(2\pi t / p), \sin(2\pi t / p))`. -/
 theorem coe_diffeomorphSphere_mk (n : ℕ∞ω) (t : ℝ) :
     (diffeomorphSphere p n t : EuclideanSpace ℝ (Fin 2)) =
       !₂[Real.cos (2 * π / p * t), Real.sin (2 * π / p * t)] := by
@@ -199,9 +217,10 @@ theorem coe_diffeomorphSphere_mk (n : ℕ∞ω) (t : ℝ) :
     ← TauCeti.EuclideanSpace.coe_sphereHomeomorphCircle_symm_apply,
     TauCeti.EuclideanSpace.coe_sphereHomeomorphCircle_symm_exp]
 
-/-- The diffeomorphism `diffeomorphSphere p n` carries the reflection `θ ↦ -θ` of `AddCircle p`
-to the reflection `(x, y) ↦ (x, -y)` of the unit circle of `ℝ²`, the restriction of the diagonal
-reflection `TauCeti.orthogonalDiagonalReflection ℝ 1`. -/
+/-- The diffeomorphism {lean}`diffeomorphSphere p n` carries the reflection
+$`\theta \mapsto -\theta` of {lean}`AddCircle p` to the reflection $`(x, y) \mapsto (x, -y)` of the
+unit circle of $`\mathbb{R}^2`, the restriction of the diagonal reflection
+{lean}`TauCeti.orthogonalDiagonalReflection ℝ (1 : Fin 2)`. -/
 theorem diffeomorphSphere_neg (n : ℕ∞ω) (θ : AddCircle p) :
     diffeomorphSphere p n (-θ) =
       orthogonalToDiffSphere 1 n (orthogonalDiagonalReflection ℝ 1) (diffeomorphSphere p n θ) := by
@@ -211,9 +230,10 @@ theorem diffeomorphSphere_neg (n : ℕ∞ω) (θ : AddCircle p) :
     toCircle_neg]
   fin_cases i <;> simp [Complex.orthonormalBasisOneI_repr_apply, Matrix.mulVec_diagonal]
 
-/-- The underlying homeomorphism of `diffeomorphSphere p n` is `AddCircle.homeomorphCircle`
-followed by the inverse of the identification `TauCeti.EuclideanSpace.sphereHomeomorphCircle` of
-the unit circle of `ℝ²` with `Circle`. -/
+/-- The underlying homeomorphism of {lean}`diffeomorphSphere p n` is
+{name}`AddCircle.homeomorphCircle` followed by the inverse of the identification
+{name}`TauCeti.EuclideanSpace.sphereHomeomorphCircle` of the unit circle of $`\mathbb{R}^2` with
+{name}`Circle`. -/
 @[simp]
 theorem toHomeomorph_diffeomorphSphere (n : ℕ∞ω) :
     (diffeomorphSphere p n).toHomeomorph = (homeomorphCircle (Fact.out : 0 < p).ne').trans
@@ -222,8 +242,8 @@ theorem toHomeomorph_diffeomorphSphere (n : ℕ∞ω) :
     rw [Diffeomorph.coe_toHomeomorph, coe_diffeomorphSphere_apply, Homeomorph.trans_apply,
       TauCeti.EuclideanSpace.coe_sphereHomeomorphCircle_symm_apply, homeomorphCircle_apply]
 
-/-- The inverse of `diffeomorphSphere p n` sends a point of the unit circle of `ℝ²` to the class
-whose image under `toCircle` is the corresponding point of `Circle`. -/
+/-- The inverse of {lean}`diffeomorphSphere p n` sends a point of the unit circle of $`\mathbb{R}^2`
+to the class whose image under {name}`toCircle` is the corresponding point of {name}`Circle`. -/
 @[simp]
 theorem diffeomorphSphere_symm_apply (n : ℕ∞ω)
     (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin 2)) 1) :
@@ -232,8 +252,9 @@ theorem diffeomorphSphere_symm_apply (n : ℕ∞ω)
   rw [← Diffeomorph.coe_toHomeomorph, Diffeomorph.symm_toHomeomorph,
     toHomeomorph_diffeomorphSphere, Homeomorph.symm_trans_apply, Homeomorph.symm_symm]
 
-/-- Read through `toCircle` on both circles, the covering `AddCircle k → AddCircle 1` of the circle
-of length `k` onto the circle of length `1` is the power map `z ↦ z ^ k` of `Circle`. -/
+/-- Read through {name}`toCircle` on both circles, the covering
+$`\operatorname{AddCircle}(k) \to \operatorname{AddCircle}(1)` of the circle of length {lean}`k`
+onto the circle of length $`1` is the power map $`z \mapsto z^k` of {name}`Circle`. -/
 theorem toCircle_coverMap {k : ℕ} (hk : k ≠ 0) (h : (k : ℝ) ∈ AddSubgroup.zmultiples (1 : ℝ))
     (x : AddCircle (k : ℝ)) : toCircle (coverMap h x) = toCircle x ^ k := by
   obtain ⟨t, rfl⟩ := QuotientAddGroup.mk_surjective x
@@ -247,8 +268,8 @@ end AddCircle
 
 namespace Circle
 
-/-- **The power maps of the circle are local diffeomorphisms.** For `k ≠ 0`, the map
-`z ↦ z ^ k` of the unit circle `S¹ ⊆ ℂ` is a `C^n` local diffeomorphism. -/
+/-- *The power maps of the circle are local diffeomorphisms.* For $`k \ne 0`, the map
+$`z \mapsto z^k` of the unit circle $`S^1 \subseteq \mathbb{C}` is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_pow {k : ℕ} (hk : k ≠ 0) (n : ℕ∞ω) :
     IsLocalDiffeomorph (𝓡 1) (𝓡 1) n fun z : Circle ↦ z ^ k := by
   have : Fact (0 < (k : ℝ)) := ⟨Nat.cast_pos.mpr (Nat.pos_of_ne_zero hk)⟩

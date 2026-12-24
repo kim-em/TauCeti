@@ -7,81 +7,88 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.MappingTorus.TimeClass
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Homology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion labels of the closed orbits of a mapping torus
 
-Let `φ` be a diffeomorphism of a manifold `M` and `Y_φ` its smooth mapping torus. The integral
-classes of the closed orbits of the suspension flow of `Y_φ` live in `H₁(Y_φ; ℤ)`, which in general
-has torsion. This file describes `H₁(Y_φ; ℤ)` through the monodromy, keeping its torsion, and
-reads off the class of each closed orbit from a label in the coinvariants of the monodromy.
+Let $`\varphi` be a diffeomorphism of a manifold $`M` and $`Y_{\varphi}` its smooth mapping torus.
+The integral classes of the closed orbits of the suspension flow of $`Y_{\varphi}` live in
+$`H_1(Y_{\varphi}; \mathbb{Z})`, which in general has torsion. This file describes
+$`H_1(Y_{\varphi}; \mathbb{Z})` through the monodromy, keeping its torsion, and reads off the class
+of each closed orbit from a label in the coinvariants of the monodromy.
 
-**The coinvariants of the monodromy.** By the Wang sequence, the inclusion of the fibre induces an
-injective map `ι` from the coinvariants `H_m(M; k) ⧸ (1 - φ_*)` of the monodromy to `H_m(Y_φ; k)`
-(`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap`,
-`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap_injective`, in
-`TauCeti.Geometry.Manifold.DeRham.MappingTorus.TimeClass`).
+*The coinvariants of the monodromy.* By the Wang sequence, the inclusion of the fibre induces an
+injective map $`\iota` from the coinvariants $`H_m(M; k) / (1 - \varphi_*)` of the monodromy to
+$`H_m(Y_{\varphi}; k)` ({name}`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap`,
+{name}`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap_injective`, in
+{module}`TauCeti.Geometry.Manifold.DeRham.MappingTorus.TimeClass`).
 
-**Torsion labels.** Let `M` be path-connected and let `x₀` be a fixed point of `φ`. For a point `x`
-of period `d`, choose a path `q` from `x₀` to `x`; then `q' = φ^[d] ∘ q` is another one. The
-*torsion label* `τ_d(x)` of `x` (`TauCeti.SmoothMappingTorus.torsionLabel`) is the class in the
-coinvariants of the loop `q` followed by `q'` backwards. It does not depend on `q`
-(`TauCeti.SmoothMappingTorus.torsionLabel_eq_mk`): changing `q` changes the loop by a class
-`(φ^[d])_* c - c`, which lies in the image of `1 - φ_*`. The class of the closed orbit through `x`
-is
+*Torsion labels.* Let $`M` be path-connected and let $`x_0` be a fixed point of $`\varphi`. For a
+point $`x` of period $`d`, choose a path $`q` from $`x_0` to $`x`; then $`q' = \varphi^d \circ q` is
+another one. The _torsion label_ $`\tau_d(x)` of $`x`
+({forward}`TauCeti.SmoothMappingTorus.torsionLabel`) is the class in the coinvariants of the loop
+$`q` followed by $`q'` backwards. It does not depend on $`q`
+({forward}`TauCeti.SmoothMappingTorus.torsionLabel_eq_mk`): changing $`q` changes the loop by a
+class $`(\varphi^d)_* c - c`, which lies in the image of $`1 - \varphi_*`. The class of the closed
+orbit through $`x` is
 
-`[γ_x] = d [γ₀] - ι (τ_d x)`
+$`[\gamma_x] = d [\gamma_0] - \iota(\tau_d(x))`
 
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap`), where
-`[γ₀]` is the class of the closed orbit of period `1` through `x₀` and `ι` is the map induced by
-the inclusion of the fibre. This comes from comparing the closed orbits through `x` and through
-`x₀` along the square swept by `q`
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`). Hence two
-points of the same period have closed orbits of the same integral class exactly when they have the
-same torsion label (`TauCeti.SmoothMappingTorus.torsionLabel_eq_torsionLabel_iff`).
+({forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap`),
+where $`[\gamma_0]` is the class of the closed orbit of period $`1` through $`x_0` and $`\iota` is
+the map induced by the inclusion of the fibre. This comes from comparing the closed orbits through
+$`x` and through $`x_0` along the square swept by $`q`
+({name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_sub_closedOrbitHomologyClass`). Hence
+two points of the same period have closed orbits of the same integral class exactly when they have
+the same torsion label ({forward}`TauCeti.SmoothMappingTorus.torsionLabel_eq_torsionLabel_iff`).
 
-**The first homology of the mapping torus.** For a smooth `φ` of a finite-dimensional
-path-connected manifold with a fixed point `x₀`, the map `(c, n) ↦ n [γ₀] - ι c` is an isomorphism
+*The first homology of the mapping torus.* For a smooth $`\varphi` of a finite-dimensional
+path-connected manifold with a fixed point $`x_0`, the map $`(c, n) \mapsto n [\gamma_0] - \iota c`
+is an isomorphism
 
-`H₁(M; ℤ) ⧸ (1 - φ_*) × ℤ ≃ H₁(Y_φ; ℤ)`
+$`H_1(M; \mathbb{Z}) / (1 - \varphi_*) \times \mathbb{Z} \simeq_{+} H_1(Y_{\varphi}; \mathbb{Z})`
 
-(`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv`): its second coordinate is the time
-period `∫ dt`, and surjectivity is the Wang sequence again, through which the classes of time
-period zero are those coming from the fibre
-(`TauCeti.SmoothMappingTorus.intTimePeriodHom_eq_zero_iff_mem_range`). It sends the torsion label
-and the period of a periodic point to the class of its closed orbit
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_coinvariantsPeriodClassHom`), so its
-inverse reads off both from the class
-(`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv_symm_closedOrbitHomologyClass`). For a
-linear map of a torus the coinvariants are `ℤⁱ ⧸ (1 - A) ℤⁱ`, computed in
-`TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.TorsionLabel.Torus`.
+({forward}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv`): its second coordinate is the
+time period $`\int dt`, and surjectivity is the Wang sequence again, through which the classes of
+time period zero are those coming from the fibre
+({name}`TauCeti.SmoothMappingTorus.intTimePeriodHom_eq_zero_iff_mem_range`). It sends the torsion
+label and the period of a periodic point to the class of its closed orbit
+({forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_coinvariantsPeriodClassHom`), so
+its inverse reads off both from the class
+({forward}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv_symm_closedOrbitHomologyClass`).
+For a linear map of a torus the coinvariants are $`\mathbb{Z}^i / (1 - A) \mathbb{Z}^i`, computed in
+{module -checked}`TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.TorsionLabel.Torus`.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.torsionLabel`: the torsion label `τ_d(x)` of a point of period `d`,
-  relative to a fixed point `x₀`.
-* `TauCeti.SmoothMappingTorus.coinvariantsPeriodClassHom`,
-  `TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv`: the isomorphism
-  `H₁(M; ℤ) ⧸ (1 - φ_*) × ℤ ≃ H₁(Y_φ; ℤ)`, `(c, n) ↦ n [γ₀] - ι c`.
+* {forward}`TauCeti.SmoothMappingTorus.torsionLabel`: the torsion label $`\tau_d(x)` of a point of
+  period $`d`, relative to a fixed point $`x_0`.
+* {forward}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassHom`,
+  {forward}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv`: the isomorphism
+  $`H_1(M; \mathbb{Z}) / (1 - \varphi_*) \times \mathbb{Z} \simeq_{+} H_1(Y_{\varphi}; \mathbb{Z})`,
+  $`(c, n) \mapsto n [\gamma_0] - \iota c`.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.torsionLabel_eq_mk`: the torsion label is computed by any path from
-  `x₀` to `x`.
-* `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap`:
-  `[γ_x] = d [γ₀] - ι (τ_d x)`.
-* `TauCeti.SmoothMappingTorus.torsionLabel_eq_torsionLabel_iff`: points of the same period have the
-  same torsion label exactly when their closed orbits have the same integral class.
-* `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_coinvariantsPeriodClassHom`: the class of
-  a closed orbit is the class of its torsion label and its period.
-* `TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv_symm_closedOrbitHomologyClass`: the
-  torsion label and the period of a closed orbit are read off from its class.
+* {forward}`TauCeti.SmoothMappingTorus.torsionLabel_eq_mk`: the torsion label is computed by any
+  path from $`x_0` to $`x`.
+* {forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap`:
+  $`[\gamma_x] = d [\gamma_0] - \iota(\tau_d(x))`.
+* {forward}`TauCeti.SmoothMappingTorus.torsionLabel_eq_torsionLabel_iff`: points of the same period
+  have the same torsion label exactly when their closed orbits have the same integral class.
+* {forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_coinvariantsPeriodClassHom`: the
+  class of a closed orbit is the class of its torsion label and its period.
+* {forward}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv_symm_closedOrbitHomologyClass`:
+  the torsion label and the period of a closed orbit are read off from its class.
 
 ## References
 
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158, §3.
-* A. Hatcher, *Algebraic Topology*, Example 2.48 (the Wang sequence of a mapping torus) and
+* A. Hatcher, _Algebraic Topology_, Example 2.48 (the Wang sequence of a mapping torus) and
   Theorem 2A.1 (the Hurewicz theorem in degree one).
 -/
 
@@ -100,9 +107,10 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω}
   {φ : M ≃ₘ^n⟮I, I⟯ M} {d : ℕ} {x₀ x : M}
 
-/-- The class of the loop `q` followed by `q' = φ^[d] ∘ q` backwards, for a path `q` from a fixed
-point `x₀` to a point `x` of period `d`, is sent by the inclusion of the fibre to the class of the
-closed orbit of period `d` through `x₀` minus that of the closed orbit through `x`. -/
+/-- The class of the loop {lean}`q` followed by $`q' = \varphi^d \circ q` backwards, for a path
+{lean}`q` from a fixed point {lean}`x₀` to a point {lean}`x` of period {lean}`d`, is sent by the
+inclusion of the fibre to the class of the closed orbit of period {lean}`d` through {lean}`x₀` minus
+that of the closed orbit through {lean}`x`. -/
 private theorem singularHomologyMap_fiberInclusion_loopClass_trans_symm
     (hx₀ : Function.IsFixedPt φ x₀) (hx : Function.IsPeriodicPt φ d x) (q q' : Path x₀ x)
     (hq : ∀ t, q' t = (⇑φ)^[d] (q t)) :
@@ -113,12 +121,14 @@ private theorem singularHomologyMap_fiberInclusion_loopClass_trans_symm
     ← map_neg, ← loopClass_symm, Path.trans_symm, Path.symm_symm]
 
 variable (φ) in
-/-- **The torsion label** of a point `x` of period `d` of `φ`, relative to a fixed point `x₀`, in a
-path-connected manifold: the class in the coinvariants `H₁(M; ℤ) ⧸ (1 - φ_*)` of the loop `q`
-followed by `φ^[d] ∘ q` backwards, for a path `q` from `x₀` to `x`. It does not depend on the path
-(`TauCeti.SmoothMappingTorus.torsionLabel_eq_mk`), and it determines the class of the closed orbit
-through `x`
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap`). -/
+/-- *The torsion label* of a point {lean}`x` of period {lean}`d` of {lean}`φ`, relative to a fixed
+point {lean}`x₀`, in a path-connected manifold: the class in the coinvariants
+$`H_1(M; \mathbb{Z}) / (1 - \varphi_*)` of the loop $`q` followed by $`\varphi^d \circ q` backwards,
+for a path $`q` from {lean}`x₀` to {lean}`x`. It does not depend on the path
+({forward}`TauCeti.SmoothMappingTorus.torsionLabel_eq_mk`), and it determines the class of the
+closed orbit through {lean}`x`
+({forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap`).
+-/
 def torsionLabel [PathConnectedSpace M] (hx₀ : Function.IsFixedPt φ x₀)
     (hx : Function.IsPeriodicPt φ d x) :
     ((singularChains ℤ).obj (TopCat.of M)).homology 1 ⧸ LinearMap.range
@@ -128,9 +138,9 @@ def torsionLabel [PathConnectedSpace M] (hx₀ : Function.IsFixedPt φ x₀)
       (((PathConnectedSpace.somePath x₀ x).map (φ.continuous.iterate d)).cast
         (hx₀.iterate d).symm hx.symm).symm)))
 
-/-- **The torsion label is computed by any path.** For every path `q` from the fixed point `x₀` to
-the point `x` of period `d`, with `q' = φ^[d] ∘ q`, the torsion label of `x` is the class of the
-loop `q` followed by `q'` backwards. -/
+/-- *The torsion label is computed by any path.* For every path {lean}`q` from the fixed point
+{lean}`x₀` to the point {lean}`x` of period {lean}`d`, with $`q' = \varphi^d \circ q`, the torsion
+label of {lean}`x` is the class of the loop {lean}`q` followed by {lean}`q'` backwards. -/
 theorem torsionLabel_eq_mk [PathConnectedSpace M] (hx₀ : Function.IsFixedPt φ x₀)
     (hx : Function.IsPeriodicPt φ d x)
     (q q' : Path x₀ x) (hq : ∀ t, q' t = (⇑φ)^[d] (q t)) :
@@ -143,10 +153,11 @@ theorem torsionLabel_eq_mk [PathConnectedSpace M] (hx₀ : Function.IsFixedPt φ
     singularHomologyMap_fiberInclusion_loopClass_trans_symm hx₀ hx q q' hq,
     singularHomologyMap_fiberInclusion_loopClass_trans_symm hx₀ hx _ _ fun _ ↦ rfl]
 
-/-- **The class of a closed orbit through its torsion label.** For a fixed point `x₀` and a point
-`x` of period `d` of `φ`, the class of the closed orbit through `x` is `d` times the class `[γ₀]`
-of the closed orbit of period `1` through `x₀`, minus the image of the torsion label `τ_d x` under
-the inclusion of the fibre: `[γ_x] = d [γ₀] - ι (τ_d x)`. -/
+/-- *The class of a closed orbit through its torsion label.* For a fixed point {lean}`x₀` and a
+point {lean}`x` of period {lean}`d` of {lean}`φ`, the class of the closed orbit through {lean}`x` is
+{lean}`d` times the class $`[\gamma_0]` of the closed orbit of period $`1` through {lean}`x₀`, minus
+the image of the torsion label $`\tau_d x` under the inclusion of the fibre:
+$`[\gamma_x] = d [\gamma_0] - \iota(\tau_d(x))`. -/
 theorem closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap [PathConnectedSpace M]
     (hx₀ : Function.IsFixedPt φ x₀) (hx : Function.IsPeriodicPt φ d x) :
     closedOrbitHomologyClass hx = d • closedOrbitHomologyClass (hx₀.isPeriodicPt 1) -
@@ -156,8 +167,9 @@ theorem closedOrbitHomologyClass_eq_nsmul_sub_fiberCoinvariantsMap [PathConnecte
     ← closedOrbitHomologyClass_eq_nsmul (hx₀.isPeriodicPt d) (hx₀.isPeriodicPt 1) (mul_one d)]
   abel
 
-/-- **Closed orbits with the same torsion label.** Two points of period `d` have the same torsion
-label exactly when their closed orbits have the same integral class in `H₁(Y_φ; ℤ)`. -/
+/-- *Closed orbits with the same torsion label.* Two points of period {lean}`d` have the same
+torsion label exactly when their closed orbits have the same integral class in
+$`H_1(Y_{\varphi}; \mathbb{Z})`. -/
 theorem torsionLabel_eq_torsionLabel_iff [PathConnectedSpace M] (hx₀ : Function.IsFixedPt φ x₀)
     {x' : M} (hx : Function.IsPeriodicPt φ d x) (hx' : Function.IsPeriodicPt φ d x') :
     torsionLabel φ hx₀ hx = torsionLabel φ hx₀ hx' ↔
@@ -167,14 +179,15 @@ theorem torsionLabel_eq_torsionLabel_iff [PathConnectedSpace M] (hx₀ : Functio
     (fiberCoinvariantsMap_injective φ ℤ 1).eq_iff]
 
 variable (φ) in
-/-- **The class of a torsion label and a period.** For a fixed point `x₀` of `φ`, the map
-`H₁(M; ℤ) ⧸ (1 - φ_*) × ℤ → H₁(Y_φ; ℤ)` sending `(c, n)` to `n [γ₀] - ι c`, where `[γ₀]` is the
-class of the closed orbit of period `1` through `x₀` and `ι` is induced by the inclusion of the
-fibre (`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap`). It sends the torsion label and the period
+/-- *The class of a torsion label and a period.* For a fixed point {lean}`x₀` of {lean}`φ`, the map
+$`H_1(M; \mathbb{Z}) / (1 - \varphi_*) \times \mathbb{Z} \to H_1(Y_{\varphi}; \mathbb{Z})` sending
+$`(c, n)` to $`n [\gamma_0] - \iota c`, where $`[\gamma_0]` is the class of the closed orbit of
+period $`1` through {lean}`x₀` and $`\iota` is induced by the inclusion of the fibre
+({name}`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap`). It sends the torsion label and the period
 of a periodic point to the class of its closed orbit
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_coinvariantsPeriodClassHom`), and it is an
-isomorphism for a smooth `φ` of a finite-dimensional path-connected manifold
-(`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv`). -/
+({forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_coinvariantsPeriodClassHom`), and
+it is an isomorphism for a smooth {lean}`φ` of a finite-dimensional path-connected manifold
+({forward}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv`). -/
 def coinvariantsPeriodClassHom (hx₀ : Function.IsFixedPt φ x₀) :
     (((singularChains ℤ).obj (TopCat.of M)).homology 1 ⧸ LinearMap.range
         (LinearMap.id - ContinuousMap.singularHomologyMap ℤ 1 ⟨φ, φ.continuous⟩)) × ℤ →+
@@ -190,9 +203,10 @@ theorem coinvariantsPeriodClassHom_apply (hx₀ : Function.IsFixedPt φ x₀)
       n • closedOrbitHomologyClass (hx₀.isPeriodicPt 1) - fiberCoinvariantsMap φ ℤ 1 c :=
   (rfl)
 
-/-- **The class of a closed orbit from its torsion label and its period.** For a fixed point `x₀`
-and a point `x` of period `d` of `φ`, the class of the closed orbit through `x` in `H₁(Y_φ; ℤ)` is
-the class `d [γ₀] - ι (τ_d x)` of its torsion label and its period. -/
+/-- *The class of a closed orbit from its torsion label and its period.* For a fixed point
+{lean}`x₀` and a point {lean}`x` of period {lean}`d` of {lean}`φ`, the class of the closed orbit
+through {lean}`x` in $`H_1(Y_{\varphi}; \mathbb{Z})` is the class $`d [\gamma_0] - \iota(\tau_d(x))`
+of its torsion label and its period. -/
 theorem closedOrbitHomologyClass_eq_coinvariantsPeriodClassHom [PathConnectedSpace M]
     (hx₀ : Function.IsFixedPt φ x₀) (hx : Function.IsPeriodicPt φ d x) :
     closedOrbitHomologyClass hx = coinvariantsPeriodClassHom φ hx₀ (torsionLabel φ hx₀ hx, d) := by
@@ -209,7 +223,7 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimens
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] {φ : M ≃ₘ⟮I, I⟯ M} {x₀ : M}
 
-/-- The class of a torsion label `c` and a period `n` has integral time period `n`. -/
+/-- The class of a torsion label $`c` and a period $`n` has integral time period $`n`. -/
 @[simp]
 theorem intTimePeriodHom_coinvariantsPeriodClassHom (hx₀ : Function.IsFixedPt φ x₀)
     (a : (((singularChains ℤ).obj (TopCat.of M)).homology 1 ⧸ LinearMap.range
@@ -218,9 +232,9 @@ theorem intTimePeriodHom_coinvariantsPeriodClassHom (hx₀ : Function.IsFixedPt 
   obtain ⟨c, n⟩ := a
   simp [intTimePeriodHom_closedOrbitHomologyClass]
 
-/-- The map `(c, n) ↦ n [γ₀] - ι c` is injective: the period is read off from the time period, and
-the inclusion of the fibre is injective on the coinvariants
-(`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap_injective`). -/
+/-- The map $`(c, n) \mapsto n [\gamma_0] - \iota c` is injective: the period is read off from the
+time period, and the inclusion of the fibre is injective on the coinvariants
+({name}`TauCeti.SmoothMappingTorus.fiberCoinvariantsMap_injective`). -/
 theorem coinvariantsPeriodClassHom_injective (hx₀ : Function.IsFixedPt φ x₀) :
     Function.Injective (coinvariantsPeriodClassHom φ hx₀) := by
   rw [injective_iff_map_eq_zero]
@@ -231,9 +245,9 @@ theorem coinvariantsPeriodClassHom_injective (hx₀ : Function.IsFixedPt φ x₀
     ← map_zero (fiberCoinvariantsMap φ ℤ 1)] at h
   rw [fiberCoinvariantsMap_injective φ ℤ 1 h, Prod.mk_zero_zero]
 
-/-- The map `(c, n) ↦ n [γ₀] - ι c` is surjective when `M` is path-connected: a class `h` differs
-from `N(h) [γ₀]` by a class of time period zero, which comes from the fibre
-(`TauCeti.SmoothMappingTorus.intTimePeriodHom_eq_zero_iff_mem_range`). -/
+/-- The map $`(c, n) \mapsto n [\gamma_0] - \iota c` is surjective when {lean}`M` is path-connected:
+a class $`h` differs from $`N(h) [\gamma_0]` by a class of time period zero, which comes from the
+fibre ({name}`TauCeti.SmoothMappingTorus.intTimePeriodHom_eq_zero_iff_mem_range`). -/
 theorem coinvariantsPeriodClassHom_surjective [PathConnectedSpace M]
     (hx₀ : Function.IsFixedPt φ x₀) :
     Function.Surjective (coinvariantsPeriodClassHom φ hx₀) := by
@@ -247,9 +261,11 @@ theorem coinvariantsPeriodClassHom_surjective [PathConnectedSpace M]
   abel
 
 variable (φ) in
-/-- **The first homology of a mapping torus.** For a fixed point `x₀` of a diffeomorphism `φ` of a
-path-connected manifold `M`, the isomorphism `H₁(M; ℤ) ⧸ (1 - φ_*) × ℤ ≃ H₁(Y_φ; ℤ)`,
-`(c, n) ↦ n [γ₀] - ι c` (`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassHom`). -/
+/-- *The first homology of a mapping torus.* For a fixed point {lean}`x₀` of a diffeomorphism
+{lean}`φ` of a path-connected manifold {lean}`M`, the isomorphism
+$`H_1(M; \mathbb{Z}) / (1 - \varphi_*) \times \mathbb{Z} \simeq_{+} H_1(Y_{\varphi}; \mathbb{Z})`,
+$`(c, n) \mapsto n [\gamma_0] - \iota c`
+({name}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassHom`). -/
 def coinvariantsPeriodClassEquiv [PathConnectedSpace M] (hx₀ : Function.IsFixedPt φ x₀) :
     (((singularChains ℤ).obj (TopCat.of M)).homology 1 ⧸ LinearMap.range
         (LinearMap.id - ContinuousMap.singularHomologyMap ℤ 1 ⟨φ, φ.continuous⟩)) × ℤ ≃+
@@ -262,8 +278,8 @@ theorem coe_coinvariantsPeriodClassEquiv [PathConnectedSpace M] (hx₀ : Functio
     ⇑(coinvariantsPeriodClassEquiv φ hx₀) = coinvariantsPeriodClassHom φ hx₀ :=
   (rfl)
 
-/-- The period coordinate of a class of `H₁(Y_φ; ℤ)` in
-`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv` is its time period. -/
+/-- The period coordinate of a class of $`H_1(Y_{\varphi}; \mathbb{Z})` in
+{name}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv` is its time period. -/
 @[simp]
 theorem snd_coinvariantsPeriodClassEquiv_symm_apply [PathConnectedSpace M]
     (hx₀ : Function.IsFixedPt φ x₀)
@@ -272,9 +288,9 @@ theorem snd_coinvariantsPeriodClassEquiv_symm_apply [PathConnectedSpace M]
   conv_rhs => rw [← (coinvariantsPeriodClassEquiv φ hx₀).apply_symm_apply h]
   rw [coe_coinvariantsPeriodClassEquiv, intTimePeriodHom_coinvariantsPeriodClassHom]
 
-/-- **The torsion label and the period of a closed orbit from its class.** The inverse of
-`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv` sends the class of the closed orbit
-through a point `x` of period `d` to its torsion label and its period. -/
+/-- *The torsion label and the period of a closed orbit from its class.* The inverse of
+{name}`TauCeti.SmoothMappingTorus.coinvariantsPeriodClassEquiv` sends the class of the closed orbit
+through a point {lean}`x` of period {lean}`d` to its torsion label and its period. -/
 @[simp]
 theorem coinvariantsPeriodClassEquiv_symm_closedOrbitHomologyClass [PathConnectedSpace M] {d : ℕ}
     {x : M} (hx₀ : Function.IsFixedPt φ x₀) (hx : Function.IsPeriodicPt φ d x) :

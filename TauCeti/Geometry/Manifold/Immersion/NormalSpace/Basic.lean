@@ -10,42 +10,47 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Topology.Algebra.Module.Quotient
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient normal spaces of immersions
 
-For an immersion `f : M → N` and `x : M`, the normal space is the ambient tangent space
-`T_{f x} N` modulo the range of the differential `mfderiv I J f x`
-(`Manifold.IsImmersion.NormalSpace`). This quotient is intrinsic: it needs no metric or choice of
-complementary subspace. The normal spaces are indexed by the source point, so two sheets of an
-immersion through one image point keep separate normal spaces. They are the fibres of the
-quotient normal bundle `f*TN / df(TM)`.
+For an immersion $`f : M \to N` and $`x : M`, the normal space is the ambient tangent space
+$`T_{f x} N` modulo the range of the differential $`\operatorname{mfderiv}(I, J, f, x)`
+({forward}`Manifold.IsImmersion.NormalSpace`). This quotient is intrinsic: it needs no metric or
+choice of complementary subspace. The normal spaces are indexed by the source point, so two sheets
+of an immersion through one image point keep separate normal spaces. They are the fibres of the
+quotient normal bundle $`f^*TN / df(TM)`.
 
 The differential of an immersion of positive smoothness has a continuous left inverse, so it
-restricts to a continuous linear equivalence onto `Manifold.IsImmersion.tangentRange`
-(`Manifold.IsImmersion.tangentSpaceEquivTangentRange`), its range is closed, and the normal space
-is Hausdorff. In finite dimensions it has the expected codimension
-(`Manifold.IsImmersion.finrank_normalSpace`, `Manifold.IsImmersion.finrank_normalSpace_eq_one`).
-The quotient map `Manifold.IsImmersion.normalClass` characterizes exactly which
-ambient tangent vectors represent zero normal vectors, so the differential and the normal projection
-are exact at `T_{f x} N` (`Manifold.IsImmersion.exact_mfderiv_normalClass`). With
-`Manifold.IsImmersion.mfderiv_injective` and `Manifold.IsImmersion.normalClass_surjective` this
-gives the short exact sequence `0 → T_x M → T_{f x} N → N_x → 0`. Linear and continuous linear maps
-vanishing on the tangent range descend to the normal space (`Manifold.IsImmersion.normalLift`,
-`Manifold.IsImmersion.normalLiftL`), uniquely.
+restricts to a continuous linear equivalence onto {forward}`Manifold.IsImmersion.tangentRange`
+({forward}`Manifold.IsImmersion.tangentSpaceEquivTangentRange`), its range is closed, and the normal
+space is Hausdorff. In finite dimensions it has the expected codimension
+({forward}`Manifold.IsImmersion.finrank_normalSpace`,
+{forward}`Manifold.IsImmersion.finrank_normalSpace_eq_one`). The quotient map
+{forward}`Manifold.IsImmersion.normalClass` characterizes exactly which ambient tangent vectors
+represent zero normal vectors, so the differential and the normal projection are exact at
+$`T_{f x} N` ({forward}`Manifold.IsImmersion.exact_mfderiv_normalClass`). With
+{name}`Manifold.IsImmersion.mfderiv_injective` and
+{forward}`Manifold.IsImmersion.normalClass_surjective` this gives the short exact sequence
+$`0 \to T_x M \to T_{f x} N \to N_x \to 0`. Linear and continuous linear maps vanishing on the
+tangent range descend to the normal space ({forward}`Manifold.IsImmersion.normalLift`,
+{forward}`Manifold.IsImmersion.normalLiftL`), uniquely.
 
 An ambient tangent equivalence carrying one tangent range onto another induces an equivalence of
-normal spaces (`Manifold.IsImmersion.normalSpaceEquivOfMapTangentRange`). A continuous linear
-map out of the ambient tangent space whose kernel is exactly the tangent range identifies the
+normal spaces ({forward}`Manifold.IsImmersion.normalSpaceEquivOfMapTangentRange`). A continuous
+linear map out of the ambient tangent space whose kernel is exactly the tangent range identifies the
 normal space with any target of the same dimension
-(`Manifold.IsImmersion.normalSpaceEquivOfKer`).
+({forward}`Manifold.IsImmersion.normalSpaceEquivOfKer`).
 
-The normal spaces of a bundled smooth embedding `f` are those of its underlying immersion,
-`f.isImmersion.NormalSpace`.
+The normal spaces of a bundled smooth embedding $`f` are those of its underlying immersion, that
+is, {forward}`Manifold.IsImmersion.NormalSpace` applied to the immersion field of $`f`.
 
-For comparison, J. M. Lee, *Introduction to Smooth Manifolds*, second edition, defines the normal
-bundle of an embedded submanifold of `ℝⁿ` by orthogonal complements, before Theorem 6.24. The
-quotient here is the metric-free analogue of that construction, defined for any immersion.
+For comparison, J. M. Lee, _Introduction to Smooth Manifolds_, second edition, defines the normal
+bundle of an embedded submanifold of $`\mathbb{R}^n` by orthogonal complements, before Theorem 6.24.
+The quotient here is the metric-free analogue of that construction, defined for any immersion.
 -/
 
 public section
@@ -64,7 +69,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {n : ℕ∞ω} {f : M → N}
 
 /-- The tangent subspace of the ambient manifold determined by a positive-regularity immersion
-at `x`: the range of the differential, regarded as a linear map of tangent spaces. -/
+at {lean}`x`: the range of the differential, regarded as a linear map of tangent spaces. -/
 @[expose] noncomputable def tangentRange (_hf : IsImmersion I J n f) (x : M) (_hn : n ≠ 0) :
     Submodule 𝕜 (TangentSpace J (f x)) :=
   (mfderiv I J f x).toLinearMap.range
@@ -81,9 +86,9 @@ theorem mem_tangentRange_iff (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0)
     v ∈ hf.tangentRange x hn ↔ ∃ u : TangentSpace I x, mfderiv I J f x u = v :=
   Iff.rfl
 
-/-- At each point `x : M`, the differential `mfderiv I J f x` of a positive-regularity immersion
-restricts to a continuous linear equivalence onto `hf.tangentRange x hn`. Neither
-finite-dimensionality nor completeness of `𝕜` is required. -/
+/-- At each point $`x : M`, the differential {lean}`mfderiv I J f x` of a positive-regularity
+immersion restricts to a continuous linear equivalence onto {lean}`hf.tangentRange x hn`. Neither
+finite-dimensionality nor completeness of {lean}`𝕜` is required. -/
 noncomputable def tangentSpaceEquivTangentRange (hf : IsImmersion I J n f) (x : M)
     (hn : n ≠ 0) : TangentSpace I x ≃L[𝕜] hf.tangentRange x hn :=
   let heq := LinearEquiv.ofInjective (mfderiv I J f x).toLinearMap (hf.mfderiv_injective hn x)
@@ -94,24 +99,24 @@ noncomputable def tangentSpaceEquivTangentRange (hf : IsImmersion I J n f) (x : 
       exact (L.continuous.comp continuous_subtypeVal).congr fun ⟨_, u, rfl⟩ ↦
         (hL u).trans (heq.symm_apply_apply u).symm)
 
-/-- `hf.tangentSpaceEquivTangentRange x hn` sends `u` to `mfderiv I J f x u` in the ambient
-tangent space. -/
+/-- {lean}`hf.tangentSpaceEquivTangentRange x hn` sends {lean}`u` to {lean}`mfderiv I J f x u` in
+the ambient tangent space. -/
 @[simp]
 theorem coe_tangentSpaceEquivTangentRange_apply (hf : IsImmersion I J n f) (x : M)
     (hn : n ≠ 0) (u : TangentSpace I x) :
     (hf.tangentSpaceEquivTangentRange x hn u : TangentSpace J (f x)) = mfderiv I J f x u :=
   LinearEquiv.ofInjective_apply (mfderiv I J f x).toLinearMap (h := hf.mfderiv_injective hn x) u
 
-/-- The inverse of `hf.tangentSpaceEquivTangentRange x hn` sends `⟨mfderiv I J f x u, _⟩` back
-to `u`. -/
+/-- The inverse of {lean}`hf.tangentSpaceEquivTangentRange x hn` sends the pair of
+{lean}`mfderiv I J f x u` and its membership proof back to {lean}`u`. -/
 @[simp]
 theorem tangentSpaceEquivTangentRange_symm_mfderiv (hf : IsImmersion I J n f) (x : M)
     (hn : n ≠ 0) (u : TangentSpace I x) :
     (hf.tangentSpaceEquivTangentRange x hn).symm ⟨mfderiv I J f x u, ⟨u, rfl⟩⟩ = u :=
   (hf.tangentSpaceEquivTangentRange x hn).symm_apply_apply u
 
-/-- The normal space of an immersion at `x`: ambient tangent vectors modulo the image of the
-differential at `x`. -/
+/-- The normal space of an immersion at {lean}`x`: ambient tangent vectors modulo the image of the
+differential at {lean}`x`. -/
 @[expose]
 noncomputable def NormalSpace (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0) : Type _ :=
   TangentSpace J (f x) ⧸ hf.tangentRange x hn
@@ -183,9 +188,9 @@ theorem normalClass_surjective (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0)
     Function.Surjective (hf.normalClass x hn) :=
   (hf.tangentRange x hn).mkQ_surjective
 
-/-- The differential of an immersion and the normal projection are exact at `T_{f x} N`. Together
-with `mfderiv_injective` and `normalClass_surjective` they give the short exact sequence
-`0 → T_x M → T_{f x} N → N_x → 0`. -/
+/-- The differential of an immersion and the normal projection are exact at $`T_{f x} N`. Together
+with {name}`mfderiv_injective` and {name}`normalClass_surjective` they give the short exact sequence
+$`0 \to T_x M \to T_{f x} N \to N_x \to 0`. -/
 theorem exact_mfderiv_normalClass (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0) :
     Function.Exact (mfderiv I J f x).toLinearMap (hf.normalClass x hn) := by
   rw [LinearMap.exact_iff, normalClass_ker, tangentRange_def]
@@ -227,7 +232,7 @@ theorem isOpenQuotientMap_normalClassL (hf : IsImmersion I J n f) (x : M) (hn : 
     IsOpenQuotientMap (hf.normalClassL x hn) :=
   (hf.tangentRange x hn).isOpenQuotientMap_mkQL
 
-/-- The continuous normal-class map has `normalClass` as its underlying linear map. -/
+/-- The continuous normal-class map has {name}`normalClass` as its underlying linear map. -/
 @[simp]
 theorem normalClassL_toLinearMap (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0) :
     (hf.normalClassL x hn).toLinearMap = hf.normalClass x hn := by
@@ -368,7 +373,9 @@ theorem finrank_normalSpace (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0)
   have h := hf.finrank_normalSpace_add_finrank x hn
   omega
 
-/-- In codimension one (`finrank 𝕜 E + 1 = finrank 𝕜 F`), every normal fibre has `𝕜`-rank `1`. -/
+/-- In codimension one
+($`\operatorname{finrank}(\mathbb{k}, E) + 1 = \operatorname{finrank}(\mathbb{k}, F)`), every normal
+fibre has {lean}`𝕜`-rank $`1`. -/
 theorem finrank_normalSpace_eq_one (hf : IsImmersion I J n f) (hn : n ≠ 0)
     (hcodim : Module.finrank 𝕜 E + 1 = Module.finrank 𝕜 F) (x : M) :
     Module.finrank 𝕜 (hf.NormalSpace x hn) = 1 := by
@@ -421,7 +428,7 @@ variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F] {V : Type*} [AddCommGro
 
 /-- A continuous linear map out of the ambient tangent space whose kernel is exactly the tangent
 range, into a space of the dimension of the normal space, descends to a continuous linear
-equivalence from the normal space: the normal class `[v]` corresponds to `g v`. -/
+equivalence from the normal space: the normal class $`[v]` corresponds to $`g(v)`. -/
 noncomputable def normalSpaceEquivOfKer (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0)
     (g : TangentSpace J (f x) →L[𝕜] V) (hg : ∀ v, g v = 0 ↔ v ∈ hf.tangentRange x hn)
     (hdim : Module.finrank 𝕜 (hf.NormalSpace x hn) = Module.finrank 𝕜 V) :
@@ -434,7 +441,7 @@ noncomputable def normalSpaceEquivOfKer (hf : IsImmersion I J n f) (x : M) (hn :
     exact (hf.normalClass_eq_zero_iff x hn v).2 hw
   (φ.toLinearMap.linearEquivOfInjective hinj hdim).toContinuousLinearEquiv
 
-/-- The normal class `[v]` corresponds to `g v`. -/
+/-- The normal class $`[v]` corresponds to {lean}`g v`. -/
 @[simp]
 theorem normalSpaceEquivOfKer_normalClass (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0)
     (g : TangentSpace J (f x) →L[𝕜] V) (hg : ∀ v, g v = 0 ↔ v ∈ hf.tangentRange x hn)
@@ -444,7 +451,7 @@ theorem normalSpaceEquivOfKer_normalClass (hf : IsImmersion I J n f) (x : M) (hn
   rw [normalSpaceEquivOfKer, LinearEquiv.coe_toContinuousLinearEquiv',
     LinearMap.linearEquivOfInjective_apply, ContinuousLinearMap.coe_coe, normalLiftL_normalClass]
 
-/-- The value `g v` corresponds to the normal class `[v]`. -/
+/-- The value {lean}`g v` corresponds to the normal class $`[v]`. -/
 @[simp]
 theorem normalSpaceEquivOfKer_symm_apply (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0)
     (g : TangentSpace J (f x) →L[𝕜] V) (hg : ∀ v, g v = 0 ↔ v ∈ hf.tangentRange x hn)

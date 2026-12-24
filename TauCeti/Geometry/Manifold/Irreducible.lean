@@ -7,25 +7,30 @@ module
 
 public import Mathlib.Topology.Category.TopCat.Sphere
 public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible manifold predicate
 
 This file packages the tame sphere-bounds-a-ball condition used as the irreducibility
-hypothesis for Haken 3-manifolds. The disk and its boundary are Mathlib's standard `𝔻 3`
-and `𝕊 2` objects, so the predicate quantifies over closed locally flat embedded spheres
+hypothesis for Haken 3-manifolds. The disk and its boundary are Mathlib's standard $`\mathbb{D} 3`
+and $`\mathbb{S} 2` objects, so the predicate quantifies over closed locally flat embedded spheres
 and embedded balls extending them.
 
 ## Main definitions
 
-* `TauCeti.IsSphereBoundsBall`: every closed locally flat embedded 2-sphere bounds an embedded
-  3-ball.
+* {forward}`TauCeti.IsSphereBoundsBall`: every closed locally flat embedded 2-sphere bounds an
+  embedded 3-ball.
 
 ## Main results
 
-* `TauCeti.isSphereBoundsBall_iff`: the defining characterization of `IsSphereBoundsBall`.
-* `Homeomorph.isSphereBoundsBall` and `Homeomorph.isSphereBoundsBall_iff`: homeomorphism
-  invariance of `IsSphereBoundsBall`, across arbitrary universes.
+* {forward}`TauCeti.isSphereBoundsBall_iff`: the defining characterization of
+  {forward (full := TauCeti.IsSphereBoundsBall)}`IsSphereBoundsBall`.
+* {forward}`Homeomorph.isSphereBoundsBall` and {forward}`Homeomorph.isSphereBoundsBall_iff`:
+  homeomorphism invariance of {forward (full := TauCeti.IsSphereBoundsBall)}`IsSphereBoundsBall`,
+  across arbitrary universes.
 -/
 
 public section
@@ -40,14 +45,15 @@ universe u
 
 /-- A space satisfies the sphere-bounds-a-ball condition when every closed locally flat embedded
 2-sphere extends across an embedded 3-ball. The disk and its boundary are Mathlib's standard
-`𝔻 3` and `𝕊 2` objects, so this is the usual tame condition used in irreducible 3-manifolds. -/
+{lean}`𝔻 3` and {lean}`𝕊 2` objects, so this is the usual tame condition used in irreducible
+3-manifolds. -/
 def IsSphereBoundsBall (M : Type u) [TopologicalSpace M] : Prop :=
   ∀ f : C((TopCat.sphere 2 : TopCat.{u}), M), IsClosedEmbedding f →
     IsLocallyFlat (EuclideanSpace ℝ (Fin 2)) ℝ f →
     ∃ g : C((TopCat.disk 3 : TopCat.{u}), M), IsClosedEmbedding g ∧
       g.comp (TopCat.diskBoundaryInclusion 3).hom = f
 
-/-- The sphere-bounds-a-ball condition defining `IsSphereBoundsBall`. -/
+/-- The sphere-bounds-a-ball condition defining {name}`IsSphereBoundsBall`. -/
 @[simp]
 theorem isSphereBoundsBall_iff (M : Type u) [TopologicalSpace M] :
     IsSphereBoundsBall M ↔
@@ -63,7 +69,7 @@ namespace Homeomorph
 
 universe u v
 
-/-- A homeomorphism transports `TauCeti.IsSphereBoundsBall` from its source to its target,
+/-- A homeomorphism transports {name}`TauCeti.IsSphereBoundsBall` from its source to its target,
 including across different universes. -/
 theorem isSphereBoundsBall {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
     (e : M ≃ₜ N) (h : TauCeti.IsSphereBoundsBall M) : TauCeti.IsSphereBoundsBall N := by
@@ -95,7 +101,8 @@ theorem isSphereBoundsBall {M : Type u} {N : Type v} [TopologicalSpace M] [Topol
     Homeomorph.apply_symm_apply]
   exact congrArg f (eS.apply_symm_apply s)
 
-/-- `TauCeti.IsSphereBoundsBall` is invariant under homeomorphism, including across universes. -/
+/-- {name}`TauCeti.IsSphereBoundsBall` is invariant under homeomorphism, including across universes.
+-/
 theorem isSphereBoundsBall_iff {M : Type u} {N : Type v} [TopologicalSpace M] [TopologicalSpace N]
     (e : M ≃ₜ N) : TauCeti.IsSphereBoundsBall M ↔ TauCeti.IsSphereBoundsBall N :=
   ⟨e.isSphereBoundsBall, e.symm.isSphereBoundsBall⟩

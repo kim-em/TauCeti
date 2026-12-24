@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Geometry.Manifold.MFDeriv.NormedSpace
 public import TauCeti.Geometry.Manifold.Immersion.NormalSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivatives of functions vanishing along an immersion
 
-If a function `ν : N → F'` into a normed space vanishes along an immersion `f : M → N` near `x`,
-its derivative at `f x` vanishes on the tangent range of `f`, so it takes the same value on two
-ambient tangent vectors with the same normal class
-(`Manifold.IsImmersion.mvfderiv_eq_of_normalClass_eq`). This is the elimination rule matching
-`Manifold.IsImmersion.normalClass_eq_iff`.
+If a function $`\nu : N \to F'` into a normed space vanishes along an immersion $`f : M \to N` near
+$`x`, its derivative at $`f(x)` vanishes on the tangent range of $`f`, so it takes the same value on
+two ambient tangent vectors with the same normal class
+({forward}`Manifold.IsImmersion.mvfderiv_eq_of_normalClass_eq`). This is the elimination rule
+matching {name}`Manifold.IsImmersion.normalClass_eq_iff`.
 -/
 
 public section
@@ -34,9 +37,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω} {f : M → N} {F' : Type*} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- **A function vanishing along an immersion differentiates through normal classes.** If `ν`
-vanishes along an immersion `f` near `x`, its derivative at `f x` takes the same value on
-tangent vectors with the same normal class. -/
+/-- *A function vanishing along an immersion differentiates through normal classes.* If {lean}`ν`
+vanishes along an immersion {lean}`f` near {lean}`x`, its derivative at {lean}`f x` takes the same
+value on tangent vectors with the same normal class. -/
 theorem mvfderiv_eq_of_normalClass_eq (hf : IsImmersion I J n f) (x : M) (hn : n ≠ 0)
     {ν : N → F'} (hν : MDifferentiableAt J 𝓘(𝕜, F') ν (f x)) (hν₀ : ∀ᶠ a in 𝓝 x, ν (f a) = 0)
     {w w' : TangentSpace J (f x)} (h : hf.normalClass x hn w = hf.normalClass x hn w') :

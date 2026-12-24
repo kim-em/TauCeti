@@ -13,98 +13,108 @@ public import TauCeti.Geometry.Manifold.VectorBundle.Tangent.EulerClass
 public import TauCeti.Geometry.Manifold.VectorField.MappingTorus
 public import TauCeti.Topology.VectorBundle.Orientation.FiberwiseEquiv
 public import TauCeti.Topology.VectorBundle.Orientation.Transverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler class of the vertical bundle of a mapping torus
 
-Let `φ` be a diffeomorphism of a smooth manifold `M` preserving an orientation `o` of `M`, and let
-`Y_φ` be its smooth mapping torus, with projection `p : Y_φ → ℝ / ℤ` and suspension vector field
-`T = ∂_t`. The vertical tangent spaces `V = ker dp` form a vector bundle over `Y_φ`, the tangent
-bundle of the fibres of `p` (`TauCeti.SmoothMappingTorus.isContMDiffDistribution_ker_mfderiv_proj`).
+Let $`\varphi` be a diffeomorphism of a smooth manifold $`M` preserving an orientation $`o` of $`M`,
+and let $`Y_{\varphi}` be its smooth mapping torus, with projection
+$`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}` and suspension vector field $`T = \partial_t`. The
+vertical tangent spaces $`V = \ker dp` form a vector bundle over $`Y_{\varphi}`, the tangent bundle
+of the fibres of $`p` ({name}`TauCeti.SmoothMappingTorus.isContMDiffDistribution_ker_mfderiv_proj`).
 This file orients it, computes its Euler number on a fibre, and shows that its Euler class is
 natural under maps of mapping tori induced by orientation-preserving families.
 
-**The orientation.** The mapping torus is oriented by `dt` followed by `o`
-(`TauCeti.SmoothMappingTorus.orientation`), and `T` is transverse to `V`. So `V` is oriented by
-declaring a basis `v₁, …, vₘ` of `V_y` positive exactly when `T y, v₁, …, vₘ` is a positive basis
-of `T_y Y_φ` (`TauCeti.SmoothMappingTorus.verticalOrientation`). The differential of each fibre
-inclusion `ι_t : x ↦ [t, x]` carries `o` to this orientation
-(`TauCeti.SmoothMappingTorus.verticalOrientation_mk`), because the quotient map
-`(t, x) ↦ [t, x]` carries the product orientation of `ℝ × M` to that of `Y_φ`, and sends `∂_t` to
-`T` and the tangent spaces of `{t} × M` onto `V`.
+*The orientation.* The mapping torus is oriented by $`dt` followed by $`o`
+({name}`TauCeti.SmoothMappingTorus.orientation`), and $`T` is transverse to $`V`. So $`V` is
+oriented by declaring a basis $`v_1, \ldots, v_m` of $`V_y` positive exactly when
+$`T y, v_1, \ldots, v_m` is a positive basis of $`T_y Y_{\varphi}`
+({forward}`TauCeti.SmoothMappingTorus.verticalOrientation`). The differential of each fibre
+inclusion $`\iota_t : x \mapsto [t, x]` carries $`o` to this orientation
+({forward}`TauCeti.SmoothMappingTorus.verticalOrientation_mk`), because the quotient map
+$`(t, x) \mapsto [t, x]` carries the product orientation of $`\mathbb{R} \times M` to that of
+$`Y_{\varphi}`, and sends $`\partial_t` to $`T` and the tangent spaces of $`\{t\} \times M` onto
+$`V`.
 
-**The Euler class.** Consequently the pull-back of the vertical bundle along `ι_t` is the tangent
-bundle of `M` with its orientation `o`, and the Euler class of `V` pulls back to the Euler class of
-`TM` (`TauCeti.SmoothMappingTorus.singularCohomologyMap_mk_eulerClass_verticalOrientation`). For
-`M` compact, boundaryless and of positive dimension, evaluating on the fundamental class of `M` and
-using `e(TM)[M] = χ(M)` gives
+*The Euler class.* Consequently the pull-back of the vertical bundle along $`\iota_t` is the tangent
+bundle of $`M` with its orientation $`o`, and the Euler class of $`V` pulls back to the Euler class
+of $`TM`
+({forward}`TauCeti.SmoothMappingTorus.singularCohomologyMap_mk_eulerClass_verticalOrientation`). For
+$`M` compact, boundaryless and of positive dimension, evaluating on the fundamental class of $`M`
+and using $`e(TM)[M] = \chi(M)` gives
 
-`⟨e(V), (ι_t)_*[M]⟩ = χ(M)`
+$`\langle e(V), (\iota_t)_*[M]\rangle = \chi(M)`
 
-(`TauCeti.SmoothMappingTorus.evalFundamentalClass_mk_eulerClass_verticalOrientation`).
+({forward}`TauCeti.SmoothMappingTorus.evalFundamentalClass_mk_eulerClass_verticalOrientation`).
 
-For a closed oriented surface `F` of genus `g` this is `⟨e(V), [F]⟩ = 2 - 2g`. For an almost
-complex structure on the symplectic suspension `(ℝ / ℤ) × Y_φ` preserving `V` and sending `∂_s` to
-`T`, the anticanonical line is `V` with its complex orientation, so the canonical class is `-e(V)`
-pulled back from `Y_φ`, which pairs to `2g - 2` with the fibre class. When `b₁(Y_φ) = 1`, so that
-`H²(Y_φ)` is `ℤ` modulo torsion, detected on the fibre class, this evaluation determines `e(V)`,
-and hence the canonical class, modulo torsion. That identification of the canonical class is not
-made here.
+For a closed oriented surface $`F` of genus $`g` this is $`\langle e(V), [F]\rangle = 2 - 2g`. For
+an almost complex structure on the symplectic suspension
+$`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` preserving $`V` and sending $`\partial_s` to $`T`,
+the anticanonical line is $`V` with its complex orientation, so the canonical class is $`-e(V)`
+pulled back from $`Y_{\varphi}`, which pairs to $`2g - 2` with the fibre class. When
+$`b_1(Y_{\varphi}) = 1`, so that $`H^2(Y_{\varphi})` is $`\mathbb{Z}` modulo torsion, detected on
+the fibre class, this evaluation determines $`e(V)`, and hence the canonical class, modulo torsion.
+That identification of the canonical class is not made here.
 
-**Naturality.** Let `ψ` be a diffeomorphism of a second manifold `N` preserving an orientation
-`o'`, and let `g t : M → N` be a family with `ψ ∘ g (t + 1) = g t ∘ φ`, jointly `C¹` in `(t, x)`,
-each member preserving orientation from `o` to `o'`. The induced map
-`G = TauCeti.SmoothMappingTorus.mapFamily φ ψ g h : Y_φ → Y_ψ`, `[t, x] ↦ [t, g t x]`, lies over
-the circle, so its differential carries vertical vectors to vertical vectors
-(`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_apply_mem_ker_mfderiv_proj`). On the vertical
-tangent space at `[t, x]` it is the differential of `g t` read through the fibre inclusions,
-`dG (dι_t v) = dι_t (d(g t) v)` (`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_mfderiv_mk`). So
-these restrictions are linear isomorphisms
-(`TauCeti.SmoothMappingTorus.bijective_verticalMfderivMapFamily`) carrying the vertical
-orientation of `Y_φ` to that of `Y_ψ`
-(`TauCeti.SmoothMappingTorus.map_verticalOrientation_verticalMfderivMapFamily`). By the
+*Naturality.* Let $`\psi` be a diffeomorphism of a second manifold $`N` preserving an orientation
+$`o'`, and let $`g t : M \to N` be a family with $`\psi \circ g (t + 1) = g t \circ \varphi`,
+jointly $`C^1` in $`(t, x)`, each member preserving orientation from $`o` to $`o'`. The induced map
+$`G : Y_{\varphi} \to Y_{\psi}` ({name}`TauCeti.SmoothMappingTorus.mapFamily`),
+$`[t, x] \mapsto [t, g t x]`, lies over the circle, so its differential carries vertical vectors
+to vertical vectors
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_apply_mem_ker_mfderiv_proj`). On the
+vertical tangent space at $`[t, x]` it is the differential of $`g t` read through the fibre
+inclusions, $`dG(d\iota_t v) = d\iota_t(d(g t) v)`
+({forward}`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_mfderiv_mk`). So these restrictions are
+linear isomorphisms ({forward}`TauCeti.SmoothMappingTorus.bijective_verticalMfderivMapFamily`)
+carrying the vertical orientation of $`Y_{\varphi}` to that of $`Y_{\psi}`
+({forward}`TauCeti.SmoothMappingTorus.map_verticalOrientation_verticalMfderivMapFamily`). By the
 naturality of the Euler class of an oriented distribution under such maps
-(`TauCeti.IsContMDiffDistribution.eulerClass_eq_singularCohomologyMap_of_mfderiv`), `G` pulls the
-Euler class of `V_ψ` back to the Euler class of `V_φ`, with integral coefficients and every torsion
-class kept
-(`TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`).
-This applies to the conjugacies `TauCeti.SmoothMappingTorus.congr` and to the diffeomorphism
-`TauCeti.SmoothMappingTorus.congrDiffeotopy` induced by a diffeotopy `Φ` with `ψ ∘ Φ₁ = φ`
-(`TauCeti.SmoothMappingTorus.`
-`eulerClass_verticalOrientation_eq_singularCohomologyMap_congrDiffeotopy`): a perturbation of the
-monodromy within its isotopy class keeps the vertical Euler class.
+({name}`TauCeti.IsContMDiffDistribution.eulerClass_eq_singularCohomologyMap_of_mfderiv`), $`G` pulls
+the Euler class of $`V_{\psi}` back to the Euler class of $`V_{\varphi}`, with integral coefficients
+and every torsion class kept
+({forward}`TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`).
+This applies to the conjugacies {name}`TauCeti.SmoothMappingTorus.congr` and to the diffeomorphism
+{name}`TauCeti.SmoothMappingTorus.congrDiffeotopy` induced by a diffeotopy $`\Phi` with
+$`\psi \circ \Phi_1 = \varphi` ({name}`TauCeti.SmoothMappingTorus`
+{forward (full := TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_congrDiffeotopy)}`eulerClass_verticalOrientation_eq_singularCohomologyMap_congrDiffeotopy`):
+a perturbation of the monodromy within its isotopy class keeps the vertical Euler class.
 
 ## Main definitions
 
-* `TauCeti.SmoothMappingTorus.verticalOrientation φ o hφ`: the orientation of the vertical bundle
-  of `Y_φ` induced by `o` and the suspension vector field.
-* `TauCeti.SmoothMappingTorus.verticalMfderivMapFamily h hg z`: the differential at `z` of the
-  map `[t, x] ↦ [t, g t x]` induced by a family, restricted to the vertical tangent spaces.
+* {forward}`TauCeti.SmoothMappingTorus.verticalOrientation` φ o hφ: the orientation of the vertical
+  bundle of $`Y_{\varphi}` induced by $`o` and the suspension vector field.
+* {forward}`TauCeti.SmoothMappingTorus.verticalMfderivMapFamily` h hg z: the differential at $`z` of
+  the map $`[t, x] \mapsto [t, g t x]` induced by a family, restricted to the vertical tangent
+  spaces.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.verticalOrientation_apply`: on each vertical tangent space it is the
-  orientation induced by the orientation of `Y_φ` and the transverse vector `T`.
-* `TauCeti.SmoothMappingTorus.verticalOrientation_mk`: the differential of every fibre
-  inclusion carries `o` to the vertical orientation.
-* `TauCeti.SmoothMappingTorus.singularCohomologyMap_mk_eulerClass_verticalOrientation`: the Euler
-  class of the vertical bundle restricts to the Euler class of `TM` on every fibre.
-* `TauCeti.SmoothMappingTorus.evalFundamentalClass_mk_eulerClass_verticalOrientation`: the Euler
-  number of the vertical bundle on a fibre is the Euler characteristic of `M`.
-* `TauCeti.SmoothMappingTorus.map_verticalOrientation_verticalMfderivMapFamily`: the vertical
-  differentials of a map induced by an orientation-preserving family preserve the vertical
+* {forward}`TauCeti.SmoothMappingTorus.verticalOrientation_apply`: on each vertical tangent space it
+  is the orientation induced by the orientation of $`Y_{\varphi}` and the transverse vector $`T`.
+* {forward}`TauCeti.SmoothMappingTorus.verticalOrientation_mk`: the differential of every fibre
+  inclusion carries $`o` to the vertical orientation.
+* {forward}`TauCeti.SmoothMappingTorus.singularCohomologyMap_mk_eulerClass_verticalOrientation`: the
+  Euler class of the vertical bundle restricts to the Euler class of $`TM` on every fibre.
+* {forward}`TauCeti.SmoothMappingTorus.evalFundamentalClass_mk_eulerClass_verticalOrientation`: the
+  Euler number of the vertical bundle on a fibre is the Euler characteristic of $`M`.
+* {forward}`TauCeti.SmoothMappingTorus.map_verticalOrientation_verticalMfderivMapFamily`: the
+  vertical differentials of a map induced by an orientation-preserving family preserve the vertical
   orientations.
-* `TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`,
-  `TauCeti.SmoothMappingTorus.`
-  `eulerClass_verticalOrientation_eq_singularCohomologyMap_congrDiffeotopy`: such a map, for
-  instance the diffeomorphism induced by a diffeotopy, pulls the vertical Euler class back to the
-  vertical Euler class.
+* {forward}`TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily`,
+  {name}`TauCeti.SmoothMappingTorus`
+  {forward (full := TauCeti.SmoothMappingTorus.eulerClass_verticalOrientation_eq_singularCohomologyMap_congrDiffeotopy)}`eulerClass_verticalOrientation_eq_singularCohomologyMap_congrDiffeotopy`:
+  such a map, for instance the diffeomorphism induced by a diffeotopy, pulls the vertical Euler
+  class back to the vertical Euler class.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Proposition
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Proposition
   15.21 (the orientation of a hypersurface induced by a transverse vector field).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton (1974), §9 (naturality of the Euler class) and Corollary 11.12.
 -/
 
@@ -131,12 +141,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 variable (hφ : ∀ x, IsOrientationPreservingAt o o φ x)
 include hφ
 
-/-- **The orientation of the vertical bundle of a mapping torus.** For a diffeomorphism `φ`
-preserving an orientation `o` of `M`, the vertical bundle `V = ker dp` of the mapping torus `Y_φ` is
-oriented by declaring a basis `v₁, …, vₘ` of `V_y` positive exactly when `T y, v₁, …, vₘ` is a
-positive basis of `T_y Y_φ`, for the orientation of `Y_φ` by `dt` followed by `o` and the
-suspension vector field `T`. On each fibre it is the orientation `o`
-(`TauCeti.SmoothMappingTorus.verticalOrientation_mk`). -/
+/-- *The orientation of the vertical bundle of a mapping torus.* For a diffeomorphism {lean}`φ`
+preserving an orientation {lean}`o` of {lean}`M`, the vertical bundle $`V = \ker dp` of the mapping
+torus $`Y_{\varphi}` is oriented by declaring a basis $`v_1, \ldots, v_m` of $`V_y` positive exactly
+when $`T y, v_1, \ldots, v_m` is a positive basis of $`T_y Y_{\varphi}`, for the orientation of
+$`Y_{\varphi}` by $`dt` followed by {lean}`o` and the suspension vector field $`T`. On each fibre it
+is the orientation {lean}`o` ({forward}`TauCeti.SmoothMappingTorus.verticalOrientation_mk`). -/
 def verticalOrientation :
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
     haveI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).vectorBundle
@@ -153,8 +163,9 @@ def verticalOrientation :
     (timeVectorField_notMem_ker_mfderiv_proj φ)
 
 /-- On each vertical tangent space, the vertical orientation is the orientation induced by the
-orientation of the mapping torus and the transverse vector `T y`: a basis `v₁, …, vₘ` of `V_y` is
-positive exactly when `T y, v₁, …, vₘ` is a positive basis of `T_y Y_φ`. -/
+orientation of the mapping torus and the transverse vector $`T y`: a basis $`v_1, \ldots, v_m` of
+$`V_y` is positive exactly when $`T y, v_1, \ldots, v_m` is a positive basis of $`T_y Y_{\varphi}`.
+-/
 theorem verticalOrientation_apply (y : SmoothMappingTorus φ)
     (hy : finrank ℝ (TangentSpace (𝓘(ℝ).prod I) y) = m + 1)
     (hV : finrank ℝ (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker = m) :
@@ -168,10 +179,10 @@ theorem verticalOrientation_apply (y : SmoothMappingTorus φ)
   rw [verticalOrientation, VectorBundleOrientation.transverse_apply _ _ _ _ _ _ y hy hV,
     toVectorBundleOrientation_apply]
 
-/-- **The fibre inclusions carry `o` to the vertical orientation.** The differential of the
-inclusion `x ↦ [t, x]` of `M` as a fibre of the mapping torus, a linear isomorphism of `T_x M`
-onto the vertical tangent space at `[t, x]`, carries the orientation `o` of `M` to the vertical
-orientation. -/
+/-- *The fibre inclusions carry {lean}`o` to the vertical orientation.* The differential of the
+inclusion $`x \mapsto [t, x]` of {lean}`M` as a fibre of the mapping torus, a linear isomorphism of
+$`T_x M` onto the vertical tangent space at $`[t, x]`, carries the orientation {lean}`o` of
+{lean}`M` to the vertical orientation. -/
 theorem verticalOrientation_mk (t : ℝ) (x : M) :
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
     haveI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).vectorBundle
@@ -226,10 +237,11 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 
 include hφ
 
-/-- **The Euler class of the vertical bundle restricts to that of `TM`.** For a diffeomorphism `φ`
-preserving an orientation `o` of a manifold `M` of dimension `n + 1`, the Euler class of the
-vertical bundle of the mapping torus, with its vertical orientation, pulls back along each fibre
-inclusion `x ↦ [t, x]` to the Euler class of the tangent bundle of `M` oriented by `o`. -/
+/-- *The Euler class of the vertical bundle restricts to that of $`TM`.* For a diffeomorphism
+{lean}`φ` preserving an orientation {lean}`o` of a manifold {lean}`M` of dimension $`n + 1`, the
+Euler class of the vertical bundle of the mapping torus, with its vertical orientation, pulls back
+along each fibre inclusion $`x \mapsto [t, x]` to the Euler class of the tangent bundle of {lean}`M`
+oriented by {lean}`o`. -/
 theorem singularCohomologyMap_mk_eulerClass_verticalOrientation (t : ℝ) :
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
     haveI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).vectorBundle
@@ -259,11 +271,12 @@ variable {X M : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDi
 
 include hφ
 
-/-- **The Euler number of the vertical bundle on a fibre.** For a diffeomorphism `φ` preserving an
-orientation `o` of a compact boundaryless manifold `M` of dimension `n + 1`, the Euler class of the
-vertical bundle of the mapping torus, with its vertical orientation, evaluates on the image
-`(ι_t)_*[M]` of the fundamental class of `M` under a fibre inclusion `ι_t : x ↦ [t, x]` to the
-Euler characteristic of `M`. For a closed oriented surface of genus `g` this is `2 - 2g`. -/
+/-- *The Euler number of the vertical bundle on a fibre.* For a diffeomorphism {lean}`φ` preserving
+an orientation {lean}`o` of a compact boundaryless manifold {lean}`M` of dimension $`n + 1`, the
+Euler class of the vertical bundle of the mapping torus, with its vertical orientation, evaluates on
+the image $`(\iota_t)_*[M]` of the fundamental class of {lean}`M` under a fibre inclusion
+$`\iota_t : x \mapsto [t, x]` to the Euler characteristic of {lean}`M`. For a closed oriented
+surface of genus $`g` this is $`2 - 2g`. -/
 theorem evalFundamentalClass_mk_eulerClass_verticalOrientation [CompactSpace M] (t : ℝ) :
     haveI := FiniteCWType.of_isManifold (I := 𝓘(ℝ, X)) M
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
@@ -295,10 +308,10 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 include hg
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- **The differential of a map of mapping tori over the circle is vertical on vertical vectors.**
-The map `[t, x] ↦ [t, g t x]` induced by a jointly `C¹` family lies over the circle, so its
-differential carries the vertical tangent space `ker dp` of `Y_φ` at `z` into that of `Y_ψ` at the
-image of `z`. -/
+/-- *The differential of a map of mapping tori over the circle is vertical on vertical vectors.* The
+map $`[t, x] \mapsto [t, g t x]` induced by a jointly $`C^1` family lies over the circle, so its
+differential carries the vertical tangent space $`\ker dp` of $`Y_{\varphi}` at {lean}`z` into that
+of $`Y_{\psi}` at the image of {lean}`z`. -/
 theorem mfderiv_mapFamily_apply_mem_ker_mfderiv_proj (z : SmoothMappingTorus φ)
     {v : TangentSpace (𝓘(ℝ).prod I) z}
     (hv : v ∈ (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) z).ker) :
@@ -314,9 +327,10 @@ theorem mfderiv_mapFamily_apply_mem_ker_mfderiv_proj (z : SmoothMappingTorus φ)
   exact hcomp.symm.trans (hproj.trans hv)
 
 omit [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] in
-/-- **The differential of a map of mapping tori on a fibre.** Since the map
-`G : [t, x] ↦ [t, g t x]` induced by a family satisfies `G ∘ ι_t = ι_t ∘ g t` for the fibre
-inclusions `ι_t : x ↦ [t, x]`, its differential sends `dι_t v` to `dι_t (d(g t) v)`. -/
+/-- *The differential of a map of mapping tori on a fibre.* Since the map
+$`G : [t, x] \mapsto [t, g t x]` induced by a family satisfies
+$`G \circ \iota_t = \iota_t \circ g t` for the fibre inclusions $`\iota_t : x \mapsto [t, x]`, its
+differential sends $`d\iota_t v` to $`d\iota_t(d(g t) v)`. -/
 theorem mfderiv_mapFamily_mfderiv_mk (t : ℝ) (x : M) (v : TangentSpace I x) :
     (mfderiv (𝓘(ℝ).prod I) (𝓘(ℝ).prod J) (mapFamily φ ψ g h) (mk φ t x)
         (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x v) : ℝ × E') =
@@ -338,10 +352,11 @@ theorem mfderiv_mapFamily_mfderiv_mk (t : ℝ) (x : M) (v : TangentSpace I x) :
   exact hcomp
 
 variable (h) in
-/-- **The vertical differential of a map of mapping tori.** The differential at `z` of the map
-`[t, x] ↦ [t, g t x]` induced by a jointly `C¹` family, restricted to the vertical tangent spaces:
-a linear map from the vertical tangent space of `Y_φ` at `z` to that of `Y_ψ` at the image of `z`
-(`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_apply_mem_ker_mfderiv_proj`). -/
+/-- *The vertical differential of a map of mapping tori.* The differential at {lean}`z` of the map
+$`[t, x] \mapsto [t, g t x]` induced by a jointly $`C^1` family, restricted to the vertical tangent
+spaces: a linear map from the vertical tangent space of $`Y_{\varphi}` at {lean}`z` to that of
+$`Y_{\psi}` at the image of {lean}`z`
+({name}`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_apply_mem_ker_mfderiv_proj`). -/
 noncomputable def verticalMfderivMapFamily (z : SmoothMappingTorus φ) :
     (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) z).ker →ₗ[ℝ]
       (mfderiv (𝓘(ℝ).prod J) 𝓘(ℝ) (proj ψ) (mapFamily φ ψ g h z)).ker :=
@@ -358,10 +373,10 @@ theorem coe_verticalMfderivMapFamily_apply (z : SmoothMappingTorus φ)
 
 variable {m : ℕ} {o : Manifold.Orientation I M (Fin m)} {o' : Manifold.Orientation J N (Fin m)}
 
-/-- **The vertical differential is a linear isomorphism** when every member of the family has an
+/-- *The vertical differential is a linear isomorphism* when every member of the family has an
 invertible differential, as an orientation-preserving map does: on the vertical tangent space at
-`[t, x]` it is `dι_t ∘ d(g t) ∘ dι_t⁻¹`
-(`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_mfderiv_mk`). -/
+$`[t, x]` it is $`d\iota_t \circ d(g t) \circ d\iota_t^{-1}`
+({name}`TauCeti.SmoothMappingTorus.mfderiv_mapFamily_mfderiv_mk`). -/
 theorem bijective_verticalMfderivMapFamily (hgo : ∀ t x, IsOrientationPreservingAt o o' (g t) x)
     (z : SmoothMappingTorus φ) : Bijective (verticalMfderivMapFamily h hg z) := by
   have hfin : finrank ℝ (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) z).ker =
@@ -384,10 +399,11 @@ theorem bijective_verticalMfderivMapFamily (hgo : ∀ t x, IsOrientationPreservi
     rw [h1, map_zero]
   exact ⟨hinj, (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hfin).1 hinj⟩
 
-/-- **The vertical differential preserves the vertical orientations.** If `φ`, `ψ` and every member
-`g t` of the family preserve the orientations `o` of `M` and `o'` of `N`, then the vertical
-differential of the induced map `[t, x] ↦ [t, g t x]` carries the vertical orientation of `Y_φ` at
-`z` to the vertical orientation of `Y_ψ` at the image of `z`. -/
+/-- *The vertical differential preserves the vertical orientations.* If {lean}`φ`, {lean}`ψ` and
+every member $`g t` of the family preserve the orientations {lean}`o` of {lean}`M` and {lean}`o'` of
+{lean}`N`, then the vertical differential of the induced map $`[t, x] \mapsto [t, g t x]` carries
+the vertical orientation of $`Y_{\varphi}` at {lean}`z` to the vertical orientation of $`Y_{\psi}`
+at the image of {lean}`z`. -/
 theorem map_verticalOrientation_verticalMfderivMapFamily
     (hφ : ∀ x, IsOrientationPreservingAt o o φ x) (hψ : ∀ y, IsOrientationPreservingAt o' o' ψ y)
     (hgo : ∀ t x, IsOrientationPreservingAt o o' (g t) x) (z : SmoothMappingTorus φ) :
@@ -429,12 +445,13 @@ theorem map_verticalOrientation_verticalMfderivMapFamily
   rw [verticalOrientation_mk hφ t x, verticalOrientation_mk hψ t (g t x), ← hDo,
     ← Orientation.map_trans, ← Orientation.map_trans, hL']
 
-/-- **Naturality of the vertical Euler class.** Let `φ` and `ψ` be diffeomorphisms preserving
-orientations `o` of `M` and `o'` of `N`, of dimension `n + 1`, and let `g t : M → N` be a family,
-jointly `C¹` in `(t, x)`, with `ψ ∘ g (t + 1) = g t ∘ φ` and every `g t` preserving orientation.
-Then the induced map `[t, x] ↦ [t, g t x]` of mapping tori pulls the Euler class of the vertical
-bundle of `Y_ψ` back to the Euler class of the vertical bundle of `Y_φ`, both with their vertical
-orientations. -/
+/-- *Naturality of the vertical Euler class.* Let {lean}`φ` and {lean}`ψ` be diffeomorphisms
+preserving orientations {lean}`o` of {lean}`M` and {lean}`o'` of {lean}`N`, of dimension $`n + 1`,
+and let $`g t : M \to N` be a family, jointly $`C^1` in $`(t, x)`, with
+$`\psi \circ g (t + 1) = g t \circ \varphi` and every $`g t` preserving orientation. Then the
+induced map $`[t, x] \mapsto [t, g t x]` of mapping tori pulls the Euler class of the vertical
+bundle of $`Y_{\psi}` back to the Euler class of the vertical bundle of $`Y_{\varphi}`, both with
+their vertical orientations. -/
 theorem eulerClass_verticalOrientation_eq_singularCohomologyMap_mapFamily {n : ℕ}
     {o : Manifold.Orientation I M (Fin (n + 1))} {o' : Manifold.Orientation J N (Fin (n + 1))}
     (hφ : ∀ x, IsOrientationPreservingAt o o φ x) (hψ : ∀ y, IsOrientationPreservingAt o' o' ψ y)
@@ -468,12 +485,13 @@ variable {E M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {φ ψ : M ≃ₘ⟮I, I⟯ M} {Φ : Diffeotopy I ∞ M} {n : ℕ}
   {o : Manifold.Orientation I M (Fin (n + 1))}
 
-/-- **Isotopic monodromies have the same vertical Euler class.** For a diffeotopy `Φ` of `M` with
-`ψ ∘ Φ₁ = φ`, where `φ` and `ψ` preserve an orientation `o` of `M`, the diffeomorphism
-`G : Y_φ ≃ Y_ψ`, `[t, x] ↦ [t, g t x]`, induced by `Φ`
-(`TauCeti.SmoothMappingTorus.congrDiffeotopy`) pulls the Euler class of the vertical bundle of
-`Y_ψ` back to the Euler class of the vertical bundle of `Y_φ`, both with their vertical
-orientations, in integral cohomology with every torsion class kept. -/
+/-- *Isotopic monodromies have the same vertical Euler class.* For a diffeotopy {lean}`Φ` of
+{lean}`M` with $`\psi \circ \Phi_1 = \varphi`, where {lean}`φ` and {lean}`ψ` preserve an orientation
+{lean}`o` of {lean}`M`, the diffeomorphism $`G : Y_{\varphi} \simeq Y_{\psi}`,
+$`[t, x] \mapsto [t, g t x]`, induced by {lean}`Φ`
+({name}`TauCeti.SmoothMappingTorus.congrDiffeotopy`) pulls the Euler class of the vertical bundle of
+$`Y_{\psi}` back to the Euler class of the vertical bundle of $`Y_{\varphi}`, both with their
+vertical orientations, in integral cohomology with every torsion class kept. -/
 theorem eulerClass_verticalOrientation_eq_singularCohomologyMap_congrDiffeotopy
     (hΦ : ψ * Φ.final = φ) (hφ : ∀ x, IsOrientationPreservingAt o o φ x)
     (hψ : ∀ x, IsOrientationPreservingAt o o ψ x) :

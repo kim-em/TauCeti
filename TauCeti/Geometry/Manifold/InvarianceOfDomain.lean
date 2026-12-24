@@ -9,45 +9,51 @@ public import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 public import TauCeti.Geometry.Manifold.ModelTransport.Boundaryless
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Geometry.Manifold.IsManifold.Interior.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological dimension and invariance of interior in manifolds
 
 Nonempty homeomorphic charted spaces have model vector spaces of equal dimension, even for
 models with boundary or corners. The argument compares an open interior chart with a chart in
-the target, using `Topology.IsOpenEmbedding.finrank_le_of_isEmbedding` in both directions.
+the target, using {name}`Topology.IsOpenEmbedding.finrank_le_of_isEmbedding` in both directions.
 
-Let `M` and `N` be topological spaces charted on boundaryless models with corners `I` and `J`,
-over finite-dimensional real normed spaces of the same dimension. A homeomorphism `e : A ≃ₜ B`
-between subsets `A ⊆ M` and `B ⊆ N` maps the points of `A` lying in the ambient interior of `A`
-exactly to the points of `B` lying in the ambient interior of `B`, and likewise for frontiers.
+Let $`M` and $`N` be topological spaces charted on boundaryless models with corners $`I` and $`J`,
+over finite-dimensional real normed spaces of the same dimension. A homeomorphism
+$`e \colon A \simeq_{t} B` between subsets $`A \subseteq M` and $`B \subseteq N` maps the points of
+$`A` lying in the ambient interior of $`A` exactly to the points of $`B` lying in the ambient
+interior of $`B`, and likewise for frontiers.
 
-This is invariance of domain (`Homeomorph.coe_apply_mem_interior_iff`, stated for spaces charted
-on the model vector spaces themselves), transported along the identity homeomorphisms
-`BoundarylessModel.homeomorph I M` and `BoundarylessModel.homeomorph J N` to copies of `M` and
-`N` charted on `E` and `F`. No smooth structure is involved.
+This is invariance of domain ({name}`Homeomorph.coe_apply_mem_interior_iff`, stated for spaces
+charted on the model vector spaces themselves), transported along the identity homeomorphisms
+{name (full := TauCeti.BoundarylessModel.homeomorph)}`BoundarylessModel.homeomorph` for
+$`I, M` and for $`J, N` to copies of $`M` and $`N` charted on $`E` and $`F`.
+No smooth structure is involved.
 
-For a subset `A` of a surface without boundary (charted on a boundaryless two-dimensional
-model), identified with the closed unit disc of `ℂ` by a mere homeomorphism `e`, the points of
-the ambient interior of `A` are those sent into the open unit disc, and the points of the ambient
-frontier of `A` those sent to the unit circle.
+For a subset $`A` of a surface without boundary (charted on a boundaryless two-dimensional model),
+identified with the closed unit disc of $`\mathbb{C}` by a mere homeomorphism $`e`, the points of
+the ambient interior of $`A` are those sent into the open unit disc, and the points of the ambient
+frontier of $`A` those sent to the unit circle.
 
 ## Main results
 
-* `Homeomorph.finrank_le_of_chartedSpace` and `Homeomorph.finrank_eq_of_chartedSpace`:
-  comparison and equality of model dimensions for homeomorphic nonempty charted spaces.
-* `Homeomorph.coe_apply_mem_interior_iff_of_boundaryless` and
-  `Homeomorph.coe_apply_mem_frontier_iff_of_boundaryless`: invariance of interior and frontier
-  points.
-* `Homeomorph.dist_apply_lt_iff_mem_interior` and
-  `Homeomorph.dist_apply_eq_iff_mem_frontier`: the case of a closed ball of nonzero radius.
-* `Homeomorph.norm_apply_lt_one_iff_mem_interior` and
-  `Homeomorph.norm_apply_eq_one_iff_mem_frontier`: the case of a topological closed disk in a
-  surface without boundary.
+* {forward}`Homeomorph.finrank_le_of_chartedSpace` and
+  {forward}`Homeomorph.finrank_eq_of_chartedSpace`: comparison and equality of model dimensions for
+  homeomorphic nonempty charted spaces.
+* {forward}`Homeomorph.coe_apply_mem_interior_iff_of_boundaryless` and
+  {forward}`Homeomorph.coe_apply_mem_frontier_iff_of_boundaryless`: invariance of interior and
+  frontier points.
+* {forward}`Homeomorph.dist_apply_lt_iff_mem_interior` and
+  {forward}`Homeomorph.dist_apply_eq_iff_mem_frontier`: the case of a closed ball of nonzero radius.
+* {forward}`Homeomorph.norm_apply_lt_one_iff_mem_interior` and
+  {forward}`Homeomorph.norm_apply_eq_one_iff_mem_frontier`: the case of a topological closed disk in
+  a surface without boundary.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Theorem 2B.3 (invariance of domain).
+* A. Hatcher, _Algebraic Topology_, Theorem 2B.3 (invariance of domain).
 -/
 
 public section
@@ -66,10 +72,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {A : Set M} {B : Set N}
 
 include I J in
-/-- **Invariance of interior points in boundaryless manifolds.** Let `A` and `B` be homeomorphic
-subsets of spaces charted on boundaryless models over finite-dimensional real normed spaces of
-the same dimension. Then a point of `A` lies in the interior of `A` exactly when its image lies
-in the interior of `B`. -/
+/-- *Invariance of interior points in boundaryless manifolds.* Let {lean}`A` and {lean}`B` be
+homeomorphic subsets of spaces charted on boundaryless models over finite-dimensional real normed
+spaces of the same dimension. Then a point of {lean}`A` lies in the interior of {lean}`A` exactly
+when its image lies in the interior of {lean}`B`. -/
 theorem coe_apply_mem_interior_iff_of_boundaryless (e : A ≃ₜ B) (hEF : finrank ℝ E = finrank ℝ F)
     (x : A) : (e x : N) ∈ interior B ↔ (x : M) ∈ interior A := by
   let a := BoundarylessModel.homeomorph I M
@@ -82,10 +88,10 @@ theorem coe_apply_mem_interior_iff_of_boundaryless (e : A ≃ₜ B) (hEF : finra
     a.injective.mem_set_image] at h
 
 include I J in
-/-- **Invariance of frontier points in boundaryless manifolds.** Let `A` and `B` be homeomorphic
-subsets of spaces charted on boundaryless models over finite-dimensional real normed spaces of
-the same dimension. Then a point of `A` lies in the frontier of `A` exactly when its image lies
-in the frontier of `B`. -/
+/-- *Invariance of frontier points in boundaryless manifolds.* Let {lean}`A` and {lean}`B` be
+homeomorphic subsets of spaces charted on boundaryless models over finite-dimensional real normed
+spaces of the same dimension. Then a point of {lean}`A` lies in the frontier of {lean}`A` exactly
+when its image lies in the frontier of {lean}`B`. -/
 theorem coe_apply_mem_frontier_iff_of_boundaryless (e : A ≃ₜ B) (hEF : finrank ℝ E = finrank ℝ F)
     (x : A) : (e x : N) ∈ frontier B ↔ (x : M) ∈ frontier A := by
   simp only [frontier, mem_sdiff, subset_closure (e x).property, subset_closure x.property,
@@ -114,9 +120,9 @@ theorem dist_apply_eq_iff_mem_frontier {c : F} {r : ℝ} (e : A ≃ₜ Metric.cl
 
 omit [FiniteDimensional ℝ E] in
 include I in
-/-- A subset `A` of a surface without boundary (charted on a boundaryless two-dimensional
-model), identified with the closed unit disc of `ℂ` by a homeomorphism `e`, has as ambient
-interior points exactly the points sent into the open unit disc. -/
+/-- A subset {lean}`A` of a surface without boundary (charted on a boundaryless two-dimensional
+model), identified with the closed unit disc of $`\mathbb{C}` by a homeomorphism {lean}`e`, has as
+ambient interior points exactly the points sent into the open unit disc. -/
 theorem norm_apply_lt_one_iff_mem_interior (e : A ≃ₜ Metric.closedBall (0 : ℂ) 1)
     (hE : finrank ℝ E = 2) (x : A) : ‖(e x : ℂ)‖ < 1 ↔ (x : M) ∈ interior A := by
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_eq_succ hE
@@ -125,9 +131,9 @@ theorem norm_apply_lt_one_iff_mem_interior (e : A ≃ₜ Metric.closedBall (0 : 
 
 omit [FiniteDimensional ℝ E] in
 include I in
-/-- A subset `A` of a surface without boundary (charted on a boundaryless two-dimensional
-model), identified with the closed unit disc of `ℂ` by a homeomorphism `e`, has as ambient
-frontier points exactly the points sent to the unit circle. -/
+/-- A subset {lean}`A` of a surface without boundary (charted on a boundaryless two-dimensional
+model), identified with the closed unit disc of $`\mathbb{C}` by a homeomorphism {lean}`e`, has as
+ambient frontier points exactly the points sent to the unit circle. -/
 theorem norm_apply_eq_one_iff_mem_frontier (e : A ≃ₜ Metric.closedBall (0 : ℂ) 1)
     (hE : finrank ℝ E = 2) (x : A) : ‖(e x : ℂ)‖ = 1 ↔ (x : M) ∈ frontier A := by
   have : FiniteDimensional ℝ E := Module.finite_of_finrank_eq_succ hE

@@ -9,78 +9,88 @@ public import TauCeti.Dynamics.CatMap
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.Flow
 public import TauCeti.Geometry.Manifold.Instances.MappingTorus.ClosedOrbit.TorsionLabel.Torus
 import TauCeti.LinearAlgebra.Matrix.CokernelIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering multiplicity and homology divisibility of closed suspension orbits
 
-Let `φ` be a diffeomorphism of a manifold `M` and `Y_φ` its smooth mapping torus. A point `x` of
-period `d` under `φ` gives a closed orbit `γ` of the suspension flow, of period `d`
-(`TauCeti.SmoothMappingTorus.flowClosedOrbit`). In the suspension coordinates its real period is
-the integer `d`, which is also the number of times it winds around the base circle `ℝ / ℤ`
-(`TauCeti.SmoothMappingTorus.intTimePeriodHom_closedOrbitHomologyClass`), and its covering
-multiplicity is `d / m`, where `m` is the least period of `x`
-(`TauCeti.SmoothMappingTorus.multiplicity_flowClosedOrbit`). This file compares the multiplicity
-with a further invariant, the divisibility of the integral class `[γ] ∈ H₁(Y_φ; ℤ)`
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass`): the integers `k` for which `[γ] = k • c`
-for some class `c`.
+Let $`\varphi` be a diffeomorphism of a manifold $`M` and $`Y_{\varphi}` its smooth mapping torus. A
+point $`x` of period $`d` under $`\varphi` gives a closed orbit $`\gamma` of the suspension flow, of
+period $`d` ({name}`TauCeti.SmoothMappingTorus.flowClosedOrbit`). In the suspension coordinates its
+real period is the integer $`d`, which is also the number of times it winds around the base circle
+$`\mathbb{R} / \mathbb{Z}`
+({name}`TauCeti.SmoothMappingTorus.intTimePeriodHom_closedOrbitHomologyClass`), and its covering
+multiplicity is $`d / m`, where $`m` is the least period of $`x`
+({name}`TauCeti.SmoothMappingTorus.multiplicity_flowClosedOrbit`). This file compares the
+multiplicity with a further invariant, the divisibility of the integral class
+$`[\gamma] \in H_1(Y_{\varphi}; \mathbb{Z})`
+({name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass`): the integers $`k` for which
+$`[\gamma] = k \cdot c` for some class $`c`.
 
-* **Multiplicity divides the class.** The class of `γ` is its multiplicity times the class of the
-  underlying primitive closed orbit, the closed orbit through `x` of period `m`
-  (`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_multiplicity_nsmul`), and the same holds
-  for the classes of the orbit tori `(ℝ / ℤ) × γ` in `(ℝ / ℤ) × Y_φ`
-  (`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_eq_multiplicity_nsmul`). These tori have
-  the same image for every multiple of `m`, so their image does not record the multiplicity.
-* **Divisors of the class divide the period.** If `[γ] = k • c`, then `k` divides `d`, since the
-  projection of `Y_φ` to the base circle sends `[γ]` to `d` times the circuit class of `ℝ / ℤ`
-  (`TauCeti.SmoothMappingTorus.singularHomologyMap_proj_closedOrbitHomologyClass`,
-  `TauCeti.SmoothMappingTorus.dvd_of_zsmul_eq_closedOrbitHomologyClass`).
+* *Multiplicity divides the class.* The class of $`\gamma` is its multiplicity times the class of
+  the underlying primitive closed orbit, the closed orbit through $`x` of period $`m`
+  ({forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_multiplicity_nsmul`), and the
+  same holds for the classes of the orbit tori $`(\mathbb{R} / \mathbb{Z}) \times \gamma` in
+  $`(\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}`
+  ({forward}`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_eq_multiplicity_nsmul`). These tori
+  have the same image for every multiple of $`m`, so their image does not record the multiplicity.
+* *Divisors of the class divide the period.* If $`[\gamma] = k \cdot c`, then $`k` divides $`d`,
+  since the projection of $`Y_{\varphi}` to the base circle sends $`[\gamma]` to $`d` times the
+  circuit class of $`\mathbb{R} / \mathbb{Z}`
+  ({name}`TauCeti.SmoothMappingTorus.singularHomologyMap_proj_closedOrbitHomologyClass`,
+  {forward}`TauCeti.SmoothMappingTorus.dvd_of_zsmul_eq_closedOrbitHomologyClass`).
 
 So the multiplicity divides the class, and every divisor of the class divides the period. For a
-linear map `φ(x) = A • x` of the torus `ι → ℝ / pℤ`, with `det (1 - Aᵈ) ≠ 0`, the class of `γ` is
-`d • [γ₀] - j (τ_d x)`, where `[γ₀]` is the class of the closed orbit of period `1` through `0`,
-`τ_d x ∈ ℤⁱ ⧸ (1 - A) ℤⁱ` is the torsion label of `x` and `j` is induced by the inclusion of the
-fibre
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_torsionPeriodClassHom`). Since
-`(c, n) ↦ n • [γ₀] - j c` is an isomorphism `ℤⁱ ⧸ (1 - A) ℤⁱ × ℤ ≃ H₁(Y_φ; ℤ)`, the class `[γ]` is
-divisible by `k` exactly when `k` divides both `d` and the torsion label
-(`TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff`). When
-`det (1 - A) = ±1`, the torsion group `ℤⁱ ⧸ (1 - A) ℤⁱ` is trivial, `[γ] = d • [γ₀]`
-(`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_of_isUnit_det`), and `[γ]`
-is divisible by exactly the divisors of its period
-(`TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff_of_isUnit_det`),
+linear map $`\varphi(x) = A \cdot x` of the torus $`\iota \to \mathbb{R} / p\mathbb{Z}`, with
+$`\det (1 - A^d) \ne 0`, the class of $`\gamma` is $`d \cdot [\gamma_0] - j(\tau_d x)`, where
+$`[\gamma_0]` is the class of the closed orbit of period $`1` through $`0`,
+$`\tau_d x \in \mathbb{Z}^i / (1 - A) \mathbb{Z}^i` is the torsion label of $`x` and $`j` is induced
+by the inclusion of the fibre
+({name}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_torsionPeriodClassHom`). Since
+$`(c, n) \mapsto n \cdot [\gamma_0] - j c` is an isomorphism
+$`\mathbb{Z}^i / (1 - A) \mathbb{Z}^i \times \mathbb{Z} \simeq H_1(Y_{\varphi}; \mathbb{Z})`, the
+class $`[\gamma]` is divisible by $`k` exactly when $`k` divides both $`d` and the torsion label
+({forward}`TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff`). When
+$`\det (1 - A) = \pm1`, the torsion group $`\mathbb{Z}^i / (1 - A) \mathbb{Z}^i` is trivial,
+$`[\gamma] = d \cdot [\gamma_0]`
+({forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_nsmul_of_isUnit_det`), and
+$`[\gamma]` is divisible by exactly the divisors of its period
+({forward}`TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff_of_isUnit_det`),
 whatever its multiplicity.
 
-**The cat map.** For Arnold's cat map `A = !![2, 1; 1, 1]`, `det (1 - A) = -1`, the square of the
-cat map has five fixed points and the cat map only one, so the cat map has a point of least period
-two (`TauCeti.exists_minimalPeriod_catMapUnit_smul_eq_two`). Its
-closed orbit is primitive, of multiplicity one, and its class is `2 • [γ₀]`
-(`TauCeti.SmoothMappingTorus.`
-`exists_isPrimitive_and_closedOrbitHomologyClass_eq_two_nsmul_of_coe_eq_catMapUnit_smul`).
+*The cat map.* For Arnold's cat map {forward_lean}`A = !![2, 1; 1, 1]`, $`\det (1 - A) = -1`, the
+square of the cat map has five fixed points and the cat map only one, so the cat map has a point of
+least period two ({name}`TauCeti.exists_minimalPeriod_catMapUnit_smul_eq_two`). Its closed orbit is
+primitive, of multiplicity one, and its class is $`2 \cdot [\gamma_0]`
+({name}`TauCeti.SmoothMappingTorus`.
+{forward (full := TauCeti.SmoothMappingTorus.exists_isPrimitive_and_closedOrbitHomologyClass_eq_two_nsmul_of_coe_eq_catMapUnit_smul)}`exists_isPrimitive_and_closedOrbitHomologyClass_eq_two_nsmul_of_coe_eq_catMapUnit_smul`).
 So the homology divisibility of a closed orbit is not its covering multiplicity: a primitive closed
 orbit may lie in a divisible class.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_multiplicity_nsmul`,
-  `TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_eq_multiplicity_nsmul`: the class of a
-  closed orbit, and of its orbit torus, is its multiplicity times the class of the underlying
+* {forward}`TauCeti.SmoothMappingTorus.closedOrbitHomologyClass_eq_multiplicity_nsmul`,
+  {forward}`TauCeti.SmoothMappingTorus.orbitTorusHomologyClass_eq_multiplicity_nsmul`: the class of
+  a closed orbit, and of its orbit torus, is its multiplicity times the class of the underlying
   primitive one.
-* `TauCeti.SmoothMappingTorus.dvd_of_zsmul_eq_closedOrbitHomologyClass`: every divisor of the
-  class of a closed orbit divides its period.
-* `TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff`: for a linear torus
-  map, the divisors of the class of a closed orbit are the common divisors of its period and its
-  torsion label.
-* `TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff_of_isUnit_det`:
-  when `det (1 - A) = ±1`, they are the divisors of its period.
-* `TauCeti.SmoothMappingTorus.`
-  `exists_isPrimitive_and_closedOrbitHomologyClass_eq_two_nsmul_of_coe_eq_catMapUnit_smul`:
+* {forward}`TauCeti.SmoothMappingTorus.dvd_of_zsmul_eq_closedOrbitHomologyClass`: every divisor of
+  the class of a closed orbit divides its period.
+* {forward}`TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff`: for a linear
+  torus map, the divisors of the class of a closed orbit are the common divisors of its period and
+  its torsion label.
+* {forward}`TauCeti.SmoothMappingTorus.exists_zsmul_eq_closedOrbitHomologyClass_iff_of_isUnit_det`:
+  when $`\det (1 - A) = \pm1`, they are the divisors of its period.
+* {name}`TauCeti.SmoothMappingTorus`.
+  {forward (full := TauCeti.SmoothMappingTorus.exists_isPrimitive_and_closedOrbitHomologyClass_eq_two_nsmul_of_coe_eq_catMapUnit_smul)}`exists_isPrimitive_and_closedOrbitHomologyClass_eq_two_nsmul_of_coe_eq_catMapUnit_smul`:
   the cat map has a primitive closed orbit whose class is divisible by two.
 
 ## References
 
-* C. H. Taubes, *Counting pseudo-holomorphic submanifolds in dimension 4*, J. Differential Geom.
+* C. H. Taubes, _Counting pseudo-holomorphic submanifolds in dimension 4_, J. Differential Geom.
   44 (1996), 818–893.
-* E.-N. Ionel and T. H. Parker, *Gromov invariants and symplectic maps*, Math. Ann. 314 (1999),
+* E.-N. Ionel and T. H. Parker, _Gromov invariants and symplectic maps_, Math. Ann. 314 (1999),
   127–158.
 -/
 
@@ -101,19 +111,20 @@ variable {E H M : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [T2Space M]
   [LocallyCompactSpace M] {n : ℕ∞ω} {φ : M ≃ₘ^n⟮I, I⟯ M} {d : ℕ} {x : M}
 
-/-- **The class of a closed orbit is a multiple of its primitive class.** The integral class of the
-closed orbit through a point `x` of period `d > 0` is its multiplicity `d / m` times the class of
-the underlying primitive closed orbit, the closed orbit through `x` of period the least period `m`
-of `x`. -/
+/-- *The class of a closed orbit is a multiple of its primitive class.* The integral class of the
+closed orbit through a point {lean}`x` of period $`d > 0` is its multiplicity $`d / m` times the
+class of the underlying primitive closed orbit, the closed orbit through {lean}`x` of period the
+least period $`m` of {lean}`x`. -/
 theorem closedOrbitHomologyClass_eq_multiplicity_nsmul (h : IsPeriodicPt φ d x) (hd : 0 < d) :
     closedOrbitHomologyClass h = ((flowClosedOrbit φ h hd).multiplicity : ℕ) •
       closedOrbitHomologyClass (isPeriodicPt_minimalPeriod φ x) :=
   closedOrbitHomologyClass_eq_nsmul h _ (multiplicity_mul_minimalPeriod_flowClosedOrbit h hd)
 
-/-- **The class of an orbit torus is a multiple of its primitive class.** The integral class of
-the orbit torus `(ℝ / ℤ) × γ` of the closed orbit `γ` through a point `x` of period `d > 0` is the
-multiplicity of `γ` times the class of the orbit torus of the underlying primitive closed orbit.
-Both tori have the same image (`TauCeti.SmoothMappingTorus.range_orbitTorus`). -/
+/-- *The class of an orbit torus is a multiple of its primitive class.* The integral class of the
+orbit torus $`(\mathbb{R} / \mathbb{Z}) \times \gamma` of the closed orbit $`\gamma` through a point
+{lean}`x` of period $`d > 0` is the multiplicity of $`\gamma` times the class of the orbit torus of
+the underlying primitive closed orbit. Both tori have the same image
+({name}`TauCeti.SmoothMappingTorus.range_orbitTorus`). -/
 theorem orbitTorusHomologyClass_eq_multiplicity_nsmul (h : IsPeriodicPt φ d x) (hd : 0 < d) :
     orbitTorusHomologyClass h = ((flowClosedOrbit φ h hd).multiplicity : ℕ) •
       orbitTorusHomologyClass (isPeriodicPt_minimalPeriod φ x) := by
@@ -121,8 +132,9 @@ theorem orbitTorusHomologyClass_eq_multiplicity_nsmul (h : IsPeriodicPt φ d x) 
     map_nsmul, orbitTorusHomologyClass_def]
 
 omit [T2Space M] [LocallyCompactSpace M] in
-/-- **Divisors of the class of a closed orbit divide its period.** If the integral class of the
-closed orbit through a point of period `d` is `k • c` for some class `c`, then `k` divides `d`. -/
+/-- *Divisors of the class of a closed orbit divide its period.* If the integral class of the closed
+orbit through a point of period {lean}`d` is $`k \cdot c` for some class {lean}`c`, then {lean}`k`
+divides {lean}`d`. -/
 theorem dvd_of_zsmul_eq_closedOrbitHomologyClass (h : IsPeriodicPt φ d x) {k : ℤ}
     {c : ((singularChains ℤ).obj (TopCat.of (SmoothMappingTorus φ))).homology 1}
     (hc : k • c = closedOrbitHomologyClass h) : k ∣ d := by
@@ -143,10 +155,11 @@ variable {d : ℕ} {p : ℝ} [Fact (0 < p)] {ι : Type} [Fintype ι] [DecidableE
   {φ : (ι → AddCircle p) ≃ₘ⟮ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ),
     ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)⟯ (ι → AddCircle p)}
 
-/-- **Divisibility of the class of a torsion label and a period.** For the mapping torus of
-`φ(x) = A • x`, the class `n • [γ₀] - j c` of `H₁(Y_φ; ℤ)`
-(`TauCeti.SmoothMappingTorus.torsionPeriodClassHom`) is divisible by `k` exactly when the torsion
-label `c ∈ ℤⁱ ⧸ (1 - A) ℤⁱ` is divisible by `k` and `k` divides `n`. -/
+/-- *Divisibility of the class of a torsion label and a period.* For the mapping torus of
+$`\varphi(x) = A \cdot x`, the class $`n \cdot [\gamma_0] - j c` of $`H_1(Y_{\varphi}; \mathbb{Z})`
+({name}`TauCeti.SmoothMappingTorus.torsionPeriodClassHom`) is divisible by {lean}`k` exactly when
+the torsion label $`c \in \mathbb{Z}^i / (1 - A) \mathbb{Z}^i` is divisible by {lean}`k` and
+{lean}`k` divides {lean}`n`. -/
 theorem exists_zsmul_eq_torsionPeriodClassHom_iff (hφ : ⇑φ = fun y ↦ A • y) (k : ℤ)
     (c : (ι → ℤ) ⧸ (LinearMap.range (1 - (A : Matrix ι ι ℤ)).mulVecLin).toAddSubgroup) (n : ℤ) :
     (∃ h, k • h = torsionPeriodClassHom φ hφ (c, n)) ↔ (∃ c', k • c' = c) ∧ k ∣ n := by
@@ -161,10 +174,11 @@ theorem exists_zsmul_eq_torsionPeriodClassHom_iff (hφ : ⇑φ = fun y ↦ A •
   · rintro ⟨⟨c', rfl⟩, ⟨n', rfl⟩⟩
     exact ⟨torsionPeriodClassHom φ hφ (c', n'), by rw [← map_zsmul, Prod.smul_mk, smul_eq_mul]⟩
 
-/-- **Divisibility of the class of a closed orbit of a linear torus map.** For a point `x` of
-period `d` of `φ(x) = A • x`, with `det (1 - Aᵈ) ≠ 0`, the class of its closed orbit in
-`H₁(Y_φ; ℤ)` is divisible by `k` exactly when `k` divides `d` and the torsion label `τ_d x` of `x`
-is divisible by `k` in `ℤⁱ ⧸ (1 - A) ℤⁱ`. -/
+/-- *Divisibility of the class of a closed orbit of a linear torus map.* For a point {lean}`x` of
+period {lean}`d` of $`\varphi(x) = A \cdot x`, with $`\det (1 - A^d) \ne 0`, the class of its closed
+orbit in $`H_1(Y_{\varphi}; \mathbb{Z})` is divisible by {lean}`k` exactly when {lean}`k` divides
+{lean}`d` and the torsion label $`\tau_d x` of {lean}`x` is divisible by {lean}`k` in
+$`\mathbb{Z}^i / (1 - A) \mathbb{Z}^i`. -/
 theorem exists_zsmul_eq_closedOrbitHomologyClass_iff (hφ : ⇑φ = fun y ↦ A • y)
     (hd : (1 - (A : Matrix ι ι ℤ) ^ d).det ≠ 0) {x : ι → AddCircle p} (hx : IsPeriodicPt φ d x)
     (k : ℤ) :
@@ -178,10 +192,11 @@ variable (hφ : ⇑φ = fun y ↦ A • y) (hdet : IsUnit (1 - (A : Matrix ι ι
 include hdet
 
 include hφ in
-/-- **Closed orbits when `det (1 - A) = ±1`.** For `φ(x) = A • x` with `det (1 - A) = ±1`, as for
-Arnold's cat map, the class of the closed orbit through a point of period `d` is `d • [γ₀]`, where
-`[γ₀]` is the class of the closed orbit of period `1` through `0`: the torsion group
-`ℤⁱ ⧸ (1 - A) ℤⁱ` is trivial, so a class of `H₁(Y_φ; ℤ)` is determined by its time period. -/
+/-- *Closed orbits when $`\det (1 - A) = \pm1`.* For $`\varphi(x) = A \cdot x` with
+$`\det (1 - A) = \pm1`, as for Arnold's cat map, the class of the closed orbit through a point of
+period {lean}`d` is $`d \cdot [\gamma_0]`, where $`[\gamma_0]` is the class of the closed orbit of
+period $`1` through $`0`: the torsion group $`\mathbb{Z}^i / (1 - A) \mathbb{Z}^i` is trivial, so a
+class of $`H_1(Y_{\varphi}; \mathbb{Z})` is determined by its time period. -/
 theorem closedOrbitHomologyClass_eq_nsmul_of_isUnit_det {x : ι → AddCircle p}
     (hx : IsPeriodicPt φ d x) :
     closedOrbitHomologyClass hx =
@@ -198,9 +213,10 @@ theorem closedOrbitHomologyClass_eq_nsmul_of_isUnit_det {x : ι → AddCircle p}
     natCast_zsmul]
 
 include hφ in
-/-- **Divisibility of closed orbits when `det (1 - A) = ±1`.** For `φ(x) = A • x` with
-`det (1 - A) = ±1`, the class of the closed orbit through a point of period `d` is divisible by `k`
-exactly when `k` divides `d`, whatever the multiplicity of the closed orbit. -/
+/-- *Divisibility of closed orbits when $`\det (1 - A) = \pm1`.* For $`\varphi(x) = A \cdot x` with
+$`\det (1 - A) = \pm1`, the class of the closed orbit through a point of period {lean}`d` is
+divisible by {lean}`k` exactly when {lean}`k` divides {lean}`d`, whatever the multiplicity of the
+closed orbit. -/
 theorem exists_zsmul_eq_closedOrbitHomologyClass_iff_of_isUnit_det {x : ι → AddCircle p}
     (hx : IsPeriodicPt φ d x) (k : ℤ) :
     (∃ h, k • h = closedOrbitHomologyClass hx) ↔ k ∣ d := by
@@ -219,11 +235,12 @@ variable {p : ℝ} [Fact (0 < p)]
   {φ : (Fin 2 → AddCircle p) ≃ₘ⟮ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ),
     ModelWithCorners.pi fun _ : Fin 2 ↦ 𝓘(ℝ)⟯ (Fin 2 → AddCircle p)}
 
-/-- **A primitive closed orbit in a divisible class.** For the cat map `φ(x) = P • x` of the torus
-`Fin 2 → AddCircle p`, `P = !![2, 1; 1, 1]`, there is a point `x` of period two whose closed orbit
-is primitive, of multiplicity one, and whose class in `H₁(Y_φ; ℤ)` is `2 • [γ₀]`, where `[γ₀]` is
-the class of the closed orbit of period `1` through `0`. So the homology divisibility of a closed
-orbit is not its covering multiplicity. -/
+/-- *A primitive closed orbit in a divisible class.* For the cat map $`\varphi(x) = P \cdot x` of
+the torus {lean}`Fin 2 → AddCircle p`, {forward_lean}`P = !![2, 1; 1, 1]`, there is a point $`x` of
+period two whose closed orbit is primitive, of multiplicity one, and whose class in
+$`H_1(Y_{\varphi}; \mathbb{Z})` is $`2 \cdot [\gamma_0]`, where $`[\gamma_0]` is the class of the
+closed orbit of period $`1` through $`0`. So the homology divisibility of a closed orbit is not its
+covering multiplicity. -/
 theorem exists_isPrimitive_and_closedOrbitHomologyClass_eq_two_nsmul_of_coe_eq_catMapUnit_smul
     (hφ : ⇑φ = fun y ↦ catMapUnit • y) :
     ∃ (x : Fin 2 → AddCircle p) (hx : IsPeriodicPt φ 2 x),

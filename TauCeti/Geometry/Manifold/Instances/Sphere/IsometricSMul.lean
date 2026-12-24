@@ -8,21 +8,24 @@ module
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import TauCeti.Analysis.Normed.Group.BallSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth isometric actions on the unit sphere
 
-A group acting on a real inner product space `V` by isometries fixing `0` acts on the unit sphere
-of `V` (`TauCeti.Sphere.instMulActionOfIsIsometricSMul`), continuously when the action on `V` is
-continuous (`TauCeti.Sphere.instContinuousSMulOfIsIsometricSMul`). This file adds the smooth
-analogue: when `V` has dimension `m + 1` and the action on `V` is jointly smooth, so is the
-restricted action on the unit sphere, since it is the restriction to the unit vectors of the action
-on `V`.
+A group acting on a real inner product space $`V` by isometries fixing $`0` acts on the unit sphere
+of $`V` ({name}`TauCeti.Sphere.instMulActionOfIsIsometricSMul`), continuously when the action on
+$`V` is continuous ({name}`TauCeti.Sphere.instContinuousSMulOfIsIsometricSMul`). This file adds the
+smooth analogue: when $`V` has dimension $`m + 1` and the action on $`V` is jointly smooth, so is
+the restricted action on the unit sphere, since it is the restriction to the unit vectors of the
+action on $`V`.
 
 ## Main results
 
-* `TauCeti.Sphere.instContMDiffSMulOfIsIsometricSMul`: a smooth isometric action fixing `0`
-  restricts to a smooth action on the unit sphere.
+* {forward}`TauCeti.Sphere.instContMDiffSMulOfIsIsometricSMul`: a smooth isometric action fixing
+  $`0` restricts to a smooth action on the unit sphere.
 -/
 
 public section
@@ -34,9 +37,9 @@ namespace TauCeti.Sphere
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- **A smooth isometric action on `V` restricts to a smooth action on the unit sphere.** For a
-real inner product space `V` of dimension `m + 1` and a group acting smoothly on `V` by isometries
-fixing `0`, the restricted action on the unit sphere of `V` is jointly smooth. -/
+/-- *A smooth isometric action on {lean}`V` restricts to a smooth action on the unit sphere.* For a
+real inner product space {lean}`V` of dimension $`m + 1` and a group acting smoothly on {lean}`V` by
+isometries fixing $`0`, the restricted action on the unit sphere of {lean}`V` is jointly smooth. -/
 instance instContMDiffSMulOfIsIsometricSMul {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] {I : ModelWithCorners ℝ E H} {G : Type*} [TopologicalSpace G]
     [ChartedSpace H G] {k : ℕ∞ω} [IsManifold I k G] [SMulZeroClass G V] [IsIsometricSMul G V]

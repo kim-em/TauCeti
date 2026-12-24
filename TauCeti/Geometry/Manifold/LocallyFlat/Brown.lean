@@ -13,22 +13,25 @@ import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 import TauCeti.Geometry.Manifold.CoordinateBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's bicollaring theorem and dimension forcing for spheres
 
-Every locally flat embedding `Sⁿ → Sⁿ⁺¹` has a global bicollar, in every dimension `n`, and more
-generally so does every injective locally bicollared map from the unit sphere of a real normed
-space `E` into the unit sphere of a real normed space `F` of dimension `dim E + 1`. For source
-spheres of positive dimension (`dim E ≥ 2`), Jordan–Brouwer separation supplies the disconnected
-complement needed by the bicollaring theorem for separating spheres. When `dim E ≤ 1`, the source
-sphere is empty or a pair of points, so finite bicollaring applies directly.
+Every locally flat embedding $`S^n \to S^{n+1}` has a global bicollar, in every dimension $`n`, and
+more generally so does every injective locally bicollared map from the unit sphere of a real normed
+space $`E` into the unit sphere of a real normed space $`F` of dimension $`\dim E + 1`. For source
+spheres of positive dimension ($`\dim E \ge 2`), Jordan–Brouwer separation supplies the disconnected
+complement needed by the bicollaring theorem for separating spheres. When $`\dim E \le 1`, the
+source sphere is empty or a pair of points, so finite bicollaring applies directly.
 
-In addition, a local bicollar of `TopCat.sphere n` into a real normed space `E` or into the unit
-sphere `S(F)` of a real normed space `F` already forces `E` (resp. `F`) to be finite-dimensional
-of dimension `n + 1` (resp. `n + 2`), by Riesz's theorem
-(`FiniteDimensional.of_totallyBounded_nhds`) and Brouwer's invariance of dimension
-(`Topology.IsOpenEmbedding.finrank_eq`).
+In addition, a local bicollar of {forward_lean}`TopCat.sphere n` into a real normed space $`E` or
+into the unit sphere $`S(F)` of a real normed space $`F` already forces $`E` (resp. $`F`) to be
+finite-dimensional of dimension $`n + 1` (resp. $`n + 2`), by Riesz's theorem
+({name}`FiniteDimensional.of_totallyBounded_nhds`) and Brouwer's invariance of dimension
+({name}`Topology.IsOpenEmbedding.finrank_eq`).
 
 The global product neighbourhood is the structural input to the generalized Schoenflies and
 annulus theorems; local flatness is essential, since a wild embedded sphere need not have a
@@ -36,24 +39,30 @@ bicollar.
 
 ## Main results
 
-* `TauCeti.IsLocallyBicollared.isBicollared_of_finrank_eq`: an injective locally bicollared map
-  `S(E) → S(F)` with `finrank ℝ F = finrank ℝ E + 1` is globally bicollared.
-* `TauCeti.IsLocallyFlat.isBicollared_of_finrank_eq`: every codimension-one locally flat embedding
-  between unit spheres of real normed spaces (`finrank ℝ F = finrank ℝ E + 1`) is globally
+* {forward}`TauCeti.IsLocallyBicollared.isBicollared_of_finrank_eq`: an injective locally bicollared
+  map $`S(E) \to S(F)` with
+  $`\operatorname{finrank}(\mathbb{R}, F) = \operatorname{finrank}(\mathbb{R}, E) + 1` is globally
   bicollared.
-* `TauCeti.brownBicollaring`: `BrownBicollaring n` holds in every dimension `n`.
-* `TauCeti.IsLocallyBicollared.finiteDimensional_of_topCatSphere`,
-  `TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere`,
-  `TauCeti.IsLocallyBicollared.finiteDimensional_of_topCatSphere_sphere`, and
-  `TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere_sphere`: a locally bicollared `n`-sphere
-  in `E` (resp. `S(F)`) forces `FiniteDimensional ℝ E` and `finrank ℝ E = n + 1` (resp.
-  `FiniteDimensional ℝ F` and `finrank ℝ F = n + 2`).
+* {forward}`TauCeti.IsLocallyFlat.isBicollared_of_finrank_eq`: every codimension-one locally flat
+  embedding between unit spheres of real normed spaces
+  ($`\operatorname{finrank}(\mathbb{R}, F) = \operatorname{finrank}(\mathbb{R}, E) + 1`) is globally
+  bicollared.
+* {forward}`TauCeti.brownBicollaring`:
+  {forward_lean (ns := TauCeti.IsLocallyBicollared)}`BrownBicollaring n` holds in every dimension
+  $`n`.
+* {forward}`TauCeti.IsLocallyBicollared.finiteDimensional_of_topCatSphere`,
+  {forward}`TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere`,
+  {forward}`TauCeti.IsLocallyBicollared.finiteDimensional_of_topCatSphere_sphere`, and
+  {forward}`TauCeti.IsLocallyBicollared.finrank_eq_of_topCatSphere_sphere`: a locally bicollared
+  $`n`-sphere in $`E` (resp. $`S(F)`) forces $`\dim_{\mathbb{R}} E < \infty` and
+  $`\operatorname{finrank}(\mathbb{R}, E) = n + 1` (resp. $`\dim_{\mathbb{R}} F < \infty` and
+  $`\operatorname{finrank}(\mathbb{R}, F) = n + 2`).
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75
   (1962), 331–341.
-* A. Hatcher, *Algebraic Topology*, Section 2.B, Corollary 2B.2 (Jordan–Brouwer separation).
+* A. Hatcher, _Algebraic Topology_, Section 2.B, Corollary 2B.2 (Jordan–Brouwer separation).
 -/
 
 public section
@@ -63,10 +72,10 @@ open scoped EuclideanSpace
 
 namespace TauCeti
 
-/-- **Brown's bicollaring theorem for normed-space spheres (local-bicollar form).** Let `σ` be an
-injective locally bicollared map from the unit sphere of a real normed space `E` into the unit
-sphere of a real normed space `F` with `finrank ℝ F = finrank ℝ E + 1`. Then `σ` admits a global
-bicollar, including when `finrank ℝ E` is `0` or `1`. -/
+/-- *Brown's bicollaring theorem for normed-space spheres (local-bicollar form).* Let {lean}`σ` be
+an injective locally bicollared map from the unit sphere of a real normed space {lean}`E` into the
+unit sphere of a real normed space {lean}`F` with {lean}`finrank ℝ F = finrank ℝ E + 1`. Then
+{lean}`σ` admits a global bicollar, including when {lean}`finrank ℝ E` is $`0` or $`1`. -/
 theorem IsLocallyBicollared.isBicollared_of_finrank_eq
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {σ : sphere (0 : E) 1 → sphere (0 : F) 1}
@@ -99,9 +108,9 @@ theorem IsLocallyBicollared.isBicollared_of_finrank_eq
     exact h.isBicollared_of_not_isPreconnected_compl_range hinj
       (not_isPreconnected_compl_range_sphere hEF h.continuous hinj)
 
-/-- **Brown's bicollaring theorem for normed-space spheres.** Every codimension-one locally flat
-embedding `σ : S(E) → S(F)` between unit spheres of real normed spaces with
-`finrank ℝ F = finrank ℝ E + 1` is globally bicollared, for any tangential model `H`. -/
+/-- *Brown's bicollaring theorem for normed-space spheres.* Every codimension-one locally flat
+embedding $`\sigma : S(E) \to S(F)` between unit spheres of real normed spaces with
+{lean}`finrank ℝ F = finrank ℝ E + 1` is globally bicollared, for any tangential model {lean}`H`. -/
 theorem IsLocallyFlat.isBicollared_of_finrank_eq
     {H E F : Type*} [TopologicalSpace H] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [NormedAddCommGroup F] [NormedSpace ℝ F] {σ : sphere (0 : E) 1 → sphere (0 : F) 1}
@@ -109,8 +118,8 @@ theorem IsLocallyFlat.isBicollared_of_finrank_eq
     IsBicollared σ :=
   hf.isLocallyBicollared.isBicollared_of_finrank_eq hEF hf.injective
 
-/-- **Brown's bicollaring theorem:** every locally flat embedding of the standard `n`-sphere
-in the standard `(n + 1)`-sphere is globally bicollared, including `n = 0`. -/
+/-- *Brown's bicollaring theorem:* every locally flat embedding of the standard {lean}`n`-sphere
+in the standard $`(n + 1)`-sphere is globally bicollared, including $`n = 0`. -/
 theorem brownBicollaring (n : ℕ) : BrownBicollaring n :=
   brownBicollaring_iff.2 fun _ hf ↦ hf.isBicollared_of_finrank_eq (by simp)
 
@@ -120,8 +129,8 @@ section Dimension
 
 universe u v
 
-/-- Any locally bicollared map out of `TopCat.sphere n` yields an open embedding of
-`EuclideanSpace ℝ (Fin n) × ℝ` into the target. -/
+/-- Any locally bicollared map out of {lean}`TopCat.sphere n` yields an open embedding of
+{lean}`EuclideanSpace ℝ (Fin n) × ℝ` into the target. -/
 private lemma exists_isOpenEmbedding_prod_of_topCatSphere {Y : Type v} [TopologicalSpace Y]
     {n : ℕ} {f : TopCat.sphere.{u} n → Y} (hf : IsLocallyBicollared f) :
     ∃ ψ : EuclideanSpace ℝ (Fin n) × ℝ → Y, IsOpenEmbedding ψ := by
@@ -136,8 +145,8 @@ private lemma exists_isOpenEmbedding_prod_of_topCatSphere {Y : Type v} [Topologi
     hU.exists_isOpenEmbedding_apply_zero_eq (E := EuclideanSpace ℝ (Fin n)) hx₀
   exact ⟨b ∘ Prod.map κ id, hb.isOpenEmbedding.comp (hκ.prodMap IsOpenEmbedding.id)⟩
 
-/-- Any locally bicollared map from `TopCat.sphere n` into `sphere (0 : F) 1` yields an open
-embedding of `(EuclideanSpace ℝ (Fin n) × ℝ) × ℝ` into `F`. -/
+/-- Any locally bicollared map from {lean}`TopCat.sphere n` into {lean}`sphere (0 : F) 1` yields an
+open embedding of {lean}`(EuclideanSpace ℝ (Fin n) × ℝ) × ℝ` into {lean}`F`. -/
 private lemma exists_isOpenEmbedding_prod_of_topCatSphere_sphere
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
     {f : TopCat.sphere.{u} n → sphere (0 : F) 1} (hf : IsLocallyBicollared f) :
@@ -157,8 +166,8 @@ private lemma exists_isOpenEmbedding_prod_of_topCatSphere_sphere
     isOpen_compl_singleton.isOpenEmbedding_subtypeVal.comp <|
       (homeomorphUnitSphereProd F).symm.isOpenEmbedding.comp (hψ.prodMap hρ)⟩
 
-/-- **A locally bicollared `n`-sphere in a real normed space `E` forces `E` to be
-finite-dimensional.** -/
+/-- *A locally bicollared {lean}`n`-sphere in a real normed space {lean}`E` forces {lean}`E` to be
+finite-dimensional.* -/
 theorem IsLocallyBicollared.finiteDimensional_of_topCatSphere
     {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
     {f : TopCat.sphere.{u} n → E} (hf : IsLocallyBicollared f) :
@@ -168,7 +177,8 @@ theorem IsLocallyBicollared.finiteDimensional_of_topCatSphere
   exact .of_totallyBounded_nhds (𝕜 := ℝ) (hψ.image_mem_nhds.2 hK0)
     (hK.image hψ.continuous).totallyBounded
 
-/-- **A locally bicollared `n`-sphere in a real normed space `E` forces `dim E = n + 1`.** -/
+/-- *A locally bicollared {lean}`n`-sphere in a real normed space {lean}`E` forces
+$`\dim E = n + 1`.* -/
 theorem IsLocallyBicollared.finrank_eq_of_topCatSphere
     {E : Type v} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ}
     {f : TopCat.sphere.{u} n → E} (hf : IsLocallyBicollared f) :
@@ -177,7 +187,7 @@ theorem IsLocallyBicollared.finrank_eq_of_topCatSphere
   obtain ⟨_, hψ⟩ := exists_isOpenEmbedding_prod_of_topCatSphere hf
   exact (hψ.finrank_eq IsOpenEmbedding.id).trans (by simp [Module.finrank_prod])
 
-/-- **A locally bicollared `n`-sphere in `S(F)` forces `F` to be finite-dimensional.** -/
+/-- *A locally bicollared {lean}`n`-sphere in $`S(F)` forces {lean}`F` to be finite-dimensional.* -/
 theorem IsLocallyBicollared.finiteDimensional_of_topCatSphere_sphere
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
     {f : TopCat.sphere.{u} n → sphere (0 : F) 1} (hf : IsLocallyBicollared f) :
@@ -187,7 +197,7 @@ theorem IsLocallyBicollared.finiteDimensional_of_topCatSphere_sphere
   exact .of_totallyBounded_nhds (𝕜 := ℝ) (hΦ.image_mem_nhds.2 hK0)
     (hK.image hΦ.continuous).totallyBounded
 
-/-- **A locally bicollared `n`-sphere in `S(F)` forces `dim F = n + 2`.** -/
+/-- *A locally bicollared {lean}`n`-sphere in $`S(F)` forces $`\dim F = n + 2`.* -/
 theorem IsLocallyBicollared.finrank_eq_of_topCatSphere_sphere
     {F : Type v} [NormedAddCommGroup F] [NormedSpace ℝ F] {n : ℕ}
     {f : TopCat.sphere.{u} n → sphere (0 : F) 1} (hf : IsLocallyBicollared f) :

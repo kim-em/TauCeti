@@ -9,6 +9,9 @@ public import Mathlib.Dynamics.Flow
 public import TauCeti.Geometry.Manifold.IntegralCurve.Maximal
 import TauCeti.Geometry.Manifold.IntegralCurve.SmoothDependence
 import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flow law for maximal integral curves
@@ -16,33 +19,39 @@ import Mathlib.Topology.Connected.Clopen
 The maximal integral curve of an autonomous vector field can be restarted at any time in its
 interval of existence. Its new maximal interval is the translate of the original interval, and
 the restarted curve is the corresponding translate of the original curve. These are the domain
-and value laws that turn the family `maximalIntegralCurve v` into a partial flow.
+and value laws that turn the family $`\operatorname{maximalIntegralCurve}(v)` into a partial flow.
 
-The domain statement is essential: `maximalIntegralCurve` is total only by assigning its initial
-point as a junk value outside the interval of existence, so an unconditional flow equation would
-be false. The results below always carry the precise membership hypotheses.
+The domain statement is essential: {name}`maximalIntegralCurve` is total only by assigning its
+initial point as a junk value outside the interval of existence, so an unconditional flow equation
+would be false. The results below always carry the precise membership hypotheses.
 
 ## Main results
 
-* `mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`: the maximal interval after
-  restarting at `t` is exactly the translate by `-t` of the original interval.
-* `maximalIntegralCurve_add`: the domain-aware flow law
-  `φ x (t + s) = φ (φ x t) s`.
-* `maximalIntegralCurveFlowDomain`: the natural domain of the maximal flow, which is everything
-  for a complete field (`maximalIntegralCurveFlowDomain_eq_univ`).
-* `isOpen_maximalIntegralCurveFlowDomain`: the natural domain is open.
-* `contMDiffOn_maximalIntegralCurve`: the maximal flow of a `C^n` vector field (`1 ≤ n ≤ ∞`) is
-  `C^n` on its natural domain, and `continuousAt_maximalIntegralCurve` records its joint
-  continuity at each point of that domain.
-* `mapClusterPt_atTop_maximalIntegralCurve`: the ω-limit set of a maximal integral curve defined
-  for all positive time is invariant under the maximal flow.
-* `Flow.apply_eq_maximalIntegralCurve`, `Flow.apply_eq_self_of_eq_zero`: the orbits of a flow `φ`
-  whose orbits are integral curves of a `C¹` field `v` are the maximal integral curves of `v`, and
-  the zeros of `v` are rest points of `φ`.
+* {forward (full := TauCeti.mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff)}`mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`:
+  the maximal interval after restarting at $`t` is exactly the translate by $`-t` of the original
+  interval.
+* {forward (full := TauCeti.maximalIntegralCurve_add)}`maximalIntegralCurve_add`: the domain-aware
+  flow law $`\varphi(x, t + s) = \varphi(\varphi(x, t), s)`.
+* {forward (full := TauCeti.maximalIntegralCurveFlowDomain)}`maximalIntegralCurveFlowDomain`: the
+  natural domain of the maximal flow, which is everything for a complete field
+  ({forward (full := TauCeti.maximalIntegralCurveFlowDomain_eq_univ)}`maximalIntegralCurveFlowDomain_eq_univ`).
+* {forward (full := TauCeti.isOpen_maximalIntegralCurveFlowDomain)}`isOpen_maximalIntegralCurveFlowDomain`:
+  the natural domain is open.
+* {forward (full := TauCeti.contMDiffOn_maximalIntegralCurve)}`contMDiffOn_maximalIntegralCurve`:
+  the maximal flow of a $`C^n` vector field ($`1 \le n \le \infty`) is $`C^n` on its natural domain,
+  and
+  {forward (full := TauCeti.continuousAt_maximalIntegralCurve)}`continuousAt_maximalIntegralCurve`
+  records its joint continuity at each point of that domain.
+* {forward (full := TauCeti.mapClusterPt_atTop_maximalIntegralCurve)}`mapClusterPt_atTop_maximalIntegralCurve`:
+  the ω-limit set of a maximal integral curve defined for all positive time is invariant under the
+  maximal flow.
+* {forward}`Flow.apply_eq_maximalIntegralCurve`, {forward}`Flow.apply_eq_self_of_eq_zero`: the
+  orbits of a flow $`\varphi` whose orbits are integral curves of a $`C^1` field $`v` are the
+  maximal integral curves of $`v`, and the zeros of $`v` are rest points of $`\varphi`.
 
 ## References
 
-* [Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.][lee2012],
+* {cite "lee2012"}[Lee, J. M. (2012). _Introduction to Smooth Manifolds_. Springer New York.],
   Chapter 9, especially Theorem 9.12.
 -/
 
@@ -89,9 +98,9 @@ private theorem exists_common_Ioo_maximalIntegralCurveInterval
     · exact hδ.subset_maximalIntegralCurveInterval hδ0 hδx
         ⟨hδ0.1.trans_le hr0, hmax ▸ hr.2⟩
 
-/-- If `s` and `t` belong to the maximal interval through `x`, then `s - t` belongs to the
-maximal interval through the point reached at time `t`. This is the domain half of restarting an
-autonomous integral curve at time `t`. -/
+/-- If {lean}`s` and {lean}`t` belong to the maximal interval through {lean}`x`, then $`s - t`
+belongs to the maximal interval through the point reached at time {lean}`t`. This is the domain half
+of restarting an autonomous integral curve at time {lean}`t`. -/
 private theorem sub_mem_maximalIntegralCurveInterval
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x)
@@ -108,9 +117,9 @@ private theorem sub_mem_maximalIntegralCurveInterval
     ⟨by linarith [ht'.1], by linarith [ht'.2]⟩ (by simp)
     ⟨by linarith [hs'.1], by linarith [hs'.2]⟩
 
-/-- **The flow law for the maximal integral curve.** If both `t` and `t + s` lie in the maximal
-interval through `x`, restarting the curve at time `t` and running it for time `s` gives its value
-at time `t + s`. -/
+/-- *The flow law for the maximal integral curve.* If both {lean}`t` and $`t + s` lie in the maximal
+interval through {lean}`x`, restarting the curve at time {lean}`t` and running it for time {lean}`s`
+gives its value at time $`t + s`. -/
 theorem maximalIntegralCurve_add
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x)
@@ -132,7 +141,7 @@ theorem maximalIntegralCurve_add
   simpa only [comp_apply, add_comm] using
     hshift.eqOn_maximalIntegralCurve hv h0shift (by simp) hsshift
 
-/-- Restarting a maximal integral curve at time `t` translates its maximal interval by `-t`.
+/-- Restarting a maximal integral curve at time {lean}`t` translates its maximal interval by $`-t`.
 This characterizes the domain of the partial flow without reference to the chosen integral-curve
 witnesses. -/
 @[simp] theorem mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff
@@ -156,8 +165,9 @@ witnesses. -/
     simpa only [add_sub_cancel_left] using
       sub_mem_maximalIntegralCurveInterval hv ht hst
 
-/-- Set form of `mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`: the maximal interval
-after restarting at `t` is the preimage of the original interval under translation by `t`. -/
+/-- Set form of {name}`mem_maximalIntegralCurveInterval_maximalIntegralCurve_iff`: the maximal
+interval after restarting at {lean}`t` is the preimage of the original interval under translation by
+{lean}`t`. -/
 theorem maximalIntegralCurveInterval_maximalIntegralCurve_eq_preimage
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (ht : t ∈ maximalIntegralCurveInterval v x) :
@@ -168,8 +178,8 @@ theorem maximalIntegralCurveInterval_maximalIntegralCurve_eq_preimage
 
 /-! ### The domain and regularity of the maximal flow -/
 
-/-- The natural domain of the maximal flow of `v`, consisting of the pairs `(x, t)` for which the
-maximal integral curve through `x` is defined at time `t`. -/
+/-- The natural domain of the maximal flow of {lean}`v`, consisting of the pairs $`(x, t)` for which
+the maximal integral curve through $`x` is defined at time $`t`. -/
 def maximalIntegralCurveFlowDomain (v : (x : M) → TangentSpace I x) : Set (M × ℝ) :=
   {p | p.2 ∈ maximalIntegralCurveInterval v p.1}
 
@@ -188,8 +198,8 @@ theorem maximalIntegralCurveFlowDomain_eq_univ
   ext p
   simp [h]
 
-/-- A point is good for the order-`n + 1` maximal flow if the natural domain is a neighbourhood
-of that point and the total, junk-extended flow is `C^(n+1)` there. -/
+/-- A point is good for the order-$`n + 1` maximal flow if the natural domain is a neighbourhood
+of that point and the total, junk-extended flow is $`C^{n+1}` there. -/
 private def IsMaximalIntegralCurveFlowPoint (n : ℕ) (v : (x : M) → TangentSpace I x)
     (p : M × ℝ) : Prop :=
   maximalIntegralCurveFlowDomain v ∈ 𝓝 p ∧
@@ -284,8 +294,8 @@ private theorem IsMaximalIntegralCurveFlowPoint.add (n : ℕ)
   ring_nf at hadd
   simpa only [F, G, Function.comp_apply] using hadd
 
-/-- The regular times of the maximal trajectory through `x` that lie in a closed set `K`, on which
-the trajectory is continuous, form a closed set. -/
+/-- The regular times of the maximal trajectory through {lean}`x` that lie in a closed set
+{lean}`K`, on which the trajectory is continuous, form a closed set. -/
 private theorem isClosed_setOf_isMaximalIntegralCurveFlowPoint_inter [CompleteSpace E]
     (n : ℕ) [IsManifold I (n + 1 : ℕ) M]
     (hv : CMDiff (n + 1 : ℕ) (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) (x : M) {K : Set ℝ}
@@ -375,7 +385,7 @@ private theorem isMaximalIntegralCurveFlowPoint_of_mem [CompleteSpace E]
         exact ⟨_, mem_inter (mem_univ _) hz⟩)
   exact hKT (mem_univ (⟨t, htK⟩ : K))
 
-/-- **The natural domain of the maximal flow is open.** This is openness jointly in the initial
+/-- *The natural domain of the maximal flow is open.* This is openness jointly in the initial
 point and time, not merely openness of each individual maximal interval. -/
 theorem isOpen_maximalIntegralCurveFlowDomain [CompleteSpace E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
@@ -385,9 +395,9 @@ theorem isOpen_maximalIntegralCurveFlowDomain [CompleteSpace E]
   intro p hp
   exact (isMaximalIntegralCurveFlowPoint_of_mem (I := I) 0 hv hp).1
 
-/-- **Smoothness of the maximal flow.** The maximal flow of a `C^n` vector field, `1 ≤ n ≤ ∞`, on
-a boundaryless manifold modelled on a complete normed space is jointly `C^n` in its initial point
-and time on its natural domain. -/
+/-- *Smoothness of the maximal flow.* The maximal flow of a $`C^n` vector field,
+$`1 \le n \le \infty`, on a boundaryless manifold modelled on a complete normed space is jointly
+$`C^n` in its initial point and time on its natural domain. -/
 theorem contMDiffOn_maximalIntegralCurve [CompleteSpace E] {n : ℕ∞} (hn : 1 ≤ n)
     [IsManifold I n M] (hv : CMDiff n (fun y ↦ (⟨y, v y⟩ : TangentBundle I M))) :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) I n
@@ -405,7 +415,7 @@ theorem contMDiffOn_maximalIntegralCurve [CompleteSpace E] {n : ℕ∞} (hn : 1 
   exact (isMaximalIntegralCurveFlowPoint_of_mem (I := I) k (hv.of_le hkn)
     hp).2.contMDiffWithinAt.of_le (by exact_mod_cast hmk)
 
-/-- **Continuity of the maximal flow.** The maximal flow of a `C^1` vector field on a
+/-- *Continuity of the maximal flow.* The maximal flow of a $`C^1` vector field on a
 boundaryless manifold modelled on a complete normed space is jointly continuous in its initial
 point and time at every point of its natural domain. -/
 theorem continuousAt_maximalIntegralCurve [CompleteSpace E]
@@ -415,9 +425,10 @@ theorem continuousAt_maximalIntegralCurve [CompleteSpace E]
   (contMDiffOn_maximalIntegralCurve le_rfl hv).continuousOn.continuousAt
     ((isOpen_maximalIntegralCurveFlowDomain hv).mem_nhds hp)
 
-/-- **The ω-limit set of a forward maximal integral curve is invariant under the maximal flow.**
-If the maximal integral curve through `x` is defined for all positive time and `z` is one of its
-cluster points as `t → ∞`, then so is every point of the maximal integral curve through `z`. -/
+/-- *The ω-limit set of a forward maximal integral curve is invariant under the maximal flow.* If
+the maximal integral curve through {lean}`x` is defined for all positive time and {lean}`z` is one
+of its cluster points as $`t \to \infty`, then so is every point of the maximal integral curve
+through {lean}`z`. -/
 theorem mapClusterPt_atTop_maximalIntegralCurve [CompleteSpace E]
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hx : Ici 0 ⊆ maximalIntegralCurveInterval v x) {z : M}
@@ -440,9 +451,9 @@ theorem mapClusterPt_atTop_maximalIntegralCurve [CompleteSpace E]
 
 /-! ### Flows whose orbits are integral curves -/
 
-/-- **The orbits of a flow of `v` are the maximal integral curves of `v`.** If the orbits
-`t ↦ φ t x` of a flow `φ` are integral curves of a `C¹` vector field `v`, then they are the maximal
-integral curves of `v`. -/
+/-- *The orbits of a flow of {lean}`v` are the maximal integral curves of {lean}`v`.* If the orbits
+$`t \mapsto \varphi t x` of a flow {lean}`φ` are integral curves of a $`C^1` vector field {lean}`v`,
+then they are the maximal integral curves of {lean}`v`. -/
 theorem _root_.Flow.apply_eq_maximalIntegralCurve {φ : Flow ℝ M}
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hφ : ∀ x, IsMIntegralCurve (fun t ↦ φ t x) v) (t : ℝ) (x : M) :
@@ -451,8 +462,9 @@ theorem _root_.Flow.apply_eq_maximalIntegralCurve {φ : Flow ℝ M}
   rw [Flow.map_zero_apply] at h
   exact h.symm
 
-/-- **Zeros of `v` are rest points of a flow of `v`.** If the orbits of a flow `φ` are integral
-curves of a `C¹` vector field `v`, then `φ` fixes every point at which `v` vanishes. -/
+/-- *Zeros of {lean}`v` are rest points of a flow of {lean}`v`.* If the orbits of a flow {lean}`φ`
+are integral curves of a $`C^1` vector field {lean}`v`, then {lean}`φ` fixes every point at which
+{lean}`v` vanishes. -/
 theorem _root_.Flow.apply_eq_self_of_eq_zero {φ : Flow ℝ M}
     (hv : CMDiff 1 (fun y ↦ (⟨y, v y⟩ : TangentBundle I M)))
     (hφ : ∀ x, IsMIntegralCurve (fun t ↦ φ t x) v) {p : M} (hp : v p = 0) (t : ℝ) :

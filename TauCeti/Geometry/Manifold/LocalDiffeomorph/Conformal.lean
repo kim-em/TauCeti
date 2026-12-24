@@ -10,63 +10,69 @@ public import Mathlib.Geometry.Manifold.Riemannian.Basic
 public import TauCeti.Analysis.Calculus.Conformal.Liouville
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitions between conformal charts
 
-Let `φ` and `ψ` be partial diffeomorphisms from a manifold `M` into a real inner product space `F`.
-Say that they are *conformally related* at a point `x` of both sources if the pulled-back inner
-products agree up to a factor `ρ`:
+Let $`\varphi` and $`\psi` be partial diffeomorphisms from a manifold $`M` into a real inner product
+space $`F`. Say that they are _conformally related_ at a point $`x` of both sources if the
+pulled-back inner products agree up to a factor $`\rho`:
 
-`⟪Dψ(x) u, Dψ(x) v⟫ = ρ ⟪Dφ(x) u, Dφ(x) v⟫` for all tangent vectors `u`, `v` at `x`.
+$`\langle D\psi(x) u, D\psi(x) v\rangle = \rho \langle D\varphi(x) u, D\varphi(x) v\rangle` for all
+tangent vectors $`u`, $`v` at $`x`.
 
-When `F` is nontrivial, such a factor is automatically positive
-(`PartialDiffeomorph.pos_of_inner_mfderiv`).
+When $`F` is nontrivial, such a factor is automatically positive
+({forward}`PartialDiffeomorph.pos_of_inner_mfderiv`).
 
-This is the case for any two *conformal Euclidean charts* of a Riemannian metric `g`, that is,
-charts in which `g` is a positive multiple of the pulled-back inner product of `F`, as produced
+This is the case for any two _conformal Euclidean charts_ of a Riemannian metric $`g`, that is,
+charts in which $`g` is a positive multiple of the pulled-back inner product of $`F`, as produced
 for a locally conformally flat metric by
-`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.exists_partialDiffeomorph_ball`.
+{name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.ConformallyFlat.Chart")}`Bundle.ContMDiffRiemannianMetric.IsLocallyConformallyFlat.exists_partialDiffeomorph_ball`.
 
-At such a point the transition `z ↦ ψ (φ⁻¹ z)` scales inner products by `ρ` at `φ x`
-(`PartialDiffeomorph.inner_fderiv_comp_symm`), so it is conformal there
-(`PartialDiffeomorph.conformalAt_comp_symm`). This holds in every dimension. In dimension at least
-`3`, Liouville's theorem (`TauCeti.exists_eq_smul_linearIsometry_add_or_inversion_of_conformalAt`)
-then makes the transition the restriction of a Möbius transformation: on a connected open subset
-`W` of both sources on which `φ` and `ψ` are conformally related and `C³`, there are `r > 0`, a
-linear isometry `A` of `F` and a vector `a` such that either `ψ = r • A φ + a` on `W`, or
-`ψ = r • A (inversion b 1 φ) + a` on `W` for a point `b ∉ φ '' W`
-(`PartialDiffeomorph.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_mfderiv`). For the
-conformal charts of a Riemannian metric, the conformal factors of the charts are automatically
-positive (`Bundle.ContMDiffRiemannianMetric.pos_of_inner_eq_mul_inner_mfderiv`) and the
+At such a point the transition $`z \mapsto \psi(\varphi^{-1}(z))` scales inner products by $`\rho`
+at $`\varphi x` ({forward}`PartialDiffeomorph.inner_fderiv_comp_symm`), so it is conformal there
+({forward}`PartialDiffeomorph.conformalAt_comp_symm`). This holds in every dimension. In dimension
+at least $`3`, Liouville's theorem
+({name}`TauCeti.exists_eq_smul_linearIsometry_add_or_inversion_of_conformalAt`) then makes the
+transition the restriction of a Möbius transformation: on a connected open subset $`W` of both
+sources on which $`\varphi` and $`\psi` are conformally related and $`C^3`, there are $`r > 0`, a
+linear isometry $`A` of $`F` and a vector $`a` such that either $`\psi = r \cdot A \varphi + a` on
+$`W`, or $`\psi = r \cdot A(\operatorname{inversion}(b, 1, \varphi)) + a` on $`W` for a point
+$`b \notin \varphi '' W`
+({forward}`PartialDiffeomorph.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_mfderiv`). For
+the conformal charts of a Riemannian metric, the conformal factors of the charts are automatically
+positive ({forward}`Bundle.ContMDiffRiemannianMetric.pos_of_inner_eq_mul_inner_mfderiv`) and the
 hypothesis is satisfied
-(`Bundle.ContMDiffRiemannianMetric.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_eq`).
+({forward}`Bundle.ContMDiffRiemannianMetric.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_eq`).
 
 This is the transition theorem for the conformal atlas of a locally conformally flat manifold of
-dimension at least `3`: its conformal charts differ by Möbius transformations, which is what makes
+dimension at least $`3`: its conformal charts differ by Möbius transformations, which is what makes
 the analytic continuation of a conformal chart along paths, and hence the developing map,
-possible. In dimension `2` the transitions are only holomorphic or antiholomorphic.
+possible. In dimension $`2` the transitions are only holomorphic or antiholomorphic.
 
 ## Main results
 
-* `PartialDiffeomorph.inner_fderiv_comp_symm`: the transition between conformally related partial
-  diffeomorphisms scales inner products by the relating factor.
-* `PartialDiffeomorph.pos_of_inner_mfderiv`: the relating factor is positive when `F` is
+* {forward}`PartialDiffeomorph.inner_fderiv_comp_symm`: the transition between conformally related
+  partial diffeomorphisms scales inner products by the relating factor.
+* {forward}`PartialDiffeomorph.pos_of_inner_mfderiv`: the relating factor is positive when $`F` is
   nontrivial.
-* `PartialDiffeomorph.conformalAt_comp_symm`: such a transition is conformal.
-* `PartialDiffeomorph.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_mfderiv`: in
-  dimension at least `3`, on a connected open set the transition is a similarity or a similarity
+* {forward}`PartialDiffeomorph.conformalAt_comp_symm`: such a transition is conformal.
+* {forward}`PartialDiffeomorph.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_mfderiv`: in
+  dimension at least $`3`, on a connected open set the transition is a similarity or a similarity
   composed with an inversion.
-* `Bundle.ContMDiffRiemannianMetric.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_eq`:
+* {forward}`Bundle.ContMDiffRiemannianMetric.exists_eq_smul_linearIsometry_add_or_inversion_of_inner_eq`:
   the same for two conformal Euclidean charts of a Riemannian metric.
-* `Bundle.ContMDiffRiemannianMetric.pos_of_inner_eq_mul_inner_mfderiv`: the conformal factor of a
-  conformal Euclidean chart of a Riemannian metric is positive.
+* {forward}`Bundle.ContMDiffRiemannianMetric.pos_of_inner_eq_mul_inner_mfderiv`: the conformal
+  factor of a conformal Euclidean chart of a Riemannian metric is positive.
 
 ## References
 
-* J. M. Lee and T. H. Parker, *The Yamabe problem*, Bull. Amer. Math. Soc. 17 (1987), 37–91,
+* J. M. Lee and T. H. Parker, _The Yamabe problem_, Bull. Amer. Math. Soc. 17 (1987), 37–91,
   Section 10 (Theorem 10.4 and the developing map of a locally conformally flat manifold).
-* R. Schoen and S.-T. Yau, *Conformally flat manifolds, Kleinian groups and scalar curvature*,
+* R. Schoen and S.-T. Yau, _Conformally flat manifolds, Kleinian groups and scalar curvature_,
   Invent. Math. 92 (1988), 47–71.
 -/
 
@@ -83,10 +89,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace PartialDiffeomorph
 
-/-- **Transitions between conformally related charts scale inner products.** If two partial
-diffeomorphisms `φ`, `ψ` into a real inner product space `F` satisfy
-`⟪Dψ(x) u, Dψ(x) v⟫ = ρ ⟪Dφ(x) u, Dφ(x) v⟫` at a point `x` of both sources, then the derivative
-of the transition `z ↦ ψ (φ⁻¹ z)` at `φ x` multiplies inner products by `ρ`. -/
+/-- *Transitions between conformally related charts scale inner products.* If two partial
+diffeomorphisms {lean}`φ`, {lean}`ψ` into a real inner product space {lean}`F` satisfy
+$`\langle D\psi(x) u, D\psi(x) v\rangle = \rho \langle D\varphi(x) u, D\varphi(x) v\rangle` at a
+point {lean}`x` of both sources, then the derivative of the transition
+$`z \mapsto \psi(\varphi^{-1}(z))` at {lean}`φ x` multiplies inner products by {lean}`ρ`.
+-/
 theorem inner_fderiv_comp_symm (φ ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F n) (hn : n ≠ 0) {x : M}
     (hφ : x ∈ φ.source) (hψ : x ∈ ψ.source) {ρ : ℝ}
     (hρ : ∀ u v : TangentSpace I x,
@@ -106,9 +114,10 @@ theorem inner_fderiv_comp_symm (φ ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F n)
   rw [hD, hD]
   exact hρ u' v'
 
-/-- **The factor relating two charts into a nontrivial space is positive.** If two partial
-diffeomorphisms `φ`, `ψ` into a nontrivial real inner product space `F` satisfy
-`⟪Dψ(x) u, Dψ(x) v⟫ = ρ ⟪Dφ(x) u, Dφ(x) v⟫` at a point `x` of the source of `ψ`, then `ρ > 0`. -/
+/-- *The factor relating two charts into a nontrivial space is positive.* If two partial
+diffeomorphisms {lean}`φ`, {lean}`ψ` into a nontrivial real inner product space {lean}`F` satisfy
+$`\langle D\psi(x) u, D\psi(x) v\rangle = \rho \langle D\varphi(x) u, D\varphi(x) v\rangle` at a
+point {lean}`x` of the source of {lean}`ψ`, then $`\rho > 0`. -/
 theorem pos_of_inner_mfderiv [Nontrivial F] (φ ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F n)
     (hn : n ≠ 0) {x : M} (hψ : x ∈ ψ.source) {ρ : ℝ}
     (hρ : ∀ u v : TangentSpace I x,
@@ -121,10 +130,11 @@ theorem pos_of_inner_mfderiv [Nontrivial F] (φ ψ : PartialDiffeomorph I 𝓘(�
   rw [hρ u u, real_inner_self_eq_norm_sq] at hg
   exact pos_of_mul_pos_left hg (sq_nonneg _)
 
-/-- **Transitions between conformally related charts are conformal.** If two partial
-diffeomorphisms `φ`, `ψ` into a real inner product space `F` satisfy
-`⟪Dψ(x) u, Dψ(x) v⟫ = ρ ⟪Dφ(x) u, Dφ(x) v⟫` at a point `x` of both sources, then the transition
-`z ↦ ψ (φ⁻¹ z)` is conformal at `φ x`. -/
+/-- *Transitions between conformally related charts are conformal.* If two partial diffeomorphisms
+{lean}`φ`, {lean}`ψ` into a real inner product space {lean}`F` satisfy
+$`\langle D\psi(x) u, D\psi(x) v\rangle = \rho \langle D\varphi(x) u, D\varphi(x) v\rangle` at a
+point {lean}`x` of both sources, then the transition $`z \mapsto \psi(\varphi^{-1}(z))` is conformal
+at {lean}`φ x`. -/
 theorem conformalAt_comp_symm (φ ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F n) (hn : n ≠ 0) {x : M}
     (hφ : x ∈ φ.source) (hψ : x ∈ ψ.source) {ρ : ℝ}
     (hρ : ∀ u v : TangentSpace I x,
@@ -136,13 +146,15 @@ theorem conformalAt_comp_symm (φ ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F n) 
   · exact conformalAt_iff'.2
       ⟨ρ, φ.pos_of_inner_mfderiv ψ hn hψ hρ, φ.inner_fderiv_comp_symm ψ hn hφ hψ hρ⟩
 
-/-- **Liouville's theorem for transitions between conformal charts.** Let `φ`, `ψ` be `C³`
-partial diffeomorphisms from `M` into a real inner product space `F` of finite dimension at
-least `3`, and let `W` be a connected open subset of both sources at each point `x` of which
-`⟪Dψ(x) u, Dψ(x) v⟫ = ρ ⟪Dφ(x) u, Dφ(x) v⟫` for some `ρ`. Then `ψ` is a Möbius
-transformation of `φ` on `W`: there are `r > 0`, a linear isometry `A` and a vector `a` such that
-either `ψ x = r • A (φ x) + a` on `W`, or `ψ x = r • A (inversion b 1 (φ x)) + a` on `W` for
-some point `b ∉ φ '' W`. -/
+/-- *Liouville's theorem for transitions between conformal charts.* Let {lean}`φ`, {lean}`ψ` be
+$`C^3` partial diffeomorphisms from {lean}`M` into a real inner product space {lean}`F` of finite
+dimension at least $`3`, and let {lean}`W` be a connected open subset of both sources at each point
+$`x` of which
+$`\langle D\psi(x) u, D\psi(x) v\rangle = \rho \langle D\varphi(x) u, D\varphi(x) v\rangle` for some
+$`\rho`. Then {lean}`ψ` is a Möbius transformation of {lean}`φ` on {lean}`W`: there are $`r > 0`, a
+linear isometry $`A` and a vector $`a` such that either $`\psi(x) = r \cdot A(\varphi(x)) + a` on
+{lean}`W`, or $`\psi(x) = r \cdot A(\operatorname{inversion}(b, 1, \varphi(x))) + a` on {lean}`W`
+for some point $`b \notin \varphi '' W`. -/
 theorem exists_eq_smul_linearIsometry_add_or_inversion_of_inner_mfderiv [FiniteDimensional ℝ F]
     (φ ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F n) (hF : 3 ≤ Module.finrank ℝ F) (hn : 3 ≤ n)
     {W : Set M} (hWo : IsOpen W) (hWc : IsConnected W) (hWφ : W ⊆ φ.source)
@@ -183,9 +195,10 @@ namespace Bundle.ContMDiffRiemannianMetric
 
 variable [IsManifold I 1 M] {k : ℕ∞ω}
 
-/-- **The factor of a conformal chart is positive.** If a Riemannian metric `g` is a multiple
-`g = c ⟪Dχ ·, Dχ ·⟫` of the pulled-back inner product along a partial diffeomorphism `χ` into a
-nontrivial real inner product space at a point `x` of its source, then `c > 0`. -/
+/-- *The factor of a conformal chart is positive.* If a Riemannian metric {lean}`g` is a multiple
+$`g = c \langle D\chi \cdot, D\chi \cdot\rangle` of the pulled-back inner product along a partial
+diffeomorphism {lean}`χ` into a nontrivial real inner product space at a point {lean}`x` of its
+source, then $`c > 0`. -/
 theorem pos_of_inner_eq_mul_inner_mfderiv [Nontrivial F]
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     (χ : PartialDiffeomorph I 𝓘(ℝ, F) M F n) (hn : n ≠ 0) {x : M} (hx : x ∈ χ.source) {c : ℝ}
@@ -201,14 +214,17 @@ theorem pos_of_inner_eq_mul_inner_mfderiv [Nontrivial F]
   rw [hχ u u, real_inner_self_eq_norm_sq] at hg
   exact pos_of_mul_pos_left hg (sq_nonneg _)
 
-/-- **Liouville's theorem for the conformal charts of a Riemannian metric.** Let `g` be a
-Riemannian metric on `M`, let `φ`, `ψ` be `C³` partial diffeomorphisms from `M` into a real
-inner product space `F` of finite dimension at least `3`, and let `W` be a connected open subset
-of both sources on which `g` is a multiple of the pulled-back inner product of `F` along each of
-them: `g = c_φ ⟪Dφ ·, Dφ ·⟫` and `g = c_ψ ⟪Dψ ·, Dψ ·⟫` on `W`. Then there are `r > 0`, a linear
-isometry `A` and a vector `a` such that either `ψ x = r • A (φ x) + a` on `W`, or
-`ψ x = r • A (inversion b 1 (φ x)) + a` on `W` for some point `b ∉ φ '' W`. The factors `c_φ` and
-`c_ψ` are automatically positive on `W` (`pos_of_inner_eq_mul_inner_mfderiv`). -/
+/-- *Liouville's theorem for the conformal charts of a Riemannian metric.* Let {lean}`g` be a
+Riemannian metric on {lean}`M`, let {lean}`φ`, {lean}`ψ` be $`C^3` partial diffeomorphisms from
+{lean}`M` into a real inner product space {lean}`F` of finite dimension at least $`3`, and let
+{lean}`W` be a connected open subset of both sources on which {lean}`g` is a multiple of the
+pulled-back inner product of {lean}`F` along each of them:
+$`g = c_{\varphi} \langle D\varphi \cdot, D\varphi \cdot\rangle` and
+$`g = c_{\psi} \langle D\psi \cdot, D\psi \cdot\rangle` on {lean}`W`. Then there are $`r > 0`, a
+linear isometry $`A` and a vector $`a` such that either $`\psi(x) = r \cdot A(\varphi(x)) + a` on
+{lean}`W`, or $`\psi(x) = r \cdot A(\operatorname{inversion}(b, 1, \varphi(x))) + a` on {lean}`W`
+for some point $`b \notin \varphi '' W`. The factors $`c_{\varphi}` and $`c_{\psi}` are
+automatically positive on {lean}`W` ({name}`pos_of_inner_eq_mul_inner_mfderiv`). -/
 theorem exists_eq_smul_linearIsometry_add_or_inversion_of_inner_eq [FiniteDimensional ℝ F]
     (g : ContMDiffRiemannianMetric I k E (fun x : M ↦ TangentSpace I x))
     (hF : 3 ≤ Module.finrank ℝ F) (hn : 3 ≤ n) {φ ψ : PartialDiffeomorph I 𝓘(ℝ, F) M F n}

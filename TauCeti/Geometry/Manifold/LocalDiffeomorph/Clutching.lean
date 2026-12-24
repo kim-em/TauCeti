@@ -8,26 +8,29 @@ module
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import TauCeti.Topology.VectorBundle.Complex.Clutching
 import Mathlib.Geometry.Manifold.ContMDiffMFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clutching numbers of tangent bundles under local biholomorphisms
 
 The tangent bundle of a complex manifold modelled on a finite-dimensional complex vector space is a
-complex vector bundle, so it has a clutching number homomorphism `π₂(M, x) → ℤ`
-(`TauCeti.clutchingNumberHom`), the first Chern number `c₁(TM)` read on spheres. This file shows
-that a local biholomorphism `f : M → N` preserves it: the clutching number of `TN` on the image
-`f_* a` of a class `a ∈ π₂(M, x)` is the clutching number of `TM` on `a`
-(`IsLocalDiffeomorph.clutchingNumberHom_tangentSpace_map`). Indeed the differentials of `f` are
-complex-linear isomorphisms `T_x M ≃ T_{f x} N`, and they form the tangent map, which is
-continuous on total spaces; the naturality of clutching numbers
-(`TauCeti.clutchingNumberHom_map_of_continuousLinearEquiv`) then applies.
+complex vector bundle, so it has a clutching number homomorphism $`\pi_2(M, x) \to \mathbb{Z}`
+({name}`TauCeti.clutchingNumberHom`), the first Chern number $`c_1(TM)` read on spheres. This file
+shows that a local biholomorphism $`f : M \to N` preserves it: the clutching number of $`TN` on the
+image $`f_* a` of a class $`a \in \pi_2(M, x)` is the clutching number of $`TM` on $`a`
+({forward}`IsLocalDiffeomorph.clutchingNumberHom_tangentSpace_map`). Indeed the differentials of
+$`f` are complex-linear isomorphisms $`T_x M \simeq T_{f x} N`, and they form the tangent map, which
+is continuous on total spaces; the naturality of clutching numbers
+({name}`TauCeti.clutchingNumberHom_map_of_continuousLinearEquiv`) then applies.
 
 This transports first Chern numbers between biholomorphic models of one complex manifold, for
 instance from complex projective space to the symmetric powers of the Riemann sphere.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number by clutching and its naturality).
 -/
 
@@ -44,10 +47,10 @@ variable {E E' M N : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDi
   [TopologicalSpace N] [ChartedSpace E' N] [IsManifold 𝓘(ℂ, E') 1 N]
   {n : WithTop ℕ∞} {f : M → N}
 
-/-- **Local biholomorphisms preserve first Chern numbers.** Let `f : M → N` be a `C^n` local
-biholomorphism of complex manifolds, `n ≠ 0`. The clutching number of the tangent bundle of `N`
-on the image `f_* a ∈ π₂(N, y)` of a class `a ∈ π₂(M, x)`, with `f x = y`, is the clutching
-number of the tangent bundle of `M` on `a`. -/
+/-- *Local biholomorphisms preserve first Chern numbers.* Let $`f : M \to N` be a $`C^n` local
+biholomorphism of complex manifolds, $`n \ne 0`. The clutching number of the tangent bundle of
+{lean}`N` on the image $`f_* a \in \pi_2(N, y)` of a class $`a \in \pi_2(M, x)`, with
+{lean}`f x = y`, is the clutching number of the tangent bundle of {lean}`M` on {lean}`a`. -/
 theorem clutchingNumberHom_tangentSpace_map (hf : IsLocalDiffeomorph 𝓘(ℂ, E) 𝓘(ℂ, E') n f)
     (hn : n ≠ 0) {x : M} {y : N} (hfx : f x = y) (a : π_ 2 M x) :
     TauCeti.clutchingNumberHom E' (TangentSpace 𝓘(ℂ, E')) y

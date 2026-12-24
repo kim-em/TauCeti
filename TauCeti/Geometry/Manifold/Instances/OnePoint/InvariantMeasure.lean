@@ -19,52 +19,64 @@ import TauCeti.MeasureTheory.Group.Action
 import TauCeti.Topology.Algebra.Matrix.ProjectiveSpecialLinearGroup
 import TauCeti.Topology.Algebra.Projectivization
 import TauCeti.Topology.Compactification.OnePoint.Amenable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant measures on the projective line and Furstenberg's lemma
 
-An escaping sequence of Möbius transformations in `PSL(2, 𝕜)` over a proper nontrivially normed
-field `𝕜` degenerates along a subsequence to a constant `b : OnePoint 𝕜` away from an exceptional
-point `a` (`OnePoint.exists_tendsto_psl_smul_of_tendsto_cocompact`). Passing to a further
-subsequence so that the image of `a` also converges to a point `c`, every open neighborhood `W` of
-`{b, c}` eventually absorbs the orbit of every point of `OnePoint 𝕜`. If a finite Borel measure `μ`
-on `OnePoint 𝕜` is preserved by the sequence, monotone continuity from below shows that `W` carries
-full `μ`-measure; writing `{b, c}` as a countable intersection of open sets concludes that `μ` is
-supported on `{b, c}`.
+An escaping sequence of Möbius transformations in $`\operatorname{PSL}(2, \mathbb{k})` over a proper
+nontrivially normed field $`\mathbb{k}` degenerates along a subsequence to a constant
+$`b` in {forward_lean}`OnePoint 𝕜` away from an exceptional point $`a`
+({name}`OnePoint.exists_tendsto_psl_smul_of_tendsto_cocompact`). Passing to a further subsequence so
+that the image of $`a` also converges to a point $`c`, every open neighborhood $`W` of $`\{b, c\}`
+eventually absorbs the orbit of every point of {forward_lean}`OnePoint 𝕜`. If a finite Borel measure
+$`\mu` on {forward_lean}`OnePoint 𝕜` is preserved by the sequence, monotone continuity from below
+shows that $`W` carries full $`\mu`-measure; writing $`\{b, c\}` as a countable intersection of open
+sets concludes that $`\mu` is supported on $`\{b, c\}`.
 
-This is Furstenberg's boundary concentration lemma in rank one. When `μ` is nonzero, at least one
-of `b` or `c` is an atom of `μ`. For a subgroup `Γ ≤ PSL(2, 𝕜)` preserving `μ`, any atom has finite
-`Γ`-orbit (`MeasureTheory.finite_orbit_of_measure_singleton_ne_zero`). When `Γ` is discrete in
-`PSL(2, 𝕜)`:
+This is Furstenberg's boundary concentration lemma in rank one. When $`\mu` is nonzero, at least one
+of $`b` or $`c` is an atom of $`\mu`. For a subgroup $`\Gamma \le \operatorname{PSL}(2, \mathbb{k})`
+preserving $`\mu`, any atom has finite $`\Gamma`-orbit
+({name}`MeasureTheory.finite_orbit_of_measure_singleton_ne_zero`). When $`\Gamma` is discrete in
+$`\operatorname{PSL}(2, \mathbb{k})`:
 
-* if `Γ` is finite, it is amenable;
-* if `Γ` is infinite, it is closed in `PSL(2, 𝕜)` with discrete topology, so an enumeration of a
-  countable infinite subset escapes to `cocompact PSL(2, 𝕜)`, producing an atom with finite
-  `Γ`-orbit; since point stabilizers in `PSL(2, 𝕜)` are amenable
-  (`OnePoint.amenable_psl_stabilizer`), `Γ` is amenable (`TauCeti.Amenable.of_finite_orbit`).
+* if $`\Gamma` is finite, it is amenable;
+* if $`\Gamma` is infinite, it is closed in $`\operatorname{PSL}(2, \mathbb{k})` with discrete
+  topology, so an enumeration of a countable infinite subset escapes to the filter
+  {name}`Filter.cocompact` on $`\operatorname{PSL}(2, \mathbb{k})`, producing an atom with finite
+  $`\Gamma`-orbit; since point stabilizers in $`\operatorname{PSL}(2, \mathbb{k})` are amenable
+  ({name}`OnePoint.amenable_psl_stabilizer`), $`\Gamma` is amenable
+  ({name}`TauCeti.Amenable.of_finite_orbit`).
 
-Specializing to `𝕜 = ℝ`, any group `G` admitting an injective homomorphism `ι : G →* SL(2, ℤ)` that
-preserves a nonzero finite Borel measure on `OnePoint ℝ` through `sl2zToPSL2R` is amenable: its
-projective image in `PSL(2, ℝ)` is discrete (`Subgroup.discreteTopology_map_sl2zToPSL2R`), and the
-kernel of `sl2zToPSL2R ∘ ι` embeds into the center of `SL(2, ℤ)`.
+Specializing to $`\mathbb{k} = \mathbb{R}`, any group $`G` admitting an injective homomorphism
+$`\iota \colon G \to \operatorname{SL}(2, \mathbb{Z})` that preserves a nonzero finite Borel measure
+on {lean}`OnePoint ℝ` through {name}`sl2zToPSL2R` is amenable: its projective image in
+$`\operatorname{PSL}(2, \mathbb{R})`
+is discrete ({name}`Subgroup.discreteTopology_map_sl2zToPSL2R`), and the kernel of
+{forward_lean}`sl2zToPSL2R ∘ ι` embeds into the center of $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## Main results
 
-* `OnePoint.exists_measure_compl_pair_eq_zero_of_tendsto_psl_cocompact`: a finite Borel measure on
-  `OnePoint 𝕜` preserved by an escaping sequence in `PSL(2, 𝕜)` is supported on at most two points.
-* `OnePoint.exists_measure_singleton_ne_zero_of_tendsto_psl_cocompact`: if the measure is nonzero,
-  it has an atom.
-* `Subgroup.amenable_of_discreteTopology_psl`: a discrete subgroup of `PSL(2, 𝕜)` preserving a
-  nonzero finite Borel measure on `OnePoint 𝕜` is amenable.
-* `TauCeti.amenable_of_injective_sl2z_of_map_smul_eq` and
-  `TauCeti.hasFoelnerSets_of_injective_sl2z_of_map_smul_eq`: a group embedding into `SL(2, ℤ)` and
-  preserving a nonzero finite Borel measure on `OnePoint ℝ` is amenable and has Følner sets.
+* {forward}`OnePoint.exists_measure_compl_pair_eq_zero_of_tendsto_psl_cocompact`: a finite Borel
+  measure on {forward_lean}`OnePoint 𝕜` preserved by an escaping sequence in
+  $`\operatorname{PSL}(2, \mathbb{k})` is supported on at most two points.
+* {forward}`OnePoint.exists_measure_singleton_ne_zero_of_tendsto_psl_cocompact`: if the measure is
+  nonzero, it has an atom.
+* {forward}`Subgroup.amenable_of_discreteTopology_psl`: a discrete subgroup of
+  $`\operatorname{PSL}(2, \mathbb{k})` preserving a nonzero finite Borel measure on
+  {forward_lean}`OnePoint 𝕜` is amenable.
+* {forward}`TauCeti.amenable_of_injective_sl2z_of_map_smul_eq` and
+  {forward}`TauCeti.hasFoelnerSets_of_injective_sl2z_of_map_smul_eq`: a group embedding into
+  $`\operatorname{SL}(2, \mathbb{Z})` and preserving a nonzero finite Borel measure on
+  {lean}`OnePoint ℝ` is amenable and has Følner sets.
 
 ## References
 
-* H. Furstenberg, *A Poisson formula for semi-simple Lie groups*, Annals of Mathematics 77 (1963),
+* H. Furstenberg, _A Poisson formula for semi-simple Lie groups_, Annals of Mathematics 77 (1963),
   335–386.
-* R. J. Zimmer, *Ergodic Theory and Semisimple Groups*, Monographs in Mathematics 81, Birkhäuser,
+* R. J. Zimmer, _Ergodic Theory and Semisimple Groups_, Monographs in Mathematics 81, Birkhäuser,
   1984, §3.2.
 -/
 
@@ -80,9 +92,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [DecidableEq 𝕜] [Prope
 
 namespace OnePoint
 
-/-- **Furstenberg's concentration lemma on the projective line.** If a sequence `g : ℕ → PSL(2, 𝕜)`
-escapes every compact subset of `PSL(2, 𝕜)` and preserves a finite Borel measure `μ` on
-`OnePoint 𝕜`, then `μ` is supported on a set of at most two points. -/
+/-- *Furstenberg's concentration lemma on the projective line.* If a sequence
+$`g : \mathbb{N} \to \operatorname{PSL}(2, \mathbb{k})` escapes every compact subset of
+$`\operatorname{PSL}(2, \mathbb{k})` and preserves a finite Borel measure {lean}`μ` on
+{lean}`OnePoint 𝕜`, then {lean}`μ` is supported on a set of at most two points. -/
 theorem exists_measure_compl_pair_eq_zero_of_tendsto_psl_cocompact
     {μ : Measure (OnePoint 𝕜)} [IsFiniteMeasure μ] {g : ℕ → PSL(2, 𝕜)}
     (hg : Tendsto g atTop (cocompact PSL(2, 𝕜)))
@@ -128,8 +141,8 @@ theorem exists_measure_compl_pair_eq_zero_of_tendsto_psl_cocompact
   rw [hcompl, measure_iUnion_null_iff]
   exact fun n ↦ hopen_compl_zero (hUopen n) (hUeq ▸ iInter_subset U n)
 
-/-- If a nonzero finite Borel measure on `OnePoint 𝕜` is preserved by an escaping sequence in
-`PSL(2, 𝕜)`, then it has an atom. -/
+/-- If a nonzero finite Borel measure on {lean}`OnePoint 𝕜` is preserved by an escaping sequence in
+$`\operatorname{PSL}(2, \mathbb{k})`, then it has an atom. -/
 theorem exists_measure_singleton_ne_zero_of_tendsto_psl_cocompact
     {μ : Measure (OnePoint 𝕜)} [IsFiniteMeasure μ] (hμ : μ ≠ 0) {g : ℕ → PSL(2, 𝕜)}
     (hg : Tendsto g atTop (cocompact PSL(2, 𝕜)))
@@ -150,8 +163,8 @@ end OnePoint
 
 namespace Subgroup
 
-/-- A discrete subgroup of `PSL(2, 𝕜)` that preserves a nonzero finite Borel measure on
-`OnePoint 𝕜` is amenable. -/
+/-- A discrete subgroup of $`\operatorname{PSL}(2, \mathbb{k})` that preserves a nonzero finite
+Borel measure on {lean}`OnePoint 𝕜` is amenable. -/
 theorem amenable_of_discreteTopology_psl (Γ : Subgroup PSL(2, 𝕜)) [DiscreteTopology Γ]
     {μ : Measure (OnePoint 𝕜)} [IsFiniteMeasure μ] [SMulInvariantMeasure Γ (OnePoint 𝕜) μ]
     (hμ : μ ≠ 0) : TauCeti.Amenable Γ := by
@@ -184,8 +197,9 @@ namespace TauCeti
 
 open scoped IsMulCommutative
 
-/-- A topological group admitting an injective homomorphism into `SL(2, ℤ)` that preserves a
-nonzero finite Borel measure on `OnePoint ℝ` through `sl2zToPSL2R` is amenable. -/
+/-- A topological group admitting an injective homomorphism into $`\operatorname{SL}(2, \mathbb{Z})`
+that preserves a nonzero finite Borel measure on {lean}`OnePoint ℝ` through {name}`sl2zToPSL2R` is
+amenable. -/
 theorem amenable_of_injective_sl2z_of_map_smul_eq {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] {ι : G →* SL(2, ℤ)} (hι : Function.Injective ι)
     {_ : MeasurableSpace (OnePoint ℝ)} [BorelSpace (OnePoint ℝ)]
@@ -213,8 +227,9 @@ theorem amenable_of_injective_sl2z_of_map_smul_eq {G : Type*} [Group G] [Topolog
   have : Amenable φ.ker := Amenable.of_injective ψ hψ
   exact Amenable.of_ker_le_range φ.ker.subtype φ (by simp)
 
-/-- A group admitting an injective homomorphism into `SL(2, ℤ)` that preserves a nonzero finite
-Borel measure on `OnePoint ℝ` through `sl2zToPSL2R` has Følner sets. -/
+/-- A group admitting an injective homomorphism into $`\operatorname{SL}(2, \mathbb{Z})` that
+preserves a nonzero finite Borel measure on {lean}`OnePoint ℝ` through {name}`sl2zToPSL2R` has
+Følner sets. -/
 theorem hasFoelnerSets_of_injective_sl2z_of_map_smul_eq {G : Type*} [Group G]
     {ι : G →* SL(2, ℤ)} (hι : Function.Injective ι)
     {_ : MeasurableSpace (OnePoint ℝ)} [BorelSpace (OnePoint ℝ)]

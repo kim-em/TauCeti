@@ -13,58 +13,66 @@ public import TauCeti.LinearAlgebra.Matrix.ProjectiveSpecialLinearGroup.SpecialU
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Matrix.UnitaryGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SpecialLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius transformations preserving the Fubini–Study form
 
-The Möbius transformations `z ↦ (a * z + b) / (c * z + d)` of the Riemann sphere `OnePoint ℂ` are
-smooth maps of the underlying real surface. This file determines which of them preserve the
-Fubini–Study form `ω_FS` (`OnePoint.fubiniStudyForm`): for `A ∈ SL(2, ℂ)`, the transformation of
-`A` pulls `ω_FS` back to itself exactly when `A` is unitary
-(`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_unitaryGroup`). Passing to
-`PSL(2, ℂ) = SL(2, ℂ) ⧸ {±1}`, the Möbius transformations preserving `ω_FS` are exactly the
-elements of the projective special unitary group `PSU(2)`, the range of
-`Matrix.specialUnitaryGroup.toPSL`
-(`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_range_toPSL`). Classically `PSU(2)` is
-the rotation group of the round sphere; the comparison with the round metric is
-`OnePoint.forall_eval₂_fubiniStudyForm_mfderiv_smul_I_mul_iff_mem_range_toPSL`, in
-`TauCeti.Geometry.Manifold.Instances.OnePoint.Isometry`.
-More generally, the transformation of `M ∈ GL(2, ℂ)` preserves `ω_FS` exactly when `Mᴴ M` is a
-real scalar matrix, that is, when `M` is a nonzero multiple of a unitary matrix
-(`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_exists_star_mul_self_eq_scalar`), since `M`
-is a matrix of `SL(2, ℂ)` times a scalar matrix, which acts trivially. In terms of the
-diffeomorphisms of the Riemann sphere, for `a ≠ 0` the Möbius transformations preserving the
-area form `a • ω_FS` are exactly those of `PSU(2)`
-(`OnePoint.smul_mem_diffeomorphStabilizer_smul_fubiniStudyForm_iff`).
+The Möbius transformations $`z \mapsto (a \cdot z + b) / (c \cdot z + d)` of the Riemann sphere
+{lean}`OnePoint ℂ` are smooth maps of the underlying real surface. This file determines which of
+them preserve the Fubini–Study form $`\omega_{FS}` ({name}`OnePoint.fubiniStudyForm`): for
+$`A \in \operatorname{SL}(2, \mathbb{C})`, the transformation of $`A` pulls $`\omega_{FS}` back to
+itself exactly when $`A` is unitary
+({forward}`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_unitaryGroup`). Passing to
+$`\operatorname{PSL}(2, \mathbb{C}) = \operatorname{SL}(2, \mathbb{C}) / \{\pm 1\}`, the Möbius
+transformations preserving $`\omega_{FS}` are exactly the elements of the projective special unitary
+group $`\operatorname{PSU}(2)`, the range of {name}`Matrix.specialUnitaryGroup.toPSL`
+({forward}`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_range_toPSL`). Classically
+$`\operatorname{PSU}(2)` is the rotation group of the round sphere; the comparison with the round
+metric is
+{name (scope := "TauCeti.Geometry.Manifold.Instances.OnePoint.Isometry")}`OnePoint.forall_eval₂_fubiniStudyForm_mfderiv_smul_I_mul_iff_mem_range_toPSL`,
+in {module -checked}`TauCeti.Geometry.Manifold.Instances.OnePoint.Isometry`. More generally, the
+transformation of $`M \in \operatorname{GL}(2, \mathbb{C})` preserves $`\omega_{FS}` exactly when
+$`M^H M` is a real scalar matrix, that is, when $`M` is a nonzero multiple of a unitary matrix
+({forward}`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_exists_star_mul_self_eq_scalar`),
+since $`M` is a matrix of $`\operatorname{SL}(2, \mathbb{C})` times a scalar matrix, which acts
+trivially. In terms of the diffeomorphisms of the Riemann sphere, for $`a \ne 0` the Möbius
+transformations preserving the area form $`a \cdot \omega_{FS}` are exactly those of
+$`\operatorname{PSU}(2)`
+({forward}`OnePoint.smul_mem_diffeomorphStabilizer_smul_fubiniStudyForm_iff`).
 
-In the affine coordinate the transformation of `A = !![a, b; c, d]` has derivative
-`det A / (c * z + d) ^ 2` (`OnePoint.mfderiv_smul_coe_apply`). Writing `ρ(z) = 1 / (π (1 + |z|²)²)`
-for the density of `ω_FS`, the pullback of `ω_FS` therefore has density
-`1 / (π (|a z + b|² + |c z + d|²)²)` when `det A = 1`. It agrees with `ρ` exactly when
-`|a z + b|² + |c z + d|² = |z|² + 1` for every `z`, that is, when `A` preserves the Hermitian
-norm of the vectors `(z, 1)`. Comparing coefficients, this says that the columns of `A` are
-orthonormal (`Matrix.forall_sq_norm_add_sq_norm_eq_iff_mem_unitaryGroup`). The identity is
-checked at the finite points that are not sent to `∞`; they are dense in the sphere
-(`Matrix.GeneralLinearGroup.dense_setOf_add_ne_zero`), and two smooth forms agreeing on a dense set
-are equal (`TauCeti.SmoothBundleForm.eq_of_forall_mem_dense`).
+In the affine coordinate the transformation of {forward_lean}`A = !![a, b; c, d]` has derivative
+$`\det A / (c \cdot z + d)^2` ({name}`OnePoint.mfderiv_smul_coe_apply`). Writing
+$`\rho(z) = 1 / (\pi (1 + |z|^2)^2)` for the density of $`\omega_{FS}`, the pullback of
+$`\omega_{FS}` therefore has density $`1 / (\pi (|a z + b|^2 + |c z + d|^2)^2)` when $`\det A = 1`.
+It agrees with $`\rho` exactly when $`|a z + b|^2 + |c z + d|^2 = |z|^2 + 1` for every $`z`, that
+is, when $`A` preserves the Hermitian norm of the vectors $`(z, 1)`. Comparing coefficients, this
+says that the columns of $`A` are orthonormal
+({name}`Matrix.forall_sq_norm_add_sq_norm_eq_iff_mem_unitaryGroup`). The identity is checked at the
+finite points that are not sent to $`\infty`; they are dense in the sphere
+({name}`Matrix.GeneralLinearGroup.dense_setOf_add_ne_zero`), and two smooth forms agreeing on a
+dense set are equal ({name}`TauCeti.SmoothBundleForm.eq_of_forall_mem_dense`).
 
 ## Main declarations
 
-* `OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_unitaryGroup`: an element of
-  `SL(2, ℂ)` preserves the Fubini–Study form exactly when it is unitary.
-* `OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_range_toPSL`: an element of
-  `PSL(2, ℂ)` preserves the Fubini–Study form exactly when it lies in `PSU(2)`.
-* `OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_exists_star_mul_self_eq_scalar`: an
-  element `M` of `GL(2, ℂ)` preserves the Fubini–Study form exactly when `Mᴴ M` is a real scalar
-  matrix.
-* `OnePoint.smul_mem_diffeomorphStabilizer_smul_fubiniStudyForm_iff`: for `a ≠ 0`, the Möbius
-  diffeomorphisms preserving `a • ω_FS` are those of `PSU(2)`.
+* {forward}`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_unitaryGroup`: an element of
+  $`\operatorname{SL}(2, \mathbb{C})` preserves the Fubini–Study form exactly when it is unitary.
+* {forward}`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_range_toPSL`: an element of
+  $`\operatorname{PSL}(2, \mathbb{C})` preserves the Fubini–Study form exactly when it lies in
+  $`\operatorname{PSU}(2)`.
+* {forward}`OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_exists_star_mul_self_eq_scalar`: an
+  element $`M` of $`\operatorname{GL}(2, \mathbb{C})` preserves the Fubini–Study form exactly when
+  $`M^H M` is a real scalar matrix.
+* {forward}`OnePoint.smul_mem_diffeomorphStabilizer_smul_fubiniStudyForm_iff`: for $`a \ne 0`, the
+  Möbius diffeomorphisms preserving $`a \cdot \omega_{FS}` are those of $`\operatorname{PSU}(2)`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 2 (the Fubini–Study metric and its invariance under the unitary group).
-* Alan Beardon, *The Geometry of Discrete Groups*, Graduate Texts in Mathematics 91, Springer,
+* Alan Beardon, _The Geometry of Discrete Groups_, Graduate Texts in Mathematics 91, Springer,
   1983, Chapter 4 (complex Möbius transformations and the unitary subgroup).
 -/
 
@@ -79,8 +87,9 @@ namespace OnePoint
 
 /-! ### The pullback of the Fubini–Study form -/
 
-/-- **The Fubini–Study form pulled back by a unimodular Möbius transformation**, at a finite point
-`z` not sent to `∞`: it is `Im (conj v * w) / (π (|a z + b|² + |c z + d|²)²)`. -/
+/-- *The Fubini–Study form pulled back by a unimodular Möbius transformation*, at a finite point
+{lean}`z` not sent to $`\infty`: it is
+$`\operatorname{Im}(\overline{v} \cdot w) / (\pi (|a z + b|^2 + |c z + d|^2)^2)`. -/
 private theorem eval₂_mpullback_smul_coe (g : GL (Fin 2) ℂ)
     (hdet : (g : Matrix (Fin 2) (Fin 2) ℂ).det = 1) {z : ℂ} (hz : g 1 0 * z + g 1 1 ≠ 0)
     (v w : ℂ) :
@@ -110,7 +119,7 @@ private theorem eval₂_mpullback_smul_coe (g : GL (Fin 2) ℂ)
   ring
 
 /-- If a unimodular Möbius transformation preserves the Fubini–Study form, then
-`|a z + b|² + |c z + d|² = |z|² + 1` for every `z`. -/
+$`|a z + b|^2 + |c z + d|^2 = |z|^2 + 1` for every {lean}`z`. -/
 private theorem sq_norm_add_sq_norm_eq_of_mpullback_eq (g : GL (Fin 2) ℂ)
     (hdet : (g : Matrix (Fin 2) (Fin 2) ℂ).det = 1)
     (h : SmoothForm.mpullback (g • ·) (contMDiff_const_smul g) fubiniStudyForm = fubiniStudyForm)
@@ -128,8 +137,8 @@ private theorem sq_norm_add_sq_norm_eq_of_mpullback_eq (g : GL (Fin 2) ℂ)
   rw [add_comm (1 : ℝ)] at h₂
   exact (pow_left_inj₀ (by positivity) (by positivity) two_ne_zero).mp h₂
 
-/-- If `|a z + b|² + |c z + d|² = |z|² + 1` for every `z`, then the unimodular Möbius
-transformation of `!![a, b; c, d]` preserves the Fubini–Study form. -/
+/-- If $`|a z + b|^2 + |c z + d|^2 = |z|^2 + 1` for every $`z`, then the unimodular Möbius
+transformation of {forward_lean}`!![a, b; c, d]` preserves the Fubini–Study form. -/
 private theorem mpullback_eq_of_sq_norm_add_sq_norm_eq (g : GL (Fin 2) ℂ)
     (hdet : (g : Matrix (Fin 2) (Fin 2) ℂ).det = 1)
     (h : ∀ z : ℂ, ‖g 0 0 * z + g 0 1‖ ^ 2 + ‖g 1 0 * z + g 1 1‖ ^ 2 = ‖z‖ ^ 2 + 1) :
@@ -144,9 +153,10 @@ private theorem mpullback_eq_of_sq_norm_add_sq_norm_eq (g : GL (Fin 2) ℂ)
 
 /-! ### The Möbius transformations preserving the Fubini–Study form -/
 
-/-- **The unimodular Möbius transformations preserving the Fubini–Study form are the unitary
-ones.** For `A ∈ SL(2, ℂ)`, the Möbius transformation of `A` pulls the Fubini–Study form of the
-Riemann sphere back to itself exactly when `A` is a unitary matrix. -/
+/-- *The unimodular Möbius transformations preserving the Fubini–Study form are the unitary ones.*
+For $`A \in \operatorname{SL}(2, \mathbb{C})`, the Möbius transformation of {lean}`A` pulls the
+Fubini–Study form of the Riemann sphere back to itself exactly when {lean}`A` is a unitary matrix.
+-/
 theorem mpullback_smul_fubiniStudyForm_eq_self_iff_mem_unitaryGroup (A : SL(2, ℂ)) :
     SmoothForm.mpullback ((A : GL (Fin 2) ℂ) • · : OnePoint ℂ → OnePoint ℂ)
         (contMDiff_const_smul _) fubiniStudyForm = fubiniStudyForm ↔
@@ -156,9 +166,10 @@ theorem mpullback_smul_fubiniStudyForm_eq_self_iff_mem_unitaryGroup (A : SL(2, �
   simpa using ⟨sq_norm_add_sq_norm_eq_of_mpullback_eq _ hdet,
     mpullback_eq_of_sq_norm_add_sq_norm_eq _ hdet⟩
 
-/-- **The Fubini–Study form is preserved exactly by `PSU(2)`.** An element of `PSL(2, ℂ)` pulls
-the Fubini–Study form of the Riemann sphere back to itself exactly when it lies in the projective
-special unitary group `PSU(2)`, the image of `SU(2)`. -/
+/-- *The Fubini–Study form is preserved exactly by $`\operatorname{PSU}(2)`.* An element of
+$`\operatorname{PSL}(2, \mathbb{C})` pulls the Fubini–Study form of the Riemann sphere back to
+itself exactly when it lies in the projective special unitary group $`\operatorname{PSU}(2)`, the
+image of $`\operatorname{SU}(2)`. -/
 theorem mpullback_smul_fubiniStudyForm_eq_self_iff_mem_range_toPSL (g : PSL(2, ℂ)) :
     SmoothForm.mpullback (g • · : OnePoint ℂ → OnePoint ℂ) (contMDiff_const_smul g)
         fubiniStudyForm = fubiniStudyForm ↔
@@ -170,10 +181,10 @@ theorem mpullback_smul_fubiniStudyForm_eq_self_iff_mem_range_toPSL (g : PSL(2, �
       ← mpullback_smul_fubiniStudyForm_eq_self_iff_mem_unitaryGroup]
     simp only [pslMk_smul]
 
-/-- **The Möbius transformations of `GL(2, ℂ)` preserving the Fubini–Study form.** The Möbius
-transformation of `M ∈ GL(2, ℂ)` pulls the Fubini–Study form of the Riemann sphere back to itself
-exactly when `Mᴴ M` is a real scalar matrix, that is, when `M` is a nonzero multiple of a unitary
-matrix. -/
+/-- *The Möbius transformations of $`\operatorname{GL}(2, \mathbb{C})` preserving the Fubini–Study
+form.* The Möbius transformation of $`M \in \operatorname{GL}(2, \mathbb{C})` pulls the Fubini–Study
+form of the Riemann sphere back to itself exactly when $`M^H M` is a real scalar matrix, that is,
+when {lean}`M` is a nonzero multiple of a unitary matrix. -/
 theorem mpullback_smul_fubiniStudyForm_eq_self_iff_exists_star_mul_self_eq_scalar
     (M : GL (Fin 2) ℂ) :
     SmoothForm.mpullback (M • · : OnePoint ℂ → OnePoint ℂ) (contMDiff_const_smul M)
@@ -214,10 +225,11 @@ end OnePoint
 
 /-! ### The stabilizer of a scaled Fubini–Study form
 
-These are stated outside `namespace OnePoint`, whose point at infinity `∞` would make the
-smoothness exponent `∞` of `Diffeomorph.smul` ambiguous. -/
+These are stated outside the namespace {name}`OnePoint`, whose point at infinity $`\infty` would
+make the smoothness exponent $`\infty` of {name}`Diffeomorph.smul` ambiguous. -/
 
-/-- A Möbius transformation of `PSU(2)` preserves `a • ω_FS`, whatever `a`. -/
+/-- A Möbius transformation of $`\operatorname{PSU}(2)` preserves $`a \cdot \omega_{FS}`, whatever
+{lean}`a`. -/
 theorem OnePoint.smul_mem_diffeomorphStabilizer_smul_fubiniStudyForm (a : ℝ) {g : PSL(2, ℂ)}
     (hg : g ∈ Matrix.specialUnitaryGroup.toPSL.range) :
     Diffeomorph.smul 𝓘(ℝ, Matrix.SpecialLinearGroup.Model (Fin 2) ℂ) 𝓘(ℝ, ℂ) ∞ g ∈
@@ -226,9 +238,9 @@ theorem OnePoint.smul_mem_diffeomorphStabilizer_smul_fubiniStudyForm (a : ℝ) {
   exact congrArg (a • ·)
     ((OnePoint.mpullback_smul_fubiniStudyForm_eq_self_iff_mem_range_toPSL g).2 hg)
 
-/-- **The Möbius stabilizer of a scaled Fubini–Study form is `PSU(2)`.** For `a ≠ 0`, the Möbius
-transformation of `g ∈ PSL(2, ℂ)` preserves the area form `a • ω_FS` exactly when `g` lies in
-`PSU(2)`. -/
+/-- *The Möbius stabilizer of a scaled Fubini–Study form is $`\operatorname{PSU}(2)`.* For
+$`a \ne 0`, the Möbius transformation of $`g \in \operatorname{PSL}(2, \mathbb{C})` preserves the
+area form $`a \cdot \omega_{FS}` exactly when {lean}`g` lies in $`\operatorname{PSU}(2)`. -/
 theorem OnePoint.smul_mem_diffeomorphStabilizer_smul_fubiniStudyForm_iff {a : ℝ} (ha : a ≠ 0)
     (g : PSL(2, ℂ)) :
     Diffeomorph.smul 𝓘(ℝ, Matrix.SpecialLinearGroup.Model (Fin 2) ℂ) 𝓘(ℝ, ℂ) ∞ g ∈

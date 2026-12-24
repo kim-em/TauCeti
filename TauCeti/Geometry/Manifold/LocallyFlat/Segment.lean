@@ -12,36 +12,42 @@ import TauCeti.Analysis.Convex.Between
 import TauCeti.Analysis.LocallyConvex.Separation
 import TauCeti.Topology.Algebra.Affine.Coordinate
 import TauCeti.Topology.Algebra.Affine.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two segments are flat at their common endpoint
 
-Near each of its points a polygonal curve is two segments `[z, a]` and `[z, b]` from the point,
-meeting only there. This file proves that such a configuration is flat at `z`: some chart of the
-ambient space around `z` identifies it with a coordinate line. This is the local model behind the
-local flatness of polygonal knots (`TauCeti.Geometry.Manifold.LocallyFlat.Polygon`) and of
-piecewise-linear curves in charts (`TauCeti.Geometry.Manifold.LocallyFlat.PL`).
+Near each of its points a polygonal curve is two segments $`[z, a]` and $`[z, b]` from the point,
+meeting only there. This file proves that such a configuration is flat at $`z`: some chart of the
+ambient space around $`z` identifies it with a coordinate line. This is the local model behind the
+local flatness of polygonal knots ({module -checked}`TauCeti.Geometry.Manifold.LocallyFlat.Polygon`)
+and of piecewise-linear curves in charts
+({module -checked}`TauCeti.Geometry.Manifold.LocallyFlat.PL`).
 
-The two segments do not lie on a common ray, so a continuous functional `ℓ` separates them, with
-`ℓ (a - z) < 0 < ℓ (b - z)`. Near `z` the union of the segments is then the graph over the
-coordinate `ℓ (· - z)` of a piecewise affine map, running out along `a - z` for negative values and
-along `b - z` for positive ones, and a graph is flattened by shearing
-(`TauCeti.exists_isSliceChart_of_inter_eq_inter_range`). An open strip of values of `ℓ` between its
-values at the two endpoints truncates the rays to the segments, without a norm or metrizability
-assumption. The complementary model is any topological real module `F'` with `V ≃L[ℝ] ℝ × F'`,
-where `V` is the space of translations.
+The two segments do not lie on a common ray, so a continuous functional $`\mathcal{l}` separates
+them, with $`\mathcal{l} (a - z) < 0 < \mathcal{l} (b - z)`. Near $`z` the union of the segments is
+then the graph over the coordinate $`\mathcal{l} (\cdot - z)` of a piecewise affine map, running out
+along $`a - z` for negative values and along $`b - z` for positive ones, and a graph is flattened by
+shearing ({name}`TauCeti.exists_isSliceChart_of_inter_eq_inter_range`). An open strip of values of
+$`\mathcal{l}` between its values at the two endpoints truncates the rays to the segments, without a
+norm or metrizability assumption. The complementary model is any topological real module $`F'`
+with a continuous linear equivalence $`V \simeq_{L[\mathbb{R}]} \mathbb{R} \times F'`, where $`V` is
+the space of translations.
 
 That only two segments meet at the point is what makes this work in every codimension: the link of
-`z` is a pair of points in a sphere, which is never knotted.
+$`z` is a pair of points in a sphere, which is never knotted.
 
 ## Main results
 
-* `TauCeti.exists_isSliceChart_of_inter_eq_union_affineSegment`: a set agreeing near `z` with the
-  union of two segments from `z`, meeting only at `z`, is flattened by a chart around `z`.
+* {forward}`TauCeti.exists_isSliceChart_of_inter_eq_union_affineSegment`: a set agreeing near $`z`
+  with the union of two segments from $`z`, meeting only at $`z`, is flattened by a chart around
+  $`z`.
 
 ## References
 
-* C. P. Rourke, B. J. Sanderson, *Introduction to Piecewise-Linear Topology*, Springer (1972),
+* C. P. Rourke, B. J. Sanderson, _Introduction to Piecewise-Linear Topology_, Springer (1972),
   Chapter 1, for stars and links of points of polyhedra.
 -/
 
@@ -56,10 +62,11 @@ variable {V P F' : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   [AddTorsor V P] [TopologicalSpace P] [IsTopologicalAddTorsor P]
   [AddCommGroup F'] [Module ℝ F'] [TopologicalSpace F']
 
-/-- **Two segments are flat at their common endpoint.** In a real Hausdorff locally convex affine
-space modelled on `V ≃L[ℝ] ℝ × F'`, let a set `A` agree near `z` with the union of two segments
-from `z` to points `a` and `b` other than `z`, meeting only at `z`. Then some chart with values in
-`ℝ × F'` around `z` identifies `A` in its source with the line `ℝ × {0}` in its target. -/
+/-- *Two segments are flat at their common endpoint.* In a real Hausdorff locally convex affine
+space modelled on {lean}`V ≃L[ℝ] ℝ × F'`, let a set {lean}`A` agree near {lean}`z` with the union of
+two segments from {lean}`z` to points {lean}`a` and {lean}`b` other than {lean}`z`, meeting only at
+{lean}`z`. Then some chart with values in $`\mathbb{R} \times F'` around {lean}`z` identifies
+{lean}`A` in its source with the line $`\mathbb{R} \times \{0\}` in its target. -/
 theorem exists_isSliceChart_of_inter_eq_union_affineSegment (e : V ≃L[ℝ] ℝ × F') {A : Set P}
     {z a b : P} (ha : a ≠ z) (hb : b ≠ z) (hab : affineSegment ℝ z a ∩ affineSegment ℝ z b = {z})
     {U : Set P} (hU : U ∈ 𝓝 z) (hUA : U ∩ A = U ∩ (affineSegment ℝ z a ∪ affineSegment ℝ z b)) :

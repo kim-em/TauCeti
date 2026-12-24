@@ -7,22 +7,26 @@ module
 
 public import TauCeti.Analysis.Matrix.Normed
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth scalar extension for matrix general linear groups
 
-The entrywise inclusion of real matrices into matrices over a `RCLike` field induces a real
+The entrywise inclusion of real matrices into matrices over a {name}`RCLike` field induces a real
 smooth map of general linear groups, for any finite matrix index type. Both groups carry
 their native open-submanifold structures in the matrix algebras with the operator norm.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.contMDiff_map_real`: real smoothness of scalar extension.
+* {forward}`Matrix.GeneralLinearGroup.contMDiff_map_real`: real smoothness of scalar extension.
 
 ## References
 
-* Mathlib's `Geometry.Manifold.Instances.UnitsOfNormedAlgebra`, `Units.contMDiff_val` and the
-  native open-submanifold structure on units of a complete normed algebra.
+* Mathlib's {module}`Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra`,
+  {name}`Units.contMDiff_val` and the native open-submanifold structure on units of a complete
+  normed algebra.
 -/
 
 public noncomputable section
@@ -39,8 +43,8 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n 𝕜 : Type*} [Fintype n] [DecidableEq n] [RCLike 𝕜]
 
-/-- Extending real matrix coefficients to a `RCLike` field is a real smooth map on `GL n`.
-This holds for every regularity order, including analytic. -/
+/-- Extending real matrix coefficients to a {name}`RCLike` field is a real smooth map on
+{lean}`GL n`. This holds for every regularity order, including analytic. -/
 theorem contMDiff_map_real {k : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, Matrix n n ℝ) 𝓘(ℝ, Matrix n n 𝕜) k
       (map (n := n) (algebraMap ℝ 𝕜)) := by

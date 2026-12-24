@@ -13,75 +13,88 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Analysis.Normed.Module.Ball.Radial.Equiv
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The annulus conjecture
 
-Two disjoint locally flat `n`-spheres in `ℝⁿ⁺¹`, one inside the region bounded by the other,
-cobound a closed region homeomorphic to `Sⁿ × [0, 1]`. This is the **annulus conjecture**, now a
-theorem in every dimension. The whole content is that the region between the spheres is a product;
-it fails without local flatness, since a wild sphere such as the Alexander horned sphere need not
-bound a ball on its wild side, let alone an annulus together with a round sphere.
+Two disjoint locally flat $`n`-spheres in $`\mathbb{R}^{n+1}`, one inside the region bounded by the
+other, cobound a closed region homeomorphic to $`S^n \times [0, 1]`. This is the *annulus
+conjecture*, now a theorem in every dimension. The whole content is that the region between the
+spheres is a product; it fails without local flatness, since a wild sphere such as the Alexander
+horned sphere need not bound a ball on its wild side, let alone an annulus together with a round
+sphere.
 
-The regions are read off with `TauCeti.filledHull`, the set together with the bounded components
-of its complement. For an embedded sphere `f` in `ℝⁿ⁺¹` the complement has exactly one bounded
-component by the Jordan–Brouwer separation theorem, so `filledHull (range f) \ range f` is the open
-region the sphere bounds, and `filledHull (range f)` is its closure. The closed region between the
-outer sphere `f` and an inner sphere `g` is then
-`filledHull (range f) \ (filledHull (range g) \ range g)`: everything enclosed by `f`, minus what
-lies strictly inside `g`. No separation theorem is assumed; the definitions make sense for arbitrary
-subsets, and the separation is part of what the conjecture's conclusion asserts.
+The regions are read off with {name}`TauCeti.filledHull`, the set together with the bounded
+components of its complement. For an embedded sphere $`f` in $`\mathbb{R}^{n+1}` the complement has
+exactly one bounded component by the Jordan–Brouwer separation theorem, so
+$`\operatorname{filledHull}(\operatorname{range}(f)) \setminus \operatorname{range}(f)` is the open
+region the sphere bounds, and $`\operatorname{filledHull}(\operatorname{range}(f))` is its closure.
+The closed region between the outer sphere $`f` and an inner sphere $`g` is then
+$`\operatorname{filledHull}(\operatorname{range}(f)) \setminus (\operatorname{filledHull}(\operatorname{range}(g)) \setminus \operatorname{range}(g))`:
+everything enclosed by $`f`, minus what lies strictly inside $`g`. No separation theorem is assumed;
+the definitions make sense for arbitrary subsets, and the separation is part of what the
+conjecture's conclusion asserts.
 
-`TauCeti.CoboundAnnulus f g` says that this closed region is the image of an embedding of
-`X × [0, 1]` restricting to `f` and `g` at the two ends, up to reparametrization: the end
-`X × {0}` is carried onto the image of `f`, and the end `X × {1}` onto the image of `g`. The
-conjecture itself, `TauCeti.AnnulusConjecture n`, is recorded as a dimension-indexed proposition in
-the manner of `TauCeti.BrownBicollaring`, with the same indexing: `n` is the dimension of the
-spheres, which sit in `EuclideanSpace ℝ (Fin (n + 1))`, and local flatness is read in the split
-model `EuclideanSpace ℝ (Fin n) × ℝ`. Kirby's theorem is the case `n + 1 ≥ 5`, and Quinn's the case
-`n + 1 = 4`. The low-dimensional cases `n = 0` and `n = 1` are proved in
-`TauCeti.Geometry.Manifold.LocallyFlat.Annulus.LowDimension`.
+{forward}`TauCeti.CoboundAnnulus` of $`f` and $`g` says that this closed region is the image of an
+embedding of $`X \times [0, 1]` restricting to $`f` and $`g` at the two ends, up to
+reparametrization: the end $`X \times \{0\}` is carried onto the image of $`f`, and the end
+$`X \times \{1\}` onto the image of $`g`. The conjecture itself,
+{forward_lean}`TauCeti.AnnulusConjecture n`, is recorded as a dimension-indexed proposition in the
+manner of
+{name (scope := "TauCeti.Geometry.Manifold.LocallyFlat.Sphere")}`TauCeti.BrownBicollaring`, with the
+same indexing: $`n` is the dimension of the spheres, which sit in
+{forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`, and local flatness is read in the split model
+{forward_lean}`EuclideanSpace ℝ (Fin n) × ℝ`. Kirby's theorem is the case $`n + 1 \ge 5`, and
+Quinn's the case $`n + 1 = 4`. The low-dimensional cases $`n = 0` and $`n = 1` are proved in
+{module -checked}`TauCeti.Geometry.Manifold.LocallyFlat.Annulus.LowDimension`.
 
 The round case is proved here, which shows that the hypotheses of the conjecture can hold and that
-its conclusion is attained: scaling the unit sphere by `c ≠ 0` is locally flat
-(`TauCeti.isLocallyFlat_smul_coe_sphere`), and two round spheres, the closed ball of the inner one
-lying in the open ball of the outer one, cobound the region between them
-(`TauCeti.coboundAnnulus_of_range_eq_sphere`). The annulus is swept out by the segments from
-`c' + R • u` to `c + r • u`, `u` a unit vector, which lie on the intermediate spheres of centre
-`c' + t • (c - c')` and radius `R - t * (R - r)`; these are strictly nested, which makes the sweep
-an embedding with Lipschitz inverse. For concentric spheres the annulus is `{r ≤ ‖x‖ ≤ R}`
-(`TauCeti.coboundAnnulus_smul_coe_sphere`), and the nesting condition follows from
-`TauCeti.range_smul_coe_sphere_subset_filledHull_sdiff` in the filled-hull API. These round-sphere
-results hold in any real seminormed space: the seminorm need not separate points.
+its conclusion is attained: scaling the unit sphere by $`c \ne 0` is locally flat
+({forward}`TauCeti.isLocallyFlat_smul_coe_sphere`), and two round spheres, the closed ball of the
+inner one lying in the open ball of the outer one, cobound the region between them
+({forward}`TauCeti.coboundAnnulus_of_range_eq_sphere`). The annulus is swept out by the segments
+from $`c' + R \cdot u` to $`c + r \cdot u`, $`u` a unit vector, which lie on the intermediate
+spheres of centre $`c' + t \cdot (c - c')` and radius $`R - t \cdot (R - r)`; these are strictly
+nested, which makes the sweep an embedding with Lipschitz inverse. For concentric spheres the
+annulus is $`\{r \le \|x\| \le R\}` ({forward}`TauCeti.coboundAnnulus_smul_coe_sphere`), and the
+nesting condition follows from {name}`TauCeti.range_smul_coe_sphere_subset_filledHull_sdiff` in the
+filled-hull API. These round-sphere results hold in any real seminormed space: the seminorm need not
+separate points.
 
 ## Main definitions
 
-* `TauCeti.CoboundAnnulus`: two maps cobound an annulus.
-* `TauCeti.AnnulusConjecture`: two nested locally flat `n`-spheres in `ℝⁿ⁺¹` cobound an annulus.
+* {forward}`TauCeti.CoboundAnnulus`: two maps cobound an annulus.
+* {forward}`TauCeti.AnnulusConjecture`: two nested locally flat $`n`-spheres in $`\mathbb{R}^{n+1}`
+  cobound an annulus.
 
 ## Main results
 
-* `TauCeti.coboundAnnulus_iff`, `TauCeti.coboundAnnulus_iff_exists_homeomorph`,
-  `TauCeti.coboundAnnulus_congr`, `TauCeti.annulusConjecture_iff`:
-  unfolding, homeomorphism characterization, and congruence lemmas for `TauCeti.CoboundAnnulus` and
-  `TauCeti.AnnulusConjecture`.
-* `TauCeti.CoboundAnnulus.comp_homeomorph`, `TauCeti.coboundAnnulus_comp_homeomorph_iff`:
-  cobounding an annulus is invariant under precomposition by a homeomorphism of the domain.
-* `TauCeti.CoboundAnnulus.homeomorph_comp`, `TauCeti.coboundAnnulus_homeomorph_comp_iff`:
-  cobounding an annulus is invariant under postcomposition by a boundedness-preserving
-  homeomorphism of the ambient space.
-* `TauCeti.isLocallyFlat_smul_coe_sphere`: a rescaled unit sphere is locally flat, with
+* {forward}`TauCeti.coboundAnnulus_iff`, {forward}`TauCeti.coboundAnnulus_iff_exists_homeomorph`,
+  {forward}`TauCeti.coboundAnnulus_congr`, {forward}`TauCeti.annulusConjecture_iff`: unfolding,
+  homeomorphism characterization, and congruence lemmas for {forward}`TauCeti.CoboundAnnulus` and
+  {forward}`TauCeti.AnnulusConjecture`.
+* {forward}`TauCeti.CoboundAnnulus.comp_homeomorph`,
+  {forward}`TauCeti.coboundAnnulus_comp_homeomorph_iff`: cobounding an annulus is invariant under
+  precomposition by a homeomorphism of the domain.
+* {forward}`TauCeti.CoboundAnnulus.homeomorph_comp`,
+  {forward}`TauCeti.coboundAnnulus_homeomorph_comp_iff`: cobounding an annulus is invariant under
+  postcomposition by a boundedness-preserving homeomorphism of the ambient space.
+* {forward}`TauCeti.isLocallyFlat_smul_coe_sphere`: a rescaled unit sphere is locally flat, with
   one-dimensional complementary model.
-* `TauCeti.coboundAnnulus_of_range_eq_sphere`: two nested round spheres cobound an annulus.
-* `TauCeti.coboundAnnulus_smul_coe_sphere`: two concentric round spheres cobound an annulus.
+* {forward}`TauCeti.coboundAnnulus_of_range_eq_sphere`: two nested round spheres cobound an annulus.
+* {forward}`TauCeti.coboundAnnulus_smul_coe_sphere`: two concentric round spheres cobound an
+  annulus.
 
 ## References
 
-* R. C. Kirby, *Stable homeomorphisms and the annulus conjecture*, Annals of Mathematics 89
+* R. C. Kirby, _Stable homeomorphisms and the annulus conjecture_, Annals of Mathematics 89
   (1969), 575–582.
-* F. Quinn, *Ends of maps. III: Dimensions 4 and 5*, Journal of Differential Geometry 17 (1982),
+* F. Quinn, _Ends of maps. III: Dimensions 4 and 5_, Journal of Differential Geometry 17 (1982),
   503–521.
-* R. J. Daverman and G. A. Venema, *Embeddings in Manifolds*, Graduate Studies in Mathematics
+* R. J. Daverman and G. A. Venema, _Embeddings in Manifolds_, Graduate Studies in Mathematics
   106, American Mathematical Society (2009).
 -/
 
@@ -97,20 +110,22 @@ section CoboundAnnulus
 
 variable {X E : Type*} [TopologicalSpace X] [TopologicalSpace E] [Bornology E]
 
-/-- The maps `f g : X → E` **cobound an annulus** if the designated region between their images,
-the filled hull of `range f` with the part strictly inside `range g` removed, is the image of an
-embedding `X × [0, 1] → E` carrying the end `X × {0}` onto `range f` and the end `X × {1}` onto
-`range g`. For spheres `f` and `g` this says that the region between them is homeomorphic to the
-product of a sphere and an interval, with the two boundary spheres as its two ends. -/
+/-- The maps $`f g : X \to E` *cobound an annulus* if the designated region between their images,
+the filled hull of {lean}`range f` with the part strictly inside {lean}`range g` removed, is the
+image of an embedding $`X \times [0, 1] \to E` carrying the end $`X \times \{0\}` onto
+{lean}`range f` and the end $`X \times \{1\}` onto {lean}`range g`. For spheres {lean}`f` and
+{lean}`g` this says that the region between them is homeomorphic to the product of a sphere and an
+interval, with the two boundary spheres as its two ends. -/
 def CoboundAnnulus (f g : X → E) : Prop :=
   ∃ h : X × I → E, IsEmbedding h ∧
     range h = filledHull (range f) \ (filledHull (range g) \ range g) ∧
     h '' (univ ×ˢ {0}) = range f ∧ h '' (univ ×ˢ {1}) = range g
 
-/-- `TauCeti.CoboundAnnulus` spelled out: there is an embedding `X × [0, 1] → E` onto
-`filledHull (range f) \ (filledHull (range g) \ range g)` carrying `X × {0}` onto `range f` and
-`X × {1}` onto `range g`. Because the module system does not expose the body of
-`TauCeti.CoboundAnnulus`, downstream modules introduce and eliminate it via this lemma. -/
+/-- {name}`TauCeti.CoboundAnnulus` spelled out: there is an embedding $`X \times [0, 1] \to E` onto
+{lean}`filledHull (range f) \ (filledHull (range g) \ range g)` carrying $`X \times \{0\}` onto
+{lean}`range f` and $`X \times \{1\}` onto {lean}`range g`. Because the module system does not
+expose the body of {name}`TauCeti.CoboundAnnulus`, downstream modules introduce and eliminate it via
+this lemma. -/
 theorem coboundAnnulus_iff {f g : X → E} :
     CoboundAnnulus f g ↔
       ∃ h : X × I → E, IsEmbedding h ∧
@@ -118,9 +133,9 @@ theorem coboundAnnulus_iff {f g : X → E} :
         h '' (univ ×ˢ {0}) = range f ∧ h '' (univ ×ˢ {1}) = range g :=
   Iff.rfl
 
-/-- `TauCeti.CoboundAnnulus` in terms of a homeomorphism from `X × [0, 1]` onto the annular region
-`filledHull (range f) \ (filledHull (range g) \ range g)` carrying `X × {0}` onto `range f` and
-`X × {1}` onto `range g`. -/
+/-- {name}`TauCeti.CoboundAnnulus` in terms of a homeomorphism from $`X \times [0, 1]` onto the
+annular region {lean}`filledHull (range f) \ (filledHull (range g) \ range g)` carrying
+$`X \times \{0\}` onto {lean}`range f` and $`X \times \{1\}` onto {lean}`range g`. -/
 theorem coboundAnnulus_iff_exists_homeomorph {f g : X → E} :
     CoboundAnnulus f g ↔
       ∃ Φ : X × I ≃ₜ ↥(filledHull (range f) \ (filledHull (range g) \ range g)),
@@ -186,21 +201,23 @@ theorem coboundAnnulus_homeomorph_comp_iff {F : Type*} [TopologicalSpace F] [Bor
 
 end CoboundAnnulus
 
-/-- **The annulus conjecture for `n`-spheres in `ℝⁿ⁺¹`:** if `f` and `g` are locally flat
-embeddings of the standard `n`-sphere in `ℝⁿ⁺¹` and the image of `g` lies in the open region
-bounded by the image of `f`, then `f` and `g` cobound an annulus.
+/-- *The annulus conjecture for {lean}`n`-spheres in $`\mathbb{R}^{n+1}`:* if $`f` and $`g` are
+locally flat embeddings of the standard {lean}`n`-sphere in $`\mathbb{R}^{n+1}` and the image of
+$`g` lies in the open region bounded by the image of $`f`, then $`f` and $`g` cobound an annulus.
 
-Local flatness is read in the model `EuclideanSpace ℝ (Fin n) × ℝ`, so each sphere is locally a
-codimension-one coordinate slice. The region bounded by `f` is `filledHull (range f) \ range f`,
-which also forces the two images to be disjoint. -/
+Local flatness is read in the model {lean}`EuclideanSpace ℝ (Fin n) × ℝ`, so each sphere is locally
+a codimension-one coordinate slice. The region bounded by $`f` is
+$`\operatorname{filledHull}(\operatorname{range}(f)) \setminus \operatorname{range}(f)`, which also
+forces the two images to be disjoint. -/
 def AnnulusConjecture (n : ℕ) : Prop :=
   ∀ f g : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 → EuclideanSpace ℝ (Fin (n + 1)),
     IsLocallyFlat (EuclideanSpace ℝ (Fin n)) ℝ f → IsLocallyFlat (EuclideanSpace ℝ (Fin n)) ℝ g →
       range g ⊆ filledHull (range f) \ range f → CoboundAnnulus f g
 
-/-- `TauCeti.AnnulusConjecture` spelled out: every pair of nested locally flat `n`-spheres in
-`ℝⁿ⁺¹` cobound an annulus. Because the module system does not expose the body of
-`TauCeti.AnnulusConjecture`, downstream modules introduce and eliminate it via this lemma. -/
+/-- {name}`TauCeti.AnnulusConjecture` spelled out: every pair of nested locally flat
+{lean}`n`-spheres in $`\mathbb{R}^{n+1}` cobound an annulus. Because the module system does not
+expose the body of {name}`TauCeti.AnnulusConjecture`, downstream modules introduce and eliminate it
+via this lemma. -/
 theorem annulusConjecture_iff {n : ℕ} :
     AnnulusConjecture n ↔
       ∀ f g : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 → EuclideanSpace ℝ (Fin (n + 1)),
@@ -215,7 +232,7 @@ section Round
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **A rescaled unit sphere in a real seminormed space is locally flat**, with one-dimensional
+/-- *A rescaled unit sphere in a real seminormed space is locally flat*, with one-dimensional
 complementary model, for any charted-space structure on the sphere and every nonzero scale. -/
 theorem isLocallyFlat_smul_coe_sphere {F : Type*} [TopologicalSpace F]
     [ChartedSpace F (sphere (0 : E) 1)] {c : ℝ} (hc : c ≠ 0) :
@@ -229,15 +246,16 @@ theorem isLocallyFlat_smul_coe_sphere {F : Type*} [TopologicalSpace F]
 
 variable {c c' : E} {r R : ℝ}
 
-/-- The straight-line interpolation from the sphere of radius `R` about `c'` to the sphere of
-radius `r` about `c`: at time `t` the point `u` of the unit sphere goes to the point in direction
-`u` on the sphere of radius `R - t * (R - r)` about `c' + t • (c - c')`. -/
+/-- The straight-line interpolation from the sphere of radius {lean}`R` about {lean}`c'` to the
+sphere of radius {lean}`r` about {lean}`c`: at time $`t` the point $`u` of the unit sphere goes to
+the point in direction $`u` on the sphere of radius $`R - t \cdot (R - r)` about
+$`c' + t \cdot (c - c')`. -/
 private def roundAnnulusMap (c c' : E) (r R : ℝ) (p : sphere (0 : E) 1 × I) : E :=
   c' + (p.2 : ℝ) • (c - c') + (R - p.2 * (R - r)) • (p.1 : E)
 
-/-- Along the moving spheres, the signed distance `‖y - (c' + t • (c - c'))‖ - (R - t * (R - r))`
-of a fixed point `y` from the sphere at time `t` grows at rate at least
-`R - r - dist c c'`. -/
+/-- Along the moving spheres, the signed distance
+$`\|y - (c' + t \cdot (c - c'))\| - (R - t \cdot (R - r))` of a fixed point {lean}`y` from the
+sphere at time {lean}`t` grows at rate at least {lean}`R - r - dist c c'`. -/
 private theorem mul_le_sub_of_le (y : E) {s t : ℝ} (hts : t ≤ s) :
     (s - t) * (R - r - dist c c') ≤
       (‖y - (c' + s • (c - c'))‖ - (R - s * (R - r))) -
@@ -250,8 +268,8 @@ private theorem mul_le_sub_of_le (y : E) {s t : ℝ} (hts : t ≤ s) :
           rw [norm_smul, Real.norm_of_nonneg (sub_nonneg.2 hts), dist_eq_norm_sub]
   nlinarith
 
-/-- Two points lying on the moving spheres at times `t` and `t'` are at least
-`(R - r - dist c c') * |t - t'|` apart. -/
+/-- Two points lying on the moving spheres at times {lean}`t` and {lean}`t'` are at least
+{lean}`(R - r - dist c c') * |t - t'|` apart. -/
 private theorem mul_abs_sub_le_norm_sub {p q : E} {t t' : ℝ}
     (hp : ‖p - (c' + t • (c - c'))‖ = R - t * (R - r))
     (hq : ‖q - (c' + t' • (c - c'))‖ = R - t' * (R - r)) :
@@ -270,11 +288,11 @@ omit [NormedSpace ℝ E] in
 private theorem lt_of_dist_add_lt (hcR : dist c c' + r < R) : r < R := by
   linarith [dist_nonneg (x := c) (y := c')]
 
-/-- The radius of the moving sphere stays at least `r`. -/
+/-- The radius of the moving sphere stays at least {lean}`r`. -/
 private theorem le_radius (hrR : r ≤ R) (t : I) : r ≤ R - t * (R - r) := by
   nlinarith [t.property.2, sub_nonneg.2 hrR]
 
-/-- The image of `(u, t)` lies on the moving sphere at time `t`. -/
+/-- The image of $`(u, t)` lies on the moving sphere at time $`t`. -/
 private theorem norm_roundAnnulusMap_sub (hr : 0 < r) (hrR : r ≤ R) (p : sphere (0 : E) 1 × I) :
     ‖roundAnnulusMap c c' r R p - (c' + (p.2 : ℝ) • (c - c'))‖ = R - p.2 * (R - r) := by
   rw [roundAnnulusMap, add_sub_cancel_left,
@@ -377,11 +395,12 @@ private theorem antilipschitzWith_roundAnnulusMap (hr : 0 < r) (hcR : dist c c' 
   · nlinarith [mul_nonneg hr.le hD0, mul_nonneg hd0 hD0]
   · nlinarith [mul_nonneg (sub_nonneg.2 hrR) hD0, mul_nonneg hd0 hD0]
 
-/-- **Two nested round spheres in a real seminormed space cobound an annulus**, whether or not
-they are concentric: if `f` parametrizes the sphere of radius `R` about `c'`, `g` the sphere of
-radius `r > 0` about `c`, and the closed ball of radius `r` about `c` lies in the open ball of
-radius `R` about `c'` (`dist c c' + r < R`), then `f` and `g` cobound an annulus. The annulus is
-swept out by the segments from `c' + R • u` to `c + r • u`, `u` a unit vector. -/
+/-- *Two nested round spheres in a real seminormed space cobound an annulus*, whether or not they
+are concentric: if {lean}`f` parametrizes the sphere of radius {lean}`R` about {lean}`c'`, {lean}`g`
+the sphere of radius $`r > 0` about {lean}`c`, and the closed ball of radius {lean}`r` about
+{lean}`c` lies in the open ball of radius {lean}`R` about {lean}`c'` ({lean}`dist c c' + r < R`),
+then {lean}`f` and {lean}`g` cobound an annulus. The annulus is swept out by the segments from
+$`c' + R \cdot u` to $`c + r \cdot u`, $`u` a unit vector. -/
 theorem coboundAnnulus_of_range_eq_sphere {f g : sphere (0 : E) 1 → E}
     (hf : range f = sphere c' R) (hg : range g = sphere c r) (hr : 0 < r)
     (hcR : dist c c' + r < R) : CoboundAnnulus f g := by
@@ -401,9 +420,9 @@ theorem coboundAnnulus_of_range_eq_sphere {f g : sphere (0 : E) 1 → E}
     ext y
     simp [roundAnnulusMap, add_sub_cancel]
 
-/-- **Two concentric round spheres in a real seminormed space cobound an annulus:** for
-`0 < r < R`, the spheres of radii `R` and `r` cobound the closed annulus `{x | r ≤ ‖x‖ ≤ R}`,
-parametrized by `(u, t) ↦ (R - (R - r) * t) • u`. -/
+/-- *Two concentric round spheres in a real seminormed space cobound an annulus:* for $`0 < r < R`,
+the spheres of radii {lean}`R` and {lean}`r` cobound the closed annulus
+$`\{x \mid r \le \|x\| \le R\}`, parametrized by $`(u, t) \mapsto (R - (R - r) \cdot t) \cdot u`. -/
 theorem coboundAnnulus_smul_coe_sphere {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
     CoboundAnnulus (fun u : sphere (0 : E) 1 => R • (u : E)) (fun u => r • (u : E)) :=
   coboundAnnulus_of_range_eq_sphere (c := 0) (c' := 0) (range_smul_coe_sphere (hr.trans hrR))

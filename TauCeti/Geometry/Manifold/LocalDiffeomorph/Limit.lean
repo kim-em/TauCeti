@@ -9,16 +9,18 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Partial diffeomorphisms from differentiable limits
 
 Locally uniform convergence preserves inverse identities on the open domains
-where the limiting maps take values. If the maps are `C^n` on their respective
-domains, the resulting inverse pair gives a `C^n` partial diffeomorphism.
+where the limiting maps take values. If the maps are $`C^n` on their respective
+domains, the resulting inverse pair gives a $`C^n` partial diffeomorphism.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.11.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.11.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/
@@ -35,7 +37,7 @@ variable {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] {l : Filter ι} [l.NeBot]
   {U : Set E} {V : Set F}
 
-/-- Mutually inverse `C^n` limit maps on open coordinate domains form a `C^n` partial
+/-- Mutually inverse $`C^n` limit maps on open coordinate domains form a $`C^n` partial
 diffeomorphism whenever the inverse identities hold eventually in the approximating families. -/
 theorem _root_.IsOpen.exists_partialDiffeomorph_of_tendstoLocallyUniformlyOn
     (hU : IsOpen U) (hV : IsOpen V)

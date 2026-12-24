@@ -10,52 +10,59 @@ public import TauCeti.Geometry.Manifold.Instances.MappingTorus
 public import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
 import TauCeti.Geometry.Manifold.ContMDiff.MFDeriv
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The vertical distribution of a smooth mapping torus
 
-Let `φ : M ≃ₘ^n⟮I, I⟯ M` be a `C^n` diffeomorphism of a locally compact Hausdorff `C^n` manifold
-modelled on `E`, and let `p : Y_φ → ℝ / ℤ`, `[t, x] ↦ [t]`, be the projection of its mapping torus
-to the circle (`TauCeti.SmoothMappingTorus.proj`). This file proves that `p` is a `C^n`
-submersion, with the model space `E` of the fibre as complement. On the covering space `ℝ × M` it
-is the first projection followed by the quotient map `ℝ → ℝ / ℤ`, and both the orbit projection
-`ℝ × M → Y_φ` and the quotient map of the circle are local diffeomorphisms.
+Let $`\varphi : M \to M` be a $`C^n` diffeomorphism of a locally compact Hausdorff $`C^n` manifold
+modelled on $`E`, and let $`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`, $`[t, x] \mapsto [t]`, be
+the projection of its mapping torus to the circle ({name}`TauCeti.SmoothMappingTorus.proj`). This
+file proves that $`p` is a $`C^n` submersion, with the model space $`E` of the fibre as complement.
+On the covering space $`\mathbb{R} \times M` it is the first projection followed by the quotient map
+$`\mathbb{R} \to \mathbb{R} / \mathbb{Z}`, and both the orbit projection
+$`\mathbb{R} \times M \to Y_{\varphi}` and the quotient map of the circle are local diffeomorphisms.
 
-Consequently, when `E` is finite-dimensional, the kernels `V_y = ker dp_y` form a `C^m`
-distribution of rank `dim E` on `Y_φ` for every `m` with `m + 1 ≤ n`, the **vertical
-distribution** of the mapping torus. Its local frames are the submersion-coordinate frames of
-`Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`, and
-`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle` makes it a `C^m` vector bundle, the
-vertical tangent bundle of `Y_φ`. At each point it is the tangent space of the fibre through that
-point (`TauCeti.SmoothMappingTorus.range_mfderiv_mk`), and it is complementary to the line spanned
-by the suspension vector field `T = ∂_t`
-(`TauCeti.SmoothMappingTorus.isCompl_span_timeVectorField_ker_mfderiv_proj`). No compactness of
-`M` is needed.
+Consequently, when $`E` is finite-dimensional, the kernels $`V_y = \ker dp_y` form a $`C^m`
+distribution of rank $`\dim E` on $`Y_{\varphi}` for every $`m` with $`m + 1 \le n`, the *vertical
+distribution* of the mapping torus. Its local frames are the submersion-coordinate frames of
+{name}`Manifold.IsSubmersionAtOfComplement.isDistributionFrameOn_ker_mfderiv`, and
+{name}`TauCeti.IsContMDiffDistribution.contMDiffVectorBundle` makes it a $`C^m` vector bundle, the
+vertical tangent bundle of $`Y_{\varphi}`. At each point it is the tangent space of the fibre
+through that point ({name}`TauCeti.SmoothMappingTorus.range_mfderiv_mk`), and it is complementary to
+the line spanned by the suspension vector field $`T = \partial_t`
+({name (scope := "TauCeti.Geometry.Manifold.VectorField.MappingTorus")}`TauCeti.SmoothMappingTorus.isCompl_span_timeVectorField_ker_mfderiv_proj`).
+No compactness of $`M` is needed.
 
 ## Main results
 
-* `TauCeti.SmoothMappingTorus.isSubmersionOfComplement_proj`,
-  `TauCeti.SmoothMappingTorus.isSubmersion_proj`: the projection of the mapping torus to the
-  circle is a `C^n` submersion with complement `E`.
-* `TauCeti.SmoothMappingTorus.isContMDiffDistribution_ker_mfderiv_proj`: the vertical
-  distribution `y ↦ ker dp_y` of a `C^n` mapping torus is a `C^m` distribution of rank `dim E`
-  for every `m` with `m + 1 ≤ n`.
-* `TauCeti.SmoothMappingTorus.continuous_mfderiv_mk`: the vertical vectors `d[t, ·]ₓ w` along the
-  suspension orbit through `x` form a continuous path in the tangent bundle.
-* `TauCeti.SmoothMappingTorus.mfderivMkEquiv`: the differential of the fibre inclusion
-  `x ↦ [t, x]` as a linear isomorphism of `T_x M` onto the vertical tangent space at `[t, x]`.
-* `TauCeti.SmoothMappingTorus.finrank_ker_mfderiv_proj`: each vertical tangent space has
-  dimension `dim E`.
-* `TauCeti.SmoothMappingTorus.contMDiff_totalSpace_mfderivMkEquiv`: the vertical vectors
-  `d[t, ·]ₓ v` depend smoothly on `t` and on `v ∈ T M`, as points of the vertical bundle.
-* `TauCeti.SmoothMappingTorus.mk_mfderivMkEquiv_congr`: a vertical vector `d[t, ·]ₓ v` only
-  depends on the point `x` and on `v`, as a point of the vertical bundle.
-* `TauCeti.SmoothMappingTorus.mk_mfderivMkEquiv_one`: the seam of the vertical bundle,
-  `d[1, ·]_(φ⁻¹ x) (dφ⁻¹ v) = d[0, ·]ₓ v`, as points of the vertical bundle.
+* {forward}`TauCeti.SmoothMappingTorus.isSubmersionOfComplement_proj`,
+  {forward}`TauCeti.SmoothMappingTorus.isSubmersion_proj`: the projection of the mapping torus to
+  the circle is a $`C^n` submersion with complement $`E`.
+* {forward}`TauCeti.SmoothMappingTorus.isContMDiffDistribution_ker_mfderiv_proj`: the vertical
+  distribution $`y \mapsto \ker dp_y` of a $`C^n` mapping torus is a $`C^m` distribution of rank
+  $`\dim E` for every $`m` with $`m + 1 \le n`.
+* {forward}`TauCeti.SmoothMappingTorus.continuous_mfderiv_mk`: the vertical vectors
+  $`d[t, \cdot]_x w` along the suspension orbit through $`x` form a continuous path in the tangent
+  bundle.
+* {forward}`TauCeti.SmoothMappingTorus.mfderivMkEquiv`: the differential of the fibre inclusion
+  $`x \mapsto [t, x]` as a linear isomorphism of $`T_x M` onto the vertical tangent space at
+  $`[t, x]`.
+* {forward}`TauCeti.SmoothMappingTorus.finrank_ker_mfderiv_proj`: each vertical tangent space has
+  dimension $`\dim E`.
+* {forward}`TauCeti.SmoothMappingTorus.contMDiff_totalSpace_mfderivMkEquiv`: the vertical vectors
+  $`d[t, \cdot]_x v` depend smoothly on $`t` and on $`v \in T M`, as points of the vertical bundle.
+* {forward}`TauCeti.SmoothMappingTorus.mk_mfderivMkEquiv_congr`: a vertical vector
+  $`d[t, \cdot]_x v` only depends on the point $`x` and on $`v`, as a point of the vertical bundle.
+* {forward}`TauCeti.SmoothMappingTorus.mk_mfderivMkEquiv_one`: the seam of the vertical bundle,
+  $`d[1, \cdot]_{\varphi^{-1} x} (d\varphi^{-1} v) = d[0, \cdot]_x v`, as points of the vertical
+  bundle.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, second edition, Graduate Texts in
+* John M. Lee, _Introduction to Smooth Manifolds_, second edition, Graduate Texts in
   Mathematics 218, Springer, 2013, Chapter 4 (submersions) and Chapter 19 (distributions).
 -/
 
@@ -76,9 +83,9 @@ section Submersion
 
 variable {n : ℕ∞ω} [IsManifold I n M] (φ : M ≃ₘ^n⟮I, I⟯ M)
 
-/-- The projection `[t, x] ↦ [t]` of the mapping torus to the circle is a `C^n` submersion, with
-the model space `E` of the fibre as complement. Lifted to `ℝ × M` it is the first projection
-followed by the quotient map `ℝ → ℝ / ℤ`. -/
+/-- The projection $`[t, x] \mapsto [t]` of the mapping torus to the circle is a $`C^n` submersion,
+with the model space {lean}`E` of the fibre as complement. Lifted to $`\mathbb{R} \times M` it is
+the first projection followed by the quotient map $`\mathbb{R} \to \mathbb{R} / \mathbb{Z}`. -/
 theorem isSubmersionOfComplement_proj :
     IsSubmersionOfComplement E (𝓘(ℝ).prod I) 𝓘(ℝ) n (proj φ) := by
   refine isSubmersionOfComplement_iff.2 fun y ↦ ?_
@@ -89,17 +96,19 @@ theorem isSubmersionOfComplement_proj :
   exact (AddCircle.isLocalDiffeomorph_coe 1 n p.1).comp_isSubmersionAtOfComplement
     (isSubmersionOfComplement_fst.isSubmersionAt p)
 
-/-- The projection `[t, x] ↦ [t]` of the mapping torus to the circle is a `C^n` submersion. -/
+/-- The projection $`[t, x] \mapsto [t]` of the mapping torus to the circle is a $`C^n` submersion.
+-/
 theorem isSubmersion_proj : IsSubmersion (𝓘(ℝ).prod I) 𝓘(ℝ) n (proj φ) :=
   (isSubmersionOfComplement_proj φ).isSubmersion
 
 end Submersion
 
-/-- **The vertical distribution of a mapping torus.** For a `C^n` diffeomorphism `φ` of a manifold
-modelled on a finite-dimensional space `E`, the vertical tangent spaces `ker dp_y` of the
-projection `p : Y_φ → ℝ / ℤ` form a `C^m` distribution of rank `dim E` on the mapping torus, for
-every `m` with `m + 1 ≤ n`. The `C^1` manifold structure of `Y_φ` used in the statement is found
-by instance search when `n = ∞`, and comes from `IsManifold.of_le` otherwise. -/
+/-- *The vertical distribution of a mapping torus.* For a $`C^n` diffeomorphism {lean}`φ` of a
+manifold modelled on a finite-dimensional space {lean}`E`, the vertical tangent spaces $`\ker dp_y`
+of the projection $`p : Y_{\varphi} \to \mathbb{R} / \mathbb{Z}` form a $`C^m` distribution of rank
+$`\dim E` on the mapping torus, for every {lean}`m` with $`m + 1 \le n`. The $`C^1` manifold
+structure of $`Y_{\varphi}` used in the statement is found by instance search when $`n = \infty`,
+and comes from {name}`IsManifold.of_le` otherwise. -/
 theorem isContMDiffDistribution_ker_mfderiv_proj [FiniteDimensional ℝ E] {n : ℕ∞ω}
     [IsManifold I n M] (φ : M ≃ₘ^n⟮I, I⟯ M) [IsManifold (𝓘(ℝ).prod I) 1 (SmoothMappingTorus φ)]
     {m : ℕ∞ω} (hm : m + 1 ≤ n) :
@@ -112,8 +121,9 @@ section Vertical
 
 variable [IsManifold I ∞ M] (φ : M ≃ₘ⟮I, I⟯ M)
 
-/-- The vertical vectors `d[t, ·]ₓ w` along the suspension orbit through `x` depend continuously on
-`t`: on `ℝ × M` they form the constant vector field `(0, w)` along `t ↦ (t, x)`. -/
+/-- The vertical vectors $`d[t, \cdot]_x w` along the suspension orbit through {lean}`x` depend
+continuously on $`t`: on $`\mathbb{R} \times M` they form the constant vector field $`(0, w)` along
+$`t \mapsto (t, x)`. -/
 theorem continuous_mfderiv_mk (x : M) (w : TangentSpace I x) :
     Continuous fun t : ℝ ↦ (⟨mk φ t x, mfderiv I (𝓘(ℝ).prod I) (mk φ t) x w⟩ :
       TangentBundle (𝓘(ℝ).prod I) (SmoothMappingTorus φ)) :=
@@ -121,9 +131,9 @@ theorem continuous_mfderiv_mk (x : M) (w : TangentSpace I x) :
   ((contMDiff_uncurry_mk φ).contMDiff_tangentMap_family (n := 0) (by simp)).continuous.comp
     (continuous_id.prodMk (continuous_const (y := (⟨x, w⟩ : TangentBundle I M))))
 
-/-- The differential of the fibre inclusion `x ↦ [t, x]`, as a linear isomorphism of `T_x M` onto
-the vertical tangent space `ker dp` of the mapping torus at `[t, x]`
-(`TauCeti.SmoothMappingTorus.range_mfderiv_mk`). -/
+/-- The differential of the fibre inclusion $`x \mapsto [t, x]`, as a linear isomorphism of $`T_x M`
+onto the vertical tangent space $`\ker dp` of the mapping torus at $`[t, x]`
+({name}`TauCeti.SmoothMappingTorus.range_mfderiv_mk`). -/
 noncomputable def mfderivMkEquiv (t : ℝ) (x : M) :
     TangentSpace I x ≃ₗ[ℝ] (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) (mk φ t x)).ker :=
   (LinearEquiv.ofInjective (mfderiv I (𝓘(ℝ).prod I) (mk φ t) x).toLinearMap
@@ -136,23 +146,24 @@ theorem coe_mfderivMkEquiv_apply (t : ℝ) (x : M) (v : TangentSpace I x) :
       mfderiv I (𝓘(ℝ).prod I) (mk φ t) x v :=
   (rfl)
 
-/-- The differential of the fibre inclusion `x ↦ [t, x]` undoes the inverse of
-`TauCeti.SmoothMappingTorus.mfderivMkEquiv` on the vertical tangent space at `[t, x]`. -/
+/-- The differential of the fibre inclusion $`x \mapsto [t, x]` undoes the inverse of
+{name}`TauCeti.SmoothMappingTorus.mfderivMkEquiv` on the vertical tangent space at $`[t, x]`. -/
 @[simp]
 theorem mfderiv_mk_mfderivMkEquiv_symm_apply (t : ℝ) (x : M)
     (w : (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) (mk φ t x)).ker) :
     mfderiv I (𝓘(ℝ).prod I) (mk φ t) x ((mfderivMkEquiv φ t x).symm w) = w := by
   rw [← coe_mfderivMkEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- The vertical tangent spaces `ker dp_y` of the mapping torus have the dimension of the model
-space `E` of the fibre. -/
+/-- The vertical tangent spaces $`\ker dp_y` of the mapping torus have the dimension of the model
+space {lean}`E` of the fibre. -/
 theorem finrank_ker_mfderiv_proj (y : SmoothMappingTorus φ) :
     finrank ℝ (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker = finrank ℝ E := by
   obtain ⟨⟨t, x⟩, rfl⟩ := uncurry_mk_surjective φ y
   exact (mfderivMkEquiv φ t x).finrank_eq.symm
 
-/-- The differentials `dι_t v` of the fibre inclusions `ι_t : x ↦ [t, x]` depend smoothly on `t`
-and on the tangent vector `v` of `M`, as points of the total space of the vertical bundle. -/
+/-- The differentials $`d\iota_t v` of the fibre inclusions $`\iota_t : x \mapsto [t, x]` depend
+smoothly on $`t` and on the tangent vector $`v` of {lean}`M`, as points of the total space of the
+vertical bundle. -/
 theorem contMDiff_totalSpace_mfderivMkEquiv [FiniteDimensional ℝ E] :
     letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
     ContMDiff (𝓘(ℝ).prod I.tangent) ((𝓘(ℝ).prod I).prod 𝓘(ℝ, Fin (Module.finrank ℝ E) → ℝ)) ∞
@@ -203,8 +214,8 @@ theorem totalSpace_mk_eq {y y' : SmoothMappingTorus φ} (hy : y = y')
   subst hy
   rw [Subtype.ext hw]
 
-/-- A vector `d[t, ·]ₓ v` of the vertical bundle only depends on the point `x` and on `v`, as a
-point of the total space. -/
+/-- A vector $`d[t, \cdot]_x v` of the vertical bundle only depends on the point {lean}`x` and on
+{lean}`v`, as a point of the total space. -/
 theorem mk_mfderivMkEquiv_congr {t : ℝ} {x x' : M} (hx : x = x') (v : E) :
     Bundle.TotalSpace.mk' (Fin (Module.finrank ℝ E) → ℝ)
         (E := fun y ↦ (mfderiv (𝓘(ℝ).prod I) 𝓘(ℝ) (proj φ) y).ker)
@@ -214,9 +225,10 @@ theorem mk_mfderivMkEquiv_congr {t : ℝ} {x x' : M} (hx : x = x') (v : E) :
   subst hx
   rfl
 
-/-- **The seam of the vertical bundle.** Since `[1, φ⁻¹ x] = [0, x]`, the differential of the fibre
-inclusion at time `1` and `φ⁻¹ x`, after the differential of `φ⁻¹`, is the differential of the fibre
-inclusion at time `0` and `x`, as points of the vertical bundle. -/
+/-- *The seam of the vertical bundle.* Since $`[1, \varphi^{-1} x] = [0, x]`, the differential of
+the fibre inclusion at time $`1` and {lean}`φ⁻¹ x`, after the differential of $`\varphi^{-1}`, is
+the differential of the fibre inclusion at time $`0` and {lean}`x`, as points of the vertical
+bundle. -/
 theorem mk_mfderivMkEquiv_one {x y : M} (hxy : y = φ.symm x) {v : TangentSpace I x}
     {w : TangentSpace I y} (hvw : w = mfderiv I I φ.symm x v) :
     Bundle.TotalSpace.mk' (Fin (Module.finrank ℝ E) → ℝ)

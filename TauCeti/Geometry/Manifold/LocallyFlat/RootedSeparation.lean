@@ -8,20 +8,21 @@ module
 public import TauCeti.Geometry.Manifold.LocallyFlat.Separation
 import TauCeti.Topology.ConnectedComponents
 
+set_option doc.verso true
+
 /-!
 # Complementary regions of a collared root
 
-A closed connected set whose frontier consists of disjoint separating bicollared
-hypersurfaces has one outward complementary component per hypersurface,
-provided the negative collar sides are inside the root and the positive sides
-are outside. Each complementary component has exactly its corresponding
-hypersurface as frontier. The classification assembles the positive-side regions
-from `IsBicollar.components_of_not_isPreconnected_compl`. These outward branches
-are the domains for the comparison maps.
+A closed connected set whose frontier consists of disjoint separating bicollared hypersurfaces has
+one outward complementary component per hypersurface, provided the negative collar sides are inside
+the root and the positive sides are outside. Each complementary component has exactly its
+corresponding hypersurface as frontier. The classification assembles the positive-side regions from
+{name (full := TauCeti.IsBicollar.components_of_not_isPreconnected_compl)}`IsBicollar.components_of_not_isPreconnected_compl`.
+These outward branches are the domains for the comparison maps.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Proposition 15.12
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Proposition 15.12
   and Remark 15.13.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture

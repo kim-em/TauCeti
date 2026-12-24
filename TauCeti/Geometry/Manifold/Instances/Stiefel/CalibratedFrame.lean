@@ -10,15 +10,17 @@ public import TauCeti.Geometry.Manifold.Instances.Stiefel
 import TauCeti.Geometry.Manifold.Instances.Stiefel.Comass
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
 
+set_option doc.verso true
+
 /-!
 # Calibrated frames in the Stiefel manifold
 
-The frames calibrated by a real alternating `k`-form `φ`, the orthonormal frames on which `φ`
-takes the value one, form a closed subset of the Stiefel manifold of orthonormal `k`-frames, and a
-compact one when the space is finite-dimensional. On a finite-dimensional space a form of comass
-one in positive degree calibrates some frame: its comass is attained on an orthonormal frame, and
-negating one vector of that frame turns the value `-1` into `1`. In degree zero this fails for
-the constant `-1`, which has comass one and calibrates nothing.
+The frames calibrated by a real alternating $`k`-form $`\varphi`, the orthonormal frames on which
+$`\varphi` takes the value one, form a closed subset of the Stiefel manifold of orthonormal
+$`k`-frames, and a compact one when the space is finite-dimensional. On a finite-dimensional space a
+form of comass one in positive degree calibrates some frame: its comass is attained on an
+orthonormal frame, and negating one vector of that frame turns the value $`-1` into $`1`. In degree
+zero this fails for the constant $`-1`, which has comass one and calibrates nothing.
 -/
 
 public section

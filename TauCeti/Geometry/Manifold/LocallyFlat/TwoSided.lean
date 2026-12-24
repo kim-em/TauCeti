@@ -7,51 +7,56 @@ module
 
 public import TauCeti.Geometry.Manifold.Boundary.Collar.Brown
 public import TauCeti.Geometry.Manifold.LocallyFlat.Bicollar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided locally bicollared maps are bicollared
 
-A locally bicollared map `f : N → M` (`TauCeti.IsLocallyBicollared`) has, near every point of `N`,
-a bicollar: an open embedding `U × ℝ → M` with zero slice `f` on `U`. Each local bicollar has two
-sides, its points of positive and of negative depth. Local bicollars alone do not assemble into a
-global one, since the sides need not match up: the core circle of an open Möbius band is locally
-bicollared but not bicollared. They do assemble when the sides are chosen consistently.
+A locally bicollared map $`f : N \to M` ({name}`TauCeti.IsLocallyBicollared`) has, near every point
+of $`N`, a bicollar: an open embedding $`U \times \mathbb{R} \to M` with zero slice $`f` on $`U`.
+Each local bicollar has two sides, its points of positive and of negative depth. Local bicollars
+alone do not assemble into a global one, since the sides need not match up: the core circle of an
+open Möbius band is locally bicollared but not bicollared. They do assemble when the sides are
+chosen consistently.
 
-`TauCeti.IsLocallyBicollaredWithSides f A B` says that the local bicollars can be chosen with
-positive side in `A` and negative side in `B`. When `A` and `B` are disjoint open sets, this is
-M. Brown's hypothesis that the image of `f` is *two-sided*, and **Brown's bicollaring theorem**
-(`TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`) says that an injective such map from a
-compact space into a Hausdorff space has a global bicollar, with the same two sides. Together with
-the converse, this characterizes bicollared maps out of compact spaces
-(`TauCeti.isBicollared_iff_injective_and_exists_isLocallyBicollaredWithSides`).
+{forward}`TauCeti.IsLocallyBicollaredWithSides` $`f`, $`A`, $`B` says that the local bicollars can
+be chosen with positive side in $`A` and negative side in $`B`. When $`A` and $`B` are disjoint open
+sets, this is M. Brown's hypothesis that the image of $`f` is _two-sided_, and *Brown's bicollaring
+theorem* ({forward}`TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`) says that an injective
+such map from a compact space into a Hausdorff space has a global bicollar, with the same two sides.
+Together with the converse, this characterizes bicollared maps out of compact spaces
+({forward}`TauCeti.isBicollared_iff_injective_and_exists_isLocallyBicollaredWithSides`).
 
-For a locally flat codimension-one sphere in a sphere, Brown takes for `A` and `B` the two
+For a locally flat codimension-one sphere in a sphere, Brown takes for $`A` and $`B` the two
 complementary regions given by the Jordan–Brouwer separation theorem. The proof of the
 bicollaring theorem follows Brown.
 
 ## Main definitions
 
-* `TauCeti.IsLocallyBicollaredWithSides f A B`: every point of the domain has an open
-  neighbourhood on which `f` has a bicollar with positive side in `A` and negative side in `B`.
+* {forward}`TauCeti.IsLocallyBicollaredWithSides` $`f`, $`A`, $`B`: every point of the domain has an
+  open neighbourhood on which $`f` has a bicollar with positive side in $`A` and negative side in
+  $`B`.
 
 ## Main results
 
-* `TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`: **Brown's bicollaring theorem**: an
-  injective map from a compact space into a Hausdorff space that is locally bicollared with
-  disjoint open sides `A` and `B` has a bicollar with positive side in `A` and negative side
-  in `B`.
-* `TauCeti.isBicollared_iff_injective_and_exists_isLocallyBicollaredWithSides`: a map from a
-  compact space into a Hausdorff space is bicollared exactly when it is injective and locally
+* {forward}`TauCeti.IsLocallyBicollaredWithSides.exists_isBicollar`: *Brown's bicollaring theorem*:
+  an injective map from a compact space into a Hausdorff space that is locally bicollared with
+  disjoint open sides $`A` and $`B` has a bicollar with positive side in $`A` and negative side in
+  $`B`.
+* {forward}`TauCeti.isBicollared_iff_injective_and_exists_isLocallyBicollaredWithSides`: a map from
+  a compact space into a Hausdorff space is bicollared exactly when it is injective and locally
   bicollared with two disjoint open sides.
-* `TauCeti.IsLocallyBicollaredWithSides.mono`: the sides may be enlarged.
-* `TauCeti.IsLocallyBicollaredWithSides.disjoint_range_left`,
-  `TauCeti.IsLocallyBicollaredWithSides.disjoint_range_right` and
-  `TauCeti.IsLocallyBicollaredWithSides.isOpen_union_union_range`: open sides are disjoint from
-  the image, and together with it they form an open set.
+* {forward}`TauCeti.IsLocallyBicollaredWithSides.mono`: the sides may be enlarged.
+* {forward}`TauCeti.IsLocallyBicollaredWithSides.disjoint_range_left`,
+  {forward}`TauCeti.IsLocallyBicollaredWithSides.disjoint_range_right` and
+  {forward}`TauCeti.IsLocallyBicollaredWithSides.isOpen_union_union_range`: open sides are disjoint
+  from the image, and together with it they form an open set.
 
 ## References
 
-* M. Brown, *Locally flat imbeddings of topological manifolds*, Annals of Mathematics 75 (1962),
+* M. Brown, _Locally flat imbeddings of topological manifolds_, Annals of Mathematics 75 (1962),
   331–341.
 -/
 
@@ -66,18 +71,18 @@ open Function Filter Metric Set Topology
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] {f : N → M} {A B : Set M}
   {b : N × ℝ → M}
 
-/-- A map `f : N → M` is **locally bicollared with sides `A` and `B`** if every point of `N` has
-an open neighbourhood `U` such that the restriction of `f` to `U` has a bicollar sending points of
-positive depth into `A` and points of negative depth into `B`. For disjoint open `A` and `B`, this
-is M. Brown's notion of a locally bicollared set that is two-sided: the local bicollars pick out
-their two sides consistently. -/
+/-- A map $`f : N \to M` is *locally bicollared with sides {lean}`A` and {lean}`B`* if every point
+of {lean}`N` has an open neighbourhood $`U` such that the restriction of {lean}`f` to $`U` has a
+bicollar sending points of positive depth into {lean}`A` and points of negative depth into
+{lean}`B`. For disjoint open {lean}`A` and {lean}`B`, this is M. Brown's notion of a locally
+bicollared set that is two-sided: the local bicollars pick out their two sides consistently. -/
 def IsLocallyBicollaredWithSides (f : N → M) (A B : Set M) : Prop :=
   ∀ x, ∃ U : Set N, IsOpen U ∧ x ∈ U ∧ ∃ b : U × ℝ → M, IsBicollar (f ∘ ((↑) : U → N)) b ∧
     MapsTo b (univ ×ˢ Ioi 0) A ∧ MapsTo b (univ ×ˢ Iio 0) B
 
-/-- Being locally bicollared with sides `A` and `B`, spelled out: every point has an open
-neighbourhood on which the restriction of the map has a bicollar with positive side in `A` and
-negative side in `B`. -/
+/-- Being locally bicollared with sides {lean}`A` and {lean}`B`, spelled out: every point has an
+open neighbourhood on which the restriction of the map has a bicollar with positive side in
+{lean}`A` and negative side in {lean}`B`. -/
 theorem isLocallyBicollaredWithSides_iff : IsLocallyBicollaredWithSides f A B ↔
     ∀ x, ∃ U : Set N, IsOpen U ∧ x ∈ U ∧ ∃ b : U × ℝ → M, IsBicollar (f ∘ ((↑) : U → N)) b ∧
       MapsTo b (univ ×ˢ Ioi 0) A ∧ MapsTo b (univ ×ˢ Iio 0) B :=
@@ -112,8 +117,8 @@ theorem mono (h : IsLocallyBicollaredWithSides f A B) {A' B' : Set M} (hA : A �
   let ⟨U, hU, hxU, b, hb, hbA, hbB⟩ := h x
   ⟨U, hU, hxU, b, hb, hbA.mono_right hA, hbB.mono_right hB⟩
 
-/-- An open side `A` is disjoint from the image: approaching `f x` from the side `B` within a
-local bicollar, one would meet the neighbourhood `A` of `f x`. -/
+/-- An open side {lean}`A` is disjoint from the image: approaching $`f(x)` from the side {lean}`B`
+within a local bicollar, one would meet the neighbourhood {lean}`A` of $`f(x)`. -/
 theorem disjoint_range_left (h : IsLocallyBicollaredWithSides f A B) (hA : IsOpen A)
     (hAB : Disjoint A B) : Disjoint (range f) A := by
   refine disjoint_left.2 ?_
@@ -127,7 +132,7 @@ theorem disjoint_range_left (h : IsLocallyBicollaredWithSides f A B) (hA : IsOpe
   obtain ⟨t, htA, ht⟩ := ((hlim.eventually (hA.mem_nhds hx)).and self_mem_nhdsWithin).exists
   exact disjoint_left.1 hAB htA (hbB ⟨mem_univ _, ht⟩)
 
-/-- An open side `B` is disjoint from the image. -/
+/-- An open side {lean}`B` is disjoint from the image. -/
 theorem disjoint_range_right (h : IsLocallyBicollaredWithSides f A B) (hB : IsOpen B)
     (hAB : Disjoint A B) : Disjoint (range f) B :=
   h.swap.disjoint_range_left hB hAB.symm
@@ -154,11 +159,12 @@ end IsLocallyBicollaredWithSides
 
 section Brown
 
-/-- The map `f`, viewed as a map into the side `A` together with the image of `f`. -/
+/-- The map {lean}`f`, viewed as a map into the side {lean}`A` together with the image of {lean}`f`.
+-/
 private abbrev sideRestrict (f : N → M) (A : Set M) : N → ↥(A ∪ range f) :=
   codRestrict f (A ∪ range f) fun x => mem_union_right _ (mem_range_self x)
 
-/-- A collar of `f` inside `A ∪ f(N)` lies in `A` at positive depth. -/
+/-- A collar of {lean}`f` inside $`A \cup f(N)` lies in {lean}`A` at positive depth. -/
 private theorem coe_mem_of_isCollar {c : N × Ico (0 : ℝ) 1 → ↥(A ∪ range f)}
     (hc : IsCollar (sideRestrict f A) c) {p : N × Ico (0 : ℝ) 1} (hp : (p.2 : ℝ) ≠ 0) :
     (c p : M) ∈ A := by
@@ -169,8 +175,8 @@ private theorem coe_mem_of_isCollar {c : N × Ico (0 : ℝ) 1 → ↥(A ∪ rang
     rw [hc.preimage_range] at hp'
     exact congrArg Subtype.val hp'.2
 
-/-- On the side `A`, the map `f` is locally collared in `A ∪ f(N)`: the nonnegative half of each
-local bicollar is a local collar there. -/
+/-- On the side {lean}`A`, the map {lean}`f` is locally collared in $`A \cup f(N)`: the nonnegative
+half of each local bicollar is a local collar there. -/
 private theorem IsLocallyBicollaredWithSides.isLocallyCollared_sideRestrict
     (h : IsLocallyBicollaredWithSides f A B) (hA : IsOpen A) (hB : IsOpen B)
     (hAB : Disjoint A B) : IsLocallyCollared (sideRestrict f A) := by
@@ -206,17 +212,17 @@ private theorem IsLocallyBicollaredWithSides.isLocallyCollared_sideRestrict
     exact disjoint_left.1 (h.disjoint_range_left hA hAB) ⟨y, congrArg Subtype.val hy⟩
       (hbA ⟨mem_univ _, lt_of_le_of_ne t.property.1 (Ne.symm ht)⟩)
 
-/-- The depth `|s| ∈ [0, 1)` of a point `s` of the open interval `(-1, 1)`. -/
+/-- The depth $`|s| \in [0, 1)` of a point {lean}`s` of the open interval $`(-1, 1)`. -/
 private def depth (s : ball (0 : ℝ) 1) : Ico (0 : ℝ) 1 :=
   ⟨|(s : ℝ)|, abs_nonneg _, by
     have hs := mem_ball_zero_iff.1 s.property
     rwa [Real.norm_eq_abs] at hs⟩
 
-/-- The point of `(-1, 1)` at depth `t` on the positive side. -/
+/-- The point of $`(-1, 1)` at depth {lean}`t` on the positive side. -/
 private def posBall (t : Ico (0 : ℝ) 1) : ball (0 : ℝ) 1 :=
   ⟨t, by simpa [abs_of_nonneg t.property.1] using t.property.2⟩
 
-/-- The point of `(-1, 1)` at depth `t` on the negative side. -/
+/-- The point of $`(-1, 1)` at depth {lean}`t` on the negative side. -/
 private def negBall (t : Ico (0 : ℝ) 1) : ball (0 : ℝ) 1 :=
   ⟨-t, by simpa [abs_of_nonneg t.property.1] using t.property.2⟩
 
@@ -249,15 +255,16 @@ private theorem posBall_depth {s : ball (0 : ℝ) 1} (hs : 0 ≤ (s : ℝ)) : po
 private theorem negBall_depth {s : ball (0 : ℝ) 1} (hs : (s : ℝ) ≤ 0) : negBall (depth s) = s :=
   Subtype.ext (by simp [negBall, depth, abs_of_nonpos hs])
 
-/-- Two collars of `f`, on the sides `A` and `B`, glued along `f` to a map `N × (-1, 1) → M`:
-nonnegative depths go to the collar on `A`, negative depths to the collar on `B`. -/
+/-- Two collars of {lean}`f`, on the sides {lean}`A` and {lean}`B`, glued along {lean}`f` to a map
+$`N \times (-1, 1) \to M`: nonnegative depths go to the collar on {lean}`A`, negative depths to the
+collar on {lean}`B`. -/
 private def glue (cA : N × Ico (0 : ℝ) 1 → ↥(A ∪ range f))
     (cB : N × Ico (0 : ℝ) 1 → ↥(B ∪ range f)) (q : N × ball (0 : ℝ) 1) : M :=
   if 0 ≤ (q.2 : ℝ) then cA (q.1, depth q.2) else cB (q.1, depth q.2)
 
 variable {cA : N × Ico (0 : ℝ) 1 → ↥(A ∪ range f)} {cB : N × Ico (0 : ℝ) 1 → ↥(B ∪ range f)}
 
-/-- A collar of `f` inside `A ∪ f(N)` is `f` at depth zero. -/
+/-- A collar of {lean}`f` inside $`A \cup f(N)` is {lean}`f` at depth zero. -/
 private theorem coe_apply_zero_of_isCollar {c : N × Ico (0 : ℝ) 1 → ↥(A ∪ range f)}
     (hc : IsCollar (sideRestrict f A) c) (x : N) : (c (x, ⟨0, by norm_num⟩) : M) = f x :=
   congrArg Subtype.val (hc.apply_zero x)
@@ -304,8 +311,8 @@ private theorem continuous_glue (hcA : IsCollar (sideRestrict f A) cA)
     simp only [depth_of_coe_eq_zero hs.symm, coe_apply_zero_of_isCollar hcA,
       coe_apply_zero_of_isCollar hcB]
 
-/-- Points of opposite signs are glued to different points: the side `B` meets neither the side
-`A` nor the image of `f`. -/
+/-- Points of opposite signs are glued to different points: the side {lean}`B` meets neither the
+side {lean}`A` nor the image of {lean}`f`. -/
 private theorem glue_ne (hcB : IsCollar (sideRestrict f B) cB) (hAB : Disjoint A B)
     (hfB : Disjoint (range f) B) {x y : N} {s t : ball (0 : ℝ) 1} (hs : 0 ≤ (s : ℝ))
     (ht : (t : ℝ) < 0) : glue cA cB (x, s) ≠ glue cA cB (y, t) := by
@@ -329,11 +336,12 @@ private theorem injective_glue (hcA : IsCollar (sideRestrict f A) cA)
     obtain ⟨rfl, hd⟩ := Prod.mk.inj (hcB.isOpenEmbedding.injective (Subtype.ext hxy))
     rw [← negBall_depth hs.le, ← negBall_depth ht.le, hd]
 
-/-- The image of a set `S` under the glued map is `O ∩ A ∪ O' ∩ B ∪ O ∩ O' ∩ (A ∪ B ∪ range f)`
-for any sets `O` and `O'` of `M` such that `O` contains the images of the points of `S` at
-nonnegative depth and `O ∩ (A ∪ range f)` lies in the image of `S`, and `O'` contains the images of
-the points of `S` at nonpositive depth and `O' ∩ B` lies in the image of `S`. It is used to prove
-that the glued map is open (`isOpenMap_glue`). -/
+/-- The image of a set {lean}`S` under the glued map is
+{lean}`O ∩ A ∪ O' ∩ B ∪ O ∩ O' ∩ (A ∪ B ∪ range f)` for any sets {lean}`O` and {lean}`O'` of
+{lean}`M` such that {lean}`O` contains the images of the points of {lean}`S` at nonnegative depth
+and {lean}`O ∩ (A ∪ range f)` lies in the image of {lean}`S`, and {lean}`O'` contains the images of
+the points of {lean}`S` at nonpositive depth and $`O' \cap B` lies in the image of {lean}`S`. It is
+used to prove that the glued map is open ({forward}`TauCeti.isOpenMap_glue`). -/
 private theorem image_glue_eq (hcA : IsCollar (sideRestrict f A) cA)
     (hcB : IsCollar (sideRestrict f B) cB) {S : Set (N × ball (0 : ℝ) 1)} {O O' : Set M}
     (hmemA : ∀ p, p ∈ A ∪ range f → p ∈ O → p ∈ glue cA cB '' S)
@@ -355,9 +363,10 @@ private theorem image_glue_eq (hcA : IsCollar (sideRestrict f A) cA)
     · exact hmemB p hpB hpO'
     · exact hmemA p (Or.inr hpR) hpO
 
-/-- The glued map is open. The image of an open set `S` is relatively open in `A ∪ f(N)` and in
-`B ∪ f(N)`, cut out by open sets `O` and `O'` of `M` that contain the same points of `f(N)`. It
-is therefore the union of `O ∩ A`, `O' ∩ B` and `O ∩ O' ∩ (A ∪ B ∪ f(N))`. -/
+/-- The glued map is open. The image of an open set $`S` is relatively open in $`A \cup f(N)` and in
+$`B \cup f(N)`, cut out by open sets $`O` and $`O'` of {lean}`M` that contain the same points of
+$`f(N)`. It is therefore the union of $`O \cap A`, $`O' \cap B` and
+$`O \cap O' \cap (A \cup B \cup f(N))`. -/
 private theorem isOpenMap_glue (hcA : IsCollar (sideRestrict f A) cA)
     (hcB : IsCollar (sideRestrict f B) cB) (hA : IsOpen A) (hB : IsOpen B)
     (hW : IsOpen (A ∪ B ∪ range f)) : IsOpenMap (glue cA cB) := by
@@ -391,7 +400,8 @@ private theorem isOpenMap_glue (hcA : IsCollar (sideRestrict f A) cA)
   rw [image_glue_eq hcA hcB hmemA hmemB hO_of hO'_of]
   exact ((hO.inter hA).union (hO'.inter hB)).union ((hO.inter hO').inter hW)
 
-/-- Collars of `f` on the sides `A` and `B` glue to a bicollar of `f` with these two sides. -/
+/-- Collars of {lean}`f` on the sides {lean}`A` and {lean}`B` glue to a bicollar of {lean}`f` with
+these two sides. -/
 private theorem exists_isBicollar_of_isCollar (hA : IsOpen A) (hB : IsOpen B)
     (hAB : Disjoint A B) (hfB : Disjoint (range f) B) (hW : IsOpen (A ∪ B ∪ range f))
     (hcA : IsCollar (sideRestrict f A) cA) (hcB : IsCollar (sideRestrict f B) cB) :
@@ -414,9 +424,9 @@ end Brown
 
 namespace IsLocallyBicollaredWithSides
 
-/-- **Brown's bicollaring theorem**, for a compact domain: an injective map from a compact space
-into a Hausdorff space that is locally bicollared with disjoint open sides `A` and `B` has a
-global bicollar, with positive side in `A` and negative side in `B`. -/
+/-- *Brown's bicollaring theorem*, for a compact domain: an injective map from a compact space into
+a Hausdorff space that is locally bicollared with disjoint open sides {lean}`A` and {lean}`B` has a
+global bicollar, with positive side in {lean}`A` and negative side in {lean}`B`. -/
 theorem exists_isBicollar [CompactSpace N] [T2Space M] (h : IsLocallyBicollaredWithSides f A B)
     (hf : Injective f) (hA : IsOpen A) (hB : IsOpen B) (hAB : Disjoint A B) :
     ∃ b : N × ℝ → M, IsBicollar f b ∧ MapsTo b (univ ×ˢ Ioi 0) A ∧

@@ -18,40 +18,47 @@ import Mathlib.Analysis.Convex.Contractible
 import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Geometry.Manifold.Flow.TimeDependent.Complete
 import TauCeti.Geometry.Manifold.IsManifold.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent bundle of the circle
 
-The charts of the circle `AddCircle p` are local lifts to `ℝ`, so any two of them differ near each
-point by a translation by a multiple of `p`, whose derivative is the identity. Reading a tangent
-vector in the trivialization of the tangent bundle at any point therefore does not change it
-(`AddCircle.trivializationAt_tangent_snd`). So the tangent bundle of the circle is trivial in its
-charts: a map into the tangent bundle, `y ↦ (f y, g y)` with base point `f y` and real coordinate
-`g y`, is `C^n` exactly when `f` and `g` are (`AddCircle.contMDiff_totalSpace_mk_iff`). In
-particular a vector field on the circle, read as a real function, is as smooth as the field.
+The charts of the circle $`\operatorname{AddCircle}(p)` are local lifts to $`\mathbb{R}`, so any two
+of them differ near each point by a translation by a multiple of $`p`, whose derivative is the
+identity. Reading a tangent vector in the trivialization of the tangent bundle at any point
+therefore does not change it ({forward}`AddCircle.trivializationAt_tangent_snd`). So the tangent
+bundle of the circle is trivial in its charts: a map into the tangent bundle,
+$`y \mapsto (f y, g y)` with base point $`f(y)` and real coordinate $`g(y)`, is $`C^n` exactly when
+$`f` and $`g` are ({forward}`AddCircle.contMDiff_totalSpace_mk_iff`). In particular a vector field
+on the circle, read as a real function, is as smooth as the field.
 
-The tangent lines of the circle carry the norm of `ℝ`, and a curve whose velocity has norm at most
-`L` moves by at most `L` per unit time for the distance of the circle
-(`AddCircle.dist_le_mul_of_hasMFDerivAt`): a continuous lift of the curve to `ℝ` has the same
-velocity, and the quotient map does not increase distances. In particular the time-dependent flow
-of a `C¹` field bounded by `L` moves every angle by at most `L` per unit time
-(`AddCircle.dist_timeDependentFlowOf_le`).
+The tangent lines of the circle carry the norm of $`\mathbb{R}`, and a curve whose velocity has norm
+at most $`L` moves by at most $`L` per unit time for the distance of the circle
+({forward}`AddCircle.dist_le_mul_of_hasMFDerivAt`): a continuous lift of the curve to $`\mathbb{R}`
+has the same velocity, and the quotient map does not increase distances. In particular the
+time-dependent flow of a $`C^1` field bounded by $`L` moves every angle by at most $`L` per unit
+time ({forward}`AddCircle.dist_timeDependentFlowOf_le`).
 
 ## Main results
 
-* `AddCircle.trivializationAt_tangent_snd`, `AddCircle.symmL_trivializationAt_tangent`: the
-  trivializations of the tangent bundle of the circle do not change tangent vectors.
-* `AddCircle.symmetricBilinearMaps_trivializationAt_tangent_snd`: nor do the induced
-  trivializations of `Sym²(T*S¹)` change symmetric bilinear forms.
-* `AddCircle.contMDiffAt_totalSpace_mk_iff`, `AddCircle.contMDiff_totalSpace_mk_iff`: a map into
-  the tangent bundle of the circle is `C^n` exactly when its base point and its real coordinate
-  are.
-* `AddCircle.dist_le_mul_of_hasMFDerivAt`: a curve of the circle with velocity bounded by `L`
-  moves by at most `L |t - s|` between the times `s` and `t`.
-* `AddCircle.dist_timeDependentFlowOf_le`: the time-dependent flow of a `C¹` field on the circle
-  bounded by `L` moves every angle by at most `L |t - s|` from the time `s` to the time `t`.
-* `AddCircle.finrank_groupLieAlgebra_multiplicative`: the Lie algebra of the circle group
-  `Multiplicative (AddCircle p)`, its tangent space at the identity, is a line.
+* {forward}`AddCircle.trivializationAt_tangent_snd`,
+  {forward}`AddCircle.symmL_trivializationAt_tangent`: the trivializations of the tangent bundle of
+  the circle do not change tangent vectors.
+* {forward}`AddCircle.symmetricBilinearMaps_trivializationAt_tangent_snd`: nor do the induced
+  trivializations of $`\operatorname{Sym}^2(T\cdot S^1)` change symmetric bilinear forms.
+* {forward}`AddCircle.contMDiffAt_totalSpace_mk_iff`,
+  {forward}`AddCircle.contMDiff_totalSpace_mk_iff`: a map into the tangent bundle of the circle is
+  $`C^n` exactly when its base point and its real coordinate are.
+* {forward}`AddCircle.dist_le_mul_of_hasMFDerivAt`: a curve of the circle with velocity bounded by
+  $`L` moves by at most $`L |t - s|` between the times $`s` and $`t`.
+* {forward}`AddCircle.dist_timeDependentFlowOf_le`: the time-dependent flow of a $`C^1` field on the
+  circle bounded by $`L` moves every angle by at most $`L |t - s|` from the time $`s` to the time
+  $`t`.
+* {forward}`AddCircle.finrank_groupLieAlgebra_multiplicative`: the Lie algebra of the circle group
+  $`\operatorname{Multiplicative}(\operatorname{AddCircle}(p))`, its tangent space at the identity,
+  is a line.
 -/
 
 public section
@@ -63,10 +70,10 @@ namespace AddCircle
 
 variable {p : ℝ} [Fact (0 < p)]
 
-/-- **The trivializations of the tangent bundle of the circle are the identity on the fibres.** The
-charts of the circle are local lifts to `ℝ`, which near each point of a common source differ by a
-translation by a multiple of `p`, so a tangent vector at a point of the source of the chart at `x`
-is not changed by the trivialization of the tangent bundle at `x`. -/
+/-- *The trivializations of the tangent bundle of the circle are the identity on the fibres.* The
+charts of the circle are local lifts to $`\mathbb{R}`, which near each point of a common source
+differ by a translation by a multiple of {lean}`p`, so a tangent vector at a point of the source of
+the chart at {lean}`x` is not changed by the trivialization of the tangent bundle at {lean}`x`. -/
 theorem trivializationAt_tangent_snd {x : AddCircle p} {z : TangentBundle 𝓘(ℝ) (AddCircle p)}
     (hz : z.proj ∈ (chartAt ℝ x).source) :
     (trivializationAt ℝ (TangentSpace 𝓘(ℝ)) x z).2 = z.snd := by
@@ -93,9 +100,9 @@ theorem trivializationAt_tangent_snd {x : AddCircle p} {z : TangentBundle 𝓘(�
   -- The tangent line at `z.proj` is `ℝ`, on which the identity acts trivially.
   rfl
 
-/-- **The inverse trivializations of the tangent bundle of the circle are the identity.** At a point
-`y` of the source of the chart at `x`, the inverse of the trivialization of the tangent bundle at
-`x` is the identity of the tangent line `ℝ`. -/
+/-- *The inverse trivializations of the tangent bundle of the circle are the identity.* At a point
+{lean}`y` of the source of the chart at {lean}`x`, the inverse of the trivialization of the tangent
+bundle at {lean}`x` is the identity of the tangent line $`\mathbb{R}`. -/
 theorem symmL_trivializationAt_tangent {x y : AddCircle p} (hy : y ∈ (chartAt ℝ x).source) :
     (trivializationAt ℝ (TangentSpace 𝓘(ℝ)) x).symmL ℝ y = (1 : ℝ →L[ℝ] ℝ) := by
   set e := trivializationAt ℝ (TangentSpace (𝓘(ℝ) : ModelWithCorners ℝ ℝ ℝ)) x
@@ -106,10 +113,11 @@ theorem symmL_trivializationAt_tangent {x y : AddCircle p} (hy : y ∈ (chartAt 
   rw [Trivialization.symmL_apply _ hb]
   exact h.symm
 
-/-- **The induced trivializations of `Sym²(T*S¹)` are the identity.** In the trivialization of the
-bundle of symmetric bilinear forms induced by the trivialization of the tangent bundle of the
-circle at `x`, a symmetric bilinear form on the tangent line `ℝ` at a point of the source of the
-chart at `x` is its own coordinate expression. -/
+/-- *The induced trivializations of $`\operatorname{Sym}^2(T\cdot S^1)` are the identity.* In the
+trivialization of the bundle of symmetric bilinear forms induced by the trivialization of the
+tangent bundle of the circle at {lean}`x`, a symmetric bilinear form on the tangent line
+$`\mathbb{R}` at a point of the source of the chart at {lean}`x` is its own coordinate expression.
+-/
 theorem symmetricBilinearMaps_trivializationAt_tangent_snd {x y : AddCircle p}
     (hy : y ∈ (chartAt ℝ x).source)
     (β : TauCeti.symmetricBilinearMaps ℝ (TangentSpace 𝓘(ℝ) y) ℝ) :
@@ -126,9 +134,9 @@ variable {n : ℕ∞ω} {F H N : Type*} [NormedAddCommGroup F] [NormedSpace ℝ 
   {I : ModelWithCorners ℝ F H} [TopologicalSpace N] [ChartedSpace H N]
   {f : N → AddCircle p} {g : N → ℝ} {y₀ : N}
 
-/-- **Maps into the tangent bundle of the circle, at a point.** The map `y ↦ (f y, g y)` into the
-tangent bundle of the circle, with base point `f y` and coordinate `g y` in the tangent line `ℝ`,
-is `C^n` at `y₀` exactly when `f` and `g` are. -/
+/-- *Maps into the tangent bundle of the circle, at a point.* The map $`y \mapsto (f y, g y)` into
+the tangent bundle of the circle, with base point $`f(y)` and coordinate $`g(y)` in the tangent line
+$`\mathbb{R}`, is $`C^n` at {lean}`y₀` exactly when {lean}`f` and {lean}`g` are. -/
 theorem contMDiffAt_totalSpace_mk_iff :
     ContMDiffAt I 𝓘(ℝ).tangent n
         (fun y ↦ (⟨f y, g y⟩ : TangentBundle 𝓘(ℝ) (AddCircle p))) y₀ ↔
@@ -141,10 +149,10 @@ theorem contMDiffAt_totalSpace_mk_iff :
     ((chartAt ℝ (f y₀)).open_source.mem_nhds (mem_chart_source ℝ (f y₀)))] with y hy
   exact trivializationAt_tangent_snd hy
 
-/-- **Maps into the tangent bundle of the circle.** The map `y ↦ (f y, g y)` into the tangent bundle
-of the circle, with base point `f y` and coordinate `g y` in the tangent line `ℝ`, is `C^n` exactly
-when `f` and `g` are. In particular a vector field on the circle is `C^n` exactly when it is as a
-real function. -/
+/-- *Maps into the tangent bundle of the circle.* The map $`y \mapsto (f y, g y)` into the tangent
+bundle of the circle, with base point $`f(y)` and coordinate $`g(y)` in the tangent line
+$`\mathbb{R}`, is $`C^n` exactly when {lean}`f` and {lean}`g` are. In particular a vector field on
+the circle is $`C^n` exactly when it is as a real function. -/
 theorem contMDiff_totalSpace_mk_iff :
     ContMDiff I 𝓘(ℝ).tangent n (fun y ↦ (⟨f y, g y⟩ : TangentBundle 𝓘(ℝ) (AddCircle p))) ↔
       ContMDiff I 𝓘(ℝ) n f ∧ ContMDiff I 𝓘(ℝ) n g :=
@@ -152,9 +160,10 @@ theorem contMDiff_totalSpace_mk_iff :
     fun y ↦ (contMDiffAt_totalSpace_mk_iff.1 (h y)).2⟩,
     fun h y ↦ contMDiffAt_totalSpace_mk_iff.2 ⟨h.1 y, h.2 y⟩⟩
 
-/-- **A curve of the circle with bounded velocity is Lipschitz.** If the continuous curve `γ` of the
-circle has velocity `v u` at every time `u` between `s` and `t`, read in the tangent line `ℝ`, and
-`|v u| ≤ L` for these times, then `dist (γ t) (γ s) ≤ L |t - s|`. -/
+/-- *A curve of the circle with bounded velocity is Lipschitz.* If the continuous curve {lean}`γ` of
+the circle has velocity $`v(u)` at every time $`u` between {lean}`s` and {lean}`t`, read in the
+tangent line $`\mathbb{R}`, and $`|v u| \le L` for these times, then
+$`\operatorname{dist} (\gamma t) (\gamma s) \le L |t - s|`. -/
 theorem dist_le_mul_of_hasMFDerivAt {γ : ℝ → AddCircle p} {v : ℝ → ℝ} {L s t : ℝ}
     (hγc : Continuous γ)
     (hγ : ∀ u ∈ uIcc s t, HasMFDerivAt 𝓘(ℝ) 𝓘(ℝ) γ u ((1 : ℝ →L[ℝ] ℝ).smulRight (v u)))
@@ -176,9 +185,9 @@ theorem dist_le_mul_of_hasMFDerivAt {γ : ℝ → AddCircle p} {v : ℝ → ℝ}
   rw [← hlift t, ← hlift s, dist_eq_norm, ← coe_sub, ← Real.norm_eq_abs]
   exact (QuotientAddGroup.norm_mk_le_norm (S := AddSubgroup.zmultiples p)).trans hbound
 
-/-- **The drift of a time-dependent flow on the circle.** If the `C¹` time-dependent vector field
-`Y` on the circle satisfies `|Y u θ| ≤ L` everywhere, its flow from the time `s` to the time `t`
-moves every angle by at most `L |t - s|`. -/
+/-- *The drift of a time-dependent flow on the circle.* If the $`C^1` time-dependent vector field
+{lean}`Y` on the circle satisfies $`|Y u \theta| \le L` everywhere, its flow from the time {lean}`s`
+to the time {lean}`t` moves every angle by at most $`L |t - s|`. -/
 theorem dist_timeDependentFlowOf_le {Y : ℝ → (θ : AddCircle p) → TangentSpace 𝓘(ℝ) θ} {L : ℝ}
     (hY : ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ)) 𝓘(ℝ).tangent 1
       fun z : ℝ × AddCircle p ↦ (⟨z.2, Y z.1 z.2⟩ : TangentBundle 𝓘(ℝ) (AddCircle p)))
@@ -192,8 +201,8 @@ theorem dist_timeDependentFlowOf_le {Y : ℝ → (θ : AddCircle p) → TangentS
   rwa [TauCeti.timeDependentFlowOf_self] at h
 
 variable (p) in
-/-- **The Lie algebra of the circle is a line**: the Lie algebra of the circle group
-`Multiplicative (AddCircle p)`, its tangent space at the identity, has dimension `1`. -/
+/-- *The Lie algebra of the circle is a line*: the Lie algebra of the circle group
+{lean}`Multiplicative (AddCircle p)`, its tangent space at the identity, has dimension $`1`. -/
 theorem finrank_groupLieAlgebra_multiplicative :
     Module.finrank ℝ (GroupLieAlgebra 𝓘(ℝ) (Multiplicative (AddCircle p))) = 1 :=
   (TauCeti.finrank_tangentSpace (1 : Multiplicative (AddCircle p))).trans (Module.finrank_self ℝ)

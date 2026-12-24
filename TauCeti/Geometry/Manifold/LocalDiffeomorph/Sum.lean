@@ -7,21 +7,25 @@ module
 
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 public import Mathlib.Geometry.Manifold.ContMDiff.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inclusions of a disjoint union are local diffeomorphisms
 
-For manifolds `M` and `M'` modelled on the same space, Mathlib charts the disjoint union `M ⊕ M'`
-by the charts of the two summands. Each inclusion `Sum.inl : M → M ⊕ M'` and
-`Sum.inr : M' → M ⊕ M'` is then a `C^n` diffeomorphism onto its open range, whose inverse is
-`Sum.elim id (fun _ ↦ x)`, respectively `Sum.elim (fun _ ↦ x) id`, for any point `x`. In
-particular they are `C^n` local diffeomorphisms, so structures read through derivatives, such as
-orientations, transfer from a space glued from two pieces to the pieces and back.
+For manifolds $`M` and $`M'` modelled on the same space, Mathlib charts the disjoint union
+$`M \oplus M'` by the charts of the two summands. Each inclusion
+{forward_lean}`(Sum.inl : M → M ⊕ M')` and {forward_lean}`(Sum.inr : M' → M ⊕ M')` is then a $`C^n`
+diffeomorphism onto its open range, whose inverse is {forward_lean}`Sum.elim id (fun _ ↦ x)`,
+respectively {forward_lean}`Sum.elim (fun _ ↦ x) id`, for any point $`x`. In particular they are
+$`C^n` local diffeomorphisms, so structures read through derivatives, such as orientations, transfer
+from a space glued from two pieces to the pieces and back.
 
 ## Main results
 
-* `TauCeti.isLocalDiffeomorph_sumInl`, `TauCeti.isLocalDiffeomorph_sumInr`: the inclusions of a
-  disjoint union are `C^n` local diffeomorphisms.
+* {forward}`TauCeti.isLocalDiffeomorph_sumInl`, {forward}`TauCeti.isLocalDiffeomorph_sumInr`: the
+  inclusions of a disjoint union are $`C^n` local diffeomorphisms.
 -/
 
 public section
@@ -37,7 +41,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {M' : Type*} [TopologicalSpace M'] [ChartedSpace H M']
 
-/-- The left inclusion of a disjoint union of manifolds is a `C^n` local diffeomorphism. -/
+/-- The left inclusion of a disjoint union of manifolds is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_sumInl : IsLocalDiffeomorph I I n (Sum.inl : M → M ⊕ M') := fun x ↦ by
   let Φ : PartialDiffeomorph I I M (M ⊕ M') n :=
     { toFun := Sum.inl
@@ -54,7 +58,7 @@ theorem isLocalDiffeomorph_sumInl : IsLocalDiffeomorph I I n (Sum.inl : M → M 
       contMDiffOn_invFun := (contMDiff_id.sumElim contMDiff_const).contMDiffOn }
   exact Φ.isLocalDiffeomorphAt I I n (mem_univ x)
 
-/-- The right inclusion of a disjoint union of manifolds is a `C^n` local diffeomorphism. -/
+/-- The right inclusion of a disjoint union of manifolds is a $`C^n` local diffeomorphism. -/
 theorem isLocalDiffeomorph_sumInr : IsLocalDiffeomorph I I n (Sum.inr : M' → M ⊕ M') := fun x ↦ by
   let Φ : PartialDiffeomorph I I M' (M ⊕ M') n :=
     { toFun := Sum.inr

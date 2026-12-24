@@ -15,92 +15,108 @@ import TauCeti.Analysis.InnerProductSpace.Sphere.Stereographic
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.RiemannSphere
 import TauCeti.Geometry.Manifold.Orientation.Pullback
 import TauCeti.Geometry.Manifold.Riemannian.Sphere.Stereographic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann sphere is the round sphere
 
-Let `E` be a three-dimensional real inner product space, `v` a point of its unit sphere `S²`, and
-`ι : ℂ ≃ₗᵢ[ℝ] vᗮ` a linear isometry of `ℂ` onto the plane orthogonal to `v`, such as
-`TauCeti.complexIsometryOrthogonalSpanSingleton`. Inverse stereographic projection from `v`, read
-on that plane through `z ↦ 2 ι z`, sends `z ∈ ℂ` to
+Let $`E` be a three-dimensional real inner product space, $`v` a point of its unit sphere $`S^2`,
+and $`\iota : \mathbb{C} \simeq_{\ell i,\mathbb{R}} v^{\perp}` a linear isometry of $`\mathbb{C}`
+onto the plane orthogonal to $`v`, such as {name}`TauCeti.complexIsometryOrthogonalSpanSingleton`.
+Inverse stereographic projection from $`v`, read on that plane through $`z \mapsto 2 \iota z`, sends
+$`z \in \mathbb{C}` to
 
-`σ(z) = (1 + |z|²)⁻¹ (2 ι z + (|z|² - 1) v)`,
+$`\sigma(z) = (1 + |z|^2)^{-1} (2 \iota(z) + (|z|^2 - 1) v)`,
 
-and `∞` to `v`. This file shows that `σ` is a real-analytic diffeomorphism
-`OnePoint.diffeomorphSphere v ι` from the Riemann sphere `OnePoint ℂ`, regarded as a real surface
-through its holomorphic charts, onto the unit sphere `S²` with Mathlib's stereographic atlas. In
-the inverted coordinate `w = 1 / z` it reads `w ↦ (1 + |w|²)⁻¹ (2 ι (conj w) + (1 - |w|²) v)`, which
-is inverse stereographic projection from `-v`; this is how smoothness at `∞` is checked. The
-underlying homeomorphism is Mathlib's `onePointHyperplaneHomeoUnitSphere`, transported along
-`z ↦ 2 ι z` by `Homeomorph.onePointCongr`.
+and $`\infty` to $`v`. This file shows that $`\sigma` is a real-analytic diffeomorphism
+$`\operatorname{diffeomorphSphere}(v, \iota)` from the Riemann sphere {lean}`OnePoint ℂ`, regarded
+as a real surface through its holomorphic charts, onto the unit sphere $`S^2` with Mathlib's
+stereographic atlas. In the inverted coordinate $`w = 1 / z` it reads
+$`w \mapsto (1 + |w|^2)^{-1} (2 \iota(\overline{w}) + (1 - |w|^2) v)`, which is inverse
+stereographic projection from $`-v`; this is how smoothness at $`\infty` is checked. The underlying
+homeomorphism is Mathlib's {name}`onePointHyperplaneHomeoUnitSphere`, transported along
+$`z \mapsto 2 \iota z` by {name}`Homeomorph.onePointCongr`.
 
-The main result compares the two natural metrics on the sphere. The round metric of `S²`
-(`TauCeti.sphereRoundMetric`, induced from `E`) pulls back along `σ` to `4π` times the
-Fubini–Study metric `g_FS(a, b) = ω_FS(a, i b)` of the Riemann sphere
-(`OnePoint.inner_mfderiv_diffeomorphSphere`):
+The main result compares the two natural metrics on the sphere. The round metric of $`S^2`
+({name}`TauCeti.sphereRoundMetric`, induced from $`E`) pulls back along $`\sigma` to $`4\pi` times
+the Fubini–Study metric $`g_{\mathrm{FS}}(a, b) = \omega_{\mathrm{FS}}(a, i b)` of the Riemann
+sphere ({forward}`OnePoint.inner_mfderiv_diffeomorphSphere`):
 
-`⟪dσ a, dσ b⟫ = 4π ω_FS(a, i b)`.
+$`\langle d\sigma(a), d\sigma(b) \rangle = 4\pi \, \omega_{\mathrm{FS}}(a, i b)`.
 
-In a chart coordinate `c` both sides are `4 (1 + |c|²)⁻² Re (conj a * b)`: on the round side this
-is the conformal factor of inverse stereographic projection
-(`TauCeti.inner_fderiv_stereoInvFunAux`), and on the Fubini–Study side it is `4π` times the density
-`(π (1 + |c|²)²)⁻¹`. The factor `4π` is the area of the unit sphere, matching the normalization of
-`ω_FS` to total area one (`OnePoint.integral_fubiniStudyDensity`).
+In a chart coordinate $`c` both sides are $`4 (1 + |c|^2)^{-2} \operatorname{Re}(\overline{a} b)`:
+on the round side this is the conformal factor of inverse stereographic projection
+({name}`TauCeti.inner_fderiv_stereoInvFunAux`), and on the Fubini–Study side it is $`4\pi` times the
+density $`(\pi (1 + |c|^2)^2)^{-1}`. The factor $`4\pi` is the area of the unit sphere, matching the
+normalization of $`\omega_{\mathrm{FS}}` to total area one
+({name}`OnePoint.integral_fubiniStudyDensity`).
 
-The area forms compare in the same way, up to orientation. For an orientation `o` of `E`, the
-outward-normal area form `(a, b) ↦ vol(u, a, b)` of `S²` (`Orientation.sphereVolumeForm`) pulls
-back along `σ` to `-4π ε ω_FS`, where `ε = ±1` is the volume of the orthonormal frame
-`(v, ι 1, ι i)` (`OnePoint.mpullback_diffeomorphSphere_sphereVolumeForm`). Its absolute value at
-a point is `4π ρ(c)`, since `dσ` is conformal with the factor above and `dσ 1`, `dσ i` are
-orthogonal to each other and to `σ x`. Its sign is constant, because the Riemann sphere is
-connected, so the orientation pulled back along `σ` from the outward-normal orientation is the
-complex orientation or its opposite. At the origin, where `σ 0 = -v` and `dσ a = 2 ι a`, the sign
-is that of `vol(-v, ι 1, ι i) = -ε`.
+The area forms compare in the same way, up to orientation. For an orientation $`o` of $`E`, the
+outward-normal area form $`(a, b) \mapsto \operatorname{vol}(u, a, b)` of $`S^2`
+({name}`Orientation.sphereVolumeForm`) pulls back along $`\sigma` to
+$`-4\pi \varepsilon \, \omega_{\mathrm{FS}}`, where $`\varepsilon = \pm1` is the volume of the
+orthonormal frame $`(v, \iota 1, \iota i)`
+({forward}`OnePoint.mpullback_diffeomorphSphere_sphereVolumeForm`). Its absolute value at a point is
+$`4\pi \rho(c)`, since $`d\sigma` is conformal with the factor above and $`d\sigma(1)`,
+$`d\sigma(i)` are orthogonal to each other and to $`\sigma x`. Its sign is constant, because the
+Riemann sphere is connected, so the orientation pulled back along $`\sigma` from the outward-normal
+orientation is the complex orientation or its opposite. At the origin, where $`\sigma 0 = -v` and
+$`d\sigma(a) = 2 \iota(a)`, the sign is that of
+$`\operatorname{vol}(-v, \iota 1, \iota i) = -\varepsilon`.
 
-This gives the area of the two-sphere. The measure `|vol|` of the area form only depends on its
-absolute value, which pulls back to `4π |ω_FS|`, and `ω_FS` has total measure one
-(`OnePoint.measure_fubiniStudyForm_univ`). So the area form of `S²` has total measure `4π`
-(`Orientation.measure_sphereVolumeForm_univ`).
+This gives the area of the two-sphere. The measure $`|\operatorname{vol}|` of the area form only
+depends on its absolute value, which pulls back to $`4\pi |\omega_{\mathrm{FS}}|`, and
+$`\omega_{\mathrm{FS}}` has total measure one ({name}`OnePoint.measure_fubiniStudyForm_univ`). So
+the area form of $`S^2` has total measure $`4\pi`
+({forward}`Orientation.measure_sphereVolumeForm_univ`).
 
-For `E = ℝ³`, the north pole `v = (0, 0, 1)` and the isometry `z ↦ (Re z, -Im z, 0)`
-(`OnePoint.sphereCoordsIsometry`), `σ` is the Pauli model `OnePoint.homeomorphSphere`
-(`OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`), so the Pauli model is an analytic
-diffeomorphism. Here `ε = -1` for the standard orientation of `ℝ³`, so the outward-normal area form
-pulls back to `+4π ω_FS`: the Pauli model carries the outward orientation of the sphere to its
-complex orientation
-(`OnePoint.mpullback_diffeomorphSphere_sphereCoordsIsometry_sphereVolumeForm`).
+For $`E = \mathbb{R}^3`, the north pole $`v = (0, 0, 1)` and the isometry
+$`z \mapsto (\operatorname{Re} z, -\operatorname{Im} z, 0)`
+({forward}`OnePoint.sphereCoordsIsometry`), $`\sigma` is the Pauli model
+{name}`OnePoint.homeomorphSphere`
+({forward}`OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`), so the Pauli model is an
+analytic diffeomorphism. Here $`\varepsilon = -1` for the standard orientation of $`\mathbb{R}^3`,
+so the outward-normal area form pulls back to $`+4\pi \, \omega_{\mathrm{FS}}`: the Pauli model
+carries the outward orientation of the sphere to its complex orientation
+({forward}`OnePoint.mpullback_diffeomorphSphere_sphereCoordsIsometry_sphereVolumeForm`).
 
 ## Main definitions
 
-* `OnePoint.diffeomorphSphere v ι`: the analytic diffeomorphism from the Riemann sphere onto the
-  unit sphere of `E`, sending `∞` to `v`.
-* `OnePoint.sphereCoordsIsometry`: the isometry `z ↦ (Re z, -Im z, 0)` of `ℂ` onto the plane
-  orthogonal to the north pole of `ℝ³`, for which `σ` is the Pauli model.
+* $`\operatorname{diffeomorphSphere}(v, \iota)`: the analytic diffeomorphism from the Riemann sphere
+  onto the unit sphere of $`E`, sending $`\infty` to $`v`.
+* {forward}`OnePoint.sphereCoordsIsometry`: the isometry
+  $`z \mapsto (\operatorname{Re} z, -\operatorname{Im} z, 0)` of $`\mathbb{C}` onto the plane
+  orthogonal to the north pole of $`\mathbb{R}^3`, for which $`\sigma` is the Pauli model.
 
 ## Main results
 
-* `OnePoint.diffeomorphSphere_infty`, `OnePoint.coe_diffeomorphSphere_coe`,
-  `OnePoint.diffeomorphSphere_zero`: its values.
-* `OnePoint.diffeomorphSphere_symm_self`, `OnePoint.diffeomorphSphere_symm_neg`,
-  `OnePoint.diffeomorphSphere_symm_apply_of_ne`: the values of its inverse, stereographic
-  projection from `v`.
-* `OnePoint.inner_mfderiv_diffeomorphSphere`: the round metric pulls back to `4π` times the
-  Fubini–Study metric.
-* `OnePoint.mpullback_diffeomorphSphere_sphereVolumeForm`: the outward-normal area form pulls back
-  to `∓4π` times the Fubini–Study form.
-* `Orientation.measure_sphereVolumeForm_univ`: the area form of `S²` has total measure `4π`.
-* `OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`,
-  `OnePoint.toHomeomorph_diffeomorphSphere_sphereCoordsIsometry`,
-  `OnePoint.diffeomorphSphere_sphereCoordsIsometry_symm_apply`: for the north pole and
-  `sphereCoordsIsometry`, `σ` is the Pauli model `homeomorphSphere`.
-* `OnePoint.mpullback_diffeomorphSphere_sphereCoordsIsometry_sphereVolumeForm`: for the standard
-  orientation of `ℝ³`, the outward-normal area form pulls back along the Pauli model to `4π ω_FS`.
+* {forward}`OnePoint.diffeomorphSphere_infty`, {forward}`OnePoint.coe_diffeomorphSphere_coe`,
+  {forward}`OnePoint.diffeomorphSphere_zero`: its values.
+* {forward}`OnePoint.diffeomorphSphere_symm_self`, {forward}`OnePoint.diffeomorphSphere_symm_neg`,
+  {forward}`OnePoint.diffeomorphSphere_symm_apply_of_ne`: the values of its inverse, stereographic
+  projection from $`v`.
+* {forward}`OnePoint.inner_mfderiv_diffeomorphSphere`: the round metric pulls back to $`4\pi` times
+  the Fubini–Study metric.
+* {forward}`OnePoint.mpullback_diffeomorphSphere_sphereVolumeForm`: the outward-normal area form
+  pulls back to $`\mp4\pi` times the Fubini–Study form.
+* {forward}`Orientation.measure_sphereVolumeForm_univ`: the area form of $`S^2` has total measure
+  $`4\pi`.
+* {forward}`OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`,
+  {forward}`OnePoint.toHomeomorph_diffeomorphSphere_sphereCoordsIsometry`,
+  {forward}`OnePoint.diffeomorphSphere_sphereCoordsIsometry_symm_apply`: for the north pole and
+  {forward (full := OnePoint.sphereCoordsIsometry)}`sphereCoordsIsometry`, $`\sigma` is the Pauli
+  model {forward_lean (ns := OnePoint)}`homeomorphSphere`.
+* {forward}`OnePoint.mpullback_diffeomorphSphere_sphereCoordsIsometry_sphereVolumeForm`: for the
+  standard orientation of $`\mathbb{R}^3`, the outward-normal area form pulls back along the Pauli
+  model to $`4\pi \, \omega_{\mathrm{FS}}`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 0,
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 0,
   Section 2 (the Fubini–Study metric).
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 3
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 3
   (stereographic coordinates on the round sphere).
 -/
 
@@ -118,13 +134,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The two coordinate expressions -/
 
-/-- Inverse stereographic projection from `v`, read in the affine coordinate:
-`z ↦ σ⁻¹ (2 ι z)`. -/
+/-- Inverse stereographic projection from {lean}`v`, read in the affine coordinate:
+$`z \mapsto \sigma^{-1}(2 \iota(z))`. -/
 private def affineExpr (z : ℂ) : E :=
   stereoInvFunAux (v : E) ((2 : ℝ) • (ι z : E))
 
-/-- Inverse stereographic projection from `-v`, read in the inverted coordinate:
-`w ↦ σ⁻¹ (2 ι (conj w))`. -/
+/-- Inverse stereographic projection from $`-v`, read in the inverted coordinate:
+$`w \mapsto \sigma^{-1}(2 \iota(\overline{w}))`. -/
 private def invExpr (w : ℂ) : E :=
   stereoInvFunAux (-(v : E)) ((2 : ℝ) • (ι (conj w) : E))
 
@@ -139,7 +155,7 @@ private theorem contDiff_invExpr : ContDiff ℝ ω (invExpr v ι) :=
 private theorem invExpr_zero : invExpr v ι 0 = v := by
   simp [invExpr]
 
-/-- The two coordinate expressions agree under the chart transition `w = z⁻¹`. -/
+/-- The two coordinate expressions agree under the chart transition $`w = z^{-1}`. -/
 private theorem invExpr_inv {z : ℂ} (hz : z ≠ 0) : invExpr v ι z⁻¹ = affineExpr v ι z := by
   -- `conj z⁻¹ = |z|⁻² z`, so both sides are combinations of `ι z` and `v`.
   have hconj : conj z⁻¹ = (‖z‖ ^ 2)⁻¹ • z := by
@@ -156,7 +172,8 @@ private theorem invExpr_inv {z : ℂ} (hz : z ≠ 0) : invExpr v ι z⁻¹ = aff
 variable [Fact (finrank ℝ E = 2 + 1)]
 
 /-- The homeomorphism from the Riemann sphere to the unit sphere: Mathlib's inverse stereographic
-projection `onePointHyperplaneHomeoUnitSphere` from `v`, read on `vᗮ` through `z ↦ 2 ι z`. -/
+projection {name}`onePointHyperplaneHomeoUnitSphere` from {lean}`v`, read on $`v^{\perp}` through
+$`z \mapsto 2 \iota z`. -/
 private def toSphere : OnePoint ℂ ≃ₜ sphere (0 : E) 1 :=
   haveI : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ 2
   ((Homeomorph.smulOfNeZero (2 : ℝ) two_ne_zero).trans ι.toHomeomorph).onePointCongr.trans
@@ -186,8 +203,8 @@ private theorem coe_toSphere_eq_invExpr {x : OnePoint ℂ} (hx : x ≠ ((0 : ℂ
 private theorem toSphere_symm_self : (toSphere v ι).symm v = (∞ : OnePoint ℂ) :=
   (toSphere v ι).symm_apply_eq.2 (toSphere_infty v ι).symm
 
-/-- Away from `v`, the inverse is stereographic projection from `v`, read through `ι` and rescaled
-by `1 / 2`. -/
+/-- Away from {lean}`v`, the inverse is stereographic projection from {lean}`v`, read through
+{lean}`ι` and rescaled by $`1 / 2`. -/
 private theorem toSphere_symm_eq_stereoToFun {p : sphere (0 : E) 1} (hp : p ≠ v) :
     (toSphere v ι).symm p = ((ι.symm ((2 : ℝ)⁻¹ • stereoToFun (v : E) p) : ℂ) : OnePoint ℂ) := by
   refine (toSphere v ι).symm_apply_eq.2 (Subtype.ext ?_)
@@ -196,8 +213,9 @@ private theorem toSphere_symm_eq_stereoToFun {p : sphere (0 : E) 1} (hp : p ≠ 
   exact (congrArg Subtype.val
     (stereo_left_inv (norm_eq_of_mem_sphere v) fun h ↦ hp (Subtype.ext h))).symm
 
-/-- In the affine coordinate, stereographic projection from `v` reads `(1 - ⟪v, p⟫)⁻¹ ι⁻¹ (P p)`,
-where `P` is the orthogonal projection onto `vᗮ`. -/
+/-- In the affine coordinate, stereographic projection from {lean}`v` reads
+$`(1 - \langle v, p \rangle)^{-1} \iota^{-1}(P(p))`, where $`P` is the orthogonal projection onto
+$`v^{\perp}`. -/
 private theorem toSphere_symm_eq_of_ne {p : sphere (0 : E) 1} (hp : p ≠ v) :
     (toSphere v ι).symm p = (((1 - ⟪(v : E), p⟫_ℝ)⁻¹ •
       ι.symm ((ℝ ∙ (v : E))ᗮ.orthogonalProjectionOnto p) : ℂ) : OnePoint ℂ) := by
@@ -207,12 +225,13 @@ private theorem toSphere_symm_eq_of_ne {p : sphere (0 : E) 1} (hp : p ≠ v) :
   simp only [innerSL_apply_apply]
   field_simp
 
-/-- The inverted coordinate of stereographic projection from `v`:
-`p ↦ (1 + ⟪v, p⟫)⁻¹ conj (ι⁻¹ (P p))`. -/
+/-- The inverted coordinate of stereographic projection from {lean}`v`:
+$`p \mapsto (1 + \langle v, p \rangle)^{-1} \overline{\iota^{-1}(P(p))}`. -/
 private def invCoord (x : E) : ℂ :=
   (1 + ⟪(v : E), x⟫_ℝ)⁻¹ • conj (ι.symm ((ℝ ∙ (v : E))ᗮ.orthogonalProjectionOnto x))
 
-/-- Near `v`, the inverse map is the inverse of the inverted chart applied to `invCoord`. -/
+/-- Near {lean}`v`, the inverse map is the inverse of the inverted chart applied to
+{name}`invCoord`. -/
 private theorem toSphere_symm_eq_invChart_symm {p : sphere (0 : E) 1} (hp : p ≠ -v) :
     (toSphere v ι).symm p = invChart.symm (invCoord v ι p) := by
   have hv : ‖(v : E)‖ = 1 := norm_eq_of_mem_sphere v
@@ -318,11 +337,13 @@ private theorem contMDiff_toSphere_symm : ContMDiff (𝓡 2) 𝓘(ℝ, ℂ) ω (
 
 /-! ### The diffeomorphism -/
 
-/-- **The Riemann sphere is diffeomorphic to the unit sphere.** Inverse stereographic projection
-from `v`, read on the plane `vᗮ` through `z ↦ 2 ι z`, is a real-analytic diffeomorphism from the
-Riemann sphere `OnePoint ℂ` onto the unit sphere of the three-dimensional space `E`, sending `∞` to
-`v` and `z` to `(1 + |z|²)⁻¹ (2 ι z + (|z|² - 1) v)`. Its underlying homeomorphism is
-`onePointHyperplaneHomeoUnitSphere`, transported along `z ↦ 2 ι z` by `Homeomorph.onePointCongr`.
+/-- *The Riemann sphere is diffeomorphic to the unit sphere.* Inverse stereographic projection from
+{lean}`v`, read on the plane $`v^{\perp}` through $`z \mapsto 2 \iota z`, is a real-analytic
+diffeomorphism from the Riemann sphere {lean}`OnePoint ℂ` onto the unit sphere of the
+three-dimensional space {lean}`E`, sending $`\infty` to {lean}`v` and $`z` to
+$`(1 + |z|^2)^{-1} (2 \iota(z) + (|z|^2 - 1) v)`. Its underlying homeomorphism is
+{name}`onePointHyperplaneHomeoUnitSphere`, transported along $`z \mapsto 2 \iota z` by
+{name}`Homeomorph.onePointCongr`.
 -/
 def diffeomorphSphere : OnePoint ℂ ≃ₘ^ω⟮𝓘(ℝ, ℂ), 𝓡 2⟯ sphere (0 : E) 1 where
   toEquiv := (toSphere v ι).toEquiv
@@ -333,7 +354,7 @@ def diffeomorphSphere : OnePoint ℂ ≃ₘ^ω⟮𝓘(ℝ, ℂ), 𝓡 2⟯ spher
 theorem diffeomorphSphere_infty : diffeomorphSphere v ι ∞ = v :=
   toSphere_infty v ι
 
-/-- A finite point `z` goes to `(1 + |z|²)⁻¹ (2 ι z + (|z|² - 1) v)`. -/
+/-- A finite point {lean}`z` goes to $`(1 + |z|^2)^{-1} (2 \iota(z) + (|z|^2 - 1) v)`. -/
 @[simp]
 theorem coe_diffeomorphSphere_coe (z : ℂ) :
     (diffeomorphSphere v ι z : E) =
@@ -343,7 +364,7 @@ theorem coe_diffeomorphSphere_coe (z : ℂ) :
     LinearIsometryEquiv.norm_map, Real.norm_eq_abs, abs_two]
   match_scalars <;> field_simp <;> ring
 
-/-- The origin goes to the antipode `-v` of the image of `∞`. -/
+/-- The origin goes to the antipode $`-v` of the image of $`\infty`. -/
 @[simp]
 theorem diffeomorphSphere_zero : diffeomorphSphere v ι (0 : ℂ) = -v := by
   ext
@@ -357,17 +378,18 @@ theorem diffeomorphSphere_symm_self : (diffeomorphSphere v ι).symm v = (∞ : O
 theorem diffeomorphSphere_symm_neg : (diffeomorphSphere v ι).symm (-v) = ((0 : ℂ) : OnePoint ℂ) :=
   (diffeomorphSphere v ι).toEquiv.symm_apply_eq.2 (diffeomorphSphere_zero v ι).symm
 
-/-- Away from `v`, the inverse is stereographic projection from `v`, read through `ι`:
-`p ↦ (1 - ⟪v, p⟫)⁻¹ ι⁻¹ (P p)`, where `P` is the orthogonal projection onto `vᗮ`. -/
+/-- Away from {lean}`v`, the inverse is stereographic projection from {lean}`v`, read through
+{lean}`ι`: $`p \mapsto (1 - \langle v, p \rangle)^{-1} \iota^{-1}(P(p))`, where $`P` is the
+orthogonal projection onto $`v^{\perp}`. -/
 theorem diffeomorphSphere_symm_apply_of_ne {p : sphere (0 : E) 1} (hp : p ≠ v) :
     (diffeomorphSphere v ι).symm p = (((1 - ⟪(v : E), p⟫_ℝ)⁻¹ •
       ι.symm ((ℝ ∙ (v : E))ᗮ.orthogonalProjectionOnto p) : ℂ) : OnePoint ℂ) :=
   toSphere_symm_eq_of_ne v ι hp
 
-/-! ### The round metric is `4π` times the Fubini–Study metric -/
+/-! ### The round metric is $`4\pi` times the Fubini–Study metric -/
 
-/-- The differential of `σ`, read in `E`, is the derivative of its expression in the preferred
-chart: `affineExpr` at a finite point and `invExpr` at `∞`. -/
+/-- The differential of $`\sigma`, read in {lean}`E`, is the derivative of its expression in the
+preferred chart: {name}`affineExpr` at a finite point and {name}`invExpr` at $`\infty`. -/
 private theorem mfderiv_coe_toSphere (x : OnePoint ℂ) :
     mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (fun y ↦ (toSphere v ι y : E)) x =
       fderiv ℝ (x.elim (invExpr v ι) fun _ ↦ affineExpr v ι) (chartAt ℂ x x) := by
@@ -389,8 +411,8 @@ private theorem mfderiv_coe_toSphere (x : OnePoint ℂ) :
     · simp only [chartAt_infty, elim_infty, Function.comp_apply, invChart_symm_of_ne_zero hw]
       rw [coe_toSphere_eq_invExpr v ι (by simpa using inv_ne_zero hw), invChart_coe, inv_inv]
 
-/-- The conformal factor of `σ` in a chart: for the chart coordinate `c` of `x`,
-`⟪dσ a, dσ b⟫ = 4 (1 + |c|²)⁻² Re (conj a * b)`. -/
+/-- The conformal factor of $`\sigma` in a chart: for the chart coordinate $`c` of {lean}`x`,
+$`\langle d\sigma(a), d\sigma(b) \rangle = 4 (1 + |c|^2)^{-2} \operatorname{Re}(\overline{a} b)`. -/
 private theorem inner_mvfderiv_coe_toSphere (x : OnePoint ℂ) (a b : ℂ) :
     ⟪mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) x a,
       mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) x b⟫_ℝ =
@@ -423,8 +445,8 @@ private theorem inner_mvfderiv_coe_toSphere (x : OnePoint ℂ) (a b : ℂ) :
       ← Submodule.mem_orthogonal_singleton_iff_inner_right]
     exact (ι _).property
 
-/-- The differential of `σ = diffeomorphSphere v ι` read in `E` is the differential of `σ` followed
-by that of the inclusion of the sphere into `E`. -/
+/-- The differential of $`\sigma = \operatorname{diffeomorphSphere}(v, \iota)` read in {lean}`E` is
+the differential of $`\sigma` followed by that of the inclusion of the sphere into {lean}`E`. -/
 private theorem mvfderiv_coe_toSphere_eq_comp (x : OnePoint ℂ) (c : TangentSpace 𝓘(ℝ, ℂ) x) :
     mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) x c =
       mvfderiv (𝓡 2) ((↑) : sphere (0 : E) 1 → E) (diffeomorphSphere v ι x)
@@ -433,10 +455,12 @@ private theorem mvfderiv_coe_toSphere_eq_comp (x : OnePoint ℂ) (c : TangentSpa
   mvfderiv_comp_apply x ((contMDiff_coe_sphere _).mdifferentiableAt one_ne_zero)
     ((diffeomorphSphere v ι).mdifferentiable (by simp) x) c
 
-/-- **The round metric is `4π` times the Fubini–Study metric.** Along the diffeomorphism
-`σ = diffeomorphSphere v ι`, the round metric of the unit sphere pulls back to `4π` times the
-Fubini–Study metric `g_FS(a, b) = ω_FS(a, i b)` of the Riemann sphere: for tangent vectors `a`, `b`
-at `x`, identified with `ℂ` through the preferred chart, `⟪dσ a, dσ b⟫ = 4π ω_FS(a, i b)`. -/
+/-- *The round metric is $`4\pi` times the Fubini–Study metric.* Along the diffeomorphism
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)`, the round metric of the unit sphere pulls
+back to $`4\pi` times the Fubini–Study metric
+$`g_{\mathrm{FS}}(a, b) = \omega_{\mathrm{FS}}(a, i b)` of the Riemann sphere: for tangent vectors
+{lean}`a`, {lean}`b` at {lean}`x`, identified with $`\mathbb{C}` through the preferred chart,
+$`\langle d\sigma(a), d\sigma(b) \rangle = 4\pi \, \omega_{\mathrm{FS}}(a, i b)`. -/
 theorem inner_mfderiv_diffeomorphSphere (x : OnePoint ℂ) (a b : ℂ) :
     ⟪mfderiv 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere v ι) x a,
       mfderiv 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere v ι) x b⟫_ℝ =
@@ -446,13 +470,14 @@ theorem inner_mfderiv_diffeomorphSphere (x : OnePoint ℂ) (a b : ℂ) :
   rw [eval₂_fubiniStudyForm_I_mul, fubiniStudyDensity_def]
   field_simp
 
-/-! ### The round area form is `±4π` times the Fubini–Study form -/
+/-! ### The round area form is $`\pm4\pi` times the Fubini–Study form -/
 
 section Area
 
 variable (o : Orientation ℝ E (Fin 3))
 
-/-- The pulled-back area form, read in `E`: `vol(σ x, dσ a, dσ b)`. -/
+/-- The pulled-back area form, read in {lean}`E`:
+$`\operatorname{vol}(\sigma(x), d\sigma(a), d\sigma(b))`. -/
 private theorem mpullback_sphereVolumeForm_apply (x : OnePoint ℂ) (a b : TangentSpace 𝓘(ℝ, ℂ) x) :
     mpullback 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere v ι) o.sphereVolumeForm.val x ![a, b] =
       o.volumeForm ![(toSphere v ι x : E),
@@ -466,14 +491,16 @@ private theorem mpullback_sphereVolumeForm_apply (x : OnePoint ℂ) (a b : Tange
   · exact (mvfderiv_coe_toSphere_eq_comp v ι x a).symm
   · exact (mvfderiv_coe_toSphere_eq_comp v ι x b).symm
 
-/-- The differential of `σ` read in `E` takes values orthogonal to the point `σ x`. -/
+/-- The differential of $`\sigma` read in {lean}`E` takes values orthogonal to the point
+$`\sigma x`. -/
 private theorem inner_coe_toSphere_mvfderiv (x : OnePoint ℂ) (c : TangentSpace 𝓘(ℝ, ℂ) x) :
     ⟪(toSphere v ι x : E), mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) x c⟫_ℝ = 0 := by
   rw [mvfderiv_coe_toSphere_eq_comp]
   exact inner_coe_mvfderiv_subtypeVal_sphere (diffeomorphSphere v ι x) _
 
-/-- The area of the image of the square spanned by `1` and `i`:
-`|vol(σ x, dσ 1, dσ i)| = 4 (1 + |c|²)⁻²` for the chart coordinate `c` of `x`. -/
+/-- The area of the image of the square spanned by $`1` and $`i`:
+$`|\operatorname{vol}(\sigma(x), d\sigma(1), d\sigma(i))| = 4 (1 + |c|^2)^{-2}` for the chart
+coordinate $`c` of {lean}`x`. -/
 private theorem abs_volumeForm_mvfderiv_coe_toSphere (x : OnePoint ℂ) :
     |o.volumeForm ![(toSphere v ι x : E),
       mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) x (1 : ℂ),
@@ -503,7 +530,7 @@ private theorem abs_volumeForm_mvfderiv_coe_toSphere (x : OnePoint ℂ) :
     rw [mul_pow, hn (1 : ℂ) norm_one, hn Complex.I Complex.norm_I, sq]
   exact (sq_eq_sq₀ (by positivity) hr).1 hprod
 
-/-- At the origin, the differential of `σ` read in `E` is `a ↦ 2 ι a`. -/
+/-- At the origin, the differential of $`\sigma` read in {lean}`E` is $`a \mapsto 2 \iota a`. -/
 private theorem mvfderiv_coe_toSphere_zero (a : ℂ) :
     mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) ((0 : ℂ) : OnePoint ℂ) a =
       (2 : ℝ) • (ι a : E) := by
@@ -521,7 +548,7 @@ private theorem mvfderiv_coe_toSphere_zero (a : ℂ) :
   rw [he, hS.fderiv]
   exact hval
 
-/-- The frame `(v, ι 1, ι i)` of `E` is orthonormal, so its volume is `±1`. -/
+/-- The frame $`(v, \iota 1, \iota i)` of {lean}`E` is orthonormal, so its volume is $`\pm1`. -/
 private theorem abs_volumeForm_frame :
     |o.volumeForm ![(v : E), (ι 1 : E), (ι Complex.I : E)]| = 1 := by
   have hv (c : ℂ) : ⟪(v : E), (ι c : E)⟫_ℝ = 0 :=
@@ -536,7 +563,9 @@ private theorem abs_volumeForm_frame :
   rw [o.abs_volumeForm_apply_of_pairwise_orthogonal horth, Fin.prod_univ_three]
   simp [norm_eq_of_mem_sphere, Submodule.norm_coe]
 
-/-- At the origin, `vol(σ 0, dσ 1, dσ i) = vol(-v, 2 ι 1, 2 ι i) = -4 vol(v, ι 1, ι i)`. -/
+/-- At the origin,
+$`\operatorname{vol}(\sigma(0), d\sigma(1), d\sigma(i)) = \operatorname{vol}(-v, 2 \iota(1), 2 \iota(i)) = -4 \operatorname{vol}(v, \iota(1), \iota(i))`.
+-/
 private theorem volumeForm_mvfderiv_coe_toSphere_zero :
     o.volumeForm ![(toSphere v ι ((0 : ℂ) : OnePoint ℂ) : E),
       mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) ((0 : ℂ) : OnePoint ℂ) (1 : ℂ),
@@ -555,9 +584,9 @@ private theorem volumeForm_mvfderiv_coe_toSphere_zero :
     Matrix.tail_cons, Matrix.head_cons, smul_eq_mul]
   ring
 
-/-- At a point `y`, `vol(σ y, dσ 1, dσ i)` is positive exactly when the orientation of the Riemann
-sphere pulled back along `σ` from the outward-normal orientation is that of the basis `(1, i)`
-at `y`. -/
+/-- At a point {lean}`y`, $`\operatorname{vol}(\sigma(y), d\sigma(1), d\sigma(i))` is positive
+exactly when the orientation of the Riemann sphere pulled back along $`\sigma` from the
+outward-normal orientation is that of the basis $`(1, i)` at {lean}`y`. -/
 private theorem volumeForm_mvfderiv_coe_toSphere_pos_iff_orientationAt
     (hf : ContMDiff 𝓘(ℝ, ℂ) (𝓡 2) 1 (diffeomorphSphere v ι))
     (hdf : ∀ y, (mfderiv 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere v ι) y).IsInvertible)
@@ -585,9 +614,9 @@ private theorem volumeForm_mvfderiv_coe_toSphere_pos_iff_orientationAt
   · exact (hb _).trans (congrArg _ (congrArg D (congrFun Complex.coe_basisOneI 0).symm))
   · exact (hb _).trans (congrArg _ (congrArg D (congrFun Complex.coe_basisOneI 1).symm))
 
-/-- The sign of `vol(σ x, dσ 1, dσ i)` is the same at every point: since the Riemann sphere is
-connected, the orientation pulled back along `σ` from the outward-normal orientation is the
-complex orientation or its opposite. -/
+/-- The sign of $`\operatorname{vol}(\sigma(x), d\sigma(1), d\sigma(i))` is the same at every point:
+since the Riemann sphere is connected, the orientation pulled back along $`\sigma` from the
+outward-normal orientation is the complex orientation or its opposite. -/
 private theorem volumeForm_mvfderiv_coe_toSphere_pos_iff (x : OnePoint ℂ) :
     0 < o.volumeForm ![(toSphere v ι x : E),
       mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) x (1 : ℂ),
@@ -612,8 +641,9 @@ private theorem volumeForm_mvfderiv_coe_toSphere_pos_iff (x : OnePoint ℂ) :
   -- `x` and at `0`.
   all_goals exact Iff.rfl
 
-/-- On the basis `(1, i)`, `vol(σ x, dσ 1, dσ i) = -4π vol(v, ι 1, ι i) ρ(c)` for the chart
-coordinate `c` of `x`. -/
+/-- On the basis $`(1, i)`,
+$`\operatorname{vol}(\sigma(x), d\sigma(1), d\sigma(i)) = -4\pi \operatorname{vol}(v, \iota(1), \iota(i)) \rho(c)`
+for the chart coordinate $`c` of {lean}`x`. -/
 private theorem volumeForm_mvfderiv_coe_toSphere (x : OnePoint ℂ) :
     o.volumeForm ![(toSphere v ι x : E),
       mvfderiv 𝓘(ℝ, ℂ) (fun y ↦ (toSphere v ι y : E)) x (1 : ℂ),
@@ -634,12 +664,14 @@ private theorem volumeForm_mvfderiv_coe_toSphere (x : OnePoint ℂ) :
   · rw [abs_of_pos (hpos.2 (by norm_num)), hρ] at habs
     linarith
 
-/-- **The round area form is `∓4π` times the Fubini–Study form.** Along the diffeomorphism
-`σ = diffeomorphSphere v ι`, the outward-normal area form `(a, b) ↦ vol(u, a, b)` of the unit
-sphere of `E`, for an orientation `o` of `E`, pulls back to `-4π ε ω_FS`, where `ε = ±1` is the
-volume of the orthonormal frame `(v, ι 1, ι i)`. In particular the pullback is a positive
-multiple of `ω_FS` exactly when `(-v, ι 1, ι i)` is a positive basis of `E`, and its absolute value
-is the factor `4π` of the comparison `inner_mfderiv_diffeomorphSphere` of metrics. -/
+/-- *The round area form is $`\mp4\pi` times the Fubini–Study form.* Along the diffeomorphism
+$`\sigma = \operatorname{diffeomorphSphere}(v, \iota)`, the outward-normal area form
+$`(a, b) \mapsto \operatorname{vol}(u, a, b)` of the unit sphere of {lean}`E`, for an orientation
+{lean}`o` of {lean}`E`, pulls back to $`-4\pi \varepsilon \, \omega_{\mathrm{FS}}`, where
+$`\varepsilon = \pm1` is the volume of the orthonormal frame $`(v, \iota 1, \iota i)`. In particular
+the pullback is a positive multiple of $`\omega_{\mathrm{FS}}` exactly when
+$`(-v, \iota 1, \iota i)` is a positive basis of {lean}`E`, and its absolute value is the factor
+$`4\pi` of the comparison {name}`inner_mfderiv_diffeomorphSphere` of metrics. -/
 theorem mpullback_diffeomorphSphere_sphereVolumeForm :
     mpullback 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere v ι) o.sphereVolumeForm.val =
       (-(4 * Real.pi * o.volumeForm ![(v : E), (ι 1 : E), (ι Complex.I : E)])) •
@@ -666,9 +698,9 @@ variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact Complex.finrank_real_complex_fact
 
-/-- **The area of the two-sphere is `4π`.** The measure `|vol|` of the outward-normal area form of
-the unit sphere of an oriented three-dimensional inner product space gives the whole sphere
-measure `4π`. -/
+/-- *The area of the two-sphere is $`4\pi`.* The measure $`|\operatorname{vol}|` of the
+outward-normal area form of the unit sphere of an oriented three-dimensional inner product space
+gives the whole sphere measure $`4\pi`. -/
 @[simp]
 theorem _root_.Orientation.measure_sphereVolumeForm_univ :
     RoughForm.measure o.sphereVolumeForm.val (univ : Set (sphere (0 : E) 1)) =
@@ -700,7 +732,8 @@ open WithLp
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- The linear isometry `z ↦ (Re z, -Im z, 0)` of `ℂ` into `ℝ³`. -/
+/-- The linear isometry $`z \mapsto (\operatorname{Re} z, -\operatorname{Im} z, 0)` of $`\mathbb{C}`
+into $`\mathbb{R}^3`. -/
 private def sphereCoordsPlane : ℂ →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3) where
   toFun z := toLp 2 ![z.re, -z.im, 0]
   map_add' z w := by
@@ -717,8 +750,8 @@ private theorem sphereCoordsPlane_apply (z : ℂ) :
     sphereCoordsPlane z = toLp 2 ![z.re, -z.im, 0] :=
   (rfl)
 
-/-- The image of `z ↦ (Re z, -Im z, 0)` is the plane orthogonal to the north pole
-`sphereCoords ∞ = (0, 0, 1)`. -/
+/-- The image of $`z \mapsto (\operatorname{Re} z, -\operatorname{Im} z, 0)` is the plane orthogonal
+to the north pole $`\operatorname{sphereCoords}(\infty) = (0, 0, 1)`. -/
 private theorem range_sphereCoordsPlane :
     LinearMap.range sphereCoordsPlane.toLinearMap =
       (ℝ ∙ (homeomorphSphere ∞ : EuclideanSpace ℝ (Fin 3)))ᗮ := by
@@ -735,10 +768,11 @@ private theorem range_sphereCoordsPlane :
   · ext i
     fin_cases i <;> simp [sphereCoordsPlane_apply, hw]
 
-/-- The linear isometry `z ↦ (Re z, -Im z, 0)` of `ℂ` onto the plane orthogonal to the north pole
-`sphereCoords ∞ = (0, 0, 1)` of the unit sphere of `ℝ³`. For this choice the stereographic
-diffeomorphism `diffeomorphSphere` from `∞ ↦ (0, 0, 1)` is the Pauli model `sphereCoords` of the
-Riemann sphere (`OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`). -/
+/-- The linear isometry $`z \mapsto (\operatorname{Re} z, -\operatorname{Im} z, 0)` of $`\mathbb{C}`
+onto the plane orthogonal to the north pole $`\operatorname{sphereCoords}(\infty) = (0, 0, 1)` of
+the unit sphere of $`\mathbb{R}^3`. For this choice the stereographic diffeomorphism
+{name}`diffeomorphSphere` from $`\infty \mapsto (0, 0, 1)` is the Pauli model {name}`sphereCoords`
+of the Riemann sphere ({forward}`OnePoint.diffeomorphSphere_sphereCoordsIsometry_apply`). -/
 def sphereCoordsIsometry : ℂ ≃ₗᵢ[ℝ] (ℝ ∙ (homeomorphSphere ∞ : EuclideanSpace ℝ (Fin 3)))ᗮ :=
   sphereCoordsPlane.equivRange.trans (LinearIsometryEquiv.ofEq _ _ range_sphereCoordsPlane)
 
@@ -747,7 +781,8 @@ theorem coe_sphereCoordsIsometry_apply (z : ℂ) :
     (sphereCoordsIsometry z : EuclideanSpace ℝ (Fin 3)) = toLp 2 ![z.re, -z.im, 0] :=
   (rfl)
 
-/-- The inverse of `sphereCoordsIsometry` reads off `z = w₀ - i w₁` from `w = (w₀, w₁, 0)`. -/
+/-- The inverse of {name}`sphereCoordsIsometry` reads off $`z = w_0 - i w_1` from
+$`w = (w_0, w_1, 0)`. -/
 @[simp]
 theorem sphereCoordsIsometry_symm_apply
     (w : (ℝ ∙ (homeomorphSphere ∞ : EuclideanSpace ℝ (Fin 3)))ᗮ) :
@@ -765,10 +800,11 @@ theorem sphereCoordsIsometry_symm_apply
   ext i
   fin_cases i <;> simp [hw]
 
-/-- **The Pauli model is the stereographic diffeomorphism.** For the north pole `(0, 0, 1)` and the
-isometry `z ↦ (Re z, -Im z, 0)`, the diffeomorphism `diffeomorphSphere` from the Riemann sphere
-onto the unit sphere of `ℝ³` is the homeomorphism `homeomorphSphere` given by `sphereCoords`. In
-particular `homeomorphSphere` is an analytic diffeomorphism. -/
+/-- *The Pauli model is the stereographic diffeomorphism.* For the north pole $`(0, 0, 1)` and the
+isometry $`z \mapsto (\operatorname{Re} z, -\operatorname{Im} z, 0)`, the diffeomorphism
+{name}`diffeomorphSphere` from the Riemann sphere onto the unit sphere of $`\mathbb{R}^3` is the
+homeomorphism {name}`homeomorphSphere` given by {name}`sphereCoords`. In particular
+{name}`homeomorphSphere` is an analytic diffeomorphism. -/
 @[simp]
 theorem diffeomorphSphere_sphereCoordsIsometry_apply (x : OnePoint ℂ) :
     diffeomorphSphere (homeomorphSphere ∞) sphereCoordsIsometry x = homeomorphSphere x := by
@@ -782,15 +818,15 @@ theorem diffeomorphSphere_sphereCoordsIsometry_apply (x : OnePoint ℂ) :
     ext i
     fin_cases i <;> simp [hz]
 
-/-- The stereographic diffeomorphism from the north pole through `sphereCoordsIsometry` has the
-Pauli model `homeomorphSphere` as underlying homeomorphism. -/
+/-- The stereographic diffeomorphism from the north pole through {name}`sphereCoordsIsometry` has
+the Pauli model {name}`homeomorphSphere` as underlying homeomorphism. -/
 theorem toHomeomorph_diffeomorphSphere_sphereCoordsIsometry :
     (diffeomorphSphere (homeomorphSphere ∞) sphereCoordsIsometry).toHomeomorph =
       homeomorphSphere :=
   Homeomorph.ext diffeomorphSphere_sphereCoordsIsometry_apply
 
 /-- The inverse of the stereographic diffeomorphism from the north pole through
-`sphereCoordsIsometry` is the inverse of the Pauli model. -/
+{name}`sphereCoordsIsometry` is the inverse of the Pauli model. -/
 @[simp]
 theorem diffeomorphSphere_sphereCoordsIsometry_symm_apply
     (p : sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :
@@ -798,11 +834,11 @@ theorem diffeomorphSphere_sphereCoordsIsometry_symm_apply
       homeomorphSphere.symm p :=
   (diffeomorphSphere _ _).toEquiv.symm_apply_eq.2 (by simp)
 
-/-- **The Pauli model carries the outward orientation to the complex orientation.** For the
-standard orientation of `ℝ³`, the outward-normal area form of the unit sphere pulls back along the
-Pauli model to `4π ω_FS`, a positive multiple of the Fubini–Study form: the frame
-`((0, 0, 1), (1, 0, 0), (0, -1, 0))` of the north pole and the images of `1` and `i` has volume
-`-1`. -/
+/-- *The Pauli model carries the outward orientation to the complex orientation.* For the standard
+orientation of $`\mathbb{R}^3`, the outward-normal area form of the unit sphere pulls back along the
+Pauli model to $`4\pi \, \omega_{\mathrm{FS}}`, a positive multiple of the Fubini–Study form: the
+frame $`((0, 0, 1), (1, 0, 0), (0, -1, 0))` of the north pole and the images of $`1` and $`i` has
+volume $`-1`. -/
 theorem mpullback_diffeomorphSphere_sphereCoordsIsometry_sphereVolumeForm :
     mpullback 𝓘(ℝ, ℂ) (𝓡 2) (diffeomorphSphere (homeomorphSphere ∞) sphereCoordsIsometry)
         (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation.sphereVolumeForm.val =

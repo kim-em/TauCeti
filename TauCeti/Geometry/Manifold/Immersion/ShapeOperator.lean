@@ -12,74 +12,85 @@ public import TauCeti.Geometry.Manifold.Morse.Hessian
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.LinearAlgebra.Eigenspace.Smul
 import TauCeti.LinearAlgebra.Eigenspace.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shape operator and focal points of a map from a manifold into a real inner product space
 
-Let `i : M → V` be a map from a manifold modelled on a finite-dimensional real normed space `E`
-into a real inner product space `V`. For a vector `ν : V`, its **shape operator**
-`TauCeti.manifoldShapeOperator I i x ν` at `x : M` is the endomorphism of `TangentSpace I x`
-obtained by transporting `TauCeti.shapeOperator` of the preferred coordinate expression
-`i ∘ (extChartAt I x).symm` at `extChartAt I x x` along `tangentSpaceCastModel I x`.
+Let $`i : M \to V` be a map from a manifold modelled on a finite-dimensional real normed space $`E`
+into a real inner product space $`V`. For a vector $`\nu : V`, its *shape operator*
+$`\operatorname{manifoldShapeOperator}(I, i, x, \nu)` at $`x : M` is the endomorphism of
+$`\operatorname{TangentSpace}(I, x)` obtained by transporting {name}`TauCeti.shapeOperator` of the
+preferred coordinate expression $`i \circ (\operatorname{extChartAt}(I, x))^{-1}` at
+$`\operatorname{extChartAt}(I, x, x)` along $`\operatorname{tangentSpaceCastModel}(I, x)`.
 
-When `I` is boundaryless and `mvfderiv I i x` is injective, `manifoldShapeOperator I i x ν` is the
-unique endomorphism `S` of `TangentSpace I x` satisfying the Weingarten / defining identity
+When $`I` is boundaryless and $`\operatorname{mvfderiv}(I, i, x)` is injective,
+$`\operatorname{manifoldShapeOperator}(I, i, x, \nu)` is the unique endomorphism $`S` of
+$`\operatorname{TangentSpace}(I, x)` satisfying the Weingarten / defining identity
 
-`⟪mvfderiv I i x (S v), mvfderiv I i x w⟫ = ⟪ν, manifoldSecondFundamentalForm I i x v w⟫`
+$`\langle \operatorname{mvfderiv}(I, i, x)(S(v)), \operatorname{mvfderiv}(I, i, x)(w) \rangle = \langle \nu, \operatorname{manifoldSecondFundamentalForm}(I, i, x, v, w) \rangle`
 
-for the induced metric on `TangentSpace I x`. It is linear in `ν` and depends only on the
-orthogonal projection of `ν` onto `TauCeti.normalSubspace I i x`. When `i` is `C²` at `x`
-(`ContMDiffAt I 𝓘(ℝ, V) 2 i x`), it is self-adjoint for the induced metric, is independent of the
-choice of chart in `IsManifold.maximalAtlas I 2 M`, and transforms equivariantly under `C²` local
-diffeomorphisms and diffeomorphisms.
+for the induced metric on {name}`TangentSpace` of $`I` at $`x`. It is linear in $`\nu` and depends
+only on the orthogonal projection of $`\nu` onto {name}`TauCeti.normalSubspace` of $`I`, $`i` and
+$`x`. When $`i` is $`C^2` at $`x`
+($`\operatorname{ContMDiffAt}(I, \mathcal{I}(\mathbb{R}, V), 2, i, x)`), it is self-adjoint for the
+induced metric, is independent of the choice of chart in $`\operatorname{maximalAtlas}(I, 2, M)`,
+and transforms equivariantly under $`C^2` local diffeomorphisms and diffeomorphisms.
 
-For the squared-distance function `ρ_a(y) = ‖i y - a‖²` along a `C²` immersion `i : M → V`:
+For the squared-distance function $`\rho_a(y) = \|i(y) - a\|^2` along a $`C^2` immersion
+$`i : M \to V`:
 
-* `x` is a critical point of `ρ_a` if and only if `i x - a ∈ normalSubspace I i x`;
-* at such a critical point, `criticalHessian I ρ_a x v w` equals
-  `2 * ⟪mvfderiv I i x (v - S_{a - i x} v), mvfderiv I i x w⟫`, whose kernel is the `1`-eigenspace
-  of `S_{a - i x}` (and along a normal ray `i x + t • ν` with `t ≠ 0`, the `t⁻¹`-eigenspace of
-  `S_ν`);
-* `x` is a nondegenerate critical point of `ρ_a` if and only if `i x - a ∈ normalSubspace I i x` and
-  `1` is not an eigenvalue of `S_{a - i x}`;
-* the manifold Morse index of `ρ_a` at any critical point `x` equals the dimension of
-  `(S_{a - i x}).pointSpectralSubspace (Set.Ioi 1)`, equivalently the sum over `t ∈ (0, 1)` of the
-  focal multiplicities of `i x + t • (a - i x)` at `x` (Milnor, *Morse Theory*, Lemma 6.5).
+* $`x` is a critical point of $`\rho_a` if and only if
+  $`i(x) - a \in \operatorname{normalSubspace}(I, i, x)`;
+* at such a critical point, $`\operatorname{criticalHessian}(I, \rho_a, x, v, w)` equals
+  $`2 \cdot \langle \operatorname{mvfderiv}(I, i, x)(v - S_{a - i x} v), \operatorname{mvfderiv}(I, i, x)(w) \rangle`,
+  whose kernel is the $`1`-eigenspace of $`S_{a - i x}` (and along a normal ray $`i x + t \cdot \nu`
+  with $`t \ne 0`, the $`t^{-1}`-eigenspace of $`S_{\nu}`);
+* $`x` is a nondegenerate critical point of $`\rho_a` if and only if
+  $`i(x) - a \in \operatorname{normalSubspace}(I, i, x)` and $`1` is not an eigenvalue of
+  $`S_{a - i x}`;
+* the manifold Morse index of $`\rho_a` at any critical point $`x` equals the dimension of
+  $`\operatorname{pointSpectralSubspace}(S_{a - i x}, (1, \infty))`, equivalently the sum over
+  $`t \in (0, 1)` of the focal multiplicities of $`i x + t \cdot (a - i x)` at $`x` (Milnor, _Morse
+  Theory_, Lemma 6.5).
 
-No completeness or finite-dimensionality is assumed on the ambient inner product space `V`.
+No completeness or finite-dimensionality is assumed on the ambient inner product space $`V`.
 
 ## Main definitions
 
-* `TauCeti.manifoldShapeOperator I i x ν`: the shape operator of `i : M → V` at `x : M` in the
-  direction `ν : V`, as an endomorphism of `TangentSpace I x`.
+* $`\operatorname{manifoldShapeOperator}(I, i, x, \nu)`: the shape operator of $`i : M \to V` at
+  $`x : M` in the direction $`\nu : V`, as an endomorphism of $`\operatorname{TangentSpace}(I, x)`.
 
 ## Main results
 
-* `TauCeti.inner_mvfderiv_manifoldShapeOperator_apply` and `TauCeti.eq_manifoldShapeOperator_iff`:
-  characterisation by the induced metric and `TauCeti.manifoldSecondFundamentalForm`.
-* `TauCeti.manifoldShapeOperator_starProjection_normalSubspace`: the shape operator depends only on
-  the normal component in `TauCeti.normalSubspace I i x`.
-* `ContMDiffAt.inner_mvfderiv_manifoldShapeOperator_apply_comm`: self-adjointness for the induced
-  metric.
-* `ContMDiffAt.mvfderiv_extend_manifoldShapeOperator_apply_of_mem_maximalAtlas`,
-  `ContMDiffAt.mfderiv_manifoldShapeOperator_comp`, and
-  `Diffeomorph.mfderiv_manifoldShapeOperator_comp`: chart independence and reparametrisation
-  invariance.
-* `TauCeti.mem_criticalPoints_norm_sq_sub_comp_iff`,
-  `TauCeti.criticalHessian_norm_sq_sub_comp_apply_eq_inner_manifoldShapeOperator`,
-  `TauCeti.ker_criticalHessian_norm_sq_sub_comp`, and
-  `TauCeti.ker_criticalHessian_norm_sq_sub_add_smul_comp`: critical points, critical Hessian, and
-  focal multiplicities of squared distance.
-* `TauCeti.isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp_iff`,
-  `TauCeti.manifoldMorseIndex_norm_sq_sub_comp`, and
-  `TauCeti.manifoldMorseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker`: nondegeneracy and Milnor's
-  focal-point formula for `TauCeti.manifoldMorseIndex`.
+* {forward}`TauCeti.inner_mvfderiv_manifoldShapeOperator_apply` and
+  {forward}`TauCeti.eq_manifoldShapeOperator_iff`: characterisation by the induced metric and
+  {name}`TauCeti.manifoldSecondFundamentalForm`.
+* {forward}`TauCeti.manifoldShapeOperator_starProjection_normalSubspace`: the shape operator depends
+  only on the normal component in {name}`TauCeti.normalSubspace` of $`I`, $`i` and $`x`.
+* {forward}`ContMDiffAt.inner_mvfderiv_manifoldShapeOperator_apply_comm`: self-adjointness for the
+  induced metric.
+* {forward}`ContMDiffAt.mvfderiv_extend_manifoldShapeOperator_apply_of_mem_maximalAtlas`,
+  {forward}`ContMDiffAt.mfderiv_manifoldShapeOperator_comp`, and
+  {forward}`Diffeomorph.mfderiv_manifoldShapeOperator_comp`: chart independence and
+  reparametrisation invariance.
+* {forward}`TauCeti.mem_criticalPoints_norm_sq_sub_comp_iff`,
+  {forward}`TauCeti.criticalHessian_norm_sq_sub_comp_apply_eq_inner_manifoldShapeOperator`,
+  {forward}`TauCeti.ker_criticalHessian_norm_sq_sub_comp`, and
+  {forward}`TauCeti.ker_criticalHessian_norm_sq_sub_add_smul_comp`: critical points, critical
+  Hessian, and focal multiplicities of squared distance.
+* {forward}`TauCeti.isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp_iff`,
+  {forward}`TauCeti.manifoldMorseIndex_norm_sq_sub_comp`, and
+  {forward}`TauCeti.manifoldMorseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker`: nondegeneracy and
+  Milnor's focal-point formula for {name}`TauCeti.manifoldMorseIndex`.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, §6, Lemma 6.5.
-* S. Kobayashi and K. Nomizu, *Foundations of Differential Geometry*, Vol. II, Chapter IX.
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer, 2018, Chapter 8.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, §6, Lemma 6.5.
+* S. Kobayashi and K. Nomizu, _Foundations of Differential Geometry_, Vol. II, Chapter IX.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer, 2018, Chapter 8.
 -/
 
 public section
@@ -97,29 +108,32 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {i j : M → V} {x : M}
 
-/-- The **shape operator** of a map `i : M → V` from a manifold into a real inner product space at
-`x : M` in the direction `ν : V`: the shape operator of the preferred coordinate expression
-`i ∘ (extChartAt I x).symm` at `extChartAt I x x`, transported to `TangentSpace I x` along
-`tangentSpaceCastModel I x`.
+/-- The *shape operator* of a map $`i : M \to V` from a manifold into a real inner product space at
+$`x : M` in the direction $`\nu : V`: the shape operator of the preferred coordinate expression
+{lean}`i ∘ (extChartAt I x).symm` at {lean}`extChartAt I x x`, transported to
+{lean}`TangentSpace I x` along {lean}`tangentSpaceCastModel I x`.
 
-When `I` is boundaryless and `mvfderiv I i x` is injective, it is characterized intrinsically by
-`TauCeti.eq_manifoldShapeOperator_iff`; when `mvfderiv I i x` is not injective it is `0`. When `I`
-is boundaryless and `ContMDiffAt I 𝓘(ℝ, V) 2 i x`, it is independent of the choice of `C²` chart
-(`ContMDiffAt.mvfderiv_extend_manifoldShapeOperator_apply_of_mem_maximalAtlas`). -/
+When {lean}`I` is boundaryless and {lean}`mvfderiv I i x` is injective, it is characterized
+intrinsically by {forward}`TauCeti.eq_manifoldShapeOperator_iff`; when {lean}`mvfderiv I i x` is not
+injective it is $`0`. When {lean}`I` is boundaryless and {lean}`ContMDiffAt I 𝓘(ℝ, V) 2 i x`, it is
+independent of the choice of $`C^2` chart
+({forward}`ContMDiffAt.mvfderiv_extend_manifoldShapeOperator_apply_of_mem_maximalAtlas`). -/
 def manifoldShapeOperator (I : ModelWithCorners ℝ E H) (i : M → V) (x : M) (ν : V) :
     Module.End ℝ (TangentSpace I x) :=
   (tangentSpaceCastModel I x).toLinearEquiv.symm.conj
     (shapeOperator (i ∘ (extChartAt I x).symm) (extChartAt I x x) ν)
 
-/-- Reading `manifoldShapeOperator` on the model space `E` via `tangentSpaceCastModel I x` gives
-`shapeOperator` of the preferred coordinate expression. -/
+/-- Reading {name}`manifoldShapeOperator` on the model space {lean}`E` via
+{lean}`tangentSpaceCastModel I x` gives {name}`shapeOperator` of the preferred coordinate
+expression. -/
 theorem tangentSpaceCastModel_manifoldShapeOperator_apply (ν : V) (v : TangentSpace I x) :
     tangentSpaceCastModel I x (manifoldShapeOperator I i x ν v) =
       shapeOperator (i ∘ (extChartAt I x).symm) (extChartAt I x x) ν
         (tangentSpaceCastModel I x v) := by
   simp [manifoldShapeOperator]
 
-/-- On a normed space with its self-model, `manifoldShapeOperator` is `shapeOperator`. -/
+/-- On a normed space with its self-model, {name}`manifoldShapeOperator` is {name}`shapeOperator`.
+-/
 @[simp]
 theorem manifoldShapeOperator_modelSpace {g : E → V} {y : E} (ν : V) :
     manifoldShapeOperator 𝓘(ℝ, E) g y ν = shapeOperator g y ν := by
@@ -129,7 +143,7 @@ theorem manifoldShapeOperator_modelSpace {g : E → V} {y : E} (ν : V) :
   -- `tangentSpaceCastModel 𝓘(ℝ, E) y` is the identity on `E`.
   rfl
 
-/-- `manifoldShapeOperator` depends only on the germ of the map at the base point. -/
+/-- {name}`manifoldShapeOperator` depends only on the germ of the map at the base point. -/
 theorem manifoldShapeOperator_congr_of_eventuallyEq (hij : i =ᶠ[𝓝 x] j) (ν : V) :
     manifoldShapeOperator I i x ν = manifoldShapeOperator I j x ν := by
   set z := extChartAt I x x
@@ -153,14 +167,14 @@ theorem manifoldShapeOperator_congr_of_eventuallyEq (hij : i =ᶠ[𝓝 x] j) (ν
       rw [shapeOperator_of_not_injective h, shapeOperator_of_not_injective hj_ninj]
   simp only [manifoldShapeOperator, z, hso]
 
-/-- `manifoldShapeOperator` is additive in the normal vector. -/
+/-- {name}`manifoldShapeOperator` is additive in the normal vector. -/
 @[simp]
 theorem manifoldShapeOperator_add (ν ν' : V) :
     manifoldShapeOperator I i x (ν + ν') =
       manifoldShapeOperator I i x ν + manifoldShapeOperator I i x ν' := by
   simp [manifoldShapeOperator]
 
-/-- `manifoldShapeOperator` is homogeneous in the normal vector. -/
+/-- {name}`manifoldShapeOperator` is homogeneous in the normal vector. -/
 @[simp]
 theorem manifoldShapeOperator_smul (c : ℝ) (ν : V) :
     manifoldShapeOperator I i x (c • ν) = c • manifoldShapeOperator I i x ν := by
@@ -187,9 +201,9 @@ section Boundaryless
 
 variable [I.Boundaryless]
 
-/-- **The defining identity of `manifoldShapeOperator`.** When `mvfderiv I i x` is injective, the
-induced metric pairs `manifoldShapeOperator I i x ν v` with `w` as `ν` pairs with
-`manifoldSecondFundamentalForm I i x v w`. -/
+/-- *The defining identity of {name}`manifoldShapeOperator`.* When {lean}`mvfderiv I i x` is
+injective, the induced metric pairs {lean}`manifoldShapeOperator I i x ν v` with {lean}`w` as
+{lean}`ν` pairs with {lean}`manifoldSecondFundamentalForm I i x v w`. -/
 theorem inner_mvfderiv_manifoldShapeOperator_apply (h : Injective (mvfderiv I i x)) (ν : V)
     (v w : TangentSpace I x) :
     ⟪mvfderiv I i x (manifoldShapeOperator I i x ν v), mvfderiv I i x w⟫ =
@@ -200,15 +214,15 @@ theorem inner_mvfderiv_manifoldShapeOperator_apply (h : Injective (mvfderiv I i 
     manifoldSecondFundamentalForm_eq_secondFundamentalForm_comp_extChartAt_symm]
   exact inner_fderiv_shapeOperator_apply (injective_fderiv_comp_extChartAt_symm_iff.mpr h) ν _ _
 
-/-- When `mvfderiv I i x` is not injective, `manifoldShapeOperator I i x ν` is `0`. -/
+/-- When {lean}`mvfderiv I i x` is not injective, {lean}`manifoldShapeOperator I i x ν` is $`0`. -/
 theorem manifoldShapeOperator_of_not_injective (h : ¬Injective (mvfderiv I i x)) (ν : V) :
     manifoldShapeOperator I i x ν = 0 := by
   rw [manifoldShapeOperator,
     shapeOperator_of_not_injective (mt injective_fderiv_comp_extChartAt_symm_iff.mp h), map_zero]
 
-/-- **Uniqueness of `manifoldShapeOperator`.** When `mvfderiv I i x` is injective,
-`manifoldShapeOperator I i x ν` is the unique endomorphism satisfying the Weingarten pairing
-identity against `manifoldSecondFundamentalForm I i x`. -/
+/-- *Uniqueness of {name}`manifoldShapeOperator`.* When {lean}`mvfderiv I i x` is injective,
+{lean}`manifoldShapeOperator I i x ν` is the unique endomorphism satisfying the Weingarten pairing
+identity against {lean}`manifoldSecondFundamentalForm I i x`. -/
 theorem eq_manifoldShapeOperator_iff (h : Injective (mvfderiv I i x)) {ν : V}
     {S : Module.End ℝ (TangentSpace I x)} :
     S = manifoldShapeOperator I i x ν ↔
@@ -219,14 +233,14 @@ theorem eq_manifoldShapeOperator_iff (h : Injective (mvfderiv I i x)) {ν : V}
     eq_of_forall_inner_comp (L := (mvfderiv I i x : TangentSpace I x →ₗ[ℝ] V)) h fun w ↦ ?_
   simp only [ContinuousLinearMap.coe_coe, hS, inner_mvfderiv_manifoldShapeOperator_apply h]
 
-/-- Vectors in the tangent image `(mvfderiv I i x).range` have zero shape operator. -/
+/-- Vectors in the tangent image {lean}`(mvfderiv I i x).range` have zero shape operator. -/
 theorem manifoldShapeOperator_of_mem_range {ν : V} (hν : ν ∈ (mvfderiv I i x).range) :
     manifoldShapeOperator I i x ν = 0 := by
   rw [range_mvfderiv_eq_range_fderiv_comp_extChartAt_symm] at hν
   rw [manifoldShapeOperator, shapeOperator_of_mem_range hν, map_zero]
 
-/-- `manifoldShapeOperator` depends only on the orthogonal projection of `ν` onto
-`TauCeti.normalSubspace I i x`. -/
+/-- {name}`manifoldShapeOperator` depends only on the orthogonal projection of {lean}`ν` onto
+{lean}`TauCeti.normalSubspace I i x`. -/
 @[simp]
 theorem manifoldShapeOperator_starProjection_normalSubspace (ν : V) :
     manifoldShapeOperator I i x ((normalSubspace I i x).starProjection ν) =
@@ -243,7 +257,8 @@ theorem manifoldShapeOperator_starProjection_normalSubspace (ν : V) :
   rw [manifoldShapeOperator_add,
     manifoldShapeOperator_of_mem_range (Submodule.starProjection_apply_mem _ _), zero_add]
 
-/-- The shape operator of a map which is `C²` at `x` is self-adjoint for the induced metric. -/
+/-- The shape operator of a map which is $`C^2` at {lean}`x` is self-adjoint for the induced metric.
+-/
 theorem _root_.ContMDiffAt.inner_mvfderiv_manifoldShapeOperator_apply_comm
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (ν : V) (v w : TangentSpace I x) :
     ⟪mvfderiv I i x (manifoldShapeOperator I i x ν v), mvfderiv I i x w⟫ =
@@ -256,10 +271,11 @@ theorem _root_.ContMDiffAt.inner_mvfderiv_manifoldShapeOperator_apply_comm
     inner_mvfderiv_manifoldShapeOperator_apply h, inner_mvfderiv_manifoldShapeOperator_apply h,
     hi.manifoldSecondFundamentalForm_apply_comm]
 
-/-- **Equivariance under reparametrisation.** If `φ : N → M` is `C²` at `y` between boundaryless
-manifolds with bijective differential at `y` (for instance, a local diffeomorphism at `y`), and
-`i : M → V` is `C²` at `φ y`, then `mfderiv J I φ y` intertwines the shape operators of `i ∘ φ` at
-`y` and of `i` at `φ y`. -/
+/-- *Equivariance under reparametrisation.* If $`\varphi : N \to M` is $`C^2` at {lean}`y` between
+boundaryless manifolds with bijective differential at {lean}`y` (for instance, a local
+diffeomorphism at {lean}`y`), and $`i : M \to V` is $`C^2` at {lean}`φ y`, then
+{lean}`mfderiv J I φ y` intertwines the shape operators of $`i \circ \varphi` at {lean}`y` and of
+{lean}`i` at {lean}`φ y`. -/
 theorem _root_.ContMDiffAt.mfderiv_manifoldShapeOperator_comp
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
     [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [J.Boundaryless]
@@ -291,7 +307,7 @@ theorem _root_.ContMDiffAt.mfderiv_manifoldShapeOperator_comp
   · have hJ : ¬Injective (mvfderiv J (i ∘ φ) y) := mt hinj_iff.mp h
     simp [manifoldShapeOperator_of_not_injective h, manifoldShapeOperator_of_not_injective hJ]
 
-/-- Precomposing with a `C^n` diffeomorphism (`2 ≤ n`) between boundaryless manifolds conjugates
+/-- Precomposing with a $`C^n` diffeomorphism ($`2 \le n`) between boundaryless manifolds conjugates
 the shape operator by the differential of the diffeomorphism. -/
 theorem _root_.Diffeomorph.mfderiv_manifoldShapeOperator_comp
     {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteDimensional ℝ E']
@@ -306,10 +322,11 @@ theorem _root_.Diffeomorph.mfderiv_manifoldShapeOperator_comp
     exact (Φ.mfderivToContinuousLinearEquiv hn0 y).bijective
   exact hi.mfderiv_manifoldShapeOperator_comp ((Φ.contMDiff.of_le hn).contMDiffAt) hbij ν v
 
-/-- **The shape operator in an arbitrary chart.** For a map `i : M → V` which is `C²` at `x` on a
-boundaryless manifold and any chart `e ∈ IsManifold.maximalAtlas I 2 M` with `x ∈ e.source`,
-`mvfderiv I (e.extend I) x` intertwines `manifoldShapeOperator I i x ν` with the coordinate
-`shapeOperator` of `i ∘ (e.extend I).symm` at `e.extend I x`. -/
+/-- *The shape operator in an arbitrary chart.* For a map $`i : M \to V` which is $`C^2` at
+{lean}`x` on a boundaryless manifold and any chart {lean}`e ∈ IsManifold.maximalAtlas I 2 M` with
+{lean}`x ∈ e.source`, {lean}`mvfderiv I (e.extend I) x` intertwines
+{lean}`manifoldShapeOperator I i x ν` with the coordinate {name}`shapeOperator` of
+{lean}`i ∘ (e.extend I).symm` at {lean}`e.extend I x`. -/
 theorem _root_.ContMDiffAt.mvfderiv_extend_manifoldShapeOperator_apply_of_mem_maximalAtlas
     {e : OpenPartialHomeomorph M H} (he : e ∈ IsManifold.maximalAtlas I 2 M) (hx : x ∈ e.source)
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (ν : V) (v : TangentSpace I x) :
@@ -346,8 +363,8 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {i : M → V} {x : M} {a : V}
 
-/-- The vector-valued manifold derivative of `y ↦ ‖i y - a‖²` along a differentiable map
-`i : M → V`. -/
+/-- The vector-valued manifold derivative of $`y \mapsto \|i(y) - a\|^2` along a differentiable map
+$`i : M \to V`. -/
 theorem mvfderiv_norm_sq_sub_comp (hi : MDifferentiableAt I 𝓘(ℝ, V) i x) :
     mvfderiv I (fun y ↦ ‖i y - a‖ ^ 2) x = 2 • (innerSL ℝ (i x - a)).comp (mvfderiv I i x) := by
   have hd : DifferentiableAt ℝ (fun z : V ↦ ‖z - a‖ ^ 2) (i x) :=
@@ -358,17 +375,18 @@ theorem mvfderiv_norm_sq_sub_comp (hi : MDifferentiableAt I 𝓘(ℝ, V) i x) :
   exact (mvfderiv_comp_apply_of_differentiableAt (φ := fun z : V ↦ ‖z - a‖ ^ 2) hd hi v).trans
     (by simp only [hfderiv, ContinuousLinearMap.comp_apply, smul_apply])
 
-/-- **Normal-vector test for critical points of squared distance.** Along a differentiable map
-`i : M → V`, the manifold differential of `y ↦ ‖i y - a‖²` vanishes at `x` if and only if
-`i x - a ∈ normalSubspace I i x`. -/
+/-- *Normal-vector test for critical points of squared distance.* Along a differentiable map
+$`i : M \to V`, the manifold differential of $`y \mapsto \|i(y) - a\|^2` vanishes at {lean}`x` if
+and only if {lean}`i x - a ∈ normalSubspace I i x`. -/
 theorem mvfderiv_norm_sq_sub_comp_eq_zero_iff (hi : MDifferentiableAt I 𝓘(ℝ, V) i x) :
     mvfderiv I (fun y ↦ ‖i y - a‖ ^ 2) x = 0 ↔ i x - a ∈ normalSubspace I i x := by
   rw [mvfderiv_norm_sq_sub_comp hi, ContinuousLinearMap.ext_iff, mem_normalSubspace_iff_mvfderiv]
   simp only [smul_apply, ContinuousLinearMap.comp_apply, zero_apply, innerSL_apply_apply,
     smul_eq_zero, OfNat.ofNat_ne_zero, false_or]
 
-/-- A point `x` at which `i : M → V` is differentiable is in `criticalPoints I (y ↦ ‖i y - a‖²)`
-if and only if `i x - a ∈ normalSubspace I i x`. -/
+/-- A point {lean}`x` at which $`i : M \to V` is differentiable is in
+$`\operatorname{criticalPoints}(I, y \mapsto \|i(y) - a\|^2)` if and only if
+{lean}`i x - a ∈ normalSubspace I i x`. -/
 theorem mem_criticalPoints_norm_sq_sub_comp_iff (hi : MDifferentiableAt I 𝓘(ℝ, V) i x) :
     x ∈ criticalPoints I (fun y ↦ ‖i y - a‖ ^ 2) ↔ i x - a ∈ normalSubspace I i x := by
   rw [mem_criticalPoints, mvfderiv_norm_sq_sub_comp_eq_zero_iff hi]
@@ -383,8 +401,8 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [NormedAddCommGroup V] [InnerProductSpace ℝ V] {i : M → V} {x : M} {a : V}
 
 omit [I.Boundaryless] in
-/-- Transporting `eigenspace` between `manifoldShapeOperator` and the preferred coordinate
-`shapeOperator` along `tangentSpaceCastModel I x`. -/
+/-- Transporting {name}`eigenspace` between {name}`manifoldShapeOperator` and the preferred
+coordinate {name}`shapeOperator` along {lean}`tangentSpaceCastModel I x`. -/
 private theorem eigenspace_manifoldShapeOperator_eq_comap (ν : V) (μ : ℝ) :
     eigenspace (manifoldShapeOperator I i x ν) μ =
       (eigenspace (shapeOperator (i ∘ (extChartAt I x).symm) (extChartAt I x x) ν) μ).comap
@@ -412,11 +430,11 @@ private theorem finrank_pointSpectralSubspace_manifoldShapeOperator (ν : V) (Ω
           Ω) := by
   rw [manifoldShapeOperator, pointSpectralSubspace_conj, LinearEquiv.finrank_map_eq]
 
-/-- **Critical Hessian of squared distance in terms of `manifoldSecondFundamentalForm`.** At a
-critical point (`i x - a ∈ normalSubspace I i x`) of `y ↦ ‖i y - a‖²` along a map `i : M → V`
-which is `C²` at `x`, the critical Hessian is twice the sum of the pullback inner product and the
-pairing of `i x - a` with `manifoldSecondFundamentalForm I i x` (without assuming injectivity of
-`mvfderiv I i x`). -/
+/-- *Critical Hessian of squared distance in terms of {name}`manifoldSecondFundamentalForm`.* At a
+critical point ({lean}`i x - a ∈ normalSubspace I i x`) of $`y \mapsto \|i(y) - a\|^2` along a map
+$`i : M \to V` which is $`C^2` at {lean}`x`, the critical Hessian is twice the sum of the pullback
+inner product and the pairing of {lean}`i x - a` with {lean}`manifoldSecondFundamentalForm I i x`
+(without assuming injectivity of {lean}`mvfderiv I i x`). -/
 theorem criticalHessian_norm_sq_sub_comp_apply_of_mem_normalSubspace
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (ha : i x - a ∈ normalSubspace I i x)
     (v w : TangentSpace I x) :
@@ -430,9 +448,10 @@ theorem criticalHessian_norm_sq_sub_comp_apply_of_mem_normalSubspace
     inner_manifoldSecondFundamentalForm_apply_of_mem_normalSubspace ha, ← hgx]
   exact fderiv_fderiv_norm_sq_sub_comp_apply hi.contDiffAt_comp_extChartAt_symm _ _
 
-/-- **Critical Hessian of squared distance in terms of `manifoldShapeOperator`.** At a critical
-point (`i x - a ∈ normalSubspace I i x`) along a `C²` immersion, `criticalHessian` of
-`y ↦ ‖i y - a‖²` at `x` is `2 g((1 - S_{a - i x}) v, w)` for the induced metric `g`. -/
+/-- *Critical Hessian of squared distance in terms of {name}`manifoldShapeOperator`.* At a critical
+point ({lean}`i x - a ∈ normalSubspace I i x`) along a $`C^2` immersion, {name}`criticalHessian` of
+$`y \mapsto \|i(y) - a\|^2` at {lean}`x` is $`2 g((1 - S_{a - i x}) v, w)` for the induced metric
+$`g`. -/
 theorem criticalHessian_norm_sq_sub_comp_apply_eq_inner_manifoldShapeOperator
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (h : Injective (mvfderiv I i x))
     (ha : i x - a ∈ normalSubspace I i x) (v w : TangentSpace I x) :
@@ -443,9 +462,10 @@ theorem criticalHessian_norm_sq_sub_comp_apply_eq_inner_manifoldShapeOperator
     ← neg_sub a (i x), inner_neg_left]
   ring
 
-/-- **Null space of the squared-distance critical Hessian.** If `i x - a ∈ normalSubspace I i x`,
-the kernel of `criticalHessian I (y ↦ ‖i y - a‖²) x` is the `1`-eigenspace of
-`manifoldShapeOperator I i x (a - i x)`. -/
+/-- *Null space of the squared-distance critical Hessian.* If
+{lean}`i x - a ∈ normalSubspace I i x`, the kernel of
+$`\operatorname{criticalHessian}(I, y \mapsto \|i(y) - a\|^2, x)` is the $`1`-eigenspace of
+{lean}`manifoldShapeOperator I i x (a - i x)`. -/
 theorem ker_criticalHessian_norm_sq_sub_comp (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x)
     (h : Injective (mvfderiv I i x)) (ha : i x - a ∈ normalSubspace I i x) :
     LinearMap.ker
@@ -475,9 +495,9 @@ theorem ker_criticalHessian_norm_sq_sub_comp (hi : ContMDiffAt I 𝓘(ℝ, V) 2 
   · rw [criticalHessian_apply_eq_fderiv_fderiv, hcomp, hz]
     exact hv (tangentSpaceCastModel I x w)
 
-/-- **Focal points along a normal ray.** For `ν ∈ normalSubspace I i x` and `t ≠ 0`, the kernel of
-`criticalHessian` at `x` of squared distance from `i x + t • ν` is the `t⁻¹`-eigenspace of
-`manifoldShapeOperator I i x ν`. -/
+/-- *Focal points along a normal ray.* For {lean}`ν ∈ normalSubspace I i x` and $`t \ne 0`, the
+kernel of {name}`criticalHessian` at {lean}`x` of squared distance from {lean}`i x + t • ν` is the
+$`t^{-1}`-eigenspace of {lean}`manifoldShapeOperator I i x ν`. -/
 theorem ker_criticalHessian_norm_sq_sub_add_smul_comp (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x)
     (h : Injective (mvfderiv I i x)) {ν : V} (hν : ν ∈ normalSubspace I i x) {t : ℝ}
     (ht : t ≠ 0) :
@@ -488,8 +508,8 @@ theorem ker_criticalHessian_norm_sq_sub_add_smul_comp (hi : ContMDiffAt I 𝓘(�
   rw [ker_criticalHessian_norm_sq_sub_comp hi h (by simpa using Submodule.smul_mem _ (-t) hν),
     add_sub_cancel_left, manifoldShapeOperator_smul, eigenspace_smul_eq_div _ ht, one_div]
 
-/-- The base point `i x` is not a focal point: squared distance from `i x` has trivial critical
-Hessian kernel at `x` along a `C²` immersion. -/
+/-- The base point {lean}`i x` is not a focal point: squared distance from {lean}`i x` has trivial
+critical Hessian kernel at {lean}`x` along a $`C^2` immersion. -/
 theorem ker_criticalHessian_norm_sq_sub_self_comp (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x)
     (h : Injective (mvfderiv I i x)) :
     LinearMap.ker
@@ -499,10 +519,10 @@ theorem ker_criticalHessian_norm_sq_sub_self_comp (hi : ContMDiffAt I 𝓘(ℝ, 
     eigenspace_def]
   simp only [zero_sub, one_smul, LinearMap.ker_neg, Module.End.one_eq_id, LinearMap.ker_id]
 
-/-- **Nondegenerate critical points of squared distance on a manifold.** Along a `C²` immersion
-`i : M → V`, `x` is a nondegenerate critical point of `y ↦ ‖i y - a‖²` if and only if
-`i x - a ∈ normalSubspace I i x` and `1` is not an eigenvalue of
-`manifoldShapeOperator I i x (a - i x)`. -/
+/-- *Nondegenerate critical points of squared distance on a manifold.* Along a $`C^2` immersion
+$`i : M \to V`, {lean}`x` is a nondegenerate critical point of $`y \mapsto \|i(y) - a\|^2` if and
+only if {lean}`i x - a ∈ normalSubspace I i x` and $`1` is not an eigenvalue of
+{lean}`manifoldShapeOperator I i x (a - i x)`. -/
 theorem isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp_iff
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (h : Injective (mvfderiv I i x)) :
     IsManifoldNondegenerateCriticalPoint I (fun y ↦ ‖i y - a‖ ^ 2) x ↔
@@ -520,9 +540,9 @@ theorem isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp_iff
     hgx, ← range_mvfderiv_eq_range_fderiv_comp_extChartAt_symm,
     orthogonal_range_mvfderiv_eq_normalSubspace, hasEigenvalue_manifoldShapeOperator_iff]
 
-/-- Along a normal ray `i x + t • ν` (`ν ∈ normalSubspace I i x`, `t ≠ 0`), `x` is a nondegenerate
-critical point of `y ↦ ‖i y - (i x + t • ν)‖²` if and only if `t⁻¹` is not an eigenvalue of
-`manifoldShapeOperator I i x ν`. -/
+/-- Along a normal ray {lean}`i x + t • ν` ({lean}`ν ∈ normalSubspace I i x`, $`t \ne 0`), {lean}`x`
+is a nondegenerate critical point of $`y \mapsto \|i(y) - (i(x) + t \cdot \nu)\|^2` if and only if
+$`t^{-1}` is not an eigenvalue of {lean}`manifoldShapeOperator I i x ν`. -/
 theorem isManifoldNondegenerateCriticalPoint_norm_sq_sub_add_smul_comp_iff
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (h : Injective (mvfderiv I i x)) {ν : V}
     (hν : ν ∈ normalSubspace I i x) {t : ℝ} (ht : t ≠ 0) :
@@ -534,18 +554,19 @@ theorem isManifoldNondegenerateCriticalPoint_norm_sq_sub_add_smul_comp_iff
   simp only [hmem, true_and, add_sub_cancel_left, manifoldShapeOperator_smul,
     Module.End.hasEigenvalue_smul_iff_div _ ht, one_div]
 
-/-- Squared distance from `i x` has a nondegenerate critical point at `x` along any `C²`
-immersion. -/
+/-- Squared distance from {lean}`i x` has a nondegenerate critical point at {lean}`x` along any
+$`C^2` immersion. -/
 theorem isManifoldNondegenerateCriticalPoint_norm_sq_sub_self_comp
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (h : Injective (mvfderiv I i x)) :
     IsManifoldNondegenerateCriticalPoint I (fun y ↦ ‖i y - i x‖ ^ 2) x := by
   rw [isManifoldNondegenerateCriticalPoint_norm_sq_sub_comp_iff hi h]
   simp [Module.End.hasEigenvalue_iff, eigenspace_def, Module.End.one_eq_id]
 
-/-- **Spectral formula for `manifoldMorseIndex` of squared distance.** At any critical point `x`
-(`i x - a ∈ normalSubspace I i x`) of `y ↦ ‖i y - a‖²` along a `C²` immersion `i : M → V`
-(degenerate or not), `manifoldMorseIndex` equals the dimension of the point-spectral subspace of
-`manifoldShapeOperator I i x (a - i x)` for eigenvalues strictly greater than `1`. -/
+/-- *Spectral formula for {name}`manifoldMorseIndex` of squared distance.* At any critical point
+{lean}`x` ({lean}`i x - a ∈ normalSubspace I i x`) of $`y \mapsto \|i(y) - a\|^2` along a $`C^2`
+immersion $`i : M \to V` (degenerate or not), {name}`manifoldMorseIndex` equals the dimension of the
+point-spectral subspace of {lean}`manifoldShapeOperator I i x (a - i x)` for eigenvalues strictly
+greater than $`1`. -/
 theorem manifoldMorseIndex_norm_sq_sub_comp (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x)
     (h : Injective (mvfderiv I i x)) (ha : i x - a ∈ normalSubspace I i x) :
     manifoldMorseIndex I (fun y ↦ ‖i y - a‖ ^ 2) x =
@@ -561,10 +582,11 @@ theorem manifoldMorseIndex_norm_sq_sub_comp (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i
   exact morseIndex_norm_sq_sub_comp hi.contDiffAt_comp_extChartAt_symm
     (injective_fderiv_comp_extChartAt_symm_iff.mpr h) ha'
 
-/-- **Milnor's focal-point formula for `manifoldMorseIndex` (Lemma 6.5).** At any critical point
-`x` (`i x - a ∈ normalSubspace I i x`) of `y ↦ ‖i y - a‖²` along a `C²` immersion `i : M → V`
-(degenerate or not), the manifold Morse index equals the sum over `t ∈ (0, 1)` of the focal
-multiplicities of `i x + t • (a - i x)` at `x`, measured by the nullity of `criticalHessian`. -/
+/-- *Milnor's focal-point formula for {name}`manifoldMorseIndex` (Lemma 6.5).* At any critical point
+{lean}`x` ({lean}`i x - a ∈ normalSubspace I i x`) of $`y \mapsto \|i(y) - a\|^2` along a $`C^2`
+immersion $`i : M \to V` (degenerate or not), the manifold Morse index equals the sum over
+$`t \in (0, 1)` of the focal multiplicities of $`i x + t \cdot (a - i x)` at {lean}`x`, measured by
+the nullity of {name}`criticalHessian`. -/
 theorem manifoldMorseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker
     (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) (h : Injective (mvfderiv I i x))
     (ha : i x - a ∈ normalSubspace I i x) :
@@ -599,8 +621,8 @@ theorem manifoldMorseIndex_norm_sq_sub_comp_eq_finsum_finrank_ker
     simp [e]
   rw [hcomap, LinearEquiv.finrank_map_eq]
 
-/-- Squared distance from `i x` along any `C²` map has manifold Morse index `0` at `x` (without
-assuming injectivity of `mvfderiv I i x`). -/
+/-- Squared distance from {lean}`i x` along any $`C^2` map has manifold Morse index $`0` at
+{lean}`x` (without assuming injectivity of {lean}`mvfderiv I i x`). -/
 @[simp]
 theorem manifoldMorseIndex_norm_sq_sub_self_comp (hi : ContMDiffAt I 𝓘(ℝ, V) 2 i x) :
     manifoldMorseIndex I (fun y ↦ ‖i y - i x‖ ^ 2) x = 0 := by

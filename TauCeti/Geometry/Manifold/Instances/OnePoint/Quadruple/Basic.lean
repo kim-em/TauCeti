@@ -8,61 +8,78 @@ module
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.DistinctTriples
 public import TauCeti.Topology.Compactification.OnePoint.CrossRatio.Basic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The moduli space `M(0, 4)` of four ordered distinct points on the Riemann sphere
+# The moduli space $`M(0, 4)` of four ordered distinct points on the Riemann sphere
 
-The ordered quadruples of distinct points of the projective line `OnePoint 𝕜` form an open subset
-`OnePoint.distinctQuadruples 𝕜` of `Fin 4 → OnePoint 𝕜`, on which `PSL(2, 𝕜)` acts by moving each
-point. The cross ratio `OnePoint.crossRatio` is a complete invariant of this action, and it
-identifies the orbits with the points other than `0`, `1`, `∞` (`OnePoint.crossRatioEquiv`, for
-`PGL(2, K)` acting on `Fin 4 ↪ OnePoint K`). This file shows that, over a proper algebraically
-closed normed field `𝕜` such as `ℂ`, this identification is topological.
+The ordered quadruples of distinct points of the projective line {forward_lean}`OnePoint 𝕜` form an
+open subset {forward_lean}`OnePoint.distinctQuadruples 𝕜` of
+{forward_lean}`Fin 4 → OnePoint 𝕜`, on which $`\operatorname{PSL}(2, \mathbb{k})` acts by moving
+each point. The cross ratio
+{name}`OnePoint.crossRatio` is a complete invariant of this action, and it identifies the orbits
+with the points other than $`0`, $`1`, $`\infty` ({name}`OnePoint.crossRatioEquiv`, for
+$`\operatorname{PGL}(2, K)` acting on {forward_lean}`Fin 4 ↪ OnePoint K`). This file shows that,
+over a proper algebraically closed normed field $`\mathbb{k}` such as $`\mathbb{C}`, this
+identification is topological.
 
-A quadruple `x` is the image of `(0, 1, ∞, z)` under exactly one Möbius transformation `g`, namely
-the one carrying `0`, `1`, `∞` to the first three points of `x`, and then `z` is the cross ratio of
-`x`. So `x ↦ (g, z)` is a bijection from the quadruples onto `PSL(2, 𝕜) × (OnePoint 𝕜 ∖ {0, 1, ∞})`.
-It is a homeomorphism (`OnePoint.distinctQuadruplesHomeomorph`): `g` depends continuously on the
-first three points by `OnePoint.pslHomeomorphDistinctTriples`, the cross ratio is `g⁻¹ • x 3`, and
-the inverse `(g, z) ↦ g • (0, 1, ∞, z)` is continuous since the Möbius action is jointly
-continuous. In particular, the cross ratio depends continuously on four distinct points
-(`OnePoint.continuousOn_crossRatio`).
+A quadruple $`x` is the image of $`(0, 1, \infty, z)` under exactly one Möbius transformation $`g`,
+namely the one carrying $`0`, $`1`, $`\infty` to the first three points of $`x`, and then $`z` is
+the cross ratio of $`x`. So $`x \mapsto (g, z)` is a bijection from the quadruples onto
+$`\operatorname{PSL}(2, \mathbb{k}) \times (\operatorname{OnePoint}(\mathbb{k}) \setminus \{0, 1, \infty\})`.
+It is a homeomorphism ({forward}`OnePoint.distinctQuadruplesHomeomorph`): $`g` depends continuously
+on the first three points by {name}`OnePoint.pslHomeomorphDistinctTriples`, the cross ratio is
+$`g^{-1} \cdot x 3`, and the inverse $`(g, z) \mapsto g \cdot (0, 1, \infty, z)` is continuous since
+the Möbius action is jointly continuous. In particular, the cross ratio depends continuously on four
+distinct points ({forward}`OnePoint.continuousOn_crossRatio`).
 
-The homeomorphism is equivariant for the left multiplication of `PSL(2, 𝕜)` on the first factor
-(`OnePoint.distinctQuadruplesHomeomorph_smul`), so it trivializes the action over the cross ratio.
-Passing to orbits, the cross ratio is a homeomorphism from the orbit space, with its quotient
-topology, onto `OnePoint 𝕜 ∖ {0, 1, ∞}` (`OnePoint.crossRatioHomeomorph`). For the Riemann
-sphere this identifies the moduli space `M(0, 4)` of four ordered distinct points with the
-thrice-punctured sphere `OnePoint ℂ ∖ {0, 1, ∞}` as a topological space, with the normalization
-`(0, 1, ∞, z) ↦ z`.
+The homeomorphism is equivariant for the left multiplication of $`\operatorname{PSL}(2, \mathbb{k})`
+on the first factor ({forward}`OnePoint.distinctQuadruplesHomeomorph_smul`), so it trivializes the
+action over the cross ratio. Passing to orbits, the cross ratio is a homeomorphism from the orbit
+space, with its quotient topology, onto
+$`\operatorname{OnePoint}(\mathbb{k}) \setminus \{0, 1, \infty\}`
+({forward}`OnePoint.crossRatioHomeomorph`). For the Riemann sphere this identifies the moduli space
+$`M(0, 4)` of four ordered distinct points with the thrice-punctured sphere
+$`\operatorname{OnePoint}(\mathbb{C}) \setminus \{0, 1, \infty\}` as a topological space, with the
+normalization $`(0, 1, \infty, z) \mapsto z`.
 
 ## Main definitions
 
-* `OnePoint.distinctQuadruples`: the ordered quadruples of distinct points, as an open subset of
-  `Fin 4 → OnePoint 𝕜`, with the action of `PSL(2, 𝕜)` moving each point.
-* `OnePoint.zeroOneInftyQuadruple z`: the quadruple `(0, 1, ∞, z)`.
-* `OnePoint.distinctQuadruplesEquivEmbedding`: the quadruples of distinct points as the embeddings
-  `Fin 4 ↪ OnePoint 𝕜`.
-* `OnePoint.firstTriple x`: the first three points of a quadruple, as a triple of distinct points.
-* `OnePoint.distinctQuadruplesHomeomorph`: the homeomorphism from the quadruples onto
-  `PSL(2, 𝕜) × (OnePoint 𝕜 ∖ {0, 1, ∞})` sending `x` to the Möbius transformation carrying
-  `0`, `1`, `∞` to its first three points and to its cross ratio.
-* `OnePoint.crossRatioHomeomorph`: the cross ratio, as a homeomorphism from the orbit space of
-  `PSL(2, 𝕜)` on the quadruples onto `OnePoint 𝕜 ∖ {0, 1, ∞}`.
+* {forward}`OnePoint.distinctQuadruples`: the ordered quadruples of distinct points, as an open
+  subset of {forward_lean}`Fin 4 → OnePoint 𝕜`, with the action of
+  $`\operatorname{PSL}(2, \mathbb{k})` moving each point.
+* {forward}`OnePoint.zeroOneInftyQuadruple` applied to $`z`: the quadruple $`(0, 1, \infty, z)`.
+* {forward}`OnePoint.distinctQuadruplesEquivEmbedding`: the quadruples of distinct points as the
+  embeddings {forward_lean}`Fin 4 ↪ OnePoint 𝕜`.
+* {forward}`OnePoint.firstTriple` applied to $`x`: the first three points of a quadruple, as a
+  triple of distinct points.
+* {forward}`OnePoint.distinctQuadruplesHomeomorph`: the homeomorphism from the quadruples onto
+  $`\operatorname{PSL}(2, \mathbb{k}) \times (\operatorname{OnePoint}(\mathbb{k}) \setminus \{0, 1, \infty\})`
+  sending $`x` to the Möbius transformation carrying $`0`, $`1`, $`\infty` to its first three points
+  and to its cross ratio.
+* {forward}`OnePoint.crossRatioHomeomorph`: the cross ratio, as a homeomorphism from the orbit space
+  of $`\operatorname{PSL}(2, \mathbb{k})` on the quadruples onto
+  $`\operatorname{OnePoint}(\mathbb{k}) \setminus \{0, 1, \infty\}`.
 
 ## Main results
 
-* `OnePoint.distinctQuadruplesHomeomorph_smul`: the homeomorphism is `PSL(2, 𝕜)`-equivariant.
-* `OnePoint.crossRatio_eq_fst_distinctQuadruplesHomeomorph_inv_smul`: the cross ratio of `x` is
-  `g⁻¹ • x 3`, for `g` the Möbius transformation carrying `0`, `1`, `∞` to the first three points.
-* `OnePoint.crossRatioHomeomorph_mk`: `OnePoint.crossRatioHomeomorph` agrees with the bijection
-  `OnePoint.crossRatioEquiv` on the orbits of `PGL(2, 𝕜)` on embeddings.
-* `OnePoint.continuous_crossRatio_distinctQuadruples`, `OnePoint.continuousOn_crossRatio`: the
-  cross ratio is continuous on ordered quadruples of distinct points.
+* {forward}`OnePoint.distinctQuadruplesHomeomorph_smul`: the homeomorphism is
+  $`\operatorname{PSL}(2, \mathbb{k})`-equivariant.
+* {forward}`OnePoint.crossRatio_eq_fst_distinctQuadruplesHomeomorph_inv_smul`: the cross ratio of
+  $`x` is $`g^{-1} \cdot x 3`, for $`g` the Möbius transformation carrying $`0`, $`1`, $`\infty` to
+  the first three points.
+* {forward}`OnePoint.crossRatioHomeomorph_mk`: {forward}`OnePoint.crossRatioHomeomorph` agrees with
+  the bijection {name}`OnePoint.crossRatioEquiv` on the orbits of
+  $`\operatorname{PGL}(2, \mathbb{k})` on embeddings.
+* {forward}`OnePoint.continuous_crossRatio_distinctQuadruples`,
+  {forward}`OnePoint.continuousOn_crossRatio`: the cross ratio is continuous on ordered quadruples
+  of distinct points.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Appendix D.1 (the moduli space of four marked points on the
   sphere and its cross ratio coordinate).
 -/
@@ -79,31 +96,33 @@ open Matrix
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [ProperSpace 𝕜]
 
 variable (𝕜) in
-/-- The ordered quadruples of distinct points of the projective line `OnePoint 𝕜`, the injective
-maps `Fin 4 → OnePoint 𝕜`, as an open subset of `Fin 4 → OnePoint 𝕜`. -/
+/-- The ordered quadruples of distinct points of the projective line {lean}`OnePoint 𝕜`, the
+injective maps {lean}`Fin 4 → OnePoint 𝕜`, as an open subset of {lean}`Fin 4 → OnePoint 𝕜`. -/
 def distinctQuadruples : Opens (Fin 4 → OnePoint 𝕜) :=
   ⟨{p | Injective p}, TauCeti.isOpen_setOf_injective⟩
 
-/-- A quadruple lies in `OnePoint.distinctQuadruples 𝕜` exactly when its points are distinct. -/
+/-- A quadruple lies in {lean}`OnePoint.distinctQuadruples 𝕜` exactly when its points are distinct.
+-/
 @[simp]
 theorem mem_distinctQuadruples {p : Fin 4 → OnePoint 𝕜} :
     p ∈ distinctQuadruples 𝕜 ↔ Injective p :=
   Iff.rfl
 
-/-- The underlying set of `OnePoint.distinctQuadruples 𝕜` is the set of injective quadruples. -/
+/-- The underlying set of {lean}`OnePoint.distinctQuadruples 𝕜` is the set of injective quadruples.
+-/
 @[simp]
 theorem coe_distinctQuadruples :
     (distinctQuadruples 𝕜 : Set (Fin 4 → OnePoint 𝕜)) = {p | Injective p} :=
   (rfl)
 
-/-- The ordered quadruple `(0, 1, ∞, z)` of distinct points, for a point `z` other than `0`, `1`,
-`∞`. -/
+/-- The ordered quadruple $`(0, 1, \infty, z)` of distinct points, for a point {lean}`z` other than
+$`0`, $`1`, $`\infty`. -/
 def zeroOneInftyQuadruple
     (z : ({((0 : 𝕜) : OnePoint 𝕜), ((1 : 𝕜) : OnePoint 𝕜), ∞}ᶜ : Set (OnePoint 𝕜))) :
     distinctQuadruples 𝕜 :=
   ⟨zeroOneInftyEmbedding z, mem_distinctQuadruples.2 (zeroOneInftyEmbedding z).injective⟩
 
-/-- The points of the quadruple `(0, 1, ∞, z)`. -/
+/-- The points of the quadruple $`(0, 1, \infty, z)`. -/
 @[simp]
 theorem coe_zeroOneInftyQuadruple
     (z : ({((0 : 𝕜) : OnePoint 𝕜), ((1 : 𝕜) : OnePoint 𝕜), ∞}ᶜ : Set (OnePoint 𝕜))) :
@@ -111,7 +130,7 @@ theorem coe_zeroOneInftyQuadruple
       ![((0 : 𝕜) : OnePoint 𝕜), ((1 : 𝕜) : OnePoint 𝕜), ∞, z] :=
   funext (zeroOneInftyEmbedding_apply z)
 
-/-- The quadruple `(0, 1, ∞, z)` depends continuously on `z`. -/
+/-- The quadruple $`(0, 1, \infty, z)` depends continuously on $`z`. -/
 @[fun_prop]
 theorem continuous_zeroOneInftyQuadruple :
     Continuous (zeroOneInftyQuadruple (𝕜 := 𝕜)) := by
@@ -125,7 +144,7 @@ def firstTriple (x : distinctQuadruples 𝕜) : distinctTriples 𝕜 :=
   ⟨(x : Fin 4 → OnePoint 𝕜) ∘ Fin.castSucc,
     mem_distinctTriples.2 ((mem_distinctQuadruples.1 x.property).comp (Fin.castSucc_injective 3))⟩
 
-/-- The points of `OnePoint.firstTriple x` are the first three points of `x`. -/
+/-- The points of {lean}`OnePoint.firstTriple x` are the first three points of {lean}`x`. -/
 @[simp]
 theorem coe_firstTriple (x : distinctQuadruples 𝕜) :
     (firstTriple x : Fin 3 → OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) ∘ Fin.castSucc :=
@@ -139,8 +158,8 @@ theorem continuous_firstTriple : Continuous (firstTriple (𝕜 := 𝕜)) := by
   exact h.subtype_mk _
 
 variable (𝕜) in
-/-- The ordered quadruples of distinct points of `OnePoint 𝕜` are the embeddings
-`Fin 4 ↪ OnePoint 𝕜`. -/
+/-- The ordered quadruples of distinct points of {lean}`OnePoint 𝕜` are the embeddings
+{lean}`Fin 4 ↪ OnePoint 𝕜`. -/
 def distinctQuadruplesEquivEmbedding : distinctQuadruples 𝕜 ≃ (Fin 4 ↪ OnePoint 𝕜) :=
   Equiv.subtypeInjectiveEquivEmbedding (Fin 4) (OnePoint 𝕜)
 
@@ -158,7 +177,8 @@ theorem coe_distinctQuadruplesEquivEmbedding_symm_apply (f : Fin 4 ↪ OnePoint 
 
 variable [DecidableEq 𝕜]
 
-/-- `PSL(2, 𝕜)` acts on the ordered quadruples of distinct points by moving each point. -/
+/-- $`\operatorname{PSL}(2, \mathbb{k})` acts on the ordered quadruples of distinct points by moving
+each point. -/
 noncomputable instance : MulAction PSL(2, 𝕜) (distinctQuadruples 𝕜) where
   smul g x :=
     ⟨g • (x : Fin 4 → OnePoint 𝕜),
@@ -166,20 +186,23 @@ noncomputable instance : MulAction PSL(2, 𝕜) (distinctQuadruples 𝕜) where
   one_smul _ := Subtype.ext (one_smul _ _)
   mul_smul _ _ _ := Subtype.ext (mul_smul _ _ _)
 
-/-- The action of `PSL(2, 𝕜)` on ordered quadruples of distinct points moves each point. -/
+/-- The action of $`\operatorname{PSL}(2, \mathbb{k})` on ordered quadruples of distinct points
+moves each point. -/
 @[simp]
 theorem coe_smul_distinctQuadruples (g : PSL(2, 𝕜)) (x : distinctQuadruples 𝕜) :
     ((g • x : distinctQuadruples 𝕜) : Fin 4 → OnePoint 𝕜) = g • (x : Fin 4 → OnePoint 𝕜) :=
   (rfl)
 
-/-- The action of `PSL(2, 𝕜)` on ordered quadruples of distinct points is jointly continuous. -/
+/-- The action of $`\operatorname{PSL}(2, \mathbb{k})` on ordered quadruples of distinct points is
+jointly continuous. -/
 instance : ContinuousSMul PSL(2, 𝕜) (distinctQuadruples 𝕜) :=
   IsEmbedding.subtypeVal.isInducing.continuousSMul continuous_id
     fun {g x} ↦ coe_smul_distinctQuadruples g x
 
 variable [IsAlgClosed 𝕜]
 
-/-- The Möbius transformation carrying `0`, `1`, `∞` to the first three points of `x`. -/
+/-- The Möbius transformation carrying $`0`, $`1`, $`\infty` to the first three points of {lean}`x`.
+-/
 private noncomputable def normalization (x : distinctQuadruples 𝕜) : PSL(2, 𝕜) :=
   (pslHomeomorphDistinctTriples (zeroOneInftyDistinctTriples 𝕜)).symm (firstTriple x)
 
@@ -187,8 +210,8 @@ private theorem continuous_normalization : Continuous (normalization (𝕜 := �
   (pslHomeomorphDistinctTriples (zeroOneInftyDistinctTriples 𝕜)).symm.continuous.comp
     continuous_firstTriple
 
-/-- The Möbius transformation `g` carries `0`, `1`, `∞` to the first three points of `x` exactly
-when it is `normalization x`. -/
+/-- The Möbius transformation {lean}`g` carries $`0`, $`1`, $`\infty` to the first three points of
+{lean}`x` exactly when it is {lean}`normalization x`. -/
 private theorem normalization_eq_iff (x : distinctQuadruples 𝕜) (g : PSL(2, 𝕜)) :
     normalization x = g ↔ g • ((0 : 𝕜) : OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) 0 ∧
       g • ((1 : 𝕜) : OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) 1 ∧
@@ -200,8 +223,8 @@ private theorem normalization_eq_iff (x : distinctQuadruples 𝕜) (g : PSL(2, �
   · simpa using h 2
   · fin_cases i <;> simpa
 
-/-- The cross ratio of `x` is the image of its last point under the inverse of the Möbius
-transformation carrying `0`, `1`, `∞` to its first three points. -/
+/-- The cross ratio of {lean}`x` is the image of its last point under the inverse of the Möbius
+transformation carrying $`0`, $`1`, $`\infty` to its first three points. -/
 private theorem crossRatio_eq_normalization_inv_smul (x : distinctQuadruples 𝕜) :
     crossRatio ((x : Fin 4 → OnePoint 𝕜) 0) ((x : Fin 4 → OnePoint 𝕜) 1)
       ((x : Fin 4 → OnePoint 𝕜) 2) ((x : Fin 4 → OnePoint 𝕜) 3) =
@@ -210,8 +233,8 @@ private theorem crossRatio_eq_normalization_inv_smul (x : distinctQuadruples �
   exact crossRatio_eq_psl_smul _ (inv_smul_eq_iff.2 h0.symm) (inv_smul_eq_iff.2 h1.symm)
     (inv_smul_eq_iff.2 h2.symm)
 
-/-- **The cross ratio is continuous on ordered quadruples of distinct points**, over a proper
-algebraically closed normed field such as `ℂ`. -/
+/-- *The cross ratio is continuous on ordered quadruples of distinct points*, over a proper
+algebraically closed normed field such as $`\mathbb{C}`. -/
 theorem continuous_crossRatio_distinctQuadruples :
     Continuous fun x : distinctQuadruples 𝕜 ↦
       crossRatio ((x : Fin 4 → OnePoint 𝕜) 0) ((x : Fin 4 → OnePoint 𝕜) 1)
@@ -219,19 +242,20 @@ theorem continuous_crossRatio_distinctQuadruples :
   simp_rw [crossRatio_eq_normalization_inv_smul]
   exact continuous_normalization.inv.smul ((continuous_apply 3).comp continuous_subtypeVal)
 
-/-- **The cross ratio is continuous on ordered quadruples of distinct points**, as a function of
-four points of the projective line over a proper algebraically closed normed field such as `ℂ`. -/
+/-- *The cross ratio is continuous on ordered quadruples of distinct points*, as a function of four
+points of the projective line over a proper algebraically closed normed field such as $`\mathbb{C}`.
+-/
 theorem continuousOn_crossRatio :
     ContinuousOn (fun p : Fin 4 → OnePoint 𝕜 ↦ crossRatio (p 0) (p 1) (p 2) (p 3))
       {p | Injective p} := by
   rw [← coe_distinctQuadruples, continuousOn_iff_continuous_domRestrict]
   exact continuous_crossRatio_distinctQuadruples
 
-/-- **The ordered quadruples of distinct points of the projective line are homeomorphic to
-`PSL(2, 𝕜) × (OnePoint 𝕜 ∖ {0, 1, ∞})`**, over a proper algebraically closed normed field such as
-`ℂ`. The homeomorphism sends a quadruple `x` to the unique Möbius transformation carrying `0`, `1`,
-`∞` to its first three points, and to its cross ratio; the inverse sends `(g, z)` to
-`g • (0, 1, ∞, z)`. -/
+/-- *The ordered quadruples of distinct points of the projective line are homeomorphic to
+$`\mathrm{PSL}(2, \mathbb{k}) \times (\mathrm{OnePoint}(\mathbb{k}) \setminus \{0, 1, \infty\})`*,
+over a proper algebraically closed normed field such as $`\mathbb{C}`. The homeomorphism sends a
+quadruple $`x` to the unique Möbius transformation carrying $`0`, $`1`, $`\infty` to its first three
+points, and to its cross ratio; the inverse sends $`(g, z)` to $`g \cdot (0, 1, \infty, z)`. -/
 noncomputable def distinctQuadruplesHomeomorph :
     distinctQuadruples 𝕜 ≃ₜ
       PSL(2, 𝕜) × ({((0 : 𝕜) : OnePoint 𝕜), ((1 : 𝕜) : OnePoint 𝕜), ∞}ᶜ : Set (OnePoint 𝕜)) where
@@ -257,8 +281,8 @@ noncomputable def distinctQuadruplesHomeomorph :
         crossRatio_mem_compl (distinctQuadruplesEquivEmbedding 𝕜 x))
   continuous_invFun := continuous_fst.smul (continuous_zeroOneInftyQuadruple.comp continuous_snd)
 
-/-- The first component of `OnePoint.distinctQuadruplesHomeomorph x` is the unique Möbius
-transformation carrying `0`, `1`, `∞` to the first three points of `x`. -/
+/-- The first component of {lean}`OnePoint.distinctQuadruplesHomeomorph x` is the unique Möbius
+transformation carrying $`0`, $`1`, $`\infty` to the first three points of {lean}`x`. -/
 theorem fst_distinctQuadruplesHomeomorph_eq_iff (x : distinctQuadruples 𝕜) (g : PSL(2, 𝕜)) :
     (distinctQuadruplesHomeomorph x).1 = g ↔
       g • ((0 : 𝕜) : OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) 0 ∧
@@ -266,45 +290,46 @@ theorem fst_distinctQuadruplesHomeomorph_eq_iff (x : distinctQuadruples 𝕜) (g
         g • (∞ : OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) 2 :=
   normalization_eq_iff x g
 
-/-- The first component of `OnePoint.distinctQuadruplesHomeomorph x` is the image of the first
-three points of `x` under the inverse of `OnePoint.pslHomeomorphDistinctTriples` based at
-`(0, 1, ∞)`. -/
+/-- The first component of {lean}`OnePoint.distinctQuadruplesHomeomorph x` is the image of the first
+three points of {lean}`x` under the inverse of {name}`OnePoint.pslHomeomorphDistinctTriples` based
+at $`(0, 1, \infty)`. -/
 theorem fst_distinctQuadruplesHomeomorph (x : distinctQuadruples 𝕜) :
     (distinctQuadruplesHomeomorph x).1 =
       (pslHomeomorphDistinctTriples (zeroOneInftyDistinctTriples 𝕜)).symm (firstTriple x) :=
   (rfl)
 
-/-- The first component of `OnePoint.distinctQuadruplesHomeomorph x` carries `0` to the first
-point of `x`. -/
+/-- The first component of {lean}`OnePoint.distinctQuadruplesHomeomorph x` carries $`0` to the first
+point of {lean}`x`. -/
 @[simp]
 theorem fst_distinctQuadruplesHomeomorph_smul_zero (x : distinctQuadruples 𝕜) :
     (distinctQuadruplesHomeomorph x).1 • ((0 : 𝕜) : OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) 0 :=
   ((fst_distinctQuadruplesHomeomorph_eq_iff x _).1 rfl).1
 
-/-- The first component of `OnePoint.distinctQuadruplesHomeomorph x` carries `1` to the second
-point of `x`. -/
+/-- The first component of {lean}`OnePoint.distinctQuadruplesHomeomorph x` carries $`1` to the
+second point of {lean}`x`. -/
 @[simp]
 theorem fst_distinctQuadruplesHomeomorph_smul_one (x : distinctQuadruples 𝕜) :
     (distinctQuadruplesHomeomorph x).1 • ((1 : 𝕜) : OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) 1 :=
   ((fst_distinctQuadruplesHomeomorph_eq_iff x _).1 rfl).2.1
 
-/-- The first component of `OnePoint.distinctQuadruplesHomeomorph x` carries `∞` to the third
-point of `x`. -/
+/-- The first component of {lean}`OnePoint.distinctQuadruplesHomeomorph x` carries $`\infty` to the
+third point of {lean}`x`. -/
 @[simp]
 theorem fst_distinctQuadruplesHomeomorph_smul_infty (x : distinctQuadruples 𝕜) :
     (distinctQuadruplesHomeomorph x).1 • (∞ : OnePoint 𝕜) = (x : Fin 4 → OnePoint 𝕜) 2 :=
   ((fst_distinctQuadruplesHomeomorph_eq_iff x _).1 rfl).2.2
 
-/-- **The cross ratio of a quadruple is the image of its last point under the inverse of the
-Möbius transformation carrying `0`, `1`, `∞` to its first three points**, the first component of
-`OnePoint.distinctQuadruplesHomeomorph`. -/
+/-- *The cross ratio of a quadruple is the image of its last point under the inverse of the Möbius
+transformation carrying $`0`, $`1`, $`\infty` to its first three points*, the first component of
+{name}`OnePoint.distinctQuadruplesHomeomorph`. -/
 theorem crossRatio_eq_fst_distinctQuadruplesHomeomorph_inv_smul (x : distinctQuadruples 𝕜) :
     crossRatio ((x : Fin 4 → OnePoint 𝕜) 0) ((x : Fin 4 → OnePoint 𝕜) 1)
       ((x : Fin 4 → OnePoint 𝕜) 2) ((x : Fin 4 → OnePoint 𝕜) 3) =
       (distinctQuadruplesHomeomorph x).1⁻¹ • (x : Fin 4 → OnePoint 𝕜) 3 :=
   crossRatio_eq_normalization_inv_smul x
 
-/-- The second component of `OnePoint.distinctQuadruplesHomeomorph x` is the cross ratio of `x`. -/
+/-- The second component of {lean}`OnePoint.distinctQuadruplesHomeomorph x` is the cross ratio of
+{lean}`x`. -/
 @[simp]
 theorem coe_snd_distinctQuadruplesHomeomorph (x : distinctQuadruples 𝕜) :
     ((distinctQuadruplesHomeomorph x).2 : OnePoint 𝕜) =
@@ -312,16 +337,18 @@ theorem coe_snd_distinctQuadruplesHomeomorph (x : distinctQuadruples 𝕜) :
         ((x : Fin 4 → OnePoint 𝕜) 2) ((x : Fin 4 → OnePoint 𝕜) 3) :=
   (rfl)
 
-/-- The inverse of `OnePoint.distinctQuadruplesHomeomorph` sends `(g, z)` to `g • (0, 1, ∞, z)`. -/
+/-- The inverse of {name}`OnePoint.distinctQuadruplesHomeomorph` sends $`(g, z)` to
+$`g \cdot (0, 1, \infty, z)`. -/
 @[simp]
 theorem distinctQuadruplesHomeomorph_symm_apply (g : PSL(2, 𝕜))
     (z : ({((0 : 𝕜) : OnePoint 𝕜), ((1 : 𝕜) : OnePoint 𝕜), ∞}ᶜ : Set (OnePoint 𝕜))) :
     distinctQuadruplesHomeomorph.symm (g, z) = g • zeroOneInftyQuadruple z :=
   (rfl)
 
-/-- **Equivariance.** `OnePoint.distinctQuadruplesHomeomorph` intertwines the action of
-`PSL(2, 𝕜)` on quadruples with its left multiplication on the first factor: moving a quadruple by
-`g` composes its normalizing transformation with `g` and keeps its cross ratio. -/
+/-- *Equivariance.* {name}`OnePoint.distinctQuadruplesHomeomorph` intertwines the action of
+$`\operatorname{PSL}(2, \mathbb{k})` on quadruples with its left multiplication on the first factor:
+moving a quadruple by {lean}`g` composes its normalizing transformation with {lean}`g` and keeps its
+cross ratio. -/
 @[simp]
 theorem distinctQuadruplesHomeomorph_smul (g : PSL(2, 𝕜)) (x : distinctQuadruples 𝕜) :
     distinctQuadruplesHomeomorph (g • x) =
@@ -329,11 +356,13 @@ theorem distinctQuadruplesHomeomorph_smul (g : PSL(2, 𝕜)) (x : distinctQuadru
   rw [← Homeomorph.eq_symm_apply, distinctQuadruplesHomeomorph_symm_apply, mul_smul,
     ← distinctQuadruplesHomeomorph_symm_apply, Prod.mk.eta, Homeomorph.symm_apply_apply]
 
-/-- **The moduli space `M(0, 4)` of four ordered distinct points on the projective line, as a
-topological space.** Over a proper algebraically closed normed field such as `ℂ`, the cross ratio
-is a homeomorphism from the orbit space of `PSL(2, 𝕜)` on ordered quadruples of distinct points,
-with its quotient topology, onto `OnePoint 𝕜 ∖ {0, 1, ∞}`; the inverse sends `z` to the orbit of
-`(0, 1, ∞, z)`. For `𝕜 = ℂ` this is `M(0, 4) = OnePoint ℂ ∖ {0, 1, ∞}`. -/
+/-- *The moduli space $`M(0, 4)` of four ordered distinct points on the projective line, as a
+topological space.* Over a proper algebraically closed normed field such as $`\mathbb{C}`, the cross
+ratio is a homeomorphism from the orbit space of $`\operatorname{PSL}(2, \mathbb{k})` on ordered
+quadruples of distinct points, with its quotient topology, onto
+$`\operatorname{OnePoint}(\mathbb{k}) \setminus \{0, 1, \infty\}`; the inverse sends $`z` to the
+orbit of $`(0, 1, \infty, z)`. For $`\mathbb{k} = \mathbb{C}` this is
+$`M(0, 4) = \operatorname{OnePoint}(\mathbb{C}) \setminus \{0, 1, \infty\}`. -/
 noncomputable def crossRatioHomeomorph :
     MulAction.orbitRel.Quotient PSL(2, 𝕜) (distinctQuadruples 𝕜) ≃ₜ
       ({((0 : 𝕜) : OnePoint 𝕜), ((1 : 𝕜) : OnePoint 𝕜), ∞}ᶜ : Set (OnePoint 𝕜)) where
@@ -363,9 +392,10 @@ theorem coe_crossRatioHomeomorph_mk (x : distinctQuadruples 𝕜) :
         ((x : Fin 4 → OnePoint 𝕜) 2) ((x : Fin 4 → OnePoint 𝕜) 3) :=
   (rfl)
 
-/-- `OnePoint.crossRatioHomeomorph` agrees with the bijection `OnePoint.crossRatioEquiv`: the
-orbit of a quadruple `x` under `PSL(2, 𝕜)` and the orbit of the corresponding embedding under
-`PGL(2, 𝕜)` correspond to the same point. -/
+/-- {name}`OnePoint.crossRatioHomeomorph` agrees with the bijection
+{name}`OnePoint.crossRatioEquiv`: the orbit of a quadruple {lean}`x` under
+$`\operatorname{PSL}(2, \mathbb{k})` and the orbit of the corresponding embedding under
+$`\operatorname{PGL}(2, \mathbb{k})` correspond to the same point. -/
 theorem crossRatioHomeomorph_mk (x : distinctQuadruples 𝕜) :
     crossRatioHomeomorph
         (Quotient.mk'' x : MulAction.orbitRel.Quotient PSL(2, 𝕜) (distinctQuadruples 𝕜)) =
@@ -373,7 +403,8 @@ theorem crossRatioHomeomorph_mk (x : distinctQuadruples 𝕜) :
         MulAction.orbitRel.Quotient PGL(2, 𝕜) (Fin 4 ↪ OnePoint 𝕜)) :=
   Subtype.ext (by simp)
 
-/-- A point other than `0`, `1`, `∞` corresponds to the orbit of the quadruple `(0, 1, ∞, z)`. -/
+/-- A point other than $`0`, $`1`, $`\infty` corresponds to the orbit of the quadruple
+$`(0, 1, \infty, z)`. -/
 @[simp]
 theorem crossRatioHomeomorph_symm_apply
     (z : ({((0 : 𝕜) : OnePoint 𝕜), ((1 : 𝕜) : OnePoint 𝕜), ∞}ᶜ : Set (OnePoint 𝕜))) :

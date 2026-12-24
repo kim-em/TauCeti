@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Manifold.ContMDiff.Subtype
 
+set_option doc.verso true
+
 /-!
 # The manifold structure on an open ball
 
@@ -54,7 +56,7 @@ theorem chartAt_ball {c : M} {r : ℝ} (x : Metric.ball c r) :
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E] {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} {c : M} {r : ℝ}
 
-/-- The inclusion of an open ball into its ambient manifold is `C^n`. -/
+/-- The inclusion of an open ball into its ambient manifold is $`C^n`. -/
 theorem contMDiff_subtypeVal_ball :
     ContMDiff I I n (Subtype.val : Metric.ball c r → M) :=
   contMDiff_subtypeVal (U := ⟨Metric.ball c r, Metric.isOpen_ball⟩)
@@ -63,27 +65,27 @@ variable {E' H' N : Type*} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
   [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} [TopologicalSpace N]
   [ChartedSpace H' N] (f : N → Metric.ball c r)
 
-/-- Restricting the source to an open ball preserves `C^n` regularity at its points. -/
+/-- Restricting the source to an open ball preserves $`C^n` regularity at its points. -/
 theorem contMDiffAt_ball_iff {g : M → N} {x : Metric.ball c r} :
     ContMDiffAt I I' n (fun x : Metric.ball c r ↦ g x) x ↔ ContMDiffAt I I' n g x :=
   contMDiffAt_subtype_iff (U := ⟨Metric.ball c r, Metric.isOpen_ball⟩)
 
-/-- A map into an open ball is `C^n` within a set at a point iff its ambient map is. -/
+/-- A map into an open ball is $`C^n` within a set at a point iff its ambient map is. -/
 @[simp] theorem contMDiffWithinAt_subtypeVal_ball_comp_iff (s : Set N) (x : N) :
     ContMDiffWithinAt I' I n (Subtype.val ∘ f) s x ↔ ContMDiffWithinAt I' I n f s x :=
   ContMDiffWithinAt.subtypeVal_comp_iff ⟨Metric.ball c r, Metric.isOpen_ball⟩ f s x
 
-/-- A map into an open ball is `C^n` at a point iff its ambient map is. -/
+/-- A map into an open ball is $`C^n` at a point iff its ambient map is. -/
 @[simp] theorem contMDiffAt_subtypeVal_ball_comp_iff (x : N) :
     ContMDiffAt I' I n (Subtype.val ∘ f) x ↔ ContMDiffAt I' I n f x :=
   ContMDiffAt.subtypeVal_comp_iff ⟨Metric.ball c r, Metric.isOpen_ball⟩ f x
 
-/-- A map into an open ball is `C^n` on a set iff its ambient map is. -/
+/-- A map into an open ball is $`C^n` on a set iff its ambient map is. -/
 @[simp] theorem contMDiffOn_subtypeVal_ball_comp_iff (s : Set N) :
     ContMDiffOn I' I n (Subtype.val ∘ f) s ↔ ContMDiffOn I' I n f s :=
   ContMDiffOn.subtypeVal_comp_iff ⟨Metric.ball c r, Metric.isOpen_ball⟩ f s
 
-/-- A map into an open ball is `C^n` iff its ambient map is. -/
+/-- A map into an open ball is $`C^n` iff its ambient map is. -/
 @[simp] theorem contMDiff_subtypeVal_ball_comp_iff :
     ContMDiff I' I n (Subtype.val ∘ f) ↔ ContMDiff I' I n f :=
   ContMDiff.subtypeVal_comp_iff ⟨Metric.ball c r, Metric.isOpen_ball⟩ f

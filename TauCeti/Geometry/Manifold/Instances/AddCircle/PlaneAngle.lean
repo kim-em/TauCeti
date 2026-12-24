@@ -8,47 +8,54 @@ module
 public import TauCeti.Geometry.Manifold.Instances.AddCircle.Circle
 public import TauCeti.Analysis.Normed.Module.Ball.Opens
 import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The angle of a point of the plane, modulo a period
 
-For a real `T`, the angle of a point `v = (x, y)` of the plane modulo `T`
-(`TauCeti.planeAngle T v`) is the class in `AddCircle T` of `T / (2π)` times the argument of the
-complex number `z = x + y i`, the angular coordinate of `v` in Mathlib's `polarCoord`. For `T = 2π`
-it is the argument of `z` read in `ℝ / 2πℤ`. For
-`T ≠ 0` and `v ≠ 0` it is the unique angle `θ` whose point `exp (2π i θ / T)` on the unit circle
-(`AddCircle.toCircle`) is the direction `z / |z|` of `v`
-(`TauCeti.toCircle_planeAngle`, `TauCeti.planeAngle_eq_iff`). So a nowhere vanishing vector field
-`V` on a manifold, read in the plane, has the angle function `θ = planeAngle T ∘ V`, with
+For a real $`T`, the angle of a point $`v = (x, y)` of the plane modulo $`T`
+({forward_lean}`TauCeti.planeAngle T v`) is the class in {forward_lean}`AddCircle (T : ℝ)` of
+$`T / (2\pi)` times the argument of the complex number $`z = x + y i`, the angular coordinate of
+$`v` in Mathlib's polar coordinates. For $`T = 2\pi` it is the argument of $`z` read in
+$`\mathbb{R} / 2\pi\mathbb{Z}`. For $`T \ne 0` and $`v \ne 0` it is the unique angle $`\theta` whose
+point $`\exp(2\pi i \theta / T)` on the unit circle ({name}`AddCircle.toCircle`) is the direction
+$`z / |z|` of $`v` ({forward}`TauCeti.toCircle_planeAngle`, {forward}`TauCeti.planeAngle_eq_iff`).
+So a nowhere vanishing vector field $`V` on a manifold, read in the plane, has the angle function
+$`\theta = \operatorname{planeAngle}(T) \circ V`, with
 
-`V / |V| = (cos (2π θ / T), sin (2π θ / T))`.
+$`V / |V| = (\cos (2\pi \theta / T), \sin (2\pi \theta / T))`.
 
 The plane angle vanishes exactly on the positive horizontal half-axis
-(`TauCeti.planeAngle_eq_zero_iff`), and it does not change when `v` is multiplied by a positive
-real (`TauCeti.planeAngle_smul`); two nonzero vectors have the same plane angle exactly when
-they are positive multiples of each other (`TauCeti.planeAngle_eq_planeAngle_iff`).
+({forward}`TauCeti.planeAngle_eq_zero_iff`), and it does not change when $`v` is multiplied by a
+positive real ({forward}`TauCeti.planeAngle_smul`); two nonzero vectors have the same plane angle
+exactly when they are positive multiples of each other
+({forward}`TauCeti.planeAngle_eq_planeAngle_iff`).
 
-Unlike the argument itself, which jumps along the negative half-axis, the plane angle modulo `T`
-is `C^n` on the whole punctured plane for every `n`, for `T > 0`
-(`TauCeti.contMDiffOn_planeAngle`): on `ℝ² ∖ {0}` it is the normalization `v ↦ z / |z|` onto the
-unit circle followed by the inverse of the diffeomorphism `toCircle : AddCircle T ≃ S¹`
-(`AddCircle.diffeomorphCircle`). Composing with it therefore turns nowhere vanishing `C^n` maps
-into the plane into `C^n` maps into the circle.
+Unlike the argument itself, which jumps along the negative half-axis, the plane angle modulo $`T` is
+$`C^n` on the whole punctured plane for every $`n`, for $`T > 0`
+({forward}`TauCeti.contMDiffOn_planeAngle`): on $`\mathbb{R}^2 \setminus \{0\}` it is the
+normalization $`v \mapsto z / |z|` onto the unit circle followed by the inverse of the
+diffeomorphism {name}`AddCircle.toCircle` from {forward_lean}`AddCircle (T : ℝ)` onto the unit
+circle ({name}`AddCircle.diffeomorphCircle`). Composing with it therefore turns nowhere
+vanishing $`C^n` maps into the plane into $`C^n` maps into the circle.
 
 ## Main definitions
 
-* `TauCeti.planeAngle T v`: the plane angle of `v ∈ ℝ²`, as a point of `AddCircle T`.
+* {forward_lean}`TauCeti.planeAngle T v`: the plane angle of $`v \in \mathbb{R}^2`, as a point of
+  {forward_lean}`AddCircle (T : ℝ)`.
 
 ## Main results
 
-* `TauCeti.toCircle_planeAngle`, `TauCeti.planeAngle_eq_iff`: for `v ≠ 0`, the plane angle is the
-  angle whose point on the unit circle is the direction of `v`.
-* `TauCeti.planeAngle_eq_zero_iff`: the plane angle of `v ≠ 0` vanishes exactly when `v` is a
-  positive multiple of `(1, 0)`.
-* `TauCeti.planeAngle_smul`: the plane angle is invariant under positive rescaling.
-* `TauCeti.planeAngle_eq_planeAngle_iff`: nonzero vectors have the same plane angle exactly when
-  they are positively proportional.
-* `TauCeti.contMDiffOn_planeAngle`: the plane angle is `C^n` on the punctured plane.
+* {forward}`TauCeti.toCircle_planeAngle`, {forward}`TauCeti.planeAngle_eq_iff`: for $`v \ne 0`, the
+  plane angle is the angle whose point on the unit circle is the direction of $`v`.
+* {forward}`TauCeti.planeAngle_eq_zero_iff`: the plane angle of $`v \ne 0` vanishes exactly when
+  $`v` is a positive multiple of $`(1, 0)`.
+* {forward}`TauCeti.planeAngle_smul`: the plane angle is invariant under positive rescaling.
+* {forward}`TauCeti.planeAngle_eq_planeAngle_iff`: nonzero vectors have the same plane angle exactly
+  when they are positively proportional.
+* {forward}`TauCeti.contMDiffOn_planeAngle`: the plane angle is $`C^n` on the punctured plane.
 -/
 
 public section
@@ -62,27 +69,29 @@ namespace TauCeti
 
 variable (T : ℝ)
 
-/-- The **plane angle** of a point `v = (x, y)` of the plane modulo `T`: the class in
-`AddCircle T` of `T / (2π)` times the argument of `x + y i`. For `T ≠ 0` and `v ≠ 0` it is the
-angle whose point `exp (2π i θ / T)` on the unit circle is the direction of `v`
-(`TauCeti.planeAngle_eq_iff`); at the origin it is `0`. -/
+/-- The *plane angle* of a point $`v = (x, y)` of the plane modulo {lean}`T`: the class in
+{lean}`AddCircle T` of $`T / (2\pi)` times the argument of $`x + y i`. For $`T \ne 0` and $`v \ne 0`
+it is the angle whose point $`\exp(2\pi i \theta / T)` on the unit circle is the direction of
+{lean}`v` ({forward}`TauCeti.planeAngle_eq_iff`); at the origin it is $`0`. -/
 def planeAngle (v : ℝ × ℝ) : AddCircle T :=
   ((T / (2 * π) * arg (equivRealProd.symm v) : ℝ) : AddCircle T)
 
-/-- The plane angle of `v` is the class of `T / (2π)` times the argument of `v₁ + v₂ i`. -/
+/-- The plane angle of {lean}`v` is the class of $`T / (2\pi)` times the argument of $`v_1 + v_2 i`.
+-/
 theorem planeAngle_def (v : ℝ × ℝ) :
     planeAngle T v = ((T / (2 * π) * arg (equivRealProd.symm v) : ℝ) : AddCircle T) :=
   (rfl)
 
-/-- The plane angle of the origin is `0`. -/
+/-- The plane angle of the origin is $`0`. -/
 @[simp]
 theorem planeAngle_zero : planeAngle T 0 = 0 := by
   simp [planeAngle_def]
 
 variable {T}
 
-/-- **The plane angle is the direction of `v` on the unit circle**: for `T ≠ 0` and `v ≠ 0`, the
-point `exp (2π i θ / T)` of the plane angle `θ` of `v` is `z / |z|`, for `z = v₁ + v₂ i`. -/
+/-- *The plane angle is the direction of {lean}`v` on the unit circle*: for $`T \ne 0` and
+$`v \ne 0`, the point $`\exp(2\pi i \theta / T)` of the plane angle $`\theta` of {lean}`v` is
+$`z / |z|`, for $`z = v_1 + v_2 i`. -/
 theorem toCircle_planeAngle (hT : T ≠ 0) {v : ℝ × ℝ} (hv : v ≠ 0) :
     (AddCircle.toCircle (planeAngle T v) : ℂ) =
       equivRealProd.symm v / (‖equivRealProd.symm v‖ : ℂ) := by
@@ -94,17 +103,18 @@ theorem toCircle_planeAngle (hT : T ≠ 0) {v : ℝ × ℝ} (hv : v ≠ 0) :
   push_cast
   field_simp
 
-/-- **Characterization of the plane angle**: for `T ≠ 0` and `v ≠ 0`, an angle `θ` is the plane
-angle of `v` exactly when its point `exp (2π i θ / T)` on the unit circle is the direction
-`z / |z|` of `v`, for `z = v₁ + v₂ i`. -/
+/-- *Characterization of the plane angle*: for $`T \ne 0` and $`v \ne 0`, an angle {lean}`θ` is the
+plane angle of {lean}`v` exactly when its point $`\exp(2\pi i \theta / T)` on the unit circle is the
+direction $`z / |z|` of {lean}`v`, for $`z = v_1 + v_2 i`. -/
 theorem planeAngle_eq_iff (hT : T ≠ 0) {v : ℝ × ℝ} (hv : v ≠ 0) {θ : AddCircle T} :
     planeAngle T v = θ ↔
       (AddCircle.toCircle θ : ℂ) = equivRealProd.symm v / (‖equivRealProd.symm v‖ : ℂ) := by
   rw [← toCircle_planeAngle hT hv, ← Circle.ext_iff, (AddCircle.injective_toCircle hT).eq_iff,
     eq_comm]
 
-/-- **The plane angle vanishes on the positive horizontal half-axis, and only there**: for `T ≠ 0`
-and `v ≠ 0`, the plane angle of `v` is `0` exactly when `v` is a positive multiple of `(1, 0)`. -/
+/-- *The plane angle vanishes on the positive horizontal half-axis, and only there*: for $`T \ne 0`
+and $`v \ne 0`, the plane angle of {lean}`v` is $`0` exactly when {lean}`v` is a positive multiple
+of $`(1, 0)`. -/
 theorem planeAngle_eq_zero_iff (hT : T ≠ 0) {v : ℝ × ℝ} (hv : v ≠ 0) :
     planeAngle T v = 0 ↔ v.2 = 0 ∧ 0 < v.1 := by
   have hn : 0 < ‖equivRealProd.symm v‖ := norm_pos_iff.2 (equivRealProdLm.symm.map_ne_zero_iff.2 hv)
@@ -114,22 +124,22 @@ theorem planeAngle_eq_zero_iff (hT : T ≠ 0) {v : ℝ × ℝ} (hv : v ≠ 0) :
   suffices v.1 = ‖equivRealProd.symm v‖ ∧ v.2 = 0 ↔ v.2 = 0 ∧ 0 < v.1 by simpa using this
   exact ⟨fun ⟨h1, h2⟩ ↦ ⟨h2, h1 ▸ hn⟩, fun ⟨h2, h1⟩ ↦ ⟨by simp [h2, abs_of_pos h1], h2⟩⟩
 
-/-- The plane angle of the horizontal unit vector `(1, 0)` is `0`. -/
+/-- The plane angle of the horizontal unit vector $`(1, 0)` is $`0`. -/
 @[simp]
 theorem planeAngle_one_zero : planeAngle T (1, 0) = 0 := by
   simp [planeAngle_def]
 
-/-- **The plane angle is invariant under positive rescaling**: `v` and `r • v` have the same plane
-angle for `r > 0`. -/
+/-- *The plane angle is invariant under positive rescaling*: {lean}`v` and $`r \cdot v` have the
+same plane angle for $`r > 0`. -/
 theorem planeAngle_smul {r : ℝ} (hr : 0 < r) (v : ℝ × ℝ) :
     planeAngle T (r • v) = planeAngle T v := by
   have h : equivRealProd.symm (r • v) = (r : ℂ) * equivRealProd.symm v := by
     apply Complex.ext <;> simp
   rw [planeAngle_def, planeAngle_def, h, arg_ofReal_mul hr]
 
-/-- **Two nonzero vectors have the same plane angle exactly when they are positively
-proportional**: for `T ≠ 0`, `v ≠ 0` and `w ≠ 0`, the plane angles of `v` and `w` agree exactly
-when `w = r • v` for some `r > 0`. -/
+/-- *Two nonzero vectors have the same plane angle exactly when they are positively proportional*:
+for $`T \ne 0`, $`v \ne 0` and $`w \ne 0`, the plane angles of {lean}`v` and {lean}`w` agree exactly
+when $`w = r \cdot v` for some $`r > 0`. -/
 theorem planeAngle_eq_planeAngle_iff (hT : T ≠ 0) {v w : ℝ × ℝ} (hv : v ≠ 0) (hw : w ≠ 0) :
     planeAngle T v = planeAngle T w ↔ ∃ r : ℝ, 0 < r ∧ w = r • v := by
   refine ⟨fun h ↦ ?_, fun ⟨r, hr, hrw⟩ ↦ by rw [hrw, planeAngle_smul hr]⟩
@@ -156,9 +166,9 @@ attribute [local instance] finrank_real_complex_fact'
 
 variable [Fact (0 < T)]
 
-/-- **The plane angle is smooth on the punctured plane**: for `T > 0` and every `n`, the plane
-angle `ℝ² → AddCircle T` is `C^n` on the complement of the origin, including along the negative
-horizontal half-axis, where the argument itself jumps. -/
+/-- *The plane angle is smooth on the punctured plane*: for $`T > 0` and every {lean}`n`, the plane
+angle $`\mathbb{R}^2 \to \operatorname{AddCircle}(T)` is $`C^n` on the complement of the origin,
+including along the negative horizontal half-axis, where the argument itself jumps. -/
 theorem contMDiffOn_planeAngle (n : ℕ∞ω) :
     ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ) n (planeAngle T) {0}ᶜ := by
   -- The radial projection of `ℂ ∖ {0}` onto the unit circle `Circle`.

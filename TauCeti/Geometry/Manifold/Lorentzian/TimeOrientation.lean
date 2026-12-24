@@ -11,74 +11,80 @@ public import TauCeti.Geometry.Manifold.Lorentzian.Basic
 public import TauCeti.Geometry.Manifold.VectorField.Regularity
 public import TauCeti.LinearAlgebra.BilinearForm.Lorentzian.TimeCone
 public import TauCeti.Topology.VectorBundle.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time orientations of a Lorentzian metric
 
-A *timelike vector field* of a Lorentzian metric `g` of any class `C^k`, continuous metrics
-included, is a continuous section `T` of the tangent bundle with `g(T x, T x) < 0` at every point.
-Two timelike fields `T`, `T'` are equivalent when `g(T x, T' x) < 0` everywhere, that is, when
-they lie in the same time cone at every point; this is an equivalence relation by the
-transitivity of lying in one time cone,
-`LinearMap.BilinForm.IsLorentzian.neg_of_neg_of_neg`. A *time orientation* is an equivalence
-class. The manifold is *time-orientable* when the type of time orientations is nonempty.
+A _timelike vector field_ of a Lorentzian metric $`g` of any class $`C^k`, continuous metrics
+included, is a continuous section $`T` of the tangent bundle with $`g(T(x), T(x)) < 0` at every
+point. Two timelike fields $`T`, $`T'` are equivalent when $`g(T(x), T'(x)) < 0` everywhere, that
+is, when they lie in the same time cone at every point; this is an equivalence relation by the
+transitivity of lying in one time cone, {name}`LinearMap.BilinForm.IsLorentzian.neg_of_neg_of_neg`.
+A _time orientation_ is an equivalence class. The manifold is _time-orientable_ when the type of
+time orientations is nonempty.
 
-A time orientation `τ = [T]` makes a causal tangent vector `v` *future-directed* when
-`g(v, T x) < 0`, which does not depend on the representative; the past-directed vectors are the
-future-directed vectors of the opposite orientation `-τ = [-T]`. The future-directed timelike
-vectors at `x` form the time cone of `T x`, so the cone and reverse-inequality API of
-`LinearMap.BilinForm.timeCone` applies to them.
+A time orientation $`\tau = [T]` makes a causal tangent vector $`v` _future-directed_ when
+$`g(v, T(x)) < 0`, which does not depend on the representative; the past-directed vectors are the
+future-directed vectors of the opposite orientation $`-\tau = [-T]`. The future-directed timelike
+vectors at $`x` form the time cone of $`T(x)`, so the cone and reverse-inequality API of
+{name}`LinearMap.BilinForm.timeCone` applies to them.
 
 A timelike vector is orthogonal to no causal vector, so for two timelike fields the set where
 they pair negatively is clopen. On a preconnected manifold two time orientations therefore agree
 as soon as they agree at one point, and a connected time-orientable manifold has exactly two time
-orientations, `τ` and `-τ`.
+orientations, $`\tau` and $`-\tau`.
 
-The time cones are convex, so on a Hausdorff σ-compact manifold a smooth partition of unity
-replaces every timelike vector field by an equivalent `C^∞` one: every time orientation has a
-smooth representative, whatever the regularity of the metric.
+The time cones are convex, so on a Hausdorff σ-compact manifold a smooth partition of unity replaces
+every timelike vector field by an equivalent $`C^{\infty}` one: every time orientation has a smooth
+representative, whatever the regularity of the metric.
 
 ## Main definitions
 
-* `TauCeti.Manifold.LorentzianMetric.TimelikeVectorField`: continuous timelike vector fields,
-  with their negation, the equivalence relation `TimelikeVectorField.setoid`, and the constant
-  fields `TimelikeVectorField.const` on a normed space.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation`: the time orientations, the quotient of the
-  timelike fields, with the class `TimeOrientation.mk T` of a field, the descent
-  `TimeOrientation.lift` of functions of fields constant on equivalent fields, and the opposite
-  orientation `-τ`.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureCausal` and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureTimelike`: future-directed causal
-  and timelike tangent vectors.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimelikeVectorField`: continuous timelike vector
+  fields, with their negation, the equivalence relation
+  {forward (full := TauCeti.Manifold.LorentzianMetric.TimelikeVectorField.setoid)}`TimelikeVectorField.setoid`,
+  and the constant fields
+  {forward (full := TauCeti.Manifold.LorentzianMetric.TimelikeVectorField.const)}`TimelikeVectorField.const`
+  on a normed space.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation`: the time orientations, the quotient
+  of the timelike fields, with the class $`[T]` of a field, the descent
+  {forward (full := TauCeti.Manifold.LorentzianMetric.TimeOrientation.lift)}`TimeOrientation.lift`
+  of functions of fields constant on equivalent fields, and the opposite orientation $`-\tau`.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureCausal` and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureTimelike`: future-directed
+  causal and timelike tangent vectors.
 
 ## Main results
 
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.mk_eq_mk_iff_apply_neg`: on a preconnected
-  manifold, two timelike fields define the same time orientation iff they pair negatively at one
-  point.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.eq_or_eq_neg`,
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.neg_ne_self` and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.card_eq_two`: a connected time-orientable
-  manifold has exactly the two time orientations `τ` and `-τ`.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureTimelike_mk_iff_mem_timeCone`: the
-  future-directed timelike vectors of `[T]` at `x` are the time cone of `T x`.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureCausal_neg_iff_not` and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureTimelike_neg_iff_not`: a causal
-  (resp. timelike) vector is future-directed for exactly one of `τ` and `-τ`.
-* `TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureCausal.apply_neg`: a future causal
-  and a future timelike vector pair negatively, and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureCausal.add`: the sum of two future
-  causal vectors is future causal.
-* `TauCeti.Manifold.LorentzianMetric.TimelikeVectorField.exists_contMDiff_equiv` and
-  `TauCeti.Manifold.LorentzianMetric.TimeOrientation.exists_contMDiff_mk_eq`: on a Hausdorff
-  σ-compact manifold, every timelike vector field is equivalent to a `C^∞` one, so every time
-  orientation has a `C^∞` representative.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.mk_eq_mk_iff_apply_neg`: on a
+  preconnected manifold, two timelike fields define the same time orientation iff they pair
+  negatively at one point.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.eq_or_eq_neg`,
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.neg_ne_self` and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.card_eq_two`: a connected
+  time-orientable manifold has exactly the two time orientations $`\tau` and $`-\tau`.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureTimelike_mk_iff_mem_timeCone`:
+  the future-directed timelike vectors of $`[T]` at $`x` are the time cone of $`T(x)`.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureCausal_neg_iff_not` and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.isFutureTimelike_neg_iff_not`: a
+  causal (resp. timelike) vector is future-directed for exactly one of $`\tau` and $`-\tau`.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureCausal.apply_neg`: a future
+  causal and a future timelike vector pair negatively, and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.IsFutureCausal.add`: the sum of two
+  future causal vectors is future causal.
+* {forward}`TauCeti.Manifold.LorentzianMetric.TimelikeVectorField.exists_contMDiff_equiv` and
+  {forward}`TauCeti.Manifold.LorentzianMetric.TimeOrientation.exists_contMDiff_mk_eq`: on a
+  Hausdorff σ-compact manifold, every timelike vector field is equivalent to a $`C^{\infty}` one, so
+  every time orientation has a $`C^{\infty}` representative.
 
 ## References
 
-* B. O'Neill, *Semi-Riemannian Geometry*, Academic Press, 1983, Chapter 5, the section on
+* B. O'Neill, _Semi-Riemannian Geometry_, Academic Press, 1983, Chapter 5, the section on
   timecones and time orientations.
-* E. Minguzzi, *Lorentzian causality theory*, Living Rev. Relativ. **22** (2019), §1.7.
+* E. Minguzzi, _Lorentzian causality theory_, Living Rev. Relativ. *22* (2019), §1.7.
 -/
 
 public section
@@ -95,8 +101,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] {k : ℕ∞ω}
   (g : LorentzianMetric I M k)
 
-/-- A *timelike vector field* of a Lorentzian metric `g`: a continuous section of the tangent
-bundle that is timelike for `g` at every point. -/
+/-- A _timelike vector field_ of a Lorentzian metric {lean}`g`: a continuous section of the tangent
+bundle that is timelike for {lean}`g` at every point. -/
 structure TimelikeVectorField where
   /-- The underlying section of the tangent bundle. -/
   toFun : (x : M) → TangentSpace I x
@@ -187,9 +193,9 @@ section ModelSpace
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- On a normed space `F`, viewed as a manifold modelled on itself, a vector `v : F` that is
-timelike for a Lorentzian metric `g` at every point is a timelike vector field of `g`, the
-constant field with value `v`. -/
+/-- On a normed space {lean}`F`, viewed as a manifold modelled on itself, a vector $`v : F` that is
+timelike for a Lorentzian metric {lean}`g` at every point is a timelike vector field of {lean}`g`,
+the constant field with value {lean}`v`. -/
 def const (g : LorentzianMetric 𝓘(ℝ, F) F k) (v : F) (hv : ∀ x, (g x).toBilinForm.IsTimelike v) :
     g.TimelikeVectorField where
   toFun _ := v
@@ -206,7 +212,7 @@ end ModelSpace
 
 end TimelikeVectorField
 
-/-- A *time orientation* of a Lorentzian metric: an equivalence class of timelike vector fields,
+/-- A _time orientation_ of a Lorentzian metric: an equivalence class of timelike vector fields,
 two fields being equivalent when they pair negatively at every point. -/
 def TimeOrientation : Type _ :=
   Quotient (TimelikeVectorField.setoid (g := g))
@@ -247,7 +253,7 @@ theorem lift_mk {α : Sort*} (f : g.TimelikeVectorField → α) (hf : ∀ T T', 
     (T : g.TimelikeVectorField) : lift f hf (mk T) = f T :=
   (rfl)
 
-/-- The opposite of a time orientation `[T]` is `[-T]`. -/
+/-- The opposite of a time orientation $`[T]` is $`[-T]`. -/
 instance : Neg g.TimeOrientation where
   neg := lift (fun T ↦ mk (-T)) fun _ _ h ↦ mk_eq_mk_iff.mpr fun x ↦ by
     simpa using TimelikeVectorField.equiv_iff.mp h x
@@ -279,7 +285,7 @@ theorem neg_ne_self [Nonempty M] (τ : g.TimeOrientation) : -τ ≠ τ := by
     neg_lt_zero] at this
   exact (T.apply_self_neg x).not_gt this
 
-/-- On a preconnected manifold, every time orientation is `τ` or its opposite `-τ`. -/
+/-- On a preconnected manifold, every time orientation is {lean}`τ` or its opposite $`-\tau`. -/
 theorem eq_or_eq_neg [PreconnectedSpace M] (τ τ' : g.TimeOrientation) : τ' = τ ∨ τ' = -τ := by
   induction τ using TimeOrientation.ind with | h T => ?_
   induction τ' using TimeOrientation.ind with | h T' => ?_
@@ -290,7 +296,8 @@ theorem eq_or_eq_neg [PreconnectedSpace M] (τ τ' : g.TimeOrientation) : τ' = 
   · exact Or.inl h
   · exact Or.inr (by simpa using h)
 
-/-- **A connected time-orientable manifold has exactly two time orientations**, `τ` and `-τ`. -/
+/-- *A connected time-orientable manifold has exactly two time orientations*, $`\tau` and $`-\tau`.
+-/
 theorem card_eq_two [ConnectedSpace M] [Nonempty g.TimeOrientation] :
     Nat.card g.TimeOrientation = 2 := by
   obtain ⟨τ⟩ := ‹Nonempty g.TimeOrientation›
@@ -299,14 +306,14 @@ theorem card_eq_two [ConnectedSpace M] [Nonempty g.TimeOrientation] :
 
 /-! ### Future-directed vectors -/
 
-/-- A tangent vector `v` is *future-directed causal* for a time orientation `τ` when it is
-causal and pairs negatively with a timelike vector field representing `τ`; by
-`TimeOrientation.isFutureCausal_mk_iff` this does not depend on the representative. The
-past-directed causal vectors are the future-directed causal vectors of `-τ`. -/
+/-- A tangent vector {lean}`v` is _future-directed causal_ for a time orientation {lean}`τ` when it
+is causal and pairs negatively with a timelike vector field representing {lean}`τ`; by
+{forward}`TimeOrientation.isFutureCausal_mk_iff` this does not depend on the representative. The
+past-directed causal vectors are the future-directed causal vectors of $`-\tau`. -/
 def IsFutureCausal (τ : g.TimeOrientation) {x : M} (v : TangentSpace I x) : Prop :=
   ∃ T : g.TimelikeVectorField, mk T = τ ∧ (g x).toBilinForm.IsCausal v ∧ g x v (T x) < 0
 
-/-- A tangent vector is *future-directed timelike* for a time orientation when it is timelike
+/-- A tangent vector is _future-directed timelike_ for a time orientation when it is timelike
 and future-directed causal. -/
 def IsFutureTimelike (τ : g.TimeOrientation) {x : M} (v : TangentSpace I x) : Prop :=
   (g x).toBilinForm.IsTimelike v ∧ τ.IsFutureCausal v
@@ -318,8 +325,8 @@ theorem isFutureTimelike_iff :
     τ.IsFutureTimelike v ↔ (g x).toBilinForm.IsTimelike v ∧ τ.IsFutureCausal v :=
   Iff.rfl
 
-/-- A vector is future-directed causal for `[T]` iff it is causal and pairs negatively with
-`T`. -/
+/-- A vector is future-directed causal for $`[T]` iff it is causal and pairs negatively with
+{lean}`T`. -/
 @[simp]
 theorem isFutureCausal_mk_iff {T : g.TimelikeVectorField} :
     (mk T).IsFutureCausal v ↔ (g x).toBilinForm.IsCausal v ∧ g x v (T x) < 0 := by
@@ -327,15 +334,15 @@ theorem isFutureCausal_mk_iff {T : g.TimelikeVectorField} :
   exact (g.isLorentzian x).neg_of_neg_of_neg hv (T'.isTimelike x) (T.isTimelike x) hvT'
     (mk_eq_mk_iff.mp hT' x)
 
-/-- A vector is future-directed timelike for `[T]` iff it is timelike and pairs negatively with
-`T`. -/
+/-- A vector is future-directed timelike for $`[T]` iff it is timelike and pairs negatively with
+{lean}`T`. -/
 @[simp]
 theorem isFutureTimelike_mk_iff {T : g.TimelikeVectorField} :
     (mk T).IsFutureTimelike v ↔ (g x).toBilinForm.IsTimelike v ∧ g x v (T x) < 0 := by
   rw [isFutureTimelike_iff, isFutureCausal_mk_iff]
   exact ⟨fun h ↦ ⟨h.1, h.2.2⟩, fun h ↦ ⟨h.1, h.1.isCausal, h.2⟩⟩
 
-/-- The future-directed timelike vectors of `[T]` at `x` are the time cone of `T x`. -/
+/-- The future-directed timelike vectors of $`[T]` at {lean}`x` are the time cone of {lean}`T x`. -/
 theorem isFutureTimelike_mk_iff_mem_timeCone {T : g.TimelikeVectorField} :
     (mk T).IsFutureTimelike v ↔ v ∈ (g x).toBilinForm.timeCone (T x) := by
   rw [isFutureTimelike_mk_iff, LinearMap.BilinForm.mem_timeCone, g.toBilinForm_apply_comm]
@@ -368,7 +375,7 @@ theorem isFutureTimelike_neg_iff : (-τ).IsFutureTimelike v ↔ τ.IsFutureTimel
   simp only [isFutureTimelike_iff, isFutureCausal_neg_iff, LinearMap.BilinForm.isTimelike_iff,
     map_neg, LinearMap.neg_apply, neg_neg]
 
-/-- **A causal vector is future-directed for exactly one of `τ` and `-τ`.** -/
+/-- *A causal vector is future-directed for exactly one of {lean}`τ` and $`-\tau`.* -/
 theorem isFutureCausal_neg_iff_not (hv : (g x).toBilinForm.IsCausal v) :
     (-τ).IsFutureCausal v ↔ ¬τ.IsFutureCausal v := by
   induction τ using TimeOrientation.ind with | h T => ?_
@@ -376,13 +383,13 @@ theorem isFutureCausal_neg_iff_not (hv : (g x).toBilinForm.IsCausal v) :
   rw [g.toBilinForm_apply_comm] at h
   simp [hv, h.symm.le_iff_lt]
 
-/-- **A timelike vector is future-directed for exactly one of `τ` and `-τ`.** -/
+/-- *A timelike vector is future-directed for exactly one of {lean}`τ` and $`-\tau`.* -/
 theorem isFutureTimelike_neg_iff_not (hv : (g x).toBilinForm.IsTimelike v) :
     (-τ).IsFutureTimelike v ↔ ¬τ.IsFutureTimelike v := by
   simp only [isFutureTimelike_iff, hv, true_and, isFutureCausal_neg_iff_not hv.isCausal]
 
-/-- **A future-directed causal vector and a future-directed timelike vector pair
-negatively.** -/
+/-- *A future-directed causal vector and a future-directed timelike vector pair
+negatively.* -/
 theorem IsFutureCausal.apply_neg (hv : τ.IsFutureCausal v) (hw : τ.IsFutureTimelike w) :
     g x v w < 0 := by
   induction τ using TimeOrientation.ind with | h T => ?_
@@ -400,7 +407,7 @@ theorem IsFutureCausal.apply_nonpos (hv : τ.IsFutureCausal v) (hw : τ.IsFuture
     ((g.toBilinForm_apply_comm x _ _).trans_lt hv.2)
     ((g.toBilinForm_apply_comm x _ _).trans_lt hw.2)
 
-/-- **The sum of two future-directed causal vectors is future-directed causal.** -/
+/-- *The sum of two future-directed causal vectors is future-directed causal.* -/
 theorem IsFutureCausal.add (hv : τ.IsFutureCausal v) (hw : τ.IsFutureCausal w) :
     τ.IsFutureCausal (v + w) := by
   induction τ using TimeOrientation.ind with | h T => ?_
@@ -443,9 +450,9 @@ section Smooth
 
 variable [FiniteDimensional ℝ E] [T2Space M] [SigmaCompactSpace M]
 
-/-- **Every timelike vector field is equivalent to a smooth one** on a Hausdorff σ-compact
-manifold: there is a `C^∞` timelike vector field lying in the time cone of `T` at every point. The
-metric may be of any class `C^k`, continuous metrics included. -/
+/-- *Every timelike vector field is equivalent to a smooth one* on a Hausdorff σ-compact manifold:
+there is a $`C^{\infty}` timelike vector field lying in the time cone of {lean}`T` at every point.
+The metric may be of any class $`C^k`, continuous metrics included. -/
 theorem TimelikeVectorField.exists_contMDiff_equiv (T : g.TimelikeVectorField) :
     ∃ T' : g.TimelikeVectorField,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (fun x ↦ TotalSpace.mk' E (E := TangentSpace I) x (T' x)) ∧
@@ -477,8 +484,8 @@ theorem TimelikeVectorField.exists_contMDiff_equiv (T : g.TimelikeVectorField) :
     s.contMDiff, fun x ↦ ?_⟩
   simpa [g.toBilinForm_apply_comm] using (LinearMap.BilinForm.mem_timeCone.mp (hs x)).2
 
-/-- **Every time orientation has a smooth representative** on a Hausdorff σ-compact manifold:
-it is the time orientation of a `C^∞` timelike vector field. -/
+/-- *Every time orientation has a smooth representative* on a Hausdorff σ-compact manifold:
+it is the time orientation of a $`C^{\infty}` timelike vector field. -/
 theorem TimeOrientation.exists_contMDiff_mk_eq (τ : g.TimeOrientation) :
     ∃ T : g.TimelikeVectorField,
       ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (fun x ↦ TotalSpace.mk' E (E := TangentSpace I) x (T x)) ∧

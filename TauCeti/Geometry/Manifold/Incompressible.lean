@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Incompressible
 public import TauCeti.Geometry.Manifold.Basic
 
+set_option doc.verso true
+
 /-!
 # Closed incompressible surface embeddings
 
-This file packages the dimension-specific closed surface and closed 3-manifold hypotheses with
-Tau Ceti's dimension-independent `IsIncompressible` predicate. It is separate from the Haken
-predicates so that the general closed incompressible-surface API can be reused independently.
+This file packages the dimension-specific closed surface and closed 3-manifold hypotheses with Tau
+Ceti's dimension-independent {name}`TauCeti.IsIncompressible` predicate. It is separate from the
+Haken predicates so that the general closed incompressible-surface API can be reused independently.
 -/
 
 public section
@@ -31,7 +33,7 @@ section ClosedEmbeddings
 variable [ChartedSpace (EuclideanSpace ℝ (Fin 2)) S]
   [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
 
-/-- A **closed incompressible surface embedding** exhibits a closed connected surface as an
+/-- A *closed incompressible surface embedding* exhibits a closed connected surface as an
 incompressible surface in a closed connected 3-manifold. Keeping the map as data lets later
 statements name the particular surface rather than hiding it behind an existential. This is not
 the Haken predicate: Haken-ness is a separate property of a 3-manifold asserting the existence of
@@ -40,7 +42,7 @@ def IsClosedIncompressibleSurfaceEmbedding (f : C(S, M)) : Prop :=
   IsClosedConnectedSurface S ∧ IsClosedConnectedThreeManifold M ∧ IsIncompressible f
 
 /-- The defining closed-surface, closed-ambient, and incompressibility conditions of
-`IsClosedIncompressibleSurfaceEmbedding`. -/
+{name}`IsClosedIncompressibleSurfaceEmbedding`. -/
 @[simp]
 theorem isClosedIncompressibleSurfaceEmbedding_iff {f : C(S, M)} :
     IsClosedIncompressibleSurfaceEmbedding f ↔ IsClosedConnectedSurface S ∧

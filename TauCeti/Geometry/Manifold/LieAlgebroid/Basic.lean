@@ -15,49 +15,58 @@ import TauCeti.Geometry.Manifold.DerivationBundle
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lie algebroids
 
-A Lie algebroid over a real manifold `M` is a smooth real vector bundle `V → M` together with a
-smooth fibrewise linear anchor `ρ : V → TM` and an `ℝ`-bilinear Lie bracket on the smooth sections
-of `V` satisfying the Leibniz rule `[a, f • b] = f • [a, b] + (ρ(a) f) • b`.
+A Lie algebroid over a real manifold $`M` is a smooth real vector bundle $`V \to M` together with a
+smooth fibrewise linear anchor $`\rho : V \to TM` and an $`\mathbb{R}`-bilinear Lie bracket on the
+smooth sections of $`V` satisfying the Leibniz rule
+$`[a, f \cdot b] = f \cdot [a, b] + (\rho(a) f) \cdot b`.
 
-`TauCeti.LieAlgebroid` bundles the anchor, the bracket and these laws. The anchor intertwines the
-bracket of sections with the Lie bracket of vector fields; this is not assumed but derived from
-the Jacobi identity and the Leibniz rule (`TauCeti.LieAlgebroid.anchor_bracket`), on a
-finite-dimensional Hausdorff base where smooth sections and smooth functions separate points.
+{forward}`TauCeti.LieAlgebroid` bundles the anchor, the bracket and these laws. The anchor
+intertwines the bracket of sections with the Lie bracket of vector fields; this is not assumed but
+derived from the Jacobi identity and the Leibniz rule
+({forward}`TauCeti.LieAlgebroid.anchor_bracket`), on a finite-dimensional Hausdorff base where
+smooth sections and smooth functions separate points.
 
-The smooth sections of a Lie algebroid `A` form the type synonym `TauCeti.LieAlgebroid.Sections A`.
-It carries the module structures over `ℝ` and over the smooth functions `C^∞⟮I, M; ℝ⟯` of the
-underlying sections, the Lie bracket of `A`, and the action of sections on functions by
-differentiation along the anchor. These make `(C^∞⟮I, M; ℝ⟯, Sections A)` a Lie–Rinehart algebra
-over `ℝ`. Since the synonym is indexed by `A`, two Lie algebroid structures on one bundle give
-different section types, and their brackets cannot form instance diamonds.
+The smooth sections of a Lie algebroid $`A` form the type synonym
+{forward}`TauCeti.LieAlgebroid.Sections` of $`A`. It carries the module structures over
+$`\mathbb{R}` and over the smooth functions $`C^\infty(M, \mathbb{R})` of the underlying sections,
+the Lie bracket of $`A`, and the action of sections on functions by differentiation along the
+anchor. These make $`(C^\infty(M, \mathbb{R}), \operatorname{Sections}(A))` a Lie–Rinehart algebra
+over $`\mathbb{R}`. Since the synonym is indexed by $`A`, two Lie algebroid structures on one bundle
+give different section types, and their brackets cannot form instance diamonds.
 
 ## Main definitions
 
-* `TauCeti.LieAlgebroid`: a Lie algebroid structure on a smooth real vector bundle.
-* `TauCeti.LieAlgebroid.anchorField`: the vector field `ρ(a)` of a smooth section `a`.
-* `TauCeti.LieAlgebroid.anchorDeriv`: the derivative `ρ(a) f` of a smooth function along `ρ(a)`.
-* `TauCeti.LieAlgebroid.Sections`: the smooth sections of a Lie algebroid, with its Lie bracket.
+* {forward}`TauCeti.LieAlgebroid`: a Lie algebroid structure on a smooth real vector bundle.
+* {forward}`TauCeti.LieAlgebroid.anchorField`: the vector field $`\rho(a)` of a smooth section $`a`.
+* {forward}`TauCeti.LieAlgebroid.anchorDeriv`: the derivative $`\rho(a) f` of a smooth function
+  along $`\rho(a)`.
+* {forward}`TauCeti.LieAlgebroid.Sections`: the smooth sections of a Lie algebroid, with its Lie
+  bracket.
 
 ## Main results
 
-* `TauCeti.LieAlgebroid.bracket_smul_right`: the Leibniz rule for sections.
-* `TauCeti.LieAlgebroid.bracket_apply_eq_of_eventuallyEq`: the bracket is local, its value at a
-  point depending only on the germs of the two sections there.
-* `TauCeti.LieAlgebroid.anchorDeriv_bracket`: `ρ([a, b]) f = ρ(a) (ρ(b) f) - ρ(b) (ρ(a) f)`.
-* `TauCeti.LieAlgebroid.anchor_bracket`: the anchor maps brackets of sections to Lie brackets of
-  vector fields.
-* `TauCeti.LieAlgebroid.Sections.instLieRinehartAlgebra`: the sections of a Lie algebroid form a
-  Lie–Rinehart algebra over the smooth functions.
+* {forward}`TauCeti.LieAlgebroid.bracket_smul_right`: the Leibniz rule for sections.
+* {forward}`TauCeti.LieAlgebroid.bracket_apply_eq_of_eventuallyEq`: the bracket is local, its value
+  at a point depending only on the germs of the two sections there.
+* {forward}`TauCeti.LieAlgebroid.anchorDeriv_bracket`:
+  $`\rho([a, b]) f = \rho(a) (\rho(b) f) - \rho(b) (\rho(a) f)`.
+* {forward}`TauCeti.LieAlgebroid.anchor_bracket`: the anchor maps brackets of sections to Lie
+  brackets of vector fields.
+* {forward}`TauCeti.LieAlgebroid.Sections.instLieRinehartAlgebra`: the sections of a Lie algebroid
+  form a Lie–Rinehart algebra over the smooth functions.
 
 ## References
 
-* K. C. H. Mackenzie, *General theory of Lie groupoids and Lie algebroids*, London Math. Soc.
+* K. C. H. Mackenzie, _General theory of Lie groupoids and Lie algebroids_, London Math. Soc.
   Lecture Note Ser. 213, Cambridge University Press (2005), Chapter 3.
-* M. Crainic and R. L. Fernandes, *Lectures on integrability of Lie brackets*, Geom. Topol.
+* M. Crainic and R. L. Fernandes, _Lectures on integrability of Lie brackets_, Geom. Topol.
   Monogr. 17 (2011), 1–107.
 -/
 
@@ -78,13 +87,14 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [∀ x, TopologicalSpace (V x)] [FiberBundle F V] [VectorBundle ℝ F V]
 
 variable (I F V) in
-/-- A Lie algebroid structure on a smooth real vector bundle `V → M`: a smooth fibrewise linear
-anchor `ρ : V → TM` and an `ℝ`-bilinear Lie bracket on the smooth sections of `V` satisfying the
-Leibniz rule `[a, f • b] = f • [a, b] + (ρ(a) f) • b`. That the anchor intertwines the brackets is
-a consequence, `TauCeti.LieAlgebroid.anchor_bracket`. -/
+/-- A Lie algebroid structure on a smooth real vector bundle $`V \to M`: a smooth fibrewise linear
+anchor $`\rho : V \to TM` and an $`\mathbb{R}`-bilinear Lie bracket on the smooth sections of
+{lean}`V` satisfying the Leibniz rule $`[a, f \cdot b] = f \cdot [a, b] + (\rho(a) f) \cdot b`. That
+the anchor intertwines the brackets is a consequence,
+{forward}`TauCeti.LieAlgebroid.anchor_bracket`. -/
 @[ext]
 structure LieAlgebroid where
-  /-- The anchor, a smooth bundle map from `V` to the tangent bundle of `M`. -/
+  /-- The anchor, a smooth bundle map from {lean}`V` to the tangent bundle of {lean}`M`. -/
   anchor : Cₛ^∞⟮I; F →L[ℝ] E, fun x ↦ V x →L[ℝ] TangentSpace I x⟯
   /-- The Lie bracket of smooth sections. -/
   bracket : Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯ →ₗ[ℝ] Cₛ^∞⟮I; F, V⟯
@@ -116,7 +126,8 @@ theorem anchorField_apply (a : Cₛ^∞⟮I; F, V⟯) (x : M) :
     A.anchorField a x = A.anchor x (a x) := by
   simp [anchorField_eq_clmApply]
 
-/-- The derivative `ρ(a) f` of a smooth function `f` along the anchor of a smooth section `a`. -/
+/-- The derivative $`\rho(a) f` of a smooth function {lean}`f` along the anchor of a smooth section
+{lean}`a`. -/
 def anchorDeriv (a : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ⟯) : C^∞⟮I, M; ℝ⟯ :=
   ⟨fun x ↦ mvfderiv I f x (A.anchor x (a x)),
     contMDiffOn_univ.1 <| f.contMDiff.contMDiffOn.contMDiffOn_mvfderiv_apply isOpen_univ
@@ -198,7 +209,7 @@ theorem anchorDeriv_const_smul_right (a : Cₛ^∞⟮I; F, V⟯) (c : ℝ) (f : 
   simp only [anchorDeriv_apply, ContMDiffMap.coe_smul, Pi.smul_apply,
     mvfderiv_const_smul_field, _root_.smul_apply]
 
-/-- The product rule `ρ(a) (f * g) = f * ρ(a) g + ρ(a) f * g`. -/
+/-- The product rule $`\rho(a)(f g) = f \cdot \rho(a) g + \rho(a) f \cdot g`. -/
 @[simp]
 theorem anchorDeriv_mul_right (a : Cₛ^∞⟮I; F, V⟯) (f g : C^∞⟮I, M; ℝ⟯) :
     A.anchorDeriv a (f * g) = f * A.anchorDeriv a g + A.anchorDeriv a f * g := by
@@ -209,24 +220,27 @@ theorem anchorDeriv_mul_right (a : Cₛ^∞⟮I; F, V⟯) (f g : C^∞⟮I, M; �
     _root_.smul_apply, smul_eq_mul]
   ring
 
-/-- The Leibniz rule `[a, f • b] = f • [a, b] + (ρ(a) f) • b`. -/
+/-- The Leibniz rule $`[a, f \cdot b] = f \cdot [a, b] + (\rho(a) f) \cdot b`. -/
 @[simp]
 theorem bracket_smul_right (a b : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ⟯) :
     A.bracket a (f • b) = f • A.bracket a b + A.anchorDeriv a f • b := by
   ext x
   simp [A.bracket_smul_apply]
 
-/-- All Lie algebroid brackets are skew-symmetric: `bracket a b = -bracket b a`. -/
+/-- All Lie algebroid brackets are skew-symmetric:
+$`\operatorname{bracket}(a, b) = -\operatorname{bracket}(b, a)`. -/
 theorem bracket_swap (a b : Cₛ^∞⟮I; F, V⟯) : A.bracket a b = -A.bracket b a :=
   eq_neg_of_add_eq_zero_left <| by simpa [A.bracket_self] using A.bracket_self (a + b)
 
-/-- The Leibniz rule in the first argument: `[f • a, b] = f • [a, b] - (ρ(b) f) • a`. -/
+/-- The Leibniz rule in the first argument:
+$`[f \cdot a, b] = f \cdot [a, b] - (\rho(b) f) \cdot a`. -/
 @[simp] theorem bracket_smul_left (f : C^∞⟮I, M; ℝ⟯) (a b : Cₛ^∞⟮I; F, V⟯) :
     A.bracket (f • a) b = f • A.bracket a b - A.anchorDeriv b f • a := by
   rw [A.bracket_swap (f • a) b, A.bracket_smul_right, neg_add, ← smul_neg, ← A.bracket_swap,
     sub_eq_add_neg]
 
-/-- A Lie algebroid with zero anchor has a `C^∞⟮I, M; ℝ⟯`-linear bracket in the second argument. -/
+/-- A Lie algebroid with zero anchor has a {lean}`C^∞⟮I, M; ℝ⟯`-linear bracket in the second
+argument. -/
 theorem bracket_smul_right_of_anchor_eq_zero {A : LieAlgebroid I F V} (hA : A.anchor = 0)
     (a b : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ⟯) : A.bracket a (f • b) = f • A.bracket a b := by
   have h0 : A.anchorDeriv a f = 0 := by
@@ -235,7 +249,8 @@ theorem bracket_smul_right_of_anchor_eq_zero {A : LieAlgebroid I F V} (hA : A.an
       _root_.zero_apply, map_zero, ContMDiffMap.coe_zero]
   simp only [bracket_smul_right, h0, zero_smul, add_zero]
 
-/-- A Lie algebroid with zero anchor has a `C^∞⟮I, M; ℝ⟯`-linear bracket in the first argument. -/
+/-- A Lie algebroid with zero anchor has a {lean}`C^∞⟮I, M; ℝ⟯`-linear bracket in the first
+argument. -/
 theorem bracket_smul_left_of_anchor_eq_zero {A : LieAlgebroid I F V} (hA : A.anchor = 0)
     (f : C^∞⟮I, M; ℝ⟯) (a b : Cₛ^∞⟮I; F, V⟯) : A.bracket (f • a) b = f • A.bracket a b := by
   rw [A.bracket_swap (f • a) b, bracket_smul_right_of_anchor_eq_zero hA, ← smul_neg,
@@ -265,8 +280,8 @@ private theorem bracket_apply_eq_of_eventuallyEq_right (a : Cₛ^∞⟮I; F, V�
     ContMDiffSection.coe_sub, Pi.sub_apply, h.self_of_nhds, sub_self, smul_zero, add_zero] at hx
   simpa [f, sub_eq_zero] using hx.symm
 
-/-- **Locality of the bracket.** The value of `[a, b]` at `x` depends only on the germs of `a`
-and `b` at `x`. -/
+/-- *Locality of the bracket.* The value of $`[a, b]` at {lean}`x` depends only on the germs of
+{lean}`a` and {lean}`b` at {lean}`x`. -/
 theorem bracket_apply_eq_of_eventuallyEq {a a' b b' : Cₛ^∞⟮I; F, V⟯} {x : M}
     (ha : ∀ᶠ y in 𝓝 x, a y = a' y) (hb : ∀ᶠ y in 𝓝 x, b y = b' y) :
     A.bracket a b x = A.bracket a' b' x := by
@@ -281,7 +296,7 @@ section Separation
 variable [FiniteDimensional ℝ E] [T2Space M] [ContMDiffVectorBundle ∞ F V I]
 
 /-- The anchor intertwines the bracket of sections with the commutator of derivations:
-`ρ([a, b]) f = ρ(a) (ρ(b) f) - ρ(b) (ρ(a) f)`. -/
+$`\rho([a, b]) f = \rho(a) (\rho(b) f) - \rho(b) (\rho(a) f)`. -/
 theorem anchorDeriv_bracket (a b : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ⟯) :
     A.anchorDeriv (A.bracket a b) f =
       A.anchorDeriv a (A.anchorDeriv b f) - A.anchorDeriv b (A.anchorDeriv a f) := by
@@ -308,7 +323,7 @@ theorem anchorDeriv_bracket (a b : Cₛ^∞⟮I; F, V⟯) (f : C^∞⟮I, M; ℝ
     exact (smul_eq_zero.1 h).resolve_right (by simpa [hcx] using hv)
 
 /-- The anchor maps the bracket of two sections to the Lie bracket of their anchor vector fields:
-`ρ([a, b]) = [ρ(a), ρ(b)]`. -/
+$`\rho([a, b]) = [\rho(a), \rho(b)]`. -/
 theorem anchor_bracket (a b : Cₛ^∞⟮I; F, V⟯) (x : M) :
     A.anchor x (A.bracket a b x) = mlieBracket I (A.anchorField a) (A.anchorField b) x := by
   have : IsManifold I (minSmoothness ℝ 2) M := IsManifold.of_le (n := ∞) (by simp)
@@ -325,9 +340,9 @@ end Separation
 
 /-! ### The Lie algebra of sections -/
 
-/-- The smooth sections `Γ(A)` of a Lie algebroid `A`: a type synonym for the smooth sections of
-the underlying bundle, carrying the Lie bracket of `A` and the action of sections on smooth
-functions by differentiation along the anchor. It is indexed by `A`, so that different Lie
+/-- The smooth sections $`\Gamma(A)` of a Lie algebroid $`A`: a type synonym for the smooth sections
+of the underlying bundle, carrying the Lie bracket of $`A` and the action of sections on smooth
+functions by differentiation along the anchor. It is indexed by $`A`, so that different Lie
 algebroid structures on one bundle have different section types. -/
 def Sections (_A : LieAlgebroid I F V) : Type _ := Cₛ^∞⟮I; F, V⟯
 
@@ -349,8 +364,8 @@ instance instSMulCommClass : SMulCommClass ℝ C^∞⟮I, M; ℝ⟯ A.Sections :
 
 end Sections
 
-/-- The identification of the sections `Γ(A)` of a Lie algebroid with the smooth sections of its
-underlying bundle. -/
+/-- The identification of the sections $`\Gamma(A)` of a Lie algebroid with the smooth sections of
+its underlying bundle. -/
 def sectionsEquiv : A.Sections ≃ₗ[C^∞⟮I, M; ℝ⟯] Cₛ^∞⟮I; F, V⟯ := LinearEquiv.refl _ _
 
 namespace Sections
@@ -372,8 +387,8 @@ theorem sectionsEquiv_lie (s t : A.Sections) :
     A.sectionsEquiv ⁅s, t⁆ = A.bracket (A.sectionsEquiv s) (A.sectionsEquiv t) :=
   A.sectionsEquiv.apply_symm_apply _
 
-/-- `sectionsEquiv.symm` intertwines the Lie algebroid bracket with the Lie bracket on
-`A.Sections`. -/
+/-- {lean}`A.sectionsEquiv.symm` intertwines the Lie algebroid bracket with the Lie bracket on
+{lean}`A.Sections`. -/
 @[simp]
 theorem sectionsEquiv_symm_bracket (a b : Cₛ^∞⟮I; F, V⟯) :
     A.sectionsEquiv.symm (A.bracket a b) = ⁅A.sectionsEquiv.symm a, A.sectionsEquiv.symm b⁆ :=
@@ -391,7 +406,7 @@ section Rinehart
 variable [FiniteDimensional ℝ E] [T2Space M] [ContMDiffVectorBundle ∞ F V I]
 
 /-- Sections of a Lie algebroid act on smooth functions by differentiation along their anchor
-vector fields, `⁅s, f⁆ = ρ(s) f`. -/
+vector fields, $`[s, f] = \rho(s) f`. -/
 instance instLieRingModule : LieRingModule A.Sections C^∞⟮I, M; ℝ⟯ where
   bracket s f := A.anchorDeriv (A.sectionsEquiv s) f
   add_lie s t f := by rw [map_add, anchorDeriv_add_left]

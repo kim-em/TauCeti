@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Geometry.Manifold.LieAlgebroid.Tangent
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling smooth vector fields back along a diffeomorphism
 
-A smooth diffeomorphism `h : M → N` pulls a vector field `X` on `N` back to the vector field
-`h^* X = (dh)⁻¹ ∘ X ∘ h` on `M` (`VectorField.mpullback`). The pullback of a smooth vector field is
-smooth, and pullback commutes with the Lie bracket of vector fields
-(`VectorField.mpullback_mlieBracket`). This file packages pullback as an isomorphism of Lie
-algebras between the smooth vector fields of `N` and of `M`, the sections of the tangent Lie
-algebroids (`Diffeomorph.vectorFieldPullbackLieEquiv`), with inverse the pullback along `h⁻¹`.
-Pullback along the identity is the identity, and pullback along a composite is the composite of
-the pullbacks in the opposite order.
+A smooth diffeomorphism $`h : M \to N` pulls a vector field $`X` on $`N` back to the vector field
+$`h^* X = (dh)^{-1} \circ X \circ h` on $`M` ({name}`VectorField.mpullback`). The pullback of a
+smooth vector field is smooth, and pullback commutes with the Lie bracket of vector fields
+({name}`VectorField.mpullback_mlieBracket`). This file packages pullback as an isomorphism of Lie
+algebras between the smooth vector fields of $`N` and of $`M`, the sections of the tangent Lie
+algebroids ({forward}`Diffeomorph.vectorFieldPullbackLieEquiv`), with inverse the pullback along
+$`h^{-1}`. Pullback along the identity is the identity, and pullback along a composite is the
+composite of the pullbacks in the opposite order.
 
 This is the naturality of the Lie algebra of vector fields under diffeomorphisms, through which
 Lie subalgebras of vector fields defined by geometric structures, such as the vector fields
@@ -26,14 +29,15 @@ preserving a distribution, are transported along maps of those structures.
 
 ## Main definitions
 
-* `Diffeomorph.vectorFieldPullbackLieEquiv`: the pullback `X ↦ h^* X` of smooth vector fields along
-  a smooth diffeomorphism, as an isomorphism of Lie algebras.
+* {forward}`Diffeomorph.vectorFieldPullbackLieEquiv`: the pullback $`X \mapsto h^* X` of smooth
+  vector fields along a smooth diffeomorphism, as an isomorphism of Lie algebras.
 
 ## Main results
 
-* `Diffeomorph.vectorFieldPullbackLieEquiv_symm`: its inverse is the pullback along `h⁻¹`.
-* `Diffeomorph.vectorFieldPullbackLieEquiv_refl`,
-  `Diffeomorph.vectorFieldPullbackLieEquiv_trans`: functoriality.
+* {forward}`Diffeomorph.vectorFieldPullbackLieEquiv_symm`: its inverse is the pullback along
+  $`h^{-1}`.
+* {forward}`Diffeomorph.vectorFieldPullbackLieEquiv_refl`,
+  {forward}`Diffeomorph.vectorFieldPullbackLieEquiv_trans`: functoriality.
 -/
 
 public section
@@ -52,9 +56,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpa
   [TopologicalSpace H'] {J : ModelWithCorners ℝ E' H'} [TopologicalSpace N] [ChartedSpace H' N]
   [IsManifold J ∞ N]
 
-/-- **Pullback of smooth vector fields along a diffeomorphism**, `X ↦ h^* X = (dh)⁻¹ ∘ X ∘ h`,
-as an isomorphism of Lie algebras from the smooth vector fields of `N` to those of `M`. Its inverse
-is the pullback along `h⁻¹` (`Diffeomorph.vectorFieldPullbackLieEquiv_symm`). -/
+/-- *Pullback of smooth vector fields along a diffeomorphism*,
+$`X \mapsto h^* X = (dh)^{-1} \circ X \circ h`, as an isomorphism of Lie algebras from the smooth
+vector fields of {lean}`N` to those of {lean}`M`. Its inverse is the pullback along $`h^{-1}`
+({forward}`Diffeomorph.vectorFieldPullbackLieEquiv_symm`).
+-/
 def vectorFieldPullbackLieEquiv (h : M ≃ₘ⟮I, J⟯ N) :
     (TauCeti.LieAlgebroid.tangent J N).Sections ≃ₗ⁅ℝ⁆
       (TauCeti.LieAlgebroid.tangent I M).Sections where
@@ -88,7 +94,7 @@ def vectorFieldPullbackLieEquiv (h : M ≃ₘ⟮I, J⟯ N) :
   right_inv X := (TauCeti.LieAlgebroid.tangent I M).sectionsEquiv.injective <|
     ContMDiffSection.ext fun x ↦ by simp [mpullback_mpullback_symm]
 
-/-- The pullback of a smooth vector field `X` along `h` is `h^* X`. -/
+/-- The pullback of a smooth vector field {lean}`X` along {lean}`h` is $`h^* X`. -/
 @[simp]
 theorem coe_sectionsEquiv_vectorFieldPullbackLieEquiv (h : M ≃ₘ⟮I, J⟯ N)
     (X : (TauCeti.LieAlgebroid.tangent J N).Sections) :
@@ -96,14 +102,14 @@ theorem coe_sectionsEquiv_vectorFieldPullbackLieEquiv (h : M ≃ₘ⟮I, J⟯ N)
       mpullback I J h ((TauCeti.LieAlgebroid.tangent J N).sectionsEquiv X) := by
   simp [vectorFieldPullbackLieEquiv]
 
-/-- The pullback of a smooth vector field `X` along `h` is `h^* X`, pointwise. -/
+/-- The pullback of a smooth vector field {lean}`X` along {lean}`h` is $`h^* X`, pointwise. -/
 theorem sectionsEquiv_vectorFieldPullbackLieEquiv_apply (h : M ≃ₘ⟮I, J⟯ N)
     (X : (TauCeti.LieAlgebroid.tangent J N).Sections) (x : M) :
     (TauCeti.LieAlgebroid.tangent I M).sectionsEquiv (h.vectorFieldPullbackLieEquiv X) x =
       mpullback I J h ((TauCeti.LieAlgebroid.tangent J N).sectionsEquiv X) x := by
   rw [coe_sectionsEquiv_vectorFieldPullbackLieEquiv]
 
-/-- The inverse of the pullback along `h` is the pullback along `h⁻¹`. -/
+/-- The inverse of the pullback along {lean}`h` is the pullback along $`h^{-1}`. -/
 @[simp]
 theorem vectorFieldPullbackLieEquiv_symm (h : M ≃ₘ⟮I, J⟯ N) :
     h.vectorFieldPullbackLieEquiv.symm = h.symm.vectorFieldPullbackLieEquiv :=
@@ -111,14 +117,14 @@ theorem vectorFieldPullbackLieEquiv_symm (h : M ≃ₘ⟮I, J⟯ N) :
     (TauCeti.LieAlgebroid.tangent I M).sectionsEquiv.injective <| ContMDiffSection.ext fun x ↦ by
       simp [mpullback_mpullback_symm]
 
-/-- Pulling a smooth vector field back along `h⁻¹` and then along `h` returns it. -/
+/-- Pulling a smooth vector field back along $`h^{-1}` and then along {lean}`h` returns it. -/
 @[simp]
 theorem vectorFieldPullbackLieEquiv_vectorFieldPullbackLieEquiv_symm (h : M ≃ₘ⟮I, J⟯ N)
     (X : (TauCeti.LieAlgebroid.tangent I M).Sections) :
     h.vectorFieldPullbackLieEquiv (h.symm.vectorFieldPullbackLieEquiv X) = X := by
   rw [← vectorFieldPullbackLieEquiv_symm, LieEquiv.apply_symm_apply]
 
-/-- Pulling a smooth vector field back along `h` and then along `h⁻¹` returns it. -/
+/-- Pulling a smooth vector field back along {lean}`h` and then along $`h^{-1}` returns it. -/
 @[simp]
 theorem vectorFieldPullbackLieEquiv_symm_vectorFieldPullbackLieEquiv (h : M ≃ₘ⟮I, J⟯ N)
     (X : (TauCeti.LieAlgebroid.tangent J N).Sections) :

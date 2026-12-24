@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.IntegralCurve.Basic
 import TauCeti.Geometry.Manifold.ContMDiff.Prod
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 
+set_option doc.verso true
+
 /-!
 # Smooth dependence of integral curves on their initial point
 
@@ -27,16 +29,16 @@ the maximal flow.
 
 ## Main result
 
-* `TauCeti.Manifold.exists_contMDiffAt_localFlow`: near an interior point, a smooth vector field
-  has a jointly smooth family of local integral curves through all nearby initial points,
-  satisfying the flow law. On a boundaryless manifold every point is interior
-  (`BoundarylessManifold.isInteriorPoint`).
+* {forward}`TauCeti.Manifold.exists_contMDiffAt_localFlow`: near an interior point, a smooth
+  vector field has a jointly smooth family of local integral curves through all nearby initial
+  points, satisfying the flow law. On a boundaryless manifold every point is interior
+  ({name}`BoundarylessManifold.isInteriorPoint`).
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, Chapter 9.
-* [Winston Yin, mathlib4#26394: *Existence of local flows on
-  manifolds*](https://github.com/leanprover-community/mathlib4/pull/26394), for the passage
+* J. M. Lee, _Introduction to Smooth Manifolds_, Chapter 9.
+* [Winston Yin, mathlib4#26394: _Existence of local flows on
+  manifolds_](https://github.com/leanprover-community/mathlib4/pull/26394), for the passage
   between a model-space flow and manifold integral curves.
 -/
 
@@ -51,12 +53,13 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-/-- **Smooth dependence of integral curves on their initial point.**
+/-- *Smooth dependence of integral curves on their initial point.*
 
-If a tangent vector field is smooth on a neighbourhood of an interior point `a`, then there is a
-family `Φ x t` which is jointly smooth at `(a, 0)`, starts at `x` for every `x` in a neighbourhood
-of `a`, and is an integral curve of the field on one common open time neighbourhood.  Its values
-outside that common domain provide only a total extension of the local flow.
+If a tangent vector field is smooth on a neighbourhood of an interior point {lean}`a`, then there is
+a family $`\Phi x t` which is jointly smooth at $`(a, 0)`, starts at $`x` for every $`x` in a
+neighbourhood of {lean}`a`, and is an integral curve of the field on one common open time
+neighbourhood. Its values outside that common domain provide only a total extension of the local
+flow.
 -/
 theorem exists_contMDiffAt_localFlow [FiniteDimensional ℝ E]
     [IsManifold I ∞ M] (v : (x : M) → TangentSpace I x) (a : M) {V : Set M}

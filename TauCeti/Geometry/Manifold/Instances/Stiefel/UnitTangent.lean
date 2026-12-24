@@ -10,53 +10,58 @@ public import TauCeti.Geometry.Manifold.Instances.Sphere.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.Sphere.Basic
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Topology.VectorBundle.DiscSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit tangent bundle of the round sphere
 
-Let `E` be a real inner product space of dimension `n + 1`. The unit sphere `Sⁿ` of `E` carries the
-round metric `TauCeti.sphereRoundMetric`, induced by its inclusion into `E`, and its unit tangent
-bundle is the set of tangent vectors of norm one in the tangent bundle
-`TangentBundle (𝓡 n) (sphere (0 : E) 1)`, with the topology of the tangent bundle.
+Let $`E` be a real inner product space of dimension $`n + 1`. The unit sphere $`S^n` of $`E` carries
+the round metric {name}`TauCeti.sphereRoundMetric`, induced by its inclusion into $`E`, and its unit
+tangent bundle is the set of tangent vectors of norm one in the tangent bundle
+$`T S^n`, with the topology of the tangent bundle.
 
-Sending a unit tangent vector `w` at `x` to the pair `(x, dι w)`, where `ι : Sⁿ → E` is the
-inclusion, identifies this unit tangent bundle with the Stiefel manifold `TauCeti.stiefel E 2` of
-orthonormal pairs of `E`: the differential of the inclusion is an isometry of the tangent space at
-`x` onto the plane `x^⊥` (`TauCeti.sphereTangentEquiv`). The map is continuous because the tangent
-map of the inclusion is, and its inverse is continuous because the unit tangent bundle is compact
-(`TauCeti.isCompact_setOf_norm_eq_bundle`), so it is a homeomorphism
-(`TauCeti.sphereUnitTangentHomeomorphStiefel`).
+Sending a unit tangent vector $`w` at $`x` to the pair $`(x, d\iota(w))`, where $`\iota : S^n \to E`
+is the inclusion, identifies this unit tangent bundle with the Stiefel manifold
+{name}`TauCeti.stiefel` $`E` $`2` of orthonormal pairs of $`E`: the differential of the inclusion is
+an isometry of the tangent space at $`x` onto the plane $`x^\perp`
+({name}`TauCeti.sphereTangentEquiv`). The map is continuous because the tangent map of the inclusion
+is, and its inverse is continuous because the unit tangent bundle is compact
+({name}`TauCeti.isCompact_setOf_norm_eq_bundle`), so it is a homeomorphism
+({forward}`TauCeti.sphereUnitTangentHomeomorphStiefel`).
 
-For the round two-sphere of `ℝ³`, composing with the oriented frame `(x, v, x ⨯₃ v)` of
-`TauCeti.stiefelTwoHomeomorphSpecialOrthogonalGroup` gives the homeomorphism
-`UT(S²) ≃ₜ SO(3)` (`TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`), sending a unit
-tangent vector `w` at `x` to the rotation with columns `x`, `dι w` and `x ⨯₃ dι w`.
+For the round two-sphere of $`\mathbb{R}^3`, composing with the oriented frame
+$`(x, v, x \times_3 v)` of {name}`TauCeti.stiefelTwoHomeomorphSpecialOrthogonalGroup` gives the
+homeomorphism $`\operatorname{UT}(S^2) \simeq_t \operatorname{SO}(3)`
+({forward}`TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`), sending a unit tangent
+vector $`w` at $`x` to the rotation with columns $`x`, $`d\iota(w)` and $`x \times_3 d\iota(w)`.
 
 ## Main definitions
 
-* `TauCeti.sphereUnitTangentHomeomorphStiefel`: the unit tangent bundle of the round sphere `Sⁿ`
-  is homeomorphic to the Stiefel manifold of orthonormal pairs of `E`.
-* `TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`: the unit tangent bundle of the
-  round sphere `S²` of `ℝ³` is homeomorphic to `SO(3)`.
+* {forward}`TauCeti.sphereUnitTangentHomeomorphStiefel`: the unit tangent bundle of the round sphere
+  $`S^n` is homeomorphic to the Stiefel manifold of orthonormal pairs of $`E`.
+* {forward}`TauCeti.sphereUnitTangentHomeomorphSpecialOrthogonalGroup`: the unit tangent bundle of
+  the round sphere $`S^2` of $`\mathbb{R}^3` is homeomorphic to $`\operatorname{SO}(3)`.
 
 ## Main results
 
-* `TauCeti.coe_sphereUnitTangentHomeomorphStiefel_apply`,
-  `TauCeti.proj_sphereUnitTangentHomeomorphStiefel_symm_apply` and
-  `TauCeti.mfderiv_sphereUnitTangentHomeomorphStiefel_symm_apply`: the homeomorphism and its
-  inverse in terms of the base point and the differential of the inclusion.
-* `TauCeti.coe_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_apply`: the rotation attached
-  to a unit tangent vector of `S²`.
-* `TauCeti.proj_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_symm_apply` and
-  `TauCeti.mfderiv_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_symm_apply`: the unit tangent
-  vector attached to a rotation lies over its first column and is sent to its second column by
-  the differential of the inclusion.
+* {forward}`TauCeti.coe_sphereUnitTangentHomeomorphStiefel_apply`,
+  {forward}`TauCeti.proj_sphereUnitTangentHomeomorphStiefel_symm_apply` and
+  {forward}`TauCeti.mfderiv_sphereUnitTangentHomeomorphStiefel_symm_apply`: the homeomorphism and
+  its inverse in terms of the base point and the differential of the inclusion.
+* {forward}`TauCeti.coe_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_apply`: the rotation
+  attached to a unit tangent vector of $`S^2`.
+* {forward}`TauCeti.proj_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_symm_apply` and
+  {forward}`TauCeti.mfderiv_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_symm_apply`: the unit
+  tangent vector attached to a rotation lies over its first column and is sent to its second column
+  by the differential of the inclusion.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, 2nd ed., Springer GTM 176 (2018), Chapter 2
+* J. M. Lee, _Introduction to Riemannian Manifolds_, 2nd ed., Springer GTM 176 (2018), Chapter 2
   (the round metric as an induced metric).
-* J. W. Milnor, J. D. Stasheff, *Characteristic Classes*, Annals of Mathematics Studies 76,
+* J. W. Milnor, J. D. Stasheff, _Characteristic Classes_, Annals of Mathematics Studies 76,
   Princeton University Press, 1974, Chapter 5 (Stiefel manifolds).
 -/
 
@@ -72,7 +77,7 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {n : ℕ}
   [Fact (finrank ℝ E = n + 1)]
 
-/-- A unit tangent vector `w` at `x` gives the orthonormal pair `(x, dι w)`. -/
+/-- A unit tangent vector $`w` at $`x` gives the orthonormal pair $`(x, d\iota(w))`. -/
 private theorem frame_mem_stiefel
     (p : {p : TangentBundle (𝓡 n) (sphere (0 : E) 1) | ‖p.snd‖ = 1}) :
     ![(p.val.proj : E), mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) p.val.proj p.val.snd] ∈ stiefel
@@ -97,7 +102,7 @@ private def tangentOfStiefel (v : stiefel E 2) :
       rw [LinearIsometryEquiv.norm_map]
       exact (mem_stiefel_two_iff.1 v.property).2.1⟩
 
-/-- The frame `(x, dι w)` of a unit tangent vector `w` at `x`. -/
+/-- The frame $`(x, d\iota(w))` of a unit tangent vector $`w` at $`x`. -/
 private def frame (p : {p : TangentBundle (𝓡 n) (sphere (0 : E) 1) | ‖p.snd‖ = 1}) : stiefel E 2 :=
   ⟨_, frame_mem_stiefel p⟩
 
@@ -124,7 +129,7 @@ private theorem frame_tangentOfStiefel (v : stiefel E 2) :
 
 variable (E n) in
 /-- The bijection between the unit tangent bundle of the round sphere and the Stiefel manifold of
-orthonormal pairs, `w ↦ (x, dι w)` for a unit tangent vector `w` at `x`. -/
+orthonormal pairs, $`w \mapsto (x, d\iota(w))` for a unit tangent vector $`w` at $`x`. -/
 private def sphereUnitTangentEquivStiefel :
     {p : TangentBundle (𝓡 n) (sphere (0 : E) 1) | ‖p.snd‖ = 1} ≃ stiefel E 2 where
   toFun := frame
@@ -132,8 +137,8 @@ private def sphereUnitTangentEquivStiefel :
   left_inv p := frame_injective (frame_tangentOfStiefel (frame p))
   right_inv := frame_tangentOfStiefel
 
-/-- The map `w ↦ (x, dι w)` is continuous on the tangent bundle of the sphere: it is read off the
-tangent map of the inclusion. -/
+/-- The map $`w \mapsto (x, d\iota(w))` is continuous on the tangent bundle of the sphere: it is
+read off the tangent map of the inclusion. -/
 private theorem continuous_frame :
     Continuous fun p : TangentBundle (𝓡 n) (sphere (0 : E) 1) ↦
       ![(p.proj : E), mvfderiv (𝓡 n) ((↑) : sphere (0 : E) 1 → E) p.proj p.snd] := by
@@ -150,9 +155,10 @@ private theorem continuous_frame :
       (((mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply _ p.proj p.snd).trans
         (NormedSpace.fromTangentSpace_apply _ _)).trans tangentMap_snd.symm).symm
 
-/-- **The unit tangent bundle of the round sphere is the Stiefel manifold of orthonormal pairs.**
-A unit tangent vector `w` of the round sphere `Sⁿ` of `E` at `x` goes to the orthonormal pair
-`(x, dι w)` of `E`, where `ι` is the inclusion of the sphere into `E`. -/
+/-- *The unit tangent bundle of the round sphere is the Stiefel manifold of orthonormal pairs.* A
+unit tangent vector $`w` of the round sphere $`S^n` of {lean}`E` at $`x` goes to the orthonormal
+pair $`(x, d\iota(w))` of {lean}`E`, where $`\iota` is the inclusion of the sphere into {lean}`E`.
+-/
 def sphereUnitTangentHomeomorphStiefel :
     {p : TangentBundle (𝓡 n) (sphere (0 : E) 1) | ‖p.snd‖ = 1} ≃ₜ stiefel E 2 :=
   have : FiniteDimensional ℝ E := .of_fact_finrank_eq_succ n
@@ -162,7 +168,7 @@ def sphereUnitTangentHomeomorphStiefel :
   Continuous.homeoOfEquivCompactToT2 (f := sphereUnitTangentEquivStiefel E n)
     ((continuous_frame.comp continuous_subtypeVal).subtype_mk _)
 
-/-- The unit tangent vector `w` at `x` goes to the pair `(x, dι w)`. -/
+/-- The unit tangent vector $`w` at $`x` goes to the pair $`(x, d\iota(w))`. -/
 @[simp]
 theorem coe_sphereUnitTangentHomeomorphStiefel_apply
     (p : {p : TangentBundle (𝓡 n) (sphere (0 : E) 1) | ‖p.snd‖ = 1}) :
@@ -190,16 +196,17 @@ theorem mfderiv_sphereUnitTangentHomeomorphStiefel_symm_apply (v : stiefel E 2) 
 
 attribute [local instance] finrank_euclideanSpace_fin_succ_fact
 
-/-- **The unit tangent bundle of the round two-sphere is `SO(3)`.** A unit tangent vector `w` at a
-point `x` of the round sphere `S²` of `ℝ³` goes to the rotation whose columns are the oriented
-orthonormal frame `(x, dι w, x ⨯₃ dι w)`, where `ι` is the inclusion of the sphere into `ℝ³`. -/
+/-- *The unit tangent bundle of the round two-sphere is $`\operatorname{SO}(3)`.* A unit tangent
+vector $`w` at a point $`x` of the round sphere $`S^2` of $`\mathbb{R}^3` goes to the rotation whose
+columns are the oriented orthonormal frame $`(x, d\iota(w), x \times_3 d\iota(w))`, where $`\iota`
+is the inclusion of the sphere into $`\mathbb{R}^3`. -/
 def sphereUnitTangentHomeomorphSpecialOrthogonalGroup :
     {p : TangentBundle (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) | ‖p.snd‖ = 1} ≃ₜ
       specialOrthogonalGroup (Fin 3) ℝ :=
   sphereUnitTangentHomeomorphStiefel.trans stiefelTwoHomeomorphSpecialOrthogonalGroup
 
-/-- The rotation attached to the unit tangent vector `w` at `x` has columns `x`, `dι w` and
-`x ⨯₃ dι w`. -/
+/-- The rotation attached to the unit tangent vector $`w` at $`x` has columns $`x`, $`d\iota(w)` and
+$`x \times_3 d\iota(w)`. -/
 @[simp]
 theorem coe_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_apply
     (p : {p : TangentBundle (𝓡 2) (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) | ‖p.snd‖ = 1}) :
@@ -210,7 +217,8 @@ theorem coe_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_apply
           p.val.snd)) :=
   by simp [sphereUnitTangentHomeomorphSpecialOrthogonalGroup]
 
-/-- The unit tangent vector attached to a rotation `A` lies over the first column of `A`. -/
+/-- The unit tangent vector attached to a rotation {lean}`A` lies over the first column of
+{lean}`A`. -/
 @[simp]
 theorem proj_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_symm_apply
     (A : specialOrthogonalGroup (Fin 3) ℝ) :
@@ -222,8 +230,8 @@ theorem proj_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_symm_apply
   simp only [coe_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_apply, ofFrame_col_zero] at h
   rw [← h, toLp_ofLp]
 
-/-- The unit tangent vector attached to a rotation `A` is sent to the second column of `A` by the
-differential of the inclusion. -/
+/-- The unit tangent vector attached to a rotation {lean}`A` is sent to the second column of
+{lean}`A` by the differential of the inclusion. -/
 @[simp]
 theorem mfderiv_sphereUnitTangentHomeomorphSpecialOrthogonalGroup_symm_apply
     (A : specialOrthogonalGroup (Fin 3) ℝ) :

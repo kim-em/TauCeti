@@ -14,66 +14,80 @@ public import TauCeti.Topology.Covering.Pi
 public import TauCeti.Geometry.Manifold.MFDeriv.Pi
 public import TauCeti.Topology.Algebra.Module.Matrix
 import TauCeti.Topology.Instances.AddCircle.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral linear automorphisms of a torus
 
-Let `p > 0` and let `Tⁿ = ι → AddCircle p` be the torus with all periods equal to `p`, a smooth
-manifold modelled on `ModelWithCorners.pi fun _ ↦ 𝓘(ℝ)` whose tangent space at every point is
-`ι → ℝ`. An invertible integer matrix `A ∈ GL(ι, ℤ)` acts on `Tⁿ` by
+Let $`p > 0` and let $`T^n = \iota \to \operatorname{AddCircle}(p)` be the torus with all periods
+equal to $`p`, a smooth manifold modelled on the product {name}`ModelWithCorners.pi` of copies
+of {lean}`modelWithCornersSelf ℝ ℝ`, whose tangent space at every point is $`\iota \to \mathbb{R}`.
+An invertible integer matrix
+$`A \in \operatorname{GL}(\iota, \mathbb{Z})` acts on $`T^n` by
 
-`(A • x) i = ∑ j, A i j • x j`
+$`(A \cdot x)(i) = \sum_j A(i, j) \cdot x(j)`
 
-(`AddCircle.generalLinearGroup_smul_apply`), each `A i j • x j` being integer multiplication in the
-circle: it is the map `Matrix.smulVecHom A (AddCircle p)` induced by the integer matrix `A`
-(`AddCircle.generalLinearGroup_smul_eq_smulVecHom`). This is an action of the group `GL(ι, ℤ)` by
-additive maps (`AddCircle.instDistribMulActionGeneralLinearGroup`), and each `A` acts by smooth
-maps (`AddCircle.instContMDiffConstSMulGeneralLinearGroup`). So `x ↦ A • x` is a diffeomorphism of
-the torus, with inverse `x ↦ A⁻¹ • x` (`Diffeomorph.constSmul`), and the cotangent bundle `T*Tⁿ`
-inherits the cotangent-lifted action (`TauCeti.CotangentBundle.instMulAction`).
+({forward}`AddCircle.generalLinearGroup_smul_apply`), each $`A i j \cdot x j` being integer
+multiplication in the circle: it is the map {name}`Matrix.smulVecHom` applied to $`A` and
+$`\operatorname{AddCircle}(p)` induced by the integer matrix $`A`
+({forward}`AddCircle.generalLinearGroup_smul_eq_smulVecHom`). This is an action of the group
+$`\operatorname{GL}(\iota, \mathbb{Z})` by additive maps
+({forward}`AddCircle.instDistribMulActionGeneralLinearGroup`), and each $`A` acts by smooth maps
+({forward}`AddCircle.instContMDiffConstSMulGeneralLinearGroup`). So $`x \mapsto A \cdot x` is a
+diffeomorphism of the torus, with inverse $`x \mapsto A^{-1} \cdot x`
+({name}`Diffeomorph.constSmul`), and the cotangent bundle $`T\cdot T^n` inherits the
+cotangent-lifted action
+({name (scope := "TauCeti.Geometry.Manifold.Diffeomorph.Cotangent")}`TauCeti.CotangentBundle.instMulAction`).
 
-The covering map `(ι → ℝ) → Tⁿ`, `t ↦ ([t i])ᵢ`, is a covering map
-(`AddCircle.isCoveringMap_coe_pi`). For a torus `∀ i, AddCircle (p i)` with arbitrary positive
-periods, the covering map `t ↦ ([t i])ᵢ` is a smooth local diffeomorphism
-(`AddCircle.isLocalDiffeomorph_coe_pi`) and has derivative the identity of `ι → ℝ` at every point
-(`AddCircle.hasMFDerivAt_coe_pi`). The covering map of `Tⁿ` also
-intertwines the action of `A` on the torus with multiplication of real vectors by the matrix `A`
-(`AddCircle.generalLinearGroup_smul_coe_pi`).
-Hence the derivative of `x ↦ A • x` at every point is the matrix `A`, acting on `ι → ℝ`
-(`AddCircle.mfderiv_generalLinearGroup_smul_apply`). Choosing a basis of the period lattice of a
-torus is choosing such an `A`: these maps are the changes of angle coordinates of action–angle
+The covering map $`(\iota \to \mathbb{R}) \to T^n`, $`t \mapsto ([t i])_i`, is a covering map
+({forward}`AddCircle.isCoveringMap_coe_pi`). For a torus $`\prod_i \operatorname{AddCircle}(p(i))`
+with arbitrary positive periods, the covering map $`t \mapsto ([t i])_i` is a smooth local
+diffeomorphism ({forward}`AddCircle.isLocalDiffeomorph_coe_pi`) and has derivative the identity of
+$`\iota \to \mathbb{R}` at every point ({forward}`AddCircle.hasMFDerivAt_coe_pi`). The covering map
+of $`T^n` also intertwines the action of $`A` on the torus with multiplication of real vectors by
+the matrix $`A` ({forward}`AddCircle.generalLinearGroup_smul_coe_pi`). Hence the derivative of
+$`x \mapsto A \cdot x` at every point is the matrix $`A`, acting on $`\iota \to \mathbb{R}`
+({forward}`AddCircle.mfderiv_generalLinearGroup_smul_apply`). Choosing a basis of the period lattice
+of a torus is choosing such an $`A`: these maps are the changes of angle coordinates of action–angle
 charts.
 
-For a torus `∀ i, AddCircle (p i)` with arbitrary positive periods, every translation
-`x ↦ x + a` likewise has derivative the identity of `ι → ℝ` (`AddCircle.mfderiv_pi_add_right`),
-and the linear translation orbit `s ↦ x + [s v]` has velocity `v`
-(`AddCircle.hasMFDerivAt_pi_add_coe_mul`).
+For a torus $`\prod_i \operatorname{AddCircle}(p(i))` with arbitrary positive periods, every
+translation $`x \mapsto x + a` likewise has derivative the identity of $`\iota \to \mathbb{R}`
+({forward}`AddCircle.mfderiv_pi_add_right`), and the linear translation orbit $`s \mapsto x + [s v]`
+has velocity $`v` ({forward}`AddCircle.hasMFDerivAt_pi_add_coe_mul`).
 
 ## Main results
 
-* `AddCircle.instDistribMulActionGeneralLinearGroup`: the action of `GL(ι, ℤ)` on
-  `ι → AddCircle p` by additive maps.
-* `AddCircle.instContinuousConstSMulGeneralLinearGroup`,
-  `AddCircle.instContMDiffConstSMulGeneralLinearGroup`: it acts by continuous and by smooth maps.
-* `AddCircle.continuousMap_eq_smulVecHom`: a continuous map acting by `y ↦ A • y` is
-  `Matrix.smulVecHom A (AddCircle p)`.
-* `AddCircle.contMDiff_coe_pi`: the covering map `(ι → ℝ) → ∀ i, AddCircle (p i)` is smooth.
-* `AddCircle.hasMFDerivAt_coe_pi`, `AddCircle.mfderiv_coe_pi`: the covering map
-  `(ι → ℝ) → ∀ i, AddCircle (p i)` has derivative the identity.
-* `AddCircle.isCoveringMap_coe_pi`, `AddCircle.isLocalDiffeomorph_coe_pi`: it is a covering map
-  and a local diffeomorphism.
-* `AddCircle.coe_extChartAt_pi_apply`: the extended charts of `Tⁿ` are local inverses of the
-  covering map.
-* `AddCircle.hasMFDerivAt_pi_add_right`, `AddCircle.mfderiv_pi_add_right`: translations of a torus
-  `∀ i, AddCircle (p i)` have derivative the identity.
-* `AddCircle.hasMFDerivAt_pi_add_coe_mul`: the translation orbit `s ↦ x + [s v]` has velocity `v`.
-* `AddCircle.hasMFDerivAt_generalLinearGroup_smul`,
-  `AddCircle.mfderiv_generalLinearGroup_smul_apply`: the derivative of `x ↦ A • x` is the matrix
-  `A`.
+* {forward}`AddCircle.instDistribMulActionGeneralLinearGroup`: the action of
+  $`\operatorname{GL}(\iota, \mathbb{Z})` on $`\iota \to \operatorname{AddCircle}(p)` by additive
+  maps.
+* {forward}`AddCircle.instContinuousConstSMulGeneralLinearGroup`,
+  {forward}`AddCircle.instContMDiffConstSMulGeneralLinearGroup`: it acts by continuous and by smooth
+  maps.
+* {forward}`AddCircle.continuousMap_eq_smulVecHom`: a continuous map acting by
+  $`y \mapsto A \cdot y` is {name}`Matrix.smulVecHom` applied to $`A` and
+  $`\operatorname{AddCircle}(p)`.
+* {forward}`AddCircle.contMDiff_coe_pi`: the covering map
+  $`(\iota \to \mathbb{R}) \to \prod_i \operatorname{AddCircle}(p(i))` is smooth.
+* {forward}`AddCircle.hasMFDerivAt_coe_pi`, {forward}`AddCircle.mfderiv_coe_pi`: the covering map
+  $`(\iota \to \mathbb{R}) \to \prod_i \operatorname{AddCircle}(p(i))` has derivative the identity.
+* {forward}`AddCircle.isCoveringMap_coe_pi`, {forward}`AddCircle.isLocalDiffeomorph_coe_pi`: it is a
+  covering map and a local diffeomorphism.
+* {forward}`AddCircle.coe_extChartAt_pi_apply`: the extended charts of $`T^n` are local inverses of
+  the covering map.
+* {forward}`AddCircle.hasMFDerivAt_pi_add_right`, {forward}`AddCircle.mfderiv_pi_add_right`:
+  translations of a torus $`\prod_i \operatorname{AddCircle}(p(i))` have derivative the identity.
+* {forward}`AddCircle.hasMFDerivAt_pi_add_coe_mul`: the translation orbit $`s \mapsto x + [s v]` has
+  velocity $`v`.
+* {forward}`AddCircle.hasMFDerivAt_generalLinearGroup_smul`,
+  {forward}`AddCircle.mfderiv_generalLinearGroup_smul_apply`: the derivative of
+  $`x \mapsto A \cdot x` is the matrix $`A`.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Graduate Texts in
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Graduate Texts in
   Mathematics 60, Springer, 1989, Section 50 (changes of the basis of the period lattice).
 -/
 
@@ -94,8 +108,9 @@ section Periods
 
 variable (p : ι → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- The covering map `(ι → ℝ) → (∀ i, AddCircle (p i))`, `t ↦ ([t i])ᵢ`, has derivative the
-identity of `ι → ℝ`, the tangent spaces of the torus being read in its product charts. -/
+/-- The covering map {lean}`(ι → ℝ) → (∀ i, AddCircle (p i))`, $`t \mapsto ([t i])_i`, has
+derivative the identity of $`\iota \to \mathbb{R}`, the tangent spaces of the torus being read in
+its product charts. -/
 theorem hasMFDerivAt_coe_pi (t : ι → ℝ) :
     HasMFDerivAt 𝓘(ℝ, ι → ℝ) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (fun t : ι → ℝ ↦ fun i ↦ (t i : AddCircle (p i))) t (ContinuousLinearMap.id ℝ (ι → ℝ)) :=
@@ -107,23 +122,23 @@ theorem hasMFDerivAt_coe_pi (t : ι → ℝ) :
     ext v i
     rfl
 
-/-- The covering map `(ι → ℝ) → (∀ i, AddCircle (p i))`, `t ↦ ([t i])ᵢ`, has derivative the
-identity of `ι → ℝ`. -/
+/-- The covering map {lean}`(ι → ℝ) → (∀ i, AddCircle (p i))`, $`t \mapsto ([t i])_i`, has
+derivative the identity of $`\iota \to \mathbb{R}`. -/
 @[simp]
 theorem mfderiv_coe_pi (t : ι → ℝ) :
     mfderiv 𝓘(ℝ, ι → ℝ) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (fun t : ι → ℝ ↦ fun i ↦ (t i : AddCircle (p i))) t = ContinuousLinearMap.id ℝ (ι → ℝ) :=
   (hasMFDerivAt_coe_pi p t).mfderiv
 
-/-- The covering map `(ι → ℝ) → (∀ i, AddCircle (p i))`, `t ↦ ([t i])ᵢ`, is smooth. -/
+/-- The covering map {lean}`(ι → ℝ) → (∀ i, AddCircle (p i))`, $`t \mapsto ([t i])_i`, is smooth. -/
 theorem contMDiff_coe_pi (n : ℕ∞ω) :
     ContMDiff 𝓘(ℝ, ι → ℝ) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n
       (fun t : ι → ℝ ↦ fun i ↦ (t i : AddCircle (p i))) :=
   contMDiff_pi_iff.2 fun i ↦ (contMDiff_coe (p i) n).comp
     (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : ι ↦ ℝ) i).contMDiff
 
-/-- The covering map `(ι → ℝ) → (∀ i, AddCircle (p i))`, `t ↦ ([t i])ᵢ`, is a `C^n` local
-diffeomorphism, its derivative being the identity at every point. -/
+/-- The covering map {lean}`(ι → ℝ) → (∀ i, AddCircle (p i))`, $`t \mapsto ([t i])_i`, is a $`C^n`
+local diffeomorphism, its derivative being the identity at every point. -/
 theorem isLocalDiffeomorph_coe_pi (n : ℕ∞ω) :
     IsLocalDiffeomorph 𝓘(ℝ, ι → ℝ) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n
       (fun t : ι → ℝ ↦ fun i ↦ (t i : AddCircle (p i))) :=
@@ -138,8 +153,9 @@ section Cover
 
 variable [Fact (0 < p)]
 
-/-- The extended charts of the torus `ι → AddCircle p` are local lifts to `ℝ^ι`: an extended chart
-sends each point of its source to angles representing it. -/
+/-- The extended charts of the torus {lean}`ι → AddCircle p` are local lifts to
+$`\mathbb{R}^{\iota}`: an extended chart sends each point of its source to angles representing it.
+-/
 theorem coe_extChartAt_pi_apply (x : ι → AddCircle p) {y : ι → AddCircle p}
     (hy : y ∈ (extChartAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x).source) :
     (fun j ↦ (extChartAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) x y j : AddCircle p)) = y := by
@@ -152,7 +168,8 @@ theorem coe_extChartAt_pi_apply (x : ι → AddCircle p) {y : ι → AddCircle p
 end Cover
 
 omit [Fintype ι] in
-/-- The covering map `(ι → ℝ) → (ι → AddCircle p)`, `t ↦ ([t i])ᵢ`, is a covering map. -/
+/-- The covering map {lean}`(ι → ℝ) → (ι → AddCircle p)`, $`t \mapsto ([t i])_i`, is a covering map.
+-/
 theorem isCoveringMap_coe_pi [Finite ι] :
     IsCoveringMap fun t : ι → ℝ ↦ fun i ↦ (t i : AddCircle p) :=
   IsCoveringMap.piMap fun _ ↦ isCoveringMap_coe p
@@ -163,8 +180,9 @@ section Translation
 
 variable {p : ι → ℝ} [∀ i, Fact (0 < p i)]
 
-/-- Every translation `x ↦ x + a` of the torus `∀ i, AddCircle (p i)` has derivative the identity
-of `ι → ℝ`, the tangent spaces of the torus being read in its product charts. -/
+/-- Every translation $`x \mapsto x + a` of the torus {lean}`∀ i, AddCircle (p i)` has derivative
+the identity of $`\iota \to \mathbb{R}`, the tangent spaces of the torus being read in its product
+charts. -/
 theorem hasMFDerivAt_pi_add_right (a x : ∀ i, AddCircle (p i)) :
     HasMFDerivAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (· + a) x (ContinuousLinearMap.id ℝ (ι → ℝ)) := by
@@ -179,16 +197,16 @@ theorem hasMFDerivAt_pi_add_right (a x : ∀ i, AddCircle (p i)) :
     exact ContinuousLinearMap.id_comp _
   exact (TauCeti.hasMFDerivAt_pi h).congr_mfderiv ContinuousLinearMap.pi_proj
 
-/-- Every translation `x ↦ x + a` of the torus `∀ i, AddCircle (p i)` has derivative the identity
-of `ι → ℝ`. -/
+/-- Every translation $`x \mapsto x + a` of the torus {lean}`∀ i, AddCircle (p i)` has derivative
+the identity of $`\iota \to \mathbb{R}`. -/
 @[simp]
 theorem mfderiv_pi_add_right (a x : ∀ i, AddCircle (p i)) :
     mfderiv (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (· + a) x = ContinuousLinearMap.id ℝ (ι → ℝ) :=
   (hasMFDerivAt_pi_add_right a x).mfderiv
 
-/-- Through a point `x` of the torus `∀ i, AddCircle (p i)`, the linear translation orbit
-`s ↦ x + [s v]` has velocity `v` at every time. -/
+/-- Through a point {lean}`x` of the torus {lean}`∀ i, AddCircle (p i)`, the linear translation
+orbit $`s \mapsto x + [s v]` has velocity {lean}`v` at every time. -/
 theorem hasMFDerivAt_pi_add_coe_mul (v : ι → ℝ) (x : ∀ i, AddCircle (p i)) (s : ℝ) :
     HasMFDerivAt 𝓘(ℝ) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (fun s : ℝ ↦ x + fun i ↦ ((s * v i : ℝ) : AddCircle (p i))) s
@@ -205,22 +223,23 @@ theorem hasMFDerivAt_pi_add_coe_mul (v : ι → ℝ) (x : ∀ i, AddCircle (p i)
 
 end Translation
 
-/-! ### The action of `GL(ι, ℤ)` -/
+/-! ### The action of $`\operatorname{GL}(\iota, \mathbb{Z})` -/
 
 variable [DecidableEq ι]
 
-/-- An integer matrix `A` acts on the torus `ι → AddCircle p` by `(A • x) i = ∑ j, A i j • x j`. -/
+/-- An integer matrix $`A` acts on the torus {lean}`ι → AddCircle p` by
+$`(A \cdot x)(i) = \sum_j A(i, j) \cdot x(j)`. -/
 instance instSMulGeneralLinearGroup : SMul (GL ι ℤ) (ι → AddCircle p) where
   smul A x i := ∑ j, (A : Matrix ι ι ℤ) i j • x j
 
-/-- The `i`-th coordinate of `A • x` is `∑ j, A i j • x j`. -/
+/-- The {lean}`i`-th coordinate of $`A \cdot x` is {lean}`∑ j, A i j • x j`. -/
 @[simp]
 theorem generalLinearGroup_smul_apply (A : GL ι ℤ) (x : ι → AddCircle p) (i : ι) :
     (A • x) i = ∑ j, (A : Matrix ι ι ℤ) i j • x j :=
   (rfl)
 
-/-- The invertible integer matrices act on the torus `ι → AddCircle p` by additive maps, by matrix
-multiplication of the coordinates. -/
+/-- The invertible integer matrices act on the torus {lean}`ι → AddCircle p` by additive maps, by
+matrix multiplication of the coordinates. -/
 instance instDistribMulActionGeneralLinearGroup : DistribMulAction (GL ι ℤ) (ι → AddCircle p) where
   one_smul x := funext fun i ↦ by
     simp [generalLinearGroup_smul_apply, Matrix.one_apply, ite_smul]
@@ -230,29 +249,31 @@ instance instDistribMulActionGeneralLinearGroup : DistribMulAction (GL ι ℤ) (
   smul_add A x y := funext fun i ↦ by
     simp only [generalLinearGroup_smul_apply, Pi.add_apply, smul_add, Finset.sum_add_distrib]
 
-/-- The action of an invertible integer matrix `A` on the torus is the map
-`Matrix.smulVecHom A (AddCircle p)` induced by the matrix `A`. -/
+/-- The action of an invertible integer matrix {lean}`A` on the torus is the map
+{name}`Matrix.smulVecHom` applied to $`A` and $`\operatorname{AddCircle}(p)` induced by the matrix
+{lean}`A`. -/
 theorem generalLinearGroup_smul_eq_smulVecHom (A : GL ι ℤ) (x : ι → AddCircle p) :
     A • x = (A : Matrix ι ι ℤ).smulVecHom (AddCircle p) x :=
   funext fun i ↦ by rw [generalLinearGroup_smul_apply, smulVecHom_apply]
 
 variable {p} in
-/-- A continuous map of the torus acting by `y ↦ A • y`, such as a diffeomorphism of the torus, is
-the map `Matrix.smulVecHom A (AddCircle p)` induced by the integer matrix `A`. -/
+/-- A continuous map of the torus acting by $`y \mapsto A \cdot y`, such as a diffeomorphism of the
+torus, is the map {name}`Matrix.smulVecHom` applied to $`A` and $`\operatorname{AddCircle}(p)`
+induced by the integer matrix {lean}`A`. -/
 theorem continuousMap_eq_smulVecHom {A : GL ι ℤ} {f : C(ι → AddCircle p, ι → AddCircle p)}
     (hf : ⇑f = fun y ↦ A • y) :
     f = (ContinuousMap.ofClass ((A : Matrix ι ι ℤ).smulVecHom (AddCircle p))) :=
   ContinuousMap.ext fun y ↦ (congrFun hf y).trans (generalLinearGroup_smul_eq_smulVecHom p A y)
 
-/-- Invertible integer matrices act on the torus `ι → AddCircle p` by continuous maps, the maps
-`Matrix.smulVecHom A (AddCircle p)`. -/
+/-- Invertible integer matrices act on the torus {lean}`ι → AddCircle p` by continuous maps, the
+maps {name}`Matrix.smulVecHom` applied to $`A` and $`\operatorname{AddCircle}(p)`. -/
 instance instContinuousConstSMulGeneralLinearGroup :
     ContinuousConstSMul (GL ι ℤ) (ι → AddCircle p) where
   continuous_const_smul A := ((A : Matrix ι ι ℤ).smulVecHom (AddCircle p)).continuous.congr
     fun x ↦ (generalLinearGroup_smul_eq_smulVecHom p A x).symm
 
-/-- The covering map `(ι → ℝ) → (ι → AddCircle p)` intertwines the action of an integer matrix `A`
-on the torus with the multiplication of real vectors by `A`. -/
+/-- The covering map {lean}`(ι → ℝ) → (ι → AddCircle p)` intertwines the action of an integer matrix
+{lean}`A` on the torus with the multiplication of real vectors by {lean}`A`. -/
 theorem generalLinearGroup_smul_coe_pi (A : GL ι ℤ) (t : ι → ℝ) :
     A • (fun i ↦ (t i : AddCircle p)) =
       fun i ↦ (((A : Matrix ι ι ℤ).map ((↑) : ℤ → ℝ) *ᵥ t) i : AddCircle p) := by
@@ -262,15 +283,16 @@ theorem generalLinearGroup_smul_coe_pi (A : GL ι ℤ) (t : ι → ℝ) :
 
 variable [Fact (0 < p)]
 
-/-- Integer matrices act on the torus `ι → AddCircle p` by smooth maps. -/
+/-- Integer matrices act on the torus {lean}`ι → AddCircle p` by smooth maps. -/
 instance instContMDiffConstSMulGeneralLinearGroup {n : ℕ∞ω} :
     ContMDiffConstSMul (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) n (GL ι ℤ) (ι → AddCircle p) where
   contMDiff_const_smul A := contMDiff_pi_iff.2 fun i ↦ by
     simp only [generalLinearGroup_smul_apply]
     exact ContMDiff.sum fun j _ ↦ (TauCeti.contMDiff_zsmul (I := 𝓘(ℝ)) _).comp contMDiff_apply
 
-/-- The derivative of the action of an integer matrix `A` on the torus `ι → AddCircle p` is, at
-every point, multiplication of tangent vectors `v : ι → ℝ` by the matrix `A`. -/
+/-- The derivative of the action of an integer matrix {lean}`A` on the torus {lean}`ι → AddCircle p`
+is, at every point, multiplication of tangent vectors $`v : \iota \to \mathbb{R}` by the matrix
+{lean}`A`. -/
 theorem hasMFDerivAt_generalLinearGroup_smul (A : GL ι ℤ) (x : ι → AddCircle p) :
     HasMFDerivAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (fun y ↦ A • y) x
@@ -299,8 +321,8 @@ theorem hasMFDerivAt_generalLinearGroup_smul (A : GL ι ℤ) (x : ι → AddCirc
     exact (ContinuousLinearMap.comp_id _).symm
   exact hd.hasMFDerivAt.congr_mfderiv h'
 
-/-- The derivative of the action of an integer matrix `A` on the torus sends a tangent vector
-`v : ι → ℝ` to `A *ᵥ v`. -/
+/-- The derivative of the action of an integer matrix {lean}`A` on the torus sends a tangent vector
+$`v : \iota \to \mathbb{R}` to {lean}`(A : Matrix ι ι ℤ).map (Int.cast : ℤ → ℝ) *ᵥ v`. -/
 @[simp]
 theorem mfderiv_generalLinearGroup_smul_apply (A : GL ι ℤ) (x : ι → AddCircle p) (v : ι → ℝ) :
     mfderiv (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))

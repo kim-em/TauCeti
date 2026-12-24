@@ -11,53 +11,60 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.Po
 public import TauCeti.Geometry.Manifold.Instances.Grassmannian
 public import TauCeti.Geometry.Manifold.IsManifold.Pi
 import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Projectivization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pointed line incidence correspondence is a complex submanifold
 
-For a finite type of labels `L`, the pointed line incidence correspondence
-`TauCeti.ComplexProjectiveSpace.pointedLineIncidence n L` of `CPⁿ⁺¹` consists of the pairs `(W, x)`
-of a plane `W` of `ℂⁿ⁺²` and a family of points `x l` of its line `ℙ(W)`. This file proves that it
-is a complex analytic submanifold of `Gr(2, n + 2) × (CPⁿ⁺¹)ᴸ` of complex dimension `2 n + |L|`
-(`TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`): the Grassmannian
-has dimension `2 n`, and each point moves on a line, a copy of `CP¹`. It is compact
-(`TauCeti.ComplexProjectiveSpace.isCompact_pointedLineIncidence`), and
-`TauCeti.IsMAnalyticSubmanifold.exists_isManifold` makes it a compact complex manifold whose
-inclusion into `Gr(2, n + 2) × (CPⁿ⁺¹)ᴸ` is analytic.
+For a finite type of labels $`L`, the pointed line incidence correspondence
+{forward_lean}`TauCeti.ComplexProjectiveSpace.pointedLineIncidence n L` of $`\mathbb{CP}^{n+1}`
+consists of the pairs $`(W, x)` of a plane $`W` of $`\mathbb{C}^{n+2}` and a family of points
+$`x(l)` of its line $`\mathbb{P}(W)`. This file proves that it is a complex analytic submanifold of
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^L` of complex dimension $`2 n + |L|`
+({forward}`TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`): the
+Grassmannian has dimension $`2 n`, and each point moves on a line, a copy of $`\mathbb{CP}^1`. It is
+compact ({name}`TauCeti.ComplexProjectiveSpace.isCompact_pointedLineIncidence`), and
+{name (scope := "TauCeti.Geometry.Manifold.AnalyticSubmanifold.Transport")}`TauCeti.IsMAnalyticSubmanifold.exists_isManifold`
+makes it a compact complex manifold whose inclusion into
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^L` is analytic.
 
-For three labels, every three-pointed genus-zero stable map in the line class of `CPⁿ⁺¹` gives a
-point of the incidence correspondence, and the three-pointed lines form a dense open subset of it
-(`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.PointedIncidence`). Its dimension
-`2 n + 3` is the dimension `(n + 1) + (n + 1) + 1 + 3 - 3` of the space of three-pointed genus-zero
-stable maps of degree one to `CPⁿ⁺¹`.
+For three labels, every three-pointed genus-zero stable map in the line class of
+$`\mathbb{CP}^{n+1}` gives a point of the incidence correspondence, and the three-pointed lines form
+a dense open subset of it
+({module}`TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Line.PointedIncidence`). Its
+dimension $`2 n + 3` is the dimension $`(n + 1) + (n + 1) + 1 + 3 - 3` of the space of three-pointed
+genus-zero stable maps of degree one to $`\mathbb{CP}^{n+1}`.
 
 The proof straightens the incidence correspondence in charts adapted to it.
 
-* **Adapted charts.** Around a point `(W, x)`, choose an ordering `σ` of the coordinates of `ℂⁿ⁺²`
-  in whose graph chart `W` lies, so that `W` is spanned by the rows of `(1 | A)` read in the
-  ordering `σ`. A vector of `W` has as its remaining coordinates the products of its pivot
-  coordinates with `A`, so a nonzero one has a nonzero pivot coordinate
-  (`TauCeti.finiteGrassmannian.exists_apply_castAdd_ne_zero_of_mem_orderedGraph`), and each point
-  `x l` lies in the affine chart of `CPⁿ⁺¹` normalizing one of the pivot coordinates. In the
-  product of the graph chart and these affine charts, the coordinates `(A, z)` describe a point of
-  the incidence correspondence exactly when each vector `Fin.insertNth κ_l 1 (z l)`, with `κ_l`
-  the pivot coordinate normalized for the point labelled `l`, lies in the plane of `A`.
-* **The shear.** Subtracting from the remaining coordinates of these vectors the products of their
-  pivot coordinates with `A` is a polynomial automorphism of the chart coordinates, with
+* *Adapted charts.* Around a point $`(W, x)`, choose an ordering $`\sigma` of the coordinates of
+  $`\mathbb{C}^{n+2}` in whose graph chart $`W` lies, so that $`W` is spanned by the rows of
+  $`(1 \mid A)` read in the ordering $`\sigma`. A vector of $`W` has as its remaining coordinates
+  the products of its pivot coordinates with $`A`, so a nonzero one has a nonzero pivot coordinate
+  ({name}`TauCeti.finiteGrassmannian.exists_apply_castAdd_ne_zero_of_mem_orderedGraph`), and each
+  point $`x(l)` lies in the affine chart of $`\mathbb{CP}^{n+1}` normalizing one of the pivot
+  coordinates. In the product of the graph chart and these affine charts, the coordinates $`(A, z)`
+  describe a point of the incidence correspondence exactly when each vector
+  $`\operatorname{insertNth}(\kappa_l, 1, z(l))`, with $`\kappa_l` the pivot coordinate normalized
+  for the point labelled $`l`, lies in the plane of $`A`.
+* *The shear.* Subtracting from the remaining coordinates of these vectors the products of their
+  pivot coordinates with $`A` is a polynomial automorphism of the chart coordinates, with
   polynomial inverse. It carries the incidence correspondence onto the linear subspace on which the
-  remaining coordinates of all points vanish, which has dimension `2 n + |L|`, and linear subspaces
+  remaining coordinates of all points vanish, which has dimension $`2 n + |L|`, and linear subspaces
   are analytic submanifolds.
 
 ## Main results
 
-* `TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`: the pointed line
-  incidence correspondence is a complex analytic submanifold of dimension `2 n + |L|`.
+* {forward}`TauCeti.ComplexProjectiveSpace.isMAnalyticSubmanifold_pointedLineIncidence`: the pointed
+  line incidence correspondence is a complex analytic submanifold of dimension $`2 n + |L|`.
 
 ## References
 
-* P. Griffiths and J. Harris, *Principles of Algebraic Geometry*, Wiley, 1978, Chapter 1, §5 (the
+* P. Griffiths and J. Harris, _Principles of Algebraic Geometry_, Wiley, 1978, Chapter 1, §5 (the
   Grassmannian, its affine coordinate charts, and incidence correspondences).
-* W. Fulton and R. Pandharipande, *Notes on stable maps and quantum cohomology*, in *Algebraic
+* W. Fulton and R. Pandharipande, _Notes on stable maps and quantum cohomology_, in *Algebraic
   geometry, Santa Cruz 1995*, Proc. Sympos. Pure Math. 62, Part 2, AMS (1997), 45–96, Theorem 2
   (the dimension of the spaces of genus-zero stable maps to projective space).
 -/
@@ -77,10 +84,11 @@ section Correction
 
 variable {q : ℕ} (σ : Fin (2 + q) ≃ Fin (n + 2))
 
-/-- The correction of `v` for the plane of `A` in the ordering `σ`: zero in the pivot coordinates
-`σ (Fin.castAdd q i)`, and in the remaining coordinates `σ (Fin.natAdd 2 j)` the value
-`(∑ i, v (σ (Fin.castAdd q i)) A i j)` that a vector of the plane with the pivot coordinates of `v`
-takes there. -/
+/-- The correction of {lean}`v` for the plane of {lean}`A` in the ordering {lean}`σ`: zero in the
+pivot coordinates $`\sigma(\operatorname{castAdd}_q(i))`, and in the remaining coordinates
+$`\sigma(\operatorname{natAdd}_2(j))` the value
+$`\sum_i v(\sigma(\operatorname{castAdd}_q(i))) \, A_{i j}` that a vector of the plane with the
+pivot coordinates of {lean}`v` takes there. -/
 private noncomputable def graphCorrection (A : Fin 2 → Fin q → ℂ) (v : Fin (n + 2) → ℂ) :
     Fin (n + 2) → ℂ :=
   fun x ↦ Fin.append (0 : Fin 2 → ℂ)
@@ -103,8 +111,8 @@ private theorem graphCorrection_congr (A : Fin 2 → Fin q → ℂ) {v w : Fin (
   unfold graphCorrection
   rw [hvw]
 
-/-- A vector lies in the plane of `A` in the ordering `σ` exactly when subtracting its correction
-leaves it with no remaining coordinates. -/
+/-- A vector lies in the plane of {lean}`A` in the ordering {lean}`σ` exactly when subtracting its
+correction leaves it with no remaining coordinates. -/
 private theorem mem_orderedGraph_iff_sub_graphCorrection (A : Fin 2 → Fin q → ℂ)
     (v : Fin (n + 2) → ℂ) :
     v ∈ (finiteGrassmannian.orderedGraph σ (Matrix.of A)).val ↔
@@ -142,10 +150,10 @@ section Shear
 
 variable {L : Type*} {q : ℕ} (σ : Fin (2 + q) ≃ Fin (n + 2)) (k : L → Fin 2)
 
-/-- The shear by `s` of the chart coordinates `(A, z)`: to the affine coordinates `z l` of the
-point labelled `l`, in the chart normalizing its pivot coordinate `σ (Fin.castAdd q (k l))`, it
-adds `s` times the correction for the plane of `A`. The shears by `-1` and `1` are inverse to each
-other. -/
+/-- The shear by {lean}`s` of the chart coordinates $`(A, z)`: to the affine coordinates $`z(l)` of
+the point labelled $`l`, in the chart normalizing its pivot coordinate
+$`\sigma(\operatorname{castAdd}_q(k(l)))`, it adds {lean}`s` times the correction for the plane of
+$`A`. The shears by $`-1` and $`1` are inverse to each other. -/
 private noncomputable def shearBy (s : ℂ) (w : (Fin 2 → Fin q → ℂ) × (L → Fin (n + 1) → ℂ)) :
     (Fin 2 → Fin q → ℂ) × (L → Fin (n + 1) → ℂ) :=
   (w.1, fun l ↦ w.2 l + Fin.removeNth (σ (Fin.castAdd q (k l)))
@@ -193,7 +201,7 @@ private theorem contDiff_shearBy [Fintype L] (s : ℂ) :
     (contDiff_graphCorrection_apply σ contDiff_fst
       (contDiff_const.finInsertNth (F := fun _ ↦ ℂ) _ (contDiff_pi.1 contDiff_snd l)) _))
 
-/-- The shear by `-1` as a homeomorphism of the chart coordinates, with inverse the shear by `1`;
+/-- The shear by $`-1` as a homeomorphism of the chart coordinates, with inverse the shear by $`1`;
 both are polynomial. -/
 @[simps]
 private noncomputable def shearHomeomorph [Fintype L] :
@@ -214,8 +222,8 @@ section Kernel
 
 variable {L : Type*} {q : ℕ} (σ : Fin (2 + q) ≃ Fin (n + 2)) (k : L → Fin 2)
 
-/-- The affine coordinate, in the chart of the point labelled `l`, of the remaining coordinate
-`σ (Fin.natAdd 2 j)`. -/
+/-- The affine coordinate, in the chart of the point labelled {lean}`l`, of the remaining coordinate
+{lean}`σ (Fin.natAdd 2 j)`. -/
 private noncomputable def graphIndex (l : L) (j : Fin q) : Fin (n + 1) :=
   (Fin.exists_succAbove_eq (σ.injective.ne (Fin.natAdd_ne_castAdd (k l) j))).choose
 
@@ -273,7 +281,7 @@ private theorem mem_shear_preimage_ker_iff (w : (Fin 2 → Fin q → ℂ) × (L 
   rw [← succAbove_graphIndex σ k l j, Fin.insertNth_apply_succAbove]
 
 /-- In chart coordinates, the incidence correspondence is an analytic submanifold of dimension
-`2 q + |L|`. -/
+$`2 q + |L|`. -/
 private theorem isAnalyticSubmanifold_image_setOf_mem_orderedGraph [Fintype L] {m : ℕ}
     (e : ((Fin 2 → Fin q → ℂ) × (L → Fin (n + 1) → ℂ)) ≃L[ℂ] Fin m → ℂ) :
     IsAnalyticSubmanifold (2 * q + Fintype.card L)
@@ -305,8 +313,8 @@ section Chart
 
 variable {L : Type*}
 
-/-- The points of a plane with the points `affineParam κ_l (z l)` lie on its line exactly when
-the vectors `Fin.insertNth κ_l 1 (z l)` lie in the plane. -/
+/-- The points of a plane with the points $`\operatorname{affineParam}(\kappa_l, z(l))` lie on its
+line exactly when the vectors $`\operatorname{insertNth}(\kappa_l, 1, z(l))` lie in the plane. -/
 private theorem mem_pointedLineIncidence_affineParam_iff (W : finiteGrassmannian ℂ 2 (n + 2))
     (κ : L → Fin (n + 2)) (z : L → Fin (n + 1) → ℂ) :
     (W, fun l ↦ affineParam (κ l) (z l)) ∈ pointedLineIncidence n L ↔
@@ -317,9 +325,9 @@ private theorem mem_pointedLineIncidence_affineParam_iff (W : finiteGrassmannian
 
 variable (σ : Fin (2 + (n + 2 - 2)) ≃ Fin (n + 2)) (k : L → Fin 2)
 
-/-- The chart of `Gr(2, n + 2) × (CPⁿ⁺¹)ᴸ` given by the graph chart of the ordering `σ` on the
-plane and, on the point labelled `l`, by the affine chart normalizing the pivot coordinate
-`σ (Fin.castAdd _ (k l))`. -/
+/-- The chart of $`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^L` given by the graph
+chart of the ordering {lean}`σ` on the plane and, on the point labelled $`l`, by the affine chart
+normalizing the pivot coordinate $`\sigma(\operatorname{castAdd}(k(l)))`. -/
 private noncomputable def incidenceChart [Finite L] :
     OpenPartialHomeomorph (finiteGrassmannian ℂ 2 (n + 2) × (L → ComplexProjectiveSpace (n + 1)))
       (ModelProd (Fin 2 → Fin (n + 2 - 2) → ℂ) (ModelPi fun _ : L ↦ Fin (n + 1) → ℂ)) :=
@@ -336,8 +344,9 @@ private theorem incidenceChart_symm_apply [Finite L]
 private theorem incidenceChart_target [Finite L] : (incidenceChart σ k).target = univ := by
   simp [incidenceChart]
 
-/-- In the chart adapted to `σ` and `k`, the incidence correspondence consists of the chart
-coordinates `(A, z)` for which the vectors `Fin.insertNth κ_l 1 (z l)` lie in the plane of `A`. -/
+/-- In the chart adapted to {lean}`σ` and {lean}`k`, the incidence correspondence consists of the
+chart coordinates $`(A, z)` for which the vectors $`\operatorname{insertNth}(\kappa_l, 1, z(l))` lie
+in the plane of $`A`. -/
 private theorem extend_image_incidenceChart [Fintype L] :
     (incidenceChart σ k).extend ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod
         (ModelWithCorners.pi fun _ : L ↦ 𝓘(ℂ, Fin (n + 1) → ℂ))) ''
@@ -365,10 +374,10 @@ section Submanifold
 
 variable {L : Type*} [Fintype L]
 
-/-- **The pointed line incidence correspondence of `CPⁿ⁺¹` is a complex submanifold.** For a
-finite type of labels `L`, the pairs `(W, x)` of a plane `W` of `ℂⁿ⁺²` and points `x l` of its
-line `ℙ(W)` form a complex analytic submanifold of `Gr(2, n + 2) × (CPⁿ⁺¹)ᴸ` of complex dimension
-`2 n + |L|`. -/
+/-- *The pointed line incidence correspondence of $`\mathbb{CP}^{n+1}` is a complex submanifold.*
+For a finite type of labels {lean}`L`, the pairs $`(W, x)` of a plane $`W` of $`\mathbb{C}^{n+2}`
+and points $`x(l)` of its line $`\mathbb{P}(W)` form a complex analytic submanifold of
+$`\operatorname{Gr}(2, n + 2) \times (\mathbb{CP}^{n+1})^L` of complex dimension $`2 n + |L|`. -/
 theorem isMAnalyticSubmanifold_pointedLineIncidence {m : ℕ}
     (e : ((Fin 2 → Fin (n + 2 - 2) → ℂ) × (L → Fin (n + 1) → ℂ)) ≃L[ℂ] Fin m → ℂ) :
     IsMAnalyticSubmanifold ((𝓘(ℂ, Fin 2 → Fin (n + 2 - 2) → ℂ)).prod

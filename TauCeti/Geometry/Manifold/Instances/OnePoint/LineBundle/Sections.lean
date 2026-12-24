@@ -11,54 +11,65 @@ public import Mathlib.RingTheory.Polynomial.DegreeLT
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.LineBundle
 public import TauCeti.Geometry.Manifold.Instances.OnePoint.VectorField
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic sections of `𝒪(k)` on the Riemann sphere
+# Holomorphic sections of $`\mathcal{O}(k)` on the Riemann sphere
 
-This file computes the global holomorphic sections of the line bundles `𝒪(k)` on the Riemann
-sphere `OnePoint ℂ` (`OnePoint.twistCore k`). For `k = n ≥ 0` they are the polynomial sections
-of degree at most `n`: a section `s` is holomorphic exactly when its affine coordinate is a
-polynomial `p` of degree at most `n` and its value at `∞` is `p.coeff n`
-(`OnePoint.mdifferentiable_section_twistCore_natCast_iff`). For `k < 0` the only holomorphic
-section is `0` (`OnePoint.eq_zero_of_mdifferentiable_section_twistCore`), so `H⁰(𝒪(k)) = 0`.
-Hence the holomorphic sections of `𝒪(n)` form a complex vector space isomorphic to the polynomials
-of degree less than `n + 1` (`OnePoint.holomorphicTwistSectionsEquiv`), of complex dimension
-`n + 1`, with basis the monomial sections `zʲ`, `j ≤ n` (`OnePoint.holomorphicTwistSectionsBasis`).
+This file computes the global holomorphic sections of the line bundles $`\mathcal{O}(k)` on the
+Riemann sphere {lean}`OnePoint ℂ` ({name}`OnePoint.twistCore` applied to $`k`). For $`k = n \ge 0`
+they are the polynomial sections of degree at most $`n`: a section $`s` is holomorphic exactly when
+its affine coordinate is a polynomial $`p` of degree at most $`n` and its value at $`\infty` is
+$`\operatorname{coeff}(p, n)` ({forward}`OnePoint.mdifferentiable_section_twistCore_natCast_iff`).
+For $`k < 0` the only holomorphic section is $`0`
+({forward}`OnePoint.eq_zero_of_mdifferentiable_section_twistCore`), so $`H^0(\mathcal{O}(k)) = 0`.
+Hence the holomorphic sections of $`\mathcal{O}(n)` form a complex vector space isomorphic to the
+polynomials of degree less than $`n + 1` ({forward}`OnePoint.holomorphicTwistSectionsEquiv`), of
+complex dimension $`n + 1`, with basis the monomial sections $`z^j`, $`j \le n`
+({forward}`OnePoint.holomorphicTwistSectionsBasis`).
 
 The proof follows the computation of the holomorphic vector fields in
-`TauCeti.Geometry.Manifold.Instances.OnePoint.VectorField`. In the affine chart a holomorphic
-section is an entire function `f`; in the inverted chart `w = z⁻¹` it reads as
-`h w = wᵏ f(w⁻¹)` (`OnePoint.twistInvCoeff`), which is holomorphic at `0`. So `f(z) = zᵏ h(z⁻¹)`
-is `O(|z|ᵏ)` at infinity, and Liouville's theorem makes `f` a polynomial of degree at most `k`
-when `k ≥ 0` and `0` when `k < 0`. Conversely, for `p` of degree at most `n` the inverted
-coordinate of the polynomial section is the reflected polynomial `Polynomial.reflect n p`, which
-is entire.
+{module}`TauCeti.Geometry.Manifold.Instances.OnePoint.VectorField`. In the affine chart a
+holomorphic section is an entire function $`f`; in the inverted chart $`w = z^{-1}` it reads as
+$`h w = w^k f(w^{-1})` ({forward}`OnePoint.twistInvCoeff`), which is holomorphic at $`0`. So
+$`f(z) = z^k h(z^{-1})` is $`O(|z|^k)` at infinity, and Liouville's theorem makes $`f` a polynomial
+of degree at most $`k` when $`k \ge 0` and $`0` when $`k < 0`. Conversely, for $`p` of degree at
+most $`n` the inverted coordinate of the polynomial section is the reflected polynomial
+{name}`Polynomial.reflect` applied to $`n` and $`p`, which is entire.
 
-As checks, the section of the trivial bundle `𝒪(0)` with affine coordinate `z` is not holomorphic,
-since it has a pole at `∞` (`OnePoint.not_mdifferentiable_section_twistCore_zero_of_coe`), and the
-holomorphic vector fields `(a + b z + c z²) ∂_z` correspond to the holomorphic sections of
-`𝒪(2)` with the same affine coordinate (`OnePoint.holomorphicVectorFieldsEquivTwistSections`).
+As checks, the section of the trivial bundle $`\mathcal{O}(0)` with affine coordinate $`z` is not
+holomorphic, since it has a pole at $`\infty`
+({forward}`OnePoint.not_mdifferentiable_section_twistCore_zero_of_coe`), and the holomorphic vector
+fields $`(a + b z + c z^2) \partial_z` correspond to the holomorphic sections of $`\mathcal{O}(2)`
+with the same affine coordinate ({forward}`OnePoint.holomorphicVectorFieldsEquivTwistSections`).
 
 ## Main declarations
 
-* `OnePoint.twistInvCoeff k s`: the coordinate of a section `s` of `𝒪(k)` in the inverted chart.
-* `OnePoint.mdifferentiable_section_twistCore_iff`: a section of `𝒪(k)` is holomorphic exactly
-  when its affine coordinate is entire and its inverted coordinate is differentiable at `0`.
-* `OnePoint.polynomialSection n p`: the section of `𝒪(n)` with affine coordinate `p`, analytic
-  when `p` has degree at most `n` (`OnePoint.contMDiff_polynomialSection`).
-* `OnePoint.holomorphicTwistSections k`: the space of holomorphic sections of `𝒪(k)`.
-* `OnePoint.holomorphicTwistSections_eq_bot`: `H⁰(𝒪(k)) = 0` for `k < 0`.
-* `OnePoint.holomorphicTwistSectionsEquiv n`: `H⁰(𝒪(n)) ≃ Polynomial.degreeLT ℂ (n + 1)`, and
-  `OnePoint.finrank_holomorphicTwistSections`: complex dimension `n + 1`; in particular
-  `H⁰(𝒪(k))` is finite-dimensional for every `k`.
-* `OnePoint.contMDiff_section_twistCore_iff_mdifferentiable`: holomorphic sections of `𝒪(k)` are
-  analytic.
+* {forward}`OnePoint.twistInvCoeff` applied to $`k` and $`s`: the coordinate of a section $`s` of
+  $`\mathcal{O}(k)` in the inverted chart.
+* {forward}`OnePoint.mdifferentiable_section_twistCore_iff`: a section of $`\mathcal{O}(k)` is
+  holomorphic exactly when its affine coordinate is entire and its inverted coordinate is
+  differentiable at $`0`.
+* {forward}`OnePoint.polynomialSection` applied to $`n` and $`p`: the section of $`\mathcal{O}(n)`
+  with affine coordinate $`p`, analytic when $`p` has degree at most $`n`
+  ({forward}`OnePoint.contMDiff_polynomialSection`).
+* {forward_lean}`OnePoint.holomorphicTwistSections k`: the space of holomorphic sections of
+  $`\mathcal{O}(k)`.
+* {forward}`OnePoint.holomorphicTwistSections_eq_bot`: $`H^0(\mathcal{O}(k)) = 0` for $`k < 0`.
+* {forward_lean}`OnePoint.holomorphicTwistSectionsEquiv n`: $`H^0(\mathcal{O}(n))` is
+  complex-linearly isomorphic to {forward_lean (ns := OnePoint)}`Polynomial.degreeLT ℂ (n + 1)`, and
+  {forward}`OnePoint.finrank_holomorphicTwistSections`: complex dimension $`n + 1`; in particular
+  $`H^0(\mathcal{O}(k))` is finite-dimensional for every $`k`.
+* {forward}`OnePoint.contMDiff_section_twistCore_iff_mdifferentiable`: holomorphic sections of
+  $`\mathcal{O}(k)` are analytic.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §29.
-* Daniel Huybrechts, *Complex Geometry: An Introduction*, Springer, 2005, Section 2.4.
+* Daniel Huybrechts, _Complex Geometry: An Introduction_, Springer, 2005, Section 2.4.
 -/
 
 public section
@@ -77,9 +88,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [ProperSpace 𝕜]
 
 /-! ### Sections in the inverted chart -/
 
-/-- The coordinate of a section `s` of `𝒪(k)` in the inverted chart: at `w ≠ 0` it is
-`wᵏ s(w⁻¹)` (`OnePoint.twistInvCoeff_of_ne_zero`), and at `w = 0` it is the value of `s` at `∞`
-(`OnePoint.twistInvCoeff_zero`). -/
+/-- The coordinate of a section {lean}`s` of $`\mathcal{O}(k)` in the inverted chart: at $`w \ne 0`
+it is $`w^k s(w^{-1})` ({forward}`OnePoint.twistInvCoeff_of_ne_zero`), and at $`w = 0` it is the
+value of {lean}`s` at $`\infty` ({forward}`OnePoint.twistInvCoeff_zero`). -/
 def twistInvCoeff (k : ℤ) (s : OnePoint 𝕜 → 𝕜) (w : 𝕜) : 𝕜 :=
   twistTransition k (invChart.symm w) ∞ (invChart.symm w) * s (invChart.symm w)
 
@@ -98,8 +109,8 @@ theorem twistInvCoeff_of_ne_zero (k : ℤ) (s : OnePoint 𝕜 → 𝕜) {w : �
   rw [twistInvCoeff, invChart_symm_of_ne_zero hw, twistTransition_coe_infty, affineChart_coe,
     inv_zpow', neg_neg]
 
-/-- Off `0`, the coordinate of a section in the chart at `∞` is its inverted coordinate at the
-inverted chart value. -/
+/-- Off $`0`, the coordinate of a section in the chart at $`\infty` is its inverted coordinate at
+the inverted chart value. -/
 theorem twistTransition_mul_eq_twistInvCoeff (k : ℤ) (s : OnePoint 𝕜 → 𝕜) {p : OnePoint 𝕜}
     (hp : p ≠ ((0 : 𝕜) : OnePoint 𝕜)) :
     twistTransition k p ∞ p * s p = twistInvCoeff k s (invChart p) := by
@@ -109,8 +120,8 @@ theorem twistTransition_mul_eq_twistInvCoeff (k : ℤ) (s : OnePoint 𝕜 → �
 
 /-! ### Holomorphic sections in the two charts -/
 
-/-- A section of `𝒪(k)` is differentiable at a finite point `z₀` exactly when its affine
-coordinate is differentiable at `z₀`. -/
+/-- A section of $`\mathcal{O}(k)` is differentiable at a finite point {lean}`z₀` exactly when its
+affine coordinate is differentiable at {lean}`z₀`. -/
 theorem mdifferentiableAt_section_twistCore_coe_iff (k : ℤ) (s : OnePoint 𝕜 → 𝕜) (z₀ : 𝕜) :
     MDifferentiableAt 𝓘(𝕜) (𝓘(𝕜).prod 𝓘(𝕜))
         (fun p ↦ TotalSpace.mk' 𝕜 (E := (twistCore k).Fiber) p (s p)) (z₀ : OnePoint 𝕜) ↔
@@ -123,8 +134,8 @@ theorem mdifferentiableAt_section_twistCore_coe_iff (k : ℤ) (s : OnePoint 𝕜
   rw [Function.comp_apply, hz]
   rw [trivializationAt_twistCore_apply, twistTransition_coe_coe, one_mul]
 
-/-- A section of `𝒪(k)` is differentiable at `∞` exactly when its inverted coordinate is
-differentiable at `0`. -/
+/-- A section of $`\mathcal{O}(k)` is differentiable at $`\infty` exactly when its inverted
+coordinate is differentiable at $`0`. -/
 theorem mdifferentiableAt_section_twistCore_infty_iff (k : ℤ) (s : OnePoint 𝕜 → 𝕜) :
     MDifferentiableAt 𝓘(𝕜) (𝓘(𝕜).prod 𝓘(𝕜))
         (fun p ↦ TotalSpace.mk' 𝕜 (E := (twistCore k).Fiber) p (s p)) (∞ : OnePoint 𝕜) ↔
@@ -138,9 +149,9 @@ theorem mdifferentiableAt_section_twistCore_infty_iff (k : ℤ) (s : OnePoint �
     simp [chartAt_infty]
   rw [Function.comp_apply, hw, trivializationAt_twistCore_apply, twistInvCoeff]
 
-/-- **Holomorphic sections of `𝒪(k)` in the two charts.** A section of `𝒪(k)` is differentiable
-exactly when its affine coordinate is differentiable on `𝕜` and its inverted coordinate is
-differentiable at `0`. -/
+/-- *Holomorphic sections of $`\mathcal{O}(k)` in the two charts.* A section of $`\mathcal{O}(k)` is
+differentiable exactly when its affine coordinate is differentiable on {lean}`𝕜` and its inverted
+coordinate is differentiable at $`0`. -/
 theorem mdifferentiable_section_twistCore_iff (k : ℤ) (s : OnePoint 𝕜 → 𝕜) :
     MDifferentiable 𝓘(𝕜) (𝓘(𝕜).prod 𝓘(𝕜))
         (fun p ↦ TotalSpace.mk' 𝕜 (E := (twistCore k).Fiber) p (s p)) ↔
@@ -153,10 +164,11 @@ theorem mdifferentiable_section_twistCore_iff (k : ℤ) (s : OnePoint 𝕜 → �
 
 /-! ### Polynomial sections -/
 
-/-- The section of `𝒪(n)` attached to a polynomial `p`: its affine coordinate is `p`, and its
-value at `∞` is `p.coeff n`. For `p` of degree at most `n` its inverted coordinate is the
-reflected polynomial `wⁿ p(w⁻¹)` (`OnePoint.twistInvCoeff_polynomialSection`), and the section is
-analytic (`OnePoint.contMDiff_polynomialSection`). -/
+/-- The section of $`\mathcal{O}(n)` attached to a polynomial $`p`: its affine coordinate is $`p`,
+and its value at $`\infty` is $`\operatorname{coeff}(p, n)`. For $`p` of degree at most {lean}`n`
+its inverted coordinate is the reflected polynomial $`w^n p(w^{-1})`
+({forward}`OnePoint.twistInvCoeff_polynomialSection`), and the section is analytic
+({forward}`OnePoint.contMDiff_polynomialSection`). -/
 def polynomialSection (n : ℕ) : 𝕜[X] →ₗ[𝕜] OnePoint 𝕜 → 𝕜 where
   toFun p x := x.elim (p.coeff n) p.eval
   map_add' p q := by
@@ -187,7 +199,7 @@ theorem polynomialSection_injective (n : ℕ) : Injective (polynomialSection (�
   fun p q h ↦ Polynomial.funext fun z ↦ by simpa using congrFun h z
 
 omit [ProperSpace 𝕜] in
-/-- The polynomial section of the monomial `zʲ` is the monomial section `zʲ`. -/
+/-- The polynomial section of the monomial $`z^j` is the monomial section $`z^j`. -/
 @[simp]
 theorem polynomialSection_X_pow (n j : ℕ) :
     polynomialSection n (X ^ j : 𝕜[X]) = monomialSection n j := by
@@ -196,8 +208,8 @@ theorem polynomialSection_X_pow (n j : ℕ) :
   | infty => simp [coeff_X_pow, eq_comm]
   | coe z => simp
 
-/-- The inverted coordinate of the polynomial section of `p`, of degree at most `n`, is the
-reflected polynomial `wⁿ p(w⁻¹)`. -/
+/-- The inverted coordinate of the polynomial section of {lean}`p`, of degree at most {lean}`n`, is
+the reflected polynomial $`w^n p(w^{-1})`. -/
 theorem twistInvCoeff_polynomialSection {n : ℕ} {p : 𝕜[X]} (hp : p ∈ degreeLT 𝕜 (n + 1)) :
     twistInvCoeff n (polynomialSection n p) = fun w ↦ (reflect n p).eval w := by
   funext w
@@ -211,8 +223,8 @@ theorem twistInvCoeff_polynomialSection {n : ℕ} {p : 𝕜[X]} (hp : p ∈ degr
     simp only [eval₂_id] at h
     rw [← h, inv_pow, mul_comm, inv_mul_cancel_right₀ (pow_ne_zero n hw)]
 
-/-- **Polynomial sections are global.** For `p` of degree at most `n`, the section of `𝒪(n)`
-with affine coordinate `p` is analytic on the whole projective line. -/
+/-- *Polynomial sections are global.* For {lean}`p` of degree at most {lean}`n`, the section of
+$`\mathcal{O}(n)` with affine coordinate {lean}`p` is analytic on the whole projective line. -/
 theorem contMDiff_polynomialSection {n : ℕ} {p : 𝕜[X]} (hp : p ∈ degreeLT 𝕜 (n + 1)) :
     ContMDiff 𝓘(𝕜) (𝓘(𝕜).prod 𝓘(𝕜)) ω
       (fun x ↦ TotalSpace.mk' 𝕜 (E := (twistCore (n : ℤ)).Fiber) x
@@ -242,9 +254,11 @@ end NontriviallyNormedField
 
 /-! ### Holomorphic sections on the Riemann sphere -/
 
-/-- **Holomorphic sections of `𝒪(n)`.** For `n ≥ 0`, a section of `𝒪(n)` on the Riemann sphere
-is holomorphic exactly when it is the polynomial section of a polynomial `p` of degree at most
-`n`: its affine coordinate is `p` and its value at `∞` is `p.coeff n`. -/
+/-- *Holomorphic sections of $`\mathcal{O}(n)`.* For $`n \ge 0`, a section of $`\mathcal{O}(n)` on
+the Riemann sphere is holomorphic exactly when it is the polynomial section of a polynomial $`p` of
+degree at most {lean}`n`: its affine coordinate is $`p` and its value at $`\infty` is
+$`\operatorname{coeff}(p, n)`.
+-/
 theorem mdifferentiable_section_twistCore_natCast_iff (n : ℕ) (s : OnePoint ℂ → ℂ) :
     MDifferentiable 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ))
         (fun x ↦ TotalSpace.mk' ℂ (E := (twistCore (n : ℤ)).Fiber) x (s x)) ↔
@@ -287,8 +301,8 @@ theorem mdifferentiable_section_twistCore_natCast_iff (n : ℕ) (s : OnePoint �
     rw [twistInvCoeff_polynomialSection hp]
     exact (reflect n p).differentiable 0
 
-/-- **Vanishing theorem: `H⁰(𝒪(k)) = 0` for `k < 0`.** On the Riemann sphere, every holomorphic
-section of `𝒪(k)` with `k < 0` vanishes identically. -/
+/-- *Vanishing theorem: $`H^0(\mathcal{O}(k)) = 0` for $`k < 0`.* On the Riemann sphere, every
+holomorphic section of $`\mathcal{O}(k)` with $`k < 0` vanishes identically. -/
 theorem eq_zero_of_mdifferentiable_section_twistCore {k : ℤ} (hk : k < 0) {s : OnePoint ℂ → ℂ}
     (hs : MDifferentiable 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ))
       (fun x ↦ TotalSpace.mk' ℂ (E := (twistCore k).Fiber) x (s x))) :
@@ -323,8 +337,8 @@ theorem eq_zero_of_mdifferentiable_section_twistCore {k : ℤ} (hk : k < 0) {s :
     rw [twistInvCoeff_zero] at h0
     exact h0
 
-/-- **Holomorphic sections of `𝒪(k)` are analytic.** For `m ≠ 0`, a section of `𝒪(k)` on the
-Riemann sphere is `C^m` exactly when it is holomorphic. -/
+/-- *Holomorphic sections of $`\mathcal{O}(k)` are analytic.* For $`m \ne 0`, a section of
+$`\mathcal{O}(k)` on the Riemann sphere is $`C^m` exactly when it is holomorphic. -/
 theorem contMDiff_section_twistCore_iff_mdifferentiable (k : ℤ) {m : ℕ∞ω} (hm : m ≠ 0)
     (s : OnePoint ℂ → ℂ) :
     ContMDiff 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ)) m
@@ -341,8 +355,9 @@ theorem contMDiff_section_twistCore_iff_mdifferentiable (k : ℤ) {m : ℕ∞ω}
 
 /-! ### The space of holomorphic sections -/
 
-/-- The complex vector space `H⁰(𝒪(k))` of **holomorphic sections** of `𝒪(k)` on the Riemann
-sphere: the sections `s` for which `x ↦ (x, s x)` is a holomorphic map into the total space. -/
+/-- The complex vector space $`H^0(\mathcal{O}(k))` of *holomorphic sections* of $`\mathcal{O}(k)`
+on the Riemann sphere: the sections $`s` for which $`x \mapsto (x, s x)` is a holomorphic map into
+the total space. -/
 def holomorphicTwistSections (k : ℤ) : Submodule ℂ (OnePoint ℂ → ℂ) where
   carrier := {s | MDifferentiable 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ))
     (fun x ↦ TotalSpace.mk' ℂ (E := (twistCore k).Fiber) x (s x))}
@@ -355,8 +370,9 @@ theorem mem_holomorphicTwistSections {k : ℤ} {s : OnePoint ℂ → ℂ} :
       (fun x ↦ TotalSpace.mk' ℂ (E := (twistCore k).Fiber) x (s x)) :=
   (Iff.rfl)
 
-/-- A holomorphic section is analytic in its affine coordinate away from `∞`, and its reading
-`twistTransition k x ∞ x * s x` in the frame at `∞` is analytic away from `0`. -/
+/-- A holomorphic section is analytic in its affine coordinate away from $`\infty`, and its reading
+$`\operatorname{twistTransition}(k, x, \infty, x) \cdot s(x)` in the frame at $`\infty` is analytic
+away from $`0`. -/
 theorem contMDiffOn_coeffs_of_mem_holomorphicTwistSections {k : ℤ} {s : OnePoint ℂ → ℂ}
     (hs : s ∈ holomorphicTwistSections k) :
     ContMDiffOn 𝓘(ℂ) 𝓘(ℂ) ω s {(∞ : OnePoint ℂ)}ᶜ ∧
@@ -383,31 +399,31 @@ theorem analyticAt_twistInvCoeff {k : ℤ} (s : holomorphicTwistSections k) (w :
   exact ((hs.2.contMDiffAt (isClosed_singleton.isOpen_compl.mem_nhds (hx w))).comp w
     (contMDiff_invChart_symm w)).contDiffAt.analyticAt
 
-/-- `H⁰(𝒪(k)) = 0` for `k < 0`. -/
+/-- $`H^0(\mathcal{O}(k)) = 0` for $`k < 0`. -/
 theorem holomorphicTwistSections_eq_bot {k : ℤ} (hk : k < 0) : holomorphicTwistSections k = ⊥ :=
   (Submodule.eq_bot_iff _).2 fun _ hs ↦ eq_zero_of_mdifferentiable_section_twistCore hk hs
 
-/-- The holomorphic sections of `𝒪(k)` with `k < 0` form a space of dimension `0`. -/
+/-- The holomorphic sections of $`\mathcal{O}(k)` with $`k < 0` form a space of dimension $`0`. -/
 theorem finrank_holomorphicTwistSections_of_neg {k : ℤ} (hk : k < 0) :
     Module.finrank ℂ (holomorphicTwistSections k) = 0 := by
   rw [holomorphicTwistSections_eq_bot hk, finrank_bot]
 
-/-- The holomorphic sections of `𝒪(n)` are the polynomial sections of the polynomials of degree
-less than `n + 1`. -/
+/-- The holomorphic sections of $`\mathcal{O}(n)` are the polynomial sections of the polynomials of
+degree less than $`n + 1`. -/
 theorem holomorphicTwistSections_natCast_eq_map (n : ℕ) :
     holomorphicTwistSections n = (degreeLT ℂ (n + 1)).map (polynomialSection n) := by
   ext s
   rw [mem_holomorphicTwistSections, mdifferentiable_section_twistCore_natCast_iff,
     Submodule.mem_map]
 
-/-- The holomorphic sections of `𝒪(n)` on the Riemann sphere: the space they form is isomorphic
-to the space of polynomials of degree less than `n + 1`. -/
+/-- The holomorphic sections of $`\mathcal{O}(n)` on the Riemann sphere: the space they form is
+isomorphic to the space of polynomials of degree less than $`n + 1`. -/
 def holomorphicTwistSectionsEquiv (n : ℕ) :
     holomorphicTwistSections n ≃ₗ[ℂ] degreeLT ℂ (n + 1) :=
   (LinearEquiv.ofEq _ _ (holomorphicTwistSections_natCast_eq_map n)).trans
     (Submodule.equivMapOfInjective _ (polynomialSection_injective n) _).symm
 
-/-- The holomorphic section corresponding to a polynomial of degree less than `n + 1` is its
+/-- The holomorphic section corresponding to a polynomial of degree less than $`n + 1` is its
 polynomial section. -/
 @[simp]
 theorem coe_holomorphicTwistSectionsEquiv_symm_apply (n : ℕ) (p : degreeLT ℂ (n + 1)) :
@@ -421,13 +437,14 @@ theorem eval_holomorphicTwistSectionsEquiv_apply (n : ℕ) (s : holomorphicTwist
   conv_rhs => rw [← (holomorphicTwistSectionsEquiv n).symm_apply_apply s]
   rw [coe_holomorphicTwistSectionsEquiv_symm_apply, polynomialSection_coe]
 
-/-- The holomorphic sections of `𝒪(n)` form a complex vector space of dimension `n + 1`. -/
+/-- The holomorphic sections of $`\mathcal{O}(n)` form a complex vector space of dimension $`n + 1`.
+-/
 theorem finrank_holomorphicTwistSections (n : ℕ) :
     Module.finrank ℂ (holomorphicTwistSections n) = n + 1 := by
   rw [(holomorphicTwistSectionsEquiv n).finrank_eq, (degreeLTEquiv ℂ (n + 1)).finrank_eq,
     Module.finrank_fin_fun]
 
-/-- The holomorphic sections of `𝒪(k)` form a finite-dimensional complex vector space. -/
+/-- The holomorphic sections of $`\mathcal{O}(k)` form a finite-dimensional complex vector space. -/
 instance (k : ℤ) : FiniteDimensional ℂ (holomorphicTwistSections k) := by
   rcases lt_or_ge k 0 with hk | hk
   · rw [holomorphicTwistSections_eq_bot hk]
@@ -435,27 +452,30 @@ instance (k : ℤ) : FiniteDimensional ℂ (holomorphicTwistSections k) := by
   · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
     exact Module.finite_of_finrank_pos (by rw [finrank_holomorphicTwistSections]; omega)
 
-/-- The holomorphic sections of `𝒪(n)` form a real vector space of dimension `2 (n + 1)`. -/
+/-- The holomorphic sections of $`\mathcal{O}(n)` form a real vector space of dimension
+{lean}`2 * (n + 1)`.
+-/
 theorem finrank_real_holomorphicTwistSections (n : ℕ) :
     Module.finrank ℝ (holomorphicTwistSections n) = 2 * (n + 1) := by
   rw [finrank_real_of_complex, finrank_holomorphicTwistSections]
 
-/-- The basis of the holomorphic sections of `𝒪(n)` given by the monomial sections `zʲ`,
-`j ≤ n` (`OnePoint.coe_holomorphicTwistSectionsBasis`). -/
+/-- The basis of the holomorphic sections of $`\mathcal{O}(n)` given by the monomial sections
+$`z^j`, $`j \le n` ({forward}`OnePoint.coe_holomorphicTwistSectionsBasis`). -/
 def holomorphicTwistSectionsBasis (n : ℕ) :
     Module.Basis (Fin (n + 1)) ℂ (holomorphicTwistSections n) :=
   (degreeLT.basis ℂ (n + 1)).map (holomorphicTwistSectionsEquiv n).symm
 
-/-- **The monomial sections form a basis.** The `j`-th vector of
-`OnePoint.holomorphicTwistSectionsBasis n` is the monomial section `zʲ` of `𝒪(n)`. -/
+/-- *The monomial sections form a basis.* The {lean}`j`-th vector of
+{lean}`OnePoint.holomorphicTwistSectionsBasis n` is the monomial section $`z^j` of
+$`\mathcal{O}(n)`. -/
 @[simp]
 theorem coe_holomorphicTwistSectionsBasis (n : ℕ) (j : Fin (n + 1)) :
     (holomorphicTwistSectionsBasis n j : OnePoint ℂ → ℂ) = monomialSection n j := by
   simp [holomorphicTwistSectionsBasis]
 
-/-- **The coordinate `z` is not a global section of the trivial bundle.** A section of `𝒪(0)`
-whose affine coordinate is `z` is not holomorphic, whatever its value at `∞`: in the inverted
-chart it reads as `w⁻¹`, which has a pole at `0`. -/
+/-- *The coordinate $`z` is not a global section of the trivial bundle.* A section of
+$`\mathcal{O}(0)` whose affine coordinate is $`z` is not holomorphic, whatever its value at
+$`\infty`: in the inverted chart it reads as $`w^{-1}`, which has a pole at $`0`. -/
 theorem not_mdifferentiable_section_twistCore_zero_of_coe {s : OnePoint ℂ → ℂ}
     (hs : ∀ z : ℂ, s z = z) :
     ¬ MDifferentiable 𝓘(ℂ) (𝓘(ℂ).prod 𝓘(ℂ))
@@ -469,13 +489,14 @@ theorem not_mdifferentiable_section_twistCore_zero_of_coe {s : OnePoint ℂ → 
   rw [polynomialSection_coe, hp0, eval_C] at h0 h1
   exact one_ne_zero (h1.symm.trans h0)
 
-/-! ### Holomorphic vector fields as sections of `𝒪(2)` -/
+/-! ### Holomorphic vector fields as sections of $`\mathcal{O}(2)` -/
 
-/-- **The tangent bundle of the Riemann sphere is `𝒪(2)` on holomorphic sections.** The holomorphic
-vector fields `(a + b z + c z²) ∂_z` correspond to the holomorphic sections of `𝒪(2)` with the same
-affine coordinate (`OnePoint.holomorphicVectorFieldsEquivTwistSections_apply_coe`); the value `-c`
-of the vector field at `∞` corresponds to the value `c` of the section
-(`OnePoint.holomorphicVectorFieldsEquivTwistSections_apply_infty`). -/
+/-- *The tangent bundle of the Riemann sphere is $`\mathcal{O}(2)` on holomorphic sections.* The
+holomorphic vector fields $`(a + b z + c z^2) \partial_z` correspond to the holomorphic sections of
+$`\mathcal{O}(2)` with the same affine coordinate
+({forward}`OnePoint.holomorphicVectorFieldsEquivTwistSections_apply_coe`); the value $`-c` of the
+vector field at $`\infty` corresponds to the value $`c` of the section
+({forward}`OnePoint.holomorphicVectorFieldsEquivTwistSections_apply_infty`). -/
 def holomorphicVectorFieldsEquivTwistSections :
     holomorphicVectorFields ≃ₗ[ℂ] holomorphicTwistSections 2 :=
   holomorphicVectorFieldsEquiv.trans (holomorphicTwistSectionsEquiv 2).symm

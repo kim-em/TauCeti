@@ -10,78 +10,89 @@ public import TauCeti.Geometry.Manifold.Instances.OnePoint.SecondJet.Basic
 public import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.ProjGenLinGroup
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Basic
 import TauCeti.Topology.Maps.OpenQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-jet coordinates of Möbius transformations are local trivializations
 
-Let `𝕜` be a proper nontrivially normed field of characteristic different from two, such as `ℂ`,
-and give `PGL(2, 𝕜)` its quotient topology. A Möbius transformation `g` is determined by the
-point `g • 0` and the first and second derivatives at `0` of `g`, read in the affine chart at `0`
-and a chart at `g • 0` (`OnePoint.pglSecondJetEquiv`, in
-`TauCeti.Geometry.Manifold.Instances.OnePoint.SecondJet.Basic`). This file shows that these
-coordinates depend continuously on `g`, and `g` continuously on them, as long as the chart at the
+Let $`\mathbb{k}` be a proper nontrivially normed field of characteristic different from two, such
+as $`\mathbb{C}`, and give $`\operatorname{PGL}(2, \mathbb{k})` its quotient topology. A Möbius
+transformation $`g` is determined by the point $`g \cdot 0` and the first and second derivatives at
+$`0` of $`g`, read in the affine chart at $`0` and a chart at $`g \cdot 0`
+({name}`OnePoint.pglSecondJetEquiv`, in
+{module}`TauCeti.Geometry.Manifold.Instances.OnePoint.SecondJet.Basic`). This file shows that these
+coordinates depend continuously on $`g`, and $`g` continuously on them, as long as the chart at the
 target is fixed.
 
-The equivalence `OnePoint.pglSecondJetEquiv` reads the derivatives in the preferred chart at
-`g • 0`, the affine chart when `g • 0` is finite and the inverted chart when `g • 0 = ∞`. Near a
-transformation with `g • 0 = ∞` the preferred chart jumps, and so does the derivative: as `t → 0`
-the transformations `z ↦ (z + 1) / (t - z)` converge to `z ↦ (z + 1) / (-z)`, which sends `0` to
-`∞`, while they send `0` to `1 / t` with derivative `(1 + t) / t ^ 2` in the affine chart, which
-is unbounded. So `OnePoint.pglSecondJetEquiv` is not continuous on all of `PGL(2, 𝕜)`; it restricts
-to a homeomorphism over the affine chart:
+The equivalence {name}`OnePoint.pglSecondJetEquiv` reads the derivatives in the preferred chart at
+$`g \cdot 0`, the affine chart when $`g \cdot 0` is finite and the inverted chart when
+$`g \cdot 0 = \infty`. Near a transformation with $`g \cdot 0 = \infty` the preferred chart jumps,
+and so does the derivative: as $`t \to 0` the transformations $`z \mapsto (z + 1) / (t - z)`
+converge to $`z \mapsto (z + 1) / (-z)`, which sends $`0` to $`\infty`, while they send $`0` to
+$`1 / t` with derivative $`(1 + t) / t^2` in the affine chart, which is unbounded. So
+{name}`OnePoint.pglSecondJetEquiv` is not continuous on all of $`\operatorname{PGL}(2, \mathbb{k})`;
+it restricts to a homeomorphism over the affine chart:
 
-* `OnePoint.continuousOn_pglSecondJetEquiv`: the second-jet coordinates are continuous on the
-  transformations with `g • 0 ≠ ∞`;
-* `OnePoint.continuousOn_pglSecondJetEquiv_symm`: the transformation with second jet
-  `(p, v, w)` depends continuously on `(p, v, w)` for `p ≠ ∞`.
+* {forward}`OnePoint.continuousOn_pglSecondJetEquiv`: the second-jet coordinates are continuous on
+  the transformations with $`g \cdot 0 \ne \infty`;
+* {forward}`OnePoint.continuousOn_pglSecondJetEquiv_symm`: the transformation with second jet
+  $`(p, v, w)` depends continuously on $`(p, v, w)` for $`p \ne \infty`.
 
-Fixing instead the chart, `chartAt 𝕜 x` for a point `x` of the projective line, the second jets of
-the transformations `g` with `g • 0` in the source of that chart form a local trivialization, with
-fibre `𝕜ˣ × 𝕜`, of the orbit map `g ↦ g • 0` from `PGL(2, 𝕜)` to the projective line
-(`OnePoint.pglSecondJetTrivialization x`). Its fibre coordinates are the derivative and the second
-derivative at `0` of `z ↦ chartAt 𝕜 x (g • z)`
-(`OnePoint.val_pglSecondJetTrivialization_apply_snd_fst` and
-`OnePoint.pglSecondJetTrivialization_apply_snd_snd`). At the chart of the point `g • 0` itself it
-agrees with the second-jet coordinates (`OnePoint.pglSecondJetTrivialization_smul_zero`), and where
-`g • 0 = p` is finite and nonzero the trivializations at `∞` and at `p` differ by the change of
-chart `v ↦ -v / p ^ 2`, `w ↦ 2 v ^ 2 / p ^ 3 - w / p ^ 2`
-(`OnePoint.val_pglSecondJetTrivialization_infty_apply_snd_fst` and
-`OnePoint.pglSecondJetTrivialization_infty_apply_snd_snd`). In particular, along a family of
-points and of derivatives read in one chart, the Möbius transformations with these second jets
+Fixing instead the chart, $`\operatorname{chartAt}(\mathbb{k}, x)` for a point $`x` of the
+projective line, the second jets of the transformations $`g` with $`g \cdot 0` in the source of that
+chart form a local trivialization, with fibre $`\mathbb{k}^x \times \mathbb{k}`, of the orbit map
+$`g \mapsto g \cdot 0` from $`\operatorname{PGL}(2, \mathbb{k})` to the projective line
+({forward}`OnePoint.pglSecondJetTrivialization` at $`x`). Its fibre coordinates are the derivative
+and the second derivative at $`0` of $`z \mapsto \operatorname{chartAt}(\mathbb{k}, x)(g \cdot z)`
+({forward}`OnePoint.val_pglSecondJetTrivialization_apply_snd_fst` and
+{forward}`OnePoint.pglSecondJetTrivialization_apply_snd_snd`). At the chart of the point
+$`g \cdot 0` itself it agrees with the second-jet coordinates
+({forward}`OnePoint.pglSecondJetTrivialization_smul_zero`), and where $`g \cdot 0 = p` is finite and
+nonzero the trivializations at $`\infty` and at $`p` differ by the change of chart
+$`v \mapsto -v / p^2`, $`w \mapsto 2 v^2 / p^3 - w / p^2`
+({forward}`OnePoint.val_pglSecondJetTrivialization_infty_apply_snd_fst` and
+{forward}`OnePoint.pglSecondJetTrivialization_infty_apply_snd_snd`). In particular, along a family
+of points and of derivatives read in one chart, the Möbius transformations with these second jets
 form a continuous family, by continuity of the inverse of the partial homeomorphism underlying
-`OnePoint.pglSecondJetTrivialization x`.
+{forward}`OnePoint.pglSecondJetTrivialization` at $`x`.
 
-The proofs read Möbius transformations through matrices. The class of
-`!![a, b; c, d]` with `d ≠ 0` has second jet `(b / d, det / d ^ 2, -2 c det / d ^ 3)`, continuous in
-the entries, and as the projection `GL (Fin 2) 𝕜 → PGL(2, 𝕜)` is an open quotient map this gives
-continuity on `PGL(2, 𝕜)`. Conversely the transformation with second jet `(p, v, w)`, `p` finite,
-is the class of `!![v + p c, p; c, 1]` with `c = -w / (2 v)`. The inverted chart is the affine chart
-composed with the Möbius transformation `z ↦ 1 / z` (`OnePoint.affineChart_chartMoebius_smul`),
-which reduces it to the affine chart.
+The proofs read Möbius transformations through matrices. The class of {forward_lean}`!![a, b; c, d]`
+with $`d \ne 0` has second jet $`(b / d, \det / d^2, -2 c \det / d^3)`, continuous in the entries,
+and as the projection
+$`\operatorname{GL}(\operatorname{Fin}(2), \mathbb{k}) \to \operatorname{PGL}(2, \mathbb{k})` is an
+open quotient map this gives continuity on $`\operatorname{PGL}(2, \mathbb{k})`. Conversely the
+transformation with second jet $`(p, v, w)`, $`p` finite, is the class of
+{forward_lean}`!![v + p * c, p; c, 1]` with $`c = -w / (2 v)`. The inverted chart is the affine
+chart composed with the Möbius transformation $`z \mapsto 1 / z`
+({name}`OnePoint.affineChart_chartMoebius_smul`), which reduces it to the affine chart.
 
 ## Main definitions
 
-* `OnePoint.pglSecondJetTrivialization`: for a point `x` of the projective line, the second-jet
-  coordinates read in the chart at `x`, as a local trivialization of the orbit map `g ↦ g • 0`.
+* {forward}`OnePoint.pglSecondJetTrivialization`: for a point $`x` of the projective line, the
+  second-jet coordinates read in the chart at $`x`, as a local trivialization of the orbit map
+  $`g \mapsto g \cdot 0`.
 
 ## Main results
 
-* `OnePoint.continuousOn_pglSecondJetEquiv` and `OnePoint.continuousOn_pglSecondJetEquiv_symm`:
-  continuity of the second-jet coordinates and of their inverse over the affine chart.
-* `OnePoint.val_pglSecondJetTrivialization_apply_snd_fst` and
-  `OnePoint.pglSecondJetTrivialization_apply_snd_snd`: the fibre coordinates are the first and
-  second derivatives in the chart at `x`.
-* `OnePoint.pglSecondJetTrivialization_smul_zero`: at the chart of `g • 0`, the trivialization
-  reads the second-jet coordinates of `g`.
-* `OnePoint.val_pglSecondJetTrivialization_infty_apply_snd_fst` and
-  `OnePoint.pglSecondJetTrivialization_infty_apply_snd_snd`: the change from the affine chart to
-  the inverted chart at the target.
+* {forward}`OnePoint.continuousOn_pglSecondJetEquiv` and
+  {forward}`OnePoint.continuousOn_pglSecondJetEquiv_symm`: continuity of the second-jet coordinates
+  and of their inverse over the affine chart.
+* {forward}`OnePoint.val_pglSecondJetTrivialization_apply_snd_fst` and
+  {forward}`OnePoint.pglSecondJetTrivialization_apply_snd_snd`: the fibre coordinates are the first
+  and second derivatives in the chart at $`x`.
+* {forward}`OnePoint.pglSecondJetTrivialization_smul_zero`: at the chart of $`g \cdot 0`, the
+  trivialization reads the second-jet coordinates of $`g`.
+* {forward}`OnePoint.val_pglSecondJetTrivialization_infty_apply_snd_fst` and
+  {forward}`OnePoint.pglSecondJetTrivialization_infty_apply_snd_snd`: the change from the affine
+  chart to the inverted chart at the target.
 
 ## References
 
-* Otto Forster, *Lectures on Riemann Surfaces*, Graduate Texts in Mathematics 81,
+* Otto Forster, _Lectures on Riemann Surfaces_, Graduate Texts in Mathematics 81,
   Springer, 1981, §§1–2.
-* Dusa McDuff and Dietmar Salamon, *J-holomorphic Curves and Symplectic Topology*, second
+* Dusa McDuff and Dietmar Salamon, _J-holomorphic Curves and Symplectic Topology_, second
   edition, American Mathematical Society Colloquium Publications 52, 2012, Appendix D.1.
 -/
 
@@ -120,8 +131,9 @@ private theorem iteratedDeriv_two_mk_smul {M : GL (Fin 2) 𝕜} (hM : M 1 1 ≠ 
     (by simpa using hM)]
   simp
 
-/-- The matrix `!![v + p c, p; c, 1]` with `c = -w / (2 v)`, of determinant `v`: its Möbius
-transformation sends `0` to `p` with derivative `v` and second derivative `w` there. -/
+/-- The matrix {forward_lean}`!![v + p * c, p; c, 1]` with $`c = -w / (2 v)`, of determinant $`v`:
+its Möbius transformation sends $`0` to $`p` with derivative $`v` and second derivative $`w` there.
+-/
 private def jetMatrix (x : 𝕜 × 𝕜ˣ × 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜 :=
   !![x.2.1 + x.1 * -(x.2.2 * ↑x.2.1⁻¹ / 2), x.1; -(x.2.2 * ↑x.2.1⁻¹ / 2), 1]
 
@@ -135,7 +147,7 @@ private theorem det_jetMatrix_ne_zero (x : 𝕜 × 𝕜ˣ × 𝕜) : (jetMatrix 
   rw [det_jetMatrix]
   exact x.2.1.ne_zero
 
-/-- The Möbius transformation with second jet `(p, v, w)` at `0`, for a finite point `p`. -/
+/-- The Möbius transformation with second jet $`(p, v, w)` at $`0`, for a finite point $`p`. -/
 private noncomputable def jetPGL (x : 𝕜 × 𝕜ˣ × 𝕜) : PGL(2, 𝕜) :=
   ProjGenLinGroup.mk (GeneralLinearGroup.mkOfDetNeZero (jetMatrix x) (det_jetMatrix_ne_zero x))
 
@@ -170,9 +182,9 @@ private theorem pglSecondJetEquiv_symm_coe [NeZero (2 : 𝕜)] (x : 𝕜 × 𝕜
 
 /-! ### Continuity over the affine chart -/
 
-/-- **The second-jet coordinates are continuous over the affine chart**: on the Möbius
-transformations `g` with `g • 0 ≠ ∞`, the point `g • 0` and the first and second derivatives
-at `0` of `g` in the affine charts depend continuously on `g`. -/
+/-- *The second-jet coordinates are continuous over the affine chart*: on the Möbius transformations
+$`g` with $`g \cdot 0 \ne \infty`, the point $`g \cdot 0` and the first and second derivatives at
+$`0` of $`g` in the affine charts depend continuously on $`g`. -/
 theorem continuousOn_pglSecondJetEquiv [NeZero (2 : 𝕜)] :
     ContinuousOn (pglSecondJetEquiv (𝕜 := 𝕜)) {g | g • ((0 : 𝕜) : OnePoint 𝕜) ≠ ∞} := by
   rw [← ProjGenLinGroup.isOpenQuotientMap_mk.continuousOn_comp_iff]
@@ -196,9 +208,9 @@ theorem continuousOn_pglSecondJetEquiv [NeZero (2 : 𝕜)] :
     simp only [Equiv.toFun_as_coe, Pi.div_apply, Pi.mul_apply, Pi.pow_apply]
     rw [pglSecondJetEquiv_apply, iteratedDeriv_two_mk_smul hM]
 
-/-- **The Möbius transformation with a given second jet depends continuously on it** over the
-affine chart: the transformation sending `0` to a finite point `p`, with derivative `v` and second
-derivative `w` at `0`, is continuous in `(p, v, w)`. -/
+/-- *The Möbius transformation with a given second jet depends continuously on it* over the affine
+chart: the transformation sending $`0` to a finite point $`p`, with derivative $`v` and second
+derivative $`w` at $`0`, is continuous in $`(p, v, w)`. -/
 theorem continuousOn_pglSecondJetEquiv_symm [NeZero (2 : 𝕜)] :
     ContinuousOn (pglSecondJetEquiv (𝕜 := 𝕜)).symm {x | x.1 ≠ ∞} := by
   have h : ContinuousOn (fun x : OnePoint 𝕜 × 𝕜ˣ × 𝕜 ↦ (affineChart x.1, x.2)) {x | x.1 ≠ ∞} :=
@@ -219,19 +231,21 @@ private theorem isOpen_setOf_smul_zero_ne_infty :
   rw [← ProjGenLinGroup.isQuotientMap_mk.isOpen_preimage, preimage_mk_setOf_smul_zero_ne_infty]
   exact isOpen_ne_fun (Units.continuous_val.matrix_elem 1 1) continuous_const
 
-/-- The second-jet coordinates of `g` recover `g` from its value at `0`. -/
+/-- The second-jet coordinates of {lean}`g` recover {lean}`g` from its value at $`0`. -/
 private theorem pglSecondJetEquiv_symm_smul_zero_snd [NeZero (2 : 𝕜)] (g : PGL(2, 𝕜)) :
     pglSecondJetEquiv.symm (g • ((0 : 𝕜) : OnePoint 𝕜), (pglSecondJetEquiv g).2) = g := by
   rw [Equiv.symm_apply_eq]
   exact Prod.ext (by simp) rfl
 
-/-- **Second-jet trivializations.** For a point `x` of the projective line, a Möbius
-transformation `g` with `g • 0` in the source of the chart `chartAt 𝕜 x` is determined by
-`g • 0` together with the derivative and the second derivative at `0` of `z ↦ chartAt 𝕜 x (g • z)`
-(`OnePoint.val_pglSecondJetTrivialization_apply_snd_fst` and
-`OnePoint.pglSecondJetTrivialization_apply_snd_snd`), and these depend continuously on `g` and
-conversely. This is a local trivialization of the orbit map `g ↦ g • 0` from `PGL(2, 𝕜)` to the
-projective line over the source of `chartAt 𝕜 x`, with fibre `𝕜ˣ × 𝕜`. -/
+/-- *Second-jet trivializations.* For a point {lean}`x` of the projective line, a Möbius
+transformation $`g` with $`g \cdot 0` in the source of the chart {lean}`chartAt 𝕜 x` is determined
+by $`g \cdot 0` together with the derivative and the second derivative at $`0` of
+$`z \mapsto \operatorname{chartAt}(\mathbb{k}, x)(g \cdot z)`
+({forward}`OnePoint.val_pglSecondJetTrivialization_apply_snd_fst` and
+{forward}`OnePoint.pglSecondJetTrivialization_apply_snd_snd`), and these depend continuously on $`g`
+and conversely. This is a local trivialization of the orbit map $`g \mapsto g \cdot 0` from
+$`\operatorname{PGL}(2, \mathbb{k})` to the projective line over the source of {lean}`chartAt 𝕜 x`,
+with fibre $`\mathbb{k}^x \times \mathbb{k}`. -/
 noncomputable def pglSecondJetTrivialization [NeZero (2 : 𝕜)] (x : OnePoint 𝕜) :
     Trivialization (𝕜ˣ × 𝕜) fun g : PGL(2, 𝕜) ↦ g • ((0 : 𝕜) : OnePoint 𝕜) where
   toFun g := (g • ((0 : 𝕜) : OnePoint 𝕜), (pglSecondJetEquiv (chartMoebius x * g)).2)
@@ -280,7 +294,7 @@ noncomputable def pglSecondJetTrivialization [NeZero (2 : 𝕜)] (x : OnePoint �
 
 variable [NeZero (2 : 𝕜)]
 
-/-- The second-jet trivialization at `x` lives over the source of the chart at `x`. -/
+/-- The second-jet trivialization at {lean}`x` lives over the source of the chart at {lean}`x`. -/
 @[simp]
 theorem pglSecondJetTrivialization_baseSet (x : OnePoint 𝕜) :
     (pglSecondJetTrivialization (𝕜 := 𝕜) x).baseSet = (chartAt 𝕜 x).source :=
@@ -291,8 +305,9 @@ private theorem pglSecondJetTrivialization_apply_snd (x : OnePoint 𝕜) (g : PG
   (rfl)
 
 omit [NeZero (2 : 𝕜)] in
-/-- Read in the chart `chartAt 𝕜 x`, the local expression of `g` at `0` is
-`z ↦ chartAt 𝕜 x (g • z)`, when `g • 0` lies in the source of that chart. -/
+/-- Read in the chart {lean}`chartAt 𝕜 x`, the local expression of {lean}`g` at $`0` is
+$`z \mapsto \operatorname{chartAt}(\mathbb{k}, x)(g \cdot z)`, when $`g \cdot 0` lies in the source
+of that chart. -/
 private theorem writtenInExtChartAt_chartMoebius_mul_smul {x : OnePoint 𝕜} {g : PGL(2, 𝕜)}
     (hg : g • ((0 : 𝕜) : OnePoint 𝕜) ∈ (chartAt 𝕜 x).source) :
     writtenInExtChartAt 𝓘(𝕜) 𝓘(𝕜) ((0 : 𝕜) : OnePoint 𝕜)
@@ -302,8 +317,8 @@ private theorem writtenInExtChartAt_chartMoebius_mul_smul {x : OnePoint 𝕜} {g
   funext z
   rw [mul_smul, affineChart_chartMoebius_smul]
 
-/-- **The first fibre coordinate of a second-jet trivialization is a derivative**: it is the
-derivative at `0` of `g`, read in the affine chart at `0` and the chart at `x`. -/
+/-- *The first fibre coordinate of a second-jet trivialization is a derivative*: it is the
+derivative at $`0` of {lean}`g`, read in the affine chart at $`0` and the chart at {lean}`x`. -/
 theorem val_pglSecondJetTrivialization_apply_snd_fst {x : OnePoint 𝕜} {g : PGL(2, 𝕜)}
     (hg : g • ((0 : 𝕜) : OnePoint 𝕜) ∈ (chartAt 𝕜 x).source) :
     ((pglSecondJetTrivialization x g).2.1 : 𝕜) =
@@ -311,8 +326,9 @@ theorem val_pglSecondJetTrivialization_apply_snd_fst {x : OnePoint 𝕜} {g : PG
   rw [pglSecondJetTrivialization_apply_snd, pglSecondJetEquiv_apply, Units.val_mk0,
     writtenInExtChartAt_chartMoebius_mul_smul hg]
 
-/-- **The second fibre coordinate of a second-jet trivialization is a second derivative**: it is
-the second derivative at `0` of `g`, read in the affine chart at `0` and the chart at `x`. -/
+/-- *The second fibre coordinate of a second-jet trivialization is a second derivative*: it is the
+second derivative at $`0` of {lean}`g`, read in the affine chart at $`0` and the chart at {lean}`x`.
+-/
 theorem pglSecondJetTrivialization_apply_snd_snd {x : OnePoint 𝕜} {g : PGL(2, 𝕜)}
     (hg : g • ((0 : 𝕜) : OnePoint 𝕜) ∈ (chartAt 𝕜 x).source) :
     (pglSecondJetTrivialization x g).2.2 =
@@ -321,8 +337,8 @@ theorem pglSecondJetTrivialization_apply_snd_snd {x : OnePoint 𝕜} {g : PGL(2,
   dsimp only
   rw [writtenInExtChartAt_chartMoebius_mul_smul hg]
 
-/-- Read in the chart at `g • 0` itself, the second-jet trivialization of `g` is its second-jet
-coordinates. -/
+/-- Read in the chart at $`g \cdot 0` itself, the second-jet trivialization of {lean}`g` is its
+second-jet coordinates. -/
 @[simp]
 theorem pglSecondJetTrivialization_smul_zero (g : PGL(2, 𝕜)) :
     pglSecondJetTrivialization (g • ((0 : 𝕜) : OnePoint 𝕜)) g = pglSecondJetEquiv g := by
@@ -341,18 +357,18 @@ theorem pglSecondJetTrivialization_smul_zero (g : PGL(2, 𝕜)) :
     dsimp only
     rw [hw]
 
-/-- **Change of the target chart, first derivative.** When `g • 0 = p` is finite and nonzero,
-the derivative of `g` at `0` read in the inverted chart at `∞` is `-v / p ^ 2`, where `v` is its
-derivative read in the affine chart. -/
+/-- *Change of the target chart, first derivative.* When $`g \cdot 0 = p` is finite and nonzero, the
+derivative of {lean}`g` at $`0` read in the inverted chart at $`\infty` is $`-v / p^2`, where $`v`
+is its derivative read in the affine chart. -/
 theorem val_pglSecondJetTrivialization_infty_apply_snd_fst {g : PGL(2, 𝕜)} {p : 𝕜} (hp0 : p ≠ 0)
     (hp : g • ((0 : 𝕜) : OnePoint 𝕜) = p) :
     ((pglSecondJetTrivialization ∞ g).2.1 : 𝕜) = -((pglSecondJetEquiv g).2.1 : 𝕜) / p ^ 2 := by
   rw [val_pglSecondJetTrivialization_apply_snd_fst (by simpa [hp] using hp0), chartAt_infty,
     deriv_invChart_pgl_smul_coe hp0 hp, pglSecondJetEquiv_apply, Units.val_mk0]
 
-/-- **Change of the target chart, second derivative.** When `g • 0 = p` is finite and nonzero,
-the second derivative of `g` at `0` read in the inverted chart at `∞` is
-`2 v ^ 2 / p ^ 3 - w / p ^ 2`, where `v` and `w` are its first and second derivatives read in the
+/-- *Change of the target chart, second derivative.* When $`g \cdot 0 = p` is finite and nonzero,
+the second derivative of {lean}`g` at $`0` read in the inverted chart at $`\infty` is
+$`2 v^2 / p^3 - w / p^2`, where $`v` and $`w` are its first and second derivatives read in the
 affine chart. -/
 theorem pglSecondJetTrivialization_infty_apply_snd_snd {g : PGL(2, 𝕜)} {p : 𝕜} (hp0 : p ≠ 0)
     (hp : g • ((0 : 𝕜) : OnePoint 𝕜) = p) :

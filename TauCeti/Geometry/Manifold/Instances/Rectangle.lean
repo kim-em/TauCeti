@@ -7,15 +7,19 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.Icc
 import TauCeti.Geometry.Manifold.ExtChartAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates and derivatives of a rectangle with corners
 
-A rectangle uses the actual product of the two closed-interval manifolds. Its preferred charts
-are products of the interval charts; their inverse inclusion derivatives retain the signs of
-both interval factors. The derivatives of the two real coordinates of a map into the rectangle are
-the interval tangent equivalences applied to the components of its derivative
-(`TauCeti.mvfderiv_coe_fst_rectangle_apply`, `TauCeti.mvfderiv_coe_snd_rectangle_apply`).
+A rectangle uses the actual product of the two closed-interval manifolds. Its preferred charts are
+products of the interval charts; their inverse inclusion derivatives retain the signs of both
+interval factors. The derivatives of the two real coordinates of a map into the rectangle are the
+interval tangent equivalences applied to the components of its derivative
+({forward}`TauCeti.mvfderiv_coe_fst_rectangle_apply`,
+{forward}`TauCeti.mvfderiv_coe_snd_rectangle_apply`).
 -/
 
 public section
@@ -146,7 +150,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 /-- The derivative of the first coordinate of a map into the rectangle is the derivative of the
-inclusion of `[a, b]` applied to the first component of the tangent vector. -/
+inclusion of $`[a, b]` applied to the first component of the tangent vector. -/
 theorem mvfderiv_coe_fst_rectangle_apply {f : M → Icc a b × Icc c d} {p : M}
     (hf : MDifferentiableAt I ((𝓡∂ 1).prod (𝓡∂ 1)) f p) (v : TangentSpace I p) :
     mvfderiv I (fun q ↦ ((f q).1 : ℝ)) p v =
@@ -161,7 +165,7 @@ theorem mvfderiv_coe_fst_rectangle_apply {f : M → Icc a b × Icc c d} {p : M}
   exact (DFunLike.congr_fun (subtypeValIccTangentEquiv_toContinuousLinearMap (f p).1) _).symm
 
 /-- The derivative of the second coordinate of a map into the rectangle is the derivative of the
-inclusion of `[c, d]` applied to the second component of the tangent vector. -/
+inclusion of $`[c, d]` applied to the second component of the tangent vector. -/
 theorem mvfderiv_coe_snd_rectangle_apply {f : M → Icc a b × Icc c d} {p : M}
     (hf : MDifferentiableAt I ((𝓡∂ 1).prod (𝓡∂ 1)) f p) (v : TangentSpace I p) :
     mvfderiv I (fun q ↦ ((f q).2 : ℝ)) p v =
